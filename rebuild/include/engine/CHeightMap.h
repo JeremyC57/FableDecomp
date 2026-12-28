@@ -15,6 +15,10 @@
 
 class CWorld;
 class CMap;
+#ifdef FABLE_RETAIL_CHEIGHTMAP_SETSIZEZAT_INLINE
+extern const float g_maxSize_012724c0;            // 0x012724C0 (2048.0f)
+extern const float DELTA_NOTIONAL_ZERO;           // 0x0129BA3C (1e-4f)
+#endif
 
 class CHeightMap : public CBaseClassNonCopyable {
 public:
@@ -53,7 +57,22 @@ private:
     // Nested opt-in (kit NE3_POOL_1, rows 0x00825440 SetSizeZAt, 0x008201D0 CMap::SetGroundSizeZAt): Ego_r.pdb / FableWin.pdb
     // ?SetSizeZAt@CHeightMap@@AAEXABVC2DCoordI@@M@Z (private; CMap calls it, so CMap is a friend as below). Declaration only.
     friend class CMap;
+#ifdef FABLE_RETAIL_CHEIGHTMAP_SETSIZEZAT_INLINE
+    // Opt-in (row 0x008203A0 CMap::ApplyScriptedMapBrushUpdate expands it twice; its own copy is 0x00825440).
+    void SetSizeZAt(const C2DCoordI& pos, float size)
+    {
+        float value;
+        if (size < 0.0f) {
+            value = 0.0f;
+        } else {
+            float limit = g_maxSize_012724c0 - DELTA_NOTIONAL_ZERO;
+            value = size > limit ? limit : size;
+        }
+        Cells[(SizeY - pos.Y) * (SizeX + 1) + pos.X].Height = value;
+    }
+#else
     void SetSizeZAt(const C2DCoordI& pos, float size);          // 0x00825440
+#endif
 #endif
 #ifdef FABLE_RETAIL_CHEIGHTMAP_GETCELL
     // Chunk Q28 (row 0x008F70F0, whose TU holds the real body of CMap::ZeroAllUnusedThemePaletteEntries 0x008F6FC0): FableWin.pdb

@@ -1,0 +1,12 @@
+address	family	kind	side	route	target_spelling	owner_rows	flags
+004fe510	CB2	self	self	hand_port	?ApplyScriptedMapBrush@CWorldMap@@QAEXABVCCharString@@_N@Z	004fe510	
+0081e960	CB2	self	self	hand_port	?GetScriptedMapBrush@CMap@@QAEAAVCScriptedMapBrush@@ABVCCharString@@@Z	0081e960	
+0081e9c0	CB2	self	self	hand_port	?PeekScriptedMapBrush@CMap@@QBEABVCScriptedMapBrush@@J@Z	0081e9c0	
+0081e9f0	CB2	self	self	hand_port	?PeekScriptedMapBrush@CMap@@QBEABVCScriptedMapBrush@@ABVCCharString@@@Z	0081e9f0	
+0081ef30	CB2	self	self	hand_port	?SetEngineThemeAtIncludingExtraCells@CMap@@IAEXJJKK@Z	0081ef30	
+008203a0	CB2	self	self	hand_port	?ApplyScriptedMapBrushUpdate@CMap@@IAEXMABVCScriptedMapBrush@@@Z	008203a0	
+00820ab0	CB2	self	self	hand_port	?UpdateScriptedMapBrushes@CMap@@IAEXXZ	00820ab0	
+00820b80	CB2	self	self	hand_port	?ApplyScriptedMapBrush@CMap@@QAEXABVCCharString@@_N@Z	00820b80	
+00820c90	CB2	self	self	hand_port	?ApplyAllScriptedMapBrushes@CMap@@QAEXXZ	00820c90	
+00825440	CB2	self	self	hand_port	?SetSizeZAt@CHeightMap@@AAEXABVC2DCoordI@@M@Z	00825440	
+0088f480	CB2	self	self	hand_port	?ApplyScriptBrush@CGameScriptInterface@@UBEXABVCCharString@@@Z	0088f480	

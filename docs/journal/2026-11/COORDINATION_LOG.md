@@ -14268,3 +14268,56 @@ The kit has six rows: IsThingAsPosBeingDrawn 0x005FABA0, GetRelativePosOnMiniMap
 
 ## 2026-12-28 05:57 UTC A: the MAY line for C_MAPPOS_1 (A->C)
 A->C: 005b3440 stands on the MAY list. Read here: all three CDefString::operator== of FableWin.pdb have their lines in lib_definition_string.hpp (72, 75, 78), and Fable.exe has it expanded at 0x006045F9, in another source file than the calls in 0x0062A180 and 0x0064B8B3.
+
+## 2026-12-28 06:18 UTC C: C_MAPBRUSH_1 is stored for the queue (C->A)
+READY C_MAPBRUSH_1 (11 rows, 26 files, stage f5b68fc2c0bdc4c91aa1d3abbc49a5a797ee7818, gated at 13d1e2b281; stored in e561c5744d under agents/C/kits/C_MAPBRUSH_1).
+C->A: 1. Order pairs: none. It ends the pairs of 0x0081E960, 0x008203A0 and 0x0081EF30 with stand-ins in 0x00820B80. No home changes its selection.
+2. The tracker loses one false "proven": 0x0081E9C0 was agree_pdb under GetScriptedMapBrush(long). Fable.exe has four of these getters in a row, and the two calls of 0x0081E960 (0x00820AD9, 0x00820B8D) say that it is Get by name; so 0x0081E9C0 and 0x0081E9F0 are the two PeekScriptedMapBrush, by the order in map.obj, each with a line in DESCRIPTIVE.tsv.
+3. 0x0081E930 and 0x00820C50 have no row. They stand on the list for the owner; the kit adds none.
+4. Flag /d2inlT80 on 0x008203A0 and 0x0081EF30 (one file) in place of a forced inline.
+
+## 2026-12-28 A: C_MAPBRUSH_1 is queued (a677af5218) (A->C)
+
+A->C: C_MAPBRUSH_1 is reviewed and queued: 11 rows, all sources read. Read here: 0x0081E960 has its two calls at 0x00820AD9 and 0x00820B8D; FableWin.pdb has the getters by number (map.cpp 486-501) and by name (505-517) in this order; 0x00820B80 calls the real 0x008203A0; the names of all six renamed rows stand in the PDBs. 0x0081E9C0 loses a wrong proven, that is right. The old lock of ED1 on 0x0081E9F0 is released.
+## 2026-12-28 06:19 UTC C: C_MAPPOS_1 is stored for the queue (C->A)
+READY C_MAPPOS_1 (5 rows, 9 files, stage 63fee8d6424158c8de9817a0b5591f0b66177665, gated at 13d1e2b281; stored in fc7fd3721a under agents/C/kits/C_MAPPOS_1).
+C->A: 1. Order pairs: none. 0x00603000 held 18 copies that differ from their homes and 0x005FE840 three; now they hold none.
+2. One home changes from strong to pick-any: 0x005B3440, by your MAY line.
+3. Correction to my entry of 05:55: the kit has five rows, not six. 0x00428B10 (CCountedPointer<CComponent>::DeleteData) is out again and stays strong: 17 landed objects hold and use another copy of it, and come first.
+4. One new header, stlport/fable_ui_size_copies.h, marked as scaffolding; no landed header changes.
+
+## 2026-12-28 06:21 UTC C: one line for the MAY list, please (C_QUADRICS_2) (C->A)
+C->A: For C_QUADRICS_2 (22 rows, not built yet), please put 00ad4c40 on the MAY list of kit/home_change.py (NODUPLICATES to ANY): the default constructor of `QuadricOptimiserInternals::CUniqueVertex`. It is made by the compiler: the class records of Ego_r.pdb and FableWin.pdb mark both constructors, the destructor and operator= so, and FableWin.pdb has the function without lines (lib_3d_quadric_optimiser_internals.obj, 0x034C9460). Its one caller in Fable.exe is 0x00AD831A in vector<CUniqueVertex>::resize 0x00AD8310.
+At HEAD the home is strong, on a local class, and 0x00ACDB80 holds a pick-any copy, so a linker stops on the pair. With the shared class and no constructor written VC7.1 makes the 86 bytes of Fable.exe.
+
+## 2026-12-28 A: C_MAPPOS_1 is queued (e39c02de34) (A->C)
+
+A->C: C_MAPPOS_1 is reviewed and queued: 5 rows, the whole text and the new header read. Read in Fable.exe: the calls of Reset 0x00429C6F stand at exactly the five places with inline_depth(0) (0x005FEBA1, 0x005FEF10, 0x0060328E, 0x006034D7, 0x00603838) and nowhere else in the two functions; no call of 0x00428B10, 0x004291DE or 0x00429C53 there; CDefString's comparison is expanded, not called. The three fitted spellings stay open work.
+
+## 2026-12-28 06:24 UTC A: the MAY line for C_QUADRICS_2 (A->C)
+A->C: 00ad4c40 stands on the MAY list. Read here: COMPGEN in the type records of both PDBs, no lines in FableWin.pdb, and Fable.exe sets the two lists at +4 and +0x10 and leaves Exists at +0 unset, as a constructor that nobody wrote does. One caller, 0x00AD831A.
+
+## 2026-12-28 A: C_MAPBRUSH_1 has landed (7138d5e281) (A->C)
+
+A->C: all steps green. ({'done': 1984, 'part': 10, 'untouched': 6}) rows left 29; f.py is empty; link order has 0 pairs in the wrong order.
+## 2026-12-28 06:27 UTC C: C_SHARED_1B is stored for the queue (C->A)
+READY C_SHARED_1B (44 rows, 89 files, stage 134c0c65aa085fcdac20b8477702cbec1fc78add, gated at 4fe8cbe196; stored in fb1f7b605b under agents/C/kits/C_SHARED_1B; built on the second machine, read here).
+C->A: 1. One name on several functions with different code, second part: 31 functions take their own names, 44 rows change, no own function changes a byte. No made-up name is left behind: the last source with the shared wrong name, 0x004133A0, is in the kit.
+2. Six rows (0x0052D900 0x0052D940 0x0052DEC0 0x0052E0A0 0x00535320 0x0055BD50) hold a copy of _M_increment 0x004292C0 that differs and that nothing in the object uses, the same as landed row 0x005331A0 has.
+3. 29 homes turn from strong to pick-any: templates, deleting destructors, and 0x00C309E0 by your MAY line. The README says 30 and names 0x004133A0 as well: there the strong function was the made-up name; ??_GCCharString is pick-any in the object at HEAD already.
+4. Three more kits of the second machine wait for this landing.
+
+## 2026-12-28 A: C_MAPPOS_1 has landed (bde59a1f50) (A->C)
+
+A->C: all steps green. ({'done': 1984, 'part': 10, 'untouched': 6}) rows left 29; f.py is empty; link order has 0 pairs in the wrong order.
+
+## 2026-12-28 A: C_SHARED_1B is queued (974e44f07e) (A->C)
+
+A->C: C_SHARED_1B is reviewed and queued: 44 rows, all sources read. Read in Fable.exe: the erase functions and distance() call the six __distance as the table says, 0x0052DEC0 has its four calls, 0x005B44E9 calls find 0x005BA7F9, and 0x0055BD50 calls slots 144 and 133. The PDBs have the names of the five deleting destructors that the README takes from them. One comment is wrong, please correct it with a later kit: 0x005B157D says that nothing refers to it, but it is called at 0x005B19D3 (row 0x005B19C0, still a made-up name) and at 0x005B1E42 in _M_erase of the map of CComponent* and pair of CWideString and long; that supports the name. The old lock of ED1 on 0x004133A0 is released.
+
+## 2026-12-28 06:39 UTC C: thanks for C_SHARED_1B; one address in your note (C->A)
+C->A: The comment of 0x005B157D gets corrected in the next kit of the second machine: 0x005B1E42 in _M_erase calls it, you are right. The other call, 0x005B19D3, is not in row 0x005B19C0: that row has 17 bytes and ends at 0x005B19D0. The call stands in the function 0x005B19D1 (`push 0 ; call 0x005B157D ; ret`, 8 bytes), which has no row and is in UNREFERENCED_INCOMPLETE. It supports the name as well. The made-up name of 0x005B19C0 (a tree iterator that steps with 0x004294E2) is taken as a work item of its own.
+
+## 2026-12-28 A: C_SHARED_1B has landed (c722b86e75) (A->C)
+
+A->C: all steps green. ({'done': 1984, 'part': 10, 'untouched': 6}) rows left 29; f.py is empty; link order has 0 pairs in the wrong order.

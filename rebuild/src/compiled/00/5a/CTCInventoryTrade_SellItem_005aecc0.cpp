@@ -183,12 +183,7 @@ template<> std::list<NUISystem::CComponent*>::iterator std::list<NUISystem::CCom
     return iterator(tmp);
 }
 template<> std::pair<ItemsTree::iterator,ItemsTree::iterator> ItemsTree::equal_range(NUISystem::CComponent* const& key){return std::pair<iterator,iterator>(lower_bound(key),upper_bound(key));}
-template<> ptrdiff_t std::__distance<ItemsTree::iterator>(const ItemsTree::iterator& first,const ItemsTree::iterator& last,const std::input_iterator_tag&) {ptrdiff_t n=0;ItemsTree::iterator it(first);while(it!=last){++it;++n;}return n;}
 template<> std::pair<ListsTree::iterator,ListsTree::iterator> ListsTree::equal_range(NUISystem::CComponent* const& key){return std::pair<iterator,iterator>(lower_bound(key),upper_bound(key));}
-template<> ptrdiff_t std::__distance<ListsTree::iterator>(const ListsTree::iterator& first,const ListsTree::iterator& last,const std::input_iterator_tag&) {ptrdiff_t n=0;ListsTree::iterator it(first);while(it!=last){++it;++n;}return n;}
-#ifdef _MSC_VER
-#pragma optimize("y",off)
-#endif
 #ifdef _MSC_VER
 #pragma optimize("s",on)
 #endif

@@ -1,119 +1,31 @@
-// Behaviour test for 0052dec0: a copy of the source's model and logic with its out-of-line callees stubbed.
-#include <cstdio>
-#include <cstdlib>
-#include <cstring>
-#ifdef _MSC_VER
-typedef unsigned __int64 u64;
-#else
-typedef unsigned long long u64;
-#endif
-static int g_fail = 0;
-static void Check(bool ok, int line)
+// Behaviour test for 0x0052DEC0: std::__find over the iterator of set<EEvent>
+// It links the row's own object. Expected from the code of Fable.exe: the first node from first on with the value, else last; the place of the result is returned.
+#include <stdio.h>
+#include <string.h>
+static int g_fails; static char g_log[512];
+#define CHECK(c) do { if (!(c)) { ++g_fails; printf("line %d: %s\n", __LINE__, #c); } } while (0)
+#define EXPECT(s) do { if (strcmp(g_log, s)) { ++g_fails; printf("line %d: ran      %s\n   expected %s\n", __LINE__, g_log, s); } g_log[0] = 0; } while (0)
+static char g_object[0x400]; static bool g_on;                                             // the C library frees memory of its own before and after the test
+static void Say(const char* what, void* p) { char b[32]; sprintf(b, "%s@%x ", what, (int)((char*)p - g_object)); strcat(g_log, b); }     // what happened, and the place in the object
+template<class T> static T& At(void* object, int offset) { return *(T*)((char*)object + offset); }
+struct Node { long Color; Node* Parent; Node* Left; Node* Right; long Value; };
+static Node g_header; static Node g_nodes[16];
+static Node* Build(int first, int last, Node* parent)                                       // nodes first .. last - 1, in order
 {
-    if (!ok) {
-        g_fail = 1;
-        std::printf("check failed at line %d\n", line);
-    }
+    if (first >= last) return 0;
+    int middle = (first + last) / 2; Node* n = &g_nodes[middle]; n->Color = 1; n->Parent = parent; n->Value = 10 * (middle + 1);
+    n->Left = Build(first, middle, n); n->Right = Build(middle + 1, last, n); return n;
 }
-#define CHECK(c) Check((c) ? true : false, __LINE__)
-
-struct _Rb_tree_node_base {
-    bool                _M_color;
-    _Rb_tree_node_base* _M_parent;
-    _Rb_tree_node_base* _M_left;
-    _Rb_tree_node_base* _M_right;
-};
-static _Rb_tree_node_base* _M_increment(_Rb_tree_node_base* _M_node)   // STLport _Rb_global<bool>::_M_increment
-{
-    if (_M_node->_M_right != 0) {
-        _M_node = _M_node->_M_right;
-        while (_M_node->_M_left != 0)
-            _M_node = _M_node->_M_left;
-    }
-    else {
-        _Rb_tree_node_base* y = _M_node->_M_parent;
-        while (_M_node == y->_M_right) {
-            _M_node = y;
-            y = y->_M_parent;
-        }
-        if (_M_node->_M_right != y)
-            _M_node = y;
-    }
-    return _M_node;
-}
-// build a balanced tree over nodes[0..n) (in key order) under header; returns the root
-static _Rb_tree_node_base* BuildRange(_Rb_tree_node_base** nodes, int lo, int hi, _Rb_tree_node_base* parent)
-{
-    if (lo >= hi) return 0;
-    int mid = (lo + hi) / 2;
-    _Rb_tree_node_base* n = nodes[mid];
-    n->_M_color = false;
-    n->_M_parent = parent;
-    n->_M_left = BuildRange(nodes, lo, mid, n);
-    n->_M_right = BuildRange(nodes, mid + 1, hi, n);
-    return n;
-}
-static void BuildTree(_Rb_tree_node_base* header, _Rb_tree_node_base** nodes, int n)
-{
-    header->_M_color = true;
-    header->_M_parent = BuildRange(nodes, 0, n, header);
-    header->_M_left = n ? nodes[0] : header;
-    header->_M_right = n ? nodes[n - 1] : header;
-}
-
-enum EEvent { EVENT_NONE };
-struct input_iterator_tag { input_iterator_tag() { } };
-template <class V> struct _Rb_tree_node : _Rb_tree_node_base {
-    V _M_value_field;
-};
-template <class V> struct _Rb_tree_iterator {
-    _Rb_tree_node_base* _M_node;
-    _Rb_tree_iterator() { }
-    _Rb_tree_iterator(_Rb_tree_node_base* n) : _M_node(n) { }
-    V& operator*() const { return ((_Rb_tree_node<V>*)_M_node)->_M_value_field; }
-    _Rb_tree_iterator& operator++() { _M_node = _M_increment(_M_node); return *this; }
-    bool operator==(const _Rb_tree_iterator& o) const { return _M_node == o._M_node; }
-    bool operator!=(const _Rb_tree_iterator& o) const { return _M_node != o._M_node; }
-};
-template <class I, class T> I __find(I first, I last, const T& value, const input_iterator_tag&)
-{
-    while (first != last && !(*first == value))
-        ++first;
-    return first;
-}
-typedef _Rb_tree_iterator<EEvent> iterator;
-static void RunTest()
-{
-    _Rb_tree_node<EEvent> n[6];
-    _Rb_tree_node_base* order[6];
-    int i;
-    for (i = 0; i < 6; ++i) {
-        n[i]._M_value_field = (EEvent)(i * 3 - 4);    // -4 -1 2 5 8 11
-        order[i] = &n[i];
-    }
-    _Rb_tree_node_base header;
-    BuildTree(&header, order, 6);
-    iterator first(header._M_left), last(&header);
-    for (i = 0; i < 6; ++i) {
-        EEvent e = (EEvent)(i * 3 - 4);
-        CHECK(__find(first, last, e, input_iterator_tag())._M_node == &n[i]);
-    }
-    EEvent missing = (EEvent)3;
-    CHECK(__find(first, last, missing, input_iterator_tag())._M_node == &header);
-    // a sub-range stops at last even when the value lies beyond it
-    EEvent e11 = (EEvent)11;
-    CHECK(__find(first, iterator(&n[3]), e11, input_iterator_tag())._M_node == &n[3]);
-    // the empty range
-    CHECK(__find(last, last, e11, input_iterator_tag())._M_node == &header);
-}
-
+static void Make(int count) { g_header.Color = 0; g_header.Value = -1; g_header.Parent = Build(0, count, &g_header); g_header.Left = count ? &g_nodes[0] : &g_header; g_header.Right = count ? &g_nodes[count - 1] : &g_header; }
+static Node* Place(int count, int i) { return i < count ? &g_nodes[i] : &g_header; }
+extern "C" Node** __fastcall Function(Node** result, const long* value, Node* first, Node* last, const void* tag);
+#pragma comment(linker, "/alternatename:@Function@20=??$__find@U?$_Rb_tree_iterator@W4EEvent@NUISystem@@U?$_Const_traits@W4EEvent@NUISystem@@@std@@@std@@W4EEvent@NUISystem@@@std@@YI?AU?$_Rb_tree_iterator@W4EEvent@NUISystem@@U?$_Const_traits@W4EEvent@NUISystem@@@std@@@0@U10@0ABW4EEvent@NUISystem@@ABUinput_iterator_tag@0@@Z")
 int main()
 {
-    RunTest();
-    if (g_fail) {
-        std::printf("0052dec0_TEST FAIL\n");
-        return 1;
-    }
-    std::printf("0052dec0_TEST PASS\n");
-    return 0;
+    g_on = true;
+    for (int count = 0; count < 13; ++count) { Make(count); for (int i = 0; i <= count; ++i) for (int j = i; j <= count; ++j) for (long value = 0; value < 140; value += 5) {
+        int k = value % 10 || !value ? j : value / 10 - 1; if (k < i || k > j) k = j; Node* result = 0; CHECK(Function(&result, &value, Place(count, i), Place(count, j), "x") == &result); CHECK(result == Place(count, k)); } }
+    g_on = false;
+    printf(g_fails ? "0052dec0_TEST FAIL\n" : "0052dec0_TEST PASS\n");
+    return g_fails ? 1 : 0;
 }

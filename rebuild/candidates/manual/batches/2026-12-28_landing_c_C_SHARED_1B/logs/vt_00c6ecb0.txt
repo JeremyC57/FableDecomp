@@ -1,0 +1,5 @@
+00c6ecb0.obj ??_7CSalRenderDisable@@6B@ retail 012bedb8 slots 5 OK notes 0
+  BOUND 012bedb8 from the landed bindings; stored by the instruction at 00c6e771, 00c6e780
+  0 OK 00c6ecb0 ??_ECSalRenderDisable@@UAEPAXI@Z ??_G by name
+  END next table 012bedcc starts here, stored by the instruction at 00c70147
+GATE2 OK

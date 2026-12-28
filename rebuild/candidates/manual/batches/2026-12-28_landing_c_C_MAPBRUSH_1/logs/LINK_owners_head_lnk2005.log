@@ -1,0 +1,1 @@
+00820b80.obj : error LNK2005: "public: void __thiscall CMap::ApplyScriptedMapBrushUpdate(float,class CScriptedMapBrush *)" (?ApplyScriptedMapBrushUpdate@CMap@@QAEXMPAVCScriptedMapBrush@@@Z) already defined in 008203a0.obj

@@ -1,0 +1,6 @@
+stand-in 005fe840 -> 00618ca0 ?push_back@?$vector@VCUIMiniMapMarker@CTCInventoryMap@@V?$allocator@VC | home self ?push_back@CRegionExitMarkerVector@@QAEXABUSRegionExitMarker@@@Z
+stand-in 005fe840 -> 00618ca0 ?push_back@?$vector@VCUIMiniMapMarker@CTCInventoryMap@@V?$allocator@VC | home self ?push_back@CRegionExitMarkerVector@@QAEXABUSRegionExitMarker@@@Z
+stand-in 00603000 -> 006186f0 ??$GetAllLeafThings@VCThingAICreature@@V?$vector@PAVCThingAICreature@@ | home self ??$GetAllLeafThings@VCThingAICreature@@U?$vector@PAVCThingAICreature@@
+stand-in 00603000 -> 00618790 ??$GetAllLeafThings@VCThingAICreature@@V?$vector@PAVCThingAICreature@@ | home self ??$GetAllLeafThings@VCThingAICreature@@U?$vector@PAVCThingAICreature@@
+stand-in 00603000 -> 00617bb0 ??$GetAllThings@VCThingCreatureBase@@V?$list@PBVCThingCreatureBase@@V? | home self ??$GetAllThings@VCThingCreatureBase@@U?$CResultList@PAVCThingCreatureB
+CALLTARGETS C_MAPPOS_1: 486 references, 0 BAD, 0 BAD VALUE, 5 stand-in, 0 names without home or binding, 0 rows not read, 0 reviewed, 0 funclet rows left out

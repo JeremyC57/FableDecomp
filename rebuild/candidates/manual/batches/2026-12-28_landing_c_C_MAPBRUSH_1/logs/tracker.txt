@@ -1,0 +1,12 @@
+moves 9 expected 9
+
+MOVE	004fe510	split_unknown	->	agree_pdb	1	?ApplyScriptedMapBrush@CWorldMap@@QAEXABVCCharString@@_N@Z
+MOVE	0081e960	split_unknown	->	agree_pdb	1	?GetScriptedMapBrush@CMap@@QAEAAVCScriptedMapBrush@@ABVCCharString@@@Z
+MOVE	0081e9c0	agree_pdb	->	agree_descriptive	1	?PeekScriptedMapBrush@CMap@@QBEABVCScriptedMapBrush@@J@Z
+MOVE	0081e9f0	standin	->	agree_descriptive	1	?PeekScriptedMapBrush@CMap@@QBEABVCScriptedMapBrush@@ABVCCharString@@@Z
+MOVE	008203a0	agree_unverified	->	agree_pdb	1	?ApplyScriptedMapBrushUpdate@CMap@@IAEXMABVCScriptedMapBrush@@@Z
+MOVE	00820b80	split_fixable	->	agree_pdb	1	?ApplyScriptedMapBrush@CMap@@QAEXABVCCharString@@_N@Z
+MOVE	00820c90	standin	->	agree_pdb	1	?ApplyAllScriptedMapBrushes@CMap@@QAEXXZ
+MOVE	00824790	split_unknown	->	agree_std	1	??$__copy@PAVCScriptedMapBrushUpdateArea@CMap@@PAV12@H@std@@YIPAVCScriptedMapBrushUpdateArea@CMap@@PAV12@00ABUrandom_access_iterator_tag@0@PAH@Z
+MOVE	0082e250	split_fixable	->	agree_pdb	1	?GetName@CScriptedMapBrush@@QBEABVCCharString@@XZ
+addresses that gain a spelling outside EXPECTED_MOVES: 0

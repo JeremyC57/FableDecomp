@@ -1,30 +1,24 @@
-#include <cstdio>
-class CLandscapeBackgroundPatch { public: int x; };
-static int g_dtor_called = 0;
-static int g_delete_called = 0;
-extern "C" void __fastcall CLandscapeBackgroundPatch_dtor(CLandscapeBackgroundPatch* self) { g_dtor_called++; (void)self; }
-extern "C" void operator_delete_stub(void* p) { g_delete_called++; (void)p; }
-
-void* __fastcall CLandscapeBackgroundPatch_vector_deleting_destructor(CLandscapeBackgroundPatch* self, int, unsigned int flags)
+// Behaviour test for 0x004133A0: the deleting destructor of CCharString
+// It links the row's own object. Expected from the code of Fable.exe: the destructor runs once; the memory is given back only when bit 0 of the flags is set; the object is returned.
+#include <stdio.h>
+#include <string.h>
+static int g_fails; static char g_log[512];
+#define CHECK(c) do { if (!(c)) { ++g_fails; printf("line %d: %s\n", __LINE__, #c); } } while (0)
+#define EXPECT(s) do { if (strcmp(g_log, s)) { ++g_fails; printf("line %d: ran      %s\n   expected %s\n", __LINE__, g_log, s); } g_log[0] = 0; } while (0)
+static char g_object[0x400]; static bool g_on;                                             // the C library frees memory of its own before and after the test
+static void Say(const char* what, void* p) { char b[32]; sprintf(b, "%s@%x ", what, (int)((char*)p - g_object)); strcat(g_log, b); }     // what happened, and the place in the object
+template<class T> static T& At(void* object, int offset) { return *(T*)((char*)object + offset); }
+extern "C" void* __fastcall Function(void* object, void* edx, unsigned int flags);
+#pragma comment(linker, "/alternatename:@Function@12=??_GCCharString@@QAEPAXI@Z")
+extern "C" void __fastcall Destroy(void* p) { Say("string", p); }
+#pragma comment(linker, "/alternatename:??1CCharString@@QAE@XZ=@Destroy@4")
+void __cdecl operator delete(void* p) { Say("delete", p); }
+int main()
 {
-    CLandscapeBackgroundPatch_dtor(self);
-    if (flags & 1) {
-        operator_delete_stub((void*)self);
-    }
-    return (void*)self;
-}
-
-int main() {
-    CLandscapeBackgroundPatch obj; obj.x = 7;
-    g_dtor_called = 0; g_delete_called = 0;
-    void* r1 = CLandscapeBackgroundPatch_vector_deleting_destructor(&obj, 0, 0);
-    if (r1 != &obj) { std::printf("FAIL ret1\n"); return 1; }
-    if (g_dtor_called != 1) { std::printf("FAIL dtor1\n"); return 1; }
-    if (g_delete_called != 0) { std::printf("FAIL del1\n"); return 1; }
-    void* r2 = CLandscapeBackgroundPatch_vector_deleting_destructor(&obj, 0, 1);
-    if (r2 != &obj) { std::printf("FAIL ret2\n"); return 1; }
-    if (g_dtor_called != 2) { std::printf("FAIL dtor2\n"); return 1; }
-    if (g_delete_called != 1) { std::printf("FAIL del2\n"); return 1; }
-    std::printf("CLandscapeBackgroundPatch_004133a0_TEST PASS\n");
-    return 0;
+    g_on = true;
+    for (unsigned int flags = 0; flags < 6; ++flags) { CHECK(Function(g_object, 0, flags) == g_object); EXPECT((flags & 1) ? "string@0 delete@0 " : "string@0 "); }
+    for (int i = 0; i < (int)sizeof g_object; ++i) CHECK(!g_object[i]);
+    g_on = false;
+    printf(g_fails ? "004133a0_TEST FAIL\n" : "CLandscapeBackgroundPatch_004133a0_TEST PASS\n");
+    return g_fails ? 1 : 0;
 }

@@ -1,0 +1,7 @@
+old_symbol	target
+?ApplyScriptedMapBrushByName@CMapBrushOwner004fe510@@QAEXABVCCharString@@J@Z	004fe510
+?GetScriptedMapBrush@CMapBrushList_0081e960@@QAEPAUCModeBlock@@ABVCCharString@@@Z	0081e960
+?GetScriptedMapBrush@CMap@@QAEAAVCScriptedMapBrush@@J@Z	0081e9c0
+?GetScriptedMapBrush@CMapBrushList_0081e9f0@@QAEPAUCModeBlock@@ABVCCharString@@@Z	0081e9f0
+?ApplyScriptedMapBrushUpdate@CMap@@QAEXMPAVCScriptedMapBrush@@@Z	008203a0
+?ApplyAll@CMapBrushApplier_00820c90@@QAEXXZ	00820c90

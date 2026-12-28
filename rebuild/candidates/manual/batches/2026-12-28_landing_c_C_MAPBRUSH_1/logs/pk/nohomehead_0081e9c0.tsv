@@ -1,0 +1,6 @@
+??0iterator@?$list@VCScriptedMapBrush@@V?$allocator@VCScriptedMapBrush@@@std@@@std@@QAE@PAU_List_node_base@2@@Z
+??9iterator@?$list@VCScriptedMapBrush@@V?$allocator@VCScriptedMapBrush@@@std@@@std@@QBE_NABV012@@Z
+??Diterator@?$list@VCScriptedMapBrush@@V?$allocator@VCScriptedMapBrush@@@std@@@std@@QBEAAVCScriptedMapBrush@@XZ
+??Eiterator@?$list@VCScriptedMapBrush@@V?$allocator@VCScriptedMapBrush@@@std@@@std@@QAEAAV012@XZ
+?begin@?$list@VCScriptedMapBrush@@V?$allocator@VCScriptedMapBrush@@@std@@@std@@QAE?AViterator@12@XZ
+?end@?$list@VCScriptedMapBrush@@V?$allocator@VCScriptedMapBrush@@@std@@@std@@QAE?AViterator@12@XZ

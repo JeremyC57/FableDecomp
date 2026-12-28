@@ -6300,3 +6300,17 @@ date	account	item	kind	status	note
 2026-12-28	C	0076c810,engine/CTCBed.h	naming	claimed	C_GETDEF_1 joined into C_GETSUBDEF_1; CTCBed.h taken from ED2 / given by A 2026-12-27 21:07 (ED1 to ED4 have ended)
 2026-12-28	C	00b41c30	naming	claimed	C_WEATHER_1: PeekInterpolatedWaterDepth, in the one file of engine_world_map.cpp
 2026-12-28	C	0047a9f0,005356a0,005359a0,0053848f,005384dd,0054b360,0054c140,0054c150,0054c1b0,006ed510,006ed8c0,006ed9e0,00b2a010,engine/CCombatManager.h,engine/CCountedPointer.h	naming	done	C_ONEFILE_1 landed (37622b4b4e)
+2026-12-28	C	engine/CQuestManager.h	naming	claimed	C_SHARED_1B (account C, second machine)
+2026-12-28	C	00b439c0	naming	claimed	C_WEATHER_1: PeekLandscapeHeight, in the one file of engine_world_map.cpp
+2026-12-28	C	00ad4c40,00ad8310	naming	claimed	C_QUADRICS_2: the compiler-made constructor of CUniqueVertex and its caller, from the shared classes
+2026-12-28	C	0041c090,engine/CGraphicInfo.h	naming	claimed	C_WEATHER_1: CGraphicFrameData::Release out of B_OWN_4 from the shared header; one switch for the private GetBank
+2026-12-28	C	004fe510,0081e960,0081e9c0,0081e9f0,0081ef30,008203a0,00820ab0,00820b80,00820c90,00825440,0088f480,engine/CHeightMap.h,engine/CMap.h,engine/CWorldMap.h,engine/CScriptedMapBrush.h	naming	done	C_MAPBRUSH_1 landed 7138d5e281
+2026-12-28	C	00ac7200,00ac8c80	naming	claimed	C_QUADRICS_2: MakeOrthogonal and ComputeVertexCost in the one text of lib_3d_quadric_optimiser_internals.cpp (0x00AC8C80 was released by B on 2026-12-23, to be given to C)
+2026-12-28	C	005faba0,005fbaa0,005fe840,00603000,005b3440,stlport/fable_ui_size_copies.h	naming	done	C_MAPPOS_1 landed bde59a1f50
+2026-12-28	C	0082e280	naming	claimed	C_HOMENAME_4: CScriptedMapBrush::GetGameArea; taken from ED1 / given by A 2026-12-27 21:07 (ED1 to ED4 have ended)
+2026-12-28	C	004fe510	naming	claimed	C_HOMENAME_4: head comment only (_M_find 0x0042B467)
+2026-12-28	C	00811470,008115a0	naming	claimed	C_GETSUBDEF_1: with the other rows that hold a copy of GetSubDef/GetDef (moved from C_GETSUBDEF_2)
+2026-12-28	C	006ae320	naming	claimed	C_GETSUBDEF_2: home of the next closed set
+2026-12-28	C	004133a0,004b7630,004b8330,0052d900,0052d940,0052dec0,0052e0a0,00535320,0055bd50,005790fc,0057f906,00580133,0058119b,005aecc0,005b155a,005b157d,005b1975,005b2779,005b27d6,005b43a2,005ba7f9,005ba9f9,005baeac,005bbb34,005cbe5d,005cbfc1,005cc31b,005cd074,005d8218,005d847a,005d8730,00755c60,007ca500,00c2d9b0,00c2dca0,00c309e0,00c30a90,00c55660,00c6e1d0,00c6ecb0,00cd2ccc,00cdbd00,00ea5130,00ecca10,engine/CQuestManager.h,stlport/fable_algorithm.h	naming	done	C_SHARED_1B landed c722b86e75
+2026-12-28	C	005b43a2	naming	claimed	C_GETSUBDEF_1: its copy of GetSubDef, after C_SHARED_1B
+2026-12-28	C	005b157d,005b19c0	naming	claimed	next kit of the second machine: comment of 0x005B157D (its caller is 0x005B1E42), real name of 0x005B19C0

@@ -1,0 +1,17 @@
+addr       parity           behav  name
+0081e960   RELOCATION_MATCH PASS   GetScriptedMapBrush
+00825440   RELOCATION_MATCH PASS   SetSizeZAt
+
+WINS: 2
+  0081e960 RELOCATION_MATCH CMap::?GetScriptedMapBrush@CMap@@QAEAAVCScriptedMapBrush@@ABVCCharString@@@Z
+  00825440 RELOCATION_MATCH CHeightMap::?SetSizeZAt@CHeightMap@@AAEXABVC2DCoordI@@M@Z
+addr       parity           behav  name
+0081e9f0   RELOCATION_MATCH PASS   PeekScriptedMapBrush
+
+WINS: 1
+  0081e9f0 RELOCATION_MATCH CMap::?PeekScriptedMapBrush@CMap@@QBEABVCScriptedMapBrush@@ABVCCharString@@@Z
+addr       parity           behav  name
+00820c90   RELOCATION_MATCH PASS   ApplyAllScriptedMapBrushes
+
+WINS: 1
+  00820c90 RELOCATION_MATCH CMap::?ApplyAllScriptedMapBrushes@CMap@@QAEXXZ

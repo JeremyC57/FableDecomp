@@ -1,0 +1,1699 @@
++#pragma comment(linker, "/alternatename:?RenderSnowBox@CEngineWeatherRenderer@@AAEXABVC3DVector@@@Z=_Unexpected")
++#pragma comment(linker, "/alternatename:?GPDisplayManager@NEngineInternal@@3PAVCDisplayManager@@A=_Unexpected")
++#pragma comment(linker, "/alternatename:?GPEngineEnvironment@NEngineInternal@@3PAVCEngineEnvironment@@A=_Unexpected")
++
++extern "C" void Unexpected() { std::printf("FAIL unexpected call\n"); std::exit(2); }
++class CEngineCamera; namespace NEngineInternal { CEngineCamera* GPCamera; }
++extern "C" int __fastcall ToCamera(const void* renderer, int, const float* pos, float radius);
++static int g_bad;
++static void Bad(const char* what, long a, long b) { if (g_bad++ < 12) std::printf("%s (%ld, %ld)\n", what, a, b); }
++static bool Near(double a, double b, double limit) { double d = a > b ? a - b : b - a; double m = b < 0 ? -b : b; return d <= limit * (1.0 + m); }
++static unsigned long g_weather[0x1328 / 4];
++static float* Setting(long offset) { return (float*)((char*)g_weather + 0x114 + offset); }
++static unsigned long g_camera[0x228 / 4]; static float g_pos[3]; static bool g_answer; static int g_calls;
++extern "C" bool __fastcall ClipBox(const void* camera, int, const float* box)
++{
++    const float* span = Setting(0xc0); ++g_calls; if (camera != g_camera) Bad("camera", 0, 0);
++    for (int i = 0; i < 12; ++i) if (box[i] != (i > 8 ? g_pos[i - 9] : i % 4 == 0 ? span[i / 4] : 0.0f)) Bad("box matrix", i, 0);
++    return g_answer;
+ }
+-#undef WEATHER_MIN
+-
+-
+-
+-#include <stdio.h>
+-#include <string.h>
+-static int bad,calls;static bool clipResult;
+-static CWeatherCameraMethods* expectedCamera;
+-static CWeatherVector expectedSpan,expectedPos;
+-CWeatherCameraMethods* gWeatherCamera;
+-bool CWeatherCameraMethods::ClipBox(const CWeatherMatrix& m)const{
+- ++calls;if(this!=expectedCamera||m.XX!=expectedSpan.X||m.YY!=expectedSpan.Y||m.ZZ!=expectedSpan.Z||m.PX!=expectedPos.X||m.PY!=expectedPos.Y||m.PZ!=expectedPos.Z||m.XY||m.XZ||m.YX||m.YZ||m.ZX||m.ZY)bad=1;return clipResult;
++static void Run(float sx, float sy, float sz, float distance, float radius, bool answer, int want, int calls)
++{
++    NEngineInternal::GPCamera = (CEngineCamera*)g_camera; float span[3] = { sx, sy, sz }, pos[3] = { 10.0f, 20.0f, 30.0f }, at[3] = { 10.0f + distance, 20.0f, 30.0f };
++    std::memcpy(Setting(0xc0), span, sizeof span); std::memcpy(g_camera + 0x54 / 4, at, sizeof at); std::memcpy(g_pos, pos, sizeof pos); g_answer = answer; g_calls = 0;
++    int got = ToCamera(g_weather, 0, pos, radius); if (got != want || g_calls != calls) Bad("answer, calls", got, g_calls);
++    if (std::memcmp(Setting(0xc0), span, sizeof span)) Bad("settings changed", 0, 0);
+ }
+-static void Run(float sx,float sy,float sz,float distance,float range,bool visible,int expected,int wantedCalls){
+- CWeatherRendererMethods renderer;CWeatherCameraMethods camera;
+- CWeatherVector span={sx,sy,sz},p={10,20,30},cp={10+distance,20,30};
+- memcpy(renderer.Settings+192,&span,sizeof(span));memcpy(camera.CameraDesc+64,&cp,sizeof(cp));
+- expectedSpan=span;expectedPos=p;expectedCamera=&camera;gWeatherCamera=&camera;clipResult=visible;calls=0;
+- if(renderer.ClipBoxToCamera(p,range)!=expected||calls!=wantedCalls)bad=1;
+- CWeatherVector after;memcpy(&after,renderer.Settings+192,sizeof(after));if(memcmp(&after,&span,sizeof(after)))bad=1;
++
++int main()
++{
++    Run(2, 4, 6, 8, 6, true, 0, 1); Run(4, 2, 6, 8, 5.9f, true, 1, 0); Run(4, 6, 2, 8, 6, false, 1, 1); Run(2, 4, 6, 0, 0, true, 0, 1); Run(-2, 4, 6, 0, 1, true, 1, 0); Run(4, 4, 4, 7, 3, true, 0, 1);
++    unsigned long bits = 0x7fc00000; float none; std::memcpy(&none, &bits, 4); Run(2, 4, 6, 8, none, true, 1, 0); Run(2, 4, none, 8, 100, true, 1, 0); Run(2, 4, 6, none, 100, true, 1, 0);
++    float pos[3] = { 1.0f, 2.0f, 3.0f }, at[3] = { 3.0f, 5.0f, 9.0f }; std::memcpy(g_camera + 0x54 / 4, at, sizeof at); std::memcpy(g_pos, pos, sizeof pos); Setting(0xc0)[0] = Setting(0xc0)[1] = Setting(0xc0)[2] = 1.0f; g_answer = true;
++    if (ToCamera(g_weather, 0, pos, 6.0f) != 0 || ToCamera(g_weather, 0, pos, 5.99f) != 1) Bad("seven away in three directions", 0, 0);
++    if (g_bad) { std::printf("00b51f60_TEST FAIL\n"); return 1; }
++    std::printf("00b51f60_TEST PASS\n"); return 0;
+ }
+-int main(){
+- Run(2,4,6,8,6,true,0,1); // equality accepted; minimum X
+- Run(4,2,6,8,5.9f,true,1,0); // minimum Y, outside
+- Run(4,6,2,8,6,false,1,1); // minimum Z, frustum rejected
+- Run(2,4,6,0,0,true,0,1);
+- Run(-2,4,6,0,1,true,1,0);
+- Run(4,4,4,7,3,true,0,1);
+- unsigned int nanBits=0x7fc00000U;float nanValue;memcpy(&nanValue,&nanBits,4);
+- Run(2,4,6,8,nanValue,true,1,0);
+- Run(2,4,nanValue,8,100,true,1,0);
+- Run(2,4,6,nanValue,100,true,1,0);
+- printf("00b51f60_TEST %s\n",bad?"FAIL":"PASS");return bad;
+-}
+\ No newline at end of file
+diff --git a/rebuild/tests/00/b5/CEngineWeatherRenderer_ClipBoxToWeatherMaskSphere_00b52090_test.cpp b/rebuild/tests/00/b5/CEngineWeatherRenderer_ClipBoxToWeatherMaskSphere_00b52090_test.cpp
+index 1ff3a5e..cb88b8c 100644
+--- a/rebuild/tests/00/b5/CEngineWeatherRenderer_ClipBoxToWeatherMaskSphere_00b52090_test.cpp
++++ b/rebuild/tests/00/b5/CEngineWeatherRenderer_ClipBoxToWeatherMaskSphere_00b52090_test.cpp
+@@ -1,36 +1,52 @@
+-// Behaviour test for 0x00b52090 CEngineWeatherRenderer::ClipBoxToWeatherMaskSphere
++// Behaviour test for 0x00B52090, CEngineWeatherRenderer::ClipBoxToWeatherMaskSphere. It links the row's object.
++// Three mask spheres and the sphere of the box: inside each one, outside all, and exactly on the edge, which is outside.
+ #include <cstdio>
+-#include <cmath>
+-class C3DVector { public:
+-    float x, y, z;
+-    C3DVector(float ax, float ay, float az) : x(ax), y(ay), z(az) {}
+-    C3DVector operator-(const C3DVector& o) const { return C3DVector(x - o.x, y - o.y, z - o.z); }
+-    float Length() const { return (float)std::sqrt(x * x + y * y + z * z); }
+-};
+-class C3DBoundingSphere { public: C3DVector Centre; float Radius; C3DVector GetCentre() const { return Centre; } };
+-class CWeatherMask { public: C3DBoundingSphere BSphere; };
+-class CEngineWeatherRenderer { public:
+-    CWeatherMask WeatherMaskList[3]; float m_boxRadiusSquared;
+-    float GetBoxBoundingSphereRadiusSquared() { return m_boxRadiusSquared; }
+-    long ClipBoxToWeatherMaskSphere(const C3DVector& point)
+-    {
+-        float boxRadius = (float)std::sqrt(GetBoxBoundingSphereRadiusSquared());
+-        for (long i = 0; i < 3; ++i) {
+-            const C3DBoundingSphere& sphere = WeatherMaskList[i].BSphere;
+-            if ((point - sphere.GetCentre()).Length() < boxRadius + sphere.Radius) return 1;
+-        }
+-        return 0;
+-    }
+-};
++#include <cstdlib>
++#include <cstring>
++
++#pragma comment(linker, "/alternatename:@ToMasks@12=?ClipBoxToWeatherMaskSphere@CEngineWeatherRenderer@@ABE?AW4EWeatherBoxVisible@1@ABVC3DVector@@@Z")
++#pragma comment(linker, "/alternatename:?GetBoxBoundingSphereRadiusSquared@CEngineWeatherRenderer@@ABEMXZ=@RadiusSquared@4")
++#pragma comment(linker, "/alternatename:?ListInsert@CResource@@AAEXPAV1@0@Z=_Unexpected")
++#pragma comment(linker, "/alternatename:?ListRemove@CResource@@AAEXXZ=_Unexpected")
++#pragma comment(linker, "/alternatename:?StateManager@CRenderStateCaptureBlock@@0PAVCRenderStateManager@@A=_Unexpected")
++#pragma comment(linker, "/alternatename:?RestoreCaptureBlock@CRenderStateManager@@QAEXXZ=_Unexpected")
++#pragma comment(linker, "/alternatename:?ClipBox@CEngineCamera@@QBE_NABVCMatrix3x4@@@Z=_Unexpected")
++#pragma comment(linker, "/alternatename:?GPCamera@NEngineInternal@@3PAVCEngineCamera@@A=_Unexpected")
++#pragma comment(linker, "/alternatename:?SetUserVertexShaderConstant@CShaderRenderManager@@QAEXKABVC3DVector@@M@Z=_Unexpected")
++#pragma comment(linker, "/alternatename:?SetUserVertexShaderConstant@CShaderRenderManager@@QAEXKMMMM@Z=_Unexpected")
++#pragma comment(linker, "/alternatename:?GPShaderRenderManager@NEngineInternal@@3PAVCShaderRenderManager@@A=_Unexpected")
++#pragma comment(linker, "/alternatename:_malloc=_Unexpected")
++#pragma comment(linker, "/alternatename:?Uninitialise@CGraphicFrameData@@QAEXXZ=_Unexpected")
++#pragma comment(linker, "/alternatename:?GPEngineWorldMap@NEngineInternal@@3PAVCEngineWorldMap@@A=_Unexpected")
++#pragma comment(linker, "/alternatename:?InternalGetFrameForcedLoading@CGraphicInfoFrame@@ABE_NK@Z=_Unexpected")
++#pragma comment(linker, "/alternatename:??0CFrameData@CGraphicInfoFrame@@QAE@PBV1@@Z=_Unexpected")
++#pragma comment(linker, "/alternatename:?BeginLoading@CFrameData@CGraphicInfoFrame@@QAEXKK@Z=_Unexpected")
++#pragma comment(linker, "/alternatename:?RenderRainBox@CEngineWeatherRenderer@@AAEXABVC3DVector@@@Z=_Unexpected")
++#pragma comment(linker, "/alternatename:?ApplyVertexShader@CShaderRenderManager@@QAEXABVCVertexShader@@_N@Z=_Unexpected")
++#pragma comment(linker, "/alternatename:?ApplyPixelShader@CShaderRenderManager@@QAEXABVCPixelShader@@@Z=_Unexpected")
++#pragma comment(linker, "/alternatename:?GPRenderManager@NEngineInternal@@3PAVCRenderManager@@A=_Unexpected")
++#pragma comment(linker, "/alternatename:?GetVolumeTexture@CGraphicInfo@@QBE_NPAPAVCVolumeTexture@@K@Z=_Unexpected")
++#pragma comment(linker, "/alternatename:?GPEnvironmentDef@NEngineInternal@@3PBVCEnvironmentDef@@B=_Unexpected")
++#pragma comment(linker, "/alternatename:?GPResourceManager@NEngineInternal@@3PAVCEngineResourceManager@@A=_Unexpected")
++#pragma comment(linker, "/alternatename:?RenderSnowBox@CEngineWeatherRenderer@@AAEXABVC3DVector@@@Z=_Unexpected")
++#pragma comment(linker, "/alternatename:?GPDisplayManager@NEngineInternal@@3PAVCDisplayManager@@A=_Unexpected")
++#pragma comment(linker, "/alternatename:?GPEngineEnvironment@NEngineInternal@@3PAVCEngineEnvironment@@A=_Unexpected")
++
++extern "C" void Unexpected() { std::printf("FAIL unexpected call\n"); std::exit(2); }
++extern "C" int __fastcall ToMasks(const void* renderer, int, const float* pos);
++static int g_bad;
++static void Bad(const char* what, long a, long b) { if (g_bad++ < 12) std::printf("%s (%ld, %ld)\n", what, a, b); }
++static bool Near(double a, double b, double limit) { double d = a > b ? a - b : b - a; double m = b < 0 ? -b : b; return d <= limit * (1.0 + m); }
++static unsigned long g_weather[0x1328 / 4];
++static int g_asked;
++extern "C" float __fastcall RadiusSquared(const void* renderer) { if (renderer != g_weather) Bad("renderer", 0, 0); ++g_asked; return 4.0f; }
++
+ int main()
+ {
+-    CWeatherMask m0 = { { C3DVector(0, 0, 0), 1.0f } }, m1 = { { C3DVector(100, 0, 0), 5.0f } }, m2 = { { C3DVector(0, 50, 0), 2.0f } };
+-    CEngineWeatherRenderer r = { { m0, m1, m2 }, 4.0f };   // box radius 2
+-    bool ok = r.ClipBoxToWeatherMaskSphere(C3DVector(2.5f, 0, 0)) == 1      // inside mask 0 (1 + 2)
+-           && r.ClipBoxToWeatherMaskSphere(C3DVector(106, 0, 0)) == 1       // inside mask 1 (5 + 2)
+-           && r.ClipBoxToWeatherMaskSphere(C3DVector(0, 54.5f, 0)) == 0     // outside mask 2 (2 + 2)
+-           && r.ClipBoxToWeatherMaskSphere(C3DVector(0, 0, 3.0f)) == 0;     // exactly on the edge is outside
+-    if (!ok) { std::printf("00b52090_TEST FAIL\n"); return 1; }
+-    std::printf("00b52090_TEST PASS\n");
+-    return 0;
+-}
+\ No newline at end of file
++    static const float mask[3][4] = { { 0, 0, 0, 1 }, { 100, 0, 0, 5 }, { 0, 50, 0, 2 } }; for (int m = 0; m < 3; ++m) std::memcpy((char*)g_weather + 0x66c + 0x5c * m, mask[m], 16);
++    static const float at[][4] = { { 2.5f, 0, 0, 1 }, { 106, 0, 0, 1 }, { 0, 54.5f, 0, 0 }, { 0, 0, 3, 0 }, { 0, 0, 2.99f, 1 }, { 0, 46.01f, 0, 1 }, { 0, 46, 0, 0 }, { 93, 0, 0, 0 }, { 93.01f, 0, 0, 1 }, { 100, 4, 5, 1 }, { 100, 5, 5, 0 }, { -2, -2, -2, 0 }, { 50, 50, 50, 0 } };
++    for (int i = 0; i < (int)(sizeof at / sizeof at[0]); ++i) if (ToMasks(g_weather, 0, at[i]) != (int)at[i][3]) Bad("position", i, 0);
++    if (g_asked != 13) Bad("radius asked", g_asked, 13);
++    if (g_bad) { std::printf("00b52090_TEST FAIL\n"); return 1; }
++    std::printf("00b52090_TEST PASS\n"); return 0;
++}
+diff --git a/rebuild/tests/00/b5/CEngineWeatherRenderer_SetCommonParticleShaderConstants_00b52160_test.cpp b/rebuild/tests/00/b5/CEngineWeatherRenderer_SetCommonParticleShaderConstants_00b52160_test.cpp
+index 6b36ea4..8a0ae80 100644
+--- a/rebuild/tests/00/b5/CEngineWeatherRenderer_SetCommonParticleShaderConstants_00b52160_test.cpp
++++ b/rebuild/tests/00/b5/CEngineWeatherRenderer_SetCommonParticleShaderConstants_00b52160_test.cpp
+@@ -1,64 +1,75 @@
+-// CEngineWeatherRenderer::SetCommonParticleShaderConstants(long*) -- upload span and three clipping masks.
+-// Retail 00b52160, 235 bytes. Shared PDB layout agrees: Settings+0xc0=ParticleBoxSpan;
+-// WeatherMaskList+0x28=InvTransform. Calls 00989b00 four-float and 00989a60 vector shader setters.
+-#ifdef _MSC_VER
+-#include "engine/CEngineWeatherRenderer.h"
+-#else
+-class CEngineWeatherRenderer { public: unsigned char Settings[0x558],WeatherMaskList[0x114]; };
+-#endif
+-class C3DVector { public: float X,Y,Z; };
+-class CWeatherMask { public: C3DVector Center; float Radius; C3DVector MinCoord,MaxCoord; float InvTransform[4][3]; float Scale; };
+-class CShaderRenderManager { public:
+- void SetVertexShaderConstant(long,float,float,float,float); // 0x00989b00
+- void SetVertexShaderConstant(long,const C3DVector&,float); // 0x00989a60
+-};
+-extern CShaderRenderManager* gShaderRenderManager; // 0x01436e14
+-struct WeatherRendererMethods : CEngineWeatherRenderer { void SetCommonParticleShaderConstants(long*); };
+-void WeatherRendererMethods::SetCommonParticleShaderConstants(long* index) {
+- C3DVector& span=*reinterpret_cast<C3DVector*>(Settings+0xc0);
+- gShaderRenderManager->SetVertexShaderConstant((*index)++,span.X,span.Y,span.Z,8388608.0f);
+- CWeatherMask* mask=reinterpret_cast<CWeatherMask*>(WeatherMaskList);
+- for(int n=3;n;--n,++mask) {
+-  gShaderRenderManager->SetVertexShaderConstant((*index)++,mask->InvTransform[0][0],mask->InvTransform[1][0],mask->InvTransform[2][0],mask->InvTransform[3][0]);
+-  gShaderRenderManager->SetVertexShaderConstant((*index)++,mask->InvTransform[0][1],mask->InvTransform[1][1],mask->InvTransform[2][1],mask->InvTransform[3][1]);
+-  gShaderRenderManager->SetVertexShaderConstant((*index)++,mask->InvTransform[0][2],mask->InvTransform[1][2],mask->InvTransform[2][2],mask->InvTransform[3][2]);
+-  gShaderRenderManager->SetVertexShaderConstant((*index)++,mask->MinCoord,0.0f);
+-  gShaderRenderManager->SetVertexShaderConstant((*index)++,mask->MaxCoord,0.0f);
+- }
++// Behaviour test for 0x00B52160, CEngineWeatherRenderer::SetCommonParticleShaderConstants. It links the row's object.
++// Sixteen constants from the given index on: the span, then for each mask three columns of its transform and the two corners of its box. A second run changes the manager,
++// the index and a mask during the first call: all are read again for each constant.
++#include <cstdio>
++#include <cstdlib>
++#include <cstring>
++
++#pragma comment(linker, "/alternatename:@Common@12=?SetCommonParticleShaderConstants@CEngineWeatherRenderer@@AAEXAAJ@Z")
++#pragma comment(linker, "/alternatename:?SetUserVertexShaderConstant@CShaderRenderManager@@QAEXKMMMM@Z=@SetFloats@28")
++#pragma comment(linker, "/alternatename:?SetUserVertexShaderConstant@CShaderRenderManager@@QAEXKABVC3DVector@@M@Z=@SetVector@20")
++#pragma comment(linker, "/alternatename:?ListInsert@CResource@@AAEXPAV1@0@Z=_Unexpected")
++#pragma comment(linker, "/alternatename:?ListRemove@CResource@@AAEXXZ=_Unexpected")
++#pragma comment(linker, "/alternatename:?StateManager@CRenderStateCaptureBlock@@0PAVCRenderStateManager@@A=_Unexpected")
++#pragma comment(linker, "/alternatename:?RestoreCaptureBlock@CRenderStateManager@@QAEXXZ=_Unexpected")
++#pragma comment(linker, "/alternatename:?ClipBox@CEngineCamera@@QBE_NABVCMatrix3x4@@@Z=_Unexpected")
++#pragma comment(linker, "/alternatename:?GPCamera@NEngineInternal@@3PAVCEngineCamera@@A=_Unexpected")
++#pragma comment(linker, "/alternatename:?GetBoxBoundingSphereRadiusSquared@CEngineWeatherRenderer@@ABEMXZ=_Unexpected")
++#pragma comment(linker, "/alternatename:_malloc=_Unexpected")
++#pragma comment(linker, "/alternatename:?Uninitialise@CGraphicFrameData@@QAEXXZ=_Unexpected")
++#pragma comment(linker, "/alternatename:?GPEngineWorldMap@NEngineInternal@@3PAVCEngineWorldMap@@A=_Unexpected")
++#pragma comment(linker, "/alternatename:?InternalGetFrameForcedLoading@CGraphicInfoFrame@@ABE_NK@Z=_Unexpected")
++#pragma comment(linker, "/alternatename:??0CFrameData@CGraphicInfoFrame@@QAE@PBV1@@Z=_Unexpected")
++#pragma comment(linker, "/alternatename:?BeginLoading@CFrameData@CGraphicInfoFrame@@QAEXKK@Z=_Unexpected")
++#pragma comment(linker, "/alternatename:?RenderRainBox@CEngineWeatherRenderer@@AAEXABVC3DVector@@@Z=_Unexpected")
++#pragma comment(linker, "/alternatename:?ApplyVertexShader@CShaderRenderManager@@QAEXABVCVertexShader@@_N@Z=_Unexpected")
++#pragma comment(linker, "/alternatename:?ApplyPixelShader@CShaderRenderManager@@QAEXABVCPixelShader@@@Z=_Unexpected")
++#pragma comment(linker, "/alternatename:?GPRenderManager@NEngineInternal@@3PAVCRenderManager@@A=_Unexpected")
++#pragma comment(linker, "/alternatename:?GetVolumeTexture@CGraphicInfo@@QBE_NPAPAVCVolumeTexture@@K@Z=_Unexpected")
++#pragma comment(linker, "/alternatename:?GPEnvironmentDef@NEngineInternal@@3PBVCEnvironmentDef@@B=_Unexpected")
++#pragma comment(linker, "/alternatename:?GPResourceManager@NEngineInternal@@3PAVCEngineResourceManager@@A=_Unexpected")
++#pragma comment(linker, "/alternatename:?RenderSnowBox@CEngineWeatherRenderer@@AAEXABVC3DVector@@@Z=_Unexpected")
++#pragma comment(linker, "/alternatename:?GPDisplayManager@NEngineInternal@@3PAVCDisplayManager@@A=_Unexpected")
++#pragma comment(linker, "/alternatename:?GPEngineEnvironment@NEngineInternal@@3PAVCEngineEnvironment@@A=_Unexpected")
++
++extern "C" void Unexpected() { std::printf("FAIL unexpected call\n"); std::exit(2); }
++class CShaderRenderManager; namespace NEngineInternal { CShaderRenderManager* GPShaderRenderManager; }
++extern "C" void __fastcall Common(void* renderer, int, long* index);
++static int g_bad;
++static void Bad(const char* what, long a, long b) { if (g_bad++ < 12) std::printf("%s (%ld, %ld)\n", what, a, b); }
++static bool Near(double a, double b, double limit) { double d = a > b ? a - b : b - a; double m = b < 0 ? -b : b; return d <= limit * (1.0 + m); }
++static unsigned long g_weather[0x1328 / 4];
++static float* Setting(long offset) { return (float*)((char*)g_weather + 0x114 + offset); }
++struct Constant { const void* Manager; long Index; float V[4]; };
++static Constant g_constants[80]; static int g_count; static void OnConstant();
++extern "C" void __fastcall SetFloats(void* manager, int, unsigned long index, float x, float y, float z, float w) { Constant c = { manager, (long)index, { x, y, z, w } }; if (g_count < 80) g_constants[g_count++] = c; OnConstant(); }
++extern "C" void __fastcall SetVector(void* manager, int edx, unsigned long index, const float* v, float w) { SetFloats(manager, edx, index, v[0], v[1], v[2], w); }
++static void Want(int at, long index, double x, double y, double z, double w)
++{
++    const Constant& c = g_constants[at]; if (at >= g_count || c.Index != index || !Near(c.V[0], x, 1e-5) || !Near(c.V[1], y, 1e-5) || !Near(c.V[2], z, 1e-5) || !Near(c.V[3], w, 1e-5)) Bad("constant", at, index);
++}
++static float* Mask(int m) { return (float*)((char*)g_weather + 0x66c + 0x5c * m); }      // sphere, two box corners, 4 x 3 inverse transform
++static void FillMasks() { for (int m = 0; m < 3; ++m) for (int i = 4; i < 22; ++i) Mask(m)[i] = (float)(1000 * m + 10 * i + 1); }
++static void WantCommon(int at, long index)
++{
++    const float* span = Setting(0xc0); Want(at++, index++, span[0], span[1], span[2], 8388608.0);
++    for (int m = 0; m < 3; ++m) { const float* v = Mask(m); for (int c = 0; c < 3; ++c) Want(at++, index++, v[10 + c], v[13 + c], v[16 + c], v[19 + c]); Want(at++, index++, v[4], v[5], v[6], 0.0); Want(at++, index++, v[7], v[8], v[9], 0.0); }
++}
++static unsigned long g_managers[2]; static long g_index = 7; static bool g_live;
++static void OnConstant()
++{
++    if (g_index != g_constants[g_count - 1].Index + 1) Bad("index counted after the call", g_index, 0);
++    if (g_live && g_count == 1) { g_index += 10; NEngineInternal::GPShaderRenderManager = (CShaderRenderManager*)(g_managers + 1); Mask(0)[17] = -7.0f; }
+ }
+ 
+-#include <cstdio>
+-#include <cstddef>
+-struct Upload { long Index; float Values[4]; };
+-static Upload uploads[16]; static int count;
+-CShaderRenderManager manager,otherManager; CShaderRenderManager* gShaderRenderManager=&manager;
+-static bool liveMode,liveOK=true;static long* activeIndex;static CWeatherMask* activeMasks;
+-void CShaderRenderManager::SetVertexShaderConstant(long i,float x,float y,float z,float w) {
+- if(liveMode){liveOK=liveOK&&this==(count==0?&manager:&otherManager)&&*activeIndex==i+1;
+- if(count==0){*activeIndex+=10;gShaderRenderManager=&otherManager;activeMasks[0].InvTransform[2][1]=-7.0f;}}
+- uploads[count].Index=i; uploads[count].Values[0]=x;uploads[count].Values[1]=y;uploads[count].Values[2]=z;uploads[count].Values[3]=w;++count;
++int main()
++{
++    float* span = Setting(0xc0); span[0] = 11.0f; span[1] = -22.0f; span[2] = 33.0f; FillMasks(); NEngineInternal::GPShaderRenderManager = (CShaderRenderManager*)g_managers;
++    Common(g_weather, 0, &g_index); if (g_count != 16 || g_index != 23) Bad("count, index", g_count, g_index); WantCommon(0, 7);
++    for (int i = 0; i < g_count; ++i) if (g_constants[i].Manager != g_managers) Bad("manager", i, 0);
++    g_live = true; g_count = 0; g_index = 7; Common(g_weather, 0, &g_index); if (g_count != 16 || g_index != 33) Bad("second run: count, index", g_count, g_index);
++    for (int k = 0; k < g_count; ++k) if (g_constants[k].Index != (k ? 17 + k : 7) || g_constants[k].Manager != (k ? g_managers + 1 : g_managers)) Bad("second run", k, g_constants[k].Index);
++    if (g_constants[2].V[2] != -7.0f) Bad("second run: changed mask", 0, 0);
++    if (g_bad) { std::printf("00b52160_TEST FAIL\n"); return 1; }
++    std::printf("00b52160_TEST PASS\n"); return 0;
+ }
+-void CShaderRenderManager::SetVertexShaderConstant(long i,const C3DVector& v,float w) {SetVertexShaderConstant(i,v.X,v.Y,v.Z,w);}
+-int main(){
+- WeatherRendererMethods r; C3DVector& span=*reinterpret_cast<C3DVector*>(r.Settings+0xc0);span.X=11;span.Y=-22;span.Z=33;
+- CWeatherMask* masks=reinterpret_cast<CWeatherMask*>(r.WeatherMaskList);
+- for(int m=0;m<3;++m){
+-  masks[m].MinCoord.X=100+m;masks[m].MinCoord.Y=200+m;masks[m].MinCoord.Z=300+m;
+-  masks[m].MaxCoord.X=400+m;masks[m].MaxCoord.Y=500+m;masks[m].MaxCoord.Z=600+m;
+-  for(int row=0;row<4;++row)for(int col=0;col<3;++col)masks[m].InvTransform[row][col]=float(1000*m+10*row+col);
+- }
+- long index=7;r.SetCommonParticleShaderConstants(&index);
+- bool ok=count==16&&index==23;
+- for(int k=0;k<16;++k)ok=ok&&uploads[k].Index==7+k;
+- ok=ok&&uploads[0].Values[0]==11&&uploads[0].Values[1]==-22&&uploads[0].Values[2]==33&&uploads[0].Values[3]==8388608.0f;
+- for(int m=0;m<3;++m){for(int col=0;col<3;++col)for(int row=0;row<4;++row)ok=ok&&uploads[1+5*m+col].Values[row]==float(1000*m+10*row+col);
+- for(int j=0;j<3;++j){ok=ok&&uploads[4+5*m].Values[j]==float(100*(j+1)+m);ok=ok&&uploads[5+5*m].Values[j]==float(100*(j+4)+m);}ok=ok&&uploads[4+5*m].Values[3]==0&&uploads[5+5*m].Values[3]==0;}
+-#ifdef _MSC_VER
+- ok=ok&&offsetof(CEngineWeatherRenderer,Settings)==0x114&&offsetof(CEngineWeatherRenderer,WeatherMaskList)==0x66c;
+-#endif
+- ok=ok&&sizeof(CWeatherMask)==92&&offsetof(CWeatherMask,MinCoord)==0x10&&offsetof(CWeatherMask,MaxCoord)==0x1c&&offsetof(CWeatherMask,InvTransform)==0x28;
+- count=0;index=7;activeIndex=&index;activeMasks=masks;liveMode=true;r.SetCommonParticleShaderConstants(&index);
+- ok=ok&&liveOK&&count==16&&index==33&&uploads[0].Index==7&&uploads[2].Values[2]==-7.0f;
+- for(int k=1;k<16;++k)ok=ok&&uploads[k].Index==17+k;
+- std::printf("00b52160_TEST %s\n",ok?"PASS":"FAIL");return ok?0:1;
+-}
+\ No newline at end of file
+diff --git a/rebuild/tests/00/b5/CEngineWeatherRenderer_ClipBoxToLandscape_00b52dd0_test.cpp b/rebuild/tests/00/b5/CEngineWeatherRenderer_ClipBoxToLandscape_00b52dd0_test.cpp
+index d8eb67b..10a8c07 100644
+--- a/rebuild/tests/00/b5/CEngineWeatherRenderer_ClipBoxToLandscape_00b52dd0_test.cpp
++++ b/rebuild/tests/00/b5/CEngineWeatherRenderer_ClipBoxToLandscape_00b52dd0_test.cpp
+@@ -1,172 +1,169 @@
+-// Behaviour test for 0x00B52DD0 CEngineWeatherRenderer::ClipBoxToLandscape (self-contained host model; plain C++98, no engine headers).
+-// Models: the world map's 32x32-cell index grid (CEngineWorldMap::GetMap(x, y)), the edge-sharing CEngineWorldMap::MapHasDataAtPoint
+-// ((x, y), (x - 1, y), (x, y - 1), (x - 1, y - 1)), CEngineWorldMap::PeekLandscapeHeight over CEngineMap::PeekLandscapeHeight (own cell,
+-// else the neighbouring map that holds the cell, else the clamped edge cell; heights quantised to 1/128), the GFFloatToLongFloor /
+-// GFFloatToLongCeil corner cells, and the four-corner test: VISIBLE (0) as soon as one corner has no map data or its landscape lies
+-// below the box top, CLIPPED (1) when all four corners are at or above it.
++// Behaviour test for 0x00B52DD0, CEngineWeatherRenderer::ClipBoxToLandscape. It links the row's object.
++// Boxes inside one map, across the edge of two maps, across the corner of four maps, half off and wholly off the maps, above and below the ground; one low corner or
++// one corner without data is enough to show a box. Then 24000 boxes in twelve arrangements of the maps against exact arithmetic, whole and broken positions.
+ #include <cstdio>
+-#include <cmath>
++#include <cstdlib>
++#include <cstring>
+ 
+-struct GameMap {
+-    float Base, SlopeX, SlopeY;
+-    long Calls;
+-    GameMap(float base, float sx, float sy) : Base(base), SlopeX(sx), SlopeY(sy), Calls(0) {}
+-    virtual ~GameMap() {}
+-    virtual float DrawBlockGetSizeZAt(unsigned long x, unsigned long y, float scale)
+-    {
+-        ++Calls;
+-        return (Base + SlopeX * (float)x + SlopeY * (float)y) * scale;
+-    }
+-};
+-
+-struct WorldMap;
+-static WorldMap* g_world = 0;
++#pragma comment(linker, "/alternatename:@ToGround@12=?ClipBoxToLandscape@CEngineWeatherRenderer@@ABE?AW4EWeatherBoxVisible@1@ABVC3DVector@@@Z")
++#pragma comment(linker, "/alternatename:?ListInsert@CResource@@AAEXPAV1@0@Z=_Unexpected")
++#pragma comment(linker, "/alternatename:?ListRemove@CResource@@AAEXXZ=_Unexpected")
++#pragma comment(linker, "/alternatename:?StateManager@CRenderStateCaptureBlock@@0PAVCRenderStateManager@@A=_Unexpected")
++#pragma comment(linker, "/alternatename:?RestoreCaptureBlock@CRenderStateManager@@QAEXXZ=_Unexpected")
++#pragma comment(linker, "/alternatename:?ClipBox@CEngineCamera@@QBE_NABVCMatrix3x4@@@Z=_Unexpected")
++#pragma comment(linker, "/alternatename:?GPCamera@NEngineInternal@@3PAVCEngineCamera@@A=_Unexpected")
++#pragma comment(linker, "/alternatename:?GetBoxBoundingSphereRadiusSquared@CEngineWeatherRenderer@@ABEMXZ=_Unexpected")
++#pragma comment(linker, "/alternatename:?SetUserVertexShaderConstant@CShaderRenderManager@@QAEXKABVC3DVector@@M@Z=_Unexpected")
++#pragma comment(linker, "/alternatename:?SetUserVertexShaderConstant@CShaderRenderManager@@QAEXKMMMM@Z=_Unexpected")
++#pragma comment(linker, "/alternatename:?GPShaderRenderManager@NEngineInternal@@3PAVCShaderRenderManager@@A=_Unexpected")
++#pragma comment(linker, "/alternatename:_malloc=_Unexpected")
++#pragma comment(linker, "/alternatename:?Uninitialise@CGraphicFrameData@@QAEXXZ=_Unexpected")
++#pragma comment(linker, "/alternatename:?InternalGetFrameForcedLoading@CGraphicInfoFrame@@ABE_NK@Z=_Unexpected")
++#pragma comment(linker, "/alternatename:??0CFrameData@CGraphicInfoFrame@@QAE@PBV1@@Z=_Unexpected")
++#pragma comment(linker, "/alternatename:?BeginLoading@CFrameData@CGraphicInfoFrame@@QAEXKK@Z=_Unexpected")
++#pragma comment(linker, "/alternatename:?RenderRainBox@CEngineWeatherRenderer@@AAEXABVC3DVector@@@Z=_Unexpected")
++#pragma comment(linker, "/alternatename:?ApplyVertexShader@CShaderRenderManager@@QAEXABVCVertexShader@@_N@Z=_Unexpected")
++#pragma comment(linker, "/alternatename:?ApplyPixelShader@CShaderRenderManager@@QAEXABVCPixelShader@@@Z=_Unexpected")
++#pragma comment(linker, "/alternatename:?GPRenderManager@NEngineInternal@@3PAVCRenderManager@@A=_Unexpected")
++#pragma comment(linker, "/alternatename:?GetVolumeTexture@CGraphicInfo@@QBE_NPAPAVCVolumeTexture@@K@Z=_Unexpected")
++#pragma comment(linker, "/alternatename:?GPEnvironmentDef@NEngineInternal@@3PBVCEnvironmentDef@@B=_Unexpected")
++#pragma comment(linker, "/alternatename:?GPResourceManager@NEngineInternal@@3PAVCEngineResourceManager@@A=_Unexpected")
++#pragma comment(linker, "/alternatename:?RenderSnowBox@CEngineWeatherRenderer@@AAEXABVC3DVector@@@Z=_Unexpected")
++#pragma comment(linker, "/alternatename:?GPDisplayManager@NEngineInternal@@3PAVCDisplayManager@@A=_Unexpected")
++#pragma comment(linker, "/alternatename:?GPEngineEnvironment@NEngineInternal@@3PAVCEngineEnvironment@@A=_Unexpected")
+ 
+-static long FloorToLong(float v) { return (long)std::floor((double)v); }   // GFFloatToLongFloor for non-tie inputs
+-static long CeilToLong(float v) { return (long)std::ceil((double)v); }     // GFFloatToLongCeil for non-tie inputs
+-static float Quantise(float h) { return (float)(long)std::floor((double)(h * 128.0f) + 0.5) * (1.0f / 128.0f); }
++extern "C" void Unexpected() { std::printf("FAIL unexpected call\n"); std::exit(2); }
++extern "C" int __fastcall ToGround(const void* renderer, int, const float* pos);
++static int g_bad;
++static void Bad(const char* what, long a, long b) { if (g_bad++ < 12) std::printf("%s (%ld, %ld)\n", what, a, b); }
++static bool Near(double a, double b, double limit) { double d = a > b ? a - b : b - a; double m = b < 0 ? -b : b; return d <= limit * (1.0 + m); }
++static unsigned long g_seed = 1;
++static long Next(long n) { g_seed = g_seed * 1103515245UL + 12345UL; return (long)((g_seed >> 16) & 0x7fff) % n; }
+ 
+-struct Map {
+-    long WorldX, WorldY, Width, Height;
+-    GameMap* Game;
+-    Map(long wx, long wy, long w, long h, GameMap* g) : WorldX(wx), WorldY(wy), Width(w), Height(h), Game(g) {}
+-    bool MapHasDataAtPoint(long x, long y) const
+-    {
+-        if (x < Width && y < Height && x >= 0 && y >= 0)
+-            return Game != 0;
+-        return false;
+-    }
+-    float PeekLandscapeHeight(long x, long y) const;
++// Four maps on a 3 x 2 grid of 32 x 32 cells whose corner is world cell (64, 96): 1 | 2 | none over 3 | 4 | none.
++class CEngineWorldMap; class CDefinitionManager; class CEngineLandscapeRenderer;
++namespace NEngineInternal { CEngineWorldMap* GPEngineWorldMap; const CDefinitionManager* GPDefinitionManager; CEngineLandscapeRenderer* GPLandscapeRenderer; }
++struct Cell { long Height256; long Theme[6]; unsigned char Blend[6]; };          // Height256: 256ths
++struct Game {                                                                  // the object behind the map's draw interface, slots 0 to 9
++    virtual void Slot0() const { Bad("slot 0", 0, 0); }
++    virtual void Slot1() const { Bad("slot 1", 0, 0); }
++    virtual void Slot2() const { Bad("slot 2", 0, 0); }
++    virtual void Slot3() const { Bad("slot 3", 0, 0); }
++    virtual void Slot4() const { Bad("slot 4", 0, 0); }
++    virtual float BlockSizeZ(unsigned long x, unsigned long y, float scale) const { ++Heights; return (float)At((long)x, (long)y).Height256 / 256.0f * scale; }
++    virtual long ThemeAt(long x, long y, long layer) const { ++Themes; Layer = layer; return At(x, y).Theme[layer]; }
++    virtual unsigned char BlendAt(long x, long y, long layer) const { ++Blends; Layer = layer; return At(x, y).Blend[layer]; }
++    virtual void Slot8() const { Bad("slot 8", 0, 0); }
++    virtual void Slot9() const { Bad("slot 9", 0, 0); }
++    const Cell& At(long x, long y) const { if (x < 0 || y < 0 || x >= Width || y >= Height) { Bad("cell off the map", x, y); return Cells[0][0]; } return Cells[y][x]; }
++    long Width, Height; mutable long Heights, Themes, Blends, Layer; Cell Cells[33][33];
+ };
++struct Map { void* Skip0[2]; Game* GameMap; unsigned char Skip1[0x50]; unsigned short Width, Height, WorldX, WorldY; unsigned char Skip2[0x3c]; };
++struct World { void* Skip[3]; short* Grid; long ArrayWidth, ArrayHeight, OffsetX, OffsetY; Map** First; Map** Last; Map** End; };
++struct Theme { unsigned char Skip[0x30]; long WaterType; float WaterHeight; };
++static Game g_games[5]; static Map g_maps[5]; static Map* g_list[5]; static short g_grid[6]; static World g_world; static Theme g_themes[16];
++static unsigned long g_renderer[0x500 / 4]; static unsigned long g_definitions[4]; static long g_lookups;
++extern "C" long __fastcall ClassIndex(const void* self, int, long id) { if (self != g_definitions) Bad("definition manager", id, 0); ++g_lookups; return id > 0 ? id - 100 : 0; }
+ 
+-struct WorldMap {
+-    short* Grid;
+-    long ArrayWidth, ArrayHeight, OffsetX, OffsetY;
+-    Map** List;
+-    Map* GetMap(long x, long y) const
+-    {
+-        if (x < 0 || y < 0 || x >= ArrayWidth * 32 || y >= ArrayHeight * 32)
+-            return 0;
+-        long index = Grid[(y >> 5) * ArrayWidth + (x >> 5)];
+-        if (index <= 0)
+-            return 0;
+-        return List[index];
+-    }
+-    bool MapHasDataAtPoint(long x, long y) const
+-    {
+-        long mapX = x - OffsetX;
+-        long mapY = y - OffsetY;
+-        const Map* map = GetMap(mapX, mapY);
+-        if (map)
+-            return map->MapHasDataAtPoint(x - map->WorldX, y - map->WorldY);
+-        map = GetMap(mapX - 1, mapY);
+-        if (map)
+-            return map->MapHasDataAtPoint(x - map->WorldX, y - map->WorldY);
+-        map = GetMap(mapX, mapY - 1);
+-        if (map)
+-            return map->MapHasDataAtPoint(x - map->WorldX, y - map->WorldY);
+-        map = GetMap(mapX - 1, mapY - 1);
+-        if (map)
+-            return map->MapHasDataAtPoint(x - map->WorldX, y - map->WorldY);
+-        return false;
++static void SetUp(int variant)
++{
++    static const short grid[6] = { 1, 2, 0, 3, 4, -1 };
++    for (int i = 0; i < 6; ++i) g_grid[i] = grid[i];
++    for (int m = 1; m < 5; ++m) {
++        g_maps[m].GameMap = &g_games[m]; g_maps[m].Width = g_maps[m].Height = 32; g_maps[m].WorldX = (unsigned short)(m & 1 ? 64 : 96); g_maps[m].WorldY = (unsigned short)(m < 3 ? 96 : 128); g_list[m] = &g_maps[m];
+     }
+-    float PeekLandscapeHeight(long x, long y) const
+-    {
+-        long mapX = x - OffsetX;
+-        long mapY = y - OffsetY;
+-        const Map* map = GetMap(mapX, mapY);
+-        if (map)
+-            return map->PeekLandscapeHeight(x - map->WorldX, y - map->WorldY);
+-        return 0.0f;
++    g_list[0] = 0; g_maps[3].Width = 20; g_maps[3].Height = 16; g_maps[4].GameMap = 0;
++    switch (variant) {
++    case 1: g_grid[1] = 0; break;                 // no map to the right
++    case 2: g_grid[1] = -1; break;
++    case 3: g_list[2] = 0; break;                 // a number without a map
++    case 4: g_maps[2].Width = 4; break;           // the map to the right does not reach the cell
++    case 5: g_maps[2].Height = 5; break;
++    case 6: g_maps[2].WorldX += 5; break;         // the cell lies left of it, above it
++    case 7: g_maps[2].WorldY += 3; break;
++    case 8: g_maps[2].GameMap = 0; break;
++    case 9: g_maps[1].GameMap = 0; break;         // the map itself has no data
++    case 10: g_maps[1].Width = 20; g_maps[1].Height = 16; break;
++    case 11: g_maps[1].Width = 33; g_maps[1].Height = 33; g_grid[1] = g_grid[3] = g_grid[4] = 0; break;   // one cell more than its grid cells, on the shared edge
+     }
+-};
++    for (int m = 1; m < 5; ++m) { g_games[m].Width = g_maps[m].Width; g_games[m].Height = g_maps[m].Height; }
++    g_world.Grid = g_grid; g_world.ArrayWidth = 3; g_world.ArrayHeight = 2; g_world.OffsetX = 64; g_world.OffsetY = 96; g_world.First = g_list; g_world.Last = g_world.End = g_list + 5;
++    NEngineInternal::GPEngineWorldMap = (CEngineWorldMap*)&g_world; NEngineInternal::GPDefinitionManager = (CDefinitionManager*)g_definitions; NEngineInternal::GPLandscapeRenderer = (CEngineLandscapeRenderer*)g_renderer; g_renderer[0x4b8 / 4] = (unsigned long)g_themes;
++}
++static const int kVariants = 12;
+ 
+-float Map::PeekLandscapeHeight(long x, long y) const
++// Where the value of cell (x, y) of a map comes from: the map itself, the map that holds the cell in the world, or the nearest cell of the map's edge.
++struct Place { const Game* Holder; long X, Y; };
++static bool Holds(const Map* map, long x, long y) { return map && map->GameMap && x >= 0 && y >= 0 && x < map->Width && y < map->Height; }
++static const Map* Owner(long x, long y)
++{
++    x -= 64; y -= 96; if (x < 0 || y < 0 || x >= 96 || y >= 64) return 0;
++    int number = g_grid[y / 32 * 3 + x / 32]; return number > 0 ? g_list[number] : 0;
++}
++static Place Find(const Map* map, long x, long y)
++{
++    Place p = { map->GameMap, x, y }; if (Holds(map, x, y)) return p;
++    long wx = map->WorldX + x, wy = map->WorldY + y; const Map* other = Owner(wx, wy);
++    if (other && Holds(other, wx - other->WorldX, wy - other->WorldY)) { p.Holder = other->GameMap; p.X = wx - other->WorldX; p.Y = wy - other->WorldY; return p; }
++    p.X = x < 0 ? 0 : x >= map->Width ? map->Width - 1 : x; p.Y = y < 0 ? 0 : y >= map->Height ? map->Height - 1 : y; return p;
++}
++static double Snapped(long n) { long q = n >> 1; if ((n & 1) && (q & 1)) ++q; return q / 128.0; }      // 256ths to 128ths, a half to the even neighbour
++static double GroundOf(const Map* map, long x, long y) { Place p = Find(map, x, y); return p.Holder ? Snapped(p.Holder->Cells[p.Y][p.X].Height256) : 0.0; }
++static void Fill(long height_range, long wet_in_100)      // random cells; a dry cell has no theme or one without water
+ {
+-    if (x >= Width || y >= Height || x < 0 || y < 0 || !Game) {
+-        const Map* map = g_world->GetMap(WorldX - g_world->OffsetX + x, WorldY - g_world->OffsetY + y);
+-        if (map) {
+-            long mapY = WorldY - map->WorldY + y;
+-            long mapX = WorldX - map->WorldX + x;
+-            if (mapX < map->Width && mapY < map->Height && mapX >= 0 && mapY >= 0 && map->Game)
+-                return map->PeekLandscapeHeight(WorldX - map->WorldX + x, WorldY - map->WorldY + y);
+-        }
+-        if (x < 0)
+-            x = 0;
+-        else if (x > Width - 1)
+-            x = Width - 1;
+-        if (y < 0)
+-            y = 0;
+-        else if (y > Height - 1)
+-            y = Height - 1;
++    for (int m = 1; m < 5; ++m) for (int y = 0; y < 33; ++y) for (int x = 0; x < 33; ++x) {
++        Cell& c = g_games[m].Cells[y][x]; c.Height256 = Next(height_range) - height_range / 8;
++        bool wet = Next(100) < wet_in_100;
++        for (int l = 0; l < 6; ++l) { c.Theme[l] = Next(5) == 0 ? (Next(2) ? 0 : -3) : wet ? 101 + Next(7) : 101 + Next(2); c.Blend[l] = (unsigned char)(1 + Next(127)); }
+     }
+-    if (Game)
+-        return Quantise(Game->DrawBlockGetSizeZAt(x, y, 1.0f));
+-    return 0.0f;
+ }
+-
+-struct Vec { float X, Y, Z; Vec(float x, float y, float z) : X(x), Y(y), Z(z) {} };
+-
+-// 0 = VISIBLE, 1 = CLIPPED
+-static int ClipBoxToLandscape(const Vec& span, const Vec& pos)
++static void SetThemes()                                   // index 0 is wet, so that a missing test for "no theme" shows; 1, 2 dry; 3 to 5 wet; 6 a type without water; 7 water without a type
++{
++    static const long type[8] = { 3, 0, 0, 1, 2, 8, 7, 0 }; static const float height[8] = { 5.0f, 0.0f, 0.0f, 2.0f, 4.0f, 8.0f, 0.0f, 10.0f };
++    for (int i = 0; i < 8; ++i) { g_themes[i].WaterType = type[i]; g_themes[i].WaterHeight = height[i]; }
++}
++static unsigned long g_weather[0x1328 / 4];
++static float* Setting(long offset) { return (float*)((char*)g_weather + 0x114 + offset); }
++static bool WorldHasData(long x, long y)                  // a cell on the edge of maps belongs to the map at it, else to the one left of it, above it, or both
++{
++    const Map* map = Owner(x, y); if (!map) map = Owner(x - 1, y); if (!map) map = Owner(x, y - 1); if (!map) map = Owner(x - 1, y - 1);
++    return map && Holds(map, x - map->WorldX, y - map->WorldY);
++}
++static long Down(double v) { long n = (long)v; return n > v ? n - 1 : n; }
++static bool Covered(const float* span, const float* pos)  // the ground lies at or above the top of the box in all four corners
+ {
+-    float halfX = span.X * 0.5f, halfY = span.Y * 0.5f, halfZ = span.Z * 0.5f;
+-    float top = pos.Z + halfZ;
+-    for (int corner = 0; corner < 4; ++corner) {
+-        long x = (corner & 2) ? CeilToLong(pos.X + halfX) : FloorToLong(pos.X - halfX);
+-        long y = (corner & 1) ? CeilToLong(pos.Y + halfY) : FloorToLong(pos.Y - halfY);
+-        if (!g_world->MapHasDataAtPoint(x, y) || g_world->PeekLandscapeHeight(x, y) < top)
+-            return 0;
++    for (int c = 0; c < 4; ++c) {
++        long x = c & 2 ? -Down(-((double)pos[0] + span[0] * 0.5)) : Down((double)pos[0] - span[0] * 0.5), y = c & 1 ? -Down(-((double)pos[1] + span[1] * 0.5)) : Down((double)pos[1] - span[1] * 0.5);
++        const Map* map = Owner(x, y); if (!WorldHasData(x, y) || (map ? GroundOf(map, x - map->WorldX, y - map->WorldY) : 0.0) < (double)pos[2] + span[2] * 0.5) return false;
+     }
+-    return 1;
++    return true;
+ }
+ 
+-static int g_fail = 0;
+-static void Check(bool ok, const char* what) { if (!ok) { std::printf("fail: %s\n", what); g_fail = 1; } }
+-
+ int main()
+ {
+-    // Two 32x32-cell maps side by side (grid blocks 0 and 1), a third 16x32 map in block 2 (its right half has no cells), offset 0.
+-    GameMap gameA(10.0f, 0.25f, 0.0f), gameB(30.0f, 0.0f, 0.0f), gameC(5.0f, 0.0f, 0.0f);
+-    Map mapA(0, 0, 32, 32, &gameA), mapB(32, 0, 32, 32, &gameB), mapC(64, 0, 16, 32, &gameC);
+-    Map* list[4] = { 0, &mapA, &mapB, &mapC };
+-    short grid[3] = { 1, 2, 3 };
+-    WorldMap world = { grid, 3, 1, 0, 0, list };
+-    g_world = &world;
+-
+-    // world-map lookups
+-    Check(world.GetMap(-1, 0) == 0 && world.GetMap(0, 32) == 0 && world.GetMap(96, 0) == 0, "GetMap off grid");
+-    Check(world.GetMap(31, 5) == &mapA && world.GetMap(32, 5) == &mapB && world.GetMap(70, 5) == &mapC, "GetMap blocks");
+-    Check(world.MapHasDataAtPoint(5, 5) && world.MapHasDataAtPoint(40, 31), "has data inside");
+-    Check(!world.MapHasDataAtPoint(-1, 5) && !world.MapHasDataAtPoint(5, -1), "no data off grid");
+-    Check(!world.MapHasDataAtPoint(0, 32), "cell y = 32 reaches map A through (x, y - 1) but lies outside its 32 rows");
+-    Check(world.MapHasDataAtPoint(32, 3), "cell x = 32 is map B's first column");
+-    Check(!world.MapHasDataAtPoint(85, 5), "map C right half has no cells, map C again through x - 1");
+-    Check(std::fabs(world.PeekLandscapeHeight(8, 3) - 12.0f) < 1e-4f, "height A");
+-    Check(std::fabs(world.PeekLandscapeHeight(40, 3) - 30.0f) < 1e-4f, "height B");
+-    Check(world.PeekLandscapeHeight(-5, 3) == 0.0f, "height off maps");
+-    // map C cell 20 is outside its 16 cells: the neighbour lookup finds map C again (not data), so the edge cell 15 is clamped
+-    Check(std::fabs(world.PeekLandscapeHeight(84, 3) - 5.0f) < 1e-4f, "clamped height C");
+-    Check(std::fabs(Quantise(1.0f / 3.0f) - 43.0f / 128.0f) < 1e-6f, "quantise");
+-    // the neighbour path: map A asked for its cell 33 (= world 33, map B's cell 1)
+-    Check(std::fabs(mapA.PeekLandscapeHeight(33, 2) - 30.0f) < 1e-4f, "neighbour map height");
+-    Check(std::fabs(mapA.PeekLandscapeHeight(-3, 2) - 10.0f) < 1e-4f, "clamped to edge");
+-
+-    // boxes over map A: the landscape rises from 10 (x = 0) to 17.75 (x = 31)
+-    Check(ClipBoxToLandscape(Vec(4, 4, 2), Vec(10.5f, 10.5f, 5.0f)) == 1, "box well under the landscape is clipped");
+-    Check(ClipBoxToLandscape(Vec(4, 4, 2), Vec(10.5f, 10.5f, 20.0f)) == 0, "box above the landscape is visible");
+-    // top 12.2: the floor corners (x = 8, height 12.0) lie below the top, the ceil corners (x = 13, 13.25) above it
+-    Check(ClipBoxToLandscape(Vec(4, 4, 2), Vec(10.5f, 10.5f, 11.2f)) == 0, "one corner below the top is enough");
+-    // top 11.9: every corner is at or above it (x = 8 .. 13: 12.0 .. 13.25)
+-    Check(ClipBoxToLandscape(Vec(4, 4, 2), Vec(10.5f, 10.5f, 10.9f)) == 1, "all corners above the top");
+-    // a box hanging off the grid is visible (no map data at its floor corners)
+-    Check(ClipBoxToLandscape(Vec(4, 4, 2), Vec(0.5f, 10.5f, 0.0f)) == 0, "corner off the maps");
+-    // a box across the A / B seam: B (30) everywhere above, A at x = 30 (17.5) above a top of 14
+-    Check(ClipBoxToLandscape(Vec(4, 4, 2), Vec(31.5f, 10.5f, 13.0f)) == 1, "seam box under both maps");
+-    Check(ClipBoxToLandscape(Vec(4, 4, 2), Vec(31.5f, 10.5f, 18.0f)) == 0, "seam box above map A");
+-    Check(gameA.Calls > 0 && gameB.Calls > 0, "game maps queried");
+-
+-    if (g_fail) { std::printf("00b52dd0_TEST FAIL\n"); return 1; }
+-    std::printf("00b52dd0_TEST PASS\n");
+-    return 0;
+-}
+\ No newline at end of file
++    SetUp(0); g_maps[3].Width = g_maps[3].Height = 32; g_maps[4].GameMap = &g_games[4];
++    for (int m = 1; m < 5; ++m) { g_games[m].Width = g_games[m].Height = 32; for (int y = 0; y < 33; ++y) for (int x = 0; x < 33; ++x) g_games[m].Cells[y][x].Height256 = m == 1 ? 2560 + 64 * x : m == 2 ? 7680 : m == 3 ? 5120 : 6400; }   // 10 + x / 4; 30; 20; 25
++    struct Box { const char* Name; float X, Y, Z; int Want; };
++    static const Box boxes[] = {
++        { "in one map, under the ground", 74.5f, 106.5f, 5.0f, 1 }, { "in one map, above the ground", 74.5f, 106.5f, 20.0f, 0 }, { "in one map, one side too low", 74.5f, 106.5f, 11.2f, 0 }, { "in one map, just covered", 74.5f, 106.5f, 10.9f, 1 },
++        { "the ground exactly at the top", 110.5f, 106.5f, 29.0f, 1 }, { "the ground a little under the top", 110.5f, 106.5f, 29.01f, 0 },
++        { "across an edge, covered", 95.5f, 106.5f, 13.0f, 1 }, { "across an edge, above the left map", 95.5f, 106.5f, 18.0f, 0 }, { "across an edge, the other map alone is high", 95.5f, 106.5f, 28.0f, 0 },
++        { "across the corner of four maps, covered", 95.5f, 127.5f, 16.0f, 1 }, { "across the corner, above one of the four", 95.5f, 127.5f, 18.5f, 0 }, { "across the corner, above two of the four", 95.5f, 127.5f, 22.0f, 0 },
++        { "half off the maps", 64.5f, 106.5f, 0.0f, 0 }, { "behind the last map", 126.5f, 150.5f, 0.0f, 0 }, { "wholly off the maps", 20.0f, 20.0f, -50.0f, 0 }, { "far off", 400.0f, 100.0f, -50.0f, 0 }
++    };
++    Setting(0xc0)[0] = Setting(0xc0)[1] = 4.0f; Setting(0xc0)[2] = 2.0f;
++    for (int b = 0; b < (int)(sizeof boxes / sizeof boxes[0]); ++b) if (ToGround(g_weather, 0, &boxes[b].X) != boxes[b].Want || (boxes[b].Want != 0) != Covered(Setting(0xc0), &boxes[b].X)) { std::printf("%s\n", boxes[b].Name); ++g_bad; }
++    static const float deep[3] = { 95.5f, 127.5f, -5.0f };                                    // under height 0: only the missing data of one map can show this box
++    if (ToGround(g_weather, 0, deep) != 1) Bad("deep box over four maps", 0, 0);
++    for (int hole = 1; hole < 5; ++hole) { g_maps[hole].GameMap = 0; if (ToGround(g_weather, 0, deep) != 0) Bad("deep box, a map without data", hole, 0); g_maps[hole].GameMap = &g_games[hole]; }
++    Fill(2000, 50); long covered = 0; static const float part[5] = { 0.0f, 0.5f, 0.1f, 0.75f, 0.9f };
++    for (int v = 0; v < kVariants; ++v) { SetUp(v); for (int i = 0; i < 2000; ++i) {
++        float* span = Setting(0xc0); float pos[3]; for (int k = 0; k < 3; ++k) span[k] = (float)(1 + Next(4));
++        pos[0] = 60.0f + Next(104) + part[Next(5)]; pos[1] = 92.0f + Next(72) + part[Next(5)]; pos[2] = (float)(Next(9) - 8);
++        if (i % 3 == 0) { pos[0] = 64.0f + 32.0f * Next(3) + (Next(3) - 1) * 0.5f; pos[1] = i % 2 ? 128.0f : 97.0f + Next(30); }          // round the shared edges
++        bool want = Covered(span, pos); if (want) ++covered; if (ToGround(g_weather, 0, pos) != (want ? 1 : 0)) Bad("box", v, i);
++    } }
++    if (covered < 2000 || covered > 22000) Bad("the boxes do not reach both answers", covered, 0);
++    if (g_bad) { std::printf("00b52dd0_TEST FAIL\n"); return 1; }
++    std::printf("00b52dd0_TEST PASS\n"); return 0;
++}
+diff --git a/rebuild/tests/00/b5/CEngineWeatherRenderer_RenderRain_00b54890_test.cpp b/rebuild/tests/00/b5/CEngineWeatherRenderer_RenderRain_00b54890_test.cpp
+index 29d7887..57b40a5 100644
+--- a/rebuild/tests/00/b5/CEngineWeatherRenderer_RenderRain_00b54890_test.cpp
++++ b/rebuild/tests/00/b5/CEngineWeatherRenderer_RenderRain_00b54890_test.cpp
+@@ -1,61 +1,227 @@
+-// Behaviour test for CEngineWeatherRenderer::RenderRain (0x00B54890): a host model of the constant uploads and of the box walk (81 box
+-// columns x nine levels, the per-box visibility slot [i * level], camera clip unless locked, landscape clip, mask-sphere split into the
+-// plain and the clipping list, plain boxes rendered first).
++// Behaviour test for 0x00B54890, CEngineWeatherRenderer::RenderRain. It links the row's object.
++// Without the texture nothing is drawn, the captured states are restored all the same. With it: texture, buffers, 29 constants, and the walk over 81 boxes on nine levels
++// (camera with its saved answers, ground, masks; the unmasked boxes first, then the masked ones with the clipping shader). Then with locked boxes: the saved answers count.
+ #include <cstdio>
+-#include <cmath>
++#include <cstdlib>
++#include <cstring>
+ 
+-struct Vec { float X, Y, Z; };
+-static float constants[32][4]; static long nconst;
+-static void SetConst(unsigned long i, float x, float y, float z, float w) { constants[i][0] = x; constants[i][1] = y; constants[i][2] = z; constants[i][3] = w; ++nconst; }
+-static long rendered[1000]; static long nrendered; static long clipped_from;
+-static int Visible[729];
+-static Vec BoxPos[81];
+-static bool locked;
+-static int ClipCamera(const Vec& p, float radius) { return p.X > radius ? 1 : 0; }
+-static int ClipLandscape(const Vec& p) { return p.Z < -30.0f ? 1 : 0; }
+-static int ClipMask(const Vec& p) { return p.Y > 50.0f ? 1 : 0; }
++#pragma comment(linker, "/alternatename:@Rain@12=?RenderRain@CEngineWeatherRenderer@@AAEXABVCEngineComponentRenderParams@@@Z")
++#pragma comment(linker, "/alternatename:?SetUserVertexShaderConstant@CShaderRenderManager@@QAEXKMMMM@Z=@SetFloats@28")
++#pragma comment(linker, "/alternatename:?SetUserVertexShaderConstant@CShaderRenderManager@@QAEXKABVC3DVector@@M@Z=@SetVector@20")
++#pragma comment(linker, "/alternatename:?ClipBox@CEngineCamera@@QBE_NABVCMatrix3x4@@@Z=@ClipBox@12")
++#pragma comment(linker, "/alternatename:?GetBoxBoundingSphereRadiusSquared@CEngineWeatherRenderer@@ABEMXZ=@RadiusSquared@4")
++#pragma comment(linker, "/alternatename:?ApplyVertexShader@CShaderRenderManager@@QAEXABVCVertexShader@@_N@Z=@ApplyVertex@16")
++#pragma comment(linker, "/alternatename:?ApplyPixelShader@CShaderRenderManager@@QAEXABVCPixelShader@@@Z=@ApplyPixel@12")
++#pragma comment(linker, "/alternatename:?RenderRainBox@CEngineWeatherRenderer@@AAEXABVC3DVector@@@Z=@RainBox@12")
++#pragma comment(linker, "/alternatename:?RenderSnowBox@CEngineWeatherRenderer@@AAEXABVC3DVector@@@Z=@SnowBox@12")
++#pragma comment(linker, "/alternatename:?RestoreCaptureBlock@CRenderStateManager@@QAEXXZ=@Restore@4")
++#pragma comment(linker, "/alternatename:?StateManager@CRenderStateCaptureBlock@@0PAVCRenderStateManager@@A=_g_state_manager")
++#pragma comment(linker, "/alternatename:?GetVolumeTexture@CGraphicInfo@@QBE_NPAPAVCVolumeTexture@@K@Z=@VolumeTexture@16")
++#pragma comment(linker, "/alternatename:?ListInsert@CResource@@AAEXPAV1@0@Z=_Unexpected")
++#pragma comment(linker, "/alternatename:?ListRemove@CResource@@AAEXXZ=_Unexpected")
++#pragma comment(linker, "/alternatename:?Uninitialise@CGraphicFrameData@@QAEXXZ=_Unexpected")
++#pragma comment(linker, "/alternatename:?InternalGetFrameForcedLoading@CGraphicInfoFrame@@ABE_NK@Z=_Unexpected")
++#pragma comment(linker, "/alternatename:??0CFrameData@CGraphicInfoFrame@@QAE@PBV1@@Z=_Unexpected")
++#pragma comment(linker, "/alternatename:?BeginLoading@CFrameData@CGraphicInfoFrame@@QAEXKK@Z=_Unexpected")
+ 
+-static void RenderRain(bool have_texture, float span, float fade_start, float fade_end)
+-{
+-    if (!have_texture) return;
+-    SetConst(7, 2.0f, (3.0f - 1.0f) * 0.5f + 1.0f, fade_end / (fade_start - fade_end) + 1.0f, 1.0f / (fade_end - fade_start));
+-    long constant = 9 + 16;                                   // SetCommonParticleShaderConstants: 1 + 3 x 5 constants
+-    for (long set = 0; set < 5; ++set) SetConst(constant++, (float)set, 10.0f + set, 0.5f, 0.0f);
+-    float max_z = span * 5.0f;
+-    Vec boxes[1000], clipped[1000]; long nb = 0, nc = 0;
+-    long level = 1;
+-    for (float z = span * -4.0f; z < max_z; z += span, ++level)
+-        for (long i = 0; i < 81; ++i) {
+-            Vec pos = { BoxPos[i].X, BoxPos[i].Y, BoxPos[i].Z + z };
+-            float radius = fade_end;
+-            int& visible = Visible[i * level];
+-            if (!locked) visible = ClipCamera(pos, radius);
+-            if (visible != 0) continue;
+-            if (ClipLandscape(pos) != 0) continue;
+-            if (ClipMask(pos) == 1) clipped[nc++] = pos; else boxes[nb++] = pos;
+-        }
+-    for (long b = 0; b < nb; ++b) rendered[nrendered++] = (long)boxes[b].X;
+-    clipped_from = nrendered;
+-    for (long c = 0; c < nc; ++c) rendered[nrendered++] = (long)clipped[c].X;
++extern "C" void Unexpected() { std::printf("FAIL unexpected call\n"); std::exit(2); }
++class CEngineResourceManager; class CRenderManager; class CEnvironmentDef; class CEngineCamera; class CEngineEnvironment; class CDisplayManager; class CShaderRenderManager;
++namespace NEngineInternal { CEngineResourceManager* GPResourceManager; CRenderManager* GPRenderManager; const CEnvironmentDef* GPEnvironmentDef; CEngineCamera* GPCamera; CEngineEnvironment* GPEngineEnvironment; CDisplayManager* GPDisplayManager; CShaderRenderManager* GPShaderRenderManager; }
++extern "C" void __fastcall Rain(void* renderer, int, const void* params);
++static int g_bad;
++static void Bad(const char* what, long a, long b) { if (g_bad++ < 12) std::printf("%s (%ld, %ld)\n", what, a, b); }
++static bool Near(double a, double b, double limit) { double d = a > b ? a - b : b - a; double m = b < 0 ? -b : b; return d <= limit * (1.0 + m); }
++static unsigned long g_seed = 1;
++static long Next(long n) { g_seed = g_seed * 1103515245UL + 12345UL; return (long)((g_seed >> 16) & 0x7fff) % n; }
++
++// Four maps on a 3 x 2 grid of 32 x 32 cells whose corner is world cell (64, 96): 1 | 2 | none over 3 | 4 | none.
++class CEngineWorldMap; class CDefinitionManager; class CEngineLandscapeRenderer;
++namespace NEngineInternal { CEngineWorldMap* GPEngineWorldMap; const CDefinitionManager* GPDefinitionManager; CEngineLandscapeRenderer* GPLandscapeRenderer; }
++struct Cell { long Height256; long Theme[6]; unsigned char Blend[6]; };          // Height256: 256ths
++struct Game {                                                                  // the object behind the map's draw interface, slots 0 to 9
++    virtual void Slot0() const { Bad("slot 0", 0, 0); }
++    virtual void Slot1() const { Bad("slot 1", 0, 0); }
++    virtual void Slot2() const { Bad("slot 2", 0, 0); }
++    virtual void Slot3() const { Bad("slot 3", 0, 0); }
++    virtual void Slot4() const { Bad("slot 4", 0, 0); }
++    virtual float BlockSizeZ(unsigned long x, unsigned long y, float scale) const { ++Heights; return (float)At((long)x, (long)y).Height256 / 256.0f * scale; }
++    virtual long ThemeAt(long x, long y, long layer) const { ++Themes; Layer = layer; return At(x, y).Theme[layer]; }
++    virtual unsigned char BlendAt(long x, long y, long layer) const { ++Blends; Layer = layer; return At(x, y).Blend[layer]; }
++    virtual void Slot8() const { Bad("slot 8", 0, 0); }
++    virtual void Slot9() const { Bad("slot 9", 0, 0); }
++    const Cell& At(long x, long y) const { if (x < 0 || y < 0 || x >= Width || y >= Height) { Bad("cell off the map", x, y); return Cells[0][0]; } return Cells[y][x]; }
++    long Width, Height; mutable long Heights, Themes, Blends, Layer; Cell Cells[33][33];
++};
++struct Map { void* Skip0[2]; Game* GameMap; unsigned char Skip1[0x50]; unsigned short Width, Height, WorldX, WorldY; unsigned char Skip2[0x3c]; };
++struct World { void* Skip[3]; short* Grid; long ArrayWidth, ArrayHeight, OffsetX, OffsetY; Map** First; Map** Last; Map** End; };
++struct Theme { unsigned char Skip[0x30]; long WaterType; float WaterHeight; };
++static Game g_games[5]; static Map g_maps[5]; static Map* g_list[5]; static short g_grid[6]; static World g_world; static Theme g_themes[16];
++static unsigned long g_renderer[0x500 / 4]; static unsigned long g_definitions[4]; static long g_lookups;
++extern "C" long __fastcall ClassIndex(const void* self, int, long id) { if (self != g_definitions) Bad("definition manager", id, 0); ++g_lookups; return id > 0 ? id - 100 : 0; }
++
++static void SetUp(int variant)
++{
++    static const short grid[6] = { 1, 2, 0, 3, 4, -1 };
++    for (int i = 0; i < 6; ++i) g_grid[i] = grid[i];
++    for (int m = 1; m < 5; ++m) {
++        g_maps[m].GameMap = &g_games[m]; g_maps[m].Width = g_maps[m].Height = 32; g_maps[m].WorldX = (unsigned short)(m & 1 ? 64 : 96); g_maps[m].WorldY = (unsigned short)(m < 3 ? 96 : 128); g_list[m] = &g_maps[m];
++    }
++    g_list[0] = 0; g_maps[3].Width = 20; g_maps[3].Height = 16; g_maps[4].GameMap = 0;
++    switch (variant) {
++    case 1: g_grid[1] = 0; break;                 // no map to the right
++    case 2: g_grid[1] = -1; break;
++    case 3: g_list[2] = 0; break;                 // a number without a map
++    case 4: g_maps[2].Width = 4; break;           // the map to the right does not reach the cell
++    case 5: g_maps[2].Height = 5; break;
++    case 6: g_maps[2].WorldX += 5; break;         // the cell lies left of it, above it
++    case 7: g_maps[2].WorldY += 3; break;
++    case 8: g_maps[2].GameMap = 0; break;
++    case 9: g_maps[1].GameMap = 0; break;         // the map itself has no data
++    case 10: g_maps[1].Width = 20; g_maps[1].Height = 16; break;
++    case 11: g_maps[1].Width = 33; g_maps[1].Height = 33; g_grid[1] = g_grid[3] = g_grid[4] = 0; break;   // one cell more than its grid cells, on the shared edge
++    }
++    for (int m = 1; m < 5; ++m) { g_games[m].Width = g_maps[m].Width; g_games[m].Height = g_maps[m].Height; }
++    g_world.Grid = g_grid; g_world.ArrayWidth = 3; g_world.ArrayHeight = 2; g_world.OffsetX = 64; g_world.OffsetY = 96; g_world.First = g_list; g_world.Last = g_world.End = g_list + 5;
++    NEngineInternal::GPEngineWorldMap = (CEngineWorldMap*)&g_world; NEngineInternal::GPDefinitionManager = (CDefinitionManager*)g_definitions; NEngineInternal::GPLandscapeRenderer = (CEngineLandscapeRenderer*)g_renderer; g_renderer[0x4b8 / 4] = (unsigned long)g_themes;
+ }
++static const int kVariants = 12;
++
++// Where the value of cell (x, y) of a map comes from: the map itself, the map that holds the cell in the world, or the nearest cell of the map's edge.
++struct Place { const Game* Holder; long X, Y; };
++static bool Holds(const Map* map, long x, long y) { return map && map->GameMap && x >= 0 && y >= 0 && x < map->Width && y < map->Height; }
++static const Map* Owner(long x, long y)
++{
++    x -= 64; y -= 96; if (x < 0 || y < 0 || x >= 96 || y >= 64) return 0;
++    int number = g_grid[y / 32 * 3 + x / 32]; return number > 0 ? g_list[number] : 0;
++}
++static Place Find(const Map* map, long x, long y)
++{
++    Place p = { map->GameMap, x, y }; if (Holds(map, x, y)) return p;
++    long wx = map->WorldX + x, wy = map->WorldY + y; const Map* other = Owner(wx, wy);
++    if (other && Holds(other, wx - other->WorldX, wy - other->WorldY)) { p.Holder = other->GameMap; p.X = wx - other->WorldX; p.Y = wy - other->WorldY; return p; }
++    p.X = x < 0 ? 0 : x >= map->Width ? map->Width - 1 : x; p.Y = y < 0 ? 0 : y >= map->Height ? map->Height - 1 : y; return p;
++}
++static double Snapped(long n) { long q = n >> 1; if ((n & 1) && (q & 1)) ++q; return q / 128.0; }      // 256ths to 128ths, a half to the even neighbour
++static double GroundOf(const Map* map, long x, long y) { Place p = Find(map, x, y); return p.Holder ? Snapped(p.Holder->Cells[p.Y][p.X].Height256) : 0.0; }
++static void Fill(long height_range, long wet_in_100)      // random cells; a dry cell has no theme or one without water
++{
++    for (int m = 1; m < 5; ++m) for (int y = 0; y < 33; ++y) for (int x = 0; x < 33; ++x) {
++        Cell& c = g_games[m].Cells[y][x]; c.Height256 = Next(height_range) - height_range / 8;
++        bool wet = Next(100) < wet_in_100;
++        for (int l = 0; l < 6; ++l) { c.Theme[l] = Next(5) == 0 ? (Next(2) ? 0 : -3) : wet ? 101 + Next(7) : 101 + Next(2); c.Blend[l] = (unsigned char)(1 + Next(127)); }
++    }
++}
++static void SetThemes()                                   // index 0 is wet, so that a missing test for "no theme" shows; 1, 2 dry; 3 to 5 wet; 6 a type without water; 7 water without a type
++{
++    static const long type[8] = { 3, 0, 0, 1, 2, 8, 7, 0 }; static const float height[8] = { 5.0f, 0.0f, 0.0f, 2.0f, 4.0f, 8.0f, 0.0f, 10.0f };
++    for (int i = 0; i < 8; ++i) { g_themes[i].WaterType = type[i]; g_themes[i].WaterHeight = height[i]; }
++}
++static unsigned long g_weather[0x1328 / 4];
++static float* Setting(long offset) { return (float*)((char*)g_weather + 0x114 + offset); }
++static bool WorldHasData(long x, long y)                  // a cell on the edge of maps belongs to the map at it, else to the one left of it, above it, or both
++{
++    const Map* map = Owner(x, y); if (!map) map = Owner(x - 1, y); if (!map) map = Owner(x, y - 1); if (!map) map = Owner(x - 1, y - 1);
++    return map && Holds(map, x - map->WorldX, y - map->WorldY);
++}
++static long Down(double v) { long n = (long)v; return n > v ? n - 1 : n; }
++static bool Covered(const float* span, const float* pos)  // the ground lies at or above the top of the box in all four corners
++{
++    for (int c = 0; c < 4; ++c) {
++        long x = c & 2 ? -Down(-((double)pos[0] + span[0] * 0.5)) : Down((double)pos[0] - span[0] * 0.5), y = c & 1 ? -Down(-((double)pos[1] + span[1] * 0.5)) : Down((double)pos[1] - span[1] * 0.5);
++        const Map* map = Owner(x, y); if (!WorldHasData(x, y) || (map ? GroundOf(map, x - map->WorldX, y - map->WorldY) : 0.0) < (double)pos[2] + span[2] * 0.5) return false;
++    }
++    return true;
++}
++struct Constant { const void* Manager; long Index; float V[4]; };
++static Constant g_constants[80]; static int g_count; static void OnConstant();
++extern "C" void __fastcall SetFloats(void* manager, int, unsigned long index, float x, float y, float z, float w) { Constant c = { manager, (long)index, { x, y, z, w } }; if (g_count < 80) g_constants[g_count++] = c; OnConstant(); }
++extern "C" void __fastcall SetVector(void* manager, int edx, unsigned long index, const float* v, float w) { SetFloats(manager, edx, index, v[0], v[1], v[2], w); }
++static void Want(int at, long index, double x, double y, double z, double w)
++{
++    const Constant& c = g_constants[at]; if (at >= g_count || c.Index != index || !Near(c.V[0], x, 1e-5) || !Near(c.V[1], y, 1e-5) || !Near(c.V[2], z, 1e-5) || !Near(c.V[3], w, 1e-5)) Bad("constant", at, index);
++}
++static float* Mask(int m) { return (float*)((char*)g_weather + 0x66c + 0x5c * m); }      // sphere, two box corners, 4 x 3 inverse transform
++static void FillMasks() { for (int m = 0; m < 3; ++m) for (int i = 4; i < 22; ++i) Mask(m)[i] = (float)(1000 * m + 10 * i + 1); }
++static void WantCommon(int at, long index)
++{
++    const float* span = Setting(0xc0); Want(at++, index++, span[0], span[1], span[2], 8388608.0);
++    for (int m = 0; m < 3; ++m) { const float* v = Mask(m); for (int c = 0; c < 3; ++c) Want(at++, index++, v[10 + c], v[13 + c], v[16 + c], v[19 + c]); Want(at++, index++, v[4], v[5], v[6], 0.0); Want(at++, index++, v[7], v[8], v[9], 0.0); }
++}
++static unsigned long g_render[0x3f00 / 4], g_camera[0x228 / 4], g_resources[0x31e0 / 4], g_bank[0x30c / 4], g_def[0x200 / 4], g_shaders[4]; static void* g_infos[8 * 0x2c / 4]; static int g_restored;
++extern "C" { void* g_state_manager = g_render; }
++static void OnConstant() { if (g_constants[g_count - 1].Manager != g_shaders) Bad("shader manager", g_count, 0); }
++extern "C" void __fastcall Restore(void* manager) { if (manager != g_render) Bad("state manager", 0, 0); ++g_restored; }
++struct Step { int Kind; const void* What; float At[3]; };                                                    // 1 pixel shader, 2 vertex shader, 3 rain box, 4 snow box
++static Step g_steps[1700], g_want[1700]; static int g_step_count, g_want_count;
++static void Note(Step* list, int& count, int kind, const void* what, const float* at) { Step& s = list[count]; if (count < 1699) ++count; s.Kind = kind; s.What = what; for (int i = 0; i < 3; ++i) s.At[i] = at ? at[i] : 0.0f; }
++extern "C" void __fastcall ApplyVertex(void* manager, int, const void* shader, bool flag) { if (manager != g_shaders || flag) Bad("vertex shader", flag, 0); Note(g_steps, g_step_count, 2, shader, 0); }
++extern "C" void __fastcall ApplyPixel(void* manager, int, const void* shader) { if (manager != g_shaders) Bad("pixel shader", 0, 0); Note(g_steps, g_step_count, 1, shader, 0); }
++extern "C" void __fastcall RainBox(void* renderer, int, const float* at) { Note(g_steps, g_step_count, 3, renderer, at); }
++extern "C" void __fastcall SnowBox(void* renderer, int, const float* at) { Note(g_steps, g_step_count, 4, renderer, at); }
++extern "C" float __fastcall RadiusSquared(const void*) { return 4.0f; }
++static int g_views; static bool InView(const float* at) { return ((long)at[0] + 3 * (long)at[1] + (long)at[2] + 1000) % 5 != 0; }
++extern "C" bool __fastcall ClipBox(const void* camera, int, const float* box) { ++g_views; if (camera != g_camera) Bad("camera", 0, 0); return InView(box + 9); }
++struct Device { void** Table; }; static void* g_table[120]; static Device g_device = { g_table };
++struct Bound { int Calls; unsigned long A, B, C, D; }; static Bound g_texture, g_stream, g_indices;
++static long __stdcall SetTexture(void* device, unsigned long stage, void* texture) { Bound b = { g_texture.Calls + 1, stage, (unsigned long)texture, 0, 0 }; g_texture = b; if (device != &g_device) Bad("device", 0, 0); return 0; }
++static long __stdcall SetStream(void*, unsigned long stream, void* buffer, unsigned long offset, unsigned long stride) { Bound b = { g_stream.Calls + 1, stream, (unsigned long)buffer, offset, stride }; g_stream = b; return 0; }
++static long __stdcall SetIndices(void*, void* buffer) { Bound b = { g_indices.Calls + 1, (unsigned long)buffer, 0, 0, 0 }; g_indices = b; return 0; }
++static double Sq(double v) { return v * v; }
++// the walk over 81 boxes on nine levels, as the function has to do it: camera (or the saved answer), ground, masks
++static void WantBoxes(double radius, int kind, long pixel, long vertex, long* saved)
++{
++    static float plain[729][3], masked[729][3]; int plains = 0, maskeds = 0; const float* span = Setting(0xc0); const float* eye = (const float*)(g_camera + 0x54 / 4); bool locked = ((char*)g_weather)[0x114 + 6] != 0;
++    float smallest = span[0] < span[1] ? span[0] : span[1]; if (span[2] < smallest) smallest = span[2];
++    for (int level = 1; level < 10; ++level) for (int i = 0; i < 81; ++i) {
++        const float* box = Setting(0xe8) + 3 * i; float at[3] = { box[0], box[1], box[2] + (level - 5) * span[2] }; long& hidden = saved[i * level];
++        if (!locked) hidden = Sq(eye[0] - at[0]) + Sq(eye[1] - at[1]) + Sq(eye[2] - at[2]) <= Sq(radius + smallest) && InView(at) ? 0 : 1;
++        if (hidden || Covered(span, at)) continue;
++        bool in_mask = false; for (int m = 0; m < 3; ++m) { const float* s = Mask(m); if (Sq(at[0] - s[0]) + Sq(at[1] - s[1]) + Sq(at[2] - s[2]) < Sq(s[3] + 2.0)) in_mask = true; }
++        std::memcpy(in_mask ? masked[maskeds++] : plain[plains++], at, 12);
++    }
++    g_want_count = 0; Note(g_want, g_want_count, 1, (char*)g_weather + pixel, 0); Note(g_want, g_want_count, 2, (char*)g_weather + vertex, 0); for (int p = 0; p < plains; ++p) Note(g_want, g_want_count, kind, g_weather, plain[p]);
++    Note(g_want, g_want_count, 2, (char*)g_weather + vertex + 8, 0); for (int q = 0; q < maskeds; ++q) Note(g_want, g_want_count, kind, g_weather, masked[q]);
++    if (plains < 40 || maskeds < 10) Bad("the boxes do not reach every branch", plains, maskeds);
++}
++static void Compare(const long* saved)
++{
++    if (g_step_count != g_want_count) Bad("steps", g_step_count, g_want_count);
++    for (int i = 0; i < g_step_count && i < g_want_count; ++i) if (g_steps[i].Kind != g_want[i].Kind || g_steps[i].What != g_want[i].What || std::memcmp(g_steps[i].At, g_want[i].At, 12)) Bad("step", i, g_steps[i].Kind);
++    if (std::memcmp((char*)g_weather + 0x784, saved, 729 * 4)) Bad("saved answers of the camera", 0, 0);
++}
++static void SetUpRender()
++{
++    SetUp(0); SetThemes(); Fill(6000, 50); g_table[65] = (void*)SetTexture; g_table[100] = (void*)SetStream; g_table[104] = (void*)SetIndices; g_render[0x3cf0 / 4] = (unsigned long)&g_device; g_render[0x2814 / 4] = 1; g_render[0x2808 / 4] = 5;
++    NEngineInternal::GPResourceManager = (CEngineResourceManager*)g_resources; NEngineInternal::GPRenderManager = (CRenderManager*)g_render; NEngineInternal::GPEnvironmentDef = (CEnvironmentDef*)g_def; NEngineInternal::GPCamera = (CEngineCamera*)g_camera; NEngineInternal::GPShaderRenderManager = (CShaderRenderManager*)g_shaders;
++    g_resources[0x954 / 4] = (unsigned long)g_bank; g_bank[0x1e0 / 4] = (unsigned long)g_infos; g_bank[0x1e4 / 4] = (unsigned long)(g_infos + 8 * 0x2c / 4); g_def[0xf8 / 4] = 5; g_def[0xfc / 4] = 6;
++    float* span = Setting(0xc0); span[0] = 6.0f; span[1] = 8.0f; span[2] = 4.0f; for (int i = 0; i < 81; ++i) { float* box = Setting(0xe8) + 3 * i; box[0] = 62.0f + i % 9 * 6.0f; box[1] = 94.0f + i / 9 * 8.0f; box[2] = 6.0f + i % 4; }
++    float eye[3] = { 86.0f, 126.0f, 8.0f }; std::memcpy(g_camera + 0x54 / 4, eye, 12); for (int k = 0; k < 12; ++k) { ((float*)g_camera)[0x114 / 4 + k] = 200.0f + k; ((float*)g_camera)[0x144 / 4 + k] = 300.0f + k; }
++    static const float sphere[3][4] = { { 80, 110, 8, 9 }, { 100, 140, 4, 12 }, { 70, 150, 20, 5 } }; FillMasks(); for (int m = 0; m < 3; ++m) std::memcpy(Mask(m), sphere[m], 16);
++}
++static void Lock(long* saved) { ((char*)g_weather)[0x114 + 6] = 1; for (int i = 0; i < 729; ++i) saved[i] = ((long*)((char*)g_weather + 0x784))[i] = i % 3 != 0; g_step_count = g_count = g_views = 0; }
++static void Captured(int restored)                          // one bookmark on the state stack, the mask one place on, one restore
++{
++    if (g_render[(8 + 8 * 5) / 4] != (unsigned long)((char*)g_render + 0x3a24) || g_render[0x2814 / 4] != 2 || g_restored != restored) Bad("capture block", g_render[0x2814 / 4], g_restored);
++    g_render[0x2814 / 4] = 1; g_render[0x2808 / 4] = 5;
++}
++static bool g_have; static int g_asked; static unsigned long g_volume[4] = { 0, 0x3333, 0, 0 };
++extern "C" bool __fastcall VolumeTexture(const void* info, int, void** texture, unsigned long frame) { ++g_asked; if (info != (char*)g_infos + 5 * 0x2c || frame != 0) Bad("graphic", frame, 0); if (g_have) *texture = g_volume; return g_have; }
+ 
+ int main()
+ {
+-    for (long i = 0; i < 81; ++i) { BoxPos[i].X = (float)i; BoxPos[i].Y = (float)(i % 9) * 10.0f; BoxPos[i].Z = 0.0f; }
+-    RenderRain(false, 10.0f, 20.0f, 60.0f);
+-    if (nconst != 0) { std::printf("00b54890_TEST FAIL\n"); return 1; }
+-    RenderRain(true, 10.0f, 20.0f, 60.0f);
+-    // levels -4..4 (9); z < -30 clipped by the landscape (levels -4); x > 60 clipped by the camera; y > 50 -> clipping list
+-    long expect_plain = 0, expect_clip = 0;
+-    for (long l = -3; l <= 4; ++l) for (long i = 0; i <= 60; ++i) { if ((i % 9) * 10 > 50) ++expect_clip; else ++expect_plain; }
+-    bool ok = nconst == 6 && std::fabs(constants[7][3] - 1.0f / 40.0f) < 1e-6f && std::fabs(constants[7][2] - (60.0f / -40.0f + 1.0f)) < 1e-6f
+-        && constants[7][1] == 2.0f && constants[29][1] == 14.0f && clipped_from == expect_plain && nrendered == expect_plain + expect_clip
+-        && Visible[61 * 9] == 1 && Visible[3] == 0;
+-    locked = true; long before = nrendered; nrendered = 0; nconst = 0;
+-    for (long v = 0; v < 729; ++v) Visible[v] = 1;
+-    RenderRain(true, 10.0f, 20.0f, 60.0f);                         // locked boxes keep their saved (clipped) visibility
+-    ok = ok && before == 488 && nrendered == 0 && nconst == 6;
+-    if (!ok) { std::printf("00b54890_TEST FAIL\n"); return 1; }
+-    std::printf("00b54890_TEST PASS\n");
+-    return 0;
+-}
+\ No newline at end of file
++    SetUpRender(); static long saved[729]; float* s = Setting(0); s[0xc / 4] = 40.0f; s[8 / 4] = 15.0f; s[0x24 / 4] = 0.5f; s[0x28 / 4] = 3.0f; s[0x30 / 4] = 1.0f; s[0x4b4 / 4] = 0.25f; s[0x4e4 / 4] = 1.0f; s[0x4e8 / 4] = -2.0f; s[0x4ec / 4] = 3.0f; s[0x1c / 4] = 0.5f; s[0x4c0 / 4] = 12.5f; s[0x10 / 4] = 0.75f;
++    for (int i = 0; i < 5; ++i) { s[0x508 / 4 + i] = 0.1f * (i + 1); s[0x51c / 4 + i] = 1.0f + i; }
++    g_weather[(0xc + 4) / 4] = 0x1111; ((unsigned char*)g_weather)[0xc + 0x10] = 24; g_weather[(0x40 + 4) / 4] = 0x2222;
++    Rain(g_weather, 0, 0); if (g_count || g_step_count || g_texture.Calls || g_stream.Calls) Bad("drawn without a texture", g_count, g_step_count); Captured(1);
++    g_have = true; Rain(g_weather, 0, 0); Captured(2);
++    if (g_asked != 2 || g_texture.Calls != 1 || g_texture.A != 0 || g_texture.B != 0x3333 || g_render[0x3cb8 / 4] != 1 || g_render[0x3d00 / 4] != 0x3333) Bad("texture", g_texture.A, g_texture.B);
++    if (g_stream.Calls != 1 || g_stream.A != 0 || g_stream.B != 0x1111 || g_stream.C != 0 || g_stream.D != 24 || g_indices.Calls != 1 || g_indices.A != 0x2222 || g_render[0x3cf4 / 4] != (unsigned long)((char*)g_weather + 0x40)) Bad("buffers", g_stream.B, g_indices.A);
++    if (g_count != 29) Bad("constants", g_count, 29);
++    for (int c = 0; c < 3; ++c) { Want(c, 1 + c, 200 + c, 203 + c, 206 + c, 209 + c); Want(3 + c, 4 + c, 300 + c, 303 + c, 306 + c, 309 + c); }
++    Want(6, 7, 0.5, 1.5, 40.0 / -25.0 + 1.0, 1.0 / 25.0); Want(7, 8, 0.5, -1.0, 1.5, 12.5); WantCommon(8, 9); for (int k = 0; k < 5; ++k) Want(24 + k, 25 + k, 0.1 * (k + 1), 1.0 + k, 0.75, 0.0);
++    WantBoxes(40.0, 3, 0xe0, 0xd0, saved); Compare(saved);
++    Lock(saved); Rain(g_weather, 0, 0); Captured(3); WantBoxes(40.0, 3, 0xe0, 0xd0, saved); Compare(saved); if (g_views) Bad("locked boxes: camera asked", g_views, 0);
++    if (g_texture.Calls != 1 || g_stream.Calls != 2) Bad("texture bound twice", g_texture.Calls, g_stream.Calls);
++    if (g_bad) { std::printf("00b54890_TEST FAIL\n"); return 1; }
++    std::printf("00b54890_TEST PASS\n"); return 0;
++}
+diff --git a/rebuild/tests/00/b5/CEngineWeatherRenderer_RenderSnow_00b54e30_test.cpp b/rebuild/tests/00/b5/CEngineWeatherRenderer_RenderSnow_00b54e30_test.cpp
+index 5c2ac22..cd4e61a 100644
+--- a/rebuild/tests/00/b5/CEngineWeatherRenderer_RenderSnow_00b54e30_test.cpp
++++ b/rebuild/tests/00/b5/CEngineWeatherRenderer_RenderSnow_00b54e30_test.cpp
+@@ -1,160 +1,237 @@
+-// Behaviour test for 0x00B54E30 CEngineWeatherRenderer::RenderSnow (self-contained host model; plain C++98, no engine headers).
+-// Models: the frame fetch (CGraphicInfoFrame::GetFrame with mipmap level 0 / flags 0: create + begin loading and fail without frame data,
+-// begin loading and fail while the frame is not loaded, touch + share the frame when loaded and request the finer level when the loaded
+-// level is coarser), the shared-frame reference count, the clamped scaled wind, the shader constants 1..4 + the common block + the five
+-// per-set constants, the box walk with the saved camera visibility, and the plain / clipped render lists.
++// Behaviour test for 0x00B54E30, CEngineWeatherRenderer::RenderSnow. It links the row's object.
++// First frame: the frame data is made and its loading begun; still loading: asked again; nothing is drawn either time. Loaded: the frame and its texture are marked as
++// used, a finer level is asked for, 25 constants (the wind between its limits), and the walk over 81 boxes on nine levels as for RenderRain; then with locked boxes.
+ #include <cstdio>
+-#include <cmath>
++#include <cstdlib>
++#include <cstring>
+ 
+-struct Vec { float X, Y, Z; Vec() : X(0), Y(0), Z(0) {} Vec(float x, float y, float z) : X(x), Y(y), Z(z) {} };
++#pragma comment(linker, "/alternatename:@Snow@12=?RenderSnow@CEngineWeatherRenderer@@AAEXABVCEngineComponentRenderParams@@@Z")
++#pragma comment(linker, "/alternatename:?SetUserVertexShaderConstant@CShaderRenderManager@@QAEXKMMMM@Z=@SetFloats@28")
++#pragma comment(linker, "/alternatename:?SetUserVertexShaderConstant@CShaderRenderManager@@QAEXKABVC3DVector@@M@Z=@SetVector@20")
++#pragma comment(linker, "/alternatename:?ClipBox@CEngineCamera@@QBE_NABVCMatrix3x4@@@Z=@ClipBox@12")
++#pragma comment(linker, "/alternatename:?GetBoxBoundingSphereRadiusSquared@CEngineWeatherRenderer@@ABEMXZ=@RadiusSquared@4")
++#pragma comment(linker, "/alternatename:?ApplyVertexShader@CShaderRenderManager@@QAEXABVCVertexShader@@_N@Z=@ApplyVertex@16")
++#pragma comment(linker, "/alternatename:?ApplyPixelShader@CShaderRenderManager@@QAEXABVCPixelShader@@@Z=@ApplyPixel@12")
++#pragma comment(linker, "/alternatename:?RenderRainBox@CEngineWeatherRenderer@@AAEXABVC3DVector@@@Z=@RainBox@12")
++#pragma comment(linker, "/alternatename:?RenderSnowBox@CEngineWeatherRenderer@@AAEXABVC3DVector@@@Z=@SnowBox@12")
++#pragma comment(linker, "/alternatename:?RestoreCaptureBlock@CRenderStateManager@@QAEXXZ=@Restore@4")
++#pragma comment(linker, "/alternatename:?StateManager@CRenderStateCaptureBlock@@0PAVCRenderStateManager@@A=_g_state_manager")
++#pragma comment(linker, "/alternatename:?ListInsert@CResource@@AAEXPAV1@0@Z=@ListInsert@16")
++#pragma comment(linker, "/alternatename:?ListRemove@CResource@@AAEXXZ=@ListRemove@4")
++#pragma comment(linker, "/alternatename:??0CFrameData@CGraphicInfoFrame@@QAE@PBV1@@Z=@FrameData@12")
++#pragma comment(linker, "/alternatename:?BeginLoading@CFrameData@CGraphicInfoFrame@@QAEXKK@Z=@BeginLoading@16")
++#pragma comment(linker, "/alternatename:?Uninitialise@CGraphicFrameData@@QAEXXZ=_Unexpected")
++#pragma comment(linker, "/alternatename:?InternalGetFrameForcedLoading@CGraphicInfoFrame@@ABE_NK@Z=_Unexpected")
++#pragma comment(linker, "/alternatename:?GetVolumeTexture@CGraphicInfo@@QBE_NPAPAVCVolumeTexture@@K@Z=_Unexpected")
+ 
+-struct Constant { unsigned long Index; float X, Y, Z, W; };
+-static Constant g_constants[64];
+-static int g_constant_count = 0;
+-static void SetConstant(unsigned long index, float x, float y, float z, float w)
+-{
+-    Constant c = { index, x, y, z, w };
+-    g_constants[g_constant_count++] = c;
+-}
++extern "C" void Unexpected() { std::printf("FAIL unexpected call\n"); std::exit(2); }
++class CEngineResourceManager; class CRenderManager; class CEnvironmentDef; class CEngineCamera; class CEngineEnvironment; class CDisplayManager; class CShaderRenderManager;
++namespace NEngineInternal { CEngineResourceManager* GPResourceManager; CRenderManager* GPRenderManager; const CEnvironmentDef* GPEnvironmentDef; CEngineCamera* GPCamera; CEngineEnvironment* GPEngineEnvironment; CDisplayManager* GPDisplayManager; CShaderRenderManager* GPShaderRenderManager; }
++extern "C" void __fastcall Snow(void* renderer, int, const void* params);
++static int g_bad;
++static void Bad(const char* what, long a, long b) { if (g_bad++ < 12) std::printf("%s (%ld, %ld)\n", what, a, b); }
++static bool Near(double a, double b, double limit) { double d = a > b ? a - b : b - a; double m = b < 0 ? -b : b; return d <= limit * (1.0 + m); }
++static unsigned long g_seed = 1;
++static long Next(long n) { g_seed = g_seed * 1103515245UL + 12345UL; return (long)((g_seed >> 16) & 0x7fff) % n; }
+ 
+-// --- frame data -------------------------------------------------------------------------------------------------------------------
+-struct FrameData { unsigned long ReferenceCount; int Texture; };
+-struct Frame {
+-    FrameData* Data;
+-    Frame() : Data(0) {}
+-    ~Frame() { if (Data) { if (--Data->ReferenceCount == 0) delete Data; Data = 0; } }
+-    void Share(FrameData* data) { Data = data; if (Data) ++Data->ReferenceCount; }
+-};
+-struct InfoFrameData { FrameData* Loaded; int CurrentMipmapLevel; int TouchedMipmapLevel; unsigned long TouchedFrame; int BeginLoadingCalls; };
+-struct InfoFrame {
+-    InfoFrameData* Data;
+-    InfoFrame() : Data(0) {}
+-    bool GetFrame(Frame& frame, unsigned long bank_frame)
+-    {
+-        if (Data) {
+-            if (Data->Loaded) {
+-                Data->TouchedFrame = bank_frame;
+-                if (Data->TouchedMipmapLevel > 0) Data->TouchedMipmapLevel = 0;
+-                if (0 < Data->CurrentMipmapLevel) ++Data->BeginLoadingCalls;
+-                frame.Share(Data->Loaded);
+-                return true;
+-            }
+-            ++Data->BeginLoadingCalls;
+-            return false;
+-        }
+-        Data = new InfoFrameData();
+-        Data->Loaded = 0; Data->CurrentMipmapLevel = 7; Data->TouchedMipmapLevel = 127; Data->TouchedFrame = 0; Data->BeginLoadingCalls = 1;
+-        return false;
+-    }
++// Four maps on a 3 x 2 grid of 32 x 32 cells whose corner is world cell (64, 96): 1 | 2 | none over 3 | 4 | none.
++class CEngineWorldMap; class CDefinitionManager; class CEngineLandscapeRenderer;
++namespace NEngineInternal { CEngineWorldMap* GPEngineWorldMap; const CDefinitionManager* GPDefinitionManager; CEngineLandscapeRenderer* GPLandscapeRenderer; }
++struct Cell { long Height256; long Theme[6]; unsigned char Blend[6]; };          // Height256: 256ths
++struct Game {                                                                  // the object behind the map's draw interface, slots 0 to 9
++    virtual void Slot0() const { Bad("slot 0", 0, 0); }
++    virtual void Slot1() const { Bad("slot 1", 0, 0); }
++    virtual void Slot2() const { Bad("slot 2", 0, 0); }
++    virtual void Slot3() const { Bad("slot 3", 0, 0); }
++    virtual void Slot4() const { Bad("slot 4", 0, 0); }
++    virtual float BlockSizeZ(unsigned long x, unsigned long y, float scale) const { ++Heights; return (float)At((long)x, (long)y).Height256 / 256.0f * scale; }
++    virtual long ThemeAt(long x, long y, long layer) const { ++Themes; Layer = layer; return At(x, y).Theme[layer]; }
++    virtual unsigned char BlendAt(long x, long y, long layer) const { ++Blends; Layer = layer; return At(x, y).Blend[layer]; }
++    virtual void Slot8() const { Bad("slot 8", 0, 0); }
++    virtual void Slot9() const { Bad("slot 9", 0, 0); }
++    const Cell& At(long x, long y) const { if (x < 0 || y < 0 || x >= Width || y >= Height) { Bad("cell off the map", x, y); return Cells[0][0]; } return Cells[y][x]; }
++    long Width, Height; mutable long Heights, Themes, Blends, Layer; Cell Cells[33][33];
+ };
++struct Map { void* Skip0[2]; Game* GameMap; unsigned char Skip1[0x50]; unsigned short Width, Height, WorldX, WorldY; unsigned char Skip2[0x3c]; };
++struct World { void* Skip[3]; short* Grid; long ArrayWidth, ArrayHeight, OffsetX, OffsetY; Map** First; Map** Last; Map** End; };
++struct Theme { unsigned char Skip[0x30]; long WaterType; float WaterHeight; };
++static Game g_games[5]; static Map g_maps[5]; static Map* g_list[5]; static short g_grid[6]; static World g_world; static Theme g_themes[16];
++static unsigned long g_renderer[0x500 / 4]; static unsigned long g_definitions[4]; static long g_lookups;
++extern "C" long __fastcall ClassIndex(const void* self, int, long id) { if (self != g_definitions) Bad("definition manager", id, 0); ++g_lookups; return id > 0 ? id - 100 : 0; }
+ 
+-// --- renderer model ---------------------------------------------------------------------------------------------------------------
+-struct Settings {
+-    float SnowFadeStart, SnowFadeEnd, SnowMaxAlpha, SnowWindSpeedMultiplier, SnowflakeBaseSize, SnowflakeScaleOffset;
+-    float SnowflakeScaleDistanceFactor, SnowflakeScaleDistanceSqrFactor, SnowflakeScaleMax, SnowflakeScaleMin;
+-    Vec ParticleBoxSpan; float WeatherWindMaxSpeed, WeatherWindMinSpeed, WeatherWindSpeedMultiplier;
+-    bool ParticleBoxLocked; Vec ParticleBoxPos[81]; float SnowTimePassed; float SnowWindFactors[5], SnowSpeedFactors[5];
+-};
+-struct Renderer {
+-    Settings S; int SavedBoxVisibility[729];
+-    Vec Plain[800]; int PlainCount; Vec Clipped[800]; int ClippedCount;
+-    int AttachedStage3; bool PointSprite, PointScale;
+-    Vec WindVector; float WindSpeed; long ViewportTLY, ViewportBRY;
+-    int ClipBoxToCamera(const Vec& p, float radius) const { return p.X < radius ? 0 : 1; }
+-    int ClipBoxToLandscape(const Vec& p) const { return p.Z < -1.0f ? 1 : 0; }
+-    int ClipBoxToWeatherMaskSphere(const Vec& p) const { return p.Y > 10.0f ? 1 : 0; }
+-    void SetCommonParticleShaderConstants(long& index) { SetConstant(index++, S.ParticleBoxSpan.X, S.ParticleBoxSpan.Y, S.ParticleBoxSpan.Z, 8388608.0f); }
+-    void RenderSnow(InfoFrame& info, unsigned long bank_frame)
+-    {
+-        Frame frame;
+-        if (!info.GetFrame(frame, bank_frame))
+-            return;
+-        AttachedStage3 = frame.Data->Texture;
+-        PointSprite = true; PointScale = true;
+-        float speed = WindSpeed * S.WeatherWindSpeedMultiplier;
+-        float clamped = speed < S.WeatherWindMinSpeed ? S.WeatherWindMinSpeed : (speed > S.WeatherWindMaxSpeed ? S.WeatherWindMaxSpeed : speed);
+-        Vec wind(WindVector.X * clamped, WindVector.Y * clamped, WindVector.Z * clamped);
+-        SetConstant(1, wind.X * S.SnowWindSpeedMultiplier, wind.Y * S.SnowWindSpeedMultiplier, wind.Z * S.SnowWindSpeedMultiplier, S.SnowTimePassed);
+-        SetConstant(2, S.SnowFadeEnd / (S.SnowFadeStart - S.SnowFadeEnd) + 1.0f, 1.0f / (S.SnowFadeEnd - S.SnowFadeStart), S.SnowMaxAlpha, 0.0f);
+-        SetConstant(3, (float)(ViewportBRY - ViewportTLY) * S.SnowflakeBaseSize, S.SnowflakeScaleOffset, S.SnowflakeScaleDistanceFactor, S.SnowflakeScaleDistanceSqrFactor);
+-        long constant = 5;
+-        SetConstant(4, S.SnowflakeScaleMin, S.SnowflakeScaleMax, 0.0f, 0.0f);
+-        SetCommonParticleShaderConstants(constant);
+-        for (long set = 0; set < 5; ++set)
+-            SetConstant(constant++, S.SnowWindFactors[set % 5], S.SnowSpeedFactors[set % 5], 0.0f, 0.0f);
+-        float max_z = S.ParticleBoxSpan.Z * 5.0f;
+-        long level = 1;
+-        for (float z = S.ParticleBoxSpan.Z * -4.0f; z < max_z; z += S.ParticleBoxSpan.Z, ++level) {
+-            for (long i = 0; i < 81; ++i) {
+-                Vec pos(S.ParticleBoxPos[i].X, S.ParticleBoxPos[i].Y, S.ParticleBoxPos[i].Z + z);
+-                float radius = S.SnowFadeEnd;
+-                int& visible = SavedBoxVisibility[i * level];
+-                if (!S.ParticleBoxLocked) visible = ClipBoxToCamera(pos, radius);
+-                if (visible != 0) continue;
+-                if (ClipBoxToLandscape(pos) != 0) continue;
+-                if (ClipBoxToWeatherMaskSphere(pos) == 1) Clipped[ClippedCount++] = pos;
+-                else Plain[PlainCount++] = pos;
+-            }
+-        }
++static void SetUp(int variant)
++{
++    static const short grid[6] = { 1, 2, 0, 3, 4, -1 };
++    for (int i = 0; i < 6; ++i) g_grid[i] = grid[i];
++    for (int m = 1; m < 5; ++m) {
++        g_maps[m].GameMap = &g_games[m]; g_maps[m].Width = g_maps[m].Height = 32; g_maps[m].WorldX = (unsigned short)(m & 1 ? 64 : 96); g_maps[m].WorldY = (unsigned short)(m < 3 ? 96 : 128); g_list[m] = &g_maps[m];
+     }
+-};
++    g_list[0] = 0; g_maps[3].Width = 20; g_maps[3].Height = 16; g_maps[4].GameMap = 0;
++    switch (variant) {
++    case 1: g_grid[1] = 0; break;                 // no map to the right
++    case 2: g_grid[1] = -1; break;
++    case 3: g_list[2] = 0; break;                 // a number without a map
++    case 4: g_maps[2].Width = 4; break;           // the map to the right does not reach the cell
++    case 5: g_maps[2].Height = 5; break;
++    case 6: g_maps[2].WorldX += 5; break;         // the cell lies left of it, above it
++    case 7: g_maps[2].WorldY += 3; break;
++    case 8: g_maps[2].GameMap = 0; break;
++    case 9: g_maps[1].GameMap = 0; break;         // the map itself has no data
++    case 10: g_maps[1].Width = 20; g_maps[1].Height = 16; break;
++    case 11: g_maps[1].Width = 33; g_maps[1].Height = 33; g_grid[1] = g_grid[3] = g_grid[4] = 0; break;   // one cell more than its grid cells, on the shared edge
++    }
++    for (int m = 1; m < 5; ++m) { g_games[m].Width = g_maps[m].Width; g_games[m].Height = g_maps[m].Height; }
++    g_world.Grid = g_grid; g_world.ArrayWidth = 3; g_world.ArrayHeight = 2; g_world.OffsetX = 64; g_world.OffsetY = 96; g_world.First = g_list; g_world.Last = g_world.End = g_list + 5;
++    NEngineInternal::GPEngineWorldMap = (CEngineWorldMap*)&g_world; NEngineInternal::GPDefinitionManager = (CDefinitionManager*)g_definitions; NEngineInternal::GPLandscapeRenderer = (CEngineLandscapeRenderer*)g_renderer; g_renderer[0x4b8 / 4] = (unsigned long)g_themes;
++}
++static const int kVariants = 12;
+ 
+-static bool Near(float a, float b) { return std::fabs(a - b) < 1e-4f * (1.0f + std::fabs(b)); }
++// Where the value of cell (x, y) of a map comes from: the map itself, the map that holds the cell in the world, or the nearest cell of the map's edge.
++struct Place { const Game* Holder; long X, Y; };
++static bool Holds(const Map* map, long x, long y) { return map && map->GameMap && x >= 0 && y >= 0 && x < map->Width && y < map->Height; }
++static const Map* Owner(long x, long y)
++{
++    x -= 64; y -= 96; if (x < 0 || y < 0 || x >= 96 || y >= 64) return 0;
++    int number = g_grid[y / 32 * 3 + x / 32]; return number > 0 ? g_list[number] : 0;
++}
++static Place Find(const Map* map, long x, long y)
++{
++    Place p = { map->GameMap, x, y }; if (Holds(map, x, y)) return p;
++    long wx = map->WorldX + x, wy = map->WorldY + y; const Map* other = Owner(wx, wy);
++    if (other && Holds(other, wx - other->WorldX, wy - other->WorldY)) { p.Holder = other->GameMap; p.X = wx - other->WorldX; p.Y = wy - other->WorldY; return p; }
++    p.X = x < 0 ? 0 : x >= map->Width ? map->Width - 1 : x; p.Y = y < 0 ? 0 : y >= map->Height ? map->Height - 1 : y; return p;
++}
++static double Snapped(long n) { long q = n >> 1; if ((n & 1) && (q & 1)) ++q; return q / 128.0; }      // 256ths to 128ths, a half to the even neighbour
++static double GroundOf(const Map* map, long x, long y) { Place p = Find(map, x, y); return p.Holder ? Snapped(p.Holder->Cells[p.Y][p.X].Height256) : 0.0; }
++static void Fill(long height_range, long wet_in_100)      // random cells; a dry cell has no theme or one without water
++{
++    for (int m = 1; m < 5; ++m) for (int y = 0; y < 33; ++y) for (int x = 0; x < 33; ++x) {
++        Cell& c = g_games[m].Cells[y][x]; c.Height256 = Next(height_range) - height_range / 8;
++        bool wet = Next(100) < wet_in_100;
++        for (int l = 0; l < 6; ++l) { c.Theme[l] = Next(5) == 0 ? (Next(2) ? 0 : -3) : wet ? 101 + Next(7) : 101 + Next(2); c.Blend[l] = (unsigned char)(1 + Next(127)); }
++    }
++}
++static void SetThemes()                                   // index 0 is wet, so that a missing test for "no theme" shows; 1, 2 dry; 3 to 5 wet; 6 a type without water; 7 water without a type
++{
++    static const long type[8] = { 3, 0, 0, 1, 2, 8, 7, 0 }; static const float height[8] = { 5.0f, 0.0f, 0.0f, 2.0f, 4.0f, 8.0f, 0.0f, 10.0f };
++    for (int i = 0; i < 8; ++i) { g_themes[i].WaterType = type[i]; g_themes[i].WaterHeight = height[i]; }
++}
++static unsigned long g_weather[0x1328 / 4];
++static float* Setting(long offset) { return (float*)((char*)g_weather + 0x114 + offset); }
++static bool WorldHasData(long x, long y)                  // a cell on the edge of maps belongs to the map at it, else to the one left of it, above it, or both
++{
++    const Map* map = Owner(x, y); if (!map) map = Owner(x - 1, y); if (!map) map = Owner(x, y - 1); if (!map) map = Owner(x - 1, y - 1);
++    return map && Holds(map, x - map->WorldX, y - map->WorldY);
++}
++static long Down(double v) { long n = (long)v; return n > v ? n - 1 : n; }
++static bool Covered(const float* span, const float* pos)  // the ground lies at or above the top of the box in all four corners
++{
++    for (int c = 0; c < 4; ++c) {
++        long x = c & 2 ? -Down(-((double)pos[0] + span[0] * 0.5)) : Down((double)pos[0] - span[0] * 0.5), y = c & 1 ? -Down(-((double)pos[1] + span[1] * 0.5)) : Down((double)pos[1] - span[1] * 0.5);
++        const Map* map = Owner(x, y); if (!WorldHasData(x, y) || (map ? GroundOf(map, x - map->WorldX, y - map->WorldY) : 0.0) < (double)pos[2] + span[2] * 0.5) return false;
++    }
++    return true;
++}
++struct Constant { const void* Manager; long Index; float V[4]; };
++static Constant g_constants[80]; static int g_count; static void OnConstant();
++extern "C" void __fastcall SetFloats(void* manager, int, unsigned long index, float x, float y, float z, float w) { Constant c = { manager, (long)index, { x, y, z, w } }; if (g_count < 80) g_constants[g_count++] = c; OnConstant(); }
++extern "C" void __fastcall SetVector(void* manager, int edx, unsigned long index, const float* v, float w) { SetFloats(manager, edx, index, v[0], v[1], v[2], w); }
++static void Want(int at, long index, double x, double y, double z, double w)
++{
++    const Constant& c = g_constants[at]; if (at >= g_count || c.Index != index || !Near(c.V[0], x, 1e-5) || !Near(c.V[1], y, 1e-5) || !Near(c.V[2], z, 1e-5) || !Near(c.V[3], w, 1e-5)) Bad("constant", at, index);
++}
++static float* Mask(int m) { return (float*)((char*)g_weather + 0x66c + 0x5c * m); }      // sphere, two box corners, 4 x 3 inverse transform
++static void FillMasks() { for (int m = 0; m < 3; ++m) for (int i = 4; i < 22; ++i) Mask(m)[i] = (float)(1000 * m + 10 * i + 1); }
++static void WantCommon(int at, long index)
++{
++    const float* span = Setting(0xc0); Want(at++, index++, span[0], span[1], span[2], 8388608.0);
++    for (int m = 0; m < 3; ++m) { const float* v = Mask(m); for (int c = 0; c < 3; ++c) Want(at++, index++, v[10 + c], v[13 + c], v[16 + c], v[19 + c]); Want(at++, index++, v[4], v[5], v[6], 0.0); Want(at++, index++, v[7], v[8], v[9], 0.0); }
++}
++static unsigned long g_render[0x3f00 / 4], g_camera[0x228 / 4], g_resources[0x31e0 / 4], g_bank[0x30c / 4], g_def[0x200 / 4], g_shaders[4]; static void* g_infos[8 * 0x2c / 4]; static int g_restored;
++extern "C" { void* g_state_manager = g_render; }
++static void OnConstant() { if (g_constants[g_count - 1].Manager != g_shaders) Bad("shader manager", g_count, 0); }
++extern "C" void __fastcall Restore(void* manager) { if (manager != g_render) Bad("state manager", 0, 0); ++g_restored; }
++struct Step { int Kind; const void* What; float At[3]; };                                                    // 1 pixel shader, 2 vertex shader, 3 rain box, 4 snow box
++static Step g_steps[1700], g_want[1700]; static int g_step_count, g_want_count;
++static void Note(Step* list, int& count, int kind, const void* what, const float* at) { Step& s = list[count]; if (count < 1699) ++count; s.Kind = kind; s.What = what; for (int i = 0; i < 3; ++i) s.At[i] = at ? at[i] : 0.0f; }
++extern "C" void __fastcall ApplyVertex(void* manager, int, const void* shader, bool flag) { if (manager != g_shaders || flag) Bad("vertex shader", flag, 0); Note(g_steps, g_step_count, 2, shader, 0); }
++extern "C" void __fastcall ApplyPixel(void* manager, int, const void* shader) { if (manager != g_shaders) Bad("pixel shader", 0, 0); Note(g_steps, g_step_count, 1, shader, 0); }
++extern "C" void __fastcall RainBox(void* renderer, int, const float* at) { Note(g_steps, g_step_count, 3, renderer, at); }
++extern "C" void __fastcall SnowBox(void* renderer, int, const float* at) { Note(g_steps, g_step_count, 4, renderer, at); }
++extern "C" float __fastcall RadiusSquared(const void*) { return 4.0f; }
++static int g_views; static bool InView(const float* at) { return ((long)at[0] + 3 * (long)at[1] + (long)at[2] + 1000) % 5 != 0; }
++extern "C" bool __fastcall ClipBox(const void* camera, int, const float* box) { ++g_views; if (camera != g_camera) Bad("camera", 0, 0); return InView(box + 9); }
++struct Device { void** Table; }; static void* g_table[120]; static Device g_device = { g_table };
++struct Bound { int Calls; unsigned long A, B, C, D; }; static Bound g_texture, g_stream, g_indices;
++static long __stdcall SetTexture(void* device, unsigned long stage, void* texture) { Bound b = { g_texture.Calls + 1, stage, (unsigned long)texture, 0, 0 }; g_texture = b; if (device != &g_device) Bad("device", 0, 0); return 0; }
++static long __stdcall SetStream(void*, unsigned long stream, void* buffer, unsigned long offset, unsigned long stride) { Bound b = { g_stream.Calls + 1, stream, (unsigned long)buffer, offset, stride }; g_stream = b; return 0; }
++static long __stdcall SetIndices(void*, void* buffer) { Bound b = { g_indices.Calls + 1, (unsigned long)buffer, 0, 0, 0 }; g_indices = b; return 0; }
++static double Sq(double v) { return v * v; }
++// the walk over 81 boxes on nine levels, as the function has to do it: camera (or the saved answer), ground, masks
++static void WantBoxes(double radius, int kind, long pixel, long vertex, long* saved)
++{
++    static float plain[729][3], masked[729][3]; int plains = 0, maskeds = 0; const float* span = Setting(0xc0); const float* eye = (const float*)(g_camera + 0x54 / 4); bool locked = ((char*)g_weather)[0x114 + 6] != 0;
++    float smallest = span[0] < span[1] ? span[0] : span[1]; if (span[2] < smallest) smallest = span[2];
++    for (int level = 1; level < 10; ++level) for (int i = 0; i < 81; ++i) {
++        const float* box = Setting(0xe8) + 3 * i; float at[3] = { box[0], box[1], box[2] + (level - 5) * span[2] }; long& hidden = saved[i * level];
++        if (!locked) hidden = Sq(eye[0] - at[0]) + Sq(eye[1] - at[1]) + Sq(eye[2] - at[2]) <= Sq(radius + smallest) && InView(at) ? 0 : 1;
++        if (hidden || Covered(span, at)) continue;
++        bool in_mask = false; for (int m = 0; m < 3; ++m) { const float* s = Mask(m); if (Sq(at[0] - s[0]) + Sq(at[1] - s[1]) + Sq(at[2] - s[2]) < Sq(s[3] + 2.0)) in_mask = true; }
++        std::memcpy(in_mask ? masked[maskeds++] : plain[plains++], at, 12);
++    }
++    g_want_count = 0; Note(g_want, g_want_count, 1, (char*)g_weather + pixel, 0); Note(g_want, g_want_count, 2, (char*)g_weather + vertex, 0); for (int p = 0; p < plains; ++p) Note(g_want, g_want_count, kind, g_weather, plain[p]);
++    Note(g_want, g_want_count, 2, (char*)g_weather + vertex + 8, 0); for (int q = 0; q < maskeds; ++q) Note(g_want, g_want_count, kind, g_weather, masked[q]);
++    if (plains < 40 || maskeds < 10) Bad("the boxes do not reach every branch", plains, maskeds);
++}
++static void Compare(const long* saved)
++{
++    if (g_step_count != g_want_count) Bad("steps", g_step_count, g_want_count);
++    for (int i = 0; i < g_step_count && i < g_want_count; ++i) if (g_steps[i].Kind != g_want[i].Kind || g_steps[i].What != g_want[i].What || std::memcmp(g_steps[i].At, g_want[i].At, 12)) Bad("step", i, g_steps[i].Kind);
++    if (std::memcmp((char*)g_weather + 0x784, saved, 729 * 4)) Bad("saved answers of the camera", 0, 0);
++}
++static void SetUpRender()
++{
++    SetUp(0); SetThemes(); Fill(6000, 50); g_table[65] = (void*)SetTexture; g_table[100] = (void*)SetStream; g_table[104] = (void*)SetIndices; g_render[0x3cf0 / 4] = (unsigned long)&g_device; g_render[0x2814 / 4] = 1; g_render[0x2808 / 4] = 5;
++    NEngineInternal::GPResourceManager = (CEngineResourceManager*)g_resources; NEngineInternal::GPRenderManager = (CRenderManager*)g_render; NEngineInternal::GPEnvironmentDef = (CEnvironmentDef*)g_def; NEngineInternal::GPCamera = (CEngineCamera*)g_camera; NEngineInternal::GPShaderRenderManager = (CShaderRenderManager*)g_shaders;
++    g_resources[0x954 / 4] = (unsigned long)g_bank; g_bank[0x1e0 / 4] = (unsigned long)g_infos; g_bank[0x1e4 / 4] = (unsigned long)(g_infos + 8 * 0x2c / 4); g_def[0xf8 / 4] = 5; g_def[0xfc / 4] = 6;
++    float* span = Setting(0xc0); span[0] = 6.0f; span[1] = 8.0f; span[2] = 4.0f; for (int i = 0; i < 81; ++i) { float* box = Setting(0xe8) + 3 * i; box[0] = 62.0f + i % 9 * 6.0f; box[1] = 94.0f + i / 9 * 8.0f; box[2] = 6.0f + i % 4; }
++    float eye[3] = { 86.0f, 126.0f, 8.0f }; std::memcpy(g_camera + 0x54 / 4, eye, 12); for (int k = 0; k < 12; ++k) { ((float*)g_camera)[0x114 / 4 + k] = 200.0f + k; ((float*)g_camera)[0x144 / 4 + k] = 300.0f + k; }
++    static const float sphere[3][4] = { { 80, 110, 8, 9 }, { 100, 140, 4, 12 }, { 70, 150, 20, 5 } }; FillMasks(); for (int m = 0; m < 3; ++m) std::memcpy(Mask(m), sphere[m], 16);
++}
++static void Lock(long* saved) { ((char*)g_weather)[0x114 + 6] = 1; for (int i = 0; i < 729; ++i) saved[i] = ((long*)((char*)g_weather + 0x784))[i] = i % 3 != 0; g_step_count = g_count = g_views = 0; }
++static void Captured(int restored)                          // one bookmark on the state stack, the mask one place on, one restore
++{
++    if (g_render[(8 + 8 * 5) / 4] != (unsigned long)((char*)g_render + 0x3a24) || g_render[0x2814 / 4] != 2 || g_restored != restored) Bad("capture block", g_render[0x2814 / 4], g_restored);
++    g_render[0x2814 / 4] = 1; g_render[0x2808 / 4] = 5;
++}
++static unsigned long g_wind[0x660 / 4], g_display[0x220 / 4], g_info_frame[4], g_frame[8], g_d3d[2], g_uses[0x30 / 4], g_managed[8]; static unsigned long* g_new; static int g_made, g_loads, g_removed, g_inserted;
++extern "C" void* __fastcall FrameData(unsigned long* data, int, const void* info_frame) { std::memset(data, 0, 0x44); data[1] = 1; g_new = data; ++g_made; if (info_frame != g_info_frame) Bad("info frame", 0, 0); return data; }
++extern "C" void __fastcall BeginLoading(void* data, int, unsigned long level, unsigned long flags) { ++g_loads; if (data != g_new || level || flags) Bad("loading", level, flags); }
++extern "C" void __fastcall ListRemove(void* resource) { ++g_removed; if (resource != g_new && resource != g_managed) Bad("resource", 0, 0); }
++extern "C" void __fastcall ListInsert(void*, int, void* before, void* after) { ++g_inserted; if (before != (void*)0x5555 || after != g_uses + 1) Bad("place in the list", 0, 0); }
+ 
+ int main()
+ {
+-    static Renderer r;
+-    r.PlainCount = r.ClippedCount = 0; r.AttachedStage3 = -1; r.PointSprite = r.PointScale = false;
+-    r.S.SnowFadeStart = 2.0f; r.S.SnowFadeEnd = 30.0f; r.S.SnowMaxAlpha = 0.75f; r.S.SnowWindSpeedMultiplier = 0.5f;
+-    r.S.SnowflakeBaseSize = 0.01f; r.S.SnowflakeScaleOffset = 1.0f; r.S.SnowflakeScaleDistanceFactor = 0.1f;
+-    r.S.SnowflakeScaleDistanceSqrFactor = 0.01f; r.S.SnowflakeScaleMax = 4.0f; r.S.SnowflakeScaleMin = 0.5f;
+-    r.S.ParticleBoxSpan = Vec(8.0f, 8.0f, 2.0f); r.S.WeatherWindMaxSpeed = 3.0f; r.S.WeatherWindMinSpeed = 1.0f;
+-    r.S.WeatherWindSpeedMultiplier = 2.0f; r.S.ParticleBoxLocked = false; r.S.SnowTimePassed = 12.5f;
+-    for (int s = 0; s < 5; ++s) { r.S.SnowWindFactors[s] = 0.1f * (s + 1); r.S.SnowSpeedFactors[s] = 1.0f + s; }
+-    for (int i = 0; i < 81; ++i) r.S.ParticleBoxPos[i] = Vec((float)(i % 9) * 8.0f - 20.0f, (float)(i / 9) * 2.0f, 0.0f);
+-    for (int k = 0; k < 729; ++k) r.SavedBoxVisibility[k] = 1;
+-    r.WindVector = Vec(1.0f, 0.0f, -2.0f); r.WindSpeed = 5.0f; r.ViewportTLY = 10; r.ViewportBRY = 490;
+-
+-    InfoFrame info;
+-    // 1: no frame data yet -> created, loading begun, nothing drawn.
+-    r.RenderSnow(info, 3);
+-    if (!info.Data || info.Data->BeginLoadingCalls != 1 || g_constant_count != 0 || r.AttachedStage3 != -1) { std::printf("00b54e30_TEST FAIL\n"); return 1; }
+-    // 2: data but not loaded -> another load request, nothing drawn.
+-    r.RenderSnow(info, 4);
+-    if (info.Data->BeginLoadingCalls != 2 || g_constant_count != 0) { std::printf("00b54e30_TEST FAIL\n"); return 1; }
+-    // 3: loaded (coarse level 7): touched, finer level requested, frame shared and released again, everything drawn.
+-    FrameData* data = new FrameData(); data->ReferenceCount = 1; data->Texture = 42;
+-    info.Data->Loaded = data;
+-    r.RenderSnow(info, 5);
+-    if (info.Data->TouchedFrame != 5 || info.Data->TouchedMipmapLevel != 0 || info.Data->BeginLoadingCalls != 3 || data->ReferenceCount != 1) { std::printf("00b54e30_TEST FAIL\n"); return 1; }
+-    if (r.AttachedStage3 != 42 || !r.PointSprite || !r.PointScale) { std::printf("00b54e30_TEST FAIL\n"); return 1; }
+-    // constants: 1 (wind 5*2 = 10 clamped to 3 -> (3, 0, -6) * 0.5), 2, 3, 4, common 5, sets 6..10
+-    if (g_constant_count != 10) { std::printf("00b54e30_TEST FAIL\n"); return 1; }
+-    if (g_constants[0].Index != 1 || !Near(g_constants[0].X, 1.5f) || !Near(g_constants[0].Y, 0.0f) || !Near(g_constants[0].Z, -3.0f) || !Near(g_constants[0].W, 12.5f)) { std::printf("00b54e30_TEST FAIL\n"); return 1; }
+-    if (g_constants[1].Index != 2 || !Near(g_constants[1].X, 30.0f / (2.0f - 30.0f) + 1.0f) || !Near(g_constants[1].Y, 1.0f / 28.0f) || !Near(g_constants[1].Z, 0.75f)) { std::printf("00b54e30_TEST FAIL\n"); return 1; }
+-    if (g_constants[2].Index != 3 || !Near(g_constants[2].X, 480.0f * 0.01f) || !Near(g_constants[2].W, 0.01f)) { std::printf("00b54e30_TEST FAIL\n"); return 1; }
+-    if (g_constants[3].Index != 4 || !Near(g_constants[3].X, 0.5f) || !Near(g_constants[3].Y, 4.0f)) { std::printf("00b54e30_TEST FAIL\n"); return 1; }
+-    if (g_constants[4].Index != 5 || !Near(g_constants[4].W, 8388608.0f)) { std::printf("00b54e30_TEST FAIL\n"); return 1; }
+-    for (int s = 0; s < 5; ++s)
+-        if (g_constants[5 + s].Index != (unsigned long)(6 + s) || !Near(g_constants[5 + s].X, 0.1f * (s + 1)) || !Near(g_constants[5 + s].Y, 1.0f + s)) { std::printf("00b54e30_TEST FAIL\n"); return 1; }
+-    // boxes: independent count over the nine levels z = -8, -6, .., 8
+-    int plain = 0, clipped = 0;
+-    for (int lv = 0; lv < 9; ++lv) {
+-        float z = -8.0f + 2.0f * lv;
+-        for (int i = 0; i < 81; ++i) {
+-            float x = (float)(i % 9) * 8.0f - 20.0f, y = (float)(i / 9) * 2.0f;
+-            if (!(x < 30.0f)) continue;
+-            if (z < -1.0f) continue;
+-            if (y > 10.0f) ++clipped; else ++plain;
+-        }
+-    }
+-    if (r.PlainCount != plain || r.ClippedCount != clipped || plain == 0 || clipped == 0) { std::printf("00b54e30_TEST FAIL\n"); return 1; }
+-    // the saved camera visibility is reused when the boxes are locked
+-    for (int k = 0; k < 729; ++k) r.SavedBoxVisibility[k] = 1;
+-    r.S.ParticleBoxLocked = true; r.PlainCount = r.ClippedCount = 0; g_constant_count = 0;
+-    r.RenderSnow(info, 6);
+-    if (r.PlainCount != 0 || r.ClippedCount != 0 || data->ReferenceCount != 1) { std::printf("00b54e30_TEST FAIL\n"); return 1; }
+-    delete data; delete info.Data;
+-    std::printf("00b54e30_TEST PASS\n");
+-    return 0;
+-}
+\ No newline at end of file
++    SetUpRender(); static long saved[729]; float* s = Setting(0); s[0x3c / 4] = 40.0f; s[0x38 / 4] = 15.0f; s[0x40 / 4] = 0.75f; s[0x4c / 4] = 0.5f; s[0x50 / 4] = 0.01f; s[0x54 / 4] = 1.0f; s[0x58 / 4] = 0.1f; s[0x5c / 4] = 0.02f; s[0x60 / 4] = 4.0f; s[0x64 / 4] = 0.5f; s[0xcc / 4] = 3.0f; s[0xd0 / 4] = 1.0f; s[0xd4 / 4] = 2.0f; s[0x4c4 / 4] = 12.5f;
++    for (int i = 0; i < 5; ++i) { s[0x530 / 4 + i] = 0.1f * (i + 1); s[0x544 / 4 + i] = 1.0f + i; }
++    g_weather[(0x54 + 4) / 4] = 0x1111; ((unsigned char*)g_weather)[0x54 + 0x10] = 24; NEngineInternal::GPEngineEnvironment = (CEngineEnvironment*)g_wind; NEngineInternal::GPDisplayManager = (CDisplayManager*)g_display;
++    float wind[3] = { 1.0f, 0.5f, -2.0f }; std::memcpy(g_wind + 0x61c / 4, wind, 12); float& speed = ((float*)g_wind)[0x640 / 4]; speed = 5.0f; g_display[0x1f8 / 4] = 10; g_display[0x200 / 4] = 490;
++    g_infos[(6 * 0x2c + 0x28) / 4] = g_info_frame; g_info_frame[3] = (unsigned long)((char*)g_infos + 6 * 0x2c); g_infos[(6 * 0x2c + 0x20) / 4] = g_bank; g_bank[0x194 / 4] = 77; g_uses[0x10 / 4] = 0x5555; g_uses[0x2c / 4] = 9;
++    Snow(g_weather, 0, 0); if (g_made != 1 || g_loads != 1 || g_info_frame[2] != (unsigned long)g_new || g_count || g_step_count || g_texture.Calls) Bad("first frame: data made, loading begun", g_made, g_loads); Captured(1);
++    Snow(g_weather, 0, 0); if (g_made != 1 || g_loads != 2 || g_count || g_step_count || g_texture.Calls) Bad("still loading", g_made, g_loads); Captured(2);
++    unsigned long* data = g_new; data[0x1c / 4] = (unsigned long)g_frame; g_frame[0] = 1; g_frame[2] = (unsigned long)g_d3d; g_d3d[0] = 0x3333; ((signed char*)data)[0x38] = 7; ((signed char*)data)[0x3a] = 127; data[2] = (unsigned long)g_uses; data[0x18 / 4] = 3; data[0x24 / 4] = (unsigned long)g_managed; g_managed[2] = (unsigned long)g_uses; g_managed[6] = 3;
++    Snow(g_weather, 0, 0); Captured(3);
++    if (g_loads != 3 || data[0x3c / 4] != 77 || ((signed char*)data)[0x3a] != 0 || g_frame[0] != 1) Bad("loaded: frame number, level, references", data[0x3c / 4], g_frame[0]);
++    if (g_removed != 2 || g_inserted != 2 || data[0x18 / 4] != 9 || g_managed[6] != 9) Bad("both resources used in this frame", g_removed, g_inserted);
++    if (g_texture.Calls != 1 || g_texture.A != 3 || g_texture.B != 0x3333 || g_render[0x3cb8 / 4] != 4 || g_render[0x3d0c / 4] != 0x3333) Bad("texture", g_texture.A, g_texture.B);
++    if (g_stream.Calls != 1 || g_stream.A != 0 || g_stream.B != 0x1111 || g_stream.D != 24 || g_indices.Calls) Bad("buffer", g_stream.B, g_stream.D);
++    if (g_render[0x2a9c / 4] != 1 || g_render[0x2ab0 / 4] != 1 || g_render[0x280c / 4] != 2) Bad("point sprites and point scale on", g_render[0x2a9c / 4], g_render[0x2ab0 / 4]);
++    if (g_count != 25) Bad("constants", g_count, 25);
++    Want(0, 1, 1.5, 0.75, -3.0, 12.5); Want(1, 2, 40.0 / -25.0 + 1.0, 1.0 / 25.0, 0.75, 0.0); Want(2, 3, 4.8, 1.0, 0.1, 0.02); Want(3, 4, 0.5, 4.0, 0.0, 0.0); WantCommon(4, 5); for (int k = 0; k < 5; ++k) Want(20 + k, 21 + k, 0.1 * (k + 1), 1.0 + k, 0.0, 0.0);
++    WantBoxes(40.0, 4, 0xf8, 0xe8, saved); Compare(saved);
++    Lock(saved); speed = 0.25f; Snow(g_weather, 0, 0); Captured(4); WantBoxes(40.0, 4, 0xf8, 0xe8, saved); Compare(saved); if (g_views) Bad("locked boxes: camera asked", g_views, 0);
++    Want(0, 1, 0.5, 0.25, -1.0, 12.5); if (g_removed != 2 || g_texture.Calls != 1 || g_frame[0] != 1) Bad("second time in the same frame", g_removed, g_texture.Calls);      // the wind below its least speed
++    speed = 1.0f; g_step_count = g_count = 0; Snow(g_weather, 0, 0); Want(0, 1, 1.0, 0.5, -2.0, 12.5);                                                                   // between the two limits
++    if (g_bad) { std::printf("00b54e30_TEST FAIL\n"); return 1; }
++    std::printf("00b54e30_TEST PASS\n"); return 0;
++}
+diff --git a/rebuild/include/engine/CEngineMap.h b/rebuild/include/engine/CEngineMap.h
+index ddb1726..4acede6 100644
+--- a/rebuild/include/engine/CEngineMap.h
++++ b/rebuild/include/engine/CEngineMap.h
+@@ -85,44 +85,43 @@ public:
+     long PeekWorldX() const { return WorldPosX; }
+     long PeekWorldY() const { return WorldPosY; }
+     const CIDrawMap* PeekGameMap() const { return GameMap; }
+-    bool MapHasDataAtPoint(long x, long y) const
++    // engine_world_map_inline.hpp 134-158 (FableWin.pdb).
++#ifdef FABLE_RETAIL_CENGINEMAP_PEEK_FORCEINLINE
++    FABLE_FORCEINLINE
++#endif
++    bool MapHasDataAtPoint(long xp, long yp) const
+     {
+-#ifdef FABLE_RETAIL_CENGINEMAP_MAPHASDATA_IFRETURN
+-        // Retail opt-in (chunk 2037): the out-of-range test returns false and the last test is returned as a value, which keeps
+-        // retail's `test ; setne al` (with the out-of-range paths on the caller's shared `xor al,al`) where the result is returned
+-        // or tested: CEngineWorldMap::MapHasDataAtPoint's COMDAT 0x00B56880 (0x00B56915..0x00B5691D) grades MATCH with this body,
+-        // RELOCATION-masked DIFFER(533v540) with the && chain (the chain's 0 / 1 are materialised as `xor eax,eax` / `mov eax,1`
+-        // and the four returns merged into one), and ClipBoxToLandscape 0x00B52F7F..0x00B52F84 / 0x00B530D0 tests the setne value.
+-        if (x < PeekWidth() && y < PeekHeight() && x >= 0 && y >= 0)
+-            return GameMap != 0;
++        if (xp >= MapWidth || yp >= MapHeight || xp < 0 || yp < 0)
++            return false;
++        if (GameMap)
++            return true;
+         return false;
+-#else
+-        return x < PeekWidth() && y < PeekHeight() && x >= 0 && y >= 0 && GameMap != 0;
+-#endif
+     }
+-    long PeekThemeId(long x, long y, long layer) const;
+-    unsigned char PeekThemeBlend(long x, long y, long layer) const;
+-    float PeekLandscapeHeight(long x, long y) const;
++    long PeekThemeId(long xp, long yp, long level) const;
++    unsigned char PeekThemeBlend(long xp, long yp, long level) const;
++    float PeekLandscapeHeight(long xp, long yp) const;
+ #ifdef FABLE_RETAIL_CENGINEMAP_PEEKNORMAL
+     // Nested opt-in (chunk 1013b, row 0x00B3FC40): Ego_r.pdb / FableWin.pdb ?PeekMapNormal@CEngineMap@@QBE?AVC3DVector@@JJ@Z (retail
+     // 0x00B3F5E0) and ?PeekInterpolatedMapNormal@CEngineMap@@QBE?AVC3DVector@@MM@Z (the row).
+-    C3DVector PeekMapNormal(long x, long y) const;
+-    C3DVector PeekInterpolatedMapNormal(float x, float y) const;
++    C3DVector PeekMapNormal(long xp, long yp) const;
++    C3DVector PeekInterpolatedMapNormal(float xp, float yp) const;
+ #endif
+ #ifdef FABLE_RETAIL_CENGINEMAP_PEEKWATER
+     // Nested opt-in (chunk 1013b, row 0x00B41770 PeekInterpolatedWaterHeight): Ego_r.pdb / FableWin.pdb ?PeekHasWater@CEngineMap@@QBE_NJJ@Z
+     // (retail 0x00B412A0), ?PeekHasWaterFast@..@@QBE_NJJ@Z (0x00B40260), ?PeekWaterDepth@..@@QBEMJJ@Z (0x00B40BD0) and the row itself.
+-    bool PeekHasWater(long x, long y) const;
++    bool PeekHasWater(const long mapx, const long mapy) const;
+ #ifdef FABLE_RETAIL_MAP_WATER_TYPE_PASS29
+     EWaterType PeekWaterType(long mapx,long mapy) const;
+ #endif
+-    bool PeekHasWaterFast(long x, long y) const;
+-    float PeekWaterDepth(long x, long y) const;
+-    float PeekInterpolatedWaterHeight(long x, long y, long radius) const;
++    bool PeekHasWaterFast(const long mapx, const long mapy) const;
++    float PeekWaterDepth(const long mapx, const long mapy) const;
++    float PeekInterpolatedWaterHeight(const long mapx, const long mapy, const long distance_to_look) const;
++    // ?PeekInterpolatedWaterDepth@CEngineMap@@QBEMJJJ@Z (Ego_r.pdb / FableWin.pdb, retail 0x00B41C30).
++    float PeekInterpolatedWaterDepth(const long mapx, const long mapy, const long distance_to_look) const;
+ #endif
+ #ifdef FABLE_RETAIL_CENGINEMAP_PEEKWATERHEIGHT
+     // hand3c opt-in (row 0x00B41A80): Ego_r.pdb / FableWin.pdb ?PeekWaterHeight@CEngineMap@@QBEMJJ@Z (retail 0x00B41A80, `ret 8`).
+-    float PeekWaterHeight(long x, long y) const;
++    float PeekWaterHeight(const long mapx, const long mapy) const;
+ #endif
+ private:
+     // 0x00B43AF2: `fmul [128.0f] ; fstp/fld ; fistp ; fild ; fmul [1/128.0f]` -- heights snap to 1/128 of a unit.
+@@ -163,191 +162,111 @@ private:
+     CArray<long> StaticMapGenerationVisibilityInfoObservingMaps;
+ };
+ #ifdef FABLE_RETAIL_CENGINEMAP_PEEK_BODIES
+-// Retail opt-in (chunk 2021, rows 0x00B40BD0 PeekWaterDepth / 0x00B3F5E0 PeekMapNormal): the bodies of the three header inline
+-// Peek members (Ego_r.pdb / FableWin.pdb ?PeekThemeId@CEngineMap@@QBEJJJJ@Z, ?PeekThemeBlend@CEngineMap@@QBEEJJJ@Z,
+-// ?PeekLandscapeHeight@CEngineMap@@QBEMJJ@Z; retail keeps their COMDAT copies in this TU's inline run 0x00B43720 / 0x00B43870 /
+-// 0x00B439C0, after the TU's ordinary members). A cell outside this map (or a map without its game map) is looked up in the
+-// neighbouring map that holds it (the self call: a loop in the out-of-line copy, a call to that copy where the body is expanded),
+-// else clamped to this map's edge.
+-// - Plain inline, not a forced inline: other TUs call the COMDAT copy at plain-inline sites (CWaterPatchMesh::GetWaterType
+-//   0x00BEAB40 calls PeekThemeId 0x00B43720 three times inside its loops, 0x00BEAB8A..0x00BEABAE), which a forced inline would
+-//   have expanded. The CEngineMap TU expands them at every site (inline score 403..575 for PeekThemeId / PeekThemeBlend, 443 for
+-//   PeekLandscapeHeight): its rows carry a `/d2inlT<N>` flag (EXTRA_RULES 2026-11-08 inline-budget device).
+-// - g_pEngineWorldMap is read at each use, not copied into a local: a local copy changes the first expanded copy's allocation
+-//   (row 0x00B40BD0: the MapWidth CSE is rematerialised instead of spilled to [esp+38h], 0x00B40BF3, and the x / y copies take
+-//   other registers); with the global read in place the copy uses the global's own allocation candidate.
++// The bodies of engine_world_map_inline.hpp (FableWin.pdb line numbers): PeekThemeId 163-190, PeekThemeBlend 195-222, PeekLandscapeHeight
++// 228-262; names of the parameters and of the local `map` from the same PDB. A cell outside this map, or a map without its game map, is
++// looked up in the map that holds the world cell (the self call: a loop in the out-of-line copy, a call of that copy where the body is
++// expanded), else clamped to this map's edge. GetMap takes world coordinates and subtracts the map offset itself.
++// - One text for all users: the copies 0x00B43720, 0x00B43870, 0x00B439C0 and the bodies expanded in the CEngineMap rows of
++//   engine_world_map.cpp and in the CEngineWeatherRenderer rows of engine_weather_renderer.cpp.
++// - Plain inline: other files call the copy (CWaterPatchMesh::GetWaterType 0x00BEAB40 calls 0x00B43720 three times). The CEngineMap file
++//   expands them by its /d2inlT<N>. FABLE_RETAIL_CENGINEMAP_PEEK_FORCEINLINE (engine_weather_renderer.cpp only) forces MapHasDataAtPoint,
++//   PeekLandscapeHeight and CEngineWorldMap::GetMap(x, y): see the Inline-budget line of CEngineWeatherRenderer::ClipBoxToCamera 0x00B51F60.
+ // Needs FABLE_RETAIL_CENGINEMAP_PEEK, FABLE_RETAIL_CIDRAWMAP(_DRAW) and FABLE_RETAIL_CENGINEWORLDMAP(_GETMAPXY).
+ #include "engine/CEngineWorldMap.h"
+ #include "engine/CIDrawMap.h"
+-#ifdef FABLE_RETAIL_CENGINEMAP_GPENGINEWORLDMAP
+-// Opt-in (NF44 round 6, rows 0x00B3F5E0 / 0x00B40BD0 / 0x00B52DD0): the global at 0x01436E8C is Ego_r.pdb / FableWin.pdb
+-// ?GPEngineWorldMap@NEngineInternal@@3PAVCEngineWorldMap@@A; the bodies below read it through FABLE_CENGINEMAP_WORLDMAP.
+ namespace NEngineInternal { extern CEngineWorldMap* GPEngineWorldMap; }   // 0x01436E8C
+-#define FABLE_CENGINEMAP_WORLDMAP NEngineInternal::GPEngineWorldMap
+-#else
+-extern CEngineWorldMap* g_pEngineWorldMap;   // 0x01436E8C (landed spelling, CEngineWorldMap::SetWorld 0x00B42ED0)
+-#define FABLE_CENGINEMAP_WORLDMAP g_pEngineWorldMap
+-#endif
+ 
+-#ifdef FABLE_RETAIL_CENGINEMAP_PEEKTHEMEID_ORIGINAL_PASS27
+-// FableWin 0x02D5CE80 and Pass26 retail 0x00B43720: GetMap receives world coordinates
+-// and handles the map origin itself. Shared by callers that expand this inline member.
+ inline long CEngineMap::PeekThemeId(long xp, long yp, long level) const
+ {
+-    if (!MapHasDataAtPoint(xp,yp)) {
+-        CEngineMap* map = NEngineInternal::GPEngineWorldMap->GetMap(
+-            PeekWorldX() + xp,
+-            PeekWorldY() + yp);
+-        if (map && map->MapHasDataAtPoint(PeekWorldX() + xp - map->PeekWorldX(), PeekWorldY() + yp - map->PeekWorldY()))
+-            return map->PeekThemeId(PeekWorldX() + xp - map->PeekWorldX(), PeekWorldY() + yp - map->PeekWorldY(), level);
++    if (!MapHasDataAtPoint(xp, yp)) {
++        CEngineMap* map = NEngineInternal::GPEngineWorldMap->GetMap(WorldPosX + xp, WorldPosY + yp);
++        if (map && map->MapHasDataAtPoint(WorldPosX + xp - map->WorldPosX, WorldPosY + yp - map->WorldPosY))
++            return map->PeekThemeId(WorldPosX + xp - map->WorldPosX, WorldPosY + yp - map->WorldPosY, level);
+         if (xp < 0)
+             xp = 0;
+-        else if (xp > PeekWidth() - 1)
+-            xp = PeekWidth() - 1;
++        else if (xp > MapWidth - 1)
++            xp = MapWidth - 1;
+         if (yp < 0)
+             yp = 0;
+-        else if (yp > PeekHeight() - 1)
+-            yp = PeekHeight() - 1;
++        else if (yp > MapHeight - 1)
++            yp = MapHeight - 1;
+     }
+     if (GameMap)
+         return GameMap->DrawGetEngineThemeAt(xp, yp, level);
+     return 0;
+ }
+-#else
+-inline long CEngineMap::PeekThemeId(long x, long y, long layer) const
+-{
+-    if (x >= PeekWidth() || y >= PeekHeight() || x < 0 || y < 0 || !GameMap) {
+-        long worldX = PeekWorldX() - FABLE_CENGINEMAP_WORLDMAP->MapOffsetX + x;
+-        long worldY = PeekWorldY() - FABLE_CENGINEMAP_WORLDMAP->MapOffsetY + y;
+-        const CEngineMap* map = FABLE_CENGINEMAP_WORLDMAP->GetMap(worldX, worldY);
+-#ifdef FABLE_RETAIL_CENGINEMAP_MAPHASDATA_IFRETURN
+-        // The neighbour test written out as in PeekLandscapeHeight below (out-of-line copy: same object as the call form).
+-        if (map) {
+-            long mapY = PeekWorldY() - map->PeekWorldY() + y;
+-            long mapX = PeekWorldX() - map->PeekWorldX() + x;
+-            if (mapX < map->PeekWidth() && mapY < map->PeekHeight() && mapX >= 0 && mapY >= 0 && map->GameMap)
+-                return map->PeekThemeId(PeekWorldX() - map->PeekWorldX() + x, PeekWorldY() - map->PeekWorldY() + y, layer);
+-        }
+-#else
+-        if (map && map->MapHasDataAtPoint(PeekWorldX() - map->PeekWorldX() + x, PeekWorldY() - map->PeekWorldY() + y))
+-            return map->PeekThemeId(PeekWorldX() - map->PeekWorldX() + x, PeekWorldY() - map->PeekWorldY() + y, layer);
+-#endif
+-        if (x < 0)
+-            x = 0;
+-        else if (x > PeekWidth() - 1)
+-            x = PeekWidth() - 1;
+-        if (y < 0)
+-            y = 0;
+-        else if (y > PeekHeight() - 1)
+-            y = PeekHeight() - 1;
+-    }
+-    if (GameMap)
+-        return GameMap->DrawGetEngineThemeAt(x, y, layer);
+-    return 0;
+-}
+ 
+-#endif
+-
+-inline unsigned char CEngineMap::PeekThemeBlend(long x, long y, long layer) const
++inline unsigned char CEngineMap::PeekThemeBlend(long xp, long yp, long level) const
+ {
+-    if (x >= PeekWidth() || y >= PeekHeight() || x < 0 || y < 0 || !GameMap) {
+-        long worldX = PeekWorldX() - FABLE_CENGINEMAP_WORLDMAP->MapOffsetX + x;
+-        long worldY = PeekWorldY() - FABLE_CENGINEMAP_WORLDMAP->MapOffsetY + y;
+-        const CEngineMap* map = FABLE_CENGINEMAP_WORLDMAP->GetMap(worldX, worldY);
+-#ifdef FABLE_RETAIL_CENGINEMAP_MAPHASDATA_IFRETURN
+-        // The neighbour test written out as in PeekLandscapeHeight below (out-of-line copy: same object as the call form).
+-        if (map) {
+-            long mapY = PeekWorldY() - map->PeekWorldY() + y;
+-            long mapX = PeekWorldX() - map->PeekWorldX() + x;
+-            if (mapX < map->PeekWidth() && mapY < map->PeekHeight() && mapX >= 0 && mapY >= 0 && map->GameMap)
+-                return map->PeekThemeBlend(PeekWorldX() - map->PeekWorldX() + x, PeekWorldY() - map->PeekWorldY() + y, layer);
+-        }
+-#else
+-        if (map && map->MapHasDataAtPoint(PeekWorldX() - map->PeekWorldX() + x, PeekWorldY() - map->PeekWorldY() + y))
+-            return map->PeekThemeBlend(PeekWorldX() - map->PeekWorldX() + x, PeekWorldY() - map->PeekWorldY() + y, layer);
+-#endif
+-        if (x < 0)
+-            x = 0;
+-        else if (x > PeekWidth() - 1)
+-            x = PeekWidth() - 1;
+-        if (y < 0)
+-            y = 0;
+-        else if (y > PeekHeight() - 1)
+-            y = PeekHeight() - 1;
++    if (!MapHasDataAtPoint(xp, yp)) {
++        CEngineMap* map = NEngineInternal::GPEngineWorldMap->GetMap(WorldPosX + xp, WorldPosY + yp);
++        if (map && map->MapHasDataAtPoint(WorldPosX + xp - map->WorldPosX, WorldPosY + yp - map->WorldPosY))
++            return map->PeekThemeBlend(WorldPosX + xp - map->WorldPosX, WorldPosY + yp - map->WorldPosY, level);
++        if (xp < 0)
++            xp = 0;
++        else if (xp > MapWidth - 1)
++            xp = MapWidth - 1;
++        if (yp < 0)
++            yp = 0;
++        else if (yp > MapHeight - 1)
++            yp = MapHeight - 1;
+     }
+     if (GameMap)
+-        return GameMap->DrawGetEngineBlendAt(x, y, layer);
++        return GameMap->DrawGetEngineBlendAt(xp, yp, level);
+     return 0;
+ }
+ 
+-inline float CEngineMap::PeekLandscapeHeight(long x, long y) const
+-{
+-    if (x >= PeekWidth() || y >= PeekHeight() || x < 0 || y < 0 || !GameMap) {
+-        long worldX = PeekWorldX() - FABLE_CENGINEMAP_WORLDMAP->MapOffsetX + x;
+-        long worldY = PeekWorldY() - FABLE_CENGINEMAP_WORLDMAP->MapOffsetY + y;
+-        const CEngineMap* map = FABLE_CENGINEMAP_WORLDMAP->GetMap(worldX, worldY);
+-#ifdef FABLE_RETAIL_CENGINEMAP_MAPHASDATA_IFRETURN
+-        // With the if-return MapHasDataAtPoint body a call here would leave `setne al ; test al,al` behind; retail's neighbour test is
+-        // pure branches with the neighbour's y cell formed first (COMDAT 0x00B566B0: 0x00B567AF..0x00B567E0, RELOCATION_MATCH): the
+-        // test is written out on named cells (mapY first), while the recursive call keeps its own argument expressions (call-argument
+-        // temporaries that c2 CSEs with the cells). Passing the named cells to the call instead gives them the call's references too:
+-        // ClipBoxToLandscape 0x00B52DD0's last expanded copy then keeps them in eax / edx (corner 4, 0x00B53E04..0x00B53F13) and
+-        // the out-of-line 0x00B439C0 scores 84 / 132; with the expressions retail's spills come back (0x00B52DD0 RELOCATION_MATCH)
+-        // and 0x00B439C0 / 0x00B43720 / 0x00B43870 compile to the same object as the c2021 call form below.
+-        if (map) {
+-            long mapY = PeekWorldY() - map->PeekWorldY() + y;
+-            long mapX = PeekWorldX() - map->PeekWorldX() + x;
+-            if (mapX < map->PeekWidth() && mapY < map->PeekHeight() && mapX >= 0 && mapY >= 0 && map->GameMap)
+-                return map->PeekLandscapeHeight(PeekWorldX() - map->PeekWorldX() + x, PeekWorldY() - map->PeekWorldY() + y);
+-        }
++#ifdef FABLE_RETAIL_CENGINEMAP_PEEK_FORCEINLINE
++FABLE_FORCEINLINE
+ #else
+-        if (map && map->MapHasDataAtPoint(PeekWorldX() - map->PeekWorldX() + x, PeekWorldY() - map->PeekWorldY() + y))
+-            return map->PeekLandscapeHeight(PeekWorldX() - map->PeekWorldX() + x, PeekWorldY() - map->PeekWorldY() + y);
++inline
+ #endif
+-        if (x < 0)
+-            x = 0;
+-        else if (x > PeekWidth() - 1)
+-            x = PeekWidth() - 1;
+-        if (y < 0)
+-            y = 0;
+-        else if (y > PeekHeight() - 1)
+-            y = PeekHeight() - 1;
++float CEngineMap::PeekLandscapeHeight(long xp, long yp) const
++{
++    if (!MapHasDataAtPoint(xp, yp)) {
++        CEngineMap* map = NEngineInternal::GPEngineWorldMap->GetMap(WorldPosX + xp, WorldPosY + yp);
++        if (map && map->MapHasDataAtPoint(WorldPosX + xp - map->WorldPosX, WorldPosY + yp - map->WorldPosY))
++            return map->PeekLandscapeHeight(WorldPosX + xp - map->WorldPosX, WorldPosY + yp - map->WorldPosY);
++        if (xp < 0)
++            xp = 0;
++        else if (xp > MapWidth - 1)
++            xp = MapWidth - 1;
++        if (yp < 0)
++            yp = 0;
++        else if (yp > MapHeight - 1)
++            yp = MapHeight - 1;
+     }
+     if (GameMap)
+-        return QuantiseLandscapeHeight(GameMap->DrawBlockGetSizeZAt(x, y, 1.0f));
++        return QuantiseLandscapeHeight(GameMap->DrawBlockGetSizeZAt(xp, yp, 1.0f));
+     return 0.0f;
+ }
+ #ifdef FABLE_RETAIL_CENGINEWORLDMAP_PEEKLANDSCAPE
+-// Retail opt-in (chunk 2037, row 0x00B52DD0 CEngineWeatherRenderer::ClipBoxToLandscape, which expands both four times): the bodies of
+-// FableWin.pdb ?MapHasDataAtPoint@CEngineWorldMap@@QBE_NJJ@Z and ?PeekLandscapeHeight@CEngineWorldMap@@QBEMJJ@Z. A world cell on a
++// Retail opt-in (row 0x00B52DD0 CEngineWeatherRenderer::ClipBoxToLandscape, which expands both four times): engine_world_map_inline.hpp
++// 361-392 ?MapHasDataAtPoint@CEngineWorldMap@@QBE_NJJ@Z and 347-356 ?PeekLandscapeHeight@CEngineWorldMap@@QBEMJJ@Z (FableWin.pdb). A world cell on a
+ // map edge belongs to up to four maps, so MapHasDataAtPoint asks the grid for the map owning (x, y), then (x - 1, y), (x, y - 1) and
+ // (x - 1, y - 1) (0x00B52E73..0x00B530D0); PeekLandscapeHeight asks only for (x, y) and reads 0 off the maps (0x00B530D8..0x00B53242).
+-FABLE_FORCEINLINE bool CEngineWorldMap::MapHasDataAtPoint(long x, long y) const
++FABLE_FORCEINLINE bool CEngineWorldMap::MapHasDataAtPoint(long xp, long yp) const
+ {
+-    long mapX = x - MapOffsetX;
+-    long mapY = y - MapOffsetY;
+-    const CEngineMap* map = GetMap(mapX, mapY);
++    CEngineMap* map = GetMap(xp, yp);
+     if (map)
+-        return map->MapHasDataAtPoint(x - map->PeekWorldX(), y - map->PeekWorldY());
+-    map = GetMap(mapX - 1, mapY);
++        return map->MapHasDataAtPoint(xp - map->PeekWorldX(), yp - map->PeekWorldY());
++    map = GetMap(xp - 1, yp);
+     if (map)
+-        return map->MapHasDataAtPoint(x - map->PeekWorldX(), y - map->PeekWorldY());
+-    map = GetMap(mapX, mapY - 1);
++        return map->MapHasDataAtPoint(xp - map->PeekWorldX(), yp - map->PeekWorldY());
++    map = GetMap(xp, yp - 1);
+     if (map)
+-        return map->MapHasDataAtPoint(x - map->PeekWorldX(), y - map->PeekWorldY());
+-    map = GetMap(mapX - 1, mapY - 1);
++        return map->MapHasDataAtPoint(xp - map->PeekWorldX(), yp - map->PeekWorldY());
++    map = GetMap(xp - 1, yp - 1);
+     if (map)
+-        return map->MapHasDataAtPoint(x - map->PeekWorldX(), y - map->PeekWorldY());
++        return map->MapHasDataAtPoint(xp - map->PeekWorldX(), yp - map->PeekWorldY());
+     return false;
+ }
+ 
+-FABLE_FORCEINLINE float CEngineWorldMap::PeekLandscapeHeight(long x, long y) const
++FABLE_FORCEINLINE float CEngineWorldMap::PeekLandscapeHeight(long xp, long yp) const
+ {
+-    long mapX = x - MapOffsetX;
+-    long mapY = y - MapOffsetY;
+-    const CEngineMap* map = GetMap(mapX, mapY);
++    CEngineMap* map = GetMap(xp, yp);
+     if (map)
+-        return map->PeekLandscapeHeight(x - map->PeekWorldX(), y - map->PeekWorldY());
++        return map->PeekLandscapeHeight(xp - map->PeekWorldX(), yp - map->PeekWorldY());
+     return 0.0f;
+ }
+ #endif
+diff --git a/rebuild/include/engine/CEngineWorldMap.h b/rebuild/include/engine/CEngineWorldMap.h
+index 6cd6dd8..1963f64 100644
+--- a/rebuild/include/engine/CEngineWorldMap.h
++++ b/rebuild/include/engine/CEngineWorldMap.h
+@@ -48,42 +48,32 @@ public:
+     // Retail opt-in (chunk 1013b): FableWin.pdb ?GetMap@CEngineWorldMap@@QBEPAVCEngineMap@@JJ@Z, inline in retail: the map that
+     // owns world cell (x, y) from the 32x32-cell index grid Map (0 or less = none), NULL off the grid. Expanded in
+     // CEngineMap::PeekThemeId 0x00B43720 (`test edx,edx ; jl` .. `shl ebp,5 ; cmp` .. `movsx eax,word [edx+eax*2] ; test ; jle`
+-    // .. `mov eax,[edx+eax*4]`) and its two siblings.
+-#ifdef FABLE_RETAIL_CENGINEWORLDMAP_GETMAP_ORIGINAL_PASS26
+-    // Pass26 00b43720/00b43870/00b439c0. Original donor02cc98a0
+-    // subtracts offsets in the callee, then positive nested tests and direct MapList[].
+-    CEngineMap* GetMap(long world_x,long world_y) const
+-    {
+-        world_x-=MapOffsetX;
+-        world_y-=MapOffsetY;
+-        if (world_x>=0 && world_y>=0) {
+-            if (world_x<MapArrayWidth*32 && world_y<MapArrayHeight*32) {
+-                long index=Map[(world_x>>5)+(world_y>>5)*MapArrayWidth];
+-                if (index>0) return MapList[index];
+-                else return 0;
+-            }
+-        }
+-        return 0;
+-    }
+-#else
+-    CEngineMap* GetMap(long x, long y) const
++    // .. `mov eax,[edx+eax*4]`) and its two siblings. Body: engine_world_map_inline.hpp 110-130 (FableWin.pdb; parameters world_x, world_y,
++    // local index); it subtracts the map offset itself.
++#ifdef FABLE_RETAIL_CENGINEMAP_PEEK_FORCEINLINE
++    FABLE_FORCEINLINE
++#endif
++    CEngineMap* GetMap(long world_x, long world_y) const
+     {
+-        if (x < 0 || y < 0 || x >= MapArrayWidth * 32 || y >= MapArrayHeight * 32)
+-            return 0;
+-        long index = Map[(y >> 5) * MapArrayWidth + (x >> 5)];
+-        if (index <= 0)
++        world_x -= MapOffsetX;
++        world_y -= MapOffsetY;
++        if (world_x >= 0 && world_y >= 0 && world_x < MapArrayWidth * 32 && world_y < MapArrayHeight * 32) {
++            long index = Map[(world_x >> 5) + (world_y >> 5) * MapArrayWidth];
++            if (index > 0)
++                return MapList[index];
++            else
++                return 0;
++        } else
+             return 0;
+-        return GetMap(index);
+     }
+ #endif
+-#endif
+ #ifdef FABLE_RETAIL_CENGINEWORLDMAP_PEEKLANDSCAPE
+     // Retail opt-in (chunk 2037, row 0x00B52DD0 CEngineWeatherRenderer::ClipBoxToLandscape): FableWin.pdb
+     // ?MapHasDataAtPoint@CEngineWorldMap@@QBE_NJJ@Z (also Ego_r.pdb 0x009FC700) and ?PeekLandscapeHeight@CEngineWorldMap@@QBEMJJ@Z,
+     // inline in retail (FableWin keeps their COMDATs right after ClipBoxToLandscape, 0x02D3B1F0 / 0x02D3B260). Bodies in
+     // engine/CEngineMap.h (FABLE_RETAIL_CENGINEMAP_PEEK_BODIES): they need CEngineMap complete.
+-    bool MapHasDataAtPoint(long x, long y) const;
+-    float PeekLandscapeHeight(long x, long y) const;
++    bool MapHasDataAtPoint(long xp, long yp) const;
++    float PeekLandscapeHeight(long xp, long yp) const;
+ #endif
+     short*         Map;                                    // +0x0c
+     long             MapArrayWidth;                          // +0x10

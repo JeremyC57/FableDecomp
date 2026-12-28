@@ -219,11 +219,21 @@ inline _ForwardIter remove(_ForwardIter __first,_ForwardIter __last,const _Tp& _
 // Opt-in (home 0x00655CDC and its caller 0x0064639C CDrawPerceivers::RemovePerceivingThing): STLport 4.6 _algobase.h find for a list iterator,
 // a `__fastcall` COMDAT visible to the caller and called out of line; it forwards to __find(input_iterator_tag) 0x0065575F,
 // whose body is visible too (its unread tag is then homed in a dead argument slot). The tag object has the list iterator's category.
+#ifdef FABLE_RETAIL_STLP_FIND_INPUT_FORWARDER_EXPANDED
+// Nested opt-in (rows 0x0052D900 0x0052D940 0x0052DEC0 0x0052E0A0 0x00535320 0x0055BD50): the same two bodies without the
+// keyword. VC7.1 expands find in the callers and itself keeps __find (0x0052DEC0) out of line there.
+template<class It,class T> inline It FABLE_FASTCALL __find(It first,It last,const T& value,const input_iterator_tag&) {
+#else
 template<class It,class T> __declspec(noinline) It FABLE_FASTCALL __find(It first,It last,const T& value,const input_iterator_tag&) {
+#endif
     while(first!=last&&!(*first==value)) ++first;
     return first;
 }
+#ifdef FABLE_RETAIL_STLP_FIND_INPUT_FORWARDER_EXPANDED
+template<class It,class T> inline It FABLE_FASTCALL find(It first,It last,const T& value) {
+#else
 template<class It,class T> __declspec(noinline) It FABLE_FASTCALL find(It first,It last,const T& value) {
+#endif
     return __find(first,last,value,bidirectional_iterator_tag());
 }
 #endif

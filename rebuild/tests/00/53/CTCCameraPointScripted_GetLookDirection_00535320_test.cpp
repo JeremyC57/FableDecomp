@@ -1,53 +1,31 @@
-// Behaviour test for 00535320 (catalog CTCCameraPointScripted::GetLookDirection): the find front end returns the first in-order node holding the value, or last.
-#include <cstdio>
-
-struct STreeNode
+// Behaviour test for 0x00535320: std::find over the iterator of set<CComponent*>
+// It links the row's own object. Expected from the code of Fable.exe: the first node from first on with the value, else last; the place of the result is returned.
+#include <stdio.h>
+#include <string.h>
+static int g_fails; static char g_log[512];
+#define CHECK(c) do { if (!(c)) { ++g_fails; printf("line %d: %s\n", __LINE__, #c); } } while (0)
+#define EXPECT(s) do { if (strcmp(g_log, s)) { ++g_fails; printf("line %d: ran      %s\n   expected %s\n", __LINE__, g_log, s); } g_log[0] = 0; } while (0)
+static char g_object[0x400]; static bool g_on;                                             // the C library frees memory of its own before and after the test
+static void Say(const char* what, void* p) { char b[32]; sprintf(b, "%s@%x ", what, (int)((char*)p - g_object)); strcat(g_log, b); }     // what happened, and the place in the object
+template<class T> static T& At(void* object, int offset) { return *(T*)((char*)object + offset); }
+struct Node { long Color; Node* Parent; Node* Left; Node* Right; long Value; };
+static Node g_header; static Node g_nodes[16];
+static Node* Build(int first, int last, Node* parent)                                       // nodes first .. last - 1, in order
 {
-    STreeNode* _M_left;
-    STreeNode* _M_parent;
-    STreeNode* _M_right;
-    long       _M_value;
-};
-
-struct STreeIterator
-{
-    STreeNode* _M_node;
-    STreeIterator() {}
-    STreeIterator(STreeNode* node) : _M_node(node) {}
-};
-
-struct SInputIteratorTag { SInputIteratorTag() {} };
-
-static STreeNode* Successor(STreeNode* n)           // in-order successor (null parent ends the walk)
-{
-    if (n->_M_right) { n = n->_M_right; while (n->_M_left) n = n->_M_left; return n; }
-    STreeNode* p = n->_M_parent;
-    while (p && n == p->_M_right) { n = p; p = p->_M_parent; }
-    return p;
+    if (first >= last) return 0;
+    int middle = (first + last) / 2; Node* n = &g_nodes[middle]; n->Color = 1; n->Parent = parent; n->Value = 10 * (middle + 1);
+    n->Left = Build(first, middle, n); n->Right = Build(middle + 1, last, n); return n;
 }
-
-STreeIterator FindInTreeRangeTagged_00534f20(STreeIterator first, STreeIterator last, const long& value, const SInputIteratorTag&)
-{
-    while (first._M_node != last._M_node && first._M_node->_M_value != value)
-        first._M_node = Successor(first._M_node);
-    return first;
-}
-
-STreeIterator FindInTreeRange(STreeIterator first, STreeIterator last, const long& value)
-{
-    return FindInTreeRangeTagged_00534f20(first, last, value, SInputIteratorTag());
-}
-
+static void Make(int count) { g_header.Color = 0; g_header.Value = -1; g_header.Parent = Build(0, count, &g_header); g_header.Left = count ? &g_nodes[0] : &g_header; g_header.Right = count ? &g_nodes[count - 1] : &g_header; }
+static Node* Place(int count, int i) { return i < count ? &g_nodes[i] : &g_header; }
+extern "C" Node** __fastcall Function(Node** result, const long* value, Node* first, Node* last);
+#pragma comment(linker, "/alternatename:@Function@16=??$find@U?$_Rb_tree_iterator@PAVCComponent@NUISystem@@U?$_Const_traits@PAVCComponent@NUISystem@@@std@@@std@@PAVCComponent@NUISystem@@@std@@YI?AU?$_Rb_tree_iterator@PAVCComponent@NUISystem@@U?$_Const_traits@PAVCComponent@NUISystem@@@std@@@0@U10@0ABQAVCComponent@NUISystem@@@Z")
 int main()
 {
-    // tree: 2 is the root, 1 left, 3 right; in-order 1, 2, 3
-    STreeNode n1 = { 0, 0, 0, 1 }, n2 = { 0, 0, 0, 2 }, n3 = { 0, 0, 0, 3 };
-    n2._M_left = &n1; n2._M_right = &n3; n1._M_parent = &n2; n3._M_parent = &n2;
-    STreeIterator first(&n1), end(0);
-    long three = 3, four = 4, one = 1;
-    if (FindInTreeRange(first, end, three)._M_node != &n3) { std::printf("00535320_TEST FAIL\n"); return 1; }
-    if (FindInTreeRange(first, end, one)._M_node != &n1) { std::printf("00535320_TEST FAIL\n"); return 1; }
-    if (FindInTreeRange(first, end, four)._M_node != 0) { std::printf("00535320_TEST FAIL\n"); return 1; }
-    std::printf("00535320_TEST PASS\n");
-    return 0;
+    g_on = true;
+    for (int count = 0; count < 13; ++count) { Make(count); for (int i = 0; i <= count; ++i) for (int j = i; j <= count; ++j) for (long value = 0; value < 140; value += 5) {
+        int k = value % 10 || !value ? j : value / 10 - 1; if (k < i || k > j) k = j; Node* result = 0; CHECK(Function(&result, &value, Place(count, i), Place(count, j)) == &result); CHECK(result == Place(count, k)); } }
+    g_on = false;
+    printf(g_fails ? "00535320_TEST FAIL\n" : "00535320_TEST PASS\n");
+    return g_fails ? 1 : 0;
 }

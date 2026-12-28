@@ -1,0 +1,17 @@
+action	symbol	target	witness	note
+delete	?ApplyScriptBrush@CWorldMap_Retail@@QAEXABVCCharString@@J@Z	004fe510	0088f480	respell_batch C_MAPBRUSH_1: every binder of this spelling is respelt (0088f480)
+delete	?ApplyScriptedMapBrush@CMap@@QAEXABVCCharString@@J@Z	00820b80	004fe510	respell_batch C_MAPBRUSH_1: every binder of this spelling is respelt (004fe510)
+delete	?ApplyScriptedMapBrush@CMapBrushApplier_00820c90@@QAEXPAX@Z	00820b80	00820c90	respell_batch C_MAPBRUSH_1: every binder of this spelling is respelt (00820c90)
+delete	?ApplyScriptedMapBrushUpdate@CMap@@QAEXMPAVCScriptedMapBrush@@@Z	008203a0	00820ab0	respell_batch C_MAPBRUSH_1: every binder of this spelling is respelt (008203a0,00820ab0,00820b80)
+delete	?GetAnimFilter@CModeBlock_00820c90@@QAEPAXJ@Z	0082e250	00820c90	respell_batch C_MAPBRUSH_1: every binder of this spelling is respelt (00820c90)
+delete	?GetBrushName@CScriptedMapBrush@@QBEABVCCharString@@XZ	0082e250	00820b80	respell_batch C_MAPBRUSH_1: every binder of this spelling is respelt (00820b80)
+delete	?GetName@CModeBlock@@QAEAAVCCharString@@XZ	0082e250	0081e960	respell_batch C_MAPBRUSH_1: every binder of this spelling is respelt (0081e960,0081e9f0)
+delete	?GetScriptedMapBrush@CMap@@QAEPAVCScriptedMapBrush@@ABVCCharString@@@Z	0081e960	00820ab0	respell_batch C_MAPBRUSH_1: every binder of this spelling is respelt (00820ab0,00820b80)
+delete	?__copy@@YIPAUCScriptedMapBrushUpdateArea@@PAU1@00ABUrandom_access_iterator_tag@@PAH@Z	00824790	00820ab0	respell_batch C_MAPBRUSH_1: every binder of this spelling is respelt (00820ab0)
+add	?ApplyScriptedMapBrush@CWorldMap@@QAEXABVCCharString@@_N@Z	004fe510	004fe510	respell_batch C_MAPBRUSH_1: the PDB spelling, bound by 004fe510
+add	?GetScriptedMapBrush@CMap@@QAEAAVCScriptedMapBrush@@ABVCCharString@@@Z	0081e960	0081e960	respell_batch C_MAPBRUSH_1: the PDB spelling, bound by 0081e960
+add	?PeekScriptedMapBrush@CMap@@QBEABVCScriptedMapBrush@@J@Z	0081e9c0	0081e9c0	respell_batch C_MAPBRUSH_1: the PDB spelling, bound by 0081e9c0
+add	?PeekScriptedMapBrush@CMap@@QBEABVCScriptedMapBrush@@ABVCCharString@@@Z	0081e9f0	0081e9f0	respell_batch C_MAPBRUSH_1: the PDB spelling, bound by 0081e9f0
+add	?ApplyScriptedMapBrushUpdate@CMap@@IAEXMABVCScriptedMapBrush@@@Z	008203a0	008203a0	respell_batch C_MAPBRUSH_1: the PDB spelling, bound by 008203a0
+add	?ApplyAllScriptedMapBrushes@CMap@@QAEXXZ	00820c90	00820c90	respell_batch C_MAPBRUSH_1: the PDB spelling, bound by 00820c90
+add	?ApplyScriptBrush@CGameScriptInterface@@UBEXABVCCharString@@@Z	0088f480	0088f480	respell_batch C_MAPBRUSH_1: the PDB spelling, bound by 0088f480

@@ -1,0 +1,11 @@
+??0C2DCoordI@@QAE@JJ@Z
+??0C2DVector@@QAE@MM@Z
+??A?$vector@VCHeightMapCell@@V?$allocator@VCHeightMapCell@@@std@@@std@@QAEAAVCHeightMapCell@@I@Z
+??C?$scoped_ptr@VCHeightMap@@@boost@@QBEPAVCHeightMap@@XZ
+?GetCell@CHeightMap@@QAEAAVCHeightMapCell@@ABVC2DCoordI@@@Z
+?GetMagnitude@C2DVector@@QBEMXZ
+?SetEngineBlend@CHeightMapCell@@QAEXEJ@Z
+?SetEngineBlendAtIncludingExtraCells@CMap@@IAEXJJEK@Z
+?begin@?$vector@VCHeightMapCell@@V?$allocator@VCHeightMapCell@@@std@@@std@@QAEPAVCHeightMapCell@@XZ
+_fabsf
+_sqrtf

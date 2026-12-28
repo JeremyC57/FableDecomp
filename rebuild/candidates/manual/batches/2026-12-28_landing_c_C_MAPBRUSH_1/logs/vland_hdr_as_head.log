@@ -1,0 +1,25 @@
+addr       parity           behav  name
+004fe510   WARN STANDIN_LEAF ?ApplyScriptedMapBrush@CWorldMap@@QAEXABVCCharString@@_N@Z (catalog CMapBrushOwner004fe510::ApplyScriptedMapBrushByName; names another function)
+004fe510   RELOCATION_MATCH PASS   ApplyScriptedMapBrushByName
+008203a0   RELOCATION_MATCH PASS   ApplyScriptedMapBrushUpdate
+0088f480   RELOCATION_MATCH PASS   ApplyScriptBrush
+
+WINS: 3
+  004fe510 RELOCATION_MATCH CWorldMap::?ApplyScriptedMapBrush@CWorldMap@@QAEXABVCCharString@@_N@Z
+  008203a0 RELOCATION_MATCH CMap::?ApplyScriptedMapBrushUpdate@CMap@@IAEXMABVCScriptedMapBrush@@@Z
+  0088f480 RELOCATION_MATCH CGameScriptInterface::?ApplyScriptBrush@CGameScriptInterface@@UBEXABVCCharString@@@Z
+addr       parity           behav  name
+0081e9c0   WARN STANDIN_LEAF ?PeekScriptedMapBrush@CMap@@QBEABVCScriptedMapBrush@@J@Z (catalog CMap::GetScriptedMapBrush; names another function)
+0081e9c0   RELOCATION_MATCH PASS   GetScriptedMapBrush
+00820ab0   RELOCATION_MATCH PASS   UpdateScriptedMapBrushes
+
+WINS: 2
+  0081e9c0 RELOCATION_MATCH CMap::?PeekScriptedMapBrush@CMap@@QBEABVCScriptedMapBrush@@J@Z
+  00820ab0 RELOCATION_MATCH CMap::?UpdateScriptedMapBrushes@CMap@@IAEXXZ
+addr       parity           behav  name
+0081ef30   RELOCATION_MATCH PASS   SetEngineThemeAtIncludingExtraCells
+00820b80   RELOCATION_MATCH PASS   ApplyScriptedMapBrush
+
+WINS: 2
+  0081ef30 RELOCATION_MATCH CMap::?SetEngineThemeAtIncludingExtraCells@CMap@@IAEXJJKK@Z
+  00820b80 RELOCATION_MATCH CMap::?ApplyScriptedMapBrush@CMap@@QAEXABVCCharString@@_N@Z

@@ -1,0 +1,51 @@
+addr       parity           behav  name
+004b7630   RELOCATION_MATCH PASS   `scalar deleting destructor'
+0052dec0   MATCH            PASS   EEvent>
+005b43a2   WARN SHARED_HEADER_AVAILABLE CTCHeroAttachableAppearanceModifiers (engine/CTCHeroAttachableAppearanceModifiers.h)
+005b43a2   WARN SHARED_HEADER_AVAILABLE CThing (engine/CThing.h)
+005b43a2   WARN SHARED_HEADER_AVAILABLE CTCBase (engine/CTCBase.h)
+005b43a2   WARN SHARED_HEADER_AVAILABLE CTCInventoryClothing (engine/CTCInventoryClothing.h)
+005b43a2   WARN RELOC_NAME: ?erase@?$list@JV?$allocator@J@std@@@std@@QAE?AU?$_List_iterator@JU?$_Nonconst_traits@J@std@@@2@U32@@Z -> 00429b02 labelled 'LinkedList_Unlink_and_Free'
+005b43a2   RELOCATION_MATCH PASS   AddClothingToThing
+00c2dca0   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00c55660   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00cdbd00   RELOCATION_MATCH PASS   `scalar deleting destructor'
+
+WINS: 6
+  004b7630 RELOCATION_MATCH CQuestManager::CObjective::??_GCObjective@CQuestManager@@QAEPAXI@Z
+  0052dec0 MATCH std::??$__find@U?$_Rb_tree_iterator@W4EEvent@NUISystem@@U?$_Const_traits@W4EEvent@NUISystem@@@std@@@std@@W4EEvent@NUISystem@@@std@@YI?AU?$_Rb_tree_iterator@W4EEvent@NUISystem@@U?$_Const_traits@W4EEvent@NUISystem@@@std@@@0@U10@0ABW4EEvent@NUISystem@@ABUinput_iterator_tag@0@@Z
+  005b43a2 RELOCATION_MATCH CTCInventoryClothing::?AddClothingToThing@CTCInventoryClothing@@QAEXJPAVCThing@@@Z
+  00c2dca0 RELOCATION_MATCH CSegment::??_GCSegment@@QAEPAXI@Z
+  00c55660 RELOCATION_MATCH CSalSw3DVoice::??_GCSalSw3DVoice@@UAEPAXI@Z
+  00cdbd00 RELOCATION_MATCH NScript::CQ_AmbushTradersScript::TeleportData::??_GTeleportData@CQ_AmbushTradersScript@NScript@@QAEPAXI@Z
+addr       parity           behav  name
+0052d900   WARN RELOC_NAME: ??$__find@U?$_Rb_tree_iterator@W4EEvent@NUISystem@@U?$_Const_traits@W4EEvent@NUISystem@@@std@@@std@@W4EEvent@NUISystem@@@std@@YI?AU?$_Rb_tree_iterator@W4EEvent@NUISystem@@U?$_Const_traits@W4EEvent@NUISystem@@@std@@@0@U10@0ABW4EEvent@NUISystem@@ABUinput_iterator_tag@0@@Z -> 0052dec0 labelled 'std::__find<std::set<NUISystem::EEvent>::iterator,NUISystem::EEvent>'
+0052d900   RELOCATION_MATCH PASS   IsObservingEvent
+0055bd50   WARN RELOC_NAME: ??$__find@U?$_Rb_tree_iterator@W4EEvent@NUISystem@@U?$_Const_traits@W4EEvent@NUISystem@@@std@@@std@@W4EEvent@NUISystem@@@std@@YI?AU?$_Rb_tree_iterator@W4EEvent@NUISystem@@U?$_Const_traits@W4EEvent@NUISystem@@@std@@@0@U10@0ABW4EEvent@NUISystem@@ABUinput_iterator_tag@0@@Z -> 0052dec0 labelled 'std::__find<std::set<NUISystem::EEvent>::iterator,NUISystem::EEvent>'
+0055bd50   RELOCATION_MATCH PASS   IgnoreEvent
+005cd074   RELOCATION_MATCH PASS   ConstructScreen
+00c309e0   RELOCATION_MATCH PASS   ~CLoadMessage
+00c6e1d0   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00ea5130   RELOCATION_MATCH PASS   `scalar deleting destructor'
+
+WINS: 6
+  0052d900 RELOCATION_MATCH NUISystem::CObserver::?IsObservingEvent@CObserver@NUISystem@@UAE_NW4EEvent@2@@Z
+  0055bd50 RELOCATION_MATCH NUISystem::CHoverable::?IgnoreEvent@CHoverable@NUISystem@@UAEXW4EEvent@2@@Z
+  005cd074 RELOCATION_MATCH CTCInventoryStats::?ConstructScreen@CTCInventoryStats@@UAEPAVCComponent@NUISystem@@PAV23@@Z
+  00c309e0 RELOCATION_MATCH CLoadMessage::??1CLoadMessage@@QAE@XZ
+  00c6e1d0 RELOCATION_MATCH CSalRenderPan::??_GCSalRenderPan@@UAEPAXI@Z
+  00ea5130 RELOCATION_MATCH NScript::CV_LostTraderScript::CLostTraderBrother::??_GCLostTraderBrother@CV_LostTraderScript@NScript@@UAEPAXI@Z
+addr       parity           behav  name
+0052d940   WARN RELOC_NAME: ??$__find@U?$_Rb_tree_iterator@W4EEvent@NUISystem@@U?$_Const_traits@W4EEvent@NUISystem@@@std@@@std@@W4EEvent@NUISystem@@@std@@YI?AU?$_Rb_tree_iterator@W4EEvent@NUISystem@@U?$_Const_traits@W4EEvent@NUISystem@@@std@@@0@U10@0ABW4EEvent@NUISystem@@ABUinput_iterator_tag@0@@Z -> 0052dec0 labelled 'std::__find<std::set<NUISystem::EEvent>::iterator,NUISystem::EEvent>'
+0052d940   RELOCATION_MATCH PASS   IgnoreEvent
+005b157d   RELOCATION_MATCH PASS   `scalar deleting destructor'
+007ca500   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00c30a90   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00c6ecb0   RELOCATION_MATCH PASS   `scalar deleting destructor'
+
+WINS: 5
+  0052d940 RELOCATION_MATCH NUISystem::CObserver::?IgnoreEvent@CObserver@NUISystem@@UAEXW4EEvent@2@@Z
+  005b157d RELOCATION_MATCH std::pair<NUISystem::CComponent*const,std::pair<CWideString,long>>::??_G?$pair@QAVCComponent@NUISystem@@U?$pair@VCWideString@@J@std@@@std@@QAEPAXI@Z
+  007ca500 RELOCATION_MATCH std::pair<CIntelligentPointer<CThingObject>,bool>::??_G?$pair@V?$CIntelligentPointer@VCThingObject@@@@_N@std@@QAEPAXI@Z
+  00c30a90 RELOCATION_MATCH CLoadMessage::??_GCLoadMessage@@QAEPAXI@Z
+  00c6ecb0 RELOCATION_MATCH CSalRenderDisable::??_GCSalRenderDisable@@UAEPAXI@Z

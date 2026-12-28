@@ -1,0 +1,40 @@
+orphan check: 33 symbols leave the tables; 0 of them are still a landed row's live self (Leaf line, naming_status reader; 13665 live self addresses added)
+orphan check: 33 symbols lose their last address
+orphan check: 21623 landed candidate objects
+orphan check: 34 rows added by the symbol cache (it lists a definition the text rules do not show, or an older text had one)
+orphan check: 5 names no text rule can read, candidates from the symbol cache only: _GetCellBoundingBox_callee_005ba9f9 _helper_5b155a_0057f906 _helper_5b155a_005b155a _helper_5b155a_005cbe5d _helper_5b155a_005d8218
+orphan check: preprocessor cache 22893 hits, 694 preprocessed, 25 hits repeated in full, 0 differ
+orphan check: symbol cache 21609 hits (1964 of them thin rows read from their unit), 14 compiled ($S/orphan_cache)
+  ??$__find@U?$_Rb_tree_iterator@W4EEvent@NUISystem@@@std@@W4EEvent@NUISystem@@@std@@YI?AU?$_Rb_tree_iterator@W4EEvent@NUISystem@@@0@U10@0ABW4EEvent@NUISystem@@ABUinput_iterator_tag@0@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??0CCharString@N_0099b720@@QAE@ABU01@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CLandscapeBackgroundPatch_dtor@@YIXPAVCLandscapeBackgroundPatch@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CLandscapeBackgroundPatch_dtor_00c2d9b0@@YIXPAVCLandscapeBackgroundPatch@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CLandscapeBackgroundPatch_dtor_00c309e0@@YIXPAVCLandscapeBackgroundPatch@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CLandscapeBackgroundPatch_dtor_00c55130@@YIXPAVCLandscapeBackgroundPatch@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CLandscapeBackgroundPatch_dtor_00c6da30@@YIXPAVCLandscapeBackgroundPatch@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CLandscapeBackgroundPatch_dtor_00c6e780@@YIXPAVCLandscapeBackgroundPatch@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CLandscapeBackgroundPatch_dtor_00cdbc50@@YIXPAVCLandscapeBackgroundPatch@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CLandscapeBackgroundPatch_vector_deleting_destructor@@YIPAXPAVCLandscapeBackgroundPatch@@HI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Distance_0057f906@@YAJABUSIterator@@0@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Distance_005b155a@@YAJABUSIterator@@0@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Distance_005ba9f9@@YAJABUSIterator@@0@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Distance_005cbe5d@@YAJABUSIterator@@0@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Distance_005d8218@@YAJABUSIterator@@0@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Dtor@T@@QAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?Dtor_004aa840@T@@QAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?FindInTreeRange@@YI?AUSTreeIterator@@U1@0ABJ@Z: 0 landed objects define or reference it, 0 not cleared
+  ?FindInTreeRangeTagged@@YI?AUSTreeIterator@@U1@0ABJABUSInputIteratorTag@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?FindInTreeRangeTagged_00534f20@@YI?AUSTreeIterator@@U1@0ABJABUSInputIteratorTag@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?FindLong@@YIPAJPAJ0ABJ@Z: 0 landed objects define or reference it, 0 not cleared
+  ?GetCellBoundingBox@@YADKK@Z: 0 landed objects define or reference it, 0 not cleared
+  ?_Rb_tree_rebalance_for_erase@std@@YAPAU_Rb_tree_node_base@1@PAU21@AAPAU21@11@Z: 0 landed objects define or reference it, 0 not cleared
+  ?_Umove_EWeaponClass@@YIPAUEWeaponClass@@PAUAllocT@@HPAU1@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?construct_00578c8d@AllocT@@QAEPAUEWeaponClass@@PAU2@PAD@Z: 0 landed objects define or reference it, 0 not cleared
+  ?construct_005ba30d@AllocT@@QAEPAUEWeaponClass@@PAU2@PAD@Z: 0 landed objects define or reference it, 0 not cleared
+  ?pair_long_long_____Cons_val@@YIXPAUMyPair@@0@Z: 0 landed objects define or reference it, 0 not cleared
+  ?push_back_005bba94@CLongVector@@QAEXABJ@Z: 0 landed objects define or reference it, 0 not cleared
+  _GetCellBoundingBox_callee_005ba9f9: 0 landed objects define or reference it, 0 not cleared
+  _helper_5b155a_0057f906: 0 landed objects define or reference it, 0 not cleared
+  _helper_5b155a_005b155a: 0 landed objects define or reference it, 0 not cleared
+  _helper_5b155a_005cbe5d: 0 landed objects define or reference it, 0 not cleared
+  _helper_5b155a_005d8218: 0 landed objects define or reference it, 0 not cleared

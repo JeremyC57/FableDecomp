@@ -1,0 +1,5 @@
+moves 2 expected 2
+
+MOVE	01253d40	agree_descriptive	->	split_unknown	2	
+MOVE	01257088	agree_descriptive	->	agree_std	1	
+addresses that gain a spelling outside EXPECTED_MOVES: 0

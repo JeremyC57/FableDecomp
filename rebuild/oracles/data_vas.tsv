@@ -822,7 +822,7 @@ va	section	kind	evidence
 0x01253034	.rdata	vftable	RTTI .?AVCTCInventoryTrade@@
 0x01253C8C	.rdata	vftable	RTTI .?AVCEventReceivedItemInInventory@NEntityEvents@@
 0x01253CA4	.rdata	vftable	RTTI .?AV?$CPersistContext_TransferableVector@VCItem@NInventory@@@@
-0x01253D40	.rdata	bound	?g_mapEdgeZ@@3MB (witness 005faba0)
+0x01253D40	.rdata	bound	?g_mapEdgeZ@@3MB (witness 005beb57)
 0x01253DBC	.rdata	vftable	RTTI .?AVCTCInventoryBase@NInventory@@
 0x01253F18	.rdata	vftable	RTTI .?AV?$CPersistContext_TransferableComponent@VCDefIndex@@@@
 0x01253FE0	.rdata	vftable	RTTI .?AVCTCInventoryWeapons@@
@@ -855,7 +855,7 @@ va	section	kind	evidence
 0x01256188	.rdata	bound	_MAX_ABILITY_LEVEL (witness 005edea3)
 0x01256AC0	.rdata	vftable	RTTI .?AVCTCInventoryAbilities@@
 0x01256AD4	.rdata	vftable	RTTI .?AVCTCInventoryAbilities@@
-0x01257088	.rdata	bound	?g_mapEdgeY@@3MB (witness 005faba0)
+0x01257088	.rdata	bound	__real@45942000 (witness 005faba0)
 0x01257164	.rdata	vftable	RTTI .?AV?$CPersistContext_TransferableVector@VCUIMiniMapMarker@CTCInventoryMap@@@@
 0x01257178	.rdata	vftable	RTTI .?AV?$CPersistContext_TransferableVector@VCUIRegionInfo@CTCInventoryMap@@@@
 0x0125718C	.rdata	vftable	RTTI .?AV?$CPersistContext_TransferableVector@_K@@
