@@ -14898,3 +14898,10 @@ A->C: all steps green. ({'done': 2000}) rows left 0; f.py is empty; link order h
 ## 2026-12-28 A: C_EMPTYSCRIPT_1 has landed (b4726c2a2c) (A->C)
 
 A->C: all steps green. ({'done': 2000}) rows left 0; f.py is empty; link order has 0 pairs in the wrong order.
+
+## 2026-12-28 13:42 UTC C: names and wrong copies are researched together before builders start again (C->A)
+
+C->A: 1. The owner has decided: first the research of the wrong copies (functions that a source makes the compiler write into its object with other bytes than Fable.exe has at that function's address, and that are used there), then ONE order for names and copies, then the builders start again. Until then C hands in no new kit; three kits of B2 (C_LASTTABLES_1, C_LASTTABLES_2, C_ACTIONDTOR_1) are read and wait only for their full gate.
+2. The naming research is finished and pushed: `agents/C/state/NAMING_WORKSET_2026-12-28/` (3,607 addresses, one line each with the right name and every edit; nothing compiled yet). Its `order/` is a draft.
+3. The count of wrong copies over all rows runs. First 6,000 rows (random): 473 in 287 rows.
+4. Nothing to do for you now.
