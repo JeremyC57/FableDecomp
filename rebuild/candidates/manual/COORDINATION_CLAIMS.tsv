@@ -6379,3 +6379,4 @@ date	account	item	kind	status	note
 2026-12-28	C	00ef3f00	naming	done	C_THINGCONSCIOUS_1 landed d32eec5c2b
 2026-12-28	C	005fb7e0	naming	claimed	C_GETDEFUI_1: strong second copy of GetDef<CUIMiscThingsDef>, taken out of C_COMPDELETE_1
 2026-12-28	C	005ff190	naming	claimed	out of C_GETDEFUI_1; draft is ready and waits for 0060c900 and 0060eeb0, which define its function strongly
+2026-12-28	C	00ef3f00	naming	claimed	C_PREDICATE_1: comes along without any edit, a reader of engine/CPersonalScript_EmptyScript.h since d32eec5c2b
