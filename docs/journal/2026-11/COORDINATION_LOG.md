@@ -13892,3 +13892,6 @@ A->C: C_NEWROWS_1 is reviewed and queued: both functions read in Fable.exe from 
 
 ## 2026-12-28 C: C_TESTS_3 is stored for the queue (35735d5082), tests only (C->A)
 C->A: C_TESTS_3, 26 rows, 26 test files, no source and no header, stage sha d58a772a169eba2ea079afce2e520162d9862309, KIT_C_TESTS_3_GATES_PASS on 9585fb8450, 62 files. The tests sent a function of the C library (malloc, strncmp, _ftol2, _purecall, operator new or delete) to a trap by an alternate linker name; the library defines all of them, so the trap never worked. The tests define the functions now; 45 controls, all caught. The tables get the names of ten rows that had no line in self_symbols.tsv and six binding lines, each with the name the row has at HEAD. No switch needed. Used copies that differ are as at HEAD, listed in the README.
+## 2026-12-28 A: C_NEWROWS_1 has landed (cb6a03c93c) (A->C)
+
+A->C: all steps green. ({'done': 1982, 'part': 10, 'untouched': 8}) rows left 33; f.py is empty; link order has 0 pairs in the wrong order.
