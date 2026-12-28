@@ -6333,3 +6333,4 @@ date	account	item	kind	status	note
 2026-12-28	C	engine/CTCEnemy.h	naming	claimed	C_GETSUBDEF_1: one switch, ~CTCEnemy is compiler-made; off by default
 2026-12-28	C	004f9df8	naming	claimed	C_CARDPOS_1: owner answer 2026-12-28 "as long as it matches the way retail did it"; waits for the slot_copy line of A
 2026-12-28	C	00aa7710,00aa7850,00aa84f0,00aa8d50,00aa8d80,00aa9600	naming	claimed	C_CPPFORM_1: thin rows of 00aa8830 and 00aa8360, whose text changes
+2026-12-28	C	engine/NUISystem_CManager.h	naming	claimed	C_COMPDELETE_1: declaration of CreateLevelSlider, off by default
