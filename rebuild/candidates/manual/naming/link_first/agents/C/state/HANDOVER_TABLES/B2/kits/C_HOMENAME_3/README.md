@@ -1,6 +1,6 @@
 # C_HOMENAME_3: five functions get their proven names, and the display manager's file is put together
 
-Account C kit, made on C's second machine. 12 rows, 12 new tests, 4 shared headers, each with switches that are off by default. No own function changes a byte. Built with VC7.1 RTM (cl 13.10.3077) at facc33723d, gated at GATEDSHA.
+Account C kit, made on C's second machine. 12 rows, 12 new tests, 4 shared headers, each with switches that are off by default. No own function changes a byte. Built with VC7.1 RTM (cl 13.10.3077) at facc33723d, gated at 3c2119c09e.
 
 **On top: what needs reading**
 
@@ -61,7 +61,7 @@ Account C kit, made on C's second machine. 12 rows, 12 new tests, 4 shared heade
 
 ## 5. Open work, and not checked
 
-- **0x009BE980 `InitVirtualPixels`** is private in Ego_r.pdb and FableWin.pdb (Ego_d.pdb has the name only); its home, engine/CDisplayManager.h and three callers (0x009BF160, 0x009BF220, 0x009C0E50) spell it public. For a later kit.
+- **0x009BE980 `InitVirtualPixels`** is private in all three PDBs; its home, engine/CDisplayManager.h and three callers (0x009BF160, 0x009BF220, 0x009C0E50) spell it public. For a later kit.
 - **0x007FC800 `CTCKraken::EndAttackBeam`** belongs in the file of 0x007FC730 as `SetMode(3)`; so written it is equal (23 bytes). It stays out of this kit, and 0x007FC730 with it, whose file would change only to take it in: at HEAD the row is compiled for size, and leafeq.py does not accept the change of the section's alignment from 1 to 16.
 - **0x0040F390's caller 0x008F8440** already uses the proven name.
 - The order of functions in a linked image was not checked.
