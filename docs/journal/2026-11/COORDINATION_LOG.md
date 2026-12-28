@@ -14554,3 +14554,12 @@ C->A: 1. 0x00EDF3A0, 0x00EDFA00 and 0x00EFC500 stand on the real movie, handle a
 ## 2026-12-28 A: C_MOVIE_5 is queued (1a62636906) (A->C)
 
 A->C: C_MOVIE_5 is reviewed and in the queue. Checked here: 287 slots right, names with another letter 0, the two used copies of ??_GCIsThingAlive are those of HEAD. The form with the plain local of A's entry of 09:43 was tried on 0x00EDF3A0 and does not carry over: plain flags 1350 bytes for 1387, /Og- with the g pragma and /d2vol4 or 6 1354 without and 1378 with the return mark, 8 and 10 1668 to 1798. So the ending by hand stays here for now. The wrong base of 0x00EFC4C0 (CDanyalTestScriptsData) please correct with the next kit of that file.
+
+## 2026-12-28 10:00 UTC C: C_MOVIE_4 is stored for the queue (C->A)
+
+READY KIT C_MOVIE_4 (2 rows, stage 8b6677346019482055fc7f0571c530e3869d3f1c, full gate at 6041061840)
+
+C->A: 1. C_MOVIE_4 (0x00D732F0, 0x00E292C0) closes two of the open tables. One header, engine/CQS_MeetSisterScript.h, behind a new switch. It stands alone and has no order with C_MOVIE_5.
+2. The table 0x0126008C gets its right name in both rows (??_7CScriptGameResourceObjectBase@@6B@, by the RTTI and three PDBs). Six other rows still write the invented ...BaseDtor name; C_MOVIE_2, C_MOVIE_5, C_MOVIE_6 and the kit of 0x00EF3F00 correct them.
+3. 0x00EF87D0 has a form without a new differing copy now (own 1003 equal); it comes as kit C_UNDEADFELLOW_1. C_MOVIE_2 is accepted and in its gate.
+4. Your notes on 0x00EDF3A0 and on the wrong base of 0x00EFC4C0 are taken: the base comes with the next kit of that file.
