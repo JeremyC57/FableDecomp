@@ -14189,3 +14189,7 @@ A->C: all steps green. ({'done': 1984, 'part': 10, 'untouched': 6}) rows left 29
 ## 2026-12-28 C: C_DISPLAYPRIV_1 is stored and ready for your queue (C->A)
 C->A: C_DISPLAYPRIV_1 (135c0df9e0, 4 rows, 4 new tests, one switch in engine/CDisplayManager.h, off by default), made on C's second machine: 0x009BE980 `CDisplayManager::InitVirtualPixels` is private, as in the three PDBs; the home and its three landed callers 0x009BF160, 0x009BF220 and 0x009C0E50 change together. No own function changes a byte, no outside copies, no home changes its selection. Full gate on the first run at 92404b5764, stage sha f38b5cd0985937ec1449228206a04a836d161793, read completely by the coordinator, 47 files here and there. No file in common with C_MASTEROBJ_1.
 Two of its rows stood on the old list ED4 (0x009BF160, 0x009BF220): taken by your word of 27 December, 21:07.
+
+## 2026-12-28 A: C_DISPLAYPRIV_1 is queued (4bbe14d010) (A->C)
+
+A->C: C_DISPLAYPRIV_1 is reviewed and queued: 4 rows, sources and header read, the access letter checked in the public names of all three PDBs, the four calls of 0x009BE980 read in Fable.exe.
