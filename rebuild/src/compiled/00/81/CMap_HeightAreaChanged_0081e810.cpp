@@ -1,27 +1,38 @@
-// CMap::HeightAreaChanged(C2DBoxI*) -- notify clipped height area and retain original region up to20.
-// Native0x0081e810 length247. Actual quarantined donor included; retail arrays are16bytes earlier.
-// CHeightMap::AreaChanged 0x008f5fa0; conversion helper _ftol2 0x00bfea70.
-#include "engine/_quarantine/CMap.h"
-class C2DBoxI { public: long MinX,MinY,MaxX,MaxY;
- void Set(float x,float y,float xx,float yy) {MinX=(long)x;MinY=(long)y;MaxX=(long)xx;MaxY=(long)yy;}
-};
-class CHeightMap { public: void AreaChanged(const C2DBoxI&); }; // 0x008f5fa0
-struct RetailMap {
- unsigned char MapState[0x1a7c]; CHeightMap* HeightMap_ptr;
- C2DBoxI ChangedHeightAreas[20],ChangedGameAreas[20];
- long NoChangedHeightAreas,NoChangedGameAreas;float SeaLevel;
- long WorldSizeX,WorldSizeY,HeightMapSizeX,HeightMapSizeY;
- void HeightAreaChanged(C2DBoxI*);
-};
-inline long MaxLong(long a,long b) { return a<b?b:a; }
-void RetailMap::HeightAreaChanged(C2DBoxI* area) {
- C2DBoxI full;
- if(!area){full.MinX=0;full.MinY=0;full.MaxX=WorldSizeX;full.MaxY=WorldSizeY;area=&full;}
- C2DBoxI clipped;
- clipped.MinX=(long)(float)MaxLong(area->MinX,0);
- clipped.MinY=(long)(float)MaxLong(area->MinY,0);
- clipped.MaxX=(long)(float)(HeightMapSizeX<area->MaxX?HeightMapSizeX:area->MaxX);
- clipped.MaxY=(long)(float)(HeightMapSizeY<area->MaxY?HeightMapSizeY:area->MaxY);
- HeightMap_ptr->AreaChanged(clipped);
- if(NoChangedHeightAreas<20) ChangedHeightAreas[NoChangedHeightAreas++]=*area;
+// CMap::HeightAreaChanged(area) -- tells the height map which part of it changed, and keeps the area in the list of up to 20; no area means the whole map
+// Leaf: ?HeightAreaChanged@CMap@@QAEXPBVC2DBoxI@@@Z
+// Retail: Fable.exe (TLC, VC7.1) @ 0x0081E810, 247 bytes, `ret 4`.
+// Name: Ego_r.pdb, FableWin.pdb and Ego_d.pdb.
+// Callees: CHeightMap::AreaChanged 0x008F5FA0, _ftol2 0x00BFEA70 (in the expanded WorldUnitToHeightMapUnit).
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_SCOPED_PTR
+#define FABLE_RETAIL_STLP_VECTOR
+#define FABLE_RETAIL_C2DBOXI
+#define FABLE_RETAIL_C2DBOXI_ACCESSORS
+#define FABLE_RETAIL_PASS31_C2DBOXI_SETTL
+#define FABLE_RETAIL_C2DBOXI_SETBR
+#define FABLE_RETAIL_CMAP_THEMEPALETTE
+#define FABLE_RETAIL_CMAP_HEIGHTAREACHANGED
+#define FABLE_RETAIL_CMAP_WORLDUNITTOHEIGHTMAPUNIT
+#define FABLE_RETAIL_CHEIGHTMAPCELL
+#define FABLE_RETAIL_CHEIGHTMAP_AREACHANGED
+#include "stlport/fable_containers.h"
+#include "fable_string.h"
+#include "engine/CMap.h"
+#include "engine/CHeightMap.h"
+
+void CMap::HeightAreaChanged(const C2DBoxI* area)
+{
+    C2DBoxI whole;
+    if (!area) {
+        whole.Initialise(0, 0, WorldSizeX, WorldSizeY);
+        area = &whole;
+    }
+    C2DBoxI changed;
+    changed.SetTLX(WorldUnitToHeightMapUnit((float)(0 > area->GetTLX() ? 0 : area->GetTLX())));
+    changed.SetTLY(WorldUnitToHeightMapUnit((float)(0 > area->GetTLY() ? 0 : area->GetTLY())));
+    changed.SetBRX(WorldUnitToHeightMapUnit((float)(HeightMapSizeX < area->GetBRX() ? HeightMapSizeX : area->GetBRX())));
+    changed.SetBRY(WorldUnitToHeightMapUnit((float)(HeightMapSizeY < area->GetBRY() ? HeightMapSizeY : area->GetBRY())));
+    HeightMap->AreaChanged(changed);
+    if (NoChangedHeightAreas < 20)
+        ChangedHeightAreas[NoChangedHeightAreas++] = *area;
 }

@@ -1,0 +1,14 @@
+action	symbol	target	witness	note
+delete	??0CMessageEventFilter_IsOriginatedByThing@N_006af2b0@@QAE@PBVCThing@@@Z	006af2b0	0090ca60	respell_batch C_COPYHOME_1: every binder of this spelling is respelt (0090ca60)
+delete	?C3DAnimationBuilder_Destruct@@YIXPAX@Z	0099a300	00ab3550	respell_batch C_COPYHOME_1: every binder of this spelling is respelt (00ab3550)
+delete	?DestructMember_00414ef0@@YIXPAX@Z	00414ef0	00ab3550	respell_batch C_COPYHOME_1: every binder of this spelling is respelt (00ab3550)
+delete	?FindMostRecentMessage_0090dee0@CMessageEventManager@@QAEPAVCMessageEvent@@ABV?$CFilter_Bind2@VCMessageEventFilter_IsOfType@@UCMessageEventFilter_IsOriginatedByThing@N_006af2b0@@@@@Z	0090dee0	0090ca60	respell_batch C_COPYHOME_1: every binder of this spelling is respelt (0090ca60)
+delete	?FindMostRecentMessage_0090dee0@CMessageEventManager@@QAEPAVCMessageEvent@@ABV?$CFilter_Bind2@VCMessageEventFilter_IsOfType@@VCMessageEventFilter_IsOriginatedByThing@@@@@Z	0090dee0	009415b0	respell_batch C_COPYHOME_1: every binder of this spelling is respelt (009415b0)
+delete	?GetAllLeafThings@CThingSearchTools@@QAEXABVCThingFilter_None@@AAUCThingList@@@Z	006ae830	006ac140	respell_batch C_COPYHOME_1: every binder of this spelling is respelt (006ac140)
+delete	?GetSubDef@CDefClassBase@@QAE_NAAV?$CDefPointer@VCBalverineBattleDef@@@@@Z	008cd0d0	008ccd70	respell_batch C_COPYHOME_1: every binder of this spelling is respelt (008ccd70)
+delete	@BaseGroupOnReplace@4	0090ca60	0090e590	respell_batch C_COPYHOME_1: every binder of this spelling is respelt (0090e590)
+add	??1?$CArray@VCCharString@@@@QAE@XZ	00414ef0	00414ef0	respell_batch C_COPYHOME_1: the PDB spelling, bound by 00414ef0
+add	??$GetAllLeafThings@VCThingAICreature@@V?$list@PAVCThingAICreature@@V?$allocator@PAVCThingAICreature@@@std@@@std@@VCThingFilter_None@@@CThingSearchTools@@QBEXABVCThingFilter_None@@AAV?$list@PAVCThingAICreature@@V?$allocator@PAVCThingAICreature@@@std@@@std@@@Z	006ae830	006ac140	respell_batch C_COPYHOME_1: the PDB spelling, bound by 006ac140
+add	??$GetSubDef@VCBalverineBattleDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCBalverineBattleDef@@@@@Z	008cd0d0	008ccd70	respell_batch C_COPYHOME_1: the PDB spelling, bound by 008ccd70
+add	?Cleanup@CAIStateGroup_KidPlayHopscotch@@UAEXXZ	009415b0	009415b0	respell_batch C_COPYHOME_1: the PDB spelling, bound by 009415b0
+add	??_GC3DAnimationBuilder@@UAEPAXI@Z	00ab3550	00ab3550	respell_batch C_COPYHOME_1: the PDB spelling, bound by 00ab3550

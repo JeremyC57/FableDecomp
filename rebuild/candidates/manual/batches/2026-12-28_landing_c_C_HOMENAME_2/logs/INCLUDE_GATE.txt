@@ -1,0 +1,8 @@
+includer	007fc6f0	rebuild/src/compiled/00/7f/CTCKraken_InitTentaclesAndHead_007fc6f0.cpp	../src/compiled/00/7f/CTCKraken_SetMode_007fc730.cpp	rebuild/src/compiled/00/7f/CTCKraken_SetMode_007fc730.cpp	carried
+includer	007fc710	rebuild/src/compiled/00/7f/CTCKraken_InitTentaclesAndHead_007fc710.cpp	../src/compiled/00/7f/CTCKraken_SetMode_007fc730.cpp	rebuild/src/compiled/00/7f/CTCKraken_SetMode_007fc730.cpp	carried
+includer	007fc820	rebuild/src/compiled/00/7f/CTCKraken_SetPhase_007fc820.cpp	../src/compiled/00/7f/CTCKraken_SetMode_007fc730.cpp	rebuild/src/compiled/00/7f/CTCKraken_SetMode_007fc730.cpp	carried
+includer	007fc7d0	rebuild/src/compiled/00/7f/CTCKraken_StartHighAttackBeam_007fc7d0.cpp	../src/compiled/00/7f/CTCKraken_SetMode_007fc730.cpp	rebuild/src/compiled/00/7f/CTCKraken_SetMode_007fc730.cpp	carried
+includer	007fc7a0	rebuild/src/compiled/00/7f/CTCKraken_StartLowAttackBeam_007fc7a0.cpp	../src/compiled/00/7f/CTCKraken_SetMode_007fc730.cpp	rebuild/src/compiled/00/7f/CTCKraken_SetMode_007fc730.cpp	carried
+includer	009fc020	rebuild/src/compiled/00/9f/CResourceList_RemoveResource_009fc020.cpp	../src/compiled/00/9f/CResourceList_ProcessLoadingQueue_009fc250.cpp	rebuild/src/compiled/00/9f/CResourceList_ProcessLoadingQueue_009fc250.cpp	carried
+includer	009fbfb0	rebuild/src/compiled/00/9f/CResource_ListRemove_009fbfb0.cpp	../src/compiled/00/9f/CResourceList_ProcessLoadingQueue_009fc250.cpp	rebuild/src/compiled/00/9f/CResourceList_ProcessLoadingQueue_009fc250.cpp	carried
+include_gate: 46 changed path(s), 7 includer line(s) (0 not carried, 0 flags_differ); 7 src/compiled include(s) checked in 59 file(s)

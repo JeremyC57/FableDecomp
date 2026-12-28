@@ -47471,7 +47471,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '009fc410'
-        Module = '_Cons_val<std::allocator<std::pair<unsigned_long,CAnimationEntry>_>,std::pair<unsigned_long,CAnimationEntry>,std'
+        Module = 'CResourceBank'
         Source = '00/9f/ConsvalstdallocatorstdpairunsignedlongCAnimationEntrystdpairunsignedlongCAnimati_pairunsignedlongclassCAnimationEntry_009fc410.cpp'
         TestSource = '00/9f/ConsvalstdallocatorstdpairunsignedlongCAnimationEntrystdpairunsignedlongCAnimati_pairunsignedlongclassCAnimationEntry_009fc410_test.cpp'
         PassPattern = 'CONS_VAL_OK'
@@ -64080,14 +64080,14 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '007fc6f0'
-        Module = '_global'
+        Module = 'CTCKraken'
         Source = '00/7f/CTCKraken_InitTentaclesAndHead_007fc6f0.cpp'
         TestSource = '00/7f/CTCKraken_InitTentaclesAndHead_007fc6f0_test.cpp'
         PassPattern = 'KRAKEN_INIT_OK'
     }
     [pscustomobject]@{
         Address = '007fc710'
-        Module = '_global'
+        Module = 'CTCKraken'
         Source = '00/7f/CTCKraken_InitTentaclesAndHead_007fc710.cpp'
         TestSource = '00/7f/CTCKraken_InitTentaclesAndHead_007fc710_test.cpp'
         PassPattern = 'KRAKEN_INIT_OK'
@@ -99110,7 +99110,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00643f79'
-        Module = '_gapscan'
+        Module = 'NPlayerGui::CDrawQuestInfo'
         Source = '00/64/gapscan_sub00643f79_00643f79.cpp'
         TestSource = '00/64/gapscan_sub00643f79_00643f79_test.cpp'
         PassPattern = 'PASS_00643f79'
@@ -169130,7 +169130,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '0045389e'
-        Module = '_unattributed'
+        Module = 'CActionUseDef'
         Source = '00/45/unattributed_operator_0045389e.cpp'
         TestSource = '00/45/unattributed_operator_0045389e_test.cpp'
         PassPattern = '0045389e_TEST PASS'
@@ -169172,7 +169172,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '004e001a'
-        Module = '_unattributed'
+        Module = 'CCreatureNavigationDef'
         Source = '00/4e/unattributed_operator_004e001a.cpp'
         TestSource = '00/4e/unattributed_operator_004e001a_test.cpp'
         PassPattern = '004e001a_TEST PASS'
@@ -169193,7 +169193,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '004e1367'
-        Module = '_unattributed'
+        Module = 'CHeroSpecialMovementDef'
         Source = '00/4e/unattributed_operator_004e1367.cpp'
         TestSource = '00/4e/unattributed_operator_004e1367_test.cpp'
         PassPattern = '004e1367_TEST PASS'

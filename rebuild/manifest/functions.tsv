@@ -2308,7 +2308,7 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 00453884	GetSizeofClass	CDegradableDef	__thiscall	ulong	1	CDegradableDef *	1	yes	accepted						PASS	PASS	MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\45\CDegradableDef_GetSizeofClass_00453884.cpp
 00453888	CSpecialEffectsStringMap	CSpecialEffectsStringMap	__thiscall	undefined	1	list<CMessageEvent_const*,std::allocator<CMessageEvent_const*>_> *	0	yes	accepted									
 00453899	Copy	CActionUseDef	__thiscall	void	2	CActionUseDef *,CDefClassBase const *	1	yes	accepted						PASS	PASS	MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\45\CActionUseDef_Copy_00453899.cpp
-0045389e	operator=	_unattributed	unknown	undefined	0		0	yes	accepted									
+0045389e	operator=	CActionUseDef	unknown	undefined	0		0	yes	accepted									
 004538cb	CTargetingDef	CTargetingDef	__thiscall	undefined	1	CAIStateGroupBase *	0	yes	accepted									
 004538e5	GetSizeofClass	CTargetingDef	__thiscall	ulong	1	CTargetingDef *	1	yes	accepted						PASS	PASS	MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\45\CTargetingDef_GetSizeofClass_004538e5.cpp
 004538eb	COpinionSet	COpinionSet	__thiscall	void	2	CApprenticeSpeedTest *,CPersistContext *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\45\CApprenticeSpeedTest_OnPersist_004538eb.cpp
@@ -7276,7 +7276,7 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 004dffc3	operator=	CBedDef	unknown	undefined	0		0	yes	accepted									
 004dfff6	Copy	CSmokeGeneratorDef	__thiscall	void	2	CSmokeGeneratorDef *,CDefClassBase const *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\4d\CSmokeGeneratorDef_Copy_004dfff6.cpp
 004e0015	Copy	CCreatureNavigationDef	__thiscall	void	2	CCreatureNavigationDef *,CDefClassBase const *	1	yes	accepted						PASS	PASS	MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\4e\CCreatureNavigationDef_Copy_004e0015.cpp
-004e001a	operator=	_unattributed	unknown	undefined	0		0	yes	accepted									
+004e001a	operator=	CCreatureNavigationDef	unknown	undefined	0		0	yes	accepted									
 004e0047	Alloc	CTCTargetingAI	unknown	undefined	0		0	unmeasured	accepted									
 004e0064	`scalar_deleting_destructor'	CTCTargetingAI	__thiscall	void *	2	CLandscapeBackgroundPatch *,uint	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\4e\CLandscapeBackgroundPatch_vectordeletingdestructor_004e0064.cpp
 004e0080	~CTCTargetingAI	CTCTargetingAI	__fastcall	void	2	allocator<CMacro> *,CMacro *	1	yes	accepted									
@@ -7438,7 +7438,7 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 004e1341	CExplosionDef	CExplosionDef	__thiscall	undefined	1	CAIStateGroup_WhisperPotionCombat *	0	yes	accepted									
 004e135e	GetSizeofClass	CExplosionDef	__thiscall	ulong	1	CExplosionDef *	1	yes	accepted						PASS	PASS	MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\4e\CExplosionDef_GetSizeofClass_004e135e.cpp
 004e1362	Copy	CHeroSpecialMovementDef	__thiscall	void	2	CHeroSpecialMovementDef *,CDefClassBase const *	1	yes	accepted						PASS	PASS	MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\4e\CHeroSpecialMovementDef_Copy_004e1362.cpp
-004e1367	operator=	_unattributed	unknown	undefined	0		0	yes	accepted									
+004e1367	operator=	CHeroSpecialMovementDef	unknown	undefined	0		0	yes	accepted									
 004e1394	Copy	CResurrectionItemDef	__thiscall	void	2	CResurrectionItemDef *,CDefClassBase const *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\4e\CResurrectionItemDef_Copy_004e1394.cpp
 004e13c3	`scalar_deleting_destructor'	CKrakenDef	__thiscall	void *	2	CLandscapeBackgroundPatch *,uint	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\4e\CLandscapeBackgroundPatch_vectordeletingdestructor_004e13c3.cpp
 004e13df	~CKrakenDef	CKrakenDef	__thiscall	void	1	CTCInventoryItem *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\4e\CTCInventoryItem_OnDie_004e13df.cpp
@@ -13781,7 +13781,7 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 00643eb1	Nop_ret0_00643eb1	_global	unknown	undefined	0		0	yes	accepted						PASS	PASS	MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\64\E2_E2_00643eb1.cpp
 00643eb2	DrawBox	NPlayerGui::CDrawQuestInfo	__thiscall	void	3	CDrawQuestInfo *,CEnginePrimitivePrepareInfo *,C2DBoxF *	1	yes	accepted									
 00643f13	DisplayQuestInfo	NPlayerGui::CDrawQuestInfo	__thiscall	void	2	CDrawQuestInfo *,bool	1	yes	accepted									
-00643f79	sub_00643f79	_global	unknown	undefined	0		0			discovered	gapscan							
+00643f79	UpdateTimer	NPlayerGui::CDrawQuestInfo	unknown	undefined	0		0			discovered	gapscan							
 00643f7c	SetEnabled	NPlayerGui::CDrawGuildSeal	__thiscall	void	2	CDrawGuildSeal *,bool	1	yes	accepted									
 00643f9e	GetAlpha	NPlayerGui::CDrawGuildSeal	__thiscall	float	1	CDrawGuildSeal *	1	yes	accepted									
 00643fc8	GetAssignableSpecialMoveIndexForButtonDef	NPlayerGui::CDrawAbilityButtons	unknown	undefined	0		0			discovered	gapscan			rtti-vtables.tsv				
@@ -24326,7 +24326,7 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 0081e780	AllocateMapThingUID	CMap	__thiscall	__uint64	1	CMap *	1	yes	accepted									
 0081e7b0	GetMemoryFootprint	CMap	__thiscall	long	1	CMap *	1	yes	accepted									
 0081e7e0	Clear	CMap	__thiscall	void	1	CMap *	1	yes	accepted									
-0081e810	HeightAreaChanged	_global	__thiscall	void	2	CMap *,C2DBoxI *	1	yes	accepted									
+0081e810	HeightAreaChanged	CMap	__thiscall	void	2	CMap *,C2DBoxI *	1	yes	accepted									
 0081e920	GetNavigationLayerAt	CMap	__fastcall	void	3	allocator<std::pair<EHeroMorphType,CParticleMorphs::CEntry>_> *,pair<EHeroMorphType,CParticleMorphs::CEntry> *,pair<enum_EHeroMorphType,class_CParticleMorphs::CEntry> *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\81\ConsvalstdallocatorstdpairEHeroMorphTypeCParticleMorphsCEntrystdpairEHeroMorphTy_CEntryconst_0081e920.cpp
 0081e960	GetScriptedMapBrush	CMapBrushList_0081e960	__thiscall	CScriptedMapBrush *	2	CMap *,CCharString *	1	yes	accepted									
 0081e9c0	GetScriptedMapBrush	CMap	unknown	undefined	0		0			discovered	gapscan							

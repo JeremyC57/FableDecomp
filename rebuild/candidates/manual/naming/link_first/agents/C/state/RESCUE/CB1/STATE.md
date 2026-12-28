@@ -1135,3 +1135,5 @@ o7 (GSITAB): after _3 is in the base merge inc/engine/CQuestManager.h 3-way with
 01:59 CARDVEC: 34 rows (004fa0a9 cures the 6b clash of 004fa1f0), pretrial 0 clashes, build started
 02:06 q2: 14 object tests now, 5 models
 02:36 CARDVEC built (34), asked main: 004dbaaf out (A) or lines allowed (B); preparing TALKLEAF
+02:41 main: way A. 004dbaaf moved to TALKLEAF (12 rows); CARDVEC 33 rows, pretrial 0 clashes 0 outside, build started
+02:43 TALKLEAF: 12 rows, README + DIFFCOPY_OK lines written; waits for W (mkkit, taken, pretrial, b3)

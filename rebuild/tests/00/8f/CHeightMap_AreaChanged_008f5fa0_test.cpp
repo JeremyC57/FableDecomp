@@ -1,65 +1,23 @@
-#include <cstdio>
-#include <cstring>
-// CHeightMap::AreaChanged(const C2DBoxI&) -- queue a valid rectangle and mark every covered cell dirty; retail 0x008f5fa0 length 0xa5. The body copies MapUpdateAreas[30] at +0x1c, increments NoMapUpdateAreas at +0x1fc, then marks the cell Changed bit over the requested bounds. No CHeightMap header exists; the member offsets follow the landed CHeightMap::Update at 0x008f5f00, and CHeightMapCell uses the shared engine header.
-#ifdef _MSC_VER
-// Grade: MATCH -- q.py confirms the VC7.1 body; behavior passes under g++ and VC7.1.
-#include "engine/CHeightMapCell.h"
-#else
-class CHeightMapCell { public: float Height; unsigned char EngineThemePaletteIndex[3]; unsigned char EngineBlend[2]; unsigned char NavPreferred[3]; };
-#endif
-class C2DBoxI { public: long MinX, MinY, MaxX, MaxY; };
-struct CHeightMapCellVector {
-    CHeightMapCell *first, *last, *end;
-    CHeightMapCell& operator[](long i) { return *(first + i); }
-};
-class CHeightMap { public:
-    void *World;
-    void *_04;
-    void *Map;
-    unsigned long *WorldSeed;
-    CHeightMapCellVector Cells;
-    C2DBoxI MapUpdateAreas[30];
-    long NoMapUpdateAreas;
-    bool Changed;
-    long SizeX;
-    long SizeY;
-    void AreaChanged(C2DBoxI const&);
-};
-void CHeightMap::AreaChanged(C2DBoxI const& area)
+// Behaviour test for 0x008F5FA0: CHeightMap::AreaChanged(area) -- keeps the area in a list of up to 30 and marks each of its cells
+// Every cell of a small map for all areas in it, empty areas, and nearly full and full lists.
+#include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
+static int g_fails;
+#define CHECK(c) do { if (!(c)) { ++g_fails; printf("line %d: %s\n", __LINE__, #c); } } while (0)
+template<class T> static T& At(void* object, int offset) { return *(T*)((char*)object + offset); }
+extern "C" void __fastcall Function(void* map, void* edx, const long* area);
+#pragma comment(linker, "/alternatename:@Function@12=?AreaChanged@CHeightMap@@AAEXABVC2DBoxI@@@Z")
+enum { WIDTH = 5, HEIGHT = 4 };                                           // cells stand in rows of WIDTH + 1, the row of HEIGHT first
+static char g_map[0x240], g_want[sizeof g_map]; static unsigned char g_cells[(WIDTH + 1) * (HEIGHT + 1)][12], g_marked[sizeof g_cells / 12][12];
+int main()
 {
-    if (area.MinX >= area.MaxX || area.MinY >= area.MaxY || NoMapUpdateAreas >= 30)
-        return;
-    MapUpdateAreas[NoMapUpdateAreas] = area;
-    ++NoMapUpdateAreas;
-    for (long y = area.MinY; y < area.MaxY; ++y) {
-        CHeightMapCell *cell = &Cells[(SizeY - y) * (SizeX + 1) + area.MinX];
-        for (long x = area.MinX; x < area.MaxX; ++x, ++cell)
-            reinterpret_cast<unsigned char *>(cell)[9] |= 1;
+    long area[4]; long& x0 = area[0]; long& y0 = area[1]; long& x1 = area[2]; long& y1 = area[3];
+    for (long count = 0; count < 32; count += count ? (count < 28 ? 27 : 1) : 1) for (x0 = 0; x0 < WIDTH; ++x0) for (y0 = 0; y0 < HEIGHT; ++y0) for (x1 = 0; x1 <= WIDTH + 1; ++x1) for (y1 = 0; y1 <= HEIGHT + 1; ++y1) {
+        memset(g_map, 0x5A, sizeof g_map); At<void*>(g_map, 0x10) = g_cells; At<long>(g_map, 0x1FC) = count; At<long>(g_map, 0x204) = WIDTH; At<long>(g_map, 0x208) = HEIGHT; memcpy(g_want, g_map, sizeof g_want); memset(g_cells, 0xA2, sizeof g_cells); memset(g_marked, 0xA2, sizeof g_marked);
+        if (x0 < x1 && y0 < y1 && count < 30) { memcpy(g_want + 0x1C + 16 * count, area, 16); At<long>(g_want, 0x1FC) = count + 1; for (long y = y0; y < y1; ++y) for (long x = x0; x < x1; ++x) g_marked[(HEIGHT - y) * (WIDTH + 1) + x][9] = 0xA3; }
+        Function(g_map, 0, area); CHECK(!memcmp(g_want, g_map, sizeof g_want)); CHECK(!memcmp(g_marked, g_cells, sizeof g_cells));
     }
-}
-
-static bool unchanged(CHeightMap& map,CHeightMapCell* cells,C2DBoxI box) {
- CHeightMap before=map;
- CHeightMapCell saved[25]; std::memcpy(saved,cells,sizeof(saved));
- map.AreaChanged(box);
- return std::memcmp(&map,&before,sizeof(map))==0 && std::memcmp(cells,saved,sizeof(saved))==0;
-}
-int main() {
- CHeightMap map={}; CHeightMapCell cells[25]; std::memset(cells,0xa4,sizeof(cells));
- map.Cells.first=cells;map.SizeX=4;map.SizeY=4;
- C2DBoxI area={1,1,3,3};map.AreaChanged(area);
- if(map.NoMapUpdateAreas!=1 || map.Changed || std::memcmp(&map.MapUpdateAreas[0],&area,sizeof(area))) return 1;
- for(int i=0;i<25;++i) for(int b=0;b<12;++b) {
-  bool dirty=i==11 || i==12 || i==16 || i==17;
-  unsigned char expected=(dirty && b==9)?0xa5:0xa4;
-  if(((unsigned char*)cells)[i*12+b]!=expected) return 2;
- }
- C2DBoxI badX={3,1,1,3},badY={1,3,3,1},emptyX={1,1,1,3},emptyY={1,1,3,1};
- if(!unchanged(map,cells,badX)||!unchanged(map,cells,badY)||!unchanged(map,cells,emptyX)||!unchanged(map,cells,emptyY)) return 3;
- map.NoMapUpdateAreas=29;C2DBoxI last={0,0,1,1};map.AreaChanged(last);
- if(map.NoMapUpdateAreas!=30 || std::memcmp(&map.MapUpdateAreas[29],&last,sizeof(last)) || ((unsigned char*)cells)[20*12+9]!=0xa5) return 4;
- C2DBoxI beyond={4,4,5,5};
- if(!unchanged(map,cells,beyond)) return 5;
- map.NoMapUpdateAreas=31;if(!unchanged(map,cells,beyond)) return 6;
- std::printf("008f5fa0_TEST PASS\n");return 0;
+    printf(g_fails ? "008f5fa0_TEST FAIL\n" : "008f5fa0_TEST PASS\n");
+    return g_fails ? 1 : 0;
 }

@@ -1,0 +1,8 @@
+# leaf ?StartLowAttackBeam@CTCKraken@@QAEXXZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	6	-	n	n	?GetConstantFPS@CMainGameComponent@@SIJXZ
+NOADDR	NOADDR	-	-	pickany	14	-	n	n	?empty@?$list@V?$CIntelligentPointer@VCThing@@@@V?$allocator@V?$CIntelligentPointer@VCThing@@@@@std@@@std@@QBE_NXZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	?Get@?$CDefPointer@$$CBVCKrakenDef@@@@QBEPBVCKrakenDef@@XZ
+EQ	EQ	007fc6f0	b,c	strong	32	32	n	n	?InitTentaclesOnly@CTCKraken@@AAEXXZ
+EQ	EQ	007fc710	b,c	strong	32	32	n	n	?InitTentaclesAndHead@CTCKraken@@AAEXXZ
+EQ	EQ	007fc730	b	strong	104	104	n	n	?SetMode@CTCKraken@@AAEXW4EKrakenMode@1@@Z
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??C?$CDefPointer@$$CBVCKrakenDef@@@@QBEPBVCKrakenDef@@XZ

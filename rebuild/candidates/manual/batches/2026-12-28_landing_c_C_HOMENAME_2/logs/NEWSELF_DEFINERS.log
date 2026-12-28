@@ -1,0 +1,19 @@
+orphan check: 15 symbols to census (--symbols)
+orphan check: 6405 landed candidate objects
+orphan check: preprocessor cache 2338 hits, 4844 preprocessed, 25 hits repeated in full, 0 differ
+orphan check: symbol cache 6398 hits (777 of them thin rows read from their unit), 7 compiled ($S/orphan_cache)
+  ??4CActionUseDef@@QAEAAV0@ABV0@@Z: 1 landed objects define or reference it, 1 not cleared
+  ??4CCreatureNavigationDef@@QAEAAV0@ABV0@@Z: 1 landed objects define or reference it, 1 not cleared
+  ??4CHeroSpecialMovementDef@@QAEAAV0@ABV0@@Z: 1 landed objects define or reference it, 1 not cleared
+  ?AreaChanged@CHeightMap@@AAEXABVC2DBoxI@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CalculateD3DPresentationInterval@CDisplayManager@@AAEIABVCPresentationIntervalDesc@1@@Z: 1 landed objects define or reference it, 1 not cleared
+  ?GetApproximateTotalSplineLength@CParticleEmitter@NParticleEngine@@QAEMXZ: 3 landed objects define or reference it, 3 not cleared
+  ?GetApproximateTotalSplineLength@CParticleSystem@NParticleEngine@@QAEMXZ: 0 landed objects define or reference it, 0 not cleared
+  ?HeightAreaChanged@CMap@@QAEXPBVC2DBoxI@@@Z: 2 landed objects define or reference it, 2 not cleared
+  ?InitTentaclesAndHead@CTCKraken@@AAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?InitTentaclesOnly@CTCKraken@@AAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?ProcessLoading@CEngineSurfaceCompositionManager@@QAEX_NN@Z: 1 landed objects define or reference it, 1 not cleared
+  ?ProcessLoadingQueue@CResourceBank@@QAEX_NN@Z: 3 landed objects define or reference it, 3 not cleared
+  ?ProcessLoadingQueue@CResourceList@@QAEX_NN@Z: 0 landed objects define or reference it, 0 not cleared
+  ?SetPhase@CTCKraken@@AAEXW4EKrakenBossPhase@1@@Z: 1 landed objects define or reference it, 1 not cleared
+  ?UpdateTimer@CDrawQuestInfo@NPlayerGui@@QAEXJM@Z: 1 landed objects define or reference it, 1 not cleared

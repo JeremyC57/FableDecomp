@@ -23,7 +23,11 @@
 #include "engine/CSubDefClassBase.h"
 class CDefClassBase;
 class CPersistContext;
+#ifdef FABLE_RETAIL_CACTIONUSEDEF_NATURAL_PADDING
+#pragma pack(push, 4)
+#else
 #pragma pack(push, 1)
+#endif
 class CActionUseDef : public CSubDefClassBase {
 public:
 #ifdef FABLE_RETAIL_CACTIONUSEDEF_ALLOC
@@ -36,7 +40,10 @@ public:
     virtual void Copy(const CDefClassBase*);                              // slot 19 0x00453899 ?Copy@CActionUseDef@@UAEXPBVCDefClassBase@@@Z
     virtual unsigned long GetSizeofClass();                               // slot 20 0x0044C269 ?GetSizeofClass@CActionUseDef@@UAEKXZ
 public:
+    // Off with _NATURAL_PADDING (row 0x0045389E, the operator= that the compiler writes): these bytes are alignment, and Fable.exe does not copy them.
+#ifndef FABLE_RETAIL_CACTIONUSEDEF_NATURAL_PADDING
     unsigned char _pad_0x25[0x3];                    // +0x25 (tail of the flat member that straddles the base end)
+#endif
 #ifdef FABLE_RETAIL_CACTIONUSEDEF_MEMBER_TYPES
     // Opt-in (row 0x0044C253): the member with its original type (Ego_r.pdb), whose inline constructor sets it. No layout change.
     CDefString    AnimationGroup;                            // +0x28
@@ -45,7 +52,9 @@ public:
 #endif
     bool          SnapToActionPoint;                         // +0x2c
     bool          IgnoreActionPoints;                        // +0x2d
+#ifndef FABLE_RETAIL_CACTIONUSEDEF_NATURAL_PADDING
     unsigned char _pad_0x2e[0x2];                            // +0x2e
+#endif
 #ifdef FABLE_RETAIL_CACTIONUSEDEF_TUTORIAL_CATEGORY_PASS33
     ETutorialCategory TutorialCategory;  // Ego_r CActionUseDef +0x30
 #else
@@ -62,13 +71,17 @@ public:
 };
 #pragma pack(pop)
 FABLE_STATIC_ASSERT_AT(40, sizeof(CActionUseDef) == 0x34);
+#ifndef FABLE_RETAIL_CACTIONUSEDEF_NATURAL_PADDING
 FABLE_STATIC_ASSERT_AT(41, offsetof(CActionUseDef, _pad_0x25) == 0x25);
+#endif
 #ifndef FABLE_RETAIL_CACTIONUSEDEF_MEMBER_TYPES
 FABLE_STATIC_ASSERT_AT(42, offsetof(CActionUseDef, AnimationGroup_TablePos) == 0x28);
 #endif
 FABLE_STATIC_ASSERT_AT(43, offsetof(CActionUseDef, SnapToActionPoint) == 0x2c);
 FABLE_STATIC_ASSERT_AT(44, offsetof(CActionUseDef, IgnoreActionPoints) == 0x2d);
+#ifndef FABLE_RETAIL_CACTIONUSEDEF_NATURAL_PADDING
 FABLE_STATIC_ASSERT_AT(45, offsetof(CActionUseDef, _pad_0x2e) == 0x2e);
+#endif
 FABLE_STATIC_ASSERT_AT(46, offsetof(CActionUseDef, TutorialCategory) == 0x30);
 #else
 #pragma pack(push, 1)

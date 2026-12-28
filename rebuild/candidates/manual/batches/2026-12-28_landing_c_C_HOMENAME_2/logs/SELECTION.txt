@@ -1,0 +1,4 @@
+SELECTION_CHANGE 0045389e NODUPLICATES -> ANY stated in HOME_CHANGE.tsv ??4CActionUseDef@@QAEAAV0@ABV0@@Z
+SELECTION_CHANGE 004e001a NODUPLICATES -> ANY stated in HOME_CHANGE.tsv ??4CCreatureNavigationDef@@QAEAAV0@ABV0@@Z
+SELECTION_CHANGE 004e1367 NODUPLICATES -> ANY stated in HOME_CHANGE.tsv ??4CHeroSpecialMovementDef@@QAEAAV0@ABV0@@Z
+SELECTION_CHANGE summary: 23 rows measured, 20 unchanged, 3 changed, 0 not measured

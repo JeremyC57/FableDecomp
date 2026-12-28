@@ -321,7 +321,7 @@ index 03f1fce..4add481 100644
 \ No newline at end of file
 +template void CThingSearchTools::GetAllLeafThings<CThingAICreature, std::list<CThingAICreature*>, CThingFilter_None>(const CThingFilter_None&, std::list<CThingAICreature*>&) const;
 diff --git a/rebuild/src/compiled/00/80/CTCTargetingPlayer_UpdateTargetList_00804020.cpp b/rebuild/src/compiled/00/80/CTCTargetingPlayer_UpdateTargetList_00804020.cpp
-index ba094cc..5ec6a63 100644
+index ba094cc..b5d609c 100644
 --- a/rebuild/src/compiled/00/80/CTCTargetingPlayer_UpdateTargetList_00804020.cpp
 +++ b/rebuild/src/compiled/00/80/CTCTargetingPlayer_UpdateTargetList_00804020.cpp
 @@ -1,9 +1,12 @@
@@ -339,19 +339,20 @@ index ba094cc..5ec6a63 100644
  #define FABLE_RETAIL_CTCTARGETINGPLAYER_UPDATE_LIST
  #define FABLE_RETAIL_TARGET_SIZE_OWNERS_PASS33
  #define FABLE_RETAIL_CBASEOBJECT_ORIGINAL_ACCESS
-@@ -50,6 +53,11 @@
+@@ -50,6 +53,12 @@
  #define FABLE_RETAIL_CCHARSTRING
  #define FABLE_RETAIL_CTHINGSEARCHTOOLS
  #define FABLE_RETAIL_CTHINGSEARCHTOOLS_ORIGINAL_ROUGHAREA
-+// The next four give the copies of the called templates (0x00807B70 0x00807F20 0x00809A70 0x00809D60 0x00809F80 0x0080A850 0x0080A910) the bytes of their own rows.
++// The next five give the copies of the called templates (0x00807B70 0x00807F20 0x00809A70 0x00809D60 0x00809F80 0x0080A850 0x0080A910) the bytes of their own rows.
 +#define FABLE_RETAIL_TARGET_POINT_ENEMY_PREDICATE_PASS32
 +#define FABLE_RETAIL_CTHINGSEARCHTOOLS_ROUGHAREA_THISEND
 +#define FABLE_RETAIL_CTHINGSEARCHTOOLS_ROUGHAREA_TYPEDLOCAL
++#define FABLE_RETAIL_STLP_VECTOR_OVERFLOW_OUTOFLINE
 +#define FABLE_RETAIL_TARGET_POINT_FOV_EXTERNAL_PASS32   // CThingFilter_IsInFOV::operator()(CTargetPoint) is only declared here: 0x006A7380
  #define FABLE_RETAIL_MAP_VALIDATE
  #define FABLE_RETAIL_CTCMAPWHO
  #define FABLE_RETAIL_CTCMAPWHO_SEARCHID
-@@ -160,7 +168,7 @@ void CTCTargetingPlayer::UpdateTargetList()
+@@ -160,7 +169,7 @@ void CTCTargetingPlayer::UpdateTargetList()
      for(std::vector<CThing*>::iterator it=target_list.begin();it!=target_list.end();++it){
          CThing* pthing=*it;
          CTCTargeted* ptc_targeted;
@@ -360,7 +361,7 @@ index ba094cc..5ec6a63 100644
          long num_pnts=ptc_targeted->GetNumTargetPoints();
          for(long c1=0;c1<num_pnts;++c1){
              NPlayerTargeting::CTargetPoint tpoint;
-@@ -183,10 +191,27 @@ void CTCTargetingPlayer::UpdateTargetList()
+@@ -183,10 +192,27 @@ void CTCTargetingPlayer::UpdateTargetList()
              GFFilter_Bind3(CThingFilter_IsInFOV(targeting_base_pos,facing_dir*-1.0f,0.5f,0.0f,false),
                  CTargetPointFilter_FurtherFromPosThan(targeting_base_pos,targeting_def.EnemyBehindTargetingRange),
                  std::not1(CTargetPointFilter_IsLockedTarget(GetPTargetLockedThing()))));
@@ -391,7 +392,7 @@ index ba094cc..5ec6a63 100644
          C3DVector line_guy=parent_thing.GetPhysicsTC()->GetPosition()-parent_thing.GetPhysicsTC()->GetLastPosition();
          float sqr_speed=line_guy.GetSquaredMagnitude();
          float SPEED_THRESHOLD=DELTA_NOTIONAL_ZERO;
-@@ -352,4 +377,4 @@ void CTCTargetingPlayer::UpdateTargetList()
+@@ -352,4 +378,4 @@ void CTCTargetingPlayer::UpdateTargetList()
          }
      }while(looking_for_target);
      TargetNextThing=false;

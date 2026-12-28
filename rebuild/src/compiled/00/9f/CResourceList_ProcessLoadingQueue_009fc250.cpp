@@ -1,81 +1,59 @@
-// CResourceList::ProcessLoadingQueue(bool limitTime, double endTime) -- walk the loading queue: abort the loads that may be aborted (when aborting is enabled), complete the ones that finished, restarting from the head after each removal; stop early once the time budget is spent
-// Retail: Fable.exe (TLC, VC7.1) function @ 0x009FC250, length 260 bytes (`ret 0Ch`).
-// Callees: GFGetTime @ 0x009E1BC0 (`__fastcall`, double on the FPU); CResource virtual slots 4 IsResourceLoaded (+0x10),
-// 5 OnResourceLoaded (+0x14), 6 CanAbortResourceLoad(long unusedFrames) const (+0x18, Ego_r.pdb ?CanAbortResourceLoad@CResource@@UBE_NJ@Z), 7 OnResourceLoadAborted (+0x1c)
-// (vtable 0x012354A4: 0x0042D950/60/70/80, labels from the manifest). Global: the abort-loads enable byte 0x01396C5C
-// (descriptive name).
-// Layout: engine/CResourceList.h (Head CResource +0x04, ResourceCount +0x20, AllocatedMemory +0x24, CurrentFrame +0x2c);
-// CResource as the landed copy ctor 0x0046649A (ResourceList +8, PrevResource +0xc, NextResource +0x10, ResourceSize +0x14,
-// LastUsedFrame +0x18).
-// Shape: the abort argument is `GetCurrentFrame() - resource->GetLastUsedFrame()` through two inline const accessors
-// (the plain member subtraction loads CurrentFrame first and rotates every later scratch register); the removal is an inline member (`ResourceList = 0`, the inline CResource::ListRemove of 0x009FBFB0 -- its two zero
-// stores share the hoisted ebx zero -- then the count/memory bookkeeping), expanded once per arm; the successor is read
-// into ebp before the tests; `GFGetTime() > endTime` gives `fcomp qword ; test ah,41h ; je exit`.
-#include "engine/CResourceList.h"
+// CResourceList::ProcessLoadingQueue(use_time_limit, end_time) -- takes the resources that have finished loading, or whose loading may be given up, out of the list, until the time is over
+// Leaf: ?ProcessLoadingQueue@CResourceList@@QAEX_NN@Z
+// Retail: Fable.exe (TLC, VC7.1) @ 0x009FC250, 260 bytes, `ret 0Ch`.
+// Name: Ego_r.pdb, FableWin.pdb and Ego_d.pdb.
+// Unit: CResource::ListRemove 0x009FBFB0, RemoveResource 0x009FC020 and this function stand in one file; RemoveResource expands ListRemove, this function expands both. The rows of the other two include this file.
+// Callees: GFGetTime 0x009E1BC0, CResource slots 4 to 7.
+// Data: CResourceBank::ResourceAbortingEnabled 0x01396C5C.
+#define FABLE_RETAIL_DEF_CLASS_BASE
+#define FABLE_RETAIL_CRESOURCELIST
+#define FABLE_RETAIL_STATICBLOCKS_TEXTURE_HELPERS
+#define FABLE_RETAIL_CRESOURCE_TOUCHRESOURCE
+#define FABLE_RETAIL_CRESOURCE_CRESOURCELIST_FRIEND
+#define FABLE_RETAIL_CRESOURCELIST_REMOVERESOURCE
+#define FABLE_RETAIL_CRESOURCELIST_PROCESSLOADINGQUEUE
+#define FABLE_RETAIL_CRESOURCEBANK_ABORTING
+#include "engine/CResourceBank.h"
+#include "engine/GFGetTime.h"
 
-double __fastcall GFGetTime();                          // 0x009E1BC0
-extern bool g_bAbortResourceLoads;                      // 0x01396C5C
-
-class CResource { public:                                      // vtable 0x012354A4, 0x1C bytes
-    virtual ~CResource();
-    virtual void v01();
-    virtual void UnloadResource();                      // slot 2
-    virtual unsigned long GetUnloadableMemory();        // slot 3
-    virtual bool IsResourceLoaded();                    // slot 4 (+0x10)
-    virtual void OnResourceLoaded();                    // slot 5 (+0x14)
-    virtual bool CanAbortResourceLoad(long unusedFrames) const;   // slot 6 (+0x18)
-    virtual void OnResourceLoadAborted();               // slot 7 (+0x1c)
-    long           IVRefCount;                          // +0x04 (CIVCountedPointeeBase)
-    CResourceList* ResourceList;                        // +0x08
-    CResource*     PrevResource;                        // +0x0C
-    CResource*     NextResource;                        // +0x10
-    unsigned long  ResourceSize;                        // +0x14
-    unsigned long  LastUsedFrame;                       // +0x18
-    unsigned long GetLastUsedFrame() const { return LastUsedFrame; }
-    void ListRemove()                                   // 0x009FBFB0 out of line elsewhere
-    {
-        if (NextResource) {
-            if (PrevResource->NextResource == this && NextResource->PrevResource == this) {
-                PrevResource->NextResource = NextResource;
-                NextResource->PrevResource = PrevResource;
-            }
-            PrevResource = 0;
-            NextResource = 0;
-        }
-    }
-};
-
-struct CResourceList_Queue : CResourceList {
-    CResource* GetHead() { return reinterpret_cast<CResource*>(Head); }
-    unsigned long GetCurrentFrame() const { return CurrentFrame; }
-    void RemoveResource(CResource* resource)
-    {
-        resource->ResourceList = 0;
-        resource->ListRemove();
-        --ResourceCount;
-        AllocatedMemory -= resource->ResourceSize;
-    }
-    void ProcessLoadingQueue(bool limitTime, double endTime);
-};
-
-void CResourceList_Queue::ProcessLoadingQueue(bool limitTime, double endTime)
+void CResource::ListRemove()                              // 0x009FBFB0
 {
-    CResource* resource = GetHead()->NextResource;
-    while (resource != GetHead()) {
+    if (NextResource) {
+        if (PrevResource->NextResource == this && NextResource->PrevResource == this) {
+            PrevResource->NextResource = NextResource;
+            NextResource->PrevResource = PrevResource;
+        }
+        PrevResource = 0;
+        NextResource = 0;
+    }
+}
+
+void CResourceList::RemoveResource(CResource& resource)    // 0x009FC020
+{
+    resource.ResourceList = 0;
+    resource.ListRemove();
+    --ResourceCount;
+    AllocatedMemory -= resource.ResourceSize;
+}
+
+void CResourceList::ProcessLoadingQueue(bool use_time_limit, double end_time)
+{
+    CResource* resource = Head.NextResource;
+    while (resource != &Head) {
         if (!resource)
             break;
-        if (limitTime && GFGetTime() > endTime)
+        if (use_time_limit && GFGetTime() > end_time)
             break;
         CResource* next = resource->NextResource;
-        if (g_bAbortResourceLoads && resource->CanAbortResourceLoad(GetCurrentFrame() - resource->GetLastUsedFrame())) {
-            RemoveResource(resource);
+        if (CResourceBank::IsResourceAbortingEnabled() && resource->CanAbortResourceLoad(GetCurrentFrame() - resource->LastUsedFrame)) {
+            RemoveResource(*resource);
             resource->OnResourceLoadAborted();
-            resource = GetHead()->NextResource;
+            resource = Head.NextResource;
         }
         else if (resource->IsResourceLoaded()) {
-            RemoveResource(resource);
+            RemoveResource(*resource);
             resource->OnResourceLoaded();
-            resource = GetHead()->NextResource;
+            resource = Head.NextResource;
         }
         else
             resource = next;

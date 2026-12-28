@@ -36,11 +36,18 @@ public:
 #endif
 #endif
     void FrameEnd();                                                     // 0x009FC430 ?FrameEnd@CResourceBank@@QAEXXZ
+#ifdef FABLE_RETAIL_CRESOURCEBANK_ABORTING
+    // Opt-in (row 0x009FC250): the member in all three PDBs, private; the function in FableWin.pdb and Ego_d.pdb, expanded in Fable.exe.
+    static bool FABLE_FASTCALL IsResourceAbortingEnabled() { return ResourceAbortingEnabled; }
+private:
+    static bool ResourceAbortingEnabled;                                 // 0x01396C5C
+public:
+#endif
     CResourceList ResourceList;                                          // +0x04
     CResourceList LoadingQueue;                                          // +0x40
 };
-FABLE_STATIC_ASSERT(sizeof(CResourceBank) == 0x7c);
-FABLE_STATIC_ASSERT(offsetof(CResourceBank, ResourceList) == 0x4);
-FABLE_STATIC_ASSERT(offsetof(CResourceBank, LoadingQueue) == 0x40);
+FABLE_STATIC_ASSERT_AT(42, sizeof(CResourceBank) == 0x7c);
+FABLE_STATIC_ASSERT_AT(43, offsetof(CResourceBank, ResourceList) == 0x4);
+FABLE_STATIC_ASSERT_AT(44, offsetof(CResourceBank, LoadingQueue) == 0x40);
 
 #endif // FABLE_ENGINE_CRESOURCEBANK_H

@@ -1,0 +1,271 @@
+diff --git a/rebuild/src/compiled/00/92/CAIStateGroupMinionSleep_IsStillValid_0092c5a0.cpp b/rebuild/src/compiled/00/92/CAIStateGroupMinionSleep_IsStillValid_0092c5a0.cpp
+index a238cc8..4ce1d53 100644
+--- a/rebuild/src/compiled/00/92/CAIStateGroupMinionSleep_IsStillValid_0092c5a0.cpp
++++ b/rebuild/src/compiled/00/92/CAIStateGroupMinionSleep_IsStillValid_0092c5a0.cpp
+@@ -1,200 +1,76 @@
+-// CAIStateGroup_MinionSleep::IsStillValid() const -- sleeping stays valid while the creature's village (via its villager component) has no type-4 message originated by the creature, the creature is (in sleep mode 0xd) still within reach of the bed, its mode manager is in neither mode 6 nor 1, and the bed is alive
+-// Plan phase 3 (2026-11-04), C3DVector wave: the local C3DVector stand-in replaced by the shared engine/C3DVector.h (PDB C3DVector TPI 0x2783: public X/Y/Z at 0/4/8, size 12).
+-// Plan phase 2 (2026-11-04), CVectorMap wave (stand-in map): the local CInterfaceMap stand-in (and its same-TU LowerBound body) replaced by the shared engine/CVectorMap.h (Ego_r: CVectorMap<ETCInterfaceType,CTCBase*,CKeyPairCompareLess<..> > derives CArray<pair<K,V> >, Compare +0x0C, Dirty +0x0D; the same-TU noinline LowerBound is the header's); entries read as pair first/second, the map end through end(). Spellings unified: 0040f020: ?LowerBound@CInterfaceMap@@QAEPAUSEntry@1@PBJ@Z -> ?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@@@QAEPAU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@ABW4ETCInterfaceType@@@Z; 004365b0: ?LowerBound@CInterfaceMap@@QBEPAUSEntry@1@PBJ@Z -> ?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@@@QBEPBU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@ABW4ETCInterfaceType@@@Z
+-// Retail: Fable.exe (TLC, VC7.1) function @ 0x0092C5A0, length 404 bytes (+ int3 padding).
+-// Callees: CVectorMap::LowerBound @ 0x0040F020 (inlined GetInterface 0x23 = CTCVillager, bit 3 of +0x24; 0x31 =
+-// CTCCreatureModeManager, bit 17 of +0x24), its const twin @ 0x004365B0 (interface 0x42, bit 2 of +0x28, reached through
+-// a const thing), GFGetPVillageInterface @ 0x007EE540 (__fastcall; manifest "IS_THING_ALIVE<..>" is propagated),
+-// CMessageEventFilter_IsOriginatedByThing ctor @ 0x006AF290, the brain's thing-world accessor @ 0x008FCFA0 (message
+-// manager at +0x60), CMessageEventManager::FindMostRecentMessage<CFilter_Bind2<IsOfType, IsOriginatedByThing>> @ 0x008D46D0,
+-// CTCCreatureModeManager::GetCurrentMode @ 0x0073A6E0 (mode's virtual type getter, slot 1), CThing::GetPos @ 0x004C73D0,
+-// the 0x42 component's IsModeActive copy @ 0x00811340, CBaseIntelligentPointer::GetPItem @ 0x00A01B50 (twice, inlined IS_THING_ALIVE).
+-// Shape: every miss path reads the never-written out slot, which is also the lookup key slot.
+-// Layout: engine/CAIStateGroup_MinionSleep.h flattens the base (pads only); Ego_r.pdb puts CAIStateGroup_GoToBed (0x60 bytes,
+-// PBed +0x14, BedPos +0x3c) under it, so the class is modelled locally with those PDB members.
+-// Name fix (agentNF6 2026-11-10): CTCCreatureModeManager::GetCurrentMode 0x0073A6E0 is ?GetCurrentMode@CTCCreatureModeManager@@QBEAAVCModeBase@1@XZ (Ego_r.pdb / FableWin.pdb; engine/CTCCreatureModeManager.h): const, returns a reference to the nested CTCCreatureModeManager::CModeBase.
+-#include "fable_compiler.h"
+-#include <math.h>
+-class CTCBase;
+-#include "engine/C3DVector.h"
+-
+-enum ETCInterfaceType { };                                   // CTCBase interface type (values unused here)
+-#include "engine/CVectorMap.h"
+-typedef CVectorMap<ETCInterfaceType, CTCBase*, CKeyPairCompareLess<ETCInterfaceType, CTCBase*> > CInterfaceMap;
+-
+-class CThing { public:
+-    unsigned char _pad0[0x20];
+-    unsigned long m_presentBits[9];             // +0x20 std::bitset of interface types
+-    CInterfaceMap m_interfaces;                 // +0x44
+-    unsigned char _pad9[0x3d];
+-    unsigned char m_flags91;                    // +0x91 bit 0: dead
+-    const C3DVector& GetPos() const;       // 0x004C73D0
+-    template<class T> FABLE_FORCEINLINE bool GetInterface(T** ppOut, long interfaceType)
+-    {
+-        if (m_presentBits[interfaceType >> 5] & (1UL << (interfaceType & 31))) {
+-            long type = interfaceType;
+-            CInterfaceMap* map = &m_interfaces;
+-            CInterfaceMap::value_type* it = map->LowerBound((const ETCInterfaceType&)type);
+-            if (it == map->end() || interfaceType < it->first)
+-                it = map->end();
+-            *ppOut = (T*)it->second;
+-            return true;
+-        }
+-        return false;
+-    }
+-    template<class T> FABLE_FORCEINLINE bool GetInterface(T** ppOut, long interfaceType) const
+-    {
+-        if (m_presentBits[interfaceType >> 5] & (1UL << (interfaceType & 31))) {
+-            long type = interfaceType;
+-            const CInterfaceMap* map = &m_interfaces;
+-            const CInterfaceMap::value_type* it = map->LowerBound((const ETCInterfaceType&)type);
+-            if (it == map->end() || interfaceType < it->first)
+-                it = map->end();
+-            *ppOut = (T*)it->second;
+-            return true;
+-        }
+-        return false;
+-    }
+-};
+-
+-class CBaseObject;
+-class CBaseObjectPointer;
+-class CBaseIntelligentPointer {                       // vtable 0x0129C95C (Ego_r: vptr + PData, 8 bytes)
+-public:
+-    CBaseIntelligentPointer();                           // 0x00A01B10
+-    virtual ~CBaseIntelligentPointer();                  // 0x00A01C10
+-    CBaseObject* GetPItem() const;                       // 0x00A01B50
+-    void SetPItem(CBaseObject* item);                    // 0x00A01B90
+-private:
+-    CBaseObjectPointer* PData;                           // +0x04
+-};
+-template <class T> class CIntelligentPointer : public CBaseIntelligentPointer {
+-public:
+-    T* GetPItem() const { return (T*)CBaseIntelligentPointer::GetPItem(); }
+-    void SetPItem(T* item) { CBaseIntelligentPointer::SetPItem((CBaseObject*)item); }
+-};
+-
+-inline bool IS_THING_ALIVE(const CIntelligentPointer<CThing>& p)
+-{
+-    if (p.GetPItem() != 0) {
+-        if (!(p.GetPItem()->m_flags91 & 1))
+-            return true;
+-    }
+-    return false;
+-}
+-
+-class CAIBrain { public:
+-    unsigned char _pad[0x18];
+-    CThing* PCreature;                          // +0x18
+-};
+-
+-class CMessageEventFilter_IsOfType { public:
+-    long m_type;
+-    CMessageEventFilter_IsOfType(long type) : m_type(type) { }
+-};
+-
+-class CMessageEventFilter_IsOriginatedByThing { public:
+-    unsigned __int64 UID;
+-    CMessageEventFilter_IsOriginatedByThing(const CThing* thing);    // 0x006AF290
+-};
+-
+-template<class A, class B> class CFilter_Bind2 { public:
+-    const A* m_pFirst;
+-    const B* m_pSecond;
+-    CFilter_Bind2(const A& a, const B& b) : m_pFirst(&a), m_pSecond(&b) { }
+-};
+-template<class A, class B> inline CFilter_Bind2<A, B> operator&&(const A& a, const B& b) { return CFilter_Bind2<A, B>(a, b); }
+-
+-typedef CFilter_Bind2<CMessageEventFilter_IsOfType, CMessageEventFilter_IsOriginatedByThing> COriginFilter;
+-
+-class CMessageEvent;
+-class CMessageEventManager { public:
+-    CMessageEvent* FindMostRecentMessage(const COriginFilter& filter);   // 0x008D46D0
+-};
+-
+-class CWorld { public:
+-    unsigned char _pad[0x60];
+-    CMessageEventManager* m_pMessageManager;    // +0x60
+-    CMessageEventManager* GetPMessageManager() const { return m_pMessageManager; }
+-};
+-
+-struct CTCVillager;
+-class CTCVillage;
+-class CTCVillageMember { public: CTCVillage* GetPVillage() const; };   // 0x007EE540 (Ego_r.pdb CTCVillageMember::GetPVillage, const)
+-
+-
+-class CTCCreatureModeManager { public:
+-    class CModeBase { public:
+-    virtual void v00();
+-    virtual long GetModeType();                 // slot 1
+-};                 // CTCCreatureModeManager::CModeBase (Ego_r.pdb / FableWin.pdb nested class)                 // interface 0x31
+-    CModeBase& GetCurrentMode() const;                    // 0x0073A6E0
+-};
+-struct CTCModeManager42 {                       // interface 0x42
+-    bool IsModeActive(unsigned long type) const;    // 0x00811340
+-};
+-
+-class CAIStateGroupBase { public:
+-    virtual ~CAIStateGroupBase();
+-    CAIBrain* PBrain;                           // +0x04
+-    long ScriptAIPriority;                      // +0x08
+-    void* Name_PStringData;                     // +0x0c
+-    unsigned char Terminated;                   // +0x10
+-    unsigned char Priority;                     // +0x11
+-    unsigned char Enabled;                      // +0x12
+-    unsigned char _pad_0x13;
+-protected:
+-    const CWorld& PeekWorld() const;    // 0x008FCFA0
+-public:
+-};
+-
+-struct CAIStateGroup_GoToBed : CAIStateGroupBase {
+-    CIntelligentPointer<CThing> PBed;               // +0x14
+-    unsigned char _pad_0x1c[0x20];
+-    C3DVector BedPos;                           // +0x3c
+-    unsigned char _pad_0x48[0x18];
+-};
+-
+-struct CAIStateGroup_MinionSleep : CAIStateGroup_GoToBed {
+-    bool WasCarryingWeapon;                     // +0x60
+-    virtual bool IsStillValid() const;
+-};
+-
+-#pragma auto_inline(off)
+-long TmplSink(const void* self, long key);    // stand-in: the binary search itself (outside the graded bytes)
+-// Same-TU stand-in for the FindMostRecentMessage instantiation (a template member compiled in the caller's TU): it only
+-// reads the bound filter through its const reference, so VC7.1 stores the Bind2 first pointer before the originator ctor.
+-__declspec(noinline) CMessageEvent* CMessageEventManager::FindMostRecentMessage(const COriginFilter& filter)
+-{
+-    return (CMessageEvent*)TmplSink(this, *(const long*)&filter);
+-}
+-#pragma auto_inline(on)
++// CAIStateGroup_MinionSleep::IsStillValid() const -- sleep goes on until the creature is attacked (when it belongs to a village), lies away from its bed, dies, is hit, or the bed is gone
++// Leaf: ?IsStillValid@CAIStateGroup_MinionSleep@@UBE_NXZ
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x0092C5A0, length 404 bytes (+ int3 padding). FableWin.pdb: ai_state_group_minion_sleep.cpp, lines 180-215.
++// Callees: LowerBound 0x0040F020 of the component map (interfaces 0x23 village member and 0x31 creature modes) and the const one 0x004365B0 (interface 0x42 entity events),
++//   CTCVillageMember::GetPVillage 0x007EE540, CMessageEventFilter_IsTargettedAtThing::CMessageEventFilter_IsTargettedAtThing(const CThing&) 0x006AF290,
++//   CAIStateGroupBase::PeekWorld 0x008FCFA0, CMessageEventManager::FindMostRecentMessage with the bound pair of filters 0x008D46D0,
++//   CTCCreatureModeManager::GetCurrentMode 0x0073A6E0 (GetType is slot 1 of the mode), CThing::GetPos 0x004C73D0, CTCEntityEvents::HasEventOfType 0x00811340,
++//   CBaseIntelligentPointer::GetPItem 0x00A01B50 (twice, IS_THING_ALIVE of the bed).
++// Layout: the base CAIStateGroup_GoToBed has PBed +0x14 and BedPos +0x3C.
++// Shape: the distance is taken in x and y only; the entity events are asked through a const thing, so their look-up is the const one.
++#define FABLE_RETAIL_CTHING_GETTC_EXPANDED
++#define FABLE_RETAIL_CTHINGPHYSICAL
++#define FABLE_RETAIL_CTHINGCREATUREBASE
++#define FABLE_RETAIL_CTHINGAICREATURE
++#define FABLE_RETAIL_CINTELLIGENTPOINTER
++#define FABLE_RETAIL_CINTELLIGENTPOINTER_GET_ORIGINAL_CHAIN
++#define FABLE_RETAIL_CINTELLIGENTPOINTER_COMPARE_NULL_INT
++#define FABLE_RETAIL_IS_THING_ALIVE
++#define FABLE_RETAIL_CMESSAGEEVENT
++#define FABLE_RETAIL_CMESSAGEEVENTFILTERS
++#define FABLE_RETAIL_MINION_GOSSIP_PREDICATES_PASS29
++#define FABLE_RETAIL_MINION_SINGLE_TARGET_PREDICATE_PASS29
++#define FABLE_RETAIL_CMESSAGEEVENTFILTERS_PAYMENT
++#define FABLE_RETAIL_CMESSAGEEVENTFILTERS_TARGETTED_CTOR_DECL
++#define FABLE_RETAIL_CAISTATEGROUPBASE
++#define FABLE_RETAIL_CAISTATEGROUPBASE_MEMBERS
++#define FABLE_RETAIL_CAISTATEGROUPBASE_GETCREATURE
++#define FABLE_RETAIL_CAIBRAIN_GETCREATURE
++#define FABLE_RETAIL_CWORLD
++#define FABLE_RETAIL_CWORLD_MESSAGEEVENTMANAGER
++#define FABLE_RETAIL_CWORLD_MESSAGEEVENTMANAGER_CONST
++#define FABLE_RETAIL_CAISTATEGROUPBASE_PEEK
++#define FABLE_RETAIL_CMESSAGEEVENTMANAGER_FINDRECENT
++#define FABLE_RETAIL_CAISTATEGROUP_GOTOBED
++#define FABLE_RETAIL_CAISTATEGROUP_MINIONSLEEP
++#define FABLE_RETAIL_CTCENTITYEVENTS
++#define FABLE_RETAIL_CTCENTITYEVENTS_HASEVENTOFTYPE
++#define FABLE_RETAIL_CMODEBASE_ORIGINAL_GETTYPE_PASS26
++#include "engine/CThingAICreature.h"
++#include "engine/CAIStateGroupBase.h"
++#include "engine/CAIBrain.h"
++#include "engine/CMessageEventFilters.h"
++#include "engine/CMessageEventManager.h"
++#include "engine/CFilter_Bind2.h"
++#include "engine/CWorld.h"
++#include "engine/CTCVillageMember.h"
++#include "engine/CTCCreatureModeManager.h"
++#include "engine/CTCEntityEvents.h"
++#include "engine/CAIStateGroup_MinionSleep.h"
++#include "engine/ThingAlive.h"
+ 
+ bool CAIStateGroup_MinionSleep::IsStillValid() const
+ {
+-    CTCVillager* villager;
+-    PBrain->PCreature->GetInterface(&villager, 0x23);
+-    if (((CTCVillageMember*)villager)->GetPVillage() != 0) {
+-        CThing* creature = PBrain->PCreature;
+-        if (PeekWorld().GetPMessageManager()->FindMostRecentMessage(
+-                CMessageEventFilter_IsOfType(4) && CMessageEventFilter_IsOriginatedByThing(creature)) != 0)
++    CTCVillageMember* ptc_village_member;
++    GetCreature().GetTC(&ptc_village_member);
++    if (ptc_village_member->GetPVillage()) {
++        if (PeekWorld().GetMessageEventManager().FindMostRecentMessage(
++                GFFilter_Bind2(CMessageEventFilter_IsOfType(MESSAGE_EVENT_ATTACK), CMessageEventFilter_IsTargettedAtThing(GetCreature()))))
+             return false;
+     }
+-    CTCCreatureModeManager* modes;
+-    PBrain->PCreature->GetInterface(&modes, 0x31);
+-    if (modes->GetCurrentMode().GetModeType() == 0xd) {
+-        const C3DVector& pos = PBrain->PCreature->GetPos();
++    CTCCreatureModeManager* ptc_modes;
++    GetCreature().GetTC(TCI_ENTITY_MODE_MANAGER, &ptc_modes);
++    if (ptc_modes->GetCurrentMode().GetType() == NCreatureMode::MODE_SLEEP_BED) {
++        const C3DVector& pos = GetCreature().GetPos();
+         float dx = BedPos.X - pos.X;
+         float dy = BedPos.Y - pos.Y;
+         if ((float)sqrt(dy * dy + dx * dx) > 0.1f)
+             return false;
+     }
+-    const CThing* creature = PBrain->PCreature;
+-    CTCModeManager42* manager;
+-    creature->GetInterface(&manager, 0x42);
+-    if (manager->IsModeActive(6) || manager->IsModeActive(1))
++    const CThing& creature = GetCreature();
++    const CTCEntityEvents* ptc_events;
++    creature.PeekTC(TCI_ENTITY_EVENTS, &ptc_events);
++    if (ptc_events->HasEventOfType(NEntityEvents::EVENT_DIED) || ptc_events->HasEventOfType(NEntityEvents::EVENT_HIT_BY))
+         return false;
+-    if (IS_THING_ALIVE(PBed))
+-        return true;
+-    return false;
+-}
+\ No newline at end of file
++    return IS_THING_ALIVE(PBed);
++}

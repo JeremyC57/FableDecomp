@@ -1,26 +1,14 @@
-// _Cons_val<allocator<pair<unsigned long,CAnimationEntry> >, pair<...>, pair<...>&>
-// retail 0x009fc410  __fastcall, ret void, ret 0xc
-//
-// Standard Dinkumware allocator _Cons_val forwarder: constructs one element by
-// forwarding (ptr, value) to the construct helper living on the sub-allocator at
-// this+0x40.  The 8-byte pair<unsigned long,CAnimationEntry> value is copied
-// through the x87 stack (fld/fstp) -- VC7.1 models this 8-byte-by-value copy as a
-// double, so the value parameter is typed accordingly to reproduce that codegen.
+// CResourceBank::ProcessLoadingQueue(use_time_limit, end_time) -- hands the call to the bank's loading queue
+// Leaf: ?ProcessLoadingQueue@CResourceBank@@QAEX_NN@Z
+// Retail: Fable.exe (TLC, VC7.1) @ 0x009FC410, `ret 0Ch`.
+// Name: Ego_r.pdb, FableWin.pdb and Ego_d.pdb.
+// Callee: CResourceList::ProcessLoadingQueue 0x009FC250.
+#define FABLE_RETAIL_DEF_CLASS_BASE
+#define FABLE_RETAIL_CRESOURCELIST
+#define FABLE_RETAIL_CRESOURCELIST_PROCESSLOADINGQUEUE
+#include "engine/CResourceBank.h"
 
-class CAnimationEntry { public: unsigned long id; };
-struct APair { unsigned long first; CAnimationEntry second; };
-
-struct ConsAlloc {
-    void construct(APair *ptr, double val);
-};
-
-struct OuterAlloc {
-    char pad[0x40];
-    ConsAlloc sub;   // sub-allocator with the construct helper at this+0x40
-    void Cons_val(APair *ptr, double val);
-};
-
-void OuterAlloc::Cons_val(APair *ptr, double val)
+void CResourceBank::ProcessLoadingQueue(bool use_time_limit, double end_time)
 {
-    sub.construct(ptr, val);
+    LoadingQueue.ProcessLoadingQueue(use_time_limit, end_time);
 }

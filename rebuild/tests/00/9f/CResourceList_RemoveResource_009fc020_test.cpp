@@ -1,101 +1,33 @@
-#include <cstdio>
+// Behaviour test for 0x009FC020: CResourceList::RemoveResource(resource) -- takes the resource out of the list, and its size out of the sum
+// Each of five resources in a ring, with neighbours that point back or not; every byte of the five and of the list.
+#include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
+static int g_fails;
+#define CHECK(c) do { if (!(c)) { ++g_fails; printf("line %d: %s\n", __LINE__, #c); } } while (0)
+template<class T> static T& At(void* object, int offset) { return *(T*)((char*)object + offset); }
+extern "C" void __cdecl Unused() { printf("unexpected call\n"); exit(1); }                                  // what only other functions of the file use
+#pragma comment(linker, "/alternatename:?GFGetTime@@YINXZ=_Unused")
+#pragma comment(linker, "/alternatename:?ResourceAbortingEnabled@CResourceBank@@0_NA=_Unused")
+extern "C" void __fastcall Function(void* list, void* edx, void* resource);
+#pragma comment(linker, "/alternatename:@Function@12=?RemoveResource@CResourceList@@QAEXAAVCResource@@@Z")
 
-class CResourceList;
-
-class CResource { public:
-    long RefCount; CResourceList* ResourceList; CResource* PrevResource; CResource* NextResource;
-    unsigned long ResourceSize; unsigned long LastUsedFrame; int resets;
-    CResource() : RefCount(1), ResourceList(0), PrevResource(0), NextResource(0), ResourceSize(0), LastUsedFrame(0), resets(0) { }
-    virtual ~CResource() { }
-    virtual unsigned long GetUnloadableMemory() { return ResourceSize; }
-    virtual void ResetDebugMemoryInUse() { ++resets; }
-    void ListInsert(CResource* prev, CResource* next)
-    {
-        PrevResource = prev; NextResource = next; prev->NextResource = this; NextResource->PrevResource = this;
-    }
-    void ListRemove()
-    {
-        if (NextResource) {
-            if (PrevResource->NextResource == this && NextResource->PrevResource == this) {
-                PrevResource->NextResource = NextResource;
-                NextResource->PrevResource = PrevResource;
-            }
-            PrevResource = 0;
-            NextResource = 0;
-        }
-    }
-};
-
-class CResourceList { public:
-    CResource Head; unsigned long ResourceCount; long AllocatedMemory; long MaximumMemory; unsigned long CurrentFrame;
-    unsigned long DebugStatsFrame; unsigned long UnloadDelay; unsigned long UnloadedThisFrame;
-    CResourceList()
-    {
-        Head.PrevResource = &Head; Head.NextResource = &Head;
-        ResourceCount = 0; CurrentFrame = 0; DebugStatsFrame = 0; AllocatedMemory = 0; MaximumMemory = 0x7fffffff;
-        UnloadDelay = 1; UnloadedThisFrame = 0;
-    }
-    CResource* GetHead() { return &Head; }
-    void AddResource(CResource* resource)
-    {
-        resource->ResourceList = this;
-        resource->LastUsedFrame = CurrentFrame;
-        resource->PrevResource = GetHead()->PrevResource;
-        resource->NextResource = GetHead();
-        resource->PrevResource->NextResource = resource;
-        resource->NextResource->PrevResource = resource;
-        ResourceCount++;
-        AllocatedMemory += resource->ResourceSize;
-    }
-    void RemoveResource(CResource* resource)
-    {
-        resource->ResourceList = 0;
-        resource->ListRemove();
-        ResourceCount--;
-        AllocatedMemory -= resource->ResourceSize;
-    }
-    unsigned long GetUnloadableMemory(unsigned long minUnusedFrames)
-    {
-        unsigned long total = 0;
-        for (CResource* resource = Head.NextResource; resource != &Head; resource = resource->NextResource) {
-            if (CurrentFrame - resource->LastUsedFrame < minUnusedFrames)
-                break;
-            total += resource->GetUnloadableMemory();
-        }
-        return total;
-    }
-    void ResetDebugStats()
-    {
-        for (CResource* resource = Head.NextResource; resource != &Head; resource = resource->NextResource)
-            resource->ResetDebugMemoryInUse();
-        DebugStatsFrame = CurrentFrame;
-    }
-};
-
-// Walks the list from the head and checks it holds exactly `n` resources in this order, linked both ways.
-static bool Order(CResourceList& l, CResource** want, int n)
+struct Resource { long First; long Unused; void* List; Resource* Before; Resource* After; long Size; long Last; };
+static Resource g_resources[5], g_want[5];
+static void Fill() { memset(g_resources, 0x5A, sizeof g_resources); for (int i = 0; i < 5; ++i) { g_resources[i].Before = &g_resources[(i + 4) % 5]; g_resources[i].After = &g_resources[(i + 1) % 5]; g_resources[i].Size = 100 + i; } }
+static void Expect(int i)                                                   // the model: the neighbours are joined only when both still point at the resource
 {
-    CResource* p = &l.Head;
-    for (int i = 0; i < n; ++i) {
-        CResource* q = p->NextResource;
-        if (q != want[i] || q->PrevResource != p) return false;
-        p = q;
-    }
-    return p->NextResource == &l.Head && l.Head.PrevResource == p;
+    memcpy(g_want, g_resources, sizeof g_want); Resource& r = g_resources[i]; if (!r.After) return; int b = (int)(r.Before - g_resources), a = (int)(r.After - g_resources);
+    if (r.Before->After == &r && r.After->Before == &r) { g_want[b].After = r.After; g_want[a].Before = r.Before; } g_want[i].Before = g_want[i].After = 0;
 }
 
 int main()
 {
-    CResourceList l; CResource a, b, c; a.ResourceSize = 1; b.ResourceSize = 2; c.ResourceSize = 4;
-    l.AddResource(&a); l.AddResource(&b); l.AddResource(&c);
-    l.RemoveResource(&b);
-    CResource* want[2] = { &a, &c };
-    if (!Order(l, want, 2) || b.ResourceList || b.PrevResource || b.NextResource || l.ResourceCount != 2 || l.AllocatedMemory != 5)
-    { std::printf("009fc020_TEST FAIL\n"); return 1; }
-    CResource lone; lone.ResourceSize = 8; lone.ResourceList = &l; l.ResourceCount = 3; l.AllocatedMemory = 13;
-    l.RemoveResource(&lone);                          // not linked: only the counters move
-    if (!Order(l, want, 2) || lone.ResourceList || l.ResourceCount != 2 || l.AllocatedMemory != 5)
-    { std::printf("009fc020_TEST FAIL\n"); return 1; }
-    std::printf("009fc020_TEST PASS\n");
-    return 0;
+    for (int i = 0; i < 5; ++i) for (int k = 0; k < 5; ++k) {
+        char list[0x40], want[sizeof list]; memset(list, 0x5A, sizeof list); At<long>(list, 0x20) = 7 + k; At<long>(list, 0x24) = 9000; memcpy(want, list, sizeof want); At<long>(want, 0x20) = 6 + k; At<long>(want, 0x24) = 9000 - (100 + i);
+        Fill(); Resource& r = g_resources[i]; if (k & 1) r.Before->After = &g_resources[(i + 3) % 5]; if (k & 2) r.After->Before = &g_resources[(i + 3) % 5]; if (k == 4) r.After = 0;
+        Expect(i); g_want[i].List = 0; Function(list, 0, &r); CHECK(!memcmp(g_want, g_resources, sizeof g_want)); CHECK(!memcmp(want, list, sizeof want));
+    }
+    printf(g_fails ? "009fc020_TEST FAIL\n" : "009fc020_TEST PASS\n");
+    return g_fails ? 1 : 0;
 }

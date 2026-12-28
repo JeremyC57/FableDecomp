@@ -518,3 +518,16 @@ Each kit is read by the coordinator before its gate (method in REFERENCE.md sect
 - 28 Dec 02:36: **C_HOMENAME_1 STORED c3dfa2ab0e**, logged.
 - 28 Dec 02:37: C_CARDVEC_1: way A: 004dbaaf out (33 rows) -> C_TALKLEAF_1; built once more.
 - 28 Dec 02:39: C_MASTEROBJ_1: way D (novtable switch only in 00c62e60; header text to me before the build); question to A on vtbetter rule in the log.
+- 28 Dec 02:41: backup pushed. C_MASTEROBJ_1 header text (IUserCallback switch) accepted, may be built.
+- 28 Dec 02:43: A: C_HOMENAME_1 QUEUED cc1c1eb397. A allows VT_ACCEPT lines for ??_7IUserCallback in 00c32060 + 012141c0 -> MASTEROBJ_1 back to plain novtable (told B2). Watcher br4237lyv (662), next 663.
+- 28 Dec 02:46: MASTEROBJ_1: D after all (A's proof wrong: 8 one-slot purecall tables, tmp1/pure1.py); logged; C_SUBCOMP_1's VT_ACCEPT (27 Dec) maybe same fault -> CHECK.
+- 28 Dec 02:47: C_SUBCOMP_1's VT_ACCEPT re-checked: holds (scan + no type name).
+- 28 Dec 02:53: **C_HOMENAME_1 LANDED 7427904d05**; claims done; census refilled. Watcher b3vhwpxh8 (663), next 664.
+- 28 Dec 02:57: C_ALIVESLOT_1 = 17 rows (+8 claimed; 00ef87d0 out). C_COPYHOME_1 = 11 rows (0090e590 too), building; step 6b stop only with accepted copy 00ce7670.
+- 28 Dec 03:01: **C_HOMENAME_2 ACCEPTED 4410e80394** (23 rows, 13 headers); gate at B2.
+- 28 Dec 03:04: C_HOMENAME_3 (B2, 13 rows) claimed; /EHsc dropped (no fs frame 9bd800-9c1400); MAY 004fa860 004fa7f0 asked.
+- 28 Dec 03:04: C_SHARED_1B 43 rows (00c5edf0 out) -> C_SALOUTKS_1 (6 rows, B2). Order B2: HOMENAME_2 gate, MASTEROBJ_1 build, 1B, 2A...
+- 28 Dec 03:07: C_HOMENAME_3 header texts accepted (CFileFormatBrush.h, CAEnvironmentInteraction.h); CDisplayManager.h text may follow; list of 8 rows with EH flag without frame asked from B2.
+- 28 Dec 03:08: A: MAY 004fa860 004fa7f0 yes. Watcher brxf0nztq (664), next 665.
+- 28 Dec 03:11: C_COPYHOME_1 2c47158a21 read, all fine but ONE comment line in 00ab3550 (~vector -> ~CArray<CCharString> 0x00414EF0); new sha to be accepted after a diff against rd_C_COPYHOME_1_old.
+- 28 Dec 03:12: **C_HOMENAME_2 STORED 71e17999be** (98=98), log to A. C_COPYHOME_1 ACCEPTED ef9ae0ed65, gate at CB2. C_HOMENAME_3 14 rows (+007fc730), HEADERS_2 accepted; build after HOMENAME_2 landed (tell B2).

@@ -233,6 +233,11 @@ private:
  // (same NF145 opt-in) Ego_r.pdb 0x00B24B50 / FableWin.pdb 0x0301C220
  // ?ResetDevice@CDisplayManager@@AAE?AW4ECreateDeviceSuccess@1@ABUCCreateDeviceParameters@1@@Z (retail 0x009BFB30). Declaration only.
  ECreateDeviceSuccess ResetDevice(const CCreateDeviceParameters& parameters);                      // 0x009BFB30
+#ifdef FABLE_RETAIL_CDISPLAYMANAGER_DEVICERESET
+ // Opt-in (row 0x009BFB30 itself): private in Ego_r.pdb and FableWin.pdb. Declarations only.
+ void PreDeviceReset();                                                // 0x009BF500
+ bool PostDeviceReset();                                               // 0x009BF550
+#endif
 #endif
 #ifdef FABLE_RETAIL_CDISPLAYMANAGER
 #ifdef FABLE_RETAIL_CDISPLAYMANAGER_BUFFERTEXTURES

@@ -1,6 +1,7 @@
 #define FABLE_RETAIL_CSCRIPTTHING_IMPLICIT_COPY
 #define FABLE_RETAIL_CISTHINGALIVE_CALLED_THING_COPY
 #define FABLE_RETAIL_CPREDICATEBASE_NOVTABLE
+#define FABLE_RETAIL_CISTHINGALIVE_DTOR_OWNER_P50
 // NScript::CQ_MinionClifftopChaseScript::CBalverineFightingGuard::Main() -- the guard fighting the balverines: register the alive filter, find the nearest MinionAttackingGuard, set the two fighting each other, then (once) wait for the quest start screen, show the guard's health bar, wait for the hero to come close, speak, wait for the attacker to die, reward morality, thank the hero and follow him; finally spawn the parent's GuardChatter on Me, wait for the mission to end and remove Me
 // Leaf: ?Main@CBalverineFightingGuard@CQ_MinionClifftopChaseScript@NScript@@EAEXXZ
 // Plan phase 5 (2026-11-05), CCountedPointer wave: the local CCountedPointer / count-block stand-ins replaced by the shared engine/CCountedPointer.h (Ego_r.pdb: CCountedPointer<T> Data +0x0 / Info +0x4; CCPPointerInfo RefCount +0x0 / DeleteFunc +0x4 / Data +0x8). Also: the local CCPPointerInfo members References->RefCount are the header CCPPointerInfo's (same offsets).
@@ -47,9 +48,7 @@
 #include "engine/CSpawnedFunc1.h"
 #include "engine/fable_script_def_global.h"
 #include "engine/CIsThingAlive.h"
-inline bool CScriptThing::IsAlive() const { return !PImp.IsNull() && PImp->IsAlive(); }
 inline bool CScriptThing::IsDead() const { return !IsAlive(); }
-inline NScript::CIsThingAlive::~CIsThingAlive() { }
 #include "engine/fable_script_distance.h"
 #define FABLE_RETAIL_MINION_GUARD_CHATTER_PASS29   // here, behind engine/CIsThingAlive.h, which has a branch of its own under this switch
 #define FABLE_RETAIL_CQ_MINIONCLIFFTOPCHASESCRIPT_GUARDFIGHTERS
