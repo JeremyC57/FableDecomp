@@ -1,0 +1,13 @@
+?ApplyAll@CMapBrushApplier_00820c90@@QAEXXZ	00820c90
+?ApplyScriptBrush@CWorldMap_Retail@@QAEXABVCCharString@@J@Z	004fe510
+?ApplyScriptedMapBrush@CMap@@QAEXABVCCharString@@J@Z	00820b80
+?ApplyScriptedMapBrush@CMapBrushApplier_00820c90@@QAEXPAX@Z	00820b80
+?ApplyScriptedMapBrushByName@CMapBrushOwner004fe510@@QAEXABVCCharString@@J@Z	004fe510
+?ApplyScriptedMapBrushUpdate@CMap@@QAEXMPAVCScriptedMapBrush@@@Z	008203a0
+?GetAnimFilter@CModeBlock_00820c90@@QAEPAXJ@Z	0082e250
+?GetBrushName@CScriptedMapBrush@@QBEABVCCharString@@XZ	0082e250
+?GetName@CModeBlock@@QAEAAVCCharString@@XZ	0082e250
+?GetScriptedMapBrush@CMap@@QAEPAVCScriptedMapBrush@@ABVCCharString@@@Z	0081e960
+?GetScriptedMapBrush@CMapBrushList_0081e960@@QAEPAUCModeBlock@@ABVCCharString@@@Z	0081e960
+?GetScriptedMapBrush@CMapBrushList_0081e9f0@@QAEPAUCModeBlock@@ABVCCharString@@@Z	0081e9f0
+?__copy@@YIPAUCScriptedMapBrushUpdateArea@@PAU1@00ABUrandom_access_iterator_tag@@PAH@Z	00824790

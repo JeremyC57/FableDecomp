@@ -1587,9 +1587,6 @@ __CxxThrowException@8	00bfeb84	0081e960
 ?GetThingsToAdd@CScriptedMapBrush@@QBEXAAUUIDList@@@Z	0082e9c0	00820790
 ?SetAsActivated@CThing@@QAEX_N@Z	004c7770	00820790
 ?GetThingsToDelete@CScriptedMapBrush@@QBEXAAUUIDList@@@Z	0082e910	008209c0
-?__copy@@YIPAUCScriptedMapBrushUpdateArea@@PAU1@00ABUrandom_access_iterator_tag@@PAH@Z	00824790	00820ab0
-?ApplyScriptedMapBrush@CMapBrushApplier_00820c90@@QAEXPAX@Z	00820b80	00820c90
-?GetAnimFilter@CModeBlock_00820c90@@QAEPAXJ@Z	0082e250	00820c90
 ??1CScriptedMapBrush@@UAE@XZ	0082e780	00820f80
 ?FreeTree_CTreeOwner_00824870@CTreeOwner_00824870@@QAEXPAUSNode@@@Z	00824870	00824870
 ?Erase@CRetailTree_erase00824870@@QAEXPAUnode@1@@Z	00824870	00825880
@@ -9191,13 +9188,9 @@ __imp__MultiByteToWideChar@24	0143fe74	00a10800
 ?__make_heap@std@@YIXPAU?$pair@JVCTextureMorphEntry@@@1@0UCKeyPairCompareLess@1@0PAH@Z	0081bad0	0081d450
 ?__pop_heap@std@@YIXPAU?$pair@JVCTextureMorphEntry@@@1@00U21@UCKeyPairCompareLess@1@PAH@Z	0081b910	0081d450
 ?sort_heap@std@@YIXPAU?$pair@JVCTextureMorphEntry@@@1@0UCKeyPairCompareLess@1@@Z	0081c670	0081d450
-?GetName@CModeBlock@@QAEAAVCCharString@@XZ	0082e250	0081e960
 ??0CHeightMap@@QAE@PAVCWorld@@PAVCMap@@ABVCHeightMapInit@@@Z	008f63c0	0081ed90
 ??0CGameMap@@QAE@PAVCWorld@@PAVCMap@@PAVCGameMapInit@@@Z	006b7760	0081ee00
 ?GetPThingWithUID@CThingManager@@QAEPAVCThing@@_K@Z	0051ed80	00820790
-?ApplyScriptedMapBrushUpdate@CMap@@QAEXMPAVCScriptedMapBrush@@@Z	008203a0	00820ab0
-?GetScriptedMapBrush@CMap@@QAEPAVCScriptedMapBrush@@ABVCCharString@@@Z	0081e960	00820ab0
-?GetBrushName@CScriptedMapBrush@@QBEABVCCharString@@XZ	0082e250	00820b80
 ?GetGameArea@CScriptedMapBrush@@QBEABVC2DBoxI@@XZ	0082e280	00820b80
 ??0CScriptedMapBrush@@QAE@ABV0@@Z	00827040	00820f80
 ??0CScriptedMapBrush@@QAE@ABVCScriptedMapBrushInit@@@Z	0082e600	00820f80
@@ -9265,7 +9258,6 @@ __imp__MultiByteToWideChar@24	0143fe74	00a10800
 ?ForceReset@CAIBrain_0088bb60@@QAE_NPAVCBrainOutput@@@Z	0088ba40	0088bb60
 ?FindNextStateGroupToUse@CAIBrain@@QAEPAVCAIStateGroupBase@@J@Z	0088b870	0088bcb0
 ?GetUpdateZone@CAIBrain@@QBEPBVCBrainUpdateZone@@J@Z	0088b910	0088bcb0
-?ApplyScriptBrush@CWorldMap_Retail@@QAEXABVCCharString@@J@Z	004fe510	0088f480
 ?RadialBlurSetCenterWorldPos@CEnvironmentSpellEffectInterpolator@@QAEXPAXABVC3DVector@@@Z	006b8310	008901a0
 ?GetPControlledCreature@CPlayer@@QBEPAVCThingPlayerCreature@@XZ	00487dc0	008903d0
 ?IsBoastTaken@CQuestManager@@QAE_NJVCCharString@@@Z	004af810	00891550
@@ -30058,7 +30050,6 @@ __imp__ShellExecuteA@24	0144027c	0099d8c0
 ?TransferMapOut_0046367a@@YIXPAVCDataOutputStream@@AAUCStringLongMap@@@Z	0046367a	00463334
 ?clear@CStringLongMap@@QAEXXZ	0043027a	00463334
 ?insert_equal@CStringLongMap@@QAE?AUCStringLongIterator@@ABUCStringLongPair@@@Z	004636cf	00463334
-?ApplyScriptedMapBrush@CMap@@QAEXABVCCharString@@J@Z	00820b80	004fe510
 ?_Rb_tree_rebalance_for_erase@std@@YAPAU_Rb_tree_node_base@1@PAU21@AAPAU21@11@Z	0042a34e	0052d940
 ??$__find@U?$_Rb_tree_iterator@PAVCComponent@NUISystem@@U?$_Const_traits@PAVCComponent@NUISystem@@@std@@@std@@PAVCComponent@NUISystem@@@std@@YI?AU?$_Rb_tree_iterator@PAVCComponent@NUISystem@@U?$_Const_traits@PAVCComponent@NUISystem@@@std@@@0@U10@0ABQAVCComponent@NUISystem@@ABUinput_iterator_tag@0@@Z	00534f20	00531b40
 ??A?$map@W4EOnlineScoreboardActivity@CTCHeroOnlineScoreboard@@M@std@@QAEAAMABW4EOnlineScoreboardActivity@CTCHeroOnlineScoreboard@@@Z	005692b0	00560720
@@ -48744,3 +48735,10 @@ __ehhandler$?Finalise@PKRACMasterObject@@QAE_NXZ	0121604a	00c4cd80
 ??_G?$list@V?$CCountedPointer@VCAction@NUISystem@@@@V?$allocator@V?$CCountedPointer@VCAction@NUISystem@@@@@std@@@std@@QAEPAXI@Z	005359a0	005359a0
 ??_GCSlider@NUISystem@@UAEPAXI@Z	0054c1b0	0054c1b0
 ?DeregisterAttackedCombatant@CCombatManager@@AAEXAAVCThingCreatureBase@@@Z	006ed8c0	006ed510
+?ApplyScriptedMapBrush@CWorldMap@@QAEXABVCCharString@@_N@Z	004fe510	004fe510
+?GetScriptedMapBrush@CMap@@QAEAAVCScriptedMapBrush@@ABVCCharString@@@Z	0081e960	0081e960
+?PeekScriptedMapBrush@CMap@@QBEABVCScriptedMapBrush@@J@Z	0081e9c0	0081e9c0
+?PeekScriptedMapBrush@CMap@@QBEABVCScriptedMapBrush@@ABVCCharString@@@Z	0081e9f0	0081e9f0
+?ApplyScriptedMapBrushUpdate@CMap@@IAEXMABVCScriptedMapBrush@@@Z	008203a0	008203a0
+?ApplyAllScriptedMapBrushes@CMap@@QAEXXZ	00820c90	00820c90
+?ApplyScriptBrush@CGameScriptInterface@@UBEXABVCCharString@@@Z	0088f480	0088f480

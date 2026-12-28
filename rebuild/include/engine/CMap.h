@@ -120,7 +120,11 @@ protected:
     void Clear();                                                        // 0x0081E7E0
     class CScriptedMapBrushUpdateArea {
     public:
+#ifdef FABLE_RETAIL_CMAP_SCRIPTEDMAPBRUSHES
+        CScriptedMapBrushUpdateArea(float timer, const CCharString& name) : Timer(timer), Name(name) {}
+#else
         CScriptedMapBrushUpdateArea(float timer, const CCharString& name);
+#endif
         float Timer;                                                     // +0x00
         CCharString Name;                                                // +0x04
     };
@@ -250,6 +254,19 @@ public:
     static long FABLE_FASTCALL HeightMapUnitToGameMapUnit(long height_map_unit) { return height_map_unit / 4; }
 #endif
     CScriptedMapBrush& CreateScriptedMapBrush(const CScriptedMapBrushInit&);
+#ifdef FABLE_RETAIL_CMAP_SCRIPTEDMAPBRUSHES
+    // Opt-in (rows 0x0081E960, 0x008203A0, 0x00820AB0, 0x00820B80): the scripted map brush functions, names and access of the PDBs. Declarations only, no layout change.
+    const CScriptedMapBrush& PeekScriptedMapBrush(long no) const;
+    const CScriptedMapBrush& PeekScriptedMapBrush(const CCharString& name) const;
+    CScriptedMapBrush& GetScriptedMapBrush(long no);
+    CScriptedMapBrush& GetScriptedMapBrush(const CCharString& name);     // 0x0081E960
+    void ApplyAllScriptedMapBrushes();                                   // 0x00820C90
+    void ApplyScriptedMapBrush(const CCharString& name, bool use_script_time); // 0x00820B80
+protected:
+    void UpdateScriptedMapBrushes();                                     // 0x00820AB0
+    void ApplyScriptedMapBrushUpdate(float interpolate, const CScriptedMapBrush& brush);   // 0x008203A0
+public:
+#endif
     bool IsPassableAt(const C2DCoordI&)const;
     bool IsPrefNavAt(const C2DCoordI&)const;
 #ifdef FABLE_RETAIL_CMAP_HEIGHTAREACHANGED

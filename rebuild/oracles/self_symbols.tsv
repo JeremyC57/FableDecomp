@@ -4081,7 +4081,7 @@ address	symbol	status	leaf_given
 004fde80	?SaveGameState@CWorldMap@@QAEXAAVCPersistContext@@@Z	RELOCATION_MATCH	SaveGameState
 004fe030	?CompileLoadableGlobalThingsToSingleFile@CWorldMap@@IAEXABVCWideString@@@Z	RELOCATION_MATCH	?CompileLoadableGlobalThingsToSingleFile@CWorldMap@@IAEXABVCWideString@@@Z
 004fe2a0	?LoadAllLoadableGlobalThingsFromSingleFile@CWorldMap@@IAEXABVCWideString@@@Z	RELOCATION_MATCH	?LoadAllLoadableGlobalThingsFromSingleFile@CWorldMap@@IAEXABVCWideString@@@Z
-004fe510	?ApplyScriptedMapBrushByName@CMapBrushOwner004fe510@@QAEXABVCCharString@@J@Z	RELOCATION_MATCH	ApplyScriptedMapBrushByName
+004fe510	?ApplyScriptedMapBrush@CWorldMap@@QAEXABVCCharString@@_N@Z	RELOCATION_MATCH	?ApplyScriptedMapBrush@CWorldMap@@QAEXABVCCharString@@_N@Z
 004fe550	?ApplyScriptedMapBrush@CWorldMap@@QAEXABVCScriptedMapBrush@@_N@Z	RELOCATION_MATCH	?ApplyScriptedMapBrush@CWorldMap@@
 004fe630	?GetNavigationSectionOffsetInFile@CWorldMapMethods@X_004fe630@@QBE?AU?$pair@VCCharString@@H@std@2@AAUCAFile@2@ABU?$set@VCCharString@@@42@@Z	RELOCATION_MATCH	GetNavigationSectionOffsetInFile
 004fea30	?GetAdjacentMaps@CWorldMap@@QBEXJAAUCULongVector@@@Z	RELOCATION_MATCH	GetAdjacentMaps
@@ -11903,8 +11903,8 @@ address	symbol	status	leaf_given
 0081e7b0	?GetMemoryFootprint@CMap@@QAEJXZ	RELOCATION_MATCH	GetMemoryFootprint
 0081e7e0	?Clear@CMap@@IAEXXZ	RELOCATION_MATCH	?Clear@CMap@@IAEXXZ
 0081e810	?HeightAreaChanged@CMap@@QAEXPBVC2DBoxI@@@Z	RELOCATION_MATCH	?HeightAreaChanged@CMap@@QAEXPBVC2DBoxI@@@Z
-0081e960	?GetScriptedMapBrush@CMapBrushList_0081e960@@QAEPAUCModeBlock@@ABVCCharString@@@Z	RELOCATION_MATCH	GetScriptedMapBrush
-0081e9f0	?GetScriptedMapBrush@CMapBrushList_0081e9f0@@QAEPAUCModeBlock@@ABVCCharString@@@Z	RELOCATION_MATCH	GetScriptedMapBrush
+0081e960	?GetScriptedMapBrush@CMap@@QAEAAVCScriptedMapBrush@@ABVCCharString@@@Z	RELOCATION_MATCH	?GetScriptedMapBrush@CMap@@QAEAAVCScriptedMapBrush@@ABVCCharString@@@Z
+0081e9f0	?PeekScriptedMapBrush@CMap@@QBEABVCScriptedMapBrush@@ABVCCharString@@@Z	RELOCATION_MATCH	?PeekScriptedMapBrush@CMap@@QBEABVCScriptedMapBrush@@ABVCCharString@@@Z
 0081ed90	?InitHeightMap@CMap@@IAEXXZ	RELOCATION_MATCH	?InitHeightMap@CMap@@IAEXXZ
 0081ee00	?InitGameMap@CMap@@IAEXXZ	RELOCATION_MATCH	?InitGameMap@CMap@@IAEXXZ
 0081f460	?IsCameraPassableAt@CMap@@QBE_NABVC2DCoordI@@@Z	RELOCATION_MATCH	?IsCameraPassableAt@CMap@@QBE_NABVC2DCoordI@@@Z
@@ -11914,12 +11914,12 @@ address	symbol	status	leaf_given
 0081fcc0	?GetWaterSizeZOffsetAt@CMap@@IBEMABVC2DCoordI@@@Z	RELOCATION_MATCH	?GetWaterSizeZOffsetAt@CMap@@IBEMABVC2DCoordI@@@Z
 00820080	?GetGroundSizeZAt@CMap@@IBEMABVC2DCoordI@@@Z	MATCH	?GetGroundSizeZAt@CMap@@IBEMABVC2DCoordI@@@Z
 008201e0	?InitPassabilityFromThemesIfNecessary@CMap@@QAEXABVC2DBoxI@@@Z	RELOCATION_MATCH	?InitPassabilityFromThemesIfNecessary@CMap@@QAEXABVC2DBoxI@@@Z
-008203a0	?ApplyScriptedMapBrushUpdate@CMap@@QAEXMPAVCScriptedMapBrush@@@Z	RELOCATION_MATCH	?ApplyScriptedMapBrushUpdate@CMap@
+008203a0	?ApplyScriptedMapBrushUpdate@CMap@@IAEXMABVCScriptedMapBrush@@@Z	RELOCATION_MATCH	?ApplyScriptedMapBrushUpdate@CMap@@IAEXMABVCScriptedMapBrush@@@Z
 00820790	?ScriptedMapBrushAddThings@CMap@@MAEXABVCScriptedMapBrush@@@Z	RELOCATION_MATCH	?ScriptedMapBrushAddThings@CMap@@MAEXABVCScriptedMapBrush@@@Z
 008209c0	?ScriptedMapBrushRemoveThings@CMap@@MAEXABVCScriptedMapBrush@@@Z	RELOCATION_MATCH	?ScriptedMapBrushRemoveThings@CMap@@MAEXABVCScriptedMapBrush@@@Z
 00820ab0	?UpdateScriptedMapBrushes@CMap@@IAEXXZ	RELOCATION_MATCH	?UpdateScriptedMapBrushes@CMap@@IAEXXZ
-00820b80	?ApplyScriptedMapBrush@CMap@@QAEXABVCCharString@@_N@Z	RELOCATION_MATCH	ApplyScriptedMapBrush
-00820c90	?ApplyAll@CMapBrushApplier_00820c90@@QAEXXZ	RELOCATION_MATCH	ApplyAll
+00820b80	?ApplyScriptedMapBrush@CMap@@QAEXABVCCharString@@_N@Z	RELOCATION_MATCH	?ApplyScriptedMapBrush@CMap@@QAEXABVCCharString@@_N@Z
+00820c90	?ApplyAllScriptedMapBrushes@CMap@@QAEXXZ	RELOCATION_MATCH	?ApplyAllScriptedMapBrushes@CMap@@QAEXXZ
 00820cc0	??0CMap@@QAE@ABVCGameDefinitionManager@@AAVCWorld@@PAKABVC2DCoordI@@ABVCMapInit@@@Z	RELOCATION_MATCH	??0CMap@@QAE@ABVCGameDefinitionManager@@AAVCWorld@@PAKABVC2DCoordI@@ABVCMapInit@@@Z
 00820e20	??1CMap@@UAE@XZ	RELOCATION_MATCH	??1CMap@@UAE@XZ
 00820f80	?CreateScriptedMapBrush@CMap@@QAEAAVCScriptedMapBrush@@ABVCScriptedMapBrushInit@@@Z	RELOCATION_MATCH	?CreateScriptedMapBrush@CMap@@QAEAAVCScriptedMapBrush@@ABVCScriptedMapBrushInit@@@Z
@@ -36028,3 +36028,5 @@ address	symbol	status	leaf_given
 0054c140	??_ECSlider@NUISystem@@W3AEPAXI@Z	RELOCATION_MATCH	??_ECSlider@NUISystem@@W3AEPAXI@Z
 0054c150	??_ECSlider@NUISystem@@WBI@AEPAXI@Z	RELOCATION_MATCH	??_ECSlider@NUISystem@@WBI@AEPAXI@Z
 0054c1b0	??_GCSlider@NUISystem@@UAEPAXI@Z	RELOCATION_MATCH	??_GCSlider@NUISystem@@UAEPAXI@Z
+0081e9c0	?PeekScriptedMapBrush@CMap@@QBEABVCScriptedMapBrush@@J@Z	RELOCATION_MATCH	?PeekScriptedMapBrush@CMap@@QBEABVCScriptedMapBrush@@J@Z
+0081ef30	?SetEngineThemeAtIncludingExtraCells@CMap@@IAEXJJKK@Z	RELOCATION_MATCH	?SetEngineThemeAtIncludingExtraCells@CMap@@IAEXJJKK@Z

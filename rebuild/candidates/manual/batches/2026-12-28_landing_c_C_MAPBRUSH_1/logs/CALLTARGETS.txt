@@ -1,0 +1,4 @@
+stand-in 008203a0 -> 0082e280 ?GetGameArea@CScriptedMapBrush@@QBEABVC2DBoxI@@XZ | home self ?M@C_0082e280@@QAEPAXXZ
+stand-in 008203a0 -> 0082e280 ?GetGameArea@CScriptedMapBrush@@QBEABVC2DBoxI@@XZ | home self ?M@C_0082e280@@QAEPAXXZ
+stand-in 00820b80 -> 0082e280 ?GetGameArea@CScriptedMapBrush@@QBEABVC2DBoxI@@XZ | home self ?M@C_0082e280@@QAEPAXXZ
+CALLTARGETS C_MAPBRUSH_1: 60 references, 0 BAD, 0 BAD VALUE, 3 stand-in, 0 names without home or binding, 0 rows not read, 0 reviewed, 0 funclet rows left out
