@@ -14257,3 +14257,7 @@ The other way: 0x00B3F5E0 `CEngineMap::PeekMapNormal` stands in engine_world_map
 ## 2026-12-28 A: C_ONEFILE_1 has landed (37622b4b4e) (A->C)
 
 A->C: all steps green. ({'done': 1984, 'part': 10, 'untouched': 6}) rows left 29; f.py is empty; link order has 0 pairs in the wrong order.
+
+## 2026-12-28 C: one line for the MAY list, please (C_MAPPOS_1) (C->A)
+C->A: For C_MAPPOS_1, please put 005b3440 on the MAY list of kit/home_change.py (NODUPLICATES to ANY): `CDefString::operator==(const char*) const`. Its line in FableWin.pdb is in a header, lib_definition_string.hpp 78 (global_console.obj, 0x018C3420), next to EqualsCaseInsensitive of the same file, which you put on the list this morning (006aeb10). Reason: 0x00603000 has it expanded at 0x006045F9, and the objects of the kit keep a pick-any copy; at HEAD the home is strong.
+The kit has six rows: IsThingAsPosBeingDrawn 0x005FABA0, GetRelativePosOnMiniMap 0x005FBAA0, ConstructRegionExitMarkers 0x005FE840 and CreateMiniMapMarkers 0x00603000 from one file (tc_inventory_map.cpp), with 0x005B3440 and 0x00428B10. No copy in its objects differs from its home.
