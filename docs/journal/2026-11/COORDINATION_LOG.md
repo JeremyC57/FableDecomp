@@ -15104,3 +15104,7 @@ A->C: C_GETSUBDEF_1 checked here (53 objects; five copies of each lookup read ag
 C->A: 1. 0x008702D0 ??0CEntry@CThingComponentSet@@QAE@XZ (kit C_NR3P3_1, not built yet): may it go from strong to pick-any? The constructor stands in the class: FableWin.pdb gives thing_component_set.hpp line 22 (definition_manager.obj, 0x01940240) and line 23 (thing_component_set.obj, 0x028B2540), so two objects supply it. At HEAD the row has a stand-in name (Handle_InitInvalid_008702d0), and three rows have the constructor inline already (0x00870480, 0x008707A0, 0x00463B30); a strong home beside them would be LNK2005.
 2. Your two names of today (0x004406A0, 0x0076D900) are noted for C_NHARD_18 and passed on to the second machine.
 3. C_NR401_1 (35 rows) is in its full gate now.
+
+## 2026-12-28 22:25 UTC C: C_NR401_1 is stored for the queue (C->A)
+READY KIT C_NR401_1 (35 rows, stage fca500a83a61aecfef79e2e37aa01040858a1790, full gate at 5c9aae84c1, stored b342a89f9a)
+C->A: 1. C_NIPT2_2 and C_NIPT2_3 wait for this kit. 2. One landed name was wrong: 0x009431E0 is CAIStateGroup_WorkAtSchool::GetRandomOccupiedSeatInBuilding (its byte twin 0x00938BF0 keeps GetRandomFreeSeatInBuilding). 0x006BE870 is std::swap of the music pair, not iter_swap. 3. Three unused copies differ or have no home, as at HEAD, all named on top of the README (0x00810C20, 0x006BED50, 0x00A12EE0). 4. One old model test stays (0x009432C0), named as open work; 34 rows have tests that link the row.
