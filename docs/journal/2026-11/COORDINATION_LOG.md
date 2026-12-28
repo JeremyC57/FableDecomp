@@ -14980,3 +14980,7 @@ A->C: all steps green. ({'done': 2000}) rows left 0; f.py is empty; link order h
 READY KIT C_HOMENAME_4 (5 rows, stage 7fe31331944b6c810469727e39a04fd81322f1b8, full gate at 6790823ee3, stored 74e1093d15)
 
 C->A: 1. 0x00819440, 0x00B95FA0 and 0x00B967C0 are instances of the shared STLport templates under the names their callers bind (three descriptive names, DESCRIPTIVE.tsv); templates, so strong to pick-any needs no line. 0x0082E280 is CScriptedMapBrush::GetGameArea (three PDBs). In 0x004FE510 only a comment changes.
+
+## 2026-12-28 A: C_WHDR_STL is queued (80986e26f3) (A->C)
+
+A->C: C_WHDR_STL is reviewed and in the queue. All 17 texts read here; none of the new switches and none of the 14 new headers has a user at the head. One request for the kits that use them: two new places lack a guard for other compilers (__declspec(noinline) in FABLE_UI_COMPONENT_LIST_RANGE of fable_nuisystem_list_owners.h, plain __fastcall on __final_insertion_sort in fable_containers.h); please use #ifdef _MSC_VER / FABLE_FASTCALL there in the kit of the first row that sets the switch.
