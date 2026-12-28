@@ -1,0 +1,62 @@
+diff --git a/rebuild/src/compiled/00/82/CMapBrushApplier00820c90_ApplyAll_00820c90.cpp b/rebuild/src/compiled/00/82/CMapBrushApplier00820c90_ApplyAll_00820c90.cpp
+index 64e8fe3..a7da0f6 100644
+--- a/rebuild/src/compiled/00/82/CMapBrushApplier00820c90_ApplyAll_00820c90.cpp
++++ b/rebuild/src/compiled/00/82/CMapBrushApplier00820c90_ApplyAll_00820c90.cpp
+@@ -1,25 +1,33 @@
+-// CMapBrushApplier_00820c90::ApplyAll() -- for every node of the list whose sentinel is at +0xc, apply the scripted map brush (0x00820B80) of the node's mode block (+8, CModeBlock::GetAnimFilter @ 0x0082E250 with 1)
+-// Retail: Fable.exe (TLC, VC7.1) function @ 0x00820C90, length 48 bytes.
+-// Callees: CModeBlock::GetAnimFilter @ 0x0082E250 (on the node's +8, 1), CMap::ApplyScriptedMapBrush @ 0x00820B80 (on `this`, the filter). Shape: the sentinel-based
+-// list walk (`mov esi,[eax] ; cmp esi,eax` then `cmp esi,[edi+0Ch]`), `nop`-aligned loop top. The chunk label "CGraphicBankManager::FrameEnd" is propagated; named by address.
+-struct CModeBlock_00820c90 {
+-    void* GetAnimFilter(long flag);                // 0x0082E250
+-};
+-struct SBankNode_00820c90 {                        // a list node: next, prev, the payload
+-    SBankNode_00820c90* m_pNext;
+-    SBankNode_00820c90* m_pPrev;
+-    CModeBlock_00820c90 m_block;                   // +0x08
+-};
++// CMap::ApplyAllScriptedMapBrushes() -- queue every scripted map brush of the list, each over its own creation time
++// Leaf: ?ApplyAllScriptedMapBrushes@CMap@@QAEXXZ
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x00820C90, 44 bytes, no direct caller. Callees: CScriptedMapBrush::GetName 0x0082E250, CMap::ApplyScriptedMapBrush 0x00820B80.
++// Name: Ego_r.pdb and FableWin.pdb (map.cpp 159-164): the same walk with GetName and ApplyScriptedMapBrush(name, true). Was landed as CMapBrushApplier_00820c90::ApplyAll.
++#define FABLE_RETAIL_MAP_CACHED_VOLUMES_PASS26
++#define FABLE_RETAIL_CMAP_CLASS
++#define FABLE_RETAIL_CMAP_THEMEPALETTE
++#define FABLE_RETAIL_CMAP_SCRIPTEDMAPBRUSHES
++#define FABLE_RETAIL_CIDRAWMAP
++#define FABLE_RETAIL_CIDRAWMAP_DRAW
++#define FABLE_RETAIL_CHEIGHTMAPCELL
++#define FABLE_RETAIL_CHEIGHTMAP_GETCELL
++#define FABLE_RETAIL_C2DBOXI
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CCOUNTEDPOINTER
++#define FABLE_RETAIL_SCOPED_PTR
++#define FABLE_RETAIL_CWORLDMAP
++#define FABLE_RETAIL_CWORLD
++#define FABLE_RETAIL_STLP_LIST
++#define FABLE_RETAIL_BASE_OBJECT
++#define FABLE_RETAIL_CSCRIPTEDMAPBRUSH
++#define FABLE_RETAIL_CSCRIPTEDMAPBRUSH_GETNAME
++#include "fable_string.h"
++#include "stlport/fable_map.h"
++#include "stlport/fable_containers.h"
++#include "engine/CContainmentVolume.h"
++#include "engine/CMap.h"
+ 
+-struct CMapBrushApplier_00820c90 {
+-    unsigned char      _pad[0xc];
+-    SBankNode_00820c90* m_pHead;                   // +0x0c (the sentinel)
+-    void ApplyScriptedMapBrush(void* filter);      // 0x00820B80
+-    void ApplyAll();
+-};
+-
+-void CMapBrushApplier_00820c90::ApplyAll()
++void CMap::ApplyAllScriptedMapBrushes()
+ {
+-    for (SBankNode_00820c90* node = m_pHead->m_pNext; node != m_pHead; node = node->m_pNext)
+-        ApplyScriptedMapBrush(node->m_block.GetAnimFilter(1));
+-}
+\ No newline at end of file
++    for (std::list<CScriptedMapBrush>::iterator it = ScriptedMapBrushes.begin(); it != ScriptedMapBrushes.end(); ++it)
++        ApplyScriptedMapBrush(it->GetName(), true);
++}

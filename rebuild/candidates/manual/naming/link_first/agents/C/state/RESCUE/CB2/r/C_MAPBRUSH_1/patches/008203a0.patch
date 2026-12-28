@@ -1,8 +1,8 @@
 diff --git a/rebuild/src/compiled/00/82/CMap_ApplyScriptedMapBrushUpdate_008203a0.cpp b/rebuild/src/compiled/00/82/CMap_ApplyScriptedMapBrushUpdate_008203a0.cpp
-index a8bd288..f32d23c 100644
+index a8bd288..6e77473 100644
 --- a/rebuild/src/compiled/00/82/CMap_ApplyScriptedMapBrushUpdate_008203a0.cpp
 +++ b/rebuild/src/compiled/00/82/CMap_ApplyScriptedMapBrushUpdate_008203a0.cpp
-@@ -1,174 +1,99 @@
+@@ -1,174 +1,98 @@
 -// CMap::ApplyScriptedMapBrushUpdate(float amount, CScriptedMapBrush* brush)
 -// Leaf: ?ApplyScriptedMapBrushUpdate@CMap@@QAEXMPAVCScriptedMapBrush@@@Z
 -// Naming wave 18: the shared const float 1e-4f at 0x0129BA3C is ?DELTA_NOTIONAL_ZERO@@3MB (raw Ego_r public + typed data record; was EPSILON).
@@ -14,8 +14,8 @@ index a8bd288..f32d23c 100644
 -inline float fabs(float x) { return (float)fabs((double)x); }
 -extern const float g_maxSize_012724c0;            // 0x012724C0 (2048.0f)
 -extern const float DELTA_NOTIONAL_ZERO;           // 0x0129BA3C (1e-4f)
-+// CMap::ApplyScriptedMapBrushUpdate(float amount, const CScriptedMapBrush& brush) -- lay a scripted map brush over the height map: in part (heights only, weighted by the distance from the
-+//   middle) while amount is below 1, else wholly, with themes, blends and things; then tell the world map which area changed
++// CMap::ApplyScriptedMapBrushUpdate(float interpolate, const CScriptedMapBrush& brush) -- lay a scripted map brush over the height map: in part (heights only, weighted by the distance from the
++//   middle) while interpolate is below 1, else wholly, with themes, blends and things; then tell the world map which area changed
 +// Leaf: ?ApplyScriptedMapBrushUpdate@CMap@@IAEXMABVCScriptedMapBrush@@@Z
 +// Flags: /d2inlT80
 +// Inline-budget: /d2inlT80 -- Fable.exe expands SetEngineThemeAtIncludingExtraCells at its one call here and calls it from CMap::CopyPos (0x0081F2F1). Eight plain spellings of the two bodies
@@ -177,55 +177,70 @@ index a8bd288..f32d23c 100644
 -//   0x004FC560 ?ConvertLocalMapAreaToWorldArea@CWorldMap@@QBE?AVC2DBoxI@@JABV2@@Z (was ?GetWorldBox@CMapRegionTable@@QAE?AVC2DBoxI@@JABV2@@Z)
 -class CWorldMap { public: C2DBoxI ConvertLocalMapAreaToWorldArea(long, C2DBoxI const&) const; };
 -void CMap::ApplyScriptedMapBrushUpdate(float amount, CScriptedMapBrush* brush)
-+void CMap::ApplyScriptedMapBrushUpdate(float amount, const CScriptedMapBrush& brush)
++void CMap::ApplyScriptedMapBrushUpdate(float interpolate, const CScriptedMapBrush& brush)
  {
 -    const C2DBoxI& area = brush->GetGameArea();
-+    const C2DBoxI& area = brush.GetGameArea();
-     C2DBoxI box = area;
-     ++box.TLX;
-     ++box.TLY;
+-    C2DBoxI box = area;
+-    ++box.TLX;
+-    ++box.TLY;
 -    long centreX = box.BRX - (box.BRX - box.TLX) / 2;
 -    long centreY = box.BRY - (box.BRY - box.TLY) / 2;
 -    float invRadius = 1.0f / C2DVector((float)(centreX - box.BRX), (float)(centreY - box.BRY)).GetLength();
 -    if (fabs(amount - 1.0f) > 1e-4f) {
-+    long centre_x = box.BRX - (box.BRX - box.TLX) / 2;
-+    long centre_y = box.BRY - (box.BRY - box.TLY) / 2;
-+    float inverse_radius = 1.0f / C2DVector((float)(centre_x - box.BRX), (float)(centre_y - box.BRY)).GetMagnitude();
-+    if (fabsf(amount - 1.0f) > 1e-4f) {
-         for (long y = box.TLY; y < box.BRY; ++y) {
-             for (long x = box.TLX; x < box.BRX; ++x) {
+-        for (long y = box.TLY; y < box.BRY; ++y) {
+-            for (long x = box.TLX; x < box.BRX; ++x) {
 -                float distance = C2DVector((float)(x - centreX), (float)(y - centreY)).GetLength() * invRadius;
-+                float distance = C2DVector((float)(x - centre_x), (float)(y - centre_y)).GetMagnitude() * inverse_radius;
-                 float falloff = 1.0f - distance;
-                 falloff = falloff * falloff;
-                 float weight = falloff * amount;
+-                float falloff = 1.0f - distance;
+-                falloff = falloff * falloff;
+-                float weight = falloff * amount;
 -                double p3 = pow(amount, 3.0);
 -                double p4 = pow(amount, 4.0);
 -                weight = weight * (float)p3 + (float)p4;
-+                double amount_3 = pow((double)amount, 3.0);
-+                double amount_4 = pow((double)amount, 4.0);
-+                weight = weight * (float)amount_3 + (float)amount_4;
-                 if (weight > 1.0f)
-                     weight = 1.0f;
+-                if (weight > 1.0f)
+-                    weight = 1.0f;
 -                float oldHeight = HeightMap->GetCellIncludingExtraCells(x, y).Height;
 -                float height = brush->GetGameHeight(x, y) * weight + (1.0f - weight) * oldHeight;
+-                HeightMap->SetSizeZAt(C2DCoordI(x, y), height);
++    C2DBoxI area = brush.GetGameArea();
++    ++area.TLX;
++    ++area.TLY;
++    long centre_x = area.BRX - (area.BRX - area.TLX) / 2;
++    long centre_y = area.BRY - (area.BRY - area.TLY) / 2;
++    float oo_max_distance = 1.0f / C2DVector((float)(centre_x - area.BRX), (float)(centre_y - area.BRY)).GetMagnitude();
++    if (fabsf(interpolate - 1.0f) > 1e-4f) {
++        for (long y = area.TLY; y < area.BRY; ++y) {
++            for (long x = area.TLX; x < area.BRX; ++x) {
++                float distance = C2DVector((float)(x - centre_x), (float)(y - centre_y)).GetMagnitude() * oo_max_distance;
++                float point_interpolate = 1.0f - distance;
++                point_interpolate = point_interpolate * point_interpolate;
++                float new_interpolate = point_interpolate * interpolate;
++                double interpolate_3 = pow((double)interpolate, 3.0);
++                double interpolate_4 = pow((double)interpolate, 4.0);
++                new_interpolate = new_interpolate * (float)interpolate_3 + (float)interpolate_4;
++                if (new_interpolate > 1.0f)
++                    new_interpolate = 1.0f;
 +                float old_height = HeightMap->GetCell(C2DCoordI(x, y)).Height;
-+                float height = brush.GetGameHeight(x, y) * weight + (1.0f - weight) * old_height;
-                 HeightMap->SetSizeZAt(C2DCoordI(x, y), height);
++                float new_height = brush.GetGameHeight(x, y) * new_interpolate + (1.0f - new_interpolate) * old_height;
++                HeightMap->SetSizeZAt(C2DCoordI(x, y), new_height);
              }
          }
      } else {
-         for (long y = box.TLY; y < box.BRY; ++y) {
-             for (long x = box.TLX; x < box.BRX; ++x) {
+-        for (long y = box.TLY; y < box.BRY; ++y) {
+-            for (long x = box.TLX; x < box.BRX; ++x) {
 -                float height = brush->GetGameHeight(x, y);
-+                float height = brush.GetGameHeight(x, y);
-                 HeightMap->SetSizeZAt(C2DCoordI(x, y), height);
-                 for (long layer = 0; layer < 3; ++layer)
+-                HeightMap->SetSizeZAt(C2DCoordI(x, y), height);
+-                for (long layer = 0; layer < 3; ++layer)
 -                    SetEngineThemeAtIncludingExtraCells(x, y, brush->GetTheme(x, y, layer), layer);
-+                    SetEngineThemeAtIncludingExtraCells(x, y, brush.GetTheme(x, y, layer), layer);
-                 for (long blend = 0; blend < 2; ++blend)
+-                for (long blend = 0; blend < 2; ++blend)
 -                    SetEngineBlendAtIncludingExtraCells(x, y, brush->GetThemeBlend(x, y, blend), blend);
-+                    SetEngineBlendAtIncludingExtraCells(x, y, brush.GetThemeBlend(x, y, blend), blend);
++        for (long y = area.TLY; y < area.BRY; ++y) {
++            for (long x = area.TLX; x < area.BRX; ++x) {
++                float new_height = brush.GetGameHeight(x, y);
++                HeightMap->SetSizeZAt(C2DCoordI(x, y), new_height);
++                for (long c1 = 0; c1 < 3; ++c1)
++                    SetEngineThemeAtIncludingExtraCells(x, y, brush.GetTheme(x, y, c1), c1);
++                for (long c1 = 0; c1 < 2; ++c1)
++                    SetEngineBlendAtIncludingExtraCells(x, y, brush.GetThemeBlend(x, y, c1), c1);
              }
          }
 -        UpdateBrushHeights(brush);
@@ -241,15 +256,15 @@ index a8bd288..f32d23c 100644
 -}
 \ No newline at end of file
 +    long map_number = World.PeekWorldMap().GetMapNumberAt(WorldPos);
-+    C2DBoxI world_area = World.PeekWorldMap().ConvertLocalMapAreaToWorldArea(map_number, brush.GetGameArea());
-+    World.GetWorldMap().HeightAreaChanged(&world_area);
++    C2DBoxI global_space_area = World.PeekWorldMap().ConvertLocalMapAreaToWorldArea(map_number, brush.GetGameArea());
++    World.GetWorldMap().HeightAreaChanged(&global_space_area);
 +}
 +
-+void CMap::SetEngineThemeAtIncludingExtraCells(long x, long y, unsigned long theme, unsigned long layer)   // 0x0081EF30, a row of its own on this file
++void CMap::SetEngineThemeAtIncludingExtraCells(long x, long y, unsigned long theme_def_index, unsigned long index)   // 0x0081EF30, a row of its own on this file
 +{
-+    if (theme > 0) {
-+        long index = AddThemeDefIndexToPalette(theme);
-+        HeightMap->GetCell(C2DCoordI(x, y)).EngineThemePaletteIndex[layer] = (unsigned char)index;
++    if (theme_def_index > 0) {
++        unsigned long theme_palette_index = AddThemeDefIndexToPalette(theme_def_index);
++        HeightMap->GetCell(C2DCoordI(x, y)).EngineThemePaletteIndex[index] = (unsigned char)theme_palette_index;
 +    } else
-+        HeightMap->GetCell(C2DCoordI(x, y)).EngineThemePaletteIndex[layer] = 0;
++        HeightMap->GetCell(C2DCoordI(x, y)).EngineThemePaletteIndex[index] = 0;
 +}

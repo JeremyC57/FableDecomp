@@ -1,10 +1,10 @@
 diff --git a/rebuild/src/compiled/00/81/CMap_SetEngineThemeAtIncludingExtraCells_0081ef30.cpp b/rebuild/src/compiled/00/81/CMap_SetEngineThemeAtIncludingExtraCells_0081ef30.cpp
-index 598b098..a76180f 100644
+index 598b098..3527b73 100644
 --- a/rebuild/src/compiled/00/81/CMap_SetEngineThemeAtIncludingExtraCells_0081ef30.cpp
 +++ b/rebuild/src/compiled/00/81/CMap_SetEngineThemeAtIncludingExtraCells_0081ef30.cpp
 @@ -1,67 +1,6 @@
 -// CMap::SetEngineThemeAtIncludingExtraCells(long x, long y, unsigned long themeDefIndex, unsigned long layer) -- set one theme layer of a height-map cell (extra border cells included): a non-zero theme definition is first added to the map's theme palette and its palette index stored, zero clears the layer
-+// CMap::SetEngineThemeAtIncludingExtraCells(long x, long y, unsigned long theme, unsigned long layer) -- one theme layer of a height map cell; a theme that is not 0 gets its palette index first
++// CMap::SetEngineThemeAtIncludingExtraCells(long x, long y, unsigned long theme_def_index, unsigned long index) -- one theme layer of a height map cell; a theme that is not 0 gets its palette index first
  // Leaf: ?SetEngineThemeAtIncludingExtraCells@CMap@@IAEXJJKK@Z
 -// Retail: Fable.exe (TLC, VC7.1) function @ 0x0081EF30, length 129 bytes.
 -// Name: Ego_r.pdb 0x00679B50 + FableWin.pdb 0x02237DC0 ?SetEngineThemeAtIncludingExtraCells@CMap@@IAEXJJKK@Z (protected, unsigned long
