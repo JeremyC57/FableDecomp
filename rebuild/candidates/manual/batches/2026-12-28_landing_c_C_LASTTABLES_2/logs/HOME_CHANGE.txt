@@ -1,0 +1,1 @@
+HOME_CHANGE 006f89f0 NODUPLICATES -> ANY, as measured (compiler-generated copy constructor: the class records of CCreatureAction_SummonerFlameSlice in the type streams of Ego_r.pdb (0x3C34F), FableWin.pdb and Ego_d.pdb (0x40FE3) list the method (const CCreatureAction_SummonerFlameSlice&) with the compiler-generated bit 0x100; the symbol stands in FableWin.pdb and Ego_d.pdb)

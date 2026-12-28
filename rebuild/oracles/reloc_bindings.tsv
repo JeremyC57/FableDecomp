@@ -1178,7 +1178,6 @@ _JR_Helper@8	00687d50	006a40b0
 ??_7CCreatureAction_NymphGetHit@@6B@	01263f84	006f5b00
 ??_7CCreatureAction_NymphGetHitDie@@6B@	012640cc	006f5b20
 ??_7CCreatureAction_SummonerFlameSlice@@6B@	01264214	006f5b50
-??0CBase_0062f3b0@@QAE@ABU0@@Z	0062f3b0	006f89f0
 ??_7CCreatureAction_CastWillDrainLifeSpell@@6B@	012645ec	006f8280
 ??_7CCreatureAction_ScreamerDrainOutOf@@6B@	012620c4	006f82d0
 ??_7CCreatureAction_ScreamerIdle@@6B@	0126220c	006f8300

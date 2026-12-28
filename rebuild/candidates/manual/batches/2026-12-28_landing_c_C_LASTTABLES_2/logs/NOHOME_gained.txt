@@ -1,0 +1,2 @@
+006f89f0	??$_Construct@VCCreatureAction_SummonerFlameSlice@@V1@@std@@YAXPAVCCreatureAction_SummonerFlameSlice@@ABV1@@Z	listed: unbooked, unreached
+006f89f0	??1?$CIntelligentPointer@VCThing@@@@UAE@XZ	listed: unbooked, unreached

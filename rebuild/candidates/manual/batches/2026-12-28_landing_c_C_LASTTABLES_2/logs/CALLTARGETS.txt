@@ -1,0 +1,3 @@
+stand-in 00557340 -> 00557360 ??_ECRedefinerList@NUISystem@@UAEPAXI@Z | home self ??_GCRedefinerList@NUISystem@@UAEPAXI@Z
+stand-in 00557350 -> 00557360 ??_ECRedefinerList@NUISystem@@UAEPAXI@Z | home self ??_GCRedefinerList@NUISystem@@UAEPAXI@Z
+CALLTARGETS C_LASTTABLES_2: 8 references, 0 BAD, 0 BAD VALUE, 2 stand-in, 0 names without home or binding, 0 rows not read, 0 reviewed, 0 funclet rows left out
