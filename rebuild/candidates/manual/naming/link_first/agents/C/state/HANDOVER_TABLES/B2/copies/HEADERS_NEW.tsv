@@ -1,1 +1,10 @@
 engine/CLipSyncDataBankEntry.h	FABLE_RETAIL_CLIPSYNCDATABANKENTRY_CTOR	the default constructor CLipSyncDataBankEntry() : Duration(0.0f) (FableWin name), inline; off by default (file: out/drafts/inc_M15)	M15
+engine/CEngineSceneMap.h	FABLE_RETAIL_CENGINESCENEMAP_IMPLICIT_DTOR	leaves the destructor undeclared (implicit), as ??_G 0x00B98560 shows	M18
+engine/NUISystem_CActionParamSLONG.h	FABLE_RETAIL_CACTIONPARAMSLONG_SIZE_OWNER	optimize("s",on) .. ("",on) round class CActionParamSLONG: its ??_G is then the 29-byte size copy while the unit stays speed; off by default (file: out/drafts/inc_Q04)	Q04
+engine/NUISystem_CActionParamULONG.h	FABLE_RETAIL_CACTIONPARAMULONG_SIZE_OWNER	optimize("s",on) .. ("",on) round class CActionParamULONG: its ??_G is then the 29-byte size copy while the unit stays speed; off by default (file: out/drafts/inc_Q04)	Q04
+engine/CV_MazeResearchScript.h	FABLE_RETAIL_CV_MAZERESEARCHSCRIPT_CTOR	declares the real constructor 0x00EA76E0 (FableWin name); off by default (file: out/drafts/inc_M19)	M19
+engine/CEngineMap.h	FABLE_RETAIL_CENGINEMAP_PEEKTHEMEBLEND_ORIGINAL	under _PEEK_BODIES: PeekThemeBlend with the text of its home row 0x00B43870; twin of _PEEKTHEMEID_ORIGINAL_PASS27; needs _CENGINEWORLDMAP_GETMAP_ORIGINAL_PASS26; off by default (file: out/drafts/inc_M17, which also holds the H03 hunk _PEEKLANDSCAPEHEIGHT_ORIGINAL)	M17
+engine/CEngineSceneMap.h	FABLE_RETAIL_CENGINESCENEGRID_DTOR_DECL	with _RESIZELEVELS: declares the virtual ~CEngineSceneGrid 0x00B93E40 (else the implicit one stands under that name); off by default (file: out/drafts/inc_M17)	M17
+engine/CEntityScriptBindingBase.h	FABLE_RETAIL_CENTITYSCRIPTBINDINGBASE_CSCRIPTBASE_FRIEND	CScriptBase as friend (it calls the protected slot 1)	M18
+engine/CEngineMap.h	FABLE_RETAIL_CENGINEWORLDMAP_PEEKLANDSCAPE	no new switch: #error when it stands together with _GETMAP_ORIGINAL_PASS26 (the map offset would be subtracted twice); no row in the tree combines them (file: out/drafts/inc_M17)	M17 review
+engine/CQ_TraderConflictEvilScript.h	FABLE_RETAIL_CQ_TRADERCONFLICTEVILSCRIPT_CTOR	declares the PDB constructor 0x00DF5C90	M18
