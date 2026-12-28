@@ -1,0 +1,10 @@
+address	name	flag	object of FableWin.pdb	frame in Fable.exe	equal without the flag	functions of the same object with a frame in Fable.exe
+0065a5bb	CTCVillage::GetRegionLeavingDurationForCurrentCrimes	/EHsc	tc_village.obj	no	yes (203 bytes)	none
+0081e9c0	CMap::GetScriptedMapBrush	/EHsc	map.obj	no	yes (43 bytes)	none
+0090df60	CMessageEventFilter_ThingSearchFilter<CThingFilter_In2DRange>::operator()	/EHsc	ai_state_group_minion_gossip.obj	no	yes (69 bytes)	none
+0090dfb0	CMessageEventFilter_ThingSearchFilter<CThingFilter_IsNavLineOfSightToThing>::operator()	/EHsc	ai_state_group_minion_gossip.obj	no	yes (69 bytes)	none
+0075a530	CTCPhysicsRigidBody::SetPhysicsMeshBankIndex	/EHsc	tc_physics_rigidbody.obj	no	no ; control with the flag: yes (611 bytes)	none
+00a446a0	CSuspendableProcessMicrothread::ThreadEntry	/EHsc	lib_suspendable_process_microthread.obj	yes	yes (158 bytes)	none
+00724630	CTCPhysicsStandard::SetPhysicsMeshBankIndex	/EHsc	tc_physics_standard.obj	no	no ; control with the flag: yes (741 bytes)	none
+009bf7e0	CDisplayManager::CreateDevice	/EHsc	lib_display_manager.obj	no	yes (846 bytes)	none
+009be340	CDisplayManager::GetRefreshRate	/EHsc	lib_display_manager.obj	no	yes (54 bytes)	none
