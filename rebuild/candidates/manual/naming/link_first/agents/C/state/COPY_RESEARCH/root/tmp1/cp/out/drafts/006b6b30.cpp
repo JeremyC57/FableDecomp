@@ -11,8 +11,10 @@
 //   frame), `elems_after = finish - position`, the `elems_after > n` slide (copy the last n into the spare room, move the
 //   rest back with __copy_backward_ptrs -> __copy_backward(.., random_access_iterator_tag(), (int*)0), fill the gap) or
 //   the short-tail path (uninitialized_fill_n of the overhang, copy the tail after it, fill the old tail); both fill calls
-//   tail-merge before x_copy's out-of-line destructor. The helpers are same-TU noinline bodies (auto_inline off), so VC7.1
+//   tail-merge before x_copy's out-of-line destructor. The helpers are visible bodies of the shared headers, kept out of line, so VC7.1
 //   keeps the empty tags and the spilled `old_finish - n` / `n - elems_after` words in the frame as retail does.
+// Inline-budget: the *_NOINLINE switches and FABLE_STLP_OUTOFLINE_UNINIT_COPY (stlport/fable_containers.h) -- Fable.exe calls 0x006B6500, 0x006B6250,
+//   0x006B6560 and 0x006B6590 from here; without any one of them these bytes differ at 0x15.
 #define FABLE_RETAIL_STLP_VECTOR
 #define FABLE_RETAIL_STLP_VECTOR_OVERFLOW_DECL_ONLY
 #define FABLE_RETAIL_STLP_RANDOM_ACCESS_COPY_BACKWARD

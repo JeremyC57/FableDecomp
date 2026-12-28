@@ -8,10 +8,7 @@
 // Body: STLport 4.6 `~vector() { _Destroy(_M_start, _M_finish); }` with the inline `~_Vector_base() { if (_M_start) deallocate(_M_start, ...); }`; the element destructors are implicit (the inner vector's
 //   trivially destructible elements need no loop: STLport's __type_traits<T>::has_trivial_destructor picks the empty
 //   __destroy_aux).
-// CompilerFlags: /O2 /Oy /W3 /Gr
-//   (/Gr: the STLport algorithm helpers this TU copies are __fastcall in Fable.exe: 0x00889650, 0x006B56F0, 0x006B62B0)
 extern "C" void __cdecl free(void* block);                   // 0x00BFEA14
-#define FABLE_RETAIL_STLP_VECTOR_ASSIGN   // the element holds a vector: its assignment is vector::operator= (0x00888EE0), not a byte copy
 #include "engine/CArray.h"
 namespace NEnvironmentInternal {
 class CEnvironmentThemePriorityStackEntry {                   // 48 bytes (Ego_r.pdb 56 with its 16-byte CArray)
@@ -32,4 +29,4 @@ public:
     float  ThemeTransitionDuration;                           // +0x28
 };
 }
-template class std::vector<NEnvironmentInternal::CEnvironmentThemePriorityStackEntry >;
+template std::vector<NEnvironmentInternal::CEnvironmentThemePriorityStackEntry>::~vector();

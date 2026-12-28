@@ -1,9 +1,9 @@
 // NParticleEngine::CPSCDecalRenderer::PreparePrimitives(const float, const CEnginePrimitivePrepareInfo&, CParticleSystem&, const CParticleUpdateParameters<unsigned long, unsigned long>&, CEnginePrimitiveHandle&) -- refresh the landscape / mesh decal group primitives and set or add one decal primitive per live decal (clearing dead decals)
-// Inline-budget: /d2inlT1156 -- inline CDecal::SetPrimitiveInfo is expanded at retail 0x00B1FD55..0x00B1FE40; at the default budget (and at
-//   T1155) VC7.1 calls it; 1156 is the smallest total budget that expands it, nothing else changes (the twin CPSCRenderSprite::PreparePrimitives
-//   0x00AFCC30 carries /d2inlT1537 /d2inlS15 for the same CParticle helper).
+// Inline-budget: the unit is /Gr (cdecl helpers of the vector instances take ecx / edx; GFGetInterpolatedColour is __cdecl in the PDB) with the default
+//   budget; FORCEINLINE on the few helpers retail expands here (measured one by one) replaces the total budget /d2inlT1156, which also expanded the
+//   vector instances of the object (0x00440F00, 0x00AFE6F0, 0x00AFE7C0, 0x00AFE910) further than their homes in Fable.exe.
 // Grade: RELOCATION_MATCH
-// Flags: /d2inlT1156
+// Flags: /Gr
 // Leaf: ?PreparePrimitives@CPSCDecalRenderer@NParticleEngine@@UAEXMABVCEnginePrimitivePrepareInfo@@AAVCParticleSystem@2@ABV?$CParticleUpdateParameters@KK@2@AAVCEnginePrimitiveHandle@@@Z
 // Retail: 0x00B1F200, 3195 bytes, thiscall, `ret 14h`; vtable 0x012A09BC slot 13 (FableWin / Ego_r name sets).
 // Retail-asm: bare dword rounding `fistp dword ptr` at 0x00B1F276 (GFUnpackFloat), 0x00B1F904 (GFFloatToLongNear), 0x00B1F9A9 / 0x00B1FA1A
@@ -17,6 +17,11 @@
 // Same TU: the constructor CEnginePrimitiveParticleDecal 0x00B1FE80 (landed text) follows this function; CParticleSystem::
 //   ScaleParticleDimensions(C2DVector&) is the header inline retail calls as the folded copy 0x00AF8F00. Both bodies are visible here
 //   (noinline), which is what lets c2 give `colour` the dead `system_group` home (+0x7C) as retail does.
+#define FABLE_RETAIL_STLP_RANDOM_ACCESS_COPY_BACKWARD   // vector<CArray<long> >::_M_fill_insert 0x00AFE7C0
+#define FABLE_RETAIL_STLP_ORIGINAL_COPY_TRIVIAL_BACKWARD_PASS22   // vector<long>::_M_fill_insert 0x00440F00
+#define FABLE_RETAIL_STLP_VECTOR_ASSIGN   // __copy / fill / __copy_backward of CArray<long>
+#define FABLE_RETAIL_CENGINEPRIMITIVEHANDLE_ASSIGN_FORCEINLINE
+#define FABLE_RETAIL_CDECAL_SETPRIMITIVEINFO_FORCEINLINE
 #define FABLE_RETAIL_CRIGHTHANDEDSET
 #define FABLE_RETAIL_SCOPED_PTR_RESET
 #define FABLE_RETAIL_CRGBCOLOUR
@@ -64,11 +69,12 @@
 #include "engine/CEnginePrimitivePrepareInfo.h"
 #include "engine/CIEngine.h"
 #include <math.h>
-inline const CGraphicInfo* CGraphicDataBank::PeekGraphic(unsigned long index)const{return index<GraphicList.size()?&GraphicList[index]:0;}
+// Inline-budget: FORCEINLINE -- PeekGraphic here and GFSmoothFadeValue below: retail expands them, the default budget of this /Gr unit calls them.
+FABLE_FORCEINLINE const CGraphicInfo* CGraphicDataBank::PeekGraphic(unsigned long index)const{return index<GraphicList.size()?&GraphicList[index]:0;}
 inline unsigned long CGraphicInfoFrame::GetWidth()const{return GraphicInfo->Header.FrameWidth;}
 inline unsigned long CGraphicInfoFrame::GetHeight()const{return GraphicInfo->Header.FrameHeight;}
 #include "engine/GFFastCos.h"
-CRGBColour GFGetInterpolatedColour(CRGBColour,CRGBColour,unsigned long);
+CRGBColour FABLE_CDECL GFGetInterpolatedColour(CRGBColour,CRGBColour,unsigned long);
 // Same TU (retail 0x00B1FE80 follows this function): the landed constructor's text, kept out of line as in retail.
 #ifdef _MSC_VER
 __declspec(noinline)
@@ -92,7 +98,7 @@ long FABLE_FASTCALL GetTickRate();
 float FABLE_FASTCALL GetOneOverTickRate();
 const CGraphicDataBank& FABLE_FASTCALL GetGraphicBank();
 CParticleEmitterManager& FABLE_FASTCALL GetParticleEmitterManager();
-inline float FABLE_FASTCALL GFSmoothFadeValue(float value){return 0.5f-GFFastCos(value*0.5f)*0.5f;}
+FABLE_FORCEINLINE float FABLE_FASTCALL GFSmoothFadeValue(float value){return 0.5f-GFFastCos(value*0.5f)*0.5f;}
 void CPSCDecalRenderer::PreparePrimitives(const float interpolate, const CEnginePrimitivePrepareInfo& info, CParticleSystem& system,
                                           const CParticleUpdateParameters<unsigned long, unsigned long>& params, CEnginePrimitiveHandle& system_group)
 {

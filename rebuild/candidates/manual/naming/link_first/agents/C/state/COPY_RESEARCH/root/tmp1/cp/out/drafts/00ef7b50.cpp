@@ -13,12 +13,12 @@ class CCPPointerInfo;
 // NScript predicates: the retail models from the shared headers (CPredicateBase: operator() / Clone / ~ slots 0-2; CIsThingAlive, CIsThingConscious: CScriptThing Thing +0x04, 0x10).
 #include "engine/CIsThingAlive.h"
 #include "engine/CIsThingConscious.h"
-#define FABLE_RETAIL_CPREDICATE_AND_INLINE_DTOR   // the user-written ~CPredicate_And() { }: its ??_G stores the own vtable first
+#define FABLE_RETAIL_CPREDICATE_AND_INLINE_DTOR
 #include "engine/CPredicate_And.h"
 namespace NScript {
-template <class P1, class P2> CPredicate_And<P1, P2>::CPredicate_And(const P1& p1, const P2& p2) : Predicate1(p1), Predicate2(p2) { }
-template <class P1, class P2> bool CPredicate_And<P1, P2>::operator()() const { return Predicate1() && Predicate2(); }
-template <class P1, class P2> CPredicateBase* CPredicate_And<P1, P2>::Clone() const { return new CPredicate_And<P1, P2>(Predicate1, Predicate2); }
+template <class P1, class P2> inline CPredicate_And<P1, P2>::CPredicate_And(const P1& p, const P2& q) : Predicate1(p), Predicate2(q) { }
+template <class P1, class P2> inline bool CPredicate_And<P1, P2>::operator()() const { return Predicate1() && Predicate2(); }
+template <class P1, class P2> inline CPredicateBase* CPredicate_And<P1, P2>::Clone() const { return new CPredicate_And(Predicate1, Predicate2); }
 }
 template class NScript::CPredicate_And<NScript::CIsThingConscious,NScript::CIsThingAlive>;
 #ifdef _MSC_VER

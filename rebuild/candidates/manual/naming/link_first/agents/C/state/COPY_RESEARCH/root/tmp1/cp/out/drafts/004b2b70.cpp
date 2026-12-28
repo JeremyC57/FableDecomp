@@ -21,14 +21,11 @@
 // push_back is the header's inline body over _M_insert_overflow 0x00433530 (its stl/_vector.c body visible, called out of line).
 // The definition now carries the Ego_r.pdb / FableWin.pdb signature (const, vector<CCharString>&).
 #define FABLE_RETAIL_STLP_VECTOR_ERASE_RANGE_OUTOFLINE
+// Inline-budget: FABLE_RETAIL_STLP_UNINIT_COPY_FORCEINLINE (shared header) -- 0x00433530 has __uninitialized_copy expanded (0x00433581..0x004335A4); without it the copy of 0x00433530 differs
+#define FABLE_RETAIL_STLP_UNINIT_COPY_FORCEINLINE   // vector<CCharString>::_M_insert_overflow 0x00433530 has it expanded
+#define FABLE_RETAIL_CCHARSTRING
+#include "fable_string.h"
 #include "stlport/fable_containers.h"
-class CCharString { public:
-    void* PStringData;
-    CCharString(const CCharString& other);             // 0x0099EC30
-    ~CCharString();                                    // 0x0099EAE0
-};
-
-
 class CDefString { public:                                    // a definition-string handle: one table index
     long m_index;
 };

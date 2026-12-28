@@ -43,10 +43,14 @@ class CRegion { public:
 class CThingPlayerCreature : public CThing { };
 class CThingPlayerCreature;
 template <class T> bool __fastcall IS_THING_ALIVE(const T& thing);   // 0x0043DBF0
-bool IsThingPointerAlive(const void* thing);
 #pragma auto_inline(off)
-// Same-TU stand-in for the IS_THING_ALIVE<const CThingPlayerCreature*> template 0x0043DBF0: reads the pointer through its const reference.
-template <class T> bool __fastcall IS_THING_ALIVE(const T& thing) { return thing != 0 && IsThingPointerAlive(thing); }
+// The IS_THING_ALIVE<const CThingPlayerCreature*> template 0x0043DBF0, called in retail: reads the pointer through its const reference.
+template <class T> bool __fastcall IS_THING_ALIVE(const T& thing) {   // engine/ThingAlive.h text
+    if (thing != 0) {
+        if (!thing->IsDead()) return true;
+    }
+    return false;
+}
 #pragma auto_inline(on)
 class CPlayer { public:
     const CThingPlayerCreature* PeekPControlledCreature() const;            // 0x00487DD0

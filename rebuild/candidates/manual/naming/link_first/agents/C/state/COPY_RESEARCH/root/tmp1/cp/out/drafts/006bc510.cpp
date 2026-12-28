@@ -1,4 +1,5 @@
 // Leaf: ?LoadBinary@CRegion@@QAEXAAVCDataInputStream@@@Z
+#define FABLE_RETAIL_STLP_VECTOR_FILL_INSERT_DECL_ONLY   // vector<long>::_M_fill_insert 0x00440F00 (speed code) is only called in retail: declared, so this object carries no copy of it
 #define FABLE_RETAIL_CREGION
 #define FABLE_RETAIL_CREGION_LOADBINARY
 #define FABLE_RETAIL_CREGION_LOADFROMFILE

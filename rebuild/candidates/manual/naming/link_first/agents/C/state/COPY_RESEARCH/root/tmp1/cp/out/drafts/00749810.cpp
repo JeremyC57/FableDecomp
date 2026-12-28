@@ -18,6 +18,15 @@
 #define FABLE_RETAIL_CSUBDEFCLASSBASE_CTOR_INLINE
 #define FABLE_RETAIL_CTCNOISEDEF_CTOR_INLINE
 #define FABLE_RETAIL_CINTELLIGENTPOINTER
+#define FABLE_RETAIL_CTCNOISEDEF_IMPLICIT_DTOR   // the compiler-generated destructor, expanded in the deleting destructor 0x0044F71B
+#include "engine/CSubDefClassBase.h"
+#ifdef _MSC_VER
+#pragma optimize("s", on)      // ??_GCTCNoiseDef 0x0044F71B is size code: VC7.1 gives it the mode at the class definition
+#endif
+#include "engine/CTCNoiseDef.h"
+#ifdef _MSC_VER
+#pragma optimize("", on)
+#endif
 #include "engine/CTCNoise.h"
 
 CTCNoise::CTCNoise(CThing& owner)

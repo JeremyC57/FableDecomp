@@ -2,7 +2,7 @@
 // Leaf: ?_M_insert@?$_Rb_tree@W4EObjectAugmentationType@@U?$pair@$$CBW4EObjectAugmentationType@@VCWeaponTrailGraphicSet@@@std@@U?$_Select1st@U?$pair@$$CBW4EObjectAugmentationType@@VCWeaponTrailGraphicSet@@@std@@@3@U?$less@W4EObjectAugmentationType@@@3@V?$allocator@U?$pair@$$CBW4EObjectAugmentationType@@VCWeaponTrailGraphicSet@@@std@@@3@@std@@AAE?AU?$_Rb_tree_iterator@U?$pair@$$CBW4EObjectAugmentationType@@VCWeaponTrailGraphicSet@@@std@@U?$_Nonconst_traits@U?$pair@$$CBW4EObjectAugmentationType@@VCWeaponTrailGraphicSet@@@std@@@2@@2@PAU_Rb_tree_node_base@2@0ABU?$pair@$$CBW4EObjectAugmentationType@@VCWeaponTrailGraphicSet@@@2@0@Z
 // Flags: /d2inlS20
 // Inline-budget: /d2inlS20 -- STLport's inline _Construct inside _M_create_node: retail expands it (the flag of the _M_create_node home rows); without the
-//   flag the copy of _M_create_node in this unit calls _Construct (32 bytes, home 34). The leaf's bytes are the same with and without it.
+//   flag the copy of _M_create_node in this unit calls _Construct. The leaf's bytes are the same with and without it.
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x004E9299, 136 bytes, thiscall `ret 14h` (hidden iterator result + x, y, &v, w);
 //   frame-pointer size TU (`optimize("s",on)`).
 // Identity (NF58, round 7): the map<EObjectAugmentationType, CWeaponTrailGraphicSet> tree; Ego_r.pdb members of this type:

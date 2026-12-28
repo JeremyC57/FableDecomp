@@ -16,10 +16,10 @@
 //   defining them above DoRender instead of the header's inline bodies gives the same bytes.
 // FITTED: `long i = 0;` declared before `unsigned long count = things.size();` (orders `xor eax,eax` before `sar edi,2`, 0x00435951);
 //   the named `const CThing* thing = things[i];` (retail reuses the PBaseDef word of the HasBaseDef test, 0x00435965).
-// Same-TU callee (wfA2-7, closes the loop-latch reload order 0x00435A14 together with ..._ROUGHAREABODY): EndScreenFadeOut 0x00434C90 is
+// Same-TU callee (wfA2-7, closes the loop-latch reload order 0x00435A14 together with ..._ORIGINAL_ROUGHAREA): EndScreenFadeOut 0x00434C90 is
 //   compiled earlier in retail's TU; its landed body is defined above the row under #pragma auto_inline(off) (retail calls it out of
 //   line; it grades RELOCATION_MATCH v 0x00434C90 from this file). c2's split-piece ids carry state from the previous function.
-// GetAllThingsInRoughArea<CThing> (retail instance 0x00436D60, same TU): its template body is visible (FABLE_RETAIL_CTHINGSEARCHTOOLS_ROUGHAREABODY),
+// GetAllThingsInRoughArea<CThing> (retail instance 0x00436D60, same TU): its template body is visible (FABLE_RETAIL_CTHINGSEARCHTOOLS_ORIGINAL_ROUGHAREA with the switches of its landed sisters: the emitted copy is 0x00436D60 byte for byte),
 //   so c2 knows `things` is not captured (things._M_start becomes a split candidate like i: same bytes, retail reload order).
 // CRGBColour(r,g,b,a) through the existing opt-in ..._CTOR4_INITIALISE (FableWin /Od 18i = ours; same release bytes).
 // Names: 0x013B85E0 is GVersionString (Ego_r.pdb dynamic initializer; landed spelling since agentNF26; was FableFullBuildVersion).
@@ -62,10 +62,16 @@
 #define FABLE_RETAIL_CWORLDMAP_THINGMAPMANAGER
 #define FABLE_RETAIL_CSUBTITLERENDERER_CLICKPAST
 #define FABLE_RETAIL_CENGINEMANAGER_ONRENDER
+#define FABLE_RETAIL_CTBASESINGLETON_INLINE_DTOR_PASS32   // ??_G of the base 0x004360F0
 #define FABLE_RETAIL_CTHINGMAPMANAGER
 #define FABLE_RETAIL_CTHINGMAPMANAGER_DEBUGDRAW
 #define FABLE_RETAIL_CTHINGSEARCHTOOLS
-#define FABLE_RETAIL_CTHINGSEARCHTOOLS_ROUGHAREABODY
+#define FABLE_RETAIL_CTHINGSEARCHTOOLS_CLIPAREA
+#define FABLE_RETAIL_CTHINGSEARCHTOOLS_ORIGINAL_ROUGHAREA
+#define FABLE_RETAIL_CTHINGSEARCHTOOLS_ROUGHAREA_THISEND
+#define FABLE_RETAIL_CTHINGSEARCHTOOLS_ROUGHAREA_CELL_BYTEOFFSET
+#define FABLE_RETAIL_CTHINGSEARCHTOOLS_ROUGHAREA_TYPEDLOCAL
+#define FABLE_RETAIL_C2DBOXI_RADIUS_INITIALIZERS
 #define FABLE_RETAIL_CTCMAPWHO
 #define FABLE_RETAIL_CTCMAPWHO_SEARCHID
 #define FABLE_RETAIL_CTHING_STATTYPEFLAGS

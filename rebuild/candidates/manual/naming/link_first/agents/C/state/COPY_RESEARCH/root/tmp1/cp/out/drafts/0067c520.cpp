@@ -5,18 +5,17 @@
 // Flags: (none)
 // Owner TU (agent DEF13, 2026-12-06, R522-7 PORT; PRIORITY def14 blur, def12_pdcbG ruling 1): the CBlurredAttitudesDef definition TU (retail
 //   0x0067C4D0 ctor .. 0x0067D610 resize are one TU's COMDATs). It instantiates vector<CBlurredAttitudesDef>::resize(n) (0x0067D610) and so
-//   the two-argument resize (0x0067CDD0), erase (0x0067CAD0), the random-access __copy (0x0067C7E0) and the implicit assignments, and
+//   the two-argument resize (0x0067CDD0), erase (0x0067CAD0, only declared here), the implicit assignments, and
 //   constructs and destroys the default element. Was: FABLE_RETAIL_STLP_VECTOR_RESIZE_VALUE_DECL_ONLY (the two-argument resize an undefined
 //   reference under no bound spelling) and the declared CDefClassBase / CParentDefClassBase operator=, which gave a 1-instruction-call
 //   ??4CBlurredAttitudesDef and a 103-byte __copy. Now the two-argument resize is defined here (retail 0x0067CDD0's 100 bytes) and the
 //   assignment chain is the PDBs' implicit one (Ego_r + FableWin: CBlurredAttitudesDef / CParentDefClassBase / CDefClassBase operator=
-//   compiler-generated): FABLE_RETAIL_PDCB_IMPLICIT_ASSIGN + FABLE_RETAIL_CDEFCLASSBASE_IMPLICIT_ASSIGN, with the CVectorMap member-wise
+//   compiler-generated): FABLE_RETAIL_PDCB_IMPLICIT_ASSIGN; CDefClassBase's 0x00431F10 is only declared here, with the CVectorMap member-wise
 //   assignment expanded (FABLE_RETAIL_CVECTORMAP_ASSIGN) and STLport's vector operator= called out of line (FABLE_RETAIL_STLP_VECTOR_ASSIGN:
 //   0x00431F90 / 0x00471E44, as retail). This TU's COMDATs then equal retail at 0x0067C4D0 (??0), 0x0067C520 (this), 0x0067C490 (??4, 63 B),
-//   0x0067C7E0 (__copy, 194 B: the whole chain inlined), 0x0067CAD0 (erase), 0x0067CDD0, 0x0067D610, 0x00430300 / 0x00430370 / 0x004303F0,
-//   0x00431ED0 and 0x00431F60. The one NEQ pick-any copy, ??4CDefClassBase@@QAEAAV0@ABV0@@Z (102 B: the implicit CResource copy inlined; retail
-//   0x00431F10 is another TU's 77-byte copy that calls 0x00431F60), is symeq-identical (9a72e75e50a5) to the copy the landed std::__copy row
-//   0x0067C7E0 already emits: no new variant (NF532-4).
+//   0x0067CDD0, 0x0067D610, 0x00430300 / 0x00430370 / 0x004303F0, 0x00431ED0 and 0x00431F60. erase 0x0067CAD0 is only declared: Fable.exe calls
+//   it from 0x0067CDD0, and its body here would bring a second ??4CDefClassBase@@QAEAAV0@ABV0@@Z (102 bytes, the CResource copy inlined; the one
+//   in Fable.exe, 0x00431F10, has 77 bytes and calls 0x00431F60) and a __copy 0x0067C7E0 that differs. Both are written by other rows.
 // R1 (agent DEF14, 2026-12-06, def13_ctl ruling 3 follow-up): Ego_r + FableWin mark the default ctor compiler-generated, so the class declares
 //   none: the add-only opt-in FABLE_RETAIL_CBLURREDATTITUDESDEF_IMPLICIT_CTOR hides engine/CBlurredAttitudesDef.h's declaration and the row's
 //   `CBlurredAttitudesDef::CBlurredAttitudesDef() {}` is gone. The implicit ctor's COMDAT ??0CBlurredAttitudesDef@@QAE@XZ (0x0067C4D0, an Option S

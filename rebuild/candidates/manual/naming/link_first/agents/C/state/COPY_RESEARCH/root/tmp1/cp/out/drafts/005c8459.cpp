@@ -246,11 +246,14 @@ CWideString FABLE_FASTCALL GFIntToWideString(long value);                       
 // ConstructAugmentationsLeftDescription 0x005C4F42, the body of its own row, out of line as in Fable.exe: it keeps no reference to the vector.
 // Inline-budget: auto_inline(off) -- the five functions of this unit that Fable.exe calls out of line: 0x004854DF, 0x005C4F42, 0x005C3E91,
 // 0x005C574E and 0x005C66B2 (each with the body of its own row, no stand-ins).
+// Inline-budget: __declspec(noinline) in place of auto_inline(off) -- 0x005C4F42 only: the implicit ~map<EObjectAugmentationType, long> is first used there and
+//   would take the auto_inline(off) state too; its 5-byte copy (`jmp ~_Rb_tree`) would be called where Fable.exe calls ~_Rb_tree 0x004DD3AD itself.
 namespace { extern const CWideString NEWLINE; }                  // 0x013B8BA8
+inline
 #ifdef _MSC_VER
-#pragma auto_inline(off)
+__declspec(noinline)
 #endif
-inline void CTCInventoryWeapons::ConstructAugmentationsLeftDescription(CWideString& text, std::vector<std::pair<long, long> >& augmentations, bool melee)
+void CTCInventoryWeapons::ConstructAugmentationsLeftDescription(CWideString& text, std::vector<std::pair<long, long> >& augmentations, bool melee)
 {
     const NGameText::CDataBank& bank = CMainGameComponent::Get()->GetTextBank();
     CWideString x = CTCInventoryStats::GetXString();
@@ -302,9 +305,6 @@ inline void CTCInventoryWeapons::ConstructAugmentationsLeftDescription(CWideStri
     CCharString guide(melee ? "TEXT_GUI_MENUGUIDE_WEAPONS_MELEE_AUGMENT" : "TEXT_GUI_MENUGUIDE_WEAPONS_RANGED_AUGMENT");
     text += bank.GetTextBySymbol(guide);
 }
-#ifdef _MSC_VER
-#pragma auto_inline(on)
-#endif
 namespace {                                                         // this TU's anonymous-namespace strings (Ego_r.pdb initializer names)
 extern const CCharString AUGMENTATIONS_LEFT_DESCRIPTION_STRING_M;   // 0x013B8BB8 "Augmentations_Left_Description_M"
 extern const CCharString AUGMENTATIONS_LEFT_DESCRIPTION_STRING_R;   // 0x013B8BBC "Augmentations_Left_Description_R"

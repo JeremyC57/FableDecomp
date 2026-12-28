@@ -175,7 +175,10 @@ class CThing { public:
 };
 template <class T> __declspec(noinline) bool __fastcall IS_THING_ALIVE(const T& thing)   // 0x0043DBF0
 {
-    return thing != 0 && !(reinterpret_cast<const unsigned char*>(thing)[0x91] & 1);   // CThing dead bit +0x91
+    if (thing != 0) {
+        if (!(reinterpret_cast<const unsigned char*>(thing)[0x91] & 1)) return true;   // CThing dead bit +0x91 (engine/ThingAlive.h text)
+    }
+    return false;
 }
 struct CTCA { unsigned char _pad[0xc]; unsigned char m_c; unsigned char m_d; unsigned char _p2[0xe]; unsigned char m_1c; unsigned char _p3[0xa3]; unsigned char m_c0; };
 struct CTCB { unsigned char _pad[0xc]; unsigned char m_c; };

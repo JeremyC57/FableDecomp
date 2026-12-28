@@ -13,7 +13,7 @@
 // CCountedPointer<CQuestInfoElementTimer>::CCountedPointer(T*) @ 0x006570BC, the converting copy
 // CCountedPointer<CQuestInfoElement>(const CCountedPointer<CQuestInfoElementTimer>&) @ 0x00654B7B,
 // CDrawQuestInfo::AddElement(CCountedPointer<CQuestInfoElement>) @ 0x0064A3ED, ~CCountedPointer<CQuestInfoElementTimer> @ 0x00654B4F.
-// Shape: frame-pointer size TU (`optimize("y",off)` + `("s",on)`, `pop ecx` after operator new); the sprite lookup runs
+// Shape: size TU (`optimize("s",on)`; VC7.1 gives the row its frame pointer by itself, `pop ecx` after operator new); the sprite lookup runs
 // before the allocation (a named local), the null-checked placement constructor feeds the counted-pointer local at
 // [ebp-8], the by-value base-class counted pointer is converted straight into the argument area (`push ecx ; push ecx ;
 // mov ecx,esp`), and the element ID is read through the local before its destructor runs.
@@ -29,7 +29,7 @@ namespace NPlayerGui {
 //   44-byte body is jumped to by the 5-byte destructor COMDAT 0x0065536C (`jmp 0x00654B4F`), the CComponent / CAction / CList pattern of
 //   engine/CCountedPointer.h (~CCountedPointer() { ReleaseData(); }; FableWin: ~CCountedPointer 17 bytes calls ReleaseData). The opt-in
 //   below makes the destructor that inline wrapper, so the call binds ?ReleaseData@ for CCountedPointer<CQuestInfoElementTimer>.
-#define FABLE_RETAIL_CCOUNTEDPOINTER_RELEASEDATA
+#define FABLE_RETAIL_CCOUNTEDPOINTER_RELEASEDATA_DECL_ONLY   // 0x0043E1C0 is speed code and only called here
 #define FABLE_RETAIL_CCOUNTEDPOINTER_DELETEDATA_DECL_ONLY   // 0x006570BC as in Fable.exe
 #include "engine/CCountedPointer.h"
 class CTimer;

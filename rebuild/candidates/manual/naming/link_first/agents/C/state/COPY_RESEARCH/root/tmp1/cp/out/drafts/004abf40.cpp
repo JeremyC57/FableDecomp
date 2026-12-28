@@ -7,14 +7,15 @@
 //   two word copies, `inc` of the count block).
 // Shape (family M075, representative 0x004ABEC0): the landed twin MsgWhoKnockedMeOut 0x004ABF80 (slot 33) verbatim -- the
 //   implementation pointer read into a local (eax for the vtable fetch and `mov ecx,eax`).
-// The class is the one of engine/CScriptThing.h; FABLE_RETAIL_CSCRIPTTHING_INLINE_DTOR gives its copy constructor (home 0x004ABE90)
-//   and destructor their inline bodies, so ??_GCScriptThing here is the text of its home 0x004AB170.
-#include "fable_string.h"
-#include "engine/CCountedPointer.h"
+// Header debt: engine/CScriptThing.h flattens the vptr into a `__vftable` word and cannot carry the virtual table or the
+//   copy constructor, so the class is modelled locally with the header's member names (as the landed slot-33 twin).
+#define FABLE_RETAIL_CCHARSTRING
 #define FABLE_RETAIL_NSCRIPT
 #define FABLE_RETAIL_CSCRIPTTHING_INLINE_DTOR
+#include "engine/C3DVector.h"
+#include "fable_string.h"
+#include "engine/CCountedPointer.h"
 #include "engine/CScriptThing.h"
-
 CScriptThing CScriptThing::MsgWhoExpressedToMe() const
 {
     CScriptThing* implementation = PImp.Data;

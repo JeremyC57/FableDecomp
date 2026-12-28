@@ -15,85 +15,11 @@
 // _STLP_alloc_proxy built from an `allocator_type()` default-argument temporary; with plain members VC schedules all three
 // vector zeros after `push esi ; mov ecx` and the node store after `add esp,4` (graded DIFFER 105v105, scheduling only).
 // Layout: Ego_r.pdb CEngineManager (32 bytes with a 12-byte list and a 16-byte vector) -> retail 0x14: vptr (CTBaseSingleton),
-// Engines +0x04 (STLport list: one node pointer), ChangedAreas +0x08 (STLport vector: 12 bytes). No engine header exists.
-// Model: local -- engine/CIEngine.h exists, but only a pointer to it is stored (list<CIEngine*>), so a forward-declared local is
-// enough.
-#include <stdlib.h>
+// Engines +0x04 (STLport list: one node pointer), ChangedAreas +0x08 (STLport vector: 12 bytes).
+// Model: engine/CEngineManager.h and engine/CTBaseSingleton.h (~CEngineManager is declared only: the deleting destructor 0x00437020 calls 0x00437040).
+#define FABLE_RETAIL_CTBASESINGLETON_INLINE_DTOR_PASS32
 #include <new>
-#include "engine/CCountedPointer.h"
-template <class T> class CTBaseSingleton {
-public:
-    virtual ~CTBaseSingleton() {}
-private:
-    static CCountedPointer<T> PClass;                    // 0x013BA854 for CEngineManager (private static, Ego_d ?PClass@...0V...A; as 0x00507650)
-public:
-    static T& __fastcall Get()
-    {
-        if (!PClass.Data)
-            PClass.Reset(new T);
-        return *PClass.Data;
-    }
-};
-namespace std {
-template <class T> class allocator {                     // STLport 4.x: empty, malloc-backed in Fable
-public:
-    allocator() {}
-    allocator(const allocator&) {}
-    template <class U> allocator(const allocator<U>&) {}
-    T* allocate(size_t n) { return n != 0 ? (T*)malloc(n * sizeof(T)) : 0; }
-};
-template <class Value, class Tp, class MaybeReboundAlloc>
-class _STLP_alloc_proxy : public MaybeReboundAlloc {
-public:
-    Value _M_data;
-    _STLP_alloc_proxy(const MaybeReboundAlloc& a, Value p) : MaybeReboundAlloc(a), _M_data(p) {}
-    Tp* allocate(size_t n) { return MaybeReboundAlloc::allocate(n); }
-};
-template <class T> struct _List_node {
-    _List_node* _M_next;
-    _List_node* _M_prev;
-    T           _M_data;
-};
-template <class T, class Alloc> class _List_base {
-public:
-    typedef _List_node<T> _Node;
-    _List_base(const Alloc& a) : _M_node(allocator<_Node>(a), (_Node*)0)
-    {
-        _Node* n = _M_node.allocate(1);
-        n->_M_next = n;
-        n->_M_prev = n;
-        _M_node._M_data = n;
-    }
-    _STLP_alloc_proxy<_Node*, _Node, allocator<_Node> > _M_node;   // +0x00
-};
-template <class T, class Alloc = allocator<T> > class list : public _List_base<T, Alloc> {
-public:
-    typedef Alloc allocator_type;
-    explicit list(const allocator_type& a = allocator_type()) : _List_base<T, Alloc>(a) {}
-};
-template <class T, class Alloc> class _Vector_base {
-public:
-    _Vector_base(const Alloc& a) : _M_start(0), _M_finish(0), _M_end_of_storage(a, 0) {}
-    T* _M_start;                                         // +0x00
-    T* _M_finish;                                        // +0x04
-    _STLP_alloc_proxy<T*, T, Alloc> _M_end_of_storage;   // +0x08
-};
-template <class T, class Alloc = allocator<T> > class vector : public _Vector_base<T, Alloc> {
-public:
-    typedef Alloc allocator_type;
-    explicit vector(const allocator_type& a = allocator_type()) : _Vector_base<T, Alloc>(a) {}
-};
-}
-class CIEngine;
-class C2DBoxI {
-public:
-    long TLX, TLY, BRX, BRY;
-};
-class CEngineManager : public CTBaseSingleton<CEngineManager> {   // vtable 0x01231584
-public:
-    std::list<CIEngine*>   Engines;                      // +0x04
-    std::vector<C2DBoxI>   ChangedAreas;                 // +0x08
-};
+#include "engine/CEngineManager.h"
 template CEngineManager& __fastcall CTBaseSingleton<CEngineManager>::Get();
 // Naming (NF506 item 2, F505-1): the stand-in public static `Instance` (?Instance@?$CTBaseSingleton@VCEngineManager@@@@2V...A)
 // respelled onto the datum 0x013BA854's PDB name, the private static ?PClass@?$CTBaseSingleton@VCEngineManager@@@@0V?$CCountedPointer@VCEngineManager@@@@A

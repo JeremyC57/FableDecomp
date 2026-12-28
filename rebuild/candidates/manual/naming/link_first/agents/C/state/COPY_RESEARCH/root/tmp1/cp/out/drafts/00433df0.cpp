@@ -58,6 +58,21 @@ inline _ForwardIter __uninitialized_copy(_InputIter __first, _InputIter __last, 
     return __cur;
 }
 
+// The copy of 0x00433D8A is size code (`jmp` to the loop test): an own instance takes the mode of its definition.
+#ifdef _MSC_VER
+#pragma optimize("s", on)
+#endif
+template<> inline CWideString* __uninitialized_copy(const CWideString* __first, const CWideString* __last, CWideString* __result, const __false_type&)
+{
+    CWideString* __cur = __result;
+    for ( ; __first != __last; ++__first, ++__cur)
+        _Construct(&*__cur, *__first);
+    return __cur;
+}
+#ifdef _MSC_VER
+#pragma optimize("", on)
+#endif
+
 template <class _RandomAccessIter, class _OutputIter, class _Distance>
 FABLE_FORCEINLINE _OutputIter __copy(_RandomAccessIter __first, _RandomAccessIter __last,
                           _OutputIter __result, const random_access_iterator_tag&, _Distance*)

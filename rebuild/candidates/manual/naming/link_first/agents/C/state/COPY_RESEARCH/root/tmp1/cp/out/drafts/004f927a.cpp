@@ -3,7 +3,7 @@
 // Leaf: ?_M_copy@?$_Rb_tree@JU?$pair@$$CBJVCDefString@@@std@@U?$_Select1st@U?$pair@$$CBJVCDefString@@@std@@@2@U?$less@J@2@V?$allocator@U?$pair@$$CBJVCDefString@@@std@@@2@@std@@AAEPAU?$_Rb_tree_node@U?$pair@$$CBJVCDefString@@@std@@@2@PAU32@0@Z
 // Flags: /d2inlS20
 // Inline-budget: /d2inlS20 -- STLport's inline _Construct inside _M_create_node: retail expands it (the flag of the _M_create_node home rows); without the
-//   flag the copy of _M_create_node in this unit calls _Construct (32 bytes, home 34). The leaf's bytes are the same with and without it.
+//   flag the copy of _M_create_node in this unit calls _Construct. The leaf's bytes are the same with and without it.
 // Retail: Fable.exe (TLC, VC7.1) @ 0x004F927A, 144 bytes, frame pointer kept, size TU.
 // Identity (NF92, q11223): the callee of the ported tree operator= 0x004F9207 (map<long, CDefString>, CHeroExperienceDef members); was the
 //   stand-in CRetailTree_004f930a::Copy (a local tree model, label CTCCarryable_CloneTree propagated). Explicit instantiation of

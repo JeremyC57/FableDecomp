@@ -17,6 +17,7 @@
 //   (the landed static initialisers 0x0121E640..0x0121E6A0); the prefix literal "weapon_pos_" 0x0126A5A4.
 // Header overlay (FABLE_HDR_OVERLAY=$A/hdr): engine/NGraphicAppearance_CTCGraphicAppearance.h opt-in FABLE_RETAIL_CTCGRAPHICAPPEARANCE_HELPERNAMES.
 // The STLport helpers are out of line for the string pair, as retail calls them; the object's copy of _M_insert_overflow then equals its home 0x007704A0.
+#define FABLE_RETAIL_STLP_VECTOR_FILL_INSERT_DECL_ONLY   // vector<long>::_M_fill_insert 0x00440F00 (speed code) is only called in retail: declared, so this object carries no copy of it
 #define FABLE_RETAIL_STLP_STRING_PAIR_OUTOFLINE
 #define FABLE_STLP_OUTOFLINE_UNINIT_COPY
 #define FABLE_STLP_OUTOFLINE_UNINIT_FILL_N
