@@ -34,6 +34,7 @@ Account C link-first kit, @@NALL@@ rows, all edited.
 | header | opt-in | what it adds |
 |---|---|---|
 | engine/CGameScriptInterface.h, CGameScriptInterfaceBase.h | FABLE_RETAIL_CGAMESCRIPTINTERFACE_IMPLICIT_DTORS, ..._LOGBOOK_CATEGORY, ..._HEROSTHING | leaves the destructors to the compiler; the enum of slot 308; the member HeroSThing with its type |
+| engine/CThing.h | FABLE_RETAIL_CTHING_GETTCOFLEAFTYPE_HASTC, in place of FABLE_RETAIL_CTHING_GETTCOFLEAFTYPE | `GetTCOfLeafType<T>` as FableWin.exe has it (0x01CDF5C0): HasTC, GetTC by reference, the compare of the class names, GFDebugPDynamicCast. The form that is there calls `GetTC<CTCBase>(id, ptc)`; with it 0x008A0260 and 0x008A03F0 would hold a copy of 0x005943A2 that differs (112 bytes, home 73). The body stands below the FABLE_RETAIL_ASSERT of line 636, because 0x008F18C0 takes `__LINE__` from this header |
 | engine/CTCTargetingAI.h | FABLE_RETAIL_CTCTARGETINGAI_CLASSTYPENAME | the class name as text |
 | engine/CTCTargetingBase.h | FABLE_RETAIL_CTCTARGETINGBASE_SCRIPTOVERRIDE | the declaration of 0x007F5890 and one setter |
 | engine/CQuestManager.h | FABLE_RETAIL_CQUESTMANAGER_SETQUESTCARDOBJECTIVE, ..._CARDFROMSCRIPTNAME | two declarations |
@@ -119,6 +120,7 @@ The class tables in the objects of the rows. "Slots" is the length in Fable.exe 
 ## Open work
 
 - **0x00712E40, 0x00716B30 and 0x00716DE0** still use other spellings for the two statics (`CurrentCameraTagIndex`, `ConversationCameraSide`, `g_ConversationCameraSide`). No PDB has these names. Until the three rows change, each of the two addresses has more than one name. The right names went to account D.
+- **One body for GetTCOfLeafType.** Nine rows still use the older form under FABLE_RETAIL_CTHING_GETTCOFLEAFTYPE. Each was compiled with the new switch. Eight stay equal: 0x004AC030, 0x00518DC0, 0x005FE840, 0x0064DD9A, 0x0068DD00, 0x007032F0, 0x00802E00 and 0x0082AFA0; six of them, all but 0x004AC030 and 0x0064DD9A, also lose their differing copy of 0x005943A2. Only 0x004A3740 (CWorld::UpdateRegionLoad) differs then, 8908 bytes for 8948. They are not in this kit. When that row is cured, the older form can go.
 
 ## Landing
 

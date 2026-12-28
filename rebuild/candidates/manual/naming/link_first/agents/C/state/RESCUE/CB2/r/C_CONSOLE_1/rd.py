@@ -28,6 +28,7 @@ OPEN='''- 0x009EAA40 is ResetHistory (nine bytes: the history position is set to
 - CConsoleCommandLine::SetString (lib_console2.cpp 428) is an ordinary function in FableWin.pdb and stays inline in the header, as at HEAD; so does Reset for 0x009EC710, which has both expanded and belongs into the same file.
 - CConsoleCommandLine::GetString (lib_console2.cpp 383-385) is expanded twice in 0x009EB430; its own copy 0x009EA4B0 has no row.
 - The other rows of CConsole with a class of their own are not in this kit.
+- Three calls stand in functions of Fable.exe that have no row: 0x0051EA16 calls 0x009EB260 (behind the end of 0x0051E800), 0x009EF085 and 0x009EF385 call 0x009EED20 (behind the ends of 0x009EEFD0 and 0x009EF360).
 '''
 FROM=', from the shared addresses that had more than one name'
 SLOTLINE=''

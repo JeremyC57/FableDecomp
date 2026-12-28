@@ -22,12 +22,12 @@ n=c=0
 for a in a_[1:] or sorted(p.stem for p in (R/'et').glob('*.cpp')):
     U=(R/'e'/(a+'.cpp')).read_text(encoding='latin-1'); T=(R/'et'/(a+'.cpp')).read_text(); own=re.search(r'#include "\.\./src/compiled/\S+"',T)
     for x,y,h in [('','','')]+E.get(a,[]):
-        O=w/'inc'/'engine'; O.mkdir(parents=True,exist_ok=True); [q.unlink() for q in O.glob('*.h')]; H=''   # one error in a shared header: ROW @Header.h | old | new
+        O=w/'inc'/'engine'; O.mkdir(parents=True,exist_ok=True); [q.unlink() for q in list(O.glob('*.h'))+list((w/'inc').glob('stlport/*.h'))]; H=''   # one error in a shared header: ROW @Header.h | old | new
         if h:
-            q=R/'inc/engine'/h; H=(q if q.exists() else Path(W)/'rebuild/include/engine'/h).read_text(encoding='latin-1')
+            h=h if '/' in h else 'engine/'+h; q=R/'inc'/h; H=(q if q.exists() else Path(W)/'rebuild/include'/h).read_text(encoding='latin-1')
             if H.count(x)!=1: print('COUNT',a,h,repr(x),H.count(x)); continue
             for q in (R/'inc/engine').glob('*.h'): (O/q.name).write_bytes(q.read_bytes())
-            (O/h).write_text(H.replace(x,y),encoding='latin-1')
+            (w/'inc'/h).parent.mkdir(exist_ok=True); (w/'inc'/h).write_text(H.replace(x,y),encoding='latin-1')
         elif x and U.count(x)!=1: print('COUNT',a,repr(x),U.count(x)); continue
         cpp=w/(a+'.u.cpp'); obj=w/(a+'.u.obj'); tc=w/(a+'.t.cpp'); to=w/(a+'.t.obj'); exe=w/(a+'.exe'); [p.unlink(missing_ok=True) for p in (obj,to,exe)]
         src=U.replace(x,y) if x and not h else U; os.environ['FABLE_HDR_OVERLAY']=str((w if h else R)/'inc'); cpp.write_text(src,encoding='latin-1')

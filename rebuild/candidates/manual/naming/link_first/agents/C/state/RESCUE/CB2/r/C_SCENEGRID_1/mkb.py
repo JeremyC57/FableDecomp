@@ -92,6 +92,7 @@ int main()
     }
 END''')
 FREE='''
+#include <malloc.h>
 static Pointer g_block[10];
 static int g_blockFrees;
 extern "C" void __cdecl free(void* block) { if (block == g_block) ++g_blockFrees; }

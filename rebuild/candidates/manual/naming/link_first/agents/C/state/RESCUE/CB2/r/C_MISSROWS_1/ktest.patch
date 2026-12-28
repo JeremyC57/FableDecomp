@@ -56,6 +56,18 @@ index 3f8cff0..c56a008 100644
  #define FABLE_RETAIL_DEF_CLASS_BASE
  #define FABLE_RETAIL_CIVCOUNTEDPOINTEEBASE_CTOR
  #define FABLE_RETAIL_CMEMORYALLOCATOR_ALIGNED
+
+
+
+
+
+
+
+
+
+
+
+
 diff --git a/rebuild/include/engine/C3DAnimation2.h b/rebuild/include/engine/C3DAnimation2.h
 index cca990c..f6c8cf4 100644
 --- a/rebuild/include/engine/C3DAnimation2.h
