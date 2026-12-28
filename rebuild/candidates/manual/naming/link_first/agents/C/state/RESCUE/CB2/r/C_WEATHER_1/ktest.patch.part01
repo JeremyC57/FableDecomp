@@ -1,3 +1,72 @@
+diff --git a/rebuild/src/compiled/00/41/CGraphicFrameData_Release_0041c090.cpp b/rebuild/src/compiled/00/41/CGraphicFrameData_Release_0041c090.cpp
+index f796348..c9b3b55 100644
+--- a/rebuild/src/compiled/00/41/CGraphicFrameData_Release_0041c090.cpp
++++ b/rebuild/src/compiled/00/41/CGraphicFrameData_Release_0041c090.cpp
+@@ -1,50 +1,15 @@
+ // CGraphicFrameData::Release() -- drop one reference; on the last one destroy the frame data (Uninitialise when initialised, release the counted texture) and free it
+ // Leaf: ?Release@CGraphicFrameData@@QAEXXZ
+-// Plan phase 5 (2026-11-05), CCountedPointer wave: the local CCountedPointer / count-block stand-ins replaced by the shared engine/CCountedPointer.h (Ego_r.pdb: CCountedPointer<T> Data +0x0 / Info +0x4; CCPPointerInfo RefCount +0x0 / DeleteFunc +0x4 / Data +0x8).
+-// Retail: Fable.exe (TLC, VC7.1) function @ 0x0041C090, length 78 bytes (row padded to 80), plain `ret`.
+-// Name: Ego_r.pdb `?Release@CGraphicFrameData@@QAEXXZ` (with AddReference its reference-count pair); the catalog's
+-// "CGraphicFrameData_ReleaseReference" is descriptive. No direct callers in retail (an unreferenced instance).
+-// Body: `if (--ReferenceCount == 0) delete this;` -- `dec dword ptr [esi] ; jne` on the count at +0, then the inlined
+-// non-virtual destructor (Uninitialise 0x009FCBA0 when the IsInitialised bit 0x10 of the flag byte +0x1a is set; the
+-// PTexture counted pointer at +8: --count on its info block, re-read, at zero the block's destroy function (+4) on the
+-// object (+8, in ecx) and operator delete on the block; Data = Info = 0), then operator delete(this) @ 0x00BFE9BC.
+-// Layout: Ego_r.pdb CGraphicFrameData (as the landed ??_G 0x0041BDF0 and CGraphicFrame::operator= 0x0041C0E0 models):
+-// ReferenceCount +0, Data +4, PTexture +8, TLX..Pitch +0x10..+0x18, bit flags +0x1a; no engine/ header.
+-// Shape: /O2; the destructor chain must be `__forceinline` so `delete this` expands in place instead of calling the
+-// out-of-line scalar deleting destructor 0x0041BDF0.
+-// Model: local -- engine/CTexture.h exists, but the generated header is data-only (pack(1), no member functions, no virtuals:
+-// the vptr and counted pointers are flattened into raw words); the inlined release needs CTexture's virtual slots, so it is
+-// local.
+-#include "fable_compiler.h"
+-void __cdecl operator delete(void* block);               // 0x00BFE9BC
+-#include "engine/CCountedPointer.h"
+-class CTexture;
+-class CGraphicFrameData {
+-public:
+-    unsigned long             ReferenceCount;            // +0x00
+-    void*                     Data;                      // +0x04
+-    CCountedPointer<CTexture> PTexture;                  // +0x08
+-    unsigned short            TLX;                       // +0x10
+-    unsigned short            TLY;                       // +0x12
+-    unsigned short            Width;                     // +0x14
+-    unsigned short            Height;                    // +0x16
+-    unsigned short            Pitch;                     // +0x18
+-    unsigned char             Alpha : 1;                 // +0x1a bit 0
+-    unsigned char             BooleanAlpha : 1;          // bit 1
+-    unsigned char             UsesSurface : 1;           // bit 2
+-    unsigned char             SectionOfTPage : 1;        // bit 3
+-    unsigned char             IsInitialised : 1;         // bit 4
+-    unsigned char             ScreenGraphic : 1;         // bit 5
+-    void Uninitialise();                                 // 0x009FCBA0
+-    void Release();
+-    FABLE_FORCEINLINE ~CGraphicFrameData()
+-    {
+-        if (IsInitialised)
+-            Uninitialise();
+-    }
+-};
+-void CGraphicFrameData::Release()
+-{
+-    if (--ReferenceCount == 0)
+-        delete this;
+-}
+\ No newline at end of file
++// Retail: Fable.exe (TLC, VC7.1) @ 0x0041C090, 78 bytes (row padded to 80), plain `ret`. No call in Fable.exe: every user expands it.
++// Name: FableWin.pdb ?Release@CGraphicFrameData@@QAEXXZ, an inline function of lib_graphic_frame.hpp, line 37. The body is the member of
++//   engine/CGraphicFrame.h, so the function is pick-any here as in retail.
++// Body: `dec dword ptr [esi] ; jne` on the count at +0, then the expanded destructor (Uninitialise 0x009FCBA0 when IsInitialised, bit 4 of the
++//   flag byte +0x1A, is set; the counted texture at +8: count down on its block, at zero the block's destroy function (+4) on the object (+8, in ecx) and
++//   operator delete on the block), then operator delete 0x00BFE9BC on the frame data.
++#define FABLE_RETAIL_CGRAPHICFRAME
++#define FABLE_RETAIL_CGRAPHICFRAME_GETTEXTURE
++#define FABLE_RETAIL_CGRAPHICFRAME_DTOR_FORCEINLINE
++#include "engine/CGraphicFrame.h"
++#include "stlport/fable_containers.h"
++// Not retail: this instantiation only makes the compiler write the inline member.
++template void std::_Destroy<CGraphicFrame>(CGraphicFrame*);
 diff --git a/rebuild/src/compiled/00/b3/CEngineMap_PeekMapNormal_00b3f5e0.cpp b/rebuild/src/compiled/00/b3/CEngineMap_PeekMapNormal_00b3f5e0.cpp
 index 47d8ef3..43bfa8f 100644
 --- a/rebuild/src/compiled/00/b3/CEngineMap_PeekMapNormal_00b3f5e0.cpp
@@ -936,10 +1005,10 @@ index 5a80a88..1d99eb2 100644
 +//   (engine_world_map.cpp), which is included here.
 +#include "../src/compiled/00/b3/CEngineMap_PeekMapNormal_00b3f5e0.cpp"
 diff --git a/rebuild/src/compiled/00/b5/CEngineWeatherRenderer_ClipBoxToCamera_00b51f60.cpp b/rebuild/src/compiled/00/b5/CEngineWeatherRenderer_ClipBoxToCamera_00b51f60.cpp
-index f8aaa3a..1d93dfb 100644
+index f8aaa3a..895c5f6 100644
 --- a/rebuild/src/compiled/00/b5/CEngineWeatherRenderer_ClipBoxToCamera_00b51f60.cpp
 +++ b/rebuild/src/compiled/00/b5/CEngineWeatherRenderer_ClipBoxToCamera_00b51f60.cpp
-@@ -1,31 +1,115 @@
+@@ -1,31 +1,119 @@
 -// CEngineWeatherRenderer::ClipBoxToCamera(const C3DVector& pos, float radius) const -- rejects weather boxes outside the distance /
 -// frustum limits: the box's smallest particle span is its radius; a box whose centre lies further than radius + span from the camera,
 -// or whose span matrix the camera clips, is WEATHER_BOX_CLIPPED.
@@ -974,6 +1043,9 @@ index f8aaa3a..1d93dfb 100644
 +// Identity (two sources): Ego_r.pdb / FableWin.pdb, names of the functions, parameters and globals (NEngineInternal::GP..). The enumerator names
 +//   WEATHER_BOX_VISIBLE (0) / WEATHER_BOX_CLIPPED (1) are descriptive: no PDB has the enumerators of EWeatherBoxVisible.
 +#include "fable_compiler.h"
++// vector<C3DVector>::_M_insert_overflow stays visible (RenderRain and RenderSnow differ with a declaration only); these two give it the bytes of 0x0066E370.
++#define FABLE_RETAIL_STLP_UNINIT_COPY_FALSE_FASTCALL_PASS26
++#define FABLE_RETAIL_STLP_UNINIT_FILL_N_FORCEINLINE
  #define FABLE_RETAIL_CENGINECOMPONENT
  #define FABLE_RETAIL_CENGINEWEATHERRENDERER
  #define FABLE_RETAIL_CENGINEWEATHERRENDERER_BUFFERS
@@ -985,6 +1057,7 @@ index f8aaa3a..1d93dfb 100644
 +#define FABLE_RETAIL_CIVCOUNTEDPOINTER
 +#define FABLE_RETAIL_CMOVABLERESOURCE
 +#define FABLE_RETAIL_CGRAPHICINFO_GETVOLUMETEXTURE
++#define FABLE_RETAIL_CGRAPHICINFO_GETBANK_PRIVATE
 +#define FABLE_RETAIL_CRENDERMANAGERCORE
 +#define FABLE_RETAIL_CRENDERMANAGERCORE_VOLUMETEXTURE_INLINE
 +#define FABLE_RETAIL_CTEXTURE
@@ -1069,7 +1142,7 @@ index f8aaa3a..1d93dfb 100644
  
  CEngineWeatherRenderer::EWeatherBoxVisible CEngineWeatherRenderer::ClipBoxToCamera(const C3DVector& pos, float radius) const
  {
-@@ -47,4 +131,185 @@ CEngineWeatherRenderer::EWeatherBoxVisible CEngineWeatherRenderer::ClipBoxToCame
+@@ -47,4 +135,185 @@ CEngineWeatherRenderer::EWeatherBoxVisible CEngineWeatherRenderer::ClipBoxToCame
      }
      return WEATHER_BOX_CLIPPED;
  }
@@ -2016,6 +2089,96 @@ index c7f4250..77d5e80 100644
 +//   calls too, vector<C3DVector>::_M_insert_overflow 0x0066E370, RenderSnowBox 0x00B54210, CRenderStateManager::RestoreCaptureBlock 0x00A05840.
 +// The body stands in the file of ClipBoxToCamera 0x00B51F60 (engine_weather_renderer.cpp), which is included here.
 +#include "../src/compiled/00/b5/CEngineWeatherRenderer_ClipBoxToCamera_00b51f60.cpp"
+diff --git a/rebuild/tests/00/41/CGraphicFrameData_Release_0041c090_test.cpp b/rebuild/tests/00/41/CGraphicFrameData_Release_0041c090_test.cpp
+index f0d4af5..9156714 100644
+--- a/rebuild/tests/00/41/CGraphicFrameData_Release_0041c090_test.cpp
++++ b/rebuild/tests/00/41/CGraphicFrameData_Release_0041c090_test.cpp
+@@ -1,45 +1,44 @@
++// Behaviour test for 0x0041C090, CGraphicFrameData::Release. It links the row's object.
++// Each call drops one reference. The last one runs Uninitialise when the bit IsInitialised is set, then lets the texture go (count down on its block; at zero the
++// block's destroy function gets the texture and the block is freed), then frees the frame data. The order is asked for, and that every block is freed exactly once.
+ #include <cstdio>
+-// Behaviour test for CGraphicFrameData::Release (retail 0x0041C090): each call drops one reference; the last one
+-// runs Uninitialise (only when initialised), releases the counted texture (its destroy function at the last texture
+-// reference) and frees the frame data.
+-static int g_uninitialised = 0, g_texturesDestroyed = 0, g_framesFreed = 0, g_infosFreed = 0;
+-class CCPPointerInfo { public: long RefCount; void (*DeleteFunc)(void* data); void* Data; };
+-static void DestroyTexture(void*) { ++g_texturesDestroyed; }
+-struct CCountedPointer {
+-    void* Data; CCPPointerInfo* Info;
+-    ~CCountedPointer()
+-    {
+-        if (Info) { --Info->RefCount; if (Info->RefCount == 0) { Info->DeleteFunc(Info->Data); delete Info; ++g_infosFreed; } }
+-        Data = 0; Info = 0;
+-    }
+-};
+-class CGraphicFrameData { public:
+-    unsigned long ReferenceCount; void* Data; CCountedPointer PTexture; unsigned char IsInitialised;
+-    void Uninitialise() { ++g_uninitialised; }
+-    ~CGraphicFrameData() { if (IsInitialised) Uninitialise(); }
+-    void Release() { if (--ReferenceCount == 0) { delete this; ++g_framesFreed; } }
+-};
+-static CGraphicFrameData* Make(unsigned long refs, bool initialised, CCPPointerInfo* info)
++#include <cstdlib>
++#include <cstring>
++
++#pragma comment(linker, "/alternatename:@Release@4=?Release@CGraphicFrameData@@QAEXXZ")
++#pragma comment(linker, "/alternatename:?Uninitialise@CGraphicFrameData@@QAEXXZ=@Uninitialise@4")
++
++extern "C" void __fastcall Release(void* frame);
++
++struct Block { unsigned long Count; void (__fastcall* Destroy)(void*); void* Texture; };
++static unsigned char g_frame[0x20]; static Block g_block; static int g_texture; static char g_log[32]; static int g_n; static bool g_bad;
++static void Log(char c) { if (g_n < 31) g_log[g_n++] = c; }
++static void Check(bool good) { if (!good) g_bad = true; }
++void __cdecl operator delete(void* block) { Log(block == g_frame ? 'F' : block == &g_block ? 'B' : '?'); }
++extern "C" void __fastcall Uninitialise(void* frame) { Check(frame == g_frame); Log('u'); }
++static void __fastcall Destroy(void* texture) { Check(texture == &g_texture); Log('d'); }
++
++// One frame: its references, its flag byte, whether it has a texture block and the block's count
++static void Make(unsigned long references, unsigned char flags, bool block, unsigned long count)
+ {
+-    CGraphicFrameData* f = new CGraphicFrameData;
+-    f->ReferenceCount = refs; f->Data = 0; f->PTexture.Data = 0; f->PTexture.Info = info; f->IsInitialised = initialised;
+-    return f;
++    std::memset(g_frame, 0x5a, sizeof(g_frame)); *(unsigned long*)g_frame = references; g_frame[0x1a] = flags; g_block.Count = count; g_block.Destroy = Destroy; g_block.Texture = &g_texture;
++    *(void**)(g_frame + 8) = block ? &g_texture : 0; *(Block**)(g_frame + 12) = block ? &g_block : 0; g_n = 0; std::memset(g_log, 0, sizeof(g_log));
+ }
++static void Want(const char* what, const char* log, unsigned long references, unsigned long count)
++{
++    if (std::strcmp(g_log, log) || *(unsigned long*)g_frame != references || g_block.Count != count || g_bad) {
++        std::printf("%s: %s, references %lu, block %lu\n", what, g_log, *(unsigned long*)g_frame, g_block.Count); g_bad = true;
++    }
++}
++
+ int main()
+ {
+-    CCPPointerInfo* info = new CCPPointerInfo; info->RefCount = 2; info->DeleteFunc = DestroyTexture; info->Data = 0;
+-    CGraphicFrameData* a = Make(2, true, info);
+-    a->Release();
+-    int ok = g_framesFreed == 0 && g_uninitialised == 0 && a->ReferenceCount == 1;
+-    a->Release();                                   // last frame reference: texture info 2 -> 1, kept
+-    ok = ok && g_framesFreed == 1 && g_uninitialised == 1 && g_texturesDestroyed == 0 && info->RefCount == 1;
+-    CGraphicFrameData* b = Make(1, false, info);
+-    b->Release();                                   // last texture reference too
+-    ok = ok && g_framesFreed == 2 && g_uninitialised == 1 && g_texturesDestroyed == 1 && g_infosFreed == 1;
+-    CGraphicFrameData* c = Make(1, true, 0);
+-    c->Release();                                   // no texture
+-    ok = ok && g_framesFreed == 3 && g_uninitialised == 2 && g_texturesDestroyed == 1;
+-    if (!ok) { std::printf("0041c090_TEST FAIL\n"); return 1; }
+-    std::printf("0041c090_TEST PASS\n");
+-    return 0;
+-}
+\ No newline at end of file
++    Make(3, 0x10, true, 1); Release(g_frame); Want("three references, first call", "", 2, 1); Release(g_frame); Want("second call", "", 1, 1);
++    Release(g_frame); Want("last call", "udBF", 0, 0);
++    Make(1, 0x10, true, 2); Release(g_frame); Want("texture held by another", "uF", 0, 1);
++    Make(1, 0x10, false, 5); Release(g_frame); Want("no texture", "uF", 0, 5);
++    Make(1, 0xef, true, 1); Release(g_frame); Want("every other flag, not initialised", "dBF", 0, 0);
++    Make(1, 0x00, false, 5); Release(g_frame); Want("nothing to undo", "F", 0, 5);
++    if (g_bad) { std::printf("0041c090_TEST FAIL\n"); return 1; }
++    std::printf("0041c090_TEST PASS\n"); return 0;
++}
 diff --git a/rebuild/tests/00/b3/CEngineMap_PeekMapNormal_00b3f5e0_test.cpp b/rebuild/tests/00/b3/CEngineMap_PeekMapNormal_00b3f5e0_test.cpp
 index 5e254b3..562bfe5 100644
 --- a/rebuild/tests/00/b3/CEngineMap_PeekMapNormal_00b3f5e0_test.cpp
@@ -2655,207 +2818,3 @@ index 59e83ed..261baa1 100644
 +
  int main()
  {
--    g_vtable[6] = (void*)&ThemeAt;
--    g_draw_obj[0] = g_vtable;
--    memset(g_map_obj, 0, sizeof(g_map_obj));
--    *(void**)(g_map_obj + 0x08) = g_draw_obj;
--    *(unsigned short*)(g_map_obj + 0x5C) = 10;
--    *(unsigned short*)(g_map_obj + 0x5E) = 12;
--    *(unsigned char**)(g_renderer_obj + 0x4B8) = &g_themes[0][0];
--    memset(g_themes, 0, sizeof(g_themes));
--    *(long*)(g_themes[0] + 0x30) = 3;                 // index 0 is wet: a missing `> 0` test would report water
--    *(long*)(g_themes[2] + 0x30) = 1;                 // 2 = lake
--    *(long*)(g_themes[5] + 0x30) = 8;                 // 5 = ice
--    // 1, 3, 4 dry
--    Case("none", 0, 2, 2, 3, 4, false, 3, 1);
--    Case("neg", -2, 2, 2, 3, 4, false, 3, 1);
--    Case("l0", 2, 1, 1, 3, 4, true, 3, 1);
--    Case("l1", 1, 5, 3, 3, 4, true, 3, 2);
--    Case("l1stop", 1, 0, 2, 3, 4, false, 3, 2);
--    Case("l2", 1, 3, 2, 3, 4, true, 3, 3);
--    Case("l2stop", 3, 4, 0, 3, 4, false, 3, 3);
--    Case("dry", 1, 3, 4, 3, 4, false, 3, 3);
--    Case("clamp_hi", 2, 0, 0, 25, 4, true, 9, 1);     // off-map: no neighbour map, x clamped to MapWidth - 1
--    Case("clamp_lo", 1, 2, 0, -3, 30, true, 0, 2);
--    if (g_last_y != 11) g_fail = 1;
--    if (g_fail) { printf("00b40260_TEST FAIL\n"); return 1; }
--    printf("00b40260_TEST PASS\n");
--    return 0;
--}
-\ No newline at end of file
-+    struct Case { long T0, T1, T2; bool Want; long Themes, Lookups; };
-+    static const Case cases[] = {
-+        { 0, 103, 103, false, 1, 0 }, { -2, 103, 103, false, 1, 0 }, { 103, 101, 101, true, 1, 1 }, { 101, 105, 102, true, 2, 2 }, { 101, 0, 103, false, 2, 1 },
-+        { 101, 102, 104, true, 3, 3 }, { 101, 102, 0, false, 3, 2 }, { 101, 102, 101, false, 3, 3 }, { 106, 0, 0, true, 1, 1 }, { 107, 0, 0, false, 2, 1 }
-+    };
-+    SetUp(0); SetThemes();
-+    for (int i = 0; i < (int)(sizeof cases / sizeof cases[0]); ++i) {
-+        const Case& c = cases[i]; Cell& cell = g_games[1].Cells[4][3]; cell.Theme[0] = c.T0; cell.Theme[1] = c.T1; cell.Theme[2] = c.T2; cell.Theme[3] = 103; cell.Blend[0] = cell.Blend[1] = 85; Clear();
-+        if (Fast(&g_maps[1], 0, 3, 4) != c.Want || g_games[1].Themes != c.Themes || g_lookups != c.Lookups) { std::printf("case %d: themes %ld lookups %ld\n", i, g_games[1].Themes, g_lookups); ++g_bad; }
-+    }
-+    Fill(5000, 35); SetThemes();
-+    for (int v = 0; v < kVariants; ++v) { SetUp(v); for (int m = 1; m < 5; ++m) for (int i = 0; i < kCount; ++i) for (int j = 0; j < kCount; ++j) {
-+        const Map* map = &g_maps[m]; long x = kCells[i], y = kCells[j]; Clear();
-+        if (Fast(map, 0, x, y) != TypeOf(map, x, y)) Bad("water", x, y);
-+    } }
-+    if (g_bad) { std::printf("00b40260_TEST FAIL\n"); return 1; }
-+    std::printf("00b40260_TEST PASS\n"); return 0;
-+}
-diff --git a/rebuild/tests/00/b4/CEngineMap_PeekWaterType_00b40670_test.cpp b/rebuild/tests/00/b4/CEngineMap_PeekWaterType_00b40670_test.cpp
-index 0960124..55fdb5f 100644
---- a/rebuild/tests/00/b4/CEngineMap_PeekWaterType_00b40670_test.cpp
-+++ b/rebuild/tests/00/b4/CEngineMap_PeekWaterType_00b40670_test.cpp
-@@ -1,379 +1,147 @@
--#include <stdio.h>
--#include <stdlib.h>
--
--// Ego_r and FableWin define the same values, including DUMMY_SHORE_POINT = 7.
--enum EWaterType {
--    WATER_TYPE_NULL = 0,
--    WATER_TYPE_LAKE,
--    WATER_TYPE_RIVER,
--    WATER_TYPE_SEA,
--    WATER_TYPE_REFLECTIVE_SEA,
--    WATER_TYPE_NON_REFLECTIVE_SEA,
--    WATER_TYPE_OLD,
--    WATER_TYPE_DUMMY_SHORE_POINT,
--    WATER_TYPE_ICE,
--    WATER_TYPE_COUNT
--};
--typedef char ConfirmDummyShorePoint[WATER_TYPE_DUMMY_SHORE_POINT == 7 ? 1 : -1];
--
--struct CIDrawMap;
--struct CEngineWorldMap;
--struct CDefinitionManager;
--struct CEngineLandscapeRenderer;
--
--struct Trace {
--    const CIDrawMap* draw;
--    const CEngineWorldMap* world;
--    const CDefinitionManager* definition;
--    const CEngineLandscapeRenderer* renderer;
--    long world_x, world_y, draw_x, draw_y;
--    int draw_calls, world_calls, definition_calls, theme_calls;
--    long definitions[3];
--    unsigned long theme_indices[6];
-+// Behaviour test for 0x00B40670, CEngineMap::PeekWaterType. It links the row's object.
-+// All thousand sets of three water types with each layer absent, without a class, or present, theme 0 without and with a type; then twelve arrangements of four maps with 361 cells each. The first real
-+// type wins; "none" and the shore dummy (7) let the next layer speak; a third layer counts only behind a second one with a type. Three themes and three classes are asked.
-+#include <cstdio>
-+#include <cstdlib>
-+#include <cstring>
-+
-+#pragma comment(linker, "/alternatename:@Type@16=?PeekWaterType@CEngineMap@@QBE?AW4EWaterType@@JJ@Z")
-+#pragma comment(linker, "/alternatename:?GetDefClassIndexFromGlobalIndex@CDefinitionManager@@QBEJJ@Z=@ClassIndex@12")
-+
-+extern "C" long __fastcall Type(const void* map, int, long x, long y);
-+static int g_bad;
-+static void Bad(const char* what, long a, long b) { if (g_bad++ < 12) std::printf("%s (%ld, %ld)\n", what, a, b); }
-+static bool Near(double a, double b, double limit) { double d = a > b ? a - b : b - a; double m = b < 0 ? -b : b; return d <= limit * (1.0 + m); }
-+static unsigned long g_seed = 1;
-+static long Next(long n) { g_seed = g_seed * 1103515245UL + 12345UL; return (long)((g_seed >> 16) & 0x7fff) % n; }
-+
-+// Four maps on a 3 x 2 grid of 32 x 32 cells whose corner is world cell (64, 96): 1 | 2 | none over 3 | 4 | none.
-+class CEngineWorldMap; class CDefinitionManager; class CEngineLandscapeRenderer;
-+namespace NEngineInternal { CEngineWorldMap* GPEngineWorldMap; const CDefinitionManager* GPDefinitionManager; CEngineLandscapeRenderer* GPLandscapeRenderer; }
-+struct Cell { long Height256; long Theme[6]; unsigned char Blend[6]; };          // Height256: 256ths
-+struct Game {                                                                  // the object behind the map's draw interface, slots 0 to 9
-+    virtual void Slot0() const { Bad("slot 0", 0, 0); }
-+    virtual void Slot1() const { Bad("slot 1", 0, 0); }
-+    virtual void Slot2() const { Bad("slot 2", 0, 0); }
-+    virtual void Slot3() const { Bad("slot 3", 0, 0); }
-+    virtual void Slot4() const { Bad("slot 4", 0, 0); }
-+    virtual float BlockSizeZ(unsigned long x, unsigned long y, float scale) const { ++Heights; return (float)At((long)x, (long)y).Height256 / 256.0f * scale; }
-+    virtual long ThemeAt(long x, long y, long layer) const { ++Themes; Layer = layer; return At(x, y).Theme[layer]; }
-+    virtual unsigned char BlendAt(long x, long y, long layer) const { ++Blends; Layer = layer; return At(x, y).Blend[layer]; }
-+    virtual void Slot8() const { Bad("slot 8", 0, 0); }
-+    virtual void Slot9() const { Bad("slot 9", 0, 0); }
-+    const Cell& At(long x, long y) const { if (x < 0 || y < 0 || x >= Width || y >= Height) { Bad("cell off the map", x, y); return Cells[0][0]; } return Cells[y][x]; }
-+    long Width, Height; mutable long Heights, Themes, Blends, Layer; Cell Cells[33][33];
- };
--
--static Trace trace;
--static const char* current_scene;
--static int current_type[3], current_presence[3], current_world;
--
--static void Require(bool condition, const char* description)
-+struct Map { void* Skip0[2]; Game* GameMap; unsigned char Skip1[0x50]; unsigned short Width, Height, WorldX, WorldY; unsigned char Skip2[0x3c]; };
-+struct World { void* Skip[3]; short* Grid; long ArrayWidth, ArrayHeight, OffsetX, OffsetY; Map** First; Map** Last; Map** End; };
-+struct Theme { unsigned char Skip[0x30]; long WaterType; float WaterHeight; };
-+static Game g_games[5]; static Map g_maps[5]; static Map* g_list[5]; static short g_grid[6]; static World g_world; static Theme g_themes[16];
-+static unsigned long g_renderer[0x500 / 4]; static unsigned long g_definitions[4]; static long g_lookups;
-+extern "C" long __fastcall ClassIndex(const void* self, int, long id) { if (self != g_definitions) Bad("definition manager", id, 0); ++g_lookups; return id > 0 ? id - 100 : 0; }
-+
-+static void SetUp(int variant)
- {
--    if (!condition) {
--        fprintf(stderr, "%s world=%d types=%d/%d/%d IDs=%d/%d/%d: %s\n", current_scene,
--            current_world, current_type[0], current_type[1], current_type[2],
--            current_presence[0], current_presence[1], current_presence[2], description);
--        exit(1);
--    }
--}
--
--struct CIDrawMap {
--    long layer[3];
--    long DrawGetEngineThemeAt(long x, long y, long layer_index) const
--    {
--        Require(this == trace.draw, "draw map receiver");
--        Require(trace.definition_calls == 0 && layer_index == trace.draw_calls && layer_index < 3, "draw layer order");
--        Require(x == trace.draw_x && y == trace.draw_y, "draw coordinates");
--        ++trace.draw_calls;
--        return layer[layer_index];
--    }
--};
--
--struct CEngineMap {
--    long Width, Height, WorldX, WorldY;
--    CIDrawMap* GameMap;
--    long PeekWidth() const { return Width; }
--    long PeekHeight() const { return Height; }
--    long PeekWorldX() const { return WorldX; }
--    long PeekWorldY() const { return WorldY; }
--    bool MapHasDataAtPoint(long x, long y) const
--    {
--        return x < Width && y < Height && x >= 0 && y >= 0 && GameMap;
-+    static const short grid[6] = { 1, 2, 0, 3, 4, -1 };
-+    for (int i = 0; i < 6; ++i) g_grid[i] = grid[i];
-+    for (int m = 1; m < 5; ++m) {
-+        g_maps[m].GameMap = &g_games[m]; g_maps[m].Width = g_maps[m].Height = 32; g_maps[m].WorldX = (unsigned short)(m & 1 ? 64 : 96); g_maps[m].WorldY = (unsigned short)(m < 3 ? 96 : 128); g_list[m] = &g_maps[m];
-     }
--    long PeekThemeId(long xp, long yp, long level) const;
--    EWaterType PeekWaterType(long, long) const;
--};
--
--struct CEngineWorldMap {
--    long MapOffsetX, MapOffsetY, MapArrayWidth, MapArrayHeight;
--    short Map[6];
--    CEngineMap* MapList[3];
--    CEngineMap* GetMap(long world_x, long world_y) const
--    {
--        Require(this == trace.world, "GPEngineWorldMap receiver");
--        Require(trace.definition_calls == 0 && trace.world_calls < 3, "world lookup order");
--        Require(world_x == trace.world_x && world_y == trace.world_y, "unadjusted world coordinates");
--        ++trace.world_calls;
--        world_x -= MapOffsetX;
--        world_y -= MapOffsetY;
--        if (world_x >= 0 && world_y >= 0) {
--            if (world_x < MapArrayWidth * 32 && world_y < MapArrayHeight * 32) {
--                const long index = Map[(world_x >> 5) + (world_y >> 5) * MapArrayWidth];
--                return index > 0 ? MapList[index] : 0;
--            }
--        }
--        return 0;
--    }
--};
--
--struct CDefinitionRecord {
--    long ClassIndex;
--};
--
--struct CDefinitionManager {
--    const CDefinitionRecord* definitions[55];
--    long GetDefClassIndexFromGlobalIndex(long global_id) const
--    {
--        Require(this == trace.definition, "GPDefinitionManager receiver");
--        Require(trace.definition_calls < 3 && global_id == trace.definitions[trace.definition_calls], "definition lookup value or order");

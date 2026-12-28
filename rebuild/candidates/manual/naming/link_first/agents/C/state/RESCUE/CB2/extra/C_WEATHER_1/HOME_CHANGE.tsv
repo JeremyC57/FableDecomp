@@ -1,0 +1,2 @@
+address	from	to	rule
+0041c090	NODUPLICATES	ANY	inline in lib_graphic_frame.hpp, line 37 (FableWin.pdb); the body stands in engine/CGraphicFrame.h and every user expands it

@@ -23,7 +23,6 @@ extern "C" void __cdecl NotReached() { printf("FAIL a function outside the test 
 #pragma comment(linker, "/alternatename:?ComputeSelfContraction@COptimisedPrimitive@QuadricOptimiserInternals@@AAEXAAVCVertexPairContraction@2@@Z=_NotReached")
 #pragma comment(linker, "/alternatename:?ComputeContraction@COptimisedPrimitive@QuadricOptimiserInternals@@AAEXAAVCVertexPairContraction@2@@Z=_NotReached")
 #pragma comment(linker, "/alternatename:??A?$map@U?$pair@JJ@std@@V?$CCountedPointer@VCVertexPairContraction@QuadricOptimiserInternals@@@@U?$less@U?$pair@JJ@std@@@2@V?$allocator@U?$pair@$$CBU?$pair@JJ@std@@V?$CCountedPointer@VCVertexPairContraction@QuadricOptimiserInternals@@@@@std@@@2@@std@@QAEAAV?$CCountedPointer@VCVertexPairContraction@QuadricOptimiserInternals@@@@ABU?$pair@JJ@1@@Z=_NotReached")
-#pragma comment(linker, "/alternatename:?ComputeVertexCost@COptimisedPrimitive@QuadricOptimiserInternals@@AAEXAAVCOptimisedVertex@2@@Z=_NotReached")
 #pragma comment(linker, "/alternatename:?FindFaceTextureTangents@COptimisedPrimitive@QuadricOptimiserInternals@@AAEXAAVCOptimisedFace@2@@Z=_NotReached")
 #pragma comment(linker, "/alternatename:?Initialise@CQuadric@QuadricOptimiserInternals@@QAEXABVC3DVector@@0M@Z=_NotReached")
 #pragma comment(linker, "/alternatename:?MeasureSegments@COptimisedPrimitive@QuadricOptimiserInternals@@AAEXXZ=_NotReached")

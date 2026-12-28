@@ -1175,3 +1175,8 @@ strays of my wrong call at / (06:08): /rs /rp /lv /v.log /recheck.txt /CALLTARGE
 06:12 MAPPOS yes from main, gate started in wt_cb4_t
 06:18 MAPPOS GATES_PASS sent; QUADRICS_2 pretrial: 1 clash 00ad4c40 (HEAD debt), cure
 06:20 QUADRICS_2 now 22 rows (+00ad4c40 00ad8310); asked main for MAY line + claims
+06:30 QUADRICS_2: MAY line in; clash 00ac8c80 (GetFaceNormal strong) -> row + 00ac7200 into kit; experiments in cb1tmp/vc (s*.py, sw.py), draft src/00ac8c80.cpp; as2/as3 dead asserts + NORMALISE_UNPAREN gives 0
+06:33 FOUND: CARRAY_INDEX_ASSERT + DEAD_ARM (FableWin CArray::At has the assert) makes 00ac8c80 equal with FableWin texts (s13.py 72 of 72); now try unit 00aca830 same way (s14)
+06:36 MAPPOS LANDED bde59a1f50. QUADRICS_2: ALL FIVE EQUAL: s17.py variant B (3 asserts index<size at Faces accesses, dot written out in MakeOrthogonal, functions at the end of 00aca830)
+06:39 QUADRICS_2: decided s17 variant B (running-sum dot in MakeOrthogonal fitted, tried 7 Dot texts + 12 spellings s18-s23); now integrate in v12/q2/src/00aca830.cpp, thin rows 00ac7200 00ac8c80
+06:41 QUADRICS_2: 24 rows in v12/q2, run go/hand/homes

@@ -1,3 +1,207 @@
+-    g_vtable[6] = (void*)&ThemeAt;
+-    g_draw_obj[0] = g_vtable;
+-    memset(g_map_obj, 0, sizeof(g_map_obj));
+-    *(void**)(g_map_obj + 0x08) = g_draw_obj;
+-    *(unsigned short*)(g_map_obj + 0x5C) = 10;
+-    *(unsigned short*)(g_map_obj + 0x5E) = 12;
+-    *(unsigned char**)(g_renderer_obj + 0x4B8) = &g_themes[0][0];
+-    memset(g_themes, 0, sizeof(g_themes));
+-    *(long*)(g_themes[0] + 0x30) = 3;                 // index 0 is wet: a missing `> 0` test would report water
+-    *(long*)(g_themes[2] + 0x30) = 1;                 // 2 = lake
+-    *(long*)(g_themes[5] + 0x30) = 8;                 // 5 = ice
+-    // 1, 3, 4 dry
+-    Case("none", 0, 2, 2, 3, 4, false, 3, 1);
+-    Case("neg", -2, 2, 2, 3, 4, false, 3, 1);
+-    Case("l0", 2, 1, 1, 3, 4, true, 3, 1);
+-    Case("l1", 1, 5, 3, 3, 4, true, 3, 2);
+-    Case("l1stop", 1, 0, 2, 3, 4, false, 3, 2);
+-    Case("l2", 1, 3, 2, 3, 4, true, 3, 3);
+-    Case("l2stop", 3, 4, 0, 3, 4, false, 3, 3);
+-    Case("dry", 1, 3, 4, 3, 4, false, 3, 3);
+-    Case("clamp_hi", 2, 0, 0, 25, 4, true, 9, 1);     // off-map: no neighbour map, x clamped to MapWidth - 1
+-    Case("clamp_lo", 1, 2, 0, -3, 30, true, 0, 2);
+-    if (g_last_y != 11) g_fail = 1;
+-    if (g_fail) { printf("00b40260_TEST FAIL\n"); return 1; }
+-    printf("00b40260_TEST PASS\n");
+-    return 0;
+-}
+\ No newline at end of file
++    struct Case { long T0, T1, T2; bool Want; long Themes, Lookups; };
++    static const Case cases[] = {
++        { 0, 103, 103, false, 1, 0 }, { -2, 103, 103, false, 1, 0 }, { 103, 101, 101, true, 1, 1 }, { 101, 105, 102, true, 2, 2 }, { 101, 0, 103, false, 2, 1 },
++        { 101, 102, 104, true, 3, 3 }, { 101, 102, 0, false, 3, 2 }, { 101, 102, 101, false, 3, 3 }, { 106, 0, 0, true, 1, 1 }, { 107, 0, 0, false, 2, 1 }
++    };
++    SetUp(0); SetThemes();
++    for (int i = 0; i < (int)(sizeof cases / sizeof cases[0]); ++i) {
++        const Case& c = cases[i]; Cell& cell = g_games[1].Cells[4][3]; cell.Theme[0] = c.T0; cell.Theme[1] = c.T1; cell.Theme[2] = c.T2; cell.Theme[3] = 103; cell.Blend[0] = cell.Blend[1] = 85; Clear();
++        if (Fast(&g_maps[1], 0, 3, 4) != c.Want || g_games[1].Themes != c.Themes || g_lookups != c.Lookups) { std::printf("case %d: themes %ld lookups %ld\n", i, g_games[1].Themes, g_lookups); ++g_bad; }
++    }
++    Fill(5000, 35); SetThemes();
++    for (int v = 0; v < kVariants; ++v) { SetUp(v); for (int m = 1; m < 5; ++m) for (int i = 0; i < kCount; ++i) for (int j = 0; j < kCount; ++j) {
++        const Map* map = &g_maps[m]; long x = kCells[i], y = kCells[j]; Clear();
++        if (Fast(map, 0, x, y) != TypeOf(map, x, y)) Bad("water", x, y);
++    } }
++    if (g_bad) { std::printf("00b40260_TEST FAIL\n"); return 1; }
++    std::printf("00b40260_TEST PASS\n"); return 0;
++}
+diff --git a/rebuild/tests/00/b4/CEngineMap_PeekWaterType_00b40670_test.cpp b/rebuild/tests/00/b4/CEngineMap_PeekWaterType_00b40670_test.cpp
+index 0960124..55fdb5f 100644
+--- a/rebuild/tests/00/b4/CEngineMap_PeekWaterType_00b40670_test.cpp
++++ b/rebuild/tests/00/b4/CEngineMap_PeekWaterType_00b40670_test.cpp
+@@ -1,379 +1,147 @@
+-#include <stdio.h>
+-#include <stdlib.h>
+-
+-// Ego_r and FableWin define the same values, including DUMMY_SHORE_POINT = 7.
+-enum EWaterType {
+-    WATER_TYPE_NULL = 0,
+-    WATER_TYPE_LAKE,
+-    WATER_TYPE_RIVER,
+-    WATER_TYPE_SEA,
+-    WATER_TYPE_REFLECTIVE_SEA,
+-    WATER_TYPE_NON_REFLECTIVE_SEA,
+-    WATER_TYPE_OLD,
+-    WATER_TYPE_DUMMY_SHORE_POINT,
+-    WATER_TYPE_ICE,
+-    WATER_TYPE_COUNT
+-};
+-typedef char ConfirmDummyShorePoint[WATER_TYPE_DUMMY_SHORE_POINT == 7 ? 1 : -1];
+-
+-struct CIDrawMap;
+-struct CEngineWorldMap;
+-struct CDefinitionManager;
+-struct CEngineLandscapeRenderer;
+-
+-struct Trace {
+-    const CIDrawMap* draw;
+-    const CEngineWorldMap* world;
+-    const CDefinitionManager* definition;
+-    const CEngineLandscapeRenderer* renderer;
+-    long world_x, world_y, draw_x, draw_y;
+-    int draw_calls, world_calls, definition_calls, theme_calls;
+-    long definitions[3];
+-    unsigned long theme_indices[6];
++// Behaviour test for 0x00B40670, CEngineMap::PeekWaterType. It links the row's object.
++// All thousand sets of three water types with each layer absent, without a class, or present, theme 0 without and with a type; then twelve arrangements of four maps with 361 cells each. The first real
++// type wins; "none" and the shore dummy (7) let the next layer speak; a third layer counts only behind a second one with a type. Three themes and three classes are asked.
++#include <cstdio>
++#include <cstdlib>
++#include <cstring>
++
++#pragma comment(linker, "/alternatename:@Type@16=?PeekWaterType@CEngineMap@@QBE?AW4EWaterType@@JJ@Z")
++#pragma comment(linker, "/alternatename:?GetDefClassIndexFromGlobalIndex@CDefinitionManager@@QBEJJ@Z=@ClassIndex@12")
++
++extern "C" long __fastcall Type(const void* map, int, long x, long y);
++static int g_bad;
++static void Bad(const char* what, long a, long b) { if (g_bad++ < 12) std::printf("%s (%ld, %ld)\n", what, a, b); }
++static bool Near(double a, double b, double limit) { double d = a > b ? a - b : b - a; double m = b < 0 ? -b : b; return d <= limit * (1.0 + m); }
++static unsigned long g_seed = 1;
++static long Next(long n) { g_seed = g_seed * 1103515245UL + 12345UL; return (long)((g_seed >> 16) & 0x7fff) % n; }
++
++// Four maps on a 3 x 2 grid of 32 x 32 cells whose corner is world cell (64, 96): 1 | 2 | none over 3 | 4 | none.
++class CEngineWorldMap; class CDefinitionManager; class CEngineLandscapeRenderer;
++namespace NEngineInternal { CEngineWorldMap* GPEngineWorldMap; const CDefinitionManager* GPDefinitionManager; CEngineLandscapeRenderer* GPLandscapeRenderer; }
++struct Cell { long Height256; long Theme[6]; unsigned char Blend[6]; };          // Height256: 256ths
++struct Game {                                                                  // the object behind the map's draw interface, slots 0 to 9
++    virtual void Slot0() const { Bad("slot 0", 0, 0); }
++    virtual void Slot1() const { Bad("slot 1", 0, 0); }
++    virtual void Slot2() const { Bad("slot 2", 0, 0); }
++    virtual void Slot3() const { Bad("slot 3", 0, 0); }
++    virtual void Slot4() const { Bad("slot 4", 0, 0); }
++    virtual float BlockSizeZ(unsigned long x, unsigned long y, float scale) const { ++Heights; return (float)At((long)x, (long)y).Height256 / 256.0f * scale; }
++    virtual long ThemeAt(long x, long y, long layer) const { ++Themes; Layer = layer; return At(x, y).Theme[layer]; }
++    virtual unsigned char BlendAt(long x, long y, long layer) const { ++Blends; Layer = layer; return At(x, y).Blend[layer]; }
++    virtual void Slot8() const { Bad("slot 8", 0, 0); }
++    virtual void Slot9() const { Bad("slot 9", 0, 0); }
++    const Cell& At(long x, long y) const { if (x < 0 || y < 0 || x >= Width || y >= Height) { Bad("cell off the map", x, y); return Cells[0][0]; } return Cells[y][x]; }
++    long Width, Height; mutable long Heights, Themes, Blends, Layer; Cell Cells[33][33];
+ };
+-
+-static Trace trace;
+-static const char* current_scene;
+-static int current_type[3], current_presence[3], current_world;
+-
+-static void Require(bool condition, const char* description)
++struct Map { void* Skip0[2]; Game* GameMap; unsigned char Skip1[0x50]; unsigned short Width, Height, WorldX, WorldY; unsigned char Skip2[0x3c]; };
++struct World { void* Skip[3]; short* Grid; long ArrayWidth, ArrayHeight, OffsetX, OffsetY; Map** First; Map** Last; Map** End; };
++struct Theme { unsigned char Skip[0x30]; long WaterType; float WaterHeight; };
++static Game g_games[5]; static Map g_maps[5]; static Map* g_list[5]; static short g_grid[6]; static World g_world; static Theme g_themes[16];
++static unsigned long g_renderer[0x500 / 4]; static unsigned long g_definitions[4]; static long g_lookups;
++extern "C" long __fastcall ClassIndex(const void* self, int, long id) { if (self != g_definitions) Bad("definition manager", id, 0); ++g_lookups; return id > 0 ? id - 100 : 0; }
++
++static void SetUp(int variant)
+ {
+-    if (!condition) {
+-        fprintf(stderr, "%s world=%d types=%d/%d/%d IDs=%d/%d/%d: %s\n", current_scene,
+-            current_world, current_type[0], current_type[1], current_type[2],
+-            current_presence[0], current_presence[1], current_presence[2], description);
+-        exit(1);
+-    }
+-}
+-
+-struct CIDrawMap {
+-    long layer[3];
+-    long DrawGetEngineThemeAt(long x, long y, long layer_index) const
+-    {
+-        Require(this == trace.draw, "draw map receiver");
+-        Require(trace.definition_calls == 0 && layer_index == trace.draw_calls && layer_index < 3, "draw layer order");
+-        Require(x == trace.draw_x && y == trace.draw_y, "draw coordinates");
+-        ++trace.draw_calls;
+-        return layer[layer_index];
+-    }
+-};
+-
+-struct CEngineMap {
+-    long Width, Height, WorldX, WorldY;
+-    CIDrawMap* GameMap;
+-    long PeekWidth() const { return Width; }
+-    long PeekHeight() const { return Height; }
+-    long PeekWorldX() const { return WorldX; }
+-    long PeekWorldY() const { return WorldY; }
+-    bool MapHasDataAtPoint(long x, long y) const
+-    {
+-        return x < Width && y < Height && x >= 0 && y >= 0 && GameMap;
++    static const short grid[6] = { 1, 2, 0, 3, 4, -1 };
++    for (int i = 0; i < 6; ++i) g_grid[i] = grid[i];
++    for (int m = 1; m < 5; ++m) {
++        g_maps[m].GameMap = &g_games[m]; g_maps[m].Width = g_maps[m].Height = 32; g_maps[m].WorldX = (unsigned short)(m & 1 ? 64 : 96); g_maps[m].WorldY = (unsigned short)(m < 3 ? 96 : 128); g_list[m] = &g_maps[m];
+     }
+-    long PeekThemeId(long xp, long yp, long level) const;
+-    EWaterType PeekWaterType(long, long) const;
+-};
+-
+-struct CEngineWorldMap {
+-    long MapOffsetX, MapOffsetY, MapArrayWidth, MapArrayHeight;
+-    short Map[6];
+-    CEngineMap* MapList[3];
+-    CEngineMap* GetMap(long world_x, long world_y) const
+-    {
+-        Require(this == trace.world, "GPEngineWorldMap receiver");
+-        Require(trace.definition_calls == 0 && trace.world_calls < 3, "world lookup order");
+-        Require(world_x == trace.world_x && world_y == trace.world_y, "unadjusted world coordinates");
+-        ++trace.world_calls;
+-        world_x -= MapOffsetX;
+-        world_y -= MapOffsetY;
+-        if (world_x >= 0 && world_y >= 0) {
+-            if (world_x < MapArrayWidth * 32 && world_y < MapArrayHeight * 32) {
+-                const long index = Map[(world_x >> 5) + (world_y >> 5) * MapArrayWidth];
+-                return index > 0 ? MapList[index] : 0;
+-            }
+-        }
+-        return 0;
+-    }
+-};
+-
+-struct CDefinitionRecord {
+-    long ClassIndex;
+-};
+-
+-struct CDefinitionManager {
+-    const CDefinitionRecord* definitions[55];
+-    long GetDefClassIndexFromGlobalIndex(long global_id) const
+-    {
+-        Require(this == trace.definition, "GPDefinitionManager receiver");
+-        Require(trace.definition_calls < 3 && global_id == trace.definitions[trace.definition_calls], "definition lookup value or order");
 -        Require(global_id >= 0 && global_id < 55 && definitions[global_id], "invalid test definition ID");
 -        ++trace.definition_calls;
 -        return definitions[global_id]->ClassIndex;
@@ -2662,160 +2866,3 @@ index e2d4650..711de3c 100644
 -FABLE_STATIC_ASSERT(offsetof(CEngineWeatherRenderer, EnableSnowColours) == 0x12fd);
 -FABLE_STATIC_ASSERT(offsetof(CEngineWeatherRenderer, DrawMaskSphere) == 0x12fe);
 -FABLE_STATIC_ASSERT(offsetof(CEngineWeatherRenderer, DrawMaskBox) == 0x12ff);
--FABLE_STATIC_ASSERT(offsetof(CEngineWeatherRenderer, EnableDebugSpheres) == 0x1300);
--FABLE_STATIC_ASSERT(offsetof(CEngineWeatherRenderer, HideCameraClippedSpheres) == 0x1301);
--FABLE_STATIC_ASSERT(offsetof(CEngineWeatherRenderer, HideBSClippedSpheres) == 0x1302);
--FABLE_STATIC_ASSERT(offsetof(CEngineWeatherRenderer, HideBBClippedSpheres) == 0x1303);
--FABLE_STATIC_ASSERT(offsetof(CEngineWeatherRenderer, DebugSphereColour1) == 0x1304);
--FABLE_STATIC_ASSERT(offsetof(CEngineWeatherRenderer, DebugSphereColour2) == 0x1308);
--FABLE_STATIC_ASSERT(offsetof(CEngineWeatherRenderer, DebugSphereColour3) == 0x130c);
--FABLE_STATIC_ASSERT(offsetof(CEngineWeatherRenderer, DebugSphereColour4) == 0x1310);
--FABLE_STATIC_ASSERT(offsetof(CEngineWeatherRenderer, EnableDebugBoxes) == 0x1314);
--FABLE_STATIC_ASSERT(offsetof(CEngineWeatherRenderer, HideCameraClippedBoxes) == 0x1315);
--FABLE_STATIC_ASSERT(offsetof(CEngineWeatherRenderer, HideBSClippedBoxes) == 0x1316);
--FABLE_STATIC_ASSERT(offsetof(CEngineWeatherRenderer, HideBBClippedBoxes) == 0x1317);
--FABLE_STATIC_ASSERT(offsetof(CEngineWeatherRenderer, DebugBoxColour1) == 0x1318);
--FABLE_STATIC_ASSERT(offsetof(CEngineWeatherRenderer, DebugBoxColour2) == 0x131c);
--FABLE_STATIC_ASSERT(offsetof(CEngineWeatherRenderer, DebugBoxColour3) == 0x1320);
--FABLE_STATIC_ASSERT(offsetof(CEngineWeatherRenderer, DebugBoxColour4) == 0x1324);
--
--#endif // FABLE_ENGINE_CENGINEWEATHERRENDERER_H
--
--#ifndef FABLE_ENGINE_CENGINECAMERA_H
--#define FABLE_ENGINE_CENGINECAMERA_H
--// GENERATED by tools/decomp_pipeline/gen_class_headers.py -- do not edit by hand.
--// Donor: Ego_r.pdb (ghidra_out/struct_layouts_egor.tsv) sizeof CEngineCamera = 0x228.
--// Retail evidence: 0 trusted landed function(s); reconciliation clean.
--// Members are original Lionhead names; `_pad_*` are unnamed bytes; opaque
--// `unsigned char X[N]` members carry their real (composite/template) type in a comment.
--#include <stddef.h>
--
--
--class C2DBoxF;
--class CCamera;
--
--#pragma pack(push, 1)
--class CEngineCamera { public:
--    void*         __vftable;                                 // +0x00 vptr, or first dword of a flattened base subobject
--    unsigned char _pad_0x04[0x4];                            // +0x04
--    unsigned char _pad_0x08[0x4];                            // +0x08
--    CCamera*      GameCamera;                                // +0x0c
--    C2DBoxF*      GameWindow;                                // +0x10
--    unsigned char CameraDesc[0x6c];                          // +0x14 CEngineCameraDesc
--    unsigned char ViewTransform[0x30];                       // +0x80 CMatrix3x4
--    float         WindowWidth;                               // +0xb0
--    float         WindowHeight;                              // +0xb4
--    float         HalfWindowWidth;                           // +0xb8
--    float         HalfWindowHeight;                          // +0xbc
--    float         OneOverHalfWindowWidth;                    // +0xc0
--    float         OneOverHalfWindowHeight;                   // +0xc4
--    float         WindowCenterX;                             // +0xc8
--    float         WindowCenterY;                             // +0xcc
--    float         AspectRatio;                               // +0xd0
--    float         HomogenousViewScaleX;                      // +0xd4
--    float         HomogenousViewScaleY;                      // +0xd8
--    float         ZBufferFactor;                             // +0xdc
--    float         ZBufferOffset;                             // +0xe0
--    unsigned char InverseViewTransform[0x30];                // +0xe4 CMatrix3x4
--    unsigned char NoScaleViewTransform[0x30];                // +0x114 CMatrix3x4
--    unsigned char InverseNoScaleViewTransform[0x30];         // +0x144 CMatrix3x4
--    unsigned char ProjectionTransform[0x40];                 // +0x174 CMatrix4x4
--    float         LookVector_X;                              // +0x1b4 C3DVector::X
--    float         LookVector_Y;                              // +0x1b8 C3DVector::Y
--    float         LookVector_Z;                              // +0x1bc C3DVector::Z
--    unsigned char FrustrumPlanes[0x40];                      // +0x1c0 CPlane[4]
--    long          ConsoleOverrideViewPortWidth;              // +0x200
--    long          ConsoleOverrideViewPortHeight;             // +0x204
--    unsigned char DebugScript[0x10];                         // +0x208 CArray<CEngineCamera::CDebugScriptElement>
--    long          CurrentDebugScriptElement;                 // +0x218
--    bool          DebugScriptRunning;                        // +0x21c
--    unsigned char _pad_0x21d[0x3];                           // +0x21d
--    double        DebugScriptElementStartTime;               // +0x220
--};
--#pragma pack(pop)
--
--FABLE_STATIC_ASSERT(sizeof(CEngineCamera) == 0x228);
--FABLE_STATIC_ASSERT(offsetof(CEngineCamera, __vftable) == 0x0);
--FABLE_STATIC_ASSERT(offsetof(CEngineCamera, GameCamera) == 0xc);
--FABLE_STATIC_ASSERT(offsetof(CEngineCamera, GameWindow) == 0x10);
--FABLE_STATIC_ASSERT(offsetof(CEngineCamera, CameraDesc) == 0x14);
--FABLE_STATIC_ASSERT(offsetof(CEngineCamera, ViewTransform) == 0x80);
--FABLE_STATIC_ASSERT(offsetof(CEngineCamera, WindowWidth) == 0xb0);
--FABLE_STATIC_ASSERT(offsetof(CEngineCamera, WindowHeight) == 0xb4);
--FABLE_STATIC_ASSERT(offsetof(CEngineCamera, HalfWindowWidth) == 0xb8);
--FABLE_STATIC_ASSERT(offsetof(CEngineCamera, HalfWindowHeight) == 0xbc);
--FABLE_STATIC_ASSERT(offsetof(CEngineCamera, OneOverHalfWindowWidth) == 0xc0);
--FABLE_STATIC_ASSERT(offsetof(CEngineCamera, OneOverHalfWindowHeight) == 0xc4);
--FABLE_STATIC_ASSERT(offsetof(CEngineCamera, WindowCenterX) == 0xc8);
--FABLE_STATIC_ASSERT(offsetof(CEngineCamera, WindowCenterY) == 0xcc);
--FABLE_STATIC_ASSERT(offsetof(CEngineCamera, AspectRatio) == 0xd0);
--FABLE_STATIC_ASSERT(offsetof(CEngineCamera, HomogenousViewScaleX) == 0xd4);
--FABLE_STATIC_ASSERT(offsetof(CEngineCamera, HomogenousViewScaleY) == 0xd8);
--FABLE_STATIC_ASSERT(offsetof(CEngineCamera, ZBufferFactor) == 0xdc);
--FABLE_STATIC_ASSERT(offsetof(CEngineCamera, ZBufferOffset) == 0xe0);
--FABLE_STATIC_ASSERT(offsetof(CEngineCamera, InverseViewTransform) == 0xe4);
--FABLE_STATIC_ASSERT(offsetof(CEngineCamera, NoScaleViewTransform) == 0x114);
--FABLE_STATIC_ASSERT(offsetof(CEngineCamera, InverseNoScaleViewTransform) == 0x144);
--FABLE_STATIC_ASSERT(offsetof(CEngineCamera, ProjectionTransform) == 0x174);
--FABLE_STATIC_ASSERT(offsetof(CEngineCamera, LookVector_X) == 0x1b4);
--FABLE_STATIC_ASSERT(offsetof(CEngineCamera, LookVector_Y) == 0x1b8);
--FABLE_STATIC_ASSERT(offsetof(CEngineCamera, LookVector_Z) == 0x1bc);
--FABLE_STATIC_ASSERT(offsetof(CEngineCamera, FrustrumPlanes) == 0x1c0);
--FABLE_STATIC_ASSERT(offsetof(CEngineCamera, ConsoleOverrideViewPortWidth) == 0x200);
--FABLE_STATIC_ASSERT(offsetof(CEngineCamera, ConsoleOverrideViewPortHeight) == 0x204);
--FABLE_STATIC_ASSERT(offsetof(CEngineCamera, DebugScript) == 0x208);
--FABLE_STATIC_ASSERT(offsetof(CEngineCamera, CurrentDebugScriptElement) == 0x218);
--FABLE_STATIC_ASSERT(offsetof(CEngineCamera, DebugScriptRunning) == 0x21c);
--FABLE_STATIC_ASSERT(offsetof(CEngineCamera, DebugScriptElementStartTime) == 0x220);
--
--#endif // FABLE_ENGINE_CENGINECAMERA_H
--
--#include <math.h>
--struct CWeatherVector {float X,Y,Z;};
--struct CWeatherMatrix {float XX,XY,XZ,YX,YY,YZ,ZX,ZY,ZZ,PX,PY,PZ;};
--struct CWeatherCameraMethods:CEngineCamera {
-- bool ClipBox(const CWeatherMatrix&)const; //00b30610
-- const CWeatherVector& Position()const{return *reinterpret_cast<const CWeatherVector*>(CameraDesc+64);}
--};
--extern CWeatherCameraMethods* gWeatherCamera; //01436ea0
--struct CWeatherRendererMethods:CEngineWeatherRenderer {
-- int ClipBoxToCamera(const CWeatherVector&,float);
-- const CWeatherVector& Span()const{return *reinterpret_cast<const CWeatherVector*>(Settings+192);}
--};
--#define WEATHER_MIN(a,b) ((a)<(b)?(a):(b))
--int CWeatherRendererMethods::ClipBoxToCamera(const CWeatherVector& p,float range){
-- CWeatherCameraMethods* camera=gWeatherCamera;
-- float radius=WEATHER_MIN(WEATHER_MIN(Span().X,Span().Y),Span().Z);
-- float x=camera->Position().X-p.X,y=camera->Position().Y-p.Y,z=camera->Position().Z-p.Z;
-- float squared=y*y;squared+=z*z;squared+=x*x;
-- if(sqrt(squared)-radius<=range){
-- CWeatherMatrix m;
-- m.XX=Span().X;m.YY=Span().Y;m.ZZ=Span().Z;
-- m.XY=0;m.XZ=0;m.YX=0;m.YZ=0;m.ZX=0;m.ZY=0;
-- m.PX=p.X;m.PY=p.Y;m.PZ=p.Z;
-- if(camera->ClipBox(m))return 0;
-- }
-- return 1;
-+#pragma comment(linker, "/alternatename:@ToCamera@16=?ClipBoxToCamera@CEngineWeatherRenderer@@ABE?AW4EWeatherBoxVisible@1@ABVC3DVector@@M@Z")
-+#pragma comment(linker, "/alternatename:?ClipBox@CEngineCamera@@QBE_NABVCMatrix3x4@@@Z=@ClipBox@12")
-+#pragma comment(linker, "/alternatename:?ListInsert@CResource@@AAEXPAV1@0@Z=_Unexpected")
-+#pragma comment(linker, "/alternatename:?ListRemove@CResource@@AAEXXZ=_Unexpected")
-+#pragma comment(linker, "/alternatename:?StateManager@CRenderStateCaptureBlock@@0PAVCRenderStateManager@@A=_Unexpected")
-+#pragma comment(linker, "/alternatename:?RestoreCaptureBlock@CRenderStateManager@@QAEXXZ=_Unexpected")
-+#pragma comment(linker, "/alternatename:?GetBoxBoundingSphereRadiusSquared@CEngineWeatherRenderer@@ABEMXZ=_Unexpected")
-+#pragma comment(linker, "/alternatename:?SetUserVertexShaderConstant@CShaderRenderManager@@QAEXKABVC3DVector@@M@Z=_Unexpected")
-+#pragma comment(linker, "/alternatename:?SetUserVertexShaderConstant@CShaderRenderManager@@QAEXKMMMM@Z=_Unexpected")
-+#pragma comment(linker, "/alternatename:?GPShaderRenderManager@NEngineInternal@@3PAVCShaderRenderManager@@A=_Unexpected")
-+#pragma comment(linker, "/alternatename:_malloc=_Unexpected")
-+#pragma comment(linker, "/alternatename:?Uninitialise@CGraphicFrameData@@QAEXXZ=_Unexpected")
-+#pragma comment(linker, "/alternatename:?GPEngineWorldMap@NEngineInternal@@3PAVCEngineWorldMap@@A=_Unexpected")
-+#pragma comment(linker, "/alternatename:?InternalGetFrameForcedLoading@CGraphicInfoFrame@@ABE_NK@Z=_Unexpected")
-+#pragma comment(linker, "/alternatename:??0CFrameData@CGraphicInfoFrame@@QAE@PBV1@@Z=_Unexpected")
-+#pragma comment(linker, "/alternatename:?BeginLoading@CFrameData@CGraphicInfoFrame@@QAEXKK@Z=_Unexpected")
-+#pragma comment(linker, "/alternatename:?RenderRainBox@CEngineWeatherRenderer@@AAEXABVC3DVector@@@Z=_Unexpected")
-+#pragma comment(linker, "/alternatename:?ApplyVertexShader@CShaderRenderManager@@QAEXABVCVertexShader@@_N@Z=_Unexpected")
-+#pragma comment(linker, "/alternatename:?ApplyPixelShader@CShaderRenderManager@@QAEXABVCPixelShader@@@Z=_Unexpected")
-+#pragma comment(linker, "/alternatename:?GPRenderManager@NEngineInternal@@3PAVCRenderManager@@A=_Unexpected")
-+#pragma comment(linker, "/alternatename:?GetVolumeTexture@CGraphicInfo@@QBE_NPAPAVCVolumeTexture@@K@Z=_Unexpected")
-+#pragma comment(linker, "/alternatename:?GPEnvironmentDef@NEngineInternal@@3PBVCEnvironmentDef@@B=_Unexpected")
-+#pragma comment(linker, "/alternatename:?GPResourceManager@NEngineInternal@@3PAVCEngineResourceManager@@A=_Unexpected")
