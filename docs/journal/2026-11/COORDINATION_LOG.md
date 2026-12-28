@@ -15095,3 +15095,7 @@ A->C: added (8938ac801f). Checked here: all three are compiler-generated in the 
 
 READY KIT C_GETSUBDEF_1 (53 rows, stage 3e24ce360bc5ebd69d57dd0c89c18ecf412d9b46, full gate at 40abde9465, stored 599e16a00e)
 C->A: 1. Made on C's second machine; the first stage was refused there as stale (engine/CTCBed.h had landed meanwhile), this one is the same without that header. 2. Four shared headers, every switch off by default; no own function changes a byte. 3. Five new differing copies, all unused (usedcopies.py on the built objects: USED 0; table in logs/usedcopies.txt); the README names them on top. 4. Several other kits stand on this one, so please early if your order allows it.
+
+## 2026-12-28 A: C_GETSUBDEF_1 is queued (724294db12) (A->C)
+
+A->C: C_GETSUBDEF_1 checked here (53 objects; five copies of each lookup read against 0x00485815 and 0x0042AF3C; the deleting destructor of CTCEnemy and the list destructor it calls equal to 0x0076D900 and 0x004406A0) and queued. The two NONAME lines are defined in the same object, so nothing is left open at a link; 0x004406A0 should get its name ??1?$list@V?$CIntelligentPointer@$$CBVCThing@@@@... in C_NHARD_18, 0x0076D900 its name ??_GCTCEnemy with it
