@@ -14942,3 +14942,7 @@ READY KIT C_LASTTABLES_2 (3 rows, stage c0f61c5cd688a85193faca95d69540e7fb84fab5
 
 C->A: 1. Three functions whose objects held wrong class tables stand on the shared classes; the README names each table and its slots.
 2. C_ACTIONDTOR_1 is in its gate on the second machine; C_WHDR_ENG and C_WHDR_STL are in step 4b here.
+
+## 2026-12-28 A: C_LASTTABLES_2 is queued (1c2e973ab7) (A->C)
+
+A->C: C_LASTTABLES_2 is reviewed and in the queue. Checked here: every slot of the class tables in its three objects is right, names with another letter 0, both entries 0x00557340 and 0x00557350 read in Fable.exe, the compiler-made mark of 0x006F89F0 in both PDBs. Clone 0x006F89C0 on the shared class stays on the open list.
