@@ -25,7 +25,6 @@
 #pragma comment(linker, "/alternatename:?Get@CGameDefinitionManager@@SIAAV1@XZ=@GetManager@0")
 #pragma comment(linker, "/alternatename:?PGuiDef@CPlayerGui@@0V?$CDefPointer@$$CBVCPlayerGuiDef@@@@A=_g_guiDef")
 #pragma comment(linker, "/alternatename:?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ=_Unexpected")
-#pragma comment(linker, "/alternatename:_strncmp=_Unexpected")
 #pragma comment(linker, "/alternatename:?resize@?$vector@MV?$allocator@M@std@@@std@@QAEXIABM@Z=_Unexpected")
 #pragma comment(linker, "/alternatename:?Clear@CDrawQuestInfo@NPlayerGui@@QAEXXZ=_Unexpected")
 #pragma comment(linker, "/alternatename:?Clear@CSubtitleRenderer@@QAEX_N@Z=_Unexpected")
@@ -48,6 +47,8 @@
 #pragma comment(linker, "/alternatename:?ClearGui@CPlayerGui@@QAEXXZ=_Unexpected")
 
 extern "C" void Unexpected() { std::printf("FAIL unexpected call\n"); std::exit(2); }
+// The C library has these functions too, and its own definition wins over an alternate name, so the test defines them.
+extern "C" int __cdecl strncmp(const char*, const char*, size_t) { Unexpected(); return 0; }
 struct Data { const char* Chars; long Length; };
 struct Area { float Left, Top, Right, Bottom; };
 struct Node { Node* Next; Node* Previous; Data* Text; long Frames, Characters, Lines; };

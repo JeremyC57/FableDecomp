@@ -946,3 +946,18 @@ RULE (main, 27 Dec): tests ask nothing of freed memory (_msize or content of a f
 - 23:45:35 CPPFORM rd.py written; remains: chain after C_SHARED_1B landed (header anew from HEAD: 2 edits, see mk in transcript; inc/ has draft)
 - C_ANIMENTRY_1 queued by A (9ca7f29e15). Next touch: 005dcf70 long loop line; comment of 00471a09: both PDB class records DO have operator= (marked compiler-made)
 - 23:52:02 FILLINSERT GO STOP twoname; twoname.py now compiles outside callers with kit headers (backup .b1227); asked main: claim 00f28100 (e/00f28100.cpp ready, equal), SCENEGRID's six rows into FILLINSERT (r/C_SCENEGRID_1 e/ b/ et/ ctl), TWONAME_OK line 00442770. WAIT
+- 23:52:43 C_TESTS_3 sha d58a772a16 sent; WAIT accepted -> gate.sh
+- 23:52:57 main YES: 00f28100 claimed; six SCENEGRID rows into C_FILLINSERT_1 (27 rows; C_SCENEGRID_1 ends as own kit); TWONAME_OK line 00442770 (README reason: folding? CHECK both spellings in PDBs); four IAE delete lines named in README; newspell line for 00b97e90 out if not needed
+- 23:54:22 C_TESTS_3 ACCEPTED, gate started. 0070e8b0 spelling to look up when 0077d190/007f8e20 are touched. FILLINSERT: 00442770 is vector<float>::resize (equal, claim asked, no list line; no ICF in Fable.exe). CONSOLE: prekit.ok 2 lines asked. MISSROWS: census gap, wait for main's word
+- 23:55:19 gate C_TESTS_3 STOPPED census gap; wait for main's word
+- 23:56:05 census full; main YES: 00442770 claimed (28 rows; bindings lines _M_fill_insert<uint> 00441020 and CNativeVector12 go), prekit.ok CONSOLE written, gate C_TESTS_3 restarted, queued CONSOLE MISSROWS
+- 00:07:29 C_TESTS_3 gate PASSED (9585fb8450). C_ANIMENTRY_1 LANDED 43cd94fe35. CONSOLE, MISSROWS queued again. FILLINSERT chain: test 00b95f60 FAIL in ktest, look
+- 00:10:13 C_TESTS_3 stored 35735d5082. C_NEWROWS_1 landed cb6a03c93c = pattern for MISSROWS NEW_ROWS.tsv. FILLINSERT: 00b95f60 test prints PASS_00b95f60 now
+- 00:10:43 MISSROWS GO STOP joins: asked main to claim 12 includers of 00a5c570 (26 rows then); preparing e/ + in.txt.26
+- 00:11:11 main claimed the 12: MISSROWS 26 rows, chain started
+- 00:12:02 FILLINSERT queued (rehd done, test 00b95f60 cured; hdreqd of its chain still runs, read r/C_FILLINSERT_1/chain.out)
+- 00:13:37 SPARE TIME after the three kits (main YES): flag trial 00deb000, release 006E7AB0 visible, /d2inlT 1..800 and /d2inlS 1..200 (202 values of D1), success only 636/66/87 all equal in one object; print sizes at each change; scanner must find the function at every value; stop after 1 h or sweep; failure -> note beside (a),(b). NOT 00d29db0 00d2a180 00ef3f00; 00f051d0 done (off list); 00d732f0+5 wait for the result; 00919a40 rests.
+- MISSROWS tests 00a4c1c0 00a5c5e0 TCC_FAIL in the chain at load 14: run again
+- 00:21:05 CONSOLE PRE6 OK, shaseq 13 started
+- 00:21:51 MISSROWS 14/14 tests PASS (first misses: test includes 00a25970's test, not in the sparse tree; the other = time limit at load 18). NOTE: ktest in wt_cb2_h needs rebuild/tests/00/a2/..00a25970_test.cpp
+- 00:22:36 CONSOLE sha f1e1c3c8e8 sent; WAIT accepted -> gate.sh C_CONSOLE_1

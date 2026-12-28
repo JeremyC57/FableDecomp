@@ -1,0 +1,12 @@
+action	symbol	target	witness	note
+delete	?AddCommandLineToHistory@CConsole_Retail@@QAEXABVCConsoleCommandLine@@@Z	009eaf80	009eb260	respell_batch C_CONSOLE_1: every binder of this spelling is respelt (009eb260)
+delete	?ResetHistory@CConsole@@AAEXXZ	009eac80	009eaf80	respell_batch C_CONSOLE_1: every binder of this spelling is respelt (009eaf80)
+delete	?find@CInputMap@@QAEPAUSInputNode@@ABVCCharString@@@Z	009eed20	009eb220	respell_batch C_CONSOLE_1: every binder of this spelling is respelt (009eb220,009eb430)
+add	?Reset@CConsoleCommandLine@@AAEXXZ	009ea4f0	009ea4f0	respell_batch C_CONSOLE_1: the PDB spelling, bound by 009ea4f0
+add	?ResetCommandLineBuffers@CConsole@@AAEXXZ	009ea5a0	009ea5a0	respell_batch C_CONSOLE_1: the PDB spelling, bound by 009ea5a0
+add	?PrevInHistory@CConsole@@AAEXXZ	009ea980	009ea980	respell_batch C_CONSOLE_1: the PDB spelling, bound by 009ea980
+add	?NextInHistory@CConsole@@AAEXXZ	009ea9e0	009ea9e0	respell_batch C_CONSOLE_1: the PDB spelling, bound by 009ea9e0
+add	?SetHistoryMode@CConsole@@AAEXXZ	009eab80	009eab80	respell_batch C_CONSOLE_1: the PDB spelling, bound by 009eab80
+add	?ScrollToHistoryBeginning@CConsole@@AAEXXZ	009eac80	009eac80	respell_batch C_CONSOLE_1: the PDB spelling, bound by 009eac80
+add	?AddCommandLineToHistory@CConsole@@AAEXABVCConsoleCommandLine@@@Z	009eaf80	009eaf80	respell_batch C_CONSOLE_1: the PDB spelling, bound by 009eaf80
+add	??$_M_find@VCCharString@@@?$_Rb_tree@VCCharString@@U?$pair@$$CBVCCharString@@V?$CCountedPointer@VCConsoleInputBase@@@@@std@@U?$_Select1st@U?$pair@$$CBVCCharString@@V?$CCountedPointer@VCConsoleInputBase@@@@@std@@@3@U?$less@VCCharString@@@3@V?$allocator@U?$pair@$$CBVCCharString@@V?$CCountedPointer@VCConsoleInputBase@@@@@std@@@3@@std@@ABEPAU?$_Rb_tree_node@U?$pair@$$CBVCCharString@@V?$CCountedPointer@VCConsoleInputBase@@@@@std@@@1@ABVCCharString@@@Z	009eed20	009eb220	respell_batch C_CONSOLE_1: the PDB spelling, bound by 009eb220

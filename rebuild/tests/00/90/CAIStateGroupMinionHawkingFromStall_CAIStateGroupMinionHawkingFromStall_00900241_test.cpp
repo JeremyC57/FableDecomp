@@ -11,6 +11,8 @@
 static int g_failed = 0;
 #define CHECK(c) do { if (!(c)) { ++g_failed; std::printf("check failed at line %d\n", __LINE__); } } while (0)
 extern "C" void __cdecl Trap() { std::printf("unexpected call\n"); std::exit(1); }                       // every function of a class table that this test must not reach
+// The C library has _purecall too, and its own definition wins over an alternate name, so the test defines it
+extern "C" int __cdecl _purecall() { Trap(); return 0; }
 #pragma comment(linker, "/alternatename:?AllowPriorityOverlap@CAIStateGroupBase@@UAE_NXZ=_Trap")
 #pragma comment(linker, "/alternatename:?Cleanup@CAIStateGroupBase@@MAEXXZ=_Trap")
 #pragma comment(linker, "/alternatename:?GetDebugText@CAIStateGroupBase@@UBEPBVCCharString@@XZ=_Trap")
@@ -23,7 +25,6 @@ extern "C" void __cdecl Trap() { std::printf("unexpected call\n"); std::exit(1);
 #pragma comment(linker, "/alternatename:?IsTimingCritical@CAIStateGroupBase@@UBE_NXZ=_Trap")
 #pragma comment(linker, "/alternatename:?OnActivate@CAIStateGroupBase@@UAEXXZ=_Trap")
 #pragma comment(linker, "/alternatename:?OnReplace@CAIStateGroupBase@@MAEXXZ=_Trap")
-#pragma comment(linker, "/alternatename:__purecall=_Trap")
 static int g_blocks;
 void* __cdecl operator new(unsigned int size) { ++g_blocks; return std::malloc(size); }
 void __cdecl operator delete(void* block) { if (block) { --g_blocks; std::free(block); } }

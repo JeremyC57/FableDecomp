@@ -70,3 +70,4 @@ note: a missing #include makes the wine cl hang (rc 124), it is not a compiler l
 - 0045dd00 + 0045dd05 (COpinionReactionMaskDef Copy/operator=): drafts v12/om/later, tests+controls there; blocked by size_stretch (alignment 16 -> 1, 3 of 10 starts below).
 - 27 Dec: tried HASTC form on the 9 rows: 8 EQUAL, 6 lose the copy; 004a3740 DIFF 8908 v 8948 (cb1tmp/lt)
 - C_LEAFTYPE_1: nothing may move above line 636 of engine/CThing.h (__LINE__, 0x008F18C0)
+- 0064dd9a: later kit; try again once 00518dc0 has landed in its new form (its used copy of 00518dc0 differs at HEAD, new form differs in another way); draft v12/lt/dropped

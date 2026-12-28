@@ -1,0 +1,14 @@
+address	family	kind	side	route	target_spelling	owner_rows	flags
+009ea4f0	CB2	self	self	hand_port	?Reset@CConsoleCommandLine@@AAEXXZ	009ea4f0	
+009ea5a0	CB2	self	self	hand_port	?ResetCommandLineBuffers@CConsole@@AAEXXZ	009ea5a0	
+009ea660	CB2	self	self	hand_port	?RevertToUserEntry@CConsole@@AAEXXZ	009ea660	
+009ea980	CB2	self	self	hand_port	?PrevInHistory@CConsole@@AAEXXZ	009ea980	
+009ea9e0	CB2	self	self	hand_port	?NextInHistory@CConsole@@AAEXXZ	009ea9e0	
+009eab80	CB2	self	self	hand_port	?SetHistoryMode@CConsole@@AAEXXZ	009eab80	
+009eac80	CB2	self	self	hand_port	?ScrollToHistoryBeginning@CConsole@@AAEXXZ	009eac80	
+009eaf80	CB2	self	self	hand_port	?AddCommandLineToHistory@CConsole@@AAEXABVCConsoleCommandLine@@@Z	009eaf80	
+009eb220	CB2	self	self	hand_port	?GetRegisteredConsoleInput@CConsole@@AAEPAVCConsoleInputBase@@ABVCCharString@@@Z	009eb220	
+009eb260	CB2	self	self	hand_port	?SendMessageToUser@CConsole@@QAEXABVCCharString@@@Z	009eb260	
+009eb430	CB2	self	self	hand_port	?RunCommandLine@CConsole@@AAEXXZ	009eb430	
+009eea10	CB2	self	self	hand_port	??0CConsoleCommandLine@@QAE@ABVCCharString@@@Z	009eea10	
+009eed20	CB2	self	self	hand_port	??$_M_find@VCCharString@@@?$_Rb_tree@VCCharString@@U?$pair@$$CBVCCharString@@V?$CCountedPointer@VCConsoleInputBase@@@@@std@@U?$_Select1st@U?$pair@$$CBVCCharString@@V?$CCountedPointer@VCConsoleInputBase@@@@@std@@@3@U?$less@VCCharString@@@3@V?$allocator@U?$pair@$$CBVCCharString@@V?$CCountedPointer@VCConsoleInputBase@@@@@std@@@3@@std@@ABEPAU?$_Rb_tree_node@U?$pair@$$CBVCCharString@@V?$CCountedPointer@VCConsoleInputBase@@@@@std@@@1@ABVCCharString@@@Z	009eed20	

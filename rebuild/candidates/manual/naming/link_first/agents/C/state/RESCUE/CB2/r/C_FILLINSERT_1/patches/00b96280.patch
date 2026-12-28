@@ -1,0 +1,44 @@
+diff --git a/rebuild/src/compiled/00/b9/std_copybackward_00b96280.cpp b/rebuild/src/compiled/00/b9/std_copybackward_00b96280.cpp
+index e2480b3..fada1a0 100644
+--- a/rebuild/src/compiled/00/b9/std_copybackward_00b96280.cpp
++++ b/rebuild/src/compiled/00/b9/std_copybackward_00b96280.cpp
+@@ -1,17 +1,23 @@
+-// std::__copy_backward(first,last,result,tag,distance) -- Assign counted pointers backward with correct ownership.
++// std::__copy_backward(first, last, result, tag, distance) -- assign the counted pointers from first to last, the last one first, so that they end at result
+ // Leaf: ??$__copy_backward@PAV?$CCountedPointer@VCEngineSceneGrid@@@@PAV1@H@std@@YIPAV?$CCountedPointer@VCEngineSceneGrid@@@@PAV1@00ABUrandom_access_iterator_tag@0@PAH@Z
+-// Plan phase 5 (2026-11-05), CCountedPointer wave: the local CCountedPointer / count-block stand-ins replaced by the shared engine/CCountedPointer.h (Ego_r.pdb: CCountedPointer<T> Data +0x0 / Info +0x4; CCPPointerInfo RefCount +0x0 / DeleteFunc +0x4 / Data +0x8).
+-// Flags: /Gr
+-// Identity: Own fill-insert00b97e90/resize00b98170 and CEngineSceneGrid own caller00b949a0 prove original CCountedPointer<CEngineSceneGrid>; same verified type as N060.
+-// Layout: original CCPPointerInfo RefCount0/DeleteFunc4/Data8; wrapper Data0/Info4. Actual callback consumes its pointer in ECX, so fastcall in this TU. Scalar operator delete at BFE9BC releases the control block.
+-#define FABLE_RETAIL_CCOUNTEDPOINTER_RELEASEDATA   // the release copy equals the landed row (CEngineSceneGrid 0x00B953E0)
+-#include <new>
+-#ifndef _MSC_VER
+-#define __fastcall
+-#define __forceinline inline
+-#endif
+-class CEngineSceneGrid;
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00B96280, 119 bytes, fastcall, `ret 0Ch`. STLport 4.6.
++//   The element is that of CEngineSceneMap::GridLevels, a CArray<CCountedPointer<CEngineSceneGrid> > at +0x18 (Ego_r.pdb): CEngineSceneMap::Initialise
++//   0x00B949A0 calls the resize of that array, 0x00B982B0, and it reaches this function through the two-argument resize 0x00B98170.
++// Callers: _M_fill_insert 0x00B97E90 and a call at 0x00B9674C.
++// Callees: operator delete 0x00BFE9BC (the counter of a pointer that was the last one).
++#define FABLE_RETAIL_GROUP_REMAP_PASS29
++#define FABLE_RETAIL_STLP_UNINIT_COPY_FALSE_FASTCALL_PASS26
++#define FABLE_RETAIL_STLP_FILL_FASTCALL
++#define FABLE_RETAIL_STLP_PASS22_COPY_BACKWARD_FASTCALL
++#define FABLE_RETAIL_STLP_RANDOM_ACCESS_COPY_BACKWARD
++#define FABLE_RETAIL_STLP_VECTOR_ALLOCATE_COPY_ORIGINAL_SCOPE_PASS22
++#define FABLE_RETAIL_STLP_DESTROY_AUX_FASTCALL
++#define FABLE_RETAIL_STLP_VECTOR_C
++#define FABLE_RETAIL_CCOUNTEDPOINTER
++#define FABLE_RETAIL_CCOUNTEDPOINTER_RELEASEDATA
++#define FABLE_RETAIL_STLP_VECTOR
+ #include "engine/CCountedPointer.h"
+-namespace std{struct random_access_iterator_tag{random_access_iterator_tag(){}};template<class Input,class Output,class Distance>Output __fastcall __copy_backward(Input first,Input last,Output result,const random_access_iterator_tag&,Distance*){for(Distance count=last-first;count>0;--count)*--result=*--last;return result;}}
+-typedef CCountedPointer<CEngineSceneGrid> Element;
+-template Element* __fastcall std::__copy_backward<Element*,Element*,int>(Element*,Element*,Element*,const std::random_access_iterator_tag&,int*);
+\ No newline at end of file
++#include "stlport/fable_containers.h"
++class CEngineSceneGrid;
++
++template CCountedPointer<CEngineSceneGrid>* __fastcall std::__copy_backward(CCountedPointer<CEngineSceneGrid>*, CCountedPointer<CEngineSceneGrid>*, CCountedPointer<CEngineSceneGrid>*, const std::random_access_iterator_tag&, int*);

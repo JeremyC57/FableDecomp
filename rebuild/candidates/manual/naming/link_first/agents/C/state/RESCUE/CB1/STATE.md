@@ -1121,3 +1121,5 @@ o7 (GSITAB): after _3 is in the base merge inc/engine/CQuestManager.h 3-way with
 23:31 gate C_OPINIONMASK_1 started; GSITAB trial runs; NEW small kit C_LEAFTYPE_1 after C_TALKBASE_1: 004ac030 00518dc0 005fe840 0064dd9a 0068dd00 007032f0 00802e00 0082afa0 take GETTCOFLEAFTYPE_HASTC (all EQUAL, drafts cb1tmp/lt); 004a3740 stays (8908 v 8948)
 23:33 removed my old trial tree v12/kt/T_TABLES (14:29, rebuild with ktree.sh T_TABLES)
 23:37 OPINIONMASK GATES_PASS
+23:56 GSITAB hdrpre 0 outside, trial clean; build 2 started (b3) on 6f073f6818
+00:00 OPINIONMASK landed 8706ca95e2; folder list sent. LEAFTYPE = 7 rows (0064dd9a out, v12/lt/dropped), new tests 00518dc0 004ac030; controls next

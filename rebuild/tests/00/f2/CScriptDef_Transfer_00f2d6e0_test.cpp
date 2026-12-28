@@ -109,7 +109,6 @@
 #pragma comment(linker,"/alternatename:?erase@?$vector@VCDefString@@V?$allocator@VCDefString@@@std@@@std@@QAEPAVCDefString@@PAV3@0@Z=@erase_def_for_fixture@16")
 #pragma comment(linker,"/alternatename:?erase@?$vector@VCCharString@@V?$allocator@VCCharString@@@std@@@std@@QAEPAVCCharString@@PAV3@0@Z=@erase_for_fixture@16")
 #pragma comment(linker,"/alternatename:@run_transfer@12=?Transfer@CScriptDef@@UAEXAAVCPersistContext@@@Z")
-#pragma comment(linker,"/alternatename:__purecall=_unused_dep")
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
@@ -153,6 +152,8 @@ extern "C" void __fastcall empty_destroy(void* first,void* last){
     }
 }
 extern "C" void unused_dep(){puts("unexpected dependency");exit(9);}
+// The C library has _purecall too, and its own definition wins over an alternate name, so the test defines it
+extern "C" int __cdecl _purecall() { unused_dep(); return 0; }
 int main(){for(mode=0;mode<2;++mode){
     memset(object,0,sizeof object);*(int*)(context+0x18)=4;events=def_long=def_float=def_s=ds=0;state=2166136261U;
     nd=0;for(unsigned i=0;i<4;++i)payload[i]=0x42+i;

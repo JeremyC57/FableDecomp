@@ -14,8 +14,6 @@ extern "C" __declspec(dllimport) void __stdcall ExitProcess(unsigned int);
 static long __stdcall Crash(void* x) { unsigned long* rec = *(unsigned long**)x; printf("FAIL crash code %lx at %lx\n", rec[0], rec[3]); fflush(stdout); ExitProcess(3); return 0; }
 
 #pragma comment(linker, "/alternatename:@CallRow@12=?ResizeLevels@CEngineSceneMap@@AAEXJ@Z")
-#pragma comment(linker, "/alternatename:??2@YAPAXI@Z=_StubNew")
-#pragma comment(linker, "/alternatename:??3@YAXPAX@Z=_StubDelete")
 #pragma comment(linker, "/alternatename:??0CBaseClassNonCopyable@@IAE@XZ=@StubBaseCtor@8")
 #pragma comment(linker, "/alternatename:??1CBaseClassNonCopyable@@MAE@XZ=@StubBaseDtor@8")
 #pragma comment(linker, "/alternatename:?MovePrimitivesDown@CEngineSceneGrid@@AAEXXZ=@StubDown@8")
@@ -40,6 +38,9 @@ static int g_live = 0, g_baseCtor = 0, g_deleted = 0;
 static Grid* g_order[32]; static char g_kind[32]; static int g_nOrder = 0;
 extern "C" void* __cdecl StubNew(unsigned int n) { ++g_live; return malloc(n); }
 extern "C" void __cdecl StubDelete(void* p) { if (p) { --g_live; free(p); } }
+// The C library has operator new and operator delete too, and its own definition wins over an alternate name, so the test defines them
+void* operator new(size_t n) { return StubNew(n); }
+void operator delete(void* p) { StubDelete(p); }
 static void* const kBaseMark = (void*)0x5A5A5A5A;
 extern "C" void* __fastcall StubBaseCtor(void* self, void*) { ++g_baseCtor; *(void**)self = kBaseMark; return self; }
 // CBaseClassNonCopyable's destructor: reached from the TU's own ??_GCEngineSceneGrid (slot 0, via DeleteData) after the inline

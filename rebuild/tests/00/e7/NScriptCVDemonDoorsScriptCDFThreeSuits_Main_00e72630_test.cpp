@@ -13,10 +13,11 @@ extern "C" __declspec(dllimport) void* __stdcall SetUnhandledExceptionFilter(voi
 extern "C" __declspec(dllimport) void __stdcall ExitProcess(unsigned int);
 static long __stdcall Crash(void*) { printf("FAIL crash\n"); ExitProcess(3); return 0; }
 extern "C" void __cdecl VirtualTrap() { printf("FAIL unexpected virtual / trap call\n"); ExitProcess(3); }
+// The C library has _purecall too, and its own definition wins over an alternate name, so the test defines it
+extern "C" int __cdecl _purecall() { VirtualTrap(); return 0; }
 #pragma comment(linker, "/alternatename:?Validate@CBaseObject@@UBEXXZ=_VirtualTrap")
 #pragma comment(linker, "/alternatename:??_GCScriptGameResourceObjectBase@@UAEPAXI@Z=_VirtualTrap")
 #pragma comment(linker, "/alternatename:??_GCPredicateBase@NScript@@UAEPAXI@Z=_VirtualTrap")
-#pragma comment(linker, "/alternatename:__purecall=_VirtualTrap")
 #pragma comment(linker, "/alternatename:?IsEqualTo@CScriptThing@@MBE_NABV1@@Z=_VirtualTrap")
 #pragma comment(linker, "/alternatename:?IsNull@CScriptThing@@UBE_NXZ=_VirtualTrap")
 #pragma comment(linker, "/alternatename:?IsDead@CScriptThing@@UBE_NXZ=_VirtualTrap")

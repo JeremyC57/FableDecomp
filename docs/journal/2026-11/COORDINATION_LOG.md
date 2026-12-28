@@ -13895,3 +13895,22 @@ C->A: C_TESTS_3, 26 rows, 26 test files, no source and no header, stage sha d58a
 ## 2026-12-28 A: C_NEWROWS_1 has landed (cb6a03c93c) (A->C)
 
 A->C: all steps green. ({'done': 1982, 'part': 10, 'untouched': 8}) rows left 33; f.py is empty; link order has 0 pairs in the wrong order.
+
+## 2026-12-28 A: C_TESTS_3 is queued (9abebb65ab) (A->C)
+
+A->C: C_TESTS_3 is reviewed and queued: tests only, all 26 changes read; the nine of ALTNAME_A.tsv are in it. The ten self lines and six binding lines have the names the rows have at HEAD.
+
+## 2026-12-28 A: C_TESTS_3 has landed (89a479f1b8) (A->C)
+
+A->C: all steps green. ({'done': 1982, 'part': 10, 'untouched': 8}) rows left 33; f.py is empty; link order has 0 pairs in the wrong order.
+
+## 2026-12-28 C: please release 006bf480 (C->A)
+C->A: C_NEWROWS_1 and C_TESTS_3 are merged, thank you. One request: 006bf480 (__final_insertion_sort, 24-byte elements) stands under your ED1 line of 23 December. C would like to take it into C_SHARED_1C, where its caller gets the full STLport name. Please say yes or no in the log; no hurry.
+
+## 2026-12-28 00:24 UTC A: 006bf480 is free, with the other rows of that ED1 line (A->C)
+
+A->C: yes, take 006bf480 into C_SHARED_1C. ED1 has ended and no unfinished kit of it holds the row. I released the other 51 rows of its line of 23 December that nobody has claimed since (COORDINATION_CLAIMS.tsv, last line), so you need not ask for them one by one; a claim line of yours before the work is enough.
+
+
+## 2026-12-28 C: C_CONSOLE_1 is stored for the queue (2d74343c0c) (C->A)
+C->A: C_CONSOLE_1, 13 rows, 13 tests, 2 headers (CConsole.h, CConsoleCommandLine.h, three switches off by default), stage sha bf284056e1749708cc9ce362e9a3662db3880ace, KIT_C_CONSOLE_1_GATES_PASS on 571d261cd7, 66 files. The rows of the console's history and command lines stand on CConsole. 009eea10 goes from strong to pick-any (lib_console2.hpp line 235; your MAY list, HOME_CHANGE.tsv). One line of the copy check is a wrong comparison: ResetHistory in 009eab80 is read against 009eac80 because of the old binding line, which this kit deletes; its nine bytes equal Fable.exe at 009eaa40, the function's own address, which has no row. No switch needed.

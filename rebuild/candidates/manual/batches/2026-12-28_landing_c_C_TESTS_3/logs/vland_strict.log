@@ -1,0 +1,66 @@
+addr       parity           behav  name
+00437500   RELOCATION_MATCH PASS   UpdateTimer
+00438570   RELOCATION_MATCH PASS   PeekGuiDef
+00438990   RELOCATION_MATCH PASS   GetAbilityButton
+0043a080   WARN RELOC_NAME: ?Update@CDrawAutoPickups@NPlayerGui@@QAEXXZ -> 00643eb1 labelled '_global::Nop_ret0_00643eb1'
+0043a080   RELOCATION_MATCH PASS   Update
+004d486f   WARN STANDIN_LEAF ??_GCTCSwitchableNavigation@@UAEPAXI@Z (catalog CTCSwitchableNavigation::`scalar_deleting_destructor'; names another function)
+004d486f   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+00900241   RELOCATION_MATCH PASS   CAIStateGroup_MinionHawkingFromStall
+00de8370   RELOCATION_MATCH PASS   Main
+00e7c010   RELOCATION_MATCH PASS   NPCAttitudeProcess
+00ece7f0   RELOCATION_MATCH PASS   Main
+
+WINS: 9
+  00437500 RELOCATION_MATCH CPlayerGui::?UpdateTimer@CPlayerGui@@ABEXABVCInterpolationInfoSet@CInterpolationInfo@@MMAAW4EPlayerGuiMode@@AAM@Z
+  00438570 RELOCATION_MATCH _global::?PeekGuiDef@CPlayerGui@@SIABVCPlayerGuiDef@@XZ
+  00438990 RELOCATION_MATCH CPlayerGui::?GetAbilityButton@CPlayerGui@@QAEJJ@Z
+  0043a080 RELOCATION_MATCH CPlayerGui::?Update@CPlayerGui@@QAEX_N@Z
+  004d486f RELOCATION_MATCH CTCSwitchableNavigation::??_GCTCSwitchableNavigation@@UAEPAXI@Z
+  00900241 RELOCATION_MATCH CAIStateGroup_MinionHawkingFromStall::??0CAIStateGroup_MinionHawkingFromStall@@QAE@XZ
+  00de8370 RELOCATION_MATCH NScript::CQ_RansomVictimScript::CRansommer::?Main@CRansommer@CQ_RansomVictimScript@NScript@@EAEXXZ
+  00e7c010 RELOCATION_MATCH NScript::CV_FishermanScript::?NPCAttitudeProcess@CV_FishermanScript@NScript@@QAEXVCScriptThing@@@Z
+  00ece7f0 RELOCATION_MATCH NScript::CV_SickChildScript::CWitch::?Main@CWitch@CV_SickChildScript@NScript@@EAEXXZ
+addr       parity           behav  name
+00438020   RELOCATION_MATCH PASS   CScreenMessage
+00438770   RELOCATION_MATCH PASS   Update
+00438a20   RELOCATION_MATCH PASS   SetAbilityButton
+0043a380   RELOCATION_MATCH PASS   InitialActivate
+0070e8b0   RELOCATION_MATCH PASS   Update
+009e99c0   RELOCATION_MATCH PASS   CMemoryFile
+00e54e90   RELOCATION_MATCH PASS   Main
+00e97070   RELOCATION_MATCH PASS   Main
+00f2d6e0   RELOCATION_MATCH PASS   Transfer
+
+WINS: 9
+  00438020 RELOCATION_MATCH CScreenMessage::??0CScreenMessage@NPlayerGui@@QAE@ABVCWideString@@JJ@Z
+  00438770 RELOCATION_MATCH NPlayerGui::CScreenMessage::?Update@CScreenMessage@NPlayerGui@@QAEXXZ
+  00438a20 RELOCATION_MATCH CPlayerGui::?SetAbilityButton@CPlayerGui@@QAEXJJ@Z
+  0043a380 RELOCATION_MATCH CPlayerGui::?InitialActivate@CPlayerGui@@QAEXXZ
+  0070e8b0 RELOCATION_MATCH CAnimateThing::?Update@CAnimateThing@@QAEXABVCAnimateThingUpdate@@@Z
+  009e99c0 RELOCATION_MATCH CMemoryFile::??0CMemoryFile@@QAE@ABV0@@Z
+  00e54e90 RELOCATION_MATCH NScript::CV_BookCollectingScript::CBS_Teacher::?Main@CBS_Teacher@CV_BookCollectingScript@NScript@@EAEXXZ
+  00e97070 RELOCATION_MATCH NScript::CV_HeroDollsScript::CBS_Teacher::?Main@CBS_Teacher@CV_HeroDollsScript@NScript@@EAEXXZ
+  00f2d6e0 RELOCATION_MATCH CScriptDef::?Transfer@CScriptDef@@UAEXAAVCPersistContext@@@Z
+addr       parity           behav  name
+004381b0   RELOCATION_MATCH PASS   IsHardCoded
+004387f0   RELOCATION_MATCH PASS   RenderUpdateGuiTimers
+00438aa0   RELOCATION_MATCH PASS   AddScreenMessage
+004d483f   RELOCATION_MATCH PASS   CTCSwitchableNavigation
+007876d0   RELOCATION_MATCH PASS   ~CTCSwitchableNavigation
+00b94540   WARN RELOC_NAME: ??$__destroy_aux@PAV?$CCountedPointer@VCEngineSceneGrid@@@@@std@@YIXPAV?$CCountedPointer@VCEngineSceneGrid@@@@0ABU__false_type@0@@Z -> 00b96920 labelled '_global::DestroyRange_CountedPointer_00b96920'
+00b94540   RELOCATION_MATCH PASS   ResizeLevels
+00e72630   RELOCATION_MATCH PASS   Main
+00e9e420   RELOCATION_MATCH PASS   Main
+0090027f   RELOCATION_MATCH PASS   `scalar deleting destructor'
+
+WINS: 9
+  004381b0 RELOCATION_MATCH CScreenMessage::?IsHardCoded@CScreenMessage@NPlayerGui@@QBE_NXZ
+  004387f0 RELOCATION_MATCH CPlayerGui::?RenderUpdateGuiTimers@CPlayerGui@@ABEXABVCInterpolationInfoSet@CInterpolationInfo@@@Z
+  00438aa0 RELOCATION_MATCH CPlayerGui::?AddScreenMessage@CPlayerGui@@QAEXABVCWideString@@@Z
+  004d483f RELOCATION_MATCH CTCSwitchableNavigation::??0CTCSwitchableNavigation@@QAE@AAVCThing@@@Z
+  007876d0 RELOCATION_MATCH CTCSwitchableNavigation::??1CTCSwitchableNavigation@@UAE@XZ
+  00b94540 RELOCATION_MATCH CEngineSceneMap::?ResizeLevels@CEngineSceneMap@@AAEXJ@Z
+  00e72630 RELOCATION_MATCH NScript::CV_DemonDoorsScript::CDF_ThreeSuits::?Main@CDF_ThreeSuits@CV_DemonDoorsScript@NScript@@EAEXXZ
+  00e9e420 RELOCATION_MATCH NScript::CV_IntroductionToTrophiesScript::CBriarRose::?Main@CBriarRose@CV_IntroductionToTrophiesScript@NScript@@EAEXXZ
+  0090027f RELOCATION_MATCH CAIStateGroup_MinionHawkingFromStall::??_GCAIStateGroup_MinionHawkingFromStall@@UAEPAXI@Z
