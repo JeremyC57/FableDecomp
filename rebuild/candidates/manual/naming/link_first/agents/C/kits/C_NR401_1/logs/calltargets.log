@@ -1,0 +1,4 @@
+stand-in 009432c0 -> 004c08c0 ?GetDummyObject@CTCGraphicAppearance@@QAE_NABVCCharString@@JKPAVC3DVec | home self ?GetDummyObject@CTCGraphicAppearance@NGraphicAppearance@@QBE_NABVCChar
+stand-in 009432c0 -> 009428a0 ?CrouchAndTalk@CAIStateGroup_WorkAtSchool@@IAE_NM@Z | home self ?Teach@CAIStateGroup_WorkAtSchool_Methods@@QAE_NJ@Z
+stand-in 009432c0 -> 00942820 ?SitAndTalk@CAIStateGroup_WorkAtSchool@@QAE_NM@Z | home self ?CrouchAndTalk@CAIStateGroup_WorkAtSchool_Methods@@QAE_NJ@Z
+CALLTARGETS C_NR401_1: 201 references, 0 BAD, 0 BAD VALUE, 3 stand-in, 0 names without home or binding, 0 rows not read, 0 reviewed, 0 funclet rows left out

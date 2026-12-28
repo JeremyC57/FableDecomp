@@ -1,0 +1,2 @@
+One unused outside copy, as at HEAD (owner's decision of 2026-12-23, "Allow unused copies"). It is seen now because 0x00827830 gets this name.
+- home 0x00827830 ?Sort@?$CVectorMap@JV?$CCountedPointer@VCContainmentVolume@@@@V?$CKeyPairCompareLess@JV?$CCountedPointer@VCContainmentVolume@@@@@@@@QAEXXZ: 0x00A12EE0 (home 25 bytes, link_order.txt line 23271; copy 99 bytes, line 33965: the home comes first). Its only references are in .debug$F. The kit does not change the object of 0x00A12EE0. Copy sha1 83a394c8af1fdd55d05fe76edfa535cd5a71bc9d.

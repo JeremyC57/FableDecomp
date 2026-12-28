@@ -1,0 +1,17 @@
+// void std::__insertion_sort<std::pair<float, CSubtitledMessage::CCameraTag> *, CKeyPairCompareLess<float, CSubtitledMessage::CCameraTag>>(std::pair<float, CSubtitledMessage::CCameraTag> *, std::pair<float, CSubtitledMessage::CCameraTag> *, CKeyPairCompareLess<float, CSubtitledMessage::CCameraTag>)
+// Leaf: ??$__insertion_sort@PAU?$pair@MVCCameraTag@CSubtitledMessage@@@std@@V?$CKeyPairCompareLess@MVCCameraTag@CSubtitledMessage@@@@@std@@YIXPAU?$pair@MVCCameraTag@CSubtitledMessage@@@0@0V?$CKeyPairCompareLess@MVCCameraTag@CSubtitledMessage@@@@@Z
+// Retail: Fable.exe (TLC, VC7.1) function @ 0x004D1530, length 101 bytes (`ret 4`).
+// Caller: __final_insertion_sort 0x004D1AE0 (two calls). Callee: __linear_insert 0x004D1000.
+// Name: the STLport 4.6 function of this body on the real element and comparator types, as its landed callers and callees spell
+//   it.
+#define FABLE_RETAIL_STLP_INSERTION_SORT_BODY
+#define FABLE_RETAIL_CSUBTITLEDMESSAGE_PASS29
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_CWIDESTRING
+#include "stlport/fable_containers.h"
+#include "fable_string.h"
+#include "engine/CVectorMap.h"
+#include "engine/CSubtitledMessage.h"
+
+typedef std::pair<float, CSubtitledMessage::CCameraTag> CTagPair;
+template void __fastcall std::__insertion_sort(std::pair<float, CSubtitledMessage::CCameraTag>*, std::pair<float, CSubtitledMessage::CCameraTag>*, CKeyPairCompareLess<float, CSubtitledMessage::CCameraTag>);
