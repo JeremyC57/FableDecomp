@@ -1,0 +1,32 @@
+address	head_leaf	new_leaf	map_old	map_new
+00453815	??4CBase_00431f10_Derived_00453815@@QAEAAU0@ABU0@@Z	??4CCarrySlotDef@@QAEAAV0@ABV0@@Z
+00453c20	??4CBase_00431f10_Derived_00453c20@@QAEAAU0@ABU0@@Z	??4CContextSensitiveItemDef@@QAEAAV0@ABV0@@Z
+004dffc3	??4CBase_00431f10_Derived_004dffc3@@QAEAAU0@ABU0@@Z	??4CBedDef@@QAEAAV0@ABV0@@Z
+004e05ad	??4CBase_00431f10_Derived_004e05ad@@QAEAAU0@ABU0@@Z	??4CExplodingObjectDef@@QAEAAV0@ABV0@@Z
+004e066c	??4CBase_00431f10_Derived_004e066c@@QAEAAU0@ABU0@@Z	??4COpinionOfHeroDef@@QAEAAV0@ABV0@@Z
+004e0f52	??4CBase_00431f10_Derived_004e0f52@@QAEAAU0@ABU0@@Z	??4CThingDrainLifeShotDef@@QAEAAV0@ABV0@@Z
+004e1a26	??4CBase_00431f10_Derived_004e1a26@@QAEAAU0@ABU0@@Z	??4CLightningOrbDef@@QAEAAV0@ABV0@@Z
+005b4771	?AddClothingMenuEntry@CTCInventoryClothing_Retail@@QAEXJPAUCComponent@@@Z	?AddClothingMenuEntry@CTCInventoryClothing@@QAEXW4EClothingSuitPart@@PAVCComponent@NUISystem@@@Z	?push_back@CClothingMenuEntryVector@@QAEXABUSClothingMenuEntry@@@Z	?push_back@?$vector@U?$pair@W4EClothingSuitPart@@PAVCComponent@NUISystem@@@std@@V?$allocator@U?$pair@W4EClothingSuitPart@@PAVCComponent@NUISystem@@@std@@@2@@std@@QAEXABU?$pair@W4EClothingSuitPart@@PAVCComponent@NUISystem@@@2@@Z
+00693030	?SetAnimation@CCreatureActionBase@@IAEXABVCAnimationEntry@@MM@Z	?SetAnimation@CCreatureActionBase@@IAEXABVCAnimationEntry@@MM@Z	?Reset@CAnimationEntryPointer@@QAEXPAVCAnimationEntry@@@Z	?Reset@?$CCountedPointer@VCAnimationEntry@@@@QAEXPAVCAnimationEntry@@@Z
+00693b30	??0CCreatureActionBase@@QAE@PAVCThingCreatureBase@@MMABVCAnimationEntry@@ABVCSoundPair@@JJ@Z	??0CCreatureActionBase@@QAE@AAVCThingCreatureBase@@MMABVCAnimationEntry@@ABVCSoundPair@@JJ@Z	??_7CIntelligentPointer_CThingCreatureBase@@6B@	??_7?$CIntelligentPointer@VCThingCreatureBase@@@@6B@
+00693b30	??0CCreatureActionBase@@QAE@PAVCThingCreatureBase@@MMABVCAnimationEntry@@ABVCSoundPair@@JJ@Z	??0CCreatureActionBase@@QAE@AAVCThingCreatureBase@@MMABVCAnimationEntry@@ABVCSoundPair@@JJ@Z	??_7CIntelligentPointer_CThing@@6B@	??_7?$CIntelligentPointer@VCThing@@@@6B@
+00693b30	??0CCreatureActionBase@@QAE@PAVCThingCreatureBase@@MMABVCAnimationEntry@@ABVCSoundPair@@JJ@Z	??0CCreatureActionBase@@QAE@AAVCThingCreatureBase@@MMABVCAnimationEntry@@ABVCSoundPair@@JJ@Z	?g_NextCreatureActionID@@3JA	?StaticCurrentActionID@CCreatureActionBase@@0JA
+00693dc0	??0CCreatureActionBase@@IAE@JJ@Z	??0CCreatureActionBase@@IAE@JJ@Z	?Reset@CAnimationEntryPointer@@QAEXPAVCAnimationEntry@@@Z	?Reset@?$CCountedPointer@VCAnimationEntry@@@@QAEXPAVCAnimationEntry@@@Z
+00696560	?DeleteData@?$CCountedPointer@UCIVRecord_00696560@@@@SIXPAX@Z	?DeleteData@?$CCountedPointer@VCAnimationEntry@@@@SIXPAX@Z
+006d6810	?Modify@FableTrain_006d6810@@QAEXJJ@Z	?ModifyTrainableStatLevel@CTCHeroExperience@@QAEXW4EHeroTrainableStatType@@J@Z
+00789e60	?IsAbleToUseRangedWeapon@CTCHeroRangedAttacksMethods@@QAE_NXZ	?IsAbleToUseRangedWeapon@CTCHeroRangedAttacks@@ABE_NXZ	?GetCurrentMode@CTCModeOwner@@QAEPAUCMode@@XZ	?GetCurrentMode@CTCCreatureModeManager@@QBEAAVCModeBase@1@XZ
+00798d90	?AddNewCustomer@CTCShopKeeper@@QAEXUCIntelligentPointer@@@Z	?AddNewCustomer@CTCShopKeeper@@QAEXV?$CIntelligentPointer@VCThingCreatureBase@@@@@Z
+007c3070	?GetActionSpeedParameter@CCreatureActionBase@@QAEJXZ	?GetSoulEffect@CTCDrainLife@@QBEJXZ
+008f8440	?TryToSendDataFromQueue@LSocket@@QAE_NXZ	?TryToSendDataFromQueue@LSocket@LHNetworkLib@@AAE_NXZ	?IsWriteable@LSocket@@QAE_NJ@Z	?IsWriteable@LSocket@LHNetworkLib@@AAE_NJ@Z
+008f8440	?TryToSendDataFromQueue@LSocket@@QAE_NXZ	?TryToSendDataFromQueue@LSocket@LHNetworkLib@@AAE_NXZ	?erase@CCharVector@@QAEPADPAD0@Z	?erase@?$vector@DV?$allocator@D@std@@@std@@QAEPADPAD0@Z
+0098ebc0	?OnFinishObject@CThreadedFileManager@@QAEXPAUCFileObject@@@Z	?OnFinishObject@CThreadedFileManager@@AAEXPAVCFileObject@1@@Z	?erase@CObjectMap@@QAEKABK@Z	?erase@?$_Rb_tree@KU?$pair@$$CBKPAVCFileObject@CThreadedFileManager@@@std@@U?$_Select1st@U?$pair@$$CBKPAVCFileObject@CThreadedFileManager@@@std@@@2@U?$less@K@2@V?$allocator@U?$pair@$$CBKPAVCFileObject@CThreadedFileManager@@@std@@@2@@std@@QAEIABK@Z
+009baa10	?Init@CPersistContext@@QAEXPAVCCharString@@PAVCDefinitionManager@@@Z	?Init@CPersistContext@@QAEXAAVCCharString@@PBVCDefinitionManager@@@Z
+009bae10	??0CPersistContext@@QAE@AAVCCharString@@@Z	??0CPersistContext@@QAE@AAVCCharString@@@Z
+009c7d90	?Sizeof@CTextEntry@NGameText@@UBEKXZ	?Sizeof@CTextEntry@NGameText@@QBEKXZ
+00a0ab50	?DrawCurrentBuffersAsIndexedTris@CRenderManagerCore_Methods@@QAEXPBQAVCTexture@@KKKKK@Z	?DrawCurrentBuffersAsIndexedTris@CRenderManagerCore@@QAEXPAPBVCTexture@@KKKKK@Z
+00a0b0a0	?SetViewTransform@CRenderManagerCore_Methods@@QAEXABVCMatrix3x4@@@Z	?SetViewTransform@CRenderManagerCore@@QAEXABVCMatrix3x4@@@Z
+00a0d4f0	?AddInputProcess@CInputProcessManager@@QAEXPAUCInputProcessBase@@@Z	?AddInputProcess@CInputProcessManager@@IAEXAAVCAInputProcess@@@Z
+00a14e80	?IsNavigationMapLoaded@CNavigatorManager_Retail@@QAE_NJ@Z	?IsNavigationMapLoaded@CNavigatorManager@@QBE_NJ@Z
+00a24a70	?PeekPhysicsMesh@@YIPAXPAUS@@@Z	?PeekPhysicsMesh@C3DMeshInfo@@QBEPBVCPhysicsMeshInfo@@XZ
+00a3add0	?InternalCompress@CCompressorZlib_Retail@@QAEKPBXKAAV?$CArray@E@@@Z	?InternalCompress@CCompressorZlib@@QAEKPBXKAAV?$CArray@E@@@Z	?resize@?$CArray@E@@QAEXKABE@Z	?resize@?$vector@EV?$allocator@E@std@@@std@@QAEXIABE@Z
+00b2fc50	?RefreshD3DTransforms@CEngineCamera_Methods@@QAEXXZ	?RefreshD3DTransforms@CEngineCamera@@QAEXXZ

@@ -1,0 +1,1 @@
+00713290	NTCScriptedControl::CActionTalkBase	GetText	Name: Ego_r.pdb, FableWin.pdb and Ego_d.pdb; the text of the current message, by value; with the three functions of tc_scripted_control.cpp that use it (0x007132C0, 0x00714F60, 0x0071745; the compiled name of the row is ?GetText@CActionTalkBase@NTCScriptedControl@@IBE?AVCWideString@@XZ

@@ -1131,3 +1131,7 @@ o7 (GSITAB): after _3 is in the base merge inc/engine/CQuestManager.h 3-way with
 01:03 CARDVEC build started on b7a983488c (first by agreement with CB2)
 01:11 TALKLEAF v12/tl (4+7 rows) drafts, tests (00714f60 00717450 new), README rd_tl.txt ready; hdrpre runs; mkkit after CARDVEC's build
 01:32 QUADRICS_2: 11 new object tests (gen_q2.py, control mut_q2.out), 8 models stay; README done
+01:42 t/orphan.sh (gate step 3d before the sha) new, runs in final.sh
+01:59 CARDVEC: 34 rows (004fa0a9 cures the 6b clash of 004fa1f0), pretrial 0 clashes, build started
+02:06 q2: 14 object tests now, 5 models
+02:36 CARDVEC built (34), asked main: 004dbaaf out (A) or lines allowed (B); preparing TALKLEAF

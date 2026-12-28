@@ -1,8 +1,8 @@
 diff --git a/rebuild/tests/00/ab/C3DAnimationBuilder_scalardeletingdestructor_00ab3550_test.cpp b/rebuild/tests/00/ab/C3DAnimationBuilder_scalardeletingdestructor_00ab3550_test.cpp
-index f591fc1..cafdda1 100644
+index f591fc1..0975323 100644
 --- a/rebuild/tests/00/ab/C3DAnimationBuilder_scalardeletingdestructor_00ab3550_test.cpp
 +++ b/rebuild/tests/00/ab/C3DAnimationBuilder_scalardeletingdestructor_00ab3550_test.cpp
-@@ -1,2 +1,44 @@
+@@ -1,2 +1,43 @@
 -#include <stdio.h>
 -int main(void){ printf("PASS_00ab3550\n"); return 0; }
 \ No newline at end of file
@@ -19,7 +19,6 @@ index f591fc1..cafdda1 100644
 +#pragma comment(linker, "/alternatename:?_M_insert_overflow@?$vector@VCCharString@@V?$allocator@VCCharString@@@std@@@std@@IAEXPAVCCharString@@ABV3@ABU__false_type@2@I_N@Z=_Unexpected")
 +#pragma comment(linker, "/alternatename:??0CCharString@@QAE@PBDJ@Z=_Unexpected")
 +#pragma comment(linker, "/alternatename:??0CBaseClassNonCopyable@@IAE@XZ=_Unexpected")
-+#pragma comment(linker, "/alternatename:??_GC3DAnimationBuilder@@UAEPAXI@Z=_Unexpected")
 +
 +extern "C" void Unexpected() { std::printf("FAIL unexpected call\n"); std::exit(2); }
 +struct Builder { void* Table; void** First; void** Last; void** End; void* Guard; };

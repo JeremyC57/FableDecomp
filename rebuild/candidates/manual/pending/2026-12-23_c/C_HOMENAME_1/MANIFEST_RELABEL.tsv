@@ -1,0 +1,13 @@
+address	module	name	manifest_name_now	manifest_module_now
+00453815	CCarrySlotDef	operator=	operator=	_unattributed
+00453c20	CContextSensitiveItemDef	operator=	operator=	_unattributed
+004dffc3	CBedDef	operator=	operator=	_unattributed
+004e05ad	CExplodingObjectDef	operator=	operator=	_unattributed
+004e066c	COpinionOfHeroDef	operator=	operator=	_unattributed
+004e0f52	CThingDrainLifeShotDef	operator=	operator=	_unattributed
+004e1a26	CLightningOrbDef	operator=	operator=	_unattributed
+00693030	CCreatureActionBase	SetAnimation	SetAnimation	_global
+00696560	CCountedPointer<CAnimationEntry>	DeleteData	DeleteData	CCountedPointer<CIVRecord_00696560>
+00696830	CCountedPointer<CAnimationEntry>	Reset	Reset	CCountedPointer_00696560
+007c3070	CTCDrainLife	GetSoulEffect	GetActionSpeedParameter	CCreatureActionBase
+00b2fc50	CEngineCamera	RefreshD3DTransforms	RefreshD3DTransforms	_global
