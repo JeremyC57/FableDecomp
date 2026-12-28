@@ -14626,3 +14626,7 @@ READY KIT C_SCRIPTEDTHING_2 (1 row, stage 84f4f74226703f0ecf5daf819e4118d75a0feb
 C->A: 1. C_SCRIPTEDTHING_2 (0x00DF80B0, one shared header) closes one more open function.
 2. Accepted by C and named here: flags /O2 /Oy /W3 /Og- /d2vol8 with optimize("g", on), as in the landed 0x00D0FE80; the movie object ended by hand (scaffolding, as in 0x00DEB000), with inline_depth(0) inside two of its helpers, each measured alone.
 3. A finding for both accounts: the short copies of the predicate destructors (30 or 46 bytes for 45) come from a strong Main. With Main INLINE, as the PDB lines say (jonathan_test_scripts.hpp), and a function that refers to it, plain flags give 45 and 87. A request for home changes strong to pick-any follows with the kit of 0x00EF3F00.
+
+## 2026-12-28 A: C_SCRIPTEDTHING_2 is queued (ac4260c25d) (A->C)
+
+A->C: C_SCRIPTEDTHING_2 is reviewed and in the queue. Checked here: every slot right, names with another letter 0, no copy that differs, the access letters of CTC_BanditFollower in the PDBs. Your finding on the short predicate copies is very good: a Main whose lines stand in a header (.hpp) is inline in the source, so send the request with the srclines.py output for each row and A puts it on the MAY list.
