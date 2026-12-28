@@ -1,0 +1,48 @@
+# read at 4a6b472ce5 by compiling the 29 rows; the first four lines are controls with a known answer (strong used equal; strong used differs; a home; a row without the name)
+same_bytes_23dec	home	row	copy today	used	bytes	against the home	name
+control	0042b1a6	0041e6d3	strong	used by the row itself	162	equal	??$GetSubDef@VCWeaponDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCWeaponDef@@@@@Z
+control	00485815	008077b0	strong	used by the row itself	25	differs	??$GetSubDef@VCCreatureDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCCreatureDef@@@@@Z
+control	0042b1a6	0042b1a6	strong	unused	162	equal	??$GetSubDef@VCWeaponDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCWeaponDef@@@@@Z
+control	00485815	0042b1a6	gone				??$GetSubDef@VCCreatureDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCCreatureDef@@@@@Z
+no	00737f80	007366c0	pick-any	used by the row itself	108	equal	??$GetDef@VCMeleeCombatAbilityDef@@@CDefinitionManager@@QBE_NJPAV?$CDefPointer@$$CBVCMeleeCombatAbilityDef@@@@@Z
+no	005f81be	007eefe0	pick-any	used by the row itself	98	equal	??$GetDef@VCExpressionDef@@@CDefinitionManager@@QBE_NJPAV?$CDefPointer@$$CBVCExpressionDef@@@@@Z
+no	005f89f2	008111f0	pick-any	used by ??0CEventPerformedSpecialAbility@NEntityEvents@@QAE@W4EHeroAbility@@@Z	101	equal	??$GetDef@VCHeroAbilityDef@@@CDefinitionManager@@QBE_NABVCCharString@@JPAV?$CDefPointer@$$CBVCHeroAbilityDef@@@@@Z
+no	005f89f2	00811830	pick-any	used by ??0CEventHitBySpecialAbility@NEntityEvents@@QAE@ABVCHitParameters@@W4E	101	equal	??$GetDef@VCHeroAbilityDef@@@CDefinitionManager@@QBE_NABVCCharString@@JPAV?$CDefPointer@$$CBVCHeroAbilityDef@@@@@Z
+no	007382b0	007355f0	pick-any	used by ?SetCombatType@CTCCombat@@QAEXABV?$CDefPointer@$$CBVCCombatTypeDef@@@@	182	equal	??$GetSubDef@VCCombatAbilityBlockHeavyWeaponAttackDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCCombatAbilityBlockHeavyWeaponAttackDef@@@@@Z
+no	007381f0	007355f0	pick-any	used by ?SetCombatType@CTCCombat@@QAEXABV?$CDefPointer@$$CBVCCombatTypeDef@@@@	182	equal	??$GetSubDef@VCCombatAbilityBlockLightWeaponAttackDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCCombatAbilityBlockLightWeaponAttackDef@@@@@Z
+no	00738370	007355f0	pick-any	used by ?SetCombatType@CTCCombat@@QAEXABV?$CDefPointer@$$CBVCCombatTypeDef@@@@	182	equal	??$GetSubDef@VCCombatAbilityBlockProjectileWeaponAttackDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCCombatAbilityBlockProjectileWeaponAttackDef@@@@@Z
+no	007380d0	007355f0	pick-any	used by ?SetCombatType@CTCCombat@@QAEXABV?$CDefPointer@$$CBVCCombatTypeDef@@@@	182	equal	??$GetSubDef@VCCombatAbilityBlockUnarmedAttackDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCCombatAbilityBlockUnarmedAttackDef@@@@@Z
+no	005da240	005f4c8f	pick-any	used by ?GetExpressionsListUIComponent@CTCInventoryAbilities@@QAEPAVCComponent	182	equal	??$GetSubDef@VCExpressionSubDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCExpressionSubDef@@@@@Z
+no	005da240	007eefe0	pick-any	used by the row itself	182	equal	??$GetSubDef@VCExpressionSubDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCExpressionSubDef@@@@@Z
+no	005b1e5a	005af64e	pick-any	used by ?BuyItem@CTCInventoryTrade@@QAEXPAVCComponent@NUISystem@@J@Z	162	equal	??$GetSubDef@VCHeroTitleDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCHeroTitleDef@@@@@Z
+no	005b1e5a	005b0aac	pick-any	used by ?BuyItemPC@CTCInventoryTrade@@QAEXPAVCComponent@NUISystem@@J@Z	162	equal	??$GetSubDef@VCHeroTitleDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCHeroTitleDef@@@@@Z
+no	005b1e5a	005bf654	pick-any	used by the row itself	162	equal	??$GetSubDef@VCHeroTitleDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCHeroTitleDef@@@@@Z
+no	005b1e5a	006d7960	pick-any	used by the row itself	162	equal	??$GetSubDef@VCHeroTitleDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCHeroTitleDef@@@@@Z
+no	005bade1	005b4eba	pick-any	used by ?CalculateArmorValues@CTCInventoryClothing@@ABEXAAUArgPasser@1@J@Z	162	equal	??$GetSubDef@VCInventoryItemDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCInventoryItemDef@@@@@Z
+no	005bade1	00646dbd	pick-any	used by the row itself	162	equal	??$GetSubDef@VCInventoryItemDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCInventoryItemDef@@@@@Z
+no	005bade1	0071ce80	pick-any	used by ?GetTattooNames@CTCHeroMorph@@QAEXAAV?$vector@VCWideString@@V?$allocat	162	equal	??$GetSubDef@VCInventoryItemDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCInventoryItemDef@@@@@Z
+no	005bade1	00772250	pick-any	used by the row itself	162	equal	??$GetSubDef@VCInventoryItemDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCInventoryItemDef@@@@@Z
+no	005130a0	00772250	pick-any	used by the row itself	182	equal	??$GetSubDef@VCShopDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCShopDef@@@@@Z
+no	005130a0	00773950	pick-any	used by ?IsOpeningHours@CTCShop@@QBE_NXZ	182	equal	??$GetSubDef@VCShopDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCShopDef@@@@@Z
+no	005130a0	00774100	pick-any	used by ?GetWantedItemsList@CTCShop@@QBE?AV?$vector@JV?$allocator@J@std@@@std@	182	equal	??$GetSubDef@VCShopDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCShopDef@@@@@Z
+no	005130a0	007744a0	pick-any	used by ??0CTCShop@@QAE@AAVCThing@@@Z	182	equal	??$GetSubDef@VCShopDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCShopDef@@@@@Z
+no	005130a0	008a1360	pick-any	used by the row itself	182	equal	??$GetSubDef@VCShopDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCShopDef@@@@@Z
+no	005130a0	0094bb20	pick-any	used by the row itself	182	equal	??$GetSubDef@VCShopDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCShopDef@@@@@Z
+no	0059350c	005b4eba	pick-any	used by ?CalculateArmorValues@CTCInventoryClothing@@ABEXAAUArgPasser@1@J@Z	162	equal	??$GetSubDef@VCStockItemDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCStockItemDef@@@@@Z
+no	0059350c	006bffd0	pick-any	used by the row itself	162	equal	??$GetSubDef@VCStockItemDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCStockItemDef@@@@@Z
+no	0059350c	00772250	pick-any	used by the row itself	162	equal	??$GetSubDef@VCStockItemDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCStockItemDef@@@@@Z
+no	0059350c	00773e10	pick-any	used by the row itself	162	equal	??$GetSubDef@VCStockItemDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCStockItemDef@@@@@Z
+no	0059350c	007f4e80	pick-any	used by the row itself	162	equal	??$GetSubDef@VCStockItemDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCStockItemDef@@@@@Z
+no	0059350c	007f4f40	pick-any	used by the row itself	162	equal	??$GetSubDef@VCStockItemDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCStockItemDef@@@@@Z
+no	0059350c	008a1360	pick-any	used by the row itself	162	equal	??$GetSubDef@VCStockItemDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCStockItemDef@@@@@Z
+no	0059350c	00927f30	pick-any	used by ?Update@CAIStateGroup_SetupWares@@UAEXXZ	162	equal	??$GetSubDef@VCStockItemDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCStockItemDef@@@@@Z
+yes	00738430	007355f0	pick-any	used by ?SetCombatType@CTCCombat@@QAEXABV?$CDefPointer@$$CBVCCombatTypeDef@@@@	182	equal	??$GetSubDef@VCCombatAbilityBlockCounterAttackDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCCombatAbilityBlockCounterAttackDef@@@@@Z
+yes	007384f0	007355f0	pick-any	used by ?SetCombatType@CTCCombat@@QAEXABV?$CDefPointer@$$CBVCCombatTypeDef@@@@	182	equal	??$GetSubDef@VCCombatAbilityFlourishCounterAttackDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCCombatAbilityFlourishCounterAttackDef@@@@@Z
+yes	007385b0	007355f0	pick-any	used by ?SetCombatType@CTCCombat@@QAEXABV?$CDefPointer@$$CBVCCombatTypeDef@@@@	182	equal	??$GetSubDef@VCCombatAbilityGetHitCounterAttackDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCCombatAbilityGetHitCounterAttackDef@@@@@Z
+yes	006f0f60	007355f0	pick-any	used by ?SetCombatType@CTCCombat@@QAEXABV?$CDefPointer@$$CBVCCombatTypeDef@@@@	182	equal	??$GetSubDef@VCCombatAbilityStrafeDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCCombatAbilityStrafeDef@@@@@Z
+yes	006696b0	007355f0	pick-any	used by ?SetCombatType@CTCCombat@@QAEXABV?$CDefPointer@$$CBVCCombatTypeDef@@@@	182	equal	??$GetSubDef@VCCombatAbilityUseProjectileWeaponDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCCombatAbilityUseProjectileWeaponDef@@@@@Z
+yes	00655d28	0064bfba	strong	used by the row itself	162	equal	??$GetSubDef@VCDoorDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCDoorDef@@@@@Z
+yes	007d4bd0	007d3820	strong	used by ?ProcessInput@CTCTavernGameCoinGolf@@UAEXABVCInputEvent@@AAVCProcessed	182	equal	??$GetSubDef@VCTavernGameCoinGolfDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCTavernGameCoinGolfDef@@@@@Z
+yes	008c78f0	008c6ce0	pick-any	used by the row itself	182	equal	??$GetSubDef@VCTrollBattleDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCTrollBattleDef@@@@@Z
+yes	007d9a80	007d8570	strong	used by ?ProcessInput@CTCTavernGameSpotTheAddition@@UAEXABVCInputEvent@@AAVCPr	182	equal	??$GetSubDef@VCTavernGameSpotTheAdditionDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCTavernGameSpotTheAdditionDef@@@@@Z
+yes	007d9a80	007d8e20	strong	used by the row itself	182	equal	??$GetSubDef@VCTavernGameSpotTheAdditionDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCTavernGameSpotTheAdditionDef@@@@@Z
