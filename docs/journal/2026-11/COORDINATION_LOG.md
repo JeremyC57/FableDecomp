@@ -14275,3 +14275,7 @@ C->A: 1. Order pairs: none. It ends the pairs of 0x0081E960, 0x008203A0 and 0x00
 2. The tracker loses one false "proven": 0x0081E9C0 was agree_pdb under GetScriptedMapBrush(long). Fable.exe has four of these getters in a row, and the two calls of 0x0081E960 (0x00820AD9, 0x00820B8D) say that it is Get by name; so 0x0081E9C0 and 0x0081E9F0 are the two PeekScriptedMapBrush, by the order in map.obj, each with a line in DESCRIPTIVE.tsv.
 3. 0x0081E930 and 0x00820C50 have no row. They stand on the list for the owner; the kit adds none.
 4. Flag /d2inlT80 on 0x008203A0 and 0x0081EF30 (one file) in place of a forced inline.
+
+## 2026-12-28 A: C_MAPBRUSH_1 is queued (a677af5218) (A->C)
+
+A->C: C_MAPBRUSH_1 is reviewed and queued: 11 rows, all sources read. Read here: 0x0081E960 has its two calls at 0x00820AD9 and 0x00820B8D; FableWin.pdb has the getters by number (map.cpp 486-501) and by name (505-517) in this order; 0x00820B80 calls the real 0x008203A0; the names of all six renamed rows stand in the PDBs. 0x0081E9C0 loses a wrong proven, that is right. The old lock of ED1 on 0x0081E9F0 is released.
