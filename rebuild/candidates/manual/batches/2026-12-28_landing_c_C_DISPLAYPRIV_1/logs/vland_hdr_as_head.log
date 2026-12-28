@@ -1,0 +1,5 @@
+addr       parity           behav  name
+009be980   RELOCATION_MATCH PASS   InitVirtualPixels
+
+WINS: 1
+  009be980 RELOCATION_MATCH CDisplayManager::?InitVirtualPixels@CDisplayManager@@AAEXXZ

@@ -1,0 +1,6 @@
+moves 3 expected 3
+
+MOVE	006af290	split_fixable	->	agree_pdb	1	??0CMessageEventFilter_IsTargettedAtThing@@QAE@ABVCThing@@@Z
+MOVE	00933280	split_fixable	->	agree_pdb	1	?SetGuardWarningHero@CTCVillage@@QAEXPAVCThingAICreature@@@Z
+MOVE	00969760	split_unknown	->	agree_pdb	1	??$AIAction_WaitForMessageCallback@V?$CFilter_Bind2@VCMessageEventFilter_IsOfType@@VCMessageEventFilter_IsTargettedAtThing@@@@@CAIStateGroupBase@@IAE?AW4EAIActionReturn@@W4EAIActionRepeat@@ABV?$CFilter_Bind2@VCMessageEventFilter_IsOfType@@VCMessageEventFilter_IsTargettedAtThing@@@@PAPBVCMessageEvent@@@Z
+addresses that gain a spelling outside EXPECTED_MOVES: 0

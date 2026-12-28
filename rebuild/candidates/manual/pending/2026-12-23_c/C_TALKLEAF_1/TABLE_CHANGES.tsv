@@ -1,0 +1,5 @@
+action	symbol	target	witness	note
+delete	?Init@CResult@@QAEXPAX@Z	0099b720	00713290	respell_batch C_TALKLEAF_1: every binder of this spelling is respelt (00713290)
+add	?ProcessInput@CInputProcessUseEnvironment@@UAEXABVCInputEvent@@AAVCProcessedInput@@@Z	0068dd00	0068dd00	respell_batch C_TALKLEAF_1: the PDB spelling, bound by 0068dd00
+add	?DisplayText@CActionTalkToThing@NTCScriptedControl@@MAEXXZ	007132c0	007132c0	respell_batch C_TALKLEAF_1: the PDB spelling, bound by 007132c0
+add	?SetPTargetedThing@CTCTargetingPlayer@@UAEXPAVCThing@@@Z	00802e00	00802e00	respell_batch C_TALKLEAF_1: the PDB spelling, bound by 00802e00

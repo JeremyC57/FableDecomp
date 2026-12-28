@@ -1,0 +1,728 @@
+# C_MASTEROBJ_1: every changed line against 4a6b472ce5: 45 source files, 915 lines. X is the class the row declares.
+# lines	files	pattern
+60	17	- (empty line)
+49	16	- };
+11	11	+ #include "engine/CString.h"
+11	11	+ #include "libpk/PKRACMasterObject.h"
+10	10	+ (empty line)
+10	10	- #include "libpk/PKCProtectionInstance.h"
+9	9	+ #define FABLE_RETAIL_CSTRING_ALLOCCOPY
+9	9	+ #define FABLE_RETAIL_CSTRING_BUILDERS
+9	9	+ #define FABLE_RETAIL_CSTRING_DEFAULT_CTOR
+6	3	- public:
+5	5	+ #include "libpk/CAudioFile.h"
+4	4	- virtual void v00();
+3	3	+ #define FABLE_RETAIL_CAUDIOFILE_READREMOTE
+3	3	+ #include "libpk/CUserMailboxCallback.h"
+2	2	+ #include "libpk/PKRASlaveCallback.h"
+2	2	+ #include "libpk/PKRASlaveObject.h"
+2	2	- #include "engine/CString.h" // ...
+2	2	- #include "libpk/PKRASlaveCallback.h" // ...
+2	2	- #include "libpk/PKRASlaveObject.h" // ...
+2	2	- struct CAsyncFileReader;
+2	2	- struct CMasterObject_00c4c8b0;
+2	2	- struct IUserCallback;
+2	2	- virtual unsigned long GetCount();
+2	2	- {
+2	2	- }
+1	1	+ #define FABLE_RETAIL_IUSERCALLBACK_NOVTABLE
+1	1	+ #include "../src/compiled/00/c4/PKRACMasterObject_CMasterObjectFinalize00c4cd80_00c4cd80.cpp"
+1	1	+ #include "libpk/IUserCallback.h"
+1	1	+ #include "libpk/PKCProtectionInstance.h"
+1	1	+ {
+1	1	+ }
+1	1	- #include "libpk/PKCSemaphore.h"
+1	1	- struct CLockTarget_00c4c6c0;
+1	1	- virtual bool Load(void* a, unsigned long stride, unsigned long size, void* d, PKRASlaveObject* slave, PKRASlaveCallback* callback);
+1	1	- virtual bool Load(void* a, unsigned long stride, void* end, void* buffer, PKRASlaveObject_Local* slave, PKRASlaveCallback* callback);
+1	1	- virtual bool ReadBlocks(unsigned long block, unsigned long blocks, unsigned long size, void* dest, unsigned long flags, IUserCallback* callback); // ...
+1	1	- virtual long IsFull() = 0; // ...
+1	1	- virtual long Push(const T* item) = 0; // ...
+1	1	- virtual unsigned long GetBlockSize(); // ...
+1	1	- virtual unsigned long GetCount() = 0; // ...
+1	1	- virtual void OnComplete(bool success, void* context); // ...
+1	1	- virtual void Pop(T* item) = 0; // ...
+1	1	- virtual void ReplyToUser(char flag, void* message) = 0;
+1	1	- virtual void ReplyToUser(char flag, void* message); // ...
+
+# lines that fit no pattern, in full: 680
+00c1da30	- // PKCMailbox::Receive(T* item) -- EH-framed, PKCMailbox<SFileReply>: waits on the item semaphore at +0x1c (@ 0x00C2A090), then under the mailbox lock (PKCProtectionInstance over the +0 section) warns and breaks unless the queue at +0x18 holds an item (virtual GetCount, slot 2), pops it into *item (virtual Pop, slot 0) and returns item
+00c1da30	- // Leaf: ?Receive@?$PKCMailbox@USFileReply@@@@QAEPAUSFileReply@@PAU2@@Z
+00c1da30	- // Vendor naming V2 (plan phase 1, header-first): PKCSemaphore comes from the shared libpk/PKCSemaphore.h (was a local copy).
+00c1da30	- // Vendor naming V2 (plan phase 1, header-first): PKCProtectionInstance / PKCCriticalSection come from the shared libpk/PKCProtectionInstance.h (was a local copy).
+00c1da30	+ // PKCMailbox<SFileReply>::Receive() -- wait on the semaphore of the items, then take the oldest one from the queue under the mailbox lock; an empty queue is reported
+00c1da30	+ // Leaf: ?Receive@?$PKCMailbox@USFileReply@@@@QAE?AUSFileReply@@XZ
+00c1da30	- // Retail: Fable.exe (TLC, VC7.1) function @ 0x00C1DA30, 241 bytes, thiscall `ret 4`, returns its argument; built under /EHsc.
+00c1da30	- // Retail bytes:  (EH prologue) ; sub esp,10h ; push esi ; mov esi,ecx ; lea ecx,[esi+1Ch] ; call PKCSemaphore::Wait ; push esi ; lea ecx,[esp+10h] ; call PKCProtectionInstance::PKCProtectionInstance ; mov ecx,[esi+18h] ; mov eax,[ecx] ; mov dword ptr [esp+1Ch],0 ; call [eax+8] ; test eax,eax ; ja pop ; (CString warning ".PKCMailbox.h(63) : the queue is out of step with the mailbox handler" through operator<< 0x00C0DEC0/0x00C0DF00, the hook 0x0143BB2C, ~CString 0x00C0BA40, CDebugBreak 0x00C16750) ; pop: mov ecx,[esi+18h] ; mov esi,[item] ; mov edx,[ecx] ; push esi ; call [edx] ; lea ecx,[esp+0Ch] ; mov dword ptr [esp+1Ch],-1 ; call ~PKCProtectionInstance ; ... mov eax,esi ; ... ret 4
+00c1da30	- // Naming: was landed as MailboxQueue_DispatchMessage (_global) (a propagated autoname over address-named classes CMailbox / CQueueLock /
+00c1da30	- //   CSemaphore / CDebugStream); the body is the one that names libpk's PKCMailbox.h (line 63). The `ja` is an unsigned
+00c1da30	- //   `GetCount() > 0`. Its byte-identical twin is PKCMailbox<SFileRequest>::Receive 0x00C1B030 (relocations aside). The caller is the 0x00C1DF70 synchronous request (call 0x00C1E015), on a CReplyMailbox's +0x10 mailbox.
+00c1da30	+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x00C1DA30, 241 bytes, thiscall, `ret 4` (the place for the result); built under /EHsc.
+00c1da30	+ // Name: descriptive (libpk stands in no PDB); the message names the file libpk\PKCMailbox.h, line 63. By value as the landed 0x00C49FF0 of the same class.
+00c1da30	+ // Callees: PKCSemaphore::Wait 0x00C2A090, PKCProtectionInstance 0x00C0FFC0 0x00C0FFE0, slots 2 (GetCount) and 0 (Pop) of the queue; of the message:
+00c1da30	+ //   CString::operator<< 0x00C0DEC0 and 0x00C0DF00, ~CString 0x00C0BA40, CDebugBreak 0x00C16750; the hook g_pfnAssertHook 0x0143BB2C.
+00c1da30	+ // Callers: CRemoteLoader::LoadDataFromRemote 0x00C32060 and its twin 0x00C1DF70. The same code for a file request: 0x00C1B030.
+00c1da30	- // Family (sweep1, 2026-10-25): libpk's synchronous reply channel in the PKCASyncFileReader TU. CReplyMailbox (descriptive,
+00c1da30	- //   0x30 bytes, non-polymorphic) = a PKCOneShotQueue<SFileReply> at +0 (vtable 0x012B332C = Pop 0x00C1DD70 / Push
+00c1da30	- //   0x00C1DE50, whose traces name "d:\dev\audio\ver_fable_1.5_b\libpk\PKCOneShotQueue.h" with "Nothing to return!" /
+00c1da30	- //   "Already filled this queue!", GetCount 0x00C1DF30, IsFull 0x00C1DF40) and the PKCMailbox<SFileReply> over it at
+00c1da30	- //   +0x10 (capacity 1). The caller 0x00C1DF70 builds one on the stack, hands &m_mailbox to a request (vtable 0x012B32CC,
+00c1da30	- //   whose Reply 0x00C1DB60 sends an 8-byte SFileReply {bool, long} and warns "Cannot reply to the user mailbox" from
+00c1da30	- //   PKCASyncFileReader.h) and blocks in the mailbox Receive 0x00C1DA30. PKCOneShotQueue.h / PKCMailbox.h /
+00c1da30	- //   PKCStaticQueue.h traces recur in 6 / 7+ / 4 bodies, so the three are templates over the item type; PKCQueue<T> is
+00c1da30	- //   the descriptive name of their 4-pure-slot interface (an all-_purecall vtable 0x012B32BC sits in this TU). No PDB
+00c1da30	- //   covers libpk. PKCCriticalSection 0x00C1C810/0x00C1C820 and PKCSemaphore 0x00C29FC0/0x00C29FB0 are the sweep's
+00c1da30	- //   lock family (as in PKCMailbox<SFileRequest> 0x00C1AFD0).
+00c1da30	- extern char* _afxPchNil;                        // 0x0139C900
+00c1da30	- typedef void (__fastcall* PFNASSERTHOOK)(const char* message);
+00c1da30	- extern PFNASSERTHOOK g_pfnAssertHook;           // 0x0143BB2C
+00c1da30	- class CString {                                 // the libpk MFC-style string: one word
+00c1da30	-     char* m_pchData;
+00c1da30	-     CString() : m_pchData(_afxPchNil) { }
+00c1da30	-     ~CString();                                 // 0x00C0BA40
+00c1da30	-     CString& __fastcall operator<<(const char* text);   // 0x00C0DEC0
+00c1da30	-     CString& __fastcall operator<<(long value);         // 0x00C0DF00
+00c1da30	- struct CDebugBreak {                            // empty temporary whose constructor breaks into the debugger
+00c1da30	-     CDebugBreak();                              // 0x00C16750
+00c1da30	- struct SFileReply {                             // 8 bytes: the answer a PKCASyncFileReader request posts back
+00c1da30	-     bool m_bSuccess;                            // +0x00
+00c1da30	-     long m_value;                               // +0x04
+00c1da30	-     SFileReply() : m_bSuccess(true), m_value(0) {}
+00c1da30	- template<class T> class PKCQueue {              // the queue interface PKCMailbox drives (4 pure slots, no destructor slot)
+00c1da30	- template<class T> class PKCMailbox {            // 0x20 bytes: a thread-safe front of a queue (libpk PKCMailbox.h)
+00c1da30	-     PKCCriticalSection m_lock;                  // +0x00
+00c1da30	-     PKCQueue<T>*       m_pQueue;                // +0x18
+00c1da30	-     PKCSemaphore       m_available;             // +0x1c: counts the queued items
+00c1da30	-     PKCMailbox(PKCQueue<T>* queue, long capacity);          // 0x00C1AFD0 / 0x00C1D9D0
+00c1da30	-     T* Receive(T* item);                        // 0x00C1B030 / 0x00C1DA30: waits for an item, pops it into *item
+00c1da30	-     long Send(const T* item);                   // 0x00C1B130 / 0x00C1DC40: 1 when the queue is full (the caller retries)
+00c1da30	- template<class T> T* PKCMailbox<T>::Receive(T* item)
+00c1da30	+ template<class T> T PKCMailbox<T>::Receive()
+00c1da30	-     m_pQueue->Pop(item);
+00c1da30	-     return item;
+00c1da30	+     return m_pQueue->Pop();
+00c1da30	+ template SFileReply PKCMailbox<SFileReply>::Receive();
+00c1da30	- template SFileReply* PKCMailbox<SFileReply>::Receive(SFileReply*);
+00c1db60	- // CMailbox_00c1db60::ReplyToUser(char, void*) -- EH-framed: an 8-byte reply record {flag, message} is built on the stack and handed to the queue at +4 (@ 0x00C1DC40); a non-zero result logs `d:\dev\audio\ver_fable_1.5_b\libpk\PKCASyncFileReader.h(41) : Cannot reply to the user mailbox` through a stack string (default-constructed from the shared empty data @ 0x0139C900, state 0, in its own block, chained `__fastcall` builders, optional sink @ 0x0143BB2C, release @ 0x00C0BA40) and builds an empty trace temporary in the dead first-argument slot (@ 0x00C16750)
+00c1db60	- // Retail: Fable.exe (TLC, VC7.1) function @ 0x00C1DB60, oracle length 209 bytes. Built under /EHsc.
+00c1db60	- // Retail bytes:  ... mov al,[esp+18h] ; mov edx,[esp+1Ch] ; mov ecx,[ecx+4] ; mov [esp],al ; lea eax,[esp] ; push eax ; mov [esp+8],edx ; call CMailboxQueue::Post ; test eax,eax ; je done ; mov ecx,[g_pchNil] ; mov [esp+1Ch],ecx ; mov edx,offset file ; lea ecx,[esp+1Ch] ; mov dword ptr [esp+10h],0 ; call Append ; ... AppendNumber(29h) ... ; mov eax,[g_pfnLogSink] ; test eax,eax ; je rel ; mov ecx,[esp+1Ch] ; call eax ; rel: lea ecx,[esp+1Ch] ; mov dword ptr [esp+10h],-1 ; call ~CString ; lea ecx,[esp+18h] ; call CTrace::CTrace ; done: ... ret 8
+00c1db60	- // The string local is homed in the dead second-argument slot and the trace temporary in the
+00c1db60	- // first. The manifest label is a description; the class is named by address.
+00c1db60	- extern char* _afxPchNil;            // 0x0139C900
+00c1db60	- typedef void (__fastcall* PFNLOGSINK_00c1db60)(const char* text);
+00c1db60	- extern PFNLOGSINK_00c1db60 g_pfnLogSink_0143bb2c;   // 0x0143BB2C
+00c1db60	- class CString { public:                  // MFC-style string: one word, the shared empty data @ 0x0139C900 for the default constructor
+00c1db60	-     char* m_pchData;
+00c1db60	-     CString() : m_pchData(_afxPchNil) { }
+00c1db60	-     ~CString();                       // 0x00C0BA40
+00c1db60	-     CString& __fastcall operator<<(const char* text);   // 0x00C0DEC0
+00c1db60	-     CString& __fastcall operator<<(long value);   // 0x00C0DF00
+00c1db60	+ // CUserMailboxCallback::ReplyToUser(bool success, void* context) -- post the answer of a read to the mailbox of the waiting thread; report when it cannot be posted
+00c1db60	+ // Leaf: ?ReplyToUser@CUserMailboxCallback@@UAEX_NPAX@Z
+00c1db60	+ // Flags: /O2 /Oy /W3 /EHsc
+00c1db60	+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x00C1DB60, 209 bytes, thiscall, `ret 8`; built under /EHsc. Slot 0 of the class table 0x012B32CC.
+00c1db60	+ // Name: descriptive (libpk stands in no PDB): the class and the slot as in the landed 0x00C32060, which builds the object.
+00c1db60	+ // Callees: PKCMailbox<SFileReply>::Send 0x00C1DC40; of the message: CString::operator<< 0x00C0DEC0 and 0x00C0DF00, ~CString 0x00C0BA40, CDebugBreak 0x00C16750.
+00c1db60	- struct CDebugBreak {                   // empty temporary (a debug-break helper)
+00c1db60	-     CDebugBreak();                         // 0x00C16750
+00c1db60	- struct SReply_00c1db60 {
+00c1db60	-     char m_flag;
+00c1db60	-     void* m_pMessage;
+00c1db60	- struct CMailboxQueue_00c1db60 {
+00c1db60	-     long Post(SReply_00c1db60* reply);         // 0x00C1DC40
+00c1db60	- struct CMailbox_00c1db60 {
+00c1db60	-     long m_0;
+00c1db60	-     CMailboxQueue_00c1db60* m_pQueue;          // +4
+00c1db60	-     void ReplyToUser(char flag, void* message);
+00c1db60	- void CMailbox_00c1db60::ReplyToUser(char flag, void* message)
+00c1db60	+ void CUserMailboxCallback::ReplyToUser(bool success, void* context)
+00c1db60	-     SReply_00c1db60 reply;
+00c1db60	-     reply.m_flag = flag;
+00c1db60	-     reply.m_pMessage = message;
+00c1db60	-     if (m_pQueue->Post(&reply)) {
+00c1db60	+     SFileReply reply;
+00c1db60	+     reply.m_bSuccess = success;
+00c1db60	+     reply.m_value = (long)context;
+00c1db60	+     if (PMailbox->Send(&reply)) {
+00c1db60	-             if (g_pfnLogSink_0143bb2c)
+00c1db60	-                 g_pfnLogSink_0143bb2c(line.m_pchData);
+00c1db60	+             if (g_pfnAssertHook)
+00c1db60	+                 g_pfnAssertHook(line.m_pchData);
+00c32060	- // Leaf: LoadDataFromRemote
+00c32060	+ // Leaf: ?LoadDataFromRemote@CRemoteLoader@@QAE_NKKPAX@Z
+00c32060	- //   is ReplyToUser 0x00C1DB60 (PKCASyncFileReader.h); the request is CAsyncFileReader::ReadRemote 0x00C3BF30 (`ret 14h`).
+00c32060	+ //   is ReplyToUser 0x00C1DB60 (PKCASyncFileReader.h); the request is CAudioFile::ReadRemote 0x00C3BF30 (`ret 14h`).
+00c32060	- struct SReply {                            // the 8-byte record the one-shot queue hands back (PKCOneShotQueue.h)
+00c32060	-     bool m_ok;                              // +0x00
+00c32060	-     void* m_pMessage;                       // +0x04
+00c32060	- struct CMailbox {                           // 0x20 bytes
+00c32060	-     unsigned char _body[0x18];
+00c32060	-     CReplyHandler* m_pHandler;              // +0x18
+00c32060	-     void* m_hEvent;                         // +0x1C
+00c32060	-     CMailbox(CReplyHandler* handler, long flag);   // 0x00C1D9D0
+00c32060	-     void* Dispatch(void* message);          // 0x00C1DA30
+00c32060	-     CMailbox m_mailbox;                     // +0x10
+00c32060	-     CReplyMailbox() : m_mailbox(&m_handler, 1) { }
+00c32060	+     PKCMailbox<SFileReply> m_mailbox;       // +0x10
+00c32060	+     CReplyMailbox() : m_mailbox((PKCQueue<SFileReply>*)&m_handler, 1) { }
+00c32060	- struct IUserCallback {
+00c32060	- struct CUserMailboxCallback : IUserCallback {   // vtable 0x012B32CC
+00c32060	-     CMailbox* m_pMailbox;                   // +0x04
+00c32060	-     CAsyncFileReader* m_pReader;            // +0x08
+00c32060	-     CUserMailboxCallback(CMailbox* mailbox, CAsyncFileReader* reader) : m_pMailbox(mailbox), m_pReader(reader) { }
+00c32060	- struct CAsyncFileReader {
+00c32060	-     bool ReadRemote(unsigned long offset, unsigned long size, void* dest, unsigned long flags,
+00c32060	-                     IUserCallback* callback);                                     // 0x00C3BF30
+00c32060	-     CAsyncFileReader* m_pReader;
+00c32060	+     CAudioFile* m_pReader;
+00c32060	-     SReply reply;
+00c32060	-     wait.m_mailbox.Dispatch(&reply);
+00c32060	-     return reply.m_ok;
+00c32060	+     SFileReply reply = wait.m_mailbox.Receive();
+00c32060	+     return reply.m_bSuccess;
+00c3bf30	- // CAsyncFileReader::ReadRemote(unsigned long offset, unsigned long size, void* dest, unsigned long flags, IUserCallback* callback) -- libpk PKCFile.cpp remote read: a block-aligned request goes straight to the reader's block read (slot 1); otherwise a master object is created for the callback and the request is split into block runs -- an unaligned buffer as one padded script-info load, else a loop of slave loads with a padded head / short tail as script-info loads -- and the master is finalised
+00c3bf30	- // Leaf: ?ReadRemote@CAsyncFileReader@@QAE_NKKPAXKPAUIUserCallback@@@Z
+00c3bf30	+ // CAudioFile::ReadRemote(unsigned long offset, unsigned long size, void* dest, unsigned long context, IUserCallback* callback) -- libpk PKCFile.cpp remote read: a block-aligned request goes straight to the reader's block read (slot 1); otherwise a master object is created for the callback and the request is split into block runs -- an unaligned buffer as one padded script-info load, else a loop of slave loads with a padded head / short tail as script-info loads -- and the master is finalised
+00c3bf30	+ // Leaf: ?ReadRemote@CAudioFile@@QAE_NKKPAXKPAUIUserCallback@@@Z
+00c3bf30	- //   0x00C4CC90 (`__fastcall`: callback ecx, flags edx) and its LoadScriptInfo 0x00C4C8B0, LoadSlave 0x00C4CAB0, Finalize
+00c3bf30	+ //   PKRACMasterObject::Create 0x00C4CC90 (`__fastcall`: callback ecx, context edx) and ReadPart 0x00C4C8B0, ReadBlocks 0x00C4CAB0, Finalise
+00c3bf30	- extern char* _afxPchNil;                                          // 0x0139C900
+00c3bf30	- typedef void (__fastcall* PFNASSERTHOOK)(const char* message);
+00c3bf30	- extern PFNASSERTHOOK g_pfnAssertHook;                           // 0x0143BB2C
+00c3bf30	- class CString {                                                 // libpk's MFC-style string (one word)
+00c3bf30	-     CString() : m_pchData(_afxPchNil) { }
+00c3bf30	-     ~CString();                                                 // 0x00C0BA40
+00c3bf30	-     CString& __fastcall operator<<(const char* text);           // 0x00C0DEC0
+00c3bf30	-     CString& __fastcall operator<<(long value);                 // 0x00C0DF00
+00c3bf30	-     CString& __fastcall operator<<(unsigned long value);        // 0x00C0DF10
+00c3bf30	-     char* m_pchData;
+00c3bf30	- struct CDebugBreak {
+00c3bf30	-     CDebugBreak();                                              // 0x00C16750
+00c3bf30	- class CMasterObject_00c4c8b0 {                                  // PKRACMasterObject.cpp
+00c3bf30	-     void LoadScriptInfo(CAsyncFileReader* reader, unsigned long block, unsigned long blocks, unsigned long padding, unsigned char* dest, unsigned long size);   // 0x00C4C8B0
+00c3bf30	-     void LoadSlave(CAsyncFileReader* reader, unsigned long block, unsigned long blocks, unsigned char* dest);   // 0x00C4CAB0
+00c3bf30	-     bool Finalize();                                            // 0x00C4CD80
+00c3bf30	- CMasterObject_00c4c8b0* __fastcall CreateConsoleVariable_00c4cc90(IUserCallback* callback, unsigned long flags);   // 0x00C4CC90
+00c3bf30	- struct CAsyncFileReader {
+00c3bf30	-     bool ReadRemote(unsigned long offset, unsigned long size, void* dest, unsigned long flags, IUserCallback* callback);
+00c3bf30	- bool CAsyncFileReader::ReadRemote(unsigned long offset, unsigned long size, void* dest, unsigned long flags, IUserCallback* callback)
+00c3bf30	+ bool CAudioFile::ReadRemote(unsigned long offset, unsigned long size, void* dest, unsigned long context, IUserCallback* callback)
+00c3bf30	-     CRACBuffer buffer((unsigned char*)dest, size, offset, GetBlockSize());
+00c3bf30	+     CRACBuffer buffer((unsigned char*)dest, size, offset, GetUnitSize());
+00c3bf30	-         return ReadBlocks(buffer.CheckAlignmentOffset(offset), buffer.CheckAlignmentOffset(size), size, dest, flags, callback);
+00c3bf30	-     CMasterObject_00c4c8b0* master = CreateConsoleVariable_00c4cc90(callback, flags);
+00c3bf30	+         return Read(buffer.CheckAlignmentOffset(offset), buffer.CheckAlignmentOffset(size), (void*)size, dest, (void*)context, callback);
+00c3bf30	+     PKRACMasterObject* master = PKRACMasterObject::Create(callback, context);
+00c3bf30	-         master->LoadScriptInfo(this, buffer.GetFirstBlock(), buffer.GetBlockCount(), buffer.GetHeadPadding(), buffer.GetPointer(0), buffer.GetSize());
+00c3bf30	+         master->ReadPart(this, buffer.GetFirstBlock(), buffer.GetBlockCount(), buffer.GetHeadPadding(), buffer.GetPointer(0), buffer.GetSize());
+00c3bf30	-                 master->LoadScriptInfo(this, block, blocks, padding, out, bytes - padding);
+00c3bf30	+                 master->ReadPart(this, block, blocks, padding, out, bytes - padding);
+00c3bf30	-                 master->LoadSlave(this, block, blocks, out);
+00c3bf30	+                 master->ReadBlocks(this, block, blocks, out);
+00c3bf30	-     return master->Finalize();
+00c3bf30	+     return master->Finalise();
+00c4a3b0	- // Callees: GetAvailableReadSize 0x00C4A1A0 (landed), CAsyncFileReader::ReadRemote 0x00C3BF30 (landed; the reader is the
+00c4a3b0	- // IUserCallback), the libpk trace (CString builders 0x00C0DEC0 / 0x00C0DF00, ~CString 0x00C0BA40, the assert hook
+00c4a3b0	+ // Callees: GetAvailableReadSize 0x00C4A1A0, CAudioFile::ReadRemote 0x00C3BF30 (this reader is its IUserCallback), the libpk trace (CString builders 0x00C0DEC0 / 0x00C0DF00, ~CString 0x00C0BA40, the assert hook
+00c4a3b0	- class CAsyncFileReader {
+00c4a3b0	-     bool ReadRemote(unsigned long offset, unsigned long size, void* dest, unsigned long flags, IUserCallback* callback);   // 0x00C3BF30
+00c4a3b0	- struct IUserCallback {
+00c4a3b0	-     CAsyncFileReader*   m_pSource;                      // +0x18
+00c4a3b0	+     CAudioFile*         m_pSource;                      // +0x18
+00c4c2f0	- // CLockedQueue_00c4c2f0::CLockedQueue_00c4c2f0(void* owner, void* target) -- a cleared three-dword
+00c4c2f0	- // Vendor naming V2 (plan phase 1, header-first): PKCProtectionInstance / PKCCriticalSection come from the shared libpk/PKCProtectionInstance.h (was a local copy).
+00c4c2f0	- // Vendor naming wave V1 (one address, one name): 0x00C1C810 ??0PKCCriticalSection@@QAE@XZ (was ??0CCriticalSection_00c1c810@@QAE@XZ)
+00c4c2f0	- // container, the owner pointer, an embedded critical section, a cleared flag and the target
+00c4c2f0	- // Retail: Fable.exe (TLC, VC7.1) function @ 0x00C4C2F0, length 55 bytes (+ int3 padding).
+00c4c2f0	- // Callee: CCriticalSection_00c1c810::CCriticalSection_00c1c810() @ 0x00C1C810 (InitializeCriticalSection
+00c4c2f0	- // on `this`, 0x18 bytes) for the member at +0x10. No vtable. The first argument is loaded before
+00c4c2f0	- // the prologue push and stored at +0x0c after the three zero stores; the second is read after the
+00c4c2f0	- // member constructor and stored at +0x2c behind the cleared byte at +0x28. `ret 8`.
+00c4c2f0	- // The manifest label "CConsoleVariable::CConsoleVariable" is propagated and rejected; the class is
+00c4c2f0	- // named by shape (script module).
+00c4c2f0	+ // PKRACMasterObject::PKRACMasterObject(IUserCallback* callback, unsigned long context)
+00c4c2f0	+ // Leaf: ??0PKRACMasterObject@@QAE@PAUIUserCallback@@K@Z
+00c4c2f0	+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x00C4C2F0, 55 bytes, thiscall, `ret 8`.
+00c4c2f0	+ // Name: the class after its file, the text ".\PKRACMasterObject.cpp" in the messages; member names descriptive (libpk stands in no PDB).
+00c4c2f0	+ // Callee: PKCCriticalSection::PKCCriticalSection 0x00C1C810. Only caller: Create 0x00C4CC90, which passes on what ReadRemote 0x00C3BF30 got from its user.
+00c4c2f0	- struct CRetailVector_Retail {                  // first / last / end
+00c4c2f0	-     void* m_first;
+00c4c2f0	-     void* m_last;
+00c4c2f0	-     void* m_end;
+00c4c2f0	-     CRetailVector_Retail() : m_first(0), m_last(0), m_end(0) { }
+00c4c2f0	- struct CLockedQueue_00c4c2f0 {
+00c4c2f0	-     CRetailVector_Retail      m_items;         // +0x00
+00c4c2f0	-     void*                     m_pOwner;        // +0x0c
+00c4c2f0	-     PKCCriticalSection m_lock;          // +0x10
+00c4c2f0	-     unsigned char             m_flag;          // +0x28
+00c4c2f0	-     void*                     m_pTarget;       // +0x2c
+00c4c2f0	-     CLockedQueue_00c4c2f0(void* owner, void* target);
+00c4c2f0	- CLockedQueue_00c4c2f0::CLockedQueue_00c4c2f0(void* owner, void* target)
+00c4c2f0	-     : m_items(), m_pOwner(owner), m_lock(), m_flag(0), m_pTarget(target)
+00c4c2f0	+ PKRACMasterObject::PKRACMasterObject(IUserCallback* callback, unsigned long context)
+00c4c2f0	+     : NoSent(0), NoReceived(0), NoFailures(0), PCallback(callback), Finalised(false), Context(context)
+00c4c330	- // CMasterObject_00c4c8b0::Reset() -- bump the string counter under the debug-string lock
+00c4c330	- // Vendor naming V2 (plan phase 1, header-first): PKCProtectionInstance / PKCCriticalSection come from the shared libpk/PKCProtectionInstance.h (was a local copy).
+00c4c330	- // Vendor naming wave V1 (one address, one name): 0x00C4C330 ?Reset@CMasterObject_00c4c8b0@@QAEXXZ (was ?AddString@CDebugString@@QAEXXZ)
+00c4c330	- // Retail: Fable.exe (TLC, VC7.1) function @ 0x00C4C330, length 40 bytes.
+00c4c330	- // Callees: PKCProtectionInstance::PKCProtectionInstance(CProfileSection*) @ 0x00C0FFC0, PKCProtectionInstance::~PKCProtectionInstance @ 0x00C0FFE0.
+00c4c330	- // Shape: an 8-byte scoped lock (section pointer + entry tick, see wave 23f) built in the frame over the
+00c4c330	- // section at +0x10, the counter at +8 incremented through eax between the constructor and destructor calls.
+00c4c330	- // PDB CMasterObject_00c4c8b0 (28 bytes): +8 vector<CWideString> Strings, +0x18 long NoStrings; retail reads +8 as the
+00c4c330	- // counter and locks at +0x10, so the layout is modelled locally (the retail vector is 12 bytes).
+00c4c330	- struct CProfileSection { unsigned char _opaque[4]; };   // only its address is taken
+00c4c330	+ // PKRACMasterObject::AddFailure() -- count a read that could not be started
+00c4c330	+ // Leaf: ?AddFailure@PKRACMasterObject@@QAEXXZ
+00c4c330	+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x00C4C330, 40 bytes, thiscall.
+00c4c330	+ // Name: the class after its file, the text ".\PKRACMasterObject.cpp" in the messages; member names descriptive (libpk stands in no PDB).
+00c4c330	+ // Callees: PKCProtectionInstance 0x00C0FFC0 0x00C0FFE0. Callers: ReadPart 0x00C4C8B0 and ReadBlocks 0x00C4CAB0.
+00c4c330	+ void PKRACMasterObject::AddFailure()
+00c4c330	+     PKCProtectionInstance lock(&Section);
+00c4c330	+     ++NoFailures;
+00c4c330	- class CMasterObject_00c4c8b0 { public:
+00c4c330	-     unsigned char   _pad[8];           // +0x00
+00c4c330	-     long            m_count;           // +0x08
+00c4c330	-     unsigned char   _pad2[4];          // +0x0c
+00c4c330	-     CProfileSection m_section;         // +0x10 (opaque; only its address is taken)
+00c4c330	-     void Reset();
+00c4c330	- void CMasterObject_00c4c8b0::Reset()
+00c4c330	-     PKCProtectionInstance lock((PKCCriticalSection*)&m_section);
+00c4c330	-     ++m_count;
+00c4c370	- // CMasterObject_00c4c370::~CMasterObject_00c4c370() -- EH-framed destructor: when the finalised flag at +0x28 is clear a log line is built on the stack (`.\\PKRACMasterObject.cpp(8) : If it was not finalised, then how did I get here?`, state 1 over the member state 0, chained `__fastcall` builders, optional sink @ 0x0143BB2C, release @ 0x00C0BA40) and an empty trace temporary built in a dead frame byte (@ 0x00C16750); then the member at +0x10 is destroyed out of line (@ 0x00C1C820)
+00c4c370	- // Vendor naming V2 (plan phase 1, header-first): PKCProtectionInstance / PKCCriticalSection come from the shared libpk/PKCProtectionInstance.h (was a local copy).
+00c4c370	- // Vendor naming wave V1 (one address, one name): 0x00C1C820 ??1PKCCriticalSection@@QAE@XZ (was ??1CMember_00c4c370@@QAE@XZ)
+00c4c370	- // Retail: Fable.exe (TLC, VC7.1) function @ 0x00C4C370, oracle length 204 bytes. Built under /EHsc.
+00c4c370	- // Retail bytes:  ... mov al,[esi+28h] ; test al,al ; mov dword ptr [esp+18h],0 ; jne done ; mov eax,[g_logBuffer] ; mov [esp+8],eax ; mov edx,offset file ; lea ecx,[esp+8] ; mov byte ptr [esp+18h],1 ; call Append ; ... AppendNumber(8) ... ; mov eax,[g_pfnLogSink] ; test eax,eax ; je rel ; mov ecx,[esp+8] ; call eax ; rel: lea ecx,[esp+8] ; mov byte ptr [esp+18h],0 ; call ~CLogLine ; lea ecx,[esp+7] ; call CTrace::CTrace ; done: lea ecx,[esi+10h] ; mov dword ptr [esp+18h],-1 ; call ~CMember ; ...
+00c4c370	- // The empty trace temporary lands on the high byte of a frame slot (a named local gets its own slot under the DDK). The class stores no vtable of
+00c4c370	- // its own. The manifest label is a description; the class is named by address.
+00c4c370	- class CString { public:                 // one word: the shared buffer
+00c4c370	-     void* m_pBuffer;
+00c4c370	-     CString(void* buffer) : m_pBuffer(buffer) { }
+00c4c370	-     ~CString();                      // 0x00C0BA40
+00c4c370	-     CString& __fastcall operator<<(const char* text);   // 0x00C0DEC0
+00c4c370	-     CString& __fastcall operator<<(long value);   // 0x00C0DF00
+00c4c370	+ // PKRACMasterObject::~PKRACMasterObject() -- report an object that was never finalised; then the section is destroyed
+00c4c370	+ // Leaf: ??1PKRACMasterObject@@QAE@XZ
+00c4c370	+ // Flags: /O2 /Oy /W3 /EHsc
+00c4c370	+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x00C4C370, 204 bytes; built under /EHsc.
+00c4c370	+ // Name: the class after its file, the text ".\PKRACMasterObject.cpp" in the messages; member names descriptive (libpk stands in no PDB).
+00c4c370	+ // Callees of the message: CString::operator<< 0x00C0DEC0 and 0x00C0DF00, ~CString 0x00C0BA40, CDebugBreak 0x00C16750; the hook g_pfnAssertHook 0x0143BB2C.
+00c4c370	+ // Callee: ~PKCCriticalSection 0x00C1C820.
+00c4c370	- typedef void (__fastcall* PFNLOGSINK_00c4c370)(void* buffer);
+00c4c370	- extern char* _afxPchNil;         // 0x0139C900
+00c4c370	- extern PFNLOGSINK_00c4c370 g_pfnLogSink_0143bb2c;   // 0x0143BB2C
+00c4c370	- struct CDebugBreak {                       // empty temporary (a debug-break helper): homed in a dead byte of the frame
+00c4c370	-     CDebugBreak();                         // 0x00C16750: calls an import and returns `this`
+00c4c370	- struct CMasterObject_00c4c370 {
+00c4c370	-     unsigned char _pad[0x10];
+00c4c370	-     PKCCriticalSection m_10;                     // +0x10
+00c4c370	-     bool m_finalised;                      // +0x28
+00c4c370	-     ~CMasterObject_00c4c370();
+00c4c370	- CMasterObject_00c4c370::~CMasterObject_00c4c370()
+00c4c370	+ PKRACMasterObject::~PKRACMasterObject()
+00c4c370	-     if (!m_finalised) {
+00c4c370	+     if (!Finalised) {
+00c4c370	-             CString line(_afxPchNil);
+00c4c370	+             CString line;
+00c4c370	-             if (g_pfnLogSink_0143bb2c)
+00c4c370	-                 g_pfnLogSink_0143bb2c(line.m_pBuffer);
+00c4c370	+             if (g_pfnAssertHook)
+00c4c370	+                 g_pfnAssertHook(line.m_pchData);
+00c4c440	- // CMasterObject_00c4cd80::Complete() -- EH-framed under the master object's profiling lock: warn (PKRACMasterObject.cpp lines 29-32) when nothing was sent, objects are still out, the callback is null or the dependency list is still open, then call the completion callback with success = no failures and the stored context
+00c4c440	- // Leaf: ?Complete@CMasterObject_00c4cd80@@QAEXXZ
+00c4c440	- // Vendor naming V2 (plan phase 1, header-first): PKCProtectionInstance / PKCCriticalSection come from the shared libpk/PKCProtectionInstance.h (was a local copy).
+00c4c440	- // Flags: /EHsc
+00c4c440	- // Retail: Fable.exe (TLC, VC7.1) @ 0x00C4C440, 625 bytes, thiscall, /EHsc.
+00c4c440	- // Identity: libpk PKRACMasterObject.cpp (trace lines 29..32); landed Finalize 0x00C4CD80 calls it as ?Complete@CMasterObject_00c4cd80@@QAEXXZ.
+00c4c440	- // Strings: "No objects have been sent.... deeeerrrr", "There are still objects out there...", "Null callback",
+00c4c440	- //   "Dependancy list still being created...".
+00c4c440	- // Shape: four trace blocks, then the callback slot 0 with (failures == 0, context).
+00c4c440	- extern char* _afxPchNil;            // 0x0139C900
+00c4c440	- typedef void (__fastcall* PFNLOGSINK_00c4c8b0)(const char* text);
+00c4c440	- extern PFNLOGSINK_00c4c8b0 g_pfnLogSink_0143bb2c;   // 0x0143BB2C
+00c4c440	+ // PKRACMasterObject::Complete() -- check the state, then tell the user whether every read came back without a failure
+00c4c440	+ // Leaf: ?Complete@PKRACMasterObject@@QAEXXZ
+00c4c440	+ // Flags: /O2 /Oy /W3 /EHsc
+00c4c440	+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x00C4C440, 625 bytes; built under /EHsc.
+00c4c440	+ // Name: the class after its file, the text ".\PKRACMasterObject.cpp" in the messages; member names descriptive (libpk stands in no PDB).
+00c4c440	+ // Callees of the message: CString::operator<< 0x00C0DEC0 and 0x00C0DF00, ~CString 0x00C0BA40, CDebugBreak 0x00C16750; the hook g_pfnAssertHook 0x0143BB2C.
+00c4c440	+ // Callees: PKCProtectionInstance 0x00C0FFC0 0x00C0FFE0; IUserCallback::ReplyToUser, slot 0.
+00c4c440	- class CString { public:                  // MFC-style string: one word, the shared empty data for the default constructor
+00c4c440	-     char* m_pchData;
+00c4c440	-     CString() : m_pchData(_afxPchNil) { }
+00c4c440	-     ~CString();                       // 0x00C0BA40
+00c4c440	-     CString& __fastcall operator<<(const char* text);   // 0x00C0DEC0
+00c4c440	-     CString& __fastcall operator<<(long value);   // 0x00C0DF00
+00c4c440	- struct CDebugBreak {                   // empty temporary (a debug-break helper): lands on a dead frame byte
+00c4c440	-     CDebugBreak();                         // 0x00C16750
+00c4c440	- struct ICompletionCallback_00c4cd80 {      // the master object's completion callback (+0x0C)
+00c4c440	- struct CMasterObject_00c4cd80 {
+00c4c440	-     unsigned long m_count;                 // +0x00 objects received
+00c4c440	-     unsigned long m_target;                // +0x04 objects sent
+00c4c440	-     long          m_failures;              // +0x08
+00c4c440	-     ICompletionCallback_00c4cd80* m_pCallback;   // +0x0c
+00c4c440	-     unsigned char m_section[0x18];         // +0x10: the profiling section
+00c4c440	-     bool          m_finalised;             // +0x28
+00c4c440	-     void*         m_pContext;              // +0x2c
+00c4c440	-     void Complete();
+00c4c440	- void CMasterObject_00c4cd80::Complete()
+00c4c440	+ void PKRACMasterObject::Complete()
+00c4c440	-     PKCProtectionInstance lock((PKCCriticalSection*)m_section);
+00c4c440	-     if (m_count <= 0) {
+00c4c440	+     PKCProtectionInstance lock(&Section);
+00c4c440	+     if (NoSent <= 0) {
+00c4c440	-             if (g_pfnLogSink_0143bb2c)
+00c4c440	-                 g_pfnLogSink_0143bb2c(line.m_pchData);
+00c4c440	+             if (g_pfnAssertHook)
+00c4c440	+                 g_pfnAssertHook(line.m_pchData);
+00c4c440	-     if (m_count != m_target) {
+00c4c440	+     if (NoSent != NoReceived) {
+00c4c440	-             if (g_pfnLogSink_0143bb2c)
+00c4c440	-                 g_pfnLogSink_0143bb2c(line.m_pchData);
+00c4c440	+             if (g_pfnAssertHook)
+00c4c440	+                 g_pfnAssertHook(line.m_pchData);
+00c4c440	-     if (m_pCallback == 0) {
+00c4c440	+     if (PCallback == 0) {
+00c4c440	-             if (g_pfnLogSink_0143bb2c)
+00c4c440	-                 g_pfnLogSink_0143bb2c(line.m_pchData);
+00c4c440	+             if (g_pfnAssertHook)
+00c4c440	+                 g_pfnAssertHook(line.m_pchData);
+00c4c440	-     if (!m_finalised) {
+00c4c440	+     if (!Finalised) {
+00c4c440	-             if (g_pfnLogSink_0143bb2c)
+00c4c440	-                 g_pfnLogSink_0143bb2c(line.m_pchData);
+00c4c440	+             if (g_pfnAssertHook)
+00c4c440	+                 g_pfnAssertHook(line.m_pchData);
+00c4c440	-     m_pCallback->OnComplete(m_failures == 0, m_pContext);
+00c4c440	+     PCallback->ReplyToUser(NoFailures == 0, (void*)Context);
+00c4c6c0	- // CDependency_00c4c6c0::OnFinalized() -- EH-framed: under a scoped lock over the member at +0x10 (state 0), when the flag at +0x28 is set a stack string logs `.\\PKRACMasterObject.cpp(71) : Dependancy finalised... this could be a dead object...` (in its own block, state 1; chained `__fastcall` builders, optional sink @ 0x0143BB2C, release @ 0x00C0BA40) and an empty trace temporary lands on a dead frame byte (@ 0x00C16750); the counter at +0 is incremented
+00c4c6c0	- // Vendor naming V2 (plan phase 1, header-first): PKCProtectionInstance / PKCCriticalSection come from the shared libpk/PKCProtectionInstance.h (was a local copy).
+00c4c6c0	- // Retail: Fable.exe (TLC, VC7.1) function @ 0x00C4C6C0, oracle length 220 bytes. Built under /EHsc.
+00c4c6c0	- // Retail bytes:  ... lea eax,[esi+10h] ; push eax ; lea ecx,[esp+10h] ; call CScopedLock::CScopedLock ; mov al,[esi+28h] ; test al,al ; mov dword ptr [esp+1Ch],0 ; je bump ; mov ecx,[g_pchNil] ; mov [esp+8],ecx ; mov edx,offset file ; lea ecx,[esp+8] ; mov byte ptr [esp+1Ch],1 ; call Append ; ... AppendNumber(47h) ... ; mov eax,[g_pfnLogSink] ; test eax,eax ; je rel ; mov ecx,[esp+8] ; call eax ; rel: lea ecx,[esp+8] ; mov byte ptr [esp+1Ch],0 ; call ~CString ; lea ecx,[esp+7] ; call CTrace::CTrace ; bump: mov eax,[esi] ; inc eax ; lea ecx,[esp+0Ch] ; mov [esi],eax ; mov dword ptr [esp+1Ch],-1 ; call ~CScopedLock ; ...
+00c4c6c0	- // The lock target is the member itself. The manifest label is a description; the class is
+00c4c6c0	- // named by address.
+00c4c6c0	+ // PKRACMasterObject::AddSent() -- count a read that was started
+00c4c6c0	+ // Leaf: ?AddSent@PKRACMasterObject@@QAEXXZ
+00c4c6c0	+ // Flags: /O2 /Oy /W3 /EHsc
+00c4c6c0	+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x00C4C6C0, 220 bytes; built under /EHsc.
+00c4c6c0	+ // Name: the class after its file, the text ".\PKRACMasterObject.cpp" in the messages; member names descriptive (libpk stands in no PDB).
+00c4c6c0	+ // Callees of the message: CString::operator<< 0x00C0DEC0 and 0x00C0DF00, ~CString 0x00C0BA40, CDebugBreak 0x00C16750; the hook g_pfnAssertHook 0x0143BB2C.
+00c4c6c0	+ // Callees: PKCProtectionInstance 0x00C0FFC0 0x00C0FFE0. Callers: ReadPart 0x00C4C8B0 and ReadBlocks 0x00C4CAB0.
+00c4c6c0	- extern char* _afxPchNil;            // 0x0139C900
+00c4c6c0	- typedef void (__fastcall* PFNLOGSINK_00c4c6c0)(const char* text);
+00c4c6c0	- extern PFNLOGSINK_00c4c6c0 g_pfnLogSink_0143bb2c;   // 0x0143BB2C
+00c4c6c0	- class CString { public:                  // MFC-style string: one word, the shared empty data for the default constructor
+00c4c6c0	-     char* m_pchData;
+00c4c6c0	-     CString() : m_pchData(_afxPchNil) { }
+00c4c6c0	-     ~CString();                       // 0x00C0BA40
+00c4c6c0	-     CString& __fastcall operator<<(const char* text);   // 0x00C0DEC0
+00c4c6c0	-     CString& __fastcall operator<<(long value);   // 0x00C0DF00
+00c4c6c0	- struct CDebugBreak {                   // empty temporary (a debug-break helper): lands on a dead frame byte
+00c4c6c0	-     CDebugBreak();                         // 0x00C16750
+00c4c6c0	- struct CLockTarget_00c4c6c0 {
+00c4c6c0	-     unsigned char _body[0x18];
+00c4c6c0	- struct CDependency_00c4c6c0 {
+00c4c6c0	-     long m_count;                          // +0
+00c4c6c0	-     unsigned char _pad[0xc];
+00c4c6c0	-     CLockTarget_00c4c6c0 m_lock;               // +0x10
+00c4c6c0	-     bool m_finalised;                      // +0x28
+00c4c6c0	-     void OnFinalized();
+00c4c6c0	- void CDependency_00c4c6c0::OnFinalized()
+00c4c6c0	+ void PKRACMasterObject::AddSent()
+00c4c6c0	-     PKCProtectionInstance lock((PKCCriticalSection*)&m_lock);
+00c4c6c0	-     if (m_finalised) {
+00c4c6c0	+     PKCProtectionInstance lock(&Section);
+00c4c6c0	+     if (Finalised) {
+00c4c6c0	-             if (g_pfnLogSink_0143bb2c)
+00c4c6c0	-                 g_pfnLogSink_0143bb2c(line.m_pchData);
+00c4c6c0	+             if (g_pfnAssertHook)
+00c4c6c0	+                 g_pfnAssertHook(line.m_pchData);
+00c4c6c0	-     ++m_count;
+00c4c6c0	+     ++NoSent;
+00c4c7a0	- // CMasterObject_00c4c7a0::ReceiveObject(late) -- EH-framed under the object's own profiling lock on +0x10 (@ 0x00C0FFC0 / 0x00C0FFE0, state 0): receiving past the expected count (+4 not below +0) raises the warning at PKRACMasterObject.cpp line 79 (MFC-style string in a nested block, log sink at 0x0143BB2C, the trace temporary on a free frame byte; state 1); an on-time object bumps the +8 counter; the received count is incremented and, when it reaches the expected count of an already finalised object (+0x28), the object completes (@ 0x00C4C440)
+00c4c7a0	- // Vendor naming V2 (plan phase 1, header-first): PKCProtectionInstance / PKCCriticalSection come from the shared libpk/PKCProtectionInstance.h (was a local copy).
+00c4c7a0	- // Retail: Fable.exe (TLC, VC7.1) function @ 0x00C4C7A0, oracle length 257 bytes. Built under /EHsc.
+00c4c7a0	- // Retail bytes:  ... sub esp,10h ; push esi ; mov esi,ecx ; lea eax,[esi+10h] ; push eax ; lea ecx,[esp+10h] ; call CProfileLock::CProfileLock ; mov ecx,[esi+4] ; cmp ecx,[esi] ; mov dword ptr [esp+1Ch],0 ; jb ok ; mov edx,[g_pchNil] ; mov [esp+8],edx ; mov edx,offset ".\PKRACMasterObject.cpp" ; lea ecx,[esp+8] ; mov byte ptr [esp+1Ch],1 ; call Append ; ... mov edx,4Fh ; ... call AppendNumber ; ... call Append (text) ; ... call Append ("\n") ; mov eax,[g_pfnLogSink] ; test eax,eax ; je skip ; mov ecx,[esp+8] ; call eax ; skip: lea ecx,[esp+8] ; mov byte ptr [esp+1Ch],0 ; call ~CString ; lea ecx,[esp+7] ; call CTrace::CTrace ; ok: mov al,[esp+24h] ; test al,al ; jne a ; inc dword ptr [esi+8] ; a: mov edx,[esi+4] ; mov ecx,[esi] ; inc edx ; mov eax,edx ; cmp ecx,eax ; mov [esi+4],edx ; jne b ; mov al,[esi+28h] ; test al,al ; je b ; mov ecx,esi ; call Complete ; b: lea ecx,[esp+0Ch] ; mov dword ptr [esp+1Ch],-1 ; call ~CProfileLock ; ... ret 4
+00c4c7a0	- // The sibling destructor landed at 0x00C4C370 and the finalise hook at 0x00C4C6C0. The classes are named by address.
+00c4c7a0	- extern char* _afxPchNil;            // 0x0139C900
+00c4c7a0	- typedef void (__fastcall* PFNLOGSINK_00c4c7a0)(const char* text);
+00c4c7a0	- extern PFNLOGSINK_00c4c7a0 g_pfnLogSink_0143bb2c;   // 0x0143BB2C
+00c4c7a0	+ // PKRACMasterObject::ReceiveObject(bool success) -- a read has come back; the last one of a finalised object completes it
+00c4c7a0	+ // Leaf: ?ReceiveObject@PKRACMasterObject@@QAEX_N@Z
+00c4c7a0	+ // Flags: /O2 /Oy /W3 /EHsc
+00c4c7a0	+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x00C4C7A0, 257 bytes, `ret 4`; built under /EHsc.
+00c4c7a0	+ // Name: the class after its file, the text ".\PKRACMasterObject.cpp" in the messages; member names descriptive (libpk stands in no PDB).
+00c4c7a0	+ // Callees of the message: CString::operator<< 0x00C0DEC0 and 0x00C0DF00, ~CString 0x00C0BA40, CDebugBreak 0x00C16750; the hook g_pfnAssertHook 0x0143BB2C.
+00c4c7a0	+ // Callees: PKCProtectionInstance 0x00C0FFC0 0x00C0FFE0, Complete 0x00C4C440. Callers: PKRASlaveObject::OnComplete 0x00C62E40 and PKRASlaveObject_Local::OnComplete 0x00C62C30.
+00c4c7a0	- class CString { public:                  // MFC-style string: one word, the shared empty data for the default constructor
+00c4c7a0	-     char* m_pchData;
+00c4c7a0	-     CString() : m_pchData(_afxPchNil) { }
+00c4c7a0	-     ~CString();                       // 0x00C0BA40
+00c4c7a0	-     CString& __fastcall operator<<(const char* text);   // 0x00C0DEC0
+00c4c7a0	-     CString& __fastcall operator<<(long value);   // 0x00C0DF00
+00c4c7a0	- struct CDebugBreak {                   // empty temporary (a debug-break helper): lands on a free frame byte
+00c4c7a0	-     CDebugBreak();                         // 0x00C16750
+00c4c7a0	- struct CMasterObject_00c4c7a0 {
+00c4c7a0	-     unsigned long m_expected;              // +0
+00c4c7a0	-     unsigned long m_received;              // +4
+00c4c7a0	-     long m_onTime;                         // +8
+00c4c7a0	-     long m_c;
+00c4c7a0	-     unsigned char m_section[0x18];         // +0x10
+00c4c7a0	-     bool m_finalised;                      // +0x28
+00c4c7a0	-     void Complete();                       // 0x00C4C440
+00c4c7a0	-     void ReceiveObject(bool late);
+00c4c7a0	- void CMasterObject_00c4c7a0::ReceiveObject(bool late)
+00c4c7a0	+ void PKRACMasterObject::ReceiveObject(bool success)
+00c4c7a0	-     PKCProtectionInstance lock((PKCCriticalSection*)m_section);
+00c4c7a0	-     if (!(m_received < m_expected)) {
+00c4c7a0	+     PKCProtectionInstance lock(&Section);
+00c4c7a0	+     if (!(NoReceived < NoSent)) {
+00c4c7a0	-             if (g_pfnLogSink_0143bb2c)
+00c4c7a0	-                 g_pfnLogSink_0143bb2c(line.m_pchData);
+00c4c7a0	+             if (g_pfnAssertHook)
+00c4c7a0	+                 g_pfnAssertHook(line.m_pchData);
+00c4c7a0	-     if (!late)
+00c4c7a0	-         ++m_onTime;
+00c4c7a0	-     if (m_expected == ++m_received) {
+00c4c7a0	-         if (m_finalised)
+00c4c7a0	+     if (!success)
+00c4c7a0	+         ++NoFailures;
+00c4c7a0	+     if (NoSent == ++NoReceived) {
+00c4c7a0	+         if (Finalised)
+00c4c8b0	- // CMasterObject_00c4c8b0::LoadScriptInfo(reader, a, stride, b, c, d) -- EH-framed loader of a master object's script-slave buffer (the manifest's "PKRACMasterObject_LoadScriptInfo"): under the profiling lock on +0x10 (state 0) a finalised object (+0x28) raises "Dependancy already finalised - this could be a dead object!" (.\PKRACMasterObject.cpp line 98: an MFC-style string in a nested block handed to the log sink at 0x0143BB2C, then the empty trace temporary @ 0x00C16750); the reader's count (vtable +8) times the stride sizes a `new` CSBAgents (0x1c bytes, built @ 0x00C62C70 over this; the raw block in the dead reader-argument slot, state 2), a failed allocation raising "EMEM" (line 105, the string in the same dead slot, state 3); the reader's load (vtable +4: a, stride, b + d, the agents' buffer @ 0x00C62C20, the agents, the global slave class object at 0x0139CA38) on failure deletes the agents (vtable +0, flag 1) and resets the object (@ 0x00C4C330), on success commits it (@ 0x00C4C6C0)
+00c4c8b0	- // Leaf: ?LoadScriptInfo@CMasterObject_00c4c8b0@@QAEXPAUIScriptReader_00c4c8b0@@PAXKPAD1K@Z
+00c4c8b0	- // Vendor naming V2 (plan phase 1, header-first): PKCProtectionInstance / PKCCriticalSection come from the shared libpk/PKCProtectionInstance.h (was a local copy).
+00c4c8b0	- // Retail: Fable.exe (TLC, VC7.1) function @ 0x00C4C8B0, oracle length 499 bytes. Built under /EHsc.
+00c4c8b0	- // Retail bytes: 6a ff 68 e6 5f 21 01 64 a1 00 00 00 00 50 64 89 25 00 00 00 00 83 ec 10 53 55 56 8b e9 57 8d 45 10 50 8d 4c 24 1c e8 ... (`mov al,[ebp+28h] ; xor ebx,ebx ; cmp al,bl` guard, `push 1Ch ; call operator new`, `imul esi,[esp+38h]`, `push 139CA38h ; push esi ; call 0xC62C20` then `call [ebx+4]` and `test al,al`) ...
+00c4c8b0	- // The class is named by address.
+00c4c8b0	+ // PKRACMasterObject::ReadPart(reader, block, blocks, offset, dest, size) -- start a read of whole blocks into a buffer of the slave, which copies the part that is wanted
+00c4c8b0	+ // Leaf: ?ReadPart@PKRACMasterObject@@QAEXPAVCAudioFile@@KKKPAEK@Z
+00c4c8b0	+ // Flags: /O2 /Oy /W3 /EHsc
+00c4c8b0	+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x00C4C8B0, 499 bytes, `ret 18h`; built under /EHsc.
+00c4c8b0	+ // Name: the class after its file, the text ".\PKRACMasterObject.cpp" in the messages; member names descriptive (libpk stands in no PDB).
+00c4c8b0	+ // Callees of the message: CString::operator<< 0x00C0DEC0 and 0x00C0DF00, ~CString 0x00C0BA40, CDebugBreak 0x00C16750; the hook g_pfnAssertHook 0x0143BB2C.
+00c4c8b0	+ // Callees: PKRASlaveObject_Local::PKRASlaveObject_Local 0x00C62C70 and GetBuffer 0x00C62C20, the reader (slots 1 and 2), AddFailure 0x00C4C330, AddSent 0x00C4C6C0.
+00c4c8b0	- typedef void (__fastcall* PFNLOGSINK_00c4c8b0)(const char* text);
+00c4c8b0	- extern PFNLOGSINK_00c4c8b0 g_pfnLogSink_0143bb2c;   // 0x0143BB2C
+00c4c8b0	- struct IScriptReader_00c4c8b0 {            // the reader interface: count at +8, load at +4
+00c4c8b0	- struct CMasterObject_00c4c8b0 {
+00c4c8b0	-     unsigned char _pad0[0x10];
+00c4c8b0	-     unsigned char m_section[0x18];          // +0x10: the profiling section
+00c4c8b0	-     bool m_finalised;                      // +0x28
+00c4c8b0	-     void Reset();                          // 0x00C4C330
+00c4c8b0	-     void Commit();                         // 0x00C4C6C0
+00c4c8b0	-     void LoadScriptInfo(IScriptReader_00c4c8b0* reader, void* a, unsigned long stride, char* b, void* c, unsigned long d);
+00c4c8b0	- void CMasterObject_00c4c8b0::LoadScriptInfo(IScriptReader_00c4c8b0* reader, void* a, unsigned long stride, char* b, void* c, unsigned long d)
+00c4c8b0	+ void PKRACMasterObject::ReadPart(CAudioFile* reader, unsigned long block, unsigned long blocks, unsigned long offset, unsigned char* dest, unsigned long size)
+00c4c8b0	-     PKCProtectionInstance lock((PKCCriticalSection*)m_section);
+00c4c8b0	-     if (m_finalised) {
+00c4c8b0	+     PKCProtectionInstance lock(&Section);
+00c4c8b0	+     if (Finalised) {
+00c4c8b0	-             if (g_pfnLogSink_0143bb2c)
+00c4c8b0	-                 g_pfnLogSink_0143bb2c(line.m_pchData);
+00c4c8b0	+             if (g_pfnAssertHook)
+00c4c8b0	+                 g_pfnAssertHook(line.m_pchData);
+00c4c8b0	-     unsigned long count = reader->GetCount();
+00c4c8b0	-     PKRASlaveObject_Local* slave = new PKRASlaveObject_Local(this, count * stride, d, (unsigned long)b, c);
+00c4c8b0	+     unsigned long blockSize = reader->GetUnitSize();
+00c4c8b0	+     PKRASlaveObject_Local* slave = new PKRASlaveObject_Local(this, blockSize * blocks, size, offset, dest);
+00c4c8b0	-             if (g_pfnLogSink_0143bb2c)
+00c4c8b0	-                 g_pfnLogSink_0143bb2c(line.m_pchData);
+00c4c8b0	+             if (g_pfnAssertHook)
+00c4c8b0	+                 g_pfnAssertHook(line.m_pchData);
+00c4c8b0	-     if (!reader->Load(a, stride, b + d, slave->GetBuffer(), slave, &g_RASlaveCallback)) {
+00c4c8b0	+     if (!reader->Read(block, blocks, (void*)(offset + size), slave->GetBuffer(), slave, &g_RASlaveCallback)) {
+00c4c8b0	-         Reset();
+00c4c8b0	+         AddFailure();
+00c4c8b0	-         Commit();
+00c4c8b0	+         AddSent();
+00c4cab0	- // CMasterObject_00c4c8b0::LoadSlave(IScriptReader_00c4c8b0* reader, void* a, unsigned long stride, void* d) -- EH-framed under the master object's profiling lock: warn when already finalised (PKRACMasterObject.cpp line 124), new an 8-byte slave object over this (EMEM warning, line 129, when it fails), let the reader load count*stride bytes into it; on failure delete the slave and reset the object, else commit it
+00c4cab0	- // Leaf: ?LoadSlave@CMasterObject_00c4c8b0@@QAEXPAUIScriptReader_00c4c8b0@@PAXK1@Z
+00c4cab0	- // Vendor naming V2 (plan phase 1, header-first): PKCProtectionInstance / PKCCriticalSection come from the shared libpk/PKCProtectionInstance.h (was a local copy).
+00c4cab0	- // Vendor naming wave V1 (one address, one name): 0x00C62E20 ??0PKRASlaveObject@@QAE@PAX@Z (was ??0CSlaveObject_00c62c70@@QAE@PAX@Z)
+00c4cab0	- // Flags: /EHsc
+00c4cab0	- // Retail: Fable.exe (TLC, VC7.1) @ 0x00C4CAB0, 471 bytes, thiscall `ret 10h`, /EHsc.
+00c4cab0	- // Identity: libpk PKRACMasterObject.cpp (trace lines 124 / 129); same class and shape as the landed LoadScriptInfo 0x00C4C8B0.
+00c4cab0	- // Callees: PKCProtectionInstance 0x00C0FFC0 / 0x00C0FFE0, the trace stream 0x00C0DEC0 / 0x00C0DF00 / 0x00C0BA40, CDebugBreak
+00c4cab0	- //   0x00C16750, operator new, the slave ctor 0x00C62E20, reader slots 1 (Load) / 2 (GetCount), Reset 0x00C4C330, Commit 0x00C4C6C0.
+00c4cab0	- // Shape: Load's six arguments are pushed in two halves around the GetCount() call.
+00c4cab0	+ // PKRACMasterObject::ReadBlocks(reader, block, blocks, dest) -- start a read of whole blocks straight to the destination
+00c4cab0	+ // Leaf: ?ReadBlocks@PKRACMasterObject@@QAEXPAVCAudioFile@@KKPAE@Z
+00c4cab0	+ // Flags: /O2 /Oy /W3 /EHsc
+00c4cab0	+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x00C4CAB0, 471 bytes, `ret 10h`; built under /EHsc.
+00c4cab0	+ // Name: the class after its file, the text ".\PKRACMasterObject.cpp" in the messages; member names descriptive (libpk stands in no PDB).
+00c4cab0	+ // Callees of the message: CString::operator<< 0x00C0DEC0 and 0x00C0DF00, ~CString 0x00C0BA40, CDebugBreak 0x00C16750; the hook g_pfnAssertHook 0x0143BB2C.
+00c4cab0	+ // Callees: PKRASlaveObject::PKRASlaveObject 0x00C62E20, the reader (slots 1 and 2), AddFailure 0x00C4C330, AddSent 0x00C4C6C0.
+00c4cab0	- typedef void (__fastcall* PFNLOGSINK_00c4c8b0)(const char* text);
+00c4cab0	- extern PFNLOGSINK_00c4c8b0 g_pfnLogSink_0143bb2c;   // 0x0143BB2C
+00c4cab0	- struct IScriptReader_00c4c8b0 {            // the reader interface: count at +8, load at +4
+00c4cab0	- struct CMasterObject_00c4c8b0 {
+00c4cab0	-     unsigned char _pad0[0x10];
+00c4cab0	-     unsigned char m_section[0x18];          // +0x10: the profiling section
+00c4cab0	-     bool m_finalised;                      // +0x28
+00c4cab0	-     void Reset();                          // 0x00C4C330
+00c4cab0	-     void Commit();                         // 0x00C4C6C0
+00c4cab0	-     void LoadSlave(IScriptReader_00c4c8b0* reader, void* a, unsigned long stride, void* d);
+00c4cab0	- void CMasterObject_00c4c8b0::LoadSlave(IScriptReader_00c4c8b0* reader, void* a, unsigned long stride, void* d)
+00c4cab0	+ void PKRACMasterObject::ReadBlocks(CAudioFile* reader, unsigned long block, unsigned long blocks, unsigned char* dest)
+00c4cab0	-     PKCProtectionInstance lock((PKCCriticalSection*)m_section);
+00c4cab0	-     if (m_finalised) {
+00c4cab0	+     PKCProtectionInstance lock(&Section);
+00c4cab0	+     if (Finalised) {
+00c4cab0	-             if (g_pfnLogSink_0143bb2c)
+00c4cab0	-                 g_pfnLogSink_0143bb2c(line.m_pchData);
+00c4cab0	+             if (g_pfnAssertHook)
+00c4cab0	+                 g_pfnAssertHook(line.m_pchData);
+00c4cab0	-             if (g_pfnLogSink_0143bb2c)
+00c4cab0	-                 g_pfnLogSink_0143bb2c(line.m_pchData);
+00c4cab0	+             if (g_pfnAssertHook)
+00c4cab0	+                 g_pfnAssertHook(line.m_pchData);
+00c4cab0	-     if (!reader->Load(a, stride, reader->GetCount() * stride, d, slave, &g_RASlaveCallback)) {
+00c4cab0	+     if (!reader->Read(block, blocks, (void*)(reader->GetUnitSize() * blocks), dest, slave, &g_RASlaveCallback)) {
+00c4cab0	-         Reset();
+00c4cab0	+         AddFailure();
+00c4cab0	-         Commit();
+00c4cab0	+         AddSent();
+00c4cc90	- // CreateConsoleVariable_00c4cc90(void*, void*) -- EH-framed `__fastcall` factory: a 0x30-byte variable is allocated (`new`, state 0) and built with the two register arguments (@ 0x00C4C2F0); a failed allocation logs `.\\PKRACMasterObject.cpp(146) : EMEM` through a stack string (in its own block, state 1; chained `__fastcall` builders, optional sink @ 0x0143BB2C, release @ 0x00C0BA40) and lands an empty trace temporary on a dead frame byte (@ 0x00C16750); returns the variable
+00c4cc90	- // Retail: Fable.exe (TLC, VC7.1) function @ 0x00C4CC90, oracle length 233 bytes. Built under /EHsc.
+00c4cc90	- // Retail bytes:  ... push 30h ; mov esi,edx ; mov edi,ecx ; call operator new ; add esp,4 ; mov [esp+0Ch],eax ; test eax,eax ; mov dword ptr [esp+18h],0 ; je null ; push esi ; push edi ; mov ecx,eax ; call CConsoleVariable::CConsoleVariable ; mov esi,eax ; jmp built ; null: xor esi,esi ; built: or edi,-1 ; test esi,esi ; mov [esp+18h],edi ; jne done ; mov eax,[g_pchNil] ; mov [esp+0Ch],eax ; mov edx,offset file ; lea ecx,[esp+0Ch] ; mov dword ptr [esp+18h],1 ; call Append ; ... AppendNumber(92h) ... ; mov eax,[g_pfnLogSink] ; test eax,eax ; je rel ; mov ecx,[esp+0Ch] ; call eax ; rel: lea ecx,[esp+0Ch] ; mov [esp+18h],edi ; call ~CString ; lea ecx,[esp+0Bh] ; call CTrace::CTrace ; done: ... mov eax,esi ... ret
+00c4cc90	- // The -1 state is materialised in edi for its two stores; the string reuses the `new`
+00c4cc90	- // temporary's slot. The manifest label is a description; named by the shape.
+00c4cc90	- struct CConsoleVariable_00c4cc90 {         // 0x30 bytes
+00c4cc90	-     unsigned char _body[0x30];
+00c4cc90	-     CConsoleVariable_00c4cc90(void* name, void* value);   // 0x00C4C2F0
+00c4cc90	+ // PKRACMasterObject::Create(IUserCallback* callback, unsigned long context) -- a new master object
+00c4cc90	+ // Leaf: ?Create@PKRACMasterObject@@SIPAV1@PAUIUserCallback@@K@Z
+00c4cc90	+ // Flags: /O2 /Oy /W3 /EHsc
+00c4cc90	+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x00C4CC90, 233 bytes, __fastcall; built under /EHsc.
+00c4cc90	+ // Name: the class after its file, the text ".\PKRACMasterObject.cpp" in the messages; member names descriptive (libpk stands in no PDB).
+00c4cc90	+ // Callees of the message: CString::operator<< 0x00C0DEC0 and 0x00C0DF00, ~CString 0x00C0BA40, CDebugBreak 0x00C16750; the hook g_pfnAssertHook 0x0143BB2C.
+00c4cc90	+ // Callees: operator new (0x30 bytes), the constructor 0x00C4C2F0. Only caller: CAudioFile::ReadRemote 0x00C3BF30.
+00c4cc90	- extern char* _afxPchNil;            // 0x0139C900
+00c4cc90	- typedef void (__fastcall* PFNLOGSINK_00c4cc90)(const char* text);
+00c4cc90	- extern PFNLOGSINK_00c4cc90 g_pfnLogSink_0143bb2c;   // 0x0143BB2C
+00c4cc90	- class CString { public:                  // MFC-style string: one word, the shared empty data for the default constructor
+00c4cc90	-     char* m_pchData;
+00c4cc90	-     CString() : m_pchData(_afxPchNil) { }
+00c4cc90	-     ~CString();                       // 0x00C0BA40
+00c4cc90	-     CString& __fastcall operator<<(const char* text);   // 0x00C0DEC0
+00c4cc90	-     CString& __fastcall operator<<(long value);   // 0x00C0DF00
+00c4cc90	- struct CDebugBreak {                   // empty temporary (a debug-break helper): lands on a dead frame byte
+00c4cc90	-     CDebugBreak();                         // 0x00C16750
+00c4cc90	- CConsoleVariable_00c4cc90* __fastcall CreateConsoleVariable_00c4cc90(void* name, void* value)
+00c4cc90	+ PKRACMasterObject* FABLE_FASTCALL PKRACMasterObject::Create(IUserCallback* callback, unsigned long context)
+00c4cc90	-     CConsoleVariable_00c4cc90* variable = new CConsoleVariable_00c4cc90(name, value);
+00c4cc90	-     if (!variable) {
+00c4cc90	+     PKRACMasterObject* object = new PKRACMasterObject(callback, context);
+00c4cc90	+     if (!object) {
+00c4cc90	-             if (g_pfnLogSink_0143bb2c)
+00c4cc90	-                 g_pfnLogSink_0143bb2c(line.m_pchData);
+00c4cc90	+             if (g_pfnAssertHook)
+00c4cc90	+                 g_pfnAssertHook(line.m_pchData);
+00c4cc90	-     return variable;
+00c4cc90	+     return object;
+00c4cd80	- // CMasterObject_00c4cd80::Finalize() -- EH-framed under the object's own profiling lock on +0x10 (@ 0x00C0FFC0 / 0x00C0FFE0, state 0; the manifest's "PKRACMasterObject_Finalize"): an object already finalised (byte +0x28) raises the "Dependancy already finalised - this could be a dead object!" warning (PKRACMasterObject.cpp line 41: an MFC-style string in a nested block handed to the log sink at 0x0143BB2C, then the empty trace temporary @ 0x00C16750 on a free frame byte; state 1 covers the string); the flag is set; with no dependants left at +0 the object destroys itself (destructor @ 0x00C4C370 then `operator delete`) and false is returned; when the dependant count equals the +4 target the completion @ 0x00C4C440 runs; true is returned
+00c4cd80	- // Vendor naming V2 (plan phase 1, header-first): PKCProtectionInstance / PKCCriticalSection come from the shared libpk/PKCProtectionInstance.h (was a local copy).
+00c4cd80	- // Retail: Fable.exe (TLC, VC7.1) function @ 0x00C4CD80, oracle length 290 bytes. Built under /EHsc.
+00c4cd80	- // Retail bytes:  ... sub esp,10h ; push esi ; mov esi,ecx ; lea eax,[esi+10h] ; push eax ; lea ecx,[esp+10h] ; call CProfileLock::CProfileLock ; mov al,[esi+28h] ; test al,al ; mov dword ptr [esp+1Ch],0 ; je set ; mov ecx,[g_pchNil] ; mov [esp+8],ecx ; mov edx,offset ".\PKRACMasterObject.cpp" ; lea ecx,[esp+8] ; mov byte ptr [esp+1Ch],1 ; call Append ; ... mov edx,29h ; ... call AppendNumber ; ... call Append ("Dependancy already finalised - this could be a dead object!") ; ... call Append ("\n") ; mov eax,[g_pfnLogSink] ; test eax,eax ; je skip ; mov ecx,[esp+8] ; call eax ; skip: lea ecx,[esp+8] ; mov byte ptr [esp+1Ch],0 ; call ~CString ; lea ecx,[esp+7] ; call CTrace::CTrace ; set: mov eax,[esi] ; test eax,eax ; mov byte ptr [esi+28h],1 ; jne alive ; mov ecx,esi ; call CMasterObject::~CMasterObject ; push esi ; call operator delete ; add esp,4 ; lea ecx,[esp+0Ch] ; mov dword ptr [esp+1Ch],-1 ; call ~CProfileLock ; xor al,al ; ... ret ; alive: cmp eax,[esi+4] ; jne done ; mov ecx,esi ; call CMasterObject::Complete ; done: lea ecx,[esp+0Ch] ; mov dword ptr [esp+1Ch],-1 ; call ~CProfileLock ; ... mov al,1 ; ... ret
+00c4cd80	- // The classes are named by address.
+00c4cd80	- void __cdecl operator delete(void* block);
+00c4cd80	- extern char* _afxPchNil;            // 0x0139C900
+00c4cd80	- typedef void (__fastcall* PFNLOGSINK_00c4cd80)(const char* text);
+00c4cd80	- extern PFNLOGSINK_00c4cd80 g_pfnLogSink_0143bb2c;   // 0x0143BB2C
+00c4cd80	+ // PKRACMasterObject::Finalise() -- no more reads follow: false when none was sent (the object is deleted), else true; complete at once when all have come back
+00c4cd80	+ // Leaf: ?Finalise@PKRACMasterObject@@QAE_NXZ
+00c4cd80	+ // Flags: /O2 /Oy /W3 /EHsc
+00c4cd80	+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x00C4CD80, 290 bytes; built under /EHsc.
+00c4cd80	+ // Name: the class after its file, the text ".\PKRACMasterObject.cpp" in the messages; member names descriptive (libpk stands in no PDB).
+00c4cd80	+ // Callees of the message: CString::operator<< 0x00C0DEC0 and 0x00C0DF00, ~CString 0x00C0BA40, CDebugBreak 0x00C16750; the hook g_pfnAssertHook 0x0143BB2C.
+00c4cd80	+ // Callees: PKCProtectionInstance 0x00C0FFC0 0x00C0FFE0, Complete 0x00C4C440, ~PKRACMasterObject 0x00C4C370, operator delete. Only caller: CAudioFile::ReadRemote 0x00C3BF30.
+00c4cd80	- class CString { public:                  // MFC-style string: one word, the shared empty data for the default constructor
+00c4cd80	-     char* m_pchData;
+00c4cd80	-     CString() : m_pchData(_afxPchNil) { }
+00c4cd80	-     ~CString();                       // 0x00C0BA40
+00c4cd80	-     CString& __fastcall operator<<(const char* text);   // 0x00C0DEC0
+00c4cd80	-     CString& __fastcall operator<<(long value);   // 0x00C0DF00
+00c4cd80	- struct CDebugBreak {                   // empty temporary (a debug-break helper): lands on a free frame byte
+00c4cd80	-     CDebugBreak();                         // 0x00C16750
+00c4cd80	- struct CMasterObject_00c4cd80 {
+00c4cd80	-     long m_dependants;                     // +0
+00c4cd80	-     long m_target;                         // +4
+00c4cd80	-     long m_8;
+00c4cd80	-     long m_c;
+00c4cd80	-     unsigned char m_section[0x18];         // +0x10
+00c4cd80	-     bool m_bFinalised;                     // +0x28
+00c4cd80	-     ~CMasterObject_00c4cd80();             // 0x00C4C370
+00c4cd80	-     void Complete();                       // 0x00C4C440
+00c4cd80	-     bool Finalize();
+00c4cd80	- bool CMasterObject_00c4cd80::Finalize()
+00c4cd80	+ bool PKRACMasterObject::Finalise()
+00c4cd80	-     PKCProtectionInstance lock((PKCCriticalSection*)m_section);
+00c4cd80	-     if (m_bFinalised) {
+00c4cd80	+     PKCProtectionInstance lock(&Section);
+00c4cd80	+     if (Finalised) {
+00c4cd80	-             if (g_pfnLogSink_0143bb2c)
+00c4cd80	-                 g_pfnLogSink_0143bb2c(line.m_pchData);
+00c4cd80	+             if (g_pfnAssertHook)
+00c4cd80	+                 g_pfnAssertHook(line.m_pchData);
+00c4cd80	-     m_bFinalised = true;
+00c4cd80	-     if (m_dependants == 0) {
+00c4cd80	+     Finalised = true;
+00c4cd80	+     if (NoSent == 0) {
+00c4cd80	-     if (m_dependants == m_target)
+00c4cd80	+     if (NoSent == NoReceived)
+00c4ceb0	- class CLandscapeBackgroundPatch { public:
+00c4ceb0	- // Leaf: ?CLandscapeBackgroundPatch_vector_deleting_destructor@@YIPAXPAVCLandscapeBackgroundPatch@@HI@Z
+00c4ceb0	-     void* vftable;
+00c4ceb0	+ // PKRACMasterObject::`scalar deleting destructor'(unsigned int) -- compiled where the unit uses it, with the bytes of Fable.exe
+00c4ceb0	+ // Leaf: ??_GPKRACMasterObject@@QAEPAXI@Z
+00c4ceb0	+ // Flags: /O2 /Oy /W3 /EHsc
+00c4ceb0	+ // Unit: Option S thin row (owner ruling 2026-11-24) of 0x00C4CD80, whose file deletes the object, so its object holds this function; it has no code of its own.
+00c4ceb0	+ // Retail: Fable.exe (TLC, VC7.1) @ 0x00C4CEB0; the callees are named by the unit.
+00c4ceb0	- void __fastcall CLandscapeBackgroundPatch_dtor_00c4c370(CLandscapeBackgroundPatch* self);
+00c4ceb0	- void operator delete(void*);
+00c4ceb0	- void* __fastcall CLandscapeBackgroundPatch_vector_deleting_destructor(CLandscapeBackgroundPatch* self, int edx_unused, unsigned int flags)
+00c4ceb0	-     CLandscapeBackgroundPatch_dtor_00c4c370(self);
+00c4ceb0	-     if (flags & 1)
+00c4ceb0	-         operator delete(self);
+00c4ceb0	-     return self;
+00c62e60	- //   the report hook 0x0143BB2C, CDebugBreak 0x00C16750, then the slave's vtable slot 1 (+4) with (success, 0).
+00c62e60	+ //   the hook g_pfnAssertHook 0x0143BB2C, CDebugBreak 0x00C16750, then the slave's vtable slot 1 (+4) with (success, 0).
+00c62e60	- extern void (__fastcall* g_pfnErrorReport)(const char* text);   // 0x0143BB2C
+00c62e60	-             if (g_pfnErrorReport)                                                           \
+00c62e60	-                 g_pfnErrorReport(s.m_pchData);                                              \
+00c62e60	+             if (g_pfnAssertHook)                                                           \
+00c62e60	+                 g_pfnAssertHook(s.m_pchData);                                              \
+01212280	+ // Flags: /O2 /Oy /W3 /EHsc
+01212440	+ // Flags: /O2 /Oy /W3 /EHsc
+012141c0	+ // Flags: /O2 /Oy /W3 /EHsc
+01214e90	+ // Flags: /O2 /Oy /W3 /EHsc
+01214e98	+ // Flags: /O2 /Oy /W3 /EHsc
+01214ea0	+ // Flags: /O2 /Oy /W3 /EHsc
+01214ea8	+ // Flags: /O2 /Oy /W3 /EHsc
+01215910	+ // Flags: /O2 /Oy /W3 /EHsc
+01215918	+ // Flags: /O2 /Oy /W3 /EHsc
+01215920	+ // Flags: /O2 /Oy /W3 /EHsc
+0121592b	+ // Flags: /O2 /Oy /W3 /EHsc
+01215cf2	+ // Flags: /O2 /Oy /W3 /EHsc
+01215cfa	+ // Flags: /O2 /Oy /W3 /EHsc
+01215d02	+ // Flags: /O2 /Oy /W3 /EHsc
+01215d0a	+ // Flags: /O2 /Oy /W3 /EHsc
+01215d12	+ // Flags: /O2 /Oy /W3 /EHsc
+01215d1a	+ // Flags: /O2 /Oy /W3 /EHsc
+01215d22	+ // Flags: /O2 /Oy /W3 /EHsc
+01215fc3	+ // Flags: /O2 /Oy /W3 /EHsc
+01215fcb	+ // Flags: /O2 /Oy /W3 /EHsc
+01215fd3	+ // Flags: /O2 /Oy /W3 /EHsc
+01215fde	+ // Flags: /O2 /Oy /W3 /EHsc
+01215ff0	+ // Flags: /O2 /Oy /W3 /EHsc
+01215ff8	+ // Flags: /O2 /Oy /W3 /EHsc
+01216000	+ // Flags: /O2 /Oy /W3 /EHsc
+0121600b	+ // Flags: /O2 /Oy /W3 /EHsc
+01216442	+ // Flags: /O2 /Oy /W3 /EHsc
+012164c0	+ // Flags: /O2 /Oy /W3 /EHsc
+CAudioFile.h	(header) see README
+PKRASlaveCallback.h	(header) see README
+CUserMailboxCallback.h	(header) see README
+IUserCallback.h	(header) see README
+PKRACMasterObject.h	(header) see README

@@ -1063,3 +1063,12 @@ NEW TASK from main: PLAN (no build) for the 148 used NODUP copies: table agents/
 04:30 ALIVESLOT built, PRE6 STOP only at step 5 = the 2 accepted copies (refchk yes 2); tools/finu5.sh+finu5_ok.py (new, tested with 4 wrong cases); shaseq runs with FIN=finu5.sh
 04:40 ALIVESLOT sha db4fa0eedf SENT to main (waits accepted; ED1 has 009331e0 00933280). ONEFILE_1: +005356a0 (List_base clear, name fix, DESCRIPTIVE.tsv) asked; test+8 controls ok; chain running. NCTL=56+8=64
 04:41 ALIVESLOT ACCEPTED, README corrected twice, gate started (lowload). main: 005356a0+005408f0 claimed; README must list element type of all 29 callers; two types -> stop
+04:46 ALIVESLOT GATED f531a6f0bd, sent. ONEFILE_1 now 13 rows: +0053848f 005384dd (CLEAR_OUTOFLINE) +005359a0 (??_G list, PDB name). DIFFCOPY question 00429b72/005356a0 ~CCountedPointer<CAction> asked (emu same 9/9)
+04:48 ONEFILE_1: main's cure works: CCountedPointer.h switch _CACTION_DTOR_SIZE_BODY (inc/engine), DIFFCOPY line not needed; text to main, chain anew (HDREQ all includers, long). NCTL = 56+9+4=69
+04:48 main ACCEPTED CACTION switch, 13 rows incl 005359a0 claimed; build after chain (whole HDREQ). RULE: rows on ED1-ED4 lists: say so in the claim request
+04:54 ONEFILE_1 GO STOP prekit: 00a84110 audit line (reloc_audit.tsv stale; row calls 00a80a20 by right name); asked main for prekit.ok
+04:55 main YES to the one prekit line of ONEFILE_1 (object of 00a84110 read by main); README sentence needed; queued. FILLINSERT_1 chain + tests33 running
+04:57 FILLINSERT_1: chain clean, 29 outside tests PASS with new headers (r/C_FILLINSERT_1/t33.out), rd.py numbers new. ONEFILE_1 GO running
+05:01 MAPBRUSH_1: v/a1 b2 c1 equal on shared CMap.h (inc/engine CMap.h switch _CMAP_SCRIPTEDMAPBRUSHES, CScriptedMapBrush.h _GETTERS); next 008203a0 (World.PeekWorldMap slot13, HeightAreaChanged slot28, CWorldMap ConvertLocalMapAreaToWorldArea switch, SetSizeZAt inline body)
+05:05 MAPBRUSH_1: 008203a0 = v/g1.cpp with /d2inlT80 (smallest; plain forms f1-f8 tried); 0081ef30 thin on it (map.cpp 221 and 1677, one file, strong); 00825440 joins (SetSizeZAt body in CHeightMap.h, height_map.hpp 298). claims needed: 0081ef30 00825440 + 4 headers. 0082e250 needs no change
+05:06 MAPBRUSH_1: 4 getters: 0081e930 Get(long) no row, 0081e960 Get(name) (FableWin+ego_r callers), 0081e9c0 Peek(long) const (HEAD name Get(long) WRONG), 0081e9f0 Peek(name) const; add last two rows; tell main

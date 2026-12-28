@@ -1,224 +1,35 @@
-#include "fable_compiler.h"
+// Behaviour test for 0x009BF220: CDisplayManager::SetRenderTargetAsBackScreen() -- renders into the back buffer and its depth buffer again, with a viewport of the whole surface
+// Every call in its order; the device refuses the surface or the depth buffer; every byte of the manager that must stay.
 #include <stdio.h>
-
-#include "rebuild_abi.h"
-
-class C2DExtentsI
-{ public:
-    fable_i32 width;
-    fable_i32 height;
-};
-
-class C2DBoxI
-{ public:
-    fable_i32 left;
-    fable_i32 top;
-    fable_i32 right;
-    fable_i32 bottom;
-};
-
-class CSurface
-{ public:
-    void* vtable00;
-    void* resource04;
-    fable_u32 resourceState08;
-    fable_u32 unknown0C;
-
-    CSurface& operator=(const CSurface& source);
-    C2DExtentsI GetDimensions() const;
-
-    FABLE_FORCEINLINE void* GetSurface() const
-    {
-        return resource04;
-    }
-};
-
-struct FableDisplayDevice
-{
-    virtual void __stdcall Slot00() = 0;
-    virtual void __stdcall Slot01() = 0;
-    virtual void __stdcall Slot02() = 0;
-    virtual void __stdcall Slot03() = 0;
-    virtual void __stdcall Slot04() = 0;
-    virtual void __stdcall Slot05() = 0;
-    virtual void __stdcall Slot06() = 0;
-    virtual void __stdcall Slot07() = 0;
-    virtual void __stdcall Slot08() = 0;
-    virtual void __stdcall Slot09() = 0;
-    virtual void __stdcall Slot0A() = 0;
-    virtual void __stdcall Slot0B() = 0;
-    virtual void __stdcall Slot0C() = 0;
-    virtual void __stdcall Slot0D() = 0;
-    virtual void __stdcall Slot0E() = 0;
-    virtual void __stdcall Slot0F() = 0;
-    virtual void __stdcall Slot10() = 0;
-    virtual void __stdcall Slot11() = 0;
-    virtual void __stdcall Slot12() = 0;
-    virtual void __stdcall Slot13() = 0;
-    virtual void __stdcall Slot14() = 0;
-    virtual void __stdcall Slot15() = 0;
-    virtual void __stdcall Slot16() = 0;
-    virtual void __stdcall Slot17() = 0;
-    virtual void __stdcall Slot18() = 0;
-    virtual void __stdcall Slot19() = 0;
-    virtual void __stdcall Slot1A() = 0;
-    virtual void __stdcall Slot1B() = 0;
-    virtual void __stdcall Slot1C() = 0;
-    virtual void __stdcall Slot1D() = 0;
-    virtual void __stdcall Slot1E() = 0;
-    virtual void __stdcall Slot1F() = 0;
-    virtual void __stdcall Slot20() = 0;
-    virtual void __stdcall Slot21() = 0;
-    virtual void __stdcall Slot22() = 0;
-    virtual void __stdcall Slot23() = 0;
-    virtual void __stdcall Slot24() = 0;
-    virtual long __stdcall SetRenderTarget(
-        fable_u32 index,
-        void* surface) = 0;
-    virtual void __stdcall Slot26() = 0;
-    virtual long __stdcall SetDepthStencilSurface(
-        void* surface) = 0;
-};
-
-struct CDisplayManager
-{
-    fable_u8 unknown000[0x0C];
-    CSurface renderColour0C;
-    CSurface renderDepth1C;
-    CSurface backColour2C;
-    CSurface backDepth3C;
-    fable_u8 unknown04C[0x0C];
-    FableDisplayDevice* displayDevice58;
-    fable_u8 unknown05C[0x138];
-    C2DExtentsI renderTargetDimensions194;
-
-    void InitVirtualPixels();
-    void SetViewport(const C2DBoxI& viewport);
-    bool SetRenderTargetAsBackScreen();
-};
-
-static C2DExtentsI g_dimensions = {640, 480};
-static int g_virtualPixelCalls = 0;
-static int g_viewportCalls = 0;
-static C2DBoxI g_viewport = {};
-static void* g_expectedColour = 0;
-static void* g_expectedDepth = 0;
-static long g_colourResult = 0;
-static long g_depthResult = 0;
-
-CSurface& CSurface::operator=(const CSurface& source)
-{
-    resource04 = source.resource04;
-    resourceState08 = source.resourceState08;
-    return *this;
-}
-
-C2DExtentsI CSurface::GetDimensions() const
-{
-    return g_dimensions;
-}
-
-void CDisplayManager::InitVirtualPixels()
-{
-    ++g_virtualPixelCalls;
-}
-
-void CDisplayManager::SetViewport(
-    const C2DBoxI& viewport)
-{
-    ++g_viewportCalls;
-    g_viewport = viewport;
-}
-
-static long __stdcall SetColourTarget(
-    FableDisplayDevice*,
-    fable_u32 index,
-    void* surface)
-{
-    if (index != 0 || surface != g_expectedColour)
-        return -1;
-    return g_colourResult;
-}
-
-static long __stdcall SetDepthTarget(
-    FableDisplayDevice*,
-    void* surface)
-{
-    if (surface != g_expectedDepth)
-        return -1;
-    return g_depthResult;
-}
-
-static void ResetObservations()
-{
-    g_virtualPixelCalls = 0;
-    g_viewportCalls = 0;
-    g_viewport.left = -1;
-    g_viewport.top = -1;
-    g_viewport.right = -1;
-    g_viewport.bottom = -1;
-}
+#include <stdlib.h>
+#include <string.h>
+static int g_fails;
+#define CHECK(c) do { if (!(c)) { ++g_fails; printf("line %d: %s\n", __LINE__, #c); } } while (0)
+static char g_log[2048]; static void Log(const char* what) { strcat(g_log, what); strcat(g_log, " "); }
+#define EXPECT(s) do { if (strcmp(g_log, s)) { ++g_fails; printf("line %d: ran      %s\n   expected %s\n", __LINE__, g_log, s); } g_log[0] = 0; } while (0)
+template<class T> static T& At(void* object, int offset) { return *(T*)((char*)object + offset); }
+extern "C" bool __fastcall Function(void* self);
+#pragma comment(linker, "/alternatename:@Function@4=?SetRenderTargetAsBackScreen@CDisplayManager@@QAE_NXZ")
+static char g_manager[0x2D0]; static void* g_device[1]; static int g_failAt; static long g_dims[2]; static void* g_wantTarget; static void* g_wantDepth;
+extern "C" void* __fastcall AssignSurface(char* self, void*, const char* other) { char b[60]; sprintf(b, "surface+%x=%s%x", self - g_manager, "+", other - g_manager); Log(b); At<void*>(self, 4) = At<void*>((void*)other, 4); return self; }
+extern "C" long* __fastcall GetDimensions(const char* self, void*, long* result) { CHECK(self == g_manager + 0xC); Log("size"); result[0] = g_dims[0]; result[1] = g_dims[1]; return result; }
+extern "C" void __fastcall InitPixels(char* self) { CHECK(self == g_manager && At<long>(g_manager, 0x194) == g_dims[0] && At<long>(g_manager, 0x198) == g_dims[1]); Log("pixels"); }
+extern "C" void __fastcall SetViewport(char* self, void*, const long* box) { CHECK(self == g_manager && box[0] == 0 && box[1] == 0 && box[2] == g_dims[0] && box[3] == g_dims[1]); Log("viewport"); }
+static long __stdcall SetTarget(void* device, unsigned long index, void* surface) { CHECK(device == g_device && index == 0 && surface == g_wantTarget); Log("target"); return g_failAt == 1 ? (long)0x80004005 : g_failAt == 3 ? 1 : 0; }
+static long __stdcall SetDepth(void* device, void* surface) { CHECK(device == g_device && surface == g_wantDepth); Log("depth"); return g_failAt == 2 ? -1 : 0; }
+static void __stdcall Wrong(void*) { CHECK(false); exit(1); }
+#pragma comment(linker, "/alternatename:??4CSurface@@QAEAAV0@ABV0@@Z=@AssignSurface@12")
+#pragma comment(linker, "/alternatename:?GetDimensions@CSurface@@QBE?AVC2DExtentsI@@XZ=@GetDimensions@12")
+#pragma comment(linker, "/alternatename:?InitVirtualPixels@CDisplayManager@@AAEXXZ=@InitPixels@4")
+#pragma comment(linker, "/alternatename:?SetViewport@CDisplayManager@@QAEXABVC2DBoxI@@@Z=@SetViewport@12")
+static void Prepare(int failAt, long x, long y) { static void* table[60]; for (int i = 0; i < 60; ++i) table[i] = (void*)Wrong; table[37] = (void*)SetTarget; table[39] = (void*)SetDepth; g_device[0] = table; memset(g_manager, 0x5A, sizeof g_manager); At<void*>(g_manager, 0x58) = g_device; g_failAt = failAt; g_dims[0] = x; g_dims[1] = y; }
 
 int main()
 {
-    int colourResource;
-    int depthResource;
-    void* vtable[0x28] = {};
-    vtable[0x25] =
-        reinterpret_cast<void*>(SetColourTarget);
-    vtable[0x27] =
-        reinterpret_cast<void*>(SetDepthTarget);
-    void* deviceStorage = vtable;
-    FableDisplayDevice* device =
-        reinterpret_cast<FableDisplayDevice*>(
-            &deviceStorage);
-    CDisplayManager display = {};
-    display.displayDevice58 = device;
-    display.backColour2C.resource04 = &colourResource;
-    display.backColour2C.resourceState08 = 11;
-    display.backDepth3C.resource04 = &depthResource;
-    display.backDepth3C.resourceState08 = 22;
-    g_expectedColour = &colourResource;
-    g_expectedDepth = &depthResource;
-
-    ResetObservations();
-    g_colourResult = 0;
-    g_depthResult = 0;
-    if (!display.SetRenderTargetAsBackScreen() ||
-        g_virtualPixelCalls != 1 ||
-        g_viewportCalls != 1 ||
-        g_viewport.left != 0 ||
-        g_viewport.top != 0 ||
-        g_viewport.right != 640 ||
-        g_viewport.bottom != 480 ||
-        display.renderColour0C.resource04 != &colourResource ||
-        display.renderDepth1C.resource04 != &depthResource)
-    {
-        printf("FABLETLC_DISPLAY_BACK_SCREEN_BEHAVIOR FAIL code=1\n");
-        return 1;
+    for (int f = 0; f < 4; ++f) for (long x = 1; x < 3000; x += 799) {
+        Prepare(f, x, x + 7); g_wantTarget = At<void*>(g_manager, 0x30) = (void*)0x1111; g_wantDepth = At<void*>(g_manager, 0x40) = (void*)0x2222; char want[sizeof g_manager]; memcpy(want, g_manager, sizeof want); At<long>(want, 0x10) = 0x1111; At<long>(want, 0x20) = 0x2222; At<long>(want, 0x194) = x; At<long>(want, 0x198) = x + 7;
+        CHECK(Function(g_manager) == (f == 0 || f == 3)); EXPECT(f == 1 ? "surface+c=+2c surface+1c=+3c size pixels target " : f == 2 ? "surface+c=+2c surface+1c=+3c size pixels target depth " : "surface+c=+2c surface+1c=+3c size pixels target depth viewport "); CHECK(!memcmp(want, g_manager, sizeof want));
     }
-
-    ResetObservations();
-    g_colourResult = -1;
-    if (display.SetRenderTargetAsBackScreen() ||
-        g_virtualPixelCalls != 1 ||
-        g_viewportCalls != 0)
-    {
-        printf("FABLETLC_DISPLAY_BACK_SCREEN_BEHAVIOR FAIL code=2\n");
-        return 2;
-    }
-
-    ResetObservations();
-    g_colourResult = 0;
-    g_depthResult = -1;
-    if (display.SetRenderTargetAsBackScreen() ||
-        g_virtualPixelCalls != 1 ||
-        g_viewportCalls != 0)
-    {
-        printf("FABLETLC_DISPLAY_BACK_SCREEN_BEHAVIOR FAIL code=3\n");
-        return 3;
-    }
-
-    printf("FABLETLC_DISPLAY_BACK_SCREEN_BEHAVIOR PASS\n");
-    return 0;
+    printf(g_fails ? "009bf220_TEST FAIL\n" : "FABLETLC_DISPLAY_BACK_SCREEN_BEHAVIOR PASS\n");
+    return g_fails ? 1 : 0;
 }

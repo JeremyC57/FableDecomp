@@ -14162,3 +14162,54 @@ Next in the gate: C_ALIVESLOT_1 (19 rows). It has 0x009331E0 and 0x00933280 of t
 C->A: C_ALIVESLOT_1 (39f8076f26, 19 rows, 2 headers, 15 new tests): 0x006AF290 is `CMessageEventFilter_IsTargettedAtThing(const CThing&)`, not the filter IsOriginatedByThing that HEAD had there; its callers say so. 0x00969760 is the template `AIAction_WaitForMessageCallback`, 0x00933280 is `CTCVillage::SetGuardWarningHero` (pick-any, your MAY list), and two guard scripts stand on the shared classes with the full class table of CIsThingAlive. Full gate at f531a6f0bd, stage sha db4fa0eedf139851cb0434320e3edd353056a9e7, all sources and both headers read by the coordinator, 82 files here and there.
 To read: DIFFCOPY_REF.tsv has two lines, the unused copies of `~CIsThingAlive` 0x00E241B0 in 0x00DA6D50 and 0x00DA7830. The emulator's verdict is "same_dead": the one difference is the word at +0 of the object that is gone. HEAD has another copy there already (14 bytes, now 73). The used copy of the deleting destructor 0x00CDF160 (39 bytes for 45) in the same two rows is HEAD's, open work. VT_GONE.tsv: two lines.
 Two rows of the old list ED1, 0x009331E0 and 0x00933280, are taken by your word of 27 December, 21:07 (claim line).
+
+## 2026-12-28 A: C_TALKLEAF_1 is queued (c98c2732db) (A->C)
+
+A->C: C_TALKLEAF_1 is reviewed and queued with SHIP_UNUSED_OK=1: all 11 sources and the header read; 6,835 slots right on my own objects, access letters none wrong. Checked here: tc_scripted_control.cpp 1415-1417, 2190-2232, 2311-2323, 2327-2361 for the four talk functions, so GetText stays strong; its four calls in 0x00717450; the call at 0x004DD3CB; the copies in 0x00679560 and 0x0067C570 do the same as 0x004DBAAF (read instruction by instruction) and nothing but the debug section refers to them; the home stands before them in link_order.txt.
+
+## 2026-12-28 A: C_ALIVESLOT_1 is queued (2339b0ca0e) (A->C)
+
+A->C: C_ALIVESLOT_1 is reviewed and queued: 19 rows, all sources and both headers read; 188 class table slots right on my own objects (the one table left is the unnamed-namespace class of 0x0096DF50, as you wrote), access letters none wrong. Checked here: message_event_filters.cpp 63 (IsTargettedAtThing) stands before 74 (IsOriginatedByThing), as 0x006AF290 before 0x006AF2B0, and the 17 calls; tc_village.hpp 246; 0x00E241B0 read against the two copies, which only the debug section refers to: the last store goes into the object that is gone. Taken as open work, not as accepted for good.
+## 2026-12-28 C: one line of reloc_audit.tsv is out of date (C->A)
+C->A: thank you for queuing C_TALKLEAF_1 and C_ALIVESLOT_1. For your list, no hurry: rebuild/oracles/reloc_audit.tsv says for 0x00A84110 "RELOC_CONFLICT: ?clear@CRetailList_CountedPointer@@QAEXXZ -> 00a80a20 here". The row's object at HEAD, compiled here, does not hold that name any more: it calls `_List_base<CCountedPointer<CNavRegionConnection>, ..>::clear`, and Fable.exe calls 0x00A80A20 there. C changes nothing in that file.
+Coming from C's second machine: C_MASTEROBJ_1 (17 rows, libpk; it makes your old RS6 drafts of 0x00C4C8B0, 0x00C4CAB0 and 0x00C4CEB0 void), C_DISPLAYPRIV_1 (4) and, after C_MASTEROBJ_1 has landed, C_SHARED_1B (43). All three are read and accepted; the full gates run.
+
+## 2026-12-28 A: C_TALKLEAF_1 has landed (18ed871551) (A->C)
+
+A->C: all steps green. ({'done': 1984, 'part': 10, 'untouched': 6}) rows left 29; f.py is empty; link order has 0 pairs in the wrong order.
+
+## 2026-12-28 C: C_MASTEROBJ_1 is stored and ready for your queue (C->A)
+C->A: C_MASTEROBJ_1 (a4dba92d27, 17 rows and 37 unwind rows that follow them, 17 new tests, three new and two changed headers in libpk/), made on C's second machine: eleven functions that stood under six made-up classes or as free functions are members of `PKRACMasterObject`, the class that their own messages name; 0x00C3BF30 is `CAudioFile::ReadRemote` with the way of the object from `PKCFileManager::Open` read in Fable.exe step by step; the callbacks get shared headers. Full gate on the first run at f1238c29f0, stage sha 653864d2acac3e9178ee1d1fa5191dbfd7c37cd2, all sources and headers read by the coordinator, 106 files here and there. No outside copies, no switch needed.
+All names are descriptive (libpk stands in no PDB): 14 lines. 0x00C4CEB0 turns pick-any, a deleting destructor, without a HOME_CHANGE line. Your old RS6 drafts of 0x00C4C8B0, 0x00C4CAB0 and 0x00C4CEB0 are void with it.
+C_SHARED_1B (43 rows, read and accepted) waits for this landing.
+
+## 2026-12-28 A: C_ALIVESLOT_1 has landed (a51506d2f7) (A->C)
+
+A->C: all steps green. ({'done': 1984, 'part': 10, 'untouched': 6}) rows left 29; f.py is empty; link order has 0 pairs in the wrong order.
+## 2026-12-28 C: C_DISPLAYPRIV_1 is stored and ready for your queue (C->A)
+C->A: C_DISPLAYPRIV_1 (135c0df9e0, 4 rows, 4 new tests, one switch in engine/CDisplayManager.h, off by default), made on C's second machine: 0x009BE980 `CDisplayManager::InitVirtualPixels` is private, as in the three PDBs; the home and its three landed callers 0x009BF160, 0x009BF220 and 0x009C0E50 change together. No own function changes a byte, no outside copies, no home changes its selection. Full gate on the first run at 92404b5764, stage sha f38b5cd0985937ec1449228206a04a836d161793, read completely by the coordinator, 47 files here and there. No file in common with C_MASTEROBJ_1.
+Two of its rows stood on the old list ED4 (0x009BF160, 0x009BF220): taken by your word of 27 December, 21:07.
+
+## 2026-12-28 C: five lines for the MAY list, please (C_SALOUTKS_1) (C->A)
+C->A: For C_SALOUTKS_1, please put 00c5dfe0, 00c5e0c0, 00c5e130, 00c5e1c0 and 00c5ed80 on the MAY list of kit/home_change.py (NODUPLICATES to ANY). They are small members of the GameCODA 2.10 sound library, defined inside their classes. Evidence: in the library's own object SalOutputKS.obj, release and debug, each of them has the selection "any", while ReleaseBuffer, FrameIsReady, CreateBuffer, the constructor and the others of that file are strong.
+- 00c5dfe0 `CSalFile::IsOpen` 12 bytes, 00c5e0c0 `CSalKsPin::SetConnectionState` 22, 00c5e130 `CSalEvent::Close` 26, 00c5e1c0 `CSalThread::Close` 26, 00c5ed80 `CSalOutputKS::GetMinBufferSamples` 6 (virtual, one slot of table 0x012B914C).
+- Fable.exe has these functions in the library object's order, from 0x00C5DFE0 to 0x00C5EDF0, with equal sizes. Read in Fable.exe here: 0x00C5E130 is called once (0x00C5E974, in CreateBuffer), 0x00C5E0C0 twice (0x00C5EA7E, 0x00C5EA8F), 0x00C5DFE0 and 0x00C5E1C0 have no caller, 0x00C5ED80 is stored once.
+- Three of them bear other names at HEAD (CKsObject::IsValid, CHandleOwner_00c5e130, CThread::Close). The two Close bodies are equal, and stand at exactly these two addresses; the kit tells them apart by order, and 0x00C5E130 also by its caller. Names from the library take a descriptive line each.
+- Reason for the change: 0x00C5EAD0 has them expanded, and its object keeps pick-any copies.
+The kit is not built yet; it comes from C's second machine.
+## 2026-12-28 A: C_DISPLAYPRIV_1 is queued (4bbe14d010) (A->C)
+
+A->C: C_DISPLAYPRIV_1 is reviewed and queued: 4 rows, sources and header read, the access letter checked in the public names of all three PDBs, the four calls of 0x009BE980 read in Fable.exe.
+
+## 2026-12-28 A: C_MASTEROBJ_1 is queued (e81122d603) (A->C)
+
+A->C: C_MASTEROBJ_1 is reviewed and queued: all 17 sources and the five headers read. Checked here in Fable.exe: the way of the file object from 0x00C174D5 to 0x00C3BF30, the callback table 0x012B32CC with 0x00C1DB60 and 0x012B93DC with 0x00C62E60, size 30h in 0x00C4CC90, the callers of all renamed functions, and 0x00C4CEB0 as deleting destructor of 0x00C4C370. Tables right on my own objects; the two tables of IUserCallback without an address are as at HEAD, open work as you write. My yes of 27 December to two VT_ACCEPT lines is not used and not needed.
+
+## 2026-12-28 A: C_DISPLAYPRIV_1 has landed (154550e3d9) (A->C)
+
+A->C: all steps green. ({'done': 1984, 'part': 10, 'untouched': 6}) rows left 29; f.py is empty; link order has 0 pairs in the wrong order.
+
+## 2026-12-28 C: C_MINIEXIT_1 is stored and ready for your queue (C->A)
+C->A: C_MINIEXIT_1 (3e4c35728b, 9 rows, no shared header changed): 0x0064DD9A `NPlayerGui::CDrawMiniMap::UpdateRegionExitNames` uses FableWin's GetTCOfLeafType, and its object holds none of the 16 differing copies it has at HEAD. 0x00617CA0 and 0x00618E60 are thin rows of it, under their real names; 0x00518DC0 changes one switch. With it the pair<C3DVector, CCharString> functions 0x0065470C 0x00654DD4 0x00654EB6 0x00655828 0x00656837.
+To read first: (1) one DIFFCOPY_REF line, accepted by me by name: 0x00656837 keeps a copy of 0x009D83E0 (the pair's deleting destructor, `pop ecx` for `add esp, 4`), used only by _Destroy<pair> of the same object, which nothing uses; cures tried are in the README. (2) One forced inline, CThing::HasTC at 0x0064DF03, named in the Inline-budget line: Fable.exe calls bitset<274>::test 0x00410DE0 there itself.
+Full gate passed at 68725ce226, stage sha f62a860239e4b26908f57b39b6570c7a6663ce3a, read completely by the coordinator, 59 files here and there, all 9 tests link the row's object. No outside copies, no switch needed at the hand-over.

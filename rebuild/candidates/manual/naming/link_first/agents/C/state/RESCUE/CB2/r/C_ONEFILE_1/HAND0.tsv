@@ -1,2 +1,3 @@
 006ed8c0	?DeregisterAttackedCombatant@CCombatManager@@QAEXPAVCThingCreatureBase@@@Z	?DeregisterAttackedCombatant@CCombatManager@@AAEXAAVCThingCreatureBase@@@Z	006ed8c0
 005356a0	?clear@CRetailList_CountedPointer@@QAEXXZ	?clear@?$_List_base@V?$CCountedPointer@VCAction@NUISystem@@@@V?$allocator@V?$CCountedPointer@VCAction@NUISystem@@@@@std@@@std@@QAEXXZ	005356a0
+005359a0	??_GCActionList@@QAEPAXI@Z	??_G?$list@V?$CCountedPointer@VCAction@NUISystem@@@@V?$allocator@V?$CCountedPointer@VCAction@NUISystem@@@@@std@@@std@@QAEPAXI@Z	005359a0

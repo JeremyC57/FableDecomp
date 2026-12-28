@@ -47,7 +47,7 @@ static void __stdcall Wrong(void*) { CHECK(false); exit(1); }
 #pragma comment(linker, "/alternatename:?Init@CRenderManagerCore@@QAEXPAUIDirect3DDevice9@@@Z=@InitRender@12")
 #pragma comment(linker, "/alternatename:?SingletonInstance@CShaderRenderManager@@0V1@A=_g_shader")
 #pragma comment(linker, "/alternatename:?Initialise@CShaderRenderManager@@QAEXPAVCRenderManager@@PAUIDirect3DDevice9@@@Z=@InitShader@16")
-#pragma comment(linker, "/alternatename:?InitVirtualPixels@CDisplayManager@@QAEXXZ=@VirtualPixels@4")
+#pragma comment(linker, "/alternatename:?InitVirtualPixels@CDisplayManager@@AAEXXZ=@VirtualPixels@4")
 int main()
 {
     void* d3dTable[20]; int i; for (i = 0; i < 20; ++i) d3dTable[i] = (void*)Wrong; d3dTable[14] = (void*)GetDeviceCaps; g_d3d[0] = d3dTable; void* oldTable[2] = { (void*)Delete, (void*)Wrong }; g_old.Table = oldTable; static const long sizes[] = { -4, 31, 32, 33, 800 };

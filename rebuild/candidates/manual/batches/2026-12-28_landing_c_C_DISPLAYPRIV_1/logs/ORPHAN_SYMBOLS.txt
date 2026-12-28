@@ -1,0 +1,1 @@
+?InitVirtualPixels@CDisplayManager@@QAEXXZ	009be980

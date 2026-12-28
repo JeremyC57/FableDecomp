@@ -6,7 +6,9 @@
 //   the _List_base ctor / dtor (FABLE_RETAIL_STLP_LIST_BASE_VISIBLE_NOINLINE: calls 0x00615520 / 0x00615540, the allocator temporary
 //   homed in the argument byte [ebp+0Bh]), the GetAllThings bodies (FABLE_RETAIL_CTHINGSEARCHTOOLS_ALLTHINGSBODY: calls 0x00617CA0 /
 //   0x00618E60), and the visible filter call operator (FABLE_RETAIL_CTHINGFILTER_HASTCOFLEAFTYPE_BODY: declared only, the empty filter
-//   temporary takes its own frame word, frame 0x50 v 0x4C; stub-body probe and real body both match).
+//   temporary takes its own frame word, frame 0x50 v 0x4C; stub-body probe and real body both match). One forced: CThing::HasTC in
+//   PeekTC (FABLE_RETAIL_CTHING_HASTC_FORCEINLINE; one site: 0x0064DF03 calls bitset<274>::test 0x00410DE0 itself, `lea ecx, [esi+20h]`
+//   at 0x0064DF00; plain inline keeps a call of HasTC 0x004118C0 in this size-compiled function, 579 bytes for 580).
 // Retail: Fable.exe (TLC, VC7.1) @ 0x0064DD9A, 580 bytes, `ret 4` (size-optimised NPlayerGui TU, player_gui_draw_modules.obj).
 // Name: Ego_r.pdb, FableWin.pdb and Ego_d.pdb ?UpdateRegionExitNames@CDrawMiniMap@NPlayerGui@@IAEXABVCRegion@@@Z (protected); called by the
 //   landed SetRegion 0x0064DFDE. Locals and scopes: Ego_d.pdb.
@@ -31,8 +33,6 @@
 // Ego_d line table (C13 lines, carved): every statement in the text's order and scopes (world_map 1184 before region_number 1185;
 //   exit_name 1202 before exit_pos 1204). Unreproduced: lines 1198 (474 B) and 1229 (481 B), each around the PeekTCDriver / PeekTC call,
 //   are far larger than the call (retail keeps only the call and ignores its result); not written.
-#define FABLE_RETAIL_CCHARSTRING_FORCEINLINE_TEXT_EQ
-#define FABLE_RETAIL_CCHARSTRING_FORCEINLINE_EQ
 #define FABLE_RETAIL_CTHING_HASTC_FORCEINLINE
 #define FABLE_RETAIL_DEF_CLASS_BASE
 #define FABLE_RETAIL_CWORLDMAP

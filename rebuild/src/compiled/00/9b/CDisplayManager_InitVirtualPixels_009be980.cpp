@@ -1,5 +1,7 @@
 // CDisplayManager::InitVirtualPixels() -- switch to resolution-independent virtual coordinates: whole virtual pixels per screen pixel (65536 / size, floored) and the resulting virtual screen size
 // Naming (NF480 r2a, 2026-11-28): the global at 0x013961E8 is bound under its PDB data name VIRTUAL_SCREEN_WIDTH (was g_virtualScreenWidth; rename2 reject, T3 rename2).
+// Leaf: ?InitVirtualPixels@CDisplayManager@@AAEXXZ
+// Name: private in Ego_r.pdb, FableWin.pdb and Ego_d.pdb.
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x009BE980, length 130 bytes.
 // Callees: floor @ 0x00BFEB8A (the CRT import thunk, called directly). Globals (doubles in .data): the virtual pixel scales
 // @ 0x013CA800 (x) / 0x013CA808 (y), the virtual screen width @ 0x013961E8 and height @ 0x013961F0 (read by the landed
@@ -17,18 +19,17 @@ extern double g_virtualPixelScaleY;                // 0x013CA808
 extern double VIRTUAL_SCREEN_WIDTH;                // 0x013961E8
 extern double VIRTUAL_SCREEN_HEIGHT;               // 0x013961F0
 
-class C2DExtentsI { public:
-    long X;                                        // +0x00
-    long Y;                                        // +0x04
-};
-
-class CDisplayManager { public:
-    unsigned char _pad0[0x194];
-    C2DExtentsI   RenderTargetDimensions;          // +0x194
-    unsigned char _pad19c[0x254 - 0x19c];
-    bool          VirtualCoordsResolutionIndependant;   // +0x254
-    void InitVirtualPixels();
-};
+#define FABLE_RETAIL_CDISPLAYMANAGER
+#define FABLE_RETAIL_CDISPLAYMANAGER_INITVIRTUALPIXELS
+#define FABLE_RETAIL_CDISPLAYMANAGER_INITVIRTUALPIXELS_PRIVATE
+#define FABLE_RETAIL_C2DBOXI
+#define FABLE_RETAIL_CPIXELFORMAT
+#define FABLE_RETAIL_CPIXELFORMAT_SIGNED
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_SCOPED_PTR
+#include "engine/C2DExtentsI.h"
+#include "engine/CPixelFormat.h"
+#include "engine/CDisplayManager.h"
 
 void CDisplayManager::InitVirtualPixels()
 {

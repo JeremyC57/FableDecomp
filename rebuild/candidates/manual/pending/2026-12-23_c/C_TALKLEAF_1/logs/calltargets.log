@@ -1,0 +1,9 @@
+stand-in 005fe840 -> 00617ca0 ??$GetAllThings@VCThing@@V?$list@PBVCThing@@V?$allocator@PBVCThing@@@s | home self ??$GetAllThings@VCThing@@U?$CResultList@PBVCThing@@@@VCThingFilter_Has
+stand-in 005fe840 -> 00618ca0 ?push_back@?$vector@VCUIMiniMapMarker@CTCInventoryMap@@V?$allocator@VC | home self ?push_back@CRegionExitMarkerVector@@QAEXABUSRegionExitMarker@@@Z
+stand-in 005fe840 -> 00618e60 ??$GetAllThings@VCThing@@V?$list@PBVCThing@@V?$allocator@PBVCThing@@@s | home self ??$GetAllThings@VCThing@@U?$CResultList@PAVCThing@@@@UCThingFilter_Has
+stand-in 005fe840 -> 00618ca0 ?push_back@?$vector@VCUIMiniMapMarker@CTCInventoryMap@@V?$allocator@VC | home self ?push_back@CRegionExitMarkerVector@@QAEXABUSRegionExitMarker@@@Z
+stand-in 0082afa0 -> 00617ca0 ??$GetAllThings@VCThing@@V?$list@PBVCThing@@V?$allocator@PBVCThing@@@s | home self ??$GetAllThings@VCThing@@U?$CResultList@PBVCThing@@@@VCThingFilter_Has
+stand-in 0082afa0 -> 00618e60 ??$GetAllThings@VCThing@@V?$list@PBVCThing@@V?$allocator@PBVCThing@@@s | home self ??$GetAllThings@VCThing@@U?$CResultList@PAVCThing@@@@UCThingFilter_Has
+stand-in 0082afa0 -> 0082c920 ?insert@?$list@VCMarkerInfo@CMiniMapDisplay@@V?$allocator@VCMarkerInfo | home self ?insert@?$list@VCMarkerInfo@CMiniMapDisplay@@V?$allocator@VCMarkerInfo
+stand-in 009039d0 -> 00712c20 ?SetLocked@CTCScriptedControl@@QAEXAAVCScriptGameResourceObjectScripte | home self ?SetLocked@CTCScriptedControl@@QAEXPAVCBaseObject@@J@Z
+CALLTARGETS C_TALKLEAF_1: 703 references, 0 BAD, 0 BAD VALUE, 8 stand-in, 0 names without home or binding, 0 rows not read, 0 reviewed, 2 funclet rows left out

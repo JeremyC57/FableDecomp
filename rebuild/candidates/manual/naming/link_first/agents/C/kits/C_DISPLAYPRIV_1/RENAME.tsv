@@ -1,0 +1,5 @@
+old	new	address	note
+?InitVirtualPixels@CDisplayManager@@QAEXXZ	?InitVirtualPixels@CDisplayManager@@AAEXXZ	009be980	the self (respell_batch)
+?InitVirtualPixels@CDisplayManager@@QAEXXZ	?InitVirtualPixels@CDisplayManager@@AAEXXZ	009bf160	the call / reference to 0x009BE980 (respell_batch)
+?InitVirtualPixels@CDisplayManager@@QAEXXZ	?InitVirtualPixels@CDisplayManager@@AAEXXZ	009bf220	the call / reference to 0x009BE980 (respell_batch)
+?InitVirtualPixels@CDisplayManager@@QAEXXZ	?InitVirtualPixels@CDisplayManager@@AAEXXZ	009c0e50	the call / reference to 0x009BE980 (respell_batch)

@@ -1,0 +1,30 @@
+step4 regrade 74 / 74
+CALLTARGETS C_TALKLEAF_1: 703 references, 0 BAD, 0 BAD VALUE, 8 stand-in, 0 names without home or binding, 0 rows not read, 0 reviewed, 2 funclet rows left out
+ROWDATA C_TALKLEAF_1: 71 rows read, 37 things compared, 0 rows differ, 0 not read, 0 without an object, 0 library rows left out
+ownhead C_TALKLEAF_1 71 objects
+005fe840 HEAD debt, unchanged 00429c53 ??1?$CCountedPointer@VCComponent@NUISystem@@@@QAE@XZ
+005fe840 HEAD debt, unchanged 006182f0 ?_M_insert_overflow@?$vector@VCUIMiniMapMarker@CTCInventoryMap@@V?$allocator@VCUIMiniMapMarker@CTCInventoryMap@@@std@@@std@@IAEXPAVCUIMiniMapMarker@CTCInventoryMap@@ABV34@ABU__false_type@2@I_N@Z
+0068dd00 HEAD debt, unchanged 0059422b ??$PeekTC@$$CBVCTCCarrying@@@CThing@@QBE_NPAPBVCTCCarrying@@@Z
+0068dd00 HEAD debt, unchanged 006565e0 ??$PeekTC@$$CBVCTCActionUseBase@@@CThing@@QBE_NPAPBVCTCActionUseBase@@@Z
+step5 C_TALKLEAF_1 11 rows done
+new-self definers (N4_TOOLS3): 8 landed objects outside the kit define 1 of the 5 new selves (orphan cache census)
+strong-definition pre-check: 11 row objects, 127 self hits compiled, 0 clashes, 6 HEAD debt, 0 with a declared definer (judged by the link), 0 identical copies of a NODUPLICATES home fixed next (STRONGDEF.txt)
+selection-change check (tools02g): 0 symbols an owner now emits pick-any instead of NODUPLICATES, read with the new selves
+new-self check (S2_CST-2): 5 new selves (0 homes define no copy, 0 anonymous-namespace), 51 candidate objects read (4 landed compiled, 0 not compilable), 2 define the self: 0 identical pick-any copies, 0 T3 pick-any debt, 2 pre-existing outside copies listed (OUTSIDE_COPIES.txt)
+ 
+strongdef exit 0
+SELECTION_CHANGE 004dbaaf NODUPLICATES -> ANY NOT STATED (template) ??0?$_Rb_tree_base@U?$pair@$$CBW4EOpinionAttitudeType@@M@std@@V?$allocator@U?$pair@$$CBW4EOpinionAttitudeType@@M@std@@@2@@std@@QAE@ABV?$allocator@U?$pair@$$CBW4EOpinionAttitudeType@@M@std@@@1@@Z
+SELECTION_CHANGE summary: 11 rows measured, 10 unchanged, 1 changed, 0 not measured
+ 
+step6 C_TALKLEAF_1: 54 objects with class tables, exit 0
+usedcopies:
+usedcopies exit 1
+005fe840	00429c53	53	bytes	unused	DIFF at 0 CALL ??3@YAXPAX@Z not 0038045e	??1?$CCountedPointer@VCComponent@NUISystem@@@@QAE@XZ
+005fe840	006182f0	306	bytes	USED by ?push_back@?$vector@VCUIMiniMapMarker@CTCInventoryMap@@V?$al	DIFF at 5b CALL ??0CCharString@@QAE@ABV0@@Z not 57ea8bd3 CALL ??1CCharString@@QAE@XZ not 1d250717 CALL _free not 2485c891	?_M_insert_overflow@?$vector@VCUIMiniMapMarker@CTCInventoryMap@@V?$allocator@VCUIMiniMapMarker@CTCInventoryMap@@@std@@@std@@IAEXPAVCUIMiniMa
+0068dd00	0059422b	67	bytes	unused	DIFF at 0 CALL ?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCT not c827cd9a	??$PeekTC@$$CBVCTCCarrying@@@CThing@@QBE_NPAPBVCTCCarrying@@@Z
+0068dd00	006565e0	69	bytes	unused	DIFF at 0 CALL ?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCT not fcab2dcf	??$PeekTC@$$CBVCTCActionUseBase@@@CThing@@QBE_NPAPBVCTCActionUseBase@@@Z
+00711fe0	0059422b	67	bytes	unused	DIFF at 0 CALL ?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCT not c827cd9a	??$PeekTC@$$CBVCTCCarrying@@@CThing@@QBE_NPAPBVCTCCarrying@@@Z
+00711fe0	005c155b	69	bytes	unused	DIFF at 0 CALL ?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCT not fca1dd4a	??$PeekTC@$$CBVCTCWeapon@@@CThing@@QBE_NPAPBVCTCWeapon@@@Z
+00715110	0059422b	67	bytes	unused	DIFF at 0 CALL ?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCT not c827cd9a	??$PeekTC@$$CBVCTCCarrying@@@CThing@@QBE_NPAPBVCTCCarrying@@@Z
+00715110	005c155b	69	bytes	unused	DIFF at 0 CALL ?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCT not fca1dd4a	??$PeekTC@$$CBVCTCWeapon@@@CThing@@QBE_NPAPBVCTCWeapon@@@Z
+00718650	0065d7ba	30	bytes	USED by ??_7?$CIntelligentPointer@VCThingObject@@@@6B@	DIFF at e	??_G?$CIntelligentPointer@VCThingObject@@@@UAEPAXI@Z

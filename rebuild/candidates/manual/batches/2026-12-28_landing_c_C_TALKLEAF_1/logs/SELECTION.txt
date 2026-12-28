@@ -1,0 +1,2 @@
+SELECTION_CHANGE 004dbaaf NODUPLICATES -> ANY NOT STATED (template) ??0?$_Rb_tree_base@U?$pair@$$CBW4EOpinionAttitudeType@@M@std@@V?$allocator@U?$pair@$$CBW4EOpinionAttitudeType@@M@std@@@2@@std@@QAE@ABV?$allocator@U?$pair@$$CBW4EOpinionAttitudeType@@M@std@@@1@@Z
+SELECTION_CHANGE summary: 71 rows measured, 70 unchanged, 1 changed, 0 not measured

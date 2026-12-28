@@ -1,0 +1,7 @@
+??$?RVCMessageEvent@@@?$CFilter_Bind3@VCMessageEventFilter_IsOfType@@VCMessageEventFilter_IsOriginatedByThing@@VCMessageEventFilter_IsTargettedAtThing@@@@QBE_NABVCMessageEvent@@@Z
+??0?$_List_iterator@VCMessageEvent@@U?$_Const_traits@VCMessageEvent@@@std@@@std@@QAE@PAU_List_node_base@1@@Z
+??D?$_List_iterator@VCMessageEvent@@U?$_Const_traits@VCMessageEvent@@@std@@@std@@QBEABVCMessageEvent@@XZ
+??E?$_List_iterator@VCMessageEvent@@U?$_Const_traits@VCMessageEvent@@@std@@@std@@QAEAAU01@XZ
+?GetMessageEventManager@CWorld@@QBEABVCMessageEventManager@@XZ
+?begin@?$list@VCMessageEvent@@V?$allocator@VCMessageEvent@@@std@@@std@@QBE?AU?$_List_iterator@VCMessageEvent@@U?$_Const_traits@VCMessageEvent@@@std@@@2@XZ
+?end@?$list@VCMessageEvent@@V?$allocator@VCMessageEvent@@@std@@@std@@QBE?AU?$_List_iterator@VCMessageEvent@@U?$_Const_traits@VCMessageEvent@@@std@@@2@XZ

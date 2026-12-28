@@ -1,0 +1,5 @@
+owner	old	new	target
+009be980	?InitVirtualPixels@CDisplayManager@@QAEXXZ	?InitVirtualPixels@CDisplayManager@@AAEXXZ	009be980
+009bf160	?InitVirtualPixels@CDisplayManager@@QAEXXZ	?InitVirtualPixels@CDisplayManager@@AAEXXZ	009be980
+009bf220	?InitVirtualPixels@CDisplayManager@@QAEXXZ	?InitVirtualPixels@CDisplayManager@@AAEXXZ	009be980
+009c0e50	?InitVirtualPixels@CDisplayManager@@QAEXXZ	?InitVirtualPixels@CDisplayManager@@AAEXXZ	009be980

@@ -1,0 +1,12 @@
+diff --git a/rebuild/src/compiled/00/53/NUISystemCList_AddActionOnInactive_0053848f.cpp b/rebuild/src/compiled/00/53/NUISystemCList_AddActionOnInactive_0053848f.cpp
+index 737c294..c9613c8 100644
+--- a/rebuild/src/compiled/00/53/NUISystemCList_AddActionOnInactive_0053848f.cpp
++++ b/rebuild/src/compiled/00/53/NUISystemCList_AddActionOnInactive_0053848f.cpp
+@@ -20,6 +20,7 @@
+ #define FABLE_RETAIL_CLIST
+ #define FABLE_RETAIL_STLP_LIST_PUSHBACK_NOINLINE
+ #define FABLE_RETAIL_STLP_LIST_BASE_VISIBLE_NOINLINE
++#define FABLE_RETAIL_STLP_LIST_CLEAR_OUTOFLINE   // 0x005356A0: declared only, so this file writes no copy of it
+ #include "engine/NUISystem_CList.h"
+ 
+ void NUISystem::CList::AddActionOnInactive(CCountedPointer<NUISystem::CAction>& action)

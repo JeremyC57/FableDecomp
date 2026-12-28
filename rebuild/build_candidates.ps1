@@ -1375,7 +1375,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00713290'
-        Module = 'CCategory'
+        Module = 'NTCScriptedControl::CActionTalkBase'
         Source = '00/71/CCategory_GetHighlightedItemCountInCategory_00713290.cpp'
         TestSource = '00/71/CCategory_GetHighlightedItemCountInCategory_00713290_test.cpp'
         PassPattern = 'CCategory_00713290_TEST PASS'
@@ -125098,7 +125098,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '004dbaaf'
-        Module = '_global'
+        Module = 'std::_Rb_tree_base'
         Source = '00/4d/global_Alloc24ByteStruct8_004dbaaf.cpp'
         TestSource = '00/4d/global_Alloc24ByteStruct8_004dbaaf_test.cpp'
         PassPattern = 'ALLOC22_004dbaaf_PASS'
@@ -156602,7 +156602,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00933280'
-        Module = '_unattributed'
+        Module = 'CTCVillage'
         Source = '00/93/unattributed_AssignTarget00933280_00933280.cpp'
         TestSource = '00/93/unattributed_AssignTarget00933280_00933280_test.cpp'
         PassPattern = '00933280_TEST PASS'
@@ -207015,7 +207015,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '006af290'
-        Module = 'CMessageEventFilter_IsOriginatedByThing'
+        Module = 'CMessageEventFilter_IsTargettedAtThing'
         Source = '00/6a/CMessageEventFilterIsOriginatedByThing_CMessageEventFilterIsOriginatedByThing_006af290.cpp'
         TestSource = '00/6a/CMessageEventFilterIsOriginatedByThing_CMessageEventFilterIsOriginatedByThing_006af290_test.cpp'
         PassPattern = '006af290_TEST PASS'

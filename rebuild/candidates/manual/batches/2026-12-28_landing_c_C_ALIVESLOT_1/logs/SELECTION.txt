@@ -1,0 +1,3 @@
+SELECTION_CHANGE 00933280 NODUPLICATES -> ANY stated in HOME_CHANGE.tsv ?SetGuardWarningHero@CTCVillage@@QAEXPAVCThingAICreature@@@Z
+SELECTION_CHANGE 00969760 NODUPLICATES -> ANY NOT STATED (template) ??$AIAction_WaitForMessageCallback@V?$CFilter_Bind2@VCMessageEventFilter_IsOfType@@VCMessageEventFilter_IsTargettedAtThing@@@@@CAIStateGroupBase@@IAE?AW4EAIActionReturn@@W4EAIActionRepeat@@ABV?$CFilter_Bind2@VCMessageEventFilter_IsOfType@@VCMessageEventFilter_IsTargettedAtThing@@@@PAPBVCMessageEvent@@@Z
+SELECTION_CHANGE summary: 19 rows measured, 17 unchanged, 2 changed, 0 not measured

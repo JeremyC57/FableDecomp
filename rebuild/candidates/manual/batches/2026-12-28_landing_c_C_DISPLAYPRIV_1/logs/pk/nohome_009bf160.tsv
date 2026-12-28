@@ -1,0 +1,5 @@
+??0C2DBoxI@@QAE@JJJJ@Z
+?GetD3DSurface@CSurface@@QBEPAUIDirect3DSurface9@@XZ
+?GetPRenderToSurface@CRenderTarget@@QAEPAVCSurface@@XZ
+?GetPZBuffer@CRenderTarget@@QAEPAVCSurface@@XZ
+?Initialise@C2DBoxI@@QAEXJJJJ@Z

@@ -6271,3 +6271,18 @@ date	account	item	kind	status	note
 2026-12-28	C	009331e0,00933280	naming	claimed	C_ALIVESLOT_1; taken from ED1 / given by A 2026-12-27 21:07 (ED1 to ED4 have ended)
 2026-12-28	C	engine/CCountedPointer.h,0053848f,005384dd,005359a0	naming	claimed	C_ONEFILE_1: one switch, off by default; three rows of the list of CAction pointers (from B_STLHOMES_1)
 2026-12-28	C	01212280,012141c0,01215910,01215918,01215920,0121592b,01215cfa,01215d02,01215d0a,01215d12,01215d1a,01216442,012164c0,00c19fa0,00c32fa0,00c62920	naming	claimed	C_MASTEROBJ_1: unwind rows that follow their parents, and three rows that only include a changed header
+2026-12-28	C	009bf160,009bf220	naming	claimed	C_DISPLAYPRIV_1; taken from ED4 / given by A 2026-12-27 21:07 (ED1 to ED4 have ended)
+2026-12-28	C	00664ba0,006de8c0,0072f170,008af850	naming	claimed	C_GETSUBDEF_1: the last rows with a wrong copy of GetSubDef<CCreatureDef> (home 00485815)
+2026-12-28	C	005d66ba	naming	claimed	C_GETSUBDEF_1; taken from ED2 / given by A 2026-12-27 21:07 (ED1 to ED4 have ended)
+2026-12-28	C	00713290,007132c0,00714f60,00717450,004ac030,005fe840,0068dd00,007032f0,00802e00,0082afa0,004dbaaf,engine/NTCScriptedControl_CActionTalkBase.h	naming	done	C_TALKLEAF_1 landed (18ed871551)
+2026-12-28	C	005fe840	naming	claimed	C_MAPPOS_1
+2026-12-28	C	0081ef30,00825440,engine/CMap.h,engine/CScriptedMapBrush.h,engine/CHeightMap.h,engine/CWorldMap.h	naming	claimed	C_MAPBRUSH_1: SetEngineThemeAtIncludingExtraCells in one file with its caller 008203a0 (map.cpp), CHeightMap::SetSizeZAt from the shared header (from B, released 23 Dec)
+2026-12-28	C	00428d39,00549b20,0054b4b0,00558e10,0055b040,00601310,006096e0,0060c900,0060eeb0,0061b610,0061e6d0,00622a00,00626110,00626750	naming	claimed	C_ACTIONDTOR_1; taken from ED1, ED2, ED3 and ED4 / given by A 2026-12-27 21:07 (ED1 to ED4 have ended)
+2026-12-28	C	engine/CTCHeroAttachableAppearanceModifiers.h	naming	claimed	C_GETSUBDEF_1: one switch, off by default
+2026-12-28	C	006af290,00919a70,0091cdc0,00922600,009226b0,0092a3f0,0092c5a0,00930480,009331e0,00933280,00947e20,009683a0,00968460,00968510,00969760,0096df50,00da6d50,00da7830,0122a2f0,engine/CQ_MinionClifftopChaseScript.h,engine/CTCVillage.h	naming	done	C_ALIVESLOT_1 landed (a51506d2f7)
+2026-12-28	C	0081e9c0,0081e9f0	naming	claimed	C_MAPBRUSH_1: CMap::PeekScriptedMapBrush, two overloads; 0081e9f0 taken from ED1 / given by A 2026-12-27 21:07 (ED1 to ED4 have ended)
+2026-12-28	C	00c5dfe0,00c5e0c0,00c5e130,00c5e1c0,engine/CSalOutputKS.h	naming	claimed	C_SALOUTKS_1: small members of the GameCODA output that ReleaseBuffer 00c5ead0 expands; names from the SDK library
+2026-12-28	C	stlport/fable_ui_size_copies.h	naming	claimed	C_MAPPOS_1: new header, size-built copies of shared UI templates
+2026-12-28	C	006ddcd0,006de280	naming	claimed	C_GETSUBDEF_1: one unit file with 006de8c0 (tc_trophy.cpp)
+2026-12-28	C	005af64e,005b3d7a,005cbc36,007327f0,00746860,0076c8a0,0076c9a0,007b7b60,007cbdc0,005b43a2,005b4eba,005b5be6,00659164,0071da70,007744a0,008ed1f0	naming	claimed	C_GETDEF_1: copies of GetDef<CThingBaseDef> (home 0042af3c) that differ; taken from ED1, ED2, ED4 where on them / given by A 2026-12-27 21:07 (ED1 to ED4 have ended)
+2026-12-28	C	009be980,009bf160,009bf220,009c0e50,engine/CDisplayManager.h	naming	done	C_DISPLAYPRIV_1 landed (154550e3d9)

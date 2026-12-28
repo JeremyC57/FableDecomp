@@ -15,7 +15,12 @@
 #include "engine/C3DVector.h"
 typedef std::pair<C3DVector, CCharString> TPositionAndName;
 
-template<> inline __declspec(noinline) void __fastcall std::__destroy_aux(TPositionAndName* first, TPositionAndName* last, const std::__false_type&)
+#ifdef _MSC_VER
+template<> inline __declspec(noinline)
+#else
+template<> inline
+#endif
+void FABLE_FASTCALL std::__destroy_aux(TPositionAndName* first, TPositionAndName* last, const std::__false_type&)
 {
     for (; first != last; ++first)
         _Destroy(&*first);

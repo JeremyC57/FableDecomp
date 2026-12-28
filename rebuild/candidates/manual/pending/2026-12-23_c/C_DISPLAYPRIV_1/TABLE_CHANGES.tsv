@@ -1,0 +1,3 @@
+action	symbol	target	witness	note
+delete	?InitVirtualPixels@CDisplayManager@@QAEXXZ	009be980	009c0e50	respell_batch C_DISPLAYPRIV_1: every binder of this spelling is respelt (009be980,009bf160,009bf220,009c0e50)
+add	?InitVirtualPixels@CDisplayManager@@AAEXXZ	009be980	009be980	respell_batch C_DISPLAYPRIV_1: the PDB spelling, bound by 009be980

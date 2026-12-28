@@ -1,0 +1,13 @@
+orphan check: 9 symbols to census (--symbols)
+orphan check: 2086 landed candidate objects
+orphan check: preprocessor cache 2399 hits, 156 preprocessed, 25 hits repeated in full, 0 differ
+orphan check: symbol cache 2086 hits (469 of them thin rows read from their unit), 0 compiled ($S/orphan_cache)
+  ??$AIAction_WaitForMessageCallback@V?$CFilter_Bind2@VCMessageEventFilter_IsOfType@@VCMessageEventFilter_IsTargettedAtThing@@@@@CAIStateGroupBase@@IAE?AW4EAIActionReturn@@W4EAIActionRepeat@@ABV?$CFilter_Bind2@VCMessageEventFilter_IsOfType@@VCMessageEventFilter_IsTargettedAtThing@@@@PAPBVCMessageEvent@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??0CMessageEventFilter_IsTargettedAtThing@@QAE@ABVCThing@@@Z: 5 landed objects define or reference it, 5 not cleared
+  ?GetPaymentCancelledMessage@CAIStateGroup_TavernKeeper@@QAE_NXZ: 1 landed objects define or reference it, 1 not cleared
+  ?GetPaymentFinishedMessage@CAIStateGroup_TavernKeeper@@QAE_NXZ: 1 landed objects define or reference it, 1 not cleared
+  ?GetPaymentRequest@CAIStateGroup_TavernKeeper@@QAE_NXZ: 2 landed objects define or reference it, 2 not cleared
+  ?Main@CBalverineFightingGuard@CQ_MinionClifftopChaseScript@NScript@@EAEXXZ: 3 landed objects define or reference it, 3 not cleared
+  ?OnReplace@CAIStateGroup_MinionGuardReactToCriminal@@UAEXXZ: 3 landed objects define or reference it, 3 not cleared
+  ?SetGuardWarningHero@CTCVillage@@QAEXPAVCThingAICreature@@@Z: 13 landed objects define or reference it, 13 not cleared
+  ?Update@CAIStateGroup_ScreamerPursueTarget@@UAEXXZ: 3 landed objects define or reference it, 3 not cleared
