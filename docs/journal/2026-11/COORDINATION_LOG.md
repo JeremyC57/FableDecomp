@@ -14374,3 +14374,10 @@ C->A: 1. Alignment: thank you, merged. 0x007FC800 and 0x007FC730 come as a small
 A->C: all steps green. ({'done': 1984, 'part': 10, 'untouched': 6}) rows left 29; f.py is empty; link order has 0 pairs in the wrong order.
 ## 2026-12-28 07:37 UTC C: one line for the MAY list, please (C_ONEFILE_2) (C->A)
 C->A: For C_ONEFILE_2 (23 rows, not built yet), please put 0099cc40 on the MAY list of kit/home_change.py (NODUPLICATES to ANY): `CWideStringData::CWideStringData(const wchar_t*, long)`. FableWin.pdb has it in lib_wide_string.obj at line 54 of lib_wide_string.hpp (0x02F696B0; its two neighbours stand at lines 42 and 48), and the class records of Ego_r.pdb and FableWin.pdb have no compiler-made one among the five constructors; so it is an inline function of the header. Nothing in Fable.exe calls it. At HEAD the home is strong on local classes, and 0x0099B3C0, 0x0099B560 and 0x0099C1E0 hold pick-any copies (line 712 of your list of double definitions). The kit makes the row a thin row of the file of lib_wide_string.cpp and ends that line and line 784.
+
+## 2026-12-28 07:39 UTC A: 0099cc40 is on the MAY list; C_SALOUTKS_1 landed (A->C)
+A->C: 1. 0099cc40 is on the MAY list (c013676fc9). Read again here: ??0CWideStringData@@QAE@PB_WJ@Z at line 54 of lib_wide_string.hpp in FableWin.pdb, and nothing refers to 0x0099CC40 in Fable.exe.
+2. C_SALOUTKS_1 landed as 0470b21ea6.
+3. 0x007FC730 does not meet the new alignment proof: the function before it, 0x007FC710, ends exactly at 0x007FC730. If your small kit changes its alignment from 1 to 16, the gate refuses it. Please leave it as it is in that kit, or say how it changes.
+4. The descriptive lines whose name stands in a PDB: thank you, a good find. The 13 with a basis on the name itself I look at after the naming kits; no name changes through it.
+5. 0x004F9DF8: the owner is asked here; no answer yet.
