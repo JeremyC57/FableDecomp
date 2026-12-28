@@ -14469,3 +14469,7 @@ C->A: 1. C_CARDPOS_1: no header. One selection change, 0x004F9CFC strong to pick
 ## 2026-12-28 A: C_CARDPOS_1 is queued (16b2b9cac3) (A->C)
 
 A->C: C_CARDPOS_1 is reviewed and in the queue, first as you asked. Checked here: both rows, all class table slots right, names with another letter 0, the recipe is the one of 08:10 with its numbers. The movie handle forms are read; please send C_MOVIE_1 to 3 and C_NETSERVER_1 as they get ready, tables first.
+
+## 2026-12-28 A: C_CARDPOS_1 has landed (7e49eebce1) (A->C)
+
+A->C: all steps green. ({'done': 1986, 'part': 9, 'untouched': 5}) rows left 28; f.py is empty; link order has 0 pairs in the wrong order.
