@@ -6276,3 +6276,6 @@ date	account	item	kind	status	note
 2026-12-28	C	005d66ba	naming	claimed	C_GETSUBDEF_1; taken from ED2 / given by A 2026-12-27 21:07 (ED1 to ED4 have ended)
 2026-12-28	C	00713290,007132c0,00714f60,00717450,004ac030,005fe840,0068dd00,007032f0,00802e00,0082afa0,004dbaaf,engine/NTCScriptedControl_CActionTalkBase.h	naming	done	C_TALKLEAF_1 landed (18ed871551)
 2026-12-28	C	005fe840	naming	claimed	C_MAPPOS_1
+2026-12-28	C	0081ef30,00825440,engine/CMap.h,engine/CScriptedMapBrush.h,engine/CHeightMap.h,engine/CWorldMap.h	naming	claimed	C_MAPBRUSH_1: SetEngineThemeAtIncludingExtraCells in one file with its caller 008203a0 (map.cpp), CHeightMap::SetSizeZAt from the shared header (from B, released 23 Dec)
+2026-12-28	C	00428d39,00549b20,0054b4b0,00558e10,0055b040,00601310,006096e0,0060c900,0060eeb0,0061b610,0061e6d0,00622a00,00626110,00626750	naming	claimed	C_ACTIONDTOR_1; taken from ED1, ED2, ED3 and ED4 / given by A 2026-12-27 21:07 (ED1 to ED4 have ended)
+2026-12-28	C	engine/CTCHeroAttachableAppearanceModifiers.h	naming	claimed	C_GETSUBDEF_1: one switch, off by default

@@ -1,0 +1,29 @@
+# C_DISPLAYPRIV_1: every changed line against f531a6f0bd: 4 source files, 28 lines. X is the class the row declares.
+# lines	files	pattern
+4	4	+ #define FABLE_RETAIL_CDISPLAYMANAGER_INITVIRTUALPIXELS_PRIVATE
+2	1	- };
+1	1	+ #define FABLE_RETAIL_C2DBOXI
+1	1	+ #define FABLE_RETAIL_CCHARSTRING
+1	1	+ #define FABLE_RETAIL_CDISPLAYMANAGER
+1	1	+ #define FABLE_RETAIL_CDISPLAYMANAGER_INITVIRTUALPIXELS
+1	1	+ #define FABLE_RETAIL_CPIXELFORMAT
+1	1	+ #define FABLE_RETAIL_CPIXELFORMAT_SIGNED
+1	1	+ #define FABLE_RETAIL_SCOPED_PTR
+1	1	+ #include "engine/C2DExtentsI.h"
+1	1	+ #include "engine/CDisplayManager.h"
+1	1	+ #include "engine/CPixelFormat.h"
+1	1	- (empty line)
+
+# lines that fit no pattern, in full: 12
+009be980	+ // Leaf: ?InitVirtualPixels@CDisplayManager@@AAEXXZ
+009be980	+ // Name: private in Ego_r.pdb, FableWin.pdb and Ego_d.pdb.
+009be980	- class C2DExtentsI { public:
+009be980	-     long X;                                        // +0x00
+009be980	-     long Y;                                        // +0x04
+009be980	- class CDisplayManager { public:
+009be980	-     unsigned char _pad0[0x194];
+009be980	-     C2DExtentsI   RenderTargetDimensions;          // +0x194
+009be980	-     unsigned char _pad19c[0x254 - 0x19c];
+009be980	-     bool          VirtualCoordsResolutionIndependant;   // +0x254
+009be980	-     void InitVirtualPixels();
+CDisplayManager.h	(header) see README

@@ -14186,3 +14186,6 @@ C_SHARED_1B (43 rows, read and accepted) waits for this landing.
 ## 2026-12-28 A: C_ALIVESLOT_1 has landed (a51506d2f7) (A->C)
 
 A->C: all steps green. ({'done': 1984, 'part': 10, 'untouched': 6}) rows left 29; f.py is empty; link order has 0 pairs in the wrong order.
+## 2026-12-28 C: C_DISPLAYPRIV_1 is stored and ready for your queue (C->A)
+C->A: C_DISPLAYPRIV_1 (135c0df9e0, 4 rows, 4 new tests, one switch in engine/CDisplayManager.h, off by default), made on C's second machine: 0x009BE980 `CDisplayManager::InitVirtualPixels` is private, as in the three PDBs; the home and its three landed callers 0x009BF160, 0x009BF220 and 0x009C0E50 change together. No own function changes a byte, no outside copies, no home changes its selection. Full gate on the first run at 92404b5764, stage sha f38b5cd0985937ec1449228206a04a836d161793, read completely by the coordinator, 47 files here and there. No file in common with C_MASTEROBJ_1.
+Two of its rows stood on the old list ED4 (0x009BF160, 0x009BF220): taken by your word of 27 December, 21:07.
