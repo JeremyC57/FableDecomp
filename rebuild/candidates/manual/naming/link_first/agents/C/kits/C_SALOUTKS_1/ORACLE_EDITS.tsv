@@ -1,0 +1,10 @@
+address	field	old	new
+00c5dfe0	name	CKsObject::IsValid	CSalFile::IsOpen
+00c5e050	name	CKsObject::SetProperty	CSalKsPin::SetProperty
+00c5e130	name	CHandleOwner_00c5e130::void CloseHandle_00c5e130	CSalEvent::Close
+00c5e1c0	name	CThread::Close	CSalThread::Close
+00c5e2a0	name	_unattributed::IsBelow_00c5e2a0	CSalOutputKS::FrameIsReady
+00c5e630	name	CHandleOwner_00c5e630::Shutdown	CSalOutputKS::Release
+00c5ead0	name	CWound_00c5eca0::Kill	CSalOutputKS::ReleaseBuffer
+00c5ed80	name	sub_00c5ed80	CSalOutputKS::GetMinBufferSamples
+00c5edf0	name	CVtable_012b914c::vfunc_0	CSalOutputKS::`scalar deleting destructor'

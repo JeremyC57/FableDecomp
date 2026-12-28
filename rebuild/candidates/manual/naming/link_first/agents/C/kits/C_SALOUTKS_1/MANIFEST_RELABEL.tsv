@@ -1,0 +1,11 @@
+address	module	name	manifest_name_now	manifest_module_now
+00c5dfe0	CSalFile	IsOpen	sub_00c5dfe0	_gapscan
+00c5e050	CSalKsPin	SetProperty	SetProperty	CKsObject
+00c5e0c0	CSalKsPin	SetConnectionState	Unwind@00fbe57b	_global
+00c5e130	CSalEvent	Close	void CloseHandle_00c5e130	CHandleOwner_00c5e130
+00c5e1c0	CSalThread	Close	Close	CThread
+00c5e2a0	CSalOutputKS	FrameIsReady	IsBelow_00c5e2a0	_unattributed
+00c5e630	CSalOutputKS	Release	Shutdown	CHandleOwner_00c5e630
+00c5ead0	CSalOutputKS	ReleaseBuffer	Kill	CWound_00c5eca0
+00c5ed80	CSalOutputKS	GetMinBufferSamples	sub_00c5ed80	_global
+00c5edf0	CSalOutputKS	`scalar deleting destructor'	vfunc_0	CVtable_012b914c

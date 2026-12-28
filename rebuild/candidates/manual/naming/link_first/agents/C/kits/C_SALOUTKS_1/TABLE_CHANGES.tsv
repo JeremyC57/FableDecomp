@@ -1,0 +1,13 @@
+action	symbol	target	witness	note
+delete	?Dtor_00c5eca0@T@@QAEXXZ	00c5eca0	00c5edf0	respell_batch C_SALOUTKS_1: every binder of this spelling is respelt (00c5edf0)
+delete	?KSPROPSETID_Connection@@3UGUID@@B	012b90d8	00c5ead0	respell_batch C_SALOUTKS_1: every binder of this spelling is respelt (00c5ead0)
+delete	?ReturnConstant_00c5ed80@T@@QAEHXZ	00c5ed80	00c5ed80	respell_batch C_SALOUTKS_1: every binder of this spelling is respelt (00c5ed80)
+delete	?SetProperty@CKsObject@@QAE_NABUGUID@@KPAXK@Z	00c5e050	00c5ead0	respell_batch C_SALOUTKS_1: every binder of this spelling is respelt (00c5e050,00c5ead0)
+add	?IsOpen@CSalFile@@QBE_NXZ	00c5dfe0	00c5dfe0	respell_batch C_SALOUTKS_1: the PDB spelling, bound by 00c5dfe0
+add	?Close@CSalThread@@QAEXXZ	00c5e1c0	00c5e1c0	respell_batch C_SALOUTKS_1: the PDB spelling, bound by 00c5e1c0
+add	?FrameIsReady@CSalOutputKS@@UAE_NXZ	00c5e2a0	00c5e2a0	respell_batch C_SALOUTKS_1: the PDB spelling, bound by 00c5e2a0
+add	?Release@CSalOutputKS@@UAEXXZ	00c5e630	00c5e630	respell_batch C_SALOUTKS_1: the PDB spelling, bound by 00c5e630
+add	?ReleaseBuffer@CSalOutputKS@@UAEXXZ	00c5ead0	00c5ead0	respell_batch C_SALOUTKS_1: the PDB spelling, bound by 00c5ead0
+add	?GetMinBufferSamples@CSalOutputKS@@UBEIXZ	00c5ed80	00c5ed80	respell_batch C_SALOUTKS_1: the PDB spelling, bound by 00c5ed80
+add	??1CSalOutputKS@@UAE@XZ	00c5eca0	00c5edf0	respell_batch C_SALOUTKS_1: the PDB spelling, bound by 00c5edf0
+add	??_GCSalOutputKS@@UAEPAXI@Z	00c5edf0	00c5edf0	respell_batch C_SALOUTKS_1: the PDB spelling, bound by 00c5edf0
