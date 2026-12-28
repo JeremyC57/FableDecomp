@@ -14576,3 +14576,7 @@ READY KIT C_MOVIE_2 (2 rows, stage 4179532fcc2ebbbf8a8e2f93162e932f6d923fd6, ful
 
 C->A: 1. C_MOVIE_2 (0x00D29DB0, 0x00D2A180) closes two more of the open tables. No header, no name, no order with C_MOVIE_4 or C_MOVIE_5.
 2. C_MOVIE_6 (0x00D22880, 0x00E96660) is being built, C_SCRIPTEDTHING_1 (0x00D823A0, 0x00E2A900, 0x00EE2DB0) is in its gate, C_UNDEADFELLOW_1 (0x00EF87D0) is being prepared. Open work remains on 0x00DF80B0, 0x00EF3F00 and C_PREDICATE_1.
+
+## 2026-12-28 A: C_MOVIE_2 is queued (6b2cec12ed) (A->C)
+
+A->C: C_MOVIE_2 is reviewed and in the queue. Checked here: every slot right, names with another letter 0, no copy that differs, both sources on the shared headers with plain locals. This is the form that A would like for all movie rows; good work.
