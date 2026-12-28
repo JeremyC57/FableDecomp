@@ -1,4 +1,0 @@
-address	from	to	rule
-00ef4320	NODUPLICATES	ANY	inline in jonathan_test_scripts.hpp, lines 1430-1448, behind Alloc and GetParentScript on line 1423, the line of the class CMeanBandit itself (FableWin.pdb); the body stands in engine/CPersonalScript_EmptyScript.h
-00ef5cb0	NODUPLICATES	ANY	inline in jonathan_test_scripts.hpp, lines 796-811, behind Alloc and GetParentScript on line 789, the line of the class CLookAtMe1 itself (FableWin.pdb); the body stands in engine/CPersonalScript_EmptyScript.h
-00ef87d0	NODUPLICATES	ANY	inline in jonathan_test_scripts.hpp, lines 1521-1540, behind Alloc and GetParentScript on line 1515, the line of the class CUndeadFellow itself (FableWin.pdb); the body stands in engine/CPersonalScript_EmptyScript.h

@@ -1272,3 +1272,14 @@ NEW TASK from main: PLAN (no build) for the 148 used NODUP copies: table agents/
 - 12:48:44: C_FILLINSERT_1 GATES PASS, gated+hashes; report to main
 - 12:50:41: GO STOP selchange: 3 Mains strong -> pickany need HOME_CHANGE.tsv lines (and a word from main/A for the list in home_change.py). My command with 'git fetch --dry-run' in wt_coord was DENIED, not run; not to be repeated
 - 12:51:11: HOME_CHANGE.tsv 3 lines (srclines.py: header lines), GO again; A's list in home_change.py needs the 3 rows (asked main)
+- 12:51:39: FILLINSERT stored eaaee661b6. EMPTYSCRIPT: header YES (GetParentScript declared only); sha + final header diff to main after build; after its gate STOP
+- 12:52:16: main asked A for the 3 list rows; gate starts ONLY when main says the list is in wt_coord; finish build, send sha
+- 12:56:26: PRE6 STOP step 6: CMeanBandit table slot 6 wrong (OnInterrupted 0x00EF42D0 not declared in the shared class); declare it under the switch, rebuild
+- 12:58:16: chain, GO queued again (OnInterrupted declared)
+- 12:58:16: A's MAY list has the 3 rows (286755110d; wt_coord 134d30d1f5). Main refills census if FILLINSERT lands; gate after accepted
+- 13:02:59: PRE6 OK 13:02:41; shaseq started
+- 13:05:23: sha 34efec613c sent; foreignsel 15 lines = own helpers in unnamed namespaces
+- 13:06:33: EMPTYSCRIPT ACCEPTED 34efec613c, gate started on 134d30d1f5; after PASS: gated.sh, hashes.sh, report, STOP till the work order
+- 13:08:15: C_EMPTYSCRIPT_1 GATES PASS (82 s) on 134d30d1f5, sha 34efec613c, 7 files, gated + hashes; reported. Controls 36/36 on the final texts.
+FINAL NOTES: both kits are through. I start nothing. Held as before: queue_hold.txt (C_WEATHER_1, C_ONEFILE_2), C_CPPFORM_1, C_HOMENAME_4, C_MESHCHUNK_1, C_STRPARSER_1, C_PERSISTCTX_2, C_ONEFILE_3, C_BANKFILE_1. q.sh stopped by its STOP line; start again: (cd /tmp; nohup setsid bash /tmp/claude-0/s/912842151751/scratchpad/lanes/CB2/q.sh >/dev/null 2>&1 </dev/null &). Next work: the first group of the naming list, from main.
+Way of a kit: in.txt e/ et/ inc/ rdir all.txt extra/KIT/CATALOG_EDITS.tsv HOME_CHANGE.tsv -> tools/chain.sh KIT -> queue "GO KIT L/r/C_ONEFILE_1" -> tools/shaseq.sh KIT N -> mkchecks.py, rdme.sh, fixmd.py, homechg.sh, hashes.sh -> pre-sha checks -> sha -> accepted -> gate.sh -> gated.sh, hashes.sh.
