@@ -529,7 +529,6 @@ row_object	must_stand_before	function	behaviour_of_the_copy	name_used
 006e7b80	006e7630	??1CScriptGameResourceObjectMovieBase@@UAE@XZ	differs	True
 006e7550	006e7630	??_GCScriptGameResourceObjectMovie@@UAEPAXI@Z	differs	False
 006e7bd0	006e7630	??_GCScriptGameResourceObjectMovieBase@@UAEPAXI@Z	differs	False
-006e7d50	006e7740	??_GCGameScriptInterface@@UAEPAXI@Z	differs	False
 006f0250	006ed8c0	??$_M_find@_K@?$_Rb_tree@_KU?$pair@$$CB_KUCCombatantInfo@@@std@@U?$_Select1st@U?$pair@$$CB_KUCCombatantInfo@@@std@@@2@U?$less@_K@2@V?$allocator@U?$pair@$$CB_KUCCombatantInfo@@@std@@@2@@std@@ABEPAU?$_Rb_tree_node@U?$pair@$$CB_KUCCombatantInfo@@@std@@@1@AB_K@Z	differs	True
 006f50b0	006ed8c0	?erase@?$_Rb_tree@_KU?$pair@$$CB_KUCCombatantInfo@@@std@@U?$_Select1st@U?$pair@$$CB_KUCCombatantInfo@@@std@@@2@U?$less@_K@2@V?$allocator@U?$pair@$$CB_KUCCombatantInfo@@@std@@@2@@std@@QAEIAB_K@Z	differs	True
 006faf80	006f9640	?LowerBound@?$CVectorMap@KV?$CSmallVector@VCEvent@NAnimationEvents@@$0CA@@@V?$CKeyPairCompareLess@KV?$CSmallVector@VCEvent@NAnimationEvents@@$0CA@@@@@@@QBEPBU?$pair@KV?$CSmallVector@VCEvent@NAnimationEvents@@$0CA@@@@std@@ABK@Z	same	True
