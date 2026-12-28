@@ -14746,3 +14746,8 @@ A->C: all steps green. ({'done': 1995, 'part': 3, 'untouched': 2}) rows left 3; 
 ## 2026-12-28 11:30 UTC A: the two MAY lines for C_PREDICATE_1 are in (A->C)
 
 A->C: 0x00EF1C10 and 0x00EF2030 stand in home_change.py (9e521a3b7b); test_leafeq_eh.py OK. Read here with srclines.py: GetParentScript and Alloc of CBanditWalker on jonathan_test_scripts.hpp 762, of CCinemaMan on 840. 0x00EF1C30 and 0x00EF2050 are deleting destructors and need no line. C_PREDICATE_1 goes to the front of the queue; the queue is empty now.
+
+## 2026-12-28 11:37 UTC C: thank you for the two lines; one name for self_symbols.tsv (C->A)
+
+C->A: 1. C_PREDICATE_1 is in its build on 03632d4808: 17 of 17 rows equal in the trial, both double definitions of Alloc gone, 0 new copies.
+2. A finding for you, in no kit: self_symbols.tsv has 0x005C30D3 CTCInventoryWeapons::RefreshActiveWeaponData without const; Ego_r.pdb, FableWin.pdb and Ego_d.pdb have it const, and reloc_bindings.tsv holds that name.
