@@ -972,3 +972,23 @@ RULE (main, 27 Dec): tests ask nothing of freed memory (_msize or content of a f
 - 00:40:49 MISSROWS queued with 27 rows (00a25970 test). after PRE6: run 4 outside tests on the stage -> KIT/logs/outside_tests.log. FILLINSERT: all 8 vector rows + 00b21e90 00b22100 on shared headers (inc CPSCSplineBase.h: +1 decl ReadBinary), chain running
 - 00:46:15 MISSROWS PRE6 STOP include graph: added 00a25b20 00a26290 00a265b0 (claims asked), 30 rows, queued again; run_/w_ of C_TESTS_3 C_CONSOLE_1 reported to main (507 MB, disk 2.3 GB)
 - 00:48:36 main: FILLINSERT header texts ACCEPTED (4 headers); wanted: README table of what was tried for C3DVector.h switch (v/ib, szs2.py; written) + Inline-budget line in 00a91640 (written). MISSROWS claims 00a25b20 00a26290 00a265b0 given. HEAD d5dcf46c9f census full
+- 01:01:37 FILLINSERT chain done; SD7 clash 00b97cb0 v used copy in landed 00b94540 (ResizeLevels, /d2inlT150; copy sits behind unused push_back copy). trials v/rl; hc2.py to rerun (88 rows) for README numbers
+- 01:02:52 CB1's C_CARDVEC_1 goes FIRST (edits fable_containers.h too); FILLINSERT waits for its landing, header anew from HEAD then. 00b94540 cured in trial (v/rl/C.cpp: switches of 00b97cb0, no flag), claim asked. MISSROWS PRE6 STOP include graph: 00a26290 00a265b0 are dropped by the builder as unchanged
+- 01:03:19 MISSROWS queued again: keep.txt -> thinmodel.py -> MODEL.tsv keeps the 2 unedited rows
+- 01:06:10 FILLINSERT 29 rows (00b94540 claimed, flag goes), sd7 0 clashes, README text written; after CARDVEC landed: inc header anew, chain, hc2.py, queue
+- 01:08:19 MISSROWS: builder drops unedited rows even with MODEL.tsv; newrow.py now writes them as OWNERS.tsv + rows.txt (what include_gate.py asks); queued
+- 01:13:07 NEW KIT C_COPYHOME_1 (6 rows claimed 3f67478ad7): 0041e6d3 006ac140 00804020 008ccd70 0090ca60 00ab1660; table LEAFHOME_COPIES.tsv; check home/copy used/differs, cure (header text, flags of home, declaration). Findings only: 00da6d50 00da7830 00ef87d0 (??_G/??_E). 0090dee0 name to look up
+- 01:14:42 MISSROWS prechk PASS 30 tests PASS; own steps lacked objects of the 2 unedited owners: newrow.py makes them; queued
+- 01:15:41 COPYHOME: 0041e6d3 cured in trial (define CACTION_ORIGINAL_DTOR_DECL_PASS26, own same; r/C_COPYHOME_1/v/a1.cpp)
+- 01:16:25 COPYHOME 006ac140 cured in trial (v/b1.cpp: shared CThingSearchTools LEAFBODY + std::list<CThingAICreature*>; own+copy equal); home 006ae830 to be respelled the same (needs claim)
+- 01:18:10 COPYHOME 008ccd70 on shared headers equal (v/c1.cpp; slot 84 is SetAsPushableByHero, slot 31 ResetPosition; def member TimeInTrees); GetSubDef copy = home
+- 01:19:13 COPYHOME 0090ca60 on shared headers equal (v/d1.cpp; copy = home 0090dee0; real name FableWin 02b64da0 = already the home's binding; other user of the made-up name: 009415b0 -> ask claim). MISSROWS: go on
+- 01:19:34 COPYHOME 00ab1660 on C3DAnimationBuilder.h (BASE) equal, ??_G = 00ab3550 (v/e1.cpp)
+- 01:20:06 COPYHOME 00804020: 4 defines of the home cure 00809a70, own 0 (v/f1); other 4 templates open
+- 01:22:26 main: C_SHARED_1 landed d2e70a26f9 (head f555fff073, census full; 7 headers); COPYHOME: anon-namespace names 00804020 check in build; selof.py for all ten (pick-any or strong); uncured pairs with emulator result to main; MISSROWS to new head only if touched
+- 01:23:54 MISSROWS PRE6 OK 01:21:50 + shaseq done; CMatrix3x4.h (C_SHARED_1) stands in 4 files of it -> rebuilt on f555fff073 (queued)
+- 01:25:02 COPYHOME: 00804020 cured (v/k8: 3 defines CTHINGSEARCHTOOLS_ROUGHAREA_THISEND, _TYPEDLOCAL, TARGET_POINT_FOV_EXTERNAL_PASS32; own 0, all 5 copies equal; names carry ?A0x<hash of path>). ALL SIX CURED IN TRIAL. next: homes 006ae830 (h1 ok) 00ab3550 009415b0 -> claim
+- 01:26:11 COPYHOME reported to main; asked claims 006ae830 00ab3550 009415b0 (v/h1, thin, v/m1)
+- 01:27:25 main: COPYHOME 9 rows (006ae830 00ab3550 009415b0 claimed; README: proof of 006ae830 element types; both reloc_bindings lines of FindMostRecentMessage_0090dee0 must go). NEXT KIT after it: 00da6d50 00da7830 00ef87d0 (local CIsThingAlive wrong slot order; shared class; see if cures short table 012c2ff4 of 00ef87d0)
+- 01:33:11 MISSROWS PRE6 OK 01:31:14 on f555fff073 -> shaseq; COPYHOME: 7 new tests pass, ctl 33/32 (one ctl line wrong), next chain
+- 01:39:29 MISSROWS sha b2db3d3b9c ACCEPTED -> gate when load <16; README: drop 2 empty tables if sha stays. COPYHOME: say pick-any/own per new copy, max 20 rows

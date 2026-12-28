@@ -1,0 +1,9 @@
+0041e6d3	?Action@CManager@NUISystem@@UAEXAAV?$CCountedPointer@VCAction@NUISystem@@@@@Z
+006ac140	?ResetThingReactions@CThingPlayerCreature@@IAEXXZ
+006ae830	??$GetAllLeafThings@VCThingAICreature@@V?$list@PAVCThingAICreature@@V?$allocator@PAVCThingAICreature@@@std@@@std@@VCThingFilter_None@@@CThingSearchTools@@QBEXABVCThingFilter_None@@AAV?$list@PAVCThingAICreature@@V?$allocator@PAVCThingAICreature@@@std@@@std@@@Z
+00804020	?UpdateTargetList@CTCTargetingPlayer@@IAEXXZ
+008ccd70	?FinishAction@CCreatureAction_BalverineCorneredJumpIntoSky@@UAEXXZ
+0090ca60	?OnReplace@CAIStateGroup_MinionGossip@@MAEXXZ
+009415b0	?Cleanup@CAIStateGroup_KidPlayHopscotch@@UAEXXZ
+00ab1660	??0C3DAnimationBuilder@@QAE@XZ
+00ab3550	??_GC3DAnimationBuilder@@UAEPAXI@Z

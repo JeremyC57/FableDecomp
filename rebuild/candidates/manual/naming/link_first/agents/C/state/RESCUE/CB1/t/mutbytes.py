@@ -1,5 +1,5 @@
 """mutbytes.py FOLDER ADDR...: control of a test that links the row's object: one instruction of the row's own function is changed in the object (a jump turned round, a constant or
-a field offset + 4, a call left out of the count), the test is linked with it and run. Every changed object must fail; the ones that pass are printed with the instruction, to be read.
+a field offset + 4, + 8 for a double; a call's target and padding are left alone), the test is linked with it and run. Every changed object must fail; the ones that pass are printed with the instruction, to be read.
 Run from wt_cb4_t (reads its verify_and_land only). FOLDER/tt2/rebuild/include must hold the include tree (alltests.sh makes it)."""
 import sys,os,re,struct,subprocess; sys.dont_write_bytecode=True; from pathlib import Path
 from capstone import Cs,CS_ARCH_X86,CS_MODE_32
@@ -25,7 +25,8 @@ def changes(code,rel):
         else:
             if x.imm_offset and x.imm_size==1: yield t+' constant+4',x.address+x.imm_offset,bytes([(code[x.address+x.imm_offset]+4)&255])
             elif x.imm_offset and x.imm_size==4: yield t+' constant+4',x.address+x.imm_offset,bytes([(code[x.address+x.imm_offset]+4)&255])
-            if x.disp_offset and x.disp_size==1 and any(p.type==X86_OP_MEM and p.mem.base not in(X86_REG_EBP,X86_REG_ESP) for p in x.operands): yield t+' offset+4',x.address+x.disp_offset,bytes([(code[x.address+x.disp_offset]+4)&127])
+            if x.disp_offset and x.disp_size==1 and any(p.type==X86_OP_MEM and p.mem.base not in(X86_REG_EBP,X86_REG_ESP) for p in x.operands) and not(x.mnemonic=='lea' and x.op_str in ['%s, [%s]'%(r,r) for r in('eax','ecx','edx','ebx','esi','edi')]):
+                n=8 if 'qword' in x.op_str else 4; yield t+' offset+%d'%n,x.address+x.disp_offset,bytes([(code[x.address+x.disp_offset]+n)&127])
 for a in sys.argv[2:]:
     w=Path(os.environ['S'])/'cb1tmp'/('mut_'+a); w.mkdir(parents=True,exist_ok=True); tp=w/'t.cpp'; tp.write_bytes((D/'test'/(a+'.cpp')).read_bytes()); to=w/'t.obj'; to.unlink(missing_ok=True)
     r=V.cl(['-I'+str(D/'tt2/rebuild/include'),'/nologo','/c','/Od','/W3','/Fo%s'%to,str(tp)],e); assert to.exists(),r.stdout[-500:]

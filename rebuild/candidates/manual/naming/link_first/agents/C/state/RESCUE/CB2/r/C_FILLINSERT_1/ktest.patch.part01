@@ -412,13 +412,15 @@ index 4740946..519d317 100644
 +
 +template void std::vector<CBankFile::CRuntimeData>::resize(unsigned int, const CBankFile::CRuntimeData&);
 diff --git a/rebuild/src/compiled/00/a9/C3DPrimitive2_InitialiseFromMeshFileData_00a91640.cpp b/rebuild/src/compiled/00/a9/C3DPrimitive2_InitialiseFromMeshFileData_00a91640.cpp
-index 7d59dd0..7c71e7d 100644
+index 7d59dd0..d236883 100644
 --- a/rebuild/src/compiled/00/a9/C3DPrimitive2_InitialiseFromMeshFileData_00a91640.cpp
 +++ b/rebuild/src/compiled/00/a9/C3DPrimitive2_InitialiseFromMeshFileData_00a91640.cpp
-@@ -4,6 +4,12 @@
+@@ -4,6 +4,14 @@
  // Inline-budget: /d2inlT106 (smallest N that matches; measured window /d2inlT106..110 on this source: T105 and below change the expand/call set (4170 bytes at T102..105, 5764 at T101), T111 4296 bytes, no flag 5700) -- inline-decision residue carried from the earlier lanes
  // FITTED (grading only): `if (count)` guard round the vertex-list loop (device a, redundant-but-real guard; zero bytes: the loop's own count test absorbs it). It re-keys a c2 record-count tie: without it the material-loop store 0x00A91BF9 comes out [esi+ecx+1Ch] (SIB base/index swapped, the only differing instruction); any code-free extra IL before the loop flips it (measured: a dead self-assignment of TriangleCount anywhere before the loop does the same; dead asserts / unused locals do not). `unsigned long staticBytes` named + unnamed size sum written twice (guard / AllocateResource argument); `if (IsValidSize) {..material loop} else return false;` block end (EVIDENCED by the packer probe: group/cloth function scope); vector<C3DVector>::resize explicit specialization with the landed body as inline __declspec(noinline) (EVIDENCED: frame slot of the default-argument temporary)
  // Leaf: ?InitialiseFromMeshFileData@C3DPrimitive2@@QAE_NABVC3DMeshFilePrimitiveChunk@@_NKKAAVCScopedMemoryHandle@@@Z
++// Inline-budget: FABLE_RETAIL_C3DVECTOR_VECTOR_RESIZE_OUTOFLINE (engine/C3DVector.h) -- resize(n, x) is called at 0x0075C040, whose 87 bytes hold erase expanded and call __copy 0x0074CA20;
++//   the plain vector under /d2inlT106..110 gives 4519 bytes here with resize 98 and erase 106, the header's own switches 4282, 4296 or 4476; none gives 4344 and 87.
 +// The next five switches are STLport's calls of the /Gr build: with them the copy of vector<C3DVector>::_M_fill_insert equals its home 0x0075BB00.
 +#define FABLE_RETAIL_STLP_RANDOM_ACCESS_COPY_BACKWARD
 +#define FABLE_RETAIL_STLP_COPY_BACKWARD_NOINLINE
@@ -428,7 +430,7 @@ index 7d59dd0..7c71e7d 100644
  #define FABLE_RETAIL_CCOUNTEDPOINTER_DELETEDATA_DECL_ONLY   // the deleter is the landed row (C3DClothPrimitive 0x00A93A60, C3DGroup2 0x00A982D0): only declared here
  #define FABLE_RETAIL_C3DPRIMITIVE2_LOADER
  #define FABLE_RETAIL_CDEVICEINDEPENDENT_ADDTRIANGLELIST_PRIVATE   // NF314: N3DPrimitive::CDeviceIndependent::AddTriangleList is private in Ego_r / FableWin (friend C3DPrimitive2)
-@@ -32,6 +38,7 @@
+@@ -32,6 +40,7 @@
  #define FABLE_RETAIL_C3DGROUP2
  #define FABLE_RETAIL_CVERTEXBUFFERWIN32
  #define FABLE_RETAIL_C3DVECTOR
@@ -436,7 +438,7 @@ index 7d59dd0..7c71e7d 100644
  #define FABLE_RETAIL_C3DVECTOR_NORMALISE_ZXY
  #define FABLE_RETAIL_STLP_DESTROY_AUX_FASTCALL_DECL
  #define FABLE_RETAIL_C3DCLOTHPRIMITIVE_CTOR
-@@ -65,13 +72,11 @@ namespace std {
+@@ -65,13 +74,11 @@ namespace std {
  template<> CIVCountedPointer<N3DPrimitive::CTriangleList>* __fastcall
  __copy(CIVCountedPointer<N3DPrimitive::CTriangleList>* first, CIVCountedPointer<N3DPrimitive::CTriangleList>* last,
         CIVCountedPointer<N3DPrimitive::CTriangleList>* result, const random_access_iterator_tag&, int*);   // 0x00A964C0
@@ -762,6 +764,31 @@ index 11e430c..466fcd3 100644
 +class CParticleSimulation;
 +
 +template void std::vector<CCountedPointer<CParticleSimulation> >::resize(unsigned int, const CCountedPointer<CParticleSimulation>&);
+diff --git a/rebuild/src/compiled/00/b9/CEngineSceneMap_ResizeLevels_00b94540.cpp b/rebuild/src/compiled/00/b9/CEngineSceneMap_ResizeLevels_00b94540.cpp
+index dc27f48..c313b6f 100644
+--- a/rebuild/src/compiled/00/b9/CEngineSceneMap_ResizeLevels_00b94540.cpp
++++ b/rebuild/src/compiled/00/b9/CEngineSceneMap_ResizeLevels_00b94540.cpp
+@@ -1,7 +1,7 @@
+ // CEngineSceneMap::ResizeLevels(long new_levels) -- at least one level: while there are fewer grid levels than asked, append a new CEngineSceneGrid of the next level (2^level cells per side, Size*Size empty cell pointers) held by a counted pointer, link it below the level above (LevelUp / LevelDown) and let the level above move its primitives down; while there are more, let the top level move its primitives up, unlink it from the level above and drop it
+-// Inline-budget: the per-row flag /d2inlT150 (retail expands vector<CCountedPointer<CEngineSceneGrid> >::_M_insert_overflow inside push_back, 0x00B9465D..0x00B94718, no call; default T: called out of line, DIFFER(491v664); window T120..T500) and the STLport header opt-in FABLE_RETAIL_STLP_DESTROY_AUX_NOINLINE_FASTCALL (retail calls the /Gr range destructor std::__destroy_aux<CCountedPointer<CEngineSceneGrid>*> 0x00B96920 from _M_clear, `call 0x00B96920` at 0x00B946F2 with the tag in a dead argument slot; without it T150 calls _M_insert_overflow, DIFFER(491v664), and T200 expands the range destructor, DIFFER(735v664)).
++// Inline-budget: the STLport switches of 0x00B97CB0 and FABLE_RETAIL_STLP_DESTROY_AUX_NOINLINE_FASTCALL -- Fable.exe expands vector<CCountedPointer<CEngineSceneGrid> >::_M_insert_overflow inside push_back (0x00B9465D..0x00B94718, no call) and calls the /Gr range destructor std::__destroy_aux 0x00B96920 from it (`call 0x00B96920` at 0x00B946F2, the tag in a dead argument slot).
++//   With the two STLport switches the compiler does so without a flag, and the copy of _M_insert_overflow equals its home 0x00B97CB0.
+ // Leaf: ?ResizeLevels@CEngineSceneMap@@AAEXJ@Z
+-// Flags: /d2inlT150
+ // Retail: Fable.exe (TLC, VC7.1) @ 0x00B94540, 664 bytes (+ int3 padding), thiscall, `ret 4`; speed TU (frameless, `sub esp,0Ch`).
+ // Identity: Ego_r.pdb ?ResizeLevels@CEngineSceneMap@@AAEXJ@Z (private; the catalog label CEngineSceneMap::ResizeGrid and the draft's
+ //   CEngineScene::ResizeGrid were descriptive), called by the landed CEngineSceneMap::Update 0x00B947E0. Ego_d.pdb: debug length 392,
+@@ -22,7 +22,10 @@
+ //   its private constructor body as the landed 0x00B93EB0 writes it, MovePrimitivesDown / MovePrimitivesUp).
+ #define FABLE_RETAIL_CARRAY
+ #define FABLE_RETAIL_STLP_DESTROY_AUX_NOINLINE_FASTCALL
++#define FABLE_RETAIL_STLP_UNINIT_COPY_FALSE_FASTCALL_PASS26
++#define FABLE_RETAIL_GROUP_REMAP_PASS29
+ #define FABLE_RETAIL_CENGINESCENEMAP_RESIZELEVELS
++#include "rebuild_abi.h"
+ #include "engine/CEngineSceneMap.h"
+ 
+ void CEngineSceneMap::ResizeLevels(long new_levels)
 diff --git a/rebuild/src/compiled/00/b9/UninitcopystdVectorconstiteratorstdVectorvalstdpairunsignedint64CCountedPointerC_pairunsignedint64CCountedPointerCActiveEntityScr_00b95f60.cpp b/rebuild/src/compiled/00/b9/UninitcopystdVectorconstiteratorstdVectorvalstdpairunsignedint64CCountedPointerC_pairunsignedint64CCountedPointerCActiveEntityScr_00b95f60.cpp
 index 05e18f7..e52c6cb 100644
 --- a/rebuild/src/compiled/00/b9/UninitcopystdVectorconstiteratorstdVectorvalstdpairunsignedint64CCountedPointerC_pairunsignedint64CCountedPointerCActiveEntityScr_00b95f60.cpp
@@ -2867,54 +2894,3 @@ index 6875d12..c713e9d 100644
 -    }
 +    static const int counts[] = { 3, 7, 7, 1, 0, 5, 0 };                                                                // growing, the same, shrinking, none
 +    Internal in;
-+    std::memset(&in, 0xAB, sizeof in); std::memset(&in.Trail, 0, sizeof in.Trail); std::memset(&in.Times, 0, sizeof in.Times);
-+    for (int i = 0; i < 7; ++i) if (!Run(&in, counts[i], 100 + i)) { std::printf("00bcd660_TEST FAIL step %d\n", i); return 1; }
-+    std::free(in.Trail.First[0].First); std::free(in.Trail.First[1].First); std::free(in.Trail.First); std::free(in.Times.First);
-     std::printf("00bcd660_TEST PASS\n");
-     return 0;
--}
-\ No newline at end of file
-+}
-diff --git a/rebuild/tests/00/bc/stdvectorCArrayC3DVector_resize_00bcdee0_test.cpp b/rebuild/tests/00/bc/stdvectorCArrayC3DVector_resize_00bcdee0_test.cpp
-index 83144f0..00a56a8 100644
---- a/rebuild/tests/00/bc/stdvectorCArrayC3DVector_resize_00bcdee0_test.cpp
-+++ b/rebuild/tests/00/bc/stdvectorCArrayC3DVector_resize_00bcdee0_test.cpp
-@@ -1,20 +1,66 @@
--// behaviour test for 0x00BCDEE0 std::vector<CArray<C3DVector>>::resize(n) (model; the two-argument resize records its arguments)
-+// Behaviour test for 0x00BCDEE0, std::vector<CArray<C3DVector> >::resize(n). It links the row's object.
-+// Behind the old end the vector gets empty arrays; what is cut off gives its block back; when the space does not do, the arrays move to a new block with their contents.
- #include <cstdio>
-+#include <cstdlib>
- #include <cstring>
--static unsigned g_n = 0; static unsigned char g_x[12]; static int g_calls = 0;
--struct TElem { unsigned long w[3]; TElem() { w[0] = w[1] = w[2] = 0; } };
--struct TVec {
--    void resize(unsigned int n, const TElem& x) { ++g_calls; g_n = n; std::memcpy(g_x, &x, sizeof(g_x)); }
--    void resize(unsigned int n) { resize(n, TElem()); }
--};
-+
-+#pragma comment(linker, "/alternatename:@Resize@12=?resize@?$vector@V?$CArray@VC3DVector@@@@V?$allocator@V?$CArray@VC3DVector@@@@@std@@@std@@QAEXI@Z")
-+#pragma comment(linker, "/alternatename:??4?$vector@VC3DVector@@V?$allocator@VC3DVector@@@std@@@std@@QAEAAV01@ABV01@@Z=_Unexpected")
-+
-+extern "C" void Unexpected() { std::printf("FAIL unexpected call\n"); std::exit(2); }
-+void operator delete(void*) { Unexpected(); }
-+struct Points { float *First, *Last, *End; };
-+struct Rows { Points *First, *Last, *End; };
-+extern "C" void __fastcall Resize(Rows* rows, int, unsigned n);
-+
-+static void* g_freed[64];
-+static int g_frees, g_bad;
-+extern "C" void __cdecl free(void* p) { if (p && g_frees < 64) g_freed[g_frees++] = p; }                                          // notes every block and gives nothing back
-+static int Freed(const void* p) { int n = 0; for (int i = 0; i < g_frees; ++i) n += g_freed[i] == p; return n; }
-+class C3DVector; template<class T> class CArray;
-+namespace std {   // std::fill for these arrays, 0x00BCD8F0: the new arrays stand behind the old end, so there is nothing to fill
-+template<class I, class V> void __fastcall fill(I first, I last, const V& x);
-+template<> void __fastcall fill(CArray<C3DVector>* first, CArray<C3DVector>* last, const CArray<C3DVector>& x) { const Points& p = (const Points&)x; if (first != last || p.First || p.Last) g_bad = 1; }
-+}
-+
-+static bool Run(unsigned size, unsigned space, unsigned n)
-+{
-+    Rows rows = { 0, 0, 0 }; Points old[8]; g_frees = g_bad = 0;
-+    if (space) rows.First = new Points[space];
-+    rows.Last = rows.First + size; rows.End = rows.First + space;
-+    for (unsigned i = 0; i < size; ++i) {

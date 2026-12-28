@@ -10,7 +10,17 @@ Q=[l.rstrip('\n').split('\t') for l in open(R+'newrows.tsv')]; ev=dict(l.rstrip(
 for a,n,B,par,mod,name,sym in Q:
     for p,k,s in (('rebuild/src/compiled/'+B+'.cpp','new row source',R+'n/%s.cpp'%a),('rebuild/tests/'+B+'_test.cpp','new row test',R+'et/%s.cpp'%a)):
         b=open(s,'rb').read(); d=KD+'/stage/'+p; os.makedirs(os.path.dirname(d),exist_ok=True); open(d,'wb').write(b); add('FILES.tsv','\t'.join([p,hashlib.sha1(b).hexdigest(),str(b.count(b'\n')),'stage/'+p,k,'']))
-os.chdir(W); LT='tools/decomp_pipeline/linux_lane/lane_tools/'; shutil.copytree(KD+'/stage/rebuild','rebuild',dirs_exist_ok=True); T=column.tables(W)
+# landed rows without any edit whose test includes a test the kit changes: include_gate.py wants them as owners, so that they are graded and tested again (2026-12-28; the builder takes only rows with an edit)
+import csv
+SS={q[0]:q[1] for q in (l.split('\t') for l in open(W+'/rebuild/oracles/self_symbols.tsv')) if len(q)>2}
+for a in open(R+'keep.txt').read().split(): add('OWNERS.tsv',a+'\t'+SS[a]); add('rows.txt',a); print('owner without an edit',a)
+LT='tools/decomp_pipeline/linux_lane/lane_tools/'; os.chdir(W); FI={l.strip()[-12:-4]:l.strip() for l in open(L+'/r/files.txt')}
+def obj(a,k):   # the object of an unedited owner, with HEAD's headers (head) and with the kit's (new), for the pre-check's steps
+    o=f'{D}/{K}/_work/obj/{a}.{k}.obj'; q=subprocess.run(['python3','-I',LT+'c32x/fx/cc.py',FI[a],o],capture_output=True,text=True)
+    if not os.path.exists(o): sys.exit('owner does not compile '+a+' '+(q.stdout+q.stderr)[-300:])
+for a in open(R+'keep.txt').read().split(): obj(a,'head')
+shutil.copytree(KD+'/stage/rebuild','rebuild',dirs_exist_ok=True); T=column.tables(W)
+for a in open(R+'keep.txt').read().split(): obj(a,'new')
 for a,n,B,par,mod,name,sym in Q:
     o=f'{D}/{K}/_work/obj/{a}.new.obj'; q=subprocess.run(['python3','-I',LT+'c32x/fx/cc.py','rebuild/src/compiled/'+B+'.cpp',o],capture_output=True,text=True)
     if not os.path.exists(o): sys.exit('new row does not compile '+a+' '+(q.stdout+q.stderr)[-300:])
