@@ -204,3 +204,6 @@ Task and rules: `../README.md`. Brief of the two builders: `BRIEF_B2.md`. Sessio
 - C_HOMENAME_2 LANDED (83dbbb7881), 59 stage files compared. C_HOMENAME_3 may build. C full run over all rows done: LEAFHOME_COPIES.tsv; 69 used GetSubDef/GetDef copies are strong definitions under the home name (LNK2005): C_GETSUBDEF plan with kits of 15 to 30 rows, lists to C before any build (D3).
 - C_MASTEROBJ_1: 17 rows, 00c4a3b0 joins as caller of 00c3bf30 (sha 6e14612523 is void); build again. C_HOMENAME_3: go for the build.
 - BUILD RULE (28 Dec): before every build list the callers of all renamed homes from reloc_bindings.tsv, the sources and the call index; each landed caller is in the kit or has the new name.
+- 28 Dec 03:33, agreed with C: C_MASTEROBJ_1 fixed at 17 rows (00c1df70 with 00c1d950 00c1b030 in a later small kit; trial equal, needs the novtable switch). C_SHARED_1B fixed at 43 rows; 99 landed rows with stand-ins for 0042a34e (53) 004292c0 (39) 0099b720 (5) 004aa840 (2) are old debt: caller kits after the 69 lookups, first 0099b720 and 004aa840, then rows that DEFINE the stand-in.
+- The caller rule means homes whose name the kit CHANGES; other stand-ins in outside rows are old debt.
+- Order D3: MASTEROBJ_1, SHARED_1B, ACTIONDTOR_1, SHARED_1C (after C_FILLINSERT_1), SALOUTKS_1, SHARED_2A, GETSUBDEF plan and kits, caller kits.
