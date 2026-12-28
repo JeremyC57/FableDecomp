@@ -1,0 +1,13 @@
+old	new	address	note
+?IsValid@CKsObject@@QAEHXZ	?IsOpen@CSalFile@@QBE_NXZ	00c5dfe0	the self (respell_batch)
+?SetProperty@CKsObject@@QAE_NABUGUID@@KPAXK@Z	?SetProperty@CSalKsPin@@QAE_NABU_GUID@@KPAXK@Z	00c5e050	the self (respell_batch)
+?CloseHandle_00c5e130@CHandleOwner_00c5e130@@QAEXXZ	?Close@CSalEvent@@QAEXXZ	00c5e130	the self (respell_batch)
+?Close@CThread@@QAEXXZ	?Close@CSalThread@@QAEXXZ	00c5e1c0	the self (respell_batch)
+?IsBelow_00c5e2a0@CClass_00c5e2a0@@QAEJXZ	?FrameIsReady@CSalOutputKS@@UAE_NXZ	00c5e2a0	the self (respell_batch)
+?Shutdown@CHandleOwner_00c5e630@@QAEXXZ	?Release@CSalOutputKS@@UAEXXZ	00c5e630	the self (respell_batch)
+?KSPROPSETID_Connection@@3UGUID@@B	__GUID_1d58c920_ac9b_11cf_a5d6_28db04c10000	00c5ead0	the call / reference to 0x012B90D8 (respell_batch)
+?Kill@CWound_00c5eca0@@UAEXXZ	?ReleaseBuffer@CSalOutputKS@@UAEXXZ	00c5ead0	the self (respell_batch)
+?SetProperty@CKsObject@@QAE_NABUGUID@@KPAXK@Z	?SetProperty@CSalKsPin@@QAE_NABU_GUID@@KPAXK@Z	00c5ead0	the call / reference to 0x00C5E050 (respell_batch)
+?ReturnConstant_00c5ed80@T@@QAEHXZ	?GetMinBufferSamples@CSalOutputKS@@UBEIXZ	00c5ed80	the self (respell_batch)
+?Dtor_00c5eca0@T@@QAEXXZ	??1CSalOutputKS@@UAE@XZ	00c5edf0	the call / reference to 0x00C5ECA0 (respell_batch)
+?VecDel@T@@QAEPAXI@Z	??_GCSalOutputKS@@UAEPAXI@Z	00c5edf0	the self (respell_batch)

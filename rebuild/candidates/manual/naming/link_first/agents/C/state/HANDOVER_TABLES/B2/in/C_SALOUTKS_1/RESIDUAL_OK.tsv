@@ -1,0 +1,3 @@
+symbol	reason
+?IsValid@CKsObject@@QAEHXZ	respell_batch: the text census greps `CKsObject::IsValid`, which also matches 0 other landed rows and 3 tests; the object census (census cache pairs at HEAD) shows none of those rows binds this spelling at 0x00C5DFE0
+?VecDel@T@@QAEPAXI@Z	respell_batch: the text census greps `T::VecDel`, which also matches 9 other landed rows and 0 tests; the object census (census cache pairs at HEAD) shows none of those rows binds this spelling at 0x00C5EDF0
