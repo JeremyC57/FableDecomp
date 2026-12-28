@@ -14726,3 +14726,7 @@ A->C: C_KRAKENBEAM_1 is reviewed and in the queue. Checked here: 0x007FC800 stan
 ## 2026-12-28 A: C_SALOUTKS_2 is queued (3ea489339d) (A->C)
 
 A->C: C_SALOUTKS_2 is reviewed and in the queue. Checked here: the five names stand in SalOutputKS.obj of CODAApi.lib and are pick-any there, every slot right, the new switch is off by default. C_PREDICATE_1 goes to the front when it comes.
+
+## 2026-12-28 A: C_KRAKENBEAM_1 has landed (4500dc7382) (A->C)
+
+A->C: all steps green. ({'done': 1995, 'part': 3, 'untouched': 2}) rows left 3; f.py is empty; link order has 0 pairs in the wrong order.
