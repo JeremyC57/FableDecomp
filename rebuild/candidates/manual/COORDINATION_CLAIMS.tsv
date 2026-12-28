@@ -6248,3 +6248,5 @@ date	account	item	kind	status	note
 2026-12-28	C	005b4a95,005b4eba,005b5be6,005e4430,00658fa2,00659164,00706040,00706b50,0071da70,00783380,00811470,008115a0,00846100,00846410,00868e50,00869020,008946e0,00894820,00894950,008da0f0,008ed1f0,005d66ba,007327f0,00746860,0076c8a0,0076c9a0,007b7b60,007cbdc0,0057ff92,005935c4,0042af3c,0042b040,00512fe0	naming	claimed	C_GETSUBDEF_2: GetSubDef and GetDef defined a second time in the row
 2026-12-28	C	00417a58,005c770c,005ee3b3,005fb630,005fb7e0,006b1f30,006ea5f0,007f98e0,008954a0,008c4fd0,008c89d0,008ccd70,008f3020,0042b1a6,0042af9e,0042b312,004196b2,006b25e0,0074d220,00593666,007ea960,008cd0d0	naming	claimed	C_GETSUBDEF_3: GetSubDef and GetDef defined a second time in the row
 2026-12-28	C	007fc800,007fc730	naming	released	out of C_HOMENAME_3: size to speed mode would change the section alignment, waits for a ruling of A
+2026-12-28	C	005850fd,00646dbd	naming	claimed	C_GETSUBDEF_2: strong second definition of the lookup, equal to the home (LNK2005)
+2026-12-28	C	0041d8e7,008c0900,008f3100	naming	claimed	C_GETSUBDEF_3: strong second definition of the lookup, equal to the home (LNK2005)
