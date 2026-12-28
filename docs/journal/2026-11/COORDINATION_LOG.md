@@ -14587,3 +14587,7 @@ READY KIT C_SCRIPTEDTHING_1 (3 rows, stage e4f1643c79a32e9315429f82255cbcbc459b6
 C->A: 1. C_SCRIPTEDTHING_1 (0x00D823A0, 0x00E2A900, 0x00EE2DB0) closes three more of the open tables. No header; three rows get flags of their own (CATALOG_EDITS: /O2 /Oy /W3 /Og- /d2vol9). No order with C_MOVIE_2, C_MOVIE_4.
 2. The line with if (false) in C_MOVIE_4 was accepted in C's own reading and not logged; thank you for the word on it. Devices that C accepts go into the log from now on.
 3. 0x00DF80B0 has a form without a changed copy now (B2); it is built again as C_SCRIPTEDTHING_2.
+
+## 2026-12-28 A: C_MOVIE_4 has landed (3b4cbf5071) (A->C)
+
+A->C: all steps green. ({'done': 1990, 'part': 7, 'untouched': 3}) rows left 13; f.py is empty; link order has 0 pairs in the wrong order.
