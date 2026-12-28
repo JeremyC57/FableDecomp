@@ -49,13 +49,26 @@
 #define FABLE_RETAIL_CRESOURCELIST
 #define FABLE_RETAIL_STATICBLOCKS_TEXTURE_HELPERS
 #define FABLE_RETAIL_CGRAPHICINFO_SPRITE
+#define FABLE_RETAIL_CARRAY_ORIGINAL_USER_SPECIAL_MEMBERS_PASS22   // both PDBs: the CArray copy constructor is written by hand; needed for its specialization below
 #include "engine/CArray.h"
 #ifdef _MSC_VER
-#define ROW_NOINLINE __declspec(noinline)
+#define ROW_NOINLINE inline __declspec(noinline)
 #else
 #define ROW_NOINLINE
 #endif
+// Inline-budget: inline_depth(1) on the text of the CArray<long> copy constructor -- it is expanded, but the vector<long> copy constructor 0x00514160 in it is called:
+//   _M_insert_overflow 0x00AFE6F0 (at 0x00AFE764) and _M_fill_insert 0x00AFE7C0 (at 0x00AFE7FE).
+#ifdef _MSC_VER
+#pragma inline_depth(1)
+#endif
+template<> inline CArray<long>::CArray(const CArray<long>& source) : std::vector<long>(source) { }
+#ifdef _MSC_VER
+#pragma inline_depth()
+#endif
 namespace std {
+// Fidelity: scaffolding, not retail. __uninitialized_copy 0x00AFE5C0 and __uninitialized_fill_n 0x00AFE4B0 expand the vector copy constructor also; naming the base
+// (CArray<long> has no member of its own) keeps the inline_depth above out of these two.
+template<> inline void _Construct<CArray<long>, CArray<long> >(CArray<long>* p, const CArray<long>& value) { new (p) vector<long>(value); }
 // Inline-budget: noinline / inline_depth per call -- the row needs /d2inlT1537, which expands everything in the vector instances it emits; in retail these
 // call each other (their own rows): the copy constructor 0x00514160, _M_clear 0x00AFE6B0, 0x00AF7910, 0x00AFE6F0, 0x00AFE7C0. The STLport 4.6 texts.
 template<> ROW_NOINLINE CArray<long>* vector<CArray<long> >::erase(CArray<long>* first, CArray<long>* last)      // 0x00AF7910
@@ -65,9 +78,6 @@ template<> ROW_NOINLINE CArray<long>* vector<CArray<long> >::erase(CArray<long>*
     this->_M_finish = i;
     return first;
 }
-#ifdef _MSC_VER
-#pragma inline_depth(1)
-#endif
 template<> ROW_NOINLINE void vector<CArray<long> >::_M_insert_overflow(CArray<long>* position, const CArray<long>& x, const __false_type&, size_type fillLength, bool atEnd)      // 0x00AFE6F0
 {
     const size_type oldSize = size();
@@ -76,14 +86,7 @@ template<> ROW_NOINLINE void vector<CArray<long> >::_M_insert_overflow(CArray<lo
     CArray<long>* newFinish = newStart;
     newFinish = __uninitialized_copy(this->_M_start, position, newStart, __false_type());
     if (fillLength == 1) {
-        new (newFinish) CArray<long>(x
-#ifdef _MSC_VER
-#pragma inline_depth(0)
-#endif
-            );
-#ifdef _MSC_VER
-#pragma inline_depth(1)
-#endif
+        new (newFinish) CArray<long>(x);
         ++newFinish;
     } else
         newFinish = __uninitialized_fill_n(newFinish, fillLength, x, __false_type());
@@ -94,25 +97,15 @@ template<> ROW_NOINLINE void vector<CArray<long> >::_M_insert_overflow(CArray<lo
 #endif
     _M_clear();
 #ifdef _MSC_VER
-#pragma inline_depth(1)
+#pragma inline_depth()
 #endif
     _M_set(newStart, newFinish, newStart + len);
 }
-#ifdef _MSC_VER
-#pragma inline_depth()
-#endif
 template<> ROW_NOINLINE void vector<CArray<long> >::_M_fill_insert(CArray<long>* position, size_type n, const CArray<long>& x)      // 0x00AFE7C0
 {
     if (n != 0) {
         if (size_type(this->_M_end_of_storage._M_data - this->_M_finish) >= n) {
-            CArray<long> x_copy(x
-#ifdef _MSC_VER
-#pragma inline_depth(0)
-#endif
-                );
-#ifdef _MSC_VER
-#pragma inline_depth()
-#endif
+            CArray<long> x_copy(x);
             const size_type elems_after = this->_M_finish - position;
             CArray<long>* old_finish = this->_M_finish;
             if (elems_after > n) {

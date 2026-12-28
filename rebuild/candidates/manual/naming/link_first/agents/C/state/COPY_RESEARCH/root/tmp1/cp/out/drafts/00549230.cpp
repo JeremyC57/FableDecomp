@@ -19,7 +19,6 @@
 extern "C" void* __cdecl malloc(unsigned int size);   // 0x00BFEA0E
 void operator delete(void* p);                         // 0x00BFE9BC
 
-#define FABLE_RETAIL_CCOUNTEDPOINTER_DELETEDATA_DECL_ONLY   // 0x00428B10 as in Fable.exe
 #define FABLE_RETAIL_CCOUNTEDPOINTER_CALLED_CTOR       // the constructor 0x00429C15 is called, no copy here
 #include "engine/CCountedPointer.h"
 namespace NUISystem { class CComponent; }

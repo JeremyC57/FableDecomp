@@ -2,10 +2,11 @@
 // Leaf: ?ImmediateCancel@CTCBulletTime@@QAEXXZ
 // Model: the shared engine headers of the sibling row 0x0079CF30 (CTCBulletTime::Pause); no local classes.
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x0079D020, length 239 bytes (+ int3 padding).
-// Callees: CTCBase::GetWorld @ 0x00686A70, the bullet-time manager's RemoveBulletTimeSlowdown(unsigned long key) @ 0x004C6140
-// (world +0x68, keyed by this component), CVectorMap<ETCInterfaceType, CTCBase*>::LowerBound @ 0x0040F020 (inlined GetInterface for
-// the sound emitter, type 0x10 = bit 16 of CThing+0x20), the emitter's StopSample @ 0x0066ADD0,
-// CEnvironmentSpellEffectInterpolator::ScreenFilterFadeOut @ 0x006B83F0 (world +0x18 -> +0x1964), CBaseIntelligentPointer::GetPItem 0x00A01B50 / ctor 0x00A01B10 /
+// Callees: CTCBase::GetWorld @ 0x00686A70, CBulletTimeManager::RemoveBulletTimeSlowdownMultiplier(void*) @ 0x004C6140
+// (world +0x68, keyed by this component; name: NF108, Ego_r.pdb 0x004C8B80 + FableWin.pdb 0x01D28090), CVectorMap<ETCInterfaceType, CTCBase*>::LowerBound @ 0x0040F020 (inlined GetInterface for
+// the sound player, type 0x10 = bit 16 of CThing+0x20), CTCSoundPlayer::StopAttachedSound(unsigned long) @ 0x0066ADD0,
+// CEnvironmentSpellEffectInterpolator::ScreenFilterFadeOut(float time, void* handle) @ 0x006B83F0 (world +0x18 -> +0x1964; name: NF122, Ego_r.pdb 0x006F4390 +
+// FableWin.pdb 0x0246D190), CBaseIntelligentPointer::GetPItem 0x00A01B50 / ctor 0x00A01B10 /
 // SetPItem 0x00A01B90 / dtor 0x00A01C10 (temporary vtable 0x0125A26C = CIntelligentPointer<NParticleEngine::CParticleEmitter>),
 // NParticleEngine::CParticleEmitter::Kill @ 0x00AEE8C0, CThing::RemoveTC(long) @ 0x004C9840 (0x92 = CTCBulletTime).
 // Layout: engine/CTCBulletTime.h (retail offsets: m_tpLoopingEffect +0x30, LoopSound +0x38, ScreenFilterKey +0x50,

@@ -19,7 +19,7 @@
 #define FABLE_RETAIL_CAFILE
 #define FABLE_RETAIL_CDISKFILEWIN32
 #define FABLE_RETAIL_CVECTORMAP_CTOR
-#define FABLE_RETAIL_STLP_DESTROY_AUX_NOINLINE_FASTCALL   // 0x00519050, called by the deleter 0x0051CCD0
+#define FABLE_RETAIL_STLP_DESTROY_AUX_FASTCALL   // 0x00519050, called by the deleter 0x0051CCD0
 #include "fable_string.h"
 #include "engine/CDiskFileWin32.h"
 #include "engine/CVectorMap.h"

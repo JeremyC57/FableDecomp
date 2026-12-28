@@ -40,7 +40,7 @@
 #include "engine/CParticleProgram.h"
 
 // Retail calls these resize(n) instances out of line (the default value built inside them); the others expand resize(n).
-// vector<long>::_M_fill_insert 0x00440F00 is size code and only called here (through resize(n, x)): declared.
+// vector<long>::_M_fill_insert 0x00440F00 (speed code) is only called in retail, through resize(n, x): declared, so this object carries no copy of it.
 template<> void std::vector<long>::_M_fill_insert(iterator position, size_type n, const long& x);
 template<> void std::vector<C3DQuad2>::resize(size_type n);
 template<> void std::vector<C2DVector>::resize(size_type n);

@@ -49,25 +49,6 @@ void* operator new(unsigned int size);                                        //
 #include "engine/CThing.h"
 #include "engine/CThingSearchTools.h"
 #include "engine/CThingFilter_HasScriptName.h"
-#define FABLE_RETAIL_CCHARSTRING
-#define FABLE_RETAIL_CCLASS
-#define FABLE_RETAIL_DEF_CLASS_BASE
-#define FABLE_RETAIL_CCLASSFACTORY
-#define FABLE_RETAIL_CTCBASE
-#define FABLE_RETAIL_CTHING
-#define FABLE_RETAIL_CTHING_SCANINCLUSION_ISALIVE
-#define FABLE_RETAIL_CTHING_STATEACCESS
-#define FABLE_RETAIL_CTHING_STATTYPEFLAGS
-#define FABLE_RETAIL_CTHINGSEARCHTOOLS
-#define FABLE_RETAIL_CTHINGSEARCHTOOLS_FIRSTTHING
-#define FABLE_RETAIL_CTHINGSEARCHTOOLS_FIRSTTHING_BODY
-#define FABLE_RETAIL_CTHINGSEARCHTOOLS_ALLTHINGSBODY
-#define FABLE_RETAIL_CCOUNTEDPOINTER_CALLED_CTOR
-#define FABLE_RETAIL_CCOUNTEDPOINTER_VISIBLE_CALLED_CTOR
-#include "fable_string.h"
-#include "engine/CThing.h"
-#include "engine/CThingSearchTools.h"
-#include "engine/CThingFilter_HasScriptName.h"
 #define FABLE_RETAIL_CCAMERAMODEDEF_CYLINDER
 #include "engine/CCameraModeDef.h"
 class CDefinitionManager {

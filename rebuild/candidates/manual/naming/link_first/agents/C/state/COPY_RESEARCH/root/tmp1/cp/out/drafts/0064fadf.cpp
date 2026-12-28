@@ -10,7 +10,7 @@
 //   CCountedPointer<CQuestInfoElementTick>&) 0x00654C4A (built in the by-value argument slot), CDrawQuestInfo::AddElement 0x0064A3ED,
 //   ~CCountedPointer<CQuestInfoElementTick> 0x00654C1E.
 // Shape (family M177, representative 0x0064FA0F): the ID is read through the counted pointer before its destructor.
-//   `optimize("y", off)` + `optimize("s", on)`.
+//   `optimize("s", on)` (VC7.1 gives the row its frame pointer by itself).
 #pragma optimize("s", on)
 class CCharString;
 void* __cdecl operator new(unsigned int size);            // 0x00BFEA1A

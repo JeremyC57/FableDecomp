@@ -1,0 +1,29 @@
+// _global::UninitFillN_CScriptThing_008ac180(CScriptThing* first, unsigned int n, const CScriptThing& x, const __false_type&) -- STLport __uninitialized_fill_n<CScriptThing*>: copy-construct n script-thing handles (share the implementation, add a reference), return first + n
+// Leaf: ??$__uninitialized_fill_n@PAVCScriptThing@@IV1@@std@@YIPAVCScriptThing@@PAV1@IABV1@ABU__false_type@0@@Z
+// Retail: Fable.exe (TLC, VC7.1) function @ 0x008AC180, length 54 bytes, `ret 8`.
+// Callers: one site, 0x008AD69A in the vector<CScriptThing> insert-range helper 0x008AD5F0.
+// Identity: the catalog label `_Uninit_fill_n<pair<unsigned __int64, CCountedPointer<CActiveEntityScriptBase>>*, ...>` is
+//   propagated. The vtable stored at +0 is 0x01238C8C = CScriptThing (rtti-vtables.tsv); the element copy is exactly the
+//   landed out-of-line CScriptThing::CScriptThing(const CScriptThing&) 0x004ABE90 inlined. engine/CScriptThing.h flattens the
+//   vptr into a plain `__vftable` word and has no constructors (its implicit copy would copy the vptr word, retail stores
+//   the constant), so the class is modelled locally with the header's member names, as the landed 0x004ABE90.
+// Shape: STLport 4.x `__uninitialized_fill_n(first, n, x, const __false_type&)`, `__fastcall` (first in ecx -> eax as `cur`,
+//   n in edx -> esi counted down, &x on the stack -> edx loaded once). CBase's vtable store is dead; CScriptThing's comes
+//   first, then the CCountedPointer<CScriptThing> PImp copy (Data, Info, `++Info->m_references` at +0 when non-null);
+//   placement-new null test; /O2 loop-head pad.
+#define FABLE_STLP_OUTOFLINE_UNINIT_FILL_N
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_NSCRIPT
+#define FABLE_RETAIL_BASE_OBJECT
+#define FABLE_RETAIL_CSCRIPTTHING_IMPLICIT_COPY
+#define FABLE_RETAIL_CSCRIPTTHING_INLINE_DTOR
+#include "stlport/fable_containers.h"
+#include "engine/C3DVector.h"
+#include "fable_string.h"
+#include "engine/CCountedPointer.h"
+#include "engine/CScriptThing.h"
+// Fidelity: scaffolding, not retail. In Fable.exe's object other functions destroyed a thing before this one; here this helper does.
+namespace {
+void DestroyThing(CScriptThing* thing) { thing->CScriptThing::~CScriptThing(); }
+}
+template CScriptThing* __fastcall std::__uninitialized_fill_n(CScriptThing*, unsigned int, const CScriptThing&, const std::__false_type&);

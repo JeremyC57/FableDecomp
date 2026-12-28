@@ -13,9 +13,9 @@
 // Layout: Ego_r.pdb CTCQuickAccessMenu : CTCBase (ParentThing via engine/CTCBase.h); retail CThing interface bitset +0x20 / map +0x44.
 // Shape: authored in one file with ConstructItemCategoryList 0x00626E40 (neighbours in one unit in Fable.exe; its body is that of its own row and must be in sight, only
 //   declared this row differs) on the shared headers; was row-local models of std, NUISystem, CThing and the inventory.
-// Inline-budget: inline_depth(0) -- push_back at the five case sites, called at 0x00627837 / 0x0062784D / 0x00627860 / 0x00627873 / 0x00627886 (0x005947B6); the sixth, in the
-//   default case, is expanded in Fable.exe and calls _M_insert_overflow 0x0059400C at 0x006278C0. The element is bound first, because operator[] is expanded at all six.
-// Inline-budget: __declspec(noinline) -- __uninitialized_copy 0x00592D43 and _M_insert_overflow 0x0059400C, both called in Fable.exe (0x00594052, 0x006278C0).
+// Calls: push_back 0x005947B6 is called at the five case sites (0x00627837 / 0x0062784D / 0x00627860 / 0x00627873 / 0x00627886) and expanded in the default case; with the
+//   size-mode bodies below VC7.1 makes the same choice by itself.
+// Inline-budget: __declspec(noinline) -- _M_insert_overflow 0x0059400C, called at 0x006278C0; without it this function has 1412 bytes for 1260.
 #define FABLE_RETAIL_QUICKACCESSMENU_ACTIVATE_PASS27
 #define FABLE_RETAIL_DEF_CLASS_BASE
 #define FABLE_RETAIL_CTHING
@@ -71,7 +71,7 @@ template<> template<> inline _Rb_tree_node<pair<const long, long> >* QuickMenuIt
         y = this->_M_header._M_data;
     return y;
 }
-template<> __declspec(noinline) inline pair<long, long>* FABLE_FASTCALL __uninitialized_copy(pair<long, long>* first, pair<long, long>* last, pair<long, long>* result, const __false_type&)   // 0x00592D43
+template<> inline pair<long, long>* FABLE_FASTCALL __uninitialized_copy(pair<long, long>* first, pair<long, long>* last, pair<long, long>* result, const __false_type&)   // 0x00592D43
 {
     pair<long, long>* cur = result;
     for (; first != last; ++first, ++cur)
@@ -81,7 +81,11 @@ template<> __declspec(noinline) inline pair<long, long>* FABLE_FASTCALL __uninit
 #ifdef _MSC_VER
 #pragma optimize("y", off)
 #endif
-template<> __declspec(noinline) inline void vector<pair<long, long> >::_M_insert_overflow(iterator position, const pair<long, long>& x, const __false_type&, size_type fill_len, bool atend)   // 0x0059400C
+template<>
+#ifdef _MSC_VER
+__declspec(noinline)
+#endif
+inline void vector<pair<long, long> >::_M_insert_overflow(iterator position, const pair<long, long>& x, const __false_type&, size_type fill_len, bool atend)   // 0x0059400C
 {
     const size_type old_size = size();
     const size_type len = old_size + (max)(old_size, fill_len);
@@ -269,51 +273,11 @@ CComponent* CTCQuickAccessMenu::GetItemsListUI(long& numItems, CComponent* paren
         if (CTCInventoryItem::IsExpression(items[i].first))
             continue;
         switch (CTCInventoryItem::GetUIInventoryCategory(items[i].first)) {
-        case 0: { const std::pair<long, long>& item = items[i];
-#ifdef _MSC_VER
-#pragma inline_depth(0)
-#endif
-            trophies.push_back(item); }
-#ifdef _MSC_VER
-#pragma inline_depth()
-#endif
-            break;
-        case 1: { const std::pair<long, long>& item = items[i];
-#ifdef _MSC_VER
-#pragma inline_depth(0)
-#endif
-            potions.push_back(item); }
-#ifdef _MSC_VER
-#pragma inline_depth()
-#endif
-            break;
-        case 2: { const std::pair<long, long>& item = items[i];
-#ifdef _MSC_VER
-#pragma inline_depth(0)
-#endif
-            gifts.push_back(item); }
-#ifdef _MSC_VER
-#pragma inline_depth()
-#endif
-            break;
-        case 3: { const std::pair<long, long>& item = items[i];
-#ifdef _MSC_VER
-#pragma inline_depth(0)
-#endif
-            produce.push_back(item); }
-#ifdef _MSC_VER
-#pragma inline_depth()
-#endif
-            break;
-        case 4: { const std::pair<long, long>& item = items[i];
-#ifdef _MSC_VER
-#pragma inline_depth(0)
-#endif
-            others.push_back(item); }
-#ifdef _MSC_VER
-#pragma inline_depth()
-#endif
-            break;
+        case 0: trophies.push_back(items[i]); break;
+        case 1: potions.push_back(items[i]); break;
+        case 2: gifts.push_back(items[i]); break;
+        case 3: produce.push_back(items[i]); break;
+        case 4: others.push_back(items[i]); break;
         default: others.push_back(items[i]); break;
         }
         numItems += items[i].second;

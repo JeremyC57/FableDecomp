@@ -15,7 +15,7 @@
 // _STLP_alloc_proxy built from an `allocator_type()` default-argument temporary; with plain members VC schedules all three
 // vector zeros after `push esi ; mov ecx` and the node store after `add esp,4` (graded DIFFER 105v105, scheduling only).
 // Layout: Ego_r.pdb CEngineManager (32 bytes with a 12-byte list and a 16-byte vector) -> retail 0x14: vptr (CTBaseSingleton),
-// Engines +0x04 (STLport list: one node pointer), ChangedAreas +0x08 (STLport vector: 12 bytes). No engine header exists.
+// Engines +0x04 (STLport list: one node pointer), ChangedAreas +0x08 (STLport vector: 12 bytes).
 // Model: engine/CEngineManager.h and engine/CTBaseSingleton.h (~CEngineManager is declared only: the deleting destructor 0x00437020 calls 0x00437040).
 #define FABLE_RETAIL_CTBASESINGLETON_INLINE_DTOR_PASS32
 #include <new>

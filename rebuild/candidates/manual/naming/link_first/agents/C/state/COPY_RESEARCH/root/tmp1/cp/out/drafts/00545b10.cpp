@@ -3,7 +3,8 @@
 // Port: the shared engine and STLport headers in the form of the neighbour 0x005458A0 (AssignSpell) replace the row's own std, CCountedPointer, CComponent
 //   and CDeletion models and the stand-in of the range insert; the copies of 0x0042B4C3 and 0x0042CD84 are then the bodies of their homes.
 // Inline-budget: `#pragma inline_depth(0)` round the first SetDeletion only -- retail calls the CDeletion copy constructor 0x0042CD84 there and expands it
-//   in the other branch; __declspec(noinline) on list<CComponent*>::_M_insert_dispatch (FABLE_RETAIL_STLP_LIST_INSERT_DISPATCH_NOINLINE) -- called 0x0042B4C3.
+//   in the other branch; without it 778 bytes for 730.
+// Fidelity: scaffolding, not retail -- the row-end `#pragma optimize("s", on)` gives the end-of-file template copies the size-mode bodies of their owners; it covers no row text.
 // Retail: Fable.exe (TLC, VC7.1) @ 0x00545B10, 730 bytes (0x2DA + int3 padding to 736), thiscall `ret 4`, /O2 esp frame
 //   (sub esp,18h). Slot 144 of the CSpellContainer vtable 0x0124786C (absolute ref 0x01247AAC). Identity: Ego_r.pdb
 //   ?UnAssignSpell@CSpellContainer@NUISystem@@UAEXK@Z (slot 145 is SetEmptySlotDef 0x00546060, 143 AssignSpell 0x005458A0,
@@ -24,7 +25,6 @@
 //   The pending branch restores BaseSpells[NewSpell.second]. The counted-pointer ctor tests the stored Data (the GetStates
 //   call then reuses eax on the null path); the vector index is STLport `*(begin() + n)`; the per-state copy evaluates the
 //   old child's state first; the map's operator[] 0x0042D5B1 is declared only (called).
-#define FABLE_RETAIL_STLP_LIST_INSERT_DISPATCH_NOINLINE
 #define FABLE_RETAIL_CCOUNTEDPOINTER_RELEASEDATA
 #define FABLE_RETAIL_CENGINEPERSISTENTPRIMITIVEBASE
 #define FABLE_RETAIL_CIVCOUNTEDPOINTER

@@ -44,7 +44,7 @@ class CThingPlayerCreature : public CThing { };
 class CThingPlayerCreature;
 template <class T> bool __fastcall IS_THING_ALIVE(const T& thing);   // 0x0043DBF0
 #pragma auto_inline(off)
-// Same-TU stand-in for the IS_THING_ALIVE<const CThingPlayerCreature*> template 0x0043DBF0: reads the pointer through its const reference.
+// The IS_THING_ALIVE<const CThingPlayerCreature*> template 0x0043DBF0, called in retail: reads the pointer through its const reference.
 template <class T> bool __fastcall IS_THING_ALIVE(const T& thing) {   // engine/ThingAlive.h text
     if (thing != 0) {
         if (!thing->IsDead()) return true;

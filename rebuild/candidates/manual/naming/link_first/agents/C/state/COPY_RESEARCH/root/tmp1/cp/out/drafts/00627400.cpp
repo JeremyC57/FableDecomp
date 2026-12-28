@@ -17,6 +17,8 @@
 #define FABLE_RETAIL_CWIDESTRING
 #define FABLE_RETAIL_CCOUNTEDPOINTER
 #define FABLE_RETAIL_CTCBASE
+// The list destructor call at 0x0062758A binds ~_List_base<CComponent*> 0x0042ABCA (NF241, 2026-11-22; list's own ~list 0x0042B6D2 is a 5-byte jump to it), which calls
+//   _List_base::clear 0x0042A18F out of line. The size owners below give both.
 #define FABLE_RETAIL_COMPONENT_COUNTED_POINTER_OWNERS_PASS32   // 0x004291DE / 0x00429C15 / 0x00429C53 are SIZE code in Fable.exe
 #define FABLE_RETAIL_STLP_NUISYSTEM_LIST_SIZE_OWNERS_PASS27    // so are the members of list<CComponent*> (0x0042A18F, 0x0042ABCA, 0x0042B4C3, ..)
 #define FABLE_RETAIL_CDELETION

@@ -6,7 +6,6 @@
 // Shape (family M147, representative 0x0059400C): the M124 model (STLport 4.6, range helpers out of line with visible
 //   bodies, tags homed in the dead __atend slot) in a size module: `optimize("s", on)` (VC7.1 frames this function by itself);
 //   the old size lives in the frame because (max) takes it by reference.
-// Inline-budget: noinline -- __uninitialized_copy (two calls) and __uninitialized_fill_n (one call): Fable.exe calls 0x00592D43 and 0x00513A80 from here.
 #include "fable_compiler.h"
 #pragma optimize("s", on)
 extern "C" void* __cdecl malloc(unsigned int size);                              // 0x00BFEA0E
@@ -32,10 +31,10 @@ template <class _Tp> FABLE_FORCEINLINE const _Tp& (max)(const _Tp& __a, const _T
 
 template <class _T1, class _T2> FABLE_FORCEINLINE void _Construct(_T1* __p, const _T2& __val) { new (__p) _T1(__val); }
 
-// the two range helpers stay out of line (`__declspec(noinline)`), but their bodies are visible: VC7.1 then knows the
+// the two range helpers are called (VC7.1 does not expand them here), and their bodies are visible: VC7.1 then knows the
 // empty tag's address is not kept and homes the tag temporaries in the dead __atend slot, as retail does
 template <class _InputIter, class _ForwardIter>
-__declspec(noinline) _ForwardIter __fastcall __uninitialized_copy(_InputIter __first, _InputIter __last, _ForwardIter __result, const __false_type&)
+_ForwardIter __fastcall __uninitialized_copy(_InputIter __first, _InputIter __last, _ForwardIter __result, const __false_type&)
 {
     _ForwardIter __cur = __result;
     for (; __first != __last; ++__first, ++__cur)
@@ -43,7 +42,7 @@ __declspec(noinline) _ForwardIter __fastcall __uninitialized_copy(_InputIter __f
     return __cur;
 }
 template <class _ForwardIter, class _Size, class _Tp>
-__declspec(noinline) _ForwardIter __fastcall __uninitialized_fill_n(_ForwardIter __first, _Size __n, const _Tp& __x, const __false_type&)
+_ForwardIter __fastcall __uninitialized_fill_n(_ForwardIter __first, _Size __n, const _Tp& __x, const __false_type&)
 {
     _ForwardIter __cur = __first;
     for (; __n > 0; --__n, ++__cur)

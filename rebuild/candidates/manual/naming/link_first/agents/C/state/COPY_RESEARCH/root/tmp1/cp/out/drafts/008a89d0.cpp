@@ -53,6 +53,7 @@
 #include "engine/CThingSearchTools.h"
 #include "engine/CThingFilter_None.h"
 #include "engine/CWorld.h"
+// CScriptThing: the retail model from engine/CScriptThing.h (: CBaseClass, vtable 0x01238C8C, 79 slots, 0xc).
 #include "engine/CScriptThing.h"
 // Retail expands these at this row's sites (the local model had them in class): defined inline after the header.
 inline CScriptThing::CScriptThing() {}

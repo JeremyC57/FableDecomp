@@ -10,6 +10,8 @@
 //   iterator operator++ @ 0x0047B3E0 / operator-- @ 0x0047B760 (out of line, thiscall on the iterator).
 // Model: the shared stlport/fable_map.h under the switches of the row 0x0047CB50 (map::operator[] of the same unit), without its out-of-line
 //   switches: the compiler itself calls operator++ / operator-- here, with the bodies of 0x0047B3E0 / 0x0047B760.
+// Flags: /O2 /Oy /W3 /Gr -- the unit's __cdecl-by-default helpers are __fastcall in Fable.exe: __destroy_aux<CHeroLogBookEntry*> 0x0047BAF0 and __uninitialized_copy
+//   0x0047B710 take their arguments in ecx / edx.
 #define FABLE_RETAIL_STLP_TREE_INSERT_UNIQUE_HINT_BODY
 #define FABLE_RETAIL_STLP_MAP_ORIGINAL_INSERT_BODY
 #define FABLE_RETAIL_STLP_RB_GLOBAL_INCREMENT_SIZE_BODY_PASS27

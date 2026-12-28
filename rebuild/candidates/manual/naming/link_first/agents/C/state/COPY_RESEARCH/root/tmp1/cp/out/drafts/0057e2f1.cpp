@@ -27,8 +27,7 @@
 #define FABLE_RETAIL_STLP_LIST_CLEAR_OUTOFLINE
 #define FABLE_RETAIL_STLP_BACK_INSERTER
 #define FABLE_RETAIL_STLP_RB_INCREMENT_SIZE_OWNER_PASS27   // 0x004292C0 as in Fable.exe
-#define FABLE_RETAIL_STLP_VECTOR_LONG_PUSHBACK_OWNER_PASS26   // 0x00485FF3, SIZE code: in sight and called
-#define FABLE_RETAIL_STLP_INVENTORY_LONG_OWNERS_PASS27
+#define FABLE_RETAIL_STLP_INVENTORY_LONG_OWNERS_PASS27   // vector<long>::push_back 0x00485FF3, SIZE code: in sight and called
 #include <string.h>
 #ifdef _MSC_VER
 #pragma optimize("ty", on)     // this unit is built with /O1 /Oy-, the shared helpers of Fable.exe are speed code without a frame pointer

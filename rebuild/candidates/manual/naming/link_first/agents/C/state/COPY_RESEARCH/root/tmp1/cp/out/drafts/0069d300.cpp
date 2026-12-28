@@ -11,7 +11,7 @@
 // Shape: STLport 4.x verbatim, as the landed CSeaBodyDesc twin 0x0051C110: `old = size(); len = old + (max)(old,
 //   fill_len)` (max by const reference: `lea ecx,[esp+24h] ; jb ; lea ecx,[esp+10h]`), the tag temporaries homed in
 //   the atend argument slot (`lea ecx,[esp+28h]`), _M_clear = the trivial destroy loop (folds away) + `if (_M_start)
-//   free(_M_start)`, then _M_set.  The three placement helpers are same-TU __declspec(noinline) bodies (declared-only
+//   free(_M_start)`, then _M_set.  _Construct is a plain inline body, the two range helpers are same-TU __declspec(noinline) bodies (declared-only
 //   helpers move the tags into a frame byte).
 // Element: Ego_r.pdb CGameCameraManager::CQuake (0x30 bytes; model as the landed _Construct 0x0069C860).
 // Label: catalog "CGameCameraManager_ConstructQuakeEntry" is behavioural.

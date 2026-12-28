@@ -81,11 +81,12 @@
 #include "engine/NUISystem_CSprite.h"
 #include "engine/CCountedPointer.h"
 class CGraphicDataBank;
-// Inline-budget: inline_depth(0) -- round ~CCountedPointer<CGraphicDataBank> only: its copy keeps the call of ReleaseData as 0x004194B5 (5 bytes) has it.
-// The two members of CCountedPointer<CGraphicDataBank> are SIZE code in Fable.exe: the destructor 0x004194B5 is a jump to ReleaseData 0x00419108. This function
-//   expands both at every exit but one. Bodies: those of engine/CCountedPointer.h.
+// Inline-budget: auto_inline(off) -- round ReleaseData 0x00419108 and ~CCountedPointer 0x004194B5 of CGraphicDataBank: this function calls the destructor (0x0041B301)
+//   and the destructor is a jump to ReleaseData. Only declared, this function differs at 2d1; its own call must stay 0x004194B5, not ReleaseData.
+// Both members are SIZE code in Fable.exe. Bodies: those of engine/CCountedPointer.h.
 #ifdef _MSC_VER
 #pragma optimize("s", on)
+#pragma auto_inline(off)
 #endif
 template<> inline void CCountedPointer<CGraphicDataBank>::ReleaseData()
 {
@@ -99,12 +100,9 @@ template<> inline void CCountedPointer<CGraphicDataBank>::ReleaseData()
     Data = 0;
     Info = 0;
 }
-#ifdef _MSC_VER
-#pragma inline_depth(0)
-#endif
 template<> inline CCountedPointer<CGraphicDataBank>::~CCountedPointer() { ReleaseData(); }
 #ifdef _MSC_VER
-#pragma inline_depth()
+#pragma auto_inline(on)
 #pragma optimize("", on)
 #endif
 #include "engine/NUISystem_CManager.h"

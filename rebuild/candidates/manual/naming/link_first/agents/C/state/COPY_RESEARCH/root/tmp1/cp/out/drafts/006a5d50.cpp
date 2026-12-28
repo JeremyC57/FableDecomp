@@ -45,14 +45,13 @@
 #include "engine/CThingPhysical.h"
 #include "engine/CThingManager.h"
 
-// Inline-budget: auto_inline(off) -- the deleting destructor 0x005297D0 calls this destructor (`call 0x006A5D50`).
+// Inline-budget: noinline -- the deleting destructor 0x005297D0 calls this destructor (`call 0x006A5D50`); without it the ??_G of this unit expands it.
+//   Not auto_inline(off): the implicit ~CIntelligentPointer<CThingPhysical> is first used here and would take that state too, so its 5-byte copy
+//   (`jmp ~CBaseIntelligentPointer`) would be called where Fable.exe calls 0x00A01C10 itself.
 #ifdef _MSC_VER
-#pragma auto_inline(off)
+__declspec(noinline)
 #endif
 CThingPhysical::~CThingPhysical()
 {
     GetThingManager().RemoveFromPhysicalList(*this);
 }
-#ifdef _MSC_VER
-#pragma auto_inline(on)
-#endif

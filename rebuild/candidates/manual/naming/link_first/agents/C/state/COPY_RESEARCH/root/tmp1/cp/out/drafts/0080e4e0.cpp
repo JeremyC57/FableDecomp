@@ -13,9 +13,6 @@
 //   _M_finish = __i; return __first;` with __copy_ptrs(__false_type) = `__copy(first, last, result,
 //   random_access_iterator_tag(), (ptrdiff_t*)0)` and _Destroy = the __destroy_aux(__false_type) loop of `p->~T()`
 //   (agent951 G021's model with a non-virtual destructor).
-// __copy 0x00788F76 is built for size in Fable.exe (another unit); its text stands here as a size-mode specialization, because
-//   VC7.1 gives the call below retail's stack slots only when it sees that the callee never touches the tag.
-// Inline-budget: __declspec(noinline) -- on the __copy 0x00788F76 specialization only; retail's erase calls it at 0x0080E4F9 (without it VC7.1 expands the loop and the erase differs from byte 0xd).
 #include <stddef.h>
 class CThing;
 #define FABLE_RETAIL_CINTELLIGENTPOINTER
@@ -24,7 +21,7 @@ namespace std {
 template <class _T1, class _T2> struct pair {
     _T1 first;
     _T2 second;
-    pair& operator=(const pair& __other);                // 0x00788DF0 for pair<CIntelligentPointer<CThing>, long>, called by __copy
+    pair& operator=(const pair& other);                  // 0x00788DF0 for pair<CIntelligentPointer<CThing>, long> (implicit; out of line in retail)
 };
 }
 
@@ -44,19 +41,30 @@ public:
     _Tp* _M_finish;                                             // +0x04
     _STLP_alloc_proxy<_Tp*, _Tp, _Alloc> _M_end_of_storage;     // +0x08
 };
-template <class _RandomAccessIter, class _OutputIter, class _Distance>
-_OutputIter __fastcall __copy(_RandomAccessIter __first, _RandomAccessIter __last,
-                              _OutputIter __result, const random_access_iterator_tag&, _Distance*);
+template <class _RandomAccessIter, class _OutputIter, class _Distance>                  // 0x00788F76 (same-TU body)
+__declspec(noinline) _OutputIter __fastcall __copy(_RandomAccessIter __first, _RandomAccessIter __last,
+                                                   _OutputIter __result, const random_access_iterator_tag&, _Distance*)
+{
+    for (_Distance __n = __last - __first; __n > 0; --__n) {
+        *__result = *__first;
+        ++__first;
+        ++__result;
+    }
+    return __result;
+}
+// 0x00788F76 is size code (row source std_copy_00788f76.cpp); this erase 0x0080E4E0 is speed code.
+// Inline-budget: noinline on __copy -- the call in erase 0x0080E4E0; without it VC7.1 expands the one-call loop there and the row differs at 0xd (retail calls 0x00788F76).
 #ifdef _MSC_VER
 #pragma optimize("s", on)
 #endif
-// 0x00788F76: the STLport loop, built for size in Fable.exe (this erase is built for speed).
-template <> inline
+template <>
+inline
 #ifdef _MSC_VER
 __declspec(noinline)
 #endif
-pair<CIntelligentPointer<CThing>, long>* __fastcall __copy(pair<CIntelligentPointer<CThing>, long>* __first, pair<CIntelligentPointer<CThing>, long>* __last,
-                  pair<CIntelligentPointer<CThing>, long>* __result, const random_access_iterator_tag&, ptrdiff_t*)
+pair<CIntelligentPointer<CThing>, long>* __fastcall __copy(pair<CIntelligentPointer<CThing>, long>* __first,
+    pair<CIntelligentPointer<CThing>, long>* __last, pair<CIntelligentPointer<CThing>, long>* __result,
+    const random_access_iterator_tag&, ptrdiff_t*)
 {
     for (ptrdiff_t __n = __last - __first; __n > 0; --__n) {
         *__result = *__first;

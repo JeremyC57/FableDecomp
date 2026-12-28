@@ -5,10 +5,10 @@
 //   (const char*, long) 0x0099EBF0 / dtor 0x0099EAE0; CDataInputStream::ReadWithSrcChunkOverflow 0x00993CA0 /
 //   SetPositionAssumeWithinSourceChunk 0x00993C10; virtual GetPosition (slot 2) / ReadNullTerminatedString (slot 6);
 //   CMemoryDataInputStream(const void*, unsigned long) 0x00994930 / ~CMemoryDataInputStream 0x00993B10;
-//   set<CCharString>'s _Rb_tree::_M_find 0x004B9370 (same-TU body, as landed) -> CBasicString<char>::operator< 0x00429950
+//   set<CCharString>'s _Rb_tree::_M_find 0x004B9370 (visible in stlport/fable_map.h) -> CBasicString<char>::operator< 0x00429950
 //   (same-TU body, as landed); __fastcall NProgressDisplay::DisplayProgress 0x009E9F40; CPersistContext(CMemoryDataInputStream&,
-//   bool) 0x009BAE30; CThingManager::LoadSingleThing 0x0051FD80; vector<CThing*>::_M_insert_overflow 0x00436AC0 (same-TU
-//   body); CASuspendableProcess slot 2 SuspendSuspendableProcess (pure; CSuspendableProcessMicrothread 0x00A44840);
+//   bool) 0x009BAE30; CThingManager::LoadSingleThing 0x0051FD80; vector<CThing*>::_M_insert_overflow 0x00436AC0 (visible in
+//   stlport/fable_containers.h); CASuspendableProcess slot 2 SuspendSuspendableProcess (pure; CSuspendableProcessMicrothread 0x00A44840);
 //   CThingManager::ActivateAfterLoading 0x0051E5A0; malloc 0x00BFEA0E / free 0x00BFEA14 (in the _M_insert_overflow body).
 // Inline: CDataInputStream::Read / ReadULONG / ReadSLONG, CMemoryDataInputStream::ReadConstData and the static
 //   CLevelLoader::GetLoadAllSectionName (a by-value copy of the "XXX_ALL" CCharString 0x013BAB08; the copy is built in the
@@ -16,7 +16,7 @@
 // Layout: retail CThingManager SerialiseVersionNumber +0xd8, LevelBeingLoaded +0xdc, CurrentSectionName +0xe0 (the
 //   last three Ego_r members, in PDB order); CDataInputStream/CMemoryDataInputStream as engine/*.h (StreamSource +0x18,
 //   0x1c bytes); CPersistContext 0x2c bytes (Ego_r). Vtable order from retail 0x0123675C and 0x0129D428.
-// Shape: the same-TU noinline bodies of _M_find and _M_insert_overflow let VC7.1 keep the set header in esi across both
+// Shape: the visible bodies of _M_find and _M_insert_overflow (both called) let VC7.1 keep the set header in esi across both
 //   lookups and pack the empty __true_type temporary with retail's frame (0x94); the statement order of the opening
 //   stores is retail's schedule (interval, the two members, hasProcess, ticks).
 // NF188 (2026-11-20, q4251): the row-local CDataInputStream / CMemoryDataInputStream models (a user-declared destructor that
@@ -80,11 +80,11 @@ public:
 class CWideString;
 class CThing;
 
+// Inline-budget: FABLE_RETAIL_STLP_VECTOR_OVERFLOW_OUTOFLINE (shared header) -- retail calls 0x00436AC0 at the push_back; without it VC7.1 expands it (1069 v 937 bytes)
 #define FABLE_RETAIL_STLP_VECTOR_OVERFLOW_OUTOFLINE   // 0x00436AC0, called in retail
 #include "stlport/fable_containers.h"
 #define FABLE_RETAIL_STLP_SET
 #define FABLE_RETAIL_STLP_TREE_CONSTFIND
-#define FABLE_RETAIL_STLP_TREE_MFIND_NOINLINE   // 0x004B9370
 #include "stlport/fable_map.h"
 
 #define FABLE_RETAIL_CDATAINPUTSTREAM

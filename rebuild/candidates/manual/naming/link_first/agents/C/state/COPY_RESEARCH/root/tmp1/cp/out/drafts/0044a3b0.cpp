@@ -11,11 +11,11 @@
 //   is modelled locally): Component +4, DefinitionManager +8, Players +0xc, PlayerNeutral +0x18, MainPlayer +0x1c (neither is
 //   set here), HeroSwapPlayerScriptNames +0x20 (12-byte STLport vectors).
 // Shape: STLport push_back inline (placement copy with its null test, `_M_finish += 1` through the CSE'd element size in ebp);
-//   each name is a named local in its own scope; the overflow call gets a same-TU stand-in that never touches the
+//   each name is a named local in its own scope; the overflow 0x00433530 (shared header) is visible and never touches the
 //   __false_type tag, so VC homes the tag on the name's own slot as retail does.
 #define FABLE_RETAIL_CCHARSTRING
+// Inline-budget: FABLE_RETAIL_STLP_UNINIT_COPY_FORCEINLINE (shared header) -- 0x00433530 has __uninitialized_copy expanded (0x00433581..0x004335A4); without it the copy of 0x00433530 differs
 #define FABLE_RETAIL_STLP_UNINIT_COPY_FORCEINLINE   // vector<CCharString>::_M_insert_overflow 0x00433530 has it expanded
-#define FABLE_RETAIL_STLP_VECTOR_OVERFLOW_OUTOFLINE
 #include "fable_string.h"
 #include "stlport/fable_containers.h"
 

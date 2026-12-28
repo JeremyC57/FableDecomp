@@ -10,11 +10,8 @@
 #define FABLE_RETAIL_STLP_MAP
 #define FABLE_RETAIL_STLP_MAP_ORIGINAL_INSERT_BODY
 #define FABLE_RETAIL_STLP_TREE_INSERT_UNIQUE_HINT_BODY
-#define FABLE_RETAIL_STLP_TREE_DEC_OUTOFLINE
-#define FABLE_RETAIL_STLP_TREE_INC_OUTOFLINE
 #define FABLE_RETAIL_STLP_RB_GLOBAL_INCREMENT_SIZE_BODY_PASS27
 #define FABLE_RETAIL_STLP_RB_GLOBAL_DECREMENT_SIZE_BODY
-#define FABLE_RETAIL_CHEROLOGBOOK_DTOR_DECL
 #include "engine/CHeroLogBook.h"
 namespace NUISystem { class CComponent; }
 template NUISystem::CComponent*& std::map<CHeroLogBook::CHeroLogBookEntry::ECategory, NUISystem::CComponent*>::operator[](const CHeroLogBook::CHeroLogBookEntry::ECategory&);

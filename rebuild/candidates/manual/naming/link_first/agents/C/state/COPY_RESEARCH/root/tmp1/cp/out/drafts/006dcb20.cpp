@@ -7,7 +7,7 @@
 // NF62 (2026-11-17): re-authored as the explicit instantiation on stlport/fable_map.h (ORIGINAL_INSERT_BODY + MAP_COPY_OUTOFLINE, the
 //   inner map copy kept a call) and engine/CComboMultiplierData.h; the CUIBinaryTree / CInnerMap / SUITreeValue / SUITreePair stand-ins
 //   deleted. Was landed as ?Insert@CUIBinaryTree@@QAE?AUiterator@1@PAUnode@1@0ABUSUITreePair@@J@Z.
-// Copies: _M_create_node 0x004F9763 and the pair copy 0x004F9784 are size code in Fable.exe (their size unit's copy won the link); they are
+// Copies: _M_create_node 0x004F9763 and the pair copy 0x004F9784 are size code in Fable.exe; they are
 //   visible here, because the left arm expands them, so the STLport text stands below as specializations in size mode.
 // Flags: /d2inlS22
 // Inline-budget: /d2inlS22 -- the size-mode pair copy 0x004F9784 expands CComboMultiplierData's implicit copy (as in its own row; below 22 the

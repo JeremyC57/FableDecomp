@@ -8,8 +8,8 @@
 //   by 0x00529BA0 and a landed leaf) through engine/CThingGameObject.h _OVERRIDES; the vptr store binds ??_7CThingVillage@@6B@.
 // Agent BEH22 (2026-12-06, landing beh21 ruling 1): the opt-in set is now exactly the CThingVillage ctor row's (0x005299C0: _OPERATORDELETE,
 //   the three _CTOR declarations, _CURRENTGRAPHIC + CENGINEGRAPHIC_CTOR added), so both TUs see one CThingVillage definition; the dtor
-//   bytes are unchanged (EQ 11). This TU's ??_GCThingVillage COMDAT (34 bytes, dtor inlined, calls ??3CThing@@KIXPAX@Z) is the copy
-//   retail's linker discarded (R-LINKORDER-1, landing beh21 ruling 1; the four-condition record and DEBT line land with this row).
+//   bytes are unchanged (EQ 11). This TU's ??_GCThingVillage COMDAT calls the destructor (see the Inline-budget line) and is the retail
+//   copy 0x00529A40 byte for byte; it is no longer another copy that the linker would have to discard.
 #define FABLE_RETAIL_CCHARSTRING
 #define FABLE_RETAIL_DEF_CLASS_BASE
 #define FABLE_RETAIL_CCLASS_CTOR

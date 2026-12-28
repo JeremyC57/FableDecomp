@@ -30,7 +30,7 @@
 //   The map walk caches end() (retail [esp+44h]; the items parameter slot is reused for the def index) and
 //   expands _Rb_global::_M_increment; the entry is default-constructed and Reset (called) in either template arm.
 // Inline-budget: auto_inline(off) -- round Reset 0x00429C6F, map insert 0x00594821, _M_lower_bound 0x00593375 and operator[] 0x005949C3 (each is called in Fable.exe);
-//   inline_depth(0) -- round the declarations of the second to fourth icon (constructor 0x00429C15 called, the first is expanded) and the end of the fourth icon's block (destructor 0x00429C53 called).
+//   inline_depth(0) -- round the declarations of the second and third icon (constructor 0x00429C15 called; the first is expanded, the fourth is called without the pragma) and the end of the fourth icon's block (destructor 0x00429C53 called).
 #define FABLE_RETAIL_CCHARSTRING
 #define FABLE_RETAIL_CWIDESTRING
 #define FABLE_RETAIL_CCOUNTEDPOINTER
@@ -56,11 +56,9 @@
 #define FABLE_RETAIL_COMPONENT_COUNTED_POINTER_OWNERS_PASS32
 #define FABLE_RETAIL_STLP_RB_INCREMENT_SIZE_OWNER_PASS27   // 0x004292C0 as in Fable.exe
 #define FABLE_RETAIL_STLP_TREE_BOUNDS_OUTOFLINE
-#define FABLE_RETAIL_STLP_TREE_BOUNDS_BODY_PASS22
 #define FABLE_RETAIL_STLP_ACTION_LIST_OWNERS_PASS33          // list<CActionParam*> and list<long>: SIZE code in Fable.exe
 #define FABLE_RETAIL_STLP_ALLOC_PROXY_REBIND
 #define FABLE_RETAIL_CACTIONPARAM_SIZE_OWNER                // 0x0041C88F
-#define FABLE_RETAIL_CACTION_ORIGINAL_DTOR_DECL_PASS26       // 0x0053FD00 is called
 #define FABLE_RETAIL_CCOUNTEDPOINTER_DELETEDATA_DECL_ONLY   // 0x00429F43, 0x00428B10
 #include "fable_compiler.h"
 #include "stlport/fable_containers.h"
@@ -205,13 +203,7 @@ void CTCQuickAccessMenu::ContructItemLists(std::map<long, long>& items, NUISyste
             entry->AddChild(icon);
             inventory->AssignedIcons[0] = icon.Get();
         } else if (inventory->QuickAccessItems[1] == def_index) {
-#ifdef _MSC_VER
-#pragma inline_depth(0)
-#endif
             CCountedPointer<CComponent> icon(manager->CreateComponent("UI_ASSIGNED_DOWN_ITEM_ICON", false));
-#ifdef _MSC_VER
-#pragma inline_depth()
-#endif
             entry->AddChild(icon);
             inventory->AssignedIcons[1] = icon.Get();
 #ifdef _MSC_VER
