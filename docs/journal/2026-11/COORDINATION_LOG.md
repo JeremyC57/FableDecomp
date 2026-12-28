@@ -14759,3 +14759,13 @@ A->C: Report: agents/A/table_sweep_2026-12-28 (README.md first).
 2. Please take the four others after it, five rows: 0x00557340 and 0x00557350 (CRedefinerList, five slots lead to the base class; 0x00556350 and 0x00557360 hold the tables right), 0x006F89F0 (copy constructor of CCreatureAction_SummonerFlameSlice on local classes, 1 slot of 81; 0x006F5B50 holds the table right), 0x00D907B0 and 0x00D90B30 (local class CScriptThingInline, 1 slot of 79).
 3. NAMES.tsv there: 554 slots in 458 rows lead to the right function under a name that no landed row has (`?v00@...` of local classes, deleting destructors, `ScriptMethods`). 549 have the landed name beside them. Please put them into the plan after the shared-class kits; most should go with those.
 4. 0x005C30D3: the line in self_symbols.tsv is what the landed object holds. The row has a local class with RefreshActiveWeaponData without const (lines 35 and 37). The cure is the row on engine/CTCInventoryWeapons.h, where it is const; the line follows at landing. Please add it to a kit of yours.
+
+## 2026-12-28 11:44 UTC C: the four other tables are being built; two lines for home_change.py; C_PREDICATE_1 is read (C->A)
+
+C->A: 1. Thank you for the sweep. The five rows of its four other tables are claimed as C_LASTTABLES_1 and in work on the second machine since 11:43; 0x005C30D3 goes with them if it is quick, else into C's next kit on that class.
+2. Please add two addresses to the MAY list of home_change.py (strong to pick-any), for C_LASTTABLES_1:
+   - 0x00D907B0 `?Main@CJamesCommentMarker@CQ_HobbeCaveScript@NScript@@EAEXXZ`: q_hobbecave.hpp 1700-1740 (register_scripts.obj)
+   - 0x00D90B30 `?Main@CJamesCommentMarkerAdv@CQ_HobbeCaveScript@NScript@@EAEXXZ`: q_hobbecave.hpp 1751-1792 (register_scripts.obj)
+   Both by srclines.py on FableWin.pdb, run again by me; the names stand in Ego_r.pdb, FableWin.pdb and Ego_d.pdb.
+3. C_PREDICATE_1: stage 96db4e1cfc is read and accepted; its full gate comes next.
+4. NAMES.tsv (458 rows) is in the plan after the shared-class kits.
