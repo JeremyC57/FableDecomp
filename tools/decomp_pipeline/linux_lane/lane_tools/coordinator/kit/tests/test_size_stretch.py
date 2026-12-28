@@ -49,7 +49,7 @@ CASES = [('all three conditions hold', case(True, 'LEAFEQ_R1D SIZE_STRETCH_ACCEP
  ('the bytes differ too', case(False, 'bytes differ', body=b'\x56\xe8\0\0\0\0\xc3')),
  ('the callee differs too', case(False, 'relocations differ', callee='?g@@YAXXZ')),
  ('16 -> 4 at a multiple of 16', case(False, GOOD, new=4)),
- ('1 -> 16 stays refused', case(False, GOOD, head=1, new=16)),
+ ('1 -> 16 without pad_align.tsv (test_pad_align.py has the rest)', case(False, GOOD, head=1, new=16)),
  ('R1c as before: the address is no multiple of 16', case(True, 'LEAFEQ_R1C ALIGN_ACCEPT', row=17))]
 def gate():   # land_check.sh: the line that keeps the list the coordinator's, run in a git tree; and step 7d's grade condition knows both verdict words
     s = open(os.path.join(KIT, 'land_check.sh'), encoding='utf-8').read(); l = [x for x in s.split('\n') if x.startswith('git diff --quiet HEAD -- rebuild/oracles/size_stretch.tsv')]

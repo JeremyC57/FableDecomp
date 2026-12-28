@@ -325,6 +325,8 @@ tail -1 $L/CENSUS.tsv; fi
 if [ "${LAND_PRE:-0}" != 1 ]; then   # 4 to 7b: the compile and link gates
 # (2026-12-26) the rows step 7d may give section alignment 1 at a multiple of 16 are the coordinator's list; a kit that changes it would open the next kit's way
 git diff --quiet HEAD -- rebuild/oracles/size_stretch.tsv && [ -f rebuild/oracles/size_stretch.tsv ] || stop "the kit changes rebuild/oracles/size_stretch.tsv, the coordinator's list"
+# (2026-12-28) and for the rows that may go from section alignment 1 to 16 (size_stretch.py, pad)
+git diff --quiet HEAD -- rebuild/oracles/pad_align.tsv && [ -f rebuild/oracles/pad_align.tsv ] || stop "the kit changes rebuild/oracles/pad_align.tsv, the coordinator's list"
 # (2026-12-26) the same for the slots of class tables that may hold a differing copy (harmless_copy.py, condition b)
 git diff --quiet HEAD -- rebuild/oracles/slot_copy.tsv && [ -f rebuild/oracles/slot_copy.tsv ] || stop "the kit changes rebuild/oracles/slot_copy.tsv, the coordinator's list"
 step 4
@@ -620,7 +622,8 @@ step 7d
 #     accepted only when bytes, relocations and every other characteristic bit are equal, the retail address is a multiple of the new
 #     alignment and not of HEAD's, and the row's step-4 grade equals HEAD's (reloc_audit.tsv); each accept prints a verdict line
 #     (LEAFEQ_R1C.txt). (R1d, 2026-12-26) 16 -> 1 at a multiple of 16 is accepted for the rows of HEAD's rebuild/oracles/size_stretch.tsv, measured by
-#     size_stretch.py, with the same grade condition. Anything else stays a stop.
+#     size_stretch.py, with the same grade condition. (R1e, owner 2026-12-28) 1 -> 16 is accepted for the rows of HEAD's rebuild/oracles/pad_align.tsv where Fable.exe has
+#     0xCC filler before and behind the function, measured by size_stretch.py, with the same grade condition. Anything else stays a stop.
 # (A and B, 2026-12-22) HOME_CHANGE.tsv (address, from, to, rule): every line has to fit the COMDAT selections measured in the row's HEAD and new object, and
 # step 6b's strong-definition check has to be clean for the row. The file only states a change; for now the five reverb rows and nothing else
 # (2026-12-23) first every row of the kit is measured and each selection change printed, stated or not (NE3_ITEM_LISTS_1 had ten that nothing reported)
@@ -672,11 +675,11 @@ if [ -s $NR/LEAFEQ.tsv ] && [ -n "$owners" ]; then mkdir -p $L/own_leq; ln -sfn 
       [ -n "$ng" ] && [ "$ng" = "$hg" ] || stop "leafeq $a: a data-addend accept needs the step-4 grade unchanged (HEAD ${hg:-none}, now ${ng:-none})"
       echo "leaf equality $a: $(grep '^LEAFEQ_DATA_ADDEND' $L/LEAFEQ_$a.txt | tr '\n' ' '); step-4 grade $ng = HEAD $hg (R-B2-1)" | tee -a $L/LEAFEQ_DATA_ADDEND.txt; fi
     # (P4B_TOOLS_AL, ruling R1c) an alignment-only accept also needs the row's step-4 grade unchanged against HEAD's (reloc_audit.tsv at HEAD)
-    if grep -qE '^LEAFEQ_(R1C ALIGN_ACCEPT|R1D SIZE_STRETCH_ACCEPT)' $L/LEAFEQ_$a.txt; then
+    if grep -qE '^LEAFEQ_(R1C ALIGN_ACCEPT|R1D SIZE_STRETCH_ACCEPT|R1E PAD_ACCEPT)' $L/LEAFEQ_$a.txt; then
       ng=$(cat $logs | grep -E "^$a +(MATCH|RELOCATION_MATCH) +PASS " | awk '{print $2}' | head -1)
       hg=$(headgrade "$a" "$src")
-      [ -n "$ng" ] && [ "$ng" = "$hg" ] || stop "leafeq $a: R1c alignment accept needs the step-4 grade unchanged (HEAD ${hg:-none}, now ${ng:-none})"
-      echo "leaf equality $a: $(grep -E '^LEAFEQ_R1[CD] ' $L/LEAFEQ_$a.txt); step-4 grade $ng = HEAD $hg (R1c / R1d, measured)" | tee -a $L/LEAFEQ_R1C.txt; fi
+      [ -n "$ng" ] && [ "$ng" = "$hg" ] || stop "leafeq $a: R1c / R1d / R1e alignment accept needs the step-4 grade unchanged (HEAD ${hg:-none}, now ${ng:-none})"
+      echo "leaf equality $a: $(grep -E '^LEAFEQ_R1[CDE] ' $L/LEAFEQ_$a.txt); step-4 grade $ng = HEAD $hg (R1c / R1d / R1e, measured)" | tee -a $L/LEAFEQ_R1C.txt; fi
     echo "leaf equality $a: $(tail -1 $L/LEAFEQ_$a.txt)"; done < $L/own_leq/plan.tsv; rm -rf $L/own_leq; fi
 if [ -f $NR/LEAFEQ_SITE.tsv ]; then python3 $KT/leafeq_site.py $NR $L > $L/LEAFEQ_SITE.txt 2>&1 || { cat $L/LEAFEQ_SITE.txt; stop "LEAFEQ_SITE.tsv"; }; cat $L/LEAFEQ_SITE.txt; fi   # every line used, the README names both functions
 if [ -f $NR/TEXT_SITE.tsv ]; then python3 $KT/text_site.py used $NR $L > $L/TEXT_SITE.txt 2>&1 || { cat $L/TEXT_SITE.txt; stop "TEXT_SITE.tsv"; }; cat $L/TEXT_SITE.txt; fi   # every line used
