@@ -80,8 +80,8 @@ namespace std {
 // the tag's address without storing to it (UpdateShadowedSpotLights 0x00B47F82..0x00B47F91, SwitchDoorsOnAndOff 0x00DEFB10;
 // 558 landed rows declared the tags this way locally before the default path did).
 #if !(defined(FABLE_RETAIL_STLP_HOST_TAGS_PASS23) && defined(_CPP_TYPE_TRAITS_H) && !defined(_MSC_VER))
-#ifdef FABLE_RETAIL_CAMERA_ROOT_ASSIGN_PASS33
-// STLport type_traits.h empty dispatch tag. Assignment uses the value-initialised form.
+#if defined(FABLE_RETAIL_CAMERA_ROOT_ASSIGN_PASS33) || defined(FABLE_RETAIL_STLP_TRUE_TAG_POD)
+// STLport type_traits.h empty dispatch tag. Assignment uses the value-initialised form (also vector<long>::operator= 0x00454886).
 struct __true_type { };
 #else
 struct __true_type { __true_type() { } };
@@ -1149,7 +1149,13 @@ public:
     vector& operator=(const vector& x);
     size_type capacity() const { return size_type(this->_M_end_of_storage._M_data-this->_M_start); }
 #if !defined(FABLE_RETAIL_STLP_VECTOR_ALLOCATE_COPY_ORIGINAL_SCOPE_PASS22) && !defined(FABLE_RETAIL_STLP_VECTOR_ALLOCATE_COPY_DECL)
+#ifdef FABLE_RETAIL_STLP_VECTOR_ASSIGN_GROW_FORCEINLINE
+    // Opt-in, inline budget (row 0x00CD3F50, home 0x00433DF0 vector<CWideString>::operator=): the grow arm of operator= expands _M_allocate_and_copy
+    // (with its copy loop) and _M_clear, while its last arm calls __uninitialized_copy. Same bodies; off by default.
+    template <class _ForwardIter> FABLE_FORCEINLINE _Tp* _M_allocate_and_copy(size_type n,_ForwardIter first,_ForwardIter last) {
+#else
     template <class _ForwardIter> _Tp* _M_allocate_and_copy(size_type n,_ForwardIter first,_ForwardIter last) {
+#endif
         _Tp* result=this->_M_end_of_storage.allocate(n);
 #ifdef FABLE_RETAIL_STLP_COPY_TRIVIAL_EXPANDED_RANGE
         __uninitialized_copy_expanded(first,last,result,_IsPODType());
@@ -1190,6 +1196,11 @@ public:
 #endif
 #endif
     bool empty() const { return this->_M_start==this->_M_finish; }
+#ifdef FABLE_RETAIL_STLP_VECTOR_FILL_ASSIGN
+    // Opt-in (row 0x006860F0): STLport 4.6 _vector.h assign(n, val) and _vector.c _M_fill_assign (vector<bool>: 0x006860F0).
+    void assign(size_type n,const _Tp& val) { _M_fill_assign(n,val); }
+    void _M_fill_assign(size_type n,const _Tp& val);
+#endif
 #ifdef FABLE_RETAIL_STLP_VECTOR_SWAP_OUTOFLINE
     // Retail opt-in (chunk 798, row 0x00F0C140 CQ_AmbushTradersScript::PhaseTwo): STLport 4.6 _vector.h swap(_Self&) is one inline
     // body (three _STLP_STD::swap calls), which VC7.1 called as a COMDAT in that TU: vector<CQ_AmbushTradersScript::TeleportData>::swap
@@ -1357,7 +1368,13 @@ public:
     iterator erase(iterator first,iterator last);
 #else
     iterator erase(iterator first,iterator last) {
+#ifdef FABLE_RETAIL_STLP_VECTOR_ERASE_CONST_SOURCE
+        // Per-TU opt-in (rows 0x008884D0, 0x008886E0): the source range as const pointers; vector<CBlendedEnvironmentTheme>::resize
+        // 0x0088A520 calls __copy<const T*, T*> 0x00889830, not the __copy<T*, T*> 0x00889950. Same code; off by default.
+        iterator result=__copy_ptrs((const _Tp*)last,(const _Tp*)this->_M_finish,first,_IsPODType());
+#else
         iterator result=__copy_ptrs(last,this->_M_finish,first,_IsPODType());
+#endif
         _Destroy(result,this->_M_finish);this->_M_finish=result;return first;
     }
 #endif
@@ -1474,7 +1491,10 @@ public:
                     __uninitialized_copy(this->_M_finish-n,this->_M_finish,this->_M_finish,_IsPODType());
                     this->_M_finish+=n;
                     __copy_backward_ptrs(position,oldFinish-n,oldFinish,_IsPODType());
-#ifdef FABLE_RETAIL_STLP_VECTOR_RANGE_INSERT_POINTER_RANGE
+#if defined(FABLE_RETAIL_STLP_VECTOR_RANGE_INSERT_POINTER_RANGE) && defined(FABLE_RETAIL_STLP_VECTOR_RANGE_INSERT_COPY_PTRS)
+                    // Nested opt-in (row 0x008F2280, vector<CCard*>::_M_range_insert<CCard**> 0x008F28A0): copy() of a pointer range ends in __copy_ptrs (memmove for a POD).
+                    __copy_ptrs(first,last,position,_IsPODType());
+#elif defined(FABLE_RETAIL_STLP_VECTOR_RANGE_INSERT_POINTER_RANGE)
                     __copy(first,last,position,random_access_iterator_tag(),(ptrdiff_t*)0);
 #else
                     __copy(first,last,position,input_iterator_tag(),(ptrdiff_t*)0);
@@ -1490,7 +1510,9 @@ public:
                     this->_M_finish+=n-elemsAfter;
                     __uninitialized_copy(position,oldFinish,this->_M_finish,_IsPODType());
                     this->_M_finish+=elemsAfter;
-#ifdef FABLE_RETAIL_STLP_VECTOR_RANGE_INSERT_POINTER_RANGE
+#if defined(FABLE_RETAIL_STLP_VECTOR_RANGE_INSERT_POINTER_RANGE) && defined(FABLE_RETAIL_STLP_VECTOR_RANGE_INSERT_COPY_PTRS)
+                    __copy_ptrs(first,mid,position,_IsPODType());
+#elif defined(FABLE_RETAIL_STLP_VECTOR_RANGE_INSERT_POINTER_RANGE)
                     __copy(first,mid,position,random_access_iterator_tag(),(ptrdiff_t*)0);
 #else
                     __copy(first,mid,position,input_iterator_tag(),(ptrdiff_t*)0);
@@ -1525,6 +1547,11 @@ protected:
     // 0x009F6850, landed ?_M_clear@...@IAEXXZ). Declaration only.
     void _M_clear();
 #else
+// Inline-budget: FABLE_FORCEINLINE (opt-in, row 0x00CD3F50) -- the copy of vector<CWideString>::operator= 0x00433DF0 (369 bytes) expands _M_clear as Fable.exe does;
+//   without the forcing switches of that row it calls its helpers (208 to 284 bytes).
+#ifdef FABLE_RETAIL_STLP_VECTOR_ASSIGN_GROW_FORCEINLINE
+    FABLE_FORCEINLINE
+#endif
     void _M_clear() {
         _Destroy(this->_M_start,this->_M_finish);
         this->_M_end_of_storage.deallocate(this->_M_start,this->_M_end_of_storage._M_data-this->_M_start);
@@ -1813,9 +1840,28 @@ template<> inline void vector<unsigned long>::resize(size_type n, const unsigned
 #pragma optimize("", on)
 #endif
 #endif
+#ifdef FABLE_RETAIL_STLP_VECTOR_FILL_ASSIGN
+template<class _Tp,class _Alloc> void vector<_Tp,_Alloc>::_M_fill_assign(size_type n,const _Tp& val) {
+    if(n>size_type(this->_M_end_of_storage._M_data-this->_M_start)) {
+        vector<_Tp,_Alloc> tmp(n,val,get_allocator());
+        tmp.swap(*this);
+    } else if(n>size()) {
+        fill(begin(),end(),val);
+        this->_M_finish=uninitialized_fill_n(this->_M_finish,n-size(),val);
+    } else
+        erase(fill_n(begin(),n,val),end());
+}
+#endif
 #ifndef FABLE_RETAIL_STLP_VECTOR_FILL_INSERT_DECL_ONLY
 // The 00B68070 TU calls the separately emitted unsigned-long instance at 004649A3.
+#if defined(FABLE_RETAIL_STLP_VECTOR_FILL_INSERT_NOINLINE) && defined(_MSC_VER)
+// Opt-in (row 0x00AFCC30, /d2inlT1537): the body stays visible, resize calls it (0x00440F00, 0x00AFE7C0), as FABLE_RETAIL_STLP_VECTOR_OVERFLOW_OUTOFLINE.
+// Inline-budget: noinline -- the row needs /d2inlT1537, which expands everything in the vector instances it emits; in Fable.exe they call each other (0x00440F00 calls
+//   0x00AFE7C0). Declared only, the row's own bytes change (5,106).
+template<class _Tp,class _Alloc> __declspec(noinline) void vector<_Tp,_Alloc>::_M_fill_insert(iterator position,size_type n,const _Tp& x) {
+#else
 template<class _Tp,class _Alloc> void vector<_Tp,_Alloc>::_M_fill_insert(iterator position,size_type n,const _Tp& x) {
+#endif
     if(n!=0) {
         if(size_type(this->_M_end_of_storage._M_data-this->_M_finish)>=n) {
             _Tp x_copy=x;
@@ -2881,6 +2927,17 @@ inline void __unguarded_insertion_sort(_RandomAccessIter __first,_RandomAccessIt
 // first in ecx, last in edx, the comparator pushed) instead of expanding it. A declaration only.
 template<class _RandomAccessIter,class _Compare>
 void __fastcall __final_insertion_sort(_RandomAccessIter __first,_RandomAccessIter __last,_Compare __comp);
+#elif defined(FABLE_RETAIL_STLP_SORT_FINAL_INSERTION_FASTCALL_BODY)
+// Opt-in (row 0x00821850 CMap::InitCachedVolumes): the _algo.c body as an ordinary __fastcall template, without __forceinline. The sort COMDAT
+// 0x00827710 then calls it (its own copy equals 0x00827350), and InitCachedVolumes, which expands sort, expands it as well.
+template<class _RandomAccessIter,class _Compare>
+void __fastcall __final_insertion_sort(_RandomAccessIter __first,_RandomAccessIter __last,_Compare __comp) {
+    if(__last-__first>__stl_threshold) {
+        __insertion_sort(__first,__first+__stl_threshold,__comp);
+        __unguarded_insertion_sort(__first+__stl_threshold,__last,__comp);
+    } else
+        __insertion_sort(__first,__last,__comp);
+}
 #else
 template<class _RandomAccessIter,class _Compare>
 #if defined(_MSC_VER)
@@ -3591,6 +3648,13 @@ __declspec(noinline)
 NUISystem::CComponent** FABLE_FASTCALL fill_n(NUISystem::CComponent** first,unsigned int n,NUISystem::CComponent* const& x) { for(;n>0;--n,++first) *first=x;return first; }   // 0x0048514C
 #pragma optimize("", on)
 #endif
+#ifdef FABLE_RETAIL_STLP_BOOL_VECTOR_GROW_SIZE_OWNERS
+// Per-TU opt-in (row 0x00AC2BE0): size bodies of vector<bool>::_M_insert_overflow 0x00467831, _M_fill_insert 0x004676EF and their
+// __uninitialized_copy<bool*, bool*> 0x0046780E. Before the block below, whose resize uses them.
+}
+#include "stlport/fable_vector_bool_grow_size.h"
+namespace std {
+#endif
 #if defined(FABLE_RETAIL_STLP_BOOL_VECTOR_SIZE_OWNERS_PASS26) && defined(_MSC_VER)
 // Fidelity: scaffolding, not retail. The bool storage constructor and resize owners are
 // size-built; erase at 004676BB is size-built with a frame pointer. A caller's row-head
@@ -3746,11 +3810,15 @@ template<> inline void vector<long>::_M_insert_overflow(iterator position,const 
 #endif
 #ifdef FABLE_RETAIL_STRIPIFIER_VERTEX_MAPS_PASS30
 // Inline-budget: the CArray<unsigned short> constructor folds to the 90-byte vector constructor at 00a87090.
+// FABLE_RETAIL_STRIPIFIER_VECTOR_COPY_CTOR_PLAIN (per-TU opt-in, off by default): no forced copy constructor. The plain STLport text is called at
+// 0x00A87090 from the element copies 0x00A870F0, 0x00F3F890 and 0x00F3F960, as retail does; forced, those three copies are wrong.
+#ifndef FABLE_RETAIL_STRIPIFIER_VECTOR_COPY_CTOR_PLAIN
 template<> FABLE_FORCEINLINE vector<unsigned short>::vector(const vector<unsigned short>& x)
     : _Vector_base<unsigned short,allocator<unsigned short> >(x.size(),x.get_allocator()) {
     this->_M_finish = __uninitialized_copy((const unsigned short*)x._M_start,
         (const unsigned short*)x._M_finish, this->_M_start, __true_type());
 }
+#endif
 #endif
 #ifdef FABLE_RETAIL_STLP_LONG_OVERFLOW_PASS30
 // Inline-budget: retail calls the long overflow and expands the short one.

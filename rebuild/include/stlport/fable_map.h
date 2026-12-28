@@ -192,7 +192,7 @@ template<class Dummy> _Rb_tree_node_base* __cdecl _Rb_global<Dummy>::_M_decremen
   return _M_node;
 }
 #endif
-#if defined(FABLE_RETAIL_STLP_RB_GLOBAL_DECREMENT_SIZE_BODY) && !defined(FABLE_RETAIL_PASS22_LIP_SYNC_SAMPLE_READ) && defined(_MSC_VER)
+#if ((defined(FABLE_RETAIL_STLP_RB_GLOBAL_DECREMENT_SIZE_BODY) && !defined(FABLE_RETAIL_PASS22_LIP_SYNC_SAMPLE_READ)) || defined(FABLE_RETAIL_STLP_RB_GLOBAL_DECREMENT_SIZE_BODY_LIP_SYNC)) && defined(_MSC_VER)
 // NF210 opt-in (2026-11-20, q4389; row 0x006EDA80 CCombatManager::RegisterAttackingCombatant). Fidelity: scaffolding, not retail.
 // That /O2 TU sees the STLport insert_unique body (FABLE_RETAIL_STLP_MAP), whose `--j` calls the iterator's operator-- (pick-any copy
 // of 0x006F0030), which calls _Rb_global<bool>::_M_decrement out of line, so the TU emits _M_decrement as a pick-any COMDAT. Retail
@@ -313,6 +313,16 @@ template<class V,class Traits>struct _Rb_tree_iterator:public _Rb_tree_base_iter
     _Rb_tree_iterator operator++(int){_Rb_tree_iterator tmp=*this;this->_M_node=_Rb_global_inst::_M_increment(this->_M_node);return tmp;}
 #endif
 };
+#ifdef FABLE_RETAIL_STLP_STRING_ITERATOR_PREVIOUS_SPEED_OWNER
+// Per-type opt-in, off by default (row 0x00CBFB7D RunCutsceneMacro, a size unit): set<CCharString>'s iterator::operator--, 0x004AA220, is speed code
+// with _M_decrement expanded; the same STLport text as an explicit specialization, compiled in the mode in force at this include (the unit includes
+// this header in speed mode). It stands here because insert_unique below already uses it. Not with FABLE_RETAIL_CUTSCENE_STRING_ITERATOR_PREVIOUS_PASS30.
+template<> inline _Rb_tree_iterator<CCharString,_Nonconst_traits<CCharString> >& _Rb_tree_iterator<CCharString,_Nonconst_traits<CCharString> >::operator--()
+{
+    this->_M_node=_Rb_global_inst::_M_decrement(this->_M_node);
+    return *this;
+}
+#endif
 template<class V,class A>struct _Rb_tree_base {
 public:
 #ifdef FABLE_TEST_TREE_BASE_DECL_PASS33
@@ -966,7 +976,14 @@ _Rb_tree_iterator<V,_Nonconst_traits<V> > _Rb_tree<K,V,KeyOfValue,Compare,A>::_M
         if(y==this->_M_header._M_data) {_M_root()=z;_M_rightmost()=z;}
         else if(y==_M_leftmost()) _M_leftmost()=z;
     } else {
+// Opt-in (row 0x006DCB20). Inline-budget: inline_depth(0) -- retail calls _M_create_node in this arm (0x006DCB4D) and expands it in the left arm.
+#if defined(FABLE_RETAIL_STLP_TREE_MINSERT_RIGHT_NODE_CALLED) && defined(_MSC_VER)
+#pragma inline_depth(0)
+#endif
         z=_M_create_node(value);
+#if defined(FABLE_RETAIL_STLP_TREE_MINSERT_RIGHT_NODE_CALLED) && defined(_MSC_VER)
+#pragma inline_depth()
+#endif
         _S_right(y)=z;
         if(y==_M_rightmost()) _M_rightmost()=z;
     }
@@ -1239,6 +1256,10 @@ private:
 public:
     typedef typename _Rep_type::const_iterator iterator;
     set():_M_t(Compare(),A()){}
+#ifdef FABLE_RETAIL_STLP_SET_CLEAR
+    // Opt-in (row 0x009C8990 NGameText::CDataBank::GetAllTextEntriesForNarrator): STLport 4.6 _set.h `void clear() { _M_t.clear(); }`.
+    void clear(){_M_t.clear();}
+#endif
 #ifdef FABLE_RETAIL_SPEECH_SET_DTOR26
     ~set() {}
 #endif
@@ -1416,6 +1437,62 @@ inline void CUIAliasTree::clear()
 template<>
 inline CUIAliasTree::~_Rb_tree() { clear(); }
 #endif
+#ifdef FABLE_RETAIL_STLP_TREE_ULONG_ULONG_INSERT_SIZE_OWNER
+// Nested opt-in (row 0x00A8B990; also for 0x00553E60): the STLport 4.6.2 _tree.c _M_insert and insert_unique(const V&) under the size state with a frame
+// pointer, so that their copies are the owners' 0x004313E9 and 0x00431363 (and _M_create_node 0x00431471). map<unsigned long, unsigned long>::operator[] 0x00553E60 needs the visible hinted
+// insert_unique (FABLE_RETAIL_STLP_TREE_INSERT_UNIQUE_HINT_BODY), which calls both.
+// _M_create_node 0x00431471 is the size form without a frame pointer, the allocation expanded.
+template<>
+inline _Rb_tree_node<CUIAliasEntry>* allocator<_Rb_tree_node<CUIAliasEntry> >::allocate(size_t n,const void*) { return n?(_Rb_tree_node<CUIAliasEntry>*)malloc(n*sizeof(_Rb_tree_node<CUIAliasEntry>)):0; }
+template<>
+inline CUIAliasTree::_Link_type CUIAliasTree::_M_create_node(const CUIAliasEntry& x) {
+    _Link_type p=this->_M_header.allocate(1);
+    _Construct(&p->_M_value_field,x);
+    return p;
+}
+#pragma optimize("y", off)
+template<>
+inline CUIAliasTree::iterator CUIAliasTree::_M_insert(_Rb_tree_node_base* raw_x,_Rb_tree_node_base* raw_y,const CUIAliasEntry& value,_Rb_tree_node_base* raw_w) {
+    _Link_type w=(_Link_type)raw_w;
+    _Link_type x=(_Link_type)raw_x;
+    _Link_type y=(_Link_type)raw_y;
+    _Link_type z;
+    if(y==this->_M_header._M_data || (w==0 && (x!=0 || _M_key_compare(_Select1st<CUIAliasEntry>()(value),_S_key(y))))) {
+        z=_M_create_node(value);
+        _S_left(y)=z;
+        if(y==this->_M_header._M_data) {_M_root()=z;_M_rightmost()=z;}
+        else if(y==_M_leftmost()) _M_leftmost()=z;
+    } else {
+        z=_M_create_node(value);
+        _S_right(y)=z;
+        if(y==_M_rightmost()) _M_rightmost()=z;
+    }
+    _S_parent(z)=y;
+    _S_left(z)=0;
+    _S_right(z)=0;
+    _Rb_global_inst::_Rebalance(z,this->_M_header._M_data->_M_parent);
+    ++_M_node_count;
+    return iterator(z);
+}
+template<>
+inline pair<CUIAliasTree::iterator,bool> CUIAliasTree::insert_unique(const CUIAliasEntry& v) {
+    _Link_type y=this->_M_header._M_data;
+    _Link_type x=_M_root();
+    bool comp=true;
+    while(x!=0) {
+        y=x;
+        comp=_M_key_compare(_Select1st<CUIAliasEntry>()(v),_S_key(x));
+        x=comp?_S_left(x):_S_right(x);
+    }
+    iterator j=iterator(y);
+    if(comp)
+        if(j==begin()) return pair<iterator,bool>(_M_insert(y,y,v),true);
+        else j._M_node=_Rb_global_inst::_M_decrement(j._M_node);
+    if(_M_key_compare(_S_key(j._M_node),_Select1st<CUIAliasEntry>()(v)))
+        return pair<iterator,bool>(_M_insert(x,y,v),true);
+    return pair<iterator,bool>(j,false);
+}
+#endif
 }
 #pragma optimize("", on)
 #endif // FABLE_RETAIL_STLP_TREE_ULONG_ULONG_SIZE_OWNER_PASS26
@@ -1485,6 +1562,27 @@ ArrowTrailTree::_M_find<EObjectAugmentationType>(const EObjectAugmentationType& 
 #ifdef _MSC_VER
 #pragma optimize("",on)
 #endif
+#endif
+#if defined(FABLE_RETAIL_STLP_TREE_MFIND_LONG_LONG_SIZE_BODY) && defined(_MSC_VER)
+// Opt-in (row 0x006D0630 CTCWife::ReceivedNiceGiftIsOpinionReactionHappening): the map<long,long> tree's _M_find<long> in size mode, as its
+// owner row 0x00592F92 compiles it (the speed copy differs at byte 1). Same STLport 4.6 _tree.h text as the class body above.
+// Must come before the first use of _M_find<long>, so it stands before _FIND_LONG_LONG_SIZE_BODY; ends in optimize("", on).
+#pragma optimize("s", on)
+namespace std {
+template<> template<> inline _Rb_tree_node<pair<const long,long> >*
+_Rb_tree<long,pair<const long,long>,_Select1st<pair<const long,long> >,less<long>,allocator<pair<const long,long> > >::_M_find<long>(const long& key) const
+{
+    _Link_type y=this->_M_header._M_data;
+    _Link_type x=_M_root();
+    while(x!=0) {
+        if(!_M_key_compare(_S_key(x),key)) {y=x;x=_S_left(x);}
+        else x=_S_right(x);
+    }
+    if(y==this->_M_header._M_data || _M_key_compare(key,_S_key(y)))y=this->_M_header._M_data;
+    return y;
+}
+}
+#pragma optimize("", on)
 #endif
 #ifdef FABLE_RETAIL_STLP_TREE_FIND_LONG_LONG_SIZE_BODY
 // NF189 opt-in (2026-11-20, q4385; row 0x006D0630 CTCWife::ReceivedNiceGiftIsOpinionReactionHappening). Fidelity: scaffolding, not retail.

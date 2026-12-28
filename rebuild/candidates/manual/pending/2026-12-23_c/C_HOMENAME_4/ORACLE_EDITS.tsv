@@ -1,0 +1,4 @@
+address	field	old	new
+00819440	name	_global::Copy_SElement12_00819440	std::__copy
+00b95fa0	name	_global::UninitFillN_CCountedPointer_00b95fa0	std::__uninitialized_fill_n
+00b967c0	name	_global::Move_CountedPointer_00b967c0	std::__copy
