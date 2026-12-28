@@ -1,0 +1,14 @@
+address	field	old	new
+00c1da30	Module	PKCMailbox	PKCMailbox<SFileReply>
+00c1db60	Module	_unattributed	CUserMailboxCallback
+00c3bf30	Module	CAsyncFileReader	CAudioFile
+00c4c2f0	Module	CLockedQueue_00c4c2f0	PKRACMasterObject
+00c4c330	Module	CDebugString	PKRACMasterObject
+00c4c370	Module	_unattributed	PKRACMasterObject
+00c4c440	Module	CMasterObject_00c4cd80	PKRACMasterObject
+00c4c6c0	Module	_unattributed	PKRACMasterObject
+00c4c7a0	Module	_unattributed	PKRACMasterObject
+00c4cab0	Module	CMasterObject_00c4c8b0	PKRACMasterObject
+00c4cc90	Module	_global	PKRACMasterObject
+00c4ceb0	Module	_global	PKRACMasterObject
+00c4ceb0	CompilerFlags	-	/O2 /Oy /W3 /EHsc
