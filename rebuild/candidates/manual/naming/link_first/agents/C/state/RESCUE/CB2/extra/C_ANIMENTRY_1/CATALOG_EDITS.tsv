@@ -1,3 +1,0 @@
-address	field	old	new
-005e1020	CompilerFlags	-	/O2 /Oy /W3 /Gr
-005e2100	CompilerFlags	-	/O2 /Oy /W3 /Gr

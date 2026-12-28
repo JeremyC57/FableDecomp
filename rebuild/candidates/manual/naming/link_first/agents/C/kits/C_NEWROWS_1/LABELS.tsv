@@ -1,0 +1,3 @@
+address	name	evidence
+00778de0	CTCDNavigationSeed::Create	Ego_r.pdb, FableWin.pdb and Ego_d.pdb; tcd_navigation_seed.cpp lines 16 to 40 in FableWin.pdb; stands behind Construct 0x00778D60, which it calls
+0082cfd0	CThingBuilding::ConstructFromParams	Ego_r.pdb, FableWin.pdb and Ego_d.pdb; thing_building.cpp lines 43 to 45 in FableWin.pdb; calls CThingGameObject::ConstructFromParams 0x008388D0

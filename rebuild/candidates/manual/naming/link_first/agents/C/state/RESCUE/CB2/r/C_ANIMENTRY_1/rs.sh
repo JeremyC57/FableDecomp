@@ -1,1 +1,0 @@
-. $L/e.sh; A=$L/r/C_ANIMENTRY_1; for k in "$@"; do echo "$k $(python3 $A/cmpown.py $k 005e3c60 | cut -c1-120)"; python3 $L/tools/objdis.py $A/v/005e3c60_$k.obj 'resize@' </dev/null | grep "dec\|== " | cut -c1-90; done

@@ -36,6 +36,7 @@
 #define FABLE_RETAIL_CCREATUREACTION_SITDOWN
 #define FABLE_RETAIL_CMODEBASE_VIRTUALS
 #define FABLE_RETAIL_NCREATUREMODE_CMODESITBENCH_PASS27
+#define FABLE_RETAIL_CANIMATIONENTRY_DTOR_SIZE_BODY
 #include "fable_assert.h"
 #include "engine/CThingAICreature.h"
 #include "engine/CThingObject.h"

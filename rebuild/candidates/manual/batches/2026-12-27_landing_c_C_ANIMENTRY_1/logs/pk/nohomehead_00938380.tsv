@@ -1,0 +1,16 @@
+??0?$CCountedPointer@VCModeSitBase@NCreatureMode@@@@QAE@XZ
+??0?$CIVCountedPointer@VCAnimComponentMap@@@@QAE@XZ
+??0CAnimFilterAnyGroup@@QAE@XZ
+??0CAnimFilterBase@@QAE@XZ
+??0CAnimationEntry@@QAE@XZ
+??0CCPPointerInfo@@QAE@KP6IXPAX@Z0@Z
+??1?$CIVCountedPointer@VCAnimComponentMap@@@@QAE@XZ
+??1CAnimFilterAnyGroup@@UAE@XZ
+??1CAnimFilterBase@@UAE@XZ
+??C?$CIntelligentPointer@VCThingObject@@@@QBEPAVCThingObject@@XZ
+?GetCreature@CAIBrain@@QBEAAVCThingAICreature@@XZ
+?GetCreature@CAIStateGroupBase@@IBEAAVCThingAICreature@@XZ
+?HasProperty@CThingObject@@QBE_NK@Z
+?Release@?$CIVCountedPointer@VCAnimComponentMap@@@@QAEXXZ
+?Release@CIVCountedPointeeBase@@QBEJXZ
+?ReleaseData@?$CCountedPointer@VCModeSitBase@NCreatureMode@@@@QAEXXZ

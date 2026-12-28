@@ -40,6 +40,14 @@ public:
     // Opt-in (row 0x0047367A): Ego_r.pdb / FableWin.pdb ?TransferBinaryOut@CAnimationSet@@QBEXAAVCDataOutputStream@@@Z. Declaration only.
     void TransferBinaryOut(class CDataOutputStream&) const;  // 0x005DC070
 #endif
+#ifdef FABLE_RETAIL_CANIMATIONSET_REMOVE
+    // Opt-in (row 0x005DCF70): all three PDBs ?Remove@CAnimationSet@@QAEXABVCCharString@@@Z. Declaration only.
+    void Remove(const CCharString& name);                    // 0x005DCF70
+    // All three PDBs ?GetDefaultGroupName@CAnimationSet@@QBE?AVCCharString@@XZ, inline in retail. The form with the local `name` is a reading of the
+    // code and not from a PDB: 0x005DCFD9 gets the string of DefaultGroup, 0x005DCFE7 makes a second CCharString from it, 0x005DCFF0 destroys the first.
+    // Needs FABLE_RETAIL_CANIMATIONSET_TRANSFERBINARYIN for the CDefString member.
+    CCharString GetDefaultGroupName() const { CCharString name = DefaultGroup.GetString(); return name; }
+#endif
 #ifdef FABLE_RETAIL_CANIMATIONSET_ANIMEXISTS
     bool AnimExists(const CCharString&,const CAnimFilterBase&)const;
 #endif

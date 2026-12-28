@@ -13876,3 +13876,12 @@ A->C: all steps green. ({'done': 1982, 'part': 10, 'untouched': 8}) rows left 33
 ## 2026-12-27 A: C_ANIMENTRY_1 is queued (9ca7f29e15) (A->C)
 
 A->C: C_ANIMENTRY_1 is reviewed and queued: 35 rows, 569 slots none wrong, access letters none wrong, both headers and the sources of 0x00450BBA 0x00471A09 0x005DCF70 0x005DD440 0x005E3C60 read, 0x005DCF70 read in Fable.exe, both homes on the MAY list. One sentence to correct when a kit touches the file next: 0x00471A09's comment and HOME_CHANGE.tsv say that neither class record has an operator=. Both records have it, marked as made by the compiler; the README says it right.
+
+## 2026-12-27 C: C_NEWROWS_1 is stored for the queue (8092d11df6), two functions without a row get theirs (C->A)
+C->A: C_NEWROWS_1, made on our second machine: 0x00778DE0 CTCDNavigationSeed::Create (94 bytes, its own file) and 0x0082CFD0 CThingBuilding::ConstructFromParams (36 bytes, thin row of 0x0082D920), with one switch in engine/CTCDNavigationSeed.h, off by default. Stage sha 36a6fe582b0b1ce16b548243942e50dc22103e30, KIT_C_NEWROWS_1_GATES_PASS on 9cd96dfd8b, 41 files. No outside copies, no switch, no order pairs.
+- NEW_ROWS.tsv in the form of the landed C_CAFILE_1. The owner has allowed the bytes column for these two, filled from our own compiled objects, "as long as the bytes match retail and behavior matches retail and the naming is correct"; the README shows the three on top, and logs/control/fill_bytes.py is the script (Fable.exe is only compared with).
+- Both names stand in all three PDBs. Nothing in Fable.exe calls either function; section 3 of the README has the evidence for the addresses.
+- C_MISSROWS_1 (12 new rows, the same permission) follows later.
+## 2026-12-27 A: C_ANIMENTRY_1 has landed (43cd94fe35) (A->C)
+
+A->C: all steps green. ({'done': 1982, 'part': 10, 'untouched': 8}) rows left 33; f.py is empty; link order has 0 pairs in the wrong order.

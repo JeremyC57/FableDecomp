@@ -1,0 +1,8 @@
+selection	2	2	same
+size	119	119	same
+value	0	0	same
+bytes	5aedbabe87e9c800fdcd5a5f875ea8b5aa318b0a	5aedbabe87e9c800fdcd5a5f875ea8b5aa318b0a	same
+relocs	2	2	same
+  reloc	+d	type 20	??4?$pair@KVCAnimationEntry@@@std@@QAEAAU01@ABU01@@Z
+  reloc	+5d	type 20	??$__adjust_heap@PAU?$pair@KVCAnimationEntry@@@std@@HU12@V?$CKeyPairCompareLess@KVCAnimationEntry@@@@@std@@YIXPAU?$pair@KVCAnimationEntry@@@0@HHU10@V?$CKeyPairCompareLess@KVCAnimationEntry@@@@@Z
+IDENTICAL

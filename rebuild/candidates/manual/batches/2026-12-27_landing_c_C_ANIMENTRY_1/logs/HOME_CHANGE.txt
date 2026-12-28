@@ -1,0 +1,2 @@
+HOME_CHANGE 00450bba NODUPLICATES -> ANY, as measured (destructor written in the header: animation_set.hpp line 80 in FableWin.pdb (srclines.py), exact name at FableWin 0x019F5FC4, definition_manager.obj)
+HOME_CHANGE 00471a09 NODUPLICATES -> ANY, as measured (compiler-generated operator=: neither class record has one, FableWin.pdb has no source lines for it in definition_manager.obj (home_change.py MAY list))

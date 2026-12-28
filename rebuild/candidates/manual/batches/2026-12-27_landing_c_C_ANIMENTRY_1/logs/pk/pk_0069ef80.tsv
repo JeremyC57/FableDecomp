@@ -1,0 +1,13 @@
+# leaf ??0CCreatureAction_SheatheItemToInventory@@QAE@AAVCThingCreatureBase@@ABVCCharString@@PAVCCreatureActionBase@@J@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	17	-	n	n	?Release@CIVCountedPointeeBase@@QBEJXZ
+NOADDR	NOADDR	-	-	pickany	25	-	n	n	??0CCPPointerInfo@@QAE@KP6IXPAX@Z0@Z
+NOADDR	NOADDR	-	-	pickany	16	-	n	n	??0CSoundPair@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	27	-	n	n	?Release@?$CIVCountedPointer@VCAnimComponentMap@@@@QAEXXZ
+NOADDR	NOADDR	-	-	pickany	27	-	n	n	??1?$CIVCountedPointer@VCAnimComponentMap@@@@QAE@XZ
+EQ	EQ	00450bba	b,c	pickany	26	26	n	n	??1CAnimationEntry@@QAE@XZ
+EQ	EQ	0048c5c0	b	pickany	53	53	n	n	??1?$CCountedPointer@VCCreatureActionBase@@@@QAE@XZ
+EQ	EQ	00668610	a,a2,b	pickany	11	11	y	y	?DeleteData@?$CCountedPointer@VCCreatureActionBase@@@@SIXPAX@Z
+EQ	EQ	0048c950	b	pickany	75	75	n	n	??1CCreatureAction_SheatheItemToInventory@@UAE@XZ
+NOADDR	NOADDR	-	-	strong	77	-	n	n	?DestroyOne@?A0xb9ab66c5@@YAXPAVCCreatureAction_SheatheItemToInventory@@@Z
+EQ	EQ	00695880	b	pickany	78	78	n	n	??0?$CCountedPointer@VCCreatureActionBase@@@@QAE@PAVCCreatureActionBase@@@Z
+EQ	EQ	006a08f0	b,c	pickany	96	96	n	y	??_GCCreatureAction_SheatheItemToInventory@@UAEPAXI@Z

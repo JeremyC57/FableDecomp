@@ -1,7 +1,0 @@
-address	family	kind	side	route	target_spelling	owner_rows	flags
-00450828	C_OPINIONMASK_1	self	self	hand_port	?_M_erase@?$_Rb_tree@W4EOpinionDeedType@@U?$pair@$$CBW4EOpinionDeedType@@_N@std@@U?$_Select1st@U?$pair@$$CBW4EOpinionDeedType@@_N@std@@@3@U?$less@W4EOpinionDeedType@@@3@V?$allocator@U?$pair@$$CBW4EOpinionDeedType@@_N@std@@@3@@std@@AAEXPAU?$_Rb_tree_node@U?$pair@$$CBW4EOpinionDeedType@@_N@std@@@2@@Z	00450828	
-00450828	C_OPINIONMASK_1	self	self	hand_port	?_M_erase@?$_Rb_tree@W4EOpinionDeedType@@U?$pair@$$CBW4EOpinionDeedType@@_N@std@@U?$_Select1st@U?$pair@$$CBW4EOpinionDeedType@@_N@std@@@3@U?$less@W4EOpinionDeedType@@@3@V?$allocator@U?$pair@$$CBW4EOpinionDeedType@@_N@std@@@3@@std@@AAEXPAU?$_Rb_tree_node@U?$pair@$$CBW4EOpinionDeedType@@_N@std@@@2@@Z	00450828	
-00453447	C_OPINIONMASK_1	self	self	hand_port	??0?$map@W4EOpinionReactionType@@_NU?$less@W4EOpinionReactionType@@@std@@V?$allocator@U?$pair@$$CBW4EOpinionReactionType@@_N@std@@@3@@std@@QAE@XZ	00453447	
-00456ce1	C_OPINIONMASK_1	self	self	hand_port	??0COpinionReactionMaskDef@@QAE@XZ	00456ce1	
-00456cfb	C_OPINIONMASK_1	self	self	hand_port	?GetSizeofClass@COpinionReactionMaskDef@@UAEKXZ	00456cfb	
-0045de51	C_OPINIONMASK_1	self	self	hand_port	?Alloc@COpinionReactionMaskDef@@SIPAVCDefClassBase@@XZ	0045de51	

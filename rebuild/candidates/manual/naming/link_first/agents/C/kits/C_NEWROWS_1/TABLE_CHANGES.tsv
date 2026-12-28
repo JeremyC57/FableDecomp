@@ -1,0 +1,3 @@
+action	symbol	target	witness	note
+add	?Create@CTCDNavigationSeed@@SIPAVCThing@@JABVC3DVector@@@Z	00778de0	00778de0	C_NEWROWS_1: the function itself, by the new row
+add	?ConstructFromParams@CThingBuilding@@QAE_NJABVC3DVector@@JABVCCharString@@@Z	0082cfd0	0082cfd0	C_NEWROWS_1: the function itself, by the new row

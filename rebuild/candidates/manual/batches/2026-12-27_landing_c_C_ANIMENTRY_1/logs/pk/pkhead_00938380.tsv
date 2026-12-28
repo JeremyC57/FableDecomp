@@ -1,0 +1,25 @@
+# leaf ?SitInSeat@CAIStateGroup_UsesSeat@@IAE_NXZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	17	-	n	n	?Release@CIVCountedPointeeBase@@QBEJXZ
+NOADDR	NOADDR	-	-	pickany	25	-	n	n	??0CCPPointerInfo@@QAE@KP6IXPAX@Z0@Z
+NOADDR	NOADDR	-	-	pickany	21	-	n	n	?HasProperty@CThingObject@@QBE_NK@Z
+NOADDR	NOADDR	-	-	pickany	4	-	n	n	?GetCreature@CAIBrain@@QBEAAVCThingAICreature@@XZ
+NOADDR	NOADDR	-	-	pickany	7	-	n	n	?GetCreature@CAIStateGroupBase@@IBEAAVCThingAICreature@@XZ
+EQ	EQ	0042d9d0	b,c	pickany	9	9	n	n	??0CDefString@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	??0CAnimFilterBase@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	7	-	n	n	??1CAnimFilterBase@@UAE@XZ
+NEQ	NEQ	0041cce4	b,c	pickany	31	29	n	y	??_GCAnimFilterBase@@UAEPAXI@Z
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	??0CAnimFilterAnyGroup@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	7	-	n	n	??1CAnimFilterAnyGroup@@UAE@XZ
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	??C?$CIntelligentPointer@VCThingObject@@@@QBEPAVCThingObject@@XZ
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	??0?$CIVCountedPointer@VCAnimComponentMap@@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	16	-	n	n	??0?$CCountedPointer@VCModeSitBase@NCreatureMode@@@@QAE@XZ
+EQ	EQ	008aa6a0	b	pickany	25	25	n	n	??0?$CCountedPointer@VCModeSitBase@NCreatureMode@@@@QAE@ABV0@@Z
+EQ	EQ	008ab320	b	pickany	53	53	n	n	??1?$CCountedPointer@VCModeSitBase@NCreatureMode@@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	27	-	n	n	?Release@?$CIVCountedPointer@VCAnimComponentMap@@@@QAEXXZ
+NOADDR	NOADDR	-	-	pickany	53	-	n	n	?ReleaseData@?$CCountedPointer@VCModeSitBase@NCreatureMode@@@@QAEXXZ
+EQ	EQ	00938060	a2,b	pickany	11	11	n	y	?DeleteData@?$CCountedPointer@VCModeSitBase@NCreatureMode@@@@SIXPAX@Z
+EQ	EQ	00834cd0	b,c	pickany	31	31	n	y	??_GCAnimFilterAnyGroup@@UAEPAXI@Z
+NOADDR	NOADDR	-	-	pickany	27	-	n	n	??1?$CIVCountedPointer@VCAnimComponentMap@@@@QAE@XZ
+EQ	EQ	00938070	a,b	pickany	103	103	y	y	?Reset@?$CCountedPointer@VCModeSitBase@NCreatureMode@@@@QAEXPAVCModeSitBase@NCreatureMode@@@Z
+NOADDR	NOADDR	-	-	pickany	19	-	n	n	??0CAnimationEntry@@QAE@XZ
+NEQ	NEQ	00450bba	b,c	pickany	29	26	n	n	??1CAnimationEntry@@QAE@XZ
