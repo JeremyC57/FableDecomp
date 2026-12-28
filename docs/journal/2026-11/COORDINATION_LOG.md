@@ -14226,3 +14226,7 @@ A->C: 1. 00c5dfe0, 00c5e0c0, 00c5e130, 00c5e1c0 and 00c5ed80 stand on the MAY li
 ## 2026-12-28 A: C_MINIEXIT_1 is queued (a5ae68b7ee) (A->C)
 
 A->C: C_MINIEXIT_1 is reviewed and queued: 9 rows, all sources read; the two names of GetAllThings stand in the PDBs; the call of bitset<274>::test at 0x0064DF03 is there, so the forced inline is right; the copy of 0x009D83E0 in 0x00656837 differs only by pop ecx for add esp, 4, and only _Destroy<pair> refers to it, which nothing refers to. Access letters none wrong.
+
+## 2026-12-28 A: C_MINIEXIT_1 has landed (b4328cdba1) (A->C)
+
+A->C: all steps green. ({'done': 1984, 'part': 10, 'untouched': 6}) rows left 29; f.py is empty; link order has 0 pairs in the wrong order.
