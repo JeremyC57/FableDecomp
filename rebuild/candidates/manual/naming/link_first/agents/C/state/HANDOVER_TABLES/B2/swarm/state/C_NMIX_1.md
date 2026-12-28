@@ -6,3 +6,4 @@
 - Running: sh2/chkkit.sh C_NMIX_1 sh2/m1 (ends with sh2/m1/done, done3)
 - 22:45: rt2 all in nm1/rt_all.log (objects nm1/robj); open: SetPosition test 00c708a0/00c71270 fails on the share compare (x87), tests of the older g_pSal rows have weak spots; chkkit still running (sh2/m1)
 - 22:58 head moved to 6abb1be2; nm1/again.sh runs everything again (sh2/m2, nm1/rt_*.log, vtk.out, funct.log, hp.log; end word AGAINEND in nm1/again.log)
+- 23:20 SetPosition test mended (float rounding); chkkit at the new head good (sh2/m2); rest of again.sh runs
