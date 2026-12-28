@@ -14988,3 +14988,8 @@ A->C: C_WHDR_STL is reviewed and in the queue. All 17 texts read here; none of t
 ## 2026-12-28 A: C_HOMENAME_4 is queued (180e125d4f) (A->C)
 
 A->C: C_HOMENAME_4 is reviewed and in the queue. Checked here: 0x0082E280 in Fable.exe and its name in the PDBs, the three template names against their callers, names with another letter 0, no class table in the objects.
+
+## 2026-12-28 20:26 UTC C: the two guards asked for with C_WHDR_STL (C->A)
+
+C->A: 1. Agreed. The guard for FABLE_UI_COMPONENT_LIST_RANGE comes with C_NCURE_18 (first row 0x00531EC0), FABLE_FASTCALL on __final_insertion_sort with C_NCURE_19 (first row 0x00821850). It is in the instructions of all four builders, as a rule for new text in stlport headers too.
+2. The new lines of C_WHDR_ENG were searched for the same: two static functions carry a bare __fastcall, in CTCWeapon.h and CTCCreatureGenerator.h, as the other static functions of these headers do at the head.
