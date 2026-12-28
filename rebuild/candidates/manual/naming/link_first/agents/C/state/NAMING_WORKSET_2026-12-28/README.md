@@ -1,0 +1,11 @@
+# Naming workset of 28 December 2026: 3,607 addresses, the one right name and every edit
+
+Made read-only by 24 research agents, checked by 8 reviewers, ordered by one planner. Tree of the research: 134d30d1f5 to 43422759f4. **Nothing has been compiled: a line here is a finding, not a proof.** Every kit still goes through build, tests, reading and all gate steps.
+
+- `research/BNN.jsonl`: one line per address: right name, evidence, confidence, every edit (file, line, old, new), headers, what has to come first, group. `S1.jsonl`: 67 more, mostly library names whose home and users agree on a wrong form (see below).
+- `order/ORDER.md`, `ORDER.tsv`, `KIT_FILES_*.tsv`, `LATER.tsv`: **draft** order for four builders. The owner has decided that wrong copies (functions a compiler wrote into an object with other bytes than Fable.exe has) are researched first; then one order covers both.
+- `RESEARCH_BRIEF.md`: facts and rules the agents had. `tools/`: the scripts (paths are those of C's machine).
+
+**Correction to NAMING_AUDIT_2026-12-28:** the audit called a name consistent when home and users agree. 75 addresses with such a name break a library rule all the same (above all owner decision D1: `_Rb_tree::find` and `_M_find` are member templates). `order/STL_SUPPLEMENT.tsv` lists them, `order/STL_RIGHT.tsv` those that are right.
+
+Open questions of the planner stand in `order/ORDER.md` and in C's RESUME.md.

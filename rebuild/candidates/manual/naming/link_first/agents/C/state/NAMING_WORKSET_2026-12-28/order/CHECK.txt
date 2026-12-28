@@ -1,0 +1,48 @@
+B01: 138 of 138 addresses, 0 problems
+
+B02: 180 of 180 addresses, 0 problems
+
+B03: 93 of 93 addresses, 0 problems
+
+B04: 173 of 173 addresses, 0 problems
+
+B05: 176 of 176 addresses, 0 problems
+
+B06: 175 of 175 addresses, 0 problems
+
+B07: 183 of 183 addresses, 0 problems
+
+B08: 167 of 167 addresses, 0 problems
+
+B09: 170 of 170 addresses, 0 problems
+
+B10: 175 of 175 addresses, 0 problems
+
+B11: 173 of 173 addresses, 0 problems
+
+B12: 172 of 172 addresses, 0 problems
+
+B13: 173 of 173 addresses, 0 problems
+
+B14: 163 of 163 addresses, 0 problems
+
+B15: 164 of 164 addresses, 0 problems
+
+B16: 169 of 169 addresses, 0 problems
+
+B17: 174 of 174 addresses, 0 problems
+
+B18: 171 of 171 addresses, 0 problems
+
+B19: 173 of 173 addresses, 0 problems
+
+B20: 174 of 174 addresses, 0 problems
+
+B21: 91 of 91 addresses, 0 problems
+
+B22: 72 of 72 addresses, 0 problems
+
+B23: 80 of 80 addresses, 0 problems
+
+B24: 28 of 28 addresses, 0 problems
+
