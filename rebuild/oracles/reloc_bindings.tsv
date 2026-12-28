@@ -5228,7 +5228,6 @@ __imp__OutputDebugStringW@4	0143fe14	005472a0
 ??_7CReactionFrequencyTraits_ControlledCount@@6B@	01264b94	006ff930
 ??_7CReactionFrequencyTraits_LinearTime@@6B@	01264b64	006ff930
 ?_M_insert_overflow@?$vector@F@@QAEXPAFABFABU__true_type@@I_N@Z	00710980	0070d2f0
-??$_M_insert_dispatch@U?$_List_iterator@VCAnimSet@@U?$_Const_traits@VCAnimSet@@@@@@@?$list@VCAnimSet@@@@QAEXU?$_List_iterator@VCAnimSet@@U?$_Nonconst_traits@VCAnimSet@@@@@@U?$_List_iterator@VCAnimSet@@U?$_Const_traits@VCAnimSet@@@@@@1ABU__false_type@@@Z	007119c0	00711e30
 ?Clear@CAnimSet@@QAEXXZ	00711520	0070ec30
 ??$copy_backward@PAU?$_List_iterator@VCAnimSet@@U?$_Const_traits@VCAnimSet@@@std@@@std@@PAU12@@std@@YIPAU?$_List_iterator@VCAnimSet@@U?$_Const_traits@VCAnimSet@@@std@@@0@PAU10@00@Z	007108a0	00710d00
 ??0CAnimSet@@QAE@ABV0@@Z	00710b80	007119c0
@@ -39517,9 +39516,6 @@ _OffsetPointer_006d9e70	006d9e70	006d9e70
 ?Release_00592132@AutoTinyCountedHandle@@QAEXXZ	00592132	00592132
 ?Release_0059294a@AutoTinyCountedHandle@@QAEXXZ	0059294a	0059294a
 ?Release_005b11ad@AutoTinyCountedHandle@@QAEXXZ	005b11ad	005b11ad
-?Increment_005b167f@T@@QAEPAU1@XZ	005b167f	005b167f
-?Increment_005b16e8@T@@QAEPAU1@XZ	005b16e8	005b16e8
-?Increment_005b172e@T@@QAEPAU1@XZ	005b172e	005b172e
 ?Increment_005ba1cc@T@@QAEPAU1@XZ	005ba1cc	005ba1cc
 ?Increment_005ba3e4@T@@QAEPAU1@XZ	005ba3e4	005ba3e4
 ?Release_005c0796@AutoTinyCountedHandle@@QAEXXZ	005c0796	005c0796
@@ -40611,7 +40607,6 @@ _ForwardCall_00616870	00616870	00616870
 ?Update@?$CVectorMap@U?$pair@JJ@std@@VCEngineTextureDecal@@V?$CKeyPairCompareLess@U?$pair@JJ@std@@VCEngineTextureDecal@@@@@@QAEXXZ	00befca0	00befca0
 ?Update@?$CVectorMap@_KVCPersistInfo@CRuntimeScriptedEntityPersist@NScript@@V?$CKeyPairCompareLess@_KVCPersistInfo@CRuntimeScriptedEntityPersist@NScript@@@@@@QAEXXZ	00cbded0	00cbded0
 ?TreeIteratorIncrement_0059ab5f@T@@QAEPAU1@XZ	0059ab5f	0059ab5f
-?TreeIteratorIncrement_005b1546@T@@QAEPAU1@XZ	005b1546	005b1546
 ??0?$_Rb_tree@W4EOpinionDeedType@@U?$pair@$$CBW4EOpinionDeedType@@_N@std@@U?$_Select1st@U?$pair@$$CBW4EOpinionDeedType@@_N@std@@@3@U?$less@W4EOpinionDeedType@@@3@V?$allocator@U?$pair@$$CBW4EOpinionDeedType@@_N@std@@@3@@std@@QAE@ABU?$less@W4EOpinionDeedType@@@1@ABV?$allocator@U?$pair@$$CBW4EOpinionDeedType@@_N@std@@@1@@Z	00451998	00453465
 ??0?$_Rb_tree@VCCharString@@U?$pair@$$CBVCCharString@@J@std@@U?$_Select1st@U?$pair@$$CBVCCharString@@J@std@@@3@U?$less@VCCharString@@@3@V?$allocator@U?$pair@$$CBVCCharString@@J@std@@@3@@std@@QAE@ABU?$less@VCCharString@@@1@ABV?$allocator@U?$pair@$$CBVCCharString@@J@std@@@1@@Z	0043019f	0045433f
 ?_M_insert_overflow@?$vector@VCEmbeddedHighlight@CSubtitleRenderer@@V?$allocator@VCEmbeddedHighlight@CSubtitleRenderer@@@std@@@std@@IAEXPAVCEmbeddedHighlight@CSubtitleRenderer@@ABV34@ABU__false_type@2@I_N@Z	004941f2	004942c3
@@ -48766,3 +48761,12 @@ __real@45942000	01257088	005faba0
 ?PeekInterpolatedWaterHeight@CEngineMap@@QBEMJJJ@Z	00b41770	00b41770
 ?PeekWaterHeight@CEngineMap@@QBEMJJ@Z	00b41a80	00b41a80
 ?PeekInterpolatedWaterDepth@CEngineMap@@QBEMJJJ@Z	00b41c30	00b41c30
+??E?$_Rb_tree_iterator@U?$pair@QAVCComponent@NUISystem@@PAVCList@2@@std@@U?$_Nonconst_traits@U?$pair@QAVCComponent@NUISystem@@PAVCList@2@@std@@@2@@std@@QAEAAU01@XZ	005b1546	005b1546
+??E?$_Rb_tree_iterator@U?$pair@QAVCComponent@NUISystem@@U?$pair@JJ@std@@@std@@U?$_Nonconst_traits@U?$pair@QAVCComponent@NUISystem@@U?$pair@JJ@std@@@std@@@2@@std@@QAEAAU01@XZ	005b167f	005b167f
+??E?$_Rb_tree_iterator@U?$pair@QAVCComponent@NUISystem@@U?$pair@VCWideString@@J@std@@@std@@U?$_Nonconst_traits@U?$pair@QAVCComponent@NUISystem@@U?$pair@VCWideString@@J@std@@@std@@@2@@std@@QAEAAU01@XZ	005b16e8	005b16e8
+??E?$_Rb_tree_iterator@U?$pair@QAVCComponent@NUISystem@@PAV12@@std@@U?$_Nonconst_traits@U?$pair@QAVCComponent@NUISystem@@PAV12@@std@@@2@@std@@QAEAAU01@XZ	005b172e	005b172e
+??F?$_Rb_tree_iterator@U?$pair@QAVCComponent@NUISystem@@U?$pair@JJ@std@@@std@@U?$_Nonconst_traits@U?$pair@QAVCComponent@NUISystem@@U?$pair@JJ@std@@@std@@@2@@std@@QAEAAU01@XZ	005b198d	005b198d
+??F?$_Rb_tree_iterator@U?$pair@QAVCComponent@NUISystem@@PAVCList@2@@std@@U?$_Nonconst_traits@U?$pair@QAVCComponent@NUISystem@@PAVCList@2@@std@@@2@@std@@QAEAAU01@XZ	005b199e	005b199e
+??F?$_Rb_tree_iterator@U?$pair@QAVCComponent@NUISystem@@U?$pair@VCWideString@@J@std@@@std@@U?$_Nonconst_traits@U?$pair@QAVCComponent@NUISystem@@U?$pair@VCWideString@@J@std@@@std@@@2@@std@@QAEAAU01@XZ	005b19af	005b19af
+??F?$_Rb_tree_iterator@U?$pair@QAVCComponent@NUISystem@@PAV12@@std@@U?$_Nonconst_traits@U?$pair@QAVCComponent@NUISystem@@PAV12@@std@@@2@@std@@QAEAAU01@XZ	005b19c0	005b19c0
+?_M_create_node@?$list@VCDelayedAnimation@CAnimateThing@@V?$allocator@VCDelayedAnimation@CAnimateThing@@@std@@@std@@IAEPAU?$_List_node@VCDelayedAnimation@CAnimateThing@@@2@ABVCDelayedAnimation@CAnimateThing@@@Z	00711e30	00711e30

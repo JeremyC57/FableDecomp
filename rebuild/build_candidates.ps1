@@ -40584,7 +40584,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '005b1546'
-        Module = '_global'
+        Module = 'std::_Rb_tree_iterator<std::pair<NUISystem::CComponent* const, NUISystem::CList* > >'
         Source = '00/5b/CRegion_SetMiniMapRegionExitTextOffsetX_005b1546.cpp'
         TestSource = '00/5b/CRegion_SetMiniMapRegionExitTextOffsetX_005b1546_test.cpp'
         PassPattern = 'REGIONX_OK'
@@ -84282,21 +84282,21 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '005b167f'
-        Module = '_global'
+        Module = 'std::_Rb_tree_iterator<std::pair<NUISystem::CComponent* const, std::pair<long, long> > >'
         Source = '00/5b/CRegion_SetMiniMapRegionExitTextOffsetX_005b167f.cpp'
         TestSource = '00/5b/CRegion_SetMiniMapRegionExitTextOffsetX_005b167f_test.cpp'
         PassPattern = 'PASS_005b167f'
     }
     [pscustomobject]@{
         Address = '005b16e8'
-        Module = '_global'
+        Module = 'std::_Rb_tree_iterator<std::pair<NUISystem::CComponent* const, std::pair<CWideString, long> > >'
         Source = '00/5b/CRegion_SetMiniMapRegionExitTextOffsetX_005b16e8.cpp'
         TestSource = '00/5b/CRegion_SetMiniMapRegionExitTextOffsetX_005b16e8_test.cpp'
         PassPattern = 'PASS_005b16e8'
     }
     [pscustomobject]@{
         Address = '005b172e'
-        Module = '_global'
+        Module = 'std::_Rb_tree_iterator<std::pair<NUISystem::CComponent* const, NUISystem::CComponent* > >'
         Source = '00/5b/CRegion_SetMiniMapRegionExitTextOffsetX_005b172e.cpp'
         TestSource = '00/5b/CRegion_SetMiniMapRegionExitTextOffsetX_005b172e_test.cpp'
         PassPattern = 'PASS_005b172e'
@@ -125407,28 +125407,28 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '005b198d'
-        Module = '_global'
+        Module = 'std::_Rb_tree_iterator<std::pair<NUISystem::CComponent* const, std::pair<long, long> > >'
         Source = '00/5b/global_RBTreeIteratorSetToMaxNode005b198d_005b198d.cpp'
         TestSource = '00/5b/global_RBTreeIteratorSetToMaxNode005b198d_005b198d_test.cpp'
         PassPattern = 'RBTREEMAX_005b198d_PASS'
     }
     [pscustomobject]@{
         Address = '005b199e'
-        Module = '_global'
+        Module = 'std::_Rb_tree_iterator<std::pair<NUISystem::CComponent* const, NUISystem::CList* > >'
         Source = '00/5b/global_RBTreeIteratorSetToMaxNode005b199e_005b199e.cpp'
         TestSource = '00/5b/global_RBTreeIteratorSetToMaxNode005b199e_005b199e_test.cpp'
         PassPattern = 'RBTREEMAX_005b199e_PASS'
     }
     [pscustomobject]@{
         Address = '005b19af'
-        Module = '_global'
+        Module = 'std::_Rb_tree_iterator<std::pair<NUISystem::CComponent* const, std::pair<CWideString, long> > >'
         Source = '00/5b/global_RBTreeIteratorSetToMaxNode005b19af_005b19af.cpp'
         TestSource = '00/5b/global_RBTreeIteratorSetToMaxNode005b19af_005b19af_test.cpp'
         PassPattern = 'RBTREEMAX_005b19af_PASS'
     }
     [pscustomobject]@{
         Address = '005b19c0'
-        Module = '_global'
+        Module = 'std::_Rb_tree_iterator<std::pair<NUISystem::CComponent* const, NUISystem::CComponent* > >'
         Source = '00/5b/global_RBTreeIteratorSetToMaxNode005b19c0_005b19c0.cpp'
         TestSource = '00/5b/global_RBTreeIteratorSetToMaxNode005b19c0_005b19c0_test.cpp'
         PassPattern = 'RBTREEMAX_005b19c0_PASS'
@@ -294703,7 +294703,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00711e30'
-        Module = 'std::list<CDelayedAnimation>'
+        Module = 'std::list<CAnimateThing::CDelayedAnimation>'
         Source = '00/71/stdlistCDelayedAnimation_Mcreatenode_00711e30.cpp'
         TestSource = '00/71/stdlistCDelayedAnimation_Mcreatenode_00711e30_test.cpp'
         PassPattern = '00711e30_TEST PASS'

@@ -1,74 +1,25 @@
 // CVillageDef::Transfer(CPersistContext& context) -- persist the village definition: task list, patrol track, stance, the sleep/lights/sociable/curfew clock times, the per-activity start-time vectors and durations, the village flags, the curfew/work sounds and the guard-snoop timings
 // Leaf: ?Transfer@CVillageDef@@UAEXAAVCPersistContext@@@Z
-#pragma optimize("s", on)
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x004E82C7, length 579 bytes (virtual, `ret 4`; unaligned entry, def module).
 // Callees (typed CPersistContext transfers; the catalog labels on these shared bodies are propagated and wrong):
 //   vector<EVillageTaskType> 0x004E85AE, CDefString 0x0045228F, EVillageStanceToHero 0x004E850A, long 0x00431102,
 //   vector<long> 0x00466A47, bool 0x0043314A, CCharString 0x00431143.
-// Layout: Ego_r.pdb CVillageDef (300 bytes) re-based on the retail bytes: the def base is 0x28 bytes and each STLport
-//   vector 12 bytes (16 in the PDB), so PatrolTrackName sits at +0x34 and the sleep times start at +0xb4. No generated
-//   engine header for the class.
+// Class: engine/CVillageDef.h (Ego_r.pdb and FableWin.pdb, 268 bytes in retail).
 // Pragma: #pragma optimize("s", on) -- a size TU (as the landed def Transfer bodies): every member address goes through eax.
 // Shape: one transfer per member, but the twelve single clock times (SleepAdultStartTime .. CurfewFinishTime) are
 //   transferred straight after WarehouseCrateDef, ahead of the activity start-time vector/duration pairs.
-enum EVillageStanceToHero { VILLAGE_STANCE_DEFAULT };
-enum EVillageTaskType { VILLAGE_TASK_DEFAULT };
-class CDefString { public: long Index; };
-class CCharString { public: void* PData; };
-
-#include "stlport/fable_containers.h"
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_DEF_CLASS_BASE
+#define FABLE_RETAIL_BASE_OBJECT
+#define FABLE_RETAIL_CDEFSTRINGTABLE
+#define FABLE_RETAIL_CVILLAGEDEF_IMPLICIT_MEMBERS
+#define FABLE_RETAIL_CTCVILLAGE_SETENEMYTOHEROSTATUS   // engine/CVillageDef.h takes EVillageStanceToHero with its enumerators
+#include "fable_string.h"
 #include "engine/CPersistContext.h"
-class CDefClassBase { public:
-    virtual void Transfer(CPersistContext& context);
-    unsigned char _body[0x28 - 4];
-};
-
-class CVillageDef : public CDefClassBase { public:
-    std::vector<EVillageTaskType> Tasks;                            // +0x28
-    CDefString PatrolTrackName;                   // +0x34
-    EVillageStanceToHero DefaultStanceToHero;     // +0x38
-    long SecondsSecuritySweepLasts;               // +0x3c
-    long WarehouseCrateDef;                       // +0x40
-    std::vector<long> StoryStartTimes;                  // +0x44
-    long StoryDuration;                           // +0x50
-    std::vector<long> SchoolStartTimes;                 // +0x54
-    long SchoolDuration;                          // +0x60
-    std::vector<long> WorkStartTimes;                   // +0x64
-    long WorkDuration;                            // +0x70
-    std::vector<long> CookStartTimes;                   // +0x74
-    long CookDuration;                            // +0x80
-    std::vector<long> EatStartTimes;                    // +0x84
-    long EatDuration;                             // +0x90
-    std::vector<long> TavernStartTimes;                 // +0x94
-    long TavernDuration;                          // +0xa0
-    std::vector<long> GamingStartTimes;                 // +0xa4
-    long GamingDuration;                          // +0xb0
-    long SleepAdultStartTime;                     // +0xb4
-    long SleepAdultEndTime;                       // +0xb8
-    long SleepChildStartTime;                     // +0xbc
-    long SleepChildEndTime;                       // +0xc0
-    long SleepElderlyStartTime;                   // +0xc4
-    long SleepElderlyEndTime;                     // +0xc8
-    long HouseLightsOnTime;                       // +0xcc
-    long HouseLightsOffTime;                      // +0xd0
-    long SociableStartTime;                       // +0xd4
-    long SociableFinishTime;                      // +0xd8
-    long CurfewStartTime;                         // +0xdc
-    long CurfewFinishTime;                        // +0xe0
-    bool EnableAutoPlacement;                     // +0xe4
-    bool AllowHouseBuying;                        // +0xe5
-    bool HearTownCrier;                           // +0xe6
-    CCharString CurfewStartSound;                 // +0xe8
-    CCharString CurfewEndSound;                   // +0xec
-    CCharString WorkStartSound;                   // +0xf0
-    CCharString WorkEndSound;                     // +0xf4
-    long BribeCost;                               // +0xf8
-    long FramesBetweenGuardSnoop;                 // +0xfc
-    long FramesBetweenGuardSnoopNightShops;       // +0x100
-    long FramesBeforeGuardSnoop;                  // +0x104
-    long FramesBeforeGuardSnoopNightShops;        // +0x108
-    virtual void Transfer(CPersistContext& context);
-};
+#include "engine/CVillageDef.h"
+#ifdef _MSC_VER
+#pragma optimize("s", on)
+#endif
 
 void CVillageDef::Transfer(CPersistContext& context)
 {

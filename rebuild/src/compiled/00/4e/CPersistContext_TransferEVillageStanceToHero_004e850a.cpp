@@ -20,8 +20,7 @@
 #include "engine/CDataOutputStream.h"
 #include "engine/CPersistContext.h"
 #include "engine/CPersistTraits.h"
-
-enum EVillageStanceToHero { };
+#include "engine/EVillageStanceToHero.h"
 
 template <> void CPersistContext::Transfer<EVillageStanceToHero>(EVillageStanceToHero& value)
 {

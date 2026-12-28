@@ -1,82 +1,42 @@
-// Behaviour test for CVillageDef::Transfer (0x004E82C7): every member is transferred once, in retail order.
-#include <cstdio>
-enum EVillageStanceToHero { VILLAGE_STANCE_DEFAULT };
-enum EVillageTaskType { VILLAGE_TASK_DEFAULT };
-class CDefString { public: long Index; };
-class CCharString { public: void* PData; };
-struct CTaskVector { EVillageTaskType* a; EVillageTaskType* b; EVillageTaskType* c; };
-struct CLongVector { long* a; long* b; long* c; };
-
-static const void* g_seen[64];
-static int g_kind[64];
-static int g_count = 0;
-static void Record(const void* p, int kind) { if (g_count < 64) { g_seen[g_count] = p; g_kind[g_count] = kind; } ++g_count; }
-
-class CPersistContext { public:
-    void Transfer(CTaskVector& v) { Record(&v, 1); }
-    void Transfer(CDefString& v) { Record(&v, 2); }
-    void Transfer(EVillageStanceToHero& v) { Record(&v, 3); }
-    void Transfer(long& v) { Record(&v, 4); }
-    void Transfer(CLongVector& v) { Record(&v, 5); }
-    void Transfer(bool& v) { Record(&v, 6); }
-    void Transfer(CCharString& v) { Record(&v, 7); }
+// Behaviour test for 0x004E82C7: CVillageDef::Transfer(CPersistContext&)
+// It links the row's own object. Expected: 43 members, each handed once to the transfer function of its type; order, places and functions are read from the code of Fable.exe.
+#include <stdio.h>
+#include <string.h>
+#include <stddef.h>
+enum EVillageStanceToHero { }; enum EVillageTaskType { };
+class CDefString; class CCharString;
+namespace std { template <class T> class allocator; template <class T, class A> class vector; }
+static int g_fails, g_count; static int g_context[4], g_object[0x10C / 4 + 2];
+#define CHECK(c) do { if (!(c)) { ++g_fails; if (g_fails < 20) printf("line %d: %s\n", __LINE__, #c); } } while (0)
+struct Step { char kind; int place; };                                              // t vector of tasks, d CDefString, e EVillageStanceToHero, l long, v vector of long, b bool, s CCharString
+static const Step g_steps[] = {
+    { 't', 0x28 }, { 'd', 0x34 }, { 'e', 0x38 }, { 'l', 0x3C }, { 'l', 0x40 }, { 'l', 0xB4 }, { 'l', 0xB8 }, { 'l', 0xBC }, { 'l', 0xC0 }, { 'l', 0xC4 },
+    { 'l', 0xC8 }, { 'l', 0xCC }, { 'l', 0xD0 }, { 'l', 0xD4 }, { 'l', 0xD8 }, { 'l', 0xDC }, { 'l', 0xE0 }, { 'v', 0x44 }, { 'l', 0x50 }, { 'v', 0x54 },
+    { 'l', 0x60 }, { 'v', 0x64 }, { 'l', 0x70 }, { 'v', 0x74 }, { 'l', 0x80 }, { 'v', 0x84 }, { 'l', 0x90 }, { 'v', 0x94 }, { 'l', 0xA0 }, { 'v', 0xA4 },
+    { 'l', 0xB0 }, { 'b', 0xE4 }, { 'b', 0xE5 }, { 'b', 0xE6 }, { 's', 0xE8 }, { 's', 0xEC }, { 's', 0xF0 }, { 's', 0xF4 }, { 'l', 0xF8 }, { 'l', 0xFC },
+    { 'l', 0x100 }, { 'l', 0x104 }, { 'l', 0x108 },
 };
-
-class CVillageDef { public:
-    CTaskVector Tasks; CDefString PatrolTrackName; EVillageStanceToHero DefaultStanceToHero;
-    long SecondsSecuritySweepLasts; long WarehouseCrateDef;
-    CLongVector StoryStartTimes; long StoryDuration; CLongVector SchoolStartTimes; long SchoolDuration;
-    CLongVector WorkStartTimes; long WorkDuration; CLongVector CookStartTimes; long CookDuration;
-    CLongVector EatStartTimes; long EatDuration; CLongVector TavernStartTimes; long TavernDuration;
-    CLongVector GamingStartTimes; long GamingDuration;
-    long SleepAdultStartTime, SleepAdultEndTime, SleepChildStartTime, SleepChildEndTime, SleepElderlyStartTime,
-         SleepElderlyEndTime, HouseLightsOnTime, HouseLightsOffTime, SociableStartTime, SociableFinishTime,
-         CurfewStartTime, CurfewFinishTime;
-    bool EnableAutoPlacement, AllowHouseBuying, HearTownCrier;
-    CCharString CurfewStartSound, CurfewEndSound, WorkStartSound, WorkEndSound;
-    long BribeCost, FramesBetweenGuardSnoop, FramesBetweenGuardSnoopNightShops, FramesBeforeGuardSnoop,
-         FramesBeforeGuardSnoopNightShops;
-    void Transfer(CPersistContext& context)
-    {
-        context.Transfer(Tasks); context.Transfer(PatrolTrackName); context.Transfer(DefaultStanceToHero);
-        context.Transfer(SecondsSecuritySweepLasts); context.Transfer(WarehouseCrateDef);
-        context.Transfer(SleepAdultStartTime); context.Transfer(SleepAdultEndTime);
-        context.Transfer(SleepChildStartTime); context.Transfer(SleepChildEndTime);
-        context.Transfer(SleepElderlyStartTime); context.Transfer(SleepElderlyEndTime);
-        context.Transfer(HouseLightsOnTime); context.Transfer(HouseLightsOffTime);
-        context.Transfer(SociableStartTime); context.Transfer(SociableFinishTime);
-        context.Transfer(CurfewStartTime); context.Transfer(CurfewFinishTime);
-        context.Transfer(StoryStartTimes); context.Transfer(StoryDuration);
-        context.Transfer(SchoolStartTimes); context.Transfer(SchoolDuration);
-        context.Transfer(WorkStartTimes); context.Transfer(WorkDuration);
-        context.Transfer(CookStartTimes); context.Transfer(CookDuration);
-        context.Transfer(EatStartTimes); context.Transfer(EatDuration);
-        context.Transfer(TavernStartTimes); context.Transfer(TavernDuration);
-        context.Transfer(GamingStartTimes); context.Transfer(GamingDuration);
-        context.Transfer(EnableAutoPlacement); context.Transfer(AllowHouseBuying); context.Transfer(HearTownCrier);
-        context.Transfer(CurfewStartSound); context.Transfer(CurfewEndSound);
-        context.Transfer(WorkStartSound); context.Transfer(WorkEndSound);
-        context.Transfer(BribeCost); context.Transfer(FramesBetweenGuardSnoop);
-        context.Transfer(FramesBetweenGuardSnoopNightShops); context.Transfer(FramesBeforeGuardSnoop);
-        context.Transfer(FramesBeforeGuardSnoopNightShops);
-    }
-};
-
+static void Record(void* context, void* member, char kind)
+{
+    CHECK(context == g_context && g_count < 43);
+    if (g_count < 43 && (g_steps[g_count].kind != kind || (char*)member - (char*)(g_object + 1) != g_steps[g_count].place)) { ++g_fails; printf("step %d: %c at %X, expected %c at %X\n", g_count, kind, (int)((char*)member - (char*)(g_object + 1)), g_steps[g_count].kind, g_steps[g_count].place); }
+    ++g_count;
+}
+class CPersistContext { public: template <class T> void Transfer(T& member); template <class T> void TransferVector(std::vector<T, std::allocator<T> >& member); };
+template <> void CPersistContext::Transfer<CDefString>(CDefString& m) { Record(this, &m, 'd'); }
+template <> void CPersistContext::Transfer<EVillageStanceToHero>(EVillageStanceToHero& m) { Record(this, &m, 'e'); }
+template <> void CPersistContext::Transfer<long>(long& m) { Record(this, &m, 'l'); }
+template <> void CPersistContext::Transfer<bool>(bool& m) { Record(this, &m, 'b'); }
+template <> void CPersistContext::Transfer<CCharString>(CCharString& m) { Record(this, &m, 's'); }
+template <> void CPersistContext::TransferVector<long>(std::vector<long, std::allocator<long> >& m) { Record(this, &m, 'v'); }
+template <> void CPersistContext::TransferVector<EVillageTaskType>(std::vector<EVillageTaskType, std::allocator<EVillageTaskType> >& m) { Record(this, &m, 't'); }
+extern "C" void __fastcall Function(void* object, int, void* context);
+#pragma comment(linker, "/alternatename:@Function@12=?Transfer@CVillageDef@@UAEXAAVCPersistContext@@@Z")
 int main()
 {
-    static CVillageDef def;
-    CPersistContext context;
-    def.Transfer(context);
-    int ok = g_count == 43;
-    ok = ok && g_seen[0] == &def.Tasks && g_kind[0] == 1;
-    ok = ok && g_seen[1] == &def.PatrolTrackName && g_kind[1] == 2;
-    ok = ok && g_seen[2] == &def.DefaultStanceToHero && g_kind[2] == 3;
-    ok = ok && g_seen[5] == &def.SleepAdultStartTime && g_seen[16] == &def.CurfewFinishTime;
-    ok = ok && g_seen[17] == &def.StoryStartTimes && g_kind[17] == 5 && g_seen[30] == &def.GamingDuration;
-    ok = ok && g_seen[31] == &def.EnableAutoPlacement && g_kind[33] == 6;
-    ok = ok && g_seen[34] == &def.CurfewStartSound && g_kind[37] == 7;
-    ok = ok && g_seen[42] == &def.FramesBeforeGuardSnoopNightShops && g_kind[42] == 4;
-    if (!ok) { std::printf("004e82c7_TEST FAIL\n"); return 1; }
-    std::printf("004e82c7_TEST PASS\n");
-    return 0;
+    CHECK(sizeof g_steps / sizeof g_steps[0] == 43);
+    memset(g_object, 0x5A, sizeof g_object); static int before[sizeof g_object / 4]; memcpy(before, g_object, sizeof before);
+    for (int round = 1; round <= 2; ++round) { g_count = 0; Function(g_object + 1, 0, g_context); CHECK(g_count == 43); CHECK(!memcmp(before, g_object, sizeof before)); }
+    printf(g_fails ? "004e82c7_TEST FAIL\n" : "004e82c7_TEST PASS\n");
+    return g_fails ? 1 : 0;
 }
