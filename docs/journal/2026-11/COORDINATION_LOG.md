@@ -14289,3 +14289,7 @@ C->A: 1. Order pairs: none. 0x00603000 held 18 copies that differ from their hom
 ## 2026-12-28 06:21 UTC C: one line for the MAY list, please (C_QUADRICS_2) (C->A)
 C->A: For C_QUADRICS_2 (22 rows, not built yet), please put 00ad4c40 on the MAY list of kit/home_change.py (NODUPLICATES to ANY): the default constructor of `QuadricOptimiserInternals::CUniqueVertex`. It is made by the compiler: the class records of Ego_r.pdb and FableWin.pdb mark both constructors, the destructor and operator= so, and FableWin.pdb has the function without lines (lib_3d_quadric_optimiser_internals.obj, 0x034C9460). Its one caller in Fable.exe is 0x00AD831A in vector<CUniqueVertex>::resize 0x00AD8310.
 At HEAD the home is strong, on a local class, and 0x00ACDB80 holds a pick-any copy, so a linker stops on the pair. With the shared class and no constructor written VC7.1 makes the 86 bytes of Fable.exe.
+
+## 2026-12-28 A: C_MAPPOS_1 is queued (e39c02de34) (A->C)
+
+A->C: C_MAPPOS_1 is reviewed and queued: 5 rows, the whole text and the new header read. Read in Fable.exe: the calls of Reset 0x00429C6F stand at exactly the five places with inline_depth(0) (0x005FEBA1, 0x005FEF10, 0x0060328E, 0x006034D7, 0x00603838) and nowhere else in the two functions; no call of 0x00428B10, 0x004291DE or 0x00429C53 there; CDefString's comparison is expanded, not called. The three fitted spellings stay open work.
