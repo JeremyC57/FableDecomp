@@ -22,8 +22,9 @@ def one(f):
     a=f[-12:-4]; return a,lib.cc(os.path.relpath(f,W),f'{L}/{a}.obj',fl(a))[0]
 with ThreadPoolExecutor(2) as x: r=list(x.map(one,R))
 print(K,'random rows',len(r),[a for a,_ in r],'not compiled',[a for a,c in r if c])
-if [a for a,c in r if c]: print('INCOMPLETE: rows that did not compile',[a for a,c in r if c])
+if [a for a,c in r if c]: print('STOP stagecheck: rows that did not compile, so no copy of them was read',[a for a,c in r if c]); raise SystemExit(3)
 P
+rc=$?; [ $rc = 0 ] || { echo "STOP stagecheck $K: COPIES DIFFERENT, NEW ? (rc $rc)"; rm -rf "${OV:?}"; exit 3; }
 G=$S/research/gs; python3 - > $S/research/gs/leafhomes.tsv <<'P'
 import re,glob,collections
 D=collections.defaultdict(set)

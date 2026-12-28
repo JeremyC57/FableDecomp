@@ -1182,3 +1182,19 @@ NEW TASK from main: PLAN (no build) for the 148 used NODUP copies: table agents/
 - 10:18:14: C_UNDEADFELLOW_1 SHASEQ_DONE; PREDICATE trial: 1300 + 1200 texts, no hit
 - 10:19:17: C_UNDEADFELLOW_1 sha ee733c47db23ce2822178286315a46fb748b093c 2 files sent to main, waits for accepted
 - 10:19:17: shaseq FILLINSERT started again
+- 10:21:11: C_UNDEADFELLOW_1 ACCEPTED, gate started; FILLINSERT sequence stopped (tools/stopseq.sh)
+- 10:25:33: gate UNDEADFELLOW STOPPED: census gap 00d823a0 00e2a900 00ee2db0 (main fills); inline form of Main: And3 53, Spawn 40 without devices, own 983 (m5/m6.py)
+- 10:26:11: census filled by main; gate C_UNDEADFELLOW_1 started again
+- 10:28:10: gate UNDEADFELLOW run 2 = pid 9812 (first monitor read an old line)
+- 10:40:51: LEVER: 'new CIsThingAlive(thing)' (Clone body) before users of ~CIsThingAlive gives GA 45 in 00e1ed50 (red2.py); trying on predicate rows (pt9.py)
+- 10:44:03: main: C_PREDICATE_1 cured without devices on copies (agents/C/state/PREDICATE_FORM), BUILD NOW, top priority; checks stay as they are; FILLINSERT rests
+- 10:44:28: stopseq.sh was BROKEN (never stopped anything at 10:19): FILLINSERT held G.lock till 10:43, gate waited. Now stopseq.py, stopped by id. FILLINSERT: whole sequence again later, nothing of this run counts
+- 10:45:37: C_UNDEADFELLOW_1 GATES_PASS at ad8ec846ee
+- 10:46:41: UNDEADFELLOW stored by main (7ff8c16f82). PREDICATE: final.py wrote e/ (two rounds), tests/controls next, then chain, build
+- 10:48:59: main: HOLD PREDICATE build; try A's plain form (COORDINATION_LOG 10:47); chain form is not to be sent
+- 10:50:45: A's plain form tried (plain2.py): own EQUAL x3, GA=30, 3-term ??_G 75, 3-term Clone 31 differ; next: real neighbours of register_scripts.obj
+- 10:51:02: TRUE SOURCE: CCinemaMan::Main 00ef5ff0 (six terms, in-class body in CPersonalScript_EmptyScript.h) calls X4/X5/X6 -> C3 C4 C5; try real neighbours (AttackingBandit, BanditWalker, CinemaMan)
+- 10:52:16: cin.py: CinemaMan row text + ctor body gives C3/C4/C5 right, only GA 30 and 3-term ??_G 75 left; CBanditWalker first gives 53 without ctor body; trying GlobalThings neighbour for GA
+- 10:53:15: cin2.py: real CDragonGate::Alloc (landed row 00cdf430) + ~CIsThingAlive body cures GA=45; left: 3-term ??_G 75, Main copies
+- 10:53:43: cin3.py: DragonGate+BanditWalker+CinemaMan with one ctor specialised: ??_G all right; left copy ctor 3-term 52 (85) and BanditWalker Main 758 (727)
+- 10:54:10: cin4.py DBC_s23456 (ctors 2..6 specialised inline): the three rows EQUAL and every copy right except CBanditWalker::Main 758 (727); next COpinionMan neighbour to get ~CIsThingAlive compiled first

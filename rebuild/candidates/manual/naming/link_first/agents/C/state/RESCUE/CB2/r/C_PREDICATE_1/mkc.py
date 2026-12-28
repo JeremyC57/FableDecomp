@@ -17,4 +17,14 @@ for n,a in A.items():
     o+=['%s @CPredicateBase.h | %s | %s'%(a,x,y) for x,y in [
        ('    virtual bool operator()() const = 0;                                 // slot 0\\n    virtual CPredicateBase* Clone() const = 0;                           // slot 1','    virtual CPredicateBase* Clone() const = 0;\\n    virtual bool operator()() const = 0;'),
        ('    virtual ~CPredicateBase() { }','    ~CPredicateBase() { }')]]
+TC='inline CScriptThing::CScriptThing(const CScriptThing& other) : CBaseClass(other), PImp(other.PImp) { }'
+for n,a in A.items():
+    o+=['%s @CScriptThing.h | %s | %s'%(a,TC,y) for y in [
+        'inline CScriptThing::CScriptThing(const CScriptThing& other) : CBaseClass(other) { PImp.Data = other.PImp.Data; PImp.Info = other.PImp.Info; }',
+        'inline CScriptThing::CScriptThing(const CScriptThing& other) : CBaseClass(other), PImp(other.PImp) { if (PImp.Info) ++PImp.Info->RefCount; }',
+        'inline CScriptThing::CScriptThing(const CScriptThing& other) : CBaseClass(other) { }']]
+    o+=['%s @CScriptThing.h | %s | %s'%(a,'inline CScriptThing::~CScriptThing()\\n{\\n}\\n#endif\\n// Per-TU opt-ins (off by default), one switch per member',y+'\\n#endif\\n// Per-TU opt-ins (off by default), one switch per member') for y in [
+        'inline CScriptThing::~CScriptThing() { PImp.Info = 0; }','inline CScriptThing::~CScriptThing() { if (PImp.Info && PImp.Info->RefCount == 1) PImp.Info->DeleteFunc(PImp.Info->Data); }']]
+    o+=['%s @CIsThingAlive.h | %s | %s'%(a,'#ifdef FABLE_RETAIL_BANDIT_CAMP_ASSASSIN_INCLASS_MAIN_PASS30\\n// Both script TUs expand the predicate cleanup at registration-generated Main.\\ninline NScript::CIsThingAlive::~CIsThingAlive() {}','#ifdef FABLE_RETAIL_BANDIT_CAMP_ASSASSIN_INCLASS_MAIN_PASS30\\n'+y) for y in [
+        'inline NScript::CIsThingAlive::~CIsThingAlive() { Thing.CScriptThing::~CScriptThing(); }']]
 open(R+'ctl.txt','w').write('\n'.join(o)+'\n')

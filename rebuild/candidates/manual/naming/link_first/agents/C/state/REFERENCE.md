@@ -123,3 +123,9 @@ Count now: **tables 2000, done 1591, part 22, rows 2130 of 2661** (531 rows left
 - **OWNER 28 Dec ~03:45 (verbatim): "Yes, make sure you check whether retail has multiple under the same name before you mark as wrong copy".** So: before a copy is called wrong, (1) read which address Fable.exe calls at the row's own call sites, (2) look for overloads of the name in the PDBs (srclines.py), (3) look for the copy's own bytes elsewhere in Fable.exe. Only a copy whose call really goes to the home, with other bytes, is wrong.
 - **Unwind rows of a renamed parent (A, 28 Dec 05:28):** when a parent with an unwind block takes another name, ALL its unwind rows come along (self_symbols.tsv): `grep -l "parent @ 0x<ADDRESS>" -r rebuild/src/compiled/01`. After C_MASTEROBJ_1 A corrected 18 rows under 00c1da30 00c1db60 00c4c370 00c4c440 00c4c6c0 00c4c7a0 00c4cc90 00c4cd80; their comments still name the old classes (later kit).
 - Reading step (28 Dec): `python3 -I $S/research/norefs.py "$FABLE_EXE" KITFOLDER/stage`: sentences "no caller / nothing refers to it" against the real calls and stored addresses of Fable.exe.
+
+## Compiler rounds (28 Dec, solved the last open tables)
+- VC7.1 compiles in rounds: a class table FIRST NAMED in round n has its virtual members (Main, ??_G, Clone) compiled in round n+1. Inside a round callees come first.
+- A destructor nobody has called up to and including the round of its ??_G is expanded raw into it (??_GCIsThingAlive 45, ??_GAnd3 53); one compiled before is taken whole (30, 75, 90). So: strong Main = one round = wrong copies; Main inline in the class + factory reference = right ones.
+- One earlier function with a local object makes that object's destructor "whole" (0x00EF3F00).
+- Chain of virtual scaffold steps sets rounds exactly: agents/C/state/PREDICATE_FORM/p14.py, p15.py; CONSCIOUS_FORM/i5.py; order of an object: tmp1/pr/order.py OBJ.
