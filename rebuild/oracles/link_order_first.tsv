@@ -10046,7 +10046,7 @@ row_object	must_stand_before	function	behaviour_of_the_copy	name_used
 0086dc50	0086e150	??$__copy@PAVCBodyPartMesh@CRandomAppearanceMorph@@PAV12@H@std@@YIPAVCBodyPartMesh@CRandomAppearanceMorph@@PAV12@00ABUrandom_access_iterator_tag@0@PAH@Z	same	True
 00675770	00675980	??_G?$CArray@VCBodyPartMesh@CRandomAppearanceMorph@@@@QAEPAXI@Z	differs	False
 0067c490	0067c980	??4CBlurredAttitudesDef@@QAEAAV0@ABV0@@Z	same	True
-0067c7e0	0067cad0	??$__copy@PAVCBlurredAttitudesDef@@PAV1@H@std@@YIPAVCBlurredAttitudesDef@@PAV1@00ABUrandom_access_iterator_tag@0@PAH@Z	same	True
+0067c7e0	0067c720	??$__copy@PAVCBlurredAttitudesDef@@PAV1@H@std@@YIPAVCBlurredAttitudesDef@@PAV1@00ABUrandom_access_iterator_tag@0@PAH@Z	same	True
 00680e60	006811c0	?_M_insert_overflow@?$vector@U?$pair@W4EReactionSpeechType@@J@std@@V?$allocator@U?$pair@W4EReactionSpeechType@@J@std@@@2@@std@@IAEXPAU?$pair@W4EReactionSpeechType@@J@2@ABU32@ABU__false_type@2@I_N@Z	differs	True
 006872b0	00687730	??_GCMessageEvent@@UAEPAXI@Z	same	False
 006961f0	007723f0	??$IS_THING_ALIVE@V?$CIntelligentPointer@VCThingCreatureBase@@@@@@YI_NABV?$CIntelligentPointer@VCThingCreatureBase@@@@@Z	same	True

@@ -1,0 +1,6 @@
+?ConvertFromOld@CFileFormatMapHeader@@QAEXPBVCOldFileFormatMapHeader8@@@Z
+?ConvertFromOld@COldFileFormatMapHeader8@@QAEXPBVCOldFileFormatMapHeader7@@@Z
+?InstallationComplete@@YI_NXZ
+?IsToUseFirstPersonTargetingMode@CTCHeroRangedAttacks@@QBE_NXZ
+?ShouldSpawn@CParticleEmitter@NParticleEngine@@QBE_NABVC3DVector@@@Z
+?erase@?$vector@DV?$allocator@D@std@@@std@@QAEPADPAD0@Z

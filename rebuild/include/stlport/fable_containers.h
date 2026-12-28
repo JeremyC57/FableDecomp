@@ -279,6 +279,9 @@ template<class I,class O,class D> __declspec(noinline) O __fastcall __copy(I fir
 #if defined(FABLE_RETAIL_STLP_COPY_SIZE_FORCEINLINE)
 // Opt-in (rows 0x0046ED15 / 0x0047832D / 0x0047857D / 0x004788CA, def vectors' operator= in a /Os TU): the same STLport body expanded in place there.
 template<class I,class O,class D> FABLE_FORCEINLINE O __copy(I first,I last,O result,const random_access_iterator_tag&,D*) {
+#elif defined(FABLE_RETAIL_STLP_COPY_FORCEINLINE)
+// Opt-in, inline budget (rows 0x004EBDB0 0x004F9DB7 0x004EC03F 0x004FA22C): the same loop, expanded in __copy_ptrs, which stays a __fastcall copy of its own as in Fable.exe.
+template<class I,class O,class D> FABLE_FORCEINLINE O __copy(I first,I last,O result,const random_access_iterator_tag&,D*) {
 #else
 template<class I,class O,class D> inline O __fastcall __copy(I first,I last,O result,const random_access_iterator_tag&,D*) {
 #endif
@@ -448,6 +451,10 @@ template<class R,class B,class D> inline B __copy_backward(R first,R last,B resu
 #if defined(FABLE_RETAIL_STLP_COPY_BACKWARD_NOINLINE) && !defined(FABLE_RETAIL_STLP_PASS22_COPY_BACKWARD_FASTCALL) && defined(_MSC_VER)
 #pragma auto_inline(on)
 #endif
+#if defined(FABLE_RETAIL_STLP_COPY_BACKWARD_PTRS_DECL_ONLY) && defined(_MSC_VER)
+// Opt-in (row 0x004FA277): only declared, the caller zeroes the tag it passes as in Fable.exe; with the body in sight VC7.1 drops that store.
+template<class I,class O> O FABLE_FASTCALL __copy_backward_ptrs(I first,I last,O result,const __false_type&);
+#else
 #if defined(FABLE_RETAIL_THEME_FILL_HELPERS_PASS30) && defined(_MSC_VER)
 // The pair<long,float> fill-insert owner 00786020 calls the original fastcall instantiation 006B5540.
 template<class I,class O> __declspec(noinline) O FABLE_FASTCALL __copy_backward_ptrs(I first,I last,O result,const __false_type&) {
@@ -458,6 +465,7 @@ template<class I,class O> inline O __copy_backward_ptrs(I first,I last,O result,
 #endif
     return __copy_backward(first,last,result,random_access_iterator_tag(),(typename iterator_traits<I>::difference_type*)0);
 }
+#endif
 #else
 template<class T> inline T* __copy_backward_ptrs(const T* first,const T* last,T* result,const __false_type&) {
     while(first!=last) *--result=*--last;return result;

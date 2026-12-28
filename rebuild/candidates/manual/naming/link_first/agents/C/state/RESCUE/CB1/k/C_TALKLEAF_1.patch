@@ -815,10 +815,15 @@ index 488aab8efc..d1ffabd326 100644
 +// Name: Ego_r.pdb, FableWin.pdb and Ego_d.pdb.
 +#include "../src/compiled/00/71/CCategory_GetHighlightedItemCountInCategory_00713290.cpp"
 diff --git a/rebuild/src/compiled/00/80/CTCTargetingPlayer_SetPTargetedThing_00802e00.cpp b/rebuild/src/compiled/00/80/CTCTargetingPlayer_SetPTargetedThing_00802e00.cpp
-index 4817fadc63..806047a1e6 100644
+index 4817fadc63..02712c6597 100644
 --- a/rebuild/src/compiled/00/80/CTCTargetingPlayer_SetPTargetedThing_00802e00.cpp
 +++ b/rebuild/src/compiled/00/80/CTCTargetingPlayer_SetPTargetedThing_00802e00.cpp
-@@ -5,7 +5,7 @@
+@@ -1,11 +1,11 @@
+ // CTCTargetingPlayer::SetPTargetedThing()
+ // Leaf: ?SetPTargetedThing@CTCTargetingPlayer@@UAEXPAVCThing@@@Z
+-// Flags: default
++// Flags: none
+ #define FABLE_RETAIL_TARGETING_PLAYER_SET_PASS27
  #define FABLE_RETAIL_CTHING
  #define FABLE_RETAIL_CTCBASE
  #define FABLE_RETAIL_CTHING_GETTC_EXPANDED

@@ -1,3 +1,83 @@
+diff --git a/rebuild/include/engine/CQ_MinionClifftopChaseScript.h b/rebuild/include/engine/CQ_MinionClifftopChaseScript.h
+index 7813932..ea74c42 100644
+--- a/rebuild/include/engine/CQ_MinionClifftopChaseScript.h
++++ b/rebuild/include/engine/CQ_MinionClifftopChaseScript.h
+@@ -92,8 +92,7 @@ public:
+ };
+ }
+ FABLE_STATIC_ASSERT_AT(69, sizeof(NScript::CQ_MinionClifftopChaseScript) == 0x6c);
+-#ifdef FABLE_RETAIL_MINION_LEAD_GUARD_PASS33
+-#ifdef FABLE_RETAIL_MINION_LEAD_MAIN_PASS33
++#if (defined(FABLE_RETAIL_MINION_LEAD_GUARD_PASS33) && defined(FABLE_RETAIL_MINION_LEAD_MAIN_PASS33)) || defined(FABLE_RETAIL_CQ_MINIONCLIFFTOPCHASESCRIPT_GUARDFIGHTERS)
+ // Inline-budget: the constructor emits the stored copy and argument cleanup as calls.
+ #ifdef _MSC_VER
+ #pragma inline_depth(0)
+@@ -106,6 +105,7 @@ template<> FABLE_FORCEINLINE CSpawnedFunc1<NScript::CQ_MinionClifftopChaseScript
+ #pragma inline_depth()
+ #endif
+ #endif
++#ifdef FABLE_RETAIL_MINION_LEAD_GUARD_PASS33
+ // Ego_r CGuardToLeadTheWay has ParentClass +14, PMasterData +18 and HealthBarID +1C.
+ namespace NScript {
+ class CQ_MinionClifftopChaseScript::CGuardToLeadTheWay : public CEntityScriptBase {
+@@ -222,6 +222,41 @@ private:
+ }
+ FABLE_STATIC_ASSERT(sizeof(NScript::CQ_MinionClifftopChaseScript::CGuardToLeadTheWay)==0x20);
+ #endif
++#ifdef FABLE_RETAIL_CQ_MINIONCLIFFTOPCHASESCRIPT_GUARDFIGHTERS
++// Opt-in (rows 0x00DA6D50 and 0x00DA7830): the two guards that fight a MinionAttackingGuard, from the class records of Ego_r.pdb and FableWin.pdb
++// (0x24 bytes each; a reference as in the sibling entities). Class tables 0x012D7490 and 0x012D7580, slot 1 Main, slot 2 Init.
++namespace NScript {
++class CQ_MinionClifftopChaseScript::CBalverineFightingGuard : public CEntityScriptBase {
++public:
++    static CCountedPointer<CEntityScriptBase> FABLE_FASTCALL Alloc(CQ_MinionClifftopChaseScript&, CScriptDataBase*, const CScriptThing&);   // 0x00DA4B80
++    virtual CScriptBase* GetParentScript() const;
++protected:
++    CQ_MinionClifftopChaseScript& ParentClass;                           // +0x14
++    CQ_SunnyvaleMasterData* PMasterData;                                 // +0x18
++private:
++    bool ExplainedAboutSummoning;                                        // +0x1c
++    long HealthBarID;                                                    // +0x20
++    virtual void Main();                                                 // 0x00DA6D50
++    virtual void Init();
++    virtual void OnInterrupted();
++};
++class CQ_MinionClifftopChaseScript::CCorneredGuard : public CEntityScriptBase {
++public:
++    static CCountedPointer<CEntityScriptBase> FABLE_FASTCALL Alloc(CQ_MinionClifftopChaseScript&, CScriptDataBase*, const CScriptThing&);   // 0x00DA5C90
++    virtual CScriptBase* GetParentScript() const;
++protected:
++    CQ_MinionClifftopChaseScript& ParentClass;                           // +0x14
++    CQ_SunnyvaleMasterData* PMasterData;                                 // +0x18
++private:
++    bool AskedForHerosHelp;                                              // +0x1c
++    long HealthBarID;                                                    // +0x20
++    virtual void Main();                                                 // 0x00DA7830
++    virtual void Init();
++};
++}
++FABLE_STATIC_ASSERT(sizeof(NScript::CQ_MinionClifftopChaseScript::CBalverineFightingGuard) == 0x24);
++FABLE_STATIC_ASSERT(sizeof(NScript::CQ_MinionClifftopChaseScript::CCorneredGuard) == 0x24);
++#endif
+ #ifdef FABLE_RETAIL_CQ_MINIONCLIFFTOPCHASESCRIPT_MAPKEEPER
+ // Opt-in (chunk 797): the CMapKeeper entity script (Ego_r.pdb CMapKeeper, 44 bytes: ParentClass +0x14, PMasterData +0x18,
+ // DoneIntro +0x1c, ImprisonedFX +0x20; the offsets the landed Init 0x00DA4350 / OnPredicateFail 0x00DA4300 use). Entity vtable
+diff --git a/rebuild/include/engine/CTCVillage.h b/rebuild/include/engine/CTCVillage.h
+index 85d85d8..0dcc59f 100644
+--- a/rebuild/include/engine/CTCVillage.h
++++ b/rebuild/include/engine/CTCVillage.h
+@@ -189,7 +189,11 @@ public:
+ #endif
+ #ifdef FABLE_RETAIL_GUARD_CRIMINAL_UPDATE_PASS29
+     CThingAICreature* GetGuardWarningHero() {return GuardWarningHero.Get();}
++#ifdef FABLE_RETAIL_CTCVILLAGE_SETGUARDWARNINGHERO_BODY   // 0x00933280; FableWin.pdb tc_village.hpp:246, written in the class
++    void SetGuardWarningHero(CThingAICreature* hero) { GuardWarningHero = hero; }
++#else
+     void SetGuardWarningHero(CThingAICreature*);
++#endif
+     CCharString GetWarningStringForCurrentCrimes(long,bool&,long&)const;
+     void SetHeroAsEnemyBecauseOfCrime(){IsEnemyBecauseOfCrime=true;}
+ #endif
 diff --git a/rebuild/src/compiled/00/6a/CMessageEventFilterIsOriginatedByThing_CMessageEventFilterIsOriginatedByThing_006af290.cpp b/rebuild/src/compiled/00/6a/CMessageEventFilterIsOriginatedByThing_CMessageEventFilterIsOriginatedByThing_006af290.cpp
 index 4edf78f..113ea6b 100644
 --- a/rebuild/src/compiled/00/6a/CMessageEventFilterIsOriginatedByThing_CMessageEventFilterIsOriginatedByThing_006af290.cpp
@@ -31,6 +111,38 @@ index 4edf78f..113ea6b 100644
 -}
 \ No newline at end of file
 +}
+diff --git a/rebuild/src/compiled/00/91/CAIStateGroupBuyFromSeller_GetSellersReply_00919a70.cpp b/rebuild/src/compiled/00/91/CAIStateGroupBuyFromSeller_GetSellersReply_00919a70.cpp
+index f797c84..3805bad 100644
+--- a/rebuild/src/compiled/00/91/CAIStateGroupBuyFromSeller_GetSellersReply_00919a70.cpp
++++ b/rebuild/src/compiled/00/91/CAIStateGroupBuyFromSeller_GetSellersReply_00919a70.cpp
+@@ -26,6 +26,19 @@
+ #define FABLE_RETAIL_FILTER_BIND3_FUNCTION
+ #define FABLE_RETAIL_CMESSAGEEVENTFILTERS
+ #define FABLE_RETAIL_CMESSAGEEVENTFILTERS_PAYMENT
++#define FABLE_RETAIL_CMESSAGEEVENTFILTERS_TARGETTED_CTOR_DECL   // the two constructors that take a thing are only declared here: 0x006AF290
++#define FABLE_RETAIL_CMESSAGEEVENTFILTERS_ORIGINATED_CTOR_DECL   // and 0x006AF2B0
++// AIAction_WaitForMessageCallback with these three filters, 0x0091A670, and the FindMostRecentMessage it calls, 0x0091A5B0, stand next to this function in Fable.exe. With the two
++// bodies in view the compiler gives pevent a place of its own and takes the registers of Fable.exe; with declarations only it puts pevent into the place of the parameter
++#define FABLE_RETAIL_CAISTATEGROUPBASE_WAITMESSAGE_BODY
++#define FABLE_RETAIL_CAIBRAIN_SUSPENDABLE_BASE
++#define FABLE_RETAIL_CAISTATEGROUPBASE_PEEK
++#define FABLE_RETAIL_CWORLD_MESSAGEEVENTMANAGER
++#define FABLE_RETAIL_CWORLD_MESSAGEEVENTMANAGER_CONST
++#define FABLE_RETAIL_CMESSAGEEVENTMANAGER_FINDRECENT_DECL
++#define FABLE_RETAIL_CMESSAGEEVENTMANAGER_FINDRECENT_OUTOFLINE
++#define FABLE_RETAIL_MINION_GOSSIP_PREDICATES_PASS29          // operator() of the filters IsOfType and IsOriginatedByThing: declared only
++#define FABLE_RETAIL_MINION_SINGLE_TARGET_PREDICATE_PASS29    // operator() of the filter IsTargettedAtThing: declared only
+ class CMessageEvent;
+ #include "engine/EAIAction.h"
+ #include "engine/EMessageEventType.h"
+@@ -44,6 +57,7 @@ class CMessageEvent;
+ 
+ #include "engine/CFilter_Bind3.h"
+ #include "engine/CMessageEventFilters.h"
++#include "engine/CMessageEventManager.h"
+ 
+ const CMessageEvent* CAIStateGroup_BuyFromSeller::GetSellersReply(const CThingCreatureBase* seller)
+ {
 diff --git a/rebuild/src/compiled/00/91/CAIStateGroupMinionReactToNoiseMethods_IsRunnable_0091cdc0.cpp b/rebuild/src/compiled/00/91/CAIStateGroupMinionReactToNoiseMethods_IsRunnable_0091cdc0.cpp
 index 40e6997..852a255 100644
 --- a/rebuild/src/compiled/00/91/CAIStateGroupMinionReactToNoiseMethods_IsRunnable_0091cdc0.cpp
@@ -290,6 +402,18 @@ index 40e6997..852a255 100644
 -}
 \ No newline at end of file
 +}
+diff --git a/rebuild/src/compiled/00/92/CAIStateGroupApprenticeHero_PracticeAgainstApprentice_0092a3f0.cpp b/rebuild/src/compiled/00/92/CAIStateGroupApprenticeHero_PracticeAgainstApprentice_0092a3f0.cpp
+index d3d2e1a..e24d095 100644
+--- a/rebuild/src/compiled/00/92/CAIStateGroupApprenticeHero_PracticeAgainstApprentice_0092a3f0.cpp
++++ b/rebuild/src/compiled/00/92/CAIStateGroupApprenticeHero_PracticeAgainstApprentice_0092a3f0.cpp
+@@ -37,6 +37,7 @@
+ #define FABLE_RETAIL_CMESSAGEEVENTMANAGER_FINDRECENT
+ #define FABLE_RETAIL_CMESSAGEEVENTFILTERS
+ #define FABLE_RETAIL_CMESSAGEEVENTFILTERS_PAYMENT
++#define FABLE_RETAIL_CMESSAGEEVENTFILTERS_TARGETTED_CTOR_DECL   // the constructor that takes the thing is only declared here: 0x006AF290
+ #define FABLE_RETAIL_CMESSAGEEVENT
+ #define FABLE_RETAIL_FILTER_BIND3_FUNCTION
+ #include "fable_string.h"
 diff --git a/rebuild/src/compiled/00/92/CAIStateGroupDrunk_IsRunnable_00922600.cpp b/rebuild/src/compiled/00/92/CAIStateGroupDrunk_IsRunnable_00922600.cpp
 index 8e67c9b..f398a70 100644
 --- a/rebuild/src/compiled/00/92/CAIStateGroupDrunk_IsRunnable_00922600.cpp
@@ -537,7 +661,7 @@ index 8e67c9b..f398a70 100644
 +        && ptc_drunkenness->IsDrunk();
 +}
 diff --git a/rebuild/src/compiled/00/92/CAIStateGroupDrunk_IsStillValid_009226b0.cpp b/rebuild/src/compiled/00/92/CAIStateGroupDrunk_IsStillValid_009226b0.cpp
-index ed7ea45..b602ba3 100644
+index ed7ea45..d2c04b5 100644
 --- a/rebuild/src/compiled/00/92/CAIStateGroupDrunk_IsStillValid_009226b0.cpp
 +++ b/rebuild/src/compiled/00/92/CAIStateGroupDrunk_IsStillValid_009226b0.cpp
 @@ -1,195 +1,47 @@
@@ -546,7 +670,8 @@ index ed7ea45..b602ba3 100644
 -// `IsOfType(0x14) && IsOriginatedByThing(creature)` over a named creature local, and the TU carries the same-TU noinline
 -// FindMostRecentMessage stand-in reading the bound filter through its const reference; with both, VC7.1 stores the Bind2
 -// first pointer before the originator constructor call as retail does (the parked model stored it after the call).
--// Leaf: IsStillValid
++// CAIStateGroup_Drunk::IsStillValid() const -- the group goes on while the creature is drunk and no player interaction is aimed at it
+ // Leaf: IsStillValid
 -// Retail: Fable.exe (TLC, VC7.1) function @ 0x009226B0, length 156 bytes (+ int3 padding).
 -// Callees: CMessageEventFilter_IsOriginatedByThing ctor @ 0x006AF290 (const CThing*: copies the 64-bit UID at +0x18/+0x1c),
 -// the second world accessor @ 0x008FCFA0 (message manager at +0x60), CMessageEventManager::FindMostRecentMessage
@@ -726,8 +851,6 @@ index ed7ea45..b602ba3 100644
 -    virtual bool IsRunnable();                  // 0x00922600 (landed)
 -    virtual bool IsStillValid() const;
 -};
-+// CAIStateGroup_Drunk::IsStillValid() const -- the group goes on while the creature is drunk and no player interaction is aimed at it
-+// Leaf: ?IsStillValid@CAIStateGroup_Drunk@@UBE_NXZ
 +// Retail: Fable.exe (TLC, VC7.1) function @ 0x009226B0, length 156 bytes (+ int3 padding). FableWin.pdb: ai_state_group_drunk.cpp, lines 86-95.
 +// Callees: CMessageEventFilter_IsTargettedAtThing::CMessageEventFilter_IsTargettedAtThing(const CThing&) 0x006AF290, CAIStateGroupBase::PeekWorld 0x008FCFA0,
 +//   CMessageEventManager::FindMostRecentMessage with the bound pair of filters 0x008D46D0, the const LowerBound 0x004365B0 of the component map (interface 0xC3, drunkenness).
@@ -1052,6 +1175,354 @@ index a238cc8..4ce1d53 100644
 \ No newline at end of file
 +    return IS_THING_ALIVE(PBed);
 +}
+diff --git a/rebuild/src/compiled/00/93/CAIStateGroupMinionGuardReactToCriminal_OnReplace_009331e0.cpp b/rebuild/src/compiled/00/93/CAIStateGroupMinionGuardReactToCriminal_OnReplace_009331e0.cpp
+index 3b15d6f..384d4ce 100644
+--- a/rebuild/src/compiled/00/93/CAIStateGroupMinionGuardReactToCriminal_OnReplace_009331e0.cpp
++++ b/rebuild/src/compiled/00/93/CAIStateGroupMinionGuardReactToCriminal_OnReplace_009331e0.cpp
+@@ -1,97 +1,39 @@
+-// CAIStateGroup_MinionGuardReactToCriminal::OnReplace() -- when this guard is the village's assigned criminal
++// CAIStateGroup_MinionGuardReactToCriminal::OnReplace() -- another state group takes over: when the village waits for the answer of the hero that is this creature, it forgets the hero
+ // Leaf: ?OnReplace@CAIStateGroup_MinionGuardReactToCriminal@@UAEXXZ
+-// Plan phase 3 (2026-11-04), CVectorMap wave: the local CVectorMap / CKeyPairCompareLess / CArray / STLport stand-ins replaced by the shared engine/CVectorMap.h (Ego_r: CVectorMap<K,V,CompareType> derives CArray<pair<K,V> >, Compare +0x0C, Dirty +0x0D); map ends read through the inherited end(). Also: re-padded by-value maps +8.
+-// handler, clear the assignment.
+-// Retail: Fable.exe (TLC, VC7.1) function @ 0x009331E0, length 102 bytes (+ int3 padding). Vtable slot 10.
+-// Callees: CVectorMap::LowerBound @ 0x0040F020 (inlined GetInterface, type 0x23 = CTCVillager, bit 3 of the
+-// bitset dword at +0x24), GFGetPVillageInterface @ 0x007EE540 (__fastcall on the villager component),
+-// CBaseIntelligentPointer::GetPItem @ 0x00A01B50 on the village's intelligent pointer at +0xDC, then the
+-// village's setter @ 0x00933280 (`ret 4`, landed as "AssignTarget") with a null argument.
+-// Shape: nested ifs, no return value; the brain's creature is read into edi (the `this` register, dead after
+-// the last use) for the compare against the pointer item. The villager pointer is an uninitialised local
+-// filled by the inlined lookup (the miss path skips everything, `push esi` sits inside the hit branch).
+-// ---- shared AI state-group model (same shapes as the landed CAIStateGroup_* sources) ----
+-class CTCBase;
+-class CThing;
+-class CWorld;
+-class CThingAICreature;
+-
+-// A thing's component table: the presence bitset at +0x20 (tested inline, bit N of dword N/32) and the sorted
+-// {type, component} vector map at +0x44 searched with CVectorMap::LowerBound @ 0x0040F020 -- the inlined
+-// GetInterface<T>() shape of the landed AI bodies (hit path: lookup result; miss path: the never-written slot).
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x009331E0, length 102 bytes, slot 10 of the class table 0x0128B230. FableWin.pdb: ai_state_group_minion_guard_react_to_criminal.cpp, lines 244-257.
++// Callees: CVectorMap::LowerBound 0x0040F020 of the component map (interface 0x23, TCI_VILLAGE_MEMBER), CTCVillageMember::GetPVillage 0x007EE540, CBaseIntelligentPointer::GetPItem
++//   0x00A01B50 (GuardWarningHero, +0xDC of the village), CTCVillage::SetGuardWarningHero 0x00933280, which is written in the class (tc_village.hpp, line 246): this object holds a copy
++//   of it, and the row 0x00933280 is built from this file.
++#define FABLE_RETAIL_GUARD_CRIMINAL_UPDATE_PASS29
+ #define FABLE_RETAIL_CTHING_GETTC_EXPANDED
+-#include "engine/CThing.h"
+-#include "engine/CVectorMap.h"
+-typedef CVectorMap<ETCInterfaceType, CTCBase*, CKeyPairCompareLess<ETCInterfaceType, CTCBase*> > CInterfaceMap;
+-
+-class CBaseObject;
+-class CBaseObjectPointer;
++#define FABLE_RETAIL_CTHINGPHYSICAL
++#define FABLE_RETAIL_CTHINGCREATUREBASE
++#define FABLE_RETAIL_CTHINGAICREATURE
+ #define FABLE_RETAIL_CINTELLIGENTPOINTER
+-#include "engine/CIntelligentPointer.h"
+-
+-
+-// IS_THING_ALIVE(ptr): the pointer is set and the thing's dead bit (+0x91 bit 0) is clear (inlined).
+-inline bool IS_THING_ALIVE(const CIntelligentPointer<CThing>& p)
+-{
+-    if (p.Get() != 0) {
+-        if (!p.Get()->IsDead())
+-            return true;
+-    }
+-    return false;
+-}
+-
+-class CAIBrain { public:
+-    unsigned char _pad[0x18];
+-    CThing* PCreature;                          // +0x18
+-};
+-
+-class CAIStateGroupBase { public:
+-    virtual ~CAIStateGroupBase();               // slot 0
+-    virtual void v01(); virtual void v02(); virtual void v03(); virtual void v04(); virtual void v05();
+-    virtual void v06(); virtual void v07(); virtual void v08();
+-    virtual void Cleanup();                     // slot 9  (+0x24)
+-    virtual void OnReplace();                   // slot 10 (+0x28)
+-    virtual bool IsRunnable();                  // slot 11 (+0x2c)
+-    virtual void Update();                      // slot 12 (+0x30)
+-    virtual void v13();
+-    virtual long GetTimeToInitiate();           // slot 14 (+0x38)
+-    virtual void v15(); virtual void v16(); virtual void v17();
+-    CAIBrain* PBrain;                           // +0x04
+-    long ScriptAIPriority;                      // +0x08
+-    void* Name_PStringData;                     // +0x0c
+-    unsigned char Terminated;                   // +0x10
+-    unsigned char Priority;                     // +0x11
+-    unsigned char Enabled;                      // +0x12
+-    unsigned char _pad_0x13;
+-    CWorld* GetPWorld();                        // 0x008FCFC0 (PBrain->+0x1c->+0x24; manifest "CPlayer::GetCurrentMode" is propagated)
+-    unsigned long* GetPWorldSeed();             // 0x008FCFD0 (world random seed)
+-};
+-
+-long __fastcall GFGetCurrentFrame();            // 0x0049D870 (manifest "GFGetPreMainMemoryUsed" is propagated)
+-unsigned long __fastcall GFROR13(unsigned long value);   // 0x00497890
+-
+-struct CTCVillager;
+-class CTCVillage { public:
+-    unsigned char _pad[0xdc];
+-    CIntelligentPointer<CThing> PCriminalHandler;   // +0xdc the guard assigned to the current criminal
+-    void SetCriminalHandler(CThing* guard);     // 0x00933280
+-};
+-class CTCVillageMember { public: CTCVillage* GetPVillage() const; };   // 0x007EE540 (Ego_r.pdb CTCVillageMember::GetPVillage, const)
+-
+-struct CAIStateGroup_MinionGuardReactToCriminal : CAIStateGroupBase {
+-    CIntelligentPointer<CThing> PHero;              // +0x14
+-    virtual void OnReplace();
+-};
++#define FABLE_RETAIL_TRESPASSER_CREATURE_POINTER_OWNER_PASS32   // the scalar deleting destructor of CIntelligentPointer<CThingAICreature>, 0x004D6931, is built for size
++#define FABLE_RETAIL_CAISTATEGROUPBASE
++#define FABLE_RETAIL_CAISTATEGROUPBASE_MEMBERS
++#define FABLE_RETAIL_CAISTATEGROUPBASE_GETCREATURE
++#define FABLE_RETAIL_CAISTATEGROUP_MINIONGUARDREACTTOCRIMINAL_VIRTUAL_MODEL
++#define FABLE_RETAIL_CAIBRAIN_GETCREATURE
++#define FABLE_RETAIL_CTCVILLAGE
++#define FABLE_RETAIL_CINTELLIGENTPOINTER_ASSIGN
++#define FABLE_RETAIL_CTCVILLAGE_SETGUARDWARNINGHERO_BODY
++#include "engine/CThingAICreature.h"
++#include "engine/CThingPlayerCreature.h"
++#include "engine/CAIStateGroup_MinionGuardReactToCriminal.h"
++#include "engine/CAIBrain.h"
++#include "engine/CTCVillageMember.h"
++#include "engine/CTCVillage.h"
+ 
+ void CAIStateGroup_MinionGuardReactToCriminal::OnReplace()
+ {
+-    CTCVillager* villager;
+-    if (PBrain->PCreature->GetTC(TCI_VILLAGE_MEMBER, &villager)) {
+-        CTCVillage* village = ((CTCVillageMember*)villager)->GetPVillage();
+-        if (village != 0) {
+-            CThing* creature = PBrain->PCreature;
+-            if (village->PCriminalHandler.Get() == creature)
+-                village->SetCriminalHandler(0);
++    CTCVillageMember* member;
++    if (GetCreature().GetTC(&member)) {
++        CTCVillage* village = member->GetPVillage();
++        if (village) {
++            if (village->GetGuardWarningHero() == &GetCreature())
++                village->SetGuardWarningHero(0);
+         }
+     }
+-}
+\ No newline at end of file
++}
+diff --git a/rebuild/src/compiled/00/93/CAIStateGroupMinionReactToPlayerInteraction_Update_00930480.cpp b/rebuild/src/compiled/00/93/CAIStateGroupMinionReactToPlayerInteraction_Update_00930480.cpp
+index 0d08a56..3ef2f1a 100644
+--- a/rebuild/src/compiled/00/93/CAIStateGroupMinionReactToPlayerInteraction_Update_00930480.cpp
++++ b/rebuild/src/compiled/00/93/CAIStateGroupMinionReactToPlayerInteraction_Update_00930480.cpp
+@@ -75,6 +75,7 @@
+ #define FABLE_RETAIL_MINION_SINGLE_TARGET_PREDICATE_PASS29
+ #define FABLE_RETAIL_CMESSAGEEVENTMANAGER_ORIGINAL_LOCAL
+ #define FABLE_RETAIL_CMESSAGEEVENTFILTERS_PAYMENT
++#define FABLE_RETAIL_CMESSAGEEVENTFILTERS_TARGETTED_CTOR_DECL   // the constructor that takes the thing is only declared here: 0x006AF290
+ #define FABLE_RETAIL_MINION_GOSSIP_PREDICATES_PASS29
+ #define FABLE_RETAIL_CWORLD_MESSAGEEVENTMANAGER_CONST
+ #include "engine/EAIAction.h"
+diff --git a/rebuild/src/compiled/00/93/unattributed_AssignTarget00933280_00933280.cpp b/rebuild/src/compiled/00/93/unattributed_AssignTarget00933280_00933280.cpp
+index 4940080..f4e0e8e 100644
+--- a/rebuild/src/compiled/00/93/unattributed_AssignTarget00933280_00933280.cpp
++++ b/rebuild/src/compiled/00/93/unattributed_AssignTarget00933280_00933280.cpp
+@@ -1,39 +1,8 @@
+-// CClass_00933280::AssignTarget_00933280(CBaseObject*) -- routes the argument through a temporary CIntelligentPointer into the member pointer at +0xdc
+-// Retail: Fable.exe (TLC, VC7.1) function @ 0x00933280, oracle length 74 bytes.
+-// Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane (Wine + DDK
+-//        13.10.4035 cl.exe); generated for a repeated body shape, see the batch README.
+-//
+-// Retail bytes:  sub esp,8 ; push esi ; mov esi,ecx ; lea ecx,[esp+4] ; call CBaseIntelligentPointer::CBaseIntelligentPointer ; mov eax,[esp+10h] ; push eax ; lea ecx,[esp+8] ; mov dword ptr [esp+8],offset CIntelligentPointer::`vftable' ; call SetPItem ; lea ecx,[esp+4] ; call GetPItem ; push eax ; lea ecx,[esi+0xdc] ; call SetPItem ; lea ecx,[esp+4] ; call ~CBaseIntelligentPointer ; pop esi ; add esp,8 ; ret 4
+-// A stack CIntelligentPointer (8 bytes: vtable 0x0123E7E0 from rtti-vtables.tsv + item; constructed by the
+-// inlined default ctor over CBaseIntelligentPointer() @ 0x00A01B10) is pointed at the argument
+-// with SetPItem @ 0x00A01B90, read back with GetPItem @ 0x00A01B50 into the member pointer at
+-// +0xdc, and destroyed @ 0x00A01C10. The class comes from the manifest label when unique.
+-// One of 17 bodies of this shape.
+-class CBaseObject;
+-
+-struct CBaseIntelligentPointer {
+-    virtual void v00();
+-    CBaseObject* m_pItem;                  // +4 (an 8-byte temporary: `sub esp,8`)
+-    CBaseIntelligentPointer();             // 0x00A01B10
+-    virtual ~CBaseIntelligentPointer();            // 0x00A01C10
+-    CBaseObject* GetPItem() const;               // 0x00A01B50
+-    void SetPItem(CBaseObject* item);      // 0x00A01B90
+-};
+-
+-struct CIntelligentPointer : CBaseIntelligentPointer {
+-    virtual void v00();
+-    CIntelligentPointer() : CBaseIntelligentPointer() { }
+-};
+-
+-struct CClass_00933280 {
+-    unsigned char _pad[0xdc];
+-    CBaseIntelligentPointer m_target;      // +0xdc
+-    void AssignTarget_00933280(CBaseObject* thing);
+-};
+-
+-void CClass_00933280::AssignTarget_00933280(CBaseObject* thing)
+-{
+-    CIntelligentPointer pointer;
+-    pointer.SetPItem(thing);
+-    m_target.SetPItem(pointer.GetPItem());
+-}
+\ No newline at end of file
++// CTCVillage::SetGuardWarningHero(CThingAICreature*) -- the hero that a guard of the village warns; 0: none
++// Leaf: ?SetGuardWarningHero@CTCVillage@@QAEXPAVCThingAICreature@@@Z
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x00933280, length 74 bytes. Name: Ego_r.pdb, FableWin.pdb and Ego_d.pdb. It is written in the class (FableWin.pdb: tc_village.hpp, line 246;
++//   engine/CTCVillage.h), and only ai_state_group_minion_guard_react_to_criminal.cpp calls it, from 0x00932CB1 (Update, 0x00932B50) and 0x0093323D (OnReplace, 0x009331E0).
++// Callees: CBaseIntelligentPointer::CBaseIntelligentPointer 0x00A01B10, SetPItem 0x00A01B90, GetPItem 0x00A01B50, ~CBaseIntelligentPointer 0x00A01C10. The class table of the temporary is
++//   0x0123E7E0, CIntelligentPointer<CThingAICreature>; the member is GuardWarningHero, +0xDC.
++// The compiler writes this function in the file of OnReplace, which is included here and adds nothing of its own to this row.
++#include "../src/compiled/00/93/CAIStateGroupMinionGuardReactToCriminal_OnReplace_009331e0.cpp"
+diff --git a/rebuild/src/compiled/00/94/CAIStateGroupGoToPub_GetPaymentRequestReplyMessage_00947e20.cpp b/rebuild/src/compiled/00/94/CAIStateGroupGoToPub_GetPaymentRequestReplyMessage_00947e20.cpp
+index 20631a6..7e78ce1 100644
+--- a/rebuild/src/compiled/00/94/CAIStateGroupGoToPub_GetPaymentRequestReplyMessage_00947e20.cpp
++++ b/rebuild/src/compiled/00/94/CAIStateGroupGoToPub_GetPaymentRequestReplyMessage_00947e20.cpp
+@@ -44,6 +44,7 @@
+ #define FABLE_RETAIL_CMESSAGEEVENT
+ #define FABLE_RETAIL_CMESSAGEEVENTFILTERS
+ #define FABLE_RETAIL_CMESSAGEEVENTFILTERS_PAYMENT
++#define FABLE_RETAIL_CMESSAGEEVENTFILTERS_TARGETTED_CTOR_DECL   // the constructor that takes the thing is only declared here: 0x006AF290
+ #define FABLE_RETAIL_MINION_GOSSIP_PREDICATES_PASS29            // filters IsOfType / IsOriginatedByThing: operator() declared only (0x006AF1C0 / 0x006AF200)
+ #define FABLE_RETAIL_MINION_SINGLE_TARGET_PREDICATE_PASS29     // filter IsTargettedAtThing: operator() declared only (0x006AF1E0)
+ #define FABLE_RETAIL_CMESSAGEEVENTFILTERS_ORIGINATED_CTOR_DECL  // the IsOriginatedByThing ctor declared only (strong home 0x006AF2B0)
+diff --git a/rebuild/src/compiled/00/96/CAIStateGroupBase_WaitForMessageEvent_00969760.cpp b/rebuild/src/compiled/00/96/CAIStateGroupBase_WaitForMessageEvent_00969760.cpp
+index 947a273..6b8f0ed 100644
+--- a/rebuild/src/compiled/00/96/CAIStateGroupBase_WaitForMessageEvent_00969760.cpp
++++ b/rebuild/src/compiled/00/96/CAIStateGroupBase_WaitForMessageEvent_00969760.cpp
+@@ -1,64 +1,33 @@
+-// CAIStateGroupBase::WaitForMessageEvent(long waitMode, const CFilter_Bind2& filter, const CMessageEvent** event) -- AI state-group coroutine helper: poll the world's message-event manager for the most recent message passing a Bind2<IsOfType, CanBeSeenOrHeard> filter, yielding a frame between polls
+-// Leaf: WaitForMessageEvent
+-// Retail: Fable.exe (TLC, VC7.1) function @ 0x00969760, length 120 bytes (ret 0Ch).
+-// Callees: CAIStateGroupBase::IsStopping @ 0x008FD010, CAIStateGroupBase::GetPWorld @ 0x008FCFA0 (landed names),
+-// CMessageEventManager::FindMostRecentMessage<CFilter_Bind2> @ 0x008D46D0; virtual slot 2 (+8) of the brain at +4
+-// (the coroutine yield).
+-// Label correction: the manifest's "CCOE_AltarEvil::Main" is propagated over byte-identical bodies; this is a
+-// CAIStateGroupBase template helper instantiated per filter type (0x0091A670 is the twin for the other filter).
+-// Caller: 0x009683D8.
+-// Shape: returns 1 when the state group is stopping (checked on entry and after every yield), 2 when a message was
+-// found (the result is stored through the out pointer before the null test), and 4 once a single poll failed unless
+-// waitMode is 1 (wait forever: `cmp ebp,1 ; mov eax,4 ; je loop` -- a result local set to 4 at the bottom of the
+-// do/while body, the 2 and 1 cases `break` out with their own value; returning the constants directly puts the
+-// `mov eax,4` after the branch). The world's message manager (+0x60) is read into a
+-// local before the filter is pushed (the chained call pushes the argument first).
++// CAIStateGroupBase::AIAction_WaitForMessageCallback<CFilter_Bind2<CMessageEventFilter_IsOfType, CMessageEventFilter_IsTargettedAtThing> >(EAIActionRepeat, const TFilter&,
++//   const CMessageEvent**) -- look for the newest message that the filter takes; without one the brain waits a frame, and the look is repeated only when asked for
++// Leaf: ??$AIAction_WaitForMessageCallback@V?$CFilter_Bind2@VCMessageEventFilter_IsOfType@@VCMessageEventFilter_IsTargettedAtThing@@@@@CAIStateGroupBase@@IAE?AW4EAIActionReturn@@W4EAIActionRepeat@@ABV?$CFilter_Bind2@VCMessageEventFilter_IsOfType@@VCMessageEventFilter_IsTargettedAtThing@@@@PAPBVCMessageEvent@@@Z
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x00969760, length 120 bytes, `ret 0Ch`. Name: Ego_r.pdb and FableWin.pdb. The only caller is 0x009683D8, CAIStateGroup_TavernKeeper::
++//   GetPaymentRequest; 0x0091A670 is the same template with three filters.
++// Callees: CAIStateGroupBase::IsStopping 0x008FD010 (twice), CAIStateGroupBase::PeekWorld 0x008FCFA0, CMessageEventManager::FindMostRecentMessage with the bound pair of filters
++//   0x008D46D0, slot 2 of the brain's class table.
++// Shape: the message is stored through the pointer before it is tested; 4 (in progress) is the answer after one look, unless the repeat is ACTION_REPEAT_UNTIL_FINISHED.
++#define FABLE_RETAIL_BASE_OBJECT
++#define FABLE_RETAIL_CMESSAGEEVENT
++#define FABLE_RETAIL_CMESSAGEEVENTFILTERS
++#define FABLE_RETAIL_CMESSAGEEVENTFILTERS_PAYMENT
++#define FABLE_RETAIL_CAISTATEGROUPBASE
++#define FABLE_RETAIL_CAISTATEGROUPBASE_MEMBERS
++#define FABLE_RETAIL_CWORLD
++#define FABLE_RETAIL_CWORLD_MESSAGEEVENTMANAGER
++#define FABLE_RETAIL_CWORLD_MESSAGEEVENTMANAGER_CONST
++#define FABLE_RETAIL_CAISTATEGROUPBASE_WAITMESSAGE
++#define FABLE_RETAIL_CAISTATEGROUPBASE_WAITMESSAGE_BODY
++#define FABLE_RETAIL_CAIBRAIN_SUSPENDABLE_BASE
++#define FABLE_RETAIL_CAISTATEGROUPBASE_PEEK
++#define FABLE_RETAIL_CMESSAGEEVENTMANAGER_FINDRECENT_DECL
++#include "engine/EAIAction.h"
+ class CMessageEvent;
+-struct CFilter_Bind2;                                  // the bound message filter, passed by address
+-class CMessageEventManager { public:
+-    const CMessageEvent* FindMostRecentMessage(const CFilter_Bind2& filter) const;   // 0x008D46D0 (PDB: a const template member returning const CMessageEvent*)
+-};
+-class CWorld { public:
+-    unsigned char         _pad[0x60];
+-    CMessageEventManager* MessageEventManager; // +0x60
+-};
+-struct CBrain {
+-    virtual void v00();
+-    virtual void v01();
+-    virtual bool SuspendSuspendableProcess();                     // slot 2 (+8) 0x00A44840 ?SuspendSuspendableProcess@CSuspendableProcessMicrothread@@UAE_NXZ (Ego_r.pdb + FableWin.pdb, inherited; was the stand-in Yield; name-fix 2026-11-12)
+-};
++#include "engine/CAIStateGroupBase.h"
++#include "engine/CAIBrain.h"
++#include "engine/CMessageEventFilters.h"
++#include "engine/CMessageEventManager.h"
++#include "engine/CFilter_Bind2.h"
++#include "engine/CWorld.h"
+ 
+-class CAIStateGroupBase {
+-public:
+-    void*   __vftable;                        // +0x00
+-    CBrain* PBrain;                           // +0x04
+-protected:
+-    bool IsStopping() const;                        // 0x008FD010 (Ego_r.pdb protected const)
+-public:
+-protected:
+-    const CWorld& PeekWorld() const;    // 0x008FCFA0 (PBrain->+0x1c->+0x24)
+-public:
+-    long WaitForMessageEvent(long waitMode, const CFilter_Bind2& filter, const CMessageEvent** event);
+-};
+-
+-long CAIStateGroupBase::WaitForMessageEvent(long waitMode, const CFilter_Bind2& filter, const CMessageEvent** event)
+-{
+-    if (IsStopping())
+-        return 1;
+-    long result;
+-    do {
+-        CMessageEventManager* manager = PeekWorld().MessageEventManager;
+-        *event = manager->FindMostRecentMessage(filter);
+-        if (*event) {
+-            result = 2;
+-            break;
+-        }
+-        PBrain->SuspendSuspendableProcess();
+-        if (IsStopping()) {
+-            result = 1;
+-            break;
+-        }
+-        result = 4;
+-    } while (waitMode == 1);
+-    return result;
+-}
+\ No newline at end of file
++// The body is the header's (FABLE_RETAIL_CAISTATEGROUPBASE_WAITMESSAGE_BODY); the explicit instantiation emits this filter's COMDAT.
++template EAIActionReturn CAIStateGroupBase::AIAction_WaitForMessageCallback<CFilter_Bind2<CMessageEventFilter_IsOfType,CMessageEventFilter_IsTargettedAtThing> >(EAIActionRepeat,const CFilter_Bind2<CMessageEventFilter_IsOfType,CMessageEventFilter_IsTargettedAtThing>&,const CMessageEvent**);
+diff --git a/rebuild/src/compiled/00/96/CAIStateGroupScreamerPursueTarget_Update_0096df50.cpp b/rebuild/src/compiled/00/96/CAIStateGroupScreamerPursueTarget_Update_0096df50.cpp
+index 4c1ff7e..bb86677 100644
+--- a/rebuild/src/compiled/00/96/CAIStateGroupScreamerPursueTarget_Update_0096df50.cpp
++++ b/rebuild/src/compiled/00/96/CAIStateGroupScreamerPursueTarget_Update_0096df50.cpp
+@@ -35,6 +35,7 @@
+ #define FABLE_RETAIL_CMESSAGEEVENT
+ #define FABLE_RETAIL_CMESSAGEEVENTFILTERS
+ #define FABLE_RETAIL_CMESSAGEEVENTFILTERS_PAYMENT
++#define FABLE_RETAIL_CMESSAGEEVENTFILTERS_TARGETTED_CTOR_DECL   // the constructor that takes the thing is only declared here: 0x006AF290
+ #define FABLE_RETAIL_CMESSAGEEVENTMANAGER_FINDRECENT_DECL
+ #define FABLE_RETAIL_CPLAYERMANAGER
+ #define FABLE_RETAIL_PLAYER
+diff --git a/rebuild/src/compiled/00/96/CAIStateGroupTavernKeeper_GetPaymentCancelledMessage_00968510.cpp b/rebuild/src/compiled/00/96/CAIStateGroupTavernKeeper_GetPaymentCancelledMessage_00968510.cpp
+index f8c3a1d..1223ca2 100644
+--- a/rebuild/src/compiled/00/96/CAIStateGroupTavernKeeper_GetPaymentCancelledMessage_00968510.cpp
++++ b/rebuild/src/compiled/00/96/CAIStateGroupTavernKeeper_GetPaymentCancelledMessage_00968510.cpp
+@@ -34,6 +34,7 @@
+ #define FABLE_RETAIL_CMESSAGEEVENT
+ #define FABLE_RETAIL_CMESSAGEEVENTFILTERS
+ #define FABLE_RETAIL_CMESSAGEEVENTFILTERS_PAYMENT
++#define FABLE_RETAIL_CMESSAGEEVENTFILTERS_TARGETTED_CTOR_DECL   // the constructor that takes the thing is only declared here: 0x006AF290
+ #define FABLE_RETAIL_MINION_GOSSIP_PREDICATES_PASS29            // filters IsOfType / IsOriginatedByThing: operator() declared only (0x006AF1C0 / 0x006AF200)
+ #define FABLE_RETAIL_MINION_SINGLE_TARGET_PREDICATE_PASS29     // filter IsTargettedAtThing: operator() declared only (0x006AF1E0)
+ #define FABLE_RETAIL_CMESSAGEEVENTMANAGER_REMOVE
+diff --git a/rebuild/src/compiled/00/96/CAIStateGroupTavernKeeper_GetPaymentFinishedMessage_00968460.cpp b/rebuild/src/compiled/00/96/CAIStateGroupTavernKeeper_GetPaymentFinishedMessage_00968460.cpp
+index efdac4b..eefc054 100644
+--- a/rebuild/src/compiled/00/96/CAIStateGroupTavernKeeper_GetPaymentFinishedMessage_00968460.cpp
++++ b/rebuild/src/compiled/00/96/CAIStateGroupTavernKeeper_GetPaymentFinishedMessage_00968460.cpp
+@@ -34,6 +34,7 @@
+ #define FABLE_RETAIL_CMESSAGEEVENT
+ #define FABLE_RETAIL_CMESSAGEEVENTFILTERS
+ #define FABLE_RETAIL_CMESSAGEEVENTFILTERS_PAYMENT
++#define FABLE_RETAIL_CMESSAGEEVENTFILTERS_TARGETTED_CTOR_DECL   // the constructor that takes the thing is only declared here: 0x006AF290
+ #define FABLE_RETAIL_MINION_GOSSIP_PREDICATES_PASS29            // filters IsOfType / IsOriginatedByThing: operator() declared only (0x006AF1C0 / 0x006AF200)
+ #define FABLE_RETAIL_MINION_SINGLE_TARGET_PREDICATE_PASS29     // filter IsTargettedAtThing: operator() declared only (0x006AF1E0)
+ #define FABLE_RETAIL_CMESSAGEEVENTMANAGER_REMOVE
 diff --git a/rebuild/src/compiled/00/96/CAIStateGroupTavernKeeper_GetPaymentRequest_009683a0.cpp b/rebuild/src/compiled/00/96/CAIStateGroupTavernKeeper_GetPaymentRequest_009683a0.cpp
 index 1fa45e1..843ed83 100644
 --- a/rebuild/src/compiled/00/96/CAIStateGroupTavernKeeper_GetPaymentRequest_009683a0.cpp
@@ -1239,107 +1710,6 @@ index 1fa45e1..843ed83 100644
 -}
 \ No newline at end of file
 +}
-diff --git a/rebuild/src/compiled/00/96/CAIStateGroupBase_WaitForMessageEvent_00969760.cpp b/rebuild/src/compiled/00/96/CAIStateGroupBase_WaitForMessageEvent_00969760.cpp
-index 947a273..6b8f0ed 100644
---- a/rebuild/src/compiled/00/96/CAIStateGroupBase_WaitForMessageEvent_00969760.cpp
-+++ b/rebuild/src/compiled/00/96/CAIStateGroupBase_WaitForMessageEvent_00969760.cpp
-@@ -1,64 +1,33 @@
--// CAIStateGroupBase::WaitForMessageEvent(long waitMode, const CFilter_Bind2& filter, const CMessageEvent** event) -- AI state-group coroutine helper: poll the world's message-event manager for the most recent message passing a Bind2<IsOfType, CanBeSeenOrHeard> filter, yielding a frame between polls
--// Leaf: WaitForMessageEvent
--// Retail: Fable.exe (TLC, VC7.1) function @ 0x00969760, length 120 bytes (ret 0Ch).
--// Callees: CAIStateGroupBase::IsStopping @ 0x008FD010, CAIStateGroupBase::GetPWorld @ 0x008FCFA0 (landed names),
--// CMessageEventManager::FindMostRecentMessage<CFilter_Bind2> @ 0x008D46D0; virtual slot 2 (+8) of the brain at +4
--// (the coroutine yield).
--// Label correction: the manifest's "CCOE_AltarEvil::Main" is propagated over byte-identical bodies; this is a
--// CAIStateGroupBase template helper instantiated per filter type (0x0091A670 is the twin for the other filter).
--// Caller: 0x009683D8.
--// Shape: returns 1 when the state group is stopping (checked on entry and after every yield), 2 when a message was
--// found (the result is stored through the out pointer before the null test), and 4 once a single poll failed unless
--// waitMode is 1 (wait forever: `cmp ebp,1 ; mov eax,4 ; je loop` -- a result local set to 4 at the bottom of the
--// do/while body, the 2 and 1 cases `break` out with their own value; returning the constants directly puts the
--// `mov eax,4` after the branch). The world's message manager (+0x60) is read into a
--// local before the filter is pushed (the chained call pushes the argument first).
-+// CAIStateGroupBase::AIAction_WaitForMessageCallback<CFilter_Bind2<CMessageEventFilter_IsOfType, CMessageEventFilter_IsTargettedAtThing> >(EAIActionRepeat, const TFilter&,
-+//   const CMessageEvent**) -- look for the newest message that the filter takes; without one the brain waits a frame, and the look is repeated only when asked for
-+// Leaf: ??$AIAction_WaitForMessageCallback@V?$CFilter_Bind2@VCMessageEventFilter_IsOfType@@VCMessageEventFilter_IsTargettedAtThing@@@@@CAIStateGroupBase@@IAE?AW4EAIActionReturn@@W4EAIActionRepeat@@ABV?$CFilter_Bind2@VCMessageEventFilter_IsOfType@@VCMessageEventFilter_IsTargettedAtThing@@@@PAPBVCMessageEvent@@@Z
-+// Retail: Fable.exe (TLC, VC7.1) function @ 0x00969760, length 120 bytes, `ret 0Ch`. Name: Ego_r.pdb and FableWin.pdb. The only caller is 0x009683D8, CAIStateGroup_TavernKeeper::
-+//   GetPaymentRequest; 0x0091A670 is the same template with three filters.
-+// Callees: CAIStateGroupBase::IsStopping 0x008FD010 (twice), CAIStateGroupBase::PeekWorld 0x008FCFA0, CMessageEventManager::FindMostRecentMessage with the bound pair of filters
-+//   0x008D46D0, slot 2 of the brain's class table.
-+// Shape: the message is stored through the pointer before it is tested; 4 (in progress) is the answer after one look, unless the repeat is ACTION_REPEAT_UNTIL_FINISHED.
-+#define FABLE_RETAIL_BASE_OBJECT
-+#define FABLE_RETAIL_CMESSAGEEVENT
-+#define FABLE_RETAIL_CMESSAGEEVENTFILTERS
-+#define FABLE_RETAIL_CMESSAGEEVENTFILTERS_PAYMENT
-+#define FABLE_RETAIL_CAISTATEGROUPBASE
-+#define FABLE_RETAIL_CAISTATEGROUPBASE_MEMBERS
-+#define FABLE_RETAIL_CWORLD
-+#define FABLE_RETAIL_CWORLD_MESSAGEEVENTMANAGER
-+#define FABLE_RETAIL_CWORLD_MESSAGEEVENTMANAGER_CONST
-+#define FABLE_RETAIL_CAISTATEGROUPBASE_WAITMESSAGE
-+#define FABLE_RETAIL_CAISTATEGROUPBASE_WAITMESSAGE_BODY
-+#define FABLE_RETAIL_CAIBRAIN_SUSPENDABLE_BASE
-+#define FABLE_RETAIL_CAISTATEGROUPBASE_PEEK
-+#define FABLE_RETAIL_CMESSAGEEVENTMANAGER_FINDRECENT_DECL
-+#include "engine/EAIAction.h"
- class CMessageEvent;
--struct CFilter_Bind2;                                  // the bound message filter, passed by address
--class CMessageEventManager { public:
--    const CMessageEvent* FindMostRecentMessage(const CFilter_Bind2& filter) const;   // 0x008D46D0 (PDB: a const template member returning const CMessageEvent*)
--};
--class CWorld { public:
--    unsigned char         _pad[0x60];
--    CMessageEventManager* MessageEventManager; // +0x60
--};
--struct CBrain {
--    virtual void v00();
--    virtual void v01();
--    virtual bool SuspendSuspendableProcess();                     // slot 2 (+8) 0x00A44840 ?SuspendSuspendableProcess@CSuspendableProcessMicrothread@@UAE_NXZ (Ego_r.pdb + FableWin.pdb, inherited; was the stand-in Yield; name-fix 2026-11-12)
--};
-+#include "engine/CAIStateGroupBase.h"
-+#include "engine/CAIBrain.h"
-+#include "engine/CMessageEventFilters.h"
-+#include "engine/CMessageEventManager.h"
-+#include "engine/CFilter_Bind2.h"
-+#include "engine/CWorld.h"
- 
--class CAIStateGroupBase {
--public:
--    void*   __vftable;                        // +0x00
--    CBrain* PBrain;                           // +0x04
--protected:
--    bool IsStopping() const;                        // 0x008FD010 (Ego_r.pdb protected const)
--public:
--protected:
--    const CWorld& PeekWorld() const;    // 0x008FCFA0 (PBrain->+0x1c->+0x24)
--public:
--    long WaitForMessageEvent(long waitMode, const CFilter_Bind2& filter, const CMessageEvent** event);
--};
--
--long CAIStateGroupBase::WaitForMessageEvent(long waitMode, const CFilter_Bind2& filter, const CMessageEvent** event)
--{
--    if (IsStopping())
--        return 1;
--    long result;
--    do {
--        CMessageEventManager* manager = PeekWorld().MessageEventManager;
--        *event = manager->FindMostRecentMessage(filter);
--        if (*event) {
--            result = 2;
--            break;
--        }
--        PBrain->SuspendSuspendableProcess();
--        if (IsStopping()) {
--            result = 1;
--            break;
--        }
--        result = 4;
--    } while (waitMode == 1);
--    return result;
--}
-\ No newline at end of file
-+// The body is the header's (FABLE_RETAIL_CAISTATEGROUPBASE_WAITMESSAGE_BODY); the explicit instantiation emits this filter's COMDAT.
-+template EAIActionReturn CAIStateGroupBase::AIAction_WaitForMessageCallback<CFilter_Bind2<CMessageEventFilter_IsOfType,CMessageEventFilter_IsTargettedAtThing> >(EAIActionRepeat,const CFilter_Bind2<CMessageEventFilter_IsOfType,CMessageEventFilter_IsTargettedAtThing>&,const CMessageEvent**);
 diff --git a/rebuild/src/compiled/00/da/NScriptCQMinionClifftopChaseScriptCBalverineFightingGuard_Main_00da6d50.cpp b/rebuild/src/compiled/00/da/NScriptCQMinionClifftopChaseScriptCBalverineFightingGuard_Main_00da6d50.cpp
 index 8f6c06d..c0a5fe1 100644
 --- a/rebuild/src/compiled/00/da/NScriptCQMinionClifftopChaseScriptCBalverineFightingGuard_Main_00da6d50.cpp
@@ -1819,298 +2189,6 @@ index 44b8df3..e4a317c 100644
          Game->NewScriptFrame();
          if (IsActiveThreadTerminating())
              return;
-diff --git a/rebuild/src/compiled/00/91/CAIStateGroupBuyFromSeller_GetSellersReply_00919a70.cpp b/rebuild/src/compiled/00/91/CAIStateGroupBuyFromSeller_GetSellersReply_00919a70.cpp
-index f797c84..3805bad 100644
---- a/rebuild/src/compiled/00/91/CAIStateGroupBuyFromSeller_GetSellersReply_00919a70.cpp
-+++ b/rebuild/src/compiled/00/91/CAIStateGroupBuyFromSeller_GetSellersReply_00919a70.cpp
-@@ -26,6 +26,19 @@
- #define FABLE_RETAIL_FILTER_BIND3_FUNCTION
- #define FABLE_RETAIL_CMESSAGEEVENTFILTERS
- #define FABLE_RETAIL_CMESSAGEEVENTFILTERS_PAYMENT
-+#define FABLE_RETAIL_CMESSAGEEVENTFILTERS_TARGETTED_CTOR_DECL   // the two constructors that take a thing are only declared here: 0x006AF290
-+#define FABLE_RETAIL_CMESSAGEEVENTFILTERS_ORIGINATED_CTOR_DECL   // and 0x006AF2B0
-+// AIAction_WaitForMessageCallback with these three filters, 0x0091A670, and the FindMostRecentMessage it calls, 0x0091A5B0, stand next to this function in Fable.exe. With the two
-+// bodies in view the compiler gives pevent a place of its own and takes the registers of Fable.exe; with declarations only it puts pevent into the place of the parameter
-+#define FABLE_RETAIL_CAISTATEGROUPBASE_WAITMESSAGE_BODY
-+#define FABLE_RETAIL_CAIBRAIN_SUSPENDABLE_BASE
-+#define FABLE_RETAIL_CAISTATEGROUPBASE_PEEK
-+#define FABLE_RETAIL_CWORLD_MESSAGEEVENTMANAGER
-+#define FABLE_RETAIL_CWORLD_MESSAGEEVENTMANAGER_CONST
-+#define FABLE_RETAIL_CMESSAGEEVENTMANAGER_FINDRECENT_DECL
-+#define FABLE_RETAIL_CMESSAGEEVENTMANAGER_FINDRECENT_OUTOFLINE
-+#define FABLE_RETAIL_MINION_GOSSIP_PREDICATES_PASS29          // operator() of the filters IsOfType and IsOriginatedByThing: declared only
-+#define FABLE_RETAIL_MINION_SINGLE_TARGET_PREDICATE_PASS29    // operator() of the filter IsTargettedAtThing: declared only
- class CMessageEvent;
- #include "engine/EAIAction.h"
- #include "engine/EMessageEventType.h"
-@@ -44,6 +57,7 @@ class CMessageEvent;
- 
- #include "engine/CFilter_Bind3.h"
- #include "engine/CMessageEventFilters.h"
-+#include "engine/CMessageEventManager.h"
- 
- const CMessageEvent* CAIStateGroup_BuyFromSeller::GetSellersReply(const CThingCreatureBase* seller)
- {
-diff --git a/rebuild/src/compiled/00/92/CAIStateGroupApprenticeHero_PracticeAgainstApprentice_0092a3f0.cpp b/rebuild/src/compiled/00/92/CAIStateGroupApprenticeHero_PracticeAgainstApprentice_0092a3f0.cpp
-index d3d2e1a..e24d095 100644
---- a/rebuild/src/compiled/00/92/CAIStateGroupApprenticeHero_PracticeAgainstApprentice_0092a3f0.cpp
-+++ b/rebuild/src/compiled/00/92/CAIStateGroupApprenticeHero_PracticeAgainstApprentice_0092a3f0.cpp
-@@ -37,6 +37,7 @@
- #define FABLE_RETAIL_CMESSAGEEVENTMANAGER_FINDRECENT
- #define FABLE_RETAIL_CMESSAGEEVENTFILTERS
- #define FABLE_RETAIL_CMESSAGEEVENTFILTERS_PAYMENT
-+#define FABLE_RETAIL_CMESSAGEEVENTFILTERS_TARGETTED_CTOR_DECL   // the constructor that takes the thing is only declared here: 0x006AF290
- #define FABLE_RETAIL_CMESSAGEEVENT
- #define FABLE_RETAIL_FILTER_BIND3_FUNCTION
- #include "fable_string.h"
-diff --git a/rebuild/src/compiled/00/93/CAIStateGroupMinionReactToPlayerInteraction_Update_00930480.cpp b/rebuild/src/compiled/00/93/CAIStateGroupMinionReactToPlayerInteraction_Update_00930480.cpp
-index 0d08a56..3ef2f1a 100644
---- a/rebuild/src/compiled/00/93/CAIStateGroupMinionReactToPlayerInteraction_Update_00930480.cpp
-+++ b/rebuild/src/compiled/00/93/CAIStateGroupMinionReactToPlayerInteraction_Update_00930480.cpp
-@@ -75,6 +75,7 @@
- #define FABLE_RETAIL_MINION_SINGLE_TARGET_PREDICATE_PASS29
- #define FABLE_RETAIL_CMESSAGEEVENTMANAGER_ORIGINAL_LOCAL
- #define FABLE_RETAIL_CMESSAGEEVENTFILTERS_PAYMENT
-+#define FABLE_RETAIL_CMESSAGEEVENTFILTERS_TARGETTED_CTOR_DECL   // the constructor that takes the thing is only declared here: 0x006AF290
- #define FABLE_RETAIL_MINION_GOSSIP_PREDICATES_PASS29
- #define FABLE_RETAIL_CWORLD_MESSAGEEVENTMANAGER_CONST
- #include "engine/EAIAction.h"
-diff --git a/rebuild/src/compiled/00/94/CAIStateGroupGoToPub_GetPaymentRequestReplyMessage_00947e20.cpp b/rebuild/src/compiled/00/94/CAIStateGroupGoToPub_GetPaymentRequestReplyMessage_00947e20.cpp
-index 20631a6..7e78ce1 100644
---- a/rebuild/src/compiled/00/94/CAIStateGroupGoToPub_GetPaymentRequestReplyMessage_00947e20.cpp
-+++ b/rebuild/src/compiled/00/94/CAIStateGroupGoToPub_GetPaymentRequestReplyMessage_00947e20.cpp
-@@ -44,6 +44,7 @@
- #define FABLE_RETAIL_CMESSAGEEVENT
- #define FABLE_RETAIL_CMESSAGEEVENTFILTERS
- #define FABLE_RETAIL_CMESSAGEEVENTFILTERS_PAYMENT
-+#define FABLE_RETAIL_CMESSAGEEVENTFILTERS_TARGETTED_CTOR_DECL   // the constructor that takes the thing is only declared here: 0x006AF290
- #define FABLE_RETAIL_MINION_GOSSIP_PREDICATES_PASS29            // filters IsOfType / IsOriginatedByThing: operator() declared only (0x006AF1C0 / 0x006AF200)
- #define FABLE_RETAIL_MINION_SINGLE_TARGET_PREDICATE_PASS29     // filter IsTargettedAtThing: operator() declared only (0x006AF1E0)
- #define FABLE_RETAIL_CMESSAGEEVENTFILTERS_ORIGINATED_CTOR_DECL  // the IsOriginatedByThing ctor declared only (strong home 0x006AF2B0)
-diff --git a/rebuild/src/compiled/00/96/CAIStateGroupTavernKeeper_GetPaymentFinishedMessage_00968460.cpp b/rebuild/src/compiled/00/96/CAIStateGroupTavernKeeper_GetPaymentFinishedMessage_00968460.cpp
-index efdac4b..eefc054 100644
---- a/rebuild/src/compiled/00/96/CAIStateGroupTavernKeeper_GetPaymentFinishedMessage_00968460.cpp
-+++ b/rebuild/src/compiled/00/96/CAIStateGroupTavernKeeper_GetPaymentFinishedMessage_00968460.cpp
-@@ -34,6 +34,7 @@
- #define FABLE_RETAIL_CMESSAGEEVENT
- #define FABLE_RETAIL_CMESSAGEEVENTFILTERS
- #define FABLE_RETAIL_CMESSAGEEVENTFILTERS_PAYMENT
-+#define FABLE_RETAIL_CMESSAGEEVENTFILTERS_TARGETTED_CTOR_DECL   // the constructor that takes the thing is only declared here: 0x006AF290
- #define FABLE_RETAIL_MINION_GOSSIP_PREDICATES_PASS29            // filters IsOfType / IsOriginatedByThing: operator() declared only (0x006AF1C0 / 0x006AF200)
- #define FABLE_RETAIL_MINION_SINGLE_TARGET_PREDICATE_PASS29     // filter IsTargettedAtThing: operator() declared only (0x006AF1E0)
- #define FABLE_RETAIL_CMESSAGEEVENTMANAGER_REMOVE
-diff --git a/rebuild/src/compiled/00/96/CAIStateGroupTavernKeeper_GetPaymentCancelledMessage_00968510.cpp b/rebuild/src/compiled/00/96/CAIStateGroupTavernKeeper_GetPaymentCancelledMessage_00968510.cpp
-index f8c3a1d..1223ca2 100644
---- a/rebuild/src/compiled/00/96/CAIStateGroupTavernKeeper_GetPaymentCancelledMessage_00968510.cpp
-+++ b/rebuild/src/compiled/00/96/CAIStateGroupTavernKeeper_GetPaymentCancelledMessage_00968510.cpp
-@@ -34,6 +34,7 @@
- #define FABLE_RETAIL_CMESSAGEEVENT
- #define FABLE_RETAIL_CMESSAGEEVENTFILTERS
- #define FABLE_RETAIL_CMESSAGEEVENTFILTERS_PAYMENT
-+#define FABLE_RETAIL_CMESSAGEEVENTFILTERS_TARGETTED_CTOR_DECL   // the constructor that takes the thing is only declared here: 0x006AF290
- #define FABLE_RETAIL_MINION_GOSSIP_PREDICATES_PASS29            // filters IsOfType / IsOriginatedByThing: operator() declared only (0x006AF1C0 / 0x006AF200)
- #define FABLE_RETAIL_MINION_SINGLE_TARGET_PREDICATE_PASS29     // filter IsTargettedAtThing: operator() declared only (0x006AF1E0)
- #define FABLE_RETAIL_CMESSAGEEVENTMANAGER_REMOVE
-diff --git a/rebuild/src/compiled/00/96/CAIStateGroupScreamerPursueTarget_Update_0096df50.cpp b/rebuild/src/compiled/00/96/CAIStateGroupScreamerPursueTarget_Update_0096df50.cpp
-index 4c1ff7e..bb86677 100644
---- a/rebuild/src/compiled/00/96/CAIStateGroupScreamerPursueTarget_Update_0096df50.cpp
-+++ b/rebuild/src/compiled/00/96/CAIStateGroupScreamerPursueTarget_Update_0096df50.cpp
-@@ -35,6 +35,7 @@
- #define FABLE_RETAIL_CMESSAGEEVENT
- #define FABLE_RETAIL_CMESSAGEEVENTFILTERS
- #define FABLE_RETAIL_CMESSAGEEVENTFILTERS_PAYMENT
-+#define FABLE_RETAIL_CMESSAGEEVENTFILTERS_TARGETTED_CTOR_DECL   // the constructor that takes the thing is only declared here: 0x006AF290
- #define FABLE_RETAIL_CMESSAGEEVENTMANAGER_FINDRECENT_DECL
- #define FABLE_RETAIL_CPLAYERMANAGER
- #define FABLE_RETAIL_PLAYER
-
-diff --git a/rebuild/src/compiled/00/93/unattributed_AssignTarget00933280_00933280.cpp b/rebuild/src/compiled/00/93/unattributed_AssignTarget00933280_00933280.cpp
-index 4940080..f4e0e8e 100644
---- a/rebuild/src/compiled/00/93/unattributed_AssignTarget00933280_00933280.cpp
-+++ b/rebuild/src/compiled/00/93/unattributed_AssignTarget00933280_00933280.cpp
-@@ -1,39 +1,8 @@
--// CClass_00933280::AssignTarget_00933280(CBaseObject*) -- routes the argument through a temporary CIntelligentPointer into the member pointer at +0xdc
--// Retail: Fable.exe (TLC, VC7.1) function @ 0x00933280, oracle length 74 bytes.
--// Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane (Wine + DDK
--//        13.10.4035 cl.exe); generated for a repeated body shape, see the batch README.
--//
--// Retail bytes:  sub esp,8 ; push esi ; mov esi,ecx ; lea ecx,[esp+4] ; call CBaseIntelligentPointer::CBaseIntelligentPointer ; mov eax,[esp+10h] ; push eax ; lea ecx,[esp+8] ; mov dword ptr [esp+8],offset CIntelligentPointer::`vftable' ; call SetPItem ; lea ecx,[esp+4] ; call GetPItem ; push eax ; lea ecx,[esi+0xdc] ; call SetPItem ; lea ecx,[esp+4] ; call ~CBaseIntelligentPointer ; pop esi ; add esp,8 ; ret 4
--// A stack CIntelligentPointer (8 bytes: vtable 0x0123E7E0 from rtti-vtables.tsv + item; constructed by the
--// inlined default ctor over CBaseIntelligentPointer() @ 0x00A01B10) is pointed at the argument
--// with SetPItem @ 0x00A01B90, read back with GetPItem @ 0x00A01B50 into the member pointer at
--// +0xdc, and destroyed @ 0x00A01C10. The class comes from the manifest label when unique.
--// One of 17 bodies of this shape.
--class CBaseObject;
--
--struct CBaseIntelligentPointer {
--    virtual void v00();
--    CBaseObject* m_pItem;                  // +4 (an 8-byte temporary: `sub esp,8`)
--    CBaseIntelligentPointer();             // 0x00A01B10
--    virtual ~CBaseIntelligentPointer();            // 0x00A01C10
--    CBaseObject* GetPItem() const;               // 0x00A01B50
--    void SetPItem(CBaseObject* item);      // 0x00A01B90
--};
--
--struct CIntelligentPointer : CBaseIntelligentPointer {
--    virtual void v00();
--    CIntelligentPointer() : CBaseIntelligentPointer() { }
--};
--
--struct CClass_00933280 {
--    unsigned char _pad[0xdc];
--    CBaseIntelligentPointer m_target;      // +0xdc
--    void AssignTarget_00933280(CBaseObject* thing);
--};
--
--void CClass_00933280::AssignTarget_00933280(CBaseObject* thing)
--{
--    CIntelligentPointer pointer;
--    pointer.SetPItem(thing);
--    m_target.SetPItem(pointer.GetPItem());
--}
-\ No newline at end of file
-+// CTCVillage::SetGuardWarningHero(CThingAICreature*) -- the hero that a guard of the village warns; 0: none
-+// Leaf: ?SetGuardWarningHero@CTCVillage@@QAEXPAVCThingAICreature@@@Z
-+// Retail: Fable.exe (TLC, VC7.1) function @ 0x00933280, length 74 bytes. Name: Ego_r.pdb, FableWin.pdb and Ego_d.pdb. It is written in the class (FableWin.pdb: tc_village.hpp, line 246;
-+//   engine/CTCVillage.h), and only ai_state_group_minion_guard_react_to_criminal.cpp calls it, from 0x00932CB1 (Update, 0x00932B50) and 0x0093323D (OnReplace, 0x009331E0).
-+// Callees: CBaseIntelligentPointer::CBaseIntelligentPointer 0x00A01B10, SetPItem 0x00A01B90, GetPItem 0x00A01B50, ~CBaseIntelligentPointer 0x00A01C10. The class table of the temporary is
-+//   0x0123E7E0, CIntelligentPointer<CThingAICreature>; the member is GuardWarningHero, +0xDC.
-+// The compiler writes this function in the file of OnReplace, which is included here and adds nothing of its own to this row.
-+#include "../src/compiled/00/93/CAIStateGroupMinionGuardReactToCriminal_OnReplace_009331e0.cpp"
-diff --git a/rebuild/src/compiled/00/93/CAIStateGroupMinionGuardReactToCriminal_OnReplace_009331e0.cpp b/rebuild/src/compiled/00/93/CAIStateGroupMinionGuardReactToCriminal_OnReplace_009331e0.cpp
-index 3b15d6f..384d4ce 100644
---- a/rebuild/src/compiled/00/93/CAIStateGroupMinionGuardReactToCriminal_OnReplace_009331e0.cpp
-+++ b/rebuild/src/compiled/00/93/CAIStateGroupMinionGuardReactToCriminal_OnReplace_009331e0.cpp
-@@ -1,97 +1,39 @@
--// CAIStateGroup_MinionGuardReactToCriminal::OnReplace() -- when this guard is the village's assigned criminal
-+// CAIStateGroup_MinionGuardReactToCriminal::OnReplace() -- another state group takes over: when the village waits for the answer of the hero that is this creature, it forgets the hero
- // Leaf: ?OnReplace@CAIStateGroup_MinionGuardReactToCriminal@@UAEXXZ
--// Plan phase 3 (2026-11-04), CVectorMap wave: the local CVectorMap / CKeyPairCompareLess / CArray / STLport stand-ins replaced by the shared engine/CVectorMap.h (Ego_r: CVectorMap<K,V,CompareType> derives CArray<pair<K,V> >, Compare +0x0C, Dirty +0x0D); map ends read through the inherited end(). Also: re-padded by-value maps +8.
--// handler, clear the assignment.
--// Retail: Fable.exe (TLC, VC7.1) function @ 0x009331E0, length 102 bytes (+ int3 padding). Vtable slot 10.
--// Callees: CVectorMap::LowerBound @ 0x0040F020 (inlined GetInterface, type 0x23 = CTCVillager, bit 3 of the
--// bitset dword at +0x24), GFGetPVillageInterface @ 0x007EE540 (__fastcall on the villager component),
--// CBaseIntelligentPointer::GetPItem @ 0x00A01B50 on the village's intelligent pointer at +0xDC, then the
--// village's setter @ 0x00933280 (`ret 4`, landed as "AssignTarget") with a null argument.
--// Shape: nested ifs, no return value; the brain's creature is read into edi (the `this` register, dead after
--// the last use) for the compare against the pointer item. The villager pointer is an uninitialised local
--// filled by the inlined lookup (the miss path skips everything, `push esi` sits inside the hit branch).
--// ---- shared AI state-group model (same shapes as the landed CAIStateGroup_* sources) ----
--class CTCBase;
--class CThing;
--class CWorld;
--class CThingAICreature;
--
--// A thing's component table: the presence bitset at +0x20 (tested inline, bit N of dword N/32) and the sorted
--// {type, component} vector map at +0x44 searched with CVectorMap::LowerBound @ 0x0040F020 -- the inlined
--// GetInterface<T>() shape of the landed AI bodies (hit path: lookup result; miss path: the never-written slot).
-+// Retail: Fable.exe (TLC, VC7.1) function @ 0x009331E0, length 102 bytes, slot 10 of the class table 0x0128B230. FableWin.pdb: ai_state_group_minion_guard_react_to_criminal.cpp, lines 244-257.
-+// Callees: CVectorMap::LowerBound 0x0040F020 of the component map (interface 0x23, TCI_VILLAGE_MEMBER), CTCVillageMember::GetPVillage 0x007EE540, CBaseIntelligentPointer::GetPItem
-+//   0x00A01B50 (GuardWarningHero, +0xDC of the village), CTCVillage::SetGuardWarningHero 0x00933280, which is written in the class (tc_village.hpp, line 246): this object holds a copy
-+//   of it, and the row 0x00933280 is built from this file.
-+#define FABLE_RETAIL_GUARD_CRIMINAL_UPDATE_PASS29
- #define FABLE_RETAIL_CTHING_GETTC_EXPANDED
--#include "engine/CThing.h"
--#include "engine/CVectorMap.h"
--typedef CVectorMap<ETCInterfaceType, CTCBase*, CKeyPairCompareLess<ETCInterfaceType, CTCBase*> > CInterfaceMap;
--
--class CBaseObject;
--class CBaseObjectPointer;
-+#define FABLE_RETAIL_CTHINGPHYSICAL
-+#define FABLE_RETAIL_CTHINGCREATUREBASE
-+#define FABLE_RETAIL_CTHINGAICREATURE
- #define FABLE_RETAIL_CINTELLIGENTPOINTER
--#include "engine/CIntelligentPointer.h"
--
--
--// IS_THING_ALIVE(ptr): the pointer is set and the thing's dead bit (+0x91 bit 0) is clear (inlined).
--inline bool IS_THING_ALIVE(const CIntelligentPointer<CThing>& p)
--{
--    if (p.Get() != 0) {
--        if (!p.Get()->IsDead())
--            return true;
--    }
--    return false;
--}
--
--class CAIBrain { public:
--    unsigned char _pad[0x18];
--    CThing* PCreature;                          // +0x18
--};
--
--class CAIStateGroupBase { public:
--    virtual ~CAIStateGroupBase();               // slot 0
--    virtual void v01(); virtual void v02(); virtual void v03(); virtual void v04(); virtual void v05();
--    virtual void v06(); virtual void v07(); virtual void v08();
--    virtual void Cleanup();                     // slot 9  (+0x24)
--    virtual void OnReplace();                   // slot 10 (+0x28)
--    virtual bool IsRunnable();                  // slot 11 (+0x2c)
--    virtual void Update();                      // slot 12 (+0x30)
--    virtual void v13();
--    virtual long GetTimeToInitiate();           // slot 14 (+0x38)
--    virtual void v15(); virtual void v16(); virtual void v17();
--    CAIBrain* PBrain;                           // +0x04
--    long ScriptAIPriority;                      // +0x08
--    void* Name_PStringData;                     // +0x0c
--    unsigned char Terminated;                   // +0x10
--    unsigned char Priority;                     // +0x11
--    unsigned char Enabled;                      // +0x12
--    unsigned char _pad_0x13;
--    CWorld* GetPWorld();                        // 0x008FCFC0 (PBrain->+0x1c->+0x24; manifest "CPlayer::GetCurrentMode" is propagated)
--    unsigned long* GetPWorldSeed();             // 0x008FCFD0 (world random seed)
--};
--
--long __fastcall GFGetCurrentFrame();            // 0x0049D870 (manifest "GFGetPreMainMemoryUsed" is propagated)
--unsigned long __fastcall GFROR13(unsigned long value);   // 0x00497890
--
--struct CTCVillager;
--class CTCVillage { public:
--    unsigned char _pad[0xdc];
--    CIntelligentPointer<CThing> PCriminalHandler;   // +0xdc the guard assigned to the current criminal
--    void SetCriminalHandler(CThing* guard);     // 0x00933280
--};
--class CTCVillageMember { public: CTCVillage* GetPVillage() const; };   // 0x007EE540 (Ego_r.pdb CTCVillageMember::GetPVillage, const)
--
--struct CAIStateGroup_MinionGuardReactToCriminal : CAIStateGroupBase {
--    CIntelligentPointer<CThing> PHero;              // +0x14
--    virtual void OnReplace();
--};
-+#define FABLE_RETAIL_TRESPASSER_CREATURE_POINTER_OWNER_PASS32   // the scalar deleting destructor of CIntelligentPointer<CThingAICreature>, 0x004D6931, is built for size
-+#define FABLE_RETAIL_CAISTATEGROUPBASE
-+#define FABLE_RETAIL_CAISTATEGROUPBASE_MEMBERS
-+#define FABLE_RETAIL_CAISTATEGROUPBASE_GETCREATURE
-+#define FABLE_RETAIL_CAISTATEGROUP_MINIONGUARDREACTTOCRIMINAL_VIRTUAL_MODEL
-+#define FABLE_RETAIL_CAIBRAIN_GETCREATURE
-+#define FABLE_RETAIL_CTCVILLAGE
-+#define FABLE_RETAIL_CINTELLIGENTPOINTER_ASSIGN
-+#define FABLE_RETAIL_CTCVILLAGE_SETGUARDWARNINGHERO_BODY
-+#include "engine/CThingAICreature.h"
-+#include "engine/CThingPlayerCreature.h"
-+#include "engine/CAIStateGroup_MinionGuardReactToCriminal.h"
-+#include "engine/CAIBrain.h"
-+#include "engine/CTCVillageMember.h"
-+#include "engine/CTCVillage.h"
- 
- void CAIStateGroup_MinionGuardReactToCriminal::OnReplace()
- {
--    CTCVillager* villager;
--    if (PBrain->PCreature->GetTC(TCI_VILLAGE_MEMBER, &villager)) {
--        CTCVillage* village = ((CTCVillageMember*)villager)->GetPVillage();
--        if (village != 0) {
--            CThing* creature = PBrain->PCreature;
--            if (village->PCriminalHandler.Get() == creature)
--                village->SetCriminalHandler(0);
-+    CTCVillageMember* member;
-+    if (GetCreature().GetTC(&member)) {
-+        CTCVillage* village = member->GetPVillage();
-+        if (village) {
-+            if (village->GetGuardWarningHero() == &GetCreature())
-+                village->SetGuardWarningHero(0);
-         }
-     }
--}
-\ No newline at end of file
-+}
 diff --git a/rebuild/tests/00/6a/CMessageEventFilterIsOriginatedByThing_CMessageEventFilterIsOriginatedByThing_006af290_test.cpp b/rebuild/tests/00/6a/CMessageEventFilterIsOriginatedByThing_CMessageEventFilterIsOriginatedByThing_006af290_test.cpp
 index a1dc367..f7e486e 100644
 --- a/rebuild/tests/00/6a/CMessageEventFilterIsOriginatedByThing_CMessageEventFilterIsOriginatedByThing_006af290_test.cpp
@@ -2149,6 +2227,138 @@ index a1dc367..f7e486e 100644
 -}
 \ No newline at end of file
 +}
+diff --git a/rebuild/tests/00/91/CAIStateGroupBuyFromSeller_GetSellersReply_00919a70_test.cpp b/rebuild/tests/00/91/CAIStateGroupBuyFromSeller_GetSellersReply_00919a70_test.cpp
+index 06d7530..749e374 100644
+--- a/rebuild/tests/00/91/CAIStateGroupBuyFromSeller_GetSellersReply_00919a70_test.cpp
++++ b/rebuild/tests/00/91/CAIStateGroupBuyFromSeller_GetSellersReply_00919a70_test.cpp
+@@ -1,76 +1,58 @@
+-// The fixture uses the row's original filter factory and the exact GetSellersReply body.
+-#include <stdio.h>
+-#include "rebuild_abi.h"
+-#include "engine/EAIAction.h"
+-#include "engine/EMessageEventType.h"
+-#define FABLE_RETAIL_FILTER_BIND3_FUNCTION
+-#include "engine/CFilter_Bind3.h"
++// Behaviour test for 0x00919A70, CAIStateGroup_BuyFromSeller::GetSellersReply. It links the row's object, its copies of AIAction_WaitForMessageCallback (0x0091A670) and
++// FindMostRecentMessage (0x0091A5B0) included.
++// One look for an answer (message type 0x10) from the seller aimed at this creature: the message, or 0 when there is none, and then the brain waits a frame.
++#include <cstdio>
++#include <cstdlib>
++#include <cstring>
+ 
+-class CThingCreatureBase {};
+-class CMessageEvent {
+-public:
+-    EMessageEventType type;
+-    const CThingCreatureBase* origin;
+-    const CThingCreatureBase* target;
+-};
+-class CMessageEventFilter_IsOfType {
+-    EMessageEventType type;
+-public:
+-    CMessageEventFilter_IsOfType(EMessageEventType value):type(value){}
+-    bool operator()(const CMessageEvent& event)const{return event.type==type;}
+-};
+-class CMessageEventFilter_IsOriginatedByThing {
+-    const CThingCreatureBase& origin;
+-public:
+-    CMessageEventFilter_IsOriginatedByThing(const CThingCreatureBase& value):origin(value){}
+-    bool operator()(const CMessageEvent& event)const{return event.origin==&origin;}
+-};
+-class CMessageEventFilter_IsTargettedAtThing {
+-    const CThingCreatureBase& target;
+-public:
+-    CMessageEventFilter_IsTargettedAtThing(const CThingCreatureBase& value):target(value){}
+-    bool operator()(const CMessageEvent& event)const{return event.target==&target;}
+-};
++#pragma comment(linker, "/alternatename:@Ask@12=?GetSellersReply@CAIStateGroup_BuyFromSeller@@AAEPBVCMessageEvent@@PBVCThingCreatureBase@@@Z")
++#pragma comment(linker, "/alternatename:??RCMessageEventFilter_IsTargettedAtThing@@QBE_NABVCMessageEvent@@@Z=@IsTargettedAtThing@12")
++#pragma comment(linker, "/alternatename:??RCMessageEventFilter_IsOriginatedByThing@@QBE_NABVCMessageEvent@@@Z=@IsOriginatedByThing@12")
++#pragma comment(linker, "/alternatename:??RCMessageEventFilter_IsOfType@@QBE_NABVCMessageEvent@@@Z=@IsOfType@12")
++#pragma comment(linker, "/alternatename:??0CMessageEventFilter_IsTargettedAtThing@@QAE@ABVCThing@@@Z=@TargettedAtThing@12")
++#pragma comment(linker, "/alternatename:??0CMessageEventFilter_IsOriginatedByThing@@QAE@ABVCThing@@@Z=@OriginatedByThing@12")
++#pragma comment(linker, "/alternatename:?PeekWorld@CAIStateGroupBase@@IBEABVCWorld@@XZ=@PeekWorld@4")
++#pragma comment(linker, "/alternatename:?IsStopping@CAIStateGroupBase@@IBE_NXZ=@IsStopping@4")
+ 
+-class CAIStateGroup_BuyFromSeller {
+-    const CMessageEvent* GetSellersReply(const CThingCreatureBase* seller);
+-    CThingCreatureBase& GetCreature(){return buyer;}
+-    template<class Filter> EAIActionReturn AIAction_WaitForMessageCallback(EAIActionRepeat repeat,const Filter& filter,const CMessageEvent** pevent){
+-        ++calls;
+-        callback = repeat;
+-        *pevent = 0;
+-        for(unsigned i=0;i<count;++i)
+-            if(filter(events[i])){*pevent=events+i;break;}
+-        return outcome;
+-    }
+-public:
+-    CThingCreatureBase buyer;
+-    CMessageEvent events[4];unsigned count;EAIActionReturn outcome;EAIActionRepeat callback;int calls;
+-    CAIStateGroup_BuyFromSeller():count(0),outcome(AI_ACTION_NULL),callback(ACTION_REPEAT_UNTIL_FINISHED),calls(0){}
+-    const CMessageEvent* poll(const CThingCreatureBase& seller){return GetSellersReply(&seller);}
+-};
++extern "C" void Unexpected() { std::printf("FAIL unexpected call\n"); std::exit(2); }
++extern "C" const long* __fastcall Ask(void* group, int, const void* seller);
+ 
+-const CMessageEvent* CAIStateGroup_BuyFromSeller::GetSellersReply(const CThingCreatureBase* seller)
++struct Node { Node* Next; Node* Prev; long Message[0x58 / 4]; };   // a node of the manager's list; in the message: Type +0x08, OriginatorUID +0x20, TargetUID +0x28
++static Node g_nodes[8]; static void* g_manager[2] = { 0, &g_nodes[7] }; static void* g_world[0x80 / 4]; static bool g_bad, g_stop; static int g_waits;
++static void* g_brain[8]; static void* g_group[0x70 / 4]; static void* g_creature[0xA0 / 4]; static void* g_partner[0xA0 / 4];
++static void Queue(int at, long type, void* const* from, void* const* to)
+ {
+-    const CMessageEvent* pevent;
+-    if (AIAction_WaitForMessageCallback(ACTION_REPEAT_CALLBACK,
+-        GFFilter_Bind3(CMessageEventFilter_IsOfType(MESSAGE_EVENT_CONVERSATION_ANSWER_YES_OR_NO),
+-            CMessageEventFilter_IsOriginatedByThing(*seller), CMessageEventFilter_IsTargettedAtThing(GetCreature())),
+-        &pevent) == AI_ACTION_FINISHED)
+-        return pevent;
+-    return 0;
++    Node* head = &g_nodes[7]; Node* n = &g_nodes[at];
++    if (at == 0) head->Next = head->Prev = head;
++    std::memset(n->Message, 0, sizeof n->Message); n->Message[2] = type; n->Message[8] = (long)from[6]; n->Message[9] = (long)from[7]; n->Message[10] = (long)to[6]; n->Message[11] = (long)to[7];
++    n->Next = head; n->Prev = head->Prev; head->Prev->Next = n; head->Prev = n;
++}
++extern "C" bool __fastcall IsOfType(const long* filter, int, const long* message) { return message[2] == *filter; }
++extern "C" bool __fastcall IsOriginatedByThing(const long* filter, int, const long* message) { return message[8] == filter[0] && message[9] == filter[1]; }
++extern "C" bool __fastcall IsTargettedAtThing(const long* filter, int, const long* message) { return message[10] == filter[0] && message[11] == filter[1]; }
++extern "C" void* __fastcall TargettedAtThing(void** filter, int, void* const* thing) { filter[0] = thing[6]; filter[1] = thing[7]; return filter; }
++extern "C" void* __fastcall OriginatedByThing(void** filter, int, void* const* thing) { filter[0] = thing[6]; filter[1] = thing[7]; return filter; }
++extern "C" void* __fastcall PeekWorld(void* group) { if (group != g_group) g_bad = true; return g_world; }
++extern "C" bool __fastcall IsStopping(void* group) { if (group != g_group) g_bad = true; return g_stop; }
++static void __fastcall Wait(void* brain) { ++g_waits; if (brain != g_brain) g_bad = true; }
++static void Never() { Unexpected(); }
++static void* g_brainTable[4] = { (void*)&Never, (void*)&Never, (void*)&Wait, (void*)&Never };
++
++static bool Run(const char* what, bool there, bool stop, int waits)
++{
++    void* after[0x70 / 4]; std::memset(g_group, 0xCD, sizeof g_group); g_group[1] = g_brain; std::memcpy(after, g_group, sizeof after); g_stop = stop; g_waits = 0;
++    Queue(0, 0x10, g_partner, g_partner); Queue(1, 0x10, g_creature, g_creature); Queue(2, 0x30, g_partner, g_creature); if (there) Queue(3, 0x10, g_partner, g_creature); Queue(4, 0x30, g_partner, g_creature);   // only number 3 is right in all three
++    const long* got = Ask(g_group, 0, g_partner); bool good = !g_bad && got == (there && !stop ? g_nodes[3].Message : 0) && g_waits == waits && std::memcmp(after, g_group, sizeof after) == 0;
++    if (!good) std::printf("00919a70_TEST FAIL %s\n", what);
++    return good;
+ }
+ 
+-int main(){
+-    CAIStateGroup_BuyFromSeller state;CThingCreatureBase seller,stranger;
+-    for(unsigned i=0;i<4;++i){state.events[i].type=MESSAGE_EVENT_CONVERSATION_ANSWER_YES_OR_NO;state.events[i].origin=&seller;state.events[i].target=&state.buyer;}
+-    state.events[0].type=MESSAGE_EVENT_BUY_ITEM;state.events[1].origin=&stranger;state.events[2].target=&stranger;
+-    state.count=4;state.outcome=AI_ACTION_FINISHED;
+-    if(state.poll(seller)!=&state.events[3] || state.calls!=1 || state.callback!=ACTION_REPEAT_CALLBACK)return 1;
+-    state.count=3;if(state.poll(seller))return 2;
+-    state.count=4;
+-    const EAIActionReturn other[]={AI_ACTION_NULL,AI_ACTION_FAILED,AI_ACTION_IN_PROGRESS,AI_ACTION_TERMINATE_PROCESS};
+-    for(unsigned i=0;i<sizeof(other)/sizeof(other[0]);++i){state.outcome=other[i];if(state.poll(seller))return 3;}
+-    if(state.calls!=6)return 4;
+-    puts("00919a70_TEST PASS");return 0;
++int main()
++{
++    g_brain[0] = g_brainTable; g_brain[6] = g_creature; g_creature[6] = (void*)71; g_creature[7] = (void*)72; g_partner[6] = (void*)81; g_partner[7] = (void*)72; g_world[0x60 / 4] = g_manager;
++    if (!Run("the answer is there", true, false, 0)) return 1;
++    if (!Run("no answer", false, false, 1)) return 1;
++    if (!Run("the group stops", true, true, 0)) return 1;
++    std::printf("00919a70_TEST PASS\n");
++    return 0;
+ }
 diff --git a/rebuild/tests/00/91/CAIStateGroupMinionReactToNoiseMethods_IsRunnable_0091cdc0_test.cpp b/rebuild/tests/00/91/CAIStateGroupMinionReactToNoiseMethods_IsRunnable_0091cdc0_test.cpp
 index 6ecc3bb..a4329f2 100644
 --- a/rebuild/tests/00/91/CAIStateGroupMinionReactToNoiseMethods_IsRunnable_0091cdc0_test.cpp
@@ -2257,6 +2467,367 @@ index 6ecc3bb..a4329f2 100644
 +    std::printf("0091cdc0_TEST PASS\n");
 +    return 0;
 +}
+diff --git a/rebuild/tests/00/92/CAIStateGroupApprenticeHero_PracticeAgainstApprentice_0092a3f0_test.cpp b/rebuild/tests/00/92/CAIStateGroupApprenticeHero_PracticeAgainstApprentice_0092a3f0_test.cpp
+index 066f9ae..00d4559 100644
+--- a/rebuild/tests/00/92/CAIStateGroupApprenticeHero_PracticeAgainstApprentice_0092a3f0_test.cpp
++++ b/rebuild/tests/00/92/CAIStateGroupApprenticeHero_PracticeAgainstApprentice_0092a3f0_test.cpp
+@@ -1,200 +1,158 @@
+-#include <assert.h>
+-#include <stdio.h>
+-#include <string>
+-#include <vector>
+-struct CCharString {std::string text;CCharString(const char*s=""):text(s){}};
+-struct C3DVector {float x,y,z;C3DVector(float a=0,float b=0,float c=0):x(a),y(b),z(c){}};
+-enum {ACTION_REPEAT_UNTIL_FINISHED=1,ACTION_REPEAT_CALLBACK=2,AI_MOVEMENT_WALKING=3,MESSAGE_EVENT_APPRENTICE_PRACTICE=47};
+-enum EAIActionReturn { AI_ACTION_TERMINATE_PROCESS=1,AI_ACTION_FINISHED=2,AI_ACTION_FAILED=3,AI_ACTION_IN_PROGRESS=4 };
+-struct CThing {int id;CThing(int n=0):id(n){}};
+-struct CThingGameObject:CThing {C3DVector pos;const C3DVector&GetPos()const{return pos;}};
+-struct CThingAICreature:CThing {CThingAICreature(int n):CThing(n){}};
+-template<class T>struct CIntelligentPointer {T*p;CIntelligentPointer(T*q):p(q){}};
+-struct CMessageEvent{};
+-struct CMessageEventFilter_IsOfType {int n;CMessageEventFilter_IsOfType(int v):n(v){}};
+-struct CMessageEventFilter_IsOriginatedByThing {int id;CMessageEventFilter_IsOriginatedByThing(const CThing&t):id(t.id){}};
+-struct CMessageEventFilter_IsTargettedAtThing {int id;CMessageEventFilter_IsTargettedAtThing(const CThing&t):id(t.id){}};
+-struct Filter{int kind,from,to;};
+-Filter GFFilter_Bind3(CMessageEventFilter_IsOfType a,CMessageEventFilter_IsOriginatedByThing b,CMessageEventFilter_IsTargettedAtThing c){Filter f={a.n,b.id,c.id};return f;}
+-struct Settings {int role,wait,stop,interrupt,external,route,fightBlock,retry,event,handle,rounds,style,step;bool marker;};
+-struct Trace {int look,moved,checks,idles,sent,created,destroyed,interact,find,terminated,randCalls,waiting;std::vector<int> roles;Trace():look(0),moved(0),checks(0),idles(0),sent(0),created(0),destroyed(0),interact(0),find(0),terminated(0),randCalls(0),waiting(0){}};
+-static Settings cfg;static Trace tr;static CThingAICreature self(19),other(71),third(22);static CThingGameObject markerObj;static int now;static bool criticalNow;static CMessageEvent message;
+-struct Manager {
+- const CMessageEvent* FindMostRecentMessage(const Filter&f) {assert(criticalNow&&f.kind==47&&f.to==19&&f.from==71);++tr.find;return tr.find==cfg.event?&message:0;}
+- void AddMessage(int kind,int ms,const C3DVector&p,const CThing*a,const CThing*b,float r1,float r2,long d){assert(kind==47&&ms==1000&&!p.x&&!p.y&&!p.z&&a==&self&&b==&other&&!r1&&!r2&&!d);++tr.sent;}
+-};
+-struct CWorld {Manager manager;Manager& GetMessageEventManager(){return manager;}static long GetFrame(){return now;}};
+-struct CMainGameComponent {static long GetConstantFPS(){return 2;}};
+-static unsigned long seed;static CWorld world;
+-float GFFloatRandom(float max,unsigned long*s){assert(max==15&&s==&seed);return 6.5f;}
+-unsigned long GFRandom(unsigned long bound,unsigned long*s){assert(s==&seed&&bound==(tr.randCalls?10u:2u));++tr.randCalls;return bound==2?cfg.style:cfg.rounds;}
+-struct CAIStateGroup_ApprenticeHero {
+- static CThingAICreature *PracticeOpponent1,*PracticeOpponent2; CThingAICreature*PracticeOpponent;CCharString Interaction;bool Submissive,Critical;long NumFights;
+- CAIStateGroup_ApprenticeHero():PracticeOpponent(&other),Submissive(false),Critical(false),NumFights(0){}
+- bool PracticeAgainstApprentice();
+- CWorld&GetWorld(){return world;}unsigned long*GetPWorldSeed(){return &seed;}
+- CThingAICreature&GetCreature(){return self;}
+- CThingGameObject*GetObjectWithScriptName(const CCharString& n){assert(n.text=="MeleePractice");++tr.look;return cfg.marker?&markerObj:0;}
+- EAIActionReturn AIAction_MoveToPosProximity(int rep,C3DVector pos,float distance,bool&got,int movement,bool a,bool b,bool c,const CThing*avoid,bool d,float speed){assert(rep==1&&pos.x==3&&distance==11.5f&&movement==3&&a&&!b&&c&&!avoid&&d&&!speed);++tr.moved;got=cfg.route==2;return (EAIActionReturn)cfg.route;}
+- bool IsStopping(){++tr.checks;return cfg.stop>0&&tr.checks>=cfg.stop||tr.terminated!=0;}
+- void Terminate(){++tr.terminated;}
+- void AIAction_DoNothing(){
+-  ++tr.idles;
+-  if(!Critical&&!tr.created){
+-   ++tr.waiting;now+=cfg.step;
+-   if(tr.waiting==cfg.wait){if(PracticeOpponent1==&self)PracticeOpponent2=&other;else if(PracticeOpponent2==&third)PracticeOpponent2=0;}
+-  }
+- }
+- void CreateItem(const CCharString&ob,const CCharString&slot){assert(Critical&&ob.text=="OBJECT_IRON_LONGSWORD"&&slot.text=="CARRY_SLOT_RIGHT_HAND");criticalNow=true;++tr.created;}
+- void DestroyItem(const CCharString&slot){assert(Critical&&criticalNow&&slot.text=="CARRY_SLOT_RIGHT_HAND");criticalNow=false;++tr.destroyed;}
+- EAIActionReturn AIAction_InteractWith(int rep,CIntelligentPointer<CThingAICreature> t,CCharString name,int frames,bool sub){assert(Critical&&criticalNow&&rep==2&&t.p==&other&&frames==30);assert(name.text=="VILLAGER_INTERACTION_HERO_APPRENTICE_PRACTICE_FIGHT_01"||name.text=="VILLAGER_INTERACTION_HERO_APPRENTICE_PRACTICE_FIGHT_02");tr.roles.push_back(sub);++tr.interact;if(tr.interact==cfg.fightBlock)return (EAIActionReturn)cfg.handle;if(tr.interact<=cfg.retry)return AI_ACTION_IN_PROGRESS;return AI_ACTION_FINISHED;}
+-};
+-CThingAICreature*CAIStateGroup_ApprenticeHero::PracticeOpponent1=0;CThingAICreature*CAIStateGroup_ApprenticeHero::PracticeOpponent2=0;
+-bool CAIStateGroup_ApprenticeHero::PracticeAgainstApprentice()
++// Behaviour test for 0x0092A3F0, CAIStateGroup_ApprenticeHero::PracticeAgainstApprentice. It links the row's object, its copy of FindMostRecentMessage (0x0091A5B0) included.
++// No marker: true at once. No way to it: false. Two apprentices meet over the two static pointers: the first one waits until the second one stands there, at most 40 seconds, and
++// clears both; the second one enters itself and draws the interaction and the number of rounds (10 to 19). Then the sword is made, and for every round the interaction is asked
++// until it is over; half way the two change parts. A practice message (type 0x2F) from the partner aimed at this creature ends it well; a failed round or a stop sends one.
++#include <cstdio>
++#include <cstdlib>
++#include <cstring>
++
++#pragma comment(linker, "/alternatename:@Practice@4=?PracticeAgainstApprentice@CAIStateGroup_ApprenticeHero@@IAE_NXZ")
++#pragma comment(linker, "/alternatename:??RCMessageEventFilter_IsTargettedAtThing@@QBE_NABVCMessageEvent@@@Z=@IsTargettedAtThing@12")
++#pragma comment(linker, "/alternatename:??RCMessageEventFilter_IsOriginatedByThing@@QBE_NABVCMessageEvent@@@Z=@IsOriginatedByThing@12")
++#pragma comment(linker, "/alternatename:??RCMessageEventFilter_IsOfType@@QBE_NABVCMessageEvent@@@Z=@IsOfType@12")
++#pragma comment(linker, "/alternatename:??0CMessageEventFilter_IsTargettedAtThing@@QAE@ABVCThing@@@Z=@TargettedAtThing@12")
++#pragma comment(linker, "/alternatename:?ConstantFPS@CMainGameComponent@@1JA=_ConstantFPS")
++#pragma comment(linker, "/alternatename:?PracticeOpponent1@CAIStateGroup_ApprenticeHero@@1PAVCThingAICreature@@A=_g_first")
++#pragma comment(linker, "/alternatename:?PracticeOpponent2@CAIStateGroup_ApprenticeHero@@1PAVCThingAICreature@@A=_g_second")
++#pragma comment(linker, "/alternatename:?GFROR13@@YIJK@Z=@Turn@4")
++#pragma comment(linker, "/alternatename:?GFFloatRandom@@YIMMPAK@Z=@FloatRandom@8")
++#pragma comment(linker, "/alternatename:?GetPWorldSeed@CAIStateGroupBase@@IBEPAKXZ=@GetSeed@4")
++#pragma comment(linker, "/alternatename:??0CBaseIntelligentPointer@@QAE@XZ=@PointerCtor@4")
++#pragma comment(linker, "/alternatename:??1CBaseIntelligentPointer@@UAE@XZ=@PointerDtor@4")
++#pragma comment(linker, "/alternatename:?SetPItem@CBaseIntelligentPointer@@QAEXPAVCBaseObject@@@Z=@SetPItem@12")
++#pragma comment(linker, "/alternatename:??0CCharString@@QAE@PBDJ@Z=@StringConstructor@16")
++#pragma comment(linker, "/alternatename:??0CCharString@@QAE@ABV0@@Z=@StringCopy@12")
++#pragma comment(linker, "/alternatename:??1CCharString@@QAE@XZ=@StringDestructor@4")
++#pragma comment(linker, "/alternatename:??4CCharString@@QAEABV0@ABV0@@Z=@StringAssign@12")
++#pragma comment(linker, "/alternatename:??4CCharString@@QAEABV0@PBD@Z=@StringAssignText@12")
++#pragma comment(linker, "/alternatename:?GetObjectWithScriptName@CAIStateGroup_ApprenticeHero@@IAEPAVCThingGameObject@@ABVCCharString@@@Z=@GetObjectWithScriptName@12")
++#pragma comment(linker, "/alternatename:?GetPos@CThing@@QBEABVC3DVector@@XZ=@GetPos@4")
++#pragma comment(linker, "/alternatename:?AIAction_MoveToPosProximity@CAIStateGroupBase@@IAE?AW4EAIActionReturn@@W4EAIActionRepeat@@VC3DVector@@MAA_NW4EMovementType@@_N44PBVCThing@@4M@Z=@MoveTo@60")
++#pragma comment(linker, "/alternatename:?GetFrame@CWorld@@SIJXZ=@GetFrame@0")
++#pragma comment(linker, "/alternatename:?IsStopping@CAIStateGroupBase@@IBE_NXZ=@IsStopping@4")
++#pragma comment(linker, "/alternatename:?Terminate@CAIStateGroupBase@@QAEXXZ=@Terminate@4")
++#pragma comment(linker, "/alternatename:?AIAction_DoNothing@CAIStateGroupBase@@IAE?AW4EAIActionReturn@@XZ=@DoNothing@4")
++#pragma comment(linker, "/alternatename:?GetWorld@CAIStateGroupBase@@IBEAAVCWorld@@XZ=@GetWorld@4")
++#pragma comment(linker, "/alternatename:?AddMessage@CMessageEventManager@@QAEPAVCMessageEvent@@W4EMessageEventType@@KABVC3DVector@@PAVCThing@@2MMJ@Z=@AddMessage@40")
++#pragma comment(linker, "/alternatename:?CreateItem@CAIStateGroupBase@@IAEXABVCCharString@@0@Z=@CreateItem@16")
++#pragma comment(linker, "/alternatename:?DestroyItem@CAIStateGroupBase@@IAEXABVCCharString@@@Z=@DestroyItem@12")
++#pragma comment(linker, "/alternatename:?AIAction_InteractWith@CAIStateGroupBase@@IAE?AW4EAIActionReturn@@W4EAIActionRepeat@@V?$CIntelligentPointer@VCThingAICreature@@@@VCCharString@@H_N@Z=@InteractWith@32")
++#pragma comment(linker, "/alternatename:??_G?$CIntelligentPointer@VCThingAICreature@@@@UAEPAXI@Z=_Unexpected")
++
++extern "C" void Unexpected() { std::printf("FAIL unexpected call\n"); std::exit(2); }
++extern "C" bool __fastcall Practice(void* group);
++
++struct Node { Node* Next; Node* Prev; long Message[0x58 / 4]; };   // a node of the manager's list; in the message: Type +0x08, OriginatorUID +0x20, TargetUID +0x28
++static Node g_nodes[6]; static void* g_manager[2] = { 0, &g_nodes[5] }; static void* g_world[0x80 / 4]; static bool g_bad;
++static void* g_brain[8]; static unsigned long g_group[0x30 / 4]; static void* g_self[16]; static void* g_other[16]; static void* g_third[16]; static float g_marker[3] = { 1.0f, 2.0f, 3.0f };
++static void Queue(int at, long type, long low, long high, long fromLow, long fromHigh)
+ {
+-    CThingGameObject* marker = GetObjectWithScriptName("MeleePractice");
+-    if (!marker)
+-        return true;
+-    bool finished_calculating_route;
+-    if (AIAction_MoveToPosProximity(ACTION_REPEAT_UNTIL_FINISHED, marker->GetPos(), GFFloatRandom(15.0f, GetPWorldSeed()) + 5.0f, finished_calculating_route, AI_MOVEMENT_WALKING,
+-            true, false, true, 0, true, 0.0f) != AI_ACTION_FINISHED)
+-        return false;
+-    static long num_seconds_to_wait = 40;
+-    long frame_to_give_up_waiting_and_go_do_something_less_boring_instead = CWorld::GetFrame() + CMainGameComponent::GetConstantFPS() * num_seconds_to_wait;
+-    do {
+-        if (IsStopping())
+-            return false;
+-        if (!PracticeOpponent1) {
+-            PracticeOpponent1 = &GetCreature();
+-            do {
+-                if (PracticeOpponent2) {
+-                    PracticeOpponent = PracticeOpponent2;
+-                    PracticeOpponent1 = PracticeOpponent2 = 0;
+-                    break;
+-                }
+-                AIAction_DoNothing();
+-                if (frame_to_give_up_waiting_and_go_do_something_less_boring_instead < CWorld::GetFrame())
+-                    Terminate();
+-            } while (!IsStopping());
+-            if (IsStopping()) {
+-                if (PracticeOpponent2) {
+-                    GetWorld().GetMessageEventManager().AddMessage(MESSAGE_EVENT_APPRENTICE_PRACTICE, 1000, C3DVector(0.0f, 0.0f, 0.0f), &GetCreature(), PracticeOpponent, 0, 0, 0);
+-                    PracticeOpponent2 = 0;
+-                }
+-                PracticeOpponent1 = 0;
+-                return false;
+-            }
+-            break;
+-        } else {
+-            if (!PracticeOpponent2) {
+-                PracticeOpponent2 = &GetCreature();
+-                PracticeOpponent = PracticeOpponent1;
+-                break;
+-            }
+-            AIAction_DoNothing();
+-            if (frame_to_give_up_waiting_and_go_do_something_less_boring_instead < CWorld::GetFrame())
+-                Terminate();
+-        }
+-    } while (!IsStopping());
+-    if (IsStopping())
+-        return false;
+-    static long num_fights;
+-    static CCharString interaction("");
+-    if (PracticeOpponent1 && PracticeOpponent2) {
+-        Interaction = interaction = GFRandom(2, GetPWorldSeed()) == 0 ? "VILLAGER_INTERACTION_HERO_APPRENTICE_PRACTICE_FIGHT_01"
+-                                              : "VILLAGER_INTERACTION_HERO_APPRENTICE_PRACTICE_FIGHT_02";
+-        Submissive = true;
+-        NumFights = num_fights = GFRandom(10, GetPWorldSeed()) + 10;
+-    } else {
+-        Interaction = interaction;
+-        Submissive = false;
+-        NumFights = num_fights;
+-    }
+-    EAIActionReturn ret = AI_ACTION_FAILED;
+-    Critical = true;
+-    CreateItem("OBJECT_IRON_LONGSWORD", "CARRY_SLOT_RIGHT_HAND");
+-    const CMessageEvent* event = 0;
+-    for (int i = 0; i < NumFights; ++i) {
+-        if (i == NumFights / 2)
+-            Submissive = !Submissive;
+-        for (;;) {
+-            ret = AIAction_InteractWith(ACTION_REPEAT_CALLBACK, CIntelligentPointer<CThingAICreature>(PracticeOpponent), Interaction, 30, Submissive);
+-            event = GetWorld().GetMessageEventManager().FindMostRecentMessage(GFFilter_Bind3(CMessageEventFilter_IsOfType(MESSAGE_EVENT_APPRENTICE_PRACTICE), CMessageEventFilter_IsOriginatedByThing(*PracticeOpponent), CMessageEventFilter_IsTargettedAtThing(GetCreature())));
+-            if (ret == AI_ACTION_IN_PROGRESS && !event && !IsStopping())
+-                continue;
+-            break;
+-        }
+-        if (ret != AI_ACTION_FINISHED || event)
+-            break;
+-        AIAction_DoNothing();
+-    }
+-    DestroyItem("CARRY_SLOT_RIGHT_HAND");
+-    Critical = false;
+-    if (!event && (ret != AI_ACTION_FINISHED || IsStopping())) {
+-        GetWorld().GetMessageEventManager().AddMessage(MESSAGE_EVENT_APPRENTICE_PRACTICE, 1000, C3DVector(0.0f, 0.0f, 0.0f), &GetCreature(), PracticeOpponent, 0, 0, 0);
+-        AIAction_DoNothing();
+-        return false;
+-    }
+-    AIAction_DoNothing();
+-    return true;
++    Node* head = &g_nodes[5]; Node* n = &g_nodes[at];
++    if (at == 0) head->Next = head->Prev = head;
++    std::memset(n->Message, 0, sizeof n->Message); n->Message[2] = type; n->Message[8] = fromLow; n->Message[9] = fromHigh; n->Message[10] = low; n->Message[11] = high;
++    n->Next = head; n->Prev = head->Prev; head->Prev->Next = n; head->Prev = n;
+ }
+-static int previousRounds,previousStyle;
+-static void run(Settings s){
+- cfg=s;tr=Trace();now=100;criticalNow=false;markerObj.pos.x=3;CAIStateGroup_ApprenticeHero ai;
+- CThingAICreature*&one=ai.PracticeOpponent1;CThingAICreature*&two=ai.PracticeOpponent2;
+- one=s.role==0?0:&other;two=s.role==2?&third:0;
+- bool actual=ai.PracticeAgainstApprentice();assert(tr.look==1&&tr.moved==int(s.marker));
+- if(!s.marker){assert(actual&&tr.checks==0&&tr.created==0);return;}
+- if(s.route!=2){assert(!actual&&tr.checks==0&&tr.created==0);return;}
+- int checks=0,waits=0,frame=100,term=0,sent=0;bool paired=false;int p1=s.role?71:0,p2=s.role==2?22:0;bool stop=false;
+- // Model the two-role rendezvous by advancing the scripted scheduler at each idle.
+- for(;;){
+-  stop=++checks>=s.stop&&s.stop>0||term!=0;if(stop)break;
+-  bool first=p1==0;
+-  if(first)p1=19;
+-  do{
+-   if(first&&p2){p2=p1=0;paired=true;break;}
+-   if(!first&&!p2){p2=19;paired=true;break;}
+-   ++waits;frame+=s.step;
+-   if(waits==s.wait){if(first)p2=71;else if(p2==22)p2=0;}
+-   if(frame>180)++term;
+-   stop=++checks>=s.stop&&s.stop>0||term!=0;
+-   if(!first||stop)break;
+-  }while(true);
+-  if(first){stop=++checks>=s.stop&&s.stop>0||term!=0;if(stop){if(p2)++sent;p1=p2=0;break;}}
+-  if(paired||stop){stop=++checks>=s.stop&&s.stop>0||term!=0;break;}
+- }
+- assert(tr.waiting==waits&&tr.terminated==term&&(!one?0:one->id)==p1&&(!two?0:two->id)==p2);
+- if(!paired||stop){assert(!actual&&tr.created==0&&tr.destroyed==0&&tr.sent==sent&&tr.checks==checks);return;}
+- bool leader=p1!=0&&p2!=0;
+- if(leader){previousRounds=10+s.rounds;previousStyle=s.style;}
+- assert(ai.NumFights==previousRounds&&tr.randCalls==(leader?2:0));
+- if(previousRounds)assert(ai.Interaction.text==(previousStyle?"VILLAGER_INTERACTION_HERO_APPRENTICE_PRACTICE_FIGHT_02":"VILLAGER_INTERACTION_HERO_APPRENTICE_PRACTICE_FIGHT_01"));
+- int rounds=0,calls=0,completed=0,out=3;bool messageFound=false,sub=leader;
+- while(rounds<previousRounds){
+-  if(rounds==previousRounds/2)sub=!sub;
+-  for(;;){
+-   assert(calls<(int)tr.roles.size()&&tr.roles[calls]==int(sub));++calls;
+-   out=calls==s.fightBlock?s.handle:calls<=s.retry?4:2;messageFound=calls==s.event;
+-   if(out!=4||messageFound)break;
+-   bool ended=++checks>=s.stop&&s.stop>0||term!=0;if(ended)break;
+-  }
+-  if(out!=2||messageFound)break;
+-  ++completed;++rounds;
+- }
+- bool endingStop=false;
+- if(!messageFound&&out==2)endingStop=++checks>=s.stop&&s.stop>0||term!=0;
+- bool failure=!messageFound&&(out!=2||endingStop);
+- assert(actual==!failure&&tr.interact==calls&&tr.find==calls&&tr.idles==waits+completed+1);
+- assert(tr.sent==sent+int(failure)&&tr.created==1&&tr.destroyed==1&&!ai.Critical&&tr.checks==checks);
++extern "C" bool __fastcall IsOfType(const long* filter, int, const long* message) { return message[2] == *filter; }
++extern "C" bool __fastcall IsOriginatedByThing(const long* filter, int, const long* message) { return message[8] == filter[0] && message[9] == filter[1]; }
++extern "C" bool __fastcall IsTargettedAtThing(const long* filter, int, const long* message) { return message[10] == filter[0] && message[11] == filter[1]; }
++extern "C" void* __fastcall TargettedAtThing(void** filter, int, void* const* thing) { filter[0] = thing[6]; filter[1] = thing[7]; return filter; }
++
++// The scene: who comes when, what the partner does. The log has one letter for each call
++extern "C" { long ConstantFPS = 2; void* g_first = 0; void* g_second = 0; }
++static char g_log[120]; static int g_n; static void Log(char c) { if (g_n < 119) g_log[g_n++] = c; g_log[g_n] = 0; }
++static void Check(bool good) { if (!good) g_bad = true; }
++static bool Is(const char* const* string, const char* text) { return std::strcmp(*string, text) == 0; }
++static int g_strings, g_pointers, g_stopAt, g_asked, g_idles, g_comesAt, g_goesAt, g_step, g_fights, g_blockAt, g_again, g_eventAt, g_draws;
++static bool g_hasMarker, g_way, g_over, g_static, g_waiting;   // g_waiting: the first one stands in the first pointer
++ static long g_frame, g_style, g_rounds; static unsigned long g_seed;
++
++extern "C" const char** __fastcall StringConstructor(const char** s, int, const char* text, long length) { ++g_strings; Check(length == -1); *s = text; return s; }
++extern "C" const char** __fastcall StringCopy(const char** s, int, const char* const* other) { ++g_strings; *s = *other; return s; }
++extern "C" void __fastcall StringDestructor(const char** s) { --g_strings; *s = "gone"; }
++extern "C" const char** __fastcall StringAssign(const char** s, int, const char* const* other) { *s = *other; return s; }
++extern "C" const char** __fastcall StringAssignText(const char** s, int, const char* text) { *s = text; return s; }
++extern "C" void* __fastcall PointerCtor(void** pointer) { ++g_pointers; pointer[1] = 0; return pointer; }
++extern "C" void __fastcall PointerDtor(void**) { Unexpected(); }                                                      // only the interaction destroys the pointer it gets, and that is the stub
++extern "C" void __fastcall SetPItem(void** pointer, int, void* item) { pointer[1] = item; }
++extern "C" void* __fastcall GetObjectWithScriptName(void* group, int, const char* const* name) { Log('L'); Check(group == g_group && Is(name, "MeleePractice")); return g_hasMarker ? g_marker : 0; }
++extern "C" const float* __fastcall GetPos(void* thing) { Check(thing == g_marker); return g_marker; }
++extern "C" unsigned long* __fastcall GetSeed(void* group) { Check(group == g_group); return &g_seed; }
++extern "C" float __fastcall FloatRandom(float limit, unsigned long* seed) { Check(limit == 15.0f && seed == &g_seed); return 6.5f; }
++extern "C" long __fastcall Turn(unsigned long value) { Check(value == g_seed); return ++g_draws == 1 ? g_style : g_rounds; }   // the caller has moved the seed on
++extern "C" int __fastcall MoveTo(void* group, int, int repeat, float x, float y, float z, float distance, bool* reached, int movement, int a, int b, int c, const void* avoid, int d, float speed)
++{
++    Log('M'); Check(group == g_group && repeat == 1 && x == 1.0f && y == 2.0f && z == 3.0f && distance == 11.5f && movement == 3 && (a & 255) == 1 && (b & 255) == 0 && (c & 255) == 1 && !avoid && (d & 255) == 1 && speed == 0);
++    *reached = true; return g_way ? 2 : 3;
++}
++extern "C" long __fastcall GetFrame() { return g_frame; }
++extern "C" bool __fastcall IsStopping(void* group) { Log('?'); Check(group == g_group); ++g_asked; return (g_stopAt && g_asked >= g_stopAt) || g_over; }
++extern "C" void __fastcall Terminate(void* group) { Log('T'); Check(group == g_group); g_over = true; }
++extern "C" int __fastcall DoNothing(void* group)
++{
++    Log('z'); Check(group == g_group && (!g_waiting || g_first == g_self)); ++g_idles; g_frame += g_step;
++    if (g_idles == g_comesAt) g_second = g_other;
++    if (g_idles == g_goesAt) g_second = 0;
++    return 2;
++}
++extern "C" void* __fastcall GetWorld(void* group) { Check(group == g_group); return g_world; }
++extern "C" void* __fastcall AddMessage(void* manager, int, long type, unsigned long life, const float* pos, void* from, void* to, float sight, float hearing, long extra)
++{
++    Log('A'); Check(manager == g_manager && type == 0x2F && life == 1000 && pos[0] == 0 && pos[1] == 0 && pos[2] == 0 && from == g_self && to == g_other && sight == 0 && hearing == 0 && extra == 0); return 0;
++}
++static bool Critical() { return ((unsigned char*)g_group)[0x2D] == 1; }
++extern "C" void __fastcall CreateItem(void* group, int, const char* const* object, const char* const* slot)
++{
++    Log('C'); g_static = true; Check(group == g_group && Critical() && Is(object, "OBJECT_IRON_LONGSWORD") && Is(slot, "CARRY_SLOT_RIGHT_HAND"));
++}
++extern "C" void __fastcall DestroyItem(void* group, int, const char* const* slot) { Log('D'); Check(group == g_group && Critical() && Is(slot, "CARRY_SLOT_RIGHT_HAND")); }
++extern "C" int __fastcall InteractWith(void* group, int, int repeat, void* table, void* thing, const char* name, int frames, int submissive)   // the pointer (class table and thing) and the name come by value and are destroyed here
++{
++    Log((submissive & 255) ? 'I' : 'i'); --g_pointers; --g_strings;
++    Check(group == g_group && Critical() && repeat == 2 && table != 0 && thing == g_other && frames == 30 && std::strcmp(name, (const char*)g_group[9]) == 0);
++    ++g_fights; if (g_fights == g_eventAt) { Queue(3, 0x2F, 71, 72, 81, 82); return 4; }
++    if (g_fights == g_blockAt) return 3;
++    return g_again-- > 0 ? 4 : 2;
++}
++
++static void Fights(char* log, int rounds, bool submissive) { int i; log += std::strlen(log); for (i = 0; i < rounds; ++i) { if (i == rounds / 2) submissive = !submissive; *log++ = submissive ? 'I' : 'i'; *log++ = 'z'; } *log = 0; }
++static void Scene(void* first, void* second)
++{
++    g_first = first; g_second = second; g_hasMarker = g_way = true; g_over = g_waiting = false; g_n = g_asked = g_idles = g_fights = g_draws = g_stopAt = g_comesAt = g_goesAt = g_blockAt = g_again = g_eventAt = 0; g_step = 1; g_log[0] = 0;
++    g_frame = 100; g_style = g_rounds = 0; g_seed = 5; Queue(0, 0x2F, 71, 72, 71, 72); Queue(1, 0x2F, 81, 82, 81, 82); Queue(2, 0x2E, 71, 72, 81, 82);   // none of these is a practice message from the partner to this creature
++    std::memset(g_group, 0xCD, sizeof g_group); g_group[1] = (unsigned long)g_brain; g_group[8] = (unsigned long)g_other; g_group[9] = (unsigned long)"before";
++}
++static bool Run(const char* what, const char* log, bool want, void* first, void* second)
++{
++    bool got = Practice(g_group), good = !g_bad && got == want && std::strcmp(g_log, log) == 0 && g_first == first && g_second == second && g_strings == (g_static ? 1 : 0) && g_pointers == 0 && g_group[0] == 0xCDCDCDCD && g_group[5] == 0xCDCDCDCD;
++    if (!good) std::printf("0092a3f0_TEST FAIL %s (%s, %d)\n", what, g_log, got);
++    return good;
++}
++static bool Fought(const char* name, long rounds, int submissive)
++{
++    const unsigned char* flags = (const unsigned char*)g_group + 0x2C; bool good = g_group[8] == (unsigned long)g_other && std::strcmp((const char*)g_group[9], name) == 0 && (long)g_group[10] == rounds && flags[0] == submissive && flags[1] == 0;
++    if (!good) std::printf("0092a3f0_TEST FAIL members (%s, %ld, %d)\n", (const char*)g_group[9], (long)g_group[10], flags[0]);
++    return good;
++}
++
++int main()
++{
++    static const char one[] = "VILLAGER_INTERACTION_HERO_APPRENTICE_PRACTICE_FIGHT_01", two[] = "VILLAGER_INTERACTION_HERO_APPRENTICE_PRACTICE_FIGHT_02"; char log[120];
++    g_brain[6] = g_self; g_self[6] = (void*)71; g_self[7] = (void*)72; g_other[6] = (void*)81; g_other[7] = (void*)82; g_third[6] = (void*)91; g_third[7] = (void*)92; g_world[0x60 / 4] = g_manager;
++    Scene(0, 0); g_hasMarker = false; if (!Run("no marker", "L", true, 0, 0)) return 1;
++    Scene(0, 0); g_way = false; if (!Run("no way", "LM", false, 0, 0)) return 1;
++    Scene(0, 0); g_stopAt = 1; if (!Run("stops at once", "LM?", false, 0, 0)) return 1;
++    Scene(0, 0); g_step = 40; g_waiting = true; if (!Run("the first one waits too long", "LM?z?z?zT??", false, 0, 0)) return 1;
++    Scene(g_other, g_third); g_step = 40; if (!Run("the third one waits too long", "LM?z??z??zT??", false, g_other, g_third)) return 1;
++    Scene(0, 0); g_comesAt = 1; g_stopAt = 2; if (!Run("stops when the partner comes", "LM?z??A", false, 0, 0)) return 1;
++    Scene(g_other, 0); g_stopAt = 2; if (!Run("the second one stops", "LM??", false, g_other, g_self)) return 1;
++    Scene(g_other, 0); std::strcpy(log, "LM??C"); Fights(log, 10, true); std::strcat(log, "D?z"); if (!Run("the second one", log, true, g_other, g_self) || !Fought(one, 10, 0) || g_draws != 2) return 1;
++    Scene(0, 0); g_comesAt = 2; std::strcpy(log, "LM?z?z???C"); Fights(log, 10, false); std::strcat(log, "D?z"); if (!Run("the first one", log, true, 0, 0) || !Fought(one, 10, 1) || g_draws != 0) return 1;
++    Scene(g_other, g_third); g_goesAt = 1; g_style = 7; g_rounds = 13; std::strcpy(log, "LM?z???C"); Fights(log, 13, true); std::strcat(log, "D?z"); if (!Run("the third one", log, true, g_other, g_self) || !Fought(two, 13, 0)) return 1;
++    Scene(0, 0); g_comesAt = 1; g_blockAt = 3; if (!Run("a round fails", "LM?z???CiziziDAz", false, 0, 0) || !Fought(two, 13, 0)) return 1;
++    Scene(0, 0); g_comesAt = 1; g_again = 2; std::strcpy(log, "LM?z???Ci?i?"); Fights(log, 13, false); std::strcat(log, "D?z"); if (!Run("a round takes longer", log, true, 0, 0)) return 1;
++    Scene(0, 0); g_comesAt = 1; g_again = 9; g_stopAt = 6; if (!Run("stops in a round", "LM?z???Ci?i?DAz", false, 0, 0)) return 1;
++    Scene(0, 0); g_comesAt = 1; g_eventAt = 2; if (!Run("the partner has ended it", "LM?z???CiziDz", true, 0, 0)) return 1;
++    Scene(g_other, 0); g_stopAt = 3; g_style = 1; std::strcpy(log, "LM??C"); Fights(log, 10, true); std::strcat(log, "D?Az"); if (!Run("stops behind the last round", log, false, g_other, g_self)) return 1;
++    std::printf("0092a3f0_TEST PASS\n");
++    return 0;
+ }
+-int main(){
+- Settings warm={1,1,0,0,0,2,0,0,0,2,0,0,1,true};run(warm);
+- unsigned random=178191u;
+- for(int i=0;i<65536;++i){
+-  random=1664525u*random+1013904223u;Settings s=warm;
+-  s.role=i%3;s.wait=1+((random>>8)%4);s.step=1+((random>>14)%50);
+-  s.stop=(i%5)?0:1+((random>>6)%16);s.route=(i%11)?2:(i%4)+1;s.marker=i%31!=0;
+-  s.fightBlock=(i%4)?0:1+((random>>5)%15);s.handle=i%3?3:1;s.retry=(random>>23)%4;s.event=(i%7)?0:1+((random>>17)%15);s.style=(random>>30)&1;s.rounds=(random>>19)%10;run(s);
+- }puts("0092a3f0_TEST PASS");return 0;
+-}
+\ No newline at end of file
 diff --git a/rebuild/tests/00/92/CAIStateGroupDrunk_IsRunnable_00922600_test.cpp b/rebuild/tests/00/92/CAIStateGroupDrunk_IsRunnable_00922600_test.cpp
 index 08083c0..db26bbd 100644
 --- a/rebuild/tests/00/92/CAIStateGroupDrunk_IsRunnable_00922600_test.cpp
@@ -2283,712 +2854,3 @@ index 08083c0..db26bbd 100644
 -// CEditWorld::DrawGetWorldMap label is propagated), CVectorMap::LowerBound @ 0x004365B0 (interface 0xc3).
 -// Shape: the filter chain `IsOfType(0x14) && IsOriginatedByThing(creature)` is built in the frame (Bind2 pair of
 -// pointers at +8/+0xc, the type at +4, the UID filter at +0x10); a hit returns `xor al,al`; the rest is one
--// `&&` chain returned through the full register (`mov eax,1` / `xor eax,eax`), the creature reloaded from PBrain.
--// ---- shared AI state-group model (same shapes as the landed CAIStateGroup_* sources) ----
--class CTCBase;
--class CThing;
--class CWorld;
--class CThingAICreature;
- 
--// A thing's component table: the presence bitset at +0x20 (tested inline, bit N of dword N/32) and the sorted
--// {type, component} vector map at +0x44 searched with CVectorMap::LowerBound @ 0x0040F020 -- the inlined
--// GetInterface<T>() shape of the landed AI bodies (hit path: lookup result; miss path: the never-written slot).
--struct CInterfaceMap {
--    struct SEntry { long type; CTCBase* component; };
--    SEntry* first;
--    SEntry* last;
--    SEntry* LowerBound(const long* type) const;       // 0x0040F020
--};
--#pragma auto_inline(off)
--// Same-TU body of the CVectorMap<ETCInterfaceType, CTCBase*>::LowerBound instantiation (a template member, compiled in the
--// caller's TU): binary search for the first entry whose type is not below the key read through the pointer.
--__declspec(noinline) CInterfaceMap::SEntry* CInterfaceMap::LowerBound(const long* type) const
--{
--    SEntry* it = first;
--    long count = last - first;
--    while (count > 0) {
--        long half = count / 2;
--        if (it[half].type < *type) {
--            it += half + 1;
--            count -= half + 1;
--        } else
--            count = half;
--    }
--    return it;
--}
--#pragma auto_inline(on)
-+#pragma comment(linker, "/alternatename:@IsRunnable@8=?IsRunnable@CAIStateGroup_Drunk@@UAE_NXZ")
-+#pragma comment(linker, "/alternatename:??RCMessageEventFilter_IsTargettedAtThing@@QBE_NABVCMessageEvent@@@Z=@IsTargettedAtThing@12")
-+#pragma comment(linker, "/alternatename:??RCMessageEventFilter_IsOfType@@QBE_NABVCMessageEvent@@@Z=@IsOfType@12")
-+#pragma comment(linker, "/alternatename:??0CMessageEventFilter_IsTargettedAtThing@@QAE@ABVCThing@@@Z=@TargettedAtThing@12")
-+#pragma comment(linker, "/alternatename:?PeekWorld@CAIStateGroupBase@@IBEABVCWorld@@XZ=@PeekWorld@4")
-+#pragma comment(linker, "/alternatename:?PeekCurrentStateGroupName@CAIBrain@@QBEPBVCCharString@@XZ=@PeekName@4")
- 
--class CThing { public:
--    unsigned char _pad0[0x20];
--    unsigned long m_presentBits[9];             // +0x20 std::bitset of interface types
--    CInterfaceMap m_interfaces;                 // +0x44
--    unsigned char _pad1[0x45];
--    unsigned char m_flags91;                    // +0x91 bit 0: dead
--    unsigned long HasTC(long interfaceType) const     // the masked word (a bool return narrows to `shr ; test dl,1`)
--    {
--        return m_presentBits[interfaceType >> 5] & (1UL << (interfaceType & 31));
--    }
--    template<class T> FABLE_FORCEINLINE bool GetInterface(T** ppOut, long interfaceType)
--    {
--        if (m_presentBits[interfaceType >> 5] & (1UL << (interfaceType & 31))) {
--            long type = interfaceType;
--            CInterfaceMap* map = &m_interfaces;   // named pointer: retail advances esi to the map once
--            CInterfaceMap::SEntry* it = map->LowerBound(&type);
--            if (it == map->last || interfaceType < it->type)
--                it = map->last;
--            *ppOut = (T*)it->component;
--            return true;
--        }
--        return false;
--    }
--};
-+extern "C" bool __fastcall IsRunnable(void* group, int);
- 
--struct CBaseIntelligentPointer {
--    virtual void v00();
--    CThing* m_pItem;                            // +0x04
--    CThing* GetPItem() const;                   // 0x00A01B50
--};
--
--// IS_THING_ALIVE(ptr): the pointer is set and the thing's dead bit (+0x91 bit 0) is clear (inlined).
--inline bool IS_THING_ALIVE(const CBaseIntelligentPointer& p)
-+struct Node { Node* Next; Node* Prev; long Message[0x58 / 4]; };   // a node of the manager's list; in the message: Type +0x08, OriginatorUID +0x20, TargetUID +0x28
-+static Node g_nodes[6]; static void* g_manager[2] = { 0, &g_nodes[5] }; static void* g_world[0x80 / 4]; static bool g_bad;
-+static void* g_brain[8]; static void* g_group[0x70 / 4]; static void* g_creature[0x170 / 4];
-+static void Queue(int at, long type, long low, long high, long fromLow, long fromHigh)
- {
--    if (p.GetPItem() != 0) {
--        if (!(p.GetPItem()->m_flags91 & 1))
--            return true;
--    }
--    return false;
-+    Node* head = &g_nodes[5]; Node* n = &g_nodes[at];
-+    if (at == 0) head->Next = head->Prev = head;
-+    std::memset(n->Message, 0, sizeof n->Message); n->Message[2] = type; n->Message[8] = fromLow; n->Message[9] = fromHigh; n->Message[10] = low; n->Message[11] = high;
-+    n->Next = head; n->Prev = head->Prev; head->Prev->Next = n; head->Prev = n;
- }
--
--class CAIBrain { public:
--    unsigned char _pad[0x18];
--    CThing* PCreature;                          // +0x18
--};
--
--class CAIStateGroupBase { public:
--    virtual ~CAIStateGroupBase();               // slot 0
--    virtual void v01(); virtual void v02(); virtual void v03(); virtual void v04(); virtual void v05();
--    virtual void v06(); virtual void v07(); virtual void v08();
--    virtual void Cleanup();                     // slot 9  (+0x24)
--    virtual void OnReplace();                   // slot 10 (+0x28)
--    virtual bool IsRunnable();                  // slot 11 (+0x2c)
--    virtual void Update();                      // slot 12 (+0x30)
--    virtual void v13();
--    virtual long GetTimeToInitiate();           // slot 14 (+0x38)
--    virtual void v15(); virtual void v16(); virtual void v17();
--    CAIBrain* PBrain;                           // +0x04
--    long ScriptAIPriority;                      // +0x08
--    void* Name_PStringData;                     // +0x0c
--    unsigned char Terminated;                   // +0x10
--    unsigned char Priority;                     // +0x11
--    unsigned char Enabled;                      // +0x12
--    unsigned char _pad_0x13;
--    CWorld* GetPWorld();                        // 0x008FCFC0 (PBrain->+0x1c->+0x24; manifest "CPlayer::GetCurrentMode" is propagated)
--};
--
--
--// Retail builds message filters as an expression chain: `IsOfType(n) && HasExtraData() && IsForThing(t)`.
--// Each `operator&&` returns a CFilter_Bind2/CFilter_Bind3 holding POINTERS to its operands (the filter
--// temporaries live in the caller's frame until the call returns; the empty one-byte filter has a user
--// constructor so it takes no store and sits in the high byte of a slot), and FindMostRecentMessage takes the
--// bound filter by const reference (one `lea ; push`) -- the landed 0x00910D50 / 0x00939D70 model.
--class CMessageEventFilter_IsOfType { public:
--    long m_type;
--    CMessageEventFilter_IsOfType(long type) : m_type(type) { }
--};
--
--class CMessageEventFilter_HasExtraData { public:
--    CMessageEventFilter_HasExtraData() { }
--};
--
--struct CMessageEventFilter_IsForThing {
--    CThing* m_pThing;
--    CMessageEventFilter_IsForThing(CThing* thing) : m_pThing(thing) { }
--};
--
--class CMessageEventFilter_IsOriginatedByThing { public:
--    unsigned __int64 UID;                       // the originator's 64-bit UID (PDB)
--    CMessageEventFilter_IsOriginatedByThing(const CThing* thing);    // 0x006AF2B0 (0x006AF2B0 / 0x006AF290 twins, out of line, `ret 4`)
--};
--
--template<class A, class B> class CFilter_Bind2 { public:
--    const A* m_pFirst;
--    const B* m_pSecond;
--    CFilter_Bind2(const A& a, const B& b) : m_pFirst(&a), m_pSecond(&b) { }
--};
--
--template<class A, class B, class C> class CFilter_Bind3 { public:
--    const A* m_pFirst;
--    const B* m_pSecond;
--    const C* m_pThird;
--    CFilter_Bind3(const CFilter_Bind2<A, B>& ab, const C& c) : m_pFirst(ab.m_pFirst), m_pSecond(ab.m_pSecond), m_pThird(&c) { }
--};
--
--template<class A, class B> inline CFilter_Bind2<A, B> operator&&(const A& a, const B& b) { return CFilter_Bind2<A, B>(a, b); }
--template<class A, class B, class C> inline CFilter_Bind3<A, B, C> operator&&(const CFilter_Bind2<A, B>& ab, const C& c) { return CFilter_Bind3<A, B, C>(ab, c); }
--
--class CMessageEvent;
--class CMessageEventManager;
--class CWorld { public:
--    unsigned char _pad[0x60];
--    CMessageEventManager* m_pMessageManager;    // +0x60
--    CMessageEventManager* GetPMessageManager() { return m_pMessageManager; }
--};
--
--struct CAIStateGroupBaseW : CAIStateGroupBase {
--    CWorld* GetPThingWorld();                   // 0x008FCFA0
--};
--
--typedef CFilter_Bind2<CMessageEventFilter_IsOfType, CMessageEventFilter_IsOriginatedByThing> CDrunkFilter;
--
--class CMessageEventManager { public:
--    CMessageEvent* FindMostRecentMessage(const CDrunkFilter& filter);   // 0x008D46D0
--};
--long TmplSink_s7_1(const void* self, long seen);   // stand-in: the work FindMostRecentMessage does (outside the bytes graded here)
--#pragma auto_inline(off)
--// Same-TU stand-in for the FindMostRecentMessage instantiation (template bodies are compiled in the caller's TU): reads the const-reference
--// arguments (not the empty tags), stores the out pointers, lets no argument escape.
--__declspec(noinline) CMessageEvent* CMessageEventManager::FindMostRecentMessage(const CDrunkFilter& filter)
--{
--    long r = TmplSink_s7_1(this, 0 + *(const long*)&filter);
--    return (CMessageEvent*)r;
--}
--#pragma auto_inline(on)
--
--struct CTCDrunk {                               // interface 0xc3
--    unsigned char _pad[0xc];
--    unsigned char m_isDrunk;                    // +0x0c
--};
--
--struct CBrainOverride;
--struct CAIBrainX : CAIBrain {
--    CBrainOverride* GetPOverride();             // 0x0088B7D0
--};
--
--struct CAIStateGroup_Drunk : CAIStateGroupBaseW {
--    virtual bool IsRunnable();
--};
--
--bool CAIStateGroup_Drunk::IsRunnable()
-+extern "C" bool __fastcall IsOfType(const long* filter, int, const long* message) { return message[2] == *filter; }
-+extern "C" bool __fastcall IsTargettedAtThing(const long* filter, int, const long* message) { return message[10] == filter[0] && message[11] == filter[1]; }
-+extern "C" void* __fastcall TargettedAtThing(void** filter, int, void* const* thing) { filter[0] = thing[6]; filter[1] = thing[7]; return filter; }
-+extern "C" void* __fastcall PeekWorld(void* group) { if (group != g_group) g_bad = true; return g_world; }
-+struct Entry { long Key; void* Component; };
-+static unsigned char g_drunk[0x10], g_other[0x10]; static Entry g_entries[3] = { { 0xC2, g_other }, { 0xC3, g_drunk }, { 0xC4, g_other } };
-+static void* g_name; extern "C" void* __fastcall PeekName(void* brain) { if (brain != g_brain) g_bad = true; return g_name; }
-+static bool Run(const char* what, bool aimed, bool named, bool there, bool drunk, bool want)
- {
--    CThing* creature = PBrain->PCreature;
--    if (GetPThingWorld()->GetPMessageManager()->FindMostRecentMessage(
--            CMessageEventFilter_IsOfType(0x14) && CMessageEventFilter_IsOriginatedByThing(creature)))
--        return false;
--    CTCDrunk* drunk;
--    return ((CAIBrainX*)PBrain)->GetPOverride() == 0
--        && PBrain->PCreature->GetInterface(&drunk, 0xc3)
--        && drunk->m_isDrunk;
-+    void* before[0x70 / 4]; std::memset(g_group, 0xCD, sizeof g_group); g_group[1] = g_brain; std::memcpy(before, g_group, sizeof before); std::memset(g_drunk, 0xCD, sizeof g_drunk); g_drunk[0xC] = drunk;
-+    Queue(0, 0x14, 71, 73, 71, 72); Queue(1, 0x15, 71, 72, 0, 0); Queue(2, 0x14, 70, 72, 71, 72); if (aimed) Queue(3, 0x14, 71, 72, 5, 5);   // only the last one is a player interaction aimed at this creature
-+    g_name = named ? g_other : 0; g_creature[0x38 / 4] = (void*)(there ? 8 : 0xFFFFFFF7);
-+    bool got = IsRunnable(g_group, 0), good = !g_bad && got == want && std::memcmp(before, g_group, sizeof before) == 0;
-+    if (!good) std::printf("00922600_TEST FAIL %s\n", what);
-+    return good;
- }
- 
--// ---- stubs and driver ----
--void CBaseIntelligentPointer::v00() {}
--void CAIStateGroupBase::v01() {}
--void CAIStateGroupBase::v02() {}
--void CAIStateGroupBase::v03() {}
--void CAIStateGroupBase::v04() {}
--void CAIStateGroupBase::v05() {}
--void CAIStateGroupBase::v06() {}
--void CAIStateGroupBase::v07() {}
--void CAIStateGroupBase::v08() {}
--void CAIStateGroupBase::v13() {}
--void CAIStateGroupBase::v15() {}
--void CAIStateGroupBase::v16() {}
--void CAIStateGroupBase::v17() {}
--static int g_find = 0, g_lb = 0, g_orig = 0; static long g_msg = 0; static long g_type = -1; static const CThing* g_originator = 0;
--static CWorld g_world; static CMessageEventManager g_mm; static long g_override = 0;
--long TmplSink_s7_1(const void* self, long seen)
--{   // FindMostRecentMessage: the filter's first word is the address of the IsOfType filter
--    ++g_find; CHECK(self == &g_mm); g_type = ((const CMessageEventFilter_IsOfType*)seen)->m_type; return g_msg;
--}
--CMessageEventFilter_IsOriginatedByThing::CMessageEventFilter_IsOriginatedByThing(const CThing* thing) { ++g_orig; g_originator = thing; UID = 0; }
--CWorld* CAIStateGroupBaseW::GetPThingWorld() { return &g_world; }
--CBrainOverride* CAIBrainX::GetPOverride() { return (CBrainOverride*)g_override; }
--CAIStateGroupBase::~CAIStateGroupBase() {}
--void CAIStateGroupBase::Cleanup() {} void CAIStateGroupBase::OnReplace() {} bool CAIStateGroupBase::IsRunnable() { return false; }
--void CAIStateGroupBase::Update() {} long CAIStateGroupBase::GetTimeToInitiate() { return 0; }
- int main()
- {
--    g_world.m_pMessageManager = &g_mm;
--    static CThing creature; static CTCDrunk drunk; drunk.m_isDrunk = 1;
--    CInterfaceMap::SEntry entries[2] = { { 0x10, 0 }, { 0xc3, (CTCBase*)&drunk } };
--    creature.m_interfaces.first = entries; creature.m_interfaces.last = entries + 2; creature.m_presentBits[0xc3 >> 5] = 1UL << (0xc3 & 31);
--    static unsigned char brainRaw[0x40]; CAIBrain& brain = *(CAIBrain*)brainRaw; brain.PCreature = &creature;
--    static unsigned char raw[sizeof(CAIStateGroup_Drunk)]; CAIStateGroup_Drunk& g = *(CAIStateGroup_Drunk*)raw; g.PBrain = &brain;
--    CHECK(g.CAIStateGroup_Drunk::IsRunnable() == true); CHECK(g_find == 1 && g_type == 0x14 && g_orig == 1 && g_originator == &creature);
--    g_msg = 0x100; CHECK(g.CAIStateGroup_Drunk::IsRunnable() == false);   // a recent drunk message
--    g_msg = 0; g_override = 1; CHECK(g.CAIStateGroup_Drunk::IsRunnable() == false);   // a brain override
--    g_override = 0; drunk.m_isDrunk = 0; CHECK(g.CAIStateGroup_Drunk::IsRunnable() == false);
--    drunk.m_isDrunk = 1; creature.m_presentBits[0xc3 >> 5] = 0; CHECK(g.CAIStateGroup_Drunk::IsRunnable() == false);   // no drunk interface
--    if (fails == 0) printf("00922600_TEST PASS\n"); else printf("00922600_TEST FAIL\n");
--    return fails;
--}
-\ No newline at end of file
-+    g_brain[6] = g_creature; g_creature[6] = (void*)71; g_creature[7] = (void*)72; g_world[0x60 / 4] = g_manager;
-+    g_creature[0x44 / 4] = g_entries; g_creature[0x48 / 4] = g_creature[0x4C / 4] = g_entries + 3;
-+    if (!Run("drunk", false, false, true, true, true) || !Run("sober", false, false, true, false, false) || !Run("message", true, false, true, true, false)
-+        || !Run("another group runs", false, true, true, true, false) || !Run("no component", false, false, false, true, false)) return 1;
-+    std::printf("00922600_TEST PASS\n");
-+    return 0;
-+}
-diff --git a/rebuild/tests/00/92/CAIStateGroupDrunk_IsStillValid_009226b0_test.cpp b/rebuild/tests/00/92/CAIStateGroupDrunk_IsStillValid_009226b0_test.cpp
-index a8b7543..e880861 100644
---- a/rebuild/tests/00/92/CAIStateGroupDrunk_IsStillValid_009226b0_test.cpp
-+++ b/rebuild/tests/00/92/CAIStateGroupDrunk_IsStillValid_009226b0_test.cpp
-@@ -1,244 +1,48 @@
--// Behaviour test for 009226b0: src/009226b0.cpp copied verbatim; IsStillValid is true only when no type-0x14 message from the
--// creature is pending and the creature's drunkenness component says drunk.
--#include "fable_compiler.h"
-+// Behaviour test for 0x009226B0, CAIStateGroup_Drunk::IsStillValid. It links the row's object, its copy of FindMostRecentMessage (0x008D46D0) included.
-+// The group stays valid while the creature's drunkenness component (interface 0xC3) says drunk (+0x0C) and no player interaction (message type 0x14) is aimed at the
-+// creature. A message that comes from the creature, or one of the same type for another thing, does not count. The group is not written.
- #include <cstdio>
--static int fails = 0;
--#define CHECK(c) do { if (!(c)) { ++fails; printf("FAIL %d: %s\n", __LINE__, #c); } } while (0)
--// ---- source (verbatim) ----
--// CAIStateGroup_Drunk::IsStillValid() const -- still valid while no type-0x14 message is pending from the creature and its drunkenness component (interface 0xC3) still says drunk
--// Retry 10b: the landed sibling CAIStateGroup_Drunk::IsRunnable (0x00922600) model copied verbatim -- the filter is
--// `IsOfType(0x14) && IsOriginatedByThing(creature)` over a named creature local, and the TU carries the same-TU noinline
--// FindMostRecentMessage stand-in reading the bound filter through its const reference; with both, VC7.1 stores the Bind2
--// first pointer before the originator constructor call as retail does (the parked model stored it after the call).
--// Leaf: IsStillValid
--// Retail: Fable.exe (TLC, VC7.1) function @ 0x009226B0, length 156 bytes (+ int3 padding).
--// Callees: CMessageEventFilter_IsOriginatedByThing ctor @ 0x006AF290 (const CThing*: copies the 64-bit UID at +0x18/+0x1c),
--// the second world accessor @ 0x008FCFA0 (message manager at +0x60), CMessageEventManager::FindMostRecentMessage
--// <CFilter_Bind2<IsOfType, IsOriginatedByThing>> @ 0x008D46D0, CVectorMap::LowerBound @ 0x004365B0 (interface 0xC3).
--// Shape: the message pointer is kept in edi across the drunkenness lookup; the lookup's bool is NOT tested (the miss
--// path reads the dead key slot `[esp+8]`); `message == 0 && drunk->m_isDrunk` returns a full-register 0/1.
--// ---- shared AI state-group model (same shapes as the landed CAIStateGroup_* sources) ----
--class CTCBase;
--class CThing;
--class CWorld;
--class CThingAICreature;
-+#include <cstdlib>
-+#include <cstring>
- 
--// A thing's component table: the presence bitset at +0x20 (tested inline, bit N of dword N/32) and the sorted
--// {type, component} vector map at +0x44 searched with CVectorMap::LowerBound @ 0x0040F020 -- the inlined
--// GetInterface<T>() shape of the landed AI bodies (hit path: lookup result; miss path: the never-written slot).
--struct CInterfaceMap {
--    struct SEntry { long type; CTCBase* component; };
--    SEntry* first;
--    SEntry* last;
--    SEntry* LowerBound(const long* type) const;       // 0x0040F020
--};
--#pragma auto_inline(off)
--// Same-TU body of the CVectorMap<ETCInterfaceType, CTCBase*>::LowerBound instantiation (a template member, compiled in the
--// caller's TU): binary search for the first entry whose type is not below the key read through the pointer.
--__declspec(noinline) CInterfaceMap::SEntry* CInterfaceMap::LowerBound(const long* type) const
--{
--    SEntry* it = first;
--    long count = last - first;
--    while (count > 0) {
--        long half = count / 2;
--        if (it[half].type < *type) {
--            it += half + 1;
--            count -= half + 1;
--        } else
--            count = half;
--    }
--    return it;
--}
--#pragma auto_inline(on)
-+#pragma comment(linker, "/alternatename:@IsStillValid@8=?IsStillValid@CAIStateGroup_Drunk@@UBE_NXZ")
-+#pragma comment(linker, "/alternatename:??RCMessageEventFilter_IsTargettedAtThing@@QBE_NABVCMessageEvent@@@Z=@IsTargettedAtThing@12")
-+#pragma comment(linker, "/alternatename:??RCMessageEventFilter_IsOfType@@QBE_NABVCMessageEvent@@@Z=@IsOfType@12")
-+#pragma comment(linker, "/alternatename:??0CMessageEventFilter_IsTargettedAtThing@@QAE@ABVCThing@@@Z=@TargettedAtThing@12")
-+#pragma comment(linker, "/alternatename:?PeekWorld@CAIStateGroupBase@@IBEABVCWorld@@XZ=@PeekWorld@4")
- 
--class CThing { public:
--    unsigned char _pad0[0x20];
--    unsigned long m_presentBits[9];             // +0x20 std::bitset of interface types
--    CInterfaceMap m_interfaces;                 // +0x44
--    unsigned char _pad1[0x45];
--    unsigned char m_flags91;                    // +0x91 bit 0: dead
--    unsigned long HasTC(long interfaceType) const     // the masked word (a bool return narrows to `shr ; test dl,1`)
--    {
--        return m_presentBits[interfaceType >> 5] & (1UL << (interfaceType & 31));
--    }
--    template<class T> FABLE_FORCEINLINE bool GetInterface(T** ppOut, long interfaceType)
--    {
--        if (m_presentBits[interfaceType >> 5] & (1UL << (interfaceType & 31))) {
--            long type = interfaceType;
--            CInterfaceMap* map = &m_interfaces;   // named pointer: retail advances esi to the map once
--            CInterfaceMap::SEntry* it = map->LowerBound(&type);
--            if (it == map->last || interfaceType < it->type)
--                it = map->last;
--            *ppOut = (T*)it->component;
--            return true;
--        }
--        return false;
--    }
--};
-+extern "C" bool __fastcall IsStillValid(const void* group, int);
- 
--struct CBaseIntelligentPointer {
--    virtual void v00();
--    CThing* m_pItem;                            // +0x04
--    CThing* GetPItem() const;                   // 0x00A01B50
--};
--
--// IS_THING_ALIVE(ptr): the pointer is set and the thing's dead bit (+0x91 bit 0) is clear (inlined).
--inline bool IS_THING_ALIVE(const CBaseIntelligentPointer& p)
-+struct Node { Node* Next; Node* Prev; long Message[0x58 / 4]; };   // a node of the manager's list; in the message: Type +0x08, OriginatorUID +0x20, TargetUID +0x28
-+static Node g_nodes[6]; static void* g_manager[2] = { 0, &g_nodes[5] }; static void* g_world[0x80 / 4]; static bool g_bad;
-+static void* g_brain[8]; static void* g_group[0x70 / 4]; static void* g_creature[0x170 / 4];
-+static void Queue(int at, long type, long low, long high, long fromLow, long fromHigh)
- {
--    if (p.GetPItem() != 0) {
--        if (!(p.GetPItem()->m_flags91 & 1))
--            return true;
--    }
--    return false;
-+    Node* head = &g_nodes[5]; Node* n = &g_nodes[at];
-+    if (at == 0) head->Next = head->Prev = head;
-+    std::memset(n->Message, 0, sizeof n->Message); n->Message[2] = type; n->Message[8] = fromLow; n->Message[9] = fromHigh; n->Message[10] = low; n->Message[11] = high;
-+    n->Next = head; n->Prev = head->Prev; head->Prev->Next = n; head->Prev = n;
- }
--
--class CAIBrain { public:
--    unsigned char _pad[0x18];
--    CThing* PCreature;                          // +0x18
--};
--
--class CAIStateGroupBase { public:
--    virtual ~CAIStateGroupBase();               // slot 0
--    virtual void v01(); virtual void v02(); virtual void v03(); virtual void v04(); virtual void v05();
--    virtual void v06(); virtual void v07(); virtual void v08();
--    virtual void Cleanup();                     // slot 9  (+0x24)
--    virtual void OnReplace();                   // slot 10 (+0x28)
--    virtual bool IsRunnable();                  // slot 11 (+0x2c)
--    virtual void Update();                      // slot 12 (+0x30)
--    virtual void v13();
--    virtual long GetTimeToInitiate();           // slot 14 (+0x38)
--    virtual void v15(); virtual void v16(); virtual void v17();
--    CAIBrain* PBrain;                           // +0x04
--    long ScriptAIPriority;                      // +0x08
--    void* Name_PStringData;                     // +0x0c
--    unsigned char Terminated;                   // +0x10
--    unsigned char Priority;                     // +0x11
--    unsigned char Enabled;                      // +0x12
--    unsigned char _pad_0x13;
--    CWorld* GetPWorld();                        // 0x008FCFC0 (PBrain->+0x1c->+0x24; manifest "CPlayer::GetCurrentMode" is propagated)
--};
--
--
--// Retail builds message filters as an expression chain: `IsOfType(n) && HasExtraData() && IsForThing(t)`.
--// Each `operator&&` returns a CFilter_Bind2/CFilter_Bind3 holding POINTERS to its operands (the filter
--// temporaries live in the caller's frame until the call returns; the empty one-byte filter has a user
--// constructor so it takes no store and sits in the high byte of a slot), and FindMostRecentMessage takes the
--// bound filter by const reference (one `lea ; push`) -- the landed 0x00910D50 / 0x00939D70 model.
--class CMessageEventFilter_IsOfType { public:
--    long m_type;
--    CMessageEventFilter_IsOfType(long type) : m_type(type) { }
--};
--
--class CMessageEventFilter_HasExtraData { public:
--    CMessageEventFilter_HasExtraData() { }
--};
--
--struct CMessageEventFilter_IsForThing {
--    CThing* m_pThing;
--    CMessageEventFilter_IsForThing(CThing* thing) : m_pThing(thing) { }
--};
--
--class CMessageEventFilter_IsOriginatedByThing { public:
--    unsigned __int64 UID;                       // the originator's 64-bit UID (PDB)
--    CMessageEventFilter_IsOriginatedByThing(const CThing* thing);    // 0x006AF2B0 (0x006AF2B0 / 0x006AF290 twins, out of line, `ret 4`)
--};
--
--template<class A, class B> class CFilter_Bind2 { public:
--    const A* m_pFirst;
--    const B* m_pSecond;
--    CFilter_Bind2(const A& a, const B& b) : m_pFirst(&a), m_pSecond(&b) { }
--};
--
--template<class A, class B, class C> class CFilter_Bind3 { public:
--    const A* m_pFirst;
--    const B* m_pSecond;
--    const C* m_pThird;
--    CFilter_Bind3(const CFilter_Bind2<A, B>& ab, const C& c) : m_pFirst(ab.m_pFirst), m_pSecond(ab.m_pSecond), m_pThird(&c) { }
--};
--
--template<class A, class B> inline CFilter_Bind2<A, B> operator&&(const A& a, const B& b) { return CFilter_Bind2<A, B>(a, b); }
--template<class A, class B, class C> inline CFilter_Bind3<A, B, C> operator&&(const CFilter_Bind2<A, B>& ab, const C& c) { return CFilter_Bind3<A, B, C>(ab, c); }
--
--class CMessageEvent;
--class CMessageEventManager;
--class CWorld { public:
--    unsigned char _pad[0x60];
--    CMessageEventManager* m_pMessageManager;    // +0x60
--    CMessageEventManager* GetPMessageManager() { return m_pMessageManager; }
--};
--
--struct CAIStateGroupBaseW : CAIStateGroupBase {
--    CWorld* GetPThingWorld() const;             // 0x008FCFA0
--};
--
--typedef CFilter_Bind2<CMessageEventFilter_IsOfType, CMessageEventFilter_IsOriginatedByThing> CDrunkFilter;
--
--class CMessageEventManager { public:
--    CMessageEvent* FindMostRecentMessage(const CDrunkFilter& filter);   // 0x008D46D0
--};
--long TmplSink_s7_1(const void* self, long seen);   // stand-in: the work FindMostRecentMessage does (outside the bytes graded here)
--#pragma auto_inline(off)
--// Same-TU stand-in for the FindMostRecentMessage instantiation (template bodies are compiled in the caller's TU): reads the const-reference
--// arguments (not the empty tags), stores the out pointers, lets no argument escape.
--__declspec(noinline) CMessageEvent* CMessageEventManager::FindMostRecentMessage(const CDrunkFilter& filter)
--{
--    long r = TmplSink_s7_1(this, 0 + *(const long*)&filter);
--    return (CMessageEvent*)r;
--}
--#pragma auto_inline(on)
--
--struct CTCDrunk {                               // interface 0xc3
--    unsigned char _pad[0xc];
--    unsigned char m_isDrunk;                    // +0x0c
--};
--
--struct CBrainOverride;
--struct CAIBrainX : CAIBrain {
--    CBrainOverride* GetPOverride();             // 0x0088B7D0
--};
--
--struct CAIStateGroup_Drunk : CAIStateGroupBaseW {
--    virtual bool IsRunnable();                  // 0x00922600 (landed)
--    virtual bool IsStillValid() const;
--};
--
--bool CAIStateGroup_Drunk::IsStillValid() const
-+extern "C" bool __fastcall IsOfType(const long* filter, int, const long* message) { return message[2] == *filter; }
-+extern "C" bool __fastcall IsTargettedAtThing(const long* filter, int, const long* message) { return message[10] == filter[0] && message[11] == filter[1]; }
-+extern "C" void* __fastcall TargettedAtThing(void** filter, int, void* const* thing) { filter[0] = thing[6]; filter[1] = thing[7]; return filter; }
-+extern "C" void* __fastcall PeekWorld(void* group) { if (group != g_group) g_bad = true; return g_world; }
-+struct Entry { long Key; void* Component; };
-+static unsigned char g_drunk[0x10], g_other[0x10]; static Entry g_entries[3] = { { 0xC2, g_other }, { 0xC3, g_drunk }, { 0xC4, g_other } };
-+static bool Run(const char* what, bool aimed, bool drunk, bool want)
- {
--    CThing* creature = PBrain->PCreature;
--    CMessageEvent* message = GetPThingWorld()->GetPMessageManager()->FindMostRecentMessage(
--            CMessageEventFilter_IsOfType(0x14) && CMessageEventFilter_IsOriginatedByThing(creature));
--    CTCDrunk* drunk;
--    PBrain->PCreature->GetInterface(&drunk, 0xc3);
--    return message == 0 && drunk->m_isDrunk;
-+    void* before[0x70 / 4]; std::memset(g_group, 0xCD, sizeof g_group); g_group[1] = g_brain; std::memcpy(before, g_group, sizeof before); std::memset(g_drunk, 0xCD, sizeof g_drunk); g_drunk[0xC] = drunk;
-+    Queue(0, 0x14, 71, 73, 71, 72); Queue(1, 0x15, 71, 72, 0, 0); Queue(2, 0x14, 70, 72, 71, 72); if (aimed) Queue(3, 0x14, 71, 72, 5, 5);   // only the last one is a player interaction aimed at this creature
-+    bool got = IsStillValid(g_group, 0), good = !g_bad && got == want && std::memcmp(before, g_group, sizeof before) == 0;
-+    if (!good) std::printf("009226b0_TEST FAIL %s\n", what);
-+    return good;
- }
--// ---- end source ----
--void CBaseIntelligentPointer::v00() {}
--void CAIStateGroupBase::v01() {} void CAIStateGroupBase::v02() {} void CAIStateGroupBase::v03() {} void CAIStateGroupBase::v04() {} void CAIStateGroupBase::v05() {} void CAIStateGroupBase::v06() {} void CAIStateGroupBase::v07() {} void CAIStateGroupBase::v08() {} void CAIStateGroupBase::v13() {} void CAIStateGroupBase::v15() {} void CAIStateGroupBase::v16() {} void CAIStateGroupBase::v17() {}
- 
--static int g_find = 0, g_orig = 0; static long g_msg = 0; static long g_type = -1; static const CThing* g_originator = 0;
--static CWorld g_world; static CMessageEventManager g_mm;
--long TmplSink_s7_1(const void* self, long seen)
--{   // FindMostRecentMessage: the filter's first word is the address of the IsOfType filter
--    ++g_find; CHECK(self == &g_mm); g_type = ((const CMessageEventFilter_IsOfType*)seen)->m_type; return g_msg;
--}
--CMessageEventFilter_IsOriginatedByThing::CMessageEventFilter_IsOriginatedByThing(const CThing* thing) { ++g_orig; g_originator = thing; UID = 0; }
--CWorld* CAIStateGroupBaseW::GetPThingWorld() const { return &g_world; }
--CBrainOverride* CAIBrainX::GetPOverride() { return 0; }
--bool CAIStateGroup_Drunk::IsRunnable() { return false; }
--CAIStateGroupBase::~CAIStateGroupBase() {}
--void CAIStateGroupBase::Cleanup() {} void CAIStateGroupBase::OnReplace() {} bool CAIStateGroupBase::IsRunnable() { return false; }
--void CAIStateGroupBase::Update() {} long CAIStateGroupBase::GetTimeToInitiate() { return 0; }
- int main()
- {
--    g_world.m_pMessageManager = &g_mm;
--    static CThing creature; static CTCDrunk drunk; drunk.m_isDrunk = 1;
--    CInterfaceMap::SEntry entries[2] = { { 0x10, 0 }, { 0xc3, (CTCBase*)&drunk } };
--    creature.m_interfaces.first = entries; creature.m_interfaces.last = entries + 2; creature.m_presentBits[0xc3 >> 5] = 1UL << (0xc3 & 31);
--    static unsigned char brainRaw[0x40]; CAIBrain& brain = *(CAIBrain*)brainRaw; brain.PCreature = &creature;
--    static unsigned char raw[sizeof(CAIStateGroup_Drunk)]; CAIStateGroup_Drunk& g = *(CAIStateGroup_Drunk*)raw; g.PBrain = &brain;
--    CHECK(g.CAIStateGroup_Drunk::IsStillValid() == true); CHECK(g_find == 1 && g_type == 0x14 && g_orig == 1 && g_originator == &creature);
--    g_msg = 0x100; CHECK(g.CAIStateGroup_Drunk::IsStillValid() == false);   // a pending drunk message
--    g_msg = 0; drunk.m_isDrunk = 0; CHECK(g.CAIStateGroup_Drunk::IsStillValid() == false);   // sobered up
--    if (fails == 0) printf("009226b0_TEST PASS\n"); else printf("009226b0_TEST FAIL\n");
--    return fails;
--}
-\ No newline at end of file
-+    g_brain[6] = g_creature; g_creature[6] = (void*)71; g_creature[7] = (void*)72; g_world[0x60 / 4] = g_manager;
-+    g_creature[0x38 / 4] = (void*)8; g_creature[0x44 / 4] = g_entries; g_creature[0x48 / 4] = g_creature[0x4C / 4] = g_entries + 3;
-+    if (!Run("drunk, no message", false, true, true) || !Run("sober", false, false, false) || !Run("drunk, message", true, true, false) || !Run("sober, message", true, false, false)) return 1;
-+    std::printf("009226b0_TEST PASS\n");
-+    return 0;
-+}
-diff --git a/rebuild/tests/00/92/CAIStateGroupMinionSleep_IsStillValid_0092c5a0_test.cpp b/rebuild/tests/00/92/CAIStateGroupMinionSleep_IsStillValid_0092c5a0_test.cpp
-index dcfd9ad..76d468e 100644
---- a/rebuild/tests/00/92/CAIStateGroupMinionSleep_IsStillValid_0092c5a0_test.cpp
-+++ b/rebuild/tests/00/92/CAIStateGroupMinionSleep_IsStillValid_0092c5a0_test.cpp
-@@ -1,91 +1,70 @@
--// Behaviour test for CAIStateGroup_MinionSleep::IsStillValid (0x0092C5A0): a copy of the model with stub callees.
-+// Behaviour test for 0x0092C5A0, CAIStateGroup_MinionSleep::IsStillValid. It links the row's object, its copy of FindMostRecentMessage (0x008D46D0) included.
-+// False when the creature has a village and an attack (message type 4) is aimed at it, when it sleeps in a bed (mode 13) more than 0.1 from BedPos (+0x3C, height not
-+// counted), when it died (event 6) or was hit (event 1), and when the bed (+0x14) is gone or dead (+0x91 bit 0). Otherwise true. The group is not written.
- #include <cstdio>
--#include <cmath>
-+#include <cstdlib>
-+#include <cstring>
- 
--class C3DVector { public: float X, Y, Z; };
--class CThing;
--struct CTCVillager { int village; };
--struct CMode { long type; long GetModeType() { return type; } };
--class CTCCreatureModeManager { public: CMode* cur; CMode* GetCurrentMode() { return cur; } };
--struct CTCModeManager42 { unsigned long active; bool IsModeActive(unsigned long t) const { return (active >> t) & 1; } };
-+#pragma comment(linker, "/alternatename:@IsStillValid@8=?IsStillValid@CAIStateGroup_MinionSleep@@UBE_NXZ")
-+#pragma comment(linker, "/alternatename:??RCMessageEventFilter_IsTargettedAtThing@@QBE_NABVCMessageEvent@@@Z=@IsTargettedAtThing@12")
-+#pragma comment(linker, "/alternatename:??RCMessageEventFilter_IsOfType@@QBE_NABVCMessageEvent@@@Z=@IsOfType@12")
-+#pragma comment(linker, "/alternatename:??0CMessageEventFilter_IsTargettedAtThing@@QAE@ABVCThing@@@Z=@TargettedAtThing@12")
-+#pragma comment(linker, "/alternatename:?PeekWorld@CAIStateGroupBase@@IBEABVCWorld@@XZ=@PeekWorld@4")
-+#pragma comment(linker, "/alternatename:?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ=@GetPItem@4")
-+#pragma comment(linker, "/alternatename:?HasEventOfType@CTCEntityEvents@@QBE_NW4EEventType@NEntityEvents@@@Z=@HasEventOfType@12")
-+#pragma comment(linker, "/alternatename:?GetPos@CThing@@QBEABVC3DVector@@XZ=@GetPos@4")
-+#pragma comment(linker, "/alternatename:?GetCurrentMode@CTCCreatureModeManager@@QBEAAVCModeBase@1@XZ=@GetCurrentMode@4")
-+#pragma comment(linker, "/alternatename:?GetPVillage@CTCVillageMember@@QBEPAVCTCVillage@@XZ=@GetPVillage@4")
- 
--class CThing { public:
--    unsigned char flags91;
--    C3DVector pos;
--    CTCVillager* villager;
--    CTCCreatureModeManager* modes;
--    CTCModeManager42* m42;
--    const C3DVector& GetPosition() const { return pos; }
--};
--struct CBaseIntelligentPointer { CThing* item; CThing* GetPItem() const { return item; } };
--inline bool IS_THING_ALIVE(const CBaseIntelligentPointer& p)
-+extern "C" void Unexpected() { std::printf("FAIL unexpected call\n"); std::exit(2); }
-+extern "C" bool __fastcall IsStillValid(const void* group, int);
-+
-+struct Node { Node* Next; Node* Prev; long Message[0x58 / 4]; };   // a node of the manager's list; in the message: Type +0x08, OriginatorUID +0x20, TargetUID +0x28
-+static Node g_nodes[6]; static void* g_manager[2] = { 0, &g_nodes[5] }; static void* g_world[0x80 / 4]; static bool g_bad;
-+static void* g_brain[8]; static void* g_group[0x70 / 4]; static void* g_creature[0x170 / 4];
-+static void Queue(int at, long type, long low, long high, long fromLow, long fromHigh)
- {
--    if (p.GetPItem() != 0) {
--        if (!(p.GetPItem()->flags91 & 1))
--            return true;
--    }
--    return false;
-+    Node* head = &g_nodes[5]; Node* n = &g_nodes[at];
-+    if (at == 0) head->Next = head->Prev = head;
-+    std::memset(n->Message, 0, sizeof n->Message); n->Message[2] = type; n->Message[8] = fromLow; n->Message[9] = fromHigh; n->Message[10] = low; n->Message[11] = high;
-+    n->Next = head; n->Prev = head->Prev; head->Prev->Next = n; head->Prev = n;
- }
--class CAIBrain { public: CThing* PCreature; };
--static int g_villageMessage;
--static int g_lastType; static const CThing* g_lastOrigin;
--
--struct CAIStateGroup_MinionSleep {
--    CAIBrain* PBrain;
--    CBaseIntelligentPointer PBed;
--    C3DVector BedPos;
--    bool IsStillValid() const;
--};
-+extern "C" bool __fastcall IsOfType(const long* filter, int, const long* message) { return message[2] == *filter; }
-+extern "C" bool __fastcall IsTargettedAtThing(const long* filter, int, const long* message) { return message[10] == filter[0] && message[11] == filter[1]; }
-+extern "C" void* __fastcall TargettedAtThing(void** filter, int, void* const* thing) { filter[0] = thing[6]; filter[1] = thing[7]; return filter; }
-+extern "C" void* __fastcall PeekWorld(void* group) { if (group != g_group) g_bad = true; return g_world; }
-+struct Entry { long Key; void* Component; };
-+static int g_member, g_modes, g_events, g_other;
-+static Entry g_entries[7] = { { 0x22, &g_other }, { 0x23, &g_member }, { 0x24, &g_other }, { 0x31, &g_modes }, { 0x32, &g_other }, { 0x42, &g_events }, { 0x43, &g_other } };
-+static unsigned char g_bed[0xA0]; static bool g_village, g_far; static long g_mode, g_event; static float g_pos[3];
-+extern "C" void* __fastcall GetPVillage(void* member) { if (member != &g_member) g_bad = true; return g_village ? &g_other : 0; }
-+static unsigned long __fastcall GetType(void*) { return g_mode; }
-+static void Never() { Unexpected(); }
-+static void* g_modeTable[8] = { (void*)&Never, (void*)&GetType, (void*)&Never, (void*)&Never, (void*)&Never, (void*)&Never, (void*)&Never, (void*)&Never }; static void* g_modeObject[2] = { g_modeTable, 0 };
-+extern "C" void* __fastcall GetCurrentMode(void* modes) { if (modes != &g_modes) g_bad = true; return g_modeObject; }
-+extern "C" const float* __fastcall GetPos(void* thing) { if (thing != g_creature) g_bad = true; return g_pos; }
-+extern "C" bool __fastcall HasEventOfType(void* events, int, long type) { if (events != &g_events || (type != 1 && type != 6)) g_bad = true; return type == g_event; }
-+extern "C" void* __fastcall GetPItem(void** pointer) { if (pointer != g_group + 5) g_bad = true; return pointer[1]; }
- 
--bool CAIStateGroup_MinionSleep::IsStillValid() const
-+static bool Run(const char* what, bool aimed, bool village, long mode, float dx, float dy, long event, int bed, bool want)
- {
--    CTCVillager* villager = PBrain->PCreature->villager;
--    if (villager->village != 0) {
--        CThing* creature = PBrain->PCreature;
--        g_lastType = 4; g_lastOrigin = creature;
--        if (g_villageMessage)
--            return false;
--    }
--    CTCCreatureModeManager* modes = PBrain->PCreature->modes;
--    if (modes->GetCurrentMode()->GetModeType() == 0xd) {
--        const C3DVector& pos = PBrain->PCreature->GetPosition();
--        float dx = BedPos.X - pos.X;
--        float dy = BedPos.Y - pos.Y;
--        if ((float)std::sqrt(dy * dy + dx * dx) > 0.1f)
--            return false;
--    }
--    const CThing* creature = PBrain->PCreature;
--    CTCModeManager42* manager = creature->m42;
--    if (manager->IsModeActive(6) || manager->IsModeActive(1))
--        return false;
--    if (IS_THING_ALIVE(PBed))
--        return true;
--    return false;
-+    void* before[0x70 / 4]; float place[3] = { 10.0f, 20.0f, 30.0f };
-+    std::memset(g_group, 0xCD, sizeof g_group); g_group[1] = g_brain; g_group[6] = bed ? g_bed : 0; std::memcpy(g_group + 15, place, sizeof place); std::memcpy(before, g_group, sizeof before);
-+    Queue(0, 4, 71, 73, 71, 72); Queue(1, 5, 71, 72, 0, 0); if (aimed) Queue(2, 4, 71, 72, 5, 5);   // only the last one is an attack aimed at this creature
-+    g_bed[0x91] = bed == 2 ? 0x0D : 0x0C; g_village = village; g_mode = mode; g_event = event; g_pos[0] = 10.0f + dx; g_pos[1] = 20.0f + dy; g_pos[2] = 99.0f;
-+    bool got = IsStillValid(g_group, 0), good = !g_bad && got == want && std::memcmp(before, g_group, sizeof before) == 0;
-+    if (!good) std::printf("0092c5a0_TEST FAIL %s\n", what);
-+    return good;
- }
- 
- int main()
- {
--    CTCVillager vil = { 0 };
--    CMode mode = { 0xd };
--    CTCCreatureModeManager mm = { &mode };
--    CTCModeManager42 m42 = { 0 };
--    CThing creature; creature.flags91 = 0; creature.pos.X = 1.0f; creature.pos.Y = 2.0f; creature.pos.Z = 9.0f;
--    creature.villager = &vil; creature.modes = &mm; creature.m42 = &m42;
--    CThing bed; bed.flags91 = 0;
--    CAIBrain brain = { &creature };
--    CAIStateGroup_MinionSleep s; s.PBrain = &brain; s.PBed.item = &bed; s.BedPos.X = 1.05f; s.BedPos.Y = 2.05f; s.BedPos.Z = 0;
--    int ok = 1;
--    if (!s.IsStillValid()) ok = 0;                       // near the bed, alive
--    s.BedPos.X = 1.2f; if (s.IsStillValid()) ok = 0;     // too far while sleeping
--    mode.type = 3; if (!s.IsStillValid()) ok = 0;        // not in sleep mode: distance ignored
--    m42.active = 1 << 6; if (s.IsStillValid()) ok = 0;
--    m42.active = 1 << 1; if (s.IsStillValid()) ok = 0;
--    m42.active = 0; bed.flags91 = 1; if (s.IsStillValid()) ok = 0;
--    bed.flags91 = 0; s.PBed.item = 0; if (s.IsStillValid()) ok = 0;
--    s.PBed.item = &bed; vil.village = 1; g_villageMessage = 1; if (s.IsStillValid()) ok = 0;
--    if (g_lastType != 4 || g_lastOrigin != &creature) ok = 0;
--    g_villageMessage = 0; if (!s.IsStillValid()) ok = 0;
--    if (!ok) { std::printf("0092c5a0_TEST FAIL\n"); return 1; }
-+    g_brain[6] = g_creature; g_creature[6] = (void*)71; g_creature[7] = (void*)72; g_world[0x60 / 4] = g_manager;
-+    g_creature[0x24 / 4] = (void*)0x20008; g_creature[0x28 / 4] = (void*)4; g_creature[0x44 / 4] = g_entries; g_creature[0x48 / 4] = g_creature[0x4C / 4] = g_entries + 7;
-+    if (!Run("asleep at the bed", false, true, 13, 0.0625f, 0.0625f, 0, 1, true) || !Run("attack", true, true, 13, 0, 0, 0, 1, false) || !Run("attack, no village", true, false, 13, 0, 0, 0, 1, true)

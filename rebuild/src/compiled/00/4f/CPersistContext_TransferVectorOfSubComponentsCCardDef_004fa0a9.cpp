@@ -19,6 +19,7 @@
 #pragma optimize("y", off)
 #pragma optimize("s", on)
 #define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_STLP_VECTOR_RESIZE_VALUE_DECL_ONLY             // resize 0x004FA1A8 is another file's, and so are the functions that it calls
 #define FABLE_RETAIL_CWIDESTRING
 #define FABLE_RETAIL_DEF_CLASS_BASE
 #define FABLE_RETAIL_CPERSISTCONTEXT
@@ -32,3 +33,4 @@
 #include "engine/CPersistContext.h"
 
 template void CPersistContext::TransferVectorOfSubComponents<CCardDef>(std::vector<CCardDef>& value);
+#pragma optimize("y", on)                                    // so that ~CCardDef's deleting destructor, which this file emits too, is the one of 0x004EC0D4

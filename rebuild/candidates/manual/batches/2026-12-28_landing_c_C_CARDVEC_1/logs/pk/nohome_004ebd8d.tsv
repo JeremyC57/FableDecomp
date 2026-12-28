@@ -1,0 +1,4 @@
+??$_Destroy@PAVCCardPositionsDef@@@std@@YAXPAVCCardPositionsDef@@0@Z
+??$_Destroy@VCCardPositionsDef@@@std@@YAXPAVCCardPositionsDef@@@Z
+??$__destroy@PAVCCardPositionsDef@@V1@@std@@YAXPAVCCardPositionsDef@@00@Z
+?deallocate@?$allocator@VCCardPositionsDef@@@std@@QAEXPAVCCardPositionsDef@@I@Z

@@ -1,0 +1,8 @@
+# leaf ??4?$vector@VCCardDef@@V?$allocator@VCCardDef@@@std@@@std@@QAEAAV01@ABV01@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	12	-	n	n	?capacity@?$vector@VCCardDef@@V?$allocator@VCCardDef@@@std@@@std@@QBEIXZ
+NOADDR	NOADDR	-	-	pickany	12	-	n	n	?size@?$vector@VCCardDef@@V?$allocator@VCCardDef@@@std@@@std@@QBEIXZ
+NOADDR	NOADDR	-	-	pickany	39	-	n	n	??$__uninitialized_copy@PBVCCardDef@@PAV1@@std@@YAPAVCCardDef@@PBV1@0PAV1@ABU__false_type@0@@Z
+NOADDR	NOADDR	-	-	pickany	14	-	n	n	??$_Destroy@VCCardDef@@@std@@YAXPAVCCardDef@@@Z
+EQ	EQ	004da636	a,b,c	pickany	28	28	y	y	??$__destroy_aux@PAVCCardDef@@@std@@YIXPAVCCardDef@@0ABU__false_type@0@@Z
+NOADDR	NOADDR	-	-	pickany	21	-	n	n	??$__destroy@PAVCCardDef@@V1@@std@@YAXPAVCCardDef@@00@Z
+NOADDR	NOADDR	-	-	pickany	21	-	n	n	??$_Destroy@PAVCCardDef@@@std@@YAXPAVCCardDef@@0@Z

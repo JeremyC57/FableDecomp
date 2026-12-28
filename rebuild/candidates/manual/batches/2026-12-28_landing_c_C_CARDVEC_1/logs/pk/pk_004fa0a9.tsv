@@ -1,0 +1,11 @@
+# leaf ??$TransferVectorOfSubComponents@VCCardDef@@@CPersistContext@@QAEXAAV?$vector@VCCardDef@@V?$allocator@VCCardDef@@@std@@@std@@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	100	-	n	n	?Read@CDataInputStream@@QAEXPAXJ@Z
+NOADDR	NOADDR	-	-	pickany	90	-	n	n	??$ReadType@J@CDataInputStream@@QAEJXZ
+NOADDR	NOADDR	-	-	pickany	12	-	n	n	?size@?$vector@VCCardDef@@V?$allocator@VCCardDef@@@std@@@std@@QBEIXZ
+NEQ	NEQ	007d7a00	c	pickany	18	51	n	n	??0CCardDef@@QAE@XZ
+NEQ	NEQ	007d7950	c	pickany	5	33	n	n	??1CCardDef@@UAE@XZ
+EQ	EQ	004ec0d4	c	pickany	28	28	n	y	??_GCCardDef@@UAEPAXI@Z
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	?begin@?$vector@VCCardDef@@V?$allocator@VCCardDef@@@std@@@std@@QAEPAVCCardDef@@XZ
+NOADDR	NOADDR	-	-	pickany	90	-	n	n	?ReadSLONG@CDataInputStream@@QAEJXZ
+NOADDR	NOADDR	-	-	pickany	12	-	n	n	??A?$vector@VCCardDef@@V?$allocator@VCCardDef@@@std@@@std@@QAEAAVCCardDef@@I@Z
+NOADDR	NOADDR	-	-	pickany	51	-	n	n	?resize@?$vector@VCCardDef@@V?$allocator@VCCardDef@@@std@@@std@@QAEXI@Z

@@ -1,0 +1,6 @@
+??$__uninitialized_copy@PAVCCardDef@@PAV1@@std@@YAPAVCCardDef@@PAV1@00ABU__false_type@0@@Z
+??$__uninitialized_fill_n@PAVCCardDef@@IV1@@std@@YAPAVCCardDef@@PAV1@IABV1@ABU__false_type@0@@Z
+??$max@I@std@@YAABIABI0@Z
+?_M_set@?$vector@VCCardDef@@V?$allocator@VCCardDef@@@std@@@std@@IAEXPAVCCardDef@@00@Z
+?allocate@?$allocator@VCCardDef@@@std@@QAEPAVCCardDef@@IPBX@Z
+?size@?$vector@VCCardDef@@V?$allocator@VCCardDef@@@std@@@std@@QBEIXZ

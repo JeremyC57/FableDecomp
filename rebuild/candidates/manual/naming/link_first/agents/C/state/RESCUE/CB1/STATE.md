@@ -1139,3 +1139,9 @@ o7 (GSITAB): after _3 is in the base merge inc/engine/CQuestManager.h 3-way with
 02:43 TALKLEAF: 12 rows, README + DIFFCOPY_OK lines written; waits for W (mkkit, taken, pretrial, b3)
 03:36 CARDVEC 33 rows built+checked, sha sent, waits for main's yes for the gate; TALKLEAF next in W
 03:37 CARDVEC gate started in wt_cb4_t (a1701d21fc accepted)
+03:48 TALKLEAF 11 rows (00518dc0 out: clash with 0064dd9a's copy), build started
+03:50 NEW draft v12/r8: 0064dd9a with 0 differing copies (HEAD 15), 00518dc0 equal; next 00617ca0 00618e60 as thin rows + pair<C3DVector,CCharString> family (0065470c 00654dd4 00654eb6 00655828 00656837 00656d5e)
+03:55 CARDVEC GATES_PASS
+03:58 CARDVEC STORED 30286f4f92; TALKLEAF build 1 stopped on 'Flags: default' of 00802e00 (packleft.py checks it now), build 2
+04:03 CARDVEC QUEUED 7b51d79b93; no new build until main says disk above 2 GB; 004f9df8 into MINIEXIT; mkkit/final must check logs/ names
+04:04 main: TALKLEAF as is; new kit C_MAPPOS_1 (005faba0 005fbaa0 005fe840 00603000, after TALKLEAF landed); order MINIEXIT, MAPPOS, QUADRICS; disk 2.6 GB ok; foreignsel for every kit

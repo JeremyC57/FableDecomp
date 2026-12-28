@@ -1,94 +1,75 @@
-// behaviour test for 0x004F9A90 CTavernGameCardBaseDef::Transfer: the context sees every transferred member once, in the def's order (retail offsets +0x28, +0x2C, +0x30, +0x34, +0x38, +0x3C, +0x40, +0x44, +0x48, +0x4C, +0x50, +0x54, +0x58, +0x5C, +0x60, +0x64, +0x6C, +0x78),
-// so a binary save / load round trip restores the def
-#include <cstdio>
-#include <cstring>
-struct Blob4 { unsigned char b[4]; };
-struct Blob8 { unsigned char b[8]; };
-struct Blob12 { unsigned char b[12]; };
-struct Context {
-    unsigned char buf[1024]; unsigned int pos; int load; const void* order[64]; unsigned int count;
-    Context(int l) : pos(0), load(l), count(0) { }
-    template <class T> void Transfer(T& v)
-    {
-        order[count++] = &v;
-        if (load) std::memcpy(&v, buf + pos, sizeof(T)); else std::memcpy(buf + pos, &v, sizeof(T));
-        pos += (unsigned int)sizeof(T);
-    }
-};
-struct Def {
-    int ControlType;
-    float CardWidth;
-    float CardHeight;
-    float ImpulseScaleXbox;
-    float ImpulseScalePC;
-    long PointerModel;
-    float MoveSpeed;
-    float TurnSpeed;
-    float PointerHeightOffset;
-    long PointerParticleEffect;
-    float HighlightWidth;
-    Blob4 HighlightColourGood;
-    Blob4 HighlightColourBad;
-    float CardSeparation;
-    float TableSeparation;
-    Blob8 PackOffset;
-    Blob12 CardOrders;
-    Blob12 CardPack;
-};
-static void Persist(Def& d, Context& c)                      // the function under test
+// Behaviour test for 0x004F9A90, CTavernGameCardBaseDef::Transfer, linked with the row's object: which function of the context is called for which offset, in this order, each on the
+// context that was given.
+// The headers with the switches of the row.
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_CDEFSTRINGTABLE
+#define FABLE_RETAIL_DEF_CLASS_BASE
+#define FABLE_RETAIL_CTAVERNGAMECARDBASEDEF
+#define FABLE_RETAIL_CTAVERNGAMECARDBASEDEF_HIGHLIGHT_COLOUR_PUBLIC_PASS24
+#define FABLE_RETAIL_CTAVERNGAMECARDBASEDEF_HIGHLIGHT_COLOUR_BAD
+#define FABLE_RETAIL_CTAVERNGAMECARDBASEDEF_PACKOFFSET
+#define FABLE_RETAIL_CTAVERNGAMECARDBASEDEF_CARDORDERS
+#define FABLE_RETAIL_CTAVERNGAMECARDBASEDEF_CARDPACK
+#define FABLE_RETAIL_STLP_VECTOR
+#define FABLE_RETAIL_CPERSISTCONTEXT
+#include "fable_string.h"
+#include "stlport/fable_containers.h"
+#include "engine/C2DVector.h"
+#include "engine/CCardPositionsDef.h"
+#include "engine/CCardDef.h"
+#include "engine/CTavernGameCardBaseDef.h"
+#include "engine/CPersistContext.h"
+#include <stdarg.h>
+#include <stdio.h>
+#include <string.h>
+
+// Every call the function makes is written down as text and compared with what is wanted.
+static char g_log[2048];
+static void Note(const char* text, ...)
 {
-    c.Transfer(d.ControlType);
-    c.Transfer(d.CardWidth);
-    c.Transfer(d.CardHeight);
-    c.Transfer(d.ImpulseScaleXbox);
-    c.Transfer(d.ImpulseScalePC);
-    c.Transfer(d.PointerModel);
-    c.Transfer(d.MoveSpeed);
-    c.Transfer(d.TurnSpeed);
-    c.Transfer(d.PointerHeightOffset);
-    c.Transfer(d.PointerParticleEffect);
-    c.Transfer(d.HighlightWidth);
-    c.Transfer(d.HighlightColourGood);
-    c.Transfer(d.HighlightColourBad);
-    c.Transfer(d.CardSeparation);
-    c.Transfer(d.TableSeparation);
-    c.Transfer(d.PackOffset);
-    c.Transfer(d.CardOrders);
-    c.Transfer(d.CardPack);
+    size_t used = strlen(g_log); if (used > sizeof g_log - 80) return;
+    va_list list; va_start(list, text); _vsnprintf(g_log + used, sizeof g_log - used - 1, text, list); va_end(list);
 }
+
+static unsigned long g_def[37], g_keep[37];
+static char g_context;
+static void Told(const char* what, const void* context, const void* field) { Note("%s %x; ", context == &g_context ? what : "wrong context", (int)((const char*)field - (const char*)g_def)); }
+template<> void CPersistContext::Transfer<ETavernGameControlType>(ETavernGameControlType& field) { Told("ETavernGameControlType", this, &field); }
+template<> void CPersistContext::Transfer<float>(float& field) { Told("float", this, &field); }
+template<> void CPersistContext::Transfer<long>(long& field) { Told("long", this, &field); }
+template<> void CPersistContext::Transfer<CRGBColour>(CRGBColour& field) { Told("CRGBColour", this, &field); }
+template<> void CPersistContext::Transfer<C2DVector>(C2DVector& field) { Told("C2DVector", this, &field); }
+template<> void CPersistContext::TransferVectorOfSubComponents<CCardPositionsDef>(std::vector<CCardPositionsDef,std::allocator<CCardPositionsDef> >& field) { Told("CCardPositionsDef", this, &field); }
+template<> void CPersistContext::TransferVectorOfSubComponents<CCardDef>(std::vector<CCardDef,std::allocator<CCardDef> >& field) { Told("CCardDef", this, &field); }
+extern "C" void __fastcall Run(void* self, int, void* context);
+#pragma comment(linker, "/alternatename:@Run@12=?Transfer@CTavernGameCardBaseDef@@UAEXAAVCPersistContext@@@Z")
+
 int main()
 {
-    int fail = 0;
-    Def d; std::memset(&d, 0, sizeof(d));
-    unsigned char* p = (unsigned char*)&d;
-    for (unsigned int i = 0; i < (unsigned int)sizeof(d); ++i) p[i] = (unsigned char)(i * 7 + 3);
-    Context save(0); Persist(d, save);
-    const void* want[18] = { &d.ControlType, &d.CardWidth, &d.CardHeight, &d.ImpulseScaleXbox, &d.ImpulseScalePC, &d.PointerModel, &d.MoveSpeed, &d.TurnSpeed, &d.PointerHeightOffset, &d.PointerParticleEffect, &d.HighlightWidth, &d.HighlightColourGood, &d.HighlightColourBad, &d.CardSeparation, &d.TableSeparation, &d.PackOffset, &d.CardOrders, &d.CardPack };
-    if (save.count != 18u) fail |= 1;
-    for (unsigned int i = 0; i < save.count && i < 18u; ++i) if (save.order[i] != want[i]) fail |= 2;
-    Def e; std::memcpy(&e, &d, sizeof(e));
-    std::memset(&e.ControlType, 0, sizeof(e.ControlType));
-    std::memset(&e.CardWidth, 0, sizeof(e.CardWidth));
-    std::memset(&e.CardHeight, 0, sizeof(e.CardHeight));
-    std::memset(&e.ImpulseScaleXbox, 0, sizeof(e.ImpulseScaleXbox));
-    std::memset(&e.ImpulseScalePC, 0, sizeof(e.ImpulseScalePC));
-    std::memset(&e.PointerModel, 0, sizeof(e.PointerModel));
-    std::memset(&e.MoveSpeed, 0, sizeof(e.MoveSpeed));
-    std::memset(&e.TurnSpeed, 0, sizeof(e.TurnSpeed));
-    std::memset(&e.PointerHeightOffset, 0, sizeof(e.PointerHeightOffset));
-    std::memset(&e.PointerParticleEffect, 0, sizeof(e.PointerParticleEffect));
-    std::memset(&e.HighlightWidth, 0, sizeof(e.HighlightWidth));
-    std::memset(&e.HighlightColourGood, 0, sizeof(e.HighlightColourGood));
-    std::memset(&e.HighlightColourBad, 0, sizeof(e.HighlightColourBad));
-    std::memset(&e.CardSeparation, 0, sizeof(e.CardSeparation));
-    std::memset(&e.TableSeparation, 0, sizeof(e.TableSeparation));
-    std::memset(&e.PackOffset, 0, sizeof(e.PackOffset));
-    std::memset(&e.CardOrders, 0, sizeof(e.CardOrders));
-    std::memset(&e.CardPack, 0, sizeof(e.CardPack));
-    Context load(1); std::memcpy(load.buf, save.buf, sizeof(save.buf)); Persist(e, load);
-    if (load.pos != save.pos) fail |= 4;
-    if (std::memcmp(&e, &d, sizeof(d)) != 0) fail |= 8;
-    if (fail) { std::printf("004f9a90_TEST FAIL %d\n", fail); return 1; }
-    std::printf("004f9a90_TEST PASS\n");
+    static const char want[] =
+        "ETavernGameControlType 28; "   // ControlType
+        "float 2c; "   // CardWidth
+        "float 30; "   // CardHeight
+        "float 34; "   // ImpulseScaleXbox
+        "float 38; "   // ImpulseScalePC
+        "long 3c; "   // PointerModel
+        "float 40; "   // MoveSpeed
+        "float 44; "   // TurnSpeed
+        "float 48; "   // PointerHeightOffset
+        "long 4c; "   // PointerParticleEffect
+        "float 50; "   // HighlightWidth
+        "CRGBColour 54; "   // HighlightColourGood
+        "CRGBColour 58; "   // HighlightColourBad
+        "float 5c; "   // CardSeparation
+        "float 60; "   // TableSeparation
+        "C2DVector 64; "   // PackOffset
+        "CCardPositionsDef 6c; "   // CardOrders
+        "CCardDef 78; "   // CardPack
+        ;
+    memset(g_def, 0x5a, sizeof g_def); memcpy(g_keep, g_def, sizeof g_def);
+    Run(g_def, 0, &g_context);
+    if (strcmp(g_log, want) != 0) { printf("FAIL calls: %s\n", g_log); return 1; }
+    if (memcmp(g_def, g_keep, sizeof g_def) != 0) { printf("FAIL write to the definition\n"); return 1; }
+    printf("004f9a90_TEST PASS\n");
     return 0;
 }

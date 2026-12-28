@@ -1,0 +1,19 @@
+addr       parity           behav  name
+0042e3ce   RELOCATION_MATCH PASS   InstallationComplete
+009c1050   RELOCATION_MATCH PASS   SetClientWindow
+
+WINS: 2
+  0042e3ce RELOCATION_MATCH _global::?InstallationComplete@@YI_NXZ
+  009c1050 RELOCATION_MATCH CDisplayManager::?SetClientWindow@CDisplayManager@@QAE_NPAUHWND__@@@Z
+addr       parity           behav  name
+00789ab0   MATCH            PASS   IsToUseFirstPersonTargetingMode
+00aecf90   RELOCATION_MATCH PASS   ShouldSpawn
+
+WINS: 2
+  00789ab0 MATCH CTCHeroRangedAttacks::?IsToUseFirstPersonTargetingMode@CTCHeroRangedAttacks@@QBE_NXZ
+  00aecf90 RELOCATION_MATCH CParticleEmitter::?ShouldSpawn@CParticleEmitter@NParticleEngine@@QBE_NABVC3DVector@@@Z
+addr       parity           behav  name
+009c0e50   RELOCATION_MATCH PASS   Init
+
+WINS: 1
+  009c0e50 RELOCATION_MATCH CDisplayManager::?Init@CDisplayManager@@QAEXABVCDisplayManagerInit@@_N@Z

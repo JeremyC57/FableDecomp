@@ -8,12 +8,18 @@
 class CDisplayManager; class CWideString;
 class CRenderManager : public CRenderManager2D {
 public:
+#ifdef FABLE_RETAIL_CRENDERMANAGER_CTOR_INLINE
+    // Opt-in (rows 0x009C0E50, 0x009C1050): the body stands in the header (FableWin.pdb: lib_render_manager.hpp 12) and is expanded in Fable.exe. Needs
+    // FABLE_RETAIL_CRENDERMANAGER2D_LIFETIME_PASS23.
+    CRenderManager(CDisplayManager& display_manager,const CWideString& shader_resource_path,unsigned long flags):CRenderManager2D(display_manager,shader_resource_path,flags) {}
+#else
     CRenderManager(CDisplayManager&,const CWideString&,unsigned long);
+#endif
 #ifdef FABLE_RETAIL_CRENDERMANAGER_ONVIEWPORTCHANGED
     // Opt-in (asm round 2b, row 0x009BEF80): the empty viewport-change hook 0x00A0AAC0 (landed row, descriptive name; no PDB
     // symbol), called by CDisplayManager::SetViewport through PRenderManager.
     void OnViewportChanged();                                            // 0x00A0AAC0
 #endif
 };
-FABLE_STATIC_ASSERT(sizeof(CRenderManager) == 0x3ea4);
+FABLE_STATIC_ASSERT_AT(18, sizeof(CRenderManager) == 0x3ea4);
 #endif // FABLE_ENGINE_CRENDERMANAGER_H

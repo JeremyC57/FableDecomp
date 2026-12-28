@@ -1,0 +1,4 @@
+# leaf ?_M_allocate_and_copy@?$vector@VCCardDef@@@std@@QAEPAVCCardDef@@IPBV3@0@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0__false_type@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	25	-	n	n	?allocate@?$allocator@VCCardDef@@@std@@QAEPAVCCardDef@@I@Z
+NOADDR	NOADDR	-	-	pickany	38	-	n	n	??$__uninitialized_copy@PBVCCardDef@@PAV1@@std@@YAPAVCCardDef@@PBV1@0PAV1@ABU__false_type@0@@Z

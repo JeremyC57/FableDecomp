@@ -5,3 +5,4 @@ source /tmp/claude-0/s/912842151751/scratchpad/lanes/CB1.env >/dev/null 2>&1; T=
 git add -A -- . ':!rebuild/candidates/manual/naming/link_first/agents'; t=$(git write-tree)
 c=$(printf 'tools: %s applied as its gate left it, base for later kits (local, never pushed)\n\nCo-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>\nClaude-Session: https://claude.ai/code/session_011aNt1Zsou47mBorH99JJjo\n' $N | git commit-tree $t -p $P)
 git diff --stat=160 $P $c | sed 's/|.*//' | awk -F/ '{print ($1=="rebuild" && NF>2)?$1"/"$2:$0}' | sort | uniq -c | head -30; echo "BASEREF=$c"
+rm -f "$L/pm/base_$N.idx"   # this script's own index file (main, 28 Dec); the commit holds everything

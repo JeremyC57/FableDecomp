@@ -1,0 +1,3 @@
+symbol	reason
+??0CRenderManager2D@@QAE@PAVCDisplayManager@@ABVCWideString@@K@Z	respell_batch: the text census greps `CRenderManager2D::CRenderManager2D`, which also matches 3 other landed rows and 3 tests; the object census (census cache pairs at HEAD) shows none of those rows binds this spelling at 0x009D9A30
+?ShouldSpawn@CParticleEmitter@@QBEJABVC3DVector@@@Z	respell_batch: the text census greps `CParticleEmitter::ShouldSpawn`, which also matches 3 other landed rows and 1 tests; the object census (census cache pairs at HEAD) shows none of those rows binds this spelling at 0x00AECF90

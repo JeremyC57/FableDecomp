@@ -1,0 +1,72 @@
+addr       parity           behav  name
+004da61a   MATCH            PASS   __destroy_aux<CCardPositionsDef*>
+004ebca9   RELOCATION_MATCH PASS   operator=
+004ebe62   RELOCATION_MATCH PASS   _Vector_base
+004ec01c   RELOCATION_MATCH PASS   _M_clear
+004ec0b3   RELOCATION_MATCH PASS   Transfer
+004f9d7b   RELOCATION_MATCH PASS   erase
+004f9fa3   RELOCATION_MATCH PASS   _M_insert_overflow
+004fa22c   WARN STANDIN_LEAF ??$__copy_ptrs@PAVCCardDef@@PAV1@@std@@YIPAVCCardDef@@PAV1@00ABU__false_type@0@@Z (catalog _global::Vector_CopyElements_Destroy; names another function)
+004fa22c   RELOCATION_MATCH PASS   Vector_CopyElements_Destroy
+004fa434   RELOCATION_MATCH PASS   _M_insert_overflow
+0067cc50   RELOCATION_MATCH PASS   _M_fill_insert
+
+WINS: 10
+  004da61a MATCH std::??$__destroy_aux@PAVCCardPositionsDef@@@std@@YIXPAVCCardPositionsDef@@0ABU__false_type@0@@Z
+  004ebca9 RELOCATION_MATCH std::vector<CCardPositionsDef>::??4?$vector@VCCardPositionsDef@@V?$allocator@VCCardPositionsDef@@@std@@@std@@QAEAAV01@ABV01@@Z
+  004ebe62 RELOCATION_MATCH std::_Vector_base::??0?$_Vector_base@VC2DVector@@V?$allocator@VC2DVector@@@std@@@std@@QAE@IABV?$allocator@VC2DVector@@@1@@Z
+  004ec01c RELOCATION_MATCH std::vector<CCardDef>::?_M_clear@?$vector@VCCardDef@@V?$allocator@VCCardDef@@@std@@@std@@IAEXXZ
+  004ec0b3 RELOCATION_MATCH CCardDef::?Transfer@CCardDef@@UAEXAAVCPersistContext@@@Z
+  004f9d7b RELOCATION_MATCH std::vector::?erase@?$vector@VCCardPositionsDef@@V?$allocator@VCCardPositionsDef@@@std@@@std@@QAEPAVCCardPositionsDef@@PAV3@0@Z
+  004f9fa3 RELOCATION_MATCH std::vector<CCardPositionsDef>::?_M_insert_overflow@?$vector@VCCardPositionsDef@@V?$allocator@VCCardPositionsDef@@@std@@@std@@IAEXPAVCCardPositionsDef@@ABV3@ABU__false_type@2@I_N@Z
+  004fa22c RELOCATION_MATCH std::??$__copy_ptrs@PAVCCardDef@@PAV1@@std@@YIPAVCCardDef@@PAV1@00ABU__false_type@0@@Z
+  004fa434 RELOCATION_MATCH std::vector<CCardDef>::?_M_insert_overflow@?$vector@VCCardDef@@V?$allocator@VCCardDef@@@std@@@std@@IAEXPAVCCardDef@@ABV3@ABU__false_type@2@I_N@Z
+  0067cc50 RELOCATION_MATCH std::vector<CBlurredAttitudesDef>::?_M_fill_insert@?$vector@VCBlurredAttitudesDef@@V?$allocator@VCBlurredAttitudesDef@@@std@@@std@@QAEXPAVCBlurredAttitudesDef@@IABV3@@Z
+addr       parity           behav  name
+004da636   MATCH            PASS   __destroy_aux<CCardDef*>
+004ebd8d   RELOCATION_MATCH PASS   _M_clear
+004ebedb   RELOCATION_MATCH PASS   _M_allocate_and_copy
+004ec03f   RELOCATION_MATCH PASS   __copy_ptrs
+004ec10f   RELOCATION_MATCH PASS   _M_allocate_and_copy
+004f9db7   RELOCATION_MATCH PASS   __copy_ptrs<CCardPositionsDef*,CCardPositionsDef*>
+004fa087   WARN STANDIN_LEAF ??$uninitialized_fill_n@PAVCCardPositionsDef@@IV1@@std@@YIPAVCCardPositionsDef@@PAV1@IABV1@@Z (catalog _global::_Fill_n<unsigned_long*,unsigned_int,unsigned_long>; names another function)
+004fa087   RELOCATION_MATCH PASS   _Fill_n<unsigned_long*,unsigned_int,unsigned_long>
+004fa277   WARN RELOC_NAME: ??$uninitialized_fill_n@PAVCCardDef@@IV1@@std@@YIPAVCCardDef@@PAV1@IABV1@@Z -> 004fa516 labelled '_global::_Fill_n<unsigned_long*,unsigned_int,unsigned_long>'
+004fa277   RELOCATION_MATCH PASS   _M_fill_insert
+004fa516   WARN STANDIN_LEAF ??$uninitialized_fill_n@PAVCCardDef@@IV1@@std@@YIPAVCCardDef@@PAV1@IABV1@@Z (catalog _global::_Fill_n<unsigned_long*,unsigned_int,unsigned_long>; names another function)
+004fa516   RELOCATION_MATCH PASS   _Fill_n<unsigned_long*,unsigned_int,unsigned_long>
+0067cdd0   RELOCATION_MATCH PASS   resize
+
+WINS: 10
+  004da636 MATCH std::??$__destroy_aux@PAVCCardDef@@@std@@YIXPAVCCardDef@@0ABU__false_type@0@@Z
+  004ebd8d RELOCATION_MATCH std::vector<CCardPositionsDef>::?_M_clear@?$vector@VCCardPositionsDef@@V?$allocator@VCCardPositionsDef@@@std@@@std@@IAEXXZ
+  004ebedb RELOCATION_MATCH std::vector<CCardPositionsDef>::??$_M_allocate_and_copy@PBVCCardPositionsDef@@@?$vector@VCCardPositionsDef@@V?$allocator@VCCardPositionsDef@@@std@@@std@@IAEPAVCCardPositionsDef@@IPBV2@0@Z
+  004ec03f RELOCATION_MATCH std::??$__copy_ptrs@PBVCCardDef@@PAV1@@std@@YIPAVCCardDef@@PBV1@0PAV1@ABU__false_type@0@@Z
+  004ec10f RELOCATION_MATCH std::vector<CCardDef>::??$_M_allocate_and_copy@PBVCCardDef@@@?$vector@VCCardDef@@V?$allocator@VCCardDef@@@std@@@std@@IAEPAVCCardDef@@IPBV2@0@Z
+  004f9db7 RELOCATION_MATCH std::??$__copy_ptrs@PAVCCardPositionsDef@@PAV1@@std@@YIPAVCCardPositionsDef@@PAV1@00ABU__false_type@0@@Z
+  004fa087 RELOCATION_MATCH std::??$uninitialized_fill_n@PAVCCardPositionsDef@@IV1@@std@@YIPAVCCardPositionsDef@@PAV1@IABV1@@Z
+  004fa277 RELOCATION_MATCH std::vector<CCardDef>::?_M_fill_insert@?$vector@VCCardDef@@V?$allocator@VCCardDef@@@std@@@std@@QAEXPAVCCardDef@@IABV3@@Z
+  004fa516 RELOCATION_MATCH std::??$uninitialized_fill_n@PAVCCardDef@@IV1@@std@@YIPAVCCardDef@@PAV1@IABV1@@Z
+  0067cdd0 RELOCATION_MATCH std::vector::?resize@?$vector@VCBlurredAttitudesDef@@V?$allocator@VCBlurredAttitudesDef@@@std@@@std@@QAEXIABVCBlurredAttitudesDef@@@Z
+addr       parity           behav  name
+004ebc16   RELOCATION_MATCH PASS   operator=
+004ebdb0   RELOCATION_MATCH PASS   __copy_ptrs
+004ebf32   RELOCATION_MATCH PASS   operator=
+004ec08a   RELOCATION_MATCH PASS   _Construct<CCardDef, CCardDef>
+004f9a90   RELOCATION_MATCH PASS   Transfer
+004f9f62   RELOCATION_MATCH PASS   __copy_backward_ptrs<CCardPositionsDef*,CCardPositionsDef*>
+004fa1f0   WARN RELOC_NAME: ??$__copy_ptrs@PAVCCardDef@@PAV1@@std@@YIPAVCCardDef@@PAV1@00ABU__false_type@0@@Z -> 004fa22c labelled '_global::Vector_CopyElements_Destroy'
+004fa1f0   RELOCATION_MATCH PASS   erase
+004fa3e3   RELOCATION_MATCH PASS   __copy_backward_ptrs<CCardDef*,CCardDef*>
+0067cad0   RELOCATION_MATCH PASS   erase
+
+WINS: 9
+  004ebc16 RELOCATION_MATCH CTavernGameCardBaseDef::??4CTavernGameCardBaseDef@@QAEAAV0@ABV0@@Z
+  004ebdb0 RELOCATION_MATCH std::??$__copy_ptrs@PBVCCardPositionsDef@@PAV1@@std@@YIPAVCCardPositionsDef@@PBV1@0PAV1@ABU__false_type@0@@Z
+  004ebf32 RELOCATION_MATCH std::vector<CCardDef>::??4?$vector@VCCardDef@@V?$allocator@VCCardDef@@@std@@@std@@QAEAAV01@ABV01@@Z
+  004ec08a RELOCATION_MATCH std::??$_Construct@VCCardDef@@V1@@std@@YIXPAVCCardDef@@ABV1@@Z
+  004f9a90 RELOCATION_MATCH CTavernGameCardBaseDef::?Transfer@CTavernGameCardBaseDef@@UAEXAAVCPersistContext@@@Z
+  004f9f62 RELOCATION_MATCH std::??$__copy_backward_ptrs@PAVCCardPositionsDef@@PAV1@@std@@YIPAVCCardPositionsDef@@PAV1@00ABU__false_type@0@@Z
+  004fa1f0 RELOCATION_MATCH std::vector::?erase@?$vector@VCCardDef@@V?$allocator@VCCardDef@@@std@@@std@@QAEPAVCCardDef@@PAV3@0@Z
+  004fa3e3 RELOCATION_MATCH std::??$__copy_backward_ptrs@PAVCCardDef@@PAV1@@std@@YIPAVCCardDef@@PAV1@00ABU__false_type@0@@Z
+  0067cad0 RELOCATION_MATCH std::vector::?erase@?$vector@VCBlurredAttitudesDef@@V?$allocator@VCBlurredAttitudesDef@@@std@@@std@@QAEPAVCBlurredAttitudesDef@@PAV3@0@Z

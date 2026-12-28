@@ -1,0 +1,16 @@
+# leaf ?_M_fill_insert@CBlurredAttitudesDefVector@@QAEXPAUCBlurredAttitudesDef@@KABU2@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0__false_type@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0random_access_iterator_tag@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	??1CDefPointeeBase@@UAE@XZ
+EQ	EQ	0042d9a0	c	pickany	36	36	n	y	??_GCDefPointeeBase@@UAEPAXI@Z
+NEQ	NEQ	0067c9f0	a	strong	32	94	y	y	?__uninitialized_copy@@YIPAUCBlurredAttitudesDef@@PAU1@00ABU__false_type@@@Z
+NEQ	NEQ	0067c8b0	a	strong	32	205	y	y	?__copy_backward@@YIPAUCBlurredAttitudesDef@@PAU1@00ABUrandom_access_iterator_tag@@PAH@Z
+NEQ	NEQ	0067c720	a	strong	24	177	y	y	?fill@@YIXPAUCBlurredAttitudesDef@@0ABU1@@Z
+NEQ	NEQ	0067ca70	a	strong	26	91	y	y	?__uninitialized_fill_n@@YIPAUCBlurredAttitudesDef@@PAU1@KABU1@ABU__false_type@@@Z
+NOADDR	NOADDR	-	-	pickany	28	-	n	n	?__copy_backward_ptrs@@YAPAUCBlurredAttitudesDef@@PAU1@00ABU__false_type@@@Z
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	??1CDefClassBase@@UAE@XZ
+NOADDR	NOADDR	-	-	pickany	14	-	n	n	??1?$CRetailVector@UCSubDefInfo@@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	14	-	n	n	??1?$CRetailVector@W4EOpinionAttitudeType@@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	14	-	n	n	??1?$CVectorMap@KUCSubDefInfo@@@@QAE@XZ
+EQ	EQ	00430300	b	pickany	33	33	n	n	??1CParentDefClassBase@@UAE@XZ
+EQ	EQ	0067c370	c	pickany	49	49	n	n	??1CBlurredAttitudesDef@@UAE@XZ

@@ -1,0 +1,15 @@
+orphan check: 10 symbols leave the tables; 0 of them are still a landed row's live self (Leaf line, naming_status reader; 13672 live self addresses added)
+orphan check: 10 symbols lose their last address
+orphan check: 19230 landed candidate objects
+orphan check: preprocessor cache 20323 hits, 424 preprocessed, 25 hits repeated in full, 0 differ
+orphan check: symbol cache 19226 hits (1517 of them thin rows read from their unit), 4 compiled ($S/orphan_cache)
+  ??0CRenderManager2D@@QAE@PAVCDisplayManager@@ABVCWideString@@K@Z: 0 landed objects define or reference it, 0 not cleared
+  ??0CRenderManagerBase@@QAE@PAVCDisplayManager@@ABVCWideString@@K@Z: 0 landed objects define or reference it, 0 not cleared
+  ??4CTwoLayerPolyMap@@QAEAAU0@ABU0@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Buffer_RellocateAndUpdateWritePointer@@YIPAXPAUBufferRelocateOverlay@@PAX11@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CreateDevice@CDisplayManager@@QAE?AW4ECreateDeviceSuccess@@ABUCCreateDeviceParameters@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CreateDevice@CDisplayManager@@QAEJPBUCCreateDeviceParameters@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Init@CRenderManagerBase@@QAEXPAUIDirect3DDevice9@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?InstallationComplete@@YIHXZ: 0 landed objects define or reference it, 0 not cleared
+  ?IsToUseFirstPersonTargetingMode@CTCHeroRangedAttacks@@QAEEXZ: 0 landed objects define or reference it, 0 not cleared
+  ?ShouldSpawn@CParticleEmitter@@QBEJABVC3DVector@@@Z: 0 landed objects define or reference it, 0 not cleared

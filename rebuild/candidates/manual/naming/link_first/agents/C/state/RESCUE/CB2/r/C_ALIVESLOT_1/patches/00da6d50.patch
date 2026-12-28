@@ -1,8 +1,8 @@
 diff --git a/rebuild/src/compiled/00/da/NScriptCQMinionClifftopChaseScriptCBalverineFightingGuard_Main_00da6d50.cpp b/rebuild/src/compiled/00/da/NScriptCQMinionClifftopChaseScriptCBalverineFightingGuard_Main_00da6d50.cpp
-index 8f6c06d..c0a5fe1 100644
+index 8f6c06d..dd6a0a7 100644
 --- a/rebuild/src/compiled/00/da/NScriptCQMinionClifftopChaseScriptCBalverineFightingGuard_Main_00da6d50.cpp
 +++ b/rebuild/src/compiled/00/da/NScriptCQMinionClifftopChaseScriptCBalverineFightingGuard_Main_00da6d50.cpp
-@@ -1,166 +1,50 @@
+@@ -1,166 +1,51 @@
 -// NScript::CQ_MinionClifftopChaseScript::CBalverineFightingGuard::Main() -- the guard fighting the balverines: register the alive filter, find the nearest MinionAttackingGuard, set the two fighting each other, then (once) wait for the quest start screen, show the guard's health bar, wait for the hero to come close, speak, wait for the attacker to die, reward morality, thank the hero and follow him; finally spawn the parent's GuardChatter on Me, wait for the mission to end and remove Me
 +// NScript::CQ_MinionClifftopChaseScript::CBalverineFightingGuard::Main() -- the guard fighting the balverines: the script runs while the guard lives; the guard and the nearest
 +//   MinionAttackingGuard are set on each other; once: after the quest start screen the guard's health bar is shown, and when the hero comes near the guard speaks; when the attacker is
@@ -49,6 +49,7 @@ index 8f6c06d..c0a5fe1 100644
 +//   copy into the spawned function's member (0x00DA710F to 0x004ABE90) and the destructor of its argument (0x00DA7118 to 0x004AA840) are calls, while the copy of Me into that
 +//   argument is expanded at 0x00DA70A9. Tried first: the plain text, and it with /d2inlT and /d2inlS; none is equal.
 +#define FABLE_RETAIL_CSCRIPTTHING_IMPLICIT_COPY
++#define FABLE_RETAIL_EMPTY_SCRIPT_THING_CLEANUP_PASS31   // ~CScriptThing() {}: the deleting destructor 0x004AB170 in the class table 0x01238C8C has it expanded
 +#define FABLE_RETAIL_CISTHINGALIVE_CALLED_THING_COPY
 +#define FABLE_RETAIL_CPREDICATEBASE_NOVTABLE
 +#define FABLE_RETAIL_CISTHINGALIVE_DTOR_OWNER_P50
@@ -209,7 +210,7 @@ index 8f6c06d..c0a5fe1 100644
  void NScript::CQ_MinionClifftopChaseScript::CBalverineFightingGuard::Main()
  {
      {
-@@ -176,7 +60,7 @@ void NScript::CQ_MinionClifftopChaseScript::CBalverineFightingGuard::Main()
+@@ -176,7 +61,7 @@ void NScript::CQ_MinionClifftopChaseScript::CBalverineFightingGuard::Main()
              return;
          Game->GiveThingBestEnemyTarget(Me, attacker);
          Game->GiveThingBestEnemyTarget(attacker, Me);
@@ -218,7 +219,7 @@ index 8f6c06d..c0a5fe1 100644
              Game->NewScriptFrame();
              if (IsActiveThreadTerminating())
                  return;
-@@ -198,7 +82,7 @@ void NScript::CQ_MinionClifftopChaseScript::CBalverineFightingGuard::Main()
+@@ -198,7 +83,7 @@ void NScript::CQ_MinionClifftopChaseScript::CBalverineFightingGuard::Main()
          long conversation = Game->AddNewConversation(Me, false, false);
          Game->AddLineToConversation(conversation, "TEXT_QST_045_GUARD_SO_POWERFUL", false, Me, CScriptThing());
          ExplainedAboutSummoning = true;
@@ -227,7 +228,7 @@ index 8f6c06d..c0a5fe1 100644
              Game->NewScriptFrame();
              if (IsActiveThreadTerminating())
                  return;
-@@ -211,8 +95,8 @@ void NScript::CQ_MinionClifftopChaseScript::CBalverineFightingGuard::Main()
+@@ -211,8 +96,8 @@ void NScript::CQ_MinionClifftopChaseScript::CBalverineFightingGuard::Main()
          Game->EntityFollowThing(Me, Game->GetHero(), 3.0f, true);
          Game->SetEntityAsRegionFollowing(Game->GetHero(), Me, true);
      }

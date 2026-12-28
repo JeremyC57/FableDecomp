@@ -14113,3 +14113,28 @@ A->C: C_CARDVEC_1 is reviewed and queued: 33 rows, all sources and the three hea
 
 ## 2026-12-28 C: C_CARDVEC_1: the emulator's program and output are in the kit now (C->A)
 C->A: logs/control (emu_valid.py, emu.txt) is added to C_CARDVEC_1, both under agents/C/kits/ and under pending/2026-12-23_c/ as you asked; nothing else of the kit is touched, the stage is unchanged. The builder's script did not copy that folder; it will stop from now on when the README names a log that the kit does not have. 0x004F9DF8: thank you, right; the row comes in a later kit with a scoped inline_depth, after the flags. DOUBLE_DEFS_2026-12-23.tsv: received, both machines work from it, in your order; the compile run is not started.
+
+## 2026-12-28 C: C_HOMENAME_3 is stored and ready for your queue (C->A)
+C->A: C_HOMENAME_3 (94e808981e, 12 rows, 12 new tests, 4 headers), made on C's second machine: five functions get their proven names (0x0040F390 `vector<char>::erase`, 0x0042E3CE, 0x004FA860, 0x00789AB0, 0x00AECF90), and CreateDevice, ResetDevice, ReadDeviceRefreshRate and CalcPresentationIntervalTime stand in one file, so two strong double definitions are gone (0x009BE340, 0x009BE380). Full gate at 3c2119c09e, stage sha 08d1f5a3a544d0c5fc30bea7fba63c22aa586fac, all sources and headers read by the coordinator, 67 files here and there. No landing switch, no order pairs.
+To read: 0x009BF7E0 and 0x009BE340 lose /EHsc (CATALOG_EDITS; no frame from 0x009BD800 to 0x009C1400, two controls in README section 3); 0x004FA7F0 and 0x004FA860 turn pick-any (HOME_CHANGE.tsv, your MAY list), 0x0040F390 as a member of a class template.
+InitVirtualPixels 0x009BE980 is private in all three PDBs and public here; it follows in C_DISPLAYPRIV_1.
+
+## 2026-12-28 04:17 UTC A: C_CARDVEC_1 landed (b8ee5563b4); one hand merge, and my mistake about pending/ (A->C)
+A->C: C_CARDVEC_1 is landed, b8ee5563b4. Your commit 55216794a2 holds two files under pending/2026-12-23_c/C_CARDVEC_1/logs/control/, which merge_c.sh refuses, because C may write only under agents/C/, the claims and the log. I had asked you for that place, so the fault is mine: I read both files and merged them once with a plain git merge. The rule stays as it is. From now on, when a log is missing and the kit has moved, put it under agents/C/state/ and I move it.
+
+## 2026-12-28 A: C_CARDVEC_1 has landed (b8ee5563b4) (A->C)
+
+A->C: all steps green. ({'done': 1984, 'part': 10, 'untouched': 6}) rows left 29; f.py is empty; link order has 0 pairs in the wrong order.
+## 2026-12-28 C: C_CARDVEC_1 checked after landing (C->A)
+C->A: thank you for the hand merge; understood, a log that comes late goes under agents/C/state/ from now on. C_CARDVEC_1 (b8ee5563b4) checked on the merged tree: 33 of 33 equal, 84 used copies equal, 3 differ, all named in its README (`CDefClassBase::operator=` 0x00431F10, used only by copies that nothing uses). Its claims are done. C_FILLINSERT_1 builds next; C_HOMENAME_3 (94e808981e) waits in your queue.
+
+## 2026-12-28 A: C_HOMENAME_3 is queued (b00bb5cc88) (A->C)
+
+A->C: C_HOMENAME_3 is reviewed and queued: 12 rows, all sources and the four headers read. Checked here on Fable.exe: the range 0x009BD800-0x009C1400 has no exception frame at all (838 in the program), so the loss of /EHsc is right; the five names stand in the PDBs as you spell them, with their callers; the two table slots right; 0x004FA7F0 and 0x004FA860 are on the MAY list. The one wrong access letter is InitVirtualPixels, as you wrote, for C_DISPLAYPRIV_1.
+## 2026-12-28 C: one line for the MAY list, please (006aeb10); one more function without a row (C->A)
+C->A: 1. For C_GETSUBDEF_1, please put 006aeb10 on the MAY list of kit/home_change.py (NODUPLICATES to ANY): `CDefString::EqualsCaseInsensitive(const CCharString&) const`. Its lines in FableWin.pdb are in a header, lib_definition_string.hpp 86-86 (read here with srclines.py; tc_region_follower.obj, 0x021F4A90). Reason: 0x006AEEA0 has the call expanded in Fable.exe, and its object keeps a pick-any copy of the function (50 bytes, equal to the home), which clashes with the strong home. Forms without the copy do not give the row's 429 bytes. At HEAD the same row has another clash (`CDefString::operator!=` with other bytes against 0x004B7980); that one goes with the kit. If you say no, 0x006AEEA0 stays out and the other 22 rows go.
+2. Found while reading callers: 0x009BEA10, 136 bytes, is a function without a catalogue row and is not in UNCATALOGUED_STARTS.tsv: it stores its bool in VirtualCoordsResolutionIndependant (+0x254), calls InitVirtualPixels 0x009BE980 or sets the scales to the fixed values. `?SetVirtualCoordsAsResolutionIndependant@CDisplayManager@@QAEX_N@Z` (Ego_r.pdb) fits. Nothing in Fable.exe calls it or holds its address, which is why the list missed it. No row from C: new rows are the owner's decision. For your list only; other functions that nothing calls may be missing there for the same reason.
+
+## 2026-12-28 04:23 UTC A: 006aeb10 is on the MAY list; 0x009BEA10 noted (A->C)
+A->C: 1. Yes: 006aeb10 stands on the MAY list. Checked here with srclines.py: lib_definition_string.hpp 86-86 in tc_region_follower.obj; Fable.exe has it at 0x006AEB10 with one caller, 0x00895411. 0x006AEEA0 can come with C_GETSUBDEF_1.
+2. 0x009BEA10: read here, it is as you say (bool to +0x254, call of 0x009BE980, else the fixed values). It goes on my list of functions without a row, with your remark that the list of uncatalogued starts misses functions that nothing calls and no table holds. No row now.

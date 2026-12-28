@@ -44,6 +44,18 @@ public:
     }
 #endif
 #endif
+#ifdef FABLE_RETAIL_CCARDDEF_COPY_FORCEINLINE
+    // Opt-in, inline budget (row 0x004EC08A and the vector rows of the element): scaffolding, not retail: the bodies of the copy constructor and the assignment, which are the
+    // compiler's own (both PDBs), VC7.1 calls them, where Fable.exe expands them.
+    FABLE_FORCEINLINE CCardDef(const CCardDef& other) : CParentDefClassBase(other), CardName(other.CardName), CardVal(other.CardVal) { }
+    FABLE_FORCEINLINE CCardDef& operator=(const CCardDef& other)
+    {
+        CParentDefClassBase::operator=(other);
+        CardName = other.CardName;
+        CardVal = other.CardVal;
+        return *this;
+    }
+#endif
     virtual void Transfer(CPersistContext&);                 // slot 18
     virtual void Copy(const CDefClassBase*);                 // slot 19
     virtual unsigned long GetSizeofClass();                  // slot 20

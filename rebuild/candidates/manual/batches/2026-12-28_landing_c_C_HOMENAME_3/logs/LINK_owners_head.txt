@@ -1,0 +1,4 @@
+rc=145 LNK2005/LNK1169 lines=3
+009bf7e0.obj : error LNK2005: "private: long __thiscall CDisplayManager::ReadDeviceRefreshRate(void)" (?ReadDeviceRefreshRate@CDisplayManager@@AAEJXZ) already defined in 009be340.obj
+009bf7e0.obj : error LNK2005: "private: float __thiscall CDisplayManager::CalcPresentationIntervalTime(long,long)" (?CalcPresentationIntervalTime@CDisplayManager@@AAEMJJ@Z) already defined in 009be380.obj
+Z:\tmp\claude-0\s\849410746575\scratchpad\land_c_C_HOMENAME_3\lnk_oh\lnk.dll : fatal error LNK1169: one or more multiply defined symbols found

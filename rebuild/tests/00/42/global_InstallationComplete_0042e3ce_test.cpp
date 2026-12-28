@@ -1,38 +1,23 @@
-// Behaviour test for InstallationComplete (0x0042E3CE): 1 with no installer, 1 when the installer reports complete, 0 while
-// it is still copying.
-#include <cstdio>
-class CFileInstaller {
-public:
-    CFileInstaller() : m_complete(false) {}
-    bool IsComplete() const { return m_complete; }
-    bool m_complete;
-};
-template <class T> class CCountedPointer { public: T* Data; void* Info; };
-class CFileInstallerSingleton {
-public:
-    static CFileInstaller& Get() { if (!Instance.Data) Instance.Data = &s_installer; return *Instance.Data; }
-    static bool Exists() { return Instance.Data != 0; }
-    static CCountedPointer<CFileInstaller> Instance;
-    static CFileInstaller s_installer;
-};
-CCountedPointer<CFileInstaller> CFileInstallerSingleton::Instance = { 0, 0 };
-CFileInstaller CFileInstallerSingleton::s_installer;
-int InstallationComplete()
-{
-    if (CFileInstallerSingleton::Exists() && !CFileInstallerSingleton::Get().IsComplete())
-        return 0;
-    return 1;
-}
+// Behaviour test for 0x0042E3CE: InstallationComplete() -- true without a file installer, or when it has finished copying
+// The whole register is compared, as Fable.exe clears it. Without an installer nothing is called.
+#include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
+static int g_fails;
+#define CHECK(c) do { if (!(c)) { ++g_fails; printf("line %d: %s\n", __LINE__, #c); } } while (0)
+static char g_log[2048]; static void Log(const char* what) { strcat(g_log, what); strcat(g_log, " "); }
+#define EXPECT(s) do { if (strcmp(g_log, s)) { ++g_fails; printf("line %d: ran      %s\n   expected %s\n", __LINE__, g_log, s); } g_log[0] = 0; } while (0)
+extern "C" unsigned long __fastcall Function();
+#pragma comment(linker, "/alternatename:@Function@0=?InstallationComplete@@YI_NXZ")
+static char g_installer[4]; extern "C" { void* g_class[2]; } static bool g_complete;
+extern "C" void* __fastcall Get() { Log("get"); return g_installer; }
+extern "C" bool __fastcall IsComplete(void* installer) { Log("complete?"); CHECK(installer == g_installer); return g_complete; }
+#pragma comment(linker, "/alternatename:?PClass@?$CTBaseSingleton@VCFileInstaller@@@@0V?$CCountedPointer@VCFileInstaller@@@@A=_g_class")
+#pragma comment(linker, "/alternatename:?Get@?$CTBaseSingleton@VCFileInstaller@@@@SIAAVCFileInstaller@@XZ=@Get@0")
+#pragma comment(linker, "/alternatename:?IsComplete@CFileInstaller@@QBE_NXZ=@IsComplete@4")
 int main()
 {
-    int bad = 0;
-    if (InstallationComplete() != 1) bad = 1;
-    if (CFileInstallerSingleton::Exists()) bad = 1;          // the test must not create the installer
-    CFileInstallerSingleton::Get();
-    if (InstallationComplete() != 0) bad = 1;
-    CFileInstallerSingleton::s_installer.m_complete = true;
-    if (InstallationComplete() != 1) bad = 1;
-    if (bad) { std::printf("0042e3ce_TEST FAIL\n"); return 1; }
-    std::printf("0042e3ce_TEST PASS\n");
-    return 0;
+    for (int k = 0; k < 4; ++k) { g_class[0] = k & 1 ? g_installer : 0; g_class[1] = 0; g_complete = (k & 2) != 0; CHECK(Function() == (unsigned long)(!(k & 1) || g_complete)); EXPECT(k & 1 ? "get complete? " : ""); }
+    printf(g_fails ? "0042e3ce_TEST FAIL\n" : "0042e3ce_TEST PASS\n");
+    return g_fails ? 1 : 0;
 }

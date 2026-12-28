@@ -124142,7 +124142,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '0040f390'
-        Module = '_global'
+        Module = 'std::vector<char, std::allocator<char>>'
         Source = '00/40/global_BufferRellocateAndUpdateWritePointer_0040f390.cpp'
         TestSource = '00/40/global_BufferRellocateAndUpdateWritePointer_0040f390_test.cpp'
         PassPattern = 'BUFFER_RELOCATE_WRITE_PASS'
@@ -125070,14 +125070,14 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '004db97b'
-        Module = '_global'
+        Module = 'std::_Rb_tree_base'
         Source = '00/4d/global_Alloc64ByteStruct_004db97b.cpp'
         TestSource = '00/4d/global_Alloc64ByteStruct_004db97b_test.cpp'
         PassPattern = 'ALLOC22_004db97b_PASS'
     }
     [pscustomobject]@{
         Address = '004db9c8'
-        Module = '_global'
+        Module = 'std::_Rb_tree_base'
         Source = '00/4d/global_Alloc24ByteStruct6_004db9c8.cpp'
         TestSource = '00/4d/global_Alloc24ByteStruct6_004db9c8_test.cpp'
         PassPattern = 'ALLOC22_004db9c8_PASS'
@@ -257163,7 +257163,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '0067cc50'
-        Module = 'CBlurredAttitudesDefVector'
+        Module = 'std::vector<CBlurredAttitudesDef>'
         Source = '00/67/CBlurredAttitudesDefVector_Mfillinsert_0067cc50.cpp'
         TestSource = '00/67/CBlurredAttitudesDefVector_Mfillinsert_0067cc50_test.cpp'
         PassPattern = '0067cc50_TEST PASS'
@@ -290379,7 +290379,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '004f9fa3'
-        Module = 'std::vector<CCardPositionsDef,std::allocator<CCardPositionsDef> >'
+        Module = 'std::vector<CCardPositionsDef>'
         Source = '00/4f/stdvectorCCardPositionsDefstdallocatorCCardPositionsDef_Minsertoverflow_004f9fa3.cpp'
         TestSource = '00/4f/stdvectorCCardPositionsDefstdallocatorCCardPositionsDef_Minsertoverflow_004f9fa3_test.cpp'
         PassPattern = '004f9fa3_TEST PASS'
@@ -290393,7 +290393,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '004fa434'
-        Module = 'std::vector<CCardDef,std::allocator<CCardDef> >'
+        Module = 'std::vector<CCardDef>'
         Source = '00/4f/stdvectorCCardDefstdallocatorCCardDef_Minsertoverflow_004fa434.cpp'
         TestSource = '00/4f/stdvectorCCardDefstdallocatorCCardDef_Minsertoverflow_004fa434_test.cpp'
         PassPattern = '004fa434_TEST PASS'
@@ -402683,7 +402683,7 @@ $catalog = @(
         Module = 'CDisplayManager'
         Source = '00/9b/CDisplayManager_CreateDevice_009bf7e0.cpp'
         TestSource = '00/9b/CDisplayManager_CreateDevice_009bf7e0_test.cpp'
-        CompilerFlags = '/O2 /Oy /W3 /EHsc'
+        CompilerFlags = '/O2 /Oy /W3'
         PassPattern = '009bf7e0_TEST PASS'
     }
     [pscustomobject]@{
@@ -402691,7 +402691,7 @@ $catalog = @(
         Module = 'CDisplayManager'
         Source = '00/9b/CDisplayManager_ReadDeviceRefreshRate_009be340.cpp'
         TestSource = '00/9b/CDisplayManager_ReadDeviceRefreshRate_009be340_test.cpp'
-        CompilerFlags = '/O2 /Oy /W3 /EHsc'
+        CompilerFlags = '/O2 /Oy /W3'
         PassPattern = '009be340_TEST PASS'
     }
     [pscustomobject]@{

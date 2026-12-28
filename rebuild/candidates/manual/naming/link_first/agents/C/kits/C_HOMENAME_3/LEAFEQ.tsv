@@ -1,0 +1,16 @@
+address	head_leaf	new_leaf	map_old	map_new
+0040f390	?Buffer_RellocateAndUpdateWritePointer@@YIPAXPAUBufferRelocateOverlay@@PAX11@Z	?erase@?$vector@DV?$allocator@D@std@@@std@@QAEPADPAD0@Z
+0042e3ce	?InstallationComplete@@YIHXZ	?InstallationComplete@@YI_NXZ
+004fa7f0	?ConvertFromOld@COldFileFormatMapHeader8@@QAEXPBVCOldFileFormatMapHeader7@@@Z	?ConvertFromOld@COldFileFormatMapHeader8@@QAEXPBVCOldFileFormatMapHeader7@@@Z
+004fa860	??4CTwoLayerPolyMap@@QAEAAU0@ABU0@@Z	?ConvertFromOld@CFileFormatMapHeader@@QAEXPBVCOldFileFormatMapHeader8@@@Z
+009be340	?ReadDeviceRefreshRate@CDisplayManager@@AAEJXZ	?ReadDeviceRefreshRate@CDisplayManager@@AAEJXZ
+009be380	?CalcPresentationIntervalTime@CDisplayManager@@AAEMJJ@Z	?CalcPresentationIntervalTime@CDisplayManager@@AAEMJJ@Z
+009bf7e0	?CreateDevice@CDisplayManager@@AAE?AW4ECreateDeviceSuccess@1@ABUCCreateDeviceParameters@1@@Z	?CreateDevice@CDisplayManager@@AAE?AW4ECreateDeviceSuccess@1@ABUCCreateDeviceParameters@1@@Z
+009bfb30	?ResetDevice@CDisplayManager@@AAE?AW4ECreateDeviceSuccess@1@ABUCCreateDeviceParameters@1@@Z	?ResetDevice@CDisplayManager@@AAE?AW4ECreateDeviceSuccess@1@ABUCCreateDeviceParameters@1@@Z	?g_PixelFormatTable@@3PAUSPixelFormatInfo@@A	?GD3DFormats@@3QBVCD3DFormatInfo@@B
+009bfb30	?ResetDevice@CDisplayManager@@AAE?AW4ECreateDeviceSuccess@1@ABUCCreateDeviceParameters@1@@Z	?ResetDevice@CDisplayManager@@AAE?AW4ECreateDeviceSuccess@1@ABUCCreateDeviceParameters@1@@Z	?CalculateD3DPresentationInterval@CDisplayManager@@QAEKABUCPresentationIntervalDesc@@@Z	?CalculateD3DPresentationInterval@CDisplayManager@@AAEIABVCPresentationIntervalDesc@1@@Z
+009c0e50	?Init@CDisplayManager@@QAEXABVCDisplayManagerInit@@_N@Z	?Init@CDisplayManager@@QAEXABVCDisplayManagerInit@@_N@Z	?CreateDevice@CDisplayManager@@QAE?AW4ECreateDeviceSuccess@@ABUCCreateDeviceParameters@@@Z	?CreateDevice@CDisplayManager@@AAE?AW4ECreateDeviceSuccess@1@ABUCCreateDeviceParameters@1@@Z
+009c0e50	?Init@CDisplayManager@@QAEXABVCDisplayManagerInit@@_N@Z	?Init@CDisplayManager@@QAEXABVCDisplayManagerInit@@_N@Z	??0CRenderManager2D@@QAE@PAVCDisplayManager@@ABVCWideString@@K@Z	??0CRenderManager2D@@QAE@AAVCDisplayManager@@ABVCWideString@@K@Z
+009c1050	?SetClientWindow@CDisplayManager@@QAE_NPAUHWND__@@@Z	?SetClientWindow@CDisplayManager@@QAE_NPAUHWND__@@@Z	?CreateDevice@CDisplayManager@@QAEJPBUCCreateDeviceParameters@@@Z	?CreateDevice@CDisplayManager@@AAE?AW4ECreateDeviceSuccess@1@ABUCCreateDeviceParameters@1@@Z
+009c1050	?SetClientWindow@CDisplayManager@@QAE_NPAUHWND__@@@Z	?SetClientWindow@CDisplayManager@@QAE_NPAUHWND__@@@Z	??0CRenderManagerBase@@QAE@PAVCDisplayManager@@ABVCWideString@@K@Z	??0CRenderManager2D@@QAE@AAVCDisplayManager@@ABVCWideString@@K@Z
+009c1050	?SetClientWindow@CDisplayManager@@QAE_NPAUHWND__@@@Z	?SetClientWindow@CDisplayManager@@QAE_NPAUHWND__@@@Z	?Init@CRenderManagerBase@@QAEXPAUIDirect3DDevice9@@@Z	?Init@CRenderManagerCore@@QAEXPAUIDirect3DDevice9@@@Z
+00aecf90	?ShouldSpawn@CParticleEmitter@@QBEJABVC3DVector@@@Z	?ShouldSpawn@CParticleEmitter@NParticleEngine@@QBE_NABVC3DVector@@@Z

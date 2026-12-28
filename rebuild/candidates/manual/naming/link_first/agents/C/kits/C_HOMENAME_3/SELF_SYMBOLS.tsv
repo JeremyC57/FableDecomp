@@ -1,0 +1,5 @@
+0040f390	?erase@?$vector@DV?$allocator@D@std@@@std@@QAEPADPAD0@Z	RELOCATION_MATCH	?erase@?$vector@DV?$allocator@D@std@@@std@@QAEPADPAD0@Z
+0042e3ce	?InstallationComplete@@YI_NXZ	RELOCATION_MATCH	?InstallationComplete@@YI_NXZ
+004fa860	?ConvertFromOld@CFileFormatMapHeader@@QAEXPBVCOldFileFormatMapHeader8@@@Z	MATCH	?ConvertFromOld@CFileFormatMapHeader@@QAEXPBVCOldFileFormatMapHeader8@@@Z
+00789ab0	?IsToUseFirstPersonTargetingMode@CTCHeroRangedAttacks@@QBE_NXZ	MATCH	?IsToUseFirstPersonTargetingMode@CTCHeroRangedAttacks@@QBE_NXZ
+00aecf90	?ShouldSpawn@CParticleEmitter@NParticleEngine@@QBE_NABVC3DVector@@@Z	RELOCATION_MATCH	?ShouldSpawn@CParticleEmitter@NParticleEngine@@QBE_NABVC3DVector@@@Z

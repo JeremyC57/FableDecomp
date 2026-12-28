@@ -1,0 +1,7 @@
+??$ReadType@J@CDataInputStream@@QAEJXZ
+??A?$vector@VCCardDef@@V?$allocator@VCCardDef@@@std@@@std@@QAEAAVCCardDef@@I@Z
+?Read@CDataInputStream@@QAEXPAXJ@Z
+?ReadSLONG@CDataInputStream@@QAEJXZ
+?begin@?$vector@VCCardDef@@V?$allocator@VCCardDef@@@std@@@std@@QAEPAVCCardDef@@XZ
+?resize@?$vector@VCCardDef@@V?$allocator@VCCardDef@@@std@@@std@@QAEXI@Z
+?size@?$vector@VCCardDef@@V?$allocator@VCCardDef@@@std@@@std@@QBEIXZ

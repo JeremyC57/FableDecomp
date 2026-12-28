@@ -1,0 +1,7 @@
+004fa277 harmless copy (EXTRA_RULES 2026-12-23): ??4CCardDef@@QAEAAV0@ABV0@@Z @ 007d79c0
+0067cad0 harmless copy (EXTRA_RULES 2026-12-23): ??4CDefClassBase@@QAEAAV0@ABV0@@Z @ 00431f10
+0067cad0 harmless copy (EXTRA_RULES 2026-12-23): ??1?$vector@W4EOpinionAttitudeType@@V?$allocator@W4EOpinionAttitudeType@@@std@@@std@@QAE@XZ @ 00472033
+0067cc50 harmless copy (EXTRA_RULES 2026-12-23): ??4CDefClassBase@@QAEAAV0@ABV0@@Z @ 00431f10
+0067cc50 harmless copy (EXTRA_RULES 2026-12-23): ??1?$vector@W4EOpinionAttitudeType@@V?$allocator@W4EOpinionAttitudeType@@@std@@@std@@QAE@XZ @ 00472033
+0067cdd0 harmless copy (EXTRA_RULES 2026-12-23): ??4CDefClassBase@@QAEAAV0@ABV0@@Z @ 00431f10
+0067cdd0 harmless copy (EXTRA_RULES 2026-12-23): ??1?$vector@W4EOpinionAttitudeType@@V?$allocator@W4EOpinionAttitudeType@@@std@@@std@@QAE@XZ @ 00472033

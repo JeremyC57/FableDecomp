@@ -1,0 +1,4 @@
+# leaf ?_M_clear@?$vector@VCCardPositionsDef@@V?$allocator@VCCardPositionsDef@@@std@@@std@@QAEXXZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0__false_type@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	20	-	n	n	?deallocate@?$allocator@VCCardPositionsDef@@@std@@QAEXPAVCCardPositionsDef@@I@Z
+NOADDR	NOADDR	-	-	pickany	21	-	n	n	??$_Destroy@VCCardPositionsDef@@@std@@YAXPAVCCardPositionsDef@@0@Z

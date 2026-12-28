@@ -1,0 +1,6 @@
+??$_Destroy@PAVCCardPositionsDef@@@std@@YAXPAVCCardPositionsDef@@0@Z
+??$_Destroy@VCCardPositionsDef@@@std@@YAXPAVCCardPositionsDef@@@Z
+??$__destroy@PAVCCardPositionsDef@@V1@@std@@YAXPAVCCardPositionsDef@@00@Z
+??$__uninitialized_copy@PBVCCardPositionsDef@@PAV1@@std@@YAPAVCCardPositionsDef@@PBV1@0PAV1@ABU__false_type@0@@Z
+?capacity@?$vector@VCCardPositionsDef@@V?$allocator@VCCardPositionsDef@@@std@@@std@@QBEIXZ
+?size@?$vector@VCCardPositionsDef@@V?$allocator@VCCardPositionsDef@@@std@@@std@@QBEIXZ
