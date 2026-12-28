@@ -1,0 +1,50 @@
+"""owncheck.py JSONL.. [--drafts DIR] : the row's OWN function in every claimed draft: each call, jump and data reference must go where Fable.exe goes.
+try.py masks these fields, so a call of a wrong function passes there. A name whose home is known must have the target of Fable.exe among its homes; a name without a home is
+compared with the source of today: same offset, same name = as before; else listed as UNKNOWN. Compiled in batches. BAD lines end in the exit status."""
+import sys,os,json,glob,re,struct
+S='/tmp/claude-0/s/912842151751/scratchpad'
+if not os.environ.get('CP_ENV'):
+    os.execvp('bash',['bash','-c','. %s/tmp1/cps/env.sh; export S CP_ENV=1; exec nice -n 12 python3 "$@"'%S,'x',os.path.abspath(__file__)]+[os.path.abspath(a) if os.path.exists(a) else a for a in sys.argv[1:]])
+CP=S+'/tmp1/cp/';A=sys.argv[1:];DD=CP+'out/drafts'
+if '--drafts' in A:i=A.index('--drafts');DD=A[i+1];del A[i:i+2]
+W=os.environ['W'];TDO=CP+'mech/oc%d'%os.getpid();sys.argv=['x','/dev/null',TDO,'2'];sys.path.insert(0,CP)
+import mech;from neqx import read,rd;os.makedirs(mech.TD,exist_ok=True);t=mech.t
+O=[json.loads(l) for f in A for l in open(f) if l.strip()];O=[o for o in O if o.get('kind') in('cured','cured-by-names','partly','flag-only') and o['row'] in mech.c]
+def own(o,a,leaf):
+    if not os.path.exists(o):return None
+    s,Y=read(o);N=[x for x in (leaf,mech.own.get(a),mech.LH.get(a)) if x]
+    for y in Y:
+        if y[2]>0 and y[3]==2 and s[y[2]][0].startswith('.text') and any(mech.mk(y[0])==mech.mk(k) or y[0]=='_'+k for k in N):
+            b=s[y[2]][1];return len(b)-y[1],{k-y[1]:(sn,ty,struct.unpack_from('<I',b,k)[0]) for k,sn,ty in s[y[2]][2] if k>=y[1]}
+G={};items=[]
+for o in O:
+    p=o.get('draft') and DD+'/'+os.path.basename(o['draft']);m=DD+'/mended/%s.cpp'%o['row']
+    if o['kind']=='flag-only':p=W+'/'+mech.lib.src(o['row'])
+    elif os.path.exists(m):p=m
+    if not p or not os.path.exists(p):print(o['row'],'draft missing');continue
+    inc=o.get('inc');inc=inc and (inc if inc.startswith('/') else DD+'/'+os.path.basename(inc.rstrip('/')));fl=tuple(f for f in o['flags'].split() if f not in mech.DROP) if o.get('flags') is not None else mech.flg(o['row'])
+    G.setdefault(inc if inc and os.path.isdir(inc) else None,[]).append((o['row'],p,fl))
+bad=unk=ok=0
+rdt=lambda p:open(p,errors='surrogateescape').read()
+for inc,v in G.items():
+    ov=os.pathsep.join(x for x in (inc,CP+'out/drafts/inc_merged',W+'/rebuild/include') if x);os.environ['FABLE_HDR_OVERLAY']=ov;mech.E=mech.V.env()
+    for k in range(0,len(v),200):
+        J=[];
+        for r,p,fl in v[k:k+200]:J+=[(r+'_d',rdt(p),fl),(r+'_b',mech.src(r),mech.flg(r))]
+        mech.comp(J)
+        for r,p,fl in v[k:k+200]:
+            lf=lambda x:(re.search(r'^// Leaf:\s*(\S+)',x,re.M) or [0,None])[1];x=own(mech.TD+'/%s_d.obj'%r,r,lf(rdt(p)));y=own(mech.TD+'/%s_b.obj'%r,r,lf(mech.src(r)))
+            if not x:print(r,'NO OWN FUNCTION / no object');bad+=1;continue
+            L=[]
+            for q,(sn,ty,ad) in sorted(x[1].items()):
+                e=struct.unpack_from('<I',rd(int(r,16)+q,4))[0];tg=(e+int(r,16)+q+4)&0xffffffff if ty==20 else (e-ad)&0xffffffff
+                old=y and y[1].get(q);same=old and mech.mk(old[0])==mech.mk(sn)
+                h=set(t.get(sn,()))|mech.M.get(mech.mk(sn),set())
+                if h and '%08x'%tg in h or same:continue
+                if h:L.append('BAD at %x: %s has home %s, Fable.exe goes to %08x%s'%(q,sn[:90],'/'.join(sorted(h)[:2]),tg,'' if not old else ' (today: %s)'%old[0][:60]))
+                elif sn[:1] in '?_' and not sn.startswith(('??_C','__real')):L.append('UNKNOWN at %x: %s -> %08x%s'%(q,sn[:90],tg,'' if not old else ' (today: %s)'%old[0][:60]))
+            b=[l for l in L if l[:3]=='BAD'];bad+=bool(b);unk+=bool(L) and not b;ok+=not L
+            for l in L:print(r,l)
+        for f in os.listdir(mech.TD):os.unlink(mech.TD+'/'+f)
+import shutil;shutil.rmtree(TDO)
+print('OWNCHECK rows ok',ok,'with unknown names only',unk,'BAD',bad);sys.exit(bool(bad))
