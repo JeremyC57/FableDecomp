@@ -1,2 +1,0 @@
-home	row	symbol	reason
-009d83e0	00656837	??_G?$pair@VC3DVector@@VCCharString@@@std@@QAEPAXI@Z	the home has add esp, 4 after the call of operator delete, the copy pop ecx, because a template function takes the size setting at the end of the file; only _Destroy<pair> of the same object refers to it, and nothing refers to that. Cures tried: README

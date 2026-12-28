@@ -1,2 +1,0 @@
-A copy that no function reaches from the row's own (owner's decision of 2026-12-23). Program and output: logs/control (emu_valid.py, emu.txt).
-- home 0x009D83E0 ??_G?$pair@VC3DVector@@VCCharString@@@std@@QAEPAXI@Z (33 bytes, link_order.txt line 32817); copy in 0x00656837 (31 bytes, line 32819). Same behaviour: 89 runs, blocks run in home and copy 3/3 3/3, mistakes found 4 / 4. Copy sha1 536f60f8954470aa15ecf2b9bf8378a720c13094.

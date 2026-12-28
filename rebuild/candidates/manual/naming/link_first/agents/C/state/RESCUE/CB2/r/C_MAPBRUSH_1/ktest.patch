@@ -1,0 +1,1880 @@
+diff --git a/rebuild/src/compiled/00/81/CMapBrushList0081e960_GetScriptedMapBrush_0081e960.cpp b/rebuild/src/compiled/00/81/CMapBrushList0081e960_GetScriptedMapBrush_0081e960.cpp
+index de2d6b1..8b391cf 100644
+--- a/rebuild/src/compiled/00/81/CMapBrushList0081e960_GetScriptedMapBrush_0081e960.cpp
++++ b/rebuild/src/compiled/00/81/CMapBrushList0081e960_GetScriptedMapBrush_0081e960.cpp
+@@ -1,46 +1,39 @@
+-// CMapBrushList_0081e960::GetScriptedMapBrush(const CCharString& name) -- walk the list at +0xc for the brush whose name (the accessor @ 0x0082E250 on the node's +8: `lea eax,[ecx+48h]`, the block's CCharString) equals the given name (the inlined CCharString ==: same data block, or both present with equal lengths and Compare @ 0x00411570 == 0); return the node's brush (+8), rethrowing (`throw;` = _CxxThrowException @ 0x00BFEB84 with (0, 0)) when none matches
+-// Retail: Fable.exe (TLC, VC7.1) function @ 0x0081E960, length 90 bytes.
+-// Callees: the mode block's name accessor @ 0x0082E250 (manifest "CModeBlock::GetAnimFilter"; no arguments), Compare(const char*, const char*) @ 0x00411570 (`__fastcall`), _CxxThrowException @ 0x00BFEB84. Shape: the sentinel walk (`mov esi,[eax] ; cmp esi,eax` then `cmp esi,[ebx+0Ch]`), `neg eax ; sbb al,al ; inc al` for `Compare == 0`, the throw at the end of the loop, `lea eax,[esi+8]`, `ret 4`. Two byte-identical copies (0x0081E960 / 0x0081E9F0).
+-class CCharStringData { public: const char* m_pData; unsigned long m_length; };
+-template <class T> class CBasicString { public:                       // Ego_r.pdb: the string base of CCharString (data and inline comparisons)
+-    CCharStringData* m_pData;
+-protected:
+-    static long __fastcall Compare(const T* a, const T* b);   // 0x00411570 (Ego_r.pdb ?Compare@?$CBasicString@D@@KIJPBD0@Z, protected static)
+-public:
+-    bool operator==(const CBasicString& other) const
+-    {
+-        CCharStringData* a = m_pData;
+-        CCharStringData* b = other.m_pData;
+-        if (a == b)
+-            return true;
+-        if (a && b && a->m_length == b->m_length)
+-            return Compare(a->m_pData, b->m_pData) == 0;
+-        return false;
+-    }
+-};
+-class CCharString : public CBasicString<char> { public:
+-};
+-struct CModeBlock {
+-    CCharString& GetName();                        // 0x0082E250 (`lea eax,[ecx+48h]`)
+-};
+-struct SBrushNode {                                // a list node: next, prev, the brush's mode block
+-    SBrushNode* m_pNext;
+-    SBrushNode* m_pPrev;
+-    CModeBlock  m_block;                           // +0x08
+-};
+-struct CMapBrushList_0081e960 {
+-    unsigned char _pad[0xc];
+-    SBrushNode*   m_pHead;                         // +0x0c (the sentinel)
+-    CModeBlock* GetScriptedMapBrush(const CCharString& name);
+-};
++// CMap::GetScriptedMapBrush(const CCharString& name) -- the first scripted map brush of the list with this name; rethrows when there is none
++// Leaf: ?GetScriptedMapBrush@CMap@@QAEAAVCScriptedMapBrush@@ABVCCharString@@@Z
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x0081E960, 90 bytes. Callees: CScriptedMapBrush::GetName 0x0082E250, CBasicString<char>::Compare 0x00411570, _CxxThrowException 0x00BFEB84 (`throw;`).
++// The four getters: Fable.exe has two index walks (0x0081E930, 0x0081E9C0) and two name walks (0x0081E960, 0x0081E9F0), each pair with the same bytes. 0x0081E960 is Get: its two
++//   callers 0x00820AB0 and 0x00820B80 call GetScriptedMapBrush(const CCharString&) in FableWin.exe and in ego_r.exe. The index overload stands directly before the name
++//   overload in all PDBs, so 0x0081E930 is Get(long), and 0x0081E9C0 / 0x0081E9F0 are the two Peeks.
++#define FABLE_RETAIL_MAP_CACHED_VOLUMES_PASS26
++#define FABLE_RETAIL_CMAP_CLASS
++#define FABLE_RETAIL_CMAP_THEMEPALETTE
++#define FABLE_RETAIL_CMAP_SCRIPTEDMAPBRUSHES
++#define FABLE_RETAIL_CIDRAWMAP
++#define FABLE_RETAIL_CIDRAWMAP_DRAW
++#define FABLE_RETAIL_CHEIGHTMAPCELL
++#define FABLE_RETAIL_CHEIGHTMAP_GETCELL
++#define FABLE_RETAIL_C2DBOXI
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CCOUNTEDPOINTER
++#define FABLE_RETAIL_SCOPED_PTR
++#define FABLE_RETAIL_CWORLDMAP
++#define FABLE_RETAIL_CWORLD
++#define FABLE_RETAIL_STLP_LIST
++#define FABLE_RETAIL_BASE_OBJECT
++#define FABLE_RETAIL_CSCRIPTEDMAPBRUSH
++#define FABLE_RETAIL_CSCRIPTEDMAPBRUSH_GETNAME
++#include "fable_string.h"
++#include "stlport/fable_map.h"
++#include "stlport/fable_containers.h"
++#include "engine/CContainmentVolume.h"
++#include "engine/CMap.h"
+ 
+-CModeBlock* CMapBrushList_0081e960::GetScriptedMapBrush(const CCharString& name)
++CScriptedMapBrush& CMap::GetScriptedMapBrush(const CCharString& name)
+ {
+-    SBrushNode* node = m_pHead->m_pNext;
+-    for (; node != m_pHead; node = node->m_pNext) {
+-        if (node->m_block.GetName() == name)
+-            return &node->m_block;
+-    }
+-    throw;                                         // _CxxThrowException(0, 0) @ 0x00BFEB84
+-    return &node->m_block;
+-}
+\ No newline at end of file
++    std::list<CScriptedMapBrush>::iterator it;
++    for (it = ScriptedMapBrushes.begin(); it != ScriptedMapBrushes.end(); ++it)
++        if (it->GetName() == name)
++            return *it;
++    throw;
++    return *it;
++}
+diff --git a/rebuild/src/compiled/00/81/CMap_GetScriptedMapBrush_0081e9c0.cpp b/rebuild/src/compiled/00/81/CMap_GetScriptedMapBrush_0081e9c0.cpp
+index 819749a..e37b718 100644
+--- a/rebuild/src/compiled/00/81/CMap_GetScriptedMapBrush_0081e9c0.cpp
++++ b/rebuild/src/compiled/00/81/CMap_GetScriptedMapBrush_0081e9c0.cpp
+@@ -1,80 +1,40 @@
+-// CMap::GetScriptedMapBrush(long) -- the index-th scripted map brush of the map's brush list; rethrows when the index is past the end
+-// Leaf: ?GetScriptedMapBrush@CMap@@QAEAAVCScriptedMapBrush@@J@Z
+-// Flags: /EHsc
+-// Retail: Fable.exe @ 0x0081E9C0, 43 bytes, thiscall `ret 4`, CScriptedMapBrush& in eax.
+-// Identity (proven by order and shape): Ego_r.pdb defines the four CMap brush getters back to back as
+-// PeekScriptedMapBrush(long) const, PeekScriptedMapBrush(const CCharString&) const, GetScriptedMapBrush(long),
+-// GetScriptedMapBrush(const CCharString&); retail has four bodies in the same order at 0x0081E930 (index walk),
+-// 0x0081E960 (name walk, landed), 0x0081E9C0 (index walk, this row) and 0x0081E9F0 (name walk, landed) -- so this is the
+-// third, ?GetScriptedMapBrush@CMap@@QAEAAVCScriptedMapBrush@@J@Z. All four walk the list at +0xC = Ego_r.pdb CMap
+-// ScriptedMapBrushes (std::list<CScriptedMapBrush>) and return the node's value (+8). The row has no direct caller
+-// (callers would be in script code reached by inlining or none at all).
+-// Label correction: catalog "_gapscan::sub_0081e9c0".
+-// Callees: 0x00BFEB84 _CxxThrowException(0, 0) = `throw;`.
+-// Layout: no engine header for CMap: local model (vptr, CachedVolumes +8, ScriptedMapBrushes +0xC, retail offsets before
+-// the first STL member are the PDB's). STLport 4.6 list: one node pointer (the sentinel); nodes { next, prev, value }.
+-// Shape: the counter in edx starts at 0, the empty-list test comes first, then `cmp edx,index ; je found` heads the loop;
+-// the rethrow sits after the loop and falls into the found block.
+-class CScriptedMapBrush;
+-class CCachedVolumes;
++// CMap::PeekScriptedMapBrush(long brush_no) const -- the brush_no-th scripted map brush of the list, read only; rethrows when the number is past the end
++// Leaf: ?PeekScriptedMapBrush@CMap@@QBEABVCScriptedMapBrush@@J@Z
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x0081E9C0, 43 bytes, no direct caller. Callee: _CxxThrowException 0x00BFEB84 (`throw;`). Was landed as GetScriptedMapBrush(long).
++// The four getters: Fable.exe has two index walks (0x0081E930, 0x0081E9C0) and two name walks (0x0081E960, 0x0081E9F0), each pair with the same bytes. 0x0081E960 is Get: its two
++//   callers 0x00820AB0 and 0x00820B80 call GetScriptedMapBrush(const CCharString&) in FableWin.exe and in ego_r.exe. The index overload stands directly before the name
++//   overload in all PDBs, so 0x0081E930 is Get(long), and 0x0081E9C0 / 0x0081E9F0 are the two Peeks.
++#define FABLE_RETAIL_MAP_CACHED_VOLUMES_PASS26
++#define FABLE_RETAIL_CMAP_CLASS
++#define FABLE_RETAIL_CMAP_THEMEPALETTE
++#define FABLE_RETAIL_CMAP_SCRIPTEDMAPBRUSHES
++#define FABLE_RETAIL_CIDRAWMAP
++#define FABLE_RETAIL_CIDRAWMAP_DRAW
++#define FABLE_RETAIL_CHEIGHTMAPCELL
++#define FABLE_RETAIL_CHEIGHTMAP_GETCELL
++#define FABLE_RETAIL_C2DBOXI
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CCOUNTEDPOINTER
++#define FABLE_RETAIL_SCOPED_PTR
++#define FABLE_RETAIL_CWORLDMAP
++#define FABLE_RETAIL_CWORLD
++#define FABLE_RETAIL_STLP_LIST
++#define FABLE_RETAIL_BASE_OBJECT
++#define FABLE_RETAIL_CSCRIPTEDMAPBRUSH
++#define FABLE_RETAIL_CSCRIPTEDMAPBRUSH_GETNAME
++#include "fable_string.h"
++#include "stlport/fable_map.h"
++#include "stlport/fable_containers.h"
++#include "engine/CContainmentVolume.h"
++#include "engine/CMap.h"
+ 
+-namespace std {
+-struct _List_node_base {
+-    _List_node_base* _M_next;
+-    _List_node_base* _M_prev;
+-};
+-template <class _Tp> struct _List_node : public _List_node_base {
+-    _Tp _M_data;
+-};
+-template <class _Tp> class allocator {
+-public:
+-    allocator() { }
+-};
+-template <class _Value, class _Tp, class _MaybeReboundAlloc> class _STLP_alloc_proxy : public _MaybeReboundAlloc {
+-public:
+-    _Value _M_data;
+-};
+-template <class _Tp, class _Alloc> class _List_base {
+-public:
+-    _STLP_alloc_proxy<_List_node<_Tp>*, _List_node<_Tp>, allocator<_List_node<_Tp> > > _M_node;
+-};
+-template <class _Tp, class _Alloc = allocator<_Tp> > class list : public _List_base<_Tp, _Alloc> {
+-public:
+-    class iterator {
+-    public:
+-        iterator(_List_node_base* __x) : _M_node(__x) { }
+-        _Tp& operator*() const { return ((_List_node<_Tp>*)_M_node)->_M_data; }
+-        iterator& operator++() { _M_node = _M_node->_M_next; return *this; }
+-        bool operator!=(const iterator& __y) const { return _M_node != __y._M_node; }
+-        _List_node_base* _M_node;
+-    };
+-    iterator begin() { return iterator(this->_M_node._M_data->_M_next); }
+-    iterator end() { return iterator(this->_M_node._M_data); }
+-};
+-}
+-
+-class CScriptedMapBrush {
+-public:
+-    unsigned char _data[4];                                 // opaque here
+-};
+-
+-class CMap {
+-public:
+-    virtual ~CMap();
+-    CScriptedMapBrush& GetScriptedMapBrush(long index);
+-
+-    unsigned char _pad04[4];
+-    CCachedVolumes* CachedVolumes;                          // +0x08 boost::scoped_ptr<CCachedVolumes>
+-    std::list<CScriptedMapBrush> ScriptedMapBrushes;        // +0x0C
+-};
+-
+-CScriptedMapBrush& CMap::GetScriptedMapBrush(long index)
++const CScriptedMapBrush& CMap::PeekScriptedMapBrush(long brush_no) const
+ {
++    std::list<CScriptedMapBrush>::const_iterator it;
+     long i = 0;
+-    for (std::list<CScriptedMapBrush>::iterator it = ScriptedMapBrushes.begin(); it != ScriptedMapBrushes.end(); ++it, ++i)
+-    {
+-        if (i == index)
++    for (it = ScriptedMapBrushes.begin(); it != ScriptedMapBrushes.end(); ++it, ++i)
++        if (i == brush_no)
+             return *it;
+-    }
+     throw;
+-}
+\ No newline at end of file
++    return *it;
++}
+diff --git a/rebuild/src/compiled/00/81/CMapBrushList0081e9f0_GetScriptedMapBrush_0081e9f0.cpp b/rebuild/src/compiled/00/81/CMapBrushList0081e9f0_GetScriptedMapBrush_0081e9f0.cpp
+index cb778c2..041f616 100644
+--- a/rebuild/src/compiled/00/81/CMapBrushList0081e9f0_GetScriptedMapBrush_0081e9f0.cpp
++++ b/rebuild/src/compiled/00/81/CMapBrushList0081e9f0_GetScriptedMapBrush_0081e9f0.cpp
+@@ -1,46 +1,39 @@
+-// CMapBrushList_0081e9f0::GetScriptedMapBrush(const CCharString& name) -- walk the list at +0xc for the brush whose name (the accessor @ 0x0082E250 on the node's +8: `lea eax,[ecx+48h]`, the block's CCharString) equals the given name (the inlined CCharString ==: same data block, or both present with equal lengths and Compare @ 0x00411570 == 0); return the node's brush (+8), rethrowing (`throw;` = _CxxThrowException @ 0x00BFEB84 with (0, 0)) when none matches
+-// Retail: Fable.exe (TLC, VC7.1) function @ 0x0081E9F0, length 90 bytes.
+-// Callees: the mode block's name accessor @ 0x0082E250 (manifest "CModeBlock::GetAnimFilter"; no arguments), Compare(const char*, const char*) @ 0x00411570 (`__fastcall`), _CxxThrowException @ 0x00BFEB84. Shape: the sentinel walk (`mov esi,[eax] ; cmp esi,eax` then `cmp esi,[ebx+0Ch]`), `neg eax ; sbb al,al ; inc al` for `Compare == 0`, the throw at the end of the loop, `lea eax,[esi+8]`, `ret 4`. Two byte-identical copies (0x0081E960 / 0x0081E9F0).
+-class CCharStringData { public: const char* m_pData; unsigned long m_length; };
+-template <class T> class CBasicString { public:                       // Ego_r.pdb: the string base of CCharString (data and inline comparisons)
+-    CCharStringData* m_pData;
+-protected:
+-    static long __fastcall Compare(const T* a, const T* b);   // 0x00411570 (Ego_r.pdb ?Compare@?$CBasicString@D@@KIJPBD0@Z, protected static)
+-public:
+-    bool operator==(const CBasicString& other) const
+-    {
+-        CCharStringData* a = m_pData;
+-        CCharStringData* b = other.m_pData;
+-        if (a == b)
+-            return true;
+-        if (a && b && a->m_length == b->m_length)
+-            return Compare(a->m_pData, b->m_pData) == 0;
+-        return false;
+-    }
+-};
+-class CCharString : public CBasicString<char> { public:
+-};
+-struct CModeBlock {
+-    CCharString& GetName();                        // 0x0082E250 (`lea eax,[ecx+48h]`)
+-};
+-struct SBrushNode {                                // a list node: next, prev, the brush's mode block
+-    SBrushNode* m_pNext;
+-    SBrushNode* m_pPrev;
+-    CModeBlock  m_block;                           // +0x08
+-};
+-struct CMapBrushList_0081e9f0 {
+-    unsigned char _pad[0xc];
+-    SBrushNode*   m_pHead;                         // +0x0c (the sentinel)
+-    CModeBlock* GetScriptedMapBrush(const CCharString& name);
+-};
++// CMap::PeekScriptedMapBrush(const CCharString& name) const -- the first scripted map brush of the list with this name, read only; rethrows when there is none
++// Leaf: ?PeekScriptedMapBrush@CMap@@QBEABVCScriptedMapBrush@@ABVCCharString@@@Z
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x0081E9F0, 90 bytes, no direct caller. Callees: CScriptedMapBrush::GetName 0x0082E250, CBasicString<char>::Compare 0x00411570, _CxxThrowException 0x00BFEB84 (`throw;`).
++// The four getters: Fable.exe has two index walks (0x0081E930, 0x0081E9C0) and two name walks (0x0081E960, 0x0081E9F0), each pair with the same bytes. 0x0081E960 is Get: its two
++//   callers 0x00820AB0 and 0x00820B80 call GetScriptedMapBrush(const CCharString&) in FableWin.exe and in ego_r.exe. The index overload stands directly before the name
++//   overload in all PDBs, so 0x0081E930 is Get(long), and 0x0081E9C0 / 0x0081E9F0 are the two Peeks.
++#define FABLE_RETAIL_MAP_CACHED_VOLUMES_PASS26
++#define FABLE_RETAIL_CMAP_CLASS
++#define FABLE_RETAIL_CMAP_THEMEPALETTE
++#define FABLE_RETAIL_CMAP_SCRIPTEDMAPBRUSHES
++#define FABLE_RETAIL_CIDRAWMAP
++#define FABLE_RETAIL_CIDRAWMAP_DRAW
++#define FABLE_RETAIL_CHEIGHTMAPCELL
++#define FABLE_RETAIL_CHEIGHTMAP_GETCELL
++#define FABLE_RETAIL_C2DBOXI
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CCOUNTEDPOINTER
++#define FABLE_RETAIL_SCOPED_PTR
++#define FABLE_RETAIL_CWORLDMAP
++#define FABLE_RETAIL_CWORLD
++#define FABLE_RETAIL_STLP_LIST
++#define FABLE_RETAIL_BASE_OBJECT
++#define FABLE_RETAIL_CSCRIPTEDMAPBRUSH
++#define FABLE_RETAIL_CSCRIPTEDMAPBRUSH_GETNAME
++#include "fable_string.h"
++#include "stlport/fable_map.h"
++#include "stlport/fable_containers.h"
++#include "engine/CContainmentVolume.h"
++#include "engine/CMap.h"
+ 
+-CModeBlock* CMapBrushList_0081e9f0::GetScriptedMapBrush(const CCharString& name)
++const CScriptedMapBrush& CMap::PeekScriptedMapBrush(const CCharString& name) const
+ {
+-    SBrushNode* node = m_pHead->m_pNext;
+-    for (; node != m_pHead; node = node->m_pNext) {
+-        if (node->m_block.GetName() == name)
+-            return &node->m_block;
+-    }
+-    throw;                                         // _CxxThrowException(0, 0) @ 0x00BFEB84
+-    return &node->m_block;
+-}
+\ No newline at end of file
++    std::list<CScriptedMapBrush>::const_iterator it;
++    for (it = ScriptedMapBrushes.begin(); it != ScriptedMapBrushes.end(); ++it)
++        if (it->GetName() == name)
++            return *it;
++    throw;
++    return *it;
++}
+diff --git a/rebuild/src/compiled/00/81/CMap_SetEngineThemeAtIncludingExtraCells_0081ef30.cpp b/rebuild/src/compiled/00/81/CMap_SetEngineThemeAtIncludingExtraCells_0081ef30.cpp
+index 598b098..a76180f 100644
+--- a/rebuild/src/compiled/00/81/CMap_SetEngineThemeAtIncludingExtraCells_0081ef30.cpp
++++ b/rebuild/src/compiled/00/81/CMap_SetEngineThemeAtIncludingExtraCells_0081ef30.cpp
+@@ -1,67 +1,6 @@
+-// CMap::SetEngineThemeAtIncludingExtraCells(long x, long y, unsigned long themeDefIndex, unsigned long layer) -- set one theme layer of a height-map cell (extra border cells included): a non-zero theme definition is first added to the map's theme palette and its palette index stored, zero clears the layer
++// CMap::SetEngineThemeAtIncludingExtraCells(long x, long y, unsigned long theme, unsigned long layer) -- one theme layer of a height map cell; a theme that is not 0 gets its palette index first
+ // Leaf: ?SetEngineThemeAtIncludingExtraCells@CMap@@IAEXJJKK@Z
+-// Retail: Fable.exe (TLC, VC7.1) function @ 0x0081EF30, length 129 bytes.
+-// Name: Ego_r.pdb 0x00679B50 + FableWin.pdb 0x02237DC0 ?SetEngineThemeAtIncludingExtraCells@CMap@@IAEXJJKK@Z (protected, unsigned long
+-//   layer; engine/CMap.h); the name-fix pass (2026-11-12) moved the declaration to protected with the unsigned layer.
+-// Callees: CMap::AddThemeDefIndexToPalette @ 0x008F70F0 (returns the palette index as an unsigned char).
+-// Layout: CMap HeightMap +0x1a7c; retail CHeightMap Cells (STLport vector<CHeightMapCell>) +0x10, SizeX +0x204, SizeY +0x208;
+-//   CHeightMapCell (PDB, 12 bytes) EngineThemePaletteIndex[3] at +4. Cell (x, y) = Cells[(SizeY - y) * (SizeX + 1) + x].
+-// Shape: the theme test is `> 0` on the unsigned index (`jbe`); the palette index is taken into a LONG local first (`movzx edx,al`
+-//   before the cell address), which also makes VC load the coordinates into registers; each arm inlines the cell accessor.
+-#include "fable_compiler.h"
+-class CWorld;
+-class C2DCoordI { public:
+-    long X, Y;
+-};
+-class CHeightMapCell { public:                            // PDB, 12 bytes
+-    float         Height;                          // +0x00
+-    unsigned char EngineThemePaletteIndex[3];      // +0x04
+-    unsigned char EngineBlend[2];                  // +0x07
+-    unsigned char Flags;                           // +0x09 Changed / Passable / ShorePoint / CameraPassable / NavPreferred bits
+-    unsigned char _pad0a[2];
+-};
+-template <class T> struct CRetailVector {          // STLport vector: begin / end / end of storage
+-    T* _M_start;
+-    T* _M_finish;
+-    T* _M_end_of_storage;
+-    T& operator[](unsigned long n) { return *(_M_start + n); }
+-};
+-class CHeightMapInit { public:                            // PDB, 12 bytes
+-    long           SizeX;
+-    long           SizeY;
+-    unsigned long* WorldSeed;
+-};
+-class CMap;
+-class CHeightMap { public:                                // retail layout (PDB CHeightMap with the 12-byte release vector)
+-    virtual ~CHeightMap();                         // slot 0: the scalar deleting destructor
+-    CWorld*                        World;          // +0x04
+-    CMap*                          Map;            // +0x08
+-    unsigned long*                 WorldSeed;      // +0x0c
+-    CRetailVector<CHeightMapCell>  Cells;          // +0x10
+-    unsigned char                  _MapUpdateAreas[0x1e8];   // +0x1c C2DBoxI[30] MapUpdateAreas, +0x1fc NoMapUpdateAreas, +0x200 Changed
+-    long                           SizeX;          // +0x204
+-    long                           SizeY;          // +0x208
+-    long                           SizeXIncludingExtraCells;   // +0x20c
+-    long                           SizeYIncludingExtraCells;   // +0x210
+-    CHeightMap(CWorld* world, CMap* map, const CHeightMapInit& init);   // 0x008F63C0
+-    FABLE_FORCEINLINE CHeightMapCell& GetCellIncludingExtraCells(long x, long y) { return Cells[(SizeY - y) * (SizeX + 1) + x]; }
+-};
+-template <class T> struct scoped_ptr {
+-    T* ptr;
+-    T* operator->() const { return ptr; }
+-    void reset(T* p) { T* old = ptr; ptr = p; delete old; }
+-};
+-class CMap { public:
+-    unsigned char           _pad00[0x1a7c];
+-    scoped_ptr<CHeightMap>  HeightMap;             protected: // +0x1a7c
+-    unsigned char AddThemeDefIndexToPalette(unsigned long themeDefIndex);   // 0x008F70F0
+-    void SetEngineThemeAtIncludingExtraCells(long x, long y, unsigned long themeDefIndex, unsigned long layer);   // 0x0081EF30
+-};
+-void CMap::SetEngineThemeAtIncludingExtraCells(long x, long y, unsigned long themeDefIndex, unsigned long layer)
+-{
+-    if (themeDefIndex > 0) {
+-        long paletteIndex = AddThemeDefIndexToPalette(themeDefIndex);
+-        HeightMap->GetCellIncludingExtraCells(x, y).EngineThemePaletteIndex[layer] = (unsigned char)paletteIndex;
+-    } else
+-        HeightMap->GetCellIncludingExtraCells(x, y).EngineThemePaletteIndex[layer] = 0;
+-}
+\ No newline at end of file
++// Flags: /d2inlT80
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x0081EF30, 129 bytes. Callee: CMap::AddThemeDefIndexToPalette 0x008F70F0. Name: the PDBs.
++// The body stands in the file of its caller CMap::ApplyScriptedMapBrushUpdate 0x008203A0, as in map.cpp.
++#include "../src/compiled/00/82/CMap_ApplyScriptedMapBrushUpdate_008203a0.cpp"
+diff --git a/rebuild/src/compiled/00/82/CMap_ApplyScriptedMapBrushUpdate_008203a0.cpp b/rebuild/src/compiled/00/82/CMap_ApplyScriptedMapBrushUpdate_008203a0.cpp
+index a8bd288..f32d23c 100644
+--- a/rebuild/src/compiled/00/82/CMap_ApplyScriptedMapBrushUpdate_008203a0.cpp
++++ b/rebuild/src/compiled/00/82/CMap_ApplyScriptedMapBrushUpdate_008203a0.cpp
+@@ -1,174 +1,99 @@
+-// CMap::ApplyScriptedMapBrushUpdate(float amount, CScriptedMapBrush* brush)
+-// Leaf: ?ApplyScriptedMapBrushUpdate@CMap@@QAEXMPAVCScriptedMapBrush@@@Z
+-// Naming wave 18: the shared const float 1e-4f at 0x0129BA3C is ?DELTA_NOTIONAL_ZERO@@3MB (raw Ego_r public + typed data record; was EPSILON).
+-#include "fable_compiler.h"
+-extern "C" double __cdecl pow(double x, double y);
+-extern "C" double __cdecl sqrt(double x);
+-extern "C" double __cdecl fabs(double x);
+-#pragma intrinsic(pow, sqrt, fabs)
+-inline float fabs(float x) { return (float)fabs((double)x); }
+-extern const float g_maxSize_012724c0;            // 0x012724C0 (2048.0f)
+-extern const float DELTA_NOTIONAL_ZERO;           // 0x0129BA3C (1e-4f)
++// CMap::ApplyScriptedMapBrushUpdate(float amount, const CScriptedMapBrush& brush) -- lay a scripted map brush over the height map: in part (heights only, weighted by the distance from the
++//   middle) while amount is below 1, else wholly, with themes, blends and things; then tell the world map which area changed
++// Leaf: ?ApplyScriptedMapBrushUpdate@CMap@@IAEXMABVCScriptedMapBrush@@@Z
++// Flags: /d2inlT80
++// Inline-budget: /d2inlT80 -- Fable.exe expands SetEngineThemeAtIncludingExtraCells at its one call here and calls it from CMap::CopyPos (0x0081F2F1). Eight plain spellings of the two bodies
++//   leave the call; 80 is the smallest value that expands it (79 does not).
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x008203A0, 997 bytes.
++// Callees: CScriptedMapBrush::GetGameArea 0x0082E280, GetGameHeight 0x0082E290, GetTheme 0x0082E330, GetThemeBlend 0x0082E3D0, CMap::AddThemeDefIndexToPalette 0x008F70F0,
++//   CWorldMap::ConvertLocalMapAreaToWorldArea 0x004FC560; by the class tables ScriptedMapBrushAddThings, ScriptedMapBrushMoveThings, ScriptedMapBrushRemoveThings (slots 10, 12, 11),
++//   CWorld::PeekWorldMap and GetWorldMap, CWorldMap::GetMapNumberAt and HeightAreaChanged.
++// One file for two rows: FableWin.pdb has SetEngineThemeAtIncludingExtraCells in map.cpp too (lines 1677-1688, this function 221-283).
++#define FABLE_RETAIL_MAP_CACHED_VOLUMES_PASS26
++#define FABLE_RETAIL_CMAP_CLASS
++#define FABLE_RETAIL_CMAP_THEMEPALETTE
++#define FABLE_RETAIL_CMAP_SCRIPTEDMAPBRUSHES
++#define FABLE_RETAIL_CIDRAWMAP
++#define FABLE_RETAIL_CIDRAWMAP_DRAW
++#define FABLE_RETAIL_CHEIGHTMAPCELL
++#define FABLE_RETAIL_CHEIGHTMAP_GETCELL
++#define FABLE_RETAIL_C2DBOXI
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CCOUNTEDPOINTER
++#define FABLE_RETAIL_SCOPED_PTR
++#define FABLE_RETAIL_CWORLDMAP
++#define FABLE_RETAIL_CWORLD
++#define FABLE_RETAIL_STLP_LIST
++#define FABLE_RETAIL_BASE_OBJECT
++#define FABLE_RETAIL_CSCRIPTEDMAPBRUSH
++#define FABLE_RETAIL_CSCRIPTEDMAPBRUSH_GETNAME
++#define FABLE_RETAIL_CSCRIPTEDMAPBRUSH_GETTERS
++#define FABLE_RETAIL_CMAP_ENGINEACCESSORS
++#define FABLE_RETAIL_CHEIGHTMAPCELL_ACCESSORS
++#define FABLE_RETAIL_CHEIGHTMAP_SETSIZEZAT
++#define FABLE_RETAIL_CHEIGHTMAP_SETSIZEZAT_INLINE
++#define FABLE_RETAIL_CWORLDMAP_LOCALAREATOWORLDAREA
++#define FABLE_RETAIL_CSCRIPTEDMAPBRUSH_CELLS
++#define FABLE_RETAIL_C2DVECTOR
++#include <math.h>
++#include "fable_string.h"
++#include "stlport/fable_map.h"
++#include "stlport/fable_containers.h"
++#include "engine/CContainmentVolume.h"
++#include "engine/CMap.h"
++#include "engine/C2DVector.h"
+ 
+-class C2DCoordI { public:
+-    long X, Y;
+-    C2DCoordI(long x, long y) : X(x), Y(y) {}
+-    C2DCoordI operator-(const C2DCoordI& o) const { return C2DCoordI(X - o.X, Y - o.Y); }
+-    C2DCoordI operator/(long d) const { return C2DCoordI(X / d, Y / d); }
+-};
+-class C2DVector { public:
+-    float X, Y;
+-    C2DVector(float x, float y) : X(x), Y(y) {}
+-    explicit C2DVector(const C2DCoordI& c) : X((float)c.X), Y((float)c.Y) {}
+-    float GetLength() const { return (float)sqrt(X * X + Y * Y); }
+-};
+-class C2DBoxI { public:
+-    long TLX, TLY, BRX, BRY;
+-    C2DBoxI() {}
+-    C2DBoxI(long tlx, long tly, long brx, long bry) : TLX(tlx), TLY(tly), BRX(brx), BRY(bry) {}
+-};
+-class CScriptedMapBrush { public:
+-    const C2DBoxI& GetGameArea() const;                                   // 0x0082E280
+-    float GetGameHeight(long x, long y) const;                            // 0x0082E290
+-    unsigned long GetTheme(long x, long y, unsigned long layer) const;    // 0x0082E330
+-    unsigned char GetThemeBlend(long x, long y, unsigned long layer) const;   // 0x0082E3D0
+-};
+-class CHeightMapCell { public:                            // PDB, 12 bytes
+-    float         Height;                          // +0x00
+-    unsigned char EngineThemePaletteIndex[3];      // +0x04
+-    unsigned char EngineBlend[2];                  // +0x07
+-    unsigned char Flags;                           // +0x09
+-    unsigned char _pad0a[2];
+-};
+-template <class T> struct CRetailVector {
+-    T* _M_start;
+-    T* _M_finish;
+-    T* _M_end_of_storage;
+-    T& operator[](unsigned long n) { return *(_M_start + n); }
+-};
+-class CMap;
+-class CHeightMap { public:
+-    virtual ~CHeightMap();
+-    void*                          World;          // +0x04
+-    void*                          Map;            // +0x08
+-    unsigned long*                 WorldSeed;      // +0x0c
+-    CRetailVector<CHeightMapCell>  Cells;          // +0x10
+-    unsigned char                  _MapUpdateAreas[0x1e8];
+-    long                           SizeX;          // +0x204
+-    long                           SizeY;          // +0x208
+-    FABLE_FORCEINLINE CHeightMapCell& GetCellIncludingExtraCells(long x, long y) { return Cells[(SizeY - y) * (SizeX + 1) + x]; }
+-private:   // private in both PDBs; CMap is its caller
+-    friend class CMap;
+-    void SetSizeZAt(const C2DCoordI& cell, float size)   // out-of-line copy 0x00825440
+-    {
+-        float value;
+-        if (size < 0.0f) {
+-            value = 0.0f;
+-        } else {
+-            float limit = g_maxSize_012724c0 - DELTA_NOTIONAL_ZERO;
+-            value = size > limit ? limit : size;
+-        }
+-        GetCellIncludingExtraCells(cell.X, cell.Y).Height = value;
+-    }
+-};
+-template <class T> struct scoped_ptr {
+-    T* ptr;
+-    T* operator->() const { return ptr; }
+-};
+-struct CMapRegionTable {
+-    virtual void r00(); virtual void r01(); virtual void r02(); virtual void r03(); virtual void r04(); virtual void r05();
+-    virtual void r06(); virtual void r07(); virtual void r08(); virtual void r09(); virtual void r10(); virtual void r11();
+-    virtual void r12(); virtual void r13(); virtual void r14(); virtual void r15(); virtual void r16();
+-    virtual long GetRegionIndex(const void* key);  // slot 17 (+0x44)
+-};
+-struct CMapUpdateSink {
+-    virtual void u00(); virtual void u01(); virtual void u02(); virtual void u03(); virtual void u04(); virtual void u05();
+-    virtual void u06(); virtual void u07(); virtual void u08(); virtual void u09(); virtual void u10(); virtual void u11();
+-    virtual void u12(); virtual void u13(); virtual void u14(); virtual void u15(); virtual void u16(); virtual void u17();
+-    virtual void u18(); virtual void u19(); virtual void u20(); virtual void u21(); virtual void u22(); virtual void u23();
+-    virtual void u24(); virtual void u25(); virtual void u26(); virtual void u27();
+-    virtual void AddUpdateArea(const C2DBoxI& box);   // slot 28 (+0x70)
+-};
+-struct CMapOwner {
+-    virtual void o00(); virtual void o01(); virtual void o02(); virtual void o03(); virtual void o04(); virtual void o05();
+-    virtual void o06(); virtual void o07(); virtual void o08(); virtual void o09(); virtual void o10(); virtual void o11();
+-    virtual CMapUpdateSink* GetUpdateSink();       // slot 12 (+0x30)
+-    virtual CMapRegionTable* GetRegionTable();     // slot 13 (+0x34)
+-};
+-class CMap { public:
+-    virtual void m00(); virtual void m01(); virtual void m02(); virtual void m03(); virtual void m04(); virtual void m05();
+-    virtual void m06(); virtual void m07(); virtual void m08(); virtual void m09();
+-    virtual void UpdateBrushHeights(CScriptedMapBrush* brush);   // slot 10 (+0x28)
+-    virtual void UpdateBrushBlends(CScriptedMapBrush* brush);    // slot 11 (+0x2c)
+-    virtual void UpdateBrushThemes(CScriptedMapBrush* brush);    // slot 12 (+0x30)
+-    unsigned char           _pad04[0x20 - 0x04];
+-    CMapOwner*              POwner;                // +0x20
+-    unsigned char           _pad24[0x1a7c - 0x24];
+-    scoped_ptr<CHeightMap>  HeightMap;             // +0x1a7c
+-    unsigned char           _pad1a80[0x1d24 - 0x1a80];
+-    unsigned char           RegionKey[4];          protected: // +0x1d24
+-    unsigned char AddThemeDefIndexToPalette(unsigned long themeDefIndex); public:   // 0x008F70F0
+-    FABLE_FORCEINLINE void SetEngineThemeAtIncludingExtraCells(long x, long y, unsigned long themeDefIndex, long layer)   // out-of-line copy 0x0081EF30
+-    {
+-        if (themeDefIndex > 0) {
+-            long paletteIndex = AddThemeDefIndexToPalette(themeDefIndex);
+-            HeightMap->GetCellIncludingExtraCells(x, y).EngineThemePaletteIndex[layer] = (unsigned char)paletteIndex;
+-        } else
+-            HeightMap->GetCellIncludingExtraCells(x, y).EngineThemePaletteIndex[layer] = 0;
+-    }
+-    void SetEngineBlendAtIncludingExtraCells(long x, long y, unsigned char blend, long layer)
+-    {
+-        HeightMap->GetCellIncludingExtraCells(x, y).EngineBlend[layer] = blend;
+-    }
+-    void ApplyScriptedMapBrushUpdate(float amount, CScriptedMapBrush* brush);
+-};
+-
+-// Naming (NF438 gen, 2026-11-25): callee-only rebind of this row's calls to their PDB spellings (T1 tracker; the target
+-//   self rows' Leaf / PDB name sets), through a bodiless declaration (no layout; rulings r2/r3):
+-//   0x004FC560 ?ConvertLocalMapAreaToWorldArea@CWorldMap@@QBE?AVC2DBoxI@@JABV2@@Z (was ?GetWorldBox@CMapRegionTable@@QAE?AVC2DBoxI@@JABV2@@Z)
+-class CWorldMap { public: C2DBoxI ConvertLocalMapAreaToWorldArea(long, C2DBoxI const&) const; };
+-void CMap::ApplyScriptedMapBrushUpdate(float amount, CScriptedMapBrush* brush)
++void CMap::ApplyScriptedMapBrushUpdate(float amount, const CScriptedMapBrush& brush)
+ {
+-    const C2DBoxI& area = brush->GetGameArea();
++    const C2DBoxI& area = brush.GetGameArea();
+     C2DBoxI box = area;
+     ++box.TLX;
+     ++box.TLY;
+-    long centreX = box.BRX - (box.BRX - box.TLX) / 2;
+-    long centreY = box.BRY - (box.BRY - box.TLY) / 2;
+-    float invRadius = 1.0f / C2DVector((float)(centreX - box.BRX), (float)(centreY - box.BRY)).GetLength();
+-    if (fabs(amount - 1.0f) > 1e-4f) {
++    long centre_x = box.BRX - (box.BRX - box.TLX) / 2;
++    long centre_y = box.BRY - (box.BRY - box.TLY) / 2;
++    float inverse_radius = 1.0f / C2DVector((float)(centre_x - box.BRX), (float)(centre_y - box.BRY)).GetMagnitude();
++    if (fabsf(amount - 1.0f) > 1e-4f) {
+         for (long y = box.TLY; y < box.BRY; ++y) {
+             for (long x = box.TLX; x < box.BRX; ++x) {
+-                float distance = C2DVector((float)(x - centreX), (float)(y - centreY)).GetLength() * invRadius;
++                float distance = C2DVector((float)(x - centre_x), (float)(y - centre_y)).GetMagnitude() * inverse_radius;
+                 float falloff = 1.0f - distance;
+                 falloff = falloff * falloff;
+                 float weight = falloff * amount;
+-                double p3 = pow(amount, 3.0);
+-                double p4 = pow(amount, 4.0);
+-                weight = weight * (float)p3 + (float)p4;
++                double amount_3 = pow((double)amount, 3.0);
++                double amount_4 = pow((double)amount, 4.0);
++                weight = weight * (float)amount_3 + (float)amount_4;
+                 if (weight > 1.0f)
+                     weight = 1.0f;
+-                float oldHeight = HeightMap->GetCellIncludingExtraCells(x, y).Height;
+-                float height = brush->GetGameHeight(x, y) * weight + (1.0f - weight) * oldHeight;
++                float old_height = HeightMap->GetCell(C2DCoordI(x, y)).Height;
++                float height = brush.GetGameHeight(x, y) * weight + (1.0f - weight) * old_height;
+                 HeightMap->SetSizeZAt(C2DCoordI(x, y), height);
+             }
+         }
+     } else {
+         for (long y = box.TLY; y < box.BRY; ++y) {
+             for (long x = box.TLX; x < box.BRX; ++x) {
+-                float height = brush->GetGameHeight(x, y);
++                float height = brush.GetGameHeight(x, y);
+                 HeightMap->SetSizeZAt(C2DCoordI(x, y), height);
+                 for (long layer = 0; layer < 3; ++layer)
+-                    SetEngineThemeAtIncludingExtraCells(x, y, brush->GetTheme(x, y, layer), layer);
++                    SetEngineThemeAtIncludingExtraCells(x, y, brush.GetTheme(x, y, layer), layer);
+                 for (long blend = 0; blend < 2; ++blend)
+-                    SetEngineBlendAtIncludingExtraCells(x, y, brush->GetThemeBlend(x, y, blend), blend);
++                    SetEngineBlendAtIncludingExtraCells(x, y, brush.GetThemeBlend(x, y, blend), blend);
+             }
+         }
+-        UpdateBrushHeights(brush);
+-        UpdateBrushThemes(brush);
+-        UpdateBrushBlends(brush);
++        ScriptedMapBrushAddThings(brush);
++        ScriptedMapBrushMoveThings(brush);
++        ScriptedMapBrushRemoveThings(brush);
+     }
+-    long region = POwner->GetRegionTable()->GetRegionIndex(RegionKey);
+-    C2DBoxI worldBox = reinterpret_cast<const CWorldMap*>(POwner->GetRegionTable())->ConvertLocalMapAreaToWorldArea(region, brush->GetGameArea());
+-    POwner->GetUpdateSink()->AddUpdateArea(worldBox);
+-}
+\ No newline at end of file
++    long map_number = World.PeekWorldMap().GetMapNumberAt(WorldPos);
++    C2DBoxI world_area = World.PeekWorldMap().ConvertLocalMapAreaToWorldArea(map_number, brush.GetGameArea());
++    World.GetWorldMap().HeightAreaChanged(&world_area);
++}
++
++void CMap::SetEngineThemeAtIncludingExtraCells(long x, long y, unsigned long theme, unsigned long layer)   // 0x0081EF30, a row of its own on this file
++{
++    if (theme > 0) {
++        long index = AddThemeDefIndexToPalette(theme);
++        HeightMap->GetCell(C2DCoordI(x, y)).EngineThemePaletteIndex[layer] = (unsigned char)index;
++    } else
++        HeightMap->GetCell(C2DCoordI(x, y)).EngineThemePaletteIndex[layer] = 0;
++}
+diff --git a/rebuild/src/compiled/00/82/CMap_UpdateScriptedMapBrushes_00820ab0.cpp b/rebuild/src/compiled/00/82/CMap_UpdateScriptedMapBrushes_00820ab0.cpp
+index 7707ffa..cfab8f5 100644
+--- a/rebuild/src/compiled/00/82/CMap_UpdateScriptedMapBrushes_00820ab0.cpp
++++ b/rebuild/src/compiled/00/82/CMap_UpdateScriptedMapBrushes_00820ab0.cpp
+@@ -1,81 +1,46 @@
++// CMap::UpdateScriptedMapBrushes() -- one game frame for every pending scripted map brush: count its time left down, drop it when the time has run out, else apply it by its progress
+ // Leaf: ?UpdateScriptedMapBrushes@CMap@@IAEXXZ
+-// CMap::UpdateScriptedMapBrushes() -- advance every pending scripted-map-brush update area by one game frame: look up its brush by name, count its time left down by 1/frames-per-second, erase the entry once the time runs out, otherwise apply the brush at the progress (duration - time left) / duration
+-// Naming wave 18: the global stand-in g_GameFramesPerSecond (0x01375550) is the protected static long CMainGameComponent::ConstantFPS, read through the
+-//   inline static accessor GetConstantFPS() as retail code outside the class does (name-only: the bytes are unchanged).
+-// Retail: Fable.exe (TLC, VC7.1) function @ 0x00820AB0, length 158 bytes.
+-// Callees: CMap::GetScriptedMapBrush(const CCharString&) @ 0x0081E960, the STLport `__copy` @ 0x00824790 (`__fastcall`: first/last in
+-//   ecx/edx, then result, the random-access tag by reference and the null distance pointer; manifest label _Copy_impl<...CSkeletalMorph...>
+-//   is a byte-twin), CCharString::~CCharString @ 0x0099EAE0, CMap::ApplyScriptedMapBrushUpdate(float, CScriptedMapBrush*) @ 0x008203A0.
+-// Globals: the game frame rate (int) 0x01375550; floats 0x0122DED8 = 1.0f, 0x0122DEDC = 0.0f.
+-// Layout: retail CMap ScriptedMapBrushUpdateAreas (STLport vector of 8-byte {time left, brush name}) +0x10; retail CScriptedMapBrush
+-//   CreationTimeSeconds +0x4c (PDB +0x5c less the debug container words).
+-// Shape: an outer `!empty()` test around the `for` (the end test is duplicated at the top); the inlined STLport vector::erase copies the
+-//   tail down only when the erased element is not the last, then destroys the old last element. The empty tag needs a user constructor
+-//   (`random_access_iterator_tag() {}`) so its temporary in the frame word's high byte is not zero-initialised; `time < 0.0f` is the
+-//   `fcom ; test ah,5 ; jp` erase test.
+-// Layout (supersedes any local-model note above): engine/CScriptedMapBrush.h now has the retail STLport 4.6 offsets, so the data
+-//   members come from the shared header; the class below keeps only the declarations this body needs.
+-#define CScriptedMapBrush CScriptedMapBrushDonor
+-#include "engine/CScriptedMapBrush.h"
+-#undef CScriptedMapBrush
+-class CCharString { public:
+-    void* m_pStringData;
+-    ~CCharString();                                // 0x0099EAE0
+-    const CCharString& operator=(const CCharString& other);
+-};
+-class CScriptedMapBrush : public CScriptedMapBrushDonor {
+- public:
+-};
+-struct CScriptedMapBrushUpdateArea {
+-    float       TimeLeft;
+-    CCharString BrushName;
+-};
+-struct random_access_iterator_tag { random_access_iterator_tag() { } };
+-CScriptedMapBrushUpdateArea* __fastcall __copy(CScriptedMapBrushUpdateArea* first, CScriptedMapBrushUpdateArea* last, CScriptedMapBrushUpdateArea* result,
+-                                               const random_access_iterator_tag& tag, int* distance);   // 0x00824790
+-struct CUpdateAreaVector {
+-    CScriptedMapBrushUpdateArea* _M_start;
+-    CScriptedMapBrushUpdateArea* _M_finish;
+-    CScriptedMapBrushUpdateArea* _M_end_of_storage;
+-    CScriptedMapBrushUpdateArea* begin() { return _M_start; }
+-    CScriptedMapBrushUpdateArea* end() { return _M_finish; }
+-    bool empty() const { return _M_start == _M_finish; }
+-    CScriptedMapBrushUpdateArea* erase(CScriptedMapBrushUpdateArea* pos)
+-    {
+-        if (pos + 1 != _M_finish)
+-            __copy(pos + 1, _M_finish, pos, random_access_iterator_tag(), (int*)0);
+-        --_M_finish;
+-        _M_finish->~CScriptedMapBrushUpdateArea();
+-        return pos;
+-    }
+-};
+-class CMainGameComponent {
+-protected:
+-    static long ConstantFPS;                             // 0x01375550 ?ConstantFPS@CMainGameComponent@@1JA (protected static)
+-public:
+-    static long __fastcall GetConstantFPS() { return ConstantFPS; }   // Ego_r / FableWin ?GetConstantFPS@CMainGameComponent@@SIJXZ (inline)
+-};
+-class CMap { public:
+-    unsigned char      _pad00[0x10];
+-    CUpdateAreaVector  ScriptedMapBrushUpdateAreas;   // +0x10 (PDB +0x18)
+-    CScriptedMapBrush* GetScriptedMapBrush(const CCharString& name);         // 0x0081E960
+-    void ApplyScriptedMapBrushUpdate(float progress, CScriptedMapBrush* brush);   // 0x008203A0
+-    protected:
+-    void UpdateScriptedMapBrushes();
+-    public:
+-};
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x00820AB0, 158 bytes.
++// Callees: CMap::GetScriptedMapBrush(name) 0x0081E960, CMap::ApplyScriptedMapBrushUpdate 0x008203A0, the STLport __copy of the update areas 0x00824790, ~CCharString 0x0099EAE0.
++// Shape: `!empty()` around the loop, STLport's vector::erase expanded.
++#define FABLE_RETAIL_MAP_CACHED_VOLUMES_PASS26
++#define FABLE_RETAIL_CMAP_CLASS
++#define FABLE_RETAIL_CMAP_THEMEPALETTE
++#define FABLE_RETAIL_CMAP_SCRIPTEDMAPBRUSHES
++#define FABLE_RETAIL_CIDRAWMAP
++#define FABLE_RETAIL_CIDRAWMAP_DRAW
++#define FABLE_RETAIL_CHEIGHTMAPCELL
++#define FABLE_RETAIL_CHEIGHTMAP_GETCELL
++#define FABLE_RETAIL_C2DBOXI
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CCOUNTEDPOINTER
++#define FABLE_RETAIL_SCOPED_PTR
++#define FABLE_RETAIL_CWORLDMAP
++#define FABLE_RETAIL_CWORLD
++#define FABLE_RETAIL_STLP_LIST
++#define FABLE_RETAIL_BASE_OBJECT
++#define FABLE_RETAIL_CSCRIPTEDMAPBRUSH
++#define FABLE_RETAIL_CSCRIPTEDMAPBRUSH_GETNAME
++#define FABLE_RETAIL_CSCRIPTEDMAPBRUSH_GETTERS
++#include "fable_string.h"
++#include "stlport/fable_map.h"
++#include "stlport/fable_containers.h"
++#include "engine/CContainmentVolume.h"
++#include "engine/CMap.h"
++#include "engine/CMainGameComponent.h"
++
+ void CMap::UpdateScriptedMapBrushes()
+ {
+     if (!ScriptedMapBrushUpdateAreas.empty()) {
+-        for (CScriptedMapBrushUpdateArea* it = ScriptedMapBrushUpdateAreas.begin(); it != ScriptedMapBrushUpdateAreas.end(); ) {
+-            CScriptedMapBrush* brush = GetScriptedMapBrush(it->BrushName);
+-            it->TimeLeft -= 1.0f / (float)CMainGameComponent::GetConstantFPS();
+-            if (it->TimeLeft < 0.0f) {
++        for (std::vector<CScriptedMapBrushUpdateArea>::iterator it = ScriptedMapBrushUpdateAreas.begin(); it != ScriptedMapBrushUpdateAreas.end(); ) {
++            CScriptedMapBrush& brush = GetScriptedMapBrush(it->Name);
++            it->Timer -= 1.0f / CMainGameComponent::GetConstantFPS();
++            if (it->Timer < 0.0f) {
+                 it = ScriptedMapBrushUpdateAreas.erase(it);
+             } else {
+-                ApplyScriptedMapBrushUpdate((brush->CreationTimeSeconds - it->TimeLeft) / brush->CreationTimeSeconds, brush);
++                ApplyScriptedMapBrushUpdate((brush.GetCreationTime() - it->Timer) / brush.GetCreationTime(), brush);
+                 ++it;
+             }
+         }
+     }
+-}
+\ No newline at end of file
++}
+diff --git a/rebuild/src/compiled/00/82/CMap_ApplyScriptedMapBrush_00820b80.cpp b/rebuild/src/compiled/00/82/CMap_ApplyScriptedMapBrush_00820b80.cpp
+index dc987b8..a3f9863 100644
+--- a/rebuild/src/compiled/00/82/CMap_ApplyScriptedMapBrush_00820b80.cpp
++++ b/rebuild/src/compiled/00/82/CMap_ApplyScriptedMapBrush_00820b80.cpp
+@@ -1,91 +1,44 @@
++// CMap::ApplyScriptedMapBrush(const CCharString& name, bool over_time) -- queue a scripted map brush as an update area; without over_time, or when its creation time fits in one frame, apply it fully now
+ // Leaf: ?ApplyScriptedMapBrush@CMap@@QAEXABVCCharString@@_N@Z
+-// CMap::ApplyScriptedMapBrush(const CCharString& name, bool overTime) -- queue a scripted map brush as an update area (timer + name) and, when it is applied at once (or its creation time fits in one frame), apply it fully and zero the new area's timer
+-// Naming wave 18: the global stand-in g_FramesPerSecond (0x01375550) is the protected static long CMainGameComponent::ConstantFPS, read through the
+-//   inline static accessor GetConstantFPS() as retail code outside the class does (name-only: the bytes are unchanged).
+-// Retail: Fable.exe (TLC, VC7.1) function @ 0x00820B80, length 194 bytes (`ret 8`).
+-// Callees: CMap::GetScriptedMapBrush @ 0x0081E960, CScriptedMapBrush::GetGameArea @ 0x0082E280 (result unused) and GetBrushName @ 0x0082E250
+-// (both labelled CModeBlock::GetAnimFilter), CCharString copy ctor @ 0x0099EC30, ~CCharString @ 0x0099EAE0,
+-// vector<CScriptedMapBrushUpdateArea>::_M_insert_overflow @ 0x00826450, CMap::ApplyScriptedMapBrushUpdate(float, CScriptedMapBrush*) @ 0x008203A0,
+-// the frame-rate global @ 0x01375550 (long), the 1.0f pool constant @ 0x0122DED8.
+-// Layout: retail CMap = Ego_r.pdb - 8 after the 4-byte retail list: ScriptedMapBrushUpdateAreas (STLport vector, 12 bytes) +0x10;
+-// CScriptedMapBrush = PDB - 0x10: GameArea +0x38, BrushName +0x48, CreationTimeSeconds +0x4C. No engine header for CMap.
+-// Shape: the creation time is a named float parked in the dead `name` argument slot across the GetBrushName call; the update area is a
+-// stack temporary pushed with the inline STLport push_back (placement copy, else _M_insert_overflow with the __false_type tag).
+-#include "fable_compiler.h"
+-#define FABLE_RETAIL_STLP_VECTOR
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x00820B80, 194 bytes.
++// Callees: CMap::GetScriptedMapBrush(name) 0x0081E960, CScriptedMapBrush::GetGameArea 0x0082E280 (result not used) and GetName 0x0082E250, the copy constructor 0x0099EC30 and the
++//   destructor 0x0099EAE0 of CCharString, vector::_M_insert_overflow of the update areas 0x00826450, CMap::ApplyScriptedMapBrushUpdate 0x008203A0.
+ #define FABLE_RETAIL_STLP_VECTOR_OVERFLOW_OUTOFLINE
+ #define FABLE_STLP_OUTOFLINE_UNINIT_COPY
+ #define FABLE_STLP_OUTOFLINE_UNINIT_FILL_N
++#define FABLE_RETAIL_MAP_CACHED_VOLUMES_PASS26
++#define FABLE_RETAIL_CMAP_CLASS
++#define FABLE_RETAIL_CMAP_THEMEPALETTE
++#define FABLE_RETAIL_CMAP_SCRIPTEDMAPBRUSHES
++#define FABLE_RETAIL_CIDRAWMAP
++#define FABLE_RETAIL_CIDRAWMAP_DRAW
++#define FABLE_RETAIL_CHEIGHTMAPCELL
++#define FABLE_RETAIL_CHEIGHTMAP_GETCELL
++#define FABLE_RETAIL_C2DBOXI
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CCOUNTEDPOINTER
++#define FABLE_RETAIL_SCOPED_PTR
++#define FABLE_RETAIL_CWORLDMAP
++#define FABLE_RETAIL_CWORLD
++#define FABLE_RETAIL_STLP_LIST
++#define FABLE_RETAIL_BASE_OBJECT
++#define FABLE_RETAIL_CSCRIPTEDMAPBRUSH
++#define FABLE_RETAIL_CSCRIPTEDMAPBRUSH_GETNAME
++#define FABLE_RETAIL_CSCRIPTEDMAPBRUSH_GETTERS
++#include "fable_string.h"
++#include "stlport/fable_map.h"
+ #include "stlport/fable_containers.h"
+-class CCharString { public:
+-    void* PStringData;
+-    CCharString(const CCharString& other);      // 0x0099EC30
+-    ~CCharString();                             // 0x0099EAE0
+-};
+-class C2DBoxI { public: long X0, Y0, X1, Y1; };
+-class CScriptedMapBrush { public:
+-    unsigned char _pad00[0x38];
+-    C2DBoxI       GameArea;                     // +0x38
+-    unsigned char _pad48[0x4];
+-    float         CreationTimeSeconds;          // +0x4c
+-    const C2DBoxI& GetGameArea() const;         // 0x0082E280
+-    const CCharString& GetBrushName() const;    // 0x0082E250
+-};
+-class CMainGameComponent {
+-protected:
+-    static long ConstantFPS;                             // 0x01375550 ?ConstantFPS@CMainGameComponent@@1JA (protected static)
+-public:
+-    static long __fastcall GetConstantFPS() { return ConstantFPS; }   // Ego_r / FableWin ?GetConstantFPS@CMainGameComponent@@SIJXZ (inline)
+-};
+-class CMap { public:
+-    class CScriptedMapBrushUpdateArea { public:  // 8 bytes
+-        float       Timer;
+-        CCharString Name;
+-        CScriptedMapBrushUpdateArea(float timer, const CCharString& name) : Timer(timer), Name(name) { }
+-        FABLE_FORCEINLINE CScriptedMapBrushUpdateArea(const CScriptedMapBrushUpdateArea& o) : Timer(o.Timer), Name(o.Name) { }
+-    };
+-    void*             __vftable;                // +0x00
+-    unsigned char     _pad04[0xc];
+-    std::vector<CScriptedMapBrushUpdateArea> ScriptedMapBrushUpdateAreas;   // +0x10
+-    CScriptedMapBrush* GetScriptedMapBrush(const CCharString& name);   // 0x0081E960
+-    void ApplyScriptedMapBrushUpdate(float amount, CScriptedMapBrush* brush);   // 0x008203A0
+-    void ApplyScriptedMapBrush(const CCharString& name, bool overTime);
+-};
+-void* FindRef_CMap_GetScriptedMapBrush_1();   // stand-in callee of the stand-in body below
+-// Stand-in body (the real one is out of line in retail): it only writes a word through the reference parameter inline, so
+-// VC7.1 knows the caller's address-taken local does not escape the call.
+-#pragma auto_inline(off)
+-__declspec(noinline) CScriptedMapBrush* CMap::GetScriptedMapBrush(const CCharString& name)
+-{
+-    void* p = FindRef_CMap_GetScriptedMapBrush_1();
+-    if (!p)
+-        return 0;
+-    *(void**)&name = p;
+-    return 0;
+-}
+-#pragma auto_inline(on)
+-void* FindRef_CMap_ApplyScriptedMapBrushUpdate_0();   // stand-in callee of the stand-in body below
+-// Stand-in body (the real one is out of line in retail): it only writes a word through the reference parameter inline, so
+-// VC7.1 knows the caller's address-taken local does not escape the call.
+-#pragma auto_inline(off)
+-__declspec(noinline) void CMap::ApplyScriptedMapBrushUpdate(float amount, CScriptedMapBrush* brush)
+-{
+-    void* p = FindRef_CMap_ApplyScriptedMapBrushUpdate_0();
+-    if (!p)
+-        return;
+-    *(void**)brush = p;
+-    
+-}
+-#pragma auto_inline(on)
++#include "engine/CContainmentVolume.h"
++#include "engine/CMap.h"
++#include "engine/CMainGameComponent.h"
+ 
+-void CMap::ApplyScriptedMapBrush(const CCharString& name, bool overTime)
++void CMap::ApplyScriptedMapBrush(const CCharString& name, bool over_time)
+ {
+-    CScriptedMapBrush* brush = GetScriptedMapBrush(name);
+-    brush->GetGameArea();
+-    float time = brush->CreationTimeSeconds;
+-    ScriptedMapBrushUpdateAreas.push_back(CScriptedMapBrushUpdateArea(time, brush->GetBrushName()));
+-    if (!overTime || 1.0f / CMainGameComponent::GetConstantFPS() >= brush->CreationTimeSeconds) {
++    CScriptedMapBrush& brush = GetScriptedMapBrush(name);
++    brush.GetGameArea();
++    ScriptedMapBrushUpdateAreas.push_back(CScriptedMapBrushUpdateArea(brush.GetCreationTime(), brush.GetName()));
++    if (!over_time || 1.0f / CMainGameComponent::GetConstantFPS() >= brush.GetCreationTime()) {
+         ApplyScriptedMapBrushUpdate(1.0f, brush);
+         ScriptedMapBrushUpdateAreas.back().Timer = 0;
+     }
+-}
+\ No newline at end of file
++}
+diff --git a/rebuild/src/compiled/00/82/CHeightMap_SetSizeZAt_00825440.cpp b/rebuild/src/compiled/00/82/CHeightMap_SetSizeZAt_00825440.cpp
+index 1cc8c5e..f70e5d8 100644
+--- a/rebuild/src/compiled/00/82/CHeightMap_SetSizeZAt_00825440.cpp
++++ b/rebuild/src/compiled/00/82/CHeightMap_SetSizeZAt_00825440.cpp
+@@ -1,27 +1,13 @@
+-// CHeightMap::SetSizeZAt(const SCell* cell, float size) -- clamp the size into [0, 2048 - 1e-4] and store it as the first float of the cell record at ((rows - cell->y) * (columns + 1) + cell->x) in the 12-byte cell array at +0x10
++// CHeightMap::SetSizeZAt(const C2DCoordI& pos, float size) -- the height of one cell, held between 0 and 2048 - 1e-4
+ // Leaf: ?SetSizeZAt@CHeightMap@@AAEXABVC2DCoordI@@M@Z
+-// Naming wave 18: the shared const float 1e-4f at 0x0129BA3C is ?DELTA_NOTIONAL_ZERO@@3MB (raw Ego_r public + typed data record; was EPSILON).
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x00825440, length 96 bytes.
+ // Floats 0x0122DEDC (0.0f), 0x012724C0 (2048.0f), 0x0129BA3C (1e-4f). Shape: `fcomp ; test ah,5 ; jp` for the zero test, the limit left on the stack for `fcomp st(1) ; test ah,41h ; je`, the index by `imul` and `lea eax,[eax+eax*2]`, `ret 8`.
+-// Model: the shared engine/CHeightMap.h (Cells +0x10, SizeX +0x204, SizeY +0x208); private in both PDBs.
++// The body stands in engine/CHeightMap.h: FableWin.pdb has it in height_map.hpp, lines 298-304, and CMap::ApplyScriptedMapBrushUpdate 0x008203A0 expands it. Private in the PDBs.
+ #define FABLE_RETAIL_CHEIGHTMAP_SETSIZEZAT
++#define FABLE_RETAIL_CHEIGHTMAP_SETSIZEZAT_INLINE
+ #define FABLE_RETAIL_CHEIGHTMAPCELL
+ #define FABLE_RETAIL_C2DBOXI
+ #include "engine/CHeightMap.h"
+-extern const float g_maxSize_012724c0;            // 0x012724C0 (2048.0f)
+-extern const float DELTA_NOTIONAL_ZERO;           // 0x0129BA3C (1e-4f)
+-
+-inline void CHeightMap::SetSizeZAt(const C2DCoordI& pos, float size)
+-{
+-    float value;
+-    if (size < 0.0f) {
+-        value = 0.0f;
+-    } else {
+-        float limit = g_maxSize_012724c0 - DELTA_NOTIONAL_ZERO;
+-        value = size > limit ? limit : size;
+-    }
+-    Cells[(SizeY - pos.Y) * (SizeX + 1) + pos.X].Height = value;
+-}
+ 
+ namespace {   // Fidelity: scaffolding, not retail (emits the inline body as the pick-any COMDAT that CMap::ApplyScriptedMapBrushUpdate 0x008203A0 has too)
+ // An explicit instantiation may name a private member; nothing calls Address().
+diff --git a/rebuild/tests/00/81/CMapBrushList0081e960_GetScriptedMapBrush_0081e960_test.cpp b/rebuild/tests/00/81/CMapBrushList0081e960_GetScriptedMapBrush_0081e960_test.cpp
+index a58d679..a6d71a2 100644
+--- a/rebuild/tests/00/81/CMapBrushList0081e960_GetScriptedMapBrush_0081e960_test.cpp
++++ b/rebuild/tests/00/81/CMapBrushList0081e960_GetScriptedMapBrush_0081e960_test.cpp
+@@ -1,23 +1,38 @@
++// Behaviour test for 0x0081E960, CMap::GetScriptedMapBrush(const CCharString&). It links the row's object.
++// The walk gives back the first brush whose name is equal: the same string block, or the same length and Compare 0. A null block is equal to nothing but itself. No brush fits: `throw;`, which here gives the exception 77 of the caller again.
+ #include <cstdio>
+ #include <cstdlib>
+ #include <cstring>
+-class CCharStringData { public: const char* m_pData; unsigned long m_length; };
+-class CCharString { public: CCharStringData* m_pData;
+-    bool operator==(const CCharString& other) const { CCharStringData* a = m_pData; CCharStringData* b = other.m_pData; if (a == b) return true;
+-        if (a && b && a->m_length == b->m_length) return std::strcmp(a->m_pData, b->m_pData) == 0; return false; } };
+-struct CModeBlock { unsigned char _pad[0x48]; CCharString m_name; CCharString& GetName() { return m_name; } };
+-struct SBrushNode { SBrushNode* m_pNext; SBrushNode* m_pPrev; CModeBlock m_block; };
+-struct CMapBrushList { unsigned char _pad[0xc]; SBrushNode* m_pHead;
+-    CModeBlock* GetScriptedMapBrush(const CCharString& name) { SBrushNode* node = m_pHead->m_pNext; for (; node != m_pHead; node = node->m_pNext) { if (node->m_block.GetName() == name) return &node->m_block; } throw 1; } };
++
++#pragma comment(linker, "/alternatename:@Walk@12=?GetScriptedMapBrush@CMap@@QAEAAVCScriptedMapBrush@@ABVCCharString@@@Z")
++#pragma comment(linker, "/alternatename:?GetName@CScriptedMapBrush@@QBEABVCCharString@@XZ=@GetName@4")
++#pragma comment(linker, "/alternatename:?Compare@?$CBasicString@D@@KIJPBD0@Z=@Compare@8")
++
++extern "C" void* __fastcall Walk(void* map, int, const void* name);
++
++struct Text { const char* Data; unsigned long Length; };
++struct Node { Node* Next; Node* Prev; unsigned char Brush[0x54]; Text*& Name() { return *(Text**)(Brush + 0x48); } };
++static Node g_head, g_nodes[4]; static unsigned long g_map[8]; static bool g_bad; static int g_compares;
++extern "C" const void* __fastcall GetName(const unsigned char* brush) { return brush + 0x48; }
++extern "C" long __fastcall Compare(const char* a, const char* b) { ++g_compares; return std::strcmp(a, b); }
++
++static void Run(const char* what, int count, Text* name, int expected, int compares)   // expected: the number of the brush, -1 for a throw
++{
++    Node* last = &g_head; for (int i = 0; i < count; ++i) { last->Next = &g_nodes[i]; g_nodes[i].Prev = last; last = &g_nodes[i]; } last->Next = &g_head; g_head.Prev = last;
++    g_map[3] = (unsigned long)&g_head; g_compares = 0; int got = -1;
++    try { throw 77; } catch (int) {
++        try { void* brush = Walk(g_map, 0, &name); got = -2; for (int k = 0; k < 4; ++k) if (brush == g_nodes[k].Brush) got = k; } catch (int thrown) { if (thrown != 77) g_bad = true; }
++    }
++    if (got != expected || g_compares != compares) { std::printf("%s: brush %d after %d compares, expected %d after %d\n", what, got, g_compares, expected, compares); g_bad = true; }
++}
+ 
+ int main()
+ {
+-    CCharStringData da = { "alpha", 5 }, db = { "beta", 4 }, dc = { "beta", 4 }, dd = { "gamma", 5 };
+-    SBrushNode head, n1, n2; head.m_pNext = &n1; n1.m_pNext = &n2; n2.m_pNext = &head; n1.m_block.m_name.m_pData = &da; n2.m_block.m_name.m_pData = &db;
+-    CMapBrushList l; l.m_pHead = &head; CCharString key; key.m_pData = &dc;
+-    if (l.GetScriptedMapBrush(key) != &n2.m_block) { std::printf("0081e960_TEST FAIL\n"); return 1; } key.m_pData = &da; if (l.GetScriptedMapBrush(key) != &n1.m_block) { std::printf("0081e960_TEST FAIL\n"); return 1; }
+-    key.m_pData = &dd; bool thrown = false; try { l.GetScriptedMapBrush(key); } catch (int) { thrown = true; } if (!thrown) { std::printf("0081e960_TEST FAIL\n"); return 1; }
+-    key.m_pData = 0; thrown = false; try { l.GetScriptedMapBrush(key); } catch (int) { thrown = true; } if (!thrown) { std::printf("0081e960_TEST FAIL\n"); return 1; }
+-    std::printf("0081e960_TEST PASS\n");
+-    return 0;
+-}
+\ No newline at end of file
++    static Text a = { "MARKET", 6 }, b = { "TEMPLE", 6 }, c = { "ARENA", 5 }, a2 = { "MARKET", 6 }, b2 = { "TEMPLE", 6 }, other = { "HARBOR", 6 }, longer = { "TEMPLES", 7 };
++    g_head.Name() = &other; g_nodes[0].Name() = &a; g_nodes[1].Name() = &c; g_nodes[2].Name() = &b; g_nodes[3].Name() = &b2;
++    Run("same block", 4, &a, 0, 0); Run("equal text", 4, &a2, 0, 1); Run("two of one name, the first", 4, &b2, 2, 2); Run("another length", 4, &longer, -1, 0);
++    Run("the head is no brush", 4, &other, -1, 3); Run("empty list", 0, &a, -1, 0); Run("null name", 4, 0, -1, 0);
++    g_nodes[0].Name() = 0; Run("null in the list", 4, &b, 2, 0); Run("null for null", 4, 0, 0, 0);
++    if (g_bad) { std::printf("0081e960_TEST FAIL\n"); return 1; }
++    std::printf("0081e960_TEST PASS\n"); return 0;
++}
+diff --git a/rebuild/tests/00/81/CMap_GetScriptedMapBrush_0081e9c0_test.cpp b/rebuild/tests/00/81/CMap_GetScriptedMapBrush_0081e9c0_test.cpp
+index 15ecf2c..4afc870 100644
+--- a/rebuild/tests/00/81/CMap_GetScriptedMapBrush_0081e9c0_test.cpp
++++ b/rebuild/tests/00/81/CMap_GetScriptedMapBrush_0081e9c0_test.cpp
+@@ -1,41 +1,29 @@
+-// Behaviour test for 0x0081E9C0 CMap::GetScriptedMapBrush(long): the index-th element of the brush list
+-// (the past-the-end `throw;` is not exercised: with no exception in flight it terminates).
++// Behaviour test for 0x0081E9C0, CMap::PeekScriptedMapBrush(long) const. It links the row's object.
++// The walk gives back the brush with this number, counted from 0; a number past the end, a negative one or an empty list ends in `throw;`, which here gives the exception 77 of the caller again.
+ #include <cstdio>
++#include <cstdlib>
++#include <cstring>
+ 
+-struct Node { Node* next; Node* prev; int brush; };
++#pragma comment(linker, "/alternatename:@Walk@12=?PeekScriptedMapBrush@CMap@@QBEABVCScriptedMapBrush@@J@Z")
+ 
+-struct BrushList {
+-    Node head;
+-    Node items[4];
+-    void Build(int n)
+-    {
+-        head.next = head.prev = &head;
+-        for (int i = 0; i < n; ++i) {
+-            Node* p = &items[i];
+-            p->brush = 100 + i;
+-            p->next = &head; p->prev = head.prev;
+-            head.prev->next = p; head.prev = p;
+-        }
+-    }
+-    int* Get(long index)
+-    {
+-        long i = 0;
+-        for (Node* it = head.next; it != &head; it = it->next, ++i)
+-            if (i == index)
+-                return &it->brush;
+-        return 0;
++extern "C" void* __fastcall Walk(const void* map, int, long brush_no);
++
++struct Node { Node* Next; Node* Prev; unsigned char Brush[0x54]; };
++static Node g_head, g_nodes[4]; static unsigned long g_map[8]; static bool g_bad;
++
++static void Run(int count, long brush_no, int expected)   // expected: the number of the brush, -1 for a throw
++{
++    Node* last = &g_head; for (int i = 0; i < count; ++i) { last->Next = &g_nodes[i]; g_nodes[i].Prev = last; last = &g_nodes[i]; } last->Next = &g_head; g_head.Prev = last;
++    g_map[3] = (unsigned long)&g_head; int got = -1;
++    try { throw 77; } catch (int) {
++        try { void* brush = Walk(g_map, 0, brush_no); got = -2; for (int k = 0; k < 4; ++k) if (brush == g_nodes[k].Brush) got = k; } catch (int thrown) { if (thrown != 77) g_bad = true; }
+     }
+-};
++    if (got != expected) { std::printf("brush %ld of %d: %d, expected %d\n", brush_no, count, got, expected); g_bad = true; }
++}
+ 
+ int main()
+ {
+-    BrushList l;
+-    l.Build(4);
+-    for (long i = 0; i < 4; ++i) {
+-        int* b = l.Get(i);
+-        if (!b || *b != 100 + i) { std::printf("0081e9c0_TEST FAIL\n"); return 1; }
+-    }
+-    if (l.Get(0) != &l.items[0].brush) { std::printf("0081e9c0_TEST FAIL\n"); return 1; }
+-    std::printf("0081e9c0_TEST PASS\n");
+-    return 0;
+-}
+\ No newline at end of file
++    Run(4, 0, 0); Run(4, 1, 1); Run(4, 3, 3); Run(4, 4, -1); Run(4, -1, -1); Run(1, 0, 0); Run(1, 1, -1); Run(0, 0, -1);
++    if (g_bad) { std::printf("0081e9c0_TEST FAIL\n"); return 1; }
++    std::printf("0081e9c0_TEST PASS\n"); return 0;
++}
+diff --git a/rebuild/tests/00/81/CMapBrushList0081e9f0_GetScriptedMapBrush_0081e9f0_test.cpp b/rebuild/tests/00/81/CMapBrushList0081e9f0_GetScriptedMapBrush_0081e9f0_test.cpp
+index 8b9e67c..7891467 100644
+--- a/rebuild/tests/00/81/CMapBrushList0081e9f0_GetScriptedMapBrush_0081e9f0_test.cpp
++++ b/rebuild/tests/00/81/CMapBrushList0081e9f0_GetScriptedMapBrush_0081e9f0_test.cpp
+@@ -1,23 +1,38 @@
++// Behaviour test for 0x0081E9F0, CMap::PeekScriptedMapBrush(const CCharString&) const. It links the row's object.
++// The walk gives back the first brush whose name is equal: the same string block, or the same length and Compare 0. A null block is equal to nothing but itself. No brush fits: `throw;`, which here gives the exception 77 of the caller again.
+ #include <cstdio>
+ #include <cstdlib>
+ #include <cstring>
+-class CCharStringData { public: const char* m_pData; unsigned long m_length; };
+-class CCharString { public: CCharStringData* m_pData;
+-    bool operator==(const CCharString& other) const { CCharStringData* a = m_pData; CCharStringData* b = other.m_pData; if (a == b) return true;
+-        if (a && b && a->m_length == b->m_length) return std::strcmp(a->m_pData, b->m_pData) == 0; return false; } };
+-struct CModeBlock { unsigned char _pad[0x48]; CCharString m_name; CCharString& GetName() { return m_name; } };
+-struct SBrushNode { SBrushNode* m_pNext; SBrushNode* m_pPrev; CModeBlock m_block; };
+-struct CMapBrushList { unsigned char _pad[0xc]; SBrushNode* m_pHead;
+-    CModeBlock* GetScriptedMapBrush(const CCharString& name) { SBrushNode* node = m_pHead->m_pNext; for (; node != m_pHead; node = node->m_pNext) { if (node->m_block.GetName() == name) return &node->m_block; } throw 1; } };
++
++#pragma comment(linker, "/alternatename:@Walk@12=?PeekScriptedMapBrush@CMap@@QBEABVCScriptedMapBrush@@ABVCCharString@@@Z")
++#pragma comment(linker, "/alternatename:?GetName@CScriptedMapBrush@@QBEABVCCharString@@XZ=@GetName@4")
++#pragma comment(linker, "/alternatename:?Compare@?$CBasicString@D@@KIJPBD0@Z=@Compare@8")
++
++extern "C" void* __fastcall Walk(void* map, int, const void* name);
++
++struct Text { const char* Data; unsigned long Length; };
++struct Node { Node* Next; Node* Prev; unsigned char Brush[0x54]; Text*& Name() { return *(Text**)(Brush + 0x48); } };
++static Node g_head, g_nodes[4]; static unsigned long g_map[8]; static bool g_bad; static int g_compares;
++extern "C" const void* __fastcall GetName(const unsigned char* brush) { return brush + 0x48; }
++extern "C" long __fastcall Compare(const char* a, const char* b) { ++g_compares; return std::strcmp(a, b); }
++
++static void Run(const char* what, int count, Text* name, int expected, int compares)   // expected: the number of the brush, -1 for a throw
++{
++    Node* last = &g_head; for (int i = 0; i < count; ++i) { last->Next = &g_nodes[i]; g_nodes[i].Prev = last; last = &g_nodes[i]; } last->Next = &g_head; g_head.Prev = last;
++    g_map[3] = (unsigned long)&g_head; g_compares = 0; int got = -1;
++    try { throw 77; } catch (int) {
++        try { void* brush = Walk(g_map, 0, &name); got = -2; for (int k = 0; k < 4; ++k) if (brush == g_nodes[k].Brush) got = k; } catch (int thrown) { if (thrown != 77) g_bad = true; }
++    }
++    if (got != expected || g_compares != compares) { std::printf("%s: brush %d after %d compares, expected %d after %d\n", what, got, g_compares, expected, compares); g_bad = true; }
++}
+ 
+ int main()
+ {
+-    CCharStringData da = { "alpha", 5 }, db = { "beta", 4 }, dc = { "beta", 4 }, dd = { "gamma", 5 };
+-    SBrushNode head, n1, n2; head.m_pNext = &n1; n1.m_pNext = &n2; n2.m_pNext = &head; n1.m_block.m_name.m_pData = &da; n2.m_block.m_name.m_pData = &db;
+-    CMapBrushList l; l.m_pHead = &head; CCharString key; key.m_pData = &dc;
+-    if (l.GetScriptedMapBrush(key) != &n2.m_block) { std::printf("0081e9f0_TEST FAIL\n"); return 1; } key.m_pData = &da; if (l.GetScriptedMapBrush(key) != &n1.m_block) { std::printf("0081e9f0_TEST FAIL\n"); return 1; }
+-    key.m_pData = &dd; bool thrown = false; try { l.GetScriptedMapBrush(key); } catch (int) { thrown = true; } if (!thrown) { std::printf("0081e9f0_TEST FAIL\n"); return 1; }
+-    key.m_pData = 0; thrown = false; try { l.GetScriptedMapBrush(key); } catch (int) { thrown = true; } if (!thrown) { std::printf("0081e9f0_TEST FAIL\n"); return 1; }
+-    std::printf("0081e9f0_TEST PASS\n");
+-    return 0;
+-}
+\ No newline at end of file
++    static Text a = { "MARKET", 6 }, b = { "TEMPLE", 6 }, c = { "ARENA", 5 }, a2 = { "MARKET", 6 }, b2 = { "TEMPLE", 6 }, other = { "HARBOR", 6 }, longer = { "TEMPLES", 7 };
++    g_head.Name() = &other; g_nodes[0].Name() = &a; g_nodes[1].Name() = &c; g_nodes[2].Name() = &b; g_nodes[3].Name() = &b2;
++    Run("same block", 4, &a, 0, 0); Run("equal text", 4, &a2, 0, 1); Run("two of one name, the first", 4, &b2, 2, 2); Run("another length", 4, &longer, -1, 0);
++    Run("the head is no brush", 4, &other, -1, 3); Run("empty list", 0, &a, -1, 0); Run("null name", 4, 0, -1, 0);
++    g_nodes[0].Name() = 0; Run("null in the list", 4, &b, 2, 0); Run("null for null", 4, 0, 0, 0);
++    if (g_bad) { std::printf("0081e9f0_TEST FAIL\n"); return 1; }
++    std::printf("0081e9f0_TEST PASS\n"); return 0;
++}
+diff --git a/rebuild/tests/00/81/CMap_SetEngineThemeAtIncludingExtraCells_0081ef30_test.cpp b/rebuild/tests/00/81/CMap_SetEngineThemeAtIncludingExtraCells_0081ef30_test.cpp
+index 1111d20..fdb8a87 100644
+--- a/rebuild/tests/00/81/CMap_SetEngineThemeAtIncludingExtraCells_0081ef30_test.cpp
++++ b/rebuild/tests/00/81/CMap_SetEngineThemeAtIncludingExtraCells_0081ef30_test.cpp
+@@ -1,29 +1,37 @@
+-// Behaviour test for 0x0081EF30 CMap::SetEngineThemeAtIncludingExtraCells: palette index stored in the addressed cell layer, zero clears it.
++// Behaviour test for 0x0081EF30, CMap::SetEngineThemeAtIncludingExtraCells. It links the row's object, which holds its caller 0x008203A0 too.
++// A theme that is not 0 is put into the palette and the cell gets the number it has there; theme 0 is written as 0 and the palette is not asked. One byte of one cell changes.
+ #include <cstdio>
+-struct Cell { float Height; unsigned char EngineThemePaletteIndex[3]; unsigned char EngineBlend[2]; unsigned char Flags; };
+-struct HeightMap {
+-    Cell* Cells; int SizeX, SizeY;
+-    Cell& GetCellIncludingExtraCells(int x, int y) { return Cells[(SizeY - y) * (SizeX + 1) + x]; }
+-};
+-class CMap { public:
+-    HeightMap* hm; unsigned int lastTheme;
+-    unsigned char AddThemeDefIndexToPalette(unsigned int t) { lastTheme = t; return (unsigned char)(t + 1); }
+-    void SetEngineThemeAtIncludingExtraCells(int x, int y, unsigned int theme, int layer)
+-    {
+-        if (theme > 0) { int p = AddThemeDefIndexToPalette(theme); hm->GetCellIncludingExtraCells(x, y).EngineThemePaletteIndex[layer] = (unsigned char)p; }
+-        else hm->GetCellIncludingExtraCells(x, y).EngineThemePaletteIndex[layer] = 0;
+-    }
+-};
++#include <cstdlib>
++#include <cstring>
++
++#pragma comment(linker, "/alternatename:@SetTheme@24=?SetEngineThemeAtIncludingExtraCells@CMap@@IAEXJJKK@Z")
++#pragma comment(linker, "/alternatename:?AddThemeDefIndexToPalette@CMap@@IAEEK@Z=@AddTheme@12")
++#pragma comment(linker, "/alternatename:?DELTA_NOTIONAL_ZERO@@3MB=_Unexpected")
++#pragma comment(linker, "/alternatename:?g_maxSize_012724c0@@3MB=_Unexpected")
++#pragma comment(linker, "/alternatename:?GetThemeBlend@CScriptedMapBrush@@QBEEJJK@Z=_Unexpected")
++#pragma comment(linker, "/alternatename:?GetTheme@CScriptedMapBrush@@QBEKJJK@Z=_Unexpected")
++#pragma comment(linker, "/alternatename:?ConvertLocalMapAreaToWorldArea@CWorldMap@@QBE?AVC2DBoxI@@JABV2@@Z=_Unexpected")
++#pragma comment(linker, "/alternatename:?GetGameHeight@CScriptedMapBrush@@QBEMJJ@Z=_Unexpected")
++#pragma comment(linker, "/alternatename:?GetGameArea@CScriptedMapBrush@@QBEABVC2DBoxI@@XZ=_Unexpected")
++
++extern "C" void Unexpected() { std::printf("FAIL unexpected call\n"); std::exit(2); }
++extern "C" void __fastcall SetTheme(void* map, int, long x, long y, unsigned long theme, unsigned long layer);
++
++struct Cell { float Height; unsigned char Theme[3]; unsigned char Rest[5]; };
++static Cell g_cells[4 * 6]; static unsigned long g_heights[0x214 / 4]; static unsigned long g_map[0x1d30 / 4]; static bool g_bad; static int g_asked; static unsigned long g_theme;
++extern "C" unsigned char __fastcall AddTheme(void* map, int, unsigned long theme) { if (map != g_map) g_bad = true; ++g_asked; g_theme = theme; return 0xf3; }
++
++static void Run(long x, long y, unsigned long theme, unsigned long layer)
++{
++    std::memset(g_cells, 0x5a, sizeof g_cells); g_heights[4] = (unsigned long)g_cells; g_heights[0x204 / 4] = 3; g_heights[0x208 / 4] = 5; g_map[0x1a7c / 4] = (unsigned long)g_heights; g_asked = 0;
++    SetTheme(g_map, 0, x, y, theme, layer); unsigned char* byte = &g_cells[(5 - y) * 4 + x].Theme[layer];
++    if (*byte != (theme ? 0xf3 : 0) || g_asked != (theme ? 1 : 0) || (theme && g_theme != theme)) { std::printf("%ld %ld theme %lu: %02x, asked %d\n", x, y, theme, *byte, g_asked); g_bad = true; }
++    *byte = 0x5a; for (unsigned i = 0; i < sizeof g_cells; ++i) if (((unsigned char*)g_cells)[i] != 0x5a) { std::printf("%ld %ld: byte %u changed\n", x, y, i); g_bad = true; break; }
++}
++
+ int main()
+ {
+-    static Cell cells[5 * 4];
+-    HeightMap h; h.Cells = cells; h.SizeX = 4; h.SizeY = 3;
+-    CMap m; m.hm = &h; m.lastTheme = 0;
+-    m.SetEngineThemeAtIncludingExtraCells(2, 1, 9, 1);         // index (3-1)*5+2 = 12
+-    bool ok = cells[12].EngineThemePaletteIndex[1] == 10 && m.lastTheme == 9;
+-    m.SetEngineThemeAtIncludingExtraCells(2, 1, 0, 1);
+-    ok = ok && cells[12].EngineThemePaletteIndex[1] == 0 && m.lastTheme == 9;
+-    if (!ok) { std::printf("0081ef30_TEST FAIL\n"); return 1; }
+-    std::printf("0081ef30_TEST PASS\n");
+-    return 0;
+-}
+\ No newline at end of file
++    Run(0, 0, 7, 0); Run(3, 5, 0x1234, 2); Run(2, 1, 0, 1); Run(1, 4, 0xffffffff, 1); Run(0, 3, 0, 0);
++    if (g_bad) { std::printf("0081ef30_TEST FAIL\n"); return 1; }
++    std::printf("0081ef30_TEST PASS\n"); return 0;
++}
+diff --git a/rebuild/tests/00/82/CMap_ApplyScriptedMapBrushUpdate_008203a0_test.cpp b/rebuild/tests/00/82/CMap_ApplyScriptedMapBrushUpdate_008203a0_test.cpp
+index d0e71c5..bed5c8c 100644
+--- a/rebuild/tests/00/82/CMap_ApplyScriptedMapBrushUpdate_008203a0_test.cpp
++++ b/rebuild/tests/00/82/CMap_ApplyScriptedMapBrushUpdate_008203a0_test.cpp
+@@ -1,254 +1,67 @@
+-// Behaviour test for 0x008203A0 CMap::ApplyScriptedMapBrushUpdate (RST2): engine stubbed, the body verbatim from final.cpp.
+-// Checks: amount == 1 copies brush heights (clamped to [0, 2048 - 1e-4]), theme palette indices (0 for theme 0) and
+-// blends into the area shrunk by one on the top/left, leaves other cells alone and calls UpdateBrushHeights,
+-// UpdateBrushThemes, UpdateBrushBlends in that order; amount != 1 blends heights with the radial falloff weight;
+-// both paths report GetWorldBox(region index, game area) to the update sink.
+-#include "fable_compiler.h"
+-#include <stdio.h>
+-#ifndef _MSC_VER
+-#define __forceinline inline
+-#define __fastcall
+-#define _snprintf snprintf
+-#endif
+-extern "C" double pow(double x, double y);
+-extern "C" double sqrt(double x);
+-extern "C" double fabs(double x);
+-inline float fabs(float x) { return (float)fabs((double)x); }
+-static int g_fail = 0;
+-#define CHECK(c) do { if (!(c)) { g_fail++; printf("FAIL line %d: %s\n", __LINE__, #c); } } while (0)
+-static const float g_zero_0122dedc = 0.0f;
+-static const float g_maxSize_012724c0 = 2048.0f;
+-static const float g_epsilon_0129ba3c = 1e-4f;
+-static float Abs(float v) { return v < 0 ? -v : v; }
++// Behaviour test for 0x008203A0, CMap::ApplyScriptedMapBrushUpdate. It links the row's object, its copies of SetEngineThemeAtIncludingExtraCells and SetSizeZAt included.
++// The area of the brush, without its first row and column, is written; no other cell changes. With amount 1 (to 0.0001) the cells get the brush's height, held in 0 .. 2048 - 0.0001, its three themes as
++// numbers of the palette and its two blends, and then things are added, moved and removed. Below 1 only heights change: with d the distance from the middle over that of the corner and
++// w = (1 - d)^2 * amount^4 + amount^4, at most 1, the new height is brush * w + old * (1 - w). In both cases the world map hears of the area, in world coordinates.
++#include <cstdio>
++#include <cstdlib>
++#include <cstring>
+ 
+-class C2DCoordI { public:
+-    long X, Y;
+-    C2DCoordI(long x, long y) : X(x), Y(y) {}
+-};
+-class C2DVector { public:
+-    float X, Y;
+-    C2DVector(float x, float y) : X(x), Y(y) {}
+-    float GetLength() const { return (float)sqrt(X * X + Y * Y); }
+-};
+-class C2DBoxI { public:
+-    long TLX, TLY, BRX, BRY;
+-    C2DBoxI() {}
+-    C2DBoxI(long tlx, long tly, long brx, long bry) : TLX(tlx), TLY(tly), BRX(brx), BRY(bry) {}
+-};
+-static int g_areaCalls = 0;
+-class CScriptedMapBrush { public:
+-    C2DBoxI Area;
+-    const C2DBoxI& GetGameArea() const { ++g_areaCalls; return Area; }
+-    float GetGameHeight(long x, long y) const
+-    {
+-        if (x == 1 && y == 1) return -5.0f;
+-        if (x == 3 && y == 2) return 5000.0f;
+-        return (float)(x * 10 + y);
+-    }
+-    unsigned long GetTheme(long x, long y, unsigned long layer) const { return (unsigned long)((x + y + layer) % 3); }
+-    unsigned char GetThemeBlend(long x, long y, unsigned long layer) const { return (unsigned char)(x * 16 + y * 4 + layer); }
+-};
+-class CHeightMapCell { public:
+-    float         Height;
+-    unsigned char EngineThemePaletteIndex[3];
+-    unsigned char EngineBlend[2];
+-    unsigned char Flags;
+-    unsigned char _pad0a[2];
+-};
+-template <class T> struct CRetailVector {
+-    T* _M_start;
+-    T* _M_finish;
+-    T* _M_end_of_storage;
+-    T& operator[](unsigned long n) { return *(_M_start + n); }
+-};
+-class CHeightMap { public:
+-    CRetailVector<CHeightMapCell> Cells;
+-    long SizeX;
+-    long SizeY;
+-    FABLE_FORCEINLINE CHeightMapCell& GetCellIncludingExtraCells(long x, long y) { return Cells[(SizeY - y) * (SizeX + 1) + x]; }
+-    void SetSizeZAt(const C2DCoordI& cell, float size)
+-    {
+-        float value;
+-        if (size < g_zero_0122dedc) {
+-            value = g_zero_0122dedc;
+-        } else {
+-            float limit = g_maxSize_012724c0 - g_epsilon_0129ba3c;
+-            value = size > limit ? limit : size;
+-        }
+-        GetCellIncludingExtraCells(cell.X, cell.Y).Height = value;
+-    }
+-};
+-template <class T> struct scoped_ptr {
+-    T* ptr;
+-    T* operator->() const { return ptr; }
+-};
+-static const void* g_key = 0;
+-struct CMapRegionTable {
+-    virtual long GetRegionIndex(const void* key) { g_key = key; return 7; }
+-    C2DBoxI GetWorldBox(long index, const C2DBoxI& box) { return C2DBoxI(box.TLX + index * 100, box.TLY + index * 100, box.BRX + index * 100, box.BRY + index * 100); }
+-};
+-static int g_updates = 0;
+-static C2DBoxI g_updated;
+-struct CMapUpdateSink {
+-    virtual void AddUpdateArea(const C2DBoxI& box) { ++g_updates; g_updated = box; }
+-};
+-struct CMapOwner {
+-    CMapRegionTable Table;
+-    CMapUpdateSink Sink;
+-    virtual CMapUpdateSink* GetUpdateSink() { return &Sink; }
+-    virtual CMapRegionTable* GetRegionTable() { return &Table; }
+-};
+-static char g_order[8];
+-static int g_orderCount = 0;
+-class CMap { public:
+-    CMapOwner*             POwner;
+-    scoped_ptr<CHeightMap> HeightMap;
+-    unsigned char          RegionKey[4];
+-    CScriptedMapBrush*     Expected;
+-    virtual void UpdateBrushHeights(CScriptedMapBrush* brush) { CHECK(brush == Expected); g_order[g_orderCount++] = 'H'; }
+-    virtual void UpdateBrushBlends(CScriptedMapBrush* brush) { CHECK(brush == Expected); g_order[g_orderCount++] = 'B'; }
+-    virtual void UpdateBrushThemes(CScriptedMapBrush* brush) { CHECK(brush == Expected); g_order[g_orderCount++] = 'T'; }
+-    unsigned char AddThemeDefIndexToPalette(unsigned long themeDefIndex) { return (unsigned char)(themeDefIndex + 40); }
+-    FABLE_FORCEINLINE void SetEngineThemeAtIncludingExtraCells(long x, long y, unsigned long themeDefIndex, long layer)
+-    {
+-        if (themeDefIndex > 0) {
+-            long paletteIndex = AddThemeDefIndexToPalette(themeDefIndex);
+-            HeightMap->GetCellIncludingExtraCells(x, y).EngineThemePaletteIndex[layer] = (unsigned char)paletteIndex;
+-        } else
+-            HeightMap->GetCellIncludingExtraCells(x, y).EngineThemePaletteIndex[layer] = 0;
+-    }
+-    void SetEngineBlendAtIncludingExtraCells(long x, long y, unsigned char blend, long layer)
+-    {
+-        HeightMap->GetCellIncludingExtraCells(x, y).EngineBlend[layer] = blend;
+-    }
+-    void ApplyScriptedMapBrushUpdate(float amount, CScriptedMapBrush* brush);
+-};
++#pragma comment(linker, "/alternatename:@ApplyUpdate@16=?ApplyScriptedMapBrushUpdate@CMap@@IAEXMABVCScriptedMapBrush@@@Z")
++#pragma comment(linker, "/alternatename:?g_maxSize_012724c0@@3MB=_g_largest")
++#pragma comment(linker, "/alternatename:?DELTA_NOTIONAL_ZERO@@3MB=_g_small")
++#pragma comment(linker, "/alternatename:?AddThemeDefIndexToPalette@CMap@@IAEEK@Z=@AddTheme@12")
++#pragma comment(linker, "/alternatename:?GetThemeBlend@CScriptedMapBrush@@QBEEJJK@Z=@GetBlend@20")
++#pragma comment(linker, "/alternatename:?GetTheme@CScriptedMapBrush@@QBEKJJK@Z=@GetTheme@20")
++#pragma comment(linker, "/alternatename:?ConvertLocalMapAreaToWorldArea@CWorldMap@@QBE?AVC2DBoxI@@JABV2@@Z=@Convert@20")
++#pragma comment(linker, "/alternatename:?GetGameHeight@CScriptedMapBrush@@QBEMJJ@Z=@GetHeight@16")
++#pragma comment(linker, "/alternatename:?GetGameArea@CScriptedMapBrush@@QBEABVC2DBoxI@@XZ=@GetGameArea@4")
+ 
+-void CMap::ApplyScriptedMapBrushUpdate(float amount, CScriptedMapBrush* brush)
+-{
+-    const C2DBoxI& area = brush->GetGameArea();
+-    C2DBoxI box = area;
+-    ++box.TLX;
+-    ++box.TLY;
+-    long centreX = box.BRX - (box.BRX - box.TLX) / 2;
+-    long centreY = box.BRY - (box.BRY - box.TLY) / 2;
+-    float invRadius = 1.0f / C2DVector((float)(centreX - box.BRX), (float)(centreY - box.BRY)).GetLength();
+-    if (fabs(amount - 1.0f) > 1e-4f) {
+-        for (long y = box.TLY; y < box.BRY; ++y) {
+-            for (long x = box.TLX; x < box.BRX; ++x) {
+-                float distance = C2DVector((float)(x - centreX), (float)(y - centreY)).GetLength() * invRadius;
+-                float falloff = 1.0f - distance;
+-                falloff = falloff * falloff;
+-                float weight = falloff * amount;
+-                double p3 = pow(amount, 3.0);
+-                double p4 = pow(amount, 4.0);
+-                weight = weight * (float)p3 + (float)p4;
+-                if (weight > 1.0f)
+-                    weight = 1.0f;
+-                float oldHeight = HeightMap->GetCellIncludingExtraCells(x, y).Height;
+-                float height = brush->GetGameHeight(x, y) * weight + (1.0f - weight) * oldHeight;
+-                HeightMap->SetSizeZAt(C2DCoordI(x, y), height);
+-            }
+-        }
+-    } else {
+-        for (long y = box.TLY; y < box.BRY; ++y) {
+-            for (long x = box.TLX; x < box.BRX; ++x) {
+-                float height = brush->GetGameHeight(x, y);
+-                HeightMap->SetSizeZAt(C2DCoordI(x, y), height);
+-                for (long layer = 0; layer < 3; ++layer)
+-                    SetEngineThemeAtIncludingExtraCells(x, y, brush->GetTheme(x, y, layer), layer);
+-                for (long blend = 0; blend < 2; ++blend)
+-                    SetEngineBlendAtIncludingExtraCells(x, y, brush->GetThemeBlend(x, y, blend), blend);
+-            }
+-        }
+-        UpdateBrushHeights(brush);
+-        UpdateBrushThemes(brush);
+-        UpdateBrushBlends(brush);
+-    }
+-    long region = POwner->GetRegionTable()->GetRegionIndex(RegionKey);
+-    C2DBoxI worldBox = POwner->GetRegionTable()->GetWorldBox(region, brush->GetGameArea());
+-    POwner->GetUpdateSink()->AddUpdateArea(worldBox);
+-}
++extern "C" void Unexpected() { std::printf("FAIL unexpected call\n"); std::exit(2); }
++#include <cmath>
++extern "C" void __fastcall ApplyUpdate(void* map, int, float amount, const void* brush);
+ 
+-static CHeightMapCell g_cells[30];
+-static void Reset(CHeightMap& hm)
++struct Cell { float Height; unsigned char Theme[3], Blend[2], Rest[3]; }; struct Box { long L, T, R, B; };
++enum { SX = 12, SY = 10 }; static Cell g_cells[(SX + 1) * (SY + 1)]; static unsigned long g_heights[0x214 / 4], g_map[0x1d40 / 4], g_world[4], g_worldMap[4], g_brush[0x54 / 4]; static Box g_area; static bool g_bad; static char g_log[40]; static int g_n;
++extern "C" float g_largest = 2048.0f, g_small = 1e-4f;
++static void Check(bool good, const char* what) { if (!good) { if (!g_bad) std::printf("wrong: %s\n", what); g_bad = true; } } static void Log(char c) { if (g_n < 39) g_log[g_n++] = c; g_log[g_n] = 0; }
++static float Height(long x, long y) { return x == 4 && y == 3 ? -5.0f : x == 5 && y == 5 ? 3000.0f : (float)(100 + 10 * x + y); }
++static unsigned long Theme(long x, long y, unsigned long layer) { return (x + 2 * y + layer) % 4; }
++extern "C" unsigned char __fastcall AddTheme(void* map, int, unsigned long theme) { Check(map == g_map && theme != 0, "AddThemeDefIndexToPalette"); return (unsigned char)(theme * 16); }
++extern "C" unsigned long __fastcall GetTheme(const void* brush, int, long x, long y, unsigned long layer) { Check(brush == g_brush && layer < 3, "GetTheme"); return Theme(x, y, layer); }
++extern "C" unsigned char __fastcall GetBlend(const void* brush, int, long x, long y, unsigned long layer) { Check(brush == g_brush && layer < 2, "GetThemeBlend"); return (unsigned char)(x * 10 + y + 100 * layer); }
++extern "C" float __fastcall GetHeight(const void* brush, int, long x, long y) { Check(brush == g_brush, "GetGameHeight"); return Height(x, y); }
++extern "C" const Box* __fastcall GetGameArea(const void* brush) { Check(brush == g_brush, "GetGameArea"); return &g_area; }
++extern "C" Box* __fastcall Convert(const void* map, int, Box* out, long number, const Box* area) { Check(map == g_worldMap && number == 5 && area == &g_area, "ConvertLocalMapAreaToWorldArea"); Log('c'); Box b = { area->L + 1000, area->T + 2000, area->R + 1000, area->B + 2000 }; *out = b; return out; }
++static void __fastcall Add(void* map, int, const void* brush) { Check(map == g_map && brush == g_brush, "ScriptedMapBrushAddThings"); Log('a'); }
++static void __fastcall Remove(void* map, int, const void* brush) { Check(map == g_map && brush == g_brush, "ScriptedMapBrushRemoveThings"); Log('r'); }
++static void __fastcall Move(void* map, int, const void* brush) { Check(map == g_map && brush == g_brush, "ScriptedMapBrushMoveThings"); Log('m'); }
++static void* __fastcall World(void* world) { Check(world == g_world, "GetWorldMap"); return g_worldMap; }
++static long __fastcall MapNumber(const void* map, int, const long* pos) { Check(map == g_worldMap && pos == (long*)g_map + 0x1d24 / 4, "GetMapNumberAt"); Log('n'); return 5; }
++static void __fastcall Changed(void* map, int, const Box* area) { Check(map == g_worldMap && area->L == g_area.L + 1000 && area->T == g_area.T + 2000 && area->R == g_area.R + 1000 && area->B == g_area.B + 2000, "HeightAreaChanged"); Log('h'); }
++
++static void Run(const char* what, float amount, bool whole, const char* log)
+ {
+-    for (int i = 0; i < 30; ++i) {
+-        g_cells[i].Height = 100.0f;
+-        g_cells[i].EngineThemePaletteIndex[0] = g_cells[i].EngineThemePaletteIndex[1] = g_cells[i].EngineThemePaletteIndex[2] = 0xEE;
+-        g_cells[i].EngineBlend[0] = g_cells[i].EngineBlend[1] = 0xDD;
++    static void* mapTable[14]; static void* worldTable[14]; static void* worldMapTable[30]; int i; for (i = 0; i < 14; ++i) mapTable[i] = worldTable[i] = (void*)&Unexpected; for (i = 0; i < 30; ++i) worldMapTable[i] = (void*)&Unexpected;
++    mapTable[10] = (void*)&Add; mapTable[11] = (void*)&Remove; mapTable[12] = (void*)&Move; worldTable[12] = worldTable[13] = (void*)&World; worldMapTable[17] = (void*)&MapNumber; worldMapTable[28] = (void*)&Changed;
++    g_map[0] = (unsigned long)mapTable; g_world[0] = (unsigned long)worldTable; g_worldMap[0] = (unsigned long)worldMapTable; g_map[8] = (unsigned long)g_world; g_map[0x1a7c / 4] = (unsigned long)g_heights;
++    g_heights[4] = (unsigned long)g_cells; g_heights[0x204 / 4] = SX; g_heights[0x208 / 4] = SY; g_n = 0; g_log[0] = 0; long x, y;
++    for (i = 0; i < (SX + 1) * (SY + 1); ++i) { std::memset(&g_cells[i], 0x5a, sizeof(Cell)); g_cells[i].Height = (float)(i + 1); }
++    ApplyUpdate(g_map, 0, amount, g_brush);
++    long left = g_area.L + 1, top = g_area.T + 1; double cx = g_area.R - (g_area.R - left) / 2, cy = g_area.B - (g_area.B - top) / 2, corner = std::sqrt((cx - g_area.R) * (cx - g_area.R) + (cy - g_area.B) * (cy - g_area.B));
++    for (y = 0; y <= SY; ++y) for (x = 0; x <= SX; ++x) {
++        Cell& cell = g_cells[(SY - y) * (SX + 1) + x]; Cell e; std::memset(&e, 0x5a, sizeof e); double old = (SY - y) * (SX + 1) + x + 1, h = old; bool inside = x >= left && x < g_area.R && y >= top && y < g_area.B;
++        if (inside && whole) { h = Height(x, y); for (i = 0; i < 3; ++i) e.Theme[i] = (unsigned char)(Theme(x, y, i) * 16); for (i = 0; i < 2; ++i) e.Blend[i] = (unsigned char)(x * 10 + y + 100 * i); }
++        else if (inside) { double d = std::sqrt((x - cx) * (x - cx) + (y - cy) * (y - cy)) / corner, a4 = (double)amount * amount * amount * amount, w = (1 - d) * (1 - d) * a4 + a4; if (w > 1) w = 1; h = Height(x, y) * w + old * (1 - w); }
++        if (inside) { if (h < 0) h = 0; if (h > 2048.0 - 1e-4) h = 2048.0 - 1e-4; }
++        if (std::fabs(cell.Height - h) > 0.002 || std::memcmp(cell.Theme, e.Theme, 8)) { std::printf("%s: cell %ld %ld height %f, expected %f, bytes %02x %02x %02x %02x %02x\n", what, x, y, cell.Height, h, cell.Theme[0], cell.Theme[1], cell.Theme[2], cell.Blend[0], cell.Blend[1]); g_bad = true; return; }
+     }
+-    hm.Cells._M_start = g_cells; hm.Cells._M_finish = g_cells + 30; hm.Cells._M_end_of_storage = g_cells + 30;
+-    hm.SizeX = 5; hm.SizeY = 4;
+-    g_orderCount = 0; g_updates = 0; g_key = 0; g_areaCalls = 0;
++    if (std::strcmp(g_log, log)) { std::printf("%s: %s, expected %s\n", what, g_log, log); g_bad = true; }
+ }
+-static bool InArea(long x, long y) { return x >= 1 && x < 4 && y >= 1 && y < 3; }
++
+ int main()
+ {
+-    CMapOwner owner;
+-    CHeightMap hm;
+-    CScriptedMapBrush brush;
+-    brush.Area = C2DBoxI(0, 0, 4, 3);
+-    CMap map;
+-    map.POwner = &owner;
+-    map.HeightMap.ptr = &hm;
+-    map.Expected = &brush;
+-    float limit = 2048.0f - 1e-4f;
+-
+-    // amount == 1: copy path
+-    Reset(hm);
+-    map.ApplyScriptedMapBrushUpdate(1.0f, &brush);
+-    for (long y = 0; y <= 4; ++y)
+-        for (long x = 0; x <= 5; ++x) {
+-            CHeightMapCell& c = hm.GetCellIncludingExtraCells(x, y);
+-            if (InArea(x, y)) {
+-                float want = brush.GetGameHeight(x, y);
+-                if (want < 0) want = 0;
+-                if (want > limit) want = limit;
+-                CHECK(c.Height == want);
+-                for (unsigned long l = 0; l < 3; ++l) {
+-                    unsigned long t = brush.GetTheme(x, y, l);
+-                    CHECK(c.EngineThemePaletteIndex[l] == (t ? (unsigned char)(t + 40) : 0));
+-                }
+-                CHECK(c.EngineBlend[0] == brush.GetThemeBlend(x, y, 0));
+-                CHECK(c.EngineBlend[1] == brush.GetThemeBlend(x, y, 1));
+-            } else {
+-                CHECK(c.Height == 100.0f);
+-                CHECK(c.EngineThemePaletteIndex[0] == 0xEE && c.EngineBlend[1] == 0xDD);
+-            }
+-        }
+-    CHECK(g_orderCount == 3 && g_order[0] == 'H' && g_order[1] == 'T' && g_order[2] == 'B');
+-    CHECK(g_updates == 1 && g_key == map.RegionKey);
+-    CHECK(g_updated.TLX == 700 && g_updated.TLY == 700 && g_updated.BRX == 704 && g_updated.BRY == 703);
+-
+-    // amount != 1: radial blend path
+-    Reset(hm);
+-    float amount = 0.5f;
+-    map.ApplyScriptedMapBrushUpdate(amount, &brush);
+-    long cx = 4 - (4 - 1) / 2, cy = 3 - (3 - 1) / 2;
+-    double inv = 1.0 / sqrt((double)((cx - 4) * (cx - 4) + (cy - 3) * (cy - 3)));
+-    for (long y = 0; y <= 4; ++y)
+-        for (long x = 0; x <= 5; ++x) {
+-            CHeightMapCell& c = hm.GetCellIncludingExtraCells(x, y);
+-            if (InArea(x, y)) {
+-                double d = sqrt((double)((x - cx) * (x - cx) + (y - cy) * (y - cy))) * inv;
+-                double f = (1.0 - d) * (1.0 - d);
+-                double w = f * amount * pow(amount, 3.0) + pow(amount, 4.0);
+-                if (w > 1.0) w = 1.0;
+-                double h = brush.GetGameHeight(x, y) * w + (1.0 - w) * 100.0;
+-                if (h < 0) h = 0;
+-                if (h > limit) h = limit;
+-                CHECK(Abs((float)(c.Height - h)) < 1e-2f);
+-                CHECK(c.EngineThemePaletteIndex[0] == 0xEE && c.EngineBlend[0] == 0xDD);
+-            } else
+-                CHECK(c.Height == 100.0f);
+-        }
+-    CHECK(g_orderCount == 0);
+-    CHECK(g_updates == 1 && g_updated.TLX == 700 && g_updated.BRY == 703);
+-    CHECK(g_areaCalls == 2);
+-
+-    char line[64];
+-    _snprintf(line, sizeof(line), "008203a0_TEST %s", g_fail ? "FAIL" : "PASS");
+-    printf("%s\n", line);
+-    return g_fail ? 1 : 0;
+-}
+\ No newline at end of file
++    Box a = { 2, 1, 9, 8 }; g_area = a; Run("whole", 1.0f, true, "amrnch"); Run("nearly 1 is whole", 0.99995f, true, "amrnch"); Run("half", 0.5f, false, "nch"); Run("nearly all", 0.95f, false, "nch"); Run("nothing yet", 0.0f, false, "nch");
++    Box b = { 0, 0, 12, 10 }; g_area = b; Run("large, whole", 1.0f, true, "amrnch"); Run("large, part", 0.8f, false, "nch");
++    if (g_bad) { std::printf("008203a0_TEST FAIL\n"); return 1; }
++    std::printf("008203a0_TEST PASS\n"); return 0;
++}
+diff --git a/rebuild/tests/00/82/CMap_UpdateScriptedMapBrushes_00820ab0_test.cpp b/rebuild/tests/00/82/CMap_UpdateScriptedMapBrushes_00820ab0_test.cpp
+index 2e8bbb7..b002a8e 100644
+--- a/rebuild/tests/00/82/CMap_UpdateScriptedMapBrushes_00820ab0_test.cpp
++++ b/rebuild/tests/00/82/CMap_UpdateScriptedMapBrushes_00820ab0_test.cpp
+@@ -1,42 +1,41 @@
+-// Behaviour test for 0x00820AB0 CMap::UpdateScriptedMapBrushes: expired entries are erased (order kept), live ones applied with their progress.
++// Behaviour test for 0x00820AB0, CMap::UpdateScriptedMapBrushes. It links the row's object, its copy of STLport's __copy included.
++// Each update area counts down by one frame. An area whose time falls below 0 goes, the ones behind it move up in order, and the one that took its place is not left out. The others are
++// applied with (creation time - time left) / creation time. Every area is looked up by its own name, expired or not. The operator= and the destructor of the names are stubs that move and clear a letter.
+ #include <cstdio>
+-struct Brush { float CreationTimeSeconds; };
+-struct Area { float TimeLeft; int name; };
+-static int g_fps = 4;
+-static Brush g_brush = { 2.0f };
+-static float g_progress[8]; static int g_applied = 0;
+-class CMap { public:
+-    Area areas[8]; Area* start; Area* finish;
+-    Brush* GetScriptedMapBrush(int) { return &g_brush; }
+-    void Apply(float p, Brush*) { g_progress[g_applied++] = p; }
+-    Area* erase(Area* pos)
+-    {
+-        if (pos + 1 != finish) for (Area* s = pos + 1, *d = pos; s != finish; ++s, ++d) *d = *s;
+-        --finish;
+-        return pos;
+-    }
+-    void Update()
+-    {
+-        if (start != finish) {
+-            for (Area* it = start; it != finish; ) {
+-                Brush* brush = GetScriptedMapBrush(it->name);
+-                it->TimeLeft -= 1.0f / (float)g_fps;
+-                if (it->TimeLeft < 0.0f) it = erase(it);
+-                else { Apply((brush->CreationTimeSeconds - it->TimeLeft) / brush->CreationTimeSeconds, brush); ++it; }
+-            }
+-        }
+-    }
+-};
+-int main()
++#include <cstdlib>
++#include <cstring>
++
++#pragma comment(linker, "/alternatename:@Update@4=?UpdateScriptedMapBrushes@CMap@@IAEXXZ")
++#pragma comment(linker, "/alternatename:?ConstantFPS@CMainGameComponent@@1JA=_g_fps")
++#pragma comment(linker, "/alternatename:??1CCharString@@QAE@XZ=@StringDestructor@4")
++#pragma comment(linker, "/alternatename:??4CCharString@@QAEABV0@ABV0@@Z=@StringAssign@12")
++#pragma comment(linker, "/alternatename:?ApplyScriptedMapBrushUpdate@CMap@@IAEXMABVCScriptedMapBrush@@@Z=@Apply@16")
++#pragma comment(linker, "/alternatename:?GetScriptedMapBrush@CMap@@QAEAAVCScriptedMapBrush@@ABVCCharString@@@Z=@GetBrush@12")
++
++extern "C" void __fastcall Update(void* map);
++
++struct Area { float Time; long Name; };
++extern "C" long g_fps = 4; static Area g_areas[6]; static unsigned long g_map[8]; static float g_brushes[256][0x54 / 4]; static bool g_bad; static char g_log[80]; static int g_n, g_destroyed;
++static void Log(char c) { if (g_n < 79) g_log[g_n++] = c; g_log[g_n] = 0; }
++extern "C" void* __fastcall GetBrush(void* map, int, const long* name) { if (map != g_map) g_bad = true; Log((char)*name); return g_brushes[*name & 255]; }
++extern "C" void __fastcall Apply(void* map, int, float amount, const void* brush) { if (map != g_map) g_bad = true; Log((char)(((float (*)[0x54 / 4])brush) - g_brushes)); Log((char)('0' + (int)(amount * 8.0f + 0.5f))); }
++extern "C" void __fastcall StringDestructor(long* name) { ++g_destroyed; *name = '-'; }
++extern "C" const void* __fastcall StringAssign(long* to, int, const long* from) { *to = *from; return to; }
++
++static void Run(const char* what, const char* names, const float* times, const char* log, const char* left, int destroyed)
+ {
+-    CMap m; m.start = m.areas; m.finish = m.areas + 3;
+-    m.areas[0].TimeLeft = 1.0f; m.areas[0].name = 1;
+-    m.areas[1].TimeLeft = 0.125f; m.areas[1].name = 2;      // expires (0.125 - 0.25 < 0)
+-    m.areas[2].TimeLeft = 2.25f; m.areas[2].name = 3;
+-    m.Update();
+-    bool ok = m.finish - m.start == 2 && m.areas[0].name == 1 && m.areas[1].name == 3 && g_applied == 2 &&
+-              g_progress[0] == 0.625f && g_progress[1] == 0.0f && m.areas[1].TimeLeft == 2.0f;
+-    if (!ok) { std::printf("00820ab0_TEST FAIL\n"); return 1; }
+-    std::printf("00820ab0_TEST PASS\n");
+-    return 0;
+-}
+\ No newline at end of file
++    int i, count = (int)std::strlen(names); for (i = 0; i < count; ++i) { g_areas[i].Time = times[i]; g_areas[i].Name = names[i]; g_brushes[(int)names[i]][0x4c / 4] = 2.0f; }
++    g_map[4] = (unsigned long)g_areas; g_map[5] = (unsigned long)(g_areas + count); g_map[6] = (unsigned long)(g_areas + 6); g_n = 0; g_log[0] = 0; g_destroyed = 0;
++    Update(g_map); char now[8]; int rest = (int)((Area*)g_map[5] - g_areas); for (i = 0; i < rest && i < 7; ++i) now[i] = (char)g_areas[i].Name; now[i] = 0;
++    if (std::strcmp(g_log, log) || std::strcmp(now, left) || g_destroyed != destroyed || g_map[4] != (unsigned long)g_areas) { std::printf("%s: %s left %s destroyed %d, expected %s left %s destroyed %d\n", what, g_log, now, g_destroyed, log, left, destroyed); g_bad = true; }
++}
++
++int main()   // four frames a second: 0.25 less for each; a creation time of 2 seconds, progress in eighths
++{
++    static const float live[] = { 2.0f, 1.0f, 0.5f }, first[] = { 0.1f, 1.0f, 0.5f }, two[] = { 1.0f, 0.2f, 0.0f, 0.75f }, last[] = { 1.0f, 0.1f }, edge[] = { 0.25f }, gone[] = { 0.0f, 0.0f };
++    Run("none expired", "ABC", live, "AA1BB5CC7", "ABC", 0); Run("the first expires", "ABC", first, "ABB5CC7", "BC", 1); Run("two in a row expire", "ABCD", two, "AA5BCDD6", "AD", 2);
++    Run("the last expires", "AB", last, "AA5B", "A", 1); Run("0 is not expired", "A", edge, "AA8", "A", 0); Run("all expire", "AB", gone, "AB", "", 2); Run("no area", "", live, "", "", 0);
++    static const float once[] = { 1.0f }; Run("time", "A", once, "AA5", "A", 0); if (g_areas[0].Time != 0.75f) { std::printf("time left %f\n", g_areas[0].Time); g_bad = true; }
++    if (g_bad) { std::printf("00820ab0_TEST FAIL\n"); return 1; }
++    std::printf("00820ab0_TEST PASS\n"); return 0;
++}
+diff --git a/rebuild/tests/00/82/CMap_ApplyScriptedMapBrush_00820b80_test.cpp b/rebuild/tests/00/82/CMap_ApplyScriptedMapBrush_00820b80_test.cpp
+index 6189740..96a6acf 100644
+--- a/rebuild/tests/00/82/CMap_ApplyScriptedMapBrush_00820b80_test.cpp
++++ b/rebuild/tests/00/82/CMap_ApplyScriptedMapBrush_00820b80_test.cpp
+@@ -1,95 +1,45 @@
+-// Behaviour test for 00820b80: body copied from src/00820b80.cpp (CMap::ApplyScriptedMapBrush), callees stubbed.
++// Behaviour test for 0x00820B80, CMap::ApplyScriptedMapBrush(const CCharString&, bool). It links the row's object, its copy of vector::_M_insert_overflow included.
++// The brush is looked up and queued with its creation time and its own name, with room in the vector and without. Not over time, or when the creation time is no longer than a frame, it is
++// applied wholly at once, after the queueing, and the time left of the new entry becomes 0. The entries before it stay.
+ #include <cstdio>
++#include <cstdlib>
+ #include <cstring>
+-static int fails = 0;
+-#define CHECK(c) do { if (!(c)) { ++fails; printf("FAIL %d: %s\n", __LINE__, #c); } } while (0)
+-static int g_strCopies = 0, g_strDtors = 0;
+-class CCharString { public:
+-    void* PStringData;
+-    CCharString() : PStringData(0) { }
+-    CCharString(const CCharString& other) : PStringData(other.PStringData) { ++g_strCopies; }
+-    ~CCharString() { ++g_strDtors; }
+-};
+-class C2DBoxI { public: long X0, Y0, X1, Y1; };
+-static int g_getArea = 0, g_getName = 0;
+-class CScriptedMapBrush { public:
+-    C2DBoxI       GameArea;
+-    CCharString   BrushName;
+-    float         CreationTimeSeconds;
+-    const C2DBoxI& GetGameArea() const { ++g_getArea; return GameArea; }
+-    const CCharString& GetBrushName() const { ++g_getName; return BrushName; }
+-};
+-struct CScriptedMapBrushUpdateArea {
+-    float       Timer;
+-    CCharString Name;
+-    CScriptedMapBrushUpdateArea(float timer, const CCharString& name) : Timer(timer), Name(name) { }
+-    CScriptedMapBrushUpdateArea(const CScriptedMapBrushUpdateArea& o) : Timer(o.Timer), Name(o.Name) { }
+-};
+-struct __false_type { __false_type() { } };
+-inline void* operator new(unsigned int, void* where) { return where; }
+-static int g_overflow = 0;
+-struct CUpdateAreaVector {
+-    CScriptedMapBrushUpdateArea* _M_start;
+-    CScriptedMapBrushUpdateArea* _M_finish;
+-    CScriptedMapBrushUpdateArea* _M_end_of_storage;
+-    void _M_insert_overflow(CScriptedMapBrushUpdateArea* position, const CScriptedMapBrushUpdateArea& x, const __false_type&, unsigned long fill_len, bool atend)
+-    { ++g_overflow; CHECK(position == _M_finish && fill_len == 1 && atend); new (_M_finish) CScriptedMapBrushUpdateArea(x); ++_M_finish; ++_M_end_of_storage; }
+-    void push_back(const CScriptedMapBrushUpdateArea& x)
+-    {
+-        if (_M_finish != _M_end_of_storage) {
+-            new (_M_finish) CScriptedMapBrushUpdateArea(x);
+-            ++_M_finish;
+-        }
+-        else
+-            _M_insert_overflow(_M_finish, x, __false_type(), 1, true);
+-    }
+-    CScriptedMapBrushUpdateArea& back() { return *(_M_finish - 1); }
+-};
+-long g_FramesPerSecond = 30;
+-static CScriptedMapBrush g_brush; static int g_getBrush = 0, g_apply = 0; static const CCharString* g_name = 0; static float g_applyAmount = 0; static CScriptedMapBrush* g_applyBrush = 0;
+-class CMap { public:
+-    void*             __vftable;
+-    unsigned char     _pad04[0xc];
+-    CUpdateAreaVector ScriptedMapBrushUpdateAreas;
+-    CScriptedMapBrush* GetScriptedMapBrush(const CCharString& name) { ++g_getBrush; g_name = &name; return &g_brush; }
+-    void ApplyScriptedMapBrushUpdate(float amount, CScriptedMapBrush* brush) { ++g_apply; g_applyAmount = amount; g_applyBrush = brush; }
+-    void ApplyScriptedMapBrush(const CCharString& name, bool overTime);
+-};
+-void CMap::ApplyScriptedMapBrush(const CCharString& name, bool overTime)
++
++#pragma comment(linker, "/alternatename:@ApplyBrush@16=?ApplyScriptedMapBrush@CMap@@QAEXABVCCharString@@_N@Z")
++#pragma comment(linker, "/alternatename:?ConstantFPS@CMainGameComponent@@1JA=_g_fps")
++#pragma comment(linker, "/alternatename:??0CCharString@@QAE@ABV0@@Z=@StringCopy@12")
++#pragma comment(linker, "/alternatename:??1CCharString@@QAE@XZ=@StringDestructor@4")
++#pragma comment(linker, "/alternatename:?ApplyScriptedMapBrushUpdate@CMap@@IAEXMABVCScriptedMapBrush@@@Z=@Apply@16")
++#pragma comment(linker, "/alternatename:?GetName@CScriptedMapBrush@@QBEABVCCharString@@XZ=@GetName@4")
++#pragma comment(linker, "/alternatename:?GetGameArea@CScriptedMapBrush@@QBEABVC2DBoxI@@XZ=@GetGameArea@4")
++#pragma comment(linker, "/alternatename:?GetScriptedMapBrush@CMap@@QAEAAVCScriptedMapBrush@@ABVCCharString@@@Z=@GetBrush@12")
++
++extern "C" void __fastcall ApplyBrush(void* map, int, const long* name, bool over_time);
++
++struct Area { float Time; long Name; };
++extern "C" long g_fps = 4; static unsigned long g_map[8]; static float g_brush[0x54 / 4]; static long g_name; static bool g_bad; static int g_strings, g_applied;
++static Area* Last() { return (Area*)g_map[5] - 1; }
++static void Check(bool good, const char* what) { if (!good) { std::printf("wrong: %s\n", what); g_bad = true; } }
++extern "C" void* __fastcall GetBrush(void* map, int, const long* name) { Check(map == g_map && name == &g_name, "GetScriptedMapBrush"); return g_brush; }
++extern "C" const void* __fastcall GetName(const float* brush) { Check(brush == g_brush, "GetName"); return brush + 0x48 / 4; }
++extern "C" const void* __fastcall GetGameArea(const float* brush) { Check(brush == g_brush, "GetGameArea"); return brush + 0x38 / 4; }
++extern "C" void* __fastcall StringCopy(long* to, int, const long* from) { ++g_strings; *to = *from; return to; }
++extern "C" void __fastcall StringDestructor(long* name) { --g_strings; *name = 0; }
++extern "C" void __fastcall Apply(void* map, int, float amount, const void* brush) { ++g_applied; Check(map == g_map && amount == 1.0f && brush == g_brush, "ApplyScriptedMapBrushUpdate"); Check(Last()->Name == 'B' && Last()->Time == g_brush[0x4c / 4], "queued first"); }
++
++static void Run(const char* what, int count, int room, float creation, bool over_time, bool applied)
+ {
+-    CScriptedMapBrush* brush = GetScriptedMapBrush(name);
+-    brush->GetGameArea();
+-    float time = brush->CreationTimeSeconds;
+-    ScriptedMapBrushUpdateAreas.push_back(CScriptedMapBrushUpdateArea(time, brush->GetBrushName()));
+-    if (!overTime || 1.0f / g_FramesPerSecond >= brush->CreationTimeSeconds) {
+-        ApplyScriptedMapBrushUpdate(1.0f, brush);
+-        ScriptedMapBrushUpdateAreas.back().Timer = 0;
+-    }
++    Area* areas = (Area*)std::malloc((count + room) * sizeof(Area) + 1); int i; for (i = 0; i < count; ++i) { areas[i].Time = (float)(i + 1); areas[i].Name = 'a' + i; }
++    g_map[4] = (unsigned long)areas; g_map[5] = (unsigned long)(areas + count); g_map[6] = (unsigned long)(areas + count + room); g_brush[0x4c / 4] = creation; *(long*)&g_brush[0x48 / 4] = 'B'; g_name = 'n'; g_strings = count; g_applied = 0;
++    ApplyBrush(g_map, 0, &g_name, over_time); Area* now = (Area*)g_map[4]; std::printf("%s\n", what);
++    Check((Area*)g_map[5] - now == count + 1 && g_map[6] >= g_map[5], "length"); Check(g_applied == (applied ? 1 : 0), "applied"); Check(g_strings == count + 1, "strings alive"); Check(!room || now == areas, "same block");
++    for (i = 0; i < count; ++i) Check(now[i].Time == (float)(i + 1) && now[i].Name == 'a' + i, "entries before"); Check(Last()->Name == 'B' && Last()->Time == (applied ? 0.0f : creation), "new entry"); std::free(now);
+ }
+-int main()
++
++int main()   // four frames a second: a frame is 0.25
+ {
+-    unsigned char storage[sizeof(CScriptedMapBrushUpdateArea) * 4]; memset(storage, 0, sizeof storage);
+-    CMap map; memset(&map, 0, sizeof map);
+-    map.ScriptedMapBrushUpdateAreas._M_start = (CScriptedMapBrushUpdateArea*)storage;
+-    map.ScriptedMapBrushUpdateAreas._M_finish = map.ScriptedMapBrushUpdateAreas._M_start;
+-    map.ScriptedMapBrushUpdateAreas._M_end_of_storage = map.ScriptedMapBrushUpdateAreas._M_start + 2;
+-    g_brush.BrushName.PStringData = (void*)0x1234; g_brush.CreationTimeSeconds = 5.0f;
+-    CCharString name; name.PStringData = (void*)0x77;
+-    // immediate apply: pushed with the creation time, then applied and timer zeroed
+-    map.ApplyScriptedMapBrush(name, false);
+-    CHECK(g_getBrush == 1 && g_name == &name && g_getArea == 1 && g_getName == 1 && g_overflow == 0);
+-    CHECK(map.ScriptedMapBrushUpdateAreas._M_finish == map.ScriptedMapBrushUpdateAreas._M_start + 1);
+-    CHECK(g_apply == 1 && g_applyAmount == 1.0f && g_applyBrush == &g_brush);
+-    CHECK(map.ScriptedMapBrushUpdateAreas.back().Timer == 0.0f && map.ScriptedMapBrushUpdateAreas.back().Name.PStringData == (void*)0x1234);
+-    // over time, creation time longer than a frame: queued only, timer kept
+-    map.ApplyScriptedMapBrush(name, true);
+-    CHECK(g_apply == 1 && map.ScriptedMapBrushUpdateAreas._M_finish == map.ScriptedMapBrushUpdateAreas._M_start + 2);
+-    CHECK(map.ScriptedMapBrushUpdateAreas.back().Timer == 5.0f);
+-    // over time but creation time fits in a frame: applied; vector full -> overflow path
+-    g_brush.CreationTimeSeconds = 0.01f;
+-    map.ApplyScriptedMapBrush(name, true);
+-    CHECK(g_overflow == 1 && g_apply == 2 && map.ScriptedMapBrushUpdateAreas.back().Timer == 0.0f);
+-    CHECK(g_strCopies >= 3 && g_strDtors >= 3);   // temporaries copied in and destroyed
+-    if (fails == 0) printf("00820b80_TEST PASS\n"); else printf("00820b80_TEST FAIL (%d)\n", fails);
+-    return fails;
+-}
+\ No newline at end of file
++    Run("over time, room", 2, 1, 2.0f, true, false); Run("over time, full", 3, 0, 2.0f, true, false); Run("at once", 1, 2, 2.0f, false, true); Run("at once, full", 2, 0, 2.0f, false, true);
++    Run("one frame", 0, 1, 0.25f, true, true); Run("less than a frame", 0, 0, 0.1f, true, true); Run("just more than a frame", 1, 1, 0.26f, true, false);
++    if (g_bad) { std::printf("00820b80_TEST FAIL\n"); return 1; }
++    std::printf("00820b80_TEST PASS\n"); return 0;
++}
+diff --git a/rebuild/tests/00/82/CHeightMap_SetSizeZAt_00825440_test.cpp b/rebuild/tests/00/82/CHeightMap_SetSizeZAt_00825440_test.cpp
+index dc41aed..4a99319 100644
+--- a/rebuild/tests/00/82/CHeightMap_SetSizeZAt_00825440_test.cpp
++++ b/rebuild/tests/00/82/CHeightMap_SetSizeZAt_00825440_test.cpp
+@@ -1,14 +1,29 @@
++// Behaviour test for 0x00825440, CHeightMap::SetSizeZAt. It links the row's object.
++// The height goes into the cell (x, y), the rows of the map standing from the last to the first; below 0 it becomes 0, above 2048 - 0.0001 it becomes that. Nothing else of the map changes.
+ #include <cstdio>
+ #include <cstdlib>
+ #include <cstring>
+-static const float g_zero_0122dedc = 0.0f, g_maxSize_012724c0 = 2048.0f, g_epsilon_0129ba3c = 1e-4f;
+-struct SCellIndex { long m_x; long m_y; }; struct SCell { float m_sizeZ; float m_1; float m_2; };
+-class CHeightMap { public: unsigned char _pad[0x10]; SCell* m_pCells; unsigned char _pad14[0x1f0]; long m_columns; long m_rows;
+-    void SetSizeZAt(const SCellIndex* cell, float size) { float value; if (size < g_zero_0122dedc) { value = g_zero_0122dedc; } else { float limit = g_maxSize_012724c0 - g_epsilon_0129ba3c; value = size > limit ? limit : size; } m_pCells[(m_rows - cell->m_y) * (m_columns + 1) + cell->m_x].m_sizeZ = value; } };
+-
+-int main() {
+-    CHeightMap m; SCell cells[64]; std::memset(cells, 0, sizeof cells); m.m_pCells = cells; m.m_columns = 3; m.m_rows = 5; SCellIndex c; c.m_x = 2; c.m_y = 1;
+-    m.SetSizeZAt(&c, 10.5f); if (cells[(5 - 1) * 4 + 2].m_sizeZ != 10.5f || cells[(5 - 1) * 4 + 2].m_1 != 0) { std::printf("00825440_TEST FAIL\n"); return 1; } m.SetSizeZAt(&c, -3.0f); if (cells[18].m_sizeZ != 0.0f) { std::printf("00825440_TEST FAIL\n"); return 1; }
+-    m.SetSizeZAt(&c, 5000.0f); if (cells[18].m_sizeZ != 2048.0f - 1e-4f) { std::printf("00825440_TEST FAIL\n"); return 1; } c.m_x = 0; c.m_y = 5; m.SetSizeZAt(&c, 1.0f); if (cells[0].m_sizeZ != 1.0f) { std::printf("00825440_TEST FAIL\n"); return 1; }
++
++#pragma comment(linker, "/alternatename:@SetSize@16=?SetSizeZAt@CHeightMap@@AAEXABVC2DCoordI@@M@Z")
++#pragma comment(linker, "/alternatename:?g_maxSize_012724c0@@3MB=_g_largest")
++#pragma comment(linker, "/alternatename:?DELTA_NOTIONAL_ZERO@@3MB=_g_small")
++
++extern "C" void __fastcall SetSize(void* map, int, const long* pos, float size);
++
++extern "C" float g_largest = 2048.0f, g_small = 1e-4f; struct Cell { float Height; unsigned char Rest[8]; };
++static Cell g_cells[4 * 6]; static unsigned long g_map[0x214 / 4]; static bool g_bad;          // 3 by 5: rows of 4 cells, 6 of them
++
++static void Run(long x, long y, float size, float expected)
++{
++    long pos[2] = { x, y }; std::memset(g_cells, 0x5a, sizeof g_cells); g_map[4] = (unsigned long)g_cells; g_map[0x204 / 4] = 3; g_map[0x208 / 4] = 5; SetSize(g_map, 0, pos, size);
++    Cell* cell = &g_cells[(5 - y) * 4 + x]; if (cell->Height != expected) { std::printf("%ld %ld: %f, expected %f\n", x, y, cell->Height, expected); g_bad = true; }
++    std::memset(&cell->Height, 0x5a, 4); for (unsigned i = 0; i < sizeof g_cells; ++i) if (((unsigned char*)g_cells)[i] != 0x5a) { std::printf("%ld %ld: byte %u changed\n", x, y, i); g_bad = true; break; }
++}
++
++int main()
++{
++    float largest = 2048.0f - 1e-4f;
++    Run(0, 0, 12.5f, 12.5f); Run(3, 5, 1.0f, 1.0f); Run(2, 1, 0.0f, 0.0f); Run(1, 4, -0.5f, 0.0f); Run(1, 4, 5000.0f, largest); Run(0, 3, 2048.0f, largest); Run(0, 3, 2047.0f, 2047.0f);
++    if (g_bad) { std::printf("00825440_TEST FAIL\n"); return 1; }
+     std::printf("00825440_TEST PASS\n"); return 0;
+-}
+\ No newline at end of file
++}
+diff --git a/rebuild/include/engine/CHeightMap.h b/rebuild/include/engine/CHeightMap.h
+index 03500da..f6c523b 100644
+--- a/rebuild/include/engine/CHeightMap.h
++++ b/rebuild/include/engine/CHeightMap.h
+@@ -15,6 +15,10 @@
+ 
+ class CWorld;
+ class CMap;
++#ifdef FABLE_RETAIL_CHEIGHTMAP_SETSIZEZAT_INLINE
++extern const float g_maxSize_012724c0;            // 0x012724C0 (2048.0f)
++extern const float DELTA_NOTIONAL_ZERO;           // 0x0129BA3C (1e-4f)
++#endif
+ 
+ class CHeightMap : public CBaseClassNonCopyable {
+ public:
+@@ -53,8 +57,23 @@ private:
+     // Nested opt-in (kit NE3_POOL_1, rows 0x00825440 SetSizeZAt, 0x008201D0 CMap::SetGroundSizeZAt): Ego_r.pdb / FableWin.pdb
+     // ?SetSizeZAt@CHeightMap@@AAEXABVC2DCoordI@@M@Z (private; CMap calls it, so CMap is a friend as below). Declaration only.
+     friend class CMap;
++#ifdef FABLE_RETAIL_CHEIGHTMAP_SETSIZEZAT_INLINE
++    // Opt-in (row 0x008203A0 CMap::ApplyScriptedMapBrushUpdate expands it twice; its own copy is 0x00825440).
++    void SetSizeZAt(const C2DCoordI& pos, float size)
++    {
++        float value;
++        if (size < 0.0f) {
++            value = 0.0f;
++        } else {
++            float limit = g_maxSize_012724c0 - DELTA_NOTIONAL_ZERO;
++            value = size > limit ? limit : size;
++        }
++        Cells[(SizeY - pos.Y) * (SizeX + 1) + pos.X].Height = value;
++    }
++#else
+     void SetSizeZAt(const C2DCoordI& pos, float size);          // 0x00825440
+ #endif
++#endif
+ #ifdef FABLE_RETAIL_CHEIGHTMAP_GETCELL
+     // Chunk Q28 (row 0x008F70F0, whose TU holds the real body of CMap::ZeroAllUnusedThemePaletteEntries 0x008F6FC0): FableWin.pdb
+     // ?GetCell@CHeightMap@@QAEAAVCHeightMapCell@@ABVC2DCoordI@@@Z (public; no out-of-line copy in Ego_r.pdb or Fable.exe: 0x008F6FC0
+diff --git a/rebuild/include/engine/CMap.h b/rebuild/include/engine/CMap.h
+index e845dce..ea329a7 100644
+--- a/rebuild/include/engine/CMap.h
++++ b/rebuild/include/engine/CMap.h
+@@ -120,7 +120,11 @@ protected:
+     void Clear();                                                        // 0x0081E7E0
+     class CScriptedMapBrushUpdateArea {
+     public:
++#ifdef FABLE_RETAIL_CMAP_SCRIPTEDMAPBRUSHES
++        CScriptedMapBrushUpdateArea(float timer, const CCharString& name) : Timer(timer), Name(name) {}
++#else
+         CScriptedMapBrushUpdateArea(float timer, const CCharString& name);
++#endif
+         float Timer;                                                     // +0x00
+         CCharString Name;                                                // +0x04
+     };
+@@ -250,6 +254,18 @@ public:
+     static long FABLE_FASTCALL HeightMapUnitToGameMapUnit(long height_map_unit) { return height_map_unit / 4; }
+ #endif
+     CScriptedMapBrush& CreateScriptedMapBrush(const CScriptedMapBrushInit&);
++#ifdef FABLE_RETAIL_CMAP_SCRIPTEDMAPBRUSHES
++    // Opt-in (rows 0x0081E960, 0x008203A0, 0x00820AB0, 0x00820B80): the scripted map brush functions, names and access of the PDBs. Declarations only, no layout change.
++    const CScriptedMapBrush& PeekScriptedMapBrush(long brush_no) const;
++    const CScriptedMapBrush& PeekScriptedMapBrush(const CCharString& name) const;
++    CScriptedMapBrush& GetScriptedMapBrush(long brush_no);
++    CScriptedMapBrush& GetScriptedMapBrush(const CCharString& name);     // 0x0081E960
++    void ApplyScriptedMapBrush(const CCharString& name, bool over_time); // 0x00820B80
++protected:
++    void UpdateScriptedMapBrushes();                                     // 0x00820AB0
++    void ApplyScriptedMapBrushUpdate(float amount, const CScriptedMapBrush& brush);   // 0x008203A0
++public:
++#endif
+     bool IsPassableAt(const C2DCoordI&)const;
+     bool IsPrefNavAt(const C2DCoordI&)const;
+ #ifdef FABLE_RETAIL_CMAP_HEIGHTAREACHANGED
+diff --git a/rebuild/include/engine/CScriptedMapBrush.h b/rebuild/include/engine/CScriptedMapBrush.h
+index 9a591ad..9d8535a 100644
+--- a/rebuild/include/engine/CScriptedMapBrush.h
++++ b/rebuild/include/engine/CScriptedMapBrush.h
+@@ -73,6 +73,13 @@ public:
+     void SetThingToMove(unsigned __int64,const C3DVector&,const C3DAngles&);
+     void SetThingToDelete(unsigned __int64);
+     void SetThingToAdd(unsigned __int64);
++#ifdef FABLE_RETAIL_CSCRIPTEDMAPBRUSH_GETTERS
++    // Opt-in (rows 0x008203A0, 0x00820AB0, 0x00820B80): names of the PDBs, public. GetCreationTime has no address of its own in Fable.exe.
++    const C2DBoxI& GetGameArea() const;                         // 0x0082E280
++    float GetGameHeight(long,long) const;                       // 0x0082E290
++    unsigned long GetTheme(long,long,unsigned long) const;      // 0x0082E330
++    float GetCreationTime() const { return CreationTimeSeconds; }
++#endif
+ #ifdef FABLE_RETAIL_CSCRIPTEDMAPBRUSH_GETNAME
+     // Opt-in (row 0x004FF900 CWorldMap::RegisterScriptedMapBrush): Ego_r.pdb ?GetName@CScriptedMapBrush@@QBEABVCCharString@@XZ, out of line in retail
+     // (0x0082E250). Declaration only: no layout change.
+diff --git a/rebuild/include/engine/CWorldMap.h b/rebuild/include/engine/CWorldMap.h
+index 5b0e2a9..6c4a731 100644
+--- a/rebuild/include/engine/CWorldMap.h
++++ b/rebuild/include/engine/CWorldMap.h
+@@ -37,6 +37,10 @@ class CStaticMapGenerationVisibiilityInfo;
+ #endif
+ class CWorldMap : public CBaseClassNonCopyable, public CIDrawWorldMap {
+ public:
++#ifdef FABLE_RETAIL_CWORLDMAP_LOCALAREATOWORLDAREA
++    // Opt-in (row 0x008203A0): ?ConvertLocalMapAreaToWorldArea@CWorldMap@@QBE?AVC2DBoxI@@JABV2@@Z of the PDBs. Declaration only.
++    C2DBoxI ConvertLocalMapAreaToWorldArea(long map_number, const C2DBoxI& area) const;   // 0x004FC560
++#endif
+ #ifdef FABLE_RETAIL_MINIMAP_THEME_GRID_PASS31
+     // FableWin 01C83300 and the call at 00642B3F both take the three-component position.
+     C3DVector ConvertLocalCoordsToWorldMapCoords(long map, const C3DVector& pos) const;

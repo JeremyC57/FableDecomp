@@ -1,0 +1,53 @@
+old count -  new data null         new gives memory  home and copy same, as Reset has to do: yes; delete function 0, operator delete 0, operator new 0
+old count -  new data null         new gives null    home and copy same, as Reset has to do: yes; delete function 0, operator delete 0, operator new 0
+old count -  new data other object new gives memory  home and copy same, as Reset has to do: yes; delete function 0, operator delete 0, operator new 1
+old count -  new data other object new gives null    home and copy same, as Reset has to do: yes; delete function 0, operator delete 0, operator new 1
+old count -  new data same object  new gives memory  home and copy same, as Reset has to do: yes; delete function 0, operator delete 0, operator new 1
+old count -  new data same object  new gives null    home and copy same, as Reset has to do: yes; delete function 0, operator delete 0, operator new 1
+old count 1  new data null         new gives memory  home and copy same, as Reset has to do: yes; delete function 1, operator delete 1, operator new 0
+old count 1  new data null         new gives null    home and copy same, as Reset has to do: yes; delete function 1, operator delete 1, operator new 0
+old count 1  new data other object new gives memory  home and copy same, as Reset has to do: yes; delete function 1, operator delete 1, operator new 1
+old count 1  new data other object new gives null    home and copy same, as Reset has to do: yes; delete function 1, operator delete 1, operator new 1
+old count 1  new data same object  new gives memory  home and copy same, as Reset has to do: yes; delete function 1, operator delete 1, operator new 1
+old count 1  new data same object  new gives null    home and copy same, as Reset has to do: yes; delete function 1, operator delete 1, operator new 1
+old count 2  new data null         new gives memory  home and copy same, as Reset has to do: yes; delete function 0, operator delete 0, operator new 0
+old count 2  new data null         new gives null    home and copy same, as Reset has to do: yes; delete function 0, operator delete 0, operator new 0
+old count 2  new data other object new gives memory  home and copy same, as Reset has to do: yes; delete function 0, operator delete 0, operator new 1
+old count 2  new data other object new gives null    home and copy same, as Reset has to do: yes; delete function 0, operator delete 0, operator new 1
+old count 2  new data same object  new gives memory  home and copy same, as Reset has to do: yes; delete function 0, operator delete 0, operator new 1
+old count 2  new data same object  new gives null    home and copy same, as Reset has to do: yes; delete function 0, operator delete 0, operator new 1
+old count 3  new data null         new gives memory  home and copy same, as Reset has to do: yes; delete function 0, operator delete 0, operator new 0
+old count 3  new data null         new gives null    home and copy same, as Reset has to do: yes; delete function 0, operator delete 0, operator new 0
+old count 3  new data other object new gives memory  home and copy same, as Reset has to do: yes; delete function 0, operator delete 0, operator new 1
+old count 3  new data other object new gives null    home and copy same, as Reset has to do: yes; delete function 0, operator delete 0, operator new 1
+old count 3  new data same object  new gives memory  home and copy same, as Reset has to do: yes; delete function 0, operator delete 0, operator new 1
+old count 3  new data same object  new gives null    home and copy same, as Reset has to do: yes; delete function 0, operator delete 0, operator new 1
+runs 24, wrong 0; blocks run: home with ReleaseData 10 of 10, copy 8 of 8
+mistake +03 mov   displacement raised by 4 found
+mistake +08 je    branch turned round    found
+mistake +0a dec   left out               found
+mistake +0c mov   displacement raised by 4 found
+mistake +0f cmp   constant raised by 4   found
+mistake +12 jne   branch turned round    found
+mistake +14 mov   displacement raised by 4 found
+mistake +17 call  call left out          found
+mistake +1a mov   displacement raised by 4 found
+mistake +1e call  call left out          found
+mistake +23 add   constant raised by 4   found
+mistake +26 mov   displacement raised by 4 found
+mistake +2c mov   constant raised by 4   found
+mistake +2c mov   displacement raised by 4 found
+mistake +35 je    branch turned round    found
+mistake +37 push  constant raised by 4   found
+mistake +39 call  call left out          found
+mistake +3e add   constant raised by 4   found
+mistake +43 je    branch turned round    found
+mistake +47 mov   constant raised by 4   found
+mistake +4d mov   constant raised by 4   found
+mistake +4d mov   displacement raised by 4 found
+mistake +54 mov   displacement raised by 4 found
+mistake +57 mov   displacement raised by 4 found
+mistake +5b ret   constant raised by 4   found
+mistake +60 mov   displacement raised by 4 found
+mistake +64 ret   constant raised by 4   found
+mistakes found 27 of 27

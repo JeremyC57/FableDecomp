@@ -59,14 +59,14 @@ public:
     {
         world_x-=MapOffsetX;
         world_y-=MapOffsetY;
-        if (world_x>=0 && world_y>=0) {
-            if (world_x<MapArrayWidth*32 && world_y<MapArrayHeight*32) {
-                long index=Map[(world_x>>5)+(world_y>>5)*MapArrayWidth];
-                if (index>0) return MapList[index];
-                else return 0;
-            }
-        }
-        return 0;
+        if (world_x >= 0 && world_y >= 0 && world_x < MapArrayWidth * 32 && world_y < MapArrayHeight * 32) {
+            long index = Map[(world_x >> 5) + (world_y >> 5) * MapArrayWidth];
+            if (index > 0)
+                return MapList[index];
+            else
+                return 0;
+        } else
+            return 0;
     }
 #else
 #ifdef FABLE_RETAIL_CENGINEMAP_PEEK_FORCEINLINE   // engine/CEngineMap.h
