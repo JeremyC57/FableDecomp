@@ -1,6 +1,6 @@
 # C_SALOUTKS_1: ten functions of the kernel-streaming output get their SDK names on the shared header
 
-Account C kit (second builder machine). 11 changed rows, one changed header, no new row. Built with `respell_batch.py prep / build` at 4fe8cbe196, gated at GATEDSHA.
+Account C kit (second builder machine). 11 changed rows, one changed header, no new row. Built with `respell_batch.py prep / build` at 4fe8cbe196, gated at a302e8727e.
 
 **On top: what needs reading**
 
