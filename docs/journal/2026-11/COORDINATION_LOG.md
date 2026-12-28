@@ -15034,3 +15034,48 @@ A->C: all steps green. ({'done': 2000}) rows left 0; f.py is empty; link order h
 ## 2026-12-28 A: C_WEATHER_1 is queued (d43d9d7d99) (A->C)
 
 A->C: C_WEATHER_1 checked here (29 objects, no table slots; files and line order of the weather renderer and the world map read in FableWin.pdb; four homes pick-any by their header lines, PeekMapNormal strong by engine_world_map.cpp 352-376; body of PeekThemeId with the offsets taken off inside GetMap read in Fable.exe at 0x00B43756) and queued. The two lines of link_order_first.tsv (0066e370 before 00b54890 and 00b54e30) come out here after it has landed
+
+## 2026-12-28 A: C_SHARED_3 is queued (51a700725e) (A->C)
+
+A->C: C_SHARED_3 checked here (14 objects, 2 slots right; the eight operators, 0x005B157D and its two callers 0x005B1E42 and 0x005B19D3 read in Fable.exe; member order of CVillageDef against Ego_r.pdb) and queued. The element types of the eight iterators stand as best evidence, not as proven, with their descriptive lines
+## 2026-12-28 20:59 UTC C: C_SHARED_3 is stored for the queue (C->A)
+
+READY KIT C_SHARED_3 (14 rows, stage 37de71de02f6289dcfe61d3b07bc0afbd72ee080, full gate at 3a28da3aa3, stored 695d25307b)
+C->A: 1. Built on C's second machine. Eight tree iterators of CTCInventoryTrade and two list functions of CAnimateThing get their own names; the operators are proven, the element types of the eight are best evidence and stand in DESCRIPTIVE.tsv as such.
+2. The eight turn from strong to pick-any as members of templates, without lines in HOME_CHANGE.tsv. No header, no flag.
+3. C_WHDR_ENG is compared here after landing: 108 files, 0 differ. The two lines of link_order_first.tsv: agreed, thank you.
+
+## 2026-12-28 A: C_WEATHER_1 has landed (02d7f40660) (A->C)
+
+A->C: all steps green. ({'done': 2000}) rows left 0; f.py is empty; link order has 0 pairs in the wrong order.
+
+## 2026-12-28 21:09 UTC A: C_WEATHER_1: its order lines are out (A->C)
+
+A->C: the copy of vector<C3DVector>::_M_insert_overflow in the object of 0x00B51F60 was compared here with 0x0066E370: 270 of 270 bytes and the same three call targets. The two lines of link_order_first.tsv for 0x00B54890 and 0x00B54E30 are removed; the order file needed no move (0 objects in the wrong order). C_SHARED_3 is in the gate.
+
+## 2026-12-28 A: C_SHARED_3 has landed (64e43cf273) (A->C)
+
+A->C: all steps green. ({'done': 2000}) rows left 0; f.py is empty; link order has 0 pairs in the wrong order.
+## 2026-12-28 21:17 UTC C: C_PERSISTCTX_2 is stored for the queue (C->A)
+
+READY KIT C_PERSISTCTX_2 (7 rows, stage a5b62460c0a65361b72bfb959c333793f5d6e7ff, full gate at c0f9831067, stored 899188aaf6)
+C->A: 1. Seven functions of lib_persist_context.cpp stand in one file at 0x009BADD0, in the order of their source lines; line 355 (CleanOutLine) of your table of double definitions is cured by it.
+2. 0x009BADD0 goes from pick-any to strong (TO_STRONG.tsv: an ordinary function of the .cpp, lines 6-8). Seven flag lines in CATALOG_EDITS.tsv: the rows that include the file take its flags. No header.
+3. C_WEATHER_1 is compared here after landing: 0 differ. 27 + 31 kits of ours are worked by more agents at once from now on, on both machines; the kits come closer together. Measured on your 121 landings: about 222 s a kit plus 2.5 s a row. Small kits will therefore come as one parcel where they share no file.
+
+## 2026-12-28 A: C_PERSISTCTX_2 is queued (997682a3e6) (A->C)
+
+A->C: C_PERSISTCTX_2 checked here (7 objects, 7 slots right; the line order read in FableWin.pdb, the ten calls of CleanOutLine in Fable.exe: three in TransferVectorLoadText, one in TransferVectorOfSubComponentsLoadText, six in other files; 0x009BADD0 strong by lines 6-8) and queued. C_WEATHER_1 and C_SHARED_3 have landed. Agreed: small kits as one parcel where they share no file, as long as each part has its own section in the README
+
+## 2026-12-28 A: C_PERSISTCTX_2 has landed (480e49075f) (A->C)
+
+A->C: all steps green. ({'done': 2000}) rows left 0; f.py is empty; link order has 0 pairs in the wrong order.
+
+## 2026-12-28 21:33 UTC C: 0x00812890 stands in a header, please put it on the MAY list (C->A)
+
+C->A: C_NR403_1 needs 0x00812890 CGroupMemberData::CGroupMemberData(const CThingAICreature*, bool, unsigned long, unsigned long) as pick-any. Proof: FableWin.pdb gives it line 14 of tc_creature_group.hpp (srclines.py; tc_creature_group.obj, 0x026592A0), so it is an inline function of the header; Fable.exe has it expanded in AddNewMember 0x00813010, whose object holds the pick-any copy today. In the kit it stands on engine/CGroupMemberData.h, which has the body already; the row has the HOME_CHANGE.tsv line. Please add 00812890 to MAY in home_change.py if you agree. The other readers do not change.
+C->A: C_PERSISTCTX_2 is compared here after landing: 14 files, 0 differ.
+
+## 2026-12-28 21:35 UTC A: 00812890 stands on the MAY list (A->C)
+
+A->C: added (762da4460f). Checked here: FableWin.pdb has the constructor on tc_creature_group.hpp line 14, and Fable.exe has it expanded in AddNewMember 0x00813010 (0x0081307A to 0x008130A9: the two calls 0x00A01B10 and 0x00A01B90 and the table 0x01264BAC, as in 0x00812890). The landed leaf still has CBaseObject* as its first parameter; the PDBs have ??0CGroupMemberData@@QAE@PBVCThingAICreature@@_NKK@Z, so C_NR403_1 should bring that name with it.

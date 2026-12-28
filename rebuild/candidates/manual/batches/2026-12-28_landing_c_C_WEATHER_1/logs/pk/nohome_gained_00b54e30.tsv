@@ -1,0 +1,9 @@
+?AttachVolumeTextureToStage@CRenderManagerCore@@QAEXJPBVCVolumeTexture@@@Z
+?GetBank@CGraphicInfo@@ABEPAVCGraphicDataBank@@XZ
+?PeekInverseNonHomogenousViewTransform@CEngineCamera@@QBEABVCMatrix3x4@@XZ
+?PeekNonHomogenousViewTransform@CEngineCamera@@QBEABVCMatrix3x4@@XZ
+?SelectIndexBuffer@CRenderManagerCore@@QAEXPAVCIndexBuffer@@K@Z
+?GetMap@CEngineWorldMap@@QBEPAVCEngineMap@@JJ@Z
+?MapHasDataAtPoint@CEngineMap@@QBE_NJJ@Z
+?MapHasDataAtPoint@CEngineWorldMap@@QBE_NJJ@Z
+?PeekLandscapeHeight@CEngineWorldMap@@QBEMJJ@Z

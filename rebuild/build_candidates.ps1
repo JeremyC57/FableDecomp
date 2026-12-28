@@ -40584,7 +40584,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '005b1546'
-        Module = '_global'
+        Module = 'std::_Rb_tree_iterator<std::pair<NUISystem::CComponent* const, NUISystem::CList* > >'
         Source = '00/5b/CRegion_SetMiniMapRegionExitTextOffsetX_005b1546.cpp'
         TestSource = '00/5b/CRegion_SetMiniMapRegionExitTextOffsetX_005b1546_test.cpp'
         PassPattern = 'REGIONX_OK'
@@ -84282,21 +84282,21 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '005b167f'
-        Module = '_global'
+        Module = 'std::_Rb_tree_iterator<std::pair<NUISystem::CComponent* const, std::pair<long, long> > >'
         Source = '00/5b/CRegion_SetMiniMapRegionExitTextOffsetX_005b167f.cpp'
         TestSource = '00/5b/CRegion_SetMiniMapRegionExitTextOffsetX_005b167f_test.cpp'
         PassPattern = 'PASS_005b167f'
     }
     [pscustomobject]@{
         Address = '005b16e8'
-        Module = '_global'
+        Module = 'std::_Rb_tree_iterator<std::pair<NUISystem::CComponent* const, std::pair<CWideString, long> > >'
         Source = '00/5b/CRegion_SetMiniMapRegionExitTextOffsetX_005b16e8.cpp'
         TestSource = '00/5b/CRegion_SetMiniMapRegionExitTextOffsetX_005b16e8_test.cpp'
         PassPattern = 'PASS_005b16e8'
     }
     [pscustomobject]@{
         Address = '005b172e'
-        Module = '_global'
+        Module = 'std::_Rb_tree_iterator<std::pair<NUISystem::CComponent* const, NUISystem::CComponent* > >'
         Source = '00/5b/CRegion_SetMiniMapRegionExitTextOffsetX_005b172e.cpp'
         TestSource = '00/5b/CRegion_SetMiniMapRegionExitTextOffsetX_005b172e_test.cpp'
         PassPattern = 'PASS_005b172e'
@@ -125407,28 +125407,28 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '005b198d'
-        Module = '_global'
+        Module = 'std::_Rb_tree_iterator<std::pair<NUISystem::CComponent* const, std::pair<long, long> > >'
         Source = '00/5b/global_RBTreeIteratorSetToMaxNode005b198d_005b198d.cpp'
         TestSource = '00/5b/global_RBTreeIteratorSetToMaxNode005b198d_005b198d_test.cpp'
         PassPattern = 'RBTREEMAX_005b198d_PASS'
     }
     [pscustomobject]@{
         Address = '005b199e'
-        Module = '_global'
+        Module = 'std::_Rb_tree_iterator<std::pair<NUISystem::CComponent* const, NUISystem::CList* > >'
         Source = '00/5b/global_RBTreeIteratorSetToMaxNode005b199e_005b199e.cpp'
         TestSource = '00/5b/global_RBTreeIteratorSetToMaxNode005b199e_005b199e_test.cpp'
         PassPattern = 'RBTREEMAX_005b199e_PASS'
     }
     [pscustomobject]@{
         Address = '005b19af'
-        Module = '_global'
+        Module = 'std::_Rb_tree_iterator<std::pair<NUISystem::CComponent* const, std::pair<CWideString, long> > >'
         Source = '00/5b/global_RBTreeIteratorSetToMaxNode005b19af_005b19af.cpp'
         TestSource = '00/5b/global_RBTreeIteratorSetToMaxNode005b19af_005b19af_test.cpp'
         PassPattern = 'RBTREEMAX_005b19af_PASS'
     }
     [pscustomobject]@{
         Address = '005b19c0'
-        Module = '_global'
+        Module = 'std::_Rb_tree_iterator<std::pair<NUISystem::CComponent* const, NUISystem::CComponent* > >'
         Source = '00/5b/global_RBTreeIteratorSetToMaxNode005b19c0_005b19c0.cpp'
         TestSource = '00/5b/global_RBTreeIteratorSetToMaxNode005b19c0_005b19c0_test.cpp'
         PassPattern = 'RBTREEMAX_005b19c0_PASS'
@@ -259829,6 +259829,7 @@ $catalog = @(
         Module = 'CPersistContext'
         Source = '00/9b/CPersistContext_TransferObjectLoadText_009bba40.cpp'
         TestSource = '00/9b/CPersistContext_TransferObjectLoadText_009bba40_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3'
         PassPattern = '009bba40_TEST PASS'
     }
     [pscustomobject]@{
@@ -283966,7 +283967,7 @@ $catalog = @(
         Module = 'CPersistContext'
         Source = '00/9b/CPersistContext_Init_009ba9d0.cpp'
         TestSource = '00/9b/CPersistContext_Init_009ba9d0_test.cpp'
-        CompilerFlags = '/O2 /Oy /W3 /O2 /Oy /W3'
+        CompilerFlags = '/O2 /Oy /W3'
         PassPattern = '009ba9d0_TEST PASS'
     }
     [pscustomobject]@{
@@ -283974,7 +283975,7 @@ $catalog = @(
         Module = 'CPersistContext'
         Source = '00/9b/CPersistContext_CPersistContext_009badd0.cpp'
         TestSource = '00/9b/CPersistContext_CPersistContext_009badd0_test.cpp'
-        CompilerFlags = '/O2 /Oy /W3 /O2 /Oy /W3'
+        CompilerFlags = '/O2 /Oy /W3'
         PassPattern = '009badd0_TEST PASS'
     }
     [pscustomobject]@{
@@ -294703,7 +294704,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00711e30'
-        Module = 'std::list<CDelayedAnimation>'
+        Module = 'std::list<CAnimateThing::CDelayedAnimation>'
         Source = '00/71/stdlistCDelayedAnimation_Mcreatenode_00711e30.cpp'
         TestSource = '00/71/stdlistCDelayedAnimation_Mcreatenode_00711e30_test.cpp'
         PassPattern = '00711e30_TEST PASS'
@@ -371529,6 +371530,7 @@ $catalog = @(
         Module = 'CPersistContext'
         Source = '00/9b/CPersistContext_CleanOutLine_009bb0d0.cpp'
         TestSource = '00/9b/CPersistContext_CleanOutLine_009bb0d0_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3'
         PassPattern = '009bb0d0_TEST PASS'
     }
     [pscustomobject]@{
@@ -372249,6 +372251,7 @@ $catalog = @(
         Module = 'CEngineMap'
         Source = '00/b4/CEngineMap_PeekInterpolatedWaterDepth_00b41c30.cpp'
         TestSource = '00/b4/CEngineMap_PeekInterpolatedWaterDepth_00b41c30_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /d2inlT1283'
         PassPattern = '00b41c30_TEST PASS'
     }
     [pscustomobject]@{
@@ -381588,6 +381591,7 @@ $catalog = @(
         Module = 'CPersistContext'
         Source = '00/9b/CPersistContext_TransferVectorLoadText_009bb110.cpp'
         TestSource = '00/9b/CPersistContext_TransferVectorLoadText_009bb110_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3'
         PassPattern = '009bb110_TEST PASS'
     }
     [pscustomobject]@{
@@ -386815,6 +386819,7 @@ $catalog = @(
         Module = 'CPersistContext'
         Source = '00/9b/CPersistContext_TransferVectorOfSubComponentsLoadText_009bc120.cpp'
         TestSource = '00/9b/CPersistContext_TransferVectorOfSubComponentsLoadText_009bc120_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3'
         PassPattern = '009bc120_TEST PASS'
     }
     [pscustomobject]@{
@@ -397086,7 +397091,7 @@ $catalog = @(
         Module = 'CEngineMap'
         Source = '00/b3/CEngineMap_PeekMapNormal_00b3f5e0.cpp'
         TestSource = '00/b3/CEngineMap_PeekMapNormal_00b3f5e0_test.cpp'
-        CompilerFlags = '/O2 /Oy /W3 /d2inlT444'
+        CompilerFlags = '/O2 /Oy /W3 /d2inlT1283'
         PassPattern = '00b3f5e0_TEST PASS'
     }
     [pscustomobject]@{
@@ -397166,7 +397171,7 @@ $catalog = @(
         Module = 'CEngineMap'
         Source = '00/b4/CEngineMap_PeekWaterDepth_00b40bd0.cpp'
         TestSource = '00/b4/CEngineMap_PeekWaterDepth_00b40bd0_test.cpp'
-        CompilerFlags = '/O2 /Oy /W3 /d2inlT576'
+        CompilerFlags = '/O2 /Oy /W3 /d2inlT1283'
         PassPattern = '00b40bd0_TEST PASS'
     }
     [pscustomobject]@{
@@ -397316,7 +397321,7 @@ $catalog = @(
         Module = 'CEngineWeatherRenderer'
         Source = '00/b5/CEngineWeatherRenderer_ClipBoxToLandscape_00b52dd0.cpp'
         TestSource = '00/b5/CEngineWeatherRenderer_ClipBoxToLandscape_00b52dd0_test.cpp'
-        CompilerFlags = '/O2 /Oy /W3 /d2inlT507'
+        CompilerFlags = '/O2 /Oy /W3'
         PassPattern = '00b52dd0_TEST PASS'
     }
     [pscustomobject]@{
@@ -401016,7 +401021,7 @@ $catalog = @(
         Module = 'CEngineMap'
         Source = '00/b3/CEngineMap_PeekInterpolatedMapNormal_00b3fc40.cpp'
         TestSource = '00/b3/CEngineMap_PeekInterpolatedMapNormal_00b3fc40_test.cpp'
-        CompilerFlags = '/O2 /Oy /W3 /d2inlT444'
+        CompilerFlags = '/O2 /Oy /W3 /d2inlT1283'
         PassPattern = '00b3fc40_TEST PASS'
     }
     [pscustomobject]@{
@@ -401157,7 +401162,7 @@ $catalog = @(
         Module = 'CEngineMap'
         Source = '00/b4/CEngineMap_PeekHasWaterFast_00b40260.cpp'
         TestSource = '00/b4/CEngineMap_PeekHasWaterFast_00b40260_test.cpp'
-        CompilerFlags = '/O2 /Oy /W3 /d2inlT1267'
+        CompilerFlags = '/O2 /Oy /W3 /d2inlT1283'
         PassPattern = '00b40260_TEST PASS'
     }
     [pscustomobject]@{
@@ -401997,7 +402002,7 @@ $catalog = @(
         Module = 'CEngineMap'
         Source = '00/b4/CEngineMap_PeekWaterHeight_00b41a80.cpp'
         TestSource = '00/b4/CEngineMap_PeekWaterHeight_00b41a80_test.cpp'
-        CompilerFlags = '/O2 /Oy /W3 /d2inlT576'
+        CompilerFlags = '/O2 /Oy /W3 /d2inlT1283'
         PassPattern = '00b41a80_TEST PASS'
     }
     [pscustomobject]@{
@@ -403745,7 +403750,7 @@ $catalog = @(
         Module = 'CEngineMap'
         Source = '00/b4/CEngineMap_PeekThemeId_00b43720.cpp'
         TestSource = '00/b4/CEngineMap_PeekThemeId_00b43720_test.cpp'
-        CompilerFlags = '/O2 /Oy /W3 /d2inlT301'
+        CompilerFlags = '/O2 /Oy /W3 /d2inlT1283'
         PassPattern = '00b43720_TEST PASS'
     }
     [pscustomobject]@{
@@ -403753,7 +403758,7 @@ $catalog = @(
         Module = 'CEngineMap'
         Source = '00/b4/CEngineMap_PeekThemeBlend_00b43870.cpp'
         TestSource = '00/b4/CEngineMap_PeekThemeBlend_00b43870_test.cpp'
-        CompilerFlags = '/O2 /Oy /W3 /d2inlT301'
+        CompilerFlags = '/O2 /Oy /W3 /d2inlT1283'
         PassPattern = '00b43870_TEST PASS'
     }
     [pscustomobject]@{
@@ -403761,7 +403766,7 @@ $catalog = @(
         Module = 'CEngineMap'
         Source = '00/b4/CEngineMap_PeekLandscapeHeight_00b439c0.cpp'
         TestSource = '00/b4/CEngineMap_PeekLandscapeHeight_00b439c0_test.cpp'
-        CompilerFlags = '/O2 /Oy /W3 /d2inlT301'
+        CompilerFlags = '/O2 /Oy /W3 /d2inlT1283'
         PassPattern = '00b439c0_TEST PASS'
     }
     [pscustomobject]@{
@@ -403931,7 +403936,7 @@ $catalog = @(
         Module = 'CEngineMap'
         Source = '00/b4/CEngineMap_PeekInterpolatedWaterHeight_00b41770.cpp'
         TestSource = '00/b4/CEngineMap_PeekInterpolatedWaterHeight_00b41770_test.cpp'
-        CompilerFlags = '/O2 /Oy /W3 /d2inlT400'
+        CompilerFlags = '/O2 /Oy /W3 /d2inlT1283'
         PassPattern = '00b41770_TEST PASS'
     }
     [pscustomobject]@{
@@ -404874,7 +404879,7 @@ $catalog = @(
         Module = 'CEngineMap'
         Source = '00/b4/CEngineMap_PeekHasWater_00b412a0.cpp'
         TestSource = '00/b4/CEngineMap_PeekHasWater_00b412a0_test.cpp'
-        CompilerFlags = '/O2 /Oy /W3 /d2inlT1267'
+        CompilerFlags = '/O2 /Oy /W3 /d2inlT1283'
         PassPattern = '00b412a0_TEST PASS'
     }
     [pscustomobject]@{
@@ -413708,6 +413713,7 @@ $catalog = @(
         Module = 'CPersistContext'
         Source = '00/9b/CPersistContext_TransferSubComponentLoadText_009bbcc0.cpp'
         TestSource = '00/9b/CPersistContext_TransferSubComponentLoadText_009bbcc0_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3'
         PassPattern = '009bbcc0_TEST PASS'
     }
     [pscustomobject]@{

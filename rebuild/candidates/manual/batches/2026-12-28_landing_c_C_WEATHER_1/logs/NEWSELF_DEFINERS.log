@@ -1,0 +1,20 @@
+orphan check: 16 symbols to census (--symbols)
+orphan check: 746 landed candidate objects
+orphan check: preprocessor cache 125 hits, 722 preprocessed, 25 hits repeated in full, 0 differ
+orphan check: symbol cache 746 hits (101 of them thin rows read from their unit), 0 compiled ($S/orphan_cache)
+  ?ClipBoxToCamera@CEngineWeatherRenderer@@ABE?AW4EWeatherBoxVisible@1@ABVC3DVector@@M@Z: 1 landed objects define or reference it, 1 not cleared
+  ?ClipBoxToLandscape@CEngineWeatherRenderer@@ABE?AW4EWeatherBoxVisible@1@ABVC3DVector@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?ClipBoxToWeatherMaskSphere@CEngineWeatherRenderer@@ABE?AW4EWeatherBoxVisible@1@ABVC3DVector@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?PeekHasWater@CEngineMap@@QBE_NJJ@Z: 0 landed objects define or reference it, 0 not cleared
+  ?PeekHasWaterFast@CEngineMap@@QBE_NJJ@Z: 0 landed objects define or reference it, 0 not cleared
+  ?PeekInterpolatedMapNormal@CEngineMap@@QBE?AVC3DVector@@MM@Z: 0 landed objects define or reference it, 0 not cleared
+  ?PeekInterpolatedWaterDepth@CEngineMap@@QBEMJJJ@Z: 0 landed objects define or reference it, 0 not cleared
+  ?PeekInterpolatedWaterHeight@CEngineMap@@QBEMJJJ@Z: 0 landed objects define or reference it, 0 not cleared
+  ?PeekLandscapeHeight@CEngineMap@@QBEMJJ@Z: 0 landed objects define or reference it, 0 not cleared
+  ?PeekMapNormal@CEngineMap@@QBE?AVC3DVector@@JJ@Z: 0 landed objects define or reference it, 0 not cleared
+  ?PeekThemeBlend@CEngineMap@@QBEEJJJ@Z: 0 landed objects define or reference it, 0 not cleared
+  ?PeekThemeId@CEngineMap@@QBEJJJJ@Z: 0 landed objects define or reference it, 0 not cleared
+  ?PeekWaterDepth@CEngineMap@@QBEMJJ@Z: 0 landed objects define or reference it, 0 not cleared
+  ?PeekWaterHeight@CEngineMap@@QBEMJJ@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Release@CGraphicFrameData@@QAEXXZ: 39 landed objects define or reference it, 39 not cleared
+  ?SetCommonParticleShaderConstants@CEngineWeatherRenderer@@AAEXAAJ@Z: 0 landed objects define or reference it, 0 not cleared

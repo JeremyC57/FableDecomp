@@ -1,0 +1,8 @@
+address	field	old	new	reason
+009bb0d0	CompilerFlags	-	/O2 /Oy /W3	the function stands in the file of 0x009BADD0, which has these flags
+009bb110	CompilerFlags	-	/O2 /Oy /W3	the function stands in the file of 0x009BADD0, which has these flags
+009bba40	CompilerFlags	-	/O2 /Oy /W3	the function stands in the file of 0x009BADD0, which has these flags
+009bbcc0	CompilerFlags	-	/O2 /Oy /W3	the function stands in the file of 0x009BADD0, which has these flags
+009bc120	CompilerFlags	-	/O2 /Oy /W3	the function stands in the file of 0x009BADD0, which has these flags
+009ba9d0	CompilerFlags	/O2 /Oy /W3 /O2 /Oy /W3	/O2 /Oy /W3	the same three flags stood there twice
+009badd0	CompilerFlags	/O2 /Oy /W3 /O2 /Oy /W3	/O2 /Oy /W3	the same three flags stood there twice

@@ -16,6 +16,6 @@
 #include "engine/CMemoryDataInputStream.h"
 #include "engine/CDataOutputStream.h"
 #include "engine/CPersistTraits.h"
-enum EVillageStanceToHero { };   // the Ego_r enumeration (only its 4-byte size matters here)
+#include "engine/EVillageStanceToHero.h"
 
 template void CPersistTraits<EVillageStanceToHero>::TransferBinaryIn(CMemoryDataInputStream&, EVillageStanceToHero&);

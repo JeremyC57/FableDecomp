@@ -1,0 +1,15 @@
+addr       parity           behav  name
+004e82c7   RELOCATION_MATCH PASS   Transfer
+
+WINS: 1
+  004e82c7 RELOCATION_MATCH CVillageDef::?Transfer@CVillageDef@@UAEXAAVCPersistContext@@@Z
+addr       parity           behav  name
+007119c0   RELOCATION_MATCH PASS   _M_insert_dispatch
+
+WINS: 1
+  007119c0 RELOCATION_MATCH std::list<CAnimSet>::??$_M_insert_dispatch@U?$_List_iterator@VCAnimSet@@U?$_Const_traits@VCAnimSet@@@std@@@std@@@?$list@VCAnimSet@@V?$allocator@VCAnimSet@@@std@@@std@@QAEXU?$_List_iterator@VCAnimSet@@U?$_Nonconst_traits@VCAnimSet@@@std@@@1@U?$_List_iterator@VCAnimSet@@U?$_Const_traits@VCAnimSet@@@std@@@1@1ABU__false_type@1@@Z
+addr       parity           behav  name
+00711e30   RELOCATION_MATCH PASS   _M_create_node
+
+WINS: 1
+  00711e30 RELOCATION_MATCH std::list<CAnimateThing::CDelayedAnimation>::?_M_create_node@?$list@VCDelayedAnimation@CAnimateThing@@V?$allocator@VCDelayedAnimation@CAnimateThing@@@std@@@std@@IAEPAU?$_List_node@VCDelayedAnimation@CAnimateThing@@@2@ABVCDelayedAnimation@CAnimateThing@@@Z

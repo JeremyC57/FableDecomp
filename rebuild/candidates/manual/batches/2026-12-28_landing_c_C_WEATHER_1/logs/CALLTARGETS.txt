@@ -1,0 +1,7 @@
+stand-in 00b54890 -> 00b54100 ?RenderRainBox@CEngineWeatherRenderer@@AAEXABVC3DVector@@@Z | home self ?RenderRainBox@CEngineWeatherRendererMethods@@QAEXABVC3DVector@@@Z
+stand-in 00b54890 -> 00b54100 ?RenderRainBox@CEngineWeatherRenderer@@AAEXABVC3DVector@@@Z | home self ?RenderRainBox@CEngineWeatherRendererMethods@@QAEXABVC3DVector@@@Z
+stand-in 00b54e30 -> 00b54210 ?RenderSnowBox@CEngineWeatherRenderer@@AAEXABVC3DVector@@@Z | home self ?RenderSnowBox@CEngineWeatherRendererMethods@@QAEXABVC3DVector@@@Z
+stand-in 00b54e30 -> 00b54210 ?RenderSnowBox@CEngineWeatherRenderer@@AAEXABVC3DVector@@@Z | home self ?RenderSnowBox@CEngineWeatherRendererMethods@@QAEXABVC3DVector@@@Z
+stand-in 00be7d70 -> 00bda470 ?AllocateTexture@CEngineLandscapeMemoryManager@@QAEPAVCTexture@@PAVCMo | home self ?AllocateTexture@CEngineLandscapeMemoryManager@@QAEPAVCTexture@@KABVC2
+stand-in 00bf4570 -> 00989bf0 ?UpdatePixelShaderConstants@CShaderRenderManager@@AAEXXZ | home self ?UpdatePixelShaderConstants@CShaderRenderManagerUpdatePixelConstantsVi
+CALLTARGETS C_WEATHER_1: 582 references, 0 BAD, 0 BAD VALUE, 6 stand-in, 0 names without home or binding, 0 rows not read, 0 reviewed, 0 funclet rows left out

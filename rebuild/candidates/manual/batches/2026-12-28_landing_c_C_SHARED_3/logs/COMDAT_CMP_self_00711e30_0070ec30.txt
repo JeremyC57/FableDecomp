@@ -1,0 +1,9 @@
+selection	2	2	same
+size	82	82	same
+value	0	0	same
+bytes	265f18188adc422fbc6f8655982209ce2854a6b4	265f18188adc422fbc6f8655982209ce2854a6b4	same
+relocs	3	3	same
+  reloc	+6	type 20	_malloc
+  reloc	+1f	type 20	_malloc
+  reloc	+46	type 20	??$_M_insert_dispatch@U?$_List_iterator@VCAnimSet@@U?$_Const_traits@VCAnimSet@@@std@@@std@@@?$list@VCAnimSet@@V?$allocator@VCAnimSet@@@std@@@std@@QAEXU?$_List_iterator@VCAnimSet@@U?$_Nonconst_traits@VCAnimSet@@@std@@@1@U?$_List_iterator@VCAnimSet@@U?$_Const_traits@VCAnimSet@@@std@@@1@1ABU__false_type@1@@Z
+IDENTICAL

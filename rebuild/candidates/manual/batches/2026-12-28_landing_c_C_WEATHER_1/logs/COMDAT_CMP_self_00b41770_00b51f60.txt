@@ -1,0 +1,10 @@
+selection	2	2	same
+size	356	356	same
+value	0	0	same
+bytes	ee09a55d76c481e5513c6cf5bdad852e695a1cc9	ee09a55d76c481e5513c6cf5bdad852e695a1cc9	same
+relocs	4	4	same
+  reloc	+4	type 6	?GPEngineWorldMap@NEngineInternal@@3PAVCEngineWorldMap@@A
+  reloc	+134	type 6	__real@43000000
+  reloc	+14d	type 6	__real@3c000000
+  reloc	+158	type 6	__real@00000000
+IDENTICAL

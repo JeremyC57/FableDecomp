@@ -1,0 +1,15 @@
+orphan check: 10 symbols leave the tables; 0 of them are still a landed row's live self (Leaf line, naming_status reader; 13634 live self addresses added)
+orphan check: 10 symbols lose their last address
+orphan check: 36615 landed candidate objects
+orphan check: preprocessor cache 13004 hits, 27128 preprocessed, 25 hits repeated in full, 0 differ
+orphan check: symbol cache 36596 hits (3517 of them thin rows read from their unit), 19 compiled ($S/orphan_cache)
+  ??$_M_insert_dispatch@U?$_List_iterator@VCAnimSet@@U?$_Const_traits@VCAnimSet@@@@@@@?$list@VCAnimSet@@@@QAEXU?$_List_iterator@VCAnimSet@@U?$_Nonconst_traits@VCAnimSet@@@@@@U?$_List_iterator@VCAnimSet@@U?$_Const_traits@VCAnimSet@@@@@@1ABU__false_type@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Increment_005b167f@T@@QAEPAU1@XZ: 0 landed objects define or reference it, 0 not cleared
+  ?Increment_005b16e8@T@@QAEPAU1@XZ: 0 landed objects define or reference it, 0 not cleared
+  ?Increment_005b172e@T@@QAEPAU1@XZ: 0 landed objects define or reference it, 0 not cleared
+  ?RBTree_Iterator_SetToMaxNode_005b198d@@YIPAPAXPAPAX@Z: 0 landed objects define or reference it, 0 not cleared
+  ?RBTree_Iterator_SetToMaxNode_005b199e@@YIPAPAXPAPAX@Z: 0 landed objects define or reference it, 0 not cleared
+  ?RBTree_Iterator_SetToMaxNode_005b19af@@YIPAPAXPAPAX@Z: 0 landed objects define or reference it, 0 not cleared
+  ?RBTree_Iterator_SetToMaxNode_005b19c0@@YIPAPAXPAPAX@Z: 0 landed objects define or reference it, 0 not cleared
+  ?TreeIteratorIncrement_005b1546@T@@QAEPAU1@XZ: 0 landed objects define or reference it, 0 not cleared
+  ?_M_create_node@?$list@VCDelayedAnimation@CAnimateThing@@@@IAEPAU?$_List_node@VCDelayedAnimation@CAnimateThing@@@@ABVCDelayedAnimation@CAnimateThing@@@Z: 0 landed objects define or reference it, 0 not cleared

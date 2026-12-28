@@ -1,0 +1,64 @@
+addr       parity           behav  name
+0041c090   RELOCATION_MATCH PASS   Release
+00b40260   RELOCATION_MATCH PASS   PeekHasWaterFast
+00b412a0   RELOCATION_MATCH PASS   PeekHasWater
+00b43720   RELOCATION_MATCH PASS   PeekThemeId
+00b51f60   RELOCATION_MATCH PASS   ClipBoxToCamera
+00b54890   RELOCATION_MATCH PASS   RenderRain
+00bf3860   RELOCATION_MATCH PASS   ClipPatch
+00bf6160   MATCH            PASS   GetSplitBranch
+00bf8810   RELOCATION_MATCH PASS   UpdateStaticLOD
+
+WINS: 9
+  0041c090 RELOCATION_MATCH CGraphicFrameData::?Release@CGraphicFrameData@@QAEXXZ
+  00b40260 RELOCATION_MATCH CEngineMap::?PeekHasWaterFast@CEngineMap@@QBE_NJJ@Z
+  00b412a0 RELOCATION_MATCH CEngineMap::?PeekHasWater@CEngineMap@@QBE_NJJ@Z
+  00b43720 RELOCATION_MATCH CEngineMap::?PeekThemeId@CEngineMap@@QBEJJJJ@Z
+  00b51f60 RELOCATION_MATCH CEngineWeatherRenderer::?ClipBoxToCamera@CEngineWeatherRenderer@@ABE?AW4EWeatherBoxVisible@1@ABVC3DVector@@M@Z
+  00b54890 RELOCATION_MATCH CEngineWeatherRenderer::?RenderRain@CEngineWeatherRenderer@@AAEXABVCEngineComponentRenderParams@@@Z
+  00bf3860 RELOCATION_MATCH CEngineLandscapePatch::?ClipPatch@CEngineLandscapePatch@@AAE_NXZ
+  00bf6160 MATCH CLandscapeBackgroundTreeNode::?GetSplitBranch@CLandscapeBackgroundTreeNode@@QAEPAVCLandscapeBackgroundSubNodeSplitBranch@@XZ
+  00bf8810 RELOCATION_MATCH CLandscapeBackgroundTreeNode::?UpdateStaticLOD@CLandscapeBackgroundTreeNode@@QAE?AW4LS_LOADING_STATUS@@N_NPAVCEngineStaticMapFileBlockManager@@@Z
+addr       parity           behav  name
+00b3f5e0   RELOCATION_MATCH PASS   PeekMapNormal
+00b40670   RELOCATION_MATCH PASS   PeekWaterType
+00b41770   RELOCATION_MATCH PASS   PeekInterpolatedWaterHeight
+00b43870   RELOCATION_MATCH PASS   PeekThemeBlend
+00b52090   RELOCATION_MATCH PASS   ClipBoxToWeatherMaskSphere
+00b54e30   RELOCATION_MATCH PASS   RenderSnow
+00bf4570   WARN RELOC_NAME: ?GPShadowRenderer@NEngineInternal@@3PAVCEngineShadowRenderer@@A -> 01436e60 labelled 'g_pEngineShadowRenderer'
+00bf4570   RELOCATION_MATCH PASS   RenderForeground
+00bf6930   RELOCATION_MATCH PASS   GetEdgeStrip
+00b41c30   RELOCATION_MATCH PASS   PeekInterpolatedWaterDepth
+
+WINS: 9
+  00b3f5e0 RELOCATION_MATCH CEngineMap::?PeekMapNormal@CEngineMap@@QBE?AVC3DVector@@JJ@Z
+  00b40670 RELOCATION_MATCH CEngineMap::?PeekWaterType@CEngineMap@@QBE?AW4EWaterType@@JJ@Z
+  00b41770 RELOCATION_MATCH CEngineMap::?PeekInterpolatedWaterHeight@CEngineMap@@QBEMJJJ@Z
+  00b43870 RELOCATION_MATCH CEngineMap::?PeekThemeBlend@CEngineMap@@QBEEJJJ@Z
+  00b52090 RELOCATION_MATCH CEngineWeatherRenderer::?ClipBoxToWeatherMaskSphere@CEngineWeatherRenderer@@ABE?AW4EWeatherBoxVisible@1@ABVC3DVector@@@Z
+  00b54e30 RELOCATION_MATCH CEngineWeatherRenderer::?RenderSnow@CEngineWeatherRenderer@@AAEXABVCEngineComponentRenderParams@@@Z
+  00bf4570 RELOCATION_MATCH CEngineLandscapePatch::?RenderForeground@CEngineLandscapePatch@@QAEXXZ
+  00bf6930 RELOCATION_MATCH CLandscapeBackgroundTreeNode::?GetEdgeStrip@CLandscapeBackgroundTreeNode@@QAEPAVCPatchTesselationEdgeStrip@@JJW4LANDSCAPE_EDGE_STRIP_SIDE@@@Z
+  00b41c30 RELOCATION_MATCH CEngineMap::?PeekInterpolatedWaterDepth@CEngineMap@@QBEMJJJ@Z
+addr       parity           behav  name
+00b3fc40   RELOCATION_MATCH PASS   PeekInterpolatedMapNormal
+00b40bd0   RELOCATION_MATCH PASS   PeekWaterDepth
+00b41a80   RELOCATION_MATCH PASS   PeekWaterHeight
+00b439c0   RELOCATION_MATCH PASS   PeekLandscapeHeight
+00b52dd0   RELOCATION_MATCH PASS   ClipBoxToLandscape
+00be6880   RELOCATION_MATCH PASS   BuildDefaultSection
+00bf6130   MATCH            PASS   GetPatch
+00bf6d50   RELOCATION_MATCH PASS   IsBackgroundAtFullDetailInArea
+00b52160   RELOCATION_MATCH PASS   SetCommonParticleShaderConstants
+
+WINS: 9
+  00b3fc40 RELOCATION_MATCH CEngineMap::?PeekInterpolatedMapNormal@CEngineMap@@QBE?AVC3DVector@@MM@Z
+  00b40bd0 RELOCATION_MATCH CEngineMap::?PeekWaterDepth@CEngineMap@@QBEMJJ@Z
+  00b41a80 RELOCATION_MATCH CEngineMap::?PeekWaterHeight@CEngineMap@@QBEMJJ@Z
+  00b439c0 RELOCATION_MATCH CEngineMap::?PeekLandscapeHeight@CEngineMap@@QBEMJJ@Z
+  00b52dd0 RELOCATION_MATCH CEngineWeatherRenderer::?ClipBoxToLandscape@CEngineWeatherRenderer@@ABE?AW4EWeatherBoxVisible@1@ABVC3DVector@@@Z
+  00be6880 RELOCATION_MATCH CLandscapeBackgroundPatch::?BuildDefaultSection@CLandscapeBackgroundPatch@@QAEXXZ
+  00bf6130 MATCH CLandscapeBackgroundTreeNode::?GetPatch@CLandscapeBackgroundTreeNode@@QAEPAVCLandscapeBackgroundPatch@@XZ
+  00bf6d50 RELOCATION_MATCH CLandscapeBackgroundTreeNode::?IsBackgroundAtFullDetailInArea@CLandscapeBackgroundTreeNode@@QAE_NJJJJ@Z
+  00b52160 RELOCATION_MATCH CEngineWeatherRenderer::?SetCommonParticleShaderConstants@CEngineWeatherRenderer@@AAEXAAJ@Z

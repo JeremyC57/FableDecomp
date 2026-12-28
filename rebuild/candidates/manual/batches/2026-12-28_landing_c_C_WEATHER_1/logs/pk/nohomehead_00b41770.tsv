@@ -1,0 +1,9 @@
+??A?$CArray@PAVCEngineMap@@@@QBEABQAVCEngineMap@@I@Z
+?GFFloatToLongNear@@YIJM@Z
+?GetMap@CEngineWorldMap@@QBEPAVCEngineMap@@JJ@Z
+?MapHasDataAtPoint@CEngineMap@@QBE_NJJ@Z
+?PeekHeight@CEngineMap@@QBEJXZ
+?PeekWidth@CEngineMap@@QBEJXZ
+?PeekWorldX@CEngineMap@@QBEJXZ
+?PeekWorldY@CEngineMap@@QBEJXZ
+?QuantiseLandscapeHeight@CEngineMap@@ABEMM@Z

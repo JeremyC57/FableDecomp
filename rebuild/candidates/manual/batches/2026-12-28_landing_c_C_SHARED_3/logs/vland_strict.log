@@ -1,0 +1,31 @@
+addr       parity           behav  name
+004e850a   RELOCATION_MATCH PASS   Transfer<EVillageStanceToHero>
+005b157d   RELOCATION_MATCH PASS   `scalar deleting destructor'
+005b172e   RELOCATION_MATCH PASS   operator++
+005b19af   RELOCATION_MATCH PASS   operator--
+
+WINS: 4
+  004e850a RELOCATION_MATCH CPersistContext::??$Transfer@W4EVillageStanceToHero@@@CPersistContext@@QAEXAAW4EVillageStanceToHero@@@Z
+  005b157d RELOCATION_MATCH std::pair<NUISystem::CComponent*const,std::pair<CWideString,long>>::??_G?$pair@QAVCComponent@NUISystem@@U?$pair@VCWideString@@J@std@@@std@@QAEPAXI@Z
+  005b172e RELOCATION_MATCH std::_Rb_tree_iterator<std::pair<NUISystem::CComponent* const, NUISystem::CComponent* > >::??E?$_Rb_tree_iterator@U?$pair@QAVCComponent@NUISystem@@PAV12@@std@@U?$_Nonconst_traits@U?$pair@QAVCComponent@NUISystem@@PAV12@@std@@@2@@std@@QAEAAU01@XZ
+  005b19af RELOCATION_MATCH std::_Rb_tree_iterator<std::pair<NUISystem::CComponent* const, std::pair<CWideString, long> > >::??F?$_Rb_tree_iterator@U?$pair@QAVCComponent@NUISystem@@U?$pair@VCWideString@@J@std@@@std@@U?$_Nonconst_traits@U?$pair@QAVCComponent@NUISystem@@U?$pair@VCWideString@@J@std@@@std@@@2@@std@@QAEAAU01@XZ
+addr       parity           behav  name
+004e854b   RELOCATION_MATCH PASS   TransferBinaryIn
+005b167f   RELOCATION_MATCH PASS   operator++
+005b198d   RELOCATION_MATCH PASS   operator--
+005b19c0   RELOCATION_MATCH PASS   operator--
+
+WINS: 4
+  004e854b RELOCATION_MATCH CPersistTraits<EVillageStanceToHero>::?TransferBinaryIn@?$CPersistTraits@W4EVillageStanceToHero@@@@QAEXAAVCMemoryDataInputStream@@AAW4EVillageStanceToHero@@@Z
+  005b167f RELOCATION_MATCH std::_Rb_tree_iterator<std::pair<NUISystem::CComponent* const, std::pair<long, long> > >::??E?$_Rb_tree_iterator@U?$pair@QAVCComponent@NUISystem@@U?$pair@JJ@std@@@std@@U?$_Nonconst_traits@U?$pair@QAVCComponent@NUISystem@@U?$pair@JJ@std@@@std@@@2@@std@@QAEAAU01@XZ
+  005b198d RELOCATION_MATCH std::_Rb_tree_iterator<std::pair<NUISystem::CComponent* const, std::pair<long, long> > >::??F?$_Rb_tree_iterator@U?$pair@QAVCComponent@NUISystem@@U?$pair@JJ@std@@@std@@U?$_Nonconst_traits@U?$pair@QAVCComponent@NUISystem@@U?$pair@JJ@std@@@std@@@2@@std@@QAEAAU01@XZ
+  005b19c0 RELOCATION_MATCH std::_Rb_tree_iterator<std::pair<NUISystem::CComponent* const, NUISystem::CComponent* > >::??F?$_Rb_tree_iterator@U?$pair@QAVCComponent@NUISystem@@PAV12@@std@@U?$_Nonconst_traits@U?$pair@QAVCComponent@NUISystem@@PAV12@@std@@@2@@std@@QAEAAU01@XZ
+addr       parity           behav  name
+005b1546   RELOCATION_MATCH PASS   operator++
+005b16e8   RELOCATION_MATCH PASS   operator++
+005b199e   RELOCATION_MATCH PASS   operator--
+
+WINS: 3
+  005b1546 RELOCATION_MATCH std::_Rb_tree_iterator<std::pair<NUISystem::CComponent* const, NUISystem::CList* > >::??E?$_Rb_tree_iterator@U?$pair@QAVCComponent@NUISystem@@PAVCList@2@@std@@U?$_Nonconst_traits@U?$pair@QAVCComponent@NUISystem@@PAVCList@2@@std@@@2@@std@@QAEAAU01@XZ
+  005b16e8 RELOCATION_MATCH std::_Rb_tree_iterator<std::pair<NUISystem::CComponent* const, std::pair<CWideString, long> > >::??E?$_Rb_tree_iterator@U?$pair@QAVCComponent@NUISystem@@U?$pair@VCWideString@@J@std@@@std@@U?$_Nonconst_traits@U?$pair@QAVCComponent@NUISystem@@U?$pair@VCWideString@@J@std@@@std@@@2@@std@@QAEAAU01@XZ
+  005b199e RELOCATION_MATCH std::_Rb_tree_iterator<std::pair<NUISystem::CComponent* const, NUISystem::CList* > >::??F?$_Rb_tree_iterator@U?$pair@QAVCComponent@NUISystem@@PAVCList@2@@std@@U?$_Nonconst_traits@U?$pair@QAVCComponent@NUISystem@@PAVCList@2@@std@@@2@@std@@QAEAAU01@XZ

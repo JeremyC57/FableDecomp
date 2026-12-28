@@ -1,0 +1,6 @@
+# leaf ?GetWaterType@CWaterPatchMesh@@ABE?BW4EWaterType@@XZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	4	-	n	n	?PeekEngineMap@CEngineLandscapeMap@@QBEPBVCEngineMap@@XZ
+NOADDR	NOADDR	-	-	static	14	-	n	n	?CombineWaterTypes@@YA?AW4EWaterType@@W41@0@Z
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	?begin@?$vector@UCLandscapeTheme@@V?$allocator@UCLandscapeTheme@@@std@@@std@@QBEPBUCLandscapeTheme@@XZ
+NOADDR	NOADDR	-	-	pickany	14	-	n	n	??A?$CArray@UCLandscapeTheme@@@@QBEABUCLandscapeTheme@@I@Z
+NOADDR	NOADDR	-	-	pickany	18	-	n	n	?PeekTheme@CEngineLandscapeRenderer@@QBEABUCLandscapeTheme@@K@Z

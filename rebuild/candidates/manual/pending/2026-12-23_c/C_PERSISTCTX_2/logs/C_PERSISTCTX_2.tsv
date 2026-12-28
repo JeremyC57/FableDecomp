@@ -1,0 +1,8 @@
+address	family	kind	side	route	target_spelling	owner_rows	flags
+009ba9d0	CB2	self	self	hand_port	?Init@CPersistContext@@QAEXAAVCStringParser@@P6IXABVCCharString@@@Z_NPBVCDefinitionManager@@PBVCSymbolMap@@PAV3@@Z	009ba9d0	
+009badd0	CB2	self	self	hand_port	??0CPersistContext@@QAE@AAVCStringParser@@P6IXABVCCharString@@@Z_NPBVCDefinitionManager@@PBVCSymbolMap@@PAV2@@Z	009badd0	
+009bb0d0	CB2	self	self	hand_port	?CleanOutLine@CPersistContext@@IAEXJJ@Z	009bb0d0	
+009bb110	CB2	self	self	hand_port	?TransferVectorLoadText@CPersistContext@@IAEXPBDAAVCPersistContext_TransferableVectorGenericType@@@Z	009bb110	
+009bba40	CB2	self	self	hand_port	?TransferObjectLoadText@CPersistContext@@IAEXPBDAAVCPersistContext_TransferableComponentGenericType@@@Z	009bba40	
+009bbcc0	CB2	self	self	hand_port	?TransferSubComponentLoadText@CPersistContext@@IAEXPBDAAVCPersistContext_TransferableSubComponentGenericType@@@Z	009bbcc0	
+009bc120	CB2	self	self	hand_port	?TransferVectorOfSubComponentsLoadText@CPersistContext@@IAEXPBDAAVCPersistContext_TransferableVectorOfSubComponentsGenericType@@@Z	009bc120	

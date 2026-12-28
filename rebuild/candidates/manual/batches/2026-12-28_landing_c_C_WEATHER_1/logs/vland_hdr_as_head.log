@@ -1,0 +1,19 @@
+addr       parity           behav  name
+00b41c30   RELOCATION_MATCH PASS   PeekInterpolatedWaterDepth
+00beab40   WARN SHARED_HEADER_AVAILABLE CEngineLandscapeMap (engine/CEngineLandscapeMap.h)
+00beab40   RELOCATION_MATCH PASS   GetWaterType
+
+WINS: 2
+  00b41c30 RELOCATION_MATCH CEngineMap::?PeekInterpolatedWaterDepth@CEngineMap@@QBEMJJJ@Z
+  00beab40 RELOCATION_MATCH CWaterPatchMesh::?GetWaterType@CWaterPatchMesh@@ABE?BW4EWaterType@@XZ
+addr       parity           behav  name
+00b52160   RELOCATION_MATCH PASS   SetCommonParticleShaderConstants
+
+WINS: 1
+  00b52160 RELOCATION_MATCH CEngineWeatherRenderer::?SetCommonParticleShaderConstants@CEngineWeatherRenderer@@AAEXAAJ@Z
+addr       parity           behav  name
+00be7d70   WARN SHARED_HEADER_AVAILABLE CEngineLandscapeMap (engine/CEngineLandscapeMap.h)
+00be7d70   RELOCATION_MATCH PASS   Load
+
+WINS: 1
+  00be7d70 RELOCATION_MATCH CLandscapeBackgroundPatch::?Load@CLandscapeBackgroundPatch@@QAE_NAAVCDataInputStream@@MM@Z

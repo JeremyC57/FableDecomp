@@ -1,0 +1,10 @@
+??0?$_List_iterator@VCAnimSet@@U?$_Nonconst_traits@VCAnimSet@@@@@@QAE@ABU0@@Z
+??0?$_List_iterator@VCAnimSet@@U?$_Nonconst_traits@VCAnimSet@@@@@@QAE@PAU?$_List_node@VCAnimSet@@@@@Z
+??0_List_iterator_base@@QAE@PAU_List_node_base@@@Z
+??9_List_iterator_base@@QBE_NABU0@@Z
+??D?$_List_iterator@VCAnimSet@@U?$_Const_traits@VCAnimSet@@@@@@QBEABVCAnimSet@@XZ
+??E?$_List_iterator@VCAnimSet@@U?$_Const_traits@VCAnimSet@@@@@@QAEAAU0@XZ
+?_M_create_node@?$list@VCAnimSet@@@@IAEPAU?$_List_node@VCAnimSet@@@@ABVCAnimSet@@@Z
+?_M_incr@_List_iterator_base@@QAEXXZ
+?allocate@?$allocator@U?$_List_node@VCAnimSet@@@@@@QAEPAU?$_List_node@VCAnimSet@@@@I@Z
+?insert@?$list@VCAnimSet@@@@QAE?AU?$_List_iterator@VCAnimSet@@U?$_Nonconst_traits@VCAnimSet@@@@@@U2@ABVCAnimSet@@@Z

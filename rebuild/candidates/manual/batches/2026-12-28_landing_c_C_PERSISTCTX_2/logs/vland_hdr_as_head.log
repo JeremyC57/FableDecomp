@@ -1,0 +1,15 @@
+addr       parity           behav  name
+009bb0d0   RELOCATION_MATCH PASS   CleanOutLine
+
+WINS: 1
+  009bb0d0 RELOCATION_MATCH CPersistContext::?CleanOutLine@CPersistContext@@IAEXJJ@Z
+addr       parity           behav  name
+009bba40   RELOCATION_MATCH PASS   TransferObjectLoadText
+
+WINS: 1
+  009bba40 RELOCATION_MATCH CPersistContext::?TransferObjectLoadText@CPersistContext@@IAEXPBDAAVCPersistContext_TransferableComponentGenericType@@@Z
+addr       parity           behav  name
+009bbcc0   RELOCATION_MATCH PASS   TransferSubComponentLoadText
+
+WINS: 1
+  009bbcc0 RELOCATION_MATCH CPersistContext::?TransferSubComponentLoadText@CPersistContext@@IAEXPBDAAVCPersistContext_TransferableSubComponentGenericType@@@Z

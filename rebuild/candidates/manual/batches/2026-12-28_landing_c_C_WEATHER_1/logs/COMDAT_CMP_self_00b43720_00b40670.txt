@@ -1,0 +1,7 @@
+selection	2	2	same
+size	324	324	same
+value	0	0	same
+bytes	29afa471574e7fddda81619f543bb10e6084da58	29afa471574e7fddda81619f543bb10e6084da58	same
+relocs	1	1	same
+  reloc	+4	type 6	?GPEngineWorldMap@NEngineInternal@@3PAVCEngineWorldMap@@A
+IDENTICAL
