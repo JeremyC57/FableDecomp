@@ -338,6 +338,7 @@ Made by `run_all.sh` (plan2.py). Files: `ORDER.tsv` (the order), `KIT_FILES.tsv`
 4. %d files stand in more than one kit. The later kit names the earlier one under "needs kits"; `ready_kit/KIT/` holds the text for each step.
 5. Thin rows whose host changes join unedited (`KIT_FILES.tsv`, third column).
 6. `%s` only gets lines at its end. It is left out of the file lists.
+7. Lines of state `auto` in HOW.tsv were written by script and proved by a compile (`AUTO.tsv`: per file what was done and the proof; made by `auto.sh`, laid over by `run_all.sh`). A line that begins with `[script: ...]` was tried by script: the bracket says what failed.
 '''%(len(SEQ),sum(x[4] for x in ln),sum(x[5] for x in ln),len(L)-1,' (%d of them PENDING: research not finished)'%pend if pend else '',len({f for k in J for f in J[k]['files'] if row(f)}),len({f for k in J for f in J[k]['files']}),
       '\n'.join('| %d | %d | %d | %d | %d | %d | %.2f |'%x[:7] for x in ln),'\n'.join('| %s | %d | %d |'%(a,b[0],b[1]) for a,b in sorted(fr.items(),key=lambda q:-q[1][1])),gr['a'],gr['b'],gr['c'],gr['own draft'],idle,tail(cp[0]),', '.join(cp),len(free0),len(dbl),DN))
     for k in SEQ:

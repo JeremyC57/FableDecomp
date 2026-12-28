@@ -1,0 +1,5 @@
+game_script_interface.obj 52 02467cf0 CScriptGameResourceObjectMovieBase::`scalar deleting destructor' | no lines
+register_scripts.obj 80 035e77b0 NScript::CIsThingAlive::`scalar deleting destructor' | no lines
+global_console.obj 208 018cd720 CScriptThing::`scalar deleting destructor' | no lines
+register_scripts.obj 718 03694190 NScript::CQ_BanditCampBossBattleScript::CAssassin2::Main | q_banditcampbossbattle.hpp 997-1037
+register_scripts.obj 2848 03858a90 NScript::CQ_OrchardFarmRaidScript::CArtefact::Main | q_orchardfarmraid.hpp 1029-1067

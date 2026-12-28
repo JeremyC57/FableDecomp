@@ -27,15 +27,16 @@
 #define FABLE_RETAIL_STLP_MAP_INDEX_DECL_ONLY
 #define FABLE_RETAIL_STLP_TREE_MERASE_DECL_ONLY
 #define FABLE_RETAIL_SUSPENDABLE_PROCESS
+#define FABLE_RETAIL_CSPAWNEDFUNCBASE_PREDICATE_DTOR_DECL_ONLY   // ~CSpawnedFuncBase 0x00CDD4C0 calls 0x00CDD4F0
 #define FABLE_RETAIL_CLEVELSCRIPTBASE
 #define FABLE_RETAIL_CCS_OAKVALEREVISITEDSCRIPT_OAKVALEFLAG_MAP
 #define FABLE_RETAIL_CSCRIPTGAMERESOURCEOBJECTSCRIPTEDTHINGBASE_FORCEINLINE_ASSIGN
 #define FABLE_RETAIL_EMPTY_SCRIPT_THING_CLEANUP_PASS31
 enum EScriptAIPriority { SCRIPT_AI_PRIORITY_LOWEST,SCRIPT_AI_PRIORITY_LOW,SCRIPT_AI_PRIORITY_MEDIUM,SCRIPT_AI_PRIORITY_HIGH,SCRIPT_AI_PRIORITY_HIGHEST };
-#define FABLE_RETAIL_CSPAWNEDFUNCBASE_PREDICATE_DTOR_DECL_ONLY   // ??1CSpawnedFuncBase calls 0x00CDD4F0 as its home 0x00CDD4C0
 #include "fable_string.h"
 #include "engine/CCountedPointer.h"
 #include "engine/CScriptThing.h"
+inline CScriptThing& CScriptThing::operator=(const CScriptThing& other) { PImp = other.PImp; return *this; }   // 0x008AB980, expanded in __copy 0x008AC2A0
 #include "engine/CScriptGameResourceObjectScriptedThingBase.h"
 template<> CCountedPointer<CScriptGameResourceObjectMovieBase>::~CCountedPointer();
 #include "engine/CScriptGameResourceObjectMovieBase.h"
@@ -48,11 +49,7 @@ template<> CCountedPointer<CScriptGameResourceObjectMovieBase>::~CCountedPointer
 #include "stlport/fable_map.h"
 #include "engine/fable_script_cutscene.h"
 #include "engine/CCS_OakValeRevisitedScript.h"
-// Fidelity: scaffolding, not retail. In Fable.exe's object other scripts used the handle before this Main; here this helper does.
-namespace {
-void UseScriptedThingHandle() { CScriptGameResourceObjectScriptedThingBase handle; }
-}
-inline void NScript::CCS_OakValeRevisitedScript::OakVale()
+void NScript::CCS_OakValeRevisitedScript::OakVale()
 {
     AddSpawnedFunction(new CSpawnedFunc<CCS_OakValeRevisitedScript>("OakValeFire", 0, this, &NScript::CCS_OakValeRevisitedScript::OakValeFire), CCharString(""));
     Game->EntityTeleportToThing(Game->GetHero(), Game->GetThingWithScriptName("OV_HERO_START_MARKER"), false);
@@ -79,10 +76,4 @@ inline void NScript::CCS_OakValeRevisitedScript::OakVale()
         if (fences[j].IsAlive())
             Game->RemoveThing(fences[j], false, true);
     }
-}
-
-// Fidelity: scaffolding, not retail. OakVale is an inline function of its class (FableWin.pdb: a line of a header); this helper names it, so that the compiler writes it.
-namespace {
-typedef void (NScript::CCS_OakValeRevisitedScript::*Method)();
-Method GetMethod() { return &NScript::CCS_OakValeRevisitedScript::OakVale; }
 }

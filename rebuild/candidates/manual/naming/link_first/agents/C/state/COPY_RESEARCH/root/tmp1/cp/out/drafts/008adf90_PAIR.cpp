@@ -61,6 +61,7 @@ template <class _ForwardIterator> inline void _Destroy(_ForwardIterator __first,
         _Destroy(&*__first);
 }
 
+// Inline-budget: noinline, as in the landed row for its caller: Fable.exe calls these two loops (0x008AC140, 0x008AC180) and has them out of line.
 #pragma auto_inline(off)
 template <class _InputIter, class _ForwardIter>
 __declspec(noinline) _ForwardIter __fastcall __uninitialized_copy(_InputIter __first, _InputIter __last,

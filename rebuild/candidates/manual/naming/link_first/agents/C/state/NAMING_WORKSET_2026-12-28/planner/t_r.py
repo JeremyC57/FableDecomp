@@ -22,4 +22,4 @@ for f in F:
 print(len(R),'done',d,'open',o);print(n.most_common(30))
 print()
 for (A,s,t),c in P.most_common(45):print(c,A,s,'\n        =>',t)
-pickle.dump(dict(ex),open('eng/ex.pkl','wb'))
+pickle.dump(dict(ex),open(BD+'ex.pkl','wb'))

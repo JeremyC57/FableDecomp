@@ -13,8 +13,8 @@
 //   0x009BADD0, free 0x00BFEA14. Literals "" 0x0122D70E, "END_REGION" 0x01244B68.
 // Layout: Regions vector<CRegion> at +0x2C (0x58-byte CRegion, Name +0x18) as the landed SaveGameState; CPersistContext
 //   PParser +0x08, Mode +0x18, PLoadStream +0x24, PSaveStream +0x28 (landed ctor 0x009BADD0).
-// Shape: the count stays in ebp only with the same-TU noinline stand-in for TransferBinaryIn (an out-of-line
-//   declaration homes it in memory for the whole function); the two "END_REGION" reads go through inline const char*
+// Shape: the count stays in ebp only with the body of TransferBinaryIn 0x0040F8A0 in sight (an out-of-line
+//   declaration homes it in memory for the whole function); VC7.1 calls it by itself, no inline control is needed; the two "END_REGION" reads go through inline const char*
 //   helpers with a named CCharString (lea-addressed, destroyed at the helper's end); the comment list's destructor is
 //   inlined (STLport clear + node free).
 // Naming (NF129, 2026-11-20, q6340): ReadNextItemAsQuotedString returns bool (Ego_r.pdb 0x00B0ECB0 + FableWin.pdb 0x03056EF0
@@ -22,15 +22,8 @@
 #include "fable_compiler.h"
 extern "C" void __cdecl free(void* block);         // 0x00BFEA14
 
-class CCharString {
-public:
-    void* PStringData;
-    CCharString();                                      // 0x0099E4B0
-    CCharString(const char* text, long length = -1);   // 0x0099EBF0
-    ~CCharString();                                     // 0x0099EAE0
-    const CCharString& operator=(const CCharString& other);   // 0x0099EFB0
-};
-
+#define FABLE_RETAIL_CCHARSTRING
+#include "fable_string.h"
 #include "engine/CBaseClass.h"                         // CBaseClass() 0x0099A2D0, ~CBaseClass 0x0099A2E0 (slot 0), implicit copy
 namespace std {
 struct _List_node_base {
@@ -96,39 +89,10 @@ public:
 public:
     void WriteSLONG(long);   // 0x00993EB0
 };
-extern "C" void* __cdecl memcpy(void* dest, const void* src, unsigned int bytes);
-#pragma intrinsic(memcpy)
-class CDataInputStream { friend class CMemoryDataInputStream;
-    void ReadWithSrcChunkOverflow(unsigned char* buffer, long size);   // 0x00993CA0 (private: Ego_r ?ReadWithSrcChunkOverflow@CDataInputStream@@AAEXPAEJ@Z)
-};
-class CMemoryDataInputStream : public CDataInputStream {
-public:
-    void* m_pVtable;                       // +0x00
-    unsigned long m_position;              // +0x04
-    long StreamSize;                       // +0x08
-    const unsigned char* m_pData;          // +0x0C current chunk read pointer
-    long SourceChunkStreamPos;             // +0x10
-    long m_remaining;                      // +0x14 bytes left in the current chunk
-    static FABLE_FORCEINLINE bool IsValidPosition(__int64 position) { return position >= 0 && position <= 0x7fffffff; }
-    FABLE_FORCEINLINE void Read(void* buffer, long size)
-    {
-        __int64 newPosition = (__int64)(m_position + size);
-        if (!IsValidPosition(newPosition))
-            return;
-        if (m_remaining >= size) {
-            memcpy(buffer, m_pData, size);
-            m_pData += size;
-            m_remaining -= size;
-            m_position += size;
-        }
-        else
-            ReadWithSrcChunkOverflow((unsigned char*)buffer, size);
-    }
-};
-#ifdef _MSC_VER
-#pragma auto_inline(off)
-#endif
-// The body of the home 0x0040F8A0: with it visible VC7.1 keeps the count in a register and only homes it around the call.
+#define FABLE_RETAIL_CDATAINPUTSTREAM
+#define FABLE_RETAIL_CDATAINPUTSTREAM_READ_ISVALIDPOSITION   // the text of Read in 0x0040F8A0
+#define FABLE_RETAIL_CMEMORYDATAINPUTSTREAM
+#include "engine/CMemoryDataInputStream.h"
 template <class T> class CPersistTraits {
 public:
     T DefaultVal;
@@ -140,9 +104,6 @@ public:
         value = number;
     }
 };
-#ifdef _MSC_VER
-#pragma auto_inline(on)
-#endif
 class CDefinitionManager;
 class CSymbolMap;
 class CPersistContext {
@@ -166,7 +127,7 @@ public:
     protected: void CheckCRC(const char* name); public:                    // 0x00404500
     template <class T> void Transfer(T& value);                  // 0x00431143
     bool IsBinary() const { return Mode == 2 || Mode == 3; }
-    FABLE_FORCEINLINE void TransferBinary(unsigned long& value)
+    void TransferBinary(unsigned long& value)
     {
         CheckCRC("");
         CPersistTraits<unsigned long> traits;

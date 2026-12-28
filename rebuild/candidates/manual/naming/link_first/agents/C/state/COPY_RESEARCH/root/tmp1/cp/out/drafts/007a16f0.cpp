@@ -19,7 +19,7 @@
 //   (0x007A0D90, same TU) has its genuine body in sight: VC7.1 then keeps the target list's head word in edi/[esp+14h] and
 //   re-reads m_lbBeams after the call, as retail. The caster pointer and the beam target are named locals (retail loads them before the other
 //   argument loads).
-// Inline-budget: auto_inline(off) round GetTargets -- retail calls it twice here; inline_depth(0) round three places of its new-beam arm, as in its
+// Inline-budget: inline_depth(0) round three places of the new-beam arm of GetTargets, as in its
 //   own row 007a0d90 (GFRandom, push_back and the closing brace are calls in retail).
 // The body of GetTargets is the text of row 007a0d90, here as an inline member, so that this object holds only a pick-any copy of it.
 #define FABLE_RETAIL_BASE_OBJECT
@@ -31,7 +31,6 @@
 #define FABLE_RETAIL_CTHING_GETTC_EXPANDED
 #define FABLE_RETAIL_CTHING_STATTYPEFLAGS
 #define FABLE_RETAIL_CINTELLIGENTPOINTER
-#define FABLE_RETAIL_CINTELLIGENTPOINTER_CTHING_DTOR_FORCEINLINE
 #define FABLE_RETAIL_CINTELLIGENTPOINTER_COMPARE_NULL_INT
 #define FABLE_RETAIL_CINTELLIGENTPOINTER_ASSIGN
 #define FABLE_RETAIL_IS_THING_ALIVE
@@ -91,9 +90,6 @@
 #include "engine/NTargeting.h"
 #include "engine/CThingCompare_NearestToPos.h"
 
-#ifdef _MSC_VER
-#pragma auto_inline(off)
-#endif
 inline bool CTCWillLightning::GetTargets(std::list<CCountedPointer<CLightningBeam> >& beams, long max_beams, CThing* source,
                                   std::list<CThing*>& targets, float damage_per_hit, float decapitation_time, float delay,
                                   bool retarget_beams)
@@ -198,11 +194,8 @@ inline bool CTCWillLightning::GetTargets(std::list<CCountedPointer<CLightningBea
     }
     return result;
 }
-#ifdef _MSC_VER
-#pragma auto_inline(on)
-#endif
 
-static FABLE_FORCEINLINE bool IsRightHanded(long weapon_state, bool left_hand_anim)
+static inline bool IsRightHanded(long weapon_state, bool left_hand_anim)
 {
     switch (weapon_state) {
     case 0: return !left_hand_anim;

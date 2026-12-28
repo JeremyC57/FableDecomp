@@ -121,6 +121,12 @@ public:
         NScript::CV_TravellingHeroesScript & ParentClass;
     protected:
         NScript::CQ_SunnyvaleMasterData * PMasterData;
+#ifdef FABLE_RETAIL_CTH_THUNDERBOY_OVERRIDES
+        // Fable.exe has these overrides in the class table (their own rows); a unit that writes the table declares them.
+    private:
+        virtual void Init();   // 0x00EDF360
+        virtual void OnPredicateFail();   // 0x00EDF370
+#endif
     };
     class CTH_ThunderGirl : public CEntityScriptBase {
     public:
@@ -132,6 +138,12 @@ public:
         NScript::CV_TravellingHeroesScript & ParentClass;
     protected:
         NScript::CQ_SunnyvaleMasterData * PMasterData;
+#ifdef FABLE_RETAIL_CTH_THUNDERGIRL_OVERRIDES
+        // Fable.exe has these overrides in the class table (their own rows); a unit that writes the table declares them.
+    private:
+        virtual void Init();   // 0x00EDF9C0
+        virtual void OnPredicateFail();   // 0x00EDF9D0
+#endif
     };
     class CTH_Trigger_Bowerstone : public CEntityScriptBase {
     public:

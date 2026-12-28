@@ -19,6 +19,17 @@ def how(states=('how','check','not applicable','auto')):
             for f in {e['f'] for e in d['edits']}:
                 if f in H and '/src/' in f and not any(l[0]==a for l in H[f]):H[f].append((a,'applied','an edit that stands in ready/'))
     return H
+_hk={}
+def hunk(what,a):
+    """(name on the // Leaf: line of the kit's hunk for this row or None,) for a line about a hunk that no longer applies"""
+    m=re.search(r'does not apply on today.s tree .*make it anew from (\S+)',what)
+    if not m:return None
+    if (m[1],a) not in _hk:
+        P=Q.rd(m[1]) if os.path.exists(m[1]) else '';i=P.find('_%s.cpp'%a);nm=None
+        if i>0:
+            j=P.find('\ndiff ',i);z=re.search(r'(?m)^[+ ]// Leaf:\s*(\S+)',P[i:j if j>0 else len(P)]);nm=z and z[1]
+        _hk[m[1],a]=(nm,)
+    return _hk[m[1],a]
 def good(a,r):return isinstance(r,dict) and r['own']=='equal' and (a not in DEC or r['ownname'] and (ge(r['ownname'])==ge(DEC[a]) or mk(r['ownname'])==mk(DEC[a])))
 def misfit(r):return sorted({(x,sn) for x,sn in r['calls'] if fits(x,sn) is False})
 def one(a,r,A,st,what,base=None):
@@ -30,7 +41,13 @@ def one(a,r,A,st,what,base=None):
     if what.startswith('W ('):return (not r['wrong'],'no wrong used copy' if not r['wrong'] else 'wrong used copy '+r['wrong'][0][0]+' '+r['wrong'][0][1][:80])
     if A=='-' or A==a:
         m=misfit(r)
-        if A==a and a not in DEC:return False,'no decided name'
+        if A==a and a not in DEC:
+            h=hunk(what,a)
+            if not h:return False,'no decided name'
+            if m:return False,'calls %s %s'%m[0]
+            if h[0]:return (True,'own bytes equal under the name of the kit') if r['ownname']==h[0] else (False,'the object names it %s, the kit %s'%(str(r['ownname'])[:100],h[0][:100]))
+            if r['unk']:return False,'names without a home: '+', '.join(sorted(r['unk']))[:120]
+            return (True,'own bytes equal; every name in the object has a home (the row was written again since the kit)') if str(r['ownname'])[:1] in'?@_' else (False,'no own name')
         if A=='-' and (m or r['wrong']):return False,('%s called %s'%m[0])[:160] if m else 'wrong used copy '+r['wrong'][0][0]
         return True,'own bytes equal under the decided name'
     if A not in DEC:return False,'address without a decided name'

@@ -23,6 +23,7 @@
 #include "fable_compiler.h"
 #define FABLE_RETAIL_CCHARSTRING
 #define FABLE_RETAIL_STLP_TREE_MFIND_DECL
+#define FABLE_RETAIL_CBANKFILE_CRUNTIMEDATA_CTOR   // CRuntimeData is a class: the names of 0x009D4010, 0x009D3A20 and 0x009D1C30
 #define FABLE_RETAIL_CBANKFILE_FILENAMEINDICES
 #define FABLE_RETAIL_CBANKFILE_ADDENTRYMULTIPLEFILES
 #define FABLE_RETAIL_STATICBLOCKS_TEXTURE_HELPERS
@@ -83,10 +84,6 @@ void CBankFile::AddEntryMultipleFiles(const CCharString& symbol, unsigned long t
             break;
     if (index >= Size) {
         CRuntimeData blank;
-        blank.DataOffset = 0;
-        blank.DataSize = 0;
-        blank.DataType = 0;
-        blank.Valid = false;
         RuntimeData.resize(index + 1, blank);
         UpdateData.resize(index + 1, 0);
         Symbols.resize(index + 1);

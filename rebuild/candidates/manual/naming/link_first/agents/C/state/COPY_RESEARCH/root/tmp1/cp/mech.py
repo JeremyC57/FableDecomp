@@ -179,7 +179,7 @@ def comp(J):           # J: list of (id,text,flags); objects in TD/id.obj. A tex
             n=0;left=[i for i in v if not os.path.exists(TD+'/%s.obj'%i)]
             for i in left:
                 if n>4:break
-                t1=time.time();cl([i],12);n+=time.time()-t1>11
+                t1=time.time();cl([i],float(os.environ.get('MECH_ONE','12')));n+=time.time()-t1>11
     with ThreadPoolExecutor(NW) as p:list(p.map(job,Q))
     for i,_,_ in J:os.unlink(TD+'/%s.cpp'%i)
 if __name__=='__main__':

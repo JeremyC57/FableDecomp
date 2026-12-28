@@ -55,10 +55,18 @@ def main():
             v=ST.get(l[0]);W=None
             if re.search(r'no text change|nothing to change',l[2]):W='the edit says itself that no text changes'
             elif OPT.search(l[2]) and (v is None or all(v)):
-                own_=SXF.get(l[0]);W='not needed: '+('all %d edits of this address in sources are proved by compile without it'%len(v) if v else 'no source has an open edit of this address')
+                own_=SXF.get(l[0]);W='not needed or already declared behind a switch: '+('all %d edits of this address in sources are proved by compile without it'%len(v) if v else 'no source has an open edit of this address')
             if W and (x is not None or 'NEW FILE' in l[2] or 'no edit gives' in l[2]):ok.append(l);L.append((f,l[0],l[1],md(l[2]),'done',W))
             else:nl+=1
-        if ok:A.append((f,'as in ready/',','.join(dict.fromkeys(l[0] for l in ok)),nl,'only declarations that no row needs',md(x) if x is not None else '-'));n['headers']+=1
+        if ok:A.append((f,'as in ready/',','.join(dict.fromkeys(l[0] for l in ok)),nl,'only declarations; every row of the address is proved',('*' if x is not None else '-')));n['headers']+=1
+    for f,b in B_.items():                                                      # for the next run: the text the changes stand on
+        r=ready(f)
+        if r is None:continue
+        if b['pre']==md(r):b['pretext']=r
+        else:
+            x_,o_,g_=current(f)
+            if o_:b.update(text=x_,pre=md(r),pretext=r,origin=o_)
+    pickle.dump(B_,open(BEST+'.n','wb'));os.replace(BEST+'.n',BEST)
     Q.tsv(ORD+'AUTO.tsv',A);Q.tsv(ORD+'AUTO_LINES.tsv',L);Q.tsv(ORD+'AUTO_FLAGS.tsv',FLG);Q.tsv(ORD+'AUTO_THIN.tsv',TH);print('AUTO: %d files %s; lines done %d, open %d; flags %d, new thin rows %d'%(len(A)-1,dict(n),sum(l[4]=='done' for l in L),sum(l[4]=='open' for l in L),len(FLG)-1,len(TH)-1))
 LGT=pickle.load(open(BD+'log_t.pkl','rb')) if os.path.exists(BD+'log_t.pkl') else {}
 if __name__=='__main__':main()

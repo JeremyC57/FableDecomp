@@ -48,6 +48,9 @@ def main(k,d,tree=None):
     A={l.split('\t')[2] for l in open(ORD+'KIT_ITEMS.tsv').read().split('\n') if l.startswith(k+'\t')}
     for g,x in KITNOTE:
         if A&set(g.split()):print('NOTE\t%s\t%s'%(','.join(sorted(A&set(g.split()))),x))
+    if any(p and p.endswith('.cpp') and 'C3DVector.h"' in rd(p) for p in(source(k,f) for f,h in F[k] if not h.startswith('joins'))):print('NOTE\t-\tpacking trap: a header that brings C3DVector.h in above a row\'s own pack(1) include moves members silently: #define FABLE_RETAIL_C3DVECTOR_PACKED first')
+    for g,x in KITNOTE2:
+        if k.startswith(g):print('NOTE\t-\t'+x)
     for l in open(ORD+'NOHOME.tsv').read().split('\n')[1:]:
         if l[:8] in A:print('READ\t'+l)
     H=[l.split('\t') for l in open(ORD+'HOW_KIT.tsv').read().split('\n')[1:] if l.startswith(k+'\t')]

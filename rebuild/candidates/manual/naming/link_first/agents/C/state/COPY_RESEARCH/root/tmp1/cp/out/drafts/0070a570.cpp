@@ -22,6 +22,7 @@
 #define FABLE_RETAIL_STLP_LIST
 #define FABLE_RETAIL_STLP_VECTOR
 #define FABLE_RETAIL_STLP_MAP
+#define FABLE_RETAIL_STLP_TREE_FIND_MEMBER_TEMPLATE_DECL   // _Rb_tree::find is a member template (owner decision D1), called: 0x0070A860
 #define FABLE_RETAIL_STLP_VECTOR_COPY_DECL_ONLY        // 0x005BB346
 #define FABLE_RETAIL_STLP_VECTOR_OVERFLOW_DECL_ONLY    // 0x0070B240
 #define FABLE_RETAIL_STLP_VECTOR_ERASE_RANGE_OUTOFLINE // 0x0070B150
@@ -41,7 +42,6 @@ inline CEngineTextureDecal::CEngineTextureDecal(long original_texture, long deca
 }
 
 typedef std::_Rb_tree<long, std::pair<const long, CEngineTextureDecal>, std::_Select1st<std::pair<const long, CEngineTextureDecal> >, std::less<long>, std::allocator<std::pair<const long, CEngineTextureDecal> > > CEngineTextureDecalTree;
-extern template CEngineTextureDecalTree::iterator CEngineTextureDecalTree::find(const long&);   // 0x0070A860
 extern template void std::vector<CCompositeBlendDesc>::push_back(const CCompositeBlendDesc&);   // 0x006CB010
 
 const std::vector<CEngineTextureDecal>& CTCTextureDecal::PeekEngineDecals()

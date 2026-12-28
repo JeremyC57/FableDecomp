@@ -68,6 +68,7 @@
 #define FABLE_RETAIL_STLP_FIND_RANDOM_DISPATCH
 #define FABLE_RETAIL_STLP_SORT_FASTCALL
 #define FABLE_RETAIL_STLP_VECTOR_C
+// Inline-budget: FABLE_STLP_OUTOFLINE_UNINIT_FILL_N (shared header, noinline) -- _M_insert_overflow 0x008092D0 calls the fill; without it the copy differs.
 #define FABLE_STLP_OUTOFLINE_UNINIT_FILL_N                             // 0x00806C80 is __fastcall
 #define FABLE_RETAIL_C2DBOXI_RADIUS_INITIALIZERS
 #define FABLE_RETAIL_CTCGRAPHICAPPEARANCE_FOCAL

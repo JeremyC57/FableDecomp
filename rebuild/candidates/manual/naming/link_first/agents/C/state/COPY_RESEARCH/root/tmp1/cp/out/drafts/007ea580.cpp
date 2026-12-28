@@ -30,7 +30,7 @@
 #define FABLE_RETAIL_CTCPHYSICSBASE
 #define FABLE_RETAIL_CTCPHYSICSBASE_INTERPOLATED_POSITION
 #define FABLE_RETAIL_CTCPHYSICSBASE_INTERPOLATED_POSITION_BODY
-#define FABLE_STLP_OUTOFLINE_UNINIT_COPY                                 // 0x007EA880, __fastcall and out of line in retail
+// Inline-budget: FABLE_STLP_OUTOFLINE_UNINIT_FILL_N (shared header, noinline) -- _M_insert_overflow 0x007EAA40 calls the fill; without it the copy differs.
 #define FABLE_STLP_OUTOFLINE_UNINIT_FILL_N                               // 0x007EA8C0
 #include "fable_string.h"
 #include "stlport/fable_containers.h"

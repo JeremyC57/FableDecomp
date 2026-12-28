@@ -68,7 +68,7 @@ def apply_(t,M,K,con,acc,fn):
         short={k for k in M if len(k)<=2};rx=re.compile(r'\b(%s)\b'%'|'.join(map(re.escape,sorted(M,key=len,reverse=True))))
         for i,l in enumerate(L):
             if re.match(r'\s*#\s*(include|define|if|elif|ifdef|ifndef|undef)',l) or l.startswith('// Leaf:') :continue
-            code=len(re.split(r'//',l)[0]);L[i]=rx.sub(lambda m:M[m[0]] if m[0] not in short or m.start()<code else m[0],l)
+            code=len(re.split(r'//',l)[0]);old_=re.search(r'\b[Ww]as\b|formerly|before\)|replaced',l[code:]);L[i]=rx.sub(lambda m:M[m[0]] if m.start()<code or m[0] not in short and not old_ else m[0],l)
     t='\n'.join(L)
     for c_,k in K.items():
         old='struct' if k=='class' else 'class'

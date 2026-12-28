@@ -30,12 +30,7 @@ namespace std {
 typedef pair<const EHeroExperienceStatCategory, float> CHeroStatIncreaseValue;
 typedef _Rb_tree<EHeroExperienceStatCategory, CHeroStatIncreaseValue, _Select1st<CHeroStatIncreaseValue>, less<EHeroExperienceStatCategory>, allocator<CHeroStatIncreaseValue> > CHeroStatIncreaseTree;
 template<>
-#ifdef _MSC_VER
-__declspec(noinline)
-#else
-inline
-#endif
-void CHeroStatIncreaseTree::_M_erase(_Rb_tree_node<CHeroStatIncreaseValue>* x)
+inline void CHeroStatIncreaseTree::_M_erase(_Rb_tree_node<CHeroStatIncreaseValue>* x)
 {
     while (x != 0) {
         _M_erase(static_cast<_Rb_tree_node<CHeroStatIncreaseValue>*>(x->_M_right));
