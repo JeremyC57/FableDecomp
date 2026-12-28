@@ -1,0 +1,6 @@
+0081e960	?GetScriptedMapBrush@CMap@@QAEAAVCScriptedMapBrush@@ABVCCharString@@@Z
+0081e9c0	?PeekScriptedMapBrush@CMap@@QBEABVCScriptedMapBrush@@J@Z
+0081e9f0	?PeekScriptedMapBrush@CMap@@QBEABVCScriptedMapBrush@@ABVCCharString@@@Z
+008203a0	?ApplyScriptedMapBrushUpdate@CMap@@IAEXMABVCScriptedMapBrush@@@Z
+004fe510	?ApplyScriptedMapBrush@CWorldMap@@QAEXABVCCharString@@_N@Z
+00820c90	?ApplyAllScriptedMapBrushes@CMap@@QAEXXZ

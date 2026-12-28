@@ -1,0 +1,13 @@
+orphan check: 9 symbols to census (--symbols)
+orphan check: 45053 landed candidate objects
+orphan check: preprocessor cache 29018 hits, 20451 preprocessed, 25 hits repeated in full, 0 differ
+orphan check: symbol cache 45035 hits (4416 of them thin rows read from their unit), 18 compiled ($S/orphan_cache)
+  ??1CSlider@NUISystem@@UAE@XZ: 1 landed objects define or reference it, 1 not cleared
+  ??_ECSlider@NUISystem@@W3AEPAXI@Z: 1 landed objects define or reference it, 1 not cleared
+  ??_ECSlider@NUISystem@@WBI@AEPAXI@Z: 1 landed objects define or reference it, 1 not cleared
+  ??_G?$list@V?$CCountedPointer@VCAction@NUISystem@@@@V?$allocator@V?$CCountedPointer@VCAction@NUISystem@@@@@std@@@std@@QAEPAXI@Z: 18 landed objects define or reference it, 18 not cleared
+  ??_GCSlider@NUISystem@@UAEPAXI@Z: 1 landed objects define or reference it, 1 not cleared
+  ?AddActionOnInactive@CList@NUISystem@@UAEXAAV?$CCountedPointer@VCAction@NUISystem@@@@@Z: 13 landed objects define or reference it, 13 not cleared
+  ?AddActionOnSelected@CList@NUISystem@@UAEXAAV?$CCountedPointer@VCAction@NUISystem@@@@@Z: 13 landed objects define or reference it, 13 not cleared
+  ?DeregisterAttackedCombatant@CCombatManager@@AAEXAAVCThingCreatureBase@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?clear@?$_List_base@V?$CCountedPointer@VCAction@NUISystem@@@@V?$allocator@V?$CCountedPointer@VCAction@NUISystem@@@@@std@@@std@@QAEXXZ: 37 landed objects define or reference it, 37 not cleared

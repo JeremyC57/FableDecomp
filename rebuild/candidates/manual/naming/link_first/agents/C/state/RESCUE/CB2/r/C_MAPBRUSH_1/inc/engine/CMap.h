@@ -256,14 +256,15 @@ public:
     CScriptedMapBrush& CreateScriptedMapBrush(const CScriptedMapBrushInit&);
 #ifdef FABLE_RETAIL_CMAP_SCRIPTEDMAPBRUSHES
     // Opt-in (rows 0x0081E960, 0x008203A0, 0x00820AB0, 0x00820B80): the scripted map brush functions, names and access of the PDBs. Declarations only, no layout change.
-    const CScriptedMapBrush& PeekScriptedMapBrush(long brush_no) const;
+    const CScriptedMapBrush& PeekScriptedMapBrush(long no) const;
     const CScriptedMapBrush& PeekScriptedMapBrush(const CCharString& name) const;
-    CScriptedMapBrush& GetScriptedMapBrush(long brush_no);
+    CScriptedMapBrush& GetScriptedMapBrush(long no);
     CScriptedMapBrush& GetScriptedMapBrush(const CCharString& name);     // 0x0081E960
-    void ApplyScriptedMapBrush(const CCharString& name, bool over_time); // 0x00820B80
+    void ApplyAllScriptedMapBrushes();                                   // 0x00820C90
+    void ApplyScriptedMapBrush(const CCharString& name, bool use_script_time); // 0x00820B80
 protected:
     void UpdateScriptedMapBrushes();                                     // 0x00820AB0
-    void ApplyScriptedMapBrushUpdate(float amount, const CScriptedMapBrush& brush);   // 0x008203A0
+    void ApplyScriptedMapBrushUpdate(float interpolate, const CScriptedMapBrush& brush);   // 0x008203A0
 public:
 #endif
     bool IsPassableAt(const C2DCoordI&)const;

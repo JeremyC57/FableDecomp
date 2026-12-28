@@ -1,0 +1,24 @@
+## 005faba0 obj_old
+GATE2 OK
+## 005faba0 obj
+GATE2 OK
+## 005fbaa0 obj_old
+GATE2 OK
+## 005fbaa0 obj
+GATE2 OK
+## 005fe840 obj_old
+GATE2 OK
+## 005fe840 obj
+GATE2 OK
+## 00603000 obj_old
+GATE2 OK
+## 00603000 obj
+GATE2 OK
+## 00428b10 obj_old
+GATE2 OK
+## 00428b10 obj
+GATE2 OK
+## 005b3440 obj_old
+GATE2 OK
+## 005b3440 obj
+GATE2 OK

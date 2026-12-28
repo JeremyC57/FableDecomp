@@ -313,6 +313,9 @@ MAY = ('00c69870', '00c69880', '00c698d0', '00c6a280', '00c75530',   # EXTRA_RUL
        '00933280',   # CTCVillage::SetGuardWarningHero: FableWin.pdb has its line in tc_village.hpp 246 (C_ALIVESLOT_1)
        '006aeb10',   # C_GETSUBDEF_1: header function, FableWin.pdb lib_definition_string.hpp 86
        '00c5dfe0', '00c5e0c0', '00c5e130', '00c5e1c0', '00c5ed80',   # C_SALOUTKS_1: written in the class; CODAApi.lib and CODAApiDbg.lib SalOutputKS.obj hold it pick-any, the .cpp functions strong
+       '0070b800', '0070b990',   # C_SHARED_2A: compiler-generated in both PDBs' type records; the object of 0x0070E710 writes them in Fable.exe's order (R1)
+       '00b43720', '00b43870', '00b439c0',   # C_WEATHER_1: engine_world_map_inline.hpp lines 163-190, 195-222, 228-262 in FableWin.pdb
+       '005b3440',   # C_MAPPOS_1: lib_definition_string.hpp line 78 in FableWin.pdb
        '004aaee0',   # CScriptThing::MsgGetThingsKilled, inline at 0x00EF5272 (account C)
        '0083fbc0', '00841e90',   # kit B_LHNET_2: LHHttpHeaders::Reset, inline in 0x0083FF80 and 0x008405F0; the LAddress constructor, inline at 0x008F8A92 and 0x0090AF00
        '00af6690',   # CComponentInstance::operator=, inline in 0x00AF6D90, 0x00AF6E10 and 0x00AF6ED0 (kit B_ATEXIT_1)

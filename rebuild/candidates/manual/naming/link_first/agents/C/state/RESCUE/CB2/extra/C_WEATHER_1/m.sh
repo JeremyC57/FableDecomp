@@ -1,0 +1,4 @@
+# m.sh SRC FLAGS.. : one file against all CEngineMap rows
+S=/tmp/claude-0/s/912842151751/scratchpad; L=$S/lanes/CB2; R=$L/r/C_WEATHER_1; . $L/e.sh; S=/tmp/claude-0/s/912842151751/scratchpad; L=$S/lanes/CB2; cd $S/wt_cb2_h; f=$1; shift; o=$R/v/a/m$$.obj
+timeout 200 python3 -I tools/decomp_pipeline/linux_lane/lane_tools/c32x/fx/cc.py $f $o "$@" -I${INC:-$R/inc3} -I$PWD/rebuild/include </dev/null 2>&1 | grep "error\|warning C4" | head -5
+for p in PeekMapNormal=00b3f5e0 PeekInterpolatedMapNormal=00b3fc40 PeekHasWaterFast=00b40260 PeekWaterType=00b40670 PeekWaterDepth=00b40bd0 PeekHasWater=00b412a0 PeekInterpolatedWaterHeight=00b41770 PeekWaterHeight=00b41a80 PeekInterpolatedWaterDepth=00b41c30 PeekThemeId=00b43720 PeekThemeBlend=00b43870 PeekLandscapeHeight=00b439c0; do python3 $L/tools/bcmp.py $o "^\?${p%=*}@CEngineMap=${p#*=}" 2>&1 | tail -1 | cut -c1-110; done; rm -f $o

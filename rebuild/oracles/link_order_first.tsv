@@ -4315,9 +4315,6 @@ row_object	must_stand_before	function	behaviour_of_the_copy	name_used
 00429b72	0054b360	??1?$CCountedPointer@VCAction@NUISystem@@@@QAE@XZ	same	True
 00429b72	0054b4b0	??1?$CCountedPointer@VCAction@NUISystem@@@@QAE@XZ	same	True
 00429b72	0054c050	??1?$CCountedPointer@VCAction@NUISystem@@@@QAE@XZ	same	True
-00429b72	0054c140	??1?$CCountedPointer@VCAction@NUISystem@@@@QAE@XZ	same	True
-00429b72	0054c150	??1?$CCountedPointer@VCAction@NUISystem@@@@QAE@XZ	same	True
-00429b72	0054c1b0	??1?$CCountedPointer@VCAction@NUISystem@@@@QAE@XZ	same	True
 00429b72	0054ded0	??1?$CCountedPointer@VCAction@NUISystem@@@@QAE@XZ	same	True
 00429b72	0054df50	??1?$CCountedPointer@VCAction@NUISystem@@@@QAE@XZ	same	True
 00429b72	0054e0b0	??1?$CCountedPointer@VCAction@NUISystem@@@@QAE@XZ	same	True
@@ -9791,7 +9788,7 @@ row_object	must_stand_before	function	behaviour_of_the_copy	name_used
 0065654a	00871430	??$PeekTC@$$CBVCTCCombat@@@CThing@@QBE_NPAPBVCTCCombat@@@Z	same	False
 006565e0	0068dd00	??$PeekTC@$$CBVCTCActionUseBase@@@CThing@@QBE_NPAPBVCTCActionUseBase@@@Z	same	False
 006557a0	00655d28	??$SetDynamicCast@$$CBVCDefClassBase@@@?$CDefPointer@$$CBVCDoorDef@@@@QAEXABV?$CDefPointer@$$CBVCDefClassBase@@@@@Z	same	False
-00654eb6	00656837	??4?$pair@VC3DVector@@VCCharString@@@std@@QAEAAU01@ABU01@@Z	same	True
+00655828	00656837	??4?$pair@VC3DVector@@VCCharString@@@std@@QAEAAU01@ABU01@@Z	same	True
 00655828	00656837	??$__copy@PAU?$pair@VC3DVector@@VCCharString@@@std@@PAU12@H@std@@YIPAU?$pair@VC3DVector@@VCCharString@@@0@PAU10@00ABUrandom_access_iterator_tag@0@PAH@Z	same	True
 00654af5	007ca630	??$IS_THING_ALIVE@PAVCThingObject@@@@YI_NABQAVCThingObject@@@Z	same	True
 006548a5	0079c880	??_G?$CIntelligentPointer@VCParticleEmitter@NParticleEngine@@@@UAEPAXI@Z	same	False

@@ -1,0 +1,7 @@
+selection	2	2	same
+size	45	45	same
+value	0	0	same
+bytes	1653d797ccb8b93708b1fe741d0fccecf5a83907	1653d797ccb8b93708b1fe741d0fccecf5a83907	same
+relocs	1	1	same
+  reloc	+15	type 20	??4?$pair@VC3DVector@@VCCharString@@@std@@QAEAAU01@ABU01@@Z
+IDENTICAL

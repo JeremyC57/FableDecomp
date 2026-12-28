@@ -1,0 +1,5 @@
+action	symbol	target	witness	note
+delete	?DeregisterAttackedCombatant@CCombatManager@@QAEXPAVCThingCreatureBase@@@Z	006ed8c0	006ed510	respell_batch C_ONEFILE_1: every binder of this spelling is respelt (006ed510,006ed8c0,006ed9e0)
+add	??_G?$list@V?$CCountedPointer@VCAction@NUISystem@@@@V?$allocator@V?$CCountedPointer@VCAction@NUISystem@@@@@std@@@std@@QAEPAXI@Z	005359a0	005359a0	respell_batch C_ONEFILE_1: the PDB spelling, bound by 005359a0
+add	??_GCSlider@NUISystem@@UAEPAXI@Z	0054c1b0	0054c1b0	respell_batch C_ONEFILE_1: the PDB spelling, bound by 0054c1b0
+add	?DeregisterAttackedCombatant@CCombatManager@@AAEXAAVCThingCreatureBase@@@Z	006ed8c0	006ed510	respell_batch C_ONEFILE_1: the PDB spelling, bound by 006ed510

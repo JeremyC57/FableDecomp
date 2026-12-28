@@ -1,0 +1,10 @@
+addr       parity           behav  name
+00617ca0   RELOCATION_MATCH PASS   list<const CThing*>, CThingFilter_HasTC>
+
+WINS: 1
+  00617ca0 RELOCATION_MATCH CThingSearchTools::??$GetAllThings@VCThing@@V?$list@PBVCThing@@V?$allocator@PBVCThing@@@std@@@std@@VCThingFilter_HasTC@@@CThingSearchTools@@QBEXABVCThingFilter_HasTC@@AAV?$list@PBVCThing@@V?$allocator@PBVCThing@@@std@@@std@@@Z
+addr       parity           behav  name
+00618e60   RELOCATION_MATCH PASS   list<const CThing*>, CThingFilter_HasTCOfLeafType<CTCActionUseScriptedHook>>
+
+WINS: 1
+  00618e60 RELOCATION_MATCH CThingSearchTools::??$GetAllThings@VCThing@@V?$list@PBVCThing@@V?$allocator@PBVCThing@@@std@@@std@@V?$CThingFilter_HasTCOfLeafType@VCTCActionUseScriptedHook@@@@@CThingSearchTools@@QBEXABV?$CThingFilter_HasTCOfLeafType@VCTCActionUseScriptedHook@@@@AAV?$list@PBVCThing@@V?$allocator@PBVCThing@@@std@@@std@@@Z

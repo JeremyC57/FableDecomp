@@ -2,7 +2,7 @@
 // Leaf: ??R?$CThingFilter_HasTCOfLeafType@VCTCActionUseScriptedHook@@@@QBE_NAAVCThing@@@Z
 // Flags: none
 // Retail 0x00518DC0, 181 bytes (then int3 padding), `ret 4` (thiscall; the filter `this` is unused).
-// Identity: Ego_r.pdb ??R?$CThingFilter_HasTCOfLeafType@VCTCActionUseScriptedHook@@@@QBE_NAAVCThing@@@Z. Parameter and local: Ego_d.pdb (debug
+// Name: Ego_r.pdb, FableWin.pdb and Ego_d.pdb ??R?$CThingFilter_HasTCOfLeafType@VCTCActionUseScriptedHook@@@@QBE_NAAVCThing@@@Z. Parameter and local: Ego_d.pdb (debug
 //   length 40): this, test_thing, ptc_type. Ego_d C13 line table (486..493): 488 the GetTCOfLeafType test (19 bytes), 490 `return true;`
 //   (4 bytes: mov al,1 + jmp), 492 `return false;` (2 bytes) -- the if / return form below.
 #define FABLE_RETAIL_CCHARSTRING_FORCEINLINE_TEXT_EQ
@@ -14,7 +14,7 @@
 #define FABLE_RETAIL_CTHING
 #define FABLE_RETAIL_CTHING_GETTC_EXPANDED
 #define FABLE_RETAIL_CTHING_HASTC_FORCEINLINE
-#define FABLE_RETAIL_CTHING_GETTCOFLEAFTYPE
+#define FABLE_RETAIL_CTHING_GETTCOFLEAFTYPE_HASTC
 #define FABLE_RETAIL_CINTELLIGENTPOINTER
 #define FABLE_RETAIL_CTCACTIONUSESCRIPTEDHOOK_STATCLASSTYPENAME
 #include "fable_string.h"

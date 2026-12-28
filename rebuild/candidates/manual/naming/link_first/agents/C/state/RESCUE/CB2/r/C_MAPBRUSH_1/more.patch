@@ -1,0 +1,119 @@
+diff --git a/rebuild/include/engine/CHeightMap.h b/rebuild/include/engine/CHeightMap.h
+index 03500da..f6c523b 100644
+--- a/rebuild/include/engine/CHeightMap.h
++++ b/rebuild/include/engine/CHeightMap.h
+@@ -15,6 +15,10 @@
+ 
+ class CWorld;
+ class CMap;
++#ifdef FABLE_RETAIL_CHEIGHTMAP_SETSIZEZAT_INLINE
++extern const float g_maxSize_012724c0;            // 0x012724C0 (2048.0f)
++extern const float DELTA_NOTIONAL_ZERO;           // 0x0129BA3C (1e-4f)
++#endif
+ 
+ class CHeightMap : public CBaseClassNonCopyable {
+ public:
+@@ -53,8 +57,23 @@ private:
+     // Nested opt-in (kit NE3_POOL_1, rows 0x00825440 SetSizeZAt, 0x008201D0 CMap::SetGroundSizeZAt): Ego_r.pdb / FableWin.pdb
+     // ?SetSizeZAt@CHeightMap@@AAEXABVC2DCoordI@@M@Z (private; CMap calls it, so CMap is a friend as below). Declaration only.
+     friend class CMap;
++#ifdef FABLE_RETAIL_CHEIGHTMAP_SETSIZEZAT_INLINE
++    // Opt-in (row 0x008203A0 CMap::ApplyScriptedMapBrushUpdate expands it twice; its own copy is 0x00825440).
++    void SetSizeZAt(const C2DCoordI& pos, float size)
++    {
++        float value;
++        if (size < 0.0f) {
++            value = 0.0f;
++        } else {
++            float limit = g_maxSize_012724c0 - DELTA_NOTIONAL_ZERO;
++            value = size > limit ? limit : size;
++        }
++        Cells[(SizeY - pos.Y) * (SizeX + 1) + pos.X].Height = value;
++    }
++#else
+     void SetSizeZAt(const C2DCoordI& pos, float size);          // 0x00825440
+ #endif
++#endif
+ #ifdef FABLE_RETAIL_CHEIGHTMAP_GETCELL
+     // Chunk Q28 (row 0x008F70F0, whose TU holds the real body of CMap::ZeroAllUnusedThemePaletteEntries 0x008F6FC0): FableWin.pdb
+     // ?GetCell@CHeightMap@@QAEAAVCHeightMapCell@@ABVC2DCoordI@@@Z (public; no out-of-line copy in Ego_r.pdb or Fable.exe: 0x008F6FC0
+diff --git a/rebuild/include/engine/CMap.h b/rebuild/include/engine/CMap.h
+index e845dce..8aa0b5b 100644
+--- a/rebuild/include/engine/CMap.h
++++ b/rebuild/include/engine/CMap.h
+@@ -120,7 +120,11 @@ protected:
+     void Clear();                                                        // 0x0081E7E0
+     class CScriptedMapBrushUpdateArea {
+     public:
++#ifdef FABLE_RETAIL_CMAP_SCRIPTEDMAPBRUSHES
++        CScriptedMapBrushUpdateArea(float timer, const CCharString& name) : Timer(timer), Name(name) {}
++#else
+         CScriptedMapBrushUpdateArea(float timer, const CCharString& name);
++#endif
+         float Timer;                                                     // +0x00
+         CCharString Name;                                                // +0x04
+     };
+@@ -250,6 +254,19 @@ public:
+     static long FABLE_FASTCALL HeightMapUnitToGameMapUnit(long height_map_unit) { return height_map_unit / 4; }
+ #endif
+     CScriptedMapBrush& CreateScriptedMapBrush(const CScriptedMapBrushInit&);
++#ifdef FABLE_RETAIL_CMAP_SCRIPTEDMAPBRUSHES
++    // Opt-in (rows 0x0081E960, 0x008203A0, 0x00820AB0, 0x00820B80): the scripted map brush functions, names and access of the PDBs. Declarations only, no layout change.
++    const CScriptedMapBrush& PeekScriptedMapBrush(long no) const;
++    const CScriptedMapBrush& PeekScriptedMapBrush(const CCharString& name) const;
++    CScriptedMapBrush& GetScriptedMapBrush(long no);
++    CScriptedMapBrush& GetScriptedMapBrush(const CCharString& name);     // 0x0081E960
++    void ApplyAllScriptedMapBrushes();                                   // 0x00820C90
++    void ApplyScriptedMapBrush(const CCharString& name, bool use_script_time); // 0x00820B80
++protected:
++    void UpdateScriptedMapBrushes();                                     // 0x00820AB0
++    void ApplyScriptedMapBrushUpdate(float interpolate, const CScriptedMapBrush& brush);   // 0x008203A0
++public:
++#endif
+     bool IsPassableAt(const C2DCoordI&)const;
+     bool IsPrefNavAt(const C2DCoordI&)const;
+ #ifdef FABLE_RETAIL_CMAP_HEIGHTAREACHANGED
+diff --git a/rebuild/include/engine/CScriptedMapBrush.h b/rebuild/include/engine/CScriptedMapBrush.h
+index 9a591ad..9d8535a 100644
+--- a/rebuild/include/engine/CScriptedMapBrush.h
++++ b/rebuild/include/engine/CScriptedMapBrush.h
+@@ -73,6 +73,13 @@ public:
+     void SetThingToMove(unsigned __int64,const C3DVector&,const C3DAngles&);
+     void SetThingToDelete(unsigned __int64);
+     void SetThingToAdd(unsigned __int64);
++#ifdef FABLE_RETAIL_CSCRIPTEDMAPBRUSH_GETTERS
++    // Opt-in (rows 0x008203A0, 0x00820AB0, 0x00820B80): names of the PDBs, public. GetCreationTime has no address of its own in Fable.exe.
++    const C2DBoxI& GetGameArea() const;                         // 0x0082E280
++    float GetGameHeight(long,long) const;                       // 0x0082E290
++    unsigned long GetTheme(long,long,unsigned long) const;      // 0x0082E330
++    float GetCreationTime() const { return CreationTimeSeconds; }
++#endif
+ #ifdef FABLE_RETAIL_CSCRIPTEDMAPBRUSH_GETNAME
+     // Opt-in (row 0x004FF900 CWorldMap::RegisterScriptedMapBrush): Ego_r.pdb ?GetName@CScriptedMapBrush@@QBEABVCCharString@@XZ, out of line in retail
+     // (0x0082E250). Declaration only: no layout change.
+diff --git a/rebuild/include/engine/CWorldMap.h b/rebuild/include/engine/CWorldMap.h
+index 5b0e2a9..1372e6b 100644
+--- a/rebuild/include/engine/CWorldMap.h
++++ b/rebuild/include/engine/CWorldMap.h
+@@ -37,6 +37,10 @@ class CStaticMapGenerationVisibiilityInfo;
+ #endif
+ class CWorldMap : public CBaseClassNonCopyable, public CIDrawWorldMap {
+ public:
++#ifdef FABLE_RETAIL_CWORLDMAP_LOCALAREATOWORLDAREA
++    // Opt-in (row 0x008203A0): ?ConvertLocalMapAreaToWorldArea@CWorldMap@@QBE?AVC2DBoxI@@JABV2@@Z of the PDBs. Declaration only.
++    C2DBoxI ConvertLocalMapAreaToWorldArea(long map_number, const C2DBoxI& area) const;   // 0x004FC560
++#endif
+ #ifdef FABLE_RETAIL_MINIMAP_THEME_GRID_PASS31
+     // FableWin 01C83300 and the call at 00642B3F both take the three-component position.
+     C3DVector ConvertLocalCoordsToWorldMapCoords(long map, const C3DVector& pos) const;
+@@ -46,6 +50,10 @@ public:
+     // 0x00820F80. Declaration only: no layout change.
+     void RegisterScriptedMapBrush(long map, const class CScriptedMapBrush& brush);   // 0x004FF900
+ #endif
++#ifdef FABLE_RETAIL_CWORLDMAP_APPLYSCRIPTEDMAPBRUSH
++    // Opt-in (rows 0x004FE510, 0x0088F480): ?ApplyScriptedMapBrush@CWorldMap@@QAEXABVCCharString@@_N@Z in Ego_r.pdb and FableWin.pdb. Declaration only.
++    void ApplyScriptedMapBrush(const CCharString& name, bool use_script_time);     // 0x004FE510
++#endif
+ #ifdef FABLE_RETAIL_CWORLDMAP_DEREGISTERSCRIPTEDMAPBRUSH
+     // Opt-in (row 0x00820E20): ?DeregisterScriptedMapBrush@CWorldMap@@QAEXABVCScriptedMapBrush@@@Z in Ego_r.pdb, Ego_d.pdb and FableWin.pdb.
+     void DeregisterScriptedMapBrush(const class CScriptedMapBrush& brush);         // 0x004FE5B0

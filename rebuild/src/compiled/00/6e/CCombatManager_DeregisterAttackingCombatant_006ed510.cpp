@@ -253,7 +253,7 @@ public:
                     // 0x006E8600
     void CreatureUnsheathWeapon(CThingCreatureBase& creature, EUnsheatheWeaponType weapon);        // 0x006EBDD0
     private: void UpdateAttackingCombatantsList(CCombatantInfo& info, bool force); public:         // 0x006ED030
-    void DeregisterAttackedCombatant(CThingCreatureBase* attacked);               // 0x006ED8C0
+    private: void DeregisterAttackedCombatant(CThingCreatureBase& attacked); public:   // 0x006ED8C0 (Ego_r.pdb + FableWin.pdb, private)
     private: void DeregisterAttackingCombatant(CThingCreatureBase& attacker); public:   // Ego_r.pdb 0x00716DB0 + FableWin.pdb 0x024145F0 (private, by reference)
 };
 
@@ -273,7 +273,7 @@ void CCombatManager::DeregisterAttackingCombatant(CThingCreatureBase& attacker)
     TraceDeregister(&attacker, GDefStringTable.GetString((info.AttackerInfo.Attacked->GetDefName()).m_index), attackedInfo);
     attackedInfo.DefenderInfo.Attackers.erase(attacker.GetUID());
     if (attackedInfo.DefenderInfo.Attackers.size() == 0) {
-        DeregisterAttackedCombatant(attacked);
+        DeregisterAttackedCombatant(*attacked);
     } else {
         CombatTrace("deregistered guy but defender is still has " + GFIntToCharString(attackedInfo.DefenderInfo.Attackers.size()) +
                     " attackers");

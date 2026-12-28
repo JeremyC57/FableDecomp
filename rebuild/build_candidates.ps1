@@ -50261,7 +50261,8 @@ $catalog = @(
         Module = 'NUISystem::CSlider'
         Source = '00/54/NUISystemCSlider_scalardeletingdestructor_0054c1b0.cpp'
         TestSource = '00/54/NUISystemCSlider_scalardeletingdestructor_0054c1b0_test.cpp'
-        PassPattern = 'CLandscapeBackgroundPatch_0054c1b0_TEST PASS'
+        CompilerFlags = '/O2 /Oy /W3 /Gr'
+        PassPattern = '0054c1b0_TEST PASS'
     }
     [pscustomobject]@{
         Address = '0054e580'
@@ -169337,7 +169338,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '005356a0'
-        Module = 'CRetailList_CountedPointer'
+        Module = 'std::_List_base<CCountedPointer<NUISystem::CAction> >'
         Source = '00/53/CRetailListCountedPointer_clear_005356a0.cpp'
         TestSource = '00/53/CRetailListCountedPointer_clear_005356a0_test.cpp'
         PassPattern = '005356a0_TEST PASS'
@@ -383364,6 +383365,7 @@ $catalog = @(
         Module = 'NUISystem::CSlider'
         Source = '00/54/NUISystemCSlider_vectordeletingdestructor_0054c140.cpp'
         TestSource = '00/54/NUISystemCSlider_vectordeletingdestructor_0054c140_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /Gr'
         PassPattern = '0054c140_TEST PASS'
     }
     [pscustomobject]@{
@@ -383371,6 +383373,7 @@ $catalog = @(
         Module = 'NUISystem::CSlider'
         Source = '00/54/NUISystemCSlider_vectordeletingdestructor_0054c150.cpp'
         TestSource = '00/54/NUISystemCSlider_vectordeletingdestructor_0054c150_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /Gr'
         PassPattern = '0054c150_TEST PASS'
     }
     [pscustomobject]@{

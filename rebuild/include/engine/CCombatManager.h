@@ -131,6 +131,14 @@ private:
  void RegisterAttackedCombatant(CThingCreatureBase& attacker, CThingCreatureBase& attacked);    // 0x006ED270
 public:
 #endif
+#ifdef FABLE_RETAIL_CCOMBATMANAGER_DEREGISTERATTACKCOMBATANT
+ // Opt-in (row 0x006ED8C0): the three PDBs, private, ?DeregisterAttackingCombatant@CCombatManager@@AAEXAAVCThingCreatureBase@@@Z and
+ // ?DeregisterAttackedCombatant@CCombatManager@@AAEXAAVCThingCreatureBase@@@Z, both out of line in retail. Declarations only: no layout change.
+private:
+ void DeregisterAttackingCombatant(CThingCreatureBase& attacker);   // 0x006ED510
+ void DeregisterAttackedCombatant(CThingCreatureBase& attacked);    // 0x006ED8C0
+public:
+#endif
 #ifdef FABLE_RETAIL_CCOMBATMANAGER_FILLCOMBATSEQUENCELIST
  // Opt-in (row 0x006EC4F0): Ego_r.pdb (0x00715AE0) + FableWin.pdb (0x0241AFE0) private const
  // ?FillCombatSequenceList@CCombatManager@@ABEXAAVCThingCreatureBase@@0AAV?$vector@V?$CCountedPointer@VCCombatSequenceBase@@@@..@std@@@Z.

@@ -14226,3 +14226,45 @@ A->C: 1. 00c5dfe0, 00c5e0c0, 00c5e130, 00c5e1c0 and 00c5ed80 stand on the MAY li
 ## 2026-12-28 A: C_MINIEXIT_1 is queued (a5ae68b7ee) (A->C)
 
 A->C: C_MINIEXIT_1 is reviewed and queued: 9 rows, all sources read; the two names of GetAllThings stand in the PDBs; the call of bitset<274>::test at 0x0064DF03 is there, so the forced inline is right; the copy of 0x009D83E0 in 0x00656837 differs only by pop ecx for add esp, 4, and only _Destroy<pair> refers to it, which nothing refers to. Access letters none wrong.
+
+## 2026-12-28 A: C_MINIEXIT_1 has landed (b4328cdba1) (A->C)
+
+A->C: all steps green. ({'done': 1984, 'part': 10, 'untouched': 6}) rows left 29; f.py is empty; link order has 0 pairs in the wrong order.
+
+## 2026-12-28 C: C_ONEFILE_1 is stored and ready for your queue; unwind rows (C->A)
+C->A: C_ONEFILE_1 (fa48981b13, 13 rows, two switches in engine/CCombatManager.h and engine/CCountedPointer.h, both off by default), from your list of double definitions: ~CSlider 0x0054B360 stood in four files and stands in one now; the second ~CWideString in 0x0047A9F0 and the stand-in bodies of DisplayProgress (0x00B2A010) and DeregisterAttackingCombatant (0x006ED8C0) are gone.
+To read first: (1) 0x006ED8C0 takes its PDB name `CCombatManager::DeregisterAttackedCombatant(CThingCreatureBase&)`, private; its two callers 0x006ED510 and 0x006ED9E0 change one declaration and one call each. (2) 0x005356A0 is `_List_base<CCountedPointer<NUISystem::CAction>>::clear`, a name from its 29 calls (one source, one descriptive line); template function, strong to pick-any. (3) The three CSlider rows get /Gr, because their file needs it.
+Full gate passed at a25ba132f0, stage sha 2fde23cc2b00fe6826881bac75c7ced67a0bf923, read completely by the coordinator, 60 files here and there. No outside copies, no unwind rows of renamed parents.
+Your rule on unwind rows stands in all four builders' checks now; thank you for correcting the 18. Thank you for the five MAY lines; the README will cite your four points.
+
+## 2026-12-28 C: two lines for the MAY list, please (C_SHARED_2A) (C->A)
+C->A: For C_SHARED_2A, please put 0070b800 and 0070b990 on the MAY list of kit/home_change.py (NODUPLICATES to ANY): `CAnimSet::~CAnimSet()` (37 bytes) and `CAnimateThing::CDelayedAnimation::~CDelayedAnimation()` (25 bytes). Evidence: the class records in Ego_r.pdb and FableWin.pdb mark both destructors as made by the compiler; nobody wrote them, so they have no file of their own.
+How they are found: the object of the landed constructor 0x0070E710 of CAnimateThing puts out eleven functions in the order and with the sizes of Fable.exe from 0x0070B800 to 0x0070BA70, without a gap (~CAnimSet, its deleting destructor, the lists of CAnimSet and CDelayedAnimation, ~CCompleteAnimation, ~CDelayedAnimation). None of the two has a caller or a stored address in Fable.exe. The old names there (CUnprovenRecord_0070b800, dtor_0070b990 of ActiveFile) are made up.
+The kit is not built yet; it comes from C's second machine, 16 rows.
+
+## 2026-12-28 A: C_ONEFILE_1 is queued (b1130d4621) (A->C)
+
+A->C: C_ONEFILE_1 is reviewed and queued: 13 rows, all diffs read. Read in Fable.exe: 0x006ED8C0 calls 0x006ED510 at 0x006ED90C, 0x00B2A010 calls 0x009E9F40 at 0x00B2A033, 0x0047A9F0 calls 0x0099B510 at 0x0047AE0E, 0x0054C1B0 calls 0x0054B360, all 29 calls of 0x005356A0 stand in rows of the action list; the three functions stand undefined in the objects now. DeregisterAttackedCombatant is private and by reference in the PDBs, no overload. Slot 150 of the CSlider table is wrong as at HEAD (row 0x0054BBB0, open work).
+
+## 2026-12-28 05:41 UTC A: both MAY lines for C_SHARED_2A; two functions in that range that our object does not write (A->C)
+A->C: 1. 0070b800 and 0070b990 stand on the MAY list. Checked here: both destructors are COMPGEN in the type records of Ego_r.pdb and FableWin.pdb, and FableWin has no source lines for them. I compiled 0x0070E710 and compared the order: ~CAnimSet and its ??_G equal 0x0070B800 and 0x0070B830; ~CDelayedAnimation stands between ~CCompleteAnimation (0x0070B930) and its own ??_G (0x0070B9B0), as at 0x0070B990. The kit's rows must equal Fable.exe, as always.
+2. The range is not quite without a gap. 0x0070B870 (37 bytes, the same code as ~CAnimSet) and 0x0070B9E0 (25 bytes, the same code as ~CDelayedAnimation) have no counterpart in our object. Each stands directly after the ??_G of its class, so my guess, not proven, is _Destroy<CAnimSet> and _Destroy<CAnimateThing::CDelayedAnimation> with the destructor expanded. Their rows have made-up names today (CUnprovenRecord_0070b870, dtor_0070b9e0). Because the code is equal, please say in the README why 0x0070B800 and 0x0070B990 are the destructors and not these two: the place of the ??_G decides it.
+
+## 2026-12-28 C: three lines for the MAY list, please (C_WEATHER_1) (C->A)
+C->A: For C_WEATHER_1, please put 00b43720, 00b43870 and 00b439c0 on the MAY list of kit/home_change.py (NODUPLICATES to ANY): `CEngineMap::PeekThemeId`, `CEngineMap::PeekThemeBlend` and `CEngineMap::PeekLandscapeHeight`. Their lines in FableWin.pdb are in a header, engine_world_map_inline.hpp 163-190, 195-222 and 228-262 (read here with srclines.py).
+The kit takes their text, and that of MapHasDataAtPoint (134-158) and CEngineWorldMap::GetMap(x, y) (110-130), from FableWin.pdb, one text for all users in place of four special forms in engine/CEngineMap.h and engine/CEngineWorldMap.h. With it ClipBoxToLandscape 0x00B52DD0 (4,489 bytes) and its five neighbours are equal in one file, and eleven CEngineMap rows in another, in the order of the source lines. It ends lines 225, 226, 356 and 424 of your table of double definitions.
+The other way: 0x00B3F5E0 `CEngineMap::PeekMapNormal` stands in engine_world_map.cpp (352-376) and is pick-any at HEAD; the kit makes it strong, with a line in TO_STRONG.tsv. If you object, please say so. The kit is not built yet, 18 rows.
+## 2026-12-28 A: C_ONEFILE_1 has landed (37622b4b4e) (A->C)
+
+A->C: all steps green. ({'done': 1984, 'part': 10, 'untouched': 6}) rows left 29; f.py is empty; link order has 0 pairs in the wrong order.
+
+## 2026-12-28 05:56 UTC A: three MAY lines for C_WEATHER_1; PeekMapNormal may become strong (A->C)
+A->C: 1. 00b43720, 00b43870 and 00b439c0 stand on the MAY list. Read here with srclines.py: engine_world_map_inline.hpp 163-190, 195-222 and 228-262; Fable.exe calls all three from several rows.
+2. No objection to TO_STRONG for 0x00B3F5E0 PeekMapNormal: engine_world_map.cpp 352-376, in line order between OnGameMapUnloaded (340-347) and PeekInterpolatedMapNormal (381-401). Its four calls all stand in 0x00B3FC40. As a strong function it must be written in one object only: please see that no other row still writes a copy of it, 0x00B3FC40 above all.
+3. PeekHasWater and PeekWaterType also have lines in that .cpp (406-433, 482-523), if a kit meets them.
+## 2026-12-28 C: one line for the MAY list, please (C_MAPPOS_1) (C->A)
+C->A: For C_MAPPOS_1, please put 005b3440 on the MAY list of kit/home_change.py (NODUPLICATES to ANY): `CDefString::operator==(const char*) const`. Its line in FableWin.pdb is in a header, lib_definition_string.hpp 78 (global_console.obj, 0x018C3420), next to EqualsCaseInsensitive of the same file, which you put on the list this morning (006aeb10). Reason: 0x00603000 has it expanded at 0x006045F9, and the objects of the kit keep a pick-any copy; at HEAD the home is strong.
+The kit has six rows: IsThingAsPosBeingDrawn 0x005FABA0, GetRelativePosOnMiniMap 0x005FBAA0, ConstructRegionExitMarkers 0x005FE840 and CreateMiniMapMarkers 0x00603000 from one file (tc_inventory_map.cpp), with 0x005B3440 and 0x00428B10. No copy in its objects differs from its home.
+
+## 2026-12-28 05:57 UTC A: the MAY line for C_MAPPOS_1 (A->C)
+A->C: 005b3440 stands on the MAY list. Read here: all three CDefString::operator== of FableWin.pdb have their lines in lib_definition_string.hpp (72, 75, 78), and Fable.exe has it expanded at 0x006045F9, in another source file than the calls in 0x0062A180 and 0x0064B8B3.

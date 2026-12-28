@@ -1161,3 +1161,11 @@ o7 (GSITAB): after _3 is in the base merge inc/engine/CQuestManager.h 3-way with
 04:56 MINIEXIT back: 0064dd9a EQ switches out, Inline-budget line HASTC; 00656837 noinline macro; then gate at once
 05:00 MINIEXIT build 3 on 2102554ee7
 05:06 MAPPOS: v12/mp/s10.py: PASS28+BOUNDS+LESS+RB_INCR switches and specializations cure 12 of 17 copies, four rows EQUAL; left CUIState copy, _M_find, ReleaseData, Reset
+05:10 MINIEXIT gate starts, sha f62a860239e4 (main: run at once)
+05:14 MAPPOS draft v12/mx: 4 EQUAL, new header stlport/fable_ui_size_copies.h, left: Reset 00429c6f used copy -> asked main. Next: tests of 4 rows (link object), test of header portable
+05:18 MINIEXIT GATES_PASS f62a860239e4, sent to main; wait for landing then folder list. MAPPOS: (a) accepted by main: one object 4 rows, Reset used-differs accepted for 005fe840+00603000 (DIFFCOPY_REF one line per row, also 005faba0 005fbaa0 if named); all four in tc_inventory_map.cpp (.cpp lines); emulator k/C_MAPPOS_1/harm/logs/control/emu_reset.py; then tests 005faba0 005fbaa0 linking object, README, build
+05:19 MINIEXIT STORED 3e4c35728b, announced to A; folder list after landing. MAPPOS tests being written v12/mx/test
+05:32 RULE (A via main): renamed function with unwind block: all its unwind rows come along (grep -rl "parent @ 0x<ADDR CAPS>" rebuild/src/compiled/01); README line "unwind rows of renamed parents: N, all in the kit". Check MAPPOS (no renames) and QUADRICS_2 before build. MINIEXIT queued by A (a5ae68b7ee).
+05:32 MAPPOS: Reset CURED too: size-built inline specialization of Reset in fable_ui_size_copies.h + #pragma inline_depth(0) round the 5 call sites (2 in 005fe840, 3 in 00603000) + reference mini_map_marker in the first loop -> 4 EQUAL (cb1tmp/mx/ds.py du.py). DECLARED_DTOR debt not needed any more. No DIFFCOPY then; emulator not needed.
+05:38 MINIEXIT LANDED b4328cdba1; folder list sent
+05:55 MAPPOS now 6 rows (+005b3440 +00428b10, strong homes): 6 EQUAL, homes 0, tests PASS; asked main for MAY line 005b3440; header 5 bodies. pretrial running; README pm/rd_mx.txt next

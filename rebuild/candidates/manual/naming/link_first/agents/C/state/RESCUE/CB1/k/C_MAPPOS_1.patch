@@ -1,0 +1,2287 @@
+diff --git a/rebuild/src/compiled/00/42/global_DeleteData_00428b10.cpp b/rebuild/src/compiled/00/42/global_DeleteData_00428b10.cpp
+index 3b95c8c5ae..bbba5d0721 100644
+--- a/rebuild/src/compiled/00/42/global_DeleteData_00428b10.cpp
++++ b/rebuild/src/compiled/00/42/global_DeleteData_00428b10.cpp
+@@ -1,25 +1,10 @@
+-// CCountedPointer<NUISystem::CComponent>::DeleteData(void* data) -- the counted pointer's per-type deleter: null-guarded virtual destroy
+-//   (vtable slot 0, flag arg 1), i.e. `delete (CComponent*)data` through the scalar deleting destructor.
++// CCountedPointer<NUISystem::CComponent>::DeleteData(void* data) -- the counted pointer's deleter for this type: deletes the component through slot 0 of its class table, does nothing for a null pointer
+ // Leaf: ?DeleteData@?$CCountedPointer@VCComponent@NUISystem@@@@SIXPAX@Z
+-// __fastcall pointer=ecx; the callee is the object's own slot 0.
+-// Names (NF360, 2026-11-24; was the behavioural extern "C" @DeleteIfSet@4, catalog CCountedPointer<NUISystem::CComponent>::DeleteData):
+-//   FableWin.pdb ?DeleteData@?$CCountedPointer@VCComponent@NUISystem@@@@SIXPAX@Z (static __fastcall void(void*)); retail stores this
+-//   address as the count block's DeleteFunc (`mov dword ptr [eax+4], 0x00428B10`) in Reset<NUISystem::CComponent> 0x00429C6F and in the
+-//   CCountedPointer<NUISystem::CComponent>(CComponent*) constructor 0x00429C15; the reloc_bindings line witnessed by 0x005331A0 binds that
+-//   symbol here. Respelled in place: an explicit specialization of engine/CCountedPointer.h's member (a strong definition, as the landed
+-//   extern "C" function was) with the landed body over its local slot-0 model; the header only forward-declares NUISystem::CComponent.
+-//   FABLE_RETAIL_CCOUNTEDPOINTER_DELETEDATA_DECL_ONLY (the landed NF222 / NF282 opt-in) keeps the member declaration-only: with the header's
+-//   in-class body instead, VC7.1 emitted no symbol for this specialization (NF360 measurement).
+-#define FABLE_RETAIL_CCOUNTEDPOINTER_DELETEDATA_DECL_ONLY
++// Name: Ego_r.pdb, FableWin.pdb and Ego_d.pdb.
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00428B10, 11 bytes, static __fastcall. Reset 0x00429C6F (at 0x00429C95) and the constructor 0x00429C15 (at 0x00429C36) store its address as the
++//   count block's DeleteFunc.
++// Shape: the body of engine/CCountedPointer.h, as an explicit instantiation. The class must be complete, so that `delete` finds its virtual destructor.
++#include "engine/NUISystem_CComponent.h"
+ #include "engine/CCountedPointer.h"
+ 
+-namespace NUISystem { class CComponent; }
+-
+-struct Obj { virtual void Destroy(int flags); };
+-
+-template <>
+-void FABLE_FASTCALL CCountedPointer<NUISystem::CComponent>::DeleteData(void* data)
+-{
+-    if (data)
+-        static_cast<Obj*>(data)->Destroy(1);
+-}
++template void FABLE_FASTCALL CCountedPointer<NUISystem::CComponent>::DeleteData(void* data);
+diff --git a/rebuild/src/compiled/00/5b/CDefString_operator_005b3440.cpp b/rebuild/src/compiled/00/5b/CDefString_operator_005b3440.cpp
+index 0a568a1353..441b621602 100644
+--- a/rebuild/src/compiled/00/5b/CDefString_operator_005b3440.cpp
++++ b/rebuild/src/compiled/00/5b/CDefString_operator_005b3440.cpp
+@@ -1,22 +1,15 @@
+-// CDefString::operator==(const char*) const -- compare the table string with a C string (the strcmp intrinsic)
+-// Retail: Fable.exe (TLC, VC7.1) function @ 0x005B3440, length 90 bytes.
+-// Callees: CDefStringTable::GetStringAsCharArray(long) @ 0x009D49F0 on the global table @ 0x013CA828.
+-// Shape: the two-bytes-per-iteration inline `strcmp` expansion (dl/bl, `sbb eax,eax ; sbb eax,-1` for the sign),
+-// then `== 0` as a bool through a full register (`xor ecx,ecx ; sete cl ; mov al,cl`). PDB CDefString: long TablePos at +0.
++// CDefString::operator==(const char* text) const -- compares the string that TablePos names in the global table with a C string
++// Leaf: ??8CDefString@@QBE_NPBD@Z
++// Name: Ego_r.pdb, FableWin.pdb and Ego_d.pdb.
++// Retail: Fable.exe (TLC, VC7.1) @ 0x005B3440, 90 bytes, thiscall, `ret 4`.
++// Callee: CDefStringTable::GetStringAsCharArray(long) const 0x009D49F0 on GDefStringTable 0x013CA828.
++// Shape: the inline member of engine/CDefString.h; the line in FableWin.pdb is in lib_definition_string.hpp, so it is pick-any. VC7.1 expands strcmp as a loop over two bytes.
++// Fidelity: g_keepCDefStringEqual is scaffolding: it takes the member's address, so that VC7.1 emits the inline copy. It is no part of Fable.exe.
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CDEFSTRINGTABLE
++#define FABLE_RETAIL_CDEFSTRINGTABLE_ASCHARARRAY
++#define FABLE_RETAIL_CDEFSTRING_INLINE_EQ
+ #include <string.h>
++#include "engine/CDefString.h"
+ 
+-class CDefStringTable { public:
+-    const char* GetStringAsCharArray(long id) const;     // 0x009D49F0
+-};
+-
+-extern CDefStringTable GDefStringTable;   // 0x013CA828 ?GDefStringTable@@3VCDefStringTable@@A (ESTABLISHED; naming wave 21)           // 0x013CA828
+-
+-class CDefString { public:
+-    long TablePos;                                 // +0
+-    bool operator==(const char* text) const;
+-};
+-
+-bool CDefString::operator==(const char* text) const
+-{
+-    return strcmp(GDefStringTable.GetStringAsCharArray(TablePos), text) == 0;
+-}
+\ No newline at end of file
++bool (CDefString::*g_keepCDefStringEqual)(const char*) const = &CDefString::operator==;
+diff --git a/rebuild/src/compiled/00/5f/CTCInventoryMap_ConstructRegionExitMarkers_005fe840.cpp b/rebuild/src/compiled/00/5f/CTCInventoryMap_ConstructRegionExitMarkers_005fe840.cpp
+index 8553c801af..a003d5f02e 100644
+--- a/rebuild/src/compiled/00/5f/CTCInventoryMap_ConstructRegionExitMarkers_005fe840.cpp
++++ b/rebuild/src/compiled/00/5f/CTCInventoryMap_ConstructRegionExitMarkers_005fe840.cpp
+@@ -1,6 +1,6 @@
+ // CTCInventoryMap::ConstructRegionExitMarkers(NUISystem::CComponent* pmini_map, CRegion& region) -- add a mini-map marker for every drawn active region exit and scripted entrance hook (core / optional quest-route marker for exits on an active quest card's route) and record each in MiniMapMarkers
+-// Grade: RELOCATION_MATCH (2379 bytes)
+ // Leaf: ?ConstructRegionExitMarkers@CTCInventoryMap@@AAEXPAVCComponent@NUISystem@@AAVCRegion@@@Z
++// Name: Ego_r.pdb, FableWin.pdb and Ego_d.pdb.
+ // Retail: Fable.exe (TLC, VC7.1) @ 0x005FE840, 2379 bytes, thiscall `ret 8`.
+ // Shape: FableWin.pdb (module tc_inventory_map.obj, S_GPROC32 ConstructRegionExitMarkers): function-scope locals world, world_map,
+ //   current_region, psprite, pmanager, psprite_real, the two route sets, active_quest_cards, exit_list, objects_list; each loop's
+@@ -8,323 +8,9 @@
+ //   marker + relative_pos; pthing / ptc_scripted_hook / pentrance / connected_region_id + marker + relative_pos); the TU's
+ //   `#define for if (0) {} else for` (FableWin's `je; jmp` before each loop; without it the set find split changes, 2696 v 2379);
+ //   FableWin's three SUCCESS asserts ("Failed success assert on" PeekTC / PeekTCDriver / PeekTC) in their release form, the plain call.
+-// Same-TU bodies: IsThingAsPosBeingDrawn 0x005FABA0 and GetRelativePosOnMiniMap 0x005FBAA0 are compiled before this row in retail's
+-//   TU; their landed texts (as rebuild/src/compiled/00/60/CTCInventoryMap_CreateMiniMapMarkers_00603000.cpp carries them) let VC7.1
+-//   see that the C2DVector out-parameter does not escape, so each marker position stays in esi/edi across AddChild
+-//   (0x005FEC62..0x005FEC8E, 0x005FEFD3..0x005FEFFF). Declaration only: DIFFER(2427v2379), 60 hunks. Strong duplicate definitions
+-//   of landed rows (R3 2026-11-27, same-class siblings): byte copies of the owners, see NOTES.md.
+-// Pick-any: scaffolding opt-ins (Fidelity: scaffolding, not retail; EXTRA_RULES 2026-11-20 / 2026-11-21; the leaf is RELOCATION_MATCH
+-//   without them too): FABLE_RETAIL_CCOUNTEDPOINTER_CCOMPONENT_RELEASEDATA_SIZE_BODY / _RESET_SIZE_BODY (NF352: owners 0x004291DE /
+-//   0x00429C6F; same TU precedent 0x00605570), FABLE_RETAIL_STLP_CUISTATE_MAP_OWNERS_PASS28 + _GETSIZE_OUTOFLINE + STLP_TREE_BOUNDS_OUTOFLINE
+-//   (owners 0x0042D5B1 / 0x0042D4D3 / 0x0042AA96, the set row 0x00533D30 uses), STLP_RB_GLOBAL_DECREMENT_SIZE_BODY (owner 0x004294E2).
+-//   With them every leaf-reached copy is EQ (pickany_vs_retail 39 EQ; transitive walk 19 EQ). Two NEQ copies remain, neither
+-//   referenced by the leaf and both bound at HEAD (debt): ~CCountedPointer<NUISystem::CComponent> 0x00429C53 (NF352: not fixable by
+-//   the size bodies) and vector<CUIMiniMapMarker>::_M_insert_overflow 0x006182F0 (reached through the EQ push_back copy 0x00618CA0).
+ // Header opt-ins: FABLE_RETAIL_CCHARSTRING_GETLENGTH_IFELSE (fable_string.h, FableWin 0x0186D390's if / else text of
+ //   ?GetLength@CCharString@@QBEJXZ: retail's `xor eax,eax` arm at 0x005FEC97 / 0x005FF008; the default ?: spelling reuses the ebx
+ //   zero, DIFFER(2395v2379)); FABLE_RETAIL_CTCDREGIONEXIT_ISREVERSEDONMINIMAP / FABLE_RETAIL_CTCACTIONUSESCRIPTEDHOOK_ISREVERSEDONMINIMAP
+ //   (FableWin accessors read in place at 0x005FEBFF / 0x005FEF6E).
+-#define FABLE_RETAIL_CCOUNTEDPOINTER_CCOMPONENT_RELEASEDATA_SIZE_BODY
+-#define FABLE_RETAIL_CCOUNTEDPOINTER_CCOMPONENT_RESET_SIZE_BODY
+-#define FABLE_RETAIL_STLP_CUISTATE_MAP_GETSIZE_OUTOFLINE
+-#define FABLE_RETAIL_STLP_TREE_BOUNDS_OUTOFLINE
+-#define FABLE_RETAIL_STLP_CUISTATE_MAP_OWNERS_PASS28
+-#define FABLE_RETAIL_STLP_LIST_CLEAR_OUTOFCLASS
+-#define FABLE_RETAIL_STLP_LIST_BASE_CONVERT_ALLOCATOR
+-#define FABLE_RETAIL_STLP_MAP_ORIGINAL_INSERT_BODY
+-#define FABLE_RETAIL_CTHING_ISDEAD_DIRECT
+-#define FABLE_RETAIL_CTHING_STATTYPEFLAGS
+-#define FABLE_RETAIL_CTHING_SCANINCLUSION_ISALIVE
+-#define FABLE_RETAIL_CTHINGSEARCHTOOLS_ALLTHINGSBODY_EGOD
+-#define FABLE_RETAIL_CTHING_GETTC_EXPANDED
+-#define FABLE_RETAIL_CTHING_GETTCDRIVER
+-#define FABLE_RETAIL_CCLASSFACTORY
+-#define FABLE_RETAIL_CTCACTIONUSESCRIPTEDHOOK_STATCLASSTYPENAME
+-#define FABLE_RETAIL_CTCACTIONUSESCRIPTEDHOOK_ISREVERSEDONMINIMAP
+-#define FABLE_RETAIL_CTHINGFILTER_HASTC_OUTOFLINE
+-#define FABLE_RETAIL_CTHINGFILTER_HASTCOFLEAFTYPE_BODY
+-#define FABLE_RETAIL_CTHING_GETTCOFLEAFTYPE_HASTC
+-#define FABLE_RETAIL_CTHINGSEARCHTOOLS_ALLTHINGSBODY
+-#define FABLE_RETAIL_CINTELLIGENTPOINTER_COPY
+-#define FABLE_RETAIL_STLP_RB_GLOBAL_DECREMENT_SIZE_BODY
+-#define FABLE_RETAIL_STLP_TREE_CONSTFIND_TEMPLATE_BODY
+-#define FABLE_RETAIL_CVECTORMAP_INLINE_CONST_LOWERBOUND
+-#define FABLE_RETAIL_CTHING_STATEACCESS
+-#define FABLE_RETAIL_CWIDESTRING
+-#define FABLE_RETAIL_CENGINEPERSISTENTPRIMITIVEBASE
+-#define FABLE_RETAIL_CENGINEPRIMITIVEHANDLE
+-#define FABLE_RETAIL_CDEFSTRINGTABLE
+-#define FABLE_RETAIL_DEF_CLASS_BASE
+-#define FABLE_RETAIL_MINIMAP_REGION_EXIT_MARKERS_PASS30
+-#define FABLE_RETAIL_CMAINGAMECOMPONENT
+-#define FABLE_RETAIL_CMAINGAMECOMPONENT_WORLD
+-#define FABLE_RETAIL_CWORLDMAP
+-#define FABLE_RETAIL_CWORLD
+-#define FABLE_RETAIL_CCHARSTRING
+-#define FABLE_RETAIL_CCHARSTRING_GETLENGTH_IFELSE
+-#define FABLE_RETAIL_CINTELLIGENTPOINTER
+-#define FABLE_RETAIL_CTHING
+-#define FABLE_RETAIL_CTHING_GETSCRIPTNAME
+-#define FABLE_RETAIL_CTHINGPHYSICAL
+-#define FABLE_RETAIL_CTCBASE
+-#define FABLE_RETAIL_CTCPHYSICSBASE
+-#define FABLE_RETAIL_CTCQUESTCARD
+-#define FABLE_RETAIL_CTCQUESTCARD_ACCESSORS
+-#define FABLE_RETAIL_CTCQUESTCARD_STATGETINTERFACETYPE
+-#define FABLE_RETAIL_CTHINGSEARCHTOOLS
+-#define FABLE_RETAIL_CTCDREGIONEXIT_MINIMAPLABEL
+-#define FABLE_RETAIL_CTCDREGIONEXIT_ISREVERSEDONMINIMAP
+-#define FABLE_RETAIL_IS_THING_ALIVE
+-#define FABLE_RETAIL_CQUESTMANAGER
+-#define FABLE_RETAIL_CREGION
+-#define FABLE_RETAIL_STLP_MAP
+-#define FABLE_RETAIL_STLP_SET
+-#define FABLE_RETAIL_STLP_SET_FIND
+-#define FABLE_RETAIL_STLP_LIST
+-#define FABLE_RETAIL_CTCINVENTORYMAP_REGIONDESCRIPTION
+-#define FABLE_RETAIL_STLP_VECTOR_COPY_OUTOFLINE
+-#define FABLE_RETAIL_C2DVECTOR
+-#define FABLE_RETAIL_C2DCOORDI_COPY
+-#define FABLE_RETAIL_CMAP_WORLDACCESSORS
+-#define FABLE_RETAIL_SCOPED_PTR
+-#define FABLE_RETAIL_CGAMECOMPONENT
+-#define FABLE_RETAIL_CMAINGAMECOMPONENT_ENGINEGRAPHICS
+-#define FABLE_RETAIL_CGRAPHICDATABANK_GRAPHICSIZE
+-#define FABLE_RETAIL_CGRAPHICDATABANK_FRAMESIZE
+-#define FABLE_RETAIL_CTCINVENTORYBASE
+-#define FABLE_RETAIL_CTCINVENTORYBASE_MINIMAPGRAPHIC
+-#include "fable_compiler.h"
+-#include "stlport/fable_containers.h"
+-#include "stlport/fable_map.h"
+-#include "fable_string.h"
+-#include "engine/C2DVector.h"
+-#include "engine/C3DVector.h"
+-#include "engine/CRegion.h"
+-#include "engine/CWorldMap.h"
+-#include "engine/CWorld.h"
+-#include "engine/CMainGameComponent.h"
+-#include "engine/CThing.h"
+-#include "engine/ThingAlive.h"
+-#include "engine/CThingSearchTools.h"
+-#include "engine/CThingFilter_HasTC.h"
+-#include "engine/CThingFilter_HasTCOfLeafType.h"
+-#include "engine/CTCDRegionExit.h"
+-#include "engine/CTCActionUseScriptedHook.h"
+-#include "engine/CTCQuestCard.h"
+-#include "engine/CQuestManager.h"
+-#include "engine/CTCPhysicsBase.h"
+-#include "engine/CCountedPointer.h"
+-#include "engine/NUISystem_CComponent.h"
+-#include "engine/NUISystem_CUIState.h"
+-#include "engine/NUISystem_CManager.h"
+-#include "engine/NUISystem_CSprite.h"
+-#include "engine/CTCInventoryMap.h"
+-#include "engine/CMap.h"
+-#include "engine/CGraphicDataBank.h"
+-
+-// Same-TU body (retail 0x005FABA0, landed rebuild/src/compiled/00/5f/CTCInventoryMap_IsPositionInsideClipEdges_005faba0.cpp, text verbatim with the header member names).
+-extern const float g_mapEdgeZ;                     // 0x01253D40
+-extern const float g_mapEdgeY;                     // 0x01257088
+-bool CTCInventoryMap::IsThingAsPosBeingDrawn(const C3DVector& pos) const
+-{
+-    if (MiniMapIsPrisonCourtyard1 && pos.Z > g_mapEdgeZ)
+-        return false;
+-    if (MiniMapIsPrisonCourtyard2 && pos.Z <= g_mapEdgeZ)
+-        return false;
+-    if (MiniMapIsHeadsmansHillNorth && pos.Y <= g_mapEdgeY)
+-        return false;
+-    if (MiniMapIsHeadsmansHillSouth && pos.Y > g_mapEdgeY)
+-        return false;
+-    return true;
+-}
+-// Same-TU body (retail 0x005FBAA0, compiled before this row; landed text rebuild/src/compiled/00/5f/CTCInventoryMap_GetRelativePosOnMiniMap_005fbaa0.cpp
+-// verbatim): VC7.1 then knows the C2DVector out-parameter does not escape and keeps each marker position in esi/edi across
+-// AddChild (retail 0x00603AE8..0x00603B51).
+-void CTCInventoryMap::GetRelativePosOnMiniMap(CRegion& region, const C3DVector& position, C2DVector& relative) const
+-{
+-    std::vector<long> maps = region.GetMaps();
+-    C2DCoordI tl = PeekWorld().PeekWorldMap().PeekMap(maps[0]).GetWorldPosition();
+-    C2DCoordI br;
+-    br.X = PeekWorld().PeekWorldMap().PeekMap(maps[0]).GetWorldSizeX() + tl.X;
+-    br.Y = PeekWorld().PeekWorldMap().PeekMap(maps[0]).GetWorldSizeY() + tl.Y;
+-    for (unsigned int i = 1; i < maps.size(); ++i) {
+-        const CMap& map = PeekWorld().PeekWorldMap().PeekMap(maps[i]);
+-        if (tl.X > map.GetWorldPosition().X)
+-            tl.X = map.GetWorldPosition().X;
+-        long top = map.GetWorldPosition().Y;
+-        if (tl.Y > top)
+-            tl.Y = top;
+-        if (br.X < map.GetWorldPosition().X + map.GetWorldSizeX())
+-            br.X = map.GetWorldPosition().X + map.GetWorldSizeX();
+-        if (br.Y < map.GetWorldSizeY() + top)
+-            br.Y = map.GetWorldSizeY() + top;
+-    }
+-    relative.X = position.X - tl.X;
+-    relative.Y = position.Y - tl.Y;
+-    long width = br.X - tl.X;
+-    long height = br.Y - tl.Y;
+-    relative.X /= (float)width;
+-    relative.Y /= (float)height;
+-    float scale[2];
+-    for (int k = 0; k < 2; ++k)
+-        scale[k] = 1.0f;
+-    if (width > height)
+-        scale[1] = (float)height / (float)width;
+-    else if (width < height)
+-        scale[0] = (float)width / (float)height;
+-    relative.X *= scale[0];
+-    relative.Y *= scale[1];
+-    float graphicWidth = (float)CMainGameComponent::Get()->PeekEngineGraphics().GetGraphicFrameWidth(GetMiniMapGraphic(region), 0);
+-    float graphicHeight = (float)CMainGameComponent::Get()->PeekEngineGraphics().GetGraphicFrameHeight(GetMiniMapGraphic(region), 0);
+-    relative.X = (relative.X * region.GetMiniMapScale() - 0.5f) * graphicWidth;
+-    relative.Y = ((1.0f - relative.Y) * region.GetMiniMapScale() - 0.5f) * graphicHeight;
+-    relative.X += region.GetMiniMapOffset().X * region.GetMiniMapScale();
+-    relative.Y += region.GetMiniMapOffset().Y * region.GetMiniMapScale();
+-}
+-
+-#define for if (0) {} else for
+-
+-void CTCInventoryMap::ConstructRegionExitMarkers(NUISystem::CComponent* pmini_map, CRegion& region)
+-{
+-    const CWorld& world = CMainGameComponent::Get()->PeekWorld();
+-    const CWorldMap& world_map = world.PeekWorldMap();
+-    const long current_region = world_map.GetRegionNumberFromName(region.GetName());
+-    CCountedPointer<NUISystem::CComponent> psprite;
+-    NUISystem::CManager* pmanager = NUISystem::CManager::GetInstance();
+-    NUISystem::CSprite* psprite_real;
+-
+-    std::set<long> core_quest_next_regions;
+-    std::set<long> optional_quest_next_regions;
+-    const std::list<CIntelligentPointer<CThing> >& active_quest_cards = CQuestManager::Get().GetActiveQuestCards();
+-    for (std::list<CIntelligentPointer<CThing> >::const_iterator quest_card_it = active_quest_cards.begin(); quest_card_it != active_quest_cards.end(); ++quest_card_it)
+-    {
+-        const CThing* pquest_card = quest_card_it->Get();
+-        if (IS_THING_ALIVE(pquest_card))
+-        {
+-            const CTCQuestCard* ptc_quest_card = 0;
+-            pquest_card->PeekTC(&ptc_quest_card);
+-
+-            long quest_region_id = world_map.GetRegionNumberFromName(ptc_quest_card->GetRegionName());
+-            if (quest_region_id > 0)
+-            {
+-                long next_region = world_map.GetNextRegionOnRouteTo(current_region, quest_region_id);
+-                if (next_region > 0)
+-                {
+-                    if (ptc_quest_card->IsCore())
+-                    {
+-                        core_quest_next_regions.insert(next_region);
+-                    }
+-                    else if (ptc_quest_card->IsRouteToAppearOnMinimap())
+-                    {
+-                        optional_quest_next_regions.insert(next_region);
+-                    }
+-                }
+-            }
+-        }
+-    }
+-
+-    std::list<const CThing*> exit_list;
+-    world.PeekThingSearchTools().GetAllThings<CThing>(CThingFilter_HasTC(CTCDRegionExit::StatGetInterfaceType()), exit_list);
+-    for (std::list<const CThing*>::const_iterator it = exit_list.begin(); it != exit_list.end(); ++it)
+-    {
+-        const CThing* pthing = *it;
+-        if (IsThingAsPosBeingDrawn(pthing->GetPos()))
+-        {
+-            const CTCDRegionExit* ptcd_region_exit;
+-            pthing->PeekTCDriver(&ptcd_region_exit);
+-            if (ptcd_region_exit->IsActive() && !ptcd_region_exit->IsHiddenOnMiniMap())
+-            {
+-                CUIMiniMapMarker marker;
+-                marker.UIDefName = CCharString("UI_EXIT_MARKER");
+-                marker.Region = PeekWorld().PeekWorldMap().GetRegionNumberFromName(region.GetName());
+-                long connected_region_id = world_map.GetRegionNumberFromName(ptcd_region_exit->GetNameOfRegionConnectingTo());
+-
+-                if (pthing->GetScriptName() != "NoQuestRoute")
+-                {
+-                    if (core_quest_next_regions.find(connected_region_id) != core_quest_next_regions.end())
+-                    {
+-                        marker.UIDefName = CCharString("UI_EXIT_CORE_MARKER");
+-                    }
+-                    else if (optional_quest_next_regions.find(connected_region_id) != optional_quest_next_regions.end())
+-                    {
+-                        marker.UIDefName = CCharString("UI_EXIT_OPTIONAL_MARKER");
+-                    }
+-                }
+-
+-                psprite.Reset(pmanager->CreateComponent(marker.UIDefName, false));
+-                psprite_real = (NUISystem::CSprite*)psprite.Get();
+-                marker.UIDefName = CCharString("UI_EXIT_MARKER");
+-                if (pthing->GetPhysicsTC())
+-                {
+-                    marker.Angle = 1.0f - pthing->GetPhysicsTC()->GetFacingAngleXY();
+-                    psprite_real->SetAngle(marker.Angle);
+-                    if (ptcd_region_exit->IsReversedOnMiniMap())
+-                    {
+-                        marker.Angle += 0.5f;
+-                        psprite_real->SetAngle(marker.Angle);
+-                    }
+-                }
+-                C2DVector relative_pos;
+-                GetRelativePosOnMiniMap(region, pthing->GetPos(), relative_pos);
+-                psprite->GetStates()[0].Position = relative_pos;
+-                pmini_map->AddChild(psprite);
+-                marker.Position = relative_pos;
+-                marker.DefNameLength = marker.UIDefName.GetLength();
+-                MiniMapMarkers.push_back(marker);
+-            }
+-        }
+-    }
+-
+-    std::list<const CThing*> objects_list;
+-    world.PeekThingSearchTools().GetAllThings<CThing>(CThingFilter_HasTCOfLeafType<CTCActionUseScriptedHook>(), objects_list);
+-    for (std::list<const CThing*>::const_iterator it = objects_list.begin(); it != objects_list.end(); ++it)
+-    {
+-        const CThing* pthing = *it;
+-        if (IsThingAsPosBeingDrawn(pthing->GetPos()))
+-        {
+-            const CTCActionUseScriptedHook* ptc_scripted_hook;
+-            pthing->PeekTC(&ptc_scripted_hook);
+-            if (!ptc_scripted_hook->IsHiddenOnMiniMap())
+-            {
+-                CThing* pentrance = ptc_scripted_hook->GetPEntranceConnectedTo();
+-                if (IS_THING_ALIVE(pentrance))
+-                {
+-                    CUIMiniMapMarker marker;
+-                    marker.UIDefName = CCharString("UI_EXIT_MARKER");
+-                    marker.Region = PeekWorld().PeekWorldMap().GetRegionNumberFromName(region.GetName());
+-                    long connected_region_id = world_map.GetRegionNumberMapIsIn(world_map.GetMapNumberAt(pentrance->GetPos()));
+-
+-                    if (core_quest_next_regions.find(connected_region_id) != core_quest_next_regions.end())
+-                    {
+-                        marker.UIDefName = CCharString("UI_EXIT_CORE_MARKER");
+-                    }
+-                    else if (optional_quest_next_regions.find(connected_region_id) != optional_quest_next_regions.end())
+-                    {
+-                        marker.UIDefName = CCharString("UI_EXIT_OPTIONAL_MARKER");
+-                    }
+-
+-                    psprite.Reset(pmanager->CreateComponent(marker.UIDefName, false));
+-                    psprite_real = (NUISystem::CSprite*)psprite.Get();
+-                    marker.UIDefName = CCharString("UI_EXIT_MARKER");
+-                    if (pthing->GetPhysicsTC())
+-                    {
+-                        marker.Angle = 1.0f - pthing->GetPhysicsTC()->GetFacingAngleXY();
+-                        psprite_real->SetAngle(marker.Angle);
+-                        if (ptc_scripted_hook->IsReversedOnMiniMap())
+-                        {
+-                            marker.Angle += 0.5f;
+-                            psprite_real->SetAngle(marker.Angle);
+-                        }
+-                    }
+-                    C2DVector relative_pos;
+-                    GetRelativePosOnMiniMap(region, pthing->GetPos(), relative_pos);
+-                    psprite->GetStates()[0].Position = relative_pos;
+-                    pmini_map->AddChild(psprite);
+-                    marker.Position = relative_pos;
+-                    marker.DefNameLength = marker.UIDefName.GetLength();
+-                    MiniMapMarkers.push_back(marker);
+-                }
+-            }
+-        }
+-    }
+-}
+\ No newline at end of file
++// Thin row of 0x005FABA0 CTCInventoryMap::IsThingAsPosBeingDrawn: that file holds the text of the unit; devices and settings are named there.
++#include "../src/compiled/00/5f/CTCInventoryMap_IsThingAsPosBeingDrawn_005faba0.cpp"
+diff --git a/rebuild/src/compiled/00/5f/CTCInventoryMap_GetRelativePosOnMiniMap_005fbaa0.cpp b/rebuild/src/compiled/00/5f/CTCInventoryMap_GetRelativePosOnMiniMap_005fbaa0.cpp
+index e2420c0427..1e1edfaf10 100644
+--- a/rebuild/src/compiled/00/5f/CTCInventoryMap_GetRelativePosOnMiniMap_005fbaa0.cpp
++++ b/rebuild/src/compiled/00/5f/CTCInventoryMap_GetRelativePosOnMiniMap_005fbaa0.cpp
+@@ -1,4 +1,5 @@
+ // CTCInventoryMap::GetRelativePosOnMiniMap(CRegion& region, const C3DVector& position, C2DVector& relative) const -- place a world position on a region's mini-map graphic
++// Leaf: ?GetRelativePosOnMiniMap@CTCInventoryMap@@IBEXAAVCRegion@@ABVC3DVector@@AAVC2DVector@@@Z
+ // Retail 0x005FBAA0, 634 bytes, thiscall, ret 0Ch, esp frame (speed TU, no pragmas).
+ // Callees: std::vector<long> copy ctor 0x00514160 (FABLE_RETAIL_STLP_VECTOR_COPY_OUTOFLINE), CTCBase::PeekWorld 0x00686A80,
+ // CWorld::PeekWorldMap vslot 13 (+0x34), CWorldMap::PeekMap vslot 19 (+0x4C), NInventory::CTCInventoryBase::GetMiniMapGraphic
+@@ -9,73 +10,6 @@
+ // scale, centred (-0.5) and sized by the mini-map graphic's frame size, plus the region's mini-map offset * scale.
+ // C2DCoordI user copy ctor (FABLE_RETAIL_C2DCOORDI_COPY) gives the dead `add eax,1D24h`. The scale array's 2-trip initialise loop
+ // (fully unrolled) is what puts VC7.1's X-line operand order at retail's `fld relative.X ; fmul scale`.
+-// Leaf: ?GetRelativePosOnMiniMap@CTCInventoryMap@@IBEXAAVCRegion@@ABVC3DVector@@AAVC2DVector@@@Z
+-#define FABLE_RETAIL_STLP_VECTOR_COPY_OUTOFLINE
+-#define FABLE_RETAIL_CTCBASE
+-#define FABLE_RETAIL_C2DVECTOR
+-#define FABLE_RETAIL_C2DCOORDI_COPY
+-#define FABLE_RETAIL_DEF_CLASS_BASE
+-#define FABLE_RETAIL_CWORLD
+-#define FABLE_RETAIL_CWORLDMAP
+-#define FABLE_RETAIL_CMAP_WORLDACCESSORS
+-#define FABLE_RETAIL_CREGION
+-#define FABLE_RETAIL_CCHARSTRING
+-#define FABLE_RETAIL_SCOPED_PTR
+-#define FABLE_RETAIL_CGAMECOMPONENT
+-#define FABLE_RETAIL_CMAINGAMECOMPONENT
+-#define FABLE_RETAIL_CMAINGAMECOMPONENT_ENGINEGRAPHICS
+-#define FABLE_RETAIL_CGRAPHICDATABANK_GRAPHICSIZE
+-#define FABLE_RETAIL_CGRAPHICDATABANK_FRAMESIZE
+-#define FABLE_RETAIL_CTCINVENTORYBASE
+-#define FABLE_RETAIL_CTCINVENTORYBASE_MINIMAPGRAPHIC
+-#define FABLE_RETAIL_CTCINVENTORYMAP_REGIONDESCRIPTION
+-#include "stlport/fable_containers.h"
+-#include "engine/CTCInventoryMap.h"
+-#include "engine/CRegion.h"
+-#include "engine/C3DVector.h"
+-#include "engine/CMap.h"
+-#include "engine/CWorldMap.h"
+-#include "engine/CWorld.h"
+-#include "engine/CGraphicDataBank.h"
+-#include "fable_game.h"
+-void CTCInventoryMap::GetRelativePosOnMiniMap(CRegion& region, const C3DVector& position, C2DVector& relative) const
+-{
+-    std::vector<long> maps = region.GetMaps();
+-    C2DCoordI tl = PeekWorld().PeekWorldMap().PeekMap(maps[0]).GetWorldPosition();
+-    C2DCoordI br;
+-    br.X = PeekWorld().PeekWorldMap().PeekMap(maps[0]).GetWorldSizeX() + tl.X;
+-    br.Y = PeekWorld().PeekWorldMap().PeekMap(maps[0]).GetWorldSizeY() + tl.Y;
+-    for (unsigned int i = 1; i < maps.size(); ++i) {
+-        const CMap& map = PeekWorld().PeekWorldMap().PeekMap(maps[i]);
+-        if (tl.X > map.GetWorldPosition().X)
+-            tl.X = map.GetWorldPosition().X;
+-        long top = map.GetWorldPosition().Y;
+-        if (tl.Y > top)
+-            tl.Y = top;
+-        if (br.X < map.GetWorldPosition().X + map.GetWorldSizeX())
+-            br.X = map.GetWorldPosition().X + map.GetWorldSizeX();
+-        if (br.Y < map.GetWorldSizeY() + top)
+-            br.Y = map.GetWorldSizeY() + top;
+-    }
+-    relative.X = position.X - tl.X;
+-    relative.Y = position.Y - tl.Y;
+-    long width = br.X - tl.X;
+-    long height = br.Y - tl.Y;
+-    relative.X /= (float)width;
+-    relative.Y /= (float)height;
+-    float scale[2];
+-    for (int k = 0; k < 2; ++k)
+-        scale[k] = 1.0f;
+-    if (width > height)
+-        scale[1] = (float)height / (float)width;
+-    else if (width < height)
+-        scale[0] = (float)width / (float)height;
+-    relative.X *= scale[0];
+-    relative.Y *= scale[1];
+-    float graphicWidth = (float)CMainGameComponent::Get()->PeekEngineGraphics().GetGraphicFrameWidth(GetMiniMapGraphic(region), 0);
+-    float graphicHeight = (float)CMainGameComponent::Get()->PeekEngineGraphics().GetGraphicFrameHeight(GetMiniMapGraphic(region), 0);
+-    relative.X = (relative.X * region.GetMiniMapScale() - 0.5f) * graphicWidth;
+-    relative.Y = ((1.0f - relative.Y) * region.GetMiniMapScale() - 0.5f) * graphicHeight;
+-    relative.X += region.GetMiniMapOffset().X * region.GetMiniMapScale();
+-    relative.Y += region.GetMiniMapOffset().Y * region.GetMiniMapScale();
+-}
+\ No newline at end of file
++// Name: Ego_r.pdb, FableWin.pdb and Ego_d.pdb (protected).
++// Thin row of 0x005FABA0 CTCInventoryMap::IsThingAsPosBeingDrawn: that file holds the text of the unit; devices and settings are named there.
++#include "../src/compiled/00/5f/CTCInventoryMap_IsThingAsPosBeingDrawn_005faba0.cpp"
+diff --git a/rebuild/src/compiled/00/5f/CTCInventoryMap_IsThingAsPosBeingDrawn_005faba0.cpp b/rebuild/src/compiled/00/5f/CTCInventoryMap_IsThingAsPosBeingDrawn_005faba0.cpp
+index b612be2cfe..1375d5f268 100644
+--- a/rebuild/src/compiled/00/5f/CTCInventoryMap_IsThingAsPosBeingDrawn_005faba0.cpp
++++ b/rebuild/src/compiled/00/5f/CTCInventoryMap_IsThingAsPosBeingDrawn_005faba0.cpp
+@@ -1,38 +1,754 @@
+-// CTCInventoryMap::IsPositionInsideClipEdges(const C3DVector& pos) const -- false when an enabled edge (four flags at +0x184..+0x187) excludes the position's Z (+8) or Y (+4) against the two map-edge limits, true otherwise
+-// Retail: Fable.exe (TLC, VC7.1) function @ 0x005FABA0, length 117 bytes (padded to 128).
+-// Label correction: the catalog "CGameTimeManager::IsDaybreak" is propagated over the byte-identical twin shape; the
+-// function sits among CTCInventoryMap methods (0x005FAA60 IsTeleportValid, 0x005FAC20 GetMenuEntryFromCategory) and is
+-// called only from CTCInventoryMap code (0x005FEA31 ..). The method name is descriptive.
+-// Globals: the Z edge @ 0x01253D40, the Y edge @ 0x01257088 (floats).
+-// Shape: four `if (flag && compare) return false;` tests; `>` gives `test ah,41h ; je`, `<=` gives `test ah,41h ; jnp`;
+-// the shared `xor al,al` exit sits after the fourth test, `mov al,1` last.
++// CTCInventoryMap::IsThingAsPosBeingDrawn(const C3DVector& pos) const -- false when one of the four flags of the split mini maps leaves the position out
++// Retail: Fable.exe (TLC, VC7.1) @ 0x005FABA0, 118 bytes, thiscall, `ret 4`.
+ // Leaf: ?IsThingAsPosBeingDrawn@CTCInventoryMap@@IBE_NABVC3DVector@@@Z
+-// Name fix (agentNF36 2026-11-16): Ego_r.pdb 0x0064B620 + FableWin.pdb 0x020A1AA0 ?IsThingAsPosBeingDrawn@CTCInventoryMap@@IBE_NABVC3DVector@@@Z
+-// (protected; the only CTCInventoryMap member of this signature); was the descriptive IsPositionInsideClipEdges.
+-// Plan phase 3 (2026-11-04), C3DVector wave: the local C3DVector stand-in replaced by the shared engine/C3DVector.h (PDB C3DVector TPI 0x2783: public X/Y/Z at 0/4/8, size 12).
++// Name: Ego_r.pdb, FableWin.pdb and Ego_d.pdb (protected; the only member of CTCInventoryMap with this signature).
++// Shape: four `if (flag && compare) return false;`; the limits are Z 51 (0x01253D40) and Y 4740 (0x01257088).
++// Unit: this file holds the text of four functions of tc_inventory_map.cpp (lines of FableWin.pdb): 0x005FABA0 (4436 to 4455), 0x005FBAA0 (2685 to 2735),
++//   0x005FE840 (3257 to 3428) and 0x00603000 (2739 to 3253). The other three rows include it. 0x005FE840 and 0x00603000 equal Fable.exe only when the body of
++//   0x005FBAA0 stands before them: VC7.1 then knows that the C2DVector it gets by reference does not escape, and keeps each marker's position in esi and edi across
++//   AddChild (0x005FEC62 to 0x005FEC8E, 0x00603AE8 to 0x00603B51). With it only declared they have 2395 and 9665 bytes for 2379 and 9571.
++//   0x00603000 also expands the body of 0x005FABA0; with that only declared it has 9474 bytes.
++// Inline-budget: `#pragma inline_depth(0)` round five single statements -- the calls of CCountedPointer<CComponent>::Reset 0x00429C6F at 0x005FEBA1 and 0x005FEF10
++//   (0x005FE840) and at 0x0060328E, 0x006034D7 and 0x00603838 (0x00603000); all other statements with Reset expand it, as Fable.exe does. /d2inlS1 to S8, S12 and
++//   /d2inlT20 to T70 act on the whole function and give neither row.
++//   FABLE_RETAIL_CCHARSTRING_FORCEINLINE_LESS -- 0x0042AAB3 calls 0x00429950 itself, at 0x0042AAD4; 0x0042B467 has no call of operator<.
++//   FABLE_RETAIL_CRGBCOLOUR_ORIGINAL_COPY_FORCEINLINE_PASS26 -- CUIState's copy constructor 0x00429E29 has no call. The own functions are equal without these two.
++//   noinline: _M_find<CCharString> 0x0042B467 (0x0042BEF2 calls it at 0x0042BEF6), __uninitialized_copy 0x00613DD0 and __uninitialized_fill_n 0x00613E30 (0x006182F0 calls
++//   them at 0x00618357, 0x006183C8 and 0x006183AC) and __find (FABLE_RETAIL_STLP_FIND_NOINLINE_BODY, in 0x00603000).
++// Copies: stlport/fable_ui_size_copies.h gives the shared UI templates their size-built form; it must stand before engine/NUISystem_CSprite.h. Without it the copies are
++//   speed-built, and 0x00603000 differs at +0xC23.
++#define FABLE_STLP_OUTOFLINE_UNINIT_COPY
++#define FABLE_STLP_OUTOFLINE_UNINIT_FILL_N
++#define FABLE_RETAIL_STLP_LESS_CCHARSTRING_SIZE_BODY
++#define FABLE_RETAIL_STLP_RB_GLOBAL_INCREMENT_SIZE_BODY_PASS27
++#define FABLE_RETAIL_CCHARSTRING_FORCEINLINE_LESS
++#define FABLE_RETAIL_CCHARSTRING_LESS_INLINE
++#define FABLE_RETAIL_STLP_CUISTATE_MAP_OWNERS_PASS28
++#define FABLE_RETAIL_STLP_TREE_BOUNDS_OUTOFLINE
++#define FABLE_RETAIL_CRGBCOLOUR_ORIGINAL_COPY_FORCEINLINE_PASS26
++#define FABLE_RETAIL_CRGBCOLOUR_ORIGINAL_COMPLETE_DECLARATIONS_PASS22
++#define FABLE_RETAIL_CCOUNTEDPOINTER_RELEASEDATA
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_CDEFPOINTER_RELEASE_SELFDELETING_POINTEE
++#define FABLE_RETAIL_CIVCOUNTEDPOINTEEBASE_RELEASE_DELETES
++#define FABLE_RETAIL_CPARENTDEFCLASSBASE
++#define FABLE_RETAIL_CWORLDMAP
++#define FABLE_RETAIL_CWORLD
++#define FABLE_RETAIL_SCOPED_PTR
++#define FABLE_RETAIL_CWIDESTRING
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CBASICSTRING_COMPARE_BODY
++#define FABLE_RETAIL_CGAMECOMPONENT
++#define FABLE_RETAIL_CMAINGAMECOMPONENT
++#define FABLE_RETAIL_CMAINGAMECOMPONENT_TEXTBANK
++#define FABLE_RETAIL_CMAINGAMECOMPONENT_WORLD
++#define FABLE_RETAIL_CMAINGAMECOMPONENT_GETWORLD
++#define FABLE_RETAIL_CMAINGAMECOMPONENT_SMART_POINTER_ACCESSORS
++#define FABLE_RETAIL_CDATABANK
++#define FABLE_RETAIL_CREGION
++#define FABLE_RETAIL_CINTELLIGENTPOINTER
++#define FABLE_RETAIL_CINTELLIGENTPOINTER_COPY
++#define FABLE_RETAIL_CTHING
++#define FABLE_RETAIL_CTHING_GETTC_ORIGINAL_CHAIN
++#define FABLE_RETAIL_CTCQUESTCARD_STATGETINTERFACETYPE
++#define FABLE_RETAIL_CTCBASE
++#define FABLE_RETAIL_STLP_LIST
++#define FABLE_RETAIL_STLP_MAP
++#define FABLE_RETAIL_STLP_MAP_ORIGINAL_INSERT_BODY
++#define FABLE_RETAIL_STLP_TREE_INSERT_UNIQUE_HINT_BODY
++#define FABLE_RETAIL_STLP_SET
++#define FABLE_RETAIL_STLP_TREE_CONSTFIND
++#define FABLE_RETAIL_CTEXT
++#define FABLE_RETAIL_CSPRITE
++#define FABLE_RETAIL_CCOMPONENTCONTAINER
++#define FABLE_RETAIL_CDEFINITIONMANAGER
++#define FABLE_RETAIL_CDEFSTRINGTABLE
++#define FABLE_RETAIL_CCLASS
++#define FABLE_RETAIL_CRESOURCELIST
++#define FABLE_RETAIL_CMANAGER
++#define FABLE_RETAIL_C2DVECTOR
++#define FABLE_RETAIL_C2DVECTOR_NAMED_RESULT_SUB
++#define FABLE_RETAIL_CRGBCOLOUR
++#define FABLE_RETAIL_CRGBCOLOUR_CTOR4_INITIALISE
++#define FABLE_RETAIL_CUISCREENUNITCONVERTER_INLINE
++#define FABLE_RETAIL_CUISCREENUNITCONVERTER_VECTOR
++#define FABLE_RETAIL_CUISCREENUNITCONVERTER_VECTOR_INLINE
++#define FABLE_RETAIL_CACTION_INLINE_CTOR
++#define FABLE_RETAIL_CUISTATEDEF_IMPLICIT_DTOR
++#define FABLE_RETAIL_CTCQUESTCARD
++#define FABLE_RETAIL_CTCQUESTCARD_ACCESSORS
++#define FABLE_RETAIL_CQUESTMANAGER
++#define FABLE_RETAIL_CTCINVENTORYBASE_MINIMAPGRAPHIC
++#define FABLE_RETAIL_CTCINVENTORYMAP_QUESTMARKERS
++#define FABLE_RETAIL_CZOOMINGCOMPONENT_ZOOM
++#define FABLE_RETAIL_STLP_LIST_CONSTRUCT_HELPER
++#define FABLE_RETAIL_STLP_ALLOC_PROXY_REBIND
++#define FABLE_RETAIL_CTCINVENTORYMAP_MAPMEMBERS
++#define FABLE_RETAIL_CTCINVENTORYMAP_TELEPORT
++#define FABLE_RETAIL_CTCINVENTORYMAP_REGIONDESCRIPTION
++#define FABLE_RETAIL_CTCINVENTORYMAP_REGIONDESCRIPTION_ALL
++#define FABLE_RETAIL_CTCINVENTORYMAP_GUILDSEALRECALLREGION
++#define FABLE_RETAIL_CWORLDMAP_REGIONCOUNT
++#define FABLE_RETAIL_CTCQUESTCARD_TELEPORTERREGIONNAME
++#define FABLE_RETAIL_CREGION_LOADBINARY
++#define FABLE_RETAIL_CREGION_ASSIGN
++#define FABLE_RETAIL_CWORLD_GUILDSEALRECALLPOS
++#define FABLE_RETAIL_CUISTATE_IMPLICIT_COPY
++#define FABLE_RETAIL_CTHINGPHYSICAL
++#define FABLE_RETAIL_CMAINGAMECOMPONENT_PLAYERMANAGER
++#define FABLE_RETAIL_CMAINGAMECOMPONENT_GETPLAYERMANAGER
++#define FABLE_RETAIL_CTCQUESTCARD_ISVIGNETTE
++#define FABLE_RETAIL_CREGION_WORLDMAPNAMEGRAPHIC
++#define FABLE_RETAIL_CTHINGGAMEOBJECT
++#define FABLE_RETAIL_CTHINGCREATUREBASE
++#define FABLE_RETAIL_CTHINGPLAYERCREATURE
++#define FABLE_RETAIL_CPLAYERMANAGER
++#define FABLE_RETAIL_PLAYER
++#define FABLE_RETAIL_CTCINVENTORYMAP
++#define FABLE_RETAIL_CTCPHYSICSBASE
++#define FABLE_RETAIL_CENGINEPERSISTENTPRIMITIVEBASE
++#define FABLE_RETAIL_CTHINGAICREATURE
++#define FABLE_RETAIL_CTHINGMARKER
++#define FABLE_RETAIL_CTHINGBUILDING
++#define FABLE_RETAIL_CDEFSTRING_INLINE_EQ
++#define FABLE_RETAIL_CPLAYERGUI_GETMINIMAP
++#define FABLE_RETAIL_CMINIMAPDISPLAY_GETNONAUTOMARKERS
++#define FABLE_RETAIL_CDEFSTRINGTABLE_ASCHARARRAY
++#define FABLE_RETAIL_CTHINGCREATUREBASE_ISDEMONDOOR
++#define FABLE_RETAIL_CTCINVENTORYBASE
++#define FABLE_RETAIL_CPLAYERGUI
++#define FABLE_RETAIL_CMINIMAPDISPLAY
++#define FABLE_RETAIL_CTHINGSEARCHTOOLS
++#define FABLE_RETAIL_CTHINGAICREATURE_STATTYPEFLAGS
++#define FABLE_RETAIL_CTHINGAICREATURE_STATGETTYPE
++#define FABLE_RETAIL_CTHINGSEARCHTOOLS_LEAFBODY
++#define FABLE_RETAIL_CTHINGSEARCHTOOLS_LEAFBODY_CASTARG
++#define FABLE_RETAIL_CTHINGSEARCHTOOLS_ALLTHINGSBODY
++#define FABLE_RETAIL_CTHINGSEARCHTOOLS_ALLTHINGSBODY_TYPEMASK
++#define FABLE_RETAIL_CTHINGCREATUREBASE_STATTYPEFLAGS
++#define FABLE_RETAIL_CTHING_SCANINCLUSION_ISALIVE
++#define FABLE_RETAIL_CTHINGFILTER_HASTC_OUTOFLINE
++#define FABLE_RETAIL_CTCBUYABLEHOUSE
++#define FABLE_RETAIL_CTCWIFE
++#define FABLE_RETAIL_CTCSHOP
++#define FABLE_RETAIL_STLP_FIND_RANDOM_DISPATCH
++#define FABLE_RETAIL_STLP_FIND_NOINLINE_BODY
++#define FABLE_RETAIL_CTHINGFILTER_ENEMYCREATURE_CTOR
++#define FABLE_RETAIL_CVECTORMAP_INLINE_CONST_LOWERBOUND
++#define FABLE_RETAIL_STLP_MEM_FUN
++#define FABLE_RETAIL_CPLAYERGUI_PEEKGUIDEF
++#define FABLE_RETAIL_CPLAYERGUIDEF_CLASS
++#define FABLE_RETAIL_CTCBUYABLEHOUSE_ISFORSALE
++#define FABLE_RETAIL_CTHING_STATEACCESS
++#define FABLE_RETAIL_CTCSHOPKEEPER_SHOP
++#define FABLE_RETAIL_CTCSHOP_AVAILABLE
++#define FABLE_RETAIL_CVECTORMAP_INLINE_LOWERBOUND
++#define FABLE_RETAIL_STLP_VECTOR_COPY_OUTOFLINE
++#define FABLE_RETAIL_C2DCOORDI_COPY
++#define FABLE_RETAIL_CMAP_WORLDACCESSORS
++#define FABLE_RETAIL_CMAINGAMECOMPONENT_ENGINEGRAPHICS
++#define FABLE_RETAIL_CGRAPHICDATABANK_GRAPHICSIZE
++#define FABLE_RETAIL_CGRAPHICDATABANK_FRAMESIZE
++#define FABLE_RETAIL_STLP_CUISTATE_MAP_GETSIZE_OUTOFLINE
++#define FABLE_RETAIL_STLP_LIST_CLEAR_OUTOFCLASS
++#define FABLE_RETAIL_STLP_LIST_BASE_CONVERT_ALLOCATOR
++#define FABLE_RETAIL_CTHING_ISDEAD_DIRECT
++#define FABLE_RETAIL_CTHING_STATTYPEFLAGS
++#define FABLE_RETAIL_CTHINGSEARCHTOOLS_ALLTHINGSBODY_EGOD
++#define FABLE_RETAIL_CTHING_GETTC_EXPANDED
++#define FABLE_RETAIL_CTHING_GETTCDRIVER
++#define FABLE_RETAIL_CCLASSFACTORY
++#define FABLE_RETAIL_CTCACTIONUSESCRIPTEDHOOK_STATCLASSTYPENAME
++#define FABLE_RETAIL_CTCACTIONUSESCRIPTEDHOOK_ISREVERSEDONMINIMAP
++#define FABLE_RETAIL_CTHINGFILTER_HASTCOFLEAFTYPE_BODY
++#define FABLE_RETAIL_CTHING_GETTCOFLEAFTYPE_HASTC
++#define FABLE_RETAIL_STLP_RB_GLOBAL_DECREMENT_SIZE_BODY
++#define FABLE_RETAIL_STLP_TREE_CONSTFIND_TEMPLATE_BODY
++#define FABLE_RETAIL_CENGINEPRIMITIVEHANDLE
++#define FABLE_RETAIL_MINIMAP_REGION_EXIT_MARKERS_PASS30
++#define FABLE_RETAIL_CCHARSTRING_GETLENGTH_IFELSE
++#define FABLE_RETAIL_CTHING_GETSCRIPTNAME
++#define FABLE_RETAIL_CTCDREGIONEXIT_MINIMAPLABEL
++#define FABLE_RETAIL_CTCDREGIONEXIT_ISREVERSEDONMINIMAP
++#define FABLE_RETAIL_IS_THING_ALIVE
++#define FABLE_RETAIL_CMINIMAPDISPLAY_DRAWMARKERS
++#define FABLE_RETAIL_CMINIMAPDISPLAY_ADDMARKER
++#include "fable_compiler.h"
++#include "engine/CThingFilter_HasTCOfLeafType.h"
++#include "engine/CTCDRegionExit.h"
++#include "engine/CTCActionUseScriptedHook.h"
++#include <string.h>
++#include "stlport/fable_containers.h"
++#include "stlport/fable_map.h"
++#include "stlport/fable_algorithm.h"
++#include "fable_string.h"
++#include "fable_game_text_bank.h"
++#include "engine/C2DVector.h"
++#include "engine/CRGBColour.h"
++#include "engine/CRegion.h"
++#include "engine/CWorldMap.h"
++#include "engine/CWorld.h"
++#include "engine/CMainGameComponent.h"
++#include "engine/CThing.h"
++#include "engine/CCountedPointer.h"
++#include "engine/CDefPointer.h"
++#include "engine/CIntelligentPointer.h"
++#include "engine/CGameDefinitionManager.h"
++#include "engine/NUISystem_CUIMiscThingsDef.h"
++#include "engine/NUISystem_CUIScreenUnitConverter.h"
++#include "engine/NUISystem_CComponent.h"
++#include "engine/NUISystem_CAction.h"
++#include "engine/NUISystem_CDeletion.h"
++#include "engine/NUISystem_CUIStateDef.h"
++#include "engine/NUISystem_CUIState.h"
++#include "engine/NUISystem_CManager.h"
++#include "engine/NUISystem_CList.h"
++#include "engine/NUISystem_CViewport.h"
++#include "engine/NUISystem_CZoomingComponent.h"
++#include "engine/NUISystem_CComponentContainer.h"
++#include "stlport/fable_ui_size_copies.h"
++#include "engine/NUISystem_CSprite.h"
++#include "engine/CText.h"
++#include "engine/CQuestCardDef.h"
++#include "engine/CTCQuestCard.h"
++#include "engine/CQuestManager.h"
++#include "engine/CPlayerManager.h"
++#include "engine/CPlayer.h"
++#include "engine/CThingPlayerCreature.h"
++#include "engine/CTCPhysicsBase.h"
++#include "engine/CTCInventoryMap.h"
++#include "engine/CThingAICreature.h"
++#include "engine/CThingMarker.h"
++#include "engine/CThingBuilding.h"
++#include "engine/CDefString.h"
++#include "engine/CPlayerGui.h"
++#include "engine/CPlayerGuiDef.h"
++#include "engine/CMiniMapDisplay.h"
++#include "engine/CThingSearchTools.h"
++#include "engine/CFilter_Bind2.h"
++#include "engine/CThingFilter_HasTC.h"
++#include "engine/CThingFilter_InMap.h"
++#include "engine/CThingFilter_HasInformation.h"
++#include "engine/CThingFilter_EnemyCreature.h"
++#include "engine/CTCFollowed.h"
++#include "engine/CTCTeleporter.h"
++#include "engine/CTCBuyableHouse.h"
++#include "engine/CTCWife.h"
++#include "engine/CTCShop.h"
++#include "engine/CTCShopKeeper.h"
+ #include "engine/C3DVector.h"
+-extern const float g_mapEdgeZ;                     // 0x01253D40
+-extern const float g_mapEdgeY;                     // 0x01257088
+-class CTCInventoryMap { public:
+-    unsigned char _pad000[0x184];
+-    bool          m_clipAboveZ;                    // +0x184
+-    bool          m_clipBelowZ;                    // +0x185
+-    bool          m_clipBelowY;                    // +0x186
+-    bool          m_clipAboveY;                    // +0x187
+-protected:
+-    bool IsThingAsPosBeingDrawn(const C3DVector& pos) const;
+-public:
+-};
+-
++#include "engine/CMap.h"
++#include "engine/CGraphicDataBank.h"
++#include "engine/ThingAlive.h"
++using namespace NUISystem;
++// 0x005FABA0
+ bool CTCInventoryMap::IsThingAsPosBeingDrawn(const C3DVector& pos) const
+ {
+-    if (m_clipAboveZ && pos.Z > g_mapEdgeZ)
++    if (MiniMapIsPrisonCourtyard1 && pos.Z > 51.0f)
+         return false;
+-    if (m_clipBelowZ && pos.Z <= g_mapEdgeZ)
++    if (MiniMapIsPrisonCourtyard2 && pos.Z <= 51.0f)
+         return false;
+-    if (m_clipBelowY && pos.Y <= g_mapEdgeY)
++    if (MiniMapIsHeadsmansHillNorth && pos.Y <= 4740.0f)
+         return false;
+-    if (m_clipAboveY && pos.Y > g_mapEdgeY)
++    if (MiniMapIsHeadsmansHillSouth && pos.Y > 4740.0f)
+         return false;
+     return true;
+-}
+\ No newline at end of file
++}
++// 0x005FBAA0; the notes stand in the row's own file, as those of the two below.
++void CTCInventoryMap::GetRelativePosOnMiniMap(CRegion& region, const C3DVector& position, C2DVector& relative) const
++{
++    std::vector<long> maps = region.GetMaps();
++    C2DCoordI tl = PeekWorld().PeekWorldMap().PeekMap(maps[0]).GetWorldPosition();
++    C2DCoordI br;
++    br.X = PeekWorld().PeekWorldMap().PeekMap(maps[0]).GetWorldSizeX() + tl.X;
++    br.Y = PeekWorld().PeekWorldMap().PeekMap(maps[0]).GetWorldSizeY() + tl.Y;
++    for (unsigned int i = 1; i < maps.size(); ++i) {
++        const CMap& map = PeekWorld().PeekWorldMap().PeekMap(maps[i]);
++        if (tl.X > map.GetWorldPosition().X)
++            tl.X = map.GetWorldPosition().X;
++        long top = map.GetWorldPosition().Y;
++        if (tl.Y > top)
++            tl.Y = top;
++        if (br.X < map.GetWorldPosition().X + map.GetWorldSizeX())
++            br.X = map.GetWorldPosition().X + map.GetWorldSizeX();
++        if (br.Y < map.GetWorldSizeY() + top)
++            br.Y = map.GetWorldSizeY() + top;
++    }
++    relative.X = position.X - tl.X;
++    relative.Y = position.Y - tl.Y;
++    long width = br.X - tl.X;
++    long height = br.Y - tl.Y;
++    relative.X /= (float)width;
++    relative.Y /= (float)height;
++    float scale[2];
++    for (int k = 0; k < 2; ++k)
++        scale[k] = 1.0f;
++    if (width > height)
++        scale[1] = (float)height / (float)width;
++    else if (width < height)
++        scale[0] = (float)width / (float)height;
++    relative.X *= scale[0];
++    relative.Y *= scale[1];
++    float graphicWidth = (float)CMainGameComponent::Get()->PeekEngineGraphics().GetGraphicFrameWidth(GetMiniMapGraphic(region), 0);
++    float graphicHeight = (float)CMainGameComponent::Get()->PeekEngineGraphics().GetGraphicFrameHeight(GetMiniMapGraphic(region), 0);
++    relative.X = (relative.X * region.GetMiniMapScale() - 0.5f) * graphicWidth;
++    relative.Y = ((1.0f - relative.Y) * region.GetMiniMapScale() - 0.5f) * graphicHeight;
++    relative.X += region.GetMiniMapOffset().X * region.GetMiniMapScale();
++    relative.Y += region.GetMiniMapOffset().Y * region.GetMiniMapScale();
++}
++#define for if (0) {} else for
++// 0x005FE840
++void CTCInventoryMap::ConstructRegionExitMarkers(NUISystem::CComponent* pmini_map, CRegion& region)
++{
++    const CWorld& world = CMainGameComponent::Get()->PeekWorld();
++    const CWorldMap& world_map = world.PeekWorldMap();
++    const long current_region = world_map.GetRegionNumberFromName(region.GetName());
++    CCountedPointer<NUISystem::CComponent> psprite;
++    NUISystem::CManager* pmanager = NUISystem::CManager::GetInstance();
++    NUISystem::CSprite* psprite_real;
++
++    std::set<long> core_quest_next_regions;
++    std::set<long> optional_quest_next_regions;
++    const std::list<CIntelligentPointer<CThing> >& active_quest_cards = CQuestManager::Get().GetActiveQuestCards();
++    for (std::list<CIntelligentPointer<CThing> >::const_iterator quest_card_it = active_quest_cards.begin(); quest_card_it != active_quest_cards.end(); ++quest_card_it)
++    {
++        const CThing* pquest_card = quest_card_it->Get();
++        if (IS_THING_ALIVE(pquest_card))
++        {
++            const CTCQuestCard* ptc_quest_card = 0;
++            pquest_card->PeekTC(&ptc_quest_card);
++
++            long quest_region_id = world_map.GetRegionNumberFromName(ptc_quest_card->GetRegionName());
++            if (quest_region_id > 0)
++            {
++                long next_region = world_map.GetNextRegionOnRouteTo(current_region, quest_region_id);
++                if (next_region > 0)
++                {
++                    if (ptc_quest_card->IsCore())
++                    {
++                        core_quest_next_regions.insert(next_region);
++                    }
++                    else if (ptc_quest_card->IsRouteToAppearOnMinimap())
++                    {
++                        optional_quest_next_regions.insert(next_region);
++                    }
++                }
++            }
++        }
++    }
++
++    std::list<const CThing*> exit_list;
++    world.PeekThingSearchTools().GetAllThings<CThing>(CThingFilter_HasTC(CTCDRegionExit::StatGetInterfaceType()), exit_list);
++    for (std::list<const CThing*>::const_iterator it = exit_list.begin(); it != exit_list.end(); ++it)
++    {
++        const CThing* pthing = *it;
++        if (IsThingAsPosBeingDrawn(pthing->GetPos()))
++        {
++            const CTCDRegionExit* ptcd_region_exit;
++            pthing->PeekTCDriver(&ptcd_region_exit);
++            if (ptcd_region_exit->IsActive() && !ptcd_region_exit->IsHiddenOnMiniMap())
++            {
++                CUIMiniMapMarker marker;
++                marker.UIDefName = CCharString("UI_EXIT_MARKER");
++                marker.Region = PeekWorld().PeekWorldMap().GetRegionNumberFromName(region.GetName());
++                long connected_region_id = world_map.GetRegionNumberFromName(ptcd_region_exit->GetNameOfRegionConnectingTo());
++
++                if (pthing->GetScriptName() != "NoQuestRoute")
++                {
++                    if (core_quest_next_regions.find(connected_region_id) != core_quest_next_regions.end())
++                    {
++                        marker.UIDefName = CCharString("UI_EXIT_CORE_MARKER");
++                    }
++                    else if (optional_quest_next_regions.find(connected_region_id) != optional_quest_next_regions.end())
++                    {
++                        marker.UIDefName = CCharString("UI_EXIT_OPTIONAL_MARKER");
++                    }
++                }
++
++#pragma inline_depth(0)
++                psprite.Reset(pmanager->CreateComponent(marker.UIDefName, false));
++#pragma inline_depth()
++                psprite_real = (NUISystem::CSprite*)psprite.Get();
++                marker.UIDefName = CCharString("UI_EXIT_MARKER");
++                if (pthing->GetPhysicsTC())
++                {
++                    marker.Angle = 1.0f - pthing->GetPhysicsTC()->GetFacingAngleXY();
++                    psprite_real->SetAngle(marker.Angle);
++                    if (ptcd_region_exit->IsReversedOnMiniMap())
++                    {
++                        marker.Angle += 0.5f;
++                        psprite_real->SetAngle(marker.Angle);
++                    }
++                }
++                C2DVector relative_pos;
++                GetRelativePosOnMiniMap(region, pthing->GetPos(), relative_pos);
++                psprite->GetStates()[0].Position = relative_pos;
++                pmini_map->AddChild(psprite);
++                marker.Position = relative_pos;
++                marker.DefNameLength = marker.UIDefName.GetLength();
++                MiniMapMarkers.push_back(marker);
++            }
++        }
++    }
++
++    std::list<const CThing*> objects_list;
++    world.PeekThingSearchTools().GetAllThings<CThing>(CThingFilter_HasTCOfLeafType<CTCActionUseScriptedHook>(), objects_list);
++    for (std::list<const CThing*>::const_iterator it = objects_list.begin(); it != objects_list.end(); ++it)
++    {
++        const CThing* pthing = *it;
++        if (IsThingAsPosBeingDrawn(pthing->GetPos()))
++        {
++            const CTCActionUseScriptedHook* ptc_scripted_hook;
++            pthing->PeekTC(&ptc_scripted_hook);
++            if (!ptc_scripted_hook->IsHiddenOnMiniMap())
++            {
++                CThing* pentrance = ptc_scripted_hook->GetPEntranceConnectedTo();
++                if (IS_THING_ALIVE(pentrance))
++                {
++                    CUIMiniMapMarker marker;
++                    marker.UIDefName = CCharString("UI_EXIT_MARKER");
++                    marker.Region = PeekWorld().PeekWorldMap().GetRegionNumberFromName(region.GetName());
++                    long connected_region_id = world_map.GetRegionNumberMapIsIn(world_map.GetMapNumberAt(pentrance->GetPos()));
++
++                    if (core_quest_next_regions.find(connected_region_id) != core_quest_next_regions.end())
++                    {
++                        marker.UIDefName = CCharString("UI_EXIT_CORE_MARKER");
++                    }
++                    else if (optional_quest_next_regions.find(connected_region_id) != optional_quest_next_regions.end())
++                    {
++                        marker.UIDefName = CCharString("UI_EXIT_OPTIONAL_MARKER");
++                    }
++
++#pragma inline_depth(0)
++                    psprite.Reset(pmanager->CreateComponent(marker.UIDefName, false));
++#pragma inline_depth()
++                    psprite_real = (NUISystem::CSprite*)psprite.Get();
++                    marker.UIDefName = CCharString("UI_EXIT_MARKER");
++                    if (pthing->GetPhysicsTC())
++                    {
++                        marker.Angle = 1.0f - pthing->GetPhysicsTC()->GetFacingAngleXY();
++                        psprite_real->SetAngle(marker.Angle);
++                        if (ptc_scripted_hook->IsReversedOnMiniMap())
++                        {
++                            marker.Angle += 0.5f;
++                            psprite_real->SetAngle(marker.Angle);
++                        }
++                    }
++                    C2DVector relative_pos;
++                    GetRelativePosOnMiniMap(region, pthing->GetPos(), relative_pos);
++                    psprite->GetStates()[0].Position = relative_pos;
++                    pmini_map->AddChild(psprite);
++                    marker.Position = relative_pos;
++                    marker.DefNameLength = marker.UIDefName.GetLength();
++                    MiniMapMarkers.push_back(marker);
++                }
++            }
++        }
++    }
++}
++// 0x00603000
++void CTCInventoryMap::CreateMiniMapMarkers(NUISystem::CComponent* pmini_map, CRegion& region)
++{
++    NUISystem::CManager* pmanager = NUISystem::CManager::GetInstance();
++    CCountedPointer<NUISystem::CComponent> psprite;
++    NUISystem::CSprite* psprite_real;
++    const CPlayerGuiDef& player_gui_def = CPlayerGui::PeekGuiDef();
++    MiniMapIsPrisonCourtyard1 = false;
++    MiniMapIsPrisonCourtyard2 = false;
++    MiniMapIsHeadsmansHillNorth = false;
++    MiniMapIsHeadsmansHillSouth = false;
++    std::map<CCharString, long>::const_iterator graphic = player_gui_def.MiniMapGraphics.find(region.GetMiniMapGraphic());
++    if (graphic != player_gui_def.MiniMapGraphics.end()) {
++        std::map<CCharString, long>::const_iterator prison_it = player_gui_def.MiniMapGraphics.find("MINIMAP_PRISONCOURTYARD1");
++        std::map<CCharString, long>::const_iterator prison_it_2 = player_gui_def.MiniMapGraphics.find("MINIMAP_PRISONCOURTYARD2");
++        std::map<CCharString, long>::const_iterator hill_it = player_gui_def.MiniMapGraphics.find("MINIMAP_EXECUTIONTREE");
++        if (GetMiniMapGraphic(region) == (unsigned long)prison_it->second)
++            MiniMapIsPrisonCourtyard1 = true;
++        else if (GetMiniMapGraphic(region) == (unsigned long)prison_it_2->second) {
++            MiniMapIsPrisonCourtyard1 = false;
++            MiniMapIsPrisonCourtyard2 = true;
++        } else if (GetMiniMapGraphic(region) == (unsigned long)hill_it->second)
++            MiniMapIsHeadsmansHillNorth = true;
++    }
++    CThingPlayerCreature* phero = CMainGameComponent::Get()->GetPlayerManager().GetMainPlayer().GetPControlledCreature();
++    if (phero && !phero->IsDead()) {
++        if (MiniMapIsHeadsmansHillNorth && phero->GetPos().Y <= 4740.0f) {
++            MiniMapIsHeadsmansHillNorth = false;
++            MiniMapIsHeadsmansHillSouth = true;
++        } else if (MiniMapIsHeadsmansHillSouth && phero->GetPos().Y > 4740.0f) {
++            MiniMapIsHeadsmansHillNorth = true;
++            MiniMapIsHeadsmansHillSouth = false;
++        }
++    }
++    if (PeekWorld().PeekWorldMap().GetRegionNumberFromName(region.GetName()) != PeekWorld().PeekWorldMap().GetRegionNumberMapIsIn(GetParentThing().GetCurrentMapNumber())) {
++        // Not the hero's region: re-create the markers kept from the last visit.
++        for (unsigned long count = 0; count < MiniMapMarkers.size(); ++count) {
++            if (MiniMapMarkers[count].Region == PeekWorld().PeekWorldMap().GetRegionNumberFromName(region.GetName())) {
++                const CUIMiniMapMarker& mini_map_marker = MiniMapMarkers[count];
++#pragma inline_depth(0)
++                psprite.Reset(pmanager->CreateComponent(mini_map_marker.UIDefName, false));
++#pragma inline_depth()
++                psprite->GetStates()[0].Position = MiniMapMarkers[count].Position;
++                psprite_real = GFDebugPDynamicCast(psprite.Get(), (NUISystem::CSprite*)0);
++                if (MiniMapMarkers[count].GraphicIndex)
++                    psprite_real->SetGraphicIndex(MiniMapMarkers[count].GraphicIndex);
++                psprite_real->SetAngle(MiniMapMarkers[count].Angle);
++                pmini_map->AddChild(psprite);
++            }
++        }
++        return;
++    }
++    std::vector<long> region_maps = region.GetMaps();
++    if (region_maps.empty())
++        return;
++    for (unsigned long count = 0; count < region_maps.size(); ++count)
++        if (!PeekWorld().PeekWorldMap().IsMapLoaded(region_maps[count]))
++            return;
++    for (std::vector<CUIMiniMapMarker>::iterator map_it = MiniMapMarkers.begin(); map_it != MiniMapMarkers.end(); ) {
++        if (map_it->Region == PeekWorld().PeekWorldMap().GetRegionNumberFromName(region.GetName()))
++            MiniMapMarkers.erase(map_it);
++        else
++            ++map_it;
++    }
++    if (phero && !phero->IsDead()) {
++#pragma inline_depth(0)
++        psprite.Reset(pmanager->CreateComponent("UI_HERO_MARKER", false));
++#pragma inline_depth()
++        psprite_real = GFDebugPDynamicCast(psprite.Get(), (NUISystem::CSprite*)0);
++        C2DVector relative_pos;
++        GetRelativePosOnMiniMap(region, phero->GetPos(), relative_pos);
++        psprite->GetStates()[0].Position = relative_pos;
++        // FITTED: AddChild in both arms (one cross-jumped AddChild in the bytes, 0x00603552; see the row's own file).
++        if (phero->GetPhysicsTC()) {
++            psprite_real->SetAngle(1.0f - phero->GetPhysicsTC()->GetFacingAngleXY());
++            pmini_map->AddChild(psprite);
++        } else
++            pmini_map->AddChild(psprite);
++    }
++    // Creatures with information that are not the hero's body guards.
++    for (unsigned long i = 0; i < region_maps.size(); ++i) {
++        std::list<CThingAICreature*> creature_list;
++        CThingFilter_HasInformation hasInformation;
++        PeekWorld().PeekThingSearchTools().GetAllLeafThings<CThingAICreature>(GFFilter_Bind2(hasInformation, CThingFilter_InMap(PeekWorld().PeekWorldMap(), region_maps[i])), creature_list);
++        for (std::list<CThingAICreature*>::iterator it = creature_list.begin(); it != creature_list.end(); ++it) {
++            CThingAICreature* pcreature = *it;
++            std::vector<CThing*> followers;
++            CTCFollowed* ptc_followed;
++            if (GetParentThing().GetTC(&ptc_followed))
++                ptc_followed->GetFollowers(followers);
++            if (std::find(followers.begin(), followers.end(), pcreature) == followers.end()
++                || !(pcreature->GetDefGlobalIndex() == (unsigned long)CGameDefinitionManager::Get().GetDefGlobalIndexFromName("CREATURE_BODY_GUARD")
++                    || pcreature->GetDefGlobalIndex() == (unsigned long)CGameDefinitionManager::Get().GetDefGlobalIndexFromName("CREATURE_BODY_GUARD_WEAK")
++                    || pcreature->GetDefGlobalIndex() == (unsigned long)CGameDefinitionManager::Get().GetDefGlobalIndexFromName("CREATURE_BODY_GUARD_GOOD")
++                    || pcreature->GetDefGlobalIndex() == (unsigned long)CGameDefinitionManager::Get().GetDefGlobalIndexFromName("CREATURE_BODY_GUARD_GOOD_WEAK"))) {
++#pragma inline_depth(0)
++                psprite.Reset(pmanager->CreateComponent("UI_INTERESTING_MARKER", false));
++#pragma inline_depth()
++                if (IsThingAsPosBeingDrawn(pcreature->GetPos())) {
++                    C2DVector relative_pos;
++                    GetRelativePosOnMiniMap(region, pcreature->GetPos(), relative_pos);
++                    psprite->GetStates()[0].Position = relative_pos;
++                    pmini_map->AddChild(psprite);
++                }
++            }
++        }
++    }
++    // Teleporters.
++    for (unsigned long i = 0; i < region_maps.size(); ++i) {
++        std::list<const CThingMarker*> marker_list;
++        PeekWorld().PeekThingSearchTools().GetAllLeafThings<CThingMarker>(GFFilter_Bind2(CThingFilter_HasTC(TCI_TELEPORTER), CThingFilter_InMap(PeekWorld().PeekWorldMap(), region_maps[i])), marker_list);
++        for (std::list<const CThingMarker*>::const_iterator it = marker_list.begin(); it != marker_list.end(); ++it) {
++            if (IsThingAsPosBeingDrawn((*it)->GetPos())) {
++                const CTCTeleporter* ptc_teleporter;
++                (*it)->PeekTC(&ptc_teleporter);
++                psprite.Reset(pmanager->CreateComponent("UI_TELEPORT_MARKER", false));
++                C2DVector relative_pos;
++                GetRelativePosOnMiniMap(region, (*it)->GetPos(), relative_pos);
++                psprite->GetStates()[0].Position = relative_pos;
++                pmini_map->AddChild(psprite);
++                if (!ptc_teleporter->IsActive())
++                    psprite->MakeUnavailable();
++                CUIMiniMapMarker marker;
++                marker.Position = relative_pos;
++                marker.Region = PeekWorld().PeekWorldMap().GetRegionNumberFromName(region.GetName());
++                marker.UIDefName = CCharString("UI_TELEPORT_MARKER");
++                marker.DefNameLength = marker.UIDefName.GetLength();
++                marker.GraphicIndex = 0;
++                MiniMapMarkers.push_back(marker);
++            }
++        }
++    }
++    // Houses owned by the hero or for sale.
++    for (unsigned long i = 0; i < region_maps.size(); ++i) {
++        std::list<const CThingBuilding*> building_list;
++        PeekWorld().PeekThingSearchTools().GetAllLeafThings<CThingBuilding>(GFFilter_Bind2(CThingFilter_HasTC(TCI_BUYABLE_HOUSE), CThingFilter_InMap(PeekWorld().PeekWorldMap(), region_maps[i])), building_list);
++        for (std::list<const CThingBuilding*>::const_iterator it = building_list.begin(); it != building_list.end(); ++it) {
++            if (IsThingAsPosBeingDrawn((*it)->GetPos())) {
++                const CTCBuyableHouse* pbuyable_house;
++                (*it)->PeekTC(&pbuyable_house);
++                CUIMiniMapMarker marker;
++                if (pbuyable_house->GetOwnedByPlayer()) {
++                    psprite.Reset(pmanager->CreateComponent("UI_HOUSE_OWNED_MARKER", false));
++                    marker.UIDefName = CCharString("UI_HOUSE_OWNED_MARKER");
++                } else if (pbuyable_house->IsForSale()) {
++                    psprite.Reset(pmanager->CreateComponent("UI_HOUSE_FOR_SALE_MARKER", false));
++                    marker.UIDefName = CCharString("UI_HOUSE_FOR_SALE_MARKER");
++                }
++                if (pbuyable_house->GetOwnedByPlayer() || pbuyable_house->IsForSale()) {
++                    C2DVector relative_pos;
++                    GetRelativePosOnMiniMap(region, (*it)->GetPos(), relative_pos);
++                    psprite->GetStates()[0].Position = relative_pos;
++                    pmini_map->AddChild(psprite);
++                    marker.Position = relative_pos;
++                    marker.Region = PeekWorld().PeekWorldMap().GetRegionNumberFromName(region.GetName());
++                    marker.DefNameLength = marker.UIDefName.GetLength();
++                    marker.GraphicIndex = 0;
++                    MiniMapMarkers.push_back(marker);
++                }
++            }
++        }
++    }
++    // Wives and creatures attracted to the hero.
++    for (unsigned long i = 0; i < region_maps.size(); ++i) {
++        std::vector<CThingAICreature*> wives;
++        PeekWorld().PeekThingSearchTools().GetAllLeafThings<CThingAICreature>(GFFilter_Bind2(CThingFilter_HasTC(TCI_WIFE), CThingFilter_InMap(PeekWorld().PeekWorldMap(), region_maps[i])), wives);
++        for (unsigned long count = 0; count < wives.size(); ++count) {
++            if (IsThingAsPosBeingDrawn(wives[count]->GetPos())) {
++                CTCWife* ptc_wife;
++                wives[count]->GetTC(&ptc_wife);
++                CUIMiniMapMarker marker;
++                if (ptc_wife->IsMarriedToThePlayer()) {
++                    psprite.Reset(pmanager->CreateComponent("UI_WIFE_MARKER", false));
++                    marker.UIDefName = CCharString("UI_WIFE_MARKER");
++                } else if (ptc_wife->IsAttractedToHero()) {
++                    psprite.Reset(pmanager->CreateComponent("UI_ATTRACTED_MARKER", false));
++                    marker.UIDefName = CCharString("UI_ATTRACTED_MARKER");
++                }
++                if (ptc_wife->IsMarriedToThePlayer() || ptc_wife->IsAttractedToHero()) {
++                    C2DVector relative_pos;
++                    GetRelativePosOnMiniMap(region, wives[count]->GetPos(), relative_pos);
++                    psprite->GetStates()[0].Position = relative_pos;
++                    pmini_map->AddChild(psprite);
++                    marker.Position = relative_pos;
++                    marker.Region = PeekWorld().PeekWorldMap().GetRegionNumberFromName(region.GetName());
++                    marker.DefNameLength = marker.UIDefName.GetLength();
++                    marker.GraphicIndex = 0;
++                    MiniMapMarkers.push_back(marker);
++                }
++            }
++        }
++    }
++    // Enemies of the hero (not the guild sparrows).
++    if (phero && !phero->IsDead()) {
++        for (unsigned long i = 0; i < region_maps.size(); ++i) {
++            std::vector<CThingAICreature*> enemies;
++            PeekWorld().PeekThingSearchTools().GetAllLeafThings<CThingAICreature>(GFFilter_Bind2(CThingFilter_EnemyCreature(*phero), CThingFilter_InMap(PeekWorld().PeekWorldMap(), region_maps[i])), enemies);
++            for (unsigned long count = 0; count < enemies.size(); ++count) {
++                if (IsThingAsPosBeingDrawn(enemies[count]->GetPos()) && !(enemies[count]->GetDefName() == "CREATURE_BIRD_GUILD_SPARROW")) {
++                    psprite.Reset(pmanager->CreateComponent("UI_ENEMY_MARKER", false));
++                    C2DVector relative_pos;
++                    GetRelativePosOnMiniMap(region, enemies[count]->GetPos(), relative_pos);
++                    psprite->GetStates()[0].Position = relative_pos;
++                    pmini_map->AddChild(psprite);
++                    CUIMiniMapMarker marker;
++                    marker.Position = relative_pos;
++                    marker.Region = PeekWorld().PeekWorldMap().GetRegionNumberFromName(region.GetName());
++                    marker.UIDefName = CCharString("UI_ENEMY_MARKER");
++                    marker.DefNameLength = marker.UIDefName.GetLength();
++                    marker.GraphicIndex = 0;
++                    MiniMapMarkers.push_back(marker);
++                }
++            }
++        }
++    }
++    // Demon doors.
++    std::list<const CThingCreatureBase*> demon_door_list;
++    PeekWorld().PeekThingSearchTools().GetAllThings<CThingCreatureBase>(std::mem_fun_ref(&CThingCreatureBase::IsDemonDoor), demon_door_list);
++    for (std::list<const CThingCreatureBase*>::const_iterator it = demon_door_list.begin(); it != demon_door_list.end(); ++it) {
++        const CThingCreatureBase* pdemon_door = *it;
++        if (IsThingAsPosBeingDrawn(pdemon_door->GetPos())) {
++            psprite.Reset(pmanager->CreateComponent("UI_DEMON_DOOR_MARKER", false));
++            C2DVector relative_pos;
++            GetRelativePosOnMiniMap(region, pdemon_door->GetPos(), relative_pos);
++            psprite->GetStates()[0].Position = relative_pos;
++            pmini_map->AddChild(psprite);
++            CUIMiniMapMarker marker;
++            marker.Position = relative_pos;
++            marker.Region = PeekWorld().PeekWorldMap().GetRegionNumberFromName(region.GetName());
++            marker.UIDefName = CCharString("UI_DEMON_DOOR_MARKER");
++            marker.DefNameLength = marker.UIDefName.GetLength();
++            marker.GraphicIndex = 0;
++            MiniMapMarkers.push_back(marker);
++        }
++    }
++    ConstructRegionExitMarkers(pmini_map, region);
++    // Traders whose shop keeper is in.
++    for (unsigned long i = 0; i < region_maps.size(); ++i) {
++        std::list<const CThingCreatureBase*> trader_list;
++        PeekWorld().PeekThingSearchTools().GetAllThings<CThingCreatureBase>(GFFilter_Bind2(CThingFilter_HasTC(TCI_SHOP_KEEPER), CThingFilter_InMap(PeekWorld().PeekWorldMap(), region_maps[i])), trader_list);
++        for (std::list<const CThingCreatureBase*>::const_iterator it = trader_list.begin(); it != trader_list.end(); ++it) {
++            const CThingCreatureBase* ptrader = *it;
++            if (IsThingAsPosBeingDrawn(ptrader->GetPos()) && IS_THING_ALIVE(ptrader) && ptrader->HasTC(TCI_SHOP)) {
++                const CTCShopKeeper* ptc_shopkeeper;
++                if (ptrader->PeekTC(&ptc_shopkeeper) && ptc_shopkeeper->GetShopTC() && ptc_shopkeeper->GetShopTC()->IsShopKeeperAvailable()) {
++                    psprite.Reset(pmanager->CreateComponent("UI_TRADER_MARKER", false));
++                    C2DVector relative_pos;
++                    GetRelativePosOnMiniMap(region, ptrader->GetPos(), relative_pos);
++                    psprite->GetStates()[0].Position = relative_pos;
++                    pmini_map->AddChild(psprite);
++                    CUIMiniMapMarker marker;
++                    marker.Position = relative_pos;
++                    marker.Region = PeekWorld().PeekWorldMap().GetRegionNumberFromName(region.GetName());
++                    marker.UIDefName = CCharString("UI_TRADER_MARKER");
++                    marker.DefNameLength = marker.UIDefName.GetLength();
++                    marker.GraphicIndex = 0;
++                    MiniMapMarkers.push_back(marker);
++                }
++            }
++        }
++    }
++    // Markers placed on the mini map by scripts.
++    std::list<const CMiniMapDisplay::CMarkerInfo*> hud_markers;
++    CTBaseSingletonNoDefaultAlloc<CPlayerGui>::Get().GetMiniMap().GetNonAutoMarkers(hud_markers);
++    for (std::list<const CMiniMapDisplay::CMarkerInfo*>::iterator it = hud_markers.begin(); it != hud_markers.end(); ++it) {
++        const CMiniMapDisplay::CMarkerInfo* pmarker = *it;
++        C3DVector pos;
++        if (pmarker->GetPThing())
++            pos = pmarker->GetPThing()->GetPos();
++        if (!IsThingAsPosBeingDrawn(pos))
++            continue;
++        psprite.Reset(pmanager->CreateComponent("UI_MINI_MAP_MARKER", false));
++        C2DVector relative_pos;
++        GetRelativePosOnMiniMap(region, pos, relative_pos);
++        psprite->GetStates()[0].Position = relative_pos;
++        GFDebugPDynamicCast(psprite.Get(), (NUISystem::CSprite*)0)->SetGraphicIndex(pmarker->GetGraphicIndex());
++        pmini_map->AddChild(psprite);
++    }
++    // The hero's henchmen.
++    std::vector<CThing*> followers;
++    CTCFollowed* ptc_followed;
++    if (GetParentThing().GetTC(&ptc_followed))
++        ptc_followed->GetFollowers(followers);
++    for (unsigned long i = 0; i < followers.size(); ++i) {
++        CThing* phenchman = followers[i];
++        if (IsThingAsPosBeingDrawn(phenchman->GetPos()))
++            if (phenchman->GetDefGlobalIndex() == (unsigned long)CGameDefinitionManager::Get().GetDefGlobalIndexFromName("CREATURE_BODY_GUARD")
++                || phenchman->GetDefGlobalIndex() == (unsigned long)CGameDefinitionManager::Get().GetDefGlobalIndexFromName("CREATURE_BODY_GUARD_WEAK")
++                || phenchman->GetDefGlobalIndex() == (unsigned long)CGameDefinitionManager::Get().GetDefGlobalIndexFromName("CREATURE_BODY_GUARD_GOOD")
++                || phenchman->GetDefGlobalIndex() == (unsigned long)CGameDefinitionManager::Get().GetDefGlobalIndexFromName("CREATURE_BODY_GUARD_GOOD_WEAK")) {
++            psprite.Reset(pmanager->CreateComponent("UI_HENCHMAN_MARKER", false));
++            C2DVector relative_pos;
++            GetRelativePosOnMiniMap(region, phenchman->GetPos(), relative_pos);
++            psprite->GetStates()[0].Position = relative_pos;
++            pmini_map->AddChild(psprite);
++            CUIMiniMapMarker marker;
++            marker.Position = relative_pos;
++            marker.Region = PeekWorld().PeekWorldMap().GetRegionNumberFromName(region.GetName());
++            marker.UIDefName = CCharString("UI_HENCHMAN_MARKER");
++            marker.DefNameLength = marker.UIDefName.GetLength();
++            marker.GraphicIndex = 0;
++            MiniMapMarkers.push_back(marker);
++        }
++    }
++}
++#undef for
+diff --git a/rebuild/src/compiled/00/60/CTCInventoryMap_CreateMiniMapMarkers_00603000.cpp b/rebuild/src/compiled/00/60/CTCInventoryMap_CreateMiniMapMarkers_00603000.cpp
+index 368147fc3e..2bef180615 100644
+--- a/rebuild/src/compiled/00/60/CTCInventoryMap_CreateMiniMapMarkers_00603000.cpp
++++ b/rebuild/src/compiled/00/60/CTCInventoryMap_CreateMiniMapMarkers_00603000.cpp
+@@ -1,565 +1,12 @@
+-// CTCInventoryMap::CreateMiniMapMarkers(NUISystem::CComponent* parent, CRegion& region) -- builds the mini-map marker sprites of a region
+-// Grade: RELOCATION_MATCH(9571v9571) -- 303/303 calls. EVIDENCED: GetParentThing().GetCurrentMapNumber() (FableWin PDB accessor; siblings 0x005FF190 / 0x00605570 spell it so); the same-TU bodies of IsThingAsPosBeingDrawn (0x005FABA0) and GetRelativePosOnMiniMap (0x005FBAA0) defined above the row with their landed texts (c2 sees them: this alone fixed the this / it reload order at 0x00603C22). FITTED (chosen by grading, byte-neutral, behaviour-neutral): (1) the hero block writes `parent->AddChild(marker);` in both arms of `if (physics)` (VC7.1 cross-jumps the tails, the bytes are one AddChild; the extra arm block lowers the c2 priority of the `this` piece by one unit so the teleporter list head wins ebx, as retail); (2) the traders loop `it` declared first + `if (it != traders.end()) do { ... } while (++it != traders.end());` (reload of `it` at the loop top, 0x00604B40); (3) three loop-entry guards c2 folds without bytes (`if (!maps.empty())` before the IsMapLoaded loop and the creatures loop, `it` declared first + `if (it != creatures.end())` before the creatures for) -- static frequencies only, they decide the creatures Reset call at 0x00603838; byte-identical alternative for (3): no guards + scoped `#pragma inline_depth(0)` ... `#pragma inline_depth()` round the creatures marker.Reset (measured, wfB2 NOTES.md).
++// CTCInventoryMap::CreateMiniMapMarkers(NUISystem::CComponent* pmini_map, CRegion& region) -- builds the mini-map marker sprites of a region
+ // Retail: Fable.exe (TLC, VC7.1) @ 0x00603000, 9,571 bytes, thiscall `ret 8`.
+ // Leaf: ?CreateMiniMapMarkers@CTCInventoryMap@@QAEXPAVCComponent@NUISystem@@AAVCRegion@@@Z
+-#define FABLE_RETAIL_CCOUNTEDPOINTER_RELEASEDATA
+-// Q50-1 (DEF51), listed debt: keeps the user-declared ~CSubDefClassBase (engine/CSubDefClassBase.h opt-out; not the retail model,
+-// both PDBs mark it compiler-generated). With the implicit dtor VC7.1 swaps two independent loads in this leaf. Re-port under the implicit dtor.
+-#define FABLE_RETAIL_CSUBDEFCLASSBASE_DECLARED_DTOR
+-#define FABLE_RETAIL_DEF_CLASS_BASE
+-#define FABLE_RETAIL_CDEFPOINTER_RELEASE_SELFDELETING_POINTEE
+-#define FABLE_RETAIL_CIVCOUNTEDPOINTEEBASE_RELEASE_DELETES
+-#define FABLE_RETAIL_CPARENTDEFCLASSBASE
+-#define FABLE_RETAIL_CWORLDMAP
+-#define FABLE_RETAIL_CWORLD
+-#define FABLE_RETAIL_SCOPED_PTR
+-#define FABLE_RETAIL_CWIDESTRING
+-#define FABLE_RETAIL_CCHARSTRING
+-#define FABLE_RETAIL_CBASICSTRING_COMPARE_BODY
+-#define FABLE_RETAIL_CGAMECOMPONENT
+-#define FABLE_RETAIL_CMAINGAMECOMPONENT
+-#define FABLE_RETAIL_CMAINGAMECOMPONENT_TEXTBANK
+-#define FABLE_RETAIL_CMAINGAMECOMPONENT_WORLD
+-#define FABLE_RETAIL_CMAINGAMECOMPONENT_GETWORLD
+-#define FABLE_RETAIL_CMAINGAMECOMPONENT_SMART_POINTER_ACCESSORS
+-#define FABLE_RETAIL_CDATABANK
+-#define FABLE_RETAIL_CREGION
+-#define FABLE_RETAIL_CINTELLIGENTPOINTER
+-#define FABLE_RETAIL_CINTELLIGENTPOINTER_COPY
+-#define FABLE_RETAIL_CTHING
+-#define FABLE_RETAIL_CTHING_GETTC_ORIGINAL_CHAIN
+-#define FABLE_RETAIL_CTCQUESTCARD_STATGETINTERFACETYPE
+-#define FABLE_RETAIL_CTCBASE
+-#define FABLE_RETAIL_STLP_LIST
+-#define FABLE_RETAIL_STLP_MAP
+-#define FABLE_RETAIL_STLP_MAP_ORIGINAL_INSERT_BODY
+-#define FABLE_RETAIL_STLP_TREE_INSERT_UNIQUE_HINT_BODY
+-#define FABLE_RETAIL_STLP_SET
+-#define FABLE_RETAIL_STLP_TREE_CONSTFIND
+-#define FABLE_RETAIL_CTEXT
+-#define FABLE_RETAIL_CSPRITE
+-#define FABLE_RETAIL_CCOMPONENTCONTAINER
+-#define FABLE_RETAIL_CDEFINITIONMANAGER
+-#define FABLE_RETAIL_CDEFSTRINGTABLE
+-#define FABLE_RETAIL_CCLASS
+-#define FABLE_RETAIL_CRESOURCELIST
+-#define FABLE_RETAIL_CMANAGER
+-#define FABLE_RETAIL_C2DVECTOR
+-#define FABLE_RETAIL_C2DVECTOR_NAMED_RESULT_SUB
+-#define FABLE_RETAIL_CRGBCOLOUR
+-#define FABLE_RETAIL_CRGBCOLOUR_CTOR4_INITIALISE
+-#define FABLE_RETAIL_CUISCREENUNITCONVERTER_INLINE
+-#define FABLE_RETAIL_CUISCREENUNITCONVERTER_VECTOR
+-#define FABLE_RETAIL_CUISCREENUNITCONVERTER_VECTOR_INLINE
+-#define FABLE_RETAIL_CACTION_INLINE_CTOR
+-#define FABLE_RETAIL_CUISTATEDEF_IMPLICIT_DTOR
+-#define FABLE_RETAIL_CTCQUESTCARD
+-#define FABLE_RETAIL_CTCQUESTCARD_ACCESSORS
+-#define FABLE_RETAIL_CQUESTMANAGER
+-#define FABLE_RETAIL_CTCINVENTORYBASE_MINIMAPGRAPHIC
+-#define FABLE_RETAIL_CTCINVENTORYMAP_QUESTMARKERS
+-#define FABLE_RETAIL_CZOOMINGCOMPONENT_ZOOM
+-#define FABLE_RETAIL_STLP_LIST_CONSTRUCT_HELPER
+-#define FABLE_RETAIL_STLP_ALLOC_PROXY_REBIND
+-#define FABLE_RETAIL_CTCINVENTORYMAP_MAPMEMBERS
+-#define FABLE_RETAIL_CTCINVENTORYMAP_TELEPORT
+-#define FABLE_RETAIL_CTCINVENTORYMAP_REGIONDESCRIPTION
+-#define FABLE_RETAIL_CTCINVENTORYMAP_REGIONDESCRIPTION_ALL
+-#define FABLE_RETAIL_CTCINVENTORYMAP_GUILDSEALRECALLREGION
+-#define FABLE_RETAIL_CWORLDMAP_REGIONCOUNT
+-#define FABLE_RETAIL_CTCQUESTCARD_TELEPORTERREGIONNAME
+-#define FABLE_RETAIL_CREGION_LOADBINARY
+-#define FABLE_RETAIL_CREGION_ASSIGN
+-#define FABLE_RETAIL_CWORLD_GUILDSEALRECALLPOS
+-#define FABLE_RETAIL_CUISTATE_IMPLICIT_COPY
+-#define FABLE_RETAIL_CTHINGPHYSICAL
+-#define FABLE_RETAIL_CMAINGAMECOMPONENT_PLAYERMANAGER
+-#define FABLE_RETAIL_CMAINGAMECOMPONENT_GETPLAYERMANAGER
+-#define FABLE_RETAIL_CTCQUESTCARD_ISVIGNETTE
+-#define FABLE_RETAIL_CREGION_WORLDMAPNAMEGRAPHIC
+-#define FABLE_RETAIL_CTHINGGAMEOBJECT
+-#define FABLE_RETAIL_CTHINGCREATUREBASE
+-#define FABLE_RETAIL_CTHINGPLAYERCREATURE
+-#define FABLE_RETAIL_CPLAYERMANAGER
+-#define FABLE_RETAIL_PLAYER
+-#define FABLE_RETAIL_CTCINVENTORYMAP
+-#define FABLE_RETAIL_CTCPHYSICSBASE
+-#define FABLE_RETAIL_CENGINEPERSISTENTPRIMITIVEBASE
+-#define FABLE_RETAIL_CTHINGAICREATURE
+-#define FABLE_RETAIL_CTHINGMARKER
+-#define FABLE_RETAIL_CTHINGBUILDING
+-#define FABLE_RETAIL_CDEFSTRING_INLINE_EQ
+-#define FABLE_RETAIL_CPLAYERGUI_GETMINIMAP
+-#define FABLE_RETAIL_CMINIMAPDISPLAY_GETNONAUTOMARKERS
+-#define FABLE_RETAIL_CDEFSTRINGTABLE_ASCHARARRAY
+-#define FABLE_RETAIL_CTHINGCREATUREBASE_ISDEMONDOOR
+-#define FABLE_RETAIL_CTCINVENTORYBASE
+-#define FABLE_RETAIL_CPLAYERGUI
+-#define FABLE_RETAIL_CMINIMAPDISPLAY
+-#define FABLE_RETAIL_CTHINGSEARCHTOOLS
+-#define FABLE_RETAIL_CTHINGAICREATURE_STATTYPEFLAGS
+-#define FABLE_RETAIL_CTHINGAICREATURE_STATGETTYPE
+-#define FABLE_RETAIL_CTHINGSEARCHTOOLS_LEAFBODY
+-#define FABLE_RETAIL_CTHINGSEARCHTOOLS_LEAFBODY_CASTARG
+-#define FABLE_RETAIL_CTHINGSEARCHTOOLS_ALLTHINGSBODY
+-#define FABLE_RETAIL_CTHINGSEARCHTOOLS_ALLTHINGSBODY_TYPEMASK
+-#define FABLE_RETAIL_CTHINGCREATUREBASE_STATTYPEFLAGS
+-#define FABLE_RETAIL_CTHING_SCANINCLUSION_ISALIVE
+-#define FABLE_RETAIL_CTHINGFILTER_HASTC_OUTOFLINE
+-#define FABLE_RETAIL_CTCBUYABLEHOUSE
+-#define FABLE_RETAIL_CTCWIFE
+-#define FABLE_RETAIL_CTCSHOP
+-#define FABLE_RETAIL_STLP_FIND_RANDOM_DISPATCH
+-#define FABLE_RETAIL_STLP_FIND_NOINLINE_BODY
+-#define FABLE_RETAIL_CTHINGFILTER_ENEMYCREATURE_CTOR
+-#define FABLE_RETAIL_CVECTORMAP_INLINE_CONST_LOWERBOUND
+-#define FABLE_RETAIL_STLP_MEM_FUN
+-#define FABLE_RETAIL_CPLAYERGUI_PEEKGUIDEF
+-#define FABLE_RETAIL_CPLAYERGUIDEF_CLASS
+-#define FABLE_RETAIL_CTCBUYABLEHOUSE_ISFORSALE
+-#define FABLE_RETAIL_CTHING_STATEACCESS
+-#define FABLE_RETAIL_CTCSHOPKEEPER_SHOP
+-#define FABLE_RETAIL_CTCSHOP_AVAILABLE
+-#define FABLE_RETAIL_CVECTORMAP_INLINE_LOWERBOUND
+-#define FABLE_RETAIL_STLP_VECTOR_COPY_OUTOFLINE
+-#define FABLE_RETAIL_C2DCOORDI_COPY
+-#define FABLE_RETAIL_CMAP_WORLDACCESSORS
+-#define FABLE_RETAIL_CMAINGAMECOMPONENT_ENGINEGRAPHICS
+-#define FABLE_RETAIL_CGRAPHICDATABANK_GRAPHICSIZE
+-#define FABLE_RETAIL_CGRAPHICDATABANK_FRAMESIZE
+-#include <string.h>
+-#include "stlport/fable_containers.h"
+-#include "stlport/fable_map.h"
+-#include "stlport/fable_algorithm.h"
+-#include "fable_string.h"
+-#include "fable_game_text_bank.h"
+-#include "engine/C2DVector.h"
+-#include "engine/CRGBColour.h"
+-#include "engine/CRegion.h"
+-#include "engine/CWorldMap.h"
+-#include "engine/CWorld.h"
+-#include "engine/CMainGameComponent.h"
+-#include "engine/CThing.h"
+-#include "engine/CCountedPointer.h"
+-#include "engine/CDefPointer.h"
+-#include "engine/CIntelligentPointer.h"
+-#include "engine/CGameDefinitionManager.h"
+-#include "engine/NUISystem_CUIMiscThingsDef.h"
+-#include "engine/NUISystem_CUIScreenUnitConverter.h"
+-#include "engine/NUISystem_CComponent.h"
+-#include "engine/NUISystem_CAction.h"
+-#include "engine/NUISystem_CDeletion.h"
+-#include "engine/NUISystem_CUIStateDef.h"
+-#include "engine/NUISystem_CUIState.h"
+-#include "engine/NUISystem_CManager.h"
+-#include "engine/NUISystem_CList.h"
+-#include "engine/NUISystem_CViewport.h"
+-#include "engine/NUISystem_CZoomingComponent.h"
+-#include "engine/NUISystem_CComponentContainer.h"
+-#include "engine/NUISystem_CSprite.h"
+-#include "engine/CText.h"
+-#include "engine/CQuestCardDef.h"
+-#include "engine/CTCQuestCard.h"
+-#include "engine/CQuestManager.h"
+-#include "engine/CPlayerManager.h"
+-#include "engine/CPlayer.h"
+-#include "engine/CThingPlayerCreature.h"
+-#include "engine/CTCPhysicsBase.h"
+-#include "engine/CTCInventoryMap.h"
+-#include "engine/CThingAICreature.h"
+-#include "engine/CThingMarker.h"
+-#include "engine/CThingBuilding.h"
+-#include "engine/CDefString.h"
+-#include "engine/CPlayerGui.h"
+-#include "engine/CPlayerGuiDef.h"
+-#include "engine/CMiniMapDisplay.h"
+-#include "engine/CThingSearchTools.h"
+-#include "engine/CFilter_Bind2.h"
+-#include "engine/CThingFilter_HasTC.h"
+-#include "engine/CThingFilter_InMap.h"
+-#include "engine/CThingFilter_HasInformation.h"
+-#include "engine/CThingFilter_EnemyCreature.h"
+-#include "engine/CTCFollowed.h"
+-#include "engine/CTCTeleporter.h"
+-#include "engine/CTCBuyableHouse.h"
+-#include "engine/CTCWife.h"
+-#include "engine/CTCShop.h"
+-#include "engine/CTCShopKeeper.h"
+-#include "engine/C3DVector.h"
+-#include "engine/CMap.h"
+-#include "engine/CGraphicDataBank.h"
+-
+-using namespace NUISystem;
+-// Same-TU body (retail 0x005FABA0, landed rebuild/src/compiled/00/5f/CTCInventoryMap_IsPositionInsideClipEdges_005faba0.cpp, text verbatim with the header member names).
+-extern const float g_mapEdgeZ;                     // 0x01253D40
+-extern const float g_mapEdgeY;                     // 0x01257088
+-bool CTCInventoryMap::IsThingAsPosBeingDrawn(const C3DVector& pos) const
+-{
+-    if (MiniMapIsPrisonCourtyard1 && pos.Z > g_mapEdgeZ)
+-        return false;
+-    if (MiniMapIsPrisonCourtyard2 && pos.Z <= g_mapEdgeZ)
+-        return false;
+-    if (MiniMapIsHeadsmansHillNorth && pos.Y <= g_mapEdgeY)
+-        return false;
+-    if (MiniMapIsHeadsmansHillSouth && pos.Y > g_mapEdgeY)
+-        return false;
+-    return true;
+-}
+-// Same-TU body (retail 0x005FBAA0, compiled before this row; landed text rebuild/src/compiled/00/5f/CTCInventoryMap_GetRelativePosOnMiniMap_005fbaa0.cpp
+-// verbatim): VC7.1 then knows the C2DVector out-parameter does not escape and keeps each marker position in esi/edi across
+-// AddChild (retail 0x00603AE8..0x00603B51).
+-void CTCInventoryMap::GetRelativePosOnMiniMap(CRegion& region, const C3DVector& position, C2DVector& relative) const
+-{
+-    std::vector<long> maps = region.GetMaps();
+-    C2DCoordI tl = PeekWorld().PeekWorldMap().PeekMap(maps[0]).GetWorldPosition();
+-    C2DCoordI br;
+-    br.X = PeekWorld().PeekWorldMap().PeekMap(maps[0]).GetWorldSizeX() + tl.X;
+-    br.Y = PeekWorld().PeekWorldMap().PeekMap(maps[0]).GetWorldSizeY() + tl.Y;
+-    for (unsigned int i = 1; i < maps.size(); ++i) {
+-        const CMap& map = PeekWorld().PeekWorldMap().PeekMap(maps[i]);
+-        if (tl.X > map.GetWorldPosition().X)
+-            tl.X = map.GetWorldPosition().X;
+-        long top = map.GetWorldPosition().Y;
+-        if (tl.Y > top)
+-            tl.Y = top;
+-        if (br.X < map.GetWorldPosition().X + map.GetWorldSizeX())
+-            br.X = map.GetWorldPosition().X + map.GetWorldSizeX();
+-        if (br.Y < map.GetWorldSizeY() + top)
+-            br.Y = map.GetWorldSizeY() + top;
+-    }
+-    relative.X = position.X - tl.X;
+-    relative.Y = position.Y - tl.Y;
+-    long width = br.X - tl.X;
+-    long height = br.Y - tl.Y;
+-    relative.X /= (float)width;
+-    relative.Y /= (float)height;
+-    float scale[2];
+-    for (int k = 0; k < 2; ++k)
+-        scale[k] = 1.0f;
+-    if (width > height)
+-        scale[1] = (float)height / (float)width;
+-    else if (width < height)
+-        scale[0] = (float)width / (float)height;
+-    relative.X *= scale[0];
+-    relative.Y *= scale[1];
+-    float graphicWidth = (float)CMainGameComponent::Get()->PeekEngineGraphics().GetGraphicFrameWidth(GetMiniMapGraphic(region), 0);
+-    float graphicHeight = (float)CMainGameComponent::Get()->PeekEngineGraphics().GetGraphicFrameHeight(GetMiniMapGraphic(region), 0);
+-    relative.X = (relative.X * region.GetMiniMapScale() - 0.5f) * graphicWidth;
+-    relative.Y = ((1.0f - relative.Y) * region.GetMiniMapScale() - 0.5f) * graphicHeight;
+-    relative.X += region.GetMiniMapOffset().X * region.GetMiniMapScale();
+-    relative.Y += region.GetMiniMapOffset().Y * region.GetMiniMapScale();
+-}
+-void CTCInventoryMap::CreateMiniMapMarkers(NUISystem::CComponent* parent, CRegion& region)
+-{
+-    NUISystem::CManager* manager = NUISystem::CManager::GetInstance();
+-    CCountedPointer<NUISystem::CComponent> marker;
+-    const CPlayerGuiDef& guiDef = CPlayerGui::PeekGuiDef();
+-    MiniMapIsPrisonCourtyard1 = false;
+-    MiniMapIsPrisonCourtyard2 = false;
+-    MiniMapIsHeadsmansHillNorth = false;
+-    MiniMapIsHeadsmansHillSouth = false;
+-    std::map<CCharString, long>::const_iterator graphic = guiDef.MiniMapGraphics.find(region.GetMiniMapGraphic());
+-    if (graphic != guiDef.MiniMapGraphics.end()) {
+-        std::map<CCharString, long>::const_iterator courtyard1 = guiDef.MiniMapGraphics.find("MINIMAP_PRISONCOURTYARD1");
+-        std::map<CCharString, long>::const_iterator courtyard2 = guiDef.MiniMapGraphics.find("MINIMAP_PRISONCOURTYARD2");
+-        std::map<CCharString, long>::const_iterator executionTree = guiDef.MiniMapGraphics.find("MINIMAP_EXECUTIONTREE");
+-        if (GetMiniMapGraphic(region) == (unsigned long)courtyard1->second)
+-            MiniMapIsPrisonCourtyard1 = true;
+-        else if (GetMiniMapGraphic(region) == (unsigned long)courtyard2->second) {
+-            MiniMapIsPrisonCourtyard1 = false;
+-            MiniMapIsPrisonCourtyard2 = true;
+-        } else if (GetMiniMapGraphic(region) == (unsigned long)executionTree->second)
+-            MiniMapIsHeadsmansHillNorth = true;
+-    }
+-    CThingPlayerCreature* hero = CMainGameComponent::Get()->GetPlayerManager().GetMainPlayer().GetPControlledCreature();
+-    if (hero && !hero->IsDead()) {
+-        if (MiniMapIsHeadsmansHillNorth && hero->GetPos().Y <= 4740.0f) {
+-            MiniMapIsHeadsmansHillNorth = false;
+-            MiniMapIsHeadsmansHillSouth = true;
+-        } else if (MiniMapIsHeadsmansHillSouth && hero->GetPos().Y > 4740.0f) {
+-            MiniMapIsHeadsmansHillNorth = true;
+-            MiniMapIsHeadsmansHillSouth = false;
+-        }
+-    }
+-    if (PeekWorld().PeekWorldMap().GetRegionNumberFromName(region.GetName()) != PeekWorld().PeekWorldMap().GetRegionNumberMapIsIn(GetParentThing().GetCurrentMapNumber())) {
+-        // Not the hero's region: re-create the markers cached by the last visit.
+-        for (unsigned long i = 0; i < MiniMapMarkers.size(); ++i) {
+-            if (MiniMapMarkers[i].Region == PeekWorld().PeekWorldMap().GetRegionNumberFromName(region.GetName())) {
+-                marker.Reset(manager->CreateComponent(MiniMapMarkers[i].UIDefName, false));
+-                marker->GetStates()[0].Position = MiniMapMarkers[i].Position;
+-                NUISystem::CSprite* sprite = GFDebugPDynamicCast(marker.Get(), (NUISystem::CSprite*)0);
+-                if (MiniMapMarkers[i].GraphicIndex)
+-                    sprite->SetGraphicIndex(MiniMapMarkers[i].GraphicIndex);
+-                sprite->SetAngle(MiniMapMarkers[i].Angle);
+-                parent->AddChild(marker);
+-            }
+-        }
+-        return;
+-    }
+-    std::vector<long> maps = region.GetMaps();
+-    if (maps.empty())
+-        return;
+-    if (!maps.empty())
+-        for (unsigned long i = 0; i < maps.size(); ++i)
+-            if (!PeekWorld().PeekWorldMap().IsMapLoaded(maps[i]))
+-                return;
+-    for (std::vector<CUIMiniMapMarker>::iterator cached = MiniMapMarkers.begin(); cached != MiniMapMarkers.end(); ) {
+-        if (cached->Region == PeekWorld().PeekWorldMap().GetRegionNumberFromName(region.GetName()))
+-            cached = MiniMapMarkers.erase(cached);
+-        else
+-            ++cached;
+-    }
+-    if (hero && !hero->IsDead()) {
+-        marker.Reset(manager->CreateComponent("UI_HERO_MARKER", false));
+-        NUISystem::CSprite* heroMarker = GFDebugPDynamicCast(marker.Get(), (NUISystem::CSprite*)0);
+-        C2DVector heroPosition;
+-        GetRelativePosOnMiniMap(region, hero->GetPos(), heroPosition);
+-        marker->GetStates()[0].Position = heroPosition;
+-        CTCPhysicsBase* physics = hero->GetPhysicsTC();
+-        // FITTED: AddChild in both arms (one cross-jumped AddChild in the bytes, 0x00603552; see line 2).
+-        if (physics) {
+-            heroMarker->SetAngle(1.0f - physics->GetFacingAngleXY());
+-            parent->AddChild(marker);
+-        } else
+-            parent->AddChild(marker);
+-    }
+-    // Creatures with information that are not the hero's body guards.
+-    if (!maps.empty())
+-    for (unsigned long i = 0; i < maps.size(); ++i) {
+-        std::list<CThingAICreature*> creatures;
+-        CThingFilter_HasInformation hasInformation;
+-        PeekWorld().PeekThingSearchTools().GetAllLeafThings<CThingAICreature>(GFFilter_Bind2(hasInformation, CThingFilter_InMap(PeekWorld().PeekWorldMap(), maps[i])), creatures);
+-        std::list<CThingAICreature*>::iterator it = creatures.begin();
+-        if (it != creatures.end())
+-        for (; it != creatures.end(); ++it) {
+-            CThingAICreature* creature = *it;
+-            std::vector<CThing*> followers;
+-            CTCFollowed* followed;
+-            if (ParentThing->GetTC(&followed))
+-                followed->GetFollowers(followers);
+-            if (std::find(followers.begin(), followers.end(), creature) == followers.end()
+-                || !(creature->GetDefGlobalIndex() == (unsigned long)CGameDefinitionManager::Get().GetDefGlobalIndexFromName("CREATURE_BODY_GUARD")
+-                    || creature->GetDefGlobalIndex() == (unsigned long)CGameDefinitionManager::Get().GetDefGlobalIndexFromName("CREATURE_BODY_GUARD_WEAK")
+-                    || creature->GetDefGlobalIndex() == (unsigned long)CGameDefinitionManager::Get().GetDefGlobalIndexFromName("CREATURE_BODY_GUARD_GOOD")
+-                    || creature->GetDefGlobalIndex() == (unsigned long)CGameDefinitionManager::Get().GetDefGlobalIndexFromName("CREATURE_BODY_GUARD_GOOD_WEAK"))) {
+-                marker.Reset(manager->CreateComponent("UI_INTERESTING_MARKER", false));
+-                if (IsThingAsPosBeingDrawn(creature->GetPos())) {
+-                    C2DVector position;
+-                    GetRelativePosOnMiniMap(region, creature->GetPos(), position);
+-                    marker->GetStates()[0].Position = position;
+-                    parent->AddChild(marker);
+-                }
+-            }
+-        }
+-    }
+-    // Teleporters.
+-    for (unsigned long i = 0; i < maps.size(); ++i) {
+-        std::list<const CThingMarker*> teleporters;
+-        PeekWorld().PeekThingSearchTools().GetAllLeafThings<CThingMarker>(GFFilter_Bind2(CThingFilter_HasTC(TCI_TELEPORTER), CThingFilter_InMap(PeekWorld().PeekWorldMap(), maps[i])), teleporters);
+-        for (std::list<const CThingMarker*>::iterator it = teleporters.begin(); it != teleporters.end(); ++it) {
+-            if (IsThingAsPosBeingDrawn((*it)->GetPos())) {
+-                const CTCTeleporter* teleporter;
+-                (*it)->PeekTC(&teleporter);
+-                marker.Reset(manager->CreateComponent("UI_TELEPORT_MARKER", false));
+-                C2DVector position;
+-                GetRelativePosOnMiniMap(region, (*it)->GetPos(), position);
+-                marker->GetStates()[0].Position = position;
+-                parent->AddChild(marker);
+-                if (!teleporter->IsActive())
+-                    marker->MakeUnavailable();
+-                CUIMiniMapMarker miniMapMarker;
+-                miniMapMarker.Position = position;
+-                miniMapMarker.Region = PeekWorld().PeekWorldMap().GetRegionNumberFromName(region.GetName());
+-                miniMapMarker.UIDefName = CCharString("UI_TELEPORT_MARKER");
+-                const long length = miniMapMarker.UIDefName.GetLength();
+-                miniMapMarker.DefNameLength = length;
+-                miniMapMarker.GraphicIndex = 0;
+-                MiniMapMarkers.push_back(miniMapMarker);
+-            }
+-        }
+-    }
+-    // Houses owned by the hero or for sale.
+-    for (unsigned long i = 0; i < maps.size(); ++i) {
+-        std::list<const CThingBuilding*> buildings;
+-        PeekWorld().PeekThingSearchTools().GetAllLeafThings<CThingBuilding>(GFFilter_Bind2(CThingFilter_HasTC(TCI_BUYABLE_HOUSE), CThingFilter_InMap(PeekWorld().PeekWorldMap(), maps[i])), buildings);
+-        for (std::list<const CThingBuilding*>::iterator it = buildings.begin(); it != buildings.end(); ++it) {
+-            if (IsThingAsPosBeingDrawn((*it)->GetPos())) {
+-                const CTCBuyableHouse* house;
+-                (*it)->PeekTC(&house);
+-                CUIMiniMapMarker miniMapMarker;
+-                if (house->GetOwnedByPlayer()) {
+-                    marker.Reset(manager->CreateComponent("UI_HOUSE_OWNED_MARKER", false));
+-                    miniMapMarker.UIDefName = CCharString("UI_HOUSE_OWNED_MARKER");
+-                } else if (house->IsForSale()) {
+-                    marker.Reset(manager->CreateComponent("UI_HOUSE_FOR_SALE_MARKER", false));
+-                    miniMapMarker.UIDefName = CCharString("UI_HOUSE_FOR_SALE_MARKER");
+-                }
+-                if (house->GetOwnedByPlayer() || house->IsForSale()) {
+-                    C2DVector position;
+-                    GetRelativePosOnMiniMap(region, (*it)->GetPos(), position);
+-                    marker->GetStates()[0].Position = position;
+-                    parent->AddChild(marker);
+-                    miniMapMarker.Position = position;
+-                    miniMapMarker.Region = PeekWorld().PeekWorldMap().GetRegionNumberFromName(region.GetName());
+-                    const long length = miniMapMarker.UIDefName.GetLength();
+-                miniMapMarker.DefNameLength = length;
+-                    miniMapMarker.GraphicIndex = 0;
+-                    MiniMapMarkers.push_back(miniMapMarker);
+-                }
+-            }
+-        }
+-    }
+-    // Wives and creatures attracted to the hero.
+-    for (unsigned long i = 0; i < maps.size(); ++i) {
+-        std::vector<CThingAICreature*> wives;
+-        PeekWorld().PeekThingSearchTools().GetAllLeafThings<CThingAICreature>(GFFilter_Bind2(CThingFilter_HasTC(TCI_WIFE), CThingFilter_InMap(PeekWorld().PeekWorldMap(), maps[i])), wives);
+-        for (unsigned long j = 0; j < wives.size(); ++j) {
+-            if (IsThingAsPosBeingDrawn(wives[j]->GetPos())) {
+-                CTCWife* wife;
+-                wives[j]->GetTC(&wife);
+-                CUIMiniMapMarker miniMapMarker;
+-                if (wife->IsMarriedToThePlayer()) {
+-                    marker.Reset(manager->CreateComponent("UI_WIFE_MARKER", false));
+-                    miniMapMarker.UIDefName = CCharString("UI_WIFE_MARKER");
+-                } else if (wife->IsAttractedToHero()) {
+-                    marker.Reset(manager->CreateComponent("UI_ATTRACTED_MARKER", false));
+-                    miniMapMarker.UIDefName = CCharString("UI_ATTRACTED_MARKER");
+-                }
+-                if (wife->IsMarriedToThePlayer() || wife->IsAttractedToHero()) {
+-                    C2DVector position;
+-                    GetRelativePosOnMiniMap(region, wives[j]->GetPos(), position);
+-                    marker->GetStates()[0].Position = position;
+-                    parent->AddChild(marker);
+-                    miniMapMarker.Position = position;
+-                    miniMapMarker.Region = PeekWorld().PeekWorldMap().GetRegionNumberFromName(region.GetName());
+-                    const long length = miniMapMarker.UIDefName.GetLength();
+-                miniMapMarker.DefNameLength = length;
+-                    miniMapMarker.GraphicIndex = 0;
+-                    MiniMapMarkers.push_back(miniMapMarker);
+-                }
+-            }
+-        }
+-    }
+-    // Enemies of the hero (not the guild sparrows).
+-    if (hero && !hero->IsDead()) {
+-        for (unsigned long i = 0; i < maps.size(); ++i) {
+-            std::vector<CThingAICreature*> enemies;
+-            PeekWorld().PeekThingSearchTools().GetAllLeafThings<CThingAICreature>(GFFilter_Bind2(CThingFilter_EnemyCreature(*hero), CThingFilter_InMap(PeekWorld().PeekWorldMap(), maps[i])), enemies);
+-            for (unsigned long j = 0; j < enemies.size(); ++j) {
+-                if (IsThingAsPosBeingDrawn(enemies[j]->GetPos()) && !(enemies[j]->GetDefName() == "CREATURE_BIRD_GUILD_SPARROW")) {
+-                    marker.Reset(manager->CreateComponent("UI_ENEMY_MARKER", false));
+-                    C2DVector position;
+-                    GetRelativePosOnMiniMap(region, enemies[j]->GetPos(), position);
+-                    marker->GetStates()[0].Position = position;
+-                    parent->AddChild(marker);
+-                    CUIMiniMapMarker miniMapMarker;
+-                    miniMapMarker.Position = position;
+-                    miniMapMarker.Region = PeekWorld().PeekWorldMap().GetRegionNumberFromName(region.GetName());
+-                    miniMapMarker.UIDefName = CCharString("UI_ENEMY_MARKER");
+-                    const long length = miniMapMarker.UIDefName.GetLength();
+-                miniMapMarker.DefNameLength = length;
+-                    miniMapMarker.GraphicIndex = 0;
+-                    MiniMapMarkers.push_back(miniMapMarker);
+-                }
+-            }
+-        }
+-    }
+-    // Demon doors.
+-    std::list<const CThingCreatureBase*> demonDoors;
+-    PeekWorld().PeekThingSearchTools().GetAllThings<CThingCreatureBase>(std::mem_fun_ref(&CThingCreatureBase::IsDemonDoor), demonDoors);
+-    for (std::list<const CThingCreatureBase*>::iterator door = demonDoors.begin(); door != demonDoors.end(); ++door) {
+-        const CThingCreatureBase* demonDoor = *door;
+-        if (IsThingAsPosBeingDrawn(demonDoor->GetPos())) {
+-            marker.Reset(manager->CreateComponent("UI_DEMON_DOOR_MARKER", false));
+-            C2DVector position;
+-            GetRelativePosOnMiniMap(region, demonDoor->GetPos(), position);
+-            marker->GetStates()[0].Position = position;
+-            parent->AddChild(marker);
+-            CUIMiniMapMarker miniMapMarker;
+-            miniMapMarker.Position = position;
+-            miniMapMarker.Region = PeekWorld().PeekWorldMap().GetRegionNumberFromName(region.GetName());
+-            miniMapMarker.UIDefName = CCharString("UI_DEMON_DOOR_MARKER");
+-            const long length = miniMapMarker.UIDefName.GetLength();
+-                miniMapMarker.DefNameLength = length;
+-            miniMapMarker.GraphicIndex = 0;
+-            MiniMapMarkers.push_back(miniMapMarker);
+-        }
+-    }
+-    ConstructRegionExitMarkers(parent, region);
+-    // Traders whose shop keeper is in.
+-    for (unsigned long i = 0; i < maps.size(); ++i) {
+-        std::list<const CThingCreatureBase*> traders;
+-        PeekWorld().PeekThingSearchTools().GetAllThings<CThingCreatureBase>(GFFilter_Bind2(CThingFilter_HasTC(TCI_SHOP_KEEPER), CThingFilter_InMap(PeekWorld().PeekWorldMap(), maps[i])), traders);
+-        std::list<const CThingCreatureBase*>::iterator it = traders.begin();
+-        if (it != traders.end()) do {
+-            const CThingCreatureBase* trader = *it;
+-            const CTCShopKeeper* shopKeeper;
+-            if (IsThingAsPosBeingDrawn(trader->GetPos()) && trader && !trader->IsDead() && trader->HasTC(TCI_SHOP)
+-                && trader->PeekTC(&shopKeeper) && shopKeeper->GetShopTC() && shopKeeper->GetShopTC()->IsShopKeeperAvailable()) {
+-                marker.Reset(manager->CreateComponent("UI_TRADER_MARKER", false));
+-                C2DVector position;
+-                GetRelativePosOnMiniMap(region, trader->GetPos(), position);
+-                marker->GetStates()[0].Position = position;
+-                parent->AddChild(marker);
+-                CUIMiniMapMarker miniMapMarker;
+-                miniMapMarker.Position = position;
+-                miniMapMarker.Region = PeekWorld().PeekWorldMap().GetRegionNumberFromName(region.GetName());
+-                miniMapMarker.UIDefName = CCharString("UI_TRADER_MARKER");
+-                const long length = miniMapMarker.UIDefName.GetLength();
+-                miniMapMarker.DefNameLength = length;
+-                miniMapMarker.GraphicIndex = 0;
+-                MiniMapMarkers.push_back(miniMapMarker);
+-            }
+-        } while (++it != traders.end());
+-    }
+-    // Markers placed on the mini map by scripts.
+-    std::list<const CMiniMapDisplay::CMarkerInfo*> nonAutoMarkers;
+-    CTBaseSingletonNoDefaultAlloc<CPlayerGui>::Get().GetMiniMap().GetNonAutoMarkers(nonAutoMarkers);
+-    for (std::list<const CMiniMapDisplay::CMarkerInfo*>::iterator info = nonAutoMarkers.begin(); info != nonAutoMarkers.end(); ++info) {
+-        const CMiniMapDisplay::CMarkerInfo* markerInfo = *info;
+-        C3DVector pos;
+-        if (markerInfo->PThing.Get())
+-            pos = markerInfo->PThing->GetPos();
+-        if (MiniMapIsPrisonCourtyard1 && pos.Z > 51.0f)
+-            continue;
+-        if (MiniMapIsPrisonCourtyard2 && pos.Z <= 51.0f)
+-            continue;
+-        if (MiniMapIsHeadsmansHillNorth && pos.Y <= 4740.0f)
+-            continue;
+-        if (MiniMapIsHeadsmansHillSouth && pos.Y > 4740.0f)
+-            continue;
+-        marker.Reset(manager->CreateComponent("UI_MINI_MAP_MARKER", false));
+-        C2DVector position;
+-        GetRelativePosOnMiniMap(region, pos, position);
+-        marker->GetStates()[0].Position = position;
+-        GFDebugPDynamicCast(marker.Get(), (NUISystem::CSprite*)0)->SetGraphicIndex(markerInfo->GraphicIndex);
+-        parent->AddChild(marker);
+-    }
+-    // The hero's henchmen.
+-    std::vector<CThing*> followers;
+-    CTCFollowed* followed;
+-    if (ParentThing->GetTC(&followed))
+-        followed->GetFollowers(followers);
+-    for (unsigned long j = 0; j < followers.size(); ++j) {
+-        CThing* follower = followers[j];
+-        if (IsThingAsPosBeingDrawn(follower->GetPos()))
+-            if (follower->GetDefGlobalIndex() == (unsigned long)CGameDefinitionManager::Get().GetDefGlobalIndexFromName("CREATURE_BODY_GUARD")
+-                || follower->GetDefGlobalIndex() == (unsigned long)CGameDefinitionManager::Get().GetDefGlobalIndexFromName("CREATURE_BODY_GUARD_WEAK")
+-                || follower->GetDefGlobalIndex() == (unsigned long)CGameDefinitionManager::Get().GetDefGlobalIndexFromName("CREATURE_BODY_GUARD_GOOD")
+-                || follower->GetDefGlobalIndex() == (unsigned long)CGameDefinitionManager::Get().GetDefGlobalIndexFromName("CREATURE_BODY_GUARD_GOOD_WEAK")) {
+-            marker.Reset(manager->CreateComponent("UI_HENCHMAN_MARKER", false));
+-            C2DVector position;
+-            GetRelativePosOnMiniMap(region, follower->GetPos(), position);
+-            marker->GetStates()[0].Position = position;
+-            parent->AddChild(marker);
+-            CUIMiniMapMarker miniMapMarker;
+-            miniMapMarker.Position = position;
+-            miniMapMarker.Region = PeekWorld().PeekWorldMap().GetRegionNumberFromName(region.GetName());
+-            miniMapMarker.UIDefName = CCharString("UI_HENCHMAN_MARKER");
+-            const long length = miniMapMarker.UIDefName.GetLength();
+-                miniMapMarker.DefNameLength = length;
+-            miniMapMarker.GraphicIndex = 0;
+-            MiniMapMarkers.push_back(miniMapMarker);
+-        }
+-    }
+-}
+\ No newline at end of file
++// Name: Ego_r.pdb, FableWin.pdb and Ego_d.pdb.
++// Shape: FableWin.pdb (S_GPROC32 CreateMiniMapMarkers) gives the locals, their names and their scopes, and the TU's `#define for if (0) {} else for`; GetParentThing()
++//   .GetCurrentMapNumber() is spelt as in 0x005FF190 and 0x00605570.
++// Fitted, without a change of behaviour: (1) `const CUIMiniMapMarker& mini_map_marker` in the first loop, used once; there is no such local in FableWin.pdb. Without it
++//   two registers differ from +0xE on, the length is the same. (2) `pmini_map->AddChild(psprite);` stands in both arms of `if (phero->GetPhysicsTC())`; VC7.1 joins
++//   the two ends, the code has one AddChild at 0x00603552. FableWin has it once, after the `if`; spelt so the function has 9,555 bytes.
++//   (3) The map's iterator is kept in a local before it is compared with end(); FableWin has a reference `graphic_name` instead, which changes the order at +0x31.
++// Thin row of 0x005FABA0 CTCInventoryMap::IsThingAsPosBeingDrawn: that file holds the text of the unit; devices and settings are named there.
++#include "../src/compiled/00/5f/CTCInventoryMap_IsThingAsPosBeingDrawn_005faba0.cpp"
+diff --git a/rebuild/tests/00/42/global_DeleteData_00428b10_test.cpp b/rebuild/tests/00/42/global_DeleteData_00428b10_test.cpp
+index cf0d8b1fa8..b26cf47cab 100644
+--- a/rebuild/tests/00/42/global_DeleteData_00428b10_test.cpp
++++ b/rebuild/tests/00/42/global_DeleteData_00428b10_test.cpp
+@@ -1,2 +1,23 @@
++// Behaviour test for 0x00428B10, CCountedPointer<NUISystem::CComponent>::DeleteData(void*), linked with the row's object: slot 0 of the component's class table is
++// called once, on the component, with flag 1 (destroy and free); no other slot is called, and a null pointer does nothing.
+ #include <stdio.h>
+-int main(void){ printf("PASS_00428b10\n"); return 0; }
+\ No newline at end of file
++
++extern "C" void __fastcall DeleteComponent(void* data);
++#pragma comment(linker, "/alternatename:@DeleteComponent@4=?DeleteData@?$CCountedPointer@VCComponent@NUISystem@@@@SIXPAX@Z")
++
++static int Deleted, Other; static void* Object; static unsigned Flag;
++static void* __fastcall Destroy(void* self, int, unsigned flag) { ++Deleted; Object = self; Flag = flag; return self; }
++static void* __fastcall OtherSlot(void* self, int, unsigned) { ++Other; return self; }
++
++int main()
++{
++    void* table[4] = { (void*)Destroy, (void*)OtherSlot, (void*)OtherSlot, (void*)OtherSlot };
++    void* object[4] = { table, 0, 0, 0 };
++    DeleteComponent(0);
++    if (Deleted || Other) { printf("FAIL null: %d %d\n", Deleted, Other); return 1; }
++    DeleteComponent(object);
++    if (Deleted != 1 || Other || Object != object || Flag != 1) { printf("FAIL deleted %d other %d flag %u\n", Deleted, Other, Flag); return 2; }
++    if (object[0] != table || object[1] || object[2] || object[3]) { printf("FAIL the object changed\n"); return 3; }
++    printf("PASS_00428b10\n");
++    return 0;
++}
+diff --git a/rebuild/tests/00/5b/CDefString_operator_005b3440_test.cpp b/rebuild/tests/00/5b/CDefString_operator_005b3440_test.cpp
+index b33baa1471..565270d1f9 100644
+--- a/rebuild/tests/00/5b/CDefString_operator_005b3440_test.cpp
++++ b/rebuild/tests/00/5b/CDefString_operator_005b3440_test.cpp
+@@ -1,12 +1,36 @@
+-#include <cstdio>
+-#include <string.h>
+-static const char* g_strings[] = { "alpha", "beta" };
+-struct CDefStringTable { const char* GetStringAsCharArray(long id) { return g_strings[id]; } };
+-CDefStringTable g_DefStringTable;
+-class CDefString { public: long TablePos; bool operator==(const char* text) const { return strcmp(g_DefStringTable.GetStringAsCharArray(TablePos), text) == 0; } };
++// Behaviour test for 0x005B3440, CDefString::operator==(const char*), linked with the row's object: the string of the global table under TablePos is asked for
++// once and compared with the text; equal strings only give true, whatever their length and wherever they differ.
++#include <stdio.h>
++
++extern "C" bool __fastcall Equal(const void* self, int, const char* text);
++#pragma comment(linker, "/alternatename:@Equal@12=??8CDefString@@QBE_NPBD@Z")
++
++extern "C" int Table[8] = { 0 };
++#pragma comment(linker, "/alternatename:?GDefStringTable@@3VCDefStringTable@@A=_Table")
++static const char* Current; static int Calls, Wrong;
++extern "C" const char* __fastcall GetString(const void* table, int, long id)
++{
++    ++Calls;
++    if (table != Table || id != 0x1234567) ++Wrong;
++    return Current;
++}
++#pragma comment(linker, "/alternatename:?GetStringAsCharArray@CDefStringTable@@QBEPBDJ@Z=@GetString@12")
++
+ int main()
+ {
+-    CDefString a; a.TablePos = 1;
+-    if (!(a == "beta") || (a == "alpha") || (a == "bet") || (a == "betas")) { std::printf("005b3440_TEST FAIL\n"); return 1; }
+-    std::printf("005b3440_TEST PASS\n"); return 0;
+-}
+\ No newline at end of file
++    // Pairs that differ at an even and at an odd place, by length, and by the top bit.
++    static const char* const Text[] = { "", "a", "b", "ab", "ac", "bb", "abc", "abd", "abcd", "abce", "abcdefgh", "abcdefgi", "abcdefg", "xbcdefgh", "\xe1", "a\x80" };
++    const int n = sizeof(Text) / sizeof(Text[0]);
++    long self[2] = { 0x1234567, -1 };
++    for (int i = 0; i < n; ++i)
++        for (int j = 0; j < n; ++j) {
++            char copy[16]; int k = 0; do copy[k] = Text[j][k]; while (Text[j][k++]);   // another address, so that only the characters can be equal
++            Current = Text[i]; Calls = Wrong = 0;
++            bool r = Equal(self, 0, copy);
++            if ((r ? 1 : 0) != (i == j) || *(unsigned char*)&r > 1) { printf("FAIL %d %d gives %d\n", i, j, r); return 1; }
++            if (Calls != 1 || Wrong) { printf("FAIL %d %d calls %d wrong %d\n", i, j, Calls, Wrong); return 2; }
++        }
++    if (self[0] != 0x1234567 || self[1] != -1) { printf("FAIL the object changed\n"); return 3; }
++    printf("005b3440_TEST PASS\n");
++    return 0;
++}
+diff --git a/rebuild/tests/00/5f/CTCInventoryMap_GetRelativePosOnMiniMap_005fbaa0_test.cpp b/rebuild/tests/00/5f/CTCInventoryMap_GetRelativePosOnMiniMap_005fbaa0_test.cpp
+index 71ec171928..6f8c58cfc6 100644
+--- a/rebuild/tests/00/5f/CTCInventoryMap_GetRelativePosOnMiniMap_005fbaa0_test.cpp
++++ b/rebuild/tests/00/5f/CTCInventoryMap_GetRelativePosOnMiniMap_005fbaa0_test.cpp
+@@ -1,77 +1,133 @@
+-// Behaviour test for 0x005FBAA0 CTCInventoryMap::GetRelativePosOnMiniMap: a copy of the row's logic over plain models of the
+-// maps (world position / size), the region (mini-map scale / offset) and the mini-map graphic's frame size.
++// Behaviour test for 0x005FBAA0, CTCInventoryMap::GetRelativePosOnMiniMap, linked with the row's object: the bounds of all maps of the region, the position in them with the
++// shorter side scaled down, then scale, centre, frame size and offset of the mini map. Every call is written down; the copy of the region's list is freed exactly once.
+ #include <stdio.h>
+-#include <math.h>
+-#include <vector>
+-struct Coord { long X, Y; };
+-struct Vec2 { float X, Y; };
+-struct Vec3 { float X, Y, Z; };
+-struct MapModel { Coord Pos; long SizeX, SizeY; };
+-struct RegionModel { std::vector<long> Maps; float MiniMapScale; Vec2 MiniMapOffset; };
+-static MapModel g_maps[8];
+-static unsigned long g_frameW, g_frameH;
+-static void GetRelativePosOnMiniMap(RegionModel& region, const Vec3& position, Vec2& relative)
++#include <stdlib.h>
++#include <string.h>
++#include <stdarg.h>
++
++static char g_log[512];
++static void Note(const char* text, ...)
+ {
+-    std::vector<long> maps = region.Maps;
+-    Coord tl = g_maps[maps[0]].Pos;
+-    Coord br;
+-    br.X = g_maps[maps[0]].SizeX + tl.X;
+-    br.Y = g_maps[maps[0]].SizeY + tl.Y;
+-    for (unsigned int i = 1; i < maps.size(); ++i) {
+-        const MapModel& map = g_maps[maps[i]];
+-        if (tl.X > map.Pos.X) tl.X = map.Pos.X;
+-        long top = map.Pos.Y;
+-        if (tl.Y > top) tl.Y = top;
+-        if (br.X < map.Pos.X + map.SizeX) br.X = map.Pos.X + map.SizeX;
+-        if (br.Y < map.SizeY + top) br.Y = map.SizeY + top;
+-    }
+-    relative.X = position.X - tl.X;
+-    relative.Y = position.Y - tl.Y;
+-    long width = br.X - tl.X;
+-    long height = br.Y - tl.Y;
+-    relative.X /= (float)width;
+-    relative.Y /= (float)height;
+-    float scale[2];
+-    for (int k = 0; k < 2; ++k) scale[k] = 1.0f;
+-    if (width > height) scale[1] = (float)height / (float)width;
+-    else if (width < height) scale[0] = (float)width / (float)height;
+-    relative.X *= scale[0];
+-    relative.Y *= scale[1];
+-    float graphicWidth = (float)g_frameW;
+-    float graphicHeight = (float)g_frameH;
+-    relative.X = (relative.X * region.MiniMapScale - 0.5f) * graphicWidth;
+-    relative.Y = ((1.0f - relative.Y) * region.MiniMapScale - 0.5f) * graphicHeight;
+-    relative.X += region.MiniMapOffset.X * region.MiniMapScale;
+-    relative.Y += region.MiniMapOffset.Y * region.MiniMapScale;
++    size_t used = strlen(g_log); if (used > sizeof g_log - 100) return;
++    va_list list; va_start(list, text); _vsnprintf(g_log + used, sizeof g_log - used - 1, text, list); va_end(list);
+ }
+-static int near(float a, float b) { return fabs(a - b) < 1e-3f; }
++// malloc and free are the test's own; while g_watch is set they note each block.
++static union { double align; unsigned char bytes[0x40000]; } g_pool; static size_t g_used = 0;
++static int g_watch = 0, g_taken = 0, g_freed = 0; static size_t g_size; static void* g_block;
++extern "C" void* __cdecl malloc(size_t size)
++{
++    void* p = g_pool.bytes + g_used; g_used += (size + 15) & ~(size_t)7; if (g_used > sizeof g_pool) return 0;
++    if (g_watch) { ++g_taken; g_size = size; g_block = p; memset(p, 0xcd, size); } return p;
++}
++extern "C" void __cdecl free(void* p) { if (g_watch) { if (p == g_block) ++g_freed; else Note("free of another block; "); } }
++void* operator new(size_t size) { return malloc(size); }                       // for the other functions of the object
++void operator delete(void* p) { free(p); }
++
++static unsigned char g_self[0x200], g_region[0x58], g_maps[10][0x1d40], g_main[0x161d0];
++static void* g_worldTable[14]; static void* g_worldMapTable[20]; static void* g_bankTable[23];
++static struct { void** table; } g_world = { g_worldTable }, g_worldMap = { g_worldMapTable }, g_bank = { g_bankTable };
++static unsigned long g_width, g_height;
++extern "C" { void* g_component = g_main; }
++extern "C" void* __fastcall World(void* self) { if (self != g_self) Note("world of another; "); return &g_world; }
++extern "C" unsigned long __fastcall Graphic(void* self, int, void* region) { Note(self == g_self && region == g_region ? "graphic; " : "graphic of another; "); return 0x1234; }
++static void* __fastcall WorldMap(void* self) { if (self != &g_world) Note("world map of another; "); return &g_worldMap; }
++static void* __fastcall Map(void* self, int, long number) { if (self != &g_worldMap || number < 0 || number > 9) { Note("wrong map; "); number = 0; } Note("%d ", (int)number); return g_maps[number]; }
++static unsigned long __fastcall Width(void* self, int, unsigned long graphic, unsigned long frame) { Note(self == &g_bank && graphic == 0x1234 && frame == 0 ? "width; " : "wrong width; "); return g_width; }
++static unsigned long __fastcall Height(void* self, int, unsigned long graphic, unsigned long frame) { Note(self == &g_bank && graphic == 0x1234 && frame == 0 ? "height; " : "wrong height; "); return g_height; }
++#pragma comment(linker, "/alternatename:?PeekWorld@CTCBase@@IBEABVCWorld@@XZ=@World@4")
++#pragma comment(linker, "/alternatename:?GetMiniMapGraphic@CTCInventoryBase@NInventory@@QBEKAAVCRegion@@@Z=@Graphic@12")
++#pragma comment(linker, "/alternatename:?PMainGameComponent@CMainGameComponent@@1PAV1@A=_g_component")
++extern "C" void __fastcall Relative(const void* self, int, void* region, const float* position, float* relative);
++#pragma comment(linker, "/alternatename:@Relative@20=?GetRelativePosOnMiniMap@CTCInventoryMap@@IBEXAAVCRegion@@ABVC3DVector@@AAVC2DVector@@@Z")
++// Nothing else of the object runs here.
++extern "C" void __cdecl NotReached() { printf("FAIL a function outside the test was called\n"); fflush(stdout); exit(16); }
++#pragma comment(linker, "/alternatename:??M?$CBasicString@D@@QBE_NABV0@@Z=_NotReached")
++#pragma comment(linker, "/alternatename:??0CCharString@@QAE@PBDJ@Z=_NotReached")
++#pragma comment(linker, "/alternatename:?GetStringAsCharArray@CDefStringTable@@QBEPBDJ@Z=_NotReached")
++#pragma comment(linker, "/alternatename:?GDefStringTable@@3VCDefStringTable@@A=_NotReached")
++#pragma comment(linker, "/alternatename:??1CCharString@@QAE@XZ=_NotReached")
++#pragma comment(linker, "/alternatename:?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ=_NotReached")
++#pragma comment(linker, "/alternatename:??0CCharString@@QAE@ABV0@@Z=_NotReached")
++#pragma comment(linker, "/alternatename:??RCThingFilter_InMap@@QBE_NABVCThing@@@Z=_NotReached")
++#pragma comment(linker, "/alternatename:??RCThingFilter_HasInformation@@QBE_NABVCThingAICreature@@@Z=_NotReached")
++#pragma comment(linker, "/alternatename:??RCThingFilter_HasTC@@QBE_NABVCThing@@@Z=_NotReached")
++#pragma comment(linker, "/alternatename:??RCThingFilter_EnemyCreature@@QBE_NABVCThing@@@Z=_NotReached")
++#pragma comment(linker, "/alternatename:??4CCharString@@QAEABV0@ABV0@@Z=_NotReached")
++#pragma comment(linker, "/alternatename:?PClass@?$CTBaseSingletonNoDefaultAlloc@VCQuestManager@@@@0V?$CCountedPointer@VCQuestManager@@@@A=_NotReached")
++#pragma comment(linker, "/alternatename:?PClass@?$CTBaseSingletonNoDefaultAlloc@VCPlayerGui@@@@0V?$CCountedPointer@VCPlayerGui@@@@A=_NotReached")
++#pragma comment(linker, "/alternatename:?_Rebalance@?$_Rb_global@_N@std@@SAXPAU_Rb_tree_node_base@2@AAPAU32@@Z=_NotReached")
++#pragma comment(linker, "/alternatename:?insert@?$map@KVCUIState@NUISystem@@U?$less@K@std@@V?$allocator@U?$pair@$$CBKVCUIState@NUISystem@@@std@@@4@@std@@QAE?AU?$_Rb_tree_iterator@U?$pair@$$CBKVCUIState@NUISystem@@@std@@U?$_Nonconst_traits@U?$pair@$$CBKVCUIState@NUISystem@@@std@@@2@@2@U32@ABU?$pair@$$CBKVCUIState@NUISystem@@@2@@Z=_NotReached")
++#pragma comment(linker, "/alternatename:??0CUIState@NUISystem@@QAE@XZ=_NotReached")
++#pragma comment(linker, "/alternatename:?PeekClassList@CThingSearchTools@@IBEABV?$list@PAVCClass@@V?$allocator@PAVCClass@@@std@@@std@@XZ=_NotReached")
++#pragma comment(linker, "/alternatename:?PeekTypeList@CThingSearchTools@@IBEABV?$list@PAVCClass@@V?$allocator@PAVCClass@@@std@@@std@@J@Z=_NotReached")
++#pragma comment(linker, "/alternatename:?GetRegionNumberMapIsIn@CWorldMap@@QBEJJ@Z=_NotReached")
++#pragma comment(linker, "/alternatename:?CreateComponent@CManager@NUISystem@@QAEPAVCComponent@2@ABVCCharString@@_N@Z=_NotReached")
++#pragma comment(linker, "/alternatename:??9CCharString@@QBE_NPBD@Z=_NotReached")
++#pragma comment(linker, "/alternatename:?GetNameOfRegionConnectingTo@CTCDRegionExit@@QBEABVCCharString@@XZ=_NotReached")
++#pragma comment(linker, "/alternatename:?GetPos@CThing@@QBEABVC3DVector@@XZ=_NotReached")
++#pragma comment(linker, "/alternatename:?IsRouteToAppearOnMinimap@CTCQuestCard@@QBE_NXZ=_NotReached")
++#pragma comment(linker, "/alternatename:?IsCore@CTCQuestCard@@QBE_NXZ=_NotReached")
++#pragma comment(linker, "/alternatename:?GetNextRegionOnRouteTo@CWorldMap@@QBEJJJ@Z=_NotReached")
++#pragma comment(linker, "/alternatename:?GetRegionName@CTCQuestCard@@QBE?AVCCharString@@XZ=_NotReached")
++#pragma comment(linker, "/alternatename:?GetInstance@CManager@NUISystem@@SIPAV12@XZ=_NotReached")
++#pragma comment(linker, "/alternatename:?GetRegionNumberFromName@CWorldMap@@QBEJABVCCharString@@@Z=_NotReached")
++#pragma comment(linker, "/alternatename:?GetNonAutoMarkers@CMiniMapDisplay@@QBEXAAV?$list@PBVCMarkerInfo@CMiniMapDisplay@@V?$allocator@PBVCMarkerInfo@CMiniMapDisplay@@@std@@@std@@@Z=_NotReached")
++#pragma comment(linker, "/alternatename:?GetMiniMap@CPlayerGui@@QAEAAVCMiniMapDisplay@@XZ=_NotReached")
++#pragma comment(linker, "/alternatename:?IsShopKeeperAvailable@CTCShop@@QBE_NXZ=_NotReached")
++#pragma comment(linker, "/alternatename:?GetShopTC@CTCShopKeeper@@QBEPAVCTCShop@@XZ=_NotReached")
++#pragma comment(linker, "/alternatename:?GetDefName@CThing@@QBE?AVCDefString@@XZ=_NotReached")
++#pragma comment(linker, "/alternatename:?IsAttractedToHero@CTCWife@@QBE_NXZ=_NotReached")
++#pragma comment(linker, "/alternatename:?IsMarriedToThePlayer@CTCWife@@QBE_NXZ=_NotReached")
++#pragma comment(linker, "/alternatename:?IsForSale@CTCBuyableHouse@@QBE_NXZ=_NotReached")
++#pragma comment(linker, "/alternatename:?GetDefGlobalIndexFromName@CDefinitionManager@@QBEJABVCCharString@@@Z=_NotReached")
++#pragma comment(linker, "/alternatename:?Get@CGameDefinitionManager@@SIAAV1@XZ=_NotReached")
++#pragma comment(linker, "/alternatename:?GetFollowers@CTCFollowed@@QAEXAAV?$vector@PAVCThing@@V?$allocator@PAVCThing@@@std@@@std@@@Z=_NotReached")
++#pragma comment(linker, "/alternatename:?GetPControlledCreature@CPlayer@@QBEPAVCThingPlayerCreature@@XZ=_NotReached")
++#pragma comment(linker, "/alternatename:?GetMainPlayer@CPlayerManager@@QAEAAVCPlayer@@XZ=_NotReached")
++#pragma comment(linker, "/alternatename:?PeekGuiDef@CPlayerGui@@SIABVCPlayerGuiDef@@XZ=_NotReached")
++
++static void SetMap(int number, long x, long y, long sizeX, long sizeY)
++{
++    memset(g_maps[number], 0x5a, sizeof g_maps[number]); long* p = (long*)g_maps[number];
++    p[0x1d0c / 4] = sizeX; p[0x1d10 / 4] = sizeY; p[0x1d24 / 4] = x; p[0x1d28 / 4] = y;
++}
++struct SCase { const char* where; long maps[4]; int count; float scale, offsetX, offsetY; unsigned long width, height; float x, y; const char* log; float wantX, wantY; };
++static bool Right(const SCase& c)
++{
++    long list[4]; memcpy(list, c.maps, sizeof list); void* words[3] = { list, list + c.count, list + 4 };
++    memset(g_region, 0x5a, sizeof g_region); memcpy(g_region, words, 12); memcpy(g_region + 0x2c, &c.scale, 4); memcpy(g_region + 0x30, &c.offsetX, 4); memcpy(g_region + 0x34, &c.offsetY, 4);
++    static unsigned char region[0x58]; memcpy(region, g_region, sizeof region); g_width = c.width; g_height = c.height;
++    float position[3] = { c.x, c.y, 7.0f }, relative[4] = { 1111.0f, 2222.0f, 3333.0f, 4444.0f };
++    g_log[0] = 0; g_taken = g_freed = 0; g_watch = 1; Relative(g_self, 0, g_region, position, relative + 1); g_watch = 0;
++    if (strcmp(g_log, c.log)) { printf("FAIL %s: calls '%s', wanted '%s'\n", c.where, g_log, c.log); return false; }
++    if (relative[1] != c.wantX || relative[2] != c.wantY) { printf("FAIL %s: %g %g, wanted %g %g\n", c.where, relative[1], relative[2], c.wantX, c.wantY); return false; }
++    if (relative[0] != 1111.0f || relative[3] != 4444.0f || position[0] != c.x || position[1] != c.y || position[2] != 7.0f || memcmp(region, g_region, sizeof region) || memcmp(list, c.maps, sizeof list))
++        { printf("FAIL %s: something else was changed\n", c.where); return false; }
++    if (g_taken != 1 || g_freed != 1 || g_size != 4u * c.count) { printf("FAIL %s: %d blocks taken, %d freed, %u bytes\n", c.where, g_taken, g_freed, (unsigned)g_size); return false; }
++    return true;
++}
++
+ int main()
+ {
+-    int ok = 1;
+-    // Two maps: [0,0]-[100,50] and [100,-50]-[200,50] -> bounds [0,-50]-[200,50], 200 x 100 (wider: Y scaled by 0.5).
+-    g_maps[3].Pos.X = 0; g_maps[3].Pos.Y = 0; g_maps[3].SizeX = 100; g_maps[3].SizeY = 50;
+-    g_maps[5].Pos.X = 100; g_maps[5].Pos.Y = -50; g_maps[5].SizeX = 100; g_maps[5].SizeY = 100;
+-    g_frameW = 256; g_frameH = 128;
+-    RegionModel r; r.Maps.push_back(3); r.Maps.push_back(5); r.MiniMapScale = 2.0f; r.MiniMapOffset.X = 10.0f; r.MiniMapOffset.Y = -4.0f;
+-    Vec3 p = { 50.0f, 0.0f, 7.0f }; Vec2 rel;
+-    GetRelativePosOnMiniMap(r, p, rel);
+-    // relX = 50/200 = 0.25 ; relY = 50/100 * 0.5 = 0.25 ; X = (0.25*2-0.5)*256 + 20 = 20 ; Y = ((1-0.25)*2-0.5)*128 - 8 = 120
+-    ok &= near(rel.X, 20.0f) && near(rel.Y, 120.0f);
+-    // Single taller map: [10,20] size 50 x 100 -> X scaled by 0.5.
+-    g_maps[1].Pos.X = 10; g_maps[1].Pos.Y = 20; g_maps[1].SizeX = 50; g_maps[1].SizeY = 100;
+-    RegionModel r2; r2.Maps.push_back(1); r2.MiniMapScale = 1.0f; r2.MiniMapOffset.X = 0.0f; r2.MiniMapOffset.Y = 0.0f;
+-    Vec3 p2 = { 35.0f, 70.0f, 0.0f };
+-    GetRelativePosOnMiniMap(r2, p2, rel);
+-    // relX = 25/50 * 0.5 = 0.25 -> (0.25-0.5)*256 = -64 ; relY = 50/100 = 0.5 -> (0.5-0.5)*128 = 0
+-    ok &= near(rel.X, -64.0f) && near(rel.Y, 0.0f);
+-    // Square map with unsigned frame size above 2^31 exercises the 2^32 fix-up path.
+-    g_maps[2].Pos.X = 0; g_maps[2].Pos.Y = 0; g_maps[2].SizeX = 10; g_maps[2].SizeY = 10;
+-    g_frameW = 0x80000000UL; g_frameH = 2;
+-    RegionModel r3; r3.Maps.push_back(2); r3.MiniMapScale = 1.0f; r3.MiniMapOffset.X = 0.0f; r3.MiniMapOffset.Y = 0.0f;
+-    Vec3 p3 = { 10.0f, 0.0f, 0.0f };
+-    GetRelativePosOnMiniMap(r3, p3, rel);
+-    ok &= near(rel.X / 2147483648.0f, 0.5f) && near(rel.Y, 1.0f);
+-    if (!ok) { printf("005fbaa0_TEST FAIL\n"); return 1; }
++    g_worldTable[13] = (void*)WorldMap; g_worldMapTable[19] = (void*)Map; g_bankTable[21] = (void*)Width; g_bankTable[22] = (void*)Height;
++    void* bank = &g_bank; memcpy(g_main + 0x161c8, &bank, 4);
++    SetMap(3, 0, 0, 100, 50); SetMap(5, 100, -50, 100, 100); SetMap(1, 10, 20, 50, 100); SetMap(2, 0, 0, 10, 10);
++    SetMap(4, 40, 40, 8, 8); SetMap(6, 0, 60, 16, 4); SetMap(7, 60, -36, 68, 10); SetMap(0, 50, 50, 2, 42);
++    SetMap(8, 0, 0, 16, 16); SetMap(9, 0, 48, 16, 16);
++    static const SCase cases[] = {
++        // bounds 0,-50 to 200,50: X 50/200, Y 50/100 halved
++        { "two maps, wide", { 3, 5 }, 2, 2.0f, 10.0f, -4.0f, 256, 128, 50.0f, 0.0f, "3 3 3 5 graphic; width; graphic; height; ", 20.0f, 120.0f },
++        { "the same in the other order", { 5, 3 }, 2, 2.0f, 10.0f, -4.0f, 256, 128, 50.0f, 0.0f, "5 5 5 3 graphic; width; graphic; height; ", 20.0f, 120.0f },
++        // one map of 50 to 100: X 25/50 halved, Y 50/100
++        { "one map, tall", { 1 }, 1, 1.0f, 0.0f, 0.0f, 256, 128, 35.0f, 70.0f, "1 1 1 graphic; width; graphic; height; ", -64.0f, 0.0f },
++        // bounds 0,-36 to 128,92, each side from another map
++        { "four maps, square", { 4, 6, 7, 0 }, 4, 1.5f, 2.0f, 4.0f, 64, 32, 32.0f, 28.0f, "4 4 4 6 7 0 graphic; width; graphic; height; ", -5.0f, 14.0f },
++        // bounds 0,0 to 16,64: X 8/16 quartered, Y 16/64
++        { "two maps, tall", { 8, 9 }, 2, 2.0f, 0.0f, 0.0f, 64, 32, 8.0f, 16.0f, "8 8 8 9 graphic; width; graphic; height; ", -16.0f, 32.0f },
++        { "a frame wider than a long", { 2 }, 1, 1.0f, 0.0f, 0.0f, 0x80000000UL, 2, 10.0f, 0.0f, "2 2 2 graphic; width; graphic; height; ", 1073741824.0f, 1.0f },
++        { "a frame higher than a long", { 2 }, 1, 1.0f, 0.0f, 0.0f, 2, 0x80000000UL, 10.0f, 0.0f, "2 2 2 graphic; width; graphic; height; ", 1.0f, 1073741824.0f },
++    };
++    for (int i = 0; i < (int)(sizeof cases / sizeof cases[0]); ++i) if (!Right(cases[i])) return 1;
+     printf("005fbaa0_TEST PASS\n");
+     return 0;
+-}
+\ No newline at end of file
++}
+diff --git a/rebuild/tests/00/5f/CTCInventoryMap_IsThingAsPosBeingDrawn_005faba0_test.cpp b/rebuild/tests/00/5f/CTCInventoryMap_IsThingAsPosBeingDrawn_005faba0_test.cpp
+index 88a0c1efb5..00f96a046d 100644
+--- a/rebuild/tests/00/5f/CTCInventoryMap_IsThingAsPosBeingDrawn_005faba0_test.cpp
++++ b/rebuild/tests/00/5f/CTCInventoryMap_IsThingAsPosBeingDrawn_005faba0_test.cpp
+@@ -1,35 +1,83 @@
+-#include <cstdio>
+-// Host model of the four-edge clip test: each enabled edge rejects positions beyond the Z / Y limits.
+-struct Vec { float X, Y, Z; };
+-static const float g_edgeZ = 51.0f;
+-static const float g_edgeY = 4740.0f;
+-struct Clip {
+-    bool aboveZ, belowZ, belowY, aboveY;
+-    bool Inside(const Vec& p) const
+-    {
+-        if (aboveZ && p.Z > g_edgeZ) return false;
+-        if (belowZ && p.Z <= g_edgeZ) return false;
+-        if (belowY && p.Y <= g_edgeY) return false;
+-        if (aboveY && p.Y > g_edgeY) return false;
+-        return true;
+-    }
+-};
++// Behaviour test for 0x005FABA0, CTCInventoryMap::IsThingAsPosBeingDrawn, linked with the row's object: each of the four flags of the object leaves out the
++// positions on one side of a limit; the prison courtyard is split at Z 51, the Headsman's Hill at Y 4740.
++#include <float.h>
++#include <stdio.h>
++#include <stdlib.h>
++#include <string.h>
++
++extern "C" bool __fastcall Drawn(const void* self, int, const float* position);
++#pragma comment(linker, "/alternatename:@Drawn@12=?IsThingAsPosBeingDrawn@CTCInventoryMap@@IBE_NABVC3DVector@@@Z")
++// Nothing else of the object runs here.
++extern "C" void __cdecl NotReached() { printf("FAIL a function outside the test was called\n"); fflush(stdout); exit(16); }
++#pragma comment(linker, "/alternatename:??M?$CBasicString@D@@QBE_NABV0@@Z=_NotReached")
++#pragma comment(linker, "/alternatename:??0CCharString@@QAE@PBDJ@Z=_NotReached")
++#pragma comment(linker, "/alternatename:?PMainGameComponent@CMainGameComponent@@1PAV1@A=_NotReached")
++#pragma comment(linker, "/alternatename:?GetStringAsCharArray@CDefStringTable@@QBEPBDJ@Z=_NotReached")
++#pragma comment(linker, "/alternatename:?GDefStringTable@@3VCDefStringTable@@A=_NotReached")
++#pragma comment(linker, "/alternatename:??1CCharString@@QAE@XZ=_NotReached")
++#pragma comment(linker, "/alternatename:?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ=_NotReached")
++#pragma comment(linker, "/alternatename:??0CCharString@@QAE@ABV0@@Z=_NotReached")
++#pragma comment(linker, "/alternatename:??RCThingFilter_InMap@@QBE_NABVCThing@@@Z=_NotReached")
++#pragma comment(linker, "/alternatename:??RCThingFilter_HasInformation@@QBE_NABVCThingAICreature@@@Z=_NotReached")
++#pragma comment(linker, "/alternatename:??RCThingFilter_HasTC@@QBE_NABVCThing@@@Z=_NotReached")
++#pragma comment(linker, "/alternatename:??RCThingFilter_EnemyCreature@@QBE_NABVCThing@@@Z=_NotReached")
++#pragma comment(linker, "/alternatename:??4CCharString@@QAEABV0@ABV0@@Z=_NotReached")
++#pragma comment(linker, "/alternatename:?PClass@?$CTBaseSingletonNoDefaultAlloc@VCQuestManager@@@@0V?$CCountedPointer@VCQuestManager@@@@A=_NotReached")
++#pragma comment(linker, "/alternatename:?PClass@?$CTBaseSingletonNoDefaultAlloc@VCPlayerGui@@@@0V?$CCountedPointer@VCPlayerGui@@@@A=_NotReached")
++#pragma comment(linker, "/alternatename:?_Rebalance@?$_Rb_global@_N@std@@SAXPAU_Rb_tree_node_base@2@AAPAU32@@Z=_NotReached")
++#pragma comment(linker, "/alternatename:?insert@?$map@KVCUIState@NUISystem@@U?$less@K@std@@V?$allocator@U?$pair@$$CBKVCUIState@NUISystem@@@std@@@4@@std@@QAE?AU?$_Rb_tree_iterator@U?$pair@$$CBKVCUIState@NUISystem@@@std@@U?$_Nonconst_traits@U?$pair@$$CBKVCUIState@NUISystem@@@std@@@2@@2@U32@ABU?$pair@$$CBKVCUIState@NUISystem@@@2@@Z=_NotReached")
++#pragma comment(linker, "/alternatename:??0CUIState@NUISystem@@QAE@XZ=_NotReached")
++#pragma comment(linker, "/alternatename:?GetMiniMapGraphic@CTCInventoryBase@NInventory@@QBEKAAVCRegion@@@Z=_NotReached")
++#pragma comment(linker, "/alternatename:?PeekWorld@CTCBase@@IBEABVCWorld@@XZ=_NotReached")
++#pragma comment(linker, "/alternatename:?PeekClassList@CThingSearchTools@@IBEABV?$list@PAVCClass@@V?$allocator@PAVCClass@@@std@@@std@@XZ=_NotReached")
++#pragma comment(linker, "/alternatename:?PeekTypeList@CThingSearchTools@@IBEABV?$list@PAVCClass@@V?$allocator@PAVCClass@@@std@@@std@@J@Z=_NotReached")
++#pragma comment(linker, "/alternatename:?GetRegionNumberMapIsIn@CWorldMap@@QBEJJ@Z=_NotReached")
++#pragma comment(linker, "/alternatename:?CreateComponent@CManager@NUISystem@@QAEPAVCComponent@2@ABVCCharString@@_N@Z=_NotReached")
++#pragma comment(linker, "/alternatename:??9CCharString@@QBE_NPBD@Z=_NotReached")
++#pragma comment(linker, "/alternatename:?GetNameOfRegionConnectingTo@CTCDRegionExit@@QBEABVCCharString@@XZ=_NotReached")
++#pragma comment(linker, "/alternatename:?GetPos@CThing@@QBEABVC3DVector@@XZ=_NotReached")
++#pragma comment(linker, "/alternatename:?IsRouteToAppearOnMinimap@CTCQuestCard@@QBE_NXZ=_NotReached")
++#pragma comment(linker, "/alternatename:?IsCore@CTCQuestCard@@QBE_NXZ=_NotReached")
++#pragma comment(linker, "/alternatename:?GetNextRegionOnRouteTo@CWorldMap@@QBEJJJ@Z=_NotReached")
++#pragma comment(linker, "/alternatename:?GetRegionName@CTCQuestCard@@QBE?AVCCharString@@XZ=_NotReached")
++#pragma comment(linker, "/alternatename:?GetInstance@CManager@NUISystem@@SIPAV12@XZ=_NotReached")
++#pragma comment(linker, "/alternatename:?GetRegionNumberFromName@CWorldMap@@QBEJABVCCharString@@@Z=_NotReached")
++#pragma comment(linker, "/alternatename:?GetNonAutoMarkers@CMiniMapDisplay@@QBEXAAV?$list@PBVCMarkerInfo@CMiniMapDisplay@@V?$allocator@PBVCMarkerInfo@CMiniMapDisplay@@@std@@@std@@@Z=_NotReached")
++#pragma comment(linker, "/alternatename:?GetMiniMap@CPlayerGui@@QAEAAVCMiniMapDisplay@@XZ=_NotReached")
++#pragma comment(linker, "/alternatename:?IsShopKeeperAvailable@CTCShop@@QBE_NXZ=_NotReached")
++#pragma comment(linker, "/alternatename:?GetShopTC@CTCShopKeeper@@QBEPAVCTCShop@@XZ=_NotReached")
++#pragma comment(linker, "/alternatename:?GetDefName@CThing@@QBE?AVCDefString@@XZ=_NotReached")
++#pragma comment(linker, "/alternatename:?IsAttractedToHero@CTCWife@@QBE_NXZ=_NotReached")
++#pragma comment(linker, "/alternatename:?IsMarriedToThePlayer@CTCWife@@QBE_NXZ=_NotReached")
++#pragma comment(linker, "/alternatename:?IsForSale@CTCBuyableHouse@@QBE_NXZ=_NotReached")
++#pragma comment(linker, "/alternatename:?GetDefGlobalIndexFromName@CDefinitionManager@@QBEJABVCCharString@@@Z=_NotReached")
++#pragma comment(linker, "/alternatename:?Get@CGameDefinitionManager@@SIAAV1@XZ=_NotReached")
++#pragma comment(linker, "/alternatename:?GetFollowers@CTCFollowed@@QAEXAAV?$vector@PAVCThing@@V?$allocator@PAVCThing@@@std@@@std@@@Z=_NotReached")
++#pragma comment(linker, "/alternatename:?GetPControlledCreature@CPlayer@@QBEPAVCThingPlayerCreature@@XZ=_NotReached")
++#pragma comment(linker, "/alternatename:?GetMainPlayer@CPlayerManager@@QAEAAVCPlayer@@XZ=_NotReached")
++#pragma comment(linker, "/alternatename:?PeekGuiDef@CPlayerGui@@SIABVCPlayerGuiDef@@XZ=_NotReached")
++
+ int main()
+ {
+-    int fail = 0;
+-    Clip c = { false, false, false, false };
+-    Vec lo = { 0.0f, 100.0f, 10.0f };
+-    Vec hi = { 0.0f, 5000.0f, 60.0f };
+-    if (!c.Inside(lo) || !c.Inside(hi)) fail = 1;
+-    c.aboveZ = true;
+-    if (!c.Inside(lo) || c.Inside(hi)) fail = 1;
+-    c.aboveZ = false; c.belowZ = true;
+-    if (c.Inside(lo) || !c.Inside(hi)) fail = 1;
+-    c.belowZ = false; c.belowY = true;
+-    if (c.Inside(lo) || !c.Inside(hi)) fail = 1;
+-    c.belowY = false; c.aboveY = true;
+-    if (!c.Inside(lo) || c.Inside(hi)) fail = 1;
+-    if (fail) { std::printf("005faba0_TEST FAIL\n"); return 1; }
+-    std::printf("005faba0_TEST PASS\n");
++    // The flags stand at +0x184 to +0x187: the upper courtyard only, the lower one only, the north of the hill only, the south of it only (a limit belongs to the
++    // lower part and to the south). Bit n of leftOut: flag n alone leaves this position out.
++    static const unsigned long nan = 0x7fc00000;
++    static struct { const char* where; float x, y, z; int leftOut; } positions[] = {
++        { "low and south", 0.0f, 100.0f, 10.0f, 2 | 4 }, { "high and south", 0.0f, 100.0f, 60.0f, 1 | 4 }, { "low and north", 0.0f, 5000.0f, 10.0f, 2 | 8 },
++        { "high and north", 0.0f, 5000.0f, 60.0f, 1 | 8 }, { "on both limits", 9000.0f, 4740.0f, 51.0f, 2 | 4 },
++        { "just over both limits", -9000.0f, 4740.0f * (1 + FLT_EPSILON), 51.0f * (1 + FLT_EPSILON), 1 | 8 },
++        { "just under both limits", 9000.0f, 4740.0f * (1 - FLT_EPSILON), 51.0f * (1 - FLT_EPSILON), 2 | 4 }, { "negative", 60.0f, -5000.0f, -60.0f, 2 | 4 },
++        { "no numbers", 0.0f, 0.0f, 0.0f, 0 } };
++    static unsigned char map[0x200], before[0x200]; int i, flags, k;
++    memcpy(&positions[8].y, &nan, 4); memcpy(&positions[8].z, &nan, 4);
++    for (i = 0; i < 9; ++i) for (flags = 0; flags < 16; ++flags) {
++        memset(map, 0xff, sizeof map);                                           // every other flag of the object is set
++        for (k = 0; k < 4; ++k) map[0x184 + k] = (unsigned char)(flags >> k & 1);
++        memcpy(before, map, sizeof map); float position[3] = { positions[i].x, positions[i].y, positions[i].z }, kept[3]; memcpy(kept, position, 12);
++        bool got = Drawn(map, 0, position), want = (flags & positions[i].leftOut) == 0;
++        if (got != want) { printf("FAIL %s, flags %d: drawn %d, wanted %d\n", positions[i].where, flags, got, want); return 1; }
++        if (memcmp(before, map, sizeof map) || memcmp(kept, position, 12)) { printf("FAIL %s, flags %d: something was changed\n", positions[i].where, flags); return 1; }
++    }
++    printf("005faba0_TEST PASS\n");
+     return 0;
+-}
+\ No newline at end of file
++}

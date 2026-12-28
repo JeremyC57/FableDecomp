@@ -1,0 +1,14 @@
+address	family	kind	side	route	target_spelling	owner_rows	flags
+0047a9f0	CB2	self	self	hand_port	?AddEntry@CHeroLogBook@@QAEXABVCWideString@@00W4ECategory@CHeroLogBookEntry@1@_N@Z	0047a9f0	
+005356a0	CB2	self	self	hand_port	?clear@?$_List_base@V?$CCountedPointer@VCAction@NUISystem@@@@V?$allocator@V?$CCountedPointer@VCAction@NUISystem@@@@@std@@@std@@QAEXXZ	005356a0	
+005359a0	CB2	self	self	hand_port	??_G?$list@V?$CCountedPointer@VCAction@NUISystem@@@@V?$allocator@V?$CCountedPointer@VCAction@NUISystem@@@@@std@@@std@@QAEPAXI@Z	005359a0	
+0053848f	CB2	self	self	hand_port	?AddActionOnInactive@CList@NUISystem@@UAEXAAV?$CCountedPointer@VCAction@NUISystem@@@@@Z	0053848f	
+005384dd	CB2	self	self	hand_port	?AddActionOnSelected@CList@NUISystem@@UAEXAAV?$CCountedPointer@VCAction@NUISystem@@@@@Z	005384dd	
+0054b360	CB2	self	self	hand_port	??1CSlider@NUISystem@@UAE@XZ	0054b360	
+0054c140	CB2	self	self	hand_port	??_ECSlider@NUISystem@@W3AEPAXI@Z	0054c140	
+0054c150	CB2	self	self	hand_port	??_ECSlider@NUISystem@@WBI@AEPAXI@Z	0054c150	
+0054c1b0	CB2	self	self	hand_port	??_GCSlider@NUISystem@@UAEPAXI@Z	0054c1b0	
+006ed510	CB2	self	self	hand_port	?DeregisterAttackingCombatant@CCombatManager@@AAEXAAVCThingCreatureBase@@@Z	006ed510	
+006ed8c0	CB2	self	self	hand_port	?DeregisterAttackedCombatant@CCombatManager@@AAEXAAVCThingCreatureBase@@@Z	006ed8c0	
+006ed9e0	CB2	self	self	hand_port	?DeregisterDestroyedCombatant@CCombatManager@@QAEXAAVCThingCreatureBase@@@Z	006ed9e0	
+00b2a010	CB2	self	self	hand_port	??$AddEngineComponent@VCEnginePrimitiveRenderer@@@CEngine@@AAEXPAVCEnginePrimitiveRenderer@@AAPAV1@E@Z	00b2a010	

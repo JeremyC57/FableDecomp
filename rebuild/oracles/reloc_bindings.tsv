@@ -28342,7 +28342,6 @@ _sc_DefaultReflectionData	012bf0e0	00c77b30
 ?SetUpCombinationAnims@CModeStrafe@NCreatureMode@@AAEXXZ	008e9190	008e9850
 ?IsDefenderDueForAttack@CCombatManager@@QBE_NABUCCombatantInfo@@@Z	006e97f0	006ea050
 ?SetAsInDanger@CTCStealth@@QAEXPAVCThingCreatureBase@@W4EDangerStatus@@@Z	00747b80	006eda80
-?DeregisterAttackedCombatant@CCombatManager@@QAEXPAVCThingCreatureBase@@@Z	006ed8c0	006ed510
 ?ResetAiming@CTCWeapon@@QAEXXZ	005da4e0	006ed510
 ?_Destroy_range@@YIXPAUCSequencePointer@@0ABUCRetailAllocator@@@Z	006f2300	006ed510
 ?__copy@@YIPAUCSequencePointer@@PAU1@00ABUrandom_access_iterator_tag@@PAH@Z	006f1410	006ed510
@@ -36185,7 +36184,6 @@ _POINT_CALL_FRIEND_DISTANCE	013bc3ac	009866c0
 ??F?$_Rb_tree_iterator@W4EEvent@NUISystem@@U?$_Nonconst_traits@W4EEvent@NUISystem@@@std@@@std@@QAEAAU01@XZ	0052dd10	0052e230
 ??R?$CThingFilter_HasTCOfLeafType@VCTCActionUseScriptedHook@@@@QBE_NAAVCThing@@@Z	00518dc0	005198b0
 ??RCInsertNameInSet@@QBEXPBVCThing@@@Z	004ad3d0	004ad890
-??RCThingFilter_HasTCOfLeafType_CTCActionUseScriptedHook@@QBE_NABVCThing@@@Z	00518dc0	00618e60
 ??_7?$CIntelligentPointer@$$CBVCThingPhysical@@@@6B@	0125a294	00655145
 ??_7?$CIntelligentPointer@VCThingTrackNode@@@@6B@	0125a89c	0065e15d
 ??_7?$CIntelligentPointer@VCVillageTaskCrowd@@@@6B@	0128b0b8	008fea01
@@ -48743,3 +48741,6 @@ __ehhandler$?ReadBlocks@PKRACMasterObject@@QAEXPAVCAudioFile@@KKPAE@Z	01216013	0
 __ehhandler$?Create@PKRACMasterObject@@SIPAV1@PAUIUserCallback@@K@Z	01216030	00c4cc90
 __ehhandler$?Finalise@PKRACMasterObject@@QAE_NXZ	0121604a	00c4cd80
 ??_GPKRACMasterObject@@QAEPAXI@Z	00c4ceb0	00c4ceb0
+??_G?$list@V?$CCountedPointer@VCAction@NUISystem@@@@V?$allocator@V?$CCountedPointer@VCAction@NUISystem@@@@@std@@@std@@QAEPAXI@Z	005359a0	005359a0
+??_GCSlider@NUISystem@@UAEPAXI@Z	0054c1b0	0054c1b0
+?DeregisterAttackedCombatant@CCombatManager@@AAEXAAVCThingCreatureBase@@@Z	006ed8c0	006ed510

@@ -1,7 +1,33 @@
-// CTCInventoryMap::IsThingAsPosBeingDrawn(const C3DVector&) const -- draft
+// CTCInventoryMap::IsThingAsPosBeingDrawn(const C3DVector& pos) const -- false when one of the four flags of the split mini maps leaves the position out
+// Retail: Fable.exe (TLC, VC7.1) @ 0x005FABA0, 118 bytes, thiscall, `ret 4`.
 // Leaf: ?IsThingAsPosBeingDrawn@CTCInventoryMap@@IBE_NABVC3DVector@@@Z
+// Name: Ego_r.pdb, FableWin.pdb and Ego_d.pdb (protected; the only member of CTCInventoryMap with this signature).
+// Shape: four `if (flag && compare) return false;`; the limits are Z 51 (0x01253D40) and Y 4740 (0x01257088).
+// Unit: this file holds the text of four functions of tc_inventory_map.cpp (lines of FableWin.pdb): 0x005FABA0 (4436 to 4455), 0x005FBAA0 (2685 to 2735),
+//   0x005FE840 (3257 to 3428) and 0x00603000 (2739 to 3253). The other three rows include it. 0x005FE840 and 0x00603000 equal Fable.exe only when the body of
+//   0x005FBAA0 stands before them: VC7.1 then knows that the C2DVector it gets by reference does not escape, and keeps each marker's position in esi and edi across
+//   AddChild (0x005FEC62 to 0x005FEC8E, 0x00603AE8 to 0x00603B51). With it only declared they have 2395 and 9665 bytes for 2379 and 9571.
+//   0x00603000 also expands the body of 0x005FABA0; with that only declared it has 9474 bytes.
+// Inline-budget: `#pragma inline_depth(0)` round five single statements -- the calls of CCountedPointer<CComponent>::Reset 0x00429C6F at 0x005FEBA1 and 0x005FEF10
+//   (0x005FE840) and at 0x0060328E, 0x006034D7 and 0x00603838 (0x00603000); all other statements with Reset expand it, as Fable.exe does. /d2inlS1 to S8, S12 and
+//   /d2inlT20 to T70 act on the whole function and give neither row.
+//   FABLE_RETAIL_CCHARSTRING_FORCEINLINE_LESS -- 0x0042AAB3 calls 0x00429950 itself, at 0x0042AAD4; 0x0042B467 has no call of operator<.
+//   FABLE_RETAIL_CRGBCOLOUR_ORIGINAL_COPY_FORCEINLINE_PASS26 -- CUIState's copy constructor 0x00429E29 has no call. The own functions are equal without these two.
+//   noinline: _M_find<CCharString> 0x0042B467 (0x0042BEF2 calls it at 0x0042BEF6), __uninitialized_copy 0x00613DD0 and __uninitialized_fill_n 0x00613E30 (0x006182F0 calls
+//   them at 0x00618357, 0x006183C8 and 0x006183AC) and __find (FABLE_RETAIL_STLP_FIND_NOINLINE_BODY, in 0x00603000).
+// Copies: stlport/fable_ui_size_copies.h gives the shared UI templates their size-built form; it must stand before engine/NUISystem_CSprite.h. Without it the copies are
+//   speed-built, and 0x00603000 differs at +0xC23.
+#define FABLE_STLP_OUTOFLINE_UNINIT_COPY
+#define FABLE_STLP_OUTOFLINE_UNINIT_FILL_N
+#define FABLE_RETAIL_STLP_LESS_CCHARSTRING_SIZE_BODY
+#define FABLE_RETAIL_STLP_RB_GLOBAL_INCREMENT_SIZE_BODY_PASS27
+#define FABLE_RETAIL_CCHARSTRING_FORCEINLINE_LESS
+#define FABLE_RETAIL_CCHARSTRING_LESS_INLINE
+#define FABLE_RETAIL_STLP_CUISTATE_MAP_OWNERS_PASS28
+#define FABLE_RETAIL_STLP_TREE_BOUNDS_OUTOFLINE
+#define FABLE_RETAIL_CRGBCOLOUR_ORIGINAL_COPY_FORCEINLINE_PASS26
+#define FABLE_RETAIL_CRGBCOLOUR_ORIGINAL_COMPLETE_DECLARATIONS_PASS22
 #define FABLE_RETAIL_CCOUNTEDPOINTER_RELEASEDATA
-#define FABLE_RETAIL_CSUBDEFCLASSBASE_DECLARED_DTOR
 #define FABLE_RETAIL_DEF_CLASS_BASE
 #define FABLE_RETAIL_CDEFPOINTER_RELEASE_SELFDELETING_POINTEE
 #define FABLE_RETAIL_CIVCOUNTEDPOINTEEBASE_RELEASE_DELETES
@@ -180,6 +206,7 @@
 #include "engine/NUISystem_CViewport.h"
 #include "engine/NUISystem_CZoomingComponent.h"
 #include "engine/NUISystem_CComponentContainer.h"
+#include "stlport/fable_ui_size_copies.h"
 #include "engine/NUISystem_CSprite.h"
 #include "engine/CText.h"
 #include "engine/CQuestCardDef.h"
@@ -214,23 +241,20 @@
 #include "engine/CGraphicDataBank.h"
 #include "engine/ThingAlive.h"
 using namespace NUISystem;
-extern const float g_mapEdgeZ;                     // 0x01253D40
-extern const float g_mapEdgeY;                     // 0x01257088
+// 0x005FABA0
 bool CTCInventoryMap::IsThingAsPosBeingDrawn(const C3DVector& pos) const
 {
-    if (MiniMapIsPrisonCourtyard1 && pos.Z > g_mapEdgeZ)
+    if (MiniMapIsPrisonCourtyard1 && pos.Z > 51.0f)
         return false;
-    if (MiniMapIsPrisonCourtyard2 && pos.Z <= g_mapEdgeZ)
+    if (MiniMapIsPrisonCourtyard2 && pos.Z <= 51.0f)
         return false;
-    if (MiniMapIsHeadsmansHillNorth && pos.Y <= g_mapEdgeY)
+    if (MiniMapIsHeadsmansHillNorth && pos.Y <= 4740.0f)
         return false;
-    if (MiniMapIsHeadsmansHillSouth && pos.Y > g_mapEdgeY)
+    if (MiniMapIsHeadsmansHillSouth && pos.Y > 4740.0f)
         return false;
     return true;
 }
-// Same-TU body (retail 0x005FBAA0, compiled before this row; landed text rebuild/src/compiled/00/5f/CTCInventoryMap_GetRelativePosOnMiniMap_005fbaa0.cpp
-// verbatim): VC7.1 then knows the C2DVector out-parameter does not escape and keeps each marker position in esi/edi across
-// AddChild (retail 0x00603AE8..0x00603B51).
+// 0x005FBAA0; the notes stand in the row's own file, as those of the two below.
 void CTCInventoryMap::GetRelativePosOnMiniMap(CRegion& region, const C3DVector& position, C2DVector& relative) const
 {
     std::vector<long> maps = region.GetMaps();
@@ -273,7 +297,7 @@ void CTCInventoryMap::GetRelativePosOnMiniMap(CRegion& region, const C3DVector& 
     relative.Y += region.GetMiniMapOffset().Y * region.GetMiniMapScale();
 }
 #define for if (0) {} else for
-
+// 0x005FE840
 void CTCInventoryMap::ConstructRegionExitMarkers(NUISystem::CComponent* pmini_map, CRegion& region)
 {
     const CWorld& world = CMainGameComponent::Get()->PeekWorld();
@@ -341,7 +365,9 @@ void CTCInventoryMap::ConstructRegionExitMarkers(NUISystem::CComponent* pmini_ma
                     }
                 }
 
+#pragma inline_depth(0)
                 psprite.Reset(pmanager->CreateComponent(marker.UIDefName, false));
+#pragma inline_depth()
                 psprite_real = (NUISystem::CSprite*)psprite.Get();
                 marker.UIDefName = CCharString("UI_EXIT_MARKER");
                 if (pthing->GetPhysicsTC())
@@ -393,7 +419,9 @@ void CTCInventoryMap::ConstructRegionExitMarkers(NUISystem::CComponent* pmini_ma
                         marker.UIDefName = CCharString("UI_EXIT_OPTIONAL_MARKER");
                     }
 
+#pragma inline_depth(0)
                     psprite.Reset(pmanager->CreateComponent(marker.UIDefName, false));
+#pragma inline_depth()
                     psprite_real = (NUISystem::CSprite*)psprite.Get();
                     marker.UIDefName = CCharString("UI_EXIT_MARKER");
                     if (pthing->GetPhysicsTC())
@@ -418,318 +446,309 @@ void CTCInventoryMap::ConstructRegionExitMarkers(NUISystem::CComponent* pmini_ma
         }
     }
 }
-#undef for
-void CTCInventoryMap::CreateMiniMapMarkers(NUISystem::CComponent* parent, CRegion& region)
+// 0x00603000
+void CTCInventoryMap::CreateMiniMapMarkers(NUISystem::CComponent* pmini_map, CRegion& region)
 {
-    NUISystem::CManager* manager = NUISystem::CManager::GetInstance();
-    CCountedPointer<NUISystem::CComponent> marker;
-    const CPlayerGuiDef& guiDef = CPlayerGui::PeekGuiDef();
+    NUISystem::CManager* pmanager = NUISystem::CManager::GetInstance();
+    CCountedPointer<NUISystem::CComponent> psprite;
+    NUISystem::CSprite* psprite_real;
+    const CPlayerGuiDef& player_gui_def = CPlayerGui::PeekGuiDef();
     MiniMapIsPrisonCourtyard1 = false;
     MiniMapIsPrisonCourtyard2 = false;
     MiniMapIsHeadsmansHillNorth = false;
     MiniMapIsHeadsmansHillSouth = false;
-    std::map<CCharString, long>::const_iterator graphic = guiDef.MiniMapGraphics.find(region.GetMiniMapGraphic());
-    if (graphic != guiDef.MiniMapGraphics.end()) {
-        std::map<CCharString, long>::const_iterator courtyard1 = guiDef.MiniMapGraphics.find("MINIMAP_PRISONCOURTYARD1");
-        std::map<CCharString, long>::const_iterator courtyard2 = guiDef.MiniMapGraphics.find("MINIMAP_PRISONCOURTYARD2");
-        std::map<CCharString, long>::const_iterator executionTree = guiDef.MiniMapGraphics.find("MINIMAP_EXECUTIONTREE");
-        if (GetMiniMapGraphic(region) == (unsigned long)courtyard1->second)
+    std::map<CCharString, long>::const_iterator graphic = player_gui_def.MiniMapGraphics.find(region.GetMiniMapGraphic());
+    if (graphic != player_gui_def.MiniMapGraphics.end()) {
+        std::map<CCharString, long>::const_iterator prison_it = player_gui_def.MiniMapGraphics.find("MINIMAP_PRISONCOURTYARD1");
+        std::map<CCharString, long>::const_iterator prison_it_2 = player_gui_def.MiniMapGraphics.find("MINIMAP_PRISONCOURTYARD2");
+        std::map<CCharString, long>::const_iterator hill_it = player_gui_def.MiniMapGraphics.find("MINIMAP_EXECUTIONTREE");
+        if (GetMiniMapGraphic(region) == (unsigned long)prison_it->second)
             MiniMapIsPrisonCourtyard1 = true;
-        else if (GetMiniMapGraphic(region) == (unsigned long)courtyard2->second) {
+        else if (GetMiniMapGraphic(region) == (unsigned long)prison_it_2->second) {
             MiniMapIsPrisonCourtyard1 = false;
             MiniMapIsPrisonCourtyard2 = true;
-        } else if (GetMiniMapGraphic(region) == (unsigned long)executionTree->second)
+        } else if (GetMiniMapGraphic(region) == (unsigned long)hill_it->second)
             MiniMapIsHeadsmansHillNorth = true;
     }
-    CThingPlayerCreature* hero = CMainGameComponent::Get()->GetPlayerManager().GetMainPlayer().GetPControlledCreature();
-    if (hero && !hero->IsDead()) {
-        if (MiniMapIsHeadsmansHillNorth && hero->GetPos().Y <= 4740.0f) {
+    CThingPlayerCreature* phero = CMainGameComponent::Get()->GetPlayerManager().GetMainPlayer().GetPControlledCreature();
+    if (phero && !phero->IsDead()) {
+        if (MiniMapIsHeadsmansHillNorth && phero->GetPos().Y <= 4740.0f) {
             MiniMapIsHeadsmansHillNorth = false;
             MiniMapIsHeadsmansHillSouth = true;
-        } else if (MiniMapIsHeadsmansHillSouth && hero->GetPos().Y > 4740.0f) {
+        } else if (MiniMapIsHeadsmansHillSouth && phero->GetPos().Y > 4740.0f) {
             MiniMapIsHeadsmansHillNorth = true;
             MiniMapIsHeadsmansHillSouth = false;
         }
     }
     if (PeekWorld().PeekWorldMap().GetRegionNumberFromName(region.GetName()) != PeekWorld().PeekWorldMap().GetRegionNumberMapIsIn(GetParentThing().GetCurrentMapNumber())) {
-        // Not the hero's region: re-create the markers cached by the last visit.
-        for (unsigned long i = 0; i < MiniMapMarkers.size(); ++i) {
-            if (MiniMapMarkers[i].Region == PeekWorld().PeekWorldMap().GetRegionNumberFromName(region.GetName())) {
-                marker.Reset(manager->CreateComponent(MiniMapMarkers[i].UIDefName, false));
-                marker->GetStates()[0].Position = MiniMapMarkers[i].Position;
-                NUISystem::CSprite* sprite = GFDebugPDynamicCast(marker.Get(), (NUISystem::CSprite*)0);
-                if (MiniMapMarkers[i].GraphicIndex)
-                    sprite->SetGraphicIndex(MiniMapMarkers[i].GraphicIndex);
-                sprite->SetAngle(MiniMapMarkers[i].Angle);
-                parent->AddChild(marker);
+        // Not the hero's region: re-create the markers kept from the last visit.
+        for (unsigned long count = 0; count < MiniMapMarkers.size(); ++count) {
+            if (MiniMapMarkers[count].Region == PeekWorld().PeekWorldMap().GetRegionNumberFromName(region.GetName())) {
+                const CUIMiniMapMarker& mini_map_marker = MiniMapMarkers[count];
+#pragma inline_depth(0)
+                psprite.Reset(pmanager->CreateComponent(mini_map_marker.UIDefName, false));
+#pragma inline_depth()
+                psprite->GetStates()[0].Position = MiniMapMarkers[count].Position;
+                psprite_real = GFDebugPDynamicCast(psprite.Get(), (NUISystem::CSprite*)0);
+                if (MiniMapMarkers[count].GraphicIndex)
+                    psprite_real->SetGraphicIndex(MiniMapMarkers[count].GraphicIndex);
+                psprite_real->SetAngle(MiniMapMarkers[count].Angle);
+                pmini_map->AddChild(psprite);
             }
         }
         return;
     }
-    std::vector<long> maps = region.GetMaps();
-    if (maps.empty())
+    std::vector<long> region_maps = region.GetMaps();
+    if (region_maps.empty())
         return;
-    if (!maps.empty())
-        for (unsigned long i = 0; i < maps.size(); ++i)
-            if (!PeekWorld().PeekWorldMap().IsMapLoaded(maps[i]))
-                return;
-    for (std::vector<CUIMiniMapMarker>::iterator cached = MiniMapMarkers.begin(); cached != MiniMapMarkers.end(); ) {
-        if (cached->Region == PeekWorld().PeekWorldMap().GetRegionNumberFromName(region.GetName()))
-            cached = MiniMapMarkers.erase(cached);
+    for (unsigned long count = 0; count < region_maps.size(); ++count)
+        if (!PeekWorld().PeekWorldMap().IsMapLoaded(region_maps[count]))
+            return;
+    for (std::vector<CUIMiniMapMarker>::iterator map_it = MiniMapMarkers.begin(); map_it != MiniMapMarkers.end(); ) {
+        if (map_it->Region == PeekWorld().PeekWorldMap().GetRegionNumberFromName(region.GetName()))
+            MiniMapMarkers.erase(map_it);
         else
-            ++cached;
+            ++map_it;
     }
-    if (hero && !hero->IsDead()) {
-        marker.Reset(manager->CreateComponent("UI_HERO_MARKER", false));
-        NUISystem::CSprite* heroMarker = GFDebugPDynamicCast(marker.Get(), (NUISystem::CSprite*)0);
-        C2DVector heroPosition;
-        GetRelativePosOnMiniMap(region, hero->GetPos(), heroPosition);
-        marker->GetStates()[0].Position = heroPosition;
-        CTCPhysicsBase* physics = hero->GetPhysicsTC();
-        // FITTED: AddChild in both arms (one cross-jumped AddChild in the bytes, 0x00603552; see line 2).
-        if (physics) {
-            heroMarker->SetAngle(1.0f - physics->GetFacingAngleXY());
-            parent->AddChild(marker);
+    if (phero && !phero->IsDead()) {
+#pragma inline_depth(0)
+        psprite.Reset(pmanager->CreateComponent("UI_HERO_MARKER", false));
+#pragma inline_depth()
+        psprite_real = GFDebugPDynamicCast(psprite.Get(), (NUISystem::CSprite*)0);
+        C2DVector relative_pos;
+        GetRelativePosOnMiniMap(region, phero->GetPos(), relative_pos);
+        psprite->GetStates()[0].Position = relative_pos;
+        // FITTED: AddChild in both arms (one cross-jumped AddChild in the bytes, 0x00603552; see the row's own file).
+        if (phero->GetPhysicsTC()) {
+            psprite_real->SetAngle(1.0f - phero->GetPhysicsTC()->GetFacingAngleXY());
+            pmini_map->AddChild(psprite);
         } else
-            parent->AddChild(marker);
+            pmini_map->AddChild(psprite);
     }
     // Creatures with information that are not the hero's body guards.
-    if (!maps.empty())
-    for (unsigned long i = 0; i < maps.size(); ++i) {
-        std::list<CThingAICreature*> creatures;
+    for (unsigned long i = 0; i < region_maps.size(); ++i) {
+        std::list<CThingAICreature*> creature_list;
         CThingFilter_HasInformation hasInformation;
-        PeekWorld().PeekThingSearchTools().GetAllLeafThings<CThingAICreature>(GFFilter_Bind2(hasInformation, CThingFilter_InMap(PeekWorld().PeekWorldMap(), maps[i])), creatures);
-        std::list<CThingAICreature*>::iterator it = creatures.begin();
-        if (it != creatures.end())
-        for (; it != creatures.end(); ++it) {
-            CThingAICreature* creature = *it;
+        PeekWorld().PeekThingSearchTools().GetAllLeafThings<CThingAICreature>(GFFilter_Bind2(hasInformation, CThingFilter_InMap(PeekWorld().PeekWorldMap(), region_maps[i])), creature_list);
+        for (std::list<CThingAICreature*>::iterator it = creature_list.begin(); it != creature_list.end(); ++it) {
+            CThingAICreature* pcreature = *it;
             std::vector<CThing*> followers;
-            CTCFollowed* followed;
-            if (ParentThing->GetTC(&followed))
-                followed->GetFollowers(followers);
-            if (std::find(followers.begin(), followers.end(), creature) == followers.end()
-                || !(creature->GetDefGlobalIndex() == (unsigned long)CGameDefinitionManager::Get().GetDefGlobalIndexFromName("CREATURE_BODY_GUARD")
-                    || creature->GetDefGlobalIndex() == (unsigned long)CGameDefinitionManager::Get().GetDefGlobalIndexFromName("CREATURE_BODY_GUARD_WEAK")
-                    || creature->GetDefGlobalIndex() == (unsigned long)CGameDefinitionManager::Get().GetDefGlobalIndexFromName("CREATURE_BODY_GUARD_GOOD")
-                    || creature->GetDefGlobalIndex() == (unsigned long)CGameDefinitionManager::Get().GetDefGlobalIndexFromName("CREATURE_BODY_GUARD_GOOD_WEAK"))) {
-                marker.Reset(manager->CreateComponent("UI_INTERESTING_MARKER", false));
-                if (IsThingAsPosBeingDrawn(creature->GetPos())) {
-                    C2DVector position;
-                    GetRelativePosOnMiniMap(region, creature->GetPos(), position);
-                    marker->GetStates()[0].Position = position;
-                    parent->AddChild(marker);
+            CTCFollowed* ptc_followed;
+            if (GetParentThing().GetTC(&ptc_followed))
+                ptc_followed->GetFollowers(followers);
+            if (std::find(followers.begin(), followers.end(), pcreature) == followers.end()
+                || !(pcreature->GetDefGlobalIndex() == (unsigned long)CGameDefinitionManager::Get().GetDefGlobalIndexFromName("CREATURE_BODY_GUARD")
+                    || pcreature->GetDefGlobalIndex() == (unsigned long)CGameDefinitionManager::Get().GetDefGlobalIndexFromName("CREATURE_BODY_GUARD_WEAK")
+                    || pcreature->GetDefGlobalIndex() == (unsigned long)CGameDefinitionManager::Get().GetDefGlobalIndexFromName("CREATURE_BODY_GUARD_GOOD")
+                    || pcreature->GetDefGlobalIndex() == (unsigned long)CGameDefinitionManager::Get().GetDefGlobalIndexFromName("CREATURE_BODY_GUARD_GOOD_WEAK"))) {
+#pragma inline_depth(0)
+                psprite.Reset(pmanager->CreateComponent("UI_INTERESTING_MARKER", false));
+#pragma inline_depth()
+                if (IsThingAsPosBeingDrawn(pcreature->GetPos())) {
+                    C2DVector relative_pos;
+                    GetRelativePosOnMiniMap(region, pcreature->GetPos(), relative_pos);
+                    psprite->GetStates()[0].Position = relative_pos;
+                    pmini_map->AddChild(psprite);
                 }
             }
         }
     }
     // Teleporters.
-    for (unsigned long i = 0; i < maps.size(); ++i) {
-        std::list<const CThingMarker*> teleporters;
-        PeekWorld().PeekThingSearchTools().GetAllLeafThings<CThingMarker>(GFFilter_Bind2(CThingFilter_HasTC(TCI_TELEPORTER), CThingFilter_InMap(PeekWorld().PeekWorldMap(), maps[i])), teleporters);
-        for (std::list<const CThingMarker*>::iterator it = teleporters.begin(); it != teleporters.end(); ++it) {
+    for (unsigned long i = 0; i < region_maps.size(); ++i) {
+        std::list<const CThingMarker*> marker_list;
+        PeekWorld().PeekThingSearchTools().GetAllLeafThings<CThingMarker>(GFFilter_Bind2(CThingFilter_HasTC(TCI_TELEPORTER), CThingFilter_InMap(PeekWorld().PeekWorldMap(), region_maps[i])), marker_list);
+        for (std::list<const CThingMarker*>::const_iterator it = marker_list.begin(); it != marker_list.end(); ++it) {
             if (IsThingAsPosBeingDrawn((*it)->GetPos())) {
-                const CTCTeleporter* teleporter;
-                (*it)->PeekTC(&teleporter);
-                marker.Reset(manager->CreateComponent("UI_TELEPORT_MARKER", false));
-                C2DVector position;
-                GetRelativePosOnMiniMap(region, (*it)->GetPos(), position);
-                marker->GetStates()[0].Position = position;
-                parent->AddChild(marker);
-                if (!teleporter->IsActive())
-                    marker->MakeUnavailable();
-                CUIMiniMapMarker miniMapMarker;
-                miniMapMarker.Position = position;
-                miniMapMarker.Region = PeekWorld().PeekWorldMap().GetRegionNumberFromName(region.GetName());
-                miniMapMarker.UIDefName = CCharString("UI_TELEPORT_MARKER");
-                const long length = miniMapMarker.UIDefName.GetLength();
-                miniMapMarker.DefNameLength = length;
-                miniMapMarker.GraphicIndex = 0;
-                MiniMapMarkers.push_back(miniMapMarker);
+                const CTCTeleporter* ptc_teleporter;
+                (*it)->PeekTC(&ptc_teleporter);
+                psprite.Reset(pmanager->CreateComponent("UI_TELEPORT_MARKER", false));
+                C2DVector relative_pos;
+                GetRelativePosOnMiniMap(region, (*it)->GetPos(), relative_pos);
+                psprite->GetStates()[0].Position = relative_pos;
+                pmini_map->AddChild(psprite);
+                if (!ptc_teleporter->IsActive())
+                    psprite->MakeUnavailable();
+                CUIMiniMapMarker marker;
+                marker.Position = relative_pos;
+                marker.Region = PeekWorld().PeekWorldMap().GetRegionNumberFromName(region.GetName());
+                marker.UIDefName = CCharString("UI_TELEPORT_MARKER");
+                marker.DefNameLength = marker.UIDefName.GetLength();
+                marker.GraphicIndex = 0;
+                MiniMapMarkers.push_back(marker);
             }
         }
     }
     // Houses owned by the hero or for sale.
-    for (unsigned long i = 0; i < maps.size(); ++i) {
-        std::list<const CThingBuilding*> buildings;
-        PeekWorld().PeekThingSearchTools().GetAllLeafThings<CThingBuilding>(GFFilter_Bind2(CThingFilter_HasTC(TCI_BUYABLE_HOUSE), CThingFilter_InMap(PeekWorld().PeekWorldMap(), maps[i])), buildings);
-        for (std::list<const CThingBuilding*>::iterator it = buildings.begin(); it != buildings.end(); ++it) {
+    for (unsigned long i = 0; i < region_maps.size(); ++i) {
+        std::list<const CThingBuilding*> building_list;
+        PeekWorld().PeekThingSearchTools().GetAllLeafThings<CThingBuilding>(GFFilter_Bind2(CThingFilter_HasTC(TCI_BUYABLE_HOUSE), CThingFilter_InMap(PeekWorld().PeekWorldMap(), region_maps[i])), building_list);
+        for (std::list<const CThingBuilding*>::const_iterator it = building_list.begin(); it != building_list.end(); ++it) {
             if (IsThingAsPosBeingDrawn((*it)->GetPos())) {
-                const CTCBuyableHouse* house;
-                (*it)->PeekTC(&house);
-                CUIMiniMapMarker miniMapMarker;
-                if (house->GetOwnedByPlayer()) {
-                    marker.Reset(manager->CreateComponent("UI_HOUSE_OWNED_MARKER", false));
-                    miniMapMarker.UIDefName = CCharString("UI_HOUSE_OWNED_MARKER");
-                } else if (house->IsForSale()) {
-                    marker.Reset(manager->CreateComponent("UI_HOUSE_FOR_SALE_MARKER", false));
-                    miniMapMarker.UIDefName = CCharString("UI_HOUSE_FOR_SALE_MARKER");
+                const CTCBuyableHouse* pbuyable_house;
+                (*it)->PeekTC(&pbuyable_house);
+                CUIMiniMapMarker marker;
+                if (pbuyable_house->GetOwnedByPlayer()) {
+                    psprite.Reset(pmanager->CreateComponent("UI_HOUSE_OWNED_MARKER", false));
+                    marker.UIDefName = CCharString("UI_HOUSE_OWNED_MARKER");
+                } else if (pbuyable_house->IsForSale()) {
+                    psprite.Reset(pmanager->CreateComponent("UI_HOUSE_FOR_SALE_MARKER", false));
+                    marker.UIDefName = CCharString("UI_HOUSE_FOR_SALE_MARKER");
                 }
-                if (house->GetOwnedByPlayer() || house->IsForSale()) {
-                    C2DVector position;
-                    GetRelativePosOnMiniMap(region, (*it)->GetPos(), position);
-                    marker->GetStates()[0].Position = position;
-                    parent->AddChild(marker);
-                    miniMapMarker.Position = position;
-                    miniMapMarker.Region = PeekWorld().PeekWorldMap().GetRegionNumberFromName(region.GetName());
-                    const long length = miniMapMarker.UIDefName.GetLength();
-                miniMapMarker.DefNameLength = length;
-                    miniMapMarker.GraphicIndex = 0;
-                    MiniMapMarkers.push_back(miniMapMarker);
+                if (pbuyable_house->GetOwnedByPlayer() || pbuyable_house->IsForSale()) {
+                    C2DVector relative_pos;
+                    GetRelativePosOnMiniMap(region, (*it)->GetPos(), relative_pos);
+                    psprite->GetStates()[0].Position = relative_pos;
+                    pmini_map->AddChild(psprite);
+                    marker.Position = relative_pos;
+                    marker.Region = PeekWorld().PeekWorldMap().GetRegionNumberFromName(region.GetName());
+                    marker.DefNameLength = marker.UIDefName.GetLength();
+                    marker.GraphicIndex = 0;
+                    MiniMapMarkers.push_back(marker);
                 }
             }
         }
     }
     // Wives and creatures attracted to the hero.
-    for (unsigned long i = 0; i < maps.size(); ++i) {
+    for (unsigned long i = 0; i < region_maps.size(); ++i) {
         std::vector<CThingAICreature*> wives;
-        PeekWorld().PeekThingSearchTools().GetAllLeafThings<CThingAICreature>(GFFilter_Bind2(CThingFilter_HasTC(TCI_WIFE), CThingFilter_InMap(PeekWorld().PeekWorldMap(), maps[i])), wives);
-        for (unsigned long j = 0; j < wives.size(); ++j) {
-            if (IsThingAsPosBeingDrawn(wives[j]->GetPos())) {
-                CTCWife* wife;
-                wives[j]->GetTC(&wife);
-                CUIMiniMapMarker miniMapMarker;
-                if (wife->IsMarriedToThePlayer()) {
-                    marker.Reset(manager->CreateComponent("UI_WIFE_MARKER", false));
-                    miniMapMarker.UIDefName = CCharString("UI_WIFE_MARKER");
-                } else if (wife->IsAttractedToHero()) {
-                    marker.Reset(manager->CreateComponent("UI_ATTRACTED_MARKER", false));
-                    miniMapMarker.UIDefName = CCharString("UI_ATTRACTED_MARKER");
+        PeekWorld().PeekThingSearchTools().GetAllLeafThings<CThingAICreature>(GFFilter_Bind2(CThingFilter_HasTC(TCI_WIFE), CThingFilter_InMap(PeekWorld().PeekWorldMap(), region_maps[i])), wives);
+        for (unsigned long count = 0; count < wives.size(); ++count) {
+            if (IsThingAsPosBeingDrawn(wives[count]->GetPos())) {
+                CTCWife* ptc_wife;
+                wives[count]->GetTC(&ptc_wife);
+                CUIMiniMapMarker marker;
+                if (ptc_wife->IsMarriedToThePlayer()) {
+                    psprite.Reset(pmanager->CreateComponent("UI_WIFE_MARKER", false));
+                    marker.UIDefName = CCharString("UI_WIFE_MARKER");
+                } else if (ptc_wife->IsAttractedToHero()) {
+                    psprite.Reset(pmanager->CreateComponent("UI_ATTRACTED_MARKER", false));
+                    marker.UIDefName = CCharString("UI_ATTRACTED_MARKER");
                 }
-                if (wife->IsMarriedToThePlayer() || wife->IsAttractedToHero()) {
-                    C2DVector position;
-                    GetRelativePosOnMiniMap(region, wives[j]->GetPos(), position);
-                    marker->GetStates()[0].Position = position;
-                    parent->AddChild(marker);
-                    miniMapMarker.Position = position;
-                    miniMapMarker.Region = PeekWorld().PeekWorldMap().GetRegionNumberFromName(region.GetName());
-                    const long length = miniMapMarker.UIDefName.GetLength();
-                miniMapMarker.DefNameLength = length;
-                    miniMapMarker.GraphicIndex = 0;
-                    MiniMapMarkers.push_back(miniMapMarker);
+                if (ptc_wife->IsMarriedToThePlayer() || ptc_wife->IsAttractedToHero()) {
+                    C2DVector relative_pos;
+                    GetRelativePosOnMiniMap(region, wives[count]->GetPos(), relative_pos);
+                    psprite->GetStates()[0].Position = relative_pos;
+                    pmini_map->AddChild(psprite);
+                    marker.Position = relative_pos;
+                    marker.Region = PeekWorld().PeekWorldMap().GetRegionNumberFromName(region.GetName());
+                    marker.DefNameLength = marker.UIDefName.GetLength();
+                    marker.GraphicIndex = 0;
+                    MiniMapMarkers.push_back(marker);
                 }
             }
         }
     }
     // Enemies of the hero (not the guild sparrows).
-    if (hero && !hero->IsDead()) {
-        for (unsigned long i = 0; i < maps.size(); ++i) {
+    if (phero && !phero->IsDead()) {
+        for (unsigned long i = 0; i < region_maps.size(); ++i) {
             std::vector<CThingAICreature*> enemies;
-            PeekWorld().PeekThingSearchTools().GetAllLeafThings<CThingAICreature>(GFFilter_Bind2(CThingFilter_EnemyCreature(*hero), CThingFilter_InMap(PeekWorld().PeekWorldMap(), maps[i])), enemies);
-            for (unsigned long j = 0; j < enemies.size(); ++j) {
-                if (IsThingAsPosBeingDrawn(enemies[j]->GetPos()) && !(enemies[j]->GetDefName() == "CREATURE_BIRD_GUILD_SPARROW")) {
-                    marker.Reset(manager->CreateComponent("UI_ENEMY_MARKER", false));
-                    C2DVector position;
-                    GetRelativePosOnMiniMap(region, enemies[j]->GetPos(), position);
-                    marker->GetStates()[0].Position = position;
-                    parent->AddChild(marker);
-                    CUIMiniMapMarker miniMapMarker;
-                    miniMapMarker.Position = position;
-                    miniMapMarker.Region = PeekWorld().PeekWorldMap().GetRegionNumberFromName(region.GetName());
-                    miniMapMarker.UIDefName = CCharString("UI_ENEMY_MARKER");
-                    const long length = miniMapMarker.UIDefName.GetLength();
-                miniMapMarker.DefNameLength = length;
-                    miniMapMarker.GraphicIndex = 0;
-                    MiniMapMarkers.push_back(miniMapMarker);
+            PeekWorld().PeekThingSearchTools().GetAllLeafThings<CThingAICreature>(GFFilter_Bind2(CThingFilter_EnemyCreature(*phero), CThingFilter_InMap(PeekWorld().PeekWorldMap(), region_maps[i])), enemies);
+            for (unsigned long count = 0; count < enemies.size(); ++count) {
+                if (IsThingAsPosBeingDrawn(enemies[count]->GetPos()) && !(enemies[count]->GetDefName() == "CREATURE_BIRD_GUILD_SPARROW")) {
+                    psprite.Reset(pmanager->CreateComponent("UI_ENEMY_MARKER", false));
+                    C2DVector relative_pos;
+                    GetRelativePosOnMiniMap(region, enemies[count]->GetPos(), relative_pos);
+                    psprite->GetStates()[0].Position = relative_pos;
+                    pmini_map->AddChild(psprite);
+                    CUIMiniMapMarker marker;
+                    marker.Position = relative_pos;
+                    marker.Region = PeekWorld().PeekWorldMap().GetRegionNumberFromName(region.GetName());
+                    marker.UIDefName = CCharString("UI_ENEMY_MARKER");
+                    marker.DefNameLength = marker.UIDefName.GetLength();
+                    marker.GraphicIndex = 0;
+                    MiniMapMarkers.push_back(marker);
                 }
             }
         }
     }
     // Demon doors.
-    std::list<const CThingCreatureBase*> demonDoors;
-    PeekWorld().PeekThingSearchTools().GetAllThings<CThingCreatureBase>(std::mem_fun_ref(&CThingCreatureBase::IsDemonDoor), demonDoors);
-    for (std::list<const CThingCreatureBase*>::iterator door = demonDoors.begin(); door != demonDoors.end(); ++door) {
-        const CThingCreatureBase* demonDoor = *door;
-        if (IsThingAsPosBeingDrawn(demonDoor->GetPos())) {
-            marker.Reset(manager->CreateComponent("UI_DEMON_DOOR_MARKER", false));
-            C2DVector position;
-            GetRelativePosOnMiniMap(region, demonDoor->GetPos(), position);
-            marker->GetStates()[0].Position = position;
-            parent->AddChild(marker);
-            CUIMiniMapMarker miniMapMarker;
-            miniMapMarker.Position = position;
-            miniMapMarker.Region = PeekWorld().PeekWorldMap().GetRegionNumberFromName(region.GetName());
-            miniMapMarker.UIDefName = CCharString("UI_DEMON_DOOR_MARKER");
-            const long length = miniMapMarker.UIDefName.GetLength();
-                miniMapMarker.DefNameLength = length;
-            miniMapMarker.GraphicIndex = 0;
-            MiniMapMarkers.push_back(miniMapMarker);
+    std::list<const CThingCreatureBase*> demon_door_list;
+    PeekWorld().PeekThingSearchTools().GetAllThings<CThingCreatureBase>(std::mem_fun_ref(&CThingCreatureBase::IsDemonDoor), demon_door_list);
+    for (std::list<const CThingCreatureBase*>::const_iterator it = demon_door_list.begin(); it != demon_door_list.end(); ++it) {
+        const CThingCreatureBase* pdemon_door = *it;
+        if (IsThingAsPosBeingDrawn(pdemon_door->GetPos())) {
+            psprite.Reset(pmanager->CreateComponent("UI_DEMON_DOOR_MARKER", false));
+            C2DVector relative_pos;
+            GetRelativePosOnMiniMap(region, pdemon_door->GetPos(), relative_pos);
+            psprite->GetStates()[0].Position = relative_pos;
+            pmini_map->AddChild(psprite);
+            CUIMiniMapMarker marker;
+            marker.Position = relative_pos;
+            marker.Region = PeekWorld().PeekWorldMap().GetRegionNumberFromName(region.GetName());
+            marker.UIDefName = CCharString("UI_DEMON_DOOR_MARKER");
+            marker.DefNameLength = marker.UIDefName.GetLength();
+            marker.GraphicIndex = 0;
+            MiniMapMarkers.push_back(marker);
         }
     }
-    ConstructRegionExitMarkers(parent, region);
+    ConstructRegionExitMarkers(pmini_map, region);
     // Traders whose shop keeper is in.
-    for (unsigned long i = 0; i < maps.size(); ++i) {
-        std::list<const CThingCreatureBase*> traders;
-        PeekWorld().PeekThingSearchTools().GetAllThings<CThingCreatureBase>(GFFilter_Bind2(CThingFilter_HasTC(TCI_SHOP_KEEPER), CThingFilter_InMap(PeekWorld().PeekWorldMap(), maps[i])), traders);
-        std::list<const CThingCreatureBase*>::iterator it = traders.begin();
-        if (it != traders.end()) do {
-            const CThingCreatureBase* trader = *it;
-            const CTCShopKeeper* shopKeeper;
-            if (IsThingAsPosBeingDrawn(trader->GetPos()) && trader && !trader->IsDead() && trader->HasTC(TCI_SHOP)
-                && trader->PeekTC(&shopKeeper) && shopKeeper->GetShopTC() && shopKeeper->GetShopTC()->IsShopKeeperAvailable()) {
-                marker.Reset(manager->CreateComponent("UI_TRADER_MARKER", false));
-                C2DVector position;
-                GetRelativePosOnMiniMap(region, trader->GetPos(), position);
-                marker->GetStates()[0].Position = position;
-                parent->AddChild(marker);
-                CUIMiniMapMarker miniMapMarker;
-                miniMapMarker.Position = position;
-                miniMapMarker.Region = PeekWorld().PeekWorldMap().GetRegionNumberFromName(region.GetName());
-                miniMapMarker.UIDefName = CCharString("UI_TRADER_MARKER");
-                const long length = miniMapMarker.UIDefName.GetLength();
-                miniMapMarker.DefNameLength = length;
-                miniMapMarker.GraphicIndex = 0;
-                MiniMapMarkers.push_back(miniMapMarker);
+    for (unsigned long i = 0; i < region_maps.size(); ++i) {
+        std::list<const CThingCreatureBase*> trader_list;
+        PeekWorld().PeekThingSearchTools().GetAllThings<CThingCreatureBase>(GFFilter_Bind2(CThingFilter_HasTC(TCI_SHOP_KEEPER), CThingFilter_InMap(PeekWorld().PeekWorldMap(), region_maps[i])), trader_list);
+        for (std::list<const CThingCreatureBase*>::const_iterator it = trader_list.begin(); it != trader_list.end(); ++it) {
+            const CThingCreatureBase* ptrader = *it;
+            if (IsThingAsPosBeingDrawn(ptrader->GetPos()) && IS_THING_ALIVE(ptrader) && ptrader->HasTC(TCI_SHOP)) {
+                const CTCShopKeeper* ptc_shopkeeper;
+                if (ptrader->PeekTC(&ptc_shopkeeper) && ptc_shopkeeper->GetShopTC() && ptc_shopkeeper->GetShopTC()->IsShopKeeperAvailable()) {
+                    psprite.Reset(pmanager->CreateComponent("UI_TRADER_MARKER", false));
+                    C2DVector relative_pos;
+                    GetRelativePosOnMiniMap(region, ptrader->GetPos(), relative_pos);
+                    psprite->GetStates()[0].Position = relative_pos;
+                    pmini_map->AddChild(psprite);
+                    CUIMiniMapMarker marker;
+                    marker.Position = relative_pos;
+                    marker.Region = PeekWorld().PeekWorldMap().GetRegionNumberFromName(region.GetName());
+                    marker.UIDefName = CCharString("UI_TRADER_MARKER");
+                    marker.DefNameLength = marker.UIDefName.GetLength();
+                    marker.GraphicIndex = 0;
+                    MiniMapMarkers.push_back(marker);
+                }
             }
-        } while (++it != traders.end());
+        }
     }
     // Markers placed on the mini map by scripts.
-    std::list<const CMiniMapDisplay::CMarkerInfo*> nonAutoMarkers;
-    CTBaseSingletonNoDefaultAlloc<CPlayerGui>::Get().GetMiniMap().GetNonAutoMarkers(nonAutoMarkers);
-    for (std::list<const CMiniMapDisplay::CMarkerInfo*>::iterator info = nonAutoMarkers.begin(); info != nonAutoMarkers.end(); ++info) {
-        const CMiniMapDisplay::CMarkerInfo* markerInfo = *info;
+    std::list<const CMiniMapDisplay::CMarkerInfo*> hud_markers;
+    CTBaseSingletonNoDefaultAlloc<CPlayerGui>::Get().GetMiniMap().GetNonAutoMarkers(hud_markers);
+    for (std::list<const CMiniMapDisplay::CMarkerInfo*>::iterator it = hud_markers.begin(); it != hud_markers.end(); ++it) {
+        const CMiniMapDisplay::CMarkerInfo* pmarker = *it;
         C3DVector pos;
-        if (markerInfo->PThing.Get())
-            pos = markerInfo->PThing->GetPos();
-        if (MiniMapIsPrisonCourtyard1 && pos.Z > 51.0f)
+        if (pmarker->GetPThing())
+            pos = pmarker->GetPThing()->GetPos();
+        if (!IsThingAsPosBeingDrawn(pos))
             continue;
-        if (MiniMapIsPrisonCourtyard2 && pos.Z <= 51.0f)
-            continue;
-        if (MiniMapIsHeadsmansHillNorth && pos.Y <= 4740.0f)
-            continue;
-        if (MiniMapIsHeadsmansHillSouth && pos.Y > 4740.0f)
-            continue;
-        marker.Reset(manager->CreateComponent("UI_MINI_MAP_MARKER", false));
-        C2DVector position;
-        GetRelativePosOnMiniMap(region, pos, position);
-        marker->GetStates()[0].Position = position;
-        GFDebugPDynamicCast(marker.Get(), (NUISystem::CSprite*)0)->SetGraphicIndex(markerInfo->GraphicIndex);
-        parent->AddChild(marker);
+        psprite.Reset(pmanager->CreateComponent("UI_MINI_MAP_MARKER", false));
+        C2DVector relative_pos;
+        GetRelativePosOnMiniMap(region, pos, relative_pos);
+        psprite->GetStates()[0].Position = relative_pos;
+        GFDebugPDynamicCast(psprite.Get(), (NUISystem::CSprite*)0)->SetGraphicIndex(pmarker->GetGraphicIndex());
+        pmini_map->AddChild(psprite);
     }
     // The hero's henchmen.
     std::vector<CThing*> followers;
-    CTCFollowed* followed;
-    if (ParentThing->GetTC(&followed))
-        followed->GetFollowers(followers);
-    for (unsigned long j = 0; j < followers.size(); ++j) {
-        CThing* follower = followers[j];
-        if (IsThingAsPosBeingDrawn(follower->GetPos()))
-            if (follower->GetDefGlobalIndex() == (unsigned long)CGameDefinitionManager::Get().GetDefGlobalIndexFromName("CREATURE_BODY_GUARD")
-                || follower->GetDefGlobalIndex() == (unsigned long)CGameDefinitionManager::Get().GetDefGlobalIndexFromName("CREATURE_BODY_GUARD_WEAK")
-                || follower->GetDefGlobalIndex() == (unsigned long)CGameDefinitionManager::Get().GetDefGlobalIndexFromName("CREATURE_BODY_GUARD_GOOD")
-                || follower->GetDefGlobalIndex() == (unsigned long)CGameDefinitionManager::Get().GetDefGlobalIndexFromName("CREATURE_BODY_GUARD_GOOD_WEAK")) {
-            marker.Reset(manager->CreateComponent("UI_HENCHMAN_MARKER", false));
-            C2DVector position;
-            GetRelativePosOnMiniMap(region, follower->GetPos(), position);
-            marker->GetStates()[0].Position = position;
-            parent->AddChild(marker);
-            CUIMiniMapMarker miniMapMarker;
-            miniMapMarker.Position = position;
-            miniMapMarker.Region = PeekWorld().PeekWorldMap().GetRegionNumberFromName(region.GetName());
-            miniMapMarker.UIDefName = CCharString("UI_HENCHMAN_MARKER");
-            const long length = miniMapMarker.UIDefName.GetLength();
-                miniMapMarker.DefNameLength = length;
-            miniMapMarker.GraphicIndex = 0;
-            MiniMapMarkers.push_back(miniMapMarker);
+    CTCFollowed* ptc_followed;
+    if (GetParentThing().GetTC(&ptc_followed))
+        ptc_followed->GetFollowers(followers);
+    for (unsigned long i = 0; i < followers.size(); ++i) {
+        CThing* phenchman = followers[i];
+        if (IsThingAsPosBeingDrawn(phenchman->GetPos()))
+            if (phenchman->GetDefGlobalIndex() == (unsigned long)CGameDefinitionManager::Get().GetDefGlobalIndexFromName("CREATURE_BODY_GUARD")
+                || phenchman->GetDefGlobalIndex() == (unsigned long)CGameDefinitionManager::Get().GetDefGlobalIndexFromName("CREATURE_BODY_GUARD_WEAK")
+                || phenchman->GetDefGlobalIndex() == (unsigned long)CGameDefinitionManager::Get().GetDefGlobalIndexFromName("CREATURE_BODY_GUARD_GOOD")
+                || phenchman->GetDefGlobalIndex() == (unsigned long)CGameDefinitionManager::Get().GetDefGlobalIndexFromName("CREATURE_BODY_GUARD_GOOD_WEAK")) {
+            psprite.Reset(pmanager->CreateComponent("UI_HENCHMAN_MARKER", false));
+            C2DVector relative_pos;
+            GetRelativePosOnMiniMap(region, phenchman->GetPos(), relative_pos);
+            psprite->GetStates()[0].Position = relative_pos;
+            pmini_map->AddChild(psprite);
+            CUIMiniMapMarker marker;
+            marker.Position = relative_pos;
+            marker.Region = PeekWorld().PeekWorldMap().GetRegionNumberFromName(region.GetName());
+            marker.UIDefName = CCharString("UI_HENCHMAN_MARKER");
+            marker.DefNameLength = marker.UIDefName.GetLength();
+            marker.GraphicIndex = 0;
+            MiniMapMarkers.push_back(marker);
         }
     }
 }
+#undef for

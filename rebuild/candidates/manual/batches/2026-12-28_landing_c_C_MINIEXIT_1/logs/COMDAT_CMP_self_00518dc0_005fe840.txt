@@ -1,0 +1,12 @@
+selection	2	2	same
+size	181	181	same
+value	0	0	same
+bytes	0717cde51cc851e2910d92918c36c326a3ae66eb	0717cde51cc851e2910d92918c36c326a3ae66eb	same
+relocs	6	6	same
+  reloc	+24	type 20	?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@@@QAEPAU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@ABW4ETCInterfaceType@@@Z
+  reloc	+3f	type 6	??_C@_0BJ@JINDODNM@CTCActionUseScriptedHook?$AA@
+  reloc	+48	type 20	??0CCharString@@QAE@PBDJ@Z
+  reloc	+81	type 20	?Compare@?$CBasicString@D@@KIJPBD0@Z
+  reloc	+96	type 20	??1CCharString@@QAE@XZ
+  reloc	+9f	type 20	??1CCharString@@QAE@XZ
+IDENTICAL

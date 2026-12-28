@@ -1,0 +1,14 @@
+0054c140.obj ??_7CSlider@NUISystem@@6BCActionParam@1@@ retail 01248cd8 slots 1 OK notes 0
+  BOUND 01248cd8 from the landed bindings; stored by the instruction at 0054b371, 0054c06c, 0054c0dc
+  NOTE base part of the name not checked (compressed name)
+  0 OK 0054c150 ??_ECSlider@NUISystem@@WBI@AEPAXI@Z ??_G by name
+0054c140.obj ??_7CSlider@NUISystem@@6BCObserver@1@@ retail 01248ce0 slots 8 OK notes 0
+  BOUND 01248ce0 from the landed bindings; stored by the instruction at 0054b36a, 0054c065, 0054c0d5
+  NOTE base part of the name not checked (compressed name)
+  0 OK 0054c140 ??_ECSlider@NUISystem@@W3AEPAXI@Z ??_G by name
+0054c140.obj ??_7CSlider@NUISystem@@6BCUIInterface@1@@ retail 01248d04 slots 151 BAD notes 0
+  BOUND 01248d04 from the landed bindings; stored by the instruction at 0054b364, 0054c05f, 0054c0cf
+  NOTE base part of the name not checked (compressed name)
+  0 OK 0054c1b0 ??_ECSlider@NUISystem@@UAEPAXI@Z ??_G by name
+  150 BAD 0054bbb0 ?GetValueFromProfile@CSlider@NUISystem@@MAEXXZ want ?GetValueFromProfile@CSlider@@QAEXXZ;GetValueFromProfile
+GATE2 BAD

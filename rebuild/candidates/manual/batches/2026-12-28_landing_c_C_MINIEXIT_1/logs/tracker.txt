@@ -1,0 +1,10 @@
+moves 7 expected 7
+
+MOVE	00518dc0	split_fixable	->	agree_pdb	1	??R?$CThingFilter_HasTCOfLeafType@VCTCActionUseScriptedHook@@@@QBE_NAAVCThing@@@Z
+MOVE	00617ca0	split_fixable	->	agree_pdb	1	??$GetAllThings@VCThing@@V?$list@PBVCThing@@V?$allocator@PBVCThing@@@std@@@std@@VCThingFilter_HasTC@@@CThingSearchTools@@QBEXABVCThingFilter_HasTC@@AAV?$list@PBVCThing@@V?$allocator@PBVCThing@@@std@@@std@@@Z
+MOVE	00618e60	split_fixable	->	agree_pdb	1	??$GetAllThings@VCThing@@V?$list@PBVCThing@@V?$allocator@PBVCThing@@@std@@@std@@V?$CThingFilter_HasTCOfLeafType@VCTCActionUseScriptedHook@@@@@CThingSearchTools@@QBEXABV?$CThingFilter_HasTCOfLeafType@VCTCActionUseScriptedHook@@@@AAV?$list@PBVCThing@@V?$allocator@PBVCThing@@@std@@@std@@@Z
+MOVE	0065470c	agree_std	->	agree_descriptive	1	??0?$pair@VC3DVector@@VCCharString@@@std@@QAE@ABVC3DVector@@ABVCCharString@@@Z
+MOVE	00654dd4	agree_std	->	agree_descriptive	1	??0?$pair@VC3DVector@@VCCharString@@@std@@QAE@ABU01@@Z
+MOVE	00654eb6	agree_std	->	agree_descriptive	1	??4?$pair@VC3DVector@@VCCharString@@@std@@QAEAAU01@ABU01@@Z
+MOVE	00656837	agree_std	->	agree_descriptive	1	?erase@?$vector@U?$pair@VC3DVector@@VCCharString@@@std@@V?$allocator@U?$pair@VC3DVector@@VCCharString@@@std@@@2@@std@@QAEPAU?$pair@VC3DVector@@VCCharString@@@2@PAU32@0@Z
+addresses that gain a spelling outside EXPECTED_MOVES: 0
