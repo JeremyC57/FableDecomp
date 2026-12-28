@@ -1,0 +1,1931 @@
+# C_SHARED_1B: every changed line against 4a6b472ce5: 43 source files, 2523 lines. X is the class the row declares.
+# lines	files	pattern
+138	35	- };
+108	40	- }
+70	38	- {
+58	34	- (empty line)
+43	11	- public:
+22	22	+ #include "stlport/fable_map.h"
+21	15	+ }
+16	16	+ #define FABLE_RETAIL_STLP_LIST_SIZE_DISTANCE
+13	13	+ #include "stlport/fable_containers.h"
+10	10	+ namespace std {
+10	10	- namespace std {
+8	8	+ #include "stlport/fable_algorithm.h"
+7	7	+ #define FABLE_RETAIL_STLP_MAP
+6	6	+ #define FABLE_RETAIL_STLP_FIND_INPUT_FORWARDER_EXPANDED
+6	6	+ #define FABLE_RETAIL_STLP_FIND_INPUT_NOINLINE_FORWARDER
+6	6	+ #define FABLE_RETAIL_STLP_TREE_BOUNDS_OUTOFLINE
+6	5	- namespace NUISystem {
+5	5	+ (empty line)
+5	5	- struct SNode;
+4	4	+ #define FABLE_RETAIL_CCHARSTRING
+4	4	+ enum EClothingSuitPart;
+4	4	- class CEngineSceneGrid;
+4	4	- virtual bool IsObservingEvent(EEvent event); // ...
+4	4	- virtual void ProcessEvent(EEvent event) = 0; // ...
+4	4	- virtual ~X();
+3	3	+ #define FABLE_RETAIL_COBSERVER_DESTRUCTOR
+3	3	+ #define FABLE_RETAIL_CWIDESTRING
+3	3	+ #define FABLE_RETAIL_STLP_SET
+3	3	+ #define FABLE_RETAIL_STLP_TREE_ERASE
+3	3	+ #define FABLE_RETAIL_STLP_TREE_ERASE_BODY
+3	3	+ #define FABLE_RETAIL_UI_SET_ERASE_POSITION_PASS30
+3	1	+ {
+3	3	- #include "engine/CodaMemory.h" // ...
+3	3	- virtual void IgnoreEvent(EEvent event); // ...
+3	3	- virtual void ObserveEvent(EEvent event); // ...
+2	2	+ #define FABLE_RETAIL_CQUESTMANAGER
+2	2	+ #define FABLE_RETAIL_CQUESTMANAGER_ACTIVATEMULTIPLEQUESTS
+2	2	+ #define FABLE_RETAIL_CQUESTMANAGER_LOADGAMESTATE
+2	2	+ #define FABLE_RETAIL_CQUESTMANAGER_OBJECTIVE
+2	2	+ #define FABLE_RETAIL_CQUESTMANAGER_REGIONLOCK
+2	2	+ #define FABLE_RETAIL_CTCBASE
+2	2	+ #define FABLE_RETAIL_NSCRIPT
+2	2	+ #define FABLE_RETAIL_STLP_CONSTRUCT_FASTCALL
+2	2	+ #include "../src/compiled/00/c2/unattributed_CTeleportDataList00c2dbe0dtor_00c2dbe0.cpp"
+2	2	+ #include "../src/compiled/00/c3/unattributed_CTypedContainer00c30940dtor_00c30940.cpp"
+2	2	+ #include "engine/CArray.h"
+2	2	+ #include "engine/CQuestManager.h"
+2	2	+ #include "engine/CVectorMap.h"
+2	2	+ #include "engine/ETCInterfaceType.h"
+2	2	+ #include "engine/NUISystem_CComponent.h"
+2	2	+ #include "fable_string.h"
+2	2	+ class CScriptDataBase;
+2	2	+ class CScriptInfo;
+2	2	+ class CScriptInfoManager;
+2	2	- struct EWeaponClass;
+2	2	- virtual void v00();
+1	1	+ #define FABLE_RETAIL_CACTIONPARAMSTATE
+1	1	+ #define FABLE_RETAIL_CACTIONPARAMSTATE_INLINE_DTOR
+1	1	+ #define FABLE_RETAIL_CACTION_ORIGINAL_DTOR_DECL_PASS26
+1	1	+ #define FABLE_RETAIL_CAPPEARANCEMODIFIERDEF_STATGETTYPENAME
+1	1	+ #define FABLE_RETAIL_CDEFINITIONMANAGER
+1	1	+ #define FABLE_RETAIL_CDEFPOINTER_RELEASE_POINTEE
+1	1	+ #define FABLE_RETAIL_CDEFPOINTER_SETDYNAMICCAST_REREAD
+1	1	+ #define FABLE_RETAIL_CDEFSTRINGTABLE
+1	1	+ #define FABLE_RETAIL_CGAMEDEFINITIONMANAGER
+1	1	+ #define FABLE_RETAIL_CHEROSUITDEF_STATGETTYPENAME
+1	1	+ #define FABLE_RETAIL_CHUNK_READER_PASS29
+1	1	+ #define FABLE_RETAIL_CMANAGER
+1	1	+ #define FABLE_RETAIL_CQ_AMBUSHTRADERSSCRIPT_CONVOYMEMBER
+1	1	+ #define FABLE_RETAIL_CRESOURCELIST
+1	1	+ #define FABLE_RETAIL_CTCINVENTORYBASE
+1	1	+ #define FABLE_RETAIL_CTCINVENTORYEXPERIENCE
+1	1	+ #define FABLE_RETAIL_CTCINVENTORYEXPERIENCE_SPENDINFO
+1	1	+ #define FABLE_RETAIL_CTCINVENTORYSTATS
+1	1	+ #define FABLE_RETAIL_CVECTORMAP_LOWERBOUND_SPEED_OWNER // ...
+1	1	+ #define FABLE_RETAIL_DEF_CLASS_BASE
+1	1	+ #define FABLE_RETAIL_STLP_FIND
+1	1	+ #define FABLE_RETAIL_STLP_FIND_NOINLINE_BODY_FORWARDER
+1	1	+ #define FABLE_RETAIL_STLP_LIST
+1	1	+ #define FABLE_RETAIL_STLP_UNINIT_FALSE_FASTCALL_DECL
+1	1	+ #define FABLE_RETAIL_STLP_VECTOR
+1	1	+ #include "../src/compiled/00/c5/unattributed_CLandscapeBackgroundTreeNode00c555e0ctor_00c555e0.cpp"
+1	1	+ #include "../src/compiled/00/c6/CVtable012bed90_CVtable012bed90_00c6d9d0.cpp"
+1	1	+ #include "../src/compiled/00/c6/CVtable012bedb8_CVtable012bedb8_00c6e760.cpp"
+1	1	+ #include "../src/compiled/00/ea/NScriptCVLostTraderScriptCLostTraderBrother_Alloc_00ea4ff0.cpp"
+1	1	+ #include "../src/compiled/00/ec/NScriptCVSickChildScriptCTalkingTrader2_Alloc_00ecc960.cpp"
+1	1	+ #include "engine/CAppearanceModifierDef.h"
+1	1	+ #include "engine/CCountedPointer.h"
+1	1	+ #include "engine/CGameDefinitionManager.h"
+1	1	+ #include "engine/CHeroSuitDef.h"
+1	1	+ #include "engine/CQ_AmbushTradersScript.h"
+1	1	+ #include "engine/CScreenFilterSThingByPass.h"
+1	1	+ #include "engine/CScriptThing.h"
+1	1	+ #include "engine/CTCInventoryExperience.h"
+1	1	+ #include "engine/CTCInventoryStats.h"
+1	1	+ #include "engine/CThing.h"
+1	1	+ #include "engine/CThingBaseDef.h"
+1	1	+ #include "engine/EClothingSuitPart.h"
+1	1	+ #include "engine/NUISystem_CAction.h"
+1	1	+ #include "engine/NUISystem_CActionParamState.h"
+1	1	+ #include "engine/NUISystem_CClickable.h"
+1	1	+ #include "engine/NUISystem_CManager.h"
+1	1	+ #include "rebuild_abi.h"
+1	1	+ class CTCBase;
+1	1	+ class CThingObject;
+1	1	- #define FABLE_RETAIL_CSTRING_BUILDERS
+1	1	- #define FABLE_RETAIL_STLP_LIST_PUSHBACK_NOINLINE
+1	1	- #include "engine/CString.h"
+1	1	- #include "fable_string.h"
+1	1	- #include "stlport/fable_containers.h"
+1	1	- class CBaseObject;
+1	1	- class CBaseObjectPointer;
+1	1	- class CTCBase;
+1	1	- virtual NUISystem::CComponent* ConstructScreen(NUISystem::CComponent* topLevel); // ...
+1	1	- virtual class CComponent* GetChild(CCharString name); // ...
+1	1	- virtual void AddBackAction(const CCountedPointer<CAction>& action); // ...
+1	1	- virtual void AddSelectedAction(const CCountedPointer<CAction>& action); // ...
+1	1	- virtual void Destroy() const; // ...
+1	1	- virtual void IgnoreEvent(EEvent event);
+1	1	- virtual void OnUnhovered(); // ...
+1	1	- virtual void RemoveFromHoveredList(); // ...
+1	1	- virtual void v00(); virtual void v01(); virtual void v02();
+1	1	- virtual void v000(); virtual void v001(); virtual void v002(); virtual void v003(); virtual void v004(); virtual void v005(); virtual void v006(); virtual void v007();
+1	1	- virtual void v008(); virtual void v009(); virtual void v010(); virtual void v011(); virtual void v012(); virtual void v013(); virtual void v014(); virtual void v015();
+1	1	- virtual void v016(); virtual void v017(); virtual void v018(); virtual void v019(); virtual void v020(); virtual void v021(); virtual void v022(); virtual void v023();
+1	1	- virtual void v024(); virtual void v025(); virtual void v026(); virtual void v027(); virtual void v028(); virtual void v029(); virtual void v030(); virtual void v031();
+1	1	- virtual void v032(); virtual void v033(); virtual void v034(); virtual void v035(); virtual void v036(); virtual void v037(); virtual void v038(); virtual void v039();
+1	1	- virtual void v04(); virtual void v05();
+1	1	- virtual void v040(); virtual void v041(); virtual void v042(); virtual void v043(); virtual void v044(); virtual void v045(); virtual void v046(); virtual void v047();
+1	1	- virtual void v048(); virtual void v049(); virtual void v050(); virtual void v051(); virtual void v052(); virtual void v053(); virtual void v054(); virtual void v055();
+1	1	- virtual void v056(); virtual void v057(); virtual void v058(); virtual void v059(); virtual void v060(); virtual void v061(); virtual void v062(); virtual void v063();
+1	1	- virtual void v06(); virtual void v07(); virtual void v08(); virtual void v09(); virtual void v10(); virtual void v11();
+1	1	- virtual void v064(); virtual void v065(); virtual void v066(); virtual void v067(); virtual void v068(); virtual void v069(); virtual void v070(); virtual void v071();
+1	1	- virtual void v072(); virtual void v073(); virtual void v074(); virtual void v075(); virtual void v076(); virtual void v077(); virtual void v078(); virtual void v079();
+1	1	- virtual void v080(); virtual void v081(); virtual void v082(); virtual void v083(); virtual void v084(); virtual void v085(); virtual void v086(); virtual void v087();
+1	1	- virtual void v088(); virtual void v089(); virtual void v090(); virtual void v091(); virtual void v092(); virtual void v093(); virtual void v094(); virtual void v095();
+1	1	- virtual void v096(); virtual void v097(); virtual void v098(); virtual void v099(); virtual void v100(); virtual void v101(); virtual void v102(); virtual void v103();
+1	1	- virtual void v104(); virtual void v105(); virtual void v106(); virtual void v107(); virtual void v108(); virtual void v109(); virtual void v110(); virtual void v111();
+1	1	- virtual void v112(); virtual void v113(); virtual void v114(); virtual void v115(); virtual void v116(); virtual void v117(); virtual void v118(); virtual void v119();
+1	1	- virtual void v12(); virtual void v13(); virtual void v14(); virtual void v15(); virtual void v16(); virtual void v17();
+1	1	- virtual void v120(); virtual void v121(); virtual void v122(); virtual void v123(); virtual void v124(); virtual void v125(); virtual void v126(); virtual void v127();
+1	1	- virtual void v128(); virtual void v129(); virtual void v130(); virtual void v131(); virtual void v132();
+1	1	- virtual void v134(); virtual void v135(); virtual void v136(); virtual void v137(); virtual void v138(); virtual void v139(); virtual void v140(); virtual void v141();
+1	1	- virtual void v142(); virtual void v143();
+1	1	- virtual void v18(); virtual void v19(); virtual void v20(); virtual void v21(); virtual void v22(); virtual void v23();
+1	1	- virtual void v24(); virtual void v25(); virtual void v26(); virtual void v27(); virtual void v28(); virtual void v29();
+1	1	- virtual void v30(); virtual void v31(); virtual void v32(); virtual void v33(); virtual void v34(); virtual void v35();
+1	1	- virtual void v36(); virtual void v37(); virtual void v38(); virtual void v39(); virtual void v40(); virtual void v41();
+1	1	- virtual void v42(); virtual void v43(); virtual void v44(); virtual void v45(); virtual void v46(); virtual void v47();
+1	1	- virtual void v48(); virtual void v49(); virtual void v50(); virtual void v51(); virtual void v52(); virtual void v53();
+1	1	- virtual void v54(); virtual void v55(); virtual void v56(); virtual void v57(); virtual void v58(); virtual void v59();
+1	1	- virtual void v60(); virtual void v61(); virtual void v62(); virtual void v63(); virtual void v64(); virtual void v65();
+1	1	- virtual void v67();
+
+# lines that fit no pattern, in full: 1774
+004b7630	+ // CQuestManager::CObjective::`scalar deleting destructor'(unsigned int)
+004b7630	+ // Leaf: ??_GCObjective@CQuestManager@@QAEPAXI@Z
+004b7630	+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x004B7630, thiscall, `ret 4`; nothing in Fable.exe refers to it.
+004b7630	+ // Name: descriptive by its place, among the functions of CQuestManager (its list of CObjective: 0x004B8AC0 makes the node). The record is in Ego_r.pdb and FableWin.pdb.
+004b7630	+ // Callee: CWideString::~CWideString 0x0099B510 on Name (+0). ??_GCWideString has the same bytes.
+004b7630	- class CLandscapeBackgroundPatch { public:
+004b7630	- // Leaf: ?CLandscapeBackgroundPatch_vector_deleting_destructor@@YIPAXPAVCLandscapeBackgroundPatch@@HI@Z
+004b7630	-     CWideString m_string;
+004b7630	- void operator delete(void*);
+004b7630	- void* __fastcall CLandscapeBackgroundPatch_vector_deleting_destructor(CLandscapeBackgroundPatch* self, int edx_unused, unsigned int flags)
+004b7630	-     self->m_string.~CWideString();
+004b7630	-     if (flags & 1)
+004b7630	-         operator delete(self);
+004b7630	-     return self;
+004b7630	+ namespace {
+004b7630	+ // Fidelity: scaffolding, not retail: makes the compiler emit the deleting destructor.
+004b7630	+ void DeleteObject(CQuestManager::CObjective* object) { delete object; }
+004b8330	- // Byte-exact reconstruction of _Cons_val at 0x004b8330
+004b8330	- // std::allocator<std::pair<CCharString const, std::pair<long,long> > >::_Cons_val
+004b8330	- // Copy-constructs pair<CCharString const, pair<long,long> > at *dst from *src.
+004b8330	+ // std::_Construct(CQuestManager::CObjective*, const CQuestManager::CObjective&) -- STLport 4.6 _construct.h: null-tested placement copy
+004b8330	+ // Leaf: ??$_Construct@VCObjective@CQuestManager@@V12@@std@@YIXPAVCObjective@CQuestManager@@ABV12@@Z
+004b8330	+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x004B8330, 31 bytes, __fastcall; nothing in Fable.exe refers to it.
+004b8330	+ // Name: descriptive by its place, among the functions of CQuestManager (its list of CObjective: 0x004B8AC0 makes the node). The record is in Ego_r.pdb and FableWin.pdb.
+004b8330	+ // Callee: CWideString::CWideString(const CWideString&) 0x0099B720.
+004b8330	+ template void __fastcall std::_Construct(CQuestManager::CObjective*, const CQuestManager::CObjective&);
+004b8330	- inline void* operator new(unsigned int, void* p) { return p; }
+004b8330	- namespace N_0099b720 { struct CCharString {
+004b8330	-     char* p;                       // +0
+004b8330	-     CCharString(const CCharString&); // copy ctor -> retail 0x0099b720 (external)
+004b8330	- }; } using N_0099b720::CCharString;
+004b8330	- struct LongPair { long first; long second; };
+004b8330	- // pair<CCharString const, pair<long,long> >
+004b8330	- struct MyPair {
+004b8330	-     CCharString first;   // +0
+004b8330	-     LongPair    second;  // +4, +8
+004b8330	- // _Cons_val(allocator* [ecx unused], pair* dst, pair* src)
+004b8330	- // Retail codegen: ecx=dst(self), edx=src. Model as __fastcall(dst, src).
+004b8330	- void __fastcall pair_long_long_____Cons_val(MyPair* dst, MyPair* src)
+004b8330	-     if (dst) {
+004b8330	-         // placement copy-construct the CCharString member (thiscall: ecx=dst, push src)
+004b8330	-         new (dst) CCharString(src->first);
+004b8330	-         dst->second.first  = src->second.first;
+004b8330	-         dst->second.second = src->second.second;
+0052d900	- // NUISystem::CObserver::IsObservingEvent(EEvent event) -- false while observation is prevented, else whether the event is in the observed set
+0052d900	- // Leaf: IsObservingEvent
+0052d900	- // Retail: Fable.exe (TLC, VC7.1) @ 0x0052D900, 57 bytes (`ret 4`).
+0052d900	- // Callee: STLport `__find(first, last, value, input_iterator_tag)` over set<EEvent> iterators @ 0x0052DEC0 (manifest
+0052d900	- // "BSTIterator_FindNextNodeWithValue"; the landed front end 0x0052E0A0 forwards to it).
+0052d900	- // Label: the catalog "NUISystem::CSprite::vfunc_2" is CSprite's CObserver-subobject vtable 0x0122F5AC slot 2; the CObserver
+0052d900	- // vtable 0x01246020 holds the same body at slot 2. Ego_r.pdb names ?IsObservingEvent@CObserver@NUISystem@@UAE_NW4EEvent@2@@Z.
+0052d900	- // Layout: Ego_r.pdb CObserver (0x18): EventsToObserve +0x04 (set<EEvent>, retail 12 bytes), PreventObservation +0x14 = retail +0x10
+0052d900	- // (as the landed ObserveEvent 0x0052DA20 / SetPreventObserving 0x0041C580).
+0052d900	- // Shape: the early `return false` keeps its own `xor al,al` exit; `std::find` (not set::find) over begin() = header->left and
+0052d900	- // end() = header, the result iterator in the `push ecx` frame word, the tag temporary over the `event` slot; the compare with
+0052d900	- // the cached header is a full-register `setne`.
+0052d900	- extern "C" void __cdecl free(void* block);        // 0x00BFEA14
+0052d900	+ // NUISystem::CObserver::IsObservingEvent(EEvent) -- false while observation is prevented, else whether the event is in the observed set
+0052d900	+ // Leaf: ?IsObservingEvent@CObserver@NUISystem@@UAE_NW4EEvent@2@@Z
+0052d900	+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x0052D900, 57 bytes, thiscall, `ret 4`.
+0052d900	+ // Name: Ego_r.pdb, FableWin.pdb and Ego_d.pdb.
+0052d900	+ // Callee: std::__find over the iterator of the set 0x0052DEC0; std::find is expanded.
+0052d900	+ // Pick-any: ?_M_increment@?$_Rb_global@_N@std@@SAPAU_Rb_tree_node_base@2@PAU32@@Z: every step is expanded here; the unused copy is compiled for speed, its home
+0052d900	+ //   0x004292C0 for size. The landed 0x005331A0 has the same copy (PK_DEBT.tsv).
+0052d900	- struct input_iterator_tag {
+0052d900	-     input_iterator_tag() {}
+0052d900	- struct _Rb_tree_node_base {
+0052d900	-     unsigned char       _M_color;                  // +0x00
+0052d900	-     _Rb_tree_node_base* _M_parent;                 // +0x04
+0052d900	-     _Rb_tree_node_base* _M_left;                   // +0x08
+0052d900	-     _Rb_tree_node_base* _M_right;                  // +0x0c
+0052d900	- template <class V> struct _Rb_tree_node : _Rb_tree_node_base {
+0052d900	-     V _M_value_field;                              // +0x10
+0052d900	- _Rb_tree_node_base* __cdecl _Rb_tree_rebalance_for_erase(_Rb_tree_node_base* z, _Rb_tree_node_base*& root,
+0052d900	-     _Rb_tree_node_base*& leftmost, _Rb_tree_node_base*& rightmost);   // 0x0042A34E
+0052d900	- template <class V> struct _Rb_tree_iterator {
+0052d900	-     _Rb_tree_node_base* _M_node;
+0052d900	-     _Rb_tree_iterator() {}
+0052d900	-     _Rb_tree_iterator(_Rb_tree_node_base* n) : _M_node(n) {}
+0052d900	-     V& operator*() const { return ((_Rb_tree_node<V>*)_M_node)->_M_value_field; }
+0052d900	-     void _M_increment()
+0052d900	-         if (_M_node->_M_right != 0) {
+0052d900	-             _M_node = _M_node->_M_right;
+0052d900	-             while (_M_node->_M_left != 0)
+0052d900	-                 _M_node = _M_node->_M_left;
+0052d900	-         else {
+0052d900	-             _Rb_tree_node_base* y = _M_node->_M_parent;
+0052d900	-             while (_M_node == y->_M_right) {
+0052d900	-                 _M_node = y;
+0052d900	-                 y = y->_M_parent;
+0052d900	-             if (_M_node->_M_right != y)
+0052d900	-                 _M_node = y;
+0052d900	-     _Rb_tree_iterator& operator++() { _M_increment(); return *this; }
+0052d900	-     bool operator==(const _Rb_tree_iterator& o) const { return _M_node == o._M_node; }
+0052d900	-     bool operator!=(const _Rb_tree_iterator& o) const { return _M_node != o._M_node; }
+0052d900	- template <class K> class set {                     // STLport set: header, count, comparator (12 bytes)
+0052d900	-     typedef _Rb_tree_iterator<K> iterator;
+0052d900	-     _Rb_tree_node_base* _M_header;                 // +0x00
+0052d900	-     unsigned long       _M_node_count;             // +0x04
+0052d900	-     unsigned char       _M_key_compare;            // +0x08
+0052d900	-     iterator begin() { return iterator(_M_header->_M_left); }
+0052d900	-     iterator end() { return iterator(_M_header); }
+0052d900	-     void erase(iterator position)
+0052d900	-         _Rb_tree_node_base* y = _Rb_tree_rebalance_for_erase(position._M_node, _M_header->_M_parent,
+0052d900	-                                                              _M_header->_M_left, _M_header->_M_right);
+0052d900	-         if (y)
+0052d900	-             free(y);
+0052d900	-         --_M_node_count;
+0052d900	- // The out-of-line algorithm (0x0052DEC0, compiled /Gr: `__fastcall`, the iterator through the hidden pointer in ecx, the value
+0052d900	- // reference in edx, both iterators and the tag on the stack). Its body is visible in the TU with the tag unnamed and unused,
+0052d900	- // which lets VC7.1 home the empty tag temporary over the live `event` argument slot like retail (GOTCHAS, advisor b35).
+0052d900	- #pragma auto_inline(off)
+0052d900	- template <class I, class T> __declspec(noinline) I __fastcall __find(I first, I last, const T& value, const input_iterator_tag&)
+0052d900	-     while (first != last && !(*first == value))
+0052d900	-         ++first;
+0052d900	-     return first;
+0052d900	- #pragma auto_inline(on)
+0052d900	- template <class I, class T> inline I find(I first, I last, const T& value)
+0052d900	-     return __find(first, last, value, input_iterator_tag());
+0052d900	- enum EEvent { EVENT_NONE };
+0052d900	- class CObserver {
+0052d900	-     std::set<EEvent> EventsToObserve;              // +0x04
+0052d900	-     bool             PreventObservation;           // +0x10
+0052d900	- bool CObserver::IsObservingEvent(EEvent event)
+0052d900	+ bool NUISystem::CObserver::IsObservingEvent(EEvent event)
+0052d940	- // NUISystem::CObserver::IgnoreEvent(EEvent event) -- stop observing an event: find it in the observed set and erase it
+0052d940	- // Leaf: IgnoreEvent
+0052d940	- // Retail: Fable.exe (TLC, VC7.1) @ 0x0052D940, 81 bytes (`ret 4`).
+0052d940	- // Callees: STLport `__find(first, last, value, input_iterator_tag)` @ 0x0052DEC0, `_Rb_tree_rebalance_for_erase` @ 0x0042A34E
+0052d940	- // (`__cdecl`, manifest "CMemoryAllocatorVariableSize::Erase" is propagated), free @ 0x00BFEA14.
+0052d940	- // Label: the catalog "NUISystem::CSprite::vfunc_4" is CSprite's CObserver-subobject vtable 0x0122F5AC slot 4; the CObserver
+0052d940	- // vtable 0x01246020 holds the same body at slot 4. Ego_r.pdb names ?IgnoreEvent@CObserver@NUISystem@@UAEXW4EEvent@2@@Z.
+0052d940	- // Layout: EventsToObserve +0x04 (set<EEvent>: header +0x04, node count +0x08).
+0052d940	- // Shape: `std::find` into a named iterator, `end()` re-read for the test, then the inlined STLport `erase(iterator)`: rebalance
+0052d940	- // with the root / leftmost / rightmost references of the header, the allocator's null-tested free, `--_M_node_count`.
+0052d940	- extern "C" void __cdecl free(void* block);        // 0x00BFEA14
+0052d940	+ // NUISystem::CObserver::IgnoreEvent(EEvent) -- take an event out of the observed set
+0052d940	+ // Leaf: ?IgnoreEvent@CObserver@NUISystem@@UAEXW4EEvent@2@@Z
+0052d940	+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x0052D940, 83 bytes, thiscall, `ret 4`.
+0052d940	+ // Name: Ego_r.pdb, FableWin.pdb and Ego_d.pdb.
+0052d940	+ // Callees: std::__find 0x0052DEC0, _Rb_global<bool>::_Rebalance_for_erase 0x0042A34E, free 0x00BFEA14.
+0052d940	+ // Pick-any: ?_M_increment@?$_Rb_global@_N@std@@SAPAU_Rb_tree_node_base@2@PAU32@@Z: every step is expanded here; the unused copy is compiled for speed, its home
+0052d940	+ //   0x004292C0 for size. The landed 0x005331A0 has the same copy (PK_DEBT.tsv).
+0052d940	- struct input_iterator_tag {
+0052d940	-     input_iterator_tag() {}
+0052d940	- struct _Rb_tree_node_base {
+0052d940	-     unsigned char       _M_color;                  // +0x00
+0052d940	-     _Rb_tree_node_base* _M_parent;                 // +0x04
+0052d940	-     _Rb_tree_node_base* _M_left;                   // +0x08
+0052d940	-     _Rb_tree_node_base* _M_right;                  // +0x0c
+0052d940	- template <class V> struct _Rb_tree_node : _Rb_tree_node_base {
+0052d940	-     V _M_value_field;                              // +0x10
+0052d940	- _Rb_tree_node_base* __cdecl _Rb_tree_rebalance_for_erase(_Rb_tree_node_base* z, _Rb_tree_node_base*& root,
+0052d940	-     _Rb_tree_node_base*& leftmost, _Rb_tree_node_base*& rightmost);   // 0x0042A34E
+0052d940	- template <class V> struct _Rb_tree_iterator {
+0052d940	-     _Rb_tree_node_base* _M_node;
+0052d940	-     _Rb_tree_iterator() {}
+0052d940	-     _Rb_tree_iterator(_Rb_tree_node_base* n) : _M_node(n) {}
+0052d940	-     V& operator*() const { return ((_Rb_tree_node<V>*)_M_node)->_M_value_field; }
+0052d940	-     void _M_increment()
+0052d940	-         if (_M_node->_M_right != 0) {
+0052d940	-             _M_node = _M_node->_M_right;
+0052d940	-             while (_M_node->_M_left != 0)
+0052d940	-                 _M_node = _M_node->_M_left;
+0052d940	-         else {
+0052d940	-             _Rb_tree_node_base* y = _M_node->_M_parent;
+0052d940	-             while (_M_node == y->_M_right) {
+0052d940	-                 _M_node = y;
+0052d940	-                 y = y->_M_parent;
+0052d940	-             if (_M_node->_M_right != y)
+0052d940	-                 _M_node = y;
+0052d940	-     _Rb_tree_iterator& operator++() { _M_increment(); return *this; }
+0052d940	-     bool operator==(const _Rb_tree_iterator& o) const { return _M_node == o._M_node; }
+0052d940	-     bool operator!=(const _Rb_tree_iterator& o) const { return _M_node != o._M_node; }
+0052d940	- template <class K> class set {                     // STLport set: header, count, comparator (12 bytes)
+0052d940	-     typedef _Rb_tree_iterator<K> iterator;
+0052d940	-     _Rb_tree_node_base* _M_header;                 // +0x00
+0052d940	-     unsigned long       _M_node_count;             // +0x04
+0052d940	-     unsigned char       _M_key_compare;            // +0x08
+0052d940	-     iterator begin() { return iterator(_M_header->_M_left); }
+0052d940	-     iterator end() { return iterator(_M_header); }
+0052d940	-     void erase(iterator position)
+0052d940	-         _Rb_tree_node_base* y = _Rb_tree_rebalance_for_erase(position._M_node, _M_header->_M_parent,
+0052d940	-                                                              _M_header->_M_left, _M_header->_M_right);
+0052d940	-         if (y)
+0052d940	-             free(y);
+0052d940	-         --_M_node_count;
+0052d940	- // The out-of-line algorithm (0x0052DEC0, compiled /Gr: `__fastcall`, the iterator through the hidden pointer in ecx, the value
+0052d940	- // reference in edx, both iterators and the tag on the stack). Its body is visible in the TU with the tag unnamed and unused,
+0052d940	- // which lets VC7.1 home the empty tag temporary over the live `event` argument slot like retail (GOTCHAS, advisor b35).
+0052d940	- #pragma auto_inline(off)
+0052d940	- template <class I, class T> __declspec(noinline) I __fastcall __find(I first, I last, const T& value, const input_iterator_tag&)
+0052d940	-     while (first != last && !(*first == value))
+0052d940	-         ++first;
+0052d940	-     return first;
+0052d940	- #pragma auto_inline(on)
+0052d940	- template <class I, class T> inline I find(I first, I last, const T& value)
+0052d940	-     return __find(first, last, value, input_iterator_tag());
+0052d940	- enum EEvent { EVENT_NONE };
+0052d940	- class CObserver {
+0052d940	-     std::set<EEvent> EventsToObserve;              // +0x04
+0052d940	-     bool             PreventObservation;           // +0x10
+0052d940	- void CObserver::IgnoreEvent(EEvent event)
+0052d940	+ void NUISystem::CObserver::IgnoreEvent(EEvent event)
+0052dec0	- // std::__find(_Rb_tree_iterator<EEvent> first, _Rb_tree_iterator<EEvent> last, const EEvent& value, const input_iterator_tag&) -- STLport input-iterator find over a set<NUISystem::EEvent>: step the tree iterator in order until it reaches last or a node whose value equals value; returns the iterator
+0052dec0	- // Leaf: ??$__find
+0052dec0	- // Retail: Fable.exe (TLC, VC7.1) @ 0x0052DEC0, 95 bytes, `ret 0Ch` (/Gr `__fastcall`: the hidden iterator result in ecx,
+0052dec0	- //   the value reference in edx, first / last / the tag reference on the stack).
+0052dec0	- // Callers: NUISystem::CObserver::IsObservingEvent 0x0052D900 / IgnoreEvent 0x0052D940 (landed), the front end 0x0052E0A0,
+0052dec0	- //   NUISystem::CHoverable::IgnoreEvent 0x0055BD50 (landed).
+0052dec0	- // Label correction: catalogued as "BSTIterator_FindNextNodeWithValue" (propagated); it is the STLport `__find` instantiation
+0052dec0	- //   the landed CObserver rows already declare at this address.
+0052dec0	- // Layout: STLport tree nodes { _M_color +0, _M_parent +4, _M_left +8, _M_right +0xc, value +0x10 }; the iterator is the
+0052dec0	- //   one node pointer.
+0052dec0	- // Shape: STLport 4.x `while (__first != __last && !(*__first == __val)) ++__first; return __first;` with the inline
+0052dec0	- //   `_Rb_tree_iterator::_M_increment` (right subtree -> its leftmost node, else climb while we are a right child, then
+0052dec0	- //   `if (_M_node->_M_right != __y) _M_node = __y`) written as STLport's static `_Rb_global<bool>::_M_increment(node)`
+0052dec0	- //   returning the node (`_M_node = _M_increment(_M_node)`): a member `_M_increment()` on the iterator swaps the node /
+0052dec0	- //   value registers (esi/edx) and moves the loop-head alignment (92v95). The value is loaded once (`mov edi,[esi]`); the result is stored
+0052dec0	- //   through the hidden pointer at the single exit. The algorithm TU is compiled /Gr, so the template is `__fastcall`.
+0052dec0	- //   A caller (CObserver::IgnoreEvent, as landed at 0x0052D940) instantiates it.
+0052dec0	- extern "C" void __cdecl free(void* block);        // 0x00BFEA14
+0052dec0	+ // std::__find(set<NUISystem::EEvent>::iterator, .., const NUISystem::EEvent&, const input_iterator_tag&) -- STLport 4.6 _algobase.c: the first node with the value, else last
+0052dec0	+ // Leaf: ??$__find@U?$_Rb_tree_iterator@W4EEvent@NUISystem@@U?$_Const_traits@W4EEvent@NUISystem@@@std@@@std@@W4EEvent@NUISystem@@@std@@YI?AU?$_Rb_tree_iterator@W4EEvent@NUISystem@@U?$_Const_traits@W4EEvent@NUISystem@@@std@@@0@U10@0ABW4EEvent@NUISystem@@ABUinput_iterator_tag@0@@Z
+0052dec0	+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x0052DEC0, 95 bytes, __fastcall, `ret 0Ch`.
+0052dec0	+ // Identity: called by CObserver::IsObservingEvent 0x0052D900 and IgnoreEvent 0x0052D940, CHoverable::IgnoreEvent 0x0055BD50 and by find 0x0052E0A0, all over CObserver::EventsToObserve,
+0052dec0	+ //    a set<EEvent> (Ego_r.pdb, FableWin.pdb); the iterator of an STLport set is the const one of its tree.
+0052dec0	+ // Pick-any: ?_M_increment@?$_Rb_global@_N@std@@SAPAU_Rb_tree_node_base@2@PAU32@@Z: every step is expanded here; the unused copy is compiled for speed, its home
+0052dec0	+ //   0x004292C0 for size. The landed 0x005331A0 has the same copy (PK_DEBT.tsv).
+0052dec0	+ namespace NUISystem { enum EEvent; }
+0052dec0	+ typedef std::set<NUISystem::EEvent>::iterator _Iterator;
+0052dec0	+ template _Iterator FABLE_FASTCALL std::__find<_Iterator, NUISystem::EEvent>(_Iterator, _Iterator, const NUISystem::EEvent&, const std::input_iterator_tag&);
+0052dec0	- struct input_iterator_tag {
+0052dec0	-     input_iterator_tag() {}
+0052dec0	- struct _Rb_tree_node_base {
+0052dec0	-     unsigned char       _M_color;                  // +0x00
+0052dec0	-     _Rb_tree_node_base* _M_parent;                 // +0x04
+0052dec0	-     _Rb_tree_node_base* _M_left;                   // +0x08
+0052dec0	-     _Rb_tree_node_base* _M_right;                  // +0x0c
+0052dec0	- template <class V> struct _Rb_tree_node : _Rb_tree_node_base {
+0052dec0	-     V _M_value_field;                              // +0x10
+0052dec0	- _Rb_tree_node_base* __cdecl _Rb_tree_rebalance_for_erase(_Rb_tree_node_base* z, _Rb_tree_node_base*& root,
+0052dec0	-     _Rb_tree_node_base*& leftmost, _Rb_tree_node_base*& rightmost);   // 0x0042A34E
+0052dec0	- template <class V> struct _Rb_tree_iterator {
+0052dec0	-     _Rb_tree_node_base* _M_node;
+0052dec0	-     _Rb_tree_iterator() {}
+0052dec0	-     _Rb_tree_iterator(_Rb_tree_node_base* n) : _M_node(n) {}
+0052dec0	-     V& operator*() const { return ((_Rb_tree_node<V>*)_M_node)->_M_value_field; }
+0052dec0	-     static _Rb_tree_node_base* _M_increment(_Rb_tree_node_base* _M_node)   // _Rb_global<bool>::_M_increment, inline
+0052dec0	-         if (_M_node->_M_right != 0) {
+0052dec0	-             _M_node = _M_node->_M_right;
+0052dec0	-             while (_M_node->_M_left != 0)
+0052dec0	-                 _M_node = _M_node->_M_left;
+0052dec0	-         else {
+0052dec0	-             _Rb_tree_node_base* y = _M_node->_M_parent;
+0052dec0	-             while (_M_node == y->_M_right) {
+0052dec0	-                 _M_node = y;
+0052dec0	-                 y = y->_M_parent;
+0052dec0	-             if (_M_node->_M_right != y)
+0052dec0	-                 _M_node = y;
+0052dec0	-         return _M_node;
+0052dec0	-     _Rb_tree_iterator& operator++() { _M_node = _M_increment(_M_node); return *this; }
+0052dec0	-     bool operator==(const _Rb_tree_iterator& o) const { return _M_node == o._M_node; }
+0052dec0	-     bool operator!=(const _Rb_tree_iterator& o) const { return _M_node != o._M_node; }
+0052dec0	- template <class K> class set {                     // STLport set: header, count, comparator (12 bytes)
+0052dec0	-     typedef _Rb_tree_iterator<K> iterator;
+0052dec0	-     _Rb_tree_node_base* _M_header;                 // +0x00
+0052dec0	-     unsigned long       _M_node_count;             // +0x04
+0052dec0	-     unsigned char       _M_key_compare;            // +0x08
+0052dec0	-     iterator begin() { return iterator(_M_header->_M_left); }
+0052dec0	-     iterator end() { return iterator(_M_header); }
+0052dec0	-     void erase(iterator position)
+0052dec0	-         _Rb_tree_node_base* y = _Rb_tree_rebalance_for_erase(position._M_node, _M_header->_M_parent,
+0052dec0	-                                                              _M_header->_M_left, _M_header->_M_right);
+0052dec0	-         if (y)
+0052dec0	-             free(y);
+0052dec0	-         --_M_node_count;
+0052dec0	- #pragma auto_inline(off)
+0052dec0	- template <class I, class T> __declspec(noinline) I __fastcall __find(I first, I last, const T& value, const input_iterator_tag&)
+0052dec0	-     while (first != last && !(*first == value))
+0052dec0	-         ++first;
+0052dec0	-     return first;
+0052dec0	- #pragma auto_inline(on)
+0052dec0	- template <class I, class T> inline I find(I first, I last, const T& value)
+0052dec0	-     return __find(first, last, value, input_iterator_tag());
+0052dec0	- enum EEvent { EVENT_NONE };
+0052dec0	- class CObserver {
+0052dec0	-     std::set<EEvent> EventsToObserve;              // +0x04
+0052dec0	-     bool             PreventObservation;           // +0x10
+0052dec0	- void CObserver::IgnoreEvent(EEvent event)          // 0x0052D940 (landed): the instantiating caller
+0052dec0	-     std::set<EEvent>::iterator it = std::find(EventsToObserve.begin(), EventsToObserve.end(), event);
+0052dec0	-     if (it != EventsToObserve.end())
+0052dec0	-         EventsToObserve.erase(it);
+0052e0a0	- // CTCCameraPointScripted::GetLookDirection(...) -- catalog label; the body is the SGI `find(first, last, value)` front end over tree iterators: forward to the out-of-line `__find` with an input-iterator tag
+0052e0a0	- // Leaf: FindInTreeRange
+0052e0a0	- //
+0052e0a0	- // Retail 0x0052E0A0, 31 bytes (`ret 8`). Callee: the tree-iterator `__find` @ 0x0052DEC0 (manifest
+0052e0a0	- // "BSTIterator_FindNextNodeWithValue"): it walks in-order successors from `first` to `last` comparing
+0052e0a0	- // each node's +0x10 word with *value. The camera-point label is propagated over an unrelated
+0052e0a0	- // template body (no direct callers; the instance is an out-of-line copy).
+0052e0a0	- // Shape: the SGI algorithm TUs are compiled /Gr, so both functions are `__fastcall`; the iterator
+0052e0a0	- // has user constructors, so it is returned through a hidden pointer (a POD 4-byte iterator comes
+0052e0a0	- // back in eax and the front end collapses to a 22-byte forwarder). The hidden result pointer is the first register argument (ecx), the 4-byte iterator CLASSES are never
+0052e0a0	- // register arguments (they go on the stack), so the `const long&` value takes edx and is passed
+0052e0a0	- // through untouched; the tag is an empty class with a user constructor bound to a const reference,
+0052e0a0	- // homed in `last`'s argument slot once `last` has been read (`mov ecx,[esp+0Ch] ; lea eax,[esp+0Ch]`).
+0052e0a0	- // The result pointer is returned in eax.
+0052e0a0	+ // std::find(_Rb_tree_iterator first, _Rb_tree_iterator last, const value_type& value) -- STLport 4.6 _algobase.h over the iterator of
+0052e0a0	+ // set<NUISystem::EEvent>, a container of CObserver: forward to __find with the iterator category
+0052e0a0	+ // Leaf: ??$find@U?$_Rb_tree_iterator@W4EEvent@NUISystem@@U?$_Const_traits@W4EEvent@NUISystem@@@std@@@std@@W4EEvent@NUISystem@@@std@@YI?AU?$_Rb_tree_iterator@W4EEvent@NUISystem@@U?$_Const_traits@W4EEvent@NUISystem@@@std@@@0@U10@0ABW4EEvent@NUISystem@@@Z
+0052e0a0	+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x0052E0A0, 31 bytes, __fastcall, `ret 8`; nothing in Fable.exe refers to it.
+0052e0a0	+ // Identity: its one callee is __find 0x0052DEC0, landed for this iterator and value.
+0052e0a0	+ // Pick-any: ?_M_increment@?$_Rb_global@_N@std@@SAPAU_Rb_tree_node_base@2@PAU32@@Z: every step is expanded here; the unused copy is compiled for speed, its home
+0052e0a0	+ //   0x004292C0 for size. The landed 0x005331A0 has the same copy (PK_DEBT.tsv).
+0052e0a0	+ namespace NUISystem { enum EEvent; }
+0052e0a0	+ typedef std::_Rb_tree_iterator<NUISystem::EEvent, std::_Const_traits<NUISystem::EEvent> > _Iterator;
+0052e0a0	+ template _Iterator FABLE_FASTCALL std::find<_Iterator, NUISystem::EEvent>(_Iterator, _Iterator, const NUISystem::EEvent&);
+0052e0a0	- struct STreeNode
+0052e0a0	-     STreeNode* _M_left;                             // +0x00
+0052e0a0	-     STreeNode* _M_parent;                           // +0x04
+0052e0a0	-     STreeNode* _M_right;                            // +0x08
+0052e0a0	-     unsigned char _M_color[0x4];                    // +0x0c
+0052e0a0	-     long       _M_value;                            // +0x10
+0052e0a0	- struct STreeIterator                                // the tree's 4-byte iterator class (non-POD)
+0052e0a0	-     STreeNode* _M_node;
+0052e0a0	-     STreeIterator() {}
+0052e0a0	-     STreeIterator(STreeNode* node) : _M_node(node) {}
+0052e0a0	- struct SInputIteratorTag { SInputIteratorTag() {} };   // input_iterator_tag
+0052e0a0	- STreeIterator __fastcall FindInTreeRangeTagged(STreeIterator first, STreeIterator last, const long& value,
+0052e0a0	-                                                const SInputIteratorTag& tag);   // 0x0052DEC0
+0052e0a0	- STreeIterator __fastcall FindInTreeRange(STreeIterator first, STreeIterator last, const long& value)
+0052e0a0	-     return FindInTreeRangeTagged(first, last, value, SInputIteratorTag());
+00535320	- // CTCCameraPointScripted::GetLookDirection(...) -- catalog label; the body is the SGI `find(first, last, value)` front end over tree iterators: forward to the out-of-line `__find` with an input-iterator tag
+00535320	- // Leaf: FindInTreeRange
+00535320	- //
+00535320	- // Retail 0x00535320, 31 bytes (`ret 8`). Callee: the tree-iterator `__find` @ 0x00534F20 (manifest
+00535320	- // "std::__find_in_tree_by_key"; a second instance of the 0x0052DEC0 body for another tree type):
+00535320	- // it walks in-order successors from `first` to `last` comparing
+00535320	- // each node's +0x10 word with *value. The camera-point label is propagated over an unrelated
+00535320	- // template body (no direct callers; the instance is an out-of-line copy).
+00535320	- // Shape: the SGI algorithm TUs are compiled /Gr, so both functions are `__fastcall`; the iterator
+00535320	- // has user constructors, so it is returned through a hidden pointer (a POD 4-byte iterator comes
+00535320	- // back in eax and the front end collapses to a 22-byte forwarder). The hidden result pointer is the first register argument (ecx), the 4-byte iterator CLASSES are never
+00535320	- // register arguments (they go on the stack), so the `const long&` value takes edx and is passed
+00535320	- // through untouched; the tag is an empty class with a user constructor bound to a const reference,
+00535320	- // homed in `last`'s argument slot once `last` has been read (`mov ecx,[esp+0Ch] ; lea eax,[esp+0Ch]`).
+00535320	- // The result pointer is returned in eax.
+00535320	+ // std::find(_Rb_tree_iterator first, _Rb_tree_iterator last, const value_type& value) -- STLport 4.6 _algobase.h over the iterator of
+00535320	+ // set<NUISystem::CComponent*>, a container of CComponent: forward to __find with the iterator category
+00535320	+ // Leaf: ??$find@U?$_Rb_tree_iterator@PAVCComponent@NUISystem@@U?$_Const_traits@PAVCComponent@NUISystem@@@std@@@std@@PAVCComponent@NUISystem@@@std@@YI?AU?$_Rb_tree_iterator@PAVCComponent@NUISystem@@U?$_Const_traits@PAVCComponent@NUISystem@@@std@@@0@U10@0ABQAVCComponent@NUISystem@@@Z
+00535320	+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x00535320, 31 bytes, __fastcall, `ret 8`; nothing in Fable.exe refers to it.
+00535320	+ // Identity: its one callee is __find 0x00534F20, landed for this iterator and value.
+00535320	+ // Pick-any: ?_M_increment@?$_Rb_global@_N@std@@SAPAU_Rb_tree_node_base@2@PAU32@@Z: every step is expanded here; the unused copy is compiled for speed, its home
+00535320	+ //   0x004292C0 for size. The landed 0x005331A0 has the same copy (PK_DEBT.tsv).
+00535320	+ namespace NUISystem { class CComponent; }
+00535320	+ typedef std::_Rb_tree_iterator<NUISystem::CComponent*, std::_Const_traits<NUISystem::CComponent*> > _Iterator;
+00535320	+ template _Iterator FABLE_FASTCALL std::find<_Iterator, NUISystem::CComponent*>(_Iterator, _Iterator, NUISystem::CComponent* const&);
+00535320	- struct STreeNode
+00535320	-     STreeNode* _M_left;                             // +0x00
+00535320	-     STreeNode* _M_parent;                           // +0x04
+00535320	-     STreeNode* _M_right;                            // +0x08
+00535320	-     unsigned char _M_color[0x4];                    // +0x0c
+00535320	-     long       _M_value;                            // +0x10
+00535320	- struct STreeIterator                                // the tree's 4-byte iterator class (non-POD)
+00535320	-     STreeNode* _M_node;
+00535320	-     STreeIterator() {}
+00535320	-     STreeIterator(STreeNode* node) : _M_node(node) {}
+00535320	- struct SInputIteratorTag { SInputIteratorTag() {} };   // input_iterator_tag
+00535320	- STreeIterator __fastcall FindInTreeRangeTagged_00534f20(STreeIterator first, STreeIterator last, const long& value,
+00535320	-                                                const SInputIteratorTag& tag);   // 0x00534F20
+00535320	- STreeIterator __fastcall FindInTreeRange(STreeIterator first, STreeIterator last, const long& value)
+00535320	-     return FindInTreeRangeTagged_00534f20(first, last, value, SInputIteratorTag());
+0055bd50	- // NUISystem::CHoverable::IgnoreEvent(EEvent event) -- stop observing an event; dropping the hover event (25) while hovered also un-hovers the component and leaves the hovered list
+0055bd50	- // Leaf: IgnoreEvent
+0055bd50	- // Retail: Fable.exe (TLC, VC7.1) @ 0x0055BD50, 135 bytes (`ret 4`).
+0055bd50	- // Callees: STLport `__find(first, last, value, input_iterator_tag)` @ 0x0052DEC0, `_Rb_tree_rebalance_for_erase` @ 0x0042A34E,
+0055bd50	- // free @ 0x00BFEA14, the component's virtual slots 144 (+0x240, OnUnhovered()) and 133 (+0x214, RemoveFromHoveredList(),
+0055bd50	- // 0x0055BBF0).
+0055bd50	- // Label: the catalog "NUISystem::CMenuEntry::vfunc_4" is the first vtable listing this body (CMenuEntry's CObserver-subobject
+0055bd50	- // vtable 0x01246604 slot 4); CHoverable's own CObserver-subobject vtable (0x0124BF90 +0x10) holds it too and Ego_r.pdb names
+0055bd50	- // ?IgnoreEvent@CHoverable@NUISystem@@UAEXW4EEvent@2@@Z.
+0055bd50	- // Layout: the override receives `this` at the CObserver subobject (+0x04): EventsToObserve header +0x04 / count +0x08 there;
+0055bd50	- // Ego_r.pdb CHoverable StateBeforeHovered +0x18c, WasHovered +0x190 (PDB) = retail complete +0x15c / +0x160.
+0055bd50	- // Shape: the CObserver::IgnoreEvent body (0x0052D940) with the hover handling inside the found branch: `--count` interleaved
+0055bd50	- // with the event compare, the flag test, then an inline member of the primary class (descriptive StopHovering: OnUnhovered,
+0055bd50	- // the inline SetWasHovered(false), RemoveFromHoveredList) -- calling it converts `this` once (`add esi,-4`) and every access
+0055bd50	- // goes through the complete object; written in place the compiler keeps the subobject pointer for the flag, forms the
+0055bd50	- // complete one in edi and caches the set header in edi across the find.
+0055bd50	- extern "C" void __cdecl free(void* block);        // 0x00BFEA14
+0055bd50	+ // NUISystem::CHoverable::IgnoreEvent(EEvent) -- take an event out of the observed set; without the hover event the component is no longer hovered
+0055bd50	+ // Leaf: ?IgnoreEvent@CHoverable@NUISystem@@UAEXW4EEvent@2@@Z
+0055bd50	+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x0055BD50, 137 bytes, thiscall on the CObserver part (+4), `ret 4`.
+0055bd50	+ // Name: Ego_r.pdb, FableWin.pdb and Ego_d.pdb.
+0055bd50	+ // Callees: std::__find 0x0052DEC0, _Rb_global<bool>::_Rebalance_for_erase 0x0042A34E, free 0x00BFEA14, OnUnhovered (slot 144) and RemoveFromHoveredList (slot 133).
+0055bd50	+ // Pick-any: ?_M_increment@?$_Rb_global@_N@std@@SAPAU_Rb_tree_node_base@2@PAU32@@Z: every step is expanded here; the unused copy is compiled for speed, its home
+0055bd50	+ //   0x004292C0 for size. The landed 0x005331A0 has the same copy (PK_DEBT.tsv).
+0055bd50	- struct input_iterator_tag {
+0055bd50	-     input_iterator_tag() {}
+0055bd50	- struct _Rb_tree_node_base {
+0055bd50	-     unsigned char       _M_color;                  // +0x00
+0055bd50	-     _Rb_tree_node_base* _M_parent;                 // +0x04
+0055bd50	-     _Rb_tree_node_base* _M_left;                   // +0x08
+0055bd50	-     _Rb_tree_node_base* _M_right;                  // +0x0c
+0055bd50	- template <class V> struct _Rb_tree_node : _Rb_tree_node_base {
+0055bd50	-     V _M_value_field;                              // +0x10
+0055bd50	- _Rb_tree_node_base* __cdecl _Rb_tree_rebalance_for_erase(_Rb_tree_node_base* z, _Rb_tree_node_base*& root,
+0055bd50	-     _Rb_tree_node_base*& leftmost, _Rb_tree_node_base*& rightmost);   // 0x0042A34E
+0055bd50	- template <class V> struct _Rb_tree_iterator {
+0055bd50	-     _Rb_tree_node_base* _M_node;
+0055bd50	-     _Rb_tree_iterator() {}
+0055bd50	-     _Rb_tree_iterator(_Rb_tree_node_base* n) : _M_node(n) {}
+0055bd50	-     V& operator*() const { return ((_Rb_tree_node<V>*)_M_node)->_M_value_field; }
+0055bd50	-     void _M_increment()
+0055bd50	-         if (_M_node->_M_right != 0) {
+0055bd50	-             _M_node = _M_node->_M_right;
+0055bd50	-             while (_M_node->_M_left != 0)
+0055bd50	-                 _M_node = _M_node->_M_left;
+0055bd50	-         else {
+0055bd50	-             _Rb_tree_node_base* y = _M_node->_M_parent;
+0055bd50	-             while (_M_node == y->_M_right) {
+0055bd50	-                 _M_node = y;
+0055bd50	-                 y = y->_M_parent;
+0055bd50	-             if (_M_node->_M_right != y)
+0055bd50	-                 _M_node = y;
+0055bd50	-     _Rb_tree_iterator& operator++() { _M_increment(); return *this; }
+0055bd50	-     bool operator==(const _Rb_tree_iterator& o) const { return _M_node == o._M_node; }
+0055bd50	-     bool operator!=(const _Rb_tree_iterator& o) const { return _M_node != o._M_node; }
+0055bd50	- template <class K> class set {                     // STLport set: header, count, comparator (12 bytes)
+0055bd50	-     typedef _Rb_tree_iterator<K> iterator;
+0055bd50	-     _Rb_tree_node_base* _M_header;                 // +0x00
+0055bd50	-     unsigned long       _M_node_count;             // +0x04
+0055bd50	-     unsigned char       _M_key_compare;            // +0x08
+0055bd50	-     iterator begin() { return iterator(_M_header->_M_left); }
+0055bd50	-     iterator end() { return iterator(_M_header); }
+0055bd50	-     void erase(iterator position)
+0055bd50	-         _Rb_tree_node_base* y = _Rb_tree_rebalance_for_erase(position._M_node, _M_header->_M_parent,
+0055bd50	-                                                              _M_header->_M_left, _M_header->_M_right);
+0055bd50	-         if (y)
+0055bd50	-             free(y);
+0055bd50	-         --_M_node_count;
+0055bd50	- // The out-of-line algorithm (0x0052DEC0, compiled /Gr: `__fastcall`, the iterator through the hidden pointer in ecx, the value
+0055bd50	- // reference in edx, both iterators and the tag on the stack). Its body is visible in the TU with the tag unnamed and unused,
+0055bd50	- // which lets VC7.1 home the empty tag temporary over the live `event` argument slot like retail (GOTCHAS, advisor b35).
+0055bd50	- #pragma auto_inline(off)
+0055bd50	- template <class I, class T> __declspec(noinline) I __fastcall __find(I first, I last, const T& value, const input_iterator_tag&)
+0055bd50	+ // FableWin.pdb and Ego_d.pdb: ?SetWasHovered@CHoverable@NUISystem@@IAEX_N@Z; its body is read from the debug build.
+0055bd50	+ inline void NUISystem::CHoverable::SetWasHovered(bool was_hovered)
+0055bd50	-     while (first != last && !(*first == value))
+0055bd50	-         ++first;
+0055bd50	-     return first;
+0055bd50	+     WasHovered = was_hovered;
+0055bd50	+     RemoveFromHoveredList();
+0055bd50	+     if (was_hovered)
+0055bd50	+         GAlreadyHovered.push_back(this);
+0055bd50	- #pragma auto_inline(on)
+0055bd50	- template <class I, class T> inline I find(I first, I last, const T& value)
+0055bd50	-     return __find(first, last, value, input_iterator_tag());
+0055bd50	- enum EEvent { EVENT_NONE, EVENT_HOVER = 25 };
+0055bd50	- class CObserver {
+0055bd50	-     std::set<EEvent> EventsToObserve;              // +0x04
+0055bd50	-     bool             PreventObservation;           // +0x10
+0055bd50	- class CComponentRoot {
+0055bd50	- class CChangingStateComponent : public CComponentRoot, public CObserver {
+0055bd50	-     unsigned char _pad18[0x15c - 0x18];
+0055bd50	- class CHoverable : public CChangingStateComponent {
+0055bd50	-     long StateBeforeHovered;                       // +0x15c
+0055bd50	-     bool WasHovered;                               // +0x160
+0055bd50	-     void SetWasHovered(bool wasHovered) { WasHovered = wasHovered; }
+0055bd50	-     void StopHovering()
+0055bd50	-         OnUnhovered();
+0055bd50	-         SetWasHovered(false);
+0055bd50	-         RemoveFromHoveredList();
+0055bd50	- void CHoverable::IgnoreEvent(EEvent event)
+0055bd50	+ void NUISystem::CHoverable::IgnoreEvent(EEvent event)
+0055bd50	-         if (event == EVENT_HOVER && WasHovered)
+0055bd50	-             StopHovering();
+0055bd50	+         if (event == UI_EVENT_MOUSE_MOVEMENT && WasHovered) {
+0055bd50	+             OnUnhovered();
+0055bd50	+             SetWasHovered(false);
+005790fc	- #pragma optimize("s",on)
+005790fc	+ // std::uninitialized_fill_n(ExperienceSpendInfo*, unsigned int, const ExperienceSpendInfo&) -- STLport 4.6 _uninitialized.h: forward to __uninitialized_fill_n
+005790fc	+ // Leaf: ??$uninitialized_fill_n@PAUExperienceSpendInfo@CTCInventoryExperience@@IU12@@std@@YIPAUExperienceSpendInfo@CTCInventoryExperience@@PAU12@IABU12@@Z
+005790fc	+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x005790FC, __fastcall, `ret 4`; size-optimised unit; nothing in Fable.exe refers to it.
+005790fc	+ // Identity: its one callee is __uninitialized_fill_n 0x00578C8D, landed for this element.
+005790fc	+ #pragma optimize("s", on)
+005790fc	+ typedef CTCInventoryExperience::ExperienceSpendInfo Value;
+005790fc	+ template Value* __fastcall std::uninitialized_fill_n(Value*, unsigned int, const Value&);
+005790fc	- struct AllocT {
+005790fc	-     EWeaponClass* construct_00578c8d(EWeaponClass* p, char* local);
+005790fc	- EWeaponClass* __fastcall _Umove_EWeaponClass(AllocT* self, int edx_unused, EWeaponClass* p)
+005790fc	-     char local;
+005790fc	-     return self->construct_00578c8d(p, &local);
+0057f906	- // Distance(const SIterator&, const SIterator&) -- count the __cdecl successor steps @ 0x004292C0 from first to last (size TU)
+0057f906	- // Retail: Fable.exe (TLC, VC7.1) function @ 0x0057F906, oracle length 35 bytes.
+0057f906	- // Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane (Wine + DDK
+0057f906	- //        13.10.4035 cl.exe); generated for a repeated body shape, see the batch README.
+0057f906	- //
+0057f906	- // Retail bytes:  mov eax,[first] ; mov ecx,[last] ; mov eax,[eax] ; push esi ; mov esi,[ecx] ; push edi ; xor edi,edi ; jmp T ; L: push eax ; call Successor ; pop ecx ; inc edi ; T: cmp eax,esi ; jne L ; mov eax,edi ; pop edi ; pop esi ; ret
+0057f906	- // Bidirectional-iterator distance for a tree: both iterators' nodes are loaded first, the end
+0057f906	- // node cached, and the loop advances through the __cdecl successor helper @ 0x004292C0, counting
+0057f906	- // after each step; the size TU cleans the argument with `pop ecx`. The manifest label is
+0057f906	- // propagated; names are descriptive. One of 8 bodies of this shape.
+0057f906	- #pragma optimize("s", on)
+0057f906	+ // std::__distance(const _Rb_tree_iterator<..>& first, const _Rb_tree_iterator<..>& last, const input_iterator_tag&) -- STLport 4.6 _iterator_base.h over the
+0057f906	+ // iterator of map<void*, float>: copy first, step it with _Rb_global<bool>::_M_increment until last, counting
+0057f906	+ // Leaf: ??$__distance@U?$_Rb_tree_iterator@U?$pair@QAXM@std@@U?$_Nonconst_traits@U?$pair@QAXM@std@@@2@@std@@@std@@YAHABU?$_Rb_tree_iterator@U?$pair@QAXM@std@@U?$_Nonconst_traits@U?$pair@QAXM@std@@@2@@0@0ABUinput_iterator_tag@0@@Z
+0057f906	+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x0057F906, 35 bytes, __cdecl; size-optimised unit.
+0057f906	+ // Identity: called by _Rb_tree::erase(const key_type&) 0x0058119B of that container, which binds this name, and by distance() 0x00580133.
+0057f906	+ // Callee: _Rb_global<bool>::_M_increment 0x004292C0.
+0057f906	+ #pragma optimize("s", on)                                       // below the include: the header's own inline functions stay as their homes have them
+0057f906	+ typedef _Rb_tree_iterator<pair<void* const, float>, _Nonconst_traits<pair<void* const, float> > > _Iterator;
+0057f906	+ template ptrdiff_t __cdecl __distance<_Iterator>(const _Iterator&, const _Iterator&, const input_iterator_tag&);
+0057f906	- SNode* __cdecl Successor(SNode* node);      // 0x004292C0
+0057f906	- struct SIterator {
+0057f906	-     SNode* m_node;
+0057f906	- long __cdecl Distance_0057f906(const SIterator& first, const SIterator& last)
+0057f906	-     SNode* node = first.m_node;
+0057f906	-     SNode* end = last.m_node;
+0057f906	-     long n = 0;
+0057f906	-     while (node != end) {
+0057f906	-         node = Successor(node);
+0057f906	-         ++n;
+0057f906	-     return n;
+00580133	- #pragma optimize("s",on)
+00580133	- // CEngineSceneGrid::GetCellBoundingBox  retail 005b1975 (24 bytes)
+00580133	- // EBP frame, one local bool, forward to __cdecl helper(a,b,&local),
+00580133	- // add esp,0xc (helper cleans its 3 args), leave; ret (bare -> caller-clean).
+00580133	+ // std::distance(const _Rb_tree_iterator<..>& first, const _Rb_tree_iterator<..>& last) -- STLport 4.6 _iterator_base.h over the iterator of
+00580133	+ // map<void*, float>: forward to __distance with an input_iterator_tag
+00580133	+ // Leaf: ??$distance@U?$_Rb_tree_iterator@U?$pair@QAXM@std@@U?$_Nonconst_traits@U?$pair@QAXM@std@@@2@@std@@@std@@YAHABU?$_Rb_tree_iterator@U?$pair@QAXM@std@@U?$_Nonconst_traits@U?$pair@QAXM@std@@@2@@0@0@Z
+00580133	+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x00580133, 24 bytes, __cdecl; size-optimised unit; nothing in Fable.exe refers to it.
+00580133	+ // Identity: its one callee is __distance 0x0057F906, whose other caller is _Rb_tree::erase(const key_type&) 0x0058119B of that container.
+00580133	+ #pragma optimize("s", on)                                       // below the include: the header's own inline functions stay as their homes have them
+00580133	+ typedef _Rb_tree_iterator<pair<void* const, float>, _Nonconst_traits<pair<void* const, float> > > _Iterator;
+00580133	+ template ptrdiff_t distance<_Iterator>(const _Iterator&, const _Iterator&);
+00580133	- extern "C" char __cdecl helper_5b155a_0057f906(unsigned long a, unsigned long b, char* out);
+00580133	- char __cdecl GetCellBoundingBox(unsigned long a, unsigned long b)
+00580133	-     char r;
+00580133	-     return helper_5b155a_0057f906(a, b, &r);
+0058119b	- // std::_Rb_tree::erase(const key_type& __x) -- (map<void*, float>) STLport erase by key: count the equal_range with distance, erase that range, return the count
+0058119b	- // Leaf: ?erase@?$_Rb_tree@
+0058119b	- // Retail: Fable.exe (TLC, VC7.1) function @ 0x0058119B, 73 bytes (size-optimised TU, ebp frame), thiscall, `ret 4`.
+0058119b	- // Identity: std::_Rb_tree<...>::erase(const key_type&) of map<void*, float> -- proven; evidence: it calls this tree's own equal_range
+0058119b	- //   0x00580B2F and erase(iterator, iterator) 0x00580658 (landed G014 row of this chunk), whose tree type carries the member evidence (NOTES of those rows).
+0058119b	- //   Family G053 (7 tree erase-by-key bodies; the catalogue's "CBankFile::CompareDataOffset::CBankFile::CompareDataOffset::operator()" is a propagated / descriptive label).
+0058119b	- // Callees: equal_range(k) 0x00580B2F (pair returned through the hidden pointer), __distance(first, last, const
+0058119b	- //   input_iterator_tag&) 0x0057F906 (cdecl, out of line in this size-optimised TU), erase(iterator, iterator) 0x00580658.
+0058119b	- // Shape: STLport 4.6 _tree.h verbatim; the bidirectional tag temporary lives in a byte of the dead key argument slot (it
+0058119b	- //   has a user constructor, so nothing is stored), and the caller pops only 8 bytes of the distance call and reuses the
+0058119b	- //   third slot for the first by-value iterator argument of erase(first, last) (the iterator's user copy constructor).
+0058119b	- #pragma optimize("s", on)
+0058119b	+ // std::_Rb_tree::erase(const key_type& key) of map<void*, float> -- STLport 4.6 _tree.h: count the equal_range with distance, erase it, return the count
+0058119b	+ // Leaf: ?erase@?$_Rb_tree@PAXU?$pair@QAXM@std@@U?$_Select1st@U?$pair@QAXM@std@@@2@U?$less@PAX@2@V?$allocator@U?$pair@QAXM@std@@@2@@std@@QAEIABQAX@Z
+0058119b	+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x0058119B, 73 bytes, thiscall, `ret 4`; size-optimised unit with a frame pointer.
+0058119b	+ // Identity: it calls equal_range 0x00580B2F and erase(iterator, iterator) 0x00580658 of this container.
+0058119b	+ // Callees: those two and __distance 0x0057F906, __cdecl, whose body the object holds too.
+0058119b	+ #pragma optimize("s", on)                                       // below the include: the header's own inline functions stay as their homes have them
+0058119b	+ template size_t std::_Rb_tree<void*, std::pair<void* const, float>, std::_Select1st<std::pair<void* const, float> >, std::less<void*>, std::allocator<std::pair<void* const, float> > >::erase(void* const&);
+0058119b	- template <class _Tp> class allocator {
+0058119b	-     allocator() { }
+0058119b	- template <class _Value, class _Tp, class _MaybeReboundAlloc>
+0058119b	- class _STLP_alloc_proxy : public _MaybeReboundAlloc {
+0058119b	-     _Value _M_data;
+0058119b	- template <class _T1, class _T2> struct pair {
+0058119b	-     _T1 first;
+0058119b	-     _T2 second;
+0058119b	-     pair(const _T1& __a, const _T2& __b) : first(__a), second(__b) { }
+0058119b	- template <class _Tp> struct less { };
+0058119b	- template <class _Pair> struct _Select1st { };
+0058119b	- template <class _Tp> struct _Identity { };
+0058119b	- template <class _Tp> struct _Nonconst_traits { };
+0058119b	- struct input_iterator_tag { input_iterator_tag() { } };
+0058119b	- struct forward_iterator_tag : public input_iterator_tag { forward_iterator_tag() { } };
+0058119b	- struct bidirectional_iterator_tag : public forward_iterator_tag { bidirectional_iterator_tag() { } };
+0058119b	- template <class _Iterator> struct iterator_traits {
+0058119b	-     typedef typename _Iterator::iterator_category iterator_category;
+0058119b	-     typedef typename _Iterator::difference_type difference_type;
+0058119b	- template <class _InputIterator>
+0058119b	- inline typename iterator_traits<_InputIterator>::difference_type __cdecl
+0058119b	- __distance(const _InputIterator& __first, const _InputIterator& __last, const input_iterator_tag&)
+0058119b	-     typename iterator_traits<_InputIterator>::difference_type __n = 0;
+0058119b	-     _InputIterator __it(__first);
+0058119b	-     while (__it != __last) {
+0058119b	-         ++__it; ++__n;
+0058119b	-     return __n;
+0058119b	- template <class _InputIterator>
+0058119b	- inline typename iterator_traits<_InputIterator>::difference_type __cdecl
+0058119b	- distance(const _InputIterator& __first, const _InputIterator& __last)
+0058119b	-     return __distance(__first, __last, typename iterator_traits<_InputIterator>::iterator_category());
+0058119b	- struct _Rb_tree_node_base {
+0058119b	-     typedef _Rb_tree_node_base* _Base_ptr;
+0058119b	-     bool      _M_color;
+0058119b	-     _Base_ptr _M_parent;
+0058119b	-     _Base_ptr _M_left;
+0058119b	-     _Base_ptr _M_right;
+0058119b	- template <class _Value> struct _Rb_tree_node : public _Rb_tree_node_base {
+0058119b	-     _Value _M_value_field;
+0058119b	- template <class _Dummy> class _Rb_global {
+0058119b	-     typedef _Rb_tree_node_base* _Base_ptr;
+0058119b	-     static _Base_ptr __cdecl _M_increment(_Base_ptr);          // 0x004292C0
+0058119b	- typedef _Rb_global<bool> _Rb_global_inst;
+0058119b	- struct _Rb_tree_base_iterator {
+0058119b	-     typedef _Rb_tree_node_base* _Base_ptr;
+0058119b	-     typedef bidirectional_iterator_tag iterator_category;
+0058119b	-     typedef int difference_type;
+0058119b	-     _Base_ptr _M_node;
+0058119b	-     bool operator==(const _Rb_tree_base_iterator& __y) const { return _M_node == __y._M_node; }
+0058119b	-     bool operator!=(const _Rb_tree_base_iterator& __y) const { return _M_node != __y._M_node; }
+0058119b	- template <class _Value, class _Traits> struct _Rb_tree_iterator : public _Rb_tree_base_iterator {
+0058119b	-     typedef _Rb_tree_iterator<_Value, _Traits> _Self;
+0058119b	-     _Rb_tree_iterator() { _M_node = 0; }
+0058119b	-     _Rb_tree_iterator(_Base_ptr __x) { _M_node = __x; }
+0058119b	-     _Rb_tree_iterator(const _Self& __it) { _M_node = __it._M_node; }
+0058119b	-     _Self& operator++() { _M_node = _Rb_global_inst::_M_increment(_M_node); return *this; }
+0058119b	- template <class _Tp, class _Alloc> class _Rb_tree_base {
+0058119b	-     typedef _Rb_tree_node<_Tp> _Node;
+0058119b	-     _STLP_alloc_proxy<_Node*, _Node, allocator<_Node> > _M_header;
+0058119b	- template <class _Key, class _Value, class _KeyOfValue, class _Compare, class _Alloc = allocator<_Value> >
+0058119b	- class _Rb_tree : public _Rb_tree_base<_Value, _Alloc> {
+0058119b	-     typedef _Key key_type;
+0058119b	-     typedef unsigned int size_type;
+0058119b	-     typedef _Rb_tree_iterator<_Value, _Nonconst_traits<_Value> > iterator;
+0058119b	-     unsigned int _M_node_count;
+0058119b	-     _Compare _M_key_compare;
+0058119b	-     pair<iterator, iterator> equal_range(const key_type& __x);   // 0x00580B2F (own COMDAT)
+0058119b	-     void erase(iterator __first, iterator __last);              // 0x00580658 (own COMDAT)
+0058119b	-     size_type erase(const key_type& __x)
+0058119b	-         pair<iterator, iterator> __p = equal_range(__x);
+0058119b	-         size_type __n = distance(__p.first, __p.second);
+0058119b	-         erase(__p.first, __p.second);
+0058119b	-         return __n;
+0058119b	- typedef void* _TreeKey;
+0058119b	- typedef pair<void* const, float> _TreeValue;
+0058119b	- template _Rb_tree<_TreeKey, _TreeValue, _Select1st<_TreeValue>, less<_TreeKey> >::size_type
+0058119b	-     _Rb_tree<_TreeKey, _TreeValue, _Select1st<_TreeValue>, less<_TreeKey> >::erase(const _TreeKey&);
+005aecc0	- template<> ptrdiff_t std::__distance<ItemsTree::iterator>(const ItemsTree::iterator& first,const ItemsTree::iterator& last,const std::input_iterator_tag&) {ptrdiff_t n=0;ItemsTree::iterator it(first);while(it!=last){++it;++n;}return n;}
+005aecc0	- template<> ptrdiff_t std::__distance<ListsTree::iterator>(const ListsTree::iterator& first,const ListsTree::iterator& last,const std::input_iterator_tag&) {ptrdiff_t n=0;ListsTree::iterator it(first);while(it!=last){++it;++n;}return n;}
+005aecc0	- #ifdef _MSC_VER
+005aecc0	- #pragma optimize("y",off)
+005aecc0	- #endif
+005b155a	- // Distance(const SIterator&, const SIterator&) -- count the __cdecl successor steps @ 0x004292C0 from first to last (size TU)
+005b155a	- // Retail: Fable.exe (TLC, VC7.1) function @ 0x005B155A, oracle length 35 bytes.
+005b155a	- // Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane (Wine + DDK
+005b155a	- //        13.10.4035 cl.exe); generated for a repeated body shape, see the batch README.
+005b155a	- //
+005b155a	- // Retail bytes:  mov eax,[first] ; mov ecx,[last] ; mov eax,[eax] ; push esi ; mov esi,[ecx] ; push edi ; xor edi,edi ; jmp T ; L: push eax ; call Successor ; pop ecx ; inc edi ; T: cmp eax,esi ; jne L ; mov eax,edi ; pop edi ; pop esi ; ret
+005b155a	- // Bidirectional-iterator distance for a tree: both iterators' nodes are loaded first, the end
+005b155a	- // node cached, and the loop advances through the __cdecl successor helper @ 0x004292C0, counting
+005b155a	- // after each step; the size TU cleans the argument with `pop ecx`. The manifest label is
+005b155a	- // propagated; names are descriptive. One of 8 bodies of this shape.
+005b155a	- #pragma optimize("s", on)
+005b155a	+ // std::__distance(const _Rb_tree_iterator<..>& first, const _Rb_tree_iterator<..>& last, const input_iterator_tag&) -- STLport 4.6 _iterator_base.h over the
+005b155a	+ // iterator of map<NUISystem::CComponent*, NUISystem::CList*>: copy first, step it with _Rb_global<bool>::_M_increment until last, counting
+005b155a	+ // Leaf: ??$__distance@U?$_Rb_tree_iterator@U?$pair@QAVCComponent@NUISystem@@PAVCList@2@@std@@U?$_Nonconst_traits@U?$pair@QAVCComponent@NUISystem@@PAVCList@2@@std@@@2@@std@@@std@@YAHABU?$_Rb_tree_iterator@U?$pair@QAVCComponent@NUISystem@@PAVCList@2@@std@@U?$_Nonconst_traits@U?$pair@QAVCComponent@NUISystem@@PAVCList@2@@std@@@2@@0@0ABUinput_iterator_tag@0@@Z
+005b155a	+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x005B155A, 35 bytes, __cdecl; size-optimised unit.
+005b155a	+ // Identity: called by _Rb_tree::erase(const key_type&) 0x005B27D6 of that container, which binds this name, and by distance() 0x005B1975.
+005b155a	+ // Callee: _Rb_global<bool>::_M_increment 0x004292C0.
+005b155a	+ #pragma optimize("s", on)                                       // below the include: the header's own inline functions stay as their homes have them
+005b155a	+ namespace NUISystem { class CComponent; class CList; }
+005b155a	+ typedef _Rb_tree_iterator<pair<NUISystem::CComponent* const, NUISystem::CList*>, _Nonconst_traits<pair<NUISystem::CComponent* const, NUISystem::CList*> > > _Iterator;
+005b155a	+ template ptrdiff_t __cdecl __distance<_Iterator>(const _Iterator&, const _Iterator&, const input_iterator_tag&);
+005b155a	- SNode* __cdecl Successor(SNode* node);      // 0x004292C0
+005b155a	- struct SIterator {
+005b155a	-     SNode* m_node;
+005b155a	- long __cdecl Distance_005b155a(const SIterator& first, const SIterator& last)
+005b155a	-     SNode* node = first.m_node;
+005b155a	-     SNode* end = last.m_node;
+005b155a	-     long n = 0;
+005b155a	-     while (node != end) {
+005b155a	-         node = Successor(node);
+005b155a	-         ++n;
+005b155a	-     return n;
+005b157d	- #pragma optimize("s",on)
+005b157d	- // Leaf: ?CLandscapeBackgroundPatch_vector_deleting_destructor@@YIPAXPAVCLandscapeBackgroundPatch@@HI@Z
+005b157d	- class CWideString { public:
+005b157d	-     ~CWideString();   // 0x0099B510 (Ego_r.pdb ??1CWideString@@QAE@XZ)
+005b157d	+ // std::pair<NUISystem::CComponent* const, std::pair<CWideString, long> >::`scalar deleting destructor'(unsigned int)
+005b157d	+ // Leaf: ??_G?$pair@QAVCComponent@NUISystem@@U?$pair@VCWideString@@J@std@@@std@@QAEPAXI@Z
+005b157d	+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x005B157D, thiscall, `ret 4`; size-optimised unit; nothing in Fable.exe refers to it.
+005b157d	+ // Name: FableWin.pdb and Ego_d.pdb. Callee: CWideString::~CWideString 0x0099B510 on the string at +4.
+005b157d	+ #pragma optimize("s", on)
+005b157d	+ namespace NUISystem { class CComponent; }
+005b157d	+ typedef std::pair<NUISystem::CComponent* const, std::pair<CWideString, long> > Value;
+005b157d	+ namespace {
+005b157d	+ // Fidelity: scaffolding, not retail: makes the compiler emit the deleting destructor.
+005b157d	+ void DeleteObject(Value* object) { delete object; }
+005b157d	- class CLandscapeBackgroundPatch { public:
+005b157d	-     int f0;
+005b157d	-     int Parent;
+005b157d	-     void* f8;
+005b157d	- void* __fastcall CLandscapeBackgroundPatch_vector_deleting_destructor(CLandscapeBackgroundPatch* self, int edx, unsigned int flags) {
+005b157d	-     ((CWideString*)((char*)self + 4))->~CWideString();
+005b157d	-     if (flags & 1) {
+005b157d	-         operator delete(self);
+005b157d	-     return self;
+005b1975	- #pragma optimize("s",on)
+005b1975	- // CEngineSceneGrid::GetCellBoundingBox  retail 005b1975 (24 bytes)
+005b1975	- // EBP frame, one local bool, forward to __cdecl helper(a,b,&local),
+005b1975	- // add esp,0xc (helper cleans its 3 args), leave; ret (bare -> caller-clean).
+005b1975	+ // std::distance(const _Rb_tree_iterator<..>& first, const _Rb_tree_iterator<..>& last) -- STLport 4.6 _iterator_base.h over the iterator of
+005b1975	+ // map<NUISystem::CComponent*, NUISystem::CList*>: forward to __distance with an input_iterator_tag
+005b1975	+ // Leaf: ??$distance@U?$_Rb_tree_iterator@U?$pair@QAVCComponent@NUISystem@@PAVCList@2@@std@@U?$_Nonconst_traits@U?$pair@QAVCComponent@NUISystem@@PAVCList@2@@std@@@2@@std@@@std@@YAHABU?$_Rb_tree_iterator@U?$pair@QAVCComponent@NUISystem@@PAVCList@2@@std@@U?$_Nonconst_traits@U?$pair@QAVCComponent@NUISystem@@PAVCList@2@@std@@@2@@0@0@Z
+005b1975	+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x005B1975, 24 bytes, __cdecl; size-optimised unit; nothing in Fable.exe refers to it.
+005b1975	+ // Identity: its one callee is __distance 0x005B155A, whose other caller is _Rb_tree::erase(const key_type&) 0x005B27D6 of that container.
+005b1975	+ #pragma optimize("s", on)                                       // below the include: the header's own inline functions stay as their homes have them
+005b1975	+ namespace NUISystem { class CComponent; class CList; }
+005b1975	+ typedef _Rb_tree_iterator<pair<NUISystem::CComponent* const, NUISystem::CList*>, _Nonconst_traits<pair<NUISystem::CComponent* const, NUISystem::CList*> > > _Iterator;
+005b1975	+ template ptrdiff_t distance<_Iterator>(const _Iterator&, const _Iterator&);
+005b1975	- extern "C" char __cdecl helper_5b155a_005b155a(unsigned long a, unsigned long b, char* out);
+005b1975	- char __cdecl GetCellBoundingBox(unsigned long a, unsigned long b)
+005b1975	-     char r;
+005b1975	-     return helper_5b155a_005b155a(a, b, &r);
+005b2779	- // std::_Rb_tree::erase(const key_type& __x) -- (map<NUISystem::CComponent*, pair<long, long> >) STLport erase by key: count the equal_range with distance, erase that range, return the count
+005b2779	- // Leaf: ?erase@?$_Rb_tree@
+005b2779	- // Retail: Fable.exe (TLC, VC7.1) function @ 0x005B2779, 73 bytes (size-optimised TU, ebp frame), thiscall, `ret 4`.
+005b2779	- // Identity: std::_Rb_tree<...>::erase(const key_type&) of map<NUISystem::CComponent*, pair<long, long> > -- proven; evidence: it calls this tree's own equal_range
+005b2779	- //   0x005B2263 and erase(iterator, iterator) 0x005B220B (landed G014 row of this chunk), whose tree type carries the member evidence (NOTES of those rows).
+005b2779	- //   Family G053 (7 tree erase-by-key bodies; the catalogue's "_global::BankFile_CompareSort" is a propagated / descriptive label).
+005b2779	- // Callees: equal_range(k) 0x005B2263 (pair returned through the hidden pointer), __distance(first, last, const
+005b2779	- //   input_iterator_tag&) 0x005B1AFD (cdecl, out of line in this size-optimised TU), erase(iterator, iterator) 0x005B220B.
+005b2779	- // Shape: STLport 4.6 _tree.h verbatim; the bidirectional tag temporary lives in a byte of the dead key argument slot (it
+005b2779	- //   has a user constructor, so nothing is stored), and the caller pops only 8 bytes of the distance call and reuses the
+005b2779	- //   third slot for the first by-value iterator argument of erase(first, last) (the iterator's user copy constructor).
+005b2779	- #pragma optimize("s", on)
+005b2779	- namespace NUISystem { class CComponent; class CList; }
+005b2779	- template <class _Tp> class allocator {
+005b2779	-     allocator() { }
+005b2779	- template <class _Value, class _Tp, class _MaybeReboundAlloc>
+005b2779	- class _STLP_alloc_proxy : public _MaybeReboundAlloc {
+005b2779	-     _Value _M_data;
+005b2779	- template <class _T1, class _T2> struct pair {
+005b2779	-     _T1 first;
+005b2779	-     _T2 second;
+005b2779	-     pair(const _T1& __a, const _T2& __b) : first(__a), second(__b) { }
+005b2779	- template <class _Tp> struct less { };
+005b2779	- template <class _Pair> struct _Select1st { };
+005b2779	- template <class _Tp> struct _Identity { };
+005b2779	- template <class _Tp> struct _Nonconst_traits { };
+005b2779	- struct input_iterator_tag { input_iterator_tag() { } };
+005b2779	- struct forward_iterator_tag : public input_iterator_tag { forward_iterator_tag() { } };
+005b2779	- struct bidirectional_iterator_tag : public forward_iterator_tag { bidirectional_iterator_tag() { } };
+005b2779	- template <class _Iterator> struct iterator_traits {
+005b2779	-     typedef typename _Iterator::iterator_category iterator_category;
+005b2779	-     typedef typename _Iterator::difference_type difference_type;
+005b2779	- template <class _InputIterator>
+005b2779	- inline typename iterator_traits<_InputIterator>::difference_type __cdecl
+005b2779	- __distance(const _InputIterator& __first, const _InputIterator& __last, const input_iterator_tag&)
+005b2779	-     typename iterator_traits<_InputIterator>::difference_type __n = 0;
+005b2779	-     _InputIterator __it(__first);
+005b2779	-     while (__it != __last) {
+005b2779	-         ++__it; ++__n;
+005b2779	-     return __n;
+005b2779	- template <class _InputIterator>
+005b2779	- inline typename iterator_traits<_InputIterator>::difference_type __cdecl
+005b2779	- distance(const _InputIterator& __first, const _InputIterator& __last)
+005b2779	-     return __distance(__first, __last, typename iterator_traits<_InputIterator>::iterator_category());
+005b2779	+ // std::_Rb_tree::erase(const key_type& key) of map<NUISystem::CComponent*, std::pair<long, long> > -- STLport 4.6 _tree.h: count the equal_range with distance, erase it, return the count
+005b2779	+ // Leaf: ?erase@?$_Rb_tree@PAVCComponent@NUISystem@@U?$pair@QAVCComponent@NUISystem@@U?$pair@JJ@std@@@std@@U?$_Select1st@U?$pair@QAVCComponent@NUISystem@@U?$pair@JJ@std@@@std@@@4@U?$less@PAVCComponent@NUISystem@@@4@V?$allocator@U?$pair@QAVCComponent@NUISystem@@U?$pair@JJ@std@@@std@@@4@@std@@QAEIABQAVCComponent@NUISystem@@@Z
+005b2779	+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x005B2779, 73 bytes, thiscall, `ret 4`; size-optimised unit with a frame pointer.
+005b2779	+ // Identity: it calls equal_range 0x005B2263 and erase(iterator, iterator) 0x005B220B of this container.
+005b2779	+ // Callees: those two and __distance 0x005B1AFD, __cdecl, whose body the object holds too.
+005b2779	+ namespace NUISystem { class CComponent; }
+005b2779	+ #pragma optimize("s", on)                                       // below the include: the header's own inline functions stay as their homes have them
+005b2779	+ template size_t std::_Rb_tree<NUISystem::CComponent*, std::pair<NUISystem::CComponent* const, std::pair<long, long> >, std::_Select1st<std::pair<NUISystem::CComponent* const, std::pair<long, long> > >, std::less<NUISystem::CComponent*>, std::allocator<std::pair<NUISystem::CComponent* const, std::pair<long, long> > > >::erase(NUISystem::CComponent* const&);
+005b2779	- struct _Rb_tree_node_base {
+005b2779	-     typedef _Rb_tree_node_base* _Base_ptr;
+005b2779	-     bool      _M_color;
+005b2779	-     _Base_ptr _M_parent;
+005b2779	-     _Base_ptr _M_left;
+005b2779	-     _Base_ptr _M_right;
+005b2779	- template <class _Value> struct _Rb_tree_node : public _Rb_tree_node_base {
+005b2779	-     _Value _M_value_field;
+005b2779	- template <class _Dummy> class _Rb_global {
+005b2779	-     typedef _Rb_tree_node_base* _Base_ptr;
+005b2779	-     static _Base_ptr __cdecl _M_increment(_Base_ptr);          // 0x004292C0
+005b2779	- typedef _Rb_global<bool> _Rb_global_inst;
+005b2779	- struct _Rb_tree_base_iterator {
+005b2779	-     typedef _Rb_tree_node_base* _Base_ptr;
+005b2779	-     typedef bidirectional_iterator_tag iterator_category;
+005b2779	-     typedef int difference_type;
+005b2779	-     _Base_ptr _M_node;
+005b2779	-     bool operator==(const _Rb_tree_base_iterator& __y) const { return _M_node == __y._M_node; }
+005b2779	-     bool operator!=(const _Rb_tree_base_iterator& __y) const { return _M_node != __y._M_node; }
+005b2779	- template <class _Value, class _Traits> struct _Rb_tree_iterator : public _Rb_tree_base_iterator {
+005b2779	-     typedef _Rb_tree_iterator<_Value, _Traits> _Self;
+005b2779	-     _Rb_tree_iterator() { _M_node = 0; }
+005b2779	-     _Rb_tree_iterator(_Base_ptr __x) { _M_node = __x; }
+005b2779	-     _Rb_tree_iterator(const _Self& __it) { _M_node = __it._M_node; }
+005b2779	-     _Self& operator++() { _M_node = _Rb_global_inst::_M_increment(_M_node); return *this; }
+005b2779	- template <class _Tp, class _Alloc> class _Rb_tree_base {
+005b2779	-     typedef _Rb_tree_node<_Tp> _Node;
+005b2779	-     _STLP_alloc_proxy<_Node*, _Node, allocator<_Node> > _M_header;
+005b2779	- template <class _Key, class _Value, class _KeyOfValue, class _Compare, class _Alloc = allocator<_Value> >
+005b2779	- class _Rb_tree : public _Rb_tree_base<_Value, _Alloc> {
+005b2779	-     typedef _Key key_type;
+005b2779	-     typedef unsigned int size_type;
+005b2779	-     typedef _Rb_tree_iterator<_Value, _Nonconst_traits<_Value> > iterator;
+005b2779	-     unsigned int _M_node_count;
+005b2779	-     _Compare _M_key_compare;
+005b2779	-     pair<iterator, iterator> equal_range(const key_type& __x);   // 0x005B2263 (own COMDAT)
+005b2779	-     void erase(iterator __first, iterator __last);              // 0x005B220B (own COMDAT)
+005b2779	-     size_type erase(const key_type& __x)
+005b2779	-         pair<iterator, iterator> __p = equal_range(__x);
+005b2779	-         size_type __n = distance(__p.first, __p.second);
+005b2779	-         erase(__p.first, __p.second);
+005b2779	-         return __n;
+005b2779	- typedef NUISystem::CComponent* _TreeKey;
+005b2779	- typedef pair<NUISystem::CComponent* const, pair<long, long> > _TreeValue;
+005b2779	- template _Rb_tree<_TreeKey, _TreeValue, _Select1st<_TreeValue>, less<_TreeKey> >::size_type
+005b2779	-     _Rb_tree<_TreeKey, _TreeValue, _Select1st<_TreeValue>, less<_TreeKey> >::erase(const _TreeKey&);
+005b27d6	- // std::_Rb_tree::erase(const key_type& __x) -- (map<NUISystem::CComponent*, NUISystem::CList*>) STLport erase by key: count the equal_range with distance, erase that range, return the count
+005b27d6	- // Leaf: ?erase@?$_Rb_tree@
+005b27d6	- // Retail: Fable.exe (TLC, VC7.1) function @ 0x005B27D6, 73 bytes (size-optimised TU, ebp frame), thiscall, `ret 4`.
+005b27d6	- // Identity: std::_Rb_tree<...>::erase(const key_type&) of map<NUISystem::CComponent*, NUISystem::CList*> -- proven; evidence: it calls this tree's own equal_range
+005b27d6	- //   0x005B22E5 and erase(iterator, iterator) 0x005B228D (landed G014 row of this chunk), whose tree type carries the member evidence (NOTES of those rows).
+005b27d6	- //   Family G053 (7 tree erase-by-key bodies; the catalogue's "_global::CompareAndCountNodes" is a propagated / descriptive label).
+005b27d6	- // Callees: equal_range(k) 0x005B22E5 (pair returned through the hidden pointer), __distance(first, last, const
+005b27d6	- //   input_iterator_tag&) 0x005B155A (cdecl, out of line in this size-optimised TU), erase(iterator, iterator) 0x005B228D.
+005b27d6	- // Shape: STLport 4.6 _tree.h verbatim; the bidirectional tag temporary lives in a byte of the dead key argument slot (it
+005b27d6	- //   has a user constructor, so nothing is stored), and the caller pops only 8 bytes of the distance call and reuses the
+005b27d6	- //   third slot for the first by-value iterator argument of erase(first, last) (the iterator's user copy constructor).
+005b27d6	- #pragma optimize("s", on)
+005b27d6	+ // std::_Rb_tree::erase(const key_type& key) of map<NUISystem::CComponent*, NUISystem::CList*> -- STLport 4.6 _tree.h: count the equal_range with distance, erase it, return the count
+005b27d6	+ // Leaf: ?erase@?$_Rb_tree@PAVCComponent@NUISystem@@U?$pair@QAVCComponent@NUISystem@@PAVCList@2@@std@@U?$_Select1st@U?$pair@QAVCComponent@NUISystem@@PAVCList@2@@std@@@4@U?$less@PAVCComponent@NUISystem@@@4@V?$allocator@U?$pair@QAVCComponent@NUISystem@@PAVCList@2@@std@@@4@@std@@QAEIABQAVCComponent@NUISystem@@@Z
+005b27d6	+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x005B27D6, 73 bytes, thiscall, `ret 4`; size-optimised unit with a frame pointer.
+005b27d6	+ // Identity: it calls equal_range 0x005B22E5 and erase(iterator, iterator) 0x005B228D of this container.
+005b27d6	+ // Callees: those two and __distance 0x005B155A, __cdecl, whose body the object holds too.
+005b27d6	- template <class _Tp> class allocator {
+005b27d6	-     allocator() { }
+005b27d6	- template <class _Value, class _Tp, class _MaybeReboundAlloc>
+005b27d6	- class _STLP_alloc_proxy : public _MaybeReboundAlloc {
+005b27d6	-     _Value _M_data;
+005b27d6	- template <class _T1, class _T2> struct pair {
+005b27d6	-     _T1 first;
+005b27d6	-     _T2 second;
+005b27d6	-     pair(const _T1& __a, const _T2& __b) : first(__a), second(__b) { }
+005b27d6	- template <class _Tp> struct less { };
+005b27d6	- template <class _Pair> struct _Select1st { };
+005b27d6	- template <class _Tp> struct _Identity { };
+005b27d6	- template <class _Tp> struct _Nonconst_traits { };
+005b27d6	- struct input_iterator_tag { input_iterator_tag() { } };
+005b27d6	- struct forward_iterator_tag : public input_iterator_tag { forward_iterator_tag() { } };
+005b27d6	- struct bidirectional_iterator_tag : public forward_iterator_tag { bidirectional_iterator_tag() { } };
+005b27d6	- template <class _Iterator> struct iterator_traits {
+005b27d6	-     typedef typename _Iterator::iterator_category iterator_category;
+005b27d6	-     typedef typename _Iterator::difference_type difference_type;
+005b27d6	- template <class _InputIterator>
+005b27d6	- inline typename iterator_traits<_InputIterator>::difference_type __cdecl
+005b27d6	- __distance(const _InputIterator& __first, const _InputIterator& __last, const input_iterator_tag&)
+005b27d6	-     typename iterator_traits<_InputIterator>::difference_type __n = 0;
+005b27d6	-     _InputIterator __it(__first);
+005b27d6	-     while (__it != __last) {
+005b27d6	-         ++__it; ++__n;
+005b27d6	-     return __n;
+005b27d6	- template <class _InputIterator>
+005b27d6	- inline typename iterator_traits<_InputIterator>::difference_type __cdecl
+005b27d6	- distance(const _InputIterator& __first, const _InputIterator& __last)
+005b27d6	-     return __distance(__first, __last, typename iterator_traits<_InputIterator>::iterator_category());
+005b27d6	+ #pragma optimize("s", on)                                       // below the include: the header's own inline functions stay as their homes have them
+005b27d6	+ template size_t std::_Rb_tree<NUISystem::CComponent*, std::pair<NUISystem::CComponent* const, NUISystem::CList*>, std::_Select1st<std::pair<NUISystem::CComponent* const, NUISystem::CList*> >, std::less<NUISystem::CComponent*>, std::allocator<std::pair<NUISystem::CComponent* const, NUISystem::CList*> > >::erase(NUISystem::CComponent* const&);
+005b27d6	- struct _Rb_tree_node_base {
+005b27d6	-     typedef _Rb_tree_node_base* _Base_ptr;
+005b27d6	-     bool      _M_color;
+005b27d6	-     _Base_ptr _M_parent;
+005b27d6	-     _Base_ptr _M_left;
+005b27d6	-     _Base_ptr _M_right;
+005b27d6	- template <class _Value> struct _Rb_tree_node : public _Rb_tree_node_base {
+005b27d6	-     _Value _M_value_field;
+005b27d6	- template <class _Dummy> class _Rb_global {
+005b27d6	-     typedef _Rb_tree_node_base* _Base_ptr;
+005b27d6	-     static _Base_ptr __cdecl _M_increment(_Base_ptr);          // 0x004292C0
+005b27d6	- typedef _Rb_global<bool> _Rb_global_inst;
+005b27d6	- struct _Rb_tree_base_iterator {
+005b27d6	-     typedef _Rb_tree_node_base* _Base_ptr;
+005b27d6	-     typedef bidirectional_iterator_tag iterator_category;
+005b27d6	-     typedef int difference_type;
+005b27d6	-     _Base_ptr _M_node;
+005b27d6	-     bool operator==(const _Rb_tree_base_iterator& __y) const { return _M_node == __y._M_node; }
+005b27d6	-     bool operator!=(const _Rb_tree_base_iterator& __y) const { return _M_node != __y._M_node; }
+005b27d6	- template <class _Value, class _Traits> struct _Rb_tree_iterator : public _Rb_tree_base_iterator {
+005b27d6	-     typedef _Rb_tree_iterator<_Value, _Traits> _Self;
+005b27d6	-     _Rb_tree_iterator() { _M_node = 0; }
+005b27d6	-     _Rb_tree_iterator(_Base_ptr __x) { _M_node = __x; }
+005b27d6	-     _Rb_tree_iterator(const _Self& __it) { _M_node = __it._M_node; }
+005b27d6	-     _Self& operator++() { _M_node = _Rb_global_inst::_M_increment(_M_node); return *this; }
+005b27d6	- template <class _Tp, class _Alloc> class _Rb_tree_base {
+005b27d6	-     typedef _Rb_tree_node<_Tp> _Node;
+005b27d6	-     _STLP_alloc_proxy<_Node*, _Node, allocator<_Node> > _M_header;
+005b27d6	- template <class _Key, class _Value, class _KeyOfValue, class _Compare, class _Alloc = allocator<_Value> >
+005b27d6	- class _Rb_tree : public _Rb_tree_base<_Value, _Alloc> {
+005b27d6	-     typedef _Key key_type;
+005b27d6	-     typedef unsigned int size_type;
+005b27d6	-     typedef _Rb_tree_iterator<_Value, _Nonconst_traits<_Value> > iterator;
+005b27d6	-     unsigned int _M_node_count;
+005b27d6	-     _Compare _M_key_compare;
+005b27d6	-     pair<iterator, iterator> equal_range(const key_type& __x);   // 0x005B22E5 (own COMDAT)
+005b27d6	-     void erase(iterator __first, iterator __last);              // 0x005B228D (own COMDAT)
+005b27d6	-     size_type erase(const key_type& __x)
+005b27d6	-         pair<iterator, iterator> __p = equal_range(__x);
+005b27d6	-         size_type __n = distance(__p.first, __p.second);
+005b27d6	-         erase(__p.first, __p.second);
+005b27d6	-         return __n;
+005b27d6	- typedef NUISystem::CComponent* _TreeKey;
+005b27d6	- typedef pair<NUISystem::CComponent* const, NUISystem::CList*> _TreeValue;
+005b27d6	- template _Rb_tree<_TreeKey, _TreeValue, _Select1st<_TreeValue>, less<_TreeKey> >::size_type
+005b27d6	-     _Rb_tree<_TreeKey, _TreeValue, _Select1st<_TreeValue>, less<_TreeKey> >::erase(const _TreeKey&);
+005b43a2	+ // Leaf: ?AddClothingToThing@CTCInventoryClothing@@QAEXJPAVCThing@@@Z
+005b43a2	- #pragma optimize("s", on)
+005b43a2	- struct CLongVector {                                           // STLport vector<long> (12 bytes)
+005b43a2	-     long* _M_start;
+005b43a2	-     long* _M_finish;
+005b43a2	-     long* _M_end_of_storage;
+005b43a2	-     CLongVector() : _M_start(0), _M_finish(0), _M_end_of_storage(0) { }
+005b43a2	-     ~CLongVector() { if (_M_start) free(_M_start); }
+005b43a2	-     void push_back_005bba94(const long& value);                         // 0x005BBA94
+005b43a2	- long* __fastcall FindLong(long* first, long* last, const long& value);   // 0x005BA7F9 (std::find)
+005b43a2	- struct SNode { long _M_color; SNode* _M_parent; SNode* _M_left; SNode* _M_right; long first; long second; };
+005b43a2	- SNode* __cdecl Successor(SNode* node);                         // 0x004292C0
+005b43a2	- struct CSuitPartMap {                                          // map<EClothingSuitPart, long> (12 bytes)
+005b43a2	-     SNode* _M_header; unsigned long _M_node_count; long _M_key_compare;
+005b43a2	-     SNode* begin() const { return _M_header->_M_left; }
+005b43a2	-     SNode* end() const { return _M_header; }
+005b43a2	- struct CDefBase {
+005b43a2	-     mutable long RefCount;                                     // +0x04
+005b43a2	- template<class T> class CDefPointer;
+005b43a2	- class CDefClassBase : public CDefBase { public:
+005b43a2	-     template <class T> bool GetSubDef(CDefPointer<const T>* out) const;   // GetSubDef<CHeroSuitDef> 0x005935C4 / <CAppearanceModifierDef> 0x0057FF92 (Ego_r / FableWin templates)
+005b43a2	- template<class T> class CDefPointer { public:
+005b43a2	-     T* Object;
+005b43a2	-     CDefPointer() : Object(0) { }
+005b43a2	-     FABLE_FORCEINLINE ~CDefPointer() { if (Object && --Object->RefCount == 0) Object->Destroy(); }
+005b43a2	-     T* operator->() const { return Object; }
+005b43a2	- // Layout: retail CAppearanceModifierDef (Ego_r.pdb - 8, the two 16-byte containers are 12 in retail).
+005b43a2	- class CAppearanceModifierDef : public CDefClassBase { public:
+005b43a2	-     unsigned char _pad08[0x44 - 0x08];
+005b43a2	-     bool IsRemoveable;                                         // +0x44
+005b43a2	-     unsigned char _pad45[0x4c - 0x45];
+005b43a2	-     long SuitPart;                                             // +0x4c
+005b43a2	- class CHeroSuitDef : public CDefClassBase { public:
+005b43a2	-     unsigned char _pad08[0x28 - 0x08];
+005b43a2	-     CSuitPartMap Parts;                                        // +0x28
+005b43a2	- class CThingBaseDef : public CDefClassBase { public: };
+005b43a2	- class CDefinitionManager { public:
+005b43a2	-     template <class T> bool GetDef(long index, CDefPointer<const T>* out) const;   // 0x0042AF3C GetDef<CThingBaseDef> (FableWin.pdb template)
+005b43a2	- class CGameDefinitionManager : public CDefinitionManager
+005b43a2	- void* FindDef_43a2_0();
+005b43a2	- void* FindDef_43a2_1();
+005b43a2	- void* FindDef_43a2_2();
+005b43a2	- #pragma auto_inline(off)
+005b43a2	- template <> __declspec(noinline) bool CDefClassBase::GetSubDef<CHeroSuitDef>(CDefPointer<const CHeroSuitDef>* out) const
+005b43a2	-     void* def = FindDef_43a2_0();
+005b43a2	-     if (!def)
+005b43a2	-         return false;
+005b43a2	-     *(void**)out = def;
+005b43a2	-     return true;
+005b43a2	- template <> __declspec(noinline) bool CDefClassBase::GetSubDef<CAppearanceModifierDef>(CDefPointer<const CAppearanceModifierDef>* out) const
+005b43a2	-     void* def = FindDef_43a2_1();
+005b43a2	-     if (!def)
+005b43a2	-         return false;
+005b43a2	-     *(void**)out = def;
+005b43a2	-     return true;
+005b43a2	- template <> __declspec(noinline) bool CDefinitionManager::GetDef<CThingBaseDef>(long index, CDefPointer<const CThingBaseDef>* out) const
+005b43a2	-     void* def = FindDef_43a2_2();
+005b43a2	-     if (!def)
+005b43a2	-         return false;
+005b43a2	-     *(void**)out = def;
+005b43a2	-     return true;
+005b43a2	- #pragma auto_inline(on)
+005b43a2	+ template<> void std::vector<EClothingSuitPart>::push_back(const EClothingSuitPart&);   // 0x005BBA94
+005b43a2	+ // std::find<EClothingSuitPart*, EClothingSuitPart> 0x005BA7F9, declared by FABLE_RETAIL_STLP_FIND
+005b43a2	+ // The definitions and their lookups come from the shared headers. The bodies of GetSubDef<CHeroSuitDef> 0x005935C4, GetSubDef<CAppearanceModifierDef>
+005b43a2	+ // 0x0057FF92 and GetDef<CThingBaseDef> 0x0042AF3C are the ones the landed 0x005B8743 has; Fable.exe calls all three out of line.
+005b43a2	+ // They stand here as specialisations because the function needs them in sight: with declarations alone it has 1,015 bytes. No keyword or pragma is
+005b43a2	+ // needed, VC7.1 calls them by itself.
+005b43a2	+ #pragma optimize("s", on)                                    // below the includes: the headers' own inline functions stay as their homes have them
+005b43a2	+ template <> bool CDefClassBase::GetSubDef<CHeroSuitDef>(CDefPointer<const CHeroSuitDef>* out) const
+005b43a2	+     const CSubDefInfo* info = GetPSubDefInfo(CHeroSuitDef::StatGetTypeName());
+005b43a2	+     if (info) {
+005b43a2	+         CDefPointer<const CDefClassBase> def = PDefManager->GetPDefFromGlobalIndex(info->DefIndex);
+005b43a2	+         out->SetDynamicCast(def);
+005b43a2	+         return true;
+005b43a2	+     return false;
+005b43a2	+ template <> bool CDefClassBase::GetSubDef<CAppearanceModifierDef>(CDefPointer<const CAppearanceModifierDef>* out) const
+005b43a2	+     const CSubDefInfo* info = GetPSubDefInfo(CAppearanceModifierDef::StatGetTypeName());
+005b43a2	+     if (info) {
+005b43a2	+         CDefPointer<const CDefClassBase> def = PDefManager->GetPDefFromGlobalIndex(info->DefIndex);
+005b43a2	+         out->SetDynamicCast(def);
+005b43a2	+         return true;
+005b43a2	+     return false;
+005b43a2	+ template <> bool CDefinitionManager::GetDef<CThingBaseDef>(long index, CDefPointer<const CThingBaseDef>* out) const
+005b43a2	+     if (index > 0) {
+005b43a2	+         CDefPointer<const CDefClassBase> def = GetPDefFromGlobalIndex(index);
+005b43a2	+         if (!def.IsNull()) {
+005b43a2	+             out->SetDynamicCast(def);
+005b43a2	+             return true;
+005b43a2	+     return false;
+005b43a2	- struct SClothingEntry { long SuitPart; NUISystem::CComponent* Component; };
+005b43a2	+ struct SClothingEntry { EClothingSuitPart SuitPart; NUISystem::CComponent* Component; };
+005b43a2	- enum ETCInterfaceType { };                                   // CTCBase interface type (values unused here)
+005b43a2	+ #pragma optimize("s", on)                                    // the opt-in above ends in the command line's mode
+005b43a2	- #pragma auto_inline(off)
+005b43a2	- #pragma auto_inline(on)
+005b43a2	-             CLongVector keptParts;
+005b43a2	+             std::vector<EClothingSuitPart> keptParts;
+005b43a2	-                             keptParts.push_back_005bba94(wornModifier->SuitPart);
+005b43a2	+                             keptParts.push_back(wornModifier->SuitPart);
+005b43a2	-             for (SNode* part = suitDef->Parts.begin(); part != suitDef->Parts.end(); part = Successor(part)) {
+005b43a2	+             for (std::map<EClothingSuitPart, long>::const_iterator part = suitDef->SuitParts.begin(); part != suitDef->SuitParts.end(); ++part) {
+005b43a2	-                     if (FindLong(keptParts._M_start, keptParts._M_finish, part->first) == keptParts._M_finish)
+005b43a2	+                     EClothingSuitPart* kept = std::find(keptParts.begin(), keptParts.end(), part->first);
+005b43a2	+                     if (kept == keptParts.end())
+005b43a2	-             long suitPart = 0;
+005b43a2	+             EClothingSuitPart suitPart = (EClothingSuitPart)0;
+005b43a2	-             if (ParentThing == thing && clothing.Object && !clothing->IsRemoveable) {
+005b43a2	+             if (ParentThing == thing && !clothing.IsNull() && !clothing->IsRemoveable) {
+005ba7f9	- #pragma optimize("s",on)
+005ba7f9	+ // std::find(EClothingSuitPart* first, EClothingSuitPart* last, const EClothingSuitPart& value) -- STLport 4.6 _algobase.h: forward to __find with the iterator category
+005ba7f9	+ // Leaf: ??$find@PAW4EClothingSuitPart@@W41@@std@@YIPAW4EClothingSuitPart@@PAW41@0ABW41@@Z
+005ba7f9	+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x005BA7F9, __fastcall, `ret 4`; size-optimised unit.
+005ba7f9	+ // Identity: called by CTCInventoryClothing::AddClothingToThing 0x005B43A2 for its vector of kept parts; its one callee is __find 0x005BA30D for this pointer.
+005ba7f9	+ // Inline-budget: none. FABLE_RETAIL_STLP_FIND_NOINLINE_BODY_FORWARDER only brings STLport's two bodies into sight. Its __declspec(noinline) does nothing
+005ba7f9	+ //    here: VC7.1 calls __find by itself, and the object is the same without the keyword.
+005ba7f9	+ #pragma optimize("s", on)
+005ba7f9	+ template EClothingSuitPart* FABLE_FASTCALL std::find<EClothingSuitPart*, EClothingSuitPart>(EClothingSuitPart*, EClothingSuitPart*, const EClothingSuitPart&);
+005ba7f9	- struct AllocT {
+005ba7f9	-     EWeaponClass* construct_005ba30d(EWeaponClass* p, char* local);
+005ba7f9	- EWeaponClass* __fastcall _Umove_EWeaponClass(AllocT* self, int edx_unused, EWeaponClass* p)
+005ba7f9	-     char local;
+005ba7f9	-     return self->construct_005ba30d(p, &local);
+005ba9f9	- // Distance(const SIterator&, const SIterator&) -- count the __cdecl successor steps @ 0x004292C0 from first to last (size TU)
+005ba9f9	- // Retail: Fable.exe (TLC, VC7.1) function @ 0x005BA9F9, oracle length 35 bytes.
+005ba9f9	- // Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane (Wine + DDK
+005ba9f9	- //        13.10.4035 cl.exe); generated for a repeated body shape, see the batch README.
+005ba9f9	- //
+005ba9f9	- // Retail bytes:  mov eax,[first] ; mov ecx,[last] ; mov eax,[eax] ; push esi ; mov esi,[ecx] ; push edi ; xor edi,edi ; jmp T ; L: push eax ; call Successor ; pop ecx ; inc edi ; T: cmp eax,esi ; jne L ; mov eax,edi ; pop edi ; pop esi ; ret
+005ba9f9	- // Bidirectional-iterator distance for a tree: both iterators' nodes are loaded first, the end
+005ba9f9	- // node cached, and the loop advances through the __cdecl successor helper @ 0x004292C0, counting
+005ba9f9	- // after each step; the size TU cleans the argument with `pop ecx`. The manifest label is
+005ba9f9	- // propagated; names are descriptive. One of 8 bodies of this shape.
+005ba9f9	- #pragma optimize("s", on)
+005ba9f9	+ // std::__distance(const _Rb_tree_iterator<..>& first, const _Rb_tree_iterator<..>& last, const input_iterator_tag&) -- STLport 4.6 _iterator_base.h over the
+005ba9f9	+ // iterator of set<EClothingSuitPart>: copy first, step it with _Rb_global<bool>::_M_increment until last, counting
+005ba9f9	+ // Leaf: ??$__distance@U?$_Rb_tree_iterator@W4EClothingSuitPart@@U?$_Nonconst_traits@W4EClothingSuitPart@@@std@@@std@@@std@@YAHABU?$_Rb_tree_iterator@W4EClothingSuitPart@@U?$_Nonconst_traits@W4EClothingSuitPart@@@std@@@0@0ABUinput_iterator_tag@0@@Z
+005ba9f9	+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x005BA9F9, 35 bytes, __cdecl; size-optimised unit.
+005ba9f9	+ // Identity: called by _Rb_tree::erase(const key_type&) 0x005BBB34 of that container, which binds this name, and by distance() 0x005BAEAC.
+005ba9f9	+ // Callee: _Rb_global<bool>::_M_increment 0x004292C0.
+005ba9f9	+ #pragma optimize("s", on)                                       // below the include: the header's own inline functions stay as their homes have them
+005ba9f9	+ typedef _Rb_tree_iterator<EClothingSuitPart, _Nonconst_traits<EClothingSuitPart > > _Iterator;
+005ba9f9	+ template ptrdiff_t __cdecl __distance<_Iterator>(const _Iterator&, const _Iterator&, const input_iterator_tag&);
+005ba9f9	- SNode* __cdecl Successor(SNode* node);      // 0x004292C0
+005ba9f9	- struct SIterator {
+005ba9f9	-     SNode* m_node;
+005ba9f9	- long __cdecl Distance_005ba9f9(const SIterator& first, const SIterator& last)
+005ba9f9	-     SNode* node = first.m_node;
+005ba9f9	-     SNode* end = last.m_node;
+005ba9f9	-     long n = 0;
+005ba9f9	-     while (node != end) {
+005ba9f9	-         node = Successor(node);
+005ba9f9	-         ++n;
+005ba9f9	-     return n;
+005baeac	- // CEngineSceneGrid::GetCellBoundingBox @ 005baeac
+005baeac	- // Thin forwarder: builds a 1-byte stack local and calls callee(a, b, &local),
+005baeac	- // returning the callee's result. Retail keeps the EBP frame and pushes the
+005baeac	- // argument stack slots directly (size-optimized codegen), so we disable
+005baeac	- // frame-pointer omission and select size optimization to reproduce it.
+005baeac	- // NF419 (2026-11-25): no `#pragma optimize("y", off)`: this row's object is byte-identical without it (size mode keeps the
+005baeac	- //   leaf's frame; T3 nf416 audit).
+005baeac	- #pragma optimize("s", on)
+005baeac	+ // std::distance(const _Rb_tree_iterator<..>& first, const _Rb_tree_iterator<..>& last) -- STLport 4.6 _iterator_base.h over the iterator of
+005baeac	+ // set<EClothingSuitPart>: forward to __distance with an input_iterator_tag
+005baeac	+ // Leaf: ??$distance@U?$_Rb_tree_iterator@W4EClothingSuitPart@@U?$_Nonconst_traits@W4EClothingSuitPart@@@std@@@std@@@std@@YAHABU?$_Rb_tree_iterator@W4EClothingSuitPart@@U?$_Nonconst_traits@W4EClothingSuitPart@@@std@@@0@0@Z
+005baeac	+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x005BAEAC, 24 bytes, __cdecl; size-optimised unit; nothing in Fable.exe refers to it.
+005baeac	+ // Identity: its one callee is __distance 0x005BA9F9, whose other caller is _Rb_tree::erase(const key_type&) 0x005BBB34 of that container.
+005baeac	+ #pragma optimize("s", on)                                       // below the include: the header's own inline functions stay as their homes have them
+005baeac	+ typedef _Rb_tree_iterator<EClothingSuitPart, _Nonconst_traits<EClothingSuitPart > > _Iterator;
+005baeac	+ template ptrdiff_t distance<_Iterator>(const _Iterator&, const _Iterator&);
+005baeac	- extern "C" char __cdecl GetCellBoundingBox_callee_005ba9f9(unsigned long a, unsigned long b, void* out);
+005baeac	- char GetCellBoundingBox(unsigned long a, unsigned long b)
+005baeac	-     char local;
+005baeac	-     return GetCellBoundingBox_callee_005ba9f9(a, b, &local);
+005bbb34	- // std::_Rb_tree::erase(const key_type& __x) -- (set<EClothingSuitPart>) STLport erase by key: count the equal_range with distance, erase that range, return the count
+005bbb34	- // Leaf: ?erase@?$_Rb_tree@
+005bbb34	- // Retail: Fable.exe (TLC, VC7.1) function @ 0x005BBB34, 73 bytes (size-optimised TU, ebp frame), thiscall, `ret 4`.
+005bbb34	- // Identity: std::_Rb_tree<...>::erase(const key_type&) of set<EClothingSuitPart> -- proven; evidence: it calls this tree's own equal_range
+005bbb34	- //   0x005BB5C5 and erase(iterator, iterator) 0x005BB102 (landed G014 row of this chunk; the local suit-part set of CTCInventoryClothing::GetCurrentTotalArmorValue), whose tree type carries the member evidence (NOTES of those rows).
+005bbb34	- //   Family G053 (7 tree erase-by-key bodies; the catalogue's "_global::BinarySearch_LowerBound" is a propagated / descriptive label).
+005bbb34	- // Callees: equal_range(k) 0x005BB5C5 (pair returned through the hidden pointer), __distance(first, last, const
+005bbb34	- //   input_iterator_tag&) 0x005BA9F9 (cdecl, out of line in this size-optimised TU), erase(iterator, iterator) 0x005BB102.
+005bbb34	- // Shape: STLport 4.6 _tree.h verbatim; the bidirectional tag temporary lives in a byte of the dead key argument slot (it
+005bbb34	- //   has a user constructor, so nothing is stored), and the caller pops only 8 bytes of the distance call and reuses the
+005bbb34	- //   third slot for the first by-value iterator argument of erase(first, last) (the iterator's user copy constructor).
+005bbb34	- #pragma optimize("s", on)
+005bbb34	- enum EClothingSuitPart { CLOTHING_SUIT_PART_0 };
+005bbb34	- template <class _Tp> class allocator {
+005bbb34	-     allocator() { }
+005bbb34	- template <class _Value, class _Tp, class _MaybeReboundAlloc>
+005bbb34	- class _STLP_alloc_proxy : public _MaybeReboundAlloc {
+005bbb34	-     _Value _M_data;
+005bbb34	- template <class _T1, class _T2> struct pair {
+005bbb34	-     _T1 first;
+005bbb34	-     _T2 second;
+005bbb34	-     pair(const _T1& __a, const _T2& __b) : first(__a), second(__b) { }
+005bbb34	- template <class _Tp> struct less { };
+005bbb34	- template <class _Pair> struct _Select1st { };
+005bbb34	- template <class _Tp> struct _Identity { };
+005bbb34	- template <class _Tp> struct _Nonconst_traits { };
+005bbb34	- struct input_iterator_tag { input_iterator_tag() { } };
+005bbb34	- struct forward_iterator_tag : public input_iterator_tag { forward_iterator_tag() { } };
+005bbb34	- struct bidirectional_iterator_tag : public forward_iterator_tag { bidirectional_iterator_tag() { } };
+005bbb34	- template <class _Iterator> struct iterator_traits {
+005bbb34	-     typedef typename _Iterator::iterator_category iterator_category;
+005bbb34	-     typedef typename _Iterator::difference_type difference_type;
+005bbb34	- template <class _InputIterator>
+005bbb34	- inline typename iterator_traits<_InputIterator>::difference_type __cdecl
+005bbb34	- __distance(const _InputIterator& __first, const _InputIterator& __last, const input_iterator_tag&)
+005bbb34	-     typename iterator_traits<_InputIterator>::difference_type __n = 0;
+005bbb34	-     _InputIterator __it(__first);
+005bbb34	-     while (__it != __last) {
+005bbb34	-         ++__it; ++__n;
+005bbb34	-     return __n;
+005bbb34	- template <class _InputIterator>
+005bbb34	- inline typename iterator_traits<_InputIterator>::difference_type __cdecl
+005bbb34	- distance(const _InputIterator& __first, const _InputIterator& __last)
+005bbb34	-     return __distance(__first, __last, typename iterator_traits<_InputIterator>::iterator_category());
+005bbb34	+ // std::_Rb_tree::erase(const key_type& key) of set<EClothingSuitPart> -- STLport 4.6 _tree.h: count the equal_range with distance, erase it, return the count
+005bbb34	+ // Leaf: ?erase@?$_Rb_tree@W4EClothingSuitPart@@W41@U?$_Identity@W4EClothingSuitPart@@@std@@U?$less@W4EClothingSuitPart@@@3@V?$allocator@W4EClothingSuitPart@@@3@@std@@QAEIABW4EClothingSuitPart@@@Z
+005bbb34	+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x005BBB34, 73 bytes, thiscall, `ret 4`; size-optimised unit with a frame pointer.
+005bbb34	+ // Identity: it calls equal_range 0x005BB5C5 and erase(iterator, iterator) 0x005BB102 of this container.
+005bbb34	+ // Callees: those two and __distance 0x005BA9F9, __cdecl, whose body the object holds too.
+005bbb34	+ #pragma optimize("s", on)                                       // below the include: the header's own inline functions stay as their homes have them
+005bbb34	+ template size_t std::_Rb_tree<EClothingSuitPart, EClothingSuitPart, std::_Identity<EClothingSuitPart >, std::less<EClothingSuitPart>, std::allocator<EClothingSuitPart > >::erase(const EClothingSuitPart&);
+005bbb34	- struct _Rb_tree_node_base {
+005bbb34	-     typedef _Rb_tree_node_base* _Base_ptr;
+005bbb34	-     bool      _M_color;
+005bbb34	-     _Base_ptr _M_parent;
+005bbb34	-     _Base_ptr _M_left;
+005bbb34	-     _Base_ptr _M_right;
+005bbb34	- template <class _Value> struct _Rb_tree_node : public _Rb_tree_node_base {
+005bbb34	-     _Value _M_value_field;
+005bbb34	- template <class _Dummy> class _Rb_global {
+005bbb34	-     typedef _Rb_tree_node_base* _Base_ptr;
+005bbb34	-     static _Base_ptr __cdecl _M_increment(_Base_ptr);          // 0x004292C0
+005bbb34	- typedef _Rb_global<bool> _Rb_global_inst;
+005bbb34	- struct _Rb_tree_base_iterator {
+005bbb34	-     typedef _Rb_tree_node_base* _Base_ptr;
+005bbb34	-     typedef bidirectional_iterator_tag iterator_category;
+005bbb34	-     typedef int difference_type;
+005bbb34	-     _Base_ptr _M_node;
+005bbb34	-     bool operator==(const _Rb_tree_base_iterator& __y) const { return _M_node == __y._M_node; }
+005bbb34	-     bool operator!=(const _Rb_tree_base_iterator& __y) const { return _M_node != __y._M_node; }
+005bbb34	- template <class _Value, class _Traits> struct _Rb_tree_iterator : public _Rb_tree_base_iterator {
+005bbb34	-     typedef _Rb_tree_iterator<_Value, _Traits> _Self;
+005bbb34	-     _Rb_tree_iterator() { _M_node = 0; }
+005bbb34	-     _Rb_tree_iterator(_Base_ptr __x) { _M_node = __x; }
+005bbb34	-     _Rb_tree_iterator(const _Self& __it) { _M_node = __it._M_node; }
+005bbb34	-     _Self& operator++() { _M_node = _Rb_global_inst::_M_increment(_M_node); return *this; }
+005bbb34	- template <class _Tp, class _Alloc> class _Rb_tree_base {
+005bbb34	-     typedef _Rb_tree_node<_Tp> _Node;
+005bbb34	-     _STLP_alloc_proxy<_Node*, _Node, allocator<_Node> > _M_header;
+005bbb34	- template <class _Key, class _Value, class _KeyOfValue, class _Compare, class _Alloc = allocator<_Value> >
+005bbb34	- class _Rb_tree : public _Rb_tree_base<_Value, _Alloc> {
+005bbb34	-     typedef _Key key_type;
+005bbb34	-     typedef unsigned int size_type;
+005bbb34	-     typedef _Rb_tree_iterator<_Value, _Nonconst_traits<_Value> > iterator;
+005bbb34	-     unsigned int _M_node_count;
+005bbb34	-     _Compare _M_key_compare;
+005bbb34	-     pair<iterator, iterator> equal_range(const key_type& __x);   // 0x005BB5C5 (own COMDAT)
+005bbb34	-     void erase(iterator __first, iterator __last);              // 0x005BB102 (own COMDAT)
+005bbb34	-     size_type erase(const key_type& __x)
+005bbb34	-         pair<iterator, iterator> __p = equal_range(__x);
+005bbb34	-         size_type __n = distance(__p.first, __p.second);
+005bbb34	-         erase(__p.first, __p.second);
+005bbb34	-         return __n;
+005bbb34	- typedef EClothingSuitPart _TreeKey;
+005bbb34	- typedef EClothingSuitPart _TreeValue;
+005bbb34	- template _Rb_tree<_TreeKey, _TreeValue, _Identity<_TreeValue>, less<_TreeKey> >::size_type
+005bbb34	-     _Rb_tree<_TreeKey, _TreeValue, _Identity<_TreeValue>, less<_TreeKey> >::erase(const _TreeKey&);
+005cbe5d	- // Distance(const SIterator&, const SIterator&) -- count the __cdecl successor steps @ 0x004292C0 from first to last (size TU)
+005cbe5d	- // Retail: Fable.exe (TLC, VC7.1) function @ 0x005CBE5D, oracle length 35 bytes.
+005cbe5d	- // Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane (Wine + DDK
+005cbe5d	- //        13.10.4035 cl.exe); generated for a repeated body shape, see the batch README.
+005cbe5d	- //
+005cbe5d	- // Retail bytes:  mov eax,[first] ; mov ecx,[last] ; mov eax,[eax] ; push esi ; mov esi,[ecx] ; push edi ; xor edi,edi ; jmp T ; L: push eax ; call Successor ; pop ecx ; inc edi ; T: cmp eax,esi ; jne L ; mov eax,edi ; pop edi ; pop esi ; ret
+005cbe5d	- // Bidirectional-iterator distance for a tree: both iterators' nodes are loaded first, the end
+005cbe5d	- // node cached, and the loop advances through the __cdecl successor helper @ 0x004292C0, counting
+005cbe5d	- // after each step; the size TU cleans the argument with `pop ecx`. The manifest label is
+005cbe5d	- // propagated; names are descriptive. One of 8 bodies of this shape.
+005cbe5d	- #pragma optimize("s", on)
+005cbe5d	+ // std::__distance(const _Rb_tree_iterator<..>& first, const _Rb_tree_iterator<..>& last, const input_iterator_tag&) -- STLport 4.6 _iterator_base.h over the
+005cbe5d	+ // iterator of map<NUISystem::CComponent*, long>: copy first, step it with _Rb_global<bool>::_M_increment until last, counting
+005cbe5d	+ // Leaf: ??$__distance@U?$_Rb_tree_iterator@U?$pair@QAVCComponent@NUISystem@@J@std@@U?$_Nonconst_traits@U?$pair@QAVCComponent@NUISystem@@J@std@@@2@@std@@@std@@YAHABU?$_Rb_tree_iterator@U?$pair@QAVCComponent@NUISystem@@J@std@@U?$_Nonconst_traits@U?$pair@QAVCComponent@NUISystem@@J@std@@@2@@0@0ABUinput_iterator_tag@0@@Z
+005cbe5d	+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x005CBE5D, 35 bytes, __cdecl; size-optimised unit.
+005cbe5d	+ // Identity: called by _Rb_tree::erase(const key_type&) 0x005CC31B of that container, which binds this name, and by distance() 0x005CBFC1.
+005cbe5d	+ // Callee: _Rb_global<bool>::_M_increment 0x004292C0.
+005cbe5d	+ #pragma optimize("s", on)                                       // below the include: the header's own inline functions stay as their homes have them
+005cbe5d	+ namespace NUISystem { class CComponent; }
+005cbe5d	+ typedef _Rb_tree_iterator<pair<NUISystem::CComponent* const, long>, _Nonconst_traits<pair<NUISystem::CComponent* const, long> > > _Iterator;
+005cbe5d	+ template ptrdiff_t __cdecl __distance<_Iterator>(const _Iterator&, const _Iterator&, const input_iterator_tag&);
+005cbe5d	- SNode* __cdecl Successor(SNode* node);      // 0x004292C0
+005cbe5d	- struct SIterator {
+005cbe5d	-     SNode* m_node;
+005cbe5d	- long __cdecl Distance_005cbe5d(const SIterator& first, const SIterator& last)
+005cbe5d	-     SNode* node = first.m_node;
+005cbe5d	-     SNode* end = last.m_node;
+005cbe5d	-     long n = 0;
+005cbe5d	-     while (node != end) {
+005cbe5d	-         node = Successor(node);
+005cbe5d	-         ++n;
+005cbe5d	-     return n;
+005cbfc1	- #pragma optimize("s",on)
+005cbfc1	- // CEngineSceneGrid::GetCellBoundingBox  retail 005b1975 (24 bytes)
+005cbfc1	- // EBP frame, one local bool, forward to __cdecl helper(a,b,&local),
+005cbfc1	- // add esp,0xc (helper cleans its 3 args), leave; ret (bare -> caller-clean).
+005cbfc1	+ // std::distance(const _Rb_tree_iterator<..>& first, const _Rb_tree_iterator<..>& last) -- STLport 4.6 _iterator_base.h over the iterator of
+005cbfc1	+ // map<NUISystem::CComponent*, long>: forward to __distance with an input_iterator_tag
+005cbfc1	+ // Leaf: ??$distance@U?$_Rb_tree_iterator@U?$pair@QAVCComponent@NUISystem@@J@std@@U?$_Nonconst_traits@U?$pair@QAVCComponent@NUISystem@@J@std@@@2@@std@@@std@@YAHABU?$_Rb_tree_iterator@U?$pair@QAVCComponent@NUISystem@@J@std@@U?$_Nonconst_traits@U?$pair@QAVCComponent@NUISystem@@J@std@@@2@@0@0@Z
+005cbfc1	+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x005CBFC1, 24 bytes, __cdecl; size-optimised unit; nothing in Fable.exe refers to it.
+005cbfc1	+ // Identity: its one callee is __distance 0x005CBE5D, whose other caller is _Rb_tree::erase(const key_type&) 0x005CC31B of that container.
+005cbfc1	+ #pragma optimize("s", on)                                       // below the include: the header's own inline functions stay as their homes have them
+005cbfc1	+ namespace NUISystem { class CComponent; }
+005cbfc1	+ typedef _Rb_tree_iterator<pair<NUISystem::CComponent* const, long>, _Nonconst_traits<pair<NUISystem::CComponent* const, long> > > _Iterator;
+005cbfc1	+ template ptrdiff_t distance<_Iterator>(const _Iterator&, const _Iterator&);
+005cbfc1	- extern "C" char __cdecl helper_5b155a_005cbe5d(unsigned long a, unsigned long b, char* out);
+005cbfc1	- char __cdecl GetCellBoundingBox(unsigned long a, unsigned long b)
+005cbfc1	-     char r;
+005cbfc1	-     return helper_5b155a_005cbe5d(a, b, &r);
+005cc31b	- // std::_Rb_tree::erase(const key_type& __x) -- (map<NUISystem::CComponent*, long>) STLport erase by key: count the equal_range with distance, erase that range, return the count
+005cc31b	- // Leaf: ?erase@?$_Rb_tree@
+005cc31b	- // Retail: Fable.exe (TLC, VC7.1) function @ 0x005CC31B, 73 bytes (size-optimised TU, ebp frame), thiscall, `ret 4`.
+005cc31b	- // Identity: std::_Rb_tree<...>::erase(const key_type&) of map<NUISystem::CComponent*, long> -- proven; evidence: it calls this tree's own equal_range
+005cc31b	- //   0x005CC2D6 and erase(iterator, iterator) 0x005CC292 (landed row of this chunk), whose tree type carries the member evidence (NOTES of those rows).
+005cc31b	- //   Family G053 (7 tree erase-by-key bodies; the catalogue's "_global::CompareDataOffset_CountAndErase" is a propagated / descriptive label).
+005cc31b	- // Callees: equal_range(k) 0x005CC2D6 (pair returned through the hidden pointer), __distance(first, last, const
+005cc31b	- //   input_iterator_tag&) 0x005CBE5D (cdecl, out of line in this size-optimised TU), erase(iterator, iterator) 0x005CC292.
+005cc31b	- // Shape: STLport 4.6 _tree.h verbatim; the bidirectional tag temporary lives in a byte of the dead key argument slot (it
+005cc31b	- //   has a user constructor, so nothing is stored), and the caller pops only 8 bytes of the distance call and reuses the
+005cc31b	- //   third slot for the first by-value iterator argument of erase(first, last) (the iterator's user copy constructor).
+005cc31b	- #pragma optimize("s", on)
+005cc31b	- namespace NUISystem { class CComponent; class CList; }
+005cc31b	- template <class _Tp> class allocator {
+005cc31b	-     allocator() { }
+005cc31b	- template <class _Value, class _Tp, class _MaybeReboundAlloc>
+005cc31b	- class _STLP_alloc_proxy : public _MaybeReboundAlloc {
+005cc31b	-     _Value _M_data;
+005cc31b	- template <class _T1, class _T2> struct pair {
+005cc31b	-     _T1 first;
+005cc31b	-     _T2 second;
+005cc31b	-     pair(const _T1& __a, const _T2& __b) : first(__a), second(__b) { }
+005cc31b	- template <class _Tp> struct less { };
+005cc31b	- template <class _Pair> struct _Select1st { };
+005cc31b	- template <class _Tp> struct _Identity { };
+005cc31b	- template <class _Tp> struct _Nonconst_traits { };
+005cc31b	- struct input_iterator_tag { input_iterator_tag() { } };
+005cc31b	- struct forward_iterator_tag : public input_iterator_tag { forward_iterator_tag() { } };
+005cc31b	- struct bidirectional_iterator_tag : public forward_iterator_tag { bidirectional_iterator_tag() { } };
+005cc31b	- template <class _Iterator> struct iterator_traits {
+005cc31b	-     typedef typename _Iterator::iterator_category iterator_category;
+005cc31b	-     typedef typename _Iterator::difference_type difference_type;
+005cc31b	- template <class _InputIterator>
+005cc31b	- inline typename iterator_traits<_InputIterator>::difference_type __cdecl
+005cc31b	- __distance(const _InputIterator& __first, const _InputIterator& __last, const input_iterator_tag&)
+005cc31b	-     typename iterator_traits<_InputIterator>::difference_type __n = 0;
+005cc31b	-     _InputIterator __it(__first);
+005cc31b	-     while (__it != __last) {
+005cc31b	-         ++__it; ++__n;
+005cc31b	-     return __n;
+005cc31b	- template <class _InputIterator>
+005cc31b	- inline typename iterator_traits<_InputIterator>::difference_type __cdecl
+005cc31b	- distance(const _InputIterator& __first, const _InputIterator& __last)
+005cc31b	-     return __distance(__first, __last, typename iterator_traits<_InputIterator>::iterator_category());
+005cc31b	+ // std::_Rb_tree::erase(const key_type& key) of map<NUISystem::CComponent*, long> -- STLport 4.6 _tree.h: count the equal_range with distance, erase it, return the count
+005cc31b	+ // Leaf: ?erase@?$_Rb_tree@PAVCComponent@NUISystem@@U?$pair@QAVCComponent@NUISystem@@J@std@@U?$_Select1st@U?$pair@QAVCComponent@NUISystem@@J@std@@@4@U?$less@PAVCComponent@NUISystem@@@4@V?$allocator@U?$pair@QAVCComponent@NUISystem@@J@std@@@4@@std@@QAEIABQAVCComponent@NUISystem@@@Z
+005cc31b	+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x005CC31B, 73 bytes, thiscall, `ret 4`; size-optimised unit with a frame pointer.
+005cc31b	+ // Identity: it calls equal_range 0x005CC2D6 and erase(iterator, iterator) 0x005CC292 of this container.
+005cc31b	+ // Callees: those two and __distance 0x005CBE5D, __cdecl, whose body the object holds too.
+005cc31b	+ namespace NUISystem { class CComponent; }
+005cc31b	+ #pragma optimize("s", on)                                       // below the include: the header's own inline functions stay as their homes have them
+005cc31b	+ template size_t std::_Rb_tree<NUISystem::CComponent*, std::pair<NUISystem::CComponent* const, long>, std::_Select1st<std::pair<NUISystem::CComponent* const, long> >, std::less<NUISystem::CComponent*>, std::allocator<std::pair<NUISystem::CComponent* const, long> > >::erase(NUISystem::CComponent* const&);
+005cc31b	- struct _Rb_tree_node_base {
+005cc31b	-     typedef _Rb_tree_node_base* _Base_ptr;
+005cc31b	-     bool      _M_color;
+005cc31b	-     _Base_ptr _M_parent;
+005cc31b	-     _Base_ptr _M_left;
+005cc31b	-     _Base_ptr _M_right;
+005cc31b	- template <class _Value> struct _Rb_tree_node : public _Rb_tree_node_base {
+005cc31b	-     _Value _M_value_field;
+005cc31b	- template <class _Dummy> class _Rb_global {
+005cc31b	-     typedef _Rb_tree_node_base* _Base_ptr;
+005cc31b	-     static _Base_ptr __cdecl _M_increment(_Base_ptr);          // 0x004292C0
+005cc31b	- typedef _Rb_global<bool> _Rb_global_inst;
+005cc31b	- struct _Rb_tree_base_iterator {
+005cc31b	-     typedef _Rb_tree_node_base* _Base_ptr;
+005cc31b	-     typedef bidirectional_iterator_tag iterator_category;
+005cc31b	-     typedef int difference_type;
+005cc31b	-     _Base_ptr _M_node;
+005cc31b	-     bool operator==(const _Rb_tree_base_iterator& __y) const { return _M_node == __y._M_node; }
+005cc31b	-     bool operator!=(const _Rb_tree_base_iterator& __y) const { return _M_node != __y._M_node; }
+005cc31b	- template <class _Value, class _Traits> struct _Rb_tree_iterator : public _Rb_tree_base_iterator {
+005cc31b	-     typedef _Rb_tree_iterator<_Value, _Traits> _Self;
+005cc31b	-     _Rb_tree_iterator() { _M_node = 0; }
+005cc31b	-     _Rb_tree_iterator(_Base_ptr __x) { _M_node = __x; }
+005cc31b	-     _Rb_tree_iterator(const _Self& __it) { _M_node = __it._M_node; }
+005cc31b	-     _Self& operator++() { _M_node = _Rb_global_inst::_M_increment(_M_node); return *this; }
+005cc31b	- template <class _Tp, class _Alloc> class _Rb_tree_base {
+005cc31b	-     typedef _Rb_tree_node<_Tp> _Node;
+005cc31b	-     _STLP_alloc_proxy<_Node*, _Node, allocator<_Node> > _M_header;
+005cc31b	- template <class _Key, class _Value, class _KeyOfValue, class _Compare, class _Alloc = allocator<_Value> >
+005cc31b	- class _Rb_tree : public _Rb_tree_base<_Value, _Alloc> {
+005cc31b	-     typedef _Key key_type;
+005cc31b	-     typedef unsigned int size_type;
+005cc31b	-     typedef _Rb_tree_iterator<_Value, _Nonconst_traits<_Value> > iterator;
+005cc31b	-     unsigned int _M_node_count;
+005cc31b	-     _Compare _M_key_compare;
+005cc31b	-     pair<iterator, iterator> equal_range(const key_type& __x);   // 0x005CC2D6 (own COMDAT)
+005cc31b	-     void erase(iterator __first, iterator __last);              // 0x005CC292 (own COMDAT)
+005cc31b	-     size_type erase(const key_type& __x)
+005cc31b	-         pair<iterator, iterator> __p = equal_range(__x);
+005cc31b	-         size_type __n = distance(__p.first, __p.second);
+005cc31b	-         erase(__p.first, __p.second);
+005cc31b	-         return __n;
+005cc31b	- typedef NUISystem::CComponent* _TreeKey;
+005cc31b	- typedef pair<NUISystem::CComponent* const, long> _TreeValue;
+005cc31b	- template _Rb_tree<_TreeKey, _TreeValue, _Select1st<_TreeValue>, less<_TreeKey> >::size_type
+005cc31b	-     _Rb_tree<_TreeKey, _TreeValue, _Select1st<_TreeValue>, less<_TreeKey> >::erase(const _TreeKey&);
+005cd074	- // Respell (agent DEF45, 2026-12-07, the 0x005CD2FE destructor's vftable): the self moves to the Ego_r + FableWin public virtual spelling
+005cd074	- //   (the global class of engine/CTCInventoryStats.h): the row-local class leaves namespace NInventory and the method is declared virtual
+005cd074	- //   (the vptr takes the +0x00 word). Narrow: the leaf bytes and every other spelling are unchanged; it fails strict headers exactly as at HEAD.
+005cd074	- // Binder respelling (agentFAM13, FAM12 notes): the scope-end releases of the two local action pointers call 0x00429160, which is
+005cd074	- //   ?ReleaseData@?$CCountedPointer@VCAction@NUISystem@@@@QAEXXZ (FableWin.pdb; the destructor is the 5-byte jmp COMDAT 0x00429B72):
+005cd074	- //   per-TU opt-in FABLE_RETAIL_CCOUNTEDPOINTER_RELEASEDATA_DECL_ONLY (the inline destructor expands to the out-of-line ReleaseData).
+005cd074	- // Plan phase 5 (2026-11-05), CCountedPointer wave: the local CCountedPointer / count-block stand-ins replaced by the shared engine/CCountedPointer.h (Ego_r.pdb: CCountedPointer<T> Data +0x0 / Info +0x4; CCPPointerInfo RefCount +0x0 / DeleteFunc +0x4 / Data +0x8). Also: the local CCountedPointer members m_pObject->Data, m_pCount->Info are the header CCountedPointer's (same offsets).
+005cd074	- // Retail: Fable.exe (TLC, VC7.1) @ 0x005CD074, 562 bytes, `ret 4`. Frame-pointer size TU: optimize("s", on).
+005cd074	- // Callees: CManager::GetInstance @ 0x0041E5F2 (called once with the result dropped, then again for CreateComponent
+005cd074	- // @ 0x0041DB1D), CCharString @ 0x0099EBF0 / ~ @ 0x0099EAE0, the component's slot 3 (+0x0C, child by name; CCharString by value
+005cd074	- // built in its argument slot), operator new @ 0x00BFEA1A, NUISystem::CAction::CAction @ 0x0042BE50, CCountedPointer<CAction>
+005cd074	- // (CAction*) @ 0x0042AA29 and its dtor @ 0x00429160, the param list push_back(const T&) @ 0x0042B646, the inline
+005cd074	- // CActionParamState(long) ctor (vtable 0x012366EC, type 2), the component's slots 66 (+0x108) and 68 (+0x110).
+005cd074	- // Shape: a component converts to its CActionParam subobject at +0x18 with the null-checked `neg ; sbb ; and` adjust. The
+005cd074	- // push_back is the header's visible-but-noinline STLport body (it only reads the value), which lets VC7.1 put both param temporaries in the
+005cd074	- // dead topLevel argument slot ([ebp+8]) as retail does; with a declaration only they take the frame word at [ebp-8].
+005cd074	- // The first `if` arm calls AddSelectedAction on the experience entry, not on the personality entry (retail behaviour).
+005cd074	- // Layout: CAction is the landed 0x10-byte model (AddSoundAction 0x0056F615); slot names 66/68 are descriptive.
+005cd074	- // NF419 (2026-11-25): no `#pragma optimize("y", off)`: the leaf is byte- and relocation-identical without it (size mode keeps
+005cd074	- //   its frame); it only framed end-of-TU template and compiler-generated copies (each copy checked in the T3 nf416 audit).
+005cd074	+ // Retail: Fable.exe (TLC, VC7.1) @ 0x005CD074, 562 bytes, thiscall, `ret 4`; size-optimised unit with a frame pointer.
+005cd074	+ // Name: Ego_r.pdb and FableWin.pdb. All classes come from the shared headers; the two calls at +0x108 and +0x110 are CComponent::AddAction (slot 66) and
+005cd074	+ //   AddActionOnBack (slot 68).
+005cd074	+ // Callees: CManager::GetInstance 0x0041E5F2 (called once with the result dropped, then again for CreateComponent 0x0041DB1D), the constructor 0x0099EBF0
+005cd074	+ //   and destructor 0x0099EAE0 of CCharString, CComponent::FindChild (slot 3), operator new 0x00BFEA1A, the constructor of CAction 0x0042BE50,
+005cd074	+ //   CCountedPointer<CAction>(CAction*) 0x0042AA29 and ReleaseData 0x00429160, list<CActionParam*>::push_back 0x0042B646.
+005cd074	+ // The first `if` gives the action to the experience entry, not to the personality entry, as Fable.exe does.
+005cd074	- // NF104 (q4770, 2026-11-19): the param list is STLport std::list<NUISystem::CActionParam*> (stlport/fable_containers.h), its push_back
+005cd074	- //   0x0042B646 FableWin.pdb ?push_back@?$list@PAVCActionParam@NUISystem@@V?$allocator@PAVCActionParam@NUISystem@@@std@@@std@@QAEXABQAVCActionParam@NUISystem@@@Z
+005cd074	- //   (bound so by 50 landed callers); was the local CActionParamList stand-in with a same-TU noinline push_back. The header's
+005cd074	- //   PUSHBACK_NOINLINE + INSERT_OUTOFLINE opt-ins keep the STLport bodies visible but out of line (the effect the stand-in modelled).
+005cd074	- class CCharString { public:
+005cd074	-     void* PStringData;
+005cd074	-     CCharString(const char* text, long length = -1);   // 0x0099EBF0
+005cd074	-     CCharString(const CCharString& other);              // 0x0099EC30
+005cd074	-     ~CCharString();                                     // 0x0099EAE0
+005cd074	- class CActionParam { public:
+005cd074	-     long Type;                                          // +0x04
+005cd074	-     CActionParam(long type) : Type(type) {}
+005cd074	- struct CActionParamState : CActionParam {               // vtable 0x012366EC
+005cd074	-     long State;                                         // +0x08
+005cd074	-     CActionParamState(long state) : CActionParam(2), State(state) {}
+005cd074	- class CAction { public:                                        // retail 0x10 bytes
+005cd074	-     long             ActionType;                        // +0x00
+005cd074	-     std::list<CActionParam*> UIActionParams;            // +0x04 (push_back 0x0042B646)
+005cd074	-     void*            ThingActionParams;                 // +0x08
+005cd074	-     bool             Valid;                             // +0x0C
+005cd074	-     CAction();                                          // 0x0042BE50
+005cd074	- struct CComponentBase {
+005cd074	-     unsigned char _pad04[0x18 - 0x04];
+005cd074	- class CComponent : public CComponentBase, public CActionParam { public:      // the action-parameter subobject at +0x18
+005cd074	- class CManager { public:
+005cd074	-     CComponent* CreateComponent(const CCharString& definition, bool b);   // 0x0041DB1D
+005cd074	-     static CManager* __fastcall GetInstance();    // 0x0041E5F2
+005cd074	- class CTCInventoryStats { public:
+005cd074	-     screen->GetChild(CCharString("UI_MENU_ENTRY_EXPERIENCE"));
+005cd074	-     screen->GetChild(CCharString("UI_MENU_ENTRY_PERSONALITY"));
+005cd074	-     screen->GetChild(CCharString("UI_STATS_EXP_SCREEN"));
+005cd074	+     screen->FindChild(CCharString("UI_MENU_ENTRY_EXPERIENCE"));
+005cd074	+     screen->FindChild(CCharString("UI_MENU_ENTRY_PERSONALITY"));
+005cd074	+     screen->FindChild(CCharString("UI_STATS_EXP_SCREEN"));
+005cd074	-     action->ActionType = 3;
+005cd074	-     action->UIActionParams.push_back(topLevel->GetChild(CCharString("UI_TOP_LEVEL_MENU_SCREEN")));
+005cd074	+     action->ActionType = NUISystem::UI_ACTION_TYPE_CHANGESTATE;
+005cd074	+     action->UIActionParams.push_back(topLevel->FindChild(CCharString("UI_TOP_LEVEL_MENU_SCREEN")));
+005cd074	-     NUISystem::CComponent* top = topLevel->GetChild(CCharString("UI_TOP_LEVEL_MENU_SCREEN"));
+005cd074	+     NUISystem::CComponent* top = topLevel->FindChild(CCharString("UI_TOP_LEVEL_MENU_SCREEN"));
+005cd074	-         back->ActionType = 3;
+005cd074	+         back->ActionType = NUISystem::UI_ACTION_TYPE_CHANGESTATE;
+005cd074	-         NUISystem::CComponent* personality = screen->GetChild(CCharString("UI_MENU_ENTRY_PERSONALITY"));
+005cd074	-         NUISystem::CComponent* experience = screen->GetChild(CCharString("UI_MENU_ENTRY_EXPERIENCE"));
+005cd074	+         NUISystem::CComponent* personality = screen->FindChild(CCharString("UI_MENU_ENTRY_PERSONALITY"));
+005cd074	+         NUISystem::CComponent* experience = screen->FindChild(CCharString("UI_MENU_ENTRY_EXPERIENCE"));
+005cd074	-             personality->AddBackAction(back);
+005cd074	-             experience->AddSelectedAction(action);
+005cd074	+             personality->AddActionOnBack(back);
+005cd074	+             experience->AddAction(action);
+005cd074	-             experience->AddBackAction(back);
+005cd074	-             experience->AddSelectedAction(action);
+005cd074	+             experience->AddActionOnBack(back);
+005cd074	+             experience->AddAction(action);
+005d8218	- // Distance(const SIterator&, const SIterator&) -- count the __cdecl successor steps @ 0x004292C0 from first to last (size TU)
+005d8218	- // Retail: Fable.exe (TLC, VC7.1) function @ 0x005D8218, oracle length 35 bytes.
+005d8218	- // Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane (Wine + DDK
+005d8218	- //        13.10.4035 cl.exe); generated for a repeated body shape, see the batch README.
+005d8218	- //
+005d8218	- // Retail bytes:  mov eax,[first] ; mov ecx,[last] ; mov eax,[eax] ; push esi ; mov esi,[ecx] ; push edi ; xor edi,edi ; jmp T ; L: push eax ; call Successor ; pop ecx ; inc edi ; T: cmp eax,esi ; jne L ; mov eax,edi ; pop edi ; pop esi ; ret
+005d8218	- // Bidirectional-iterator distance for a tree: both iterators' nodes are loaded first, the end
+005d8218	- // node cached, and the loop advances through the __cdecl successor helper @ 0x004292C0, counting
+005d8218	- // after each step; the size TU cleans the argument with `pop ecx`. The manifest label is
+005d8218	- // propagated; names are descriptive. One of 8 bodies of this shape.
+005d8218	- #pragma optimize("s", on)
+005d8218	+ // std::__distance(const _Rb_tree_iterator<..>& first, const _Rb_tree_iterator<..>& last, const input_iterator_tag&) -- STLport 4.6 _iterator_base.h over the
+005d8218	+ // iterator of map<unsigned long, long>: copy first, step it with _Rb_global<bool>::_M_increment until last, counting
+005d8218	+ // Leaf: ??$__distance@U?$_Rb_tree_iterator@U?$pair@$$CBKJ@std@@U?$_Nonconst_traits@U?$pair@$$CBKJ@std@@@2@@std@@@std@@YAHABU?$_Rb_tree_iterator@U?$pair@$$CBKJ@std@@U?$_Nonconst_traits@U?$pair@$$CBKJ@std@@@2@@0@0ABUinput_iterator_tag@0@@Z
+005d8218	+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x005D8218, 35 bytes, __cdecl; size-optimised unit.
+005d8218	+ // Identity: called by _Rb_tree::erase(const key_type&) 0x005D8730 of that container, which binds this name, and by distance() 0x005D847A.
+005d8218	+ // Callee: _Rb_global<bool>::_M_increment 0x004292C0.
+005d8218	+ #pragma optimize("s", on)                                       // below the include: the header's own inline functions stay as their homes have them
+005d8218	+ typedef _Rb_tree_iterator<pair<const unsigned long, long>, _Nonconst_traits<pair<const unsigned long, long> > > _Iterator;
+005d8218	+ template ptrdiff_t __cdecl __distance<_Iterator>(const _Iterator&, const _Iterator&, const input_iterator_tag&);
+005d8218	- SNode* __cdecl Successor(SNode* node);      // 0x004292C0
+005d8218	- struct SIterator {
+005d8218	-     SNode* m_node;
+005d8218	- long __cdecl Distance_005d8218(const SIterator& first, const SIterator& last)
+005d8218	-     SNode* node = first.m_node;
+005d8218	-     SNode* end = last.m_node;
+005d8218	-     long n = 0;
+005d8218	-     while (node != end) {
+005d8218	-         node = Successor(node);
+005d8218	-         ++n;
+005d8218	-     return n;
+005d847a	- #pragma optimize("s",on)
+005d847a	- // CEngineSceneGrid::GetCellBoundingBox  retail 005b1975 (24 bytes)
+005d847a	- // EBP frame, one local bool, forward to __cdecl helper(a,b,&local),
+005d847a	- // add esp,0xc (helper cleans its 3 args), leave; ret (bare -> caller-clean).
+005d847a	+ // std::distance(const _Rb_tree_iterator<..>& first, const _Rb_tree_iterator<..>& last) -- STLport 4.6 _iterator_base.h over the iterator of
+005d847a	+ // map<unsigned long, long>: forward to __distance with an input_iterator_tag
+005d847a	+ // Leaf: ??$distance@U?$_Rb_tree_iterator@U?$pair@$$CBKJ@std@@U?$_Nonconst_traits@U?$pair@$$CBKJ@std@@@2@@std@@@std@@YAHABU?$_Rb_tree_iterator@U?$pair@$$CBKJ@std@@U?$_Nonconst_traits@U?$pair@$$CBKJ@std@@@2@@0@0@Z
+005d847a	+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x005D847A, 24 bytes, __cdecl; size-optimised unit; nothing in Fable.exe refers to it.
+005d847a	+ // Identity: its one callee is __distance 0x005D8218, whose other caller is _Rb_tree::erase(const key_type&) 0x005D8730 of that container.
+005d847a	+ #pragma optimize("s", on)                                       // below the include: the header's own inline functions stay as their homes have them
+005d847a	+ typedef _Rb_tree_iterator<pair<const unsigned long, long>, _Nonconst_traits<pair<const unsigned long, long> > > _Iterator;
+005d847a	+ template ptrdiff_t distance<_Iterator>(const _Iterator&, const _Iterator&);
+005d847a	- extern "C" char __cdecl helper_5b155a_005d8218(unsigned long a, unsigned long b, char* out);
+005d847a	- char __cdecl GetCellBoundingBox(unsigned long a, unsigned long b)
+005d847a	-     char r;
+005d847a	-     return helper_5b155a_005d8218(a, b, &r);
+005d8730	- // std::_Rb_tree::erase(const key_type& __x) -- (map<unsigned long, long>) STLport erase by key: count the equal_range with distance, erase that range, return the count
+005d8730	- // Leaf: ?erase@?$_Rb_tree@
+005d8730	- // Retail: Fable.exe (TLC, VC7.1) function @ 0x005D8730, 73 bytes (size-optimised TU, ebp frame), thiscall, `ret 4`.
+005d8730	- // Identity: std::_Rb_tree<...>::erase(const key_type&) of map<unsigned long, long> -- proven; evidence: it calls this tree's own equal_range
+005d8730	- //   0x005D8676 and erase(iterator, iterator) 0x005D8561 (landed row of this chunk; CVertexGroupBlock::GroupToIndexMap), whose tree type carries the member evidence (NOTES of those rows).
+005d8730	- //   Family G053 (7 tree erase-by-key bodies; the catalogue's "_global::CompareDataOffset_CountAndRemove" is a propagated / descriptive label).
+005d8730	- // Callees: equal_range(k) 0x005D8676 (pair returned through the hidden pointer), __distance(first, last, const
+005d8730	- //   input_iterator_tag&) 0x005D8218 (cdecl, out of line in this size-optimised TU), erase(iterator, iterator) 0x005D8561.
+005d8730	- // Shape: STLport 4.6 _tree.h verbatim; the bidirectional tag temporary lives in a byte of the dead key argument slot (it
+005d8730	- //   has a user constructor, so nothing is stored), and the caller pops only 8 bytes of the distance call and reuses the
+005d8730	- //   third slot for the first by-value iterator argument of erase(first, last) (the iterator's user copy constructor).
+005d8730	- #pragma optimize("s", on)
+005d8730	+ // std::_Rb_tree::erase(const key_type& key) of map<unsigned long, long> -- STLport 4.6 _tree.h: count the equal_range with distance, erase it, return the count
+005d8730	+ // Leaf: ?erase@?$_Rb_tree@KU?$pair@$$CBKJ@std@@U?$_Select1st@U?$pair@$$CBKJ@std@@@2@U?$less@K@2@V?$allocator@U?$pair@$$CBKJ@std@@@2@@std@@QAEIABK@Z
+005d8730	+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x005D8730, 73 bytes, thiscall, `ret 4`; size-optimised unit with a frame pointer.
+005d8730	+ // Identity: it calls equal_range 0x005D8676 and erase(iterator, iterator) 0x005D8561 of this container.
+005d8730	+ // Callees: those two and __distance 0x005D8218, __cdecl, whose body the object holds too.
+005d8730	+ #pragma optimize("s", on)                                       // below the include: the header's own inline functions stay as their homes have them
+005d8730	+ template size_t std::_Rb_tree<unsigned long, std::pair<const unsigned long, long>, std::_Select1st<std::pair<const unsigned long, long> >, std::less<unsigned long>, std::allocator<std::pair<const unsigned long, long> > >::erase(const unsigned long&);
+005d8730	- template <class _Tp> class allocator {
+005d8730	-     allocator() { }
+005d8730	- template <class _Value, class _Tp, class _MaybeReboundAlloc>
+005d8730	- class _STLP_alloc_proxy : public _MaybeReboundAlloc {
+005d8730	-     _Value _M_data;
+005d8730	- template <class _T1, class _T2> struct pair {
+005d8730	-     _T1 first;
+005d8730	-     _T2 second;
+005d8730	-     pair(const _T1& __a, const _T2& __b) : first(__a), second(__b) { }
+005d8730	- template <class _Tp> struct less { };
+005d8730	- template <class _Pair> struct _Select1st { };
+005d8730	- template <class _Tp> struct _Identity { };
+005d8730	- template <class _Tp> struct _Nonconst_traits { };
+005d8730	- struct input_iterator_tag { input_iterator_tag() { } };
+005d8730	- struct forward_iterator_tag : public input_iterator_tag { forward_iterator_tag() { } };
+005d8730	- struct bidirectional_iterator_tag : public forward_iterator_tag { bidirectional_iterator_tag() { } };
+005d8730	- template <class _Iterator> struct iterator_traits {
+005d8730	-     typedef typename _Iterator::iterator_category iterator_category;
+005d8730	-     typedef typename _Iterator::difference_type difference_type;
+005d8730	- template <class _InputIterator>
+005d8730	- inline typename iterator_traits<_InputIterator>::difference_type __cdecl
+005d8730	- __distance(const _InputIterator& __first, const _InputIterator& __last, const input_iterator_tag&)
+005d8730	-     typename iterator_traits<_InputIterator>::difference_type __n = 0;
+005d8730	-     _InputIterator __it(__first);
+005d8730	-     while (__it != __last) {
+005d8730	-         ++__it; ++__n;
+005d8730	-     return __n;
+005d8730	- template <class _InputIterator>
+005d8730	- inline typename iterator_traits<_InputIterator>::difference_type __cdecl
+005d8730	- distance(const _InputIterator& __first, const _InputIterator& __last)
+005d8730	-     return __distance(__first, __last, typename iterator_traits<_InputIterator>::iterator_category());
+005d8730	- struct _Rb_tree_node_base {
+005d8730	-     typedef _Rb_tree_node_base* _Base_ptr;
+005d8730	-     bool      _M_color;
+005d8730	-     _Base_ptr _M_parent;
+005d8730	-     _Base_ptr _M_left;
+005d8730	-     _Base_ptr _M_right;
+005d8730	- template <class _Value> struct _Rb_tree_node : public _Rb_tree_node_base {
+005d8730	-     _Value _M_value_field;
+005d8730	- template <class _Dummy> class _Rb_global {
+005d8730	-     typedef _Rb_tree_node_base* _Base_ptr;
+005d8730	-     static _Base_ptr __cdecl _M_increment(_Base_ptr);          // 0x004292C0
+005d8730	- typedef _Rb_global<bool> _Rb_global_inst;
+005d8730	- struct _Rb_tree_base_iterator {
+005d8730	-     typedef _Rb_tree_node_base* _Base_ptr;
+005d8730	-     typedef bidirectional_iterator_tag iterator_category;
+005d8730	-     typedef int difference_type;
+005d8730	-     _Base_ptr _M_node;
+005d8730	-     bool operator==(const _Rb_tree_base_iterator& __y) const { return _M_node == __y._M_node; }
+005d8730	-     bool operator!=(const _Rb_tree_base_iterator& __y) const { return _M_node != __y._M_node; }
+005d8730	- template <class _Value, class _Traits> struct _Rb_tree_iterator : public _Rb_tree_base_iterator {
+005d8730	-     typedef _Rb_tree_iterator<_Value, _Traits> _Self;
+005d8730	-     _Rb_tree_iterator() { _M_node = 0; }
+005d8730	-     _Rb_tree_iterator(_Base_ptr __x) { _M_node = __x; }
+005d8730	-     _Rb_tree_iterator(const _Self& __it) { _M_node = __it._M_node; }
+005d8730	-     _Self& operator++() { _M_node = _Rb_global_inst::_M_increment(_M_node); return *this; }
+005d8730	- template <class _Tp, class _Alloc> class _Rb_tree_base {
+005d8730	-     typedef _Rb_tree_node<_Tp> _Node;
+005d8730	-     _STLP_alloc_proxy<_Node*, _Node, allocator<_Node> > _M_header;
+005d8730	- template <class _Key, class _Value, class _KeyOfValue, class _Compare, class _Alloc = allocator<_Value> >
+005d8730	- class _Rb_tree : public _Rb_tree_base<_Value, _Alloc> {
+005d8730	-     typedef _Key key_type;
+005d8730	-     typedef unsigned int size_type;
+005d8730	-     typedef _Rb_tree_iterator<_Value, _Nonconst_traits<_Value> > iterator;
+005d8730	-     unsigned int _M_node_count;
+005d8730	-     _Compare _M_key_compare;
+005d8730	-     pair<iterator, iterator> equal_range(const key_type& __x);   // 0x005D8676 (own COMDAT)
+005d8730	-     void erase(iterator __first, iterator __last);              // 0x005D8561 (own COMDAT)
+005d8730	-     size_type erase(const key_type& __x)
+005d8730	-         pair<iterator, iterator> __p = equal_range(__x);
+005d8730	-         size_type __n = distance(__p.first, __p.second);
+005d8730	-         erase(__p.first, __p.second);
+005d8730	-         return __n;
+005d8730	- typedef unsigned long _TreeKey;
+005d8730	- typedef pair<const unsigned long, long> _TreeValue;
+005d8730	- template _Rb_tree<_TreeKey, _TreeValue, _Select1st<_TreeValue>, less<_TreeKey> >::size_type
+005d8730	-     _Rb_tree<_TreeKey, _TreeValue, _Select1st<_TreeValue>, less<_TreeKey> >::erase(const _TreeKey&);
+00755c60	- // Byte-exact reconstruction of _Cons_val at 0x004b8330
+00755c60	- // std::allocator<std::pair<CCharString const, std::pair<long,long> > >::_Cons_val
+00755c60	- // Copy-constructs pair<CCharString const, pair<long,long> > at *dst from *src.
+00755c60	+ // std::_Construct(pair<const CCharString, pair<long, long> >*, const pair<const CCharString, pair<long, long> >&) -- STLport 4.6 _construct.h: null-tested placement copy
+00755c60	+ // Leaf: ??$_Construct@U?$pair@$$CBVCCharString@@U?$pair@JJ@std@@@std@@U12@@std@@YIXPAU?$pair@$$CBVCCharString@@U?$pair@JJ@std@@@0@ABU10@@Z
+00755c60	+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x00755C60, __fastcall; nothing in Fable.exe refers to it.
+00755c60	+ // Name: descriptive by its place, among the functions of map<CCharString, pair<long, long> >; two names in the bytes: a CCharString and two words.
+00755c60	+ // Callee: CCharString::CCharString(const CCharString&) 0x0099EC30.
+00755c60	+ typedef std::pair<const CCharString, std::pair<long, long> > Value;
+00755c60	+ template void __fastcall std::_Construct(Value*, const Value&);
+00755c60	- inline void* operator new(unsigned int, void* p) { return p; }
+00755c60	- class CCharString { public:
+00755c60	-     char* p;                       // +0
+00755c60	-     CCharString(const CCharString&); // copy ctor -> retail 0x0099b720 (external)
+00755c60	- struct LongPair { long first; long second; };
+00755c60	- // pair<CCharString const, pair<long,long> >
+00755c60	- struct MyPair {
+00755c60	-     CCharString first;   // +0
+00755c60	-     LongPair    second;  // +4, +8
+00755c60	- // _Cons_val(allocator* [ecx unused], pair* dst, pair* src)
+00755c60	- // Retail codegen: ecx=dst(self), edx=src. Model as __fastcall(dst, src).
+00755c60	- void __fastcall pair_long_long_____Cons_val(MyPair* dst, MyPair* src)
+00755c60	-     if (dst) {
+00755c60	-         // placement copy-construct the CCharString member (thiscall: ecx=dst, push src)
+00755c60	-         new (dst) CCharString(src->first);
+00755c60	-         dst->second.first  = src->second.first;
+00755c60	-         dst->second.second = src->second.second;
+007ca500	+ // std::pair<CIntelligentPointer<CThingObject>, bool>::`scalar deleting destructor'(unsigned int)
+007ca500	+ // Leaf: ??_G?$pair@V?$CIntelligentPointer@VCThingObject@@@@_N@std@@QAEPAXI@Z
+007ca500	+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x007CA500, thiscall, `ret 4`; nothing in Fable.exe refers to it.
+007ca500	+ // Name: descriptive by its place, among the functions of list<pair<CIntelligentPointer<CThingObject>, bool> > (CTCHeroReceiveItems::Items). The element has no
+007ca500	+ //    deleting destructor of its own here: that one is virtual and stands in another unit.
+007ca500	+ // Callee: CBaseIntelligentPointer::~CBaseIntelligentPointer 0x00A01C10.
+007ca500	- class CLandscapeBackgroundPatch { public:
+007ca500	- // Leaf: ?CLandscapeBackgroundPatch_vector_deleting_destructor@@YIPAXPAVCLandscapeBackgroundPatch@@HI@Z
+007ca500	- // Plan phase 5 (2026-11-05), CIntelligentPointer wave: the local CBaseIntelligentPointer / CIntelligentPointer stand-ins replaced by the shared engine/CIntelligentPointer.h, retail (byte-packed) branch FABLE_RETAIL_CINTELLIGENTPOINTER (Ego_r.pdb: vptr +0x0, PData +0x4; ctor 0x00A01B10, dtor 0x00A01C10, GetPItem 0x00A01B50, SetPItem 0x00A01B90).
+007ca500	-     void* vftable;
+007ca500	+ typedef std::pair<CIntelligentPointer<CThingObject>, bool> Value;
+007ca500	+ namespace {
+007ca500	+ // Fidelity: scaffolding, not retail: makes the compiler emit the deleting destructor.
+007ca500	+ void DeleteObject(Value* object) { delete object; }
+007ca500	- void operator delete(void*);
+007ca500	- void* __fastcall CLandscapeBackgroundPatch_vector_deleting_destructor(CLandscapeBackgroundPatch* self, int edx_unused, unsigned int flags)
+007ca500	-     ((CBaseIntelligentPointer*)(self))->CBaseIntelligentPointer::~CBaseIntelligentPointer();
+007ca500	-     if (flags & 1)
+007ca500	-         operator delete(self);
+007ca500	-     return self;
+00c2d9b0	- // SSegment::~SSegment() -- implicit destructor of a segment-table entry: releases its +8 name string
+00c2d9b0	- // Leaf: ??1SSegment@@QAE@XZ
+00c2d9b0	- // Flags: none
+00c2d9b0	- // Retail: Fable.exe (TLC, VC7.1) @ 0x00C2D9B0, 8 bytes: `add ecx,8 ; jmp 0x00C0BA40` (thiscall tail call to CString::~CString).
+00c2d9b0	- // Identity: DESCRIPTIVE name (libpk has no PDB or RTTI; recorded in NOTES), the entry struct the landed CSegmentFile::OpenSegment
+00c2d9b0	- //   0x00C2D9C0 models as SSegment {m_first, m_count} (segment start and length, the table's Find result). Its +8 string is the
+00c2d9b0	- //   segment's name: CSegmentFile::~CSegmentFile 0x00C2DBE0 removes every entry its +0x80 segment table still yields and deletes it
+00c2d9b0	- //   with this destructor inlined (`lea ecx,[edi+8] ; call 0x00C0BA40 ; push edi ; call operator delete`, 0x00C2DC2C -- the only
+00c2d9b0	- //   `lea ecx,[reg+8]` call of 0x00C0BA40 in the image). Its other caller is the unreferenced scalar deleting destructor 0x00C2DCA0.
+00c2d9b0	- // Callee: CString::~CString 0x00C0BA40, the catalog and engine/CString.h spelling ??1CString@@QAE@XZ.
+00c2d9b0	- // Shape: a compiler-generated destructor; EmitSegmentDestructor below only makes the translation unit emit the implicit ??1, it is
+00c2d9b0	- //   not a retail function.
+00c2d9b0	- // Header: engine/CString.h (FABLE_RETAIL_CSTRING_BUILDERS).
+00c2d9b0	+ // CSegment::~CSegment() -- the implicit destructor: the name at +8, compiled where the unit uses it, with the bytes of Fable.exe
+00c2d9b0	+ // Leaf: ??1CSegment@@QAE@XZ
+00c2d9b0	+ // Flags: /EHsc
+00c2d9b0	+ // Unit: Option S thin row (owner ruling 2026-11-24) of 0x00C2DBE0, ~CSegmentFile, which deletes every CSegment of its list: it expands the delete, and its object holds this function too. No code of its own.
+00c2d9b0	+ // Retail: Fable.exe (TLC, VC7.1) @ 0x00C2D9B0; the callees are named by the unit.
+00c2d9b0	- struct SSegment {                               // a segment table entry
+00c2d9b0	-     unsigned long m_first;                      // +0x00 start offset
+00c2d9b0	-     unsigned long m_count;                      // +0x04 length
+00c2d9b0	-     CString       m_name;                       // +0x08 segment name
+00c2d9b0	- void EmitSegmentDestructor(SSegment* segment)   // emits the implicit ??1; not a retail function
+00c2d9b0	-     delete segment;
+00c2dca0	- class CLandscapeBackgroundPatch { public:
+00c2dca0	- // Leaf: ?CLandscapeBackgroundPatch_vector_deleting_destructor@@YIPAXPAVCLandscapeBackgroundPatch@@HI@Z
+00c2dca0	-     void* vftable;
+00c2dca0	+ // CSegment::`scalar deleting destructor'(unsigned int), compiled where the unit uses it, with the bytes of Fable.exe
+00c2dca0	+ // Leaf: ??_GCSegment@@QAEPAXI@Z
+00c2dca0	+ // Flags: /EHsc
+00c2dca0	+ // Unit: Option S thin row (owner ruling 2026-11-24) of 0x00C2DBE0, ~CSegmentFile, which deletes every CSegment of its list: it expands the delete, and its object holds this function too. No code of its own.
+00c2dca0	+ // Retail: Fable.exe (TLC, VC7.1) @ 0x00C2DCA0; the callees are named by the unit.
+00c2dca0	- void __fastcall CLandscapeBackgroundPatch_dtor_00c2d9b0(CLandscapeBackgroundPatch* self);
+00c2dca0	- void operator delete(void*);
+00c2dca0	- void* __fastcall CLandscapeBackgroundPatch_vector_deleting_destructor(CLandscapeBackgroundPatch* self, int edx_unused, unsigned int flags)
+00c2dca0	-     CLandscapeBackgroundPatch_dtor_00c2d9b0(self);
+00c2dca0	-     if (flags & 1)
+00c2dca0	-         operator delete(self);
+00c2dca0	-     return self;
+00c309e0	- // CClass_00c309e0::~CClass_00c309e0() -- destroy the CString member at +4 (the record's only non-trivial member)
+00c309e0	- // Leaf: ??1CClass_00c309e0@@QAE@XZ
+00c309e0	- // Retail: Fable.exe (TLC, VC7.1) function @ 0x00C309E0, 8 bytes: `add ecx,4 ; jmp 0xc0ba40`.
+00c309e0	- // Naming (naming wave 24, the 00c0dec0 CString views): 0x00C0BA40 is the libpk CString destructor ??1CString@@QAE@XZ (DECISIONS_W21; the
+00c309e0	- //   landed own row), and the only caller is the scalar deleting destructor 0x00C30A90, so this is the destructor of a record holding a
+00c309e0	- //   CString at +4 (its class is not identified: libpk has no PDB / RTTI; CClass_00c309e0 is descriptive). Was a tail-forward
+00c309e0	- //   Forward_00c309e0 to a stand-in CObject_00c0ba40::Method_00c0ba40.
+00c309e0	- class CString {
+00c309e0	-     char* m_pchData;
+00c309e0	-     ~CString();                     // 0x00C0BA40
+00c309e0	+ // CLoadMessage::~CLoadMessage() -- the implicit destructor: the text at +4, compiled where the unit uses it, with the bytes of Fable.exe
+00c309e0	+ // Leaf: ??1CLoadMessage@@QAE@XZ
+00c309e0	+ // Flags: /EHsc
+00c309e0	+ // Unit: Option S thin row (owner ruling 2026-11-24) of 0x00C30940, ~CLoadLog, which deletes every CLoadMessage of its list: it expands the delete, and its object holds this function too. No code of its own.
+00c309e0	+ // Retail: Fable.exe (TLC, VC7.1) @ 0x00C309E0; the callees are named by the unit.
+00c309e0	- class CClass_00c309e0 {
+00c309e0	-     unsigned char _pad[0x4];
+00c309e0	-     CString m_member;               // +0x04
+00c309e0	-     ~CClass_00c309e0();
+00c309e0	- CClass_00c309e0::~CClass_00c309e0()
+00c30a90	- class CLandscapeBackgroundPatch { public:
+00c30a90	- // Leaf: ?CLandscapeBackgroundPatch_vector_deleting_destructor@@YIPAXPAVCLandscapeBackgroundPatch@@HI@Z
+00c30a90	-     void* vftable;
+00c30a90	+ // CLoadMessage::`scalar deleting destructor'(unsigned int), compiled where the unit uses it, with the bytes of Fable.exe
+00c30a90	+ // Leaf: ??_GCLoadMessage@@QAEPAXI@Z
+00c30a90	+ // Flags: /EHsc
+00c30a90	+ // Unit: Option S thin row (owner ruling 2026-11-24) of 0x00C30940, ~CLoadLog, which deletes every CLoadMessage of its list: it expands the delete, and its object holds this function too. No code of its own.
+00c30a90	+ // Retail: Fable.exe (TLC, VC7.1) @ 0x00C30A90; the callees are named by the unit.
+00c30a90	- void __fastcall CLandscapeBackgroundPatch_dtor_00c309e0(CLandscapeBackgroundPatch* self);
+00c30a90	- void operator delete(void*);
+00c30a90	- void* __fastcall CLandscapeBackgroundPatch_vector_deleting_destructor(CLandscapeBackgroundPatch* self, int edx_unused, unsigned int flags)
+00c30a90	-     CLandscapeBackgroundPatch_dtor_00c309e0(self);
+00c30a90	-     if (flags & 1)
+00c30a90	-         operator delete(self);
+00c30a90	-     return self;
+00c55660	- // Leaf: ?CLandscapeBackgroundPatch_vector_deleting_destructor@@YIPAXPAVCLandscapeBackgroundPatch@@HI@Z
+00c55660	- class CLandscapeBackgroundPatch { public:
+00c55660	-     void* vftable;
+00c55660	+ // CSalSw3DVoice::`scalar deleting destructor'(unsigned int) -- compiled where the unit uses it, with the bytes of Fable.exe
+00c55660	+ // Leaf: ??_GCSalSw3DVoice@@UAEPAXI@Z
+00c55660	+ // Flags: /EHsc
+00c55660	+ // Unit: Option S thin row (owner ruling 2026-11-24) of 0x00C555E0, whose file stores the class table that holds this function, so its object has it; it has no code of its own.
+00c55660	+ // Retail: Fable.exe (TLC, VC7.1) @ 0x00C55660; the callees are named by the unit.
+00c55660	- void __fastcall CLandscapeBackgroundPatch_dtor_00c55130(CLandscapeBackgroundPatch* self);
+00c55660	- void* __fastcall CLandscapeBackgroundPatch_vector_deleting_destructor(CLandscapeBackgroundPatch* self, int edx_unused, unsigned int flags)
+00c55660	-     CLandscapeBackgroundPatch_dtor_00c55130(self);
+00c55660	-     if (flags & 1)
+00c55660	-         CodaFree(self);
+00c55660	-     return self;
+00c6e1d0	- class CLandscapeBackgroundPatch { public:
+00c6e1d0	- // Leaf: ?CLandscapeBackgroundPatch_vector_deleting_destructor@@YIPAXPAVCLandscapeBackgroundPatch@@HI@Z
+00c6e1d0	-     void* vftable;
+00c6e1d0	+ // CSalRenderPan::`scalar deleting destructor'(unsigned int) -- compiled where the unit uses it, with the bytes of Fable.exe
+00c6e1d0	+ // Leaf: ??_GCSalRenderPan@@UAEPAXI@Z
+00c6e1d0	+ // Flags: /Ob1
+00c6e1d0	+ // Unit: Option S thin row (owner ruling 2026-11-24) of 0x00C6D9D0, whose file stores the class table that holds this function, so its object has it; it has no code of its own.
+00c6e1d0	+ // Retail: Fable.exe (TLC, VC7.1) @ 0x00C6E1D0; the callees are named by the unit.
+00c6e1d0	- void __fastcall CLandscapeBackgroundPatch_dtor_00c6da30(CLandscapeBackgroundPatch* self);
+00c6e1d0	- void* __fastcall CLandscapeBackgroundPatch_vector_deleting_destructor(CLandscapeBackgroundPatch* self, int edx_unused, unsigned int flags)
+00c6e1d0	-     CLandscapeBackgroundPatch_dtor_00c6da30(self);
+00c6e1d0	-     if (flags & 1)
+00c6e1d0	-         CodaFree(self);
+00c6e1d0	-     return self;
+00c6ecb0	- class CLandscapeBackgroundPatch { public:
+00c6ecb0	- // Leaf: ?CLandscapeBackgroundPatch_vector_deleting_destructor@@YIPAXPAVCLandscapeBackgroundPatch@@HI@Z
+00c6ecb0	-     void* vftable;
+00c6ecb0	+ // CSalRenderDisable::`scalar deleting destructor'(unsigned int) -- compiled where the unit uses it, with the bytes of Fable.exe
+00c6ecb0	+ // Leaf: ??_GCSalRenderDisable@@UAEPAXI@Z
+00c6ecb0	+ // Flags: /Ob1
+00c6ecb0	+ // Unit: Option S thin row (owner ruling 2026-11-24) of 0x00C6E760, whose file stores the class table that holds this function, so its object has it; it has no code of its own.
+00c6ecb0	+ // Retail: Fable.exe (TLC, VC7.1) @ 0x00C6ECB0; the callees are named by the unit.
+00c6ecb0	- void __fastcall CLandscapeBackgroundPatch_dtor_00c6e780(CLandscapeBackgroundPatch* self);
+00c6ecb0	- void* __fastcall CLandscapeBackgroundPatch_vector_deleting_destructor(CLandscapeBackgroundPatch* self, int edx_unused, unsigned int flags)
+00c6ecb0	-     CLandscapeBackgroundPatch_dtor_00c6e780(self);
+00c6ecb0	-     if (flags & 1)
+00c6ecb0	-         CodaFree(self);
+00c6ecb0	-     return self;
+00cd2ccc	- #pragma optimize("s",on)
+00cd2ccc	- // Leaf: ?VecDel@T@@QAEPAXI@Z
+00cd2ccc	- // vector deleting destructor whose deallocator is the engine free helper (0x00bfe9bc),
+00cd2ccc	- // cleaned with `pop ecx` (size peephole). __fastcall this=ecx, flags=stack (ret 4).
+00cd2ccc	- struct T { void Dtor_004aa840(); void* VecDel(unsigned flags); };
+00cd2ccc	- void operator delete(void*);
+00cd2ccc	- void* T::VecDel(unsigned flags) {
+00cd2ccc	-     this->Dtor_004aa840();
+00cd2ccc	-     if (flags & 1) operator delete(this);
+00cd2ccc	-     return this;
+00cd2ccc	+ // CScreenFilterSThingByPass::`scalar deleting destructor'(unsigned int)
+00cd2ccc	+ // Leaf: ??_GCScreenFilterSThingByPass@@QAEPAXI@Z
+00cd2ccc	+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x00CD2CCC, thiscall, `ret 4`; size-optimised unit; nothing in Fable.exe refers to it.
+00cd2ccc	+ // Name: FableWin.pdb and Ego_d.pdb. Callee: CScriptThing::~CScriptThing 0x004AA840 on the only member with a destructor (+0).
+00cd2ccc	+ #pragma optimize("s", on)
+00cd2ccc	+ namespace {
+00cd2ccc	+ // Fidelity: scaffolding, not retail: makes the compiler emit the deleting destructor.
+00cd2ccc	+ void DeleteObject(CScreenFilterSThingByPass* object) { delete object; }
+00cdbd00	- class CLandscapeBackgroundPatch { public:
+00cdbd00	- // Leaf: ?CLandscapeBackgroundPatch_vector_deleting_destructor@@YIPAXPAVCLandscapeBackgroundPatch@@HI@Z
+00cdbd00	-     void* vftable;
+00cdbd00	+ // NScript::CQ_AmbushTradersScript::TeleportData::`scalar deleting destructor'(unsigned int)
+00cdbd00	+ // Leaf: ??_GTeleportData@CQ_AmbushTradersScript@NScript@@QAEPAXI@Z
+00cdbd00	+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x00CDBD00, thiscall, `ret 4`; nothing in Fable.exe refers to it.
+00cdbd00	+ // Name: FableWin.pdb and Ego_d.pdb. Callee: TeleportData::~TeleportData 0x00CDBC50, out of line.
+00cdbd00	+ namespace {
+00cdbd00	+ // Fidelity: scaffolding, not retail: makes the compiler emit the deleting destructor.
+00cdbd00	+ void DeleteObject(NScript::CQ_AmbushTradersScript::TeleportData* object) { delete object; }
+00cdbd00	- void __fastcall CLandscapeBackgroundPatch_dtor_00cdbc50(CLandscapeBackgroundPatch* self);
+00cdbd00	- void operator delete(void*);
+00cdbd00	- void* __fastcall CLandscapeBackgroundPatch_vector_deleting_destructor(CLandscapeBackgroundPatch* self, int edx_unused, unsigned int flags)
+00cdbd00	-     CLandscapeBackgroundPatch_dtor_00cdbc50(self);
+00cdbd00	-     if (flags & 1)
+00cdbd00	-         operator delete(self);
+00cdbd00	-     return self;
+00ea5130	- class CLandscapeBackgroundPatch { public:
+00ea5130	- // Leaf: ?CLandscapeBackgroundPatch_vector_deleting_destructor@@YIPAXPAVCLandscapeBackgroundPatch@@HI@Z
+00ea5130	-     void* vftable;
+00ea5130	+ // NScript::CV_LostTraderScript::CLostTraderBrother::`scalar deleting destructor'(unsigned int) -- compiled where the unit uses it, with the bytes of Fable.exe
+00ea5130	+ // Leaf: ??_GCLostTraderBrother@CV_LostTraderScript@NScript@@UAEPAXI@Z
+00ea5130	+ // Unit: Option S thin row (owner ruling 2026-11-24) of 0x00EA4FF0, whose file stores the class table that holds this function, so its object has it; it has no code of its own.
+00ea5130	+ // Retail: Fable.exe (TLC, VC7.1) @ 0x00EA5130; the callees are named by the unit.
+00ea5130	- void __fastcall CLandscapeBackgroundPatch_dtor(CLandscapeBackgroundPatch* self);
+00ea5130	- void operator delete(void*);
+00ea5130	- void* __fastcall CLandscapeBackgroundPatch_vector_deleting_destructor(CLandscapeBackgroundPatch* self, int edx_unused, unsigned int flags)
+00ea5130	-     CLandscapeBackgroundPatch_dtor(self);
+00ea5130	-     if (flags & 1)
+00ea5130	-         operator delete(self);
+00ea5130	-     return self;
+00ecca10	- // __fastcall this=ecx, flags=stack. base /O2 /Oy (no pragma). family len30 x22 (template 00412b00)
+00ecca10	- // Leaf: ?VecDel@T@@QAEPAXI@Z
+00ecca10	- struct T { void Dtor(); void* VecDel(unsigned flags); };
+00ecca10	- void __cdecl operator delete(void* p);
+00ecca10	- void* T::VecDel(unsigned flags) {
+00ecca10	-     this->Dtor();
+00ecca10	-     if (flags & 1) ::operator delete(this);
+00ecca10	-     return this;
+00ecca10	+ // NScript::CV_SickChildScript::CTalkingTrader2::`scalar deleting destructor'(unsigned int) -- compiled where the unit uses it, with the bytes of Fable.exe
+00ecca10	+ // Leaf: ??_GCTalkingTrader2@CV_SickChildScript@NScript@@UAEPAXI@Z
+00ecca10	+ // Unit: Option S thin row (owner ruling 2026-11-24) of 0x00ECC960, whose file stores the class table that holds this function, so its object has it; it has no code of its own.
+00ecca10	+ // Retail: Fable.exe (TLC, VC7.1) @ 0x00ECCA10; the callees are named by the unit.
+CQuestManager.h	(header) see README
+fable_algorithm.h	(header) see README

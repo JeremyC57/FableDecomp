@@ -223,3 +223,5 @@ Task and rules: `../README.md`. Brief of the two builders: `BRIEF_B2.md`. Sessio
 - C_HOMENAME_3 LANDED (96d7ac6293), 28 stage files compared, the same. 006aeb10 on the MAY list (ebc7adebec): C_GETSUBDEF_1 with 24 rows. C_DISPLAYPRIV_1 may be built.
 - C_MASTEROBJ_1, 17 rows + 37 unwind rows, stage 653864d2acac3e9178ee1d1fa5191dbfd7c37cd2 (base 4a6b472ce5) read, in B2/in, sent to C. Then C_SHARED_1B (pre-check through, closing checks run).
 - C_DISPLAYPRIV_1, 4 rows, stage f38b5cd0985937ec1449228206a04a836d161793 (base f531a6f0bd) read, in B2/in, sent to C. D1 goes on with C_GETSUBDEF_1 (24 rows).
+- C_MASTEROBJ_1 accepted by C at 653864d2ac; full gate runs (28 Dec 04:51). Open: eight unwind rows (01214e90 01214e98 01214ea0 01214ea8 01215ff0 01215ff8 01216000 0121600b) keep the parent's old name in a comment, for the next kit that touches them.
+- C_SHARED_1B, 43 rows, stage 82d52e0a22f2fd2a10b422042d95cee1a996c856 (base 4a6b472ce5) read, in B2/in, sent to C. After MASTEROBJ_1 has landed: line 00c4ceb0 out of EXPECTED_MOVES.tsv, pre-check on the new head, then the gate. D3 goes on with C_ACTIONDTOR_1.

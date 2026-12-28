@@ -1,0 +1,51 @@
+action	symbol	target	witness	note
+delete	??$__find@U?$_Rb_tree_iterator@W4EEvent@NUISystem@@@std@@W4EEvent@NUISystem@@@std@@YI?AU?$_Rb_tree_iterator@W4EEvent@NUISystem@@@0@U10@0ABW4EEvent@NUISystem@@ABUinput_iterator_tag@0@@Z	0052dec0	0052d900	respell_batch C_SHARED_1B: every binder of this spelling is respelt (0052d900,0052d940,0052dec0,0055bd50)
+delete	??0CCharString@N_0099b720@@QAE@ABU01@@Z	0099b720	004b8330	respell_batch C_SHARED_1B: every binder of this spelling is respelt (004b8330)
+delete	?CLandscapeBackgroundPatch_dtor@@YIXPAVCLandscapeBackgroundPatch@@@Z	00f35b40	00ea5130	respell_batch C_SHARED_1B: every binder of this spelling is respelt (00ea5130)
+delete	?CLandscapeBackgroundPatch_dtor_00c2d9b0@@YIXPAVCLandscapeBackgroundPatch@@@Z	00c2d9b0	00c2dca0	respell_batch C_SHARED_1B: every binder of this spelling is respelt (00c2dca0)
+delete	?CLandscapeBackgroundPatch_dtor_00c309e0@@YIXPAVCLandscapeBackgroundPatch@@@Z	00c309e0	00c30a90	respell_batch C_SHARED_1B: every binder of this spelling is respelt (00c30a90)
+delete	?CLandscapeBackgroundPatch_dtor_00c55130@@YIXPAVCLandscapeBackgroundPatch@@@Z	00c55130	00c55660	respell_batch C_SHARED_1B: every binder of this spelling is respelt (00c55660)
+delete	?CLandscapeBackgroundPatch_dtor_00c6da30@@YIXPAVCLandscapeBackgroundPatch@@@Z	00c6da30	00c6e1d0	respell_batch C_SHARED_1B: every binder of this spelling is respelt (00c6e1d0)
+delete	?CLandscapeBackgroundPatch_dtor_00c6e780@@YIXPAVCLandscapeBackgroundPatch@@@Z	00c6e780	00c6ecb0	respell_batch C_SHARED_1B: every binder of this spelling is respelt (00c6ecb0)
+delete	?CLandscapeBackgroundPatch_dtor_00cdbc50@@YIXPAVCLandscapeBackgroundPatch@@@Z	00cdbc50	00cdbd00	respell_batch C_SHARED_1B: every binder of this spelling is respelt (00cdbd00)
+delete	?Dtor@T@@QAEXXZ	00f35b40	00ecca10	respell_batch C_SHARED_1B: every binder of this spelling is respelt (00ecca10)
+delete	?Dtor_004aa840@T@@QAEXXZ	004aa840	00cd2ccc	respell_batch C_SHARED_1B: every binder of this spelling is respelt (00cd2ccc)
+delete	?FindInTreeRangeTagged@@YI?AUSTreeIterator@@U1@0ABJABUSInputIteratorTag@@@Z	0052dec0	0052e0a0	respell_batch C_SHARED_1B: every binder of this spelling is respelt (0052e0a0)
+delete	?FindInTreeRangeTagged_00534f20@@YI?AUSTreeIterator@@U1@0ABJABUSInputIteratorTag@@@Z	00534f20	00535320	respell_batch C_SHARED_1B: every binder of this spelling is respelt (00535320)
+delete	?FindLong@@YIPAJPAJ0ABJ@Z	005ba7f9	005b43a2	respell_batch C_SHARED_1B: every binder of this spelling is respelt (005b43a2)
+rewitness	?Successor@@YAPAUSNode@@PAU1@@Z	004292c0	005be3b1	respell_batch C_SHARED_1B: the witness is respelt; 4 binders remain
+delete	?_Rb_tree_rebalance_for_erase@std@@YAPAU_Rb_tree_node_base@1@PAU21@AAPAU21@11@Z	0042a34e	0052d940	respell_batch C_SHARED_1B: every binder of this spelling is respelt (0052d940,0055bd50)
+delete	?construct_00578c8d@AllocT@@QAEPAUEWeaponClass@@PAU2@PAD@Z	00578c8d	005790fc	respell_batch C_SHARED_1B: every binder of this spelling is respelt (005790fc)
+delete	?construct_005ba30d@AllocT@@QAEPAUEWeaponClass@@PAU2@PAD@Z	005ba30d	005ba7f9	respell_batch C_SHARED_1B: every binder of this spelling is respelt (005ba7f9)
+delete	?push_back_005bba94@CLongVector@@QAEXABJ@Z	005bba94	005b43a2	respell_batch C_SHARED_1B: every binder of this spelling is respelt (005b43a2)
+delete	_GetCellBoundingBox_callee_005ba9f9	005ba9f9	005baeac	respell_batch C_SHARED_1B: every binder of this spelling is respelt (005baeac)
+delete	_helper_5b155a_0057f906	0057f906	00580133	respell_batch C_SHARED_1B: every binder of this spelling is respelt (00580133)
+delete	_helper_5b155a_005b155a	005b155a	005b1975	respell_batch C_SHARED_1B: every binder of this spelling is respelt (005b1975)
+delete	_helper_5b155a_005cbe5d	005cbe5d	005cbfc1	respell_batch C_SHARED_1B: every binder of this spelling is respelt (005cbfc1)
+delete	_helper_5b155a_005d8218	005d8218	005d847a	respell_batch C_SHARED_1B: every binder of this spelling is respelt (005d847a)
+add	??_GCObjective@CQuestManager@@QAEPAXI@Z	004b7630	004b7630	respell_batch C_SHARED_1B: the PDB spelling, bound by 004b7630
+add	??$_Construct@VCObjective@CQuestManager@@V12@@std@@YIXPAVCObjective@CQuestManager@@ABV12@@Z	004b8330	004b8330	respell_batch C_SHARED_1B: the PDB spelling, bound by 004b8330
+add	??$__find@U?$_Rb_tree_iterator@W4EEvent@NUISystem@@U?$_Const_traits@W4EEvent@NUISystem@@@std@@@std@@W4EEvent@NUISystem@@@std@@YI?AU?$_Rb_tree_iterator@W4EEvent@NUISystem@@U?$_Const_traits@W4EEvent@NUISystem@@@std@@@0@U10@0ABW4EEvent@NUISystem@@ABUinput_iterator_tag@0@@Z	0052dec0	0052d900	respell_batch C_SHARED_1B: the PDB spelling, bound by 0052d900
+add	??$find@U?$_Rb_tree_iterator@W4EEvent@NUISystem@@U?$_Const_traits@W4EEvent@NUISystem@@@std@@@std@@W4EEvent@NUISystem@@@std@@YI?AU?$_Rb_tree_iterator@W4EEvent@NUISystem@@U?$_Const_traits@W4EEvent@NUISystem@@@std@@@0@U10@0ABW4EEvent@NUISystem@@@Z	0052e0a0	0052e0a0	respell_batch C_SHARED_1B: the PDB spelling, bound by 0052e0a0
+add	??$find@U?$_Rb_tree_iterator@PAVCComponent@NUISystem@@U?$_Const_traits@PAVCComponent@NUISystem@@@std@@@std@@PAVCComponent@NUISystem@@@std@@YI?AU?$_Rb_tree_iterator@PAVCComponent@NUISystem@@U?$_Const_traits@PAVCComponent@NUISystem@@@std@@@0@U10@0ABQAVCComponent@NUISystem@@@Z	00535320	00535320	respell_batch C_SHARED_1B: the PDB spelling, bound by 00535320
+add	??$uninitialized_fill_n@PAUExperienceSpendInfo@CTCInventoryExperience@@IU12@@std@@YIPAUExperienceSpendInfo@CTCInventoryExperience@@PAU12@IABU12@@Z	005790fc	005790fc	respell_batch C_SHARED_1B: the PDB spelling, bound by 005790fc
+add	??$distance@U?$_Rb_tree_iterator@U?$pair@QAXM@std@@U?$_Nonconst_traits@U?$pair@QAXM@std@@@2@@std@@@std@@YAHABU?$_Rb_tree_iterator@U?$pair@QAXM@std@@U?$_Nonconst_traits@U?$pair@QAXM@std@@@2@@0@0@Z	00580133	00580133	respell_batch C_SHARED_1B: the PDB spelling, bound by 00580133
+add	??$distance@U?$_Rb_tree_iterator@U?$pair@QAVCComponent@NUISystem@@PAVCList@2@@std@@U?$_Nonconst_traits@U?$pair@QAVCComponent@NUISystem@@PAVCList@2@@std@@@2@@std@@@std@@YAHABU?$_Rb_tree_iterator@U?$pair@QAVCComponent@NUISystem@@PAVCList@2@@std@@U?$_Nonconst_traits@U?$pair@QAVCComponent@NUISystem@@PAVCList@2@@std@@@2@@0@0@Z	005b1975	005b1975	respell_batch C_SHARED_1B: the PDB spelling, bound by 005b1975
+add	??$find@PAW4EClothingSuitPart@@W41@@std@@YIPAW4EClothingSuitPart@@PAW41@0ABW41@@Z	005ba7f9	005b43a2	respell_batch C_SHARED_1B: the PDB spelling, bound by 005b43a2
+add	??$__find@PAW4EClothingSuitPart@@W41@@std@@YIPAW4EClothingSuitPart@@PAW41@0ABW41@ABUrandom_access_iterator_tag@0@@Z	005ba30d	005ba7f9	respell_batch C_SHARED_1B: the PDB spelling, bound by 005ba7f9
+add	??$distance@U?$_Rb_tree_iterator@W4EClothingSuitPart@@U?$_Nonconst_traits@W4EClothingSuitPart@@@std@@@std@@@std@@YAHABU?$_Rb_tree_iterator@W4EClothingSuitPart@@U?$_Nonconst_traits@W4EClothingSuitPart@@@std@@@0@0@Z	005baeac	005baeac	respell_batch C_SHARED_1B: the PDB spelling, bound by 005baeac
+add	??$distance@U?$_Rb_tree_iterator@U?$pair@QAVCComponent@NUISystem@@J@std@@U?$_Nonconst_traits@U?$pair@QAVCComponent@NUISystem@@J@std@@@2@@std@@@std@@YAHABU?$_Rb_tree_iterator@U?$pair@QAVCComponent@NUISystem@@J@std@@U?$_Nonconst_traits@U?$pair@QAVCComponent@NUISystem@@J@std@@@2@@0@0@Z	005cbfc1	005cbfc1	respell_batch C_SHARED_1B: the PDB spelling, bound by 005cbfc1
+add	??$distance@U?$_Rb_tree_iterator@U?$pair@$$CBKJ@std@@U?$_Nonconst_traits@U?$pair@$$CBKJ@std@@@2@@std@@@std@@YAHABU?$_Rb_tree_iterator@U?$pair@$$CBKJ@std@@U?$_Nonconst_traits@U?$pair@$$CBKJ@std@@@2@@0@0@Z	005d847a	005d847a	respell_batch C_SHARED_1B: the PDB spelling, bound by 005d847a
+add	??$_Construct@U?$pair@$$CBVCCharString@@U?$pair@JJ@std@@@std@@U12@@std@@YIXPAU?$pair@$$CBVCCharString@@U?$pair@JJ@std@@@0@ABU10@@Z	00755c60	00755c60	respell_batch C_SHARED_1B: the PDB spelling, bound by 00755c60
+add	??_G?$pair@V?$CIntelligentPointer@VCThingObject@@@@_N@std@@QAEPAXI@Z	007ca500	007ca500	respell_batch C_SHARED_1B: the PDB spelling, bound by 007ca500
+add	??1CSegment@@QAE@XZ	00c2d9b0	00c2d9b0	respell_batch C_SHARED_1B: the PDB spelling, bound by 00c2d9b0
+add	??_GCSegment@@QAEPAXI@Z	00c2dca0	00c2dca0	respell_batch C_SHARED_1B: the PDB spelling, bound by 00c2dca0
+add	??1CLoadMessage@@QAE@XZ	00c309e0	00c309e0	respell_batch C_SHARED_1B: the PDB spelling, bound by 00c309e0
+add	??_GCLoadMessage@@QAEPAXI@Z	00c30a90	00c30a90	respell_batch C_SHARED_1B: the PDB spelling, bound by 00c30a90
+add	??_GCSalSw3DVoice@@UAEPAXI@Z	00c55660	00c55660	respell_batch C_SHARED_1B: the PDB spelling, bound by 00c55660
+add	??_GCSalRenderPan@@UAEPAXI@Z	00c6e1d0	00c6e1d0	respell_batch C_SHARED_1B: the PDB spelling, bound by 00c6e1d0
+add	??_GCSalRenderDisable@@UAEPAXI@Z	00c6ecb0	00c6ecb0	respell_batch C_SHARED_1B: the PDB spelling, bound by 00c6ecb0
+add	??_GCScreenFilterSThingByPass@@QAEPAXI@Z	00cd2ccc	00cd2ccc	respell_batch C_SHARED_1B: the PDB spelling, bound by 00cd2ccc
+add	??_GTeleportData@CQ_AmbushTradersScript@NScript@@QAEPAXI@Z	00cdbd00	00cdbd00	respell_batch C_SHARED_1B: the PDB spelling, bound by 00cdbd00
+add	??_GCLostTraderBrother@CV_LostTraderScript@NScript@@UAEPAXI@Z	00ea5130	00ea5130	respell_batch C_SHARED_1B: the PDB spelling, bound by 00ea5130
+add	??_GCTalkingTrader2@CV_SickChildScript@NScript@@UAEPAXI@Z	00ecca10	00ecca10	respell_batch C_SHARED_1B: the PDB spelling, bound by 00ecca10

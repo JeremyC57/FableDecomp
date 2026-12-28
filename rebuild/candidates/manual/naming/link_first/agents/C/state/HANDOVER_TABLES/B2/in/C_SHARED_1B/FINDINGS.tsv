@@ -1,0 +1,13 @@
+address	source	move	note
+005b157d	tracker	split_fixable->catalog_standin	predicted split_fixable->agree_pdb
+00c2d9b0	tracker	split_unknown->agree_unverified	predicted no move
+00c309e0	tracker	split_unknown->agree_unverified	predicted no move
+00c4ceb0	tracker	standin->agree_unverified	predicted no move
+00c55130	tracker	split_unknown->agree_descriptive	predicted no move
+00c6da30	tracker	split_unknown->agree_descriptive	predicted no move
+00c6e780	tracker	split_unknown->agree_descriptive	predicted no move
+00cd2ccc	tracker	standin->catalog_standin	predicted standin->agree_pdb
+00cdbd00	tracker	standin->catalog_standin	predicted standin->agree_pdb
+01216160	tracker	agree_unverified->agree_std	predicted no move
+01216168	tracker	agree_unverified->agree_std	predicted no move
+00706640	PDB name sets	none	RemoveAllAppearanceModifiers of CTCHeroAttachableAppearanceModifiers: the landed name takes a long (QAEXJ); Ego_r.pdb, FableWin.pdb and Ego_d.pdb all have QAEXW4EHeroAttachableAppearanceModifierType. Not changed by this kit

@@ -1,0 +1,38 @@
+address	field	old	new
+004b7630	Module	_global	CQuestManager::CObjective
+004b8330	Module	_Cons_val<std::allocator<std::pair<CCharString_const_,std::pair<long,long>_>_>,std::pair<CCharString_const_,std::pair<long,long>_>,std::pair<class_CCharString_const_,struct_std	std
+0052e0a0	Module	CTCCameraPointScripted	std
+00535320	Module	CTCCameraPointScripted	std
+005790fc	Module	vector<EWeaponClass	std
+0057f906	Module	_global	std
+00580133	Module	CEngineSceneGrid	std
+005b155a	Module	_global	std
+005b157d	Module	_global	std::pair<NUISystem::CComponent*const,std::pair<CWideString,long>>
+005b1975	Module	CEngineSceneGrid	std
+005ba7f9	Module	vector<EWeaponClass	std
+005ba9f9	Module	_global	std
+005baeac	Module	CEngineSceneGrid	std
+005cbe5d	Module	_global	std
+005cbfc1	Module	CEngineSceneGrid	std
+005d8218	Module	_global	std
+005d847a	Module	CEngineSceneGrid	std
+00755c60	Module	_Cons_val<std::allocator<std::pair<CCharString_const_,std::pair<long,long>_>_>,std::pair<CCharString_const_,std::pair<long,long>_>,std::pair<class_CCharString_const_,struct_std	std
+007ca500	Module	_global	std::pair<CIntelligentPointer<CThingObject>,bool>
+00c2d9b0	Module	SSegment	CSegment
+00c2dca0	Module	_global	CSegment
+00c309e0	Module	_unattributed	CLoadMessage
+00c30a90	Module	_global	CLoadMessage
+00c55660	Module	CLandscapeBackgroundPatch	CSalSw3DVoice
+00c6e1d0	Module	CVtable_012bed90	CSalRenderPan
+00c6ecb0	Module	CVtable_012bedb8	CSalRenderDisable
+00cd2ccc	Module	_global	CScreenFilterSThingByPass
+00cdbd00	Module	_global	NScript::CQ_AmbushTradersScript::TeleportData
+00ea5130	Module	CVtable_012ee034	NScript::CV_LostTraderScript::CLostTraderBrother
+00ecca10	Module	CVtable_012f2348	NScript::CV_SickChildScript::CTalkingTrader2
+00c2d9b0	CompilerFlags	-	/O2 /Oy /W3 /EHsc
+00c2dca0	CompilerFlags	-	/O2 /Oy /W3 /EHsc
+00c309e0	CompilerFlags	-	/O2 /Oy /W3 /EHsc
+00c30a90	CompilerFlags	-	/O2 /Oy /W3 /EHsc
+00c55660	CompilerFlags	-	/O2 /Oy /W3 /EHsc
+00c6e1d0	CompilerFlags	-	/O2 /Oy /W3 /Ob1
+00c6ecb0	CompilerFlags	-	/O2 /Oy /W3 /Ob1
