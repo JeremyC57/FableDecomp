@@ -1,0 +1,5 @@
+NOTE	rebuild/tests/00/df/NScriptCQTraderConflictEvilScriptCTCBanditFollower_Main_00df80b0_test.cpp: new local class Counted (no shared header)
+NOTE	rebuild/tests/00/df/NScriptCQTraderConflictEvilScriptCTCBanditFollower_Main_00df80b0_test.cpp: new local class Handle (no shared header)
+NOTE	rebuild/tests/00/df/NScriptCQTraderConflictEvilScriptCTCBanditFollower_Main_00df80b0_test.cpp: new local class Scenario (no shared header)
+NOTE	rebuild/tests/00/df/NScriptCQTraderConflictEvilScriptCTCBanditFollower_Main_00df80b0_test.cpp: new local class Text (no shared header)
+NOTE	rebuild/tests/00/df/NScriptCQTraderConflictEvilScriptCTCBanditFollower_Main_00df80b0_test.cpp: new local class Thing (no shared header)

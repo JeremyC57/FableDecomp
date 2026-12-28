@@ -60,7 +60,26 @@ public: \
     static CCountedPointer<CEntityScriptBase> FABLE_FASTCALL Alloc(CQ_TraderConflictEvilScript&, CScriptDataBase*, const CScriptThing&); \
 };
 FABLE_TCE_ENTITY_DECL(CTC_GuardSpawnPoint, 0x00DF7B20)
+#ifdef FABLE_RETAIL_TRADERCONFLICTEVIL_BANDITFOLLOWER_MEMBERS
+// Per-TU opt-in (row 0x00DF80B0, Main): the follower with its members. Layout: Ego_r.pdb CTC_BanditFollower, 0x20 bytes; access: the letters of the names in FableWin.pdb
+// (Main, Init and OnPredicateFail EAE private, GetParentScript UBE public). Without the switch the class only declares Alloc.
+class CQ_TraderConflictEvilScript::CTC_BanditFollower : public CEntityScriptBase {
+public:
+    static CCountedPointer<CEntityScriptBase> FABLE_FASTCALL Alloc(CQ_TraderConflictEvilScript&, CScriptDataBase*, const CScriptThing&);
+    virtual CScriptBase* GetParentScript() const;
+protected:
+    CQ_TraderConflictEvilScript& ParentClass;                            // +0x14
+    CQ_SunnyvaleMasterData* PMasterData;                                 // +0x18
+    bool HitWarning;                                                     // +0x1c
+    bool SetAgainstHero;                                                 // +0x1d
+private:
+    virtual void Main();                                                 // 0x00DF80B0
+    virtual void Init();
+    virtual void OnPredicateFail();
+};
+#else
 FABLE_TCE_ENTITY_DECL(CTC_BanditFollower, 0x00DF7F90)
+#endif
 FABLE_TCE_ENTITY_DECL(CTC_BanditFighter, 0x00DF8890)
 FABLE_TCE_ENTITY_DECL(CTC_Villager, 0x00DF90B0)
 FABLE_TCE_ENTITY_DECL(CIsAGuard, 0x00DF9640)

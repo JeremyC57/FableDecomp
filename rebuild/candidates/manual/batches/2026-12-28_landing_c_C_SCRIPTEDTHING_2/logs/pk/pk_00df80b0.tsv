@@ -1,0 +1,11 @@
+# leaf ?Main@CTC_BanditFollower@CQ_TraderConflictEvilScript@NScript@@EAEXXZ  source_a=yes  
+EQ	EQ	006e70a0	c	pickany	36	36	n	y	??_GCScriptGameResourceObjectBase@@UAEPAXI@Z
+EQ	EQ	00cdf160	b	pickany	45	45	n	y	??_GCIsThingAlive@NScript@@UAEPAXI@Z
+EQ	EQ	00cddb40	b	pickany	31	31	n	y	??_GCPredicateBase@NScript@@UAEPAXI@Z
+EQ	EQ	00cdf120	c	pickany	11	11	n	y	??RCIsThingAlive@NScript@@UBE_NXZ
+EQ	EQ	00cdf130	c	pickany	48	48	n	y	?Clone@CIsThingAlive@NScript@@UBEPAVCPredicateBase@2@XZ
+EQ	EQ	006e7b80	a,b,c	pickany	66	66	y	y	??1CScriptGameResourceObjectMovieBase@@UAE@XZ
+EQ	EQ	007e74d0	a,b	pickany	66	66	y	y	??1CScriptGameResourceObjectScriptedThingBase@@UAE@XZ
+EQ	EQ	007e7520	c	pickany	87	87	n	y	??_GCScriptGameResourceObjectScriptedThingBase@@UAEPAXI@Z
+EQ	EQ	006e7bd0	c	pickany	87	87	n	y	??_GCScriptGameResourceObjectMovieBase@@UAEPAXI@Z
+EQ	EQ	006e7ab0	a,b	pickany	53	53	y	y	??1?$CCountedPointer@VCScriptGameResourceObjectMovieBase@@@@QAE@XZ
