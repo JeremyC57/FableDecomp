@@ -6306,3 +6306,6 @@ date	account	item	kind	status	note
 2026-12-28	C	0041c090,engine/CGraphicInfo.h	naming	claimed	C_WEATHER_1: CGraphicFrameData::Release out of B_OWN_4 from the shared header; one switch for the private GetBank
 2026-12-28	C	004fe510,0081e960,0081e9c0,0081e9f0,0081ef30,008203a0,00820ab0,00820b80,00820c90,00825440,0088f480,engine/CHeightMap.h,engine/CMap.h,engine/CWorldMap.h,engine/CScriptedMapBrush.h	naming	done	C_MAPBRUSH_1 landed 7138d5e281
 2026-12-28	C	00ac7200,00ac8c80	naming	claimed	C_QUADRICS_2: MakeOrthogonal and ComputeVertexCost in the one text of lib_3d_quadric_optimiser_internals.cpp (0x00AC8C80 was released by B on 2026-12-23, to be given to C)
+2026-12-28	C	005faba0,005fbaa0,005fe840,00603000,005b3440,stlport/fable_ui_size_copies.h	naming	done	C_MAPPOS_1 landed bde59a1f50
+2026-12-28	C	0082e280	naming	claimed	C_HOMENAME_4: CScriptedMapBrush::GetGameArea; taken from ED1 / given by A 2026-12-27 21:07 (ED1 to ED4 have ended)
+2026-12-28	C	004fe510	naming	claimed	C_HOMENAME_4: head comment only (_M_find 0x0042B467)
