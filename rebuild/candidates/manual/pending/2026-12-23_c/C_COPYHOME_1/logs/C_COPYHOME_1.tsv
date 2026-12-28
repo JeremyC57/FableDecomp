@@ -1,0 +1,12 @@
+address	family	kind	side	route	target_spelling	owner_rows	flags
+00414ef0	CB2	self	self	hand_port	??1?$CArray@VCCharString@@@@QAE@XZ	00414ef0	
+0041e6d3	CB2	self	self	hand_port	?Action@CManager@NUISystem@@UAEXAAV?$CCountedPointer@VCAction@NUISystem@@@@@Z	0041e6d3	
+006ac140	CB2	self	self	hand_port	?ResetThingReactions@CThingPlayerCreature@@IAEXXZ	006ac140	
+006ae830	CB2	self	self	hand_port	??$GetAllLeafThings@VCThingAICreature@@V?$list@PAVCThingAICreature@@V?$allocator@PAVCThingAICreature@@@std@@@std@@VCThingFilter_None@@@CThingSearchTools@@QBEXABVCThingFilter_None@@AAV?$list@PAVCThingAICreature@@V?$allocator@PAVCThingAICreature@@@std@@@std@@@Z	006ae830	
+00804020	CB2	self	self	hand_port	?UpdateTargetList@CTCTargetingPlayer@@IAEXXZ	00804020	
+008ccd70	CB2	self	self	hand_port	?FinishAction@CCreatureAction_BalverineCorneredJumpIntoSky@@UAEXXZ	008ccd70	
+0090ca60	CB2	self	self	hand_port	?OnReplace@CAIStateGroup_MinionGossip@@MAEXXZ	0090ca60	
+0090e590	CB2	self	self	hand_port	?OnReplace@CAIStateGroup_BanditGossip@@MAEXXZ	0090e590	
+009415b0	CB2	self	self	hand_port	?Cleanup@CAIStateGroup_KidPlayHopscotch@@UAEXXZ	009415b0	
+00ab1660	CB2	self	self	hand_port	??0C3DAnimationBuilder@@QAE@XZ	00ab1660	
+00ab3550	CB2	self	self	hand_port	??_GC3DAnimationBuilder@@UAEPAXI@Z	00ab3550	
