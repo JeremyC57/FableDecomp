@@ -1,0 +1,7 @@
+old	new	address	note
+?Main@CJamesCommentMarker@@QAEXXZ	?Main@CJamesCommentMarker@CQ_HobbeCaveScript@NScript@@EAEXXZ	00d907b0	the self (respell_batch)
+??_7CScriptThingInline@@6B@	??_7CScriptThing@@6B@	00d907b0	the call / reference to 0x01238C8C (respell_batch)
+?MakeBanditComment@CQ_HobbeCaveScript@@QAE_NABVCCharString@@ABVCScriptThing@@@Z	?MakeBanditComment@CQ_HobbeCaveScript@NScript@@QAE_NABVCCharString@@ABVCScriptThing@@@Z	00d907b0	the call / reference to 0x00D905C0 (respell_batch)
+?Main@CJamesCommentMarkerAdv@@QAEXXZ	?Main@CJamesCommentMarkerAdv@CQ_HobbeCaveScript@NScript@@EAEXXZ	00d90b30	the self (respell_batch)
+??_7CScriptThingInline@@6B@	??_7CScriptThing@@6B@	00d90b30	the call / reference to 0x01238C8C (respell_batch)
+?MakeBanditComment@CQ_HobbeCaveScript@@QAE_NABVCCharString@@ABVCScriptThing@@@Z	?MakeBanditComment@CQ_HobbeCaveScript@NScript@@QAE_NABVCCharString@@ABVCScriptThing@@@Z	00d90b30	the call / reference to 0x00D905C0 (respell_batch)
