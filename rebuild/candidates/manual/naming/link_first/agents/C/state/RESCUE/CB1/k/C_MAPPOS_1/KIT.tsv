@@ -1,0 +1,9 @@
+address	family	kind	side	route	target_spelling	owner_rows	flags
+005faba0	C_MAPPOS_1	self	self	hand_port	?IsThingAsPosBeingDrawn@CTCInventoryMap@@IBE_NABVC3DVector@@@Z	005faba0	
+005fbaa0	C_MAPPOS_1	self	self	hand_port	?GetRelativePosOnMiniMap@CTCInventoryMap@@IBEXAAVCRegion@@ABVC3DVector@@AAVC2DVector@@@Z	005fbaa0	
+005fe840	C_MAPPOS_1	self	self	hand_port	?ConstructRegionExitMarkers@CTCInventoryMap@@AAEXPAVCComponent@NUISystem@@AAVCRegion@@@Z	005fe840	
+00603000	C_MAPPOS_1	self	self	hand_port	?CreateMiniMapMarkers@CTCInventoryMap@@QAEXPAVCComponent@NUISystem@@AAVCRegion@@@Z	00603000	
+00428b10	C_MAPPOS_1	self	self	hand_port	?DeleteData@?$CCountedPointer@VCComponent@NUISystem@@@@SIXPAX@Z	00428b10	
+005b3440	C_MAPPOS_1	self	self	hand_port	??8CDefString@@QBE_NPBD@Z	005b3440	
+01253d40	C_MAPPOS_1	binder	binder	hand_port	__real@424c0000	005faba0	
+01257088	C_MAPPOS_1	binder	binder	hand_port	__real@45942000	005faba0	

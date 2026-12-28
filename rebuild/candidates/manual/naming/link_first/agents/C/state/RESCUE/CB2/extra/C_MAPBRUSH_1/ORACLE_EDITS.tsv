@@ -1,0 +1,4 @@
+address	field	old	new
+0081e960	name	CMapBrushList_0081e960::GetScriptedMapBrush	CMap::GetScriptedMapBrush
+0081e9f0	name	CMapBrushList_0081e9f0::GetScriptedMapBrush	CMap::PeekScriptedMapBrush
+00820c90	name	CMapBrushApplier_00820c90::ApplyAll	CMap::ApplyAllScriptedMapBrushes

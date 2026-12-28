@@ -9,6 +9,7 @@
 #pragma comment(linker, "/alternatename:?ApplyScriptedMapBrush@CMap@@QAEXABVCCharString@@_N@Z=@ApplyInMap@16")
 #pragma comment(linker, "/alternatename:??$_M_find@VCCharString@@@?$_Rb_tree@VCCharString@@U?$pair@$$CBVCCharString@@J@std@@U?$_Select1st@U?$pair@$$CBVCCharString@@J@std@@@3@U?$less@VCCharString@@@3@V?$allocator@U?$pair@$$CBVCCharString@@J@std@@@3@@std@@ABEPAU?$_Rb_tree_node@U?$pair@$$CBVCCharString@@J@std@@@1@ABVCCharString@@@Z=@Find@12")
 
+#pragma comment(linker, "/alternatename:?_M_find@?$_Rb_tree@VCCharString@@U?$pair@$$CBVCCharString@@J@std@@U?$_Select1st@U?$pair@$$CBVCCharString@@J@std@@@3@U?$less@VCCharString@@@3@V?$allocator@U?$pair@$$CBVCCharString@@J@std@@@3@@std@@ABEPAU?$_Rb_tree_node@U?$pair@$$CBVCCharString@@J@std@@@2@ABVCCharString@@@Z=@Find@12")   // the compiler gives the template member this second name
 extern "C" void __fastcall ApplyInWorld(void* world_map, int, const long* name, int use_script_time);
 struct Node { long Base[4]; long Name; long Map; };
 static Node g_head, g_found; static unsigned long g_world[40]; static unsigned char g_infos[5 * 72]; static long g_maps[5]; static long g_name = 'A'; static bool g_there, g_bad; static int g_finds, g_applies, g_map, g_flag;

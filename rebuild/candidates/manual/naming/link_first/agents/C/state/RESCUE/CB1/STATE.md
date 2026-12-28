@@ -1167,3 +1167,5 @@ o7 (GSITAB): after _3 is in the base merge inc/engine/CQuestManager.h 3-way with
 05:19 MINIEXIT STORED 3e4c35728b, announced to A; folder list after landing. MAPPOS tests being written v12/mx/test
 05:32 RULE (A via main): renamed function with unwind block: all its unwind rows come along (grep -rl "parent @ 0x<ADDR CAPS>" rebuild/src/compiled/01); README line "unwind rows of renamed parents: N, all in the kit". Check MAPPOS (no renames) and QUADRICS_2 before build. MINIEXIT queued by A (a5ae68b7ee).
 05:32 MAPPOS: Reset CURED too: size-built inline specialization of Reset in fable_ui_size_copies.h + #pragma inline_depth(0) round the 5 call sites (2 in 005fe840, 3 in 00603000) + reference mini_map_marker in the first loop -> 4 EQUAL (cb1tmp/mx/ds.py du.py). DECLARED_DTOR debt not needed any more. No DIFFCOPY then; emulator not needed.
+05:38 MINIEXIT LANDED b4328cdba1; folder list sent
+05:55 MAPPOS now 6 rows (+005b3440 +00428b10, strong homes): 6 EQUAL, homes 0, tests PASS; asked main for MAY line 005b3440; header 5 bodies. pretrial running; README pm/rd_mx.txt next

@@ -1,5 +1,6 @@
 // CTCInventoryMap::ConstructRegionExitMarkers(NUISystem::CComponent* pmini_map, CRegion& region) -- add a mini-map marker for every drawn active region exit and scripted entrance hook (core / optional quest-route marker for exits on an active quest card's route) and record each in MiniMapMarkers
 // Leaf: ?ConstructRegionExitMarkers@CTCInventoryMap@@AAEXPAVCComponent@NUISystem@@AAVCRegion@@@Z
+// Name: Ego_r.pdb, FableWin.pdb and Ego_d.pdb.
 // Retail: Fable.exe (TLC, VC7.1) @ 0x005FE840, 2379 bytes, thiscall `ret 8`.
 // Shape: FableWin.pdb (module tc_inventory_map.obj, S_GPROC32 ConstructRegionExitMarkers): function-scope locals world, world_map,
 //   current_region, psprite, pmanager, psprite_real, the two route sets, active_quest_cards, exit_list, objects_list; each loop's

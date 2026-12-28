@@ -1,3 +1,90 @@
+diff --git a/rebuild/src/compiled/00/4f/CMapBrushOwner004fe510_ApplyScriptedMapBrushByName_004fe510.cpp b/rebuild/src/compiled/00/4f/CMapBrushOwner004fe510_ApplyScriptedMapBrushByName_004fe510.cpp
+index 9899f4f..f4d88e9 100644
+--- a/rebuild/src/compiled/00/4f/CMapBrushOwner004fe510_ApplyScriptedMapBrushByName_004fe510.cpp
++++ b/rebuild/src/compiled/00/4f/CMapBrushOwner004fe510_ApplyScriptedMapBrushByName_004fe510.cpp
+@@ -1,47 +1,40 @@
+-// Flags: 
+-// Leaf: ?ApplyScriptedMapBrushByName@CMapBrushOwner004fe510@@QAEXABVCCharString@@J@Z
+-// CMapBrushOwner004fe510::ApplyScriptedMapBrushByName(const CCharString&, long) -- look the name up in the name-to-index map and forward the brush to the indexed entry's map
+-// Retail: Fable.exe (TLC, VC7.1) function @ 0x004FE510, length 54 bytes (+ int3 padding).
+-// Callees: map<CCharString, long>::Find(const CCharString&) @ 0x0042B467 (the VC6 Dinkumware walk with less<CCharString>; returns the node or the head), CMap::ApplyScriptedMapBrush
+-// (CCharString const&, long) @ 0x00820B80 on the entry's map pointer. The chunk label "CDrawQuestInfo::OracleSymbolPushBack" is propagated over a
+-// different body (the real one is @ 0x0064A3A1); this object owns a name map at +0x14 and a pointer at +0x20 to an array of 72-byte entries
+-// whose word at +0x10 is the map, so it is named by address (its neighbour @ 0x004FE550 is CreatureMode_ApplyAnimatedBrush).
+-// Shape: the map is a named pointer (`lea edi,[esi+14h]`) whose head is compared with the result; the node's value (+0x14) indexes the entry
+-// array (`lea edx,[eax+eax*8]` then `[eax+edx*8+10h]`); the second argument is forwarded as a 4-byte value.
+-class CCharString;
+-
++// CWorldMap::ApplyScriptedMapBrush(const CCharString& name, bool use_script_time) -- look up the map that holds the scripted map brush of this name and have that map apply it
++// Leaf: ?ApplyScriptedMapBrush@CWorldMap@@QAEXABVCCharString@@_N@Z
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x004FE510, 54 bytes. Callees: std::map<CCharString, long>::find, the const one, 0x0042B467; CMap::ApplyScriptedMapBrush 0x00820B80.
++// Name: Ego_r.pdb and FableWin.pdb (world_map.cpp 1662-1678). The PDBs have two overloads; the one for a CScriptedMapBrush stands directly behind, 0x004FE550.
++//   Was landed as CMapBrushOwner004fe510::ApplyScriptedMapBrushByName.
++#define FABLE_RETAIL_MAP_CACHED_VOLUMES_PASS26
++#define FABLE_RETAIL_CMAP_CLASS
++#define FABLE_RETAIL_CMAP_THEMEPALETTE
++#define FABLE_RETAIL_CMAP_SCRIPTEDMAPBRUSHES
++#define FABLE_RETAIL_CIDRAWMAP
++#define FABLE_RETAIL_CIDRAWMAP_DRAW
++#define FABLE_RETAIL_CHEIGHTMAPCELL
++#define FABLE_RETAIL_CHEIGHTMAP_GETCELL
++#define FABLE_RETAIL_C2DBOXI
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CCOUNTEDPOINTER
++#define FABLE_RETAIL_SCOPED_PTR
++#define FABLE_RETAIL_CWORLDMAP
++#define FABLE_RETAIL_CWORLDMAP_APPLYSCRIPTEDMAPBRUSH
++#define FABLE_RETAIL_CWORLDMAP_GETMAPBOX
++#define FABLE_RETAIL_CWORLD
++#define FABLE_RETAIL_STLP_LIST
++#define FABLE_RETAIL_BASE_OBJECT
+ #define FABLE_RETAIL_STLP_TREE_MFIND_DECL
+ #define FABLE_RETAIL_STLP_TREE_CONSTFIND
+-#define FABLE_RETAIL_CCHARSTRING
+ #include "fable_string.h"
+ #include "stlport/fable_map.h"
+-struct CRetailNameMap {                            // VC6 Dinkumware map<CCharString, long>: head node pointer (+ size)
+-    struct node { node* left; node* parent; node* right; long colour; void* key; long value; };
+-    node* head;
+-};
+-
+-class CMap { public:
+-    void ApplyScriptedMapBrush(const CCharString& name, long flags);   // 0x00820B80
+-};
+-
+-struct SMapEntry {                                 // 72-byte entry
+-    unsigned char _pad[0x10];
+-    CMap*         m_pMap;                          // +0x10
+-    unsigned char _rest[72 - 0x14];
+-};
+-
+-struct CMapBrushOwner004fe510 {
+-    unsigned char  _pad[0x14];
+-    CRetailNameMap m_nameToIndex;                  // +0x14
+-    unsigned char  _pad18[0x20 - 0x18];
+-    SMapEntry*     m_pEntries;                     // +0x20
+-    void ApplyScriptedMapBrushByName(const CCharString& name, long flags);
+-};
++#include "stlport/fable_containers.h"
++#include "engine/CContainmentVolume.h"
++#include "engine/CMapInfo.h"
++#include "engine/CMap.h"
++#include "engine/CWorldMap.h"
+ 
+-void CMapBrushOwner004fe510::ApplyScriptedMapBrushByName(const CCharString& name, long flags)
++void CWorldMap::ApplyScriptedMapBrush(const CCharString& name, bool use_script_time)
+ {
+-    CRetailNameMap* map = &m_nameToIndex;
+-    CRetailNameMap::node* found = reinterpret_cast<CRetailNameMap::node*>(reinterpret_cast<const std::map<CCharString,long>*>(map)->find(name)._M_node);
+-    if (found != map->head)
+-        m_pEntries[found->value].m_pMap->ApplyScriptedMapBrush(name, flags);
+-}
+\ No newline at end of file
++    const std::map<CCharString, long>& brushes = LoadedScriptedMapBrushes;
++    std::map<CCharString, long>::const_iterator scr_it = brushes.find(name);
++    if (scr_it != brushes.end())
++        Maps[scr_it->second].PMap->ApplyScriptedMapBrush(name, use_script_time);
++}
 diff --git a/rebuild/src/compiled/00/81/CMapBrushList0081e960_GetScriptedMapBrush_0081e960.cpp b/rebuild/src/compiled/00/81/CMapBrushList0081e960_GetScriptedMapBrush_0081e960.cpp
 index de2d6b1..8b391cf 100644
 --- a/rebuild/src/compiled/00/81/CMapBrushList0081e960_GetScriptedMapBrush_0081e960.cpp
@@ -88,7 +175,7 @@ index de2d6b1..8b391cf 100644
 +    return *it;
 +}
 diff --git a/rebuild/src/compiled/00/81/CMap_GetScriptedMapBrush_0081e9c0.cpp b/rebuild/src/compiled/00/81/CMap_GetScriptedMapBrush_0081e9c0.cpp
-index 819749a..e37b718 100644
+index 819749a..e64bb43 100644
 --- a/rebuild/src/compiled/00/81/CMap_GetScriptedMapBrush_0081e9c0.cpp
 +++ b/rebuild/src/compiled/00/81/CMap_GetScriptedMapBrush_0081e9c0.cpp
 @@ -1,80 +1,40 @@
@@ -111,7 +198,7 @@ index 819749a..e37b718 100644
 -// the rethrow sits after the loop and falls into the found block.
 -class CScriptedMapBrush;
 -class CCachedVolumes;
-+// CMap::PeekScriptedMapBrush(long brush_no) const -- the brush_no-th scripted map brush of the list, read only; rethrows when the number is past the end
++// CMap::PeekScriptedMapBrush(long no) const -- the no-th scripted map brush of the list, read only; rethrows when the number is past the end
 +// Leaf: ?PeekScriptedMapBrush@CMap@@QBEABVCScriptedMapBrush@@J@Z
 +// Retail: Fable.exe (TLC, VC7.1) function @ 0x0081E9C0, 43 bytes, no direct caller. Callee: _CxxThrowException 0x00BFEB84 (`throw;`). Was landed as GetScriptedMapBrush(long).
 +// The four getters: Fable.exe has two index walks (0x0081E930, 0x0081E9C0) and two name walks (0x0081E960, 0x0081E9F0), each pair with the same bytes. 0x0081E960 is Get: its two
@@ -192,15 +279,16 @@ index 819749a..e37b718 100644
 -};
 -
 -CScriptedMapBrush& CMap::GetScriptedMapBrush(long index)
-+const CScriptedMapBrush& CMap::PeekScriptedMapBrush(long brush_no) const
++const CScriptedMapBrush& CMap::PeekScriptedMapBrush(long no) const
  {
-+    std::list<CScriptedMapBrush>::const_iterator it;
-     long i = 0;
+-    long i = 0;
 -    for (std::list<CScriptedMapBrush>::iterator it = ScriptedMapBrushes.begin(); it != ScriptedMapBrushes.end(); ++it, ++i)
 -    {
 -        if (i == index)
-+    for (it = ScriptedMapBrushes.begin(); it != ScriptedMapBrushes.end(); ++it, ++i)
-+        if (i == brush_no)
++    std::list<CScriptedMapBrush>::const_iterator it;
++    long c1 = 0;
++    for (it = ScriptedMapBrushes.begin(); it != ScriptedMapBrushes.end(); ++it, ++c1)
++        if (c1 == no)
              return *it;
 -    }
      throw;
@@ -298,12 +386,12 @@ index cb778c2..041f616 100644
 +    return *it;
 +}
 diff --git a/rebuild/src/compiled/00/81/CMap_SetEngineThemeAtIncludingExtraCells_0081ef30.cpp b/rebuild/src/compiled/00/81/CMap_SetEngineThemeAtIncludingExtraCells_0081ef30.cpp
-index 598b098..a76180f 100644
+index 598b098..3527b73 100644
 --- a/rebuild/src/compiled/00/81/CMap_SetEngineThemeAtIncludingExtraCells_0081ef30.cpp
 +++ b/rebuild/src/compiled/00/81/CMap_SetEngineThemeAtIncludingExtraCells_0081ef30.cpp
 @@ -1,67 +1,6 @@
 -// CMap::SetEngineThemeAtIncludingExtraCells(long x, long y, unsigned long themeDefIndex, unsigned long layer) -- set one theme layer of a height-map cell (extra border cells included): a non-zero theme definition is first added to the map's theme palette and its palette index stored, zero clears the layer
-+// CMap::SetEngineThemeAtIncludingExtraCells(long x, long y, unsigned long theme, unsigned long layer) -- one theme layer of a height map cell; a theme that is not 0 gets its palette index first
++// CMap::SetEngineThemeAtIncludingExtraCells(long x, long y, unsigned long theme_def_index, unsigned long index) -- one theme layer of a height map cell; a theme that is not 0 gets its palette index first
  // Leaf: ?SetEngineThemeAtIncludingExtraCells@CMap@@IAEXJJKK@Z
 -// Retail: Fable.exe (TLC, VC7.1) function @ 0x0081EF30, length 129 bytes.
 -// Name: Ego_r.pdb 0x00679B50 + FableWin.pdb 0x02237DC0 ?SetEngineThemeAtIncludingExtraCells@CMap@@IAEXJJKK@Z (protected, unsigned long
@@ -376,10 +464,10 @@ index 598b098..a76180f 100644
 +// The body stands in the file of its caller CMap::ApplyScriptedMapBrushUpdate 0x008203A0, as in map.cpp.
 +#include "../src/compiled/00/82/CMap_ApplyScriptedMapBrushUpdate_008203a0.cpp"
 diff --git a/rebuild/src/compiled/00/82/CMap_ApplyScriptedMapBrushUpdate_008203a0.cpp b/rebuild/src/compiled/00/82/CMap_ApplyScriptedMapBrushUpdate_008203a0.cpp
-index a8bd288..f32d23c 100644
+index a8bd288..6e77473 100644
 --- a/rebuild/src/compiled/00/82/CMap_ApplyScriptedMapBrushUpdate_008203a0.cpp
 +++ b/rebuild/src/compiled/00/82/CMap_ApplyScriptedMapBrushUpdate_008203a0.cpp
-@@ -1,174 +1,99 @@
+@@ -1,174 +1,98 @@
 -// CMap::ApplyScriptedMapBrushUpdate(float amount, CScriptedMapBrush* brush)
 -// Leaf: ?ApplyScriptedMapBrushUpdate@CMap@@QAEXMPAVCScriptedMapBrush@@@Z
 -// Naming wave 18: the shared const float 1e-4f at 0x0129BA3C is ?DELTA_NOTIONAL_ZERO@@3MB (raw Ego_r public + typed data record; was EPSILON).
@@ -391,8 +479,8 @@ index a8bd288..f32d23c 100644
 -inline float fabs(float x) { return (float)fabs((double)x); }
 -extern const float g_maxSize_012724c0;            // 0x012724C0 (2048.0f)
 -extern const float DELTA_NOTIONAL_ZERO;           // 0x0129BA3C (1e-4f)
-+// CMap::ApplyScriptedMapBrushUpdate(float amount, const CScriptedMapBrush& brush) -- lay a scripted map brush over the height map: in part (heights only, weighted by the distance from the
-+//   middle) while amount is below 1, else wholly, with themes, blends and things; then tell the world map which area changed
++// CMap::ApplyScriptedMapBrushUpdate(float interpolate, const CScriptedMapBrush& brush) -- lay a scripted map brush over the height map: in part (heights only, weighted by the distance from the
++//   middle) while interpolate is below 1, else wholly, with themes, blends and things; then tell the world map which area changed
 +// Leaf: ?ApplyScriptedMapBrushUpdate@CMap@@IAEXMABVCScriptedMapBrush@@@Z
 +// Flags: /d2inlT80
 +// Inline-budget: /d2inlT80 -- Fable.exe expands SetEngineThemeAtIncludingExtraCells at its one call here and calls it from CMap::CopyPos (0x0081F2F1). Eight plain spellings of the two bodies
@@ -554,55 +642,70 @@ index a8bd288..f32d23c 100644
 -//   0x004FC560 ?ConvertLocalMapAreaToWorldArea@CWorldMap@@QBE?AVC2DBoxI@@JABV2@@Z (was ?GetWorldBox@CMapRegionTable@@QAE?AVC2DBoxI@@JABV2@@Z)
 -class CWorldMap { public: C2DBoxI ConvertLocalMapAreaToWorldArea(long, C2DBoxI const&) const; };
 -void CMap::ApplyScriptedMapBrushUpdate(float amount, CScriptedMapBrush* brush)
-+void CMap::ApplyScriptedMapBrushUpdate(float amount, const CScriptedMapBrush& brush)
++void CMap::ApplyScriptedMapBrushUpdate(float interpolate, const CScriptedMapBrush& brush)
  {
 -    const C2DBoxI& area = brush->GetGameArea();
-+    const C2DBoxI& area = brush.GetGameArea();
-     C2DBoxI box = area;
-     ++box.TLX;
-     ++box.TLY;
+-    C2DBoxI box = area;
+-    ++box.TLX;
+-    ++box.TLY;
 -    long centreX = box.BRX - (box.BRX - box.TLX) / 2;
 -    long centreY = box.BRY - (box.BRY - box.TLY) / 2;
 -    float invRadius = 1.0f / C2DVector((float)(centreX - box.BRX), (float)(centreY - box.BRY)).GetLength();
 -    if (fabs(amount - 1.0f) > 1e-4f) {
-+    long centre_x = box.BRX - (box.BRX - box.TLX) / 2;
-+    long centre_y = box.BRY - (box.BRY - box.TLY) / 2;
-+    float inverse_radius = 1.0f / C2DVector((float)(centre_x - box.BRX), (float)(centre_y - box.BRY)).GetMagnitude();
-+    if (fabsf(amount - 1.0f) > 1e-4f) {
-         for (long y = box.TLY; y < box.BRY; ++y) {
-             for (long x = box.TLX; x < box.BRX; ++x) {
+-        for (long y = box.TLY; y < box.BRY; ++y) {
+-            for (long x = box.TLX; x < box.BRX; ++x) {
 -                float distance = C2DVector((float)(x - centreX), (float)(y - centreY)).GetLength() * invRadius;
-+                float distance = C2DVector((float)(x - centre_x), (float)(y - centre_y)).GetMagnitude() * inverse_radius;
-                 float falloff = 1.0f - distance;
-                 falloff = falloff * falloff;
-                 float weight = falloff * amount;
+-                float falloff = 1.0f - distance;
+-                falloff = falloff * falloff;
+-                float weight = falloff * amount;
 -                double p3 = pow(amount, 3.0);
 -                double p4 = pow(amount, 4.0);
 -                weight = weight * (float)p3 + (float)p4;
-+                double amount_3 = pow((double)amount, 3.0);
-+                double amount_4 = pow((double)amount, 4.0);
-+                weight = weight * (float)amount_3 + (float)amount_4;
-                 if (weight > 1.0f)
-                     weight = 1.0f;
+-                if (weight > 1.0f)
+-                    weight = 1.0f;
 -                float oldHeight = HeightMap->GetCellIncludingExtraCells(x, y).Height;
 -                float height = brush->GetGameHeight(x, y) * weight + (1.0f - weight) * oldHeight;
+-                HeightMap->SetSizeZAt(C2DCoordI(x, y), height);
++    C2DBoxI area = brush.GetGameArea();
++    ++area.TLX;
++    ++area.TLY;
++    long centre_x = area.BRX - (area.BRX - area.TLX) / 2;
++    long centre_y = area.BRY - (area.BRY - area.TLY) / 2;
++    float oo_max_distance = 1.0f / C2DVector((float)(centre_x - area.BRX), (float)(centre_y - area.BRY)).GetMagnitude();
++    if (fabsf(interpolate - 1.0f) > 1e-4f) {
++        for (long y = area.TLY; y < area.BRY; ++y) {
++            for (long x = area.TLX; x < area.BRX; ++x) {
++                float distance = C2DVector((float)(x - centre_x), (float)(y - centre_y)).GetMagnitude() * oo_max_distance;
++                float point_interpolate = 1.0f - distance;
++                point_interpolate = point_interpolate * point_interpolate;
++                float new_interpolate = point_interpolate * interpolate;
++                double interpolate_3 = pow((double)interpolate, 3.0);
++                double interpolate_4 = pow((double)interpolate, 4.0);
++                new_interpolate = new_interpolate * (float)interpolate_3 + (float)interpolate_4;
++                if (new_interpolate > 1.0f)
++                    new_interpolate = 1.0f;
 +                float old_height = HeightMap->GetCell(C2DCoordI(x, y)).Height;
-+                float height = brush.GetGameHeight(x, y) * weight + (1.0f - weight) * old_height;
-                 HeightMap->SetSizeZAt(C2DCoordI(x, y), height);
++                float new_height = brush.GetGameHeight(x, y) * new_interpolate + (1.0f - new_interpolate) * old_height;
++                HeightMap->SetSizeZAt(C2DCoordI(x, y), new_height);
              }
          }
      } else {
-         for (long y = box.TLY; y < box.BRY; ++y) {
-             for (long x = box.TLX; x < box.BRX; ++x) {
+-        for (long y = box.TLY; y < box.BRY; ++y) {
+-            for (long x = box.TLX; x < box.BRX; ++x) {
 -                float height = brush->GetGameHeight(x, y);
-+                float height = brush.GetGameHeight(x, y);
-                 HeightMap->SetSizeZAt(C2DCoordI(x, y), height);
-                 for (long layer = 0; layer < 3; ++layer)
+-                HeightMap->SetSizeZAt(C2DCoordI(x, y), height);
+-                for (long layer = 0; layer < 3; ++layer)
 -                    SetEngineThemeAtIncludingExtraCells(x, y, brush->GetTheme(x, y, layer), layer);
-+                    SetEngineThemeAtIncludingExtraCells(x, y, brush.GetTheme(x, y, layer), layer);
-                 for (long blend = 0; blend < 2; ++blend)
+-                for (long blend = 0; blend < 2; ++blend)
 -                    SetEngineBlendAtIncludingExtraCells(x, y, brush->GetThemeBlend(x, y, blend), blend);
-+                    SetEngineBlendAtIncludingExtraCells(x, y, brush.GetThemeBlend(x, y, blend), blend);
++        for (long y = area.TLY; y < area.BRY; ++y) {
++            for (long x = area.TLX; x < area.BRX; ++x) {
++                float new_height = brush.GetGameHeight(x, y);
++                HeightMap->SetSizeZAt(C2DCoordI(x, y), new_height);
++                for (long c1 = 0; c1 < 3; ++c1)
++                    SetEngineThemeAtIncludingExtraCells(x, y, brush.GetTheme(x, y, c1), c1);
++                for (long c1 = 0; c1 < 2; ++c1)
++                    SetEngineBlendAtIncludingExtraCells(x, y, brush.GetThemeBlend(x, y, c1), c1);
              }
          }
 -        UpdateBrushHeights(brush);
@@ -618,17 +721,17 @@ index a8bd288..f32d23c 100644
 -}
 \ No newline at end of file
 +    long map_number = World.PeekWorldMap().GetMapNumberAt(WorldPos);
-+    C2DBoxI world_area = World.PeekWorldMap().ConvertLocalMapAreaToWorldArea(map_number, brush.GetGameArea());
-+    World.GetWorldMap().HeightAreaChanged(&world_area);
++    C2DBoxI global_space_area = World.PeekWorldMap().ConvertLocalMapAreaToWorldArea(map_number, brush.GetGameArea());
++    World.GetWorldMap().HeightAreaChanged(&global_space_area);
 +}
 +
-+void CMap::SetEngineThemeAtIncludingExtraCells(long x, long y, unsigned long theme, unsigned long layer)   // 0x0081EF30, a row of its own on this file
++void CMap::SetEngineThemeAtIncludingExtraCells(long x, long y, unsigned long theme_def_index, unsigned long index)   // 0x0081EF30, a row of its own on this file
 +{
-+    if (theme > 0) {
-+        long index = AddThemeDefIndexToPalette(theme);
-+        HeightMap->GetCell(C2DCoordI(x, y)).EngineThemePaletteIndex[layer] = (unsigned char)index;
++    if (theme_def_index > 0) {
++        unsigned long theme_palette_index = AddThemeDefIndexToPalette(theme_def_index);
++        HeightMap->GetCell(C2DCoordI(x, y)).EngineThemePaletteIndex[index] = (unsigned char)theme_palette_index;
 +    } else
-+        HeightMap->GetCell(C2DCoordI(x, y)).EngineThemePaletteIndex[layer] = 0;
++        HeightMap->GetCell(C2DCoordI(x, y)).EngineThemePaletteIndex[index] = 0;
 +}
 diff --git a/rebuild/src/compiled/00/82/CMap_UpdateScriptedMapBrushes_00820ab0.cpp b/rebuild/src/compiled/00/82/CMap_UpdateScriptedMapBrushes_00820ab0.cpp
 index 7707ffa..cfab8f5 100644
@@ -754,11 +857,11 @@ index 7707ffa..cfab8f5 100644
 \ No newline at end of file
 +}
 diff --git a/rebuild/src/compiled/00/82/CMap_ApplyScriptedMapBrush_00820b80.cpp b/rebuild/src/compiled/00/82/CMap_ApplyScriptedMapBrush_00820b80.cpp
-index dc987b8..a3f9863 100644
+index dc987b8..664a966 100644
 --- a/rebuild/src/compiled/00/82/CMap_ApplyScriptedMapBrush_00820b80.cpp
 +++ b/rebuild/src/compiled/00/82/CMap_ApplyScriptedMapBrush_00820b80.cpp
 @@ -1,91 +1,44 @@
-+// CMap::ApplyScriptedMapBrush(const CCharString& name, bool over_time) -- queue a scripted map brush as an update area; without over_time, or when its creation time fits in one frame, apply it fully now
++// CMap::ApplyScriptedMapBrush(const CCharString& name, bool use_script_time) -- queue a scripted map brush as an update area; without use_script_time, or when its creation time fits in one frame, apply it fully now
  // Leaf: ?ApplyScriptedMapBrush@CMap@@QAEXABVCCharString@@_N@Z
 -// CMap::ApplyScriptedMapBrush(const CCharString& name, bool overTime) -- queue a scripted map brush as an update area (timer + name) and, when it is applied at once (or its creation time fits in one frame), apply it fully and zero the new area's timer
 -// Naming wave 18: the global stand-in g_FramesPerSecond (0x01375550) is the protected static long CMainGameComponent::ConstantFPS, read through the
@@ -867,7 +970,7 @@ index dc987b8..a3f9863 100644
 +#include "engine/CMainGameComponent.h"
  
 -void CMap::ApplyScriptedMapBrush(const CCharString& name, bool overTime)
-+void CMap::ApplyScriptedMapBrush(const CCharString& name, bool over_time)
++void CMap::ApplyScriptedMapBrush(const CCharString& name, bool use_script_time)
  {
 -    CScriptedMapBrush* brush = GetScriptedMapBrush(name);
 -    brush->GetGameArea();
@@ -877,12 +980,74 @@ index dc987b8..a3f9863 100644
 +    CScriptedMapBrush& brush = GetScriptedMapBrush(name);
 +    brush.GetGameArea();
 +    ScriptedMapBrushUpdateAreas.push_back(CScriptedMapBrushUpdateArea(brush.GetCreationTime(), brush.GetName()));
-+    if (!over_time || 1.0f / CMainGameComponent::GetConstantFPS() >= brush.GetCreationTime()) {
++    if (!use_script_time || 1.0f / CMainGameComponent::GetConstantFPS() >= brush.GetCreationTime()) {
          ApplyScriptedMapBrushUpdate(1.0f, brush);
          ScriptedMapBrushUpdateAreas.back().Timer = 0;
      }
 -}
 \ No newline at end of file
++}
+diff --git a/rebuild/src/compiled/00/82/CMapBrushApplier00820c90_ApplyAll_00820c90.cpp b/rebuild/src/compiled/00/82/CMapBrushApplier00820c90_ApplyAll_00820c90.cpp
+index 64e8fe3..a7da0f6 100644
+--- a/rebuild/src/compiled/00/82/CMapBrushApplier00820c90_ApplyAll_00820c90.cpp
++++ b/rebuild/src/compiled/00/82/CMapBrushApplier00820c90_ApplyAll_00820c90.cpp
+@@ -1,25 +1,33 @@
+-// CMapBrushApplier_00820c90::ApplyAll() -- for every node of the list whose sentinel is at +0xc, apply the scripted map brush (0x00820B80) of the node's mode block (+8, CModeBlock::GetAnimFilter @ 0x0082E250 with 1)
+-// Retail: Fable.exe (TLC, VC7.1) function @ 0x00820C90, length 48 bytes.
+-// Callees: CModeBlock::GetAnimFilter @ 0x0082E250 (on the node's +8, 1), CMap::ApplyScriptedMapBrush @ 0x00820B80 (on `this`, the filter). Shape: the sentinel-based
+-// list walk (`mov esi,[eax] ; cmp esi,eax` then `cmp esi,[edi+0Ch]`), `nop`-aligned loop top. The chunk label "CGraphicBankManager::FrameEnd" is propagated; named by address.
+-struct CModeBlock_00820c90 {
+-    void* GetAnimFilter(long flag);                // 0x0082E250
+-};
+-struct SBankNode_00820c90 {                        // a list node: next, prev, the payload
+-    SBankNode_00820c90* m_pNext;
+-    SBankNode_00820c90* m_pPrev;
+-    CModeBlock_00820c90 m_block;                   // +0x08
+-};
++// CMap::ApplyAllScriptedMapBrushes() -- queue every scripted map brush of the list, each over its own creation time
++// Leaf: ?ApplyAllScriptedMapBrushes@CMap@@QAEXXZ
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x00820C90, 44 bytes, no direct caller. Callees: CScriptedMapBrush::GetName 0x0082E250, CMap::ApplyScriptedMapBrush 0x00820B80.
++// Name: Ego_r.pdb and FableWin.pdb (map.cpp 159-164): the same walk with GetName and ApplyScriptedMapBrush(name, true). Was landed as CMapBrushApplier_00820c90::ApplyAll.
++#define FABLE_RETAIL_MAP_CACHED_VOLUMES_PASS26
++#define FABLE_RETAIL_CMAP_CLASS
++#define FABLE_RETAIL_CMAP_THEMEPALETTE
++#define FABLE_RETAIL_CMAP_SCRIPTEDMAPBRUSHES
++#define FABLE_RETAIL_CIDRAWMAP
++#define FABLE_RETAIL_CIDRAWMAP_DRAW
++#define FABLE_RETAIL_CHEIGHTMAPCELL
++#define FABLE_RETAIL_CHEIGHTMAP_GETCELL
++#define FABLE_RETAIL_C2DBOXI
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CCOUNTEDPOINTER
++#define FABLE_RETAIL_SCOPED_PTR
++#define FABLE_RETAIL_CWORLDMAP
++#define FABLE_RETAIL_CWORLD
++#define FABLE_RETAIL_STLP_LIST
++#define FABLE_RETAIL_BASE_OBJECT
++#define FABLE_RETAIL_CSCRIPTEDMAPBRUSH
++#define FABLE_RETAIL_CSCRIPTEDMAPBRUSH_GETNAME
++#include "fable_string.h"
++#include "stlport/fable_map.h"
++#include "stlport/fable_containers.h"
++#include "engine/CContainmentVolume.h"
++#include "engine/CMap.h"
+ 
+-struct CMapBrushApplier_00820c90 {
+-    unsigned char      _pad[0xc];
+-    SBankNode_00820c90* m_pHead;                   // +0x0c (the sentinel)
+-    void ApplyScriptedMapBrush(void* filter);      // 0x00820B80
+-    void ApplyAll();
+-};
+-
+-void CMapBrushApplier_00820c90::ApplyAll()
++void CMap::ApplyAllScriptedMapBrushes()
+ {
+-    for (SBankNode_00820c90* node = m_pHead->m_pNext; node != m_pHead; node = node->m_pNext)
+-        ApplyScriptedMapBrush(node->m_block.GetAnimFilter(1));
+-}
+\ No newline at end of file
++    for (std::list<CScriptedMapBrush>::iterator it = ScriptedMapBrushes.begin(); it != ScriptedMapBrushes.end(); ++it)
++        ApplyScriptedMapBrush(it->GetName(), true);
 +}
 diff --git a/rebuild/src/compiled/00/82/CHeightMap_SetSizeZAt_00825440.cpp b/rebuild/src/compiled/00/82/CHeightMap_SetSizeZAt_00825440.cpp
 index 1cc8c5e..f70e5d8 100644
@@ -919,6 +1084,214 @@ index 1cc8c5e..f70e5d8 100644
  
  namespace {   // Fidelity: scaffolding, not retail (emits the inline body as the pick-any COMDAT that CMap::ApplyScriptedMapBrushUpdate 0x008203A0 has too)
  // An explicit instantiation may name a private member; nothing calls Address().
+diff --git a/rebuild/src/compiled/00/88/CGameScriptInterface_ApplyScriptBrush_0088f480.cpp b/rebuild/src/compiled/00/88/CGameScriptInterface_ApplyScriptBrush_0088f480.cpp
+index f2f6f00..ec72c29 100644
+--- a/rebuild/src/compiled/00/88/CGameScriptInterface_ApplyScriptBrush_0088f480.cpp
++++ b/rebuild/src/compiled/00/88/CGameScriptInterface_ApplyScriptBrush_0088f480.cpp
+@@ -1,135 +1,18 @@
++// CGameScriptInterface::ApplyScriptBrush(const CCharString& name) const -- have the world map apply the named scripted map brush over the brush's own creation time
+ // Leaf: ?ApplyScriptBrush@CGameScriptInterface@@UBEXABVCCharString@@@Z
+-// CGameScriptInterface::ApplyScriptBrush(const CCharString& name) const -- apply the named script brush through the world map (CWorld slot 12, 0x004FE510 with the name and 1)
+-// Plan phase 5 (2026-11-05), CCountedPointer wave: the local CCountedPointer / count-block stand-ins replaced by the shared engine/CCountedPointer.h (Ego_r.pdb: CCountedPointer<T> Data +0x0 / Info +0x4; CCPPointerInfo RefCount +0x0 / DeleteFunc +0x4 / Data +0x8).
+-// Retail: Fable.exe (TLC, VC7.1) function @ 0x0088F480, length 32 bytes.
+-// Callees: CWorld virtual slot 12 (+0x30), the world map's brush application @ 0x004FE510 (labelled "CDrawQuestInfo::OracleSymbolPushBack", propagated). Shape: the arguments pushed before the virtual call, `ret 4`.
+-struct CDisplayEngine_Retail;
+-struct CPlayerManager_Retail;
+-class CWorld;
+-struct CThingPhysics_Retail;
+-struct CThing_Retail {
+-    virtual void v000(); virtual void v001(); virtual void v002(); virtual void v003(); virtual void v004(); virtual void v005(); virtual void v006(); virtual void v007();
+-    virtual void v008(); virtual void v009(); virtual void v010(); virtual void v011(); virtual void v012(); virtual void v013(); virtual void v014(); virtual void v015();
+-    virtual void v016(); virtual void v017(); virtual void v018(); virtual void v019(); virtual void v020(); virtual void v021(); virtual void v022(); virtual void v023();
+-    virtual void v024(); virtual void v025(); virtual void v026(); virtual void v027();
+-    virtual void SetAsDrawable(bool drawable);      // slot 28 (+0x70)
+-    unsigned char        _pad04[0xc];              // +0x04 .. +0x10
+-    unsigned char        m_type;                   // +0x10 (1 = the player creature, 2 = an AI creature)
+-    unsigned char        _pad11[0x4f];
+-    CThingPhysics_Retail* m_pPhysics;              // +0x60
+-    unsigned char        _pad64[8];
+-    CThingPhysics_Retail* GetPhysics() { return m_pPhysics; }
+-    unsigned char        m_flags;                  // +0x6c (bit 1 = physical, bit 3 = creature)
+-    unsigned char        _pad6d[0x24];
+-    unsigned char        m_dead : 1;               // +0x91 bit 0
+-    unsigned char        m_91_1 : 7;
+-    unsigned char        m_92_0 : 4;               // +0x92
+-    unsigned char        m_gameStatePersisted : 1; //       bit 4
+-    unsigned char        m_92_5 : 1;
+-    unsigned char        m_limboKeepsScript : 1;   //       bit 6
+-    unsigned char        _pad93[0x29];
+-    unsigned char        m_damageable : 1;         // +0xbc bit 0
+-    unsigned char        m_bc_1 : 1;
+-    unsigned char        m_respondToHit : 1;       //       bit 2
+-    unsigned char        _padbd[0x17];
+-    unsigned char        m_houseLockingOverridden : 1;   // +0xd4 bit 0
+-    unsigned char        _padd5[0xf];
+-    long                 m_shotAccuracyPercentage; // +0xe4
+-    unsigned char        _pade8[0x74];
+-    unsigned char        m_15c_0 : 6;              // +0x15c
+-    unsigned char        m_followsHeroThroughTeleporters : 1;   // bit 6
+-    unsigned char        m_15c_7 : 1;
+-    unsigned char        m_useMovementInActions : 1;            // +0x15d bit 0
+-    unsigned char        m_15d_1 : 7;
+-    unsigned char        _pad15e[0x32];
+-    float                m_aiMaxWalkingSpeed;      // +0x190
+-    unsigned char        _pad194[4];
+-    float                m_aiMaxRunningSpeed;      // +0x198
+-    unsigned char        _pad19c[0x1c];
+-    float                m_playerMaxWalkingSpeed;  // +0x1b8
+-    unsigned char        _pad1bc[4];
+-    float                m_playerMaxRunningSpeed;  // +0x1c0
+-    void SetMaxHealth(float health, bool flag);    // 0x006A5260 (CThingPhysical)
+-    bool IsPickPocketable();                       // 0x00665E90 (CThingCreatureBase)
+-    void SetHiddenOnMiniMap(bool hidden);          // 0x006626A0 (CThingCreatureBase)
+-    void SetHasInformation(long kind, bool a, bool b, bool c);   // 0x00830EB0 (CThingAICreature)
+-    void SetAsGameStatePersisted(bool persisted);  // 0x004C7880 (CThing)
+-    void ResetMaxRunningSpeedToDefault();          // 0x006A9BC0 (CThingPlayerCreature)
+-    void ResetMaxWalkingSpeedToDefault();          // 0x006A9B70 (CThingPlayerCreature; the manifest repeats the running label)
+-    void RemoveMovementBlockingModes();            // 0x0085F600
+-    void SetCutscenePauseBehaviour(long behaviour);   // 0x004C78A0 (CThing)
+-    long GetSex();                                 // 0x00661FF0 (CThingCreatureBase; the label "CPixelShader::CountReferences" is propagated)
+-    void PreloadBasicAnimations();                 // 0x00663610 (CThingCreatureBase)
+-    void SetInLimbo(bool inLimbo);                 // 0x004C8CF0 (CThing)
+-};
+-#include "engine/CCountedPointer.h"
+-// CScriptThing: the retail model from engine/CScriptThing.h (: CBaseClass, vtable 0x01238C8C, 79 slots, 0xc).
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x0088F480, 32 bytes. Callees: CWorld::GetWorldMap (slot 12 of CWorld's table), CWorldMap::ApplyScriptedMapBrush 0x004FE510.
++//   FableWin.exe has the same two calls (game_script_interface_actions.cpp 10691-10694).
+ #define FABLE_RETAIL_NSCRIPT
+-#include "engine/CScriptThing.h"
+-class CCharString;
+-struct CRegion_Retail {
+-    unsigned char _pad[0x18];
+-    unsigned char m_name[4];                       // +0x18 (a CCharString)
+-};
+-struct CThingManager_Retail {
+-    CThing_Retail* GetThingWithUID(__int64 uid);   // 0x0051ED80 (the label "CStopWatch::GetTicks" is propagated)
+-    void OnThingKill(CThing_Retail* thing);        // 0x00520C80
+-};
+-struct CWorldMap_Retail {
+-    virtual void v000(); virtual void v001(); virtual void v002(); virtual void v003(); virtual void v004(); virtual void v005(); virtual void v006(); virtual void v007();
+-    virtual void v008(); virtual void v009();
+-    virtual bool IsMapLoaded(long map);            // slot 10 (+0x28)
+-    long GetMapNumberFromScriptName(const CCharString& brushName);   // 0x004FB880
+-    bool IsMapLoadedOnPlayerProximity(long map);   // 0x004FD000
+-    long GetCurrentRegionNumber();                 // 0x004FB150 (the label "CWorld::DrawGetEnvironment" is propagated)
+-    CRegion_Retail* GetRegion(long region);        // 0x004FC180
+-    void SetRegionsAsConnectedInGraph(long a, long b, long c);   // 0x004FC970
+-    long GetRegionNumberFromName(const CCharString& brushName);      // 0x004FC210
+-    void ApplyScriptBrush(const CCharString& brushName, long flag);  // 0x004FE510 (the label "CDrawQuestInfo::OracleSymbolPushBack" is propagated)
+-};
+-struct CEnvironmentSpellEffectInterpolator_Retail;
+-struct CEnvironment_Retail {
+-    unsigned char _pad[0x1964];
+-    CEnvironmentSpellEffectInterpolator_Retail* m_pSpellEffects;   // +0x1964
+-    void TransitionThemeToDefault(long priority, long flag, float time);   // 0x006B3880 (labelled "CEnvironmentThemePriorityStackEntry_TransitionToDefault")
+-    CEnvironmentSpellEffectInterpolator_Retail* GetSpellEffects() { return m_pSpellEffects; }
+-};
+-enum EOpinionAttitudeType { OPINION_ATTITUDE_NONE = 0 };
+-struct COpinionReactionManager_Retail {
+-    EOpinionAttitudeType GetOpinionAttitudeToPlayer(CThing_Retail* thing);   // 0x00701840
+-};
+-struct CScriptConversationManager_Retail {
+-    long MakeNewConversation(CThing_Retail* thing, bool a, bool b);   // 0x006E61A0
+-    void AddPersonToConversation(long conversation, CThing_Retail* thing);   // 0x006E5800
+-};
+-class CWorld { public:
+-    virtual void v000(); virtual void v001(); virtual void v002();
+-    virtual CThingManager_Retail* GetThingManager();   // slot 3 (+0x0c)
+-        virtual void v004(); virtual void v005(); virtual void v006(); virtual void v007(); virtual void v008(); virtual void v009(); virtual void v010(); virtual void v011();
+-    virtual CWorldMap_Retail* GetWorldMapForEdit();  // slot 12 (+0x30)
+-    virtual CWorldMap_Retail* GetWorldMap();         // slot 13 (+0x34)
+-    unsigned char                        _pad04[0x10];
+-    CWorldMap_Retail*                    PWorldMap_ptr;          // +0x14 (engine/CWorld.h)
+-    CEnvironment_Retail*                 PEnvironment_ptr;       // +0x18
+-    unsigned char                        _pad1c[0x58];
+-    COpinionReactionManager_Retail*      POpinionReactionManager_Data;   // +0x74
+-    unsigned char                        _pad78[4];
+-    CScriptConversationManager_Retail*   PScriptConversationManager_ptr; // +0x7c
+-    CEnvironment_Retail* GetEnvironment() { return PEnvironment_ptr; }
+-};
+-class CGameScriptInterface { public:
+-    virtual void v000();
+-    CWorld*                 World;                           // +0x04 (engine/CGameScriptInterface.h)
+-    long                    Component;
+-    CDisplayEngine_Retail*  DisplayEngine;                   // +0x0c
+-    long                    DefinitionManager;
+-    CPlayerManager_Retail*  PlayerManager;                   // +0x14
+-    unsigned char           _pad18[0x15];
+-    bool                    AllowScreenFadingIfAlreadyFaded; // +0x2d
+-    virtual void ApplyScriptBrush(const CCharString& brushName) const;
+-};
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CWORLD
++#define FABLE_RETAIL_CWORLDMAP
++#define FABLE_RETAIL_CWORLDMAP_APPLYSCRIPTEDMAPBRUSH
++#include "engine/CGameScriptInterface.h"
++#include "fable_string.h"
++#include "engine/CWorld.h"
++#include "engine/CWorldMap.h"
+ 
+-void CGameScriptInterface::ApplyScriptBrush(const CCharString& brushName) const
++void CGameScriptInterface::ApplyScriptBrush(const CCharString& name) const
+ {
+-    World->GetWorldMapForEdit()->ApplyScriptBrush(brushName, 1);
+-}
+\ No newline at end of file
++    World->GetWorldMap().ApplyScriptedMapBrush(name, true);
++}
+diff --git a/rebuild/tests/00/4f/CMapBrushOwner004fe510_ApplyScriptedMapBrushByName_004fe510_test.cpp b/rebuild/tests/00/4f/CMapBrushOwner004fe510_ApplyScriptedMapBrushByName_004fe510_test.cpp
+index 46107c0..9d4fc4c 100644
+--- a/rebuild/tests/00/4f/CMapBrushOwner004fe510_ApplyScriptedMapBrushByName_004fe510_test.cpp
++++ b/rebuild/tests/00/4f/CMapBrushOwner004fe510_ApplyScriptedMapBrushByName_004fe510_test.cpp
+@@ -1,18 +1,32 @@
++// Behaviour test for 0x004FE510, CWorldMap::ApplyScriptedMapBrush(name, use_script_time). It links the row's object.
++// The world map keeps a map from a brush's name to the number of its map. The found number picks one of the CMapInfo entries, 72 bytes each, whose map pointer is at 0x10. That map gets the
++// caller's own name object and the flag. A name that is not there changes nothing. The search in the tree and CMap's function are stubs that check what they are given.
+ #include <cstdio>
+-#include <cstring>
+-#include <cmath>
+ #include <cstdlib>
++#include <cstring>
++
++#pragma comment(linker, "/alternatename:@ApplyInWorld@16=?ApplyScriptedMapBrush@CWorldMap@@QAEXABVCCharString@@_N@Z")
++#pragma comment(linker, "/alternatename:?ApplyScriptedMapBrush@CMap@@QAEXABVCCharString@@_N@Z=@ApplyInMap@16")
++#pragma comment(linker, "/alternatename:??$_M_find@VCCharString@@@?$_Rb_tree@VCCharString@@U?$pair@$$CBVCCharString@@J@std@@U?$_Select1st@U?$pair@$$CBVCCharString@@J@std@@@3@U?$less@VCCharString@@@3@V?$allocator@U?$pair@$$CBVCCharString@@J@std@@@3@@std@@ABEPAU?$_Rb_tree_node@U?$pair@$$CBVCCharString@@J@std@@@1@ABVCCharString@@@Z=@Find@12")
++
++#pragma comment(linker, "/alternatename:?_M_find@?$_Rb_tree@VCCharString@@U?$pair@$$CBVCCharString@@J@std@@U?$_Select1st@U?$pair@$$CBVCCharString@@J@std@@@3@U?$less@VCCharString@@@3@V?$allocator@U?$pair@$$CBVCCharString@@J@std@@@3@@std@@ABEPAU?$_Rb_tree_node@U?$pair@$$CBVCCharString@@J@std@@@2@ABVCCharString@@@Z=@Find@12")   // the compiler gives the template member this second name
++extern "C" void __fastcall ApplyInWorld(void* world_map, int, const long* name, int use_script_time);
++struct Node { long Base[4]; long Name; long Map; };
++static Node g_head, g_found; static unsigned long g_world[40]; static unsigned char g_infos[5 * 72]; static long g_maps[5]; static long g_name = 'A'; static bool g_there, g_bad; static int g_finds, g_applies, g_map, g_flag;
++extern "C" void* __fastcall Find(const void* tree, int, const long* name) { if (tree != g_world + 5 || name != &g_name) g_bad = true; ++g_finds; return g_there ? &g_found : &g_head; }
++extern "C" void __fastcall ApplyInMap(long* map, int, const long* name, int use_script_time) { if (name != &g_name) g_bad = true; ++g_applies; g_map = (int)(map - g_maps); g_flag = use_script_time & 255; }
++
++static void Run(const char* what, bool there, long number, int flag)
++{
++    g_there = there; g_found.Name = 'A'; g_found.Map = number; g_finds = g_applies = 0; g_map = g_flag = -1; ApplyInWorld(g_world, 0, &g_name, flag);
++    if (g_bad || g_finds != 1 || g_applies != (there ? 1 : 0) || (there && (g_map != number || g_flag != flag))) { std::printf("%s: %d searches, %d calls, map %d, flag %d\n", what, g_finds, g_applies, g_map, g_flag); g_bad = true; }
++}
+ 
+-class CCharString { public: const char* s; };
+-struct CRetailNameMap { struct node { node* left; node* parent; node* right; long colour; const char* key; long value; }; node* head; node nodes[3];
+-    CRetailNameMap() { head = &nodes[0]; nodes[1].key = "a"; nodes[1].value = 1; nodes[2].key = "b"; nodes[2].value = 0; }
+-    node* Find(const CCharString& k) { for (int i = 1; i < 3; ++i) if (!std::strcmp(nodes[i].key, k.s)) return &nodes[i]; return head; } };
+-static const char* g_applied = 0; static long g_flags = -1; static int g_which = -1;
+-class CMap { public: int id; void ApplyScriptedMapBrush(const CCharString& n, long f) { g_applied = n.s; g_flags = f; g_which = id; } };
+-struct SMapEntry { unsigned char p[0x10]; CMap* m_pMap; unsigned char r[72 - 0x14]; };
+-struct CMapBrushOwner { unsigned char p[0x14]; CRetailNameMap m_nameToIndex; unsigned char q[0x20 - 0x18]; SMapEntry* m_pEntries;
+-    void ApplyScriptedMapBrushByName(const CCharString& name, long flags) { CRetailNameMap* map = &m_nameToIndex; CRetailNameMap::node* found = map->Find(name); if (found != map->head) m_pEntries[found->value].m_pMap->ApplyScriptedMapBrush(name, flags); } };
+-int main() { CMap m0 = {0}, m1 = {1}; SMapEntry ents[2]; ents[0].m_pMap = &m0; ents[1].m_pMap = &m1; CMapBrushOwner o; o.m_pEntries = ents; CCharString a = {"a"}, z = {"z"};
+-    o.ApplyScriptedMapBrushByName(z, 3); if (g_which != -1) { std::printf("004fe510_TEST FAIL\n"); return 1; }
+-    o.ApplyScriptedMapBrushByName(a, 3); if (g_which != 1 || g_flags != 3 || g_applied != a.s) { std::printf("004fe510_TEST FAIL\n"); return 1; }
+-    std::printf("004fe510_TEST PASS\n"); return 0; }
+\ No newline at end of file
++int main()
++{
++    std::memset(g_infos, 0xEE, sizeof(g_infos)); int i; for (i = 0; i < 5; ++i) *(long**)(g_infos + i * 72 + 0x10) = &g_maps[i];
++    g_head.Map = 2; g_world[5] = (unsigned long)&g_head; g_world[8] = (unsigned long)g_infos; g_world[9] = g_world[10] = (unsigned long)(g_infos + sizeof(g_infos));
++    Run("first map", true, 0, 1); Run("last map", true, 4, 1); Run("at once", true, 3, 0); Run("no such brush", false, 1, 1);
++    if (g_bad) { std::printf("004fe510_TEST FAIL\n"); return 1; }
++    std::printf("004fe510_TEST PASS\n"); return 0;
++}
 diff --git a/rebuild/tests/00/81/CMapBrushList0081e960_GetScriptedMapBrush_0081e960_test.cpp b/rebuild/tests/00/81/CMapBrushList0081e960_GetScriptedMapBrush_0081e960_test.cpp
 index a58d679..a6d71a2 100644
 --- a/rebuild/tests/00/81/CMapBrushList0081e960_GetScriptedMapBrush_0081e960_test.cpp
@@ -1726,6 +2099,53 @@ index 6189740..96a6acf 100644
 +    if (g_bad) { std::printf("00820b80_TEST FAIL\n"); return 1; }
 +    std::printf("00820b80_TEST PASS\n"); return 0;
 +}
+diff --git a/rebuild/tests/00/82/CMapBrushApplier00820c90_ApplyAll_00820c90_test.cpp b/rebuild/tests/00/82/CMapBrushApplier00820c90_ApplyAll_00820c90_test.cpp
+index 340fd45..ec0c1c2 100644
+--- a/rebuild/tests/00/82/CMapBrushApplier00820c90_ApplyAll_00820c90_test.cpp
++++ b/rebuild/tests/00/82/CMapBrushApplier00820c90_ApplyAll_00820c90_test.cpp
+@@ -1,15 +1,30 @@
++// Behaviour test for 0x00820C90, CMap::ApplyAllScriptedMapBrushes. It links the row's object.
++// Every brush of the list, from the first to the last, is applied by its own name and with its creation time (the flag is true). GetName and ApplyScriptedMapBrush are stubs that write down what they get.
+ #include <cstdio>
+ #include <cstdlib>
+ #include <cstring>
+-static char g_seq[64] = "";
+-static void* g_filters[4]; static long g_nFilters = 0; static long g_flag = 0;
+-struct CModeBlock { int x; void* GetAnimFilter(long flag) { std::strcat(g_seq, "G"); g_flag = flag; return this; } };
+-struct SBankNode { SBankNode* m_pNext; SBankNode* m_pPrev; CModeBlock m_block; };
+-struct CMapBrushApplier { unsigned char _pad[0xc]; SBankNode* m_pHead; void ApplyScriptedMapBrush(void* filter) { std::strcat(g_seq, "A"); g_filters[g_nFilters++] = filter; }
+-    void ApplyAll() { for (SBankNode* node = m_pHead->m_pNext; node != m_pHead; node = node->m_pNext) ApplyScriptedMapBrush(node->m_block.GetAnimFilter(1)); } };
+-
+-int main() {
+-    SBankNode head, n1, n2; head.m_pNext = &n1; n1.m_pNext = &n2; n2.m_pNext = &head; CMapBrushApplier a; a.m_pHead = &head; a.ApplyAll();
+-    if (std::strcmp(g_seq, "GAGA") || g_filters[0] != &n1.m_block || g_filters[1] != &n2.m_block || g_flag != 1) { std::printf("00820c90_TEST FAIL\n"); return 1; } head.m_pNext = &head; g_seq[0] = 0; a.ApplyAll(); if (g_seq[0]) { std::printf("00820c90_TEST FAIL\n"); return 1; }
++
++#pragma comment(linker, "/alternatename:@ApplyAll@4=?ApplyAllScriptedMapBrushes@CMap@@QAEXXZ")
++#pragma comment(linker, "/alternatename:?GetName@CScriptedMapBrush@@QBEABVCCharString@@XZ=@GetName@4")
++#pragma comment(linker, "/alternatename:?ApplyScriptedMapBrush@CMap@@QAEXABVCCharString@@_N@Z=@Apply@16")
++
++extern "C" void __fastcall ApplyAll(void* map);
++
++struct Node { Node* Next; Node* Prev; char Brush; char Name; };
++static Node g_head, g_nodes[4]; static unsigned long g_map[8]; static char g_log[40]; static int g_n; static bool g_bad;
++extern "C" const char* __fastcall GetName(const char* brush) { return brush + 1; }
++extern "C" void __fastcall Apply(void* map, int, const char* name, int use_script_time) { if (map != g_map) g_bad = true; if (g_n < 38) { g_log[g_n++] = *name; g_log[g_n++] = (use_script_time & 255) == 1 ? '1' : '0'; } g_log[g_n] = 0; }
++
++static void Run(int count, const char* log)
++{
++    int i; Node* last = &g_head; for (i = 0; i < count; ++i) { Node* n = &g_nodes[i]; n->Name = (char)('A' + i); last->Next = n; n->Prev = last; last = n; }
++    last->Next = &g_head; g_head.Prev = last; g_map[3] = (unsigned long)&g_head; g_n = 0; g_log[0] = 0; ApplyAll(g_map);
++    if (std::strcmp(g_log, log)) { std::printf("%d brushes: %s, expected %s\n", count, g_log, log); g_bad = true; }
++}
++
++int main()
++{
++    g_head.Name = '-'; Run(3, "A1B1C1"); Run(1, "A1"); Run(0, "");
++    if (g_bad) { std::printf("00820c90_TEST FAIL\n"); return 1; }
+     std::printf("00820c90_TEST PASS\n"); return 0;
+-}
+\ No newline at end of file
++}
 diff --git a/rebuild/tests/00/82/CHeightMap_SetSizeZAt_00825440_test.cpp b/rebuild/tests/00/82/CHeightMap_SetSizeZAt_00825440_test.cpp
 index dc41aed..4a99319 100644
 --- a/rebuild/tests/00/82/CHeightMap_SetSizeZAt_00825440_test.cpp
@@ -1768,6 +2188,90 @@ index dc41aed..4a99319 100644
 +    Run(0, 0, 12.5f, 12.5f); Run(3, 5, 1.0f, 1.0f); Run(2, 1, 0.0f, 0.0f); Run(1, 4, -0.5f, 0.0f); Run(1, 4, 5000.0f, largest); Run(0, 3, 2048.0f, largest); Run(0, 3, 2047.0f, 2047.0f);
 +    if (g_bad) { std::printf("00825440_TEST FAIL\n"); return 1; }
      std::printf("00825440_TEST PASS\n"); return 0;
+-}
+\ No newline at end of file
++}
+diff --git a/rebuild/tests/00/88/CGameScriptInterface_ApplyScriptBrush_0088f480_test.cpp b/rebuild/tests/00/88/CGameScriptInterface_ApplyScriptBrush_0088f480_test.cpp
+index acb1d92..eb7adf5 100644
+--- a/rebuild/tests/00/88/CGameScriptInterface_ApplyScriptBrush_0088f480_test.cpp
++++ b/rebuild/tests/00/88/CGameScriptInterface_ApplyScriptBrush_0088f480_test.cpp
+@@ -1,59 +1,24 @@
++// Behaviour test for 0x0088F480, CGameScriptInterface::ApplyScriptBrush. It links the row's object.
++// The world is asked once for its world map to write to (slot 12 of its table; slot 13 is the read-only one), and that map applies the caller's own name object with the flag true.
+ #include <cstdio>
+ #include <cstdlib>
+ #include <cstring>
+-static char g_seq[64] = ""; static long g_arg[8]; static float g_farg = 0; static bool g_valid = true; static bool g_pick = false; static long g_sex = 3;
+-struct CThingPhysics_Retail { virtual void EnableGravity(bool e) { std::strcat(g_seq, "G"); g_arg[0] = e; } };
+-struct CThing_Retail {
+-    virtual void SetAsDrawable(bool d) { std::strcat(g_seq, "D"); g_arg[0] = d; }
+-    unsigned char m_type; CThingPhysics_Retail* m_pPhysics; unsigned char m_flags;
+-    unsigned char m_dead : 1; unsigned char m_91_1 : 7;
+-    unsigned char m_92_0 : 4; unsigned char m_gameStatePersisted : 1; unsigned char m_92_5 : 1; unsigned char m_limboKeepsScript : 1;
+-    unsigned char m_damageable : 1; unsigned char m_bc_1 : 1; unsigned char m_respondToHit : 1;
+-    unsigned char m_houseLockingOverridden : 1;
+-    long m_shotAccuracyPercentage;
+-    unsigned char m_15c_0 : 6; unsigned char m_followsHeroThroughTeleporters : 1; unsigned char m_15c_7 : 1; unsigned char m_useMovementInActions : 1; unsigned char m_15d_1 : 7;
+-    float m_aiMaxWalkingSpeed, m_aiMaxRunningSpeed, m_playerMaxWalkingSpeed, m_playerMaxRunningSpeed;
+-    CThingPhysics_Retail* GetPhysics() { return m_pPhysics; }
+-    void SetMaxHealth(float h, bool f) { std::strcat(g_seq, "H"); g_farg = h; g_arg[0] = f; }
+-    bool IsPickPocketable() { std::strcat(g_seq, "P"); return g_pick; }
+-    void SetHiddenOnMiniMap(bool h) { std::strcat(g_seq, "M"); g_arg[0] = h; }
+-    void SetHasInformation(long k, bool a, bool b, bool c) { std::strcat(g_seq, "I"); g_arg[0] = k; g_arg[1] = a; g_arg[2] = b; g_arg[3] = c; }
+-    void SetAsGameStatePersisted(bool p) { std::strcat(g_seq, "S"); g_arg[0] = p; }
+-    void ResetMaxRunningSpeedToDefault() { std::strcat(g_seq, "r"); }
+-    void ResetMaxWalkingSpeedToDefault() { std::strcat(g_seq, "w"); }
+-    void RemoveMovementBlockingModes() { std::strcat(g_seq, "B"); }
+-    void SetCutscenePauseBehaviour(long b) { std::strcat(g_seq, "C"); g_arg[0] = b; }
+-    long GetSex() { std::strcat(g_seq, "X"); return g_sex; }
+-    void PreloadBasicAnimations() { std::strcat(g_seq, "A"); }
+-    void SetInLimbo(bool l) { std::strcat(g_seq, "L"); g_arg[0] = l; }
+-    CThing_Retail() { std::memset((char*)this + sizeof(void*), 0, sizeof(*this) - sizeof(void*)); }
+-};
+-class CScriptThing { public: CThing_Retail* m_pThing; virtual CThing_Retail* GetThing() const { std::strcat(g_seq, "g"); return m_pThing; } virtual bool IsValid() const { std::strcat(g_seq, "v"); return g_valid; } };
+-static CThing_Retail g_thing; static CScriptThing g_script;
+-static void reset(unsigned char type, unsigned char flags) { g_thing = CThing_Retail(); g_thing.m_type = type; g_thing.m_flags = flags; g_script.m_pThing = &g_thing; g_seq[0] = 0; g_valid = true; }
+-class CCharString { public: const char* m_p; };
+-static long g_map = 7; static bool g_loaded = true; static bool g_prox = false; static long g_region = 5; static long g_current = 5; static char g_regName[4] = "R";
+-struct CRegion_Retail { unsigned char _pad[0x18]; unsigned char m_name[4]; };
+-struct CThingManager_Retail { CThing_Retail* GetThingWithUID(long long uid) { std::strcat(g_seq, "U"); g_arg[0] = (long)uid; return uid == 77 ? &g_thing : 0; } void OnThingKill(CThing_Retail* t) { std::strcat(g_seq, "K"); g_arg[0] = (long)(t == &g_thing); } };
+-struct CWorldMap_Retail { virtual bool IsMapLoaded(long m) { std::strcat(g_seq, "l"); g_arg[1] = m; return g_loaded; }
+-    long GetMapNumberFromScriptName(const CCharString& n) { std::strcat(g_seq, "n"); g_arg[0] = (long)(n.m_p[0]); return g_map; } bool IsMapLoadedOnPlayerProximity(long m) { std::strcat(g_seq, "p"); g_arg[2] = m; return g_prox; }
+-    long GetCurrentRegionNumber() { std::strcat(g_seq, "c"); return g_current; } CRegion_Retail* GetRegion(long r) { std::strcat(g_seq, "R"); g_arg[0] = r; static CRegion_Retail reg; std::memcpy(reg.m_name, g_regName, 4); return &reg; }
+-    void SetRegionsAsConnectedInGraph(long a, long b, long c) { std::strcat(g_seq, "S"); g_arg[0] = a; g_arg[1] = b; g_arg[2] = c; } long GetRegionNumberFromName(const CCharString&) { std::strcat(g_seq, "N"); return g_region; }
+-    void ApplyScriptBrush(const CCharString& n, long f) { std::strcat(g_seq, "b"); g_arg[0] = (long)(n.m_p[0]); g_arg[1] = f; } };
+-struct CEnvironmentSpellEffectInterpolator_Retail { int x; };
+-struct CEnvironment_Retail { CEnvironmentSpellEffectInterpolator_Retail* m_pSpellEffects; void TransitionThemeToDefault(long p, long f, float t) { std::strcat(g_seq, "T"); g_arg[p] = f; g_farg = t; } };
+-struct COpinionReactionManager_Retail { int x; };
+-struct CScriptConversationManager_Retail { long MakeNewConversation(CThing_Retail* t, bool a, bool b) { std::strcat(g_seq, "C"); g_arg[0] = (long)(t == &g_thing); g_arg[1] = a; g_arg[2] = b; return 42; } void AddPersonToConversation(long c, CThing_Retail* t) { std::strcat(g_seq, "P"); g_arg[0] = c; g_arg[1] = (long)(t == &g_thing); } };
+-static CThingManager_Retail g_tm; static CWorldMap_Retail g_wm; static CEnvironment_Retail g_env; static CScriptConversationManager_Retail g_conv;
+-class CWorld { public: virtual CThingManager_Retail* GetThingManager() { std::strcat(g_seq, "t"); return &g_tm; } virtual CWorldMap_Retail* GetWorldMapForEdit() { std::strcat(g_seq, "e"); return &g_wm; } virtual CWorldMap_Retail* GetWorldMap() { std::strcat(g_seq, "m"); return &g_wm; }
+-    CWorldMap_Retail* PWorldMap_ptr; CEnvironment_Retail* PEnvironment_ptr; COpinionReactionManager_Retail* POpinionReactionManager_Data; CScriptConversationManager_Retail* PScriptConversationManager_ptr; CEnvironment_Retail* GetEnvironment() { return PEnvironment_ptr; } };
+-static CWorld g_world;
+-struct CDisplayEngine_Retail; struct CPlayerManager_Retail;
+-class CGameScriptInterface { public: virtual void v000() { } CWorld* World; long Component; CDisplayEngine_Retail* DisplayEngine; long DefinitionManager; CPlayerManager_Retail* PlayerManager; unsigned char _pad18[0x15]; bool AllowScreenFadingIfAlreadyFaded;
+-    void ApplyScriptBrush(const CCharString& brushName) const {World->GetWorldMapForEdit()->ApplyScriptBrush(brushName, 1);}
+-};
+ 
+-int main() {
+-    CGameScriptInterface i; i.World = &g_world; CCharString n = { "Z" }; g_seq[0] = 0; i.ApplyScriptBrush(n); if (std::strcmp(g_seq, "eb") || g_arg[0] != 'Z' || g_arg[1] != 1) { std::printf("0088f480_TEST FAIL\n"); return 1; }
++#pragma comment(linker, "/alternatename:@ApplyBrush@12=?ApplyScriptBrush@CGameScriptInterface@@UBEXABVCCharString@@@Z")
++#pragma comment(linker, "/alternatename:?ApplyScriptedMapBrush@CWorldMap@@QAEXABVCCharString@@_N@Z=@Apply@16")
++
++extern "C" void __fastcall ApplyBrush(const void* script_interface, int, const long* name);
++
++static unsigned long g_table[40], g_world[1], g_interface[2]; static long g_worldMap, g_otherMap, g_name; static int g_asked, g_applies; static bool g_bad;
++static void* __fastcall GetWorldMap(void* world) { if (world != g_world) g_bad = true; ++g_asked; return &g_worldMap; }
++static void* __fastcall PeekWorldMap(void*) { return &g_otherMap; }
++static void* __fastcall OtherSlot(void*) { std::printf("wrong slot\n"); std::exit(1); return 0; }
++extern "C" void __fastcall Apply(void* map, int, const long* name, int use_script_time) { ++g_applies; if (map != &g_worldMap || name != &g_name || (use_script_time & 255) != 1) g_bad = true; }
++
++int main()
++{
++    int i; for (i = 0; i < 40; ++i) g_table[i] = (unsigned long)OtherSlot; g_table[12] = (unsigned long)GetWorldMap; g_table[13] = (unsigned long)PeekWorldMap;
++    g_world[0] = (unsigned long)g_table; g_interface[1] = (unsigned long)g_world; ApplyBrush(g_interface, 0, &g_name);
++    if (g_bad || g_asked != 1 || g_applies != 1) { std::printf("asked %d, applied %d, right arguments %d\n", g_asked, g_applies, !g_bad); std::printf("0088f480_TEST FAIL\n"); return 1; }
+     std::printf("0088f480_TEST PASS\n"); return 0;
 -}
 \ No newline at end of file
 +}

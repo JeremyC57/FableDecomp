@@ -1,0 +1,8 @@
+// Inline-budget: FABLE_FORCEINLINE for CEngineMap::MapHasDataAtPoint, CEngineMap::PeekLandscapeHeight and CEngineWorldMap::GetMap(x, y)
+//   (FABLE_RETAIL_CENGINEMAP_PEEK_FORCEINLINE, set by this file only) -- ClipBoxToLandscape 0x00B52DD0 expands all three at every site
+//   (0x00B52E73..0x00B53F22). Plain C++ leaves calls there (562 bytes differ). No /d2inlT<N> does it for the file: tried 60, 93, 100, 120,
+//   150, 200, 250, 304, 400, 507, 700, 1000, 1300 without a forced inline (ClipBoxToLandscape differs each time) and 93, 118, 150, 507,
+//   1000, 1300 with only the two forced CEngineWorldMap members of the header: 1000 and 1300 give ClipBoxToLandscape, but from 118 on
+//   RenderRain 0x00B54890 and RenderSnow 0x00B54E30 expand helpers that retail calls. The three functions stay in one file: without the
+//   body of ClipBoxToLandscape in it RenderRain and RenderSnow differ in 27 bytes each. Smallest set: leaving out any one of the five
+//   forced members makes ClipBoxToLandscape differ.

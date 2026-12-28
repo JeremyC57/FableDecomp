@@ -10,6 +10,6 @@
 // scale, centred (-0.5) and sized by the mini-map graphic's frame size, plus the region's mini-map offset * scale.
 // C2DCoordI user copy ctor (FABLE_RETAIL_C2DCOORDI_COPY) gives the dead `add eax,1D24h`. The scale array's 2-trip initialise loop
 // (fully unrolled) is what puts VC7.1's X-line operand order at retail's `fld relative.X ; fmul scale`.
-// Name: Ego_r.pdb and FableWin.pdb (protected).
+// Name: Ego_r.pdb, FableWin.pdb and Ego_d.pdb (protected).
 // Thin row of 0x005FABA0 CTCInventoryMap::IsThingAsPosBeingDrawn: that file holds the text of the unit; devices and settings are named there.
 #include "../src/compiled/00/5f/CTCInventoryMap_IsThingAsPosBeingDrawn_005faba0.cpp"

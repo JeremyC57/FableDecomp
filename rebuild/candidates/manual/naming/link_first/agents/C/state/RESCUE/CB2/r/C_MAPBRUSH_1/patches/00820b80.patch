@@ -1,9 +1,9 @@
 diff --git a/rebuild/src/compiled/00/82/CMap_ApplyScriptedMapBrush_00820b80.cpp b/rebuild/src/compiled/00/82/CMap_ApplyScriptedMapBrush_00820b80.cpp
-index dc987b8..a3f9863 100644
+index dc987b8..664a966 100644
 --- a/rebuild/src/compiled/00/82/CMap_ApplyScriptedMapBrush_00820b80.cpp
 +++ b/rebuild/src/compiled/00/82/CMap_ApplyScriptedMapBrush_00820b80.cpp
 @@ -1,91 +1,44 @@
-+// CMap::ApplyScriptedMapBrush(const CCharString& name, bool over_time) -- queue a scripted map brush as an update area; without over_time, or when its creation time fits in one frame, apply it fully now
++// CMap::ApplyScriptedMapBrush(const CCharString& name, bool use_script_time) -- queue a scripted map brush as an update area; without use_script_time, or when its creation time fits in one frame, apply it fully now
  // Leaf: ?ApplyScriptedMapBrush@CMap@@QAEXABVCCharString@@_N@Z
 -// CMap::ApplyScriptedMapBrush(const CCharString& name, bool overTime) -- queue a scripted map brush as an update area (timer + name) and, when it is applied at once (or its creation time fits in one frame), apply it fully and zero the new area's timer
 -// Naming wave 18: the global stand-in g_FramesPerSecond (0x01375550) is the protected static long CMainGameComponent::ConstantFPS, read through the
@@ -112,7 +112,7 @@ index dc987b8..a3f9863 100644
 +#include "engine/CMainGameComponent.h"
  
 -void CMap::ApplyScriptedMapBrush(const CCharString& name, bool overTime)
-+void CMap::ApplyScriptedMapBrush(const CCharString& name, bool over_time)
++void CMap::ApplyScriptedMapBrush(const CCharString& name, bool use_script_time)
  {
 -    CScriptedMapBrush* brush = GetScriptedMapBrush(name);
 -    brush->GetGameArea();
@@ -122,7 +122,7 @@ index dc987b8..a3f9863 100644
 +    CScriptedMapBrush& brush = GetScriptedMapBrush(name);
 +    brush.GetGameArea();
 +    ScriptedMapBrushUpdateAreas.push_back(CScriptedMapBrushUpdateArea(brush.GetCreationTime(), brush.GetName()));
-+    if (!over_time || 1.0f / CMainGameComponent::GetConstantFPS() >= brush.GetCreationTime()) {
++    if (!use_script_time || 1.0f / CMainGameComponent::GetConstantFPS() >= brush.GetCreationTime()) {
          ApplyScriptedMapBrushUpdate(1.0f, brush);
          ScriptedMapBrushUpdateAreas.back().Timer = 0;
      }
