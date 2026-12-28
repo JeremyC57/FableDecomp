@@ -1,0 +1,3 @@
+home	row	symbol	reason
+00e241b0	00da6d50	??1CIsThingAlive@NScript@@UAE@XZ	the copy (73 bytes) lacks the last store of the home (84 bytes), the table 0x012C2FF4 of the abstract base into the object that is gone; everything else is the same; nothing in the object refers to the copy. Cures tried: README
+00e241b0	00da7830	??1CIsThingAlive@NScript@@UAE@XZ	the copy (73 bytes) lacks the last store of the home (84 bytes), the table 0x012C2FF4 of the abstract base into the object that is gone; everything else is the same; nothing in the object refers to the copy. Cures tried: README
