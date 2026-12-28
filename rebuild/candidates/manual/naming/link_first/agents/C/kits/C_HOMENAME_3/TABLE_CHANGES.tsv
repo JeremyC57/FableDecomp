@@ -1,0 +1,7 @@
+action	symbol	target	witness	note
+delete	??0CRenderManager2D@@QAE@PAVCDisplayManager@@ABVCWideString@@K@Z	009d9a30	009c0e50	respell_batch C_HOMENAME_3: every binder of this spelling is respelt (009c0e50)
+delete	??0CRenderManagerBase@@QAE@PAVCDisplayManager@@ABVCWideString@@K@Z	009d9a30	009c1050	respell_batch C_HOMENAME_3: every binder of this spelling is respelt (009c1050)
+delete	?CreateDevice@CDisplayManager@@QAE?AW4ECreateDeviceSuccess@@ABUCCreateDeviceParameters@@@Z	009bf7e0	009c0e50	respell_batch C_HOMENAME_3: every binder of this spelling is respelt (009c0e50)
+delete	?CreateDevice@CDisplayManager@@QAEJPBUCCreateDeviceParameters@@@Z	009bf7e0	009c1050	respell_batch C_HOMENAME_3: every binder of this spelling is respelt (009c1050)
+delete	?Init@CRenderManagerBase@@QAEXPAUIDirect3DDevice9@@@Z	00a0a940	009c1050	respell_batch C_HOMENAME_3: every binder of this spelling is respelt (009c1050)
+add	?CreateDevice@CDisplayManager@@AAE?AW4ECreateDeviceSuccess@1@ABUCCreateDeviceParameters@1@@Z	009bf7e0	009c0e50	respell_batch C_HOMENAME_3: the PDB spelling, bound by 009c0e50

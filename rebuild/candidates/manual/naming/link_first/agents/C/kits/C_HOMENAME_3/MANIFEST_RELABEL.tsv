@@ -1,0 +1,3 @@
+address	module	name	manifest_name_now	manifest_module_now
+0040f390	std::vector<char, std::allocator<char>>	erase	Buffer_RellocateAndUpdateWritePointer	_global
+009be340	CDisplayManager	ReadDeviceRefreshRate	GetRefreshRate	CDisplayManager

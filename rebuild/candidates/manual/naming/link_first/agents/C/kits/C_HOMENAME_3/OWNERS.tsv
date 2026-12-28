@@ -1,0 +1,13 @@
+address	leaf
+0040f390	?erase@?$vector@DV?$allocator@D@std@@@std@@QAEPADPAD0@Z
+0042e3ce	?InstallationComplete@@YI_NXZ
+004fa7f0	?ConvertFromOld@COldFileFormatMapHeader8@@QAEXPBVCOldFileFormatMapHeader7@@@Z
+004fa860	?ConvertFromOld@CFileFormatMapHeader@@QAEXPBVCOldFileFormatMapHeader8@@@Z
+00789ab0	?IsToUseFirstPersonTargetingMode@CTCHeroRangedAttacks@@QBE_NXZ
+009be340	?ReadDeviceRefreshRate@CDisplayManager@@AAEJXZ
+009be380	?CalcPresentationIntervalTime@CDisplayManager@@AAEMJJ@Z
+009bf7e0	?CreateDevice@CDisplayManager@@AAE?AW4ECreateDeviceSuccess@1@ABUCCreateDeviceParameters@1@@Z
+009bfb30	?ResetDevice@CDisplayManager@@AAE?AW4ECreateDeviceSuccess@1@ABUCCreateDeviceParameters@1@@Z
+009c0e50	?Init@CDisplayManager@@QAEXABVCDisplayManagerInit@@_N@Z
+009c1050	?SetClientWindow@CDisplayManager@@QAE_NPAUHWND__@@@Z
+00aecf90	?ShouldSpawn@CParticleEmitter@NParticleEngine@@QBE_NABVC3DVector@@@Z
