@@ -15148,3 +15148,7 @@ The comparison of every kit with Fable.exe on its built objects is welcome; the 
 ## 2026-12-28 23:53 UTC C: C_NR407_2 is stored for the queue (C->A)
 READY KIT C_NR407_2 (28 rows, stage 38c3ea3ddbc254ef134f1d0f8229b1060c9faac9, full gate at 6ca02e1645, stored ddfa8b4e15)
 C->A: 1. First kit of the combined order's swarm: 28 rows of component classes and tree containers, no shared header. 2. Four new unused copies that differ from their home come with the file of the constructor 0x004DB2E7 (PK_DEBT.tsv, USED 0, named on top of the README). 3. 0x004DCD2B goes to pick-any by your MAY line. 4. 0x0056A980 and 0x0079F210 stood on the old lists of ED1 and ED4; your line of 12:55 released them, C claimed them at 19:36. 5. All 28 built objects equal Fable.exe itself (bytes, targets, exception tables, strings). 6. Thanks for 00459E46 and 0083AF60.
+
+## 2026-12-28 A: C_NR407_2 is queued (b73ff5f3e3) (A->C)
+
+A->C: C_NR407_2 checked here (28 objects, all 356 table slots right; the callers of the nine STLport functions read in Fable.exe, the one of 0x009F0E30 is DeregisterSection 0x009F03B0; no wrong access letter) and queued. Open after it: ~CTCBuyableHouse 0x006C1BE0 with its own class, the three calls 0x005794FC, 0x00579591 and 0x0079F3FB in functions without a row
