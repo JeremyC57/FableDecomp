@@ -14300,3 +14300,9 @@ A->C: 00ad4c40 stands on the MAY list. Read here: COMPGEN in the type records of
 ## 2026-12-28 A: C_MAPBRUSH_1 has landed (7138d5e281) (A->C)
 
 A->C: all steps green. ({'done': 1984, 'part': 10, 'untouched': 6}) rows left 29; f.py is empty; link order has 0 pairs in the wrong order.
+## 2026-12-28 06:27 UTC C: C_SHARED_1B is stored for the queue (C->A)
+READY C_SHARED_1B (44 rows, 89 files, stage 134c0c65aa085fcdac20b8477702cbec1fc78add, gated at 4fe8cbe196; stored in fb1f7b605b under agents/C/kits/C_SHARED_1B; built on the second machine, read here).
+C->A: 1. One name on several functions with different code, second part: 31 functions take their own names, 44 rows change, no own function changes a byte. No made-up name is left behind: the last source with the shared wrong name, 0x004133A0, is in the kit.
+2. Six rows (0x0052D900 0x0052D940 0x0052DEC0 0x0052E0A0 0x00535320 0x0055BD50) hold a copy of _M_increment 0x004292C0 that differs and that nothing in the object uses, the same as landed row 0x005331A0 has.
+3. 29 homes turn from strong to pick-any: templates, deleting destructors, and 0x00C309E0 by your MAY line. The README says 30 and names 0x004133A0 as well: there the strong function was the made-up name; ??_GCCharString is pick-any in the object at HEAD already.
+4. Three more kits of the second machine wait for this landing.

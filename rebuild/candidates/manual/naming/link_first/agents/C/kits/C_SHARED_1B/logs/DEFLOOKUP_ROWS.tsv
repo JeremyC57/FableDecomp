@@ -1,0 +1,15 @@
+row	name	home	symbol	what the row's object has
+005d66ba	?SetCreatureAsKilled@CTCInventoryStats@@QAEXPAVCThing@@@Z	0042af3c	??$GetDef@VCThingBaseDef@@@CDefinitionManager@@QBE_NJPAV?$CDefPointer@$$CBVCThingBaseDef@@@@@Z	pick-any, another code than 0x005B43A2's copy, used
+00659164	?OnCreate@CTCVillage@@UAEXXZ	0042af3c	??$GetDef@VCThingBaseDef@@@CDefinitionManager@@QBE_NJPAV?$CDefPointer@$$CBVCThingBaseDef@@@@@Z	defines it strongly
+0071da70	?AddTattoo@CTCHeroMorph@@QAEXJ@Z	0042af3c	??$GetDef@VCThingBaseDef@@@CDefinitionManager@@QBE_NJPAV?$CDefPointer@$$CBVCThingBaseDef@@@@@Z	defines it strongly
+007327f0	?OnCreate@CTCClock@@UAEXXZ	0042af3c	??$GetDef@VCThingBaseDef@@@CDefinitionManager@@QBE_NJPAV?$CDefPointer@$$CBVCThingBaseDef@@@@@Z	pick-any, another code than 0x005B43A2's copy, used
+00746860	?OnCreate@CTCBed@@UAEXXZ	0042af3c	??$GetDef@VCThingBaseDef@@@CDefinitionManager@@QBE_NJPAV?$CDefPointer@$$CBVCThingBaseDef@@@@@Z	pick-any, another code than 0x005B43A2's copy, used
+0076c8a0	??0CTCEnemy@@QAE@AAVCThing@@@Z	0042af3c	??$GetDef@VCThingBaseDef@@@CDefinitionManager@@QBE_NJPAV?$CDefPointer@$$CBVCThingBaseDef@@@@@Z	pick-any, another code than 0x005B43A2's copy, used
+0076c9a0	?OnSerialise@CTCEnemy@@MAEXAAVCPersistContext@@_N@Z	0042af3c	??$GetDef@VCThingBaseDef@@@CDefinitionManager@@QBE_NJPAV?$CDefPointer@$$CBVCThingBaseDef@@@@@Z	pick-any, another code than 0x005B43A2's copy, used
+007744a0	??0CTCShop@@QAE@AAVCThing@@@Z	0042af3c	??$GetDef@VCThingBaseDef@@@CDefinitionManager@@QBE_NJPAV?$CDefPointer@$$CBVCThingBaseDef@@@@@Z	defines it strongly
+007b7b60	?OnCreate@CTCOverheadDisplay@@UAEXXZ	0042af3c	??$GetDef@VCThingBaseDef@@@CDefinitionManager@@QBE_NJPAV?$CDefPointer@$$CBVCThingBaseDef@@@@@Z	pick-any, another code than 0x005B43A2's copy, used
+007cbdc0	?GetGold@CTCGold@@QBEJXZ	0042af3c	??$GetDef@VCThingBaseDef@@@CDefinitionManager@@QBE_NJPAV?$CDefPointer@$$CBVCThingBaseDef@@@@@Z	pick-any, another code than 0x005B43A2's copy, used
+00811470	?OnAdd@CEventKnockedOut@NEntityEvents@@UAEXABVCTCEntityEvents@@@Z	0042af3c	??$GetDef@VCThingBaseDef@@@CDefinitionManager@@QBE_NJPAV?$CDefPointer@$$CBVCThingBaseDef@@@@@Z	defines it strongly
+008115a0	?OnAdd@CEventDied@NEntityEvents@@UAEXABVCTCEntityEvents@@@Z	0042af3c	??$GetDef@VCThingBaseDef@@@CDefinitionManager@@QBE_NJPAV?$CDefPointer@$$CBVCThingBaseDef@@@@@Z	defines it strongly
+008ed1f0	?InsertItem@CTCContainer@@QAEXJABVCCharString@@@Z	0042af3c	??$GetDef@VCThingBaseDef@@@CDefinitionManager@@QBE_NJPAV?$CDefPointer@$$CBVCThingBaseDef@@@@@Z	defines it strongly
+0057ff92	??$GetSubDef@VCAppearanceModifierDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCAppearanceModifierDef@@@@@Z	0057ff92	??$GetSubDef@VCAppearanceModifierDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCAppearanceModifierDef@@@@@Z	defines it strongly

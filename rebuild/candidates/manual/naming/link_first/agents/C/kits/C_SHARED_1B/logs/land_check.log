@@ -1,0 +1,304 @@
+[gate_slot] slot 1 06:17:52 nice -n 10 bash $S/wt_gate/rebuild/candidates/manual/naming/link_first/agents/C/kits/C_SHARED_1B/land_check.sh $S/lanes/GATE/run_C_SHARED_1B
+[step 0] 06:17:53 +0s
+[step 0b] 06:18:05 +12s
+[step 0e] 06:18:13 +20s
+header snapshot: 87 staged sources / tests (0 new); HDR_AS_HEAD 17 rows
+[step 1] 06:18:14 +21s
+include_gate: 87 changed path(s), 0 includer line(s) (0 not carried, 0 flags_differ); 9 src/compiled include(s) checked in 90 file(s)
+placeholder_gate: 89 staged files, 0 new placeholder identifiers
+[step 1e] 06:18:23 +30s
+header policy: 87 staged sources / tests, 0 gained warnings, 30 notes (HDR_GATE.txt)
+[step 1b] 06:18:24 +31s
+catalog edits 38
+oracle edits 29
+rows: 0; owners: 44
+[step 2] 06:18:25 +32s
+catalog 0 manifest 0 oracle 0
+bounds added 0
+relabel 31 rows
+manifest gaps added 0 of 0
+flags bad 0
+manifest bad []
+[step 2b] 06:18:29 +36s
+strict headers: 44 rows, 17 in HDR_AS_HEAD.txt, 0 the strict regrade refuses
+strict leaf: 44 owners, 0 the regrade refuses
+[step 3] 06:18:32 +39s
+table lines 51 to apply; 0 adds already in the table
+{'delete': 23, 'rewitness': 1, 'add': 27} misses 0
+multi-target before 19 after 19 new []
+self_symbols lines added 13 replaced (in-place rows) 18
+descriptive lines added/replaced 26 (already present 0 )
+self_symbols symbols at 2+ addresses: HEAD 767, now 763; widened or new 0
+respelt selves 31; descriptive lines left on an old spelling 0
+names with several addresses: 19 (HEAD 19)
+[step 3d] 06:18:33 +40s
+orphan check: 33 symbols leave the tables; 0 of them are still a landed row's live self (Leaf line, naming_status reader; 13666 live self addresses added)
+orphan check: 33 symbols lose their last address
+orphan check: 21582 landed candidate objects
+orphan check: 5 names no text rule can read, candidates from the symbol cache only: _GetCellBoundingBox_callee_005ba9f9 _helper_5b155a_0057f906 _helper_5b155a_005b155a _helper_5b155a_005cbe5d _helper_5b155a_005d8218
+orphan check: preprocessor cache 10071 hits, 13762 preprocessed, 25 hits repeated in full, 0 differ
+orphan check: symbol cache 21577 hits (2251 of them thin rows read from their unit), 5 compiled ($S/orphan_cache)
+  ??$__find@U?$_Rb_tree_iterator@W4EEvent@NUISystem@@@std@@W4EEvent@NUISystem@@@std@@YI?AU?$_Rb_tree_iterator@W4EEvent@NUISystem@@@0@U10@0ABW4EEvent@NUISystem@@ABUinput_iterator_tag@0@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??0CCharString@N_0099b720@@QAE@ABU01@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CLandscapeBackgroundPatch_dtor@@YIXPAVCLandscapeBackgroundPatch@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CLandscapeBackgroundPatch_dtor_00c2d9b0@@YIXPAVCLandscapeBackgroundPatch@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CLandscapeBackgroundPatch_dtor_00c309e0@@YIXPAVCLandscapeBackgroundPatch@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CLandscapeBackgroundPatch_dtor_00c55130@@YIXPAVCLandscapeBackgroundPatch@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CLandscapeBackgroundPatch_dtor_00c6da30@@YIXPAVCLandscapeBackgroundPatch@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CLandscapeBackgroundPatch_dtor_00c6e780@@YIXPAVCLandscapeBackgroundPatch@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CLandscapeBackgroundPatch_dtor_00cdbc50@@YIXPAVCLandscapeBackgroundPatch@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CLandscapeBackgroundPatch_vector_deleting_destructor@@YIPAXPAVCLandscapeBackgroundPatch@@HI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Distance_0057f906@@YAJABUSIterator@@0@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Distance_005b155a@@YAJABUSIterator@@0@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Distance_005ba9f9@@YAJABUSIterator@@0@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Distance_005cbe5d@@YAJABUSIterator@@0@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Distance_005d8218@@YAJABUSIterator@@0@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Dtor@T@@QAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?Dtor_004aa840@T@@QAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?FindInTreeRange@@YI?AUSTreeIterator@@U1@0ABJ@Z: 0 landed objects define or reference it, 0 not cleared
+  ?FindInTreeRangeTagged@@YI?AUSTreeIterator@@U1@0ABJABUSInputIteratorTag@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?FindInTreeRangeTagged_00534f20@@YI?AUSTreeIterator@@U1@0ABJABUSInputIteratorTag@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?FindLong@@YIPAJPAJ0ABJ@Z: 0 landed objects define or reference it, 0 not cleared
+  ?GetCellBoundingBox@@YADKK@Z: 0 landed objects define or reference it, 0 not cleared
+  ?_Rb_tree_rebalance_for_erase@std@@YAPAU_Rb_tree_node_base@1@PAU21@AAPAU21@11@Z: 0 landed objects define or reference it, 0 not cleared
+  ?_Umove_EWeaponClass@@YIPAUEWeaponClass@@PAUAllocT@@HPAU1@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?construct_00578c8d@AllocT@@QAEPAUEWeaponClass@@PAU2@PAD@Z: 0 landed objects define or reference it, 0 not cleared
+  ?construct_005ba30d@AllocT@@QAEPAUEWeaponClass@@PAU2@PAD@Z: 0 landed objects define or reference it, 0 not cleared
+  ?pair_long_long_____Cons_val@@YIXPAUMyPair@@0@Z: 0 landed objects define or reference it, 0 not cleared
+  ?push_back_005bba94@CLongVector@@QAEXABJ@Z: 0 landed objects define or reference it, 0 not cleared
+  _GetCellBoundingBox_callee_005ba9f9: 0 landed objects define or reference it, 0 not cleared
+  _helper_5b155a_0057f906: 0 landed objects define or reference it, 0 not cleared
+  _helper_5b155a_005b155a: 0 landed objects define or reference it, 0 not cleared
+  _helper_5b155a_005cbe5d: 0 landed objects define or reference it, 0 not cleared
+  _helper_5b155a_005d8218: 0 landed objects define or reference it, 0 not cleared
+[step 3b] 06:20:35 +162s
+# residual binders: 0
+[step 4] 06:20:47 +174s
+regrade 44 / 44 MATCH or RELOCATION_MATCH with PASS (strict headers + strict leaf)
+[step 4c] 06:21:13 +200s
+CALLTARGETS C_SHARED_1B: 299 references, 0 BAD, 0 BAD VALUE, 2 stand-in, 0 names without home or binding, 0 rows not read, 0 reviewed, 0 funclet rows left out
+[step 4d] 06:21:14 +201s
+ROWDATA C_SHARED_1B: 44 rows read, 29 things compared, 0 rows differ, 0 not read, 0 without an object, 0 library rows left out
+[step 4b] 06:21:14 +201s
+header includers to check 578 via 11 headers
+header equivalence: 578 includers, 8 differ (kit rows only: yes)
+[step 4w] 06:21:29 +216s
+datum witnesses: none
+[step 4p] 06:21:29 +216s
+einit proc anchors: none; einit thunks: none
+[step 5] 06:21:29 +216s
+004133a0 no-home pick-any copies gained 0: booked and graded EQ 0, listed (unbooked, unreached) 0, stopping 0 (static / strong copies with no address, not graded: 1)
+004b7630 no-home pick-any copies gained 1: booked and graded EQ 0, listed (unbooked, unreached) 1, stopping 0 (static / strong copies with no address, not graded: 1)
+004b8330 no-home pick-any copies gained 1: booked and graded EQ 0, listed (unbooked, unreached) 1, stopping 0 (static / strong copies with no address, not graded: 0)
+0052d900 pk debt (EXTRA_RULES 2026-11-24): ?_M_increment@?$_Rb_global@_N@std@@SAPAU_Rb_tree_node_base@2@PAU32@@Z @ 004292c0 object-identical to landed 005331a0's copy
+0052d900 no-home pick-any copies gained 9: booked and graded EQ 0, listed (unbooked, unreached) 9, stopping 0 (static / strong copies with no address, not graded: 0)
+0052d940 pk debt (EXTRA_RULES 2026-11-24): ?_M_increment@?$_Rb_global@_N@std@@SAPAU_Rb_tree_node_base@2@PAU32@@Z @ 004292c0 object-identical to landed 005331a0's copy
+0052d940 no-home pick-any copies gained 14: booked and graded EQ 0, listed (unbooked, unreached) 14, stopping 0 (static / strong copies with no address, not graded: 0)
+0052dec0 pk debt (EXTRA_RULES 2026-11-24): ?_M_increment@?$_Rb_global@_N@std@@SAPAU_Rb_tree_node_base@2@PAU32@@Z @ 004292c0 object-identical to landed 005331a0's copy
+0052dec0 no-home pick-any copies gained 2: booked and graded EQ 0, listed (unbooked, unreached) 2, stopping 0 (static / strong copies with no address, not graded: 0)
+0052e0a0 pk debt (EXTRA_RULES 2026-11-24): ?_M_increment@?$_Rb_global@_N@std@@SAPAU_Rb_tree_node_base@2@PAU32@@Z @ 004292c0 object-identical to landed 005331a0's copy
+0052e0a0 no-home pick-any copies gained 4: booked and graded EQ 0, listed (unbooked, unreached) 4, stopping 0 (static / strong copies with no address, not graded: 0)
+00535320 pk debt (EXTRA_RULES 2026-11-24): ?_M_increment@?$_Rb_global@_N@std@@SAPAU_Rb_tree_node_base@2@PAU32@@Z @ 004292c0 object-identical to landed 005331a0's copy
+00535320 no-home pick-any copies gained 4: booked and graded EQ 0, listed (unbooked, unreached) 4, stopping 0 (static / strong copies with no address, not graded: 0)
+0055bd50 pk debt (EXTRA_RULES 2026-11-24): ?_M_increment@?$_Rb_global@_N@std@@SAPAU_Rb_tree_node_base@2@PAU32@@Z @ 004292c0 object-identical to landed 005331a0's copy
+0055bd50 no-home pick-any copies gained 21: booked and graded EQ 0, listed (unbooked, unreached) 21, stopping 0 (static / strong copies with no address, not graded: 0)
+005790fc no-home pick-any copies gained 1: booked and graded EQ 0, listed (unbooked, unreached) 1, stopping 0 (static / strong copies with no address, not graded: 0)
+0057f906 no-home pick-any copies gained 2: booked and graded EQ 0, listed (unbooked, unreached) 2, stopping 0 (static / strong copies with no address, not graded: 0)
+00580133 no-home pick-any copies gained 2: booked and graded EQ 0, listed (unbooked, unreached) 2, stopping 0 (static / strong copies with no address, not graded: 0)
+0058119b no-home pick-any copies gained 4: booked and graded EQ 0, listed (unbooked, unreached) 4, stopping 0 (static / strong copies with no address, not graded: 0)
+005aecc0 no-home debt copy changed: ??$__default_constructed@U?$pair@JJ@std@@@std@@YA?AU?$pair@JJ@0@PAU10@@Z
+005aecc0 no-home debt copy changed: ??$__default_constructed@U?$pair@VCWideString@@J@std@@@std@@YA?AU?$pair@VCWideString@@J@0@PAU10@@Z
+005aecc0 no-home debt copy changed: ??$__default_constructed_aux@U?$pair@JJ@std@@@std@@YA?AU?$pair@JJ@0@PAU10@ABU__false_type@0@@Z
+005aecc0 no-home debt copy changed: ??$__default_constructed_aux@U?$pair@VCWideString@@J@std@@@std@@YA?AU?$pair@VCWideString@@J@0@PAU10@ABU__false_type@0@@Z
+005aecc0 no-home debt copy changed: ??0?$_List_iterator@PAVCComponent@NUISystem@@U?$_Const_traits@PAVCComponent@NUISystem@@@std@@@std@@QAE@PAU_List_node_base@1@@Z
+005aecc0 no-home debt copy changed: ??0?$_List_iterator@PAVCComponent@NUISystem@@U?$_Nonconst_traits@PAVCComponent@NUISystem@@@std@@@std@@QAE@ABU01@@Z
+005aecc0 no-home debt copy changed: ??0?$_List_iterator@PAVCComponent@NUISystem@@U?$_Nonconst_traits@PAVCComponent@NUISystem@@@std@@@std@@QAE@PAU_List_node_base@1@@Z
+005aecc0 no-home debt copy changed: ??0?$_Rb_tree_iterator@U?$pair@QAVCComponent@NUISystem@@PAVCList@2@@std@@U?$_Nonconst_traits@U?$pair@QAVCComponent@NUISystem@@PAVCList@2@@std@@@2@@std@@QAE@ABU01@@Z
+005aecc0 no-home debt copy changed: ??0?$_Rb_tree_iterator@U?$pair@QAVCComponent@NUISystem@@PAVCList@2@@std@@U?$_Nonconst_traits@U?$pair@QAVCComponent@NUISystem@@PAVCList@2@@std@@@2@@std@@QAE@PAU?$_Rb_tree_node@U?$pair@QAVCComponent@NUISystem@@PAVCList@2@@std@@@1@@Z
+005aecc0 no-home debt copy changed: ??0?$_Rb_tree_iterator@U?$pair@QAVCComponent@NUISystem@@U?$pair@JJ@std@@@std@@U?$_Nonconst_traits@U?$pair@QAVCComponent@NUISystem@@U?$pair@JJ@std@@@std@@@2@@std@@QAE@ABU01@@Z
+005aecc0 no-home debt copy changed: ??0?$_Rb_tree_iterator@U?$pair@QAVCComponent@NUISystem@@U?$pair@JJ@std@@@std@@U?$_Nonconst_traits@U?$pair@QAVCComponent@NUISystem@@U?$pair@JJ@std@@@std@@@2@@std@@QAE@PAU?$_Rb_tree_node@U?$pair@QAVCComponent@NUISystem@@U?$pair@JJ@std@@@std@@@1@@Z
+005aecc0 no-home debt copy changed: ??0?$_Rb_tree_iterator@U?$pair@QAVCComponent@NUISystem@@U?$pair@VCWideString@@J@std@@@std@@U?$_Nonconst_traits@U?$pair@QAVCComponent@NUISystem@@U?$pair@VCWideString@@J@std@@@std@@@2@@std@@QAE@ABU01@@Z
+005aecc0 no-home debt copy changed: ??0?$_Rb_tree_iterator@U?$pair@QAVCComponent@NUISystem@@U?$pair@VCWideString@@J@std@@@std@@U?$_Nonconst_traits@U?$pair@QAVCComponent@NUISystem@@U?$pair@VCWideString@@J@std@@@std@@@2@@std@@QAE@PAU?$_Rb_tree_node@U?$pair@QAVCComponent@NUISystem@@U?$pair@VCWideString@@J@std@@@std@@@1@@Z
+005aecc0 no-home debt copy changed: ??0?$_STLP_alloc_proxy@PAU?$_List_node@PAVCComponent@NUISystem@@@std@@U12@V?$allocator@U?$_List_node@PAVCComponent@NUISystem@@@std@@@2@@std@@QAE@ABV?$allocator@U?$_List_node@PAVCComponent@NUISystem@@@std@@@1@PAU?$_List_node@PAVCComponent@NUISystem@@@1@@Z
+005aecc0 no-home debt copy changed: ??0?$list@PAVCComponent@NUISystem@@V?$allocator@PAVCComponent@NUISystem@@@std@@@std@@QAE@ABV?$allocator@PAVCComponent@NUISystem@@@1@@Z
+005aecc0 no-home debt copy changed: ??0?$pair@JJ@std@@QAE@ABU01@@Z
+005aecc0 no-home debt copy changed: ??0?$pair@QAVCComponent@NUISystem@@PAVCList@2@@std@@QAE@ABQAVCComponent@NUISystem@@ABQAVCList@3@@Z
+005aecc0 no-home debt copy changed: ??0?$pair@QAVCComponent@NUISystem@@U?$pair@JJ@std@@@std@@QAE@ABQAVCComponent@NUISystem@@ABU?$pair@JJ@1@@Z
+005aecc0 no-home debt copy changed: ??0?$pair@U?$_Rb_tree_iterator@U?$pair@QAVCComponent@NUISystem@@PAVCList@2@@std@@U?$_Nonconst_traits@U?$pair@QAVCComponent@NUISystem@@PAVCList@2@@std@@@2@@std@@U12@@std@@QAE@ABU?$_Rb_tree_iterator@U?$pair@QAVCComponent@NUISystem@@PAVCList@2@@std@@U?$_Nonconst_traits@U?$pair@QAVCComponent@NUISystem@@PAVCList@2@@std@@@2@@1@0@Z
+005aecc0 no-home debt copy changed: ??0?$pair@U?$_Rb_tree_iterator@U?$pair@QAVCComponent@NUISystem@@U?$pair@JJ@std@@@std@@U?$_Nonconst_traits@U?$pair@QAVCComponent@NUISystem@@U?$pair@JJ@std@@@std@@@2@@std@@U12@@std@@QAE@ABU?$_Rb_tree_iterator@U?$pair@QAVCComponent@NUISystem@@U?$pair@JJ@std@@@std@@U?$_Nonconst_traits@U?$pair@QAVCComponent@NUISystem@@U?$pair@JJ@std@@@std@@@2@@1@0@Z
+005aecc0 no-home debt copy changed: ??A?$vector@PAVCComponent@NUISystem@@V?$allocator@PAVCComponent@NUISystem@@@std@@@std@@QAEAAPAVCComponent@NUISystem@@I@Z
+005aecc0 no-home debt copy changed: ??R?$_Select1st@U?$pair@QAVCComponent@NUISystem@@PAVCList@2@@std@@@std@@QBEABQAVCComponent@NUISystem@@ABU?$pair@QAVCComponent@NUISystem@@PAVCList@2@@1@@Z
+005aecc0 no-home debt copy changed: ??R?$_Select1st@U?$pair@QAVCComponent@NUISystem@@U?$pair@JJ@std@@@std@@@std@@QBEABQAVCComponent@NUISystem@@ABU?$pair@QAVCComponent@NUISystem@@U?$pair@JJ@std@@@1@@Z
+005aecc0 no-home debt copy changed: ??R?$_Select1st@U?$pair@QAVCComponent@NUISystem@@U?$pair@VCWideString@@J@std@@@std@@@std@@QBEABQAVCComponent@NUISystem@@ABU?$pair@QAVCComponent@NUISystem@@U?$pair@VCWideString@@J@std@@@1@@Z
+005aecc0 no-home debt copy changed: ??R?$less@PAVCComponent@NUISystem@@@std@@QBE_NABQAVCComponent@NUISystem@@0@Z
+005aecc0 no-home debt copy changed: ?allocate@?$allocator@U?$_List_node@PAVCComponent@NUISystem@@@std@@@std@@QAEPAU?$_List_node@PAVCComponent@NUISystem@@@2@IPBX@Z
+005aecc0 no-home debt copy changed: ?begin@?$_Rb_tree@PAVCComponent@NUISystem@@U?$pair@QAVCComponent@NUISystem@@U?$pair@JJ@std@@@std@@U?$_Select1st@U?$pair@QAVCComponent@NUISystem@@U?$pair@JJ@std@@@std@@@4@U?$less@PAVCComponent@NUISystem@@@4@V?$allocator@U?$pair@QAVCComponent@NUISystem@@U?$pair@JJ@std@@@std@@@4@@std@@QAE?AU?$_Rb_tree_iterator@U?$pair@QAVCComponent@NUISystem@@U?$pair@JJ@std@@@std@@U?$_Nonconst_traits@U?$pair@QAVCComponent@NUISystem@@U?$pair@JJ@std@@@std@@@2@@2@XZ
+005aecc0 no-home debt copy changed: ?begin@?$list@PAVCComponent@NUISystem@@V?$allocator@PAVCComponent@NUISystem@@@std@@@std@@QAE?AU?$_List_iterator@PAVCComponent@NUISystem@@U?$_Nonconst_traits@PAVCComponent@NUISystem@@@std@@@2@XZ
+005aecc0 no-home debt copy changed: ?begin@?$list@PAVCComponent@NUISystem@@V?$allocator@PAVCComponent@NUISystem@@@std@@@std@@QBE?AU?$_List_iterator@PAVCComponent@NUISystem@@U?$_Const_traits@PAVCComponent@NUISystem@@@std@@@2@XZ
+005aecc0 no-home debt copy changed: ?begin@?$map@PAVCComponent@NUISystem@@U?$pair@JJ@std@@U?$less@PAVCComponent@NUISystem@@@4@V?$allocator@U?$pair@QAVCComponent@NUISystem@@U?$pair@JJ@std@@@std@@@4@@std@@QAE?AU?$_Rb_tree_iterator@U?$pair@QAVCComponent@NUISystem@@U?$pair@JJ@std@@@std@@U?$_Nonconst_traits@U?$pair@QAVCComponent@NUISystem@@U?$pair@JJ@std@@@std@@@2@@2@XZ
+005aecc0 no-home debt copy changed: ?deallocate@?$allocator@U?$_List_node@PAVCComponent@NUISystem@@@std@@@std@@QAEXPAU?$_List_node@PAVCComponent@NUISystem@@@2@I@Z
+005aecc0 no-home debt copy changed: ?end@?$_Rb_tree@PAVCComponent@NUISystem@@U?$pair@QAVCComponent@NUISystem@@PAVCList@2@@std@@U?$_Select1st@U?$pair@QAVCComponent@NUISystem@@PAVCList@2@@std@@@4@U?$less@PAVCComponent@NUISystem@@@4@V?$allocator@U?$pair@QAVCComponent@NUISystem@@PAVCList@2@@std@@@4@@std@@QAE?AU?$_Rb_tree_iterator@U?$pair@QAVCComponent@NUISystem@@PAVCList@2@@std@@U?$_Nonconst_traits@U?$pair@QAVCComponent@NUISystem@@PAVCList@2@@std@@@2@@2@XZ
+005aecc0 no-home debt copy changed: ?end@?$_Rb_tree@PAVCComponent@NUISystem@@U?$pair@QAVCComponent@NUISystem@@U?$pair@JJ@std@@@std@@U?$_Select1st@U?$pair@QAVCComponent@NUISystem@@U?$pair@JJ@std@@@std@@@4@U?$less@PAVCComponent@NUISystem@@@4@V?$allocator@U?$pair@QAVCComponent@NUISystem@@U?$pair@JJ@std@@@std@@@4@@std@@QAE?AU?$_Rb_tree_iterator@U?$pair@QAVCComponent@NUISystem@@U?$pair@JJ@std@@@std@@U?$_Nonconst_traits@U?$pair@QAVCComponent@NUISystem@@U?$pair@JJ@std@@@std@@@2@@2@XZ
+005aecc0 no-home debt copy changed: ?end@?$_Rb_tree@PAVCComponent@NUISystem@@U?$pair@QAVCComponent@NUISystem@@U?$pair@VCWideString@@J@std@@@std@@U?$_Select1st@U?$pair@QAVCComponent@NUISystem@@U?$pair@VCWideString@@J@std@@@std@@@4@U?$less@PAVCComponent@NUISystem@@@4@V?$allocator@U?$pair@QAVCComponent@NUISystem@@U?$pair@VCWideString@@J@std@@@std@@@4@@std@@QAE?AU?$_Rb_tree_iterator@U?$pair@QAVCComponent@NUISystem@@U?$pair@VCWideString@@J@std@@@std@@U?$_Nonconst_traits@U?$pair@QAVCComponent@NUISystem@@U?$pair@VCWideString@@J@std@@@std@@@2@@2@XZ
+005aecc0 no-home debt copy changed: ?end@?$list@PAVCComponent@NUISystem@@V?$allocator@PAVCComponent@NUISystem@@@std@@@std@@QBE?AU?$_List_iterator@PAVCComponent@NUISystem@@U?$_Const_traits@PAVCComponent@NUISystem@@@std@@@2@XZ
+005aecc0 no-home debt copy changed: ?end@?$map@PAVCComponent@NUISystem@@PAVCList@2@U?$less@PAVCComponent@NUISystem@@@std@@V?$allocator@U?$pair@QAVCComponent@NUISystem@@PAVCList@2@@std@@@5@@std@@QAE?AU?$_Rb_tree_iterator@U?$pair@QAVCComponent@NUISystem@@PAVCList@2@@std@@U?$_Nonconst_traits@U?$pair@QAVCComponent@NUISystem@@PAVCList@2@@std@@@2@@2@XZ
+005aecc0 no-home debt copy changed: ?end@?$map@PAVCComponent@NUISystem@@U?$pair@JJ@std@@U?$less@PAVCComponent@NUISystem@@@4@V?$allocator@U?$pair@QAVCComponent@NUISystem@@U?$pair@JJ@std@@@std@@@4@@std@@QAE?AU?$_Rb_tree_iterator@U?$pair@QAVCComponent@NUISystem@@U?$pair@JJ@std@@@std@@U?$_Nonconst_traits@U?$pair@QAVCComponent@NUISystem@@U?$pair@JJ@std@@@std@@@2@@2@XZ
+005aecc0 no-home debt copy changed: ?end@?$map@PAVCComponent@NUISystem@@U?$pair@VCWideString@@J@std@@U?$less@PAVCComponent@NUISystem@@@4@V?$allocator@U?$pair@QAVCComponent@NUISystem@@U?$pair@VCWideString@@J@std@@@std@@@4@@std@@QAE?AU?$_Rb_tree_iterator@U?$pair@QAVCComponent@NUISystem@@U?$pair@VCWideString@@J@std@@@std@@U?$_Nonconst_traits@U?$pair@QAVCComponent@NUISystem@@U?$pair@VCWideString@@J@std@@@std@@@2@@2@XZ
+005aecc0 no-home debt copy changed: ?erase@?$map@PAVCComponent@NUISystem@@PAVCList@2@U?$less@PAVCComponent@NUISystem@@@std@@V?$allocator@U?$pair@QAVCComponent@NUISystem@@PAVCList@2@@std@@@5@@std@@QAEIABQAVCComponent@NUISystem@@@Z
+005aecc0 no-home debt copy changed: ?erase@?$map@PAVCComponent@NUISystem@@U?$pair@JJ@std@@U?$less@PAVCComponent@NUISystem@@@4@V?$allocator@U?$pair@QAVCComponent@NUISystem@@U?$pair@JJ@std@@@std@@@4@@std@@QAEIABQAVCComponent@NUISystem@@@Z
+005aecc0 no-home debt copy changed: ?find@?$_Rb_tree@PAVCComponent@NUISystem@@U?$pair@QAVCComponent@NUISystem@@PAVCList@2@@std@@U?$_Select1st@U?$pair@QAVCComponent@NUISystem@@PAVCList@2@@std@@@4@U?$less@PAVCComponent@NUISystem@@@4@V?$allocator@U?$pair@QAVCComponent@NUISystem@@PAVCList@2@@std@@@4@@std@@QAE?AU?$_Rb_tree_iterator@U?$pair@QAVCComponent@NUISystem@@PAVCList@2@@std@@U?$_Nonconst_traits@U?$pair@QAVCComponent@NUISystem@@PAVCList@2@@std@@@2@@2@ABQAVCComponent@NUISystem@@@Z
+005aecc0 no-home debt copy changed: ?find@?$map@PAVCComponent@NUISystem@@PAVCList@2@U?$less@PAVCComponent@NUISystem@@@std@@V?$allocator@U?$pair@QAVCComponent@NUISystem@@PAVCList@2@@std@@@5@@std@@QAE?AU?$_Rb_tree_iterator@U?$pair@QAVCComponent@NUISystem@@PAVCList@2@@std@@U?$_Nonconst_traits@U?$pair@QAVCComponent@NUISystem@@PAVCList@2@@std@@@2@@2@ABQAVCComponent@NUISystem@@@Z
+005aecc0 no-home debt copy changed: ?get_allocator@?$list@PAVCComponent@NUISystem@@V?$allocator@PAVCComponent@NUISystem@@@std@@@std@@QBE?AV?$allocator@PAVCComponent@NUISystem@@@2@XZ
+005aecc0 no-home debt copy changed: ?key_comp@?$_Rb_tree@PAVCComponent@NUISystem@@U?$pair@QAVCComponent@NUISystem@@PAVCList@2@@std@@U?$_Select1st@U?$pair@QAVCComponent@NUISystem@@PAVCList@2@@std@@@4@U?$less@PAVCComponent@NUISystem@@@4@V?$allocator@U?$pair@QAVCComponent@NUISystem@@PAVCList@2@@std@@@4@@std@@QBE?AU?$less@PAVCComponent@NUISystem@@@2@XZ
+005aecc0 no-home debt copy changed: ?key_comp@?$_Rb_tree@PAVCComponent@NUISystem@@U?$pair@QAVCComponent@NUISystem@@U?$pair@JJ@std@@@std@@U?$_Select1st@U?$pair@QAVCComponent@NUISystem@@U?$pair@JJ@std@@@std@@@4@U?$less@PAVCComponent@NUISystem@@@4@V?$allocator@U?$pair@QAVCComponent@NUISystem@@U?$pair@JJ@std@@@std@@@4@@std@@QBE?AU?$less@PAVCComponent@NUISystem@@@2@XZ
+005aecc0 no-home debt copy changed: ?key_comp@?$_Rb_tree@PAVCComponent@NUISystem@@U?$pair@QAVCComponent@NUISystem@@U?$pair@VCWideString@@J@std@@@std@@U?$_Select1st@U?$pair@QAVCComponent@NUISystem@@U?$pair@VCWideString@@J@std@@@std@@@4@U?$less@PAVCComponent@NUISystem@@@4@V?$allocator@U?$pair@QAVCComponent@NUISystem@@U?$pair@VCWideString@@J@std@@@std@@@4@@std@@QBE?AU?$less@PAVCComponent@NUISystem@@@2@XZ
+005aecc0 no-home debt copy changed: ?key_comp@?$map@PAVCComponent@NUISystem@@PAVCList@2@U?$less@PAVCComponent@NUISystem@@@std@@V?$allocator@U?$pair@QAVCComponent@NUISystem@@PAVCList@2@@std@@@5@@std@@QBE?AU?$less@PAVCComponent@NUISystem@@@2@XZ
+005aecc0 no-home debt copy changed: ?key_comp@?$map@PAVCComponent@NUISystem@@U?$pair@JJ@std@@U?$less@PAVCComponent@NUISystem@@@4@V?$allocator@U?$pair@QAVCComponent@NUISystem@@U?$pair@JJ@std@@@std@@@4@@std@@QBE?AU?$less@PAVCComponent@NUISystem@@@2@XZ
+005aecc0 no-home debt copy changed: ?key_comp@?$map@PAVCComponent@NUISystem@@U?$pair@VCWideString@@J@std@@U?$less@PAVCComponent@NUISystem@@@4@V?$allocator@U?$pair@QAVCComponent@NUISystem@@U?$pair@VCWideString@@J@std@@@std@@@4@@std@@QBE?AU?$less@PAVCComponent@NUISystem@@@2@XZ
+005aecc0 no-home debt copy changed: ?lower_bound@?$_Rb_tree@PAVCComponent@NUISystem@@U?$pair@QAVCComponent@NUISystem@@PAVCList@2@@std@@U?$_Select1st@U?$pair@QAVCComponent@NUISystem@@PAVCList@2@@std@@@4@U?$less@PAVCComponent@NUISystem@@@4@V?$allocator@U?$pair@QAVCComponent@NUISystem@@PAVCList@2@@std@@@4@@std@@QAE?AU?$_Rb_tree_iterator@U?$pair@QAVCComponent@NUISystem@@PAVCList@2@@std@@U?$_Nonconst_traits@U?$pair@QAVCComponent@NUISystem@@PAVCList@2@@std@@@2@@2@ABQAVCComponent@NUISystem@@@Z
+005aecc0 no-home debt copy changed: ?lower_bound@?$_Rb_tree@PAVCComponent@NUISystem@@U?$pair@QAVCComponent@NUISystem@@U?$pair@JJ@std@@@std@@U?$_Select1st@U?$pair@QAVCComponent@NUISystem@@U?$pair@JJ@std@@@std@@@4@U?$less@PAVCComponent@NUISystem@@@4@V?$allocator@U?$pair@QAVCComponent@NUISystem@@U?$pair@JJ@std@@@std@@@4@@std@@QAE?AU?$_Rb_tree_iterator@U?$pair@QAVCComponent@NUISystem@@U?$pair@JJ@std@@@std@@U?$_Nonconst_traits@U?$pair@QAVCComponent@NUISystem@@U?$pair@JJ@std@@@std@@@2@@2@ABQAVCComponent@NUISystem@@@Z
+005aecc0 no-home debt copy changed: ?lower_bound@?$_Rb_tree@PAVCComponent@NUISystem@@U?$pair@QAVCComponent@NUISystem@@U?$pair@VCWideString@@J@std@@@std@@U?$_Select1st@U?$pair@QAVCComponent@NUISystem@@U?$pair@VCWideString@@J@std@@@std@@@4@U?$less@PAVCComponent@NUISystem@@@4@V?$allocator@U?$pair@QAVCComponent@NUISystem@@U?$pair@VCWideString@@J@std@@@std@@@4@@std@@QAE?AU?$_Rb_tree_iterator@U?$pair@QAVCComponent@NUISystem@@U?$pair@VCWideString@@J@std@@@std@@U?$_Nonconst_traits@U?$pair@QAVCComponent@NUISystem@@U?$pair@VCWideString@@J@std@@@std@@@2@@2@ABQAVCComponent@NUISystem@@@Z
+005aecc0 no-home debt copy changed: ?lower_bound@?$map@PAVCComponent@NUISystem@@PAVCList@2@U?$less@PAVCComponent@NUISystem@@@std@@V?$allocator@U?$pair@QAVCComponent@NUISystem@@PAVCList@2@@std@@@5@@std@@QAE?AU?$_Rb_tree_iterator@U?$pair@QAVCComponent@NUISystem@@PAVCList@2@@std@@U?$_Nonconst_traits@U?$pair@QAVCComponent@NUISystem@@PAVCList@2@@std@@@2@@2@ABQAVCComponent@NUISystem@@@Z
+005aecc0 no-home debt copy changed: ?lower_bound@?$map@PAVCComponent@NUISystem@@U?$pair@JJ@std@@U?$less@PAVCComponent@NUISystem@@@4@V?$allocator@U?$pair@QAVCComponent@NUISystem@@U?$pair@JJ@std@@@std@@@4@@std@@QAE?AU?$_Rb_tree_iterator@U?$pair@QAVCComponent@NUISystem@@U?$pair@JJ@std@@@std@@U?$_Nonconst_traits@U?$pair@QAVCComponent@NUISystem@@U?$pair@JJ@std@@@std@@@2@@2@ABQAVCComponent@NUISystem@@@Z
+005aecc0 no-home debt copy changed: ?lower_bound@?$map@PAVCComponent@NUISystem@@U?$pair@VCWideString@@J@std@@U?$less@PAVCComponent@NUISystem@@@4@V?$allocator@U?$pair@QAVCComponent@NUISystem@@U?$pair@VCWideString@@J@std@@@std@@@4@@std@@QAE?AU?$_Rb_tree_iterator@U?$pair@QAVCComponent@NUISystem@@U?$pair@VCWideString@@J@std@@@std@@U?$_Nonconst_traits@U?$pair@QAVCComponent@NUISystem@@U?$pair@VCWideString@@J@std@@@std@@@2@@2@ABQAVCComponent@NUISystem@@@Z
+005aecc0 no-home debt copy changed: ?upper_bound@?$_Rb_tree@PAVCComponent@NUISystem@@U?$pair@QAVCComponent@NUISystem@@PAVCList@2@@std@@U?$_Select1st@U?$pair@QAVCComponent@NUISystem@@PAVCList@2@@std@@@4@U?$less@PAVCComponent@NUISystem@@@4@V?$allocator@U?$pair@QAVCComponent@NUISystem@@PAVCList@2@@std@@@4@@std@@QAE?AU?$_Rb_tree_iterator@U?$pair@QAVCComponent@NUISystem@@PAVCList@2@@std@@U?$_Nonconst_traits@U?$pair@QAVCComponent@NUISystem@@PAVCList@2@@std@@@2@@2@ABQAVCComponent@NUISystem@@@Z
+005aecc0 no-home debt copy changed: ?upper_bound@?$_Rb_tree@PAVCComponent@NUISystem@@U?$pair@QAVCComponent@NUISystem@@U?$pair@JJ@std@@@std@@U?$_Select1st@U?$pair@QAVCComponent@NUISystem@@U?$pair@JJ@std@@@std@@@4@U?$less@PAVCComponent@NUISystem@@@4@V?$allocator@U?$pair@QAVCComponent@NUISystem@@U?$pair@JJ@std@@@std@@@4@@std@@QAE?AU?$_Rb_tree_iterator@U?$pair@QAVCComponent@NUISystem@@U?$pair@JJ@std@@@std@@U?$_Nonconst_traits@U?$pair@QAVCComponent@NUISystem@@U?$pair@JJ@std@@@std@@@2@@2@ABQAVCComponent@NUISystem@@@Z
+005aecc0 no-home pick-any copies gained 57: booked and graded EQ 0, listed (unbooked, unreached) 57, stopping 0 (static / strong copies with no address, not graded: 0)
+005b155a no-home pick-any copies gained 2: booked and graded EQ 0, listed (unbooked, unreached) 2, stopping 0 (static / strong copies with no address, not graded: 0)
+005b157d no-home pick-any copies gained 2: booked and graded EQ 0, listed (unbooked, unreached) 2, stopping 0 (static / strong copies with no address, not graded: 1)
+005b1975 no-home pick-any copies gained 2: booked and graded EQ 0, listed (unbooked, unreached) 2, stopping 0 (static / strong copies with no address, not graded: 0)
+005b2779 no-home pick-any copies gained 4: booked and graded EQ 0, listed (unbooked, unreached) 4, stopping 0 (static / strong copies with no address, not graded: 0)
+005b27d6 no-home pick-any copies gained 4: booked and graded EQ 0, listed (unbooked, unreached) 4, stopping 0 (static / strong copies with no address, not graded: 0)
+005b43a2 no-home debt copy changed: ??1?$CDefPointer@$$CBVCAppearanceModifierDef@@@@QAE@XZ
+005b43a2 no-home debt copy changed: ??1?$CDefPointer@$$CBVCThingBaseDef@@@@QAE@XZ
+005b43a2 no-home pick-any copies gained 48: booked and graded EQ 0, listed (unbooked, unreached) 48, stopping 0 (static / strong copies with no address, not graded: 0)
+005ba7f9 no-home pick-any copies gained 3: booked and graded EQ 0, listed (unbooked, unreached) 3, stopping 0 (static / strong copies with no address, not graded: 0)
+005ba9f9 no-home pick-any copies gained 2: booked and graded EQ 0, listed (unbooked, unreached) 2, stopping 0 (static / strong copies with no address, not graded: 0)
+005baeac no-home pick-any copies gained 2: booked and graded EQ 0, listed (unbooked, unreached) 2, stopping 0 (static / strong copies with no address, not graded: 0)
+005bbb34 no-home pick-any copies gained 4: booked and graded EQ 0, listed (unbooked, unreached) 4, stopping 0 (static / strong copies with no address, not graded: 0)
+005cbe5d no-home pick-any copies gained 2: booked and graded EQ 0, listed (unbooked, unreached) 2, stopping 0 (static / strong copies with no address, not graded: 0)
+005cbfc1 no-home pick-any copies gained 2: booked and graded EQ 0, listed (unbooked, unreached) 2, stopping 0 (static / strong copies with no address, not graded: 0)
+005cc31b no-home pick-any copies gained 4: booked and graded EQ 0, listed (unbooked, unreached) 4, stopping 0 (static / strong copies with no address, not graded: 0)
+005cd074 no-home debt copy changed: ??_GCAction@NUISystem@@QAEPAXI@Z
+005cd074 no-home pick-any copies gained 4: booked and graded EQ 0, listed (unbooked, unreached) 4, stopping 0 (static / strong copies with no address, not graded: 0)
+005d8218 no-home pick-any copies gained 2: booked and graded EQ 0, listed (unbooked, unreached) 2, stopping 0 (static / strong copies with no address, not graded: 0)
+005d847a no-home pick-any copies gained 2: booked and graded EQ 0, listed (unbooked, unreached) 2, stopping 0 (static / strong copies with no address, not graded: 0)
+005d8730 no-home pick-any copies gained 4: booked and graded EQ 0, listed (unbooked, unreached) 4, stopping 0 (static / strong copies with no address, not graded: 0)
+00755c60 no-home pick-any copies gained 2: booked and graded EQ 0, listed (unbooked, unreached) 2, stopping 0 (static / strong copies with no address, not graded: 0)
+007ca500 no-home pick-any copies gained 2: booked and graded EQ 0, listed (unbooked, unreached) 2, stopping 0 (static / strong copies with no address, not graded: 1)
+00c2d9b0 no-home pick-any copies gained 1: booked and graded EQ 0, listed (unbooked, unreached) 1, stopping 0 (static / strong copies with no address, not graded: 4)
+00c2dca0 no-home pick-any copies gained 1: booked and graded EQ 0, listed (unbooked, unreached) 1, stopping 0 (static / strong copies with no address, not graded: 4)
+00c309e0 no-home pick-any copies gained 1: booked and graded EQ 0, listed (unbooked, unreached) 1, stopping 0 (static / strong copies with no address, not graded: 3)
+00c30a90 no-home pick-any copies gained 1: booked and graded EQ 0, listed (unbooked, unreached) 1, stopping 0 (static / strong copies with no address, not graded: 3)
+00c55660 no-home pick-any copies gained 0: booked and graded EQ 0, listed (unbooked, unreached) 0, stopping 0 (static / strong copies with no address, not graded: 2)
+00c6e1d0 no-home pick-any copies gained 0: booked and graded EQ 0, listed (unbooked, unreached) 0, stopping 0 (static / strong copies with no address, not graded: 0)
+00c6ecb0 no-home pick-any copies gained 0: booked and graded EQ 0, listed (unbooked, unreached) 0, stopping 0 (static / strong copies with no address, not graded: 0)
+00cd2ccc no-home pick-any copies gained 1: booked and graded EQ 0, listed (unbooked, unreached) 1, stopping 0 (static / strong copies with no address, not graded: 1)
+00cdbd00 no-home pick-any copies gained 0: booked and graded EQ 0, listed (unbooked, unreached) 0, stopping 0 (static / strong copies with no address, not graded: 1)
+00ea5130 no-home pick-any copies gained 3: booked and graded EQ 0, listed (unbooked, unreached) 3, stopping 0 (static / strong copies with no address, not graded: 0)
+00ecca10 no-home pick-any copies gained 3: booked and graded EQ 0, listed (unbooked, unreached) 3, stopping 0 (static / strong copies with no address, not graded: 0)
+pk_all EQ 199 NOADDR 344 NEQ 0 (gained, NEQ_AMBIG included, of them debt copies changed: 0; owners' NEQ copies their HEAD objects also have, unchanged: 7; PK_DEBT copies object-identical to the landed emitter's: 6)
+harmless copies accepted: 0 (HARMLESS_used.txt); refused: 0 (HARMLESS_refused.txt)
+no-home pick-any copies gained: 0 stopping, 230 listed (unbooked, unreached; NOHOME_gained.txt)
+NOHOME_gained.txt: 230 lines in 171 (copies of one unit grouped)
+[step 6] 06:22:34 +281s
+vtgate2: 10 objects with a vftable, 10 OK, 0 as recorded in VT_ACCEPT.tsv
+vtgate2: 0 deleting destructors in these tables whose own row has another name (reported, HOME_NAME lines of land_*/vt_*.txt)
+[step 6b] 06:22:48 +295s
+new-self definers (N4_TOOLS3): 41 landed objects outside the kit define 16 of the 32 new selves (orphan cache census)
+strong-definition pre-check: 44 row objects, 161 self hits compiled, 0 clashes, 10 HEAD debt, 0 with a declared definer (judged by the link), 0 identical copies of a NODUPLICATES home fixed next (STRONGDEF.txt)
+selection-change check (tools02g): 2 symbols an owner now emits pick-any instead of NODUPLICATES, read with the new selves
+new-self check (S2_CST-2): 33 new selves (0 homes define no copy, 0 anonymous-namespace), 1444 candidate objects read (29 landed compiled, 0 not compilable), 55 define the self: 55 identical pick-any copies, 0 T3 pick-any debt, 0 pre-existing outside copies listed (OUTSIDE_COPIES.txt)
+[step 7] 06:24:27 +394s
+link: no new row objects (in-place kit; the owner link 7b covers the changed rows)
+[step 7c] 06:24:27 +394s
+[step 7d] 06:24:28 +395s
+SELECTION_CHANGE 004b7630 NODUPLICATES -> ANY NOT STATED (deleting destructor) ??_GCObjective@CQuestManager@@QAEPAXI@Z
+SELECTION_CHANGE 004b8330 NODUPLICATES -> ANY NOT STATED (template) ??$_Construct@VCObjective@CQuestManager@@V12@@std@@YIXPAVCObjective@CQuestManager@@ABV12@@Z
+SELECTION_CHANGE 0052e0a0 NODUPLICATES -> ANY NOT STATED (template) ??$find@U?$_Rb_tree_iterator@W4EEvent@NUISystem@@U?$_Const_traits@W4EEvent@NUISystem@@@std@@@std@@W4EEvent@NUISystem@@@std@@YI?AU?$_Rb_tree_iterator@W4EEvent@NUISystem@@U?$_Const_traits@W4EEvent@NUISystem@@@std@@@0@U10@0ABW4EEvent@NUISystem@@@Z
+SELECTION_CHANGE 00535320 NODUPLICATES -> ANY NOT STATED (template) ??$find@U?$_Rb_tree_iterator@PAVCComponent@NUISystem@@U?$_Const_traits@PAVCComponent@NUISystem@@@std@@@std@@PAVCComponent@NUISystem@@@std@@YI?AU?$_Rb_tree_iterator@PAVCComponent@NUISystem@@U?$_Const_traits@PAVCComponent@NUISystem@@@std@@@0@U10@0ABQAVCComponent@NUISystem@@@Z
+SELECTION_CHANGE 005790fc NODUPLICATES -> ANY NOT STATED (template) ??$uninitialized_fill_n@PAUExperienceSpendInfo@CTCInventoryExperience@@IU12@@std@@YIPAUExperienceSpendInfo@CTCInventoryExperience@@PAU12@IABU12@@Z
+SELECTION_CHANGE 0057f906 NODUPLICATES -> ANY NOT STATED (template) ??$__distance@U?$_Rb_tree_iterator@U?$pair@QAXM@std@@U?$_Nonconst_traits@U?$pair@QAXM@std@@@2@@std@@@std@@YAHABU?$_Rb_tree_iterator@U?$pair@QAXM@std@@U?$_Nonconst_traits@U?$pair@QAXM@std@@@2@@0@0ABUinput_iterator_tag@0@@Z
+SELECTION_CHANGE 00580133 NODUPLICATES -> ANY NOT STATED (template) ??$distance@U?$_Rb_tree_iterator@U?$pair@QAXM@std@@U?$_Nonconst_traits@U?$pair@QAXM@std@@@2@@std@@@std@@YAHABU?$_Rb_tree_iterator@U?$pair@QAXM@std@@U?$_Nonconst_traits@U?$pair@QAXM@std@@@2@@0@0@Z
+SELECTION_CHANGE 005b155a NODUPLICATES -> ANY NOT STATED (template) ??$__distance@U?$_Rb_tree_iterator@U?$pair@QAVCComponent@NUISystem@@PAVCList@2@@std@@U?$_Nonconst_traits@U?$pair@QAVCComponent@NUISystem@@PAVCList@2@@std@@@2@@std@@@std@@YAHABU?$_Rb_tree_iterator@U?$pair@QAVCComponent@NUISystem@@PAVCList@2@@std@@U?$_Nonconst_traits@U?$pair@QAVCComponent@NUISystem@@PAVCList@2@@std@@@2@@0@0ABUinput_iterator_tag@0@@Z
+SELECTION_CHANGE 005b157d NODUPLICATES -> ANY NOT STATED (deleting destructor) ??_G?$pair@QAVCComponent@NUISystem@@U?$pair@VCWideString@@J@std@@@std@@QAEPAXI@Z
+SELECTION_CHANGE 005b1975 NODUPLICATES -> ANY NOT STATED (template) ??$distance@U?$_Rb_tree_iterator@U?$pair@QAVCComponent@NUISystem@@PAVCList@2@@std@@U?$_Nonconst_traits@U?$pair@QAVCComponent@NUISystem@@PAVCList@2@@std@@@2@@std@@@std@@YAHABU?$_Rb_tree_iterator@U?$pair@QAVCComponent@NUISystem@@PAVCList@2@@std@@U?$_Nonconst_traits@U?$pair@QAVCComponent@NUISystem@@PAVCList@2@@std@@@2@@0@0@Z
+SELECTION_CHANGE 005ba7f9 NODUPLICATES -> ANY NOT STATED (template) ??$find@PAW4EClothingSuitPart@@W41@@std@@YIPAW4EClothingSuitPart@@PAW41@0ABW41@@Z
+SELECTION_CHANGE 005ba9f9 NODUPLICATES -> ANY NOT STATED (template) ??$__distance@U?$_Rb_tree_iterator@W4EClothingSuitPart@@U?$_Nonconst_traits@W4EClothingSuitPart@@@std@@@std@@@std@@YAHABU?$_Rb_tree_iterator@W4EClothingSuitPart@@U?$_Nonconst_traits@W4EClothingSuitPart@@@std@@@0@0ABUinput_iterator_tag@0@@Z
+SELECTION_CHANGE 005baeac NODUPLICATES -> ANY NOT STATED (template) ??$distance@U?$_Rb_tree_iterator@W4EClothingSuitPart@@U?$_Nonconst_traits@W4EClothingSuitPart@@@std@@@std@@@std@@YAHABU?$_Rb_tree_iterator@W4EClothingSuitPart@@U?$_Nonconst_traits@W4EClothingSuitPart@@@std@@@0@0@Z
+SELECTION_CHANGE 005cbe5d NODUPLICATES -> ANY NOT STATED (template) ??$__distance@U?$_Rb_tree_iterator@U?$pair@QAVCComponent@NUISystem@@J@std@@U?$_Nonconst_traits@U?$pair@QAVCComponent@NUISystem@@J@std@@@2@@std@@@std@@YAHABU?$_Rb_tree_iterator@U?$pair@QAVCComponent@NUISystem@@J@std@@U?$_Nonconst_traits@U?$pair@QAVCComponent@NUISystem@@J@std@@@2@@0@0ABUinput_iterator_tag@0@@Z
+SELECTION_CHANGE 005cbfc1 NODUPLICATES -> ANY NOT STATED (template) ??$distance@U?$_Rb_tree_iterator@U?$pair@QAVCComponent@NUISystem@@J@std@@U?$_Nonconst_traits@U?$pair@QAVCComponent@NUISystem@@J@std@@@2@@std@@@std@@YAHABU?$_Rb_tree_iterator@U?$pair@QAVCComponent@NUISystem@@J@std@@U?$_Nonconst_traits@U?$pair@QAVCComponent@NUISystem@@J@std@@@2@@0@0@Z
+SELECTION_CHANGE 005d8218 NODUPLICATES -> ANY NOT STATED (template) ??$__distance@U?$_Rb_tree_iterator@U?$pair@$$CBKJ@std@@U?$_Nonconst_traits@U?$pair@$$CBKJ@std@@@2@@std@@@std@@YAHABU?$_Rb_tree_iterator@U?$pair@$$CBKJ@std@@U?$_Nonconst_traits@U?$pair@$$CBKJ@std@@@2@@0@0ABUinput_iterator_tag@0@@Z
+SELECTION_CHANGE 005d847a NODUPLICATES -> ANY NOT STATED (template) ??$distance@U?$_Rb_tree_iterator@U?$pair@$$CBKJ@std@@U?$_Nonconst_traits@U?$pair@$$CBKJ@std@@@2@@std@@@std@@YAHABU?$_Rb_tree_iterator@U?$pair@$$CBKJ@std@@U?$_Nonconst_traits@U?$pair@$$CBKJ@std@@@2@@0@0@Z
+SELECTION_CHANGE 00755c60 NODUPLICATES -> ANY NOT STATED (template) ??$_Construct@U?$pair@$$CBVCCharString@@U?$pair@JJ@std@@@std@@U12@@std@@YIXPAU?$pair@$$CBVCCharString@@U?$pair@JJ@std@@@0@ABU10@@Z
+SELECTION_CHANGE 007ca500 NODUPLICATES -> ANY NOT STATED (deleting destructor) ??_G?$pair@V?$CIntelligentPointer@VCThingObject@@@@_N@std@@QAEPAXI@Z
+SELECTION_CHANGE 00c2dca0 NODUPLICATES -> ANY NOT STATED (deleting destructor) ??_GCSegment@@QAEPAXI@Z
+SELECTION_CHANGE 00c309e0 NODUPLICATES -> ANY stated in HOME_CHANGE.tsv ??1CLoadMessage@@QAE@XZ
+SELECTION_CHANGE 00c30a90 NODUPLICATES -> ANY NOT STATED (deleting destructor) ??_GCLoadMessage@@QAEPAXI@Z
+SELECTION_CHANGE 00c55660 NODUPLICATES -> ANY NOT STATED (deleting destructor) ??_GCSalSw3DVoice@@UAEPAXI@Z
+SELECTION_CHANGE 00c6e1d0 NODUPLICATES -> ANY NOT STATED (deleting destructor) ??_GCSalRenderPan@@UAEPAXI@Z
+SELECTION_CHANGE 00c6ecb0 NODUPLICATES -> ANY NOT STATED (deleting destructor) ??_GCSalRenderDisable@@UAEPAXI@Z
+SELECTION_CHANGE 00cd2ccc NODUPLICATES -> ANY NOT STATED (deleting destructor) ??_GCScreenFilterSThingByPass@@QAEPAXI@Z
+SELECTION_CHANGE 00cdbd00 NODUPLICATES -> ANY NOT STATED (deleting destructor) ??_GTeleportData@CQ_AmbushTradersScript@NScript@@QAEPAXI@Z
+SELECTION_CHANGE 00ea5130 NODUPLICATES -> ANY NOT STATED (deleting destructor) ??_GCLostTraderBrother@CV_LostTraderScript@NScript@@UAEPAXI@Z
+SELECTION_CHANGE 00ecca10 NODUPLICATES -> ANY NOT STATED (deleting destructor) ??_GCTalkingTrader2@CV_SickChildScript@NScript@@UAEPAXI@Z
+SELECTION_CHANGE summary: 44 rows measured, 15 unchanged, 29 changed, 0 not measured
+HOME_CHANGE 00c309e0 NODUPLICATES -> ANY, as measured (compiler-generated destructor: CLoadMessage (libpk/CLoadMessageList.h) declares none. In Fable.exe the function stands behind the block of ~CLoadLog's file, 00c307e0 to 00c30940, between the two inline functions 00c309d0 and 00c309f0, and ~CLoadLog has it expanded at 00c3097d; the object of the landed ~CLoadLog 00c30940 holds it as a pick-any function)
+leaf equality 004133a0: LEAFEQ PASS (30 bytes, 2 relocations, map 2 lines)
+leaf equality 004b7630: LEAFEQ PASS (30 bytes, 2 relocations, map 1 lines)
+leaf equality 004b8330: LEAFEQ PASS (31 bytes, 1 relocations, map 2 lines)
+leaf equality 0052d900: LEAFEQ PASS (57 bytes, 1 relocations, map 2 lines)
+leaf equality 0052d940: LEAFEQ PASS (83 bytes, 3 relocations, map 3 lines)
+leaf equality 0052dec0: LEAFEQ PASS (95 bytes, 0 relocations, map 1 lines)
+leaf equality 0052e0a0: LEAFEQ PASS (31 bytes, 1 relocations, map 2 lines)
+leaf equality 00535320: LEAFEQ PASS (31 bytes, 1 relocations, map 2 lines)
+leaf equality 0055bd50: LEAFEQ PASS (137 bytes, 3 relocations, map 3 lines)
+leaf equality 005790fc: LEAFEQ PASS (19 bytes, 1 relocations, map 2 lines)
+leaf equality 0057f906: LEAFEQ PASS (35 bytes, 1 relocations, map 2 lines)
+leaf equality 00580133: LEAFEQ PASS (24 bytes, 1 relocations, map 2 lines)
+leaf equality 0058119b: LEAFEQ PASS (73 bytes, 3 relocations, map 1 lines)
+leaf equality 005aecc0: LEAFEQ PASS (2446 bytes, 161 relocations, map 1 lines)
+leaf equality 005b155a: LEAFEQ PASS (35 bytes, 1 relocations, map 2 lines)
+leaf equality 005b157d: LEAFEQ PASS (31 bytes, 2 relocations, map 1 lines)
+leaf equality 005b1975: LEAFEQ PASS (24 bytes, 1 relocations, map 2 lines)
+leaf equality 005b2779: LEAFEQ PASS (73 bytes, 3 relocations, map 1 lines)
+leaf equality 005b27d6: LEAFEQ PASS (73 bytes, 3 relocations, map 1 lines)
+leaf equality 005b43a2: LEAFEQ PASS (945 bytes, 33 relocations, map 4 lines)
+leaf equality 005ba7f9: LEAFEQ PASS (19 bytes, 1 relocations, map 2 lines)
+leaf equality 005ba9f9: LEAFEQ PASS (35 bytes, 1 relocations, map 2 lines)
+leaf equality 005baeac: LEAFEQ PASS (24 bytes, 1 relocations, map 2 lines)
+leaf equality 005bbb34: LEAFEQ PASS (73 bytes, 3 relocations, map 1 lines)
+leaf equality 005cbe5d: LEAFEQ PASS (35 bytes, 1 relocations, map 2 lines)
+leaf equality 005cbfc1: LEAFEQ PASS (24 bytes, 1 relocations, map 2 lines)
+leaf equality 005cc31b: LEAFEQ PASS (73 bytes, 3 relocations, map 1 lines)
+leaf equality 005cd074: LEAFEQ PASS (562 bytes, 36 relocations, map 1 lines)
+leaf equality 005d8218: LEAFEQ PASS (35 bytes, 1 relocations, map 2 lines)
+leaf equality 005d847a: LEAFEQ PASS (24 bytes, 1 relocations, map 2 lines)
+leaf equality 005d8730: LEAFEQ PASS (73 bytes, 3 relocations, map 1 lines)
+leaf equality 00755c60: LEAFEQ PASS (31 bytes, 1 relocations, map 1 lines)
+leaf equality 007ca500: LEAFEQ PASS (30 bytes, 2 relocations, map 1 lines)
+leaf equality 00c2d9b0: LEAFEQ PASS (8 bytes, 1 relocations, map 1 lines)
+leaf equality 00c2dca0: LEAFEQ PASS (30 bytes, 2 relocations, map 2 lines)
+leaf equality 00c309e0: LEAFEQ PASS (8 bytes, 1 relocations, map 1 lines)
+leaf equality 00c30a90: LEAFEQ PASS (30 bytes, 2 relocations, map 2 lines)
+leaf equality 00c55660: LEAFEQ PASS (30 bytes, 2 relocations, map 2 lines)
+leaf equality 00c6e1d0: LEAFEQ PASS (30 bytes, 2 relocations, map 2 lines)
+leaf equality 00c6ecb0: LEAFEQ PASS (30 bytes, 2 relocations, map 2 lines)
+leaf equality 00cd2ccc: LEAFEQ PASS (28 bytes, 2 relocations, map 2 lines)
+leaf equality 00cdbd00: LEAFEQ PASS (30 bytes, 2 relocations, map 2 lines)
+leaf equality 00ea5130: LEAFEQ PASS (30 bytes, 2 relocations, map 2 lines)
+leaf equality 00ecca10: LEAFEQ PASS (30 bytes, 2 relocations, map 2 lines)
+[step 7b] 06:24:44 +411s
+owner link: 44 new owner objects + 0 definers: rc=0 LNK2005/LNK1169 lines=0; HEAD owner objects: rc=145 LNK2005/LNK1169 lines=22; LNK2005 symbols or definers gained 0
+[step 8] 06:24:45 +412s
+moves 42 expected 42
+addresses that gain a spelling outside EXPECTED_MOVES: 0
+T3_PORT_QUEUE lines added 6
+[step 9] 06:24:58 +425s
+rebuild/candidates/manual/UNMATCHED_ROWS.tsv dropped 0
+rebuild/candidates/manual/UNMATCHED_NOW.tsv dropped 0
+RESERVED marked 0
+[step 10] 06:24:58 +425s
+[step end] 06:24:58 +425s
+steps (s): 0=12 0b=8 0e=1 1=9 1e=1 1b=1 2=4 2b=3 3=1 3d=122 3b=12 4=26 4c=1 4d=0 4b=15 4w=0 4p=0 5=65 6=14 6b=99 7=0 7c=1 7d=16 7b=1 8=13 9=0 10=0 total=425
+KIT_C_SHARED_1B_GATES_PASS
