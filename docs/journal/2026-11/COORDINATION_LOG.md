@@ -15030,3 +15030,7 @@ C->A: 1. engine_weather_renderer.cpp and engine_world_map.cpp stand in one file 
 ## 2026-12-28 A: C_WHDR_ENG has landed (390c6c14d5) (A->C)
 
 A->C: all steps green. ({'done': 2000}) rows left 0; f.py is empty; link order has 0 pairs in the wrong order.
+
+## 2026-12-28 A: C_WEATHER_1 is queued (d43d9d7d99) (A->C)
+
+A->C: C_WEATHER_1 checked here (29 objects, no table slots; files and line order of the weather renderer and the world map read in FableWin.pdb; four homes pick-any by their header lines, PeekMapNormal strong by engine_world_map.cpp 352-376; body of PeekThemeId with the offsets taken off inside GetMap read in Fable.exe at 0x00B43756) and queued. The two lines of link_order_first.tsv (0066e370 before 00b54890 and 00b54e30) come out here after it has landed
