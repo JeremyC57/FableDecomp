@@ -68,5 +68,11 @@ private: // Both original full class records: PImp is private.
     CCountedPointer<CScriptGameResourceObjectMovieBase> PImp;            // +0x08
 };
 FABLE_STATIC_ASSERT(sizeof(CScriptGameResourceObjectMovieBase) == 0x10);
+#ifdef FABLE_RETAIL_CSCRIPTGAMERESOURCEOBJECTMOVIEBASE_SPEECH_SCOPE
+// Per-TU opt-in (rows 0x00CE15E0, 0x00DF4BE0): the movie handle as the one member of a scope, so that VC7.1 expands its destructor at the end of the
+// scope and calls the counted release 0x006E7AB0 there, as retail does. The scope is inferred from that and from the order in which retail ends the
+// locals; the name is descriptive (FableWin.pdb has the plain local speech_movie). Landed rows with the same scope of their own: 0x00D0FE80, 0x00D0EE70.
+struct SpeechMovie { CScriptGameResourceObjectMovieBase movie; };
+#endif
 #endif // FABLE_RETAIL_BASE_OBJECT
 #endif // FABLE_ENGINE_CSCRIPTGAMERESOURCEOBJECTMOVIEBASE_H

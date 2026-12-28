@@ -353,4 +353,5 @@ C_SALOUTKS_1	2ac30318a3	landed 0470b21ea6
 C_QUADRICS_2	415db977c1	landed 8a51be266e
 C_CARDPOS_1	16b2b9cac3	landed 7e49eebce1
 C_NETSERVER_1	5623eb1de0	landed ea1ee6f765
-C_MOVIE_3	fbdadfc2a4	queued
+C_MOVIE_3	fbdadfc2a4	landed 4401271c08
+C_MOVIE_1	e46ab5b3ec	queued

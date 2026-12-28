@@ -36065,3 +36065,5 @@ address	symbol	status	leaf_given
 00ad8310	?resize@?$vector@VCUniqueVertex@QuadricOptimiserInternals@@V?$allocator@VCUniqueVertex@QuadricOptimiserInternals@@@std@@@std@@QAEXI@Z	RELOCATION_MATCH	?resize@?$vector@VCUniqueVertex@QuadricOptimiserInternals@@V?$allocator@VCUniqueVertex@QuadricOptimiserInternals@@@std@@@std@@QAEXI@Z
 004f9cfc	??1CCardPositionsDef@@UAE@XZ	RELOCATION_MATCH	??1CCardPositionsDef@@UAE@XZ
 00deb000	?DealWithHeroHittingMe@CVictimsBrother@CQ_RansomVictimScript@NScript@@AAEXXZ	RELOCATION_MATCH	?DealWithHeroHittingMe@CVictimsBrother@CQ_RansomVictimScript@NScript@@AAEXXZ
+00ce15e0	?Main@CTargetForKey@CPersonalScript_GlobalThingsScript@NScript@@EAEXXZ	RELOCATION_MATCH	?Main@CTargetForKey@CPersonalScript_GlobalThingsScript@NScript@@EAEXXZ
+00df4be0	?Main@CTheKraken@CQ_TentacleKrakenBossFightScript@NScript@@EAEXXZ	RELOCATION_MATCH	?Main@CTheKraken@CQ_TentacleKrakenBossFightScript@NScript@@EAEXXZ

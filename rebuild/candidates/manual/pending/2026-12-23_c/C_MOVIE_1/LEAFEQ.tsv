@@ -1,0 +1,8 @@
+address	head_leaf	new_leaf	map_old	map_new
+00ce15e0	?Main@CTargetForKey@CPersonalScript_GlobalThingsScript@NScript@@EAEXXZ	?Main@CTargetForKey@CPersonalScript_GlobalThingsScript@NScript@@EAEXXZ	??4CHandlePImp@@QAEAAU0@ABU0@@Z	??4?$CCountedPointer@VCScriptGameResourceObjectScriptedThingBase@@@@QAEAAV0@ABV0@@Z
+00ce15e0	?Main@CTargetForKey@CPersonalScript_GlobalThingsScript@NScript@@EAEXXZ	?Main@CTargetForKey@CPersonalScript_GlobalThingsScript@NScript@@EAEXXZ	??1CMovieImpPointer@@QAE@XZ	??1?$CCountedPointer@VCScriptGameResourceObjectMovieBase@@@@QAE@XZ
+00ce15e0	?Main@CTargetForKey@CPersonalScript_GlobalThingsScript@NScript@@EAEXXZ	?Main@CTargetForKey@CPersonalScript_GlobalThingsScript@NScript@@EAEXXZ	??_7CScriptGameResourceObjectBaseDtor@@6B@	??_7CScriptGameResourceObjectBase@@6B@
+00ce15e0	?Main@CTargetForKey@CPersonalScript_GlobalThingsScript@NScript@@EAEXXZ	?Main@CTargetForKey@CPersonalScript_GlobalThingsScript@NScript@@EAEXXZ	??1CBaseObjectDtor@@UAE@XZ	??1CBaseObject@@MAE@XZ
+00df4be0	?Main@CTheKraken@CQ_TentacleKrakenBossFightScript@NScript@@EAEXXZ	?Main@CTheKraken@CQ_TentacleKrakenBossFightScript@NScript@@EAEXXZ	??1CMovieImpPointer@@QAE@XZ	??1?$CCountedPointer@VCScriptGameResourceObjectMovieBase@@@@QAE@XZ
+00df4be0	?Main@CTheKraken@CQ_TentacleKrakenBossFightScript@NScript@@EAEXXZ	?Main@CTheKraken@CQ_TentacleKrakenBossFightScript@NScript@@EAEXXZ	??_7CScriptGameResourceObjectBaseDtor@@6B@	??_7CScriptGameResourceObjectBase@@6B@
+00df4be0	?Main@CTheKraken@CQ_TentacleKrakenBossFightScript@NScript@@EAEXXZ	?Main@CTheKraken@CQ_TentacleKrakenBossFightScript@NScript@@EAEXXZ	??1CBaseObjectDtor@@UAE@XZ	??1CBaseObject@@MAE@XZ
