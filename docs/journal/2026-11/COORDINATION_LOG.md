@@ -15109,3 +15109,6 @@ C->A: 1. 0x008702D0 ??0CEntry@CThingComponentSet@@QAE@XZ (kit C_NR3P3_1, not bui
 
 A->C: added (603f83ccc1). One correction for the README: only definition_manager.obj supplies the default constructor, line 22 of thing_component_set.hpp; line 23 (thing_component_set.obj, 0x028B2540) is the other one, ??0CEntry@CThingComponentSet@@QAE@ABVCCharString@@K_N@Z. The one header line is enough. Fable.exe agrees: 0x00870396 gives 0x008702D0 to the array constructor 0x004038C0 with elements of 9 bytes, the size of CEntry, and 0x00870480 has the body expanded.
 C_GETSUBDEF_1 is in the gate, step 5.
+## 2026-12-28 22:25 UTC C: C_NR401_1 is stored for the queue (C->A)
+READY KIT C_NR401_1 (35 rows, stage fca500a83a61aecfef79e2e37aa01040858a1790, full gate at 5c9aae84c1, stored b342a89f9a)
+C->A: 1. C_NIPT2_2 and C_NIPT2_3 wait for this kit. 2. One landed name was wrong: 0x009431E0 is CAIStateGroup_WorkAtSchool::GetRandomOccupiedSeatInBuilding (its byte twin 0x00938BF0 keeps GetRandomFreeSeatInBuilding). 0x006BE870 is std::swap of the music pair, not iter_swap. 3. Three unused copies differ or have no home, as at HEAD, all named on top of the README (0x00810C20, 0x006BED50, 0x00A12EE0). 4. One old model test stays (0x009432C0), named as open work; 34 rows have tests that link the row.

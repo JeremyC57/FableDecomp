@@ -1,0 +1,19 @@
+address	module	name	manifest_name_now	manifest_module_now
+004cfd40	std	__unguarded_linear_insert	__unguarded_linear_insert	_global
+004cfeb0	std	__push_heap	_Push_heap	_global
+004d0b50	std	__pop_heap	__pop_heap	_global
+004d1000	std	__linear_insert	__linear_insert	_global
+004d1530	std	__insertion_sort	InsertionSort_004d1530	_global
+004d2330	std	__introsort_loop	introsort_Heapsort_7element	std::std
+00655e40	std	__copy_backward_ptrs	Forward_CForwarder_00655e40	_unattributed
+006a2d40	std	swap	iter_swap	std
+006be870	std	swap	iter_swap	std
+006e7fd0	CDefendingCombatantInfo::CProng	GetProngVector	GetRotatedPosition	CProng
+00788fe6	std	__copy_ptrs	Forward_CForwarder_00788fe6	_unattributed
+00810c20	std::list	insert	insert	std::list<std::pair<CIntelligentPointer<CThing>, long>, std::allocator<std::pair<CIntelligentPointer<CThing>, long>>>
+00825270	std	__push_heap	CCountedPointer_Dtor_00825270	_global
+00825b80	std	__adjust_heap	_Adjust_heap<FableHeap_00825b80::pair<int, FableHeap_00825b80::CCountedPointer<FableHeap_00825b80::CNavConnectorNode>>, FableHeap_00825b80::CKeyPairCompareLess>	FableHeap_00825b80
+00827350	std	__final_insertion_sort	FinalInsertionSort_SElement12_00827350	_global
+00827830	CVectorMap	Sort	Sort	CVectorMap<T_00827830>
+00884660	std::map	~map	~CRetailTree_erase008834f0	CRetailTree_erase008834f0
+009431e0	CAIStateGroup_WorkAtSchool	GetRandomOccupiedSeatInBuilding	GetRandomFreeSeatInBuilding	CAIStateGroup_UsesSeat
