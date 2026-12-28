@@ -1,0 +1,9 @@
+005fe840	00429c53	53	bytes	unused	DIFF at 0 CALL ??3@YAXPAX@Z not 0038045e	??1?$CCountedPointer@VCComponent@NUISystem@@@@QAE@XZ
+005fe840	006182f0	306	bytes	USED by ?push_back@?$vector@VCUIMiniMapMarker@CTCInventoryMap@@V?$al	DIFF at 5b CALL ??0CCharString@@QAE@ABV0@@Z not 57ea8bd3 CALL ??1CCharString@@QAE@XZ not 1d250717 CALL _free not 2485c891	?_M_insert_overflow@?$vector@VCUIMiniMapMarker@CTCInventoryMap@@V?$allocator@VCUIMiniMapMarker@CTCInventoryMap@@@std@@@std@@IAEXPAVCUIMiniMa
+0068dd00	0059422b	67	bytes	unused	DIFF at 0 CALL ?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCT not c827cd9a	??$PeekTC@$$CBVCTCCarrying@@@CThing@@QBE_NPAPBVCTCCarrying@@@Z
+0068dd00	006565e0	69	bytes	unused	DIFF at 0 CALL ?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCT not fcab2dcf	??$PeekTC@$$CBVCTCActionUseBase@@@CThing@@QBE_NPAPBVCTCActionUseBase@@@Z
+00711fe0	0059422b	67	bytes	unused	DIFF at 0 CALL ?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCT not c827cd9a	??$PeekTC@$$CBVCTCCarrying@@@CThing@@QBE_NPAPBVCTCCarrying@@@Z
+00711fe0	005c155b	69	bytes	unused	DIFF at 0 CALL ?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCT not fca1dd4a	??$PeekTC@$$CBVCTCWeapon@@@CThing@@QBE_NPAPBVCTCWeapon@@@Z
+00715110	0059422b	67	bytes	unused	DIFF at 0 CALL ?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCT not c827cd9a	??$PeekTC@$$CBVCTCCarrying@@@CThing@@QBE_NPAPBVCTCCarrying@@@Z
+00715110	005c155b	69	bytes	unused	DIFF at 0 CALL ?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCT not fca1dd4a	??$PeekTC@$$CBVCTCWeapon@@@CThing@@QBE_NPAPBVCTCWeapon@@@Z
+00718650	0065d7ba	30	bytes	USED by ??_7?$CIntelligentPointer@VCThingObject@@@@6B@	DIFF at e	??_G?$CIntelligentPointer@VCThingObject@@@@UAEPAXI@Z
