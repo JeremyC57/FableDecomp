@@ -1,0 +1,16 @@
+addr       parity           behav  name
+004fe510   WARN STANDIN_LEAF ?ApplyScriptedMapBrush@CWorldMap@@QAEXABVCCharString@@_N@Z (catalog CMapBrushOwner004fe510::ApplyScriptedMapBrushByName; names another function)
+004fe510   RELOCATION_MATCH PASS   ApplyScriptedMapBrushByName
+
+WINS: 1
+  004fe510 RELOCATION_MATCH CWorldMap::?ApplyScriptedMapBrush@CWorldMap@@QAEXABVCCharString@@_N@Z
+addr       parity           behav  name
+00819440   MATCH            PASS   __copy
+
+WINS: 1
+  00819440 MATCH std::??$__copy@PAU?$pair@KVCEntry@CSkeletalMorphs@@@std@@PAU12@H@std@@YIPAU?$pair@KVCEntry@CSkeletalMorphs@@@0@PAU10@00ABUrandom_access_iterator_tag@0@PAH@Z
+addr       parity           behav  name
+0082e280   MATCH            PASS   GetGameArea
+
+WINS: 1
+  0082e280 MATCH CScriptedMapBrush::?GetGameArea@CScriptedMapBrush@@QBEABVC2DBoxI@@XZ

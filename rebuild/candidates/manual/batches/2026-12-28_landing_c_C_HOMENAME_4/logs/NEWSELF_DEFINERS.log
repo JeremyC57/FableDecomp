@@ -1,0 +1,8 @@
+orphan check: 4 symbols to census (--symbols)
+orphan check: 37496 landed candidate objects
+orphan check: preprocessor cache 16195 hits, 24806 preprocessed, 25 hits repeated in full, 0 differ
+orphan check: symbol cache 37482 hits (3505 of them thin rows read from their unit), 14 compiled ($S/orphan_cache)
+  ??$__copy@PAU?$pair@KVCEntry@CSkeletalMorphs@@@std@@PAU12@H@std@@YIPAU?$pair@KVCEntry@CSkeletalMorphs@@@0@PAU10@00ABUrandom_access_iterator_tag@0@PAH@Z: 1 landed objects define or reference it, 1 not cleared
+  ??$__copy@PAV?$CCountedPointer@VCEngineSceneGrid@@@@PAV1@H@std@@YIPAV?$CCountedPointer@VCEngineSceneGrid@@@@PAV1@00ABUrandom_access_iterator_tag@0@PAH@Z: 2 landed objects define or reference it, 2 not cleared
+  ??$__uninitialized_fill_n@PAV?$CCountedPointer@VCEngineSceneGrid@@@@IV1@@std@@YIPAV?$CCountedPointer@VCEngineSceneGrid@@@@PAV1@IABV1@ABU__false_type@0@@Z: 5 landed objects define or reference it, 5 not cleared
+  ?GetGameArea@CScriptedMapBrush@@QBEABVC2DBoxI@@XZ: 3 landed objects define or reference it, 3 not cleared

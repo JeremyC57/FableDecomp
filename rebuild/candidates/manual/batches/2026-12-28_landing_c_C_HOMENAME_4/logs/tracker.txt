@@ -1,0 +1,7 @@
+moves 4 expected 4
+
+MOVE	00819440	split_unknown	->	agree_descriptive	1	??$__copy@PAU?$pair@KVCEntry@CSkeletalMorphs@@@std@@PAU12@H@std@@YIPAU?$pair@KVCEntry@CSkeletalMorphs@@@0@PAU10@00ABUrandom_access_iterator_tag@0@PAH@Z
+MOVE	0082e280	split_fixable	->	agree_pdb	1	?GetGameArea@CScriptedMapBrush@@QBEABVC2DBoxI@@XZ
+MOVE	00b95fa0	split_unknown	->	agree_descriptive	1	??$__uninitialized_fill_n@PAV?$CCountedPointer@VCEngineSceneGrid@@@@IV1@@std@@YIPAV?$CCountedPointer@VCEngineSceneGrid@@@@PAV1@IABV1@ABU__false_type@0@@Z
+MOVE	00b967c0	split_unknown	->	agree_descriptive	1	??$__copy@PAV?$CCountedPointer@VCEngineSceneGrid@@@@PAV1@H@std@@YIPAV?$CCountedPointer@VCEngineSceneGrid@@@@PAV1@00ABUrandom_access_iterator_tag@0@PAH@Z
+addresses that gain a spelling outside EXPECTED_MOVES: 0

@@ -170571,7 +170571,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00819440'
-        Module = '_global'
+        Module = 'std'
         Source = '00/81/global_CopySElement1200819440_00819440.cpp'
         TestSource = '00/81/global_CopySElement1200819440_00819440_test.cpp'
         PassPattern = '00819440_TEST PASS'
@@ -173385,7 +173385,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00b967c0'
-        Module = '_global'
+        Module = 'std'
         Source = '00/b9/global_MoveCountedPointer00b967c0_00b967c0.cpp'
         TestSource = '00/b9/global_MoveCountedPointer00b967c0_00b967c0_test.cpp'
         PassPattern = '00b967c0_TEST PASS'
@@ -175850,7 +175850,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00b95fa0'
-        Module = '_global'
+        Module = 'std'
         Source = '00/b9/global_UninitFillNCCountedPointer00b95fa0_00b95fa0.cpp'
         TestSource = '00/b9/global_UninitFillNCCountedPointer00b95fa0_00b95fa0_test.cpp'
         PassPattern = '00b95fa0_TEST PASS'
