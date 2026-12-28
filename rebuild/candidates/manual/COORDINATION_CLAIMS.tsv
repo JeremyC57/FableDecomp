@@ -6293,3 +6293,4 @@ date	account	item	kind	status	note
 2026-12-28	C	0070b800,0070b830,0070b870,0070b8a0,0070b910,0070ba50,0070ba70	naming	claimed	C_SHARED_2A: the list and animation functions 0070b800 to 0070ba70 as thin rows of the constructor 0070e710
 2026-12-28	C	00518dc0,00617ca0,00618e60,0064dd9a,0065470c,00654dd4,00654eb6,00655828,00656837	naming	done	C_MINIEXIT_1 landed (b4328cdba1)
 2026-12-28	C	009a7b70,engine/CAnimSet.h,engine/CTCVillage.h	naming	claimed	C_SHARED_2A: file of 009ac870; one switch each, off by default
+2026-12-28	C	0065a852	naming	claimed	C_SHARED_2A; taken from ED1 / given by A 2026-12-27 21:07 (ED1 to ED4 have ended)
