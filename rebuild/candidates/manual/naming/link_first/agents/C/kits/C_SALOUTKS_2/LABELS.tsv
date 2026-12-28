@@ -1,0 +1,6 @@
+address	name	evidence
+00c5dfd0	CSalFile::CSalFile	GameCODA SDK 2.10 CODAApi.lib, SalOutputKS.obj: the same name, 16 bytes there, equal; stores the class table of CSalFile 0x012B90D4; same order of functions as in that object; no caller in Fable.exe; no PDB name
+00c5dff0	CSalFile::operator void*	GameCODA SDK 2.10 CODAApi.lib, SalOutputKS.obj: the same name, 4 bytes there, equal; 0x00C5E160, the operator of CSalEvent, has the same code: order alone tells them apart; no caller in Fable.exe; no PDB name
+00c5e000	CSalKsPin::WriteData	GameCODA SDK 2.10 CODAApi.lib, SalOutputKS.obj: the same name, 72 bytes there, equal; the only function of Fable.exe with this code; same order of functions as in that object; no caller in Fable.exe; no PDB name
+00c5e180	CSalThread::Create	GameCODA SDK 2.10 CODAApi.lib, SalOutputKS.obj: the same name, 54 bytes there, equal; CSalOutputKS::CreateBuffer 0x00C5E650 calls it at 0x00C5EA5D for its thread member; no PDB name
+00c5e3f0	CSalFile::Attach	GameCODA SDK 2.10 CODAApi.lib, SalOutputKS.obj: the same name, 47 bytes there, equal; CSalOutputKS::CreateBuffer 0x00C5E650 calls it at 0x00C5E901; no PDB name

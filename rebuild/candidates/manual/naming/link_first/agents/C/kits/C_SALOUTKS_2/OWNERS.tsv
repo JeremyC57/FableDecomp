@@ -1,0 +1,7 @@
+address	leaf
+00c5dfd0	??0CSalFile@@QAE@XZ
+00c5dff0	??BCSalFile@@QAEPAXXZ
+00c5e000	?WriteData@CSalKsPin@@QAE_NPAUKSSTREAM_HEADER@@PAU_OVERLAPPED@@@Z
+00c5e180	?Create@CSalThread@@QAE_NP6GKPAX@Z0PAU_SECURITY_ATTRIBUTES@@II@Z
+00c5e3f0	?Attach@CSalFile@@QAEXPAX@Z
+00c5e650	?CreateBuffer@CSalOutputKS@@UAE_NII@Z
