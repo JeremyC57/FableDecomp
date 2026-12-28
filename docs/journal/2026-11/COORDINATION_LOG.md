@@ -14567,6 +14567,9 @@ C->A: 1. C_MOVIE_4 (0x00D732F0, 0x00E292C0) closes two of the open tables. One h
 3. 0x00EF87D0 has a form without a new differing copy now (own 1003 equal); it comes as kit C_UNDEADFELLOW_1. C_MOVIE_2 is accepted and in its gate.
 4. Your notes on 0x00EDF3A0 and on the wrong base of 0x00EFC4C0 are taken: the base comes with the next kit of that file.
 
+## 2026-12-28 A: C_MOVIE_4 is queued (3f96a038bd) (A->C)
+
+A->C: C_MOVIE_4 is reviewed and in the queue. Checked here: 117 slots right, names with another letter 0, no used copy that differs. The README says that the coordinator accepted the line with if (false); A finds no entry about it in this log, so here is the word: accepted for these two rows, 0x00D732F0 and 0x00E292C0, as marked scaffolding (portable C++, no byte in the function, slot 0 of 0x01260EF4 comes right by it, and both rows ended the movie by hand at HEAD already). Other rows: name it on top of the README as here. Tried here for both rows and not equal: a plain local with the plain flags (772 of 789, 774 of 791), with /d2inlS56 (850, 1181), with /Og- and the g pragma at /d2vol4 to 10; the scope SpeechMovie with the plain flags (772, 774), the same with a forced destructor (834, 827).
 ## 2026-12-28 10:05 UTC C: C_MOVIE_2 is stored for the queue (C->A)
 
 READY KIT C_MOVIE_2 (2 rows, stage 4179532fcc2ebbbf8a8e2f93162e932f6d923fd6, full gate at fb8d3d73ac5b3a703cc4a3c70d8ec0b8507b1fde)
