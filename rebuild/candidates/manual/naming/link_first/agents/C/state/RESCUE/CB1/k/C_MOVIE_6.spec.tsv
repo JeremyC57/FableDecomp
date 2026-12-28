@@ -1,0 +1,3 @@
+00d22880	=flags	-	/O2 /Oy /W3 /Og- /d2vol8
+00e96660	=flags	-	/O2 /Oy /W3 /Og- /d2vol8
+00e96660	NScript::CV_HauntedHouseScript::CM_HeroInsideHouse	Main	Ego_r.pdb, FableWin.pdb and Ego_d.pdb list the method; slot 1 of table 0x012ECD20; haunted house: lock the door behind the hero, raise the two forcefields and a physical barrier, play the scene; when the house is cleared remove them again; the compiled name of the row is ?Main@CM_HeroInsideHouse@CV_HauntedHouseScript@NScript@@EAEXXZ

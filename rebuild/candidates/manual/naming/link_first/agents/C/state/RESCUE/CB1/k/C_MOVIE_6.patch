@@ -1,0 +1,1467 @@
+diff --git a/rebuild/src/compiled/00/d2/NScriptCQBreakSiegeScriptCKGChiefBreakSiege_Main_00d22880.cpp b/rebuild/src/compiled/00/d2/NScriptCQBreakSiegeScriptCKGChiefBreakSiege_Main_00d22880.cpp
+index 91e80040d1..4216eda776 100644
+--- a/rebuild/src/compiled/00/d2/NScriptCQBreakSiegeScriptCKGChiefBreakSiege_Main_00d22880.cpp
++++ b/rebuild/src/compiled/00/d2/NScriptCQBreakSiegeScriptCKGChiefBreakSiege_Main_00d22880.cpp
+@@ -1,281 +1,127 @@
+-// NScript::CQ_BreakSiegeScript::CKG_ChiefBreakSiege::Main() -- Break the Siege, the bandit chief: wait for the siege to start or end; take the chief under
++// NScript::CQ_BreakSiegeScript::CKG_ChiefBreakSiege::Main() -- Break the Siege, the bandit chief: wait until the hero is let into the town, take the chief under control and walk him to his hut,
++//   telling the hero to stop bothering him whenever spoken to; when the end starts, play CS_BREAKSIEGE_DEFEAT (hero alive, mission failed) or CS_BREAKSIEGE_VICTORY, then make the chief killable
++// Inline-budget: /Og- with `#pragma optimize("g", on)` and /d2vol8 -- VC7.1's second inliner, as in the landed 0x00D0FE80: the movie's counted release 0x006E7AB0 stays a call at 0x00D22EBD
++//   and the deleting destructor of the movie base expands it (87 bytes, home 0x006E7BD0). The build setting behind it is not known.
++// Inline-budget: `#pragma inline_depth(0)` round the two declarations of seh_hero -- retail calls the handle's constructor 0x007E72A0 there (0x00D22C00, 0x00D22D4D) and expands it for seh_me
++//   (0x00D228D2); /d2vol gives the whole function one value and expands all three.
++// FableWin.pdb has a local _Fail_Val of the empty class TRetVoid for the returns. Its empty Return() takes a part of the budget: with it the function has 1779 bytes, so the returns are plain.
+ // Leaf: ?Main@CKG_ChiefBreakSiege@CQ_BreakSiegeScript@NScript@@EAEXXZ
+-// Plan phase 3 (2026-11-04), C3DVector wave: the local C3DVector stand-in replaced by the shared engine/C3DVector.h (PDB C3DVector TPI 0x2783: public X/Y/Z at 0/4/8, size 12).
+-//   scripted control and walk him to his hut, telling the hero to stop bothering him whenever spoken to; when the siege is
+-//   over play CS_BREAKSIEGE_DEFEAT (hero alive, bandits beaten) or CS_BREAKSIEGE_VICTORY, then make the chief killable
+-// Shape: CMKGHCHERO3 0x00D29DB0 model; the chief handle ctor is plain inline (the per-function inline budget expands it here
+-//   but calls 0x007E72A0 for the later hero handles); hut position via a __forceinline null-test accessor; Me / the hero
+-//   reached through reference helpers so MsgIsTalkedToBy / IsAlive stay virtual; the two cut-scene blocks share a tail.
+-// Naming wave 35: identity reg 00d1d236 "KG_ChiefBreakSiege" in 00d1d100; Alloc 00d1dde0; vtable 012caf00 slot 1; PDB ?Main@CKG_ChiefBreakSiege@CQ_BreakSiegeScript@NScript@@; refs=1; Anniversary RTTI agrees (confirmed); was under-qualified CKG_ChiefBreakSiege::Main (wave3/labels_alloc.tsv); PDB ?Main@CKG_ChiefBreakSiege@CQ_BreakSiegeScript@NScript@@EAEXXZ in Ego_r.pdb / FableWin.pdb.
+-//   Was `?Main@CKG_ChiefBreakSiege@@QAEXXZ`; this source now defines the PDB member (class model unchanged); same bytes.
+-#include "fable_compiler.h"
+-namespace NScript { class CPredicateBase; }
+-#include "engine/C3DVector.h"
+-class CCharString { public:
+-    void* PStringData;
+-    CCharString(const char* text, long length = -1);   // 0x0099EBF0
+-    ~CCharString();                                    // 0x0099EAE0
+-};
+-void operator delete(void* p);                          // 0x00BFE9BC (MSVCR71)
+-#include "engine/CCountedPointer.h"
+-struct CScriptThingImpl {
+-    virtual void i00(); virtual void i01(); virtual void i02(); virtual void i03(); virtual void i04(); virtual void i05();
+-    virtual const C3DVector& GetPos() const;            // slot 6 (+0x18)
+-};
+-struct CBase {
+-    CBase();                                            // 0x0099A2D0
+-    virtual ~CBase();                                   // 0x0099A2E0
+-};
+-class CScriptThing : public CBase { public:                           // vtable 0x01238C8C, 12 bytes
+-protected:
+-    static C3DVector NullCoord;                        // 0x0143E8E0 ?NullCoord@CScriptThing@@1VC3DVector@@A (Ego_r.pdb; engine/CScriptThing.h)
+-public:
+-    
+-    CCountedPointer<CScriptThingImpl> PImp;             // +0x04
+-    CScriptThing() {}
+-    CScriptThing(const CScriptThing& other);            // 0x004ABE90
+-    virtual ~CScriptThing();                                    // 0x004AA840
+-    virtual void s01(); virtual void s02(); virtual void s03(); virtual void s04(); virtual void s05();
+-    virtual const C3DVector& GetPos() const;            // slot 6 (+0x18)
+-    virtual void s07(); virtual void s08(); virtual void s09(); virtual void s10(); virtual void s11(); virtual void s12();
+-    virtual void s13(); virtual void s14(); virtual void s15(); virtual void s16(); virtual void s17(); virtual void s18();
+-    virtual void s19(); virtual void s20(); virtual void s21(); virtual void s22(); virtual void s23(); virtual void s24();
+-    virtual void s25(); virtual void s26();
+-    virtual bool MsgIsTalkedToBy(const CCharString& talker) const;   // slot 27 (+0x6c) 0x004AABD0
+-    virtual void s28(); virtual void s29(); virtual void s30(); virtual void s31(); virtual void s32(); virtual void s33();
+-    virtual void s34(); virtual void s35(); virtual void s36(); virtual void s37(); virtual void s38(); virtual void s39();
+-    virtual void s40(); virtual void s41(); virtual void s42(); virtual void s43(); virtual void s44(); virtual void s45();
+-    virtual void s46(); virtual void s47(); virtual void s48(); virtual void s49(); virtual void s50(); virtual void s51();
+-    virtual void s52(); virtual void s53(); virtual void s54(); virtual void s55(); virtual void s56(); virtual void s57();
+-    virtual void s58(); virtual void s59(); virtual void s60(); virtual void s61(); virtual void s62(); virtual void s63();
+-    virtual void s64(); virtual void s65(); virtual void s66(); virtual void s67(); virtual void s68(); virtual void s69();
+-    virtual void s70(); virtual void s71(); virtual void s72(); virtual void s73(); virtual void s74();
+-    virtual bool IsAlive() const;                       // slot 75 (+0x12c) 0x004AB130
+-    FABLE_FORCEINLINE const C3DVector& PosOrZero() const { return PImp.Data == 0 ? NullCoord : PImp.Data->GetPos(); }
+-};
+-class CBaseObject { public:                                    // CBaseIntelligentPointer, vtable 0x0129A7D8
+-    virtual void b000();
+-    void* m_pIntelligentPointer;                        // +0x04
+-protected:
+-    CBaseObject();                                      // 0x0099A380
+-    CBaseObject& operator=(const CBaseObject& other);   // 0x0099A3B0
+-public:
+-};
+-struct CBaseObjectDtor {                                // destructor-only view of CBaseObject
+-    void* m_pIntelligentPointer;
+-    virtual ~CBaseObjectDtor();                         // 0x0099A430
+-};
+-struct CScriptGameResourceObjectBaseDtor : CBaseObjectDtor {   // vtable 0x0126008C
+-    FABLE_FORCEINLINE virtual ~CScriptGameResourceObjectBaseDtor() { }
+-};
+-struct CHandlePImp {
+-    void*           Data;
+-    CCPPointerInfo* Info;
+-    CHandlePImp() : Data(0), Info(0) { }
+-    CHandlePImp& operator=(const CHandlePImp& other);   // 0x008AB1E0
+-};
+-enum EScriptEntityMoveType;
+-class CScriptGameResourceObjectScriptedThingBase : public CBaseObject { public:   // vtable 0x0127094C, 0x10 bytes
+-    CHandlePImp PImp;                                   // +0x08 Data, +0x0c Info
+-    CScriptGameResourceObjectScriptedThingBase() { }    // out of line 0x007E72A0
+-    virtual ~CScriptGameResourceObjectScriptedThingBase();      // 0x007E74D0
+-    FABLE_FORCEINLINE CScriptGameResourceObjectScriptedThingBase& operator=(const CScriptGameResourceObjectScriptedThingBase& other)
+-    {
+-        CBaseObject::operator=(other);
+-        PImp = other.PImp;
+-        return *this;
+-    }
+-    bool IsValid() const;                                 // 0x00CD23B9
+-    void Release();                                     // 0x00CD2770
+-    virtual void MoveToPosition(const C3DVector&, float, EScriptEntityMoveType, bool, bool);   // 0x007E72F0
+-    virtual bool IsPerformingScriptTask() const;                // 0x007E7450
+-    virtual void ClearCommands();                               // 0x007E7360
+-};
+-struct CMovieImpPointer {
+-    void* Data;
+-    void* Info;
+-    ~CMovieImpPointer();                                // 0x006E7AB0
+-};
+-struct CMovieImpWords { void* Data; void* Info; };
+-class CScriptGameResourceObjectMovieBase : public CBaseObject { public:   // vtable 0x01260EF4; destructor-less view, destroyed by hand
+-    CMovieImpWords PImp;                                // +0x08
+-    FABLE_FORCEINLINE CScriptGameResourceObjectMovieBase() { PImp.Data = 0; PImp.Info = 0; }
+-    virtual void m001();
+-    FABLE_FORCEINLINE void DestroyInline()
+-    {
+-        reinterpret_cast<CMovieImpPointer*>(&PImp)->~CMovieImpPointer();
+-        reinterpret_cast<CScriptGameResourceObjectBaseDtor*>(this)->CScriptGameResourceObjectBaseDtor::~CScriptGameResourceObjectBaseDtor();
+-    }
+-};
+-// Cast map: the shared STLport 4.6 map (stlport/fable_map.h, retail branch), Ego_r.pdb spelling map<CCharString, CScriptGameResourceObjectScriptedThingBase>:
+-//   no-argument ctor 0x00CDBF70, ~map 0x00CDBFB0 and operator[] 0x00CD3D2E (the last two declared only, as 0x00D29880).
++// Flags: /O2 /Oy /W3 /Og- /d2vol8
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00D22880, 1711 bytes, thiscall.
++// Name: Ego_r.pdb, FableWin.pdb and Ego_d.pdb. Slot 1 of the class table 0x012CAF00.
++#ifdef _MSC_VER
++#pragma optimize("g", on)
++#endif
++#define FABLE_RETAIL_SCOPED_MOVIE_PASS33
++#define FABLE_RETAIL_CSCRIPTGAMERESOURCEOBJECTMOVIEBASE_SPEECH_SCOPE
++#define FABLE_RETAIL_STLP_MAP_CTOR_NOINLINE
++#define FABLE_RETAIL_NSCRIPT
++#define FABLE_RETAIL_CENTITYSCRIPTBASE_ORIGINAL_MEMBERS
++#define FABLE_RETAIL_BASE_OBJECT
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CCOUNTEDPOINTER_ASSIGN_DECL_ONLY
++#define FABLE_RETAIL_NOSTRO_CREATURE_GENERATION_PASS30
+ #define FABLE_RETAIL_STLP_MAP
+-// The tree destructor, clear 0x00CD3699 and _M_erase 0x00CD344A are other rows' COMDATs: declaration only here (NF178b).
+-#define FABLE_RETAIL_STLP_TREE_MERASE_DECL_ONLY
+-#define FABLE_RETAIL_STLP_TREE_DTOR_DECL_ONLY
+ #define FABLE_RETAIL_STLP_MAP_DTOR_DECL_ONLY
+ #define FABLE_RETAIL_STLP_MAP_INDEX_DECL_ONLY
+-#include "stlport/fable_map.h"
+-void __fastcall RunCutsceneMacro(const CCharString& name, std::map<CCharString, CScriptGameResourceObjectScriptedThingBase>& cast, std::map<CCharString, bool>* flags,
+-                                 std::map<CCharString, CCharString>* args, bool a5, bool a6);   // 0x00CBFB7D
+-bool __fastcall IsDistanceBetweenThingsOver(const CScriptThing& a, const CScriptThing& b, float distance);   // 0x00CBE3EA
+-enum EScriptAIPriority { SCRIPT_AI_PRIORITY_NONE };
+-// CGameScriptInterface is the retail game-script interface from the shared headers (FABLE_RETAIL_NSCRIPT opt-in:
+-//   CGameScriptInterface : CGameScriptInterfaceBase : CBaseClassNonCopyable : CBaseClass, vtable 0x01260F0C, 918 slots).
+-#define FABLE_RETAIL_NSCRIPT
+-#include "engine/CGameScriptInterface.h"
+-namespace NScript {
+-class CPredicateBase
+-{
+-public:
+-    virtual void v00();
+-};
+-}
+-namespace NScript {
+-class CIsThingAlive : public NScript::CPredicateBase { public:                                  // vtable 0x012C32F0: a filter holding a script thing
+-    CScriptThing m_thing;                               // +0x04
+-    CIsThingAlive(const CScriptThing& thing) : m_thing(thing) { }
+-    virtual ~CIsThingAlive() { }
+-};
+-}
+-using NScript::CIsThingAlive;
+-class CEntityScriptBase { public:                              // retail 0x14 bytes
+-    virtual void e00();
+-    CGameScriptInterface* Game;                         // +0x04
+-    CScriptThing          Me;                           // +0x08
+-    bool IsActiveThreadTerminating() const;             // 0x00F35B30
+-public:
+-    void SetPredicate(const NScript::CPredicateBase&);   // 0x00F35B10
+-};
+-struct CQBreakSiegeScript {
+-    unsigned char _pad[0x48];
+-    bool          BanditsBeaten;                        // +0x48 (descriptive)
+-    bool          SiegeLost;                            // +0x49
+-    unsigned char _pad4a;
+-    bool          ChiefTaken;                           // +0x4b
+-    unsigned char _pad4c[5];
+-    bool          SiegeStarted;                         // +0x51
+-    unsigned char _pad52;
+-    bool          SiegeOver;                            // +0x53
+-    bool          ChiefDone;                            // +0x54
+-};
+-namespace NScript {
+-class CQ_BreakSiegeScript {    // the PDB owner script; only its nested entity class is modelled here
+-public:
+-    class CKG_ChiefBreakSiege;
+-};
+-}
+-using NScript::CQ_BreakSiegeScript;
+-namespace NScript {
+-class CQ_BreakSiegeScript::CKG_ChiefBreakSiege : public CEntityScriptBase {
+-public:
+-    CQBreakSiegeScript* ParentClass;                    // +0x14
+-private:
+-    virtual void Main();                          // PDB ?Main@CKG_ChiefBreakSiege@CQ_BreakSiegeScript@NScript@@EAEXXZ
+-};
+-}
+-static inline bool IsTalkedToBy(const CScriptThing& thing, const CCharString& talker) { return thing.MsgIsTalkedToBy(talker); }
+-static inline bool IsThingAlive(const CScriptThing& thing) { return thing.IsAlive(); }
++#include "engine/CCountedPointer.h"
++#include "engine/CQ_BreakSiegeScript.h"
++#include "engine/CIsThingAlive.h"
++#include "engine/CScriptGameResourceObjectMovieBase.h"
++#include "engine/CWideScreenMagicPauseEntities.h"
++#include "engine/fable_script_cutscene.h"
++#include "engine/fable_script_distance.h"
++inline NScript::CIsThingAlive::CIsThingAlive(const CScriptThing& thing) : Thing(thing) { }
++inline NScript::CIsThingAlive::~CIsThingAlive() { }
+ 
+ void NScript::CQ_BreakSiegeScript::CKG_ChiefBreakSiege::Main()
+ {
+-    {
+-        CIsThingAlive filter(Me);
+-        SetPredicate(filter);
+-    }
+-    Game->NewScriptFrame();
+-    if (IsActiveThreadTerminating())
+-        return;
+-    CScriptGameResourceObjectScriptedThingBase chief;
+-    while (!ParentClass->SiegeStarted && !ParentClass->SiegeOver) {
+-        Game->NewScriptFrame();
+-        if (IsActiveThreadTerminating())
+-            return;
++    SetPredicate(CIsThingAlive(Me));
++    Game.NewScriptFrame();
++    if (IsActiveThreadTerminating()) return;
++    CScriptGameResourceObjectScriptedThingBase seh_me;
++    while (!ParentClass.HeroLetInTown && !ParentClass.EndCutsceneStarts) {
++        Game.NewScriptFrame();
++        if (IsActiveThreadTerminating()) return;
+     }
+-    if (IsActiveThreadTerminating())
+-        return;
+-    Game->Pause(1.0f);
+-    ParentClass->ChiefTaken = true;
+-    if (chief.IsValid())
+-        chief.Release();
+-    while (!Game->StartScriptingEntity(Me, chief, (EScriptAIPriority)4)) {
+-        Game->NewScriptFrame();
+-        if (IsActiveThreadTerminating())
+-            return;
++    if (IsActiveThreadTerminating()) return;
++    Game.Pause(1.0f);
++    ParentClass.ChiefRefusesDemands = true;
++    if (seh_me.IsValid()) seh_me.Release();
++    while (!Game.StartScriptingEntity(Me, seh_me, (EScriptAIPriority)4)) {
++        Game.NewScriptFrame();
++        if (IsActiveThreadTerminating()) return;
+     }
+-    if (IsActiveThreadTerminating())
+-        return;
+-    CScriptThing hut = Game->GetThingWithScriptName("MB_ChiefHut");
+-    CScriptThing leader = Game->GetThingWithScriptName("ImprisonedBanditLeader");
+-    while (IsDistanceBetweenThingsOver(Me, hut, 2.0f) && !ParentClass->SiegeOver) {
+-        Game->NewScriptFrame();
+-        if (IsActiveThreadTerminating())
+-            return;
+-        if (!chief.IsPerformingScriptTask()) {
+-            if (IsActiveThreadTerminating())
+-                return;
+-            chief.MoveToPosition(hut.PosOrZero(), 0.0f, (EScriptEntityMoveType)0, false, true);
++    if (IsActiveThreadTerminating()) return;
++    CScriptThing ChiefHutMarker = Game.GetThingWithScriptName("MB_ChiefHut");
++    CScriptThing Prisoner = Game.GetThingWithScriptName("ImprisonedBanditLeader");
++    while (IsDistanceBetweenThingsOver(Me, ChiefHutMarker, 2.0f) && !ParentClass.EndCutsceneStarts) {
++        Game.NewScriptFrame();
++        if (IsActiveThreadTerminating()) return;
++        if (!seh_me.IsPerformingScriptTask()) {
++            if (IsActiveThreadTerminating()) return;
++            seh_me.MoveToPosition(ChiefHutMarker.GetPos(), 0.0f, (EScriptEntityMoveType)0, false, true);
+         }
+-        if (IsTalkedToBy(Me, "SCRIPT_NAME_HERO")) {
+-            if (IsActiveThreadTerminating())
+-                return;
+-            chief.ClearCommands();
+-            Game->EntitySetFacingAngleTowardsThing(Me, Game->GetHero(), false);
+-            long conversation = Game->AddNewConversation(Me, false, false);
+-            Game->AddPersonToConversation(conversation, Game->GetHero());
+-            Game->AddLineToConversation(conversation, "TEXT_QST_018_CHIEF_STOP_BOTHERING_ME_10", false, Me, Game->GetHero());
+-            Game->Pause(3.0f);
++        if (Me.MsgIsTalkedToBy("SCRIPT_NAME_HERO")) {
++            if (IsActiveThreadTerminating()) return;
++            seh_me.ClearCommands();
++            Game.EntitySetFacingAngleTowardsThing(Me, Game.GetHero(), false);
++            long HLStyleConversationIndex = Game.AddNewConversation(Me, false, false);
++            Game.AddPersonToConversation(HLStyleConversationIndex, Game.GetHero());
++            Game.AddLineToConversation(HLStyleConversationIndex, "TEXT_QST_018_CHIEF_STOP_BOTHERING_ME_10", false, Me, Game.GetHero());
++            Game.Pause(3.0f);
+         }
+     }
+-    if (IsActiveThreadTerminating())
+-        return;
+-    while (!ParentClass->SiegeOver) {
+-        Game->NewScriptFrame();
+-        if (IsActiveThreadTerminating())
+-            return;
++    if (IsActiveThreadTerminating()) return;
++    while (!ParentClass.EndCutsceneStarts) {
++        Game.NewScriptFrame();
++        if (IsActiveThreadTerminating()) return;
+     }
+-    if (IsActiveThreadTerminating())
+-        return;
+-    if (IsThingAlive(Game->GetHero()) && ParentClass->SiegeLost) {
+-        if (IsActiveThreadTerminating())
+-            return;
+-        CScriptGameResourceObjectScriptedThingBase hero;
+-        Game->StartScriptingEntity(Game->GetHero(), hero, (EScriptAIPriority)4);
+-        Game->SheatheHeroWeapons();
+-        std::map<CCharString, CScriptGameResourceObjectScriptedThingBase> cast;
+-        cast["HERO"] = hero;
+-        cast["CHIEF"] = chief;
+-        CScriptGameResourceObjectMovieBase movie;
+-        Game->StartMovieSequence("", movie);
+-        CGameScriptInterface* game = Game;
+-        game->PauseAllNonScriptedEntities(true);
+-        Game->FixMovieSequenceCamera(true);
+-        RunCutsceneMacro("CS_BREAKSIEGE_DEFEAT", cast, 0, 0, false, true);
+-        Game->FixMovieSequenceCamera(false);
+-        chief.Release();
+-        game->PauseAllNonScriptedEntities(false);
+-        movie.DestroyInline();
+-    } else if (ParentClass->BanditsBeaten) {
+-        if (IsActiveThreadTerminating())
+-            return;
+-        CScriptGameResourceObjectScriptedThingBase hero;
+-        Game->StartScriptingEntity(Game->GetHero(), hero, (EScriptAIPriority)4);
+-        Game->SheatheHeroWeapons();
+-        std::map<CCharString, CScriptGameResourceObjectScriptedThingBase> cast;
+-        cast["HERO"] = hero;
+-        cast["CHIEF"] = chief;
+-        CScriptGameResourceObjectMovieBase movie;
+-        Game->StartMovieSequence("", movie);
+-        CGameScriptInterface* game = Game;
+-        game->PauseAllNonScriptedEntities(true);
+-        Game->FixMovieSequenceCamera(true);
+-        RunCutsceneMacro("CS_BREAKSIEGE_VICTORY", cast, 0, 0, false, true);
+-        Game->FixMovieSequenceCamera(false);
+-        chief.Release();
+-        game->PauseAllNonScriptedEntities(false);
+-        movie.DestroyInline();
++    if (IsActiveThreadTerminating()) return;
++    if (Game.GetHero().IsAlive() && ParentClass.MissionFailed) {
++        if (IsActiveThreadTerminating()) return;
++#ifdef _MSC_VER
++#pragma inline_depth(0)
++#endif
++        CScriptGameResourceObjectScriptedThingBase seh_hero;   // retail: call 0x007E72A0
++#ifdef _MSC_VER
++#pragma inline_depth()
++#endif
++        Game.StartScriptingEntity(Game.GetHero(), seh_hero, (EScriptAIPriority)4);
++        Game.SheatheHeroWeapons();
++        std::map<CCharString, CScriptGameResourceObjectScriptedThingBase> mymap;
++        mymap["HERO"] = seh_hero;
++        mymap["CHIEF"] = seh_me;
++        SpeechMovie speech;
++        Game.StartMovieSequence("", speech.movie);
++        CWideScreenMagicPauseEntities PauseMyEntitiesPlease(Game);
++        Game.FixMovieSequenceCamera(true);
++        RunCutsceneMacro("CS_BREAKSIEGE_DEFEAT", mymap, 0, 0, false, true);
++        Game.FixMovieSequenceCamera(false);
++        seh_me.Release();
++    } else if (ParentClass.MissionSucceeded) {
++        if (IsActiveThreadTerminating()) return;
++#ifdef _MSC_VER
++#pragma inline_depth(0)
++#endif
++        CScriptGameResourceObjectScriptedThingBase seh_hero;   // retail: call 0x007E72A0
++#ifdef _MSC_VER
++#pragma inline_depth()
++#endif
++        Game.StartScriptingEntity(Game.GetHero(), seh_hero, (EScriptAIPriority)4);
++        Game.SheatheHeroWeapons();
++        std::map<CCharString, CScriptGameResourceObjectScriptedThingBase> mymap;
++        mymap["HERO"] = seh_hero;
++        mymap["CHIEF"] = seh_me;
++        SpeechMovie speech;
++        Game.StartMovieSequence("", speech.movie);
++        CWideScreenMagicPauseEntities PauseMyEntitiesPlease(Game);
++        Game.FixMovieSequenceCamera(true);
++        RunCutsceneMacro("CS_BREAKSIEGE_VICTORY", mymap, 0, 0, false, true);
++        Game.FixMovieSequenceCamera(false);
++        seh_me.Release();
+     }
+-    ParentClass->ChiefDone = true;
+-    Game->EntitySetAsKillable(Me, false, false);
+-    Game->EntitySetAsToAddToComboMultiplierWhenHit(Me, false);
+-}
+\ No newline at end of file
++    ParentClass.EndCutsceneDone = true;
++    Game.EntitySetAsKillable(Me, false, false);
++    Game.EntitySetAsToAddToComboMultiplierWhenHit(Me, false);
++}
+diff --git a/rebuild/src/compiled/00/e9/CMHeroInsideHouse_Main_00e96660.cpp b/rebuild/src/compiled/00/e9/CMHeroInsideHouse_Main_00e96660.cpp
+index 2a1d9c7ecd..85b35330ed 100644
+--- a/rebuild/src/compiled/00/e9/CMHeroInsideHouse_Main_00e96660.cpp
++++ b/rebuild/src/compiled/00/e9/CMHeroInsideHouse_Main_00e96660.cpp
+@@ -1,192 +1,166 @@
+-// CM_HeroInsideHouse::Main() -- haunted house: lock the door behind the hero once he is inside, raise the two small red
+-//   forcefields and a physical barrier, call the bodyguards, play CS_HAUNTED_DOORCLOSES; when the parent's clear flag is set
+-//   drop everything, play the two "_OFF" effects and enable teleporting
+-// Leaf: ?Main@CM_HeroInsideHouse@
+-// Plan phase 3 (2026-11-04), C3DVector wave: the local C3DVector stand-in replaced by the shared engine/C3DVector.h (PDB C3DVector TPI 0x2783: public X/Y/Z at 0/4/8, size 12).
+-// Shape: the barrier-here position is a __forceinline null-test accessor (the per-function inline budget otherwise puts the
+-//   "_OFF" lines out of line); the physical-barrier position is a virtual GetPos on the GetThingWithScriptName temporary,
+-//   which VC7.1 hoists ahead of the by-value "" argument. Handle ctor inline, dtor 0x007E74D0 / operator= 0x008ABD10 out of line.
+-#include "fable_compiler.h"
+-#define VPAD1(a) virtual void a() const;
+-#define VPAD2(a) VPAD1(a##0) VPAD1(a##1)
+-#define VPAD4(a) VPAD2(a##0) VPAD2(a##1)
+-#define VPAD8(a) VPAD4(a##0) VPAD4(a##1)
+-#define VPAD16(a) VPAD8(a##0) VPAD8(a##1)
+-#define VPAD32(a) VPAD16(a##0) VPAD16(a##1)
+-#define VPAD64(a) VPAD32(a##0) VPAD32(a##1)
+-#define VPAD128(a) VPAD64(a##0) VPAD64(a##1)
+-#define VPAD256(a) VPAD128(a##0) VPAD128(a##1)
+-namespace NScript { class CPredicateBase; }
+-#include "engine/C3DVector.h"
+-class CCharString { public:
+-    void* PStringData;
+-    CCharString(const char* text, long length = -1);     // 0x0099EBF0
+-    ~CCharString();                                      // 0x0099EAE0
+-};
+-void operator delete(void* p);                           // 0x00BFE9BC
+-#include "engine/CCountedPointer.h"
+-struct CScriptThingImp {
+-    virtual void v00() const; virtual void v01() const; virtual void v02() const; virtual void v03() const; virtual void v04() const; virtual void v05() const;
+-    virtual const C3DVector& GetPos() const;             // slot 6 (+0x18)
+-    virtual void v07() const; virtual void v08() const; virtual void v09() const;
+-    virtual float GetAngleXY() const;                    // slot 10 (+0x28)
+-    VPAD64(i11_0)                                        // slots 11..74
+-    virtual bool IsAlive() const;                        // slot 75 (+0x12c)
+-};
+-#include "engine/CBaseClass.h"                         // CBaseClass() 0x0099A2D0, ~CBaseClass 0x0099A2E0
+-class CScriptThing : public CBaseClass { public:                       // 12 bytes, vtable 0x01238C8C
+-protected:
+-    static C3DVector NullCoord;                        // 0x0143E8E0 ?NullCoord@CScriptThing@@1VC3DVector@@A (Ego_r.pdb; engine/CScriptThing.h)
+-public:
+-    CCountedPointer<CScriptThingImp> PImp;               // +0x04
+-    CScriptThing() { }
+-    CScriptThing(const CScriptThing& other);             // 0x004ABE90
+-    ~CScriptThing() { }                                  // out of line 0x004AA840
+-    virtual void v01() const; virtual void v02() const; virtual void v03() const; virtual void v04() const; virtual void v05() const;
+-    virtual const C3DVector& GetPos() const;                                   // slot 6 (+0x18)
+-    FABLE_FORCEINLINE const C3DVector& PosOrZero() const { return PImp.Data == 0 ? NullCoord : PImp.Data->GetPos(); }
+-};
+-class CBaseObject { public:                                    // CBaseIntelligentPointer, vtable 0x0129A7D8
+-    virtual void b000();
+-    void* m_pIntelligentPointer;                        // +0x04
+-protected:
+-    CBaseObject();                                      // 0x0099A380
+-    CBaseObject& operator=(const CBaseObject& other);   // 0x0099A3B0
+-public:
+-};
+-struct CBaseObjectDtor {                                // destructor-only view of CBaseObject
+-    void* m_pIntelligentPointer;
+-    virtual ~CBaseObjectDtor();                         // 0x0099A430
+-};
+-struct CScriptGameResourceObjectBaseDtor : CBaseObjectDtor {   // vtable 0x0126008C
+-    FABLE_FORCEINLINE virtual ~CScriptGameResourceObjectBaseDtor() { }
+-};
+-struct CHandlePImp {
+-    void*           Data;
+-    CCPPointerInfo* Info;
+-    CHandlePImp() : Data(0), Info(0) { }
+-};
+-class CScriptGameResourceObjectScriptedThingBase : public CBaseObject { public:   // vtable 0x0127094C, 0x10 bytes
+-    CHandlePImp PImp;                                   // +0x08 Data, +0x0c Info
+-    CScriptGameResourceObjectScriptedThingBase() { }
+-    virtual ~CScriptGameResourceObjectScriptedThingBase();      // 0x007E74D0
+-    CScriptGameResourceObjectScriptedThingBase& operator=(const CScriptGameResourceObjectScriptedThingBase& other);   // 0x008ABD10
+-    bool IsValid() const;                                 // 0x00CD23B9
+-    void Release();                                     // 0x00CD2770
+-};
+-struct CMovieImpPointer {
+-    void* Data;
+-    void* Info;
+-    ~CMovieImpPointer();                                // 0x006E7AB0
+-};
+-struct CMovieImpWords { void* Data; void* Info; };
+-class CScriptGameResourceObjectMovieBase : public CBaseObject { public:   // vtable 0x01260EF4; destructor-less view, destroyed by hand
+-    CMovieImpWords PImp;                                // +0x08
+-    FABLE_FORCEINLINE CScriptGameResourceObjectMovieBase() { PImp.Data = 0; PImp.Info = 0; }
+-    virtual void m001();
+-    FABLE_FORCEINLINE void DestroyInline()
+-    {
+-        reinterpret_cast<CMovieImpPointer*>(&PImp)->~CMovieImpPointer();
+-        reinterpret_cast<CScriptGameResourceObjectBaseDtor*>(this)->CScriptGameResourceObjectBaseDtor::~CScriptGameResourceObjectBaseDtor();
+-    }
+-};
+-// Cast map: the shared STLport 4.6 map (stlport/fable_map.h, retail branch), Ego_r.pdb spelling map<CCharString, CScriptGameResourceObjectScriptedThingBase>:
+-//   no-argument ctor 0x00CDBF70, ~map 0x00CDBFB0 and operator[] 0x00CD3D2E (the last two declared only, as 0x00D29880).
+-#define FABLE_RETAIL_STLP_MAP
+-// The tree destructor, clear 0x00CD3699 and _M_erase 0x00CD344A are other rows' COMDATs: declaration only here (NF178b).
+-#define FABLE_RETAIL_STLP_TREE_MERASE_DECL_ONLY
+-#define FABLE_RETAIL_STLP_TREE_DTOR_DECL_ONLY
+-#define FABLE_RETAIL_STLP_MAP_DTOR_DECL_ONLY
+-#define FABLE_RETAIL_STLP_MAP_INDEX_DECL_ONLY
+-#include "stlport/fable_map.h"
+-void __fastcall RunCutsceneMacro(const CCharString& name, std::map<CCharString, CScriptGameResourceObjectScriptedThingBase>& cast, std::map<CCharString, bool>* flags,
+-                                 std::map<CCharString, CCharString>* args, bool a5, bool a6);   // 0x00CBFB7D
+-void __fastcall AddLogbookStoryEntry(long entry);       // 0x00CBE87F
+-bool __fastcall IsDistanceBetweenThingsUnder(const CScriptThing& a, const CScriptThing& b, float distance);   // 0x00CBE2FF
+-enum EScriptAIPriority { SCRIPT_AI_PRIORITY_NONE };
+-// CGameScriptInterface is the retail game-script interface from the shared headers (FABLE_RETAIL_NSCRIPT opt-in:
+-//   CGameScriptInterface : CGameScriptInterfaceBase : CBaseClassNonCopyable : CBaseClass, vtable 0x01260F0C, 918 slots).
++// NScript::CV_HauntedHouseScript::CM_HeroInsideHouse::Main() -- haunted house: lock the door behind the hero once inside, raise the two small red forcefields and a physical barrier, call the
++//   bodyguards, play CS_HAUNTED_DOORCLOSES; when the cellar door is open, remove the four things, play the two "_OFF" effects and enable teleporting
++// Inline-budget: /Og- with `#pragma optimize("g", on)` and /d2vol8 -- VC7.1's second inliner, as in the landed 0x00D0FE80: it expands the thing's destructor in the first return (0x00E96780) and
++//   the null test of GetPos at 0x00E96777, 0x00E9681F, 0x00E96B45 and 0x00E96BB0. The counted pointer of CScriptThing is a forced specialisation, because retail expands it at 0x00E9678A.
++// Inline-budget: `#pragma inline_depth(0)` round single statements -- /d2vol gives the whole function one value and cannot keep a call at one site. Retail calls ~CScriptThing 0x004AA840 for the return
++//   after the check at 0x00E96716 (0x00E96C1D), for the temporary of CreatePhysicalBarrier (0x00E968E8), for those of the two "_OFF" effects (0x00E96B75, 0x00E96BE0) and at the end of the block
++//   (0x00E96BF9 to 0x00E96C1D); the returns after 0x00E96950 and 0x00E96978 call the handle's destructor 0x007E74D0 (0x00E96985) and those five, the returns after 0x00E96AA2 and 0x00E96AB9 the five.
++// FableWin.pdb has a local _Fail_Val of the empty class TRetVoid for the returns; as in 0x00D22880 the returns are plain, its empty Return() would take a part of the budget.
++// Leaf: ?Main@CM_HeroInsideHouse@CV_HauntedHouseScript@NScript@@EAEXXZ
++// Flags: /O2 /Oy /W3 /Og- /d2vol8
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00E96660, 1482 bytes, thiscall.
++// Name: Ego_r.pdb, FableWin.pdb and Ego_d.pdb. Slot 1 of the class table 0x012ECD20.
++#ifdef _MSC_VER
++#pragma optimize("g", on)
++#endif
++#define FABLE_RETAIL_CSCRIPTGAMERESOURCEOBJECTMOVIEBASE_SPEECH_SCOPE
++#define FABLE_RETAIL_STLP_MAP_CTOR_NOINLINE
++#define FABLE_RETAIL_SCRIPT_RESOURCE_BASE_EXPAND_PASS31
+ #define FABLE_RETAIL_NSCRIPT
+-#include "engine/CGameScriptInterface.h"
+-struct CHauntedHouseScript {
+-    unsigned char _pad[0x50];
+-    bool          HouseCleared;                         // +0x50 (descriptive)
+-    unsigned char _pad51[2];
+-    bool          HeroInside;                           // +0x53
+-};
+-class CEntityScriptBase
++#define FABLE_RETAIL_CENTITYSCRIPTBASE_ORIGINAL_MEMBERS
++#define FABLE_RETAIL_BASE_OBJECT
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CV_HAUNTEDHOUSE_DECLS
++#define FABLE_RETAIL_CM_HEROINSIDEHOUSE_MEMBERS
++#define FABLE_RETAIL_HAUNTED_THING_MEMBERS_PASS31
++#define FABLE_RETAIL_CSCRIPTGAMERESOURCEOBJECTSCRIPTEDTHINGBASE_OUTOFLINE_ASSIGN
++#define FABLE_RETAIL_STLP_MAP_INDEX_DECL_ONLY
++#define FABLE_RETAIL_STLP_MAP_DTOR_DECL_ONLY
++#define FABLE_RETAIL_STLP_MAP
++#include "fable_string.h"
++#include "engine/CCountedPointer.h"
++class CScriptThing;
++template<> FABLE_FORCEINLINE CCountedPointer<CScriptThing>::~CCountedPointer()
+ {
+-public:
+-    bool IsActiveThreadTerminating() const;   // 0x00F35B30
+-};
++    if (Info) {
++        --Info->RefCount;
++        if (Info->RefCount == 0) {
++            Info->DeleteFunc(Info->Data);
++            delete Info;
++        }
++    }
++    Data = 0;
++    Info = 0;
++}
+ 
+-struct CM_HeroInsideHouse : public CEntityScriptBase {
+-    void*                 __vftable;                    // +0x00
+-    CGameScriptInterface* Game;                         // +0x04
+-    CScriptThing          Me;                           // +0x08
+-    CHauntedHouseScript*  ParentClass;                  // +0x14
+-    void*                 PMasterData;                  // +0x18
+-    void Main();
+-};
++#include "engine/CV_HauntedHouseScript.h"
++#include "engine/CScriptGameResourceObjectMovieBase.h"
++#include "engine/CWideScreenMagicPauseEntities.h"
++#include "engine/fable_script_cutscene.h"
++#include "engine/fable_script_distance.h"
+ 
+-// Naming (NF443 gen, 2026-11-25): callee-only rebind of this row's calls to their PDB spellings (T1 tracker; the target
+-//   self rows' Leaf / PDB name sets), through a bodiless declaration or the row's own model (no layout; rulings r2/r3, NF438 q1 friend):
+-//   0x00E96C30 ?SendBodyguardsToTheRightPlace@CV_HauntedHouseScript@NScript@@QAEXVCCharString@@0@Z (was ?DoMission_BodyGuardSimple@CHauntedHouseScript@@QAEXVCCharString@@0@Z)
+-namespace NScript { class CV_HauntedHouseScript { public: void SendBodyguardsToTheRightPlace(CCharString, CCharString); }; }
+-void CM_HeroInsideHouse::Main()
++void NScript::CV_HauntedHouseScript::CM_HeroInsideHouse::Main()
+ {
+-    CScriptThing door = Game->GetThingWithScriptName("DoorToLock");
+-    Game->OpenDoor(door);
+-    Game->EntitySetAsDrawable(door, false);
+-    while (!IsDistanceBetweenThingsUnder(Me, Game->GetHero(), 1.0f)) {
+-        Game->NewScriptFrame();
+-        if (IsActiveThreadTerminating())
+-            return;
++    {   // the things end at the closing brace of this block, see there
++    CScriptThing LockableDoor = Game.GetThingWithScriptName("DoorToLock");
++    Game.OpenDoor(LockableDoor);
++    Game.EntitySetAsDrawable(LockableDoor, false);
++    while (!IsDistanceBetweenThingsUnder(Me, Game.GetHero(), 1.0f)) {
++        Game.NewScriptFrame();
++        if (IsActiveThreadTerminating()) return;
+     }
+-    if (IsActiveThreadTerminating())
+-        return;
+-    CScriptThing here = Game->GetThingWithScriptName("BarrierHere");
+-    CScriptThing field1 = Game->CreateEffect("NEW_RED_FORCEFIELD_IDLE_SMALL_01", here.PosOrZero(), "", 0.0f, false, false);
+-    CScriptThing field2 = Game->CreateEffect("NEW_RED_FORCEFIELD_IDLE_SMALL_02", here.PosOrZero(), "", 0.0f, false, false);
+-    Game->SetTeleportingAsActive(false);
+-    reinterpret_cast<NScript::CV_HauntedHouseScript*>(ParentClass)->SendBodyguardsToTheRightPlace("HH_BGuard1", "HH_BGuard2");
+-    CScriptThing barrier = Game->CreatePhysicalBarrier(8.0f, Game->GetThingWithScriptName("M_ThePhysBarrier").GetPos(), 0, "");
++#ifdef _MSC_VER
++#pragma inline_depth(0)
++#endif
++    if (IsActiveThreadTerminating()) return;
++#ifdef _MSC_VER
++#pragma inline_depth()
++#endif
++    CScriptThing FXBarrier = Game.GetThingWithScriptName("BarrierHere");
++    CScriptThing Forcefield1 = Game.CreateEffect("NEW_RED_FORCEFIELD_IDLE_SMALL_01", FXBarrier.GetPos(), "", 0.0f, false, false);
++    CScriptThing Forcefield2 = Game.CreateEffect("NEW_RED_FORCEFIELD_IDLE_SMALL_02", FXBarrier.GetPos(), "", 0.0f, false, false);
++    Game.SetTeleportingAsActive(false);
++    ParentClass.SendBodyguardsToTheRightPlace("HH_BGuard1", "HH_BGuard2");
++#ifdef _MSC_VER
++#pragma inline_depth(0)
++#endif
++    CScriptThing PhysBarrier = Game.CreatePhysicalBarrier(8.0f, Game.GetThingWithScriptName("M_ThePhysBarrier").GetPos(), 0, "");
++#ifdef _MSC_VER
++#pragma inline_depth()
++#endif
+     {
+-        CScriptGameResourceObjectScriptedThingBase hero;
+-        if (hero.IsValid())
+-            hero.Release();
+-        while (!Game->StartScriptingEntity(Game->GetHero(), hero, (EScriptAIPriority)4)) {
+-            Game->NewScriptFrame();
+-            if (IsActiveThreadTerminating())
+-                return;
++        CScriptGameResourceObjectScriptedThingBase seh_Hero;
++        if (seh_Hero.IsValid()) seh_Hero.Release();
++        while (!Game.StartScriptingEntity(Game.GetHero(), seh_Hero, (EScriptAIPriority)4)) {
++            Game.NewScriptFrame();
++#ifdef _MSC_VER
++#pragma inline_depth(0)
++#endif
++            if (IsActiveThreadTerminating()) return;
++#ifdef _MSC_VER
++#pragma inline_depth()
++#endif
+         }
+-        if (IsActiveThreadTerminating())
+-            return;
+-        std::map<CCharString, CScriptGameResourceObjectScriptedThingBase> cast;
+-        cast["HERO"] = hero;
++#ifdef _MSC_VER
++#pragma inline_depth(0)
++#endif
++        if (IsActiveThreadTerminating()) return;
++#ifdef _MSC_VER
++#pragma inline_depth()
++#endif
++        std::map<CCharString, CScriptGameResourceObjectScriptedThingBase> mymap;
++        mymap["HERO"] = seh_Hero;
+         {
+-            CScriptGameResourceObjectMovieBase movie;
+-            Game->StartMovieSequence("", movie);
+-            CGameScriptInterface* game = Game;
+-            game->PauseAllNonScriptedEntities(true);
+-            RunCutsceneMacro("CS_HAUNTED_DOORCLOSES", cast, 0, 0, false, true);
+-            game->PauseAllNonScriptedEntities(false);
+-            movie.DestroyInline();
++            SpeechMovie speech;
++            Game.StartMovieSequence("", speech.movie);
++            CWideScreenMagicPauseEntities PauseMyEntitiesPlease(Game);
++            RunCutsceneMacro("CS_HAUNTED_DOORCLOSES", mymap, 0, 0, false, true);
+         }
+     }
+-    ParentClass->HeroInside = true;
+-    while (!ParentClass->HouseCleared) {
+-        Game->NewScriptFrame();
+-        if (IsActiveThreadTerminating())
+-            return;
++    ParentClass.InHouse = true;
++    while (!ParentClass.CellarDoorOpen) {
++        Game.NewScriptFrame();
++#ifdef _MSC_VER
++#pragma inline_depth(0)
++#endif
++        if (IsActiveThreadTerminating()) return;
++#ifdef _MSC_VER
++#pragma inline_depth()
++#endif
++    }
++#ifdef _MSC_VER
++#pragma inline_depth(0)
++#endif
++    if (IsActiveThreadTerminating()) return;
++#ifdef _MSC_VER
++#pragma inline_depth()
++#endif
++    Game.SetTeleportingAsActive(true);
++    Game.RemoveThing(PhysBarrier, false, true);
++    Game.RemoveThing(LockableDoor, false, true);
++    Game.RemoveThing(Forcefield1, false, true);
++    Game.RemoveThing(Forcefield2, false, true);
++    {
++        // Descriptive locals (FSE's parameter names; FableWin.pdb has none here): the position is read before the statement whose CScriptThing temporary retail ends by a call.
++        CCharString boneName("");
++        CCharString effectName("NEW_RED_FORCEFIELD_IDLE_SMALL_01_OFF");
++        const C3DVector& position = FXBarrier.GetPos();
++#ifdef _MSC_VER
++#pragma inline_depth(0)
++#endif
++        Game.CreateEffect(effectName, position, boneName, 0.0f, false, false);
++#ifdef _MSC_VER
++#pragma inline_depth()
++#endif
++    }
++    {
++        CCharString boneName("");
++        CCharString effectName("NEW_RED_FORCEFIELD_IDLE_SMALL_02_OFF");
++        const C3DVector& position = FXBarrier.GetPos();
++#ifdef _MSC_VER
++#pragma inline_depth(0)
++#endif
++        Game.CreateEffect(effectName, position, boneName, 0.0f, false, false);
++#ifdef _MSC_VER
++#pragma inline_depth()
++#endif
++    }
++    // Retail ends the five things of this block by calls to 0x004AA840 (0x00E96BF9 to 0x00E96C1D).
++#ifdef _MSC_VER
++#pragma inline_depth(0)
++#endif
+     }
+-    if (IsActiveThreadTerminating())
+-        return;
+-    Game->SetTeleportingAsActive(true);
+-    Game->RemoveThing(barrier, false, true);
+-    Game->RemoveThing(door, false, true);
+-    Game->RemoveThing(field1, false, true);
+-    Game->RemoveThing(field2, false, true);
+-    Game->CreateEffect("NEW_RED_FORCEFIELD_IDLE_SMALL_01_OFF", here.PosOrZero(), "", 0.0f, false, false);
+-    Game->CreateEffect("NEW_RED_FORCEFIELD_IDLE_SMALL_02_OFF", here.PosOrZero(), "", 0.0f, false, false);
+-}
+\ No newline at end of file
++#ifdef _MSC_VER
++#pragma inline_depth()
++#endif
++}
+diff --git a/rebuild/tests/00/d2/NScriptCQBreakSiegeScriptCKGChiefBreakSiege_Main_00d22880_test.cpp b/rebuild/tests/00/d2/NScriptCQBreakSiegeScriptCKGChiefBreakSiege_Main_00d22880_test.cpp
+index d5d975e090..bf97051838 100644
+--- a/rebuild/tests/00/d2/NScriptCQBreakSiegeScriptCKGChiefBreakSiege_Main_00d22880_test.cpp
++++ b/rebuild/tests/00/d2/NScriptCQBreakSiegeScriptCKGChiefBreakSiege_Main_00d22880_test.cpp
+@@ -1,24 +1,308 @@
+-// Behaviour test for CKG_ChiefBreakSiege::Main (0x00D22880): walk to the hut while answering the hero, then play the
+-// defeat cut-scene when the hero is alive and the siege was lost, else the victory one when the bandits were beaten.
+-#include <cstdio>
+-struct Sim {
+-    int lines, defeat, victory; bool done;
+-    void Run(int steps, int talks, bool heroAlive, bool lost, bool beaten)
++// Behaviour test for CKG_ChiefBreakSiege::Main 0x00D22880, linked with the row's object. Every call that the function makes on the game, the handles, the cast, the movie, the things and the
++// script is written into a trace. Each case has the trace of the whole run; then the thread is ended at each of its checks in turn: the trace must stop there and what was made must be ended once.
++#include <stdio.h>
++#include <stdlib.h>
++#include <string.h>
++
++struct SString { const char* text; };                                                      // CCharString
++struct SInfo { unsigned long count; void (__fastcall* drop)(void*); void* data; };         // CCPPointerInfo
++struct SVector { float x, y, z; };                                                         // C3DVector
++struct SImp { void** table; const char* name; SVector position; };                         // what a CScriptThing points at
++struct SThing { const void* table; SImp* data; SInfo* info; };                             // CScriptThing, 0xc bytes
++struct SHandle { const void* table; void* pointer; void* data; SInfo* info; };             // the scripted handle and the movie, 0x10 bytes
++struct SGame { void** table; };
++struct SScript { void* table; SGame* game; SThing me; unsigned char* parent; unsigned char* master; };   // the entity script: Game +4, Me +8, ParentClass +0x14, PMasterData +0x18
++
++#define DISTANCE_BEFORE true
++#define COUNTED_THINGS false
++
++static char g_trace[16384]; static int g_length, g_faults, g_checks, g_stop, g_distance, g_grants, g_frames;
++static int g_near, g_start, g_open, g_end; static bool g_valid, g_nowhere; static unsigned long g_count;   // what the case asks for
++static const SString* g_strings[16]; static int g_live;
++static void* g_slots[700]; static void* g_thingSlots[79]; static void* g_impSlots[79]; static SGame g_game = { g_slots };
++static SImp g_imps[12]; static SImp g_meImp = { g_impSlots, "me" }; static SImp g_heroImp = { g_impSlots, "hero" }; static SThing g_hero = { g_thingSlots, &g_heroImp, 0 };
++static struct { const void* at; char name[48]; } g_made[12]; static int g_objects;          // what is made and not ended yet
++static SInfo g_infos[16]; static int g_infoState[16], g_infoCount;                          // 1 in use, 2 dropped, 3 freed
++static SHandle g_entry; static void** g_cast;
++static unsigned char g_parent[0x5c], g_master[0x64]; static SScript g_script;
++extern "C" SVector NullPosition; SVector NullPosition;
++extern "C" const int BaseTable; extern "C" const int MovieTable; extern "C" const int HandleTable;   // the class tables that the row's object writes
++#pragma comment(linker, "/alternatename:_BaseTable=??_7CScriptGameResourceObjectBase@@6B@")
++#pragma comment(linker, "/alternatename:_MovieTable=??_7CScriptGameResourceObjectMovieBase@@6B@")
++#pragma comment(linker, "/alternatename:_HandleTable=??_7CScriptGameResourceObjectScriptedThingBase@@6B@")
++
++static void Say(const char* what)
++{
++    int n = strlen(what); if (g_length + n + 2 > (int)sizeof g_trace) { ++g_faults; return; }
++    memcpy(g_trace + g_length, what, n); g_trace[g_length + n] = '\n'; g_trace[g_length += n + 1] = 0;
++}
++static void Say(const char* what, const char* a, const char* b = 0, const char* c = 0, const char* d = 0)
++{
++    char line[400]; sprintf(line, "%s %s%s%s%s%s%s%s", what, a, b ? " " : "", b ? b : "", c ? " " : "", c ? c : "", d ? " " : "", d ? d : ""); Say(line);
++}
++static void Need(bool right) { if (!right) ++g_faults; }
++extern "C" void NotReached() { printf("FAIL a function of another row is called\n"); exit(1); }
++
++// what is made must be ended once, at the same address
++static void Make(const void* at, const char* name)
++{
++    int i = 0; while (i < 12 && g_made[i].at) ++i; if (i == 12) { printf("FAIL too many objects\n"); exit(1); }
++    g_made[i].at = at; strcpy(g_made[i].name, name); Say("made", name);
++}
++static const char* Name(const void* at) { for (int i = 0; i < 12; ++i) if (g_made[i].at == at) return g_made[i].name; ++g_faults; return "?"; }
++static void End(const void* at) { for (int i = 0; i < 12; ++i) if (g_made[i].at == at) { Say("ended", g_made[i].name); g_made[i].at = 0; return; } ++g_faults; Say("ended ?"); }
++
++// the counted blocks: the last reference drops the data and frees the block
++static void __fastcall Drop(void* data)
++{
++    for (int i = 0; i < g_infoCount; ++i) if (data == &g_infoState[i]) { Need(g_infos[i].count == 0 && g_infoState[i] == 1); g_infoState[i] = 2; Say("dropped"); return; }
++    ++g_faults;
++}
++void __cdecl operator delete(void* p)
++{
++    for (int i = 0; i < g_infoCount; ++i) if (p == &g_infos[i]) { Need(g_infos[i].count == 0 && g_infoState[i] == 2); g_infoState[i] = 3; Say("freed"); return; }
++    ++g_faults;
++}
++static SInfo* NewInfo()
++{
++    if (g_infoCount == 16) { printf("FAIL too many blocks\n"); exit(1); }
++    SInfo* info = &g_infos[g_infoCount]; info->count = g_count; info->drop = Drop; info->data = &g_infoState[g_infoCount]; g_infoState[g_infoCount++] = 1; return info;
++}
++
++// CCharString: each one is made once and ended once
++static const char* Text(const SString* s) { for (int i = 0; i < 16; ++i) if (g_strings[i] == s) return s->text; ++g_faults; return "?"; }
++extern "C" SString* __fastcall MakeString(SString* self, int, const char* text, long length)
++{
++    Need(length == -1); int i = 0; while (i < 16 && g_strings[i]) ++i;
++    if (i == 16) { printf("FAIL too many strings\n"); exit(1); }
++    g_strings[i] = self; self->text = text; ++g_live; return self;
++}
++extern "C" void __fastcall EndString(SString* self)
++{
++    for (int i = 0; i < 16; ++i) if (g_strings[i] == self) { g_strings[i] = 0; --g_live; self->text = 0; return; }
++    ++g_faults;
++}
++extern "C" bool __fastcall Terminating(SScript* self) { Need(self == &g_script); Say("check"); return ++g_checks == g_stop; }
++
++// the handles and the movie: object 1, 2, ... in the order of their making
++extern "C" SHandle* __fastcall MakeBase(SHandle* self) { char n[16]; sprintf(n, "object %d", ++g_objects); self->table = &g_entry; self->pointer = 0; self->data = &g_entry; self->info = (SInfo*)&g_entry; Make(self, n); return self; }
++extern "C" void __fastcall EndBase(SHandle* self) { Need(self->table == &BaseTable && !self->data && !self->info); End(self); }
++static const char* Handle(const SHandle* self) { Need(self->table == &HandleTable); return Name(self); }
++extern "C" bool __fastcall HandleValid(const SHandle* self) { Handle(self); Need(!self->data && !self->info); return g_valid; }
++extern "C" void __fastcall ReleaseHandle(SHandle* self) { Say("release", Handle(self)); }
++
++// the cast, map<CCharString, handle>: its constructor is in the row's object and takes the head node from malloc
++extern "C" SHandle* __fastcall FindCast(void** self, int, const SString* key) { Need((!g_cast || g_cast == self) && *self); g_cast = self; Say("cast", Text(key)); return &g_entry; }
++extern "C" void __fastcall EndCast(void** self) { Need(g_cast && self == g_cast); free(*self); g_cast = 0; Say("cast is over"); }
++extern "C" void __fastcall Cutscene(const SString* name, void** cast, void* flags, void* strings, bool skip, bool load) { Need(g_cast && cast == g_cast && !flags && !strings && !skip && load); Say("cutscene", Text(name)); }
++
++// things: made by the game, each with a name
++static const char* Thing(const SThing* thing) { return thing == &g_hero ? "hero" : thing == &g_script.me ? "me" : Name(thing); }
++static SThing* NewThing(SThing* result, const char* name, bool counted)
++{
++    int i = 0; while (i < 12 && g_imps[i].name) ++i; if (i == 12) { printf("FAIL too many things\n"); exit(1); }
++    g_imps[i].table = g_impSlots; g_imps[i].name = name; result->table = g_thingSlots; result->data = &g_imps[i]; result->info = counted ? NewInfo() : 0; Make(result, name); return result;
++}
++static SVector* __fastcall ImpPosition(SImp* self) { Need(self->table == g_impSlots); return &self->position; }
++static const char* Place(const SVector* position) { if (position == &NullPosition) return "nowhere"; for (int i = 0; i < 12; ++i) if (position == &g_imps[i].position) return g_imps[i].name; ++g_faults; return "?"; }
++extern "C" bool __fastcall Distance(const SThing* a, const SThing* b, float distance)
++{
++    char n[40]; sprintf(n, "%.9g", distance); bool yes = g_distance++ < g_near ? DISTANCE_BEFORE : !DISTANCE_BEFORE; Say("distance", Thing(a), Thing(b), n, yes ? "yes" : "no"); return yes;
++}
++
++static void Frame();
++
++// the game interface, by slot
++static void __fastcall NewScriptFrame(SGame* self) { Need(self == &g_game); Say("frame"); ++g_frames; Frame(); }
++static bool __fastcall StartScriptingEntity(SGame* self, int, const SThing* thing, SHandle* handle, int priority)
++{
++    Need(self == &g_game && priority == 4 && !handle->data && !handle->info); bool yes = g_grants++ >= g_start; Say("take", Thing(thing), Handle(handle), yes ? "yes" : "no");
++    if (yes) { handle->data = &g_entry; handle->info = NewInfo(); } return yes;
++}
++static SThing* __fastcall GetHero(SGame* self) { Need(self == &g_game); return &g_hero; }
++static void __fastcall StartMovieSequence(SGame* self, int, const SString* name, SHandle* movie)
++{
++    Need(self == &g_game && *Text(name) == 0 && movie->table == &MovieTable && !movie->data && !movie->info); Say("movie", Name(movie)); movie->data = &g_entry; movie->info = NewInfo();
++}
++static void __fastcall PauseAll(SGame* self, int, bool on) { Need(self == &g_game); Say("pause all", on ? "on" : "off"); }
++static bool g_failed, g_succeeded, g_alive; static int g_talk, g_talks, g_busy, g_tasks;
++static void Frame() { if (g_frames == g_open) g_parent[0x51] = 1; if (g_frames == g_end) g_parent[0x53] = 1; }
++extern "C" const int AliveTable;
++#pragma comment(linker, "/alternatename:_AliveTable=??_7CIsThingAlive@NScript@@6B@")
++struct SPredicate { const void* table; SThing thing; };                                     // CIsThingAlive
++extern "C" SThing* __fastcall CopyThing(SThing* self, int, const SThing* from) { *self = *from; char n[40]; sprintf(n, "copy of %s", Thing(from)); Make(self, n); return self; }
++extern "C" void __fastcall EndThing(SThing* self) { End(self); self->data = 0; }
++extern "C" void __fastcall SetPredicate(SScript* self, int, const SPredicate* predicate) { Need(self == &g_script && predicate->table == &AliveTable); Say("predicate", Name(&predicate->thing)); }
++extern "C" SHandle* __fastcall AssignBase(SHandle* self, int, const SHandle* from) { Need(self == &g_entry); Say("into the cast", Handle(from)); return self; }
++extern "C" void* __fastcall AssignPointer(void* self, int, const void* from) { Need(self == &g_entry.data); Say("its pointer too", Handle((const SHandle*)((const char*)from - 8))); return self; }
++extern "C" bool __fastcall Performing(const SHandle* self) { Handle(self); bool yes = g_tasks++ < g_busy; Say("performs a task", yes ? "yes" : "no"); return yes; }
++extern "C" void __fastcall MoveTo(SHandle* self, int, const SVector* position, float a, int type, bool b, bool c) { Need(a == 0 && type == 0 && !b && c); Say("move", Handle(self), "to", Place(position)); }
++extern "C" void __fastcall ClearCommands(SHandle* self) { Say("clear", Handle(self)); }
++static bool __fastcall TalkedTo(const SThing* self, int, const SString* name) { bool yes = ++g_talks == g_talk; Say("talked to", Thing(self), Text(name), yes ? "yes" : "no"); return yes; }
++static bool __fastcall Alive(const SThing* self) { Say("alive", Thing(self), g_alive ? "yes" : "no"); return g_alive; }
++static void __fastcall Pause(SGame* self, int, float time) { char n[20]; Need(self == &g_game); sprintf(n, "%.9g", time); Say("pause", n); }
++static SThing* __fastcall GetThing(SGame* self, int, SThing* result, const SString* name) { Need(self == &g_game); NewThing(result, Text(name), false); if (g_nowhere) result->data = 0; return result; }
++static void __fastcall Face(SGame* self, int, const SThing* who, const SThing* to, bool now) { Need(self == &g_game && !now); Say("face", Thing(who), Thing(to)); }
++static long __fastcall Conversation(SGame* self, int, const SThing* who, bool a, bool b) { Need(self == &g_game && !a && !b); Say("conversation", Thing(who)); return 77; }
++static void __fastcall AddPerson(SGame* self, int, long index, const SThing* who) { Need(self == &g_game && index == 77); Say("person", Thing(who)); }
++static void __fastcall AddLine(SGame* self, int, long index, const SString* text, bool a, const SThing* who, const SThing* to) { Need(self == &g_game && index == 77 && !a); Say("line", Text(text), Thing(who), Thing(to)); }
++static void __fastcall Sheathe(SGame* self) { Need(self == &g_game); Say("sheathe"); }
++static void __fastcall FixCamera(SGame* self, int, bool on) { Need(self == &g_game); Say("fix camera", on ? "on" : "off"); }
++static void __fastcall Killable(SGame* self, int, const SThing* who, bool a, bool b) { Need(self == &g_game && !a && !b); Say("not killable", Thing(who)); }
++static void __fastcall NoCombo(SGame* self, int, const SThing* who, bool on) { Need(self == &g_game && !on); Say("no combo", Thing(who)); }
++#pragma comment(linker, "/alternatename:?Validate@CBaseObject@@UBEXXZ=_NotReached")
++#pragma comment(linker, "/alternatename:?Wait@CScriptGameResourceObjectScriptedThingBase@@UAEXM@Z=_NotReached")
++#pragma comment(linker, "/alternatename:?WaitForEntityToFinishPerformingTasks@CScriptGameResourceObjectScriptedThingBase@@UAEXABV1@@Z=_NotReached")
++#pragma comment(linker, "/alternatename:?IsFollowingThing@CScriptGameResourceObjectScriptedThingBase@@UBE_NXZ=_NotReached")
++#pragma comment(linker, "/alternatename:?UnsheatheWeapons@CScriptGameResourceObjectScriptedThingBase@@UAEXXZ=_NotReached")
++#pragma comment(linker, "/alternatename:?DropGenericBox@CScriptGameResourceObjectScriptedThingBase@@UAEXXZ=_NotReached")
++#pragma comment(linker, "/alternatename:?MoveToAndPickUpGenericBox@CScriptGameResourceObjectScriptedThingBase@@UAEXAAVCScriptThing@@W4EScriptEntityMoveType@@_N@Z=_NotReached")
++#pragma comment(linker, "/alternatename:?ClearAllActionsIncludingLoopingAnimations@CScriptGameResourceObjectScriptedThingBase@@UAEXXZ=_NotReached")
++#pragma comment(linker, "/alternatename:?ClearAllActions@CScriptGameResourceObjectScriptedThingBase@@UAEXXZ=_NotReached")
++#pragma comment(linker, "/alternatename:?PlayLoopingAnimation@CScriptGameResourceObjectScriptedThingBase@@UAEXABVCCharString@@J_N111111@Z=_NotReached")
++#pragma comment(linker, "/alternatename:?PlayCombatAnimation@CScriptGameResourceObjectScriptedThingBase@@UAEXABVCCharString@@_N11111@Z=_NotReached")
++#pragma comment(linker, "/alternatename:?PlayAnimation@CScriptGameResourceObjectScriptedThingBase@@UAEXABVCCharString@@_N111111@Z=_NotReached")
++#pragma comment(linker, "/alternatename:?PerformExpression@CScriptGameResourceObjectScriptedThingBase@@UAEXABVCScriptThing@@ABVCCharString@@@Z=_NotReached")
++#pragma comment(linker, "/alternatename:?Converse@CScriptGameResourceObjectScriptedThingBase@@UAEXABV1@PBD@Z=_NotReached")
++#pragma comment(linker, "/alternatename:?AskHeroQuestion@CScriptGameResourceObjectScriptedThingBase@@UAEXABVCScriptThing@@PBDABVCCharString@@22_N3@Z=_NotReached")
++#pragma comment(linker, "/alternatename:?Speak@CScriptGameResourceObjectScriptedThingBase@@UAEXABVCScriptThing@@KW4ETextGroupSelectionMethod@@_N22@Z=_NotReached")
++#pragma comment(linker, "/alternatename:?Speak@CScriptGameResourceObjectScriptedThingBase@@UAEXABVCScriptThing@@PBDW4ETextGroupSelectionMethod@@_N33@Z=_NotReached")
++#pragma comment(linker, "/alternatename:?GetScriptThing@CScriptGameResourceObjectScriptedThingBase@@UBE?AVCScriptThing@@XZ=_NotReached")
++#pragma comment(linker, "/alternatename:?WaitWhilePerformingTasks@CScriptGameResourceObjectScriptedThingBase@@UAEXXZ=_NotReached")
++#pragma comment(linker, "/alternatename:?IsFollowActionRunning@CScriptGameResourceObjectScriptedThingBase@@UBE_NABVCScriptThing@@@Z=_NotReached")
++#pragma comment(linker, "/alternatename:?StopFollowingThing@CScriptGameResourceObjectScriptedThingBase@@UAEXABVCScriptThing@@@Z=_NotReached")
++#pragma comment(linker, "/alternatename:?FollowThing@CScriptGameResourceObjectScriptedThingBase@@UAEXABVCScriptThing@@M_N@Z=_NotReached")
++#pragma comment(linker, "/alternatename:?FollowPreCalculatedRoute@CScriptGameResourceObjectScriptedThingBase@@UAEXABVCScriptThing@@W4EScriptEntityMoveType@@_N2@Z=_NotReached")
++#pragma comment(linker, "/alternatename:?MoveToThing@CScriptGameResourceObjectScriptedThingBase@@UAEXABVCScriptThing@@MW4EScriptEntityMoveType@@_N222@Z=_NotReached")
++#pragma comment(linker, "/alternatename:?FireProjectileWeaponAtTarget@CScriptGameResourceObjectScriptedThingBase@@UAEXABVCScriptThing@@@Z=_NotReached")
++#pragma comment(linker, "/alternatename:?SummonerLightningOrbAttackTarget@CScriptGameResourceObjectScriptedThingBase@@UAEXABVCScriptThing@@@Z=_NotReached")
++#pragma comment(linker, "/alternatename:?Validate@CScriptGameResourceObjectScriptedThingBase@@MBEXXZ=_NotReached")
++#pragma comment(linker, "/alternatename:?Clone@CIsThingAlive@NScript@@UBEPAVCPredicateBase@2@XZ=_NotReached")
++#pragma comment(linker, "/alternatename:??RCIsThingAlive@NScript@@UBE_NXZ=_NotReached")
++#pragma comment(linker, "/alternatename:??1?$map@VCCharString@@VCScriptGameResourceObjectScriptedThingBase@@U?$less@VCCharString@@@std@@V?$allocator@U?$pair@$$CBVCCharString@@VCScriptGameResourceObjectScriptedThingBase@@@std@@@4@@std@@QAE@XZ=@EndCast@4")
++#pragma comment(linker, "/alternatename:??1CBaseObject@@MAE@XZ=@EndBase@4")
++#pragma comment(linker, "/alternatename:?RunCutsceneMacro@@YIXABVCCharString@@AAV?$map@VCCharString@@VCScriptGameResourceObjectScriptedThingBase@@U?$less@VCCharString@@@std@@V?$allocator@U?$pair@$$CBVCCharString@@VCScriptGameResourceObjectScriptedThingBase@@@std@@@4@@std@@PAV?$map@VCCharString@@_NU?$less@VCCharString@@@std@@V?$allocator@U?$pair@$$CBVCCharString@@_N@std@@@3@@3@PAV?$map@VCCharString@@V1@U?$less@VCCharString@@@std@@V?$allocator@U?$pair@$$CBVCCharString@@V1@@std@@@3@@3@_N4@Z=@Cutscene@24")
++#pragma comment(linker, "/alternatename:??4?$CCountedPointer@VCScriptGameResourceObjectScriptedThingBase@@@@QAEAAV0@ABV0@@Z=@AssignPointer@12")
++#pragma comment(linker, "/alternatename:??4CBaseObject@@IAEAAV0@ABV0@@Z=@AssignBase@12")
++#pragma comment(linker, "/alternatename:??A?$map@VCCharString@@VCScriptGameResourceObjectScriptedThingBase@@U?$less@VCCharString@@@std@@V?$allocator@U?$pair@$$CBVCCharString@@VCScriptGameResourceObjectScriptedThingBase@@@std@@@4@@std@@QAEAAVCScriptGameResourceObjectScriptedThingBase@@ABVCCharString@@@Z=@FindCast@12")
++#pragma comment(linker, "/alternatename:?ClearCommands@CScriptGameResourceObjectScriptedThingBase@@UAEXXZ=@ClearCommands@4")
++#pragma comment(linker, "/alternatename:?MoveToPosition@CScriptGameResourceObjectScriptedThingBase@@UAEXABVC3DVector@@MW4EScriptEntityMoveType@@_N2@Z=@MoveTo@28")
++#pragma comment(linker, "/alternatename:?NullCoord@CScriptThing@@1VC3DVector@@A=_NullPosition")
++#pragma comment(linker, "/alternatename:?IsPerformingScriptTask@CScriptGameResourceObjectScriptedThingBase@@UBE_NXZ=@Performing@4")
++#pragma comment(linker, "/alternatename:?IsDistanceBetweenThingsOver@@YI_NABVCScriptThing@@0M@Z=@Distance@12")
++#pragma comment(linker, "/alternatename:??1CCharString@@QAE@XZ=@EndString@4")
++#pragma comment(linker, "/alternatename:??0CCharString@@QAE@PBDJ@Z=@MakeString@16")
++#pragma comment(linker, "/alternatename:?Release@CScriptGameResourceObjectScriptedThingBase@@QAEXXZ=@ReleaseHandle@4")
++#pragma comment(linker, "/alternatename:?IsValid@CScriptGameResourceObjectScriptedThingBase@@QBE_NXZ=@HandleValid@4")
++#pragma comment(linker, "/alternatename:??0CBaseObject@@IAE@XZ=@MakeBase@4")
++#pragma comment(linker, "/alternatename:?IsActiveThreadTerminating@CEntityScriptBase@@QBE_NXZ=@Terminating@4")
++#pragma comment(linker, "/alternatename:??1CScriptThing@@UAE@XZ=@EndThing@4")
++#pragma comment(linker, "/alternatename:?SetPredicate@CEntityScriptBase@@QAEXABVCPredicateBase@NScript@@@Z=@SetPredicate@12")
++#pragma comment(linker, "/alternatename:??0CScriptThing@@QAE@ABV0@@Z=@CopyThing@12")
++
++extern "C" void __fastcall Main(SScript* self);
++#pragma comment(linker, "/alternatename:@Main@4=?Main@CKG_ChiefBreakSiege@CQ_BreakSiegeScript@NScript@@EAEXXZ")
++
++static int Fail(const char* what, int value) { printf("FAIL %s %d\n%s", what, value, g_trace); return 1; }
++static int Count(const char* text, const char* part) { int n = 0; for (const char* p = text; (p = strstr(p, part)) != 0; p += strlen(part)) ++n; return n; }
++static void Run(int stop)
++{
++    g_length = g_faults = g_checks = g_distance = g_grants = g_frames = g_live = g_objects = g_infoCount = 0; g_trace[0] = 0; g_stop = stop; g_cast = 0;
++    memset(g_strings, 0, sizeof g_strings); memset(g_made, 0, sizeof g_made); memset(g_imps, 0, sizeof g_imps); memset(g_infoState, 0, sizeof g_infoState); g_talks = g_tasks = 0;
++    g_script.table = 0; g_script.game = &g_game; g_script.me.table = g_thingSlots; g_script.me.data = &g_meImp; g_script.me.info = 0; g_script.parent = g_parent; g_script.master = g_master;
++    Main(&g_script);
++}
++// The trace that is wanted: the text up to check number stop (0: all of it); then what is made and not ended is ended, the last one first. An object with a counted block and one reference drops its data
++// and frees the block before its own end.
++static void Want(char* want, const char* whole, int stop)
++{
++    char names[12][48]; bool owns[12]; int n = 0, checks = 0; *want = 0; const char* p = whole; bool over = false;
++    while (*p && !over)
+     {
+-        for (int i = 0; i < steps; i++) if (i < talks) lines++;
+-        if (heroAlive && lost) defeat++;
+-        else if (beaten) victory++;
+-        done = true;
++        char line[200]; int length = strchr(p, '\n') - p; memcpy(line, p, length); line[length] = 0; p += length + 1;
++        if (!strncmp(line, "ended ", 6))
++        {
++            int i = n - 1; while (i >= 0 && strcmp(names[i], line + 6)) --i;
++            if (i < 0) { printf("FAIL the test's own text: %s\n", line); exit(1); }
++            if (owns[i] && g_count == 1) strcat(want, "dropped\nfreed\n");
++            for (--n; i < n; ++i) { strcpy(names[i], names[i + 1]); owns[i] = owns[i + 1]; }
++        }
++        strcat(strcat(want, line), "\n");
++        if (!strncmp(line, "made ", 5)) { strcpy(names[n], line + 5); owns[n++] = strncmp(line + 5, "object", 6) ? COUNTED_THINGS : false; }
++        const char* object = strstr(line, "object ");
++        if (object && (!strncmp(line, "movie ", 6) || !strncmp(line, "take ", 5) && strstr(line, " yes"))) for (int i = 0; i < n; ++i) if (!strncmp(names[i], object, 8)) owns[i] = true;
++        if (!strcmp(line, "check") && ++checks == stop) over = true;
+     }
+-};
++    if (over) while (n--) { if (owns[n] && g_count == 1) strcat(want, "dropped\nfreed\n"); strcat(strcat(strcat(want, "ended "), names[n]), "\n"); }
++    else if (n) { printf("FAIL the test's own text: %d objects stay\n", n); exit(1); }
++}
++static int Leftovers()
++{
++    if (g_faults || g_live || g_cast) return 1;
++    for (int i = 0; i < 12; ++i) if (g_made[i].at) return 1;
++    for (int k = 0; k < g_infoCount; ++k) if (g_count == 1 ? g_infoState[k] != 3 : g_infoState[k] != 1 || g_infos[k].count != g_count - 1) return 1;
++    return 0;
++}
++static void Before() { g_parent[0x49] = g_failed; g_parent[0x48] = g_succeeded; }
++static void After(unsigned char* parent, const char* want)
++{
++    int frames = Count(want, "frame\n"); if (g_open && frames >= g_open) parent[0x51] = 1; if (g_end && frames >= g_end) parent[0x53] = 1;
++    if (strstr(want, "pause 1\n")) parent[0x4b] = 1;
++    if (strstr(want, "not killable")) parent[0x54] = 1;
++}
++static int Case(const char* whole)
++{
++    int checks = Count(whole, "check\n"); static char want[16384];
++    for (int stop = 0; stop <= checks; ++stop)                                               // 0: the thread is not ended
++    {
++        unsigned char parent[sizeof g_parent], master[sizeof g_master]; memset(g_parent, 0, sizeof g_parent); memset(g_master, 0, sizeof g_master); Before();
++        memcpy(parent, g_parent, sizeof parent); memcpy(master, g_master, sizeof master); Run(stop); Want(want, whole, stop);
++        if (strcmp(g_trace, want)) { printf("wanted\n%s\n", want); return Fail("trace, thread ended at check", stop); }
++        if (Leftovers()) return Fail("a wrong argument or an object that stays", g_faults);
++        After(parent, want);
++        if (memcmp(parent, g_parent, sizeof parent) || memcmp(master, g_master, sizeof master)) return Fail("flags, thread ended at check", stop);
++    }
++    return 0;
++}
++
++#define WAIT "frame\ncheck\n"
++#define BEGIN "made copy of me\npredicate copy of me\nended copy of me\n" WAIT "made object 1\n"
++#define TAKEN "check\nmade MB_ChiefHut\nmade ImprisonedBanditLeader\n"
++#define FAR_AWAY "distance me MB_ChiefHut 2 yes\n"
++#define HERE "distance me MB_ChiefHut 2 no\n"
++#define SILENT "talked to me SCRIPT_NAME_HERO no\n"
++#define TALK "talked to me SCRIPT_NAME_HERO yes\ncheck\nclear object 1\nface me hero\nconversation me\nperson hero\nline TEXT_QST_018_CHIEF_STOP_BOTHERING_ME_10 me hero\npause 3\n"
++#define WALK(place) "performs a task no\ncheck\nmove object 1 to " place "\n"
++#define SCENE(taken, name) "check\nmade object 2\ntake hero object 2 " taken "\nsheathe\ncast HERO\ninto the cast object 2\nits pointer too object 2\ncast CHIEF\ninto the cast object 1\nits pointer too object 1\n" \
++    "made object 3\nmovie object 3\npause all on\nfix camera on\ncutscene " name "\nfix camera off\nrelease object 1\npause all off\nended object 3\ncast is over\nended object 2\n"
++#define END "not killable me\nno combo me\nended ImprisonedBanditLeader\nended MB_ChiefHut\nended object 1\n"
++
++static void Set(bool failed, bool succeeded, bool alive, int near_, int start, int open, int end, int talk, int busy, bool valid, unsigned long count, bool nowhere)
++{
++    g_failed = failed; g_succeeded = succeeded; g_alive = alive; g_near = near_; g_start = start; g_open = open; g_end = end; g_talk = talk; g_busy = busy; g_valid = valid; g_count = count; g_nowhere = nowhere;
++}
+ int main()
+ {
+-    Sim a = { 0, 0, 0, false };
+-    a.Run(4, 2, true, true, true);
+-    if (a.lines != 2 || a.defeat != 1 || a.victory != 0 || !a.done) { std::printf("00d22880_TEST FAIL\n"); return 1; }
+-    Sim b = { 0, 0, 0, false };
+-    b.Run(1, 0, false, true, true);
+-    if (b.defeat != 0 || b.victory != 1) { std::printf("00d22880_TEST FAIL\n"); return 1; }
+-    std::printf("00d22880_TEST PASS\n");
++    for (int i = 0; i < 700; ++i) g_slots[i] = (void*)NotReached;
++    for (int k = 0; k < 79; ++k) g_thingSlots[k] = g_impSlots[k] = (void*)NotReached;
++    g_slots[7] = (void*)NewScriptFrame; g_slots[8] = (void*)StartScriptingEntity; g_slots[70] = (void*)GetHero; g_slots[72] = (void*)GetThing; g_slots[130] = (void*)Sheathe; g_slots[364] = (void*)Conversation;
++    g_slots[365] = (void*)AddPerson; g_slots[366] = (void*)AddLine; g_slots[370] = (void*)StartMovieSequence; g_slots[371] = (void*)FixCamera; g_slots[376] = (void*)Pause; g_slots[379] = (void*)PauseAll;
++    g_slots[475] = (void*)Face; g_slots[517] = (void*)Killable; g_slots[526] = (void*)NoCombo; g_thingSlots[27] = (void*)TalkedTo; g_thingSlots[75] = (void*)Alive; g_impSlots[6] = (void*)ImpPosition;
++    // let in at the third frame, one refusal, three rounds of the walk with one talk, then a wait for the end; the hero lives and the mission failed
++    Set(true, true, true, 3, 1, 3, 9, 2, 1, false, 1, false);
++    if (Case(BEGIN WAIT WAIT "check\npause 1\ntake me object 1 no\n" WAIT "take me object 1 yes\n" TAKEN FAR_AWAY WAIT "performs a task yes\n" SILENT FAR_AWAY WAIT WALK("MB_ChiefHut") TALK
++        FAR_AWAY WAIT WALK("MB_ChiefHut") SILENT HERE "check\n" WAIT WAIT "check\nalive hero yes\n" SCENE("yes", "CS_BREAKSIEGE_DEFEAT") END)) return 1;
++    // the end has begun before the walk is over; the hero is dead, so the failed mission does not count
++    Set(true, true, false, 9, 0, 2, 4, 1, 0, true, 2, true);
++    if (Case(BEGIN WAIT "check\npause 1\nrelease object 1\ntake me object 1 yes\n" TAKEN FAR_AWAY WAIT WALK("nowhere") TALK FAR_AWAY WAIT WALK("nowhere") SILENT FAR_AWAY "check\ncheck\nalive hero no\n"
++        SCENE("yes", "CS_BREAKSIEGE_VICTORY") END)) return 1;
++    // the end stands before the hero is let in: no walk; neither failed nor won: no scene
++    Set(false, false, true, 9, 0, 0, 2, 0, 0, false, 1, false);
++    if (Case(BEGIN WAIT "check\npause 1\ntake me object 1 yes\n" TAKEN FAR_AWAY "check\ncheck\nalive hero yes\n" END)) return 1;
++    Set(false, true, true, 0, 0, 1, 2, 0, 0, false, 1, false);
++    if (Case(BEGIN "check\npause 1\ntake me object 1 yes\n" TAKEN HERE "check\n" WAIT "check\nalive hero yes\n" SCENE("yes", "CS_BREAKSIEGE_VICTORY") END)) return 1;
++    Set(true, false, true, 0, 0, 1, 1, 0, 0, false, 1, false);
++    if (Case(BEGIN "check\npause 1\ntake me object 1 yes\n" TAKEN HERE "check\ncheck\nalive hero yes\n" SCENE("yes", "CS_BREAKSIEGE_DEFEAT") END)) return 1;
++    printf("00d22880_TEST PASS\n");
+     return 0;
+-}
+\ No newline at end of file
++}
+diff --git a/rebuild/tests/00/e9/CMHeroInsideHouse_Main_00e96660_test.cpp b/rebuild/tests/00/e9/CMHeroInsideHouse_Main_00e96660_test.cpp
+index b54eeaae0c..d9d377796d 100644
+--- a/rebuild/tests/00/e9/CMHeroInsideHouse_Main_00e96660_test.cpp
++++ b/rebuild/tests/00/e9/CMHeroInsideHouse_Main_00e96660_test.cpp
+@@ -1,24 +1,357 @@
+-// Behaviour test for CM_HeroInsideHouse::Main (0x00E96660): once the hero is inside, raise three barriers and play the
+-// cut-scene; when the house is cleared remove all four things, play two "_OFF" effects and re-enable teleporting.
+-#include <cstdio>
+-struct Sim {
+-    int things, effects, cutscenes; bool teleport, heroInside;
+-    void Run(float heroDist, bool cleared)
++// Behaviour test for CM_HeroInsideHouse::Main 0x00E96660, linked with the row's object. Every call that the function makes on the game, the handle, the cast, the movie, the things and the
++// script is written into a trace. Each case has the trace of the whole run; then the thread is ended at each of its checks in turn: the trace must stop there and what was made must be ended once.
++#include <stdio.h>
++#include <stdlib.h>
++#include <string.h>
++
++struct SString { const char* text; };                                                      // CCharString
++struct SInfo { unsigned long count; void (__fastcall* drop)(void*); void* data; };         // CCPPointerInfo
++struct SVector { float x, y, z; };                                                         // C3DVector
++struct SImp { void** table; const char* name; SVector position; };                         // what a CScriptThing points at
++struct SThing { const void* table; SImp* data; SInfo* info; };                             // CScriptThing, 0xc bytes
++struct SHandle { const void* table; void* pointer; void* data; SInfo* info; };             // the scripted handle and the movie, 0x10 bytes
++struct SGame { void** table; };
++struct SScript { void* table; SGame* game; SThing me; unsigned char* parent; unsigned char* master; };   // the entity script: Game +4, Me +8, ParentClass +0x14, PMasterData +0x18
++
++#define DISTANCE_BEFORE false
++#define COUNTED_THINGS true
++
++static char g_trace[16384]; static int g_length, g_faults, g_checks, g_stop, g_distance, g_grants, g_frames;
++static int g_near, g_start, g_open, g_end; static bool g_valid, g_nowhere; static unsigned long g_count;   // what the case asks for
++static const SString* g_strings[16]; static int g_live;
++static void* g_slots[700]; static void* g_thingSlots[79]; static void* g_impSlots[79]; static SGame g_game = { g_slots };
++static SImp g_imps[12]; static SImp g_meImp = { g_impSlots, "me" }; static SImp g_heroImp = { g_impSlots, "hero" }; static SThing g_hero = { g_thingSlots, &g_heroImp, 0 };
++static struct { const void* at; char name[48]; } g_made[12]; static int g_objects;          // what is made and not ended yet
++static SInfo g_infos[16]; static int g_infoState[16], g_infoCount;                          // 1 in use, 2 dropped, 3 freed
++static SHandle g_entry; static void** g_cast;
++static unsigned char g_parent[0x5c], g_master[0x64]; static SScript g_script;
++extern "C" SVector NullPosition; SVector NullPosition;
++extern "C" const int BaseTable; extern "C" const int MovieTable; extern "C" const int HandleTable;   // the class tables that the row's object writes
++#pragma comment(linker, "/alternatename:_BaseTable=??_7CScriptGameResourceObjectBase@@6B@")
++#pragma comment(linker, "/alternatename:_MovieTable=??_7CScriptGameResourceObjectMovieBase@@6B@")
++#pragma comment(linker, "/alternatename:_HandleTable=??_7CScriptGameResourceObjectScriptedThingBase@@6B@")
++
++static void Say(const char* what)
++{
++    int n = strlen(what); if (g_length + n + 2 > (int)sizeof g_trace) { ++g_faults; return; }
++    memcpy(g_trace + g_length, what, n); g_trace[g_length + n] = '\n'; g_trace[g_length += n + 1] = 0;
++}
++static void Say(const char* what, const char* a, const char* b = 0, const char* c = 0, const char* d = 0)
++{
++    char line[400]; sprintf(line, "%s %s%s%s%s%s%s%s", what, a, b ? " " : "", b ? b : "", c ? " " : "", c ? c : "", d ? " " : "", d ? d : ""); Say(line);
++}
++static void Need(bool right) { if (!right) ++g_faults; }
++extern "C" void NotReached() { printf("FAIL a function of another row is called\n"); exit(1); }
++
++// what is made must be ended once, at the same address
++static void Make(const void* at, const char* name)
++{
++    int i = 0; while (i < 12 && g_made[i].at) ++i; if (i == 12) { printf("FAIL too many objects\n"); exit(1); }
++    g_made[i].at = at; strcpy(g_made[i].name, name); Say("made", name);
++}
++static const char* Name(const void* at) { for (int i = 0; i < 12; ++i) if (g_made[i].at == at) return g_made[i].name; ++g_faults; return "?"; }
++static void End(const void* at) { for (int i = 0; i < 12; ++i) if (g_made[i].at == at) { Say("ended", g_made[i].name); g_made[i].at = 0; return; } ++g_faults; Say("ended ?"); }
++
++// the counted blocks: the last reference drops the data and frees the block
++static void __fastcall Drop(void* data)
++{
++    for (int i = 0; i < g_infoCount; ++i) if (data == &g_infoState[i]) { Need(g_infos[i].count == 0 && g_infoState[i] == 1); g_infoState[i] = 2; Say("dropped"); return; }
++    ++g_faults;
++}
++void __cdecl operator delete(void* p)
++{
++    for (int i = 0; i < g_infoCount; ++i) if (p == &g_infos[i]) { Need(g_infos[i].count == 0 && g_infoState[i] == 2); g_infoState[i] = 3; Say("freed"); return; }
++    ++g_faults;
++}
++static SInfo* NewInfo()
++{
++    if (g_infoCount == 16) { printf("FAIL too many blocks\n"); exit(1); }
++    SInfo* info = &g_infos[g_infoCount]; info->count = g_count; info->drop = Drop; info->data = &g_infoState[g_infoCount]; g_infoState[g_infoCount++] = 1; return info;
++}
++
++// CCharString: each one is made once and ended once
++static const char* Text(const SString* s) { for (int i = 0; i < 16; ++i) if (g_strings[i] == s) return s->text; ++g_faults; return "?"; }
++extern "C" SString* __fastcall MakeString(SString* self, int, const char* text, long length)
++{
++    Need(length == -1); int i = 0; while (i < 16 && g_strings[i]) ++i;
++    if (i == 16) { printf("FAIL too many strings\n"); exit(1); }
++    g_strings[i] = self; self->text = text; ++g_live; return self;
++}
++extern "C" void __fastcall EndString(SString* self)
++{
++    for (int i = 0; i < 16; ++i) if (g_strings[i] == self) { g_strings[i] = 0; --g_live; self->text = 0; return; }
++    ++g_faults;
++}
++extern "C" bool __fastcall Terminating(SScript* self) { Need(self == &g_script); Say("check"); return ++g_checks == g_stop; }
++
++// the handles and the movie: object 1, 2, ... in the order of their making
++extern "C" SHandle* __fastcall MakeBase(SHandle* self) { char n[16]; sprintf(n, "object %d", ++g_objects); self->table = &g_entry; self->pointer = 0; self->data = &g_entry; self->info = (SInfo*)&g_entry; Make(self, n); return self; }
++extern "C" void __fastcall EndBase(SHandle* self) { Need(self->table == &BaseTable && !self->data && !self->info); End(self); }
++static const char* Handle(const SHandle* self) { Need(self->table == &HandleTable); return Name(self); }
++extern "C" bool __fastcall HandleValid(const SHandle* self) { Handle(self); Need(!self->data && !self->info); return g_valid; }
++extern "C" void __fastcall ReleaseHandle(SHandle* self) { Say("release", Handle(self)); }
++
++// the cast, map<CCharString, handle>: its constructor is in the row's object and takes the head node from malloc
++extern "C" SHandle* __fastcall FindCast(void** self, int, const SString* key) { Need((!g_cast || g_cast == self) && *self); g_cast = self; Say("cast", Text(key)); return &g_entry; }
++extern "C" void __fastcall EndCast(void** self) { Need(g_cast && self == g_cast); free(*self); g_cast = 0; Say("cast is over"); }
++extern "C" void __fastcall Cutscene(const SString* name, void** cast, void* flags, void* strings, bool skip, bool load) { Need(g_cast && cast == g_cast && !flags && !strings && !skip && load); Say("cutscene", Text(name)); }
++
++// things: made by the game, each with a name
++static const char* Thing(const SThing* thing) { return thing == &g_hero ? "hero" : thing == &g_script.me ? "me" : Name(thing); }
++static SThing* NewThing(SThing* result, const char* name, bool counted)
++{
++    int i = 0; while (i < 12 && g_imps[i].name) ++i; if (i == 12) { printf("FAIL too many things\n"); exit(1); }
++    g_imps[i].table = g_impSlots; g_imps[i].name = name; result->table = g_thingSlots; result->data = &g_imps[i]; result->info = counted ? NewInfo() : 0; Make(result, name); return result;
++}
++static SVector* __fastcall ImpPosition(SImp* self) { Need(self->table == g_impSlots); return &self->position; }
++static const char* Place(const SVector* position) { if (position == &NullPosition) return "nowhere"; for (int i = 0; i < 12; ++i) if (position == &g_imps[i].position) return g_imps[i].name; ++g_faults; return "?"; }
++extern "C" bool __fastcall Distance(const SThing* a, const SThing* b, float distance)
++{
++    char n[40]; sprintf(n, "%.9g", distance); bool yes = g_distance++ < g_near ? DISTANCE_BEFORE : !DISTANCE_BEFORE; Say("distance", Thing(a), Thing(b), n, yes ? "yes" : "no"); return yes;
++}
++
++static void Frame();
++
++// the game interface, by slot
++static void __fastcall NewScriptFrame(SGame* self) { Need(self == &g_game); Say("frame"); ++g_frames; Frame(); }
++static bool __fastcall StartScriptingEntity(SGame* self, int, const SThing* thing, SHandle* handle, int priority)
++{
++    Need(self == &g_game && priority == 4 && !handle->data && !handle->info); bool yes = g_grants++ >= g_start; Say("take", Thing(thing), Handle(handle), yes ? "yes" : "no");
++    if (yes) { handle->data = &g_entry; handle->info = NewInfo(); } return yes;
++}
++static SThing* __fastcall GetHero(SGame* self) { Need(self == &g_game); return &g_hero; }
++static void __fastcall StartMovieSequence(SGame* self, int, const SString* name, SHandle* movie)
++{
++    Need(self == &g_game && *Text(name) == 0 && movie->table == &MovieTable && !movie->data && !movie->info); Say("movie", Name(movie)); movie->data = &g_entry; movie->info = NewInfo();
++}
++static void __fastcall PauseAll(SGame* self, int, bool on) { Need(self == &g_game); Say("pause all", on ? "on" : "off"); }
++static void Frame() { if (g_frames == g_open) g_parent[0x50] = 1; }
++extern "C" const int ThingTable;
++#pragma comment(linker, "/alternatename:_ThingTable=??_7CScriptThing@@6B@")
++extern "C" void __fastcall EndClass(SThing* self) { Need(self->table == &ThingTable && !self->data && !self->info); End(self); }   // the end of ~CScriptThing, which is in the row's object
++extern "C" SHandle* __fastcall AssignHandle(SHandle* self, int, const SHandle* from) { Need(self == &g_entry); Say("into the cast", Handle(from)); return self; }
++extern "C" void __fastcall Bodyguards(unsigned char* self, int, SString a, SString b) { Need(self == g_parent); Say("bodyguards", Text(&a), Text(&b)); EndString(&b); EndString(&a); }
++static SVector* __fastcall ThingPosition(SThing* self) { Say("position of", Thing(self)); return &self->data->position; }
++static SThing* __fastcall GetThing(SGame* self, int, SThing* result, const SString* name) { Need(self == &g_game); NewThing(result, Text(name), true); if (g_nowhere && !strcmp(Text(name), "BarrierHere")) result->data = 0; return result; }
++static void __fastcall OpenDoor(SGame* self, int, const SThing* door) { Need(self == &g_game); Say("open", Thing(door)); }
++static void __fastcall SetDrawable(SGame* self, int, const SThing* thing, bool on) { Need(self == &g_game && !on); Say("hidden", Thing(thing)); }
++static SThing* __fastcall CreateEffect(SGame* self, int, SThing* result, const SString* name, const SVector* position, const SString* bone, float angle, bool a, bool b)
++{
++    Need(self == &g_game && *Text(bone) == 0 && angle == 0 && !a && !b); Say("effect at", Place(position)); return NewThing(result, Text(name), true);
++}
++static SThing* __fastcall CreateBarrier(SGame* self, int, SThing* result, float radius, const SVector* position, const SVector* other, SString name)
++{
++    char n[20]; Need(self == &g_game && !other && *Text(&name) == 0); sprintf(n, "%.9g", radius); Say("barrier", n, "at", Place(position)); EndString(&name); return NewThing(result, "barrier", true);
++}
++static void __fastcall Teleporting(SGame* self, int, bool on) { Need(self == &g_game); Say("teleporting", on ? "on" : "off"); }
++static void __fastcall RemoveThing(SGame* self, int, const SThing* thing, bool a, bool b) { Need(self == &g_game && !a && b); Say("remove", Thing(thing)); }
++#pragma comment(linker, "/alternatename:?Validate@CBaseObject@@UBEXXZ=_NotReached")
++#pragma comment(linker, "/alternatename:?Wait@CScriptGameResourceObjectScriptedThingBase@@UAEXM@Z=_NotReached")
++#pragma comment(linker, "/alternatename:?WaitForEntityToFinishPerformingTasks@CScriptGameResourceObjectScriptedThingBase@@UAEXABV1@@Z=_NotReached")
++#pragma comment(linker, "/alternatename:?IsFollowingThing@CScriptGameResourceObjectScriptedThingBase@@UBE_NXZ=_NotReached")
++#pragma comment(linker, "/alternatename:?IsPerformingScriptTask@CScriptGameResourceObjectScriptedThingBase@@UBE_NXZ=_NotReached")
++#pragma comment(linker, "/alternatename:?UnsheatheWeapons@CScriptGameResourceObjectScriptedThingBase@@UAEXXZ=_NotReached")
++#pragma comment(linker, "/alternatename:?DropGenericBox@CScriptGameResourceObjectScriptedThingBase@@UAEXXZ=_NotReached")
++#pragma comment(linker, "/alternatename:?MoveToAndPickUpGenericBox@CScriptGameResourceObjectScriptedThingBase@@UAEXAAVCScriptThing@@W4EScriptEntityMoveType@@_N@Z=_NotReached")
++#pragma comment(linker, "/alternatename:?ClearAllActionsIncludingLoopingAnimations@CScriptGameResourceObjectScriptedThingBase@@UAEXXZ=_NotReached")
++#pragma comment(linker, "/alternatename:?ClearAllActions@CScriptGameResourceObjectScriptedThingBase@@UAEXXZ=_NotReached")
++#pragma comment(linker, "/alternatename:?PlayLoopingAnimation@CScriptGameResourceObjectScriptedThingBase@@UAEXABVCCharString@@J_N111111@Z=_NotReached")
++#pragma comment(linker, "/alternatename:?PlayCombatAnimation@CScriptGameResourceObjectScriptedThingBase@@UAEXABVCCharString@@_N11111@Z=_NotReached")
++#pragma comment(linker, "/alternatename:?PlayAnimation@CScriptGameResourceObjectScriptedThingBase@@UAEXABVCCharString@@_N111111@Z=_NotReached")
++#pragma comment(linker, "/alternatename:?PerformExpression@CScriptGameResourceObjectScriptedThingBase@@UAEXABVCScriptThing@@ABVCCharString@@@Z=_NotReached")
++#pragma comment(linker, "/alternatename:?Converse@CScriptGameResourceObjectScriptedThingBase@@UAEXABV1@PBD@Z=_NotReached")
++#pragma comment(linker, "/alternatename:?AskHeroQuestion@CScriptGameResourceObjectScriptedThingBase@@UAEXABVCScriptThing@@PBDABVCCharString@@22_N3@Z=_NotReached")
++#pragma comment(linker, "/alternatename:?Speak@CScriptGameResourceObjectScriptedThingBase@@UAEXABVCScriptThing@@KW4ETextGroupSelectionMethod@@_N22@Z=_NotReached")
++#pragma comment(linker, "/alternatename:?Speak@CScriptGameResourceObjectScriptedThingBase@@UAEXABVCScriptThing@@PBDW4ETextGroupSelectionMethod@@_N33@Z=_NotReached")
++#pragma comment(linker, "/alternatename:?GetScriptThing@CScriptGameResourceObjectScriptedThingBase@@UBE?AVCScriptThing@@XZ=_NotReached")
++#pragma comment(linker, "/alternatename:?WaitWhilePerformingTasks@CScriptGameResourceObjectScriptedThingBase@@UAEXXZ=_NotReached")
++#pragma comment(linker, "/alternatename:?ClearCommands@CScriptGameResourceObjectScriptedThingBase@@UAEXXZ=_NotReached")
++#pragma comment(linker, "/alternatename:?IsFollowActionRunning@CScriptGameResourceObjectScriptedThingBase@@UBE_NABVCScriptThing@@@Z=_NotReached")
++#pragma comment(linker, "/alternatename:?StopFollowingThing@CScriptGameResourceObjectScriptedThingBase@@UAEXABVCScriptThing@@@Z=_NotReached")
++#pragma comment(linker, "/alternatename:?FollowThing@CScriptGameResourceObjectScriptedThingBase@@UAEXABVCScriptThing@@M_N@Z=_NotReached")
++#pragma comment(linker, "/alternatename:?FollowPreCalculatedRoute@CScriptGameResourceObjectScriptedThingBase@@UAEXABVCScriptThing@@W4EScriptEntityMoveType@@_N2@Z=_NotReached")
++#pragma comment(linker, "/alternatename:?MoveToThing@CScriptGameResourceObjectScriptedThingBase@@UAEXABVCScriptThing@@MW4EScriptEntityMoveType@@_N222@Z=_NotReached")
++#pragma comment(linker, "/alternatename:?MoveToPosition@CScriptGameResourceObjectScriptedThingBase@@UAEXABVC3DVector@@MW4EScriptEntityMoveType@@_N2@Z=_NotReached")
++#pragma comment(linker, "/alternatename:?FireProjectileWeaponAtTarget@CScriptGameResourceObjectScriptedThingBase@@UAEXABVCScriptThing@@@Z=_NotReached")
++#pragma comment(linker, "/alternatename:?SummonerLightningOrbAttackTarget@CScriptGameResourceObjectScriptedThingBase@@UAEXABVCScriptThing@@@Z=_NotReached")
++#pragma comment(linker, "/alternatename:?Validate@CScriptGameResourceObjectScriptedThingBase@@MBEXXZ=_NotReached")
++#pragma comment(linker, "/alternatename:?IsEqualTo@CScriptThing@@MBE_NABV1@@Z=_NotReached")
++#pragma comment(linker, "/alternatename:?IsNull@CScriptThing@@UBE_NXZ=_NotReached")
++#pragma comment(linker, "/alternatename:?GetScriptCounter@CScriptThing@@UAEJXZ=_NotReached")
++#pragma comment(linker, "/alternatename:?DecrementScriptCounter@CScriptThing@@UAEXXZ=_NotReached")
++#pragma comment(linker, "/alternatename:?IncrementScriptCounter@CScriptThing@@UAEXXZ=_NotReached")
++#pragma comment(linker, "/alternatename:?UpdateThingAttachment@CScriptThing@@UAEXXZ=_NotReached")
++#pragma comment(linker, "/alternatename:?SetToKillOnLevelUnload@CScriptThing@@UAEX_N@Z=_NotReached")
++#pragma comment(linker, "/alternatename:?SetActivationTriggerStatus@CScriptThing@@UAEX_N@Z=_NotReached")
++#pragma comment(linker, "/alternatename:?GetActivationTriggerStatus@CScriptThing@@UBE_NXZ=_NotReached")
++#pragma comment(linker, "/alternatename:?SetFriendsWithEverythingFlag@CScriptThing@@UAEX_N@Z=_NotReached")
++#pragma comment(linker, "/alternatename:?SetAsUsable@CScriptThing@@UAEX_N@Z=_NotReached")
++#pragma comment(linker, "/alternatename:?IsSummonedCreature@CScriptThing@@UBE_NXZ=_NotReached")
++#pragma comment(linker, "/alternatename:?IsOpenDoor@CScriptThing@@UBE_NXZ=_NotReached")
++#pragma comment(linker, "/alternatename:?IsBeingCarriedBy@CScriptThing@@UBE_NABVCCharString@@@Z=_NotReached")
++#pragma comment(linker, "/alternatename:?IsUsable@CScriptThing@@UBE_NXZ=_NotReached")
++#pragma comment(linker, "/alternatename:?IsUnconscious@CScriptThing@@UBE_NXZ=_NotReached")
++#pragma comment(linker, "/alternatename:?MsgIsKicked@CScriptThing@@UBE_NXZ=_NotReached")
++#pragma comment(linker, "/alternatename:?MsgOnCutSceneAnimEvent@CScriptThing@@UBE_NAAVCCharString@@@Z=_NotReached")
++#pragma comment(linker, "/alternatename:?MsgOnMoralityChanged@CScriptThing@@UBE_NAAJ@Z=_NotReached")
++#pragma comment(linker, "/alternatename:?MsgPerformedSuccessfulFlourish@CScriptThing@@UBE_NXZ=_NotReached")
++#pragma comment(linker, "/alternatename:?MsgPerformedFlourish@CScriptThing@@UBE_NXZ=_NotReached")
++#pragma comment(linker, "/alternatename:?MsgGetThingsKilled@CScriptThing@@UBE_NAAV?$vector@KV?$allocator@K@std@@@std@@@Z=_NotReached")
++#pragma comment(linker, "/alternatename:?MsgTalkedToAnyone@CScriptThing@@UBE_NXZ=_NotReached")
++#pragma comment(linker, "/alternatename:?MsgAttackedWithBareHandsWithoutHittingAnything@CScriptThing@@UBE_NXZ=_NotReached")
++#pragma comment(linker, "/alternatename:?MsgAttackedWithMeleeWeaponWithoutHittingAnything@CScriptThing@@UBE_NXZ=_NotReached")
++#pragma comment(linker, "/alternatename:?MsgHitFriendWithBareHands@CScriptThing@@UBE_NXZ=_NotReached")
++#pragma comment(linker, "/alternatename:?MsgHitEnemyWithBareHands@CScriptThing@@UBE_NXZ=_NotReached")
++#pragma comment(linker, "/alternatename:?MsgHitFriendWithRangedWeapon@CScriptThing@@UBE_NXZ=_NotReached")
++#pragma comment(linker, "/alternatename:?MsgHitEnemyWithRangedWeapon@CScriptThing@@UBE_NXZ=_NotReached")
++#pragma comment(linker, "/alternatename:?MsgHitFriendWithMeleeWeapon@CScriptThing@@UBE_NXZ=_NotReached")
++#pragma comment(linker, "/alternatename:?MsgHitEnemyWithMeleeWeapon@CScriptThing@@UBE_NXZ=_NotReached")
++#pragma comment(linker, "/alternatename:?MsgOpenedChest@CScriptThing@@UBE_NXZ=_NotReached")
++#pragma comment(linker, "/alternatename:?MsgIsHitByAnyNonAggressiveSpecialAbilityFrom@CScriptThing@@UBE_NABVCCharString@@@Z=_NotReached")
++#pragma comment(linker, "/alternatename:?MsgIsHitByAnyAggressiveSpecialAbilityFrom@CScriptThing@@UBE_NABVCCharString@@@Z=_NotReached")
++#pragma comment(linker, "/alternatename:?MsgIsHitByAnySpecialAbilityFrom@CScriptThing@@UBE_NABVCCharString@@@Z=_NotReached")
++#pragma comment(linker, "/alternatename:?MsgIsHitBySpecialAbilityFrom@CScriptThing@@UBE_NW4EHeroAbility@@ABVCCharString@@@Z=_NotReached")
++#pragma comment(linker, "/alternatename:?MsgPerformedAnyNonAggressiveSpecialAbility@CScriptThing@@UBE_NXZ=_NotReached")
++#pragma comment(linker, "/alternatename:?MsgPerformedAnyAggressiveSpecialAbility@CScriptThing@@UBE_NXZ=_NotReached")
++#pragma comment(linker, "/alternatename:?MsgPerformedAnySpecialAbility@CScriptThing@@UBE_NXZ=_NotReached")
++#pragma comment(linker, "/alternatename:?MsgPerformedSpecialAbility@CScriptThing@@UBE_NW4EHeroAbility@@@Z=_NotReached")
++#pragma comment(linker, "/alternatename:?MsgReceivedInventoryItem@CScriptThing@@UBE_NXZ=_NotReached")
++#pragma comment(linker, "/alternatename:?MsgIsPresentedWithItem@CScriptThing@@UBE_NAAVCCharString@@@Z=_NotReached")
++#pragma comment(linker, "/alternatename:?MsgReceivedMoney@CScriptThing@@UBE_NAAJ@Z=_NotReached")
++#pragma comment(linker, "/alternatename:?MsgWhoKnockedMeOut@CScriptThing@@UBE?AV1@XZ=_NotReached")
++#pragma comment(linker, "/alternatename:?MsgIsKnockedOutBy@CScriptThing@@UBE_NABVCCharString@@@Z=_NotReached")
++#pragma comment(linker, "/alternatename:?MsgHowLongWasExpressionPerformed@CScriptThing@@UBEJXZ=_NotReached")
++#pragma comment(linker, "/alternatename:?MsgWhoExpressedToMe@CScriptThing@@UBE?AV1@XZ=_NotReached")
++#pragma comment(linker, "/alternatename:?MsgExpressionPerformedTo@CScriptThing@@UBE_NAAVCCharString@@@Z=_NotReached")
++#pragma comment(linker, "/alternatename:?MsgWhoTalkedToMe@CScriptThing@@UBE?AV1@XZ=_NotReached")
++#pragma comment(linker, "/alternatename:?MsgIsTalkedToBy@CScriptThing@@UBE_NABVCCharString@@@Z=_NotReached")
++#pragma comment(linker, "/alternatename:?MsgWhoHitMe@CScriptThing@@UBE?AV1@XZ=_NotReached")
++#pragma comment(linker, "/alternatename:?MsgIsHitByWithProjectileWeapon@CScriptThing@@UBE_NABVCCharString@@AAM@Z=_NotReached")
++#pragma comment(linker, "/alternatename:?MsgIsHitByWithWeapon@CScriptThing@@UBE_NABVCCharString@@0@Z=_NotReached")
++#pragma comment(linker, "/alternatename:?MsgIsHitByWithDecapitate@CScriptThing@@UBE_NABVCCharString@@@Z=_NotReached")
++#pragma comment(linker, "/alternatename:?MsgIsHitByWithFlourish@CScriptThing@@UBE_NABVCCharString@@@Z=_NotReached")
++#pragma comment(linker, "/alternatename:?MsgIsHitBy@CScriptThing@@UBE_NABVCCharString@@@Z=_NotReached")
++#pragma comment(linker, "/alternatename:?MsgIsUsedBy@CScriptThing@@UBE_NABVCCharString@@@Z=_NotReached")
++#pragma comment(linker, "/alternatename:?MsgWhoKilledMe@CScriptThing@@UBE?AV1@XZ=_NotReached")
++#pragma comment(linker, "/alternatename:?MsgIsKilledBy@CScriptThing@@UBE_NABVCCharString@@@Z=_NotReached")
++#pragma comment(linker, "/alternatename:?MsgIsTriggeredBy@CScriptThing@@UBE_NABVCCharString@@@Z=_NotReached")
++#pragma comment(linker, "/alternatename:?IsAwareOfHero@CScriptThing@@UBE_NXZ=_NotReached")
++#pragma comment(linker, "/alternatename:?IsSneaking@CScriptThing@@UBE_NXZ=_NotReached")
++#pragma comment(linker, "/alternatename:?GetCurrentScriptPriority@CScriptThing@@UBE?AW4EScriptAIPriority@@XZ=_NotReached")
++#pragma comment(linker, "/alternatename:?GetCurrentStateGroupType@CScriptThing@@UBE?AW4EAIStateGroupType@@XZ=_NotReached")
++#pragma comment(linker, "/alternatename:?GetPThingUniqueID@CScriptThing@@UBE_KXZ=_NotReached")
++#pragma comment(linker, "/alternatename:?GetPThing@CScriptThing@@UBEPAVCThing@@XZ=_NotReached")
++#pragma comment(linker, "/alternatename:?GetAngleXY@CScriptThing@@UBEMXZ=_NotReached")
++#pragma comment(linker, "/alternatename:?GetHomeMapName@CScriptThing@@UBE?AVCCharString@@XZ=_NotReached")
++#pragma comment(linker, "/alternatename:?GetCurrentMapName@CScriptThing@@UBE?AVCCharString@@XZ=_NotReached")
++#pragma comment(linker, "/alternatename:?GetHomePos@CScriptThing@@UBE?AVC3DVector@@XZ=_NotReached")
++#pragma comment(linker, "/alternatename:?GetFocalPos@CScriptThing@@UBE?AVC3DVector@@XZ=_NotReached")
++#pragma comment(linker, "/alternatename:?SetDataString@CScriptThing@@UAEXABVCCharString@@@Z=_NotReached")
++#pragma comment(linker, "/alternatename:?GetDataString@CScriptThing@@UBE?AVCCharString@@XZ=_NotReached")
++#pragma comment(linker, "/alternatename:?GetDefName@CScriptThing@@UBE?AVCCharString@@XZ=_NotReached")
++#pragma comment(linker, "/alternatename:?GetName@CScriptThing@@UBEABVCCharString@@XZ=_NotReached")
++#pragma comment(linker, "/alternatename:??1?$map@VCCharString@@VCScriptGameResourceObjectScriptedThingBase@@U?$less@VCCharString@@@std@@V?$allocator@U?$pair@$$CBVCCharString@@VCScriptGameResourceObjectScriptedThingBase@@@std@@@4@@std@@QAE@XZ=@EndCast@4")
++#pragma comment(linker, "/alternatename:??1CBaseObject@@MAE@XZ=@EndBase@4")
++#pragma comment(linker, "/alternatename:?RunCutsceneMacro@@YIXABVCCharString@@AAV?$map@VCCharString@@VCScriptGameResourceObjectScriptedThingBase@@U?$less@VCCharString@@@std@@V?$allocator@U?$pair@$$CBVCCharString@@VCScriptGameResourceObjectScriptedThingBase@@@std@@@4@@std@@PAV?$map@VCCharString@@_NU?$less@VCCharString@@@std@@V?$allocator@U?$pair@$$CBVCCharString@@_N@std@@@3@@3@PAV?$map@VCCharString@@V1@U?$less@VCCharString@@@std@@V?$allocator@U?$pair@$$CBVCCharString@@V1@@std@@@3@@3@_N4@Z=@Cutscene@24")
++#pragma comment(linker, "/alternatename:??4CScriptGameResourceObjectScriptedThingBase@@QAEAAV0@ABV0@@Z=@AssignHandle@12")
++#pragma comment(linker, "/alternatename:??A?$map@VCCharString@@VCScriptGameResourceObjectScriptedThingBase@@U?$less@VCCharString@@@std@@V?$allocator@U?$pair@$$CBVCCharString@@VCScriptGameResourceObjectScriptedThingBase@@@std@@@4@@std@@QAEAAVCScriptGameResourceObjectScriptedThingBase@@ABVCCharString@@@Z=@FindCast@12")
++#pragma comment(linker, "/alternatename:?Release@CScriptGameResourceObjectScriptedThingBase@@QAEXXZ=@ReleaseHandle@4")
++#pragma comment(linker, "/alternatename:?IsValid@CScriptGameResourceObjectScriptedThingBase@@QBE_NXZ=@HandleValid@4")
++#pragma comment(linker, "/alternatename:??0CBaseObject@@IAE@XZ=@MakeBase@4")
++#pragma comment(linker, "/alternatename:?SendBodyguardsToTheRightPlace@CV_HauntedHouseScript@NScript@@QAEXVCCharString@@0@Z=@Bodyguards@16")
++#pragma comment(linker, "/alternatename:??1CBaseClass@@UAE@XZ=@EndClass@4")
++#pragma comment(linker, "/alternatename:?NullCoord@CScriptThing@@1VC3DVector@@A=_NullPosition")
++#pragma comment(linker, "/alternatename:?IsActiveThreadTerminating@CEntityScriptBase@@QBE_NXZ=@Terminating@4")
++#pragma comment(linker, "/alternatename:?IsDistanceBetweenThingsUnder@@YI_NABVCScriptThing@@0M@Z=@Distance@12")
++#pragma comment(linker, "/alternatename:??1CCharString@@QAE@XZ=@EndString@4")
++#pragma comment(linker, "/alternatename:??0CCharString@@QAE@PBDJ@Z=@MakeString@16")
++
++extern "C" void __fastcall Main(SScript* self);
++#pragma comment(linker, "/alternatename:@Main@4=?Main@CM_HeroInsideHouse@CV_HauntedHouseScript@NScript@@EAEXXZ")
++
++static int Fail(const char* what, int value) { printf("FAIL %s %d\n%s", what, value, g_trace); return 1; }
++static int Count(const char* text, const char* part) { int n = 0; for (const char* p = text; (p = strstr(p, part)) != 0; p += strlen(part)) ++n; return n; }
++static void Run(int stop)
++{
++    g_length = g_faults = g_checks = g_distance = g_grants = g_frames = g_live = g_objects = g_infoCount = 0; g_trace[0] = 0; g_stop = stop; g_cast = 0;
++    memset(g_strings, 0, sizeof g_strings); memset(g_made, 0, sizeof g_made); memset(g_imps, 0, sizeof g_imps); memset(g_infoState, 0, sizeof g_infoState);
++    g_script.table = 0; g_script.game = &g_game; g_script.me.table = g_thingSlots; g_script.me.data = &g_meImp; g_script.me.info = 0; g_script.parent = g_parent; g_script.master = g_master;
++    Main(&g_script);
++}
++// The trace that is wanted: the text up to check number stop (0: all of it); then what is made and not ended is ended, the last one first. An object with a counted block and one reference drops its data
++// and frees the block before its own end.
++static void Want(char* want, const char* whole, int stop)
++{
++    char names[12][48]; bool owns[12]; int n = 0, checks = 0; *want = 0; const char* p = whole; bool over = false;
++    while (*p && !over)
+     {
+-        if (heroDist >= 1.0f) return;
+-        things = 4; effects = 2; cutscenes++; teleport = false; heroInside = true;
+-        if (!cleared) return;
+-        teleport = true; things -= 4; effects += 2;
++        char line[200]; int length = strchr(p, '\n') - p; memcpy(line, p, length); line[length] = 0; p += length + 1;
++        if (!strncmp(line, "ended ", 6))
++        {
++            int i = n - 1; while (i >= 0 && strcmp(names[i], line + 6)) --i;
++            if (i < 0) { printf("FAIL the test's own text: %s\n", line); exit(1); }
++            if (owns[i] && g_count == 1) strcat(want, "dropped\nfreed\n");
++            for (--n; i < n; ++i) { strcpy(names[i], names[i + 1]); owns[i] = owns[i + 1]; }
++        }
++        strcat(strcat(want, line), "\n");
++        if (!strncmp(line, "made ", 5)) { strcpy(names[n], line + 5); owns[n++] = strncmp(line + 5, "object", 6) ? COUNTED_THINGS : false; }
++        const char* object = strstr(line, "object ");
++        if (object && (!strncmp(line, "movie ", 6) || !strncmp(line, "take ", 5) && strstr(line, " yes"))) for (int i = 0; i < n; ++i) if (!strncmp(names[i], object, 8)) owns[i] = true;
++        if (!strcmp(line, "check") && ++checks == stop) over = true;
+     }
+-};
++    if (over) while (n--) { if (owns[n] && g_count == 1) strcat(want, "dropped\nfreed\n"); strcat(strcat(strcat(want, "ended "), names[n]), "\n"); }
++    else if (n) { printf("FAIL the test's own text: %d objects stay\n", n); exit(1); }
++}
++static int Leftovers()
++{
++    if (g_faults || g_live || g_cast) return 1;
++    for (int i = 0; i < 12; ++i) if (g_made[i].at) return 1;
++    for (int k = 0; k < g_infoCount; ++k) if (g_count == 1 ? g_infoState[k] != 3 : g_infoState[k] != 1 || g_infos[k].count != g_count - 1) return 1;
++    return 0;
++}
++static void Before() { if (g_open == 0) g_parent[0x50] = 1; }
++static void After(unsigned char* parent, const char* want)
++{
++    if (g_open && Count(want, "frame\n") >= g_open) parent[0x50] = 1;
++    if (strstr(want, "cast is over")) parent[0x53] = 1;
++}
++static int Case(const char* whole)
++{
++    int checks = Count(whole, "check\n"); static char want[16384];
++    for (int stop = 0; stop <= checks; ++stop)                                               // 0: the thread is not ended
++    {
++        unsigned char parent[sizeof g_parent], master[sizeof g_master]; memset(g_parent, 0, sizeof g_parent); memset(g_master, 0, sizeof g_master); Before();
++        memcpy(parent, g_parent, sizeof parent); memcpy(master, g_master, sizeof master); Run(stop); Want(want, whole, stop);
++        if (strcmp(g_trace, want)) { printf("wanted\n%s\n", want); return Fail("trace, thread ended at check", stop); }
++        if (Leftovers()) return Fail("a wrong argument or an object that stays", g_faults);
++        After(parent, want);
++        if (memcmp(parent, g_parent, sizeof parent) || memcmp(master, g_master, sizeof master)) return Fail("flags, thread ended at check", stop);
++    }
++    return 0;
++}
++
++#define WAIT "frame\ncheck\n"
++#define BEGIN "made DoorToLock\nopen DoorToLock\nhidden DoorToLock\n"
++#define FAR_AWAY "distance me hero 1 no\n" WAIT
++#define HERE(place) "distance me hero 1 yes\ncheck\nmade BarrierHere\neffect at " place "\nmade NEW_RED_FORCEFIELD_IDLE_SMALL_01\neffect at " place "\nmade NEW_RED_FORCEFIELD_IDLE_SMALL_02\n" \
++    "teleporting off\nbodyguards HH_BGuard1 HH_BGuard2\nmade M_ThePhysBarrier\nposition of M_ThePhysBarrier\nbarrier 8 at M_ThePhysBarrier\nmade barrier\nended M_ThePhysBarrier\nmade object 1\n"
++#define BUSY "take hero object 1 no\n" WAIT
++#define SCENE "take hero object 1 yes\ncheck\ncast HERO\ninto the cast object 1\nmade object 2\nmovie object 2\npause all on\ncutscene CS_HAUNTED_DOORCLOSES\npause all off\nended object 2\ncast is over\nended object 1\n"
++#define END(place) "check\nteleporting on\nremove barrier\nremove DoorToLock\nremove NEW_RED_FORCEFIELD_IDLE_SMALL_01\nremove NEW_RED_FORCEFIELD_IDLE_SMALL_02\n" \
++    "effect at " place "\nmade NEW_RED_FORCEFIELD_IDLE_SMALL_01_OFF\nended NEW_RED_FORCEFIELD_IDLE_SMALL_01_OFF\neffect at " place "\nmade NEW_RED_FORCEFIELD_IDLE_SMALL_02_OFF\nended NEW_RED_FORCEFIELD_IDLE_SMALL_02_OFF\n" \
++    "ended barrier\nended NEW_RED_FORCEFIELD_IDLE_SMALL_02\nended NEW_RED_FORCEFIELD_IDLE_SMALL_01\nended BarrierHere\nended DoorToLock\n"
++
++static void Set(int near_, int start, int open, bool valid, unsigned long count, bool nowhere) { g_near = near_; g_start = start; g_open = open; g_valid = valid; g_count = count; g_nowhere = nowhere; }
+ int main()
+ {
+-    Sim a = { 1, 0, 0, true, false };
+-    a.Run(5.0f, true);
+-    if (a.heroInside || a.cutscenes != 0 || !a.teleport) { std::printf("00e96660_TEST FAIL\n"); return 1; }
+-    Sim b = { 1, 0, 0, true, false };
+-    b.Run(0.5f, true);
+-    if (!b.heroInside || b.cutscenes != 1 || !b.teleport || b.things != 0 || b.effects != 4) { std::printf("00e96660_TEST FAIL\n"); return 1; }
+-    std::printf("00e96660_TEST PASS\n");
++    for (int i = 0; i < 700; ++i) g_slots[i] = (void*)NotReached;
++    for (int k = 0; k < 79; ++k) g_thingSlots[k] = g_impSlots[k] = (void*)NotReached;
++    g_slots[7] = (void*)NewScriptFrame; g_slots[8] = (void*)StartScriptingEntity; g_slots[70] = (void*)GetHero; g_slots[72] = (void*)GetThing; g_slots[100] = (void*)CreateEffect; g_slots[105] = (void*)CreateBarrier;
++    g_slots[108] = (void*)RemoveThing; g_slots[370] = (void*)StartMovieSequence; g_slots[379] = (void*)PauseAll; g_slots[425] = (void*)OpenDoor; g_slots[511] = (void*)SetDrawable; g_slots[565] = (void*)Teleporting;
++    g_thingSlots[6] = (void*)ThingPosition; g_impSlots[6] = (void*)ImpPosition;
++    Set(2, 1, 5, false, 1, false); if (Case(BEGIN FAR_AWAY FAR_AWAY HERE("BarrierHere") BUSY SCENE WAIT WAIT END("BarrierHere"))) return 1;
++    Set(0, 0, 0, true, 2, true); if (Case(BEGIN HERE("nowhere") "release object 1\n" SCENE END("nowhere"))) return 1;
++    Set(1, 3, 5, false, 1, true); if (Case(BEGIN FAR_AWAY HERE("nowhere") BUSY BUSY BUSY SCENE WAIT END("nowhere"))) return 1;
++    printf("00e96660_TEST PASS\n");
+     return 0;
+-}
+\ No newline at end of file
++}

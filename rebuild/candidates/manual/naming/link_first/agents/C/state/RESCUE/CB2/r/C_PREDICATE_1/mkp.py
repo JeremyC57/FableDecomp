@@ -28,11 +28,10 @@ for n,d in D.items():
     t='''// NScript::%s::CPredicate_And(const CPredicate_And&)
 // -- implicit copy constructor of the %s-term script predicate: %s
 // Leaf: ??0%sQAE@ABV01@@Z
-// Inline-budget: #pragma inline_depth(0) in MakeCopy -- the copy constructor is wanted as a function; without it `new T(other)` expands it.
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x%s, length %d bytes (+ int3 padding).
 %s
 %s
-// The class names come from the operator&& instantiation @ 0x00C1C810.
+// Names: FableWin.pdb and Ego_d.pdb have this constructor and its vtable by these names.
 %s
 '''%(T(n),W[n],d['what'],M(n),d['a'],d['n'],d['cal'],d['vt'],d['lay'])
     if d['more']: t+=d['more']+'\n'
@@ -51,16 +50,7 @@ typedef CPredicate_And<CIsThingAlive, CIsThingAlive> CPredicate_And2;
     t+='''
 namespace {
 // Scaffolding, never called: the copy constructor is implicit, so only a use of it makes VC7.1 write it.
-template <class T> T* MakeCopy(const T& other)
-{
-#ifdef _MSC_VER
-#pragma inline_depth(0)
-#endif
-    return new T(other);
-#ifdef _MSC_VER
-#pragma inline_depth()
-#endif
-}
+template <class T> T* MakeCopy(const T& other) { return new T(other); }
 '''
     if dtor: t+='''
 // Scaffolding, never called: names the complete destructor, which Fable.exe has as a function of its own (%s). With this

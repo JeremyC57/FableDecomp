@@ -1,0 +1,77 @@
+## 00d22880 obj_old
+00d22880.obj ??_7CIsThingAlive@NScript@@6B@ retail 012c32f0 slots 2 BAD notes 0
+  BOUND 012c32f0 from the landed bindings; stored by the instruction at 00cdf14b, 00cdf166, 00cdf277
+  0 BAD 00cdf120 ?v00@CPredicateBase@NScript@@UAEXXZ want ??RCIsThingAlive@NScript@@UBE_NXZ
+  1 BAD 00cdf130 ??_ECIsThingAlive@NScript@@UAEPAXI@Z want ?Clone@CIsThingAlive@NScript@@UBEPAVCPredicateBase@2@XZ
+  RETAIL_LONGER next dword 00cdf160 is a manifest function start
+00d22880.obj ??_7CPredicateBase@NScript@@6B@ retail 012c2ff4 slots 1 BAD notes 0
+  BOUND 012c2ff4 from the landed bindings; stored by the instruction at 00cddb26, 00cddb48, 00cdf176
+  0 BAD 00bfea08 ?v00@CPredicateBase@NScript@@UAEXXZ want ;__purecall
+  RETAIL_LONGER next dword 00bfea08 is a manifest function start
+00d22880.obj ??_7CScriptGameResourceObjectBaseDtor@@6B@ retail 0126008c slots 1 BAD notes 0
+  BOUND 0126008c from the landed bindings; stored by the instruction at 006e7090, 006e70a3, 006e75b1
+  BAD the type descriptor in front of 0126008c names CScriptGameResourceObjectBase@@
+  0 BAD 006e70a0 ??_ECScriptGameResourceObjectBaseDtor@@UAEPAXI@Z want ??_ECScriptGameResourceObjectBase@@UAEPAXI@Z;??_GCScriptGameResourceObjectBase@@UAEPAXI@Z
+  RETAIL_LONGER next dword 0099a400 is a manifest function start
+00d22880.obj ??_7CScriptGameResourceObjectMovieBase@@6B@ retail 01260ef4 slots 2 BAD notes 0
+  0 BAD 006e7bd0 ?b000@CBaseObject@@UAEXXZ want ??_ECScriptGameResourceObjectMovieBase@@UAEPAXI@Z;??_GCScriptGameResourceObjectMovieBase@@UAEPAXI@Z
+  1 BAD 0099a400 ?m001@CScriptGameResourceObjectMovieBase@@UAEXXZ want ?Validate@CBaseObject@@UBEXXZ
+00d22880.obj ??_7CScriptGameResourceObjectScriptedThingBase@@6B@ retail 0127094c slots 5 BAD notes 1
+  0 BAD 007e7520 ?b000@CBaseObject@@UAEXXZ want ??_ECScriptGameResourceObjectScriptedThingBase@@UAEPAXI@Z;??_GCScriptGameResourceObjectScriptedThingBase@@UAEPAXI@Z
+  1 BAD 007e72c0 ??_ECScriptGameResourceObjectScriptedThingBase@@UAEPAXI@Z NOTE ??_G bytes NEQ vs the retail slot (30; NOTE for template helpers only, BAD otherwise; ruling 9 allows ??_G names; the copy is pk_all's to judge)
+  2 BAD 007e72d0 ?MoveToPosition@CScriptGameResourceObjectScriptedThingBase@@UAEXABVC3DVector@@MW4EScriptEntityMoveType@@_N2@Z want ?SummonerLightningOrbAttackTarget@CScriptGameResourceObjectScriptedThingBase@@UAEXABVCScriptThing@@@Z
+  3 BAD 007e72e0 ?IsPerformingScriptTask@CScriptGameResourceObjectScriptedThingBase@@UBE_NXZ want ?FireProjectileWeaponAtTarget@CScriptGameResourceObjectScriptedThingBase@@UAEXABVCScriptThing@@@Z
+  4 BAD 007e72f0 ?ClearCommands@CScriptGameResourceObjectScriptedThingBase@@UAEXXZ want ?MoveToPosition@CScriptGameResourceObjectScriptedThingBase@@UAEXABVC3DVector@@MW4EScriptEntityMoveType@@_N2@Z
+  RETAIL_LONGER next dword 007e7300 is a manifest function start
+  RTTI_SLOTS the RTTI manifest lists a code slot 29, 5 emitted (our table is short)
+GATE2 BAD
+## 00d22880 obj
+00d22880.obj ??_7CIsThingAlive@NScript@@6B@ retail 012c32f0 slots 3 OK notes 0
+  BOUND 012c32f0 from the landed bindings; stored by the instruction at 00cdf14b, 00cdf166, 00cdf277
+  2 OK 00cdf160 ??_ECIsThingAlive@NScript@@UAEPAXI@Z ??_G by name
+  END next table 012c32fc starts here, stored by the instruction at 00cdf1c4
+00d22880.obj ??_7CPredicateBase@NScript@@6B@ retail 012c2ff4 slots 3 OK notes 0
+  BOUND 012c2ff4 from the landed bindings; stored by the instruction at 00cddb26, 00cddb48, 00cdf176
+  2 OK 00cddb40 ??_ECPredicateBase@NScript@@UAEPAXI@Z ??_G by name
+  END next table 012c3000 starts here, stored by the instruction at 00cddbd6
+00d22880.obj ??_7CScriptGameResourceObjectBase@@6B@ retail 0126008c slots 2 OK notes 0
+  0 OK 006e70a0 ??_ECScriptGameResourceObjectBase@@UAEPAXI@Z ??_G bytes EQ (36)
+00d22880.obj ??_7CScriptGameResourceObjectMovieBase@@6B@ retail 01260ef4 slots 2 OK notes 0
+  0 OK 006e7bd0 ??_ECScriptGameResourceObjectMovieBase@@UAEPAXI@Z ??_G bytes EQ (87)
+00d22880.obj ??_7CScriptGameResourceObjectScriptedThingBase@@6B@ retail 0127094c slots 30 OK notes 0
+  0 OK 007e7520 ??_ECScriptGameResourceObjectScriptedThingBase@@UAEPAXI@Z ??_G bytes EQ (87)
+GATE2 OK
+## 00e96660 obj_old
+00e96660.obj ??_7CScriptGameResourceObjectBaseDtor@@6B@ retail 0126008c slots 1 BAD notes 0
+  BOUND 0126008c from the landed bindings; stored by the instruction at 006e7090, 006e70a3, 006e75b1
+  BAD the type descriptor in front of 0126008c names CScriptGameResourceObjectBase@@
+  0 BAD 006e70a0 ??_ECScriptGameResourceObjectBaseDtor@@UAEPAXI@Z want ??_ECScriptGameResourceObjectBase@@UAEPAXI@Z;??_GCScriptGameResourceObjectBase@@UAEPAXI@Z
+  RETAIL_LONGER next dword 0099a400 is a manifest function start
+00e96660.obj ??_7CScriptGameResourceObjectMovieBase@@6B@ retail 01260ef4 slots 2 BAD notes 0
+  0 BAD 006e7bd0 ?b000@CBaseObject@@UAEXXZ want ??_ECScriptGameResourceObjectMovieBase@@UAEPAXI@Z;??_GCScriptGameResourceObjectMovieBase@@UAEPAXI@Z
+  1 BAD 0099a400 ?m001@CScriptGameResourceObjectMovieBase@@UAEXXZ want ?Validate@CBaseObject@@UBEXXZ
+00e96660.obj ??_7CScriptGameResourceObjectScriptedThingBase@@6B@ retail 0127094c slots 2 BAD notes 1
+  0 BAD 007e7520 ?b000@CBaseObject@@UAEXXZ want ??_ECScriptGameResourceObjectScriptedThingBase@@UAEPAXI@Z;??_GCScriptGameResourceObjectScriptedThingBase@@UAEPAXI@Z
+  1 BAD 007e72c0 ??_ECScriptGameResourceObjectScriptedThingBase@@UAEPAXI@Z NOTE ??_G bytes NEQ vs the retail slot (30; NOTE for template helpers only, BAD otherwise; ruling 9 allows ??_G names; the copy is pk_all's to judge)
+  RETAIL_LONGER next dword 007e72d0 is a manifest function start
+  RTTI_SLOTS the RTTI manifest lists a code slot 29, 2 emitted (our table is short)
+00e96660.obj ??_7CScriptThing@@6B@ retail 01238c8c slots 7 BAD notes 0
+  0 OK 004ab170 ??_ECScriptThing@@UAEPAXI@Z ??_G bytes EQ (87)
+  1 BAD 004aa8b0 ?v01@CScriptThing@@UBEXXZ want ?GetName@CScriptThing@@UBEABVCCharString@@XZ
+  2 BAD 004aa8d0 ?v02@CScriptThing@@UBEXXZ want ?GetDefName@CScriptThing@@UBE?AVCCharString@@XZ
+  3 BAD 004aa900 ?v03@CScriptThing@@UBEXXZ want ?GetDataString@CScriptThing@@UBE?AVCCharString@@XZ
+  4 BAD 004aa930 ?v04@CScriptThing@@UBEXXZ want ?SetDataString@CScriptThing@@UAEXABVCCharString@@@Z
+  5 BAD 004aa940 ?v05@CScriptThing@@UBEXXZ want ?GetFocalPos@CScriptThing@@UBE?AVC3DVector@@XZ
+  RETAIL_LONGER next dword 004aa9a0 is a manifest function start
+  RTTI_SLOTS the RTTI manifest lists a code slot 78, 7 emitted (our table is short)
+GATE2 BAD
+## 00e96660 obj
+00e96660.obj ??_7CScriptGameResourceObjectBase@@6B@ retail 0126008c slots 2 OK notes 0
+  0 OK 006e70a0 ??_ECScriptGameResourceObjectBase@@UAEPAXI@Z ??_G bytes EQ (36)
+00e96660.obj ??_7CScriptGameResourceObjectMovieBase@@6B@ retail 01260ef4 slots 2 OK notes 0
+  0 OK 006e7bd0 ??_ECScriptGameResourceObjectMovieBase@@UAEPAXI@Z ??_G bytes EQ (87)
+00e96660.obj ??_7CScriptGameResourceObjectScriptedThingBase@@6B@ retail 0127094c slots 30 OK notes 0
+  0 OK 007e7520 ??_ECScriptGameResourceObjectScriptedThingBase@@UAEPAXI@Z ??_G bytes EQ (87)
+00e96660.obj ??_7CScriptThing@@6B@ retail 01238c8c slots 79 OK notes 0
+  0 OK 004ab170 ??_ECScriptThing@@UAEPAXI@Z ??_G bytes EQ (87)
+GATE2 OK

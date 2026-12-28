@@ -5,6 +5,7 @@
 // Inline-budget: `#pragma inline_depth(0)` round single statements -- /d2vol gives the whole function one value and cannot keep a call at one site. Retail calls ~CScriptThing 0x004AA840 for the return
 //   after the check at 0x00E96716 (0x00E96C1D), for the temporary of CreatePhysicalBarrier (0x00E968E8), for those of the two "_OFF" effects (0x00E96B75, 0x00E96BE0) and at the end of the block
 //   (0x00E96BF9 to 0x00E96C1D); the returns after 0x00E96950 and 0x00E96978 call the handle's destructor 0x007E74D0 (0x00E96985) and those five, the returns after 0x00E96AA2 and 0x00E96AB9 the five.
+// FableWin.pdb has a local _Fail_Val of the empty class TRetVoid for the returns; as in 0x00D22880 the returns are plain, its empty Return() would take a part of the budget.
 // Leaf: ?Main@CM_HeroInsideHouse@CV_HauntedHouseScript@NScript@@EAEXXZ
 // Flags: /O2 /Oy /W3 /Og- /d2vol8
 // Retail: Fable.exe (TLC, VC7.1) @ 0x00E96660, 1482 bytes, thiscall.
@@ -47,18 +48,16 @@ template<> FABLE_FORCEINLINE CCountedPointer<CScriptThing>::~CCountedPointer()
 #include "engine/CWideScreenMagicPauseEntities.h"
 #include "engine/fable_script_cutscene.h"
 #include "engine/fable_script_distance.h"
-#include "engine/TRetVoid.h"
 
 void NScript::CV_HauntedHouseScript::CM_HeroInsideHouse::Main()
 {
-    TRetVoid _Fail_Val;
     {   // the things end at the closing brace of this block, see there
     CScriptThing LockableDoor = Game.GetThingWithScriptName("DoorToLock");
     Game.OpenDoor(LockableDoor);
     Game.EntitySetAsDrawable(LockableDoor, false);
     while (!IsDistanceBetweenThingsUnder(Me, Game.GetHero(), 1.0f)) {
         Game.NewScriptFrame();
-        if (IsActiveThreadTerminating()) return _Fail_Val.Return();
+        if (IsActiveThreadTerminating()) return;
     }
     if (IsActiveThreadTerminating()) return;
     CScriptThing FXBarrier = Game.GetThingWithScriptName("BarrierHere");
