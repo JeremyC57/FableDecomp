@@ -1,0 +1,3 @@
+includer	00414ef0	rebuild/src/compiled/00/41/CCombatWheel_ResetRings_00414ef0.cpp	../src/compiled/00/ab/C3DAnimationBuilder_C3DAnimationBuilder_00ab1660.cpp	rebuild/src/compiled/00/ab/C3DAnimationBuilder_C3DAnimationBuilder_00ab1660.cpp	carried
+includer	00ab3550	rebuild/src/compiled/00/ab/C3DAnimationBuilder_scalardeletingdestructor_00ab3550.cpp	../src/compiled/00/ab/C3DAnimationBuilder_C3DAnimationBuilder_00ab1660.cpp	rebuild/src/compiled/00/ab/C3DAnimationBuilder_C3DAnimationBuilder_00ab1660.cpp	carried
+include_gate: 20 changed path(s), 2 includer line(s) (0 not carried, 0 flags_differ); 2 src/compiled include(s) checked in 23 file(s)

@@ -1,0 +1,8 @@
+orphan check: 4 symbols to census (--symbols)
+orphan check: 35428 landed candidate objects
+orphan check: preprocessor cache 38366 hits, 15 preprocessed, 25 hits repeated in full, 0 differ
+orphan check: symbol cache 35414 hits (2953 of them thin rows read from their unit), 14 compiled ($S/orphan_cache)
+  ??$GetAllLeafThings@VCThingAICreature@@V?$list@PAVCThingAICreature@@V?$allocator@PAVCThingAICreature@@@std@@@std@@VCThingFilter_None@@@CThingSearchTools@@QBEXABVCThingFilter_None@@AAV?$list@PAVCThingAICreature@@V?$allocator@PAVCThingAICreature@@@std@@@std@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??1?$CArray@VCCharString@@@@QAE@XZ: 27 landed objects define or reference it, 27 not cleared
+  ??_GC3DAnimationBuilder@@UAEPAXI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Cleanup@CAIStateGroup_KidPlayHopscotch@@UAEXXZ: 3 landed objects define or reference it, 3 not cleared

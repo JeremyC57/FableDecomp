@@ -180,7 +180,7 @@ address	symbol	status	leaf_given
 00414de0	??0?$vector@VCCharString@@V?$allocator@VCCharString@@@std@@@std@@QAE@ABV?$allocator@VCCharString@@@1@@Z	MATCH	??0?$vector@VCCharString@@V?$allocator@VCCharString@@@std@@@std@@QAE@ABV?$allocator@VCCharString@@@1@@Z
 00414e00	??$_Destroy@PAVCCharString@@@std@@YIXPAVCCharString@@0@Z	RELOCATION_MATCH	_Destroy<CCharString *>
 00414e30	??0CStringParser@@QAE@PBDP6IXABVCCharString@@@Z1J@Z	RELOCATION_MATCH	??0CStringParser@@
-00414ef0	?CCombatWheel_ResetRings@@YIXPAURingVec@@@Z	RELOCATION_MATCH	ResetRings
+00414ef0	??1?$CArray@VCCharString@@@@QAE@XZ	RELOCATION_MATCH	??1?$CArray@VCCharString@@@@QAE@XZ
 00414f30	??0CConsoleCommandBase@@QAE@ABVCCharString@@ABW4EGenericVarType@@@Z	RELOCATION_MATCH	??0CConsoleCommandBase@@QAE@ABVCCharString@@ABW4EGenericVarType@@@Z
 00414f70	?GetTypeAsString@CConsoleCommandBase@@MBE?AVCCharString@@XZ	RELOCATION_MATCH	GetTypeAsString@CConsoleCommandBase
 00415050	??_GCConsoleClasslessCommand@@UAEPAXI@Z	RELOCATION_MATCH	??_GCConsoleClasslessCommand@@UAEPAXI@Z
@@ -8008,7 +8008,7 @@ address	symbol	status	leaf_given
 006ad580	?OnCollision@CThingPlayerCreature@@UAEXW4ECollideType@@ABVC3DVector@@1PAVCThing@@@Z	RELOCATION_MATCH	?OnCollision@CThingPlayerCreature@@UAEXW4ECollideType@@ABVC3DVector@@1PAVCThing@@@Z
 006ae460	?clear@?$map@W4EGameAction@@U?$pair@VC3DVector@@J@std@@U?$less@W4EGameAction@@@3@V?$allocator@U?$pair@$$CBW4EGameAction@@U?$pair@VC3DVector@@J@std@@@std@@@3@@std@@QAEXXZ	RELOCATION_MATCH	?clear@?$map@W4EGameAction@@U?$pair@VC3DVector@@J@std@@U?$less@W4EGameAction@@@3@V?$allocator@U?$pair@$$CBW4EGameAction@@U?$pair@VC3DVector@@J@std@@@std@@@3@@std@@QAEXXZ
 006ae5c0	??$GetTCDriver@VCTCDExperienceOrb@@@CThing@@QAE_NPAPAVCTCDExperienceOrb@@@Z	MATCH	GetTCDriver
-006ae830	??$GetAllLeafThings@VCThingAICreature@@U?$CResultList@PAVCThingAICreature@@@@VCThingFilter_None@@@CThingSearchToolsMethods@@QAEXABVCThingFilter_None@@AAU?$CResultList@PAVCThingAICreature@@@@@Z	RELOCATION_MATCH	GetAllLeafThings
+006ae830	??$GetAllLeafThings@VCThingAICreature@@V?$list@PAVCThingAICreature@@V?$allocator@PAVCThingAICreature@@@std@@@std@@VCThingFilter_None@@@CThingSearchTools@@QBEXABVCThingFilter_None@@AAV?$list@PAVCThingAICreature@@V?$allocator@PAVCThingAICreature@@@std@@@std@@@Z	RELOCATION_MATCH	??$GetAllLeafThings@VCThingAICreature@@V?$list@PAVCThingAICreature@@V?$allocator@PAVCThingAICreature@@@std@@@std@@VCThingFilter_None@@@CThingSearchTools@@QBEXABVCThingFilter_None@@AAV?$list@PAVCThingAICreature@@V?$allocator@PAVCThingAICreature@@@std@@@std@@@Z
 006aecf0	?CullNullFollowers@CTCRegionFollower@@IAEXXZ	RELOCATION_MATCH	?CullNullFollowers@CTCRegionFollower@@IAEXXZ
 006aee40	?GetFollowers@CTCRegionFollower@@QAEXAAV?$vector@PAVCThing@@V?$allocator@PAVCThing@@@std@@@std@@@Z	RELOCATION_MATCH	?GetFollowers@CTCRegionFollower@@QAEXAAV?$vector@PAVCThing@@V?$allocator@PAVCThing@@@std@@@std@@@Z
 006af060	?GetClassTypeName@CTCRegionFollower@@UBE?AVCCharString@@XZ	RELOCATION_MATCH	?GetClassTypeName@CTCRegionFollower@@UBE?AVCCharString@@XZ
@@ -19887,7 +19887,7 @@ address	symbol	status	leaf_given
 00ab33e0	?_M_insert_overflow@?$vector@V?$CCountedPointer@VC3DAnimFileSequenceChunk@@@@V?$allocator@V?$CCountedPointer@VC3DAnimFileSequenceChunk@@@@@std@@@std@@IAEXPAV?$CCountedPointer@VC3DAnimFileSequenceChunk@@@@ABV3@ABU__false_type@2@I_N@Z	RELOCATION_MATCH	?_M_insert_overflow@?$vector@V?$CCountedPointer@VC3DAnimFileSequenceChunk@@@@V?$allocator@
 00ab34c0	??1CBoneInfo@C3DAnimationBuilder@@QAE@XZ	RELOCATION_MATCH	??1CEntityBindingRecord_00ab34c0
 00ab3520	??0CNamedRecord_00ab3520@@QAE@XZ	RELOCATION_MATCH	??0CNamedRecord_00ab3520@
-00ab3550	?C3DAnimationBuilder_CompositeScalarDeletingDestructor@@YIPAXPAXHI@Z	RELOCATION_MATCH	`scalar_deleting_destructor'
+00ab3550	??_GC3DAnimationBuilder@@UAEPAXI@Z	RELOCATION_MATCH	??_GC3DAnimationBuilder@@UAEPAXI@Z
 00ab36b0	?Reset@CCountedPointer_00ab3640@@QAEXPAX@Z	RELOCATION_MATCH	Reset
 00ab37f0	??0CVertexStreamFormat@@QAE@XZ	RELOCATION_MATCH	??0CVertexStreamFormat@
 00ab3b10	??0CVertexShaderInput@@QAE@XZ	RELOCATION_MATCH	??0CVertexShaderInput@
@@ -35998,3 +35998,4 @@ address	symbol	status	leaf_given
 00af1e50	?erase@?$vector@VCParticleEmitterInfo@NParticleEngine@@V?$allocator@VCParticleEmitterInfo@NParticleEngine@@@std@@@std@@QAEPAVCParticleEmitterInfo@NParticleEngine@@PAV34@0@Z	RELOCATION_MATCH	?erase@?$vector@VCParticleEmitterInfo@NParticleEngine@@V?$allocator@VCParticleEmitterInfo@NParticleEngine@@@std@@@std@@QAEPAVCParticleEmitterInfo@NParticleEngine@@PAV34@0@Z
 00af1fd0	?clear@?$vector@VCParticleEmitterInfo@NParticleEngine@@V?$allocator@VCParticleEmitterInfo@NParticleEngine@@@std@@@std@@QAEXXZ	RELOCATION_MATCH	?clear@?$vector@VCParticleEmitterInfo@NParticleEngine@@V?$allocator@VCParticleEmitterInfo@NParticleEngine@@@std@@@std@@QAEXXZ
 007fc710	?InitTentaclesAndHead@CTCKraken@@AAEXXZ	RELOCATION_MATCH	?InitTentaclesAndHead@CTCKraken@@AAEXXZ
+009415b0	?Cleanup@CAIStateGroup_KidPlayHopscotch@@UAEXXZ	RELOCATION_MATCH	?Cleanup@CAIStateGroup_KidPlayHopscotch@@UAEXXZ

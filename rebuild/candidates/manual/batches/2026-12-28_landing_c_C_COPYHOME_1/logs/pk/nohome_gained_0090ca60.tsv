@@ -1,0 +1,14 @@
+??$?RVCMessageEvent@@@?$CFilter_Bind2@VCMessageEventFilter_IsOfType@@VCMessageEventFilter_IsOriginatedByThing@@@@QBE_NABVCMessageEvent@@@Z
+??$GFFilter_Bind2@VCMessageEventFilter_IsOfType@@VCMessageEventFilter_IsOriginatedByThing@@@@YI?AV?$CFilter_Bind2@VCMessageEventFilter_IsOfType@@VCMessageEventFilter_IsOriginatedByThing@@@@ABVCMessageEventFilter_IsOfType@@ABVCMessageEventFilter_IsOriginatedByThing@@@Z
+??$GetTC@VCTCGossip@@@CThing@@QAE_NPAPAVCTCGossip@@@Z
+??0?$CFilter_Bind2@VCMessageEventFilter_IsOfType@@VCMessageEventFilter_IsOriginatedByThing@@@@QAE@ABVCMessageEventFilter_IsOfType@@ABVCMessageEventFilter_IsOriginatedByThing@@@Z
+??0?$_List_iterator@VCMessageEvent@@U?$_Const_traits@VCMessageEvent@@@std@@@std@@QAE@PAU_List_node_base@1@@Z
+??0CMessageEventFilter_IsOfType@@QAE@W4EMessageEventType@@@Z
+??D?$_List_iterator@VCMessageEvent@@U?$_Const_traits@VCMessageEvent@@@std@@@std@@QBEABVCMessageEvent@@XZ
+??E?$_List_iterator@VCMessageEvent@@U?$_Const_traits@VCMessageEvent@@@std@@@std@@QAEAAU01@XZ
+?GetCreature@CAIBrain@@QBEAAVCThingAICreature@@XZ
+?GetCreature@CAIStateGroupBase@@IBEAAVCThingAICreature@@XZ
+?GetMessageEventManager@CWorld@@QAEAAVCMessageEventManager@@XZ
+?StatGetInterfaceType@CTCGossip@@SI?AW4ETCInterfaceType@@XZ
+?begin@?$list@VCMessageEvent@@V?$allocator@VCMessageEvent@@@std@@@std@@QBE?AU?$_List_iterator@VCMessageEvent@@U?$_Const_traits@VCMessageEvent@@@std@@@2@XZ
+?end@?$list@VCMessageEvent@@V?$allocator@VCMessageEvent@@@std@@@std@@QBE?AU?$_List_iterator@VCMessageEvent@@U?$_Const_traits@VCMessageEvent@@@std@@@2@XZ

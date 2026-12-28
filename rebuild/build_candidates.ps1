@@ -1571,10 +1571,10 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00414ef0'
-        Module = 'CCombatWheel'
+        Module = 'CArray<CCharString>'
         Source = '00/41/CCombatWheel_ResetRings_00414ef0.cpp'
         TestSource = '00/41/CCombatWheel_ResetRings_00414ef0_test.cpp'
-        PassPattern = 'CCombatWheel_00414ef0_TEST PASS'
+        PassPattern = '00414ef0_TEST PASS'
     }
     [pscustomobject]@{
         Address = '00433040'
@@ -49379,7 +49379,7 @@ $catalog = @(
         Module = 'CAIStateGroup_BanditGossip'
         Source = '00/90/CAIStateGroupBanditGossip_OnReplace_0090e590.cpp'
         TestSource = '00/90/CAIStateGroupBanditGossip_OnReplace_0090e590_test.cpp'
-        PassPattern = 'BANDITGOSSIP_ONREPLACE_OK'
+        PassPattern = '0090e590_TEST PASS'
     }
     [pscustomobject]@{
         Address = '0092eca0'
@@ -91761,7 +91761,7 @@ $catalog = @(
         Module = 'C3DAnimationBuilder'
         Source = '00/ab/C3DAnimationBuilder_scalardeletingdestructor_00ab3550.cpp'
         TestSource = '00/ab/C3DAnimationBuilder_scalardeletingdestructor_00ab3550_test.cpp'
-        PassPattern = 'PASS_00ab3550'
+        PassPattern = '00ab3550_TEST PASS'
     }
     [pscustomobject]@{
         Address = '00615220'
@@ -394675,7 +394675,7 @@ $catalog = @(
         Module = 'CTCTargetingPlayer'
         Source = '00/80/CTCTargetingPlayer_UpdateTargetList_00804020.cpp'
         TestSource = '00/80/CTCTargetingPlayer_UpdateTargetList_00804020_test.cpp'
-        CompilerFlags = '/O2 /Oy /W3 /d2inlT68'
+        CompilerFlags = '/O2 /Oy /W3'
         PassPattern = '00804020_TEST PASS'
     }
     [pscustomobject]@{

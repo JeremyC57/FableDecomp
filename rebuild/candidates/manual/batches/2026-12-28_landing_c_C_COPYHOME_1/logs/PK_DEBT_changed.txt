@@ -1,0 +1,3 @@
+00804020 no-home debt copy changed: ??$?RVCTargetPoint@NPlayerTargeting@@@?$CFilter_Bind2@VCThingFilter_IsInFOV@@V?$unary_negate@VCThingFilter_IsTargetableBehind@?A0xf80a4e1d@@@std@@@@QBE_NABVCTargetPoint@NPlayerTargeting@@@Z
+00804020 no-home debt copy changed: ??$?RVCTargetPoint@NPlayerTargeting@@@?$CFilter_Bind2@VCThingFilter_IsInFOV@@VCTargetPointFilter_IsStealableStockItem@?A0xf80a4e1d@@@@QBE_NABVCTargetPoint@NPlayerTargeting@@@Z
+00804020 no-home debt copy changed: ??$?RVCTargetPoint@NPlayerTargeting@@@?$CFilter_Bind3@VCThingFilter_IsInFOV@@VCTargetPointFilter_FurtherFromPosThan@?A0xf80a4e1d@@V?$unary_negate@VCTargetPointFilter_IsLockedTarget@?A0xf80a4e1d@@@std@@@@QBE_NABVCTargetPoint@NPlayerTargeting@@@Z

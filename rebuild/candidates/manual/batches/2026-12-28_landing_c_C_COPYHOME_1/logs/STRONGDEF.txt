@@ -1,0 +1,33 @@
+OUTSIDE	0x00414EF0 new self (pickany) v 0x00CE7670 (pickany): ??1?$CArray@VCCharString@@@@QAE@XZ [comdat_cmp DIFFERENT from the home; IDENTICAL to 0x00CE7670's own copy at HEAD: pre-existing, listed; unreferenced]
+SAME	0x00414EF0 new self (pickany) v 0x0049C920 (pickany): ??1?$CArray@VCCharString@@@@QAE@XZ [comdat_cmp IDENTICAL]
+SAME	0x00414EF0 new self (pickany) v 0x004A67D0 (pickany): ??1?$CArray@VCCharString@@@@QAE@XZ [comdat_cmp IDENTICAL]
+SAME	0x00414EF0 new self (pickany) v 0x004A6AB0 (pickany): ??1?$CArray@VCCharString@@@@QAE@XZ [comdat_cmp IDENTICAL]
+SAME	0x00414EF0 new self (pickany) v 0x004AE8A0 (pickany): ??1?$CArray@VCCharString@@@@QAE@XZ [comdat_cmp IDENTICAL]
+SAME	0x00414EF0 new self (pickany) v 0x004AE8D0 (pickany): ??1?$CArray@VCCharString@@@@QAE@XZ [comdat_cmp IDENTICAL]
+SAME	0x00414EF0 new self (pickany) v 0x004B2510 (pickany): ??1?$CArray@VCCharString@@@@QAE@XZ [comdat_cmp IDENTICAL]
+SAME	0x00414EF0 new self (pickany) v 0x004B3CE0 (pickany): ??1?$CArray@VCCharString@@@@QAE@XZ [comdat_cmp IDENTICAL]
+SAME	0x00414EF0 new self (pickany) v 0x004B4260 (pickany): ??1?$CArray@VCCharString@@@@QAE@XZ [comdat_cmp IDENTICAL]
+SAME	0x00414EF0 new self (pickany) v 0x004B4A10 (pickany): ??1?$CArray@VCCharString@@@@QAE@XZ [comdat_cmp IDENTICAL]
+SAME	0x00414EF0 new self (pickany) v 0x004B5500 (pickany): ??1?$CArray@VCCharString@@@@QAE@XZ [comdat_cmp IDENTICAL]
+SAME	0x00414EF0 new self (pickany) v 0x009C85A0 (pickany): ??1?$CArray@VCCharString@@@@QAE@XZ [comdat_cmp IDENTICAL]
+SAME	0x00414EF0 new self (pickany) v 0x009C87C0 (pickany): ??1?$CArray@VCCharString@@@@QAE@XZ [comdat_cmp IDENTICAL]
+SAME	0x00414EF0 new self (pickany) v 0x009CB730 (pickany): ??1?$CArray@VCCharString@@@@QAE@XZ [comdat_cmp IDENTICAL]
+SAME	0x00414EF0 new self (pickany) v 0x009CB840 (pickany): ??1?$CArray@VCCharString@@@@QAE@XZ [comdat_cmp IDENTICAL]
+SAME	0x00414EF0 new self (pickany) v 0x009CD480 (pickany): ??1?$CArray@VCCharString@@@@QAE@XZ [comdat_cmp IDENTICAL]
+SAME	0x00414EF0 new self (pickany) v 0x009CD620 (pickany): ??1?$CArray@VCCharString@@@@QAE@XZ [comdat_cmp IDENTICAL]
+SAME	0x00414EF0 new self (pickany) v 0x009CE180 (pickany): ??1?$CArray@VCCharString@@@@QAE@XZ [comdat_cmp IDENTICAL]
+SAME	0x00414EF0 new self (pickany) v 0x009D3FB0 (pickany): ??1?$CArray@VCCharString@@@@QAE@XZ [comdat_cmp IDENTICAL]
+SAME	0x00414EF0 new self (pickany) v 0x009D47A0 (pickany): ??1?$CArray@VCCharString@@@@QAE@XZ [comdat_cmp IDENTICAL]
+SAME	0x00414EF0 new self (pickany) v 0x00A50510 (pickany): ??1?$CArray@VCCharString@@@@QAE@XZ [comdat_cmp IDENTICAL]
+SAME	0x00414EF0 new self (pickany) v 0x00A62120 (pickany): ??1?$CArray@VCCharString@@@@QAE@XZ [comdat_cmp IDENTICAL]
+SAME	0x00414EF0 new self (pickany) v 0x00A628B0 (pickany): ??1?$CArray@VCCharString@@@@QAE@XZ [comdat_cmp IDENTICAL]
+SAME	0x00414EF0 new self (pickany) v 0x00A628D0 (pickany): ??1?$CArray@VCCharString@@@@QAE@XZ [comdat_cmp IDENTICAL]
+SAME	0x00414EF0 new self (pickany) v 0x00A8B990 (pickany): ??1?$CArray@VCCharString@@@@QAE@XZ [comdat_cmp IDENTICAL]
+SAME	0x00414EF0 new self (pickany) v 0x0121A040 (pickany): ??1?$CArray@VCCharString@@@@QAE@XZ [comdat_cmp IDENTICAL]
+SAME	0x00414EF0 new self (pickany) v 0x012289B0 (pickany): ??1?$CArray@VCCharString@@@@QAE@XZ [comdat_cmp IDENTICAL]
+SAME	0x006AE830 new self (pickany) v 0x006AC140 (pickany): ??$GetAllLeafThings@VCThingAICreature@@V?$list@PAVCThingAICreature@@V?$allocator@PAVCThingAICreature@@@std@@@s [comdat_cmp IDENTICAL]
+HEAD	0041e6d3 (strong) v 0x0042AF9E (pickany): ??$GetSubDef@VCObjectAugmentationsDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCObjectAugmentationsDef@@@@@
+HEAD	0041e6d3 (strong) v 0x0042B1A6 (strong): ??$GetSubDef@VCWeaponDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCWeaponDef@@@@@Z
+HEAD	0041e6d3 (pickany) v 0x00428B10 (strong): ?DeleteData@?$CCountedPointer@VCComponent@NUISystem@@@@SIXPAX@Z
+HEAD	00804020 (pickany) v 0x006A7150 (strong): ??0CThingFilter_IsInFOV@@QAE@ABVC3DVector@@0MM_N@Z
+HEAD	00804020 (strong) v 0x008025D0 (strong): ?GetFOVToBeInToBeTargetable@CTCTargetingPlayer@@IBEMXZ

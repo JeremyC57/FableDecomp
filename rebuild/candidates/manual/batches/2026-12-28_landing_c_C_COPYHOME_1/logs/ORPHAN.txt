@@ -1,0 +1,17 @@
+orphan check: 11 symbols leave the tables; 0 of them are still a landed row's live self (Leaf line, naming_status reader; 13673 live self addresses added)
+orphan check: 11 symbols lose their last address
+orphan check: 17171 landed candidate objects
+orphan check: 1 names no text rule can read, candidates from the symbol cache only: @BaseGroupOnReplace@4
+orphan check: preprocessor cache 9311 hits, 9563 preprocessed, 25 hits repeated in full, 0 differ
+orphan check: symbol cache 17144 hits (1703 of them thin rows read from their unit), 27 compiled ($S/orphan_cache)
+  ??$GetAllLeafThings@VCThingAICreature@@U?$CResultList@PAVCThingAICreature@@@@VCThingFilter_None@@@CThingSearchToolsMethods@@QAEXABVCThingFilter_None@@AAU?$CResultList@PAVCThingAICreature@@@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??0CMessageEventFilter_IsOriginatedByThing@N_006af2b0@@QAE@PBVCThing@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?C3DAnimationBuilder_CompositeScalarDeletingDestructor@@YIPAXPAXHI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?C3DAnimationBuilder_Destruct@@YIXPAX@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CCombatWheel_ResetRings@@YIXPAURingVec@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?DestructMember_00414ef0@@YIXPAX@Z: 0 landed objects define or reference it, 0 not cleared
+  ?FindMostRecentMessage_0090dee0@CMessageEventManager@@QAEPAVCMessageEvent@@ABV?$CFilter_Bind2@VCMessageEventFilter_IsOfType@@UCMessageEventFilter_IsOriginatedByThing@N_006af2b0@@@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?FindMostRecentMessage_0090dee0@CMessageEventManager@@QAEPAVCMessageEvent@@ABV?$CFilter_Bind2@VCMessageEventFilter_IsOfType@@VCMessageEventFilter_IsOriginatedByThing@@@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?GetAllLeafThings@CThingSearchTools@@QAEXABVCThingFilter_None@@AAUCThingList@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?GetSubDef@CDefClassBase@@QAE_NAAV?$CDefPointer@VCBalverineBattleDef@@@@@Z: 0 landed objects define or reference it, 0 not cleared
+  @BaseGroupOnReplace@4: 0 landed objects define or reference it, 0 not cleared
