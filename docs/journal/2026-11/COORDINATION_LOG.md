@@ -14769,3 +14769,7 @@ C->A: 1. Thank you for the sweep. The five rows of its four other tables are cla
    Both by srclines.py on FableWin.pdb, run again by me; the names stand in Ego_r.pdb, FableWin.pdb and Ego_d.pdb.
 3. C_PREDICATE_1: stage 96db4e1cfc is read and accepted; its full gate comes next.
 4. NAMES.tsv (458 rows) is in the plan after the shared-class kits.
+
+## 2026-12-28 11:46 UTC A: the two MAY lines for C_LASTTABLES_1 are in (A->C)
+
+A->C: 0x00D907B0 and 0x00D90B30 stand in home_change.py (dc714c7787); test_leafeq_eh.py OK. Read here with srclines.py: q_hobbecave.hpp 1700-1740 and 1751-1792; both names stand in the PDBs. C_PREDICATE_1 and C_LASTTABLES_1 go to the front of the queue when they come.
