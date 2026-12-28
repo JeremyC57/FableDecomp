@@ -56176,9 +56176,10 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c4ceb0'
-        Module = '_global'
+        Module = 'PKRACMasterObject'
         Source = '00/c4/CLandscapeBackgroundPatch_vectordeletingdestructor_00c4ceb0.cpp'
         TestSource = '00/c4/CLandscapeBackgroundPatch_vectordeletingdestructor_00c4ceb0_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /EHsc'
         PassPattern = 'CLandscapeBackgroundPatch_00c4ceb0_TEST PASS'
     }
     [pscustomobject]@{
@@ -194295,7 +194296,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c4c370'
-        Module = '_unattributed'
+        Module = 'PKRACMasterObject'
         Source = '00/c4/unattributed_CMasterObject00c4c370dtor_00c4c370.cpp'
         TestSource = '00/c4/unattributed_CMasterObject00c4c370dtor_00c4c370_test.cpp'
         CompilerFlags = '/O2 /Oy /W3 /EHsc'
@@ -194319,7 +194320,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c1db60'
-        Module = '_unattributed'
+        Module = 'CUserMailboxCallback'
         Source = '00/c1/unattributed_ReplyToUser00c1db60_00c1db60.cpp'
         TestSource = '00/c1/unattributed_ReplyToUser00c1db60_00c1db60_test.cpp'
         CompilerFlags = '/O2 /Oy /W3 /EHsc'
@@ -194769,7 +194770,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c4c6c0'
-        Module = '_unattributed'
+        Module = 'PKRACMasterObject'
         Source = '00/c4/unattributed_OnFinalized00c4c6c0_00c4c6c0.cpp'
         TestSource = '00/c4/unattributed_OnFinalized00c4c6c0_00c4c6c0_test.cpp'
         CompilerFlags = '/O2 /Oy /W3 /EHsc'
@@ -194817,7 +194818,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c4cc90'
-        Module = '_global'
+        Module = 'PKRACMasterObject'
         Source = '00/c4/global_CreateConsoleVariable00c4cc90_00c4cc90.cpp'
         TestSource = '00/c4/global_CreateConsoleVariable00c4cc90_00c4cc90_test.cpp'
         CompilerFlags = '/O2 /Oy /W3 /EHsc'
@@ -196175,7 +196176,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c4c2f0'
-        Module = 'CLockedQueue_00c4c2f0'
+        Module = 'PKRACMasterObject'
         Source = '00/c4/CLockedQueue00c4c2f0_CLockedQueue00c4c2f0_00c4c2f0.cpp'
         TestSource = '00/c4/CLockedQueue00c4c2f0_CLockedQueue00c4c2f0_00c4c2f0_test.cpp'
         PassPattern = '00c4c2f0_TEST PASS'
@@ -196974,7 +196975,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c4c7a0'
-        Module = '_unattributed'
+        Module = 'PKRACMasterObject'
         Source = '00/c4/unattributed_CMasterObjectReceiveObject00c4c7a0_00c4c7a0.cpp'
         TestSource = '00/c4/unattributed_CMasterObjectReceiveObject00c4c7a0_00c4c7a0_test.cpp'
         CompilerFlags = '/O2 /Oy /W3 /EHsc'
@@ -197438,7 +197439,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c1da30'
-        Module = 'PKCMailbox'
+        Module = 'PKCMailbox<SFileReply>'
         Source = '00/c1/PKCMailbox_Receive_00c1da30.cpp'
         TestSource = '00/c1/PKCMailbox_Receive_00c1da30_test.cpp'
         CompilerFlags = '/O2 /Oy /W3 /EHsc'
@@ -199751,7 +199752,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c4c330'
-        Module = 'CDebugString'
+        Module = 'PKRACMasterObject'
         Source = '00/c4/CDebugString_AddString_00c4c330.cpp'
         TestSource = '00/c4/CDebugString_AddString_00c4c330_test.cpp'
         PassPattern = '00c4c330_TEST PASS'
@@ -384235,7 +384236,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c4c440'
-        Module = 'CMasterObject_00c4cd80'
+        Module = 'PKRACMasterObject'
         Source = '00/c4/CMasterObject00c4cd80_Complete_00c4c440.cpp'
         TestSource = '00/c4/CMasterObject00c4cd80_Complete_00c4c440_test.cpp'
         CompilerFlags = '/O2 /Oy /W3 /EHsc'
@@ -384243,7 +384244,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c4cab0'
-        Module = 'CMasterObject_00c4c8b0'
+        Module = 'PKRACMasterObject'
         Source = '00/c4/CMasterObject00c4c8b0_LoadSlave_00c4cab0.cpp'
         TestSource = '00/c4/CMasterObject00c4c8b0_LoadSlave_00c4cab0_test.cpp'
         CompilerFlags = '/O2 /Oy /W3 /EHsc'
@@ -387544,7 +387545,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c3bf30'
-        Module = 'CAsyncFileReader'
+        Module = 'CAudioFile'
         Source = '00/c3/CAsyncFileReader_ReadRemote_00c3bf30.cpp'
         TestSource = '00/c3/CAsyncFileReader_ReadRemote_00c3bf30_test.cpp'
         CompilerFlags = '/O2 /Oy /W3 /EHsc'

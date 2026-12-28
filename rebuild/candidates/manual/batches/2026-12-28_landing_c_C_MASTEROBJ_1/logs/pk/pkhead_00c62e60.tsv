@@ -1,0 +1,6 @@
+# leaf ?ReplyToUser@PKRASlaveCallback@@UAEX_NPAX@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	8	-	n	n	?Init@CString@@QAEXXZ
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	??0PKRASlaveCallback@@QAE@XZ
+EQ	EQ	00c08880	b	pickany	11	11	n	n	??0CString@@QAE@XZ
+NOADDR	NOADDR	-	-	static	8	-	n	n	$L479
+NOADDR	NOADDR	-	-	static	10	-	y	y	__ehhandler$?ReplyToUser@PKRASlaveCallback@@UAEX_NPAX@Z

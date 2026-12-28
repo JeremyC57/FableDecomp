@@ -1,0 +1,9 @@
+00c1b6b0.obj ??_7PKCDefaultFileManager@@6B@ retail 012b30e4 slots 2 OK notes 0
+  BOUND 012b30e4 from the landed bindings; stored by the instruction at 00c1a251, 00c1ac6b
+  1 OK 00c1b6b0 ??_EPKCDefaultFileManager@@UAEPAXI@Z ??_G by name
+  END next table 012b30ec starts here, stored by the instruction at 00c1ac82
+00c1b6b0.obj ??_7PKCFileManager@@6B@ retail 012b2fb8 slots 2 OK notes 0
+  BOUND 012b2fb8 from the landed bindings; stored by the instruction at 00c19f60, 00c19f78, 00c1a352
+  1 OK 00c19f70 ??_EPKCFileManager@@UAEPAXI@Z ??_G by name
+  END next table 012b2fc0 starts here, stored by the instruction at 00c1ae12
+GATE2 OK

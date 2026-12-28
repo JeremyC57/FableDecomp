@@ -1,0 +1,16 @@
+HEAD	00c1ac40 (pickany) v 0x00C1B6D0 (strong): ??0CRequestQueue@@QAE@J@Z
+HEAD	00c1ac40 (pickany) v 0x01212420 (strong): ??0CRequestQueue@@QAE@J@Z
+HEAD	00c32060 (pickany) v 0x00C1DF50 (strong): ??0CReplyMailbox@@QAE@XZ
+HEAD	0121238e (pickany) v 0x00C1B6D0 (strong): ??0CRequestQueue@@QAE@J@Z
+HEAD	0121238e (pickany) v 0x01212420 (strong): ??0CRequestQueue@@QAE@J@Z
+HEAD	01212396 (pickany) v 0x00C1B6D0 (strong): ??0CRequestQueue@@QAE@J@Z
+HEAD	01212396 (pickany) v 0x01212420 (strong): ??0CRequestQueue@@QAE@J@Z
+HEAD	012123a1 (pickany) v 0x00C1B6D0 (strong): ??0CRequestQueue@@QAE@J@Z
+HEAD	012123a1 (pickany) v 0x01212420 (strong): ??0CRequestQueue@@QAE@J@Z
+HEAD	012123a9 (pickany) v 0x00C1B6D0 (strong): ??0CRequestQueue@@QAE@J@Z
+HEAD	012123a9 (pickany) v 0x01212420 (strong): ??0CRequestQueue@@QAE@J@Z
+HEAD	012123b4 (pickany) v 0x00C1B6D0 (strong): ??0CRequestQueue@@QAE@J@Z
+HEAD	012123b4 (pickany) v 0x01212420 (strong): ??0CRequestQueue@@QAE@J@Z
+HEAD	012123bf (pickany) v 0x00C1B6D0 (strong): ??0CRequestQueue@@QAE@J@Z
+HEAD	012123bf (pickany) v 0x01212420 (strong): ??0CRequestQueue@@QAE@J@Z
+HEAD	012141c0 (pickany) v 0x00C1DF50 (strong): ??0CReplyMailbox@@QAE@XZ

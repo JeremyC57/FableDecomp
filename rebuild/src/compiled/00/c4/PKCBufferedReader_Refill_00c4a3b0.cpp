@@ -11,14 +11,16 @@
 // stale ?Refill@CBufferedReader_00c4aa40@@ and ?helperB@@YIXPAX@Z for this address). The catalog's "PrimeBuffer" is a guess.
 // Slot owners (+4): 0xFF idle (no read pending), 0xFE claimed and waiting for a read, else the index of the first slot of the run whose read
 // will fill it (the cookie handed to ReadRemote is that byte's address; the completion handler returns the slots).
-// Callees: GetAvailableReadSize 0x00C4A1A0 (landed), CAsyncFileReader::ReadRemote 0x00C3BF30 (landed; the reader is the
-// IUserCallback), the libpk trace (CString builders 0x00C0DEC0 / 0x00C0DF00, ~CString 0x00C0BA40, the assert hook
+// Callees: GetAvailableReadSize 0x00C4A1A0, CAudioFile::ReadRemote 0x00C3BF30 (this reader is its IUserCallback), the libpk trace (CString builders 0x00C0DEC0 / 0x00C0DF00, ~CString 0x00C0BA40, the assert hook
 // 0x0143BB2C, CDebugBreak 0x00C16750) through engine/CString.h.
 #define FABLE_RETAIL_CSTRING_BUILDERS
 #define FABLE_RETAIL_CSTRING_ALLOCCOPY
 #define FABLE_RETAIL_CSTRING_DEFAULT_CTOR
 #include <stdlib.h>
 #include "engine/CString.h"
+#define FABLE_RETAIL_CAUDIOFILE_READREMOTE
+#include "libpk/CAudioFile.h"
+#include "libpk/IUserCallback.h"
 
 // libpk's trace macro: "<file>(<line>) : <text>\n" through the assertion hook, then the debugger break (as chunk 871's
 // CopyOutOfBuffers 0x00C4B640).
@@ -33,16 +35,6 @@
         CDebugBreak(); \
     }
 
-struct IUserCallback;
-class CAsyncFileReader {
-public:
-    bool ReadRemote(unsigned long offset, unsigned long size, void* dest, unsigned long flags, IUserCallback* callback);   // 0x00C3BF30
-};
-
-struct IUserCallback {
-    virtual void v00();
-};
-
 class PKCBufferedReader : public IUserCallback {        // vtable 0x012B8458, 0x70 bytes
 public:
     unsigned char*      m_slotOwners;                   // +0x04 (0xFF idle, 0xFE claimed, else the run's first slot)
@@ -50,7 +42,7 @@ public:
     unsigned long       m_0c;                           // +0x0c
     unsigned long       m_lookBehind;                   // +0x10
     unsigned long       m_slotCount;                    // +0x14
-    CAsyncFileReader*   m_pSource;                      // +0x18
+    CAudioFile*         m_pSource;                      // +0x18
     unsigned char*      m_pBufferMemory;                // +0x1c
     unsigned long       m_size;                         // +0x20
     unsigned long       m_firstBlock;                   // +0x24

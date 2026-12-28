@@ -1,0 +1,5 @@
+# leaf ?ReceiveObject@CMasterObject_00c4c7a0@@QAEX_N@Z  source_a=yes  
+EQ	EQ	00c08880	b	pickany	11	11	n	n	??0CString@@QAE@XZ
+NOADDR	NOADDR	-	-	static	8	-	n	n	$L379
+NOADDR	NOADDR	-	-	static	8	-	n	n	$L380
+NOADDR	NOADDR	-	-	static	10	-	y	y	__ehhandler$?ReceiveObject@CMasterObject_00c4c7a0@@QAEX_N@Z
