@@ -1,6 +1,6 @@
 # C_QUADRICS_2: the functions of the quadric mesh optimiser are defined once each
 
-Account C link-first kit, @@NALL@@ rows, two shared headers, three names. It is the old resting kit C_QUADRICS_2 (built from B's hand-over), refreshed on the present tree: the drafts were compiled again, every row has its name line, and the last rows with classes of their own moved to the shared headers.
+Account C link-first kit, 26 rows, two shared headers, three names. It is the old resting kit C_QUADRICS_2 (built from B's hand-over), refreshed on the present tree: the drafts were compiled again, every row has its name line, and the last rows with classes of their own moved to the shared headers.
 
 **On top.**
 
@@ -54,6 +54,7 @@ Fable.exe has these functions in one object file, lib_3d_quadric_optimiser_inter
 | engine/COptimisedPrimitive.h | FABLE_RETAIL_QUADRIC_COPTIMISEDPRIMITIVE_REMAININGVERTICES | the declaration of `GetRemainingVertices` 0x00AC8840, private |
 | engine/COptimisedPrimitive.h | FABLE_RETAIL_QUADRIC_COPTIMISEDPRIMITIVE_UPDATECONTRACTIONS | the declaration of `UpdateContractions` 0x00AC96E0, private |
 
+- **noinline.** At HEAD the files of six of these rows (0x00AC7750 0x00AC8A60 0x00AC8C80 0x00AC92C0 0x00AC96E0 0x00ACA5F0) mark functions with `__declspec(noinline)`. One mark is left, on `CQuadric::operator+=` in unit 1, named in an Inline-budget line: 0x00AC92C0 calls it at 0x00AC936B and 0x00AC938C, and without the mark it has 1,369 bytes for 1,045. No other function of the unit needs one.
 - **Compiler flags.** All rows of a unit have the unit's flags (CATALOG_EDITS.tsv). 0x00AC7CB0, 0x00AC8C80 and 0x00AC9A60 get /Gr like 0x00ACA830 (0x00AC7200 has it); 0x00ACCBF0 loses /Gr like 0x00AC92C0. The bytes of 0x00AC7CB0, 0x00AC9A60 and 0x00ACCBF0 are the same with both; 0x00AC8C80 was not compiled without /Gr in the unit.
 
 **Inline functions,** by the line table of FableWin.pdb (coordinator/srclines.py), all in lib_3d_quadric_optimiser_internals.hpp: the constructor of COptimisedVertex::CGroup, line 86; `CIndexList::Empty`, line 49 (0x034C86B0); `CIndexList::GetSize`, line 50 (0x034C4D70).
@@ -113,34 +114,35 @@ For every copy that differed at HEAD (19, in nine rows): each name has one home 
 
 ## Proof
 
-- **Bytes.** All @@NALL@@ rows equal Fable.exe over their whole length, and every call and data reference goes to the address it has in Fable.exe.
-- **Tables.** @@TABLES@@
-- **Copies that the rows use.** @@COPIES@@
-- **Copies outside the kit (step 6b).** @@OUTSIDE@@
-- **Selection change (step 7d).** @@SELG@@
-- **Step 7b (owner link).** @@STEP7B@@
-- **Tests.** @@TESTS@@
-- **Rows that include the headers (--headers).** @@INCL@@
-- **Call targets (step 4c).** @@CALLS@@
-- **Things (ROWDATA).** @@ROWDATA@@
-- **Local models.** @@LOCALS@@
+- **Bytes.** All 26 rows equal Fable.exe over their whole length, and every call and data reference goes to the address it has in Fable.exe.
+- **Tables.** 0 objects of the kit hold class tables. Every slot and every length agrees with Fable.exe (vtgate2.py, vtown.py), and slot 0 of each table was read apart (slot0.py).
+- **Copies that the rows use.** usedcopies.py: 0 used copies and 0 unused copies differ from their home. The 26 built objects were read once more with homes.py: no copy differs.
+- **Copies outside the kit (step 6b).** 0 clashes, 0 copies that differ.
+- **Selection change (step 7d).** 1 homes, 0x00AD4C40, go from strong to pick-any. 1 stand in HOME_CHANGE.tsv and on the MAY list of home_change.py (0x00AD4C40). No other home changes.
+- **Step 7b (owner link).** No unresolved name and no double definition is gained.
+- **Tests.** 26 rows have a test and pass it with the text of the kit (kit_tests.log).
+- **Rows that include the headers (--headers).** 66 landed rows outside the kit include one of the 2 changed headers. In none of them does the text after the preprocessor change (hdreq.py, the comparison of gate step 4b).
+- **Call targets (step 4c).** 302 references read, 0 to a wrong address or value. One callee, `DetectFoldOver` 0x00ACD900 in 0x00ACD960, has another name in its own row than in the call, as at HEAD (see "Open work").
+- **Things (ROWDATA).** 26 rows read, 56 things compared, 0 rows differ.
+- **Local models.** local_models.py: 26 sources, 0 new models. No row lays a local class over another object by a cast (viewcheck: 0).
 
-**Names closed.** @@MOVES@@
+**Names closed.** EXPECTED_MOVES.tsv has 3 addresses that got a name: 2 end as agree_descriptive, 1 end as agree_pdb.
 
-**NONAME lines** (calls to a name without a home, in the objects of the rows): @@NONAMEX@@
+**NONAME lines** (calls to a name without a home, in the objects of the rows): none.
 
-**Signature check** (pdb_sig_check.py): @@SIG@@
+**Signature check** (pdb_sig_check.py): 0 names with another signature than in the PDBs.
 
-**LEFT.tsv.** @@LEFTX@@
+**LEFT.tsv.** No line: the build proved all 26 rows that have a HEAD object.
 
 **Not checked.** The game was not run.
 
 ## Open work
 
 - **0x00AD4A70**, the destructor of CUniqueVertex: a strong function at HEAD, and the class records of both PDBs mark it as compiler-made with the same bit as the constructor. The same cure is due there; it is not part of this kit.
+- **0x00ACD900**, `DetectFoldOver`, is no row of this kit. Its landed row names the class without its namespace; the call in 0x00ACD960 has the name with the namespace, and reloc_bindings.tsv binds that to 0x00ACD900.
 - The two fitted or inferred places of 0x00AC7200 and 0x00AC8C80, and the five model tests.
 
 ## Landing
 
 - Queue subject: land: the quadric mesh optimiser's functions are defined once each, in two files
-- Body: @@NALL@@ rows. 16 rows of lib_3d_quadric_optimiser_internals.obj include the files of ComputeContraction 0x00AC92C0 and Initialise 0x00ACA830 instead of carrying second bodies of their neighbours. 19 copies with other bytes than their landed rows are gone, and the clash of 0x00AD4C40 with 0x00ACDB80 is cured. 0x00AC7FF0 gets its PDB name, 0x00AD04E0 and 0x00920F90 the instance that the only caller uses.
+- Body: 26 rows. 16 rows of lib_3d_quadric_optimiser_internals.obj include the files of ComputeContraction 0x00AC92C0 and Initialise 0x00ACA830 instead of carrying second bodies of their neighbours. 19 copies with other bytes than their landed rows are gone, and the clash of 0x00AD4C40 with 0x00ACDB80 is cured. 0x00AC7FF0 gets its PDB name, 0x00AD04E0 and 0x00920F90 the instance that the only caller uses.

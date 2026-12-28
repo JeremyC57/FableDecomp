@@ -1,0 +1,26 @@
+diff --git a/rebuild/src/compiled/00/82/CScriptedMapBrush_GetGameArea_0082e280.cpp b/rebuild/src/compiled/00/82/CScriptedMapBrush_GetGameArea_0082e280.cpp
+index 9cb6cbe..f1fa99b 100644
+--- a/rebuild/src/compiled/00/82/CScriptedMapBrush_GetGameArea_0082e280.cpp
++++ b/rebuild/src/compiled/00/82/CScriptedMapBrush_GetGameArea_0082e280.cpp
+@@ -1,2 +1,18 @@
+-struct C_0082e280 { char pad[0x38]; char sub; void* M(); };
+-void* C_0082e280::M(){ return &this->sub; }
+\ No newline at end of file
++// CScriptedMapBrush::GetGameArea() const -- the box of world cells that the brush covers
++// Leaf: ?GetGameArea@CScriptedMapBrush@@QBEABVC2DBoxI@@XZ
++// Retail: Fable.exe (TLC, VC7.1) @ 0x0082E280, 4 bytes, thiscall. No callees.
++// Name: all three PDBs (Ego_r.pdb, FableWin.pdb, Ego_d.pdb); scripted_map_brush.cpp 65-71. It stands between GetName 0x0082E250 (47-49) and GetGameHeight 0x0082E290 (75-89).
++// Callers: CMap::ApplyScriptedMapBrushUpdate 0x008203A0 (twice) and CMap::ApplyScriptedMapBrush 0x00820B80.
++#define FABLE_RETAIL_C2DBOXI
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_BASE_OBJECT
++#define FABLE_RETAIL_CSCRIPTEDMAPBRUSH
++#define FABLE_RETAIL_CSCRIPTEDMAPBRUSH_GETTERS
++#include "fable_string.h"
++#include "engine/C2DBoxI.h"
++#include "engine/CScriptedMapBrush.h"
++
++const C2DBoxI& CScriptedMapBrush::GetGameArea() const
++{
++    return GameArea;
++}

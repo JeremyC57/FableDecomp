@@ -1,0 +1,430 @@
+diff --git a/rebuild/src/compiled/00/4f/CMapBrushOwner004fe510_ApplyScriptedMapBrushByName_004fe510.cpp b/rebuild/src/compiled/00/4f/CMapBrushOwner004fe510_ApplyScriptedMapBrushByName_004fe510.cpp
+index f4d88e9..50e15aa 100644
+--- a/rebuild/src/compiled/00/4f/CMapBrushOwner004fe510_ApplyScriptedMapBrushByName_004fe510.cpp
++++ b/rebuild/src/compiled/00/4f/CMapBrushOwner004fe510_ApplyScriptedMapBrushByName_004fe510.cpp
+@@ -1,6 +1,6 @@
+ // CWorldMap::ApplyScriptedMapBrush(const CCharString& name, bool use_script_time) -- look up the map that holds the scripted map brush of this name and have that map apply it
+ // Leaf: ?ApplyScriptedMapBrush@CWorldMap@@QAEXABVCCharString@@_N@Z
+-// Retail: Fable.exe (TLC, VC7.1) function @ 0x004FE510, 54 bytes. Callees: std::map<CCharString, long>::find, the const one, 0x0042B467; CMap::ApplyScriptedMapBrush 0x00820B80.
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x004FE510, 54 bytes. Callees: std::_Rb_tree<CCharString, ..>::_M_find 0x0042B467 (the const std::map<CCharString, long>::find, 0x0042BEF2, is expanded); CMap::ApplyScriptedMapBrush 0x00820B80.
+ // Name: Ego_r.pdb and FableWin.pdb (world_map.cpp 1662-1678). The PDBs have two overloads; the one for a CScriptedMapBrush stands directly behind, 0x004FE550.
+ //   Was landed as CMapBrushOwner004fe510::ApplyScriptedMapBrushByName.
+ #define FABLE_RETAIL_MAP_CACHED_VOLUMES_PASS26
+diff --git a/rebuild/src/compiled/00/81/global_CopySElement1200819440_00819440.cpp b/rebuild/src/compiled/00/81/global_CopySElement1200819440_00819440.cpp
+index bcb32d9..89cc202 100644
+--- a/rebuild/src/compiled/00/81/global_CopySElement1200819440_00819440.cpp
++++ b/rebuild/src/compiled/00/81/global_CopySElement1200819440_00819440.cpp
+@@ -1,29 +1,13 @@
+-// SGI __copy<SElement12*> (random-access, 12-byte POD elements) -- counted forward copy, returns the advanced result
+-// Retail: Fable.exe (TLC, VC7.1) function @ 0x00819440, oracle length 74 bytes.
+-// Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane (Wine + DDK
+-//        13.10.4035 cl.exe); generated for a repeated body shape, see the batch README.
+-//
+-// Retail bytes:  sub edx,ecx ; (divide by 12) ; test eax,eax ; jle Z ; push ebx ; push esi ; mov edx,eax ; mov eax,[result] ; push edi ; L: (copy 12 bytes from [ecx] to [eax]) ; add ecx,0xc ; add eax,0xc ; dec edx ; jne L ; pop edi ; pop esi ; pop ebx ; ret 0Ch ; Z: mov eax,[result] ; ret 0Ch
+-// SGI-STL `__copy(first, last, result, random_access_iterator_tag, Distance*)` for 12-byte
+-// trivially-copyable elements: the signed element count is computed once (the compiler's
+-// reciprocal multiply for the division by 12), the loop copies one element per iteration
+-// (`*result = *first; ++first; ++result;`) and the advanced result is returned (the untouched
+-// result for an empty range). The TU is compiled with /Gr (all free functions __fastcall):
+-// first in ecx, last in edx, result + the two tag arguments on the stack (`ret 0Ch`). The
+-// manifest label (`_Copy_impl<...>`) is propagated from Dinkumware; the body is SGI's.
+-// One of 14 bodies of this shape.
+-struct SElement12 {
+-    unsigned char _body[0xc];
+-};
++// std::__copy(first, last, result, tag, distance) -- assign the pairs from first to last to the ones at result, return the end
++// Leaf: ??$__copy@PAU?$pair@KVCEntry@CSkeletalMorphs@@@std@@PAU12@H@std@@YIPAU?$pair@KVCEntry@CSkeletalMorphs@@@0@PAU10@00ABUrandom_access_iterator_tag@0@PAH@Z
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00819440, 74 bytes, fastcall, `ret 0Ch`. STLport 4.6 stl/_algobase.h.
++//   The element is that of CSkeletalMorphs::Morphs (12 bytes); the caller names it.
++// Caller: resize 0x0081D9F0, by way of the erase expanded in it.
++// Callees: none.
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_CDEFSTRINGTABLE
++#define FABLE_RETAIL_STLP_VECTOR_FILL_INSERT_DECL_ONLY
++#include "engine/CSkeletalMorphs.h"
+ 
+-struct SRandomAccessIteratorTag { SRandomAccessIteratorTag() { } };
+-
+-SElement12* __fastcall Copy_SElement12_00819440(SElement12* first, SElement12* last, SElement12* result, SRandomAccessIteratorTag category, long* distance)
+-{
+-    for (long n = last - first; n > 0; --n) {
+-        *result = *first;
+-        ++first;
+-        ++result;
+-    }
+-    return result;
+-}
+\ No newline at end of file
++template std::pair<unsigned long, CSkeletalMorphs::CEntry>* __fastcall std::__copy(std::pair<unsigned long, CSkeletalMorphs::CEntry>*, std::pair<unsigned long, CSkeletalMorphs::CEntry>*, std::pair<unsigned long, CSkeletalMorphs::CEntry>*, const std::random_access_iterator_tag&, int*);
+diff --git a/rebuild/src/compiled/00/82/CScriptedMapBrush_GetGameArea_0082e280.cpp b/rebuild/src/compiled/00/82/CScriptedMapBrush_GetGameArea_0082e280.cpp
+index 9cb6cbe..f1fa99b 100644
+--- a/rebuild/src/compiled/00/82/CScriptedMapBrush_GetGameArea_0082e280.cpp
++++ b/rebuild/src/compiled/00/82/CScriptedMapBrush_GetGameArea_0082e280.cpp
+@@ -1,2 +1,18 @@
+-struct C_0082e280 { char pad[0x38]; char sub; void* M(); };
+-void* C_0082e280::M(){ return &this->sub; }
+\ No newline at end of file
++// CScriptedMapBrush::GetGameArea() const -- the box of world cells that the brush covers
++// Leaf: ?GetGameArea@CScriptedMapBrush@@QBEABVC2DBoxI@@XZ
++// Retail: Fable.exe (TLC, VC7.1) @ 0x0082E280, 4 bytes, thiscall. No callees.
++// Name: all three PDBs (Ego_r.pdb, FableWin.pdb, Ego_d.pdb); scripted_map_brush.cpp 65-71. It stands between GetName 0x0082E250 (47-49) and GetGameHeight 0x0082E290 (75-89).
++// Callers: CMap::ApplyScriptedMapBrushUpdate 0x008203A0 (twice) and CMap::ApplyScriptedMapBrush 0x00820B80.
++#define FABLE_RETAIL_C2DBOXI
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_BASE_OBJECT
++#define FABLE_RETAIL_CSCRIPTEDMAPBRUSH
++#define FABLE_RETAIL_CSCRIPTEDMAPBRUSH_GETTERS
++#include "fable_string.h"
++#include "engine/C2DBoxI.h"
++#include "engine/CScriptedMapBrush.h"
++
++const C2DBoxI& CScriptedMapBrush::GetGameArea() const
++{
++    return GameArea;
++}
+diff --git a/rebuild/src/compiled/00/b9/global_UninitFillNCCountedPointer00b95fa0_00b95fa0.cpp b/rebuild/src/compiled/00/b9/global_UninitFillNCCountedPointer00b95fa0_00b95fa0.cpp
+index cbb95fd..39892f6 100644
+--- a/rebuild/src/compiled/00/b9/global_UninitFillNCCountedPointer00b95fa0_00b95fa0.cpp
++++ b/rebuild/src/compiled/00/b9/global_UninitFillNCCountedPointer00b95fa0_00b95fa0.cpp
+@@ -1,36 +1,22 @@
+-// _Uninit_fill_n<CCountedPointer*> -- placement-copy `count` counted pointers (object + count block, count incremented when present), return the advanced pointer
+-// Retail: Fable.exe (TLC, VC7.1) function @ 0x00B95FA0, oracle length 46 bytes.
+-// Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane (Wine + DDK
+-//        13.10.4035 cl.exe); generated for a repeated body shape, see the batch README.
+-//
+-// Retail bytes:  test edx,edx ; mov eax,ecx ; jbe E ; push esi ; mov esi,edx ; mov edx,[value] ; L: test eax,eax ; je S ; mov ecx,[edx] ; mov [eax],ecx ; mov ecx,[edx+4] ; test ecx,ecx ; mov [eax+4],ecx ; je S ; inc dword ptr [ecx] ; S: add eax,8 ; dec esi ; jne L ; pop esi ; E: ret 8
+-// Retail std::vector helper (Dinkumware `_Uninit_fill_n`, __fastcall: first in ecx, count in edx,
+-// value reference and the by-value allocator on the stack) for 8-byte counted-pointer
+-// elements: the copy constructor is inlined under the placement-new null test (object and
+-// count-block pointers copied, the block's count incremented when present); the advanced
+-// destination is returned. The manifest label names a {__int64, CCountedPointer} pair
+-// instantiation and is propagated; the bytes copy one 8-byte counted pointer. One of 14 bodies.
+-#include <new>
++// std::__uninitialized_fill_n(first, n, x, tag) -- copy-construct n counted pointers from x in raw memory, return the end
++// Leaf: ??$__uninitialized_fill_n@PAV?$CCountedPointer@VCEngineSceneGrid@@@@IV1@@std@@YIPAV?$CCountedPointer@VCEngineSceneGrid@@@@PAV1@IABV1@ABU__false_type@0@@Z
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00B95FA0, 46 bytes, fastcall, `ret 8`. STLport 4.6 stl/_uninitialized.h.
++//   The element is that of CEngineSceneMap::GridLevels, a CArray<CCountedPointer<CEngineSceneGrid> > at +0x18 (Ego_r.pdb); the callers name it.
++// Caller: _M_insert_overflow 0x00B97CB0.
++// Callees: none.
++#define FABLE_RETAIL_GROUP_REMAP_PASS29
++#define FABLE_RETAIL_STLP_UNINIT_COPY_FALSE_FASTCALL_PASS26
++#define FABLE_RETAIL_STLP_FILL_FASTCALL
++#define FABLE_RETAIL_STLP_PASS22_COPY_BACKWARD_FASTCALL
++#define FABLE_RETAIL_STLP_RANDOM_ACCESS_COPY_BACKWARD
++#define FABLE_RETAIL_STLP_VECTOR_ALLOCATE_COPY_ORIGINAL_SCOPE_PASS22
++#define FABLE_RETAIL_STLP_DESTROY_AUX_FASTCALL
++#define FABLE_RETAIL_STLP_VECTOR_C
++#define FABLE_RETAIL_CCOUNTEDPOINTER
++#define FABLE_RETAIL_CCOUNTEDPOINTER_RELEASEDATA
++#define FABLE_RETAIL_STLP_VECTOR
++#include "engine/CCountedPointer.h"
++#include "stlport/fable_containers.h"
++class CEngineSceneGrid;
+ 
+-struct SCountBlock {
+-    long m_references;                     // +0
+-};
+-
+-struct CCountedPointer {
+-    void* m_pObject;                       // +0
+-    SCountBlock* m_pCount;                 // +4
+-    CCountedPointer(const CCountedPointer& other) : m_pObject(other.m_pObject), m_pCount(other.m_pCount)
+-    {
+-        if (m_pCount)
+-            ++m_pCount->m_references;
+-    }
+-};
+-
+-struct CRetailAllocator { };
+-
+-CCountedPointer* __fastcall UninitFillN_CCountedPointer_00b95fa0(CCountedPointer* first, unsigned long count, const CCountedPointer& value, CRetailAllocator allocator)
+-{
+-    for (; 0 < count; --count, ++first)
+-        new (first) CCountedPointer(value);
+-    return first;
+-}
+\ No newline at end of file
++template CCountedPointer<CEngineSceneGrid>* __fastcall std::__uninitialized_fill_n(CCountedPointer<CEngineSceneGrid>*, unsigned int, const CCountedPointer<CEngineSceneGrid>&, const std::__false_type&);
+diff --git a/rebuild/src/compiled/00/b9/global_MoveCountedPointer00b967c0_00b967c0.cpp b/rebuild/src/compiled/00/b9/global_MoveCountedPointer00b967c0_00b967c0.cpp
+index 104d30b..73bb799 100644
+--- a/rebuild/src/compiled/00/b9/global_MoveCountedPointer00b967c0_00b967c0.cpp
++++ b/rebuild/src/compiled/00/b9/global_MoveCountedPointer00b967c0_00b967c0.cpp
+@@ -1,51 +1,22 @@
+-// _Move<CCountedPointer*> -- copy-assign [first, last) onto dest (count-block release/adopt inlined), return the advanced dest
+-// Retail: Fable.exe (TLC, VC7.1) function @ 0x00B967C0, oracle length 115 bytes.
+-// Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane (Wine + DDK
+-//        13.10.4035 cl.exe); generated for a repeated body shape, see the batch README.
+-//
+-// Retail bytes:  push ecx ; push ebx ; mov ebx,ecx ; sub edx,ebx ; sar edx,3 ; test edx,edx ; jle Z ; push ebp ; push esi ; mov esi,[dest] ; push edi ; mov [esp+10h],edx ; L: mov edi,[ebx+4] ; mov eax,[esi+4] ; cmp eax,edi ; mov ebp,[ebx] ; je N ; test eax,eax ; je A ; dec dword ptr [eax] ; mov eax,[esi+4] ; cmp dword ptr [eax],0 ; jne A ; mov ecx,[eax+8] ; call [eax+4] ; mov eax,[esi+4] ; push eax ; call operator delete ; add esp,4 ; A: test edi,edi ; mov [esi],ebp ; mov [esi+4],edi ; je N ; inc dword ptr [edi] ; N: mov eax,[esp+10h] ; add ebx,8 ; add esi,8 ; dec eax ; mov [esp+10h],eax ; jne L ; mov eax,esi ; ... ret 0Ch ; Z: mov eax,[dest] ; ... ret 0Ch
+-// Retail std::copy back end for CCountedPointer elements (`__fastcall`: first in ecx, last in edx,
+-// dest and two empty tag arguments on the stack, `ret 0Ch`): the signed element count is kept in
+-// a stack local and counted down; each assignment is the inlined CCountedPointer::operator= --
+-// when the count blocks differ, release the destination's block (destroy function @ slot +4
+-// with the object in ecx, flag-tested operator delete @ 0x00BFE9BC at zero), adopt the source's
+-// object and block, and bump its counter. Returns the advanced destination (the untouched dest
+-// for an empty range). One of 12 bodies of this shape.
+-struct SCountBlock {
+-    long m_references;                     // +0
+-    void (__fastcall* m_pfnDestroy)(void*);// +4
+-    void* m_pObject;                       // +8
+-};
++// std::__copy(first, last, result, tag, distance) -- assign the counted pointers from first to last to the ones at result, return the end
++// Leaf: ??$__copy@PAV?$CCountedPointer@VCEngineSceneGrid@@@@PAV1@H@std@@YIPAV?$CCountedPointer@VCEngineSceneGrid@@@@PAV1@00ABUrandom_access_iterator_tag@0@PAH@Z
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00B967C0, 115 bytes, fastcall, `ret 0Ch`. STLport 4.6 stl/_algobase.h.
++//   The element is that of CEngineSceneMap::GridLevels, a CArray<CCountedPointer<CEngineSceneGrid> > at +0x18 (Ego_r.pdb); the callers name it.
++// Caller: resize 0x00B98170, by way of the erase expanded in it.
++// Callees: operator delete 0x00BFE9BC (the counter of a pointer that was the last one).
++#define FABLE_RETAIL_GROUP_REMAP_PASS29
++#define FABLE_RETAIL_STLP_UNINIT_COPY_FALSE_FASTCALL_PASS26
++#define FABLE_RETAIL_STLP_FILL_FASTCALL
++#define FABLE_RETAIL_STLP_PASS22_COPY_BACKWARD_FASTCALL
++#define FABLE_RETAIL_STLP_RANDOM_ACCESS_COPY_BACKWARD
++#define FABLE_RETAIL_STLP_VECTOR_ALLOCATE_COPY_ORIGINAL_SCOPE_PASS22
++#define FABLE_RETAIL_STLP_DESTROY_AUX_FASTCALL
++#define FABLE_RETAIL_STLP_VECTOR_C
++#define FABLE_RETAIL_CCOUNTEDPOINTER
++#define FABLE_RETAIL_CCOUNTEDPOINTER_RELEASEDATA
++#define FABLE_RETAIL_STLP_VECTOR
++#include "engine/CCountedPointer.h"
++#include "stlport/fable_containers.h"
++class CEngineSceneGrid;
+ 
+-struct CCountedPointer {
+-    void* m_pObject;                       // +0
+-    SCountBlock* m_pCount;                 // +4
+-    CCountedPointer& operator=(const CCountedPointer& other)
+-    {
+-        SCountBlock* count = other.m_pCount;   // the source's fields are read first (retail keeps them in edi/ebp across the release)
+-        void* object = other.m_pObject;
+-        if (m_pCount != count) {
+-            if (m_pCount) {
+-                --m_pCount->m_references;
+-                if (m_pCount->m_references == 0) {
+-                    m_pCount->m_pfnDestroy(m_pCount->m_pObject);
+-                    delete m_pCount;
+-                }
+-            }
+-            m_pObject = object;
+-            m_pCount = count;
+-            if (count)
+-                ++count->m_references;
+-        }
+-        return *this;
+-    }
+-};
+-
+-struct SIteratorTag { SIteratorTag() { } };
+-
+-CCountedPointer* __fastcall Move_CountedPointer_00b967c0(CCountedPointer* first, CCountedPointer* last, CCountedPointer* dest, SIteratorTag category, SIteratorTag range)
+-{
+-    for (long count = last - first; 0 < count; --count, ++first, ++dest)
+-        *dest = *first;
+-    return dest;
+-}
+\ No newline at end of file
++template CCountedPointer<CEngineSceneGrid>* __fastcall std::__copy(CCountedPointer<CEngineSceneGrid>*, CCountedPointer<CEngineSceneGrid>*, CCountedPointer<CEngineSceneGrid>*, const std::random_access_iterator_tag&, int*);
+diff --git a/rebuild/tests/00/81/global_CopySElement1200819440_00819440_test.cpp b/rebuild/tests/00/81/global_CopySElement1200819440_00819440_test.cpp
+index 88da367..6499a4c 100644
+--- a/rebuild/tests/00/81/global_CopySElement1200819440_00819440_test.cpp
++++ b/rebuild/tests/00/81/global_CopySElement1200819440_00819440_test.cpp
+@@ -1,10 +1,32 @@
++// Behaviour test for 0x00819440, std::__copy of pairs of a number and a CSkeletalMorphs::CEntry (12 bytes). It links the row's object.
++// Every range of six records is copied to every place outside of it, and down over itself as erase does it. The key, the name, the priority and the flag of each record
++// arrive, no other record changes, and the end is returned.
+ #include <cstdio>
+-struct E { unsigned char b[12]; }; struct Tg { Tg() {} };
+-static E* __fastcall C(E* f, E* l, E* r, Tg, long*) { for (long n = l - f; n > 0; --n) { *r = *f; ++f; ++r; } return r; }
++#include <cstdlib>
++#include <cstring>
++
++#pragma comment(linker, "/alternatename:@Copy@20=??$__copy@PAU?$pair@KVCEntry@CSkeletalMorphs@@@std@@PAU12@H@std@@YIPAU?$pair@KVCEntry@CSkeletalMorphs@@@0@PAU10@00ABUrandom_access_iterator_tag@0@PAH@Z")
++
++struct Record { unsigned long Key; long MorphName; short Priority; bool SupressesLowerMorphs; char Padding; };
++extern "C" Record* __fastcall Copy(const Record* first, const Record* last, Record* result, const char* tag, int* distance);
++
++static void Fill(Record* records, int count)
++{
++    std::memset(records, 0, count * sizeof(Record));
++    for (int i = 0; i < count; ++i) { records[i].Key = 0x80000000ul + 7 * i; records[i].MorphName = -100 - i; records[i].Priority = (short)(1000 - 300 * i); records[i].SupressesLowerMorphs = i % 3 == 0; }
++}
++static bool Same(const Record& a, const Record& b) { return a.Key == b.Key && a.MorphName == b.MorphName && a.Priority == b.Priority && a.SupressesLowerMorphs == b.SupressesLowerMorphs; }
+ int main()
+ {
+-    E s[2], d[2]; s[0].b[0] = 1; s[1].b[0] = 2; d[0].b[0] = 0; d[1].b[0] = 0; E* e = C(s, s + 2, d, Tg(), 0); if (e != d + 2 || d[0].b[0] != 1 || d[1].b[0] != 2) { std::printf("00819440_TEST FAIL\n"); return 1; }
+-
++    if (sizeof(Record) != 12) return 3;
++    for (int first = 0; first <= 6; ++first) for (int last = first; last <= 6; ++last) for (int to = 0; to <= 12; ++to) {
++        int count = last - first; if ((to > first && to < last) || to + count > 12) continue;
++        Record records[12], want[12], before[12]; char tag = 0;
++        Fill(records, 12); Fill(want, 12); Fill(before, 12);
++        for (int i = 0; i < count; ++i) want[to + i] = before[first + i];
++        if (Copy(records + first, records + last, records + to, &tag, 0) != records + to + count) { std::printf("00819440_TEST FAIL line %d\n", __LINE__); return 1; }
++        for (int i = 0; i < 12; ++i) if (!Same(records[i], want[i])) { std::printf("00819440_TEST FAIL line %d\n", __LINE__); return 1; }
++    }
+     std::printf("00819440_TEST PASS\n");
+     return 0;
+-}
+\ No newline at end of file
++}
+diff --git a/rebuild/tests/00/82/CScriptedMapBrush_GetGameArea_0082e280_test.cpp b/rebuild/tests/00/82/CScriptedMapBrush_GetGameArea_0082e280_test.cpp
+index f137256..5d89ca6 100644
+--- a/rebuild/tests/00/82/CScriptedMapBrush_GetGameArea_0082e280_test.cpp
++++ b/rebuild/tests/00/82/CScriptedMapBrush_GetGameArea_0082e280_test.cpp
+@@ -1,2 +1,22 @@
+-#include <stdio.h>
+-int main(){ printf("OK_0082e280"); return 0; }
+\ No newline at end of file
++// Behaviour test for 0x0082E280, CScriptedMapBrush::GetGameArea. It links the row's object.
++// The box at +0x38 of the brush is returned by reference: its address, for two brushes, and the brush is not changed.
++#include <cstdio>
++#include <cstdlib>
++#include <cstring>
++
++#pragma comment(linker, "/alternatename:@GameArea@4=?GetGameArea@CScriptedMapBrush@@QBEABVC2DBoxI@@XZ")
++
++struct Box { long Values[4]; };
++extern "C" const Box* __fastcall GameArea(const void* brush);
++
++int main()
++{
++    static unsigned char brushes[2][0x54], before[2][0x54];
++    for (int b = 0; b < 2; ++b) for (int i = 0; i < 0x54; ++i) brushes[b][i] = before[b][i] = (unsigned char)(i * 3 + 91 * b + 1);
++    for (int b = 0; b < 2; ++b) if ((const unsigned char*)GameArea(brushes[b]) != brushes[b] + 0x38) { std::printf("0082e280_TEST FAIL\n"); return 1; }
++    long box[4] = { -5, 17, 40, 1000000 }; std::memcpy(brushes[1] + 0x38, box, sizeof box); std::memcpy(before[1] + 0x38, box, sizeof box);
++    const Box* area = GameArea(brushes[1]); for (int i = 0; i < 4; ++i) if (area->Values[i] != box[i]) { std::printf("0082e280_TEST FAIL\n"); return 1; }
++    if (std::memcmp(brushes, before, sizeof before)) { std::printf("0082e280_TEST FAIL\n"); return 1; }
++    std::printf("OK_0082e280\n");
++    return 0;
++}
+diff --git a/rebuild/tests/00/b9/global_UninitFillNCCountedPointer00b95fa0_00b95fa0_test.cpp b/rebuild/tests/00/b9/global_UninitFillNCCountedPointer00b95fa0_00b95fa0_test.cpp
+index c4f7a89..bde114f 100644
+--- a/rebuild/tests/00/b9/global_UninitFillNCCountedPointer00b95fa0_00b95fa0_test.cpp
++++ b/rebuild/tests/00/b9/global_UninitFillNCCountedPointer00b95fa0_00b95fa0_test.cpp
+@@ -1,11 +1,51 @@
++// Behaviour test for 0x00B95FA0, std::__uninitialized_fill_n of counted pointers. It links the row's object.
++// n pointers in raw memory get the value and count as its holders; the value stays as it is, the memory behind them is not touched, the end is returned.
+ #include <cstdio>
+-#include <new>
+-struct B { long r; }; struct P { void* o; B* c; P(const P& x) : o(x.o), c(x.c) { if (c) ++c->r; } }; struct A {};
+-static P* __fastcall UF(P* f, unsigned long n, const P& v, A) { for (; 0 < n; --n, ++f) new (f) P(v); return f; }
++#include <cstdlib>
++#include <cstring>
++
++#pragma comment(linker, "/alternatename:@FillN@16=??$__uninitialized_fill_n@PAV?$CCountedPointer@VCEngineSceneGrid@@@@IV1@@std@@YIPAV?$CCountedPointer@VCEngineSceneGrid@@@@PAV1@IABV1@ABU__false_type@0@@Z")
++
++struct Info { unsigned long References; void (__fastcall* Delete)(void* data); void* Data; };
++struct Pointer { void* Data; Info* Count; };
++extern "C" Pointer* __fastcall FillN(Pointer* first, unsigned int n, const Pointer* value, const char* tag);
++
++static int g_objects[8], g_deleted[8], g_infoFrees[8], g_bad;     // somebody else holds the objects 0 to 5 once; 6 and 7 belong to the pointers of the test alone
++static Info g_infos[8];
++static void __fastcall DeleteObject(void* data) { for (int i = 0; i < 8; ++i) if (data == &g_objects[i]) { ++g_deleted[i]; return; } g_bad = 1; }
++void operator delete(void* block) { for (int i = 0; i < 8; ++i) if (block == &g_infos[i]) { ++g_infoFrees[i]; return; } }
++static void Start()
++{
++    g_bad = 0;
++    for (int i = 0; i < 8; ++i) { Info info = { i < 6, DeleteObject, &g_objects[i] }; g_infos[i] = info; g_deleted[i] = g_infoFrees[i] = 0; }
++}
++static void Set(Pointer& pointer, int id) { pointer.Data = id < 0 ? 0 : &g_objects[id]; pointer.Count = id < 0 ? 0 : &g_infos[id]; if (id >= 0) ++g_infos[id].References; }
++static bool Is(const Pointer& pointer, int id) { return id < 0 ? !pointer.Data && !pointer.Count : pointer.Data == &g_objects[id] && pointer.Count == &g_infos[id]; }
++// The pointers have the ids given, every count is the number of its holders, and an object nobody holds any more was deleted once, with its counter. `before` are the ids that were held at the start.
++static bool Right(const Pointer* pointers, const int* ids, int count, const int* before, int countBefore, int value)
++{
++    int held[8] = { 1, 1, 1, 1, 1, 1, 0, 0 }, had[8] = { 0 };
++    for (int i = 0; i < countBefore; ++i) if (before[i] >= 0) had[before[i]] = 1;
++    if (value >= 0) { ++held[value]; had[value] = 1; }
++    for (int i = 0; i < count; ++i) { if (!Is(pointers[i], ids[i])) return false; if (ids[i] >= 0) ++held[ids[i]]; }
++    for (int i = 0; i < 8; ++i) {
++        int gone = had[i] && !held[i];
++        if (g_deleted[i] != gone || g_infoFrees[i] != gone || (!gone && g_infos[i].References != (unsigned long)held[i])) return false;
++    }
++    return !g_bad;
++}
++static bool Raw(const void* memory, int count) { for (int i = 0; i < count; ++i) if (static_cast<const unsigned char*>(memory)[i] != 0xCD) return false; return true; }
+ int main()
+ {
+-    B b; b.r = 1; unsigned char vb[8]; P* v = (P*)vb; v->o = 0; v->c = &b; unsigned char buf[24]; P* e = UF((P*)buf, 3, *v, A()); if (e != (P*)(buf + 24) || b.r != 4 || ((P*)buf)[2].c != &b) { std::printf("00b95fa0_TEST FAIL\n"); return 1; }
+-
++    static const int values[4] = { -1, 0, 3, 7 };
++    for (int v = 0; v < 4; ++v) for (unsigned int n = 0; n <= 5; ++n) {
++        Pointer memory[7], value; int ids[5]; char tag = 0;
++        Start(); std::memset(memory, 0xCD, sizeof memory); Set(value, values[v]);
++        for (int i = 0; i < 5; ++i) ids[i] = values[v];
++        if (FillN(memory + 1, n, &value, &tag) != memory + 1 + n) { std::printf("00b95fa0_TEST FAIL line %d\n", __LINE__); return 1; }
++        if (!Is(value, values[v]) || !Right(memory + 1, ids, n, 0, 0, values[v])) { std::printf("00b95fa0_TEST FAIL line %d\n", __LINE__); return 1; }
++        if (!Raw(memory, sizeof(Pointer)) || !Raw(memory + 1 + n, (6 - n) * sizeof(Pointer))) { std::printf("00b95fa0_TEST FAIL line %d\n", __LINE__); return 1; }
++    }
+     std::printf("00b95fa0_TEST PASS\n");
+     return 0;
+-}
+\ No newline at end of file
++}
+diff --git a/rebuild/tests/00/b9/global_MoveCountedPointer00b967c0_00b967c0_test.cpp b/rebuild/tests/00/b9/global_MoveCountedPointer00b967c0_00b967c0_test.cpp
+index c4910e7..674aa40 100644
+--- a/rebuild/tests/00/b9/global_MoveCountedPointer00b967c0_00b967c0_test.cpp
++++ b/rebuild/tests/00/b9/global_MoveCountedPointer00b967c0_00b967c0_test.cpp
+@@ -1,14 +1,53 @@
++// Behaviour test for 0x00B967C0, std::__copy of counted pointers. It links the row's object.
++// Every range of six pointers is copied over three others, and down over itself as erase does it. The pointers there let go of what they held (the object is deleted
++// with its counter when nobody else holds it), no other pointer changes, and the end is returned. An equal counter is left alone.
+ #include <cstdio>
+-static int g_d = 0; static void __fastcall Destroy(void*) { ++g_d; }
+-struct B { long r; void (__fastcall* f)(void*); void* o; };
+-struct P { void* o; B* c; P& operator=(const P& x) { B* cc = x.c; void* oo = x.o; if (c != cc) { if (c) { --c->r; if (c->r == 0) { c->f(c->o); delete c; } } o = oo; c = cc; if (cc) ++cc->r; } return *this; } };
+-struct Tg { Tg() {} };
+-static P* __fastcall M(P* f, P* l, P* d, Tg, Tg) { for (long n = l - f; 0 < n; --n, ++f, ++d) *d = *f; return d; }
++#include <cstdlib>
++#include <cstring>
++
++#pragma comment(linker, "/alternatename:@Copy@20=??$__copy@PAV?$CCountedPointer@VCEngineSceneGrid@@@@PAV1@H@std@@YIPAV?$CCountedPointer@VCEngineSceneGrid@@@@PAV1@00ABUrandom_access_iterator_tag@0@PAH@Z")
++
++struct Info { unsigned long References; void (__fastcall* Delete)(void* data); void* Data; };
++struct Pointer { void* Data; Info* Count; };
++extern "C" Pointer* __fastcall Copy(const Pointer* first, const Pointer* last, Pointer* result, const char* tag, int* distance);
++
++static int g_objects[8], g_deleted[8], g_infoFrees[8], g_bad;     // somebody else holds the objects 0 to 5 once; 6 and 7 belong to the pointers of the test alone
++static Info g_infos[8];
++static void __fastcall DeleteObject(void* data) { for (int i = 0; i < 8; ++i) if (data == &g_objects[i]) { ++g_deleted[i]; return; } g_bad = 1; }
++void operator delete(void* block) { for (int i = 0; i < 8; ++i) if (block == &g_infos[i]) { ++g_infoFrees[i]; return; } }
++static void Start()
++{
++    g_bad = 0;
++    for (int i = 0; i < 8; ++i) { Info info = { i < 6, DeleteObject, &g_objects[i] }; g_infos[i] = info; g_deleted[i] = g_infoFrees[i] = 0; }
++}
++static void Set(Pointer& pointer, int id) { pointer.Data = id < 0 ? 0 : &g_objects[id]; pointer.Count = id < 0 ? 0 : &g_infos[id]; if (id >= 0) ++g_infos[id].References; }
++static bool Is(const Pointer& pointer, int id) { return id < 0 ? !pointer.Data && !pointer.Count : pointer.Data == &g_objects[id] && pointer.Count == &g_infos[id]; }
++// The pointers have the ids given, every count is the number of its holders, and an object nobody holds any more was deleted once, with its counter. `before` are the ids that were held at the start.
++static bool Right(const Pointer* pointers, const int* ids, int count, const int* before, int countBefore, int value)
++{
++    int held[8] = { 1, 1, 1, 1, 1, 1, 0, 0 }, had[8] = { 0 };
++    for (int i = 0; i < countBefore; ++i) if (before[i] >= 0) had[before[i]] = 1;
++    if (value >= 0) { ++held[value]; had[value] = 1; }
++    for (int i = 0; i < count; ++i) { if (!Is(pointers[i], ids[i])) return false; if (ids[i] >= 0) ++held[ids[i]]; }
++    for (int i = 0; i < 8; ++i) {
++        int gone = had[i] && !held[i];
++        if (g_deleted[i] != gone || g_infoFrees[i] != gone || (!gone && g_infos[i].References != (unsigned long)held[i])) return false;
++    }
++    return !g_bad;
++}
++static bool Raw(const void* memory, int count) { for (int i = 0; i < count; ++i) if (static_cast<const unsigned char*>(memory)[i] != 0xCD) return false; return true; }
+ int main()
+ {
+-    B* b = new B; b->r = 1; b->f = Destroy; b->o = 0; P src[2]; src[0].o = 0; src[0].c = b; src[1].o = 0; src[1].c = 0; P dst[2]; dst[0].o = 0; dst[0].c = 0; dst[1].o = 0; dst[1].c = 0;
+-    P* e = M(src, src + 2, dst, Tg(), Tg()); if (e != dst + 2 || dst[0].c != b || b->r != 2 || g_d != 0) { std::printf("00b967c0_TEST FAIL\n"); return 1; }
+-
++    static const int start[10] = { 6, 0, -1, 1, 3, 3, 7, 2, -1, 3 };       // the source, then the place that is written
++    for (int first = 0; first <= 6; ++first) for (int last = first; last <= 6; ++last) for (int to = 0; to <= 6; ++to) {
++        int count = last - first; if ((to > first && to < last) || to + count > 10) continue;       // forward copy: the result may not lie inside the range
++        Pointer pointers[10]; int ids[10]; char tag = 0;
++        Start();
++        for (int i = 0; i < 10; ++i) { Set(pointers[i], start[i]); ids[i] = start[i]; }
++        for (int i = 0; i < count; ++i) ids[to + i] = ids[first + i];
++        if (Copy(pointers + first, pointers + last, pointers + to, &tag, 0) != pointers + to + count) { std::printf("00b967c0_TEST FAIL line %d\n", __LINE__); return 1; }
++        if (!Right(pointers, ids, 10, start, 10, -1)) { std::printf("00b967c0_TEST FAIL line %d: %d %d %d\n", __LINE__, first, last, to); return 1; }
++    }
+     std::printf("00b967c0_TEST PASS\n");
+     return 0;
+-}
+\ No newline at end of file
++}

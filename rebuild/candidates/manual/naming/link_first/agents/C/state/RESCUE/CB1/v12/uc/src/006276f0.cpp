@@ -1,31 +1,10 @@
-// CTCQuickAccessMenu::GetItemsListUI(long& numItems, NUISystem::CComponent* parent) -- build the quick-access items list: sort the hero's inventory (expressions skipped) into trophies / potions / gifts / produce / others by UI category, count the items, and when any category is non-empty create the list component and add one category entry per tab (gifts checked for a usable target)
+// CTCQuickAccessMenu::ConstructItemCategoryList(CWideString&, CList*, vector<pair<long,long> >&, CComponent*, bool) -- build a category and its item actions
 // Leaf: ?GetItemsListUI@CTCQuickAccessMenu@@AAEPAVCComponent@NUISystem@@AAJPAV23@@Z
-// Naming wave 18: the global stand-in g_pMainGameComponent (0x013B86A0) is the protected static CMainGameComponent::PMainGameComponent, read through the
-//   inline static accessor Get() as retail code outside the class does (name-only: the bytes are unchanged).
-// Retail: Fable.exe (TLC, VC7.1) function @ 0x006276F0, length 1260 bytes, `ret 8`.
-// Callees: CManager::GetInstance @ 0x0041E5F2, CManager::CreateComponent @ 0x0041DB1D, CThing::GetTC<CTCInventory>
-//   (inline, interface 0x11, CVectorMap::LowerBound @ 0x0040F020 inlined), NInventory::CTCInventoryBase::GetAllItems @ 0x005BF482,
-//   CTCInventoryItem::IsExpression @ 0x005D9830, CTCInventoryItem::GetUIInventoryCategory @ 0x005D96F0, std::vector::push_back
-//   (STLport 4.6, _M_insert_overflow out of class), NUISystem::CList::InitialiseOffsets (vtable +0x270),
-//   NGameText::CDataBank::GetTextBySymbol @ 0x009C95E0 via CMainGameComponent::Get() @ 0x013B86A0 (PTextBank +0x14),
-//   CWideString ctor/dtor/operator= @ 0x0099AED0 / 0x0099B510 / 0x0099B7D0, ConstructItemCategoryList @ 0x00626E40 (same TU).
-// Names (PDB): every function, member and class here is spelled from FableWin.pdb / Ego_r.pdb; mangled leaf identical to FableWin.
-// Layout: Ego_r.pdb CTCQuickAccessMenu : CTCBase (ParentThing via engine/CTCBase.h); retail CThing interface bitset +0x20 / map +0x44.
-// Shape: authored in one file with ConstructItemCategoryList (retail neighbours in one TU); the STLport list / _Rb_tree / vector
-//   bodies are the real 4.6 text so the out-of-line COMDATs (insert_unique @ 0x004E539F, _M_erase, ~list @ 0x0042ABCA) bind as retail.
-#define FABLE_RETAIL_CCOUNTEDPOINTER_RELEASEDATA
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_CTCBASE
 #define FABLE_RETAIL_QUICKACCESSMENU_ACTIVATE_PASS27
 #define FABLE_RETAIL_PASS22_INVENTORY_ITEMS_ORIGINAL_ENUM
-#define FABLE_RETAIL_CCHARSTRING
-#define FABLE_RETAIL_CWIDESTRING
-#define FABLE_RETAIL_CCOUNTEDPOINTER
-#define FABLE_RETAIL_CTCBASE
-#define FABLE_RETAIL_CTHING
-#define FABLE_RETAIL_CTHING_GETTC_EXPANDED
-#define FABLE_RETAIL_STLP_BITSET_TEST_SPEED_BODY
-#define FABLE_RETAIL_CVECTORMAP_LOWERBOUND_SPEED_OWNER
 #define FABLE_RETAIL_CTCINVENTORY
-#define FABLE_RETAIL_CTCINVENTORY_QUICKACCESS
 #define FABLE_RETAIL_CTCINVENTORYBASE
 #define FABLE_RETAIL_CTCINVENTORYBASE_BUILDINGTHING
 #define FABLE_RETAIL_INVENTORY_EXPRESSIONS_PASS26
@@ -34,30 +13,167 @@
 #define FABLE_RETAIL_CDEFSTRINGTABLE
 #define FABLE_RETAIL_CMAINGAMECOMPONENT
 #define FABLE_RETAIL_CMAINGAMECOMPONENT_TEXTBANK
-#define FABLE_RETAIL_CLIST
-#define FABLE_RETAIL_STLP_MAP
-#define FABLE_RETAIL_STLP_VECTOR
-#define FABLE_RETAIL_STLP_VECTOR_OVERFLOW_DECL_ONLY
-#define FABLE_RETAIL_STLP_LIST
 #define FABLE_RETAIL_CTCINVENTORYITEM
 #define FABLE_RETAIL_CTCINVENTORYITEM_KINDS
 #define FABLE_RETAIL_CTCINVENTORYITEM_CATEGORY
-#define FABLE_RETAIL_CMANAGER
-#include "engine/CCountedPointer.h"
+#define FABLE_RETAIL_STLP_NUISYSTEM_LIST_SIZE_OWNERS_PASS27
+#define FABLE_RETAIL_STLP_LONG_LONG_STOCK_MAP_PASS33
+#define FABLE_RETAIL_CDELETION
+#define FABLE_RETAIL_CDELETION_SIZE_BODIES
+#define FABLE_RETAIL_STLP_MAP
+#define FABLE_RETAIL_CTHING_IS_THING_ALIVE_PASS30
+#define FABLE_RETAIL_STLP_RB_GLOBAL_DECREMENT_SIZE_BODY
+#define FABLE_RETAIL_STLP_TREE_INSERT_UNIQUE_DECL_ONLY
+#define FABLE_STLP_OUTOFLINE_UNINIT_COPY
+#define FABLE_STLP_OUTOFLINE_UNINIT_FILL_N
+#define FABLE_RETAIL_QUICK_MENU_PAIR_CONSTRUCT_PASS27
+#define FABLE_RETAIL_QUICK_MENU_PAIR_ALLOCATE_PASS27
 #include "fable_string.h"
-#include "engine/ETCInterfaceType.h"
+#include "engine/CCountedPointer.h"
+#include "stlport/fable_nuisystem_list_owners.h"
+#pragma optimize("s", on)
+template<> inline void CCountedPointer<NUISystem::CComponent>::ReleaseData() // 0x004291DE
+{
+    if (Info) {
+        --Info->RefCount;
+        if (Info->RefCount == 0) {
+            Info->DeleteFunc(Info->Data);
+            delete Info;
+        }
+    }
+    Data = 0;
+    Info = 0;
+}
+template<> inline CCountedPointer<NUISystem::CComponent>::~CCountedPointer() { ReleaseData(); } // 0x00429C53
+#pragma optimize("", on)
+#pragma optimize("s", on)
+template<> inline CCountedPointer<NUISystem::CComponent>::CCountedPointer(NUISystem::CComponent* data) : Data(data) { if (Data) Info = new CCPPointerInfo(1, DeleteData, (void*)Data); else Info = 0; } // 0x00429C15
+#pragma optimize("", on)
+#pragma optimize("s", on)
+namespace std {
+template<> inline pair<long, long>* __fastcall __uninitialized_copy(pair<long, long>* first, pair<long, long>* last, pair<long, long>* result, const __false_type&) // 0x00592D43
+{
+    pair<long, long>* cur = result;
+    for (; first != last; ++first, ++cur)
+        _Construct(&*cur, *first);
+    return cur;
+}
+}
+#pragma optimize("", on)
+#pragma optimize("y",off)
+#pragma optimize("s",on)
+namespace std {
+typedef pair<long, long> QuickAccessInventoryPair;
+template<> __declspec(noinline) inline void vector<QuickAccessInventoryPair, allocator<QuickAccessInventoryPair> >::_M_insert_overflow(
+    iterator position, const QuickAccessInventoryPair& item, const __false_type&, size_type fillLength, bool atEnd)
+{
+    const size_type oldSize = size();
+    const size_type length = oldSize + (max)(oldSize, fillLength);
+    QuickAccessInventoryPair* newStart = this->_M_end_of_storage.allocate(length);
+    QuickAccessInventoryPair* newFinish = __uninitialized_copy(this->_M_start, position, newStart, __false_type());
+    if (fillLength == 1) {
+        _Construct(newFinish, item);
+        ++newFinish;
+    } else {
+        newFinish = __uninitialized_fill_n(newFinish, fillLength, item, __false_type());
+    }
+    if (!atEnd)
+        newFinish = __uninitialized_copy(position, this->_M_finish, newFinish, __false_type());
+    _M_clear();
+    _M_set(newStart, newFinish, newStart + length);
+}
+}
+
+#pragma optimize("",on)
+#pragma optimize("y",off)
+#pragma optimize("s",on)
+namespace std {
+typedef pair<long, long> QuickAccessInventoryPair;
+template<> inline void vector<QuickAccessInventoryPair, allocator<QuickAccessInventoryPair> >::push_back(const QuickAccessInventoryPair& pair)
+{
+    if (this->_M_finish != this->_M_end_of_storage._M_data) {
+        _Construct(this->_M_finish, pair);
+        ++this->_M_finish;
+    } else {
+        _M_insert_overflow(this->_M_finish, pair, _IsPODType(), 1, true);
+    }
+}
+}
+
+#pragma optimize("",on)
 #include "engine/CTCBase.h"
 #include "engine/CThing.h"
+#include "engine/CTCTargetingBase.h"
+#include "engine/NUISystem_CList.h"
+#include "engine/NUISystem_CManager.h"
+#include "engine/NUISystem_CDeletion.h"
+#include "engine/CTCInventoryStats.h"
+#include "stlport/fable_map.h"
+#include "engine/ETCInterfaceType.h"
 #include "engine/CTCInventory.h"
 #include "engine/CTCInventoryItem.h"
 #include "engine/CTCQuickAccessMenu.h"
-#include "engine/NUISystem_CList.h"
-#include "engine/NUISystem_CManager.h"
 #include "engine/NGameText_CDataBank.h"
 #include "engine/CMainGameComponent.h"
-
-using namespace NUISystem;
-
+inline CWideString __fastcall GFIntToWideString(long value)
+{
+    CWideString text;
+    text.Sprintf(L"%d",value);
+    return text;
+}
+void CTCQuickAccessMenu::ConstructItemCategoryList(CWideString& menuparam,NUISystem::CList* plist,std::vector<std::pair<long,long> >& items,NUISystem::CComponent* ptop_list,bool is_gifts)
+{
+    using namespace NUISystem;
+    CManager* pmanager=CManager::GetInstance();
+    CWideString menu_title(menuparam);
+    unsigned long total_amount=0;
+    for(unsigned long count=0;count<items.size();++count) total_amount+=items[count].second;
+    if(!items.empty()) {
+        menu_title+=CTCInventoryStats::GetXString();
+        menu_title+=GFIntToWideString(total_amount);
+    }
+    CCountedPointer<CComponent> pmenu_entry_cat(pmanager->CreateMenuEntryComponent(menu_title,0.0f,1.0f,"UI_WEAPON_MENU_ENTRY_BRANCH_TEMPLATE_NEW_FOR_QUICK_ACCESS",0.0f,"",0.0f,"PC_BUTTON_BASTARD"));
+    plist->AddScrollingChildAndSetOffsets(pmenu_entry_cat);
+    if(items.empty()) {
+        CComponent* arrow=pmenu_entry_cat->FindChild("UI_SELECTION_ARROW_RIGHT");
+        if(arrow) {
+            CDeletion delete_arrow;
+            delete_arrow.Method=CDeletion::UI_DELETE_THIS_INSTANCE;
+            arrow->SetDeletion(delete_arrow);
+        }
+        pmenu_entry_cat->MakeUnavailable();
+    } else {
+        std::map<long,long> thingmap;
+        for(long count=0;count<(long)items.size();++count) {
+            long key=items[count].first;
+            std::map<long,long>::iterator found=thingmap.find(key);
+            if(found==thingmap.end()) thingmap.insert(std::pair<long,long>(key,items[count].second));
+            else found->second+=items[count].second;
+        }
+        CCountedPointer<CComponent> plist_cat_component(pmanager->CreateComponent("UI_LIST_WIELD_AUGMENT_TEMPLATE_QUICK_ACCESS",false));
+        CList* plist_cat=static_cast<CList*>(plist_cat_component.Get());
+        pmenu_entry_cat->AddChild(plist_cat_component);
+        plist_cat->InitialiseOffsets(thingmap.size());
+        bool usable=true;
+        const CTCTargetingBase* targeting;
+        if(is_gifts && ParentThing->PeekTC(&targeting) && !IS_THING_ALIVE(targeting->GetPTargetedThing())) usable=false;
+        CCharString action_list_component_name(usable?"UI_QUICK_ACCESS_LIST_ITEMS_ACTIONS":"UI_QUICK_ACCESS_LIST_ITEMS_ACTIONS_CANT_USE");
+        CCountedPointer<CComponent> pactions_list(CManager::GetInstance()->CreateComponent(action_list_component_name,false));
+        CList* pactions_list_ptr=static_cast<CList*>(pactions_list.Get());
+        pactions_list_ptr->SetDefaultChild(0L);
+        if(!usable) {
+            CComponent* unavailable=pactions_list_ptr->FindChild("UI_MENU_ENTRY_QUICK_ACCESS_ITEM_ACTION_NOT_USE");
+            CComponent* arrow=unavailable->FindChild("UI_SELECTION_ARROW_RIGHT_FOR_QUICK_ACCESS");
+            if(arrow) {
+                CDeletion delete_arrow;
+                delete_arrow.Method=CDeletion::UI_DELETE_THIS_INSTANCE;
+                arrow->SetDeletion(delete_arrow);
+            }
+            unavailable->MakeUnavailable();
+        }
+        ContructItemLists(thingmap,plist_cat,ptop_list,pactions_list);
+    }
+}using namespace NUISystem;
 CComponent* CTCQuickAccessMenu::GetItemsListUI(long& numItems, CComponent* parent)
 {
     CCountedPointer<CComponent> actions(CManager::GetInstance()->CreateComponent("UI_QUICK_ACCESS_LIST_ITEMS_ACTIONS", false));
@@ -75,41 +191,11 @@ CComponent* CTCQuickAccessMenu::GetItemsListUI(long& numItems, CComponent* paren
         if (CTCInventoryItem::IsExpression(items[i].first))
             continue;
         switch (CTCInventoryItem::GetUIInventoryCategory(items[i].first)) {
-        case UI_INVENTORY_CATEGORY_TROPHIES: {
-            const std::pair<long, long>& item = items[i];
-#pragma inline_depth(0)
-            trophies.push_back(item);
-#pragma inline_depth()
-            break;
-        }
-        case UI_INVENTORY_CATEGORY_POTIONS: {
-            const std::pair<long, long>& item = items[i];
-#pragma inline_depth(0)
-            potions.push_back(item);
-#pragma inline_depth()
-            break;
-        }
-        case UI_INVENTORY_CATEGORY_GIFTS: {
-            const std::pair<long, long>& item = items[i];
-#pragma inline_depth(0)
-            gifts.push_back(item);
-#pragma inline_depth()
-            break;
-        }
-        case UI_INVENTORY_CATEGORY_PRODUCE: {
-            const std::pair<long, long>& item = items[i];
-#pragma inline_depth(0)
-            produce.push_back(item);
-#pragma inline_depth()
-            break;
-        }
-        case UI_INVENTORY_CATEGORY_OTHER: {
-            const std::pair<long, long>& item = items[i];
-#pragma inline_depth(0)
-            others.push_back(item);
-#pragma inline_depth()
-            break;
-        }
+        case UI_INVENTORY_CATEGORY_TROPHIES: trophies.push_back(items[i]); break;
+        case UI_INVENTORY_CATEGORY_POTIONS: potions.push_back(items[i]); break;
+        case UI_INVENTORY_CATEGORY_GIFTS: gifts.push_back(items[i]); break;
+        case UI_INVENTORY_CATEGORY_PRODUCE: produce.push_back(items[i]); break;
+        case UI_INVENTORY_CATEGORY_OTHER: others.push_back(items[i]); break;
         default: others.push_back(items[i]); break;
         }
         numItems += items[i].second;
@@ -134,5 +220,3 @@ CComponent* CTCQuickAccessMenu::GetItemsListUI(long& numItems, CComponent* paren
     return list;
 }
 // VC7.1 gives template members the state at the end of the file: the pointer's members are size-shaped in Fable.exe.
-#pragma optimize("y", off)
-#pragma optimize("s", on)

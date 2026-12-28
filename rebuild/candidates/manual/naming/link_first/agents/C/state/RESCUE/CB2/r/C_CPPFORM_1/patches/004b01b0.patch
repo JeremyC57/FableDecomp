@@ -1,5 +1,5 @@
 diff --git a/rebuild/src/compiled/00/4b/CQuestManager_IsRegionValidInRegionLockingMode_004b01b0.cpp b/rebuild/src/compiled/00/4b/CQuestManager_IsRegionValidInRegionLockingMode_004b01b0.cpp
-index 9635daa..aa142fc 100644
+index 9635daa..07dc54d 100644
 --- a/rebuild/src/compiled/00/4b/CQuestManager_IsRegionValidInRegionLockingMode_004b01b0.cpp
 +++ b/rebuild/src/compiled/00/4b/CQuestManager_IsRegionValidInRegionLockingMode_004b01b0.cpp
 @@ -5,7 +5,7 @@
@@ -11,15 +11,16 @@ index 9635daa..aa142fc 100644
  //   0x00BFEA14 (the inline by-value GetRegions copy, kept alive by the `regions` reference and destroyed at the block end).
  // Shape: Ego_d's `long i` loops (compared unsigned against size(), retail `jb`). Retail strength-reduces the first loop's element address
  //   into ebx with the vector start read once (0x004B01D5 / 0x004B0226) and keeps i in a frame word: VC7.1 does that only with the
-@@ -13,52 +13,43 @@
+@@ -13,56 +13,32 @@
  //   the row; the old draft's pointer-iterator loop (283v277) is not the source.
  // Fidelity: `regions` is never read in retail's code: Ego_d records it (and a nested `long r` loop with `const CRegion* pregion`, a debug
  //   walk that compiles to nothing in the release build and is omitted); the reference keeps the GetRegions() copy alive to the block end.
 -// Headers: overlay FABLE_RETAIL_CQUESTMANAGER_ACTIVEQUEST_REGIONLOCK (the REGIONLOCK inline region helpers on the full CActiveQuest record of
 +// Headers: overlay FABLE_RETAIL_CQUESTMANAGER_ACTIVEQUEST_REGIONLOCK (the region helpers on the full CActiveQuest record of
  //   ACTIVEQUEST + the row's declaration), with the landed 0x004AF5B0 opt-in set (LOADGAMESTATE / ACTIVEQUEST / SAVEGAMESTATE layout).
-+// Unit: three functions of quest_manager.cpp in the order of their addresses in Fable.exe: ContainsRegion 0x004AFD80, which the two others expand,
-+//   IsActiveQuestInRegion 0x004AFDD0 and this one. The files of the first two include this one.
++// Unit: four functions of quest_manager.cpp in the order of their addresses in Fable.exe: GetActiveQuestFromScriptName 0x004AF5B0,
++//   ContainsRegion 0x004AFD80, which the two after it expand, IsActiveQuestInRegion 0x004AFDD0 and this one. The files of the other three
++//   include this one.
  #define FABLE_RETAIL_CCHARSTRING
  #define FABLE_RETAIL_CBASICSTRING_COMPARE_BODY
  #define FABLE_RETAIL_CINTELLIGENTPOINTER
@@ -44,9 +45,7 @@ index 9635daa..aa142fc 100644
 -template <class _RandomAccessIter, class _Tp>
 -_RandomAccessIter __fastcall __find(_RandomAccessIter __first, _RandomAccessIter __last, const _Tp& __val,
 -                                                         const random_access_iterator_tag&)   // 0x004B74E0
-+// 0x004AFD80
-+bool CQuestManager::CActiveQuest::ContainsRegion(const CRegion& region) const
- {
+-{
 -    int __trip_count = (__last - __first) >> 2;
 -    for ( ; __trip_count > 0 ; --__trip_count) {
 -        if (*__first == __val) return __first;
@@ -71,8 +70,25 @@ index 9635daa..aa142fc 100644
 -    default:
 -        return __last;
 -    }
-+    return std::find(Regions.begin(), Regions.end(), &region) != Regions.end() ? true : false;
+-}
+-}
+-
+-// Same-TU body (Ego_d quest_manager.obj: GetActiveQuestFromScriptName precedes the row; the landed row 0x004AF5B0's text). Visible, it tells
+-// VC7.1 the lookup writes no memory, so the quest list start stays loop-invariant (retail strength-reduces the element address into ebx).
++// 0x004AF5B0. Its body tells the compiler that the lookup writes no memory, so the start of the quest list stays the same in the loops of
++// IsRegionValidInRegionLockingMode (Fable.exe keeps the element address in ebx).
+ CQuestManager::CActiveQuest* CQuestManager::GetActiveQuestFromScriptName(const CCharString& name) const
+ {
+     for (std::list<CCountedPointer<CActiveQuest> >::const_iterator it = ActiveQuests.begin(); it != ActiveQuests.end(); ++it) {
+@@ -73,6 +49,22 @@ CQuestManager::CActiveQuest* CQuestManager::GetActiveQuestFromScriptName(const C
+     return 0;
  }
+ 
++// 0x004AFD80
++bool CQuestManager::CActiveQuest::ContainsRegion(const CRegion& region) const
++{
++    return std::find(Regions.begin(), Regions.end(), &region) != Regions.end() ? true : false;
++}
 +
 +// 0x004AFDD0
 +bool CQuestManager::IsActiveQuestInRegion(const CRegion& region) const
@@ -82,6 +98,8 @@ index 9635daa..aa142fc 100644
 +            return true;
 +    }
 +    return false;
- }
- 
- // Same-TU body (Ego_d quest_manager.obj: GetActiveQuestFromScriptName precedes the row; the landed row 0x004AF5B0's text). Visible, it tells
++}
++
+ bool CQuestManager::IsRegionValidInRegionLockingMode(const CRegion& region) const
+ {
+     bool any_regions_specified = false;

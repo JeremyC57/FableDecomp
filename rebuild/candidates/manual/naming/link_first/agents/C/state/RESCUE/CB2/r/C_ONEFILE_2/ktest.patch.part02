@@ -1,3 +1,13 @@
+-        wchar_t text[2];
+-        text[0] = c;
+-        text[1] = 0;
+-        if (c != 0)
+-            PStringData = AllocStringData(text, -1);
+-    }
+-    return *this;
++    wchar_t* start = g_pool + g_poolUsed; g_poolUsed += room + 1; Buffer(start);
++    for (int i = 0; i < length; ++i) start[i] = first[i];
++    start[length] = 0; data->Start = start; data->Finish = start + length; data->End = start + room + 1;
  }
 +// stands for 0x0099C670: the letters from first to last become the text
 +template<> template<> void std::basic_string<wchar_t>::_M_range_initialize(const wchar_t* first, const wchar_t* last, const std::forward_iterator_tag&) { SetText(reinterpret_cast<Data*>(this), first, last - first, last - first); }
@@ -1126,10 +1136,22 @@ index 430481b..cf58848 100644
 +    return 0;
 +}
 diff --git a/rebuild/include/fable_string.h b/rebuild/include/fable_string.h
-index c71bf8c..3268761 100644
+index c71bf8c..68c87dc 100644
 --- a/rebuild/include/fable_string.h
 +++ b/rebuild/include/fable_string.h
-@@ -644,10 +644,15 @@ protected:
+@@ -529,7 +529,11 @@ public:
+     // (out of line at 0x0099AF10) and ?GetLength@CWideString@@QBEJXZ, defined in the CWideString TU and expanded there: ToCharString
+     // tests the data pointer for each length (0x0099B2C4..0x0099B2D5, `xor eax,eax` when null) and reads the text through the null
+     // select (0x0099B31A..0x0099B32E: L"" at 0x0129A8E0 when null, else the string's start).
++#ifdef FABLE_RETAIL_CWIDESTRING_GETASCHARARRAY_DECL
++    const wchar_t* GetAsCharArray() const;                     // 0x0099AF10, defined in lib_wide_string.cpp (lines 82-92 of FableWin.pdb)
++#else
+     const wchar_t* GetAsCharArray() const { return !PStringData ? L"" : PStringData->PeekStringData(); }   // 0x0099AF10
++#endif
+     long GetLength() const { return !PStringData ? 0 : PStringData->GetLength(); }
+ #else
+     const wchar_t* GetAsCharArray() const;                     // 0x0099AF10 ?GetAsCharArray@CWideString@@QBEPBGXZ
+@@ -644,10 +648,15 @@ protected:
  #ifdef FABLE_RETAIL_CWIDESTRING
  #ifdef FABLE_RETAIL_CWIDESTRING_SPRINTF_ORIGINAL
      // Retail opt-in (Codex pass18): original02f66a00 protected SetString, debug bookkeeping excluded in native.

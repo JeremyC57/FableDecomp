@@ -21,6 +21,11 @@ for l in open(S+'research/gs/leafhomes.tsv',errors='replace'):
     if len(q)>1: A[q[1]].add(q[0])
 H={a:n for a,(o,n) in hand0.own(R).items()}
 for a,n in H.items(): A[n].add(a)
+import os
+_x=S+'lanes/CB2/extra/%s/SELF_MULTI_OK.tsv'%K     # 2026-12-28: the compiler's names _$E1, _$E2 of an initializer stand in no table of the head, only in the kit's own list
+for l in (open(_x) if os.path.exists(_x) else ()):
+    q=l.rstrip('\n').split('\t')
+    if len(q)>1 and q[0]!='symbol': A[q[0]].add(q[1]); own.setdefault(q[1],q[0])
 def fn(p,name):
     b=open(p,'rb').read(); sp,ny=struct.unpack_from('<II',b,8); st=sp+18*ny; i=0; N={}
     while i<ny:

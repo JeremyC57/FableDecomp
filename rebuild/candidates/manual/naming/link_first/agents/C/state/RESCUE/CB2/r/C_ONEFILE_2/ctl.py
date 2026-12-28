@@ -25,7 +25,7 @@ for a in a_[1:] or sorted(p.stem for p in (R/'et').glob('*.cpp')):
     for x,y,h in [('','','')]+E.get(a,[]):
         O=w/'inc'/'engine'; O.mkdir(parents=True,exist_ok=True); [q.unlink() for q in list(O.glob('*.h'))+list((w/'inc').glob('stlport/*.h'))]; H=''   # one error in a shared header: ROW @Header.h | old | new
         if h:
-            h=h if '/' in h else 'engine/'+h; q=R/'inc'/h; H=(q if q.exists() else Path(W)/'rebuild/include'/h).read_text(encoding='latin-1')
+            h=h if '/' in h or h=='fable_string.h' else 'engine/'+h; q=R/'inc'/h; H=(q if q.exists() else Path(W)/'rebuild/include'/h).read_text(encoding='latin-1')
             if H.count(x)!=1: print('COUNT',a,h,repr(x),H.count(x)); continue
             for q in (R/'inc/engine').glob('*.h'): (O/q.name).write_bytes(q.read_bytes())
             (w/'inc'/h).parent.mkdir(exist_ok=True); (w/'inc'/h).write_text(H.replace(x,y),encoding='latin-1')

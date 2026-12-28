@@ -1191,3 +1191,16 @@ strays of my wrong call at / (06:08): /rs /rp /lv /v.log /recheck.txt /CALLTARGE
 07:19 QUADRICS_2 built (exit 0), kit check runs; COMPDELETE_1: 11 of 17 drafts equal (v12/uc mk1-3.py)
 07:21 main: C_CARDPOS_1 (004f9df8 only) may be BUILT (owner's words to main: "as long as it matches the way retail did it"); order QUADRICS_2 -> CARDPOS_1 -> COMPDELETE_1; its gate waits for A's slot_copy line; README facts + control link $S/tmp1/cardlink; export FABLE_ROOT after env.sh. COMPDELETE: 00549230 005566a0 equal (mk4.py), 00558770 open
 07:23 COMPDELETE: 16 of 17 drafts equal (mk1-5.py; header opt-in FABLE_RETAIL_CMANAGER_LEVELSLIDER in v12/uc/inc needs main's word); open 006276f0
+07:25 QUADRICS_2 build B1END, precheck PASS; after-build steps. COMPDELETE 006276f0: calls right, 1244 v 1260 (cb1tmp/qa)
+07:27 QUADRICS_2 final 3D OK; sha to main
+07:28 QUADRICS_2 sha 03441d3045 to main; CARDPOS_1 drafting in v12/r9
+07:28 main: LEVELSLIDER header text ACCEPTED, header claimed; main reads QUADRICS_2; NEW fixed step before every build: python3 $S/research/includers.py KITFOLDER_OR_ROWLIST
+07:29 main: QUADRICS_2 read; before gate: a) take 8 of 9 noinline out of unit 1 (keep CQuadric::operator+=, Inline-budget line), b) 00ac96e0 Shape/Identity comments, c) README sentence on noinline; rebuild, cmp 26 objects; if only a/b differ, headers+tests same, objects equal -> full gate at once WITHOUT waiting; send sha + comparison. COMPDELETE: measure+name every noinline/forceinline
+07:34 QUADRICS_2: 8 noinline out, comments cured, drafts 26 equal, pretrial 0 clashes; b3 rebuild starts
+07:35 006276f0 EQUAL natural (qa/u3.cpp): needs ConstructItemCategoryList 0x00626E40 visible in the unit; now cure its copies
+07:43 qa/g4.cpp: 006276f0 AND 00626e40 EQUAL, 0 differing copies; needs draft headers uc/inc/stlport/fable_map.h (LONG_LONG_STOCK_MAP block +_M_erase,_M_find; no user at HEAD) + fable_nuisystem_list_owners.h (DISPATCH_NOINLINE opt-in); 00626e40 not claimed yet -> ask main
+07:44 asked main: claim 00626e40 + 2 header texts (k/uc_keep/*.diff). QUADRICS_2 objects 26 equal (t/objcmp.py), b3 pre-check running
+07:45 main: 00626e40 claimed (COMPDELETE = 19 rows), both headers claimed. fable_map.h text ACCEPTED: prove with full header comparison (hdreqd over all readers), add 0x004DA2AC 0x00592F92 to the block's comment. DISPATCH_NOINLINE: first try (a) dispatch only declared in unit, (b) /d2inlS<N>//d2inlT<N> with range; if either gives both rows + no differing copy take it, no header; else noinline with both results in the Inline-budget line. Q4: rows free of new noinline/forceinline? else each measured+named. QUADRICS_2: gate as agreed
+07:50 QUADRICS_2 sha 0d68eb3a (final.sh 3D OK); gate starts by itself when load < 16 (gatet.sh, wt_cb4_t)
+07:51 main ACCEPTED 0d68eb3a; gate first (bcttb0vhh waits for load<16); then gate line, sha, file count to main
+07:52 h2.cpp + /d2inlT60 = both EQUAL, no copies differ, WITHOUT the owners header -> take the flag; sweeping range

@@ -71,19 +71,19 @@
 #include "engine/COptimisedPrimitive.h"
 extern const float DELTA_NOTIONAL_ZERO;
 namespace QuadricOptimiserInternals {
-__declspec(noinline) void CQuadric::Clear()
+void CQuadric::Clear()
 {
     AA = 0.0; AB = 0.0; AC = 0.0; AD = 0.0; BB = 0.0; BC = 0.0; BD = 0.0; CC = 0.0; CD = 0.0; DD = 0.0; Weight = 0.0;
 }
 
-__declspec(noinline) double CQuadric::EvaluateError(const C3DVector& v) const
+double CQuadric::EvaluateError(const C3DVector& v) const
 {
     float x = v.X, y = v.Y, z = v.Z;
     return (z * z) * CC + (y * z * 2.0f) * BC + (y * y) * BB + (x * z * 2.0f) * AC + (x * y * 2.0f) * AB
          + (z * 2.0f) * CD + (y * 2.0f) * BD + (x * 2.0f) * AD + (x * x) * AA + DD;
 }
 
-__declspec(noinline) CMatrix3x4 CQuadric::GetInverseMatrixPart() const
+CMatrix3x4 CQuadric::GetInverseMatrixPart() const
 {
     CMatrix3x4 matrix;
     double det = GetDeterminant();
@@ -100,6 +100,8 @@ __declspec(noinline) CMatrix3x4 CQuadric::GetInverseMatrixPart() const
     return matrix;
 }
 
+// Inline-budget: __declspec(noinline) on CQuadric::operator+= -- ComputeContraction 0x00AC92C0 calls it at 0x00AC936B and 0x00AC938C; without the mark both calls are
+// expanded and that function has 1,369 bytes for 1,045.
 __declspec(noinline) void CQuadric::operator+=(const CQuadric& other)
 {
     AA += other.AA; AB += other.AB; AC += other.AC; AD += other.AD;
@@ -109,7 +111,7 @@ __declspec(noinline) void CQuadric::operator+=(const CQuadric& other)
     Weight += other.Weight;
 }
 
-__declspec(noinline) C3DVector COptimisedPrimitive::ComputeOptimalVertexPlacement(const CQuadric& quadric, const C3DVector& position1, const C3DVector& position2)
+C3DVector COptimisedPrimitive::ComputeOptimalVertexPlacement(const CQuadric& quadric, const C3DVector& position1, const C3DVector& position2)
 {
     C3DVector midpoint = (position1 + position2) * 0.5f;
     float distance = (position2 - position1).GetMagnitude();
@@ -130,7 +132,7 @@ __declspec(noinline) C3DVector COptimisedPrimitive::ComputeOptimalVertexPlacemen
     return midpoint;
 }
 
-__declspec(noinline) float COptimisedVertex::GetGroupDifference(const COptimisedVertex& other) const
+float COptimisedVertex::GetGroupDifference(const COptimisedVertex& other) const
 {
     float difference = 0.0f;
     std::map<unsigned long, float>::const_iterator i;
@@ -152,7 +154,7 @@ __declspec(noinline) float COptimisedVertex::GetGroupDifference(const COptimised
     return (float)pow((double)difference, 1.0);
 }
 
-__declspec(noinline) float COptimisedPrimitive::ComputeSubContractionCost(const CSubContraction& sub_contraction, const C3DVector& position)
+float COptimisedPrimitive::ComputeSubContractionCost(const CSubContraction& sub_contraction, const C3DVector& position)
 {
     CQuadric quadric;
     float cost;
@@ -168,7 +170,7 @@ __declspec(noinline) float COptimisedPrimitive::ComputeSubContractionCost(const 
     return cost;
 }
 
-__declspec(noinline) void COptimisedPrimitive::ComputeContraction(CVertexPairContraction& contraction)
+void COptimisedPrimitive::ComputeContraction(CVertexPairContraction& contraction)
 {
     unsigned long vertex1 = contraction.SubContractions[0].Index1;
     unsigned long unique1 = Vertices[vertex1].UniqueIndex;
@@ -229,7 +231,7 @@ __declspec(noinline) void COptimisedPrimitive::ComputeContraction(CVertexPairCon
     contraction.Cost = cost;
 }
 
-__declspec(noinline) void COptimisedPrimitive::UpdateCost(const CCountedPointer<CVertexPairContraction>& contraction)
+void COptimisedPrimitive::UpdateCost(const CCountedPointer<CVertexPairContraction>& contraction)
 {
     if (contraction->Exists) {
         VertexPairContractions.erase(contraction->ListIterator);

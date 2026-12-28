@@ -46,7 +46,7 @@ public:
 #ifdef FABLE_RETAIL_CWIDESTRING_REPLACE_PASS32
     // Original lib_wide_string constructors. Both allocation paths expand these.
     FABLE_FORCEINLINE CWideStringData(const wchar_t* text) : Data(text), NoRefs(1) {}
-    FABLE_FORCEINLINE CWideStringData(const wchar_t* text, long length) : Data(text, length), NoRefs(1) {}
+    FABLE_FORCEINLINE CWideStringData(const wchar_t* text, long length) : Data(text, length), NoRefs(0) {}
 #elif defined(FABLE_RETAIL_CWIDESTRINGDATA_CTOR_TEXT)
     // Opt-in (NF220, q12401: row 0x0099C120): Ego_r.pdb / FableWin.pdb ??0CWideStringData@@QAE@PB_WJ@Z (public). Declaration only.
     CWideStringData(const wchar_t* text, long length);
@@ -485,6 +485,7 @@ protected:
     // FableWin 02F66970. The receiver shares the other handle's backing store.
     void SetString(const CWideString& other) {
         if (&other != this && other.PStringData != PStringData) {
+            if (PStringData) UnassignString();
             if (other.PStringData) {
                 PStringData = other.PStringData;
                 ++PStringData->NoRefs;
@@ -528,7 +529,11 @@ public:
     // (out of line at 0x0099AF10) and ?GetLength@CWideString@@QBEJXZ, defined in the CWideString TU and expanded there: ToCharString
     // tests the data pointer for each length (0x0099B2C4..0x0099B2D5, `xor eax,eax` when null) and reads the text through the null
     // select (0x0099B31A..0x0099B32E: L"" at 0x0129A8E0 when null, else the string's start).
+#ifdef FABLE_RETAIL_CWIDESTRING_GETASCHARARRAY_DECL
+    const wchar_t* GetAsCharArray() const;                     // 0x0099AF10, defined in lib_wide_string.cpp (lines 82-92 of FableWin.pdb)
+#else
     const wchar_t* GetAsCharArray() const { return !PStringData ? L"" : PStringData->PeekStringData(); }   // 0x0099AF10
+#endif
     long GetLength() const { return !PStringData ? 0 : PStringData->GetLength(); }
 #else
     const wchar_t* GetAsCharArray() const;                     // 0x0099AF10 ?GetAsCharArray@CWideString@@QBEPBGXZ

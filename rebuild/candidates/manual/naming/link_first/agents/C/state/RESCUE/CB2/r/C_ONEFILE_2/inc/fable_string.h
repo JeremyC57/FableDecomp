@@ -529,7 +529,11 @@ public:
     // (out of line at 0x0099AF10) and ?GetLength@CWideString@@QBEJXZ, defined in the CWideString TU and expanded there: ToCharString
     // tests the data pointer for each length (0x0099B2C4..0x0099B2D5, `xor eax,eax` when null) and reads the text through the null
     // select (0x0099B31A..0x0099B32E: L"" at 0x0129A8E0 when null, else the string's start).
+#ifdef FABLE_RETAIL_CWIDESTRING_GETASCHARARRAY_DECL
+    const wchar_t* GetAsCharArray() const;                     // 0x0099AF10, defined in lib_wide_string.cpp (lines 82-92 of FableWin.pdb)
+#else
     const wchar_t* GetAsCharArray() const { return !PStringData ? L"" : PStringData->PeekStringData(); }   // 0x0099AF10
+#endif
     long GetLength() const { return !PStringData ? 0 : PStringData->GetLength(); }
 #else
     const wchar_t* GetAsCharArray() const;                     // 0x0099AF10 ?GetAsCharArray@CWideString@@QBEPBGXZ

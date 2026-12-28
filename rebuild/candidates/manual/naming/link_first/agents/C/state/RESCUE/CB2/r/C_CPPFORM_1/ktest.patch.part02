@@ -1,0 +1,701 @@
++#pragma comment(linker, "/alternatename:@Construct@12=??0CChunkedFileSuperChunk@@AAE@ABV0@@Z")
++#pragma comment(linker, "/alternatename:_Table=??_7CChunkedFileSuperChunk@@6B@")
++#pragma comment(linker, "/alternatename:??0CBaseClassNonCopyable@@IAE@XZ=@BaseConstruct@4")
++#pragma comment(linker, "/alternatename:?ReadWithSrcChunkOverflow@CDataInputStream@@AAEXPAEJ@Z=_Unexpected")
++#pragma comment(linker, "/alternatename:?InitNewInstance@CChunkedFileChunk@@MBEPAV1@PAV1@@Z=_Unexpected")
++#pragma comment(linker, "/alternatename:?GetAsSuperChunk@CChunkedFileChunk@@UAEPAVCChunkedFileSuperChunk@@XZ=_Unexpected")
++#pragma comment(linker, "/alternatename:?GetAsSuperChunk@CChunkedFileChunk@@UBEPBVCChunkedFileSuperChunk@@XZ=_Unexpected")
++#pragma comment(linker, "/alternatename:?IsUnknownType@CChunkedFileChunk@@UBEHXZ=_Unexpected")
++#pragma comment(linker, "/alternatename:?IsSuperChunk@CChunkedFileChunk@@UBEHXZ=_Unexpected")
++#pragma comment(linker, "/alternatename:?GetChunkInfo@CChunkedFileChunk@@UBE?BVCCharString@@XZ=_Unexpected")
++#pragma comment(linker, "/alternatename:?GetChunkDescription@CChunkedFileChunk@@UBE?BVCCharString@@XZ=_Unexpected")
++#pragma comment(linker, "/alternatename:??_GCChunkedFileChunk@@UAEPAXI@Z=_Unexpected")
++#pragma comment(linker, "/alternatename:??1CBaseClassNonCopyable@@MAE@XZ=_Unexpected")
++#pragma comment(linker, "/alternatename:?WriteToFile@CChunkedFileRawDataChunk@@UBEXAAVCDataOutputStream@@AAVCChunkedFileSaver@@@Z=_Unexpected")
++#pragma comment(linker, "/alternatename:?ReadFromFile@CChunkedFileRawDataChunk@@UAEXAAVCDataInputStream@@KAAVCChunkedFileLoader@@@Z=_Unexpected")
++#pragma comment(linker, "/alternatename:?IsUnknownType@CChunkedFileRawDataChunk@@UBEHXZ=_Unexpected")
++#pragma comment(linker, "/alternatename:??_GCChunkedFileRawDataChunk@@UAEPAXI@Z=_Unexpected")
++#pragma comment(linker, "/alternatename:?InitNewInstance@CChunkedFileSuperChunk@@MBEPAVCChunkedFileChunk@@PAV2@@Z=_Unexpected")
++#pragma comment(linker, "/alternatename:?WriteToFile@CChunkedFileSuperChunk@@UBEXAAVCDataOutputStream@@AAVCChunkedFileSaver@@@Z=_Unexpected")
++#pragma comment(linker, "/alternatename:?GetAsSuperChunk@CChunkedFileSuperChunk@@UAEPAV1@XZ=_Unexpected")
++#pragma comment(linker, "/alternatename:?GetAsSuperChunk@CChunkedFileSuperChunk@@UBEPBV1@XZ=_Unexpected")
++#pragma comment(linker, "/alternatename:?IsSuperChunk@CChunkedFileSuperChunk@@UBEHXZ=_Unexpected")
++#pragma comment(linker, "/alternatename:??_GCChunkedFileSuperChunk@@UAEPAXI@Z=_Unexpected")
++#pragma comment(linker, "/alternatename:?RemoveAllSubChunks@CChunkedFileSuperChunk@@QAEXXZ=_Unexpected")
++#pragma comment(linker, "/alternatename:?FindRegisteredSubChunkType@CChunkedFileSuperChunk@@ABEPBVCChunkedFileChunk@@PBD@Z=_Unexpected")
++
++extern "C" void Unexpected() { std::printf("FAIL unexpected call\n"); std::exit(2); }
++struct Chunk { const void* Table; char Type[5]; char Pad[3]; void* Parent; unsigned long Rest[8]; };   // Rest: +0x10, the members of the derived class
++typedef char ChunkLayout[sizeof(Chunk) == 0x30 ? 1 : -1];
++extern "C" Chunk* __fastcall Construct(Chunk* chunk, int, const Chunk* source);
++extern "C" const void* const Table[];
++
++static Chunk* g_base;
++static int g_bases;
++extern "C" void* __fastcall BaseConstruct(Chunk* chunk) { g_base = chunk; ++g_bases; return chunk; }
++
+ int main()
+ {
+-    SChunkInfo info; info.Flags = 0x11223344; memcpy(info.Type.Code, "MESH", 4);
+-    unsigned char raw[sizeof(CChunkedFileSuperChunk_Retail)]; for (unsigned i = 0; i < sizeof(raw); ++i) raw[i] = 0xAA;
+-    CChunkedFileSuperChunk_Retail* c = new (raw) CChunkedFileSuperChunk_Retail(info);
+-    if (g_base != 1 || strcmp(c->ChunkType, "MESH") != 0 || c->Parent != 0 || c->SubChunks.first || c->SubChunks.last || c->SubChunks.end_of_storage
+-        || c->RegisteredSubChunkTypes.first || c->RegisteredSubChunkTypes.last || c->RegisteredSubChunkTypes.end_of_storage
+-        || offsetof(CChunkedFileSuperChunk_Retail, ChunkType) != 4 || offsetof(CChunkedFileSuperChunk_Retail, Parent) != 0xc
+-        || offsetof(CChunkedFileSuperChunk_Retail, SubChunks) != 0x10 || offsetof(CChunkedFileSuperChunk_Retail, RegisteredSubChunkTypes) != 0x1c
+-        || offsetof(CChunkedFileSuperChunk_Retail, CurrentChunkIndex) != 0x28) { std::printf("00aa83b0_TEST FAIL\n"); return 1; }
+-    std::printf("00aa83b0_TEST PASS\n"); return 0;
+-}
+\ No newline at end of file
++    static const char texts[4][9] = { "VERTEX", "AOBJ", "A\0BCDEF", "\0\0\0\0abc" };   // four characters are taken, whatever they are
++    for (int i = 0; i < 4; ++i) {
++        Chunk chunk, before, source, same;
++        std::memset(&source, 0x5A, sizeof source); std::memcpy(source.Type, texts[i], 4);
++        static int objects[2]; static unsigned long infos[2][3] = { { 1, 0, 0 }, { 1, 0, 0 } };          // both arrays of the source hold two chunks
++        const void* held[2][4] = { { &objects[0], infos[0], &objects[1], infos[1] }, { &objects[1], infos[1], &objects[0], infos[0] } };
++        for (int a = 0; a < 2; ++a) { source.Rest[3 * a] = (unsigned long)&held[a][0]; source.Rest[3 * a + 1] = source.Rest[3 * a + 2] = (unsigned long)(&held[a][0] + 4); }
++        same = source;
++        std::memset(&chunk, 0xCD, sizeof chunk); before = chunk; g_base = 0; g_bases = 0;
++        if (Construct(&chunk, 0, &source) != &chunk || g_bases != 1 || g_base != &chunk || chunk.Table != Table) { std::printf("00aa83b0_TEST FAIL line %d\n", __LINE__); return 1; }
++        if (std::memcmp(chunk.Type, texts[i], 4) || chunk.Type[4] || chunk.Parent) { std::printf("00aa83b0_TEST FAIL line %d\n", __LINE__); return 1; }
++        for (int j = 0; j < 6; ++j) if (chunk.Rest[j]) { std::printf("00aa83b0_TEST FAIL line %d\n", __LINE__); return 1; }      // both arrays (+0x10, +0x1C)
++        if (chunk.Rest[6] != before.Rest[6] || chunk.Rest[7] != before.Rest[7] || std::memcmp(&source, &same, sizeof same)) { std::printf("00aa83b0_TEST FAIL line %d\n", __LINE__); return 1; }
++        if (infos[0][0] != 1 || infos[1][0] != 1) { std::printf("00aa83b0_TEST FAIL line %d\n", __LINE__); return 1; }
++    }
++    std::printf("00aa83b0_TEST PASS\n");
++    return 0;
++}
+diff --git a/rebuild/tests/00/aa/CChunkedFileSuperChunk_CChunkedFileSuperChunk_00aa8490_test.cpp b/rebuild/tests/00/aa/CChunkedFileSuperChunk_CChunkedFileSuperChunk_00aa8490_test.cpp
+index f3f954e..c8ac488 100644
+--- a/rebuild/tests/00/aa/CChunkedFileSuperChunk_CChunkedFileSuperChunk_00aa8490_test.cpp
++++ b/rebuild/tests/00/aa/CChunkedFileSuperChunk_CChunkedFileSuperChunk_00aa8490_test.cpp
+@@ -1,28 +1,94 @@
++// Behaviour test for 0x00AA8490, CChunkedFileSuperChunk::~CChunkedFileSuperChunk(). It links the row's object.
++// First the sub-chunks are taken out, while both arrays are whole; then every element of both arrays lets go of its chunk, both blocks are freed,
++// and the base is destroyed as that of a CChunkedFileChunk.
+ #include <cstdio>
+-#include <stddef.h>
+-static int g_frees = 0, g_ranges = 0, g_removes = 0, g_baseDtors = 0; static void* g_freed[2]; static void* g_rangeFirst[2];
+-extern "C" void __cdecl free_stub(void* block) { g_freed[g_frees++ & 1] = block; }
+-#define free free_stub
+-struct CBaseClassNonCopyable { virtual void v00() { } ~CBaseClassNonCopyable() { ++g_baseDtors; } };
+-struct CChunkedFileChunk_Retail : CBaseClassNonCopyable { unsigned char _body[0x0c]; virtual void v00() { } ~CChunkedFileChunk_Retail() { } };
+-struct CCountedChunk { void* m_pObject; void* m_pCount; };
+-struct SNonscalarPtrIteratorTag { SNonscalarPtrIteratorTag() { } };
+-void __fastcall DestroyRange(CCountedChunk* first, CCountedChunk* last, const SNonscalarPtrIteratorTag&) { g_rangeFirst[g_ranges++ & 1] = first; (void)last; }
+-template<class T> struct CRetailArray { T* first; T* last; T* end_of_storage; ~CRetailArray() { DestroyRange(first, last, SNonscalarPtrIteratorTag()); if (first != 0) free(first); } };
+-struct CChunkedFileSuperChunk_Retail : CChunkedFileChunk_Retail {
+-    CRetailArray<CCountedChunk> SubChunks; CRetailArray<CCountedChunk> RegisteredSubChunkTypes; unsigned long CurrentChunkIndex;
+-    virtual void v00() { }
+-    void RemoveAllSubChunks() { ++g_removes; }
+-    ~CChunkedFileSuperChunk_Retail() { RemoveAllSubChunks(); }
+-};
+-int main()
++#include <cstdlib>
++#include <cstring>
++
++#pragma comment(linker, "/alternatename:@Destroy@4=??1CChunkedFileSuperChunk@@UAE@XZ")
++#pragma comment(linker, "/alternatename:_Table=??_7CChunkedFileSuperChunk@@6B@")
++#pragma comment(linker, "/alternatename:_BaseTable=??_7CChunkedFileChunk@@6B@")
++#pragma comment(linker, "/alternatename:??1CBaseClassNonCopyable@@MAE@XZ=@BaseDestroy@4")
++#pragma comment(linker, "/alternatename:?RemoveAllSubChunks@CChunkedFileSuperChunk@@QAEXXZ=@RemoveAll@4")
++#pragma comment(linker, "/alternatename:?ReadWithSrcChunkOverflow@CDataInputStream@@AAEXPAEJ@Z=_Unexpected")
++#pragma comment(linker, "/alternatename:?InitNewInstance@CChunkedFileChunk@@MBEPAV1@PAV1@@Z=_Unexpected")
++#pragma comment(linker, "/alternatename:?GetAsSuperChunk@CChunkedFileChunk@@UAEPAVCChunkedFileSuperChunk@@XZ=_Unexpected")
++#pragma comment(linker, "/alternatename:?GetAsSuperChunk@CChunkedFileChunk@@UBEPBVCChunkedFileSuperChunk@@XZ=_Unexpected")
++#pragma comment(linker, "/alternatename:?IsUnknownType@CChunkedFileChunk@@UBEHXZ=_Unexpected")
++#pragma comment(linker, "/alternatename:?IsSuperChunk@CChunkedFileChunk@@UBEHXZ=_Unexpected")
++#pragma comment(linker, "/alternatename:?GetChunkInfo@CChunkedFileChunk@@UBE?BVCCharString@@XZ=_Unexpected")
++#pragma comment(linker, "/alternatename:?GetChunkDescription@CChunkedFileChunk@@UBE?BVCCharString@@XZ=_Unexpected")
++#pragma comment(linker, "/alternatename:??_GCChunkedFileChunk@@UAEPAXI@Z=_Unexpected")
++#pragma comment(linker, "/alternatename:??0CBaseClassNonCopyable@@IAE@XZ=_Unexpected")
++#pragma comment(linker, "/alternatename:?WriteToFile@CChunkedFileRawDataChunk@@UBEXAAVCDataOutputStream@@AAVCChunkedFileSaver@@@Z=_Unexpected")
++#pragma comment(linker, "/alternatename:?ReadFromFile@CChunkedFileRawDataChunk@@UAEXAAVCDataInputStream@@KAAVCChunkedFileLoader@@@Z=_Unexpected")
++#pragma comment(linker, "/alternatename:?IsUnknownType@CChunkedFileRawDataChunk@@UBEHXZ=_Unexpected")
++#pragma comment(linker, "/alternatename:??_GCChunkedFileRawDataChunk@@UAEPAXI@Z=_Unexpected")
++#pragma comment(linker, "/alternatename:?InitNewInstance@CChunkedFileSuperChunk@@MBEPAVCChunkedFileChunk@@PAV2@@Z=_Unexpected")
++#pragma comment(linker, "/alternatename:?WriteToFile@CChunkedFileSuperChunk@@UBEXAAVCDataOutputStream@@AAVCChunkedFileSaver@@@Z=_Unexpected")
++#pragma comment(linker, "/alternatename:?GetAsSuperChunk@CChunkedFileSuperChunk@@UAEPAV1@XZ=_Unexpected")
++#pragma comment(linker, "/alternatename:?GetAsSuperChunk@CChunkedFileSuperChunk@@UBEPBV1@XZ=_Unexpected")
++#pragma comment(linker, "/alternatename:?IsSuperChunk@CChunkedFileSuperChunk@@UBEHXZ=_Unexpected")
++#pragma comment(linker, "/alternatename:??_GCChunkedFileSuperChunk@@UAEPAXI@Z=_Unexpected")
++#pragma comment(linker, "/alternatename:?FindRegisteredSubChunkType@CChunkedFileSuperChunk@@ABEPBVCChunkedFileChunk@@PBD@Z=_Unexpected")
++
++extern "C" void Unexpected() { std::printf("FAIL unexpected call\n"); std::exit(2); }
++struct Info { unsigned long References; void (__fastcall* Delete)(void* data); void* Data; };
++struct Pointer { void* Data; Info* Count; };
++struct Super { const void* Table; char Type[8]; void* Parent; Pointer* First[2][3]; unsigned long Index; };   // First[i]: begin, end and end of the block of array i, 0x0C bytes each
++typedef char SuperLayout[sizeof(Super) == 0x2C ? 1 : -1];
++extern "C" void __fastcall Destroy(Super* chunk);
++extern "C" const void* const Table[];
++extern "C" const void* const BaseTable[];
++
++static Super g_chunk;
++static Pointer g_arrays[2][3];
++static Info g_infos[4];
++static int g_objects[4], g_deleted[4], g_infoFrees[4], g_frees[2], g_step, g_bad;
++static void __fastcall DeleteObject(void* data)
++{
++    if (g_step != 1) g_bad = 1;
++    for (int i = 0; i < 4; ++i) if (data == &g_objects[i]) { ++g_deleted[i]; return; }
++    g_bad = 1;
++}
++extern "C" void __fastcall RemoveAll(Super* chunk)
++{
++    if (chunk != &g_chunk || g_step != 0 || chunk->Table != Table || g_infos[1].References != 2 || g_frees[0] || g_frees[1]) g_bad = 1;
++    g_step = 1;
++}
++extern "C" void __fastcall BaseDestroy(Super* chunk)
++{
++    if (chunk != &g_chunk || g_step != 1 || chunk->Table != BaseTable) g_bad = 1;
++    g_step = 2;
++}
++void operator delete(void* block) { for (int i = 0; i < 4; ++i) if (block == &g_infos[i]) { ++g_infoFrees[i]; return; } }
++extern "C" void __cdecl free(void* block)
+ {
+-    CCountedChunk a[2], b[3];
+-    {
+-        CChunkedFileSuperChunk_Retail chunk;
+-        chunk.SubChunks.first = a; chunk.SubChunks.last = a + 2; chunk.RegisteredSubChunkTypes.first = b; chunk.RegisteredSubChunkTypes.last = b + 3;
++    for (int i = 0; i < 2; ++i) if (block == g_arrays[i]) { ++g_frees[i]; if (g_step != 1) g_bad = 1; }
++}
++
++static bool Run(int counts, bool blocks)
++{
++    std::memset(&g_chunk, 0xCD, sizeof g_chunk); std::memset(g_frees, 0, sizeof g_frees); g_step = g_bad = 0;
++    // Object 0 is held once; 1 twice by the arrays; 2 by one array and by somebody else; element 2 of both arrays is empty.
++    for (int i = 0; i < 4; ++i) { Info info = { i == 1 ? 2 : i == 2 ? 2 : 1, DeleteObject, &g_objects[i] }; g_infos[i] = info; g_deleted[i] = g_infoFrees[i] = 0; }
++    int held[2][3] = { { 0, 1, -1 }, { 1, 2, -1 } };
++    for (int a = 0; a < 2; ++a) {
++        for (int i = 0; i < 3; ++i) { g_arrays[a][i].Data = held[a][i] < 0 ? 0 : &g_objects[held[a][i]]; g_arrays[a][i].Count = held[a][i] < 0 ? 0 : &g_infos[held[a][i]]; }
++        g_chunk.First[a][0] = blocks ? g_arrays[a] : 0; g_chunk.First[a][1] = blocks ? g_arrays[a] + counts : 0; g_chunk.First[a][2] = blocks ? g_arrays[a] + 3 : 0;
+     }
+-    if (g_removes != 1 || g_ranges != 2 || g_rangeFirst[0] != b || g_rangeFirst[1] != a || g_frees != 2 || g_freed[0] != b || g_freed[1] != a || g_baseDtors != 1
+-        || offsetof(CChunkedFileSuperChunk_Retail, SubChunks) != 0x10 || offsetof(CChunkedFileSuperChunk_Retail, RegisteredSubChunkTypes) != 0x1c || sizeof(CChunkedFileSuperChunk_Retail) != 0x2c) { std::printf("00aa8490_TEST FAIL\n"); return 1; }
+-    std::printf("00aa8490_TEST PASS\n"); return 0;
+-}
+\ No newline at end of file
++    g_chunk.Table = Table;
++    Destroy(&g_chunk);
++    bool full = blocks && counts == 3;
++    for (int i = 0; i < 4; ++i) if (g_deleted[i] != (full && i < 2) || g_infoFrees[i] != (full && i < 2)) return false;
++    return !g_bad && g_step == 2 && g_frees[0] == blocks && g_frees[1] == blocks && g_infos[2].References == (full ? 1u : 2u) && g_infos[3].References == 1;
++}
++
++int main()
++{
++    if (!Run(3, true)) { std::printf("00aa8490_TEST FAIL line %d\n", __LINE__); return 1; }
++    if (!Run(0, true)) { std::printf("00aa8490_TEST FAIL line %d\n", __LINE__); return 1; }     // empty arrays that own a block
++    if (!Run(0, false)) { std::printf("00aa8490_TEST FAIL line %d\n", __LINE__); return 1; }    // arrays that never had one
++    std::printf("00aa8490_TEST PASS\n");
++    return 0;
++}
+diff --git a/rebuild/tests/00/aa/CChunkedFileSuperChunk_AddSubChunk_00aa84f0_test.cpp b/rebuild/tests/00/aa/CChunkedFileSuperChunk_AddSubChunk_00aa84f0_test.cpp
+index e044e4a..fc6857d 100644
+--- a/rebuild/tests/00/aa/CChunkedFileSuperChunk_AddSubChunk_00aa84f0_test.cpp
++++ b/rebuild/tests/00/aa/CChunkedFileSuperChunk_AddSubChunk_00aa84f0_test.cpp
+@@ -1,184 +1,66 @@
++// Behaviour test for 0x00AA84F0, CChunkedFileSuperChunk::AddSubChunk(chunk). It links the row's object.
++// The chunk gets this super chunk as its parent, and a counted reference to it goes to the end of the sub-chunks. The old block of the list is given back when it grows.
+ #include <cstdio>
+-#include <new>
+-#include <stdlib.h>
+-#include <string.h>
+-#ifndef _MSC_VER
+-#define __fastcall
+-typedef unsigned long long u64;
+-#else
+-typedef unsigned __int64 u64;
+-#endif
++#include <cstdlib>
++#include <cstring>
+ 
+-static int g_fail = 0;
+-static void Check(bool ok) { if (!ok) g_fail = 1; }
++#pragma comment(linker, "/alternatename:@Add@12=?AddSubChunk@CChunkedFileSuperChunk@@QAEXABV?$CCountedPointer@VCChunkedFileChunk@@@@@Z")
++#pragma comment(linker, "/alternatename:?ReadWithSrcChunkOverflow@CDataInputStream@@AAEXPAEJ@Z=_Unexpected")
++#pragma comment(linker, "/alternatename:?InitNewInstance@CChunkedFileChunk@@MBEPAV1@PAV1@@Z=_Unexpected")
++#pragma comment(linker, "/alternatename:?GetAsSuperChunk@CChunkedFileChunk@@UAEPAVCChunkedFileSuperChunk@@XZ=_Unexpected")
++#pragma comment(linker, "/alternatename:?GetAsSuperChunk@CChunkedFileChunk@@UBEPBVCChunkedFileSuperChunk@@XZ=_Unexpected")
++#pragma comment(linker, "/alternatename:?IsUnknownType@CChunkedFileChunk@@UBEHXZ=_Unexpected")
++#pragma comment(linker, "/alternatename:?IsSuperChunk@CChunkedFileChunk@@UBEHXZ=_Unexpected")
++#pragma comment(linker, "/alternatename:?GetChunkInfo@CChunkedFileChunk@@UBE?BVCCharString@@XZ=_Unexpected")
++#pragma comment(linker, "/alternatename:?GetChunkDescription@CChunkedFileChunk@@UBE?BVCCharString@@XZ=_Unexpected")
++#pragma comment(linker, "/alternatename:??_GCChunkedFileChunk@@UAEPAXI@Z=_Unexpected")
++#pragma comment(linker, "/alternatename:??0CBaseClassNonCopyable@@IAE@XZ=_Unexpected")
++#pragma comment(linker, "/alternatename:??1CBaseClassNonCopyable@@MAE@XZ=_Unexpected")
++#pragma comment(linker, "/alternatename:?WriteToFile@CChunkedFileRawDataChunk@@UBEXAAVCDataOutputStream@@AAVCChunkedFileSaver@@@Z=_Unexpected")
++#pragma comment(linker, "/alternatename:?ReadFromFile@CChunkedFileRawDataChunk@@UAEXAAVCDataInputStream@@KAAVCChunkedFileLoader@@@Z=_Unexpected")
++#pragma comment(linker, "/alternatename:?IsUnknownType@CChunkedFileRawDataChunk@@UBEHXZ=_Unexpected")
++#pragma comment(linker, "/alternatename:??_GCChunkedFileRawDataChunk@@UAEPAXI@Z=_Unexpected")
++#pragma comment(linker, "/alternatename:?InitNewInstance@CChunkedFileSuperChunk@@MBEPAVCChunkedFileChunk@@PAV2@@Z=_Unexpected")
++#pragma comment(linker, "/alternatename:?WriteToFile@CChunkedFileSuperChunk@@UBEXAAVCDataOutputStream@@AAVCChunkedFileSaver@@@Z=_Unexpected")
++#pragma comment(linker, "/alternatename:?GetAsSuperChunk@CChunkedFileSuperChunk@@UAEPAV1@XZ=_Unexpected")
++#pragma comment(linker, "/alternatename:?GetAsSuperChunk@CChunkedFileSuperChunk@@UBEPBV1@XZ=_Unexpected")
++#pragma comment(linker, "/alternatename:?IsSuperChunk@CChunkedFileSuperChunk@@UBEHXZ=_Unexpected")
++#pragma comment(linker, "/alternatename:??_GCChunkedFileSuperChunk@@UAEPAXI@Z=_Unexpected")
++#pragma comment(linker, "/alternatename:?RemoveAllSubChunks@CChunkedFileSuperChunk@@QAEXXZ=_Unexpected")
++#pragma comment(linker, "/alternatename:?FindRegisteredSubChunkType@CChunkedFileSuperChunk@@ABEPBVCChunkedFileChunk@@PBD@Z=_Unexpected")
+ 
+-static int g_deleted = 0;
+-class CCPPointerInfo { public:                                 // the shared count block
+-    long  RefCount;
+-    void (__fastcall* DeleteFunc)(void* data);
+-    void* Data;
+-};
+-template <class T> class CCountedPointer {
+-public:
+-    T*              Data;
+-    CCPPointerInfo* Info;
+-    CCountedPointer() : Data(0), Info(0) { }
+-    explicit CCountedPointer(T* data) : Data(0), Info(0) { Reset(data); }
+-    CCountedPointer(const CCountedPointer& other) : Data(other.Data), Info(other.Info) { if (Info) ++Info->RefCount; }
+-    ~CCountedPointer() { Release(); }
+-    static void __fastcall DeleteData(void* data) { ++g_deleted; delete (T*)data; }
+-    void Release()
+-    {
+-        if (Info) {
+-            --Info->RefCount;
+-            if (Info->RefCount == 0) {
+-                Info->DeleteFunc(Info->Data);
+-                delete Info;
+-            }
+-        }
+-        Data = 0;
+-        Info = 0;
+-    }
+-    void Reset(T* data)
+-    {
+-        Release();
+-        if (data) {
+-            Info = new CCPPointerInfo;
+-            Info->RefCount = 1;
+-            Info->DeleteFunc = &CCountedPointer<T>::DeleteData;
+-            Info->Data = data;
+-            Data = data;
+-        }
+-    }
+-    CCountedPointer& operator=(const CCountedPointer& other)
+-    {
+-        CCPPointerInfo* info = other.Info;
+-        T* data = other.Data;
+-        if (Info != info) {
+-            if (Info) {
+-                --Info->RefCount;
+-                if (Info->RefCount == 0) {
+-                    Info->DeleteFunc(Info->Data);
+-                    delete Info;
+-                }
+-            }
+-            Data = data;
+-            Info = info;
+-            if (Info)
+-                ++Info->RefCount;
+-        }
+-        return *this;
+-    }
+-    long Count() const { return Info ? Info->RefCount : 0; }
+-    T* operator->() const { return Data; }
+-};
+-
+-static int g_blocks = 0;
+-template <class T> class TVec {                         // STLport vector<T>: start / finish / end of storage
+-public:
+-    T* start;
+-    T* finish;
+-    T* eos;
+-    TVec() : start(0), finish(0), eos(0) { }
+-    ~TVec() { Destroy(start, finish); Free(start); }
+-    unsigned int size() const { return (unsigned int)(finish - start); }
+-    unsigned int capacity() const { return (unsigned int)(eos - start); }
+-    T& operator[](unsigned int i) { return start[i]; }
+-    const T& operator[](unsigned int i) const { return start[i]; }
+-    static void Destroy(T* first, T* last) { for (; first != last; ++first) first->~T(); }
+-    static void Free(T* p) { if (p) { --g_blocks; free(p); } }
+-    void InsertOverflow(T* pos, const T& x, unsigned int fillLen, bool atEnd)
+-    {
+-        unsigned int oldSize = size();
+-        unsigned int len = oldSize + (oldSize < fillLen ? fillLen : oldSize);
+-        T* newStart = (T*)malloc(len * sizeof(T));
+-        ++g_blocks;
+-        T* newFinish = newStart;
+-        for (T* p = start; p != pos; ++p, ++newFinish)
+-            new (newFinish) T(*p);
+-        for (unsigned int n = fillLen; n > 0; --n, ++newFinish)
+-            new (newFinish) T(x);
+-        if (!atEnd)
+-            for (T* q = pos; q != finish; ++q, ++newFinish)
+-                new (newFinish) T(*q);
+-        Destroy(start, finish);
+-        Free(start);
+-        start = newStart;
+-        finish = newFinish;
+-        eos = newStart + len;
+-    }
+-    void push_back(const T& x)
+-    {
+-        if (finish != eos) {
+-            new (finish) T(x);
+-            ++finish;
+-        } else
+-            InsertOverflow(finish, x, 1, true);
+-    }
+-    void swap(TVec& o)
+-    {
+-        T* t = start; start = o.start; o.start = t;
+-        t = finish; finish = o.finish; o.finish = t;
+-        t = eos; eos = o.eos; o.eos = t;
+-    }
+-private:
+-    TVec(const TVec&);
+-    TVec& operator=(const TVec&);
+-};
+-
+-class CChunkedFileSuperChunk;
+-class CChunkedFileChunk {
+-public:
+-    CChunkedFileSuperChunk* Parent;
+-    CChunkedFileChunk() : Parent(0) { }
+-    virtual ~CChunkedFileChunk() { }
+-    void SetParent(CChunkedFileSuperChunk* parent) { Parent = parent; }
+-};
+-typedef CCountedPointer<CChunkedFileChunk> TChunkPtr;
+-class CChunkedFileSuperChunk : public CChunkedFileChunk {
+-public:
+-    TVec<TChunkPtr> SubChunks;
+-    TVec<TChunkPtr> RegisteredSubChunkTypes;
+-    unsigned long   CurrentChunkIndex;
+-    CChunkedFileSuperChunk() : CurrentChunkIndex(0) { }
+-    // 0x00AA84F0: adopt the chunk and append it
+-    void AddSubChunk(const TChunkPtr& chunk)
+-    {
+-        chunk->SetParent(this);
+-        SubChunks.push_back(chunk);
+-    }
+-    // 0x00AA87E0: append a prototype chunk type
+-    void RegisterSubChunkType(const TChunkPtr& chunk)
+-    {
+-        RegisteredSubChunkTypes.push_back(chunk);
+-    }
+-};
++extern "C" void Unexpected() { std::printf("FAIL unexpected call\n"); std::exit(2); }
++struct Chunk { const void* Table; char Type[5]; char Pad[3]; void* Parent; unsigned long Rest[8]; };   // Rest: +0x10, the members of the derived class
++typedef char ChunkLayout[sizeof(Chunk) == 0x30 ? 1 : -1];
++struct Info { unsigned long References; void (__fastcall* Delete)(void* data); void* Data; };
++struct Pointer { void* Data; Info* Count; };
++struct Super { const void* Table; char Type[8]; void* Parent; Pointer* First[2][3]; unsigned long Index; };   // First[i]: begin, end and end of the block of array i, 0x0C bytes each
++typedef char SuperLayout[sizeof(Super) == 0x2C ? 1 : -1];
++extern "C" void __fastcall Add(Super* super, int, const Pointer* chunk);
++static char g_heap[1 << 18]; static size_t g_used; static void* g_block[4096]; static int g_live[4096], g_blocks, g_bad;
++extern "C" void* __cdecl malloc(size_t size) { if (g_blocks == 4096 || g_used + size > sizeof g_heap) { std::printf("FAIL no memory\n"); std::exit(2); } void* p = g_heap + g_used; g_used += (size + 7) & ~7u; g_block[g_blocks] = p; g_live[g_blocks++] = 1; return p; }
++extern "C" void __cdecl free(void* p) { if (!p) return; for (int i = 0; i < g_blocks; ++i) if (g_block[i] == p) { if (!g_live[i]) g_bad = 1; g_live[i] = 0; return; } g_bad = 1; }
++void* operator new(size_t) { g_bad = 1; return 0; }
++void operator delete(void*) { g_bad = 1; }                                                 // no object is made or deleted here
++static void __fastcall DeleteObject(void*) { g_bad = 1; }                                    // nobody lets go of the last reference
++#define CHECK(x) if (!(x)) { std::printf("00aa84f0_TEST FAIL line %d\n", __LINE__); return 1; }
+ 
+ int main()
+ {
+-    {
+-        TChunkPtr a(new CChunkedFileChunk);
+-        TChunkPtr b(new CChunkedFileChunk);
+-        TChunkPtr c(new CChunkedFileChunk);
+-        {
+-            CChunkedFileSuperChunk s;
+-            s.AddSubChunk(a);
+-            s.AddSubChunk(b);
+-            s.AddSubChunk(c);
+-            Check(s.SubChunks.size() == 3 && s.SubChunks.capacity() == 4);
+-            Check(s.SubChunks[0].Data == a.Data && s.SubChunks[2].Data == c.Data);
+-            Check(a.Count() == 2 && b.Count() == 2 && c.Count() == 2);
+-            Check(a->Parent == &s && c->Parent == &s);
+-            Check(s.RegisteredSubChunkTypes.size() == 0);
+-        }
+-        Check(a.Count() == 1 && g_deleted == 0);
+-    }
+-    Check(g_deleted == 3 && g_blocks == 0);
+-
+-    if (g_fail) {
+-        std::printf("00aa84f0_TEST FAIL\n");
+-        return 1;
++    Super super, before; std::memset(&super, 0xCD, sizeof super); super.First[0][0] = super.First[0][1] = super.First[0][2] = super.First[1][0] = super.First[1][1] = super.First[1][2] = 0; before = super;
++    int first = g_blocks;                                                                    // what the C library took before main
++    static Chunk chunks[6], old[6]; static Info infos[6]; const int order[9] = { 0, 1, 2, 0, 3, 4, 5, 5, 1 }; int held[6] = { 1, 1, 1, 1, 1, 1 };
++    std::memset(chunks, 0xAB, sizeof chunks); std::memcpy(old, chunks, sizeof old);
++    for (int i = 0; i < 6; ++i) { Info info = { 1, DeleteObject, &chunks[i] }; infos[i] = info; }
++    for (int n = 0; n < 9; ++n) {
++        Pointer from = { &chunks[order[n]], &infos[order[n]] }, same = from; ++held[order[n]];
++        Add(&super, 0, &from);
++        CHECK(!g_bad && !std::memcmp(&from, &same, sizeof from) && super.First[0][1] - super.First[0][0] == n + 1 && super.First[0][2] >= super.First[0][1]);
++        for (int i = 0; i <= n; ++i) CHECK(super.First[0][0][i].Data == &chunks[order[i]] && super.First[0][0][i].Count == &infos[order[i]]);
++        for (int i = 0; i < 6; ++i) { CHECK(infos[i].References == (unsigned long)held[i] && chunks[i].Parent == (held[i] > 1 ? &super : old[i].Parent)); Chunk c = chunks[i]; c.Parent = old[i].Parent; CHECK(!std::memcmp(&c, &old[i], sizeof c)); }
++        int live = 0; for (int i = first; i < g_blocks; ++i) live += g_live[i]; CHECK(live == 1);
++        Super s = super; std::memcpy(s.First[0], before.First[0], sizeof s.First[0]); CHECK(!std::memcmp(&s, &before, sizeof s));
+     }
+     std::printf("00aa84f0_TEST PASS\n");
+     return 0;
+-}
+\ No newline at end of file
++}
+diff --git a/rebuild/tests/00/aa/CChunkedFileChunk_ScalarDeletingDestructor_00aa8d50_test.cpp b/rebuild/tests/00/aa/CChunkedFileChunk_ScalarDeletingDestructor_00aa8d50_test.cpp
+index b720b75..accb53a 100644
+--- a/rebuild/tests/00/aa/CChunkedFileChunk_ScalarDeletingDestructor_00aa8d50_test.cpp
++++ b/rebuild/tests/00/aa/CChunkedFileChunk_ScalarDeletingDestructor_00aa8d50_test.cpp
+@@ -1,10 +1,52 @@
++// Behaviour test for 0x00AA8D50, the scalar deleting destructor of CChunkedFileChunk. It links the row's object.
++// The base is destroyed, and with bit 0 of the flags the object is deleted after that; the object is returned and nothing else of it is written.
+ #include <cstdio>
+-static int g_d = 0; struct Base { virtual void v00() {} ~Base() { ++g_d; } };
+-struct X : Base { virtual ~X() { } };
++#include <cstdlib>
++#include <cstring>
++
++#pragma comment(linker, "/alternatename:@Run@12=??_GCChunkedFileChunk@@UAEPAXI@Z")
++#pragma comment(linker, "/alternatename:_BaseTable=??_7CChunkedFileChunk@@6B@")
++#pragma comment(linker, "/alternatename:??1CBaseClassNonCopyable@@MAE@XZ=@BaseDestroy@4")
++#pragma comment(linker, "/alternatename:?ReadWithSrcChunkOverflow@CDataInputStream@@AAEXPAEJ@Z=_Unexpected")
++#pragma comment(linker, "/alternatename:?InitNewInstance@CChunkedFileChunk@@MBEPAV1@PAV1@@Z=_Unexpected")
++#pragma comment(linker, "/alternatename:?GetAsSuperChunk@CChunkedFileChunk@@UAEPAVCChunkedFileSuperChunk@@XZ=_Unexpected")
++#pragma comment(linker, "/alternatename:?GetAsSuperChunk@CChunkedFileChunk@@UBEPBVCChunkedFileSuperChunk@@XZ=_Unexpected")
++#pragma comment(linker, "/alternatename:?IsUnknownType@CChunkedFileChunk@@UBEHXZ=_Unexpected")
++#pragma comment(linker, "/alternatename:?IsSuperChunk@CChunkedFileChunk@@UBEHXZ=_Unexpected")
++#pragma comment(linker, "/alternatename:?GetChunkInfo@CChunkedFileChunk@@UBE?BVCCharString@@XZ=_Unexpected")
++#pragma comment(linker, "/alternatename:?GetChunkDescription@CChunkedFileChunk@@UBE?BVCCharString@@XZ=_Unexpected")
++#pragma comment(linker, "/alternatename:??0CBaseClassNonCopyable@@IAE@XZ=_Unexpected")
++#pragma comment(linker, "/alternatename:?WriteToFile@CChunkedFileRawDataChunk@@UBEXAAVCDataOutputStream@@AAVCChunkedFileSaver@@@Z=_Unexpected")
++#pragma comment(linker, "/alternatename:?ReadFromFile@CChunkedFileRawDataChunk@@UAEXAAVCDataInputStream@@KAAVCChunkedFileLoader@@@Z=_Unexpected")
++#pragma comment(linker, "/alternatename:?IsUnknownType@CChunkedFileRawDataChunk@@UBEHXZ=_Unexpected")
++#pragma comment(linker, "/alternatename:??_GCChunkedFileRawDataChunk@@UAEPAXI@Z=_Unexpected")
++#pragma comment(linker, "/alternatename:?InitNewInstance@CChunkedFileSuperChunk@@MBEPAVCChunkedFileChunk@@PAV2@@Z=_Unexpected")
++#pragma comment(linker, "/alternatename:?WriteToFile@CChunkedFileSuperChunk@@UBEXAAVCDataOutputStream@@AAVCChunkedFileSaver@@@Z=_Unexpected")
++#pragma comment(linker, "/alternatename:?GetAsSuperChunk@CChunkedFileSuperChunk@@UAEPAV1@XZ=_Unexpected")
++#pragma comment(linker, "/alternatename:?GetAsSuperChunk@CChunkedFileSuperChunk@@UBEPBV1@XZ=_Unexpected")
++#pragma comment(linker, "/alternatename:?IsSuperChunk@CChunkedFileSuperChunk@@UBEHXZ=_Unexpected")
++#pragma comment(linker, "/alternatename:??_GCChunkedFileSuperChunk@@UAEPAXI@Z=_Unexpected")
++#pragma comment(linker, "/alternatename:?RemoveAllSubChunks@CChunkedFileSuperChunk@@QAEXXZ=_Unexpected")
++#pragma comment(linker, "/alternatename:?FindRegisteredSubChunkType@CChunkedFileSuperChunk@@ABEPBVCChunkedFileChunk@@PBD@Z=_Unexpected")
++
++extern "C" void Unexpected() { std::printf("FAIL unexpected call\n"); std::exit(2); }
++struct Chunk { const void* Table; char Type[5]; char Pad[3]; void* Parent; unsigned long Rest[8]; };   // Rest: +0x10, the members of the derived class
++typedef char ChunkLayout[sizeof(Chunk) == 0x30 ? 1 : -1];
++extern "C" Chunk* __fastcall Run(Chunk* chunk, int, unsigned int flags);
++extern "C" const void* const BaseTable[];
++static Chunk g_chunk; static int g_bases, g_deletes, g_bad;
++void operator delete(void* block) { if (block != &g_chunk || g_bases != 1) g_bad = 1; ++g_deletes; }
++extern "C" void __fastcall BaseDestroy(Chunk* chunk) { if (chunk != &g_chunk || chunk->Table != BaseTable || g_deletes) g_bad = 1; ++g_bases; }
++#define CHECK(x) if (!(x)) { std::printf("00aa8d50_TEST FAIL line %d\n", __LINE__); return 1; }
++
+ int main()
+ {
+-    X* x = new X; delete x; if (g_d != 1) { std::printf("00aa8d50_TEST FAIL\n"); return 1; }
+-
++    for (unsigned int flags = 0; flags < 4; ++flags) {
++        Chunk before; std::memset(&g_chunk, 0xCD, sizeof g_chunk); before = g_chunk; g_bases = g_deletes = g_bad = 0;
++        CHECK(Run(&g_chunk, 0, flags) == &g_chunk);
++        CHECK(!g_bad && g_bases == 1 && g_deletes == int(flags & 1));
++        before.Table = g_chunk.Table; CHECK(!std::memcmp(&before, &g_chunk, sizeof before));   // the object is a static one here, it is still there
++    }
+     std::printf("00aa8d50_TEST PASS\n");
+     return 0;
+-}
+\ No newline at end of file
++}
+diff --git a/rebuild/tests/00/aa/CChunkedFileRawDataChunk_scalardeletingdestructor_00aa8d80_test.cpp b/rebuild/tests/00/aa/CChunkedFileRawDataChunk_scalardeletingdestructor_00aa8d80_test.cpp
+index d928220..57501b7 100644
+--- a/rebuild/tests/00/aa/CChunkedFileRawDataChunk_scalardeletingdestructor_00aa8d80_test.cpp
++++ b/rebuild/tests/00/aa/CChunkedFileRawDataChunk_scalardeletingdestructor_00aa8d80_test.cpp
+@@ -1,27 +1,55 @@
++// Behaviour test for 0x00AA8D80, the scalar deleting destructor of CChunkedFileRawDataChunk. It links the row's object.
++// The data block is given back with delete[], the base is destroyed, and with bit 0 of the flags the object is deleted after that; the object is returned.
+ #include <cstdio>
+-#include <cstddef>
+-// Behaviour test for CChunkedFileRawDataChunk scalar deleting destructor (0x00AA8D80): the raw data block is
+-// released with delete[] (null is fine), then the CChunkedFileChunk and CBase layers.
+-static int g_order[8]; static int g_n = 0;
+-class CBaseClassNonCopyable {
+-public:  virtual ~CBaseClassNonCopyable() { g_order[g_n++] = 1; } };
+-class CChunkedFileChunk : public CBaseClassNonCopyable { public: virtual ~CChunkedFileChunk() { g_order[g_n++] = 2; } };
+-struct CChunkedFileRawDataChunk : CChunkedFileChunk {
+-    unsigned char* Data; unsigned long ByteSize;
+-    CChunkedFileRawDataChunk() : Data(0), ByteSize(0) { }
+-    virtual ~CChunkedFileRawDataChunk() { delete[] Data; g_order[g_n++] = 3; }
+-};
++#include <cstdlib>
++#include <cstring>
++
++#pragma comment(linker, "/alternatename:@Run@12=??_GCChunkedFileRawDataChunk@@UAEPAXI@Z")
++#pragma comment(linker, "/alternatename:_Table=??_7CChunkedFileRawDataChunk@@6B@")
++#pragma comment(linker, "/alternatename:_BaseTable=??_7CChunkedFileChunk@@6B@")
++#pragma comment(linker, "/alternatename:??1CBaseClassNonCopyable@@MAE@XZ=@BaseDestroy@4")
++#pragma comment(linker, "/alternatename:?ReadWithSrcChunkOverflow@CDataInputStream@@AAEXPAEJ@Z=_Unexpected")
++#pragma comment(linker, "/alternatename:?InitNewInstance@CChunkedFileChunk@@MBEPAV1@PAV1@@Z=_Unexpected")
++#pragma comment(linker, "/alternatename:?GetAsSuperChunk@CChunkedFileChunk@@UAEPAVCChunkedFileSuperChunk@@XZ=_Unexpected")
++#pragma comment(linker, "/alternatename:?GetAsSuperChunk@CChunkedFileChunk@@UBEPBVCChunkedFileSuperChunk@@XZ=_Unexpected")
++#pragma comment(linker, "/alternatename:?IsUnknownType@CChunkedFileChunk@@UBEHXZ=_Unexpected")
++#pragma comment(linker, "/alternatename:?IsSuperChunk@CChunkedFileChunk@@UBEHXZ=_Unexpected")
++#pragma comment(linker, "/alternatename:?GetChunkInfo@CChunkedFileChunk@@UBE?BVCCharString@@XZ=_Unexpected")
++#pragma comment(linker, "/alternatename:?GetChunkDescription@CChunkedFileChunk@@UBE?BVCCharString@@XZ=_Unexpected")
++#pragma comment(linker, "/alternatename:??_GCChunkedFileChunk@@UAEPAXI@Z=_Unexpected")
++#pragma comment(linker, "/alternatename:??0CBaseClassNonCopyable@@IAE@XZ=_Unexpected")
++#pragma comment(linker, "/alternatename:?WriteToFile@CChunkedFileRawDataChunk@@UBEXAAVCDataOutputStream@@AAVCChunkedFileSaver@@@Z=_Unexpected")
++#pragma comment(linker, "/alternatename:?ReadFromFile@CChunkedFileRawDataChunk@@UAEXAAVCDataInputStream@@KAAVCChunkedFileLoader@@@Z=_Unexpected")
++#pragma comment(linker, "/alternatename:?IsUnknownType@CChunkedFileRawDataChunk@@UBEHXZ=_Unexpected")
++#pragma comment(linker, "/alternatename:?InitNewInstance@CChunkedFileSuperChunk@@MBEPAVCChunkedFileChunk@@PAV2@@Z=_Unexpected")
++#pragma comment(linker, "/alternatename:?WriteToFile@CChunkedFileSuperChunk@@UBEXAAVCDataOutputStream@@AAVCChunkedFileSaver@@@Z=_Unexpected")
++#pragma comment(linker, "/alternatename:?GetAsSuperChunk@CChunkedFileSuperChunk@@UAEPAV1@XZ=_Unexpected")
++#pragma comment(linker, "/alternatename:?GetAsSuperChunk@CChunkedFileSuperChunk@@UBEPBV1@XZ=_Unexpected")
++#pragma comment(linker, "/alternatename:?IsSuperChunk@CChunkedFileSuperChunk@@UBEHXZ=_Unexpected")
++#pragma comment(linker, "/alternatename:??_GCChunkedFileSuperChunk@@UAEPAXI@Z=_Unexpected")
++#pragma comment(linker, "/alternatename:?RemoveAllSubChunks@CChunkedFileSuperChunk@@QAEXXZ=_Unexpected")
++#pragma comment(linker, "/alternatename:?FindRegisteredSubChunkType@CChunkedFileSuperChunk@@ABEPBVCChunkedFileChunk@@PBD@Z=_Unexpected")
++
++extern "C" void Unexpected() { std::printf("FAIL unexpected call\n"); std::exit(2); }
++struct Chunk { const void* Table; char Type[5]; char Pad[3]; void* Parent; unsigned long Rest[8]; };   // Rest: +0x10, the members of the derived class
++typedef char ChunkLayout[sizeof(Chunk) == 0x30 ? 1 : -1];
++extern "C" Chunk* __fastcall Run(Chunk* chunk, int, unsigned int flags);
++extern "C" const void* const Table[];
++extern "C" const void* const BaseTable[];
++static Chunk g_chunk; static int g_arrays, g_bases, g_deletes, g_bad; static void* g_data;
++void operator delete[](void* block) { if (block != g_data || g_bases || g_deletes || g_chunk.Table != Table) g_bad = 1; ++g_arrays; }
++void operator delete(void* block) { if (block != &g_chunk || g_bases != 1) g_bad = 1; ++g_deletes; }
++extern "C" void __fastcall BaseDestroy(Chunk* chunk) { if (chunk != &g_chunk || chunk->Table != BaseTable || g_deletes) g_bad = 1; ++g_bases; }
++#define CHECK(x) if (!(x)) { std::printf("00aa8d80_TEST FAIL line %d\n", __LINE__); return 1; }
++
+ int main()
+ {
+-    CChunkedFileRawDataChunk* c = new CChunkedFileRawDataChunk;
+-    c->Data = new unsigned char[16]; c->ByteSize = 16;
+-    CBaseClassNonCopyable* p = c;
+-    delete p;
+-    if (g_n != 3 || g_order[0] != 3 || g_order[1] != 2 || g_order[2] != 1) { std::printf("00aa8d80_TEST FAIL\n"); return 1; }
+-    g_n = 0;
+-    p = new CChunkedFileRawDataChunk;     // null data block
+-    delete p;
+-    if (g_n != 3) { std::printf("00aa8d80_TEST FAIL\n"); return 1; }
++    static char data[7];
++    for (int i = 0; i < 2; ++i) for (unsigned int flags = 0; flags < 4; ++flags) {
++        std::memset(&g_chunk, 0xCD, sizeof g_chunk); g_data = i ? data : 0; g_chunk.Rest[0] = reinterpret_cast<unsigned long>(g_data); g_arrays = g_bases = g_deletes = g_bad = 0;
++        CHECK(Run(&g_chunk, 0, flags) == &g_chunk);
++        CHECK(!g_bad && g_bases == 1 && g_arrays == 1 && g_deletes == int(flags & 1));
++    }
+     std::printf("00aa8d80_TEST PASS\n");
+     return 0;
+-}
+\ No newline at end of file
++}
+diff --git a/rebuild/tests/00/aa/CChunkedFileSuperChunk_scalardeletingdestructor_00aa9600_test.cpp b/rebuild/tests/00/aa/CChunkedFileSuperChunk_scalardeletingdestructor_00aa9600_test.cpp
+index 81bc837..1c86cb6 100644
+--- a/rebuild/tests/00/aa/CChunkedFileSuperChunk_scalardeletingdestructor_00aa9600_test.cpp
++++ b/rebuild/tests/00/aa/CChunkedFileSuperChunk_scalardeletingdestructor_00aa9600_test.cpp
+@@ -1,23 +1,59 @@
+-// Behaviour model of CChunkedFileSuperChunk::`scalar deleting destructor' (row 0x00AA9600, ??_G): delete through a base pointer runs the destructor
+-// chain once and frees the object; an explicit virtual destructor call (flags 0) runs it without freeing. Self-contained model of the
+-// same class shape (the row object is the owner TU's; NF419 r1: leaf bytes and relocations graded against retail).
++// Behaviour test for 0x00AA9600, the scalar deleting destructor of CChunkedFileSuperChunk. It links the row's object.
++// The sub-chunks are taken out, both blocks are freed, the base is destroyed, and with bit 0 of the flags the object is deleted after that; the object is returned.
+ #include <cstdio>
+ #include <cstdlib>
+-static int g_dtors = 0, g_frees = 0; static void* g_freed = 0;
+-void* operator new(unsigned int n) { return std::malloc(n ? n : 1); }
+-void operator delete(void* p) { ++g_frees; g_freed = p; std::free(p); }
+-class Base { public: int baseState; Base() : baseState(1) { } virtual ~Base() { ++g_dtors; } };
+-class Derived : public Base { public: int ownState[3]; };
++#include <cstring>
++
++#pragma comment(linker, "/alternatename:@Run@12=??_GCChunkedFileSuperChunk@@UAEPAXI@Z")
++#pragma comment(linker, "/alternatename:_Table=??_7CChunkedFileSuperChunk@@6B@")
++#pragma comment(linker, "/alternatename:_BaseTable=??_7CChunkedFileChunk@@6B@")
++#pragma comment(linker, "/alternatename:??1CBaseClassNonCopyable@@MAE@XZ=@BaseDestroy@4")
++#pragma comment(linker, "/alternatename:?RemoveAllSubChunks@CChunkedFileSuperChunk@@QAEXXZ=@RemoveAll@4")
++#pragma comment(linker, "/alternatename:?ReadWithSrcChunkOverflow@CDataInputStream@@AAEXPAEJ@Z=_Unexpected")
++#pragma comment(linker, "/alternatename:?InitNewInstance@CChunkedFileChunk@@MBEPAV1@PAV1@@Z=_Unexpected")
++#pragma comment(linker, "/alternatename:?GetAsSuperChunk@CChunkedFileChunk@@UAEPAVCChunkedFileSuperChunk@@XZ=_Unexpected")
++#pragma comment(linker, "/alternatename:?GetAsSuperChunk@CChunkedFileChunk@@UBEPBVCChunkedFileSuperChunk@@XZ=_Unexpected")
++#pragma comment(linker, "/alternatename:?IsUnknownType@CChunkedFileChunk@@UBEHXZ=_Unexpected")
++#pragma comment(linker, "/alternatename:?IsSuperChunk@CChunkedFileChunk@@UBEHXZ=_Unexpected")
++#pragma comment(linker, "/alternatename:?GetChunkInfo@CChunkedFileChunk@@UBE?BVCCharString@@XZ=_Unexpected")
++#pragma comment(linker, "/alternatename:?GetChunkDescription@CChunkedFileChunk@@UBE?BVCCharString@@XZ=_Unexpected")
++#pragma comment(linker, "/alternatename:??_GCChunkedFileChunk@@UAEPAXI@Z=_Unexpected")
++#pragma comment(linker, "/alternatename:??0CBaseClassNonCopyable@@IAE@XZ=_Unexpected")
++#pragma comment(linker, "/alternatename:?WriteToFile@CChunkedFileRawDataChunk@@UBEXAAVCDataOutputStream@@AAVCChunkedFileSaver@@@Z=_Unexpected")
++#pragma comment(linker, "/alternatename:?ReadFromFile@CChunkedFileRawDataChunk@@UAEXAAVCDataInputStream@@KAAVCChunkedFileLoader@@@Z=_Unexpected")
++#pragma comment(linker, "/alternatename:?IsUnknownType@CChunkedFileRawDataChunk@@UBEHXZ=_Unexpected")
++#pragma comment(linker, "/alternatename:??_GCChunkedFileRawDataChunk@@UAEPAXI@Z=_Unexpected")
++#pragma comment(linker, "/alternatename:?InitNewInstance@CChunkedFileSuperChunk@@MBEPAVCChunkedFileChunk@@PAV2@@Z=_Unexpected")
++#pragma comment(linker, "/alternatename:?WriteToFile@CChunkedFileSuperChunk@@UBEXAAVCDataOutputStream@@AAVCChunkedFileSaver@@@Z=_Unexpected")
++#pragma comment(linker, "/alternatename:?GetAsSuperChunk@CChunkedFileSuperChunk@@UAEPAV1@XZ=_Unexpected")
++#pragma comment(linker, "/alternatename:?GetAsSuperChunk@CChunkedFileSuperChunk@@UBEPBV1@XZ=_Unexpected")
++#pragma comment(linker, "/alternatename:?IsSuperChunk@CChunkedFileSuperChunk@@UBEHXZ=_Unexpected")
++#pragma comment(linker, "/alternatename:?FindRegisteredSubChunkType@CChunkedFileSuperChunk@@ABEPBVCChunkedFileChunk@@PBD@Z=_Unexpected")
++
++extern "C" void Unexpected() { std::printf("FAIL unexpected call\n"); std::exit(2); }
++struct Info { unsigned long References; void (__fastcall* Delete)(void* data); void* Data; };
++struct Pointer { void* Data; Info* Count; };
++struct Super { const void* Table; char Type[8]; void* Parent; Pointer* First[2][3]; unsigned long Index; };   // First[i]: begin, end and end of the block of array i, 0x0C bytes each
++typedef char SuperLayout[sizeof(Super) == 0x2C ? 1 : -1];
++extern "C" Super* __fastcall Run(Super* chunk, int, unsigned int flags);
++extern "C" const void* const Table[];
++extern "C" const void* const BaseTable[];
++static Super g_chunk; static Pointer g_blocks[2][2]; static int g_frees[2], g_deletes, g_step, g_bad;
++extern "C" void __fastcall RemoveAll(Super* chunk) { if (chunk != &g_chunk || g_step != 0 || chunk->Table != Table || g_frees[0] || g_frees[1]) g_bad = 1; g_step = 1; }
++extern "C" void __fastcall BaseDestroy(Super* chunk) { if (chunk != &g_chunk || g_step != 1 || chunk->Table != BaseTable || g_deletes) g_bad = 1; g_step = 2; }
++void operator delete(void* block) { if (block != &g_chunk || g_step != 2) g_bad = 1; ++g_deletes; }
++extern "C" void __cdecl free(void* block) { for (int i = 0; i < 2; ++i) if (block == g_blocks[i]) { ++g_frees[i]; if (g_step != 1) g_bad = 1; } }
++#define CHECK(x) if (!(x)) { std::printf("00aa9600_TEST FAIL line %d\n", __LINE__); return 1; }
++
+ int main()
+ {
+-    Derived* p = new Derived;
+-    Base* q = p;
+-    delete q;
+-    if (g_dtors != 1 || g_frees != 1 || g_freed != (void*)p) { std::printf("00aa9600 FAIL delete\n"); return 1; }
+-    Derived* r = new Derived;
+-    r->~Derived();
+-    if (g_dtors != 2 || g_frees != 1) { std::printf("00aa9600 FAIL no-free path\n"); return 1; }
+-    std::free(r);
++    for (int blocks = 0; blocks < 4; ++blocks) for (unsigned int flags = 0; flags < 4; ++flags) {
++        std::memset(&g_chunk, 0xCD, sizeof g_chunk); g_frees[0] = g_frees[1] = g_deletes = g_step = g_bad = 0;
++        for (int i = 0; i < 2; ++i) { bool own = (blocks >> i & 1) != 0; g_chunk.First[i][0] = g_chunk.First[i][1] = own ? g_blocks[i] : 0; g_chunk.First[i][2] = own ? g_blocks[i] + 2 : 0; }
++        g_chunk.Table = Table;
++        CHECK(Run(&g_chunk, 0, flags) == &g_chunk);
++        CHECK(!g_bad && g_step == 2 && g_frees[0] == (blocks & 1) && g_frees[1] == blocks >> 1 && g_deletes == int(flags & 1));
++    }
+     std::printf("PASS_00aa9600\n");
+     return 0;
+ }
+diff --git a/rebuild/include/engine/CQuestManager.h b/rebuild/include/engine/CQuestManager.h
+index 0600717..3cb4535 100644
+--- a/rebuild/include/engine/CQuestManager.h
++++ b/rebuild/include/engine/CQuestManager.h
+@@ -258,13 +258,11 @@ public:
+         bool ContainsRegion(const class CRegion& region) const;              // 0x004AFD80
+ #endif
+ #ifdef FABLE_RETAIL_CQUESTMANAGER_ACTIVEQUEST_REGIONLOCK
+-        // e01 opt-in (row 0x004B01B0 IsRegionValidInRegionLockingMode, on the full record): the REGIONLOCK block's inline ContainsRegion /
+-        // ContainsAnyRegions / GetRegions (same bodies; expanded in that row: std::__find 0x004B74E0, the by-value copy malloc / memmove /
+-        // free). Ego_d quest_manager.obj lists ContainsAnyRegions and GetRegions right after the row. Not with _CONTAINSREGION.
+-#ifdef FABLE_RETAIL_CQUESTMANAGER_CONTAINSREGION_BOOL_ARMS
+-        // Opt-in (row 0x004AFDD0): the body as its home 0x004AFD80 has it, so that this TU's pick-any copy equals the home's.
+-        bool ContainsRegion(const CRegion& region) const { return std::find(Regions.begin(), Regions.end(), &region) != Regions.end() ? true : false; }
+-#else
++        // e01 opt-in (row 0x004B01B0 IsRegionValidInRegionLockingMode, on the full record): the REGIONLOCK block's inline ContainsAnyRegions /
++        // GetRegions (same bodies; expanded in that row: the by-value copy malloc / memmove / free). Ego_d quest_manager.obj lists both right
++        // after the row. ContainsRegion is a function of quest_manager.cpp (2867-2874 in FableWin.pdb): with _CONTAINSREGION it is only declared,
++        // and its home 0x004AFD80 stands in the unit of 0x004B01B0. The inline body is left for 0x004B3860 and 0x004B3A20, which do not call it.
++#ifndef FABLE_RETAIL_CQUESTMANAGER_ACTIVEQUEST_CONTAINSREGION
+         bool ContainsRegion(const CRegion& region) const { return std::find(Regions.begin(), Regions.end(), &region) != Regions.end(); }
+ #endif
+         bool ContainsAnyRegions() const { return !Regions.empty(); }
+diff --git a/rebuild/include/engine/NShape_CSubdivisionTriangle.h b/rebuild/include/engine/NShape_CSubdivisionTriangle.h
+index c200920..25806ec 100644
+--- a/rebuild/include/engine/NShape_CSubdivisionTriangle.h
++++ b/rebuild/include/engine/NShape_CSubdivisionTriangle.h
+@@ -5,7 +5,7 @@ namespace NShape {
+ class CSubdivisionTriangle:public CClosedShapeBase {
+ public:
+ #ifdef FABLE_RETAIL_NSHAPE_CONSTRUCTOR_BODIES_PASS26
+- CSubdivisionTriangle(CTCShapeManager& owner,const std::vector<C3DVector>& pnts):CClosedShapeBase(owner,pnts){GetUpDirection();}
++ CSubdivisionTriangle(CTCShapeManager& owner,const std::vector<C3DVector>& pnts);       // tc_geometric_shapes.cpp 887-890
+ #endif
+  virtual ~CSubdivisionTriangle();
+  virtual bool IsPosInShape(const C3DVector&)const;
