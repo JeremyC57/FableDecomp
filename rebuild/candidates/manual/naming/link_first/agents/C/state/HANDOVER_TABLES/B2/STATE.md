@@ -358,3 +358,4 @@ Task and rules: `../README.md`. Brief of the two builders: `BRIEF_B2.md`. Sessio
 - 28 Dec 17:45: Q07 done (39 of 44 cured; partly 00b21a50 00b3c5d0; open 005e8220 00ae2e20 006b6010). R01 = second look at six partly rows (00cbfb7d 00532d90 00607330 005f519f 00b21a50 00b3c5d0) with the headers of inc_H01 / inc_M05 (cr/workflow_r.js). Running: Q06 Q11 Q12 Q13 Q14 R01.
 - 28 Dec 17:50: Q13 done (44 rows: 16 cured, 16 partly and 12 pair; the 28 have only copies of cookbook 15 left, 00ef7ab0 counted with them). Running: Q06 Q11 Q12 Q14 R01.
 - 28 Dec 17:58: Q06 done (43 of 44; partly 00601310). Running: Q11 Q12 Q14 R01.
+- 28 Dec 18:05: Q11 done (43 of 44; partly 00d05a60, pair copy only). Running: Q12 Q14 R01. When Q12 is back: 00d06130 must get the FORCEINLINE form of 00d05a60, not the class HandleUse (refused in Q11).
