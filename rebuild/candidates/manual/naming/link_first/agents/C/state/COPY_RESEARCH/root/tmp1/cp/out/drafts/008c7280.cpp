@@ -8,7 +8,6 @@
 // Complete STLport tree insertion is visible, preserving the native temporary lifetime.
 #define FABLE_RETAIL_STLP_BITSET_TEST_SPEED_BODY                      // 0x00410DE0
 #define FABLE_RETAIL_CVECTORMAP_LOWERBOUND_SPEED_OWNER                // 0x0040F020
-#define FABLE_RETAIL_CVECTORMAP_CONST_LOWERBOUND_SPEED_OWNER_PASS27   // 0x004365B0
 #include "rebuild_abi.h"
 #include "engine/CVectorMap.h"
 #define FABLE_RETAIL_STLP_MAP

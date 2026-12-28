@@ -966,6 +966,7 @@ _Rb_tree_iterator<V,_Nonconst_traits<V> > _Rb_tree<K,V,KeyOfValue,Compare,A>::_M
         if(y==this->_M_header._M_data) {_M_root()=z;_M_rightmost()=z;}
         else if(y==_M_leftmost()) _M_leftmost()=z;
     } else {
+// Opt-in (row 0x006DCB20). Inline-budget: inline_depth(0) -- retail calls _M_create_node in this arm (0x006DCB4D) and expands it in the left arm.
 #if defined(FABLE_RETAIL_STLP_TREE_MINSERT_RIGHT_NODE_CALLED) && defined(_MSC_VER)
 #pragma inline_depth(0)
 #endif

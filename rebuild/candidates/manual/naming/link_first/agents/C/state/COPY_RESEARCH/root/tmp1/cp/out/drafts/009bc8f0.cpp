@@ -19,8 +19,7 @@ public:
     virtual ~CXMVPlayerBuffers();
 };
 
-// Inline-budget: auto_inline(off) -- the destructor; the deleting destructor in Fable.exe calls it (0x0042DB63: call 0x009BC8F0), its home comes from a unit that sees
-//   only the declaration. Without it this unit's ??_G expands the empty body.
+// Inline-budget: auto_inline(off) -- the destructor; the deleting destructor in Fable.exe calls it (0x0042DB63: call 0x009BC8F0). Without it this unit's ??_G expands the empty body.
 #ifdef _MSC_VER
 #pragma auto_inline(off)
 #endif

@@ -60,8 +60,8 @@ struct CTCTargeting {                           // interface 8
     virtual void v24(); virtual void v25(); virtual void v26(); virtual void v27(); virtual void v28();
     virtual CThing* GetTarget();                // slot 29 (+0x74)
 };
-struct CTCEnvironmentValue {                    // interface 0xAD
-    long GetValue();                            // 0x007AED40
+struct CTCBoss {                                // interface 0xAD
+    long GetStrikesSinceHitHero();              // 0x007AED40
 };
 class CAIBrain { public:
     unsigned char _pad[0x18];
@@ -137,9 +137,9 @@ bool CAIStateGroup_Thunder::IsRunnable()
             return true;
         }
     }
-    CTCEnvironmentValue* env;
+    CTCBoss* env;
     PBrain->PCreature->GetTC(TCI_BOSS, &env);
-    if (env->GetValue() > def->NumMissesBeforeStormAttack) {
+    if (env->GetStrikesSinceHitHero() > def->NumMissesBeforeStormAttack) {
         PTargetThing = CIntelligentPointerCreature(target);
         return true;
     }

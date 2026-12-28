@@ -15,12 +15,12 @@
 //   vector<pair<long, CCharString>>*), both with `operator()` non-const; Ego_r.pdb: CTCContainer::ContainerItems +0x0C,
 //   CDefString::TablePos, CPersistContext::Mode +0x18.
 // Shape notes shared by the TU: STLport 4.x vector (`_Vector_base` + `_STLP_alloc_proxy`), push_back with
-//   `_M_insert_overflow(finish, x, __false_type(), 1, true)` as a same-TU noinline STAND-IN body (only the call is
-//   graded; it reads `x` and never touches the tag, so the empty tag shares the dead-argument slot of the live
+//   `_M_insert_overflow(finish, x, __false_type(), 1, true)` called, its body visible in the shared header (it
+//   reads `x` and never touches the tag, so the empty tag shares the dead-argument slot of the live
 //   temporary, GOTCHAS b48) and STLport's MSVC `pair` copy constructor.
 #define FABLE_RETAIL_CCHARSTRING
+// Inline-budget: FABLE_RETAIL_STLP_UNINIT_COPY_FORCEINLINE (shared header) -- 0x00433530 has __uninitialized_copy expanded (0x00433581..0x004335A4); without it the copy of 0x00433530 differs
 #define FABLE_RETAIL_STLP_UNINIT_COPY_FORCEINLINE   // vector<CCharString>::_M_insert_overflow 0x00433530 has it expanded
-#define FABLE_RETAIL_STLP_VECTOR_OVERFLOW_OUTOFLINE
 #include "fable_string.h"
 #include "stlport/fable_containers.h"
 

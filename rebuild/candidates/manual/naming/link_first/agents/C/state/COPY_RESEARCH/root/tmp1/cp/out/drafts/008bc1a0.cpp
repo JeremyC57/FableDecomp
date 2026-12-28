@@ -60,7 +60,8 @@ inline _OutputIter fill_n(_OutputIter __first, _Size __n, const _Tp& __value)
         *__first = __value;
     return __first;
 }
-// Inline-budget: FABLE_FORCEINLINE allocate -- expanded in retail's size copies vector<long>::reserve 0x00660684 (0x006606C5) and _M_allocate_and_copy 0x00660213.
+// Inline-budget: FABLE_FORCEINLINE allocate -- expanded in retail's size copies vector<long>::reserve 0x00660684 (0x006606C5) and _M_allocate_and_copy 0x00660213;
+//   without it both copies hold a call (108 and 35 bytes) and differ. This row's function is the same either way.
 template <class _Tp> class allocator {
 public:
     FABLE_FORCEINLINE _Tp* allocate(unsigned int __n) { return __n != 0 ? (_Tp*)malloc(__n * sizeof(_Tp)) : 0; }

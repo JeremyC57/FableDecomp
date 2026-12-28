@@ -45,11 +45,9 @@ namespace {
 // Fidelity: scaffolding, not retail (NF540; the NF535-1 / NF537-3 form): 0x005502E0 and 0x0064E978 emit pick-any copies of this
 //   constructor (EQ at 0x00550A70), so the row defines it `inline` too and this internal, never-called use makes VC7.1 emit the leaf
 //   as a pick-any COMDAT: the copies are one symbol at link. That retail compiled it as an inline member is not proven (DEBT).
-#pragma inline_depth(0)
 void EmitAnimatingMeshConstructor(void* where, const C3DAnimationBlendState& anim, const C2DBoxF& box, const C3DBoundingSphere& sphere,
                                   const C3DOrientationInterpolator& orientation, CRGBColour tint)
 {
     new (where) CEnginePrimitive2DAnimatingMesh(0, 0, anim, box, sphere, orientation, (EEngineInterpolationSet)0, 0, tint);
 }
-#pragma inline_depth()
 }

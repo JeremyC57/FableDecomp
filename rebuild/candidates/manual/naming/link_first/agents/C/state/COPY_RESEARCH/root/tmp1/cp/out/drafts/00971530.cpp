@@ -20,6 +20,7 @@
 #include "engine/CTCBase.h"
 #include <stddef.h>
 #include <new>
+// Inline-budget: FABLE_RETAIL_STLP_VECTOR_OVERFLOW_OUTOFLINE (shared header) -- retail calls 0x00436AC0 at the push_back; without it VC7.1 expands it (757 v 602 bytes)
 #define FABLE_RETAIL_STLP_VECTOR_OVERFLOW_OUTOFLINE   // 0x00436AC0, called in retail
 #include "stlport/fable_containers.h"
 class CThing;

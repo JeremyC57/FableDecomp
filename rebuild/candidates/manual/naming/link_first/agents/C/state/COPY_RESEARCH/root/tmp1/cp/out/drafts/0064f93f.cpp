@@ -13,7 +13,7 @@
 // CCountedPointer<CQuestInfoElementTimer>::CCountedPointer(T*) @ 0x006570BC, the converting copy
 // CCountedPointer<CQuestInfoElement>(const CCountedPointer<CQuestInfoElementTimer>&) @ 0x00654B7B,
 // CDrawQuestInfo::AddElement(CCountedPointer<CQuestInfoElement>) @ 0x0064A3ED, ~CCountedPointer<CQuestInfoElementTimer> @ 0x00654B4F.
-// Shape: frame-pointer size TU (`optimize("y",off)` + `("s",on)`, `pop ecx` after operator new); the sprite lookup runs
+// Shape: size TU (`optimize("s",on)`; VC7.1 gives the row its frame pointer by itself, `pop ecx` after operator new); the sprite lookup runs
 // before the allocation (a named local), the null-checked placement constructor feeds the counted-pointer local at
 // [ebp-8], the by-value base-class counted pointer is converted straight into the argument area (`push ecx ; push ecx ;
 // mov ecx,esp`), and the element ID is read through the local before its destructor runs.

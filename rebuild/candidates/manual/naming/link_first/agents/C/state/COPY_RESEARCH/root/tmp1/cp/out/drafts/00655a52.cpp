@@ -5,7 +5,7 @@
 // `it = ChangeTexts.erase(it)` of a finished change text; Ego_r.pdb: CStatBar::ChangeTexts is a
 // list<CStatBar::CChangeText> at +0x6C).
 // Callees: CChangeText's `scalar deleting destructor' @ 0x0043F750 (given 0: the value's IMPLICIT destructor, which runs
-// ~CWideString on Text +0x10; speed code: the class definition stands above the size pragma), free @ 0x00BFEA14 (the node allocator).
+// ~CWideString on Text +0x10; speed code: see the Fidelity line below), free @ 0x00BFEA14 (the node allocator).
 // Label correction: the catalog "CLandscapeBackground_RemoveNode" is propagated; this is STLport list::erase.
 // Shape: STLport 4.x verbatim: next/prev read from the node, `prev->_M_next = next ; next->_M_prev = prev`,
 // `_Destroy(&n->_M_data)`, `_M_node.deallocate(n, 1)`, `return iterator(next)` (an iterator with user constructors is

@@ -11,6 +11,7 @@
 // Shape: find_if(begin(), end(), def-name-is) through the out-of-line STLport __find_if (__fastcall, iterator by hidden pointer, the 4-byte
 // predicate by value on the stack, the empty tag by reference in edx); push_back = insert(end(), x).
 #define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_CBASICSTRING_COMPARE_BODY    // 0x00411570 in view, as in the home row of 0x004B91F0: without it the registers of __find_if differ
 #define FABLE_RETAIL_STLP_LIST
 #define FABLE_RETAIL_STLP_FIND_IF_INPUT
 #define FABLE_RETAIL_CQUESTMANAGER

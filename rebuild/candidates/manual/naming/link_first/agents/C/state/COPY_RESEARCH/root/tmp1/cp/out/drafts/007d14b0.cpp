@@ -13,7 +13,7 @@
 // Layout: engine/CShoveHaPennyRegionDef.h (0x30 bytes, Start +0x28, Score +0x2C) on engine/CDefClassBase.h (0x25 bytes, pack(1)); was row-local copies of the def classes.
 // Inline-budget: FABLE_RETAIL_CDEFCLASSBASE_ASSIGN_FORCEINLINE (engine/CDefClassBase.h) -- CDefClassBase's member copy with the CResource copy in it, written out and
 //   expanded at every copied element, as Fable.exe shows it. With the implicit operator= the row is the same, but this unit's CShoveHaPennyRegionDef::operator=
-//   then calls a ??4CDefClassBase of 102 bytes; the one in Fable.exe, 0x00431F10, has 77 bytes, calls 0x00431F60 and comes from another unit.
+//   then calls a ??4CDefClassBase of 102 bytes; the one in Fable.exe, 0x00431F10, has 77 bytes, and calls 0x00431F60 (inferred: written by another unit). The 102-byte copy is still in this object, but nothing uses it.
 #define FABLE_RETAIL_DEF_CLASS_BASE
 #define FABLE_RETAIL_CDEFCLASSBASE_ASSIGN_FORCEINLINE
 #include "engine/CShoveHaPennyRegionDef.h"

@@ -56,14 +56,13 @@
 #define FABLE_RETAIL_CTCWEAPON
 #define FABLE_RETAIL_CTCWEAPON_DAMAGE
 #define FABLE_RETAIL_CINTELLIGENTPOINTER
-// vector<pair<long,long> >: _M_insert_overflow 0x0059400C and push_back 0x005947B6 with their bodies visible, out of line
+// vector<pair<long,long> >: _M_insert_overflow 0x0059400C and push_back 0x005947B6 with their bodies visible
+// Inline-budget: noinline (stlport/fable_containers.h FABLE_STLP_OUTOFLINE_UNINIT_COPY / _FILL_N) -- the range helpers inside _M_insert_overflow:
+//   0x0059400C calls 0x00592D43 and 0x00513A80; without the first the copy of 0x0059400C differs.
 #define FABLE_RETAIL_QUICK_MENU_PAIR_CONSTRUCT_PASS27
-#define FABLE_RETAIL_QUICK_MENU_PAIR_ALLOCATE_PASS27
 #define FABLE_STLP_OUTOFLINE_UNINIT_COPY
 #define FABLE_STLP_OUTOFLINE_UNINIT_FILL_N
 #define FABLE_RETAIL_STLP_PAIR_LONG_FILL_N_SPEED_OWNER
-#define FABLE_RETAIL_STLP_VECTOR_PUSHBACK_NOINLINE
-#define FABLE_RETAIL_STLP_VECTOR_OVERFLOW_OUTOFLINE
 #define FABLE_RETAIL_CVECTORMAP_CONST_LOWERBOUND_SPEED_OWNER_PASS27   // LowerBound const 0x004365B0 is the /O2 /Oy body
 #define FABLE_RETAIL_CACTION_ORIGINAL_DTOR_DECL_PASS26   // ~CAction 0x0053FD00 is called
 #include "fable_compiler.h"
@@ -118,12 +117,8 @@ bool CDefClassBase::GetSubDef(CDefPointer<const T>* out) const
 #pragma auto_inline(on)
 #endif
 
-// The builder that retail's unit defines above this row (0x005C47D5), with its real body, out of line: VC7.1 sees that it keeps none of its references.
-// Inline-budget: auto_inline(off) -- FinalConstructWeaponItemEntriesPC; Fable.exe calls 0x005C47D5 from this function.
+// The builder that retail's unit defines above this row (0x005C47D5), with its real body, called by itself (too large to expand): VC7.1 sees that it keeps none of its references.
 template <class T> bool FABLE_FASTCALL IS_THING_ALIVE(const T& thing);          // 0x004CC340 (CIntelligentPointer<CThing>)
-#ifdef _MSC_VER
-#pragma auto_inline(off)
-#endif
 inline void CTCInventoryWeapons::FinalConstructWeaponItemEntriesPC(std::vector<std::pair<long, long> >& items, NUISystem::CList* list,
     CCountedPointer<NUISystem::CComponent>& augmentationEntry, NUISystem::CComponent* parent, NUISystem::CManager* manager,
     NUISystem::CViewport* viewport, CDefPointer<const NUISystem::CUIMiscThingsDef>& miscDef, float damage,
@@ -214,9 +209,6 @@ inline void CTCInventoryWeapons::FinalConstructWeaponItemEntriesPC(std::vector<s
         menuEntry->AddUIActionParam(entry.Get());
     }
 }
-#ifdef _MSC_VER
-#pragma auto_inline(on)
-#endif
 
 void CTCInventoryWeapons::ConstructWeaponItemEntriesPC(std::vector<std::pair<long, long> >& items, NUISystem::CList* list,
     CCountedPointer<NUISystem::CComponent>& augmentationEntry, NUISystem::CComponent* parent, NUISystem::CManager* manager,

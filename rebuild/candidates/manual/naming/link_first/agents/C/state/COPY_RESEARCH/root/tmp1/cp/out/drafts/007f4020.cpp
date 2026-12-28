@@ -12,6 +12,9 @@
 #define FABLE_RETAIL_QUICK_MENU_PAIR_ALLOCATE_PASS27
 #define FABLE_RETAIL_CTHINGSEARCHTOOLS
 #define FABLE_RETAIL_STLP_VECTOR_OVERFLOW_OUTOFLINE
+#define FABLE_RETAIL_GAMEOBJECT_VECTOR_POD_GROW   // Fable.exe holds the grow function from a size-optimised unit (0x00788FFC)
+// Inline-budget: forced inline allocator::allocate -- 0x00788FFC calls malloc itself
+#define FABLE_RETAIL_QUICK_MENU_PAIR_ALLOCATE_PASS27   // it calls malloc itself: allocator::allocate expanded
 #define FABLE_RETAIL_CTHINGSEARCHTOOLS_CLIPAREA
 #define FABLE_RETAIL_CTHINGSEARCHTOOLS_ORIGINAL_ROUGHAREA
 #define FABLE_RETAIL_CTHINGSEARCHTOOLS_ROUGHAREA_THISEND

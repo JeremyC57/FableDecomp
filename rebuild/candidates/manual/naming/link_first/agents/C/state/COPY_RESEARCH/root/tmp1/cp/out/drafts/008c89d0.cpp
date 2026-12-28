@@ -8,8 +8,8 @@
 //   CCreatureActionBase::GetPDefinitionManager 0x00692910, CDefinitionManager::GetDefGlobalIndexFromName 0x009AD410,
 //   CTCCarrying::RemoveThingInCarrySlot(long, bool) 0x006A16A0, CDefClassBase::GetSubDef<CWeaponDef> 0x0042B1A6 (manifest
 //   "<CAbilityDef>" is propagated; the landed 0x0042B1A6 body names 'CWeaponDef'), CThingCreatureBase::
-//   GetShotAccuracyPercentage 0x00663B10, CreateShot(CThing*, CThing*, CThing*, CThing*, float, float, float,
-//   CDefPointer<CMeleeCombatAbilityDef>*, long) 0x007C0E80 (__fastcall, ret 0x1c), the physics TC's slot 43 (+0xac),
+//   GetShotAccuracyPercentage 0x00663B10, NThingShot::CreateShot(CThing&, CThing*, CThing*, const CThing*, float, float, float,
+//   const CDefPointer<const CMeleeCombatAbilityDef>&, long) 0x007C0E80 (__fastcall, ret 0x1c), the physics TC's slot 43 (+0xac),
 //   CTCPhysicsNavigator::EnableNavigator 0x007BED30. Strings "CARRY_SLOT_RIGHT_HAND" 0x01265440, "CARRY_SLOT_LEFT_HAND"
 //   0x01265428.
 // Layout: retail CCreatureActionBase: PCreature +0x08, PTarget +0xa8 (modelled locally). CThing: interface bitset +0x20,
@@ -18,8 +18,7 @@
 // Shape: the slot names are block-scoped named CCharStrings (their address pushed, not the ctor's return); the slot
 //   indices are a two-long array indexed by the memory-held loop counter; the weapon def pointer is zeroed after the
 //   PBaseDef load and released in the `i == 0` block (GetSubDef has a same-TU out-only stand-in, non-template); the
-//   ability pointer lives in a block around the CreateShot call only, so it is released (TrollProjectileAttack
-//   ReleaseTemporary model, null store kept) before the shot is touched; target and creature are named locals fetched
+//   ability handle (shared CDefPointer) lives in a block around the CreateShot call only, so it is released (null store kept) before the shot is touched; target and creature are named locals fetched
 //   before the argument pushes, the accuracy converted inline at its argument.
 #include "fable_compiler.h"
 class CTCBase;
@@ -34,42 +33,15 @@ class CTCBase;
 #define FABLE_RETAIL_CDEFINITIONMANAGER
 #define FABLE_RETAIL_CDEFPOINTER_SETDYNAMICCAST_REREAD
 #define FABLE_RETAIL_CDEFCLASSBASE_GETSUBDEF_CWEAPONDEF_SIZE_BODY
+#define FABLE_RETAIL_CDRAWABILITYBUTTONS_WEAPONABILITIES_PASS27   // the PDB class CMeleeCombatAbilityDef
 #include "rebuild_abi.h"
 #include "fable_string.h"
 #include "engine/ETCInterfaceType.h"
 #include "engine/CWeaponDef.h"
 #include "engine/CDefClassBase_GetSubDef.h"
 #include "engine/CVectorMap.h"
+#include "engine/CMeleeCombatAbilityDef.h"
 typedef CVectorMap<ETCInterfaceType, CTCBase*, CKeyPairCompareLess<ETCInterfaceType, CTCBase*> > CInterfaceMap;
-struct CRefCounted {                                    // second base of the ability def: the count at +4
-    long m_count;
-    void DecRef() { --m_count; }
-    long GetRefCount() const { return m_count; }
-};
-struct CDefVirtual {
-    virtual void v00();
-    virtual void Destroy();                             // slot 1
-};
-class CMeleeCombatAbilityDef : public CDefVirtual, public CRefCounted { public:
-    void ReleaseTemporary()
-    {
-        DecRef();
-        if (GetRefCount() == 0)
-            Destroy();
-    }
-};
-template <class T> struct CAbilityPointer {
-    T* m_p;
-    CAbilityPointer() : m_p(0) { }
-    ~CAbilityPointer()
-    {
-        if (m_p) {
-            m_p->ReleaseTemporary();
-            m_p = 0;
-        }
-    }
-};
-
 class CTCPhysicsBase { public:
     virtual void v00(); virtual void v01(); virtual void v02(); virtual void v03(); virtual void v04();
     virtual void v05(); virtual void v06(); virtual void v07(); virtual void v08(); virtual void v09();
@@ -121,8 +93,10 @@ public:
 class CTCCarrying { public:                                    // interface 0x46
     CThing* RemoveThingInCarrySlot(long slot, bool drop);   // 0x006A16A0
 };
-CThing* __fastcall CreateShot(CThing* shot, CThing* shooter, CThing* origin, CThing* target, float accuracy, float a, float b,
-                              CAbilityPointer<CMeleeCombatAbilityDef>* ability, long d);   // 0x007C0E80
+namespace NThingShot {
+CThing* __fastcall CreateShot(CThing& weapon, CThing* shooter, CThing* origin, const CThing* target, float accuracy, float a, float b,
+                              const CDefPointer<const CMeleeCombatAbilityDef>& ability, long d);   // 0x007C0E80
+}
 
 class CBaseObject;
 class CBaseObjectPointer;
@@ -192,11 +166,11 @@ void CCreatureAction_BanditKingThrowWeapons::PerformAction()
             }
             CThing* shot;
             {
-                CAbilityPointer<CMeleeCombatAbilityDef> ability;
+                CDefPointer<const CMeleeCombatAbilityDef> ability;
                 CThing* target = PTarget.GetPItem();
                 CThing* creature = PCreature.GetPItem();
-                shot = CreateShot(weapon, creature, weapon, target, (float)PCreature.GetPItem()->GetShotAccuracyPercentage(),
-                                  1.0f, 1.0f, &ability, -1);
+                shot = NThingShot::CreateShot(*weapon, creature, weapon, target, (float)PCreature.GetPItem()->GetShotAccuracyPercentage(),
+                                  1.0f, 1.0f, ability, -1);
             }
             if (shot) {
                 shot->GetPhysics()->SetPhysicsState(2);

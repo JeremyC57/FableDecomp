@@ -23,7 +23,8 @@ template<> void FABLE_FASTCALL _Destroy(CEngineTextureMorph* first, CEngineTextu
 #ifdef _MSC_VER
 #pragma optimize("s", on)      // 0x005BAF28 is compiled for size in Fable.exe; the text is STLport's
 #endif
-// Inline-budget: __declspec(noinline) -- vector<CCompositeBlendDesc>::operator= 0x006CADE0 calls it at 0x006CAE37 and 0x006CAEC5.
+// Inline-budget: __declspec(noinline) -- vector<CCompositeBlendDesc>::operator= 0x006CADE0 calls it at 0x006CAE37 and 0x006CAEC5; without it VC7.1 expands
+//   the helper there and the copy of 0x006CADE0 is different at 0xC.
 template<>
 inline
 #ifdef _MSC_VER

@@ -9,8 +9,8 @@
 // Callees (this instantiation): insert_unique(v) 0x00567BB0 (pair result through a hidden pointer), _M_insert 0x00567AF0,
 //   iterator operator++ 0x00565CD0 / operator-- 0x00566210 (out of line, thiscall on the iterator).
 // Model: family pass 2's G069 (the landed /O2 twin 0x00AD5030 retyped to a signed key): STLport 4.6 _Rb_tree /
-//   _Rb_tree_iterator<_Value, _Nonconst_traits<_Value> >; operator++ / operator-- carry same-TU `__declspec(noinline)`
-//   bodies standing in for the out-of-line retail copies; _S_key reads `.first` directly (the _Select1st temporary makes
+//   _Rb_tree_iterator<_Value, _Nonconst_traits<_Value> >; operator++ / operator-- are the STLport bodies over
+//   _Rb_global<bool>::_M_increment / _M_decrement; VC7.1 calls them out of line by itself, as retail does (no inline control); _S_key reads `.first` directly (the _Select1st temporary makes
 //   VC7.1 load the node key first).
 // NF58 (round 7): the local _Rb_tree::_M_insert is declared private as in STLport 4.6 _tree.h (and stlport/fable_map.h), so the call binds
 //   the private (AAE) _M_insert that the re-authored callee row now defines; nothing else changed.
@@ -146,8 +146,8 @@ template <class _Value, class _Traits> struct _Rb_tree_iterator : public _Rb_tre
     _Rb_tree_iterator(_Link_type __x) { _M_node = __x; }
     _Rb_tree_iterator(const _Self& __it) { _M_node = __it._M_node; }
     typename _Traits::reference operator*() const { return _Link_type(_M_node)->_M_value_field; }
-    __declspec(noinline) _Self& operator++() { _M_node = _Rb_global_inst::_M_increment(_M_node); return *this; }   // out of line in retail (per instantiation)
-    __declspec(noinline) _Self& operator--() { _M_node = _Rb_global_inst::_M_decrement(_M_node); return *this; }   // out of line in retail (per instantiation)
+    _Self& operator++() { _M_node = _Rb_global_inst::_M_increment(_M_node); return *this; }   // out of line in retail (per instantiation)
+    _Self& operator--() { _M_node = _Rb_global_inst::_M_decrement(_M_node); return *this; }   // out of line in retail (per instantiation)
     bool operator==(const _Self& __y) const { return _M_node == __y._M_node; }
     bool operator!=(const _Self& __y) const { return _M_node != __y._M_node; }
 };

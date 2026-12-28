@@ -36,7 +36,6 @@
 #pragma optimize("s", on)
 #include "engine/CStopWatch.h"
 #include "engine/CNewFrontendGameComponent.h"
-template<> CCountedPointer<NGameText::CDataBank>::~CCountedPointer();   // 0x00403700, SPEED code there with ReleaseData expanded: called, no copy here
 
 CNewFrontendGameComponent::~CNewFrontendGameComponent()
 {

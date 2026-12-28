@@ -18,9 +18,13 @@
 #include "engine/CBaseClass.h"                         // CBaseClass() 0x0099A2D0, ~CBaseClass 0x0099A2E0
 #include "engine/CCountedPointer.h"
 #define FABLE_RETAIL_NSCRIPT
-#define FABLE_RETAIL_EMPTY_SCRIPT_THING_CLEANUP_PASS31            // ~CScriptThing is inline in Fable.exe: the ??_G copy is then 0x004AB170
 #define FABLE_RETAIL_KRAKEN_THING_MEMBERS_PASS31
 #include "engine/CScriptThing.h"
+inline CScriptThing::~CScriptThing() { }
+// Fidelity: scaffolding, not retail. In Fable.exe's object other functions destroyed a thing before this one; here this helper does.
+namespace {
+void DestroyThing(CScriptThing* thing) { thing->CScriptThing::~CScriptThing(); }
+}
 #include <new>
 namespace {
 // Fidelity: scaffolding, not retail: constructs a CScriptThing in place, not inlined, so this object emits the shared default
@@ -29,12 +33,6 @@ namespace {
 void EmitCScriptThingConstructor(void* where)
 {
     new (where) CScriptThing();
-}
-// Fidelity: scaffolding, not retail: names ~CScriptThing outside the vtable first; VC7.1 then expands the member's destruction into the
-// ??_G copy, as the home row 0x004AB170 does with the same helper. Internal to this TU; never called.
-void ReferenceScriptThingDestructor(CScriptThing& thing)
-{
-    thing.CScriptThing::~CScriptThing();
 }
 #pragma inline_depth()
 }

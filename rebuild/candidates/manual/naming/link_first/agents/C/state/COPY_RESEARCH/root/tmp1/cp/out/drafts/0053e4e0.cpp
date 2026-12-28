@@ -56,6 +56,9 @@ template <> inline _List_base<long, allocator<long> >::~_List_base()
     clear();
     _M_node.deallocate(_M_node._M_data, 1);
 }
+// Fidelity: scaffolding, not retail. The two ~list texts are for size so that the list destructors of this unit reach the size ~_List_base copies 0x0042AB1C / 0x0042AB73.
+template <> inline list<NUISystem::CActionParam*, allocator<NUISystem::CActionParam*> >::~list() { }
+template <> inline list<long, allocator<long> >::~list() { }
 }
 #pragma optimize("", on)
 namespace NUISystem {

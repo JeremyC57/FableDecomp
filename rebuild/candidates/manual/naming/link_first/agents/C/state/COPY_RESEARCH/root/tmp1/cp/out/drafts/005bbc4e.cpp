@@ -10,13 +10,10 @@
 //   not kept and stores its `false` after the hidden-result push (with insert or its callees only declared the byte store moves up).
 // CompilerFlags: /d2inlS20
 // Inline-budget: /d2inlS20 -- STLport's _Construct inside _M_create_node: retail expands it (the flag of the _M_create_node rows).
-// Inline-budget: noinline (_STLP_TREE_BOUNDS_OUTOFLINE) -- _M_lower_bound inside operator[]: this function calls 0x005BACEC.
+// Inline-budget: noinline (_STLP_TREE_BOUNDS_OUTOFLINE) -- _M_lower_bound inside operator[]: this function calls 0x005BACEC (without it 78 bytes for 69).
 #define FABLE_RETAIL_STLP_TREE_INSERT_UNIQUE_HINT_BODY
 #define FABLE_RETAIL_STLP_MAP_ORIGINAL_INSERT_BODY
-#define FABLE_RETAIL_STLP_RB_GLOBAL_INCREMENT_SIZE_BODY_PASS27
-#define FABLE_RETAIL_PASS22_LIP_SYNC_SAMPLE_READ
 #define FABLE_RETAIL_STLP_TREE_BOUNDS_OUTOFLINE
-#define FABLE_RETAIL_STLP_TREE_BOUNDS_BODY_PASS22
 #define FABLE_RETAIL_STLP_MAP
 #include "stlport/fable_map.h"
 #include "engine/EClothingSuitPart.h"

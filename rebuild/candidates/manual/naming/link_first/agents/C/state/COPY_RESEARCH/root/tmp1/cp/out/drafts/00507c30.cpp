@@ -7,7 +7,7 @@
 //   parse-loop exit reloads come out file / buffer data / this (retail 0x00509395 ebp, 0x0050939C edi, 0x005093A3 ebx); with the buffer
 //   as FableWin types it (std::vector<char>) the dead-arm form swaps them (edi / ebx), and with no statements at all, ebx / edi.
 // FITTED: the four assert conditions (any condition grades the same; these are the map-placement preconditions the block relies on: index in range, MapX, MapY and MapUID given).
-//   The count depends on the inline bodies in sight: with the size body of vector<long>::push_back 0x00485FF3 and the char fill_n below it is 4 (3 swaps ebp / edi at 0x00509396).
+//   The count depends on the inline bodies in sight: with the size body of vector<long>::push_back 0x00485FF3 and the char fill below it is 4 (with 3 the reloads differ from 0x00509396 on).
 // EVIDENCED: the buffer is a std::vector<char> named `text` (Xbox Anniversary PDB S_REGREL32 `text`, std::vector<char>; retail calls the
 //   out-of-line vector<char>(size_type) 0x00410F30, as the FableWin twin calls ??0?$vector@DV?$allocator@D@std@@@std@@QAE@I@Z at
 //   0x01C79A1F (DEF60 bq409; was CArray<char>)); the unread CParsedItem (Xbox PDB `parsed_item`); ReadLineAsString 0x009BA390.
@@ -86,8 +86,9 @@
 #include "fable_profile.h"
 
 namespace std {
-// STLport 4.6 _algobase.h: fill_n for plain char is memset (vector<char>(n) 0x00410F30: `rep stosd` behind the n == 0 test).
-template<class Size> inline char* fill_n(char* first,Size n,const char& value) { memset(first,(unsigned char)value,n); return first+n; }
+// Plain-char fill as in the home row 0x00410F30, word for word (memset: `rep stosd` behind the n == 0 test). The shared switch FABLE_RETAIL_STLP_FILL_CHAR gives the same
+// copy, but LoadFromFile then differs at +0x176D (0x005093A3) with 2 to 5 of the asserts below.
+inline char* uninitialized_fill_n(char* first,unsigned int n,const char& value) { memset(first,value,n); return first+n; }
 // Declared only: retail calls it out of line.
 template<> void vector<CRegion>::_M_insert_overflow(CRegion*, const CRegion&, const __false_type&, size_type, bool);   // 0x0051CF10
 }

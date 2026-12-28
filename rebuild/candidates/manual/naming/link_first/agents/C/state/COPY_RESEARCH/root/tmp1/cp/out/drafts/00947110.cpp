@@ -7,13 +7,12 @@
 //   GetPItem 0x00A01B50 (IS_THING_ALIVE twice, HasTC 0x54 = bit 20 of +0x28, the pushed item), vector<CThing*>::
 //   _M_insert_overflow 0x00436AC0, CAIStateGroupBase::GetPWorldSeed 0x008FCFD0, GFROR13 0x00497890 (GFRandom inline),
 //   free 0x00BFEA14 (the vector's storage).
-// Shape: the pushed item temporary and the overflow's __true_type tag share the dead `shop` argument slot (a same-TU
-//   noinline _M_insert_overflow stand-in that never reads the tag, as the landed 0x0062E840); the owner is a named
+// Shape: the pushed item temporary and the overflow's __true_type tag share the dead `shop` argument slot (the visible
+//   _M_insert_overflow 0x00436AC0 of stlport/fable_containers.h never reads the tag); the owner is a named
 //   GetTC result (an out-parameter lookup keeps it address-taken and gives the item temporary a slot of its own).
 // Layout: Ego_r.pdb CTCThingOwner (ObjectList, an STLport list<CIntelligentPointer<CThing> > header pointer, at +0x0C);
 //   CThing interface bitset +0x20, map +0x44, Dead bit 0 of +0x91. No members of `this` are touched.
 #include "fable_compiler.h"
-#define FABLE_RETAIL_STLP_VECTOR_OVERFLOW_OUTOFLINE   // 0x00436AC0, called in retail
 #include "stlport/fable_containers.h"
 #include <new>
 

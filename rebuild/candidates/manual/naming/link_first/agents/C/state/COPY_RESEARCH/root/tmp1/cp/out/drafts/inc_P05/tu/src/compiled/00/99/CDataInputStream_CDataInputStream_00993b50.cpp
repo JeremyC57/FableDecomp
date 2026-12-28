@@ -39,8 +39,11 @@
 //   Further functions of the same source file (kit C_STREAMTAB_1), in proc order: the constructors, destructors and deleting destructors of
 //   CFileDataOutputStream (0x00994400, 0x00994430, 0x00996F30) and CFileDataInputStream (0x00994700, 0x00994780, 0x009971A0),
 //   CMemoryDataInputStream::OpenMemorySource 0x00994570, CMemoryDataOutputStream::GetLength 0x00994B40,
-//   the three constructors of CMemoryDataInputStream (0x00994930, 0x00995F50, 0x00995EE0) and
 //   CCompressedMemoryDataInputStream (0x00996990, 0x00996A40).
+//   The three constructors of CMemoryDataInputStream (0x00994930, 0x00995F50, 0x00995EE0) stand in sources of their own (2026-12-28): they store the
+//   vtable, so their unit writes ??_GCMemoryDataInputStream, and the copy that Fable.exe keeps (0x00485420, 30 bytes) calls ~CDataStream 0x00993B10.
+//   Here ~CDataStream is defined and the copy would expand it (36 bytes). No inline control cures it in this unit: ~CDataStream must be expanded at the
+//   same depth in ??_GCCompressedMemoryDataInputStream 0x00997240 (measured with inline_depth 1 to 4).
 #define FABLE_RETAIL_CDATAINPUTSTREAM
 #define FABLE_RETAIL_CDATAINPUTSTREAM_SOURCE_CTOR
 #define FABLE_RETAIL_CDATASTREAM_CTOR
@@ -100,16 +103,7 @@ CDataInputStream::CDataInputStream(const unsigned char* source, long size, long 
 {
 }
 
-// The copy of ??_GCMemoryDataInputStream@@UAEPAXI@Z Fable.exe keeps (0x00485420, 30 bytes) is one that calls ~CDataStream 0x00993B10, from a unit
-// that only sees it declared. The class comes in here, after the functions that need ~CDataInputStream expanded.
-// Inline-budget: inline_depth(1) -- ??_GCMemoryDataInputStream only: retail's kept copy calls ~CDataStream 0x00993B10 (0x00485423).
-#ifdef _MSC_VER
-#pragma inline_depth(1)
-#endif
 #include "engine/CMemoryDataInputStream.h"
-#ifdef _MSC_VER
-#pragma inline_depth()
-#endif
 
 // proc 11: expanded at every call, Fable.exe keeps no copy.
 inline void CDataInputStream::OpenStream(const unsigned char* source, long size, long chunk_bytes_remaining)
@@ -183,12 +177,6 @@ CFileDataInputStream::~CFileDataInputStream()
     Close();
 }
 
-// 0x00994930 (proc 63)
-CMemoryDataInputStream::CMemoryDataInputStream(const void* source, unsigned long size)
-    : CDataInputStream(static_cast<const unsigned char*>(source), size, size), StreamSource(static_cast<const unsigned char*>(source))
-{
-}
-
 // 0x00994B40 (proc 69)
 unsigned long CMemoryDataOutputStream::GetLength() const
 {
@@ -210,18 +198,6 @@ CCompressedMemoryDataInputStream::~CCompressedMemoryDataInputStream()
         delete[] Buffer;
 }
 
-// proc 89: expanded in 0x00995F50, Fable.exe keeps no copy.
-inline void CMemoryDataInputStream::OpenStringSource(const CCharString& text)
-{
-    OpenMemorySource(text.GetAsCharArray(), text.GetLength());
-}
-
-// 0x00995F50 (proc 90)
-CMemoryDataInputStream::CMemoryDataInputStream(const CCharString& text)
-{
-    OpenStringSource(text);
-}
-
 // 0x00996AF0 (proc 92): CDataOutputStream() inlined, the own vtable, then the empty CArray<char> Data and CurrentPosition zeroed.
 CMemoryDataOutputStream::CMemoryDataOutputStream()
     : CurrentPosition(0)
@@ -238,13 +214,6 @@ CMemoryDataOutputStream::~CMemoryDataOutputStream()
 const void* CMemoryDataOutputStream::PeekData() const
 {
     return Data.GetAsCArray();
-}
-
-// 0x00995EE0 (proc 97)
-CMemoryDataInputStream::CMemoryDataInputStream(const CMemoryDataOutputStream& stream)
-    : CDataInputStream(static_cast<const unsigned char*>(stream.PeekData()), stream.GetLength(), stream.GetLength()),
-      StreamSource(static_cast<const unsigned char*>(stream.PeekData()))
-{
 }
 
 // 0x00996990 (proc 98)

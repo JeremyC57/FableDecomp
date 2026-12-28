@@ -14,7 +14,7 @@
 #include <stddef.h>
 class CThingCreatureBase;
 #define FABLE_RETAIL_CINTELLIGENTPOINTER
-#define FABLE_RETAIL_CINTELLIGENTPOINTER_ASSIGN
+#define FABLE_RETAIL_CINTELLIGENTPOINTER_ASSIGN   // the pointer assignment is GetPItem + SetPItem (__copy 0x0074CFE0), not a copy of PData
 #include "engine/CIntelligentPointer.h"
 namespace std {
 struct __false_type { __false_type() { } };

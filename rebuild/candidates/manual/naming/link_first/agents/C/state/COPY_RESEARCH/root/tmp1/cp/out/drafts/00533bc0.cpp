@@ -56,7 +56,7 @@ template <class _T1, class _T2> inline void _Construct(_T1* __p, const _T2& __va
 template <class _Tp> inline const _Tp& (max)(const _Tp& __a, const _Tp& __b) { return __a < __b ? __b : __a; }
 template <class _Tp> inline void _Destroy(_Tp* __pointer) { __pointer->~_Tp(); }
 template <class _InputIter, class _ForwardIter>
-__declspec(noinline) _ForwardIter __fastcall __uninitialized_copy(_InputIter __first, _InputIter __last, _ForwardIter __result,
+inline _ForwardIter __fastcall __uninitialized_copy(_InputIter __first, _InputIter __last, _ForwardIter __result,
                                                                   const __false_type&)
 {
     _ForwardIter __cur = __result;
@@ -65,7 +65,7 @@ __declspec(noinline) _ForwardIter __fastcall __uninitialized_copy(_InputIter __f
     return __cur;
 }
 template <class _ForwardIter, class _Size, class _Tp>
-__declspec(noinline) _ForwardIter __fastcall __uninitialized_fill_n(_ForwardIter __first, _Size __n, const _Tp& __x,
+inline _ForwardIter __fastcall __uninitialized_fill_n(_ForwardIter __first, _Size __n, const _Tp& __x,
                                                                     const __false_type&)
 {
     _ForwardIter __cur = __first;
@@ -74,7 +74,7 @@ __declspec(noinline) _ForwardIter __fastcall __uninitialized_fill_n(_ForwardIter
     return __cur;
 }
 template <class _ForwardIterator>
-__declspec(noinline) void __fastcall __destroy_aux(_ForwardIterator __first, _ForwardIterator __last, const __false_type&)
+inline void __fastcall __destroy_aux(_ForwardIterator __first, _ForwardIterator __last, const __false_type&)
 {
     for (; __first != __last; ++__first)
         _Destroy(&*__first);
@@ -85,9 +85,8 @@ template <class _ForwardIterator> inline void _Destroy(_ForwardIterator __first,
 }
 template <class _Tp> inline random_access_iterator_tag iterator_category(_Tp*) { return random_access_iterator_tag(); }
 
-#pragma auto_inline(off)
 template <class _RandomAccessIter, class _Tp>
-__declspec(noinline) _RandomAccessIter __fastcall __find(_RandomAccessIter __first, _RandomAccessIter __last,
+inline _RandomAccessIter __fastcall __find(_RandomAccessIter __first, _RandomAccessIter __last,
                                                          const _Tp& __val, const random_access_iterator_tag&)
 {
     int __trip_count = (__last - __first) >> 2;
@@ -116,7 +115,6 @@ __declspec(noinline) _RandomAccessIter __fastcall __find(_RandomAccessIter __fir
         return __last;
     }
 }
-#pragma auto_inline(on)
 template <class _InputIter, class _Tp>
 inline _InputIter find(_InputIter __first, _InputIter __last, const _Tp& __val)
 {
@@ -179,11 +177,10 @@ public:
     }
     iterator erase(iterator __position);                    // 0x005354E0 (CCountedPointer<CComponent>)
 };
-// The real STLport 4.6 _vector.c body of the retail COMDAT 0x005359D0 (landed byte-exact): same-TU and noinline, so VC
+// The real STLport 4.6 _vector.c body of the retail COMDAT 0x005359D0 (landed byte-exact): same-TU, so VC
 // sees it never reads its __false_type tag and homes the push_back tag in the live `index` slot, as retail does.
-#pragma auto_inline(off)
 template <class _Tp, class _Alloc>
-__declspec(noinline) void vector<_Tp, _Alloc>::_M_insert_overflow(pointer __position, const _Tp& __x, const __false_type&,
+inline void vector<_Tp, _Alloc>::_M_insert_overflow(pointer __position, const _Tp& __x, const __false_type&,
                                                                   size_type __fill_len, bool __atend)
 {
     const size_type __old_size = size();
@@ -201,7 +198,6 @@ __declspec(noinline) void vector<_Tp, _Alloc>::_M_insert_overflow(pointer __posi
     _M_clear();
     _M_set(__new_start, __new_finish, __new_start + __len);
 }
-#pragma auto_inline(on)
 // vector<unsigned long>::erase(iterator): the trivially assignable element copies with memmove (STLport __copy_ptrs
 // over __true_type), drops the last slot.
 template <> class vector<unsigned long, allocator<unsigned long> > : public _Vector_base<unsigned long, allocator<unsigned long> > {

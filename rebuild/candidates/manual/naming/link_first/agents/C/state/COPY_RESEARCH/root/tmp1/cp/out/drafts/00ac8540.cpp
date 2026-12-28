@@ -12,14 +12,18 @@
 // (PDB +0x54 with 16-byte CArrays and multimap). COptimisedFace: Exists +0x3c, Segment +0x44.
 // Shape: the face count is hoisted into a signed local before the loop (`jl`); the work list is a block-scoped STLport
 // list (one frame word: the malloc'd self-linked head) built by an inline constructor and destroyed out of line.
-// Inline-budget: inline_depth(0) -- the end of the work list's block; Fable.exe calls ~_List_base<long> 0x0042AB73 there, but expands the constructor (0x00AC8540's malloc and
-//   the self link). Without it this unit expands clear and the deallocation (197 bytes).
+// Loop: `if (false) {} else for (...)` is the usual VC6 / VC7 macro that keeps a loop variable inside its loop (`#define for if (false) {} else for`). The extra level is what
+//   makes VC7.1 call ~_List_base<long> 0x0042AB73 at the end of the work list's block, with no inline control: a plain `for` expands it (197 bytes); while, do and continue 192 to 197.
 // Copies: std::list is stlport/fable_containers.h and PaintSegment 0x00AC8170 has its real body (from its own row): VC7.1 must see which registers and words it leaves alone, only
-//   declared the row differs. The size mode below the last function gives the list<long> members the size copies of Fable.exe (0x0042AB73).
+//   declared the row differs (141 bytes). The size mode below the last function gives the size copies of clear and the allocator that Fable.exe holds. ~_List_base<long> itself is
+//   written for speed here (62 bytes): Fable.exe keeps the 23-byte size copy of a unit linked earlier. Written for size in this unit, PaintSegment 0x00AC8170 calls it, and
+//   Fable.exe expands it there.
 #define FABLE_RETAIL_STLP_LIST
 #define FABLE_RETAIL_STLP_VECTOR
 #include "stlport/fable_containers.h"
 
+namespace std { template<> inline _List_base<long, allocator<long> >::~_List_base() { clear(); _M_node.deallocate(_M_node._M_data, 1); }
+}
 template <class T> class CArray : public std::vector<T> { };
 
 #include "engine/C3DVector.h"
@@ -82,7 +86,7 @@ void COptimisedPrimitive::PaintSegments()
 {
     long faceCount = Faces.size();
     SegmentCount = 0;
-    for (long i = 0; i < faceCount; ++i)
+    if (false) {} else for (long i = 0; i < faceCount; ++i)
     {
         COptimisedFace& face = Faces[i];
         if (face.Exists && face.Segment == -1)
@@ -90,17 +94,12 @@ void COptimisedPrimitive::PaintSegments()
             std::list<long> work;
             PaintSegment(i, SegmentCount, work);
             SegmentCount++;
-#ifdef _MSC_VER
-#pragma inline_depth(0)
-#endif
         }
-#ifdef _MSC_VER
-#pragma inline_depth()
-#endif
     }
 }
 }
 
+// Inline-budget: optimize("s", on) at the end of the unit -- the list<long> members written after the last function are size code in Fable.exe
 #ifdef _MSC_VER
 #pragma optimize("s", on)
 #endif
