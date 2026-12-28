@@ -6287,3 +6287,4 @@ date	account	item	kind	status	note
 2026-12-28	C	005af64e,005b3d7a,005cbc36,007327f0,00746860,0076c8a0,0076c9a0,007b7b60,007cbdc0,005b43a2,005b4eba,005b5be6,00659164,0071da70,007744a0,008ed1f0	naming	claimed	C_GETDEF_1: copies of GetDef<CThingBaseDef> (home 0042af3c) that differ; taken from ED1, ED2, ED4 where on them / given by A 2026-12-27 21:07 (ED1 to ED4 have ended)
 2026-12-28	C	009be980,009bf160,009bf220,009c0e50,engine/CDisplayManager.h	naming	done	C_DISPLAYPRIV_1 landed (154550e3d9)
 2026-12-28	C	00819440,00b95fa0,00b967c0	naming	claimed	C_HOMENAME_4 (later): STLport copy and fill helpers under their real template names
+2026-12-28	C	00c5e050	naming	claimed	C_SALOUTKS_1: CSalKsPin::SetProperty under its library name, called by 00c5ead0
