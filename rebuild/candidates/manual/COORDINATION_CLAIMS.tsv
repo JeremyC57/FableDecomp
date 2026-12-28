@@ -6370,3 +6370,4 @@ date	account	item	kind	status	note
 2026-12-28	C	00d29db0,00d2a180,00d823a0,00e2a900,00ee2db0	naming	done	C_MOVIE_2 and C_SCRIPTEDTHING_1 (362360f1ab) landed; checked after the landing: 20 used copies equal, 0 differ
 2026-12-28	C	00d22880,00e96660,00df80b0,engine/CQ_TraderConflictEvilScript.h	naming	done	C_MOVIE_6 (01d494980a) and C_SCRIPTEDTHING_2 (76b3545429) landed; checked after the landing
 2026-12-28	C	007fc730,007fc800,007fc6f0,007fc710,007fc7a0,007fc7d0,007fc820	naming	claimed	C_KRAKENBEAM_1: EndAttackBeam joins the file of SetMode
+2026-12-28	C	00605570,005ff190,0041d8e7,005c770c,005ee3b3,005fb630	naming	claimed	C_GETDEFUI_1: the copies of GetDef<CUIMiscThingsDef> (home 0x0042B312), taken out of C_GETSUBDEF_3
