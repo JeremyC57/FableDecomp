@@ -1,0 +1,2 @@
+address	reason
+00b3f5e0	written in engine_world_map.cpp, lines 352-376 in FableWin.pdb (srclines.py), directly before PeekInterpolatedMapNormal; no other source file of Fable.exe expands it
