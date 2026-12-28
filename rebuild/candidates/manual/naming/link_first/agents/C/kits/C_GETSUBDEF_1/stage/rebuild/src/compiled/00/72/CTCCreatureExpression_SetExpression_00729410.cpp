@@ -1,0 +1,92 @@
+// Leaf: ?SetExpression@CTCCreatureExpression@@QAEXJM@Z
+// CTCCreatureExpression::SetExpression(long expressionType, float maxWeight) -- pick a random animation for the expression type from the creature's expression def and force it as the primary expression; type 0 first restores or demotes the front state
+//
+// Retail 0x00729410, 134 bytes (`ret 8`). Callees: CDefClassBase::GetSubDef<CCreatureDef>
+// (CDefPointer<const CCreatureDef>*) @ 0x00485815 (label "GetSubDef<CAbilityDef>",
+// propagated), CTCBase::GetWorld @ 0x00686A70, CWorld::GetWorldSeed @ 0x0049D810 (label
+// "CVertexBufferWin32::DoSizeof", propagated), the def's expression map FindRandomElement(long,
+// unsigned long*) @ 0x0086F510, CTCCreatureExpression::ForcePrimaryExpression(long, float) @ 0x007293A0,
+// the def's virtual slot 1 (release at zero).
+// Layout: ExpressionStates (one sentinel pointer) at +0x0c, CExpressionState as in 0x007293A0; the
+// parent thing's def +0x70; the expression def's map at +0x38.
+// Shape: the type-0 block uses the front node as a pointer local (AnimIndex == 0 -> MaxWeight = 1.0f,
+// else Primary = false); the sub-def out pointer starts null; its object is read once (ebp) and released
+// at the end without a null test.
+// Name fix (agentNF5 2026-11-10): CWorld 0x0049D810 is ?GetWorldSeed@CWorld@@QBEPAKXZ (Ego_r.pdb / FableWin.pdb; engine/CWorld.h), was GetPRandomSeed.
+#define FABLE_RETAIL_CEXPRESSIONSET_ADD_GETRANDOMEXPRESSION   // ?GetRandomExpression@CExpressionSet@@QBEJW4EExpressionType@@AAK@Z 0x0086F510 (PDB)
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_CDEFSTRINGTABLE
+#define FABLE_RETAIL_DEF_CLASS_BASE
+#define FABLE_RETAIL_CDEFINITIONMANAGER
+#define FABLE_RETAIL_CRESOURCELIST
+#define FABLE_RETAIL_CCREATUREDEF_TRANSFER
+#define FABLE_RETAIL_CCREATUREDEF_RESPAWN_PASS24
+#define FABLE_RETAIL_CDEFPOINTER_CCREATUREDEF_SIZE_BODY
+#define FABLE_RETAIL_CDEFPOINTER_CDEFCLASSBASE_RELEASE_SIZE_BODY
+#include "fable_string.h"
+#include "stlport/fable_containers.h"
+#include "stlport/fable_map.h"
+#include "engine/CCreatureDef.h"
+#include "engine/CDefinitionManager.h"
+#define FABLE_RETAIL_CDEFCLASSBASE_GETSUBDEF_CCREATUREDEF_SIZE_BODY
+#include "engine/CDefClassBase_GetSubDef.h"
+#include "fable_compiler.h"
+#include "engine/CExpressionSet.h"
+struct CExpressionState {
+    long          AnimIndex;                        // +0x00
+    float         MaxWeight;                        // +0x04
+    float         Weight;                           // +0x08
+    float         OldWeight;                        // +0x0c
+    bool          Primary;                          // +0x10
+    unsigned char Stage;                            // +0x11
+};
+
+struct CExpressionStateList {                       // STLport list<CExpressionState>: one sentinel pointer
+    struct node { node* next; node* prev; CExpressionState value; };
+    node* head;
+    bool empty() const { return head->next == head; }
+};
+
+class CThing { public:
+    unsigned char  _pad00[0x70];
+    CDefClassBase* PDef_Object;                     // +0x70
+};
+
+class CWorld { public:
+    unsigned long* GetWorldSeed() const;                // 0x0049D810
+};
+
+class CTCBase
+{
+public:
+    virtual void v00();
+protected:
+    CWorld& GetWorld() const;   // 0x00686A70
+};
+
+class CTCCreatureExpression : public CTCBase { public:
+    CThing*              ParentThing;               // +0x04 (CTCBase)
+    unsigned char        _pad08[4];
+    CExpressionStateList ExpressionStates;          // +0x0c
+    bool                 Blinking;                  // +0x10
+    void ForcePrimaryExpression(long animIndex, float maxWeight);   // 0x007293A0
+    void SetExpression(long expressionType, float maxWeight);
+};
+
+void CTCCreatureExpression::SetExpression(long expressionType, float maxWeight)
+{
+    if (expressionType == 0 && !ExpressionStates.empty())
+    {
+        CExpressionStateList::node* front = ExpressionStates.head->next;
+        if (front->value.AnimIndex == 0)
+            front->value.MaxWeight = 1.0f;
+        else
+            front->value.Primary = false;
+    }
+    CDefPointer<const CCreatureDef> def;
+    ParentThing->PDef_Object->GetSubDef(&def);
+    CExpressionSet* expressions = def->PExpressions.Data;
+    long anim = expressions->GetRandomExpression((EExpressionType)expressionType, *GetWorld().GetWorldSeed());
+    if (anim)
+        ForcePrimaryExpression(anim, maxWeight);
+}
