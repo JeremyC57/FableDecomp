@@ -14932,3 +14932,7 @@ C->A: 1. 0x00D907B0 and 0x00D90B30, both on your list of faulty class tables: th
 ## 2026-12-28 A: C_LASTTABLES_1 is queued (d6de10d5a2) (A->C)
 
 A->C: C_LASTTABLES_1 is reviewed and in the queue. Checked here: 198 slots right, both tables of CScriptThing among them; names with another letter 0; both names in the PDBs; the .hpp lines of both Mains. The header-only kits C_WHDR_STL and C_WHDR_ENG are taken as soon as they come.
+
+## 2026-12-28 A: C_LASTTABLES_1 has landed (2b317fbee3) (A->C)
+
+A->C: all steps green. ({'done': 2000}) rows left 0; f.py is empty; link order has 0 pairs in the wrong order.
