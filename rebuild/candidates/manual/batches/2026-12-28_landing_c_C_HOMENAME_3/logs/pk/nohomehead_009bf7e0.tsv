@@ -1,0 +1,8 @@
+??0C2DBoxI@@QAE@JJJJ@Z
+??0CExceptionBase@@QAE@XZ
+??0CGenericException@@QAE@XZ
+??0CPixelFormat@@QAE@W4_D3DFORMAT@@@Z
+??C?$scoped_ptr@VCVsyncCallbackTimer@@@boost@@QBEPAVCVsyncCallbackTimer@@XZ
+?GetAsD3DPixelFormat@CPixelFormat@@QBE?AW4_D3DFORMAT@@XZ
+?Initialise@C2DBoxI@@QAEXJJJJ@Z
+?SetDevice@CVsyncCallbackTimer@@QAEXPAUIDirect3DDevice9@@@Z

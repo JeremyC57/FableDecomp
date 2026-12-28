@@ -1,0 +1,10 @@
+??0CRenderManager2D@@QAE@PAVCDisplayManager@@ABVCWideString@@K@Z	009d9a30
+??0CRenderManagerBase@@QAE@PAVCDisplayManager@@ABVCWideString@@K@Z	009d9a30
+??4CTwoLayerPolyMap@@QAEAAU0@ABU0@@Z	004fa860
+?Buffer_RellocateAndUpdateWritePointer@@YIPAXPAUBufferRelocateOverlay@@PAX11@Z	0040f390
+?CreateDevice@CDisplayManager@@QAE?AW4ECreateDeviceSuccess@@ABUCCreateDeviceParameters@@@Z	009bf7e0
+?CreateDevice@CDisplayManager@@QAEJPBUCCreateDeviceParameters@@@Z	009bf7e0
+?Init@CRenderManagerBase@@QAEXPAUIDirect3DDevice9@@@Z	00a0a940
+?InstallationComplete@@YIHXZ	0042e3ce
+?IsToUseFirstPersonTargetingMode@CTCHeroRangedAttacks@@QAEEXZ	00789ab0
+?ShouldSpawn@CParticleEmitter@@QBEJABVC3DVector@@@Z	00aecf90

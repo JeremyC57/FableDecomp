@@ -119,7 +119,7 @@ address	symbol	status	leaf_given
 0040f110	??A?$vector@VCCharString@@V?$allocator@VCCharString@@@std@@@std@@QBEABVCCharString@@I@Z	MATCH	??A?$vector@VCCharString@@V?$allocator@VCCharString@@@std@@@std@@QBEABVCCharString@@I@Z
 0040f220	??A?$vector@JV?$allocator@J@std@@@std@@QBEABJI@Z	MATCH	??A?$vector@JV?$allocator@J@std@@@std@@QBEABJI@Z
 0040f2c0	??1?$_Vector_base@VCWideString@@V?$allocator@VCWideString@@@std@@@std@@QAE@XZ	RELOCATION_MATCH	??1?$_Vector_base@VCWideString@@V?$allocator@VCWideString@@@std@@@std@@QAE@XZ
-0040f390	?Buffer_RellocateAndUpdateWritePointer@@YIPAXPAUBufferRelocateOverlay@@PAX11@Z	RELOCATION_MATCH	Buffer_RellocateAndUpdateWritePointer
+0040f390	?erase@?$vector@DV?$allocator@D@std@@@std@@QAEPADPAD0@Z	RELOCATION_MATCH	?erase@?$vector@DV?$allocator@D@std@@@std@@QAEPADPAD0@Z
 0040f470	??1?$_Deque_base@W4ETutorialCategory@@V?$allocator@W4ETutorialCategory@@@std@@@std@@QAE@XZ	RELOCATION_MATCH	??1?$_Deque_base@W4ETutorialCategory@@V?$allocator@W4ETutorialCategory@@@std@@@std@@QAE@XZ
 0040f560	?PopFrontAux@CRetailDeque_0040f560@@QAEXXZ	RELOCATION_MATCH	PopFrontAux
 0040f5b0	??$uninitialized_fill_n@PAVCWideString@@IV1@@std@@YIPAVCWideString@@PAV1@IABV1@@Z	RELOCATION_MATCH	??$uninitialized_fill_n@PAVCWideString@@IV1@@std@@YIPAVCWideString@@PAV1@IABV1@@Z
@@ -4028,7 +4028,7 @@ address	symbol	status	leaf_given
 004fa434	?_M_insert_overflow@?$vector@VCCardDef@@V?$allocator@VCCardDef@@@std@@@std@@IAEXPAVCCardDef@@ABV3@ABU__false_type@2@I_N@Z	RELOCATION_MATCH	?_M_insert_overflow@?$vector@VCCardDef@@V?$allocator@VCCardDef@@@std@@@std@@IAEXPAVCCardDef@@ABV3@ABU__false_type@2@I_N@Z
 004fa550	??_GCIDrawWorldMap@@UAEPAXI@Z	RELOCATION_MATCH	??_GCIDrawWorldMap@@UAEPAXI@Z
 004fa7f0	?ConvertFromOld@COldFileFormatMapHeader8@@QAEXPBVCOldFileFormatMapHeader7@@@Z	RELOCATION_MATCH	?ConvertFromOld@COldFileFormatMapHeader8@@QAEXPBVCOldFileFormatMapHeader7@@@Z
-004fa860	??4CTwoLayerPolyMap@@QAEAAU0@ABU0@@Z	MATCH	??4CTwoLayerPolyMap@
+004fa860	?ConvertFromOld@CFileFormatMapHeader@@QAEXPBVCOldFileFormatMapHeader8@@@Z	MATCH	?ConvertFromOld@CFileFormatMapHeader@@QAEXPBVCOldFileFormatMapHeader8@@@Z
 004fa9a0	?GFFloatToLongCeil@@YIJM@Z	MATCH	GFFloatToLongCeil
 004fab10	?ContainsPoint@C2DBoxI@@QBE_NABVC2DCoordI@@@Z	MATCH	?ContainsPoint@C2DBoxI@@QBE_NABVC2DCoordI@@@Z
 004fab40	?Overlapping@C2DBoxI@@QBE_NABV1@@Z	MATCH	?Overlapping@C2DBoxI@@QBE_NABV1@@Z
@@ -10510,7 +10510,7 @@ address	symbol	status	leaf_given
 00789900	?GetBribeAmount@CTCBribable_00789900@@QAEJXZ	RELOCATION_MATCH	GetBribeAmount
 007899e0	?SetButtonPressure@CTCHeroRangedAttacks@@QAEXM@Z	RELOCATION_MATCH	?SetButtonPressure@CTCHeroRangedAttacks@@QAEXM@Z
 00789a10	?SetProjectileTargetingZoomDelta@CTCHeroRangedAttacks@@QAEXM@Z	RELOCATION_MATCH	?SetProjectileTargetingZoomDelta@CTCHeroRangedAttacks@@QAEXM@Z
-00789ab0	?IsToUseFirstPersonTargetingMode@CTCHeroRangedAttacks@@QAEEXZ	MATCH	IsToUseFirstPersonTargetingMode
+00789ab0	?IsToUseFirstPersonTargetingMode@CTCHeroRangedAttacks@@QBE_NXZ	MATCH	?IsToUseFirstPersonTargetingMode@CTCHeroRangedAttacks@@QBE_NXZ
 00789b00	?ResetProjectileTargetingZoomParameter@CTCHeroRangedAttacks@@QAEXXZ	MATCH	?ResetProjectileTargetingZoomParameter@CTCHeroRangedAttacks@@QAEXXZ
 00789b30	?ResetProjectileWeaponMode@CTCHeroRangedAttacks@@QAEXXZ	RELOCATION_MATCH	?ResetProjectileWeaponMode@CTCHeroRangedAttacks@@QAEXXZ
 00789c20	?OnCreate@CTCHeroRangedAttacks@@UAEXXZ	RELOCATION_MATCH	?OnCreate@CTCHeroRangedAttacks@@UAEXXZ
@@ -20346,7 +20346,7 @@ address	symbol	status	leaf_given
 00aecc30	?Reset@?$CCountedPointer@VCPSCManager@NParticleEngine@@@@QAEXPAVCPSCManager@NParticleEngine@@@Z	RELOCATION_MATCH	?Reset@?$CCountedPointer@VCPSCManager@NParticleEngine@@@@QAEXPAVCPSCManager@NParticleEngine@@@Z
 00aecca0	?DeleteData@?$CCountedPointer@VCParticleEmitterDatabase@NParticleEngine@@@@SIXPAX@Z	RELOCATION_MATCH	?DeleteData@?$CCountedPointer@VCParticleEmitterDatabase@NParticleEngine@@@@SIXPAX@Z
 00aeccc0	?Reset@?$CCountedPointer@VCParticleEmitterDatabase@NParticleEngine@@@@QAEXPAVCParticleEmitterDatabase@NParticleEngine@@@Z	RELOCATION_MATCH	?Reset@?$CCountedPointer@VCParticleEmitterDatabase@NParticleEngine@@@@QAEXPAVCParticleEmitterDatabase@NParticleEngine@@@Z
-00aecf90	?ShouldSpawn@CParticleEmitter@@QBEJABVC3DVector@@@Z	RELOCATION_MATCH	ShouldSpawn
+00aecf90	?ShouldSpawn@CParticleEmitter@NParticleEngine@@QBE_NABVC3DVector@@@Z	RELOCATION_MATCH	?ShouldSpawn@CParticleEmitter@NParticleEngine@@QBE_NABVC3DVector@@@Z
 00aed010	?IsVisible@CParticleEmitter@NParticleEngine@@QAE_NXZ	MATCH	?IsVisible@CParticleEmitter@NParticleEngine@@QAE_NXZ
 00aed020	?GetEmitterCost@CParticleEmitter@@QAEXPAUCParticleSystemCost@@@Z	RELOCATION_MATCH	GetEmitterCost
 00aed050	?GetApproximateTotalSplineLength@CParticleEmitter@NParticleEngine@@QAEMXZ	RELOCATION_MATCH	?GetApproximateTotalSplineLength@CParticleEmitter@NParticleEngine@@QAEMXZ
@@ -27941,7 +27941,7 @@ address	symbol	status	leaf_given
 00413c50	?InitialiseConsoleVariables@@YIXXZ	RELOCATION_MATCH	?InitialiseConsoleVariables@@YIXXZ
 00414c90	?Get@?$CTBaseSingleton@VCConsole@@@@SIAAVCConsole@@XZ	RELOCATION_MATCH	?Get@?$CTBaseSingleton@VCConsole@@@@SIAAVCConsole@@XZ
 00419d90	?Initialise@NGlobalConsole@@YIXXZ	RELOCATION_MATCH	?Initialise@NGlobalConsole@@YIXXZ
-0042e3ce	?InstallationComplete@@YIHXZ	RELOCATION_MATCH	?InstallationComplete@@YIHXZ
+0042e3ce	?InstallationComplete@@YI_NXZ	RELOCATION_MATCH	?InstallationComplete@@YI_NXZ
 00436fb0	?Get@?$CTBaseSingleton@VCEngineManager@@@@SIAAVCEngineManager@@XZ	RELOCATION_MATCH	?Get@?$CTBaseSingleton@VCEngineManager@@@@SIAAVCEngineManager@@XZ
 004588a5	??0CCombatSequenceDef@@QAE@XZ	RELOCATION_MATCH	??0CCombatSequenceDef@@QAE@XZ
 005360b1	?SetSelectedChild@CList@NUISystem@@UAEXJ@Z	RELOCATION_MATCH	?SetSelectedChild@CList@NUISystem@@UAEXJ@Z

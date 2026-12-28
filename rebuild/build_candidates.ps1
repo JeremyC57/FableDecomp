@@ -124142,7 +124142,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '0040f390'
-        Module = '_global'
+        Module = 'std::vector<char, std::allocator<char>>'
         Source = '00/40/global_BufferRellocateAndUpdateWritePointer_0040f390.cpp'
         TestSource = '00/40/global_BufferRellocateAndUpdateWritePointer_0040f390_test.cpp'
         PassPattern = 'BUFFER_RELOCATE_WRITE_PASS'
@@ -402683,7 +402683,7 @@ $catalog = @(
         Module = 'CDisplayManager'
         Source = '00/9b/CDisplayManager_CreateDevice_009bf7e0.cpp'
         TestSource = '00/9b/CDisplayManager_CreateDevice_009bf7e0_test.cpp'
-        CompilerFlags = '/O2 /Oy /W3 /EHsc'
+        CompilerFlags = '/O2 /Oy /W3'
         PassPattern = '009bf7e0_TEST PASS'
     }
     [pscustomobject]@{
@@ -402691,7 +402691,7 @@ $catalog = @(
         Module = 'CDisplayManager'
         Source = '00/9b/CDisplayManager_ReadDeviceRefreshRate_009be340.cpp'
         TestSource = '00/9b/CDisplayManager_ReadDeviceRefreshRate_009be340_test.cpp'
-        CompilerFlags = '/O2 /Oy /W3 /EHsc'
+        CompilerFlags = '/O2 /Oy /W3'
         PassPattern = '009be340_TEST PASS'
     }
     [pscustomobject]@{

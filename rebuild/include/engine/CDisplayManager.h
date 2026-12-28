@@ -212,7 +212,17 @@ public:
  const C2DBoxI& GetViewport() const{return ViewportBox;}
 #endif
 #endif
+#ifdef FABLE_RETAIL_CDISPLAYMANAGER_INIT
+ // Opt-in (rows 0x009C0E50, 0x009C1050 themselves): public in Ego_r.pdb and FableWin.pdb. Declarations only.
+ void Init(const class CDisplayManagerInit& init,bool exclusive_mode);   // 0x009C0E50
+ bool SetClientWindow(HWND window);                                    // 0x009C1050
+ void ResizeWindowToBackBufferSize();                                  // 0x009BE490
+#endif
 private:
+#ifdef FABLE_RETAIL_CDISPLAYMANAGER_INIT
+ // (same opt-in) private in Ego_r.pdb and FableWin.pdb.
+ void GetCurrentWindowedSettings(HWND window,C2DExtentsI& dimensions,long& bit_depth);   // 0x009BED10
+#endif
 #ifdef FABLE_RETAIL_CDISPLAYMANAGER_CREATEDEVICE
  // (same opt-in) the private members the row calls or defines, spellings from Ego_r.pdb / FableWin.pdb (parameter names Ego_d.pdb):
  // ?CreateDevice@CDisplayManager@@AAE?AW4ECreateDeviceSuccess@1@ABUCCreateDeviceParameters@1@@Z (retail 0x009BF7E0),

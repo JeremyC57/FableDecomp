@@ -1,0 +1,13 @@
+# leaf ?ResetDevice@CDisplayManager@@AAE?AW4ECreateDeviceSuccess@1@ABUCCreateDeviceParameters@1@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	19	-	n	n	??0CPixelFormat@@QAE@W4_D3DFORMAT@@@Z
+NOADDR	NOADDR	-	-	pickany	13	-	n	n	?GetAsD3DPixelFormat@CPixelFormat@@QBE?AW4_D3DFORMAT@@XZ
+NOADDR	NOADDR	-	-	pickany	30	-	n	n	?Initialise@C2DBoxI@@QAEXJJJJ@Z
+NOADDR	NOADDR	-	-	pickany	32	-	n	n	??0C2DBoxI@@QAE@JJJJ@Z
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0CExceptionBase@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0CGenericException@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	?SetDevice@CVsyncCallbackTimer@@QAEXPAUIDirect3DDevice9@@@Z
+EQ	EQ	009be340	c	strong	54	54	n	n	?ReadDeviceRefreshRate@CDisplayManager@@AAEJXZ
+EQ	EQ	009be380	c	strong	11	11	n	n	?CalcPresentationIntervalTime@CDisplayManager@@AAEMJJ@Z
+NOADDR	NOADDR	-	-	strong	53	-	n	n	?IsAntiAliasingModeValid@CDisplayManager@@QAE_NW4ESurfaceMultisampleType@@ABVCPixelFormat@@@Z
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??C?$scoped_ptr@VCVsyncCallbackTimer@@@boost@@QBEPAVCVsyncCallbackTimer@@XZ
+EQ	EQ	009bf7e0	b	strong	846	846	n	n	?CreateDevice@CDisplayManager@@AAE?AW4ECreateDeviceSuccess@1@ABUCCreateDeviceParameters@1@@Z

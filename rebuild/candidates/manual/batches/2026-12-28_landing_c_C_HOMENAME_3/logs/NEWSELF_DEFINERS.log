@@ -1,0 +1,10 @@
+orphan check: 6 symbols to census (--symbols)
+orphan check: 34674 landed candidate objects
+orphan check: preprocessor cache 37561 hits, 47 preprocessed, 25 hits repeated in full, 0 differ
+orphan check: symbol cache 34651 hits (2934 of them thin rows read from their unit), 23 compiled ($S/orphan_cache)
+  ?ConvertFromOld@CFileFormatMapHeader@@QAEXPBVCOldFileFormatMapHeader8@@@Z: 1 landed objects define or reference it, 1 not cleared
+  ?ConvertFromOld@COldFileFormatMapHeader8@@QAEXPBVCOldFileFormatMapHeader7@@@Z: 1 landed objects define or reference it, 1 not cleared
+  ?InstallationComplete@@YI_NXZ: 1 landed objects define or reference it, 1 not cleared
+  ?IsToUseFirstPersonTargetingMode@CTCHeroRangedAttacks@@QBE_NXZ: 1 landed objects define or reference it, 1 not cleared
+  ?ShouldSpawn@CParticleEmitter@NParticleEngine@@QBE_NABVC3DVector@@@Z: 5 landed objects define or reference it, 5 not cleared
+  ?erase@?$vector@DV?$allocator@D@std@@@std@@QAEPADPAD0@Z: 58 landed objects define or reference it, 58 not cleared

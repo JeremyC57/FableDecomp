@@ -1,0 +1,10 @@
+??$checked_delete@VCRenderManager@@@boost@@YAXPAVCRenderManager@@@Z
+??0?$scoped_ptr@VCRenderManager@@@boost@@QAE@PAVCRenderManager@@@Z
+??0C2DExtentsI@@QAE@JJ@Z
+??0C2DExtentsI@@QAE@XZ
+??0CCreateDeviceParameters@CDisplayManager@@QAE@XZ
+??0CRenderManager@@QAE@AAVCDisplayManager@@ABVCWideString@@K@Z
+??1?$scoped_ptr@VCRenderManager@@@boost@@QAE@XZ
+??C?$scoped_ptr@VCRenderManager@@@boost@@QBEPAVCRenderManager@@XZ
+?reset@?$scoped_ptr@VCRenderManager@@@boost@@QAEXPAVCRenderManager@@@Z
+?swap@?$scoped_ptr@VCRenderManager@@@boost@@QAEXAAV12@@Z

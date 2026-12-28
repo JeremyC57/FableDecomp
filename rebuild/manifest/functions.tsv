@@ -306,7 +306,7 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 0040f270	CIVCountedPointer_Release_0040f270	_global	__fastcall	void	2	allocator<CIVCountedPointer<N3DPrimitive::CTriangleList>_> *,CIVCountedPointer<N3DPrimitive::CTriangleList> *	1	yes	accepted						PASS	PASS	MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\40\DestvalstdallocatorCIVCountedPointerN3DPrimitiveCTriangleListCIVCountedPointerN3DPrimitive_CTriangleList_0040f270.cpp
 0040f290	CIVCountedPointer_Release_0040f290	_global	__fastcall	void	2	allocator<CIVCountedPointer<N3DPrimitive::CTriangleList>_> *,CIVCountedPointer<N3DPrimitive::CTriangleList> *	1	yes	accepted						PASS	PASS	MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\40\DestvalstdallocatorCIVCountedPointerN3DPrimitiveCTriangleListCIVCountedPointerN3_CTriangleList_0040f290.cpp
 0040f2c0	ReleaseFirstMember_0040f2c0	_unattributed	__thiscall	void	1	CActiveFile *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\40\CActiveFile_OnReadFinished_0040f2c0.cpp
-0040f390	Buffer_RellocateAndUpdateWritePointer	_global	unknown	undefined	0		0	yes	accepted	PASS	wave3			D:\Documents\FableTLC\lift\reports\wave3\code\00\40\0x0040F390_global_Buffer_RellocateAndUpdateWritePointer.cpp	PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\40\global_BufferRellocateAndUpdateWritePointer_0040f390.cpp
+0040f390	erase	std::vector<char, std::allocator<char>>	unknown	undefined	0		0	yes	accepted	PASS	wave3			D:\Documents\FableTLC\lift\reports\wave3\code\00\40\0x0040F390_global_Buffer_RellocateAndUpdateWritePointer.cpp	PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\40\global_BufferRellocateAndUpdateWritePointer_0040f390.cpp
 0040f470	~_Deque_base	std::_Deque_base<ETutorialCategory>	__thiscall	void	1	CBankFileAsyncData *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\40\CBankFileAsyncData_FreeBuffer_0040f470.cpp
 0040f4a0	_M_initialize_map	std::_Deque_base<ETutorialCategory, std::allocator<ETutorialCategory>>	unknown	undefined	0		0	yes	accepted	PASS	wave3			D:\Documents\FableTLC\lift\reports\wave3\code\00\40\0x0040F4A0_global_Std_BitSet_Allocate.cpp				
 0040f560	PopFrontAux	CRetailDeque_0040f560	__thiscall	void	1	CTCCarryable *	1	yes	accepted									
@@ -34233,7 +34233,7 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 009be1e0	~CVertexShader	CVertexShader	__thiscall	void	1	CPhysicsMeshInfo *	1	yes	accepted									
 009be210	CountReferences	CVertexShader	__thiscall	ulong	1	CVertexShader *	1	yes	accepted						PASS	PASS	MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\9b\CVertexShader_CountReferences_009be210.cpp
 009be2d0	CalculateD3DPresentationInterval	CDisplayManager	__thiscall	uint	2	CDisplayManager *,CPresentationIntervalDesc *	1	yes	accepted									
-009be340	GetRefreshRate	CDisplayManager	unknown	undefined	0		0			discovered	boundary							
+009be340	ReadDeviceRefreshRate	CDisplayManager	unknown	undefined	0		0			discovered	boundary							
 009be380	CalcPresentationIntervalTime	CDisplayManager	unknown	undefined	0		0			discovered	boundary							
 009be390	DestroyDevice	CDisplayManager	__thiscall	void	1	CDisplayManager *	1	yes	accepted									
 009be420	ClearRenderTarget	CDisplayManager	__thiscall	void	3	CDisplayManager *,CRGBColour *,ulong	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\9b\CDisplayManager_ClearRenderTarget_009be420.cpp

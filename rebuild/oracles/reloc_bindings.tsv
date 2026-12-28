@@ -24153,8 +24153,6 @@ _g_LeaderboardApproachDistance	013bb6ac	0092ae70
 ??1?$_List_base@PAVCDeviceResetCallback@@V?$allocator@PAVCDeviceResetCallback@@@std@@@std@@QAE@XZ	009c2220	009c01c0
 ??1CBusyResourceManager@@QAE@XZ	00a61b10	009c01c0
 ??1CVsyncCallbackTimer@@QAE@XZ	009f7330	009c01c0
-??0CRenderManager2D@@QAE@PAVCDisplayManager@@ABVCWideString@@K@Z	009d9a30	009c0e50
-?CreateDevice@CDisplayManager@@QAE?AW4ECreateDeviceSuccess@@ABUCCreateDeviceParameters@@@Z	009bf7e0	009c0e50
 ?InitVirtualPixels@CDisplayManager@@QAEXXZ	009be980	009c0e50
 ?Initialise@CShaderRenderManager@@QAEXPAVCRenderManager@@PAUIDirect3DDevice9@@@Z	0098acf0	009c0e50
 ?ResizeWindowToBackBufferSize@CDisplayManager@@QAEXXZ	009be490	009c0e50
@@ -27192,11 +27190,8 @@ __imp__GlobalAlloc@8	0143fdd4	009c5310
 ?ImeUi_SetAppearance@@YIXPBUIMEUI_APPEARANCE@@@Z	00cb2e20	00405650
 ?ImeUi_SetScreenDimension@@YIXII@Z	00cb2ee0	00405650
 ??4?$vector@W4MinimapTheme@CMinimapData@@V?$allocator@W4MinimapTheme@CMinimapData@@@std@@@std@@QAEAAV01@ABV01@@Z	0082c980	0082cd00
-??0CRenderManagerBase@@QAE@PAVCDisplayManager@@ABVCWideString@@K@Z	009d9a30	009c1050
 ??_7CRenderManager@@6B@	0129b400	009c1050
-?CreateDevice@CDisplayManager@@QAEJPBUCCreateDeviceParameters@@@Z	009bf7e0	009c1050
 ?GetCurrentWindowedSettings@CDisplayManager@@AAEXPAUHWND__@@AAVC2DExtentsI@@AAJ@Z	009bed10	009c1050
-?Init@CRenderManagerBase@@QAEXPAUIDirect3DDevice9@@@Z	00a0a940	009c1050
 ?Uninitialise@CRenderTarget@@QAEXXZ	00a10e30	00b4b830
 ?BeginLoadingStats@C3DMeshInfo@@QAEX_N@Z	00a24a80	00b393d0
 ?DisplayProgress@@YIXABVCCharString@@_NM1@Z	009e9f40	00a25530
@@ -48737,3 +48732,4 @@ __real@3f666666	0125fedc	006e11f0
 ?Transfer@CCardDef@@UAEXAAVCPersistContext@@@Z	004ec0b3	004ec0b3
 ??$fill@PAVCBlurredAttitudesDef@@V1@@std@@YIXPAVCBlurredAttitudesDef@@0ABV1@@Z	0067c720	0067cc50
 ??$__copy_backward@PAVCBlurredAttitudesDef@@PAV1@H@std@@YIPAVCBlurredAttitudesDef@@PAV1@00ABUrandom_access_iterator_tag@0@PAH@Z	0067c8b0	0067cc50
+?CreateDevice@CDisplayManager@@AAE?AW4ECreateDeviceSuccess@1@ABUCCreateDeviceParameters@1@@Z	009bf7e0	009c0e50
