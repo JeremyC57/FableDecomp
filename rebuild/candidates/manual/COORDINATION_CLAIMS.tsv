@@ -6340,3 +6340,5 @@ date	account	item	kind	status	note
 2026-12-28	C	00c5dfd0,00c5dff0,00c5e000,00c5e180	naming	claimed	C_SALOUTKS_2 (second machine): the remaining stand-in names of the sound output object
 2026-12-28	C	00626e40,rebuild/include/stlport/fable_map.h,rebuild/include/stlport/fable_nuisystem_list_owners.h	naming	claimed	C_COMPDELETE_1: unit row for 006276f0; opt-ins, off by default
 2026-12-28	C	00c5e3f0,00c5e650,engine/CSalOutputKS.h	naming	claimed	C_SALOUTKS_2 (second machine): CSalFile::Attach, and CreateBuffer as the file of three thin rows
+2026-12-28	C	0067df60,0067e4e0,0067e5f0,0067e720,0067e870,0067ea30,0067ec70,0067f220,0067f3a0,0067f430	naming	claimed	C_FILLINSERT_1: one comment line each (their flags at HEAD)
+2026-12-28	C	rebuild/include/engine/C3DVector.h	naming	claimed	C_FILLINSERT_1: one opt-in at the end; taken from ED1, given by A 2026-12-27 21:07 (ED1 to ED4 have ended)
