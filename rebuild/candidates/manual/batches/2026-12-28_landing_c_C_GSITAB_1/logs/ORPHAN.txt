@@ -1,0 +1,39 @@
+orphan check: 34 symbols leave the tables; 0 of them are still a landed row's live self (Leaf line, naming_status reader; 13691 live self addresses added)
+orphan check: 34 symbols lose their last address
+orphan check: 3812 landed candidate objects
+orphan check: preprocessor cache 568 hits, 3361 preprocessed, 25 hits repeated in full, 0 differ
+orphan check: symbol cache 3812 hits (117 of them thin rows read from their unit), 0 compiled ($S/orphan_cache)
+  ?Add@Mapped@@QAEXPAVCThing@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?AddContextSensitivePreferredItem@Inventory896e60@@QAEXABUCharString896e60@@JH@Z: 0 landed objects define or reference it, 0 not cleared
+  ?AddPersonToConversation@CScriptConversationManager_Retail@@QAEXJPAUCThing_Retail@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?AssignTarget_008abba0@CClass_008abba0@@QAEXPAVCBaseObject@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CGameScriptInterface_AddScreenTitleMessage@@YIXPAXK0M_N@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CGameScriptInterface_IsEntityWieldingRangedWeapon@@YG_NPAX@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CGameScriptInterface_IsHeroInTavernGame@@YIHPAX@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CGameScriptInterface_UpdateMiniGameInfoBar@@YGXH@Z: 0 landed objects define or reference it, 0 not cleared
+  ?ClearThingBestEnemyTarget@CGameScriptInterfaceMethods@@QBEXABUScriptMethods@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CreateEffect@CGameScriptInterfaceMethods@@QBE?AUScriptMethods@@ABVCCharString@@ABU2@00_N2@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CreateEffect@CGameScriptInterfaceMethods@@QBE?AUScriptMethods@@ABVCCharString@@ABVC3DVector@@0M_N2@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CreateExperienceOrb@CGameScriptInterfaceMethods@@QBE?AUScriptMethods@@ABVC3DVector@@J@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CreateParticle@@YIPAUCThingNative@@ABVCCharString@@ABVC3DVector@@_N@Z: 0 landed objects define or reference it, 0 not cleared
+  ?EntityWieldsRanged@@YI_NPAUEntity@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?GetActiveQuestCardFromScriptName@QuestManagerMethods@@QBEPAUCThingNative@@ABVCCharString@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?GetScriptThing@CThingNative@@QBE?AUScriptMethods@@XZ: 0 landed objects define or reference it, 0 not cleared
+  ?GetSex@CThing_Retail@@QAEJXZ: 0 landed objects define or reference it, 0 not cleared
+  ?IsQuestCardActive@QuestManagerMethods@@QBE_NABVCCharString@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?IsReportedOrUnreportedCrimeKnown@CGameScriptInterface@@QBE_NABVCScriptThing@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?LowerBound@CInterfaceMap_Retail@@QAEPAUSEntry@1@PBJ@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Method2@CResult@@QAE_NH@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Remove@Mapped@@QAEXPAVCThing@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?RemoveContextSensitivePreferredItem@Inventory896e60@@QAEXABUCharString896e60@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?SetLightColour@CGameScriptInterface@@QBEXABVCScriptThing@@ABVCRGBColour@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?SetPreferredQuickAccessItem@CGameScriptInterface_Methods@@QBEXABUCharString896e60@@JH@Z: 0 landed objects define or reference it, 0 not cleared
+  ?SetQuestCardObjective@CGameScriptInterfaceMethods@@QBEXABVCCharString@@000@Z: 0 landed objects define or reference it, 0 not cleared
+  ?SetQuestCardObjective@QuestManagerMethods@@QAE_NABVCCharString@@000@Z: 0 landed objects define or reference it, 0 not cleared
+  ?SetScriptTargetOverride@CTCTargetingAI@@QAEXPAUCThing_Retail@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?SetScriptTargetOverride@TargetingMethods@@QAEXPAUCThingNative@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?StartMovieSequence@CGameScriptInterfaceMethods@@QAEXABVCCharString@@AAVCScriptGameResourceObjectMovieBase@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?d@AstmTarget@@QAEXPAXM_NHH@Z: 0 landed objects define or reference it, 0 not cleared
+  ?g_MovieCameraID@@3JA: 0 landed objects define or reference it, 0 not cleared
+  ?g_MovieState@@3JA: 0 landed objects define or reference it, 0 not cleared
+  ?method@Inner@@QAEXHHH@Z: 0 landed objects define or reference it, 0 not cleared

@@ -238589,7 +238589,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00896a30'
-        Module = 'CGameScriptInterfaceMethods'
+        Module = 'CGameScriptInterface'
         Source = '00/89/CGameScriptInterfaceMethods_SetQuestCardObjective_00896a30.cpp'
         TestSource = '00/89/CGameScriptInterfaceMethods_SetQuestCardObjective_00896a30_test.cpp'
         PassPattern = '00896a30_TEST PASS'

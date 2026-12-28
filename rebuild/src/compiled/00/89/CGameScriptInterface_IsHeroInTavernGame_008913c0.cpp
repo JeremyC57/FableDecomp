@@ -1,24 +1,22 @@
-struct CResult {
-    bool Method2(int n);
-};
-class CPlayer;
-// CPlayerManager: the shared model engine/CPlayerManager.h (Ego_r.pdb CPlayerManager; the five accessors declared
-//   there with their retail addresses: GetPlayer 0x004498C0 / 0x00449910, GetMainPlayer 0x00449970 / 0x00449960,
-//   GetMainPlayerNumber 0x00449700).
-#include "engine/CPlayerManager.h"
- /* 0x00449970 CPlayerManager::GetMainPlayer (Ego_r 0x004450F0) */
-// NF47 (round 7): 0x013B86A0 is ?PMainGameComponent@CMainGameComponent@@1PAV1@A (protected static, read through the inline
-//   CMainGameComponent::Get(), engine/CMainGameComponent.h), its PPlayerManager scoped_ptr +0x1C through the inline GetPlayerManager() (FableWin.pdb ?GetPlayerManager@CMainGameComponent@@QAEAAVCPlayerManager@@XZ); was the stand-in CGlobal* g_global (and its CSub stand-in).
+// CGameScriptInterface::IsHeroInTavernGame() const -- whether the main player has the tavern game mode (true as well with no player)
+// Leaf: ?IsHeroInTavernGame@CGameScriptInterface@@UBE_NXZ
+// Retail: Fable.exe (TLC, VC7.1) @ 0x008913C0, slot 737 of the class table 0x01260F0C (its one reference).
+// Name: Ego_r.pdb, FableWin.pdb and Ego_d.pdb.
+#define FABLE_RETAIL_NSCRIPT
+#define FABLE_RETAIL_PLAYER
 #define FABLE_RETAIL_CMAINGAMECOMPONENT
 #define FABLE_RETAIL_CMAINGAMECOMPONENT_PLAYERMANAGER
 #define FABLE_RETAIL_CMAINGAMECOMPONENT_GETPLAYERMANAGER
+#include "engine/CGameScriptInterface.h"
+#include "fable_string.h"
+#include "stlport/fable_containers.h"
+#include "engine/CPlayerManager.h"
+#include "engine/EPlayerMode.h"
+#include "engine/CPlayer.h"
 #include "engine/CMainGameComponent.h"
 
-int __fastcall CGameScriptInterface_IsHeroInTavernGame(void* self)
+bool CGameScriptInterface::IsHeroInTavernGame() const
 {
-    (void)self;
-    CResult* r = ((CResult*)&CMainGameComponent::Get()->GetPlayerManager().GetMainPlayer());
-    if (r && !r->Method2(0x1a))
-        return 0;
-    return 1;
+    CPlayer* player = &CMainGameComponent::Get()->GetPlayerManager().GetMainPlayer();
+    return !player || player->HasMode(PLAYER_MODE_TAVERN_GAME);
 }

@@ -12,6 +12,9 @@
 class CThing;
 class CCharString;
 #endif
+#ifdef FABLE_RETAIL_CSCRIPTCONVERSATIONMANAGER_ADDPERSONTOCONVERSATION
+class CThing;
+#endif
 class CScriptConversationManager {
 public:
     CScriptConversationManager();                                              // 0x006E6150
@@ -20,6 +23,11 @@ public:
     // ?AddLineToConversation@CScriptConversationManager@@QAEXJABVCThing@@PBV2@ABVCCharString@@_N@Z. Declaration only.
     void AddLineToConversation(long conversation, const CThing& speaker, const CThing* listener, const CCharString& line,
                                bool play_during_cut_scenes);                  // 0x006E5950
+#endif
+#ifdef FABLE_RETAIL_CSCRIPTCONVERSATIONMANAGER_ADDPERSONTOCONVERSATION
+    // Opt-in (account C, row 0x00890710 CGameScriptInterface::AddPersonToConversation): Ego_r.pdb / FableWin.pdb
+    // ?AddPersonToConversation@CScriptConversationManager@@QAEXJAAVCThing@@@Z, out of line at 0x006E5800. Declaration only.
+    void AddPersonToConversation(long conversation, CThing& person);           // 0x006E5800
 #endif
 #ifdef FABLE_RETAIL_CSCRIPTCONVERSATIONMANAGER_REMOVECONVERSATION
     // Opt-in (NF433, row 0x008907C0 CGameScriptInterface::RemoveConversation): Ego_r.pdb / FableWin.pdb

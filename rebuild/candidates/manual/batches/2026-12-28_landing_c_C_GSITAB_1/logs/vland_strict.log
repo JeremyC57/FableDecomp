@@ -1,0 +1,15 @@
+addr       parity           behav  name
+006e7180   RELOCATION_MATCH PASS   `scalar deleting destructor'
+
+WINS: 1
+  006e7180 RELOCATION_MATCH CGameScriptInterfaceBase::??_GCGameScriptInterfaceBase@@UAEPAXI@Z
+addr       parity           behav  name
+00890250   RELOCATION_MATCH PASS   IsEntityWieldingRangedWeapon
+
+WINS: 1
+  00890250 RELOCATION_MATCH CGameScriptInterface::?IsEntityWieldingRangedWeapon@CGameScriptInterface@@UBE_NABVCScriptThing@@@Z
+addr       parity           behav  name
+008913c0   RELOCATION_MATCH PASS   IsHeroInTavernGame
+
+WINS: 1
+  008913c0 RELOCATION_MATCH CGameScriptInterface::?IsHeroInTavernGame@CGameScriptInterface@@UBE_NXZ

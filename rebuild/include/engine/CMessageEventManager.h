@@ -58,6 +58,12 @@ public:
  // the COMDAT out of line (FindMostRecentMessage<CMessageEventFilter_IsOfType> 0x004AB8B0: `push filter ; mov ecx,manager ; call`).
  template<class TFilter> const CMessageEvent* FindMostRecentMessage(const TFilter& filter) const;
 #endif
+#ifdef FABLE_RETAIL_CMESSAGEEVENTMANAGER_FOREACH
+ // Opt-in (account C, row 0x0089AC10 CGameScriptInterface::MsgOnLevelLoaded): Ego_r.pdb / FableWin.pdb member template
+ // ??$ForEachMessage@V?$CFilter_Bind2@VCMessageEventFilter_IsOfType@@VCMessageEventFilter_OccuredBetween@@@@UCGameScriptInterface_MsgOnLevelLoaded_Callback@@@CMessageEventManager@@QBE?BJ..@Z
+ // (const member, `const long` result, filter and callback by const reference), COMDAT 0x008AD050. Declaration only.
+ template<class TFilter, class TCallback> const long ForEachMessage(const TFilter& filter, const TCallback& callback) const;
+#endif
 #ifdef FABLE_RETAIL_CMESSAGEEVENTMANAGER_FINDALL
  // Opt-in (wf13, row 0x00492973 CSubtitleRenderer::SetText): Ego_r.pdb member template
  // ??$FindAllMessages@VCMessageEventFilter_IsOfType@@@CMessageEventManager@@QBE?BJABVCMessageEventFilter_IsOfType@@AAV?$list@PBVCMessageEvent@@V?$allocator@PBVCMessageEvent@@@std@@@std@@@Z

@@ -61,6 +61,10 @@ public:
     // Opt-in (E1_CALLS_2, row 0x00911A00): declaration only. Both PDBs ?HasThingsToNotAttack@CTCTargetingAI@@QBE_NXZ (in the _ATTACK branch above).
     bool HasThingsToNotAttack() const;                                   // 0x007F6150
 #endif
+#ifdef FABLE_RETAIL_CTCTARGETINGAI_CLASSTYPENAME
+    // Opt-in (account C, rows 0x008A03F0 and 0x008A0260): ?StatGetClassTypeName@CTCTargetingAI@@SI?AVCCharString@@XZ of FableWin.pdb and Ego_d.pdb (none in Ego_r.pdb), expanded at 0x008A0444. No layout change.
+    static CCharString __fastcall StatGetClassTypeName() { return "CTCTargetingAI"; }
+#endif
 #ifdef FABLE_RETAIL_CTCTARGETINGAI_SETSCRIPTTARGETOVERRIDE
     // Opt-in (chunk 2017, row 0x00974110 CAIStateGroup_JackOfBladesBase::Summon): Ego_r.pdb / FableWin.pdb
     // ?SetScriptTargetOverride@CTCTargetingAI@@QAEXPAVCThingCreatureBase@@@Z, expanded in retail (0x00974564..0x009745A3: the

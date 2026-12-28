@@ -210,6 +210,15 @@ public:
     // Ego_r 004B8660, FableWin 01C52A50; retail 004B2CA0, with a set reference.
     void GetActiveQuestSectionNames(std::set<CCharString>&) const;
 #endif
+#ifdef FABLE_RETAIL_CQUESTMANAGER_SETQUESTCARDOBJECTIVE
+    // Opt-in (account C, row 0x00896A30 CGameScriptInterface::SetQuestCardObjective): Ego_r.pdb / FableWin.pdb
+    // ?SetQuestCardObjective@CQuestManager@@QAE_NABVCCharString@@000@Z, out of line at 0x004B0D30. Declaration only.
+    bool SetQuestCardObjective(const CCharString& quest_name, const CCharString& objective, const CCharString& region_1, const CCharString& region_2);   // 0x004B0D30
+#endif
+#ifdef FABLE_RETAIL_CQUESTMANAGER_CARDFROMSCRIPTNAME
+    // Opt-in (account C, the same row; not together with _FAILUREBOOKKEEP or _BOASTUI, which declare it too): both PDBs, 0x004B0C80.
+    CThing* GetActiveQuestCardFromScriptName(const CCharString& script_name) const;   // 0x004B0C80
+#endif
 #ifdef FABLE_RETAIL_CQUESTMANAGER_ISQUESTACTIVE
     // Retail opt-in (chunk 2016, row 0x0061AD60): Ego_r.pdb 0x004B4930 / FableWin.pdb 0x01C53CE0 ?IsQuestActive@CQuestManager@@QBE_NABVCCharString@@@Z,
     // out of line in retail at 0x004AF610 (called on the singleton's PClass object word 0x013B89FC, 0x0061B103). Declaration only.

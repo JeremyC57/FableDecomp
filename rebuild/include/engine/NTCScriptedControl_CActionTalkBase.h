@@ -19,6 +19,19 @@ protected:
     float GetSpeechDurationSeconds() const;
     bool IsSoundPlaying() const { return SoundStartedPlaying; }
     virtual void DisplayText() = 0;
+#ifdef FABLE_RETAIL_CACTIONTALKBASE_RESETLASTCAMERATAGINDEX
+    // Opt-in (account C, row 0x0089B110 CGameScriptInterface::StartMovieSequence): ?ResetLastCameraTagIndex@CActionTalkBase@NTCScriptedControl@@SIXXZ is a
+    // function symbol of FableWin.pdb and Ego_d.pdb (none in Ego_r.pdb); expanded at 0x0089B1EF. The two private statics are data symbols of all three:
+    // ?DefaultCameraTagIndex@CActionTalkBase@NTCScriptedControl@@0JA and ?CameraLine@CActionTalkBase@NTCScriptedControl@@0W4ECameraLine@12@A. The first is -1
+    // in the image and indexes DefaultCameraTags (0x00716DAA..0x00716DC0); 0x00712EB0 tells the three values of the second apart. No layout change.
+public:
+    static void __fastcall ResetLastCameraTagIndex() { DefaultCameraTagIndex = -1; CameraLine = CAMERA_LINE_NONE; }
+private:
+    enum ECameraLine { CAMERA_LINE_NONE, CAMERA_LINE_LEFT, CAMERA_LINE_RIGHT };
+    static long DefaultCameraTagIndex;                                   // 0x01380C34
+    static ECameraLine CameraLine;                                       // 0x013BAD00
+protected:
+#endif
 #ifdef FABLE_RETAIL_CACTIONTALKBASE_DEFAULTCAMERATAGS
     // Opt-in (row 0x0121EC80): the private static of Ego_d.pdb (0x013BAD18). No layout change.
 private:

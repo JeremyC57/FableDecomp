@@ -1,0 +1,64 @@
+addr       parity           behav  name
+006e7150   RELOCATION_MATCH PASS   CGameScriptInterfaceBase
+0088ea50   RELOCATION_MATCH PASS   EntityGetSex
+00896a30   WARN RELOC_NAME: ?IsVignette@CTCQuestCard@@QBE_NXZ -> 007022e0 labelled 'CTCShotDefinitionBase::CanBeHitByMeleeStrike'
+00896a30   RELOCATION_MATCH PASS   SetQuestCardObjective
+0089ac10   RELOCATION_MATCH PASS   MsgOnLevelLoaded
+0089bd90   RELOCATION_MATCH PASS   IsThingOnFire
+0089dd30   RELOCATION_MATCH PASS   EntityGetBossPhase
+0089e4c0   RELOCATION_MATCH PASS   AddScreenTitleMessage
+0089fbb0   RELOCATION_MATCH PASS   CreateExperienceOrb
+008a1890   RELOCATION_MATCH PASS   SetTavernTableAvailableForUse
+
+WINS: 9
+  006e7150 RELOCATION_MATCH CGameScriptInterfaceBase::??0CGameScriptInterfaceBase@@QAE@XZ
+  0088ea50 RELOCATION_MATCH CGameScriptInterface::?EntityGetSex@CGameScriptInterface@@UBE?AW4ESex@@ABVCScriptThing@@@Z
+  00896a30 RELOCATION_MATCH CGameScriptInterface::?SetQuestCardObjective@CGameScriptInterface@@UBEXABVCCharString@@000@Z
+  0089ac10 RELOCATION_MATCH CGameScriptInterface::?MsgOnLevelLoaded@CGameScriptInterface@@UBE_NAAV?$list@VCCharString@@V?$allocator@VCCharString@@@std@@@std@@@Z
+  0089bd90 RELOCATION_MATCH CGameScriptInterface::?IsThingOnFire@CGameScriptInterface@@UBE_NABVCScriptThing@@@Z
+  0089dd30 RELOCATION_MATCH CGameScriptInterface::?EntityGetBossPhase@CGameScriptInterface@@UBEJABVCScriptThing@@@Z
+  0089e4c0 RELOCATION_MATCH CGameScriptInterface::?AddScreenTitleMessage@CGameScriptInterface@@UBEXABVCCharString@@M_N@Z
+  0089fbb0 RELOCATION_MATCH CGameScriptInterface::?CreateExperienceOrb@CGameScriptInterface@@UBE?AVCScriptThing@@ABVC3DVector@@J@Z
+  008a1890 RELOCATION_MATCH CGameScriptInterface::?SetTavernTableAvailableForUse@CGameScriptInterface@@UBEXABVCScriptThing@@_N@Z
+addr       parity           behav  name
+006e7740   RELOCATION_MATCH PASS   CGameScriptInterface
+00890710   RELOCATION_MATCH PASS   AddPersonToConversation
+00896e60   RELOCATION_MATCH PASS   SetPreferredQuickAccessItem
+0089b110   RELOCATION_MATCH PASS   StartMovieSequence
+0089d970   RELOCATION_MATCH PASS   EntityResetForceToLookAt
+0089df10   RELOCATION_MATCH PASS   SetLightColour
+0089f910   RELOCATION_MATCH PASS   CreateEffect
+008a0260   RELOCATION_MATCH PASS   GiveThingBestEnemyTarget
+008abba0   RELOCATION_MATCH PASS   SetScriptTargetOverride
+
+WINS: 9
+  006e7740 RELOCATION_MATCH CGameScriptInterface::??0CGameScriptInterface@@QAE@AAVCMainGameComponent@@ABVCGameDefinitionManager@@AAVCWorld@@AAVCPlayerManager@@AAVCDisplayEngine@@@Z
+  00890710 RELOCATION_MATCH CGameScriptInterface::?AddPersonToConversation@CGameScriptInterface@@UBEXJABVCScriptThing@@@Z
+  00896e60 RELOCATION_MATCH CGameScriptInterface::?SetPreferredQuickAccessItem@CGameScriptInterface@@UBEXABVCCharString@@JJ@Z
+  0089b110 RELOCATION_MATCH CGameScriptInterface::?StartMovieSequence@CGameScriptInterface@@UAEXABVCCharString@@AAVCScriptGameResourceObjectMovieBase@@@Z
+  0089d970 RELOCATION_MATCH CGameScriptInterface::?EntityResetForceToLookAt@CGameScriptInterface@@UBEXABVCScriptThing@@@Z
+  0089df10 RELOCATION_MATCH CGameScriptInterface::?SetLightColour@CGameScriptInterface@@UBEXABVCScriptThing@@ABVCRGBColour@@@Z
+  0089f910 RELOCATION_MATCH CGameScriptInterface::?CreateEffect@CGameScriptInterface@@UBE?AVCScriptThing@@ABVCCharString@@ABV2@00_N2@Z
+  008a0260 RELOCATION_MATCH CGameScriptInterface::?GiveThingBestEnemyTarget@CGameScriptInterface@@UBEXABVCScriptThing@@0@Z
+  008abba0 RELOCATION_MATCH CTCTargetingAI::?SetScriptTargetOverride@CTCTargetingAI@@QAEXPAVCThingCreatureBase@@@Z
+addr       parity           behav  name
+006e7d50   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00891c80   RELOCATION_MATCH PASS   UpdateMiniGameInfoBar
+008985a0   RELOCATION_MATCH PASS   IsReportedOrUnreportedCrimeKnown
+0089bcd0   RELOCATION_MATCH PASS   SetFireToThing
+0089dc70   RELOCATION_MATCH PASS   EntityGiveGold
+0089dff0   RELOCATION_MATCH PASS   EntitySetAlwaysBlockAttacksFromThing
+0089f9e0   RELOCATION_MATCH PASS   CreateEffect
+008a03f0   RELOCATION_MATCH PASS   ClearThingBestEnemyTarget
+006e7180   RELOCATION_MATCH PASS   `scalar deleting destructor'
+
+WINS: 9
+  006e7d50 RELOCATION_MATCH CGameScriptInterface::??_GCGameScriptInterface@@UAEPAXI@Z
+  00891c80 RELOCATION_MATCH CGameScriptInterface::?UpdateMiniGameInfoBar@CGameScriptInterface@@UBEXM@Z
+  008985a0 RELOCATION_MATCH CGameScriptInterface::?IsReportedOrUnreportedCrimeKnown@CGameScriptInterface@@UBE_NABVCScriptThing@@@Z
+  0089bcd0 RELOCATION_MATCH CGameScriptInterface::?SetFireToThing@CGameScriptInterface@@UBEXABVCScriptThing@@@Z
+  0089dc70 RELOCATION_MATCH CGameScriptInterface::?EntityGiveGold@CGameScriptInterface@@UBEXABVCScriptThing@@J@Z
+  0089dff0 RELOCATION_MATCH CGameScriptInterface::?EntitySetAlwaysBlockAttacksFromThing@CGameScriptInterface@@UBEXABVCScriptThing@@0_N@Z
+  0089f9e0 RELOCATION_MATCH CGameScriptInterface::?CreateEffect@CGameScriptInterface@@UBE?AVCScriptThing@@ABVCCharString@@ABVC3DVector@@0M_N2@Z
+  008a03f0 RELOCATION_MATCH CGameScriptInterface::?ClearThingBestEnemyTarget@CGameScriptInterface@@UBEXABVCScriptThing@@@Z
+  006e7180 RELOCATION_MATCH CGameScriptInterfaceBase::??_GCGameScriptInterfaceBase@@UAEPAXI@Z

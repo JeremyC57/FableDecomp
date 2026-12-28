@@ -1,0 +1,9 @@
+??$?VVCMessageEventFilter_IsOfType@@VCMessageEventFilter_OccuredBetween@@@@YA?AV?$CFilter_Bind2@VCMessageEventFilter_IsOfType@@VCMessageEventFilter_OccuredBetween@@@@ABVCMessageEventFilter_IsOfType@@ABVCMessageEventFilter_OccuredBetween@@@Z
+??0?$CFilter_Bind2@VCMessageEventFilter_IsOfType@@VCMessageEventFilter_OccuredBetween@@@@QAE@ABVCMessageEventFilter_IsOfType@@ABVCMessageEventFilter_OccuredBetween@@@Z
+??0CGameScriptInterface_MsgOnLevelLoaded_Callback@@QAE@PAVCWorld@@AAU?$CList@VCCharString@@@@@Z
+??0CMessageEventFilter_IsOfType@@QAE@J@Z
+??0CMessageEventFilter_OccuredBetween@@QAE@JJ@Z
+??0iterator@?$CList@VCCharString@@@@QAE@PAUnode@1@@Z
+??9iterator@?$CList@VCCharString@@@@QBE_NABU01@@Z
+?begin@?$CList@VCCharString@@@@QAE?AUiterator@1@XZ
+?end@?$CList@VCCharString@@@@QAE?AUiterator@1@XZ

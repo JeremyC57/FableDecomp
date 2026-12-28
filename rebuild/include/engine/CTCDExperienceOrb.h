@@ -38,6 +38,11 @@ private:
 public:
 #endif
  long GetExperiencePoints()const{return ExperiencePoints;}void OnCollected(CThing&);
+#ifdef FABLE_RETAIL_CTCDEXPERIENCEORB_SETTODECAYOVERTIME
+ // Opt-in (account C, row 0x0089FBB0 CGameScriptInterface::CreateExperienceOrb): ?SetToDecayOverTime@CTCDExperienceOrb@@QAEX_N@Z is a function
+ // symbol of FableWin.pdb and Ego_d.pdb (none in Ego_r.pdb); expanded at 0x0089FC3F (`mov byte ptr [esi+1Ch],0`). No layout change.
+ void SetToDecayOverTime(bool decay) { DecayOverTime = decay; }
+#endif
 #ifdef FABLE_RETAIL_CTCDEXPERIENCEORB_STATGETDRIVERTYPE
  // Opt-in (NF107, round 10, row 0x0077ADF0 GetAllTCDsInRoughArea<CTCDExperienceOrb, CFilter_Bind2<CThingFilter_IsNot, CThingFilter_In2DRange>,
  // std::vector<CThing*> >): FableWin.pdb ?StatGetDriverType@CTCDExperienceOrb@@SIKXZ (0x01BA96D3; static fastcall, inline in retail: the

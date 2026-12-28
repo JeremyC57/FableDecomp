@@ -1,0 +1,6 @@
+??0?$_List_iterator@VCCharString@@U?$_Nonconst_traits@VCCharString@@@std@@@std@@QAE@PAU_List_node_base@1@@Z
+??0CGameScriptInterface_MsgOnLevelLoaded_Callback@@QAE@ABVCWorld@@AAV?$list@VCCharString@@V?$allocator@VCCharString@@@std@@@std@@@Z
+??0CMessageEventFilter_IsOfType@@QAE@W4EMessageEventType@@@Z
+?GetMessageEventManager@CWorld@@QAEAAVCMessageEventManager@@XZ
+?begin@?$list@VCCharString@@V?$allocator@VCCharString@@@std@@@std@@QAE?AU?$_List_iterator@VCCharString@@U?$_Nonconst_traits@VCCharString@@@std@@@2@XZ
+?end@?$list@VCCharString@@V?$allocator@VCCharString@@@std@@@std@@QAE?AU?$_List_iterator@VCCharString@@U?$_Nonconst_traits@VCCharString@@@std@@@2@XZ

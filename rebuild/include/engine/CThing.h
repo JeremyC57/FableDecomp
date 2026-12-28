@@ -499,7 +499,7 @@ public:
     }
     template<class T> FABLE_FORCEINLINE bool GetTC(T** result) { return GetTC(T::StatGetInterfaceType(),result); }
     template<class T> FABLE_FORCEINLINE bool PeekTC(T** result) const { return PeekTC(T::StatGetInterfaceType(),result); }
-#ifdef FABLE_RETAIL_CTHING_GETTCOFLEAFTYPE
+#if defined(FABLE_RETAIL_CTHING_GETTCOFLEAFTYPE) && !defined(FABLE_RETAIL_CTHING_GETTCOFLEAFTYPE_HASTC)
     // Opt-in (wfE11, row 0x004A3740 CWorld::UpdateRegionLoad): Ego_r.pdb ??$GetTCOfLeafType@VCTCTargetingPlayer@@@CThing@@QAE_NPAPAVCTCTargetingPlayer@@@Z
     // (also ..@VCTCTargetingAI@@@, ..@VCTCActionUseScriptedHook@@@ ...): the component of T's interface type if its class is exactly T.
     // Retail expands it at 0x004A3E01..0x004A3EA2 / 0x004A51C0: presence test, LowerBound with the key in the frame, T::StatGetClassTypeName()
@@ -646,6 +646,22 @@ public:
 #else
     CTCBase& GetTC(ETCInterfaceType type) { return *Components.Find(type)->second; }
     const CTCBase& GetTC(ETCInterfaceType type) const { return *Components.Find(type)->second; }
+#endif
+#ifdef FABLE_RETAIL_CTHING_GETTCOFLEAFTYPE_HASTC
+    // Opt-in in place of FABLE_RETAIL_CTHING_GETTCOFLEAFTYPE (account C, rows 0x008A03F0 and 0x008A0260 of CGameScriptInterface): the body as FableWin.exe has it,
+    // e.g. at 0x01CDF5C0 (CTCActionUseScriptedHook): HasTC(id), GetTC(id) by reference, the compare of the class names, GFDebugPDynamicCast into the out pointer.
+    // It does not go through GetTC<CTCBase>(id, ptc), so the object keeps no copy of 0x005943A2. It stands below the FABLE_RETAIL_ASSERT lines: their rows take
+    // __LINE__ from this header. Same bytes in both rows. No layout change.
+    template<class T> FABLE_FORCEINLINE bool GetTCOfLeafType(T** ptc) {
+        if(HasTC(T::StatGetInterfaceType())) {
+            CTCBase& tc=GetTC(T::StatGetInterfaceType());
+            if(tc.GetClassTypeName()==T::StatGetClassTypeName()) {
+                *ptc=GFDebugPDynamicCast(&tc,(T*)0);
+                return true;
+            }
+        }
+        return false;
+    }
 #endif
     CTCPhysicsBase* GetPhysicsTC() { return PhysicsTC; }
     static void CheckRetailLayout() {
