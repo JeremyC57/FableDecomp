@@ -222,3 +222,4 @@ Task and rules: `../README.md`. Brief of the two builders: `BRIEF_B2.md`. Sessio
 - C_GETSUBDEF_1: 006aeb10 joins as pick-any with its own file (24 rows) once A has put it on the MAY list, else 22 rows without 006aeea0. C_DISPLAYPRIV_1: fourth caller of 009be980 is 009bea10 (SetVirtualCoordsAsResolutionIndependant, no row, owner decides on new rows).
 - C_HOMENAME_3 LANDED (96d7ac6293), 28 stage files compared, the same. 006aeb10 on the MAY list (ebc7adebec): C_GETSUBDEF_1 with 24 rows. C_DISPLAYPRIV_1 may be built.
 - C_MASTEROBJ_1, 17 rows + 37 unwind rows, stage 653864d2acac3e9178ee1d1fa5191dbfd7c37cd2 (base 4a6b472ce5) read, in B2/in, sent to C. Then C_SHARED_1B (pre-check through, closing checks run).
+- C_DISPLAYPRIV_1, 4 rows, stage f38b5cd0985937ec1449228206a04a836d161793 (base f531a6f0bd) read, in B2/in, sent to C. D1 goes on with C_GETSUBDEF_1 (24 rows).
