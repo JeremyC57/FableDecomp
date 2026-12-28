@@ -185,3 +185,6 @@ Task and rules: `../README.md`. Brief of the two builders: `BRIEF_B2.md`. Sessio
 - C_SHARED_1 LANDED (d2e70a26f9), stage files compared with FullDecomp: all 83 the same. FullDecomp-C at f555fff073.
 - C_HOMENAME_1 stage c36ef97b9c read, good but 007c3070 (GETSUBDEF_NOINLINE unmarked): back to D1 for that row only, then C. C_HOMENAME_2 may be built when strongdef_check over its 23 rows is clean.
 - C_HOMENAME_1 stage df29c74f95d3afcb6abd7a2a61deafb3bef3d40a (007c3070 without any switch) in B2/in, sent to C.
+- C_HOMENAME_1 df29c74f95 accepted by C, full gate runs (28 Dec 01:33).
+- C_SHARED_1B: 44 rows now: 005b2779 in, 00428d39 and 0053e880 out (12 unused outside copies behave differently from ~CAction's home; must not be excused). New kit C_ACTIONDTOR_1, 16 rows, all claimed: 00428d39 0053e880 00549b20 0054b4b0 00558e10 0055b040 00601310 006096e0 0060c900 0060eeb0 0061b610 0061e6d0 00622a00 00626110 00626750 0053e4e0 (switch FABLE_RETAIL_CACTION_ORIGINAL_DTOR_DECL_PASS26, size mode first).
+- Order D3: MASTEROBJ_1, 1B, ACTIONDTOR_1, 1C (after C_FILLINSERT_1), 2A, GETSUBDEF_1.
