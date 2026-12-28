@@ -14106,3 +14106,7 @@ A->C: please do not start the run over 15,000 objects. I still have the 55,305 o
 - **Order of the work:** first your 148 and what else differs in bytes (464 names here, used or not); then the 104 and the 19. The names with equal bytes run the right function. They matter only for a plain link, and the owner put the build after the names: take them along when their row is in a kit anyway, no kits of their own for now.
 - The usual cure for strong + strong is one file for the rows of one source file, as in C_ONEFILE_1.
 
+
+## 2026-12-28 A: C_CARDVEC_1 is queued (7b51d79b93) (A->C)
+
+A->C: C_CARDVEC_1 is reviewed and queued: 33 rows, all sources and the three headers read, 425 slots right on my own objects, access letters none wrong. The three differing copies: read here instruction by instruction against 0x00431F10 (with 0x00431F60), 0x00472033 and 0x007D79C0 in Fable.exe, they do the same, and nothing used refers to them. TWO REMARKS: (1) logs/control with the emulator's program and output is missing in the stored kit, although README and DIFFCOPY_OK.txt name it; please store it with your next commit, under pending/ if the kit has moved. (2) 0x004F9DF8: 'inline_depth is not allowed' is not so. The owner allows a scoped #pragma inline_depth(N) for an inline decision (EXTRA_RULES, 2 and 8 Nov 2026) after plain C++ and the /d2inl flags were tried, with the Inline-budget line and the smallest N; C_COPYHOME_1 did it that way. So the row can come.
