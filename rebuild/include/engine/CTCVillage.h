@@ -189,7 +189,11 @@ public:
 #endif
 #ifdef FABLE_RETAIL_GUARD_CRIMINAL_UPDATE_PASS29
     CThingAICreature* GetGuardWarningHero() {return GuardWarningHero.Get();}
+#ifdef FABLE_RETAIL_CTCVILLAGE_SETGUARDWARNINGHERO_BODY   // 0x00933280; FableWin.pdb tc_village.hpp:246, written in the class
+    void SetGuardWarningHero(CThingAICreature* hero) { GuardWarningHero = hero; }
+#else
     void SetGuardWarningHero(CThingAICreature*);
+#endif
     CCharString GetWarningStringForCurrentCrimes(long,bool&,long&)const;
     void SetHeroAsEnemyBecauseOfCrime(){IsEnemyBecauseOfCrime=true;}
 #endif

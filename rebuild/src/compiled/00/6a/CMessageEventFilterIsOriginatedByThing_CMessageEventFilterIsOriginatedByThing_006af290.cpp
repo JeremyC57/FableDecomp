@@ -1,15 +1,14 @@
-// CMessageEventFilter_IsOriginatedByThing::CMessageEventFilter_IsOriginatedByThing(const CThing* thing) -- bind the filter to the originator by copying the thing's 64-bit UID (+0x18) into the filter's UID
-// Leaf: ??0CMessageEventFilter_IsOriginatedByThing@@QAE@PBVCThing@@@Z
-// Retail: Fable.exe (TLC, VC7.1) function @ 0x006AF290, length 18 bytes.
-// No callees. PDB: the filter holds one `ulong64 UID`; CThing's UID is the 64-bit word at +0x18. Shape: `this` copied to eax, the two halves copied through edx/ecx, `ret 4`.
-#include "engine/CThing.h"
+// CMessageEventFilter_IsTargettedAtThing::CMessageEventFilter_IsTargettedAtThing(const CThing& thing) -- a filter for the messages aimed at a thing: it keeps the thing's 64-bit id
+// Leaf: ??0CMessageEventFilter_IsTargettedAtThing@@QAE@ABVCThing@@@Z
+// Retail: Fable.exe (TLC, VC7.1) function @ 0x006AF290, length 18 bytes. No callees.
+// Shape: the two halves of CThing's id at +0x18 are copied to UID at +0x00; `ret 4`. The name is that of both PDBs (FableWin.pdb: message_event_filters.cpp, line 63).
+#define FABLE_RETAIL_BASE_OBJECT
+#define FABLE_RETAIL_CMESSAGEEVENT
+#define FABLE_RETAIL_CMESSAGEEVENTFILTERS
+#define FABLE_RETAIL_CMESSAGEEVENTFILTERS_PAYMENT
+#define FABLE_RETAIL_CMESSAGEEVENTFILTERS_TARGETTED_CTOR_DECL
+#include "engine/CMessageEventFilters.h"
 
-class CMessageEventFilter_IsOriginatedByThing { public:
-    unsigned __int64 UID;                          // +0x00 (PDB)
-    CMessageEventFilter_IsOriginatedByThing(const CThing* thing);
-};
-
-CMessageEventFilter_IsOriginatedByThing::CMessageEventFilter_IsOriginatedByThing(const CThing* thing)
-    : UID(thing->GetUniqueID())
+CMessageEventFilter_IsTargettedAtThing::CMessageEventFilter_IsTargettedAtThing(const CThing& thing) : UID(thing.GetUniqueID())
 {
 }

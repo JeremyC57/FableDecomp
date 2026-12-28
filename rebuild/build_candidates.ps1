@@ -156602,7 +156602,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00933280'
-        Module = '_unattributed'
+        Module = 'CTCVillage'
         Source = '00/93/unattributed_AssignTarget00933280_00933280.cpp'
         TestSource = '00/93/unattributed_AssignTarget00933280_00933280_test.cpp'
         PassPattern = '00933280_TEST PASS'
@@ -207015,7 +207015,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '006af290'
-        Module = 'CMessageEventFilter_IsOriginatedByThing'
+        Module = 'CMessageEventFilter_IsTargettedAtThing'
         Source = '00/6a/CMessageEventFilterIsOriginatedByThing_CMessageEventFilterIsOriginatedByThing_006af290.cpp'
         TestSource = '00/6a/CMessageEventFilterIsOriginatedByThing_CMessageEventFilterIsOriginatedByThing_006af290_test.cpp'
         PassPattern = '006af290_TEST PASS'

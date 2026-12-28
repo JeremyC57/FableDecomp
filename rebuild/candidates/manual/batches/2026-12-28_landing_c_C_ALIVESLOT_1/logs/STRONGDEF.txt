@@ -1,0 +1,6 @@
+SAME	0x00969760 new self (pickany) v 0x009683A0 (pickany): ??$AIAction_WaitForMessageCallback@V?$CFilter_Bind2@VCMessageEventFilter_IsOfType@@VCMessageEventFilter_IsTarg [comdat_cmp IDENTICAL]
+HEAD	0092a3f0 (pickany) v 0x006AF2B0 (strong): ??0CMessageEventFilter_IsOriginatedByThing@@QAE@ABVCThing@@@Z
+HEAD	00930480 (pickany) v 0x0092EDC0 (strong): ?FindPlayerInteractionEvent@CAIStateGroup_MinionReactToPlayerInteraction@@ABEPBVCMessageEvent@@XZ
+HEAD	00968460 (pickany) v 0x006AF2B0 (strong): ??0CMessageEventFilter_IsOriginatedByThing@@QAE@ABVCThing@@@Z
+HEAD	00968510 (pickany) v 0x006AF2B0 (strong): ??0CMessageEventFilter_IsOriginatedByThing@@QAE@ABVCThing@@@Z
+HEAD	0122a2f0 (pickany) v 0x006AF2B0 (strong): ??0CMessageEventFilter_IsOriginatedByThing@@QAE@ABVCThing@@@Z

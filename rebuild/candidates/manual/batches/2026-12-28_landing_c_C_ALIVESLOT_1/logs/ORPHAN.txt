@@ -1,0 +1,13 @@
+orphan check: 8 symbols leave the tables; 0 of them are still a landed row's live self (Leaf line, naming_status reader; 13669 live self addresses added)
+orphan check: 8 symbols lose their last address
+orphan check: 2078 landed candidate objects
+orphan check: preprocessor cache 2453 hits, 96 preprocessed, 25 hits repeated in full, 0 differ
+orphan check: symbol cache 2078 hits (471 of them thin rows read from their unit), 0 compiled ($S/orphan_cache)
+  ??0CMessageEventFilter_IsOriginatedByThing@@QAE@PBVCThing@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?AssignTarget_00933280@CClass_00933280@@QAEXPAVCBaseObject@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?FindMostRecentMessage@CMessageEventManager@@QAEPAVCMessageEvent@@ABV?$CFilter_Bind2@VCMessageEventFilter_IsOfType@@VCMessageEventFilter_IsOriginatedByThing@@@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?FindMostRecentMessage@CMessageEventManager@@QBEPBVCMessageEvent@@ABUCFilter_Bind2@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?IsModeActive@CTCModeManager42@@QBE_NK@Z: 0 landed objects define or reference it, 0 not cleared
+  ?SetCriminalHandler@CTCVillage@@QAEXPAVCThing@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?WaitForMessage@CAIStateGroup_TavernKeeper@@QAEJJABV?$CFilter_Bind2@VCMessageEventFilter_IsOfType@@VCMessageEventFilter_IsOriginatedByThing@@@@PAPAVCMessageEvent@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?WaitForMessageEvent@CAIStateGroupBase@@QAEJJABUCFilter_Bind2@@PAPBVCMessageEvent@@@Z: 0 landed objects define or reference it, 0 not cleared

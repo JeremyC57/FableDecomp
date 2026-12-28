@@ -1,0 +1,7 @@
+??$?VVCMessageEventFilter_IsOfType@@VCMessageEventFilter_IsOriginatedByThing@@@@YA?AV?$CFilter_Bind2@VCMessageEventFilter_IsOfType@@VCMessageEventFilter_IsOriginatedByThing@@@@ABVCMessageEventFilter_IsOfType@@ABVCMessageEventFilter_IsOriginatedByThing@@@Z
+??$GetInterface@VCTCPerceiveThing@@@CThing@@QAE_NPAPAVCTCPerceiveThing@@J@Z
+??0?$CFilter_Bind2@VCMessageEventFilter_IsOfType@@VCMessageEventFilter_IsOriginatedByThing@@@@QAE@ABVCMessageEventFilter_IsOfType@@ABVCMessageEventFilter_IsOriginatedByThing@@@Z
+??0CMessageEventFilter_IsOfType@@QAE@J@Z
+?GetConstantFPS@CMainGameComponent@@SIJXZ
+?GetCreature@CReactToNoiseView@@QBEPAVCThingAICreature@@XZ
+?NoisePosition@CReactToNoiseView@@QAEAAVC3DVector@@XZ

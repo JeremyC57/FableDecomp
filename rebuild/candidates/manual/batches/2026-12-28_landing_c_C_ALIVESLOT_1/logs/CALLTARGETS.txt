@@ -1,0 +1,3 @@
+stand-in 0092a3f0 -> 004012bc _atexit | home self _atexit_impl
+stand-in 0092a3f0 -> 008fd1b0 ?DestroyItem@CAIStateGroupBase@@IAEXABVCCharString@@@Z | home self ?DestroyItem@CAIStateGroupBase_Methods@@QAEXABVCCharString@@@Z
+CALLTARGETS C_ALIVESLOT_1: 423 references, 0 BAD, 0 BAD VALUE, 2 stand-in, 0 names without home or binding, 0 rows not read, 0 reviewed, 1 funclet rows left out

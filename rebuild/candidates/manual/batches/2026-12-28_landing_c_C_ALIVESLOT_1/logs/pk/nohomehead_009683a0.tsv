@@ -1,0 +1,8 @@
+??$?VVCMessageEventFilter_IsOfType@@VCMessageEventFilter_IsOriginatedByThing@@@@YA?AV?$CFilter_Bind2@VCMessageEventFilter_IsOfType@@VCMessageEventFilter_IsOriginatedByThing@@@@ABVCMessageEventFilter_IsOfType@@ABVCMessageEventFilter_IsOriginatedByThing@@@Z
+??0?$CFilter_Bind2@VCMessageEventFilter_IsOfType@@VCMessageEventFilter_IsOriginatedByThing@@@@QAE@ABVCMessageEventFilter_IsOfType@@ABVCMessageEventFilter_IsOriginatedByThing@@@Z
+??0CIntelligentPointerCreature@@QAE@PAVCThing@@@Z
+??0CMessageEventFilter_IsOfType@@QAE@J@Z
+??1CIntelligentPointerCreature@@UAE@XZ
+??4CIntelligentPointerCreature@@QAEAAU0@ABU0@@Z
+?GetPOriginatorCreature@CMessageEvent@@QAEPAVCThing@@XZ
+?GetTypeFlags@CThing@@QBEKXZ

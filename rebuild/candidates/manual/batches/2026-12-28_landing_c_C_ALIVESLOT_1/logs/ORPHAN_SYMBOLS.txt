@@ -1,0 +1,8 @@
+??0CMessageEventFilter_IsOriginatedByThing@@QAE@PBVCThing@@@Z	006af290
+?AssignTarget_00933280@CClass_00933280@@QAEXPAVCBaseObject@@@Z	00933280
+?FindMostRecentMessage@CMessageEventManager@@QAEPAVCMessageEvent@@ABV?$CFilter_Bind2@VCMessageEventFilter_IsOfType@@VCMessageEventFilter_IsOriginatedByThing@@@@@Z	008d46d0
+?FindMostRecentMessage@CMessageEventManager@@QBEPBVCMessageEvent@@ABUCFilter_Bind2@@@Z	008d46d0
+?IsModeActive@CTCModeManager42@@QBE_NK@Z	00811340
+?SetCriminalHandler@CTCVillage@@QAEXPAVCThing@@@Z	00933280
+?WaitForMessage@CAIStateGroup_TavernKeeper@@QAEJJABV?$CFilter_Bind2@VCMessageEventFilter_IsOfType@@VCMessageEventFilter_IsOriginatedByThing@@@@PAPAVCMessageEvent@@@Z	00969760
+?WaitForMessageEvent@CAIStateGroupBase@@QAEJJABUCFilter_Bind2@@PAPBVCMessageEvent@@@Z	00969760

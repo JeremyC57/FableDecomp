@@ -9385,7 +9385,6 @@ __imp__MultiByteToWideChar@24	0143fe74	00a10800
 ??0CCreatureAction_GetInBed@@QAE@ABV0@@Z	0092e810	0092e7e0
 ?GetThingsInRoughArea@CThingSearchTools@@QAE_NABVC2DBoxI@@ABVCThingFilter_IsNot@@AAUCCreatureVector@@@Z	00725f10	0092e950
 ?IsSpaceInvader@CAIStateGroup_MinionFindPersonalSpace@@QAE_NPAVCThingCreatureBase@@@Z	0092e890	0092e950
-?SetCriminalHandler@CTCVillage@@QAEXPAVCThing@@@Z	00933280	009331e0
 ?GetPlayerManager@CAIStateGroupBase@@IBEAAVCPlayerManager@@XZ	008fcf90	00933310
 ??$?RVCThingBuilding@@@CThingCompare_Nearest@@QBEPAVCThingBuilding@@PAV1@0@Z	0092be70	00936070
 ??$?RVCThingObject@@@CThingCompare_Nearest@@QBEPAVCThingObject@@PAV1@0@Z	00916b10	00939af0
@@ -9436,7 +9435,6 @@ __imp__MultiByteToWideChar@24	0143fe74	00a10800
 ?FindPStealableItemOutsideTargetPointRange@CAIStateGroup_RecoverStealableItem@@ABEPAVCThing@@ABVC3DVector@@M@Z	00965210	00965320
 ?FindPTargetPoint@CAIStateGroup_RecoverStealableItem@@QAEPAVCThing@@XZ	009652c0	00965320
 ??0CCreatureAction_PickUpThingAtTable@@QAE@ABV0@@Z	0084c9a0	009680d0
-?WaitForMessage@CAIStateGroup_TavernKeeper@@QAEJJABV?$CFilter_Bind2@VCMessageEventFilter_IsOfType@@VCMessageEventFilter_IsOriginatedByThing@@@@PAPAVCMessageEvent@@@Z	00969760	009683a0
 ??0CCreatureAction_SummonerSummonInto@@QAE@AAVCThingCreatureBase@@AAVCThing@@@Z	008cbcf0	0096e610
 ?SaySpeech@CombatDialogueManager@@QAE_NAAVCThingCreatureBase@@K@Z	008afc40	00970610
 ??RCThingFilter_HasScriptedControl@@QBE_NABVCThing@@@Z	006a8560	00982450
@@ -17927,7 +17925,6 @@ __imp__VirtualQuery@12	0143fe80	00a65720
 ?IsThingLightningable@CTCWillResponse@@SI_NPBVCThing@@@Z	007e4530	0085faa0
 ?AddDamageChange@CPlayerGui@@QAEXM_N@Z	00437940	00891720
 ?SetLocked@CTCScriptedControl@@QAEXAAVCScriptGameResourceObjectScriptedThing@@W4EScriptAIPriority@@@Z	00712c20	009039d0
-?IsModeActive@CTCModeManager42@@QBE_NK@Z	00811340	0092c5a0
 ?GetCombatManager@CThingCreatureBase@@QBEABVCCombatManager@@XZ	00661ec0	0097e140
 ?IsAbleToStrafe@CThingCreatureBase@@QBE_NXZ	006621a0	0097e140
 ?IsInMelee@CThingCreatureBase@@QBE_NXZ	00661e80	0097e140
@@ -18476,8 +18473,6 @@ __imp__GetCursorPos@4	014403a8	00ab5030
 ?GetCombatantInfo@CCombatManager@@QAEPAUCCombatantInfo@@PBVCThingCreatureBase@@@Z	006e9360	008e7040
 ?GetComboMultiplier@CTCHeroStats@@QBEJXZ	006d6570	008e7040
 ?IsMetBy@CHeroAbilityStatPackage@@QBE_NPBVCTCHeroStats@@@Z	00851b50	008e7040
-??0CMessageEventFilter_IsOriginatedByThing@@QAE@PBVCThing@@@Z	006af290	0091cdc0
-?FindMostRecentMessage@CMessageEventManager@@QAEPAVCMessageEvent@@ABV?$CFilter_Bind2@VCMessageEventFilter_IsOfType@@VCMessageEventFilter_IsOriginatedByThing@@@@@Z	008d46d0	0091cdc0
 ?PeekPlayerManager@CAIStateGroupBase@@IBEABVCPlayerManager@@XZ	008fcf80	00929b10
 ?g_BribedWhistleFirstMax@@3JA	0138cb9c	00929b10
 ?g_BribedWhistleFirstMin@@3JA	0138cb98	00929b10
@@ -20196,7 +20191,6 @@ _s_SpreadShotAngle	013bae7c	007bbe34
 ?GetFineAmountForCurrentCrimes@CTCVillage@@QAEJXZ	0065a41c	0093d580
 ?IsAllowed@CTCFineDialogue@@QAE_NXZ	007e2790	0093d580
 ?Show@CTCFineDialogue@@QAEXJJPAVCTCVillage@@@Z	007e27f0	0093d580
-?FindMostRecentMessage@CMessageEventManager@@QBEPBVCMessageEvent@@ABUCFilter_Bind2@@@Z	008d46d0	00969760
 ??0CPersistContext@@QAE@AAVCStringParser@@P6IXABVCCharString@@@Z_NPBVCDefinitionManager@@PBVCSymbolMap@@PAV2@@Z	009badd0	009ae150
 ?InstantiateSubDef@CDefinitionManager@@QAE?AUCDefPointer@@ABVCCharString@@K@Z	009adae0	009ae150
 ??0CDefKeyData@@QAE@XZ	009baa70	009ae6b0
@@ -26988,7 +26982,7 @@ _time	00bfed22	008405f0
 ??_7CCreatureAction_TrollTunnel@@6B@	0128e504	00908160
 ??_7CCreatureAction_MidAttackFacing@@6B@	0128ee8c	0090a690
 ??_7CCreatureAction_MidAttack360@@6B@	0128efd4	0090a700
-?FindMostRecentMessage@CMessageEventManager@@QAEPAVCMessageEvent@@ABV?$CFilter_Bind2@VCMessageEventFilter_IsOfType@@VCMessageEventFilter_IsTargettedAtThing@@@@@Z	008d46d0	00922600
+?FindMostRecentMessage@CMessageEventManager@@QAEPAVCMessageEvent@@ABV?$CFilter_Bind2@VCMessageEventFilter_IsOfType@@VCMessageEventFilter_IsTargettedAtThing@@@@@Z	008d46d0	008d04e0
 ?PeekCurrentStateGroupName@CAIBrain@@QBEPBVCCharString@@XZ	0088b7d0	00922600
 ??_7CCreatureAction_TentacleRise@@6B@	01290304	00925170
 ??_7CCreatureAction_TentacleStrikeInto@@6B@	0129044c	009251e0
@@ -30484,7 +30478,7 @@ _Unlink_0042a34e	0042a34e	006e6e50
 _vorbis_ftoi@8	00c89be0	00c8bb20
 ??_7CIntelligentPointer@@6B@	01238c6c	004ab270
 ??_7CIntelligentPointer@@6B@	0123e7d8	0079fe90
-??_7CIntelligentPointerCreature@@6B@	0123e7e0	009683a0
+??_7CIntelligentPointerCreature@@6B@	0123e7e0	00968bc0
 ??_7CBankFile@@6B@	0129b54c	009cd480
 ?g_scale_0129c81c@@3MA	0129c81c	00c62350
 ??_7CInputProcessManager@@6B@	0129ca38	00a0d810
@@ -37386,7 +37380,7 @@ _sub	004292c0	005925ca
 ??$GetAllThings@$$CBVCThing@@V?$vector@PBVCThing@@V?$allocator@PBVCThing@@@std@@@std@@VCThingFilter_IsRegionNode@?A0x70b12cb6@@@CThingSearchTools@@QBEXABVCThingFilter_IsRegionNode@?A0x70b12cb6@@AAV?$vector@PBVCThing@@V?$allocator@PBVCThing@@@std@@@std@@@Z	0091e660	0091e4b0
 ??_7CIntelligentPointer@@6B@	01237f14	00935530
 ??_7CIntelligentPointer@@6B@	01237f1c	005ed440
-??_7CIntelligentPointer@@6B@	0123e7e0	00933280
+??_7CIntelligentPointer@@6B@	0123e7e0	0094d480
 ??_7CIntelligentPointer@@6B@	0125a858	007b85f0
 ??_7CIntelligentPointer@@6B@	0125aaec	00669230
 ??_7CIntelligentPointer@@6B@	01264bac	00812890
@@ -48735,3 +48729,7 @@ __real@3f666666	0125fedc	006e11f0
 ?ProcessInput@CInputProcessUseEnvironment@@UAEXABVCInputEvent@@AAVCProcessedInput@@@Z	0068dd00	0068dd00
 ?DisplayText@CActionTalkToThing@NTCScriptedControl@@MAEXXZ	007132c0	007132c0
 ?SetPTargetedThing@CTCTargetingPlayer@@UAEXPAVCThing@@@Z	00802e00	00802e00
+?OnReplace@CAIStateGroup_MinionGuardReactToCriminal@@UAEXXZ	009331e0	009331e0
+??$AIAction_WaitForMessageCallback@V?$CFilter_Bind2@VCMessageEventFilter_IsOfType@@VCMessageEventFilter_IsTargettedAtThing@@@@@CAIStateGroupBase@@IAE?AW4EAIActionReturn@@W4EAIActionRepeat@@ABV?$CFilter_Bind2@VCMessageEventFilter_IsOfType@@VCMessageEventFilter_IsTargettedAtThing@@@@PAPBVCMessageEvent@@@Z	00969760	009683a0
+?Main@CBalverineFightingGuard@CQ_MinionClifftopChaseScript@NScript@@EAEXXZ	00da6d50	00da6d50
+?Main@CCorneredGuard@CQ_MinionClifftopChaseScript@NScript@@EAEXXZ	00da7830	00da7830

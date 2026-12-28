@@ -15988,7 +15988,7 @@ address	symbol	status	leaf_given
 009195d0	?Update@CAIStateGroup_LookAtInterestingThings@@MAEXXZ	RELOCATION_MATCH	?Update@CAIStateGroup_LookAtInterestingThings@@MAEXXZ
 00919a30	?BoughtSomething@@YIXPAUS@@@Z	RELOCATION_MATCH	BoughtSomething
 00919a40	??0CAIStateGroup_BuyFromSeller@@QAE@XZ	RELOCATION_MATCH	??0CAIStateGroup_BuyFromSeller@@QAE@XZ
-00919a70	?GetSellersReply@CAIStateGroup_BuyFromSeller@@AAEPBVCMessageEvent@@PBVCThingCreatureBase@@@Z	RELOCATION_MATCH	GetSellersReply
+00919a70	?GetSellersReply@CAIStateGroup_BuyFromSeller@@AAEPBVCMessageEvent@@PBVCThingCreatureBase@@@Z	RELOCATION_MATCH	?GetSellersReply@CAIStateGroup_BuyFromSeller@@AAEPBVCMessageEvent@@PBVCThingCreatureBase@@@Z
 0091a390	?IsRunnable@CAIStateGroup_BuyFromSeller@@UAE_NXZ	RELOCATION_MATCH	IsRunnable
 0091a570	??_GCAIStateGroup_BuyFromSeller@@UAEPAXI@Z	RELOCATION_MATCH	??_GCAIStateGroup_BuyFromSeller@@UAEPAXI@Z
 0091a5b0	??$FindMostRecentMessage@V?$CFilter_Bind3@VCMessageEventFilter_IsOfType@@VCMessageEventFilter_IsOriginatedByThing@@VCMessageEventFilter_IsTargettedAtThing@@@@@CMessageEventManager@@QBEPBVCMessageEvent@@ABV?$CFilter_Bind3@VCMessageEventFilter_IsOfType@@VCMessageEventFilter_IsOriginatedByThing@@VCMessageEventFilter_IsTargettedAtThing@@@@@Z	RELOCATION_MATCH	FindMostRecentMessage
@@ -16046,8 +16046,8 @@ address	symbol	status	leaf_given
 009223a0	??$GetPBestThing@V?$CFilter_Bind3@VCThingFilter_IsNot@@V1@VCThingFilter_HasScriptName@@@@VCThingCompare_Nearest@@VCThing@@@CThingSearchTools@@QBE_NABV?$CFilter_Bind3@VCThingFilter_IsNot@@V1@VCThingFilter_HasScriptName@@@@ABVCThingCompare_Nearest@@PAPAVCThing@@@Z	RELOCATION_MATCH	??$GetPBestThing@V?$CFilter_Bind3@VCThingFilter_IsNot@@V1@VCThingFilter_HasScriptName@@@@VCThingCompare_Nearest@@VCThing@@@CThingSearchTools@@QBE_NABV?$CFilter_Bind3@VCThingFilter_IsNot@@V1@VCThingFilter_HasScriptName@@@@ABVCThingCompare_Nearest@@PAPAVCThing@@@Z
 009224e0	?IsRunnable@CAIStateGroup_Freeze@@UAE_NXZ	RELOCATION_MATCH	IsRunnable
 009224f0	?Update@CAIStateGroup_Freeze@@UAEXXZ	RELOCATION_MATCH	Update
-00922600	?IsRunnable@CAIStateGroup_Drunk@@UAE_NXZ	RELOCATION_MATCH	IsRunnable
-009226b0	?IsStillValid@CAIStateGroup_Drunk@@UBE_NXZ	RELOCATION_MATCH	IsStillValid
+00922600	?IsRunnable@CAIStateGroup_Drunk@@UAE_NXZ	RELOCATION_MATCH	?IsRunnable@CAIStateGroup_Drunk@@UAE_NXZ
+009226b0	?IsStillValid@CAIStateGroup_Drunk@@UBE_NXZ	RELOCATION_MATCH	?IsStillValid@CAIStateGroup_Drunk@@UBE_NXZ
 00922750	?TalkToSelfUpdate@CAIStateGroup_Drunk@@AAEXXZ	RELOCATION_MATCH	?TalkToSelfUpdate@CAIStateGroup_Drunk@@AAEXXZ
 00922eb0	?DestroyMembers@CCreatureAction_00922eb0@@QAEXXZ	RELOCATION_MATCH	DestroyMembers
 00922ee0	??0CCreatureAction_RemoveFoodFromTable@@QAE@AAVCThingCreatureBase@@AAVCThing@@@Z	RELOCATION_MATCH	??0CCreatureAction_RemoveFoodFromTable@@QAE@AAVCThingCreatureBase@@AAVCThing@@@Z
@@ -16199,7 +16199,7 @@ address	symbol	status	leaf_given
 0092c4d0	?InitCreaturePosition@CAIStateGroup_MinionSleep@@UAE_NXZ	MATCH	?InitCreaturePosition@CAIStateGroup_MinionSleep@@UAE_NXZ
 0092c4e0	?IsInSleepTime@CAIStateGroup_GoToBed@@QBE_NXZ	RELOCATION_MATCH	?IsInSleepTime@CAIStateGroup_GoToBed@@QBE_NXZ
 0092c560	?IsStillValid@CAIStateGroup_GoToBed@@UBE_NXZ	RELOCATION_MATCH	IsStillValid
-0092c5a0	?IsStillValid@CAIStateGroup_MinionSleep@@UBE_NXZ	RELOCATION_MATCH	IsStillValid
+0092c5a0	?IsStillValid@CAIStateGroup_MinionSleep@@UBE_NXZ	RELOCATION_MATCH	?IsStillValid@CAIStateGroup_MinionSleep@@UBE_NXZ
 0092d060	?IsUnreportedCrimeKnown@CAIStateGroup_GoToBed@@IBE_NXZ	RELOCATION_MATCH	?IsUnreportedCrimeKnown@CAIStateGroup_GoToBed@@IBE_NXZ
 0092e3c0	?GetAnimExtraFlags@CCreatureAction_GetInBed@@UBEKXZ	MATCH	?GetAnimExtraFlags@CCreatureAction_GetInBed@@UBEKXZ
 0092e3d0	?IsUsingAnimationMovement@CCreatureAction_GetInBed@@UBE_NXZ	MATCH	?IsUsingAnimationMovement@CCreatureAction_GetInBed@@UBE_NXZ
@@ -16227,7 +16227,7 @@ address	symbol	status	leaf_given
 00932960	?InitStateGroup@CAIStateGroup_MinionGuardReactToCriminal@@UAEXABVCWorld@@AAVCThingAICreature@@@Z	MATCH	?InitStateGroup@CAIStateGroup_MinionGuardReactToCriminal@@UAEXABVCWorld@@AAVCThingAICreature@@@Z
 00932990	?IsRunnable@CAIStateGroup_MinionGuardReactToCriminal@@UAE_NXZ	RELOCATION_MATCH	?IsRunnable@CAIStateGroup_MinionGuardReactToCriminal@@UAE_NXZ
 00933250	??$?8VCThingPlayerCreature@@@@YI_NPBVCBaseObject@@ABV?$CIntelligentPointer@VCThingPlayerCreature@@@@@Z	RELOCATION_MATCH	??$?8VCThingPlayerCreature@@@@YI_NPBVCBaseObject@@ABV?$CIntelligentPointer@VCThingPlayerCreature@@@@@Z
-00933280	?AssignTarget_00933280@CClass_00933280@@QAEXPAVCBaseObject@@@Z	RELOCATION_MATCH	AssignTarget_00933280
+00933280	?SetGuardWarningHero@CTCVillage@@QAEXPAVCThingAICreature@@@Z	RELOCATION_MATCH	?SetGuardWarningHero@CTCVillage@@QAEXPAVCThingAICreature@@@Z
 00933470	?IsStillValid@CAIStateGroup_MinionGuardReactToBribe@@UBE_NXZ	RELOCATION_MATCH	?IsStillValid@CAIStateGroup_MinionGuardReactToBribe@@UBE_NXZ
 00933a40	?MoveToCuriosityProximity@CAIStateGroup_MinionCuriosity@@AAE_NM@Z	RELOCATION_MATCH	?MoveToCuriosityProximity@CAIStateGroup_MinionCuriosity@@AAE_NM@Z
 00933aa0	?FindNewCuriosityPos@CAIStateGroup_MinionCuriosity@@AAE_NXZ	RELOCATION_MATCH	?FindNewCuriosityPos@CAIStateGroup_MinionCuriosity@@AAE_NXZ
@@ -16650,7 +16650,7 @@ address	symbol	status	leaf_given
 00968e00	?IsRunnable@CAIStateGroup_TavernKeeper@@MAE_NXZ	RELOCATION_MATCH	?IsRunnable@CAIStateGroup_TavernKeeper@@MAE_NXZ
 00969470	?Update@CAIStateGroup_TavernKeeper@@MAEXXZ	RELOCATION_MATCH	?Update@CAIStateGroup_TavernKeeper@@MAEXXZ
 00969730	?SetItem_CItemOwner_00969730@CItemOwner_00969730@@QAEXV?$CIntelligentPointer@VCBaseObjectPointer@@@@@Z	RELOCATION_MATCH	SetItem_CItemOwner_00969730
-00969760	?WaitForMessageEvent@CAIStateGroupBase@@QAEJJABUCFilter_Bind2@@PAPBVCMessageEvent@@@Z	RELOCATION_MATCH	WaitForMessageEvent
+00969760	??$AIAction_WaitForMessageCallback@V?$CFilter_Bind2@VCMessageEventFilter_IsOfType@@VCMessageEventFilter_IsTargettedAtThing@@@@@CAIStateGroupBase@@IAE?AW4EAIActionReturn@@W4EAIActionRepeat@@ABV?$CFilter_Bind2@VCMessageEventFilter_IsOfType@@VCMessageEventFilter_IsTargettedAtThing@@@@PAPBVCMessageEvent@@@Z	RELOCATION_MATCH	??$AIAction_WaitForMessageCallback@V?$CFilter_Bind2@VCMessageEventFilter_IsOfType@@VCMessageEventFilter_IsTargettedAtThing@@@@@CAIStateGroupBase@@IAE?AW4EAIActionReturn@@W4EAIActionRepeat@@ABV?$CFilter_Bind2@VCMessageEventFilter_IsOfType@@VCMessageEventFilter_IsTargettedAtThing@@@@PAPBVCMessageEvent@@@Z
 00969cb0	?Update@CAIStateGroup_SleepOnFloor@@UAEXXZ	RELOCATION_MATCH	?Update@CAIStateGroup_SleepOnFloor@@UAEXXZ
 0096a250	?Initialise@CAIStateGroup_WhisperRetreat@@UAEXAAVCAIBrain@@AAVCThingAICreature@@JW4EScriptAIPriority@@ABVCCharString@@@Z	RELOCATION_MATCH	?Initialise@CAIStateGroup_WhisperRetreat@@UAEXAAVCAIBrain@@AAVCThingAICreature@@JW4EScriptAIPriority@@ABVCCharString@@@Z
 0096a7a0	?IsRunnableLeaf@CAIStateGroup_WhisperRetreat@@MAE_NXZ	RELOCATION_MATCH	?IsRunnableLeaf@CAIStateGroup_WhisperRetreat@@MAE_NXZ
@@ -36006,3 +36006,10 @@ address	symbol	status	leaf_given
 005fe840	?ConstructRegionExitMarkers@CTCInventoryMap@@AAEXPAVCComponent@NUISystem@@AAVCRegion@@@Z	RELOCATION_MATCH	?ConstructRegionExitMarkers@CTCInventoryMap@@AAEXPAVCComponent@NUISystem@@AAVCRegion@@@Z
 00802e00	?SetPTargetedThing@CTCTargetingPlayer@@UAEXPAVCThing@@@Z	RELOCATION_MATCH	?SetPTargetedThing@CTCTargetingPlayer@@UAEXPAVCThing@@@Z
 0082afa0	?InitialiseRegionExitMarkers@CMiniMapDisplay@@IAEXXZ	RELOCATION_MATCH	?InitialiseRegionExitMarkers@CMiniMapDisplay@@IAEXXZ
+006af290	??0CMessageEventFilter_IsTargettedAtThing@@QAE@ABVCThing@@@Z	RELOCATION_MATCH	??0CMessageEventFilter_IsTargettedAtThing@@QAE@ABVCThing@@@Z
+009331e0	?OnReplace@CAIStateGroup_MinionGuardReactToCriminal@@UAEXXZ	RELOCATION_MATCH	?OnReplace@CAIStateGroup_MinionGuardReactToCriminal@@UAEXXZ
+009683a0	?GetPaymentRequest@CAIStateGroup_TavernKeeper@@QAE_NXZ	RELOCATION_MATCH	?GetPaymentRequest@CAIStateGroup_TavernKeeper@@QAE_NXZ
+00968460	?GetPaymentFinishedMessage@CAIStateGroup_TavernKeeper@@QAE_NXZ	RELOCATION_MATCH	?GetPaymentFinishedMessage@CAIStateGroup_TavernKeeper@@QAE_NXZ
+00968510	?GetPaymentCancelledMessage@CAIStateGroup_TavernKeeper@@QAE_NXZ	RELOCATION_MATCH	?GetPaymentCancelledMessage@CAIStateGroup_TavernKeeper@@QAE_NXZ
+0096df50	?Update@CAIStateGroup_ScreamerPursueTarget@@UAEXXZ	RELOCATION_MATCH	?Update@CAIStateGroup_ScreamerPursueTarget@@UAEXXZ
+00da6d50	?Main@CBalverineFightingGuard@CQ_MinionClifftopChaseScript@NScript@@EAEXXZ	RELOCATION_MATCH	?Main@CBalverineFightingGuard@CQ_MinionClifftopChaseScript@NScript@@EAEXXZ

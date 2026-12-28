@@ -1,0 +1,13 @@
+# leaf ?GetPaymentRequest@CAIStateGroup_TavernKeeper@@QAE_NXZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	4	-	n	n	?GetTypeFlags@CThing@@QBEKXZ
+NOADDR	NOADDR	-	-	pickany	32	-	n	n	??0CIntelligentPointerCreature@@QAE@PAVCThing@@@Z
+NOADDR	NOADDR	-	-	pickany	26	-	n	n	??4CIntelligentPointerCreature@@QAEAAU0@ABU0@@Z
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	??1CIntelligentPointerCreature@@UAE@XZ
+NOADDR	NOADDR	-	-	pickany	48	-	n	n	?GetPOriginatorCreature@CMessageEvent@@QAEPAVCThing@@XZ
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	??0CMessageEventFilter_IsOfType@@QAE@J@Z
+NEQ	NEQ	00969760	a	strong	28	120	y	y	?WaitForMessage@CAIStateGroup_TavernKeeper@@QAEJJABV?$CFilter_Bind2@VCMessageEventFilter_IsOfType@@VCMessageEventFilter_IsOriginatedByThing@@@@PAPAVCMessageEvent@@@Z
+NOADDR	NOADDR	-	-	pickany	18	-	n	n	??0?$CFilter_Bind2@VCMessageEventFilter_IsOfType@@VCMessageEventFilter_IsOriginatedByThing@@@@QAE@ABVCMessageEventFilter_IsOfType@@ABVCMessageEventFilter_IsOriginatedByThing@@@Z
+EQ_AMBIG	EQ	004a9710	t	pickany	30	30	n	y	??_GCIntelligentPointerCreature@@UAEPAXI@Z
+EQ_AMBIG	NEQ	004d6915	t	pickany	30	28	n	y	??_GCIntelligentPointerCreature@@UAEPAXI@Z
+EQ_AMBIG	NEQ	004d6931	t	pickany	30	28	n	y	??_GCIntelligentPointerCreature@@UAEPAXI@Z
+NOADDR	NOADDR	-	-	pickany	18	-	n	n	??$?VVCMessageEventFilter_IsOfType@@VCMessageEventFilter_IsOriginatedByThing@@@@YA?AV?$CFilter_Bind2@VCMessageEventFilter_IsOfType@@VCMessageEventFilter_IsOriginatedByThing@@@@ABVCMessageEventFilter_IsOfType@@ABVCMessageEventFilter_IsOriginatedByThing@@@Z

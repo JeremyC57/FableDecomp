@@ -1,0 +1,11 @@
+??0?$CSpawnedFunc1@VCQ_MinionClifftopChaseScript@NScript@@VCScriptThing@@@@QAE@ABVCCharString@@KPAVCQ_MinionClifftopChaseScript@NScript@@P823@AEXVCScriptThing@@@Z2@Z
+??0CIsThingAlive@NScript@@QAE@ABVCScriptThing@@@Z
+??0CPredicateBase@NScript@@QAE@XZ
+??0CRGBColour@@QAE@EEEE@Z
+??0CScriptThing@@QAE@AAV0@@Z
+??1?$CCountedPointer@VCScriptThing@@@@QAE@XZ
+??C?$CCountedPointer@VCScriptThing@@@@QBEPAVCScriptThing@@XZ
+??C?$CDefPointer@$$CBVCScriptDef@@@@QBEPBVCScriptDef@@XZ
+?Get@?$CDefPointer@$$CBVCScriptDef@@@@QBEPBVCScriptDef@@XZ
+?IsNull@?$CCountedPointer@VCScriptThing@@@@QBE_NXZ
+?Thing@CScriptThingView@@QBEABVCScriptThing@@XZ

@@ -37,6 +37,7 @@
 #define FABLE_RETAIL_CMESSAGEEVENTMANAGER_FINDRECENT
 #define FABLE_RETAIL_CMESSAGEEVENTFILTERS
 #define FABLE_RETAIL_CMESSAGEEVENTFILTERS_PAYMENT
+#define FABLE_RETAIL_CMESSAGEEVENTFILTERS_TARGETTED_CTOR_DECL
 #define FABLE_RETAIL_CMESSAGEEVENT
 #define FABLE_RETAIL_FILTER_BIND3_FUNCTION
 #include "fable_string.h"
@@ -112,6 +113,7 @@ inline CMessageEvent* CMessageEventManager::AddMessage(EMessageEventType,unsigne
 inline bool CMessageEventFilter_IsOfType::operator()(const CMessageEvent&) const {abort();return false;}
 inline bool CMessageEventFilter_IsOriginatedByThing::operator()(const CMessageEvent&) const {abort();return false;}
 inline bool CMessageEventFilter_IsTargettedAtThing::operator()(const CMessageEvent&) const {abort();return false;}
+CMessageEventFilter_IsTargettedAtThing::CMessageEventFilter_IsTargettedAtThing(const CThing&) {abort();}   // 0x006AF290, only declared in the row
 #ifndef FABLE_TEST_WITH_APPRENTICE_OWNERS
 inline CBaseIntelligentPointer::CBaseIntelligentPointer() : PData(0) {}
 #endif

@@ -92,8 +92,7 @@ public:
 };
 }
 FABLE_STATIC_ASSERT_AT(69, sizeof(NScript::CQ_MinionClifftopChaseScript) == 0x6c);
-#ifdef FABLE_RETAIL_MINION_LEAD_GUARD_PASS33
-#ifdef FABLE_RETAIL_MINION_LEAD_MAIN_PASS33
+#if (defined(FABLE_RETAIL_MINION_LEAD_GUARD_PASS33) && defined(FABLE_RETAIL_MINION_LEAD_MAIN_PASS33)) || defined(FABLE_RETAIL_CQ_MINIONCLIFFTOPCHASESCRIPT_GUARDFIGHTERS)
 // Inline-budget: the constructor emits the stored copy and argument cleanup as calls.
 #ifdef _MSC_VER
 #pragma inline_depth(0)
@@ -106,6 +105,7 @@ template<> FABLE_FORCEINLINE CSpawnedFunc1<NScript::CQ_MinionClifftopChaseScript
 #pragma inline_depth()
 #endif
 #endif
+#ifdef FABLE_RETAIL_MINION_LEAD_GUARD_PASS33
 // Ego_r CGuardToLeadTheWay has ParentClass +14, PMasterData +18 and HealthBarID +1C.
 namespace NScript {
 class CQ_MinionClifftopChaseScript::CGuardToLeadTheWay : public CEntityScriptBase {
@@ -221,6 +221,41 @@ private:
 };
 }
 FABLE_STATIC_ASSERT(sizeof(NScript::CQ_MinionClifftopChaseScript::CGuardToLeadTheWay)==0x20);
+#endif
+#ifdef FABLE_RETAIL_CQ_MINIONCLIFFTOPCHASESCRIPT_GUARDFIGHTERS
+// Opt-in (rows 0x00DA6D50 and 0x00DA7830): the two guards that fight a MinionAttackingGuard, from the class records of Ego_r.pdb and FableWin.pdb
+// (0x24 bytes each; a reference as in the sibling entities). Class tables 0x012D7490 and 0x012D7580, slot 1 Main, slot 2 Init.
+namespace NScript {
+class CQ_MinionClifftopChaseScript::CBalverineFightingGuard : public CEntityScriptBase {
+public:
+    static CCountedPointer<CEntityScriptBase> FABLE_FASTCALL Alloc(CQ_MinionClifftopChaseScript&, CScriptDataBase*, const CScriptThing&);   // 0x00DA4B80
+    virtual CScriptBase* GetParentScript() const;
+protected:
+    CQ_MinionClifftopChaseScript& ParentClass;                           // +0x14
+    CQ_SunnyvaleMasterData* PMasterData;                                 // +0x18
+private:
+    bool ExplainedAboutSummoning;                                        // +0x1c
+    long HealthBarID;                                                    // +0x20
+    virtual void Main();                                                 // 0x00DA6D50
+    virtual void Init();
+    virtual void OnInterrupted();
+};
+class CQ_MinionClifftopChaseScript::CCorneredGuard : public CEntityScriptBase {
+public:
+    static CCountedPointer<CEntityScriptBase> FABLE_FASTCALL Alloc(CQ_MinionClifftopChaseScript&, CScriptDataBase*, const CScriptThing&);   // 0x00DA5C90
+    virtual CScriptBase* GetParentScript() const;
+protected:
+    CQ_MinionClifftopChaseScript& ParentClass;                           // +0x14
+    CQ_SunnyvaleMasterData* PMasterData;                                 // +0x18
+private:
+    bool AskedForHerosHelp;                                              // +0x1c
+    long HealthBarID;                                                    // +0x20
+    virtual void Main();                                                 // 0x00DA7830
+    virtual void Init();
+};
+}
+FABLE_STATIC_ASSERT(sizeof(NScript::CQ_MinionClifftopChaseScript::CBalverineFightingGuard) == 0x24);
+FABLE_STATIC_ASSERT(sizeof(NScript::CQ_MinionClifftopChaseScript::CCorneredGuard) == 0x24);
 #endif
 #ifdef FABLE_RETAIL_CQ_MINIONCLIFFTOPCHASESCRIPT_MAPKEEPER
 // Opt-in (chunk 797): the CMapKeeper entity script (Ego_r.pdb CMapKeeper, 44 bytes: ParentClass +0x14, PMasterData +0x18,

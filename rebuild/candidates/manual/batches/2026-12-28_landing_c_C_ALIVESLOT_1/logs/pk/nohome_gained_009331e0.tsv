@@ -1,0 +1,9 @@
+??$GetTC@VCTCVillageMember@@@CThing@@QAE_NPAPAVCTCVillageMember@@@Z
+??$GetTC@VCTCVillageMember@@@CThing@@QAE_NW4ETCInterfaceType@@PAPAVCTCVillageMember@@@Z
+??1?$CIntelligentPointer@VCThingAICreature@@@@UAE@XZ
+?Get@?$CIntelligentPointer@VCThingAICreature@@@@QBEPAVCThingAICreature@@XZ
+?GetCreature@CAIBrain@@QBEAAVCThingAICreature@@XZ
+?GetCreature@CAIStateGroupBase@@IBEAAVCThingAICreature@@XZ
+?GetGuardWarningHero@CTCVillage@@QAEPAVCThingAICreature@@XZ
+?SetPointer@?$CIntelligentPointer@VCThingAICreature@@@@AAEXPBVCThingAICreature@@@Z
+?StatGetInterfaceType@CTCVillageMember@@SI?AW4ETCInterfaceType@@XZ

@@ -1,0 +1,32 @@
+addr       parity           behav  name
+006af290   MATCH            PASS   CMessageEventFilter_IsTargettedAtThing
+00930480   RELOCATION_MATCH PASS   Update
+00968510   WARN RELOC_NAME: ??$AIAction_WaitForMessageCallback@V?$CFilter_Bind3@VCMessageEventFilter_IsOfType@@VCMessageEventFilter_IsOriginatedByThing@@VCMessageEventFilter_IsTargettedAtThing@@@@@CAIStateGroupBase@@IAE?AW4EAIActionReturn@@W4EAIActionRepeat@@ABV?$CFilter_Bind3@VCMessageEventFilter_IsOfType@@VCMessageEventFilter_IsOriginatedByThing@@VCMessageEventFilter_IsTargettedAtThing@@@@PAPBVCMessageEvent@@@Z -> 0091a670 labelled 'CAIStateGroupBase::WaitForMessageEvent'
+00968510   RELOCATION_MATCH PASS   GetPaymentCancelledMessage
+
+WINS: 3
+  006af290 MATCH CMessageEventFilter_IsTargettedAtThing::??0CMessageEventFilter_IsTargettedAtThing@@QAE@ABVCThing@@@Z
+  00930480 RELOCATION_MATCH CAIStateGroup_MinionReactToPlayerInteraction::?Update@CAIStateGroup_MinionReactToPlayerInteraction@@UAEXXZ
+  00968510 RELOCATION_MATCH CAIStateGroup_TavernKeeper::?GetPaymentCancelledMessage@CAIStateGroup_TavernKeeper@@QAE_NXZ
+addr       parity           behav  name
+00919a70   WARN RELOC_NAME: ??$AIAction_WaitForMessageCallback@V?$CFilter_Bind3@VCMessageEventFilter_IsOfType@@VCMessageEventFilter_IsOriginatedByThing@@VCMessageEventFilter_IsTargettedAtThing@@@@@CAIStateGroupBase@@IAE?AW4EAIActionReturn@@W4EAIActionRepeat@@ABV?$CFilter_Bind3@VCMessageEventFilter_IsOfType@@VCMessageEventFilter_IsOriginatedByThing@@VCMessageEventFilter_IsTargettedAtThing@@@@PAPBVCMessageEvent@@@Z -> 0091a670 labelled 'CAIStateGroupBase::WaitForMessageEvent'
+00919a70   RELOCATION_MATCH PASS   GetSellersReply
+00947e20   WARN RELOC_NAME: ??$AIAction_WaitForMessageCallback@V?$CFilter_Bind3@VCMessageEventFilter_IsOfType@@VCMessageEventFilter_IsOriginatedByThing@@VCMessageEventFilter_IsTargettedAtThing@@@@@CAIStateGroupBase@@IAE?AW4EAIActionReturn@@W4EAIActionRepeat@@ABV?$CFilter_Bind3@VCMessageEventFilter_IsOfType@@VCMessageEventFilter_IsOriginatedByThing@@VCMessageEventFilter_IsTargettedAtThing@@@@PAPBVCMessageEvent@@@Z -> 0091a670 labelled 'CAIStateGroupBase::WaitForMessageEvent'
+00947e20   RELOCATION_MATCH PASS   GetPaymentRequestReplyMessage
+0096df50   RELOCATION_MATCH PASS   Update
+
+WINS: 3
+  00919a70 RELOCATION_MATCH CAIStateGroup_BuyFromSeller::?GetSellersReply@CAIStateGroup_BuyFromSeller@@AAEPBVCMessageEvent@@PBVCThingCreatureBase@@@Z
+  00947e20 RELOCATION_MATCH CAIStateGroup_GoToPub::?GetPaymentRequestReplyMessage@CAIStateGroup_GoToPub@@IAE_NXZ
+  0096df50 RELOCATION_MATCH CAIStateGroup_ScreamerPursueTarget::?Update@CAIStateGroup_ScreamerPursueTarget@@UAEXXZ
+addr       parity           behav  name
+0092a3f0   WARN RELOC_NAME: _$E2 -> 0122a2f0 labelled 'CAIStateGroup_ApprenticeHero::PracticeAgainstApprentice::`dynamic atexit destructor for 'interaction'''
+0092a3f0   RELOCATION_MATCH PASS   PracticeAgainstApprentice
+00968460   WARN RELOC_NAME: ??$AIAction_WaitForMessageCallback@V?$CFilter_Bind3@VCMessageEventFilter_IsOfType@@VCMessageEventFilter_IsOriginatedByThing@@VCMessageEventFilter_IsTargettedAtThing@@@@@CAIStateGroupBase@@IAE?AW4EAIActionReturn@@W4EAIActionRepeat@@ABV?$CFilter_Bind3@VCMessageEventFilter_IsOfType@@VCMessageEventFilter_IsOriginatedByThing@@VCMessageEventFilter_IsTargettedAtThing@@@@PAPBVCMessageEvent@@@Z -> 0091a670 labelled 'CAIStateGroupBase::WaitForMessageEvent'
+00968460   RELOCATION_MATCH PASS   GetPaymentFinishedMessage
+0122a2f0   RELOCATION_MATCH PASS   `dynamic atexit destructor for 'interaction''
+
+WINS: 3
+  0092a3f0 RELOCATION_MATCH CAIStateGroup_ApprenticeHero::?PracticeAgainstApprentice@CAIStateGroup_ApprenticeHero@@IAE_NXZ
+  00968460 RELOCATION_MATCH CAIStateGroup_TavernKeeper::?GetPaymentFinishedMessage@CAIStateGroup_TavernKeeper@@QAE_NXZ
+  0122a2f0 RELOCATION_MATCH CAIStateGroup_ApprenticeHero::PracticeAgainstApprentice::_$E2

@@ -1,0 +1,9 @@
+# leaf ?GetSellersReply@CAIStateGroup_BuyFromSeller@@AAEPBVCMessageEvent@@PBVCThingCreatureBase@@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	7	-	n	n	?GetUniqueID@CThing@@QBE_KXZ
+NOADDR	NOADDR	-	-	pickany	4	-	n	n	?GetCreature@CAIBrain@@QBEAAVCThingAICreature@@XZ
+NOADDR	NOADDR	-	-	pickany	7	-	n	n	?GetCreature@CAIStateGroupBase@@IBEAAVCThingAICreature@@XZ
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	??0CMessageEventFilter_IsOfType@@QAE@W4EMessageEventType@@@Z
+EQ	EQ	006af290	a,b,c	pickany	20	20	y	y	??0CMessageEventFilter_IsTargettedAtThing@@QAE@ABVCThing@@@Z
+EQ	EQ	006af2b0	a,b	pickany	20	20	y	y	??0CMessageEventFilter_IsOriginatedByThing@@QAE@ABVCThing@@@Z
+NOADDR	NOADDR	-	-	pickany	25	-	n	n	??0?$CFilter_Bind3@VCMessageEventFilter_IsOfType@@VCMessageEventFilter_IsOriginatedByThing@@VCMessageEventFilter_IsTargettedAtThing@@@@QAE@ABVCMessageEventFilter_IsOfType@@ABVCMessageEventFilter_IsOriginatedByThing@@ABVCMessageEventFilter_IsTargettedAtThing@@@Z
+NOADDR	NOADDR	-	-	pickany	21	-	n	n	??$GFFilter_Bind3@VCMessageEventFilter_IsOfType@@VCMessageEventFilter_IsOriginatedByThing@@VCMessageEventFilter_IsTargettedAtThing@@@@YI?AV?$CFilter_Bind3@VCMessageEventFilter_IsOfType@@VCMessageEventFilter_IsOriginatedByThing@@VCMessageEventFilter_IsTargettedAtThing@@@@ABVCMessageEventFilter_IsOfType@@ABVCMessageEventFilter_IsOriginatedByThing@@ABVCMessageEventFilter_IsTargettedAtThing@@@Z

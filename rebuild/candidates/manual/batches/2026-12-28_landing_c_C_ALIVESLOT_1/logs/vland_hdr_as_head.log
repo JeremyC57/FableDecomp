@@ -1,0 +1,31 @@
+addr       parity           behav  name
+0091cdc0   RELOCATION_MATCH PASS   IsRunnable
+0092c5a0   RELOCATION_MATCH PASS   IsStillValid
+009683a0   WARN RELOC_NAME: ??$AIAction_WaitForMessageCallback@V?$CFilter_Bind2@VCMessageEventFilter_IsOfType@@VCMessageEventFilter_IsTargettedAtThing@@@@@CAIStateGroupBase@@IAE?AW4EAIActionReturn@@W4EAIActionRepeat@@ABV?$CFilter_Bind2@VCMessageEventFilter_IsOfType@@VCMessageEventFilter_IsTargettedAtThing@@@@PAPBVCMessageEvent@@@Z -> 00969760 labelled 'CAIStateGroupBase::WaitForMessageEvent'
+009683a0   RELOCATION_MATCH PASS   GetPaymentRequest
+00da7830   RELOCATION_MATCH PASS   Main
+
+WINS: 4
+  0091cdc0 RELOCATION_MATCH CAIStateGroup_MinionReactToNoise::?IsRunnable@CAIStateGroup_MinionReactToNoise@@UAE_NXZ
+  0092c5a0 RELOCATION_MATCH CAIStateGroup_MinionSleep::?IsStillValid@CAIStateGroup_MinionSleep@@UBE_NXZ
+  009683a0 RELOCATION_MATCH CAIStateGroup_TavernKeeper::?GetPaymentRequest@CAIStateGroup_TavernKeeper@@QAE_NXZ
+  00da7830 RELOCATION_MATCH NScript::CQ_MinionClifftopChaseScript::CCorneredGuard::?Main@CCorneredGuard@CQ_MinionClifftopChaseScript@NScript@@EAEXXZ
+addr       parity           behav  name
+00922600   RELOCATION_MATCH PASS   IsRunnable
+009331e0   RELOCATION_MATCH PASS   OnReplace
+00969760   WARN STANDIN_LEAF ??$AIAction_WaitForMessageCallback@V?$CFilter_Bind2@VCMessageEventFilter_IsOfType@@VCMessageEventFilter_IsTargettedAtThing@@@@@CAIStateGroupBase@@IAE?AW4EAIActionReturn@@W4EAIActionRepeat@@ABV?$CFilter_Bind2@VCMessageEventFilter_IsOfType@@VCMessageEventFilter_IsTargettedAtThing@@@@PAPBVCMessageEvent@@@Z (catalog CAIStateGroupBase::WaitForMessageEvent; names another function)
+00969760   RELOCATION_MATCH PASS   WaitForMessageEvent
+
+WINS: 3
+  00922600 RELOCATION_MATCH CAIStateGroup_Drunk::?IsRunnable@CAIStateGroup_Drunk@@UAE_NXZ
+  009331e0 RELOCATION_MATCH CAIStateGroup_MinionGuardReactToCriminal::?OnReplace@CAIStateGroup_MinionGuardReactToCriminal@@UAEXXZ
+  00969760 RELOCATION_MATCH CAIStateGroupBase::??$AIAction_WaitForMessageCallback@V?$CFilter_Bind2@VCMessageEventFilter_IsOfType@@VCMessageEventFilter_IsTargettedAtThing@@@@@CAIStateGroupBase@@IAE?AW4EAIActionReturn@@W4EAIActionRepeat@@ABV?$CFilter_Bind2@VCMessageEventFilter_IsOfType@@VCMessageEventFilter_IsTargettedAtThing@@@@PAPBVCMessageEvent@@@Z
+addr       parity           behav  name
+009226b0   RELOCATION_MATCH PASS   IsStillValid
+00933280   RELOCATION_MATCH PASS   SetGuardWarningHero
+00da6d50   RELOCATION_MATCH PASS   Main
+
+WINS: 3
+  009226b0 RELOCATION_MATCH CAIStateGroup_Drunk::?IsStillValid@CAIStateGroup_Drunk@@UBE_NXZ
+  00933280 RELOCATION_MATCH CTCVillage::?SetGuardWarningHero@CTCVillage@@QAEXPAVCThingAICreature@@@Z
+  00da6d50 RELOCATION_MATCH NScript::CQ_MinionClifftopChaseScript::CBalverineFightingGuard::?Main@CBalverineFightingGuard@CQ_MinionClifftopChaseScript@NScript@@EAEXXZ
