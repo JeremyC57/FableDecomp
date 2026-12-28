@@ -271043,6 +271043,7 @@ $catalog = @(
         Module = 'NScript::CQ_TentacleKrakenBossFightScript::CTheKraken'
         Source = '00/df/NScriptCQTentacleKrakenBossFightScriptCTheKraken_Main_00df4be0.cpp'
         TestSource = '00/df/NScriptCQTentacleKrakenBossFightScriptCTheKraken_Main_00df4be0_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /Og- /d2vol8'
         PassPattern = '00df4be0_TEST PASS'
     }
     [pscustomobject]@{
@@ -273110,6 +273111,7 @@ $catalog = @(
         Module = 'NScript::CPersonalScript_GlobalThingsScript::CTargetForKey'
         Source = '00/ce/NScriptCPersonalScriptGlobalThingsScriptCTargetForKey_Main_00ce15e0.cpp'
         TestSource = '00/ce/NScriptCPersonalScriptGlobalThingsScriptCTargetForKey_Main_00ce15e0_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /Og- /d2vol8'
         PassPattern = '00ce15e0_TEST PASS'
     }
     [pscustomobject]@{

@@ -1,0 +1,2 @@
+?Main@CTargetForKey@CPersonalScript_GlobalThingsScript@NScript@@EAEXXZ
+?Main@CTheKraken@CQ_TentacleKrakenBossFightScript@NScript@@EAEXXZ

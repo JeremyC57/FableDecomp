@@ -1,0 +1,10 @@
+addr       parity           behav  name
+00ce15e0   RELOCATION_MATCH PASS   Main
+
+WINS: 1
+  00ce15e0 RELOCATION_MATCH NScript::CPersonalScript_GlobalThingsScript::CTargetForKey::?Main@CTargetForKey@CPersonalScript_GlobalThingsScript@NScript@@EAEXXZ
+addr       parity           behav  name
+00df4be0   RELOCATION_MATCH PASS   Main
+
+WINS: 1
+  00df4be0 RELOCATION_MATCH NScript::CQ_TentacleKrakenBossFightScript::CTheKraken::?Main@CTheKraken@CQ_TentacleKrakenBossFightScript@NScript@@EAEXXZ

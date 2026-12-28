@@ -118,7 +118,24 @@ public:
     bool KrakenAutoSaveCheckPoint;                                       // +0x4a
     CScriptThing TheKraken;                                              // +0x4c
     class CKrakenMinion;                                                 // Alloc 0x00DF4520
+#ifdef FABLE_RETAIL_CQ_TENTACLEKRAKENBOSSFIGHTSCRIPT_CTHEKRAKEN
+    // Alloc 0x00DF4730; vtable 0x012DE5AC. Ego_r.pdb: 0x1c bytes, ParentClass +0x14, PMasterData +0x18; access from the FableWin.pdb names.
+    class CTheKraken : public CEntityScriptBase {
+    public:
+        CTheKraken(CQ_TentacleKrakenBossFightScript&, CScriptDataBase*, const CScriptThing&);
+        static CCountedPointer<CEntityScriptBase> FABLE_FASTCALL Alloc(CQ_TentacleKrakenBossFightScript&, CScriptDataBase*, const CScriptThing&);
+        virtual CScriptBase* GetParentScript() const;                    // 0x00DF47D0
+    private:
+        virtual void Main();                                             // 0x00DF4BE0
+        virtual void Init();                                             // 0x00DF47E0
+        virtual void OnPredicateFail();                                  // 0x00DF47F0
+    protected:
+        CQ_TentacleKrakenBossFightScript& ParentClass;
+        CQ_SunnyvaleMasterData* PMasterData;
+    };
+#else
     class CTheKraken;                                                    // Alloc 0x00DF4730
+#endif
     class CM_Experience;                                                 // Alloc 0x00DF4820
 };
 }
