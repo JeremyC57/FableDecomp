@@ -6337,3 +6337,4 @@ date	account	item	kind	status	note
 2026-12-28	C	004af5b0	naming	claimed	C_CPPFORM_1: thin row of 004b01b0, whose file had a second strong body of it
 2026-12-28	C	0099af00,0099af10,0099cc40	naming	claimed	C_ONEFILE_2: the three strong homes whose copies stood in the file of lib_wide_string.cpp
 2026-12-28	C	00c5dfe0,00c5e050,00c5e0c0,00c5e130,00c5e1c0,00c5e2a0,00c5e630,00c5ead0,00c5ed80,00c5ed90,00c5edf0,engine/CSalOutputKS.h	naming	done	C_SALOUTKS_1 landed 0470b21ea6: 11 rows, 1 header
+2026-12-28	C	00c5dfd0,00c5dff0,00c5e000,00c5e180	naming	claimed	C_SALOUTKS_2 (second machine): the remaining stand-in names of the sound output object
