@@ -1,0 +1,38 @@
+diff --git a/rebuild/tests/00/6a/CMessageEventFilterIsOriginatedByThing_CMessageEventFilterIsOriginatedByThing_006af290_test.cpp b/rebuild/tests/00/6a/CMessageEventFilterIsOriginatedByThing_CMessageEventFilterIsOriginatedByThing_006af290_test.cpp
+index a1dc367..f7e486e 100644
+--- a/rebuild/tests/00/6a/CMessageEventFilterIsOriginatedByThing_CMessageEventFilterIsOriginatedByThing_006af290_test.cpp
++++ b/rebuild/tests/00/6a/CMessageEventFilterIsOriginatedByThing_CMessageEventFilterIsOriginatedByThing_006af290_test.cpp
+@@ -1,15 +1,24 @@
++// Behaviour test for 0x006AF290, CMessageEventFilter_IsTargettedAtThing::CMessageEventFilter_IsTargettedAtThing(const CThing&). It links the row's object.
++// The filter takes both halves of the thing's id (+0x18), writes nothing else, reads nothing of the filter, and gives back its own address.
+ #include <cstdio>
+-#include <cstring>
+ #include <cstdlib>
++#include <cstring>
++
++#pragma comment(linker, "/alternatename:@Construct@12=??0CMessageEventFilter_IsTargettedAtThing@@QAE@ABVCThing@@@Z")
++
++extern "C" void* __fastcall Construct(void* filter, int, const void* thing);
+ 
+-class CThing { public: unsigned char pad[0x18]; unsigned int uidLo; unsigned int uidHi; };
+-struct CFilter { unsigned int lo, hi; CFilter(const CThing* t) : lo(t->uidLo), hi(t->uidHi) { } };
+ int main()
+ {
+-    CThing t; std::memset(&t, 0, sizeof t); t.uidLo = 0x12345678; t.uidHi = 0x9abcdef0;
+-    CFilter f(&t);
+-    if (f.lo != 0x12345678 || f.hi != 0x9abcdef0) { std::printf("006af290_TEST FAIL\n"); return 1; }
+-    if (sizeof(f) != 8) { std::printf("006af290_TEST FAIL\n"); return 1; }
++    static unsigned long thing[0x40 / 4], was[0x40 / 4], filter[4]; int i, turn;
++    for (turn = 0; turn < 2; ++turn) {
++        for (i = 0; i < 0x40 / 4; ++i) was[i] = thing[i] = (turn ? 0x9A000000ul : 0x01000000ul) + i;
++        std::memset(filter, 0xCD, sizeof filter);
++        void* back = Construct(filter + 1, 0, thing);
++        if (back != filter + 1 || filter[0] != 0xCDCDCDCD || filter[1] != was[6] || filter[2] != was[7] || filter[3] != 0xCDCDCDCD || std::memcmp(thing, was, sizeof was) != 0) {
++            std::printf("006af290_TEST FAIL turn %d\n", turn); return 1;
++        }
++    }
+     std::printf("006af290_TEST PASS\n");
+     return 0;
+-}
+\ No newline at end of file
++}

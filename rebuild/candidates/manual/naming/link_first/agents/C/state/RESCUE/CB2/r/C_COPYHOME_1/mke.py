@@ -1,3 +1,4 @@
+# e/00804020.cpp was changed by hand after this (2026-12-28: one more switch); do not run this again for it
 import re
 R='/tmp/claude-0/s/912842151751/scratchpad/lanes/CB2/r/C_COPYHOME_1/'
 rd=lambda n:open(R+'v/'+n,encoding='latin-1',newline='').read().replace('\r\n','\n')

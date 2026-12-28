@@ -1,0 +1,12 @@
+diff --git a/rebuild/src/compiled/00/93/CAIStateGroupMinionReactToPlayerInteraction_Update_00930480.cpp b/rebuild/src/compiled/00/93/CAIStateGroupMinionReactToPlayerInteraction_Update_00930480.cpp
+index 0d08a56..3ef2f1a 100644
+--- a/rebuild/src/compiled/00/93/CAIStateGroupMinionReactToPlayerInteraction_Update_00930480.cpp
++++ b/rebuild/src/compiled/00/93/CAIStateGroupMinionReactToPlayerInteraction_Update_00930480.cpp
+@@ -75,6 +75,7 @@
+ #define FABLE_RETAIL_MINION_SINGLE_TARGET_PREDICATE_PASS29
+ #define FABLE_RETAIL_CMESSAGEEVENTMANAGER_ORIGINAL_LOCAL
+ #define FABLE_RETAIL_CMESSAGEEVENTFILTERS_PAYMENT
++#define FABLE_RETAIL_CMESSAGEEVENTFILTERS_TARGETTED_CTOR_DECL   // the constructor that takes the thing is only declared here: 0x006AF290
+ #define FABLE_RETAIL_MINION_GOSSIP_PREDICATES_PASS29
+ #define FABLE_RETAIL_CWORLD_MESSAGEEVENTMANAGER_CONST
+ #include "engine/EAIAction.h"

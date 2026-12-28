@@ -1016,3 +1016,13 @@ OPEN WORK (later kit, not now): homes 008059f0 008065c0 0080a850 00807b70 need t
 02:35 COPYHOME 11 rows (0090e590 in, 44 controls), GO queued 02:33 base 9cbcf46579, calltgt ok; rd.py updated
 02:40 ALIVESLOT: guards on engine/CQ_MinionClifftopChaseScript.h opt-in GUARDFIGHTERS (v/6d50_w v/7830_w equal, inc/engine/ has the header); 00ef87d0 LEFT OUT -> 9 rows
 02:45 ALIVESLOT tests b/ (mkb.py) for 7 rows; reduce.py drops needless switches -> v/*_r.cpp; COPYHOME pre-check steps 1-4 pass
+02:55 COPYHOME: PRE6 STOP had a second reason, step 5 NEQ changed: 00804020's copy of 00809a70 was 805 bytes (home 652) since the row left /d2inlT68; cured with STLP_VECTOR_OVERFLOW_OUTOFLINE (switch of the home). copychk.sh reads hash names now. chain, then GO again
+03:00 COPYHOME chain clean (copies 206 equal, NEW 0), GO queued again
+03:10 ALIVESLOT e/ written (mke.py), 9 rows EQUAL, tests in et/, chain started
+03:16 COPYHOME: token back to HEAD's 0c51d064, so 2 of the 4 CALLTGT lines are 'as at HEAD', the other 2 rewritten (only the token differs); GO queued
+02:56 ALIVESLOT: copies cured (0 new), asked main for 7 claims (ctor 006af290 decl), x/*.cpp + xcmp.py; COPYHOME build running
+02:57 ALIVESLOT: main claimed the 7 and 0122a2f0 -> kit is 17 rows; TO_STRONG line for 006af290 (.cpp 63); compare the 7 with Fable.exe + check which filter ctor (006af290 targetted/006af2b0 originated) each site calls. COPYHOME 6b accepted if the ONLY line; quote it with the sha. 00ef87d0 left out: base-ctor calls did not come out with any form in v/87d0_*
+03:07 COPYHOME: sha 2c47158a2115 ready, 6b one line; README done; send to main. ALIVESLOT 17 rows equal, tests pass, 58 controls all caught
+03:08 COPYHOME sha 2c47158a2115 sent, wait for accepted -> gate (cp README done). ALIVESLOT: README/TO_STRONG/GO next
+03:09 ALIVESLOT GO queued; rd.py/mkreadme.py written; ctl.out running
+03:11 COPYHOME new sha ef9ae0ed65 (comment 00ab3550) sent; wait accepted. ALIVESLOT GO stopped twoname 0123e7e0 (00933280 old name); 0092a3f0 needs new linked test
