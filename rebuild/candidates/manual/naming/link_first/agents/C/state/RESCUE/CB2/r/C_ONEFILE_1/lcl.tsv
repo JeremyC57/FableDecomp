@@ -1,0 +1,13 @@
+0047a9f0	-	-	-	-
+005356a0	CCountedPointer CRetailList_CountedPointer SCountBlock node	-	-	engine/CCountedPointer.h stlport/fable_containers.h
+005359a0	CActionList	-	-	engine/CCountedPointer.h stlport/fable_containers.h
+0053848f	-	-	-	-
+005384dd	-	-	-	-
+0054b360	-	-	-	-
+0054c140	-	-	-	../src/compiled/00/54/NUISystemCSlider_CSlider_0054b360.cpp
+0054c150	-	-	-	../src/compiled/00/54/NUISystemCSlider_CSlider_0054b360.cpp
+0054c1b0	-	-	-	../src/compiled/00/54/NUISystemCSlider_CSlider_0054b360.cpp
+006ed510	-	CAttackingCombatantInfo CBaseIntelligentPointer CCharString CCombatManager CCombatSequenceBase CCombatantInfo CCreatureDef CDefPointer CDefString CDefStringTable CDefVirtual CDefendingCombatantInfo CIntelligentPointer CRetailAllocator CSequencePointer CSequenceVector CTCCarrying CTCStealth CTCWeapon CThing CThingCreatureBase random_access_iterator_tag	-	-
+006ed8c0	CAttackPatternDef CAttackerMap CBaseIntelligentPointer CCombatManager CCombatantInfo CDefPointer CDefVirtual CDefendingCombatantInfo CIntelligentPointer CThingCreatureBase SAttackerNode _Rb_tree _Rb_tree_node _Select1st allocator iterator less pair	-	-	engine/CAttackPatternDef.h engine/CCombatManager.h engine/CGameDefinitionManager.h engine/CThingCreatureBase.h engine/CWorld.h
+006ed9e0	-	CCombatManager CTCStealth CThingCreatureBase	-	-
+00b2a010	-	CCharString CEngine CEngineComponent CEnginePrimitiveRenderer CEnginePrimitiveRendererBody	-	-

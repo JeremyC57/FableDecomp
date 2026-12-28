@@ -45,4 +45,5 @@ OPEN='''- **0x005359A0 still holds a strong helper that Fable.exe does not have*
 - The tests of 0x0047A9F0, 0x006ED510, 0x006ED9E0, 0x0053848F and 0x005384DD run a copy of the text, not the object of the row.
 - 0x00535950 calls clear by its right name but has a made-up name itself, `list_T_00535950`.
 - 0x0047A9F0 still writes pick-any copies of functions that have a strong home; they are the same as at HEAD.
+- 0x0054BBB0, slot 150 of the class table of CSlider, has the name `?GetValueFromProfile@CSlider@@QAEXXZ` in its own row. The table has `?GetValueFromProfile@CSlider@NUISystem@@MAEXXZ`, here and at HEAD. The row is not in the kit.
 - The twenty AddEngineComponent rows on the shared headers (0x00B29930 to 0x00B2A980).'''

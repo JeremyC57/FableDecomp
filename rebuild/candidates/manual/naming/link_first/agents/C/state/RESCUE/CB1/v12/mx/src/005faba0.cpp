@@ -1,6 +1,31 @@
-// CTCInventoryMap::IsThingAsPosBeingDrawn(const C3DVector&) const -- draft
+// CTCInventoryMap::IsThingAsPosBeingDrawn(const C3DVector& pos) const -- false when one of the four flags of the split mini maps leaves the position out
+// Retail: Fable.exe (TLC, VC7.1) @ 0x005FABA0, 118 bytes, thiscall, `ret 4`.
 // Leaf: ?IsThingAsPosBeingDrawn@CTCInventoryMap@@IBE_NABVC3DVector@@@Z
+// Name: Ego_r.pdb and FableWin.pdb (protected; the only member of CTCInventoryMap with this signature).
+// Shape: four `if (flag && compare) return false;`; the limits are Z 51 (0x01253D40) and Y 4740 (0x01257088).
+// Unit: this file holds the text of four functions of tc_inventory_map.cpp (lines of FableWin.pdb): 0x005FABA0 (4436 to 4455), 0x005FBAA0 (2685 to 2735),
+//   0x005FE840 (3257 to 3428) and 0x00603000 (2739 to 3253). The other three rows include it. 0x005FE840 and 0x00603000 equal Fable.exe only when the body of
+//   0x005FBAA0 stands before them: VC7.1 then knows that the C2DVector it gets by reference does not escape, and keeps each marker's position in esi and edi across
+//   AddChild (0x005FEC62 to 0x005FEC8E, 0x00603AE8 to 0x00603B51). With it only declared they have 2395 and 9665 bytes for 2379 and 9571.
+// Inline-budget: forced are CCharString::operator< (FABLE_RETAIL_CCHARSTRING_FORCEINLINE_LESS: 0x0042AAB3 calls 0x00429950 itself, at 0x0042AAD4) and the colour's copy
+//   constructor with Initialise (FABLE_RETAIL_CRGBCOLOUR_ORIGINAL_COPY_FORCEINLINE_PASS26: CUIState's copy constructor 0x00429E29 has no call); both change only those two
+//   copies. noinline are _M_find<CCharString> 0x0042B467 (0x0042BEF2 calls it at 0x0042BEF6), __uninitialized_copy 0x00613DD0 and __uninitialized_fill_n 0x00613E30
+//   (0x006182F0 calls them at 0x00618357, 0x006183C8 and 0x006183AC) and __find (FABLE_RETAIL_STLP_FIND_NOINLINE_BODY, in 0x00603000).
+// Copies: stlport/fable_ui_size_copies.h gives the shared UI templates their size-built form; it must stand before engine/NUISystem_CSprite.h, elsewhere two loads at
+//   0x00603C23 change places. The copy of CCountedPointer<CComponent>::Reset stays the speed-built one: with a size-built Reset 0x00603000 does not equal Fable.exe.
+#define FABLE_STLP_OUTOFLINE_UNINIT_COPY
+#define FABLE_STLP_OUTOFLINE_UNINIT_FILL_N
+#define FABLE_RETAIL_STLP_LESS_CCHARSTRING_SIZE_BODY
+#define FABLE_RETAIL_STLP_RB_GLOBAL_INCREMENT_SIZE_BODY_PASS27
+#define FABLE_RETAIL_CCHARSTRING_FORCEINLINE_LESS
+#define FABLE_RETAIL_CCHARSTRING_LESS_INLINE
+#define FABLE_RETAIL_STLP_CUISTATE_MAP_OWNERS_PASS28
+#define FABLE_RETAIL_STLP_TREE_BOUNDS_OUTOFLINE
+#define FABLE_RETAIL_CRGBCOLOUR_ORIGINAL_COPY_FORCEINLINE_PASS26
+#define FABLE_RETAIL_CRGBCOLOUR_ORIGINAL_COMPLETE_DECLARATIONS_PASS22
 #define FABLE_RETAIL_CCOUNTEDPOINTER_RELEASEDATA
+// Listed debt, as in 0x00603000 before: ~CSubDefClassBase is user-declared here (engine/CSubDefClassBase.h; both PDBs mark it compiler-generated). With the
+// implicit one VC7.1 changes the order of two loads in 0x00603000.
 #define FABLE_RETAIL_CSUBDEFCLASSBASE_DECLARED_DTOR
 #define FABLE_RETAIL_DEF_CLASS_BASE
 #define FABLE_RETAIL_CDEFPOINTER_RELEASE_SELFDELETING_POINTEE
@@ -180,6 +205,7 @@
 #include "engine/NUISystem_CViewport.h"
 #include "engine/NUISystem_CZoomingComponent.h"
 #include "engine/NUISystem_CComponentContainer.h"
+#include "stlport/fable_ui_size_copies.h"
 #include "engine/NUISystem_CSprite.h"
 #include "engine/CText.h"
 #include "engine/CQuestCardDef.h"
@@ -214,23 +240,20 @@
 #include "engine/CGraphicDataBank.h"
 #include "engine/ThingAlive.h"
 using namespace NUISystem;
-extern const float g_mapEdgeZ;                     // 0x01253D40
-extern const float g_mapEdgeY;                     // 0x01257088
+// 0x005FABA0
 bool CTCInventoryMap::IsThingAsPosBeingDrawn(const C3DVector& pos) const
 {
-    if (MiniMapIsPrisonCourtyard1 && pos.Z > g_mapEdgeZ)
+    if (MiniMapIsPrisonCourtyard1 && pos.Z > 51.0f)
         return false;
-    if (MiniMapIsPrisonCourtyard2 && pos.Z <= g_mapEdgeZ)
+    if (MiniMapIsPrisonCourtyard2 && pos.Z <= 51.0f)
         return false;
-    if (MiniMapIsHeadsmansHillNorth && pos.Y <= g_mapEdgeY)
+    if (MiniMapIsHeadsmansHillNorth && pos.Y <= 4740.0f)
         return false;
-    if (MiniMapIsHeadsmansHillSouth && pos.Y > g_mapEdgeY)
+    if (MiniMapIsHeadsmansHillSouth && pos.Y > 4740.0f)
         return false;
     return true;
 }
-// Same-TU body (retail 0x005FBAA0, compiled before this row; landed text rebuild/src/compiled/00/5f/CTCInventoryMap_GetRelativePosOnMiniMap_005fbaa0.cpp
-// verbatim): VC7.1 then knows the C2DVector out-parameter does not escape and keeps each marker position in esi/edi across
-// AddChild (retail 0x00603AE8..0x00603B51).
+// 0x005FBAA0; the notes stand in the row's own file, as those of the two below.
 void CTCInventoryMap::GetRelativePosOnMiniMap(CRegion& region, const C3DVector& position, C2DVector& relative) const
 {
     std::vector<long> maps = region.GetMaps();
@@ -273,7 +296,7 @@ void CTCInventoryMap::GetRelativePosOnMiniMap(CRegion& region, const C3DVector& 
     relative.Y += region.GetMiniMapOffset().Y * region.GetMiniMapScale();
 }
 #define for if (0) {} else for
-
+// 0x005FE840
 void CTCInventoryMap::ConstructRegionExitMarkers(NUISystem::CComponent* pmini_map, CRegion& region)
 {
     const CWorld& world = CMainGameComponent::Get()->PeekWorld();
@@ -419,6 +442,7 @@ void CTCInventoryMap::ConstructRegionExitMarkers(NUISystem::CComponent* pmini_ma
     }
 }
 #undef for
+// 0x00603000
 void CTCInventoryMap::CreateMiniMapMarkers(NUISystem::CComponent* parent, CRegion& region)
 {
     NUISystem::CManager* manager = NUISystem::CManager::GetInstance();
@@ -486,7 +510,7 @@ void CTCInventoryMap::CreateMiniMapMarkers(NUISystem::CComponent* parent, CRegio
         GetRelativePosOnMiniMap(region, hero->GetPos(), heroPosition);
         marker->GetStates()[0].Position = heroPosition;
         CTCPhysicsBase* physics = hero->GetPhysicsTC();
-        // FITTED: AddChild in both arms (one cross-jumped AddChild in the bytes, 0x00603552; see line 2).
+        // FITTED: AddChild in both arms (one cross-jumped AddChild in the bytes, 0x00603552; see the row's own file).
         if (physics) {
             heroMarker->SetAngle(1.0f - physics->GetFacingAngleXY());
             parent->AddChild(marker);
@@ -650,7 +674,7 @@ void CTCInventoryMap::CreateMiniMapMarkers(NUISystem::CComponent* parent, CRegio
             miniMapMarker.Region = PeekWorld().PeekWorldMap().GetRegionNumberFromName(region.GetName());
             miniMapMarker.UIDefName = CCharString("UI_DEMON_DOOR_MARKER");
             const long length = miniMapMarker.UIDefName.GetLength();
-                miniMapMarker.DefNameLength = length;
+            miniMapMarker.DefNameLength = length;
             miniMapMarker.GraphicIndex = 0;
             MiniMapMarkers.push_back(miniMapMarker);
         }
@@ -727,7 +751,7 @@ void CTCInventoryMap::CreateMiniMapMarkers(NUISystem::CComponent* parent, CRegio
             miniMapMarker.Region = PeekWorld().PeekWorldMap().GetRegionNumberFromName(region.GetName());
             miniMapMarker.UIDefName = CCharString("UI_HENCHMAN_MARKER");
             const long length = miniMapMarker.UIDefName.GetLength();
-                miniMapMarker.DefNameLength = length;
+            miniMapMarker.DefNameLength = length;
             miniMapMarker.GraphicIndex = 0;
             MiniMapMarkers.push_back(miniMapMarker);
         }

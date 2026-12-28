@@ -50,6 +50,10 @@ public:
     // 0x00820F80. Declaration only: no layout change.
     void RegisterScriptedMapBrush(long map, const class CScriptedMapBrush& brush);   // 0x004FF900
 #endif
+#ifdef FABLE_RETAIL_CWORLDMAP_APPLYSCRIPTEDMAPBRUSH
+    // Opt-in (rows 0x004FE510, 0x0088F480): ?ApplyScriptedMapBrush@CWorldMap@@QAEXABVCCharString@@_N@Z in Ego_r.pdb and FableWin.pdb. Declaration only.
+    void ApplyScriptedMapBrush(const CCharString& name, bool use_script_time);     // 0x004FE510
+#endif
 #ifdef FABLE_RETAIL_CWORLDMAP_DEREGISTERSCRIPTEDMAPBRUSH
     // Opt-in (row 0x00820E20): ?DeregisterScriptedMapBrush@CWorldMap@@QAEXABVCScriptedMapBrush@@@Z in Ego_r.pdb, Ego_d.pdb and FableWin.pdb.
     void DeregisterScriptedMapBrush(const class CScriptedMapBrush& brush);         // 0x004FE5B0
