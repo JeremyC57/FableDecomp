@@ -22,14 +22,6 @@ GATE2 OK
 004db9c8.obj ??_7CObjectAugmentationsDef@@6B@ retail 01243974 slots 25 OK notes 0
   0 OK 004ecae1 ??_ECObjectAugmentationsDef@@UAEPAXI@Z ??_G bytes EQ (28)
 GATE2 OK
-## 004dbaaf obj_old
-GATE2 OK
-## 004dbaaf obj
-004dbaaf.obj ??_7CDefPointeeBase@@6B@ retail 01230ba0 slots 10 OK notes 0
-  0 OK 0042d9a0 ??_ECDefPointeeBase@@UAEPAXI@Z ??_G bytes EQ (36)
-004dbaaf.obj ??_7CShopDef@@6B@ retail 01241f9c slots 25 OK notes 0
-  0 OK 004e26d5 ??_ECShopDef@@UAEPAXI@Z ??_G bytes EQ (28)
-GATE2 OK
 ## 004ebc16 obj_old
 GATE2 OK
 ## 004ebc16 obj
@@ -113,6 +105,14 @@ GATE2 OK
 ## 004fa087 obj_old
 GATE2 OK
 ## 004fa087 obj
+GATE2 OK
+## 004fa0a9 obj_old
+004fa0a9.obj ??_7CCardDef@@6B@ retail 01243a44 slots 25 BAD notes 1
+  0 BAD 004ec0d4 ??_ECCardDef@@UAEPAXI@Z NOTE ??_G bytes NEQ vs the retail slot (31; NOTE for template helpers only, BAD otherwise; ruling 9 allows ??_G names; the copy is pk_all's to judge)
+GATE2 BAD
+## 004fa0a9 obj
+004fa0a9.obj ??_7CCardDef@@6B@ retail 01243a44 slots 25 OK notes 0
+  0 OK 004ec0d4 ??_ECCardDef@@UAEPAXI@Z ??_G bytes EQ (28)
 GATE2 OK
 ## 004fa1f0 obj_old
 GATE2 OK

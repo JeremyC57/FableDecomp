@@ -1,0 +1,13 @@
+address	family	kind	side	route	target_spelling	owner_rows	flags
+004ac030	C_TALKLEAF_1	self	self	hand_port	??0?$list@PAVCThing@@V?$allocator@PAVCThing@@@std@@@std@@QAE@ABV?$allocator@PAVCThing@@@1@@Z	004ac030	
+00518dc0	C_TALKLEAF_1	self	self	hand_port	??R?$CThingFilter_HasTCOfLeafType@VCTCActionUseScriptedHook@@@@QBE_NAAVCThing@@@Z	00518dc0	
+005fe840	C_TALKLEAF_1	self	self	hand_port	?ConstructRegionExitMarkers@CTCInventoryMap@@AAEXPAVCComponent@NUISystem@@AAVCRegion@@@Z	005fe840	
+0068dd00	C_TALKLEAF_1	self	self	hand_port	?ProcessInput@CInputProcessUseEnvironment@@UAEXABVCInputEvent@@AAVCProcessedInput@@@Z	0068dd00	
+007032f0	C_TALKLEAF_1	self	self	hand_port	?OnCreate@CThingObject@@MAE_NXZ	007032f0	
+00713290	C_TALKLEAF_1	self	self	hand_port	?GetText@CActionTalkBase@NTCScriptedControl@@IBE?AVCWideString@@XZ	00713290	
+007132c0	C_TALKLEAF_1	self	self	hand_port	?DisplayText@CActionTalkToThing@NTCScriptedControl@@MAEXXZ	007132c0	
+00714f60	C_TALKLEAF_1	self	self	hand_port	?DisplayText@CActionOverheadTalkToThing@NTCScriptedControl@@MAEXXZ	00714f60	
+00717450	C_TALKLEAF_1	self	self	hand_port	?Update@CActionOverheadTalkToThing@NTCScriptedControl@@UAEXXZ	00717450	
+00802e00	C_TALKLEAF_1	self	self	hand_port	?SetPTargetedThing@CTCTargetingPlayer@@UAEXPAVCThing@@@Z	00802e00	
+0082afa0	C_TALKLEAF_1	self	self	hand_port	?InitialiseRegionExitMarkers@CMiniMapDisplay@@IAEXXZ	0082afa0	
+0099b720	C_TALKLEAF_1	binder	binder	hand_port	??0CWideString@@QAE@ABV0@@Z	00713290	
