@@ -1,0 +1,10 @@
+// std::__uninitialized_copy(NEnvironmentInternal::CBlendedEnvironmentTheme* first, NEnvironmentInternal::CBlendedEnvironmentTheme* last, NEnvironmentInternal::CBlendedEnvironmentTheme* result, std::__false_type const&) -- STLport 4.6 _uninitialized.h: copy-construct [first, last) into raw storage at result (placement new per element), return the end
+// Leaf: ??$__uninitialized_copy@PAVCBlendedEnvironmentTheme@NEnvironmentInternal@@PAV12@@std@@YIPAVCBlendedEnvironmentTheme@NEnvironmentInternal@@PAV12@00ABU__false_type@0@@Z
+// Flags: /Gr
+// Retail: Fable.exe (TLC, VC7.1) @ 0x00889700, 52 bytes, /Gr `__fastcall` TU (first argument ecx, second edx, the rest on the stack), `ret 8`.
+// Identity: caller 00889cb0 std::vector<NEnvironmentInternal::CBlendedEnvironmentTheme, std::allocator<NEnvironmentInternal::CBlendedEnvironmentTheme>>::reserve; caller 0088a180 std::vector<NEnvironmentInternal::CBlendedEnvironmentTheme, std::allocator<NEnvironmentInternal::CBlendedEnvironmentTheme>>::_M_fill_insert; caller 0088a180 std::vector<NEnvironmentInternal::CBlendedEnvironmentTheme, std::allocator<NEnvironmentInternal::CBlendedEnvironmentTheme>>::_M_fill_insert; binder ??$__uninitialized_copy@PAVCBlendedEnvironmentTheme@NEnvironmentInternal@@PAV12@@std@@YIPAVCBlendedEnvironmentTheme@NEnvironmentInternal@@PAV12@00ABU__false_type@0@@Z
+// Body: the STLport 4.6 template from the shared model rebuild/include/stlport/fable_containers.h, explicitly instantiated over NEnvironmentInternal::CBlendedEnvironmentTheme.
+#define FABLE_RETAIL_CBLENDEDENVIRONMENTTHEME_COPY_CTOR_DECL   // 0x008894A0: called
+#include "stlport/fable_containers.h"
+#include "engine/CBlendedEnvironmentTheme.h"
+template NEnvironmentInternal::CBlendedEnvironmentTheme* std::__uninitialized_copy<NEnvironmentInternal::CBlendedEnvironmentTheme*,NEnvironmentInternal::CBlendedEnvironmentTheme* >(NEnvironmentInternal::CBlendedEnvironmentTheme*, NEnvironmentInternal::CBlendedEnvironmentTheme*, NEnvironmentInternal::CBlendedEnvironmentTheme*, std::__false_type const&);
