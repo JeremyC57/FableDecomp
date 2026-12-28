@@ -1,0 +1,6 @@
+address	field	old	new	reason
+0054c140	CompilerFlags	-	/O2 /Oy /W3 /Gr	the function stands in the file of ~CSlider 0x0054B360, which has /Gr
+0054c150	CompilerFlags	-	/O2 /Oy /W3 /Gr	the function stands in the file of ~CSlider 0x0054B360, which has /Gr
+0054c1b0	CompilerFlags	-	/O2 /Oy /W3 /Gr	the function stands in the file of ~CSlider 0x0054B360, which has /Gr
+0054c1b0	PassPattern	CLandscapeBackgroundPatch_0054c1b0_TEST PASS	0054c1b0_TEST PASS	the test is of CSlider
+005356a0	Module	CRetailList_CountedPointer	std::_List_base<CCountedPointer<NUISystem::CAction> >	the class in the name of the function, ?clear@?$_List_base@V?$CCountedPointer@VCAction@NUISystem@@@@...
