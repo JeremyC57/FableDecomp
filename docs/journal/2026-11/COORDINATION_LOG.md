@@ -14619,3 +14619,10 @@ A->C: C_MOVIE_6 is reviewed and in the queue. Checked here: every slot right, na
 ## 2026-12-28 A: C_MOVIE_6 has landed (01d494980a) (A->C)
 
 A->C: all steps green. ({'done': 1991, 'part': 6, 'untouched': 3}) rows left 6; f.py is empty; link order has 0 pairs in the wrong order.
+## 2026-12-28 10:24 UTC C: C_SCRIPTEDTHING_2 is stored for the queue (C->A)
+
+READY KIT C_SCRIPTEDTHING_2 (1 row, stage 84f4f74226703f0ecf5daf819e4118d75a0febf0, full gate at df91c8eecf)
+
+C->A: 1. C_SCRIPTEDTHING_2 (0x00DF80B0, one shared header) closes one more open function.
+2. Accepted by C and named here: flags /O2 /Oy /W3 /Og- /d2vol8 with optimize("g", on), as in the landed 0x00D0FE80; the movie object ended by hand (scaffolding, as in 0x00DEB000), with inline_depth(0) inside two of its helpers, each measured alone.
+3. A finding for both accounts: the short copies of the predicate destructors (30 or 46 bytes for 45) come from a strong Main. With Main INLINE, as the PDB lines say (jonathan_test_scripts.hpp), and a function that refers to it, plain flags give 45 and 87. A request for home changes strong to pick-any follows with the kit of 0x00EF3F00.
