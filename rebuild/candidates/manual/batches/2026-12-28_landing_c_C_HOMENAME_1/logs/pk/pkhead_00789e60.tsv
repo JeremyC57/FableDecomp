@@ -1,0 +1,6 @@
+# leaf ?IsAbleToUseRangedWeapon@CTCHeroRangedAttacksMethods@@QAE_NXZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	4	-	n	n	?GetOwner@CTCHeroRangedAttacksMethods@@QBEPAVCThing@@XZ
+NOADDR	NOADDR	-	-	pickany	86	-	n	n	??$GetInterface@UCTCRangedBlocker@@@CThing@@QBE_NPAPAUCTCRangedBlocker@@J@Z
+NOADDR	NOADDR	-	-	pickany	86	-	n	n	??$GetInterface@VCTCCarrying@@@CThing@@QBE_NPAPAVCTCCarrying@@J@Z
+NOADDR	NOADDR	-	-	pickany	86	-	n	n	??$GetInterface@VCTCWeapon@@@CThing@@QBE_NPAPAVCTCWeapon@@J@Z
+NOADDR	NOADDR	-	-	pickany	86	-	n	n	??$GetInterface@UCTCModeOwner@@@CThing@@QBE_NPAPAUCTCModeOwner@@J@Z

@@ -1,39 +1,20 @@
+// Behaviour test for 0x00A3AB90: CCompressorZlib::SetStreamInput(source, size) -- the input of the zlib stream, and no output
+// Next and available bytes on both sides; the rest of the compressor stays.
 #include <stdio.h>
+#include <stdlib.h>
 #include <string.h>
-
-class CCompressorZlib { public:
-    char pad[0x1c];
-    void* streamInput;   // +0x1c
-    unsigned long size;  // +0x20
-    int field24;         // +0x24
-    int field28;         // +0x28
-    int field2c;         // +0x2c
-    void SetStreamInput(void* input, unsigned long size);
-};
-
-void CCompressorZlib::SetStreamInput(void* input, unsigned long sz)
-{
-    this->streamInput = input;
-    this->field28 = 0;
-    this->size = sz;
-    this->field2c = 0;
-}
-
+static int g_fails;
+#define CHECK(c) do { if (!(c)) { ++g_fails; printf("line %d: %s\n", __LINE__, #c); } } while (0)
+template<class T> static T& At(void* object, int offset) { return *(T*)((char*)object + offset); }
+extern "C" void __fastcall Function(void* compressor, void* edx, const void* source, unsigned long size);
+#pragma comment(linker, "/alternatename:@Function@16=?SetStreamInput@CCompressorZlib@@QAEXPBXK@Z")
 int main()
 {
-    CCompressorZlib c;
-    memset(&c, 0xAB, sizeof(c));
-    char buf[16];
-    c.SetStreamInput(buf, 12345u);
-
-    int ok = 1;
-    if (c.streamInput != (void*)buf) ok = 0;
-    if (c.size != 12345u) ok = 0;
-    if (c.field28 != 0) ok = 0;
-    if (c.field2c != 0) ok = 0;
-    if (c.field24 != (int)0xABABABAB) ok = 0; // untouched
-
-    if (ok) printf("SETSTREAMINPUT_OK\n");
-    else printf("FAIL\n");
-    return ok ? 0 : 1;
+    char compressor[0x60], want[sizeof compressor], source[4];
+    for (int fill = 0; fill < 256; fill += 51) for (int k = 0; k < 2; ++k) {
+        memset(compressor, fill, sizeof compressor); memset(want, fill, sizeof want); Function(compressor, 0, k ? source : 0, 12345u << k);
+        At<const void*>(want, 0x1C) = k ? source : 0; At<unsigned long>(want, 0x20) = 12345u << k; At<long>(want, 0x28) = 0; At<long>(want, 0x2C) = 0; CHECK(!memcmp(want, compressor, sizeof want));
+    }
+    printf(g_fails ? "00a3ab90_TEST FAIL\n" : "SETSTREAMINPUT_OK\n");
+    return g_fails ? 1 : 0;
 }

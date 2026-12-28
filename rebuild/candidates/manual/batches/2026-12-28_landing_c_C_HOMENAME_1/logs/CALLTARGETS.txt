@@ -1,0 +1,3 @@
+stand-in 008f8440 -> 0040f390 ?erase@?$vector@DV?$allocator@D@std@@@std@@QAEPADPAD0@Z | home self ?Buffer_RellocateAndUpdateWritePointer@@YIPAXPAUBufferRelocateOverlay@
+stand-in 00b2fc50 -> 00988350 ?SetViewTransform@CShaderRenderManager@@QAEXABVCMatrix3x4@@@Z | home self ?CShaderRenderManager_SetViewTransform@@YIXPAVCShaderRenderManager@@HP
+CALLTARGETS C_HOMENAME_1: 146 references, 0 BAD, 0 BAD VALUE, 2 stand-in, 0 names without home or binding, 0 rows not read, 0 reviewed, 0 funclet rows left out

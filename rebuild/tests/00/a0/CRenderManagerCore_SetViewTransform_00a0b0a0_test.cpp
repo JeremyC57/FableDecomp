@@ -1,37 +1,23 @@
-// Behaviour test for 0x00A0B0A0: SetViewTransform loads a 3x4 matrix as D3DTS_VIEW (2)
-#include <cstdio>
-#include <cstring>
-static int g_fail = 0;
-#define CHECK(c) do { if (!(c)) { g_fail = 1; std::printf("check failed line %%d\n", __LINE__); } } while (0)
-struct D3DM { float m[16]; };
-struct M34 { float v[12]; };
-static void SetD3DMatrix(D3DM& d, const float* s16) { for (int i = 0; i < 16; ++i) d.m[i] = s16[i]; }
-static void From34(D3DM& d, const M34& s)
-{
-    float t[16] = { s.v[0], s.v[1], s.v[2], 0.0f, s.v[3], s.v[4], s.v[5], 0.0f,
-                    s.v[6], s.v[7], s.v[8], 0.0f, s.v[9], s.v[10], s.v[11], 1.0f };
-    SetD3DMatrix(d, t);
-}
-struct Dev { long state; D3DM got; int calls; Dev() : state(-1), calls(0) {} void SetTransform(long s, const D3DM* m) { state = s; got = *m; ++calls; } };
-static M34 Sample() { M34 s; for (int i = 0; i < 12; ++i) s.v[i] = (float)(i + 1); return s; }
-static void CheckM(const Dev& d)
-{
-    CHECK(d.calls == 1);
-    CHECK(d.got.m[0] == 1.0f && d.got.m[2] == 3.0f && d.got.m[3] == 0.0f && d.got.m[4] == 4.0f && d.got.m[7] == 0.0f);
-    CHECK(d.got.m[10] == 9.0f && d.got.m[11] == 0.0f && d.got.m[12] == 10.0f && d.got.m[14] == 12.0f && d.got.m[15] == 1.0f);
-}
-static void Run()
-{
-    Dev d; D3DM m; From34(m, Sample());
-    d.SetTransform(2, &m);
-    CHECK(d.state == 2);
-    CheckM(d);
-}
-
+// Behaviour test for 0x00A0B0A0: CRenderManagerCore::SetViewTransform(matrix) -- gives the device the 3 by 4 matrix as a 4 by 4 one
+// The fourth column is 0, 0, 0, 1; the device gets it as the view transform (2).
+#include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
+static int g_fails;
+#define CHECK(c) do { if (!(c)) { ++g_fails; printf("line %d: %s\n", __LINE__, #c); } } while (0)
+template<class T> static T& At(void* object, int offset) { return *(T*)((char*)object + offset); }
+extern "C" void __fastcall Function(void* manager, void* edx, const float* matrix);
+#pragma comment(linker, "/alternatename:@Function@12=?SetViewTransform@CRenderManagerCore@@QAEXABVCMatrix3x4@@@Z")
+static char g_manager[0x3D00]; static void* g_deviceTable[60]; static void* g_device[1]; static float g_got[16]; static int g_calls;
+static long __stdcall SetTransform(void* device, long state, const float* matrix) { ++g_calls; CHECK(device == g_device && state == 2); memcpy(g_got, matrix, sizeof g_got); return 0; }
+static void __stdcall Wrong(void*) { CHECK(false); }
 int main()
 {
-    Run();
-    if (g_fail) { std::printf("00a0b0a0_TEST FAIL\n"); return 1; }
-    std::printf("00a0b0a0_TEST PASS\n");
-    return 0;
+    for (int i = 0; i < 60; ++i) g_deviceTable[i] = (void*)Wrong; g_deviceTable[0xB0 / 4] = (void*)SetTransform; g_device[0] = g_deviceTable; At<void*>(g_manager, 0x3CF0) = g_device;
+    for (int seed = 0; seed < 20; ++seed) {
+        float matrix[12], want[16]; for (int i = 0; i < 12; ++i) matrix[i] = (i + 1) * 1.25f - seed * 3; for (int row = 0; row < 4; ++row) { for (int k = 0; k < 3; ++k) want[row * 4 + k] = matrix[row * 3 + k]; want[row * 4 + 3] = row == 3 ? 1.0f : 0.0f; }
+        g_calls = 0; memset(g_got, 0x5A, sizeof g_got); Function(g_manager, 0, matrix); CHECK(g_calls == 1 && !memcmp(want, g_got, sizeof want));
+    }
+    printf(g_fails ? "00a0b0a0_TEST FAIL\n" : "00a0b0a0_TEST PASS\n");
+    return g_fails ? 1 : 0;
 }

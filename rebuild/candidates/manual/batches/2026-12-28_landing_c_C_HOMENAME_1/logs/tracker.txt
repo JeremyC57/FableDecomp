@@ -1,0 +1,39 @@
+moves 36 expected 36
+
+MOVE	00453815	split_fixable	->	agree_pdb	1	??4CCarrySlotDef@@QAEAAV0@ABV0@@Z
+MOVE	00453c20	split_fixable	->	agree_pdb	1	??4CContextSensitiveItemDef@@QAEAAV0@ABV0@@Z
+MOVE	0048da30	split_fixable	->	agree_pdb	1	?IsOpen@CFadeInFadeOutBase@@QBE_NXZ
+MOVE	004dffc3	split_fixable	->	agree_pdb	1	??4CBedDef@@QAEAAV0@ABV0@@Z
+MOVE	004e05ad	split_fixable	->	agree_pdb	1	??4CExplodingObjectDef@@QAEAAV0@ABV0@@Z
+MOVE	004e066c	split_fixable	->	agree_pdb	1	??4COpinionOfHeroDef@@QAEAAV0@ABV0@@Z
+MOVE	004e0f52	split_fixable	->	agree_pdb	1	??4CThingDrainLifeShotDef@@QAEAAV0@ABV0@@Z
+MOVE	004e1a26	split_fixable	->	agree_pdb	1	??4CLightningOrbDef@@QAEAAV0@ABV0@@Z
+MOVE	005b4771	split_fixable	->	agree_pdb	1	?AddClothingMenuEntry@CTCInventoryClothing@@QAEXW4EClothingSuitPart@@PAVCComponent@NUISystem@@@Z
+MOVE	005bba5b	split_fixable	->	agree_pdb	1	?push_back@?$vector@U?$pair@W4EClothingSuitPart@@PAVCComponent@NUISystem@@@std@@V?$allocator@U?$pair@W4EClothingSuitPart@@PAVCComponent@NUISystem@@@std@@@2@@std@@QAEXABU?$pair@W4EClothingSuitPart@@PAVCComponent@NUISystem@@@2@@Z
+MOVE	00693b30	split_fixable	->	agree_pdb	1	??0CCreatureActionBase@@QAE@AAVCThingCreatureBase@@MMABVCAnimationEntry@@ABVCSoundPair@@JJ@Z
+MOVE	00696560	split_fixable	->	agree_pdb	1	?DeleteData@?$CCountedPointer@VCAnimationEntry@@@@SIXPAX@Z
+MOVE	00696830	split_fixable	->	agree_pdb	1	?Reset@?$CCountedPointer@VCAnimationEntry@@@@QAEXPAVCAnimationEntry@@@Z
+MOVE	006d6810	split_fixable	->	agree_pdb	1	?ModifyTrainableStatLevel@CTCHeroExperience@@QAEXW4EHeroTrainableStatType@@J@Z
+MOVE	00787c1b	split_fixable	->	agree_pdb	1	?IsOpen@CTCTrapBase@@QBE_NXZ
+MOVE	00789e60	split_fixable	->	agree_pdb	1	?IsAbleToUseRangedWeapon@CTCHeroRangedAttacks@@ABE_NXZ
+MOVE	00798d90	split_fixable	->	agree_pdb	1	?AddNewCustomer@CTCShopKeeper@@QAEXV?$CIntelligentPointer@VCThingCreatureBase@@@@@Z
+MOVE	007c3070	split_fixable	->	agree_pdb	1	?GetSoulEffect@CTCDrainLife@@QBEJXZ
+MOVE	008f82e0	split_fixable	->	agree_pdb	1	?IsWriteable@LSocket@LHNetworkLib@@AAE_NJ@Z
+MOVE	008f8440	split_fixable	->	agree_pdb	1	?TryToSendDataFromQueue@LSocket@LHNetworkLib@@AAE_NXZ
+MOVE	0098ebc0	split_fixable	->	agree_pdb	1	?OnFinishObject@CThreadedFileManager@@AAEXPAVCFileObject@1@@Z
+MOVE	00990d60	split_unknown	->	agree_std	1	?erase@?$_Rb_tree@KU?$pair@$$CBKPAVCFileObject@CThreadedFileManager@@@std@@U?$_Select1st@U?$pair@$$CBKPAVCFileObject@CThreadedFileManager@@@std@@@2@U?$less@K@2@V?$allocator@U?$pair@$$CBKPAVCFileObject@CThreadedFileManager@@@std@@@2@@std@@QAEIABK@Z
+MOVE	009baa10	split_fixable	->	agree_pdb	1	?Init@CPersistContext@@QAEXAAVCCharString@@PBVCDefinitionManager@@@Z
+MOVE	009c7d90	split_fixable	->	agree_pdb	1	?Sizeof@CTextEntry@NGameText@@QBEKXZ
+MOVE	00a0ab50	split_fixable	->	agree_pdb	1	?DrawCurrentBuffersAsIndexedTris@CRenderManagerCore@@QAEXPAPBVCTexture@@KKKKK@Z
+MOVE	00a0b0a0	split_fixable	->	agree_pdb	1	?SetViewTransform@CRenderManagerCore@@QAEXABVCMatrix3x4@@@Z
+MOVE	00a0d4f0	split_fixable	->	agree_pdb	1	?AddInputProcess@CInputProcessManager@@IAEXAAVCAInputProcess@@@Z
+MOVE	00a14e80	split_fixable	->	agree_pdb	1	?IsNavigationMapLoaded@CNavigatorManager@@QBE_NJ@Z
+MOVE	00a24a70	split_fixable	->	agree_pdb	1	?PeekPhysicsMesh@C3DMeshInfo@@QBEPBVCPhysicsMeshInfo@@XZ
+MOVE	00a3ab90	split_fixable	->	agree_pdb	1	?SetStreamInput@CCompressorZlib@@QAEXPBXK@Z
+MOVE	00a3add0	split_fixable	->	agree_pdb	1	?InternalCompress@CCompressorZlib@@QAEKPBXKAAV?$CArray@E@@@Z
+MOVE	00a66b10	split_fixable	->	agree_pdb	1	?EmptyEventStore@CMouse@@IAEXXZ
+MOVE	00b2fc50	split_fixable	->	agree_pdb	1	?RefreshD3DTransforms@CEngineCamera@@QAEXXZ
+MOVE	00e50650	split_fixable	->	agree_pdb	1	?GoTalkToBeardyBaldy@CV_BeardyBaldyScript@NScript@@QAEXXZ
+MOVE	00ea4de0	split_fixable	->	agree_pdb	1	?MakeRandomComment@CLostTraderTrader@CV_LostTraderScript@NScript@@AAEXXZ
+MOVE	013ba8b4	split_fixable	->	agree_pdb	1	
+addresses that gain a spelling outside EXPECTED_MOVES: 0

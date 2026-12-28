@@ -2302,7 +2302,7 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 004537e4	Copy	CTCNoiseDef	__thiscall	CBalverineBattleDef *	2	CBalverineBattleDef *,CBalverineBattleDef *	1	yes	accepted						PASS	PASS	MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\45\CTCNoiseDef_CopyCTCNoiseDefUAEXPBVCDefClassBaseZ_004537e4.cpp
 004537e9	operator=	CTCNoiseDef	__thiscall	CBalverineBattleDef *	2	CBalverineBattleDef *,CBalverineBattleDef *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\45\CBalverineBattleDef_operator_004537e9.cpp
 00453810	Copy	CCarrySlotDef	__thiscall	void	2	CCarrySlotDef *,CDefClassBase const *	1	yes	accepted						PASS	PASS	MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\45\CCarrySlotDef_Copy_00453810.cpp
-00453815	operator=	_unattributed	unknown	undefined	0		0	yes	accepted									
+00453815	operator=	CCarrySlotDef	unknown	undefined	0		0	yes	accepted									
 00453842	Copy	CSmashableDef	__thiscall	void	2	CSmashableDef *,CDefClassBase const *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\45\CSmashableDef_Copy_00453842.cpp
 00453867	CDegradableDef	CDegradableDef	__thiscall	undefined	1	CAIStateGroup_WhisperPotionCombat *	0	yes	accepted									
 00453884	GetSizeofClass	CDegradableDef	__thiscall	ulong	1	CDegradableDef *	1	yes	accepted						PASS	PASS	MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\45\CDegradableDef_GetSizeofClass_00453884.cpp
@@ -2326,7 +2326,7 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 00453be3	Copy	CCoopSpiritDef	__thiscall	void	1	const CDefClassBase *	1	yes	accepted						PASS	PASS	MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\45\CCoopSpiritDef_Copy_00453be3.cpp
 00453be8	operator=	CCoopSpiritDef	__thiscall	CCoopSpiritDef &	1	const CCoopSpiritDef &	1	yes	accepted									
 00453c1b	Copy	CContextSensitiveItemDef	__thiscall	void	2	CContextSensitiveItemDef *,CDefClassBase const *	1	yes	accepted						PASS	PASS	MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\45\CContextSensitiveItemDef_Copy_00453c1b.cpp
-00453c20	operator=	_unattributed	unknown	undefined	0		0	yes	accepted									
+00453c20	operator=	CContextSensitiveItemDef	unknown	undefined	0		0	yes	accepted									
 00453c53	Copy	CBonusItemDef	__thiscall	void	2	CBonusItemDef *,CDefClassBase const *	1	yes	accepted						PASS	PASS	MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\45\CBonusItemDef_Copy_00453c53.cpp
 00453c58	operator=	CBonusItemDef	unknown	undefined	0		0	yes	accepted									
 00453ce5	Copy	CHeroTitleDef	__thiscall	void	2	CHeroTitleDef *,CDefClassBase const *	1	yes	accepted						PASS	PASS	MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\45\CHeroTitleDef_Copy_00453ce5.cpp
@@ -7273,7 +7273,7 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 004dff9f	GetSizeofClass	CVillageDef	__thiscall	ulong	1	CVillageDef *	1	yes	accepted						PASS	PASS	MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\4d\CVillageDef_GetSizeofClass_004dff9f.cpp
 004dffa5	Copy	CVillageMemberDef	__thiscall	void	2	CVillageMemberDef *,CDefClassBase const *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\4d\CVillageMemberDef_Copy_004dffa5.cpp
 004dffbe	Copy	CBedDef	__thiscall	void	2	CBedDef *,CDefClassBase const *	1	yes	accepted						PASS	PASS	MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\4d\CBedDef_Copy_004dffbe.cpp
-004dffc3	operator=	_unattributed	unknown	undefined	0		0	yes	accepted									
+004dffc3	operator=	CBedDef	unknown	undefined	0		0	yes	accepted									
 004dfff6	Copy	CSmokeGeneratorDef	__thiscall	void	2	CSmokeGeneratorDef *,CDefClassBase const *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\4d\CSmokeGeneratorDef_Copy_004dfff6.cpp
 004e0015	Copy	CCreatureNavigationDef	__thiscall	void	2	CCreatureNavigationDef *,CDefClassBase const *	1	yes	accepted						PASS	PASS	MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\4e\CCreatureNavigationDef_Copy_004e0015.cpp
 004e001a	operator=	_unattributed	unknown	undefined	0		0	yes	accepted									
@@ -7316,12 +7316,12 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 004e0564	Copy	CChestDef	unknown	undefined	0		0	yes	accepted						PASS	PASS	MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\4e\CChestDef_Copy_004e0564.cpp
 004e0569	operator=	CChestDef	unknown	undefined	0		0	yes	accepted									
 004e05a8	Copy	CExplodingObjectDef	__thiscall	void	2	CExplodingObjectDef *,CDefClassBase const *	1	yes	accepted						PASS	PASS	MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\4e\CExplodingObjectDef_Copy_004e05a8.cpp
-004e05ad	operator=	_unattributed	unknown	undefined	0		0	yes	accepted									
+004e05ad	operator=	CExplodingObjectDef	unknown	undefined	0		0	yes	accepted									
 004e05da	Copy	CLookDef	__thiscall	void	2	CLookDef *,CDefClassBase const *	1	yes	accepted						PASS	PASS	MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\4e\CLookDef_Copy_004e05da.cpp
 004e05df	operator=	CLookDef	unknown	undefined	0		0	yes	accepted									
 004e064e	Copy	CEnemyDef	__thiscall	void	2	CEnemyDef *,CDefClassBase const *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\4e\CEnemyDef_Copy_004e064e.cpp
 004e0667	Copy	COpinionOfHeroDef	__thiscall	void	2	COpinionOfHeroDef *,CDefClassBase const *	1	yes	accepted						PASS	PASS	MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\4e\COpinionOfHeroDef_Copy_004e0667.cpp
-004e066c	operator=	_unattributed	unknown	undefined	0		0	yes	accepted									
+004e066c	operator=	COpinionOfHeroDef	unknown	undefined	0		0	yes	accepted									
 004e069f	Copy	CShopItemDef	__thiscall	CShopItemDef *	2	CShopItemDef *,CShopItemDef *	1	yes	accepted									
 004e06c3	CShopDef	CShopDef	__thiscall	undefined	1	CSystemManager *	0	yes	accepted									
 004e0701	GetSizeofClass	CShopDef	__thiscall	ulong	1	CShopDef *	1	yes	accepted						PASS	PASS	MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\4e\CShopDef_GetSizeofClass_004e0701.cpp
@@ -7406,7 +7406,7 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 004e0f1b	Copy	CDrunkennessDef	__thiscall	void	2	CDrunkennessDef *,CDefClassBase const *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\4e\CDrunkennessDef_Copy_004e0f1b.cpp
 004e0f34	Copy	CFireballSpellLevelDef	__thiscall	void	2	CFireballSpellLevelDef *,CDefClassBase const *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\4e\CFireballSpellLevelDef_Copy_004e0f34.cpp
 004e0f4d	Copy	CThingDrainLifeShotDef	__thiscall	void	2	CThingDrainLifeShotDef *,CDefClassBase const *	1	yes	accepted						PASS	PASS	MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\4e\CThingDrainLifeShotDef_Copy_004e0f4d.cpp
-004e0f52	operator=	_unattributed	unknown	undefined	0		0	yes	accepted									
+004e0f52	operator=	CThingDrainLifeShotDef	unknown	undefined	0		0	yes	accepted									
 004e0fb2	`scalar_deleting_destructor'	CTurncoatDef	__thiscall	void *	2	CLandscapeBackgroundPatch *,uint	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\4e\CLandscapeBackgroundPatch_vectordeletingdestructor_004e0fb2.cpp
 004e0fce	~CTurncoatDef	CTurncoatDef	__thiscall	void	1	CTCInventoryItem *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\4e\CTCInventoryItem_OnDie_004e0fce.cpp
 004e0fed	Copy	CGoldDef	__thiscall	void	2	CGoldDef *,CDefClassBase const *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\4e\CGoldDef_Copy_004e0fed.cpp
@@ -7482,7 +7482,7 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 004e19dd	Copy	CFireheartMinigameDef	__thiscall	void	2	CFireheartMinigameDef *,CDefClassBase const *	1	yes	accepted						PASS	PASS	MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\4e\CFireheartMinigameDef_Copy_004e19dd.cpp
 004e19e2	operator=	CFireheartMinigameDef	unknown	undefined	0		0	yes	accepted									
 004e1a21	Copy	CLightningOrbDef	__thiscall	void	2	CLightningOrbDef *,CDefClassBase const *	1	yes	accepted						PASS	PASS	MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\4e\CLightningOrbDef_Copy_004e1a21.cpp
-004e1a26	operator=	_unattributed	unknown	undefined	0		0	yes	accepted									
+004e1a26	operator=	CLightningOrbDef	unknown	undefined	0		0	yes	accepted									
 004e1a59	Copy	CHasNameDef	__thiscall	void	2	CHasNameDef *,CDefClassBase const *	1	yes	accepted						PASS	PASS	MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\4e\CHasNameDef_Copy_004e1a59.cpp
 004e1a5e	operator=	CHasNameDef	unknown	undefined	0		0	yes	accepted									
 004e1aaf	~vector	std::vector<NPlayerTargeting::CTargetPoint>	__thiscall	void	1	CActiveFile *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\4e\CActiveFile_OnReadFinished_004e1aaf.cpp
@@ -15721,7 +15721,7 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 00692e50	GetPActionFromEnum	CCreatureActionBase	__fastcall	CCountedPointer<CCombatActionBase>	3	EActionRegisteredType,CThingCreatureBase *,CThingCreatureBase *	1	yes	accepted									
 00692ec0	HasPrecedingAction	CCreatureActionBase	__thiscall	bool	1	CCreatureActionBase *	1	yes	accepted									
 00692f30	GetPrecedingAction	_global	__thiscall	void	2	CCreatureActionBase *,CCreatureActionBase * *	1	yes	accepted									
-00693030	SetAnimation	_global	__thiscall	void	4	CCreatureActionBase *,CAnimationEntry *,float,float	1	yes	accepted									
+00693030	SetAnimation	CCreatureActionBase	__thiscall	void	4	CCreatureActionBase *,CAnimationEntry *,float,float	1	yes	accepted									
 00693140	GetActionAnimSetList	_global	__fastcall	void	3	vector<CAnimSet*,std::allocator<CAnimSet*>_> *,CThingCreatureBase *,long	1	yes	accepted									
 00693250	GetPActionAnimSet	`anonymous namespace'	__thiscall	bool	2	CEngineInternalPrimitiveRepeatedStaticMesh *,CMatrix3x4 *	1	yes	accepted									
 006932b0	RegisterActionEventTypes	CCreatureActionBase	__fastcall	void	0		1	yes	accepted									
@@ -15788,14 +15788,14 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 006964a0	_Construct<CUnprovenRecord_006963f0, CUnprovenRecord_006963f0>	std	__fastcall	void	3	allocator<CMeshBankManager::CMeshDataBankInfo> *,CMeshDataBankInfo *,CMeshDataBankInfo *	1	yes	accepted									
 006964d0	CCountedPointer_Release_006964d0	_global	__fastcall	void	2	allocator<CCountedPointer<QuadricOptimiserInternals::COptimisedPrimitive>_> *,CCountedPointer<QuadricOptimiserInternals::COptimisedPrimitive> *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\69\DestvalstdallocatorCCountedPointerQuadricOptimiserInternalsCOptimisedPrimitiveCC_COptimisedPrimitive_006964d0.cpp
 00696510	erase	std::_Rb_tree<CUnprovenKey_00696510,CUnprovenValue_00696510,CUnprovenKeyOfValue_00696510,std::less<CUnprovenKey_00696510>,std::allocator<CUnprovenValue_00696510> >	unknown	undefined	0		0	yes	accepted									
-00696560	DeleteData	CCountedPointer<CIVRecord_00696560>	__fastcall	void	2	allocator<std::pair<EAnimComponent,CIVCountedPointer<CAnimComponentBase>_>_> *,pair<EAnimComponent,CIVCountedPointer<CAnimComponentBase>_> *	1	yes	accepted									
+00696560	DeleteData	CCountedPointer<CAnimationEntry>	__fastcall	void	2	allocator<std::pair<EAnimComponent,CIVCountedPointer<CAnimComponentBase>_>_> *,pair<EAnimComponent,CIVCountedPointer<CAnimComponentBase>_> *	1	yes	accepted									
 00696590	_Rb_tree	std::_Rb_tree<CUnprovenKey_00696590,CUnprovenValue_00696590,CUnprovenKeyOfValue_00696590,std::less<CUnprovenKey_00696590>,std::allocator<CUnprovenValue_00696590> >	unknown	undefined	0		0	yes	review-medium									
 006965d0	_Rb_tree	std::_Rb_tree<CUnprovenKey_006965d0,CUnprovenValue_006965d0,CUnprovenKeyOfValue_006965d0,std::less<CUnprovenKey_006965d0>,std::allocator<CUnprovenValue_006965d0> >	unknown	undefined	0		0	yes	review-medium									
 00696680	find	std::_Rb_tree<EActionRegisteredType,std::pair<const EActionRegisteredType,CCountedPointer<CCreatureActionBase> >,...>	unknown	undefined	0		0	yes	accepted									
 006966d0	_Destroy<std::pair<CCharString const, CCountedPointer<NCreatureAction::CActionEventBase>>>	std	__fastcall	void	2	allocator<std::pair<CCharString_const_,CCountedPointer<C3DSkeletalMorphTarget>_>_> *,pair<CCharString_const_,CCountedPointer<C3DSkeletalMorphTarget>_> *	1	yes	accepted									
 00696710	Dtor_CountedPtrAt0x8_00696710	_global	__fastcall	void	2	allocator<std::pair<unsigned_long,CCountedPointer<CFaction>_>_> *,pair<unsigned_long,CCountedPointer<CFaction>_> *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\69\DestvalstdallocatorstdpairunsignedlongCCountedPointerCFactionstd_pairunsignedlongCCountedPointerCFaction_00696710.cpp
 00696790	__destroy_aux<CCountedPointer<NCreatureAction::CActionEventBase>*>	std	__fastcall	void	4	pair<CCharString,CCountedPointer<CEntityScriptBindingBase>_> *,pair<CCharString,CCountedPointer<CEntityScriptBindingBase>_> *,allocator<std::pair<CCharString,CCountedPointer<CEntityScriptBindingBase>_>_> *,_Nonscalar_ptr_iterator_tag	1	yes	accepted									
-00696830	Reset	CCountedPointer_00696560	__thiscall	void	2	CCountedPointer<CIPhysicsFacesSegmentBase_const_> *,CIPhysicsFacesSegmentBase *	1	yes	accepted									
+00696830	Reset	CCountedPointer<CAnimationEntry>	__thiscall	void	2	CCountedPointer<CIPhysicsFacesSegmentBase_const_> *,CIPhysicsFacesSegmentBase *	1	yes	accepted									
 00696900	_M_erase	std::_Rb_tree<CCharString, std::pair<CCharString const, CCountedPointer<NCreatureAction::CActionEventBase>>, std::_Select1st<std::pair<CCharString const, CCountedPointer<NCreatureAction::CActionEventBase>>>, std::less<CCharString>, std::allocator<std::pair<CCharString const, CCountedPointer<NCreatureAction::CActionEventBase>>>>	unknown	undefined	0		0	yes	accepted									
 00696970	_M_erase	std::_Rb_tree<EActionRegisteredType, std::pair<EActionRegisteredType const, CCountedPointer<CCreatureActionBase>>, std::_Select1st<std::pair<EActionRegisteredType const, CCountedPointer<CCreatureActionBase>>>, std::less<EActionRegisteredType>, std::allocator<std::pair<EActionRegisteredType const, CCountedPointer<CCreatureActionBase>>>>	unknown	undefined	0		0	yes	accepted									
 006969d0	_M_insert	std::_Rb_tree<CCharString, std::pair<CCharString const, CCountedPointer<NCreatureAction::CActionEventBase>>, std::_Select1st<std::pair<CCharString const, CCountedPointer<NCreatureAction::CActionEventBase>>>, std::less<CCharString>, std::allocator<std::pair<CCharString const, CCountedPointer<NCreatureAction::CActionEventBase>>>>	unknown	undefined	0		0	yes	accepted									
@@ -22457,7 +22457,7 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 007c3020	OnKill	CTCDrainLife	unknown	undefined	0		0			discovered	gapscan			rtti-vtables.tsv				
 007c3030	OnRemove	CTCDrainLife	unknown	undefined	0		0			discovered	gapscan			rtti-vtables.tsv				
 007c3040	SetAICast	CTCDrainLife	__thiscall	void	3	CTCDrainLife *,long,long	1	yes	accepted									
-007c3070	GetActionSpeedParameter	CCreatureActionBase	__thiscall	float	1	CCreatureActionBase *	1	yes	accepted									
+007c3070	GetSoulEffect	CTCDrainLife	__thiscall	float	1	CCreatureActionBase *	1	yes	accepted									
 007c30e0	CTCDrainLife	CTCDrainLife	__thiscall	undefined	2	CTCDrainLife *,CThing *	0	yes	accepted									
 007c31c0	~CTCDrainLife	CTCDrainLife	__thiscall	void	1	CTCCoopSpirit *	1	yes	accepted									
 007c3220	DoDrain	CTCDrainLife	__thiscall	void	2	CTCDrainLife *,CThingCreatureBase *	1	yes	accepted									
@@ -41152,7 +41152,7 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 00b2fbf0	SetGameCamera	CEngineCamera	__thiscall	void	2	CObservable *,CObserver *	1	yes	accepted						PASS	PASS	MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\b2\AddExclusiveObserver_AddExclusiveObserver_00b2fbf0.cpp
 00b2fc00	SetGameWindow	CEngineCamera	__thiscall	void	2	CObservable *,CObserver *	1	yes	accepted						PASS	PASS	MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\b2\AddExclusiveObserver_AddExclusiveObserver_00b2fc00.cpp
 00b2fc10	ConsoleRunDebugScript	CEngineCamera	__fastcall	void	2	CEngineCamera *,vector<CGenericVar,std::allocator<CGenericVar>_> *	1	yes	accepted									
-00b2fc50	RefreshD3DTransforms	_global	__thiscall	void	1	CEngineCamera *	1	yes	accepted									
+00b2fc50	RefreshD3DTransforms	CEngineCamera	__thiscall	void	1	CEngineCamera *	1	yes	accepted									
 00b2fd60	SetupGamut	CEngineCamera	unknown	undefined	0		0	yes	accepted									
 00b30480	ClipSphere	CEngineCamera	__thiscall	bool	4	CEngineCamera *,C3DVector *,float,ulong *	1	yes	accepted									
 00b30610	ClipBox	CEngineCamera	__thiscall	bool	2	CEngineCamera *,CMatrix3x4 *	1	yes	accepted									

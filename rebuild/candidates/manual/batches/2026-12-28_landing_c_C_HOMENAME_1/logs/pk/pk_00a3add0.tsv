@@ -1,0 +1,4 @@
+# leaf ?InternalCompress@CCompressorZlib@@QAEKPBXKAAV?$CArray@E@@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	6	-	n	n	?size@?$vector@EV?$allocator@E@std@@@std@@QBEIXZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	?begin@?$vector@EV?$allocator@E@std@@@std@@QAEPAEXZ
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	??A?$CArray@E@@QAEAAEI@Z

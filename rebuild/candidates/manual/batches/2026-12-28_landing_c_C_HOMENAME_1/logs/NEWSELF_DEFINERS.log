@@ -1,0 +1,35 @@
+orphan check: 31 symbols to census (--symbols)
+orphan check: 29586 landed candidate objects
+orphan check: preprocessor cache 32059 hits, 0 preprocessed, 25 hits repeated in full, 0 differ
+orphan check: symbol cache 29586 hits (2473 of them thin rows read from their unit), 0 compiled ($S/orphan_cache)
+  ??0CCreatureActionBase@@QAE@AAVCThingCreatureBase@@MMABVCAnimationEntry@@ABVCSoundPair@@JJ@Z: 134 landed objects define or reference it, 134 not cleared
+  ??4CBedDef@@QAEAAV0@ABV0@@Z: 1 landed objects define or reference it, 1 not cleared
+  ??4CCarrySlotDef@@QAEAAV0@ABV0@@Z: 1 landed objects define or reference it, 1 not cleared
+  ??4CContextSensitiveItemDef@@QAEAAV0@ABV0@@Z: 1 landed objects define or reference it, 1 not cleared
+  ??4CExplodingObjectDef@@QAEAAV0@ABV0@@Z: 1 landed objects define or reference it, 1 not cleared
+  ??4CLightningOrbDef@@QAEAAV0@ABV0@@Z: 1 landed objects define or reference it, 1 not cleared
+  ??4COpinionOfHeroDef@@QAEAAV0@ABV0@@Z: 1 landed objects define or reference it, 1 not cleared
+  ??4CThingDrainLifeShotDef@@QAEAAV0@ABV0@@Z: 1 landed objects define or reference it, 1 not cleared
+  ?AddClothingMenuEntry@CTCInventoryClothing@@QAEXW4EClothingSuitPart@@PAVCComponent@NUISystem@@@Z: 2 landed objects define or reference it, 2 not cleared
+  ?AddInputProcess@CInputProcessManager@@IAEXAAVCAInputProcess@@@Z: 1 landed objects define or reference it, 1 not cleared
+  ?AddNewCustomer@CTCShopKeeper@@QAEXV?$CIntelligentPointer@VCThingCreatureBase@@@@@Z: 2 landed objects define or reference it, 2 not cleared
+  ?DeleteData@?$CCountedPointer@VCAnimationEntry@@@@SIXPAX@Z: 2 landed objects define or reference it, 2 not cleared
+  ?DrawCurrentBuffersAsIndexedTris@CRenderManagerCore@@QAEXPAPBVCTexture@@KKKKK@Z: 1 landed objects define or reference it, 1 not cleared
+  ?EmptyEventStore@CMouse@@IAEXXZ: 3 landed objects define or reference it, 3 not cleared
+  ?GetSoulEffect@CTCDrainLife@@QBEJXZ: 1 landed objects define or reference it, 1 not cleared
+  ?GoTalkToBeardyBaldy@CV_BeardyBaldyScript@NScript@@QAEXXZ: 2 landed objects define or reference it, 2 not cleared
+  ?Init@CPersistContext@@QAEXAAVCCharString@@PBVCDefinitionManager@@@Z: 3 landed objects define or reference it, 3 not cleared
+  ?InternalCompress@CCompressorZlib@@QAEKPBXKAAV?$CArray@E@@@Z: 19 landed objects define or reference it, 19 not cleared
+  ?IsAbleToUseRangedWeapon@CTCHeroRangedAttacks@@ABE_NXZ: 3 landed objects define or reference it, 3 not cleared
+  ?IsNavigationMapLoaded@CNavigatorManager@@QBE_NJ@Z: 4 landed objects define or reference it, 4 not cleared
+  ?IsOpen@CTCTrapBase@@QBE_NXZ: 10 landed objects define or reference it, 10 not cleared
+  ?IsWriteable@LSocket@LHNetworkLib@@AAE_NJ@Z: 1 landed objects define or reference it, 1 not cleared
+  ?MakeRandomComment@CLostTraderTrader@CV_LostTraderScript@NScript@@AAEXXZ: 1 landed objects define or reference it, 1 not cleared
+  ?ModifyTrainableStatLevel@CTCHeroExperience@@QAEXW4EHeroTrainableStatType@@J@Z: 4 landed objects define or reference it, 4 not cleared
+  ?OnFinishObject@CThreadedFileManager@@AAEXPAVCFileObject@1@@Z: 1 landed objects define or reference it, 1 not cleared
+  ?PeekPhysicsMesh@C3DMeshInfo@@QBEPBVCPhysicsMeshInfo@@XZ: 1 landed objects define or reference it, 1 not cleared
+  ?RefreshD3DTransforms@CEngineCamera@@QAEXXZ: 10 landed objects define or reference it, 10 not cleared
+  ?SetStreamInput@CCompressorZlib@@QAEXPBXK@Z: 37 landed objects define or reference it, 37 not cleared
+  ?SetViewTransform@CRenderManagerCore@@QAEXABVCMatrix3x4@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Sizeof@CTextEntry@NGameText@@QBEKXZ: 3 landed objects define or reference it, 3 not cleared
+  ?TryToSendDataFromQueue@LSocket@LHNetworkLib@@AAE_NXZ: 1 landed objects define or reference it, 1 not cleared

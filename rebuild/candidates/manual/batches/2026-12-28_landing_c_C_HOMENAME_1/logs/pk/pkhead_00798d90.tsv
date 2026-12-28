@@ -1,0 +1,7 @@
+# leaf ?AddNewCustomer@CTCShopKeeper@@QAEXUCIntelligentPointer@@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	??1CIntelligentPointer@@UAE@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??Diterator@?$CRetailVector@UCIntelligentPointer@@@@QBEAAUCIntelligentPointer@@XZ
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	??0iterator@?$CRetailVector@UCIntelligentPointer@@@@QAE@PAUCIntelligentPointer@@@Z
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	?begin@?$CRetailVector@UCIntelligentPointer@@@@QAE?AUiterator@1@XZ
+NOADDR	NOADDR	-	-	pickany	18	-	n	n	??Hiterator@?$CRetailVector@UCIntelligentPointer@@@@QBE?AU01@J@Z
+NOADDR	NOADDR	-	-	pickany	12	-	n	n	??A?$CRetailVector@UCIntelligentPointer@@@@QAEAAUCIntelligentPointer@@K@Z
