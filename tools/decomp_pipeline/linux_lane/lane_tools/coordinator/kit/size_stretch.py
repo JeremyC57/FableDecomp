@@ -9,7 +9,16 @@ function of alignment 16 that would not start on 16. So a function of alignment 
      neither. The coordinator adds a row with `table`; a name in neither PDB is refused there.
 D. (the gate) the row's step-4 grade equals HEAD's.
   size_stretch.py check EXE FUNCTIONS.tsv TABLE ADDR SYMBOL      prints the measurement; exit 0 when A, B and C hold
-  size_stretch.py table FableWin.pdb Ego_r.pdb NAMES.tsv ADDR...   prints the TABLE lines (NAMES.tsv: address, symbol; naming/status/NAMES.tsv), read from the section contributions of the PDBs"""
+  size_stretch.py table FableWin.pdb Ego_r.pdb NAMES.tsv ADDR...   prints the TABLE lines (NAMES.tsv: address, symbol; naming/status/NAMES.tsv), read from the section contributions of the PDBs
+The other way, 1 to 16 (leafeq.py R1e; owner, 2026-12-28: "Allow with proof"). link.exe 7.10.3077 puts filler only before a function of alignment 16 (test link of 2026-12-28: 60 functions of alignment 1
+with none, 64 of alignment 16). All of these must hold, measured in Fable.exe:
+  a. the function starts on a multiple of 16;
+  b. from the end of the function before it (its address and length in auto-re-candidates.tsv at HEAD) to the start stand 1 to 15 bytes, all 0xCC. This is the proof. A function before it without a row, or
+     from a library, proves nothing: an object that is not cut into functions fills its own gaps;
+  c. from its own end (the size of the section in the object) to the next multiple of 16 stands at least one byte, all 0xCC: a condition of the owner, no proof (it shows the alignment of the next function);
+  d. the row is listed in rebuild/oracles/pad_align.tsv with its symbol and exactly the places measured; the coordinator adds lines with `padtable`. e. (the gate) the step-4 grade equals HEAD's.
+  size_stretch.py pad EXE LENGTHS.tsv ADDR SIZE                    prints the measurement; exit 0 when a, b and c hold
+  size_stretch.py padtable EXE LENGTHS.tsv NAMES.tsv LIBRARY.tsv[,VENDOR.tsv] ADDR...   prints the lines of pad_align.tsv; a refused address goes to stderr"""
 import bisect, struct, sys
 NEED = 10; FILL = (0xCC, 0x90)
 class Stretch:
@@ -56,6 +65,38 @@ def at_head(a, sym):   # for leafeq.py: HEAD's manifest and list, never those of
         if not k: return False, t
         exe = os.environ.get('FABLE_EXE')
         return verdict(exe, os.path.join(d, 'f'), os.path.join(d, 't'), a, sym) if exe else (False, 'FABLE_EXE is not set')
+def lengths(path):   # {address: length}
+    r = {}
+    for l in open(path, encoding='utf-8', errors='replace'):
+        q = l.split('\t', 3)
+        if len(q) > 2 and q[0][:1] == '0' and q[2].isdigit(): r[int(q[0], 16)] = int(q[2])
+    return r
+def pad(exe, ln, a, size):   # (a, b and c hold, text, (previous, its end, the function's end, the next multiple of 16))
+    X = Stretch(exe, ()); say = '0x%08X ' % a; ks = sorted(ln); i = bisect.bisect_left(ks, a)
+    if a % 16 or not X.lo < a < X.hi: return False, say + 'does not start on a multiple of 16 in .text', None
+    if not i: return False, say + 'has no function before it', None
+    pv = ks[i - 1]; pe = pv + ln[pv]; e = a + size; n = (e + 15) & ~15; at = (pv, pe, e, n)
+    if pe >= a: return False, say + 'follows 0x%08X, which ends at 0x%08X: no filler before it' % (pv, pe), at
+    if a - pe > 15 or any(X.byte(m) != 0xCC for m in range(pe, a)): return False, say + 'is not 1 to 15 bytes 0xCC behind the end 0x%08X of 0x%08X' % (pe, pv), at
+    if n == e or any(X.byte(m) != 0xCC for m in range(e, n)): return False, say + 'ends at 0x%08X without 0xCC up to the next multiple of 16' % e, at
+    return True, '%d bytes 0xCC from the end 0x%08X of 0x%08X to 0x%08X, %d behind it from 0x%08X to 0x%08X' % (a - pe, pe, pv, a, n - e, e, n), at
+PAD_HEAD = 'address\tsymbol\tprevious\tprevious_end\tend\tnext_16'
+def pad_line(a, sym, at): return '\t'.join(['%08x' % a, sym] + ['%08x' % x for x in at])
+def pad_at_head(a, sym, size):   # for leafeq.py: HEAD's lengths and list, never those of the kit under test
+    import os, subprocess, tempfile
+    exe = os.environ.get('FABLE_EXE')
+    if not exe: return False, 'FABLE_EXE is not set'
+    with tempfile.TemporaryDirectory() as d:
+        for n in ('pad_align.tsv', 'auto-re-candidates.tsv'):
+            r = subprocess.run(['git', 'show', 'HEAD:rebuild/oracles/' + n], capture_output=True)
+            if r.returncode: return False, 'no rebuild/oracles/%s at HEAD' % n
+            open(os.path.join(d, n), 'wb').write(r.stdout)
+            if n == 'pad_align.tsv':
+                l = [x for x in r.stdout.decode('utf-8', 'replace').splitlines() if x[:9] == '%08x\t' % a]
+                if len(l) != 1: return False, '0x%08X stands %d times in pad_align.tsv' % (a, len(l))
+        k, t, at = pad(exe, lengths(os.path.join(d, 'auto-re-candidates.tsv')), a, size)
+    if k and l[0] != pad_line(a, sym, at): return False, 'pad_align.tsv has another symbol or other places for 0x%08X: %s' % (a, l[0])
+    return k, t
 def pdb_align(path, names):   # {name: '1', '16', ... or 'mixed'}: the alignment of the section contribution that begins at the symbol
     h = open(path, 'rb'); b = h.read(0x400); assert b.startswith(b'Microsoft C/C++ MSF 7.00'), path; ps, _, _, dsz = struct.unpack_from('<4I', b, 32)
     def pg(n): h.seek(n * ps); return h.read(ps)
@@ -79,6 +120,18 @@ def pdb_align(path, names):   # {name: '1', '16', ... or 'mixed'}: the alignment
 if __name__ == '__main__':
     if sys.argv[1:2] == ['check'] and len(sys.argv) == 7:
         k, t = verdict(*sys.argv[2:5], int(sys.argv[5], 16), sys.argv[6]); print('size stretch', 'YES' if k else 'NO', t); sys.exit(0 if k else 1)
+    if sys.argv[1:2] == ['pad'] and len(sys.argv) == 6:
+        k, t, _ = pad(sys.argv[2], lengths(sys.argv[3]), int(sys.argv[4], 16), int(sys.argv[5])); print('pad', 'YES' if k else 'NO', t); sys.exit(0 if k else 1)
+    if sys.argv[1:2] == ['padtable'] and len(sys.argv) > 6:
+        ln = lengths(sys.argv[3]); lib = {int(l[:8], 16) for p in sys.argv[5].split(',') for l in open(p, encoding='utf-8', errors='replace') if l[:1] == '0' and l[8:9] == '\t'}; bad = 0; print(PAD_HEAD)
+        nm = {q[0].lower(): q[1] for q in (l.rstrip('\r\n').split('\t') for l in open(sys.argv[4], encoding='utf-8', errors='replace')) if len(q) > 1}
+        for a in sorted({int(x, 16) for x in sys.argv[6:]}):
+            s = nm.get('%08x' % a); k, t, at = pad(sys.argv[2], ln, a, ln[a]) if a in ln else (False, '0x%08X has no length' % a, None)
+            if k and at[0] in lib: k, t = False, '0x%08X follows 0x%08X, a library function' % (a, at[0])
+            if k and not s: k, t = False, '0x%08X has no name' % a
+            if k: print(pad_line(a, s, at))
+            else: bad += 1; print(t, file=sys.stderr)
+        sys.exit(1 if bad else 0)
     if sys.argv[1:2] == ['table'] and len(sys.argv) > 5:
         want = {a.lower() for a in sys.argv[5:]}; nm = {}
         for l in open(sys.argv[4], encoding='utf-8', errors='replace'):
