@@ -159,3 +159,9 @@ Task and rules: `../README.md`. Brief of the two builders: `BRIEF_B2.md`. Sessio
 ## 27 Dec: C_NEWROWS_1 read, sent to C
 - Stage 36a6fe582b0b1ce16b548243942e50dc22103e30, base 3e588b68161f; 2 new rows, 1 header; I repeated the bytes column from the objects: equal. In B2/in/C_NEWROWS_1. Gate after C's yes.
 - C_NEWROWS_1: KIT_C_NEWROWS_1_GATES_PASS at 9cd96dfd8b, sha 36a6fe582b, in kits/C_NEWROWS_1; C stores it, A lands it. Next for D1: C_HOMENAME_1 after the landing of C_ANIMENTRY_1.
+
+## 28 Dec 00:10
+- C_ANIMENTRY_1 landed (43cd94fe35): D1 builds C_HOMENAME_1 (33 rows) on the new tip.
+- C_SHARED_1 (D3): rebuilt without unneeded noinline switches (00a98600 00b840a0 with /Gr); pre-check runs; sha to come.
+- C_SHARED_1B: fable_algorithm.h v2 accepted by C (comment names six rows and says the compiler keeps __find 0052dec0 out of line).
+- C_MASTEROBJ_1: 16 rows (00c1da30 with it, 00c1b030 not) and 30 unwind rows without text change. Accepted by C: SFileReply with constructor, IUserCallback novtable, no CAsyncFileReader.h but CAudioFile::ReadRemote behind FABLE_RETAIL_CAUDIOFILE_READREMOTE. I retraced the chain 00c17640 to 00c3bf30 and the slots: right. Open work: CAudioFile is probably PKCFile (C plans a kit).

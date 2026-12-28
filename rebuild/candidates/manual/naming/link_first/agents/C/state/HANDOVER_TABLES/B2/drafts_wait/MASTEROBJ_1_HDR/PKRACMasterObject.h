@@ -6,7 +6,7 @@
 #include "rebuild_abi.h"
 #include "libpk/IUserCallback.h"
 #include "libpk/PKCProtectionInstance.h"
-struct CAsyncFileReader;
+class CAudioFile;
 class PKRACMasterObject {
 public:
     static PKRACMasterObject* FABLE_FASTCALL Create(IUserCallback* callback, unsigned long context);   // 0x00C4CC90
@@ -17,8 +17,8 @@ public:
     void ReceiveObject(bool success);                                        // 0x00C4C7A0
     void Complete();                                                         // 0x00C4C440
     bool Finalise();                                                         // 0x00C4CD80
-    void ReadPart(CAsyncFileReader* reader, unsigned long block, unsigned long blocks, unsigned long offset, unsigned char* dest, unsigned long size);   // 0x00C4C8B0: through a buffer of the slave
-    void ReadBlocks(CAsyncFileReader* reader, unsigned long block, unsigned long blocks, unsigned char* dest);   // 0x00C4CAB0: straight to dest
+    void ReadPart(CAudioFile* reader, unsigned long block, unsigned long blocks, unsigned long offset, unsigned char* dest, unsigned long size);   // 0x00C4C8B0: through a buffer of the slave
+    void ReadBlocks(CAudioFile* reader, unsigned long block, unsigned long blocks, unsigned char* dest);   // 0x00C4CAB0: straight to dest
 private:
     unsigned long      NoSent;                                               // +0x00
     unsigned long      NoReceived;                                           // +0x04

@@ -7,15 +7,16 @@
 #endif
 #include "libpk/PKCMailbox.h"
 #include "libpk/IUserCallback.h"
-struct CAsyncFileReader;
+class CAudioFile;
 struct SFileReply {                                                          // what 0x00C1DB60 posts
+    SFileReply() : m_bSuccess(true), m_value(0) { }                          // the constructor of the reply queue 0x00C1DD50 has it in place
     bool m_bSuccess;                                                         // +0x00
     long m_value;                                                            // +0x04
 };
 struct CUserMailboxCallback : IUserCallback {
-    CUserMailboxCallback(PKCMailbox<SFileReply>* mailbox, CAsyncFileReader* reader) : PMailbox(mailbox), PReader(reader) { }
+    CUserMailboxCallback(PKCMailbox<SFileReply>* mailbox, CAudioFile* reader) : PMailbox(mailbox), PReader(reader) { }
     virtual void ReplyToUser(bool success, void* context);                   // slot 0, 0x00C1DB60
     PKCMailbox<SFileReply>* PMailbox;                                        // +0x04
-    CAsyncFileReader*       PReader;                                         // +0x08
+    CAudioFile*             PReader;                                         // +0x08
 };
 #endif // FABLE_LIBPK_CUSERMAILBOXCALLBACK_H
