@@ -18,12 +18,13 @@
 #include "stlport/fable_containers.h"
 
 namespace std {
+// Inline-budget: auto_inline(off) round the __uninitialized_copy body: Fable.exe calls 0x005BAF28 from the pivot's copy; expanded, the function has 307 bytes for 405.
 #ifdef _MSC_VER
 #pragma optimize("s", on)                              // the homes 0x005BAF28, 0x005BAA6B and 0x005BB346 are the size form
 #pragma auto_inline(off)
 #endif
 // The STLport __uninitialized_copy 0x005BAF28 of the blend descriptors: out of line in retail, the tag is never read.
-template <> CCompositeBlendDesc* __uninitialized_copy(const CCompositeBlendDesc* first, const CCompositeBlendDesc* last,
+template <> inline CCompositeBlendDesc* __uninitialized_copy(const CCompositeBlendDesc* first, const CCompositeBlendDesc* last,
                                                       CCompositeBlendDesc* result, const __false_type&)
 {
     CCompositeBlendDesc* cur = result;

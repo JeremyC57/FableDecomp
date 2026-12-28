@@ -53,7 +53,7 @@ def main():
                     x=t0
                     for y in on:
                         if y.split('_')[3:5]==z.split('_')[3:5]:x=re.sub(r'(?m)^[ \t]*#[ \t]*define[ \t]+%s\b.*\n'%y,'',x)
-                    L=x.split('\n');k=next((q for q,l in enumerate(L) if re.match(r'\s*#',l)),0);x='\n'.join(L[:k]+['#define '+z]+L[k:]);o='switch %s'%z+(' in place of '+', '.join(on) if x.count('#define')<=t0.count('#define') else '')
+                    L=x.split('\n');k=next((q for q,l in enumerate(L) if re.match(r'\s*#',l)),next((q for q,l in enumerate(L) if not l.startswith('//')),0));x='\n'.join(L[:k]+['#define '+z]+L[k:]);o='switch %s'%z+(' in place of '+', '.join(on) if x.count('#define')<=t0.count('#define') else '')
                 if x not in[c_[1] for c_ in C]:C.append((o,x))
         if C:CD[f]=C[:12]
     print(len(CD),'files',sum(map(len,CD.values())),n,flush=True);pickle.dump(CD,open(BD+'cand9.pkl','wb'));return H,CD

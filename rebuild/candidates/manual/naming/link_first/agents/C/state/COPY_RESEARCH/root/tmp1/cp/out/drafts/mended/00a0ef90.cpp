@@ -10,7 +10,7 @@
 //   hidden pointer in ecx (kept in esi and returned in eax), the three iterators arrive by value on the stack (`ret 30h`).
 //   Each iterator has a user constructor, so every by-value argument of the forwarded call is built in its reserved slot;
 //   the empty `__false_type` tag (user constructor: no zero store) is passed by const reference in edx and homed in the dead
-//   `__result` argument slot. That sharing needs __copy_backward_aux as a same-TU noinline body (here STLport's own);
+//   `__result` argument slot. That sharing needs the body of __copy_backward_aux in sight (here STLport's own);
 //   extern, VC7.1 opens a `push ecx` frame word for it.
 class C2DVector {                                           // 8 bytes (Ego_r.pdb: deque<C2DVector> CJoystickPositionTracker::RecentPositions)
 public:
@@ -65,8 +65,8 @@ template <class _Tp, class _Traits> struct _Deque_iterator : public _Deque_itera
     _Self& operator--() { this->_M_decrement(); return *this; }
 };
 
-// STLport 4.6 __copy_backward @ 0x00A0E850 (its own body, same TU and noinline: the empty tag is then homed in the dead
-// `__result` argument slot as retail does; extern, VC7.1 opens a `push ecx` frame word for it).
+// STLport 4.6 __copy_backward @ 0x00A0E850 (its own body in sight: the empty tag is then homed in the dead `__result`
+// argument slot as retail does; extern, VC7.1 opens a `push ecx` frame word for it). VC7.1 calls both by itself.
 template <class _BidirectionalIter1, class _BidirectionalIter2, class _Distance>
 inline _BidirectionalIter2 __fastcall __copy_backward(_BidirectionalIter1 __first, _BidirectionalIter1 __last, _BidirectionalIter2 __result,
                                                                      const random_access_iterator_tag&, _Distance*)
@@ -76,15 +76,13 @@ inline _BidirectionalIter2 __fastcall __copy_backward(_BidirectionalIter1 __firs
     return __result;
 }
 
-// STLport 4.6 __copy_backward_aux @ 0x00A0ED80 (same TU and noinline for the same tag placement).
-#pragma auto_inline(off)
+// STLport 4.6 __copy_backward_aux @ 0x00A0ED80 (body in sight for the same tag placement).
 template <class _BidirectionalIter1, class _BidirectionalIter2>
-__declspec(noinline) _BidirectionalIter2 __fastcall __copy_backward_aux(_BidirectionalIter1 __first, _BidirectionalIter1 __last, _BidirectionalIter2 __result,
+inline _BidirectionalIter2 __fastcall __copy_backward_aux(_BidirectionalIter1 __first, _BidirectionalIter1 __last, _BidirectionalIter2 __result,
                                                                          const __false_type&)
 {
     return __copy_backward(__first, __last, __result, random_access_iterator_tag(), (int*)0);
 }
-#pragma auto_inline(on)
 
 template <class _BidirectionalIter1, class _BidirectionalIter2>
 _BidirectionalIter2 __fastcall copy_backward(_BidirectionalIter1 __first, _BidirectionalIter1 __last, _BidirectionalIter2 __result)

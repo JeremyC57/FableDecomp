@@ -229,7 +229,7 @@ def layer(f,q):
     """auto/ over the finished text: only when the text is still the one that auto/ was proved on"""
     a=AU.get(f)
     if q['text'] is None and not(a and a[0]=='-'):return q
-    same=a and (a[0]=='-' and q['text'] is None or q['text'] is not None and md(q['text'].replace('\r\n','\n'))==a[0])
+    same=a and (a[0]=='*' or a[0]=='-' and q['text'] is None or q['text'] is not None and md(q['text'].replace('\r\n','\n'))==a[0])
     if a and not same:STALE.add(f);return q
     if a and a[1] is not None:wr(ORD+'ready_pre/'+f,q['text']);q['text']=a[1].replace('\n','\r\n') if '\r\n' in q['text'] else a[1];q['base']+=' + auto'
     H=[];new=[]

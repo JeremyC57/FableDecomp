@@ -32,6 +32,7 @@
 #define FABLE_RETAIL_STLP_VECTOR_RESERVE
 #define FABLE_RETAIL_STLP_VECTOR_RESERVE_ALLOCATE_AND_COPY
 #define FABLE_RETAIL_STLP_VECTOR_C
+#define FABLE_RETAIL_STLP_VECTOR_ALLOCATE_COPY_ORIGINAL_SCOPE_PASS22   // _M_allocate_and_copy is protected, as in STLport and in the names of its homes
 #include "stlport/fable_containers.h"
 #include "stlport/fable_map.h"
 #include "engine/CArray.h"

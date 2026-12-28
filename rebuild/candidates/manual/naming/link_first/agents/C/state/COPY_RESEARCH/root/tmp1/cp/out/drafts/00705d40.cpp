@@ -168,7 +168,7 @@ class CWorldMap:public CBaseClassNonCopyable,public CIDrawWorldMap{public:
 };
 // Layout: CCarryableDef original subdef base25, named fields28..4c agree with shared header.
 class CCarryableDef:public CSubDefClassBase{public:long ActiveCarrySlot,SecondaryActiveCarrySlot,PassiveCarrySlot,OnKillFX;C3DVector OffsetCoordRelativeToAttachToDummy;float OffsetAmountForThingsOnTopOfMe,PassiveCarrySlotScale;bool IncludeInThingScansWhenCarried;static CCharString __fastcall StatGetTypeName(){return CCharString("CCarryableDef");}};
-class CDefinitionManager:public CDefinitionManagerFields{public:CDefPointer<CDefClassBase>GetPDefFromGlobalIndex(long);};
+class CDefinitionManager:public CDefinitionManagerFields{friend class CDefClassBase;protected:CDefPointer<CDefClassBase>GetPDefFromGlobalIndex(long);};   // protected in both PDBs: 0x009ADA10
 // CDefClassBase::GetSubDef<CCarryableDef> 0x005CC10E: the text of its home (a size-optimised TU).
 #ifdef _MSC_VER
 #pragma optimize("s", on)

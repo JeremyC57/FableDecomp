@@ -1,13 +1,21 @@
 """pick.py: tries candidate texts, keeps for every file the one that fulfils most lines of HOW.tsv. State: eng/best.pkl {file: dict(text, pre, origin, res)}; pre = md5 of the ready/ text it stands on"""
 from cover import *
+import subprocess
 BEST=BD+'best.pkl';B_=pickle.load(open(BEST,'rb')) if os.path.exists(BEST) else {}
 md=lambda t:hashlib.md5(t.encode('utf8','surrogateescape')).hexdigest()
 def ready(f):
     p=ORD+'ready_pre/'+f;p=p if os.path.exists(p) else ORD+'ready/'+f;return Q.rd(p).replace('\r\n','\n') if os.path.exists(p) else None
+_mg={}
 def current(f):
     """(text, origin list)"""
     b=B_.get(f);r=ready(f)
     if b and r is not None and b['pre']==md(r):return b['text'],b['origin'],b.get('flags')
+    if b and r is not None and b.get('pretext') is not None:                       # ready/ has changed since: the script's changes go on top of it when they do not touch the same lines
+        if (f,md(r)) not in _mg:
+            for n_,x_ in(('a',b['text']),('o',b['pretext']),('b',r)):open(BD+'m_'+n_,'w',errors='surrogateescape',newline='').write(x_)
+            z=subprocess.run(['git','merge-file','-p',BD+'m_a',BD+'m_o',BD+'m_b'],capture_output=True);_mg[f,md(r)]=z.stdout.decode('utf8','surrogateescape') if z.returncode==0 else None
+        x_=_mg[f,md(r)]
+        if x_:return x_,b['origin']+['laid over the changed ready/ text'],b.get('flags')
     return r,[],None
 def putsrc():
     syncsrc()

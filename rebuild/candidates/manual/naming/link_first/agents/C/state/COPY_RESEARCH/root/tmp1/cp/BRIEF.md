@@ -50,7 +50,6 @@ Work in portions of about 10 rows, write them to the file, go on. At the end run
 - Every `FABLE_FORCEINLINE`, noinline, auto_inline, inline_depth that you add: take it away once at the end and measure. If nothing changes, leave it out. If it is needed, the marker line says what differs without it.
 - Do not lose the comment head of a source; a comment that is wrong after your change is corrected.
 - Another possibility the pilot met three times: the copy's name is wrong because the row names the callee wrongly (`wrong-name`). Rule 1 stands.
-
 ## Addendum 2 (28 Dec, 16:30): two blind spots of try.py
 1. try.py masks relocated fields: "OWN EQUAL" does not see a call that goes to a WRONG function. After every draft run `python3 owncheck.py BATCH.jsonl [--drafts DIR]`: it compares each call, jump and data reference of the row's own function with Fable.exe. It found three such drafts (0041afa0, 0042f50b, 005954ad); a BAD line = the draft is not cured.
 2. A used copy whose name has no home in the lists is not compared at all: "WRONG used 0" proves nothing for it. A cure that only moves the wrong body to another name is none (00770350). Look at the used names without a home that the draft adds.

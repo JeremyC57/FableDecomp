@@ -73,14 +73,33 @@
 #define FABLE_RETAIL_STLP_COMPONENT_FILL_N_VISIBLE_PASS26              // these three: vector<CComponent*>::_M_insert_overflow 0x00485DBC
 #define FABLE_RETAIL_STLP_COPY_TRIVIAL_OUTOFLINE
 #define FABLE_RETAIL_STLP_VECTOR_OVERFLOW_NUISYSTEM_CCOMPONENT_SIZE_BODY
-#define FABLE_RETAIL_STLP_STRING_ERASE_RANGE_ABI                      // range _Destroy __fastcall, for the header below
+#define FABLE_RETAIL_STLP_STRING_ERASE_RANGE_ABI                      // range _Destroy __fastcall, for erase below
 #define FABLE_RETAIL_CVECTORMAP_LOWERBOUND_SPEED_OWNER                // 0x0040F020: speed code in Fable.exe, this unit is size code
 #include "rebuild_abi.h"
 #include "engine/CVectorMap.h"
 #ifdef _MSC_VER
 #pragma optimize("s", on)      // below engine/CVectorMap.h: its owner switches end in optimize("", on)
 #endif
-#include "stlport/fable_vector_ccharstring_speed.h"   // ~vector 0x00414EA0, push_back 0x0044BFF0, erase 0x0043336A and their callees
+#include "stlport/fable_vector_ccharstring_grow_speed.h"   // ~vector 0x00414EA0, push_back 0x0044BFF0 and their callees: speed code
+#pragma optimize("s", on)
+namespace std {
+template<> void FABLE_FASTCALL _Destroy(CCharString* first, CCharString* last);   // 0x00414E00
+// vector<CCharString>::erase(first, last) 0x0043336A, size code: the text of its landed row, with the copy loop of STLport's __copy written out. Its body stays
+// visible: with a declaration only the frame of this function grows (0xEC for 0xE4).
+template<> inline CCharString* vector<CCharString>::erase(CCharString* first, CCharString* last)
+{
+    CCharString* source = last;
+    CCharString* result = first;
+    for (ptrdiff_t count = this->_M_finish - source; count > 0; --count) {
+        *result = *source;
+        ++source;
+        ++result;
+    }
+    _Destroy(result, this->_M_finish);
+    this->_M_finish = result;
+    return first;
+}
+}
 #include "engine/CDisplayManager.h"
 #include "engine/CUserProfileManager.h"
 #include "engine/ETCInterfaceType.h"

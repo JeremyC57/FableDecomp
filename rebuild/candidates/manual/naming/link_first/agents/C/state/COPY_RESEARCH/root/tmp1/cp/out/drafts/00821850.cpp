@@ -1,8 +1,10 @@
 // 00821850 CMap::InitCachedVolumes
 // Leaf: ?InitCachedVolumes@CMap@@IAEXXZ
-// Flags: /d2inlT120
-// Inline-budget: _CVECTORMAP_SORT_INLINE_FORCE and _STLP_SORT_FASTCALL_FORCE -- volumes.Sort() at the end of the function is expanded with its
-// std::sort in retail; the linked out-of-line copy of that sort is 0x00827710, which calls __final_insertion_sort 0x00827350.
+// Flags: none
+// No /d2inlT: the former /d2inlT120 expanded __final_insertion_sort in the out-of-line copy of std::sort as well (123 bytes);
+//   0x00827710 calls it (82 bytes). InitCachedVolumes expands Sort, sort and __final_insertion_sort with the default budget, as retail does.
+// Inline-budget: FABLE_RETAIL_STLP_DESTROY_AUX_NOINLINE_FASTCALL (shared header, noinline) -- ??_GCCachedVolumes 0x00827470 calls __destroy_aux; only
+//   declared, that copy has other bytes.
 #define FABLE_RETAIL_MAP_CACHED_VOLUMES_PASS26
 #define FABLE_RETAIL_C3DVECTOR
 #define FABLE_RETAIL_CCHARSTRING
@@ -12,10 +14,9 @@
 #define FABLE_RETAIL_CVECTORMAP_CTOR
 #define FABLE_RETAIL_STLP_SORT_FASTCALL
 #define FABLE_RETAIL_STLP_SORT_FASTCALL_BODY
-#define FABLE_RETAIL_STLP_SORT_FASTCALL_FORCE
+#define FABLE_RETAIL_STLP_SORT_FINAL_INSERTION_FASTCALL_BODY   // 0x00827350
 #define FABLE_RETAIL_STLP_DESTROY_AUX_NOINLINE_FASTCALL
 #define FABLE_RETAIL_CVECTORMAP_SORT_INLINE
-#define FABLE_RETAIL_CVECTORMAP_SORT_INLINE_FORCE
 #define FABLE_RETAIL_CCONTAINMENTVOLUME
 #define FABLE_RETAIL_CPHYSICSMESHOBJECT_NAVVOLUMES
 #define FABLE_RETAIL_SCOPED_PTR

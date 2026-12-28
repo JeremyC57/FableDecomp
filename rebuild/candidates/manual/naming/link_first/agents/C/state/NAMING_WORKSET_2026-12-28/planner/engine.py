@@ -22,7 +22,8 @@ def headers():
         open(BD+'h','w').write(h)
     return h
 HH=headers()
-mt=open(Q.CP+'mech.py').read();sys.argv=['x','-',BD+'o','1'];exec(mt[mt.index('import sys,os'):mt.index('# --- header switches that name')],globals())
+mt=open(Q.CP+'mech.py').read();assert 'cl(v,45)' in mt and 't0>44' in mt;mt=mt.replace('cl(v,45)','cl(v,20)').replace('t0>44','t0>19')          # a text that keeps cl busy: go on sooner
+sys.argv=['x','-',BD+'o','1'];exec(mt[mt.index('import sys,os'):mt.index('# --- header switches that name')],globals())
 os.environ['FABLE_HDR_OVERLAY']=BD+'include'
 exec(mt[mt.index("V.use_toolset('')"):mt.index("if __name__=='__main__':")].replace("if y[2]>0 and y[3]==2 and s[y[2]][0]","if y[2]>0 and (y[3]==2 or y[0][:3]=='_$E') and s[y[2]][0]"),globals());TD=BD+'o/_t'
 D=Q.naming();u=bind()[1];OLD={};SXF,TXF=Q.index()
@@ -77,7 +78,7 @@ def fits(x,sn):
     return None
 CACHE=BD+'cache.pkl';CA=pickle.load(open(CACHE,'rb')) if os.path.exists(CACHE) else {}
 def msg(a,x,fl):
-    open(TD+'/%s.cpp'%a,'w',errors='surrogateescape',newline='').write(x);g=V.BASE_FLAGS+list(fl);z=V.cl(['/nologo','/c']+g+V.row_defines(g)+['/Fo'+TD+'/',TD+'/%s.cpp'%a],dict(E,MECH_LIMIT='9'))
+    open(TD+'/%s.cpp'%a,'w',errors='surrogateescape',newline='').write(x);g=V.BASE_FLAGS+list(fl);z=V.cl(['/nologo','/c']+g+V.row_defines(g)+['/Fo'+TD+'/',TD+'/%s.cpp'%a],dict(E,MECH_LIMIT='6'))
     os.path.exists(TD+'/%s.cpp'%a) and os.remove(TD+'/%s.cpp'%a)
     if os.path.exists(TD+'/%s.obj'%a):return None
     t_=(getattr(z,'stdout','') or '')+(getattr(z,'stderr','') or '');l=[q.strip() for q in t_.split('\n') if 'error' in q][:2];return ' // '.join(re.sub(r'^.*[\\/]','',q)[:240] for q in l) or 'no message: '+t_[-200:]
@@ -91,6 +92,16 @@ def bare(x):
         elif m and m[1]=='endif' and st:st.pop()
         o.append(' '*len(l) if any(st) or m else l)
     return '\n'.join(o)
+def reap():
+    """a cl that ran into its time limit stays behind: end it (only processes of this folder: their command line names BD)"""
+    import signal
+    for p in os.listdir('/proc'):
+        if p.isdigit():
+            try:x=open('/proc/%s/cmdline'%p,'rb').read()
+            except OSError:continue
+            if b'cl.exe' in x[:200] and rb'\tmp1\ord\eng\o' in x:
+                try:os.kill(int(p),signal.SIGTERM)
+                except OSError:pass
 def braces(x):
     z=bare(x);return z.count('{')-z.count('}')
 _ok=set()
@@ -133,6 +144,7 @@ def run(J,keep=False,say=None,FL={}):
         for a,*_ in P:
             if os.path.exists(TD+'/%s.obj'%a):os.remove(TD+'/%s.obj'%a)
         comp([z[:3] for z in P])
+        reap()
         for a,x,fl,leaf in P:
             o=TD+'/%s.obj'%a;m=msg(a,x,fl) if not os.path.exists(o) else None
             if m:R[a]='no object: '+m

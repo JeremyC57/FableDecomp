@@ -11,6 +11,6 @@ po=[r for r in D if D[r]['after']!=0 and D[r]['left'] and all(x[0] in pair for x
 out=[];K=44
 while len(L)>=K or L and (len(L)>=30 or 'all' in sys.argv):
     k=K if len(L)>K*1.3 or len(L)<=K else (len(L)+1)//2
-    b=L[:k];L=L[k:];st['n']+=1;n=os.environ.get('MKB','M')+'%02d'%st['n'];out.append(n);st['given']+=b
+    b=L[:k];L=L[k:];st['n']+=1;n='M%02d'%st['n'];out.append(n);st['given']+=b
     open(CP+'in/%s.tsv'%n,'w').write(''.join(l for r in b for l in R[r]))
 json.dump(st,open(CP+'mech/st.json','w'));print('done',len(D),'cured',sum(d['after']==0 for d in D.values()),'pair left',len(po),'waiting',len(L));print(json.dumps(out))

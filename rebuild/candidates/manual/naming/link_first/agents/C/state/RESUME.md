@@ -825,3 +825,19 @@ RESUME ORDER: sync.sh; for each landed kit lcheck + claims done; census refill; 
 - 16:41 real: oc3 done (682: 0 real BAD but 28 rows NOHOME, 10 UNKNOWN). Repair agent started (writes cp/out/tmp_FIX, FIXB2.jsonl). Still running: whvr6uko5 (M08-M13), pairs aa554594f853d239c, planner a8557d23668b4f1f0.
 - 16:47 real: PLANNER DONE (tmp1/ord, run_all.sh ~1 min; report in its hand-back). Open: HOW edits 7953; header-only kits; CEngineMap.h; run try_all.sh on final data.
 - 16:48 real: planner resumed: decisions given (CEngineMap = C_WEATHER_1 form; header-only kits ok; DECISIONS.md) + task: shrink HOW (7611) by scripts into tmp1/ord/auto. When all research is in: b2pull.sh, tell planner 'final data' -> run_all.sh, try_all.sh.
+- 17:17 real: repair agent a7d5b6c944060f107: 11 mended, 8 partly; RESUMED for oc4 logs + S3.jsonl naming lines. B2: M14-M19 + Q01-Q05 Q08 Q09 done, left Q06 Q07 Q10-Q14. oc4 logs task bgldsr04o.
+- 17:23 real: M08-M13 all answered (233 rows), reviews running. oc4a crashed (repair agent moved a draft): RERUN owncheck over P H after repair agent. B2: Q10 done, Q06 Q07 Q11-Q14 running (last).
+- 17:24 real: watcher restarted with 747.
+- 17:30 real: owncheck extended over ALL own drafts done (oc4a/b/c): no wrong calls.
+- 17:32 real: M08-M13 DONE + reviewed (224 solved, 7 partly, 2 open). DECISIONS 12-17 written. Waiting: repair agent, pairs agent, planner (auto layer), B2 Q06 Q07 Q11-Q14. Then: b2pull, planner final run + try_all, I read ORDER, start builders.
+- 17:35 real: B2 Q07 done (39/44, 2 partly, 3 open); left Q06 Q11-Q14 + R01. float copy header: inc_Q07 (sent to repair agent).
+- 17:37 real: B2 Q13 done (16 cured 16 partly 12 pair); left Q06 Q11 Q12 Q14 R01.
+- 17:42 real: second-look agent S01 (43 open/partly rows) started, limit 75 min. B2: Q06 done; left Q11 Q12 Q14 R01.
+- 17:48 real: PAIRS report read, decisions 23-28. B2 Q11 Q12 done; left Q14, R01, then it pauses and prepares D1 + D3/D4 (waits for my start). Still running here: S01 agent a24685b435a1b1b1d, repair agent, planner, pairs agent closing.
+- 17:51 real: pairs agent resumed (untried 96 rows, proof 006e7bd0) until ~18:55.
+- 17:55 real: B2 converted scaffold classes to functions; 00655a52 (ChangeTextUser) sent to repair agent. Waiting: repair, S01, pairs (18:55), planner, B2 Q14+R01.
+- 17:56 real: repair agent DONE except 00655a52 (being resumed). S3.jsonl written (12). DECISIONS 30-34 list final inputs.
+- 17:58 real: repair agent finished; 00655a52 open (invented class removed). Waiting: S01, pairs (18:55), planner, B2 Q14+R01.
+- 17:59 real: headers READ and accepted (DECISIONS 35; ord/read/hdr = state read; hdrscan.py). BUILDERS.md written. Census full at HEAD. Waiting for S01, pairs, planner, B2 Q14+R01.
+- 18:16 real: S01 DONE: 9 cured, host group 00c28870 (DECISIONS 36), rest open. Waiting: pairs, planner, B2 Q14+R01.
+- 18:16 real: B2 R01 done, Q04/Q07 lines replaced, 00cbfb7d cured (+ landed behaviour bug in CSExtractParameterList: pointer arithmetic). Only Q14 left.

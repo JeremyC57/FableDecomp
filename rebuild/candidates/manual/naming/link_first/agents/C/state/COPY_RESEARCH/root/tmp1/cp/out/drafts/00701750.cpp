@@ -46,6 +46,7 @@
 #define FABLE_RETAIL_STLP_ORIGINAL_TRUE_UNINIT_COPY_PASS22
 #define FABLE_RETAIL_STLP_VECTOR_CLEAR_DECL
 #define FABLE_RETAIL_CAMERA_ROOT_ASSIGN_PASS33
+#define FABLE_RETAIL_STLP_VECTOR_ALLOCATE_COPY_ORIGINAL_SCOPE_PASS22   // _M_allocate_and_copy is protected, as in STLport and in the names of its homes
 #include "stlport/fable_containers.h"
 // vector<float>(n, value, a) 0x004516E7 is a size body with a call of fill_n 0x0043E060.
 // The two dispatch helpers are specialized here, in the size mode: with the templates of the header (speed code) the constructor is 40 bytes, not its home's.

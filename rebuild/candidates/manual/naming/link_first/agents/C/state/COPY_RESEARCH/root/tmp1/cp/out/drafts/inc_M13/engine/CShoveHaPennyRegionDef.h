@@ -5,9 +5,6 @@
 // the assignment as compiler-generated, so the class declares none.
 // Needs FABLE_RETAIL_DEF_CLASS_BASE (engine/CSubDefClassBase.h).
 #include "rebuild_abi.h"
-#ifdef FABLE_RETAIL_CSHOVEHAPENNYREGIONDEF_ASSIGN_MEMBERS
-#include "fable_compiler.h"
-#endif
 #include "engine/CSubDefClassBase.h"
 class CPersistContext;
 class CShoveHaPennyRegionDef : public CSubDefClassBase {
@@ -23,11 +20,11 @@ public:
     FABLE_FORCEINLINE CShoveHaPennyRegionDef(const CShoveHaPennyRegionDef& other) : CSubDefClassBase(other), Start(other.Start), Score(other.Score) { }
 #endif
 #ifdef FABLE_RETAIL_CSHOVEHAPENNYREGIONDEF_ASSIGN_MEMBERS
-    // Inline-budget opt-in (row 0x007D2260 std::vector::erase, whose __copy 0x007D14B0 expands the whole copy at every element): the compiler's own
-    // assignment with the member copy of CDefClassBase written here. Through CDefClassBase::operator= the unit also holds a copy of that function with
-    // CResource's part expanded (102 bytes); the one in Fable.exe, 0x00431F10, calls it (77 bytes).
+    // Opt-in (row 0x007D2260 std::vector::erase, whose __copy 0x007D14B0 expands the whole copy at every element): the compiler's own
+    // assignment with the member copy of CDefClassBase written here (no inline control is needed). Through CDefClassBase::operator= the unit
+    // also holds a copy of that function with CResource's part expanded (102 bytes); the one in Fable.exe, 0x00431F10, calls it (77 bytes).
 public:
-    FABLE_FORCEINLINE CShoveHaPennyRegionDef& operator=(const CShoveHaPennyRegionDef& other)
+    CShoveHaPennyRegionDef& operator=(const CShoveHaPennyRegionDef& other)
     {
         CDefPointeeBase::operator=(other);
         PDefManager = other.PDefManager;

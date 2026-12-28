@@ -29,7 +29,7 @@
 inline CScriptThing::~CScriptThing() { }   // 0x004AA840
 enum EScriptAIPriority { SCRIPT_AI_PRIORITY_LOWEST=0, SCRIPT_AI_PRIORITY_LOW=1, SCRIPT_AI_PRIORITY_MEDIUM=2, SCRIPT_AI_PRIORITY_HIGH=3, SCRIPT_AI_PRIORITY_HIGHEST=4 };
 inline CScriptThing::CScriptThing() { }
-inline bool CScriptThing::IsAlive() const { return PImp.Data && PImp.Data->IsAlive(); }
+inline bool CScriptThing::IsAlive() const { const CScriptThing* imp = PImp.Data; return imp != 0 && imp->IsAlive(); }   // text of 0x004AB130
 // NF326 one-definition respell: the body in the shape of the self row 0x004AAFE0 (retail's out-of-line copy), so this TU's pick-any COMDAT equals it.
 FABLE_FORCEINLINE bool CScriptThing::IsBeingCarriedBy(const CCharString& carrier) const { const CScriptThing* imp = PImp.Data; if (!imp) return false; return imp->IsBeingCarriedBy(carrier); }
 // NF326 one-definition respell: the body in the shape of the self row 0x004AA980 (retail's out-of-line copy), so this TU's pick-any COMDAT equals it.

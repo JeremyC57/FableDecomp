@@ -15,7 +15,7 @@ def load():
                 if r in A:DIFF.append((r,'answered twice: %s (%s), %s (%s); the later one is used'%(A[r]['b'],A[r]['kind'],os.path.basename(f)[:-6],d['kind'])))
                 d['b']=os.path.basename(f)[:-6];d['dir']=dr;A[r]=d
     for r,x in DECIDED.items():
-        if r in A and not A[r]['b'].startswith('FIX'):A[r]={**A[r],**x}
+        if r in A and not A[r]['b'].startswith('FIX') or r not in A and 'b' in x:A[r]={**A.get(r,{'row':r}),**x}
     BAD={}
     for g in OWNLOG:
         for f in sorted(glob.glob(g)):
@@ -61,7 +61,7 @@ def load():
             if d.get('flags') is not None:w['flags']=str(d['flags']).strip()                  # '' = no flags at all: check.py proves the row that way
             k=d['kind']
             if k in('open','pair','not-wrong'):w['later']={'open':'open: ','pair':'pair: ','not-wrong':'not wrong: '}[k]+str(d.get('left') or d.get('cure') or '')[:200];continue
-            if r in T:                                                               # a thin row is never changed: its host is
+            if r in T and not(d['b'].startswith('FIX') and k=='cured' and own(d)):   # a thin row is never changed: its host is (a repair with an own draft takes the row out of its host)
                 h=str(d.get('host') or T[r][0]).lower();w['host']=h;p=hostdraft(h,d)
                 if not p and h in A and own(A[h]) and A[h]['kind'] not in('open','pair'):p=own(A[h])
                 if p and SX.get(h):cand[SX[h]].append((2,p,'host draft '+d['b'],r));w['files']=[SX[h]]

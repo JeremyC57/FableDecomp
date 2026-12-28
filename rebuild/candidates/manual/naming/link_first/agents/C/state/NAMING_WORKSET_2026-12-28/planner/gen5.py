@@ -65,6 +65,12 @@ void NScript::CQ_HobbeToothContestScript::CDrinkersReactMarker::Main()
     C[f]=[('rewrite as the landed 00d43190',h+s,None),
           ('rewrite as the landed 00d43190, implicit copy',h+'#define FABLE_RETAIL_CSCRIPTTHING_IMPLICIT_COPY\n'+s,None),
           ('rewrite as the landed 00d43190, implicit copy, no vtable of the base',h+'#define FABLE_RETAIL_CSCRIPTTHING_IMPLICIT_COPY\n#define FABLE_RETAIL_CPREDICATEBASE_NOVTABLE\n'+s,None)]
+    c1='inline NScript::CIsThingConscious::CIsThingConscious(const CScriptThing& thing) : Thing(thing) { }\n';assert c1 in s
+    c2='#ifdef _MSC_VER\n#pragma inline_depth(0)\n#endif\nFABLE_FORCEINLINE NScript::CIsThingConscious::CIsThingConscious(const CScriptThing& thing) : Thing(thing) { }\n#ifdef _MSC_VER\n#pragma inline_depth()\n#endif\n'
+    IB='// Inline-budget: inline_depth(0) round the predicate constructor -- Fable.exe calls the CScriptThing copy 0x004ABE90 there and expands the by-value copy of SetIsPushableByHero(Me, false); measured: with the plain inline constructor (copy declared, implicit copy, no vtable of the base) the bytes of the row differ. Form of 0x00EE3140 (FABLE_RETAIL_CISTHINGALIVE_CALLED_THING_COPY).\n'
+    h2=h.replace('\n','\n'+IB,1);s2='#include "fable_compiler.h"\n'+s.replace(c1,c2)
+    C[f]+=[('rewrite as the landed 00d43190, predicate constructor as in 00ee3140, no vtable of the base',h2+'#define FABLE_RETAIL_CSCRIPTTHING_IMPLICIT_COPY\n#define FABLE_RETAIL_CPREDICATEBASE_NOVTABLE\n'+s2,None),
+          ('rewrite as the landed 00d43190, predicate constructor as in 00ee3140',h2+'#define FABLE_RETAIL_CSCRIPTTHING_IMPLICIT_COPY\n'+s2,None)]
     d=Q.wt(F['0089aa70']).replace('\r\n','\n');i=d.index('// CScriptThing: the retail model from');j=d.index('template <class T> FABLE_FORCEINLINE void _Destroy');mod=d[i:j].replace('#include "engine/CScriptThing.h"\n','#include "engine/CScriptThing.h"\n#include "engine/CScriptThingOperatorEq.h"\n')
     for a in('0089a880','0089a510'):
         f=F[a];x=Q.wt(f).replace('\r\n','\n');i=x.index('class CScriptThing : public CBaseClass');j=x.index('template <class T> FABLE_FORCEINLINE void _Destroy');y=x[:i]+mod+x[j:]

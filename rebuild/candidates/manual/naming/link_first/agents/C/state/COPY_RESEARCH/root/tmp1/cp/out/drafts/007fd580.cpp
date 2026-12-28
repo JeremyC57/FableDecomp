@@ -20,8 +20,11 @@
 // register. Retail keeps the vector's first pointer in esi across for_each, which needs VC7.1 to know that neither the search
 // nor for_each lets the vector's address escape: both instantiations live in this TU (0x007FDB10 / 0x007FDA80) and were known
 // to the original compile. The search is the shared engine/CThingSearchTools.h template with the define set of the other vector instances
-// (0x007F4500, 0x007F4020); its copy here equals 0x007FDB10. The filter classes, the tool class and the box come from the shared headers.
+// (0x007F4500, 0x007F4020); its copy here has the 688 bytes of 0x007FDB10 except
+// the order of base and index in one address (0x007FDC24: `[eax+ebx]` there, `[ebx+eax]` here). The filter classes, the tool class and the box come from the shared headers.
 #define FABLE_RETAIL_CTHINGSEARCHTOOLS
+// Inline-budget: FABLE_RETAIL_STLP_VECTOR_OVERFLOW_OUTOFLINE (shared header, noinline) -- the search 0x007FDB10 calls the growth 0x006F2680; without it
+//   the copy has 822 v 688 bytes.
 #define FABLE_RETAIL_STLP_VECTOR_OVERFLOW_OUTOFLINE
 #define FABLE_RETAIL_CTHINGSEARCHTOOLS_CLIPAREA
 #define FABLE_RETAIL_CTHINGSEARCHTOOLS_ORIGINAL_ROUGHAREA
@@ -77,6 +80,7 @@ class CKeepOutOffSmearedOutLine { public:
     CKeepOutOffSmearedOutLine(const C3DVector& start, const C3DVector& end, float radius) : StartPos(&start), EndPos(&end), Radius(radius) { }
     void operator()(CThing* thing) const;              // 0x007FD8D0
 };
+// std::_For_each as both PDBs spell it (Ego_r.pdb 0x007F8F00): a template that is not declared inline, so the TU calls its own pick-any copy.
 namespace std {
 template <class _InIt, class _Fn1> _Fn1 __fastcall _For_each(_InIt first, _InIt last, _Fn1 func)   // 0x007FDA80
 {

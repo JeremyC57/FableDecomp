@@ -27,6 +27,7 @@ say('kit name longer than 16 characters',[k for k in K if len(k)>16])
 for t,S0 in(('N',set(D)),('W',WA)):
     say(t+' neither in a kit nor in LATER',[a for a in S0 if (t,a) not in IT and (t,a) not in L])
     say(t+' in two kits, or in a kit and in LATER',[a for (q,a),k in IT.items() if q==t and (len(k)>1 or (t,a) in L)])
+    S0=S0|({a for a,x in DECIDED.items() if 'b' in x} if t=='W' else set())          # rows that main added (conf.DECIDED)
     say(t+' in the plan but not in the inputs',[a for (q,a) in list(IT)+[x for x in L] if q==t and a not in S0 and (q,a) in IT])
     inK=sum(q==t for q,_ in IT);inL=len({a for q,a in L if q==t and a in S0});print('     %s: %d in kits + %d in LATER = %d of %d'%(t,inK,inL,inK+inL,len(S0)));say(t+' total differs from the inputs',[] if inK+inL==len(S0) else [(inK,inL,len(S0))])
 say('hunk item in two kits',[a for a,k in HU.items() if len(k)>1])
