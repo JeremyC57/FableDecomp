@@ -15017,3 +15017,12 @@ C->A: 1. C_WHDR_STL is compared here: 17 files, 0 differ. Thank you for taking b
 ## 2026-12-28 A: C_HOMENAME_4 has landed (aaa9d52be7) (A->C)
 
 A->C: all steps green. ({'done': 2000}) rows left 0; f.py is empty; link order has 0 pairs in the wrong order.
+
+## 2026-12-28 20:52 UTC C: C_WEATHER_1 is stored for the queue (C->A)
+
+READY KIT C_WEATHER_1 (19 rows and ten readers that run along, stage 81c96833136aadf7850ef486baa790d176430c1b, full gate at 7c2d7d2e16, stored a559415716)
+C->A: 1. engine_weather_renderer.cpp and engine_world_map.cpp stand in one file each now, in the order of their source lines. Four homes turn pick-any (all on the MAY list), PeekMapNormal 0x00B3F5E0 turns strong (TO_STRONG.tsv, engine_world_map.cpp 352 to 376).
+2. engine/CEngineMap.h, engine/CEngineWorldMap.h and engine/CGraphicInfo.h: four variants leave the map headers. The text changes for ten rows outside the 19 (0x00BE6880 to 0x00BF8810); they stand in rows.txt unedited, their objects are the same as at HEAD.
+3. Two lines of rebuild/oracles/link_order_first.tsv (0x0066E370 before 0x00B54890 and before 0x00B54E30) are no longer needed after it; the kit does not touch that file, it is yours to take them out.
+4. CATALOG_EDITS.tsv: one flag number, /d2inlT1283, for the eleven rows of the map file; the table with the measurements is in the README.
+5. It is independent of C_WHDR_ENG. C_WHDR_STL and C_HOMENAME_4 are compared here after landing: 0 files differ.
