@@ -1,0 +1,41 @@
+action	symbol	target	witness	note
+delete	??0CConsoleVariable_00c4cc90@@QAE@PAX0@Z	00c4c2f0	00c4cc90	respell_batch C_MASTEROBJ_1: every binder of this spelling is respelt (00c4cc90)
+delete	??0CMailbox@@QAE@PAUCReplyHandler@@J@Z	00c1d9d0	00c32060	respell_batch C_MASTEROBJ_1: every binder of this spelling is respelt (00c32060)
+delete	??1CMasterObject_00c4cd80@@QAE@XZ	00c4c370	00c4cd80	respell_batch C_MASTEROBJ_1: every binder of this spelling is respelt (00c4cd80)
+delete	?CLandscapeBackgroundPatch_dtor_00c4c370@@YIXPAVCLandscapeBackgroundPatch@@@Z	00c4c370	00c4ceb0	respell_batch C_MASTEROBJ_1: every binder of this spelling is respelt (00c4ceb0)
+delete	?Commit@CMasterObject_00c4c8b0@@QAEXXZ	00c4c6c0	00c4c8b0	respell_batch C_MASTEROBJ_1: every binder of this spelling is respelt (00c4c8b0,00c4cab0,01215fc3,01215fcb,01215fd3,01215fde,01215ff0,01215ff8,01216000,0121600b)
+delete	?Complete@CMasterObject_00c4c7a0@@QAEXXZ	00c4c440	00c4c7a0	respell_batch C_MASTEROBJ_1: every binder of this spelling is respelt (00c4c7a0)
+delete	?Complete@CMasterObject_00c4cd80@@QAEXXZ	00c4c440	00c4cd80	respell_batch C_MASTEROBJ_1: every binder of this spelling is respelt (00c4c440,00c4cd80)
+delete	?CreateConsoleVariable_00c4cc90@@YIPAVCMasterObject_00c4c8b0@@PAUIUserCallback@@K@Z	00c4cc90	00c3bf30	respell_batch C_MASTEROBJ_1: every binder of this spelling is respelt (00c3bf30)
+delete	?Dispatch@CMailbox@@QAEPAXPAX@Z	00c1da30	00c32060	respell_batch C_MASTEROBJ_1: every binder of this spelling is respelt (00c32060)
+delete	?Finalize@CMasterObject_00c4c8b0@@QAE_NXZ	00c4cd80	00c3bf30	respell_batch C_MASTEROBJ_1: every binder of this spelling is respelt (00c3bf30)
+delete	?LoadScriptInfo@CMasterObject_00c4c8b0@@QAEXPAUCAsyncFileReader@@KKKPAEK@Z	00c4c8b0	00c3bf30	respell_batch C_MASTEROBJ_1: every binder of this spelling is respelt (00c3bf30)
+delete	?LoadSlave@CMasterObject_00c4c8b0@@QAEXPAUCAsyncFileReader@@KKPAE@Z	00c4cab0	00c3bf30	respell_batch C_MASTEROBJ_1: every binder of this spelling is respelt (00c3bf30)
+delete	?Post@CMailboxQueue_00c1db60@@QAEJPAUSReply_00c1db60@@@Z	00c1dc40	00c1db60	respell_batch C_MASTEROBJ_1: every binder of this spelling is respelt (00c1db60)
+delete	?ReadRemote@CAsyncFileReader@@QAE_NKKPAXKPAUIUserCallback@@@Z	00c3bf30	00c32060	respell_batch C_MASTEROBJ_1: every binder of this spelling is respelt (00c32060,00c3bf30,00c4a3b0,01215cf2,01215cfa,01215d02,01215d0a,01215d12,01215d1a,01215d22)
+delete	?Reset@CMasterObject_00c4c8b0@@QAEXXZ	00c4c330	00c4c8b0	respell_batch C_MASTEROBJ_1: every binder of this spelling is respelt (00c4c330,00c4c8b0,00c4cab0,01215fc3,01215fcb,01215fd3,01215fde,01215ff0,01215ff8,01216000,0121600b)
+add	?Receive@?$PKCMailbox@USFileReply@@@@QAE?AUSFileReply@@XZ	00c1da30	00c1da30	respell_batch C_MASTEROBJ_1: the PDB spelling, bound by 00c1da30
+add	__ehhandler$?Receive@?$PKCMailbox@USFileReply@@@@QAE?AUSFileReply@@XZ	01212500	00c1da30	respell_batch C_MASTEROBJ_1: the PDB spelling, bound by 00c1da30
+add	?Send@?$PKCMailbox@USFileReply@@@@QAEJPBUSFileReply@@@Z	00c1dc40	00c1db60	respell_batch C_MASTEROBJ_1: the PDB spelling, bound by 00c1db60
+add	?ReplyToUser@CUserMailboxCallback@@UAEX_NPAX@Z	00c1db60	00c1db60	respell_batch C_MASTEROBJ_1: the PDB spelling, bound by 00c1db60
+add	__ehhandler$?ReplyToUser@CUserMailboxCallback@@UAEX_NPAX@Z	01212518	00c1db60	respell_batch C_MASTEROBJ_1: the PDB spelling, bound by 00c1db60
+add	?ReadRemote@CAudioFile@@QAE_NKKPAXKPAUIUserCallback@@@Z	00c3bf30	00c32060	respell_batch C_MASTEROBJ_1: the PDB spelling, bound by 00c32060
+add	?Create@PKRACMasterObject@@SIPAV1@PAUIUserCallback@@K@Z	00c4cc90	00c3bf30	respell_batch C_MASTEROBJ_1: the PDB spelling, bound by 00c3bf30
+add	?Finalise@PKRACMasterObject@@QAE_NXZ	00c4cd80	00c3bf30	respell_batch C_MASTEROBJ_1: the PDB spelling, bound by 00c3bf30
+add	?ReadPart@PKRACMasterObject@@QAEXPAVCAudioFile@@KKKPAEK@Z	00c4c8b0	00c3bf30	respell_batch C_MASTEROBJ_1: the PDB spelling, bound by 00c3bf30
+add	?ReadBlocks@PKRACMasterObject@@QAEXPAVCAudioFile@@KKPAE@Z	00c4cab0	00c3bf30	respell_batch C_MASTEROBJ_1: the PDB spelling, bound by 00c3bf30
+add	__ehhandler$?ReadRemote@CAudioFile@@QAE_NKKPAXKPAUIUserCallback@@@Z	01214eb0	00c3bf30	respell_batch C_MASTEROBJ_1: the PDB spelling, bound by 00c3bf30
+add	??0PKRACMasterObject@@QAE@PAUIUserCallback@@K@Z	00c4c2f0	00c4c2f0	respell_batch C_MASTEROBJ_1: the PDB spelling, bound by 00c4c2f0
+add	?AddFailure@PKRACMasterObject@@QAEXXZ	00c4c330	00c4c330	respell_batch C_MASTEROBJ_1: the PDB spelling, bound by 00c4c330
+add	??1PKRACMasterObject@@QAE@XZ	00c4c370	00c4c370	respell_batch C_MASTEROBJ_1: the PDB spelling, bound by 00c4c370
+add	__ehhandler$??1PKRACMasterObject@@QAE@XZ	01215f53	00c4c370	respell_batch C_MASTEROBJ_1: the PDB spelling, bound by 00c4c370
+add	?Complete@PKRACMasterObject@@QAEXXZ	00c4c440	00c4c440	respell_batch C_MASTEROBJ_1: the PDB spelling, bound by 00c4c440
+add	__ehhandler$?Complete@PKRACMasterObject@@QAEXXZ	01215f85	00c4c440	respell_batch C_MASTEROBJ_1: the PDB spelling, bound by 00c4c440
+add	?AddSent@PKRACMasterObject@@QAEXXZ	00c4c6c0	00c4c6c0	respell_batch C_MASTEROBJ_1: the PDB spelling, bound by 00c4c6c0
+add	__ehhandler$?AddSent@PKRACMasterObject@@QAEXXZ	01215f9f	00c4c6c0	respell_batch C_MASTEROBJ_1: the PDB spelling, bound by 00c4c6c0
+add	__ehhandler$?ReceiveObject@PKRACMasterObject@@QAEX_N@Z	01215fb9	00c4c7a0	respell_batch C_MASTEROBJ_1: the PDB spelling, bound by 00c4c7a0
+add	__ehhandler$?ReadPart@PKRACMasterObject@@QAEXPAVCAudioFile@@KKKPAEK@Z	01215fe6	00c4c8b0	respell_batch C_MASTEROBJ_1: the PDB spelling, bound by 00c4c8b0
+add	__ehhandler$?ReadBlocks@PKRACMasterObject@@QAEXPAVCAudioFile@@KKPAE@Z	01216013	00c4cab0	respell_batch C_MASTEROBJ_1: the PDB spelling, bound by 00c4cab0
+add	__ehhandler$?Create@PKRACMasterObject@@SIPAV1@PAUIUserCallback@@K@Z	01216030	00c4cc90	respell_batch C_MASTEROBJ_1: the PDB spelling, bound by 00c4cc90
+add	__ehhandler$?Finalise@PKRACMasterObject@@QAE_NXZ	0121604a	00c4cd80	respell_batch C_MASTEROBJ_1: the PDB spelling, bound by 00c4cd80
+add	??_GPKRACMasterObject@@QAEPAXI@Z	00c4ceb0	00c4ceb0	respell_batch C_MASTEROBJ_1: the PDB spelling, bound by 00c4ceb0
