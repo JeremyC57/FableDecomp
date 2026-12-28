@@ -245,3 +245,5 @@ Task and rules: `../README.md`. Brief of the two builders: `BRIEF_B2.md`. Sessio
 - C_SALOUTKS_1: C accepts the body behind INLINE_MEMBERS; build when the comparison of 258 readers is clean. C_SHARED_2A: whole block 0070b800 to 0070ba70 joins (all claimed), plan first.
 - C_SHARED_2A: plan in drafts_wait/SHARED_2A_PLAN (16 rows, all equal in trial), sent to C; MAY lines wanted for 0070b800 0070b990.
 - C_SHARED_1B: full gate at a25ba132f0 STOPPED at step 3d: 004133a0 (30 bytes, ~CCharString 0099eae0) defines the stand-in CLandscapeBackgroundPatch_vector_deleting_destructor, whose last address goes with the kit. D3 reads the row; 44th row or other cure, new sha, C reads the difference, gate again.
+- C_SHARED_1B: 004133a0 joins as 44th row (claimed; ??_GCCharString in self_symbols already, only its source had the stand-in); rebuild on the present head, new sha, C reads the difference. LESSON: before each gate of a kit that waited for a landing, run orphan_check.py once more on the new head.
+- C_SHARED_2A plan accepted (16 rows), MAY lines 0070b800 0070b990 asked from A; build after C_SALOUTKS_1. StanceToHero as EVillageStanceToHero.
