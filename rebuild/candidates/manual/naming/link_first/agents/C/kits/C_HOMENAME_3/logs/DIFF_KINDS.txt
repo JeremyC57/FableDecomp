@@ -1,0 +1,872 @@
+# C_HOMENAME_3: every changed line against facc33723d: 12 source files, 1026 lines. X is the class the row declares.
+# lines	files	pattern
+25	8	- };
+24	6	- (empty line)
+19	5	+ (empty line)
+18	9	- }
+13	9	- {
+11	4	+ }
+6	6	+ {
+4	4	+ #define FABLE_RETAIL_CCHARSTRING
+4	2	- public:
+3	3	+ #include "../src/compiled/00/9b/CDisplayManager_CreateDevice_009bf7e0.cpp"
+3	3	- #define FABLE_RETAIL_CCHARSTRING
+3	3	- #define FABLE_RETAIL_CDISPLAYMANAGER
+3	3	- #define FABLE_RETAIL_CDISPLAYMANAGER_CREATEDEVICE
+3	3	- #define FABLE_RETAIL_CPIXELFORMAT
+3	3	- #define FABLE_RETAIL_CSURFACE
+3	3	- #define FABLE_RETAIL_CTEXTURE
+3	3	- #define FABLE_RETAIL_SCOPED_PTR
+3	3	- #include "engine/CDisplayManager.h"
+3	2	- virtual ~X();
+2	2	+ #define FABLE_RETAIL_BASE_OBJECT
+2	2	+ #define FABLE_RETAIL_CDISPLAYMANAGER
+2	2	+ #define FABLE_RETAIL_CDISPLAYMANAGER_CREATEDEVICE
+2	2	+ #define FABLE_RETAIL_CDISPLAYMANAGER_INIT
+2	2	+ #define FABLE_RETAIL_CDISPLAYMANAGER_INITVIRTUALPIXELS
+2	2	+ #define FABLE_RETAIL_CFILEFORMATBRUSH
+2	2	+ #define FABLE_RETAIL_CFILEFORMAT_MAPHEADER
+2	2	+ #define FABLE_RETAIL_CFILEFORMAT_MAPHEADER_CONVERT
+2	2	+ #define FABLE_RETAIL_CFILEFORMAT_MAPHEADER_CONVERT_BODY
+2	2	+ #define FABLE_RETAIL_CPIXELFORMAT
+2	2	+ #define FABLE_RETAIL_CRENDERMANAGER2D_LIFETIME_PASS23
+2	2	+ #define FABLE_RETAIL_CRENDERMANAGER_CTOR_INLINE
+2	2	+ #define FABLE_RETAIL_CSURFACE
+2	2	+ #define FABLE_RETAIL_CTEXTURE
+2	2	+ #define FABLE_RETAIL_DEF_CLASS_BASE
+2	2	+ #define FABLE_RETAIL_SCOPED_PTR
+2	2	+ #define FABLE_RETAIL_SCOPED_PTR_RESET
+2	2	+ #include "engine/C2DExtentsI.h"
+2	2	+ #include "engine/CDisplayManager.h"
+2	2	+ #include "engine/CFileFormatBrush.h"
+2	2	+ #include "engine/CPixelFormat.h"
+2	2	+ #include "engine/CRenderManager.h"
+2	2	+ #include "fable_string.h"
+2	2	- #include "engine/CGenericException.h"
+2	2	- #include "engine/IDirect3D9.h"
+2	2	- class CDisplayManager;
+2	2	- private:
+1	1	+ #define FABLE_RETAIL_C3DORIENTATIONINTERPOLATOR_GETINTERPOLATED
+1	1	+ #define FABLE_RETAIL_C3DPOSITIONINTERPOLATOR
+1	1	+ #define FABLE_RETAIL_C3DPOSITIONINTERPOLATOR_BASE
+1	1	+ #define FABLE_RETAIL_C3DPOSITIONINTERPOLATOR_PASS22_GETINTERPOLATED
+1	1	+ #define FABLE_RETAIL_C3DVECTOR
+1	1	+ #define FABLE_RETAIL_C3DVECTOR_ACCURATE_MAGNITUDE
+1	1	+ #define FABLE_RETAIL_C3DVECTOR_ORIGINAL_GROUPED_CROSS_PASS22
+1	1	+ #define FABLE_RETAIL_C3DVECTOR_PACKED
+1	1	+ #define FABLE_RETAIL_CAENVIRONMENTINTERACTION_GET
+1	1	+ #define FABLE_RETAIL_CCLASS
+1	1	+ #define FABLE_RETAIL_CCREATUREACTIONBASE
+1	1	+ #define FABLE_RETAIL_CCREATUREACTIONBASE_INTERRUPTION
+1	1	+ #define FABLE_RETAIL_CDISPLAYMANAGER_DEVICERESET
+1	1	+ #define FABLE_RETAIL_CDISPLAYMANAGER_RESETDEVICE
+1	1	+ #define FABLE_RETAIL_CENGINEPERSISTENTPRIMITIVEBASE
+1	1	+ #define FABLE_RETAIL_CENGINEPRIMITIVEPREPAREINFO
+1	1	+ #define FABLE_RETAIL_CFILEINSTALLER
+1	1	+ #define FABLE_RETAIL_CIVCOUNTEDPOINTER
+1	1	+ #define FABLE_RETAIL_CMATRIX3X4
+1	1	+ #define FABLE_RETAIL_CMATRIX3X4_INVERSE_NO_TRANSLATE_PASS23
+1	1	+ #define FABLE_RETAIL_CMATRIX3X4_PARTICLE_ADD_SET
+1	1	+ #define FABLE_RETAIL_CMATRIX3X4_PLAIN_INLINE_PASS23
+1	1	+ #define FABLE_RETAIL_CPARTICLEEMITTER
+1	1	+ #define FABLE_RETAIL_CPARTICLEEMITTER_SHOULDSPAWN
+1	1	+ #define FABLE_RETAIL_CPARTICLEEMITTER_SPLINELENGTH
+1	1	+ #define FABLE_RETAIL_CPARTICLEEMITTER_STARTFRAME_PASS23
+1	1	+ #define FABLE_RETAIL_CPARTICLESYSTEM
+1	1	+ #define FABLE_RETAIL_CPARTICLESYSTEM_SPLINELENGTH
+1	1	+ #define FABLE_RETAIL_CPARTICLE_SPRITE
+1	1	+ #define FABLE_RETAIL_CRIGHTHANDEDSET
+1	1	+ #define FABLE_RETAIL_CRIGHTHANDEDSET_INTERPOLATE
+1	1	+ #define FABLE_RETAIL_CTBASESINGLETON_GET_DECL
+1	1	+ #define FABLE_RETAIL_CTBASESINGLETON_ISALLOCATED
+1	1	+ #define FABLE_RETAIL_CTCBASE
+1	1	+ #define FABLE_RETAIL_CTCSPECIALABILITIES
+1	1	+ #define FABLE_RETAIL_CTCWEAPON
+1	1	+ #define FABLE_RETAIL_CTHING
+1	1	+ #define FABLE_RETAIL_CTHINGCREATUREBASE
+1	1	+ #define FABLE_RETAIL_CTHINGCREATUREBASE_ANIMATION
+1	1	+ #define FABLE_RETAIL_CTHINGGAMEOBJECT
+1	1	+ #define FABLE_RETAIL_CTHINGPHYSICAL
+1	1	+ #define FABLE_RETAIL_CTHING_GETTC_EXPANDED
+1	1	+ #define FABLE_RETAIL_CTHING_PEEKPLAYER
+1	1	+ #define FABLE_RETAIL_CVECTORMAP_INSERT
+1	1	+ #define FABLE_RETAIL_FIRE_RANGED_WEAPON
+1	1	+ #define FABLE_RETAIL_IS_THING_ALIVE
+1	1	+ #define FABLE_RETAIL_PLAYER
+1	1	+ #define FABLE_RETAIL_PLAYER_ISSPELLMODE
+1	1	+ #define FABLE_RETAIL_STLP_SORT_FASTCALL
+1	1	+ #define FABLE_RETAIL_STLP_VECTOR
+1	1	+ #include "engine/CAEnvironmentInteraction.h"
+1	1	+ #include "engine/CCreatureActionBase.h"
+1	1	+ #include "engine/CDisplayManagerInit.h"
+1	1	+ #include "engine/CFileInstaller.h"
+1	1	+ #include "engine/CGenericException.h"
+1	1	+ #include "engine/CParticleEmitter.h"
+1	1	+ #include "engine/CParticleSystem.h"
+1	1	+ #include "engine/CPlayer.h"
+1	1	+ #include "engine/CTBaseSingleton.h"
+1	1	+ #include "engine/CTCCarrying.h"
+1	1	+ #include "engine/CTCCreatureModeManager.h"
+1	1	+ #include "engine/CTCHeroRangedAttacks.h"
+1	1	+ #include "engine/CTCSpecialAbilities.h"
+1	1	+ #include "engine/CTCWeapon.h"
+1	1	+ #include "engine/CThing.h"
+1	1	+ #include "engine/CThingCreatureBase.h"
+1	1	+ #include "engine/CVsyncCallbackTimer.h"
+1	1	+ #include "engine/IDirect3D9.h"
+1	1	+ #include "engine/IDirect3DDevice9.h"
+1	1	+ #include "engine/NCreatureMode.h"
+1	1	+ #include "engine/ThingAlive.h"
+1	1	+ #include "stlport/fable_containers.h"
+1	1	- #define FABLE_RETAIL_C2DBOXI
+1	1	- #define FABLE_RETAIL_CDISPLAYMANAGER_DEVICERESET
+1	1	- #define FABLE_RETAIL_CDISPLAYMANAGER_RESETDEVICE
+1	1	- #define FABLE_RETAIL_CPIXELFORMAT_SIGNED
+1	1	- #define FABLE_RETAIL_CSURFACE_ASSIGN
+1	1	- #define FABLE_RETAIL_CSURFACE_BITMAP
+1	1	- #define FABLE_RETAIL_CSURFACE_PIXELFORMAT
+1	1	- #define FABLE_RETAIL_CSURFACE_PREALLOCATED
+1	1	- #include "engine/C2DExtentsI.h"
+1	1	- #include "engine/C3DVector.h"
+1	1	- #include "engine/CCountedPointer.h"
+1	1	- #include "engine/CGenericException.h" // ...
+1	1	- #include "engine/CPixelFormat.h"
+1	1	- #include "engine/IDirect3D9.h" // ...
+1	1	- #include "engine/IDirect3DDevice9.h"
+1	1	- class COldFileFormatMapHeader6;
+1	1	- namespace NParticleEngine {
+1	1	- struct IDirect3DDevice9;
+1	1	- virtual C3DVector GetPosition() const; // ...
+1	1	- virtual void v00();
+1	1	- virtual void v00(); virtual void v01(); virtual void v02(); virtual void v03(); virtual void v04(); virtual void v05();
+1	1	- virtual ~X(); // ...
+
+# lines that fit no pattern, in full: 728
+0040f390	- #include <string.h>
+0040f390	+ // std::vector<char>::erase(first, last) -- the STLport body: the characters behind the range move down
+0040f390	+ // Leaf: ?erase@?$vector@DV?$allocator@D@std@@@std@@QAEPADPAD0@Z
+0040f390	+ // Retail: Fable.exe (TLC, VC7.1) @ 0x0040F390, 58 bytes.
+0040f390	+ // Name: the 16 landed objects that hold a copy of it, and 0x008F8440, which calls it.
+0040f390	+ // Callee: memmove 0x00BFEAE6.
+0040f390	- struct BufferRelocateOverlay
+0040f390	-     unsigned char unused[4];
+0040f390	-     void* end;
+0040f390	+ template char* std::vector<char, std::allocator<char> >::erase(char* first, char* last);
+0040f390	- void* __fastcall Buffer_RellocateAndUpdateWritePointer(BufferRelocateOverlay* self, void*, void* dst, void* src)
+0040f390	-     register int size = (int)self->end;
+0040f390	-     if ((void*)size == src) {
+0040f390	-         self->end = dst;
+0040f390	-         return dst;
+0040f390	-     size -= (int)src;
+0040f390	-     void* moved = memmove(dst, src, size);
+0040f390	-     self->end = (char*)moved + size;
+0040f390	-     return dst;
+0042e3ce	- // InstallationComplete() -- nonzero when no file installer was ever created or the installer has finished copying
+0042e3ce	- // Leaf: ?InstallationComplete@@YIHXZ
+0042e3ce	- // Plan phase 5 (2026-11-05), CCountedPointer wave: the local CCountedPointer / count-block stand-ins replaced by the shared engine/CCountedPointer.h (Ego_r.pdb: CCountedPointer<T> Data +0x0 / Info +0x4; CCPPointerInfo RefCount +0x0 / DeleteFunc +0x4 / Data +0x8).
+0042e3ce	- // Retail: Fable.exe (TLC, VC7.1) function @ 0x0042E3CE, length 32 bytes, plain `ret` (__fastcall, no arguments).
+0042e3ce	- // Name: FableWin.pdb / Ego_r.pdb `?InstallationComplete@@YI_NXZ` (the only installer-completion free function); its address is
+0042e3ce	- // taken (`mov eax,0x0042E3CE`) by CNewFrontendGameComponent::Run @ 0x0042EC7C, which stores it as a loading-screen callback.
+0042e3ce	- // The catalog's "FrontEnd_CheckQuickAssignInventory" is a label.
+0042e3ce	- // Callees: CFileInstallerSingleton::Get @ 0x00404440 (landed, __fastcall, returns CFileInstaller&),
+0042e3ce	- // CFileInstaller::IsComplete() const @ 0x009C32B0 (FableWin `?IsComplete@CFileInstaller@@QBE_NXZ`, returns the bool at +0x80;
+0042e3ce	- // the catalog's "CTCInventoryBase::GetCanItemBeQuickAssigned" is propagated from an identical body).
+0042e3ce	- // Global: the singleton's counted pointer at 0x013CA818 (its object word is tested inline).
+0042e3ce	- // Return type: retail returns a FULL-REGISTER 0/1 (`xor eax,eax` / `xor eax,eax ; inc eax`), which VC7.1 emits only for an
+0042e3ce	- // int-sized result: the same body declared `bool` (the donor PDB's `_N`) compiles to `xor al,al` / `mov al,1` (graded DIFFER 29v32).
+0042e3ce	- // So the retail function returns an int-sized flag (BOOL); the movie player's callback parameter is `bool (__fastcall*)()` in the
+0042e3ce	- // donor (`P6I_NXZ` in ?PlayXBoxMovie@CXMVPlayer@@), so retail stores this address through a cast or a typedef'd BOOL callback.
+0042e3ce	- // Shape: the singleton null test and the IsComplete result both branch to the `return 1` exit; `return 0` falls through.
+0042e3ce	- // Pragma: #pragma optimize("s", on) (the `xor ; inc` constant).
+0042e3ce	+ // InstallationComplete() -- true when there is no file installer, or when it has finished copying
+0042e3ce	+ // Leaf: ?InstallationComplete@@YI_NXZ
+0042e3ce	+ // Retail: Fable.exe (TLC, VC7.1) @ 0x0042E3CE, 32 bytes.
+0042e3ce	+ // Name: Ego_r.pdb, FableWin.pdb and Ego_d.pdb.
+0042e3ce	+ // Callees: CTBaseSingleton<CFileInstaller>::Get 0x00404440, CFileInstaller::IsComplete 0x009C32B0; IsAllocated is expanded (0x013CA818).
+0042e3ce	+ // Form: one `||` expression in size mode; VC7.1 then builds the bool in the whole register, as Fable.exe has it.
+0042e3ce	- class CFileInstaller {
+0042e3ce	-     bool IsComplete() const;                             // 0x009C32B0
+0042e3ce	- template <class T> class CTBaseSingleton {
+0042e3ce	-     static T& __fastcall Get();                          // 0x00404440 for CFileInstaller (Ego_r / FableWin ?Get@?$CTBaseSingleton@VCFileInstaller@@@@SIAAVCFileInstaller@@XZ)
+0042e3ce	-     static bool Exists() { return PClass.Data != 0; }
+0042e3ce	-     static CCountedPointer<T> PClass;                    // 0x013CA818 (private static, Ego_d ?PClass@...0V...A; as 0x0098E320 / 0x00599E3F)
+0042e3ce	+ bool FABLE_FASTCALL InstallationComplete()
+0042e3ce	+     return !CTBaseSingleton<CFileInstaller>::IsAllocated() || CTBaseSingleton<CFileInstaller>::Get().IsComplete();
+0042e3ce	- int __fastcall InstallationComplete()
+0042e3ce	-     if (CTBaseSingleton<CFileInstaller>::Exists() && !CTBaseSingleton<CFileInstaller>::Get().IsComplete())
+0042e3ce	-         return 0;
+0042e3ce	-     return 1;
+0042e3ce	- // Naming (NF505 item 2, F504-9 / R504-10): the stand-in public static `Instance` (?Instance@?$CTBaseSingleton@VCFileInstaller@@@@2V...A)
+0042e3ce	- // respelled onto the datum 0x013CA818's PDB name, the private static ?PClass@?$CTBaseSingleton@VCFileInstaller@@@@0V?$CCountedPointer@VCFileInstaller@@@@A
+0042e3ce	- // (Ego_d carved name; engine/CTBaseSingleton.h's member; the landed 0x00599E3F / 0x0098E320 / 0x0059A238 / 0x00404490 bind it). Bytes unchanged.
+004fa7f0	- // COldFileFormatMapHeader8::ConvertFromOld(const COldFileFormatMapHeader7* old) -- upgrade a version-7 map header: copy every v7 field and mark the new atmosphere theme palette "UNINITIALISED"
+004fa7f0	- // Retail: Fable.exe (TLC, VC7.1) function @ 0x004FA7F0, length 99 bytes (`ret 4`, void: eax is reused as the
+004fa7f0	- // destination and ends as sprintf's result, so this is a conversion member, not a constructor; the real name is
+004fa7f0	- // unknown -- the CReplaceSerialise<H8,H7> upgrade step).
+004fa7f0	- // Label correction: the catalog's "CRadialBlurEntry::CRadialBlurEntry" is propagated. The offsets are the PDB's
+004fa7f0	- // packed COldFileFormatMapHeader7/8 (Ego_r.pdb): a 5-byte CReplaceSerialise<H8,H7> base {ByteLength,
+004fa7f0	- // SerialiseVersionNumber}, ulong64 ThingUIDCount +5, WorldSizeX +0xd, WorldSizeY +0x11, bool UsingExtraMapCells
+004fa7f0	- // +0x15, CFileLargeThemePalette LargeThemePalette +0x16 (256 x {char[128] name, long index} = 0x8400 bytes),
+004fa7f0	- // VersionNumber +0x8416, NoSoundThemeEntries +0x841a, and in v8 the second palette AtmosThemePalette +0x841e.
+004fa7f0	- // Its only caller (0x0051B9F9) builds the v8 header from a v7 one while loading an old map.
+004fa7f0	- // Callees: sprintf @ 0x00BFEB10 (on the first atmosphere palette entry's name, string 0x012442B4 "UNINITIALISED").
+004fa7f0	- // Shape: the headers are 1-byte packed in the PDB (#pragma pack(1) is the real layout); the palette copies
+004fa7f0	- // implicitly as `rep movsd` 0x2100, the 64-bit count as two dwords; the base is left untouched.
+004fa7f0	+ // COldFileFormatMapHeader8::ConvertFromOld(old) -- takes over a map header of version 7; the new palette is marked "UNINITIALISED"
+004fa7f0	- // NF537 (2026-11-30; F535 P6 candidate): Ego_r.pdb / FableWin.pdb ?ConvertFromOld@COldFileFormatMapHeader8@@QAEXPBVCOldFileFormatMapHeader7@@@Z,
+004fa7f0	- //   the spelling the table binds here (witness 0x0051B940, the only caller). The PDB takes the old header by const pointer: `T&` -> `const T*`,
+004fa7f0	- //   `.` -> `->` (one pointer argument either way; the body never null-tests, reassigns or indexes it).
+004fa7f0	- extern "C" int __cdecl sprintf(char* buffer, const char* format, ...);   // 0x00BFEB10
+004fa7f0	+ // Retail: Fable.exe (TLC, VC7.1) @ 0x004FA7F0, 99 bytes.
+004fa7f0	+ // Name: Ego_r.pdb and FableWin.pdb.
+004fa7f0	+ // Callee: sprintf 0x00BFEB10.
+004fa7f0	+ // Home of an inline function of engine/CFileFormatBrush.h (FableWin.pdb: file_format_map.hpp 173 to 182).
+004fa7f0	+ #include <stdio.h>
+004fa7f0	- #pragma pack(push, 1)
+004fa7f0	- class CFileLargeThemePaletteEntry { public:
+004fa7f0	-     char ThemePaletteEntryName[128];                    // +0x00
+004fa7f0	-     long ThemePaletteThemeDefIndex;                     // +0x80
+004fa7f0	+ // Fidelity: scaffolding, not retail. The function is inline in the header; this call makes the compiler write it.
+004fa7f0	+ namespace {
+004fa7f0	+ void ConvertHeader(COldFileFormatMapHeader8& header, const COldFileFormatMapHeader7& old)
+004fa7f0	+     header.ConvertFromOld(&old);
+004fa7f0	- struct CFileLargeThemePalette {
+004fa7f0	-     CFileLargeThemePaletteEntry FileThemePaletteEntry[256];
+004fa7f0	- template <class TNew, class TOld> struct CReplaceSerialise {
+004fa7f0	-     unsigned long ByteLength;                           // +0x00
+004fa7f0	-     unsigned char SerialiseVersionNumber;               // +0x04
+004fa7f0	- class COldFileFormatMapHeader7 : public CReplaceSerialise<COldFileFormatMapHeader7, COldFileFormatMapHeader6> { public:
+004fa7f0	-     unsigned __int64       ThingUIDCount;               // +0x05
+004fa7f0	-     unsigned long          WorldSizeX;                  // +0x0d
+004fa7f0	-     unsigned long          WorldSizeY;                  // +0x11
+004fa7f0	-     bool                   UsingExtraMapCells;          // +0x15
+004fa7f0	-     CFileLargeThemePalette LargeThemePalette;           // +0x16
+004fa7f0	-     unsigned long          VersionNumber;               // +0x8416
+004fa7f0	-     unsigned long          NoSoundThemeEntries;         // +0x841a
+004fa7f0	- class COldFileFormatMapHeader8 : public CReplaceSerialise<COldFileFormatMapHeader8, COldFileFormatMapHeader7> { public:
+004fa7f0	-     unsigned __int64       ThingUIDCount;               // +0x05
+004fa7f0	-     unsigned long          WorldSizeX;                  // +0x0d
+004fa7f0	-     unsigned long          WorldSizeY;                  // +0x11
+004fa7f0	-     bool                   UsingExtraMapCells;          // +0x15
+004fa7f0	-     CFileLargeThemePalette LargeThemePalette;           // +0x16
+004fa7f0	-     unsigned long          VersionNumber;               // +0x8416
+004fa7f0	-     unsigned long          NoSoundThemeEntries;         // +0x841a
+004fa7f0	-     CFileLargeThemePalette AtmosThemePalette;           // +0x841e
+004fa7f0	-     void ConvertFromOld(const COldFileFormatMapHeader7* old);
+004fa7f0	- #pragma pack(pop)
+004fa7f0	- typedef char COldFileFormatMapHeader7_size_check[sizeof(COldFileFormatMapHeader7) == 33822 ? 1 : -1];
+004fa7f0	- typedef char COldFileFormatMapHeader8_size_check[sizeof(COldFileFormatMapHeader8) == 67614 ? 1 : -1];
+004fa7f0	- void COldFileFormatMapHeader8::ConvertFromOld(const COldFileFormatMapHeader7* old)
+004fa7f0	-     ThingUIDCount = old->ThingUIDCount;
+004fa7f0	-     WorldSizeX = old->WorldSizeX;
+004fa7f0	-     WorldSizeY = old->WorldSizeY;
+004fa7f0	-     UsingExtraMapCells = old->UsingExtraMapCells;
+004fa7f0	-     LargeThemePalette = old->LargeThemePalette;
+004fa7f0	-     VersionNumber = old->VersionNumber;
+004fa7f0	-     NoSoundThemeEntries = old->NoSoundThemeEntries;
+004fa7f0	-     sprintf(AtmosThemePalette.FileThemePaletteEntry[0].ThemePaletteEntryName, "UNINITIALISED");
+004fa860	- // CTwoLayerPolyMap::operator=(const CTwoLayerPolyMap& other) -- copy the settings and both 256-row poly layers of a packed two-layer map, leaving the 5-byte header alone and resetting the trailing cache word
+004fa860	- // Leaf: ??4CTwoLayerPolyMap@
+004fa860	- // Retail: Fable.exe (TLC, VC7.1) function @ 0x004FA860, length 109 bytes.
+004fa860	- // NOT CRigidBodyConfig::operator= (that class is 0xB8 bytes with a vector member, PDB): this body copies a
+004fa860	- // #pragma pack(1) object of 0x10822 bytes, which its only caller (0x0051C3A9, inside the factory at 0x0051C2F0 that
+004fa860	- // does `new` 0x10822 bytes, constructs two CLayer members at +0x16 and +0x841E with 0x0050EE40 and wraps the object
+004fa860	- // in a counted pointer) uses to clone a source object. Owning class name unknown: descriptive model names.
+004fa860	- // CLayer (0x8400 bytes) = 256 rows of {32 dwords, a dword count} (the 0x0050EE40 clear loop strides 0x84).
+004fa860	- // Shape: a user operator= that assigns the members from +0x05 one by one (dword moves, the +0x15 byte, the two
+004fa860	- // layers as implicit 0x2100-dword `rep movsd` copies) and stores 0 in the +0x1081E word; the first five bytes
+004fa860	- // (a refcount/type header; the caller tests the type byte at +0x04 against 8) are not copied.
+004fa860	- #pragma pack(push, 1)
+004fa860	- struct CLayer {
+004fa860	-     struct CRow {
+004fa860	-         unsigned long Bits[32];
+004fa860	-         unsigned long Count;
+004fa860	-     CRow Rows[256];
+004fa860	+ // CFileFormatMapHeader::ConvertFromOld(old) -- takes over a map header of version 8; the checksum of the static map is 0
+004fa860	+ // Leaf: ?ConvertFromOld@CFileFormatMapHeader@@QAEXPBVCOldFileFormatMapHeader8@@@Z
+004fa860	+ // Retail: Fable.exe (TLC, VC7.1) @ 0x004FA860, 109 bytes.
+004fa860	+ // Name: Ego_r.pdb and FableWin.pdb.
+004fa860	+ // Home of an inline function of engine/CFileFormatBrush.h (FableWin.pdb: file_format_map.hpp 201 to 211).
+004fa860	+ #include <stdio.h>
+004fa860	- struct CTwoLayerPolyMap {
+004fa860	-     long          RefCount;          // +0x00
+004fa860	-     unsigned char Type;              // +0x04
+004fa860	-     long          Setting05;         // +0x05
+004fa860	-     long          Setting09;         // +0x09
+004fa860	-     long          Setting0D;         // +0x0D
+004fa860	-     long          Setting11;         // +0x11
+004fa860	-     unsigned char Flag15;            // +0x15
+004fa860	-     CLayer        LayerA;            // +0x16
+004fa860	-     long          Setting8416;       // +0x8416
+004fa860	-     long          Setting841A;       // +0x841A
+004fa860	-     CLayer        LayerB;            // +0x841E
+004fa860	-     void*         Cache;             // +0x1081E
+004fa860	+ // Fidelity: scaffolding, not retail. The function is inline in the header; this call makes the compiler write it.
+004fa860	+ namespace {
+004fa860	+ void ConvertHeader(CFileFormatMapHeader& header, const COldFileFormatMapHeader8& old)
+004fa860	+     header.ConvertFromOld(&old);
+004fa860	-     CTwoLayerPolyMap& operator=(const CTwoLayerPolyMap& other);
+004fa860	- #pragma pack(pop)
+004fa860	- CTwoLayerPolyMap& CTwoLayerPolyMap::operator=(const CTwoLayerPolyMap& other)
+004fa860	-     Setting05 = other.Setting05;
+004fa860	-     Setting09 = other.Setting09;
+004fa860	-     Setting0D = other.Setting0D;
+004fa860	-     Setting11 = other.Setting11;
+004fa860	-     Flag15 = other.Flag15;
+004fa860	-     LayerA = other.LayerA;
+004fa860	-     Setting8416 = other.Setting8416;
+004fa860	-     Setting841A = other.Setting841A;
+004fa860	-     LayerB = other.LayerB;
+004fa860	-     Cache = 0;
+004fa860	-     return *this;
+00789ab0	- // CTCHeroRangedAttacks::IsToUseFirstPersonTargetingMode() -- non-zero (as a byte) when the index at +0x44 is not -1
+00789ab0	- // Retail: Fable.exe (TLC, VC7.1) function @ 0x00789AB0, oracle length 8 bytes.
+00789ab0	- // Grade: candidate -- generated for a repeated body shape and graded in the Linux lane (Wine + DDK
+00789ab0	- //        13.10.4035 cl.exe); the batch README records the lane verdict.
+00789ab0	- //
+00789ab0	- // Retail bytes:  cmp dword ptr [ecx + 0x44], -1 ; setne al ; ret
+00789ab0	- // Tiny-body shape `HasIndex` synthesised from the instruction pattern (the class comes from the
+00789ab0	- // manifest label when it is a plain class name, else the method is landed under a descriptive
+00789ab0	- // placeholder); member names are descriptive.
+00789ab0	- class CTCHeroRangedAttacks { public:
+00789ab0	-     unsigned char _pad[0x44];
+00789ab0	-     long m_index;                          // +0x44
+00789ab0	-     unsigned char IsToUseFirstPersonTargetingMode();                  // a byte result: a `bool` return would zero eax first
+00789ab0	+ // CTCHeroRangedAttacks::IsToUseFirstPersonTargetingMode() const -- true when a first person zoom mode is set for the projectile weapon
+00789ab0	+ // Leaf: ?IsToUseFirstPersonTargetingMode@CTCHeroRangedAttacks@@QBE_NXZ
+00789ab0	+ // Retail: Fable.exe (TLC, VC7.1) @ 0x00789AB0, 8 bytes.
+00789ab0	+ // Name: Ego_r.pdb, FableWin.pdb and Ego_d.pdb.
+00789ab0	+ // Form: two returns; `return index != -1;` clears eax first (12 bytes).
+00789ab0	+ // Layout: ProjectileWeaponFirstPersonZoomModeIndex +0x44.
+00789ab0	- unsigned char CTCHeroRangedAttacks::IsToUseFirstPersonTargetingMode()
+00789ab0	+ bool CTCHeroRangedAttacks::IsToUseFirstPersonTargetingMode() const
+00789ab0	-     return m_index != -1;
+00789ab0	+     if (ProjectileWeaponFirstPersonZoomModeIndex != -1)
+00789ab0	+         return true;
+00789ab0	+     return false;
+009be340	- // CDisplayManager::ReadDeviceRefreshRate() -- the default adapter's current refresh rate (IDirect3D9::GetAdapterDisplayMode); throws CGenericException when the query fails
+009be340	+ // CDisplayManager::ReadDeviceRefreshRate() -- the refresh rate of the adapter; throws when it cannot be read
+009be340	- // Flags: /EHsc
+009be340	- // Retail: Fable.exe (TLC, VC7.1) @ 0x009BE340, 54 bytes, `ret`, `sub esp, 14h` (the 16-byte D3DDISPLAYMODE + the 1-byte exception
+009be340	- //   temporary). Expanded by CDisplayManager::CreateDevice (0x009BF9D7..0x009BFA01, whose row carries this text as a same-TU copy).
+009be340	- // Identity (re-port, audit 2026-11-20; landed 2026-10-22 as "CDisplayManager::GetRefreshRate" on row-local models): Ego_r.pdb /
+009be340	- //   FableWin.pdb ?ReadDeviceRefreshRate@CDisplayManager@@AAEJXZ; Ego_d.pdb procedure of the same name in lib_display_manager.obj
+009be340	- //   (debug length 270, file id 600 = the display manager's .cpp, lines 847..858; locals hr (type 0x0008 T_HRESULT), mode), whose
+009be340	- //   body is this one: line 850 the GetAdapterDisplayMode call stored to hr (29 bytes = our /Od 27 + the VC10 COM reload), 851 the
+009be340	- //   test, 853 a debug-only log (138 bytes), 854 the throw, 857 `return mode.RefreshRate` (3 = ours). Ego_d's
+009be340	- //   ?GetRefreshRate@CDisplayManager@@QBEJXZ is the public const accessor in main.obj (20 bytes), a different function.
+009be340	- // Inferred: `throw CGenericException();`. Ego_d line 854 is 32 bytes, the size of the five `throw CWaveFileException("...")` lines
+009be340	- //   of CWaveLoader::LoadWaveFile in the same PDB (our /Od: 27 without an argument, 32 with a string), so the original passed a
+009be340	- //   message. Its text is in no source (release CExceptionBase discards it: retail copies a 1-byte temporary with no constructor call
+009be340	- //   and no string, 0x009BE357), so the row throws through the class's other constructor (Ego_d method list 0xCA77: `(const char*)`
+009be340	- //   and `()`); the retail bytes are the same.
+009be340	- // Callees: IDirect3D9 slot 8 GetAdapterDisplayMode (+20h, adapter D3DADAPTER_DEFAULT); 0x00BFEB84 _CxxThrowException with ThrowInfo
+009be340	- //   0x013692F8 (__TI2?AVCGenericException@@).
+009be340	+ // Retail: Fable.exe (TLC, VC7.1) @ 0x009BE340, 54 bytes.
+009be340	+ // Name: Ego_r.pdb, FableWin.pdb and Ego_d.pdb.
+009be340	+ // Unit: include-only row (Option S) of 0x009BF7E0, CreateDevice, whose file defines this function.
+009be340	- long CDisplayManager::ReadDeviceRefreshRate()
+009be340	-     D3DDISPLAYMODE mode;
+009be340	-     HRESULT hr = D3D->GetAdapterDisplayMode(D3DADAPTER_DEFAULT, &mode);
+009be340	-     if (hr < 0)
+009be340	-         throw CGenericException();
+009be340	-     return mode.RefreshRate;
+009be380	- // CDisplayManager::CalcPresentationIntervalTime(long refresh_rate, long vsync_count) -- the presentation interval in seconds: vsync_count frames at refresh_rate Hz
+009be380	+ // CDisplayManager::CalcPresentationIntervalTime(refresh rate, blanks) -- the time between two pictures in seconds
+009be380	- // Retail: Fable.exe (TLC, VC7.1) @ 0x009BE380, 11 bytes: `fild dword [esp+8] ; fidiv dword [esp+4] ; ret 8` (this is never read).
+009be380	- //   Expanded by CDisplayManager::CreateDevice (0x009BFA01 `fild [VSyncCount]` / 0x009BFA13 `fidiv [refresh]`, whose row carries this
+009be380	- //   text as a same-TU copy).
+009be380	- // Identity (re-port, audit 2026-11-20; landed 2026-10-22 as "_global::FUN_009be380" on a row-local stand-in class): Ego_r.pdb /
+009be380	- //   FableWin.pdb ?CalcPresentationIntervalTime@CDisplayManager@@AAEMJJ@Z; Ego_d.pdb procedure of the same name in
+009be380	- //   lib_display_manager.obj (debug length 339, file id 600 = the display manager's .cpp, lines 862..865; parameters refresh_rate,
+009be380	- //   vsync_count, both type 0x12 long): line 863 a debug-only assert (274 bytes), 864 the return (12 bytes, our /Od 6: VC10 adds a
+009be380	- //   float store / reload; casting both operands gives the same bytes, the single cast is the text landed in 2026-10). It sits between
+009be380	- //   ReadDeviceRefreshRate 0x009BE340 (Ego_d lines 847..858) and DestroyDevice 0x009BE390 in retail, the Ego_d source order.
+009be380	+ // Retail: Fable.exe (TLC, VC7.1) @ 0x009BE380, 11 bytes.
+009be380	+ // Name: Ego_r.pdb, FableWin.pdb and Ego_d.pdb.
+009be380	+ // Unit: include-only row (Option S) of 0x009BF7E0, CreateDevice, whose file defines this function.
+009be380	- float CDisplayManager::CalcPresentationIntervalTime(long refresh_rate, long vsync_count)
+009be380	-     return (float)vsync_count / refresh_rate;
+009bf7e0	- // Flags: /EHsc
+009bf7e0	- //   shared by the four failures, 2 at 0x009BFB22). /EHsc because the expanded ReadDeviceRefreshRate throws (0x009BF9FC
+009bf7e0	- //   _CxxThrowException with ThrowInfo 0x013692F8); the function itself has no unwind state and no EH frame.
+009bf7e0	+ //   shared by the four failures, 2 at 0x009BFB22). The expanded ReadDeviceRefreshRate throws (0x009BF9FC _CxxThrowException with ThrowInfo 0x013692F8);
+009bf7e0	+ //   the function has no unwind state and no EH frame, with and without /EHsc.
+009bf7e0	+ // Unit: this file holds CreateDevice, ResetDevice 0x009BFB30, ReadDeviceRefreshRate 0x009BE340, CalcPresentationIntervalTime 0x009BE380 and IsAntiAliasingModeValid 0x009BE3C0 of
+009bf7e0	+ //   lib_display_manager.cpp in the order of its lines (202, 447, 847, 862, 956); CreateDevice and ResetDevice expand the last three. The rows of 0x009BFB30, 0x009BE340 and
+009bf7e0	+ //   0x009BE380 include it.
+009bf7e0	- // Fidelity: same-TU strong definition of 0x009BE340 (retail TU-mate)
+009bf7e0	+ // 0x009BFB30
+009bf7e0	+ CDisplayManager::ECreateDeviceSuccess CDisplayManager::ResetDevice(const CCreateDeviceParameters& parameters)
+009bf7e0	+     LastDeviceCreationParameters = parameters;
+009bf7e0	+     PreDeviceReset();
+009bf7e0	+     BackBufferSurface.Uninitialise();
+009bf7e0	+     DepthBufferSurface.Uninitialise();
+009bf7e0	+     RenderTargetSurface.Uninitialise();
+009bf7e0	+     RenderTargetDepthBuffer.Uninitialise();
+009bf7e0	+     BackBufferCopyTexture.Uninitialise();
+009bf7e0	+     CurrentMode = GetClosestMode(parameters.BackBufferDimensions, parameters.BackBufferBitDepth, parameters.ExclusiveMode);
+009bf7e0	+     CurrentScreenIndex = 0;
+009bf7e0	+     NoBackBuffers = parameters.BackBufferCount;
+009bf7e0	+     PresentationInterval = parameters.PresentationInterval;
+009bf7e0	+     memset(&PresentParams, 0, sizeof(PresentParams));
+009bf7e0	+     PresentParams.BackBufferWidth = CurrentMode.Width;
+009bf7e0	+     PresentParams.BackBufferHeight = CurrentMode.Height;
+009bf7e0	+     PresentParams.BackBufferFormat = CurrentMode.Format;
+009bf7e0	+     PresentParams.Windowed = !parameters.ExclusiveMode;
+009bf7e0	+     if (parameters.MultisampleType != SURFACE_MULTISAMPLE_NONE && !PresentParams.Windowed) {
+009bf7e0	+         if (IsAntiAliasingModeValid(parameters.MultisampleType, CPixelFormat(PresentParams.BackBufferFormat)))
+009bf7e0	+             MultisampleType = parameters.MultisampleType;
+009bf7e0	+         else
+009bf7e0	+             MultisampleType = SURFACE_MULTISAMPLE_NONE;
+009bf7e0	+     else
+009bf7e0	+         MultisampleType = SURFACE_MULTISAMPLE_NONE;
+009bf7e0	+     PresentParams.MultiSampleType = (D3DMULTISAMPLE_TYPE)MultisampleType;
+009bf7e0	+     PresentParams.SwapEffect = D3DSWAPEFFECT_DISCARD;
+009bf7e0	+     PresentParams.EnableAutoDepthStencil = 1;
+009bf7e0	+     PresentParams.AutoDepthStencilFormat = GetClosestDepthBufferFormat(CurrentMode, parameters.ZBufferBitDepth).GetAsD3DPixelFormat();
+009bf7e0	+     PresentParams.hDeviceWindow = WindowHandle;
+009bf7e0	+     PresentParams.BackBufferCount = NoBackBuffers;
+009bf7e0	+     if (parameters.ExclusiveMode) {
+009bf7e0	+         PresentParams.FullScreen_RefreshRateInHz = parameters.RefreshRate;
+009bf7e0	+         PresentParams.PresentationInterval = CalculateD3DPresentationInterval(PresentationInterval);
+009bf7e0	+     else {
+009bf7e0	+         PresentParams.FullScreen_RefreshRateInHz = 0;
+009bf7e0	+         PresentParams.PresentationInterval = 0;
+009bf7e0	+     HRESULT hr = D3DDevice->Reset(&PresentParams);
+009bf7e0	+     if (hr < 0) {
+009bf7e0	+         if (hr == (HRESULT)0x88760868) {                                     // D3DERR_DEVICELOST
+009bf7e0	+             DeviceLostFlag = true;
+009bf7e0	+             return CREATE_DEVICE_DEVICE_LOST;
+009bf7e0	+         DeviceLostFlag = false;
+009bf7e0	+         return CREATE_DEVICE_FAILED;
+009bf7e0	+     DeviceLostFlag = false;
+009bf7e0	+     RefreshRate = ReadDeviceRefreshRate();
+009bf7e0	+     PresentationIntervalTime = CalcPresentationIntervalTime(RefreshRate, PresentationInterval.VSyncCount);
+009bf7e0	+     IDirect3DSurface9* pbackbuffer_surface;
+009bf7e0	+     hr = D3DDevice->GetBackBuffer(0, 0, 0, &pbackbuffer_surface);
+009bf7e0	+     if (hr < 0)
+009bf7e0	+         return CREATE_DEVICE_FAILED;
+009bf7e0	+     BackBufferSurface.InitialiseFromPreallocatedSurface(pbackbuffer_surface, false);
+009bf7e0	+     BackBufferDimensions = BackBufferSurface.GetDimensions();
+009bf7e0	+     BackBufferFormat = BackBufferSurface.GetPixelFormat();
+009bf7e0	+     IDirect3DSurface9* pdepthbuffer_surface;
+009bf7e0	+     hr = D3DDevice->GetDepthStencilSurface(&pdepthbuffer_surface);
+009bf7e0	+     if (hr < 0)
+009bf7e0	+         return CREATE_DEVICE_FAILED;
+009bf7e0	+     DepthBufferSurface.InitialiseFromPreallocatedSurface(pdepthbuffer_surface, false);
+009bf7e0	+     DepthBufferFormat = DepthBufferSurface.GetPixelFormat();
+009bf7e0	+     RenderTargetSurface = BackBufferSurface;
+009bf7e0	+     RenderTargetDepthBuffer = DepthBufferSurface;
+009bf7e0	+     RenderTargetDimensions = BackBufferDimensions;
+009bf7e0	+     ExclusiveMode = parameters.ExclusiveMode;
+009bf7e0	+     if (!SetupDepthAndBackBufferTextures())
+009bf7e0	+         return CREATE_DEVICE_FAILED;
+009bf7e0	+     if (!PostDeviceReset())
+009bf7e0	+         return CREATE_DEVICE_FAILED;
+009bf7e0	+     return CREATE_DEVICE_SUCCESS;
+009bf7e0	+ // 0x009BE340
+009bf7e0	- // Fidelity: same-TU strong definition of 0x009BE380 (retail TU-mate)
+009bf7e0	+ // 0x009BE380
+009bf7e0	- // Fidelity: same-TU strong definition of 0x009BE3C0 (retail TU-mate)
+009bf7e0	+ // 0x009BE3C0 (no row of its own)
+009bfb30	- // Retail: Fable.exe (TLC, VC7.1) @ 0x009BFB30, `ret 4`.
+009bfb30	- // Name: Ego_r.pdb, FableWin.pdb and Ego_d.pdb. Model: 0x009BF7E0, CreateDevice.
+009bfb30	- // Expanded functions of the same .cpp, written out here because their homes are functions of their own (CreateDevice, 0x009BF7E0, needs /EHsc, which this row does not have): IsAntiAliasingModeValid 0x009BE3C0, ReadDeviceRefreshRate 0x009BE340, CalcPresentationIntervalTime 0x009BE380.
+009bfb30	- // Callees: PreDeviceReset 0x009BF500, PostDeviceReset 0x009BF550, GetClosestMode 0x009BF600, GetClosestDepthBufferFormat 0x009BEBB0, CalculateD3DPresentationInterval 0x009BE2D0,
+009bfb30	- //   SetupDepthAndBackBufferTextures 0x009BEE40, and of CSurface, CTexture and CPixelFormat.
+009bfb30	- #include <string.h>
+009bfb30	+ // Retail: Fable.exe (TLC, VC7.1) @ 0x009BFB30, 830 bytes.
+009bfb30	+ // Name: Ego_r.pdb, FableWin.pdb and Ego_d.pdb.
+009bfb30	+ // Unit: include-only row (Option S) of 0x009BF7E0, CreateDevice, whose file defines this function.
+009bfb30	- CDisplayManager::ECreateDeviceSuccess CDisplayManager::ResetDevice(const CCreateDeviceParameters& parameters)
+009bfb30	-     LastDeviceCreationParameters = parameters;
+009bfb30	-     PreDeviceReset();
+009bfb30	-     BackBufferSurface.Uninitialise();
+009bfb30	-     DepthBufferSurface.Uninitialise();
+009bfb30	-     RenderTargetSurface.Uninitialise();
+009bfb30	-     RenderTargetDepthBuffer.Uninitialise();
+009bfb30	-     BackBufferCopyTexture.Uninitialise();
+009bfb30	-     CurrentMode = GetClosestMode(parameters.BackBufferDimensions, parameters.BackBufferBitDepth, parameters.ExclusiveMode);
+009bfb30	-     CurrentScreenIndex = 0;
+009bfb30	-     NoBackBuffers = parameters.BackBufferCount;
+009bfb30	-     PresentationInterval = parameters.PresentationInterval;
+009bfb30	-     memset(&PresentParams, 0, sizeof(PresentParams));
+009bfb30	-     PresentParams.BackBufferWidth = CurrentMode.Width;
+009bfb30	-     PresentParams.BackBufferHeight = CurrentMode.Height;
+009bfb30	-     PresentParams.BackBufferFormat = CurrentMode.Format;
+009bfb30	-     PresentParams.Windowed = !parameters.ExclusiveMode;
+009bfb30	-     if (parameters.MultisampleType != SURFACE_MULTISAMPLE_NONE && !PresentParams.Windowed) {
+009bfb30	-         CPixelFormat pixel_format(PresentParams.BackBufferFormat);
+009bfb30	-         ESurfaceMultisampleType multisampling_mode = parameters.MultisampleType;
+009bfb30	-         if (D3D->CheckDeviceMultiSampleType(D3DADAPTER_DEFAULT, D3DDeviceCaps.DeviceType, pixel_format.GetAsD3DPixelFormat(), 0, (D3DMULTISAMPLE_TYPE)multisampling_mode, 0) == 0)
+009bfb30	-             MultisampleType = parameters.MultisampleType;
+009bfb30	-         else
+009bfb30	-             MultisampleType = SURFACE_MULTISAMPLE_NONE;
+009bfb30	-     else
+009bfb30	-         MultisampleType = SURFACE_MULTISAMPLE_NONE;
+009bfb30	-     PresentParams.MultiSampleType = (D3DMULTISAMPLE_TYPE)MultisampleType;
+009bfb30	-     PresentParams.SwapEffect = D3DSWAPEFFECT_DISCARD;
+009bfb30	-     PresentParams.EnableAutoDepthStencil = 1;
+009bfb30	-     PresentParams.AutoDepthStencilFormat = GetClosestDepthBufferFormat(CurrentMode, parameters.ZBufferBitDepth).GetAsD3DPixelFormat();
+009bfb30	-     PresentParams.hDeviceWindow = WindowHandle;
+009bfb30	-     PresentParams.BackBufferCount = NoBackBuffers;
+009bfb30	-     if (parameters.ExclusiveMode) {
+009bfb30	-         PresentParams.FullScreen_RefreshRateInHz = parameters.RefreshRate;
+009bfb30	-         PresentParams.PresentationInterval = CalculateD3DPresentationInterval(PresentationInterval);
+009bfb30	-     else {
+009bfb30	-         PresentParams.FullScreen_RefreshRateInHz = 0;
+009bfb30	-         PresentParams.PresentationInterval = 0;
+009bfb30	-     HRESULT hr = D3DDevice->Reset(&PresentParams);
+009bfb30	-     if (hr < 0) {
+009bfb30	-         if (hr == (HRESULT)0x88760868) {                                     // D3DERR_DEVICELOST
+009bfb30	-             DeviceLostFlag = true;
+009bfb30	-             return CREATE_DEVICE_DEVICE_LOST;
+009bfb30	-         DeviceLostFlag = false;
+009bfb30	-         return CREATE_DEVICE_FAILED;
+009bfb30	-     DeviceLostFlag = false;
+009bfb30	-         D3DDISPLAYMODE mode;
+009bfb30	-         if (D3D->GetAdapterDisplayMode(D3DADAPTER_DEFAULT, &mode) < 0)
+009bfb30	-             throw CGenericException();
+009bfb30	-         RefreshRate = mode.RefreshRate;
+009bfb30	-         PresentationIntervalTime = (float)PresentationInterval.VSyncCount / (long)mode.RefreshRate;
+009bfb30	-     IDirect3DSurface9* pbackbuffer_surface;
+009bfb30	-     hr = D3DDevice->GetBackBuffer(0, 0, 0, &pbackbuffer_surface);
+009bfb30	-     if (hr < 0)
+009bfb30	-         return CREATE_DEVICE_FAILED;
+009bfb30	-     BackBufferSurface.InitialiseFromPreallocatedSurface(pbackbuffer_surface, false);
+009bfb30	-     BackBufferDimensions = BackBufferSurface.GetDimensions();
+009bfb30	-     BackBufferFormat = BackBufferSurface.GetPixelFormat();
+009bfb30	-     IDirect3DSurface9* pdepthbuffer_surface;
+009bfb30	-     hr = D3DDevice->GetDepthStencilSurface(&pdepthbuffer_surface);
+009bfb30	-     if (hr < 0)
+009bfb30	-         return CREATE_DEVICE_FAILED;
+009bfb30	-     DepthBufferSurface.InitialiseFromPreallocatedSurface(pdepthbuffer_surface, false);
+009bfb30	-     DepthBufferFormat = DepthBufferSurface.GetPixelFormat();
+009bfb30	-     RenderTargetSurface = BackBufferSurface;
+009bfb30	-     RenderTargetDepthBuffer = DepthBufferSurface;
+009bfb30	-     RenderTargetDimensions = BackBufferDimensions;
+009bfb30	-     ExclusiveMode = parameters.ExclusiveMode;
+009bfb30	-     if (!SetupDepthAndBackBufferTextures())
+009bfb30	-         return CREATE_DEVICE_FAILED;
+009bfb30	-     if (!PostDeviceReset())
+009bfb30	-         return CREATE_DEVICE_FAILED;
+009bfb30	-     return CREATE_DEVICE_SUCCESS;
+009c0e50	- // CDisplayManager::Init(const CDisplayManagerInit& init, bool windowed) -- set up the display: record the 2D/shader/window options, create
+009c0e50	- // Direct3D 9, replace the vsync callback timer, read the HAL caps (falling back to the reference device), create the device with the
+009c0e50	- // requested size clamped to at least 32x32 (throwing when it does not succeed), resize the window to the back buffer and, with 2D enabled,
+009c0e50	- // create the render manager (plus the shader render manager) before initialising the virtual pixels.
+009c0e50	- // Retail: Fable.exe (TLC, VC7.1) function @ 0x009C0E50, length 500 bytes, `ret 8`.
+009c0e50	- // Callees: Direct3DCreate9 0x00BFEFB0 (static stub); operator new 0x00BFEA1A / delete 0x00BFE9BC; CVsyncCallbackTimer ctor 0x009F70E0 /
+009c0e50	- // dtor 0x009F7330 (manifest "Init_ListHeads" / "CEngineScreenEffectOutlineGlow::FinishWithDynamicTextures" are propagated); IDirect3D9 slot
+009c0e50	- // 14 (+0x38) GetDeviceCaps; CDisplayManager::CreateDevice 0x009BF7E0; _CxxThrowException 0x00BFEB84 (ThrowInfo 0x013692F8);
+009c0e50	- // ResizeWindowToBackBufferSize 0x009BE490; CWideString::operator= 0x0099B7D0; CRenderManager2D ctor 0x009D9A30 (derived vtable
+009c0e50	- // 0x0129B400); CRenderManagerCore::Init 0x00A0A940; CShaderRenderManager::Initialise 0x0098ACF0 on 0x013BC470; InitVirtualPixels 0x009BE980.
+009c0e50	- // Layout (descriptive, retail offsets): render manager +0x8, IDirect3D9 +0x54, device +0x58, caps +0x5c, windowed +0x1a0, +0x1a4, 2D +0x1b0,
+009c0e50	- // shaders +0x1b1, window +0x1b4, +0x214, +0x255, font path +0x258, render flags +0x260, vsync callback timer +0x294; CDisplayManagerInit and
+009c0e50	- // CCreateDeviceParameters fields as commented (names descriptive).
+009c0e50	- // Shape: the two owned pointers are auto pointers whose operator= deletes the old object after storing the new one (the new-expression runs
+009c0e50	- // first); width, height AND bit depth are read into locals before the clamps (loading only width/height reorders the loads); the device
+009c0e50	- // parameters come from an inline member-init ctor; the exception is an empty class with a user ctor (no zero store; the byte copy reads the
+009c0e50	- // dead bool slot); the render-manager base is polymorphic so the derived ctor overwrites the vptr and the object is 0x3ea4 bytes.
+009c0e50	+ // CDisplayManager::Init(init, exclusive mode) -- takes over the settings, makes Direct3D, the timer and the device, and the render manager
+009c0e50	- // NF52 (round 7): the made-up global g_ShaderRenderManager (0x013BC470) is the private static
+009c0e50	- //   ?SingletonInstance@CShaderRenderManager@@0V1@A, reached through the public inline ?Get@CShaderRenderManager@@SIAAV1@XZ of the
+009c0e50	- //   shared engine/CShaderRenderManager.h (its Initialise 0x0098ACF0 declaration too); the local CShaderRenderManager and CWideString
+009c0e50	- //   models are deleted (the header brings fable_string.h's CWideString: operator= 0x0099B7D0 out of line).
+009c0e50	- // DEF73 (run vsync, 2026-12-09, F-DEF72-3): the made-up CDynamicTextureList at +0x294 is CVsyncCallbackTimer. Its ctor 0x009F70E0 and dtor
+009c0e50	- //   0x009F7330 are landed as ??0CVsyncCallbackTimer@@QAE@XZ / ??1CVsyncCallbackTimer@@QAE@XZ (Ego_r.pdb + FableWin.pdb; neither PDB holds a
+009c0e50	- //   CDynamicTextureList), and engine/CVsyncCallbackTimer.h (Ego_d layout) puts CDisplayManager's VsyncCallbackTimer at +0x294, where the
+009c0e50	- //   landed CreateDevice 0x009BF7E0 reads it. The class comes from that header (new opt-ins _CTOR and _SIZE: 0x14 bytes, `push 14h`).
+009c0e50	+ // Retail: Fable.exe (TLC, VC7.1) @ 0x009C0E50, 500 bytes, `ret 8`.
+009c0e50	+ // Name: Ego_r.pdb, FableWin.pdb and Ego_d.pdb.
+009c0e50	+ // Callees: Direct3DCreate9 0x00BFEFB0, CVsyncCallbackTimer 0x009F70E0 / 0x009F7330, CreateDevice 0x009BF7E0, ResizeWindowToBackBufferSize 0x009BE490, CWideString::operator= 0x0099B7D0,
+009c0e50	+ //   CRenderManager2D 0x009D9A30, CRenderManagerCore::Init 0x00A0A940, CShaderRenderManager::Initialise 0x0098ACF0, InitVirtualPixels 0x009BE980.
+009c0e50	+ extern "C" IDirect3D9* __stdcall Direct3DCreate9(unsigned int sdk_version);
+009c0e50	+ void CDisplayManager::Init(const CDisplayManagerInit& init, bool exclusive_mode)
+009c0e50	+     DeviceLostFlag = false;
+009c0e50	+     ExclusiveMode = exclusive_mode;
+009c0e50	+     UsingRenderManager = init.UseRenderManager;
+009c0e50	+     UsingShaderRenderManager = init.UseShaderRenderManager && init.UseRenderManager;
+009c0e50	+     MultisampleType = SURFACE_MULTISAMPLE_NONE;
+009c0e50	+     Rendering = false;
+009c0e50	+     WindowHandle = init.WindowHandle;
+009c0e50	+     D3D = Direct3DCreate9(0x20);
+009c0e50	+     VsyncCallbackTimer.reset(new CVsyncCallbackTimer);
+009c0e50	+     if (D3D->GetDeviceCaps(D3DADAPTER_DEFAULT, D3DDEVTYPE_HAL, &D3DDeviceCaps) < 0)
+009c0e50	+         D3D->GetDeviceCaps(D3DADAPTER_DEFAULT, D3DDEVTYPE_REF, &D3DDeviceCaps);
+009c0e50	- extern "C" IDirect3D9* __stdcall Direct3DCreate9(unsigned int sdkVersion);   // 0x00BFEFB0
+009c0e50	- struct CRenderManagerCore {
+009c0e50	-     void Init(IDirect3DDevice9* device);               // 0x00A0A940
+009c0e50	- struct CRenderManager2D : CRenderManagerCore {
+009c0e50	-     unsigned char _body[0x3ea0];
+009c0e50	-     CRenderManager2D(CDisplayManager* displayManager, const CWideString& fontPath, unsigned long b);   // 0x009D9A30
+009c0e50	- class CRenderManager : public CRenderManager2D { public:             // vtable 0x0129B400
+009c0e50	-     CRenderManager(CDisplayManager* displayManager, const CWideString& fontPath, unsigned long b)
+009c0e50	-         : CRenderManager2D(displayManager, fontPath, b) {}
+009c0e50	- template <class T> struct CAutoPtr {
+009c0e50	-     T* m_p;
+009c0e50	-     void operator=(T* p)
+009c0e50	-         T* old = m_p;
+009c0e50	-         m_p = p;
+009c0e50	-         delete old;
+009c0e50	-     T* operator->() const { return m_p; }
+009c0e50	-     operator T*() const { return m_p; }
+009c0e50	- struct CCreateDeviceParameters {
+009c0e50	-     unsigned long Window;                              // +0x00
+009c0e50	-     long Width;                                        // +0x04
+009c0e50	-     long Height;                                       // +0x08
+009c0e50	-     long BitDepth;                                     // +0x0c
+009c0e50	-     unsigned long A;                                   // +0x10
+009c0e50	-     unsigned long B;                                   // +0x14
+009c0e50	-     long RefreshRate;                                  // +0x18
+009c0e50	-     bool Windowed;                                     // +0x1c
+009c0e50	-     unsigned char _pad1d[3];
+009c0e50	-     bool C;                                            // +0x20
+009c0e50	-     bool D;                                            // +0x21
+009c0e50	-     unsigned char _pad22[2];
+009c0e50	-     long F;                                            // +0x24
+009c0e50	-     long G;                                            // +0x28
+009c0e50	-     CCreateDeviceParameters(unsigned long window, long width, long height, long bitDepth, bool a, bool b, long refreshRate, bool windowed,
+009c0e50	-                             bool c, bool d, long f, long g)
+009c0e50	-         : Window(window), Width(width), Height(height), BitDepth(bitDepth), A(a), B(b), RefreshRate(refreshRate), Windowed(windowed),
+009c0e50	-           C(c), D(d), F(f), G(g) {}
+009c0e50	- class CDisplayManagerInit { public:
+009c0e50	-     long Width;                                        // +0x00
+009c0e50	-     long Height;                                       // +0x04
+009c0e50	-     long BitDepth;                                     // +0x08
+009c0e50	-     long RefreshRate;                                  // +0x0c
+009c0e50	-     bool Use2D;                                        // +0x10
+009c0e50	-     bool UseShaders;                                   // +0x11
+009c0e50	-     unsigned char _pad12[2];
+009c0e50	-     unsigned long Window;                              // +0x14
+009c0e50	-     bool A;                                            // +0x18
+009c0e50	-     bool B;                                            // +0x19
+009c0e50	-     unsigned char _pad1a[2];
+009c0e50	-     long G;                                            // +0x1c
+009c0e50	-     unsigned char _pad20[8];
+009c0e50	-     bool C;                                            // +0x28
+009c0e50	-     bool D;                                            // +0x29
+009c0e50	-     unsigned char _pad2a[2];
+009c0e50	-     long F;                                            // +0x2c
+009c0e50	-     unsigned char _pad30[4];
+009c0e50	-     unsigned long RenderFlags;                         // +0x34
+009c0e50	-     CWideString FontPath;                              // +0x38
+009c0e50	- enum ECreateDeviceSuccess { CREATE_DEVICE_FAILED, CREATE_DEVICE_RETRY, CREATE_DEVICE_OK };
+009c0e50	- class CDisplayManager { public:
+009c0e50	-     unsigned char _pad000[8];
+009c0e50	-     CAutoPtr<CRenderManager> PRenderManager;           // +0x008
+009c0e50	-     unsigned char _pad00c[0x54 - 0xc];
+009c0e50	-     IDirect3D9* PD3D;                                  // +0x054
+009c0e50	-     IDirect3DDevice9* PDevice;                         // +0x058
+009c0e50	-     D3DCAPS9 Caps;                                     // +0x05c
+009c0e50	-     unsigned char _pad18c[0x1a0 - 0x18c];
+009c0e50	-     bool Windowed;                                     // +0x1a0
+009c0e50	-     unsigned char _pad1a1[3];
+009c0e50	-     long FrameCount;                                   // +0x1a4
+009c0e50	-     unsigned char _pad1a8[8];
+009c0e50	-     bool Use2D;                                        // +0x1b0
+009c0e50	-     bool UseShaders;                                   // +0x1b1
+009c0e50	-     unsigned char _pad1b2[2];
+009c0e50	-     unsigned long Window;                              // +0x1b4
+009c0e50	-     unsigned char _pad1b8[0x214 - 0x1b8];
+009c0e50	-     bool Flag214;                                      // +0x214
+009c0e50	-     unsigned char _pad215[0x255 - 0x215];
+009c0e50	-     bool Flag255;                                      // +0x255
+009c0e50	-     unsigned char _pad256[2];
+009c0e50	-     CWideString FontPath;                              // +0x258
+009c0e50	-     unsigned char _pad25c[4];
+009c0e50	-     unsigned long RenderFlags;                         // +0x260
+009c0e50	-     unsigned char _pad264[0x294 - 0x264];
+009c0e50	-     CAutoPtr<CVsyncCallbackTimer> VsyncCallbackTimer;  // +0x294
+009c0e50	-     ECreateDeviceSuccess CreateDevice(const CCreateDeviceParameters& params);   // 0x009BF7E0
+009c0e50	-     void ResizeWindowToBackBufferSize();               // 0x009BE490
+009c0e50	-     void InitVirtualPixels();                          // 0x009BE980
+009c0e50	-     void Init(const CDisplayManagerInit& init, bool windowed);
+009c0e50	- void CDisplayManager::Init(const CDisplayManagerInit& init, bool windowed)
+009c0e50	-     Flag255 = false;
+009c0e50	-     Windowed = windowed;
+009c0e50	-     Use2D = init.Use2D;
+009c0e50	-     UseShaders = init.UseShaders && init.Use2D;
+009c0e50	-     FrameCount = 0;
+009c0e50	-     Flag214 = false;
+009c0e50	-     Window = init.Window;
+009c0e50	-     PD3D = Direct3DCreate9(0x20);
+009c0e50	-     VsyncCallbackTimer = new CVsyncCallbackTimer;
+009c0e50	-     if (PD3D->GetDeviceCaps(0, D3DDEVTYPE_HAL, &Caps) < 0)
+009c0e50	-         PD3D->GetDeviceCaps(0, D3DDEVTYPE_REF, &Caps);
+009c0e50	-     long bitDepth = init.BitDepth;
+009c0e50	+     long depth = init.Depth;
+009c0e50	-     CCreateDeviceParameters params(Window, width, height, bitDepth, init.A, init.B, init.RefreshRate, windowed, init.C, init.D,
+009c0e50	-                                    init.F, init.G);
+009c0e50	-     if (CreateDevice(params) != CREATE_DEVICE_OK)
+009c0e50	+     CCreateDeviceParameters parameters;
+009c0e50	+     parameters.WinHandle = WindowHandle;
+009c0e50	+     parameters.BackBufferDimensions.X = width;
+009c0e50	+     parameters.BackBufferDimensions.Y = height;
+009c0e50	+     parameters.BackBufferBitDepth = depth;
+009c0e50	+     parameters.ZBufferBitDepth = init.ZBufferDepth;
+009c0e50	+     parameters.BackBufferCount = init.NoBackBuffers;
+009c0e50	+     parameters.RefreshRate = init.RefreshRate;
+009c0e50	+     parameters.ExclusiveMode = exclusive_mode;
+009c0e50	+     parameters.PresentationInterval.PresentImmediate = init.PresentImmediate;
+009c0e50	+     parameters.PresentationInterval.PresentImmediateIfSyncMissed = init.PresentImmediatelyIfMissedVSync;
+009c0e50	+     parameters.PresentationInterval.VSyncCount = init.PresentationIntevalVSyncCount;
+009c0e50	+     parameters.MultisampleType = init.MultisampleType;
+009c0e50	+     if (CreateDevice(parameters) != CREATE_DEVICE_SUCCESS)
+009c0e50	-     RenderFlags = init.RenderFlags;
+009c0e50	-     if (Use2D) {
+009c0e50	-         FontPath = init.FontPath;
+009c0e50	-         PRenderManager = new CRenderManager(this, FontPath, init.RenderFlags);
+009c0e50	-         PRenderManager->Init(PDevice);
+009c0e50	-         if (UseShaders)
+009c0e50	-             CShaderRenderManager::Get().Initialise(PRenderManager, PDevice);
+009c0e50	+     RenderManagerInitFlags = init.RenderManagerInitFlags;
+009c0e50	+     if (UsingRenderManager) {
+009c0e50	+         ShaderResourcePath = init.ShaderResourcePath;
+009c0e50	+         PRenderManager.reset(new CRenderManager(*this, ShaderResourcePath, init.RenderManagerInitFlags));
+009c0e50	+         PRenderManager->Init(D3DDevice);
+009c0e50	+         if (UsingShaderRenderManager)
+009c0e50	+             CShaderRenderManager::Get().Initialise(PRenderManager.get(), D3DDevice);
+009c1050	- // CDisplayManager::SetClientWindow(HWND window) -- re-target the display at a new client window: drop the back/depth buffer surfaces, release the device, recreate it windowed for the window's client size (at least 32x32) reusing the last creation parameters, then re-initialise the device state and replace the render manager (when one exists) with a fresh one bound to the new device
+009c1050	+ // CDisplayManager::SetClientWindow(window) -- makes the device again for another window, with its size and at least 32 by 32
+009c1050	- // Retail: Fable.exe (TLC, VC7.1) function @ 0x009C1050, length 317 bytes (`ret 4`). Callees: CSurface::Uninitialise 0x9F2E20, GetCurrentWindowedSettings 0x9BED10, CreateDevice 0x9BF7E0, 0x9BE490, operator new 0xBFEA1A (0x3EA4 bytes), render-manager base ctor 0x9D9A30 + vtable 0x0129B400, Init 0xA0A940.
+009c1050	- // Layout: PDB CDisplayManager, except LastDeviceCreationParameters sits at +0x268 in retail (Ego_r.pdb says +0x270): the STLport list DeviceResetCallbacks
+009c1050	- // is one node pointer (4 bytes) where the PDB build's list is 12. The skipped +0x284 is ExclusiveMode, stored false.
+009c1050	- // Naming (NF142, 2026-11-20, q6305): 0x009F2E20 respelled in place in the row's existing local CSurface model, Release -> Uninitialise
+009c1050	- //   (Ego_r.pdb 0x00B46AF0 + FableWin.pdb 0x030C99C0 ?Uninitialise@CSurface@@QAEXXZ; no PDB has CSurface::Release).
+009c1050	- // Note: the block scope lets bitDepth take the dead argument slot; the store order of params is the retail order.
+009c1050	- struct HWND__; typedef HWND__* HWND;
+009c1050	- struct IDirect3DDevice9 { virtual long __stdcall QueryInterface(void*, void**); virtual unsigned long __stdcall AddRef(); virtual unsigned long __stdcall Release(); };
+009c1050	- class C2DExtentsI { public: long X, Y; C2DExtentsI() : X(0), Y(0) { } };
+009c1050	- struct CPresentationIntervalDesc { long Type, Interval; };
+009c1050	- struct CCreateDeviceParameters {
+009c1050	-     HWND WinHandle; C2DExtentsI BackBufferDimensions; long BackBufferBitDepth; long ZBufferBitDepth; long BackBufferCount;
+009c1050	-     long RefreshRate; bool ExclusiveMode; CPresentationIntervalDesc PresentationInterval; long MultisampleType;
+009c1050	- class CWideString { public: void* PData; };
+009c1050	- class CSurface { public: void Uninitialise(); unsigned char _d[0x10]; };   // Uninitialise 0x009F2E20
+009c1050	- struct CRenderManagerBase {
+009c1050	-     CRenderManagerBase(CDisplayManager* display, const CWideString& shaderPath, unsigned long flags);
+009c1050	-     void Init(IDirect3DDevice9* device);
+009c1050	- class CRenderManager : public CRenderManagerBase { public:
+009c1050	-     CRenderManager(CDisplayManager* display, const CWideString& shaderPath, unsigned long flags) : CRenderManagerBase(display, shaderPath, flags) { }
+009c1050	-     unsigned char _d[0x3ea4 - 4];
+009c1050	- class CDisplayManager {
+009c1050	-     bool SetClientWindow(HWND window);
+009c1050	-     void GetCurrentWindowedSettings(HWND window, C2DExtentsI& dims, long& bitDepth);   // 0x009BED10 ?GetCurrentWindowedSettings@CDisplayManager@@AAEXPAUHWND__@@AAVC2DExtentsI@@AAJ@Z (Ego_r / FableWin, private; P4A_C7A: was the made-up GetWindowDimensions)
+009c1050	-     long CreateDevice(const CCreateDeviceParameters* params);
+009c1050	-     void ResizeWindowToBackBufferSize();   // 0x009BE490 ?ResizeWindowToBackBufferSize@CDisplayManager@@QAEXXZ (Ego_r / FableWin; the donor SetClientWindow calls it)
+009c1050	-     long _pad00;
+009c1050	-     void* SystemManager;                                  // +0x04
+009c1050	-     CRenderManagerBase* PRenderManager;                   // +0x08
+009c1050	-     CSurface RenderTargetSurface, RenderTargetDepthBuffer;// +0x0c, +0x1c
+009c1050	-     CSurface BackBufferSurface, DepthBufferSurface;       // +0x2c, +0x3c
+009c1050	-     unsigned char _pad4c[0x58 - 0x4c];
+009c1050	-     IDirect3DDevice9* D3DDevice;                          // +0x58
+009c1050	-     unsigned char _pad5c[0x258 - 0x5c];
+009c1050	-     CWideString ShaderResourcePath;                       // +0x258
+009c1050	-     long FrameCounter;                                    // +0x25c
+009c1050	-     unsigned long RenderManagerInitFlags;                 // +0x260
+009c1050	-     void* DeviceResetCallbacks;                           // +0x264 (STLport list: one node pointer)
+009c1050	-     CCreateDeviceParameters LastDeviceCreationParameters; // +0x268
+009c1050	+ // Retail: Fable.exe (TLC, VC7.1) @ 0x009C1050, 317 bytes, `ret 4`.
+009c1050	+ // Name: Ego_r.pdb, FableWin.pdb and Ego_d.pdb.
+009c1050	+ // Callees: CSurface::Uninitialise 0x009F2E20, GetCurrentWindowedSettings 0x009BED10, CreateDevice 0x009BF7E0, ResizeWindowToBackBufferSize 0x009BE490, CRenderManager2D 0x009D9A30,
+009c1050	+ //   CRenderManagerCore::Init 0x00A0A940.
+009c1050	-         C2DExtentsI dims;
+009c1050	-         long bitDepth;
+009c1050	-         GetCurrentWindowedSettings(window, dims, bitDepth);
+009c1050	-         long width = dims.X;
+009c1050	-         if (width <= 32) width = 32;
+009c1050	-         long height = dims.Y;
+009c1050	-         if (height <= 32) height = 32;
+009c1050	-         CCreateDeviceParameters params;
+009c1050	-         params.ZBufferBitDepth = LastDeviceCreationParameters.ZBufferBitDepth;
+009c1050	-         params.BackBufferCount = LastDeviceCreationParameters.BackBufferCount;
+009c1050	-         params.RefreshRate = LastDeviceCreationParameters.RefreshRate;
+009c1050	-         params.PresentationInterval = LastDeviceCreationParameters.PresentationInterval;
+009c1050	-         params.MultisampleType = LastDeviceCreationParameters.MultisampleType;
+009c1050	-         params.BackBufferDimensions.Y = height;
+009c1050	-         params.BackBufferDimensions.X = width;
+009c1050	-         params.WinHandle = window;
+009c1050	-         params.BackBufferBitDepth = bitDepth;
+009c1050	-         params.ExclusiveMode = false;
+009c1050	-         if (CreateDevice(&params) != 2)
+009c1050	+         C2DExtentsI dimensions(0, 0);
+009c1050	+         long bit_depth;
+009c1050	+         GetCurrentWindowedSettings(window, dimensions, bit_depth);
+009c1050	+         long width = dimensions.X;
+009c1050	+         if (width <= 32)
+009c1050	+             width = 32;
+009c1050	+         long height = dimensions.Y;
+009c1050	+         if (height <= 32)
+009c1050	+             height = 32;
+009c1050	+         CCreateDeviceParameters parameters;
+009c1050	+         parameters.ZBufferBitDepth = LastDeviceCreationParameters.ZBufferBitDepth;
+009c1050	+         parameters.BackBufferCount = LastDeviceCreationParameters.BackBufferCount;
+009c1050	+         parameters.RefreshRate = LastDeviceCreationParameters.RefreshRate;
+009c1050	+         parameters.PresentationInterval = LastDeviceCreationParameters.PresentationInterval;
+009c1050	+         parameters.MultisampleType = LastDeviceCreationParameters.MultisampleType;
+009c1050	+         parameters.BackBufferDimensions.Y = height;
+009c1050	+         parameters.BackBufferDimensions.X = width;
+009c1050	+         parameters.WinHandle = window;
+009c1050	+         parameters.BackBufferBitDepth = bit_depth;
+009c1050	+         parameters.ExclusiveMode = false;
+009c1050	+         if (CreateDevice(parameters) != CREATE_DEVICE_SUCCESS)
+009c1050	-     if (PRenderManager) {
+009c1050	-         CRenderManagerBase* manager = new CRenderManager(this, ShaderResourcePath, RenderManagerInitFlags);
+009c1050	-         CRenderManagerBase* old = PRenderManager;
+009c1050	-         PRenderManager = manager;
+009c1050	-         delete old;
+009c1050	+     if (PRenderManager.get()) {
+009c1050	+         PRenderManager.reset(new CRenderManager(*this, ShaderResourcePath, RenderManagerInitFlags));
+00aecf90	- // CParticleEmitter::ShouldSpawn(const C3DVector&) const -- continuous emitters always spawn; otherwise only when the position lies within MaxSpawnDistance of the particle engine camera
+00aecf90	- // Retail: Fable.exe (TLC, VC7.1) function @ 0x00AECF90, length 118 bytes (padded to 128).
+00aecf90	- // Leaf: ShouldSpawn
+00aecf90	- // Plan phase 4 (2026-11-05), C3DVector wave: the local C3DVector stand-in replaced by the shared engine/C3DVector.h (PDB C3DVector TPI 0x2783: public X/Y/Z at 0/4/8, size 12).
+00aecf90	- // Naming wave 35c (caller respell): calls 0x00AEAB10 as NParticleEngine::GetEnvironmentInteraction() (?GetEnvironmentInteraction@NParticleEngine@@YIAAVCAEnvironmentInteraction@1@XZ, FableWin.pdb); the object is the CAEnvironmentInteraction (was CParticleCamera* GetParticleCamera()); its slot 6 keeps the local name.
+00aecf90	- // Callees: the particle-engine camera getter @ 0x00AEAB10 (returns the global 0x013D2E2C; manifest label
+00aecf90	- // "GFGetPreMainMemoryUsed" is propagated), the camera's virtual GetPosition() at slot 6 (+0x18, C3DVector by hidden pointer).
+00aecf90	- // Layout (retail, as the landed CParticleEmitter rows): the PDB bit-field group at +0x40 (ContinuousEmitter = bit 7, tested
+00aecf90	- // with `test al,al ; js`), MaxSpawnDistance +0x158 (PDB +0x164 minus the 12 bytes of narrower retail containers).
+00aecf90	- // Shape: the camera position is fetched before the flag test; the delta is a NAMED C3DVector built by a value operator-
+00aecf90	- // (memberwise user copy ctor, so the three differences stay on the FPU stack); the length squared is summed first and the
+00aecf90	- // limit squared second, and the test is written `!(lengthSq <= max * max)` -- that gives retail's `test ah,1 ; je`
+00aecf90	- // (`>` gives `test ah,5 ; jp`, `max*max < lengthSq` squares the limit first).
+00aecf90	- class CAEnvironmentInteraction { public:
+00aecf90	- CAEnvironmentInteraction& __fastcall GetEnvironmentInteraction();   // 0x00AEAB10 (returns *PEnvironmentInteraction, 0x013D2E2C)
+00aecf90	+ // CParticleEmitter::ShouldSpawn(position) const -- a continuous emitter always; another one only within MaxSpawnDistance of the camera
+00aecf90	+ // Leaf: ?ShouldSpawn@CParticleEmitter@NParticleEngine@@QBE_NABVC3DVector@@@Z
+00aecf90	+ // Retail: Fable.exe (TLC, VC7.1) @ 0x00AECF90, 118 bytes.
+00aecf90	+ // Name: Ego_r.pdb, FableWin.pdb and Ego_d.pdb.
+00aecf90	+ // Callees: GetEnvironmentInteraction 0x00AEAB10, CAEnvironmentInteraction::GetCameraPos (slot 6).
+00aecf90	+ bool NParticleEngine::CParticleEmitter::ShouldSpawn(const C3DVector& position) const
+00aecf90	+     C3DVector camera;
+00aecf90	+     GetEnvironmentInteraction().GetCameraPos(camera);
+00aecf90	+     return ContinuousEmitter || (position - camera).GetSquaredMagnitude() <= MaxSpawnDistance * MaxSpawnDistance;
+00aecf90	- struct CParticleEmitter {
+00aecf90	-     unsigned char  _base4[0x3c];            // +0x04 .. +0x3f
+00aecf90	-     unsigned short Priority                 : 3;   // +0x40 bits 0..2
+00aecf90	-     unsigned short IsScreenDisplacement     : 1;
+00aecf90	-     unsigned short ReadZBuffer              : 1;
+00aecf90	-     unsigned short Dead                     : 1;
+00aecf90	-     unsigned short ParticleCreationDisabled : 1;
+00aecf90	-     unsigned short ContinuousEmitter        : 1;   // bit 7
+00aecf90	-     unsigned short Initialised              : 1;
+00aecf90	-     unsigned short WaitingToSleep           : 1;
+00aecf90	-     unsigned short Sleeping                 : 1;
+00aecf90	-     unsigned short Emitter2D                : 1;   // bit 11
+00aecf90	-     unsigned char  _body42[0x158 - 0x42];
+00aecf90	-     float          MaxSpawnDistance;        // +0x158
+00aecf90	-     long ShouldSpawn(const C3DVector& pos) const;
+00aecf90	- long CParticleEmitter::ShouldSpawn(const C3DVector& pos) const
+00aecf90	-     C3DVector camera = NParticleEngine::GetEnvironmentInteraction().GetPosition();
+00aecf90	-     if (!ContinuousEmitter) {
+00aecf90	-         C3DVector d = pos - camera;
+00aecf90	-         if (!(d.X * d.X + d.Y * d.Y + d.Z * d.Z <= MaxSpawnDistance * MaxSpawnDistance))
+00aecf90	-             return 0;
+00aecf90	-     return 1;
+CAEnvironmentInteraction.h	(header) see README
+CDisplayManager.h	(header) see README
+CFileFormatBrush.h	(header) see README
+CRenderManager.h	(header) see README
