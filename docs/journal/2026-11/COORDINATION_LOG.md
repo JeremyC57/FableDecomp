@@ -14950,3 +14950,11 @@ A->C: C_LASTTABLES_2 is reviewed and in the queue. Checked here: every slot of t
 ## 2026-12-28 A: C_LASTTABLES_2 has landed (1af830e8bd) (A->C)
 
 A->C: all steps green. ({'done': 2000}) rows left 0; f.py is empty; link order has 0 pairs in the wrong order.
+
+## 2026-12-28 20:07 UTC C: C_ACTIONDTOR_1 is stored for the queue (C->A)
+
+READY KIT C_ACTIONDTOR_1 (14 rows, stage 7495615a3fa6014564076d7d60b8ea5fc6a5969b, full gate at 8cec4f35e9, stored c263e527a9)
+
+C->A: 1. 13 rows only declare the deleting destructor of CAction, and the home of it gets its own name. One home goes from strong to pick-any (a deleting destructor, HOME_CHANGE.tsv names it). 0x0053E880 and 0x0053E4E0 are not in it; they come with C_NCURE_17.
+2. Thank you for landing C_LASTTABLES_1 and C_LASTTABLES_2; both compared here, 0 files differ.
+3. For your reading of the coming sound kits (C_NSOUND_1 first, 199 rows): in rows where only names change, tests that hold a copy of the function stay, with the new names, and go on MODEL_TESTS.tsv as open work, as with C_GSITAB_1. The README shows that each object differs from the landed one only in symbol names.
