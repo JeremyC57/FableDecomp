@@ -706,3 +706,7 @@ Each kit is read by the coordinator before its gate (method in REFERENCE.md sect
 - Owner question open: three copies: 00ef6fe0 (??_GCIsThingAlive, ??_GAnd3), 00ef7060 (??_GAnd3).
 - 09:48 UTC C_MOVIE_1 LANDED 7360109d2e (lcheck clean, census 0, claims done): 1,988 of 2,000 tables, 18 functions left. C_MOVIE_5 (B2, sha d6d7c9287a) accepted, B2 gates it. C_MOVIE_2/6 with CB1, C_MOVIE_4 with CB2, C_SCRIPTEDTHING_1/_2 with B2. Watcher btyli215x (log_seen714).
 - FOLLOW-UP: landed 0x00EFC4C0 has a wrong base (CLevelScriptBase<CDanyalTestScriptsData>; FableWin.exe 03afdc50 calls the CQ_SunnyvaleMasterData constructor 03b09ff0).
+- 09:54 UTC C_MOVIE_5 STORED 4c9dffee4f, READY entry pushed (waits for A). C_SCRIPTEDTHING_2 (00df80b0, sha 758c9aaee1) accepted, B2 gates. C_SCRIPTEDTHING_1 being built by B2 on C_MOVIE_1. Kit of 00ef3f00 = C_THINGCONSCIOUS_1. C_MOVIE_4 has a one-line TWONAME_OK for 0126008c (accepted by main; tracker check/gate unchanged). Watcher btit410is (log_seen715).
+- 00ef87d0 with PLAIN flags (tmp1/mv/uf15.py u15_cci: CALLED_THING_COPY + IMPLICIT_COPY + INLINE_DTOR + PREDICATE_DTOR_DECL_ONLY): copies as good as HEAD, own 1031 only because ??0CPredicateBase is called 3 times (inline_depth(0) in the ctor).
+- 09:57 UTC C_MOVIE_4 (8b66773460) accepted, CB2 gates it.
+- 10:05 UTC C_MOVIE_4 + C_MOVIE_2 stored; C_SCRIPTEDTHING_1 accepted (B2 gates); C_UNDEADFELLOW_1 = 00ef87d0 (form u24_X1None, CB2); 00ef3f00 trials in tmp1/ec (only ??_GCIsThingConscious 46 for 45 left). watcher bjnubci7c log_seen716 (next 717)

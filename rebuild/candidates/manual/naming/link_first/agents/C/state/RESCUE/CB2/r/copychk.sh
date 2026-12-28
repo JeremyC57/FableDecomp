@@ -67,8 +67,8 @@ rf='/tmp/claude-0/s/912842151751/scratchpad/lanes/CB2/extra/%s/DIFFCOPY_REF.tsv'
 import os
 nm={(q[1],q[2]) for q in (l.rstrip('\n').split('\t') for l in open(rf)) if len(q)>3} if os.path.exists(rf) else set()
 opn=[l for l in new if any(a in l.split('\t')[0]+' '+l.split('\t')[1] and s==l.split('\t')[-1] for a,s in nm)]; new=[l for l in new if l not in opn]
-for l in opn: print('OPEN COPY',l[:260])
-for l in new: print('NEWDIFF',l[:260])
+for l in opn: print('OPEN COPY',l)   # 2026-12-28: whole line, a long symbol was cut and pkdok.py read half of it
+for l in new: print('NEWDIFF',l)
 H='/tmp/claude-0/s/912842151751/scratchpad/lanes/CB2/r/%s/HAND0.tsv'%K; import os
 kn={q[2] for q in (l.rstrip('\n').split('\t') for l in open(H)) if len(q)>2 and q[1]!=q[2]} if os.path.exists(H) else set()   # CB1's kitname.sh: a differing copy under a name that the kit gives, at HEAD too
 hit=[l for l in rd('new.out') if l.split('\t')[-1] in kn]

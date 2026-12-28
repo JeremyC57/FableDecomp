@@ -1,0 +1,7 @@
+address	field	old	new
+00546320	CompilerFlags	-	/O2 /Oy /W3 /d2inlT55
+00549230	CompilerFlags	-	/O2 /Oy /W3 /d2inlT39
+005566a0	CompilerFlags	-	/O2 /Oy /W3 /d2inlT39
+005fb7e0	CompilerFlags	-	/O2 /Oy /W3 /d2inlT39
+00626e40	CompilerFlags	-	/O2 /Oy /W3 /d2inlT59
+006276f0	CompilerFlags	-	/O2 /Oy /W3 /d2inlT59
