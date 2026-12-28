@@ -1,6 +1,6 @@
 # C_KRAKENBEAM_1: CTCKraken::EndAttackBeam joins the file of SetMode
 
-Account C kit, made on C's second machine. 7 rows, 1 new test, no shared header, no switch, no flag. No own function changes a byte. Built with VC7.1 RTM (cl 13.10.3077) at 51f78e4007, gated at GATEDSHA.
+Account C kit, made on C's second machine. 7 rows, 1 new test, no shared header, no switch, no flag. No own function changes a byte. Built with VC7.1 RTM (cl 13.10.3077) at 51f78e4007, gated at 8fbb71bd77.
 
 **Copies that differ from their home** (uc_count.py): used: 0 total / 0 new; unused: 0 new.
 
