@@ -1,6 +1,6 @@
 # C_SCRIPTEDTHING_1: three cut-scene players stand on the shared script handles, and their class tables are Fable.exe's
 
-Account C kit (second builder machine). 3 changed rows, no changed header, no new row. Built with `respell_batch.py prep / build` at 0cfa73d47b, gated at GATEDSHA.
+Account C kit (second builder machine). 3 changed rows, no changed header, no new row. Built with `respell_batch.py prep / build` at 0cfa73d47b, gated at fb8d3d73ac.
 
 **On top: what needs reading**
 
