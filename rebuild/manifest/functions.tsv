@@ -6803,7 +6803,7 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 004dba39	RbTree_Clear_004dba39	_global	__thiscall	void	1	CTCCarryable *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\4d\CTCCarryable_OnKill_004dba39.cpp
 004dba62	_Rb_tree_base	std::_Rb_tree_base<pair<const EObjectAugmentationType, long>>	unknown	undefined	0		0	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\4d\global_Alloc24ByteStruct7_004dba62.cpp
 004dba86	clear	std::_Rb_tree<EOpinionAttitudeType, std::pair<EOpinionAttitudeType const, float>, std::_Select1st<std::pair<EOpinionAttitudeType const, float> >, std::less<EOpinionAttitudeType>, std::allocator<std::pair<EOpinionAttitudeType const, float> > >	__thiscall	void	1	CTCCarryable *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\4d\CTCCarryable_OnKill_004dba86.cpp
-004dbaaf	Alloc_24ByteStruct_8	_global	unknown	undefined	0		0	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\4d\global_Alloc24ByteStruct8_004dbaaf.cpp
+004dbaaf	_Rb_tree_base	std::_Rb_tree_base	unknown	undefined	0		0	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\4d\global_Alloc24ByteStruct8_004dbaaf.cpp
 004dbad3	RbTree_Clear_004dbad3	_global	__thiscall	void	1	CTCCarryable *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\4d\CTCCarryable_OnKill_004dbad3.cpp
 004dbafc	_Rb_tree_base	std::_Rb_tree_base<std::pair<long const, float>, std::allocator<std::pair<long const, float>>>	unknown	undefined	0		0	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\4d\global_Alloc24ByteStruct9_004dbafc.cpp
 004dbb20	clear	std::_Rb_tree<CDefString,std::pair<const CDefString,long>,std::_Select1st<std::pair<const CDefString,long> >,CCompareDefString<long>,std::allocator<std::pair<const CDefString,long> > >	__thiscall	void	1	CTCCarryable *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\4d\CTCCarryable_OnKill_004dbb20.cpp
@@ -18535,7 +18535,7 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 00713180	CActionSummonerLightningAttackTarget	NTCScriptedControl::CActionSummonerLightningAttackTarget	__thiscall	void	1	CThing const &	1	yes	accepted									
 00713200	CActionPickUpGenericBox	NTCScriptedControl::CActionPickUpGenericBox	__thiscall	void	1	CThing &	1	yes	accepted									
 00713240	Update	NTCScriptedControl::CActionTalkedTo	__thiscall	void	1	CActionTalkedTo *	1	yes	accepted									
-00713290	GetHighlightedItemCountInCategory	NInventory::CCategory	__thiscall	long	1	CCategory *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\71\CCategory_GetHighlightedItemCountInCategory_00713290.cpp
+00713290	GetText	NTCScriptedControl::CActionTalkBase	__thiscall	long	1	CCategory *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\71\CCategory_GetHighlightedItemCountInCategory_00713290.cpp
 007132c0	DisplayText	NTCScriptedControl::CActionTalkToThing	__thiscall	void	0		1	yes	accepted									
 00713510	Update	NTCScriptedControl::CActionPerformExpression	unknown	undefined	0		0			discovered	gapscan			rtti-vtables.tsv				
 00713630	CleanupAllActions	CTCScriptedControl	__thiscall	void	1	CTCScriptedControl *	1	yes	accepted									

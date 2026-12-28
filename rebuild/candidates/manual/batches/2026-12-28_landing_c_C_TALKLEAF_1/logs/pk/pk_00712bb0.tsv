@@ -1,0 +1,6 @@
+# leaf ?Update@CActionDoCreatureAction@NTCScriptedControl@@UAEXXZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	4	-	n	n	?GetParentThing@CTCBase@@QAEAAVCThing@@XZ
+NOADDR	NOADDR	-	-	pickany	7	-	n	n	?PeekPCurrentAction@CThingCreatureBase@@QBEPBVCCreatureActionBase@@XZ
+NOADDR	NOADDR	-	-	pickany	4	-	n	n	?GetParentCreature@CTCScriptedControl@@QAEAAVCThingCreatureBase@@XZ
+NOADDR	NOADDR	-	-	pickany	7	-	n	n	?GetParentCreature@CActionBase@CTCScriptedControl@@IAEAAVCThingCreatureBase@@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	?Get@?$CCountedPointer@VCCreatureActionBase@@@@QBEPAVCCreatureActionBase@@XZ

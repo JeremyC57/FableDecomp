@@ -1,0 +1,5 @@
+00718650.obj ??_7?$CIntelligentPointer@VCThingObject@@@@6B@ retail 0125a858 slots 1 OK notes 1
+  0 OK 0065d7ba ??_E?$CIntelligentPointer@VCThingObject@@@@UAEPAXI@Z NOTE ??_G bytes NEQ vs the retail slot (30; NOTE for template helpers only, BAD otherwise; ruling 9 allows ??_G names; the copy is pk_all's to judge)
+00718650.obj ??_7CCreatureAction_AimMissileWeapon@@6B@ retail 0126556c slots 70 OK notes 0
+  0 OK 007186e0 ??_ECCreatureAction_AimMissileWeapon@@UAEPAXI@Z ??_G bytes EQ (43)
+GATE2 OK

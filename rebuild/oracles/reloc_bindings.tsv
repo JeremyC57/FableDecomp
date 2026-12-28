@@ -1241,7 +1241,6 @@ __CIfmod	00bfeb28	006f99b0
 ?CameraSetupVerticalTolerance@@3MB	012654e8	00713010
 ??_7CActionSummonerLightningAttackTarget@NTCScriptedControl@@6B@	0126586c	00713180
 ??_7CActionTurnToFacePosition@NTCScriptedControl@@6B@	01265534	00713180
-?Init@CResult@@QAEXPAX@Z	0099b720	00713290
 ?clear@CActionList@@QAEXXZ	00719280	00713850
 ?erase@CActionList@@QAE?AUiterator@1@U21@@Z	00719210	00713910
 ??_7CTCScriptedControl@@6B@	012658e4	007156b0
@@ -48733,3 +48732,6 @@ __real@3f666666	0125fedc	006e11f0
 ??$fill@PAVCBlurredAttitudesDef@@V1@@std@@YIXPAVCBlurredAttitudesDef@@0ABV1@@Z	0067c720	0067cc50
 ??$__copy_backward@PAVCBlurredAttitudesDef@@PAV1@H@std@@YIPAVCBlurredAttitudesDef@@PAV1@00ABUrandom_access_iterator_tag@0@PAH@Z	0067c8b0	0067cc50
 ?CreateDevice@CDisplayManager@@AAE?AW4ECreateDeviceSuccess@1@ABUCCreateDeviceParameters@1@@Z	009bf7e0	009c0e50
+?ProcessInput@CInputProcessUseEnvironment@@UAEXABVCInputEvent@@AAVCProcessedInput@@@Z	0068dd00	0068dd00
+?DisplayText@CActionTalkToThing@NTCScriptedControl@@MAEXXZ	007132c0	007132c0
+?SetPTargetedThing@CTCTargetingPlayer@@UAEXPAVCThing@@@Z	00802e00	00802e00

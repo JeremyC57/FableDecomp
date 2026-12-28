@@ -1,0 +1,5 @@
+?Get@?$CCountedPointer@VCCreatureActionBase@@@@QBEPAVCCreatureActionBase@@XZ
+?GetParentCreature@CActionBase@CTCScriptedControl@@IAEAAVCThingCreatureBase@@XZ
+?GetParentCreature@CTCScriptedControl@@QAEAAVCThingCreatureBase@@XZ
+?GetParentThing@CTCBase@@QAEAAVCThing@@XZ
+?PeekPCurrentAction@CThingCreatureBase@@QBEPBVCCreatureActionBase@@XZ
