@@ -323,6 +323,7 @@ MAY = ('00c69870', '00c69880', '00c698d0', '00c6a280', '00c75530',   # EXTRA_RUL
        '004f9cfc',   # C_CARDPOS_1: ~CCardPositionsDef, compiler-generated in both PDBs' type records, no lines in FableWin.pdb (R1)
        '00ef3f00',   # C_THINGCONSCIOUS_1: CPersonalScript_EmptyScript::CLeader::Main, FableWin.pdb jonathan_test_scripts.hpp lines 1375-1400 (body in the class, register_scripts.obj)
        '00ef1c10', '00ef2030',   # C_PREDICATE_1: GetParentScript of CPersonalScript_EmptyScript::CBanditWalker and CCinemaMan, FableWin.pdb jonathan_test_scripts.hpp lines 762 and 840 (binding macro in the class, register_scripts.obj)
+       '00d907b0', '00d90b30',   # C_LASTTABLES_1: CQ_HobbeCaveScript::CJamesCommentMarker::Main and CJamesCommentMarkerAdv::Main, FableWin.pdb q_hobbecave.hpp lines 1700-1740 and 1751-1792 (body in the class, register_scripts.obj)
        '004aaee0',   # CScriptThing::MsgGetThingsKilled, inline at 0x00EF5272 (account C)
        '0083fbc0', '00841e90',   # kit B_LHNET_2: LHHttpHeaders::Reset, inline in 0x0083FF80 and 0x008405F0; the LAddress constructor, inline at 0x008F8A92 and 0x0090AF00
        '00af6690',   # CComponentInstance::operator=, inline in 0x00AF6D90, 0x00AF6E10 and 0x00AF6ED0 (kit B_ATEXIT_1)
