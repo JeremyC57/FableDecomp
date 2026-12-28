@@ -1,0 +1,64 @@
+   @@ -318,24 +318,42 @@
+    lea ecx, [esp..]
+   -call  ??1CMovieImpPointer@@QAE@XZ
+   -lea ecx, [esp..]
+   -mov dword ptr [esp..],  ??_7CScriptGameResourceObjectBaseDtor@@6B@
+   -call  ??1CBaseObjectDtor@@UAE@XZ
+   +call  ??1?$CCountedPointer@VCScriptGameResourceObjectMovieBase@@@@QAE@XZ
+   +mov edi,  ??_7CScriptGameResourceObjectBase@@6B@
+   +lea ecx, [esp..]
+   +mov dword ptr [esp..], edi
+   +call  ??1CBaseObject@@MAE@XZ
+    lea ecx, [esp..]
+    call  ??1?$map@VCCharString@@VCScriptGameResourceObjectScriptedThingBase@@U?
+   -lea ecx, [esp..]
+   -call  ??1CScriptGameResourceObjectScriptedThingBase@@UAE@XZ
+   -mov ecx, dword ptr [esi + 0x14]
+   -mov byte ptr [ecx + 0x53], 1
+   +mov eax, dword ptr [esp..]
+   +cmp eax, ebx
+   +je .
+   +dec dword ptr [eax]
+   +mov eax, dword ptr [esp..]
+   +cmp dword ptr [eax], ebx
+   +jne .
+   +mov ecx, dword ptr [eax + 8]
+   +call dword ptr [eax + 4]
+   +mov ecx, dword ptr [esp..]
+   +push ecx
+   +call  ??3@YAXPAX@Z
+   +add esp, 4
+   +lea ecx, [esp..]
+   +mov dword ptr [esp..], ebx
+   +mov dword ptr [esp..], ebx
+   +mov dword ptr [esp..], edi
+   +call  ??1CBaseObject@@MAE@XZ
+    mov edx, dword ptr [esi + 0x14]
+   -cmp byte ptr [edx + 0x50], bl
+   -jne .
+   -mov ecx, dword ptr [esi + 4]
+   -mov eax, dword ptr [ecx]
+   -call dword ptr [eax + 0x1c]
+   -mov ecx, esi
+   -call  ?IsActiveThreadTerminating@CEntityScriptBase@@QBE_NXZ
+   -test al, al
+   -jne .
+   -mov ecx, dword ptr [esi + 0x14]
+   -cmp byte ptr [ecx + 0x50], bl
+   +mov byte ptr [edx + 0x53], 1
+   +mov eax, dword ptr [esi + 0x14]
+   +cmp byte ptr [eax + 0x50], bl
+   +jne .
+   +lea ebx, [ebx]
+   +mov ecx, dword ptr [esi + 4]
+   +mov edx, dword ptr [ecx]
+   +call dword ptr [edx + 0x1c]
+   +mov ecx, esi
+   +call  ?IsActiveThreadTerminating@CEntityScriptBase@@QBE_NXZ
+   +test al, al
+   +jne .
+   +mov eax, dword ptr [esi + 0x14]
+   +cmp byte ptr [eax + 0x50], bl
+    je .
+00e96660 not size 1538/1482 difflines 56
+{'?Main@CM_HeroInsideHouse@CV_HauntedHouseScript@NScript@@EAEX': 1538, '??1?$CCountedPointer@VCScriptGameResourceObjectMovieBase@@@@': 53, '??_GCScriptThing@@UAEPAXI@Z': 87, '??1CScriptThing@@UAE@XZ': 66, '?IsAlive@CScriptThing@@UBE_NXZ': 28, '?IsDead@CScriptThing@@UBE_NXZ': 14, '?GetPos@CScriptThing@@UBEABVC3DVector@@XZ': 18, '??_GCScriptGameResourceObjectBase@@UAEPAXI@Z': 36, '??1CScriptGameResourceObjectScriptedThingBase@@UAE@XZ': 66, '??_GCScriptGameResourceObjectScriptedThingBase@@UAEPAXI@Z': 87, '??_GCScriptGameResourceObjectMovieBase@@UAEPAXI@Z': 87, '??0?$map@VCCharString@@VCScriptGameResourceObjectScriptedThi': 54}

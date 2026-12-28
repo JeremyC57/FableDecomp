@@ -16,6 +16,7 @@
 #endif
 #include "fable_compiler.h"
 #define FABLE_RETAIL_NSCRIPT
+#define FABLE_RETAIL_CSCRIPTGAMERESOURCEOBJECTMOVIEBASE_SPEECH_SCOPE
 #define FABLE_RETAIL_CLEVELSCRIPTBASE
 #define FABLE_RETAIL_CENTITYSCRIPTBASE_ORIGINAL_MEMBERS
 #define FABLE_RETAIL_BASE_OBJECT
@@ -32,6 +33,7 @@
 #define FABLE_RETAIL_SCOPED_MOVIE_PASS33
 #define FABLE_RETAIL_CSCRIPTGAMERESOURCEOBJECTMOVIEBASE_FORCEINLINE_CTOR
 #define FABLE_RETAIL_CSCRIPTGAMERESOURCEOBJECTSCRIPTEDTHINGBASE_OUTOFLINE_ASSIGN
+#define FABLE_RETAIL_CQ_TENTACLEKRAKENBOSSFIGHTSCRIPT_CTHEKRAKEN
 #include "fable_string.h"
 #include "engine/CCountedPointer.h"
 #include "engine/CScriptThing.h"
@@ -79,7 +81,7 @@ void NScript::CQ_TentacleKrakenBossFightScript::CTheKraken::Main()
         Game.StartScriptingEntity(Game.GetHero(), seh_Hero, (EScriptAIPriority)4);
         std::map<CCharString, CScriptGameResourceObjectScriptedThingBase> mymap;
         mymap["Hero"] = seh_Hero;
-        struct SpeechMovie { CScriptGameResourceObjectMovieBase movie; } speech;
+        SpeechMovie speech;
         Game.StartMovieSequence("", speech.movie);
         CWideScreenMagicPauseEntities PauseMyEntitiesPlease(Game);
         RunCutsceneMacro("CS_KRAKEN_OUTRO", mymap, 0, 0, false, true);

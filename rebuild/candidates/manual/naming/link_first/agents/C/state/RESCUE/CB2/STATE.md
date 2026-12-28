@@ -1156,3 +1156,8 @@ NEW TASK from main: PLAN (no build) for the 148 used NODUP copies: table agents/
 08:36 queue: GO C_FILLINSERT_1 (running), GO C_WEATHER_1, GO C_ONEFILE_2 (chain DONE). After each: shaseq, mkchecks, rdme, fixmd, sha to main, "accepted", gate.
 08:41 C_PERSISTCTX_2: tests 7 good, controls 46/46, TO_STRONG, foreignsel OK, rd.py/readme.txt ok, passpat/includers/descpdb/cateditdry/localmodel 0. Next: chain (after the running builds), build last in the order.
 2026-12-28 08:51 order: tables first; WEATHER, ONEFILE_2 held in queue_hold.txt; ONEFILE_3 texts+trial 12/12 equal, mkb.py written, rest waits; movie rows form P with main
+- 09:23 Dec 28: C_MOVIE_1 (00ce15e0 00df4be0; budget inliner, SpeechMovie switch in the shared movie header) builds since 09:20. C_MOVIE_4 (00d732f0 00e292c0; plain flags, movie ended by hand on the real class) CHAIN_DONE, queued. C_MOVIE_2 is CB1's name, C_MOVIE_3 B2's.
+- 09:23: C_FILLINSERT_1 new stage 778238131a sent to main (59 files, 108 rows); gate waits for the table kits; before it: hdrnew, orphan + outside names on the head.
+- held in queue_hold.txt: C_WEATHER_1, C_ONEFILE_2.
+- 09:25: stopped my own shaseq of C_FILLINSERT_1 (pids 10885 18041 18042 18045 24401) in its post step, it held G.lock before the table kit; run it again before the gate
+- 09:36: C_MOVIE_1 ACCEPTED 7b4e166272 (6 files), checks through, gate started. C_MOVIE_4 back in the queue. C_PREDICATE_1 (00ef6f40 00ef6fe0 00ef7060; texts from main in tmp1/pred/n) builds after C_MOVIE_4.

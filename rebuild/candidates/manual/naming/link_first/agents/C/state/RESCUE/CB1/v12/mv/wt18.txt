@@ -1,0 +1,100 @@
+   @@ -88,19 +88,6 @@
+    jmp .
+   -mov eax, dword ptr [esp..]
+   -cmp eax, ebx
+   +lea ecx, [esp..]
+    mov dword ptr [esp..],  ??_7CScriptThing@@6B@
+   -je .
+   -dec dword ptr [eax]
+   -mov eax, dword ptr [esp..]
+   -cmp dword ptr [eax], ebx
+   -jne .
+   -mov ecx, dword ptr [eax + 8]
+   -call dword ptr [eax + 4]
+   -mov ecx, dword ptr [esp..]
+   -push ecx
+   -call  ??3@YAXPAX@Z
+   -add esp, 4
+   -lea ecx, [esp..]
+   -mov dword ptr [esp..], ebx
+   -mov dword ptr [esp..], ebx
+   +call  ??1?$CCountedPointer@VCScriptThing@@@@QAE@XZ
+   +lea ecx, [esp..]
+    call  ??1CBaseClass@@UAE@XZ
+   @@ -278,3 +265,3 @@
+    lea ecx, [esp..]
+   -call  ??0CBaseObject@@IAE@XZ
+   +call  ??0CScriptGameResourceObjectBase@@QAE@XZ
+    push -1
+   @@ -318,6 +305,6 @@
+    lea ecx, [esp..]
+   -call  ??1CMovieImpPointer@@QAE@XZ
+   -lea ecx, [esp..]
+   -mov dword ptr [esp..],  ??_7CScriptGameResourceObjectBaseDtor@@6B@
+   -call  ??1CBaseObjectDtor@@UAE@XZ
+   +call  ??1?$CCountedPointer@VCScriptGameResourceObjectMovieBase@@@@QAE@XZ
+   +lea ecx, [esp..]
+   +mov dword ptr [esp..],  ??_7CScriptGameResourceObjectBase@@6B@
+   +call  ??1CBaseObject@@MAE@XZ
+    lea ecx, [esp..]
+   @@ -405,7 +392,24 @@
+    call dword ptr [edx + 0x190]
+   -lea ecx, [esp..]
+   -call  ??1CScriptThing@@UAE@XZ
+   -lea ecx, [esp..]
+   -call  ??1CCharString@@QAE@XZ
+   -mov ecx, edi
+   +mov eax, dword ptr [esp..]
+   +cmp eax, ebx
+   +mov edi,  ??_7CScriptThing@@6B@
+   +mov dword ptr [esp..], edi
+   +je .
+   +dec dword ptr [eax]
+   +mov eax, dword ptr [esp..]
+   +cmp dword ptr [eax], ebx
+   +jne .
+   +mov ecx, dword ptr [eax + 8]
+   +call dword ptr [eax + 4]
+   +mov ecx, dword ptr [esp..]
+   +push ecx
+   +call  ??3@YAXPAX@Z
+   +add esp, 4
+   +lea ecx, [esp..]
+   +mov dword ptr [esp..], ebx
+   +mov dword ptr [esp..], ebx
+   +call  ??1CBaseClass@@UAE@XZ
+   +lea ecx, [esp..]
+   +call  ??1CCharString@@QAE@XZ
+   +lea ecx, [esp..]
+    call  ??1CCharString@@QAE@XZ
+   @@ -439,7 +443,23 @@
+    call dword ptr [edx + 0x190]
+   -lea ecx, [esp..]
+   -call  ??1CScriptThing@@UAE@XZ
+   -lea ecx, [esp..]
+   -call  ??1CCharString@@QAE@XZ
+   -mov ecx, esi
+   +mov eax, dword ptr [esp..]
+   +cmp eax, ebx
+   +mov dword ptr [esp..], edi
+   +je .
+   +dec dword ptr [eax]
+   +mov eax, dword ptr [esp..]
+   +cmp dword ptr [eax], ebx
+   +jne .
+   +mov ecx, dword ptr [eax + 8]
+   +call dword ptr [eax + 4]
+   +mov ecx, dword ptr [esp..]
+   +push ecx
+   +call  ??3@YAXPAX@Z
+   +add esp, 4
+   +lea ecx, [esp..]
+   +mov dword ptr [esp..], ebx
+   +mov dword ptr [esp..], ebx
+   +call  ??1CBaseClass@@UAE@XZ
+   +lea ecx, [esp..]
+   +call  ??1CCharString@@QAE@XZ
+   +lea ecx, [esp..]
+    call  ??1CCharString@@QAE@XZ
+00e96660 not size 1553/1482 difflines 82
+{'?Main@CM_HeroInsideHouse@CV_HauntedHouseScript@NScript@@EAEX': 1553, '??1?$CCountedPointer@VCScriptGameResourceObjectMovieBase@@@@': 53, '??_GCScriptThing@@UAEPAXI@Z': 87, '??1CScriptThing@@UAE@XZ': 66, '?IsAlive@CScriptThing@@UBE_NXZ': 28, '?IsDead@CScriptThing@@UBE_NXZ': 14, '?GetPos@CScriptThing@@UBEABVC3DVector@@XZ': 18, '??_GCScriptGameResourceObjectBase@@UAEPAXI@Z': 36, '??1CScriptGameResourceObjectScriptedThingBase@@UAE@XZ': 66, '??_GCScriptGameResourceObjectScriptedThingBase@@UAEPAXI@Z': 87, '??0CScriptGameResourceObjectBase@@QAE@XZ': 18, '??_GCScriptGameResourceObjectMovieBase@@UAEPAXI@Z': 87, '??1?$CCountedPointer@VCScriptThing@@@@QAE@XZ': 53, '??0?$map@VCCharString@@VCScriptGameResourceObjectScriptedThi': 54}

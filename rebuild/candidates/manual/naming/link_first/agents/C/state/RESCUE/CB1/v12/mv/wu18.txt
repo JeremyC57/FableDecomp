@@ -1,0 +1,13 @@
+   @@ -318,6 +318,6 @@
+    lea ecx, [esp..]
+   -call  ??1CMovieImpPointer@@QAE@XZ
+   -lea ecx, [esp..]
+   -mov dword ptr [esp..],  ??_7CScriptGameResourceObjectBaseDtor@@6B@
+   -call  ??1CBaseObjectDtor@@UAE@XZ
+   +call  ??1?$CCountedPointer@VCScriptGameResourceObjectMovieBase@@@@QAE@XZ
+   +lea ecx, [esp..]
+   +mov dword ptr [esp..],  ??_7CScriptGameResourceObjectBase@@6B@
+   +call  ??1CBaseObject@@MAE@XZ
+    lea ecx, [esp..]
+00e96660 not size 1482/1482 difflines 8
+{'?Main@CM_HeroInsideHouse@CV_HauntedHouseScript@NScript@@EAEX': 1482, '??1?$CCountedPointer@VCScriptGameResourceObjectMovieBase@@@@': 53, '??_GCScriptThing@@UAEPAXI@Z': 87, '??1CScriptThing@@UAE@XZ': 66, '?IsAlive@CScriptThing@@UBE_NXZ': 28, '?IsDead@CScriptThing@@UBE_NXZ': 14, '?GetPos@CScriptThing@@UBEABVC3DVector@@XZ': 18, '??_GCScriptGameResourceObjectBase@@UAEPAXI@Z': 36, '??1CScriptGameResourceObjectScriptedThingBase@@UAE@XZ': 66, '??_GCScriptGameResourceObjectScriptedThingBase@@UAEPAXI@Z': 87, '??_GCScriptGameResourceObjectMovieBase@@UAEPAXI@Z': 87, '??0?$map@VCCharString@@VCScriptGameResourceObjectScriptedThi': 54}

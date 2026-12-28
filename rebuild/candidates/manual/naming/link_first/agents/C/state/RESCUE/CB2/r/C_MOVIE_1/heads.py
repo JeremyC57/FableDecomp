@@ -1,4 +1,4 @@
-BASE='NSCRIPT CLEVELSCRIPTBASE CENTITYSCRIPTBASE_ORIGINAL_MEMBERS BASE_OBJECT CCHARSTRING CDEFSTRINGTABLE DEF_CLASS_BASE STLP_MAP STLP_MAP_CTOR_NOINLINE STLP_TREE_MERASE_DECL_ONLY STLP_TREE_DTOR_DECL_ONLY STLP_MAP_DTOR_DECL_ONLY STLP_MAP_INDEX_DECL_ONLY CWIDESCREENMAGICPAUSEENTITIES_FORCEINLINE_CTOR SCOPED_MOVIE_PASS33 CSCRIPTGAMERESOURCEOBJECTMOVIEBASE_FORCEINLINE_CTOR '
+BASE='NSCRIPT CSCRIPTGAMERESOURCEOBJECTMOVIEBASE_SPEECH_SCOPE CLEVELSCRIPTBASE CENTITYSCRIPTBASE_ORIGINAL_MEMBERS BASE_OBJECT CCHARSTRING CDEFSTRINGTABLE DEF_CLASS_BASE STLP_MAP STLP_MAP_CTOR_NOINLINE STLP_TREE_MERASE_DECL_ONLY STLP_TREE_DTOR_DECL_ONLY STLP_MAP_DTOR_DECL_ONLY STLP_MAP_INDEX_DECL_ONLY CWIDESCREENMAGICPAUSEENTITIES_FORCEINLINE_CTOR SCOPED_MOVIE_PASS33 CSCRIPTGAMERESOURCEOBJECTMOVIEBASE_FORCEINLINE_CTOR '
 I1='fable_string.h engine/CCountedPointer.h engine/CScriptThing.h stlport/fable_map.h engine/CScriptGameResourceObjectScriptedThingBase.h engine/CEntityScriptBase.h '
 I2=' engine/CGameScriptInterfaceBase.h engine/CScriptGameResourceObjectMovieBase.h engine/CWideScreenMagicPauseEntities.h engine/fable_script_cutscene.h engine/TRetVoid.h'
 SRC='''//   (CCharString 0x0099EBF0 / 0x0099EAE0 and the cast map's ctor 0x00CDBF70, ~map 0x00CDBFB0, operator[] 0x00CD3D2E are other rows, called.)
@@ -37,7 +37,7 @@ inline void CScriptThing::SetDataString(const CCharString& data) { if (!PImp.IsN
 // Layout: Ego_r.pdb CTheKraken, 0x1c bytes: ParentClass +0x14, PMasterData +0x18.
 // Locals: FableWin.pdb (seh_me, built and never used; seh_Hero, mymap, speech_movie, PauseMyEntitiesPlease, _Fail_Val); the one-member SpeechMovie
 //   scope is inferred from the cleanup order, as in 0x00D0FE80 (the PDB has the plain local speech_movie).
-''',BASE+'CSCRIPTGAMERESOURCEOBJECTSCRIPTEDTHINGBASE_OUTOFLINE_ASSIGN',
+''',BASE+'CSCRIPTGAMERESOURCEOBJECTSCRIPTEDTHINGBASE_OUTOFLINE_ASSIGN CQ_TENTACLEKRAKENBOSSFIGHTSCRIPT_CTHEKRAKEN',
  I1+'engine/CQ_TentacleKrakenBossFightScript.h engine/CIsThingConscious.h'+I2,'''inline NScript::CIsThingConscious::CIsThingConscious(const CScriptThing& thing) : Thing(thing) { }
 inline NScript::CIsThingConscious::~CIsThingConscious() { }
 '''),
