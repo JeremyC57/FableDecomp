@@ -1,15 +1,15 @@
-# C_HOMENAME_1: every changed line against b7a983488c: 33 source files, 2472 lines. X is the class the row declares.
+# C_HOMENAME_1: every changed line against c154252ed0: 34 source files, 2528 lines. X is the class the row declares.
 # lines	files	pattern
-108	31	- };
-76	21	- (empty line)
-31	23	- }
-29	20	- {
-20	18	+ }
+109	32	- };
+77	22	- (empty line)
+33	24	- }
+31	21	- {
+21	18	+ }
 18	18	+ #define FABLE_RETAIL_CCHARSTRING
 18	16	+ (empty line)
 16	9	- public:
 14	14	+ #include "fable_string.h"
-12	10	+ {
+13	10	+ {
 11	11	+ #define FABLE_RETAIL_DEF_CLASS_BASE
 9	6	- virtual void v00();
 8	8	+ #define FABLE_RETAIL_CTCBASE
@@ -77,6 +77,8 @@
 2	2	- #include "engine/CCountedPointer.h"
 2	2	- #include "engine/CIntelligentPointer.h"
 2	2	- #include "fable_string.h"
+2	2	- class CCharString;
+2	2	- class CDefinitionManager;
 2	2	- class CTCWeaponTrail;
 2	2	- class CThingCreatureBase;
 2	2	- class LSocketServer;
@@ -299,6 +301,7 @@
 1	1	+ #define FABLE_RETAIL_TALK_TEXT_ENTRY_VIRTUALS_PASS32
 1	1	+ #define FABLE_RETAIL_WIN32_OVERLAPPED_FILE_API_PASS27
 1	1	+ #define FABLE_RETAIL_WORLD_MATRIX_PASS33
+1	1	+ #include "../src/compiled/00/9b/CPersistContext_Init_009baa10.cpp"
 1	1	+ #include "engine/C2DBoxF.h"
 1	1	+ #include "engine/C3DMeshInfo.h"
 1	1	+ #include "engine/CAInputProcess.h"
@@ -351,6 +354,7 @@
 1	1	+ class CEnginePrimitivePrepareInfo;
 1	1	+ namespace NEngineInternal {
 1	1	- #define FABLE_RETAIL_CCOMPRESSORZLIB_HPORT_00A3AA40
+1	1	- #define FABLE_RETAIL_CDEFCLASSBASE_GETSUBDEF_NOINLINE
 1	1	- #define FABLE_RETAIL_CSCRIPTTHING_INLINE_ISALIVE // ...
 1	1	- #define FABLE_RETAIL_CTHING_PEEKWORLD_FRIEND_CREATUREACTIONBASE // ...
 1	1	- #define FABLE_RETAIL_DEF_CLASS_BASE
@@ -372,9 +376,11 @@
 1	1	- #undef CThingCreatureBase
 1	1	- #undef CWorld
 1	1	- class CBaseObjectPointer;
-1	1	- class CCharString;
-1	1	- class CDefinitionManager;
+1	1	- class CDataOutputStream;
+1	1	- class CMemoryDataInputStream;
 1	1	- class CResourceList;
+1	1	- class CStringParser;
+1	1	- class CSymbolMap;
 1	1	- class CTCBase;
 1	1	- struct CComponent;
 1	1	- struct CDataBankTextEntry;
@@ -390,7 +396,7 @@
 1	1	- virtual void v00(); virtual void v01();
 1	1	- virtual ~X();
 
-# lines that fit no pattern, in full: 1486
+# lines that fit no pattern, in full: 1526
 00453815	- #pragma optimize("s",on)
 00453815	- // CBase_00431f10_Derived_00453815::operator=(const CBase_00431f10_Derived_00453815&) -- CBase_00431f10::operator= @ 0x00431F10, then 4 members copied in declaration order
 00453815	- // Retail: Fable.exe (TLC, VC7.1) function @ 0x00453815, oracle length 45 bytes.
@@ -1421,6 +1427,7 @@
 009baa10	+ // CPersistContext::Init(CCharString&, const CDefinitionManager*) -- save as text into a string
 009baa10	+ // Leaf: ?Init@CPersistContext@@QAEXAAVCCharString@@PBVCDefinitionManager@@@Z
 009baa10	+ // Retail: Fable.exe (TLC, VC7.1) @ 0x009BAA10. Name: FableWin.pdb and Ego_r.pdb.
+009baa10	+ // Unit: the constructor 0x009BAE10 stands in the same .cpp and expands this function; its row includes this file.
 009baa10	+ // Layout: PDefinitionManager +0x00, UseCRCCheck +0x15, Mode +0x18, PStringToSaveTo +0x20.
 009baa10	+ void CPersistContext::Init(CCharString& string, const CDefinitionManager* definition_manager)
 009baa10	+     Mode = MODE_SAVE_TEXT;
@@ -1429,6 +1436,8 @@
 009baa10	+     UseCRCCheck = false;
 009baa10	- class CPersistContext {
 009baa10	-     void Init(CCharString *name, CDefinitionManager *defMgr);
+009baa10	+ CPersistContext::CPersistContext(CCharString& string)      // 0x009BAE10
+009baa10	+     Init(string, 0);
 009baa10	- struct CPersistContextLayout {
 009baa10	-     CDefinitionManager *defMgr;   // +0x00
 009baa10	-     char pad1[0x11];              // +0x04 .. +0x14
@@ -1443,6 +1452,43 @@
 009baa10	-     self->name = name;
 009baa10	-     self->defMgr = defMgr;
 009baa10	-     self->flag15 = 0;
+009bae10	- // CPersistContext::CPersistContext(CCharString* stringToSaveTo) -- text-save context: Mode 1, the target string, no definition manager, CRC check off
+009bae10	+ // CPersistContext::CPersistContext(CCharString&) -- a context that saves as text into a string, without a definition manager
+009bae10	- // NF539 (2026-11-30; item 4, NF533-1 screen): the self ??0CPersistContext@@QAE@PAVCCharString@@@Z respelled to the PDB spelling ??0CPersistContext@@QAE@AAVCCharString@@@Z (the one the
+009bae10	- //   table binds here; engine/CPersistContext.h declares it so). R489-3: the parameter is never null-tested, reassigned or indexed; the same pushed address.
+009bae10	- // Retail: Fable.exe (TLC, VC7.1) function @ 0x009BAE10, length 29 bytes (+ int3 padding).
+009bae10	- // Callees: none -- the out-of-line Init(CCharString*, CDefinitionManager*) @ 0x009BAA10 (same four stores, `ret 8`) is
+009bae10	- // inlined with a null definition manager.
+009bae10	- // Shape: `mov eax,ecx` (constructor returns this), the argument loaded into ecx, then Mode=1, +0x20, the immediate
+009bae10	- // zero store to +0x00 and the byte clear of +0x15 in Init's statement order; `ret 4`.
+009bae10	- // Layout: CPersistContext from the PDB (Ego_r.pdb, 0x2c bytes); no engine header exists, so a local model is used.
+009bae10	+ // Retail: Fable.exe (TLC, VC7.1) @ 0x009BAE10, 29 bytes.
+009bae10	+ // Name: Ego_r.pdb, FableWin.pdb.
+009bae10	+ // Unit: include-only row (Option S) of 0x009BAA10, Init, whose file defines this constructor.
+009bae10	- // CPersistContext (0x2c bytes, PDB layout Ego_r.pdb; no engine header, HAND_OWNED in engine/INDEX.tsv)
+009bae10	- class CPersistContext { public:
+009bae10	-     CDefinitionManager*     PDefinitionManager;           // +0x00
+009bae10	-     CSymbolMap*             PSymbolMap;                   // +0x04
+009bae10	-     CStringParser*          PParser;                      // +0x08
+009bae10	-     void (__cdecl*          ErrorCallback)(CCharString*); // +0x0c
+009bae10	-     CCharString*            PStringToClean;               // +0x10
+009bae10	-     bool                    UseDefaults;                  // +0x14
+009bae10	-     bool                    UseCRCCheck;                  // +0x15
+009bae10	-     bool                    SingleTransfer;               // +0x16
+009bae10	-     bool                    Finished;                     // +0x17
+009bae10	-     long                    Mode;                         // +0x18 EMode: 0 text load, 1 text save, 2 binary load, 3 binary save
+009bae10	-     bool                    Binary;                       // +0x1c
+009bae10	-     CCharString*            PStringToSaveTo;              // +0x20
+009bae10	-     CMemoryDataInputStream* PLoadStream;                  // +0x24
+009bae10	-     CDataOutputStream*      PSaveStream;                  // +0x28
+009bae10	-     void Init(CCharString* stringToSaveTo, CDefinitionManager* definitionManager)
+009bae10	-         Mode = 1;
+009bae10	-         PStringToSaveTo = stringToSaveTo;
+009bae10	-         PDefinitionManager = definitionManager;
+009bae10	-         UseCRCCheck = false;
+009bae10	-     CPersistContext(CCharString& stringToSaveTo);
+009bae10	- CPersistContext::CPersistContext(CCharString& stringToSaveTo)
+009bae10	-     Init(&stringToSaveTo, 0);
 009c7d90	- // NGameText::CTextEntry::Sizeof() const -- bytes used by a text entry: the object plus its strings, tag storage and file data
 009c7d90	- // Plan phase 5 (2026-11-05), CCountedPointer wave: the local CCountedPointer / count-block stand-ins replaced by the shared engine/CCountedPointer.h (Ego_r.pdb: CCountedPointer<T> Data +0x0 / Info +0x4; CCPPointerInfo RefCount +0x0 / DeleteFunc +0x4 / Data +0x8). Also: the local CCPPointerInfo members Count->RefCount are the header CCPPointerInfo's (same offsets).
 009c7d90	- // Retail: Fable.exe (TLC, VC7.1) @ 0x009C7D90, 99 bytes (+13 int3). __fastcall virtual (vtable 0x0129B4A4, RTTI

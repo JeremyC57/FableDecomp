@@ -20,6 +20,8 @@ address	head_leaf	new_leaf	map_old	map_new
 008f8440	?TryToSendDataFromQueue@LSocket@@QAE_NXZ	?TryToSendDataFromQueue@LSocket@LHNetworkLib@@AAE_NXZ	?IsWriteable@LSocket@@QAE_NJ@Z	?IsWriteable@LSocket@LHNetworkLib@@AAE_NJ@Z
 008f8440	?TryToSendDataFromQueue@LSocket@@QAE_NXZ	?TryToSendDataFromQueue@LSocket@LHNetworkLib@@AAE_NXZ	?erase@CCharVector@@QAEPADPAD0@Z	?erase@?$vector@DV?$allocator@D@std@@@std@@QAEPADPAD0@Z
 0098ebc0	?OnFinishObject@CThreadedFileManager@@QAEXPAUCFileObject@@@Z	?OnFinishObject@CThreadedFileManager@@AAEXPAVCFileObject@1@@Z	?erase@CObjectMap@@QAEKABK@Z	?erase@?$_Rb_tree@KU?$pair@$$CBKPAVCFileObject@CThreadedFileManager@@@std@@U?$_Select1st@U?$pair@$$CBKPAVCFileObject@CThreadedFileManager@@@std@@@2@U?$less@K@2@V?$allocator@U?$pair@$$CBKPAVCFileObject@CThreadedFileManager@@@std@@@2@@std@@QAEIABK@Z
+009baa10	?Init@CPersistContext@@QAEXPAVCCharString@@PAVCDefinitionManager@@@Z	?Init@CPersistContext@@QAEXAAVCCharString@@PBVCDefinitionManager@@@Z
+009bae10	??0CPersistContext@@QAE@AAVCCharString@@@Z	??0CPersistContext@@QAE@AAVCCharString@@@Z
 009c7d90	?Sizeof@CTextEntry@NGameText@@UBEKXZ	?Sizeof@CTextEntry@NGameText@@QBEKXZ
 00a0ab50	?DrawCurrentBuffersAsIndexedTris@CRenderManagerCore_Methods@@QAEXPBQAVCTexture@@KKKKK@Z	?DrawCurrentBuffersAsIndexedTris@CRenderManagerCore@@QAEXPAPBVCTexture@@KKKKK@Z
 00a0b0a0	?SetViewTransform@CRenderManagerCore_Methods@@QAEXABVCMatrix3x4@@@Z	?SetViewTransform@CRenderManagerCore@@QAEXABVCMatrix3x4@@@Z

@@ -20,6 +20,7 @@ address	leaf
 008f8440	?TryToSendDataFromQueue@LSocket@LHNetworkLib@@AAE_NXZ
 0098ebc0	?OnFinishObject@CThreadedFileManager@@AAEXPAVCFileObject@1@@Z
 009baa10	?Init@CPersistContext@@QAEXAAVCCharString@@PBVCDefinitionManager@@@Z
+009bae10	??0CPersistContext@@QAE@AAVCCharString@@@Z
 009c7d90	?Sizeof@CTextEntry@NGameText@@QBEKXZ
 00a0ab50	?DrawCurrentBuffersAsIndexedTris@CRenderManagerCore@@QAEXPAPBVCTexture@@KKKKK@Z
 00a0b0a0	?SetViewTransform@CRenderManagerCore@@QAEXABVCMatrix3x4@@@Z

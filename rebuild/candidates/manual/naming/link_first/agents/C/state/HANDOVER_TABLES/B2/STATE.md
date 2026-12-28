@@ -190,3 +190,4 @@ Task and rules: `../README.md`. Brief of the two builders: `BRIEF_B2.md`. Sessio
 - Order D3: MASTEROBJ_1, 1B, ACTIONDTOR_1, 1C (after C_FILLINSERT_1), 2A, GETSUBDEF_1.
 - C_HOMENAME_1: full gate at 7a562ac592 stopped at step 3d: 009bae10 (landed, local class with inline Init) defines the old name of 009baa10. It joins the kit (34 rows), claim asked; new sha, then whole gate again.
 - READING RULE: the pre-check reaches neither step 3d (kit/orphan_check.py) nor step 5 (Cures tried lines): both are run by the builder before the sha.
+- C_HOMENAME_1, 34 rows, stage a09787082ba851c25311947dfb8f3c510fd38f0a: difference to df29c74f95 read (009baa10, 009bae10 and its test); full gate started again.

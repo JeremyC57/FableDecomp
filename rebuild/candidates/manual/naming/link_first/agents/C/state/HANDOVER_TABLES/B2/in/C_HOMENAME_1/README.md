@@ -1,6 +1,6 @@
-# C_HOMENAME_1: 31 functions get their proven names, two more name what they call, all on the shared headers
+# C_HOMENAME_1: 31 functions get their proven names, three more name what they call, all on the shared headers
 
-Account C kit, made on C's second machine. 33 rows, 33 new tests, no shared header changes. No own function changes a byte, no compiler flag changes. Built with VC7.1 RTM (cl 13.10.3077) at b7a983488c, gated at GATEDSHA.
+Account C kit, made on C's second machine. 34 rows, 34 new tests, no shared header changes. No own function changes a byte, no compiler flag changes. Built with VC7.1 RTM (cl 13.10.3077) at c154252ed0, gated at GATEDSHA.
 
 **On top: what needs reading**
 
@@ -13,6 +13,7 @@ Account C kit, made on C's second machine. 33 rows, 33 new tests, no shared head
 - **Six names rest on neighbours and callees alone**, because no caller has a namesake in FableWin.exe: 0x00798D90, 0x008F82E0, 0x0098EBC0, 0x00A0B0A0, 0x00A24A70, 0x00EA4DE0 (section 3).
 - **Four functions get quite another name:** 0x00787C1B, 0x007C3070, 0x00A66B10 and 0x006D6810 (section 3).
 - **0x00693B30 takes the creature by reference** (all three PDBs); at HEAD it had a pointer. No landed row binds the old spelling: 84 rows bind the reference. The line of 0x008430B0 for the pointer spelling in reloc_bindings.tsv is stale; its object binds the reference.
+- **0x009BAE10, the constructor `CPersistContext(CCharString&)`, stands in the file of 0x009BAA10, `Init`** (Option S, include-only row; its name does not change). It expands `Init`, and at HEAD it had a class of its own with an inline `Init` under the old spelling, which loses its address in this kit. `Init` stands first, as in Fable.exe. Both functions are equal (27 and 29 bytes). An include-only row has no line in link_order.txt; the object emits nothing but the two functions, so no definition moves behind a copy.
 - **Never-called helpers, marked "Fidelity: scaffolding, not retail":** seven rows assign one object to another in an unnamed namespace, so that the compiler writes its own operator=. 0x00696560 has the destructor of the entry compiled for size, as its home 0x00450BBA is, and instantiates the pointer class.
 - **The catalog and the manifest follow:** nine rows of the catalog and twelve of the manifest get the class of the new name (CATALOG_EDITS.tsv, MANIFEST_RELABEL.tsv), so that the tracker does not count a stand-in for them. Among them are 0x00696830, whose object does not change, and 0x007C3070, which had the name `CCreatureActionBase::GetActionSpeedParameter` there too.
 - **The kit corrects names, classes and tests; it cures no fault in behaviour.**
@@ -44,6 +45,7 @@ Each row had classes of its own, made for the one function; now it stands on the
 | 0x008F8440 | `?TryToSendDataFromQueue@LSocket@@QAE_NXZ` | `?TryToSendDataFromQueue@LSocket@LHNetworkLib@@AAE_NXZ` | section 3 |
 | 0x0098EBC0 | `?OnFinishObject@CThreadedFileManager@@QAEXPAUCFileObject@@@Z` | `?OnFinishObject@CThreadedFileManager@@AAEXPAVCFileObject@1@@Z` | 0 of 1, 5 of 5, 0 of 0 |
 | 0x009BAA10 | `?Init@CPersistContext@@QAEXPAVCCharString@@PAVCDefinitionManager@@@Z` | `?Init@CPersistContext@@QAEXAAVCCharString@@PBVCDefinitionManager@@@Z` | 1 of 3, 2 of 3, 0 of 0 |
+| 0x009BAE10 | `(no change)` | `(no change)` | name was right |
 | 0x009C7D90 | `?Sizeof@CTextEntry@NGameText@@UBEKXZ` | `?Sizeof@CTextEntry@NGameText@@QBEKXZ` | 1 of 2, 1 of 1, 2 of 2 |
 | 0x00A0AB50 | `?DrawCurrentBuffersAsIndexedTris@CRenderManagerCore_Methods@@QAEXPBQAVCTexture@@KKKKK@Z` | `?DrawCurrentBuffersAsIndexedTris@CRenderManagerCore@@QAEXPAPBVCTexture@@KKKKK@Z` | 1 of 1, 4 of 4, 0 of 0 |
 | 0x00A0B0A0 | `?SetViewTransform@CRenderManagerCore_Methods@@QAEXABVCMatrix3x4@@@Z` | `?SetViewTransform@CRenderManagerCore@@QAEXABVCMatrix3x4@@@Z` | 0 of 1, 5 of 5, 0 of 0 |
@@ -61,17 +63,17 @@ Each row had classes of its own, made for the one function; now it stands on the
 
 ## 2. Evidence
 
-- **Before the build, on 469fd311c9 (with C_ANIMENTRY_1):** own functions equal in 33 of 33 rows; 7 class tables, 223 slots, every one right by name; calls and data targets of 67 functions compared with their homes: 0 wrong. One callee has a wrong name at its home (0x0040F390, section 5). Strong-definition check 0 clashes; 0 new local class models.
-- **localmodel.py** (types, std helpers and operators that a row writes itself although a shared header has them): 0 hits in 33 rows. 0x008F82E0 writes the two types of winsock, `timeval` and `fd_set`; no shared header has them, and HEAD's row has them too.
+- **Before the build, on 469fd311c9 (with C_ANIMENTRY_1):** own functions equal in 34 of 34 rows; 7 class tables, 223 slots, every one right by name; calls and data targets of 70 functions compared with their homes: 0 wrong. One callee has a wrong name at its home (0x0040F390, section 5). Strong-definition check 0 clashes; 0 new local class models.
+- **localmodel.py** (types, std helpers and operators that a row writes itself although a shared header has them): 0 hits in 34 rows. 0x008F82E0 writes the two types of winsock, `timeval` and `fd_set`; no shared header has them, and HEAD's row has them too.
 - **0x007C3070 loses the `__declspec(noinline)` switch it had at HEAD** (FABLE_RETAIL_CDEFCLASSBASE_GETSUBDEF_NOINLINE). Plain, without a flag, the function is equal (112 bytes), and its copy of `GetSubDef<CSpecialEffectsDef>` equals the home 0x00669580 (182 bytes). Without the body of `GetSubDef` in sight it is not equal (124 bytes).
-- **No row gets a new `__declspec(noinline)` switch.** Read in the preprocessed text of all 33 rows: five now see `CVectorMap::LowerBound`, whose noinline body engine/CVectorMap.h has without any switch.
-- **Used copies that differ** (uc_count.py): 0 in total, 0 of them new; the same on the built objects. homes.py over the 33 objects: only the four unused copies above differ from every home.
-- **LEAFHOME_COPIES.tsv** (used copies of landed rows that differ from their homes, 659): none of the 33 rows stands there, as row or as home.
-- **On the built objects:** access letters of every name in the objects against the PDBs (access_def.py): objects 33 of 33 missing none | names with another letter 0. The used copies are the same as above.
+- **No row gets a new `__declspec(noinline)` switch.** Read in the preprocessed text of all 34 rows: five now see `CVectorMap::LowerBound`, whose noinline body engine/CVectorMap.h has without any switch.
+- **Used copies that differ** (uc_count.py): 0 in total, 0 of them new; the same on the built objects. homes.py over the 34 objects: only the four unused copies above differ from every home.
+- **LEAFHOME_COPIES.tsv** (used copies of landed rows that differ from their homes, 659): none of the 34 rows stands there, as row or as home.
+- **On the built objects:** access letters of every name in the objects against the PDBs (access_def.py): objects 34 of 34 missing none | names with another letter 0. The used copies are the same as above.
 - **On the built objects,** no function, table or data refers to any of the four unused copies (logs/control/unreferenced.txt), and they have the bytes of the copies that were run.
 - **The unused copies were run against their homes** from Fable.exe with account B's `emu_valid.py --mut` (logs/control/), on the objects of both rows: 90 runs the same for each, all blocks run (1 of 1), mistakes found 2 of 2 and 4 of 4.
 - **Tests.** Each row has a new test that runs the row's own function from the row's object; none links without it. They check every call in its order, every byte that is written and every byte that must stay. 0x00696560 and 0x0098EBC0 delete a block: the test's delete notes the turn and reads nothing afterwards, so no test asks anything of freed memory. No test outside the kit takes in one of its files (testinc.py: 0).
-- **Control:** 387 errors, one at a time, in the 33 own functions: jumps turned round, members and numbers moved. The tests notice 378. The other nine change nothing: six only matter when the bit of a component is set and the component is missing (0x00789E60), one is the first of two stores to the action number (0x00693DC0), one compares the answer -1 of `select`, which the next comparison refuses as well (0x008F82E0), and one is another true value (0x0098EBC0).
+- **Control:** 392 errors, one at a time, in the 34 own functions: jumps turned round, members and numbers moved. The tests notice 383. The other nine change nothing: six only matter when the bit of a component is set and the component is missing (0x00789E60), one is the first of two stores to the action number (0x00693DC0), one compares the answer -1 of `select`, which the next comparison refuses as well (0x008F82E0), and one is another true value (0x0098EBC0).
 
 ## 3. Names that need a word
 
