@@ -1,0 +1,2065 @@
+diff --git a/rebuild/src/compiled/00/51/CThingFilterHasTCOfLeafTypeCTCActionUseScriptedHook_operator_00518dc0.cpp b/rebuild/src/compiled/00/51/CThingFilterHasTCOfLeafTypeCTCActionUseScriptedHook_operator_00518dc0.cpp
+index d8b0ca5025..ce9f99a06d 100644
+--- a/rebuild/src/compiled/00/51/CThingFilterHasTCOfLeafTypeCTCActionUseScriptedHook_operator_00518dc0.cpp
++++ b/rebuild/src/compiled/00/51/CThingFilterHasTCOfLeafTypeCTCActionUseScriptedHook_operator_00518dc0.cpp
+@@ -2,7 +2,7 @@
+ // Leaf: ??R?$CThingFilter_HasTCOfLeafType@VCTCActionUseScriptedHook@@@@QBE_NAAVCThing@@@Z
+ // Flags: none
+ // Retail 0x00518DC0, 181 bytes (then int3 padding), `ret 4` (thiscall; the filter `this` is unused).
+-// Identity: Ego_r.pdb ??R?$CThingFilter_HasTCOfLeafType@VCTCActionUseScriptedHook@@@@QBE_NAAVCThing@@@Z. Parameter and local: Ego_d.pdb (debug
++// Name: Ego_r.pdb, FableWin.pdb and Ego_d.pdb ??R?$CThingFilter_HasTCOfLeafType@VCTCActionUseScriptedHook@@@@QBE_NAAVCThing@@@Z. Parameter and local: Ego_d.pdb (debug
+ //   length 40): this, test_thing, ptc_type. Ego_d C13 line table (486..493): 488 the GetTCOfLeafType test (19 bytes), 490 `return true;`
+ //   (4 bytes: mov al,1 + jmp), 492 `return false;` (2 bytes) -- the if / return form below.
+ #define FABLE_RETAIL_CCHARSTRING_FORCEINLINE_TEXT_EQ
+@@ -14,7 +14,7 @@
+ #define FABLE_RETAIL_CTHING
+ #define FABLE_RETAIL_CTHING_GETTC_EXPANDED
+ #define FABLE_RETAIL_CTHING_HASTC_FORCEINLINE
+-#define FABLE_RETAIL_CTHING_GETTCOFLEAFTYPE
++#define FABLE_RETAIL_CTHING_GETTCOFLEAFTYPE_HASTC
+ #define FABLE_RETAIL_CINTELLIGENTPOINTER
+ #define FABLE_RETAIL_CTCACTIONUSESCRIPTEDHOOK_STATCLASSTYPENAME
+ #include "fable_string.h"
+diff --git a/rebuild/src/compiled/00/61/CThingSearchTools_GetAllThings_00617ca0.cpp b/rebuild/src/compiled/00/61/CThingSearchTools_GetAllThings_00617ca0.cpp
+index 215795e401..d6ee67fd20 100644
+--- a/rebuild/src/compiled/00/61/CThingSearchTools_GetAllThings_00617ca0.cpp
++++ b/rebuild/src/compiled/00/61/CThingSearchTools_GetAllThings_00617ca0.cpp
+@@ -1,128 +1,6 @@
+-// CThingSearchTools::GetAllThings(const TFilter& filter, TContainer& result) [TThing = CThing, TContainer = std::list<const CThing*>, TFilter = CThingFilter_HasTC] -- append every scan-visible thing passing the filter to the result list
+-// Leaf: GetAllThings
+-// Naming (NF448, 2026-11-25): callee-only rebind of the list getter 0x0049C770 from the stand-in CThingSearchToolsMethods::PeekAllThings
+-// to its PDB spelling (Ego_r.pdb / FableWin.pdb) CThingSearchTools::PeekClassList() const (protected; this row's caller derives from
+-// CThingSearchTools), declared by the engine/CThingSearchTools.h add-only opt-in FABLE_RETAIL_CTHINGSEARCHTOOLS_PEEKCLASSLIST; the row
+-// keeps its CThingList view of the returned std::list<CClass*>. Leaf bytes and relocation offsets unchanged.
+-// Retail: Fable.exe (TLC, VC7.1) @ 0x00617CA0, 133 bytes (+ int3 padding to 144) (`ret 8`).
+-// Callees: PeekClassList() 0x0049C770, malloc 0x00BFEA0E (list node), CThingFilter_HasTC::operator() 0x006A80A0.
+-// Shape: the thing-list pointer is spilled to the `push ecx` slot (esi is reused for the list end node);
+-// the list insert reads end()->prev once into a local (`mov ecx,[esi+4]` before the node stores).
+-// Twin: byte-identical to the 0x004ACD70 instance with a non-const element list; this one appends to
+-// a list of const pointers (one retail address, one symbol).
+-// Model: CThingSearchTools from engine/CThingSearchTools.h (`this` is only passed through to the list getter);
+-// CThing, the thing lists, the result container and the filters are local retail-layout models.
+-// Shape: scan test, then the type-mask test (mask copied into a local), then the filter on the thing reference.
+-// A vector push takes a by-value ThingCast<T> temporary (homed in the dead argument slot and shared with the
+-// __true_type tag: the same-TU noinline overflow stand-in shows VC7.1 the tag is never read); a list push
+-// inserts before end() reading end()->prev once; an intelligent-pointer push builds a named temporary.
+-#define FABLE_RETAIL_CTHINGSEARCHTOOLS_PEEKCLASSLIST
+-#include "engine/CThingSearchTools.h"
+-#include <stdlib.h>
+-
+-inline void* operator new(unsigned int, void* where) { return where; }
+-struct __true_type { __true_type() {} };
+-
+-// ---- CThing (retail layout; Ego_r.pdb offsets in brackets) -------------------------------------
+-// Retail CThing sits 0x10 below the PDB from ThingTypeFlags on: UsingComponents +0x20 [PDB +0x20],
+-// ThingTypeFlags +0x6c [PDB +0x7c], the state bit byte +0x91 [PDB +0xa1] = Dead 0x01,
+-// IncludeInThingScans 0x04, Activated 0x08, InLimbo 0x20.
+-class CThing { public:
+-    enum { ThingTypeMask = 0 };                       // every thing matches the CThing type mask
+-    unsigned char _pad_0x00[0x20];
+-    unsigned char UsingComponents[0x24];              // +0x20 bitset<274> of present thing components
+-    unsigned char _pad_0x44[0x6c - 0x44];
+-    unsigned long ThingTypeFlags;                     // +0x6c THING_TYPE_* inheritance bits
+-    unsigned char _pad_0x70[0x91 - 0x70];
+-    unsigned char StateBits;                          // +0x91 Dead / IncludeInThingScans / Activated / InLimbo
+-
+-    // CThing::IsIncludedInThingScans (out of line at 0x0048BC40), inlined here.
+-    bool IsIncludedInThingScans() const
+-    {
+-        unsigned char f = StateBits;
+-        unsigned char nf = ~f;
+-        if ((f & 0x04) && (f & 0x08) && (nf & 0x01) && !(f & 0x20))
+-            return true;
+-        return false;
+-    }
+-};
+-
+-// The type test: the mask is copied into a local first, so the CThing (mask 0) test folds late and
+-// keeps retail's `xor dl,dl ; jne`, and a byte-sized mask compares through the low byte.
+-template <class T> inline bool IsThingOfType(const CThing* thing)
+-{
+-    unsigned long mask = T::ThingTypeMask;
+-    return (thing->ThingTypeFlags & mask) == mask;
+-}
+-
+-// The thing as the searched type, returned by value (a fresh temporary for push_back's const T&).
+-template <class T> inline T* ThingCast(CThing* thing) { return (T*)thing; }
+-
+-// The thing manager's lists: std::list<CThing*> (STLport: the node pointer at +0, node = next, prev, value).
+-struct CThingList {
+-    struct SNode { SNode* m_pNext; SNode* m_pPrev; CThing* m_value; };
+-    SNode* m_pHead;
+-    struct iterator {
+-        SNode* m_pNode;
+-        iterator(SNode* node) : m_pNode(node) {}
+-        CThing* operator*() const { return m_pNode->m_value; }
+-        iterator& operator++() { m_pNode = m_pNode->m_pNext; return *this; }
+-        bool operator!=(const iterator& o) const { return m_pNode != o.m_pNode; }
+-    };
+-    iterator begin() { return iterator(m_pHead->m_pNext); }
+-    iterator end() { return iterator(m_pHead); }
+-};
+-
+-// The result: STLport list<T*>; push_back is insert(end(), x), the node comes from the CRT malloc 0x00BFEA0E.
+-template <class T> struct CResultList {
+-    struct SNode { SNode* _M_next; SNode* _M_prev; T _M_data; };
+-    struct iterator {
+-        SNode* _M_node;
+-        iterator(SNode* node) : _M_node(node) {}
+-        iterator(const iterator& o) : _M_node(o._M_node) {}
+-    };
+-    SNode* _M_node;
+-    iterator end() { return iterator(_M_node); }
+-    SNode* _M_create_node(const T& x)
+-    {
+-        SNode* p = (SNode*)malloc(sizeof(SNode));
+-        new (&p->_M_data) T(x);
+-        return p;
+-    }
+-    iterator insert(iterator position, const T& x)
+-    {
+-        SNode* tmp = _M_create_node(x);
+-        SNode* n = position._M_node;
+-        SNode* prev = n->_M_prev;
+-        tmp->_M_next = n;
+-        tmp->_M_prev = prev;
+-        prev->_M_next = tmp;
+-        n->_M_prev = tmp;
+-        return iterator(tmp);
+-    }
+-    void push_back(const T& x) { insert(end(), x); }
+-};
+-
+-class CThingFilter_HasTC { public:
+-    long Type;                                       // ETCInterfaceType
+-    bool operator()(const CThing& thing) const;       // 0x006A80A0
+-};
+-
+-struct CThingSearchToolsMethods : CThingSearchTools {
+-    template <class TThing, class TContainer, class TFilter> void GetAllThings(const TFilter& filter, TContainer& result);
+-};
+-
+-// Every scan-visible thing of the whole thing list that is of type TThing and passes the filter.
+-template <class TThing, class TContainer, class TFilter>
+-void CThingSearchToolsMethods::GetAllThings(const TFilter& filter, TContainer& result)
+-{
+-    CThingList* things = const_cast<CThingList*>(reinterpret_cast<const CThingList*>(&PeekClassList()));
+-    for (CThingList::iterator it = things->begin(); it != things->end(); ++it)
+-    {
+-        CThing* thing = *it;
+-        if (thing->IsIncludedInThingScans() && IsThingOfType<TThing>(thing) && filter(*(TThing*)thing))
+-            result.push_back((TThing*)thing);
+-    }
+-}
+-
+-template void CThingSearchToolsMethods::GetAllThings<CThing, CResultList<const CThing*>, CThingFilter_HasTC >(const CThingFilter_HasTC&, CResultList<const CThing*>&);
+\ No newline at end of file
++// CThingSearchTools::GetAllThings<CThing, std::list<const CThing*>, CThingFilter_HasTC>(const Filter&, Container&) const -- append every thing that the scans include and the filter accepts
++// Leaf: ??$GetAllThings@VCThing@@V?$list@PBVCThing@@V?$allocator@PBVCThing@@@std@@@std@@VCThingFilter_HasTC@@@CThingSearchTools@@QBEXABVCThingFilter_HasTC@@AAV?$list@PBVCThing@@V?$allocator@PBVCThing@@@std@@@std@@@Z
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00617CA0, 133 bytes, `ret 8`. PeekClassList 0x0049C770, the scan test, the type mask of CThing (0), the filter 0x006A80A0, push_back on the list.
++// Name: Ego_r.pdb, FableWin.pdb and Ego_d.pdb. Three callers: 0x005FE840 (at 0x005FEA04), 0x0064DD9A (0x0064DDF4), 0x0082AFA0 (0x0082B160).
++// Thin row of 0x0064DD9A CDrawMiniMap::UpdateRegionExitNames: the file holds the copy.
++#include "../src/compiled/00/64/NPlayerGuiCDrawMiniMap_UpdateRegionExitNames_0064dd9a.cpp"
+diff --git a/rebuild/src/compiled/00/61/CThingSearchTools_GetAllThings_00618e60.cpp b/rebuild/src/compiled/00/61/CThingSearchTools_GetAllThings_00618e60.cpp
+index 1fbb5f96e6..ac46138643 100644
+--- a/rebuild/src/compiled/00/61/CThingSearchTools_GetAllThings_00618e60.cpp
++++ b/rebuild/src/compiled/00/61/CThingSearchTools_GetAllThings_00618e60.cpp
+@@ -1,126 +1,6 @@
+-// CThingSearchTools::GetAllThings(const TFilter& filter, TContainer& result) [TThing = CThing, TContainer = std::list<CThing*>, TFilter = CThingFilter_HasTCOfLeafType_CTCActionUseScriptedHook] -- append every scan-visible thing passing the filter to the result list
+-// Leaf: GetAllThings
+-// Naming (NF448, 2026-11-25): callee-only rebind of the list getter 0x0049C770 from the stand-in CThingSearchToolsMethods::PeekAllThings
+-// to its PDB spelling (Ego_r.pdb / FableWin.pdb) CThingSearchTools::PeekClassList() const (protected; this row's caller derives from
+-// CThingSearchTools), declared by the engine/CThingSearchTools.h add-only opt-in FABLE_RETAIL_CTHINGSEARCHTOOLS_PEEKCLASSLIST; the row
+-// keeps its CThingList view of the returned std::list<CClass*>. Leaf bytes and relocation offsets unchanged.
+-// Retail: Fable.exe (TLC, VC7.1) @ 0x00618E60, 133 bytes (+ int3 padding to 144) (`ret 8`).
+-// Callees: PeekClassList() 0x0049C770, malloc 0x00BFEA0E (list node), CThingFilter_HasTCOfLeafType_CTCActionUseScriptedHook::operator() 0x00518DC0.
+-// Shape: the thing-list pointer is spilled to the `push ecx` slot (esi is reused for the list end node);
+-// the list insert reads end()->prev once into a local (`mov ecx,[esi+4]` before the node stores).
+-// Model: CThingSearchTools from engine/CThingSearchTools.h (`this` is only passed through to the list getter);
+-// CThing, the thing lists, the result container and the filters are local retail-layout models.
+-// Shape: scan test, then the type-mask test (mask copied into a local), then the filter on the thing reference.
+-// A vector push takes a by-value ThingCast<T> temporary (homed in the dead argument slot and shared with the
+-// __true_type tag: the same-TU noinline overflow stand-in shows VC7.1 the tag is never read); a list push
+-// inserts before end() reading end()->prev once; an intelligent-pointer push builds a named temporary.
+-#define FABLE_RETAIL_CTHINGSEARCHTOOLS_PEEKCLASSLIST
+-#include "engine/CThingSearchTools.h"
+-#include <stdlib.h>
+-
+-inline void* operator new(unsigned int, void* where) { return where; }
+-struct __true_type { __true_type() {} };
+-
+-// ---- CThing (retail layout; Ego_r.pdb offsets in brackets) -------------------------------------
+-// Retail CThing sits 0x10 below the PDB from ThingTypeFlags on: UsingComponents +0x20 [PDB +0x20],
+-// ThingTypeFlags +0x6c [PDB +0x7c], the state bit byte +0x91 [PDB +0xa1] = Dead 0x01,
+-// IncludeInThingScans 0x04, Activated 0x08, InLimbo 0x20.
+-class CThing { public:
+-    enum { ThingTypeMask = 0 };                       // every thing matches the CThing type mask
+-    unsigned char _pad_0x00[0x20];
+-    unsigned char UsingComponents[0x24];              // +0x20 bitset<274> of present thing components
+-    unsigned char _pad_0x44[0x6c - 0x44];
+-    unsigned long ThingTypeFlags;                     // +0x6c THING_TYPE_* inheritance bits
+-    unsigned char _pad_0x70[0x91 - 0x70];
+-    unsigned char StateBits;                          // +0x91 Dead / IncludeInThingScans / Activated / InLimbo
+-
+-    // CThing::IsIncludedInThingScans (out of line at 0x0048BC40), inlined here.
+-    bool IsIncludedInThingScans() const
+-    {
+-        unsigned char f = StateBits;
+-        unsigned char nf = ~f;
+-        if ((f & 0x04) && (f & 0x08) && (nf & 0x01) && !(f & 0x20))
+-            return true;
+-        return false;
+-    }
+-};
+-
+-// The type test: the mask is copied into a local first, so the CThing (mask 0) test folds late and
+-// keeps retail's `xor dl,dl ; jne`, and a byte-sized mask compares through the low byte.
+-template <class T> inline bool IsThingOfType(const CThing* thing)
+-{
+-    unsigned long mask = T::ThingTypeMask;
+-    return (thing->ThingTypeFlags & mask) == mask;
+-}
+-
+-// The thing as the searched type, returned by value (a fresh temporary for push_back's const T&).
+-template <class T> inline T* ThingCast(CThing* thing) { return (T*)thing; }
+-
+-// The thing manager's lists: std::list<CThing*> (STLport: the node pointer at +0, node = next, prev, value).
+-struct CThingList {
+-    struct SNode { SNode* m_pNext; SNode* m_pPrev; CThing* m_value; };
+-    SNode* m_pHead;
+-    struct iterator {
+-        SNode* m_pNode;
+-        iterator(SNode* node) : m_pNode(node) {}
+-        CThing* operator*() const { return m_pNode->m_value; }
+-        iterator& operator++() { m_pNode = m_pNode->m_pNext; return *this; }
+-        bool operator!=(const iterator& o) const { return m_pNode != o.m_pNode; }
+-    };
+-    iterator begin() { return iterator(m_pHead->m_pNext); }
+-    iterator end() { return iterator(m_pHead); }
+-};
+-
+-// The result: STLport list<T*>; push_back is insert(end(), x), the node comes from the CRT malloc 0x00BFEA0E.
+-template <class T> struct CResultList {
+-    struct SNode { SNode* _M_next; SNode* _M_prev; T _M_data; };
+-    struct iterator {
+-        SNode* _M_node;
+-        iterator(SNode* node) : _M_node(node) {}
+-        iterator(const iterator& o) : _M_node(o._M_node) {}
+-    };
+-    SNode* _M_node;
+-    iterator end() { return iterator(_M_node); }
+-    SNode* _M_create_node(const T& x)
+-    {
+-        SNode* p = (SNode*)malloc(sizeof(SNode));
+-        new (&p->_M_data) T(x);
+-        return p;
+-    }
+-    iterator insert(iterator position, const T& x)
+-    {
+-        SNode* tmp = _M_create_node(x);
+-        SNode* n = position._M_node;
+-        SNode* prev = n->_M_prev;
+-        tmp->_M_next = n;
+-        tmp->_M_prev = prev;
+-        prev->_M_next = tmp;
+-        n->_M_prev = tmp;
+-        return iterator(tmp);
+-    }
+-    void push_back(const T& x) { insert(end(), x); }
+-};
+-
+-struct CThingFilter_HasTCOfLeafType_CTCActionUseScriptedHook {
+-    long Data;
+-    bool operator()(const CThing& thing) const;       // 0x00518DC0
+-};
+-
+-struct CThingSearchToolsMethods : CThingSearchTools {
+-    template <class TThing, class TContainer, class TFilter> void GetAllThings(const TFilter& filter, TContainer& result);
+-};
+-
+-// Every scan-visible thing of the whole thing list that is of type TThing and passes the filter.
+-template <class TThing, class TContainer, class TFilter>
+-void CThingSearchToolsMethods::GetAllThings(const TFilter& filter, TContainer& result)
+-{
+-    CThingList* things = const_cast<CThingList*>(reinterpret_cast<const CThingList*>(&PeekClassList()));
+-    for (CThingList::iterator it = things->begin(); it != things->end(); ++it)
+-    {
+-        CThing* thing = *it;
+-        if (thing->IsIncludedInThingScans() && IsThingOfType<TThing>(thing) && filter(*(TThing*)thing))
+-            result.push_back((TThing*)thing);
+-    }
+-}
+-
+-template void CThingSearchToolsMethods::GetAllThings<CThing, CResultList<CThing*>, CThingFilter_HasTCOfLeafType_CTCActionUseScriptedHook >(const CThingFilter_HasTCOfLeafType_CTCActionUseScriptedHook&, CResultList<CThing*>&);
+\ No newline at end of file
++// CThingSearchTools::GetAllThings<CThing, std::list<const CThing*>, CThingFilter_HasTCOfLeafType<CTCActionUseScriptedHook>>(const Filter&, Container&) const -- append every thing that the scans include and the filter accepts
++// Leaf: ??$GetAllThings@VCThing@@V?$list@PBVCThing@@V?$allocator@PBVCThing@@@std@@@std@@V?$CThingFilter_HasTCOfLeafType@VCTCActionUseScriptedHook@@@@@CThingSearchTools@@QBEXABV?$CThingFilter_HasTCOfLeafType@VCTCActionUseScriptedHook@@@@AAV?$list@PBVCThing@@V?$allocator@PBVCThing@@@std@@@std@@@Z
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00618E60, 133 bytes, `ret 8`. PeekClassList 0x0049C770, the scan test, the type mask of CThing (0), the filter 0x00518DC0, push_back on the list.
++// Name: Ego_r.pdb, FableWin.pdb and Ego_d.pdb. Three callers: 0x005FE840 (at 0x005FED00), 0x0064DD9A (0x0064DECA), 0x0082AFA0 (0x0082B261).
++// Thin row of 0x0064DD9A CDrawMiniMap::UpdateRegionExitNames: the file holds the copy.
++#include "../src/compiled/00/64/NPlayerGuiCDrawMiniMap_UpdateRegionExitNames_0064dd9a.cpp"
+diff --git a/rebuild/src/compiled/00/64/NPlayerGuiCDrawMiniMap_UpdateRegionExitNames_0064dd9a.cpp b/rebuild/src/compiled/00/64/NPlayerGuiCDrawMiniMap_UpdateRegionExitNames_0064dd9a.cpp
+index 8d397e5264..993309a469 100644
+--- a/rebuild/src/compiled/00/64/NPlayerGuiCDrawMiniMap_UpdateRegionExitNames_0064dd9a.cpp
++++ b/rebuild/src/compiled/00/64/NPlayerGuiCDrawMiniMap_UpdateRegionExitNames_0064dd9a.cpp
+@@ -8,7 +8,7 @@
+ //   0x00618E60), and the visible filter call operator (FABLE_RETAIL_CTHINGFILTER_HASTCOFLEAFTYPE_BODY: declared only, the empty filter
+ //   temporary takes its own frame word, frame 0x50 v 0x4C; stub-body probe and real body both match).
+ // Retail: Fable.exe (TLC, VC7.1) @ 0x0064DD9A, 580 bytes, `ret 4` (size-optimised NPlayerGui TU, player_gui_draw_modules.obj).
+-// Identity: Ego_r.pdb / FableWin.pdb ?UpdateRegionExitNames@CDrawMiniMap@NPlayerGui@@IAEXABVCRegion@@@Z (protected); called by the
++// Name: Ego_r.pdb, FableWin.pdb and Ego_d.pdb ?UpdateRegionExitNames@CDrawMiniMap@NPlayerGui@@IAEXABVCRegion@@@Z (protected); called by the
+ //   landed SetRegion 0x0064DFDE. Locals and scopes: Ego_d.pdb.
+ // Callees: vector<pair<C3DVector,CCharString> >::erase 0x00656837 / push_back 0x00656EF2, CWorld::PeekWorldMap (slot 13),
+ //   CWorldMap::GetRegionNumberFromName 0x004FC210 / GetRegionNumberMapIsIn 0x004FC190, list<const CThing*> base ctor 0x00615520 /
+@@ -18,7 +18,12 @@
+ //   CRegion::GetMiniMapRegionExitTextOffset 0x006BC350, pair ctor 0x0065470C, ~CCharString 0x0099EAE0, bitset test 0x00410DE0,
+ //   const CVectorMap::LowerBound 0x004365B0, CBaseIntelligentPointer::GetPItem 0x00A01B50,
+ //   CTCActionUseScriptedHook::GetRegionEntranceName 0x00729C50 / GetRegionEntranceDisplayName 0x00729CA0.
+-// Shape: the TU-mates' size optimisation (`#pragma optimize("s", on)`, as the landed SetRegion / Update); Ego_d's locals in Ego_d's
++// Settings: the function is compiled for size (as the landed SetRegion / Update). VC7.1 compiles every template instance with the settings
++//   at the end of the file. The filter's operator 0x00518DC0, both GetAllThings, the list's base, PeekTCDriver, LowerBound and the bitset
++//   test have the default ones in Fable.exe, so the file ends with them. push_back and erase are compiled for size there and are only
++//   declared here. The pair's constructor 0x0065470C is compiled for size too, but the function must see its body, so it stands here with
++//   the template's own text as an explicit specialization.
++// Shape: Ego_d's locals in Ego_d's
+ //   scopes; both lists live to the end of the function (destroyed objects_list first, 0x0064DFC7); the region exit's name is asked
+ //   before the thing's position (call order 0x0064DE3A / 0x0064DE45); the scripted hook through the expanded PeekTC
+ //   (FABLE_RETAIL_CTHING_GETTC_EXPANDED: key 0xC2 in edi for HasTC and the LowerBound key) and its pointer read even when absent,
+@@ -26,7 +31,9 @@
+ // Ego_d line table (C13 lines, carved): every statement in the text's order and scopes (world_map 1184 before region_number 1185;
+ //   exit_name 1202 before exit_pos 1204). Unreproduced: lines 1198 (474 B) and 1229 (481 B), each around the PeekTCDriver / PeekTC call,
+ //   are far larger than the call (retail keeps only the call and ignores its result); not written.
+-#pragma optimize("s", on)
++#define FABLE_RETAIL_CCHARSTRING_FORCEINLINE_TEXT_EQ
++#define FABLE_RETAIL_CCHARSTRING_FORCEINLINE_EQ
++#define FABLE_RETAIL_CTHING_HASTC_FORCEINLINE
+ #define FABLE_RETAIL_DEF_CLASS_BASE
+ #define FABLE_RETAIL_CWORLDMAP
+ #define FABLE_RETAIL_CWORLD
+@@ -40,12 +47,15 @@
+ #define FABLE_RETAIL_CTHING
+ #define FABLE_RETAIL_CTHING_PEEKTCDRIVER_PLAIN_INLINE
+ #define FABLE_RETAIL_CTHING_GETTC_EXPANDED
+-#define FABLE_RETAIL_CTHING_GETTCOFLEAFTYPE
++#define FABLE_RETAIL_CTHING_GETTCOFLEAFTYPE_HASTC
+ #define FABLE_RETAIL_CTHINGFILTER_HASTCOFLEAFTYPE_BODY
+ #define FABLE_RETAIL_CTCACTIONUSESCRIPTEDHOOK_STATCLASSTYPENAME
+ #define FABLE_RETAIL_CTCBASE
+ #define FABLE_RETAIL_CTHINGSEARCHTOOLS
+ #define FABLE_RETAIL_CTHINGSEARCHTOOLS_ALLTHINGSBODY
++#define FABLE_RETAIL_CTHINGSEARCHTOOLS_ALLTHINGSBODY_EGOD
++#define FABLE_RETAIL_CTHING_STATTYPEFLAGS
++#define FABLE_RETAIL_CTHING_SCANINCLUSION_ISALIVE
+ #define FABLE_RETAIL_CTHINGFILTER_HASTC_OUTOFLINE
+ #define FABLE_RETAIL_CTCACTIONUSESCRIPTEDHOOK_ISUSABLE
+ #define FABLE_RETAIL_CTCDREGIONEXIT_MINIMAPLABEL
+@@ -53,6 +63,8 @@
+ #define FABLE_RETAIL_NPLAYERGUI_CDRAWMINIMAP_REGIONEXITS
+ #define FABLE_RETAIL_STLP_MAP
+ #define FABLE_RETAIL_STLP_LIST_BASE_VISIBLE_NOINLINE
++#define FABLE_RETAIL_STLP_VECTOR_PUSHBACK_OUTOFLINE
++#define FABLE_RETAIL_STLP_VECTOR_ERASE_RANGE_OUTOFLINE
+ #define FABLE_RETAIL_STLP_VECTOR_OVERFLOW_DECL_ONLY   // vector<..>::_M_insert_overflow 0x00656D5E is called out of line
+ #include "stlport/fable_containers.h"
+ #include "stlport/fable_map.h"
+@@ -70,6 +82,10 @@
+ #include "engine/CTCActionUseScriptedHook.h"
+ #include "engine/CDrawMiniMap.h"
+ 
++#pragma optimize("s", on)
++// STLport 4.6 _pair.h, for size: see "Settings"
++template<> inline std::pair<C3DVector, CCharString>::pair(const C3DVector& a, const CCharString& b) : first(a), second(b) {}
++
+ void NPlayerGui::CDrawMiniMap::UpdateRegionExitNames(const CRegion& region)
+ {
+     RegionExits.clear();
+@@ -127,4 +143,5 @@ void NPlayerGui::CDrawMiniMap::UpdateRegionExitNames(const CRegion& region)
+             }
+         }
+     }
+-}
+\ No newline at end of file
++}
++#pragma optimize("", on)
+diff --git a/rebuild/src/compiled/00/65/STLpair_operator_00654eb6.cpp b/rebuild/src/compiled/00/65/STLpair_operator_00654eb6.cpp
+index 04d9acc366..11edf5169d 100644
+--- a/rebuild/src/compiled/00/65/STLpair_operator_00654eb6.cpp
++++ b/rebuild/src/compiled/00/65/STLpair_operator_00654eb6.cpp
+@@ -1,34 +1,6 @@
+-// std::pair::operator=(const pair& other) -- assignment of pair<C3DVector, CCharString>: block-copy the vector, CCharString::operator= the string
++// std::pair<C3DVector, CCharString>::operator=(const pair&) -- the compiler's own assignment: the vector as a block, then the string's operator=
+ // Leaf: ??4?$pair@VC3DVector@@VCCharString@@@std@@QAEAAU01@ABU01@@Z
+-// Plan phase 3 (2026-11-04), C3DVector wave: the local C3DVector stand-in replaced by the shared engine/C3DVector.h (PDB C3DVector TPI 0x2783: public X/Y/Z at 0/4/8, size 12).
+-// Retail: Fable.exe (TLC, VC7.1) @ 0x00654EB6, 36 bytes, __fastcall `ret 4`, returns `this` (size-optimised TU: odd address).
+-// Identity: the assignment twin of the copy constructor 0x00654DD4 (same 16-byte pair<C3DVector, CCharString>); one caller,
+-//   0x0065583C in the same TU (the STLport copy/assign loop). Callee: CCharString::operator=(const CCharString&) @ 0x0099EFB0.
+-// Pragma: #pragma optimize("s", on) (size TU).
+-// Shape: C3DVector declares no assignment operator, so `first = p.first` is VC's bitwise implicit copy (three `movsd` through
+-//   esi/edi), interleaved with the setup of the string assignment; `this` stays in ebx for the return.
+-#pragma optimize("s", on)
+-
+-#include "engine/C3DVector.h"
+-
+-class CCharString {
+-public:
+-    void* PData;                                        // +0x00
+-    CCharString(const CCharString& other);              // 0x0099EC30
+-    ~CCharString();                                     // 0x0099EAE0
+-    const CCharString& operator=(const CCharString& other);   // 0x0099EFB0
+-};
+-
+-namespace std {
+-template <class _T1, class _T2> struct pair {
+-    _T1 first;                                          // +0x00
+-    _T2 second;                                         // +0x0C
+-    pair& operator=(const pair& p)
+-    {
+-        first = p.first;
+-        second = p.second;
+-        return *this;
+-    }
+-};
+-template pair<C3DVector, CCharString>& pair<C3DVector, CCharString>::operator=(const pair<C3DVector, CCharString>&);
+-}
+\ No newline at end of file
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00654EB6, 36 bytes, thiscall, `ret 4`, compiled for size; one call, at 0x0065583C in __copy 0x00655828. Callee: CCharString::operator= 0x0099EFB0.
++// Name: no PDB lists it, because the PDB builds use another STL; STLport 4.6 source.
++// Thin row of 0x00655828 std::__copy: the file holds the copy.
++#include "../src/compiled/00/65/std_copy_00655828.cpp"
+diff --git a/rebuild/src/compiled/00/65/STLpair_pair_00654dd4.cpp b/rebuild/src/compiled/00/65/STLpair_pair_00654dd4.cpp
+index ccb44b1949..aa9ea85c97 100644
+--- a/rebuild/src/compiled/00/65/STLpair_pair_00654dd4.cpp
++++ b/rebuild/src/compiled/00/65/STLpair_pair_00654dd4.cpp
+@@ -1,32 +1,11 @@
+-// std::pair::pair(const pair& other) -- copy constructor of pair<C3DVector, CCharString>: the vector memberwise, then the string's copy constructor
++// std::pair<C3DVector, CCharString>::pair(const pair&) -- the vector's three words, then the string's copy constructor (STLport 4.6 _pair.h, stlport/fable_containers.h), explicit instantiation
+ // Leaf: ??0?$pair@VC3DVector@@VCCharString@@@std@@QAE@ABU01@@Z
+-// Plan phase 3 (2026-11-04), C3DVector wave: the local C3DVector stand-in replaced by the shared engine/C3DVector.h (PDB C3DVector TPI 0x2783: public X/Y/Z at 0/4/8, size 12).
+-// Retail: Fable.exe (TLC, VC7.1) @ 0x00654DD4, 41 bytes, __fastcall `ret 4`, returns `this` (size-optimised TU: odd address).
+-// Identity: called by the STLport `_Construct(pair*, const pair&)` helpers of the same TU (0x006555C3: `if (p) new (p) T(v)`,
+-//   the uninitialized_copy loop 0x006555CE stepping 0x10 bytes, 0x0065560D, 0x00656DBC, 0x00656F07): a 16-byte element
+-//   whose first 12 bytes are copied as three dwords and whose +0xC word goes through CCharString's copy constructor. The
+-//   catalog's "operator=" is the twin 0x00654EB6; this body constructs (CCharString(const CCharString&) @ 0x0099EC30).
+-// Pragma: #pragma optimize("s", on) (size TU).
+-// Shape: C3DVector has a user memberwise copy constructor (X, Y, Z loaded and stored one by one through ecx); the pair copy
+-//   constructor is `first(p.first), second(p.second)` (the same code VC emits for the implicit one).
+-// Callee: CCharString::CCharString(const CCharString&) @ 0x0099EC30.
+-#pragma optimize("s", on)
+-
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00654DD4, 41 bytes, thiscall, `ret 4`, compiled for size; five calls, among them 0x006555E2 in __uninitialized_copy 0x006555CE and 0x00656F07 in push_back 0x00656EF2. Callee: CCharString's copy constructor 0x0099EC30.
++// Name: no PDB lists it, because the PDB builds use another STL; STLport 4.6 source.
++#define FABLE_RETAIL_CCHARSTRING
++#include "fable_string.h"
++#include "stlport/fable_containers.h"
+ #include "engine/C3DVector.h"
++#pragma optimize("s", on)
+ 
+-class CCharString {
+-public:
+-    void* PData;                                        // +0x00
+-    CCharString(const CCharString& other);              // 0x0099EC30
+-    ~CCharString();                                     // 0x0099EAE0
+-    const CCharString& operator=(const CCharString& other);   // 0x0099EFB0
+-};
+-
+-namespace std {
+-template <class _T1, class _T2> struct pair {
+-    _T1 first;                                          // +0x00
+-    _T2 second;                                         // +0x0C
+-    pair(const pair& p) : first(p.first), second(p.second) {}
+-};
+-template pair<C3DVector, CCharString>::pair(const pair<C3DVector, CCharString>&);
+-}
+\ No newline at end of file
++template std::pair<C3DVector, CCharString>::pair(const std::pair<C3DVector, CCharString>&);
+diff --git a/rebuild/src/compiled/00/65/std_copy_00655828.cpp b/rebuild/src/compiled/00/65/std_copy_00655828.cpp
+index 1ba2c39353..c27d391efa 100644
+--- a/rebuild/src/compiled/00/65/std_copy_00655828.cpp
++++ b/rebuild/src/compiled/00/65/std_copy_00655828.cpp
+@@ -1,39 +1,13 @@
+-// std::__copy(std::pair<C3DVector, CCharString>* first, std::pair<C3DVector, CCharString>* last, std::pair<C3DVector, CCharString>* result, const random_access_iterator_tag&, int*) -- STLport counted forward assignment of pair<C3DVector, CCharString> elements; returns the advanced result
++// std::__copy(pair<C3DVector, CCharString>* first, last, result, const random_access_iterator_tag&, int*) -- assigns the items from the first to the last, returns the end of the copy (STLport 4.6 _algobase.h, stlport/fable_containers.h)
+ // Leaf: ??$__copy@PAU?$pair@VC3DVector@@VCCharString@@@std@@PAU12@H@std@@YIPAU?$pair@VC3DVector@@VCCharString@@@0@PAU10@00ABUrandom_access_iterator_tag@0@PAH@Z
+-// Plan phase 3 (2026-11-04), C3DVector wave: the local C3DVector stand-in replaced by the shared engine/C3DVector.h (PDB C3DVector TPI 0x2783: public X/Y/Z at 0/4/8, size 12).
+-// Retail: Fable.exe (TLC, VC7.1) function @ 0x00655828, 45 bytes, __fastcall (first ecx, last edx; result, the tag reference and the distance pointer on the stack), `ret 0Ch`; size-optimised TU (result advanced in place, `add dword ptr [esp+0Ch],0x10`).
+-// Identity (proven): std::__copy<std::pair<C3DVector, CCharString>*, std::pair<C3DVector, CCharString>*, int>; evidence: the 16-byte element's assignment 0x00654EB6 (landed pair<C3DVector, CCharString>::operator=: a 12-byte block copy, then CCharString::operator=) belongs to the player-GUI TU, whose only Ego_r.pdb vector of that element is CDrawMiniMap::RegionExits; the live caller 0x00656837 is that vector's erase(first, last): mutable iterators.
+-// Label: the manifest's "_Copy_impl<CArray<CRandomAppearanceMorph::CBodyPartMesh>*, ...>" is propagated (family H060: six out-of-line __copy loops, one per element).
+-// Callee: pair<C3DVector, CCharString>::operator= 0x00654EB6 (the element assignment).
+-// Shape: STLport 4.6 _algobase.h `__copy(first, last, result, random_access_iterator_tag, Distance*)` as written (the landed CWideString
+-//   0x00433CEC / CArray<unsigned short> 0x00F3B8A0 bodies), `__fastcall` on the template definition.
+-#pragma optimize("s", on)
+-class CCharString {                                        // 4 bytes: the shared string data pointer
+-public:
+-    void* PStringData;
+-    const CCharString& operator=(const CCharString& other);       // 0x0099EFB0
+-};
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00655828, 45 bytes, __fastcall, `ret 0Ch`, compiled for size; two calls, at 0x0065684D in erase 0x00656837 and at 0x00655E17 in 0x00655E0B. Callee: the pair's assignment 0x00654EB6.
++// Name: no PDB lists it, because the PDB builds use another STL; STLport 4.6 source.
++// The file also holds pair<C3DVector, CCharString>::operator= 0x00654EB6; its row is this source.
++#define FABLE_RETAIL_CCHARSTRING
++#include "fable_string.h"
++#include "stlport/fable_containers.h"
+ #include "engine/C3DVector.h"
+-namespace std {
+-template <class _T1, class _T2> struct pair {
+-    _T1 first;
+-    _T2 second;
+-    pair& operator=(const pair& other);                     // the implicit assignment, out of line
+-};
+-}
++typedef std::pair<C3DVector, CCharString> TPositionAndName;
++#pragma optimize("s", on)
+ 
+-namespace std {
+-struct random_access_iterator_tag { };
+-template <class _RandomAccessIter, class _OutputIter, class _Distance>
+-_OutputIter __fastcall __copy(_RandomAccessIter __first, _RandomAccessIter __last, _OutputIter __result,
+-                              const random_access_iterator_tag&, _Distance*)
+-{
+-    for (_Distance __n = __last - __first; __n > 0; --__n) {
+-        *__result = *__first;
+-        ++__first;
+-        ++__result;
+-    }
+-    return __result;
+-}
+-template std::pair<C3DVector, CCharString>* __fastcall __copy<std::pair<C3DVector, CCharString>*, std::pair<C3DVector, CCharString>*, int>(std::pair<C3DVector, CCharString>*, std::pair<C3DVector, CCharString>*, std::pair<C3DVector, CCharString>*, const random_access_iterator_tag&, int*);
+-}
+\ No newline at end of file
++template TPositionAndName* __fastcall std::__copy(TPositionAndName*, TPositionAndName*, TPositionAndName*, const std::random_access_iterator_tag&, int*);
+diff --git a/rebuild/src/compiled/00/65/stdpairC3DVectorCCharString_pair_0065470c.cpp b/rebuild/src/compiled/00/65/stdpairC3DVectorCCharString_pair_0065470c.cpp
+index 8b508653d5..55503a3e5f 100644
+--- a/rebuild/src/compiled/00/65/stdpairC3DVectorCCharString_pair_0065470c.cpp
++++ b/rebuild/src/compiled/00/65/stdpairC3DVectorCCharString_pair_0065470c.cpp
+@@ -1,30 +1,11 @@
+-// std::pair<C3DVector,CCharString>::pair(const C3DVector& a, const CCharString& b) -- build a (position, name) pair: copy the three coordinates, copy-construct the string
+-// Leaf: ??0?$pair
+-// Plan phase 3 (2026-11-04), C3DVector wave: the local C3DVector stand-in replaced by the shared engine/C3DVector.h (PDB C3DVector TPI 0x2783: public X/Y/Z at 0/4/8, size 12).
+-// Retail: Fable.exe (TLC, VC7.1) function @ 0x0065470C, length 41 bytes (`ret 8`, unaligned: a /Os module).
+-// Callers: 0x0064DE90 / 0x0064DFA1.
+-// Layout: C3DVector {X, Y, Z} at +0 (0xc bytes), CCharString at +0xc; the pair is 0x10 bytes.
+-// Callee: CCharString::CCharString(const CCharString&) @ 0x0099EC30.
+-// Shape: STLport's `pair(const T1& a, const T2& b) : first(a), second(b)`; the string reference is pushed first
+-//   (`push dword ptr [esp+0Ch]`, the size TU's pass-through push), the vector copies as three dwords through ecx/eax (C3DVector's
+-//   memberwise user copy constructor: the implicit one is a `movsd` block copy) and
+-//   the string constructor runs on `lea ecx,[esi+0Ch]`.
+-#pragma optimize("s", on)
+-
+-class CCharString {
+-public:
+-    void* PStringData;
+-    CCharString(const CCharString& other);              // 0x0099EC30
+-};
+-
++// std::pair<C3DVector, CCharString>::pair(const C3DVector&, const CCharString&) -- a position and its text (STLport 4.6 _pair.h, stlport/fable_containers.h), explicit instantiation
++// Leaf: ??0?$pair@VC3DVector@@VCCharString@@@std@@QAE@ABVC3DVector@@ABVCCharString@@@Z
++// Retail: Fable.exe (TLC, VC7.1) @ 0x0065470C, 41 bytes, thiscall, `ret 8`, compiled for size; two calls, at 0x0064DE90 and 0x0064DFA1 in CDrawMiniMap::UpdateRegionExitNames 0x0064DD9A. Callee: CCharString's copy constructor 0x0099EC30.
++// Name: no PDB lists it, because the PDB builds use another STL; STLport 4.6 source. The type is that of CDrawMiniMap::RegionExits in Ego_r.pdb.
++#define FABLE_RETAIL_CCHARSTRING
++#include "fable_string.h"
++#include "stlport/fable_containers.h"
+ #include "engine/C3DVector.h"
++#pragma optimize("s", on)
+ 
+-namespace std {
+-template <class T1, class T2> struct pair {
+-    T1 first;
+-    T2 second;
+-    pair(const T1& a, const T2& b) : first(a), second(b) { }
+-};
+-}
+-
+-template struct std::pair<C3DVector, CCharString>;
+\ No newline at end of file
++template std::pair<C3DVector, CCharString>::pair(const C3DVector&, const CCharString&);
+diff --git a/rebuild/src/compiled/00/65/stdvector_erase_00656837.cpp b/rebuild/src/compiled/00/65/stdvector_erase_00656837.cpp
+index d0af1c80ee..a8d1b64d10 100644
+--- a/rebuild/src/compiled/00/65/stdvector_erase_00656837.cpp
++++ b/rebuild/src/compiled/00/65/stdvector_erase_00656837.cpp
+@@ -1,99 +1,24 @@
+-// std::vector::erase(iterator first, iterator last) -- (vector<std::pair<C3DVector, CCharString> >) STLport range erase: assign the tail [last, finish) down onto first through the out-of-line __copy, destroy the vacated tail through the out-of-line __destroy_aux, set finish to the copy's end, return first
+-// Leaf: ?erase@?$vector@U?$pair@VC3DVector@@VCCharString@@@std@@
+-// Plan phase 3 (2026-11-04), C3DVector wave: the local C3DVector stand-in replaced by the shared engine/C3DVector.h (PDB C3DVector TPI 0x2783: public X/Y/Z at 0/4/8, size 12).
+-// Retail: Fable.exe (TLC, VC7.1) function @ 0x00656837, 55 bytes (size-optimised TU, frame pointer, odd entry), thiscall, `ret 8`, returns first.
+-// Identity: std::vector<std::pair<C3DVector, CCharString> >::erase(iterator, iterator) -- proven; evidence: its callers are 0x0064DD9A, called only by the landed CDrawMiniMap::SetRegion 0x0064DFDE and ToggleCentering 0x0064E019 (the PDB names CDrawMiniMap::UpdateRegionExitNames(const CRegion&); catalogue "CTCActionUseScriptedHook::PopulateRegionExits" is propagated), which first erases [begin, end) of the vector at +0x154, and the clear() 0x00656D00; Ego_r.pdb CDrawMiniMap::RegionExits (+0x174) is vector<std::pair<C3DVector, CCharString> >, the only vector of that pair in the PDB layouts; the 0x10-byte element's operator= 0x00654EB6 copies three float dwords then CCharString::operator= 0x0099EFB0 at +0xC; the PDB name sets hold vector<pair<C3DVector, CCharString> >::erase
+-//   Family G072 (seven byte-identical bodies, one COMDAT per T: retail has no ICF). Catalogue label "std_vector_assign_range" is propagated/behavioural.
+-// Callees: std::__copy<T*, T*, int>(first, last, result, const random_access_iterator_tag&, int*) 0x00655828 (`__fastcall`: first in
+-//   ecx, last in edx, result / tag reference / null distance pointer on the stack, `ret 0Ch`; 0x10-byte elements, the element's
+-//   operator= 0x00654EB6); std::__destroy_aux<T*>(first, last, const __false_type&) 0x00440BD0 (`__fastcall`, `ret 4`; the pair's implicit destructor: ~CCharString 0x0099EAE0 on second (+0xC)).
+-// Body: STLport 4.6 `pointer __i = __copy_ptrs(__last, _M_finish, __first, _TrivialAss()); _Destroy(__i, _M_finish);
+-//   _M_finish = __i; return __first;` -- the family G067 body with __copy left out of line: both callees are same-TU noinline
+-//   `__fastcall` bodies that never touch their tag, so VC7.1 homes both tags in the live `first` slot ([ebp+0Bh]) as retail does.
+-#include "fable_compiler.h"
+-#pragma optimize("y", off)
+-#pragma optimize("s", on)
+-#include <stddef.h>
++// std::vector<std::pair<C3DVector, CCharString> >::erase(iterator first, iterator last) -- the tail goes down onto the gap, what stays behind it is destroyed (STLport 4.6 _vector.h, stlport/fable_containers.h), explicit instantiation
++// Leaf: ?erase@?$vector@U?$pair@VC3DVector@@VCCharString@@@std@@V?$allocator@U?$pair@VC3DVector@@VCCharString@@@std@@@2@@std@@QAEPAU?$pair@VC3DVector@@VCCharString@@@2@PAU32@0@Z
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00656837, 55 bytes, thiscall, `ret 8`, compiled for size with a frame pointer; two calls, at 0x0064DDB2 in CDrawMiniMap::UpdateRegionExitNames 0x0064DD9A and at 0x00656D05 in 0x00656CAA. Callees: __copy 0x00655828 and __destroy_aux 0x00440BD0.
++// Name: no PDB lists it, because the PDB builds use another STL; STLport 4.6 source.
++// Inline-budget: __declspec(noinline) on __destroy_aux -- 0x0065685D, the one call in this row, is a call in Fable.exe.
++// VC7.1 compiles every template instance with the settings at the end of the file. __destroy_aux 0x00440BD0 has the default ones in Fable.exe, so it stands here with
++// the template's own text as an explicit inline specialization. erase must see its body: with a declaration only the tag of that call gets another byte of the
++// stack, `lea eax, [ebp + 0Fh]` in place of `lea eax, [ebp + 0Bh]` at 0x00656857.
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_STLP_VECTOR_OVERFLOW_DECL_ONLY
++#define FABLE_RETAIL_STLP_DESTROY_DISPATCH_FORCEINLINE
++#define FABLE_RETAIL_STLP_DESTROY_AUX_NOINLINE_FASTCALL
++#include "fable_string.h"
++#include "stlport/fable_containers.h"
+ #include "engine/C3DVector.h"
+-class CCharString {                                          // 4 bytes (Ego_r.pdb)
+-public:
+-    void* PStringData;                                       // +0x0 CCharStringData*
+-    const CCharString& operator=(const CCharString& other);        // 0x0099EFB0
+-    ~CCharString();                                          // 0x0099EAE0
+-};
+-
+-namespace std {
+-
+-struct __false_type { __false_type() { } };
+-struct random_access_iterator_tag { random_access_iterator_tag() { } };
+-template <class _Tp> class allocator { public: allocator() { } };
+-template <class _T1, class _T2> struct pair {
+-    _T1 first;
+-    _T2 second;
+-};
+-template <class _Value, class _Tp, class _MaybeReboundAlloc>
+-class _STLP_alloc_proxy : public _MaybeReboundAlloc {
+-public:
+-    _Value _M_data;
+-};
+-
+-template <class _Tp, class _Alloc>
+-class _Vector_base {
+-public:
+-    _Tp* _M_start;                                              // +0x00
+-    _Tp* _M_finish;                                             // +0x04
+-    _STLP_alloc_proxy<_Tp*, _Tp, _Alloc> _M_end_of_storage;     // +0x08
+-};
+-
+-#pragma auto_inline(off)
+-template <class _RandomAccessIter, class _OutputIter, class _Distance>                   // 0x00655828 (same-TU body)
+-__declspec(noinline) _OutputIter __fastcall __copy(_RandomAccessIter __first, _RandomAccessIter __last, _OutputIter __result,
+-                                                  const random_access_iterator_tag&, _Distance*)
+-{
+-    for (_Distance __n = __last - __first; __n > 0; --__n) {
+-        *__result = *__first;
+-        ++__first;
+-        ++__result;
+-    }
+-    return __result;
+-}
+-#pragma auto_inline(on)
+-
+-template <class _Tp>
+-FABLE_FORCEINLINE _Tp* __copy_ptrs(_Tp* __first, _Tp* __last, _Tp* __result, const __false_type&)
+-{
+-    return __copy(__first, __last, __result, random_access_iterator_tag(), (ptrdiff_t*)0);
+-}
++typedef std::pair<C3DVector, CCharString> TPositionAndName;
+ 
+-template <class _Tp> inline void _Destroy(_Tp* __pointer) { __pointer->~_Tp(); }
+-
+-#pragma auto_inline(off)
+-template <class _ForwardIterator>                                                        // 0x00440BD0 (same-TU body)
+-__declspec(noinline) void __fastcall __destroy_aux(_ForwardIterator __first, _ForwardIterator __last, const __false_type&)
++template<> inline __declspec(noinline) void __fastcall std::__destroy_aux(TPositionAndName* first, TPositionAndName* last, const std::__false_type&)
+ {
+-    for ( ; __first != __last; ++__first)
+-        _Destroy(&*__first);
++    for (; first != last; ++first)
++        _Destroy(&*first);
+ }
+-#pragma auto_inline(on)
+-
+-template <class _Tp> FABLE_FORCEINLINE void _Destroy(_Tp* __first, _Tp* __last) { __destroy_aux(__first, __last, __false_type()); }
+-
+-template <class _Tp, class _Alloc = allocator<_Tp> >
+-class vector : protected _Vector_base<_Tp, _Alloc> {
+-public:
+-    typedef _Tp* pointer;
+-    typedef _Tp* iterator;
+-    typedef __false_type _TrivialAss;
+-    iterator erase(iterator __first, iterator __last)
+-    {
+-        pointer __i = __copy_ptrs(__last, this->_M_finish, __first, _TrivialAss());
+-        _Destroy(__i, this->_M_finish);
+-        this->_M_finish = __i;
+-        return __first;
+-    }
+-};
+-
+-typedef pair<C3DVector, CCharString> _Elem;
+-template vector<_Elem>::iterator vector<_Elem>::erase(vector<_Elem>::iterator, vector<_Elem>::iterator);
+-
+-} // namespace std
+\ No newline at end of file
++#pragma optimize("s", on)
++template TPositionAndName* std::vector<TPositionAndName>::erase(TPositionAndName*, TPositionAndName*);
+diff --git a/rebuild/tests/00/51/CThingFilterHasTCOfLeafTypeCTCActionUseScriptedHook_operator_00518dc0_test.cpp b/rebuild/tests/00/51/CThingFilterHasTCOfLeafTypeCTCActionUseScriptedHook_operator_00518dc0_test.cpp
+index bbea987f5b..03fcade90f 100644
+--- a/rebuild/tests/00/51/CThingFilterHasTCOfLeafTypeCTCActionUseScriptedHook_operator_00518dc0_test.cpp
++++ b/rebuild/tests/00/51/CThingFilterHasTCOfLeafTypeCTCActionUseScriptedHook_operator_00518dc0_test.cpp
+@@ -1,175 +1,87 @@
+-// Re-port 2026-11-19: the row now sits on the shared headers (engine/CThing.h GetTCOfLeafType, engine/CTCActionUseScriptedHook.h,
+-// engine/CThingFilter_HasTCOfLeafType.h); this test stays a self-contained model of that logic (its own reduced CThing / CTCBase /
+-// CCharString), with the operator in the row's Ego_d form (test_thing, ptc_type, if / return).
+-// Behaviour test for 0x00518DC0 CThingFilter_HasTCOfLeafType<CTCActionUseScriptedHook>::operator()(thing): true only
+-// when the thing has interface 0xC2 and that component's class type name is "CTCActionUseScriptedHook".
+-#include "fable_compiler.h"
++// Behaviour test for 0x00518DC0, CThingFilter_HasTCOfLeafType<CTCActionUseScriptedHook>::operator()(thing), linked with the row's object:
++// true only for a thing that has interface 0xC2 and whose component for 0xC2 has the class name "CTCActionUseScriptedHook".
+ #include <stdio.h>
+ #include <string.h>
+-#include <stdlib.h>
+-#ifndef _MSC_VER
+-#define __fastcall
+-#define __forceinline inline
+-#define __declspec(x)
+-#endif
+-long __fastcall Compare_00411570(const char* a, const char* b);   // 0x00411570 (strcmp-style, 0 = equal)
+ 
+-class CCharStringData { public:
+-    char*         m_pData;                      // +0x0
+-    unsigned long m_length;                     // +0x4
+-};
+-class CCharString {
+-public:
+-    CCharStringData* PStringData;
+-    CCharString(const char* text, long length = -1);   // 0x0099EBF0
+-    ~CCharString();                             // 0x0099EAE0
+-    bool SameText(const CCharStringData& other) const
+-    {
+-        if (PStringData->m_length != other.m_length)
+-            return false;
+-        return Compare_00411570(PStringData->m_pData, other.m_pData) ? false : true;
+-    }
+-    bool operator==(const CCharString& other) const
+-    {
+-        if (PStringData == other.PStringData)
+-            return true;
+-        if (PStringData == 0 || other.PStringData == 0)
+-            return false;
+-        return SameText(*other.PStringData);
+-    }
+-};
++struct SText { const char* text; long length; };                                    // what a CCharString points to: text +0x0, length +0x4
++struct SComponent { void* const* table; const SText* name; };
++struct SEntry { long type; SComponent* component; };                                 // pair<ETCInterfaceType, CTCBase*>
+ 
+-enum ETCInterfaceType { TC_INTERFACE_ACTION_USE_SCRIPTED_HOOK = 0xC2 };   // enumerator name descriptive
++static SText g_wanted;
++static const void* g_open[4];                                                        // the CCharString objects that live
++static int g_live = 0, g_made = 0, g_compared = 0, g_asked = 0, g_faults = 0;
++static SComponent* g_asked_on = 0;
++static void Open(const void* s) { if (g_live < 4) g_open[g_live] = s; else ++g_faults; ++g_live; ++g_made; }
+ 
+-class CThing;
+-class CTCBase {
+-public:
+-    virtual ~CTCBase();
+-    virtual void v01(); virtual void v02(); virtual void v03(); virtual void v04(); virtual void v05(); virtual void v06();
+-    virtual void v07(); virtual void v08(); virtual void v09(); virtual void v10(); virtual void v11(); virtual void v12();
+-    virtual void v13(); virtual void v14(); virtual void v15(); virtual void v16(); virtual void v17(); virtual void v18();
+-    virtual void v19(); virtual void v20(); virtual void v21();
+-    virtual CCharString GetClassTypeName() const;   // slot 22 (+0x58)
+-    CThing* ParentThing;                        // +0x04
+-};
+-class CTCActionUseScriptedHook : public CTCBase {
+-public:
+-    static ETCInterfaceType StatGetInterfaceType() { return TC_INTERFACE_ACTION_USE_SCRIPTED_HOOK; }
+-    static CCharString StatGetClassTypeName() { return CCharString("CTCActionUseScriptedHook"); }   // literal 0x01239FE4
+-};
+-
+-struct CInterfaceMap {                          // CVectorMap<ETCInterfaceType, CTCBase*> at CThing+0x44
+-    struct SEntry { long type; CTCBase* component; };
+-    SEntry* first;
+-    SEntry* last;
+-    SEntry* LowerBound(const long& type);       // 0x0040F020
+-    FABLE_FORCEINLINE CTCBase* Find(ETCInterfaceType type)
+-    {
+-        SEntry* it = LowerBound(type);
+-        SEntry* sel = (it == last || type < it->type) ? last : it;
+-        return sel->component;
+-    }
+-};
+-
+-__declspec(noinline) CInterfaceMap::SEntry* CInterfaceMap::LowerBound(const long& type)
++extern "C" void __fastcall MakeText(const SText** self, int, const char* text, long length)   // CCharString::CCharString(const char*, long)
+ {
+-    SEntry* lo = first;
+-    int len = last - first;
+-    while (len > 0) {
+-        int half = len >> 1;
+-        SEntry* middle = lo + half;
+-        if (middle->type < type) {
+-            lo = middle + 1;
+-            len = len - half - 1;
+-        }
+-        else
+-            len = half;
+-    }
+-    return lo;
++    if (length != -1) ++g_faults;
++    g_wanted.text = text; g_wanted.length = (long)strlen(text);
++    *self = &g_wanted; Open(self);
+ }
+-
+-static int g_ctors = 0, g_dtors = 0;
+-long __fastcall Compare_00411570(const char* a, const char* b) { return strcmp(a, b); }
+-CCharString::CCharString(const char* text, long length)
++extern "C" void __fastcall DropText(const SText** self)                              // CCharString::~CCharString
+ {
+-    ++g_ctors;
+-    PStringData = (CCharStringData*)malloc(sizeof(CCharStringData));
+-    PStringData->m_pData = (char*)text;
+-    PStringData->m_length = length < 0 ? (unsigned long)strlen(text) : (unsigned long)length;
++    int i = 0; while (i < g_live && g_open[i] != self) ++i;
++    if (i == g_live) { ++g_faults; return; }
++    g_open[i] = g_open[--g_live];
+ }
+-CCharString::~CCharString() { ++g_dtors; }
+-CTCBase::~CTCBase() { }
+-void CTCBase::v01() { } void CTCBase::v02() { } void CTCBase::v03() { } void CTCBase::v04() { } void CTCBase::v05() { }
+-void CTCBase::v06() { } void CTCBase::v07() { } void CTCBase::v08() { } void CTCBase::v09() { } void CTCBase::v10() { }
+-void CTCBase::v11() { } void CTCBase::v12() { } void CTCBase::v13() { } void CTCBase::v14() { } void CTCBase::v15() { }
+-void CTCBase::v16() { } void CTCBase::v17() { } void CTCBase::v18() { } void CTCBase::v19() { } void CTCBase::v20() { }
+-void CTCBase::v21() { }
+-CCharString CTCBase::GetClassTypeName() const { return CCharString("CTCBase"); }
+-class CTestHook : public CTCBase {
+-public:
+-    const char* Name;
+-    virtual CCharString GetClassTypeName() const { return CCharString(Name); }
+-};
+-
+-class CThing {
+-public:
+-    unsigned char _pad00[0x20];
+-    unsigned int m_presentBits[9];             // +0x20 bitset<274> of present interface types
+-    CInterfaceMap m_interfaces;                 // +0x44
+-    FABLE_FORCEINLINE unsigned int HasTC(long interfaceType) const
+-    {
+-        return m_presentBits[interfaceType >> 5] & (1U << (interfaceType & 31));
+-    }
+-    template <class T> FABLE_FORCEINLINE bool GetTCOfLeafType(T** out)
+-    {
+-        if (HasTC(T::StatGetInterfaceType())) {
+-            CTCBase* tc = m_interfaces.Find(T::StatGetInterfaceType());
+-            if (tc->GetClassTypeName() == T::StatGetClassTypeName()) {
+-                *out = (T*)tc;
+-                return true;
+-            }
+-        }
+-        return false;
+-    }
+-};
+-
+-template <class T> class CThingFilter_HasTCOfLeafType {
+-public:
+-    CThingFilter_HasTCOfLeafType() {}
+-    bool operator()(CThing& test_thing) const;
+-};
+-template <class T> bool CThingFilter_HasTCOfLeafType<T>::operator()(CThing& test_thing) const
++extern "C" long __fastcall CompareText(const char* a, const char* b) { ++g_compared; return strcmp(a, b); }   // CBasicString<char>::Compare
++static const SText** __fastcall ClassTypeName(SComponent* self, int, const SText** result)    // slot 22 (+0x58), CTCBase::GetClassTypeName
+ {
+-    T* ptc_type;
+-    if (test_thing.GetTCOfLeafType(&ptc_type))
+-        return true;
+-    return false;
++    ++g_asked; g_asked_on = self; *result = self->name; Open(result); return result;
+ }
++static void __fastcall OtherSlot(void*) { ++g_faults; }
++#pragma comment(linker, "/alternatename:??0CCharString@@QAE@PBDJ@Z=@MakeText@16")
++#pragma comment(linker, "/alternatename:??1CCharString@@QAE@XZ=@DropText@4")
++#pragma comment(linker, "/alternatename:?Compare@?$CBasicString@D@@KIJPBD0@Z=@CompareText@8")
+ 
++extern "C" bool __fastcall Filter(const void* self, int, void* thing);
++#pragma comment(linker, "/alternatename:@Filter@12=??R?$CThingFilter_HasTCOfLeafType@VCTCActionUseScriptedHook@@@@QBE_NAAVCThing@@@Z")
+ 
++static unsigned long g_thing[0x40], g_before[0x40];
++static int Fail(const char* what) { printf("FAIL %s\n", what); return 1; }
++// one call; asked: the component whose class name must be read (0: none), compared: calls of Compare
++static const char* Ask(bool wanted, SComponent* asked, int compared)
++{
++    char filter = 0;
++    g_live = g_made = g_compared = g_asked = g_faults = 0; g_asked_on = 0;
++    memcpy(g_before, g_thing, sizeof g_thing);
++    bool result = Filter(&filter, 0, g_thing);
++    if (result != wanted) return "result";
++    if (g_faults) return "a string or a slot that does not belong here";
++    if (g_live) return "a string that stays";
++    if (g_made != (asked ? 2 : 0)) return "number of strings";
++    if (g_asked != (asked ? 1 : 0) || g_asked_on != asked) return "the component that is asked for its class name";
++    if (g_compared != compared) return "calls of Compare";
++    if (memcmp(g_before, g_thing, sizeof g_thing) != 0) return "write to the thing";
++    return 0;
++}
+ 
+ int main()
+ {
+-    CTestHook hook; hook.Name = "CTCActionUseScriptedHook"; hook.ParentThing = 0;
+-    CTestHook other; other.Name = "CTCActionUseScriptedHooK"; other.ParentThing = 0;   // same length, one letter off
+-    CTestHook shortName; shortName.Name = "CTCAction"; shortName.ParentThing = 0;
+-    CInterfaceMap::SEntry entries[3];
+-    entries[0].type = 0x10; entries[0].component = 0;
+-    entries[1].type = 0xC2; entries[1].component = &hook;
+-    entries[2].type = 0xD0; entries[2].component = 0;
+-    CThing* thing = (CThing*)malloc(sizeof(CThing)); memset(thing, 0, sizeof(*thing));
+-    thing->m_interfaces.first = entries; thing->m_interfaces.last = entries + 3;
+-    CThingFilter_HasTCOfLeafType<CTCActionUseScriptedHook> filter;
+-    int ok = 1;
+-    if (filter(*thing)) ok = 0;                                         // the present bit is clear
+-    if (g_ctors != 0) ok = 0;                                           // no names built without the interface
+-    thing->m_presentBits[0xC2 >> 5] |= 1U << (0xC2 & 31);
+-    if (!filter(*thing)) ok = 0;
+-    entries[1].component = &other;
+-    if (filter(*thing)) ok = 0;
+-    entries[1].component = &shortName;
+-    if (filter(*thing)) ok = 0;
+-    if (g_ctors != 6 || g_dtors != 6) ok = 0;                           // both temporaries destroyed each time
+-    printf(ok ? "00518dc0_TEST PASS\n" : "00518dc0_TEST FAIL\n");
+-    return ok ? 0 : 1;
+-}
+\ No newline at end of file
++    void* table[64]; for (int i = 0; i < 64; ++i) table[i] = (void*)OtherSlot;
++    table[0x58 / 4] = (void*)ClassTypeName;
++    static const SText hookName = { "CTCActionUseScriptedHook", 24 }, sameLength = { "CTCActionUseScriptedHooK", 24 }, shorter = { "CTCActionUseScripted", 20 };
++    SComponent hook = { table, &hookName }, other = { table, &sameLength }, base = { table, &shorter }, noName = { table, 0 }, shared = { table, &g_wanted };
++    SEntry entries[5] = { { 0x10, &other }, { 0x5C, &base }, { 0xC2, &hook }, { 0xC3, &base }, { 0x110, &other } };
++    const char* wrong;
++    memset(g_thing, 0, sizeof g_thing);
++    g_thing[0x44 / 4] = (unsigned long)entries; g_thing[0x48 / 4] = (unsigned long)(entries + 5);
++
++    memset(g_thing + 0x20 / 4, 0xff, 0x24); g_thing[0x38 / 4] = ~4UL;                 // every interface but 0xC2
++    if ((wrong = Ask(false, 0, 0)) != 0) return Fail(wrong);
++    memset(g_thing + 0x20 / 4, 0, 0x24); g_thing[0x38 / 4] = 4;                       // only 0xC2
++    if ((wrong = Ask(true, &hook, 1)) != 0) return Fail(wrong);
++    entries[2].component = &other;                                                   // same length, other text
++    if ((wrong = Ask(false, &other, 1)) != 0) return Fail(wrong);
++    entries[2].component = &base;                                                    // other length: the texts are not compared
++    if ((wrong = Ask(false, &base, 0)) != 0) return Fail(wrong);
++    entries[2].component = &noName;                                                  // an empty string points to nothing
++    if ((wrong = Ask(false, &noName, 0)) != 0) return Fail(wrong);
++    entries[2].component = &shared;                                                  // both strings share one text: equal without Compare
++    if ((wrong = Ask(true, &shared, 0)) != 0) return Fail(wrong);
++    entries[2].component = &hook; g_thing[0x44 / 4] = (unsigned long)(entries + 2); g_thing[0x48 / 4] = (unsigned long)(entries + 3);   // one entry only
++    if ((wrong = Ask(true, &hook, 1)) != 0) return Fail(wrong);
++    printf("00518dc0_TEST PASS\n");
++    return 0;
++}
+diff --git a/rebuild/tests/00/61/CThingSearchTools_GetAllThings_00617ca0_test.cpp b/rebuild/tests/00/61/CThingSearchTools_GetAllThings_00617ca0_test.cpp
+index 41d773eabd..2fea510634 100644
+--- a/rebuild/tests/00/61/CThingSearchTools_GetAllThings_00617ca0_test.cpp
++++ b/rebuild/tests/00/61/CThingSearchTools_GetAllThings_00617ca0_test.cpp
+@@ -1,174 +1,107 @@
+-#include <cstdio>
+-#include <cstdlib>
+-#include <new>
+-#ifndef _MSC_VER
+-#define __fastcall
+-#define __cdecl
+-#define __forceinline inline
+-#endif
+-struct __true_type { __true_type() {} };
+-class CBaseObject { public: int Tag; };
++// Behaviour test for 0x00617CA0, CThingSearchTools::GetAllThings<CThing, list<const CThing*>, CThingFilter_HasTC>, linked with the row's object:
++// every thing that the scans include (IncludeInThingScans and Activated set, Dead and InLimbo clear) and that the filter accepts gets a node of 12 bytes at the end of the
++// result, in the order of the class list. The filter is not asked for the others.
++#include <stdio.h>
++#include <stdlib.h>
++#include <string.h>
+ 
+-class CThing { public:
+-    enum { ThingTypeMask = 0 };
+-    unsigned char UsingComponents[0x24];
+-    unsigned long ThingTypeFlags;
+-    unsigned char StateBits;                          // Dead 1 / IncludeInThingScans 4 / Activated 8 / InLimbo 0x20
+-    unsigned long Accept;                             // test: which out-of-line filter instances accept the thing
+-
+-    bool IsIncludedInThingScans() const
+-    {
+-        unsigned char f = StateBits;
+-        unsigned char nf = ~f;
+-        if ((f & 0x04) && (f & 0x08) && (nf & 0x01) && !(f & 0x20))
+-            return true;
+-        return false;
+-    }
+-};
+-template <class T> inline bool IsThingOfType(const CThing* thing)
++// malloc is the test's own, so the number and the size of the nodes are seen; each block has guard words behind it.
++static int g_mallocs = 0, g_otherSize = 0; static unsigned long g_blocks[24][8]; static bool g_watch = false;
++extern "C" void* __cdecl malloc(size_t size)
+ {
+-    unsigned long mask = T::ThingTypeMask;
+-    return (thing->ThingTypeFlags & mask) == mask;
++    if (!g_watch) { static double heap[0x8000]; static size_t used = 0; void* at = heap + used; used += (size + 7) / 8; return used <= 0x8000 ? at : 0; }
++    if (size != 12) ++g_otherSize;
++    if (g_mallocs == 24) return 0;
++    unsigned long* block = g_blocks[g_mallocs++]; for (int i = 0; i < 8; ++i) block[i] = 0xD0D0D0D0; return block;
+ }
+-template <class T> inline T* ThingCast(CThing* thing) { return (T*)thing; }
+-struct CThingList {
+-    struct SNode { SNode* m_pNext; SNode* m_pPrev; CThing* m_value; };
+-    SNode* m_pHead;
+-    struct iterator {
+-        SNode* m_pNode;
+-        iterator(SNode* node) : m_pNode(node) {}
+-        CThing* operator*() const { return m_pNode->m_value; }
+-        iterator& operator++() { m_pNode = m_pNode->m_pNext; return *this; }
+-        bool operator!=(const iterator& o) const { return m_pNode != o.m_pNode; }
+-    };
+-    iterator begin() { return iterator(m_pHead->m_pNext); }
+-    iterator end() { return iterator(m_pHead); }
+-};
++extern "C" void __cdecl free(void*) { }
+ 
+-// The result: STLport list<T*>; push_back is insert(end(), x), the node comes from the CRT malloc 0x00BFEA0E.
+-template <class T> struct CResultList {
+-    struct SNode { SNode* _M_next; SNode* _M_prev; T _M_data; };
+-    struct iterator {
+-        SNode* _M_node;
+-        iterator(SNode* node) : _M_node(node) {}
+-        iterator(const iterator& o) : _M_node(o._M_node) {}
+-    };
+-    SNode* _M_node;
+-    iterator end() { return iterator(_M_node); }
+-    SNode* _M_create_node(const T& x)
+-    {
+-        SNode* p = (SNode*)malloc(sizeof(SNode));
+-        new (&p->_M_data) T(x);
+-        return p;
+-    }
+-    iterator insert(iterator position, const T& x)
+-    {
+-        SNode* tmp = _M_create_node(x);
+-        SNode* n = position._M_node;
+-        SNode* prev = n->_M_prev;
+-        tmp->_M_next = n;
+-        tmp->_M_prev = prev;
+-        prev->_M_next = tmp;
+-        n->_M_prev = tmp;
+-        return iterator(tmp);
+-    }
+-    void push_back(const T& x) { insert(end(), x); }
+-};
+-class CThingFilter_HasTC { public:
+-    long Data;
+-    bool operator()(const CThing& thing) const { return ((thing.Accept >> Data) & 1) != 0; }
+-};
++struct SNode { SNode* next; SNode* prev; void* value; };                             // STLport list node
++struct SThing { unsigned char bytes[0x98]; };                                        // UsingComponents +0x20, Components +0x44, the state byte +0x91
++enum { COUNT = 20 };
++static SThing g_things[COUNT], g_before[COUNT];
++static SNode g_head, g_nodes[COUNT];
++static SNode* g_list = &g_head;                                                      // the list object: a pointer to its header node
++static int g_faults = 0, g_asked = 0, g_listed = 0;
++static int g_askedThings[COUNT];
++static char g_tools[4], g_filter[4];
+ 
+-struct CThingSearchToolsMethods {
+-    CThingList* AllThings;
+-    CThingList* TypeList;
+-    long        LastType;
+-    CThingList* PeekAllThings() { return AllThings; }
+-    CThingList* PeekTypeList(long type) { LastType = type; return TypeList; }
+-    template <class TThing, class TContainer, class TFilter> void GetAllThings(const TFilter& filter, TContainer& result);
+-    template <class TThing, class TContainer, class TFilter> void GetAllLeafThings(const TFilter& filter, TContainer& result);
+-};
+-// Every scan-visible thing of the whole thing list that is of type TThing and passes the filter.
+-template <class TThing, class TContainer, class TFilter>
+-void CThingSearchToolsMethods::GetAllThings(const TFilter& filter, TContainer& result)
++extern "C" void* __fastcall ClassList(void* self) { if (self != g_tools) ++g_faults; ++g_listed; return &g_list; }   // CThingSearchTools::PeekClassList
++#pragma comment(linker, "/alternatename:?PeekClassList@CThingSearchTools@@IBEABV?$list@PAVCClass@@V?$allocator@PAVCClass@@@std@@@std@@XZ=@ClassList@4")
++extern "C" bool __fastcall Filter(const void* self, int, const SThing* thing)          // CThingFilter_HasTC::operator(): accepts what Accept has marked
+ {
+-    CThingList* things = PeekAllThings();
+-    for (CThingList::iterator it = things->begin(); it != things->end(); ++it)
+-    {
+-        CThing* thing = *it;
+-        if (thing->IsIncludedInThingScans() && IsThingOfType<TThing>(thing) && filter(*(TThing*)thing))
+-            result.push_back((TThing*)thing);
+-    }
++    int i = (int)(thing - g_things); if (self != g_filter || i < 0 || i >= COUNT || thing != g_things + i) { ++g_faults; return false; }
++    if (g_asked < COUNT) g_askedThings[g_asked] = i; ++g_asked; return thing->bytes[0] != 0;
+ }
++#pragma comment(linker, "/alternatename:??RCThingFilter_HasTC@@QBE_NABVCThing@@@Z=@Filter@12")
++static void Accept(int i, bool yes) { g_things[i].bytes[0] = yes; }
+ 
+-CBaseObject g_building;
+-static const int N = 128;
+-CThing g_things[N];
+-CThingList::SNode g_nodes[N + 1];
+-bool useSecond;
++extern "C" void __cdecl NotReached() { printf("FAIL a function of another row is called\n"); exit(1); }
++#pragma comment(linker, "/alternatename:??0CCharString@@QAE@PBDJ@Z=_NotReached")
++#pragma comment(linker, "/alternatename:??0CCharString@@QAE@ABV0@@Z=_NotReached")
++#pragma comment(linker, "/alternatename:??1CCharString@@QAE@XZ=_NotReached")
++#pragma comment(linker, "/alternatename:?Compare@?$CBasicString@D@@KIJPBD0@Z=_NotReached")
++#pragma comment(linker, "/alternatename:?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ=_NotReached")
++#pragma comment(linker, "/alternatename:?erase@?$vector@U?$pair@VC3DVector@@VCCharString@@@std@@V?$allocator@U?$pair@VC3DVector@@VCCharString@@@std@@@2@@std@@QAEPAU?$pair@VC3DVector@@VCCharString@@@2@PAU32@0@Z=_NotReached")
++#pragma comment(linker, "/alternatename:?GetRegionEntranceDisplayName@CTCActionUseScriptedHook@@QBEABVCCharString@@XZ=_NotReached")
++#pragma comment(linker, "/alternatename:?GetRegionEntranceName@CTCActionUseScriptedHook@@QBEABVCCharString@@XZ=_NotReached")
++#pragma comment(linker, "/alternatename:?push_back@?$vector@U?$pair@VC3DVector@@VCCharString@@@std@@V?$allocator@U?$pair@VC3DVector@@VCCharString@@@std@@@2@@std@@QAEXABU?$pair@VC3DVector@@VCCharString@@@2@@Z=_NotReached")
++#pragma comment(linker, "/alternatename:?GetDisplayName@CTCDRegionExit@@QBEABVCCharString@@XZ=_NotReached")
++#pragma comment(linker, "/alternatename:?GetMiniMapRegionExitTextOffset@CRegion@@QBE_NABVCCharString@@AAVC2DVector@@@Z=_NotReached")
++#pragma comment(linker, "/alternatename:?GetPos@CThing@@QBEABVC3DVector@@XZ=_NotReached")
++#pragma comment(linker, "/alternatename:?GetRegionName@CTCDRegionExit@@QBEABVCCharString@@XZ=_NotReached")
++#pragma comment(linker, "/alternatename:?GetRegionNumberMapIsIn@CWorldMap@@QBEJJ@Z=_NotReached")
++#pragma comment(linker, "/alternatename:?GetRegionNumberFromName@CWorldMap@@QBEJABVCCharString@@@Z=_NotReached")
++extern "C" void __fastcall All(void* self, int, const void* filter, SNode** result);
++#pragma comment(linker, "/alternatename:@All@16=??$GetAllThings@VCThing@@V?$list@PBVCThing@@V?$allocator@PBVCThing@@@std@@@std@@VCThingFilter_HasTC@@@CThingSearchTools@@QBEXABVCThingFilter_HasTC@@AAV?$list@PBVCThing@@V?$allocator@PBVCThing@@@std@@@std@@@Z")
+ 
+-static bool Expected(const CThing& t)
+-{
+-    return (t.StateBits & 4) && (t.StateBits & 8) && !(t.StateBits & 1) && !(t.StateBits & 0x20) && (t.ThingTypeFlags & CThing::ThingTypeMask) == CThing::ThingTypeMask && (((t.Accept >> 0) & 1) != 0);
+-}
++static int Fail(const char* what, int i) { printf("FAIL %s %d\n", what, i); return 1; }
+ 
+-static int RunOnce(bool second)
++int main()
+ {
+-    static const unsigned long masks[9] = { 0, 3, 7, 0xf, 0x1f, 0x47, 0x87, 0x8007, 0xffff };
+-    static const unsigned char states[6] = { 0x0c, 0x04, 0x08, 0x0d, 0x2c, 0x1e };
+-    int i = 0;
+-    useSecond = second;
+-    CThingList::SNode* head = &g_nodes[N];
+-    head->m_pNext = head; head->m_pPrev = head;
+-    for (i = 0; i < N; ++i) {
+-        CThing& t = g_things[i];
+-        int j = 0;
+-        for (j = 0; j < 0x24; ++j) t.UsingComponents[j] = 0;
+-        t.UsingComponents[0xc] = (unsigned char)((i * 5) & 0x18);
+-        t.ThingTypeFlags = masks[i % 9];
+-        t.StateBits = (i % 5 == 4) ? states[(i / 5) % 6] : 0x0c;
+-        t.Accept = (unsigned long)(i % 64);
+ 
+-        CThingList::SNode* n = &g_nodes[i];
+-        n->m_value = &t;
+-        n->m_pNext = head; n->m_pPrev = head->m_pPrev;
+-        head->m_pPrev->m_pNext = n; head->m_pPrev = n;
++    // the first sixteen things have each combination of the four state bits, the last four are included; every other bit of the byte is set in odd things
++    static const unsigned char bit[4] = { 0x01, 0x04, 0x08, 0x20 };                  // Dead, IncludeInThingScans, Activated, InLimbo
++    int wantAsked[COUNT], nAsked = 0, wantTaken[COUNT], nTaken = 0;
++    for (int i = 0; i < COUNT; ++i)
++    {
++        int state = i < 16 ? i : 6; unsigned char& flags = g_things[i].bytes[0x91];
++        for (int b = 0; b < 4; ++b) if (state >> b & 1) flags |= bit[b];
++        if (i & 1) flags |= 0xD2;
++        g_nodes[i].value = &g_things[i]; g_nodes[i].next = i + 1 < COUNT ? &g_nodes[i + 1] : &g_head; g_nodes[i].prev = i ? &g_nodes[i - 1] : &g_head;
++        bool accepted = i != 17; Accept(i, accepted);
++        if (state == 6) { wantAsked[nAsked++] = i; if (accepted) wantTaken[nTaken++] = i; }
+     }
+-    CThingList list;
+-    list.m_pHead = head;
+-    CThingSearchToolsMethods tools;
+-    tools.AllThings = &list; tools.TypeList = &list; tools.LastType = -1;
+-    CThingFilter_HasTC filt1 = { 0 };
+-    CResultList<const CThing*> result;
+-    CResultList<const CThing*>::SNode rhead;
+-    rhead._M_next = &rhead; rhead._M_prev = &rhead;
+-    result._M_node = &rhead;
+-    tools.GetAllThings<CThing >(filt1, result);
++    g_head.next = &g_nodes[0]; g_head.prev = &g_nodes[COUNT - 1]; g_head.value = 0;
++    memcpy(g_before, g_things, sizeof g_things);
++    SNode header, old; void* const oldValue = &old; SNode* result = &header;          // the result holds one node already
++    header.next = header.prev = &old; header.value = g_filter; old.next = old.prev = &header; old.value = oldValue;
++
++    g_watch = true;
++    All(g_tools, 0, g_filter, &result);
++    g_watch = false;
+ 
+-    int count = 0;
+-    int got = 0;
++    if (g_faults) return Fail("a call with other arguments", g_faults);
++    if (g_mallocs != nTaken || g_otherSize) return Fail("nodes of 12 bytes", g_mallocs);
++    for (int m = 0; m < g_mallocs; ++m) for (int w = 3; w < 8; ++w) if (g_blocks[m][w] != 0xD0D0D0D0) return Fail("write behind a node", m);
++    if (g_listed != 1) return Fail("calls of PeekClassList", g_listed);
++    if (g_asked != nAsked) return Fail("things that the filter is asked for", g_asked);
++    for (int k = 0; k < nAsked; ++k) if (g_askedThings[k] != wantAsked[k]) return Fail("order of the filter's things", k);
++    if (result != &header || header.value != g_filter || header.next != &old || old.prev != &header || old.value != oldValue) return Fail("the header or the old node", 0);
++    SNode* at = &old;
++    for (int k = 0; k < nTaken; ++k)
+     {
+-        int k = 0;
+-        CResultList<const CThing*>::SNode* node = rhead._M_next;
+-        while (node != &rhead) {
+-            const CThing* item = (const CThing*)node->_M_data;
+-            while (k < N && !Expected(g_things[k])) ++k;
+-            if (k >= N || item != &g_things[k]) return 0;
+-            ++k; ++got;
+-            node = node->_M_next;
+-        }
++        SNode* node = at->next;
++        if (node != (SNode*)g_blocks[k] || node->prev != at || node->value != &g_things[wantTaken[k]]) return Fail("node", k);
++        at = node;
+     }
+-    for (i = 0; i < N; ++i)
+-        if (Expected(g_things[i])) ++count;
+-    if (count != got) return 0;
+-    return count;
+-}
++    if (at->next != &header || header.prev != at) return Fail("the end of the result", nTaken);
++    if (memcmp(g_before, g_things, sizeof g_things) != 0) return Fail("write to a thing", 0);
++    for (int k = 0; k < COUNT; ++k) if (g_nodes[k].value != &g_things[k] || g_nodes[k].next != (k + 1 < COUNT ? &g_nodes[k + 1] : &g_head) || g_nodes[k].prev != (k ? &g_nodes[k - 1] : &g_head)) return Fail("write to the class list", k);
+ 
+-int main()
+-{
+-    int a = RunOnce(false);
+-    int b = RunOnce(true);
+-    if (a <= 0 || b <= 0) { std::printf("00617ca0_TEST FAIL\n"); return 1; }
+-    std::printf("00617ca0_TEST PASS\n");
++    g_head.next = g_head.prev = &g_head; g_asked = 0;                                 // an empty class list
++    All(g_tools, 0, g_filter, &result);
++    if (g_asked || at->next != &header || header.prev != at) return Fail("an empty class list", 0);
++    printf("00617ca0_TEST PASS\n");
+     return 0;
+-}
+\ No newline at end of file
++}
+diff --git a/rebuild/tests/00/61/CThingSearchTools_GetAllThings_00618e60_test.cpp b/rebuild/tests/00/61/CThingSearchTools_GetAllThings_00618e60_test.cpp
+index abe39d248b..1be430d170 100644
+--- a/rebuild/tests/00/61/CThingSearchTools_GetAllThings_00618e60_test.cpp
++++ b/rebuild/tests/00/61/CThingSearchTools_GetAllThings_00618e60_test.cpp
+@@ -1,174 +1,125 @@
+-#include <cstdio>
+-#include <cstdlib>
+-#include <new>
+-#ifndef _MSC_VER
+-#define __fastcall
+-#define __cdecl
+-#define __forceinline inline
+-#endif
+-struct __true_type { __true_type() {} };
+-class CBaseObject { public: int Tag; };
++// Behaviour test for 0x00618E60, CThingSearchTools::GetAllThings<CThing, list<const CThing*>, CThingFilter_HasTCOfLeafType<CTCActionUseScriptedHook>>, linked with the row's object:
++// every thing that the scans include (IncludeInThingScans and Activated set, Dead and InLimbo clear) and that the filter accepts gets a node of 12 bytes at the end of the
++// result, in the order of the class list. The filter is not asked for the others.
++#include <stdio.h>
++#include <stdlib.h>
++#include <string.h>
+ 
+-class CThing { public:
+-    enum { ThingTypeMask = 0 };
+-    unsigned char UsingComponents[0x24];
+-    unsigned long ThingTypeFlags;
+-    unsigned char StateBits;                          // Dead 1 / IncludeInThingScans 4 / Activated 8 / InLimbo 0x20
+-    unsigned long Accept;                             // test: which out-of-line filter instances accept the thing
+-
+-    bool IsIncludedInThingScans() const
+-    {
+-        unsigned char f = StateBits;
+-        unsigned char nf = ~f;
+-        if ((f & 0x04) && (f & 0x08) && (nf & 0x01) && !(f & 0x20))
+-            return true;
+-        return false;
+-    }
+-};
+-template <class T> inline bool IsThingOfType(const CThing* thing)
++// malloc is the test's own, so the number and the size of the nodes are seen; each block has guard words behind it.
++static int g_mallocs = 0, g_otherSize = 0; static unsigned long g_blocks[24][8]; static bool g_watch = false;
++extern "C" void* __cdecl malloc(size_t size)
+ {
+-    unsigned long mask = T::ThingTypeMask;
+-    return (thing->ThingTypeFlags & mask) == mask;
++    if (!g_watch) { static double heap[0x8000]; static size_t used = 0; void* at = heap + used; used += (size + 7) / 8; return used <= 0x8000 ? at : 0; }
++    if (size != 12) ++g_otherSize;
++    if (g_mallocs == 24) return 0;
++    unsigned long* block = g_blocks[g_mallocs++]; for (int i = 0; i < 8; ++i) block[i] = 0xD0D0D0D0; return block;
+ }
+-template <class T> inline T* ThingCast(CThing* thing) { return (T*)thing; }
+-struct CThingList {
+-    struct SNode { SNode* m_pNext; SNode* m_pPrev; CThing* m_value; };
+-    SNode* m_pHead;
+-    struct iterator {
+-        SNode* m_pNode;
+-        iterator(SNode* node) : m_pNode(node) {}
+-        CThing* operator*() const { return m_pNode->m_value; }
+-        iterator& operator++() { m_pNode = m_pNode->m_pNext; return *this; }
+-        bool operator!=(const iterator& o) const { return m_pNode != o.m_pNode; }
+-    };
+-    iterator begin() { return iterator(m_pHead->m_pNext); }
+-    iterator end() { return iterator(m_pHead); }
+-};
++extern "C" void __cdecl free(void*) { }
+ 
+-// The result: STLport list<T*>; push_back is insert(end(), x), the node comes from the CRT malloc 0x00BFEA0E.
+-template <class T> struct CResultList {
+-    struct SNode { SNode* _M_next; SNode* _M_prev; T _M_data; };
+-    struct iterator {
+-        SNode* _M_node;
+-        iterator(SNode* node) : _M_node(node) {}
+-        iterator(const iterator& o) : _M_node(o._M_node) {}
+-    };
+-    SNode* _M_node;
+-    iterator end() { return iterator(_M_node); }
+-    SNode* _M_create_node(const T& x)
+-    {
+-        SNode* p = (SNode*)malloc(sizeof(SNode));
+-        new (&p->_M_data) T(x);
+-        return p;
+-    }
+-    iterator insert(iterator position, const T& x)
+-    {
+-        SNode* tmp = _M_create_node(x);
+-        SNode* n = position._M_node;
+-        SNode* prev = n->_M_prev;
+-        tmp->_M_next = n;
+-        tmp->_M_prev = prev;
+-        prev->_M_next = tmp;
+-        n->_M_prev = tmp;
+-        return iterator(tmp);
+-    }
+-    void push_back(const T& x) { insert(end(), x); }
+-};
+-struct CThingFilter_HasTCOfLeafType_CTCActionUseScriptedHook {
+-    long Data;
+-    bool operator()(const CThing& thing) const { return ((thing.Accept >> Data) & 1) != 0; }
+-};
++struct SNode { SNode* next; SNode* prev; void* value; };                             // STLport list node
++struct SThing { unsigned char bytes[0x98]; };                                        // UsingComponents +0x20, Components +0x44, the state byte +0x91
++enum { COUNT = 20 };
++static SThing g_things[COUNT], g_before[COUNT];
++static SNode g_head, g_nodes[COUNT];
++static SNode* g_list = &g_head;                                                      // the list object: a pointer to its header node
++static int g_faults = 0, g_asked = 0, g_listed = 0;
++static int g_askedThings[COUNT];
++static char g_tools[4], g_filter[4];
+ 
+-struct CThingSearchToolsMethods {
+-    CThingList* AllThings;
+-    CThingList* TypeList;
+-    long        LastType;
+-    CThingList* PeekAllThings() { return AllThings; }
+-    CThingList* PeekTypeList(long type) { LastType = type; return TypeList; }
+-    template <class TThing, class TContainer, class TFilter> void GetAllThings(const TFilter& filter, TContainer& result);
+-    template <class TThing, class TContainer, class TFilter> void GetAllLeafThings(const TFilter& filter, TContainer& result);
+-};
+-// Every scan-visible thing of the whole thing list that is of type TThing and passes the filter.
+-template <class TThing, class TContainer, class TFilter>
+-void CThingSearchToolsMethods::GetAllThings(const TFilter& filter, TContainer& result)
++extern "C" void* __fastcall ClassList(void* self) { if (self != g_tools) ++g_faults; ++g_listed; return &g_list; }   // CThingSearchTools::PeekClassList
++#pragma comment(linker, "/alternatename:?PeekClassList@CThingSearchTools@@IBEABV?$list@PAVCClass@@V?$allocator@PAVCClass@@@std@@@std@@XZ=@ClassList@4")
++// The filter's operator is in the object too (0x00518DC0): it takes a thing with interface 0xC2 whose component has the class name "CTCActionUseScriptedHook".
++struct SText { const char* text; long length; };                                     // what a CCharString points to
++struct SComponent { void* const* table; };
++struct SEntry { long type; SComponent* component; };                                 // pair<ETCInterfaceType, CTCBase*>
++static SText g_wanted;
++static int g_live = 0;
++extern "C" void __fastcall MakeText(const SText** self, int, const char* text, long) { g_wanted.text = text; g_wanted.length = (long)strlen(text); *self = &g_wanted; ++g_live; }
++extern "C" void __fastcall DropText(const SText**) { --g_live; }
++extern "C" long __fastcall CompareText(const char* a, const char* b) { return strcmp(a, b); }
++#pragma comment(linker, "/alternatename:??0CCharString@@QAE@PBDJ@Z=@MakeText@16")
++#pragma comment(linker, "/alternatename:??1CCharString@@QAE@XZ=@DropText@4")
++#pragma comment(linker, "/alternatename:?Compare@?$CBasicString@D@@KIJPBD0@Z=@CompareText@8")
++static const SText g_hookText = { "CTCActionUseScriptedHook", 24 };
++static SComponent g_components[COUNT]; static SEntry g_entries[COUNT];
++static const SText** __fastcall ClassTypeName(SComponent* self, int, const SText** result)   // slot 22 (+0x58)
+ {
+-    CThingList* things = PeekAllThings();
+-    for (CThingList::iterator it = things->begin(); it != things->end(); ++it)
+-    {
+-        CThing* thing = *it;
+-        if (thing->IsIncludedInThingScans() && IsThingOfType<TThing>(thing) && filter(*(TThing*)thing))
+-            result.push_back((TThing*)thing);
+-    }
++    int i = (int)(self - g_components); if (g_asked < COUNT) g_askedThings[g_asked] = i; ++g_asked; *result = &g_hookText; ++g_live; return result;
+ }
+-
+-CBaseObject g_building;
+-static const int N = 128;
+-CThing g_things[N];
+-CThingList::SNode g_nodes[N + 1];
+-bool useSecond;
+-
+-static bool Expected(const CThing& t)
++static void* g_table[64];
++static void Accept(int i, bool yes)                                                  // a thing that is not accepted has no interface 0xC2
+ {
+-    return (t.StateBits & 4) && (t.StateBits & 8) && !(t.StateBits & 1) && !(t.StateBits & 0x20) && (t.ThingTypeFlags & CThing::ThingTypeMask) == CThing::ThingTypeMask && (((t.Accept >> 0) & 1) != 0);
++    SThing& thing = g_things[i]; g_components[i].table = g_table; g_entries[i].type = 0xC2; g_entries[i].component = &g_components[i];
++    *(SEntry**)(thing.bytes + 0x44) = &g_entries[i]; *(SEntry**)(thing.bytes + 0x48) = &g_entries[i] + 1;
++    thing.bytes[0x38] = yes ? 4 : 0;
+ }
+ 
+-static int RunOnce(bool second)
+-{
+-    static const unsigned long masks[9] = { 0, 3, 7, 0xf, 0x1f, 0x47, 0x87, 0x8007, 0xffff };
+-    static const unsigned char states[6] = { 0x0c, 0x04, 0x08, 0x0d, 0x2c, 0x1e };
+-    int i = 0;
+-    useSecond = second;
+-    CThingList::SNode* head = &g_nodes[N];
+-    head->m_pNext = head; head->m_pPrev = head;
+-    for (i = 0; i < N; ++i) {
+-        CThing& t = g_things[i];
+-        int j = 0;
+-        for (j = 0; j < 0x24; ++j) t.UsingComponents[j] = 0;
+-        t.UsingComponents[0xc] = (unsigned char)((i * 5) & 0x18);
+-        t.ThingTypeFlags = masks[i % 9];
+-        t.StateBits = (i % 5 == 4) ? states[(i / 5) % 6] : 0x0c;
+-        t.Accept = (unsigned long)(i % 64);
++extern "C" void __cdecl NotReached() { printf("FAIL a function of another row is called\n"); exit(1); }
++#pragma comment(linker, "/alternatename:??0CCharString@@QAE@ABV0@@Z=_NotReached")
++#pragma comment(linker, "/alternatename:?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ=_NotReached")
++#pragma comment(linker, "/alternatename:?erase@?$vector@U?$pair@VC3DVector@@VCCharString@@@std@@V?$allocator@U?$pair@VC3DVector@@VCCharString@@@std@@@2@@std@@QAEPAU?$pair@VC3DVector@@VCCharString@@@2@PAU32@0@Z=_NotReached")
++#pragma comment(linker, "/alternatename:??RCThingFilter_HasTC@@QBE_NABVCThing@@@Z=_NotReached")
++#pragma comment(linker, "/alternatename:?GetRegionEntranceDisplayName@CTCActionUseScriptedHook@@QBEABVCCharString@@XZ=_NotReached")
++#pragma comment(linker, "/alternatename:?GetRegionEntranceName@CTCActionUseScriptedHook@@QBEABVCCharString@@XZ=_NotReached")
++#pragma comment(linker, "/alternatename:?push_back@?$vector@U?$pair@VC3DVector@@VCCharString@@@std@@V?$allocator@U?$pair@VC3DVector@@VCCharString@@@std@@@2@@std@@QAEXABU?$pair@VC3DVector@@VCCharString@@@2@@Z=_NotReached")
++#pragma comment(linker, "/alternatename:?GetDisplayName@CTCDRegionExit@@QBEABVCCharString@@XZ=_NotReached")
++#pragma comment(linker, "/alternatename:?GetMiniMapRegionExitTextOffset@CRegion@@QBE_NABVCCharString@@AAVC2DVector@@@Z=_NotReached")
++#pragma comment(linker, "/alternatename:?GetPos@CThing@@QBEABVC3DVector@@XZ=_NotReached")
++#pragma comment(linker, "/alternatename:?GetRegionName@CTCDRegionExit@@QBEABVCCharString@@XZ=_NotReached")
++#pragma comment(linker, "/alternatename:?GetRegionNumberMapIsIn@CWorldMap@@QBEJJ@Z=_NotReached")
++#pragma comment(linker, "/alternatename:?GetRegionNumberFromName@CWorldMap@@QBEJABVCCharString@@@Z=_NotReached")
++extern "C" void __fastcall All(void* self, int, const void* filter, SNode** result);
++#pragma comment(linker, "/alternatename:@All@16=??$GetAllThings@VCThing@@V?$list@PBVCThing@@V?$allocator@PBVCThing@@@std@@@std@@V?$CThingFilter_HasTCOfLeafType@VCTCActionUseScriptedHook@@@@@CThingSearchTools@@QBEXABV?$CThingFilter_HasTCOfLeafType@VCTCActionUseScriptedHook@@@@AAV?$list@PBVCThing@@V?$allocator@PBVCThing@@@std@@@std@@@Z")
++
++static int Fail(const char* what, int i) { printf("FAIL %s %d\n", what, i); return 1; }
+ 
+-        CThingList::SNode* n = &g_nodes[i];
+-        n->m_value = &t;
+-        n->m_pNext = head; n->m_pPrev = head->m_pPrev;
+-        head->m_pPrev->m_pNext = n; head->m_pPrev = n;
++int main()
++{
++    for (int s = 0; s < 64; ++s) g_table[s] = (void*)NotReached;
++    g_table[0x58 / 4] = (void*)ClassTypeName;
++    // the first sixteen things have each combination of the four state bits, the last four are included; every other bit of the byte is set in odd things
++    static const unsigned char bit[4] = { 0x01, 0x04, 0x08, 0x20 };                  // Dead, IncludeInThingScans, Activated, InLimbo
++    int wantAsked[COUNT], nAsked = 0, wantTaken[COUNT], nTaken = 0;
++    for (int i = 0; i < COUNT; ++i)
++    {
++        int state = i < 16 ? i : 6; unsigned char& flags = g_things[i].bytes[0x91];
++        for (int b = 0; b < 4; ++b) if (state >> b & 1) flags |= bit[b];
++        if (i & 1) flags |= 0xD2;
++        g_nodes[i].value = &g_things[i]; g_nodes[i].next = i + 1 < COUNT ? &g_nodes[i + 1] : &g_head; g_nodes[i].prev = i ? &g_nodes[i - 1] : &g_head;
++        bool accepted = i != 17; Accept(i, accepted);
++        if (state == 6) { wantAsked[nAsked++] = i; if (accepted) wantTaken[nTaken++] = i; }
+     }
+-    CThingList list;
+-    list.m_pHead = head;
+-    CThingSearchToolsMethods tools;
+-    tools.AllThings = &list; tools.TypeList = &list; tools.LastType = -1;
+-    CThingFilter_HasTCOfLeafType_CTCActionUseScriptedHook filt1 = { 0 };
+-    CResultList<CThing*> result;
+-    CResultList<CThing*>::SNode rhead;
+-    rhead._M_next = &rhead; rhead._M_prev = &rhead;
+-    result._M_node = &rhead;
+-    tools.GetAllThings<CThing >(filt1, result);
++    g_head.next = &g_nodes[0]; g_head.prev = &g_nodes[COUNT - 1]; g_head.value = 0;
++    memcpy(g_before, g_things, sizeof g_things);
++    SNode header, old; void* const oldValue = &old; SNode* result = &header;          // the result holds one node already
++    header.next = header.prev = &old; header.value = g_filter; old.next = old.prev = &header; old.value = oldValue;
+ 
+-    int count = 0;
+-    int got = 0;
++    g_watch = true;
++    All(g_tools, 0, g_filter, &result);
++    g_watch = false;
++
++    if (g_faults) return Fail("a call with other arguments", g_faults);
++    if (g_mallocs != nTaken || g_otherSize) return Fail("nodes of 12 bytes", g_mallocs);
++    for (int m = 0; m < g_mallocs; ++m) for (int w = 3; w < 8; ++w) if (g_blocks[m][w] != 0xD0D0D0D0) return Fail("write behind a node", m);
++    if (g_listed != 1) return Fail("calls of PeekClassList", g_listed);
++    if (g_live) return Fail("strings that stay", g_live);
++    if (g_asked != nTaken) return Fail("things whose component is asked for its class name", g_asked);
++    for (int k = 0; k < nTaken; ++k) if (g_askedThings[k] != wantTaken[k]) return Fail("order of those things", k);
++    if (result != &header || header.value != g_filter || header.next != &old || old.prev != &header || old.value != oldValue) return Fail("the header or the old node", 0);
++    SNode* at = &old;
++    for (int k = 0; k < nTaken; ++k)
+     {
+-        int k = 0;
+-        CResultList<CThing*>::SNode* node = rhead._M_next;
+-        while (node != &rhead) {
+-            const CThing* item = (const CThing*)node->_M_data;
+-            while (k < N && !Expected(g_things[k])) ++k;
+-            if (k >= N || item != &g_things[k]) return 0;
+-            ++k; ++got;
+-            node = node->_M_next;
+-        }
++        SNode* node = at->next;
++        if (node != (SNode*)g_blocks[k] || node->prev != at || node->value != &g_things[wantTaken[k]]) return Fail("node", k);
++        at = node;
+     }
+-    for (i = 0; i < N; ++i)
+-        if (Expected(g_things[i])) ++count;
+-    if (count != got) return 0;
+-    return count;
+-}
++    if (at->next != &header || header.prev != at) return Fail("the end of the result", nTaken);
++    if (memcmp(g_before, g_things, sizeof g_things) != 0) return Fail("write to a thing", 0);
++    for (int k = 0; k < COUNT; ++k) if (g_nodes[k].value != &g_things[k] || g_nodes[k].next != (k + 1 < COUNT ? &g_nodes[k + 1] : &g_head) || g_nodes[k].prev != (k ? &g_nodes[k - 1] : &g_head)) return Fail("write to the class list", k);
+ 
+-int main()
+-{
+-    int a = RunOnce(false);
+-    int b = RunOnce(true);
+-    if (a <= 0 || b <= 0) { std::printf("00618e60_TEST FAIL\n"); return 1; }
+-    std::printf("00618e60_TEST PASS\n");
++    g_head.next = g_head.prev = &g_head; g_asked = 0;                                 // an empty class list
++    All(g_tools, 0, g_filter, &result);
++    if (g_asked || at->next != &header || header.prev != at) return Fail("an empty class list", 0);
++    printf("00618e60_TEST PASS\n");
+     return 0;
+-}
+\ No newline at end of file
++}
+diff --git a/rebuild/tests/00/64/NPlayerGuiCDrawMiniMap_UpdateRegionExitNames_0064dd9a_test.cpp b/rebuild/tests/00/64/NPlayerGuiCDrawMiniMap_UpdateRegionExitNames_0064dd9a_test.cpp
+index 9dab6d0453..6001890b91 100644
+--- a/rebuild/tests/00/64/NPlayerGuiCDrawMiniMap_UpdateRegionExitNames_0064dd9a_test.cpp
++++ b/rebuild/tests/00/64/NPlayerGuiCDrawMiniMap_UpdateRegionExitNames_0064dd9a_test.cpp
+@@ -1,5 +1,5 @@
+ // Behaviour test for 0x0064DD9A NPlayerGui::CDrawMiniMap::UpdateRegionExitNames (links the REAL row object, with the same-TU COMDATs
+-// it carries: GetAllThings bodies, the HasTCOfLeafType filter body, list / vector / pair bodies, bitset test, CVectorMap LowerBound).
++// it carries: GetAllThings bodies, the HasTCOfLeafType filter body, list and pair bodies, bitset test, CVectorMap LowerBound).
+ // The engine callees outside the TU are defined here over raw native-layout storage; every offset is one the row (or its COMDATs)
+ // reads: CDrawMiniMap World +0x0C (0x0064DDB7), RegionExits {start, finish, end} +0x154 (0x0064DDA5); CWorld PeekWorldMap vslot 13
+ // (+0x34, 0x0064DDBC), thing search tools +0x20 (0x0064DDF1); CRegion Name +0x18 (0x0064DDC4); CThing UsingComponents bitset +0x20
+@@ -101,8 +101,9 @@ static struct { Node* node; } class_list = { &head };
+ class CClass;
+ namespace std { template<class T> class allocator; template<class T, class A> class list; }
+ class CThingSearchTools { protected: const std::list<CClass*, std::allocator<CClass*> >& PeekClassList() const; };
++static const void* list_receivers[4]; static int list_calls;
+ const std::list<CClass*, std::allocator<CClass*> >& CThingSearchTools::PeekClassList() const
+-{ return *(const std::list<CClass*, std::allocator<CClass*> >*)(const void*)&class_list; }
++{ if (list_calls < 4) list_receivers[list_calls] = this; ++list_calls; return *(const std::list<CClass*, std::allocator<CClass*> >*)(const void*)&class_list; }
+ 
+ class CWorldMap { public: long GetRegionNumberFromName(const CCharString& name) const; long GetRegionNumberMapIsIn(long map) const; };
+ static unsigned char world_map_storage[16];
+@@ -144,7 +145,7 @@ static union { unsigned char b[0x160]; double align; } minimap;
+ struct Label { C3DVector pos; CCharString name; };   // pair<C3DVector,CCharString>, 0x10 bytes
+ 
+ // vector<pair<C3DVector,CCharString> >::_M_insert_overflow 0x00656D5E, called out of line by the row; the block below has room for every label, so it is never reached
+-static int grow_calls;
++static int grow_calls, erase_calls, erase_other;
+ namespace std {
+ struct __false_type { };
+ template<class T1, class T2> struct pair { T1 first; T2 second; };
+@@ -152,11 +153,26 @@ template<class T> class allocator { };
+ template<class T, class A = allocator<T> > class vector {
+ public:
+     T* start; T* finish; T* end;
++    void push_back(const T& x);
++    T* erase(T* first, T* last);
+ protected:
+     void _M_insert_overflow(T* position, const T& x, const __false_type&, unsigned int fill_len, bool at_end);
+ };
+ template<> void vector<pair<C3DVector, CCharString> >::_M_insert_overflow(pair<C3DVector, CCharString>*, const pair<C3DVector, CCharString>&,
+                                                                          const __false_type&, unsigned int, bool) { ++grow_calls; }
++// push_back 0x00656EF2 and erase 0x00656837, which the row only declares; the row erases all it has, so nothing has to move
++template<> void vector<pair<C3DVector, CCharString> >::push_back(const pair<C3DVector, CCharString>& x)
++{
++    if (finish == end) { ++grow_calls; return; }
++    new (&finish->first) C3DVector(x.first); new (&finish->second) CCharString(x.second); ++finish;
++}
++template<> pair<C3DVector, CCharString>* vector<pair<C3DVector, CCharString> >::erase(pair<C3DVector, CCharString>* first, pair<C3DVector, CCharString>* last)
++{
++    ++erase_calls;
++    if (first != start || last != finish) { ++erase_other; return first; }
++    for (pair<C3DVector, CCharString>* p = first; p != last; ++p) p->second.~CCharString();
++    finish = first; return first;
++}
+ }
+ 
+ enum Kind { NONE, EXIT, HOOK };
+@@ -216,6 +232,7 @@ int main()
+ 
+     check(name_receiver == world_map_storage, "GetRegionNumberFromName on the world map");
+     check(name_asked && strcmp(name_asked, "Region1") == 0, "region number asked for the region's name");
++    check(list_calls == 2 && list_receivers[0] == search_tools_storage && list_receivers[1] == search_tools_storage, "two searches, with the world's search tools");
+     check(filter_type_seen == 100, "first search filters on TCI_REGION_EXIT (100)");
+     Label* s = get<Label*>(minimap.b, 0x154); Label* f = get<Label*>(minimap.b, 0x158);
+     const int expect[4] = { 0, 3, 4, 8 };
+@@ -232,6 +249,7 @@ int main()
+     check(offset_calls == 4 && name_calls == 4 && display_calls == 4, "one name / offset / display lookup per accepted thing");
+     check(g_strings == strings_before - 2 + 4, "temporaries destroyed, stale labels destroyed");
+     check(grow_calls == 0, "the label block is not grown");
++    check(erase_calls == 1 && erase_other == 0, "all old labels erased, once");
+     printf(failures ? "0064dd9a_TEST FAIL\n" : "0064dd9a_TEST PASS\n");
+     return failures ? 1 : 0;
+ }
+\ No newline at end of file
+diff --git a/rebuild/tests/00/65/STLpair_operator_00654eb6_test.cpp b/rebuild/tests/00/65/STLpair_operator_00654eb6_test.cpp
+index afe0cc7af0..2682e77379 100644
+--- a/rebuild/tests/00/65/STLpair_operator_00654eb6_test.cpp
++++ b/rebuild/tests/00/65/STLpair_operator_00654eb6_test.cpp
+@@ -1,43 +1,54 @@
+-// Behaviour test for pair<C3DVector, CCharString>::operator=(const pair&) (0x00654EB6): bitwise vector copy + string assignment.
+-#include <cstdio>
+-#include <cstring>
++// Behaviour test for 0x00654EB6, pair<C3DVector, CCharString>::operator=, linked with the row's object: the three words of the vector are copied as they are, the string is assigned; the pair itself comes back.
++// The string class is the shared one; its members are the test's own and write down each call.
++#define FABLE_RETAIL_CCHARSTRING
++#include "fable_string.h"
++#include <stdarg.h>
++#include <stdio.h>
++#include <string.h>
+ 
+-class C3DVector {
+-public:
+-    float X, Y, Z;
+-    C3DVector(float x, float y, float z) : X(x), Y(y), Z(z) {}
+-    C3DVector(const C3DVector& v) : X(v.X), Y(v.Y), Z(v.Z) {}
+-};
+-
+-static int g_assigns = 0;
+-class CCharString {
+-public:
+-    char Text[16];
+-    CCharString(const char* s) { std::strcpy(Text, s); }
+-    CCharString(const CCharString& other) { std::strcpy(Text, other.Text); }
+-    const CCharString& operator=(const CCharString& other) { std::strcpy(Text, other.Text); ++g_assigns; return *this; }
+-};
+-
+-template <class _T1, class _T2> struct pair {
+-    _T1 first;
+-    _T2 second;
+-    pair(const _T1& a, const _T2& b) : first(a), second(b) {}
+-    pair& operator=(const pair& p)
+-    {
+-        first = p.first;
+-        second = p.second;
+-        return *this;
+-    }
+-};
++static char g_log[1024];                                               // every call as text, compared with what is wanted
++static void Note(const char* text, ...)
++{
++    size_t used = strlen(g_log); if (used > sizeof g_log - 80) return;
++    va_list list; va_start(list, text); _vsnprintf(g_log + used, sizeof g_log - used - 1, text, list); va_end(list);
++}
++struct Item { unsigned pos[3]; unsigned name; };                       // the pair as words: C3DVector X Y Z, the string's data pointer
++static Item g_a[9], g_b[9];                                            // one item more than used, so that no end is another's begin
++static const char* Place(const void* p)                                // a0+12 is the string of the first item of g_a, ? is no place in the two arrays
++{
++    static char text[8][24]; static int turn = 0; char* t = text[turn++ & 7];
++    const char* q = (const char*)p; const char* s[2] = { (const char*)g_a, (const char*)g_b };
++    for (int i = 0; i < 2; ++i) if (q >= s[i] && q < s[i] + sizeof g_a) { int d = (int)(q - s[i]); sprintf(t, d % 16 ? "%c%d+%d" : "%c%d", 'a' + i, d / 16, d % 16); return t; }
++    return "?";
++}
++CCharString::CCharString(const CCharString& other) { Note("copy %s from %s; ", Place(this), Place(&other)); *(unsigned*)this = *(const unsigned*)&other + 0x1000; }
++CCharString::~CCharString() { Note("destroy %s; ", Place(this)); *(unsigned*)this = 0xDDDDDDDD; }
++const CCharString& CCharString::operator=(const CCharString& other) { Note("assign %s from %s; ", Place(this), Place(&other)); *(unsigned*)this = *(const unsigned*)&other + 0x2000; return *this; }
++static void Fill()                                                     // words that no other place has; the first is a signalling NaN, which a copy through the FPU would change
++{
++    for (int i = 0; i < 9; ++i) for (int k = 0; k < 4; ++k) { ((unsigned*)&g_a[i])[k] = 0x7F800001 + 0x10 * i + k; ((unsigned*)&g_b[i])[k] = 0x7F900001 + 0x10 * i + k; }
++    g_log[0] = 0;
++}
++static bool Same(const Item* items, unsigned base, int at, int n)      // the items from at on still have their words
++{
++    for (int i = at; i < at + n; ++i) for (int k = 0; k < 4; ++k) if (((const unsigned*)&items[i])[k] != base + 0x10 * i + k) return false;
++    return true;
++}
++static bool Is(const Item& item, unsigned base, int from, unsigned step)   // item has the words of base's item "from", its string word raised by step
++{
++    for (int k = 0; k < 4; ++k) if (((const unsigned*)&item)[k] != base + 0x10 * from + k + (k == 3 ? step : 0)) return false;
++    return true;
++}
++enum { A = 0x7F800001, B = 0x7F900001 };
++#define CHECK(where, want, state) if (strcmp(g_log, want) != 0 || !(state)) { printf("FAIL %s: got '%s', wanted '%s'\n", where, g_log, want); return 1; }
++extern "C" Item* __fastcall Assign(Item* self, int, const Item* other);
++#pragma comment(linker, "/alternatename:@Assign@12=??4?$pair@VC3DVector@@VCCharString@@@std@@QAEAAU01@ABU01@@Z")
+ 
+ int main()
+ {
+-    pair<C3DVector, CCharString> a(C3DVector(1.0f, 2.0f, 3.0f), CCharString("A"));
+-    pair<C3DVector, CCharString> b(C3DVector(-4.0f, 0.5f, 9.0f), CCharString("BEE"));
+-    pair<C3DVector, CCharString>& r = (a = b);
+-    if (&r != &a || g_assigns != 1 || a.first.X != -4.0f || a.first.Y != 0.5f || a.first.Z != 9.0f || std::strcmp(a.second.Text, "BEE") != 0) {
+-        std::printf("00654eb6_TEST FAIL\n"); return 1;
+-    }
+-    std::printf("00654eb6_TEST PASS\n");
++    Fill(); Item* r = Assign(&g_a[2], 0, &g_b[5]);
++    CHECK("assign", "assign a2+12 from b5+12; ", r == &g_a[2] && Is(g_a[2], B, 5, 0x2000));
++    CHECK("the rest", "assign a2+12 from b5+12; ", Same(g_a, A, 0, 2) && Same(g_a, A, 3, 6) && Same(g_b, B, 0, 9));
++    printf("00654eb6_TEST PASS\n");
+     return 0;
+-}
+\ No newline at end of file
++}
+diff --git a/rebuild/tests/00/65/STLpair_pair_00654dd4_test.cpp b/rebuild/tests/00/65/STLpair_pair_00654dd4_test.cpp
+index 08a33f0fe2..b99d56e56c 100644
+--- a/rebuild/tests/00/65/STLpair_pair_00654dd4_test.cpp
++++ b/rebuild/tests/00/65/STLpair_pair_00654dd4_test.cpp
+@@ -1,37 +1,54 @@
+-// Behaviour test for pair<C3DVector, CCharString>::pair(const pair&) (0x00654DD4): memberwise vector copy + string copy ctor.
+-#include <cstdio>
+-#include <cstring>
++// Behaviour test for 0x00654DD4, pair<C3DVector, CCharString>::pair(const pair&), linked with the row's object: the three words of the vector are copied as they are, then the string is copy-constructed; the pair itself comes back.
++// The string class is the shared one; its members are the test's own and write down each call.
++#define FABLE_RETAIL_CCHARSTRING
++#include "fable_string.h"
++#include <stdarg.h>
++#include <stdio.h>
++#include <string.h>
+ 
+-class C3DVector {
+-public:
+-    float X, Y, Z;
+-    C3DVector(float x, float y, float z) : X(x), Y(y), Z(z) {}
+-    C3DVector(const C3DVector& v) : X(v.X), Y(v.Y), Z(v.Z) {}
+-};
+-
+-static int g_copies = 0;
+-class CCharString {
+-public:
+-    char Text[16];
+-    CCharString(const char* s) { std::strcpy(Text, s); }
+-    CCharString(const CCharString& other) { std::strcpy(Text, other.Text); ++g_copies; }
+-};
+-
+-template <class _T1, class _T2> struct pair {
+-    _T1 first;
+-    _T2 second;
+-    pair(const _T1& a, const _T2& b) : first(a), second(b) {}
+-    pair(const pair& p) : first(p.first), second(p.second) {}
+-};
++static char g_log[1024];                                               // every call as text, compared with what is wanted
++static void Note(const char* text, ...)
++{
++    size_t used = strlen(g_log); if (used > sizeof g_log - 80) return;
++    va_list list; va_start(list, text); _vsnprintf(g_log + used, sizeof g_log - used - 1, text, list); va_end(list);
++}
++struct Item { unsigned pos[3]; unsigned name; };                       // the pair as words: C3DVector X Y Z, the string's data pointer
++static Item g_a[9], g_b[9];                                            // one item more than used, so that no end is another's begin
++static const char* Place(const void* p)                                // a0+12 is the string of the first item of g_a, ? is no place in the two arrays
++{
++    static char text[8][24]; static int turn = 0; char* t = text[turn++ & 7];
++    const char* q = (const char*)p; const char* s[2] = { (const char*)g_a, (const char*)g_b };
++    for (int i = 0; i < 2; ++i) if (q >= s[i] && q < s[i] + sizeof g_a) { int d = (int)(q - s[i]); sprintf(t, d % 16 ? "%c%d+%d" : "%c%d", 'a' + i, d / 16, d % 16); return t; }
++    return "?";
++}
++CCharString::CCharString(const CCharString& other) { Note("copy %s from %s; ", Place(this), Place(&other)); *(unsigned*)this = *(const unsigned*)&other + 0x1000; }
++CCharString::~CCharString() { Note("destroy %s; ", Place(this)); *(unsigned*)this = 0xDDDDDDDD; }
++const CCharString& CCharString::operator=(const CCharString& other) { Note("assign %s from %s; ", Place(this), Place(&other)); *(unsigned*)this = *(const unsigned*)&other + 0x2000; return *this; }
++static void Fill()                                                     // words that no other place has; the first is a signalling NaN, which a copy through the FPU would change
++{
++    for (int i = 0; i < 9; ++i) for (int k = 0; k < 4; ++k) { ((unsigned*)&g_a[i])[k] = 0x7F800001 + 0x10 * i + k; ((unsigned*)&g_b[i])[k] = 0x7F900001 + 0x10 * i + k; }
++    g_log[0] = 0;
++}
++static bool Same(const Item* items, unsigned base, int at, int n)      // the items from at on still have their words
++{
++    for (int i = at; i < at + n; ++i) for (int k = 0; k < 4; ++k) if (((const unsigned*)&items[i])[k] != base + 0x10 * i + k) return false;
++    return true;
++}
++static bool Is(const Item& item, unsigned base, int from, unsigned step)   // item has the words of base's item "from", its string word raised by step
++{
++    for (int k = 0; k < 4; ++k) if (((const unsigned*)&item)[k] != base + 0x10 * from + k + (k == 3 ? step : 0)) return false;
++    return true;
++}
++enum { A = 0x7F800001, B = 0x7F900001 };
++#define CHECK(where, want, state) if (strcmp(g_log, want) != 0 || !(state)) { printf("FAIL %s: got '%s', wanted '%s'\n", where, g_log, want); return 1; }
++extern "C" Item* __fastcall Construct(Item* self, int, const Item* other);
++#pragma comment(linker, "/alternatename:@Construct@12=??0?$pair@VC3DVector@@VCCharString@@@std@@QAE@ABU01@@Z")
+ 
+ int main()
+ {
+-    pair<C3DVector, CCharString> a(C3DVector(1.0f, 2.5f, -3.0f), CCharString("ROOM"));
+-    g_copies = 0;
+-    pair<C3DVector, CCharString> b(a);
+-    if (g_copies != 1 || b.first.X != 1.0f || b.first.Y != 2.5f || b.first.Z != -3.0f || std::strcmp(b.second.Text, "ROOM") != 0) {
+-        std::printf("00654dd4_TEST FAIL\n"); return 1;
+-    }
+-    std::printf("00654dd4_TEST PASS\n");
++    Fill(); Item* r = Construct(&g_a[2], 0, &g_b[5]);
++    CHECK("copy", "copy a2+12 from b5+12; ", r == &g_a[2] && Is(g_a[2], B, 5, 0x1000));
++    CHECK("the rest", "copy a2+12 from b5+12; ", Same(g_a, A, 0, 2) && Same(g_a, A, 3, 6) && Same(g_b, B, 0, 9));
++    printf("00654dd4_TEST PASS\n");
+     return 0;
+-}
+\ No newline at end of file
++}
+diff --git a/rebuild/tests/00/65/std_copy_00655828_test.cpp b/rebuild/tests/00/65/std_copy_00655828_test.cpp
+index 9f6075af89..170a7d3752 100644
+--- a/rebuild/tests/00/65/std_copy_00655828_test.cpp
++++ b/rebuild/tests/00/65/std_copy_00655828_test.cpp
+@@ -1,27 +1,58 @@
+-// behaviour test for 0x00655828 std::__copy over pair<C3DVector, CCharString>: last - first assignments front to back (overlapping copy-down safe), the
+-// advanced result returned, an empty range untouched
+-#include <cstdio>
+-static int g_assign = 0;
+-struct Elem {                                               // stands in for the 0x10-byte pair<C3DVector, CCharString>
+-    int v[4];                                   // 4-byte words (int: 32-bit under both compilers)
+-    Elem& operator=(const Elem& o) { ++g_assign; for (int i = 0; i < 4; ++i) v[i] = o.v[i]; return *this; }
+-};
+-static Elem* Copy(Elem* first, Elem* last, Elem* result)       // the function under test
++// Behaviour test for 0x00655828, std::__copy for pair<C3DVector, CCharString>, linked with the row's object: the items are assigned from the first to the last, and the end of the copy comes back.
++// The string class is the shared one; its members are the test's own and write down each call.
++#define FABLE_RETAIL_CCHARSTRING
++#include "fable_string.h"
++#include <stdarg.h>
++#include <stdio.h>
++#include <string.h>
++
++static char g_log[1024];                                               // every call as text, compared with what is wanted
++static void Note(const char* text, ...)
+ {
+-    for (int n = (int)(last - first); n > 0; --n) { *result = *first; ++first; ++result; }
+-    return result;
++    size_t used = strlen(g_log); if (used > sizeof g_log - 80) return;
++    va_list list; va_start(list, text); _vsnprintf(g_log + used, sizeof g_log - used - 1, text, list); va_end(list);
+ }
++struct Item { unsigned pos[3]; unsigned name; };                       // the pair as words: C3DVector X Y Z, the string's data pointer
++static Item g_a[9], g_b[9];                                            // one item more than used, so that no end is another's begin
++static const char* Place(const void* p)                                // a0+12 is the string of the first item of g_a, ? is no place in the two arrays
++{
++    static char text[8][24]; static int turn = 0; char* t = text[turn++ & 7];
++    const char* q = (const char*)p; const char* s[2] = { (const char*)g_a, (const char*)g_b };
++    for (int i = 0; i < 2; ++i) if (q >= s[i] && q < s[i] + sizeof g_a) { int d = (int)(q - s[i]); sprintf(t, d % 16 ? "%c%d+%d" : "%c%d", 'a' + i, d / 16, d % 16); return t; }
++    return "?";
++}
++CCharString::CCharString(const CCharString& other) { Note("copy %s from %s; ", Place(this), Place(&other)); *(unsigned*)this = *(const unsigned*)&other + 0x1000; }
++CCharString::~CCharString() { Note("destroy %s; ", Place(this)); *(unsigned*)this = 0xDDDDDDDD; }
++const CCharString& CCharString::operator=(const CCharString& other) { Note("assign %s from %s; ", Place(this), Place(&other)); *(unsigned*)this = *(const unsigned*)&other + 0x2000; return *this; }
++static void Fill()                                                     // words that no other place has; the first is a signalling NaN, which a copy through the FPU would change
++{
++    for (int i = 0; i < 9; ++i) for (int k = 0; k < 4; ++k) { ((unsigned*)&g_a[i])[k] = 0x7F800001 + 0x10 * i + k; ((unsigned*)&g_b[i])[k] = 0x7F900001 + 0x10 * i + k; }
++    g_log[0] = 0;
++}
++static bool Same(const Item* items, unsigned base, int at, int n)      // the items from at on still have their words
++{
++    for (int i = at; i < at + n; ++i) for (int k = 0; k < 4; ++k) if (((const unsigned*)&items[i])[k] != base + 0x10 * i + k) return false;
++    return true;
++}
++static bool Is(const Item& item, unsigned base, int from, unsigned step)   // item has the words of base's item "from", its string word raised by step
++{
++    for (int k = 0; k < 4; ++k) if (((const unsigned*)&item)[k] != base + 0x10 * from + k + (k == 3 ? step : 0)) return false;
++    return true;
++}
++enum { A = 0x7F800001, B = 0x7F900001 };
++#define CHECK(where, want, state) if (strcmp(g_log, want) != 0 || !(state)) { printf("FAIL %s: got '%s', wanted '%s'\n", where, g_log, want); return 1; }
++extern "C" Item* __fastcall Copy(const Item* first, const Item* last, Item* to, const void* tag, int* distance);
++#pragma comment(linker, "/alternatename:@Copy@20=??$__copy@PAU?$pair@VC3DVector@@VCCharString@@@std@@PAU12@H@std@@YIPAU?$pair@VC3DVector@@VCCharString@@@0@PAU10@00ABUrandom_access_iterator_tag@0@PAH@Z")
++
+ int main()
+ {
+-    int fail = 0;
+-    if (sizeof(Elem) != 0x10u) fail |= 1;
+-    Elem a[6];
+-    for (int k = 0; k < 6; ++k) for (int i = 0; i < 4; ++i) a[k].v[i] = k * 10 + i;
+-    Elem* r = Copy(a + 2, a + 6, a);                         // erase-style copy down
+-    if (r != a + 4 || g_assign != 4) fail |= 2;
+-    for (int k = 0; k < 4; ++k) if (a[k].v[0] != (k + 2) * 10) fail |= 4;
+-    if (Copy(a + 1, a + 1, a + 3) != a + 3 || g_assign != 4) fail |= 8;
+-    if (fail) { std::printf("00655828_TEST FAIL %d\n", fail); return 1; }
+-    std::printf("00655828_TEST PASS\n");
++    char tag = 0;
++    Fill(); Item* r = Copy(g_b + 2, g_b + 5, g_a + 1, &tag, 0);
++    CHECK("three", "assign a1+12 from b2+12; assign a2+12 from b3+12; assign a3+12 from b4+12; ", r == g_a + 4 && Is(g_a[1], B, 2, 0x2000) && Is(g_a[2], B, 3, 0x2000) && Is(g_a[3], B, 4, 0x2000) && Same(g_a, A, 0, 1) && Same(g_a, A, 4, 5) && Same(g_b, B, 0, 9));
++    Fill(); r = Copy(g_a + 2, g_a + 4, g_a + 1, &tag, 0);              // one down inside one array: the first item goes first
++    CHECK("down by one", "assign a1+12 from a2+12; assign a2+12 from a3+12; ", r == g_a + 3 && Is(g_a[1], A, 2, 0x2000) && Is(g_a[2], A, 3, 0x2000) && Same(g_a, A, 3, 6));
++    Fill(); r = Copy(g_b + 2, g_b + 2, g_a + 1, &tag, 0); CHECK("none", "", r == g_a + 1 && Same(g_a, A, 0, 9));
++    Fill(); r = Copy(g_b + 3, g_b + 2, g_a + 1, &tag, 0); CHECK("last before first", "", r == g_a + 1 && Same(g_a, A, 0, 9));
++    printf("00655828_TEST PASS\n");
+     return 0;
+-}
+\ No newline at end of file
++}
+diff --git a/rebuild/tests/00/65/stdpairC3DVectorCCharString_pair_0065470c_test.cpp b/rebuild/tests/00/65/stdpairC3DVectorCCharString_pair_0065470c_test.cpp
+index 0237886fd7..7ff00c3b95 100644
+--- a/rebuild/tests/00/65/stdpairC3DVectorCCharString_pair_0065470c_test.cpp
++++ b/rebuild/tests/00/65/stdpairC3DVectorCCharString_pair_0065470c_test.cpp
+@@ -1,36 +1,54 @@
+-// Behaviour test for 0065470c: std::pair<C3DVector,CCharString>::pair(const C3DVector&, const CCharString&) -- the
+-// vector is copied member by member and the string through its copy constructor once.
+-#include <cstdio>
+-#include <cstring>
++// Behaviour test for 0x0065470C, pair<C3DVector, CCharString>::pair(const C3DVector&, const CCharString&), linked with the row's object: the three words of the vector are copied as they are, then the string is copy-constructed; the pair itself comes back.
++// The string class is the shared one; its members are the test's own and write down each call.
++#define FABLE_RETAIL_CCHARSTRING
++#include "fable_string.h"
++#include <stdarg.h>
++#include <stdio.h>
++#include <string.h>
+ 
+-static int g_copies = 0;
+-class CCharString {
+-public:
+-    const char* PStringData;
+-    CCharString(const char* s) : PStringData(s) { }
+-    CCharString(const CCharString& other) : PStringData(other.PStringData) { ++g_copies; }
+-};
+-class C3DVector { public:
+-    float X, Y, Z;
+-    C3DVector(float x, float y, float z) : X(x), Y(y), Z(z) { }
+-    C3DVector(const C3DVector& other) : X(other.X), Y(other.Y), Z(other.Z) { }
+-};
+-template <class T1, class T2> struct SPair {
+-    T1 first;
+-    T2 second;
+-    SPair(const T1& a, const T2& b) : first(a), second(b) { }
+-};
++static char g_log[1024];                                               // every call as text, compared with what is wanted
++static void Note(const char* text, ...)
++{
++    size_t used = strlen(g_log); if (used > sizeof g_log - 80) return;
++    va_list list; va_start(list, text); _vsnprintf(g_log + used, sizeof g_log - used - 1, text, list); va_end(list);
++}
++struct Item { unsigned pos[3]; unsigned name; };                       // the pair as words: C3DVector X Y Z, the string's data pointer
++static Item g_a[9], g_b[9];                                            // one item more than used, so that no end is another's begin
++static const char* Place(const void* p)                                // a0+12 is the string of the first item of g_a, ? is no place in the two arrays
++{
++    static char text[8][24]; static int turn = 0; char* t = text[turn++ & 7];
++    const char* q = (const char*)p; const char* s[2] = { (const char*)g_a, (const char*)g_b };
++    for (int i = 0; i < 2; ++i) if (q >= s[i] && q < s[i] + sizeof g_a) { int d = (int)(q - s[i]); sprintf(t, d % 16 ? "%c%d+%d" : "%c%d", 'a' + i, d / 16, d % 16); return t; }
++    return "?";
++}
++CCharString::CCharString(const CCharString& other) { Note("copy %s from %s; ", Place(this), Place(&other)); *(unsigned*)this = *(const unsigned*)&other + 0x1000; }
++CCharString::~CCharString() { Note("destroy %s; ", Place(this)); *(unsigned*)this = 0xDDDDDDDD; }
++const CCharString& CCharString::operator=(const CCharString& other) { Note("assign %s from %s; ", Place(this), Place(&other)); *(unsigned*)this = *(const unsigned*)&other + 0x2000; return *this; }
++static void Fill()                                                     // words that no other place has; the first is a signalling NaN, which a copy through the FPU would change
++{
++    for (int i = 0; i < 9; ++i) for (int k = 0; k < 4; ++k) { ((unsigned*)&g_a[i])[k] = 0x7F800001 + 0x10 * i + k; ((unsigned*)&g_b[i])[k] = 0x7F900001 + 0x10 * i + k; }
++    g_log[0] = 0;
++}
++static bool Same(const Item* items, unsigned base, int at, int n)      // the items from at on still have their words
++{
++    for (int i = at; i < at + n; ++i) for (int k = 0; k < 4; ++k) if (((const unsigned*)&items[i])[k] != base + 0x10 * i + k) return false;
++    return true;
++}
++static bool Is(const Item& item, unsigned base, int from, unsigned step)   // item has the words of base's item "from", its string word raised by step
++{
++    for (int k = 0; k < 4; ++k) if (((const unsigned*)&item)[k] != base + 0x10 * from + k + (k == 3 ? step : 0)) return false;
++    return true;
++}
++enum { A = 0x7F800001, B = 0x7F900001 };
++#define CHECK(where, want, state) if (strcmp(g_log, want) != 0 || !(state)) { printf("FAIL %s: got '%s', wanted '%s'\n", where, g_log, want); return 1; }
++extern "C" Item* __fastcall Construct(Item* self, int, const unsigned* first, const unsigned* second);
++#pragma comment(linker, "/alternatename:@Construct@16=??0?$pair@VC3DVector@@VCCharString@@@std@@QAE@ABVC3DVector@@ABVCCharString@@@Z")
+ 
+ int main()
+ {
+-    C3DVector pos(1.5f, -2.25f, 100.0f);
+-    CCharString name("HeroSpawn");
+-    SPair<C3DVector, CCharString> entry(pos, name);
+-    if (entry.first.X != 1.5f || entry.first.Y != -2.25f || entry.first.Z != 100.0f ||
+-        std::strcmp(entry.second.PStringData, "HeroSpawn") != 0 || g_copies != 1) {
+-        std::printf("0065470c_TEST FAIL\n");
+-        return 1;
+-    }
+-    std::printf("0065470c_TEST PASS\n");
++    Fill(); Item* r = Construct(&g_a[2], 0, g_b[5].pos, &g_b[1].name);
++    CHECK("vector of b5, string of b1", "copy a2+12 from b1+12; ", r == &g_a[2] && memcmp(g_a[2].pos, g_b[5].pos, 12) == 0 && g_a[2].name == g_b[1].name + 0x1000);
++    CHECK("the rest", "copy a2+12 from b1+12; ", Same(g_a, A, 0, 2) && Same(g_a, A, 3, 6) && Same(g_b, B, 0, 9));
++    printf("0065470c_TEST PASS\n");
+     return 0;
+-}
+\ No newline at end of file
++}
+diff --git a/rebuild/tests/00/65/stdvector_erase_00656837_test.cpp b/rebuild/tests/00/65/stdvector_erase_00656837_test.cpp
+index 4b9cd5b842..194fdc5885 100644
+--- a/rebuild/tests/00/65/stdvector_erase_00656837_test.cpp
++++ b/rebuild/tests/00/65/stdvector_erase_00656837_test.cpp
+@@ -1,58 +1,60 @@
+-// behaviour test for 0x00656837 vector<std::pair<C3DVector, CCharString> >::erase(first, last): the tail is assigned down onto first in order, every vacated slot past the new finish is destroyed once through its destructor, finish moves back by last - first, first is returned; an empty range only self-assigns the tail and erase(begin, end) empties the vector
+-#include <cstdio>
+-#include <cstdlib>
+-#include <new>
+-static int gDestroyed = 0;
+-static int gAssigned = 0;
+-class Elem {                                   // stands for std::pair<C3DVector, CCharString> (non-trivial assignment and destructor)
+-public:
+-    explicit Elem(int v) : Id(v) { }
+-    ~Elem() { ++gDestroyed; Id = -1; }
+-    Elem& operator=(const Elem& other) { Id = other.Id; ++gAssigned; return *this; }
+-    int Id;
+-};
+-struct Vec { Elem* s; Elem* f; Elem* e; };
+-static Elem* Copy(Elem* first, Elem* last, Elem* result)
++// Behaviour test for 0x00656837, vector<pair<C3DVector, CCharString> >::erase(first, last), linked with the row's object: the tail is assigned onto the gap, the strings left behind are destroyed, and the vector ends behind the tail.
++// The string class is the shared one; its members are the test's own and write down each call.
++#define FABLE_RETAIL_CCHARSTRING
++#include "fable_string.h"
++#include <stdarg.h>
++#include <stdio.h>
++#include <string.h>
++
++static char g_log[1024];                                               // every call as text, compared with what is wanted
++static void Note(const char* text, ...)
+ {
+-    for (int n = (int)(last - first); n > 0; --n) { *result = *first; ++first; ++result; }
+-    return result;
++    size_t used = strlen(g_log); if (used > sizeof g_log - 80) return;
++    va_list list; va_start(list, text); _vsnprintf(g_log + used, sizeof g_log - used - 1, text, list); va_end(list);
+ }
+-static Elem* Erase(Vec& v, Elem* first, Elem* last)
++struct Item { unsigned pos[3]; unsigned name; };                       // the pair as words: C3DVector X Y Z, the string's data pointer
++static Item g_a[9], g_b[9];                                            // one item more than used, so that no end is another's begin
++static const char* Place(const void* p)                                // a0+12 is the string of the first item of g_a, ? is no place in the two arrays
+ {
+-    Elem* i = Copy(last, v.f, first);
+-    for (Elem* p = i; p != v.f; ++p) p->~Elem();
+-    v.f = i;
+-    return first;
++    static char text[8][24]; static int turn = 0; char* t = text[turn++ & 7];
++    const char* q = (const char*)p; const char* s[2] = { (const char*)g_a, (const char*)g_b };
++    for (int i = 0; i < 2; ++i) if (q >= s[i] && q < s[i] + sizeof g_a) { int d = (int)(q - s[i]); sprintf(t, d % 16 ? "%c%d+%d" : "%c%d", 'a' + i, d / 16, d % 16); return t; }
++    return "?";
+ }
+-static Elem* Make(Vec& v, int n)
++CCharString::CCharString(const CCharString& other) { Note("copy %s from %s; ", Place(this), Place(&other)); *(unsigned*)this = *(const unsigned*)&other + 0x1000; }
++CCharString::~CCharString() { Note("destroy %s; ", Place(this)); *(unsigned*)this = 0xDDDDDDDD; }
++const CCharString& CCharString::operator=(const CCharString& other) { Note("assign %s from %s; ", Place(this), Place(&other)); *(unsigned*)this = *(const unsigned*)&other + 0x2000; return *this; }
++static void Fill()                                                     // words that no other place has; the first is a signalling NaN, which a copy through the FPU would change
+ {
+-    Elem* p = (Elem*)std::malloc(sizeof(Elem) * 8);
+-    for (int k = 0; k < n; ++k) new (p + k) Elem(k * 10);
+-    v.s = p; v.f = p + n; v.e = p + 8;
+-    return p;
++    for (int i = 0; i < 9; ++i) for (int k = 0; k < 4; ++k) { ((unsigned*)&g_a[i])[k] = 0x7F800001 + 0x10 * i + k; ((unsigned*)&g_b[i])[k] = 0x7F900001 + 0x10 * i + k; }
++    g_log[0] = 0;
+ }
++static bool Same(const Item* items, unsigned base, int at, int n)      // the items from at on still have their words
++{
++    for (int i = at; i < at + n; ++i) for (int k = 0; k < 4; ++k) if (((const unsigned*)&items[i])[k] != base + 0x10 * i + k) return false;
++    return true;
++}
++static bool Is(const Item& item, unsigned base, int from, unsigned step)   // item has the words of base's item "from", its string word raised by step
++{
++    for (int k = 0; k < 4; ++k) if (((const unsigned*)&item)[k] != base + 0x10 * from + k + (k == 3 ? step : 0)) return false;
++    return true;
++}
++enum { A = 0x7F800001, B = 0x7F900001 };
++#define CHECK(where, want, state) if (strcmp(g_log, want) != 0 || !(state)) { printf("FAIL %s: got '%s', wanted '%s'\n", where, g_log, want); return 1; }
++struct Vector { Item* first; Item* last; Item* end; };
++static bool At(const Vector& v, int n) { return v.first == g_a && v.last == g_a + n && v.end == g_a + 8; }
++extern "C" Item* __fastcall Erase(Vector* self, int, Item* first, Item* last);
++#pragma comment(linker, "/alternatename:@Erase@16=?erase@?$vector@U?$pair@VC3DVector@@VCCharString@@@std@@V?$allocator@U?$pair@VC3DVector@@VCCharString@@@std@@@2@@std@@QAEPAU?$pair@VC3DVector@@VCCharString@@@2@PAU32@0@Z")
++
+ int main()
+ {
+-    int fails = 0;
+-    Vec v;
+-    Elem* p = Make(v, 6);
+-    Elem* r = Erase(v, p + 1, p + 3);                  // drop ids 10, 20
+-    if (r != p + 1) fails |= 1;
+-    if (v.f != p + 4 || v.s != p || v.e != p + 8) fails |= 2;
+-    if (p[0].Id != 0 || p[1].Id != 30 || p[2].Id != 40 || p[3].Id != 50) fails |= 4;
+-    if (gAssigned != 3 || gDestroyed != 2) fails |= 8;
+-    if (p[4].Id != -1 || p[5].Id != -1) fails |= 16;   // the two vacated slots were destroyed
+-    gAssigned = 0; gDestroyed = 0;
+-    r = Erase(v, p + 2, p + 2);                        // empty range: no early-out, the tail self-assigns
+-    if (r != p + 2 || v.f != p + 4 || gAssigned != 2 || gDestroyed != 0 || p[2].Id != 40 || p[3].Id != 50) fails |= 32;
+-    gAssigned = 0; gDestroyed = 0;
+-    r = Erase(v, p + 3, v.f);                          // erase the last element: no copy, one destroy
+-    if (r != p + 3 || v.f != p + 3 || gAssigned != 0 || gDestroyed != 1) fails |= 64;
+-    gAssigned = 0; gDestroyed = 0;
+-    r = Erase(v, v.s, v.f);                            // clear()
+-    if (r != p || v.f != p || gAssigned != 0 || gDestroyed != 3) fails |= 128;
+-    std::free(p);
+-    if (fails) { std::printf("00656837_TEST FAIL %d\n", fails); return 1; }
+-    std::printf("00656837_TEST PASS\n");
++    Vector v = { g_a, g_a + 6, g_a + 8 };
++    Fill(); Item* r = Erase(&v, 0, g_a + 1, g_a + 3);
++    CHECK("two in the middle", "assign a1+12 from a3+12; assign a2+12 from a4+12; assign a3+12 from a5+12; destroy a4+12; destroy a5+12; ", r == g_a + 1 && At(v, 4) && Is(g_a[1], A, 3, 0x2000) && Is(g_a[2], A, 4, 0x2000) && Is(g_a[3], A, 5, 0x2000) && Same(g_a, A, 0, 1) && Same(g_a, A, 6, 3));
++    Fill(); r = Erase(&v, 0, g_a + 3, g_a + 4); CHECK("the last", "destroy a3+12; ", r == g_a + 3 && At(v, 3) && Same(g_a, A, 0, 3) && Same(g_a, A, 4, 5));
++    Fill(); r = Erase(&v, 0, g_a + 2, g_a + 2); CHECK("none", "assign a2+12 from a2+12; ", r == g_a + 2 && At(v, 3) && Is(g_a[2], A, 2, 0x2000) && Same(g_a, A, 3, 6));
++    Fill(); r = Erase(&v, 0, g_a, g_a + 3); CHECK("all", "destroy a0+12; destroy a1+12; destroy a2+12; ", r == g_a && At(v, 0) && Same(g_a, A, 3, 6));
++    Fill(); r = Erase(&v, 0, g_a, g_a); CHECK("all of nothing", "", r == g_a && At(v, 0) && Same(g_a, A, 0, 9));
++    printf("00656837_TEST PASS\n");
+     return 0;
+-}
+\ No newline at end of file
++}

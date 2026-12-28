@@ -8,7 +8,7 @@
 //   0x00618E60), and the visible filter call operator (FABLE_RETAIL_CTHINGFILTER_HASTCOFLEAFTYPE_BODY: declared only, the empty filter
 //   temporary takes its own frame word, frame 0x50 v 0x4C; stub-body probe and real body both match).
 // Retail: Fable.exe (TLC, VC7.1) @ 0x0064DD9A, 580 bytes, `ret 4` (size-optimised NPlayerGui TU, player_gui_draw_modules.obj).
-// Identity: Ego_r.pdb / FableWin.pdb ?UpdateRegionExitNames@CDrawMiniMap@NPlayerGui@@IAEXABVCRegion@@@Z (protected); called by the
+// Name: Ego_r.pdb, FableWin.pdb and Ego_d.pdb ?UpdateRegionExitNames@CDrawMiniMap@NPlayerGui@@IAEXABVCRegion@@@Z (protected); called by the
 //   landed SetRegion 0x0064DFDE. Locals and scopes: Ego_d.pdb.
 // Callees: vector<pair<C3DVector,CCharString> >::erase 0x00656837 / push_back 0x00656EF2, CWorld::PeekWorldMap (slot 13),
 //   CWorldMap::GetRegionNumberFromName 0x004FC210 / GetRegionNumberMapIsIn 0x004FC190, list<const CThing*> base ctor 0x00615520 /

@@ -16,6 +16,7 @@
 //   copy into the spawned function's member (0x00DA710F to 0x004ABE90) and the destructor of its argument (0x00DA7118 to 0x004AA840) are calls, while the copy of Me into that
 //   argument is expanded at 0x00DA70A9. Tried first: the plain text, and it with /d2inlT and /d2inlS; none is equal.
 #define FABLE_RETAIL_CSCRIPTTHING_IMPLICIT_COPY
+#define FABLE_RETAIL_EMPTY_SCRIPT_THING_CLEANUP_PASS31   // ~CScriptThing() {}: the deleting destructor 0x004AB170 in the class table 0x01238C8C has it expanded
 #define FABLE_RETAIL_CISTHINGALIVE_CALLED_THING_COPY
 #define FABLE_RETAIL_CPREDICATEBASE_NOVTABLE
 #define FABLE_RETAIL_CISTHINGALIVE_DTOR_OWNER_P50

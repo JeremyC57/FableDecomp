@@ -1056,3 +1056,10 @@ NEW TASK from main: PLAN (no build) for the 148 used NODUP copies: table agents/
 04:13 ALIVESLOT: P50+EMPTY kept, copy of ~CIsThingAlive 73 bytes unused -> DIFFCOPY files drafted, asking main; ONEFILE weather slot open
 04:14 main: YES DIFFCOPY 2 lines ALIVESLOT (README top: same_dead, +0 012C2FF4/012C32F0, HEAD copy 14; 2 'Cures tried for' lines); YES pkdok reads DIFFCOPY_REF (3 stop tests). ONEFILE_1 = 0047a9f0 006ed8c0 00b2a010 0054b360 0054c140 0054c150 0054c1b0 only. New: C_WEATHER_1 (7 rows, 00b439c0 home; Ego_d scopes/C13 first), C_MAPBRUSH_1 (00820ab0 00820b80 008203a0 0081e960 0082e250; other overload GetScriptedMapBrush(long) address)
 04:16 pkdok reads OPEN COPY lines + DIFFCOPY_REF, 5 stop tests ok; ALIVESLOT GO again. ONEFILE_1 7 rows: tests to write. 006ed8c0's PDB name is AAEXAAV.. (private, reference): own kit with 006ed510 006ed9e0 (v/d2.cpp draft on engine/CCombatManager.h)
+04:19 main: CARDVEC landed b8ee5563b4, head 1907ebfba5: FILLINSERT_1 may build after ALIVESLOT
+04:22 ALIVESLOT: README with 2 'Cures tried for' lines in extra (builder needs it), harmless_copy check yes by hand, GO again. ONEFILE_1 = 9 rows (+006ed510 006ed9e0: name of 006ed8c0 AAEXAAV, claims asked), chain clean, 9 tests PASS, controls to write
+04:23 main: 006ed510 006ed9e0 + CCombatManager.h claimed, header text accepted; write 'the three PDBs'; README: 006ed9c0, 006eda80 also call 0x006ED510, name unchanged, stay out. Shas before full gate.
+04:26 ONEFILE_1: rd.py/mkreadme.py written (NCTL=56), next chain after FILLINSERT's, then GO. ALIVESLOT rd.py updated (same_dead on top, owner rule)
+04:30 ALIVESLOT built, PRE6 STOP only at step 5 = the 2 accepted copies (refchk yes 2); tools/finu5.sh+finu5_ok.py (new, tested with 4 wrong cases); shaseq runs with FIN=finu5.sh
+04:40 ALIVESLOT sha db4fa0eedf SENT to main (waits accepted; ED1 has 009331e0 00933280). ONEFILE_1: +005356a0 (List_base clear, name fix, DESCRIPTIVE.tsv) asked; test+8 controls ok; chain running. NCTL=56+8=64
+04:41 ALIVESLOT ACCEPTED, README corrected twice, gate started (lowload). main: 005356a0+005408f0 claimed; README must list element type of all 29 callers; two types -> stop

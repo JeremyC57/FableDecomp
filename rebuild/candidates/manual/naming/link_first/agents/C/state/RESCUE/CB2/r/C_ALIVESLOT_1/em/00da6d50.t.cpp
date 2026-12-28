@@ -129,7 +129,7 @@ bool CScriptThing::IsAlive() const STUBR(0)
 bool CScriptThing::IsNull() const STUBR(0)
 bool CScriptThing::IsEqualTo(const CScriptThing& a0) const STUBR(0)
 
-CScriptThing::~CScriptThing() { }
+// ~CScriptThing() is inline and comes with the object of the row.
 CScriptThing::CScriptThing() { }
 // Script objects: class table, the object behind (its own table and its name), and the count of owners
 static long g_owners[3]; static void* g_thingSlots[90]; static void* g_implSlots[90]; struct SImpl { void** Table; const char* Name; };

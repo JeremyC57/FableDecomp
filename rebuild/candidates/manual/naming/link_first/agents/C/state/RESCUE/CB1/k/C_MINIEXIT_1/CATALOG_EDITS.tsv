@@ -1,0 +1,3 @@
+address	field	old	new
+00617ca0	Module	CThingSearchTools	CThingSearchTools::GetAllThings<CThing, std
+00618e60	Module	CThingSearchTools	CThingSearchTools::GetAllThings<CThing, std

@@ -1,0 +1,9 @@
+0x004F9DF8 vector<CCardPositionsDef>::_M_fill_insert: waits for the owner's word on slot 0 of table 0x012439DC (home 0x004EBE96, copy of 28 bytes, sha1 114e3201d1f169108cc3c7945ecd82d9f21cdd31).
+Calls of ~CCardPositionsDef 0x004F9CFC in Fable.exe (callers.py): two, 0x004F9CD0 in 0x004F9C07 and 0x004F9F3B in 0x004F9DF8.
+Expansions, read from all 122 references to ~CParentDefClassBase 0x00430300 (trial/calls_430300.txt), those with a step on +0x3C before it: only 0x004EBE96 calls ~vector<C2DVector> 0x00440D60 there.
+ Not decidable by code: a destructor that frees the pointer at +0x3C in place has the same instructions for every class with a vector there, so these are not counted as this class's.
+~CCardPositionsDef stands beside 0x004F9DF8, not beside 0x004EBE96: the first object did not have it out of line (main).
+Trial on the landed file of 0x004EBE96 (trial/one_call.txt): h0 as landed, 14 instructions, expanded; h1 with one more function that destroys a local, 11 instructions, calls it, up to /d2inlS9; expanded again from S10.
+What the own function expands too much (trial/inline_sizes.txt), a0 = the draft, w0 = the same with ~vector only declared: ~CCardPositionsDef itself, the call at 0x004F9F3B, and nothing else.
+ w0: from S7 on; the deleting destructor is right from S10 on. a0: the own function is right up to S10 and expands it at S13 (S11, S12 not listed), the deleting destructor expands it at S16 with ~vector's free in place, which is not the home.
+Test: test/004f9df8.cpp, links the object, 31 of 32 changed objects fail (the other: a larger stack frame).
