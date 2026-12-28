@@ -1,0 +1,30 @@
+address	field	old	new
+004b7630	name	_global::ScalarDeletingDtor_004b7630	CQuestManager::CObjective::`scalar deleting destructor'
+004b8330	name	std::_Cons_val<std::allocator<std::pair<CCharString_const_,std::pair<long,long>_>_>,std::pair<CCharString_const_,std::pair<long,long>_>,std::pair<class_CCharString_const_,struct_std::pair<long,long>_>_>	std::_Construct<CQuestManager::CObjective>
+0052dec0	name	std::__find	std::__find<std::set<NUISystem::EEvent>::iterator,NUISystem::EEvent>
+0052e0a0	name	CTCCameraPointScripted::GetLookDirection	std::find<std::set<NUISystem::EEvent>::iterator,NUISystem::EEvent>
+00535320	name	CTCCameraPointScripted::GetLookDirection	std::find<std::set<NUISystem::CComponent*>::iterator,NUISystem::CComponent*>
+005790fc	name	std::vector<EWeaponClass,std::allocator<EWeaponClass>_>::_Umove<EWeaponClass*>	std::uninitialized_fill_n<CTCInventoryExperience::ExperienceSpendInfo*,unsigned_int,CTCInventoryExperience::ExperienceSpendInfo>
+0057f906	name	_global::Distance_0057f906	std::__distance<std::_Rb_tree_iterator<std::pair<void*const,float>>>
+00580133	name	CEngineSceneGrid::GetCellBoundingBox	std::distance<std::_Rb_tree_iterator<std::pair<void*const,float>>>
+005b155a	name	_global::Distance_005b155a	std::__distance<std::_Rb_tree_iterator<std::pair<NUISystem::CComponent*const,NUISystem::CList*>>>
+005b157d	name	_global::ScalarDeletingDtor_005b157d	std::pair<NUISystem::CComponent*const,std::pair<CWideString,long>>::`scalar deleting destructor'
+005b1975	name	CEngineSceneGrid::GetCellBoundingBox	std::distance<std::_Rb_tree_iterator<std::pair<NUISystem::CComponent*const,NUISystem::CList*>>>
+005ba7f9	name	std::vector<EWeaponClass,std::allocator<EWeaponClass>_>::_Umove<EWeaponClass*>	std::find<EClothingSuitPart*,EClothingSuitPart>
+005ba9f9	name	_global::Distance_005ba9f9	std::__distance<std::_Rb_tree_iterator<EClothingSuitPart>>
+005baeac	name	CEngineSceneGrid::GetCellBoundingBox	std::distance<std::_Rb_tree_iterator<EClothingSuitPart>>
+005cbe5d	name	_global::Distance_005cbe5d	std::__distance<std::_Rb_tree_iterator<std::pair<NUISystem::CComponent*const,long>>>
+005cbfc1	name	CEngineSceneGrid::GetCellBoundingBox	std::distance<std::_Rb_tree_iterator<std::pair<NUISystem::CComponent*const,long>>>
+005d8218	name	_global::Distance_005d8218	std::__distance<std::_Rb_tree_iterator<std::pair<unsigned_long_const,long>>>
+005d847a	name	CEngineSceneGrid::GetCellBoundingBox	std::distance<std::_Rb_tree_iterator<std::pair<unsigned_long_const,long>>>
+00755c60	name	std::_Cons_val<std::allocator<std::pair<CCharString_const_,std::pair<long,long>_>_>,std::pair<CCharString_const_,std::pair<long,long>_>,std::pair<class_CCharString_const_,struct_std::pair<long,long>_>_>	std::_Construct<std::pair<CCharString_const,std::pair<long,long>>>
+007ca500	name	_global::ScalarDeletingDtor_of_CBaseIntelligentPointer_derived_007ca500	std::pair<CIntelligentPointer<CThingObject>,bool>::`scalar deleting destructor'
+00c2d9b0	name	SSegment::~SSegment	CSegment::~CSegment
+00c2dca0	name	_global::ScalarDeletingDtor_00c2dca0	CSegment::`scalar deleting destructor'
+00c309e0	name	CClass_00c309e0::~CClass_00c309e0	CLoadMessage::~CLoadMessage
+00c30a90	name	_global::ScalarDeletingDtor_00c30a90	CLoadMessage::`scalar deleting destructor'
+00c55660	name	CLandscapeBackgroundPatch::`vector_deleting_destructor'	CSalSw3DVoice::`scalar deleting destructor'
+00c6e1d0	name	CVtable_012bed90::vfunc_0	CSalRenderPan::`scalar deleting destructor'
+00c6ecb0	name	CVtable_012bedb8::vfunc_0	CSalRenderDisable::`scalar deleting destructor'
+00cd2ccc	name	_global::ScalarDeletingDtor_00cd2ccc	CScreenFilterSThingByPass::`scalar deleting destructor'
+00cdbd00	name	_global::ScalarDeletingDtor_00cdbd00	NScript::CQ_AmbushTradersScript::TeleportData::`scalar deleting destructor'
