@@ -6269,3 +6269,4 @@ date	account	item	kind	status	note
 2026-12-28	C	009c0e50,engine/CDisplayManager.h	naming	claimed	C_DISPLAYPRIV_1
 2026-12-28	C	005356a0,005408f0	naming	claimed	C_ONEFILE_1: std::_List_base<CCountedPointer<NUISystem::CAction> >::clear (from B_STLHOMES_1)
 2026-12-28	C	009331e0,00933280	naming	claimed	C_ALIVESLOT_1; taken from ED1 / given by A 2026-12-27 21:07 (ED1 to ED4 have ended)
+2026-12-28	C	engine/CCountedPointer.h,0053848f,005384dd,005359a0	naming	claimed	C_ONEFILE_1: one switch, off by default; three rows of the list of CAction pointers (from B_STLHOMES_1)
