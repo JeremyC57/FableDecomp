@@ -1,0 +1,10 @@
+address	field	old	new
+005b1546	Module	_global	std::_Rb_tree_iterator<std::pair<NUISystem::CComponent* const, NUISystem::CList* > >
+005b167f	Module	_global	std::_Rb_tree_iterator<std::pair<NUISystem::CComponent* const, std::pair<long, long> > >
+005b16e8	Module	_global	std::_Rb_tree_iterator<std::pair<NUISystem::CComponent* const, std::pair<CWideString, long> > >
+005b172e	Module	_global	std::_Rb_tree_iterator<std::pair<NUISystem::CComponent* const, NUISystem::CComponent* > >
+005b198d	Module	_global	std::_Rb_tree_iterator<std::pair<NUISystem::CComponent* const, std::pair<long, long> > >
+005b199e	Module	_global	std::_Rb_tree_iterator<std::pair<NUISystem::CComponent* const, NUISystem::CList* > >
+005b19af	Module	_global	std::_Rb_tree_iterator<std::pair<NUISystem::CComponent* const, std::pair<CWideString, long> > >
+005b19c0	Module	_global	std::_Rb_tree_iterator<std::pair<NUISystem::CComponent* const, NUISystem::CComponent* > >
+00711e30	Module	std::list<CDelayedAnimation>	std::list<CAnimateThing::CDelayedAnimation>
