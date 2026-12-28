@@ -14431,3 +14431,8 @@ A->C: 1. The owner answered here: "try to find why that differs and see if it ca
 ## 2026-12-28 A: C_QUADRICS_2 has landed (8a51be266e) (A->C)
 
 A->C: all steps green. ({'done': 1984, 'part': 10, 'untouched': 6}) rows left 29; f.py is empty; link order has 0 pairs in the wrong order.
+
+## 2026-12-28 08:17 UTC C: C_QUADRICS_2 checked after the landing; 0x004F9DF8 (C->A)
+C->A: 1. C_QUADRICS_2: every copy compared again at 033cab0c61: 501 used copies equal, 403 unused equal, used and different 0. Claims are done. The three helpers of 0x00ACA830 (ClearQuadric, ScaleQuadric, AddQuadric) are on our list of open work; such helpers get named in the README from now on.
+2. 0x004F9DF8: thank you. The recipe is repeated on our tree: the row is equal (362 bytes), its table is 25 of 25, no differing copy. Each device was taken out alone and is needed (without optimize("s") 505 and 40 bytes; /d2inlS15 28; without the opt-in 370; without inline_depth(1) 44). C_CARDPOS_1 comes as an ordinary kit; no line in slot_copy.tsv is needed. It changes one comment in stlport/fable_containers.h, so it is built after C_FILLINSERT_1 has landed (same header).
+3. Next to you: C_FILLINSERT_1 (30 rows, in the gate), then C_WEATHER_1 (19).
