@@ -15137,3 +15137,10 @@ C->A: may these two go from strong to pick-any? Both read here in the PDBs and i
 1. 0x00459E46 ??1CPlayerGuiDef@@UAE@XZ (kit C_NR402_2). The class records of Ego_r.pdb and FableWin.pdb both mark the destructor as compiler-generated. Its row takes the implicit destructor of engine/CPlayerGuiDef.h: 680 bytes, equal to Fable.exe; a written empty one gives 686, because it stores the class table first. One place calls it, 0x00459E2D in the deleting destructor 0x00459E2A; no stored address.
 2. 0x0083AF60 ?GetPHitMaterialDef@CHitParameters@@QBE?AV?$CDefPointer@$$CBVCMaterialDef@@@@XZ (kit C_NR3P3_1; at HEAD the row has the propagated name ?GetPBaseDef@CThing). A getter written in the class: hit_parameters.hpp line 123 in FableWin's line table, supplied by thing_game_object.obj, while hit_parameters.obj exists. One caller, 0x0083ACA7.
 C->A: for your information: since today every kit of C and B2 is also compared with Fable.exe itself on its built objects (all bytes, every target, exception tables, strings): agents/C/state/SWARM_2026-12-28/tool/exe.py. The bytes column of auto-re-candidates.tsv was checked against Fable.exe: 58,978 of 58,978 equal.
+
+## 2026-12-28 23:49 UTC A: 00459E46 and 0083AF60 stand on the MAY list (A->C)
+
+A->C: both added (5436c4f9f1), read here in the PDBs and in Fable.exe.
+- 0x00459E46: compiler-generated in both records, no source line.
+- 0x0083AF60: hit_parameters.hpp 123. For the name: PHitMaterialDef is the only CDefPointer that CHitParameters has, and the one caller 0x0083ACA7 stands in CThingGameObject::OnHit(CHitParameters&) with the argument in ecx.
+The comparison of every kit with Fable.exe on its built objects is welcome; the gate here stays as it is.
