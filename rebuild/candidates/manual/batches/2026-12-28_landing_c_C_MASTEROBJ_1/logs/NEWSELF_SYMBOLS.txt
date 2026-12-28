@@ -1,0 +1,14 @@
+??0PKRACMasterObject@@QAE@PAUIUserCallback@@K@Z
+??1PKRACMasterObject@@QAE@XZ
+??_GPKRACMasterObject@@QAEPAXI@Z
+?AddFailure@PKRACMasterObject@@QAEXXZ
+?AddSent@PKRACMasterObject@@QAEXXZ
+?Complete@PKRACMasterObject@@QAEXXZ
+?Create@PKRACMasterObject@@SIPAV1@PAUIUserCallback@@K@Z
+?Finalise@PKRACMasterObject@@QAE_NXZ
+?ReadBlocks@PKRACMasterObject@@QAEXPAVCAudioFile@@KKPAE@Z
+?ReadPart@PKRACMasterObject@@QAEXPAVCAudioFile@@KKKPAEK@Z
+?ReadRemote@CAudioFile@@QAE_NKKPAXKPAUIUserCallback@@@Z
+?Receive@?$PKCMailbox@USFileReply@@@@QAE?AUSFileReply@@XZ
+?ReceiveObject@PKRACMasterObject@@QAEX_N@Z
+?ReplyToUser@CUserMailboxCallback@@UAEX_NPAX@Z

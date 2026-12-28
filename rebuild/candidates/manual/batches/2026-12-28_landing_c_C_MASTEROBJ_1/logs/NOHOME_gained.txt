@@ -1,0 +1,5 @@
+00c1da30,00c1db60,00c3bf30,00c4c370,00c4c440,00c4c6c0,00c4c7a0,00c4cc90,00c4cd80,00c4ceb0,01214e90,01214e98,01214ea0,01214ea8	?Init@CString@@QAEXXZ	listed: unbooked, unreached
+00c1db60	??0SFileReply@@QAE@XZ	listed: unbooked, unreached
+00c32060,012141c0	??0CUserMailboxCallback@@QAE@PAV?$PKCMailbox@USFileReply@@@@PAVCAudioFile@@@Z	listed: unbooked, unreached
+00c32060,012141c0	??1?$PKCMailbox@USFileReply@@@@QAE@XZ	listed: unbooked, unreached
+00c62e60,012164c0	??0IUserCallback@@QAE@XZ	listed: unbooked, unreached

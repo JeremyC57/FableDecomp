@@ -1,0 +1,8 @@
+LEAFEQ_EH funclet: label $L417 in HEAD, $L552 in new, at section 1 (.text$x) +0x0
+LEAFEQ_EH map line used: ??0CMailbox@@QAE@PAUCReplyHandler@@J@Z -> ??0?$PKCMailbox@USFileReply@@@@QAE@PAV?$PKCQueue@USFileReply@@@@J@Z
+LEAFEQ_EH map line used: ?Dispatch@CMailbox@@QAEPAXPAX@Z -> ?Receive@?$PKCMailbox@USFileReply@@@@QAE?AUSFileReply@@XZ
+LEAFEQ_EH map line used: ?LoadDataFromRemote@CRemoteLoader@@QAE_NKKPAX@Z -> ?LoadDataFromRemote@CRemoteLoader@@QAE_NKKPAX@Z
+LEAFEQ_EH map line used: ?ReadRemote@CAsyncFileReader@@QAE_NKKPAXKPAUIUserCallback@@@Z -> ?ReadRemote@CAudioFile@@QAE_NKKPAXKPAUIUserCallback@@@Z
+LEAFEQ_EH map line used: __ehhandler$?LoadDataFromRemote@CRemoteLoader@@QAE_NKKPAX@Z -> __ehhandler$?LoadDataFromRemote@CRemoteLoader@@QAE_NKKPAX@Z
+LEAFEQ_EH other functions in the objects, not compared: 3 in HEAD, 5 in new
+LEAFEQ PASS (--eh: leaf 206 bytes, 2 tied and 0 named sections, 54 bytes, 17 relocations, 5 map lines used)

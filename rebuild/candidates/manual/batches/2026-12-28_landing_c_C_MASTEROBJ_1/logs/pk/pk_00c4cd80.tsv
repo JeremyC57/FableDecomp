@@ -1,0 +1,7 @@
+# leaf ?Finalise@PKRACMasterObject@@QAE_NXZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	8	-	n	n	?Init@CString@@QAEXXZ
+EQ	EQ	00c4ceb0	b,c	pickany	30	30	n	n	??_GPKRACMasterObject@@QAEPAXI@Z
+EQ	EQ	00c08880	b	pickany	11	11	n	n	??0CString@@QAE@XZ
+NOADDR	NOADDR	-	-	static	8	-	n	n	$L518
+NOADDR	NOADDR	-	-	static	8	-	n	n	$L519
+NOADDR	NOADDR	-	-	static	10	-	y	y	__ehhandler$?Finalise@PKRACMasterObject@@QAE_NXZ

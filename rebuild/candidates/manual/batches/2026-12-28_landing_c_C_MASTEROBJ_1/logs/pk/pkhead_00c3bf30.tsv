@@ -1,0 +1,7 @@
+# leaf ?ReadRemote@CAsyncFileReader@@QAE_NKKPAXKPAUIUserCallback@@@Z  source_a=yes  
+EQ	EQ	00c08880	b	pickany	11	11	n	n	??0CString@@QAE@XZ
+NOADDR	NOADDR	-	-	static	8	-	n	n	$L464
+NOADDR	NOADDR	-	-	static	8	-	n	n	$L465
+NOADDR	NOADDR	-	-	static	8	-	n	n	$L466
+NOADDR	NOADDR	-	-	static	8	-	n	n	$L467
+NOADDR	NOADDR	-	-	static	10	-	y	y	__ehhandler$?ReadRemote@CAsyncFileReader@@QAE_NKKPAXKPAUIUserCallback@@@Z

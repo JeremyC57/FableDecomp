@@ -1,57 +1,34 @@
-// CMasterObject_00c4cd80::Finalize() -- EH-framed under the object's own profiling lock on +0x10 (@ 0x00C0FFC0 / 0x00C0FFE0, state 0; the manifest's "PKRACMasterObject_Finalize"): an object already finalised (byte +0x28) raises the "Dependancy already finalised - this could be a dead object!" warning (PKRACMasterObject.cpp line 41: an MFC-style string in a nested block handed to the log sink at 0x0143BB2C, then the empty trace temporary @ 0x00C16750 on a free frame byte; state 1 covers the string); the flag is set; with no dependants left at +0 the object destroys itself (destructor @ 0x00C4C370 then `operator delete`) and false is returned; when the dependant count equals the +4 target the completion @ 0x00C4C440 runs; true is returned
-// Vendor naming V2 (plan phase 1, header-first): PKCProtectionInstance / PKCCriticalSection come from the shared libpk/PKCProtectionInstance.h (was a local copy).
-// Retail: Fable.exe (TLC, VC7.1) function @ 0x00C4CD80, oracle length 290 bytes. Built under /EHsc.
-// Retail bytes:  ... sub esp,10h ; push esi ; mov esi,ecx ; lea eax,[esi+10h] ; push eax ; lea ecx,[esp+10h] ; call CProfileLock::CProfileLock ; mov al,[esi+28h] ; test al,al ; mov dword ptr [esp+1Ch],0 ; je set ; mov ecx,[g_pchNil] ; mov [esp+8],ecx ; mov edx,offset ".\PKRACMasterObject.cpp" ; lea ecx,[esp+8] ; mov byte ptr [esp+1Ch],1 ; call Append ; ... mov edx,29h ; ... call AppendNumber ; ... call Append ("Dependancy already finalised - this could be a dead object!") ; ... call Append ("\n") ; mov eax,[g_pfnLogSink] ; test eax,eax ; je skip ; mov ecx,[esp+8] ; call eax ; skip: lea ecx,[esp+8] ; mov byte ptr [esp+1Ch],0 ; call ~CString ; lea ecx,[esp+7] ; call CTrace::CTrace ; set: mov eax,[esi] ; test eax,eax ; mov byte ptr [esi+28h],1 ; jne alive ; mov ecx,esi ; call CMasterObject::~CMasterObject ; push esi ; call operator delete ; add esp,4 ; lea ecx,[esp+0Ch] ; mov dword ptr [esp+1Ch],-1 ; call ~CProfileLock ; xor al,al ; ... ret ; alive: cmp eax,[esi+4] ; jne done ; mov ecx,esi ; call CMasterObject::Complete ; done: lea ecx,[esp+0Ch] ; mov dword ptr [esp+1Ch],-1 ; call ~CProfileLock ; ... mov al,1 ; ... ret
-// The classes are named by address.
-#include "libpk/PKCProtectionInstance.h"
-void __cdecl operator delete(void* block);
-extern char* _afxPchNil;            // 0x0139C900
-typedef void (__fastcall* PFNLOGSINK_00c4cd80)(const char* text);
-extern PFNLOGSINK_00c4cd80 g_pfnLogSink_0143bb2c;   // 0x0143BB2C
+// PKRACMasterObject::Finalise() -- no more reads follow: false when none was sent (the object is deleted), else true; complete at once when all have come back
+// Leaf: ?Finalise@PKRACMasterObject@@QAE_NXZ
+// Flags: /O2 /Oy /W3 /EHsc
+// Retail: Fable.exe (TLC, VC7.1) function @ 0x00C4CD80, 290 bytes; built under /EHsc.
+// Name: the class after its file, the text ".\PKRACMasterObject.cpp" in the messages; member names descriptive (libpk stands in no PDB).
+// Callees of the message: CString::operator<< 0x00C0DEC0 and 0x00C0DF00, ~CString 0x00C0BA40, CDebugBreak 0x00C16750; the hook g_pfnAssertHook 0x0143BB2C.
+// Callees: PKCProtectionInstance 0x00C0FFC0 0x00C0FFE0, Complete 0x00C4C440, ~PKRACMasterObject 0x00C4C370, operator delete. Only caller: CAudioFile::ReadRemote 0x00C3BF30.
+#define FABLE_RETAIL_CSTRING_BUILDERS
+#define FABLE_RETAIL_CSTRING_ALLOCCOPY
+#define FABLE_RETAIL_CSTRING_DEFAULT_CTOR
+#include "engine/CString.h"
+#include "libpk/PKRACMasterObject.h"
 
-class CString { public:                  // MFC-style string: one word, the shared empty data for the default constructor
-    char* m_pchData;
-    CString() : m_pchData(_afxPchNil) { }
-    ~CString();                       // 0x00C0BA40
-    CString& __fastcall operator<<(const char* text);   // 0x00C0DEC0
-    CString& __fastcall operator<<(long value);   // 0x00C0DF00
-};
-
-struct CDebugBreak {                   // empty temporary (a debug-break helper): lands on a free frame byte
-    CDebugBreak();                         // 0x00C16750
-};
-
-
-struct CMasterObject_00c4cd80 {
-    long m_dependants;                     // +0
-    long m_target;                         // +4
-    long m_8;
-    long m_c;
-    unsigned char m_section[0x18];         // +0x10
-    bool m_bFinalised;                     // +0x28
-    ~CMasterObject_00c4cd80();             // 0x00C4C370
-    void Complete();                       // 0x00C4C440
-    bool Finalize();
-};
-
-bool CMasterObject_00c4cd80::Finalize()
+bool PKRACMasterObject::Finalise()
 {
-    PKCProtectionInstance lock((PKCCriticalSection*)m_section);
-    if (m_bFinalised) {
+    PKCProtectionInstance lock(&Section);
+    if (Finalised) {
         {
             CString line;
             line << ".\\PKRACMasterObject.cpp" << "(" << 41L << ") : " << "Dependancy already finalised - this could be a dead object!" << "\n";
-            if (g_pfnLogSink_0143bb2c)
-                g_pfnLogSink_0143bb2c(line.m_pchData);
+            if (g_pfnAssertHook)
+                g_pfnAssertHook(line.m_pchData);
         }
         CDebugBreak();
     }
-    m_bFinalised = true;
-    if (m_dependants == 0) {
+    Finalised = true;
+    if (NoSent == 0) {
         delete this;
         return false;
     }
-    if (m_dependants == m_target)
+    if (NoSent == NoReceived)
         Complete();
     return true;
 }

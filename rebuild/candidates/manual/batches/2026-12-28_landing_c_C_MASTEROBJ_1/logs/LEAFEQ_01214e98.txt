@@ -1,0 +1,9 @@
+LEAFEQ_EH funclet: label $L466 in HEAD, $L619 in new, at section 1 (.text$x) +0x8
+LEAFEQ_EH map line used: ?CreateConsoleVariable_00c4cc90@@YIPAVCMasterObject_00c4c8b0@@PAUIUserCallback@@K@Z -> ?Create@PKRACMasterObject@@SIPAV1@PAUIUserCallback@@K@Z
+LEAFEQ_EH map line used: ?Finalize@CMasterObject_00c4c8b0@@QAE_NXZ -> ?Finalise@PKRACMasterObject@@QAE_NXZ
+LEAFEQ_EH map line used: ?LoadScriptInfo@CMasterObject_00c4c8b0@@QAEXPAUCAsyncFileReader@@KKKPAEK@Z -> ?ReadPart@PKRACMasterObject@@QAEXPAVCAudioFile@@KKKPAEK@Z
+LEAFEQ_EH map line used: ?LoadSlave@CMasterObject_00c4c8b0@@QAEXPAUCAsyncFileReader@@KKPAE@Z -> ?ReadBlocks@PKRACMasterObject@@QAEXPAVCAudioFile@@KKPAE@Z
+LEAFEQ_EH map line used: ?ReadRemote@CAsyncFileReader@@QAE_NKKPAXKPAUIUserCallback@@@Z -> ?ReadRemote@CAudioFile@@QAE_NKKPAXKPAUIUserCallback@@@Z
+LEAFEQ_EH map line used: __ehhandler$?ReadRemote@CAsyncFileReader@@QAE_NKKPAXKPAUIUserCallback@@@Z -> __ehhandler$?ReadRemote@CAudioFile@@QAE_NKKPAXKPAUIUserCallback@@@Z
+LEAFEQ_EH other functions in the objects, not compared: 1 in HEAD, 2 in new
+LEAFEQ PASS (--eh: leaf 1063 bytes, 2 tied and 0 named sections, 102 bytes, 92 relocations, 6 map lines used)
