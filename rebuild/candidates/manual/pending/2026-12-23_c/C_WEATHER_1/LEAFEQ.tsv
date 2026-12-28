@@ -1,0 +1,20 @@
+address	head_leaf	new_leaf	map_old	map_new
+0041c090	?Release@CGraphicFrameData@@QAEXXZ	?Release@CGraphicFrameData@@QAEXXZ
+00b3f5e0	?PeekMapNormal@CEngineMap@@QBE?AVC3DVector@@JJ@Z	?PeekMapNormal@CEngineMap@@QBE?AVC3DVector@@JJ@Z
+00b3fc40	?PeekInterpolatedMapNormal@CEngineMap@@QBE?AVC3DVector@@MM@Z	?PeekInterpolatedMapNormal@CEngineMap@@QBE?AVC3DVector@@MM@Z
+00b40260	?PeekHasWaterFast@CEngineMap@@QBE_NJJ@Z	?PeekHasWaterFast@CEngineMap@@QBE_NJJ@Z
+00b40670	?PeekWaterType@CEngineMap@@QBE?AW4EWaterType@@JJ@Z	?PeekWaterType@CEngineMap@@QBE?AW4EWaterType@@JJ@Z
+00b40bd0	?PeekWaterDepth@CEngineMap@@QBEMJJ@Z	?PeekWaterDepth@CEngineMap@@QBEMJJ@Z
+00b412a0	?PeekHasWater@CEngineMap@@QBE_NJJ@Z	?PeekHasWater@CEngineMap@@QBE_NJJ@Z
+00b41770	?PeekInterpolatedWaterHeight@CEngineMap@@QBEMJJJ@Z	?PeekInterpolatedWaterHeight@CEngineMap@@QBEMJJJ@Z
+00b41a80	?PeekWaterHeight@CEngineMap@@QBEMJJ@Z	?PeekWaterHeight@CEngineMap@@QBEMJJ@Z
+00b41c30	?PeekInterpolatedWaterDepth@CEngineMap@@QBEMJJJ@Z	?PeekInterpolatedWaterDepth@CEngineMap@@QBEMJJJ@Z
+00b43720	?PeekThemeId@CEngineMap@@QBEJJJJ@Z	?PeekThemeId@CEngineMap@@QBEJJJJ@Z
+00b43870	?PeekThemeBlend@CEngineMap@@QBEEJJJ@Z	?PeekThemeBlend@CEngineMap@@QBEEJJJ@Z
+00b439c0	?PeekLandscapeHeight@CEngineMap@@QBEMJJ@Z	?PeekLandscapeHeight@CEngineMap@@QBEMJJ@Z
+00b51f60	?ClipBoxToCamera@CEngineWeatherRenderer@@ABE?AW4EWeatherBoxVisible@1@ABVC3DVector@@M@Z	?ClipBoxToCamera@CEngineWeatherRenderer@@ABE?AW4EWeatherBoxVisible@1@ABVC3DVector@@M@Z
+00b52090	?ClipBoxToWeatherMaskSphere@CEngineWeatherRenderer@@ABE?AW4EWeatherBoxVisible@1@ABVC3DVector@@@Z	?ClipBoxToWeatherMaskSphere@CEngineWeatherRenderer@@ABE?AW4EWeatherBoxVisible@1@ABVC3DVector@@@Z
+00b52160	?SetCommonParticleShaderConstants@CEngineWeatherRenderer@@AAEXAAJ@Z	?SetCommonParticleShaderConstants@CEngineWeatherRenderer@@AAEXAAJ@Z
+00b52dd0	?ClipBoxToLandscape@CEngineWeatherRenderer@@ABE?AW4EWeatherBoxVisible@1@ABVC3DVector@@@Z	?ClipBoxToLandscape@CEngineWeatherRenderer@@ABE?AW4EWeatherBoxVisible@1@ABVC3DVector@@@Z
+00b54890	?RenderRain@CEngineWeatherRenderer@@AAEXABVCEngineComponentRenderParams@@@Z	?RenderRain@CEngineWeatherRenderer@@AAEXABVCEngineComponentRenderParams@@@Z
+00b54e30	?RenderSnow@CEngineWeatherRenderer@@AAEXABVCEngineComponentRenderParams@@@Z	?RenderSnow@CEngineWeatherRenderer@@AAEXABVCEngineComponentRenderParams@@@Z
