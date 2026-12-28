@@ -1,0 +1,34 @@
+#define FABLE_RETAIL_LAYERED_NAVIGATION_LINES_PASS32
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_CWIDESTRING
+#define FABLE_RETAIL_BASE_OBJECT
+#define FABLE_RETAIL_DEF_CLASS_BASE
+#define FABLE_RETAIL_CINTELLIGENTPOINTER
+#define FABLE_RETAIL_CTHING
+#define FABLE_RETAIL_CTCBASE
+#define FABLE_RETAIL_CTCINVENTORYITEM
+#define FABLE_RETAIL_CTCINVENTORYITEM_INVENTORYCATEGORY_MEMBER
+#define FABLE_RETAIL_CTCINVENTORYBASE
+#define FABLE_RETAIL_CTCINVENTORYBASE_ORIGINAL_COMPLETE_METHODS_PASS22
+#define FABLE_RETAIL_INVENTORY_ORIGINAL_ALL_ITEMS_CHAIN_PASS22
+#define FABLE_RETAIL_CCATEGORY_ITEMQUERIES
+#define FABLE_RETAIL_CCATEGORY_UPDATEITEMSTATSFORTHING
+#define FABLE_RETAIL_STLP_FIND_IF_INPUT
+#define FABLE_RETAIL_STLP_FIND_IF_CALLED_PASS23
+#define FABLE_RETAIL_STLP_BITSET_TEST_DECL
+#include "fable_string.h"
+#include "engine/CThing.h"
+#include "engine/CTCInventoryItem.h"
+#include "engine/NInventory_CTCInventoryBase.h"
+#include "engine/CCategory.h"
+#include "stlport/fable_algorithm.h"
+#ifdef _MSC_VER
+#pragma optimize("s", on)
+#endif
+void NInventory::CTCInventoryBase::UpdateItemStatsForThing(const CThing& thing)
+{
+    const CTCInventoryItem* item = 0;
+    thing.PeekTC(&item);
+    std::vector<CCategory>::iterator category = std::find_if(Categories.begin(), Categories.end(), CIsInventoryCategory(item->GetInventoryCategory()));
+    category->UpdateItemStatsForThing(thing);
+}

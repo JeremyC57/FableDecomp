@@ -336,3 +336,7 @@ Task and rules: `../README.md`. Brief of the two builders: `BRIEF_B2.md`. Sessio
 - **C_SHARED_2A**: passed, stored by C, waits for its landing.
 - **C_LASTTABLES_2** (D4), **C_GETSUBDEF_1** (D1, 53 rows), C_GETSUBDEF_2 (eight rows), C_WEAPONDATA_1, C_SHARED_3: see the builders' lines below.
 - Order after the pause: gate of C_LASTTABLES_1, build and gate of C_LASTTABLES_2, gate of C_ACTIONDTOR_1, then C_GETSUBDEF_1.
+- **C_LASTTABLES_2** (D4): built before the pause, stage c0f61c5cd688a85193faca95d69540e7fb84fab5 (base bbd2f385a9), rows 00557340 00557350 006f89f0, pk5 0 findings, used 0 / 0 new, 0 clashes, 1 HEAD pair (strong copy of 00556350 in the two thin rows, as at HEAD). In B2/in. NEXT: I read it, then C, then the full gate.
+- **C_WEAPONDATA_1** (D4): all three rows EQUAL as trial compiles. 005bf414 with STLport's real find_if text in sight (FABLE_RETAIL_STLP_FIND_IF_RANDOM_ACCESS and ..._BODY in place of ..._CALLED_PASS23), no header change, no local class. To do: compile the clean text, copy and table checks, tests, README, 6b. NEXT: STATE_D4.md, last entry.
+- **C_SHARED_3** (D4): pragma guards added after the last trial, objects not checked. NEXT: `bash d4/try3.sh > d4/try3.log 2>&1` in lanes/CD2, then the README figures; build after C_SHARED_2A's landing.
+- The unfinished work (sources, tests, lists, state files of the builders) is saved in drafts_wait/PAUSE_28DEC, in case this machine is taken away during the pause.
