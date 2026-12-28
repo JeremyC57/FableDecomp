@@ -1,0 +1,17 @@
+addr       parity           behav  name
+00713290   RELOCATION_MATCH PASS   GetText
+00717450   RELOCATION_MATCH PASS   Update
+
+WINS: 2
+  00713290 RELOCATION_MATCH NTCScriptedControl::CActionTalkBase::?GetText@CActionTalkBase@NTCScriptedControl@@IBE?AVCWideString@@XZ
+  00717450 RELOCATION_MATCH NTCScriptedControl::CActionOverheadTalkToThing::?Update@CActionOverheadTalkToThing@NTCScriptedControl@@UAEXXZ
+addr       parity           behav  name
+007132c0   RELOCATION_MATCH PASS   DisplayText
+
+WINS: 1
+  007132c0 RELOCATION_MATCH NTCScriptedControl::CActionTalkToThing::?DisplayText@CActionTalkToThing@NTCScriptedControl@@MAEXXZ
+addr       parity           behav  name
+00714f60   RELOCATION_MATCH PASS   DisplayText
+
+WINS: 1
+  00714f60 RELOCATION_MATCH NTCScriptedControl::CActionOverheadTalkToThing::?DisplayText@CActionOverheadTalkToThing@NTCScriptedControl@@MAEXXZ

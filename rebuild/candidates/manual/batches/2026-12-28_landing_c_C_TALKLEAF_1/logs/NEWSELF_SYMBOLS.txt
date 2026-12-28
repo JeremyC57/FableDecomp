@@ -1,0 +1,5 @@
+??0?$_Rb_tree_base@U?$pair@$$CBW4EOpinionAttitudeType@@M@std@@V?$allocator@U?$pair@$$CBW4EOpinionAttitudeType@@M@std@@@2@@std@@QAE@ABV?$allocator@U?$pair@$$CBW4EOpinionAttitudeType@@M@std@@@1@@Z
+?ConstructRegionExitMarkers@CTCInventoryMap@@AAEXPAVCComponent@NUISystem@@AAVCRegion@@@Z
+?GetText@CActionTalkBase@NTCScriptedControl@@IBE?AVCWideString@@XZ
+?InitialiseRegionExitMarkers@CMiniMapDisplay@@IAEXXZ
+?SetPTargetedThing@CTCTargetingPlayer@@UAEXPAVCThing@@@Z

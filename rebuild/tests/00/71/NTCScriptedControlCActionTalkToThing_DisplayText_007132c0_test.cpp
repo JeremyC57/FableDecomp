@@ -170,3 +170,18 @@ extern "C" void __cdecl UnusedActionBoundary7(){ printf("Unexpected ?SetText@CSu
 #pragma comment(linker,"/alternatename:?SetText@CSubtitleRenderer@@QAEXABVCFontBank@@ABVCWideString@@KM_N2@Z=_UnusedActionBoundary7")
 extern "C" void __cdecl UnusedActionBoundary8(){ printf("Unexpected ?ToWideString@CCharString@@QBE?AVCWideString@@XZ\n"); fflush(stdout); exit(16); }
 #pragma comment(linker,"/alternatename:?ToWideString@CCharString@@QBE?AVCWideString@@XZ=_UnusedActionBoundary8")
+// The other functions of the unit: DisplayText and Update of CActionOverheadTalkToThing. Neither runs here.
+extern "C" void __cdecl UnusedActionBoundary9(){ printf("Unexpected ?\?4CWideString@@QAEABV0@ABV0@@Z\n"); fflush(stdout); exit(16); }
+#pragma comment(linker,"/alternatename:??4CWideString@@QAEABV0@ABV0@@Z=_UnusedActionBoundary9")
+extern "C" void __cdecl UnusedActionBoundary10(){ printf("Unexpected ?GetAsCharArray@CWideString@@QBEPBGXZ\n"); fflush(stdout); exit(16); }
+#pragma comment(linker,"/alternatename:?GetAsCharArray@CWideString@@QBEPBGXZ=_UnusedActionBoundary10")
+extern "C" void __cdecl UnusedActionBoundary11(){ printf("Unexpected ?GetLength@CWideString@@QBEJXZ\n"); fflush(stdout); exit(16); }
+#pragma comment(linker,"/alternatename:?GetLength@CWideString@@QBEJXZ=_UnusedActionBoundary11")
+extern "C" void __cdecl UnusedActionBoundary12(){ printf("Unexpected ?SetAsSubString@CWideString@@QAEXPBGJ@Z\n"); fflush(stdout); exit(16); }
+#pragma comment(linker,"/alternatename:?SetAsSubString@CWideString@@QAEXPBGJ@Z=_UnusedActionBoundary12")
+extern "C" void __cdecl UnusedActionBoundary13(){ printf("Unexpected ?SetEmoteText@CTCEmoteIcon@@QAEXW4EEmotePriority@1@ABVCWideString@@MM@Z\n"); fflush(stdout); exit(16); }
+#pragma comment(linker,"/alternatename:?SetEmoteText@CTCEmoteIcon@@QAEXW4EEmotePriority@1@ABVCWideString@@MM@Z=_UnusedActionBoundary13")
+extern "C" void __cdecl UnusedActionBoundary14(){ printf("Unexpected ?\?0CWideString@@QAE@XZ\n"); fflush(stdout); exit(16); }
+#pragma comment(linker,"/alternatename:??0CWideString@@QAE@XZ=_UnusedActionBoundary14")
+extern "C" void __cdecl UnusedActionBoundary15(){ printf("Unexpected ?Update@CActionTalkBase@NTCScriptedControl@@UAEXXZ\n"); fflush(stdout); exit(16); }
+#pragma comment(linker,"/alternatename:?Update@CActionTalkBase@NTCScriptedControl@@UAEXXZ=_UnusedActionBoundary15")

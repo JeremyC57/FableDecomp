@@ -1,0 +1,5 @@
+moves 2 expected 2
+
+MOVE	004dbaaf	split_unknown	->	agree_descriptive	1	??0?$_Rb_tree_base@U?$pair@$$CBW4EOpinionAttitudeType@@M@std@@V?$allocator@U?$pair@$$CBW4EOpinionAttitudeType@@M@std@@@2@@std@@QAE@ABV?$allocator@U?$pair@$$CBW4EOpinionAttitudeType@@M@std@@@1@@Z
+MOVE	00713290	split_fixable	->	agree_pdb	1	?GetText@CActionTalkBase@NTCScriptedControl@@IBE?AVCWideString@@XZ
+addresses that gain a spelling outside EXPECTED_MOVES: 0

@@ -1,0 +1,8 @@
+??8CCharString@@QBE_NPBD@Z
+??D?$CCountedPointer@VCPlayerGui@@@@QBEAAVCPlayerGui@@XZ
+?Get@?$CTBaseSingletonNoDefaultAlloc@VCPlayerGui@@@@SIAAVCPlayerGui@@XZ
+?GetSpeechDurationSeconds@CActionTalkBase@NTCScriptedControl@@IBEMXZ
+?GetSubtitleRenderer@CPlayerGui@@QAEAAVCSubtitleRenderer@@XZ
+?IsSoundPlaying@CActionTalkBase@NTCScriptedControl@@IBE_NXZ
+?PeekCutSceneMainFont@CMainGameComponent@@QBEABVCFontBank@@XZ
+?SetAsUpdatingTimer@CSubtitleRenderer@@QAEX_N@Z

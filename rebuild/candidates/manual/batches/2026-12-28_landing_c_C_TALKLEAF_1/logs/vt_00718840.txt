@@ -1,0 +1,3 @@
+00718840.obj ??_7CScriptConversation@NTCScriptedControl@@6B@ retail 01265520 slots 2 OK notes 0
+  0 OK 00718840 ??_ECScriptConversation@NTCScriptedControl@@UAEPAXI@Z ??_G bytes EQ (30)
+GATE2 OK

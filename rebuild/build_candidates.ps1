@@ -1375,7 +1375,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00713290'
-        Module = 'CCategory'
+        Module = 'NTCScriptedControl::CActionTalkBase'
         Source = '00/71/CCategory_GetHighlightedItemCountInCategory_00713290.cpp'
         TestSource = '00/71/CCategory_GetHighlightedItemCountInCategory_00713290_test.cpp'
         PassPattern = 'CCategory_00713290_TEST PASS'
@@ -125098,7 +125098,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '004dbaaf'
-        Module = '_global'
+        Module = 'std::_Rb_tree_base'
         Source = '00/4d/global_Alloc24ByteStruct8_004dbaaf.cpp'
         TestSource = '00/4d/global_Alloc24ByteStruct8_004dbaaf_test.cpp'
         PassPattern = 'ALLOC22_004dbaaf_PASS'

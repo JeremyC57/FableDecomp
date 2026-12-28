@@ -1,0 +1,8 @@
+NOTE	rebuild/tests/00/71/CCategory_GetHighlightedItemCountInCategory_00713290_test.cpp: gains SHARED_HEADER_AVAILABLE CMainGameComponent (engine/CMainGameComponent.h)
+NOTE	rebuild/tests/00/71/CCategory_GetHighlightedItemCountInCategory_00713290_test.cpp: gains SHARED_HEADER_AVAILABLE CTCEmoteIcon (engine/CTCEmoteIcon.h)
+NOTE	rebuild/tests/00/71/CCategory_GetHighlightedItemCountInCategory_00713290_test.cpp: new local class CActionTalkBase (no shared header)
+NOTE	rebuild/tests/00/71/CCategory_GetHighlightedItemCountInCategory_00713290_test.cpp: new local class CWideString (no shared header)
+NOTE	rebuild/tests/00/71/NTCScriptedControlCActionOverheadTalkToThing_DisplayText_00714f60_test.cpp: new local class SEntry (no shared header)
+NOTE	rebuild/tests/00/71/NTCScriptedControlCActionOverheadTalkToThing_DisplayText_00714f60_test.cpp: new local class SText (no shared header)
+NOTE	rebuild/tests/00/71/NTCScriptedControlCActionOverheadTalkToThing_Update_00717450_test.cpp: new local class SEntry (no shared header)
+NOTE	rebuild/tests/00/71/NTCScriptedControlCActionOverheadTalkToThing_Update_00717450_test.cpp: new local class SText (no shared header)

@@ -15,7 +15,7 @@ public:
     virtual void OnCleanup();
 protected:
     CActionTalkBase(CThing&, bool, bool, bool);
-    CWideString GetText() const { return Messages[CurrentMessageIndex].GetText(); }
+    CWideString GetText() const;                                         // 0x00713290
     float GetSpeechDurationSeconds() const;
     bool IsSoundPlaying() const { return SoundStartedPlaying; }
     virtual void DisplayText() = 0;
