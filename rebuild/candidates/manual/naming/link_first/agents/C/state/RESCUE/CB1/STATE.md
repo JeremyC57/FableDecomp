@@ -1276,3 +1276,16 @@ strays of my wrong call at / (06:08): /rs /rp /lv /v.log /recheck.txt /CALLTARGE
 10:50 00605570 DRAFT DONE v12/gk: NO flag (for loops, UNINIT_COPY_FORCEINLINE as home 00618420, size-state GetDef specialisation): 1890 EQUAL, GetDef copy = home, used copies ok, ~CCountedPointer unused differs as at HEAD
 10:51 v12/gk: 00605570 (no flag) + 005ff190 (GetDef only) drafts equal, copies = home; kept in k/drafts_keep; README uc filled. COMPDELETE_1 rests behind C_GETSUBDEF_3 + 00605570
 10:54 main: I take C_GETSUBDEF_3; split C_GETDEFUI_1 = GetDef<CUIMiscThingsDef> 0042b312: 0041d8e7 005c770c 005ee3b3 005fb630 00605570 005ff190. READING first (claims, HANDOVER_TABLES/B2/drafts_wait/GETSUBDEF_1_HDR). Header diff to main before any build. Trials 1 at a time nice 15; NO build until C_PREDICATE_1 stored; strongdef step read to end
+11:01 C_GETDEFUI_1 drafts: six rows EQUAL (0041d8e7 005c770c 005ee3b3 005fb630 new; no flags); header CTCInventoryMap.h +1 switch RELATIVEPOSONMAP (declaration). 005ff190 15 copies: not cheap (r/R/m/i/b variants tried)
+11:05 header YES by main; tests of the four rows written with the row's object, 6 PASS; mutbytes ran
+11:11 trial read to the end: 16 CLASH = 005fb7e0 strong GetDef at HEAD (must join); 005c770c GetSubDef x2 v strong B2 rows -> try declaration only; 005ff190 name v 0060c900/0060eeb0
+11:16 C_GETDEFUI_1 rows now 0041d8e7 005c770c 005ee3b3 005fb630 005fb7e0 00605570 (005ff190 out); trial 0 clash; told main; next hdrpre, pretrial, README; NO BUILD before main's word
+11:23 gk README source done (pm/rd_gk.txt), hdr proof 91 rows 0; tests hardened; uc brought to 18 rows (005fb7e0 out), README source uc_keep adapted
+11:24 C_GETDEFUI_1 ready to build, told main; waiting for C_PREDICATE_1; meanwhile a linked test for 00605570
+11:25 BUILD C_GETDEFUI_1 started on 313b22f0cf (nice 19); gate only after C_PREDICATE_1's gate
+11:27 C_ONEFILE_3 headers read: draft form of CVertexStreamFormat.h stops 4b with 5 outside rows; opt-in form (k/onefile3_keep) 197 rows 0, same code; report to main with the build's end
+11:35 C_GETDEFUI_1 built, READY (SHIP_UNUSED_OK=1), final done; sha sent; gate waits for C_PREDICATE_1's gate and main's yes
+11:43 C_GETDEFUI_1 corrected (pragma guards, GETSUBDEF_NOINLINE out, 00605570 flag T76 for the forceinline mark), objects identical; second build started on 9160783317
+11:48 C_ONEFILE_3 draft v12/of: 12/12 equal; res group cured (/Gr + STLport size owners, new opt-in FABLE_RETAIL_STLP_BYTE_VECTOR_OWNERS_CALLED_COPY in stlport/fable_animation_byte_vector_owners.h, main not yet asked): used differing copies 0; tests from CB2's mkb.py in of/test 12/12 PASS; controls running (pm/mut_of.out)
+11:52 C_GETDEFUI_1 second stage c85f353dee READY, sent; gate waits
+11:52 sent main: c85f353d + stlport header question for ONEFILE_3

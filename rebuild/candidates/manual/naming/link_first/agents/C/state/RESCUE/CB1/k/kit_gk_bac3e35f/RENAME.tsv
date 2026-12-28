@@ -1,0 +1,2 @@
+old	new	address	note
+?resize@?$vector@K@@QAEXKABK@Z	?resize@?$vector@JV?$allocator@J@std@@@std@@QAEXIABJ@Z	005c770c	the call / reference to 0x004428F0 (respell_batch)

@@ -1198,3 +1198,28 @@ NEW TASK from main: PLAN (no build) for the 148 used NODUP copies: table agents/
 - 10:53:15: cin2.py: real CDragonGate::Alloc (landed row 00cdf430) + ~CIsThingAlive body cures GA=45; left: 3-term ??_G 75, Main copies
 - 10:53:43: cin3.py: DragonGate+BanditWalker+CinemaMan with one ctor specialised: ??_G all right; left copy ctor 3-term 52 (85) and BanditWalker Main 758 (727)
 - 10:54:10: cin4.py DBC_s23456 (ctors 2..6 specialised inline): the three rows EQUAL and every copy right except CBanditWalker::Main 758 (727); next COpinionMan neighbour to get ~CIsThingAlive compiled first
+- 10:55:12: cin7.py: Crate1 added (its Main EQUAL), BanditWalker Main still 758; C_MOVIE_4 landing commit 3b4cbf5071
+- 10:55:53: cin8.py: compile order = source order of Main bodies; retail's first caller of ~CIsThingAlive is 0x00E20600 (escort trader file); composing its landed text with Bandit+Cinema
+- 10:56:41: cin9.py ETAB (landed text of 0x00E1ED50 + CBanditWalker, generic bodies): 0 differing copies, but the rows' copy ctors not yet in the object; adding their callers (cin10.py)
+- 10:57:08: cin10: explicit instantiations of callers spoil it; ETABC_cl with specialised ctors: everything right (Clones too) except CCinemaMan::Main 3637; checking why
+- 10:57:52: cin11.py g_spec / g_spec_ncl: ZERO WRONG COPIES (homes.py), all real functions (00e1ed50 text + Bandit + Cinema), lever = 5 inline ctor specialisations; now testing generic ctor with CBanditWalker before CCinemaMan in the header (retail order)
+- 10:58:23: cin12.py h_gen / h_gen_nd2: ZERO WRONG COPIES with GENERIC bodies, only real functions, one header change: CBanditWalker (jonathan_test_scripts.hpp 767-785) before CCinemaMan (845-893) in CPersonalScript_EmptyScript.h. Next: short form (include the file of 00e1ed50), strong defs, tables, report
+- 10:59:37: sent main the zero-copy form + 5-row list (00ef5ff0 unit, 00ef5840 00ef6f40 00ef6fe0 00ef7060 thin; header order). Preparing e/, tests, README; NO build before main's yes
+- 11:00:31: unit.py wrote e/ (5 rows) + inc header; trial t2, copychk 380 equal 0 different; now tests
+- 11:01:16: main: YES to the 5 rows + header order, BUILD NOW; FILLINSERT run stopped by id (nothing of it counts); points 1-8 in main's message (header ONLY the move, Unit note, Fidelity marks, selection at HEAD, 27 homeless copies in README, tests, no DIFFCOPY files)
+- 11:05:55: tests 3 rewritten (real operator(), Clone), HEAD tests of 5ff0/5840 pass; controls 72/72; DIFFCOPY files moved out of extra; chain started (chain_pr2.sh)
+- 11:08:34: hdreqd STOP: 7 readers' TEXT changes (objects identical, hdrsame.py 20/20); asked main to let 00ef0090 00ef1b70 00ef1f90 00ef4320 00ef4b40 00ef5cb0 00ef87d0 join without edit; chain trial with 12 rows; NO build before main's word
+- 11:09:10: main: YES 12 rows (7 without edit, claims written), merge head 4153fb50f1+ (UNDEADFELLOW landed 3029e070f3), README notes (7 rows why; HEAD's differing copies as open work via uc_count.py; 2 controls = crashes). BUILD NOW
+- 11:22:39: stopped chain_pr3 by ids (nothing counts); HEAD text of the 7 rows in e/, try1.py stops on a missing source; wt_cb2_h at 4aacf67188; chain_pr4.sh started
+- 11:24:27: 00ef3f00 = eighth unedited reader (main YES, claimed), 13 rows; chain_pr5.sh
+- 11:27:55: chain_pr5: all clean but sd7 4 clashes = HEAD debt (DOUBLE_DEFS: Alloc 1b70 v 1c10/1c30, 1f90 v 2030/2050); asked main (a) allow by name (b) four rows join as thin rows; trying b; sd7ev = proof with OWNERS only
+- 11:28:25: main chose (b): 1c10 1c30 thin of 1b70, 2030 2050 thin of 1f90, 17 rows claimed; fallback after 10 min = sd7.sh with builder's layout (OWNERS), quote lines
+- 11:29:27: 17 rows (1c10 1c30 2030 2050 thin; GetParentScript in class under the factory switches): trial 17/17 EQUAL; HOME_CHANGE.tsv 2 lines (A's MAY line asked by main, gate needs it); chain_pr6.sh
+- 11:34:01: tests of the 4 thin rows written (b/, mkb4.py), 5840/5ff0 tests lose their own GetParentScript line, 17 PASS; A's MAY lines are in 9e521a3b7b, head 03632d4808; chain_pr7 -> GO at once, no further word needed
+- 11:35:25: CHAIN_DONE (sd7 0), controls 24/24; GO queued
+- 11:43:02: PRE6 OK 11:42:51, LNK2005 lines 5 -> 0; shaseq started (shaseq_pr1.sh)
+- 11:43:28: stage sha 96db4e1cfc666ba69fc1cc9f3826e1aa20e542ec, 19 files; README draft from rd.py
+- 11:45:34: SHASEQ_DONE clean, main ACCEPTED 96db4e1cfc; README final, gate started
+- 11:52:18: C_PREDICATE_1 GATES PASS 165 s on 7ebcd26961
+- 11:52:47: C_PREDICATE_1 gated 7ebcd26961, README final, sent to main; C_FILLINSERT_1 shaseq in full again (shaseq_fi5.sh, nice 19)
+- 11:53:56: C_PREDICATE_1 stored, front of A's queue. FILLINSERT shaseq_fi5 runs. Follow-up 87d0: m7.py unit+TRetVoid+plain /O2 = all copies right, own 951 (1003), 2 differences left (~And2 expanded, CScriptThing copy ctor expanded)

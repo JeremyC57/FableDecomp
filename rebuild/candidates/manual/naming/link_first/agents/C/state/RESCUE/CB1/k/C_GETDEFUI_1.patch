@@ -1,0 +1,2550 @@
+diff --git a/rebuild/include/engine/CTCInventoryMap.h b/rebuild/include/engine/CTCInventoryMap.h
+index 8417dfbcbc..33bfa6744d 100644
+--- a/rebuild/include/engine/CTCInventoryMap.h
++++ b/rebuild/include/engine/CTCInventoryMap.h
+@@ -301,6 +301,13 @@ protected:
+ private:
+  void ConstructRegionExitMarkers(NUISystem::CComponent*,CRegion&);
+ #endif
++#ifdef FABLE_RETAIL_CTCINVENTORYMAP_RELATIVEPOSONMAP
++ // Opt-in (row 0x005FB630): Ego_r.pdb, FableWin.pdb and Ego_d.pdb ?GetRelativePosOnMap@CTCInventoryMap@@IBEXPAVCComponent@NUISystem@@ABVC3DVector@@AAVC2DVector@@@Z
++ // (protected const, out of line at 0x005FB630). Declaration only, no layout change. Needs FABLE_RETAIL_CTCINVENTORYMAP_REGIONDESCRIPTION.
++protected:
++ void GetRelativePosOnMap(NUISystem::CComponent* component,const C3DVector& position,C2DVector& relative)const;
++private:
++#endif
+ #ifdef FABLE_RETAIL_CTCINVENTORYMAP_REGIONDESCRIPTION_ALL
+  // Nested opt-in (chunk 2025, rows 0x00605570 / 0x00600B60): Ego_r.pdb + FableWin.pdb (both name sets)
+  // ?ConstructRegionDescription@CTCInventoryMap@@IAEXPAVCComponent@NUISystem@@AAVCRegion@@_N@Z (protected, `ret 0Ch`, 0x00605570),
+diff --git a/rebuild/src/compiled/00/41/NUISystemCManager_GetMiscThingsDef_0041d8e7.cpp b/rebuild/src/compiled/00/41/NUISystemCManager_GetMiscThingsDef_0041d8e7.cpp
+index 284bd06bd4..b8fd018db6 100644
+--- a/rebuild/src/compiled/00/41/NUISystemCManager_GetMiscThingsDef_0041d8e7.cpp
++++ b/rebuild/src/compiled/00/41/NUISystemCManager_GetMiscThingsDef_0041d8e7.cpp
+@@ -1,82 +1,45 @@
+-// NUISystem::CManager::GetMiscThingsDef() -- retrieve UI definition through supplied or global manager.
++// NUISystem::CManager::GetMiscThingsDef() -- the UI_MISC_THINGS_DEF definition from the manager's own definition manager, else from the game's.
+ // Leaf: ?GetMiscThingsDef@CManager@NUISystem@@UAE?AV?$CDefPointer@VCUIMiscThingsDef@NUISystem@@@@XZ
+-// Retail0041d8e7 length163. String ctor99EBF0/dtor99EAE0; class-array index9AD390; global44C6B0.
+-// Refcount base native destructor slot0/Delete const slot1; template erases pointee to this base.
+-// B_STRONG_20 (2026-12-22): the unused row-local body of GetDef<NUISystem::CUIIconsDef> (home 0x0042B374) is gone. The GetDef<NUISystem::CUIMiscThingsDef> body (home 0x0042B312) stays, as in 0x005C770C, 0x005EE3B3, 0x005FB630 and 0x005FB7E0.
++// Name: Ego_r.pdb, FableWin.pdb and Ego_d.pdb (public virtual).
++// Retail 0x0041D8E7, 163 bytes; slot 42 of NUISystem::CManager's class table 0x01230134.
++// Callees: CCharString(const char*, long) 0x0099EBF0 / ~CCharString 0x0099EAE0, CDefinitionManager::GetGlobalIndexFromClassIndex
++//   0x009AD390, CGameDefinitionManager::Get 0x0044C6B0, CDefinitionManager::GetDef<NUISystem::CUIMiscThingsDef> 0x0042B312 (called at
++//   0x0041D929 and 0x0041D965).
++// Layout: m_pDefinitionManager +0x64 (read at 0x0041D8F3).
++#if defined(_MSC_VER)
+ #pragma optimize("s", on)
+ #pragma optimize("y", off)
+-#define CManager CManagerDonor
+-#include "engine/CManager.h"
+-#undef CManager
+-#define CDefinitionManager CDefinitionManagerDonor
+-#include "engine/CDefinitionManager.h"
+-#undef CDefinitionManager
+-#define CIVCountedPointeeBase CIVCountedPointeeBaseDonor
+-#include "engine/CIVCountedPointeeBase.h"
+-#undef CIVCountedPointeeBase
+-#define CCharString CCharStringDonor
+-#include "fable_string.h"
+-#undef CCharString
+-class CCharString { public: CCharStringData* Data; CCharString(const char*,long); CCharString(const CCharString&); ~CCharString(); };
+-class CIVCountedPointeeBase { public:
+- virtual ~CIVCountedPointeeBase();
+- virtual void Delete() const;
+- unsigned long IVRefCount;
+- void AddReference(){++IVRefCount;}
+- void DecRef(){--IVRefCount;}
+- void RemoveReference(){DecRef();if(GetRefCount()==0)Delete();}
+- long GetRefCount()const{return IVRefCount;}
+-};
+-template<class T> class CDefPointer { public:
+- CIVCountedPointeeBase* PObject;
+- CDefPointer():PObject(0){}
+- CDefPointer(const CDefPointer& p):PObject(p.PObject){if(PObject)PObject->AddReference();}
+- template<class U> CDefPointer(const CDefPointer<U>& p):PObject(p.PObject){if(PObject)PObject->AddReference();} // Ego_r.pdb ??$?0$$CBV...@?$CDefPointer@V...@@QAE@ABV?$CDefPointer@$$CBV...@@@Z
+- ~CDefPointer(){if(PObject)PObject->RemoveReference();}
+- CDefPointer& operator=(const CDefPointer& p){if(PObject!=p.PObject){if(PObject){PObject->RemoveReference();PObject=0;}PObject=p.PObject;if(PObject)PObject->AddReference();}return *this;}
+-};
+-class CDefClassBase;
+-namespace NUISystem { class CUIMiscThingsDef; class CUIIconsDef; }
+-class CDefinitionManager { public:
+- CDefPointer<const CDefClassBase> GetPDefFromGlobalIndex(long) const; //009ad9e0
+- long GetGlobalIndexFromClassIndex(const CCharString&,long)const; //009ad390
+- template<class T> bool GetDef(long,CDefPointer<const T>*) const; //0042b312 GetDef<NUISystem::CUIMiscThingsDef>, 0042b374 GetDef<NUISystem::CUIIconsDef> (Ego_r.pdb member template)
+-};
+-class CGameDefinitionManager : public CDefinitionManager { public: static CGameDefinitionManager& __fastcall Get(); };   // 0x0044C6B0 ?Get@CGameDefinitionManager@@SIAAV1@XZ
+-#pragma auto_inline(off)
+-template<> bool CDefinitionManager::GetDef<NUISystem::CUIMiscThingsDef>(long index,CDefPointer<const NUISystem::CUIMiscThingsDef>* out) const{
+- if(index>0){ CDefPointer<const CDefClassBase> value=GetPDefFromGlobalIndex(index); if(value.PObject){
+-  if(out->PObject!=value.PObject){if(out->PObject){out->PObject->RemoveReference();out->PObject=0;}out->PObject=value.PObject;if(out->PObject)out->PObject->AddReference();}return true;
+- }}return false;
+-}
+-#pragma auto_inline(on)
+-namespace NUISystem {
+-class CManager { public:
+- // Explicit native member projection: PDB donor+88 is retail+64 (0041d8f3).
+- // Header preserved above; preceding UI state is opaque, no fabricated vtable slots.
+- // agentNF16: GetMiscThingsDef / GetIconsDef are virtual (NUISystem::CManager vtable 0x01230134 slots 42 / 43 = 0x0041D8E7 /
+- // 0x0041D98A, rebuild/manifest/rtti-vtables.tsv; Ego_r + FableWin ?GetMiscThingsDef@CManager@NUISystem@@UAE...), so the vptr
+- // takes the first dword of the opaque UI state.
+- unsigned char NativeUIState[0x64-4];
+- CDefinitionManager* m_pDefinitionManager;
+- virtual CDefPointer<CUIMiscThingsDef> GetMiscThingsDef();
+- virtual CDefPointer<CUIIconsDef> GetIconsDef();
+-};
+-}
+-#ifdef _MSC_VER
+-FABLE_STATIC_ASSERT(offsetof(NUISystem::CManager,m_pDefinitionManager)==0x64);
+-FABLE_STATIC_ASSERT(offsetof(CIVCountedPointeeBase,IVRefCount)==4);
+-FABLE_STATIC_ASSERT(sizeof(CDefPointer<NUISystem::CUIIconsDef>)==4);
+-FABLE_STATIC_ASSERT(sizeof(CIVCountedPointeeBase)==sizeof(CIVCountedPointeeBaseDonor));
+ #endif
+-CDefPointer<NUISystem::CUIMiscThingsDef> NUISystem::CManager::GetMiscThingsDef(){
+- CDefPointer<const CUIMiscThingsDef> result;   // the GetDef<T> out slot is CDefPointer<const T>; returned through the converting copy
+- if(m_pDefinitionManager){
+-   long index; { CCharString name("UI_MISC_THINGS_DEF",-1); index=m_pDefinitionManager->GetGlobalIndexFromClassIndex(name,1); }
+-   m_pDefinitionManager->GetDef(index,&result);
+- } else {
+-   long index; { CCharString name("UI_MISC_THINGS_DEF",-1); index=::CGameDefinitionManager::Get().GetGlobalIndexFromClassIndex(name,1); }
+-   ::CGameDefinitionManager::Get().GetDef(index,&result);
+- }
+- return result;
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CWIDESTRING
++#define FABLE_RETAIL_CCLASS
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_CDEFSTRINGTABLE
++#define FABLE_RETAIL_CRESOURCELIST
++#define FABLE_RETAIL_CDEFINITIONMANAGER
++#define FABLE_RETAIL_CDEFINITIONMANAGER_GETDEF_GLOBAL_BODY
++#define FABLE_RETAIL_CDEFPOINTER_SETDYNAMICCAST_REREAD
++#define FABLE_RETAIL_CGAMEDEFINITIONMANAGER
++#define FABLE_RETAIL_CMANAGER
++#define FABLE_RETAIL_C2DVECTOR
++#define FABLE_RETAIL_STLP_LIST
++#define FABLE_RETAIL_STLP_MAP
++#include "fable_string.h"
++#include "engine/CDefPointer.h"
++#include "engine/CDefClassBase.h"
++#include "engine/CDefinitionManager.h"
++#include "engine/CGameDefinitionManager.h"
++#include "engine/NUISystem_CManager.h"
++
++CDefPointer<NUISystem::CUIMiscThingsDef> NUISystem::CManager::GetMiscThingsDef()
++{
++    CDefPointer<const CUIMiscThingsDef> misc;
++    if (m_pDefinitionManager) {
++        long index = m_pDefinitionManager->GetGlobalIndexFromClassIndex("UI_MISC_THINGS_DEF", 1);
++        m_pDefinitionManager->GetDef(index, &misc);
++    } else {
++        long index = CGameDefinitionManager::Get().GetGlobalIndexFromClassIndex("UI_MISC_THINGS_DEF", 1);
++        CGameDefinitionManager::Get().GetDef(index, &misc);
++    }
++    return misc;
+ }
+diff --git a/rebuild/src/compiled/00/5c/CTCInventoryWeapons_ConstructWeaponDescriptionWeight_005c770c.cpp b/rebuild/src/compiled/00/5c/CTCInventoryWeapons_ConstructWeaponDescriptionWeight_005c770c.cpp
+index 1891a030a0..bc8252bb26 100644
+--- a/rebuild/src/compiled/00/5c/CTCInventoryWeapons_ConstructWeaponDescriptionWeight_005c770c.cpp
++++ b/rebuild/src/compiled/00/5c/CTCInventoryWeapons_ConstructWeaponDescriptionWeight_005c770c.cpp
+@@ -1,204 +1,123 @@
+-// CTCInventoryWeapons::ConstructWeaponDescriptionWeight(CWideString& description, long defIndex, float damage) const -- appends the weapon-weight line (and heavy/light for melee weapons) to the item description
+-// Leaf: ConstructWeaponDescriptionWeight
+-// Naming wave 18: the global stand-in g_pMainGameComponent (0x013B86A0) is the protected static CMainGameComponent::PMainGameComponent, read through the
+-//   inline static accessor Get() as retail code outside the class does (name-only: the bytes are unchanged).
+-// Retail: Fable.exe (TLC, VC7.1) @ 0x005C770C, 519 bytes, `ret 0Ch`. Frame-pointer size TU: optimize("s", on).
+-//   Ego_r.pdb ?ConstructWeaponDescriptionWeight@CTCInventoryWeapons@@QBEXAAVCWideString@@JM@Z (the float is unused).
+-// Callees: RefreshActiveWeaponData 0x005C30D3, CGameDefinitionManager::Get 0x0044C6B0 / GetDefGlobalIndexFromName 0x009AD390 /
+-//   GetDef<NUISystem::CUIMiscThingsDef> const 0x0042B312, CTCBase::GetDefinitionManager const 0x006869D0, GetPDefFromGlobalIndex
+-//   const 0x009AD9E0, CDefClassBase::GetSubDef<CWeaponDef> 0x0042B1A6 / GetSubDef<CObjectAugmentationsDef> 0x0042AF9E, vector<unsigned
+-//   long>::resize 0x004428F0, free 0x00BFEA14, CTCWeapon::IsMeleeWeaponClass 0x005DA510, CDataBank::GetTextBySymbol 0x009C95E0, operator+ 0x0099BE70,
+-//   CWideString::operator+= 0x0099B8D0 / ~ 0x0099B510, CCharString 0x0099EBF0 / ~ 0x0099EAE0.
+-// Shape: GetDef / GetSubDef get same-TU noinline stand-ins (they only write the out slot), so the out slots are register-promoted
+-//   and their frame words reused (the augmentation pointer and the resize zero share the dead defIndex slot). The augmentation
+-//   copy is the landed CItem::AddItem 0x005BEC92 loop, written as a guarded do-while with the destination size read once (retail
+-//   keeps it in the dead argument slot); the resize count goes through a raw-pointer local so the zero temp is stored last.
+-// Layout: the local per-item data is 0x24 bytes (vector + three longs + bool + index -1 + one word the inline ctor leaves unset);
+-//   misc things def +0x3C weight-units string; weapon def class +0x2C; augmentation def slot count +0x28, slot values +0x40.
+-#include "fable_compiler.h"
+-// NF419 (2026-11-25): no `#pragma optimize("y", off)`: the leaf is byte- and relocation-identical without it (size mode keeps
+-//   its frame); it only framed end-of-TU template and compiler-generated copies (each copy checked in the T3 nf416 audit).
++// CTCInventoryWeapons::ConstructWeaponDescriptionWeight(CWideString& text, long itemDefIndex, float damage) const -- appends the weight line of a melee weapon (and "heavy" or "light") to the description of the item
++// Leaf: ?ConstructWeaponDescriptionWeight@CTCInventoryWeapons@@QBEXAAVCWideString@@JM@Z
++// Name: Ego_r.pdb, FableWin.pdb and Ego_d.pdb.
++// Retail 0x005C770C, 519 bytes, `ret 0Ch`. Frame-pointer size TU: optimize("s", on). `damage` is not used.
++// Callees: RefreshActiveWeaponData 0x005C30D3, CGameDefinitionManager::Get 0x0044C6B0, CDefinitionManager::GetGlobalIndexFromClassIndex
++//   0x009AD390, GetDef<NUISystem::CUIMiscThingsDef> 0x0042B312 (called at 0x005C7758), CTCBase::GetDefinitionManager 0x006869D0,
++//   GetPDefFromGlobalIndex 0x009AD9E0, CDefClassBase::GetSubDef<CWeaponDef> 0x0042B1A6 / <CObjectAugmentationsDef> 0x0042AF9E,
++//   vector<long>::resize 0x004428F0, CTCWeapon::IsMeleeWeaponClass 0x005DA510, CDataBank::GetTextBySymbol 0x009C95E0, operator+
++//   0x0099BE70, CWideString::operator+= 0x0099B8D0 / ~CWideString 0x0099B510, CCharString 0x0099EBF0 / ~CCharString 0x0099EAE0,
++//   free 0x00BFEA14.
++// Shape: the first part is that of its neighbours 0x005C71AA and 0x005C7452. The augmentation copy is written as a guarded do-while with the size of
++//   the destination read once (Fable.exe keeps it in the dead argument slot, 0x005C77D9), because vector<long>::_M_fill_insert is only declared here.
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CWIDESTRING
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_CTCBASE
++#define FABLE_RETAIL_CTHING
++#define FABLE_RETAIL_CTHING_GETTC_EXPANDED
++#define FABLE_RETAIL_STLP_BITSET_TEST_DECL
++#define FABLE_RETAIL_STLP_VECTOR_RESIZE_OUTOFLINE
++#define FABLE_RETAIL_CTCINVENTORYBASE
++#define FABLE_RETAIL_CTCINVENTORYBASE_SELECTEDOWNED
++#define FABLE_RETAIL_CTCINVENTORYBASE_PERITEMDATA
++#define FABLE_RETAIL_CTCINVENTORYBASE_PERITEMDATA_CTOR
++#define FABLE_RETAIL_CTCINVENTORYWEAPONS_METHODS
++#define FABLE_RETAIL_CDEFSTRINGTABLE
++#define FABLE_RETAIL_CRESOURCELIST
++#define FABLE_RETAIL_CDEFINITIONMANAGER
++#define FABLE_RETAIL_CDEFINITIONMANAGER_GETDEF_GLOBAL_BODY
++#define FABLE_RETAIL_CDEFINITIONMANAGER_GETDEF_CUIMISCTHINGSDEF_SIZE_BODY
++#define FABLE_RETAIL_CDEFPOINTER_SETDYNAMICCAST_REREAD
++#define FABLE_RETAIL_CDEFCLASSBASE_GETSUBDEF_BODY
++#define FABLE_RETAIL_CGAMEDEFINITIONMANAGER
++#define FABLE_RETAIL_CMAINGAMECOMPONENT
++#define FABLE_RETAIL_CMAINGAMECOMPONENT_TEXTBANK
++#define FABLE_RETAIL_CINTELLIGENTPOINTER
++#define FABLE_RETAIL_CDEFPOINTER_CDEFCLASSBASE_RELEASE_SIZE_BODY
++#define FABLE_RETAIL_CTCWEAPON
++#define FABLE_RETAIL_CTCWEAPON_DAMAGE
++#include "fable_string.h"
++#include "engine/CDefPointer.h"
++#include "engine/CDefClassBase.h"
++#include "engine/CDefinitionManager.h"   // the size body of GetDef<CUIMiscThingsDef> ends with the default optimize state
++#include "engine/CGameDefinitionManager.h"
++#if defined(_MSC_VER)
+ #pragma optimize("s", on)
+-extern "C" void __cdecl free(void* p);                 // 0x00BFEA14
+-class CCharString { public:
+-    void* PStringData;
+-    CCharString(const char* text, long length = -1);   // 0x0099EBF0
+-    ~CCharString();                                     // 0x0099EAE0
+-};
+-class CWideString { public:
+-    void* PStringData;
+-    const CWideString& operator+=(const CWideString& other);  // 0x0099B8D0
+-    ~CWideString();                                     // 0x0099B510
+-};
+-CWideString __fastcall operator+(const CWideString& a, const CWideString& b);   // 0x0099BE70
+-namespace NGameText {
+-class CDataBank { public: const CWideString GetTextBySymbol(const CCharString& symbol) const; };
+-}
+-using NGameText::CDataBank;   // 0x009C95E0
+-class CMainGameComponent {
+-protected:
+-    static CMainGameComponent* PMainGameComponent;      // 0x013B86A0 ?PMainGameComponent@CMainGameComponent@@1PAV1@A (protected static; ESTABLISHED_SPELLINGS)
+-public:
+-    static CMainGameComponent* __fastcall Get() { return PMainGameComponent; }   // Ego_r / FableWin ?Get@CMainGameComponent@@SIPAV1@XZ (inline)
+-private: public: unsigned char _pad[0x14]; CDataBank* TextBank; };   // +0x14
+-template <class T> struct vector {
+-    T* _M_start;
+-    T* _M_finish;
+-    T* _M_end_of_storage;
+-    vector() : _M_start(0), _M_finish(0), _M_end_of_storage(0) {}
+-    ~vector() { if (_M_start) free(_M_start); }
+-    unsigned long size() const { return _M_finish - _M_start; }
+-    T& operator[](unsigned long i) { return _M_start[i]; }
+-    const T& operator[](unsigned long i) const { return _M_start[i]; }
+-    void resize(unsigned long count, const T& value);   // 0x004428F0
+-};
+-struct CDefBase {
+-    virtual void v00();
+-    virtual void Destroy();
+-    long m_refCount;
+-};
+-template <class T> class CDefPointer { public:
+-    CDefBase* Object;                                   // the pointee as its non-const base (engine/CDefPointer.h)
+-    CDefPointer() : Object(0) { }
+-    FABLE_FORCEINLINE ~CDefPointer() { if (Object) { if (--Object->m_refCount == 0) Object->Destroy(); } }
+-    T* operator->() const { return static_cast<T*>(Object); }
+-    CDefBase* Detach() { CDefBase* p = Object; Object = 0; return p; }
+-};
+-class CDefClassBase;
+-template <> class CDefPointer<const CDefClassBase> { public:   // the manager's by-value def reference (released and cleared by its destructor)
+-    CDefBase* Object;
+-    FABLE_FORCEINLINE ~CDefPointer()
+-    {
+-        if (Object) {
+-            CDefBase* p = Object;
+-            --p->m_refCount;
+-            if (p->m_refCount == 0)
+-                p->Destroy();
+-            Object = 0;
+-        }
+-    }
+-};
+-class CDefClassBase : public CDefBase { public:
+-    template <class T> bool GetSubDef(CDefPointer<const T>* out) const;   // GetSubDef<CWeaponDef> 0x0042B1A6 / <CObjectAugmentationsDef> 0x0042AF9E (Ego_r / FableWin templates)
+-};
+-namespace NUISystem {
+-class CUIMiscThingsDef : public CDefClassBase { public:
+-    unsigned char _pad08[0x3c - 0x08];
+-    CWideString WeightUnits;                            // +0x3c
+-};
+-}
+-class CWeaponDef : public CDefClassBase { public:
+-    unsigned char _pad08[0x2c - 0x08];
+-    long Class;                                         // +0x2c EWeaponClass
+-};
+-class CObjectAugmentationsDef : public CDefClassBase { public:   // Ego_r.pdb layout, retail STLport 12-byte map
+-    unsigned char _pad08[0x28 - 0x08];
+-    long NumberOfSlots;                                 // +0x28
+-    unsigned char _pad2c[0x40 - 0x2c];
+-    vector<unsigned long> InitialAugmentations;         // +0x40 (PDB +0x44)
+-};
+-void* FindDef_a();
+-void* FindDef_b();
+-void* FindDef_c();
+-#pragma auto_inline(off)
+-template <> __declspec(noinline) bool CDefClassBase::GetSubDef<CWeaponDef>(CDefPointer<const CWeaponDef>* out) const
+-{
+-    void* def = FindDef_a();
+-    if (!def)
+-        return false;
+-    out->Object = (CDefBase*)def;
+-    return true;
+-}
+-template <> __declspec(noinline) bool CDefClassBase::GetSubDef<CObjectAugmentationsDef>(CDefPointer<const CObjectAugmentationsDef>* out) const
++#endif
++#include "engine/ETCInterfaceType.h"
++#include "engine/CThing.h"
++#include "engine/CTCInventoryWeapons.h"
++#include "engine/CMainGameComponent.h"
++#include "engine/NGameText_CDataBank.h"
++#include "engine/NUISystem_CUIMiscThingsDef.h"
++#include "engine/CWeaponDef.h"
++#include "engine/CObjectAugmentationsDef.h"
++#include "engine/CTCWeapon.h"
++
++// Fidelity: scaffolding, not retail. Fable.exe kept the size-compiled copies of these two lookups (homes 0x0042B1A6 and 0x0042AF9E, frame pointer) beside the
++// /O2 copies of vector<long>; an explicit specialisation takes the optimize state at its place. The body is the template's of engine/CDefinitionManager.h.
++// Both are strong definitions as before: seven other rows define the lookup of CWeaponDef strongly too, and all of them have to turn to inline copies together.
++#if defined(_MSC_VER)
++#pragma optimize("y", off)
++#pragma optimize("s", on)
++#endif
++template<> bool CDefClassBase::GetSubDef<CWeaponDef>(CDefPointer<const CWeaponDef>* out) const
+ {
+-    void* def = FindDef_b();
+-    if (!def)
+-        return false;
+-    out->Object = (CDefBase*)def;
+-    return true;
++    const CSubDefInfo* info = GetPSubDefInfo(CWeaponDef::StatGetTypeName());
++    if (info) {
++        CDefPointer<const CDefClassBase> def = PDefManager->GetPDefFromGlobalIndex(info->DefIndex);
++        out->SetDynamicCast(def);
++        return true;
++    }
++    return false;
+ }
+-#pragma auto_inline(on)
+-class CDefinitionManager {
+-public:
+-    long GetGlobalIndexFromClassIndex(CCharString const&a0, long a1) const;   // 0x009AD390 (Ego_r.pdb ?GetGlobalIndexFromClassIndex@CDefinitionManager@@QBEJABVCCharString@@J@Z)
+-    CDefPointer<const CDefClassBase> GetPDefFromGlobalIndex(long index) const;   // 0x009AD9E0 (Ego_r.pdb QBE)
+-    template <class T> bool GetDef(long index, CDefPointer<const T>* out) const;   // 0x0042B312 GetDef<NUISystem::CUIMiscThingsDef> (FableWin template)
+-};
+-#pragma auto_inline(off)
+-template <> __declspec(noinline) bool CDefinitionManager::GetDef<NUISystem::CUIMiscThingsDef>(long index, CDefPointer<const NUISystem::CUIMiscThingsDef>* out) const
++template<> bool CDefClassBase::GetSubDef<CObjectAugmentationsDef>(CDefPointer<const CObjectAugmentationsDef>* out) const
+ {
+-    void* def = FindDef_c();
+-    if (!def)
+-        return false;
+-    out->Object = (CDefBase*)def;
+-    return true;
++    const CSubDefInfo* info = GetPSubDefInfo(CObjectAugmentationsDef::StatGetTypeName());
++    if (info) {
++        CDefPointer<const CDefClassBase> def = PDefManager->GetPDefFromGlobalIndex(info->DefIndex);
++        out->SetDynamicCast(def);
++        return true;
++    }
++    return false;
+ }
+-#pragma auto_inline(on)
+-class CGameDefinitionManager : public CDefinitionManager { public:   // RTTI CGameDefinitionManager : CDefinitionManager
+-    static CGameDefinitionManager& __fastcall Get();   // 0x0044C6B0
+-};
+-enum EWeaponClass { };
+-class CTCWeapon { public:
+-    static bool __fastcall IsMeleeWeaponClass(EWeaponClass weaponClass);   // 0x005DA510 (Ego_r.pdb SI)
+-};
+-struct CPerItemData {
+-    vector<unsigned long> SlotValues;                   // +0x00
+-    long A, B, C;                                       // +0x0C
+-    bool Flag;                                          // +0x18
+-    long Index;                                         // +0x1C
+-    long Extra;                                         // +0x20 (not set by the inline ctor)
+-    CPerItemData() : A(0), B(0), C(0), Flag(true), Index(-1) {}
+-};
+-class CTCBase { public:                                 // the component base (members this row reads)
+-    virtual ~CTCBase();
+-protected:
+-    const CGameDefinitionManager& GetDefinitionManager() const;   // 0x006869D0 (Ego_r.pdb / FableWin.pdb IBE)
+-};
+-class CTCInventoryWeapons : public CTCBase { public:
+-    void RefreshActiveWeaponData() const;               // 0x005C30D3
+-    void ConstructWeaponDescriptionWeight(CWideString& description, long defIndex, float damage) const;
+-};
+-void CTCInventoryWeapons::ConstructWeaponDescriptionWeight(CWideString& description, long defIndex, float damage) const
++void CTCInventoryWeapons::ConstructWeaponDescriptionWeight(CWideString& text, long itemDefIndex, float damage) const
+ {
+     RefreshActiveWeaponData();
+-    CDefPointer<const NUISystem::CUIMiscThingsDef> misc;
+-    long miscIndex = CGameDefinitionManager::Get().GetGlobalIndexFromClassIndex("UI_MISC_THINGS_DEF", true);
+-    CGameDefinitionManager::Get().GetDef(miscIndex, &misc);
+-    CDefPointer<const CDefClassBase> def = GetDefinitionManager().GetPDefFromGlobalIndex(defIndex);
+-    CWeaponDef* weaponDef;
+-    {
+-        CDefPointer<const CWeaponDef> weapon;
+-        ((CDefClassBase*)def.Object)->GetSubDef(&weapon);
+-        weaponDef = static_cast<CWeaponDef*>(weapon.Detach());
+-    }
++    CDefPointer<const NUISystem::CUIMiscThingsDef> miscDef;
++    long miscIndex = CGameDefinitionManager::Get().GetGlobalIndexFromClassIndex("UI_MISC_THINGS_DEF", 1);
++    CGameDefinitionManager::Get().GetDef(miscIndex, &miscDef);
++    CDefPointer<const CDefClassBase> def = GetDefinitionManager().GetPDefFromGlobalIndex(itemDefIndex);
++    CDefPointer<const CWeaponDef> weaponDef;
++    def->GetSubDef(&weaponDef);
++    NInventory::CPerItemData data;
+     {
+-        CPerItemData data;
+-        {
+-            CDefPointer<const CObjectAugmentationsDef> augmentation;
+-            if (((CDefClassBase*)def.Object)->GetSubDef(&augmentation)) {
+-                CObjectAugmentationsDef* a = static_cast<CObjectAugmentationsDef*>(augmentation.Object);
+-                data.SlotValues.resize(a->NumberOfSlots, 0);
+-                unsigned long i = 0;
+-                if (i < augmentation->InitialAugmentations.size()) {
+-                    unsigned long count = data.SlotValues.size();
+-                    do {
+-                        if (i >= count)
+-                            break;
+-                        data.SlotValues[i] = augmentation->InitialAugmentations[i];
+-                        ++i;
+-                    } while (i < augmentation->InitialAugmentations.size());
+-                }
++        CDefPointer<const CObjectAugmentationsDef> augmentationsDef;
++        if (def->GetSubDef(&augmentationsDef)) {
++            const CObjectAugmentationsDef* a = augmentationsDef.Get();
++            data.Augmentations.resize(a->NumberOfSlots, 0);
++            unsigned long i = 0;
++            if (i < a->InitialAugmentations.size()) {
++                unsigned long count = data.Augmentations.size();
++                do {
++                    if (i >= count)
++                        break;
++                    data.Augmentations[i] = a->InitialAugmentations[i];
++                    ++i;
++                } while (i < a->InitialAugmentations.size());
+             }
+         }
+-        CDataBank* bank = CMainGameComponent::Get()->TextBank;
+-        if (CTCWeapon::IsMeleeWeaponClass((EWeaponClass)weaponDef->Class)) {
+-            description += bank->GetTextBySymbol("TEXT_GUI_MENU_WEAPON_WEIGHT") + misc->WeightUnits;
+-            if (weaponDef->Class == 2)
+-                description += bank->GetTextBySymbol("TEXT_GUI_MENU_HEAVY");
+-            else if (weaponDef->Class == 1)
+-                description += bank->GetTextBySymbol("TEXT_GUI_MENU_LIGHT");
+-        }
+     }
+-    if (--weaponDef->m_refCount == 0)
+-        weaponDef->Destroy();
+-}
+\ No newline at end of file
++    const NGameText::CDataBank& bank = CMainGameComponent::Get()->GetTextBank();
++    if (CTCWeapon::IsMeleeWeaponClass(weaponDef->Class)) {
++        text += bank.GetTextBySymbol("TEXT_GUI_MENU_WEAPON_WEIGHT") + miscDef->SpaceSeparator;
++        if (weaponDef->Class == 2)
++            text += bank.GetTextBySymbol("TEXT_GUI_MENU_HEAVY");
++        else if (weaponDef->Class == 1)
++            text += bank.GetTextBySymbol("TEXT_GUI_MENU_LIGHT");
++    }
++}
++#if defined(_MSC_VER)
++#pragma optimize("", on)
++#endif
+diff --git a/rebuild/src/compiled/00/5e/CTCInventoryAbilities_GetMiscThingsDef_005ee3b3.cpp b/rebuild/src/compiled/00/5e/CTCInventoryAbilities_GetMiscThingsDef_005ee3b3.cpp
+index 0c463a336b..e43a11b9b8 100644
+--- a/rebuild/src/compiled/00/5e/CTCInventoryAbilities_GetMiscThingsDef_005ee3b3.cpp
++++ b/rebuild/src/compiled/00/5e/CTCInventoryAbilities_GetMiscThingsDef_005ee3b3.cpp
+@@ -1,94 +1,40 @@
+-// CTCInventoryAbilities::GetMiscThingsDef() -- look up the "UI_MISC_THINGS_DEF" definition's index and return a counted pointer to that def
+-// Retail: Fable.exe (TLC, VC7.1) function @ 0x005EE3B3, length 101 bytes, `ret 4` (hidden result pointer; `this` in ecx
+-//   unused).
+-// Identity: called with ecx = the component and a frame result slot from CTCInventoryAbilities code (0x005EEEB5,
+-//   0x005F1B69, ... ; 0x005EE418 is CTCInventoryAbilities::FrameUpdate), so it is a member of that TU's class; the
+-//   catalog label "CCreatureAction_CastStrengthMultiStrikeProper" is propagated. Ego_r.pdb names it
+-//   `?GetMiscThingsDef@CTCInventoryAbilities@@ABE?BV?$CDefPointer@$$CBVCUIMiscThingsDef@NUISystem@@@@XZ`.
+-// Callees: CCharString::CCharString(const char*, long) @ 0x0099EBF0, CGameDefinitionManager::Get @ 0x0044C6B0 (returns
+-//          the global manager), CDefinitionManager::GetGlobalIndexFromClassIndex(const CCharString&, long) const @ 0x009AD390 (manifest
+-//          label "ActualToUniqueIndex" is propagated), CCharString::~CCharString @ 0x0099EAE0,
+-//          CDefinitionManager::GetDef<T>(long, CDefPointer<T>*) @ 0x0042B312.
+-// Shape: a size-optimised frame-pointer TU (`optimize("y",off)` + `("s",on)`: `push ebp ; mov ebp,esp ... leave`,
+-//   `and dword ptr [ebp-4],0`); the name string lives in its own block and its frame word is reused by the def
+-//   pointer local (zeroed by its inline constructor); `return def;` copy-constructs the hidden result (add-ref) and the
+-//   local's destructor releases -- one shared null test with both `inc`/`dec [ecx+4]` kept, slot 1 on zero.
+-// Leaf: GetMiscThingsDef
+-// Fix (retry 10): the def local's release stays register-held once GetDef<T> has its same-TU operator=-shaped body
+-//   (defreal), and CGameDefinitionManager::Get is the `__fastcall` static returning a reference (a plain static Get()
+-//   hoisted `lea eax,[ebp-4]` above `push 1`).
+-#include "fable_compiler.h"
+-void ReleaseDef_s7(void* def);   // stand-in: the def's release (count decrement, Destroy on zero)
+-#pragma optimize("y", off)
++// CTCInventoryAbilities::GetMiscThingsDef() const -- looks up the "UI_MISC_THINGS_DEF" definition and returns a counted pointer to it
++// Leaf: ?GetMiscThingsDef@CTCInventoryAbilities@@ABE?BV?$CDefPointer@$$CBVCUIMiscThingsDef@NUISystem@@@@XZ
++// Name: Ego_r.pdb, FableWin.pdb and Ego_d.pdb (private).
++// Retail 0x005EE3B3, 101 bytes, `ret 4` (hidden result pointer; `this` in ecx is not used).
++// Evidence: called with ecx = the component and a frame result slot from CTCInventoryAbilities code (0x005EEEB5, 0x005F1B69, ...).
++// Callees: CCharString(const char*, long) 0x0099EBF0 / ~CCharString 0x0099EAE0, CGameDefinitionManager::Get 0x0044C6B0,
++//   CDefinitionManager::GetGlobalIndexFromClassIndex 0x009AD390, CDefinitionManager::GetDef<NUISystem::CUIMiscThingsDef> 0x0042B312
++//   (called at 0x005EE3F3).
++// Shape: the class name is a temporary of the index statement; the frame word it leaves is used again by the definition handle.
++#if defined(_MSC_VER)
+ #pragma optimize("s", on)
+-
+-class CCharString { public:
+-    void* m_pData;
+-    CCharString(const char* text, long length = -1);   // 0x0099EBF0
+-    ~CCharString();                                     // 0x0099EAE0
+-};
+-
+-struct CDefBase {                           // counted game definition: vtable + reference count
+-    virtual void v00();
+-    virtual void Destroy();                 // slot 1
+-    long m_refCount;                        // +4
+-};
+-
+-// agentNF15: the pointee is held non-const whatever T is (engine/CDefPointer.h stores CDefPointeeBase*), so the
+-//   CDefPointer<const T> out slots of the const def lookups keep the landed member code.
+-template <class T> struct CDefNonConst { typedef T Type; };
+-template <class T> struct CDefNonConst<const T> { typedef T Type; };
+-template <class T>
+-class CDefPointer { public:
+-    typename CDefNonConst<T>::Type* m_pDef;
+-    FABLE_FORCEINLINE CDefPointer() : m_pDef(0) { }
+-    FABLE_FORCEINLINE CDefPointer(const CDefPointer& other) : m_pDef(other.m_pDef) { if (m_pDef) ++m_pDef->m_refCount; }
+-    FABLE_FORCEINLINE ~CDefPointer() { if (m_pDef) { if (--m_pDef->m_refCount == 0) m_pDef->Destroy(); } }
+-};
+-
+-namespace NUISystem { class CUIMiscThingsDef : public CDefBase { }; }
+-
+-class CDefinitionManager { public:
+-    long GetGlobalIndexFromClassIndex(const CCharString& name, long classIndex) const;   // 0x009AD390 (NF34: Ego_r + FableWin)
+-    template <class T> bool GetDef(long index, CDefPointer<const T>* result) const;   // 0x0042B312 GetDef<NUISystem::CUIMiscThingsDef> (Ego_r.pdb)
+-};
+-void* FindDef_s7r_0();
+-#pragma auto_inline(off)
+-// Same-TU body of GetDef (retail instantiates it in this TU): fetch the def, then assign it to the out pointer the way
+-// CDefPointer::operator= does (read the old pointer, release it when different, store the new one).
+-template <> __declspec(noinline) bool CDefinitionManager::GetDef<NUISystem::CUIMiscThingsDef>(long p0, CDefPointer<const NUISystem::CUIMiscThingsDef>* out) const
+-{
+-    void* def = FindDef_s7r_0();
+-    if (!def)
+-        return false;
+-    void* old = *(void**)out;
+-    if (old != def) {
+-        if (old)
+-            ReleaseDef_s7(old);
+-        *(void**)out = def;
+-    }
+-    return true;
+-}
+-#pragma auto_inline(on)
+-
+-class CGameDefinitionManager : public CDefinitionManager { public:
+-    static CGameDefinitionManager& __fastcall Get();   // 0x0044C6B0
+-};
+-
+-class CTCInventoryAbilities { private:
+-    const CDefPointer<const NUISystem::CUIMiscThingsDef> GetMiscThingsDef() const;   // Ego_r.pdb: private, const return
+-};
++#pragma optimize("y", off)
++#endif
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CWIDESTRING
++#define FABLE_RETAIL_CCLASS
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_CDEFSTRINGTABLE
++#define FABLE_RETAIL_CRESOURCELIST
++#define FABLE_RETAIL_CDEFINITIONMANAGER
++#define FABLE_RETAIL_CDEFINITIONMANAGER_GETDEF_GLOBAL_BODY
++#define FABLE_RETAIL_CDEFPOINTER_SETDYNAMICCAST_REREAD
++#define FABLE_RETAIL_CGAMEDEFINITIONMANAGER
++#define FABLE_RETAIL_CTCBASE
++#define FABLE_RETAIL_CTCINVENTORYABILITIES
++#define FABLE_RETAIL_CTCINVENTORYABILITIES_EXPRESSIONS
++#include "fable_string.h"
++#include "engine/CDefPointer.h"
++#include "engine/CDefClassBase.h"
++#include "engine/CDefinitionManager.h"
++#include "engine/CGameDefinitionManager.h"
++#include "engine/CTCInventoryAbilities.h"
+ 
+ const CDefPointer<const NUISystem::CUIMiscThingsDef> CTCInventoryAbilities::GetMiscThingsDef() const
+ {
+-    long index;
+-    {
+-        CCharString name("UI_MISC_THINGS_DEF", -1);
+-        index = CGameDefinitionManager::Get().GetGlobalIndexFromClassIndex(name, 1);
+-    }
+-    {
+-        CDefPointer<const NUISystem::CUIMiscThingsDef> def;      // sibling block: shares the string's frame word
+-        CGameDefinitionManager::Get().GetDef(index, &def);
+-        return def;
+-    }
+-}
+\ No newline at end of file
++    long index = CGameDefinitionManager::Get().GetGlobalIndexFromClassIndex("UI_MISC_THINGS_DEF", 1);
++    CDefPointer<const NUISystem::CUIMiscThingsDef> def;
++    CGameDefinitionManager::Get().GetDef(index, &def);
++    return def;
++}
+diff --git a/rebuild/src/compiled/00/5f/CTCInventoryMap_ConstructRegionDescriptionMapKeys_005fb7e0.cpp b/rebuild/src/compiled/00/5f/CTCInventoryMap_ConstructRegionDescriptionMapKeys_005fb7e0.cpp
+index 2ca72deeda..89dd874e33 100644
+--- a/rebuild/src/compiled/00/5f/CTCInventoryMap_ConstructRegionDescriptionMapKeys_005fb7e0.cpp
++++ b/rebuild/src/compiled/00/5f/CTCInventoryMap_ConstructRegionDescriptionMapKeys_005fb7e0.cpp
+@@ -1,7 +1,7 @@
+ // Leaf: ?ConstructRegionDescriptionMapKeys@CTCInventoryMap@@IAEXPAVCComponent@NUISystem@@AAVCRegion@@_N@Z
+ // CTCInventoryMap::ConstructRegionDescriptionMapKeys(NUISystem::CComponent* parent, CRegion& region, bool pc) -- creates the map-keys container component (PC or console layout) and adds it under the parent
+ // Plan phase 5 (2026-11-05), CCountedPointer wave: the local CCountedPointer / count-block stand-ins replaced by the shared engine/CCountedPointer.h (Ego_r.pdb: CCountedPointer<T> Data +0x0 / Info +0x4; CCPPointerInfo RefCount +0x0 / DeleteFunc +0x4 / Data +0x8). Also: the local CCountedPointer members m_pObject->Data, m_pCount->Info are the header CCountedPointer's (same offsets); the local SCountBlock (= CCPPointerInfo) members m_references->RefCount, m_pfnDestroy->DeleteFunc, m_pObject->Data are the header CCPPointerInfo's (same offsets).
+-// Retail 0x005FB7E0, 272 bytes (+ int3), `ret 0Ch`, esp frame (speed TU); `this` and `region` are unused (the
++// Retail 0x005FB7E0, 270 bytes, `ret 0Ch`, esp frame (speed TU); `this` and `region` are unused (the
+ // retail body keeps only the container part: an unused CWideString local and the UI misc-things def fetch survive).
+ // Callees: CManager::GetInstance 0x0041E5F2 (__fastcall), CWideString() 0x0099AED0 / ~CWideString
+ // 0x0099B510, CCharString(const char*, long) 0x0099EBF0 / ~CCharString 0x0099EAE0, CGameDefinitionManager::Get
+@@ -15,175 +15,72 @@
+ // argument slot, tail-merged by VC7.1 after the literal push; the counted pointer's inline destructor releases the
+ // count block ({refs, __fastcall destroy, object}) and zeroes both words; the def pointer releases through the
+ // pointee's inline Release() (ecx) with no zero store.
+-// Pick-any (NF361): engine/CCountedPointer.h size-body opt-ins (NF352; Fidelity: scaffolding, not retail): the out-of-line
+-//   CCountedPointer<NUISystem::CComponent>::Reset copy takes owner 0x00429C6F's optimize("s", on) body, and the ReleaseData copy it calls owner 0x004291DE's.
+-#define FABLE_RETAIL_CCOUNTEDPOINTER_CCOMPONENT_RELEASEDATA_SIZE_BODY
+-#define FABLE_RETAIL_CCOUNTEDPOINTER_CCOMPONENT_RESET_SIZE_BODY
+-#include "fable_compiler.h"
+-void ReleaseDef_s7(void* def);   // stand-in: the def's release (count decrement, Destroy on zero)
+-class CCharString { public:
+-    void* m_pStringData;
+-    CCharString(const char* text, long length = -1);   // 0x0099EBF0
+-    ~CCharString();                                    // 0x0099EAE0
+-};
+-class CWideString { public:
+-    void* m_pStringData;
+-    CWideString();                                     // 0x0099AED0
+-    ~CWideString();                                    // 0x0099B510
+-};
+-void operator delete(void* p);                         // 0x00BFE9BC
+-
+-static FABLE_FORCEINLINE bool DecRefToZero(long& count) { return --count == 0; }
+-class CDefPointeeBase { public:
+-    virtual void v00();
+-    virtual void Destroy();                            // slot 1
+-    long m_refCount;                                   // +0x04
+-    void Release()
+-    {
+-        if (DecRefToZero(m_refCount))
+-            Destroy();
+-    }
+-};
+-// agentNF15: the pointee is held non-const whatever T is (engine/CDefPointer.h stores CDefPointeeBase*), so the
+-//   CDefPointer<const T> out slots of the const def lookups keep the landed member code.
+-template <class T> struct CDefNonConst { typedef T Type; };
+-template <class T> struct CDefNonConst<const T> { typedef T Type; };
+-template <class T> class CDefPointer { public:
+-    typename CDefNonConst<T>::Type* Object;
+-    CDefPointer() : Object(0) {}
+-    ~CDefPointer()
+-    {
+-        if (Object)
+-            Object->Release();
+-    }
+-};
+-namespace NUISystem { class CUIMiscThingsDef : public CDefPointeeBase { public:}; }
+-using NUISystem::CUIMiscThingsDef;
+-class CDefinitionManager { public:
+-    long GetGlobalIndexFromClassIndex(const CCharString& className, long classIndex) const;   // 0x009AD390
+-    template <class T> bool GetDef(long globalIndex, CDefPointer<const T>* out) const;         // 0x0042B312 GetDef<NUISystem::CUIMiscThingsDef> (Ego_r.pdb)
+-};
+-void* FindDef_s7r_0();
+-long TmplSink_s7_0(const void* self, long seen);   // stand-in: the work FindDef_s7r_0 does (outside the bytes graded here)
+-#pragma auto_inline(off)
+-// Same-TU stand-in for the FindDef_s7r_0 instantiation (template bodies are compiled in the caller's TU): reads the const-reference
+-// arguments (not the empty tags), stores the out pointers, lets no argument escape.
+-__declspec(noinline) void* FindDef_s7r_0()
+-{
+-    long r = TmplSink_s7_0(0, 0);
+-    return (void*)r;
+-}
+-#pragma auto_inline(on)
+-#pragma auto_inline(off)
+-// Same-TU body of GetDef (retail instantiates it in this TU): fetch the def, then assign it to the out pointer the way
+-// CDefPointer::operator= does (read the old pointer, release it when different, store the new one).
+-template <> __declspec(noinline) bool CDefinitionManager::GetDef<NUISystem::CUIMiscThingsDef>(long p0, CDefPointer<const NUISystem::CUIMiscThingsDef>* out) const
++// Inline-budget: /d2inlT39 (smallest; T39 to T58 are right) -- Fable.exe calls Reset 0x00429C6F (at 0x005FB87E, one call for both containers) and expands the destructor and ReleaseData at the end of the function.
++// At T38 and below the destructor is called (246 bytes for 270), from T59 on and with the default Reset is expanded (393); /d2inlS4, S10 and S20 change nothing.
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_CWIDESTRING
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CTCBASE
++#define FABLE_RETAIL_STLP_LIST
++#define FABLE_RETAIL_CDEFINITIONMANAGER
++#define FABLE_RETAIL_CDEFSTRINGTABLE
++#define FABLE_RETAIL_CCLASS
++#define FABLE_RETAIL_CRESOURCELIST
++#define FABLE_RETAIL_CTCINVENTORYMAP_REGIONDESCRIPTION
++#define FABLE_RETAIL_CTCINVENTORYMAP_REGIONDESCRIPTION_ALL
++#define FABLE_RETAIL_CDEFINITIONMANAGER_GETDEF_GLOBAL_BODY
++#define FABLE_RETAIL_CDEFPOINTER_SETDYNAMICCAST_REREAD
++#define FABLE_RETAIL_CDEFINITIONMANAGER_GETDEF_CUIMISCTHINGSDEF_SIZE_BODY
++#include "stlport/fable_containers.h"
++#include "stlport/fable_map.h"
++#include "fable_string.h"
++#include "engine/CCountedPointer.h"
++// Fidelity: scaffolding, not retail. Fable.exe kept the size-compiled copies of these three members of the component pointer; an explicit specialisation takes the optimize state at its place.
++namespace NUISystem { class CComponent; }
++#if defined(_MSC_VER)
++#pragma optimize("s", on)
++#endif
++template<> inline void CCountedPointer<NUISystem::CComponent>::ReleaseData() // 0x004291DE
+ {
+-    void* def = FindDef_s7r_0();
+-    if (!def)
+-        return false;
+-    void* old = *(void**)out;
+-    if (old != def) {
+-        if (old)
+-            ReleaseDef_s7(old);
+-        *(void**)out = def;
++    if (Info) {
++        --Info->RefCount;
++        if (Info->RefCount == 0) {
++            Info->DeleteFunc(Info->Data);
++            delete Info;
++        }
+     }
+-    return true;
++    Data = 0;
++    Info = 0;
+ }
+-#pragma auto_inline(on)
+-class CGameDefinitionManager : public CDefinitionManager { public:
+-    static CGameDefinitionManager& __fastcall Get();   // 0x0044C6B0
+-};
+-
+-#include "engine/CCountedPointer.h"
+-
+-namespace NUISystem {
+-class CComponent { public:
+-    virtual void v000();
+-    virtual void v001();
+-    virtual void v002();
+-    virtual void v003();
+-    virtual void v004();
+-    virtual void v005();
+-    virtual void v006();
+-    virtual void v007();
+-    virtual void v008();
+-    virtual void v009();
+-    virtual void v010();
+-    virtual void v011();
+-    virtual void v012();
+-    virtual void v013();
+-    virtual void v014();
+-    virtual void v015();
+-    virtual void v016();
+-    virtual void v017();
+-    virtual void v018();
+-    virtual void v019();
+-    virtual void v020();
+-    virtual void v021();
+-    virtual void v022();
+-    virtual void v023();
+-    virtual void v024();
+-    virtual void v025();
+-    virtual void v026();
+-    virtual void v027();
+-    virtual void v028();
+-    virtual void v029();
+-    virtual void v030();
+-    virtual void v031();
+-    virtual void v032();
+-    virtual void v033();
+-    virtual void v034();
+-    virtual void v035();
+-    virtual void v036();
+-    virtual void v037();
+-    virtual void v038();
+-    virtual void v039();
+-    virtual void v040();
+-    virtual void v041();
+-    virtual void v042();
+-    virtual void v043();
+-    virtual void v044();
+-    virtual void v045();
+-    virtual void v046();
+-    virtual void v047();
+-    virtual void v048();
+-    virtual void v049();
+-    virtual void v050();
+-    virtual void v051();
+-    virtual void v052();
+-    virtual void v053();
+-    virtual void v054();
+-    virtual void v055();
+-    virtual void v056();
+-    virtual void v057();
+-    virtual void v058();
+-    virtual void AddChild(const CCountedPointer<CComponent>& child);   // slot 59 (+0xEC)
+-};
+-class CManager { public:
+-    CComponent* CreateComponent(const CCharString& definition, bool b);   // 0x0041DB1D
+-    static CManager* __fastcall GetInstance();                      // 0x0041E5F2 ?GetInstance@CManager@NUISystem@@SIPAV12@XZ
+-};
++template<> inline CCountedPointer<NUISystem::CComponent>::~CCountedPointer() { ReleaseData(); } // 0x00429C53
++template<> inline void CCountedPointer<NUISystem::CComponent>::Reset(NUISystem::CComponent* data) // 0x00429C6F
++{
++    ReleaseData();
++    Data = data;
++    if (data)
++        Info = new CCPPointerInfo(1, DeleteData, (void*)Data);
+ }
+-class CRegion;
+-
+-class CTCInventoryMap { public:
+-protected:
+-    void ConstructRegionDescriptionMapKeys(NUISystem::CComponent* parent, CRegion& region, bool pc);   // NF35: Ego_r + FableWin access/const spelling (see the Leaf line)
+-public:
+-};
++#if defined(_MSC_VER)
++#pragma optimize("", on)
++#endif
++#include "engine/CDefPointer.h"
++#include "engine/CGameDefinitionManager.h"
++#include "engine/NUISystem_CUIMiscThingsDef.h"
++#include "engine/NUISystem_CComponent.h"
++#include "engine/NUISystem_CManager.h"
++#include "engine/CTCInventoryMap.h"
+ 
+ void CTCInventoryMap::ConstructRegionDescriptionMapKeys(NUISystem::CComponent* parent, CRegion& region, bool pc)
+ {
+     NUISystem::CManager* manager = NUISystem::CManager::GetInstance();
+     CWideString text;
+-    CDefPointer<const CUIMiscThingsDef> miscDef;
++    CDefPointer<const NUISystem::CUIMiscThingsDef> miscDef;
+     long index = CGameDefinitionManager::Get().GetGlobalIndexFromClassIndex("UI_MISC_THINGS_DEF", 1);
+-    CGameDefinitionManager::Get().GetDef(index, &miscDef);
++    CGameDefinitionManager::Get().CDefinitionManager::GetDef(index, &miscDef);
+     CCountedPointer<NUISystem::CComponent> container;
+     if (pc)
+         container.Reset(manager->CreateComponent("PC_MAP_KEYS_CONTAINER", false));
+     else
+         container.Reset(manager->CreateComponent("UI_MAP_KEYS_CONTAINER", false));
+     parent->AddChild(container);
+-}
+\ No newline at end of file
++}
+diff --git a/rebuild/src/compiled/00/5f/CTCInventoryMap_GetRelativePosOnMap_005fb630.cpp b/rebuild/src/compiled/00/5f/CTCInventoryMap_GetRelativePosOnMap_005fb630.cpp
+index 8b87173deb..07dde03012 100644
+--- a/rebuild/src/compiled/00/5f/CTCInventoryMap_GetRelativePosOnMap_005fb630.cpp
++++ b/rebuild/src/compiled/00/5f/CTCInventoryMap_GetRelativePosOnMap_005fb630.cpp
+@@ -1,132 +1,67 @@
+-// CTCInventoryMap::GetRelativePosOnMap(NUISystem::CComponent* component, const C3DVector& position, C2DVector& relative) const -- scale a world position to the map screen: the bounding box of the world-map records 1..n-1 gives the world extent, and the UI misc-things def's map width/height over that extent scale X and Y
++// CTCInventoryMap::GetRelativePosOnMap(NUISystem::CComponent* component, const C3DVector& position, C2DVector& relative) const -- scales a world position to the map screen: the bounding box of the maps 1..n-1 gives the extent of the world, the UI misc things definition the size of the map
+ // Leaf: ?GetRelativePosOnMap@CTCInventoryMap@@IBEXPAVCComponent@NUISystem@@ABVC3DVector@@AAVC2DVector@@@Z
+-// Plan phase 4 (2026-11-05), C3DVector wave: the local C3DVector stand-in replaced by the shared engine/C3DVector.h (PDB C3DVector TPI 0x2783: public X/Y/Z at 0/4/8, size 12). Also: the local C2DCoordI removed too (engine/C3DVector.h includes engine/C2DCoordI.h, Ego_r TPI 0xa59e: public long X/Y, size 8).
+-// Retail: Fable.exe (TLC, VC7.1) function @ 0x005FB630, 429 bytes (+int3), `ret 0Ch`, esp frame (speed TU).
+-//   Ego_r.pdb: ?GetRelativePosOnMap@CTCInventoryMap@@IBEXPAVCComponent@NUISystem@@ABVC3DVector@@AAVC2DVector@@@Z.
+-// Callees: CCharString(const char*, long) @ 0x0099EBF0 / ~CCharString @ 0x0099EAE0, CGameDefinitionManager::Get @ 0x0044C6B0
+-//   (static `__fastcall`), GetGlobalIndexFromClassIndex(const CCharString&, long) @ 0x009AD390, GetDef<CUIMiscThingsDef>
+-//   @ 0x0042B312, CTCBase::GetWorld @ 0x00686A80 and CWorld slot 13 (+0x34, GetWorldMap). String "UI_MISC_THINGS_DEF"
+-//   @ 0x01230018.
+-// Shape: the def index is a named local (the class-name temporary dies before GetDef); GetDef has a same-TU noinline
+-//   stand-in so the def pointer's release reads it once (`dec [edx+4] ; jne`); the world map is re-fetched at every use and
+-//   size() is a signed /72 (`imul 38E38E39h`); the element is read straight off `_M_start[i]` (an inline operator[] or begin()
+-//   accessor leaves a dead `add eax,20h`); the bounds are an uninitialised C2DBoxI whose right/bottom live in ebp/ebx.
+-//   `component` is unused.
+-// Layout: CWorldMap map records (72 bytes, box first) at +0x20; CUIMiscThingsDef map width/height at +0xF8/+0xFC (retail).
+-class CCharString { public:
+-    void* PStringData;
+-    CCharString(const char* text, long length = -1);   // 0x0099EBF0
+-    ~CCharString();                                     // 0x0099EAE0
+-};
+-namespace NUISystem { class CUIMiscThingsDef { public:
+-    virtual void v00();
+-    virtual void Destroy();                             // slot 1
+-    long RefCount;                                      // +0x04
+-    unsigned char _pad08[0xf8 - 0x08];
+-    float MapWidth;                                     // +0xF8
+-    float MapHeight;                                    // +0xFC
+-}; }
+-using NUISystem::CUIMiscThingsDef;
+-template <class T> class CDefPointer;
+-template <> class CDefPointer<const CUIMiscThingsDef> { public:   // Ego_r.pdb CDefPointer<const CUIMiscThingsDef> (was the row-local CUIMiscThingsDefPointer)
+-    CUIMiscThingsDef* Object;
+-    CDefPointer() : Object(0) {}
+-    ~CDefPointer()
+-    {
+-        if (Object && --Object->RefCount == 0)
+-            Object->Destroy();
+-    }
+-    CUIMiscThingsDef* operator->() const { return Object; }
+-};
+-class CDefinitionManager {
+-public:
+-    template <class T> bool GetDef(long index, CDefPointer<const T>* out) const;   // 0x0042B312 GetDef<CUIMiscThingsDef> (Ego_r.pdb member template)
+-    long GetGlobalIndexFromClassIndex(const CCharString& className, long classIndex) const;   // 0x009AD390
+-};
+-class CGameDefinitionManager : public CDefinitionManager {
+-public:
+-    static CGameDefinitionManager& __fastcall Get();    // 0x0044C6B0
+-};
+-void* FindDef(long index);
+-#pragma auto_inline(off)
+-template <> __declspec(noinline) bool CDefinitionManager::GetDef<CUIMiscThingsDef>(long index, CDefPointer<const CUIMiscThingsDef>* out) const
+-{
+-    void* def = FindDef(index);
+-    if (!def)
+-        return false;
+-    out->Object = (CUIMiscThingsDef*)def;
+-    return true;
+-}
+-#pragma auto_inline(on)
++// Name: Ego_r.pdb, FableWin.pdb and Ego_d.pdb (protected const).
++// Retail 0x005FB630, 429 bytes (+ int3), `ret 0Ch`, esp frame (speed TU).
++// Callees: CCharString(const char*, long) 0x0099EBF0 / ~CCharString 0x0099EAE0, CGameDefinitionManager::Get 0x0044C6B0,
++//   CDefinitionManager::GetGlobalIndexFromClassIndex 0x009AD390, CDefinitionManager::GetDef<NUISystem::CUIMiscThingsDef> 0x0042B312
++//   (called at 0x005FB67A), CTCBase::PeekWorld 0x00686A80, CWorld slot 13 (+0x34, PeekWorldMap).
++// Shape: the world map is fetched again at every use; `component` is not used.
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_CDEFPOINTER_RELEASE_POINTEE
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CWIDESTRING
++#define FABLE_RETAIL_CCLASS
++#define FABLE_RETAIL_CTCBASE
++#define FABLE_RETAIL_CDEFINITIONMANAGER
++#define FABLE_RETAIL_CGAMEDEFINITIONMANAGER
++#define FABLE_RETAIL_CRESOURCELIST
++#define FABLE_RETAIL_CDEFSTRINGTABLE
++#define FABLE_RETAIL_CDEFINITIONMANAGER_GETDEF_GLOBAL_BODY
++#define FABLE_RETAIL_CDEFPOINTER_SETDYNAMICCAST_REREAD
++#define FABLE_RETAIL_CDEFINITIONMANAGER_GETDEF_CUIMISCTHINGSDEF_SIZE_BODY
++#define FABLE_RETAIL_STLP_LIST
++#define FABLE_RETAIL_CWORLD
++#define FABLE_RETAIL_CWORLDMAP
++#define FABLE_RETAIL_CWORLDMAP_GETNOMAPS
++#define FABLE_RETAIL_CWORLDMAP_GETMAPBOX
++#define FABLE_RETAIL_CTCINVENTORYMAP_REGIONDESCRIPTION
++#define FABLE_RETAIL_CTCINVENTORYMAP_RELATIVEPOSONMAP
++#include "stlport/fable_containers.h"
++#include "fable_string.h"
++#include "engine/CDefPointer.h"
++#include "engine/CGameDefinitionManager.h"
++#include "engine/NUISystem_CUIMiscThingsDef.h"
+ #include "engine/C3DVector.h"
+-class C2DBoxI { public: C2DCoordI TopLeft; C2DCoordI BottomRight; };
+-struct CMapRecord {                                     // 72 bytes
+-    C2DBoxI Box;                                        // +0x00
+-    unsigned char _pad10[0x48 - 0x10];
+-};
+-struct CMapRecordVector {
+-    CMapRecord* _M_start;
+-    CMapRecord* _M_finish;
+-    CMapRecord* _M_end_of_storage;
+-    long size() const { return _M_finish - _M_start; }
+-    CMapRecord* begin() const { return _M_start; }
+-    const CMapRecord& operator[](long n) const { return *(begin() + n); }
+-};
+-class CWorldMap { public:
+-    unsigned char _pad00[0x20];
+-    CMapRecordVector Maps;                              // +0x20
+-};
+-class CWorld { public:
+-    virtual void v00(); virtual void v01(); virtual void v02(); virtual void v03(); virtual void v04();
+-    virtual void v05(); virtual void v06(); virtual void v07(); virtual void v08(); virtual void v09();
+-    virtual void v10(); virtual void v11(); virtual void v12();
+-    virtual const CWorldMap* GetWorldMap() const;       // slot 13 (+0x34)
+-};
+-class C2DVector { public: float X, Y; };
+-namespace NUISystem { class CComponent; }
+-class CTCBase
+-{
+-protected:
+-    const CWorld& PeekWorld() const;   // 0x00686A80
+-};
+-namespace NInventory {
+-class CTCInventoryBase : public CTCBase
+-{
+-public:
+-};
+-}
+-
+-class CTCInventoryMap : public NInventory::CTCInventoryBase { public:
+-    protected:
+-    void GetRelativePosOnMap(NUISystem::CComponent* component, const C3DVector& position, C2DVector& relative) const;
+-    public:
+-};
++#include "engine/C2DBoxI.h"
++#include "engine/CWorld.h"
++#include "engine/CWorldMap.h"
++#include "engine/CTCInventoryMap.h"
+ 
+ void CTCInventoryMap::GetRelativePosOnMap(NUISystem::CComponent* component, const C3DVector& position, C2DVector& relative) const
+ {
+-    CDefPointer<const CUIMiscThingsDef> def;
++    CDefPointer<const NUISystem::CUIMiscThingsDef> def;
+     long index = CGameDefinitionManager::Get().GetGlobalIndexFromClassIndex("UI_MISC_THINGS_DEF", 1);
+     CGameDefinitionManager::Get().GetDef(index, &def);
+-    if (PeekWorld().GetWorldMap()->Maps.size() > 0) {
++    if (PeekWorld().PeekWorldMap().GetNoMaps() > 0) {
+         C2DBoxI bounds;
+-        for (long i = 1; i < PeekWorld().GetWorldMap()->Maps.size(); ++i) {
+-            const C2DBoxI& box = PeekWorld().GetWorldMap()->Maps._M_start[i].Box;
++        for (long i = 1; i < PeekWorld().PeekWorldMap().GetNoMaps(); ++i) {
++            const C2DBoxI& box = PeekWorld().PeekWorldMap().GetMapBox(i);
+             if (i == 1) {
+                 bounds = box;
+             } else {
+-                if (bounds.TopLeft.X > box.TopLeft.X)
+-                    bounds.TopLeft.X = box.TopLeft.X;
+-                if (bounds.TopLeft.Y > box.TopLeft.Y)
+-                    bounds.TopLeft.Y = box.TopLeft.Y;
+-                if (bounds.BottomRight.X < box.BottomRight.X)
+-                    bounds.BottomRight.X = box.BottomRight.X;
+-                if (bounds.BottomRight.Y < box.BottomRight.Y)
+-                    bounds.BottomRight.Y = box.BottomRight.Y;
++                if (bounds.TLX > box.TLX)
++                    bounds.TLX = box.TLX;
++                if (bounds.TLY > box.TLY)
++                    bounds.TLY = box.TLY;
++                if (bounds.BRX < box.BRX)
++                    bounds.BRX = box.BRX;
++                if (bounds.BRY < box.BRY)
++                    bounds.BRY = box.BRY;
+             }
+         }
+-        long width = bounds.BottomRight.X - bounds.TopLeft.X;
+-        long height = bounds.BottomRight.Y - bounds.TopLeft.Y;
+-        relative.X = def->MapWidth / width * position.X;
+-        relative.Y = def->MapHeight / height * position.Y;
++        long width = bounds.BRX - bounds.TLX;
++        long height = bounds.BRY - bounds.TLY;
++        relative.X = def->WorldMapWidth / width * position.X;
++        relative.Y = def->WorldMapHeight / height * position.Y;
+     }
+-}
+\ No newline at end of file
++}
+diff --git a/rebuild/src/compiled/00/60/CTCInventoryMap_ConstructRegionDescription_00605570.cpp b/rebuild/src/compiled/00/60/CTCInventoryMap_ConstructRegionDescription_00605570.cpp
+index 68cde83f20..3d26b5d5da 100644
+--- a/rebuild/src/compiled/00/60/CTCInventoryMap_ConstructRegionDescription_00605570.cpp
++++ b/rebuild/src/compiled/00/60/CTCInventoryMap_ConstructRegionDescription_00605570.cpp
+@@ -1,16 +1,12 @@
+ // CTCInventoryMap::ConstructRegionDescription(NUISystem::CComponent* parent, CRegion& region, bool pc) -- build the map screen's region description panel: find (or create) the region's cached CUIRegionInfo, add the description text, the hero's crime report, the region's quests, the shop / buyable-building counts (visited regions only) and the map-keys line
+ // Leaf: ?ConstructRegionDescription@CTCInventoryMap@@IAEXPAVCComponent@NUISystem@@AAVCRegion@@_N@Z
+-// Flags: /d2inlT107
+-// Inline-budget: /d2inlT107 -- retail expands GetDef<NUISystem::CUIMiscThingsDef> at its one site (0x00605819) but calls
+-//   CCountedPointer<CComponent>::Reset 0x00429C6F at all eight sites. c2 inline trace (tools/inl, c2.dll 0x1078D1AA, regime 0, pen 0,
+-//   g <= 2036): GetDef c1 106, Reset c1 95, score = c1*(1/f + 2)/3 (f >= 1), expanded iff score < T (default 74). Every Reset site is
+-//   one arm of an `if (pc)` (f = F/2) and GetDef sits at the join (F), so at T 74 GetDef needs F > 10.6 while Reset needs F/2 <= 2.97:
+-//   no control-flow spelling satisfies both (the `for` search loops give F 7.5: GetDef 75 called, Reset 71 expanded; the `while` loops
+-//   F 1.0: GetDef 106, Reset 108). With the `while` loops the smallest threshold that separates them is T 107 (GetDef 106 < 107 <= 108
+-//   Reset); every other decision is unchanged and equals retail (push_back / CUIRegionInfo() / LowerBound / find / dtors expanded,
+-//   _M_insert_overflow and __find called). Per-row flag only, source untouched (owner decision 2026-11-08, EXTRA_RULES).
++// Flags: /d2inlT76
++// Inline-budget: /d2inlT76 (smallest; T76 to T120 are right) -- vector<CUIRegionInfo>::_M_insert_overflow 0x00618420, which push_back calls: Fable.exe expands all three __uninitialized_copy there (303 bytes).
++//   Up to T75 the last one is called (295 bytes); this function has its 1890 bytes either way. From T121 on this function is wrong (2103 bytes).
++// Inline-budget: __declspec(noinline) through the header opt-in FABLE_RETAIL_STLP_FIND_NOINLINE_BODY -- Fable.exe calls std::__find<long*, long> 0x0050E540 (at 0x00605ACE). Without the opt-in the
++//   function is only declared, and this one has 1891 bytes for 1890 (first difference at 0x00605ABA, the place of the unused tag; see Lever).
+ // Retail: Fable.exe 0x00605570, 1890 bytes (`ret 0Ch` at 0x00605CCF, int3 after; next function 0x00605CE0 UpdateVisitedRegions),
+-//   esp frame (sub esp,5Ch). Name: Ego_r.pdb + FableWin.pdb ?ConstructRegionDescription@CTCInventoryMap@@IAEXPAVCComponent@NUISystem@@AAVCRegion@@_N@Z
++//   esp frame (sub esp,5Ch). Name: Ego_r.pdb, FableWin.pdb and Ego_d.pdb ?ConstructRegionDescription@CTCInventoryMap@@IAEXPAVCComponent@NUISystem@@AAVCRegion@@_N@Z
+ //   (protected; Ego_r donor 0x00655290 between ConstructRegionDescriptionQuests / ...Shops / ...BuyableBuildings and ConstructQuestsScreenPC;
+ //   it calls those three and ConstructRegionDescriptionMapKeys, all with its own parent / region / pc).
+ // Callees (each checked with rel.py against retail's target): CTCBase::PeekWorld 0x00686A80, CWorld slot 13 PeekWorldMap,
+@@ -25,7 +21,7 @@
+ //   0x006001E0 / BuyableBuildings 0x00600B60 / MapKeys 0x005FB7E0, CMainGameComponent::PMainGameComponent 0x013B86A0, operator delete
+ //   0x00BFE9BC.
+ // Shape: the region-info search is written twice (retail has two complete copies of the loop: 0x006055F7 for another region,
+-//   0x00605660 after `recompute = true` for the hero's current region), each a `while` loop over UIRegionsInfo that re-reads the
++//   0x00605660 after `recompute = true` for the hero's current region), each a `for` loop over UIRegionsInfo that re-reads the
+ //   region number every pass; the `!=` arm first gives retail's layout. A miss appends a zeroed CUIRegionInfo (push_back of the
+ //   CUIRegionInfo() temporary) and tags it with the region number. The unused `text` / `misc_def` pair and the UI_MISC_THINGS_DEF lookup
+ //   are the region builders' common preamble (Shops / BuyableBuildings / MapKeys have it too). Each PC/UI template choice is an if/else
+@@ -33,7 +29,7 @@
+ //   loads it before the call and keeps it across, 0x006058B4 / 0x00605A66 / 0x00605BC4). The description uses the region def's
+ //   RegionDescription text id when the def exists and has one (two GetPRegionDef() temporaries, conditionally destroyed), else the
+ //   display name. The visited test is std::find over VisitedRegions; Shops / BuyableBuildings run only for a visited region.
+-// Levers: the two `while` loops (static frequency after them drops back to the entry's, see Inline-budget); a same-TU noinline body of
++// Lever: a same-TU noinline body of
+ //   STLport's __find that never touches its tag, so c2 homes the random_access_iterator_tag temporary in the live `region` argument slot
+ //   as retail does (0x00605ABE `lea eax,[esp+74h]`; declaration-only it took a frame byte, EXTRA_RULES "STLport tag on a LIVE argument").
+ // B_SH_FIND_LONG (2026-12-22): the row-local copy of std::__find is gone; the shared stlport/fable_algorithm.h body is used. Bytes unchanged.
+@@ -63,6 +59,7 @@
+ #define FABLE_RETAIL_STLP_FIND_NOINLINE_BODY
+ #define FABLE_RETAIL_CTEXT
+ #define FABLE_RETAIL_CDEFINITIONMANAGER
++#define FABLE_RETAIL_CDEFPOINTER_SETDYNAMICCAST_REREAD
+ #define FABLE_RETAIL_CDEFSTRINGTABLE
+ #define FABLE_RETAIL_CCLASS
+ #define FABLE_RETAIL_CRESOURCELIST
+@@ -95,38 +92,46 @@
+ #include "engine/CTCInventoryMap.h"
+ 
+ 
+-// CDefinitionManager::GetDef<T>(long, CDefPointer<const T>*) (Ego_r.pdb ??$GetDef@VCUIMiscThingsDef@NUISystem@@@CDefinitionManager@@...;
+-// out-of-line instance 0x0042B312, which the landed siblings Shops 0x006001E0 / BuyableBuildings 0x00600B60 call): the template body,
+-// visible and inlinable here; retail expands it at this row's one site (0x00605819..0x00605858).
+-template<class T> bool CDefinitionManager::GetDef(long index,CDefPointer<const T>* result)const {
+-    if(index<=0)return false;
+-    CDefPointer<const CDefClassBase> definition=GetPDefFromGlobalIndex(index);
+-    if(!definition.IsNull()) { result->SetDynamicCast(definition);return true; }
++// CDefinitionManager::GetDef<NUISystem::CUIMiscThingsDef> 0x0042B312 (Ego_r.pdb): expanded at this row's one site (0x00605819..0x00605858).
++// Fidelity: scaffolding, not retail. Fable.exe kept the size-compiled copy of this member; an explicit specialisation takes the optimize state at its place.
++// The shared header's own body of it is __declspec(noinline), for rows that call it.
++#if defined(_MSC_VER)
++#pragma optimize("y", off)
++#pragma optimize("s", on)
++#endif
++template<> inline bool CDefinitionManager::GetDef<NUISystem::CUIMiscThingsDef>(long index, CDefPointer<const NUISystem::CUIMiscThingsDef>* out) const
++{
++    if (index > 0) {
++        CDefPointer<const CDefClassBase> def = GetPDefFromGlobalIndex(index);
++        if (def.Get()) {
++            out->SetDynamicCast(def);
++            return true;
++        }
++    }
+     return false;
+ }
++#if defined(_MSC_VER)
++#pragma optimize("", on)
++#endif
+ 
+ void CTCInventoryMap::ConstructRegionDescription(NUISystem::CComponent* parent, CRegion& region, bool pc)
+ {
+     bool recompute = false;
+     CUIRegionInfo* info = NULL;
+     if (PeekWorld().PeekWorldMap().GetRegionNumberFromName(region.GetName()) != PeekWorld().PeekWorldMap().GetRegionNumberMapIsIn(GetParentThing().GetCurrentMapNumber())) {
+-        unsigned long i = 0;
+-        while (i < UIRegionsInfo.size()) {
++        for (unsigned long i = 0; i < UIRegionsInfo.size(); ++i) {
+             if (UIRegionsInfo[i].Region == PeekWorld().PeekWorldMap().GetRegionNumberFromName(region.GetName())) {
+                 info = &UIRegionsInfo[i];
+                 break;
+             }
+-            ++i;
+         }
+     } else {
+         recompute = true;
+-        unsigned long i = 0;
+-        while (i < UIRegionsInfo.size()) {
++        for (unsigned long i = 0; i < UIRegionsInfo.size(); ++i) {
+             if (UIRegionsInfo[i].Region == PeekWorld().PeekWorldMap().GetRegionNumberFromName(region.GetName())) {
+                 info = &UIRegionsInfo[i];
+                 break;
+             }
+-            ++i;
+         }
+     }
+     if (!info) {
+diff --git a/rebuild/tests/00/41/NUISystemCManager_GetMiscThingsDef_0041d8e7_test.cpp b/rebuild/tests/00/41/NUISystemCManager_GetMiscThingsDef_0041d8e7_test.cpp
+index 575f8ae0d7..5613af7f89 100644
+--- a/rebuild/tests/00/41/NUISystemCManager_GetMiscThingsDef_0041d8e7_test.cpp
++++ b/rebuild/tests/00/41/NUISystemCManager_GetMiscThingsDef_0041d8e7_test.cpp
+@@ -1,533 +1,59 @@
++// Behaviour test for NUISystem::CManager::GetMiscThingsDef 0x0041D8E7, linked with the row's object: the definition comes from the manager's own definition
++// manager, without one from the game's (asked again for the second step), and the result holds one reference of its own.
+ #include <stdio.h>
+ #include <string.h>
+-#include <stdlib.h>
+-#include <new>
+-#include <cstdio>
+-#include <cstring>
+-#ifndef _MSC_VER
+-#define __forceinline inline
+-#define __fastcall
+-#define __cdecl
+-#define __stdcall
+-#define __declspec(x)
+-#define __int64 long long
+-#endif
+ 
+-// NUISystem::CManager::GetMiscThingsDef() -- retrieve UI definition through supplied or global manager.
+-// Retail0041d8e7 length163. String ctor99EBF0/dtor99EAE0; class-array index9AD390; global44C6B0.
+-// Refcount base native destructor slot0/Delete const slot1; template erases pointee to this base.
+-#pragma optimize("s", on)
+-#pragma optimize("y", off)
+-#define CManager CManagerDonor
+-#ifndef FABLE_ENGINE_CMANAGER_H
+-#define FABLE_ENGINE_CMANAGER_H
+-// GENERATED by tools/decomp_pipeline/gen_class_headers.py -- do not edit by hand.
+-// Donor: Ego_r.pdb (ghidra_out/struct_layouts_egor.tsv) sizeof CManager = 0x100.
+-// Retail evidence: 0 trusted landed function(s); reconciliation clean.
+-// Members are original Lionhead names; `_pad_*` are unnamed bytes; opaque
+-// `unsigned char X[N]` members carry their real (composite/template) type in a comment.
+-#include <stddef.h>
+-#pragma once
+-
+-// ABI primitives for reconstructed FableTLC modules. Keep this header valid
+-// under VC7.1; modern-only language/library features belong outside Tier 0.
+-#if defined(_MSC_VER)
+-#  define FABLE_CDECL __cdecl
+-#  define FABLE_STDCALL __stdcall
+-#  define FABLE_FASTCALL __fastcall
+-#  define FABLE_THISCALL __fastcall
+-#else
+-#  define FABLE_CDECL
+-#  define FABLE_STDCALL
+-#  define FABLE_FASTCALL
+-#  define FABLE_THISCALL
+-#endif
+-
+-typedef signed char fable_i8;
+-typedef unsigned char fable_u8;
+-typedef signed short fable_i16;
+-typedef unsigned short fable_u16;
+-typedef signed int fable_i32;
+-typedef unsigned int fable_u32;
+-
+-typedef char fable_require_i8[sizeof(fable_i8) == 1 ? 1 : -1];
+-typedef char fable_require_i16[sizeof(fable_i16) == 2 ? 1 : -1];
+-typedef char fable_require_i32[sizeof(fable_i32) == 4 ? 1 : -1];
+-#ifdef _MSC_VER
+-typedef char fable_require_ptr32[sizeof(void*) == 4 ? 1 : -1];
+-#endif
+-
+-#define FABLE_JOIN_INNER(a, b) a##b
+-#define FABLE_JOIN(a, b) FABLE_JOIN_INNER(a, b)
+-#ifndef _MSC_VER
+-#define FABLE_STATIC_ASSERT(expression)
+-#else
+-#define FABLE_STATIC_ASSERT(expression) \
+-    typedef char FABLE_JOIN(fable_abi_assert_, __LINE__)[(expression) ? 1 : -1]
+-#endif
+-
+-
+-class CCPPointerInfo;
+-struct CComponent;
+-class CDefinitionManager;
+-class CGraphicDataBank;
+-class CInputManager;
+-class CMeshDataBank;
+-class CTCHeroExperience;
+-class CTCInventory;
+-class CTCInventoryAbilities;
+-class CTCInventoryClothing;
+-class CTCInventoryExperience;
+-class CTCInventoryMap;
+-class CTCInventoryQuests;
+-class CTCInventoryTrade;
+-class CTCInventoryWeapons;
+-class CThing;
+-
+-#pragma pack(push, 1)
+-struct CManager {
+-    void*                   __vftable;                       // +0x00 vptr, or first dword of a flattened base subobject
+-    unsigned char           _pad_0x04[0x4];                  // +0x04
+-    unsigned char           _pad_0x08[0x4];                  // +0x08
+-    unsigned char           _pad_0x0c[0x4];                  // +0x0c
+-    unsigned char           _pad_0x10[0x4];                  // +0x10
+-    unsigned char           _pad_0x14[0x4];                  // +0x14
+-    unsigned char           _pad_0x18[0x4];                  // +0x18
+-    unsigned char           _pad_0x1c[0x4];                  // +0x1c
+-    CGraphicDataBank*       PGraphicsBank_Data;              // +0x20 CCountedPointer<CGraphicDataBank>::Data
+-    CCPPointerInfo*         PGraphicsBank_Info;              // +0x24 CCountedPointer<CGraphicDataBank>::Info
+-    CMeshDataBank*          PMeshBank_Data;                  // +0x28 CCountedPointer<CMeshDataBank>::Data
+-    CCPPointerInfo*         PMeshBank_Info;                  // +0x2c CCountedPointer<CMeshDataBank>::Info
+-    CInputManager*          PInputManager;                   // +0x30
+-    unsigned char           Keys[0x10];                      // +0x34 map<NUISystem::CManager::EUsedKeys,long,std::less<NUISystem::CManager::EUsedKeys>,std::allocator<std::pair<NUISystem::CManager::EUsedKeys_const_,long>_>_>
+-    unsigned char           InputType[0x4];                  // +0x44 EInputType
+-    CTCHeroExperience*      PTCHeroExperience;               // +0x48
+-    CTCInventoryAbilities*  PAbilitiesInventory;             // +0x4c
+-    CTCInventoryWeapons*    PWeaponsInventory;               // +0x50
+-    CTCInventoryMap*        PMapInventory;                   // +0x54
+-    CTCInventoryQuests*     PQuestInventory;                 // +0x58
+-    CTCInventoryExperience* PExperienceInventory;            // +0x5c
+-    CTCInventory*           PInventory;                      // +0x60
+-    CTCInventoryClothing*   PInventoryClothing;              // +0x64
+-    CTCInventoryTrade*      PInventoryTrade;                 // +0x68
+-    CThing*                 PPlayer;                         // +0x6c
+-    unsigned char           ThingActionParams[0xc];          // +0x70 list<long,std::allocator<long>_>
+-    unsigned char           UIActionParams[0xc];             // +0x7c list<NUISystem::CActionParam_*,std::allocator<NUISystem::CActionParam_*>_>
+-    CDefinitionManager*     m_pDefinitionManager;            // +0x88
+-    unsigned long           NumberAugmentations;             // +0x8c
+-    unsigned char           Change[0x4];                     // +0x90 EChange
+-    unsigned char           Layers[0x10];                    // +0x94 map<long,EEngine2DLayer,std::less<long>,std::allocator<std::pair<long_const_,EEngine2DLayer>_>_>
+-    long                    MetaLayer;                       // +0xa4
+-    CComponent*             BastardChild_Data;               // +0xa8 CCountedPointer<NUISystem::CComponent>::Data
+-    CCPPointerInfo*         BastardChild_Info;               // +0xac CCountedPointer<NUISystem::CComponent>::Info
+-    unsigned char           BastardChildren[0x10];           // +0xb0 map<CCharString,CCountedPointer<NUISystem::CComponent>,std::less<CCharString>,std::allocator<std::pair<CCharString_const_,CCountedPointer<NUISystem::CComponent>_>_>_>
+-    float                   RightStickForce_X;               // +0xc0 C2DVector::X
+-    float                   RightStickForce_Y;               // +0xc4 C2DVector::Y
+-    bool                    m_bHasErrorMessage;              // +0xc8
+-    unsigned char           _pad_0xc9[0x3];                  // +0xc9
+-    CComponent*             m_pErrorMessage;                 // +0xcc
+-    bool                    Restoring;                       // +0xd0
+-    unsigned char           _pad_0xd1[0x7];                  // +0xd1
+-    double                  m_fLastRenderTime;               // +0xd8
+-    float                   MouseMovement_X;                 // +0xe0 C2DVector::X
+-    float                   MouseMovement_Y;                 // +0xe4 C2DVector::Y
+-    CComponent*             PMouseCursor;                    // +0xe8
+-    CComponent*             PDropped;                        // +0xec
+-    wchar_t                 KeyPressed;                      // +0xf0
+-    unsigned char           _pad_0xf2[0x2];                  // +0xf2
+-    float                   DescriptionScrollingOffset;      // +0xf4
+-    bool                    DescriptionScrollingToMax;       // +0xf8
+-    bool                    MouseDisabled;                   // +0xf9
+-    bool                    AssignmentItemsExpressionsSwapping; // +0xfa
+-    bool                    AssignmentSpellsSwapping;        // +0xfb
+-    unsigned char           _pad_0xfc[0x4];                  // +0xfc
+-};
+-#pragma pack(pop)
+-
+-FABLE_STATIC_ASSERT(sizeof(CManager) == 0x100);
+-FABLE_STATIC_ASSERT(offsetof(CManager, __vftable) == 0x0);
+-FABLE_STATIC_ASSERT(offsetof(CManager, PGraphicsBank_Data) == 0x20);
+-FABLE_STATIC_ASSERT(offsetof(CManager, PGraphicsBank_Info) == 0x24);
+-FABLE_STATIC_ASSERT(offsetof(CManager, PMeshBank_Data) == 0x28);
+-FABLE_STATIC_ASSERT(offsetof(CManager, PMeshBank_Info) == 0x2c);
+-FABLE_STATIC_ASSERT(offsetof(CManager, PInputManager) == 0x30);
+-FABLE_STATIC_ASSERT(offsetof(CManager, Keys) == 0x34);
+-FABLE_STATIC_ASSERT(offsetof(CManager, InputType) == 0x44);
+-FABLE_STATIC_ASSERT(offsetof(CManager, PTCHeroExperience) == 0x48);
+-FABLE_STATIC_ASSERT(offsetof(CManager, PAbilitiesInventory) == 0x4c);
+-FABLE_STATIC_ASSERT(offsetof(CManager, PWeaponsInventory) == 0x50);
+-FABLE_STATIC_ASSERT(offsetof(CManager, PMapInventory) == 0x54);
+-FABLE_STATIC_ASSERT(offsetof(CManager, PQuestInventory) == 0x58);
+-FABLE_STATIC_ASSERT(offsetof(CManager, PExperienceInventory) == 0x5c);
+-FABLE_STATIC_ASSERT(offsetof(CManager, PInventory) == 0x60);
+-FABLE_STATIC_ASSERT(offsetof(CManager, PInventoryClothing) == 0x64);
+-FABLE_STATIC_ASSERT(offsetof(CManager, PInventoryTrade) == 0x68);
+-FABLE_STATIC_ASSERT(offsetof(CManager, PPlayer) == 0x6c);
+-FABLE_STATIC_ASSERT(offsetof(CManager, ThingActionParams) == 0x70);
+-FABLE_STATIC_ASSERT(offsetof(CManager, UIActionParams) == 0x7c);
+-FABLE_STATIC_ASSERT(offsetof(CManager, m_pDefinitionManager) == 0x88);
+-FABLE_STATIC_ASSERT(offsetof(CManager, NumberAugmentations) == 0x8c);
+-FABLE_STATIC_ASSERT(offsetof(CManager, Change) == 0x90);
+-FABLE_STATIC_ASSERT(offsetof(CManager, Layers) == 0x94);
+-FABLE_STATIC_ASSERT(offsetof(CManager, MetaLayer) == 0xa4);
+-FABLE_STATIC_ASSERT(offsetof(CManager, BastardChild_Data) == 0xa8);
+-FABLE_STATIC_ASSERT(offsetof(CManager, BastardChild_Info) == 0xac);
+-FABLE_STATIC_ASSERT(offsetof(CManager, BastardChildren) == 0xb0);
+-FABLE_STATIC_ASSERT(offsetof(CManager, RightStickForce_X) == 0xc0);
+-FABLE_STATIC_ASSERT(offsetof(CManager, RightStickForce_Y) == 0xc4);
+-FABLE_STATIC_ASSERT(offsetof(CManager, m_bHasErrorMessage) == 0xc8);
+-FABLE_STATIC_ASSERT(offsetof(CManager, m_pErrorMessage) == 0xcc);
+-FABLE_STATIC_ASSERT(offsetof(CManager, Restoring) == 0xd0);
+-FABLE_STATIC_ASSERT(offsetof(CManager, m_fLastRenderTime) == 0xd8);
+-FABLE_STATIC_ASSERT(offsetof(CManager, MouseMovement_X) == 0xe0);
+-FABLE_STATIC_ASSERT(offsetof(CManager, MouseMovement_Y) == 0xe4);
+-FABLE_STATIC_ASSERT(offsetof(CManager, PMouseCursor) == 0xe8);
+-FABLE_STATIC_ASSERT(offsetof(CManager, PDropped) == 0xec);
+-FABLE_STATIC_ASSERT(offsetof(CManager, KeyPressed) == 0xf0);
+-FABLE_STATIC_ASSERT(offsetof(CManager, DescriptionScrollingOffset) == 0xf4);
+-FABLE_STATIC_ASSERT(offsetof(CManager, DescriptionScrollingToMax) == 0xf8);
+-FABLE_STATIC_ASSERT(offsetof(CManager, MouseDisabled) == 0xf9);
+-FABLE_STATIC_ASSERT(offsetof(CManager, AssignmentItemsExpressionsSwapping) == 0xfa);
+-FABLE_STATIC_ASSERT(offsetof(CManager, AssignmentSpellsSwapping) == 0xfb);
+-
+-#endif // FABLE_ENGINE_CMANAGER_H
+-
+-#undef CManager
+-#define CDefinitionManager CDefinitionManagerDonor
+-#ifndef FABLE_ENGINE_CDEFINITIONMANAGER_H
+-#define FABLE_ENGINE_CDEFINITIONMANAGER_H
+-// GENERATED by tools/decomp_pipeline/gen_class_headers.py -- do not edit by hand.
+-// Donor: Ego_r.pdb (ghidra_out/struct_layouts_egor.tsv) sizeof CDefinitionManager = 0xf0.
+-// Retail evidence: 4 trusted landed function(s); reconciliation clean.
+-// Members are original Lionhead names; `_pad_*` are unnamed bytes; opaque
+-// `unsigned char X[N]` members carry their real (composite/template) type in a comment.
+-#include <stddef.h>
+-
+-
+-class CCPPointerInfo;
+-class CCharStringData;
+-class CSymbolMap;
+-class CWideStringData;
+-struct _func___cdecl_void_CCharString_ptr;
+-
+-#pragma pack(push, 1)
+-class CDefinitionManager { public:
+-    void*                               __vftable;           // +0x00 vptr, or first dword of a flattened base subobject
+-    unsigned char                       _pad_0x04[0x4];      // +0x04
+-    unsigned char                       _pad_0x08[0x4];      // +0x08
+-    unsigned char                       _pad_0x0c[0x4];      // +0x0c
+-    unsigned char                       _pad_0x10[0x4];      // +0x10
+-    unsigned char                       _pad_0x14[0x4];      // +0x14
+-    void*                               m_classArray;        // +0x18 retail-only const CDefClassBase** (CDefinitionManager_GetPDefFromClassIndex_00c96430.cpp)
+-    unsigned char                       _pad_0x1c[0x4];      // +0x1c
+-    unsigned char                       _pad_0x20[0x4];      // +0x20
+-    unsigned char                       _pad_0x24[0x4];      // +0x24
+-    unsigned char                       _pad_0x28[0x4];      // +0x28
+-    unsigned char                       _pad_0x2c[0x4];      // +0x2c
+-    unsigned char                       _pad_0x30[0x4];      // +0x30
+-    unsigned char                       _pad_0x34[0x4];      // +0x34
+-    unsigned char                       _pad_0x38[0x4];      // +0x38
+-    void*                               PDefTypeDebugInfoMap; // +0x3c map<CCharString,CDefinitionManager::CDefTypeDebugInfo,std::less<CCharString>,std::allocator<std::pair<CCharString_const_,CDefinitionManager::CDefTypeDebugInfo>_>_> *
+-    unsigned char                       SymbolPathList[0x10]; // +0x40 vector<CWideString,std::allocator<CWideString>_>
+-    unsigned char                       CompilePathList[0x10]; // +0x50 vector<CWideString,std::allocator<CWideString>_>
+-    CSymbolMap*                         PSymbolMap_Data;     // +0x60 CCountedPointer<CSymbolMap>::Data
+-    CCPPointerInfo*                     PSymbolMap_Info;     // +0x64 CCountedPointer<CSymbolMap>::Info
+-    CSymbolMap*                         PDefinitionSymbolMap_Data; // +0x68 CCountedPointer<CSymbolMap>::Data
+-    CCPPointerInfo*                     PDefinitionSymbolMap_Info; // +0x6c CCountedPointer<CSymbolMap>::Info
+-    unsigned char                       NameCRCToIndexMap[0x14]; // +0x70 CVectorMap<unsigned_long,long,CKeyPairCompareLess<unsigned_long,long>_>
+-    unsigned char                       DefClassInfo[0x14];  // +0x84 CVectorMap<unsigned_long,CDefinitionManager::CDefClassInfo,CKeyPairCompareLess<unsigned_long,CDefinitionManager::CDefClassInfo>_>
+-    unsigned char                       CompressedDefData[0x10]; // +0x98 CArray<unsigned_char>
+-    unsigned char                       CompressedOffsets[0x14]; // +0xa8 CVectorMap<unsigned_long,unsigned_long,CKeyPairCompareLess<unsigned_long,unsigned_long>_>
+-    unsigned char                       InstantiatedDefs[0x10]; // +0xbc CArray<CDefinitionManager::CInstantiatedDefInfo_*>
+-    _func___cdecl_void_CCharString_ptr* ErrorCallback;       // +0xcc
+-    CCharStringData*                    CurrentFilename_PStringData; // +0xd0 CCharString::PStringData
+-    CWideStringData*                    CompiledFileName_PStringData; // +0xd4 CWideString::PStringData
+-    unsigned long                       DependencyCheckCRC;  // +0xd8
+-    bool                                UseSafeBinaryFormat; // +0xdc
+-    unsigned char                       _pad_0xdd[0x1];      // +0xdd
+-    unsigned char                       _pad_0xde[0x2];      // +0xde
+-    unsigned char                       RecompiledDefs[0x10]; // +0xe0 map<unsigned_long,CDefPointer<CDefClassBase>,std::less<unsigned_long>,std::allocator<std::pair<unsigned_long_const_,CDefPointer<CDefClassBase>_>_>_>
+-};
+-#pragma pack(pop)
+-
+-FABLE_STATIC_ASSERT(sizeof(CDefinitionManager) == 0xf0);
+-FABLE_STATIC_ASSERT(offsetof(CDefinitionManager, __vftable) == 0x0);
+-FABLE_STATIC_ASSERT(offsetof(CDefinitionManager, m_classArray) == 0x18);
+-FABLE_STATIC_ASSERT(offsetof(CDefinitionManager, PDefTypeDebugInfoMap) == 0x3c);
+-FABLE_STATIC_ASSERT(offsetof(CDefinitionManager, SymbolPathList) == 0x40);
+-FABLE_STATIC_ASSERT(offsetof(CDefinitionManager, CompilePathList) == 0x50);
+-FABLE_STATIC_ASSERT(offsetof(CDefinitionManager, PSymbolMap_Data) == 0x60);
+-FABLE_STATIC_ASSERT(offsetof(CDefinitionManager, PSymbolMap_Info) == 0x64);
+-FABLE_STATIC_ASSERT(offsetof(CDefinitionManager, PDefinitionSymbolMap_Data) == 0x68);
+-FABLE_STATIC_ASSERT(offsetof(CDefinitionManager, PDefinitionSymbolMap_Info) == 0x6c);
+-FABLE_STATIC_ASSERT(offsetof(CDefinitionManager, NameCRCToIndexMap) == 0x70);
+-FABLE_STATIC_ASSERT(offsetof(CDefinitionManager, DefClassInfo) == 0x84);
+-FABLE_STATIC_ASSERT(offsetof(CDefinitionManager, CompressedDefData) == 0x98);
+-FABLE_STATIC_ASSERT(offsetof(CDefinitionManager, CompressedOffsets) == 0xa8);
+-FABLE_STATIC_ASSERT(offsetof(CDefinitionManager, InstantiatedDefs) == 0xbc);
+-FABLE_STATIC_ASSERT(offsetof(CDefinitionManager, ErrorCallback) == 0xcc);
+-FABLE_STATIC_ASSERT(offsetof(CDefinitionManager, CurrentFilename_PStringData) == 0xd0);
+-FABLE_STATIC_ASSERT(offsetof(CDefinitionManager, CompiledFileName_PStringData) == 0xd4);
+-FABLE_STATIC_ASSERT(offsetof(CDefinitionManager, DependencyCheckCRC) == 0xd8);
+-FABLE_STATIC_ASSERT(offsetof(CDefinitionManager, UseSafeBinaryFormat) == 0xdc);
+-FABLE_STATIC_ASSERT(offsetof(CDefinitionManager, RecompiledDefs) == 0xe0);
+-
+-#endif // FABLE_ENGINE_CDEFINITIONMANAGER_H
+-
+-#undef CDefinitionManager
+-#define CIVCountedPointeeBase CIVCountedPointeeBaseDonor
+-#ifndef FABLE_ENGINE_CIVCOUNTEDPOINTEEBASE_H
+-#define FABLE_ENGINE_CIVCOUNTEDPOINTEEBASE_H
+-// GENERATED by tools/decomp_pipeline/gen_class_headers.py -- do not edit by hand.
+-// Donor: Ego_r.pdb (ghidra_out/struct_layouts_egor.tsv) sizeof CIVCountedPointeeBase = 0x8.
+-// Retail evidence: 0 trusted landed function(s); reconciliation clean.
+-// Members are original Lionhead names; `_pad_*` are unnamed bytes; opaque
+-// `unsigned char X[N]` members carry their real (composite/template) type in a comment.
+-#include <stddef.h>
+-
+-
+-#pragma pack(push, 1)
+-class CIVCountedPointeeBase { public:
+-    void*         __vftable;                                 // +0x00 vptr, or first dword of a flattened base subobject
+-    unsigned long IVRefCount;                                // +0x04
+-};
+-#pragma pack(pop)
+-
+-FABLE_STATIC_ASSERT(sizeof(CIVCountedPointeeBase) == 0x8);
+-FABLE_STATIC_ASSERT(offsetof(CIVCountedPointeeBase, __vftable) == 0x0);
+-FABLE_STATIC_ASSERT(offsetof(CIVCountedPointeeBase, IVRefCount) == 0x4);
+-
+-#endif // FABLE_ENGINE_CIVCOUNTEDPOINTEEBASE_H
+-
+-#undef CIVCountedPointeeBase
+-#define CCharString CCharStringDonor
+-#pragma once
+-
+-#include <stddef.h>
+-
+-
+-
+-class CWideStringData
+-{ public:
+-    wchar_t* text;
+-    fable_u32 unknown04;
+-    fable_u32 unknown08;
+-    fable_i32 owners;
+-};
+-
+-#pragma pack(push, 1)
+-class CCharStringData
+-{ public:
+-    char* text;
+-    fable_u32 unknown04;
+-    fable_u32 unknown08;
+-    fable_u8 flags0C;
+-    fable_i32 owners;
+-};
+-#pragma pack(pop)
+-
+-class CCharString;
+-
+-class CWideString
++static int g_faults;
++static void Check(bool ok, const char* what) { if (!ok) { printf("FAIL %s\n", what); ++g_faults; } }
++struct SDef { void** table; long references; long fill[0x68]; };                                  // the UI definition: reference count at +4
++static SDef g_def; static int g_defGone;
++static void __fastcall DefGone(void* self) { Check(self == &g_def && g_def.references == 0, "slot 1 of the definition"); ++g_defGone; }
++static void __fastcall OtherSlot(void*) { printf("FAIL another slot is called\n"); ++g_faults; }
++static void* g_defTable[8] = { (void*)OtherSlot, (void*)DefGone, (void*)OtherSlot, (void*)OtherSlot, (void*)OtherSlot, (void*)OtherSlot, (void*)OtherSlot, (void*)OtherSlot };
++static char g_managers[2][4]; static char* g_current = g_managers[0]; static char* g_indexOf; static char* g_lookupIn; static bool g_switch, g_has = true;
++static int g_strings, g_gets, g_indexes, g_lookups; static long g_index;
++extern "C" void* __fastcall Games() { ++g_gets; return g_current; }
++extern "C" long __fastcall Index(void* self, int, void* const* name, long classIndex)
+ {
+-public:
+-    CWideString();
+-    CWideString(const CWideString& other);
+-    explicit CWideString(const wchar_t* text);
+-    ~CWideString();
+-    operator const wchar_t*() const;
+-    long GetLength() const;
+-    const CWideString& operator=(const CWideString& other);
+-    const CWideString& operator=(const wchar_t* text);
+-    const CWideString& operator+=(const CWideString& other);
+-    const CWideString& operator+=(const wchar_t* text);
+-    bool operator!=(const wchar_t* other) const;
+-
+-    static CWideString FABLE_FASTCALL CreateFromCharString(
+-        const CCharString& text);
+-
+-private:
+-    explicit CWideString(const CCharString& text);
+-    void UnassignString();
+-    CWideStringData* AllocStringData(
+-        const wchar_t* text,
+-        long length);
+-
+-    CWideStringData* storage_;
+-};
+-
+-CWideString FABLE_FASTCALL operator+(
+-    const CWideString& left,
+-    const CWideString& right);
+-CWideString FABLE_FASTCALL operator+(
+-    const CWideString& left,
+-    const wchar_t* right);
+-CWideString FABLE_FASTCALL operator+(
+-    const wchar_t* left,
+-    const CWideString& right);
+-
+-class CCharString
+-{
+-public:
+-    CCharString();
+-    CCharString(const char* text, long length);
+-    ~CCharString();
+-    operator const char*() const;
+-    const CCharString& operator=(const CCharString& other);
+-    const CCharString& operator=(const char* text);
+-    CWideString ToWideString() const;
+-
+-private:
+-    void UnassignString();
+-    CCharStringData* AllocStringData(
+-        const char* text,
+-        long length);
+-
+-    CCharStringData* storage_;
+-};
+-
+-CCharString FABLE_FASTCALL operator+(
+-    const CCharString& left,
+-    const char* right);
+-
+-// Retail folds equivalent narrow/wide string lifetime helpers. These counters
+-// remain separate because their addresses and object families are distinct.
+-extern fable_i32 g_CWideStringInstanceCount_013BCA20;
+-extern fable_i32 g_CCharStringInstanceCount_013BD800;
+-extern wchar_t g_FableEmptyWideString_0129A8E0[1];
+-
+-FABLE_STATIC_ASSERT(sizeof(CWideStringData) == 0x10);
+-FABLE_STATIC_ASSERT(sizeof(CCharStringData) == 0x11);
+-FABLE_STATIC_ASSERT(sizeof(CWideString) == 0x04);
+-FABLE_STATIC_ASSERT(sizeof(CCharString) == 0x04);
+-
+-#undef CCharString
+-class CCharString { public: CCharStringData* Data; CCharString(const char*,long); CCharString(const CCharString&); ~CCharString(); };
+-class CIVCountedPointeeBase { public:
+- virtual ~CIVCountedPointeeBase();
+- virtual void Delete() const;
+- unsigned long IVRefCount;
+- void AddReference(){++IVRefCount;}
+- void DecRef(){--IVRefCount;}
+- void RemoveReference(){DecRef();if(GetRefCount()==0)Delete();}
+- long GetRefCount()const{return IVRefCount;}
+-};
+-template<class T> class CDefPointer { public:
+- CIVCountedPointeeBase* PObject;
+- CDefPointer():PObject(0){}
+- CDefPointer(const CDefPointer& p):PObject(p.PObject){if(PObject)PObject->AddReference();}
+- ~CDefPointer(){if(PObject)PObject->RemoveReference();}
+- CDefPointer& operator=(const CDefPointer& p){if(PObject!=p.PObject){if(PObject){PObject->RemoveReference();PObject=0;}PObject=p.PObject;if(PObject)PObject->AddReference();}return *this;}
+-};
+-class CDefClassBase;
+-namespace NUISystem { class CUIMiscThingsDef; class CUIIconsDef; }
+-class CDefinitionManager { public:
+- CDefPointer<const CDefClassBase> GetPDefFromGlobalIndex(long) const; //009ad9e0
+- long GetGlobalIndexFromClassIndex(const CCharString&,long)const; //009ad390
+- bool GetDef(long,CDefPointer<NUISystem::CUIMiscThingsDef>*); //0042b312
+- bool GetDef(long,CDefPointer<NUISystem::CUIIconsDef>*); //0042b374
+-};
+-#pragma auto_inline(off)
+-bool CDefinitionManager::GetDef(long index,CDefPointer<NUISystem::CUIMiscThingsDef>* out){
+- if(index>0){ CDefPointer<const CDefClassBase> value=GetPDefFromGlobalIndex(index); if(value.PObject){
+-  if(out->PObject!=value.PObject){if(out->PObject){out->PObject->RemoveReference();out->PObject=0;}out->PObject=value.PObject;if(out->PObject)out->PObject->AddReference();}return true;
+- }}return false;
+-}
+-bool CDefinitionManager::GetDef(long index,CDefPointer<NUISystem::CUIIconsDef>* out){
+- if(index>0){ CDefPointer<const CDefClassBase> value=GetPDefFromGlobalIndex(index); if(value.PObject){
+-  if(out->PObject!=value.PObject){if(out->PObject){out->PObject->RemoveReference();out->PObject=0;}out->PObject=value.PObject;if(out->PObject)out->PObject->AddReference();}return true;
+- }}return false;
++    Check(self == g_indexOf && classIndex == 1 && strcmp((const char*)name[0], "UI_MISC_THINGS_DEF") == 0, "GetGlobalIndexFromClassIndex"); ++g_indexes;
++    if (g_switch) g_current = g_managers[1];
++    return g_index;
+ }
+-#pragma auto_inline(on)
+-CDefinitionManager* __fastcall GetDefinitionManager(); //0044c6b0
+-namespace NUISystem {
+-class CManager { public:
+- // Explicit native member projection: PDB donor+88 is retail+64 (0041d8f3).
+- // Header preserved above; preceding UI state is opaque, no fabricated vtable slots.
+- unsigned char NativeUIState[0x64];
+- CDefinitionManager* m_pDefinitionManager;
+- CDefPointer<CUIMiscThingsDef> GetMiscThingsDef();
+- CDefPointer<CUIIconsDef> GetIconsDef();
+-};
+-}
+-#ifdef _MSC_VER
+-FABLE_STATIC_ASSERT(offsetof(NUISystem::CManager,m_pDefinitionManager)==0x64);
+-FABLE_STATIC_ASSERT(offsetof(CIVCountedPointeeBase,IVRefCount)==4);
+-FABLE_STATIC_ASSERT(sizeof(CDefPointer<NUISystem::CUIIconsDef>)==4);
+-FABLE_STATIC_ASSERT(sizeof(CIVCountedPointeeBase)==sizeof(CIVCountedPointeeBaseDonor));
+-#endif
+-CDefPointer<NUISystem::CUIMiscThingsDef> NUISystem::CManager::GetMiscThingsDef(){
+- CDefPointer<CUIMiscThingsDef> result;
+- if(m_pDefinitionManager){
+-   long index; { CCharString name("UI_MISC_THINGS_DEF",-1); index=m_pDefinitionManager->GetGlobalIndexFromClassIndex(name,1); }
+-   m_pDefinitionManager->GetDef(index,&result);
+- } else {
+-   long index; { CCharString name("UI_MISC_THINGS_DEF",-1); index=GetDefinitionManager()->GetGlobalIndexFromClassIndex(name,1); }
+-   GetDefinitionManager()->GetDef(index,&result);
+- }
+- return result;
+-}
+-
+-
+-#include <stdio.h>
+-#include <string.h>
+-static int good=1, deleted=0, getglobal=0, lookups=0, getCalls=0, strings=0;
+-static long lookupIndex=7;
+-static bool hasDef=true;
+-static CDefinitionManager managerA,managerB;
+-static CDefinitionManager* globalManager=&managerA;
+-static CDefinitionManager* expectedLookup=&managerA;
+-static CDefinitionManager* expectedGet=&managerA;
+-static bool switchGlobal=false;
+-static CIVCountedPointeeBase* returned=0;
+-static const char* expectedName="UI_MISC_THINGS_DEF";
+-CIVCountedPointeeBase::~CIVCountedPointeeBase(){}
+-void CIVCountedPointeeBase::Delete()const{++deleted;}
+-struct DefinitionFixture : CIVCountedPointeeBase {
+- DefinitionFixture(){IVRefCount=1;}
+- virtual ~DefinitionFixture(){}
+- virtual void Delete()const{++deleted;}
+-};
+-CCharString::CCharString(const char* s,long n){
+- if(n!=-1)good=0;Data=new CCharStringData;Data->text=new char[strlen(s)+1];strcpy(Data->text,s);Data->owners=1;++strings;
++extern "C" SDef** __fastcall Lookup(void* self, int, SDef** result, long index)
++{
++    Check(self == g_lookupIn && index == g_index && g_strings == 0, "GetPDefFromGlobalIndex"); ++g_lookups;
++    if (g_has) ++g_def.references; *result = g_has ? &g_def : 0; return result;
+ }
+-CCharString::CCharString(const CCharString& r):Data(r.Data){++Data->owners;}
+-CCharString::~CCharString(){if(--Data->owners==0){delete[] Data->text;delete Data;--strings;}}
+-CDefinitionManager* __fastcall GetDefinitionManager(){++getglobal;return globalManager;}
+-long CDefinitionManager::GetGlobalIndexFromClassIndex(const CCharString& name,long classIndex)const{
+- ++lookups;if(this!=expectedLookup||classIndex!=1||strcmp(name.Data->text,expectedName))good=0;
+- if(switchGlobal)globalManager=&managerB;
+- return lookupIndex;
++#pragma comment(linker, "/alternatename:?Get@CGameDefinitionManager@@SIAAV1@XZ=@Games@0")
++#pragma comment(linker, "/alternatename:?GetGlobalIndexFromClassIndex@CDefinitionManager@@QBEJABVCCharString@@J@Z=@Index@16")
++#pragma comment(linker, "/alternatename:?GetPDefFromGlobalIndex@CDefinitionManager@@QBE?AV?$CDefPointer@$$CBVCDefClassBase@@@@J@Z=@Lookup@16")
++extern "C" void** __fastcall MakeString(void** self, int, const char* text, long length) { Check(length == -1, "length of the text"); self[0] = (void*)text; ++g_strings; return self; }
++extern "C" void __fastcall DropString(void** self) { Check(self[0] != (void*)-1, "a string is destroyed twice"); self[0] = (void*)-1; --g_strings; }   // the slot does not hold 0 afterwards
++#pragma comment(linker, "/alternatename:??0CCharString@@QAE@PBDJ@Z=@MakeString@16")
++#pragma comment(linker, "/alternatename:??1CCharString@@QAE@XZ=@DropString@4")
++extern "C" SDef** __fastcall GetDef(void* self, int, SDef** result);
++#pragma comment(linker, "/alternatename:@GetDef@12=?GetMiscThingsDef@CManager@NUISystem@@UAE?AV?$CDefPointer@VCUIMiscThingsDef@NUISystem@@@@XZ")
++
++// own: the manager has a definition manager; change: the game's one changes between the two steps
++static void Dirty() { long below[48]; memset(below, 0x44, sizeof(below)); }                             // the stack that the row gets does not hold 0
++static void Run(bool own, bool change, long index, bool has, long references)
++{
++    // the first word of the frame holds the manager's address at the start, so the address has bit 2 set: a result slot that is not cleared shows
++    void* block[0x1d]; void** ui = block + (((unsigned long)block & 4) == 0); int i; for (i = 0; i < 0x1c; ++i) ui[i] = (void*)OtherSlot;
++    ui[0x64 / 4] = own ? g_managers[0] : 0; g_current = own ? g_managers[1] : g_managers[0]; g_indexOf = g_managers[0]; g_lookupIn = change ? g_managers[1] : g_managers[0]; g_switch = change;
++    g_index = index; g_has = has; g_def.references = references; g_strings = g_gets = g_indexes = g_lookups = g_defGone = 0;
++    SDef* result = (SDef*)1; bool found = index > 0 && has;
++    Dirty();
++    Check(GetDef(ui, 0, &result) == &result, "the hidden result is returned");
++    Check(result == (found ? &g_def : 0) && g_def.references == references + found && g_defGone == 0, "the result holds one reference");
++    Check(g_strings == 0 && g_indexes == 1 && g_lookups == (index > 0) && g_gets == (own ? 0 : 2), "number of calls");
++    for (i = 0; i < 0x1c; ++i) Check(i == 0x64 / 4 || ui[i] == (void*)OtherSlot, "the manager stays as it is");
+ }
+-CDefPointer<const CDefClassBase> CDefinitionManager::GetPDefFromGlobalIndex(long index) const{
+- ++getCalls;if(this!=expectedGet||index!=lookupIndex||strings)good=0;
+- CDefPointer<const CDefClassBase> result;result.PObject=hasDef?returned:0;if(result.PObject)result.PObject->AddReference();return result;
++int main()
++{
++    g_def.table = g_defTable;
++    for (int own = 0; own < 2; ++own) { Run(own != 0, false, 7, true, 1); Run(own != 0, false, 7, true, 0); Run(own != 0, false, 7, false, 1); Run(own != 0, false, 0, true, 1); Run(own != 0, false, -1, true, 1); }
++    Run(false, true, 7, true, 1);
++    if (g_faults) return 1;
++    printf("0041d8e7_TEST PASS\n"); return 0;
+ }
+-static void reset(){deleted=getglobal=lookups=getCalls=strings=0;lookupIndex=7;hasDef=true;globalManager=&managerA;expectedLookup=&managerA;expectedGet=&managerA;switchGlobal=false;}
+-int main(){
+- DefinitionFixture definition;returned=&definition;
+- NUISystem::CManager ui;
+- // local and global lookup; global accessor must be reread after lookup callback.
+- for(int mode=0;mode<3;++mode){
+- reset();ui.m_pDefinitionManager=mode==0?&managerA:0;
+- if(mode==2){switchGlobal=true;expectedGet=&managerB;}
+- { CDefPointer<NUISystem::CUIMiscThingsDef> result=ui.GetMiscThingsDef();
+-   if(result.PObject!=&definition||definition.GetRefCount()!=2||strings||deleted||lookups!=1||getCalls!=1||getglobal!=(mode?2:0))good=0;
+-   {CDefPointer<NUISystem::CUIMiscThingsDef> copy(result);if(definition.GetRefCount()!=3)good=0;}
+-   if(definition.GetRefCount()!=2)good=0;
+- }
+- if(definition.GetRefCount()!=1||deleted)good=0;
+- }
+- // Invalid index and absent definition both preserve the default null output.
+- for(int mode=0;mode<4;++mode){
+- reset();ui.m_pDefinitionManager=(mode&1)?0:&managerA;
+- if(mode<2)lookupIndex=0;else hasDef=false;
+- {CDefPointer<NUISystem::CUIMiscThingsDef> result=ui.GetMiscThingsDef();if(result.PObject||strings||definition.GetRefCount()!=1||getCalls!=(mode<2?0:1))good=0;}
+- if(deleted)good=0;
+- }
+- // Native slot1 deletion and final owner release, using genuine virtual methods.
+- reset();definition.IVRefCount=0;ui.m_pDefinitionManager=&managerA;
+- {CDefPointer<NUISystem::CUIMiscThingsDef> result=ui.GetMiscThingsDef();if(definition.GetRefCount()!=1||deleted)good=0;}
+- if(definition.GetRefCount()!=0||deleted!=1||strings)good=0;
+- printf("0041d8e7_TEST %s\n",good?"PASS":"FAIL");return good?0:1;
+-}
+\ No newline at end of file
+diff --git a/rebuild/tests/00/5c/CTCInventoryWeapons_ConstructWeaponDescriptionWeight_005c770c_test.cpp b/rebuild/tests/00/5c/CTCInventoryWeapons_ConstructWeaponDescriptionWeight_005c770c_test.cpp
+index 78317024b6..5ca5a08efc 100644
+--- a/rebuild/tests/00/5c/CTCInventoryWeapons_ConstructWeaponDescriptionWeight_005c770c_test.cpp
++++ b/rebuild/tests/00/5c/CTCInventoryWeapons_ConstructWeaponDescriptionWeight_005c770c_test.cpp
+@@ -1,36 +1,95 @@
+-// Behaviour test for CTCInventoryWeapons::ConstructWeaponDescriptionWeight @ 0x005C770C: weight line only for melee classes, heavy/light by class
+-#include <cstdio>
+-#include <cstring>
+-static void Describe(char* out, int melee, long weaponClass, const long* augSlots, int augCount, long slotCount, long* copied)
++// Behaviour test for CTCInventoryWeapons::ConstructWeaponDescriptionWeight 0x005C770C, linked with the row's object: a melee weapon gets the weight line, "heavy" (class 2) or
++// "light" (class 1); another weapon gets nothing. The initial augmentations of the item go into a local vector of NumberOfSlots values, whose storage is freed once.
++#include <stdio.h>
++#include <string.h>
++
++static int g_faults;
++static void Check(bool ok, const char* what) { if (!ok) { printf("FAIL %s\n", what); ++g_faults; } }
++struct SDef { void** table; long references; long fill[0x68]; };                                  // a definition: reference count at +4
++static SDef g_misc, g_item, g_weapon, g_augment; static int g_gone[4];
++static int Which(const void* def) { return def == &g_misc ? 0 : def == &g_item ? 1 : def == &g_weapon ? 2 : def == &g_augment ? 3 : -1; }
++static void __fastcall DefGone(SDef* self) { int i = Which(self); Check(i >= 0 && self->references == 0, "slot 1 of a definition"); if (i >= 0) ++g_gone[i]; }
++static void __fastcall OtherSlot(void*) { printf("FAIL another slot is called\n"); ++g_faults; }
++static char g_games[4], g_own[4], g_subs[4], g_bank[4]; static long g_menu[4]; static int g_strings, g_wides, g_refreshed, g_lookups; static bool g_hasAugment;
++extern "C" void** __fastcall MakeString(void** self, int, const char* text, long length) { Check(length == -1, "length of the text"); self[0] = (void*)text; ++g_strings; return self; }
++extern "C" void __fastcall DropString(void** self) { Check(self[0] != (void*)-1, "a string is destroyed twice"); self[0] = (void*)-1; --g_strings; }   // the slot does not hold 0 afterwards
++extern "C" void* __fastcall Games() { return g_games; }
++extern "C" void* __fastcall Own(const void* self) { Check(self == g_menu, "GetDefinitionManager"); return g_own; }
++extern "C" void __fastcall Refresh(const void* self) { Check(self == g_menu, "RefreshActiveWeaponData"); ++g_refreshed; }
++extern "C" long __fastcall Index(void* self, int, void* const* name, long classIndex) { Check(self == g_games && classIndex == 1 && strcmp((const char*)name[0], "UI_MISC_THINGS_DEF") == 0, "GetGlobalIndexFromClassIndex"); return 7; }
++static SDef** Give(SDef** result, SDef* def) { Check(def != 0, "a definition that nobody asked for"); if (def) ++def->references; *result = def; ++g_lookups; return result; }
++extern "C" SDef** __fastcall Lookup(void* self, int, SDef** result, long index) { return Give(result, self == g_games && index == 7 ? &g_misc : self == g_own && index == 55 ? &g_item : 0); }
++extern "C" SDef** __fastcall LookupSub(void* self, int, SDef** result, long index) { return Give(result, self == g_subs && index == 21 ? &g_weapon : self == g_subs && index == 22 ? &g_augment : 0); }
++static const long* __fastcall SubInfo(const void* self, int, void* const* name)                      // slot 14 of the item definition
+ {
+-    long data[8];
+-    int i;
+-    for (i = 0; i < 8; ++i) data[i] = 0;
+-    long n = slotCount;
+-    for (i = 0; i < augCount && i < n; ++i) data[i] = augSlots[i];
+-    *copied = i;
+-    out[0] = 0;
+-    if (melee) {
+-        std::strcat(out, "WEIGHT:kg");
+-        if (weaponClass == 2) std::strcat(out, "HEAVY");
+-        else if (weaponClass == 1) std::strcat(out, "LIGHT");
+-    }
++    static const long weapon[2] = { 21, -1 }, augment[2] = { 22, -1 }; Check(self == &g_item, "GetPSubDefInfo");
++    if (strcmp((const char*)name[0], "CWeaponDef") == 0) return weapon;
++    Check(strcmp((const char*)name[0], "CObjectAugmentationsDef") == 0, "name of the sub definition"); return g_hasAugment ? augment : 0;
++}
++struct SVector { long* first; long* last; long* end; };
++static long g_block[8]; static int g_fills, g_frees; static long g_slots; static const long* g_expected; static bool g_inside;
++extern "C" void __fastcall Fill(SVector* self, int, long* position, unsigned count, const long* value)
++{
++    Check(self->first == 0 && self->last == 0 && position == 0 && (long)count == g_slots && *value == 0 && count <= 8, "_M_fill_insert");
++    const long* data = (const long*)self;   // the per-item data that the vector begins: four zero words, "new" set, no default index
++    Check(data[3] == 0 && data[4] == 0 && data[5] == 0 && *(const char*)(data + 6) == 1 && data[7] == -1, "the per-item data");
++    if (count == 0) return; ++g_fills;
++    for (unsigned i = 0; i < count && i < 8; ++i) g_block[i] = *value; self->first = g_block; self->last = self->end = g_block + count;
++}
++extern "C" void __cdecl free(void* block)
++{
++    if (!g_inside) return;
++    Check(block == g_block && g_fills == 1, "free"); ++g_frees; for (long i = 0; i < g_slots; ++i) Check(g_block[i] == g_expected[i], "the augmentations of the item");
++}
++extern "C" bool __fastcall Melee(long weaponClass) { Check(weaponClass == g_weapon.fill[0x24 / 4], "IsMeleeWeaponClass"); return weaponClass < 4; }
++// a wide string is a pointer to a text of the test
++static char g_sum[64]; static char g_out[128]; static char* g_text;
++extern "C" void** __fastcall TextOf(void* self, int, void** result, void* const* symbol) { Check(self == g_bank, "GetTextBySymbol"); *result = symbol[0]; ++g_wides; return result; }
++extern "C" void** __fastcall Plus(void** result, void* const* a, void* const* b) { sprintf(g_sum, "%s%s", (const char*)a[0], (const char*)b[0]); *result = g_sum; ++g_wides; return result; }
++extern "C" void* __fastcall Append(char** self, int, void* const* text) { Check(self == &g_text, "operator+="); strcat(g_text, (const char*)text[0]); strcat(g_text, ";"); return self; }
++extern "C" void __fastcall DropWide(void** self) { Check(self[0] != 0, "a wide string is destroyed twice"); self[0] = 0; --g_wides; }
++static void* g_component[6]; extern "C" void* g_game = g_component;
++#pragma comment(linker, "/alternatename:?PMainGameComponent@CMainGameComponent@@1PAV1@A=_g_game")
++#pragma comment(linker, "/alternatename:??0CCharString@@QAE@PBDJ@Z=@MakeString@16")
++#pragma comment(linker, "/alternatename:??1CCharString@@QAE@XZ=@DropString@4")
++#pragma comment(linker, "/alternatename:??1CWideString@@QAE@XZ=@DropWide@4")
++#pragma comment(linker, "/alternatename:??YCWideString@@QAEABV0@ABV0@@Z=@Append@12")
++#pragma comment(linker, "/alternatename:??H@YI?AVCWideString@@ABV0@0@Z=@Plus@12")
++#pragma comment(linker, "/alternatename:?GetTextBySymbol@CDataBank@NGameText@@QBE?BVCWideString@@ABVCCharString@@@Z=@TextOf@16")
++#pragma comment(linker, "/alternatename:?IsMeleeWeaponClass@CTCWeapon@@SI_NW4EWeaponClass@@@Z=@Melee@4")
++#pragma comment(linker, "/alternatename:?Get@CGameDefinitionManager@@SIAAV1@XZ=@Games@0")
++#pragma comment(linker, "/alternatename:?GetDefinitionManager@CTCBase@@IBEABVCGameDefinitionManager@@XZ=@Own@4")
++#pragma comment(linker, "/alternatename:?RefreshActiveWeaponData@CTCInventoryWeapons@@QBEXXZ=@Refresh@4")
++#pragma comment(linker, "/alternatename:?GetGlobalIndexFromClassIndex@CDefinitionManager@@QBEJABVCCharString@@J@Z=@Index@16")
++#pragma comment(linker, "/alternatename:?GetPDefFromGlobalIndex@CDefinitionManager@@QBE?AV?$CDefPointer@$$CBVCDefClassBase@@@@J@Z=@Lookup@16")
++#pragma comment(linker, "/alternatename:?GetPDefFromGlobalIndex@CDefinitionManager@@IAE?AV?$CDefPointer@VCDefClassBase@@@@J@Z=@LookupSub@16")
++#pragma comment(linker, "/alternatename:?_M_fill_insert@?$vector@JV?$allocator@J@std@@@std@@QAEXPAJIABJ@Z=@Fill@20")
++extern "C" void __fastcall Describe(const void* self, int, char** text, long item, float damage);
++#pragma comment(linker, "/alternatename:@Describe@20=?ConstructWeaponDescriptionWeight@CTCInventoryWeapons@@QBEXAAVCWideString@@JM@Z")
++
++static void Dirty() { long below[48]; memset(below, 0x44, sizeof(below)); }                             // the stack that the row gets does not hold 0
++static void Run(long weaponClass, bool hasAugment, long slots, int initial, const long* expected, long references, const char* text)
++{
++    static long values[4] = { 5, 6, 7, 8 }; SDef* const defs[4] = { &g_misc, &g_item, &g_weapon, &g_augment }; int i;
++    g_hasAugment = hasAugment; g_slots = slots; g_expected = expected; g_out[0] = 0; g_text = g_out; g_strings = g_wides = g_refreshed = g_lookups = g_fills = g_frees = 0;
++    for (i = 0; i < 4; ++i) { defs[i]->references = references; g_gone[i] = 0; }
++    g_weapon.fill[0x24 / 4] = weaponClass; g_augment.fill[0x20 / 4] = slots; g_augment.fill[0x38 / 4] = (long)values; g_augment.fill[0x3c / 4] = (long)(values + initial);
++    Dirty();
++    g_inside = true; Describe(g_menu, 0, &g_text, 55, 1.5f); g_inside = false;
++    Check(strcmp(g_out, text) == 0, "the text"); Check(g_strings == 0 && g_wides == 0 && g_refreshed == 1 && g_lookups == 3 + hasAugment, "number of calls");
++    Check(g_fills == (hasAugment && slots > 0) && g_frees == g_fills, "the storage of the vector is freed once");
++    for (i = 0; i < 4; ++i) Check(defs[i]->references == references && g_gone[i] == (references == 0 && (i != 3 || hasAugment)), "a definition is let go once");
++    Check(values[0] == 5 && values[1] == 6 && values[2] == 7 && values[3] == 8, "the definition stays as it is");
+ }
+ int main()
+ {
+-    int ok = 1;
+-    char buf[64];
+-    long slots[3] = { 5, 6, 7 };
+-    long copied = 0;
+-    Describe(buf, 1, 2, slots, 3, 2, &copied);
+-    if (std::strcmp(buf, "WEIGHT:kgHEAVY") != 0 || copied != 2) ok = 0;
+-    Describe(buf, 1, 1, slots, 1, 4, &copied);
+-    if (std::strcmp(buf, "WEIGHT:kgLIGHT") != 0 || copied != 1) ok = 0;
+-    Describe(buf, 1, 3, slots, 0, 4, &copied);
+-    if (std::strcmp(buf, "WEIGHT:kg") != 0 || copied != 0) ok = 0;
+-    Describe(buf, 0, 2, slots, 3, 3, &copied);
+-    if (buf[0] != 0) ok = 0;
+-    if (!ok) { std::printf("005c770c_TEST FAIL\n"); return 1; }
+-    std::printf("005c770c_TEST PASS\n");
+-    return 0;
+-}
+\ No newline at end of file
++    static void* table[24]; static void* itemTable[24]; int i; for (i = 0; i < 24; ++i) table[i] = itemTable[i] = (void*)OtherSlot;
++    table[1] = itemTable[1] = (void*)DefGone; itemTable[14] = (void*)SubInfo; g_misc.table = g_weapon.table = g_augment.table = table; g_item.table = itemTable;
++    g_item.fill[0x14 / 4] = (long)g_subs; g_misc.fill[0x34 / 4] = (long)"_"; g_component[0x14 / 4] = g_bank;
++    static const long two[2] = { 5, 6 }, four[4] = { 5, 0, 0, 0 }, none[3] = { 0, 0, 0 };
++    Run(2, true, 2, 3, two, 1, "TEXT_GUI_MENU_WEAPON_WEIGHT_;TEXT_GUI_MENU_HEAVY;"); Run(1, true, 4, 1, four, 0, "TEXT_GUI_MENU_WEAPON_WEIGHT_;TEXT_GUI_MENU_LIGHT;");
++    Run(3, true, 3, 0, none, 1, "TEXT_GUI_MENU_WEAPON_WEIGHT_;"); Run(4, true, 2, 2, two, 1, ""); Run(2, true, 0, 2, none, 1, "TEXT_GUI_MENU_WEAPON_WEIGHT_;TEXT_GUI_MENU_HEAVY;");
++    Run(1, false, 2, 2, two, 0, "TEXT_GUI_MENU_WEAPON_WEIGHT_;TEXT_GUI_MENU_LIGHT;");
++    if (g_faults) return 1;
++    printf("005c770c_TEST PASS\n"); return 0;
++}
+diff --git a/rebuild/tests/00/5e/CTCInventoryAbilities_GetMiscThingsDef_005ee3b3_test.cpp b/rebuild/tests/00/5e/CTCInventoryAbilities_GetMiscThingsDef_005ee3b3_test.cpp
+index 368dc71bd0..a5097cf0b6 100644
+--- a/rebuild/tests/00/5e/CTCInventoryAbilities_GetMiscThingsDef_005ee3b3_test.cpp
++++ b/rebuild/tests/00/5e/CTCInventoryAbilities_GetMiscThingsDef_005ee3b3_test.cpp
+@@ -1,136 +1,55 @@
+-// Behaviour test for 005ee3b3: src/005ee3b3.cpp copied verbatim (the function body and its same-TU stand-ins), the remaining
+-// declared callees stubbed below so calls and arguments are observable. CTCInventoryAbilities::GetMiscThingsDef()
+-#include "fable_compiler.h"
+-#include <cstdio>
+-#include <cstring>
+-static int fails = 0;
+-#define CHECK(c) do { if (!(c)) { ++fails; printf("FAIL %d: %s\n", __LINE__, #c); } } while (0)
+-// ---- source (verbatim) ----
+-// CTCInventoryAbilities::GetMiscThingsDef() -- look up the "UI_MISC_THINGS_DEF" definition's index and return a counted pointer to that def
+-// Retail: Fable.exe (TLC, VC7.1) function @ 0x005EE3B3, length 101 bytes, `ret 4` (hidden result pointer; `this` in ecx
+-//   unused).
+-// Identity: called with ecx = the component and a frame result slot from CTCInventoryAbilities code (0x005EEEB5,
+-//   0x005F1B69, ... ; 0x005EE418 is CTCInventoryAbilities::FrameUpdate), so it is a member of that TU's class; the
+-//   catalog label "CCreatureAction_CastStrengthMultiStrikeProper" is propagated. Ego_r.pdb names it
+-//   `?GetMiscThingsDef@CTCInventoryAbilities@@ABE?BV?$CDefPointer@$$CBVCUIMiscThingsDef@NUISystem@@@@XZ`.
+-// Callees: CCharString::CCharString(const char*, long) @ 0x0099EBF0, CGameDefinitionManager::Get @ 0x0044C6B0 (returns
+-//          the global manager), CDefinitionManager::GetDefGlobalIndex(const CCharString&, bool) @ 0x009AD390 (manifest
+-//          label "ActualToUniqueIndex" is propagated), CCharString::~CCharString @ 0x0099EAE0,
+-//          CDefinitionManager::GetDef<T>(long, CDefPointer<T>*) @ 0x0042B312.
+-// Shape: a size-optimised frame-pointer TU (`optimize("y",off)` + `("s",on)`: `push ebp ; mov ebp,esp ... leave`,
+-//   `and dword ptr [ebp-4],0`); the name string lives in its own block and its frame word is reused by the def
+-//   pointer local (zeroed by its inline constructor); `return def;` copy-constructs the hidden result (add-ref) and the
+-//   local's destructor releases -- one shared null test with both `inc`/`dec [ecx+4]` kept, slot 1 on zero.
+-// Leaf: GetMiscThingsDef
+-// Fix (retry 10): the def local's release stays register-held once GetDef<T> has its same-TU operator=-shaped body
+-//   (defreal), and CGameDefinitionManager::Get is the `__fastcall` static returning a reference (a plain static Get()
+-//   hoisted `lea eax,[ebp-4]` above `push 1`).
+-void ReleaseDef_s7(void* def);   // stand-in: the def's release (count decrement, Destroy on zero)
+-#pragma optimize("y", off)
+-#pragma optimize("s", on)
+-
+-class CCharString { public:
+-    void* m_pData;
+-    CCharString(const char* text, long length = -1);   // 0x0099EBF0
+-    ~CCharString();                                     // 0x0099EAE0
+-};
+-
+-struct CDefBase {                           // counted game definition: vtable + reference count
+-    virtual void v00();
+-    virtual void Destroy();                 // slot 1
+-    long m_refCount;                        // +4
+-};
+-
+-template <class T>
+-class CDefPointer { public:
+-    T* m_pDef;
+-    FABLE_FORCEINLINE CDefPointer() : m_pDef(0) { }
+-    FABLE_FORCEINLINE CDefPointer(const CDefPointer& other) : m_pDef(other.m_pDef) { if (m_pDef) ++m_pDef->m_refCount; }
+-    FABLE_FORCEINLINE ~CDefPointer() { if (m_pDef) { if (--m_pDef->m_refCount == 0) m_pDef->Destroy(); } }
+-};
+-
+-struct CUIMiscThingsDef : CDefBase { };
+-
+-class CDefinitionManager { public:
+-    long GetDefGlobalIndex(const CCharString& name, bool mustExist);          // 0x009AD390
+-    template <class T> bool GetDef(long index, CDefPointer<T>* result);        // 0x0042B312 (one instantiation)
+-};
+-void* FindDef_s7r_0();
+-#pragma auto_inline(off)
+-// Same-TU body of GetDef (retail instantiates it in this TU): fetch the def, then assign it to the out pointer the way
+-// CDefPointer::operator= does (read the old pointer, release it when different, store the new one).
+-template <class T> __declspec(noinline) bool CDefinitionManager::GetDef(long p0, CDefPointer<T>* out)
++// Behaviour test for CTCInventoryAbilities::GetMiscThingsDef 0x005EE3B3, linked with the row's object: the UI definition is looked up in the game's definition
++// manager by the index of its class name, and the result holds one reference of its own.
++#include <stdio.h>
++#include <string.h>
++
++static int g_faults;
++static void Check(bool ok, const char* what) { if (!ok) { printf("FAIL %s\n", what); ++g_faults; } }
++struct SDef { void** table; long references; long fill[0x68]; };                                  // the UI definition: reference count at +4
++static SDef g_def; static int g_defGone;
++static void __fastcall DefGone(void* self) { Check(self == &g_def && g_def.references == 0, "slot 1 of the definition"); ++g_defGone; }
++static void __fastcall OtherSlot(void*) { printf("FAIL another slot is called\n"); ++g_faults; }
++static void* g_defTable[8] = { (void*)OtherSlot, (void*)DefGone, (void*)OtherSlot, (void*)OtherSlot, (void*)OtherSlot, (void*)OtherSlot, (void*)OtherSlot, (void*)OtherSlot };
++static char g_managers[2][4]; static char* g_current = g_managers[0]; static char* g_indexOf; static char* g_lookupIn; static bool g_switch, g_has = true;
++static int g_strings, g_gets, g_indexes, g_lookups; static long g_index;
++extern "C" void* __fastcall Games() { ++g_gets; return g_current; }
++extern "C" long __fastcall Index(void* self, int, void* const* name, long classIndex)
+ {
+-    void* def = FindDef_s7r_0();
+-    if (!def)
+-        return false;
+-    void* old = *(void**)out;
+-    if (old != def) {
+-        if (old)
+-            ReleaseDef_s7(old);
+-        *(void**)out = def;
+-    }
+-    return true;
++    Check(self == g_indexOf && classIndex == 1 && strcmp((const char*)name[0], "UI_MISC_THINGS_DEF") == 0, "GetGlobalIndexFromClassIndex"); ++g_indexes;
++    if (g_switch) g_current = g_managers[1];
++    return g_index;
+ }
+-#pragma auto_inline(on)
+-
+-class CGameDefinitionManager : public CDefinitionManager { public:
+-    static CGameDefinitionManager& __fastcall Get();   // 0x0044C6B0
+-};
+-
+-class CTCInventoryAbilities { public:
+-    CDefPointer<CUIMiscThingsDef> GetMiscThingsDef() const;
+-};
+-
+-CDefPointer<CUIMiscThingsDef> CTCInventoryAbilities::GetMiscThingsDef() const
++extern "C" SDef** __fastcall Lookup(void* self, int, SDef** result, long index)
+ {
+-    long index;
+-    {
+-        CCharString name("UI_MISC_THINGS_DEF", -1);
+-        index = CGameDefinitionManager::Get().GetDefGlobalIndex(name, true);
+-    }
+-    {
+-        CDefPointer<CUIMiscThingsDef> def;      // sibling block: shares the string's frame word
+-        CGameDefinitionManager::Get().GetDef(index, &def);
+-        return def;
+-    }
++    Check(self == g_lookupIn && index == g_index && g_strings == 0, "GetPDefFromGlobalIndex"); ++g_lookups;
++    if (g_has) ++g_def.references; *result = g_has ? &g_def : 0; return result;
++}
++#pragma comment(linker, "/alternatename:?Get@CGameDefinitionManager@@SIAAV1@XZ=@Games@0")
++#pragma comment(linker, "/alternatename:?GetGlobalIndexFromClassIndex@CDefinitionManager@@QBEJABVCCharString@@J@Z=@Index@16")
++#pragma comment(linker, "/alternatename:?GetPDefFromGlobalIndex@CDefinitionManager@@QBE?AV?$CDefPointer@$$CBVCDefClassBase@@@@J@Z=@Lookup@16")
++extern "C" void** __fastcall MakeString(void** self, int, const char* text, long length) { Check(length == -1, "length of the text"); self[0] = (void*)text; ++g_strings; return self; }
++extern "C" void __fastcall DropString(void** self) { Check(self[0] != (void*)-1, "a string is destroyed twice"); self[0] = (void*)-1; --g_strings; }   // the slot does not hold 0 afterwards
++#pragma comment(linker, "/alternatename:??0CCharString@@QAE@PBDJ@Z=@MakeString@16")
++#pragma comment(linker, "/alternatename:??1CCharString@@QAE@XZ=@DropString@4")
++extern "C" SDef** __fastcall GetDef(const void* self, int, SDef** result);
++#pragma comment(linker, "/alternatename:@GetDef@12=?GetMiscThingsDef@CTCInventoryAbilities@@ABE?BV?$CDefPointer@$$CBVCUIMiscThingsDef@NUISystem@@@@XZ")
++
++static void Dirty() { long below[48]; memset(below, 0x44, sizeof(below)); }                             // the stack that the row gets does not hold 0
++static void Run(bool change, long index, bool has, long references)
++{
++    long menu[4] = { 1, 2, 3, 4 }; g_current = g_indexOf = g_managers[0]; g_lookupIn = change ? g_managers[1] : g_managers[0]; g_switch = change;
++    g_index = index; g_has = has; g_def.references = references; g_strings = g_gets = g_indexes = g_lookups = g_defGone = 0;
++    SDef* result = (SDef*)1; bool found = index > 0 && has;
++    Dirty();
++    Check(GetDef(menu, 0, &result) == &result, "the hidden result is returned");
++    Check(result == (found ? &g_def : 0) && g_def.references == references + found && g_defGone == 0, "the result holds one reference");
++    Check(g_strings == 0 && g_indexes == 1 && g_gets == 2 && g_lookups == (index > 0), "number of calls");
++    Check(menu[0] == 1 && menu[1] == 2 && menu[2] == 3 && menu[3] == 4, "the menu stays as it is");
+ }
+-
+-// ---- stubs and driver ----
+-void CDefBase::v00() {}
+-static const char* g_text = 0; static int g_strDtor = 0;
+-CCharString::CCharString(const char* text, long length) { g_text = text; m_pData = (void*)text; }
+-CCharString::~CCharString() { ++g_strDtor; }
+-static CGameDefinitionManager g_gdm;
+-CGameDefinitionManager& __fastcall CGameDefinitionManager::Get() { return g_gdm; }
+-static const char* g_asked = 0; static bool g_must = false; static long g_index = 0; static long g_defIndex = 0;
+-long CDefinitionManager::GetDefGlobalIndex(const CCharString& name, bool mustExist) { g_asked = (const char*)name.m_pData; g_must = mustExist; return g_index; }
+-static CUIMiscThingsDef g_def; static void* g_found = 0;
+-void* FindDef_s7r_0() { return g_found; }
+-static int g_released = 0; void ReleaseDef_s7(void* def) { ++g_released; }
+-static int g_destroyed = 0;
+-void CDefBase::Destroy() { ++g_destroyed; }
+ int main()
+ {
+-    CTCInventoryAbilities inv;
+-    g_index = 9; g_found = &g_def; g_def.m_refCount = 1;
+-    {
+-        CDefPointer<CUIMiscThingsDef> r = inv.GetMiscThingsDef();
+-        CHECK(strcmp(g_text, "UI_MISC_THINGS_DEF") == 0); CHECK(g_asked == g_text); CHECK(g_must == true); CHECK(g_strDtor == 1);
+-        CHECK(r.m_pDef == &g_def); CHECK(g_def.m_refCount == 1); CHECK(g_destroyed == 0);   // +1 for the result, -1 for the local
+-        r.m_pDef = 0;
+-    }
+-    g_found = 0;
+-    {
+-        CDefPointer<CUIMiscThingsDef> r = inv.GetMiscThingsDef();
+-        CHECK(r.m_pDef == 0); CHECK(g_strDtor == 2); CHECK(g_destroyed == 0);
+-    }
+-    g_found = &g_def; g_def.m_refCount = 0;          // a def nobody else holds: the result keeps it alive
+-    {
+-        CDefPointer<CUIMiscThingsDef> r = inv.GetMiscThingsDef();
+-        CHECK(r.m_pDef == &g_def); CHECK(g_def.m_refCount == 0); CHECK(g_destroyed == 1);   // the local's release hit zero
+-        r.m_pDef = 0;
+-    }
+-    if (fails == 0) printf("005ee3b3_TEST PASS\n"); else printf("005ee3b3_TEST FAIL\n");
+-    return fails;
+-}
+\ No newline at end of file
++    g_def.table = g_defTable;
++    Run(false, 9, true, 1); Run(false, 9, true, 0); Run(false, 9, false, 1); Run(false, 0, true, 1); Run(false, -1, true, 1); Run(true, 9, true, 1);
++    if (g_faults) return 1;
++    printf("005ee3b3_TEST PASS\n"); return 0;
++}
+diff --git a/rebuild/tests/00/5f/CTCInventoryMap_ConstructRegionDescriptionMapKeys_005fb7e0_test.cpp b/rebuild/tests/00/5f/CTCInventoryMap_ConstructRegionDescriptionMapKeys_005fb7e0_test.cpp
+index 77ced4dae0..5e4d719487 100644
+--- a/rebuild/tests/00/5f/CTCInventoryMap_ConstructRegionDescriptionMapKeys_005fb7e0_test.cpp
++++ b/rebuild/tests/00/5f/CTCInventoryMap_ConstructRegionDescriptionMapKeys_005fb7e0_test.cpp
+@@ -1,308 +1,74 @@
+-// Behaviour test for 005fb7e0: src/005fb7e0.cpp copied verbatim (the function body and its same-TU stand-ins), the remaining
+-// declared callees stubbed below so calls and arguments are observable. CTCInventoryMap::ConstructRegionDescriptionMapKeys(NUISystem::CComponent* parent, CRegion* region, bool pc)
+-#include "fable_compiler.h"
+-#include <cstdio>
+-#include <cstring>
+-static int fails = 0;
+-#define CHECK(c) do { if (!(c)) { ++fails; printf("FAIL %d: %s\n", __LINE__, #c); } } while (0)
+-// ---- source (verbatim) ----
+-// CTCInventoryMap::ConstructRegionDescriptionMapKeys(NUISystem::CComponent* parent, CRegion* region, bool pc) -- creates the map-keys container component (PC or console layout) and adds it under the parent
+-// Retail 0x005FB7E0, 272 bytes (+ int3), `ret 0Ch`, esp frame (speed TU); `this` and `region` are unused (the
+-// retail body keeps only the container part: an unused CWideString local and the UI misc-things def fetch survive).
+-// Callees: CManager::GetInstance 0x0041E5F2 (__fastcall), CWideString() 0x0099AED0 / ~CWideString
+-// 0x0099B510, CCharString(const char*, long) 0x0099EBF0 / ~CCharString 0x0099EAE0, CGameDefinitionManager::Get
+-// 0x0044C6B0 (__fastcall), CDefinitionManager::GetGlobalIndexFromClassIndex(const CCharString&, long) const
+-// 0x009AD390 (manifest "COptimisedPrimitive::ActualToUniqueIndex" is propagated), CDefinitionManager::GetDef<T>
+-// (long, CDefPointer<T>*) 0x0042B312, CManager::CreateComponent(const CCharString&, bool) 0x0041DB1D,
+-// CCountedPointer<CComponent>::Reset(CComponent*) 0x00429C6F, the parent's virtual slot 59 (+0xEC, AddChild(const
+-// CCountedPointer<CComponent>&)), operator delete 0x00BFE9BC (the count block).
+-// Shape: the class name converts implicitly (built first, then re-addressed with `lea`); the container is an if/else
+-// of two complete Reset(CreateComponent(...)) statements whose implicit CCharString temporaries live in the dead `pc`
+-// argument slot, tail-merged by VC7.1 after the literal push; the counted pointer's inline destructor releases the
+-// count block ({refs, __fastcall destroy, object}) and zeroes both words; the def pointer releases through the
+-// pointee's inline Release() (ecx) with no zero store.
+-void ReleaseDef_s7(void* def);   // stand-in: the def's release (count decrement, Destroy on zero)
+-class CCharString { public:
+-    void* m_pStringData;
+-    CCharString(const char* text, long length = -1);   // 0x0099EBF0
+-    ~CCharString();                                    // 0x0099EAE0
+-};
+-class CWideString { public:
+-    void* m_pStringData;
+-    CWideString();                                     // 0x0099AED0
+-    ~CWideString();                                    // 0x0099B510
+-};
+-void operator delete(void* p);                         // 0x00BFE9BC
++// Behaviour test for CTCInventoryMap::ConstructRegionDescriptionMapKeys 0x005FB7E0, linked with the row's object: the UI definition is looked up and let go again, the
++// container component of the console or PC layout is created and given to the parent. A parent that keeps it holds the only reference afterwards; otherwise the component is
++// destroyed once, through slot 0 of its class table with flag 1, and its count block is freed once.
++#include <stdio.h>
++#include <string.h>
+ 
+-static FABLE_FORCEINLINE bool DecRefToZero(long& count) { return --count == 0; }
+-class CDefPointeeBase { public:
+-    virtual void v00();
+-    virtual void Destroy();                            // slot 1
+-    long m_refCount;                                   // +0x04
+-    void Release()
+-    {
+-        if (DecRefToZero(m_refCount))
+-            Destroy();
+-    }
+-};
+-template <class T> class CDefPointer { public:
+-    T* Object;
+-    CDefPointer() : Object(0) {}
+-    ~CDefPointer()
+-    {
+-        if (Object)
+-            Object->Release();
+-    }
+-};
+-struct CUIMiscThingsDef : CDefPointeeBase {};
+-class CDefinitionManager { public:
+-    long GetGlobalIndexFromClassIndex(const CCharString& className, long classIndex) const;   // 0x009AD390
+-    template <class T> bool GetDef(long globalIndex, CDefPointer<T>* out);                     // 0x0042B312
+-};
+-void* FindDef_s7r_0();
+-long TmplSink_s7_0(const void* self, long seen);   // stand-in: the work FindDef_s7r_0 does (outside the bytes graded here)
+-#pragma auto_inline(off)
+-// Same-TU stand-in for the FindDef_s7r_0 instantiation (template bodies are compiled in the caller's TU): reads the const-reference
+-// arguments (not the empty tags), stores the out pointers, lets no argument escape.
+-__declspec(noinline) void* FindDef_s7r_0()
++struct SInfo { long references; void (__fastcall* destroy)(void*); void* data; };                 // CCPPointerInfo
++struct SPointer { void* data; SInfo* info; };                                                     // CCountedPointer<CComponent>
++struct SDef { void** table; long references; long fill[0x68]; };                                  // the UI definition: reference count at +4
++struct SComponent { void** table; long fill[0x7f]; };
++static int g_faults, g_news, g_frees, g_created, g_destroyed, g_defGone; static char g_pool[16][64]; static int g_live[16];
++static void Check(bool ok, const char* what) { if (!ok) { printf("FAIL %s\n", what); ++g_faults; } }
++void* __cdecl operator new(size_t size) { if (g_news == 16 || size > 64) { Check(false, "operator new"); return g_pool[0]; } g_live[g_news] = 1; return g_pool[g_news++]; }
++void __cdecl operator delete(void* block)
+ {
+-    long r = TmplSink_s7_0(0, 0);
+-    return (void*)r;
++    int i = 0; while (i < g_news && g_pool[i] != block) ++i;
++    Check(i < g_news && g_live[i] == 1, "a block that was not made here, or is freed twice"); if (i < g_news) g_live[i] = 0; ++g_frees;
+ }
+-#pragma auto_inline(on)
+-#pragma auto_inline(off)
+-// Same-TU body of GetDef (retail instantiates it in this TU): fetch the def, then assign it to the out pointer the way
+-// CDefPointer::operator= does (read the old pointer, release it when different, store the new one).
+-template <class T> __declspec(noinline) bool CDefinitionManager::GetDef(long p0, CDefPointer<T>* out)
++static char g_manager[16]; static SDef g_def; static SComponent g_component[2];
++extern "C" void* __fastcall Instance() { return g_manager; }
++static void* __fastcall Destroy(void* self, int, unsigned flag) { Check((self == &g_component[0] || self == &g_component[1]) && flag == 1, "slot 0"); ++g_destroyed; return self; }
++static void __fastcall DefGone(void* self) { Check(self == &g_def && g_def.references == 0, "slot 1 of the definition"); ++g_defGone; }
++static void __fastcall OtherSlot(void*) { printf("FAIL another slot is called\n"); ++g_faults; }
++static void* g_table[160]; static void* g_otherTable[160]; static void* g_defTable[8];
++static void MakeTables()
+ {
+-    void* def = FindDef_s7r_0();
+-    if (!def)
+-        return false;
+-    void* old = *(void**)out;
+-    if (old != def) {
+-        if (old)
+-            ReleaseDef_s7(old);
+-        *(void**)out = def;
+-    }
+-    return true;
++    for (int i = 0; i < 160; ++i) g_table[i] = g_otherTable[i] = (void*)OtherSlot;
++    for (int k = 0; k < 8; ++k) g_defTable[k] = (void*)OtherSlot;
++    g_table[0] = (void*)Destroy; g_defTable[1] = (void*)DefGone;
+ }
+-#pragma auto_inline(on)
+-class CGameDefinitionManager : public CDefinitionManager { public:
+-    static CGameDefinitionManager& __fastcall Get();   // 0x0044C6B0
+-};
+-
+-struct SCountBlock {
+-    long  m_references;                                // +0
+-    void (__fastcall* m_pfnDestroy)(void*);            // +4: per-type deleter, object in ecx
+-    void* m_pObject;                                   // +8
+-};
+-template <class T> class CCountedPointer { public:
+-    T*           m_pObject;                            // +0
+-    SCountBlock* m_pCount;                             // +4
+-    CCountedPointer() : m_pObject(0), m_pCount(0) {}
+-    ~CCountedPointer()
+-    {
+-        if (m_pCount) {
+-            if (--m_pCount->m_references == 0) {
+-                m_pCount->m_pfnDestroy(m_pCount->m_pObject);
+-                delete m_pCount;
+-            }
+-        }
+-        m_pObject = 0;
+-        m_pCount = 0;
+-    }
+-    void Reset(T* object);                             // 0x00429C6F
+-};
+-
+-namespace NUISystem {
+-class CComponent { public:
+-    virtual void v000();
+-    virtual void v001();
+-    virtual void v002();
+-    virtual void v003();
+-    virtual void v004();
+-    virtual void v005();
+-    virtual void v006();
+-    virtual void v007();
+-    virtual void v008();
+-    virtual void v009();
+-    virtual void v010();
+-    virtual void v011();
+-    virtual void v012();
+-    virtual void v013();
+-    virtual void v014();
+-    virtual void v015();
+-    virtual void v016();
+-    virtual void v017();
+-    virtual void v018();
+-    virtual void v019();
+-    virtual void v020();
+-    virtual void v021();
+-    virtual void v022();
+-    virtual void v023();
+-    virtual void v024();
+-    virtual void v025();
+-    virtual void v026();
+-    virtual void v027();
+-    virtual void v028();
+-    virtual void v029();
+-    virtual void v030();
+-    virtual void v031();
+-    virtual void v032();
+-    virtual void v033();
+-    virtual void v034();
+-    virtual void v035();
+-    virtual void v036();
+-    virtual void v037();
+-    virtual void v038();
+-    virtual void v039();
+-    virtual void v040();
+-    virtual void v041();
+-    virtual void v042();
+-    virtual void v043();
+-    virtual void v044();
+-    virtual void v045();
+-    virtual void v046();
+-    virtual void v047();
+-    virtual void v048();
+-    virtual void v049();
+-    virtual void v050();
+-    virtual void v051();
+-    virtual void v052();
+-    virtual void v053();
+-    virtual void v054();
+-    virtual void v055();
+-    virtual void v056();
+-    virtual void v057();
+-    virtual void v058();
+-    virtual void AddChild(const CCountedPointer<CComponent>& child);   // slot 59 (+0xEC)
+-};
+-class CManager { public:
+-    CComponent* CreateComponent(const CCharString& definition, bool b);   // 0x0041DB1D
+-    static CManager* __fastcall GetInstance();                      // 0x0041E5F2 ?GetInstance@CManager@NUISystem@@SIPAV12@XZ
+-};
++#pragma comment(linker, "/alternatename:?GetInstance@CManager@NUISystem@@SIPAV12@XZ=@Instance@0")
++static int g_strings, g_wides, g_lookups, g_added; static const char* g_name; static long g_index; static bool g_keep; static SPointer g_kept; static SComponent g_parent; static char g_games[4];
++extern "C" void* __fastcall Games() { return g_games; }
++extern "C" void** __fastcall MakeString(void** self, int, const char* text, long length) { Check(length == -1, "length of the text"); self[0] = (void*)text; ++g_strings; return self; }
++extern "C" void __fastcall DropString(void** self) { Check(self[0] != 0, "a string is destroyed twice"); self[0] = 0; --g_strings; }
++extern "C" void** __fastcall MakeWide(void** self) { self[0] = g_games; ++g_wides; return self; }
++extern "C" void __fastcall DropWide(void** self) { Check(self[0] == g_games, "a wide string is destroyed twice"); self[0] = 0; --g_wides; }
++extern "C" long __fastcall Index(void* self, int, void* const* name, long classIndex) { Check(self == g_games && classIndex == 1 && strcmp((const char*)name[0], "UI_MISC_THINGS_DEF") == 0, "GetGlobalIndexFromClassIndex"); return g_index; }
++extern "C" SDef** __fastcall Lookup(void* self, int, SDef** result, long index) { Check(self == g_games && index == g_index, "GetPDefFromGlobalIndex"); ++g_lookups; ++g_def.references; *result = &g_def; return result; }
++extern "C" void* __fastcall Create(void* self, int, void* const* name, unsigned char modal) { Check(self == g_manager && modal == 0 && strcmp((const char*)name[0], g_name) == 0, "CreateComponent"); ++g_created; return &g_component[0]; }
++static void __fastcall AddChild(void* self, int, const SPointer* child)
++{
++    Check(self == &g_parent && child->data == &g_component[0] && child->info != 0 && child->info->references == 1 && child->info->data == &g_component[0], "AddChild"); ++g_added;
++    if (g_keep) { g_kept = *child; ++g_kept.info->references; }
+ }
+-class CRegion;
++#pragma comment(linker, "/alternatename:?Get@CGameDefinitionManager@@SIAAV1@XZ=@Games@0")
++#pragma comment(linker, "/alternatename:??0CCharString@@QAE@PBDJ@Z=@MakeString@16")
++#pragma comment(linker, "/alternatename:??1CCharString@@QAE@XZ=@DropString@4")
++#pragma comment(linker, "/alternatename:??0CWideString@@QAE@XZ=@MakeWide@4")
++#pragma comment(linker, "/alternatename:??1CWideString@@QAE@XZ=@DropWide@4")
++#pragma comment(linker, "/alternatename:?GetGlobalIndexFromClassIndex@CDefinitionManager@@QBEJABVCCharString@@J@Z=@Index@16")
++#pragma comment(linker, "/alternatename:?GetPDefFromGlobalIndex@CDefinitionManager@@QBE?AV?$CDefPointer@$$CBVCDefClassBase@@@@J@Z=@Lookup@16")
++#pragma comment(linker, "/alternatename:?CreateComponent@CManager@NUISystem@@QAEPAVCComponent@2@ABVCCharString@@_N@Z=@Create@16")
++extern "C" void __fastcall MakeKeys(void* self, int, void* parent, void* region, bool pc);
++#pragma comment(linker, "/alternatename:@MakeKeys@20=?ConstructRegionDescriptionMapKeys@CTCInventoryMap@@IAEXPAVCComponent@NUISystem@@AAVCRegion@@_N@Z")
+ 
+-class CTCInventoryMap { public:
+-    void ConstructRegionDescriptionMapKeys(NUISystem::CComponent* parent, CRegion* region, bool pc);
+-};
+-
+-void CTCInventoryMap::ConstructRegionDescriptionMapKeys(NUISystem::CComponent* parent, CRegion* region, bool pc)
++static void Run(bool pc, bool keep, long index, long references)
+ {
+-    NUISystem::CManager* manager = NUISystem::CManager::GetInstance();
+-    CWideString text;
+-    CDefPointer<CUIMiscThingsDef> miscDef;
+-    long index = CGameDefinitionManager::Get().GetGlobalIndexFromClassIndex("UI_MISC_THINGS_DEF", 1);
+-    CGameDefinitionManager::Get().GetDef(index, &miscDef);
+-    CCountedPointer<NUISystem::CComponent> container;
+-    if (pc)
+-        container.Reset(manager->CreateComponent("PC_MAP_KEYS_CONTAINER", false));
+-    else
+-        container.Reset(manager->CreateComponent("UI_MAP_KEYS_CONTAINER", false));
+-    parent->AddChild(container);
++    int map[4] = { 1, 2, 3, 4 }, region[4] = { 5, 6, 7, 8 }; g_name = pc ? "PC_MAP_KEYS_CONTAINER" : "UI_MAP_KEYS_CONTAINER"; g_keep = keep; g_index = index; g_def.references = references;
++    g_news = g_frees = g_created = g_destroyed = g_defGone = g_lookups = g_added = 0;
++    MakeKeys(map, 0, &g_parent, region, pc);
++    Check(g_created == 1 && g_added == 1 && g_news == 1 && g_strings == 0 && g_wides == 0, "number of calls");
++    Check(g_lookups == (index > 0) && g_def.references == references && g_defGone == (index > 0 && references == 0), "the definition is let go");
++    if (keep) Check(g_kept.info->references == 1 && g_destroyed == 0 && g_frees == 0, "the parent holds the only reference");
++    else Check(g_destroyed == 1 && g_frees == 1 && g_live[0] == 0, "nobody keeps it: destroyed once, the count block freed once");
++    Check(map[0] == 1 && map[3] == 4 && region[0] == 5 && region[3] == 8, "the menu and the region stay as they are");
+ }
+-
+-// ---- stubs and driver ----
+-void CDefPointeeBase::v00() {}
+-void NUISystem::CComponent::v000() {}
+-void NUISystem::CComponent::v001() {}
+-void NUISystem::CComponent::v002() {}
+-void NUISystem::CComponent::v003() {}
+-void NUISystem::CComponent::v004() {}
+-void NUISystem::CComponent::v005() {}
+-void NUISystem::CComponent::v006() {}
+-void NUISystem::CComponent::v007() {}
+-void NUISystem::CComponent::v008() {}
+-void NUISystem::CComponent::v009() {}
+-void NUISystem::CComponent::v010() {}
+-void NUISystem::CComponent::v011() {}
+-void NUISystem::CComponent::v012() {}
+-void NUISystem::CComponent::v013() {}
+-void NUISystem::CComponent::v014() {}
+-void NUISystem::CComponent::v015() {}
+-void NUISystem::CComponent::v016() {}
+-void NUISystem::CComponent::v017() {}
+-void NUISystem::CComponent::v018() {}
+-void NUISystem::CComponent::v019() {}
+-void NUISystem::CComponent::v020() {}
+-void NUISystem::CComponent::v021() {}
+-void NUISystem::CComponent::v022() {}
+-void NUISystem::CComponent::v023() {}
+-void NUISystem::CComponent::v024() {}
+-void NUISystem::CComponent::v025() {}
+-void NUISystem::CComponent::v026() {}
+-void NUISystem::CComponent::v027() {}
+-void NUISystem::CComponent::v028() {}
+-void NUISystem::CComponent::v029() {}
+-void NUISystem::CComponent::v030() {}
+-void NUISystem::CComponent::v031() {}
+-void NUISystem::CComponent::v032() {}
+-void NUISystem::CComponent::v033() {}
+-void NUISystem::CComponent::v034() {}
+-void NUISystem::CComponent::v035() {}
+-void NUISystem::CComponent::v036() {}
+-void NUISystem::CComponent::v037() {}
+-void NUISystem::CComponent::v038() {}
+-void NUISystem::CComponent::v039() {}
+-void NUISystem::CComponent::v040() {}
+-void NUISystem::CComponent::v041() {}
+-void NUISystem::CComponent::v042() {}
+-void NUISystem::CComponent::v043() {}
+-void NUISystem::CComponent::v044() {}
+-void NUISystem::CComponent::v045() {}
+-void NUISystem::CComponent::v046() {}
+-void NUISystem::CComponent::v047() {}
+-void NUISystem::CComponent::v048() {}
+-void NUISystem::CComponent::v049() {}
+-void NUISystem::CComponent::v050() {}
+-void NUISystem::CComponent::v051() {}
+-void NUISystem::CComponent::v052() {}
+-void NUISystem::CComponent::v053() {}
+-void NUISystem::CComponent::v054() {}
+-void NUISystem::CComponent::v055() {}
+-void NUISystem::CComponent::v056() {}
+-void NUISystem::CComponent::v057() {}
+-void NUISystem::CComponent::v058() {}
+-static NUISystem::CManager g_fem;
+-NUISystem::CManager* __fastcall NUISystem::CManager::GetInstance() { return &g_fem; }
+-static int g_wctor = 0, g_wdtor = 0;
+-CWideString::CWideString() { ++g_wctor; m_pStringData = 0; }
+-CWideString::~CWideString() { ++g_wdtor; }
+-static const char* g_texts[8]; static int g_nText = 0, g_strDtor = 0;
+-CCharString::CCharString(const char* text, long length) { g_texts[g_nText++] = text; m_pStringData = (void*)text; }
+-CCharString::~CCharString() { ++g_strDtor; }
+-static CGameDefinitionManager g_gdm;
+-CGameDefinitionManager& __fastcall CGameDefinitionManager::Get() { return g_gdm; }
+-static const char* g_className = 0; static long g_classIndex = 0;
+-long CDefinitionManager::GetGlobalIndexFromClassIndex(const CCharString& className, long classIndex) const
+-{ g_className = (const char*)className.m_pStringData; g_classIndex = classIndex; return 33; }
+-static int g_destroyDef = 0;
+-void CDefPointeeBase::Destroy() { ++g_destroyDef; }
+-static CUIMiscThingsDef g_def;
+-long TmplSink_s7_0(const void* self, long seen) { return (long)&g_def; }
+-static int g_relDef = 0; void ReleaseDef_s7(void* def) { ++g_relDef; }
+-static NUISystem::CComponent g_made; static const char* g_createName = 0; static bool g_createB = true;
+-NUISystem::CComponent* NUISystem::CManager::CreateComponent(const CCharString& definition, bool b)
+-{ g_createName = (const char*)definition.m_pStringData; g_createB = b; return &g_made; }
+-static int g_deleted = 0;
+-static void __fastcall DestroyComponent(void* object) { ++g_deleted; }
+-template <> void CCountedPointer<NUISystem::CComponent>::Reset(NUISystem::CComponent* object)
+-{ m_pObject = object; m_pCount = new SCountBlock; m_pCount->m_references = 1; m_pCount->m_pfnDestroy = DestroyComponent; m_pCount->m_pObject = object; }
+-static const CCountedPointer<NUISystem::CComponent>* g_added = 0; static NUISystem::CComponent* g_addedObj = 0; static NUISystem::CComponent* g_parent = 0;
+-void NUISystem::CComponent::AddChild(const CCountedPointer<CComponent>& child) { g_parent = this; g_added = &child; g_addedObj = child.m_pObject; }
+ int main()
+ {
+-    static NUISystem::CComponent parent; static CTCInventoryMap map;
+-    g_def.m_refCount = 1;
+-    map.ConstructRegionDescriptionMapKeys(&parent, 0, true);
+-    CHECK(g_wctor == 1 && g_wdtor == 1); CHECK(strcmp(g_className, "UI_MISC_THINGS_DEF") == 0); CHECK(g_classIndex == 1);
+-    CHECK(strcmp(g_createName, "PC_MAP_KEYS_CONTAINER") == 0); CHECK(g_createB == false);
+-    CHECK(g_parent == &parent); CHECK(g_addedObj == &g_made); CHECK(g_deleted == 1);                  // container released at exit
+-    CHECK(g_def.m_refCount == 0); CHECK(g_destroyDef == 1); CHECK(g_relDef == 0); CHECK(g_strDtor == 2);
+-    g_def.m_refCount = 2;
+-    map.ConstructRegionDescriptionMapKeys(&parent, 0, false);
+-    CHECK(strcmp(g_createName, "UI_MAP_KEYS_CONTAINER") == 0); CHECK(g_deleted == 2); CHECK(g_def.m_refCount == 1); CHECK(g_destroyDef == 1);
+-    if (fails == 0) printf("005fb7e0_TEST PASS\n"); else printf("005fb7e0_TEST FAIL\n");
+-    return fails;
+-}
+\ No newline at end of file
++    MakeTables(); g_otherTable[0xec / 4] = (void*)AddChild; g_component[0].table = g_table; g_parent.table = g_otherTable; g_def.table = g_defTable;
++    Run(true, true, 7, 1); Run(false, true, 7, 1); Run(true, false, 7, 0); Run(false, false, 0, 1);
++    if (g_faults) return 1;
++    printf("005fb7e0_TEST PASS\n"); return 0;
++}
+diff --git a/rebuild/tests/00/5f/CTCInventoryMap_GetRelativePosOnMap_005fb630_test.cpp b/rebuild/tests/00/5f/CTCInventoryMap_GetRelativePosOnMap_005fb630_test.cpp
+index 306bdd1baa..14edbf13b3 100644
+--- a/rebuild/tests/00/5f/CTCInventoryMap_GetRelativePosOnMap_005fb630_test.cpp
++++ b/rebuild/tests/00/5f/CTCInventoryMap_GetRelativePosOnMap_005fb630_test.cpp
+@@ -1,37 +1,71 @@
+-// Behaviour test for CTCInventoryMap::GetRelativePosOnMap (0x005FB630): the extent is the bounding box of records 1..n-1
+-// (record 0 ignored) and the result is position * (map size / extent) per axis.
+-#include <cstdio>
++// Behaviour test for CTCInventoryMap::GetRelativePosOnMap 0x005FB630, linked with the row's object: the bounding box of the maps 1..n-1 (map 0 is left out) is the
++// extent of the world, and the result is the position times the size of the world map (UI definition) divided by that extent. Without maps nothing is written.
++#include <stdio.h>
++#include <string.h>
+ 
+-struct Box { long x0, y0, x1, y1; };
+-static bool Relative(const Box* boxes, long n, float mapW, float mapH, float px, float py, float* rx, float* ry)
++static int g_faults;
++static void Check(bool ok, const char* what) { if (!ok) { printf("FAIL %s\n", what); ++g_faults; } }
++struct SDef { void** table; long references; long fill[0x68]; };                                  // the UI definition: reference count at +4
++static SDef g_def; static int g_defGone;
++static void __fastcall DefGone(void* self) { Check(self == &g_def && g_def.references == 0, "slot 1 of the definition"); ++g_defGone; }
++static void __fastcall OtherSlot(void*) { printf("FAIL another slot is called\n"); ++g_faults; }
++static void* g_defTable[8] = { (void*)OtherSlot, (void*)DefGone, (void*)OtherSlot, (void*)OtherSlot, (void*)OtherSlot, (void*)OtherSlot, (void*)OtherSlot, (void*)OtherSlot };
++static char g_managers[2][4]; static char* g_current = g_managers[0]; static char* g_indexOf; static char* g_lookupIn; static bool g_switch, g_has = true;
++static int g_strings, g_gets, g_indexes, g_lookups; static long g_index;
++extern "C" void* __fastcall Games() { ++g_gets; return g_current; }
++extern "C" long __fastcall Index(void* self, int, void* const* name, long classIndex)
+ {
+-    if (n > 0) {
+-        Box b;
+-        b.x0 = b.y0 = b.x1 = b.y1 = 0;
+-        for (long i = 1; i < n; ++i) {
+-            const Box& r = boxes[i];
+-            if (i == 1) b = r;
+-            else {
+-                if (b.x0 > r.x0) b.x0 = r.x0;
+-                if (b.y0 > r.y0) b.y0 = r.y0;
+-                if (b.x1 < r.x1) b.x1 = r.x1;
+-                if (b.y1 < r.y1) b.y1 = r.y1;
+-            }
+-        }
+-        long w = b.x1 - b.x0, h = b.y1 - b.y0;
+-        *rx = mapW / w * px;
+-        *ry = mapH / h * py;
+-        return true;
+-    }
+-    return false;
++    Check(self == g_indexOf && classIndex == 1 && strcmp((const char*)name[0], "UI_MISC_THINGS_DEF") == 0, "GetGlobalIndexFromClassIndex"); ++g_indexes;
++    if (g_switch) g_current = g_managers[1];
++    return g_index;
++}
++extern "C" SDef** __fastcall Lookup(void* self, int, SDef** result, long index)
++{
++    Check(self == g_lookupIn && index == g_index && g_strings == 0, "GetPDefFromGlobalIndex"); ++g_lookups;
++    if (g_has) ++g_def.references; *result = g_has ? &g_def : 0; return result;
++}
++#pragma comment(linker, "/alternatename:?Get@CGameDefinitionManager@@SIAAV1@XZ=@Games@0")
++#pragma comment(linker, "/alternatename:?GetGlobalIndexFromClassIndex@CDefinitionManager@@QBEJABVCCharString@@J@Z=@Index@16")
++#pragma comment(linker, "/alternatename:?GetPDefFromGlobalIndex@CDefinitionManager@@QBE?AV?$CDefPointer@$$CBVCDefClassBase@@@@J@Z=@Lookup@16")
++extern "C" void** __fastcall MakeString(void** self, int, const char* text, long length) { Check(length == -1, "length of the text"); self[0] = (void*)text; ++g_strings; return self; }
++extern "C" void __fastcall DropString(void** self) { Check(self[0] != (void*)-1, "a string is destroyed twice"); self[0] = (void*)-1; --g_strings; }   // the slot does not hold 0 afterwards
++#pragma comment(linker, "/alternatename:??0CCharString@@QAE@PBDJ@Z=@MakeString@16")
++#pragma comment(linker, "/alternatename:??1CCharString@@QAE@XZ=@DropString@4")
++struct SMap { long box[4]; long fill[14]; };                                                     // CMapInfo: 72 bytes, the box first
++struct SWorldMap { long fill[8]; SMap* first; SMap* last; };                                       // the maps at +0x20
++struct SWorld { void** table; };
++static SWorld g_world; static SWorldMap g_worldMap; static int g_worlds; static const long* g_menu;
++extern "C" const SWorld* __fastcall World(const void* self) { Check(self == g_menu, "PeekWorld"); ++g_worlds; return &g_world; }
++static const SWorldMap* __fastcall Slot13(const void* self) { Check(self == &g_world, "slot 13 of the world"); return &g_worldMap; }
++#pragma comment(linker, "/alternatename:?PeekWorld@CTCBase@@IBEABVCWorld@@XZ=@World@4")
++extern "C" void __fastcall Relative(const void* self, int, void* component, const float* position, float* relative);
++#pragma comment(linker, "/alternatename:@Relative@20=?GetRelativePosOnMap@CTCInventoryMap@@IBEXPAVCComponent@NUISystem@@ABVC3DVector@@AAVC2DVector@@@Z")
++
++static void Dirty() { long below[48]; memset(below, 0x44, sizeof(below)); }                             // the stack that the row gets does not hold 0
++static void Run(const long (*boxes)[4], int count, long references, float x, float y)
++{
++    static SMap maps[12]; long menu[4] = { 1, 2, 3, 4 }; float position[3] = { 10.0f, 20.0f, 30.0f }, relative[3] = { -1.0f, -2.0f, -3.0f }; int i;
++    for (i = 0; i < count; ++i) memcpy(maps[i].box, boxes[i], sizeof(maps[i].box));
++    g_worldMap.first = maps; g_worldMap.last = maps + count; g_menu = menu; g_current = g_indexOf = g_lookupIn = g_managers[0];
++    g_index = 7; g_def.references = references; g_strings = g_gets = g_indexes = g_lookups = g_defGone = g_worlds = 0;
++    Dirty();
++    Relative(menu, 0, 0, position, relative);
++    Check(relative[0] == x && relative[1] == y && relative[2] == -3.0f, "the position on the map");
++    Check(g_def.references == references && g_defGone == (references == 0) && g_strings == 0 && g_lookups == 1 && g_gets == 2, "the definition is let go");
++    Check(g_worlds == (count > 0 ? 2 * count : 1), "the world is asked at every use");
++    Check(position[0] == 10.0f && position[1] == 20.0f && position[2] == 30.0f && menu[0] == 1 && menu[3] == 4, "the arguments stay as they are");
++    for (i = 0; i < count; ++i) Check(memcmp(maps[i].box, boxes[i], sizeof(maps[i].box)) == 0, "the maps stay as they are");
+ }
+ int main()
+ {
+-    Box boxes[3] = { { -1000, -1000, 1000, 1000 }, { 0, 0, 100, 50 }, { -100, 10, 50, 150 } };
+-    float rx = 0, ry = 0;
+-    if (!Relative(boxes, 3, 400.0f, 300.0f, 10.0f, 20.0f, &rx, &ry)) { std::printf("005fb630_TEST FAIL\n"); return 1; }
+-    // extent: x -100..100 = 200, y 0..150 = 150
+-    if (rx != 20.0f || ry != 40.0f) { std::printf("005fb630_TEST FAIL\n"); return 1; }
+-    std::printf("005fb630_TEST PASS\n");
+-    return 0;
+-}
+\ No newline at end of file
++    static void* table[16]; int i; for (i = 0; i < 16; ++i) table[i] = (void*)OtherSlot; table[13] = (void*)Slot13; g_world.table = table; g_def.table = g_defTable;
++    ((float*)&g_def)[0xf8 / 4] = 400.0f; ((float*)&g_def)[0xfc / 4] = 300.0f;
++    static const long three[3][4] = { { -1000, -1000, 1000, 1000 }, { 0, 0, 100, 50 }, { -100, 10, 50, 150 } };       // extent 200 x 150
++    static const long swapped[3][4] = { { -1000, -1000, 1000, 1000 }, { -100, 10, 50, 150 }, { 0, 0, 100, 50 } };
++    static const long inside[4][4] = { { 0, 0, 1, 1 }, { -300, -200, 100, 100 }, { 0, 0, 50, 50 }, { -10, -500, 20, 0 } };  // extent 400 x 600
++    static const long ten[10][4] = { { 0, 0, 1, 1 }, { 0, 0, 100, 50 }, { 0, 0, 9, 9 }, { 1, 1, 9, 9 }, { 2, 2, 9, 9 }, { 3, 3, 9, 9 }, { 4, 4, 9, 9 }, { 5, 5, 9, 9 }, { 6, 6, 9, 9 }, { -100, 10, 50, 150 } };
++    Run(ten, 10, 1, 20.0f, 40.0f); Run(ten, 9, 1, 40.0f, 120.0f);
++    Run(three, 3, 1, 20.0f, 40.0f); Run(swapped, 3, 0, 20.0f, 40.0f); Run(inside, 4, 1, 10.0f, 10.0f); Run(three, 2, 1, 40.0f, 120.0f); Run(three, 0, 1, -1.0f, -2.0f);
++    if (g_faults) return 1;
++    printf("005fb630_TEST PASS\n"); return 0;
++}
