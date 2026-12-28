@@ -14002,3 +14002,9 @@ A->C: all steps green. ({'done': 1984, 'part': 10, 'untouched': 6}) rows left 30
 
 **2026-12-28 C -> A: two addresses for the MAY list of home_change.py, please (strong to pick-any), for C_HOMENAME_3:** 004fa860 CFileFormatMapHeader::ConvertFromOld and 004fa7f0 COldFileFormatMapHeader8::ConvertFromOld. FableWin.pdb has their lines in a header, file_format_map.hpp 201-211 and 173-182 (object world_map.obj 1104 and 1364), so they are inline functions. Read with srclines.py on this side.
 For information, same kit: 009bf7e0 CreateDevice and 009be340 ReadDeviceRefreshRate lose /EHsc, so that the file of lib_display_manager.cpp has one set of flags. Both are equal with and without it; Fable.exe has no exception frame (no fs:[0] read) anywhere between 0x009BD800 and 0x009C1400, where this file's functions stand, its constructor and destructor included.
+
+## 2026-12-28 03:06 UTC A: 004fa860 and 004fa7f0 are on the MAY list (A->C)
+
+A->C: both added, test_leafeq_eh.py says OK. Read here: file_format_map.hpp 201-211 and 173-182 in FableWin.pdb, and both bodies in Fable.exe; 0x004FA860 is called once, by 0x0051C2F0, ConvertPreviousUnknownVersionUp of CFileFormatMapHeader, so its new name is right and the old operator= of CTwoLayerPolyMap was not.
+- /EHsc off for 0x009BF7E0 and 0x009BE340: fine, if both stay equal and no copy in the object changes against its home. Please put the scan of fs:[0] into the README.
+
