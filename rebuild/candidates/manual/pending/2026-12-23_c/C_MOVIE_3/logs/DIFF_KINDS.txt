@@ -1,0 +1,1055 @@
+# C_MOVIE_3: every changed line against 21fc1e10c2: 7 source files, 1381 lines. X is the class the row declares.
+# lines	files	pattern
+70	7	- };
+21	7	+ {
+17	7	- public:
+14	7	- #define FABLE_RETAIL_NSCRIPT
+12	7	+ }
+9	6	- namespace NScript {
+8	7	+ (empty line)
+7	7	+ #define FABLE_RETAIL_BASE_OBJECT
+7	7	+ #define FABLE_RETAIL_CCHARSTRING
+7	7	+ #define FABLE_RETAIL_CDEFSTRINGTABLE
+7	7	+ #define FABLE_RETAIL_CENTITYSCRIPTBASE_ORIGINAL_MEMBERS
+7	7	+ #define FABLE_RETAIL_CLEVELSCRIPTBASE
+7	7	+ #define FABLE_RETAIL_DEF_CLASS_BASE
+7	7	+ #define FABLE_RETAIL_NSCRIPT
+7	7	+ #include "engine/CGameScriptInterfaceBase.h"
+7	7	+ #include "engine/CScriptGameResourceObjectMovieBase.h"
+7	7	+ #include "engine/ETextGroupSelectionMethod.h"
+7	7	+ #include "fable_string.h"
+7	7	- #include "engine/CGameScriptInterface.h"
+7	7	- class CCPPointerInfo;
+7	7	- protected:
+7	7	- virtual CScriptThing GetScriptThing() const; // ...
+7	7	- virtual bool IsPerformingScriptTask() const; // ...
+7	7	- virtual void Speak(const CScriptThing& listener, const char* text, ETextGroupSelectionMethod method, bool a, bool b, bool c); // ...
+7	7	- virtual void b000();
+7	7	- virtual void e00();
+7	7	- virtual void h000(); virtual void h001(); virtual void h002(); virtual void h003(); virtual void h004(); virtual void h005(); virtual void h006(); virtual void h007();
+7	7	- virtual void h008(); virtual void h009(); virtual void h010(); virtual void h011();
+7	7	- virtual void h014(); virtual void h015(); virtual void h016(); virtual void h017(); virtual void h018(); virtual void h019(); virtual void h020(); virtual void h021();
+7	7	- virtual void h022(); virtual void h023(); virtual void h024(); virtual void h025();
+7	7	- virtual void m001();
+7	7	- virtual ~X(); // ...
+7	7	- {
+7	7	- }
+6	6	+ #include "engine/CV_MurderTwistFinalScript.h"
+6	6	+ #include "engine/EHeroAbility.h"
+6	6	- private:
+5	5	+ #include "engine/fable_script_text.h"
+3	3	- class CMurderTwistSheriff; // ...
+2	2	+ #define FABLE_RETAIL_CCHARSTRING_CONCAT_STRING
+2	2	- class CMurderTwistSheriffGuard;
+2	2	- public: // ...
+1	1	+ #define FABLE_RETAIL_CV_MURDERTWISTFINALSCRIPT_ASSASSIN
+1	1	+ #include "engine/CQ_RansomVictimScript.h"
+1	1	+ #include "engine/TRetVoid.h"
+1	1	- class CMurderTwistAssassin;
+
+# lines that fit no pattern, in full: 1005
+00deb000	+ // Inline-budget: `#pragma inline_depth(0)` in EndMovie and ReleaseMovie; the movie object ended by hand is scaffolding. Fable.exe calls ~CScriptGameResourceObjectMovieBase 0x006E7B80 at
+00deb000	+ //   0x00DEB1F0, 0x00DEB20D and has it expanded at the exits with the release of PImp 0x006E7AB0 at 0x00DEB25E; with a plain local variable VC7.1 does not give both.
+00deb000	- // Shape: the landed CMurderTwistSheriff::DoRemindingHeroToKillSheriff 0x00EB15C0 (movie object, cached `game` pointer).
+00deb000	+ // Shape: the landed CMurderTwistSheriff::DoGivingRewardToHero 0x00EB15C0 (movie object, cached `game` pointer).
+00deb000	- class CCharString { public:
+00deb000	-     void* PStringData;
+00deb000	-     CCharString(const char* text, long length = -1);   // 0x0099EBF0
+00deb000	-     ~CCharString();                                    // 0x0099EAE0
+00deb000	- enum EHeroAbility { HERO_ABILITY_NONE };
+00deb000	- enum ETextGroupSelectionMethod { TEXT_GROUP_SELECTION_RANDOM };
+00deb000	- // CScriptThing: the retail model from engine/CScriptThing.h (: CBaseClass, vtable 0x01238C8C, 79 slots, 0xc).
+00deb000	- class CBaseObject { public:                                    // CBaseIntelligentPointer, vtable 0x0129A7D8
+00deb000	-     void* m_pIntelligentPointer;                        // +0x04
+00deb000	-     CBaseObject();                                      // 0x0099A380
+00deb000	- struct CBaseObjectDtor {                                // destructor-only view of CBaseObject
+00deb000	-     void* m_pIntelligentPointer;
+00deb000	- struct CScriptGameResourceObjectBaseDtor : CBaseObjectDtor {   // vtable 0x0126008C
+00deb000	-     FABLE_FORCEINLINE virtual ~CScriptGameResourceObjectBaseDtor() { }
+00deb000	- struct CMovieImpPointer {
+00deb000	-     void* Data;
+00deb000	-     void* Info;
+00deb000	-     ~CMovieImpPointer();                                // 0x006E7AB0
+00deb000	- struct CMovieImpWords { void* Data; void* Info; };
+00deb000	- class CScriptGameResourceObjectMovieBase : public CBaseObject { public:   // vtable 0x01260EF4; destructor-less view, destroyed by hand
+00deb000	-     CMovieImpWords PImp;                                // +0x08
+00deb000	-     FABLE_FORCEINLINE CScriptGameResourceObjectMovieBase() { PImp.Data = 0; PImp.Info = 0; }
+00deb000	-     FABLE_FORCEINLINE void DestroyInline()
+00deb000	-         reinterpret_cast<CMovieImpPointer*>(&PImp)->~CMovieImpPointer();
+00deb000	-         reinterpret_cast<CScriptGameResourceObjectBaseDtor*>(this)->CScriptGameResourceObjectBaseDtor::~CScriptGameResourceObjectBaseDtor();
+00deb000	-     void DestroyOutOfLine();                            // the implicit destructor's out-of-line copy 0x006E7B80
+00deb000	- class CScriptGameResourceObjectScriptedThingBase { public:    // 0x10 bytes, vtable 0x0127094C
+00deb000	-     unsigned char _body[0xc];
+00deb000	- // CGameScriptInterface is the retail game-script interface from the shared headers (FABLE_RETAIL_NSCRIPT opt-in:
+00deb000	- //   CGameScriptInterface : CGameScriptInterfaceBase : CBaseClassNonCopyable : CBaseClass, vtable 0x01260F0C, 918 slots).
+00deb000	- class CEntityScriptBase { public:                             // retail 0x14 bytes
+00deb000	-     CGameScriptInterface* Game;                        // +0x04
+00deb000	-     CScriptThing          Me;                          // +0x08
+00deb000	-     bool IsActiveThreadTerminating() const;            // 0x00F35B30
+00deb000	- struct CQ_RansomVictimScript {
+00deb000	-     unsigned char _pad00[0x58];
+00deb000	-     long HitEvilBrotherAndProtection;                  // +0x58 (PDB 108)
+00deb000	-     unsigned char _pad5c[0x9c - 0x5c];
+00deb000	-     CScriptGameResourceObjectScriptedThingBase seh_Brother;   // +0x9c (PDB 176)
+00deb000	- struct CVictimsBrother : CEntityScriptBase {
+00deb000	-     CQ_RansomVictimScript* ParentClass;                // +0x14
+00deb000	-     void*                  PMasterData;                // +0x18
+00deb000	-     void DealWithHeroHittingMe();
+00deb000	+ #include <new>
+00deb000	- void CVictimsBrother::DealWithHeroHittingMe()
+00deb000	+ // Fidelity: scaffolding, not retail. The function ends the movie object by hand. Fable.exe calls the complete destructor ~CScriptGameResourceObjectMovieBase
+00deb000	+ // 0x006E7B80 at some exits and expands it at the others, where it calls the release of PImp 0x006E7AB0. One helper for each; the calls in them stay calls.
+00deb000	+ typedef CScriptGameResourceObjectMovieBase MovieBase;
+00deb000	+ static FABLE_FORCEINLINE void EndMovie(MovieBase& movie)
+00deb000	-     ++ParentClass->HitEvilBrotherAndProtection;
+00deb000	-     if (ParentClass->HitEvilBrotherAndProtection > 1) {
+00deb000	-         if (IsActiveThreadTerminating())
+00deb000	-             return;
+00deb000	-         long conversation = Game->AddNewConversation(Me, false, false);
+00deb000	-         Game->AddPersonToConversation(conversation, Game->GetHero());
+00deb000	-         Game->AddLineToConversation(conversation, "TEXT_QST_B06_BROTHER_ON_RUN_AWAY_10", false, Me, Game->GetHero());
+00deb000	-     } else if (Game->GetHealth(Me) > 0.0f) {
+00deb000	-         if (IsActiveThreadTerminating())
+00deb000	-             return;
+00deb000	-         CScriptGameResourceObjectMovieBase movie;
+00deb000	-         Game->StartMovieSequence("", movie);
+00deb000	-         CGameScriptInterface* game = Game;
+00deb000	-         game->PauseAllNonScriptedEntities(true);
+00deb000	-         if (Game->GetHealth(ParentClass->seh_Brother.GetScriptThing()) > 0.0f) {
+00deb000	-             ParentClass->seh_Brother.Speak(Game->GetHero(), "TEXT_QST_B06_BROTHER_ON_HIT", (ETextGroupSelectionMethod)2, false, true, false);
+00deb000	-             while (ParentClass->seh_Brother.IsPerformingScriptTask()) {
+00deb000	-                 Game->NewScriptFrame();
+00deb000	+ #ifdef _MSC_VER
+00deb000	+ #pragma inline_depth(0)
+00deb000	+ #endif
+00deb000	+     movie.MovieBase::~MovieBase();
+00deb000	+ #ifdef _MSC_VER
+00deb000	+ #pragma inline_depth()
+00deb000	+ #endif
+00deb000	+ static FABLE_FORCEINLINE void ReleaseMovie(MovieBase& movie)
+00deb000	+ #ifdef _MSC_VER
+00deb000	+ #pragma inline_depth(0)
+00deb000	+ #endif
+00deb000	+     movie.PImp.CCountedPointer<MovieBase>::~CCountedPointer();
+00deb000	+ #ifdef _MSC_VER
+00deb000	+ #pragma inline_depth()
+00deb000	+ #endif
+00deb000	+ static FABLE_FORCEINLINE void EndMovieExpanded(MovieBase& movie)
+00deb000	+     ReleaseMovie(movie);
+00deb000	+     movie.CScriptGameResourceObjectBase::~CScriptGameResourceObjectBase();
+00deb000	+ void NScript::CQ_RansomVictimScript::CVictimsBrother::DealWithHeroHittingMe()
+00deb000	+     TRetVoid _Fail_Val;
+00deb000	+     ++ParentClass.HitEvilBrotherAndProtection;
+00deb000	+     if (ParentClass.HitEvilBrotherAndProtection > 1) {
+00deb000	+         if (IsActiveThreadTerminating()) return _Fail_Val.Return();
+00deb000	+         long conversation = Game.AddNewConversation(Me, false, false);
+00deb000	+         Game.AddPersonToConversation(conversation, Game.GetHero());
+00deb000	+         Game.AddLineToConversation(conversation, "TEXT_QST_B06_BROTHER_ON_RUN_AWAY_10", false, Me, Game.GetHero());
+00deb000	+     } else if (Game.GetHealth(Me) > 0.0f) {
+00deb000	+         if (IsActiveThreadTerminating()) return _Fail_Val.Return();
+00deb000	+         unsigned long movie_storage[sizeof(MovieBase) / sizeof(unsigned long)];
+00deb000	+         MovieBase& speech_movie = *new (movie_storage) MovieBase;
+00deb000	+         Game.StartMovieSequence("", speech_movie);
+00deb000	+         CGameScriptInterfaceBase& game = Game;
+00deb000	+         game.PauseAllNonScriptedEntities(true);
+00deb000	+         if (Game.GetHealth(ParentClass.seh_Brother.GetScriptThing()) > 0.0f) {
+00deb000	+             ParentClass.seh_Brother.Speak(Game.GetHero(), "TEXT_QST_B06_BROTHER_ON_HIT", GROUP_SELECT_RANDOM_NO_REPEAT, false, true, false);
+00deb000	+             while (ParentClass.seh_Brother.IsPerformingScriptTask()) {
+00deb000	+                 Game.NewScriptFrame();
+00deb000	-                     game->PauseAllNonScriptedEntities(false);
+00deb000	-                     movie.DestroyOutOfLine();
+00deb000	+                     game.PauseAllNonScriptedEntities(false);
+00deb000	+                     EndMovie(speech_movie);
+00deb000	-                 game->PauseAllNonScriptedEntities(false);
+00deb000	-                 movie.DestroyOutOfLine();
+00deb000	+                 game.PauseAllNonScriptedEntities(false);
+00deb000	+                 EndMovie(speech_movie);
+00deb000	-         Game->EntitySetThingAsAllyOfThing(Me, Game->GetHero());
+00deb000	-         Game->EntitySetThingAsAllyOfThing(Game->GetHero(), Me);
+00deb000	-         game->PauseAllNonScriptedEntities(false);
+00deb000	-         movie.DestroyInline();
+00deb000	+         Game.EntitySetThingAsAllyOfThing(Me, Game.GetHero());
+00deb000	+         Game.EntitySetThingAsAllyOfThing(Game.GetHero(), Me);
+00deb000	+         game.PauseAllNonScriptedEntities(false);
+00deb000	+         EndMovieExpanded(speech_movie);
+00eb10c0	- // Leaf: DoBecomingSuspiciousOfHero
+00eb10c0	+ // Leaf: ?DoBecomingSuspiciousOfHero@CMurderTwistSheriff@CV_MurderTwistFinalScript@NScript@@AAEXXZ
+00eb10c0	+ // Inline-budget: `#pragma inline_depth(0)` in EndMovie and ReleaseMovie; the movie object ended by hand is scaffolding. Fable.exe calls ~CScriptGameResourceObjectMovieBase 0x006E7B80 at
+00eb10c0	+ //   0x00EB1289, 0x00EB12B0 and has it expanded at the exits with the release of PImp 0x006E7AB0 at 0x00EB1399, 0x00EB159C; with a plain local variable VC7.1 does not give both.
+00eb10c0	- // Twin: the landed CMurderTwistSheriff::DoRemindingHeroToKillSheriff 0x00EB15C0 (same model); 0x00EB10C0 and 0x00EB19C0 differ
+00eb10c0	+ // Twin: the landed CMurderTwistSheriff::DoGivingRewardToHero 0x00EB15C0 (same model); 0x00EB10C0 and 0x00EB19C0 differ
+00eb10c0	- class CCharString { public:
+00eb10c0	-     void* PStringData;
+00eb10c0	-     CCharString(const char* text, long length = -1);   // 0x0099EBF0
+00eb10c0	-     ~CCharString();                                    // 0x0099EAE0
+00eb10c0	-     operator const char*() const;                      // 0x0099E4C0
+00eb10c0	- CCharString __fastcall GFIntToCharString(long value);                          // 0x0099F830 (hidden result in ecx)
+00eb10c0	- CCharString __fastcall operator+(const char* left, const CCharString& right);  // 0x0099F690 (hidden result in ecx)
+00eb10c0	- CCharString __fastcall operator+(const CCharString& left, const CCharString& right);   // 0x0099F570 (hidden result in ecx)
+00eb10c0	- enum EHeroAbility { HERO_ABILITY_NONE };
+00eb10c0	- enum ETextGroupSelectionMethod { TEXT_GROUP_SELECTION_RANDOM };
+00eb10c0	- // CScriptThing: the retail model from engine/CScriptThing.h (: CBaseClass, vtable 0x01238C8C, 79 slots, 0xc).
+00eb10c0	- class CBaseObject { public:                                    // CBaseIntelligentPointer, vtable 0x0129A7D8
+00eb10c0	-     void* m_pIntelligentPointer;                        // +0x04
+00eb10c0	-     CBaseObject();                                      // 0x0099A380
+00eb10c0	- struct CBaseObjectDtor {                                // destructor-only view of CBaseObject
+00eb10c0	-     void* m_pIntelligentPointer;
+00eb10c0	- struct CScriptGameResourceObjectBaseDtor : CBaseObjectDtor {   // vtable 0x0126008C
+00eb10c0	-     FABLE_FORCEINLINE virtual ~CScriptGameResourceObjectBaseDtor() { }
+00eb10c0	- struct CMovieImpPointer {
+00eb10c0	-     void* Data;
+00eb10c0	-     void* Info;
+00eb10c0	-     ~CMovieImpPointer();                                // 0x006E7AB0
+00eb10c0	- struct CMovieImpWords { void* Data; void* Info; };
+00eb10c0	- class CScriptGameResourceObjectMovieBase : public CBaseObject { public:   // vtable 0x01260EF4; destructor-less view, destroyed by hand
+00eb10c0	-     CMovieImpWords PImp;                                // +0x08
+00eb10c0	-     FABLE_FORCEINLINE CScriptGameResourceObjectMovieBase() { PImp.Data = 0; PImp.Info = 0; }
+00eb10c0	-     FABLE_FORCEINLINE void DestroyInline()
+00eb10c0	-         reinterpret_cast<CMovieImpPointer*>(&PImp)->~CMovieImpPointer();
+00eb10c0	-         reinterpret_cast<CScriptGameResourceObjectBaseDtor*>(this)->CScriptGameResourceObjectBaseDtor::~CScriptGameResourceObjectBaseDtor();
+00eb10c0	-     void DestroyOutOfLine();                            // the implicit destructor's out-of-line copy 0x006E7B80
+00eb10c0	- class CScriptGameResourceObjectScriptedThingBase { public:    // 0x10 bytes, vtable 0x0127094C
+00eb10c0	-     unsigned char _body[0xc];
+00eb10c0	- // CGameScriptInterface is the retail game-script interface from the shared headers (FABLE_RETAIL_NSCRIPT opt-in:
+00eb10c0	- //   CGameScriptInterface : CGameScriptInterfaceBase : CBaseClassNonCopyable : CBaseClass, vtable 0x01260F0C, 918 slots).
+00eb10c0	- class CEntityScriptBase { public:                             // retail 0x14 bytes
+00eb10c0	-     CGameScriptInterface* Game;                        // +0x04
+00eb10c0	-     CScriptThing          Me;                          // +0x08
+00eb10c0	-     bool IsActiveThreadTerminating() const;            // 0x00F35B30
+00eb10c0	- enum ESheriffState { SHERIFF_STATE_0, SHERIFF_STATE_1, SHERIFF_STATE_2, SHERIFF_STATE_3 };   // enumerator names not in the PDB dump
+00eb10c0	- enum EAssassinState { ASSASSIN_STATE_0, ASSASSIN_STATE_1, ASSASSIN_STATE_2, ASSASSIN_STATE_3 };
+00eb10c0	- class CV_MurderTwistFinalScript {
+00eb10c0	-     unsigned char _pad00[0x48];
+00eb10c0	-     ESheriffState  SheriffState;                       // +0x48
+00eb10c0	-     EAssassinState AssassinState;                      // +0x4c
+00eb10c0	-     void WaitForEnflameReactionIfNecessary(const CScriptThing& thing);   // 0x00EB0700
+00eb10c0	-     bool HasHeroEnflamedEntity(const CScriptThing& thing);               // 0x00EB07D0
+00eb10c0	+ #include <new>
+00eb10c0	+ // Fidelity: scaffolding, not retail. The function ends the movie object by hand. Fable.exe calls the complete destructor ~CScriptGameResourceObjectMovieBase
+00eb10c0	+ // 0x006E7B80 at some exits and expands it at the others, where it calls the release of PImp 0x006E7AB0. One helper for each; the calls in them stay calls.
+00eb10c0	+ typedef CScriptGameResourceObjectMovieBase MovieBase;
+00eb10c0	+ static FABLE_FORCEINLINE void EndMovie(MovieBase& movie)
+00eb10c0	+ #ifdef _MSC_VER
+00eb10c0	+ #pragma inline_depth(0)
+00eb10c0	+ #endif
+00eb10c0	+     movie.MovieBase::~MovieBase();
+00eb10c0	+ #ifdef _MSC_VER
+00eb10c0	+ #pragma inline_depth()
+00eb10c0	+ #endif
+00eb10c0	- using NScript::CV_MurderTwistFinalScript;
+00eb10c0	- class CTimer { public: unsigned long _handle; };
+00eb10c0	- class CV_MurderTwistFinalScript::CMurderTwistSheriff : public CEntityScriptBase {
+00eb10c0	-     CV_MurderTwistFinalScript* ParentClass;            // +0x14
+00eb10c0	-     void*                      PMasterData;            // +0x18
+00eb10c0	-     CScriptGameResourceObjectScriptedThingBase MyEntityHandle;   // +0x1c
+00eb10c0	-     CTimer                     AttractTimer;           // +0x2c
+00eb10c0	-     unsigned long              NextLine;               // +0x30
+00eb10c0	-     bool HasGivenReminderToHero;                       // +0x34
+00eb10c0	-     bool HasBeingRumbledCutscenePlayed;                // +0x35
+00eb10c0	-     bool HasExpressedSuspicionToHero;                  // +0x36
+00eb10c0	-     bool HasSaidWellDoneToHero;                        // +0x37
+00eb10c0	-     void DoBecomingSuspiciousOfHero();   // PDB ?DoBecomingSuspiciousOfHero@CMurderTwistSheriff@CV_MurderTwistFinalScript@NScript@@AAEXXZ (private)
+00eb10c0	+ static FABLE_FORCEINLINE void ReleaseMovie(MovieBase& movie)
+00eb10c0	+ #ifdef _MSC_VER
+00eb10c0	+ #pragma inline_depth(0)
+00eb10c0	+ #endif
+00eb10c0	+     movie.PImp.CCountedPointer<MovieBase>::~CCountedPointer();
+00eb10c0	+ #ifdef _MSC_VER
+00eb10c0	+ #pragma inline_depth()
+00eb10c0	+ #endif
+00eb10c0	+ static FABLE_FORCEINLINE void EndMovieExpanded(MovieBase& movie)
+00eb10c0	+     ReleaseMovie(movie);
+00eb10c0	+     movie.CScriptGameResourceObjectBase::~CScriptGameResourceObjectBase();
+00eb10c0	-         CScriptGameResourceObjectMovieBase movie;
+00eb10c0	-         Game->StartMovieSequence("", movie);
+00eb10c0	-         CGameScriptInterface* game = Game;
+00eb10c0	-         game->PauseAllNonScriptedEntities(true);
+00eb10c0	+         unsigned long movie_storage[sizeof(MovieBase) / sizeof(unsigned long)];
+00eb10c0	+         MovieBase& speech_movie = *new (movie_storage) MovieBase;
+00eb10c0	+         Game.StartMovieSequence("", speech_movie);
+00eb10c0	+         CGameScriptInterfaceBase& game = Game;
+00eb10c0	+         game.PauseAllNonScriptedEntities(true);
+00eb10c0	-                 game->PauseAllNonScriptedEntities(false);
+00eb10c0	-                 movie.DestroyInline();
+00eb10c0	+                 game.PauseAllNonScriptedEntities(false);
+00eb10c0	+                 EndMovieExpanded(speech_movie);
+00eb10c0	-                 if (Game->GetHealth(MyEntityHandle.GetScriptThing()) > 0.0f) {
+00eb10c0	-                     MyEntityHandle.Speak(Game->GetHero(), text, TEXT_GROUP_SELECTION_RANDOM, false, true, false);
+00eb10c0	+                 if (Game.GetHealth(MyEntityHandle.GetScriptThing()) > 0.0f) {
+00eb10c0	+                     MyEntityHandle.Speak(Game.GetHero(), text, GROUP_SELECT_NONE, false, true, false);
+00eb10c0	-                         Game->NewScriptFrame();
+00eb10c0	+                         Game.NewScriptFrame();
+00eb10c0	-                 game->PauseAllNonScriptedEntities(false);
+00eb10c0	-                 movie.DestroyOutOfLine();
+00eb10c0	+                 game.PauseAllNonScriptedEntities(false);
+00eb10c0	+                 EndMovie(speech_movie);
+00eb10c0	-                 game->PauseAllNonScriptedEntities(false);
+00eb10c0	-                 movie.DestroyOutOfLine();
+00eb10c0	+                 game.PauseAllNonScriptedEntities(false);
+00eb10c0	+                 EndMovie(speech_movie);
+00eb10c0	-                 game->PauseAllNonScriptedEntities(false);
+00eb10c0	-                 movie.DestroyInline();
+00eb10c0	+                 game.PauseAllNonScriptedEntities(false);
+00eb10c0	+                 EndMovieExpanded(speech_movie);
+00eb10c0	-             if (Game->GetHealth(MyEntityHandle.GetScriptThing()) > 0.0f) {
+00eb10c0	-                 MyEntityHandle.Speak(Game->GetHero(), "TEXT_QST_B07_SHERIFF_ASSASSIN_FOUND_NOT_KILLED", TEXT_GROUP_SELECTION_RANDOM, false, true, false);
+00eb10c0	+             if (Game.GetHealth(MyEntityHandle.GetScriptThing()) > 0.0f) {
+00eb10c0	+                 MyEntityHandle.Speak(Game.GetHero(), "TEXT_QST_B07_SHERIFF_ASSASSIN_FOUND_NOT_KILLED", GROUP_SELECT_NONE, false, true, false);
+00eb10c0	-                     Game->NewScriptFrame();
+00eb10c0	+                     Game.NewScriptFrame();
+00eb10c0	-                         game->PauseAllNonScriptedEntities(false);
+00eb10c0	-                         movie.DestroyOutOfLine();
+00eb10c0	+                         game.PauseAllNonScriptedEntities(false);
+00eb10c0	+                         EndMovie(speech_movie);
+00eb10c0	-                     game->PauseAllNonScriptedEntities(false);
+00eb10c0	-                     movie.DestroyOutOfLine();
+00eb10c0	+                     game.PauseAllNonScriptedEntities(false);
+00eb10c0	+                     EndMovie(speech_movie);
+00eb10c0	-         game->PauseAllNonScriptedEntities(false);
+00eb10c0	-         movie.DestroyInline();
+00eb10c0	+         game.PauseAllNonScriptedEntities(false);
+00eb10c0	+         EndMovieExpanded(speech_movie);
+00eb10c0	-         || (Me.MsgIsHitByAnySpecialAbilityFrom("SCRIPT_NAME_HERO") && !Me.MsgIsHitBySpecialAbilityFrom((EHeroAbility)14, "SCRIPT_NAME_HERO"))) {
+00eb10c0	+         || (Me.MsgIsHitByAnySpecialAbilityFrom("SCRIPT_NAME_HERO") && !Me.MsgIsHitBySpecialAbilityFrom(HERO_ABILITY_HEAL_LIFE_SPELL, "SCRIPT_NAME_HERO"))) {
+00eb10c0	-         CScriptGameResourceObjectMovieBase movie;
+00eb10c0	-         Game->StartMovieSequence("", movie);
+00eb10c0	-         CGameScriptInterface* game = Game;
+00eb10c0	-         game->PauseAllNonScriptedEntities(true);
+00eb10c0	-         if (Game->GetHealth(MyEntityHandle.GetScriptThing()) > 0.0f) {
+00eb10c0	-             MyEntityHandle.Speak(Game->GetHero(), "TEXT_QST_B07_SHERIFF_HERO_SUSSED", TEXT_GROUP_SELECTION_RANDOM, false, true, false);
+00eb10c0	+         unsigned long movie_storage[sizeof(MovieBase) / sizeof(unsigned long)];
+00eb10c0	+         MovieBase& speech_movie = *new (movie_storage) MovieBase;
+00eb10c0	+         Game.StartMovieSequence("", speech_movie);
+00eb10c0	+         CGameScriptInterfaceBase& game = Game;
+00eb10c0	+         game.PauseAllNonScriptedEntities(true);
+00eb10c0	+         if (Game.GetHealth(MyEntityHandle.GetScriptThing()) > 0.0f) {
+00eb10c0	+             MyEntityHandle.Speak(Game.GetHero(), "TEXT_QST_B07_SHERIFF_HERO_SUSSED", GROUP_SELECT_NONE, false, true, false);
+00eb10c0	-                 Game->NewScriptFrame();
+00eb10c0	+                 Game.NewScriptFrame();
+00eb10c0	-                     game->PauseAllNonScriptedEntities(false);
+00eb10c0	-                     movie.DestroyOutOfLine();
+00eb10c0	+                     game.PauseAllNonScriptedEntities(false);
+00eb10c0	+                     EndMovie(speech_movie);
+00eb10c0	-                 game->PauseAllNonScriptedEntities(false);
+00eb10c0	-                 movie.DestroyOutOfLine();
+00eb10c0	+                 game.PauseAllNonScriptedEntities(false);
+00eb10c0	+                 EndMovie(speech_movie);
+00eb10c0	-         game->PauseAllNonScriptedEntities(false);
+00eb10c0	-         movie.DestroyInline();
+00eb10c0	+         game.PauseAllNonScriptedEntities(false);
+00eb10c0	+         EndMovieExpanded(speech_movie);
+00eb15c0	+ // Inline-budget: `#pragma inline_depth(0)` in EndMovie and ReleaseMovie; the movie object ended by hand is scaffolding. Fable.exe calls ~CScriptGameResourceObjectMovieBase 0x006E7B80 at
+00eb15c0	+ //   0x00EB171C, 0x00EB194E, 0x00EB196C and has it expanded at the exits with the release of PImp 0x006E7AB0 at 0x00EB1760, 0x00EB1994; with a plain local variable VC7.1 does not give both.
+00eb15c0	- // Label: the catalog files 0x00EB15C0 under CMurderTwistAssassin, but the landed CMurderTwistSheriff::Main 0x00EAEF30 calls it
+00eb15c0	- //   on the sheriff and it writes the parent quest's SheriffState (+0x48); the original method name is not in any PDB dump.
+00eb15c0	- // Shape: the movie object is the landed CMeetSisterMessenger::Main 0x00E292C0 destructor-less view: retail expands its
+00eb15c0	- //   destructor at the first block's in-loop exit and both normal ends and calls the out-of-line copy elsewhere.
+00eb15c0	- class CCharString { public:
+00eb15c0	-     void* PStringData;
+00eb15c0	-     CCharString(const char* text, long length = -1);   // 0x0099EBF0
+00eb15c0	-     ~CCharString();                                    // 0x0099EAE0
+00eb15c0	- enum EHeroAbility { HERO_ABILITY_NONE };
+00eb15c0	- enum ETextGroupSelectionMethod { TEXT_GROUP_SELECTION_RANDOM };
+00eb15c0	- // CScriptThing: the retail model from engine/CScriptThing.h (: CBaseClass, vtable 0x01238C8C, 79 slots, 0xc).
+00eb15c0	- class CBaseObject { public:                                    // CBaseIntelligentPointer, vtable 0x0129A7D8
+00eb15c0	-     void* m_pIntelligentPointer;                        // +0x04
+00eb15c0	-     CBaseObject();                                      // 0x0099A380
+00eb15c0	- struct CBaseObjectDtor {                                // destructor-only view of CBaseObject
+00eb15c0	-     void* m_pIntelligentPointer;
+00eb15c0	- struct CScriptGameResourceObjectBaseDtor : CBaseObjectDtor {   // vtable 0x0126008C
+00eb15c0	-     FABLE_FORCEINLINE virtual ~CScriptGameResourceObjectBaseDtor() { }
+00eb15c0	- struct CMovieImpPointer {
+00eb15c0	-     void* Data;
+00eb15c0	-     void* Info;
+00eb15c0	-     ~CMovieImpPointer();                                // 0x006E7AB0
+00eb15c0	- struct CMovieImpWords { void* Data; void* Info; };
+00eb15c0	- class CScriptGameResourceObjectMovieBase : public CBaseObject { public:   // vtable 0x01260EF4; destructor-less view, destroyed by hand
+00eb15c0	-     CMovieImpWords PImp;                                // +0x08
+00eb15c0	-     FABLE_FORCEINLINE CScriptGameResourceObjectMovieBase() { PImp.Data = 0; PImp.Info = 0; }
+00eb15c0	-     FABLE_FORCEINLINE void DestroyInline()
+00eb15c0	-         reinterpret_cast<CMovieImpPointer*>(&PImp)->~CMovieImpPointer();
+00eb15c0	-         reinterpret_cast<CScriptGameResourceObjectBaseDtor*>(this)->CScriptGameResourceObjectBaseDtor::~CScriptGameResourceObjectBaseDtor();
+00eb15c0	-     void DestroyOutOfLine();                            // the implicit destructor's out-of-line copy 0x006E7B80
+00eb15c0	- class CScriptGameResourceObjectScriptedThingBase { public:    // 0x10 bytes, vtable 0x0127094C
+00eb15c0	-     unsigned char _body[0xc];
+00eb15c0	- // CGameScriptInterface is the retail game-script interface from the shared headers (FABLE_RETAIL_NSCRIPT opt-in:
+00eb15c0	- //   CGameScriptInterface : CGameScriptInterfaceBase : CBaseClassNonCopyable : CBaseClass, vtable 0x01260F0C, 918 slots).
+00eb15c0	- class CEntityScriptBase { public:                             // retail 0x14 bytes
+00eb15c0	-     CGameScriptInterface* Game;                        // +0x04
+00eb15c0	-     CScriptThing          Me;                          // +0x08
+00eb15c0	-     bool IsActiveThreadTerminating() const;            // 0x00F35B30
+00eb15c0	- enum ESheriffState { SHERIFF_STATE_0, SHERIFF_STATE_1, SHERIFF_STATE_2, SHERIFF_STATE_3 };   // enumerator names not in the PDB dump
+00eb15c0	- class CV_MurderTwistFinalScript {
+00eb15c0	-     unsigned char _pad00[0x48];
+00eb15c0	-     ESheriffState  SheriffState;                       // +0x48
+00eb15c0	-     void WaitForEnflameReactionIfNecessary(const CScriptThing& thing);   // 0x00EB0700
+00eb15c0	+ #include <new>
+00eb15c0	+ // Fidelity: scaffolding, not retail. The function ends the movie object by hand. Fable.exe calls the complete destructor ~CScriptGameResourceObjectMovieBase
+00eb15c0	+ // 0x006E7B80 at some exits and expands it at the others, where it calls the release of PImp 0x006E7AB0. One helper for each; the calls in them stay calls.
+00eb15c0	+ typedef CScriptGameResourceObjectMovieBase MovieBase;
+00eb15c0	+ static FABLE_FORCEINLINE void EndMovie(MovieBase& movie)
+00eb15c0	+ #ifdef _MSC_VER
+00eb15c0	+ #pragma inline_depth(0)
+00eb15c0	+ #endif
+00eb15c0	+     movie.MovieBase::~MovieBase();
+00eb15c0	+ #ifdef _MSC_VER
+00eb15c0	+ #pragma inline_depth()
+00eb15c0	+ #endif
+00eb15c0	- using NScript::CV_MurderTwistFinalScript;
+00eb15c0	- class CTimer { public: unsigned long _handle; };
+00eb15c0	- class CV_MurderTwistFinalScript::CMurderTwistSheriff : public CEntityScriptBase {
+00eb15c0	-     CV_MurderTwistFinalScript* ParentClass;            // +0x14
+00eb15c0	-     void*                      PMasterData;            // +0x18
+00eb15c0	-     CScriptGameResourceObjectScriptedThingBase MyEntityHandle;   // +0x1c
+00eb15c0	-     CTimer                     AttractTimer;           // +0x2c
+00eb15c0	-     unsigned long              NextLine;               // +0x30
+00eb15c0	-     bool HasGivenReminderToHero;                       // +0x34
+00eb15c0	-     bool HasBeingRumbledCutscenePlayed;                // +0x35
+00eb15c0	-     bool HasExpressedSuspicionToHero;                  // +0x36
+00eb15c0	-     bool HasSaidWellDoneToHero;                        // +0x37
+00eb15c0	-     void DoGivingRewardToHero();   // PDB ?DoGivingRewardToHero@CMurderTwistSheriff@CV_MurderTwistFinalScript@NScript@@AAEXXZ (private)
+00eb15c0	+ static FABLE_FORCEINLINE void ReleaseMovie(MovieBase& movie)
+00eb15c0	+ #ifdef _MSC_VER
+00eb15c0	+ #pragma inline_depth(0)
+00eb15c0	+ #endif
+00eb15c0	+     movie.PImp.CCountedPointer<MovieBase>::~CCountedPointer();
+00eb15c0	+ #ifdef _MSC_VER
+00eb15c0	+ #pragma inline_depth()
+00eb15c0	+ #endif
+00eb15c0	+ static FABLE_FORCEINLINE void EndMovieExpanded(MovieBase& movie)
+00eb15c0	+     ReleaseMovie(movie);
+00eb15c0	+     movie.CScriptGameResourceObjectBase::~CScriptGameResourceObjectBase();
+00eb15c0	-         CScriptGameResourceObjectMovieBase movie;
+00eb15c0	-         Game->StartMovieSequence("", movie);
+00eb15c0	-         CGameScriptInterface* game = Game;
+00eb15c0	-         game->PauseAllNonScriptedEntities(true);
+00eb15c0	-         if (Game->GetHealth(MyEntityHandle.GetScriptThing()) > 0.0f) {
+00eb15c0	-             MyEntityHandle.Speak(Game->GetHero(), "TEXT_QST_B07_SHERIFF_ASSASSIN_KILLED", TEXT_GROUP_SELECTION_RANDOM, false, true, false);
+00eb15c0	+         unsigned long movie_storage[sizeof(MovieBase) / sizeof(unsigned long)];
+00eb15c0	+         MovieBase& speech_movie = *new (movie_storage) MovieBase;
+00eb15c0	+         Game.StartMovieSequence("", speech_movie);
+00eb15c0	+         CGameScriptInterfaceBase& game = Game;
+00eb15c0	+         game.PauseAllNonScriptedEntities(true);
+00eb15c0	+         if (Game.GetHealth(MyEntityHandle.GetScriptThing()) > 0.0f) {
+00eb15c0	+             MyEntityHandle.Speak(Game.GetHero(), "TEXT_QST_B07_SHERIFF_ASSASSIN_KILLED", GROUP_SELECT_NONE, false, true, false);
+00eb15c0	-                 Game->NewScriptFrame();
+00eb15c0	+                 Game.NewScriptFrame();
+00eb15c0	-                     game->PauseAllNonScriptedEntities(false);
+00eb15c0	-                     movie.DestroyInline();
+00eb15c0	+                     game.PauseAllNonScriptedEntities(false);
+00eb15c0	+                     EndMovieExpanded(speech_movie);
+00eb15c0	-                 game->PauseAllNonScriptedEntities(false);
+00eb15c0	-                 movie.DestroyOutOfLine();
+00eb15c0	+                 game.PauseAllNonScriptedEntities(false);
+00eb15c0	+                 EndMovie(speech_movie);
+00eb15c0	-         Game->GiveHeroGold(1000);
+00eb15c0	+         Game.GiveHeroGold(1000);
+00eb15c0	-         game->PauseAllNonScriptedEntities(false);
+00eb15c0	-         movie.DestroyInline();
+00eb15c0	+         game.PauseAllNonScriptedEntities(false);
+00eb15c0	+         EndMovieExpanded(speech_movie);
+00eb15c0	-         || (Me.MsgIsHitByAnySpecialAbilityFrom("SCRIPT_NAME_HERO") && !Me.MsgIsHitBySpecialAbilityFrom((EHeroAbility)14, "SCRIPT_NAME_HERO"))) {
+00eb15c0	+         || (Me.MsgIsHitByAnySpecialAbilityFrom("SCRIPT_NAME_HERO") && !Me.MsgIsHitBySpecialAbilityFrom(HERO_ABILITY_HEAL_LIFE_SPELL, "SCRIPT_NAME_HERO"))) {
+00eb15c0	-         CScriptGameResourceObjectMovieBase movie;
+00eb15c0	-         Game->StartMovieSequence("", movie);
+00eb15c0	-         CGameScriptInterface* game = Game;
+00eb15c0	-         game->PauseAllNonScriptedEntities(true);
+00eb15c0	-         if (Game->GetHealth(MyEntityHandle.GetScriptThing()) > 0.0f) {
+00eb15c0	-             MyEntityHandle.Speak(Game->GetHero(), "TEXT_QST_B07_SHERIFF_ASSASSIN_KILLED_HERO_SUSSED", TEXT_GROUP_SELECTION_RANDOM, false, true, false);
+00eb15c0	+         unsigned long movie_storage[sizeof(MovieBase) / sizeof(unsigned long)];
+00eb15c0	+         MovieBase& speech_movie = *new (movie_storage) MovieBase;
+00eb15c0	+         Game.StartMovieSequence("", speech_movie);
+00eb15c0	+         CGameScriptInterfaceBase& game = Game;
+00eb15c0	+         game.PauseAllNonScriptedEntities(true);
+00eb15c0	+         if (Game.GetHealth(MyEntityHandle.GetScriptThing()) > 0.0f) {
+00eb15c0	+             MyEntityHandle.Speak(Game.GetHero(), "TEXT_QST_B07_SHERIFF_ASSASSIN_KILLED_HERO_SUSSED", GROUP_SELECT_NONE, false, true, false);
+00eb15c0	-                 Game->NewScriptFrame();
+00eb15c0	+                 Game.NewScriptFrame();
+00eb15c0	-                     game->PauseAllNonScriptedEntities(false);
+00eb15c0	-                     movie.DestroyOutOfLine();
+00eb15c0	+                     game.PauseAllNonScriptedEntities(false);
+00eb15c0	+                     EndMovie(speech_movie);
+00eb15c0	-                 game->PauseAllNonScriptedEntities(false);
+00eb15c0	-                 movie.DestroyOutOfLine();
+00eb15c0	+                 game.PauseAllNonScriptedEntities(false);
+00eb15c0	+                 EndMovie(speech_movie);
+00eb15c0	-         game->PauseAllNonScriptedEntities(false);
+00eb15c0	-         movie.DestroyInline();
+00eb15c0	+         game.PauseAllNonScriptedEntities(false);
+00eb15c0	+         EndMovieExpanded(speech_movie);
+00eb19c0	+ // Inline-budget: `#pragma inline_depth(0)` in EndMovie and ReleaseMovie; the movie object ended by hand is scaffolding. Fable.exe calls ~CScriptGameResourceObjectMovieBase 0x006E7B80 at
+00eb19c0	+ //   0x00EB1B89, 0x00EB1BB0 and has it expanded at the exits with the release of PImp 0x006E7AB0 at 0x00EB1C99, 0x00EB1E9C; with a plain local variable VC7.1 does not give both.
+00eb19c0	- // Label: the catalog repeats DoBecomingSuspiciousOfHero for this second handler; the landed CMurderTwistSheriff::Main 0x00EAEF30
+00eb19c0	- //   binds 0x00EB19C0 as DoSuspicious, so that name is kept (one symbol per address); by its strings and flag the original is
+00eb19c0	- //   probably DoSayingWellDoneToHero.
+00eb19c0	- // Twin: the landed CMurderTwistSheriff::DoRemindingHeroToKillSheriff 0x00EB15C0 (same model); 0x00EB10C0 and 0x00EB19C0 differ
+00eb19c0	+ // Twin: the landed CMurderTwistSheriff::DoGivingRewardToHero 0x00EB15C0 (same model); 0x00EB10C0 and 0x00EB19C0 differ
+00eb19c0	- class CCharString { public:
+00eb19c0	-     void* PStringData;
+00eb19c0	-     CCharString(const char* text, long length = -1);   // 0x0099EBF0
+00eb19c0	-     ~CCharString();                                    // 0x0099EAE0
+00eb19c0	-     operator const char*() const;                      // 0x0099E4C0
+00eb19c0	- CCharString __fastcall GFIntToCharString(long value);                          // 0x0099F830 (hidden result in ecx)
+00eb19c0	- CCharString __fastcall operator+(const char* left, const CCharString& right);  // 0x0099F690 (hidden result in ecx)
+00eb19c0	- CCharString __fastcall operator+(const CCharString& left, const CCharString& right);   // 0x0099F570 (hidden result in ecx)
+00eb19c0	- enum EHeroAbility { HERO_ABILITY_NONE };
+00eb19c0	- enum ETextGroupSelectionMethod { TEXT_GROUP_SELECTION_RANDOM };
+00eb19c0	- // CScriptThing: the retail model from engine/CScriptThing.h (: CBaseClass, vtable 0x01238C8C, 79 slots, 0xc).
+00eb19c0	- class CBaseObject { public:                                    // CBaseIntelligentPointer, vtable 0x0129A7D8
+00eb19c0	-     void* m_pIntelligentPointer;                        // +0x04
+00eb19c0	-     CBaseObject();                                      // 0x0099A380
+00eb19c0	- struct CBaseObjectDtor {                                // destructor-only view of CBaseObject
+00eb19c0	-     void* m_pIntelligentPointer;
+00eb19c0	- struct CScriptGameResourceObjectBaseDtor : CBaseObjectDtor {   // vtable 0x0126008C
+00eb19c0	-     FABLE_FORCEINLINE virtual ~CScriptGameResourceObjectBaseDtor() { }
+00eb19c0	- struct CMovieImpPointer {
+00eb19c0	-     void* Data;
+00eb19c0	-     void* Info;
+00eb19c0	-     ~CMovieImpPointer();                                // 0x006E7AB0
+00eb19c0	- struct CMovieImpWords { void* Data; void* Info; };
+00eb19c0	- class CScriptGameResourceObjectMovieBase : public CBaseObject { public:   // vtable 0x01260EF4; destructor-less view, destroyed by hand
+00eb19c0	-     CMovieImpWords PImp;                                // +0x08
+00eb19c0	-     FABLE_FORCEINLINE CScriptGameResourceObjectMovieBase() { PImp.Data = 0; PImp.Info = 0; }
+00eb19c0	-     FABLE_FORCEINLINE void DestroyInline()
+00eb19c0	-         reinterpret_cast<CMovieImpPointer*>(&PImp)->~CMovieImpPointer();
+00eb19c0	-         reinterpret_cast<CScriptGameResourceObjectBaseDtor*>(this)->CScriptGameResourceObjectBaseDtor::~CScriptGameResourceObjectBaseDtor();
+00eb19c0	-     void DestroyOutOfLine();                            // the implicit destructor's out-of-line copy 0x006E7B80
+00eb19c0	- class CScriptGameResourceObjectScriptedThingBase { public:    // 0x10 bytes, vtable 0x0127094C
+00eb19c0	-     unsigned char _body[0xc];
+00eb19c0	- // CGameScriptInterface is the retail game-script interface from the shared headers (FABLE_RETAIL_NSCRIPT opt-in:
+00eb19c0	- //   CGameScriptInterface : CGameScriptInterfaceBase : CBaseClassNonCopyable : CBaseClass, vtable 0x01260F0C, 918 slots).
+00eb19c0	- class CEntityScriptBase { public:                             // retail 0x14 bytes
+00eb19c0	-     CGameScriptInterface* Game;                        // +0x04
+00eb19c0	-     CScriptThing          Me;                          // +0x08
+00eb19c0	-     bool IsActiveThreadTerminating() const;            // 0x00F35B30
+00eb19c0	- enum ESheriffState { SHERIFF_STATE_0, SHERIFF_STATE_1, SHERIFF_STATE_2, SHERIFF_STATE_3 };   // enumerator names not in the PDB dump
+00eb19c0	- enum EAssassinState { ASSASSIN_STATE_0, ASSASSIN_STATE_1, ASSASSIN_STATE_2, ASSASSIN_STATE_3 };
+00eb19c0	- class CV_MurderTwistFinalScript {
+00eb19c0	-     unsigned char _pad00[0x48];
+00eb19c0	-     ESheriffState  SheriffState;                       // +0x48
+00eb19c0	-     EAssassinState AssassinState;                      // +0x4c
+00eb19c0	-     void WaitForEnflameReactionIfNecessary(const CScriptThing& thing);   // 0x00EB0700
+00eb19c0	-     bool HasHeroEnflamedEntity(const CScriptThing& thing);               // 0x00EB07D0
+00eb19c0	+ #include <new>
+00eb19c0	+ // Fidelity: scaffolding, not retail. The function ends the movie object by hand. Fable.exe calls the complete destructor ~CScriptGameResourceObjectMovieBase
+00eb19c0	+ // 0x006E7B80 at some exits and expands it at the others, where it calls the release of PImp 0x006E7AB0. One helper for each; the calls in them stay calls.
+00eb19c0	+ typedef CScriptGameResourceObjectMovieBase MovieBase;
+00eb19c0	+ static FABLE_FORCEINLINE void EndMovie(MovieBase& movie)
+00eb19c0	+ #ifdef _MSC_VER
+00eb19c0	+ #pragma inline_depth(0)
+00eb19c0	+ #endif
+00eb19c0	+     movie.MovieBase::~MovieBase();
+00eb19c0	+ #ifdef _MSC_VER
+00eb19c0	+ #pragma inline_depth()
+00eb19c0	+ #endif
+00eb19c0	- using NScript::CV_MurderTwistFinalScript;
+00eb19c0	- class CTimer { public: unsigned long _handle; };
+00eb19c0	- class CV_MurderTwistFinalScript::CMurderTwistSheriff : public CEntityScriptBase {
+00eb19c0	-     CV_MurderTwistFinalScript* ParentClass;            // +0x14
+00eb19c0	-     void*                      PMasterData;            // +0x18
+00eb19c0	-     CScriptGameResourceObjectScriptedThingBase MyEntityHandle;   // +0x1c
+00eb19c0	-     CTimer                     AttractTimer;           // +0x2c
+00eb19c0	-     unsigned long              NextLine;               // +0x30
+00eb19c0	-     bool HasGivenReminderToHero;                       // +0x34
+00eb19c0	-     bool HasBeingRumbledCutscenePlayed;                // +0x35
+00eb19c0	-     bool HasExpressedSuspicionToHero;                  // +0x36
+00eb19c0	-     bool HasSaidWellDoneToHero;                        // +0x37
+00eb19c0	-     void DoSayingWellDoneToHero();   // PDB ?DoSayingWellDoneToHero@CMurderTwistSheriff@CV_MurderTwistFinalScript@NScript@@AAEXXZ (private)
+00eb19c0	+ static FABLE_FORCEINLINE void ReleaseMovie(MovieBase& movie)
+00eb19c0	+ #ifdef _MSC_VER
+00eb19c0	+ #pragma inline_depth(0)
+00eb19c0	+ #endif
+00eb19c0	+     movie.PImp.CCountedPointer<MovieBase>::~CCountedPointer();
+00eb19c0	+ #ifdef _MSC_VER
+00eb19c0	+ #pragma inline_depth()
+00eb19c0	+ #endif
+00eb19c0	+ static FABLE_FORCEINLINE void EndMovieExpanded(MovieBase& movie)
+00eb19c0	+     ReleaseMovie(movie);
+00eb19c0	+     movie.CScriptGameResourceObjectBase::~CScriptGameResourceObjectBase();
+00eb19c0	-         CScriptGameResourceObjectMovieBase movie;
+00eb19c0	-         Game->StartMovieSequence("", movie);
+00eb19c0	-         CGameScriptInterface* game = Game;
+00eb19c0	-         game->PauseAllNonScriptedEntities(true);
+00eb19c0	+         unsigned long movie_storage[sizeof(MovieBase) / sizeof(unsigned long)];
+00eb19c0	+         MovieBase& speech_movie = *new (movie_storage) MovieBase;
+00eb19c0	+         Game.StartMovieSequence("", speech_movie);
+00eb19c0	+         CGameScriptInterfaceBase& game = Game;
+00eb19c0	+         game.PauseAllNonScriptedEntities(true);
+00eb19c0	-                 game->PauseAllNonScriptedEntities(false);
+00eb19c0	-                 movie.DestroyInline();
+00eb19c0	+                 game.PauseAllNonScriptedEntities(false);
+00eb19c0	+                 EndMovieExpanded(speech_movie);
+00eb19c0	-                 if (Game->GetHealth(MyEntityHandle.GetScriptThing()) > 0.0f) {
+00eb19c0	-                     MyEntityHandle.Speak(Game->GetHero(), text, TEXT_GROUP_SELECTION_RANDOM, false, true, false);
+00eb19c0	+                 if (Game.GetHealth(MyEntityHandle.GetScriptThing()) > 0.0f) {
+00eb19c0	+                     MyEntityHandle.Speak(Game.GetHero(), text, GROUP_SELECT_NONE, false, true, false);
+00eb19c0	-                         Game->NewScriptFrame();
+00eb19c0	+                         Game.NewScriptFrame();
+00eb19c0	-                 game->PauseAllNonScriptedEntities(false);
+00eb19c0	-                 movie.DestroyOutOfLine();
+00eb19c0	+                 game.PauseAllNonScriptedEntities(false);
+00eb19c0	+                 EndMovie(speech_movie);
+00eb19c0	-                 game->PauseAllNonScriptedEntities(false);
+00eb19c0	-                 movie.DestroyOutOfLine();
+00eb19c0	+                 game.PauseAllNonScriptedEntities(false);
+00eb19c0	+                 EndMovie(speech_movie);
+00eb19c0	-                 game->PauseAllNonScriptedEntities(false);
+00eb19c0	-                 movie.DestroyInline();
+00eb19c0	+                 game.PauseAllNonScriptedEntities(false);
+00eb19c0	+                 EndMovieExpanded(speech_movie);
+00eb19c0	-             if (Game->GetHealth(MyEntityHandle.GetScriptThing()) > 0.0f) {
+00eb19c0	-                 MyEntityHandle.Speak(Game->GetHero(), "TEXT_QST_B07_SHERIFF_PLEASED", TEXT_GROUP_SELECTION_RANDOM, false, true, false);
+00eb19c0	+             if (Game.GetHealth(MyEntityHandle.GetScriptThing()) > 0.0f) {
+00eb19c0	+                 MyEntityHandle.Speak(Game.GetHero(), "TEXT_QST_B07_SHERIFF_PLEASED", GROUP_SELECT_NONE, false, true, false);
+00eb19c0	-                     Game->NewScriptFrame();
+00eb19c0	+                     Game.NewScriptFrame();
+00eb19c0	-                         game->PauseAllNonScriptedEntities(false);
+00eb19c0	-                         movie.DestroyOutOfLine();
+00eb19c0	+                         game.PauseAllNonScriptedEntities(false);
+00eb19c0	+                         EndMovie(speech_movie);
+00eb19c0	-                     game->PauseAllNonScriptedEntities(false);
+00eb19c0	-                     movie.DestroyOutOfLine();
+00eb19c0	+                     game.PauseAllNonScriptedEntities(false);
+00eb19c0	+                     EndMovie(speech_movie);
+00eb19c0	-         game->PauseAllNonScriptedEntities(false);
+00eb19c0	-         movie.DestroyInline();
+00eb19c0	+         game.PauseAllNonScriptedEntities(false);
+00eb19c0	+         EndMovieExpanded(speech_movie);
+00eb19c0	-         || (Me.MsgIsHitByAnySpecialAbilityFrom("SCRIPT_NAME_HERO") && !Me.MsgIsHitBySpecialAbilityFrom((EHeroAbility)14, "SCRIPT_NAME_HERO"))) {
+00eb19c0	+         || (Me.MsgIsHitByAnySpecialAbilityFrom("SCRIPT_NAME_HERO") && !Me.MsgIsHitBySpecialAbilityFrom(HERO_ABILITY_HEAL_LIFE_SPELL, "SCRIPT_NAME_HERO"))) {
+00eb19c0	-         CScriptGameResourceObjectMovieBase movie;
+00eb19c0	-         Game->StartMovieSequence("", movie);
+00eb19c0	-         CGameScriptInterface* game = Game;
+00eb19c0	-         game->PauseAllNonScriptedEntities(true);
+00eb19c0	-         if (Game->GetHealth(MyEntityHandle.GetScriptThing()) > 0.0f) {
+00eb19c0	-             MyEntityHandle.Speak(Game->GetHero(), "TEXT_QST_B07_SHERIFF_PLEASED_ATTACKED", TEXT_GROUP_SELECTION_RANDOM, false, true, false);
+00eb19c0	+         unsigned long movie_storage[sizeof(MovieBase) / sizeof(unsigned long)];
+00eb19c0	+         MovieBase& speech_movie = *new (movie_storage) MovieBase;
+00eb19c0	+         Game.StartMovieSequence("", speech_movie);
+00eb19c0	+         CGameScriptInterfaceBase& game = Game;
+00eb19c0	+         game.PauseAllNonScriptedEntities(true);
+00eb19c0	+         if (Game.GetHealth(MyEntityHandle.GetScriptThing()) > 0.0f) {
+00eb19c0	+             MyEntityHandle.Speak(Game.GetHero(), "TEXT_QST_B07_SHERIFF_PLEASED_ATTACKED", GROUP_SELECT_NONE, false, true, false);
+00eb19c0	-                 Game->NewScriptFrame();
+00eb19c0	+                 Game.NewScriptFrame();
+00eb19c0	-                     game->PauseAllNonScriptedEntities(false);
+00eb19c0	-                     movie.DestroyOutOfLine();
+00eb19c0	+                     game.PauseAllNonScriptedEntities(false);
+00eb19c0	+                     EndMovie(speech_movie);
+00eb19c0	-                 game->PauseAllNonScriptedEntities(false);
+00eb19c0	-                 movie.DestroyOutOfLine();
+00eb19c0	+                 game.PauseAllNonScriptedEntities(false);
+00eb19c0	+                 EndMovie(speech_movie);
+00eb19c0	-         game->PauseAllNonScriptedEntities(false);
+00eb19c0	-         movie.DestroyInline();
+00eb19c0	+         game.PauseAllNonScriptedEntities(false);
+00eb19c0	+         EndMovieExpanded(speech_movie);
+00eb23e0	+ // Inline-budget: `#pragma inline_depth(0)` in EndMovie and ReleaseMovie; the movie object ended by hand is scaffolding. Fable.exe calls ~CScriptGameResourceObjectMovieBase 0x006E7B80 at
+00eb23e0	+ //   0x00EB25B8, 0x00EB2885, 0x00EB28AB and has it expanded at the exits with the release of PImp 0x006E7AB0 at 0x00EB25E8, 0x00EB262C, 0x00EB28D4; with a plain local variable VC7.1 does not give both.
+00eb23e0	- //   (?DoAskingHeroToSpeakToBoss@CMurderTwistSheriffGuard@@QAEXXZ). The layouts and the body are unchanged (the shared header's model is not adopted here: see NOTES).
+00eb23e0	+ //   (?DoAskingHeroToSpeakToBoss@CMurderTwistSheriffGuard@@QAEXXZ).
+00eb23e0	- // Twin: CMurderTwistSheriffGuard::DoSayingThankYouToHero 0x00EB3740 (this chunk); same model.
+00eb23e0	+ // Twin: CMurderTwistSheriffGuard::DoSayingThankYouToHero 0x00EB3740; same model.
+00eb23e0	- class CCharString { public:
+00eb23e0	-     void* PStringData;
+00eb23e0	-     CCharString(const char* text, long length = -1);   // 0x0099EBF0
+00eb23e0	-     ~CCharString();                                    // 0x0099EAE0
+00eb23e0	-     operator const char*() const;                      // 0x0099E4C0
+00eb23e0	- CCharString __fastcall GFIntToCharString(long value);                          // 0x0099F830 (hidden result in ecx)
+00eb23e0	- CCharString __fastcall operator+(const char* left, const CCharString& right);  // 0x0099F690 (hidden result in ecx)
+00eb23e0	- CCharString __fastcall operator+(const CCharString& left, const CCharString& right);   // 0x0099F570 (hidden result in ecx)
+00eb23e0	- enum EHeroAbility { HERO_ABILITY_NONE };
+00eb23e0	- enum ETextGroupSelectionMethod { TEXT_GROUP_SELECTION_RANDOM };
+00eb23e0	- // CScriptThing: the retail model from engine/CScriptThing.h (: CBaseClass, vtable 0x01238C8C, 79 slots, 0xc).
+00eb23e0	- class CBaseObject { public:                                    // CBaseIntelligentPointer, vtable 0x0129A7D8
+00eb23e0	-     void* m_pIntelligentPointer;                        // +0x04
+00eb23e0	-     CBaseObject();                                      // 0x0099A380
+00eb23e0	- struct CBaseObjectDtor {                                // destructor-only view of CBaseObject
+00eb23e0	-     void* m_pIntelligentPointer;
+00eb23e0	- struct CScriptGameResourceObjectBaseDtor : CBaseObjectDtor {   // vtable 0x0126008C
+00eb23e0	-     FABLE_FORCEINLINE virtual ~CScriptGameResourceObjectBaseDtor() { }
+00eb23e0	- struct CMovieImpPointer {
+00eb23e0	-     void* Data;
+00eb23e0	-     void* Info;
+00eb23e0	-     ~CMovieImpPointer();                                // 0x006E7AB0
+00eb23e0	- struct CMovieImpWords { void* Data; void* Info; };
+00eb23e0	- class CScriptGameResourceObjectMovieBase : public CBaseObject { public:   // vtable 0x01260EF4; destructor-less view, destroyed by hand
+00eb23e0	-     CMovieImpWords PImp;                                // +0x08
+00eb23e0	-     FABLE_FORCEINLINE CScriptGameResourceObjectMovieBase() { PImp.Data = 0; PImp.Info = 0; }
+00eb23e0	-     FABLE_FORCEINLINE void DestroyInline()
+00eb23e0	-         reinterpret_cast<CMovieImpPointer*>(&PImp)->~CMovieImpPointer();
+00eb23e0	-         reinterpret_cast<CScriptGameResourceObjectBaseDtor*>(this)->CScriptGameResourceObjectBaseDtor::~CScriptGameResourceObjectBaseDtor();
+00eb23e0	-     void DestroyOutOfLine();                            // the implicit destructor's out-of-line copy 0x006E7B80
+00eb23e0	- class CScriptGameResourceObjectScriptedThingBase { public:    // 0x10 bytes, vtable 0x0127094C
+00eb23e0	-     unsigned char _body[0xc];
+00eb23e0	- // CGameScriptInterface is the retail game-script interface from the shared headers (FABLE_RETAIL_NSCRIPT opt-in:
+00eb23e0	- //   CGameScriptInterface : CGameScriptInterfaceBase : CBaseClassNonCopyable : CBaseClass, vtable 0x01260F0C, 918 slots).
+00eb23e0	- class CEntityScriptBase { public:                             // retail 0x14 bytes
+00eb23e0	-     CGameScriptInterface* Game;                        // +0x04
+00eb23e0	-     CScriptThing          Me;                          // +0x08
+00eb23e0	-     bool IsActiveThreadTerminating() const;            // 0x00F35B30
+00eb23e0	- enum ESheriffState { SHERIFF_STATE_0, SHERIFF_STATE_1, SHERIFF_STATE_2, SHERIFF_STATE_3 };   // enumerator names not in the PDB dump
+00eb23e0	- enum EAssassinState { ASSASSIN_STATE_0, ASSASSIN_STATE_1, ASSASSIN_STATE_2, ASSASSIN_STATE_3 };
+00eb23e0	- class CV_MurderTwistFinalScript { public:            // retail sits 0x14 below the PDB (SheriffState PDB +0x5c)
+00eb23e0	-     unsigned char _pad00[0x48];
+00eb23e0	-     ESheriffState  SheriffState;                       // +0x48
+00eb23e0	-     EAssassinState AssassinState;                      // +0x4c
+00eb23e0	-     bool           TaskDeclined;                       // +0x50
+00eb23e0	-     void WaitForEnflameReactionIfNecessary(const CScriptThing& thing);   // 0x00EB0700
+00eb23e0	-     bool HasHeroEnflamedEntity(const CScriptThing& thing);               // 0x00EB07D0
+00eb23e0	- class CV_MurderTwistFinalScript::CMurderTwistSheriffGuard : public CEntityScriptBase { public:
+00eb23e0	-     CV_MurderTwistFinalScript* ParentClass;            // +0x14
+00eb23e0	-     void*                      PMasterData;            // +0x18
+00eb23e0	-     CScriptGameResourceObjectScriptedThingBase MyEntityHandle;   // +0x1c
+00eb23e0	-     unsigned long              NextLine;               // +0x2c
+00eb23e0	-     unsigned long              ID;                     // +0x30
+00eb23e0	-     CCharString                Name;                   // +0x34
+00eb23e0	-     void DoAskingHeroToSpeakToBoss();
+00eb23e0	+ #include <new>
+00eb23e0	+ // Fidelity: scaffolding, not retail. The function ends the movie object by hand. Fable.exe calls the complete destructor ~CScriptGameResourceObjectMovieBase
+00eb23e0	+ // 0x006E7B80 at some exits and expands it at the others, where it calls the release of PImp 0x006E7AB0. One helper for each; the calls in them stay calls.
+00eb23e0	+ typedef CScriptGameResourceObjectMovieBase MovieBase;
+00eb23e0	+ static FABLE_FORCEINLINE void EndMovie(MovieBase& movie)
+00eb23e0	+ #ifdef _MSC_VER
+00eb23e0	+ #pragma inline_depth(0)
+00eb23e0	+ #endif
+00eb23e0	+     movie.MovieBase::~MovieBase();
+00eb23e0	+ #ifdef _MSC_VER
+00eb23e0	+ #pragma inline_depth()
+00eb23e0	+ #endif
+00eb23e0	+ static FABLE_FORCEINLINE void ReleaseMovie(MovieBase& movie)
+00eb23e0	+ #ifdef _MSC_VER
+00eb23e0	+ #pragma inline_depth(0)
+00eb23e0	+ #endif
+00eb23e0	+     movie.PImp.CCountedPointer<MovieBase>::~CCountedPointer();
+00eb23e0	+ #ifdef _MSC_VER
+00eb23e0	+ #pragma inline_depth()
+00eb23e0	+ #endif
+00eb23e0	+ static FABLE_FORCEINLINE void EndMovieExpanded(MovieBase& movie)
+00eb23e0	+     ReleaseMovie(movie);
+00eb23e0	+     movie.CScriptGameResourceObjectBase::~CScriptGameResourceObjectBase();
+00eb23e0	-         CScriptGameResourceObjectMovieBase movie;
+00eb23e0	-         Game->StartMovieSequence("", movie);
+00eb23e0	-         CGameScriptInterface* game = Game;
+00eb23e0	-         game->PauseAllNonScriptedEntities(true);
+00eb23e0	+         unsigned long movie_storage[sizeof(MovieBase) / sizeof(unsigned long)];
+00eb23e0	+         MovieBase& speech_movie = *new (movie_storage) MovieBase;
+00eb23e0	+         Game.StartMovieSequence("", speech_movie);
+00eb23e0	+         CGameScriptInterfaceBase& game = Game;
+00eb23e0	+         game.PauseAllNonScriptedEntities(true);
+00eb23e0	-             if (Game->GetHealth(MyEntityHandle.GetScriptThing()) > 0.0f) {
+00eb23e0	-                 MyEntityHandle.Speak(Game->GetHero(), text, TEXT_GROUP_SELECTION_RANDOM, false, true, false);
+00eb23e0	+             if (Game.GetHealth(MyEntityHandle.GetScriptThing()) > 0.0f) {
+00eb23e0	+                 MyEntityHandle.Speak(Game.GetHero(), text, GROUP_SELECT_NONE, false, true, false);
+00eb23e0	-                     Game->NewScriptFrame();
+00eb23e0	+                     Game.NewScriptFrame();
+00eb23e0	-         game->PauseAllNonScriptedEntities(false);
+00eb23e0	-         movie.DestroyInline();
+00eb23e0	+         game.PauseAllNonScriptedEntities(false);
+00eb23e0	+         EndMovieExpanded(speech_movie);
+00eb23e0	-             game->PauseAllNonScriptedEntities(false);
+00eb23e0	-             movie.DestroyInline();
+00eb23e0	+             game.PauseAllNonScriptedEntities(false);
+00eb23e0	+             EndMovieExpanded(speech_movie);
+00eb23e0	-             game->PauseAllNonScriptedEntities(false);
+00eb23e0	-             movie.DestroyOutOfLine();
+00eb23e0	+             game.PauseAllNonScriptedEntities(false);
+00eb23e0	+             EndMovie(speech_movie);
+00eb23e0	-             || (Me.MsgIsHitByAnySpecialAbilityFrom("SCRIPT_NAME_HERO") && !Me.MsgIsHitBySpecialAbilityFrom((EHeroAbility)14, "SCRIPT_NAME_HERO")))
+00eb23e0	+             || (Me.MsgIsHitByAnySpecialAbilityFrom("SCRIPT_NAME_HERO") && !Me.MsgIsHitBySpecialAbilityFrom(HERO_ABILITY_HEAL_LIFE_SPELL, "SCRIPT_NAME_HERO")))
+00eb23e0	-         CScriptGameResourceObjectMovieBase movie;
+00eb23e0	-         Game->StartMovieSequence("", movie);
+00eb23e0	-         CGameScriptInterface* game = Game;
+00eb23e0	-         game->PauseAllNonScriptedEntities(true);
+00eb23e0	+         unsigned long movie_storage[sizeof(MovieBase) / sizeof(unsigned long)];
+00eb23e0	+         MovieBase& speech_movie = *new (movie_storage) MovieBase;
+00eb23e0	+         Game.StartMovieSequence("", speech_movie);
+00eb23e0	+         CGameScriptInterfaceBase& game = Game;
+00eb23e0	+         game.PauseAllNonScriptedEntities(true);
+00eb23e0	-             if (Game->GetHealth(MyEntityHandle.GetScriptThing()) > 0.0f) {
+00eb23e0	-                 MyEntityHandle.Speak(Game->GetHero(), text, TEXT_GROUP_SELECTION_RANDOM, false, true, false);
+00eb23e0	+             if (Game.GetHealth(MyEntityHandle.GetScriptThing()) > 0.0f) {
+00eb23e0	+                 MyEntityHandle.Speak(Game.GetHero(), text, GROUP_SELECT_NONE, false, true, false);
+00eb23e0	-                     Game->NewScriptFrame();
+00eb23e0	+                     Game.NewScriptFrame();
+00eb23e0	-         game->PauseAllNonScriptedEntities(false);
+00eb23e0	-         movie.DestroyInline();
+00eb23e0	+         game.PauseAllNonScriptedEntities(false);
+00eb23e0	+         EndMovieExpanded(speech_movie);
+00eb23e0	-             game->PauseAllNonScriptedEntities(false);
+00eb23e0	-             movie.DestroyOutOfLine();
+00eb23e0	+             game.PauseAllNonScriptedEntities(false);
+00eb23e0	+             EndMovie(speech_movie);
+00eb23e0	-             game->PauseAllNonScriptedEntities(false);
+00eb23e0	-             movie.DestroyOutOfLine();
+00eb23e0	+             game.PauseAllNonScriptedEntities(false);
+00eb23e0	+             EndMovie(speech_movie);
+00eb3740	+ // Inline-budget: `#pragma inline_depth(0)` in EndMovie and ReleaseMovie; the movie object ended by hand is scaffolding. Fable.exe calls ~CScriptGameResourceObjectMovieBase 0x006E7B80 at
+00eb3740	+ //   0x00EB38F9, 0x00EB3B4E and has it expanded at the exits with the release of PImp 0x006E7AB0 at 0x00EB3931, 0x00EB3B76; with a plain local variable VC7.1 does not give both.
+00eb3740	- //   (?DoSayingThankYouToHero@CMurderTwistSheriffGuard@@QAEXXZ). The layouts and the body are unchanged (the shared header's model is not adopted here: see NOTES).
+00eb3740	+ //   (?DoSayingThankYouToHero@CMurderTwistSheriffGuard@@QAEXXZ).
+00eb3740	- // Twin: CMurderTwistAssassin::DoRemindingHeroToKillSheriff 0x00EB4F80 (this chunk) and the landed CMurderTwistSheriff
+00eb3740	- //   ::DoRemindingHeroToKillSheriff 0x00EB15C0; same model.
+00eb3740	+ // Twin: CMurderTwistAssassin::DoRemindingHeroToKillSheriff 0x00EB4F80 and the landed CMurderTwistSheriff
+00eb3740	+ //   ::DoGivingRewardToHero 0x00EB15C0; same model.
+00eb3740	- class CCharString { public:
+00eb3740	-     void* PStringData;
+00eb3740	-     CCharString(const char* text, long length = -1);   // 0x0099EBF0
+00eb3740	-     ~CCharString();                                    // 0x0099EAE0
+00eb3740	-     operator const char*() const;                      // 0x0099E4C0
+00eb3740	- CCharString __fastcall GFIntToCharString(long value);                          // 0x0099F830 (hidden result in ecx)
+00eb3740	- CCharString __fastcall operator+(const char* left, const CCharString& right);  // 0x0099F690 (hidden result in ecx)
+00eb3740	- CCharString __fastcall operator+(const CCharString& left, const CCharString& right);   // 0x0099F570 (hidden result in ecx)
+00eb3740	- enum EHeroAbility { HERO_ABILITY_NONE };
+00eb3740	- enum ETextGroupSelectionMethod { TEXT_GROUP_SELECTION_RANDOM };
+00eb3740	- // CScriptThing: the retail model from engine/CScriptThing.h (: CBaseClass, vtable 0x01238C8C, 79 slots, 0xc).
+00eb3740	- class CBaseObject { public:                                    // CBaseIntelligentPointer, vtable 0x0129A7D8
+00eb3740	-     void* m_pIntelligentPointer;                        // +0x04
+00eb3740	-     CBaseObject();                                      // 0x0099A380
+00eb3740	- struct CBaseObjectDtor {                                // destructor-only view of CBaseObject
+00eb3740	-     void* m_pIntelligentPointer;
+00eb3740	- struct CScriptGameResourceObjectBaseDtor : CBaseObjectDtor {   // vtable 0x0126008C
+00eb3740	-     FABLE_FORCEINLINE virtual ~CScriptGameResourceObjectBaseDtor() { }
+00eb3740	- struct CMovieImpPointer {
+00eb3740	-     void* Data;
+00eb3740	-     void* Info;
+00eb3740	-     ~CMovieImpPointer();                                // 0x006E7AB0
+00eb3740	- struct CMovieImpWords { void* Data; void* Info; };
+00eb3740	- class CScriptGameResourceObjectMovieBase : public CBaseObject { public:   // vtable 0x01260EF4; destructor-less view, destroyed by hand
+00eb3740	-     CMovieImpWords PImp;                                // +0x08
+00eb3740	-     FABLE_FORCEINLINE CScriptGameResourceObjectMovieBase() { PImp.Data = 0; PImp.Info = 0; }
+00eb3740	-     FABLE_FORCEINLINE void DestroyInline()
+00eb3740	-         reinterpret_cast<CMovieImpPointer*>(&PImp)->~CMovieImpPointer();
+00eb3740	-         reinterpret_cast<CScriptGameResourceObjectBaseDtor*>(this)->CScriptGameResourceObjectBaseDtor::~CScriptGameResourceObjectBaseDtor();
+00eb3740	-     void DestroyOutOfLine();                            // the implicit destructor's out-of-line copy 0x006E7B80
+00eb3740	- class CScriptGameResourceObjectScriptedThingBase { public:    // 0x10 bytes, vtable 0x0127094C
+00eb3740	-     unsigned char _body[0xc];
+00eb3740	- // CGameScriptInterface is the retail game-script interface from the shared headers (FABLE_RETAIL_NSCRIPT opt-in:
+00eb3740	- //   CGameScriptInterface : CGameScriptInterfaceBase : CBaseClassNonCopyable : CBaseClass, vtable 0x01260F0C, 918 slots).
+00eb3740	- class CEntityScriptBase { public:                             // retail 0x14 bytes
+00eb3740	-     CGameScriptInterface* Game;                        // +0x04
+00eb3740	-     CScriptThing          Me;                          // +0x08
+00eb3740	-     bool IsActiveThreadTerminating() const;            // 0x00F35B30
+00eb3740	- enum ESheriffState { SHERIFF_STATE_0, SHERIFF_STATE_1, SHERIFF_STATE_2, SHERIFF_STATE_3 };   // enumerator names not in the PDB dump
+00eb3740	- enum EAssassinState { ASSASSIN_STATE_0, ASSASSIN_STATE_1, ASSASSIN_STATE_2, ASSASSIN_STATE_3 };
+00eb3740	- class CV_MurderTwistFinalScript { public:            // retail sits 0x14 below the PDB (SheriffState PDB +0x5c)
+00eb3740	-     unsigned char _pad00[0x48];
+00eb3740	-     ESheriffState  SheriffState;                       // +0x48
+00eb3740	-     EAssassinState AssassinState;                      // +0x4c
+00eb3740	-     void WaitForEnflameReactionIfNecessary(const CScriptThing& thing);   // 0x00EB0700
+00eb3740	-     bool HasHeroEnflamedEntity(const CScriptThing& thing);               // 0x00EB07D0
+00eb3740	- class CV_MurderTwistFinalScript::CMurderTwistSheriffGuard : public CEntityScriptBase { public:
+00eb3740	-     CV_MurderTwistFinalScript* ParentClass;            // +0x14
+00eb3740	-     void*                      PMasterData;            // +0x18
+00eb3740	-     CScriptGameResourceObjectScriptedThingBase MyEntityHandle;   // +0x1c
+00eb3740	-     unsigned long              NextLine;               // +0x2c
+00eb3740	-     unsigned long              ID;                     // +0x30
+00eb3740	-     CCharString                Name;                   // +0x34
+00eb3740	-     void DoSayingThankYouToHero();
+00eb3740	+ #include <new>
+00eb3740	+ // Fidelity: scaffolding, not retail. The function ends the movie object by hand. Fable.exe calls the complete destructor ~CScriptGameResourceObjectMovieBase
+00eb3740	+ // 0x006E7B80 at some exits and expands it at the others, where it calls the release of PImp 0x006E7AB0. One helper for each; the calls in them stay calls.
+00eb3740	+ typedef CScriptGameResourceObjectMovieBase MovieBase;
+00eb3740	+ static FABLE_FORCEINLINE void EndMovie(MovieBase& movie)
+00eb3740	+ #ifdef _MSC_VER
+00eb3740	+ #pragma inline_depth(0)
+00eb3740	+ #endif
+00eb3740	+     movie.MovieBase::~MovieBase();
+00eb3740	+ #ifdef _MSC_VER
+00eb3740	+ #pragma inline_depth()
+00eb3740	+ #endif
+00eb3740	+ static FABLE_FORCEINLINE void ReleaseMovie(MovieBase& movie)
+00eb3740	+ #ifdef _MSC_VER
+00eb3740	+ #pragma inline_depth(0)
+00eb3740	+ #endif
+00eb3740	+     movie.PImp.CCountedPointer<MovieBase>::~CCountedPointer();
+00eb3740	+ #ifdef _MSC_VER
+00eb3740	+ #pragma inline_depth()
+00eb3740	+ #endif
+00eb3740	+ static FABLE_FORCEINLINE void EndMovieExpanded(MovieBase& movie)
+00eb3740	+     ReleaseMovie(movie);
+00eb3740	+     movie.CScriptGameResourceObjectBase::~CScriptGameResourceObjectBase();
+00eb3740	-         CScriptGameResourceObjectMovieBase movie;
+00eb3740	-         CGameScriptInterface* game;
+00eb3740	+         unsigned long movie_storage[sizeof(MovieBase) / sizeof(unsigned long)];
+00eb3740	+         MovieBase& speech_movie = *new (movie_storage) MovieBase;
+00eb3740	+         CGameScriptInterfaceBase* game;
+00eb3740	-             Game->StartMovieSequence("", movie);
+00eb3740	-             game = Game;
+00eb3740	+             Game.StartMovieSequence("", speech_movie);
+00eb3740	+             game = &Game;
+00eb3740	-             if (Game->GetHealth(MyEntityHandle.GetScriptThing()) > 0.0f) {
+00eb3740	-                 MyEntityHandle.Speak(Game->GetHero(), text, TEXT_GROUP_SELECTION_RANDOM, false, true, false);
+00eb3740	+             if (Game.GetHealth(MyEntityHandle.GetScriptThing()) > 0.0f) {
+00eb3740	+                 MyEntityHandle.Speak(Game.GetHero(), text, GROUP_SELECT_NONE, false, true, false);
+00eb3740	-                     Game->NewScriptFrame();
+00eb3740	+                     Game.NewScriptFrame();
+00eb3740	-         movie.DestroyInline();
+00eb3740	+         EndMovieExpanded(speech_movie);
+00eb3740	-             movie.DestroyInline();
+00eb3740	+             EndMovieExpanded(speech_movie);
+00eb3740	-             movie.DestroyOutOfLine();
+00eb3740	+             EndMovie(speech_movie);
+00eb3740	-             || (Me.MsgIsHitByAnySpecialAbilityFrom("SCRIPT_NAME_HERO") && !Me.MsgIsHitBySpecialAbilityFrom((EHeroAbility)14, "SCRIPT_NAME_HERO")))
+00eb3740	+             || (Me.MsgIsHitByAnySpecialAbilityFrom("SCRIPT_NAME_HERO") && !Me.MsgIsHitBySpecialAbilityFrom(HERO_ABILITY_HEAL_LIFE_SPELL, "SCRIPT_NAME_HERO")))
+00eb3740	-         CScriptGameResourceObjectMovieBase movie;
+00eb3740	-         Game->StartMovieSequence("", movie);
+00eb3740	-         CGameScriptInterface* game = Game;
+00eb3740	-         game->PauseAllNonScriptedEntities(true);
+00eb3740	-         if (Game->GetHealth(MyEntityHandle.GetScriptThing()) > 0.0f) {
+00eb3740	-             MyEntityHandle.Speak(Game->GetHero(), "TEXT_QST_B07_GUARD_GRATEFUL_SHERIFF_ATTACKED" + Name, TEXT_GROUP_SELECTION_RANDOM, false, true, false);
+00eb3740	+         unsigned long movie_storage[sizeof(MovieBase) / sizeof(unsigned long)];
+00eb3740	+         MovieBase& speech_movie = *new (movie_storage) MovieBase;
+00eb3740	+         Game.StartMovieSequence("", speech_movie);
+00eb3740	+         CGameScriptInterfaceBase& game = Game;
+00eb3740	+         game.PauseAllNonScriptedEntities(true);
+00eb3740	+         if (Game.GetHealth(MyEntityHandle.GetScriptThing()) > 0.0f) {
+00eb3740	+             MyEntityHandle.Speak(Game.GetHero(), "TEXT_QST_B07_GUARD_GRATEFUL_SHERIFF_ATTACKED" + Name, GROUP_SELECT_NONE, false, true, false);
+00eb3740	-                 Game->NewScriptFrame();
+00eb3740	+                 Game.NewScriptFrame();
+00eb3740	-                     game->PauseAllNonScriptedEntities(false);
+00eb3740	-                     movie.DestroyOutOfLine();
+00eb3740	+                     game.PauseAllNonScriptedEntities(false);
+00eb3740	+                     EndMovie(speech_movie);
+00eb3740	-                 game->PauseAllNonScriptedEntities(false);
+00eb3740	-                 movie.DestroyOutOfLine();
+00eb3740	+                 game.PauseAllNonScriptedEntities(false);
+00eb3740	+                 EndMovie(speech_movie);
+00eb3740	-         game->PauseAllNonScriptedEntities(false);
+00eb3740	-         movie.DestroyInline();
+00eb3740	+         game.PauseAllNonScriptedEntities(false);
+00eb3740	+         EndMovieExpanded(speech_movie);
+00eb4f80	+ // Inline-budget: `#pragma inline_depth(0)` in EndMovie and ReleaseMovie; the movie object ended by hand is scaffolding. Fable.exe calls ~CScriptGameResourceObjectMovieBase 0x006E7B80 at
+00eb4f80	+ //   0x00EB5123, 0x00EB5387 and has it expanded at the exits with the release of PImp 0x006E7AB0 at 0x00EB515B, 0x00EB5358; with a plain local variable VC7.1 does not give both.
+00eb4f80	- //   (?DoRemindingHeroToKillSheriff@CMurderTwistAssassin@@QAEXXZ). The layouts and the body are unchanged (the shared header's model is not adopted here: see NOTES).
+00eb4f80	+ //   (?DoRemindingHeroToKillSheriff@CMurderTwistAssassin@@QAEXXZ).
+00eb4f80	- // Twin: the landed CMurderTwistSheriff::DoRemindingHeroToKillSheriff 0x00EB15C0 (same callees, same movie/destroy shape); its
+00eb4f80	- //   model is reused verbatim (all shared callees bind to the same retail addresses).
+00eb4f80	+ // Twin: the landed CMurderTwistSheriff::DoGivingRewardToHero 0x00EB15C0 (same callees, the same endings).
+00eb4f80	- class CCharString { public:
+00eb4f80	-     void* PStringData;
+00eb4f80	-     CCharString(const char* text, long length = -1);   // 0x0099EBF0
+00eb4f80	-     ~CCharString();                                    // 0x0099EAE0
+00eb4f80	-     operator const char*() const;                      // 0x0099E4C0
+00eb4f80	- CCharString __fastcall GFIntToCharString(long value);                          // 0x0099F830 (hidden result in ecx)
+00eb4f80	- CCharString __fastcall operator+(const char* left, const CCharString& right);  // 0x0099F690 (hidden result in ecx)
+00eb4f80	- enum EHeroAbility { HERO_ABILITY_NONE };
+00eb4f80	- enum ETextGroupSelectionMethod { TEXT_GROUP_SELECTION_RANDOM };
+00eb4f80	- // CScriptThing: the retail model from engine/CScriptThing.h (: CBaseClass, vtable 0x01238C8C, 79 slots, 0xc).
+00eb4f80	- class CBaseObject { public:                                    // CBaseIntelligentPointer, vtable 0x0129A7D8
+00eb4f80	-     void* m_pIntelligentPointer;                        // +0x04
+00eb4f80	-     CBaseObject();                                      // 0x0099A380
+00eb4f80	- struct CBaseObjectDtor {                                // destructor-only view of CBaseObject
+00eb4f80	-     void* m_pIntelligentPointer;
+00eb4f80	- struct CScriptGameResourceObjectBaseDtor : CBaseObjectDtor {   // vtable 0x0126008C
+00eb4f80	-     FABLE_FORCEINLINE virtual ~CScriptGameResourceObjectBaseDtor() { }
+00eb4f80	- struct CMovieImpPointer {
+00eb4f80	-     void* Data;
+00eb4f80	-     void* Info;
+00eb4f80	-     ~CMovieImpPointer();                                // 0x006E7AB0
+00eb4f80	- struct CMovieImpWords { void* Data; void* Info; };
+00eb4f80	- class CScriptGameResourceObjectMovieBase : public CBaseObject { public:   // vtable 0x01260EF4; destructor-less view, destroyed by hand
+00eb4f80	-     CMovieImpWords PImp;                                // +0x08
+00eb4f80	-     FABLE_FORCEINLINE CScriptGameResourceObjectMovieBase() { PImp.Data = 0; PImp.Info = 0; }
+00eb4f80	-     FABLE_FORCEINLINE void DestroyInline()
+00eb4f80	-         reinterpret_cast<CMovieImpPointer*>(&PImp)->~CMovieImpPointer();
+00eb4f80	-         reinterpret_cast<CScriptGameResourceObjectBaseDtor*>(this)->CScriptGameResourceObjectBaseDtor::~CScriptGameResourceObjectBaseDtor();
+00eb4f80	-     void DestroyOutOfLine();                            // the implicit destructor's out-of-line copy 0x006E7B80
+00eb4f80	- class CScriptGameResourceObjectScriptedThingBase { public:    // 0x10 bytes, vtable 0x0127094C
+00eb4f80	-     unsigned char _body[0xc];
+00eb4f80	- // CGameScriptInterface is the retail game-script interface from the shared headers (FABLE_RETAIL_NSCRIPT opt-in:
+00eb4f80	- //   CGameScriptInterface : CGameScriptInterfaceBase : CBaseClassNonCopyable : CBaseClass, vtable 0x01260F0C, 918 slots).
+00eb4f80	- class CEntityScriptBase { public:                             // retail 0x14 bytes
+00eb4f80	-     CGameScriptInterface* Game;                        // +0x04
+00eb4f80	-     CScriptThing          Me;                          // +0x08
+00eb4f80	-     bool IsActiveThreadTerminating() const;            // 0x00F35B30
+00eb4f80	- enum ESheriffState { SHERIFF_STATE_0, SHERIFF_STATE_1, SHERIFF_STATE_2, SHERIFF_STATE_3 };   // enumerator names not in the PDB dump
+00eb4f80	- enum EAssassinState { ASSASSIN_STATE_0, ASSASSIN_STATE_1, ASSASSIN_STATE_2, ASSASSIN_STATE_3 };
+00eb4f80	- class CV_MurderTwistFinalScript { public:            // retail sits 0x14 below the PDB (SheriffState PDB +0x5c)
+00eb4f80	-     unsigned char _pad00[0x48];
+00eb4f80	-     ESheriffState  SheriffState;                       // +0x48
+00eb4f80	-     EAssassinState AssassinState;                      // +0x4c
+00eb4f80	-     void WaitForEnflameReactionIfNecessary(const CScriptThing& thing);   // 0x00EB0700
+00eb4f80	- class CV_MurderTwistFinalScript::CMurderTwistAssassin : public CEntityScriptBase { public:
+00eb4f80	-     CV_MurderTwistFinalScript* ParentClass;            // +0x14
+00eb4f80	-     void*                      PMasterData;            // +0x18
+00eb4f80	-     CScriptGameResourceObjectScriptedThingBase MyEntityHandle;   // +0x1c
+00eb4f80	-     unsigned long              NextLine;               // +0x2c
+00eb4f80	-     bool                       HasBeenThreatened;      // +0x30
+00eb4f80	-     float                      ThreatDistSq;           // +0x34
+00eb4f80	-     bool                       HasGivenIntroToHero;    // +0x38
+00eb4f80	-     bool                       PreemptiveAttackInProgress;   // +0x39
+00eb4f80	-     void DoRemindingHeroToKillSheriff();
+00eb4f80	+ #include <new>
+00eb4f80	+ // Fidelity: scaffolding, not retail. The function ends the movie object by hand. Fable.exe calls the complete destructor ~CScriptGameResourceObjectMovieBase
+00eb4f80	+ // 0x006E7B80 at some exits and expands it at the others, where it calls the release of PImp 0x006E7AB0. One helper for each; the calls in them stay calls.
+00eb4f80	+ typedef CScriptGameResourceObjectMovieBase MovieBase;
+00eb4f80	+ static FABLE_FORCEINLINE void EndMovie(MovieBase& movie)
+00eb4f80	+ #ifdef _MSC_VER
+00eb4f80	+ #pragma inline_depth(0)
+00eb4f80	+ #endif
+00eb4f80	+     movie.MovieBase::~MovieBase();
+00eb4f80	+ #ifdef _MSC_VER
+00eb4f80	+ #pragma inline_depth()
+00eb4f80	+ #endif
+00eb4f80	+ static FABLE_FORCEINLINE void ReleaseMovie(MovieBase& movie)
+00eb4f80	+ #ifdef _MSC_VER
+00eb4f80	+ #pragma inline_depth(0)
+00eb4f80	+ #endif
+00eb4f80	+     movie.PImp.CCountedPointer<MovieBase>::~CCountedPointer();
+00eb4f80	+ #ifdef _MSC_VER
+00eb4f80	+ #pragma inline_depth()
+00eb4f80	+ #endif
+00eb4f80	+ static FABLE_FORCEINLINE void EndMovieExpanded(MovieBase& movie)
+00eb4f80	+     ReleaseMovie(movie);
+00eb4f80	+     movie.CScriptGameResourceObjectBase::~CScriptGameResourceObjectBase();
+00eb4f80	-         CScriptGameResourceObjectMovieBase movie;
+00eb4f80	-         CGameScriptInterface* game;
+00eb4f80	+         unsigned long movie_storage[sizeof(MovieBase) / sizeof(unsigned long)];
+00eb4f80	+         MovieBase& speech_movie = *new (movie_storage) MovieBase;
+00eb4f80	+         CGameScriptInterfaceBase* game;
+00eb4f80	-             Game->StartMovieSequence("", movie);
+00eb4f80	-             game = Game;
+00eb4f80	+             Game.StartMovieSequence("", speech_movie);
+00eb4f80	+             game = &Game;
+00eb4f80	-             if (Game->GetHealth(MyEntityHandle.GetScriptThing()) > 0.0f) {
+00eb4f80	-                 MyEntityHandle.Speak(Game->GetHero(), text, TEXT_GROUP_SELECTION_RANDOM, false, true, false);
+00eb4f80	+             if (Game.GetHealth(MyEntityHandle.GetScriptThing()) > 0.0f) {
+00eb4f80	+                 MyEntityHandle.Speak(Game.GetHero(), text, GROUP_SELECT_NONE, false, true, false);
+00eb4f80	-                     Game->NewScriptFrame();
+00eb4f80	+                     Game.NewScriptFrame();
+00eb4f80	-         movie.DestroyInline();
+00eb4f80	+         EndMovieExpanded(speech_movie);
+00eb4f80	-             movie.DestroyInline();
+00eb4f80	+             EndMovieExpanded(speech_movie);
+00eb4f80	-             movie.DestroyOutOfLine();
+00eb4f80	+             EndMovie(speech_movie);
+00eb4f80	-         || (Me.MsgIsHitByAnySpecialAbilityFrom("SCRIPT_NAME_HERO") && !Me.MsgIsHitBySpecialAbilityFrom((EHeroAbility)14, "SCRIPT_NAME_HERO"))) {
+00eb4f80	+         || (Me.MsgIsHitByAnySpecialAbilityFrom("SCRIPT_NAME_HERO") && !Me.MsgIsHitBySpecialAbilityFrom(HERO_ABILITY_HEAL_LIFE_SPELL, "SCRIPT_NAME_HERO"))) {
+00eb4f80	-         CScriptGameResourceObjectMovieBase movie;
+00eb4f80	-         Game->StartMovieSequence("", movie);
+00eb4f80	-         CGameScriptInterface* game = Game;
+00eb4f80	-         game->PauseAllNonScriptedEntities(true);
+00eb4f80	-         if (Game->GetHealth(MyEntityHandle.GetScriptThing()) > 0.0f) {
+00eb4f80	-             MyEntityHandle.Speak(Game->GetHero(), "TEXT_QST_B07_ASSASSIN_DOUBLE_CROSSED", TEXT_GROUP_SELECTION_RANDOM, false, true, false);
+00eb4f80	+         unsigned long movie_storage[sizeof(MovieBase) / sizeof(unsigned long)];
+00eb4f80	+         MovieBase& speech_movie = *new (movie_storage) MovieBase;
+00eb4f80	+         Game.StartMovieSequence("", speech_movie);
+00eb4f80	+         CGameScriptInterfaceBase& game = Game;
+00eb4f80	+         game.PauseAllNonScriptedEntities(true);
+00eb4f80	+         if (Game.GetHealth(MyEntityHandle.GetScriptThing()) > 0.0f) {
+00eb4f80	+             MyEntityHandle.Speak(Game.GetHero(), "TEXT_QST_B07_ASSASSIN_DOUBLE_CROSSED", GROUP_SELECT_NONE, false, true, false);
+00eb4f80	-                 Game->NewScriptFrame();
+00eb4f80	+                 Game.NewScriptFrame();
+00eb4f80	-                     game->PauseAllNonScriptedEntities(false);
+00eb4f80	-                     movie.DestroyOutOfLine();
+00eb4f80	+                     game.PauseAllNonScriptedEntities(false);
+00eb4f80	+                     EndMovie(speech_movie);
+00eb4f80	-                 game->PauseAllNonScriptedEntities(false);
+00eb4f80	-                 movie.DestroyOutOfLine();
+00eb4f80	+                 game.PauseAllNonScriptedEntities(false);
+00eb4f80	+                 EndMovie(speech_movie);
+00eb4f80	-         game->PauseAllNonScriptedEntities(false);
+00eb4f80	-         movie.DestroyInline();
+00eb4f80	+         game.PauseAllNonScriptedEntities(false);
+00eb4f80	+         EndMovieExpanded(speech_movie);
