@@ -1,0 +1,34 @@
+address	name	evidence
+00403510	CSystemManagerInit::~CSystemManagerInit	FableWin.pdb and Ego_d.pdb (main.obj): destroys the six strings at the offsets of the class record
+0043fe40	std::_List_base<NPlayerGui::CScreenMessage>::clear	STLport 4.6 _List_base::clear; its only callers are ~CPlayerGui 0043a570 for the member ScreenMessages, and the two destructors 00440650 and 00440d40 of that list
+004404b0	std::_Destroy<CSubtitleRenderer::CSetTextInfo>	FableWin.pdb and Ego_d.pdb; same body as the landed ~CSetTextInfo 0043e3d0 at a higher address
+00440650	std::_List_base<NPlayerGui::CScreenMessage>::~_List_base	STLport 4.6; lower address of the pair 00440650 / 00440d40 over the clear 0043fe40
+00440d40	std::list<NPlayerGui::CScreenMessage>::~list	FableWin.pdb and Ego_d.pdb (player_gui.obj); higher address of the pair 00440650 / 00440d40
+00470a28	std::vector<std::pair<unsigned_long,CDefString>>::resize	caller 0047042a binds it; erase and _M_fill_insert of the same vector are its callees
+00475e92	std::vector<C2DVector>::resize	callers 00475dfa and 00ae7b10 bind it; _M_fill_insert of the same vector is its callee
+00591f62	std::pair<CCharString,CCharString>::~pair	Ego_r.pdb, FableWin.pdb and Ego_d.pdb (tc_inventory.obj)
+00592701	std::pair<CCharString,CCharString>::`scalar deleting destructor'	FableWin.pdb and Ego_d.pdb; calls ~pair 00591f62 and operator delete
+00593764	std::_List_base<std::pair<CCharString,CCharString>>::clear	caller 00593b03 (~_List_base) binds it; destroys each value with ~pair 00591f62
+00656f6d	std::vector<CIntelligentPointer<NParticleEngine::CParticleEmitter>>::resize	caller 00657037, resize(n) of the same vector, binds it
+006d5ac0	CThingAICreature::InitCreaturePosition	Ego_r.pdb, FableWin.pdb and Ego_d.pdb; source lines thing_creature_ai.cpp 227-229; forwards to CAIBrain::InitCreaturePosition 0088bbb0
+0070b8a0	std::_List_base<CAnimSet>::clear	bound under this name by ~CAnimateThing 0070ba90 and by 0070e710 and 0070e8b0
+0070d510	CAnimateThing::ClearCombinationAnims	Ego_r.pdb, FableWin.pdb and Ego_d.pdb; source lines animate_thing.cpp 685-688
+0073cf70	NCreatureMode::CModeIceTrollGroundSmashIcicleAssault::CIcicleData::~CIcicleData	FableWin.pdb and Ego_d.pdb; the only class of the unit with exactly two counted pointers, at 0 and 8
+0073dec0	std::_Destroy<NCreatureMode::CModeIceTrollGroundSmashIcicleAssault::CIcicleData>	FableWin.pdb and Ego_d.pdb; same body as ~CIcicleData 0073cf70 at a higher address
+0076d7b0	std::list<CIntelligentPointer<CThing_const>>::remove	Ego_r.pdb, FableWin.pdb and Ego_d.pdb; called by CTCEnemy::RemoveAllyThing and RemoveEnemyThing
+0078df30	CTCDivineWrath::PerCreatureInfo::~PerCreatureInfo	FableWin.pdb and Ego_d.pdb (tc_divine_wrath.obj); pointers at 0 and 0xc
+007936c0	CTCUnholyPower::PerCreatureInfo::~PerCreatureInfo	FableWin.pdb and Ego_d.pdb (tc_unholy_power.obj); pointers at 0 and 0xc
+007cbc20	std::_List_base<std::pair<CIntelligentPointer<CThingObject>,bool>>::~_List_base	STLport 4.6; lower address of the pair 007cbc20 / 007cbc80 over the clear 007cbb80
+007cbc80	std::list<std::pair<CIntelligentPointer<CThingObject>,bool>>::~list	FableWin.pdb and Ego_d.pdb; higher address of the pair 007cbc20 / 007cbc80
+008fcf30	CAIStateGroupBase::UpdateMain	Ego_r.pdb, FableWin.pdb and Ego_d.pdb; source lines ai_state_group.cpp 55-62
+009aa880	std::_Rb_tree<CWideString,CWideString,std::_Identity<CWideString>,std::less<CWideString>,std::allocator<CWideString>>::_M_erase	called by ~CBankFileManager 009a7b70 for the member CreatedRetailBanks, set<CWideString>
+009aad20	std::_Rb_tree<CWideString,CWideString,std::_Identity<CWideString>,std::less<CWideString>,std::allocator<CWideString>>::clear	STLport 4.6 _tree.h clear over _M_erase 009aa880; no code of Fable.exe clears that set
+009ab7c0	std::_Rb_tree<CWideString,CWideString,std::_Identity<CWideString>,std::less<CWideString>,std::allocator<CWideString>>::~_Rb_tree	STLport 4.6; lower address of the pair 009ab7c0 / 009ac3c0
+009ac3c0	std::set<CWideString>::~set	FableWin.pdb and Ego_d.pdb; higher address of the pair 009ab7c0 / 009ac3c0
+009d31b0	std::multimap<CCharString,unsigned_long>::clear	FableWin.pdb and Ego_d.pdb have the clear of the tree of this multimap (CBankFile::FilenameIndices) in lib_bank_file.obj; the clear of the tree of Fable.exe is 005795c3
+00a98600	std::vector<CCountedPointer<C3DClothPrimitive>>::resize	Ego_r.pdb, FableWin.pdb and Ego_d.pdb; calls resize(n, value) 00a98540 of the same vector
+00b840a0	std::vector<CCountedPointer<CParticleSimulation>>::resize	Ego_r.pdb, FableWin.pdb and Ego_d.pdb; calls resize(n, value) 00b83fc0 of the same vector
+00c1d4e0	CMatrix3x4::NormaliseAxes	descriptive: normalises the three axes of the libpk matrix, one call of 00c258d0 for each
+00c258d0	CVector3::GetMagnitudeAndNormalise	descriptive class: libpk stands in no PDB; member name as C3DVector has it; the body tests for zero first
+00f34c50	std::vector<CArenaRoundDef>::resize	callers 00f34bf0 (resize(n)), 00f35170 and 00f2d6e0 bind it
+00f35450	std::vector<CHeroSoulsRoundDef>::resize	callers 00f353f0 (resize(n)), 00f35970 and 00f2d6e0 bind it

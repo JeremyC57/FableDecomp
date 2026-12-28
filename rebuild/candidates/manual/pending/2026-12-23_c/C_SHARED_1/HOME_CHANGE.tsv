@@ -1,0 +1,5 @@
+address	from	to	rule
+00403510	NODUPLICATES	ANY	compiler-generated destructor: the class records of Ego_r.pdb and FableWin.pdb mark it so and FableWin.pdb has no source lines for it; nothing in Fable.exe calls it
+0073cf70	NODUPLICATES	ANY	compiler-generated destructor: the class records of Ego_r.pdb and FableWin.pdb mark it so and FableWin.pdb has no source lines for it; nothing in Fable.exe calls it
+0078df30	NODUPLICATES	ANY	compiler-generated destructor: the class records of Ego_r.pdb and FableWin.pdb mark it so and FableWin.pdb has no source lines for it; nothing in Fable.exe calls it
+007936c0	NODUPLICATES	ANY	compiler-generated destructor: the class records of Ego_r.pdb and FableWin.pdb mark it so and FableWin.pdb has no source lines for it; nothing in Fable.exe calls it
