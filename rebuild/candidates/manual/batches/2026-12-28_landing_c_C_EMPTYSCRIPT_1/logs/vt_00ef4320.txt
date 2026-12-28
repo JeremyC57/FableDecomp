@@ -1,0 +1,16 @@
+00ef4320.obj ??_7CBaseClass@@6B@ retail 01231710 slots 1 OK notes 0
+  0 OK 004371f0 ??_ECBaseClass@@UAEPAXI@Z ??_G bytes EQ (30)
+00ef4320.obj ??_7CEntityScriptBase@@6B@ retail 012c3224 slots 7 OK notes 0
+  BOUND 012c3224 from the landed bindings; stored by the instruction at 00cdeb65, 00cdee35, 00cdefd5
+  0 OK 00cdebf0 ??_ECEntityScriptBase@@UAEPAXI@Z ??_G by name
+00ef4320.obj ??_7CIsThingAlive@NScript@@6B@ retail 012c32f0 slots 3 OK notes 0
+  BOUND 012c32f0 from the landed bindings; stored by the instruction at 00cdf14b, 00cdf166, 00cdf277
+  2 OK 00cdf160 ??_ECIsThingAlive@NScript@@UAEPAXI@Z ??_G by name
+  END next table 012c32fc starts here, stored by the instruction at 00cdf1c4
+00ef4320.obj ??_7CMeanBandit@CPersonalScript_EmptyScript@NScript@@6B@ retail 012f6488 slots 7 OK notes 0
+  BOUND 012f6488 from the landed bindings; stored by the instruction at 00ef4244
+  0 OK 00ef4300 ??_ECMeanBandit@CPersonalScript_EmptyScript@NScript@@UAEPAXI@Z ??_G by name
+  END next table 012f64a4 starts here, stored by the instruction at 00ef4504
+00ef4320.obj ??_7CScriptThing@@6B@ retail 01238c8c slots 79 OK notes 0
+  0 OK 004ab170 ??_ECScriptThing@@UAEPAXI@Z ??_G bytes EQ (87)
+GATE2 OK

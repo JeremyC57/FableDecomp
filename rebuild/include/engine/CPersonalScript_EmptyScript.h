@@ -125,13 +125,51 @@ protected:
     CPersonalScript_EmptyScript& ParentClass;
     CEmptyData* PMasterData;
 public:
+#ifdef FABLE_RETAIL_MEANBANDIT_ORIGINAL_BODY
+    CMeanBandit(CPersonalScript_EmptyScript& parent, CScriptDataBase* data, const CScriptThing& thing)
+        : CEntityScriptBase(parent.Game, thing), ParentClass(parent), PMasterData(static_cast<CEmptyData*>(data)) {}
+    static CCountedPointer<CEntityScriptBase> FABLE_FASTCALL Alloc(CPersonalScript_EmptyScript&,CScriptDataBase*,const CScriptThing&);
+    virtual CScriptBase* GetParentScript() const;
+#else
     CMeanBandit(CPersonalScript_EmptyScript&,CScriptDataBase*,const CScriptThing&);
     static CCountedPointer<CEntityScriptBase> FABLE_FASTCALL Alloc(CPersonalScript_EmptyScript&,CScriptDataBase*,const CScriptThing&);
     virtual CScriptBase* GetParentScript() const;
+#endif
     CEmptyData* GetMasterData();
 private:
     virtual void Init();
+#ifdef FABLE_RETAIL_MEANBANDIT_ORIGINAL_BODY
+    // Row 0x00EF4320.
+    virtual void Main()
+    {
+        TRetVoid _Fail_Val;
+        SetPredicate(CIsThingAlive(Me));
+        Game.NewScriptFrame();
+        if (IsActiveThreadTerminating()) return _Fail_Val.Return();
+        for (;; Game.NewScriptFrame()) {
+            if (IsActiveThreadTerminating()) return _Fail_Val.Return();
+            Game.EntitySetAsHavingBoundHands(Me, true);
+            while (!Game.IsHeroNaked()) {
+                Game.NewScriptFrame();
+                if (IsActiveThreadTerminating()) return _Fail_Val.Return();
+            }
+            if (IsActiveThreadTerminating()) return _Fail_Val.Return();
+            Game.EntitySetAsHavingBoundHands(Me, false);
+            Game.SetStealStealableItems(Me, true);
+            Game.SetCombatNearbyBreakOffRange(Me, 0.0f);
+            while (Game.IsHeroNaked()) {
+                Game.NewScriptFrame();
+                if (IsActiveThreadTerminating()) return _Fail_Val.Return();
+            }
+            if (IsActiveThreadTerminating()) return _Fail_Val.Return();
+            Game.ResetStealStealableItems(Me);
+            Game.ResetCombatNearbyBreakOffRange(Me);
+        }
+    }
+    virtual void OnInterrupted();   // slot 6 of the table 0x012F6488, home 0x00EF42D0
+#else
     virtual void Main();
+#endif
 };
 class CPersonalScript_EmptyScript::CLeader : public CEntityScriptBase {
 public:
@@ -338,6 +376,7 @@ private:
     virtual void Init();
     virtual void Main();
 };
+#ifndef FABLE_RETAIL_UNDEADFELLOW_ORIGINAL_BODY
 class CPersonalScript_EmptyScript::CUndeadFellow : public CEntityScriptBase {
 public:
     typedef CPersonalScript_EmptyScript TParentClass;
@@ -353,6 +392,7 @@ private:
     virtual void Init();
     virtual void Main();
 };
+#endif
 class CPersonalScript_EmptyScript::CStealthGuard : public CEntityScriptBase {
 public:
     typedef CPersonalScript_EmptyScript TParentClass;
@@ -629,6 +669,47 @@ private:
     virtual void Main();
 #endif
 };
+#ifdef FABLE_RETAIL_UNDEADFELLOW_ORIGINAL_BODY
+// Row 0x00EF87D0. Behind CCinemaMan, as in Fable.exe: before it the compiler writes the shared predicate functions in another order and this Main has 983 bytes for 1003.
+class CPersonalScript_EmptyScript::CUndeadFellow : public CEntityScriptBase {
+public:
+    typedef CPersonalScript_EmptyScript TParentClass;
+protected:
+    CPersonalScript_EmptyScript& ParentClass;
+    CEmptyData* PMasterData;
+public:
+    CUndeadFellow(CPersonalScript_EmptyScript& parent, CScriptDataBase* data, const CScriptThing& thing)
+        : CEntityScriptBase(parent.Game, thing), ParentClass(parent), PMasterData(static_cast<CEmptyData*>(data)) {}
+    static CCountedPointer<CEntityScriptBase> FABLE_FASTCALL Alloc(CPersonalScript_EmptyScript&,CScriptDataBase*,const CScriptThing&);
+    virtual CScriptBase* GetParentScript() const;
+    CEmptyData* GetMasterData();
+private:
+    virtual void Init();
+    virtual void Main()
+    {
+        TRetVoid _Fail_Val;
+        CScriptThing marker4 = Game.GetThingWithScriptName("Marker4");
+        CScriptThing marker5 = Game.GetThingWithScriptName("Marker5");
+        SetPredicate(CIsThingAlive(Me) && CIsThingAlive(marker4) && CIsThingAlive(marker5));
+        Game.NewScriptFrame();
+        if (IsActiveThreadTerminating()) return _Fail_Val.Return();
+        ParentClass.AddSpawnedFunction(new CSpawnedFunc1<CPersonalScript_EmptyScript, CScriptThing>(
+                CCharString("ParentClass.") + CCharString("ChangeAlpha"), 0, &ParentClass, &CPersonalScript_EmptyScript::ChangeAlpha, Me), CCharString(""));
+        CScriptGameResourceObjectScriptedThingBase object;
+        if (object.IsValid()) object.Release();
+        while (!Game.StartScriptingEntity(Me, object, (EScriptAIPriority)4)) {
+            Game.NewScriptFrame();
+            if (IsActiveThreadTerminating()) return _Fail_Val.Return();
+        }
+        if (IsActiveThreadTerminating()) return _Fail_Val.Return();
+        while (!IsActiveThreadTerminating()) {
+            object.MoveToThing(marker4, 0.0f, (EScriptEntityMoveType)0, true, true, false, true);
+            object.MoveToThing(marker5, 0.0f, (EScriptEntityMoveType)0, true, true, false, true);
+            Game.NewScriptFrame();
+        }
+    }
+};
+#endif
 class CPersonalScript_EmptyScript::CSwordChest : public CEntityScriptBase {
 public:
     typedef CPersonalScript_EmptyScript TParentClass;
@@ -651,13 +732,49 @@ protected:
     CPersonalScript_EmptyScript& ParentClass;
     CEmptyData* PMasterData;
 public:
+#ifdef FABLE_RETAIL_LOOKATME1_ORIGINAL_BODY
+    CLookAtMe1(CPersonalScript_EmptyScript& parent, CScriptDataBase* data, const CScriptThing& thing)
+        : CEntityScriptBase(parent.Game, thing), ParentClass(parent), PMasterData(static_cast<CEmptyData*>(data)) {}
+    static CCountedPointer<CEntityScriptBase> FABLE_FASTCALL Alloc(CPersonalScript_EmptyScript&,CScriptDataBase*,const CScriptThing&);
+    virtual CScriptBase* GetParentScript() const;
+#else
     CLookAtMe1(CPersonalScript_EmptyScript&,CScriptDataBase*,const CScriptThing&);
     static CCountedPointer<CEntityScriptBase> FABLE_FASTCALL Alloc(CPersonalScript_EmptyScript&,CScriptDataBase*,const CScriptThing&);
     virtual CScriptBase* GetParentScript() const;
+#endif
     CEmptyData* GetMasterData();
 private:
     virtual void Init();
+#ifdef FABLE_RETAIL_LOOKATME1_ORIGINAL_BODY
+    // Row 0x00EF5CB0.
+    virtual void Main()
+    {
+        TRetVoid _Fail_Val;
+        CScriptThing walkTo = Game.GetThingWithScriptName("WalkToHere");
+        SetPredicate(CIsThingAlive(Me) && CIsThingAlive(walkTo));
+        Game.NewScriptFrame();
+        do { if (IsActiveThreadTerminating()) return _Fail_Val.Return(); } while (0);
+        CScriptThing crate = Game.GetThingWithScriptName("TriggerCrate");
+        for (;;) {
+            do { if (IsActiveThreadTerminating()) return _Fail_Val.Return(); } while (0);
+            while (!Me.MsgIsUsedBy("SCRIPT_NAME_HERO")) {
+                Game.NewScriptFrame();
+                do { if (IsActiveThreadTerminating()) return _Fail_Val.Return(); } while (0);
+            }
+            if (IsActiveThreadTerminating()) {
+                return _Fail_Val.Return();
+            }
+            Game.SetHeroAsWearing("OBJECT_HERO_NO_HAT");
+            Game.NewScriptFrame();
+            if (IsActiveThreadTerminating()) {
+                return _Fail_Val.Return();
+            }
+            Game.NewScriptFrame();
+        }
+    }
+#else
     virtual void Main();
+#endif
 };
 class CPersonalScript_EmptyScript::CTrappedMan : public CEntityScriptBase {
 public:

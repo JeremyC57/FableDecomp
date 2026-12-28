@@ -364835,7 +364835,7 @@ $catalog = @(
         Module = 'NScript::CPersonalScript_EmptyScript::CUndeadFellow'
         Source = '00/ef/NScriptCPersonalScriptEmptyScriptCUndeadFellow_Main_00ef87d0.cpp'
         TestSource = '00/ef/NScriptCPersonalScriptEmptyScriptCUndeadFellow_Main_00ef87d0_test.cpp'
-        CompilerFlags = '/O2 /Oy /W3 /Og- /d2vol8'
+        CompilerFlags = '/O2 /Oy /W3'
         PassPattern = '00ef87d0_TEST PASS'
     }
     [pscustomobject]@{
@@ -395784,7 +395784,7 @@ $catalog = @(
         Module = 'NScript::CPersonalScript_EmptyScript::CMeanBandit'
         Source = '00/ef/NScriptCPersonalScriptEmptyScriptCMeanBandit_Main_00ef4320.cpp'
         TestSource = '00/ef/NScriptCPersonalScriptEmptyScriptCMeanBandit_Main_00ef4320_test.cpp'
-        CompilerFlags = '/O2 /Oy /W3 /d2inlT28'
+        CompilerFlags = '/O2 /Oy /W3'
         PassPattern = '00ef4320_TEST PASS'
     }
     [pscustomobject]@{

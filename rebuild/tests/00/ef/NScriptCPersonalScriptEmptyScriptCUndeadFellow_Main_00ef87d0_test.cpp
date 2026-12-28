@@ -1,4 +1,4 @@
-// Behaviour test of 0x00EF87D0 CUndeadFellow::Main, linked with the row's own object: the predicate over Me and the two markers, the spawned ChangeAlpha, the wait for
+// Behaviour test of 0x00EF87D0 CUndeadFellow::Main, linked with the row's own object: the predicate over Me and the two markers (its tables, what each part holds, and that all of it has ended before the first frame), the spawned ChangeAlpha, the wait for
 // the scripting control, the walk, and the end of every local, in order.
 // Every outside function and every virtual slot the row uses is a stand-in that notes what it was given; everything else ends the test. The copy and the end of a script
 // thing are the ones in the row's object, so the reference counts below are real.
@@ -13,9 +13,6 @@
 #pragma comment(linker, "/alternatename:??0CCharString@@QAE@PBDJ@Z=@TextMake@16")
 #pragma comment(linker, "/alternatename:??1CCharString@@QAE@XZ=@TextEnd@8")
 #pragma comment(linker, "/alternatename:??H@YI?AVCCharString@@ABV0@0@Z=@TextJoin@12")
-#pragma comment(linker, "/alternatename:??0?$CPredicate_And@VCIsThingAlive@NScript@@V12@@NScript@@QAE@ABVCIsThingAlive@1@0@Z=@AndTwo@16")
-#pragma comment(linker, "/alternatename:??0?$CPredicate_And@V?$CPredicate_And@VCIsThingAlive@NScript@@V12@@NScript@@VCIsThingAlive@2@@NScript@@QAE@ABV?$CPredicate_And@VCIsThingAlive@NScript@@V12@@1@ABVCIsThingAlive@1@@Z=@AndThree@16")
-#pragma comment(linker, "/alternatename:??1CIsThingAlive@NScript@@UAE@XZ=@AliveEnd@8")
 #pragma comment(linker, "/alternatename:?SetPredicate@CEntityScriptBase@@QAEXABVCPredicateBase@NScript@@@Z=@SetPredicate@12")
 #pragma comment(linker, "/alternatename:?IsActiveThreadTerminating@CEntityScriptBase@@QBE_NXZ=@Terminating@8")
 #pragma comment(linker, "/alternatename:??0CSpawnedFuncBase@@QAE@ABVCCharString@@K@Z=@SpawnMake@16")
@@ -54,17 +51,14 @@
 #pragma comment(linker, "/alternatename:?FireProjectileWeaponAtTarget@CScriptGameResourceObjectScriptedThingBase@@UAEXABVCScriptThing@@@Z=_Unexpected")
 #pragma comment(linker, "/alternatename:?SummonerLightningOrbAttackTarget@CScriptGameResourceObjectScriptedThingBase@@UAEXABVCScriptThing@@@Z=_Unexpected")
 #pragma comment(linker, "/alternatename:?Validate@CScriptGameResourceObjectScriptedThingBase@@MBEXXZ=_Unexpected")
-#pragma comment(linker, "/alternatename:??_GCScriptGameResourceObjectScriptedThingBase@@UAEPAXI@Z=_Unexpected")
 #pragma comment(linker, "/alternatename:?OnInterrupted@CSpawnedFuncBase@@UAEXXZ=_Unexpected")
 #pragma comment(linker, "/alternatename:?OnPredicateFail@CSpawnedFuncBase@@UAEXXZ=_Unexpected")
 #pragma comment(linker, "/alternatename:?Restart@CSuspendableProcessMicrothread@@UAEXXZ=_Unexpected")
 #pragma comment(linker, "/alternatename:?SuspendSuspendableProcess@CSuspendableProcessMicrothread@@UAE_NXZ=_Unexpected")
 #pragma comment(linker, "/alternatename:?RunSuspendableProcess@CSuspendableProcessMicrothread@@UAEXXZ=_Unexpected")
-#pragma comment(linker, "/alternatename:??_G?$CSpawnedFunc1@VCPersonalScript_EmptyScript@NScript@@VCScriptThing@@@@UAEPAXI@Z=_Unexpected")
 #pragma comment(linker, "/alternatename:?IsEqualTo@CScriptThing@@MBE_NABV1@@Z=_Unexpected")
 #pragma comment(linker, "/alternatename:?IsNull@CScriptThing@@UBE_NXZ=_Unexpected")
 #pragma comment(linker, "/alternatename:?IsDead@CScriptThing@@UBE_NXZ=_Unexpected")
-#pragma comment(linker, "/alternatename:?IsAlive@CScriptThing@@UBE_NXZ=_Unexpected")
 #pragma comment(linker, "/alternatename:?GetScriptCounter@CScriptThing@@UAEJXZ=_Unexpected")
 #pragma comment(linker, "/alternatename:?DecrementScriptCounter@CScriptThing@@UAEXXZ=_Unexpected")
 #pragma comment(linker, "/alternatename:?IncrementScriptCounter@CScriptThing@@UAEXXZ=_Unexpected")
@@ -75,7 +69,6 @@
 #pragma comment(linker, "/alternatename:?SetFriendsWithEverythingFlag@CScriptThing@@UAEX_N@Z=_Unexpected")
 #pragma comment(linker, "/alternatename:?SetAsUsable@CScriptThing@@UAEX_N@Z=_Unexpected")
 #pragma comment(linker, "/alternatename:?IsSummonedCreature@CScriptThing@@UBE_NXZ=_Unexpected")
-#pragma comment(linker, "/alternatename:?IsOpenDoor@CScriptThing@@UBE_NXZ=_Unexpected")
 #pragma comment(linker, "/alternatename:?IsBeingCarriedBy@CScriptThing@@UBE_NABVCCharString@@@Z=_Unexpected")
 #pragma comment(linker, "/alternatename:?IsUsable@CScriptThing@@UBE_NXZ=_Unexpected")
 #pragma comment(linker, "/alternatename:?IsUnconscious@CScriptThing@@UBE_NXZ=_Unexpected")
@@ -133,28 +126,78 @@
 #pragma comment(linker, "/alternatename:?GetHomeMapName@CScriptThing@@UBE?AVCCharString@@XZ=_Unexpected")
 #pragma comment(linker, "/alternatename:?GetCurrentMapName@CScriptThing@@UBE?AVCCharString@@XZ=_Unexpected")
 #pragma comment(linker, "/alternatename:?GetHomePos@CScriptThing@@UBE?AVC3DVector@@XZ=_Unexpected")
-#pragma comment(linker, "/alternatename:?GetPos@CScriptThing@@UBEABVC3DVector@@XZ=_Unexpected")
 #pragma comment(linker, "/alternatename:?GetFocalPos@CScriptThing@@UBE?AVC3DVector@@XZ=_Unexpected")
 #pragma comment(linker, "/alternatename:?SetDataString@CScriptThing@@UAEXABVCCharString@@@Z=_Unexpected")
 #pragma comment(linker, "/alternatename:?GetDataString@CScriptThing@@UBE?AVCCharString@@XZ=_Unexpected")
 #pragma comment(linker, "/alternatename:?GetDefName@CScriptThing@@UBE?AVCCharString@@XZ=_Unexpected")
 #pragma comment(linker, "/alternatename:?GetName@CScriptThing@@UBEABVCCharString@@XZ=_Unexpected")
-#pragma comment(linker, "/alternatename:??_GCScriptThing@@UAEPAXI@Z=_Unexpected")
-#pragma comment(linker, "/alternatename:??_GCPredicateBase@NScript@@UAEPAXI@Z=_Unexpected")
-#pragma comment(linker, "/alternatename:??_G?$CPredicate_And@VCIsThingAlive@NScript@@V12@@NScript@@UAEPAXI@Z=_Unexpected")
-#pragma comment(linker, "/alternatename:?Clone@?$CPredicate_And@VCIsThingAlive@NScript@@V12@@NScript@@UBEPAVCPredicateBase@2@XZ=_Unexpected")
-#pragma comment(linker, "/alternatename:??R?$CPredicate_And@VCIsThingAlive@NScript@@V12@@NScript@@UBE_NXZ=_Unexpected")
-#pragma comment(linker, "/alternatename:??_G?$CPredicate_And@V?$CPredicate_And@VCIsThingAlive@NScript@@V12@@NScript@@VCIsThingAlive@2@@NScript@@UAEPAXI@Z=_Unexpected")
-#pragma comment(linker, "/alternatename:?Clone@?$CPredicate_And@V?$CPredicate_And@VCIsThingAlive@NScript@@V12@@NScript@@VCIsThingAlive@2@@NScript@@UBEPAVCPredicateBase@2@XZ=_Unexpected")
-#pragma comment(linker, "/alternatename:??R?$CPredicate_And@V?$CPredicate_And@VCIsThingAlive@NScript@@V12@@NScript@@VCIsThingAlive@2@@NScript@@UBE_NXZ=_Unexpected")
-#pragma comment(linker, "/alternatename:??_GCIsThingAlive@NScript@@UAEPAXI@Z=_Unexpected")
 #pragma comment(linker, "/alternatename:?Clone@CIsThingAlive@NScript@@UBEPAVCPredicateBase@2@XZ=_Unexpected")
 #pragma comment(linker, "/alternatename:??RCIsThingAlive@NScript@@UBE_NXZ=_Unexpected")
 #pragma comment(linker, "/alternatename:??1CSuspendableProcessMicrothread@@MAE@XZ=_Unexpected")
-#pragma comment(linker, "/alternatename:??1?$CCountedPointer@$$CBVCPredicateBase@NScript@@@@QAE@XZ=_Unexpected")
 #pragma comment(linker, "/alternatename:?Validate@CBaseObject@@UBEXXZ=_Unexpected")
-#pragma comment(linker, "/alternatename:??_GCScriptGameResourceObjectBase@@UAEPAXI@Z=_Unexpected")
-#pragma comment(linker, "/alternatename:??_GCBaseClass@@UAEPAXI@Z=_Unexpected")
+#pragma comment(linker, "/alternatename:_g_twoTable=??_7?$CPredicate_And@VCIsThingAlive@NScript@@V12@@NScript@@6B@")
+#pragma comment(linker, "/alternatename:_g_threeTable=??_7?$CPredicate_And@V?$CPredicate_And@VCIsThingAlive@NScript@@V12@@NScript@@VCIsThingAlive@2@@NScript@@6B@")
+// The other scripts of the file (escort trader, bandit walker, cinema man, look at me) are in the row's object too; nothing of them may run.
+#pragma comment(linker, "/alternatename:??0CBaseClass@@QAE@XZ=_Unexpected")
+#pragma comment(linker, "/alternatename:??0CCharString@@QAE@XZ=_Unexpected")
+#pragma comment(linker, "/alternatename:??0CScriptBase@@QAE@XZ=_Unexpected")
+#pragma comment(linker, "/alternatename:??1CEntityScriptBase@@UAE@XZ=_Unexpected")
+#pragma comment(linker, "/alternatename:??1CScriptBase@@UAE@XZ=_Unexpected")
+#pragma comment(linker, "/alternatename:??4CCharString@@QAEABV0@ABV0@@Z=_Unexpected")
+#pragma comment(linker, "/alternatename:??4CScriptThing@@QAEAAV0@ABV0@@Z=_Unexpected")
+#pragma comment(linker, "/alternatename:??YCCharString@@QAEABV0@ABV0@@Z=_Unexpected")
+#pragma comment(linker, "/alternatename:??_G?$CLevelScriptBase@VCQ_SunnyvaleMasterData@NScript@@@@UAEPAXI@Z=_Unexpected")
+#pragma comment(linker, "/alternatename:??_G?$CPredicate_And@V?$CPredicate_And@V?$CPredicate_And@V?$CPredicate_And@V?$CPredicate_And@VCIsThingAlive@NScript@@V12@@NScript@@VCIsThingAlive@2@@NScript@@VCIsThingAlive@2@@NScript@@VCIsThingAlive@2@@NScript@@VCIsThingAlive@2@@NScript@@UAEPAXI@Z=_Unexpected")
+#pragma comment(linker, "/alternatename:??_G?$CPredicate_And@V?$CPredicate_And@V?$CPredicate_And@V?$CPredicate_And@VCIsThingAlive@NScript@@V12@@NScript@@VCIsThingAlive@2@@NScript@@VCIsThingAlive@2@@NScript@@VCIsThingAlive@2@@NScript@@UAEPAXI@Z=_Unexpected")
+#pragma comment(linker, "/alternatename:??_G?$CPredicate_And@V?$CPredicate_And@V?$CPredicate_And@VCIsThingAlive@NScript@@V12@@NScript@@VCIsThingAlive@2@@NScript@@VCIsThingAlive@2@@NScript@@UAEPAXI@Z=_Unexpected")
+#pragma comment(linker, "/alternatename:??_GCAttackingBandit@CQR_EscortTraderScript@NScript@@UAEPAXI@Z=_Unexpected")
+#pragma comment(linker, "/alternatename:??_GCBanditWalker@CPersonalScript_EmptyScript@NScript@@UAEPAXI@Z=_Unexpected")
+#pragma comment(linker, "/alternatename:??_GCCinemaMan@CPersonalScript_EmptyScript@NScript@@UAEPAXI@Z=_Unexpected")
+#pragma comment(linker, "/alternatename:??_GCEntityScriptBase@@UAEPAXI@Z=_Unexpected")
+#pragma comment(linker, "/alternatename:??_GCLookAtMe1@CPersonalScript_EmptyScript@NScript@@UAEPAXI@Z=_Unexpected")
+#pragma comment(linker, "/alternatename:??_GCQR_EscortTraderScript@NScript@@UAEPAXI@Z=_Unexpected")
+#pragma comment(linker, "/alternatename:??_GCScriptGameResourceObjectMovieBase@@UAEPAXI@Z=_Unexpected")
+#pragma comment(linker, "/alternatename:??_GCTraderToEscort@CQR_EscortTraderScript@NScript@@UAEPAXI@Z=_Unexpected")
+#pragma comment(linker, "/alternatename:??_GCUndeadFellow@CPersonalScript_EmptyScript@NScript@@UAEPAXI@Z=_Unexpected")
+#pragma comment(linker, "/alternatename:?ExpressionEnableFollow@CQR_EscortTraderScript@NScript@@QAEXABVCScriptThing@@AAVCScriptGameResourceObjectScriptedThingBase@@@Z=_Unexpected")
+#pragma comment(linker, "/alternatename:?ExpressionEnableWait@CQR_EscortTraderScript@NScript@@QAEXABVCScriptThing@@AAVCScriptGameResourceObjectScriptedThingBase@@@Z=_Unexpected")
+#pragma comment(linker, "/alternatename:?FadeOutAndKillEntity@@YIXABVCScriptThing@@M_N1@Z=_Unexpected")
+#pragma comment(linker, "/alternatename:?ForceDisableFollow@CQR_EscortTraderScript@NScript@@QAEXABVCScriptThing@@@Z=_Unexpected")
+#pragma comment(linker, "/alternatename:?ForceEnableWait@CQR_EscortTraderScript@NScript@@QAEXABVCScriptThing@@@Z=_Unexpected")
+#pragma comment(linker, "/alternatename:?GFIntToCharString@@YI?AVCCharString@@J@Z=_Unexpected")
+#pragma comment(linker, "/alternatename:?GetDistanceBetweenThings@@YIMABVCScriptThing@@0@Z=_Unexpected")
+#pragma comment(linker, "/alternatename:?GetParentScript@CLookAtMe1@CPersonalScript_EmptyScript@NScript@@UBEPAVCScriptBase@@XZ=_Unexpected")
+#pragma comment(linker, "/alternatename:?GetParentScript@CUndeadFellow@CPersonalScript_EmptyScript@NScript@@UBEPAVCScriptBase@@XZ=_Unexpected")
+#pragma comment(linker, "/alternatename:?GetRandomSpeech@CTraderToEscort@CQR_EscortTraderScript@NScript@@AAE?AVCCharString@@XZ=_Unexpected")
+#pragma comment(linker, "/alternatename:?GetString@CDefString@@QBE?AVCCharString@@XZ=_Unexpected")
+#pragma comment(linker, "/alternatename:?GetSuccessType@CQR_EscortTraderScript@NScript@@QAE?AW4EscortTraderSuccessType@12@ABVCScriptThing@@@Z=_Unexpected")
+#pragma comment(linker, "/alternatename:?GetTraderRandomSpeechEnabled@CQR_EscortTraderScript@NScript@@QAE_NXZ=_Unexpected")
+#pragma comment(linker, "/alternatename:?InFinalRegion@CQR_EscortTraderScript@NScript@@QAE_NXZ=_Unexpected")
+#pragma comment(linker, "/alternatename:?Init@CAttackingBandit@CQR_EscortTraderScript@NScript@@EAEXXZ=_Unexpected")
+#pragma comment(linker, "/alternatename:?Init@CBanditWalker@CPersonalScript_EmptyScript@NScript@@EAEXXZ=_Unexpected")
+#pragma comment(linker, "/alternatename:?Init@CCinemaMan@CPersonalScript_EmptyScript@NScript@@EAEXXZ=_Unexpected")
+#pragma comment(linker, "/alternatename:?Init@CEntityScriptBase@@UAEXXZ=_Unexpected")
+#pragma comment(linker, "/alternatename:?Init@CLookAtMe1@CPersonalScript_EmptyScript@NScript@@EAEXXZ=_Unexpected")
+#pragma comment(linker, "/alternatename:?Init@CQR_EscortTraderScript@NScript@@UAEXXZ=_Unexpected")
+#pragma comment(linker, "/alternatename:?Init@CScriptBase@@MAEXXZ=_Unexpected")
+#pragma comment(linker, "/alternatename:?Init@CTraderToEscort@CQR_EscortTraderScript@NScript@@EAEXXZ=_Unexpected")
+#pragma comment(linker, "/alternatename:?Init@CUndeadFellow@CPersonalScript_EmptyScript@NScript@@EAEXXZ=_Unexpected")
+#pragma comment(linker, "/alternatename:?IsDistanceBetweenThingsOver@@YI_NABVCScriptThing@@0M@Z=_Unexpected")
+#pragma comment(linker, "/alternatename:?IsDistanceBetweenThingsUnder@@YI_NABVCScriptThing@@0M@Z=_Unexpected")
+#pragma comment(linker, "/alternatename:?Main@CQR_EscortTraderScript@NScript@@UAEXXZ=_Unexpected")
+#pragma comment(linker, "/alternatename:?Main@CScriptBase@@MAEXXZ=_Unexpected")
+#pragma comment(linker, "/alternatename:?NullCoord@CScriptThing@@1VC3DVector@@A=_Unexpected")
+#pragma comment(linker, "/alternatename:?OnInterrupted@CEntityScriptBase@@UAEXXZ=_Unexpected")
+#pragma comment(linker, "/alternatename:?OnPersist@CEntityScriptBase@@UAEXAAVCPersistContext@@@Z=_Unexpected")
+#pragma comment(linker, "/alternatename:?OnPersist@CQR_EscortTraderScript@NScript@@UAEXAAVCPersistContext@@@Z=_Unexpected")
+#pragma comment(linker, "/alternatename:?OnPersist@CScriptBase@@UAEXAAVCPersistContext@@@Z=_Unexpected")
+#pragma comment(linker, "/alternatename:?OnPredicateFail@CEntityScriptBase@@UAEXXZ=_Unexpected")
+#pragma comment(linker, "/alternatename:?RegisterMain@CQR_EscortTraderScript@NScript@@UAEXXZ=_Unexpected")
+#pragma comment(linker, "/alternatename:?RegisterMain@CScriptBase@@MAEXXZ=_Unexpected")
+#pragma comment(linker, "/alternatename:?ResetTraderRandomSpeechTime@CQR_EscortTraderScript@NScript@@QAEXXZ=_Unexpected")
+#pragma comment(linker, "/alternatename:?TravellingWrongPath@CQR_EscortTraderScript@NScript@@QAE_NXZ=_Unexpected")
+#pragma comment(linker, "/alternatename:?pDSTGame@@3PAVCGameScriptInterfaceBase@@A=_Unexpected")
+#pragma comment(linker, "/alternatename:?pGlobalScriptDef@@3V?$CDefPointer@$$CBVCScriptDef@@@@A=_Unexpected")
 
 extern "C" void Unexpected() { std::printf("FAIL unexpected call\n"); std::exit(2); }
 struct Block { long Count; void (__fastcall* Delete)(void*); void* Data; };                      // engine/CCountedPointer.h
@@ -175,23 +218,14 @@ static void __fastcall Die(void* data) { Log("die %s;", static_cast<const char*>
 static Block g_me, g_four, g_five, g_hold;
 static Block* Fresh(Block* b, const char* name) { b->Count = 1; b->Delete = &Die; b->Data = const_cast<char*>(name); return b; }
 static void* g_thingTable[79];
-static void Share(Thing* to, const Thing* from) { *to = *from; if (to->Info) ++to->Info->Count; }
-static void Drop(Thing* t) { if (t->Info && --t->Info->Count == 0) Unexpected(); t->Info = 0; }   // a predicate never holds the last reference
 extern "C" void __fastcall ClassEnd(void*, int) { }
 // texts
 static int g_texts; static char g_joined[64];
 extern "C" Text* __fastcall TextMake(Text* t, int, const char* s, long n) { if (n != -1) Unexpected(); t->Chars = s; ++g_texts; return t; }
 extern "C" void __fastcall TextEnd(Text* t, int) { if (!t->Chars) Unexpected(); t->Chars = 0; --g_texts; }
 extern "C" Text* __fastcall TextJoin(Text* to, const Text* a, const Text* b) { std::strcpy(g_joined, a->Chars); std::strcat(g_joined, b->Chars); to->Chars = g_joined; ++g_texts; return to; }
-// predicates: the row makes three tests of its own, the two And stand-ins copy five; all eight end
-extern "C" void* g_aliveTable[]; static void* g_two; static void* g_three; static int g_taken, g_ends;
-static void Take(Alive* to, const Alive* from) { if (from->Table != g_aliveTable) Unexpected(); to->Table = g_aliveTable; Share(&to->Who, &from->Who); ++g_taken; }
-extern "C" Two* __fastcall AndTwo(Two* t, int, const Alive* a, const Alive* b) { t->Table = &g_two; Take(&t->First, a); Take(&t->Second, b); return t; }
-extern "C" Three* __fastcall AndThree(Three* t, int, const Two* a, const Alive* b)
-{
-    if (a->Table != &g_two) Unexpected(); t->Table = &g_three; t->First.Table = &g_two; Take(&t->First.First, &a->First); Take(&t->First.Second, &a->Second); Take(&t->Second, b); return t;
-}
-extern "C" void __fastcall AliveEnd(Alive* a, int) { Log("~%s;", Name(&a->Who)); Drop(&a->Who); ++g_ends; }
+// the predicates are the ones in the row's object: three tests, an And of two, an And of three
+extern "C" void* g_aliveTable[]; extern "C" void* g_twoTable[]; extern "C" void* g_threeTable[];
 // the entity script and its game
 static union { unsigned char Raw[0x1C]; void* Align; } g_self;
 static void* g_gameTable[80]; static void** g_game = g_gameTable; static char g_parent[0x4C];
@@ -199,12 +233,14 @@ static int g_checks, g_termAt, g_fails, g_valid, g_noMemory, g_noFour;
 extern "C" bool __fastcall Terminating(void* self, int) { if (self != g_self.Raw) Unexpected(); return ++g_checks >= g_termAt; }
 extern "C" void __fastcall SetPredicate(void* self, int, const Three* p)
 {
-    if (self != g_self.Raw || p->Table != &g_three) Unexpected();
+    if (self != g_self.Raw || p->Table != g_threeTable || p->First.Table != g_twoTable) Unexpected();
+    if (p->First.First.Table != g_aliveTable || p->First.Second.Table != g_aliveTable || p->Second.Table != g_aliveTable) Unexpected();
+    if (g_me.Count != 4 || (!g_noFour && g_four.Count != 4) || g_five.Count != 3) Unexpected();      // the test, the And of two and the And of three hold Me and Marker4, the test and the And of three Marker5
     Log("predicate %s %s %s;", Name(&p->First.First.Who), Name(&p->First.Second.Who), Name(&p->Second.Who));
 }
 static void Game(const void* g) { if (g != &g_game) Unexpected(); }
 static void __fastcall Trap(void*) { Unexpected(); }
-static int g_frames; static void __fastcall Frame(void* g) { Game(g); if (++g_frames > 40) Unexpected(); Log("frame;"); }   // 40: a walk that never ends
+static int g_frames; static void __fastcall Frame(void* g) { Game(g); if (++g_frames > 40) Unexpected(); if (g_frames == 1 && (g_me.Count != 1 || g_four.Count != !g_noFour || g_five.Count != 1)) Unexpected(); Log("frame;"); }   // 40: a walk that never ends
 static Thing* __fastcall ByName(void* g, int, Thing* to, const Text* name)
 {
     Game(g); Log("thing %s;", name->Chars); to->Table = g_thingTable; to->Data = 0; to->Info = 0;
@@ -245,23 +281,23 @@ extern "C" void __fastcall Move(Handle* h, int, const Thing* t, float distance, 
 extern "C" void __fastcall Row(void*, int);
 static void Go(int termAt, int fails, int valid = 0, int noMemory = 0, int noFour = 0)
 {
-    g_log[0] = 0; g_frees = g_texts = g_taken = g_ends = g_checks = g_made = g_frames = 0; g_handle = 0; g_four.Count = g_five.Count = g_hold.Count = 0;
+    g_log[0] = 0; g_frees = g_texts = g_checks = g_made = g_frames = 0; g_handle = 0; g_four.Count = g_five.Count = g_hold.Count = 0;
     g_termAt = termAt; g_fails = fails; g_valid = valid; g_noMemory = noMemory; g_noFour = noFour; std::memset(&g_spawned, 0xCC, sizeof g_spawned);
     *reinterpret_cast<void***>(g_self.Raw + 4) = reinterpret_cast<void**>(&g_game); *reinterpret_cast<void**>(g_self.Raw + 0x14) = g_parent;
     Thing* me = reinterpret_cast<Thing*>(g_self.Raw + 8); me->Table = g_thingTable; me->Data = "Me"; me->Info = Fresh(&g_me, "Me");
     Row(g_self.Raw, 0);
 }
-static bool Whole(long me, void* a = 0, void* b = 0, void* c = 0)   // every text, predicate and handle ended; Me is held by the script and the spawned function; each block that died is freed once, in this order
+static bool Whole(long me, void* a = 0, void* b = 0, void* c = 0)   // every text and handle ended; Me is held by the script and the spawned function; each block that died is freed once, in this order
 {
     int n = (a != 0) + (b != 0) + (c != 0);
-    return !g_texts && g_ends == 8 && g_taken == 5 && !g_handle && g_me.Count == me && g_frees == n && (n < 1 || g_freed[0] == a) && (n < 2 || g_freed[1] == b) && (n < 3 || g_freed[2] == c);
+    return !g_texts && !g_handle && g_me.Count == me && g_frees == n && (n < 1 || g_freed[0] == a) && (n < 2 || g_freed[1] == b) && (n < 3 || g_freed[2] == c);
 }
 #define CHECK(x) if (!(x)) { std::printf("00ef87d0_TEST FAIL line %d [%s]\n", __LINE__, g_log); return 1; }
 int main()
 {
     int i; for (i = 0; i < 80; ++i) g_gameTable[i] = &Trap; for (i = 0; i < 79; ++i) g_thingTable[i] = &Trap;
     g_gameTable[7] = &Frame; g_gameTable[8] = &Start; g_gameTable[72] = &ByName;
-#define PREDICATE(F) "predicate Me " F " 5;" "~5;~" F ";~Me;" "~" F ";~Me;" "~Me;~" F ";~5;"
+#define PREDICATE(F) "predicate Me " F " 5;"
 #define BEGIN "thing Marker4;thing Marker5;" PREDICATE("4") "frame;"
 #define SPAWN "function ParentClass.ChangeAlpha;spawn Me '';"
 #define WALK "move 4 1101;move 5 1101;frame;"

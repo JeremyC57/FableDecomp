@@ -1,0 +1,15 @@
+addr       parity           behav  name
+00ef4320   RELOCATION_MATCH PASS   Main
+
+WINS: 1
+  00ef4320 RELOCATION_MATCH NScript::CPersonalScript_EmptyScript::CMeanBandit::?Main@CMeanBandit@CPersonalScript_EmptyScript@NScript@@EAEXXZ
+addr       parity           behav  name
+00ef5cb0   RELOCATION_MATCH PASS   Main
+
+WINS: 1
+  00ef5cb0 RELOCATION_MATCH NScript::CPersonalScript_EmptyScript::CLookAtMe1::?Main@CLookAtMe1@CPersonalScript_EmptyScript@NScript@@EAEXXZ
+addr       parity           behav  name
+00ef87d0   RELOCATION_MATCH PASS   Main
+
+WINS: 1
+  00ef87d0 RELOCATION_MATCH NScript::CPersonalScript_EmptyScript::CUndeadFellow::?Main@CUndeadFellow@CPersonalScript_EmptyScript@NScript@@EAEXXZ

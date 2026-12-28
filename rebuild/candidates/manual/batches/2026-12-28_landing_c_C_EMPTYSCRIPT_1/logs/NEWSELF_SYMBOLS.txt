@@ -1,0 +1,3 @@
+?Main@CLookAtMe1@CPersonalScript_EmptyScript@NScript@@EAEXXZ
+?Main@CMeanBandit@CPersonalScript_EmptyScript@NScript@@EAEXXZ
+?Main@CUndeadFellow@CPersonalScript_EmptyScript@NScript@@EAEXXZ
