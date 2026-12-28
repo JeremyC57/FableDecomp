@@ -15,3 +15,5 @@ echo "-- asm/volatile added"; (cd $D/stage; find . -type f -name '*.cpp' -o -typ
 echo "-- header lines removed"; for h in $(cut -f1 $D/FILES.tsv | grep include); do git show HEAD:$h 2>/dev/null | diff - $D/stage/$h | grep '^<' | sed "s#^#$(basename $h): #" | cut -c1-190; done
 echo "clone sizes: $(bash $S/research/clonesize.sh $1 2>&1 | grep -v "^no sizeof" | tail -3 | tr "\n" ";")"
 echo "-- pick-any to strong (gate or pre-check log; each needs a reason in the README)"; grep -h "SELECTION_CHANGE.*ANY -> NODUP" $S/codex_review/kits/$1/logs/*.log 2>/dev/null | sort -u | cut -c1-160
+echo "-- rows outside that include a source of the kit (must be 0)"; python3 $S/research/includers.py $S/codex_review/kits/$1 | tail -n +2
+echo "-- sentences 'no caller / nothing refers' against Fable.exe"; python3 -I $S/research/norefs.py "$S/dl/game/Fable The Lost Chapters/Fable.exe" $S/codex_review/kits/$1/stage 2>&1 | tail -4

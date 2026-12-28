@@ -1,8 +1,8 @@
 diff --git a/rebuild/tests/00/99/CWideString_Replace_0099c1e0_test.cpp b/rebuild/tests/00/99/CWideString_Replace_0099c1e0_test.cpp
-index 901fc6e..2b0ae38 100644
+index 901fc6e..cf8efae 100644
 --- a/rebuild/tests/00/99/CWideString_Replace_0099c1e0_test.cpp
 +++ b/rebuild/tests/00/99/CWideString_Replace_0099c1e0_test.cpp
-@@ -1,89 +1,77 @@
+@@ -1,89 +1,90 @@
 -#define FABLE_TEST_LINK_SUBJECT
 -#include <stdio.h>
 -#include <wchar.h>
@@ -25,12 +25,13 @@ index 901fc6e..2b0ae38 100644
 -#include "fable_string.h"
 -#include "stlport/fable_string_bodies.h"
 -#include <wchar.h>
++#include "stlport/fable_string.h"
+ 
 +struct Data { wchar_t* Start; wchar_t* Finish; wchar_t* End; long NoRefs; };      // the text block of a string: an STLport string and the number of its owners
 +struct String { Data* PStringData; };
 +struct Text { int Length; const wchar_t* Letters; };                               // what a string holds; Length -1: no block at all
 +extern "C" { long g_strings; }                                                     // CWideString::NoStrings
  
--
 -#ifdef FABLE_TEST_WITH_LENGTH_GROUP
 -const char CCharString::NullChar = 0;
 -#endif
@@ -49,20 +50,18 @@ index 901fc6e..2b0ae38 100644
  {
 -    ++NoStrings;
 -    SetString(text);
-+    wchar_t* start = g_pool + g_poolUsed; g_poolUsed += room + 1; Buffer(start);
-+    for (int i = 0; i < length; ++i) start[i] = first[i];
-+    start[length] = 0; data->Start = start; data->Finish = start + length; data->End = start + room + 1;
- }
+-}
 -#endif
 -#ifndef FABLE_TEST_WITH_RANGE_OWNER
 -namespace std {
 -template void basic_string<wchar_t>::_M_range_initialize<const wchar_t*>(
 -    const wchar_t*,const wchar_t*,const forward_iterator_tag&);
-+namespace std {      // stands for 0x0099C670: the letters from first to last become the text
-+    struct forward_iterator_tag { }; template<class T> class char_traits; template<class T> class allocator;
-+    template<class C, class T, class A> class basic_string { template<class I> void _M_range_initialize(I first, I last, const forward_iterator_tag&); };
-+    template<> template<> void basic_string<wchar_t, char_traits<wchar_t>, allocator<wchar_t> >::_M_range_initialize(const wchar_t* first, const wchar_t* last, const forward_iterator_tag&) { SetText(reinterpret_cast<Data*>(this), first, last - first, last - first); }
++    wchar_t* start = g_pool + g_poolUsed; g_poolUsed += room + 1; Buffer(start);
++    for (int i = 0; i < length; ++i) start[i] = first[i];
++    start[length] = 0; data->Start = start; data->Finish = start + length; data->End = start + room + 1;
  }
++// stands for 0x0099C670: the letters from first to last become the text
++template<> template<> void std::basic_string<wchar_t>::_M_range_initialize(const wchar_t* first, const wchar_t* last, const std::forward_iterator_tag&) { SetText(reinterpret_cast<Data*>(this), first, last - first, last - first); }
 +extern "C" void __fastcall Reserve(Data* data, int, unsigned int count) { wchar_t* old = data->Start; SetText(data, old, data->Finish - old, count); free(old); }             // stands for 0x0099C990
  
 -#endif
@@ -152,6 +151,20 @@ index 901fc6e..2b0ae38 100644
 +        Set(s, cases[i].Before, 0); Set(what, cases[i].What, 0); Set(with, cases[i].With, 0); if (shared) Share(other, s); else other.PStringData = 0;
 +        Replace(&s, 0, &what, &with);
 +        CHECK(Holds(s, cases[i].After) && Holds(what, cases[i].What) && Holds(with, cases[i].With) && (!shared || Holds(other, cases[i].Before)) && Sound(all, 4, 0));
++    }
++    // Texts of four letters, drawn; What and With may be the string itself, With may be What or a string that shares the block.
++    unsigned long seed = 41;
++    #define DRAW(n) (seed = seed * 1664525 + 1013904223, (seed >> 8) % (n))
++    for (int round = 0; round < 4096; ++round) {
++        wchar_t letters[3][25], after[601]; Text texts[3]; int j, k, sizes[3]; sizes[0] = DRAW(25); sizes[1] = 1 + DRAW(5); sizes[2] = DRAW(7);
++        for (j = 0; j < 3; ++j) { for (k = 0; k < sizes[j]; ++k) letters[j][k] = (wchar_t)(0x410 + DRAW(4)); letters[j][sizes[j]] = 0; texts[j].Letters = letters[j]; texts[j].Length = sizes[j] ? sizes[j] : -1; }
++        String s, what, with, other; String* all[4] = { &s, &what, &with, &other }; Start(); Set(s, texts[0], 0); Set(what, texts[1], 0); Set(with, texts[2], 0); Share(other, s);
++        int form = round % 6; bool self = sizes[0] && (form == 2 || form == 3); const String* search = self ? &s : &what; const String* put = form == 1 || (self && form == 3) ? &s : form == 4 ? &other : form == 5 ? &what : &with;
++        const Text& find = texts[self ? 0 : 1]; const Text& in = texts[form == 1 || form == 4 || (self && form == 3) ? 0 : form == 5 ? 1 : 2];
++        int length = 0, hits = 0; for (j = 0; j < sizes[0];) if (j + find.Length <= sizes[0] && !std::memcmp(letters[0] + j, find.Letters, find.Length * 2)) { for (k = 0; k < in.Length; ++k) after[length++] = in.Letters[k]; j += find.Length; ++hits; } else after[length++] = letters[0][j++];
++        Text want = { hits || length ? length : -1, after };
++        Replace(&s, 0, search, put);
++        CHECK(Holds(s, want) && Holds(what, texts[1]) && Holds(with, texts[2]) && Holds(other, texts[0]) && Sound(all, 4, 0));
      }
 -    printf("0099c1e0_TEST %s 4096 cases, %u checks, %u failures\n", failures?"FAIL":"PASS", checks, failures);
 -    return failures!=0;

@@ -31,7 +31,7 @@ def fn(p,name):
             return b[ptr+v:ptr+e],[(struct.unpack_from('<I',b,rp+10*j)[0]-v,N[struct.unpack_from('<I',b,rp+10*j+4)[0]],struct.unpack_from('<H',b,rp+10*j+8)[0]) for j in range(nr) if v<=struct.unpack_from('<I',b,rp+10*j)[0]<e],v
 ok=bad=0
 for a in rows:
-    t=open(R+'e/%s.cpp'%a,encoding='latin-1').read(); m=re.search(r'(?m)^// Leaf:\s*(\?\S+@@\S+)',t); n=H.get(a) or own.get(a) or (m and m[1]); thin='thin' if re.search(r'(?m)^#include "\.\./src/compiled/',t) else 'own '
+    t=open(R+'e/%s.cpp'%a,encoding='latin-1').read(); m=re.search(r'(?m)^// Leaf:\s*(\?\S+@@\S+|_\$E\d+)',t); n=H.get(a) or own.get(a) or (m and m[1]); thin='thin' if re.search(r'(?m)^#include "\.\./src/compiled/',t) else 'own '
     f=fn(R+'cc/new/%s.obj'%a,n) if n else None
     if not f and m: n=m[1]; f=fn(R+'cc/new/%s.obj'%a,n)
     if not f: print('BAD',a,thin,'NOT IN THE OBJECT',str(n)[:110]); bad+=1; continue

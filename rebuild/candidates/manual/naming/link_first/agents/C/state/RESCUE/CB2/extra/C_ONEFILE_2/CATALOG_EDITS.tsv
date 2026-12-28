@@ -22,3 +22,5 @@ address	field	old	new	reason
 0099b7d0	PassPattern	FABLETLC_CWIDESTRING_OPASSIGN_BEHAVIOR PASS	0099b7d0_TEST PASS	the new test, which links the function of the row
 0099b800	PassPattern	FABLETLC_WIDE_ASSIGN_LITERAL_BEHAVIOR PASS	0099b800_TEST PASS	the new test, which links the function of the row
 0099b940	PassPattern	FABLETLC_WIDESTRING_APPEND_LITERAL PASS	0099b940_TEST PASS	the new test, which links the function of the row
+01223da0	CompilerFlags	-	/O2 /Oy /W3 /Gr	the function comes from the file of the constructor 0x0099AED0, which has /Gr
+0122a550	CompilerFlags	-	/O2 /Oy /W3 /Gr	the function comes from the file of the constructor 0x0099AED0, which has /Gr

@@ -1,3 +1,11 @@
+## 00920f90 obj_old
+GATE2 OK
+## 00920f90 obj
+GATE2 OK
+## 00920ff0 obj_old
+GATE2 OK
+## 00920ff0 obj
+GATE2 OK
 ## 00ac6ce0 obj_old
 GATE2 OK
 ## 00ac6ce0 obj
@@ -18,6 +26,10 @@ GATE2 OK
 GATE2 OK
 ## 00ac70f0 obj
 GATE2 OK
+## 00ac7200 obj_old
+GATE2 OK
+## 00ac7200 obj
+GATE2 OK
 ## 00ac7750 obj_old
 GATE2 OK
 ## 00ac7750 obj
@@ -37,6 +49,10 @@ GATE2 OK
 ## 00ac8a60 obj_old
 GATE2 OK
 ## 00ac8a60 obj
+GATE2 OK
+## 00ac8c80 obj_old
+GATE2 OK
+## 00ac8c80 obj
 GATE2 OK
 ## 00ac92c0 obj_old
 GATE2 OK

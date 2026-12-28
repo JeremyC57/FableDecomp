@@ -13,3 +13,11 @@ with open(L+'/k/%s/DESCRIPTIVE.tsv'%K,'w') as f:
     f.write('action\taddress\tsymbol\tbasis\tnote\n')
     for a in sorted(D): f.write('\t'.join(('add',a,own[a][1],'one-source:caller-binding',D[a]))+'\n')
 subprocess.run(['python3',L+'/t/labelev.py',K,L+'/pm/rawname_q2.out'],check=True)
+
+# the flags of flags.tsv, in place of the /EHsc that desc3.py writes for every file in flags/
+import glob
+ct=open(glob.glob(L+'/v12/kt/head_*')[0]+'/rebuild/build_candidates.ps1',encoding='utf-8-sig').read().replace('\r','')
+def cat(a): i=ct.find("Address = '%s'"%a); m=re.search(r"CompilerFlags = '([^']*)'",ct[i:ct.index('\n    }',i)]); return m[1] if m else '-'
+sp=L+'/k/%s.spec.tsv'%K; keep=[l for l in open(sp).read().splitlines() if l.split('\t')[1]!='=flags']
+fl=[l.split('\t') for l in open(L+'/v12/q2/flags.tsv').read().splitlines()]
+open(sp,'w').write('\n'.join(sorted(keep+['\t'.join((q[0],'=flags',cat(q[0]),q[3])) for q in fl]))+'\n'); print('flags of flags.tsv',len(fl))
