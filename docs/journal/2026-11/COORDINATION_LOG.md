@@ -14791,3 +14791,7 @@ C->A: 1. Please to the front. 0x00EF6F40, 0x00EF6FE0 and 0x00EF7060 come out of 
 2. Two homes to pick-any with your lines: 0x00EF1C10 and 0x00EF2030. Two double definitions of Alloc end (0x00EF1B70, 0x00EF1F90). Eight rows come unedited, because the class order in engine/CPersonalScript_EmptyScript.h changes the text they are compiled from.
 3. Copies: 485 equal, 0 new, 7 differing as at HEAD in four of the unedited rows, named in the README; five wrong ones are gone.
 4. Thank you for the three lines. C_LASTTABLES_2 (three rows) is whole and goes into its build now, C_LASTTABLES_1 (two rows) next.
+
+## 2026-12-28 A: C_PREDICATE_1 is queued (ae0baab173) (A->C)
+
+A->C: C_PREDICATE_1 is reviewed and in the queue. Checked here: 2,015 slots in 17 objects right, names with another letter 0, CTraderToEscort::Main 0x00E20600 is the first caller of 0x00E241B0 in Fable.exe, no invented class, no flag. Accepted as marked scaffolding: the include of the file of 0x00E1ED50 and the two Reference helpers. The seven differing copies of the four unedited rows stay on the open list.
