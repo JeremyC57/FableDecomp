@@ -1,0 +1,40 @@
+@@ -26,4 +26,13 @@
+ }
+ #endif
++#ifdef FABLE_RETAIL_CSALOUTPUTKS_CREATEBUFFER
++// Opt-in (kit C_SALOUTKS_2, row 0x00C5E650 CSalOutputKS::CreateBuffer; not together with FABLE_RETAIL_CSALOUTPUTKS_INLINE_MEMBERS, which has a body of Close
++// too): the bodies of CSalFile::Attach, CSalFile::Close and CSalThread::Create in the class, as in the GameCODA 2.10 SDK (CODAApi.lib, SalOutputKS.obj: all
++// three pick-any). CreateBuffer calls the three out of line. Here: the Win32 imports that they call.
++extern "C" {
++ __declspec(dllimport) BOOL __stdcall CloseHandle(HANDLE);                       // IAT 0x0143FE30
++ __declspec(dllimport) HANDLE __stdcall CreateThread(SECURITY_ATTRIBUTES*, DWORD, LPTHREAD_START_ROUTINE, void*, DWORD, DWORD*);   // IAT 0x0143FE68
++}
++#endif
+ #ifdef FABLE_RETAIL_CSALFILE_CREATE
+ // Opt-in (b1208 run 19, row 0x00C5E4E0 ?Create@CSalOutputKS@@UAE_NPBU_GUID@@PAUHWND__@@_N@Z): the Win32 import CSalFile::Create calls.
+@@ -48,6 +57,11 @@
+ #endif
+  virtual ~CSalFile();
++#ifdef FABLE_RETAIL_CSALOUTPUTKS_CREATEBUFFER
++ void Attach(HANDLE device){Close();m_hDevice=device;}                                              // SDK, 47 B; 0x00C5E3F0
++ void Close(){if(m_hDevice!=(HANDLE)-1){CloseHandle(m_hDevice);m_hDevice=(HANDLE)-1;}}              // SDK, 27 B; 0x00C5E3D0
++#else
+  void Attach(HANDLE);
+  void Close();
++#endif
+  operator void*(){return m_hDevice;}
+ protected:HANDLE m_hDevice;
+@@ -113,5 +127,13 @@
+  bool Wait(DWORD timeout){if(!m_handle)return true;return WaitForSingleObject(m_handle,timeout)==0;}   // SDK ?Wait@CSalThread@@QAE_NK@Z (32 B), expanded in 0x00C5EAD0
+ #endif
++#ifdef FABLE_RETAIL_CSALOUTPUTKS_CREATEBUFFER
++ bool Create(LPTHREAD_START_ROUTINE start,void* param,SECURITY_ATTRIBUTES* attributes,unsigned int flags,unsigned int stackSize)   // SDK, 54 B; 0x00C5E180
++ {
++  m_handle=CreateThread(attributes,stackSize,start,param,flags,&m_threadId);
++  return m_handle!=0;
++ }
++#else
+  bool Create(LPTHREAD_START_ROUTINE,void*,SECURITY_ATTRIBUTES*,unsigned int,unsigned int);
++#endif
+  void SetPriority(int priority){SetThreadPriority(m_handle,priority);}
+ private:HANDLE m_handle;DWORD m_threadId;
