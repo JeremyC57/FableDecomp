@@ -1,6 +1,6 @@
 # C_COMPDELETE_1: the component pointer's DeleteData deletes the component, and the rows that wrote another copy of it
 
-Account C link-first kit, @@NALL@@ rows, two shared headers with additions, no name.
+Account C link-first kit, 19 rows, two shared headers with additions, no name.
 
 **On top.**
 
@@ -9,7 +9,7 @@ Account C link-first kit, @@NALL@@ rows, two shared headers with additions, no n
 - **Fitted:** the reference `child` in 0x00558770. FableWin.pdb has no such local; with `Children[Children.size() - 1]` as the argument the row has 474 bytes for 472.
 - **Scaffolding helpers.** The files of 0x005FB7E0 and 0x00626E40 write three members of CCountedPointer<CComponent> each as explicit specialisations with the text of the shared header, because VC7.1 gives a specialisation the optimize state at its place: both ReleaseData 0x004291DE and the destructor 0x00429C53, 0x005FB7E0 also Reset 0x00429C6F, 0x00626E40 also the constructor 0x00429C15. The file of 0x00626E40 does the same for pair<long,long>: `__uninitialized_copy` 0x00592D43, `_M_insert_overflow` 0x0059400C and `push_back` 0x005947B6. Each place has a Fidelity comment.
 - **0x00428B10 is a strong function at HEAD and becomes a pick-any copy.** It is a member of a class template. FableWin.pdb has its line in a header, lib_counted_pointer.hpp 121.
-- **0x005FB7E0's copy of GetDef<CUIMiscThingsDef>** has the bytes of its home 0x0042B312 now. B2's kit C_GETSUBDEF_3 builds on this version of the row.
+- **0x005FB7E0's copy of GetDef<CUIMiscThingsDef>** has the bytes of its home 0x0042B312 now. At HEAD the row defines it strongly, as four other landed rows do (0x0041D8E7 0x005C770C 0x005EE3B3 0x005FB630), and 0x00605570 writes a pick-any copy that differs. So C_GETSUBDEF_3, which takes these away, has to land first. The body has to be visible in this file: with GetDef only declared the row has 286 bytes for 270.
 - Unwind rows of renamed parents: 0. No function changes its name.
 
 ## What was wrong
@@ -84,11 +84,11 @@ Account C link-first kit, @@NALL@@ rows, two shared headers with additions, no n
 
 - **stlport/fable_map.h,** the block FABLE_RETAIL_STLP_LONG_LONG_STOCK_MAP_PASS33: three more members of the tree of map<long,long> as size bodies: `_M_erase` 0x004DA2AC, `_M_find<long>` 0x00592F92 and, if FABLE_RETAIL_STLP_TREE_FIND_MEMBER_TEMPLATE is set too, `find<long>` 0x005937E1. No row of HEAD sets the block's name. In this kit two rows set both names: 0x00626E40 and 0x006276F0, one file.
 - **engine/NUISystem_CManager.h:** the new opt-in FABLE_RETAIL_CMANAGER_LEVELSLIDER adds the declaration of `CreateLevelSlider` 0x00427DC9 (Ego_r.pdb, public). One row sets it, 0x005CDD86.
-- **Header proof.** @@HDR@@
+- **Header proof.** The preprocessed text of the 18,060 landed rows that can reach one of the two headers (18,057 of them outside the kit) was compared before and after (hdreq.py, the comparison of gate step 4b): 0 differ.
 
 ## Names
 
-No name changes, and no line of the self symbols is new.
+No row changes its name, and no line of the self symbols is new. One made-up spelling of a callee goes: 0x00558770 called 0x00535AD0 as `push_back` of a class CChildVector of its own; it calls vector<CCountedPointer<CComponent> >::push_back now, the name that the table binds already. The old line in reloc_bindings.tsv has no other user and is deleted.
 
 ## Tests
 
@@ -114,25 +114,25 @@ No name changes, and no line of the self symbols is new.
 
 ## Proof
 
-- **Bytes.** All @@NALL@@ rows equal Fable.exe over their whole length, and every call and data reference goes to the address it has in Fable.exe.
-- **Tables.** @@TABLES@@
-- **Copies that the rows use.** @@COPIES@@
-- **Copies outside the kit (step 6b).** @@OUTSIDE@@
-- **Selection change (step 7d).** @@SELG@@
-- **Step 7b (owner link).** @@STEP7B@@
-- **Tests.** @@TESTS@@
-- **Rows that include the headers (--headers).** @@INCL@@
-- **Call targets (step 4c).** @@CALLS@@
-- **Things (ROWDATA).** @@ROWDATA@@
-- **Local models.** @@LOCALS@@
+- **Bytes.** All 19 rows equal Fable.exe over their whole length, and every call and data reference goes to the address it has in Fable.exe.
+- **Tables.** 1 objects of the kit hold class tables. Every slot and every length agrees with Fable.exe (vtgate2.py, vtown.py), and slot 0 of each table was read apart (slot0.py).
+- **Copies that the rows use.** usedcopies.py: 0 used copies and 0 unused copies differ from their home.
+- **Copies outside the kit (step 6b).** 5 clashes, all with 0x005FB7E0's copy of GetDef<CUIMiscThingsDef>: four landed rows define it strongly and 0x00605570 writes a pick-any copy that differs (see on top). The gate stops on them until C_GETSUBDEF_3 has landed. One more differing copy of that name, in 0x005FF190, stands in the list as it is at HEAD; nothing refers to it. 159 landed objects outside the kit hold a copy of a name that the kit gives, each identical to the home.
+- **Selection change (step 7d).** 1 homes, 0x00428B10, go from strong to pick-any. 1 are members of class templates (0x00428B10): the language rule makes them pick-any. No other home changes.
+- **Step 7b (owner link).** No unresolved name and no double definition is gained.
+- **Tests.** 19 rows have a test and pass it with the text of the kit (kit_tests.log).
+- **Rows that include the headers (--headers).** 18057 landed rows outside the kit include one of the 2 changed headers. In none of them does the text after the preprocessor change (hdreq.py, the comparison of gate step 4b).
+- **Call targets (step 4c).** 386 references read, 0 to a wrong address or value.
+- **Things (ROWDATA).** 19 rows read, 49 constants, strings and tables compared, 0 differ.
+- **Local models.** local_models.py: 19 sources, 0 new models. No row lays a local class over another object by a cast (viewcheck: 0).
 
-**Names closed.** @@MOVES@@
+**Names closed.** EXPECTED_MOVES.tsv has 1 addresses that got a name: 1 end as agree_pdb.
 
-**NONAME lines** (calls to a name without a home, in the objects of the rows): @@NONAMEX@@
+**NONAME lines** (calls to a name without a home, in the objects of the rows): none.
 
-**Signature check** (pdb_sig_check.py): @@SIG@@
+**Signature check** (pdb_sig_check.py): 0 names with another signature than in the PDBs.
 
-**LEFT.tsv.** @@LEFTX@@
+**LEFT.tsv.** No line: the build proved all 19 rows that have a HEAD object.
 
 **Not checked.** The game was not run.
 
@@ -145,4 +145,4 @@ No name changes, and no line of the self symbols is new.
 ## Landing
 
 - Queue subject: land: the component pointer's delete goes through the component's destructor in every row
-- Body: @@NALL@@ rows. 0x00428B10 is the shared template's member, and 17 rows that wrote a copy of it which only freed the memory now write the same one. All 84 copies with other bytes than their homes in the 18 rows are gone, 0x00626E40 and 0x006276F0 are one file, and ten tests run the rows' own objects.
+- Body: 19 rows. 0x00428B10 is the shared template's member, and 17 rows that wrote a copy of it which only freed the memory now write the same one. All 84 copies with other bytes than their homes in the 18 rows are gone, 0x00626E40 and 0x006276F0 are one file, and ten tests run the rows' own objects.

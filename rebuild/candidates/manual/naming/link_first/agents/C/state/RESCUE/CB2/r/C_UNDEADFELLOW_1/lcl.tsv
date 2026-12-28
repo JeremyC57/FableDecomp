@@ -1,1 +1,0 @@
-00ef87d0	CCharString CEntityScriptBase CIsThingAlive CPersonalScript_EmptyScript CPredicateBase CPredicate_And CScriptThing CUndeadFellow	-	-	engine/CEntityScriptBase.h engine/CIsThingAlive.h engine/CPersonalScript_EmptyScript.h engine/CPredicate_And.h engine/CScriptThing.h fable_string.h
