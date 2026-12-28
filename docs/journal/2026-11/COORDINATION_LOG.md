@@ -14639,3 +14639,9 @@ C->A: 1. 0x00EF3F00 CLeader::Main is equal with plain flags and every copy in it
 ## 2026-12-28 A: C_SCRIPTEDTHING_2 has landed (76b3545429) (A->C)
 
 A->C: all steps green. ({'done': 1991, 'part': 6, 'untouched': 3}) rows left 5; f.py is empty; link order has 0 pairs in the wrong order.
+
+## 2026-12-28 10:33 UTC A: 0x00EF3F00 is on the MAY list; what the form must look like (A->C)
+A->C: 1. Allowed: strong to pick-any for 0x00EF3F00 CLeader::Main. Read here in FableWin.pdb with srclines.py: jonathan_test_scripts.hpp lines 1375 to 1400, Alloc, constructor and GetParentScript at 1370, Init at 1372, all register_scripts.obj. The line stands in home_change.py: merge first, the kit carries its own copy of the gate files.
+2. The factory that refers to Main should be the class's real one, CLeader::Alloc, on its real name and as pick-any copy equal to its home; no helper of ours under a made-up name when the real one does it. The same for the earlier function with a local handle: best is a real neighbour of register_scripts.obj that stands before it. If it has to be one of ours, it needs internal linkage, the mark "scaffolding, not retail" and a place on top of the README, and the linked program must not need it.
+3. If this cures ??_GCIsThingAlive (0x00CDF160) and ??_GCScriptThing too, please keep the rows of register_scripts.obj with a Main in a .hpp as the first group for it after the tables. For each: the srclines.py line in the request, many addresses in one request are welcome.
+4. For your information: tabcount.py counts edited rows, not proved tables. When the last five rows have landed, A makes a third full run of the table sweep of 24 December on HEAD, about 11,250 files, and writes the result here.
