@@ -18,6 +18,7 @@
 #define FABLE_RETAIL_CCREATUREDEF_RESPAWN_PASS24
 #define FABLE_RETAIL_CDEFINITIONMANAGER
 #define FABLE_RETAIL_CDEFPOINTER_CCREATUREDEF_SIZE_BODY
+#define FABLE_RETAIL_CDEFPOINTER_CDEFCLASSBASE_RELEASE_SIZE_BODY
 #define FABLE_RETAIL_STLP_MAP_CCHARSTRING_LONG_CONSTFIND_SIZE_BODY
 #define FABLE_RETAIL_CRESOURCELIST
 #define FABLE_RETAIL_STLP_TREE_MFIND_DECL
@@ -32,20 +33,8 @@
 #include "engine/CDefinitionManager.h"
 #include "engine/CThingCreatureBase.h"
 
-void* FindDef_CDefClassBase_GetSubDef_0();   // stand-in callee of the stand-in body below
-// Stand-in body, as before (the real one is out of line in retail, 0x00485815): it writes the out slot only inline, so VC7.1 knows the def
-// pointer's address does not escape the call (the landed 0x00848730 idiom). The other landed rows that define this template do so strongly
-// too; the shared header's pick-any body would clash with them at link.
-#pragma auto_inline(off)
-template <> __declspec(noinline) bool CDefClassBase::GetSubDef<CCreatureDef>(CDefPointer<const CCreatureDef>* out) const
-{
-    void* def = FindDef_CDefClassBase_GetSubDef_0();
-    if (!def)
-        return false;
-    *(void**)out = def;
-    return true;
-}
-#pragma auto_inline(on)
+#define FABLE_RETAIL_CDEFCLASSBASE_GETSUBDEF_CCREATUREDEF_SIZE_BODY
+#include "engine/CDefClassBase_GetSubDef.h"
 
 unsigned long CThingCreatureBase::GetPhonemeAnim(const CCharString& name) const
 {

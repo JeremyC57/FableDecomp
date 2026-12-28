@@ -1,0 +1,12 @@
+??0?$CDefPointer@$$CBVCCreatureDef@@@@QAE@XZ
+??0?$CDefPointer@VCDefClassBase@@@@QAE@ABV0@@Z
+??0?$CDefPointer@VCRegionDef@@@@QAE@ABV0@@Z
+??1?$CDefPointer@UCDefPointee@@@@QAE@XZ
+??1?$CDefPointer@VCRegionDef@@@@QAE@XZ
+??4?$CDefPointer@$$CBVCCreatureDef@@@@QAEAAV0@ABV0@@Z
+??C?$CDefPointer@$$CBVCCreatureDef@@@@QBEPBVCCreatureDef@@XZ
+??C?$CDefPointer@VCDefClassBase@@@@QBEPAVCDefClassBase@@XZ
+??C?$CDefPointer@VCRegionDef@@@@QBEPAVCRegionDef@@XZ
+?GetPDef@CThing@@QBE?AV?$CDefPointer@VCDefClassBase@@@@XZ
+?IsValid@?$CDefPointer@VCDefClassBase@@@@QBE_NXZ
+?IsValid@?$CDefPointer@VCRegionDef@@@@QBE_NXZ

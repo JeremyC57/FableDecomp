@@ -1,0 +1,9 @@
+??$GetInterface@VCTCHeroExperience@@@CThing@@QBEXJPAPAVCTCHeroExperience@@@Z
+??$GetInterface@VCTCHeroStats@@@CThing@@QBEXJPAPAVCTCHeroStats@@@Z
+??C?$CDefPointer@$$CBVCCreatureDef@@@@QBEPBVCCreatureDef@@XZ
+??D?$CCountedPointer@VCPlayerGui@@@@QBEAAVCPlayerGui@@XZ
+?DecRefToZero@@YA_NAAJ@Z
+?Get@?$CTBaseSingletonNoDefaultAlloc@VCPlayerGui@@@@SIAAVCPlayerGui@@XZ
+?Release@CDefPointeeBase@@QAEXXZ
+?begin@?$vector@U?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@V?$allocator@U?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@@2@@std@@QBEPBU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@2@XZ
+?end@?$vector@U?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@V?$allocator@U?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@@2@@std@@QBEPBU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@2@XZ

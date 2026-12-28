@@ -218515,6 +218515,7 @@ $catalog = @(
         Module = 'CTCTrophy'
         Source = '00/6d/CTCTrophy_PlaySoundW_006ddcd0.cpp'
         TestSource = '00/6d/CTCTrophy_PlaySoundW_006ddcd0_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /d2inlT77'
         PassPattern = '006ddcd0_TEST PASS'
     }
     [pscustomobject]@{
@@ -397011,6 +397012,7 @@ $catalog = @(
         Module = 'CTCTrophy'
         Source = '00/6d/CTCTrophy_OnShowTrophyPerformAction_006de8c0.cpp'
         TestSource = '00/6d/CTCTrophy_OnShowTrophyPerformAction_006de8c0_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /d2inlT77'
         PassPattern = '006de8c0_TEST PASS'
     }
     [pscustomobject]@{

@@ -1,0 +1,216 @@
+addr       parity           behav  name
+005af64e   WARN SHARED_HEADER_AVAILABLE CThingPlayerCreature (engine/CThingPlayerCreature.h)
+005af64e   RELOCATION_MATCH PASS   BuyItem
+005b43a2   WARN SHARED_HEADER_AVAILABLE CTCHeroAttachableAppearanceModifiers (engine/CTCHeroAttachableAppearanceModifiers.h)
+005b43a2   WARN SHARED_HEADER_AVAILABLE CThing (engine/CThing.h)
+005b43a2   WARN SHARED_HEADER_AVAILABLE CTCBase (engine/CTCBase.h)
+005b43a2   WARN SHARED_HEADER_AVAILABLE CTCInventoryClothing (engine/CTCInventoryClothing.h)
+005b43a2   WARN RELOC_NAME: ?erase@?$list@JV?$allocator@J@std@@@std@@QAE?AU?$_List_iterator@JU?$_Nonconst_traits@J@std@@@2@U32@@Z -> 00429b02 labelled 'LinkedList_Unlink_and_Free'
+005b43a2   RELOCATION_MATCH PASS   AddClothingToThing
+005cd33f   WARN SHARED_HEADER_AVAILABLE CThing (engine/CThing.h)
+005cd33f   WARN SHARED_HEADER_AVAILABLE CManager (engine/CManager.h)
+005cd33f   WARN SHARED_HEADER_AVAILABLE CTBaseSingletonNoDefaultAlloc (engine/CTBaseSingletonNoDefaultAlloc.h)
+005cd33f   WARN SHARED_HEADER_AVAILABLE CPlayerGui (engine/CPlayerGui.h)
+005cd33f   WARN SHARED_HEADER_AVAILABLE CTCInventoryStats (engine/CTCInventoryStats.h)
+005cd33f   RELOCATION_MATCH PASS   OnCreate
+00658fa2   WARN SHARED_HEADER_AVAILABLE CThing (engine/CThing.h)
+00658fa2   WARN SHARED_HEADER_AVAILABLE CTCVillage (engine/CTCVillage.h)
+00658fa2   RELOCATION_MATCH PASS   GetNextGuardTypeAndIncrement
+006aebf0   WARN SHARED_HEADER_AVAILABLE CRegionDef (engine/CRegionDef.h)
+006aebf0   WARN SHARED_HEADER_AVAILABLE CRegion (engine/CRegion.h)
+006aebf0   WARN SHARED_HEADER_AVAILABLE CWorldMap (engine/CWorldMap.h)
+006aebf0   WARN SHARED_HEADER_AVAILABLE CThing (engine/CThing.h)
+006aebf0   WARN SHARED_HEADER_AVAILABLE CTCBase (engine/CTCBase.h)
+006aebf0   WARN SHARED_HEADER_AVAILABLE CTCRegionFollower (engine/CTCRegionFollower.h)
+006aebf0   RELOCATION_MATCH PASS   IsCreatureAllowedInRegionAt
+006e3780   WARN SHARED_HEADER_AVAILABLE CThing (engine/CThing.h)
+006e3780   WARN SHARED_HEADER_AVAILABLE CTCTalk (engine/CTCTalk.h)
+006e3780   RELOCATION_MATCH PASS   GetPhonemeAnim
+00729410   WARN SHARED_HEADER_AVAILABLE CThing (engine/CThing.h)
+00729410   WARN SHARED_HEADER_AVAILABLE CWorld (engine/CWorld.h)
+00729410   WARN SHARED_HEADER_AVAILABLE CTCBase (engine/CTCBase.h)
+00729410   WARN SHARED_HEADER_AVAILABLE CTCCreatureExpression (engine/CTCCreatureExpression.h)
+00729410   RELOCATION_MATCH PASS   SetExpression
+00746860   RELOCATION_MATCH PASS   OnCreate
+0076c810   RELOCATION_MATCH PASS   SetFaction
+00783380   WARN SHARED_HEADER_AVAILABLE CThingAICreatureInit (engine/CThingAICreatureInit.h)
+00783380   WARN SHARED_HEADER_AVAILABLE CTCVillage (engine/CTCVillage.h)
+00783380   WARN SHARED_HEADER_AVAILABLE CThing (engine/CThing.h)
+00783380   WARN SHARED_HEADER_AVAILABLE CThingAICreature (engine/CThingAICreature.h)
+00783380   WARN SHARED_HEADER_AVAILABLE CTCBase (engine/CTCBase.h)
+00783380   WARN SHARED_HEADER_AVAILABLE CTCBoastingCrowdControl (engine/CTCBoastingCrowdControl.h)
+00783380   WARN SHARED_HEADER_AVAILABLE CThingCreatureBase (engine/CThingCreatureBase.h)
+00783380   RELOCATION_MATCH PASS   SpawnCrowdMember
+008077b0   WARN STANDIN_LEAF ??RCThingFilter_ViableProjectileAimingTarget@@QBE_NPAVCThing@@@Z (catalog CThingFilter_ViableProjectileAimingTarget::operator; names another function)
+008077b0   RELOCATION_MATCH PASS   operator
+008115a0   WARN SHARED_HEADER_AVAILABLE CThing (engine/CThing.h)
+008115a0   WARN SHARED_HEADER_AVAILABLE CTCHeroStats (engine/CTCHeroStats.h)
+008115a0   WARN SHARED_HEADER_AVAILABLE CTCGhostSword (engine/CTCGhostSword.h)
+008115a0   WARN SHARED_HEADER_AVAILABLE CTCEntityEvents (engine/CTCEntityEvents.h)
+008115a0   RELOCATION_MATCH PASS   OnAdd
+008b7350   WARN SHARED_HEADER_AVAILABLE CThing (engine/CThing.h)
+008b7350   WARN SHARED_HEADER_AVAILABLE CCombatActionBase (engine/CCombatActionBase.h)
+008b7350   WARN SHARED_HEADER_AVAILABLE CCreatureAction_FodderPrimaryAttack (engine/CCreatureAction_FodderPrimaryAttack.h)
+008b7350   RELOCATION_MATCH PASS   Initialise
+00963640   RELOCATION_MATCH PASS   IsRunnable
+
+WINS: 14
+  005af64e RELOCATION_MATCH CTCInventoryTrade::?BuyItem@CTCInventoryTrade@@QAEXPAVCComponent@NUISystem@@J@Z
+  005b43a2 RELOCATION_MATCH CTCInventoryClothing::?AddClothingToThing@CTCInventoryClothing@@QAEXJPAVCThing@@@Z
+  005cd33f RELOCATION_MATCH CTCInventoryStats::?OnCreate@CTCInventoryStats@@UAEXXZ
+  00658fa2 RELOCATION_MATCH CTCVillage::?GetNextGuardTypeAndIncrement@CTCVillage@@QAEJXZ
+  006aebf0 RELOCATION_MATCH CTCRegionFollower::?IsCreatureAllowedInRegionAt@CTCRegionFollower@@QBE_NABVCThingAICreature@@ABVC3DVector@@@Z
+  006e3780 RELOCATION_MATCH CTCTalk::?GetPhonemeAnim@CTCTalk@@ABEKABVCCharString@@@Z
+  00729410 RELOCATION_MATCH CTCCreatureExpression::?SetExpression@CTCCreatureExpression@@QAEXJM@Z
+  00746860 RELOCATION_MATCH CTCBed::?OnCreate@CTCBed@@UAEXXZ
+  0076c810 RELOCATION_MATCH CTCEnemy::?SetFaction@CTCEnemy@@QAEXABVCCharString@@@Z
+  00783380 RELOCATION_MATCH CTCBoastingCrowdControl::?SpawnCrowdMember@CTCBoastingCrowdControl@@QAE_NPAVCThing@@00@Z
+  008077b0 RELOCATION_MATCH CThingFilter_ViableProjectileAimingTarget::??RCThingFilter_ViableProjectileAimingTarget@@QBE_NPAVCThing@@@Z
+  008115a0 RELOCATION_MATCH NEntityEvents::CEventDied::?OnAdd@CEventDied@NEntityEvents@@UAEXABVCTCEntityEvents@@@Z
+  008b7350 RELOCATION_MATCH CCreatureAction_FodderPrimaryAttack::?Initialise@CCreatureAction_FodderPrimaryAttack@@UAEXXZ
+  00963640 RELOCATION_MATCH CAIStateGroup_VersusScorpionKing::?IsRunnable@CAIStateGroup_VersusScorpionKing@@MAE_NXZ
+addr       parity           behav  name
+005b36e9   WARN SHARED_HEADER_AVAILABLE CThing (engine/CThing.h)
+005b36e9   WARN SHARED_HEADER_AVAILABLE CManager (engine/CManager.h)
+005b36e9   WARN SHARED_HEADER_AVAILABLE CTBaseSingletonNoDefaultAlloc (engine/CTBaseSingletonNoDefaultAlloc.h)
+005b36e9   WARN SHARED_HEADER_AVAILABLE CPlayerGui (engine/CPlayerGui.h)
+005b36e9   WARN SHARED_HEADER_AVAILABLE CTCInventoryItem (engine/CTCInventoryItem.h)
+005b36e9   WARN SHARED_HEADER_AVAILABLE CTCInventoryClothing (engine/CTCInventoryClothing.h)
+005b36e9   WARN SHARED_HEADER_AVAILABLE CTCDHeroSuit (engine/CTCDHeroSuit.h)
+005b36e9   RELOCATION_MATCH PASS   OnCreate
+005b5be6   WARN SHARED_HEADER_AVAILABLE CTCBase (engine/CTCBase.h)
+005b5be6   WARN SHARED_HEADER_AVAILABLE CTCInventoryClothing (engine/CTCInventoryClothing.h)
+005b5be6   RELOCATION_MATCH PASS   OnItemHighlighted
+005d66ba   WARN SHARED_HEADER_AVAILABLE CThing (engine/CThing.h)
+005d66ba   WARN SHARED_HEADER_AVAILABLE CTCInventoryStats (engine/CTCInventoryStats.h)
+005d66ba   RELOCATION_MATCH PASS   SetCreatureAsKilled
+00659164   WARN SHARED_HEADER_AVAILABLE CThing (engine/CThing.h)
+00659164   WARN SHARED_HEADER_AVAILABLE CThingPlayerCreature (engine/CThingPlayerCreature.h)
+00659164   WARN SHARED_HEADER_AVAILABLE CPlayer (engine/CPlayer.h)
+00659164   WARN SHARED_HEADER_AVAILABLE CWorld (engine/CWorld.h)
+00659164   WARN SHARED_HEADER_AVAILABLE CGameTimeManager (engine/CGameTimeManager.h)
+00659164   WARN SHARED_HEADER_AVAILABLE CMainGameComponent (engine/CMainGameComponent.h)
+00659164   WARN SHARED_HEADER_AVAILABLE CTCBase (engine/CTCBase.h)
+00659164   WARN SHARED_HEADER_AVAILABLE CTCVillage (engine/CTCVillage.h)
+00659164   WARN SHARED_HEADER_AVAILABLE CTCInventoryStats (engine/CTCInventoryStats.h)
+00659164   RELOCATION_MATCH PASS   OnCreate
+006aeea0   WARN SHARED_HEADER_AVAILABLE CTCBase (engine/CTCBase.h)
+006aeea0   WARN SHARED_HEADER_AVAILABLE CTCWife (engine/CTCWife.h)
+006aeea0   WARN SHARED_HEADER_AVAILABLE CTCSummonableCreature (engine/CTCSummonableCreature.h)
+006aeea0   WARN SHARED_HEADER_AVAILABLE CTCFollowed (engine/CTCFollowed.h)
+006aeea0   WARN SHARED_HEADER_AVAILABLE CThing (engine/CThing.h)
+006aeea0   WARN SHARED_HEADER_AVAILABLE CThingCreatureBase (engine/CThingCreatureBase.h)
+006aeea0   WARN SHARED_HEADER_AVAILABLE CThingAICreature (engine/CThingAICreature.h)
+006aeea0   WARN SHARED_HEADER_AVAILABLE CTCRegionFollower (engine/CTCRegionFollower.h)
+006aeea0   RELOCATION_MATCH PASS   IsCreatureFollowingHeroAcrossRegions
+00707930   RELOCATION_MATCH PASS   UploadChangesToGraphics
+007294a0   WARN SHARED_HEADER_AVAILABLE CThing (engine/CThing.h)
+007294a0   WARN SHARED_HEADER_AVAILABLE CCamera (engine/CCamera.h)
+007294a0   WARN SHARED_HEADER_AVAILABLE CWorld (engine/CWorld.h)
+007294a0   WARN SHARED_HEADER_AVAILABLE CTCHeroStats (engine/CTCHeroStats.h)
+007294a0   WARN SHARED_HEADER_AVAILABLE CTCCreatureExpression (engine/CTCCreatureExpression.h)
+007294a0   RELOCATION_MATCH PASS   FrameUpdate
+00757b30   WARN SHARED_HEADER_AVAILABLE CWoundMorphs (engine/CWoundMorphs.h)
+00757b30   WARN SHARED_HEADER_AVAILABLE CThing (engine/CThing.h)
+00757b30   WARN SHARED_HEADER_AVAILABLE CWorld (engine/CWorld.h)
+00757b30   WARN SHARED_HEADER_AVAILABLE CTCBase (engine/CTCBase.h)
+00757b30   WARN SHARED_HEADER_AVAILABLE CTCWound (engine/CTCWound.h)
+00757b30   RELOCATION_MATCH PASS   AddWound
+0076c9a0   WARN SHARED_HEADER_AVAILABLE CFaction (engine/CFaction.h)
+0076c9a0   RELOCATION_MATCH PASS   OnSerialise
+007b7b60   RELOCATION_MATCH PASS   OnCreate
+00811190   WARN SHARED_HEADER_AVAILABLE CThing (engine/CThing.h)
+00811190   RELOCATION_MATCH PASS   CEventKilledCreature
+008648a0   WARN SHARED_HEADER_AVAILABLE CThing (engine/CThing.h)
+008648a0   WARN SHARED_HEADER_AVAILABLE CThingCreatureBase (engine/CThingCreatureBase.h)
+008648a0   WARN SHARED_HEADER_AVAILABLE CThingAICreature (engine/CThingAICreature.h)
+008648a0   WARN SHARED_HEADER_AVAILABLE CTCScriptedControl (engine/CTCScriptedControl.h)
+008648a0   WARN SHARED_HEADER_AVAILABLE CTCOpinionSource (engine/CTCOpinionSource.h)
+008648a0   WARN SHARED_HEADER_AVAILABLE CTCVillage (engine/CTCVillage.h)
+008648a0   WARN SHARED_HEADER_AVAILABLE CTCVillageMember (engine/CTCVillageMember.h)
+008648a0   WARN SHARED_HEADER_AVAILABLE CTCSummonableCreature (engine/CTCSummonableCreature.h)
+008648a0   WARN SHARED_HEADER_AVAILABLE CTCCreatureOpinionOfHero (engine/CTCCreatureOpinionOfHero.h)
+008648a0   RELOCATION_MATCH PASS   IsWillingToAttackTarget
+008ed1f0   RELOCATION_MATCH PASS   InsertItem
+
+WINS: 13
+  005b36e9 RELOCATION_MATCH CTCInventoryClothing::?OnCreate@CTCInventoryClothing@@UAEXXZ
+  005b5be6 RELOCATION_MATCH CTCInventoryClothing::?OnItemHighlighted@CTCInventoryClothing@@UAEXJ@Z
+  005d66ba RELOCATION_MATCH CTCInventoryStats::?SetCreatureAsKilled@CTCInventoryStats@@QAEXPAVCThing@@@Z
+  00659164 RELOCATION_MATCH CTCVillage::?OnCreate@CTCVillage@@UAEXXZ
+  006aeea0 RELOCATION_MATCH CTCRegionFollower::?IsCreatureFollowingHeroAcrossRegions@CTCRegionFollower@@QBE_NABVCThingAICreature@@@Z
+  00707930 RELOCATION_MATCH CTCHeroAttachableAppearanceModifiers::?UploadChangesToGraphics@CTCHeroAttachableAppearanceModifiers@@QAEXXZ
+  007294a0 RELOCATION_MATCH CTCCreatureExpression::?FrameUpdate@CTCCreatureExpression@@UAEXXZ
+  00757b30 RELOCATION_MATCH CTCWound::?AddWound@CTCWound@@QAEXW4EBodyLocation@@@Z
+  0076c9a0 RELOCATION_MATCH CTCEnemy::?OnSerialise@CTCEnemy@@MAEXAAVCPersistContext@@_N@Z
+  007b7b60 RELOCATION_MATCH CTCOverheadDisplay::?OnCreate@CTCOverheadDisplay@@UAEXXZ
+  00811190 RELOCATION_MATCH NEntityEvents::CEventKilledCreature::??0CEventKilledCreature@NEntityEvents@@QAE@ABVCThing@@0@Z
+  008648a0 RELOCATION_MATCH NCreatureAI::?IsWillingToAttackTarget@NCreatureAI@@YI_NPBVCThingAICreature@@PBVCThing@@@Z
+  008ed1f0 RELOCATION_MATCH CTCContainer::?InsertItem@CTCContainer@@QAEXJABVCCharString@@@Z
+addr       parity           behav  name
+005b3d7a   WARN SHARED_HEADER_AVAILABLE CThing (engine/CThing.h)
+005b3d7a   WARN SHARED_HEADER_AVAILABLE CTCHeroAttachableAppearanceModifiers (engine/CTCHeroAttachableAppearanceModifiers.h)
+005b3d7a   WARN SHARED_HEADER_AVAILABLE CTCBase (engine/CTCBase.h)
+005b3d7a   WARN SHARED_HEADER_AVAILABLE CTCInventoryClothing (engine/CTCInventoryClothing.h)
+005b3d7a   RELOCATION_MATCH PASS   SetThingAsWearingClothingSuit
+005cbc36   WARN SHARED_HEADER_AVAILABLE CTCWeapon (engine/CTCWeapon.h)
+005cbc36   WARN SHARED_HEADER_AVAILABLE CTCBase (engine/CTCBase.h)
+005cbc36   WARN SHARED_HEADER_AVAILABLE CTCInventoryWeapons (engine/CTCInventoryWeapons.h)
+005cbc36   RELOCATION_MATCH PASS   OnItemAdded
+005f4a86   WARN SHARED_HEADER_AVAILABLE CThing (engine/CThing.h)
+005f4a86   WARN SHARED_HEADER_AVAILABLE CManager (engine/CManager.h)
+005f4a86   WARN SHARED_HEADER_AVAILABLE CTBaseSingletonNoDefaultAlloc (engine/CTBaseSingletonNoDefaultAlloc.h)
+005f4a86   WARN SHARED_HEADER_AVAILABLE CPlayerGui (engine/CPlayerGui.h)
+005f4a86   WARN SHARED_HEADER_AVAILABLE CWorld (engine/CWorld.h)
+005f4a86   WARN SHARED_HEADER_AVAILABLE CTCBase (engine/CTCBase.h)
+005f4a86   WARN SHARED_HEADER_AVAILABLE CTCInventoryAbilities (engine/CTCInventoryAbilities.h)
+005f4a86   RELOCATION_MATCH PASS   OnCreate
+00665e90   WARN SHARED_HEADER_AVAILABLE CPlayer (engine/CPlayer.h)
+00665e90   WARN SHARED_HEADER_AVAILABLE CThing (engine/CThing.h)
+00665e90   WARN SHARED_HEADER_AVAILABLE CThingPlayerCreature (engine/CThingPlayerCreature.h)
+00665e90   WARN SHARED_HEADER_AVAILABLE CTCPerceiveThing (engine/CTCPerceiveThing.h)
+00665e90   WARN SHARED_HEADER_AVAILABLE CThingCreatureBase (engine/CThingCreatureBase.h)
+00665e90   WARN RELOC_NAME: ?IsThingPerceived@CTCPerceiveThing@@QBE_NXZ -> 00661600 labelled 'CTCPerceiveThing::CanSeeOrSmellPerceivedThing'
+00665e90   RELOCATION_MATCH PASS   IsPickPocketable
+006ddcd0   RELOCATION_MATCH PASS   PlaySoundW
+007079e0   RELOCATION_MATCH PASS   OnCreate
+007327f0   RELOCATION_MATCH PASS   OnCreate
+00757c90   WARN SHARED_HEADER_AVAILABLE CWoundMorphs (engine/CWoundMorphs.h)
+00757c90   WARN SHARED_HEADER_AVAILABLE CPersistContext (engine/CPersistContext.h)
+00757c90   WARN SHARED_HEADER_AVAILABLE CThing (engine/CThing.h)
+00757c90   WARN SHARED_HEADER_AVAILABLE CWorld (engine/CWorld.h)
+00757c90   WARN SHARED_HEADER_AVAILABLE CTCWound (engine/CTCWound.h)
+00757c90   RELOCATION_MATCH PASS   OnSerialise
+007744a0   WARN SHARED_HEADER_AVAILABLE CThing (engine/CThing.h)
+007744a0   WARN SHARED_HEADER_AVAILABLE CGameTimeManager (engine/CGameTimeManager.h)
+007744a0   WARN SHARED_HEADER_AVAILABLE CWorld (engine/CWorld.h)
+007744a0   RELOCATION_MATCH PASS   CTCShop
+007cbdc0   RELOCATION_MATCH PASS   GetGold
+00811470   WARN SHARED_HEADER_AVAILABLE CThing (engine/CThing.h)
+00811470   WARN SHARED_HEADER_AVAILABLE CTCHeroStats (engine/CTCHeroStats.h)
+00811470   WARN SHARED_HEADER_AVAILABLE CTCGhostSword (engine/CTCGhostSword.h)
+00811470   WARN SHARED_HEADER_AVAILABLE CTCEntityEvents (engine/CTCEntityEvents.h)
+00811470   RELOCATION_MATCH PASS   OnAdd
+00864b30   WARN SHARED_HEADER_AVAILABLE CThing (engine/CThing.h)
+00864b30   WARN SHARED_HEADER_AVAILABLE CThingCreatureBase (engine/CThingCreatureBase.h)
+00864b30   WARN SHARED_HEADER_AVAILABLE CThingAICreature (engine/CThingAICreature.h)
+00864b30   WARN SHARED_HEADER_AVAILABLE CTCScriptedControl (engine/CTCScriptedControl.h)
+00864b30   WARN SHARED_HEADER_AVAILABLE CTCOpinionSource (engine/CTCOpinionSource.h)
+00864b30   WARN SHARED_HEADER_AVAILABLE CTCCreatureOpinionOfHero (engine/CTCCreatureOpinionOfHero.h)
+00864b30   RELOCATION_MATCH PASS   IsOverridingFactionEnemyOnTarget
+00962c10   RELOCATION_MATCH PASS   IsRunnable
+
+WINS: 13
+  005b3d7a RELOCATION_MATCH CTCInventoryClothing::?SetThingAsWearingClothingSuit@CTCInventoryClothing@@AAEXAAVCThing@@J@Z
+  005cbc36 RELOCATION_MATCH CTCInventoryWeapons::?OnItemAdded@CTCInventoryWeapons@@MAEXJ_N0@Z
+  005f4a86 RELOCATION_MATCH CTCInventoryAbilities::?OnCreate@CTCInventoryAbilities@@UAEXXZ
+  00665e90 RELOCATION_MATCH CThingCreatureBase::?IsPickPocketable@CThingCreatureBase@@QBE_NXZ
+  006ddcd0 RELOCATION_MATCH CTCTrophy::?PlaySoundW@CTCTrophy@@AAEKABVCCharString@@@Z
+  007079e0 RELOCATION_MATCH CTCHeroAttachableAppearanceModifiers::?OnCreate@CTCHeroAttachableAppearanceModifiers@@UAEXXZ
+  007327f0 RELOCATION_MATCH CTCClock::?OnCreate@CTCClock@@UAEXXZ
+  00757c90 RELOCATION_MATCH CTCWound::?OnSerialise@CTCWound@@UAEXAAVCPersistContext@@_N@Z
+  007744a0 RELOCATION_MATCH CTCShop::??0CTCShop@@QAE@AAVCThing@@@Z
+  007cbdc0 RELOCATION_MATCH CTCGold::?GetGold@CTCGold@@QBEJXZ
+  00811470 RELOCATION_MATCH NEntityEvents::CEventKnockedOut::?OnAdd@CEventKnockedOut@NEntityEvents@@UAEXABVCTCEntityEvents@@@Z
+  00864b30 RELOCATION_MATCH NCreatureAI::?IsOverridingFactionEnemyOnTarget@NCreatureAI@@YI_NPBVCThingAICreature@@PBVCThing@@@Z
+  00962c10 RELOCATION_MATCH CAIStateGroup_VersusRockTroll::?IsRunnable@CAIStateGroup_VersusRockTroll@@MAE_NXZ

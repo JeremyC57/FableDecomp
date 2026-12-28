@@ -1,0 +1,14 @@
+# leaf ?GetNextGuardTypeAndIncrement@CTCVillage@@QAEJXZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	?Release@CDefBase@@QAEXXZ
+NOADDR	NOADDR	-	-	pickany	6	-	n	n	??0?$CDefPointer@$$CBVCVillagePeopleDef@@@@QAE@XZ
+NEQ	NEQ	0050f820	b,c	pickany	17	27	n	n	??1?$CDefPointer@$$CBVCVillagePeopleDef@@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??C?$CDefPointer@$$CBVCVillagePeopleDef@@@@QBEPAVCVillagePeopleDef@@XZ
+NOADDR	NOADDR	-	-	pickany	8	-	n	n	??B?$CDefPointer@$$CBVCVillagePeopleDef@@@@QBE_NXZ
+NEQ	NEQ	00512fe0	a,b	strong	27	182	y	y	??$GetSubDef@VCVillagePeopleDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCVillagePeopleDef@@@@@Z
+NOADDR	NOADDR	-	-	pickany	23	-	n	n	??0CThingDefPointer@@QAE@ABU0@@Z
+NOADDR	NOADDR	-	-	pickany	17	-	n	n	??1CThingDefPointer@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??CCThingDefPointer@@QBEPAVCDefClassBase@@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	?begin@?$CRetailVector@J@@QBEPAJXZ
+NOADDR	NOADDR	-	-	pickany	4	-	n	n	?end@?$CRetailVector@J@@QBEPAJXZ
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	?size@?$CRetailVector@J@@QBEIXZ
+NOADDR	NOADDR	-	-	pickany	15	-	n	n	??A?$CRetailVector@J@@QBEAAJI@Z

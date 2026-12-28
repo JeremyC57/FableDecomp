@@ -1,0 +1,13 @@
+??$?0VCDefClassBase@@@?$CDefPointer@$$CBVCDefClassBase@@@@QAE@ABV?$CDefPointer@VCDefClassBase@@@@@Z
+??0?$CDefPointer@$$CBVCCreatureDef@@@@QAE@W4ENullDef@@@Z
+??0?$CDefPointer@VCDefClassBase@@@@QAE@ABV0@@Z
+??1?$CDefPointer@$$CBVCDefClassBase@@@@QAE@XZ
+??C?$CDefPointer@VCDefClassBase@@@@QBEPAVCDefClassBase@@XZ
+?AddRef@CIVCountedPointeeBase@@QBEXXZ
+?Get@?$CDefPointer@$$CBVCCreatureDef@@@@QBEPBVCCreatureDef@@XZ
+?Get@?$CDefPointer@VCDefClassBase@@@@QBEPAVCDefClassBase@@XZ
+?GetPBaseDef@CThing@@QBE?AV?$CDefPointer@VCDefClassBase@@@@XZ
+?InternalGetObject@?$CDefPointer@$$CBVCDefClassBase@@@@QBEPAVCDefPointeeBase@@XZ
+?InternalGetObject@?$CDefPointer@VCDefClassBase@@@@QBEPAVCDefPointeeBase@@XZ
+?Release@?$CDefPointer@$$CBVCDefClassBase@@@@QAEXXZ
+?StatGetTypeName@CCreatureDef@@SI?AVCCharString@@XZ

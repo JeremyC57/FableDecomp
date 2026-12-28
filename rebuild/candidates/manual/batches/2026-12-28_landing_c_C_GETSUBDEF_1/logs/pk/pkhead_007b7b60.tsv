@@ -1,0 +1,11 @@
+# leaf ?OnCreate@CTCOverheadDisplay@@UAEXXZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	4	-	n	n	?AddRef@CIVCountedPointeeBase@@QBEXXZ
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	?Release@CIVCountedPointeeBase@@QBEXXZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??C?$CDefPointer@$$CBVCThingBaseDef@@@@QBEPBVCThingBaseDef@@XZ
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	??0?$CDefPointer@$$CBVCThingBaseDef@@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	27	-	n	n	?ReleaseData@?$CDefPointer@$$CBVCThingBaseDef@@@@QAEXXZ
+NOADDR	NOADDR	-	-	pickany	50	-	n	n	??4?$CDefPointer@$$CBVCThingBaseDef@@@@QAEAAV0@PBVCThingBaseDef@@@Z
+NOADDR	NOADDR	-	-	pickany	27	-	n	n	?ReleaseData@?$CDefPointer@$$CBVCDefClassBase@@@@QAEXXZ
+NOADDR	NOADDR	-	-	pickany	27	-	n	n	??1?$CDefPointer@$$CBVCThingBaseDef@@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	27	-	n	n	??1?$CDefPointer@$$CBVCDefClassBase@@@@QAE@XZ
+NEQ	NEQ	0042af3c	a,b,c	pickany	116	98	y	y	??$GetDef@VCThingBaseDef@@@CDefinitionManager@@QBE_NJPAV?$CDefPointer@$$CBVCThingBaseDef@@@@@Z

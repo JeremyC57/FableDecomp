@@ -1,0 +1,3 @@
+00811470.obj ??_7CBase@NHeroStatModifierEvent@@6B@ retail 0127232c slots 1 OK notes 0
+00811470.obj ??_7CKnockedThingUnconscious@NHeroStatModifierEvent@@6B@ retail 01272334 slots 1 OK notes 0
+GATE2 OK

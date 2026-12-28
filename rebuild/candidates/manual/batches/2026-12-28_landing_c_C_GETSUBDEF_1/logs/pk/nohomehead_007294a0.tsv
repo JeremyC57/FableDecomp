@@ -1,0 +1,11 @@
+??$GetTC@VCTCHeroStats@@@CThing@@QAEPAVCTCHeroStats@@J@Z
+??0?$CDefPointer@$$CBVCCreatureDef@@@@QAE@XZ
+??0C3DVector@@QAE@ABV0@@Z
+??C?$CDefPointer@$$CBVCCreatureDef@@@@QBEPAVCCreatureDef@@XZ
+?Dot@@YAMABVC3DVector@@0@Z
+?GetCamera@CWorld@@QAEPAVCCamera@@XZ
+?HasTC@CThing@@QBEKJ@Z
+?SetExpressionInline@CTCCreatureExpression@@QAEXJM@Z
+?begin@?$vector@U?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@V?$allocator@U?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@@2@@std@@QAEPAU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@2@XZ
+?empty@CExpressionStateList@@QBE_NXZ
+?end@?$vector@U?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@V?$allocator@U?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@@2@@std@@QAEPAU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@2@XZ

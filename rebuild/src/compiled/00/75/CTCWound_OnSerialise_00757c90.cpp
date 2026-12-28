@@ -5,9 +5,25 @@
 // Callees: CPersistContext::Transfer(const char*, long&, const long&) 0x00410BE0 / Transfer(const char*, unsigned long&,
 //   const unsigned long&) 0x004106F0; GFIntToCharString 0x0099F830 / operator+(const char*, const CCharString&) 0x0099F690
 //   (both `__fastcall`); CCharString::operator const char*() const 0x0099E4C0 / ~CCharString 0x0099EAE0;
-//   CDefClassBase::GetSubDef<CCreatureDef> 0x00485815 (same-TU stand-in, as the landed AddWound 0x00757B30);
+//   CDefClassBase::GetSubDef<CCreatureDef> 0x00485815 (the shared body of engine/CDefClassBase_GetSubDef.h, as in AddWound 0x00757B30);
 //   CWoundMorphs::GetPWoundWithIndex(long) const 0x00757930; malloc 0x00BFEA0E / free 0x00BFEA14 (STLport list node).
 // Layout: as the landed AddWound 0x00757B30; CPersistContext Mode +0x18.
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_CDEFSTRINGTABLE
+#define FABLE_RETAIL_DEF_CLASS_BASE
+#define FABLE_RETAIL_CDEFINITIONMANAGER
+#define FABLE_RETAIL_CRESOURCELIST
+#define FABLE_RETAIL_CCREATUREDEF_TRANSFER
+#define FABLE_RETAIL_CCREATUREDEF_RESPAWN_PASS24
+#define FABLE_RETAIL_CDEFPOINTER_CCREATUREDEF_SIZE_BODY
+#define FABLE_RETAIL_CDEFPOINTER_CDEFCLASSBASE_RELEASE_SIZE_BODY
+#include "fable_string.h"
+#include "stlport/fable_containers.h"
+#include "stlport/fable_map.h"
+#include "engine/CCreatureDef.h"
+#include "engine/CDefinitionManager.h"
+#define FABLE_RETAIL_CDEFCLASSBASE_GETSUBDEF_CCREATUREDEF_SIZE_BODY
+#include "engine/CDefClassBase_GetSubDef.h"
 #include "fable_compiler.h"
 extern "C" void* __cdecl malloc(unsigned int size);          // 0x00BFEA0E
 extern "C" void __cdecl free(void* block);                   // 0x00BFEA14
@@ -35,44 +51,6 @@ class CWoundMorphs { public:
 };
 #include "engine/CCountedPointer.h"
 
-static FABLE_FORCEINLINE bool DecRefToZero(long& count) { return --count == 0; }
-class CCreatureDef { public:
-    virtual void v00();
-    virtual void Destroy();                                  // slot 1
-    long RefCount;                                           // +0x04
-    unsigned char _pad08[0x28 - 0x08];
-    CCountedPointer<CWoundMorphs> PWoundMorphs;              // +0x28
-};
-// agentNF15: the pointee is held non-const whatever T is (engine/CDefPointer.h stores CDefPointeeBase*), so the
-//   CDefPointer<const T> out slots of the const def lookups keep the landed member code.
-template <class T> struct CDefNonConst { typedef T Type; };
-template <class T> struct CDefNonConst<const T> { typedef T Type; };
-template <class T> class CDefPointer { public:
-    typename CDefNonConst<T>::Type* Object;
-    CDefPointer() : Object(0) { }
-    ~CDefPointer() { if (Object) { if (DecRefToZero(Object->RefCount)) Object->Destroy(); } }
-    T* operator->() const { return Object; }
-    CDefPointer& operator=(const CDefPointer& other)
-    {
-        if (Object != other.Object) {
-            if (Object) {
-                if (--Object->RefCount == 0)
-                    Object->Destroy();
-                Object = 0;
-            }
-            Object = other.Object;
-            if (Object)
-                ++Object->RefCount;
-        }
-        return *this;
-    }
-};
-class CCharString { public:
-    void* PStringData;
-    CCharString(const char* text, long length = -1);         // 0x0099EBF0
-    ~CCharString();                                          // 0x0099EAE0
-    operator const char*() const;                            // 0x0099E4C0
-};
 CCharString __fastcall GFIntToCharString(long value);       // 0x0099F830
 CCharString __fastcall operator+(const char* left, const CCharString& right);   // 0x0099F690
 class CPersistContext { public:
@@ -82,37 +60,6 @@ class CPersistContext { public:
     template <class T> void Transfer(const char* name, T& value, const T& defaultValue);   // CPersistContext::Transfer<T> (member template, PDB)
     //   instances here: long 0x00410BE0; unsigned long 0x004106F0
 };
-class CDefinitionManager { public:
-    CDefPointer<const CCreatureDef> GetPDefFromGlobalIndex(long index);   // 0x009ADA10 (hidden result pointer)
-};
-class CDefClassBase { public:
-    virtual void v00(); virtual void v04(); virtual void v08(); virtual void v0c(); virtual void v10();
-    virtual void v14(); virtual void v18(); virtual void v1c(); virtual void v20(); virtual void v24();
-    virtual void v28(); virtual void v2c(); virtual void v30(); virtual void v34();
-    virtual long* GetSubDefIndex(const CCharString& name);  // slot 14 (+0x38)
-    unsigned char _pad04[0x1c - 4];
-    CDefinitionManager* m_pManager;                          // +0x1c
-    template <class T> bool GetSubDef(CDefPointer<const T>* out) const;   // 0x00485815 GetSubDef<CCreatureDef> (Ego_r.pdb member template)
-};
-#pragma auto_inline(off)
-// Same-TU stand-in for GetSubDef 0x00485815 (the landed PickUpGoods 0x00848730 model): VC7.1 then knows the def
-// pointer's address does not escape, so the null test before the release folds and the zero store sinks like retail's.
-template <> bool CDefClassBase::GetSubDef<CCreatureDef>(CDefPointer<const CCreatureDef>* out) const
-{
-    CDefClassBase* self = const_cast<CDefClassBase*>(this);
-    long* pIndex;
-    {
-        CCharString name("CCreatureDef");
-        pIndex = self->GetSubDefIndex(name);
-    }
-    if (pIndex) {
-        CDefPointer<const CCreatureDef> result = self->m_pManager->GetPDefFromGlobalIndex(*pIndex);
-        *out = result;
-        return true;
-    }
-    return false;
-}
-#pragma auto_inline(on)
 class CThing { public:
     unsigned char  _pad00[0x70];
     CDefClassBase* m_pDef;                                   // +0x70
@@ -174,7 +121,7 @@ template <class T> struct CRetailList {                      // STLport list (4 
 };
 
 template <class T>
-FABLE_FORCEINLINE void SaveValue(CPersistContext& context, const char* name, T& value, const T& defaultValue)
+void SaveValue(CPersistContext& context, const char* name, T& value, const T& defaultValue)
 {
     context.Transfer(name, value, defaultValue);
 }

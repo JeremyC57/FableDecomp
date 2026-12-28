@@ -11,13 +11,14 @@
 //   CDefStringTable / SymbolMap / CASoundBank / CMainGameComponent / CVectorMap / CThingCreatureBase models and their same-TU stand-in
 //   bodies) is gone: the def lookup is the header's GETSUBDEF_BODY template, the string and the sample bank are the real classes.
 //   0x013B86A0 now binds ?PMainGameComponent@CMainGameComponent@@1PAV1@A (nf47:land1011fv).
+#define FABLE_RETAIL_CDEFPOINTER_CCREATUREDEF_SIZE_BODY
+#define FABLE_RETAIL_CDEFPOINTER_CDEFCLASSBASE_RELEASE_SIZE_BODY
 #define FABLE_RETAIL_DEF_CLASS_BASE
 #define FABLE_RETAIL_CCHARSTRING
 #define FABLE_RETAIL_CCLASS
 #define FABLE_RETAIL_CDEFSTRINGTABLE
 #define FABLE_RETAIL_CDEFINITIONMANAGER
 #define FABLE_RETAIL_CRESOURCELIST
-#define FABLE_RETAIL_CDEFCLASSBASE_GETSUBDEF_BODY
 #define FABLE_RETAIL_CTCBASE
 #define FABLE_RETAIL_CTHING
 #define FABLE_RETAIL_CTHING_GETTC_EXPANDED
@@ -49,6 +50,8 @@
 #include "engine/CDefinitionManager.h"
 #include "engine/CThingBaseDef.h"
 #include "engine/CCreatureDef.h"
+#define FABLE_RETAIL_CDEFCLASSBASE_GETSUBDEF_CCREATUREDEF_SIZE_BODY
+#include "engine/CDefClassBase_GetSubDef.h"
 #include "engine/CThingCreatureBase.h"
 #include "engine/CTCSoundPlayer.h"
 #include "engine/CSoundInit.h"

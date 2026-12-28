@@ -10,11 +10,12 @@
 //   `dec [ecx+4] ; jne` and shares the key / out-pointer frame word.
 // Header note: CCreatureDef.h under FABLE_RETAIL_CCREATUREDEF_TRANSFER needs FABLE_RETAIL_CDEFSTRINGTABLE, or VC7.1 spins forever
 //   (bisected). RESPAWN_PASS24 carries StatGetTypeName.
+#define FABLE_RETAIL_CDEFPOINTER_CCREATUREDEF_SIZE_BODY
+#define FABLE_RETAIL_CDEFPOINTER_CDEFCLASSBASE_RELEASE_SIZE_BODY
 #define FABLE_RETAIL_CCHARSTRING
 #define FABLE_RETAIL_DEF_CLASS_BASE
 #define FABLE_RETAIL_CDEFINITIONMANAGER
 #define FABLE_RETAIL_CRESOURCELIST
-#define FABLE_RETAIL_CDEFCLASSBASE_GETSUBDEF_NOINLINE
 #define FABLE_RETAIL_CTCBASE
 #define FABLE_RETAIL_CTHING
 #define FABLE_RETAIL_CTHINGPHYSICAL
@@ -31,6 +32,7 @@
 #include "engine/CThingCreatureDef.h"
 #include "engine/CCreatureDef.h"
 #include "engine/CHeroAbilityStatWeight.h"
+#define FABLE_RETAIL_CDEFCLASSBASE_GETSUBDEF_CCREATUREDEF_SIZE_BODY
 #include "engine/CDefClassBase_GetSubDef.h"
 #include "engine/CTCHeroExperience.h"
 

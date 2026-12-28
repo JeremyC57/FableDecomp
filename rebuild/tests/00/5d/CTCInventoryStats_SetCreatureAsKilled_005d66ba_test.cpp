@@ -1,151 +1,61 @@
-// Behaviour test for 005d66ba: src/005d66ba.cpp copied verbatim (the function body and its same-TU stand-ins), the remaining
-// declared callees stubbed below so calls and arguments are observable. CTCInventoryStats::SetCreatureAsKilled(CThing* creature)
-#include "fable_compiler.h"
-#include <cstdio>
-#include <cstring>
-static int fails = 0;
-#define CHECK(c) do { if (!(c)) { ++fails; printf("FAIL %d: %s\n", __LINE__, #c); } } while (0)
-// ---- source (verbatim) ----
-// CTCInventoryStats::SetCreatureAsKilled(CThing* creature) -- counts a kill of the creature's kind in the stats screen's kill table (first kill inserts 1)
-// Retail: Fable.exe (TLC, VC7.1) function @ 0x005D66BA, length 140 bytes. Frame-pointer size TU: optimize("y",off) + ("s",on).
-// Ego_r.pdb: ?SetCreatureAsKilled@CTCInventoryStats@@QAEXPAVCThing@@@Z.
-// Callees: CGameDefinitionManager::Get() @ 0x0044C6B0 (`__fastcall`, reads 0x013B879C), CDefinitionManager::GetDef<CDefClassBase>
-// (long, CDefPointer*) @ 0x0042AF3C (manifest names a propagated instantiation), CDefClassBase::GetSubDef<T>(CDefPointer*)
-// @ 0x00485815, the kill table's find @ 0x005D83B3 (manifest "CMemoryAllocatorVariableSize_FindNode", propagated) and
-// operator[] @ 0x005D8933, the defs' slot 1 on release.
-// Shape: the thing's def is a zeroed CDefPointer local ([ebp-4]); the sub-def pointer is a second zeroed local that VC homes in
-// the dead `creature` slot ([ebp+8]); both release through a null-tested dtor. The find result is compared with the header
-// word directly; the hit increments the node's value (+0x14).
-// Layout: CThing def index (unsigned short) +0x8C; retail CTCInventoryStats kill table (STLport map<long,long>, header word
-// first) at +0x134; the creature sub-def's kill-category key at +0xAC (retail offsets).
-#pragma optimize("y", off)
-#pragma optimize("s", on)
-static FABLE_FORCEINLINE bool DecRefToZero(long& count) { return --count == 0; }
-class CDefPointeeBase { public:
-    virtual void v00();
-    virtual void Destroy();                     // slot 1
-    long m_refCount;                            // +0x04
-};
-template <class T> struct CSubDefPointer {    // the GetSubDef out pointer, released by hand
-    T* Object;
-};
-template <class T> class CDefPointer { public:
-    T* Object;
-    FABLE_FORCEINLINE CDefPointer() : Object(0) {}
-    FABLE_FORCEINLINE ~CDefPointer() { if (Object) { if (DecRefToZero(Object->m_refCount)) Object->Destroy(); } }
-    T* operator->() const { return Object; }
-};
-struct CCreatureKillDef : CDefPointeeBase {
-    unsigned char _pad08[0xac - 0x08];
-    long KillCategory;                          // +0xac
-};
-class CDefClassBase : public CDefPointeeBase { public:
-    bool GetSubDef(CSubDefPointer<CCreatureKillDef>* out);   // 0x00485815
-};
-void* FindDef_CDefClassBase_GetSubDef_1();   // stand-in callee of the stand-in body below
-// Stand-in body (the real one is out of line in retail): it writes the out slot only inline, so VC7.1 knows the def
-// pointer's address does not escape the call (the landed 0x00848730 idiom).
-#pragma auto_inline(off)
-__declspec(noinline) bool CDefClassBase::GetSubDef(CSubDefPointer<CCreatureKillDef>* out)
+// Behaviour test for 0x005D66BA: CTCInventoryStats::SetCreatureAsKilled(creature) -- counts a killed creature under its creature group
+// The group is in the table or not; other holders of the two definitions or none.
+#include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
+static int g_fails;
+#define CHECK(c) do { if (!(c)) { ++g_fails; printf("line %d: %s\n", __LINE__, #c); } } while (0)
+static char g_log[2048]; static void Log(const char* what) { strcat(g_log, what); strcat(g_log, " "); }
+#define EXPECT(s) do { if (strcmp(g_log, s)) { ++g_fails; printf("line %d: ran      %s\n   expected %s\n", __LINE__, g_log, s); } g_log[0] = 0; } while (0)
+template<class T> static T& At(void* object, int offset) { return *(T*)((char*)object + offset); }
+extern "C" void __cdecl Unused() { printf("unexpected call\n"); exit(1); }                                  // what only other functions of the file use
+#pragma comment(linker, "/alternatename:??$_M_find@K@?$_Rb_tree@KU?$pair@$$CBKJ@std@@U?$_Select1st@U?$pair@$$CBKJ@std@@@2@U?$less@K@2@V?$allocator@U?$pair@$$CBKJ@std@@@2@@std@@ABEPAU?$_Rb_tree_node@U?$pair@$$CBKJ@std@@@1@ABK@Z=_Unused")
+#pragma comment(linker, "/alternatename:??A?$map@KJU?$less@K@std@@V?$allocator@U?$pair@$$CBKJ@std@@@2@@std@@QAEAAJABK@Z=_Unused")
+static void* g_baseTable[32]; static void* g_defTable[8]; static void* g_manager[2]; static long g_info[2][2] = { { 0x1234, -1 }, { 0x1235, -1 } };
+static char g_base[2][0x40], g_def[2][0x120]; static bool g_has[2]; static int g_strings, g_looked;
+struct Text { const char* Chars; unsigned long Length; };
+extern "C" void* __fastcall MakeString(Text** self, void*, const char* text, long length) { CHECK(length == -1); Text* t = new Text; t->Chars = text; t->Length = strlen(text); *self = t; ++g_strings; return self; }
+extern "C" void __fastcall FreeString(Text** self) { CHECK(*self != 0); delete *self; *self = 0; --g_strings; }
+static void* __fastcall GetInfo(void* base, void*, Text** name) { int k = base == g_base[1]; CHECK(base == g_base[k] && !strcmp((*name)->Chars, "CCreatureDef")); ++g_looked; return g_has[k] ? g_info[k] : 0; }
+extern "C" void** __fastcall GetDefinition(void* manager, void*, void** result, long index) { int k = index - 0x1234; CHECK(manager == g_manager && (k == 0 || k == 1)); *result = g_def[k]; ++At<long>(g_def[k], 4); return result; }
+static void __fastcall DeleteDefinition(void* d) { Log(d == g_def[0] ? "def-gone" : d == g_def[1] ? "def2-gone" : "base-gone"); }
+static void __fastcall Wrong(void*) { ++g_fails; printf("unexpected virtual call\n"); exit(1); }
+static void SetLookup(bool has, long count)            // count: what others hold of the creature's definition; 0 = the row's own handle is the last
 {
-    void* def = FindDef_CDefClassBase_GetSubDef_1();
-    if (!def)
-        return false;
-    *(void**)out = def;
-    return true;
+    int i; for (i = 0; i < 32; ++i) g_baseTable[i] = (void*)Wrong; for (i = 0; i < 8; ++i) g_defTable[i] = (void*)Wrong;
+    g_baseTable[1] = g_defTable[1] = (void*)DeleteDefinition; g_baseTable[14] = (void*)GetInfo; memset(g_base, 0, sizeof g_base); memset(g_def, 0, sizeof g_def); g_looked = 0;
+    for (i = 0; i < 2; ++i) { At<void*>(g_base[i], 0) = g_baseTable; At<long>(g_base[i], 4) = 3; At<void*>(g_base[i], 0x1C) = g_manager; At<void*>(g_def[i], 0) = g_defTable; At<long>(g_def[i], 4) = count; g_has[i] = has; }
 }
-#pragma auto_inline(on)
-class CDefinitionManager { public:
-    bool GetDef(long globalIndex, CDefPointer<CDefClassBase>* out);   // 0x0042AF3C
-};
-void* FindDef_CDefinitionManager_GetDef_0();   // stand-in callee of the stand-in body below
-// Stand-in body (the real one is out of line in retail): it writes the out slot only inline, so VC7.1 knows the def
-// pointer's address does not escape the call (the landed 0x00848730 idiom).
-#pragma auto_inline(off)
-__declspec(noinline) bool CDefinitionManager::GetDef(long globalIndex, CDefPointer<CDefClassBase>* out)
-{
-    void* def = FindDef_CDefinitionManager_GetDef_0();
-    if (!def)
-        return false;
-    *(void**)out = def;
-    return true;
+#define LOOKED(times, count) CHECK(g_looked == (times) && g_strings == 0 && At<long>(g_def[0], 4) == (count) && At<long>(g_base[0], 4) == 3 && At<long>(g_base[1], 4) == 3)
+#pragma comment(linker, "/alternatename:??0CCharString@@QAE@PBDJ@Z=@MakeString@16")
+#pragma comment(linker, "/alternatename:??1CCharString@@QAE@XZ=@FreeString@4")
+#pragma comment(linker, "/alternatename:?GetPDefFromGlobalIndex@CDefinitionManager@@IAE?AV?$CDefPointer@VCDefClassBase@@@@J@Z=@GetDefinition@16")
+
+extern "C" void __fastcall Function(void* self, void* edx, void* creature);
+#pragma comment(linker, "/alternatename:@Function@12=?SetCreatureAsKilled@CTCInventoryStats@@QAEXPAVCThing@@@Z")
+static long g_number; static const bool g_noBase = false; static char g_self[0x150], g_thing[0xC0], g_header[0x20], g_node[0x20]; static bool g_found; static long g_value;
+extern "C" void** __fastcall GetConstDefinition(void* manager, void*, void** result, long index) { CHECK(manager == g_manager && index == g_number); *result = g_noBase ? 0 : g_base[0]; if (!g_noBase) ++At<long>(g_base[0], 4); return result; }
+#pragma comment(linker, "/alternatename:?GetPDefFromGlobalIndex@CDefinitionManager@@QBE?AV?$CDefPointer@$$CBVCDefClassBase@@@@J@Z=@GetConstDefinition@16")
+
+extern "C" void* __fastcall GetManager() { return g_manager; }
+#pragma comment(linker, "/alternatename:?Get@CGameDefinitionManager@@SIAAV1@XZ=@GetManager@0")
+
+extern "C" void* __fastcall FindGroup(void* tree, void*, const unsigned long* key) { CHECK(tree == g_self + 0x134 && *key == At<unsigned long>(g_def[0], 0xAC)); Log("find"); return g_found ? g_node : g_header; }
+extern "C" long* __fastcall AtGroup(void* map, void*, const unsigned long* key) { CHECK(map == g_self + 0x134 && *key == At<unsigned long>(g_def[0], 0xAC)); Log("insert"); g_value = 0; return &g_value; }
+namespace std {
+template<class A, class B> struct pair; template<class P> struct _Select1st; template<class T> struct less; template<class T> class allocator; template<class V> struct _Rb_tree_node;
+template<class K, class V, class S, class C, class A> class _Rb_tree { template<class T> _Rb_tree_node<V>* _M_find(const T&) const; };
+template<class K, class V, class C, class A> class map { public: V& operator[](const K&); };
+typedef pair<const unsigned long, long> Item; typedef _Rb_tree<unsigned long, Item, _Select1st<Item>, less<unsigned long>, allocator<Item> > Tree;
+template<> template<> _Rb_tree_node<Item>* Tree::_M_find<unsigned long>(const unsigned long& key) const { return (_Rb_tree_node<Item>*)FindGroup((void*)this, 0, &key); }
+template<> long& map<unsigned long, long, less<unsigned long>, allocator<Item> >::operator[](const unsigned long& key) { return *AtGroup(this, 0, &key); }
 }
-#pragma auto_inline(on)
-class CGameDefinitionManager : public CDefinitionManager { public:
-    static CGameDefinitionManager& __fastcall Get();   // 0x0044C6B0
-};
-class CThing { public:
-    unsigned char  _pad00[0x8c];
-    unsigned short DefIndex;                    // +0x8c
-};
-struct CKillMapNode {
-    long  Colour;
-    void* Parent;
-    void* Left;
-    void* Right;
-    long  Key;                                  // +0x10
-    long  Count;                                // +0x14
-};
-struct CKillMap {                               // STLport map<long,long>
-    CKillMapNode* Header;                       // +0x00
-    long          NodeCount;
-    CKillMapNode* find(const long& key);        // 0x005D83B3
-    long& operator[](const long& key);          // 0x005D8933
-};
-
-class CTCInventoryStats { public:
-    unsigned char _pad00[0x134];
-    CKillMap KilledCreatures;                   // +0x134
-    void SetCreatureAsKilled(CThing* creature);
-};
-
-void CTCInventoryStats::SetCreatureAsKilled(CThing* creature)
-{
-    CDefPointer<CDefClassBase> def;
-    CGameDefinitionManager::Get().GetDef(creature->DefIndex, &def);
-    CSubDefPointer<CCreatureKillDef> killDef;
-    killDef.Object = 0;
-    def->GetSubDef(&killDef);
-    CCreatureKillDef* creatureDef = killDef.Object;
-    const long& category = creatureDef->KillCategory;
-    CKillMapNode* node = KilledCreatures.find(category);
-    if (node == KilledCreatures.Header)
-        KilledCreatures[category] = 1;
-    else
-        ++node->Count;
-    if (creatureDef && DecRefToZero(creatureDef->m_refCount))
-        creatureDef->Destroy();
-}
-
-// ---- stubs and driver ----
-static void* g_def = 0; static void* g_sub = 0; static int g_destroyed = 0;
-static CDefPointeeBase* g_lastDestroyed = 0;
-void* FindDef_CDefClassBase_GetSubDef_1() { return g_sub; }
-void* FindDef_CDefinitionManager_GetDef_0() { return g_def; }
-void CDefPointeeBase::v00() {}
-void CDefPointeeBase::Destroy() { ++g_destroyed; g_lastDestroyed = this; }
-static CGameDefinitionManager g_mgr;
-CGameDefinitionManager& __fastcall CGameDefinitionManager::Get() { return g_mgr; }
-static CKillMapNode g_header; static CKillMapNode g_node; static long g_findKey = -1; static bool g_present = false;
-static long g_indexed = -1; static long g_slot = 0;
-CKillMapNode* CKillMap::find(const long& key) { g_findKey = key; return g_present ? &g_node : Header; }
-long& CKillMap::operator[](const long& key) { g_indexed = key; return g_slot; }
 int main()
 {
-    CDefClassBase def; def.m_refCount = 2;
-    CCreatureKillDef kill; kill.m_refCount = 2; kill.KillCategory = 7;
-    g_def = &def; g_sub = &kill;
-    CThing creature; memset(&creature, 0, sizeof(creature)); creature.DefIndex = 0x55;
-    CTCInventoryStats stats; memset(&stats, 0, sizeof(stats)); stats.KilledCreatures.Header = &g_header;
-    // a category not yet in the map is added with count 1
-    g_present = false; stats.SetCreatureAsKilled(&creature);
-    CHECK(g_findKey == 7); CHECK(g_indexed == 7); CHECK(g_slot == 1);
-    CHECK(kill.m_refCount == 1); CHECK(def.m_refCount == 1); CHECK(g_destroyed == 0);
-    // an existing category is counted up
-    g_present = true; g_node.Count = 4; g_indexed = -1; kill.KillCategory = 9;
-    stats.SetCreatureAsKilled(&creature);
-    CHECK(g_findKey == 9); CHECK(g_indexed == -1); CHECK(g_node.Count == 5);
-    CHECK(kill.m_refCount == 0); CHECK(def.m_refCount == 0); CHECK(g_destroyed == 2);
-    if (fails == 0) printf("005d66ba_TEST PASS\n"); else printf("005d66ba_TEST FAIL\n");
-    return fails;
+    for (int k = 0; k < 8; ++k) {
+        int count = k & 1; g_found = (k & 2) != 0; bool lastBase = (k & 4) != 0; SetLookup(true, count); if (lastBase) At<long>(g_base[0], 4) = 0; g_number = 0x4321 + k; At<unsigned short>(g_thing, 0x8C) = (unsigned short)g_number; At<unsigned long>(g_def[0], 0xAC) = 0x80000; At<long>(g_thing, 4) = At<long>(g_self, 4) = 7; At<void*>(g_self, 0x134) = g_header; At<long>(g_node, 0x14) = 41; At<long>(g_header, 0x14) = 5; g_value = -1;
+        char want[100]; sprintf(want, "find %s%s%s", g_found ? "" : "insert ", count ? "" : "def-gone ", lastBase ? "base-gone " : ""); Function(g_self, 0, g_thing); EXPECT(want); CHECK(At<long>(g_node, 0x14) == (g_found ? 42 : 41) && g_value == (g_found ? -1 : 1) && At<long>(g_header, 0x14) == 5 && At<long>(g_thing, 4) == 7 && At<long>(g_self, 4) == 7); if (lastBase) At<long>(g_base[0], 4) += 3; LOOKED(1, count);
+    }
+    printf(g_fails ? "005d66ba_TEST FAIL\n" : "005d66ba_TEST PASS\n");
+    return g_fails ? 1 : 0;
 }

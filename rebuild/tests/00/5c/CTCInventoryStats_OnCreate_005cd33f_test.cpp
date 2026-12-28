@@ -1,255 +1,70 @@
-// Behaviour test for 005cd33f: src/005cd33f.cpp copied verbatim (including its real GetSubDef body); the GUI manager, the
-// definition manager, the sub-def lookup, the bitset test, LowerBound, SetPDef and the base OnCreate are stubbed.
-#include "fable_compiler.h"
-#include <cstdio>
-#include <cstring>
-static int fails = 0;
-#define CHECK(c) do { if (!(c)) { ++fails; printf("FAIL %d: %s\n", __LINE__, #c); } } while (0)
-// ---- source (verbatim) ----
-// CTCInventoryStats::OnCreate() -- register the stats screen with the hero-information screen manager, point the inventory at the owner's CCreatureDef StatsScreenInventory def, run the base OnCreate and cache the owner's hero-experience (TC 0x68) and hero-stats (TC 4) components
-// Grade: RELOCATION_MATCH -- the real GetSubDef body (size 246 -> 244) plus the GetInterface entry pick written as the
-// ternary `((it == map->last || typeId < it->type) ? map->last : it)->component` (retry 10b20 lever): the two reads of
-// map->last outweigh `this` in the esi/edi tie, giving retail this=edi (edi pushed at entry) and thingDef/owner=esi.
-// Leaf: OnCreate
-// Retail: Fable.exe (TLC, VC7.1) function @ 0x005CD33F, length 244 bytes, plain `ret`. Frame-pointer size TU: optimize("y",off) +
-// ("s",on).
-// Callees: CPlayerGui::GetPHeroInfoScreensManager() const @ 0x00437CD0 on g_pPlayerGui (0x013B8790), NHeroInformationScreens::
-// CManager::RegisterScreen(const CBase*) @ 0x0066EB11, CDefClassBase::GetSubDef<CCreatureDef>(CDefPointer<const CCreatureDef>*)
-// @ 0x00485815, CTCInventoryBase::SetPDef(long) @ 0x005BDB4D, CTCInventoryBase::OnCreate() @ 0x005C0121, std::bitset::test
-// @ 0x00410DE0 on the owner's UsingComponents (+0x20), the const component-map LowerBound @ 0x004365B0, the defs' slot 1 on
-// release.
-// Shape: the landed CTCInventoryExperience::OnCreate (0x0057713F) / CTCInventoryTrade::OnCreate (0x0059C8F2) def dance (the
-// null-safe conversion to the CBase secondary base, the owner def add-ref'd and released by hand around GetSubDef, the sub-def
-// released without a null test at the end); each component is the landed GetInterface bitset-test + const LowerBound shape
-// with the owner re-read, the size-optimised `push 68h ; pop ebx` constant serving the test and the key.
-// Layout: CThing PDef +0x70; CCreatureDef StatsScreenInventory retail +0x90 (PDB +0xA0); retail CTCInventoryBase 0x130 bytes
-// with CBase at +0x130; CTCInventoryStats CreaturesKilled +0x134 (12-byte map), pMannequin +0x140, UseMannequin +0x144,
-// lastCategoryIdx +0x148, pTCHeroExperience +0x14c, pTCHeroStats +0x150 (PDB minus 0x18).
-#pragma optimize("y", off)
-#pragma optimize("s", on)
-FABLE_FORCEINLINE bool DecRefToZero(long& count) { return --count == 0; }
-class CDefPointeeBase { public:
-    virtual void v00();
-    virtual void Destroy();                     // slot 1
-    long m_refCount;                            // +0x04
-    void Release() { if (DecRefToZero(m_refCount)) Destroy(); }
-};
-template <class T> class CDefPointer { public:
-    T* Object;
-    T* operator->() const { return Object; }
-};
-class CCreatureDef : public CDefPointeeBase { public:
-    unsigned char _pad08[0x90 - 0x08];
-    long StatsScreenInventory;                  // +0x90 (PDB +0xA0)
-};
-class CCharString { public:
-    void* PStringData;
-    CCharString(const char* text, long length = -1);    // 0x0099EBF0
-    ~CCharString();                                     // 0x0099EAE0
-};
-struct CDefSubRef { long DefIndex; };
-class CDefinitionManager { public:
-    CDefPointer<CDefPointeeBase> GetDef(long index);    // 0x009ADA10 (hidden result)
-};
-class CDefClassBase : public CDefPointeeBase { public:
-    virtual void v02(); virtual void v03(); virtual void v04(); virtual void v05(); virtual void v06(); virtual void v07();
-    virtual void v08(); virtual void v09(); virtual void v10(); virtual void v11(); virtual void v12(); virtual void v13();
-    virtual const CDefSubRef* FindSubDef(const CCharString& typeName);   // slot 14 (+0x38)
-    unsigned char _pad08[0x1c - 0x08];
-    CDefinitionManager* DefManager;                     // +0x1c
-    bool GetSubDef(CDefPointer<CCreatureDef>* out);     // 0x00485815
-};
-// 0x00485815 CDefClassBase::GetSubDef<CCreatureDef>, the retail body: look the sub def up by its class name, fetch it from
-// the definition manager and assign it into *out (addref/release); only *out is written, so the caller's def word does
-// not escape the call.
-#pragma auto_inline(off)
-__declspec(noinline) bool CDefClassBase::GetSubDef(CDefPointer<CCreatureDef>* out)
+// Behaviour test for 0x005CD33F: CTCInventoryStats::OnCreate() -- the screen, the inventory definition, then the hero experience and hero stats of the owner
+// The owner has both, one or none of the two components, with neighbours around them; what is missing leaves the member as it was.
+#include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
+static int g_fails;
+#define CHECK(c) do { if (!(c)) { ++g_fails; printf("line %d: %s\n", __LINE__, #c); } } while (0)
+static char g_log[2048]; static void Log(const char* what) { strcat(g_log, what); strcat(g_log, " "); }
+#define EXPECT(s) do { if (strcmp(g_log, s)) { ++g_fails; printf("line %d: ran      %s\n   expected %s\n", __LINE__, g_log, s); } g_log[0] = 0; } while (0)
+template<class T> static T& At(void* object, int offset) { return *(T*)((char*)object + offset); }
+static void* g_baseTable[32]; static void* g_defTable[8]; static void* g_manager[2]; static long g_info[2][2] = { { 0x1234, -1 }, { 0x1235, -1 } };
+static char g_base[2][0x40], g_def[2][0x120]; static bool g_has[2]; static int g_strings, g_looked;
+struct Text { const char* Chars; unsigned long Length; };
+extern "C" void* __fastcall MakeString(Text** self, void*, const char* text, long length) { CHECK(length == -1); Text* t = new Text; t->Chars = text; t->Length = strlen(text); *self = t; ++g_strings; return self; }
+extern "C" void __fastcall FreeString(Text** self) { CHECK(*self != 0); delete *self; *self = 0; --g_strings; }
+static void* __fastcall GetInfo(void* base, void*, Text** name) { int k = base == g_base[1]; CHECK(base == g_base[k] && !strcmp((*name)->Chars, "CCreatureDef")); ++g_looked; return g_has[k] ? g_info[k] : 0; }
+extern "C" void** __fastcall GetDefinition(void* manager, void*, void** result, long index) { int k = index - 0x1234; CHECK(manager == g_manager && (k == 0 || k == 1)); *result = g_def[k]; ++At<long>(g_def[k], 4); return result; }
+static void __fastcall DeleteDefinition(void* d) { Log(d == g_def[0] ? "def-gone" : d == g_def[1] ? "def2-gone" : "base-gone"); }
+static void __fastcall Wrong(void*) { ++g_fails; printf("unexpected virtual call\n"); exit(1); }
+static void SetLookup(bool has, long count)            // count: what others hold of the creature's definition; 0 = the row's own handle is the last
 {
-    const CDefSubRef* sub = FindSubDef(CCharString("CCreatureDef"));
-    if (!sub)
-        return false;
-    CCreatureDef* def;
-    {
-        CDefPointer<CDefPointeeBase> fetched = DefManager->GetDef(sub->DefIndex);
-        def = (CCreatureDef*)fetched.Object;
-        if (def)
-            ++def->m_refCount;
-        if (fetched.Object) {
-            fetched.Object->Release();
-            fetched.Object = 0;
-        }
-    }
-    if (out->Object != def) {
-        if (out->Object) {
-            out->Object->Release();
-            out->Object = 0;
-        }
-        out->Object = def;
-        if (def)
-            ++def->m_refCount;
-    }
-    if (def)
-        def->Release();
-    return true;
+    int i; for (i = 0; i < 32; ++i) g_baseTable[i] = (void*)Wrong; for (i = 0; i < 8; ++i) g_defTable[i] = (void*)Wrong;
+    g_baseTable[1] = g_defTable[1] = (void*)DeleteDefinition; g_baseTable[14] = (void*)GetInfo; memset(g_base, 0, sizeof g_base); memset(g_def, 0, sizeof g_def); g_looked = 0;
+    for (i = 0; i < 2; ++i) { At<void*>(g_base[i], 0) = g_baseTable; At<long>(g_base[i], 4) = 3; At<void*>(g_base[i], 0x1C) = g_manager; At<void*>(g_def[i], 0) = g_defTable; At<long>(g_def[i], 4) = count; g_has[i] = has; }
 }
-#pragma auto_inline(on)
-class CTCBase;
-struct CPresenceBits {
-    bool test(long bit) const;                  // 0x00410DE0 (std::bitset::test)
-};
-struct CInterfaceMap {
-    struct SEntry { long type; CTCBase* component; };
-    SEntry* first;
-    SEntry* last;
-    SEntry* LowerBound(const long* type) const; // 0x004365B0
-};
-class CThing { public:
-    unsigned char _pad00[0x20];
-    CPresenceBits UsingComponents;              // +0x20
-    unsigned char _pad21[0x44 - 0x21];
-    CInterfaceMap Components;                   // +0x44
-    unsigned char _pad4c[0x70 - 0x4c];
-    CDefPointer<CDefClassBase> PDef;            // +0x70
-    template <class T> FABLE_FORCEINLINE void GetInterface(long typeId, T** out) const
-    {
-        if (UsingComponents.test(typeId)) {
-            long type = typeId;
-            const CInterfaceMap* map = &Components;
-            CInterfaceMap::SEntry* it = map->LowerBound(&type);
-            *out = (T*)((it == map->last || typeId < it->type) ? map->last : it)->component;
-        }
-    }
-};
-namespace NHeroInformationScreens {
-class CBase { public:                                  // vtable 0x0123A3E0 (its vptr is the +0x130 word)
-    virtual void v00();
-};
-class CManager { public:
-    void RegisterScreen(const CBase* screen);   // 0x0066EB11
-};
-}
-class CPlayerGui { public:
-    NHeroInformationScreens::CManager* GetPHeroInfoScreensManager() const;   // 0x00437CD0
-};
-extern CPlayerGui* g_pPlayerGui;                // 0x013B8790
-class CTCHeroExperience;
-class CTCHeroStats;
-struct CTCInventoryBase_Stats {                 // retail 0x130 bytes
-    virtual void OnCreate();                    // slot 4
-    CThing* ParentThing;                        // +0x04
-    unsigned char _pad08[0x130 - 0x08];
-    void SetPDef(long globalDefIndex);          // 0x005BDB4D
-};
-class CTCInventoryStats : public CTCInventoryBase_Stats, public NHeroInformationScreens::CBase {
-public:
-    unsigned char      CreaturesKilled[0xc];    // +0x134 map<unsigned long, long>
-    CThing*            pMannequin;              // +0x140
-    bool               UseMannequin;            // +0x144
-    long               lastCategoryIdx;         // +0x148
-    CTCHeroExperience* pTCHeroExperience;       // +0x14c
-    CTCHeroStats*      pTCHeroStats;            // +0x150
-    virtual void OnCreate();
-};
+#define LOOKED(times, count) CHECK(g_looked == (times) && g_strings == 0 && At<long>(g_def[0], 4) == (count) && At<long>(g_base[0], 4) == 3 && At<long>(g_base[1], 4) == 3)
+#pragma comment(linker, "/alternatename:??0CCharString@@QAE@PBDJ@Z=@MakeString@16")
+#pragma comment(linker, "/alternatename:??1CCharString@@QAE@XZ=@FreeString@4")
+#pragma comment(linker, "/alternatename:?GetPDefFromGlobalIndex@CDefinitionManager@@IAE?AV?$CDefPointer@VCDefClassBase@@@@J@Z=@GetDefinition@16")
 
-void CTCInventoryStats::OnCreate()
+struct Part { long Type; void* Object; };
+static void SetParts(char* thing, Part* parts, int n)
 {
-    g_pPlayerGui->GetPHeroInfoScreensManager()->RegisterScreen(this);
-    CDefClassBase* thingDef = ParentThing->PDef.Object;
-    CDefPointer<CCreatureDef> def;
-    def.Object = 0;
-    if (thingDef)
-        ++thingDef->m_refCount;
-    thingDef->GetSubDef(&def);
-    if (thingDef && --thingDef->m_refCount == 0)
-        thingDef->Destroy();
-    SetPDef(def->StatsScreenInventory);
-    CTCInventoryBase_Stats::OnCreate();
-    ParentThing->GetInterface(0x68, &pTCHeroExperience);
-    ParentThing->GetInterface(4, &pTCHeroStats);
-    def.Object->Release();
+    static Part copies[64][24]; static int calls; static unsigned long turn; int i, k = 0, left; turn = turn * 1103515245u + 12345u; left = !n || (turn >> 24) % 2 ? -1 : (int)((turn >> 16 & 0xFF) % n); ++calls; memset(thing + 0x20, 0, 36);
+    if (left >= 0) {                                    // one component has its bit, but no entry in the map: Fable.exe reads the entry behind the last one then
+        Part* copy = copies[calls % 64]; for (i = 0; i < n; ++i) if (i != left) copy[k++] = parts[i]; copy[k].Type = 0x7FFFFFFF; copy[k].Object = parts[left].Object; for (i = 0; i < n; ++i) At<unsigned long>(thing, 0x20 + (parts[i].Type >> 5) * 4) |= 1UL << (parts[i].Type & 31); parts = copy; n = k;
+    }
+    for (i = 0; i < n; ++i) At<unsigned long>(thing, 0x20 + (parts[i].Type >> 5) * 4) |= 1UL << (parts[i].Type & 31); At<Part*>(thing, 0x44) = parts; At<Part*>(thing, 0x48) = parts + n; At<Part*>(thing, 0x4C) = parts + n;
 }
 
-#pragma optimize("", on)
-// ---- stubs ----
-static int gDestroyed = 0; static CDefPointeeBase* gDestroyedObj = 0;
-void CDefPointeeBase::v00() { }
-void CDefPointeeBase::Destroy() { ++gDestroyed; gDestroyedObj = this; }
-static char gTypeName[32];
-CCharString::CCharString(const char* text, long length) { strcpy(gTypeName, text); PStringData = 0; CHECK(length == -1); }
-CCharString::~CCharString() { }
-static CDefPointeeBase* gManagerDef = 0; static long gFetchedIndex = -1;
-CDefPointer<CDefPointeeBase> CDefinitionManager::GetDef(long index)
-{
-    static struct { CDefPointeeBase* Object; } holder;
-    gFetchedIndex = index; holder.Object = gManagerDef; if (holder.Object) ++holder.Object->m_refCount;
-    return *(CDefPointer<CDefPointeeBase>*)&holder;
-}
-void CDefClassBase::v02() { } void CDefClassBase::v03() { } void CDefClassBase::v04() { } void CDefClassBase::v05() { }
-void CDefClassBase::v06() { } void CDefClassBase::v07() { } void CDefClassBase::v08() { } void CDefClassBase::v09() { }
-void CDefClassBase::v10() { } void CDefClassBase::v11() { } void CDefClassBase::v12() { } void CDefClassBase::v13() { }
-static const CDefSubRef* gSubRef = 0;
-const CDefSubRef* CDefClassBase::FindSubDef(const CCharString&) { return gSubRef; }
-static unsigned long gBits[8];
-bool CPresenceBits::test(long bit) const { CHECK(this != 0); return (gBits[bit >> 5] >> (bit & 31)) & 1; }
-CInterfaceMap::SEntry* CInterfaceMap::LowerBound(const long* type) const
-{ SEntry* it = first; while (it != last && it->type < *type) ++it; return it; }
-void NHeroInformationScreens::CBase::v00() { }
-static int gRegister = 0; static const NHeroInformationScreens::CBase* gRegistered = 0;
-void NHeroInformationScreens::CManager::RegisterScreen(const CBase* screen) { ++gRegister; gRegistered = screen; }
-static NHeroInformationScreens::CManager gManager;
-NHeroInformationScreens::CManager* CPlayerGui::GetPHeroInfoScreensManager() const { return &gManager; }
-static CPlayerGui gGui;
-CPlayerGui* g_pPlayerGui = &gGui;
-static int gSetPDef = 0; static long gSetPDefValue = 0;
-void CTCInventoryBase_Stats::SetPDef(long index) { ++gSetPDef; gSetPDefValue = index; }
-static int gBaseCreate = 0;
-void CTCInventoryBase_Stats::OnCreate() { ++gBaseCreate; }
+extern "C" void __fastcall Function(void* self);
+#pragma comment(linker, "/alternatename:@Function@4=?OnCreate@CTCInventoryStats@@UAEXXZ")
+static char g_inventory[0x160];
+extern "C" { void* g_class[2]; } static char g_gui[4], g_screens[4], g_thing[0xC0]; static long g_wantDef;
+extern "C" void* __fastcall GetScreens(void* gui) { CHECK(gui == g_gui); return g_screens; }
+extern "C" void __fastcall RegisterScreen(void* screens, void*, void* screen) { CHECK(screens == g_screens && screen == g_inventory + 0x130); Log("register"); }
+extern "C" void __fastcall SetPDef(void* self, void*, long def) { CHECK(self == g_inventory && def == g_wantDef); Log("setdef"); }
+extern "C" void __fastcall BaseOnCreate(void* self) { CHECK(self == g_inventory); Log("base"); }
+#pragma comment(linker, "/alternatename:?PClass@?$CTBaseSingletonNoDefaultAlloc@VCPlayerGui@@@@0V?$CCountedPointer@VCPlayerGui@@@@A=_g_class")
+#pragma comment(linker, "/alternatename:?GetPHeroInfoScreensManager@CPlayerGui@@QBEPAVCManager@NHeroInformationScreens@@XZ=@GetScreens@4")
+#pragma comment(linker, "/alternatename:?RegisterScreen@CManager@NHeroInformationScreens@@QAEXABVCBase@2@@Z=@RegisterScreen@12")
+#pragma comment(linker, "/alternatename:?SetPDef@CTCInventoryBase_Stats@@QAEXJ@Z=@SetPDef@12")
+#pragma comment(linker, "/alternatename:?OnCreate@CTCInventoryBase@NInventory@@UAEXXZ=@BaseOnCreate@4")
 
-static void Reset() { gDestroyed = 0; gDestroyedObj = 0; gTypeName[0] = 0; gFetchedIndex = -1; gRegister = 0; gRegistered = 0; gSetPDef = 0; gSetPDefValue = 0; gBaseCreate = 0; memset(gBits, 0, sizeof gBits); }
+extern "C" bool __fastcall TestBit(const unsigned long* bits, void*, unsigned int bit) { return (bits[bit >> 5] >> (bit & 31)) & 1; }
+#pragma comment(linker, "/alternatename:?test@?$bitset@$0BBC@@std@@QBE_NI@Z=@TestBit@12")
 
 int main()
 {
-    static unsigned char thingMem[0x80]; memset(thingMem, 0, sizeof thingMem);
-    CThing& thing = *(CThing*)thingMem;
-    static CDefClassBase ownerDefObject;
-    CDefClassBase* ownerDef = &ownerDefObject;
-    CDefinitionManager manager; ownerDef->DefManager = &manager;
-    thing.PDef.Object = ownerDef;
-    CCreatureDef creatureDef; creatureDef.StatsScreenInventory = 0x777;
-    CDefSubRef sub = { 31 };
-    CTCHeroExperience* expMarker = (CTCHeroExperience*)0x6868; CTCHeroStats* statsMarker = (CTCHeroStats*)0x0404;
-    CInterfaceMap::SEntry entries[3] = { { 4, (CTCBase*)statsMarker }, { 0x68, (CTCBase*)expMarker }, { 0x7fffffff, (CTCBase*)0xEEEE } };
-    thing.Components.first = entries; thing.Components.last = entries + 2;   // entries[2] = the end() sentinel's component
-
-    CTCInventoryStats stats; stats.ParentThing = &thing; stats.pTCHeroExperience = 0; stats.pTCHeroStats = 0;
-    // 1: both components present; owner def held elsewhere (count 1), creature def held by the manager (count 1)
-    Reset(); ownerDef->m_refCount = 1; creatureDef.m_refCount = 1; gSubRef = &sub; gManagerDef = &creatureDef;
-    gBits[0x68 >> 5] |= 1UL << (0x68 & 31); gBits[0] |= 1UL << 4;
-    stats.OnCreate();
-    CHECK(gRegister == 1 && gRegistered == (NHeroInformationScreens::CBase*)&stats);
-    CHECK(strcmp(gTypeName, "CCreatureDef") == 0 && gFetchedIndex == 31);
-    CHECK(gSetPDef == 1 && gSetPDefValue == 0x777 && gBaseCreate == 1);
-    CHECK(stats.pTCHeroExperience == expMarker && stats.pTCHeroStats == statsMarker);
-    CHECK(ownerDef->m_refCount == 1 && creatureDef.m_refCount == 1 && gDestroyed == 0);
-    // 2: no components flagged -> pointers untouched; the owner def's only reference was ours (destroyed), and the creature
-    //    def's last reference is dropped at the end (destroyed)
-    Reset(); ownerDef->m_refCount = 0; creatureDef.m_refCount = 0;
-    stats.pTCHeroExperience = (CTCHeroExperience*)1; stats.pTCHeroStats = (CTCHeroStats*)2;
-    stats.OnCreate();
-    CHECK(stats.pTCHeroExperience == (CTCHeroExperience*)1 && stats.pTCHeroStats == (CTCHeroStats*)2);
-    CHECK(gDestroyed == 2 && ownerDef->m_refCount == 0 && creatureDef.m_refCount == 0);
-    // 3: components flagged but missing from the map -> the end() entry's component
-    Reset(); ownerDef->m_refCount = 1; creatureDef.m_refCount = 1;
-    gBits[0x68 >> 5] |= 1UL << (0x68 & 31); gBits[0] |= 1UL << 4;
-    thing.Components.first = entries + 2; thing.Components.last = entries + 2;
-    stats.OnCreate();
-    CHECK(stats.pTCHeroExperience == (CTCHeroExperience*)0xEEEE && stats.pTCHeroStats == (CTCHeroStats*)0xEEEE);
-    // 4: a map whose first key is above the wanted one (typeId < it->type) -> end() as well
-    Reset(); gBits[0x68 >> 5] |= 1UL << (0x68 & 31);
-    CInterfaceMap::SEntry high[2] = { { 0x70, (CTCBase*)0x1234 }, { 0, (CTCBase*)0xDDDD } };
-    thing.Components.first = high; thing.Components.last = high + 1;
-    stats.OnCreate();
-    CHECK(stats.pTCHeroExperience == (CTCHeroExperience*)0xDDDD);
-    if (fails == 0) printf("005cd33f_TEST PASS\n");
-    return fails;
+    char stats[4], experience[4], other[4]; g_class[0] = g_gui;
+    for (int k = 0; k < 64; ++k) {
+        int count = k >> 4 & 1; SetLookup(true, count); for (int i = 0; i < 0x118; i += 4) At<long>(g_def[0], 8 + i) = 1000 + i; g_wantDef = At<long>(g_def[0], 0x90); memset(g_inventory, 0x5A, sizeof g_inventory); At<void*>(g_inventory, 4) = g_thing; At<void*>(g_thing, 0x70) = g_base[0];
+        Part p[5]; int n = 0; if (k & 32) { p[n].Type = 3; p[n++].Object = other; } if (k & 1) { p[n].Type = 4; p[n++].Object = stats; } if (k & 2) { p[n].Type = 5; p[n++].Object = other; } if (k & 4) { p[n].Type = 0x68; p[n++].Object = experience; } if (k & 8) { p[n].Type = 0x69; p[n++].Object = other; } SetParts(g_thing, p, n);
+        char want[sizeof g_inventory]; memcpy(want, g_inventory, sizeof want); if (k & 4) At<void*>(want, 0x14C) = experience; if (k & 1) At<void*>(want, 0x150) = stats;
+        Function(g_inventory); EXPECT(count ? "register setdef base " : "register setdef base def-gone "); LOOKED(1, count); CHECK(!memcmp(want, g_inventory, sizeof want));
+    }
+    SetLookup(true, 1); At<long>(g_base[0], 4) = 0; g_wantDef = 0; Part none[1]; SetParts(g_thing, none, 0); Function(g_inventory); EXPECT("register base-gone setdef base "); CHECK(At<long>(g_base[0], 4) == 0);
+    printf(g_fails ? "005cd33f_TEST FAIL\n" : "005cd33f_TEST PASS\n");
+    return g_fails ? 1 : 0;
 }

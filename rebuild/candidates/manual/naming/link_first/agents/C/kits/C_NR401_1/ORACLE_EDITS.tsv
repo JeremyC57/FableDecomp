@@ -1,0 +1,19 @@
+address	field	old	new
+004cfd40	name	_global::__unguarded_linear_insert	std::__unguarded_linear_insert
+004cfeb0	name	_global::_Push_heap	std::__push_heap
+004d0b50	name	_global::__pop_heap	std::__pop_heap
+004d1000	name	_global::__linear_insert	std::__linear_insert
+004d1530	name	_global::InsertionSort_004d1530	std::__insertion_sort
+004d2330	name	std::std::introsort_Heapsort_7element	std::__introsort_loop
+00655e40	name	_unattributed::Forward_CForwarder_00655e40	std::__copy_backward_ptrs
+006a2d40	name	std::iter_swap	std::swap
+006be870	name	std::iter_swap	std::swap
+006e7fd0	name	CProng::GetRotatedPosition	CDefendingCombatantInfo::CProng::GetProngVector
+00788fe6	name	_unattributed::Forward_CForwarder_00788fe6	std::__copy_ptrs
+00810c20	name	std::list<std::pair<CIntelligentPointer<CThing>, long>, std::allocator<std::pair<CIntelligentPointer<CThing>, long>>>::insert	std::list::insert
+00825270	name	_global::CCountedPointer_Dtor_00825270	std::__push_heap
+00825b80	name	FableHeap_00825b80::_Adjust_heap<FableHeap_00825b80::pair<int, FableHeap_00825b80::CCountedPointer<FableHeap_00825b80::CNavConnectorNode>>, FableHeap_00825b80::CKeyPairCompareLess>	std::__adjust_heap
+00827350	name	_global::FinalInsertionSort_SElement12_00827350	std::__final_insertion_sort
+00827830	name	CVectorMap<T_00827830>::Sort	CVectorMap::Sort
+00884660	name	CRetailTree_erase008834f0::~CRetailTree_erase008834f0	std::map::~map
+009431e0	name	CAIStateGroup_UsesSeat::GetRandomFreeSeatInBuilding	CAIStateGroup_WorkAtSchool::GetRandomOccupiedSeatInBuilding

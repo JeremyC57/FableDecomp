@@ -1,5 +1,6 @@
 // CTCInventoryClothing::AddClothingToThing(long, CThing*) -- dress a thing in a clothing item or a whole hero suit, replacing the worn pieces it displaces
 // Leaf: ?AddClothingToThing@CTCInventoryClothing@@QAEXJPAVCThing@@@Z
+// Inline-budget: __forceinline on GetInterface -- Fable.exe has it expanded here; measured one mark at a time: with plain inline this function's bytes change
 // Plan phase 3 (2026-11-04), CVectorMap wave: the local CVectorMap / CKeyPairCompareLess / CArray / STLport stand-ins replaced by the shared engine/CVectorMap.h (Ego_r: CVectorMap<K,V,CompareType> derives CArray<pair<K,V> >, Compare +0x0C, Dirty +0x0D); map ends read through the inherited end(). Also: the empty local std::bitset stand-in is the STLport bitset<274> (36 bytes) of stlport/fable_containers.h, test() declared only under FABLE_RETAIL_STLP_BITSET_TEST_DECL (retail calls 0x00410DE0); bitset pad _pad21[0x23] removed.
 // Naming wave 18: the interface-presence stand-in CPresenceBits is std::bitset<274> (STLport 4.6); its test is ?test@?$bitset@$0BBC@@std@@QBE_NI@Z (name-only).
 // Name fix (agentNF 2026-11-10): `worn` is the shared STLport 4.6 list<long> (was a local CLongList): _List_base ctor 0x0042AB58 /
@@ -24,10 +25,10 @@ template<> std::list<long>::iterator std::list<long>::erase(std::list<long>::ite
 template<> void std::vector<EClothingSuitPart>::push_back(const EClothingSuitPart&);   // 0x005BBA94
 // std::find<EClothingSuitPart*, EClothingSuitPart> 0x005BA7F9, declared by FABLE_RETAIL_STLP_FIND
 #include "stlport/fable_algorithm.h"
-// The definitions and their lookups come from the shared headers. The bodies of GetSubDef<CHeroSuitDef> 0x005935C4, GetSubDef<CAppearanceModifierDef>
-// 0x0057FF92 and GetDef<CThingBaseDef> 0x0042AF3C are the ones the landed 0x005B8743 has; Fable.exe calls all three out of line.
-// They stand here as specialisations because the function needs them in sight: with declarations alone it has 1,015 bytes. No keyword or pragma is
-// needed, VC7.1 calls them by itself.
+// The definitions and their lookups come from the shared headers. GetDef<CThingBaseDef> 0x0042AF3C is the shared body. The bodies of
+// GetSubDef<CHeroSuitDef> 0x005935C4 and GetSubDef<CAppearanceModifierDef> 0x0057FF92 are the ones the landed 0x005B8743 has; Fable.exe calls all three
+// out of line. The two stand here as specialisations because the function needs them in sight: with declarations alone it has 1,015 bytes. No keyword or
+// pragma is needed, VC7.1 calls them by itself.
 #define FABLE_RETAIL_CDEFSTRINGTABLE
 #define FABLE_RETAIL_DEF_CLASS_BASE
 #define FABLE_RETAIL_CDEFPOINTER_RELEASE_POINTEE
@@ -35,7 +36,9 @@ template<> void std::vector<EClothingSuitPart>::push_back(const EClothingSuitPar
 #define FABLE_RETAIL_CRESOURCELIST
 #define FABLE_RETAIL_CDEFINITIONMANAGER
 #define FABLE_RETAIL_CGAMEDEFINITIONMANAGER
+#define FABLE_RETAIL_CDEFINITIONMANAGER_GETDEF_GLOBAL_BODY
 #define FABLE_RETAIL_CDEFPOINTER_SETDYNAMICCAST_REREAD
+#define FABLE_RETAIL_CDEFINITIONMANAGER_GETDEF_CTHINGBASEDEF_SIZE_BODY
 #define FABLE_RETAIL_CHEROSUITDEF_STATGETTYPENAME
 #define FABLE_RETAIL_CAPPEARANCEMODIFIERDEF_STATGETTYPENAME
 #include "engine/CGameDefinitionManager.h"
@@ -60,17 +63,6 @@ template <> bool CDefClassBase::GetSubDef<CAppearanceModifierDef>(CDefPointer<co
         CDefPointer<const CDefClassBase> def = PDefManager->GetPDefFromGlobalIndex(info->DefIndex);
         out->SetDynamicCast(def);
         return true;
-    }
-    return false;
-}
-template <> bool CDefinitionManager::GetDef<CThingBaseDef>(long index, CDefPointer<const CThingBaseDef>* out) const
-{
-    if (index > 0) {
-        CDefPointer<const CDefClassBase> def = GetPDefFromGlobalIndex(index);
-        if (!def.IsNull()) {
-            out->SetDynamicCast(def);
-            return true;
-        }
     }
     return false;
 }

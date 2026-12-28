@@ -1,26 +1,31 @@
 // CTCBoastingCrowdControl::SpawnCrowdMember(CThing* lookAt, CThing* spawnPoint, CThing* village) -- create one crowd villager (male or female def from the crowd def, chosen at random when both exist) near the spawn point, face it towards the look-at thing, add it to the village and set it up as a non-persistent crowd member; false when the village or defs are missing or creation fails
-// Leaf: SpawnCrowdMember
+// Leaf: ?SpawnCrowdMember@CTCBoastingCrowdControl@@QAE_NPAVCThing@@00@Z
+// Inline-budget: __forceinline on GFRandom, WrapAngle, the constructor of CThingAICreatureInit and GetTC -- Fable.exe has all four expanded here; measured one mark at a time: with plain inline this function has
+//   753, 727, 719 and 739 bytes.
 // Plan phase 3 (2026-11-04), C3DVector wave: the local C3DVector stand-in replaced by the shared engine/C3DVector.h (PDB C3DVector TPI 0x2783: public X/Y/Z at 0/4/8, size 12).
 // SW2 sweep (advisor/00783380/probe/u2.cpp).
 // Retail 0x00783380, 768 bytes, `ret 0xc`. Callees: LowerBound 0x0040F020 (interfaces 0x22 village, 2 placement),
-// GetSubDef<crowd def> 0x00512FE0, CTCBase::GetRandomSeed 0x00686DA0, GFROR13 0x00497890, GFFloatRandom 0x004978A0,
+// GetSubDef<CVillagePeopleDef> 0x00512FE0 (the shared body of engine/CDefClassBase_GetSubDef.h), CTCBase::GetRandomSeed 0x00686DA0, GFROR13 0x00497890, GFFloatRandom 0x004978A0,
 // CCharString 0x0099EBF0 / copy 0x0099EC30 / dtor 0x0099EAE0 / operator= 0x0099EFB0, CThingAICreature::Create 0x00833800
 // (__fastcall), CThing::GetPos 0x004C73D0, CThingCreatureBase::AutoPlaceNear 0x00665DF0, CTCVillage::AddThingToVillage
 // 0x0065B854, CThingAICreature::AutoSetupSexuality 0x008330D0, CThing::SetAsGameStatePersisted 0x004C7880, _CIfmod
 // 0x00BFEB28, the placement TC's slot 66 (+0x108) facing setter. Globals: crowd script name 0x013BADE8, "" 0x0122D70E,
 // 0.5f 0x0122F59C, 5.0f 0x0126B388, 1/(2pi) 0x01237F08.
-// Layout: CThingAICreatureInit (Ego_r.pdb, 28 bytes) as the landed 0x008A9100; crowd def MaleChance +0x34, MaleDef +0x80,
-// FemaleDef +0x84; creature flag bytes +0x92 (bit 4), +0x15c (bit 6), +0x1c9 (bit 0).
+// Layout: CThingAICreatureInit (Ego_r.pdb, 28 bytes) as the landed 0x008A9100; CVillagePeopleDef (engine/CVillagePeopleDef.h): ProbabilityOfHomsexualityPerDialogueEnabledMan +0x34,
+// MaleUnemployed +0x80, FemaleUnemployed +0x84; creature flag bytes +0x92 (bit 4), +0x15c (bit 6), +0x1c9 (bit 0).
 #include "fable_compiler.h"
 #include <math.h>
 #pragma intrinsic(atan2, fmod)
-class CCharString { public:
-    void* PStringData;
-    CCharString(const char* text, long length = -1);    // 0x0099EBF0
-    CCharString(const CCharString& other);              // 0x0099EC30
-    ~CCharString();                                     // 0x0099EAE0
-    const CCharString& operator=(const CCharString& other);   // 0x0099EFB0
-};
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_CDEFSTRINGTABLE
+#define FABLE_RETAIL_DEF_CLASS_BASE
+#define FABLE_RETAIL_CDEFPOINTER_CDEFCLASSBASE_RELEASE_SIZE_BODY
+#define FABLE_RETAIL_CREATE_VILLAGER_PASS27
+#define FABLE_RETAIL_CDEFINITIONMANAGER
+#define FABLE_RETAIL_CRESOURCELIST
+#include "fable_string.h"
+#include "engine/CVillagePeopleDef.h"
+#include "engine/CDefClassBase_GetSubDef.h"
 namespace { extern CCharString BOASTING_CROWD_MEMBER_SCRIPT_NAME; }             // 0x013BADE8
 #include "engine/C3DVector.h"
 long __fastcall GFROR13(unsigned long value);  // 0x00497890
@@ -90,40 +95,6 @@ class CTCBase;
 #include "engine/CVectorMap.h"
 typedef CVectorMap<ETCInterfaceType, CTCBase*, CKeyPairCompareLess<ETCInterfaceType, CTCBase*> > CTCMap;
 // (the row-local inline Find(kind) of the stand-in is CVectorMap::Find (engine/CVectorMap.h) on the key temporary, then ->second)
-class CVillagePeopleDef { public:
-    virtual void v00();
-    virtual void Destroy();                             // slot 1
-    long          RefCount;                             // +0x04
-    unsigned char _pad08[0x34 - 0x08];
-    float         MaleChance;                           // +0x34
-    unsigned char _pad38[0x80 - 0x38];
-    long          MaleDef;                              // +0x80
-    long          FemaleDef;                            // +0x84
-};
-// agentNF15: the pointee is held non-const whatever T is (engine/CDefPointer.h stores CDefPointeeBase*), so the
-//   CDefPointer<const T> out slots of the const def lookups keep the landed member code.
-template <class T> struct CDefNonConst { typedef T Type; };
-template <class T> struct CDefNonConst<const T> { typedef T Type; };
-template<class T> class CDefPointer { public:
-    typename CDefNonConst<T>::Type* Object;
-    CDefPointer() : Object(0) { }
-    ~CDefPointer() { if (Object) { if (--Object->RefCount == 0) Object->Destroy(); } }
-    typename CDefNonConst<T>::Type* operator->() const { return Object; }
-};
-class CDefClassBase { public:
-    template <class T> bool GetSubDef(CDefPointer<const T>* out) const;   // 0x00512FE0 GetSubDef<CVillagePeopleDef> (Ego_r.pdb member template)
-};
-void* FindDef_CDefClassBase_GetSubDef_0();             // stand-in callee
-#pragma auto_inline(off)
-template <> __declspec(noinline) bool CDefClassBase::GetSubDef<CVillagePeopleDef>(CDefPointer<const CVillagePeopleDef>* out) const
-{
-    void* def = FindDef_CDefClassBase_GetSubDef_0();
-    if (!def)
-        return false;
-    *(void**)out = def;
-    return true;
-}
-#pragma auto_inline(on)
 class CThing { public:
     unsigned char  _pad00[0x20];
     unsigned long  m_tcMask[9];                         // +0x20
@@ -176,19 +147,19 @@ bool CTCBoastingCrowdControl::SpawnCrowdMember(CThing* lookAt, CThing* spawnPoin
         CTCVillage* tcVillage = (CTCVillage*)village->GetTC(0x22);
         CDefPointer<const CVillagePeopleDef> def;
         if (tcVillage->ParentThing->GetDef()->GetSubDef(&def)) {
-            if (def->MaleDef == 0 && def->FemaleDef == 0)
+            if (def->MaleUnemployed == 0 && def->FemaleUnemployed == 0)
                 return false;
             bool female;
-            if (def->FemaleDef == 0)
+            if (def->FemaleUnemployed == 0)
                 female = false;
-            else if (def->MaleDef == 0)
+            else if (def->MaleUnemployed == 0)
                 female = true;
             else
                 female = (GFRandom(GetPWorldSeed()) & 1) != 0;
             CThingAICreatureInit init;
             init.ScriptName = BOASTING_CROWD_MEMBER_SCRIPT_NAME;
             init.EnableCreatureAutoPlacing = false;
-            CThingAICreature* creature = CThingAICreature::Create(female ? def->FemaleDef : def->MaleDef,
+            CThingAICreature* creature = CThingAICreature::Create(female ? def->FemaleUnemployed : def->MaleUnemployed,
                                                                   spawnPoint->GetPos(), 4, init);
             if (creature) {
                 reinterpret_cast<CThingCreatureBase*>(creature)->AutoPlaceNear(spawnPoint->GetPos(), (GFFloatRandom(0.5f, GetPWorldSeed()) + 0.5f) * 5.0f);
@@ -199,7 +170,7 @@ bool CTCBoastingCrowdControl::SpawnCrowdMember(CThing* lookAt, CThing* spawnPoin
                 const C3DVector& to = lookAt->GetPos();
                 placement->SetFacingAngleXY(WrapAngle((float)atan2(to.X - from.X, to.Y - from.Y) * 0.15915494f));
                 tcVillage->AddThingToVillage(*creature);
-                creature->AutoSetupSexuality(def->MaleChance);
+                creature->AutoSetupSexuality(def->ProbabilityOfHomsexualityPerDialogueEnabledMan);
                 creature->SetAsGameStatePersisted(false);
                 creature->InCrowd = false;
                 creature->NoLOD = true;

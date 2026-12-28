@@ -1,0 +1,13 @@
+OUTSIDE	0 pre-existing outside copies listed in OUTSIDE_COPIES.txt
+SAME	2428 identical pick-any copies listed in SAME_COPIES.txt, SAME_COPIES.2.txt
+HEAD	005af64e (strong) v 0x0059B79A (strong): ?GetMenuBranchFromDefIndex@CTCInventoryTrade@@AAEPAVCComponent@NUISystem@@JPAV23@AAW4EItem_Menu_Type@1@@Z
+HEAD	005b3d7a (pickany) v 0x005935C4 (strong): ??$GetSubDef@VCHeroSuitDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCHeroSuitDef@@@@@Z
+HEAD	005b43a2 (strong) v 0x0057FF92 (strong): ??$GetSubDef@VCAppearanceModifierDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCAppearanceModifierDef@@@@@Z
+HEAD	005b43a2 (strong) v 0x005935C4 (strong): ??$GetSubDef@VCHeroSuitDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCHeroSuitDef@@@@@Z
+HEAD	005b43a2 (strong) v 0x0042AB58 (pickany): ??0?$_List_base@JV?$allocator@J@std@@@std@@QAE@ABV?$allocator@J@1@@Z
+HEAD	005b4eba (strong) v 0x0057FF92 (strong): ??$GetSubDef@VCAppearanceModifierDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCAppearanceModifierDef@@@@@Z
+HEAD	005b4eba (strong) v 0x005935C4 (strong): ??$GetSubDef@VCHeroSuitDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCHeroSuitDef@@@@@Z
+HEAD	005b5be6 (strong) v 0x0057FF92 (strong): ??$GetSubDef@VCAppearanceModifierDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCAppearanceModifierDef@@@@@Z
+HEAD	005b5be6 (strong) v 0x005935C4 (strong): ??$GetSubDef@VCHeroSuitDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCHeroSuitDef@@@@@Z
+HEAD	005cbc36 (pickany) v 0x0042B1A6 (strong): ??$GetSubDef@VCWeaponDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCWeaponDef@@@@@Z
+HEAD	007cbdc0 (pickany) v 0x006AE320 (strong): ??$GetSubDef@VCGoldDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCGoldDef@@@@@Z

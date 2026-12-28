@@ -1,12 +1,13 @@
 // NCreatureAI::IsOverridingFactionEnemyOnTarget(const CThingAICreature* creature, const CThing* target) -- whether a village member may treat the target as an enemy despite faction: never for creature group 4 or while scripted control holds it; yes when the target's opinion source overrides faction for this witness or the target keeps a hero deed log and the creature's opinion of the hero overrides the faction enmity
 // Leaf: ?IsOverridingFactionEnemyOnTarget@NCreatureAI@@YI_NPBVCThingAICreature@@PBVCThing@@@Z
+// Inline-budget: __forceinline on the two PeekTC -- Fable.exe has them expanded here; measured one mark at a time: with plain inline this function's bytes change
 // Plan phase 3 (2026-11-04), CVectorMap wave: the local CVectorMap / CKeyPairCompareLess / CArray / STLport stand-ins replaced by the shared engine/CVectorMap.h (Ego_r: CVectorMap<K,V,CompareType> derives CArray<pair<K,V> >, Compare +0x0C, Dirty +0x0D); map ends read through the inherited end(). Also: re-padded by-value maps +8.
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x00864B30, 384 bytes incl. int3 padding, /Gr `__fastcall` (creature in
 //   ecx, target in edx), plain `ret`.
 // Identity: Ego_r/FableWin PDB name set `?IsOverridingFactionEnemyOnTarget@NCreatureAI@@YI_NPBVCThingAICreature@@PBVCThing@@@Z`;
 //   callers: the landed NCreatureAI::IsToAttackTarget 0x00864D00 and 0x0076CFBE.
-// Callees: CDefClassBase::GetSubDef<CCreatureDef>(CDefPointer<const CCreatureDef>*) const 0x00485815 (a same-TU
-//   noinline stand-in, the landed AddWound 0x00757B30 model: VC7.1 then keeps the def in ebx across the later calls and
+// Callees: CDefClassBase::GetSubDef<CCreatureDef>(CDefPointer<const CCreatureDef>*) const 0x00485815 (the
+//   shared body of engine/CDefClassBase_GetSubDef.h: VC7.1 then keeps the def in ebx across the later calls and
 //   spills the target; external, the def is re-read from its slot), CVectorMap::LowerBound const
 //   0x004365B0, CTCScriptedControl::IsActionListEmpty() const 0x007122C0, CThingCreatureBase::GetProperty()
 //   const 0x00662010 (`[this+0E0h]+0F0h`), CTCOpinionSource::PeekWitnessWillOverrideFactionEnemy(const
@@ -23,86 +24,27 @@
 //   inside it duplicates the release epilogue); the scripted-control and opinion-of-hero components through the
 //   direct-return PeekTC; the target's opinion
 //   source through an out-pointer lookup (`mov eax,[eax+4] ; mov ecx,eax`); the opinion-of-hero pointer assigned under a
-//   second HasTC(0x4F) into an otherwise unset local (absent: the dead target slot is read). Lookups are __forceinline.
+//   second HasTC(0x4F) into an otherwise unset local (absent: the dead target slot is read). The two PeekTC are __forceinline.
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_CDEFSTRINGTABLE
+#define FABLE_RETAIL_DEF_CLASS_BASE
+#define FABLE_RETAIL_CDEFINITIONMANAGER
+#define FABLE_RETAIL_CRESOURCELIST
+#define FABLE_RETAIL_CCREATUREDEF_TRANSFER
+#define FABLE_RETAIL_CCREATUREDEF_RESPAWN_PASS24
+#define FABLE_RETAIL_CDEFPOINTER_CCREATUREDEF_SIZE_BODY
+#define FABLE_RETAIL_CDEFPOINTER_CDEFCLASSBASE_RELEASE_SIZE_BODY
+#include "fable_string.h"
+#include "stlport/fable_containers.h"
+#include "stlport/fable_map.h"
+#include "engine/CCreatureDef.h"
+#include "engine/CDefinitionManager.h"
+#define FABLE_RETAIL_CDEFCLASSBASE_GETSUBDEF_CCREATUREDEF_SIZE_BODY
+#include "engine/CDefClassBase_GetSubDef.h"
 #include "fable_compiler.h"
 class CThingAICreature;
 
-static FABLE_FORCEINLINE bool DecRefToZero(long& count) { return --count == 0; }
-
-class CCreatureDef {
-public:
-    virtual void v00();
-    virtual void Destroy() const;                           // slot 1 (the reference count is mutable)
-    mutable long  RefCount;                                 // +0x04
-    unsigned char _pad08[0xAC - 0x08];
-    unsigned long CreatureGroup;                            // +0xAC
-};
-
-template <class T> class CDefPointer {
-public:
-    T* Object;
-    CDefPointer() : Object(0) { }
-    ~CDefPointer() { if (Object) { if (DecRefToZero(Object->RefCount)) Object->Destroy(); } }
-    T* operator->() const { return Object; }
-    bool IsValid() const { return Object != 0; }
-    CDefPointer& operator=(const CDefPointer& other)
-    {
-        if (Object != other.Object) {
-            if (Object) {
-                if (--Object->RefCount == 0)
-                    Object->Destroy();
-                Object = 0;
-            }
-            Object = other.Object;
-            if (Object)
-                ++Object->RefCount;
-        }
-        return *this;
-    }
-};
-
-class CCharString {
-public:
-    void* PStringData;
-    CCharString(const char* text, long length = -1);       // 0x0099EBF0
-    ~CCharString();                                         // 0x0099EAE0
-};
-
-class CDefinitionManager {
-public:
-    CDefPointer<const CCreatureDef> GetPDefFromGlobalIndex(long index);   // 0x009ADA10 (hidden result pointer)
-};
-
-class CDefClassBase {
-public:
-    virtual void v00(); virtual void v04(); virtual void v08(); virtual void v0c(); virtual void v10();
-    virtual void v14(); virtual void v18(); virtual void v1c(); virtual void v20(); virtual void v24();
-    virtual void v28(); virtual void v2c(); virtual void v30(); virtual void v34();
-    virtual const long* GetSubDefIndex(const CCharString& name) const;   // slot 14 (+0x38)
-    unsigned char _pad04[0x1c - 4];
-    CDefinitionManager* m_pManager;                         // +0x1c
-    template <class T> bool GetSubDef(CDefPointer<const T>* out) const;
-};
-
-// Same-TU stand-in for GetSubDef<CCreatureDef> 0x00485815 (the landed AddWound / PickUpGoods model).
-#pragma auto_inline(off)
-template <> bool CDefClassBase::GetSubDef<CCreatureDef>(CDefPointer<const CCreatureDef>* out) const
-{
-    const long* index;
-    {
-        CCharString name("CCreatureDef");
-        index = GetSubDefIndex(name);
-    }
-    if (index) {
-        CDefPointer<const CCreatureDef> result = m_pManager->GetPDefFromGlobalIndex(*index);
-        *out = result;
-        return true;
-    }
-    return false;
-}
-#pragma auto_inline(on)
-
-class CThingBaseDef : public CDefClassBase { };
+#include "engine/CThingBaseDef.h"
 
 class CTCBase;
 enum ETCInterfaceType { };                                   // CTCBase interface type (values unused here)
@@ -117,7 +59,7 @@ public:
     unsigned char _pad54[0x1c];
     CDefPointer<const CThingBaseDef> PBaseDef;              // +0x70
 
-    FABLE_FORCEINLINE bool HasTC(long type) const
+    bool HasTC(long type) const
     {
         if (m_presentBits[type >> 5] & (1UL << (type & 31)))
             return true;
@@ -176,7 +118,7 @@ namespace NCreatureAI {
 bool __fastcall IsOverridingFactionEnemyOnTarget(const CThingAICreature* creature, const CThing* target)
 {
     CDefPointer<const CCreatureDef> creature_def;
-    if (creature->PBaseDef->GetSubDef(&creature_def) && creature_def.IsValid() && creature_def->CreatureGroup == 4)
+    if (creature->PBaseDef->GetSubDef(&creature_def) && !creature_def.IsNull() && creature_def->CreatureGroup == 4)
         return false;
     if (creature->HasTC(0x23)) {
         bool scripted = false;

@@ -1,0 +1,10 @@
+stand-in 005af64e -> 005b1a8d ??$_M_find@PAVCComponent@NUISystem@@@?$_Rb_tree@PAVCComponent@NUISyste | home self ?_M_find@?$_Rb_tree@PAVCComponent@NUISystem@@U?$pair@QAVCComponent@NUI
+stand-in 005af64e -> 005b1a43 ??$_M_find@PAVCComponent@NUISystem@@@?$_Rb_tree@PAVCComponent@NUISyste | home self ?_M_find@?$_Rb_tree@PAVCComponent@NUISystem@@U?$pair@QAVCComponent@NUI
+stand-in 005b43a2 -> 005baae3 ?erase@CClothingEntryVector@@QAEPAUSClothingEntry@@PAU2@@Z | home self ?erase@?$vector@U?$pair@W4EClothingSuitPart@@PAVCComponent@NUISystem@@
+stand-in 005cd33f -> 005bdb4d ?SetPDef@CTCInventoryBase_Stats@@QAEXJ@Z | home self ?SetPDef@CTCInventoryBase@NInventory@@IAEXJ@Z
+stand-in 005f4a86 -> 005bdb4d ?SetPDef@CTCInventoryBase_Abilities@@QAEXJ@Z | home self ?SetPDef@CTCInventoryBase@NInventory@@IAEXJ@Z
+stand-in 00665e90 -> 00661600 ?IsThingPerceived@CTCPerceiveThing@@QBE_NXZ | home self ?CanSeeOrSmellPerceivedThing@CTCPerceiveThing_Methods@@QBE_NXZ
+stand-in 00667d30 -> 006637d0 ?CreateWeaponHitTargetEffect@?A0x@@YIXPBVCThing@@ABVC3DVector@@1_N22@Z | home self ?CreateWeaponHitTargetEffect@@YIXPBVCThing@@ABVC3DVector@@1_N22@Z
+stand-in 006de280 -> 00705180 ?GetPCarriedByThing@CTCCarryable@@QAEPAVCThing@@XZ | home self ?GetCurrentSelectedEntryData@@YIKPAUS@@@Z
+stand-in 006de8c0 -> 00705180 ?GetPCarriedByThing@CTCCarryable@@QAEPAVCThing@@XZ | home self ?GetCurrentSelectedEntryData@@YIKPAUS@@@Z
+CALLTARGETS C_GETSUBDEF_1: 1130 references, 0 BAD, 0 BAD VALUE, 9 stand-in, 0 names without home or binding, 0 rows not read, 0 reviewed, 0 funclet rows left out

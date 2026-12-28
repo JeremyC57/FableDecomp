@@ -1,0 +1,15 @@
+??0?$CDefPointer@$$CBVCCreatureDef@@@@QAE@XZ
+??0?$CListIterator@VCWound@CTCWound@@@@QAE@PAU?$SListNode@VCWound@CTCWound@@@@@Z
+??0CWound@CTCWound@@QAE@ABVCEntry@CWoundMorphs@@J@Z
+??4?$CDefPointer@$$CBVCCreatureDef@@@@QAEAAV0@ABV0@@Z
+??8CEntry@CWoundMorphs@@QBE_NABV01@@Z
+??9?$CListIterator@VCWound@CTCWound@@@@QBE_NABU0@@Z
+??C?$CDefPointer@$$CBVCCreatureDef@@@@QBEPBVCCreatureDef@@XZ
+??C?$CListIterator@VCWound@CTCWound@@@@QBEPAVCWound@CTCWound@@XZ
+??E?$CListIterator@VCWound@CTCWound@@@@QAEAAU0@XZ
+?begin@?$CRetailList@VCWound@CTCWound@@@@QAE?AU?$CListIterator@VCWound@CTCWound@@@@XZ
+?end@?$CRetailList@VCWound@CTCWound@@@@QAE?AU?$CListIterator@VCWound@CTCWound@@@@XZ
+?insert@?$CRetailList@VCWound@CTCWound@@@@QAE?AU?$CListIterator@VCWound@CTCWound@@@@U2@ABVCWound@CTCWound@@@Z
+?pop_back@?$CRetailList@VCWound@CTCWound@@@@QAEXXZ
+?push_front@?$CRetailList@VCWound@CTCWound@@@@QAEXABVCWound@CTCWound@@@Z
+?size@?$CRetailList@VCWound@CTCWound@@@@QBEIXZ

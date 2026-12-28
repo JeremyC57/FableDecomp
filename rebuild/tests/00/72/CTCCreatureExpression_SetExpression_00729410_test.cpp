@@ -1,165 +1,53 @@
-// Portable copy of the landed test (agentNF5): the calling-convention keywords compile away on a non-MSVC host; the body is unchanged.
-#if !defined(_MSC_VER)
-#define __fastcall
-#define __thiscall
-#define __cdecl
-#define __stdcall
-#define __declspec(x)
-#endif
-// Address of a temporary that lives to the end of the full expression (MSVC accepts `&T(...)` directly; g++ needs the helper).
-template <class T> T* TempAddr(const T& t) { return const_cast<T*>(&t); }
-// Behaviour test for 00729410: src/00729410.cpp copied verbatim (the function body and its same-TU stand-ins), the remaining
-// declared callees stubbed below so calls and arguments are observable. CTCCreatureExpression::SetExpression(long expressionType, float maxWeight)
-#include "fable_compiler.h"
-#include <cstdio>
-#include <cstring>
-static int fails = 0;
-#define CHECK(c) do { if (!(c)) { ++fails; printf("FAIL %d: %s\n", __LINE__, #c); } } while (0)
-// ---- source (verbatim) ----
-// CTCCreatureExpression::SetExpression(long expressionType, float maxWeight) -- pick a random animation for the expression type from the creature's expression def and force it as the primary expression; type 0 first restores or demotes the front state
-//
-// Retail 0x00729410, 134 bytes (`ret 8`). Callees: CDefClassBase::GetSubDef<CCreatureExpressionDef>
-// (CDefPointer<const CCreatureExpressionDef>*) @ 0x00485815 (label "GetSubDef<CAbilityDef>",
-// propagated), CTCBase::GetWorld @ 0x00686A70, CWorld::GetPRandomSeed @ 0x0049D810 (label
-// "CVertexBufferWin32::DoSizeof", propagated), the def's expression map FindRandomElement(long,
-// unsigned long*) @ 0x0086F510, CTCCreatureExpression::ForcePrimaryExpression(long, float) @ 0x007293A0,
-// the def's virtual slot 1 (release at zero).
-// Layout: ExpressionStates (one sentinel pointer) at +0x0c, CExpressionState as in 0x007293A0; the
-// parent thing's def +0x70; the expression def's map at +0x38.
-// Shape: the type-0 block uses the front node as a pointer local (AnimIndex == 0 -> MaxWeight = 1.0f,
-// else Primary = false); the sub-def out pointer starts null; its object is read once (ebp) and released
-// at the end without a null test.
-static FABLE_FORCEINLINE bool DecRefToZero(long& count) { return --count == 0; }
-struct CExpressionState {
-    long          AnimIndex;                        // +0x00
-    float         MaxWeight;                        // +0x04
-    float         Weight;                           // +0x08
-    float         OldWeight;                        // +0x0c
-    bool          Primary;                          // +0x10
-    unsigned char Stage;                            // +0x11
-};
-
-struct CExpressionStateList {                       // STLport list<CExpressionState>: one sentinel pointer
-    struct node { node* next; node* prev; CExpressionState value; };
-    node* head;
-    bool empty() const { return head->next == head; }
-};
-
-class CDefPointeeBase { public:
-    virtual void v00();
-    virtual void Destroy();                         // slot 1
-    long m_refCount;                                // +4
-};
-
-struct CExpressionMap {
-    long FindRandomElement(long expressionType, unsigned long* seed);   // 0x0086F510
-};
-
-struct CCreatureExpressionDef : CDefPointeeBase {
-    unsigned char   _pad08[0x38 - 0x08];
-    CExpressionMap* Expressions;                    // +0x38
-};
-
-template <class T>
-class CDefPointer { public:
-    T* Object;
-    CDefPointer() : Object(0) {}
-    ~CDefPointer()
-    {
-        if (DecRefToZero(Object->m_refCount))
-            Object->Destroy();
-    }
-    T* operator->() const { return Object; }
-};
-
-class CDefClassBase : public CDefPointeeBase { public:
-    bool GetSubDef(CDefPointer<CCreatureExpressionDef>* out);   // 0x00485815
-};
-void* FindDef_CDefClassBase_GetSubDef_0();   // stand-in callee of the stand-in body below
-// Stand-in body (the real one is out of line in retail): it writes the out slot only inline, so VC7.1 knows the def
-// pointer's address does not escape the call (the landed 0x00848730 idiom).
-#pragma auto_inline(off)
-__declspec(noinline) bool CDefClassBase::GetSubDef(CDefPointer<CCreatureExpressionDef>* out)
+// Behaviour test for 0x00729410: CTCCreatureExpression::SetExpression(type, weight) -- expression 0 first ends the one in front, then one animation of the creature definition is forced
+// The list empty, with the neutral animation in front and with another one; the definition has an animation or none.
+#include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
+static int g_fails;
+#define CHECK(c) do { if (!(c)) { ++g_fails; printf("line %d: %s\n", __LINE__, #c); } } while (0)
+static char g_log[2048]; static void Log(const char* what) { strcat(g_log, what); strcat(g_log, " "); }
+#define EXPECT(s) do { if (strcmp(g_log, s)) { ++g_fails; printf("line %d: ran      %s\n   expected %s\n", __LINE__, g_log, s); } g_log[0] = 0; } while (0)
+template<class T> static T& At(void* object, int offset) { return *(T*)((char*)object + offset); }
+static void* g_baseTable[32]; static void* g_defTable[8]; static void* g_manager[2]; static long g_info[2][2] = { { 0x1234, -1 }, { 0x1235, -1 } };
+static char g_base[2][0x40], g_def[2][0x120]; static bool g_has[2]; static int g_strings, g_looked;
+struct Text { const char* Chars; unsigned long Length; };
+extern "C" void* __fastcall MakeString(Text** self, void*, const char* text, long length) { CHECK(length == -1); Text* t = new Text; t->Chars = text; t->Length = strlen(text); *self = t; ++g_strings; return self; }
+extern "C" void __fastcall FreeString(Text** self) { CHECK(*self != 0); delete *self; *self = 0; --g_strings; }
+static void* __fastcall GetInfo(void* base, void*, Text** name) { int k = base == g_base[1]; CHECK(base == g_base[k] && !strcmp((*name)->Chars, "CCreatureDef")); ++g_looked; return g_has[k] ? g_info[k] : 0; }
+extern "C" void** __fastcall GetDefinition(void* manager, void*, void** result, long index) { int k = index - 0x1234; CHECK(manager == g_manager && (k == 0 || k == 1)); *result = g_def[k]; ++At<long>(g_def[k], 4); return result; }
+static void __fastcall DeleteDefinition(void* d) { Log(d == g_def[0] ? "def-gone" : d == g_def[1] ? "def2-gone" : "base-gone"); }
+static void __fastcall Wrong(void*) { ++g_fails; printf("unexpected virtual call\n"); exit(1); }
+static void SetLookup(bool has, long count)            // count: what others hold of the creature's definition; 0 = the row's own handle is the last
 {
-    void* def = FindDef_CDefClassBase_GetSubDef_0();
-    if (!def)
-        return false;
-    *(void**)out = def;
-    return true;
+    int i; for (i = 0; i < 32; ++i) g_baseTable[i] = (void*)Wrong; for (i = 0; i < 8; ++i) g_defTable[i] = (void*)Wrong;
+    g_baseTable[1] = g_defTable[1] = (void*)DeleteDefinition; g_baseTable[14] = (void*)GetInfo; memset(g_base, 0, sizeof g_base); memset(g_def, 0, sizeof g_def); g_looked = 0;
+    for (i = 0; i < 2; ++i) { At<void*>(g_base[i], 0) = g_baseTable; At<long>(g_base[i], 4) = 3; At<void*>(g_base[i], 0x1C) = g_manager; At<void*>(g_def[i], 0) = g_defTable; At<long>(g_def[i], 4) = count; g_has[i] = has; }
 }
-#pragma auto_inline(on)
+#define LOOKED(times, count) CHECK(g_looked == (times) && g_strings == 0 && At<long>(g_def[0], 4) == (count) && At<long>(g_base[0], 4) == 3 && At<long>(g_base[1], 4) == 3)
+#pragma comment(linker, "/alternatename:??0CCharString@@QAE@PBDJ@Z=@MakeString@16")
+#pragma comment(linker, "/alternatename:??1CCharString@@QAE@XZ=@FreeString@4")
+#pragma comment(linker, "/alternatename:?GetPDefFromGlobalIndex@CDefinitionManager@@IAE?AV?$CDefPointer@VCDefClassBase@@@@J@Z=@GetDefinition@16")
 
-class CThing { public:
-    unsigned char  _pad00[0x70];
-    CDefClassBase* PDef_Object;                     // +0x70
-};
+extern "C" void __fastcall Function(void* self, void* edx, long type, float weight);
+#pragma comment(linker, "/alternatename:@Function@16=?SetExpression@CTCCreatureExpression@@QAEXJM@Z")
+static char g_world[4];
+static char g_self[0x20], g_thing[0x80], g_expressions[4]; static void* g_node[8]; static void* g_list[8]; static unsigned long g_seed = 5; static long g_anim;
+extern "C" void* __fastcall GetWorld(const void* self) { CHECK(self == g_self); return g_world; }
+extern "C" unsigned long* __fastcall GetSeed(const void* world) { CHECK(world == g_world); return &g_seed; }
+extern "C" long __fastcall GetRandom(const void* set, void*, long type, unsigned long* seed) { CHECK(set == g_expressions && seed == &g_seed); char b[20]; sprintf(b, "random%ld", type); Log(b); return g_anim; }
+extern "C" void __fastcall Force(void* self, void*, long anim, float weight) { CHECK(self == g_self && anim == g_anim); char b[30]; sprintf(b, "force%.7f", weight); Log(b); }
+#pragma comment(linker, "/alternatename:?GetWorld@CTCBase@@IBEAAVCWorld@@XZ=@GetWorld@4")
+#pragma comment(linker, "/alternatename:?GetWorldSeed@CWorld@@QBEPAKXZ=@GetSeed@4")
+#pragma comment(linker, "/alternatename:?GetRandomExpression@CExpressionSet@@QBEJW4EExpressionType@@AAK@Z=@GetRandom@16")
+#pragma comment(linker, "/alternatename:?ForcePrimaryExpression@CTCCreatureExpression@@QAEXJM@Z=@Force@16")
+static void SetFront(int kind) { memset(g_node, 0, sizeof g_node); g_node[0] = g_list; g_node[1] = g_list; At<long>(g_node, 8) = kind == 1 ? 0 : 7; At<float>(g_node, 0xC) = 0.25f; At<char>(g_node, 0x18) = 1; g_list[0] = kind ? (void*)g_node : (void*)g_list; At<void*>(g_self, 0xC) = g_list; At<void*>(g_self, 4) = g_thing; At<void*>(g_thing, 0x70) = g_base[0]; At<void*>(g_def[0], 0x38) = g_expressions; }
 
-class CWorld { public:
-    unsigned long* GetPRandomSeed();                // 0x0049D810
-};
-
-class CTCCreatureExpression { public:
-    virtual void v00();
-    CThing*              ParentThing;               // +0x04 (CTCBase)
-    unsigned char        _pad08[4];
-    CExpressionStateList ExpressionStates;          // +0x0c
-    bool                 Blinking;                  // +0x10
-    CWorld* GetWorld();                             // 0x00686A70 (CTCBase)
-    void ForcePrimaryExpression(long animIndex, float maxWeight);   // 0x007293A0
-    void SetExpression(long expressionType, float maxWeight);
-};
-
-void CTCCreatureExpression::SetExpression(long expressionType, float maxWeight)
-{
-    if (expressionType == 0 && !ExpressionStates.empty())
-    {
-        CExpressionStateList::node* front = ExpressionStates.head->next;
-        if (front->value.AnimIndex == 0)
-            front->value.MaxWeight = 1.0f;
-        else
-            front->value.Primary = false;
-    }
-    CDefPointer<CCreatureExpressionDef> def;
-    ParentThing->PDef_Object->GetSubDef(&def);
-    CExpressionMap* expressions = def->Expressions;
-    long anim = expressions->FindRandomElement(expressionType, GetWorld()->GetPRandomSeed());
-    if (anim)
-        ForcePrimaryExpression(anim, maxWeight);
-}
-
-// ---- stubs and driver ----
-static void* g_def = 0; static int g_destroyed = 0; static long g_type = -1; static unsigned long* g_seedArg = 0; static long g_result = 0;
-static long g_forced = -1; static float g_forcedWeight = 0;
-static unsigned long g_seed = 0;
-void* FindDef_CDefClassBase_GetSubDef_0() { return g_def; }
-void CDefPointeeBase::v00() {}
-void CDefPointeeBase::Destroy() { ++g_destroyed; }
-long CExpressionMap::FindRandomElement(long expressionType, unsigned long* seed) { g_type = expressionType; g_seedArg = seed; return g_result; }
-unsigned long* CWorld::GetPRandomSeed() { return &g_seed; }
-static CWorld g_world;
-CWorld* CTCCreatureExpression::GetWorld() { return &g_world; }
-void CTCCreatureExpression::ForcePrimaryExpression(long animIndex, float maxWeight) { g_forced = animIndex; g_forcedWeight = maxWeight; }
-void CTCCreatureExpression::v00() {}
 int main()
 {
-    CExpressionMap map; CCreatureExpressionDef def; def.m_refCount = 3; def.Expressions = &map; g_def = &def;
-    CDefClassBase base; base.m_refCount = 1;
-    CThing thing; memset(&thing, 0, sizeof(thing)); thing.PDef_Object = &base;
-    CExpressionStateList::node head, n1; head.next = &head; head.prev = &head;
-    CTCCreatureExpression e; e.ParentThing = &thing; e.ExpressionStates.head = &head; e.Blinking = false;
-    // empty list, a found expression is forced
-    g_result = 9; e.SetExpression(0, 0.5f);
-    CHECK(g_type == 0); CHECK(g_seedArg == &g_seed); CHECK(g_forced == 9); CHECK(g_forcedWeight == 0.5f); CHECK(def.m_refCount == 2);
-    // front state with anim 0 gets max weight 1; nothing found -> not forced
-    head.next = &n1; n1.next = &head; n1.value.AnimIndex = 0; n1.value.MaxWeight = 0.25f; n1.value.Primary = true;
-    g_forced = -1; g_result = 0; e.SetExpression(0, 0.75f);
-    CHECK(n1.value.MaxWeight == 1.0f); CHECK(n1.value.Primary); CHECK(g_forced == -1); CHECK(def.m_refCount == 1);
-    // front state with an anim loses primary
-    n1.value.AnimIndex = 5; n1.value.MaxWeight = 0.25f; g_result = 3; e.SetExpression(0, 0.1f);
-    CHECK(!n1.value.Primary); CHECK(n1.value.MaxWeight == 0.25f); CHECK(g_forced == 3); CHECK(def.m_refCount == 0); CHECK(g_destroyed == 1);
-    // a non-zero type leaves the front state alone
-    def.m_refCount = 5; n1.value.Primary = true; n1.value.AnimIndex = 0; n1.value.MaxWeight = 0.25f; e.SetExpression(4, 0.2f);
-    CHECK(n1.value.Primary); CHECK(n1.value.MaxWeight == 0.25f); CHECK(g_type == 4); CHECK(def.m_refCount == 4);
-    if (fails == 0) printf("00729410_TEST PASS\n"); else printf("00729410_TEST FAIL\n");
-    return fails;
+    for (int kind = 0; kind < 3; ++kind) for (long type = 0; type < 3; ++type) for (g_anim = 0; g_anim < 60; g_anim += 29) for (int count = 0; count < 2; ++count) {
+        SetLookup(true, count); SetFront(kind); Function(g_self, 0, type, 0.625f); char want[100]; sprintf(want, "random%ld %s%s", type, g_anim ? "force0.6250000 " : "", count ? "" : "def-gone "); EXPECT(want); LOOKED(1, count);
+        CHECK(At<float>(g_node, 0xC) == (type == 0 && kind == 1 ? 1.0f : 0.25f) && At<char>(g_node, 0x18) == !(type == 0 && kind == 2) && At<long>(g_node, 8) == (kind == 1 ? 0 : 7));
+    }
+    printf(g_fails ? "00729410_TEST FAIL\n" : "00729410_TEST PASS\n");
+    return g_fails ? 1 : 0;
 }

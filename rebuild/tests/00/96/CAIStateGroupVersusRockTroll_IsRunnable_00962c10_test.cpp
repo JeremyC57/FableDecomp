@@ -1,175 +1,80 @@
-// Behaviour test for 00962c10: body copied from src/00962c10.cpp (CAIStateGroup_VersusRockTroll::IsRunnable), callees stubbed.
-#include <cstdio>
-#include <cstring>
-static int fails = 0;
-#define CHECK(c) do { if (!(c)) { ++fails; printf("FAIL %d: %s\n", __LINE__, #c); } } while (0)
-class CTCBase;
-struct CInterfaceMap {
-    struct SEntry { long type; CTCBase* component; };
-    SEntry* first;
-    SEntry* last;
-    SEntry* LowerBound(const long* type) const
-    {
-        SEntry* it = first;
-        while (it != last && it->type < *type) ++it;
-        return it;
-    }
-};
-class CThing { public:
-    unsigned char _pad0[0x20];
-    unsigned long m_presentBits[9];
-    CInterfaceMap m_interfaces;
-    unsigned char _pad1[0x60 - 0x4c];
-    void* m_pSub60;
-    unsigned char _pad2[0x70 - 0x64];
-    void* PDef;
-    unsigned char _pad3[0x91 - 0x74];
-    unsigned char m_flags91;
-    unsigned char m_flags92;
-    template<class T> bool GetInterfaceX(T** ppOut, long interfaceType)
-    {
-        if (m_presentBits[interfaceType >> 5] & (1UL << (interfaceType & 31))) {
-            long type = interfaceType;
-            CInterfaceMap* map = &m_interfaces;
-            CInterfaceMap::SEntry* it = map->LowerBound(&type);
-            *ppOut = (T*)((it == map->last || interfaceType < it->type) ? map->last : it)->component;
-            return true;
-        }
-        return false;
-    }
-};
-static int g_setPItem = 0; static CThing* g_lastSet = 0;
-struct CBaseIntelligentPointer {
-    virtual void v00() {}
-    CThing* m_pItem;
-    CThing* GetPItem() const { return m_pItem; }
-    CBaseIntelligentPointer() : m_pItem(0) {}
-    ~CBaseIntelligentPointer() {}
-    void SetPItem(CThing* item) { ++g_setPItem; g_lastSet = item; m_pItem = item; }
-};
-class CAIBrain { public:
-    unsigned char _pad[0x18];
-    CThing* PCreature;
-};
-static unsigned long g_ror13Calls = 0;
-unsigned long __fastcall GFROR13(unsigned long value) { ++g_ror13Calls; return (value >> 13) | (value << 19); }
-class CAIStateGroupBase { public:
-    virtual ~CAIStateGroupBase() {}
-    virtual void v01() {} virtual void v02() {} virtual void v03() {} virtual void v04() {} virtual void v05() {}
-    virtual void v06() {} virtual void v07() {} virtual void v08() {}
-    virtual void Cleanup() {}
-    virtual void OnReplace() {}
-    virtual bool IsRunnable() { return false; }
-    virtual void Update() {}
-    virtual void v13() {}
-    virtual long GetTimeToInitiate() { return 0; }
-    virtual void v15() {} virtual void v16() {} virtual void v17() {}
-    CAIBrain* PBrain;
-    long ScriptAIPriority;
-    void* Name_PStringData;
-    unsigned char Terminated;
-    unsigned char Priority;
-    unsigned char Enabled;
-    unsigned char _pad_0x13;
-};
-static unsigned long g_seed = 0;
-struct CWorldR {
-    unsigned long* GetPRandomSeed() { return &g_seed; }
-};
-static CWorldR g_worldR;
-static CThing* g_enemy = 0; static int g_getEnemy = 0;
-struct CTCEnemyTracker {
-    virtual void v00() {}
-    CThing* GetEnemy() { ++g_getEnemy; return g_enemy; }
-};
-static int g_destroyed = 0;
-class CAbilityDef { public:
-    virtual void v00() {}
-    virtual void Destroy() { ++g_destroyed; }
-    long m_refCount;
-    unsigned char _pad08[0xac - 0x08];
-    unsigned long AbilityType;
-    void Release() { if (--m_refCount == 0) Destroy(); }
-};
-template <class T>
-class CDefPointer { public:
-    T* Object;
-    CDefPointer() : Object(0) { }
-    T* operator->() const { return Object; }
-};
-static CAbilityDef* g_ability = 0; static int g_getSubDef = 0;
-class CDefClassBase { public:
-    bool GetSubDef_00485815(CDefPointer<CAbilityDef>* out)
-    {
-        ++g_getSubDef;
-        if (!g_ability) return false;
-        ++g_ability->m_refCount; out->Object = g_ability; return true;
-    }
-};
-struct CIntelligentPointerCreature : CBaseIntelligentPointer {
-    virtual void v00() {}
-    CIntelligentPointerCreature() : CBaseIntelligentPointer() {}
-    CIntelligentPointerCreature(CThing* item) : CBaseIntelligentPointer() { SetPItem(item); }
-    CIntelligentPointerCreature& operator=(const CIntelligentPointerCreature& other) { SetPItem(other.GetPItem()); return *this; }
-};
-inline CDefClassBase* GetThingDef(CThing* thing) { return *(CDefClassBase**)((unsigned char*)thing + 0x70); }
-struct CAIStateGroup_VersusRockTroll : CAIStateGroupBase {
-    CIntelligentPointerCreature PEnemy;
-    bool UseRockThrowing;
-    CWorldR* GetPWorld() { return &g_worldR; }
-    virtual bool IsRunnable();
-};
-
-bool CAIStateGroup_VersusRockTroll::IsRunnable()
+// Behaviour test for 0x00962C10: CAIStateGroup_VersusRockTroll::IsRunnable() -- there is a living enemy of the creature group 0x10000 or 0x8000; it is kept, and a direction is drawn by lot
+// No enemy, a dead one, one without a creature definition, all groups of one bit; many seeds.
+#include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
+static int g_fails;
+#define CHECK(c) do { if (!(c)) { ++g_fails; printf("line %d: %s\n", __LINE__, #c); } } while (0)
+static char g_log[2048]; static void Log(const char* what) { strcat(g_log, what); strcat(g_log, " "); }
+#define EXPECT(s) do { if (strcmp(g_log, s)) { ++g_fails; printf("line %d: ran      %s\n   expected %s\n", __LINE__, g_log, s); } g_log[0] = 0; } while (0)
+template<class T> static T& At(void* object, int offset) { return *(T*)((char*)object + offset); }
+extern "C" void __cdecl Unused() { printf("unexpected call\n"); exit(1); }                                  // what only other functions of the file use
+#pragma comment(linker, "/alternatename:??_G?$CIntelligentPointer@VCThingCreatureBase@@@@UAEPAXI@Z=_Unused")
+static void* g_baseTable[32]; static void* g_defTable[8]; static void* g_manager[2]; static long g_info[2][2] = { { 0x1234, -1 }, { 0x1235, -1 } };
+static char g_base[2][0x40], g_def[2][0x120]; static bool g_has[2]; static int g_strings, g_looked;
+struct Text { const char* Chars; unsigned long Length; };
+extern "C" void* __fastcall MakeString(Text** self, void*, const char* text, long length) { CHECK(length == -1); Text* t = new Text; t->Chars = text; t->Length = strlen(text); *self = t; ++g_strings; return self; }
+extern "C" void __fastcall FreeString(Text** self) { CHECK(*self != 0); delete *self; *self = 0; --g_strings; }
+static void* __fastcall GetInfo(void* base, void*, Text** name) { int k = base == g_base[1]; CHECK(base == g_base[k] && !strcmp((*name)->Chars, "CCreatureDef")); ++g_looked; return g_has[k] ? g_info[k] : 0; }
+extern "C" void** __fastcall GetDefinition(void* manager, void*, void** result, long index) { int k = index - 0x1234; CHECK(manager == g_manager && (k == 0 || k == 1)); *result = g_def[k]; ++At<long>(g_def[k], 4); return result; }
+static void __fastcall DeleteDefinition(void* d) { Log(d == g_def[0] ? "def-gone" : d == g_def[1] ? "def2-gone" : "base-gone"); }
+static void __fastcall Wrong(void*) { ++g_fails; printf("unexpected virtual call\n"); exit(1); }
+static void SetLookup(bool has, long count)            // count: what others hold of the creature's definition; 0 = the row's own handle is the last
 {
-    CTCEnemyTracker* tracker;
-    PBrain->PCreature->GetInterfaceX(&tracker, 8);
-    CThing* enemy = tracker->GetEnemy();
-    CDefPointer<CAbilityDef> holder;
-    if (enemy && !(enemy->m_flags91 & 1)) {
-        bool found = GetThingDef(enemy)->GetSubDef_00485815(&holder);
-        CAbilityDef* ability = holder.Object;
-        if (found && (ability->AbilityType == 0x10000 || ability->AbilityType == 0x8000)) {
-            unsigned long* seed = GetPWorld()->GetPRandomSeed();
-            unsigned long next = *seed * 0x24A1U + 0x24DFU;
-            *seed = next;
-            unsigned long rotated = GFROR13(next);
-            *seed = rotated;
-            UseRockThrowing = rotated % 100 > 50;
-            PEnemy = CIntelligentPointerCreature(enemy);
-            ability->Release();
-            return true;
-        }
-        if (ability)
-            ability->Release();
-    }
-    return false;
+    int i; for (i = 0; i < 32; ++i) g_baseTable[i] = (void*)Wrong; for (i = 0; i < 8; ++i) g_defTable[i] = (void*)Wrong;
+    g_baseTable[1] = g_defTable[1] = (void*)DeleteDefinition; g_baseTable[14] = (void*)GetInfo; memset(g_base, 0, sizeof g_base); memset(g_def, 0, sizeof g_def); g_looked = 0;
+    for (i = 0; i < 2; ++i) { At<void*>(g_base[i], 0) = g_baseTable; At<long>(g_base[i], 4) = 3; At<void*>(g_base[i], 0x1C) = g_manager; At<void*>(g_def[i], 0) = g_defTable; At<long>(g_def[i], 4) = count; g_has[i] = has; }
 }
-static unsigned long Expect(unsigned long seed) { unsigned long n = seed * 0x24A1U + 0x24DFU; return (n >> 13) | (n << 19); }
+#define LOOKED(times, count) CHECK(g_looked == (times) && g_strings == 0 && At<long>(g_def[0], 4) == (count) && At<long>(g_base[0], 4) == 3 && At<long>(g_base[1], 4) == 3)
+#pragma comment(linker, "/alternatename:??0CCharString@@QAE@PBDJ@Z=@MakeString@16")
+#pragma comment(linker, "/alternatename:??1CCharString@@QAE@XZ=@FreeString@4")
+#pragma comment(linker, "/alternatename:?GetPDefFromGlobalIndex@CDefinitionManager@@IAE?AV?$CDefPointer@VCDefClassBase@@@@J@Z=@GetDefinition@16")
+
+struct Part { long Type; void* Object; };
+static void SetParts(char* thing, Part* parts, int n)
+{
+    static Part copies[64][24]; static int calls; static unsigned long turn; int i, k = 0, left; turn = turn * 1103515245u + 12345u; left = !n || (turn >> 24) % 2 ? -1 : (int)((turn >> 16 & 0xFF) % n); ++calls; memset(thing + 0x20, 0, 36);
+    if (left >= 0) {                                    // one component has its bit, but no entry in the map: Fable.exe reads the entry behind the last one then
+        Part* copy = copies[calls % 64]; for (i = 0; i < n; ++i) if (i != left) copy[k++] = parts[i]; copy[k].Type = 0x7FFFFFFF; copy[k].Object = parts[left].Object; for (i = 0; i < n; ++i) At<unsigned long>(thing, 0x20 + (parts[i].Type >> 5) * 4) |= 1UL << (parts[i].Type & 31); parts = copy; n = k;
+    }
+    for (i = 0; i < n; ++i) At<unsigned long>(thing, 0x20 + (parts[i].Type >> 5) * 4) |= 1UL << (parts[i].Type & 31); At<Part*>(thing, 0x44) = parts; At<Part*>(thing, 0x48) = parts + n; At<Part*>(thing, 0x4C) = parts + n;
+}
+
+extern "C" bool __fastcall Function(void* self);
+#pragma comment(linker, "/alternatename:@Function@4=?IsRunnable@CAIStateGroup_VersusRockTroll@@MAE_NXZ")
+static char g_self[0x30], g_brain[0x20], g_creature[0xC0], g_enemy[0xC0], g_other[4], g_world[4]; static void* g_targeting[1]; static unsigned long g_seed; static bool g_none; static int g_pointers;
+static void* __fastcall GetEnemy(void* t) { CHECK(t == g_targeting); Log("enemy"); return g_none ? 0 : g_enemy; }
+#pragma pack(push, 1)
+struct Pointer { void* Table; void* Item; };
+#pragma pack(pop)
+extern "C" void* __fastcall MakePointer(Pointer* p) { p->Item = 0; ++g_pointers; return p; }
+extern "C" void __fastcall FreePointer(Pointer* p) { p->Item = 0; --g_pointers; }
+extern "C" void __fastcall SetItem(Pointer* p, void*, void* item) { p->Item = item; }
+extern "C" void* __fastcall GetItem(const Pointer* p) { return p->Item; }
+extern "C" void* __fastcall GetWorld(const void* self) { CHECK(self == g_self); return g_world; }
+extern "C" unsigned long* __fastcall GetSeed(const void* world) { CHECK(world == g_world); Log("seed"); return &g_seed; }
+extern "C" unsigned long __fastcall Turn(unsigned long value) { return value >> 13 | value << 19; }
+#pragma comment(linker, "/alternatename:??0CBaseIntelligentPointer@@QAE@XZ=@MakePointer@4")
+#pragma comment(linker, "/alternatename:??1CBaseIntelligentPointer@@UAE@XZ=@FreePointer@4")
+#pragma comment(linker, "/alternatename:?SetPItem@CBaseIntelligentPointer@@QAEXPAVCBaseObject@@@Z=@SetItem@12")
+#pragma comment(linker, "/alternatename:?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ=@GetItem@4")
+#pragma comment(linker, "/alternatename:?GetWorld@CAIStateGroupBase@@IBEAAVCWorld@@XZ=@GetWorld@4")
+#pragma comment(linker, "/alternatename:?GetWorldSeed@CWorld@@QBEPAKXZ=@GetSeed@4")
+#pragma comment(linker, "/alternatename:?GFROR13@@YIJK@Z=@Turn@4")
+static void Prepare(int k, bool has, int count, unsigned long group, bool dead, bool neighbours)
+{
+    static void* table[32]; for (int i = 0; i < 32; ++i) table[i] = (void*)Wrong; table[29] = (void*)GetEnemy; g_targeting[0] = table; SetLookup(has, count); At<unsigned long>(g_def[0], 0xAC) = group; At<void*>(g_enemy, 0x70) = g_base[0]; g_enemy[0x91] = (char)(dead ? 0x7F : 0x7E); memset(g_self, 0x5A, sizeof g_self); At<void*>(g_self, 4) = g_brain; At<void*>(g_brain, 0x18) = g_creature;
+    static Part p[3]; int n = 0; if (neighbours) { p[n].Type = 7; p[n++].Object = g_other; } p[n].Type = 8; p[n++].Object = g_targeting; if (neighbours) { p[n].Type = 9; p[n++].Object = g_other; } SetParts(g_creature, p, n); g_seed = k * 0x12345u + 77; At<void*>(g_self, 0x18) = 0; At<void*>(g_self, 0x21) = 0;
+}
+static bool Lucky() { unsigned long s = g_seed * 0x24A1 + 0x24DF; return (s >> 13 | s << 19) % 100 > 50; }
+
 int main()
 {
-    static CThing creature, enemy; static CAIBrain brain; static CTCEnemyTracker tracker; static CDefClassBase classDef; static CAbilityDef ability;
-    memset(&creature, 0, sizeof(creature)); memset(&enemy, 0, sizeof(enemy));
-    CInterfaceMap::SEntry entries[2] = { { 2, 0 }, { 8, (CTCBase*)&tracker } };
-    creature.m_interfaces.first = entries; creature.m_interfaces.last = entries + 2; creature.m_presentBits[0] |= 1UL << 8;
-    enemy.PDef = &classDef; brain.PCreature = &creature; ability.m_refCount = 1; g_ability = &ability;
-    CAIStateGroup_VersusRockTroll g; g.PBrain = &brain; g.UseRockThrowing = false;
-    // no enemy: not runnable, no lookup
-    g_enemy = 0; CHECK(!g.IsRunnable()); CHECK(g_getEnemy == 1 && g_getSubDef == 0);
-    // dead enemy: not runnable
-    g_enemy = &enemy; enemy.m_flags91 = 1; CHECK(!g.IsRunnable()); CHECK(g_getSubDef == 0);
-    // alive enemy without an ability def: not runnable, nothing released
-    enemy.m_flags91 = 0; g_ability = 0; CHECK(!g.IsRunnable()); CHECK(g_getSubDef == 1 && g_destroyed == 0 && g_setPItem == 0);
-    // alive enemy with another ability type: not runnable, the def released
-    g_ability = &ability; ability.AbilityType = 0x4000; CHECK(!g.IsRunnable()); CHECK(ability.m_refCount == 1 && g_setPItem == 0);
-    // rock troll ability 0x10000: runnable, the seed stepped, the enemy remembered, rock throwing from the draw
-    ability.AbilityType = 0x10000; g_seed = 5; unsigned long expected = Expect(5);
-    CHECK(g.IsRunnable()); CHECK(g_seed == expected && g_ror13Calls == 1); CHECK(g.UseRockThrowing == (expected % 100 > 50)); CHECK(g_lastSet == &enemy && g.PEnemy.m_pItem == &enemy); CHECK(ability.m_refCount == 1 && g_destroyed == 0);
-    // ability 0x8000 also qualifies; find a seed giving the other outcome
-    ability.AbilityType = 0x8000; unsigned long s = 0; while ((Expect(s) % 100 > 50) == (expected % 100 > 50)) ++s;
-    g_seed = s; CHECK(g.IsRunnable()); CHECK(g.UseRockThrowing == (Expect(s) % 100 > 50) && g.UseRockThrowing != (expected % 100 > 50));
-    // a def held only by the lookup is destroyed on the runnable path
-    ability.m_refCount = 0; CHECK(g.IsRunnable()); CHECK(g_destroyed == 1);
-    if (fails == 0) printf("00962c10_TEST PASS\n"); else printf("00962c10_TEST FAIL\n");
-    return fails;
+    for (int k = 0; k < 128; ++k) for (int bit = -1; bit < 32; ++bit) {
+        bool has = k & 1, dead = (k & 4) != 0; int count = k >> 3 & 1; g_none = (k & 2) != 0; unsigned long group = bit < 0 ? 0 : 1ul << bit; Prepare(k + bit, has, count, group, dead, (k & 16) != 0); bool looks = !g_none && !dead, runs = looks && has && (bit == 15 || bit == 16), lucky = Lucky();
+        char was[sizeof g_self]; memcpy(was, g_self, sizeof was); CHECK(Function(g_self) == runs); char want[100]; sprintf(want, "enemy %s%s", runs ? "seed " : "", looks && has && !count ? "def-gone " : ""); EXPECT(want); LOOKED(looks ? 1 : 0, count); CHECK(g_pointers == 0);
+        if (runs) { At<void*>(was, 0x18) = g_enemy; was[0x1C] = lucky; } CHECK(!memcmp(was, g_self, sizeof was));
+    }
+    printf(g_fails ? "00962c10_TEST FAIL\n" : "00962c10_TEST PASS\n");
+    return g_fails ? 1 : 0;
 }

@@ -5,6 +5,8 @@
 #ifdef _MSC_VER
 #pragma optimize("s",on)
 #endif
+#define FABLE_RETAIL_CDEFINITIONMANAGER_GETDEF_GLOBAL_BODY
+#define FABLE_RETAIL_CDEFPOINTER_SETDYNAMICCAST_REREAD
 #define FABLE_RETAIL_CVECTORMAP_LOWERBOUND_SPEED_OWNER
 #define FABLE_RETAIL_CVECTORMAP_CONST_LOWERBOUND_SPEED_OWNER_PASS27
 #define FABLE_RETAIL_TRADE_COMPONENT_QUERY_PASS33
@@ -59,14 +61,6 @@
 #ifdef _MSC_VER
 #pragma optimize("s",on)
 #endif
-template<> bool CDefinitionManager::GetDef<CThingBaseDef>(long index,CDefPointer<const CThingBaseDef>* output)const
-{
-    if(index<=0)return false;
-    CDefPointer<const CDefClassBase> definition=GetPDefFromGlobalIndex(index);
-    if(definition.IsNull())return false;
-    output->SetDynamicCast(definition);
-    return true;
-}
 template<> bool CDefClassBase::GetSubDef<CHeroSuitDef>(CDefPointer<const CHeroSuitDef>* output)const
 {
     const CSubDefInfo* info=GetPSubDefInfo("CHeroSuitDef");

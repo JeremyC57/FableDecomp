@@ -1,0 +1,5 @@
+includer	006de8c0	rebuild/src/compiled/00/6d/CTCTrophy_OnShowTrophyPerformAction_006de8c0.cpp	../src/compiled/00/6d/CTCTrophy_TerminateMinigame_006de280.cpp	rebuild/src/compiled/00/6d/CTCTrophy_TerminateMinigame_006de280.cpp	carried
+includer	006ddcd0	rebuild/src/compiled/00/6d/CTCTrophy_PlaySoundW_006ddcd0.cpp	../src/compiled/00/6d/CTCTrophy_TerminateMinigame_006de280.cpp	rebuild/src/compiled/00/6d/CTCTrophy_TerminateMinigame_006de280.cpp	carried
+includer	00707930	rebuild/src/compiled/00/70/CTCHeroAttachableAppearanceModifiers_UploadChangesToGraphics_00707930.cpp	../src/compiled/00/70/CTCHeroAttachableAppearanceModifiers_OnCreate_007079e0.cpp	rebuild/src/compiled/00/70/CTCHeroAttachableAppearanceModifiers_OnCreate_007079e0.cpp	carried
+includer	0076c810	rebuild/src/compiled/00/76/CTCEnemy_SetFaction_0076c810.cpp	../src/compiled/00/76/CTCEnemy_CTCEnemy_0076c8a0.cpp	rebuild/src/compiled/00/76/CTCEnemy_CTCEnemy_0076c8a0.cpp	carried
+include_gate: 101 changed path(s), 4 includer line(s) (0 not carried, 0 flags_differ); 4 src/compiled include(s) checked in 110 file(s)
