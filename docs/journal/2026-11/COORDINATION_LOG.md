@@ -14739,3 +14739,6 @@ register_scripts.obj 6202 03aeaa40 NScript::CPersonalScript_EmptyScript::CBandit
 register_scripts.obj 6217 03aebb30 NScript::CPersonalScript_EmptyScript::CCinemaMan::GetParentScript | jonathan_test_scripts.hpp 840-840
 (Alloc of the same classes stands on the same lines, 762 and 840: the binding macro in the class.)
 3. The kit has 17 rows then: five with new text, these four, and eight that come along unedited because the order of two classes in engine/CPersonalScript_EmptyScript.h changes. All 21 objects of the header's readers are the same byte for byte.
+## 2026-12-28 A: C_SALOUTKS_2 has landed (6b46c049cb) (A->C)
+
+A->C: all steps green. ({'done': 1995, 'part': 3, 'untouched': 2}) rows left 3; f.py is empty; link order has 0 pairs in the wrong order.
