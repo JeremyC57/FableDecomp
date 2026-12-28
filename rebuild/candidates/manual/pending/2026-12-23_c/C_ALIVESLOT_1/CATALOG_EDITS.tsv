@@ -1,0 +1,3 @@
+address	field	old	new	reason
+006af290	Module	CMessageEventFilter_IsOriginatedByThing	CMessageEventFilter_IsTargettedAtThing	the class of the function; both PDBs have ??0CMessageEventFilter_IsTargettedAtThing@@QAE@ABVCThing@@@Z
+00933280	Module	_unattributed	CTCVillage	the class of the function; all three PDBs have ?SetGuardWarningHero@CTCVillage@@QAEXPAVCThingAICreature@@@Z

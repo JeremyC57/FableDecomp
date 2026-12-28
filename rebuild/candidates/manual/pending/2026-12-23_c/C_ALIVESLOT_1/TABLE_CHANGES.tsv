@@ -1,0 +1,14 @@
+action	symbol	target	witness	note
+delete	??0CMessageEventFilter_IsOriginatedByThing@@QAE@PBVCThing@@@Z	006af290	0091cdc0	respell_batch C_ALIVESLOT_1: every binder of this spelling is respelt (006af290,0091cdc0,009226b0,0092c5a0,009683a0)
+rewitness	??_7CIntelligentPointer@@6B@	0123e7e0	0094d480	respell_batch C_ALIVESLOT_1: the witness is respelt; 2 binders remain
+rewitness	??_7CIntelligentPointerCreature@@6B@	0123e7e0	00968bc0	respell_batch C_ALIVESLOT_1: the witness is respelt; 2 binders remain
+delete	?FindMostRecentMessage@CMessageEventManager@@QAEPAVCMessageEvent@@ABV?$CFilter_Bind2@VCMessageEventFilter_IsOfType@@VCMessageEventFilter_IsOriginatedByThing@@@@@Z	008d46d0	0091cdc0	respell_batch C_ALIVESLOT_1: every binder of this spelling is respelt (0091cdc0,009226b0,0092c5a0)
+rewitness	?FindMostRecentMessage@CMessageEventManager@@QAEPAVCMessageEvent@@ABV?$CFilter_Bind2@VCMessageEventFilter_IsOfType@@VCMessageEventFilter_IsTargettedAtThing@@@@@Z	008d46d0	008d04e0	respell_batch C_ALIVESLOT_1: the witness is respelt; 1 binders remain
+delete	?FindMostRecentMessage@CMessageEventManager@@QBEPBVCMessageEvent@@ABUCFilter_Bind2@@@Z	008d46d0	00969760	respell_batch C_ALIVESLOT_1: every binder of this spelling is respelt (00969760)
+delete	?IsModeActive@CTCModeManager42@@QBE_NK@Z	00811340	0092c5a0	respell_batch C_ALIVESLOT_1: every binder of this spelling is respelt (0092c5a0)
+delete	?SetCriminalHandler@CTCVillage@@QAEXPAVCThing@@@Z	00933280	009331e0	respell_batch C_ALIVESLOT_1: every binder of this spelling is respelt (009331e0)
+delete	?WaitForMessage@CAIStateGroup_TavernKeeper@@QAEJJABV?$CFilter_Bind2@VCMessageEventFilter_IsOfType@@VCMessageEventFilter_IsOriginatedByThing@@@@PAPAVCMessageEvent@@@Z	00969760	009683a0	respell_batch C_ALIVESLOT_1: every binder of this spelling is respelt (009683a0)
+add	?OnReplace@CAIStateGroup_MinionGuardReactToCriminal@@UAEXXZ	009331e0	009331e0	respell_batch C_ALIVESLOT_1: the PDB spelling, bound by 009331e0
+add	??$AIAction_WaitForMessageCallback@V?$CFilter_Bind2@VCMessageEventFilter_IsOfType@@VCMessageEventFilter_IsTargettedAtThing@@@@@CAIStateGroupBase@@IAE?AW4EAIActionReturn@@W4EAIActionRepeat@@ABV?$CFilter_Bind2@VCMessageEventFilter_IsOfType@@VCMessageEventFilter_IsTargettedAtThing@@@@PAPBVCMessageEvent@@@Z	00969760	009683a0	respell_batch C_ALIVESLOT_1: the PDB spelling, bound by 009683a0
+add	?Main@CBalverineFightingGuard@CQ_MinionClifftopChaseScript@NScript@@EAEXXZ	00da6d50	00da6d50	respell_batch C_ALIVESLOT_1: the PDB spelling, bound by 00da6d50
+add	?Main@CCorneredGuard@CQ_MinionClifftopChaseScript@NScript@@EAEXXZ	00da7830	00da7830	respell_batch C_ALIVESLOT_1: the PDB spelling, bound by 00da7830
