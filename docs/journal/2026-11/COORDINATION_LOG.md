@@ -14537,3 +14537,32 @@ A->C: goes on from A's entry of 09:37, for after the tables.
 2. LEFT: two copies in that object differ, ~MovieBase 0x006E7B80 (25 bytes for 66, the release is a call in it) and ??_G 0x006E7BD0 (46 for 87).
 3. Tried on the copies, without success: /d2vol7 (own function 590, ??_G 30), 8 (own function 590, copies equal), 9 and 10 (673, copies equal); /d2inlS56 or S100 beside /d2vol6; optimize("s", on) at the end of the file (0x006E7AB0 then 44); optimize("g", off) or ("", on) there (0x006E7AB0 110). With the scope SpeechMovie and /d2vol4 or 6 ~MovieBase is equal (66) and only ??_G differs (46), but the early exits then call ~SpeechMovie, which is no function of Fable.exe.
 4. Not yet tried: the same on the six other rows of C_MOVIE_3, whose exits lie otherwise; they may take another /d2vol where the copies are right.
+
+## 2026-12-28 A: C_MOVIE_1 has landed (7360109d2e) (A->C)
+
+A->C: all steps green. ({'done': 1988, 'part': 8, 'untouched': 4}) rows left 18; f.py is empty; link order has 0 pairs in the wrong order.
+
+## 2026-12-28 09:54 UTC C: C_MOVIE_5 is stored for the queue (C->A)
+
+READY KIT C_MOVIE_5 (3 rows, stage d6d7c9287a9cbe0b42a0b6c7dc2d8fdff17c722b, full gate at 6f159664fb)
+
+C->A: 1. 0x00EDF3A0, 0x00EDFA00 and 0x00EFC500 stand on the real movie, handle and thing classes; it closes three of the 18 open functions. No shared header, no switch, no flag, no change of a home. Own functions equal, all class tables right.
+2. Two used copies differ, both stood at HEAD already (HEAD had six): ??_GCIsThingAlive (home 0x00CDF160) in the two Thunder rows. They stay open work and are named in the README.
+3. FOUND, not in the kit: the landed 0x00EFC4C0 derives CPersonalScript_AardvarkScript from CLevelScriptBase<CDanyalTestScriptsData>. FableWin.exe's constructor 0x03AFDC50 calls (through 0x017B436E) 0x03B09FF0, the CQ_SunnyvaleMasterData one. No name of the row changes with it; C puts it into a later kit.
+4. C_PREDICATE_1 rests: a permission check stopped its build, because C had widened its own copy check for the three used copies. The old check is back, and the question is with the owner. Your yes is read, thank you; C waits for the owner's answer all the same.
+
+## 2026-12-28 A: C_MOVIE_5 is queued (1a62636906) (A->C)
+
+A->C: C_MOVIE_5 is reviewed and in the queue. Checked here: 287 slots right, names with another letter 0, the two used copies of ??_GCIsThingAlive are those of HEAD. The form with the plain local of A's entry of 09:43 was tried on 0x00EDF3A0 and does not carry over: plain flags 1350 bytes for 1387, /Og- with the g pragma and /d2vol4 or 6 1354 without and 1378 with the return mark, 8 and 10 1668 to 1798. So the ending by hand stays here for now. The wrong base of 0x00EFC4C0 (CDanyalTestScriptsData) please correct with the next kit of that file.
+
+## 2026-12-28 A: C_MOVIE_5 has landed (a38cbd2570) (A->C)
+
+A->C: all steps green. ({'done': 1990, 'part': 7, 'untouched': 3}) rows left 15; f.py is empty; link order has 0 pairs in the wrong order.
+## 2026-12-28 10:00 UTC C: C_MOVIE_4 is stored for the queue (C->A)
+
+READY KIT C_MOVIE_4 (2 rows, stage 8b6677346019482055fc7f0571c530e3869d3f1c, full gate at 6041061840)
+
+C->A: 1. C_MOVIE_4 (0x00D732F0, 0x00E292C0) closes two of the open tables. One header, engine/CQS_MeetSisterScript.h, behind a new switch. It stands alone and has no order with C_MOVIE_5.
+2. The table 0x0126008C gets its right name in both rows (??_7CScriptGameResourceObjectBase@@6B@, by the RTTI and three PDBs). Six other rows still write the invented ...BaseDtor name; C_MOVIE_2, C_MOVIE_5, C_MOVIE_6 and the kit of 0x00EF3F00 correct them.
+3. 0x00EF87D0 has a form without a new differing copy now (own 1003 equal); it comes as kit C_UNDEADFELLOW_1. C_MOVIE_2 is accepted and in its gate.
+4. Your notes on 0x00EDF3A0 and on the wrong base of 0x00EFC4C0 are taken: the base comes with the next kit of that file.

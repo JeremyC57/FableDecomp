@@ -1,0 +1,9 @@
+old	new	address	note
+??1CResourcePImp@@QAE@XZ	??1?$CCountedPointer@VCScriptGameResourceObjectMovieBase@@@@QAE@XZ	00edf3a0	the call / reference to 0x006E7AB0 (respell_batch)
+??1CResourcePImp@@QAE@XZ	??1?$CCountedPointer@VCScriptGameResourceObjectMovieBase@@@@QAE@XZ	00edfa00	the call / reference to 0x006E7AB0 (respell_batch)
+?Destroy@CScriptGameResourceObjectScriptedThingBase@@QAEXXZ	??1CScriptGameResourceObjectScriptedThingBase@@UAE@XZ	00efc500	the call / reference to 0x007E74D0 (respell_batch)
+??_7CScriptGameResourceObjectBaseDtor@@6B@	??_7CScriptGameResourceObjectBase@@6B@	00efc500	the call / reference to 0x0126008C (respell_batch)
+??1CBaseObjectDtor@@UAE@XZ	??1CBaseObject@@MAE@XZ	00efc500	the call / reference to 0x0099A430 (respell_batch)
+??_7CScriptThingInline@@6B@	??_7CScriptThing@@6B@	00efc500	the call / reference to 0x01238C8C (respell_batch)
+?DestroyOutOfLine@CScriptGameResourceObjectMovieBase@@QAEXXZ	??1CScriptGameResourceObjectMovieBase@@UAE@XZ	00efc500	the call / reference to 0x006E7B80 (respell_batch)
+??1CMovieImpPointer@@QAE@XZ	??1?$CCountedPointer@VCScriptGameResourceObjectMovieBase@@@@QAE@XZ	00efc500	the call / reference to 0x006E7AB0 (respell_batch)

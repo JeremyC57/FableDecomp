@@ -6363,3 +6363,5 @@ date	account	item	kind	status	note
 2026-12-28	C	00415e50	naming	done	C_NETSERVER_1 landed, checked
 2026-12-28	C	rebuild/include/engine/CQ_TraderConflictEvilScript.h	naming	claimed	C_SCRIPTEDTHING_2 (B2): one new switch, off by default
 2026-12-28	C	00deb000,00eb10c0,00eb15c0,00eb19c0,00eb23e0,00eb3740,00eb4f80	naming	done	C_MOVIE_3 landed 4401271c08, checked
+2026-12-28	C	00df4be0,00ce15e0	naming	done	C_MOVIE_1 landed 7360109d2e, checked
+2026-12-28	C	rebuild/include/engine/CQ_TentacleKrakenBossFightScript.h,rebuild/include/engine/CScriptGameResourceObjectMovieBase.h	naming	done	C_MOVIE_1 landed 7360109d2e: both switches are off by default

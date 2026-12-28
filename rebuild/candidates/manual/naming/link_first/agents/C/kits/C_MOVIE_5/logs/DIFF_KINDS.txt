@@ -1,0 +1,773 @@
+# C_MOVIE_5: every changed line against 08b4dba430: 3 source files, 1060 lines. X is the class the row declares.
+# lines	files	pattern
+39	3	- };
+9	3	+ {
+8	1	- }
+7	3	- virtual ~X(); // ...
+6	3	+ }
+6	2	- (empty line)
+5	3	- namespace NScript {
+5	3	- public:
+4	3	+ (empty line)
+3	3	+ #define FABLE_RETAIL_BASE_OBJECT
+3	3	+ #define FABLE_RETAIL_CCHARSTRING
+3	3	+ #define FABLE_RETAIL_CDEFSTRINGTABLE
+3	3	+ #define FABLE_RETAIL_CLEVELSCRIPTBASE
+3	3	+ #define FABLE_RETAIL_DEF_CLASS_BASE
+3	3	+ #define FABLE_RETAIL_EMPTY_SCRIPT_THING_CLEANUP_PASS31
+3	3	+ #define FABLE_RETAIL_NSCRIPT
+3	3	+ #define FABLE_RETAIL_SCRIPTEDTHING_FOLLOW_ROUTE
+3	3	+ #include "engine/CGameScriptInterfaceBase.h"
+3	3	+ #include "engine/CQ_SunnyvaleMasterData.h"
+3	3	+ #include "engine/CScriptGameResourceObjectMovieBase.h"
+3	3	+ #include "engine/CScriptGameResourceObjectScriptedThingBase.h"
+3	3	+ #include "engine/EScriptAIPriority.h"
+3	3	+ #include "engine/ETextGroupSelectionMethod.h"
+3	3	+ #include "fable_string.h"
+3	3	+ #undef FABLE_RETAIL_SCRIPTEDTHING_FOLLOW_ROUTE
+3	3	- #define FABLE_RETAIL_NSCRIPT
+3	3	- enum ETextGroupSelectionMethod;
+3	3	- protected:
+3	3	- struct CScriptThingImpl;
+3	3	- virtual CScriptThing GetScriptThing() const; // ...
+3	3	- virtual CScriptThing& GetHero(); // ...
+3	3	- virtual bool IsPerformingScriptTask() const; // ...
+3	3	- virtual float GetHealth(const CScriptThing& thing) const; // ...
+3	3	- virtual void NewScriptFrame() const; // ...
+3	3	- virtual void PauseAllNonScriptedEntities(bool pause); // ...
+3	3	- virtual void StartMovieSequence(const CCharString& name, CScriptGameResourceObjectMovieBase& movie); // ...
+3	1	- {
+2	2	+ #define FABLE_RETAIL_CENTITYSCRIPTBASE_ORIGINAL_MEMBERS
+2	2	+ #define FABLE_RETAIL_CISTHINGALIVE_CALLED_THING_COPY
+2	2	+ #define FABLE_RETAIL_CPREDICATEBASE_NOVTABLE
+2	2	+ #define FABLE_RETAIL_CSCRIPTTHING_IMPLICIT_COPY
+2	2	+ #define FABLE_RETAIL_CV_TRAVELLINGHEROESSCRIPT_THUNDER
+2	2	+ #include "engine/CIsThingAlive.h"
+2	2	+ #include "engine/CScriptThing.h"
+2	2	+ #include "engine/CV_TravellingHeroesScript.h"
+2	2	+ #include "engine/EScriptEntityMoveType.h"
+2	2	+ #include "engine/fable_script_distance.h"
+2	2	- #define FABLE_SLOT_FIRST 1
+2	2	- #define FABLE_SLOT_LAST 78
+2	2	- #include "engine/CPredicateBase.h"
+2	2	- #include "engine/CScriptThingSlots.h"
+2	2	- #include "engine/fable_slot_types.h"
+2	2	- #undef FABLE_RETAIL_NSCRIPT
+2	2	- class C3DVector;
+2	2	- enum EScriptAIPriority;
+2	2	- enum EScriptEntityMoveType;
+2	2	- private:
+2	2	- typedef long EGameflowPosition;
+2	2	- virtual CPredicateBase* Clone() const;
+2	2	- virtual CScriptThing GetThingWithScriptName(const CCharString& name) const; // ...
+2	2	- virtual bool IsCameraPosOnScreen(const C3DVector& position) const; // ...
+2	2	- virtual bool StartScriptingEntity(const CScriptThing& thing, CScriptGameResourceObjectScriptedThingBase& handle, EScriptAIPriority priority); // ...
+2	2	- virtual bool operator()() const;
+2	2	- virtual void EntityForceToLookAtThing(const CScriptThing& thing, const CScriptThing& target) const; // ...
+2	2	- virtual void EntitySetAsUseMovementInActions(const CScriptThing& thing, bool use) const; // ...
+2	2	- virtual void EntitySetFacingAngleTowardsThing(const CScriptThing& thing, const CScriptThing& target, bool a) const; // ...
+2	2	- virtual void EntityTeleportToThing(const CScriptThing& thing, const CScriptThing& target, bool a) const; // ...
+2	2	- virtual void Main();
+2	2	- virtual void MoveToThing(const CScriptThing& thing, float speed, EScriptEntityMoveType moveType, bool a, bool b, bool c, bool d); // ...
+2	2	- virtual void RemoveThing(const CScriptThing& thing, bool a, bool b) const; // ...
+2	2	- virtual void SetIsPushableByHero(CScriptThing thing, bool pushable); // ...
+2	2	- virtual void SetLookForFiniteTime(CScriptThing thing, bool finite); // ...
+2	2	- virtual void SetThingPersistent(const CScriptThing& thing, bool persistent) const; // ...
+2	2	- virtual void Speak(const CScriptThing& listener, const char* text, ETextGroupSelectionMethod method, bool a, bool b, bool c); // ...
+2	2	- virtual void e00();
+2	2	- virtual void g000(); virtual void g001(); virtual void g002(); virtual void g003(); virtual void g004(); virtual void g005(); virtual void g006();
+2	2	- virtual void g009(); virtual void g010(); virtual void g011(); virtual void g012(); virtual void g013(); virtual void g014(); virtual void g015(); virtual void g016();
+2	2	- virtual void g017(); virtual void g018(); virtual void g019(); virtual void g020(); virtual void g021(); virtual void g022(); virtual void g023(); virtual void g024();
+2	2	- virtual void g025(); virtual void g026(); virtual void g027(); virtual void g028(); virtual void g029(); virtual void g030(); virtual void g031(); virtual void g032();
+2	2	- virtual void g033(); virtual void g034(); virtual void g035(); virtual void g036(); virtual void g037(); virtual void g038(); virtual void g039(); virtual void g040();
+2	2	- virtual void g041(); virtual void g042(); virtual void g043(); virtual void g044(); virtual void g045(); virtual void g046(); virtual void g047(); virtual void g048();
+2	2	- virtual void g049(); virtual void g050(); virtual void g051(); virtual void g052(); virtual void g053(); virtual void g054(); virtual void g055(); virtual void g056();
+2	2	- virtual void g057(); virtual void g058(); virtual void g059(); virtual void g060(); virtual void g061(); virtual void g062(); virtual void g063(); virtual void g064();
+2	2	- virtual void g065(); virtual void g066(); virtual void g067(); virtual void g068(); virtual void g069();
+2	2	- virtual void g071();
+2	2	- virtual void g073(); virtual void g074(); virtual void g075(); virtual void g076(); virtual void g077(); virtual void g078(); virtual void g079(); virtual void g080();
+2	2	- virtual void g081(); virtual void g082(); virtual void g083(); virtual void g084(); virtual void g085(); virtual void g086(); virtual void g087(); virtual void g088();
+2	2	- virtual void g089(); virtual void g090(); virtual void g091(); virtual void g092(); virtual void g093(); virtual void g094(); virtual void g095(); virtual void g096();
+2	2	- virtual void g097(); virtual void g098(); virtual void g099(); virtual void g100(); virtual void g101(); virtual void g102(); virtual void g103(); virtual void g104();
+2	2	- virtual void g105(); virtual void g106(); virtual void g107();
+2	2	- virtual void g109(); virtual void g110(); virtual void g111(); virtual void g112(); virtual void g113(); virtual void g114(); virtual void g115(); virtual void g116();
+2	2	- virtual void g117(); virtual void g118(); virtual void g119(); virtual void g120(); virtual void g121(); virtual void g122(); virtual void g123(); virtual void g124();
+2	2	- virtual void g125(); virtual void g126(); virtual void g127(); virtual void g128(); virtual void g129(); virtual void g130(); virtual void g131(); virtual void g132();
+2	2	- virtual void g133(); virtual void g134(); virtual void g135(); virtual void g136(); virtual void g137(); virtual void g138(); virtual void g139(); virtual void g140();
+2	2	- virtual void g141(); virtual void g142(); virtual void g143(); virtual void g144(); virtual void g145(); virtual void g146(); virtual void g147(); virtual void g148();
+2	2	- virtual void g149(); virtual void g150(); virtual void g151(); virtual void g152(); virtual void g153(); virtual void g154(); virtual void g155(); virtual void g156();
+2	2	- virtual void g157(); virtual void g158(); virtual void g159(); virtual void g160(); virtual void g161(); virtual void g162(); virtual void g163(); virtual void g164();
+2	2	- virtual void g165(); virtual void g166(); virtual void g167(); virtual void g168(); virtual void g169(); virtual void g170(); virtual void g171(); virtual void g172();
+2	2	- virtual void g173(); virtual void g174(); virtual void g175(); virtual void g176(); virtual void g177(); virtual void g178(); virtual void g179(); virtual void g180();
+2	2	- virtual void g181(); virtual void g182(); virtual void g183(); virtual void g184(); virtual void g185(); virtual void g186(); virtual void g187(); virtual void g188();
+2	2	- virtual void g189(); virtual void g190(); virtual void g191(); virtual void g192(); virtual void g193(); virtual void g194(); virtual void g195(); virtual void g196();
+2	2	- virtual void g197(); virtual void g198(); virtual void g199(); virtual void g200(); virtual void g201(); virtual void g202(); virtual void g203(); virtual void g204();
+2	2	- virtual void g205(); virtual void g206(); virtual void g207(); virtual void g208(); virtual void g209(); virtual void g210(); virtual void g211(); virtual void g212();
+2	2	- virtual void g213(); virtual void g214(); virtual void g215(); virtual void g216(); virtual void g217(); virtual void g218(); virtual void g219(); virtual void g220();
+2	2	- virtual void g221(); virtual void g222(); virtual void g223(); virtual void g224(); virtual void g225(); virtual void g226(); virtual void g227(); virtual void g228();
+2	2	- virtual void g229(); virtual void g230(); virtual void g231(); virtual void g232(); virtual void g233(); virtual void g234(); virtual void g235(); virtual void g236();
+2	2	- virtual void g237(); virtual void g238(); virtual void g239(); virtual void g240(); virtual void g241(); virtual void g242(); virtual void g243(); virtual void g244();
+2	2	- virtual void g245(); virtual void g246(); virtual void g247(); virtual void g248(); virtual void g249(); virtual void g250(); virtual void g251(); virtual void g252();
+2	2	- virtual void g253(); virtual void g254(); virtual void g255(); virtual void g256(); virtual void g257(); virtual void g258(); virtual void g259(); virtual void g260();
+2	2	- virtual void g261(); virtual void g262(); virtual void g263();
+2	2	- virtual void g265(); virtual void g266(); virtual void g267(); virtual void g268(); virtual void g269(); virtual void g270(); virtual void g271(); virtual void g272();
+2	2	- virtual void g273(); virtual void g274(); virtual void g275(); virtual void g276(); virtual void g277(); virtual void g278(); virtual void g279(); virtual void g280();
+2	2	- virtual void g281(); virtual void g282(); virtual void g283(); virtual void g284(); virtual void g285(); virtual void g286(); virtual void g287(); virtual void g288();
+2	2	- virtual void g289(); virtual void g290(); virtual void g291(); virtual void g292(); virtual void g293(); virtual void g294(); virtual void g295(); virtual void g296();
+2	2	- virtual void g297(); virtual void g298(); virtual void g299(); virtual void g300(); virtual void g301(); virtual void g302(); virtual void g303(); virtual void g304();
+2	2	- virtual void g305(); virtual void g306(); virtual void g307(); virtual void g308(); virtual void g309(); virtual void g310(); virtual void g311(); virtual void g312();
+2	2	- virtual void g313(); virtual void g314(); virtual void g315(); virtual void g316(); virtual void g317(); virtual void g318(); virtual void g319(); virtual void g320();
+2	2	- virtual void g321(); virtual void g322(); virtual void g323(); virtual void g324(); virtual void g325(); virtual void g326(); virtual void g327(); virtual void g328();
+2	2	- virtual void g329(); virtual void g330(); virtual void g331(); virtual void g332(); virtual void g333(); virtual void g334(); virtual void g335(); virtual void g336();
+2	2	- virtual void g337(); virtual void g338(); virtual void g339(); virtual void g340(); virtual void g341(); virtual void g342(); virtual void g343(); virtual void g344();
+2	2	- virtual void g345(); virtual void g346(); virtual void g347(); virtual void g348(); virtual void g349(); virtual void g350(); virtual void g351(); virtual void g352();
+2	2	- virtual void g353(); virtual void g354(); virtual void g355(); virtual void g356(); virtual void g357(); virtual void g358(); virtual void g359(); virtual void g360();
+2	2	- virtual void g361(); virtual void g362(); virtual void g363(); virtual void g364(); virtual void g365(); virtual void g366(); virtual void g367(); virtual void g368();
+2	2	- virtual void g369();
+2	2	- virtual void g371(); virtual void g372(); virtual void g373(); virtual void g374(); virtual void g375(); virtual void g376(); virtual void g377(); virtual void g378();
+2	2	- virtual void g380(); virtual void g381(); virtual void g382(); virtual void g383(); virtual void g384(); virtual void g385(); virtual void g386(); virtual void g387();
+2	2	- virtual void g388(); virtual void g389(); virtual void g390(); virtual void g391(); virtual void g392(); virtual void g393(); virtual void g394(); virtual void g395();
+2	2	- virtual void g396(); virtual void g397(); virtual void g398(); virtual void g399(); virtual void g400(); virtual void g401(); virtual void g402(); virtual void g403();
+2	2	- virtual void g404(); virtual void g405(); virtual void g406(); virtual void g407(); virtual void g408(); virtual void g409(); virtual void g410(); virtual void g411();
+2	2	- virtual void g412(); virtual void g413(); virtual void g414(); virtual void g415(); virtual void g416(); virtual void g417(); virtual void g418(); virtual void g419();
+2	2	- virtual void g420();
+2	2	- virtual void g422(); virtual void g423(); virtual void g424(); virtual void g425(); virtual void g426(); virtual void g427(); virtual void g428(); virtual void g429();
+2	2	- virtual void g430(); virtual void g431(); virtual void g432(); virtual void g433(); virtual void g434(); virtual void g435(); virtual void g436(); virtual void g437();
+2	2	- virtual void g438(); virtual void g439(); virtual void g440(); virtual void g441(); virtual void g442(); virtual void g443(); virtual void g444(); virtual void g445();
+2	2	- virtual void g446(); virtual void g447(); virtual void g448(); virtual void g449(); virtual void g450(); virtual void g451(); virtual void g452(); virtual void g453();
+2	2	- virtual void g454(); virtual void g455(); virtual void g456(); virtual void g457(); virtual void g458(); virtual void g459(); virtual void g460(); virtual void g461();
+2	2	- virtual void g462(); virtual void g463(); virtual void g464(); virtual void g465(); virtual void g466(); virtual void g467(); virtual void g468(); virtual void g469();
+2	2	- virtual void g470(); virtual void g471();
+2	2	- virtual void g473(); virtual void g474();
+2	2	- virtual void g476();
+2	2	- virtual void g478(); virtual void g479(); virtual void g480(); virtual void g481(); virtual void g482(); virtual void g483(); virtual void g484(); virtual void g485();
+2	2	- virtual void g486(); virtual void g487(); virtual void g488(); virtual void g489(); virtual void g490(); virtual void g491(); virtual void g492(); virtual void g493();
+2	2	- virtual void g494(); virtual void g495(); virtual void g496(); virtual void g497();
+2	2	- virtual void g499(); virtual void g500(); virtual void g501(); virtual void g502(); virtual void g503(); virtual void g504(); virtual void g505(); virtual void g506();
+2	2	- virtual void g507(); virtual void g508(); virtual void g509(); virtual void g510(); virtual void g511(); virtual void g512(); virtual void g513(); virtual void g514();
+2	2	- virtual void g515(); virtual void g516(); virtual void g517(); virtual void g518(); virtual void g519(); virtual void g520(); virtual void g521(); virtual void g522();
+2	2	- virtual void g523(); virtual void g524(); virtual void g525(); virtual void g526(); virtual void g527(); virtual void g528();
+2	2	- virtual void g530(); virtual void g531(); virtual void g532(); virtual void g533(); virtual void g534(); virtual void g535(); virtual void g536(); virtual void g537();
+2	2	- virtual void g538(); virtual void g539(); virtual void g540(); virtual void g541(); virtual void g542(); virtual void g543(); virtual void g544(); virtual void g545();
+2	2	- virtual void g546(); virtual void g547(); virtual void g548(); virtual void g549(); virtual void g550(); virtual void g551(); virtual void g552(); virtual void g553();
+2	2	- virtual void g554(); virtual void g555(); virtual void g556(); virtual void g557(); virtual void g558(); virtual void g559(); virtual void g560(); virtual void g561();
+2	2	- virtual void g562(); virtual void g563(); virtual void g564(); virtual void g565(); virtual void g566(); virtual void g567(); virtual void g568(); virtual void g569();
+2	2	- virtual void g570(); virtual void g571(); virtual void g572(); virtual void g573(); virtual void g574(); virtual void g575(); virtual void g576(); virtual void g577();
+2	2	- virtual void g578(); virtual void g579(); virtual void g580(); virtual void g581(); virtual void g582(); virtual void g583(); virtual void g584(); virtual void g585();
+2	2	- virtual void g586(); virtual void g587(); virtual void g588(); virtual void g589(); virtual void g590(); virtual void g591(); virtual void g592(); virtual void g593();
+2	2	- virtual void g594(); virtual void g595(); virtual void g596(); virtual void g597(); virtual void g598(); virtual void g599(); virtual void g600(); virtual void g601();
+2	2	- virtual void g602(); virtual void g603(); virtual void g604(); virtual void g605(); virtual void g606(); virtual void g607(); virtual void g608(); virtual void g609();
+2	2	- virtual void g610(); virtual void g611(); virtual void g612(); virtual void g613(); virtual void g614(); virtual void g615(); virtual void g616(); virtual void g617();
+2	2	- virtual void g618(); virtual void g619(); virtual void g620(); virtual void g621(); virtual void g622(); virtual void g623(); virtual void g624(); virtual void g625();
+2	2	- virtual void g626(); virtual void g627(); virtual void g628(); virtual void g629(); virtual void g630(); virtual void g631(); virtual void g632(); virtual void g633();
+2	2	- virtual void g634(); virtual void g635(); virtual void g636(); virtual void g637(); virtual void g638(); virtual void g639(); virtual void g640(); virtual void g641();
+2	2	- virtual void g642(); virtual void g643(); virtual void g644(); virtual void g645(); virtual void g646(); virtual void g647(); virtual void g648(); virtual void g649();
+2	2	- virtual void g650(); virtual void g651(); virtual void g652(); virtual void g653(); virtual void g654(); virtual void g655(); virtual void g656(); virtual void g657();
+2	2	- virtual void g658(); virtual void g659(); virtual void g660(); virtual void g661(); virtual void g662(); virtual void g663(); virtual void g664(); virtual void g665();
+2	2	- virtual void g666(); virtual void g667(); virtual void g668(); virtual void g669(); virtual void g670(); virtual void g671(); virtual void g672(); virtual void g673();
+2	2	- virtual void g674(); virtual void g675(); virtual void g676(); virtual void g677(); virtual void g678(); virtual void g679(); virtual void g680(); virtual void g681();
+2	2	- virtual void g682(); virtual void g683(); virtual void g684(); virtual void g685(); virtual void g686(); virtual void g687(); virtual void g688(); virtual void g689();
+2	2	- virtual void g690(); virtual void g691(); virtual void g692(); virtual void g693(); virtual void g694(); virtual void g695(); virtual void g696(); virtual void g697();
+2	2	- virtual void g698(); virtual void g699(); virtual void g700(); virtual void g701(); virtual void g702(); virtual void g703(); virtual void g704(); virtual void g705();
+2	2	- virtual void g706(); virtual void g707(); virtual void g708(); virtual void g709(); virtual void g710(); virtual void g711(); virtual void g712(); virtual void g713();
+2	2	- virtual void g714(); virtual void g715(); virtual void g716(); virtual void g717(); virtual void g718(); virtual void g719(); virtual void g720(); virtual void g721();
+2	2	- virtual void g722(); virtual void g723(); virtual void g724(); virtual void g725(); virtual void g726(); virtual void g727(); virtual void g728(); virtual void g729();
+2	2	- virtual void g730(); virtual void g731(); virtual void g732(); virtual void g733(); virtual void g734(); virtual void g735(); virtual void g736(); virtual void g737();
+2	2	- virtual void g738(); virtual void g739(); virtual void g740(); virtual void g741(); virtual void g742(); virtual void g743(); virtual void g744(); virtual void g745();
+2	2	- virtual void g746(); virtual void g747(); virtual void g748(); virtual void g749(); virtual void g750(); virtual void g751(); virtual void g752(); virtual void g753();
+2	2	- virtual void g754(); virtual void g755(); virtual void g756(); virtual void g757(); virtual void g758(); virtual void g759(); virtual void g760(); virtual void g761();
+2	2	- virtual void g762(); virtual void g763(); virtual void g764(); virtual void g765(); virtual void g766(); virtual void g767(); virtual void g768(); virtual void g769();
+2	2	- virtual void g770(); virtual void g771(); virtual void g772(); virtual void g773(); virtual void g774(); virtual void g775(); virtual void g776(); virtual void g777();
+2	2	- virtual void g778(); virtual void g779(); virtual void g780(); virtual void g781(); virtual void g782(); virtual void g783(); virtual void g784(); virtual void g785();
+2	2	- virtual void g786(); virtual void g787(); virtual void g788(); virtual void g789(); virtual void g790(); virtual void g791(); virtual void g792(); virtual void g793();
+2	2	- virtual void g794(); virtual void g795(); virtual void g796(); virtual void g797(); virtual void g798(); virtual void g799(); virtual void g800(); virtual void g801();
+2	2	- virtual void g802(); virtual void g803(); virtual void g804(); virtual void g805(); virtual void g806(); virtual void g807(); virtual void g808(); virtual void g809();
+2	2	- virtual void g810(); virtual void g811(); virtual void g812(); virtual void g813(); virtual void g814(); virtual void g815(); virtual void g816(); virtual void g817();
+2	2	- virtual void g818(); virtual void g819(); virtual void g820(); virtual void g821(); virtual void g822(); virtual void g823(); virtual void g824(); virtual void g825();
+2	2	- virtual void g826(); virtual void g827(); virtual void g828(); virtual void g829(); virtual void g830(); virtual void g831(); virtual void g832(); virtual void g833();
+2	2	- virtual void g834(); virtual void g835(); virtual void g836(); virtual void g837(); virtual void g838(); virtual void g839(); virtual void g840(); virtual void g841();
+2	2	- virtual void g842(); virtual void g843();
+2	2	- virtual void g845(); virtual void g846();
+2	2	- virtual void h001(); virtual void h002(); virtual void h003(); virtual void h004();
+2	2	- virtual void h006(); virtual void h007(); virtual void h008(); virtual void h009(); virtual void h010(); virtual void h011();
+2	2	- virtual void h014(); virtual void h015(); virtual void h016(); virtual void h017(); virtual void h018(); virtual void h019(); virtual void h020(); virtual void h021();
+2	2	- virtual void h022(); virtual void h023(); virtual void h024(); virtual void h025();
+1	1	+ #define FABLE_RETAIL_CLEVELSCRIPTBASE_ORIGINAL_MEMBERS
+1	1	+ #include "engine/CLevelScriptBase.h"
+1	1	+ namespace NScript {
+1	1	- #include "engine/CBaseClass.h" // ...
+1	1	- class CTH_ThunderBoy;
+1	1	- class CTH_ThunderGirl;
+1	1	- virtual CScriptThingLocal GetThingWithScriptName(const CCharString& name) const; // ...
+1	1	- virtual bool StartScriptingEntity(const CScriptThing& thing, CScriptGameResourceObjectScriptedThingBase& object, EScriptAIPriority priority); // ...
+1	1	- virtual void Pause(float seconds); // ...
+1	1	- virtual void Slot0();
+1	1	- virtual void Speak(const CScriptThing&, const char*, ETextGroupSelectionMethod, bool, bool, bool); // ...
+1	1	- virtual void b000();
+1	1	- virtual void m001();
+1	1	- virtual void s001();
+1	1	- virtual void v000(); virtual void v001(); virtual void v002(); virtual void v003(); virtual void v004(); virtual void v005();
+1	1	- virtual void v006();
+1	1	- virtual void v009(); virtual void v010(); virtual void v011(); virtual void v012(); virtual void v013(); virtual void v014();
+1	1	- virtual void v015(); virtual void v016(); virtual void v017(); virtual void v018(); virtual void v019(); virtual void v020();
+1	1	- virtual void v021(); virtual void v022(); virtual void v023(); virtual void v024(); virtual void v025(); virtual void v026();
+1	1	- virtual void v027(); virtual void v028(); virtual void v029(); virtual void v030(); virtual void v031(); virtual void v032();
+1	1	- virtual void v033(); virtual void v034(); virtual void v035(); virtual void v036(); virtual void v037(); virtual void v038();
+1	1	- virtual void v039(); virtual void v040(); virtual void v041(); virtual void v042(); virtual void v043(); virtual void v044();
+1	1	- virtual void v045(); virtual void v046(); virtual void v047(); virtual void v048(); virtual void v049(); virtual void v050();
+1	1	- virtual void v051(); virtual void v052(); virtual void v053(); virtual void v054(); virtual void v055(); virtual void v056();
+1	1	- virtual void v057(); virtual void v058(); virtual void v059(); virtual void v060(); virtual void v061(); virtual void v062();
+1	1	- virtual void v063(); virtual void v064(); virtual void v065(); virtual void v066(); virtual void v067(); virtual void v068();
+1	1	- virtual void v069();
+1	1	- virtual void v071();
+1	1	- virtual void v073(); virtual void v074(); virtual void v075(); virtual void v076(); virtual void v077(); virtual void v078();
+1	1	- virtual void v079(); virtual void v080(); virtual void v081(); virtual void v082(); virtual void v083(); virtual void v084();
+1	1	- virtual void v085(); virtual void v086(); virtual void v087(); virtual void v088(); virtual void v089(); virtual void v090();
+1	1	- virtual void v091(); virtual void v092(); virtual void v093(); virtual void v094(); virtual void v095(); virtual void v096();
+1	1	- virtual void v097(); virtual void v098(); virtual void v099(); virtual void v100(); virtual void v101(); virtual void v102();
+1	1	- virtual void v103(); virtual void v104(); virtual void v105(); virtual void v106(); virtual void v107(); virtual void v108();
+1	1	- virtual void v109(); virtual void v110(); virtual void v111(); virtual void v112(); virtual void v113(); virtual void v114();
+1	1	- virtual void v115(); virtual void v116(); virtual void v117(); virtual void v118(); virtual void v119(); virtual void v120();
+1	1	- virtual void v121(); virtual void v122(); virtual void v123(); virtual void v124(); virtual void v125(); virtual void v126();
+1	1	- virtual void v127(); virtual void v128(); virtual void v129(); virtual void v130(); virtual void v131(); virtual void v132();
+1	1	- virtual void v133(); virtual void v134(); virtual void v135(); virtual void v136(); virtual void v137(); virtual void v138();
+1	1	- virtual void v139(); virtual void v140(); virtual void v141(); virtual void v142(); virtual void v143(); virtual void v144();
+1	1	- virtual void v145(); virtual void v146(); virtual void v147(); virtual void v148(); virtual void v149(); virtual void v150();
+1	1	- virtual void v151(); virtual void v152(); virtual void v153(); virtual void v154(); virtual void v155(); virtual void v156();
+1	1	- virtual void v157(); virtual void v158(); virtual void v159(); virtual void v160(); virtual void v161(); virtual void v162();
+1	1	- virtual void v163(); virtual void v164(); virtual void v165(); virtual void v166(); virtual void v167(); virtual void v168();
+1	1	- virtual void v169(); virtual void v170(); virtual void v171(); virtual void v172(); virtual void v173(); virtual void v174();
+1	1	- virtual void v175(); virtual void v176(); virtual void v177(); virtual void v178(); virtual void v179(); virtual void v180();
+1	1	- virtual void v181(); virtual void v182(); virtual void v183(); virtual void v184(); virtual void v185(); virtual void v186();
+1	1	- virtual void v187(); virtual void v188(); virtual void v189(); virtual void v190(); virtual void v191(); virtual void v192();
+1	1	- virtual void v193(); virtual void v194(); virtual void v195(); virtual void v196(); virtual void v197(); virtual void v198();
+1	1	- virtual void v199(); virtual void v200(); virtual void v201(); virtual void v202(); virtual void v203(); virtual void v204();
+1	1	- virtual void v205(); virtual void v206(); virtual void v207(); virtual void v208(); virtual void v209(); virtual void v210();
+1	1	- virtual void v211(); virtual void v212(); virtual void v213(); virtual void v214(); virtual void v215(); virtual void v216();
+1	1	- virtual void v217(); virtual void v218(); virtual void v219(); virtual void v220(); virtual void v221(); virtual void v222();
+1	1	- virtual void v223(); virtual void v224(); virtual void v225(); virtual void v226(); virtual void v227(); virtual void v228();
+1	1	- virtual void v229(); virtual void v230(); virtual void v231(); virtual void v232(); virtual void v233(); virtual void v234();
+1	1	- virtual void v235(); virtual void v236(); virtual void v237(); virtual void v238(); virtual void v239(); virtual void v240();
+1	1	- virtual void v241(); virtual void v242(); virtual void v243(); virtual void v244(); virtual void v245(); virtual void v246();
+1	1	- virtual void v247(); virtual void v248(); virtual void v249(); virtual void v250(); virtual void v251(); virtual void v252();
+1	1	- virtual void v253(); virtual void v254(); virtual void v255(); virtual void v256(); virtual void v257(); virtual void v258();
+1	1	- virtual void v259(); virtual void v260(); virtual void v261(); virtual void v262(); virtual void v263();
+1	1	- virtual void v265(); virtual void v266(); virtual void v267(); virtual void v268(); virtual void v269(); virtual void v270();
+1	1	- virtual void v271(); virtual void v272(); virtual void v273(); virtual void v274(); virtual void v275(); virtual void v276();
+1	1	- virtual void v277(); virtual void v278(); virtual void v279(); virtual void v280(); virtual void v281(); virtual void v282();
+1	1	- virtual void v283(); virtual void v284(); virtual void v285(); virtual void v286(); virtual void v287(); virtual void v288();
+1	1	- virtual void v289(); virtual void v290(); virtual void v291(); virtual void v292(); virtual void v293(); virtual void v294();
+1	1	- virtual void v295(); virtual void v296(); virtual void v297(); virtual void v298(); virtual void v299(); virtual void v300();
+1	1	- virtual void v301(); virtual void v302(); virtual void v303(); virtual void v304(); virtual void v305(); virtual void v306();
+1	1	- virtual void v307(); virtual void v308(); virtual void v309(); virtual void v310(); virtual void v311(); virtual void v312();
+1	1	- virtual void v313(); virtual void v314(); virtual void v315(); virtual void v316(); virtual void v317(); virtual void v318();
+1	1	- virtual void v319(); virtual void v320(); virtual void v321(); virtual void v322(); virtual void v323(); virtual void v324();
+1	1	- virtual void v325(); virtual void v326(); virtual void v327(); virtual void v328(); virtual void v329(); virtual void v330();
+1	1	- virtual void v331(); virtual void v332(); virtual void v333(); virtual void v334(); virtual void v335(); virtual void v336();
+1	1	- virtual void v337(); virtual void v338(); virtual void v339(); virtual void v340(); virtual void v341(); virtual void v342();
+1	1	- virtual void v343(); virtual void v344(); virtual void v345(); virtual void v346(); virtual void v347(); virtual void v348();
+1	1	- virtual void v349(); virtual void v350(); virtual void v351(); virtual void v352(); virtual void v353(); virtual void v354();
+1	1	- virtual void v355(); virtual void v356(); virtual void v357(); virtual void v358(); virtual void v359(); virtual void v360();
+1	1	- virtual void v361(); virtual void v362(); virtual void v363(); virtual void v364(); virtual void v365(); virtual void v366();
+1	1	- virtual void v367(); virtual void v368(); virtual void v369();
+1	1	- virtual void v371(); virtual void v372(); virtual void v373(); virtual void v374(); virtual void v375();
+1	1	- virtual void v377(); virtual void v378();
+
+# lines that fit no pattern, in full: 497
+00edf3a0	+ // Inline-budget: `#pragma inline_depth(0)` in EndMovie and ReleaseMovie; the movie object ended by hand is scaffolding. Fable.exe calls ~CScriptGameResourceObjectMovieBase 0x006E7B80 at
+00edf3a0	+ //   0x00EDF8C7 and has it expanded at the exits with the release of PImp 0x006E7AB0 at 0x00EDF756, 0x00EDF890; the predicate's constructor through FABLE_RETAIL_CISTHINGALIVE_CALLED_THING_COPY,
+00edf3a0	+ //   as in the landed CTH_Whisper::Main 0x00EE3140: it is expanded and calls the copy of CScriptThing 0x004ABE90, which SetIsPushableByHero's argument has expanded.
+00edf3a0	- //   (__fastcall), the inline GetMasterData accessor; CScriptThing slots 6 GetPos, 27 MsgIsTalkedToBy; scripted-thing handle slots 5 MoveToThing, 12 GetScriptThing,
+00edf3a0	+ //   (__fastcall); CScriptThing slots 6 GetPos, 27 MsgIsTalkedToBy; scripted-thing handle slots 5 MoveToThing, 12 GetScriptThing,
+00edf3a0	- // Shape: the landed CScytheNearOracle::Main 0x00E2A320 / CDF_ThunderHelmet::Main 0x00E6F1C0 handle and movie models; the
+00edf3a0	- //   boy handle is reached through ParentClass (virtual calls), its scripted-control reset is an inline helper taking it by
+00edf3a0	- //   reference. Twin: CTH_ThunderGirl::Main 0x00EDFA00 (seh_Girl +0x58).
+00edf3a0	+ // Shape: the handle is reached through ParentClass, by a reference where its control is given up. Twin: CTH_ThunderGirl::Main 0x00EDFA00 (seh_Girl +0x58).
+00edf3a0	- namespace NScript { class CPredicateBase; }
+00edf3a0	- class CCharString { public:
+00edf3a0	-     void* PStringData;
+00edf3a0	-     CCharString(const char* text, long length = -1);   // 0x0099EBF0
+00edf3a0	-     ~CCharString();                                    // 0x0099EAE0
+00edf3a0	- void operator delete(void* p);                         // 0x00BFE9BC (MSVCR71)
+00edf3a0	- class CBaseClass { public:                                    // vtable 0x01231710
+00edf3a0	-     CBaseClass() { }
+00edf3a0	- class CScriptThing : public CBaseClass { public:                     // 12 bytes, vtable 0x01238C8C
+00edf3a0	-     CCountedPointer<CScriptThingImpl> PImp;            // +0x04 Data, +0x08 Info
+00edf3a0	-     struct InlineCopy { };                             // tag: the inline copy retail expands at by-value call sites
+00edf3a0	-     CScriptThing(const CScriptThing& other);           // 0x004ABE90 (the out-of-line copy)
+00edf3a0	-     CScriptThing(const CScriptThing& other, InlineCopy) : CBaseClass(), PImp(other.PImp) { }
+00edf3a0	-     ~CScriptThing() { }                                // out-of-line copy 0x004AA840
+00edf3a0	- class CIsThingAlive : public NScript::CPredicateBase { public:                                 // vtable 0x012C32F0
+00edf3a0	-     CScriptThing m_thing;                              // +0x04
+00edf3a0	-     CIsThingAlive(const CScriptThing& thing) : m_thing(thing) { }
+00edf3a0	+ #include <new>
+00edf3a0	+ // Fidelity: scaffolding, not retail. The function ends the movie object by hand. Fable.exe calls the complete destructor ~CScriptGameResourceObjectMovieBase
+00edf3a0	+ // 0x006E7B80 at some exits and expands it at the others, where it calls the release of PImp 0x006E7AB0. One helper for each; the calls in them stay calls.
+00edf3a0	+ typedef CScriptGameResourceObjectMovieBase MovieBase;
+00edf3a0	+ static FABLE_FORCEINLINE void EndMovie(MovieBase& movie)
+00edf3a0	+ #ifdef _MSC_VER
+00edf3a0	+ #pragma inline_depth(0)
+00edf3a0	+ #endif
+00edf3a0	+     movie.MovieBase::~MovieBase();
+00edf3a0	+ #ifdef _MSC_VER
+00edf3a0	+ #pragma inline_depth()
+00edf3a0	+ #endif
+00edf3a0	- using NScript::CIsThingAlive;
+00edf3a0	- class CBaseObject { public:                       // vtable 0x0129A7D8
+00edf3a0	-     void* m_pIntelligentPointer;                       // +0x04
+00edf3a0	-     CBaseObject();                                       // 0x0099A380
+00edf3a0	- class CScriptGameResourceObjectBase : public CBaseObject { public:   // vtable 0x0126008C
+00edf3a0	-     CScriptGameResourceObjectBase() { }
+00edf3a0	-     FABLE_FORCEINLINE ~CScriptGameResourceObjectBase() { }
+00edf3a0	- struct CResourcePImp {                                 // the handles' counted implementation pointer
+00edf3a0	-     void* Data;
+00edf3a0	-     void* Info;
+00edf3a0	-     CResourcePImp() : Data(0), Info(0) { }
+00edf3a0	-     ~CResourcePImp();                                  // 0x006E7AB0
+00edf3a0	- class CScriptGameResourceObjectScriptedThingBase : public CScriptGameResourceObjectBase { public:   // vtable 0x0127094C, 0x10 bytes
+00edf3a0	-     CResourcePImp PImp;                                // +0x08
+00edf3a0	-     bool IsValid() const;                                // 0x00CD23B9
+00edf3a0	-     void Release();                                    // 0x00CD2770
+00edf3a0	- class CScriptGameResourceObjectMovieBase : public CScriptGameResourceObjectBase { public:   // vtable 0x01260EF4, 0x10 bytes
+00edf3a0	-     CResourcePImp PImp;                                // +0x08
+00edf3a0	-     CScriptGameResourceObjectMovieBase() { }
+00edf3a0	-     // implicit destructor; out-of-line copy 0x006E7B80
+00edf3a0	- struct GameCalls {                                     // CGameScriptInterface vtable 0x01260F0C (ghidra_out/fable_cgsi_slots.h)
+00edf3a0	- bool __fastcall IsDistanceBetweenThingsOver(const CScriptThing& a, const CScriptThing& b, float distance);   // 0x00CBE3EA
+00edf3a0	- struct CEntityScriptBase {                             // retail 0x14 bytes
+00edf3a0	-     GameCalls*   Game;                                 // +0x04
+00edf3a0	-     CScriptThing Me;                                   // +0x08
+00edf3a0	-     bool IsActiveThreadTerminating() const;   // 0x00F35B30
+00edf3a0	-     void SetPredicate(const NScript::CPredicateBase&);   // 0x00F35B10
+00edf3a0	- class CQ_SunnyvaleMasterData { public:
+00edf3a0	-     void*             _vptr;                           // +0x00
+00edf3a0	-     EGameflowPosition PostSavePosition;                // +0x04
+00edf3a0	- class CV_TravellingHeroesScript { public:
+00edf3a0	-     unsigned char _pad[0x48];
+00edf3a0	-     CScriptGameResourceObjectScriptedThingBase seh_Rival;   // +0x48
+00edf3a0	-     CScriptGameResourceObjectScriptedThingBase seh_Girl;    // +0x58
+00edf3a0	-     CScriptGameResourceObjectScriptedThingBase seh_Boy;     // +0x68
+00edf3a0	-     bool ThunderKidsTalking;                           // +0x78
+00edf3a0	-     bool ThunderSceneStarted;                          // +0x79
+00edf3a0	-     bool ThunderSceneDone;                             // +0x7a
+00edf3a0	- class CV_TravellingHeroesScript::CTH_ThunderBoy : public CEntityScriptBase {
+00edf3a0	-     CV_TravellingHeroesScript* ParentClass;            // +0x14
+00edf3a0	-     CQ_SunnyvaleMasterData*    PMasterData;            // +0x18
+00edf3a0	-     CQ_SunnyvaleMasterData* GetMasterData() { return PMasterData; }
+00edf3a0	+ static FABLE_FORCEINLINE void ReleaseMovie(MovieBase& movie)
+00edf3a0	+ #ifdef _MSC_VER
+00edf3a0	+ #pragma inline_depth(0)
+00edf3a0	+ #endif
+00edf3a0	+     movie.PImp.CCountedPointer<MovieBase>::~CCountedPointer();
+00edf3a0	+ #ifdef _MSC_VER
+00edf3a0	+ #pragma inline_depth()
+00edf3a0	+ #endif
+00edf3a0	- static inline void ReleaseScriptedControl(CScriptGameResourceObjectScriptedThingBase& handle)
+00edf3a0	+ static FABLE_FORCEINLINE void EndMovieExpanded(MovieBase& movie)
+00edf3a0	-     if (handle.IsValid())
+00edf3a0	-         handle.Release();
+00edf3a0	+     ReleaseMovie(movie);
+00edf3a0	+     movie.CScriptGameResourceObjectBase::~CScriptGameResourceObjectBase();
+00edf3a0	-     Game->NewScriptFrame();
+00edf3a0	+     Game.NewScriptFrame();
+00edf3a0	-     Game->SetThingPersistent(Me, true);
+00edf3a0	-     if (GetMasterData()->PostSavePosition > 900) {
+00edf3a0	+     Game.SetThingPersistent(Me, true);
+00edf3a0	+     CQ_SunnyvaleMasterData* master = PMasterData;
+00edf3a0	+     if (master->PostSavePosition > 900) {
+00edf3a0	-         Game->RemoveThing(Me, false, true);
+00edf3a0	+         Game.RemoveThing(Me, false, true);
+00edf3a0	-     Game->EntitySetAsUseMovementInActions(Me, false);
+00edf3a0	-     Game->SetIsPushableByHero(CScriptThing(Me, CScriptThing::InlineCopy()), false);
+00edf3a0	-     ReleaseScriptedControl(ParentClass->seh_Boy);
+00edf3a0	-     while (!Game->StartScriptingEntity(Me, ParentClass->seh_Boy, (EScriptAIPriority)4)) {
+00edf3a0	-         Game->NewScriptFrame();
+00edf3a0	+     Game.EntitySetAsUseMovementInActions(Me, false);
+00edf3a0	+     Game.SetIsPushableByHero(Me, false);
+00edf3a0	+         CScriptGameResourceObjectScriptedThingBase& handle = ParentClass.seh_Boy;
+00edf3a0	+         if (handle.IsValid()) handle.Release();
+00edf3a0	+     while (!Game.StartScriptingEntity(Me, ParentClass.seh_Boy, SCRIPT_AI_PRIORITY_HIGHEST)) {
+00edf3a0	+         Game.NewScriptFrame();
+00edf3a0	-     CScriptThing thunder = Game->GetThingWithScriptName("TH_Thunder");
+00edf3a0	-     Game->EntityTeleportToThing(Me, Game->GetThingWithScriptName("TH_ThunderBoyMarker2"), false);
+00edf3a0	-     Game->EntityForceToLookAtThing(Me, thunder);
+00edf3a0	-     Game->SetLookForFiniteTime(CScriptThing(Me, CScriptThing::InlineCopy()), false);
+00edf3a0	-     while (!ParentClass->ThunderSceneStarted) {
+00edf3a0	-         Game->NewScriptFrame();
+00edf3a0	+     CScriptThing thunder = Game.GetThingWithScriptName("TH_Thunder");
+00edf3a0	+     Game.EntityTeleportToThing(Me, Game.GetThingWithScriptName("TH_ThunderBoyMarker2"), false);
+00edf3a0	+     Game.EntityForceToLookAtThing(Me, thunder);
+00edf3a0	+     Game.SetLookForFiniteTime(Me, false);
+00edf3a0	+     while (!ParentClass.ThunderSceneStarted) {
+00edf3a0	+         Game.NewScriptFrame();
+00edf3a0	-             ParentClass->ThunderKidsTalking = true;
+00edf3a0	-             CScriptGameResourceObjectMovieBase movie;
+00edf3a0	-             Game->StartMovieSequence("", movie);
+00edf3a0	-             GameCalls* game = Game;
+00edf3a0	-             game->PauseAllNonScriptedEntities(true);
+00edf3a0	-             if (Game->GetHealth(ParentClass->seh_Boy.GetScriptThing()) > 0.0f) {
+00edf3a0	-                 ParentClass->seh_Boy.Speak(Game->GetHero(), "TEXT_QST_B14_THUNDER_BOYCHAT", (ETextGroupSelectionMethod)2, false, true, false);
+00edf3a0	-                 while (ParentClass->seh_Boy.IsPerformingScriptTask()) {
+00edf3a0	-                     Game->NewScriptFrame();
+00edf3a0	+             ParentClass.ThunderKidsTalking = true;
+00edf3a0	+             unsigned long movie_storage[sizeof(MovieBase) / sizeof(unsigned long)];
+00edf3a0	+             MovieBase& speech_movie = *new (movie_storage) MovieBase;
+00edf3a0	+             Game.StartMovieSequence("", speech_movie);
+00edf3a0	+             CGameScriptInterfaceBase& game = Game;
+00edf3a0	+             game.PauseAllNonScriptedEntities(true);
+00edf3a0	+             if (Game.GetHealth(ParentClass.seh_Boy.GetScriptThing()) > 0.0f) {
+00edf3a0	+                 ParentClass.seh_Boy.Speak(Game.GetHero(), "TEXT_QST_B14_THUNDER_BOYCHAT", GROUP_SELECT_RANDOM_NO_REPEAT, false, true, false);
+00edf3a0	+                 while (ParentClass.seh_Boy.IsPerformingScriptTask()) {
+00edf3a0	+                     Game.NewScriptFrame();
+00edf3a0	-                         game->PauseAllNonScriptedEntities(false);
+00edf3a0	+                         game.PauseAllNonScriptedEntities(false);
+00edf3a0	+                         EndMovieExpanded(speech_movie);
+00edf3a0	-                     game->PauseAllNonScriptedEntities(false);
+00edf3a0	+                     game.PauseAllNonScriptedEntities(false);
+00edf3a0	+                     EndMovie(speech_movie);
+00edf3a0	-             Game->EntitySetFacingAngleTowardsThing(Me, thunder, false);
+00edf3a0	-             ParentClass->ThunderKidsTalking = false;
+00edf3a0	-             game->PauseAllNonScriptedEntities(false);
+00edf3a0	+             Game.EntitySetFacingAngleTowardsThing(Me, thunder, false);
+00edf3a0	+             ParentClass.ThunderKidsTalking = false;
+00edf3a0	+             game.PauseAllNonScriptedEntities(false);
+00edf3a0	+             EndMovieExpanded(speech_movie);
+00edf3a0	-     while (!ParentClass->ThunderSceneDone) {
+00edf3a0	-         Game->NewScriptFrame();
+00edf3a0	+     while (!ParentClass.ThunderSceneDone) {
+00edf3a0	+         Game.NewScriptFrame();
+00edf3a0	-     ParentClass->seh_Boy.MoveToThing(Game->GetThingWithScriptName("MK_TH_EXIT"), 1.0f, (EScriptEntityMoveType)1, false, true, false, true);
+00edf3a0	+     ParentClass.seh_Boy.MoveToThing(Game.GetThingWithScriptName("MK_TH_EXIT"), 1.0f, (EScriptEntityMoveType)1, false, true, false, true);
+00edf3a0	-         if (IsDistanceBetweenThingsOver(Me, Game->GetHero(), 10.0f) && !Game->IsCameraPosOnScreen(Me.GetPos())) {
+00edf3a0	+         if (IsDistanceBetweenThingsOver(Me, Game.GetHero(), 10.0f) && !Game.IsCameraPosOnScreen(Me.GetPos())) {
+00edf3a0	-             Game->RemoveThing(Me, false, true);
+00edf3a0	+             Game.RemoveThing(Me, false, true);
+00edf3a0	-         Game->NewScriptFrame();
+00edf3a0	+         Game.NewScriptFrame();
+00edfa00	+ // Inline-budget: `#pragma inline_depth(0)` in EndMovie and ReleaseMovie; the movie object ended by hand is scaffolding. Fable.exe calls ~CScriptGameResourceObjectMovieBase 0x006E7B80 at
+00edfa00	+ //   0x00EDFF27 and has it expanded at the exits with the release of PImp 0x006E7AB0 at 0x00EDFDB6, 0x00EDFEF0; the predicate's constructor through FABLE_RETAIL_CISTHINGALIVE_CALLED_THING_COPY,
+00edfa00	+ //   as in the landed CTH_Whisper::Main 0x00EE3140: it is expanded and calls the copy of CScriptThing 0x004ABE90, which SetIsPushableByHero's argument has expanded.
+00edfa00	- //   (__fastcall), the inline GetMasterData accessor; CScriptThing slots 6 GetPos, 27 MsgIsTalkedToBy; scripted-thing handle slots 5 MoveToThing, 12 GetScriptThing,
+00edfa00	+ //   (__fastcall); CScriptThing slots 6 GetPos, 27 MsgIsTalkedToBy; scripted-thing handle slots 5 MoveToThing, 12 GetScriptThing,
+00edfa00	- // Shape: the landed CScytheNearOracle::Main 0x00E2A320 / CDF_ThunderHelmet::Main 0x00E6F1C0 handle and movie models; the
+00edfa00	- //   girl handle is reached through ParentClass (virtual calls), its scripted-control reset is an inline helper taking it by
+00edfa00	- //   reference. Twin: CTH_ThunderBoy::Main 0x00EDF3A0 (seh_Boy +0x68).
+00edfa00	+ // Shape: the handle is reached through ParentClass, by a reference where its control is given up. Twin: CTH_ThunderBoy::Main 0x00EDF3A0 (seh_Boy +0x68).
+00edfa00	- namespace NScript { class CPredicateBase; }
+00edfa00	- class CCharString { public:
+00edfa00	-     void* PStringData;
+00edfa00	-     CCharString(const char* text, long length = -1);   // 0x0099EBF0
+00edfa00	-     ~CCharString();                                    // 0x0099EAE0
+00edfa00	- void operator delete(void* p);                         // 0x00BFE9BC (MSVCR71)
+00edfa00	- class CBaseClass { public:                                    // vtable 0x01231710
+00edfa00	-     CBaseClass() { }
+00edfa00	- class CScriptThing : public CBaseClass { public:                     // 12 bytes, vtable 0x01238C8C
+00edfa00	-     CCountedPointer<CScriptThingImpl> PImp;            // +0x04 Data, +0x08 Info
+00edfa00	-     struct InlineCopy { };                             // tag: the inline copy retail expands at by-value call sites
+00edfa00	-     CScriptThing(const CScriptThing& other);           // 0x004ABE90 (the out-of-line copy)
+00edfa00	-     CScriptThing(const CScriptThing& other, InlineCopy) : CBaseClass(), PImp(other.PImp) { }
+00edfa00	-     ~CScriptThing() { }                                // out-of-line copy 0x004AA840
+00edfa00	- class CIsThingAlive : public NScript::CPredicateBase { public:                                 // vtable 0x012C32F0
+00edfa00	-     CScriptThing m_thing;                              // +0x04
+00edfa00	-     CIsThingAlive(const CScriptThing& thing) : m_thing(thing) { }
+00edfa00	+ #include <new>
+00edfa00	+ // Fidelity: scaffolding, not retail. The function ends the movie object by hand. Fable.exe calls the complete destructor ~CScriptGameResourceObjectMovieBase
+00edfa00	+ // 0x006E7B80 at some exits and expands it at the others, where it calls the release of PImp 0x006E7AB0. One helper for each; the calls in them stay calls.
+00edfa00	+ typedef CScriptGameResourceObjectMovieBase MovieBase;
+00edfa00	+ static FABLE_FORCEINLINE void EndMovie(MovieBase& movie)
+00edfa00	+ #ifdef _MSC_VER
+00edfa00	+ #pragma inline_depth(0)
+00edfa00	+ #endif
+00edfa00	+     movie.MovieBase::~MovieBase();
+00edfa00	+ #ifdef _MSC_VER
+00edfa00	+ #pragma inline_depth()
+00edfa00	+ #endif
+00edfa00	- using NScript::CIsThingAlive;
+00edfa00	- class CBaseObject { public:                       // vtable 0x0129A7D8
+00edfa00	-     void* m_pIntelligentPointer;                       // +0x04
+00edfa00	-     CBaseObject();                                       // 0x0099A380
+00edfa00	- class CScriptGameResourceObjectBase : public CBaseObject { public:   // vtable 0x0126008C
+00edfa00	-     CScriptGameResourceObjectBase() { }
+00edfa00	-     FABLE_FORCEINLINE ~CScriptGameResourceObjectBase() { }
+00edfa00	- struct CResourcePImp {                                 // the handles' counted implementation pointer
+00edfa00	-     void* Data;
+00edfa00	-     void* Info;
+00edfa00	-     CResourcePImp() : Data(0), Info(0) { }
+00edfa00	-     ~CResourcePImp();                                  // 0x006E7AB0
+00edfa00	- class CScriptGameResourceObjectScriptedThingBase : public CScriptGameResourceObjectBase { public:   // vtable 0x0127094C, 0x10 bytes
+00edfa00	-     CResourcePImp PImp;                                // +0x08
+00edfa00	-     bool IsValid() const;                                // 0x00CD23B9
+00edfa00	-     void Release();                                    // 0x00CD2770
+00edfa00	- class CScriptGameResourceObjectMovieBase : public CScriptGameResourceObjectBase { public:   // vtable 0x01260EF4, 0x10 bytes
+00edfa00	-     CResourcePImp PImp;                                // +0x08
+00edfa00	-     CScriptGameResourceObjectMovieBase() { }
+00edfa00	-     // implicit destructor; out-of-line copy 0x006E7B80
+00edfa00	- struct GameCalls {                                     // CGameScriptInterface vtable 0x01260F0C (ghidra_out/fable_cgsi_slots.h)
+00edfa00	- bool __fastcall IsDistanceBetweenThingsOver(const CScriptThing& a, const CScriptThing& b, float distance);   // 0x00CBE3EA
+00edfa00	- struct CEntityScriptBase {                             // retail 0x14 bytes
+00edfa00	-     GameCalls*   Game;                                 // +0x04
+00edfa00	-     CScriptThing Me;                                   // +0x08
+00edfa00	-     bool IsActiveThreadTerminating() const;   // 0x00F35B30
+00edfa00	-     void SetPredicate(const NScript::CPredicateBase&);   // 0x00F35B10
+00edfa00	- class CQ_SunnyvaleMasterData { public:
+00edfa00	-     void*             _vptr;                           // +0x00
+00edfa00	-     EGameflowPosition PostSavePosition;                // +0x04
+00edfa00	- class CV_TravellingHeroesScript { public:
+00edfa00	-     unsigned char _pad[0x48];
+00edfa00	-     CScriptGameResourceObjectScriptedThingBase seh_Rival;   // +0x48
+00edfa00	-     CScriptGameResourceObjectScriptedThingBase seh_Girl;    // +0x58
+00edfa00	-     CScriptGameResourceObjectScriptedThingBase seh_Boy;     // +0x68
+00edfa00	-     bool ThunderKidsTalking;                           // +0x78
+00edfa00	-     bool ThunderSceneStarted;                          // +0x79
+00edfa00	-     bool ThunderSceneDone;                             // +0x7a
+00edfa00	- class CV_TravellingHeroesScript::CTH_ThunderGirl : public CEntityScriptBase {
+00edfa00	-     CV_TravellingHeroesScript* ParentClass;            // +0x14
+00edfa00	-     CQ_SunnyvaleMasterData*    PMasterData;            // +0x18
+00edfa00	-     CQ_SunnyvaleMasterData* GetMasterData() { return PMasterData; }
+00edfa00	+ static FABLE_FORCEINLINE void ReleaseMovie(MovieBase& movie)
+00edfa00	+ #ifdef _MSC_VER
+00edfa00	+ #pragma inline_depth(0)
+00edfa00	+ #endif
+00edfa00	+     movie.PImp.CCountedPointer<MovieBase>::~CCountedPointer();
+00edfa00	+ #ifdef _MSC_VER
+00edfa00	+ #pragma inline_depth()
+00edfa00	+ #endif
+00edfa00	- static inline void ReleaseScriptedControl(CScriptGameResourceObjectScriptedThingBase& handle)
+00edfa00	+ static FABLE_FORCEINLINE void EndMovieExpanded(MovieBase& movie)
+00edfa00	-     if (handle.IsValid())
+00edfa00	-         handle.Release();
+00edfa00	+     ReleaseMovie(movie);
+00edfa00	+     movie.CScriptGameResourceObjectBase::~CScriptGameResourceObjectBase();
+00edfa00	-     Game->NewScriptFrame();
+00edfa00	+     Game.NewScriptFrame();
+00edfa00	-     Game->SetThingPersistent(Me, true);
+00edfa00	-     if (GetMasterData()->PostSavePosition > 900) {
+00edfa00	+     Game.SetThingPersistent(Me, true);
+00edfa00	+     CQ_SunnyvaleMasterData* master = PMasterData;
+00edfa00	+     if (master->PostSavePosition > 900) {
+00edfa00	-         Game->RemoveThing(Me, false, true);
+00edfa00	+         Game.RemoveThing(Me, false, true);
+00edfa00	-     Game->EntitySetAsUseMovementInActions(Me, false);
+00edfa00	-     Game->SetIsPushableByHero(CScriptThing(Me, CScriptThing::InlineCopy()), false);
+00edfa00	-     ReleaseScriptedControl(ParentClass->seh_Girl);
+00edfa00	-     while (!Game->StartScriptingEntity(Me, ParentClass->seh_Girl, (EScriptAIPriority)4)) {
+00edfa00	-         Game->NewScriptFrame();
+00edfa00	+     Game.EntitySetAsUseMovementInActions(Me, false);
+00edfa00	+     Game.SetIsPushableByHero(Me, false);
+00edfa00	+         CScriptGameResourceObjectScriptedThingBase& handle = ParentClass.seh_Girl;
+00edfa00	+         if (handle.IsValid()) handle.Release();
+00edfa00	+     while (!Game.StartScriptingEntity(Me, ParentClass.seh_Girl, SCRIPT_AI_PRIORITY_HIGHEST)) {
+00edfa00	+         Game.NewScriptFrame();
+00edfa00	-     CScriptThing thunder = Game->GetThingWithScriptName("TH_Thunder");
+00edfa00	-     Game->EntityTeleportToThing(Me, Game->GetThingWithScriptName("TH_ThunderGirlMarker2"), false);
+00edfa00	-     Game->EntityForceToLookAtThing(Me, thunder);
+00edfa00	-     Game->SetLookForFiniteTime(CScriptThing(Me, CScriptThing::InlineCopy()), false);
+00edfa00	-     while (!ParentClass->ThunderSceneStarted) {
+00edfa00	-         Game->NewScriptFrame();
+00edfa00	+     CScriptThing thunder = Game.GetThingWithScriptName("TH_Thunder");
+00edfa00	+     Game.EntityTeleportToThing(Me, Game.GetThingWithScriptName("TH_ThunderGirlMarker2"), false);
+00edfa00	+     Game.EntityForceToLookAtThing(Me, thunder);
+00edfa00	+     Game.SetLookForFiniteTime(Me, false);
+00edfa00	+     while (!ParentClass.ThunderSceneStarted) {
+00edfa00	+         Game.NewScriptFrame();
+00edfa00	-             ParentClass->ThunderKidsTalking = true;
+00edfa00	-             CScriptGameResourceObjectMovieBase movie;
+00edfa00	-             Game->StartMovieSequence("", movie);
+00edfa00	-             GameCalls* game = Game;
+00edfa00	-             game->PauseAllNonScriptedEntities(true);
+00edfa00	-             if (Game->GetHealth(ParentClass->seh_Girl.GetScriptThing()) > 0.0f) {
+00edfa00	-                 ParentClass->seh_Girl.Speak(Game->GetHero(), "TEXT_QST_B14_THUNDER_GIRLCHAT", (ETextGroupSelectionMethod)2, false, true, false);
+00edfa00	-                 while (ParentClass->seh_Girl.IsPerformingScriptTask()) {
+00edfa00	-                     Game->NewScriptFrame();
+00edfa00	+             ParentClass.ThunderKidsTalking = true;
+00edfa00	+             unsigned long movie_storage[sizeof(MovieBase) / sizeof(unsigned long)];
+00edfa00	+             MovieBase& speech_movie = *new (movie_storage) MovieBase;
+00edfa00	+             Game.StartMovieSequence("", speech_movie);
+00edfa00	+             CGameScriptInterfaceBase& game = Game;
+00edfa00	+             game.PauseAllNonScriptedEntities(true);
+00edfa00	+             if (Game.GetHealth(ParentClass.seh_Girl.GetScriptThing()) > 0.0f) {
+00edfa00	+                 ParentClass.seh_Girl.Speak(Game.GetHero(), "TEXT_QST_B14_THUNDER_GIRLCHAT", GROUP_SELECT_RANDOM_NO_REPEAT, false, true, false);
+00edfa00	+                 while (ParentClass.seh_Girl.IsPerformingScriptTask()) {
+00edfa00	+                     Game.NewScriptFrame();
+00edfa00	-                         game->PauseAllNonScriptedEntities(false);
+00edfa00	+                         game.PauseAllNonScriptedEntities(false);
+00edfa00	+                         EndMovieExpanded(speech_movie);
+00edfa00	-                     game->PauseAllNonScriptedEntities(false);
+00edfa00	+                     game.PauseAllNonScriptedEntities(false);
+00edfa00	+                     EndMovie(speech_movie);
+00edfa00	-             Game->EntitySetFacingAngleTowardsThing(Me, thunder, false);
+00edfa00	-             ParentClass->ThunderKidsTalking = false;
+00edfa00	-             game->PauseAllNonScriptedEntities(false);
+00edfa00	+             Game.EntitySetFacingAngleTowardsThing(Me, thunder, false);
+00edfa00	+             ParentClass.ThunderKidsTalking = false;
+00edfa00	+             game.PauseAllNonScriptedEntities(false);
+00edfa00	+             EndMovieExpanded(speech_movie);
+00edfa00	-     while (!ParentClass->ThunderSceneDone) {
+00edfa00	-         Game->NewScriptFrame();
+00edfa00	+     while (!ParentClass.ThunderSceneDone) {
+00edfa00	+         Game.NewScriptFrame();
+00edfa00	-     ParentClass->seh_Girl.MoveToThing(Game->GetThingWithScriptName("MK_TH_EXIT"), 1.0f, (EScriptEntityMoveType)1, false, true, false, true);
+00edfa00	+     ParentClass.seh_Girl.MoveToThing(Game.GetThingWithScriptName("MK_TH_EXIT"), 1.0f, (EScriptEntityMoveType)1, false, true, false, true);
+00edfa00	-         if (IsDistanceBetweenThingsOver(Me, Game->GetHero(), 10.0f) && !Game->IsCameraPosOnScreen(Me.GetPos())) {
+00edfa00	+         if (IsDistanceBetweenThingsOver(Me, Game.GetHero(), 10.0f) && !Game.IsCameraPosOnScreen(Me.GetPos())) {
+00edfa00	-             Game->RemoveThing(Me, false, true);
+00edfa00	+             Game.RemoveThing(Me, false, true);
+00edfa00	-         Game->NewScriptFrame();
+00edfa00	+         Game.NewScriptFrame();
+00efc500	- // Plan phase 5 (2026-11-05), CCountedPointer wave: the local CCountedPointer / count-block stand-ins replaced by the shared engine/CCountedPointer.h (Ego_r.pdb: CCountedPointer<T> Data +0x0 / Info +0x4; CCPPointerInfo RefCount +0x0 / DeleteFunc +0x4 / Data +0x8).
+00efc500	+ // Inline-budget: `#pragma inline_depth(0)` in EndMovie and ReleaseMovie; the movie object ended by hand is scaffolding. Fable.exe calls ~CScriptGameResourceObjectMovieBase 0x006E7B80 at
+00efc500	+ //   0x00EFC74B and has it expanded at the exits with the release of PImp 0x006E7AB0 at 0x00EFC761, 0x00EFC798; the same pragma round two returns: there Fable.exe calls the destructors of the handle 0x007E74D0
+00efc500	+ //   and of the thing 0x004AA840, which it has expanded at the return in the first loop.
+00efc500	- // Layout: CScriptBase keeps the game interface at +0x40 (landed 0x00EF5200 model). Handle and movie classes as the landed
+00efc500	- //   CLeader::Main 0x00EF3F00 and CM_RestartMarker::Main 0x00DC21F0 (handle vtable 0x0127094C, movie 0x01260EF4, base
+00efc500	- //   0x0126008C, CScriptThing 0x01238C8C).
+00efc500	- // Shape: the inline-once destructor band (landed CLeader::Main idiom): retail expands the handle's and the demon's
+00efc500	- //   destructors only at the return inside the StartScriptingEntity wait loop and calls the out-of-line copies elsewhere, so
+00efc500	- //   both are destructor-less views destroyed by hand; the movie is destroyed inline except at the late terminate exit
+00efc500	- //   (0x006E7B80).
+00efc500	+ // Layout: CScriptBase keeps the game interface at +0x40; the class is the script's own, with Main as its slot 2.
+00efc500	+ // Shape: the handle and the demon are local variables; only the movie object is ended by hand.
+00efc500	- class CCharString { public:
+00efc500	-     void* PStringData;
+00efc500	-     CCharString(const char* text, long length = -1);   // 0x0099EBF0
+00efc500	-     ~CCharString();                                    // 0x0099EAE0
+00efc500	- void operator delete(void* p);                         // 0x00BFE9BC (MSVCR71)
+00efc500	- // CScriptThing: the retail model from engine/CScriptThing.h (: CBaseClass, vtable 0x01238C8C, 79 slots, 0xc).
+00efc500	- struct CScriptThingInline : CBaseClass {               // the same object, destroyed by the inline body
+00efc500	-     CCountedPointer<CScriptThingImpl> PImp;
+00efc500	-     FABLE_FORCEINLINE ~CScriptThingInline() { }
+00efc500	- struct CScriptThingLocal {                             // a by-value CScriptThing result held without an implicit destructor
+00efc500	-     void* vptr;
+00efc500	-     CScriptThingImpl* Data;
+00efc500	-     CCPPointerInfo* Info;
+00efc500	-     const CScriptThing& Thing() const { return *reinterpret_cast<const CScriptThing*>(this); }
+00efc500	-     void Destroy() { reinterpret_cast<CScriptThing*>(this)->CScriptThing::~CScriptThing(); }
+00efc500	-     FABLE_FORCEINLINE void DestroyInline() { reinterpret_cast<CScriptThingInline*>(this)->CScriptThingInline::~CScriptThingInline(); }
+00efc500	- class CBaseObject { public:                                   // CBaseIntelligentPointer, vtable 0x0129A7D8
+00efc500	-     void* m_pIntelligentPointer;                       // +0x04
+00efc500	-     CBaseObject();                                     // 0x0099A380
+00efc500	+ #include <new>
+00efc500	+ class CPersonalScript_AardvarkScript : public CLevelScriptBase<CQ_SunnyvaleMasterData> {
+00efc500	- struct CBaseObjectDtor {                               // destructor-only view of CBaseObject
+00efc500	-     void* m_pIntelligentPointer;
+00efc500	- struct CScriptGameResourceObjectBaseDtor : CBaseObjectDtor {   // vtable 0x0126008C
+00efc500	-     FABLE_FORCEINLINE virtual ~CScriptGameResourceObjectBaseDtor() { }
+00efc500	- class CScriptGameResourceObjectScriptedThingBase : public CBaseObject { public:   // vtable 0x0127094C, 16 bytes
+00efc500	-     struct Words {                                     // CCountedPointer<void> {Data, Info}, released by hand
+00efc500	-         void* Data; CCPPointerInfo* Info;
+00efc500	-         FABLE_FORCEINLINE void Release()
+00efc500	-             if (Info) {
+00efc500	-                 --Info->RefCount;
+00efc500	-                 if (Info->RefCount == 0) {
+00efc500	-                     Info->DeleteFunc(Info->Data);
+00efc500	-                     delete Info;
+00efc500	-     } PImp;                                            // +0x08
+00efc500	-     CScriptGameResourceObjectScriptedThingBase() { PImp.Data = 0; PImp.Info = 0; }
+00efc500	-     void Release();                                    // 0x00CD2770
+00efc500	-     void Destroy();                                    // ~CScriptGameResourceObjectScriptedThingBase, out of line 0x007E74D0
+00efc500	-     FABLE_FORCEINLINE void DestroyInline()
+00efc500	-         PImp.Release(); PImp.Data = 0; PImp.Info = 0;
+00efc500	-         reinterpret_cast<CScriptGameResourceObjectBaseDtor*>(this)->CScriptGameResourceObjectBaseDtor::~CScriptGameResourceObjectBaseDtor();
+00efc500	- struct CMovieImpPointer {
+00efc500	-     void* Data;
+00efc500	-     void* Info;
+00efc500	-     ~CMovieImpPointer();                               // 0x006E7AB0
+00efc500	- struct CMovieImpWords { void* Data; void* Info; };
+00efc500	- class CScriptGameResourceObjectMovieBase : public CBaseObject { public:   // vtable 0x01260EF4; destructor-less view, destroyed by hand
+00efc500	-     CMovieImpWords PImp;                               // +0x08
+00efc500	-     FABLE_FORCEINLINE CScriptGameResourceObjectMovieBase() { PImp.Data = 0; PImp.Info = 0; }
+00efc500	-     FABLE_FORCEINLINE void DestroyInline()
+00efc500	-         reinterpret_cast<CMovieImpPointer*>(&PImp)->~CMovieImpPointer();
+00efc500	-         reinterpret_cast<CScriptGameResourceObjectBaseDtor*>(this)->CScriptGameResourceObjectBaseDtor::~CScriptGameResourceObjectBaseDtor();
+00efc500	-     void DestroyOutOfLine();                           // the implicit destructor's out-of-line copy 0x006E7B80
+00efc500	- enum EScriptAIPriority { SCRIPT_AI_PRIORITY_NONE };
+00efc500	- class CGameScriptInterface { public:                          // vtable 0x01260F0C
+00efc500	- class CScriptBase { public:
+00efc500	-     unsigned char         _base04[0x3c];
+00efc500	-     CGameScriptInterface* GSI;                         // +0x40
+00efc500	-     bool IsActiveThreadTerminating();                  // 0x00CB7940
+00efc500	- class CPersonalScript_AardvarkScript : public CScriptBase { public:
+00efc500	- void CPersonalScript_AardvarkScript::Main()
+00efc500	+ // Fidelity: scaffolding, not retail. The function ends the movie object by hand. Fable.exe calls the complete destructor ~CScriptGameResourceObjectMovieBase
+00efc500	+ // 0x006E7B80 at some exits and expands it at the others, where it calls the release of PImp 0x006E7AB0. One helper for each; the calls in them stay calls.
+00efc500	+ typedef CScriptGameResourceObjectMovieBase MovieBase;
+00efc500	+ static FABLE_FORCEINLINE void EndMovie(MovieBase& movie)
+00efc500	-     CScriptThingLocal demon = GSI->GetThingWithScriptName("DEMON");
+00efc500	+ #ifdef _MSC_VER
+00efc500	+ #pragma inline_depth(0)
+00efc500	+ #endif
+00efc500	+     movie.MovieBase::~MovieBase();
+00efc500	+ #ifdef _MSC_VER
+00efc500	+ #pragma inline_depth()
+00efc500	+ #endif
+00efc500	+ static FABLE_FORCEINLINE void ReleaseMovie(MovieBase& movie)
+00efc500	+ #ifdef _MSC_VER
+00efc500	+ #pragma inline_depth(0)
+00efc500	+ #endif
+00efc500	+     movie.PImp.CCountedPointer<MovieBase>::~CCountedPointer();
+00efc500	+ #ifdef _MSC_VER
+00efc500	+ #pragma inline_depth()
+00efc500	+ #endif
+00efc500	+ static FABLE_FORCEINLINE void EndMovieExpanded(MovieBase& movie)
+00efc500	+     ReleaseMovie(movie);
+00efc500	+     movie.CScriptGameResourceObjectBase::~CScriptGameResourceObjectBase();
+00efc500	+ void NScript::CPersonalScript_AardvarkScript::Main()
+00efc500	+     CScriptThing demon = Game.GetThingWithScriptName("DEMON");
+00efc500	-     while (!GSI->StartScriptingEntity(demon.Thing(), handle, (EScriptAIPriority)4)) {
+00efc500	-         GSI->NewScriptFrame();
+00efc500	-         if (IsActiveThreadTerminating()) {
+00efc500	-             handle.DestroyInline();
+00efc500	-             demon.DestroyInline();
+00efc500	+     while (!Game.StartScriptingEntity(demon, handle, SCRIPT_AI_PRIORITY_HIGHEST)) {
+00efc500	+         Game.NewScriptFrame();
+00efc500	+         if (IsActiveThreadTerminating())
+00efc500	-     if (IsActiveThreadTerminating()) {
+00efc500	-         handle.Destroy();
+00efc500	-         demon.Destroy();
+00efc500	+     if (IsActiveThreadTerminating())
+00efc500	+ #ifdef _MSC_VER
+00efc500	+ #pragma inline_depth(0)
+00efc500	+ #endif
+00efc500	+ #ifdef _MSC_VER
+00efc500	+ #pragma inline_depth()
+00efc500	+ #endif
+00efc500	-         CScriptGameResourceObjectMovieBase movie;
+00efc500	-         GSI->StartMovieSequence("", movie);
+00efc500	-         CGameScriptInterface* game = GSI;
+00efc500	-         game->PauseAllNonScriptedEntities(true);
+00efc500	-         GSI->Pause(1.0f);
+00efc500	-         if (GSI->GetHealth(handle.GetScriptThing()) > 0.0f) {
+00efc500	-             handle.Speak(GSI->GetHero(), "Smack my bitch up", (ETextGroupSelectionMethod)false, false, true, false);
+00efc500	+         unsigned long movie_storage[sizeof(MovieBase) / sizeof(unsigned long)];
+00efc500	+         MovieBase& speech_movie = *new (movie_storage) MovieBase;
+00efc500	+         Game.StartMovieSequence("", speech_movie);
+00efc500	+         CGameScriptInterfaceBase& game = Game;
+00efc500	+         game.PauseAllNonScriptedEntities(true);
+00efc500	+         Game.Pause(1.0f);
+00efc500	+         if (Game.GetHealth(handle.GetScriptThing()) > 0.0f) {
+00efc500	+             handle.Speak(Game.GetHero(), "Smack my bitch up", GROUP_SELECT_NONE, false, true, false);
+00efc500	-                 GSI->NewScriptFrame();
+00efc500	+                 Game.NewScriptFrame();
+00efc500	-                     game->PauseAllNonScriptedEntities(false);
+00efc500	-                     movie.DestroyInline();
+00efc500	+                     game.PauseAllNonScriptedEntities(false);
+00efc500	+                     EndMovieExpanded(speech_movie);
+00efc500	-                 game->PauseAllNonScriptedEntities(false);
+00efc500	-                 movie.DestroyOutOfLine();
+00efc500	+                 game.PauseAllNonScriptedEntities(false);
+00efc500	+                 EndMovie(speech_movie);
+00efc500	-         GSI->Pause(2.0f);
+00efc500	-         game->PauseAllNonScriptedEntities(false);
+00efc500	-         movie.DestroyInline();
+00efc500	+         Game.Pause(2.0f);
+00efc500	+         game.PauseAllNonScriptedEntities(false);
+00efc500	+         EndMovieExpanded(speech_movie);
+00efc500	-     handle.Destroy();
+00efc500	-     demon.Destroy();
+00efc500	+ #ifdef _MSC_VER
+00efc500	+ #pragma inline_depth(0)
+00efc500	+ #endif
+00efc500	+     return;
+00efc500	+ #ifdef _MSC_VER
+00efc500	+ #pragma inline_depth()
+00efc500	+ #endif
