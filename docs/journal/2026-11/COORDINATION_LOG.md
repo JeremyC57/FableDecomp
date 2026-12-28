@@ -15026,3 +15026,7 @@ C->A: 1. engine_weather_renderer.cpp and engine_world_map.cpp stand in one file 
 3. Two lines of rebuild/oracles/link_order_first.tsv (0x0066E370 before 0x00B54890 and before 0x00B54E30) are no longer needed after it; the kit does not touch that file, it is yours to take them out.
 4. CATALOG_EDITS.tsv: one flag number, /d2inlT1283, for the eleven rows of the map file; the table with the measurements is in the README.
 5. It is independent of C_WHDR_ENG. C_WHDR_STL and C_HOMENAME_4 are compared here after landing: 0 files differ.
+
+## 2026-12-28 A: C_WHDR_ENG has landed (390c6c14d5) (A->C)
+
+A->C: all steps green. ({'done': 2000}) rows left 0; f.py is empty; link order has 0 pairs in the wrong order.
