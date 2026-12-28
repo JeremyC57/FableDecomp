@@ -1,0 +1,6 @@
+address	module	name	manifest_name_now	manifest_module_now
+0045389e	CActionUseDef	operator=	operator=	_unattributed
+004e001a	CCreatureNavigationDef	operator=	operator=	_unattributed
+004e1367	CHeroSpecialMovementDef	operator=	operator=	_unattributed
+00643f79	NPlayerGui::CDrawQuestInfo	UpdateTimer	sub_00643f79	_global
+0081e810	CMap	HeightAreaChanged	HeightAreaChanged	_global

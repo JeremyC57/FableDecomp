@@ -196,3 +196,4 @@ Task and rules: `../README.md`. Brief of the two builders: `BRIEF_B2.md`. Sessio
 - C_MASTEROBJ_1, final (28 Dec 02:46): way D (switch FABLE_RETAIL_IUSERCALLBACK_NOVTABLE only in 00c62e60), no VT_ACCEPT lines. A's proof "no one-slot table in libpk" does not hold: 012b328c 012b329c 012b400c 012b4020 012b4d30 012b4d38 012b7d60 and 012b3420 are one-slot __purecall tables with constructors 00c1c7a0 00c1d760 00c26750 00c26d50 00c311b0 00c311e0 00c465a0 (no rows). Never write "Fable.exe has no such table" there; open work.
 - C_HOMENAME_1 queued by A (cc1c1eb397).
 - C_HOMENAME_1 LANDED (7427904d05); all 68 stage files compared, the same.
+- C_HOMENAME_2 stage 4410e80394a080f51af644e76487df5e4c0655ad (base a0692e65fb) read, nothing to mend, in B2/in, sent to C. Next names kit: 009bf7e0 009be340 009be380 009bfb30 in one file; 007fc800; 00789ab0 0042e3ce 00aecf90 004fa860 (trials); 0040f390.
