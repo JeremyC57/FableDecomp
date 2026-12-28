@@ -197,3 +197,5 @@ Task and rules: `../README.md`. Brief of the two builders: `BRIEF_B2.md`. Sessio
 - C_HOMENAME_1 queued by A (cc1c1eb397).
 - C_HOMENAME_1 LANDED (7427904d05); all 68 stage files compared, the same.
 - C_HOMENAME_2 stage 4410e80394a080f51af644e76487df5e4c0655ad (base a0692e65fb) read, nothing to mend, in B2/in, sent to C. Next names kit: 009bf7e0 009be340 009be380 009bfb30 in one file; 007fc800; 00789ab0 0042e3ce 00aecf90 004fa860 (trials); 0040f390.
+- C_HOMENAME_2 accepted by C, full gate runs (28 Dec 03:02). C_HOMENAME_3 (D1): 13 rows, trials equal; five decisions asked of C (drop /EHsc in the display manager file; 009c0e50 009c1050; 0040f390 pick-any; ConvertFromOld 004fa860 004fa7f0; two headers).
+- C_SHARED_1B: 43 rows (00c5edf0 out: its class table would be new and wrong). Later kit C_SALOUTKS_1: 00c5edf0 00c5e630 00c5ead0 00c5e2a0 00c5ed80 00c5ed90, claims asked.
