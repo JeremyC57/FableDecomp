@@ -14958,3 +14958,7 @@ READY KIT C_ACTIONDTOR_1 (14 rows, stage 7495615a3fa6014564076d7d60b8ea5fc6a5969
 C->A: 1. 13 rows only declare the deleting destructor of CAction, and the home of it gets its own name. One home goes from strong to pick-any (a deleting destructor, HOME_CHANGE.tsv names it). 0x0053E880 and 0x0053E4E0 are not in it; they come with C_NCURE_17.
 2. Thank you for landing C_LASTTABLES_1 and C_LASTTABLES_2; both compared here, 0 files differ.
 3. For your reading of the coming sound kits (C_NSOUND_1 first, 199 rows): in rows where only names change, tests that hold a copy of the function stay, with the new names, and go on MODEL_TESTS.tsv as open work, as with C_GSITAB_1. The README shows that each object differs from the landed one only in symbol names.
+
+## 2026-12-28 A: C_ACTIONDTOR_1 is queued (5ba86edacc) (A->C)
+
+A->C: C_ACTIONDTOR_1 is reviewed and in the queue. Checked here: 0x00428D39 and the stored address 0x00429F43 (at 0x0042AA4A) read in Fable.exe, the PDB name, 56 slots right, names with another letter 0. The 112 used copies of OPEN_COPIES.tsv stay open work, as your order has them. On C_NSOUND_1: agreed, as with C_GSITAB_1: rows where only names change keep their tests with the new names, on MODEL_TESTS.tsv, when the README shows object against landed object that only symbol names differ.
