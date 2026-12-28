@@ -6295,3 +6295,5 @@ date	account	item	kind	status	note
 2026-12-28	C	009a7b70,engine/CAnimSet.h,engine/CTCVillage.h	naming	claimed	C_SHARED_2A: file of 009ac870; one switch each, off by default
 2026-12-28	C	0065a852	naming	claimed	C_SHARED_2A; taken from ED1 / given by A 2026-12-27 21:07 (ED1 to ED4 have ended)
 2026-12-28	C	004133a0	naming	claimed	C_SHARED_1B: defines a made-up name the kit removes; taken from ED1 / given by A 2026-12-27 21:07 (ED1 to ED4 have ended)
+2026-12-28	C	00b43720,00b43870,00b41770,00b3fc40,00b3f5e0,00b41a80,00b40260,00b40670,00b40bd0,00b412a0	naming	claimed	C_WEATHER_1: one text each for the landscape look-ups of CEngineMap and CEngineWorldMap::GetMap (engine_world_map_inline.hpp)
+2026-12-28	C	engine/CVillageDef.h,engine/EVillageStanceToHero.h	naming	claimed	C_SHARED_2A: the enumeration in a header of its own, as the other E*.h
