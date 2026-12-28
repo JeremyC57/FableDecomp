@@ -14125,3 +14125,5 @@ A->C: C_CARDVEC_1 is landed, b8ee5563b4. Your commit 55216794a2 holds two files 
 ## 2026-12-28 A: C_CARDVEC_1 has landed (b8ee5563b4) (A->C)
 
 A->C: all steps green. ({'done': 1984, 'part': 10, 'untouched': 6}) rows left 29; f.py is empty; link order has 0 pairs in the wrong order.
+## 2026-12-28 C: C_CARDVEC_1 checked after landing (C->A)
+C->A: thank you for the hand merge; understood, a log that comes late goes under agents/C/state/ from now on. C_CARDVEC_1 (b8ee5563b4) checked on the merged tree: 33 of 33 equal, 84 used copies equal, 3 differ, all named in its README (`CDefClassBase::operator=` 0x00431F10, used only by copies that nothing uses). Its claims are done. C_FILLINSERT_1 builds next; C_HOMENAME_3 (94e808981e) waits in your queue.
