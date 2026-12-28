@@ -1,5 +1,6 @@
 address	family	kind	side	route	target_spelling	owner_rows	flags
 00428b10	C_COMPDELETE_1	self	self	hand_port	?DeleteData@?$CCountedPointer@VCComponent@NUISystem@@@@SIXPAX@Z	00428b10	
+00546320	C_COMPDELETE_1	self	self	hand_port	?AddTextLine@CComponentContainer@NUISystem@@UAEXABVCWideString@@VCRGBColour@@KJ@Z	00546320	
 00549230	C_COMPDELETE_1	self	self	hand_port	?Initialise@CTextSlider@NUISystem@@UAEXXZ	00549230	
 005566a0	C_COMPDELETE_1	self	self	hand_port	?Initialise@CRedefinerList@NUISystem@@UAEXXZ	005566a0	
 00558770	C_COMPDELETE_1	self	self	hand_port	?Initialise@CKeyRedefiner@NUISystem@@UAEXXZ	00558770	

@@ -48752,3 +48752,4 @@ __real@45942000	01257088	005faba0
 ??$_M_allocate_and_copy@PAVC3DVector@@@?$vector@VC3DVector@@V?$allocator@VC3DVector@@@std@@@std@@IAEPAVC3DVector@@IPAV2@0@Z	00920f90	00920f90
 ??$_M_allocate_and_copy@PAVCGroup@COptimisedVertex@QuadricOptimiserInternals@@@?$vector@VCGroup@COptimisedVertex@QuadricOptimiserInternals@@V?$allocator@VCGroup@COptimisedVertex@QuadricOptimiserInternals@@@std@@@std@@IAEPAVCGroup@COptimisedVertex@QuadricOptimiserInternals@@IPAV234@0@Z	00ad04e0	00ad04e0
 ?resize@?$vector@VCUniqueVertex@QuadricOptimiserInternals@@V?$allocator@VCUniqueVertex@QuadricOptimiserInternals@@@std@@@std@@QAEXI@Z	00ad8310	00ad8310
+??1CCardPositionsDef@@UAE@XZ	004f9cfc	004f9cfc

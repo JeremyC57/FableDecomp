@@ -70,7 +70,7 @@ w('00b3f5e0','''// CEngineMap::PeekMapNormal(long xp, long yp) const -- the land
 //   site only from 1283 on (1282 fails at 0x00B40260). Alone the rows need 449 (0x00B3F5E0), 583 (0x00B40BD0, 0x00B412A0), 513 (0x00B41A80),
 //   304 (0x00B41770) and 93 (0x00B43720, 0x00B43870, 0x00B439C0).
 // Retail-asm: 0x00B3F735 `fld dword ptr [esp+20h]` + 0x00B3F739 `fistp dword ptr [esp+1Ch]` and the like at 0x00B3F899, 0x00B3F9F6, 0x00B3FB3B: the shared
-//   engine/GFFloatToLongNear.h in CEngineMap::QuantiseLandscapeHeight (also 0x00B419F4, 0x00B41BEA, 0x00B43AFC); engine/GFFloatToLongFloor.h at 0x00B3FC5F
+//   engine/GFFloatToLongNear.h in CEngineMap::QuantiseLandscapeHeight (also 0x00B419F4, 0x00B41BE5, 0x00B43AFC); engine/GFFloatToLongFloor.h at 0x00B3FC5F
 //   and 0x00B3FC90. Each header has the proof that no VC7.1 C++ spelling emits a bare dword fistp. No asm of its own in this file.
 // Retail: Fable.exe (TLC, VC7.1) @ 0x00B3F5E0, 1624 bytes, thiscall, `ret 0Ch`.
 // File: engine_world_map.cpp (FableWin.pdb), eight functions in the order of its lines: PeekMapNormal 352-376, PeekInterpolatedMapNormal 381-401 (0x00B3FC40),

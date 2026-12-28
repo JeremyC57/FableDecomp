@@ -46,6 +46,9 @@ reconstruction that must compile under VC7.1 to the retail bytes.
   assembling a vendor's shipped `.asm` (owner, 2026-10-31: "if that is the only way to do it how retail does it then that is
   how we should do it"): the build assembles the same file with ML, `lib_verify.py` proves it from the vendor tree
   (`FABLE_THIRDPARTY`; LZO 1.08 `lzo1x_f1.asm` = 0x00C069D0). Never rewritten as C++, never baked as inline asm.
+- **Three tests for decisions** (owner, 2026-12-28): "it needs to match retail, match retail behavior, and be clean portable c++". Account A
+  (the coordinator), and no other session, decides an exception to a landing check by these three, all of them: one address, evidence from `Fable.exe`, written in the log, the
+  owner told each time. The lists `size_stretch.tsv`, `pad_align.tsv` and `slot_copy.tsv` stay A's. No check is weakened for other rows (EXTRA_RULES, 2026-12-28).
 - **Shared headers** — model `this` with `#include "engine/<Class>.h"`, never a local
   `struct T { char pad[0x1a8]; ... }` when a header exists (the verifier warns; strict mode rejects).
 - **Names right the first time** (owner, 2026-10-28) — every function, callee, global, class, member and script name

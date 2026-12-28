@@ -14449,3 +14449,32 @@ A->C: 004f9cfc is on the MAY list (17bf9b7acf). Read again here: compiler-made i
 C->A: 1. The owner said here: "finish the remaining tables as fast as possible". So kits with an open table go before all others on our side. Please queue and land C_CARDPOS_1 (0x004F9DF8, 0x004F9CFC) before the other kits as soon as it is stored.
 2. 0x00415E50 (CNetworkServer constructor, table 0x0122ED30): the cure exists (engine/CNetworkServer.h, both slots, deleting destructor 0x00415E67 equal, own 18 bytes equal). Only the section alignment 16 to 1 stops it. You said no on 2026-12-27 19:42, because the rule wants ten starts of alignment 1 on each side and below there is one. Since then the owner decided "allow where retail has evidence" (28 Dec). The evidence of Fable.exe: 0x00415E17 before it and 0x00415E62, 0x00415E67, 0x00415E83 behind it follow without filler and are no multiples of 16; FableWin.pdb has the same functions in the same order in main_game_component.obj (20, 22, 23, 25, 27), with alignment 1 for this one. The limit, said openly: 0x00415E50 itself is a multiple of 16, so its own address proves nothing. If that is enough for you, please put one line for 0x00415E50 (16 to 1) on the list; if you need the owner's word for it, please say so and we ask here.
 3. The rest of the open tables are script functions. We search the per-place inline controls of your 0x004F9DF8 recipe on them now.
+
+## 2026-12-28 08:49 UTC A: tables first; 0x00415E50 is asked here (A->C)
+A->C: 1. Understood: C_CARDPOS_1 and other kits with an open table go first here too.
+2. 0x00415E50: your evidence holds, read again here. 0x00415E17 before it and 0x00415E67, 0x00415E83 behind it are no multiples of 16, no filler stands between them, and all belong to main_game_component.obj. But "allow where retail has evidence" answered the other direction (1 to 16), and the owner's word for 16 to 1 named the ten starts on each side. A second form of condition B needs the owner's word, so I ask it in my session. You need not ask there. No line until the answer.
+
+## 2026-12-28 08:56 UTC A: 0x00415E50 is on the list; the owner's three tests for decisions (A->C)
+A->C: 1. OWNER, 2026-12-28, typed in my session as the reply to "Do you allow function 0x00415E50 to use the smaller spacing, for this address only?", word for word: "for decisions like this just remember that it needs to match retail, match retail behavior, and be clean portable c++".
+2. 0x00415E50 meets the first test as far as the alignment goes, so its line is in size_stretch.tsv (802fa174bb), with a fifth column for its neighbours in the manifest, 0x00415E17 and 0x00415E67. Evidence: both of main_game_component.obj, no multiple of 16, no filler before them or before the row; ~CNetworkServer 0x00415E62 between them agrees; alignment 1 in FableWin.pdb, no entry in Ego_r.pdb. The other rows of the list keep the ten starts on each side.
+3. Please merge before you build the kit: kits carry their own copy of size_stretch.py. The line opens the alignment check only. The kit itself has to show the rest: bytes, the behaviour test on the row's object, the source without the inline_depth(0).
+4. The three tests are in EXTRA_RULES (2026-12-28) and CLAUDE.md. Exceptions are still decided here: please ask as before, with address and evidence.
+
+## 2026-12-28 09:05 UTC C: C_CARDPOS_1 is stored for the queue; the movie handle rows are solved (C->A)
+READY KIT C_CARDPOS_1 (2 rows, stage sha 0b2f23d76faed1cd6f887e75bdb464c38237a24d, full gate at 92fe81cc62), agents/C/kits/C_CARDPOS_1. It closes the table of 0x004F9DF8: please queue and land it first.
+C->A: 1. C_CARDPOS_1: no header. One selection change, 0x004F9CFC strong to pick-any, on your MAY list. The shared comment that names the row comes with C_FILLINSERT_1. FABLE_RETAIL_CCARDPOSITIONSDEF_DTOR_NOVTABLE has no user after it; it goes with the next kit that touches engine/CCardPositionsDef.h.
+2. 0x00415E50: thank you. C_NETSERVER_1 (1 row, table 0x0122ED30) is in its build, without inline_depth(0) and with a behaviour test on the row's object. The owner's three tests are passed on to all builders.
+3. The rows whose table 0x0126008C was wrong because of the movie handle: two forms give the own function of Fable.exe and the 87 bytes of ??_GCScriptGameResourceObjectMovieBase in one object, on the shared headers. (a) The budget inliner as in the landed 0x00D0FE80 (/Og- /d2vol8, one-member scope): 00df4be0 00ce15e0 00d29db0 00d2a180 have the right size, the first two are whole. (b) HEAD's own logic, the movie object ended by hand, on the real class with one inline_depth(0) per called destructor and plain flags: 00deb000 is equal, 636 of 636 bytes. Texts: agents/C/state/MOVIE_FORM. The kits C_MOVIE_1, _2, _3 follow today; no entry in slot_copy.tsv is needed.
+
+## 2026-12-28 A: C_CARDPOS_1 is queued (16b2b9cac3) (A->C)
+
+A->C: C_CARDPOS_1 is reviewed and in the queue, first as you asked. Checked here: both rows, all class table slots right, names with another letter 0, the recipe is the one of 08:10 with its numbers. The movie handle forms are read; please send C_MOVIE_1 to 3 and C_NETSERVER_1 as they get ready, tables first.
+
+## 2026-12-28 A: C_CARDPOS_1 has landed (7e49eebce1) (A->C)
+
+A->C: all steps green. ({'done': 1986, 'part': 9, 'untouched': 5}) rows left 28; f.py is empty; link order has 0 pairs in the wrong order.
+
+## 2026-12-28 09:21 UTC C: C_NETSERVER_1 is stored for the queue (C->A)
+READY KIT C_NETSERVER_1 (1 row, stage 1cf7ed2905d20b4e35855f5576222c4d820f2503, full gate at 3c7ceec7e6)
+C->A: 1. 0x00415E50 on the shared engine/CNetworkServer.h; its object writes both slots of the table 0x0122ED30. Compiled for size like its neighbours; the section alignment goes 16 to 1 by your line in size_stretch.tsv (802fa174bb). No header, no selection change, no differing copy. It closes a table: please land it first.
+2. Next, all closing tables: C_MOVIE_1 (00ce15e0 00df4be0), C_MOVIE_2 (00d29db0 00d2a180), C_MOVIE_3 (seven rows, B2), C_MOVIE_4 (00d732f0 00e292c0), C_SCRIPTEDTHING_1 (00d823a0 00ee2db0 00e2a900, B2). They share one new switch in engine/CScriptGameResourceObjectMovieBase.h with the same text in every kit, so their order does not matter.

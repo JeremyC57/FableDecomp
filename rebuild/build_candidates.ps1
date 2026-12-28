@@ -44699,6 +44699,7 @@ $catalog = @(
         Module = 'CCardPositionsDef'
         Source = '00/4f/CCardPositionsDef_CCardPositionsDef_004f9cfc.cpp'
         TestSource = '00/4f/CCardPositionsDef_CCardPositionsDef_004f9cfc_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /d2inlS16'
         PassPattern = '004f9cfc_TEST PASS'
     }
     [pscustomobject]@{
@@ -316237,6 +316238,7 @@ $catalog = @(
         Module = 'std::vector<CCardPositionsDef>'
         Source = '00/4f/stdvectorCCardPositionsDef_Mfillinsert_004f9df8.cpp'
         TestSource = '00/4f/stdvectorCCardPositionsDef_Mfillinsert_004f9df8_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /d2inlS16'
         PassPattern = '004f9df8_TEST PASS'
     }
     [pscustomobject]@{

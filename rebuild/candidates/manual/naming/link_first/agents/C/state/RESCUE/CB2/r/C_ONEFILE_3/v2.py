@@ -1,0 +1,3 @@
+A=("#define FABLE_RETAIL_STLP_VECTOR_RESIZE_OUTOFLINE\n#define FABLE_RETAIL_STLP_VECTOR_RESIZE_ONE_OUTOFLINE\n","")
+B=("namespace std { template <> void vector<CTexture, allocator<CTexture> >::resize(size_type); }","namespace std { template <> void vector<CTexture, allocator<CTexture> >::resize(size_type); template <> void vector<unsigned long, allocator<unsigned long> >::resize(size_type, const unsigned long&); }")
+V={'a':[A],'ab':[A,B],'b2':[("#define FABLE_RETAIL_STLP_VECTOR_RESIZE_OUTOFLINE\n#define FABLE_RETAIL_STLP_VECTOR_RESIZE_ONE_OUTOFLINE\n","#define FABLE_RETAIL_STLP_VECTOR_RESIZE_OUTOFLINE\n")]}

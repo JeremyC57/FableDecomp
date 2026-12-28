@@ -311,4 +311,5 @@ C_SHARED_1B 134c0c65aa085fcdac20b8477702cbec1fc78add accepted
 C_SALOUTKS_1 1e522f5db3bba2b0429fae3e0715b0c733d5ce5d accepted
 C_QUADRICS_2 0d68eb3a0d9d31168b64d462a44b71f3076bf2e8 accepted
 C_FILLINSERT_1 29daf9de9186d1e7781ba68066f87e9bfe607200 accepted (GATE STOPPED 4b 08:27: 005790fc; new sha follows)
-C_WEATHER_1 485d6ac7e32595bd387a578def8bcc8f5071fda8 accepted
+C_WEATHER_1 485d6ac7e32595bd387a578def8bcc8f5071fda8 accepted (GATE STOPPED step 4 08:29: Retail-asm lines; new sha follows, comments only)
+C_CARDPOS_1 0b2f23d76faed1cd6f887e75bdb464c38237a24d accepted

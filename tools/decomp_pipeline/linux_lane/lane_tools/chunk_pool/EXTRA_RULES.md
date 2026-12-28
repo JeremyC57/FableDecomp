@@ -2080,6 +2080,18 @@ lines (`land_*/SELECTION.txt`); it reports, it does not stop. Such a change is h
 - The coordinator adds a row to that file with `kit/size_stretch.py table` (needs both PDBs); a kit cannot add its own rows, and a name in neither PDB is not listed.
   A row beyond the 15 needs the same proof and is named in the log. Evidence: `link_first/agents/C/state/align_check_2026-12-26/REPORT.md` (2,501 right, 0 wrong).
 - 1 -> 16 was refused until 2026-12-28 (alignment debt, ruling A of 2026-12-20); see the next section.
+- **0x00415E50 (owner, 2026-12-28, in A's session, by the three tests below):** condition B in a second form for this address alone. It stands at the beginning of the functions of main_game_component.obj, so there
+  is one start of alignment 1 before it and not ten. Its line in the list has a fifth column with its neighbours in the manifest (0x00415E17, 0x00415E67): both of the same object, both no multiple of 16, no
+  filler before either. Between the row and the second one stands ~CNetworkServer 0x00415E62, which has no row; it is no multiple of 16 either. Another address needs the same evidence and its own line by the
+  coordinator, named in the log and to the owner.
+
+## 2026-12-28 the three tests for decisions (owner)
+- **Owner, 2026-12-28 (in A's session), asked about one exception in the landing check: "for decisions like this just remember that it needs to match retail, match retail behavior, and be clean portable c++".**
+- So a question of this kind (may one row land although one check does not fit it?) is decided by three tests, all of them: the row matches Fable.exe (bytes, and what Fable.exe shows about its place); it behaves as retail
+  does; the source is clean, portable C++. Account A (the coordinator) decides, in its own session, writes the evidence into the log and tells the owner each time. C asks A;
+  no other session grants an exception, and the lists size_stretch.tsv, pad_align.tsv and slot_copy.tsv stay A's.
+- It is no licence to weaken a check. An exception names one address and its evidence, a check stays as strict for all others, and what fails one of the three tests is not landed. Rules that ask for the owner's word on
+  something else (new asm, made-up names, functions without a row, `main`) stay as they are.
 
 ## 2026-12-28 section alignment 1 -> 16 where Fable.exe has filler (owner)
 - **Owner, 2026-12-28 (in A's session): "Allow with proof".** The question was whether the landing check may accept size-to-speed spacing where Fable.exe shows it, with the conditions below. In C's session the owner

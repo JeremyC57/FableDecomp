@@ -1,0 +1,4 @@
+NOTE	rebuild/tests/00/4f/CCardPositionsDef_CCardPositionsDef_004f9cfc_test.cpp: new local class SDef (no shared header)
+NOTE	rebuild/tests/00/4f/stdvectorCCardPositionsDef_Mfillinsert_004f9df8_test.cpp: new local class SDef (no shared header)
+NOTE	rebuild/tests/00/4f/stdvectorCCardPositionsDef_Mfillinsert_004f9df8_test.cpp: new local class SOffset (no shared header)
+NOTE	rebuild/tests/00/4f/stdvectorCCardPositionsDef_Mfillinsert_004f9df8_test.cpp: new local class SVector (no shared header)

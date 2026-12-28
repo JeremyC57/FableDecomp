@@ -1,0 +1,11 @@
+addr       parity           behav  name
+004f9df8   WARN RELOC_NAME: ??$uninitialized_fill_n@PAVCCardPositionsDef@@IV1@@std@@YIPAVCCardPositionsDef@@PAV1@IABV1@@Z -> 004fa087 labelled '_global::_Fill_n<unsigned_long*,unsigned_int,unsigned_long>'
+004f9df8   RELOCATION_MATCH PASS   _M_fill_insert
+
+WINS: 1
+  004f9df8 RELOCATION_MATCH std::vector<CCardPositionsDef>::?_M_fill_insert@?$vector@VCCardPositionsDef@@V?$allocator@VCCardPositionsDef@@@std@@@std@@QAEXPAVCCardPositionsDef@@IABV3@@Z
+addr       parity           behav  name
+004f9cfc   RELOCATION_MATCH PASS   ~CCardPositionsDef
+
+WINS: 1
+  004f9cfc RELOCATION_MATCH CCardPositionsDef::??1CCardPositionsDef@@UAE@XZ

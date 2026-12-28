@@ -1,0 +1,5 @@
+addr       parity           behav  name
+004f9cfc   RELOCATION_MATCH PASS   ~CCardPositionsDef
+
+WINS: 1
+  004f9cfc RELOCATION_MATCH CCardPositionsDef::??1CCardPositionsDef@@UAE@XZ

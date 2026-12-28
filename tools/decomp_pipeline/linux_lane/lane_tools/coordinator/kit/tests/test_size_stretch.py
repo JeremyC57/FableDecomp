@@ -26,14 +26,16 @@ def case(want, say, sizes=S15, row=16, pad_at=(), hidden=(), line=None, tree=Non
         c2, all_ = layout(sizes, pad_at); a = all_[row]; exe(t + '/x.exe', code)
         for p in ('rebuild/oracles', 'rebuild/manifest'): os.makedirs(os.path.join(t, p))
         put = lambda p, s: open(os.path.join(t, p), 'w').write(s); T = 'rebuild/oracles/size_stretch.tsv'
-        put(T, 'address\tsymbol\tfablewin_pdb\tego_r_pdb\n' + (line if line is not None else '{a}\t' + LEAF + '\t1\t-\n').format(a='%08x' % a)); put('rebuild/manifest/functions.tsv', 'address\tname\n' + ''.join('%08x\tf\n' % x for x in st))
+        put(T, 'address\tsymbol\tfablewin_pdb\tego_r_pdb\n' + (line if line is not None else '{a}\t' + LEAF + '\t1\t-\n').format(a='%08x' % a, b='%08x' % all_[row - 1], c='%08x' % all_[min(row + 1, len(all_) - 1)], e='%08x' % all_[row - 2])); put('rebuild/manifest/functions.tsv', 'address\tname\n' + ''.join('%08x\tf\n' % x for x in st))
         git = ['git', '-c', 'user.name=t', '-c', 'user.email=t@t', '-C', t]; subprocess.run(git + ['init', '-q'], check=True); subprocess.run(git + ['add', 'rebuild'], check=True); subprocess.run(git + ['commit', '-qm', 'x', '--no-gpg-sign'], check=True)
-        if tree: put(T, 'address\tsymbol\tfablewin_pdb\tego_r_pdb\n' + tree.format(a='%08x' % a))   # what a kit would write into the tree
+        if tree: put(T, 'address\tsymbol\tfablewin_pdb\tego_r_pdb\n' + tree.format(a='%08x' % a, b='%08x' % all_[row - 1], c='%08x' % all_[row + 1]))   # what a kit would write into the tree
         obj(t + '/h.obj', LEAF, head); obj(t + '/n.obj', LEAF, new, **k)
         r = subprocess.run([sys.executable, '-B', os.path.join(KIT, 'leafeq.py'), '--retail-addr', '%08x' % a, t + '/h.obj', t + '/n.obj', LEAF, LEAF], cwd=t, env=dict(os.environ, FABLE_EXE=t + '/x.exe'), capture_output=True, text=True)
         ok = (r.returncode == 0) == want and say in r.stdout and 'Traceback' not in r.stderr
         return ok, r.stdout + r.stderr
 GOOD = 'section alignment'
+EDGE = '{a}\t' + LEAF + '\t1\t-\t{b},{c}\n'
+SIX = dict(sizes=[16, 16, 7, 9] + [15] * 30, pad_at=(1, 2), row=4)       # starts 0 16 32 39 48: one start of alignment 1 (39) before the row at 48, then the padded one at 32
 CASES = [('all three conditions hold', case(True, 'LEAFEQ_R1D SIZE_STRETCH_ACCEPT')),
  ('a filler byte before the function', case(False, GOOD, sizes=[15] * 15 + [10] + [15] * 24, pad_at=(16,))),
  ('a padded function too near below', case(False, GOOD, sizes=[15] * 9 + [10] + [8] * 2 + [15] * 35, pad_at=(10,), row=12)),
@@ -50,6 +52,14 @@ CASES = [('all three conditions hold', case(True, 'LEAFEQ_R1D SIZE_STRETCH_ACCEP
  ('the callee differs too', case(False, 'relocations differ', callee='?g@@YAXXZ')),
  ('16 -> 4 at a multiple of 16', case(False, GOOD, new=4)),
  ('1 -> 16 without pad_align.tsv (test_pad_align.py has the rest)', case(False, GOOD, head=1, new=16)),
+ ('at the edge of its file, with the fifth column', case(True, 'at the edge of its source file', line=EDGE, **SIX)),
+ ('the same place without the fifth column', case(False, GOOD, **SIX)),
+ ('the fifth column names another function before it', case(False, GOOD, line=EDGE.replace('{b}', '{e}'), **SIX)),
+ ('the function before it is a multiple of 16 itself', case(False, GOOD, line=EDGE, sizes=[16, 16, 16] + [15] * 30, pad_at=(1, 2), row=3)),
+ ('at the edge, a filler byte before the row', case(False, GOOD, line=EDGE, sizes=[16, 16, 7, 6] + [15] * 30, pad_at=(1, 2, 4), row=4)),
+ ('at the edge, too few functions behind it', case(False, GOOD, line=EDGE, sizes=[16, 16, 7, 9] + [15] * 5, pad_at=(1, 2), row=4)),
+ ('at the edge, in neither PDB', case(False, GOOD, line=EDGE.replace('\t1\t-\t', '\t-\t-\t'), **SIX)),
+ ('at the edge, only the kit\'s tree has the fifth column', case(False, GOOD, tree=EDGE, **SIX)),
  ('R1c as before: the address is no multiple of 16', case(True, 'LEAFEQ_R1C ALIGN_ACCEPT', row=17))]
 def gate():   # land_check.sh: the line that keeps the list the coordinator's, run in a git tree; and step 7d's grade condition knows both verdict words
     s = open(os.path.join(KIT, 'land_check.sh'), encoding='utf-8').read(); l = [x for x in s.split('\n') if x.startswith('git diff --quiet HEAD -- rebuild/oracles/size_stretch.tsv')]

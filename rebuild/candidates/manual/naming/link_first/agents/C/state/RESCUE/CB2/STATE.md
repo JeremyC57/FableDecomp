@@ -1152,3 +1152,7 @@ NEW TASK from main: PLAN (no build) for the 148 used NODUP copies: table agents/
 08:20 STRPARSER 16/16 EQUAL t2, claim asked; folder list tmp/landed_unused.tsv sent; ONEFILE_2 chain runs (then rd.py, lk20, GO)
 08:28 STRPARSER_1 claimed; heads, tests 16 pass, 44 controls caught, rd.py; four switches out; next chain. gates FILLINSERT runs, WEATHER queued behind; ONEFILE_2 header proof runs, witness hash a0d5689ddd set
 08:40 PERSISTCTX_2 (7 rows) t2 7/7 EQUAL no header change, claim asked; tests to write
+08:30 GATE STOPS: C_FILLINSERT_1 4b (005790fc, C_SHARED_1B landed after header proof; comes in by rebuild, claimed), C_WEATHER_1 4 (5 thin rows Retail-asm line without address; cured in e/, asmlines.py). New fixed steps: tools/hdrnew.py (before sha + gate), tools/purchk.py (in go.sh).
+08:36 queue: GO C_FILLINSERT_1 (running), GO C_WEATHER_1, GO C_ONEFILE_2 (chain DONE). After each: shaseq, mkchecks, rdme, fixmd, sha to main, "accepted", gate.
+08:41 C_PERSISTCTX_2: tests 7 good, controls 46/46, TO_STRONG, foreignsel OK, rd.py/readme.txt ok, passpat/includers/descpdb/cateditdry/localmodel 0. Next: chain (after the running builds), build last in the order.
+2026-12-28 08:51 order: tables first; WEATHER, ONEFILE_2 held in queue_hold.txt; ONEFILE_3 texts+trial 12/12 equal, mkb.py written, rest waits; movie rows form P with main

@@ -1,0 +1,84 @@
+## 00428b10 obj_old
+GATE2 OK
+## 00428b10 obj
+GATE2 OK
+## 00546320 obj_old
+GATE2 OK
+## 00546320 obj
+GATE2 OK
+## 00549230 obj_old
+00549230.obj ??_7CActionParam@NUISystem@@6B@ retail 0122f83c slots 1 BAD notes 0
+  0 BAD 0041c88f ?v00@CActionParam@NUISystem@@UAEXXZ want ??_GCActionParam@NUISystem@@UAEPAXI@Z
+00549230.obj ??_7CActionParamULONG@NUISystem@@6B@ retail 0122f844 slots 1 BAD notes 0
+  0 BAD 0041c8c5 ?v00@CActionParamULONG@NUISystem@@UAEXXZ want ??_GCActionParamULONG@NUISystem@@UAEPAXI@Z
+GATE2 BAD
+## 00549230 obj
+00549230.obj ??_7CActionParam@NUISystem@@6B@ retail 0122f83c slots 1 OK notes 0
+  0 OK 0041c88f ??_ECActionParam@NUISystem@@UAEPAXI@Z ??_G bytes EQ (29)
+00549230.obj ??_7CActionParamULONG@NUISystem@@6B@ retail 0122f844 slots 1 OK notes 0
+  0 OK 0041c8c5 ??_ECActionParamULONG@NUISystem@@UAEPAXI@Z ??_G bytes EQ (29)
+GATE2 OK
+## 005566a0 obj_old
+GATE2 OK
+## 005566a0 obj
+GATE2 OK
+## 00558770 obj_old
+GATE2 OK
+## 00558770 obj
+GATE2 OK
+## 005820e7 obj_old
+GATE2 OK
+## 005820e7 obj
+GATE2 OK
+## 00582673 obj_old
+GATE2 OK
+## 00582673 obj
+GATE2 OK
+## 005ae6af obj_old
+GATE2 OK
+## 005ae6af obj
+GATE2 OK
+## 005ae9de obj_old
+GATE2 OK
+## 005ae9de obj
+GATE2 OK
+## 005aeaee obj_old
+GATE2 OK
+## 005aeaee obj
+GATE2 OK
+## 005b358c obj_old
+GATE2 OK
+## 005b358c obj
+GATE2 OK
+## 005b3613 obj_old
+GATE2 OK
+## 005b3613 obj
+GATE2 OK
+## 005ccf0e obj_old
+GATE2 OK
+## 005ccf0e obj
+GATE2 OK
+## 005ccffc obj_old
+GATE2 OK
+## 005ccffc obj
+GATE2 OK
+## 005cdd86 obj_old
+GATE2 OK
+## 005cdd86 obj
+GATE2 OK
+## 005d64dd obj_old
+GATE2 OK
+## 005d64dd obj
+GATE2 OK
+## 005fb7e0 obj_old
+GATE2 OK
+## 005fb7e0 obj
+GATE2 OK
+## 00626e40 obj_old
+GATE2 OK
+## 00626e40 obj
+GATE2 OK
+## 006276f0 obj_old
+GATE2 OK
+## 006276f0 obj
+GATE2 OK
