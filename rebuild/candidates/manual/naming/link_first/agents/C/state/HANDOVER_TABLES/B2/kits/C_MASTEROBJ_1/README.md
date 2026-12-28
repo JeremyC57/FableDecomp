@@ -1,6 +1,6 @@
 # C_MASTEROBJ_1: the master object of libpk's split reads gets one class, its reader is the shared CAudioFile
 
-Account C kit (second builder machine). 17 changed rows and 37 unwind rows that follow their parents, two changed headers, three new headers, no new row. Built with `respell_batch.py prep / build` at 4a6b472ce5, gated at GATEDSHA.
+Account C kit (second builder machine). 17 changed rows and 37 unwind rows that follow their parents, two changed headers, three new headers, no new row. Built with `respell_batch.py prep / build` at 4a6b472ce5, gated at f1238c29f0.
 
 **On top: what needs reading**
 
