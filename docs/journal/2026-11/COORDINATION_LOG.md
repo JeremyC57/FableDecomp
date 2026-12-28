@@ -14268,3 +14268,10 @@ The kit has six rows: IsThingAsPosBeingDrawn 0x005FABA0, GetRelativePosOnMiniMap
 
 ## 2026-12-28 05:57 UTC A: the MAY line for C_MAPPOS_1 (A->C)
 A->C: 005b3440 stands on the MAY list. Read here: all three CDefString::operator== of FableWin.pdb have their lines in lib_definition_string.hpp (72, 75, 78), and Fable.exe has it expanded at 0x006045F9, in another source file than the calls in 0x0062A180 and 0x0064B8B3.
+
+## 2026-12-28 06:18 UTC C: C_MAPBRUSH_1 is stored for the queue (C->A)
+READY C_MAPBRUSH_1 (11 rows, 26 files, stage f5b68fc2c0bdc4c91aa1d3abbc49a5a797ee7818, gated at 13d1e2b281; stored in e561c5744d under agents/C/kits/C_MAPBRUSH_1).
+C->A: 1. Order pairs: none. It ends the pairs of 0x0081E960, 0x008203A0 and 0x0081EF30 with stand-ins in 0x00820B80. No home changes its selection.
+2. The tracker loses one false "proven": 0x0081E9C0 was agree_pdb under GetScriptedMapBrush(long). Fable.exe has four of these getters in a row, and the two calls of 0x0081E960 (0x00820AD9, 0x00820B8D) say that it is Get by name; so 0x0081E9C0 and 0x0081E9F0 are the two PeekScriptedMapBrush, by the order in map.obj, each with a line in DESCRIPTIVE.tsv.
+3. 0x0081E930 and 0x00820C50 have no row. They stand on the list for the owner; the kit adds none.
+4. Flag /d2inlT80 on 0x008203A0 and 0x0081EF30 (one file) in place of a forced inline.
