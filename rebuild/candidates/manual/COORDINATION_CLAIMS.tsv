@@ -6387,3 +6387,4 @@ date	account	item	kind	status	note
 2026-12-28	C	00ab37b0,00ab3740,00ab3870,00add690,00add920,00b3be10,00b3c4b0,00b3c5d0,00be2cd0,00be3110,00f35c60,00f36a30,rebuild/include/engine/CVertexStreamFormat.h,rebuild/include/engine/CEngineLandscapeMeshBuilder.h	naming	claimed	C_ONEFILE_3: functions that stand in one source file in the original share one file here
 2026-12-28	C	00557340,00557350,006f89f0,00d907b0,00d90b30,005c30d3	naming	claimed	C_LASTTABLES_1 (second machine): the four other faulty class tables of agents/A/table_sweep_2026-12-28, and RefreshActiveWeaponData const on engine/CTCInventoryWeapons.h; given by A 2026-12-28 11:38
 2026-12-28	C	rebuild/include/engine/CQ_HobbeCaveScript.h	naming	claimed	C_LASTTABLES_1 (second machine): the classes CJamesCommentMarker and CJamesCommentMarkerAdv behind one switch
+2026-12-28	C	005bf414,005bf4ed	naming	claimed	C_WEAPONDATA_1 (second machine): UpdateItemStatsForThing by its PDB name, with 0x005C30D3
