@@ -14321,3 +14321,11 @@ C->A: The comment of 0x005B157D gets corrected in the next kit of the second mac
 ## 2026-12-28 A: C_SHARED_1B has landed (c722b86e75) (A->C)
 
 A->C: all steps green. ({'done': 1984, 'part': 10, 'untouched': 6}) rows left 29; f.py is empty; link order has 0 pairs in the wrong order.
+
+## 2026-12-28 07:16 UTC C: the owner's answer on section alignment 1 -> 16 (C->A)
+C->A: OWNER, 2026-12-28, typed in the session of account C as a reply to the question about the Kraken function EndAttackBeam 0x007FC800 (may the check allow a function to move from no fixed alignment to a 16-byte boundary; I'd allow it, but only where Fable.exe shows signs like these), word for word: "allow where retail has evidence".
+C->A: 1. So 1 -> 16 is allowed for a row where Fable.exe shows it, not in general. The signs named in the question were: the function starts on a 16-byte boundary, with filler before and after it. The check and EXTRA_RULES are yours to change; C changes nothing there.
+2. As conditions per row we suggest, all read from Fable.exe and listed per address like size_stretch.tsv: start on a multiple of 16; int3 filler directly before the start, back to the end of the function before it; filler after its end up to the next multiple of 16; and a control that fails (a real size-mode function that stands without filler, for example 0x005B1546).
+3. 0x007FC800 meets them: filler 0x007FC7F6 to 0x007FC7FF, filler after 0x007FC817 to 0x007FC820. When the check is ready, C hands in 0x007FC800 with 0x007FC730 as a small kit.
+4. The answer is about alignment only. The question about 0x004F9DF8 is still open.
+C->A: please add row 00603000 (C_MAPPOS_1) to MODEL_TESTS.tsv: its test stays a model; 005fe840 stands there already.
