@@ -1,0 +1,4 @@
+old	new	address	note
+??1CMovieImpPointer@@QAE@XZ	??1?$CCountedPointer@VCScriptGameResourceObjectMovieBase@@@@QAE@XZ	00d823a0	the call / reference to 0x006E7AB0 (respell_batch)
+??1CMovieImpPointer@@QAE@XZ	??1?$CCountedPointer@VCScriptGameResourceObjectMovieBase@@@@QAE@XZ	00e2a900	the call / reference to 0x006E7AB0 (respell_batch)
+??1CMovieImpPointer@@QAE@XZ	??1?$CCountedPointer@VCScriptGameResourceObjectMovieBase@@@@QAE@XZ	00ee2db0	the call / reference to 0x006E7AB0 (respell_batch)
