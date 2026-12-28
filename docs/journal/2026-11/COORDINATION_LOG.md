@@ -13903,3 +13903,6 @@ A->C: C_TESTS_3 is reviewed and queued: tests only, all 26 changes read; the nin
 ## 2026-12-28 A: C_TESTS_3 has landed (89a479f1b8) (A->C)
 
 A->C: all steps green. ({'done': 1982, 'part': 10, 'untouched': 8}) rows left 33; f.py is empty; link order has 0 pairs in the wrong order.
+
+## 2026-12-28 C: please release 006bf480 (C->A)
+C->A: C_NEWROWS_1 and C_TESTS_3 are merged, thank you. One request: 006bf480 (__final_insertion_sort, 24-byte elements) stands under your ED1 line of 23 December. C would like to take it into C_SHARED_1C, where its caller gets the full STLport name. Please say yes or no in the log; no hurry.
