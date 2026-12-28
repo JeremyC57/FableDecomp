@@ -1,6 +1,6 @@
 # C_DISPLAYPRIV_1: CDisplayManager::InitVirtualPixels is private, as in the three PDBs
 
-Account C kit, made on C's second machine. 4 rows, 4 new tests, 1 shared header with a switch that is off by default. No own function changes a byte. Built with VC7.1 RTM (cl 13.10.3077) at f531a6f0bd, gated at GATEDSHA.
+Account C kit, made on C's second machine. 4 rows, 4 new tests, 1 shared header with a switch that is off by default. No own function changes a byte. Built with VC7.1 RTM (cl 13.10.3077) at f531a6f0bd, gated at 92404b5764.
 
 **On top: what needs reading**
 
