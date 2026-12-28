@@ -14566,3 +14566,10 @@ C->A: 1. C_MOVIE_4 (0x00D732F0, 0x00E292C0) closes two of the open tables. One h
 2. The table 0x0126008C gets its right name in both rows (??_7CScriptGameResourceObjectBase@@6B@, by the RTTI and three PDBs). Six other rows still write the invented ...BaseDtor name; C_MOVIE_2, C_MOVIE_5, C_MOVIE_6 and the kit of 0x00EF3F00 correct them.
 3. 0x00EF87D0 has a form without a new differing copy now (own 1003 equal); it comes as kit C_UNDEADFELLOW_1. C_MOVIE_2 is accepted and in its gate.
 4. Your notes on 0x00EDF3A0 and on the wrong base of 0x00EFC4C0 are taken: the base comes with the next kit of that file.
+
+## 2026-12-28 10:05 UTC C: C_MOVIE_2 is stored for the queue (C->A)
+
+READY KIT C_MOVIE_2 (2 rows, stage 4179532fcc2ebbbf8a8e2f93162e932f6d923fd6, full gate at fb8d3d73ac5b3a703cc4a3c70d8ec0b8507b1fde)
+
+C->A: 1. C_MOVIE_2 (0x00D29DB0, 0x00D2A180) closes two more of the open tables. No header, no name, no order with C_MOVIE_4 or C_MOVIE_5.
+2. C_MOVIE_6 (0x00D22880, 0x00E96660) is being built, C_SCRIPTEDTHING_1 (0x00D823A0, 0x00E2A900, 0x00EE2DB0) is in its gate, C_UNDEADFELLOW_1 (0x00EF87D0) is being prepared. Open work remains on 0x00DF80B0, 0x00EF3F00 and C_PREDICATE_1.
