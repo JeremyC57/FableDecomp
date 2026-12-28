@@ -1,0 +1,5 @@
+moves 2 expected 2
+
+MOVE	00778de0	-	->	agree_pdb	1	?Create@CTCDNavigationSeed@@SIPAVCThing@@JABVC3DVector@@@Z
+MOVE	0082cfd0	-	->	agree_pdb	1	?ConstructFromParams@CThingBuilding@@QAE_NJABVC3DVector@@JABVCCharString@@@Z
+addresses that gain a spelling outside EXPECTED_MOVES: 0

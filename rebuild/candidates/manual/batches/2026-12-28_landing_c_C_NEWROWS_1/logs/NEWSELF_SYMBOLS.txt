@@ -1,0 +1,2 @@
+?ConstructFromParams@CThingBuilding@@QAE_NJABVC3DVector@@JABVCCharString@@@Z
+?Create@CTCDNavigationSeed@@SIPAVCThing@@JABVC3DVector@@@Z

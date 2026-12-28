@@ -1,0 +1,6 @@
+orphan check: 2 symbols to census (--symbols)
+orphan check: 9244 landed candidate objects
+orphan check: preprocessor cache 10043 hits, 23 preprocessed, 25 hits repeated in full, 0 differ
+orphan check: symbol cache 9238 hits (822 of them thin rows read from their unit), 6 compiled ($S/orphan_cache)
+  ?ConstructFromParams@CThingBuilding@@QAE_NJABVC3DVector@@JABVCCharString@@@Z: 1 landed objects define or reference it, 1 not cleared
+  ?Create@CTCDNavigationSeed@@SIPAVCThing@@JABVC3DVector@@@Z: 0 landed objects define or reference it, 0 not cleared

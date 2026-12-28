@@ -48732,3 +48732,5 @@ __real@3f666666	0125fedc	006e11f0
 ?Insert@?$CVectorMap@KVCAnimationEntry@@V?$CKeyPairCompareLess@KVCAnimationEntry@@@@@@QAEXABKABVCAnimationEntry@@@Z	005e38c0	005e38c0
 ?resize@?$vector@U?$pair@KVCAnimationEntry@@@std@@V?$allocator@U?$pair@KVCAnimationEntry@@@std@@@2@@std@@QAEXI@Z	005e3c60	005e3c60
 ??_GCCreatureAction_SheatheItemToInventory@@UAEPAXI@Z	006a08f0	006a08f0
+?Create@CTCDNavigationSeed@@SIPAVCThing@@JABVC3DVector@@@Z	00778de0	00778de0
+?ConstructFromParams@CThingBuilding@@QAE_NJABVC3DVector@@JABVCCharString@@@Z	0082cfd0	0082cfd0

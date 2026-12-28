@@ -49,6 +49,11 @@ public:
 private:
     void Construct(const C3DVector& position);                           // 0x00778D60; private in both PDBs
 #endif
+#ifdef FABLE_RETAIL_CTCDNAVIGATIONSEED_CREATE
+// Opt-in (row 0x00778DE0): the function that makes a navigation seed thing; public in both PDBs.
+public:
+    static CThing* FABLE_FASTCALL Create(long def_index, const C3DVector& position);   // 0x00778DE0
+#endif
 };
 FABLE_STATIC_ASSERT_AT(29, sizeof(CTCDNavigationSeed) == 0xc);
 #endif
