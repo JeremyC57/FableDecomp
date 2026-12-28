@@ -1,6 +1,6 @@
 # C_THINGCONSCIOUS_1: CLeader::Main is an inline function of its class, and its class tables are Fable.exe's
 
-Account C kit, made on C's second machine. One row, 0x00EF3F00, 1 new test, no shared header, no switch, no flag (plain /O2 /Oy /W3). The own function does not change a byte (547). Built with VC7.1 RTM (cl 13.10.3077) at 05114a7adc, gated at GATEDSHA.
+Account C kit, made on C's second machine. One row, 0x00EF3F00, 1 new test, no shared header, no switch, no flag (plain /O2 /Oy /W3). The own function does not change a byte (547). Built with VC7.1 RTM (cl 13.10.3077) at 05114a7adc, gated at ae9ccd77c3.
 
 **Copies that differ from their home** (uc_count.py): used: 0 total / 0 new; unused: 0 new.
 
