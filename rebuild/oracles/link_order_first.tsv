@@ -4884,7 +4884,7 @@ row_object	must_stand_before	function	behaviour_of_the_copy	name_used
 00485033	006d3dc0	?Release@?$CDefPointer@VCDefClassBase@@@@QAEXXZ	same	False
 00485033	006d3ef0	?Release@?$CDefPointer@VCDefClassBase@@@@QAEXXZ	same	False
 00485033	006daa90	?Release@?$CDefPointer@VCDefClassBase@@@@QAEXXZ	same	False
-00485033	006de8c0	?Release@?$CDefPointer@VCDefClassBase@@@@QAEXXZ	same	False
+00485033	006de280	?Release@?$CDefPointer@VCDefClassBase@@@@QAEXXZ	same	False
 00485033	006e2c00	?Release@?$CDefPointer@VCDefClassBase@@@@QAEXXZ	same	False
 00485033	006e3580	?Release@?$CDefPointer@VCDefClassBase@@@@QAEXXZ	same	False
 00485033	006ea2c0	?Release@?$CDefPointer@VCDefClassBase@@@@QAEXXZ	same	False
@@ -5878,7 +5878,7 @@ row_object	must_stand_before	function	behaviour_of_the_copy	name_used
 0048550c	006d3dc0	??1?$CDefPointer@VCDefClassBase@@@@QAE@XZ	same	False
 0048550c	006d3ef0	??1?$CDefPointer@VCDefClassBase@@@@QAE@XZ	same	False
 0048550c	006daa90	??1?$CDefPointer@VCDefClassBase@@@@QAE@XZ	same	False
-0048550c	006de8c0	??1?$CDefPointer@VCDefClassBase@@@@QAE@XZ	same	False
+0048550c	006de280	??1?$CDefPointer@VCDefClassBase@@@@QAE@XZ	same	False
 0048550c	006e2c00	??1?$CDefPointer@VCDefClassBase@@@@QAE@XZ	same	False
 0048550c	006e3580	??1?$CDefPointer@VCDefClassBase@@@@QAE@XZ	same	False
 0048550c	006ea2c0	??1?$CDefPointer@VCDefClassBase@@@@QAE@XZ	same	False
@@ -7446,7 +7446,7 @@ row_object	must_stand_before	function	behaviour_of_the_copy	name_used
 00485015	00664ba0	?Release@?$CDefPointer@$$CBVCCreatureDef@@@@QAEXXZ	same	False
 00485015	00666310	?Release@?$CDefPointer@$$CBVCCreatureDef@@@@QAEXXZ	same	False
 00485015	00667d30	?Release@?$CDefPointer@$$CBVCCreatureDef@@@@QAEXXZ	same	False
-00485015	006de8c0	?Release@?$CDefPointer@$$CBVCCreatureDef@@@@QAEXXZ	same	False
+00485015	006de280	?Release@?$CDefPointer@$$CBVCCreatureDef@@@@QAEXXZ	same	False
 00485015	006e2c00	?Release@?$CDefPointer@$$CBVCCreatureDef@@@@QAEXXZ	same	False
 00485015	007280c0	?Release@?$CDefPointer@$$CBVCCreatureDef@@@@QAEXXZ	same	False
 00485015	0072f170	?Release@?$CDefPointer@$$CBVCCreatureDef@@@@QAEXXZ	same	False
@@ -7468,7 +7468,7 @@ row_object	must_stand_before	function	behaviour_of_the_copy	name_used
 004854af	00667d30	??1?$CDefPointer@$$CBVCCreatureDef@@@@QAE@XZ	same	False
 004854af	006aebf0	??1?$CDefPointer@$$CBVCCreatureDef@@@@QAE@XZ	same	False
 004854af	006aeea0	??1?$CDefPointer@$$CBVCCreatureDef@@@@QAE@XZ	same	False
-004854af	006de8c0	??1?$CDefPointer@$$CBVCCreatureDef@@@@QAE@XZ	same	False
+004854af	006de280	??1?$CDefPointer@$$CBVCCreatureDef@@@@QAE@XZ	same	False
 004854af	006e2c00	??1?$CDefPointer@$$CBVCCreatureDef@@@@QAE@XZ	same	False
 004854af	007280c0	??1?$CDefPointer@$$CBVCCreatureDef@@@@QAE@XZ	same	False
 004854af	00729410	??1?$CDefPointer@$$CBVCCreatureDef@@@@QAE@XZ	same	False
@@ -7501,7 +7501,7 @@ row_object	must_stand_before	function	behaviour_of_the_copy	name_used
 00485657	0061a6a0	??$SetDynamicCast@$$CBVCDefClassBase@@@?$CDefPointer@$$CBVCCreatureDef@@@@QAEXABV?$CDefPointer@$$CBVCDefClassBase@@@@@Z	same	False
 00485657	00664ba0	??$SetDynamicCast@$$CBVCDefClassBase@@@?$CDefPointer@$$CBVCCreatureDef@@@@QAEXABV?$CDefPointer@$$CBVCDefClassBase@@@@@Z	same	False
 00485657	00666310	??$SetDynamicCast@$$CBVCDefClassBase@@@?$CDefPointer@$$CBVCCreatureDef@@@@QAEXABV?$CDefPointer@$$CBVCDefClassBase@@@@@Z	same	False
-00485657	006de8c0	??$SetDynamicCast@$$CBVCDefClassBase@@@?$CDefPointer@$$CBVCCreatureDef@@@@QAEXABV?$CDefPointer@$$CBVCDefClassBase@@@@@Z	same	False
+00485657	006de280	??$SetDynamicCast@$$CBVCDefClassBase@@@?$CDefPointer@$$CBVCCreatureDef@@@@QAEXABV?$CDefPointer@$$CBVCDefClassBase@@@@@Z	same	False
 00485657	006e2c00	??$SetDynamicCast@$$CBVCDefClassBase@@@?$CDefPointer@$$CBVCCreatureDef@@@@QAEXABV?$CDefPointer@$$CBVCDefClassBase@@@@@Z	same	False
 00485657	007280c0	??$SetDynamicCast@$$CBVCDefClassBase@@@?$CDefPointer@$$CBVCCreatureDef@@@@QAEXABV?$CDefPointer@$$CBVCDefClassBase@@@@@Z	same	False
 00485657	0072f170	??$SetDynamicCast@$$CBVCDefClassBase@@@?$CDefPointer@$$CBVCCreatureDef@@@@QAEXABV?$CDefPointer@$$CBVCDefClassBase@@@@@Z	same	False
@@ -7519,7 +7519,7 @@ row_object	must_stand_before	function	behaviour_of_the_copy	name_used
 00485657	008af850	??$SetDynamicCast@$$CBVCDefClassBase@@@?$CDefPointer@$$CBVCCreatureDef@@@@QAEXABV?$CDefPointer@$$CBVCDefClassBase@@@@@Z	same	False
 00485815	005d66ba	??$GetSubDef@VCCreatureDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCCreatureDef@@@@@Z	differs	True
 00485815	00664ba0	??$GetSubDef@VCCreatureDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCCreatureDef@@@@@Z	same	True
-00485815	006de8c0	??$GetSubDef@VCCreatureDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCCreatureDef@@@@@Z	same	True
+00485815	006de280	??$GetSubDef@VCCreatureDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCCreatureDef@@@@@Z	same	True
 00485815	0072f170	??$GetSubDef@VCCreatureDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCCreatureDef@@@@@Z	same	True
 00485815	008af850	??$GetSubDef@VCCreatureDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCCreatureDef@@@@@Z	same	True
 00485dbc	0053822b	?_M_insert_overflow@?$vector@PAVCComponent@NUISystem@@V?$allocator@PAVCComponent@NUISystem@@@std@@@std@@IAEXPAPAVCComponent@NUISystem@@ABQAV34@ABU__true_type@2@I_N@Z	same	True
@@ -8667,7 +8667,7 @@ row_object	must_stand_before	function	behaviour_of_the_copy	name_used
 004d6931	006d5180	??_G?$CIntelligentPointer@VCThingAICreature@@@@UAEPAXI@Z	same	False
 004d6931	006d5260	??_G?$CIntelligentPointer@VCThingAICreature@@@@UAEPAXI@Z	same	False
 004d6931	006d56e0	??_G?$CIntelligentPointer@VCThingAICreature@@@@UAEPAXI@Z	same	False
-004d6931	006de8c0	??_G?$CIntelligentPointer@VCThingAICreature@@@@UAEPAXI@Z	same	False
+004d6931	006de280	??_G?$CIntelligentPointer@VCThingAICreature@@@@UAEPAXI@Z	same	False
 004d6931	006dfa50	??_G?$CIntelligentPointer@VCThingAICreature@@@@UAEPAXI@Z	same	False
 004d6931	0072f0f0	??_G?$CIntelligentPointer@VCThingAICreature@@@@UAEPAXI@Z	same	False
 004d6931	0072f2f0	??_G?$CIntelligentPointer@VCThingAICreature@@@@UAEPAXI@Z	same	False
@@ -9934,7 +9934,7 @@ row_object	must_stand_before	function	behaviour_of_the_copy	name_used
 0065db8e	00660a6c	??$?0VCVillageTaskCarryCrate@@@?$CCountedPointer@VCVillageTaskBase@@@@QAE@ABV?$CCountedPointer@VCVillageTaskCarryCrate@@@@@Z	same	True
 0065db8e	00660d49	??$?0VCVillageTaskCarryCrate@@@?$CCountedPointer@VCVillageTaskBase@@@@QAE@ABV?$CCountedPointer@VCVillageTaskCarryCrate@@@@@Z	same	True
 0065de1d	006d53c0	?erase@?$list@V?$CIntelligentPointer@VCThingAICreature@@@@V?$allocator@V?$CIntelligentPointer@VCThingAICreature@@@@@std@@@std@@QAE?AU?$_List_iterator@V?$CIntelligentPointer@VCThingAICreature@@@@U?$_Nonconst_traits@V?$CIntelligentPointer@VCThingAICreature@@@@@std@@@2@U32@@Z	same	True
-0065de1d	006de8c0	?erase@?$list@V?$CIntelligentPointer@VCThingAICreature@@@@V?$allocator@V?$CIntelligentPointer@VCThingAICreature@@@@@std@@@std@@QAE?AU?$_List_iterator@V?$CIntelligentPointer@VCThingAICreature@@@@U?$_Nonconst_traits@V?$CIntelligentPointer@VCThingAICreature@@@@@std@@@2@U32@@Z	same	True
+0065de1d	006de280	?erase@?$list@V?$CIntelligentPointer@VCThingAICreature@@@@V?$allocator@V?$CIntelligentPointer@VCThingAICreature@@@@@std@@@std@@QAE?AU?$_List_iterator@V?$CIntelligentPointer@VCThingAICreature@@@@U?$_Nonconst_traits@V?$CIntelligentPointer@VCThingAICreature@@@@@std@@@2@U32@@Z	same	True
 0065e0f8	00860950	??0?$CIntelligentPointer@$$CBVCThingTrackNode@@@@QAE@PBVCThingTrackNode@@@Z	same	True
 0065e0f8	0093ca60	??0?$CIntelligentPointer@$$CBVCThingTrackNode@@@@QAE@PBVCThingTrackNode@@@Z	same	True
 0065e0f8	0093cab0	??0?$CIntelligentPointer@$$CBVCThingTrackNode@@@@QAE@PBVCThingTrackNode@@@Z	same	True
