@@ -1,0 +1,7 @@
+kit	lane	rows	place in the order	shares rows with	rule
+C_PERSISTCTX_2	2	7	with C_NR3P3_1 (13), at once	C_NR3P3_1: 009bb0d0	009bb0d0 leaves C_NR3P3_1; its NullChar edit goes into this kit
+C_STRPARSER_1	2	16	before C_NCURE_2 (53)	C_NCURE_2: 009ba390	the cure of 009ba390 goes into this kit; fable_string.h on the text of C_WHDR_ENG
+C_MESHCHUNK_1	2	17	before C_WCURE_13 (66)	C_WCURE_13: 00a99610 00abc080 00abc1b0 00ac1020	the four cures go into this kit, the rows leave C_WCURE_13
+C_CPPFORM_1	2	20	any time before C_NHARD_3 (108)	-	-
+C_ONEFILE_3	1	12	before C_NCURE_14 (61)	C_NCURE_14 00be3110, C_NCURE_15 00f36a30, C_WCURE_13 00ab37b0 00add920, C_NCURE_18 00b3be10, C_NCURE_20 00b3c5d0	the cures go into this kit, the rows leave the later kits; new yes of main needed (header diffs)
+C_BANKFILE_1	2	7	before C_NHARD_3 (108)	header engine/CBankFile.h with C_WHDR_ENG and C_NHARD_3	start from the text of C_WHDR_ENG
