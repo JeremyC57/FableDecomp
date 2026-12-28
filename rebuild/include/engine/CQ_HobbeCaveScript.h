@@ -301,5 +301,42 @@ private:
 }
 FABLE_STATIC_ASSERT_AT(289, sizeof(NScript::CQ_HobbeCaveScript::CHobbeLarder) == 0x1c);
 #endif // FABLE_RETAIL_CQ_HOBBECAVESCRIPT_CHOBBELARDER
+#ifdef FABLE_RETAIL_CQ_HOBBECAVESCRIPT_CJAMESCOMMENTMARKERS
+// Opt-in (kit C_LASTTABLES_1, rows 0x00D907B0 and 0x00D90B30): the nested entity scripts CJamesCommentMarker and CJamesCommentMarkerAdv, 28 bytes each
+// (Ego_r.pdb: ParentClass +0x14, a pointer, PMasterData +0x18). Names: Ego_r.pdb, FableWin.pdb and Ego_d.pdb ?<Name>@CJamesCommentMarker@CQ_HobbeCaveScript@NScript@@ and
+// ?<Name>@CJamesCommentMarkerAdv@..., Main / Init EAE, GetParentScript UBE, Alloc SI; the constructors only in FableWin.pdb and Ego_d.pdb (Fable.exe has them in line in Alloc).
+// The three PDBs have the same record: ParentClass and PMasterData protected, Init and Main private. They also have GetMasterData, which has no copy in Fable.exe.
+// Declarations only; FableWin.pdb has the bodies in the class (q_hobbecave.hpp 1693-1740 and 1744-1792), so a row that defines one of them writes it inline.
+#include "engine/CEntityScriptBase.h"
+class CScriptDataBase;
+namespace NScript {
+class CQ_HobbeCaveScript::CJamesCommentMarker : public CEntityScriptBase {   // vtable 0x012D5A5C
+public:
+    CJamesCommentMarker(CQ_HobbeCaveScript&, CScriptDataBase*, const CScriptThing&);
+    static CCountedPointer<CEntityScriptBase> FABLE_FASTCALL Alloc(CQ_HobbeCaveScript&, CScriptDataBase*, const CScriptThing&);   // 0x00D906D0
+    virtual CScriptBase* GetParentScript() const;                        // slot 3  0x00D90770
+private:
+    virtual void Init();                                                 // slot 2  0x00D90780
+    virtual void Main();                                                 // slot 1  0x00D907B0
+protected:
+    CQ_HobbeCaveScript* ParentClass;                                     // +0x14
+    CQ_SunnyvaleMasterData* PMasterData;                                 // +0x18
+};
+class CQ_HobbeCaveScript::CJamesCommentMarkerAdv : public CEntityScriptBase {   // vtable 0x012D5A78
+public:
+    CJamesCommentMarkerAdv(CQ_HobbeCaveScript&, CScriptDataBase*, const CScriptThing&);
+    static CCountedPointer<CEntityScriptBase> FABLE_FASTCALL Alloc(CQ_HobbeCaveScript&, CScriptDataBase*, const CScriptThing&);   // 0x00D90A50
+    virtual CScriptBase* GetParentScript() const;                        // slot 3  0x00D90AF0
+private:
+    virtual void Init();                                                 // slot 2  0x00D90B00
+    virtual void Main();                                                 // slot 1  0x00D90B30
+protected:
+    CQ_HobbeCaveScript* ParentClass;                                     // +0x14
+    CQ_SunnyvaleMasterData* PMasterData;                                 // +0x18
+};
+}
+FABLE_STATIC_ASSERT(sizeof(NScript::CQ_HobbeCaveScript::CJamesCommentMarker) == 0x1c);
+FABLE_STATIC_ASSERT(sizeof(NScript::CQ_HobbeCaveScript::CJamesCommentMarkerAdv) == 0x1c);
+#endif // FABLE_RETAIL_CQ_HOBBECAVESCRIPT_CJAMESCOMMENTMARKERS
 #endif // FABLE_RETAIL_NSCRIPT
 #endif // FABLE_ENGINE_CQ_HOBBECAVESCRIPT_H

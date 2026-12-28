@@ -1,0 +1,11 @@
+??0CIsThingAlive@NScript@@QAE@ABVCScriptThing@@@Z
+??0CPredicateBase@NScript@@QAE@XZ
+??1?$CCountedPointer@UCScriptThingImpl@@@@QAE@XZ
+??1CPredicateBase@NScript@@UAE@XZ
+??1CScriptThingInline@@UAE@XZ
+??C?$CDefPointer@$$CBVCScriptDef@@@@QBEPBVCScriptDef@@XZ
+??_GCScriptThingInline@@UAEPAXI@Z
+?Destroy@CScriptThingLocal@@QAEXXZ
+?DestroyInline@CScriptThingLocal@@QAEXXZ
+?Get@?$CDefPointer@$$CBVCScriptDef@@@@QBEPBVCScriptDef@@XZ
+?Thing@CScriptThingLocal@@QBEABVCScriptThing@@XZ

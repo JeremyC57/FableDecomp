@@ -4324,7 +4324,6 @@ __imp__ReadFile@20	0143fed0	0099a960
 ??1CRootPointer@@QAE@XZ	00a9a350	00aa79c0
 ?IsPerformingScriptTask@CScriptGameResourceObjectScriptedThingBase@@UBE_NXZ	007e7450	00cdfb00
 ?Destroy@CScriptGameResourceObjectScriptedThingBase@@QAEXXZ	007e74d0	00dc8c80
-??_7CScriptThingInline@@6B@	01238c8c	00d907b0
 ?Erase@CCutsceneCastMap@@QAEXPAUnode@1@@Z	00cd344a	00f01480
 ?GlobalConsolePlayCutscene@@3_NA	0143e8fc	00f01480
 __imp__waveOutOpen@24	014404b8	00c5d7f0
@@ -24631,7 +24630,6 @@ __imp__recvfrom@24	01440518	008f9320
 ?Alloc@CBriarRose@CQ_HeroSoulsBriarScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	00d81630	00d80e40
 ?Alloc@CBRIAR_ROSE_IMPOSTER@CQ_HeroSoulsBriarScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	00d81750	00d80e40
 ?PlayCutscene@CQ_HeroSoulsBriarScript@NScript@@QAEXVCCharString@@@Z	00d823a0	00d80e40
-?MakeBanditComment@CQ_HobbeCaveScript@@QAE_NABVCCharString@@ABVCScriptThing@@@Z	00d905c0	00d907b0
 ??_7?$CSpawnedFunc1@VCQ_MinionClifftopChaseScript@NScript@@VCScriptThing@@@@6B@	012d771c	00da6d50
 ?GuardChatter@CQ_MinionClifftopChaseScript@NScript@@QAEXVCScriptThing@@@Z	00da71e0	00da6d50
 ?DealWithHeroHittingMe@CVictimsBrother@CQ_RansomVictimScript@NScript@@AAEXXZ	00deb000	00dea3f0
@@ -48761,3 +48759,5 @@ __real@45942000	01257088	005faba0
 ?resize@?$vector@V?$CArray@VC3DVector@@@@V?$allocator@V?$CArray@VC3DVector@@@@@std@@@std@@QAEXI@Z	00bcdee0	00bcdee0
 ?erase@?$vector@VCArenaWaveDef@@V?$allocator@VCArenaWaveDef@@@std@@@std@@QAEPAVCArenaWaveDef@@PAV3@0@Z	00f28170	00f28100
 ?_M_fill_insert@?$vector@VCArenaWaveDef@@V?$allocator@VCArenaWaveDef@@@std@@@std@@QAEXPAVCArenaWaveDef@@IABV3@@Z	00f281e0	00f28100
+?Main@CJamesCommentMarker@CQ_HobbeCaveScript@NScript@@EAEXXZ	00d907b0	00d907b0
+?Main@CJamesCommentMarkerAdv@CQ_HobbeCaveScript@NScript@@EAEXXZ	00d90b30	00d90b30

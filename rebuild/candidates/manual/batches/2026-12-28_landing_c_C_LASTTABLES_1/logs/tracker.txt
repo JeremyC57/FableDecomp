@@ -1,0 +1,6 @@
+moves 3 expected 3
+
+MOVE	00d905c0	split_fixable	->	agree_pdb	1	?MakeBanditComment@CQ_HobbeCaveScript@NScript@@QAE_NABVCCharString@@ABVCScriptThing@@@Z
+MOVE	00d907b0	agree_unverified	->	agree_pdb	1	?Main@CJamesCommentMarker@CQ_HobbeCaveScript@NScript@@EAEXXZ
+MOVE	00d90b30	agree_unverified	->	agree_pdb	1	?Main@CJamesCommentMarkerAdv@CQ_HobbeCaveScript@NScript@@EAEXXZ
+addresses that gain a spelling outside EXPECTED_MOVES: 0
