@@ -1,0 +1,4 @@
+# cx.sh SRC OUT REGEXPAIRS.. -- FLAGS : compile v/SRC.cpp into v/OUT.obj; pairs 'regex=addr' are compared with Fable.exe
+S=/tmp/claude-0/s/912842151751/scratchpad; L=$S/lanes/CB2; R=$L/r/C_WEATHER_1; . $L/e.sh; cd $S/wt_cb2_h; S=/tmp/claude-0/s/912842151751/scratchpad; L=$S/lanes/CB2; export S L; src=$1; o=$2; shift 2; P=(); while [ $# -gt 0 ] && [ "$1" != -- ]; do P+=("$1"); shift; done; shift; rm -f $R/v/$o.obj
+timeout 110 python3 -I tools/decomp_pipeline/linux_lane/lane_tools/c32x/fx/cc.py $R/v/$src.cpp $R/v/$o.obj "$@" -I$R/inc -I$PWD/rebuild/include </dev/null 2>&1 | grep -v "^rc=0\|warning" | cut -c1-260 | head -${ERRN:-12}
+[ -f $R/v/$o.obj ] || exit 1; for p in "${P[@]}"; do bash $L/tools/fdiff.sh $R/v/$o.obj "${p%=*}" ${p##*=} > $R/v/$o.${p##*=}.d; echo "$o ${p##*=} difflines $(grep -c '^[<>]' $R/v/$o.${p##*=}.d) $(tail -1 $R/v/$o.${p##*=}.d | cut -c1-60)"; done

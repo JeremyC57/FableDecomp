@@ -1,6 +1,6 @@
 // CTCTargetingPlayer::SetPTargetedThing()
 // Leaf: ?SetPTargetedThing@CTCTargetingPlayer@@UAEXPAVCThing@@@Z
-// Flags: default
+// Flags: none
 #define FABLE_RETAIL_TARGETING_PLAYER_SET_PASS27
 #define FABLE_RETAIL_CTHING
 #define FABLE_RETAIL_CTCBASE

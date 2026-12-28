@@ -1,6 +1,0 @@
-address	field	old	new
-004db97b	Module	_global	std::_Rb_tree_base
-004db9c8	Module	_global	std::_Rb_tree_base
-004f9fa3	Module	std::vector<CCardPositionsDef,std::allocator<CCardPositionsDef> >	std::vector<CCardPositionsDef>
-004fa434	Module	std::vector<CCardDef,std::allocator<CCardDef> >	std::vector<CCardDef>
-0067cc50	Module	CBlurredAttitudesDefVector	std::vector<CBlurredAttitudesDef>

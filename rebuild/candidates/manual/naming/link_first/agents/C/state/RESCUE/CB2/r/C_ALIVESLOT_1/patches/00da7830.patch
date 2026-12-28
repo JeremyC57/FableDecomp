@@ -1,8 +1,8 @@
 diff --git a/rebuild/src/compiled/00/da/NScriptCQMinionClifftopChaseScriptCCorneredGuard_Main_00da7830.cpp b/rebuild/src/compiled/00/da/NScriptCQMinionClifftopChaseScriptCCorneredGuard_Main_00da7830.cpp
-index 44b8df3..e4a317c 100644
+index 44b8df3..6fd472e 100644
 --- a/rebuild/src/compiled/00/da/NScriptCQMinionClifftopChaseScriptCCorneredGuard_Main_00da7830.cpp
 +++ b/rebuild/src/compiled/00/da/NScriptCQMinionClifftopChaseScriptCCorneredGuard_Main_00da7830.cpp
-@@ -1,173 +1,51 @@
+@@ -1,173 +1,52 @@
 -// NScript::CQ_MinionClifftopChaseScript::CCorneredGuard::Main() -- the cornered guard: register the alive filter, find the nearest MinionAttackingGuard, set the two fighting each other, then (once) heal whichever of the two is hit while the attacker lives and the hero is still over 15 units away, show the guard's health bar, call for help if the attacker still lives, wait for it to die, reward morality, thank the hero and follow him; finally spawn the parent's GuardChatter on Me, wait for the mission to end and remove Me
 +// NScript::CQ_MinionClifftopChaseScript::CCorneredGuard::Main() -- the cornered guard: the script runs while the guard lives; the guard and the nearest MinionAttackingGuard are set on
 +//   each other; once: until the attacker is dead or the hero is within 15 units, whichever of the two is hit is healed; then the guard's health bar is shown and the guard calls for help
@@ -41,6 +41,7 @@ index 44b8df3..e4a317c 100644
 +//   copy into the spawned function's member (0x00DA7C5B to 0x004ABE90) and the destructor of its argument (0x00DA7C64 to 0x004AA840) are calls, while the copy of Me into that
 +//   argument is expanded at 0x00DA7BF9. Tried first: the plain text, and it with /d2inlT and /d2inlS; none is equal.
 +#define FABLE_RETAIL_CSCRIPTTHING_IMPLICIT_COPY
++#define FABLE_RETAIL_EMPTY_SCRIPT_THING_CLEANUP_PASS31   // ~CScriptThing() {}: the deleting destructor 0x004AB170 in the class table 0x01238C8C has it expanded
 +#define FABLE_RETAIL_CISTHINGALIVE_CALLED_THING_COPY
 +#define FABLE_RETAIL_CPREDICATEBASE_NOVTABLE
 +#define FABLE_RETAIL_CISTHINGALIVE_DTOR_OWNER_P50
@@ -217,7 +218,7 @@ index 44b8df3..e4a317c 100644
  void NScript::CQ_MinionClifftopChaseScript::CCorneredGuard::Main()
  {
      {
-@@ -209,7 +87,7 @@ void NScript::CQ_MinionClifftopChaseScript::CCorneredGuard::Main()
+@@ -209,7 +88,7 @@ void NScript::CQ_MinionClifftopChaseScript::CCorneredGuard::Main()
              Game->AddLineToConversation(conversation, "TEXT_QST_045_GUARD_CALL_FOR_HELP", false, Me, CScriptThing());
          }
          AskedForHerosHelp = true;
@@ -226,7 +227,7 @@ index 44b8df3..e4a317c 100644
              Game->NewScriptFrame();
              if (IsActiveThreadTerminating())
                  return;
-@@ -222,8 +100,8 @@ void NScript::CQ_MinionClifftopChaseScript::CCorneredGuard::Main()
+@@ -222,8 +101,8 @@ void NScript::CQ_MinionClifftopChaseScript::CCorneredGuard::Main()
          Game->EntityFollowThing(Me, Game->GetHero(), 3.0f, true);
          Game->SetEntityAsRegionFollowing(Game->GetHero(), Me, true);
      }

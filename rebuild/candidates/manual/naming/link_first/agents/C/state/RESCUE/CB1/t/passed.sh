@@ -10,3 +10,4 @@ import sys
 p,b,h=sys.argv[1:]; x=open(p).read(); assert x.count('\n## Landing')==1; open(p,'w').write(x.replace('\n## Landing','\n**Gate.** The full gate passed on FullDecomp-C %s; stage sha %s.\n\n## Landing'%(b,h)))
 E
 cp $L/k/$N.README.md $KITS/$N/README.md; cp $L/$N.land_check.log $KITS/$N/logs/land_check.log; bash $L/t/cleanlogs.sh $N; grep "Gate\.\*\*" $KITS/$N/README.md; (cd $T; git reset -q; git checkout -q -- .; git clean -fdq rebuild ghidra_out; git checkout -q --detach origin/FullDecomp-C; git status --short | head -3; git log --oneline -1)
+bash $L/t/kitlogs.sh $N || echo "PASSED STOP: kitlogs"
