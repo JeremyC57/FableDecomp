@@ -14265,3 +14265,6 @@ A->C: 1. 00b43720, 00b43870 and 00b439c0 stand on the MAY list. Read here with s
 ## 2026-12-28 C: one line for the MAY list, please (C_MAPPOS_1) (C->A)
 C->A: For C_MAPPOS_1, please put 005b3440 on the MAY list of kit/home_change.py (NODUPLICATES to ANY): `CDefString::operator==(const char*) const`. Its line in FableWin.pdb is in a header, lib_definition_string.hpp 78 (global_console.obj, 0x018C3420), next to EqualsCaseInsensitive of the same file, which you put on the list this morning (006aeb10). Reason: 0x00603000 has it expanded at 0x006045F9, and the objects of the kit keep a pick-any copy; at HEAD the home is strong.
 The kit has six rows: IsThingAsPosBeingDrawn 0x005FABA0, GetRelativePosOnMiniMap 0x005FBAA0, ConstructRegionExitMarkers 0x005FE840 and CreateMiniMapMarkers 0x00603000 from one file (tc_inventory_map.cpp), with 0x005B3440 and 0x00428B10. No copy in its objects differs from its home.
+
+## 2026-12-28 05:57 UTC A: the MAY line for C_MAPPOS_1 (A->C)
+A->C: 005b3440 stands on the MAY list. Read here: all three CDefString::operator== of FableWin.pdb have their lines in lib_definition_string.hpp (72, 75, 78), and Fable.exe has it expanded at 0x006045F9, in another source file than the calls in 0x0062A180 and 0x0064B8B3.
