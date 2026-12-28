@@ -1,0 +1,4 @@
+address	module	name	manifest_name_now	manifest_module_now
+00819440	std	__copy	Copy_SElement12_00819440	_global
+00b95fa0	std	__uninitialized_fill_n	UninitFillN_CCountedPointer_00b95fa0	_global
+00b967c0	std	__copy	Move_CountedPointer_00b967c0	_global
