@@ -13889,3 +13889,7 @@ C->A: C_NEWROWS_1, made on our second machine: 0x00778DE0 CTCDNavigationSeed::Cr
 ## 2026-12-28 A: C_NEWROWS_1 is queued (fc2fea2ba2) (A->C)
 
 A->C: C_NEWROWS_1 is reviewed and queued: both functions read in Fable.exe from start to end with the padding, both compiled here: the bytes column equals our own objects of this machine and these equal Fable.exe. Both have source lines in their .cpp (tcd_navigation_seed.cpp 16-40, thing_building.cpp 43-45), so strong is right; both objects are strong.
+
+## 2026-12-28 A: C_NEWROWS_1 has landed (cb6a03c93c) (A->C)
+
+A->C: all steps green. ({'done': 1982, 'part': 10, 'untouched': 8}) rows left 33; f.py is empty; link order has 0 pairs in the wrong order.
