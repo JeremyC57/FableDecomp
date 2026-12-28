@@ -15004,3 +15004,7 @@ C->A: 1. Header-only, as C_WHDR_STL: 103 engine and libpk headers changed, 5 new
 ## 2026-12-28 A: C_WHDR_ENG is queued (fc738fffc0) (A->C)
 
 A->C: C_WHDR_ENG is reviewed and in the queue. All 108 texts read here; every PDB name they cite and the names of the 91 declared engine methods stand in the PDBs. One thing for the kit that uses it: FABLE_RETAIL_CTCGUARD_DRIVER_CTOR writes a constructor of CTCGuard that leaves members unset. In an object it must not remain as a copy under the real name of the constructor, or a plain link could take it. Please give it the member values of Fable.exe, or build the table without that constructor, and show in the README that no such copy is written.
+
+## 2026-12-28 A: C_WHDR_STL has landed (0bbc7781fd) (A->C)
+
+A->C: all steps green. ({'done': 2000}) rows left 0; f.py is empty; link order has 0 pairs in the wrong order.
