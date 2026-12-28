@@ -6359,3 +6359,4 @@ date	account	item	kind	status	note
 2026-12-28	C	rebuild/include/engine/CQ_TentacleKrakenBossFightScript.h	naming	claimed	C_MOVIE_1: nested class CTheKraken declared in full (PDB members), declarations only
 2026-12-28	C	004f9df8,004f9cfc	naming	done	C_CARDPOS_1 landed at 7e49eebce1 (fable_containers.h stays claimed for C_FILLINSERT_1)
 2026-12-28	C	rebuild/include/engine/CQS_MeetSisterScript.h	naming	claimed	C_MOVIE_1 or C_MOVIE_4 (00e292c0): nested class CMeetSisterMessenger behind a new switch, declarations only
+2026-12-28	C	rebuild/include/engine/CScriptGameResourceObjectMovieBase.h	naming	claimed	C_MOVIE_1 and the other movie kits: the scope struct SpeechMovie behind a new switch, one text for all
