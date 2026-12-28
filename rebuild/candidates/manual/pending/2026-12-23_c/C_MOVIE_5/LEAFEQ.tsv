@@ -1,0 +1,9 @@
+address	head_leaf	new_leaf	map_old	map_new
+00edf3a0	?Main@CTH_ThunderBoy@CV_TravellingHeroesScript@NScript@@EAEXXZ	?Main@CTH_ThunderBoy@CV_TravellingHeroesScript@NScript@@EAEXXZ	??1CResourcePImp@@QAE@XZ	??1?$CCountedPointer@VCScriptGameResourceObjectMovieBase@@@@QAE@XZ
+00edfa00	?Main@CTH_ThunderGirl@CV_TravellingHeroesScript@NScript@@EAEXXZ	?Main@CTH_ThunderGirl@CV_TravellingHeroesScript@NScript@@EAEXXZ	??1CResourcePImp@@QAE@XZ	??1?$CCountedPointer@VCScriptGameResourceObjectMovieBase@@@@QAE@XZ
+00efc500	?Main@CPersonalScript_AardvarkScript@NScript@@UAEXXZ	?Main@CPersonalScript_AardvarkScript@NScript@@UAEXXZ	?Destroy@CScriptGameResourceObjectScriptedThingBase@@QAEXXZ	??1CScriptGameResourceObjectScriptedThingBase@@UAE@XZ
+00efc500	?Main@CPersonalScript_AardvarkScript@NScript@@UAEXXZ	?Main@CPersonalScript_AardvarkScript@NScript@@UAEXXZ	??_7CScriptGameResourceObjectBaseDtor@@6B@	??_7CScriptGameResourceObjectBase@@6B@
+00efc500	?Main@CPersonalScript_AardvarkScript@NScript@@UAEXXZ	?Main@CPersonalScript_AardvarkScript@NScript@@UAEXXZ	??1CBaseObjectDtor@@UAE@XZ	??1CBaseObject@@MAE@XZ
+00efc500	?Main@CPersonalScript_AardvarkScript@NScript@@UAEXXZ	?Main@CPersonalScript_AardvarkScript@NScript@@UAEXXZ	??_7CScriptThingInline@@6B@	??_7CScriptThing@@6B@
+00efc500	?Main@CPersonalScript_AardvarkScript@NScript@@UAEXXZ	?Main@CPersonalScript_AardvarkScript@NScript@@UAEXXZ	?DestroyOutOfLine@CScriptGameResourceObjectMovieBase@@QAEXXZ	??1CScriptGameResourceObjectMovieBase@@UAE@XZ
+00efc500	?Main@CPersonalScript_AardvarkScript@NScript@@UAEXXZ	?Main@CPersonalScript_AardvarkScript@NScript@@UAEXXZ	??1CMovieImpPointer@@QAE@XZ	??1?$CCountedPointer@VCScriptGameResourceObjectMovieBase@@@@QAE@XZ
