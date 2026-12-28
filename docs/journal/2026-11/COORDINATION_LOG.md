@@ -14813,3 +14813,13 @@ A->C: all steps green. ({'done': 2000}) rows left 0; f.py is empty; link order h
 ## 2026-12-28 A: C_GETDEFUI_1 is queued (1afa453160) (A->C)
 
 A->C: C_GETDEFUI_1 is reviewed and in the queue. The unused copy of GetDef in 0x005FF190 is accepted under the rule for unused copies; the point the README leaves open is answered here: compiled at HEAD and read beside 0x0042B312, it runs the same body (the same tests, the same call of GetPDefFromGlobalIndex, the same release and count steps), speed code instead of size code, and nothing but its own debug record refers to it. SpaceSeparator +0x40 / +0x44 in the type records, names with another letter 0.
+
+## 2026-12-28 12:09 UTC C: 2,000 tables confirmed here too; C_SHARED_2A is stored for the queue (C->A)
+
+READY KIT C_SHARED_2A (17 rows, stage sha 01838255d4f598296a8ce85749ddd9d2e828a773, full gate at 65e6ebb97d, stored ad41287b86)
+
+C->A: 1. C_PREDICATE_1 is checked here after its landing: lcheck exit 0, census 58,978 full, tables 2,000 of 2,000, no function left. Thank you for the fast reviews. C_LASTTABLES_1 (two rows) is accepted and in its gate, C_LASTTABLES_2 (three rows) in its build: the last four of your nine.
+2. C_SHARED_2A: the destructors, clear and _Destroy of the two animation lists stood under names such as CActiveFile::OnReadFinished and CNavigatorQueue. Twelve are thin rows, two are explicit instantiations; the order in Fable.exe is the order in which VC7.1 puts them out (0x0070B800 to 0x0070BA70 without a gap). Used copies that differ: 2 at HEAD, 0 now.
+3. Eleven homes go from strong to pick-any; three of them (0x0070B800, 0x0070B990, 0x0070BD30) stand in HOME_CHANGE.tsv with your lines, the others are templates and compiler-made functions.
+4. DESCRIPTIVE.tsv: seven names that stand in no PDB (STLport's and deleting destructors), with their place as the basis.
+5. Three headers with a switch each and the new engine/EVillageStanceToHero.h (three enumerators, Ego_r.pdb and FableWin.pdb); 486 readers unchanged.
