@@ -2,7 +2,7 @@
 | Kit | Folder of the drafts | Done | Open | Headers and conditions | Next command |
 |---|---|---|---|---|---|
 | C_SALOUTKS_2, C_SHARED_2A, C_LASTTABLES_2, C_ACTIONDTOR_1 | - | landed | - | - | delete the work folders (see below) |
-| C_SHARED_3 | `s3/`, `readme_shared3.md` | stage sha 37de71de02f6289dcfe61d3b07bc0afbd72ee080, full gate passed, stored for the queue | landing (account A) | - | none; do not touch the kit folder, keep `s3`, `runb_C_SHARED_3`, `b/C_SHARED_3` until it has landed |
+| C_SHARED_3 | gone (`readme_shared3.md` stays) | stage sha 37de71de02f6289dcfe61d3b07bc0afbd72ee080, landed; main deleted its work folders | - | - | none |
 | C_NSOUND_1 | `n1/`, `readme_nsound1.md` | BUILD1STATE | GATE1 | no header in the kit. Decision a) of C: a names-only row keeps its respelled test; 157 of 201 tests hold a copy, listed in MODEL_TESTS.tsv | NEXT1 |
 | C_NSOUND_2 | `n2/`, `readme_nsound2.md` | 56 rows EQUAL, also against the head a682da34d1; 56 new tests PASS on their own objects; 181 of 205 deliberate errors caught, the other 24 named in the README; 0 gained copies; 0 new wrong call targets; readers checked: 88 rows outside read another text, 11 change names, none changes code | not built; 6b (`tools/kitchk.sh C_NSOUND_2 n2`: the kit HAS headers, `n2/short.sh` still names kitchk0.sh) and vt6 with the kit's own binding (`W=$L/n2/vw`) not run; README tokens UNWINDLINE, STEP6, STEPS, TESTLINE, PREBASE, NONAMELINE, NEQOLD; `n2/build1.sh` still names the base afc43a4078 | headers accepted by C and main; the six points below | `bash n2/remake.sh; python3 n2/gent.py` then HOWTO steps 6, 10 to 15 |
 | C_NSOUND_3 | `n3/` (`edit1.py`, `edit2.py`, `gent.py`, `names6.py`, `remake.sh`, `re.sh ROWS`), diffs of the headers in `d4/hh/diff` | hand work of all rows; 54 rows EQUAL; 48 differ from HEAD in names only; own-object tests for 00c0a6b0 00c10dd0 00c17740 00c2d2d0 00c88870 00c2d7b0 00c2d8e0 PASS, all deliberate errors caught but the start value of the exception state (00c10dd0, 00c17740) | see below | seven header texts go to main with this hand-back, not read yet | `bash n3/remake.sh`, then HOWTO steps 6 to 10 |
@@ -38,4 +38,4 @@
 - README, chkall, readers, 6b, vt6: nothing done.
 
 ## Cleaned at 21:32 (main's word; all three kits landed)
-Gone: runb_ and b/KIT/_work of C_SHARED_2A, C_LASTTABLES_2, C_ACTIONDTOR_1, and the lanes s2, ad, lt but for `lt/w` and `lt/v` (paths in BACK.tsv). The script templates of lt stand in `d4/ltpl`; mklane.sh reads them there. `s3/cc2.sh` and `d4/sites.py` name s2 and do not run any more. C_SHARED_3 was not touched.
+Gone: runb_ and b/KIT/_work of C_SHARED_2A, C_LASTTABLES_2, C_ACTIONDTOR_1, and the lanes s2, ad, lt but for `lt/w` and `lt/v` (paths in BACK.tsv). The script templates of lt stand in `d4/ltpl`; mklane.sh reads them there. `s3/cc2.sh` and `d4/sites.py` name s2 and do not run any more.

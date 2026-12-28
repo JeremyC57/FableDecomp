@@ -1,0 +1,14 @@
+22:46 main, after reading the seven header diffs:
+1. CSoundSystemOwner.h sets three FABLE_ switches for everybody who includes it, without #undef: say in a comment why (CSoundSystem holds these types), and #undef them after the three includes unless a reader needs them on; measured, not assumed.
+2. CSoundEventGroup.h IsActive becomes const without a switch: evidence (caller with a const object or a class table), and every reader whose name changes is in the kit (00c20840, 00c120a0 ..).
+3. All readers of CSoundSystemOwner.h, CSoundEventGroup.h, PKCAutoFile.h (no switch there): objects compared, table in the README; those whose object changes in names join.
+4. CInstanceManager.h GetCurrentInfo(long* a, long* b, long* c): give the parameters names that say what comes back, read from 00c2d420.
+5. PKCAutoFile.h: CBankDataOwner goes out: say where it stands now, no reader may lose it.
+The coordinator reads the same diffs; wait for its word before the build.
+22:48 ANSWER OF THE COORDINATOR (binding), all seven headers read:
+- YES as they are: CSoundEventManager.h, PKCDefaultFileManager.h, CAudioFormat.h (README shows the constructor's values against the stores in 00c267e0).
+- CInstanceManager.h: yes, with parameter names that say what they are (they hold +0x174, +0x178, +0x170 through GetInfo174 / 178 / 170; the callers' meaning if it shows, else info174 ..), return type as in the landed rows (bool only where the caller tests al).
+- CSoundEventGroup.h IsActive() const: yes, if a caller with a const object or a second source asks for const ("it compiles" is not enough); one address, one spelling in all readers, home row in the same kit.
+- PKCAutoFile.h: yes, if CBankDataOwner is left with exactly one definition (00c17640 has one of its own at HEAD) and its size check goes with it.
+- CSoundSystemOwner.h: direction right. Conditions: 1. no #define left behind for the reader (text out of the opt-ins, or define and #undef around the three includes, with a comment); show that no reader has included one of these headers before without the switch (the include guard would hide the class). 2. FileManager +0x14, RangeMin / RangeMax float: one line of evidence each (address of the instruction: fld / fstp, or the call through the table). 3. The 33 rows that name this header: each whose preprocessed text changes is a row of the kit, or its text stays the same behind a switch (gate step 4b compares the text). Reader comparison 0 differ, over the other headers' readers too.
+THE FINAL DIFF of CSoundSystemOwner.h goes to the coordinator once more before the build (needs_main); the others need no second reading if they change only as said here.

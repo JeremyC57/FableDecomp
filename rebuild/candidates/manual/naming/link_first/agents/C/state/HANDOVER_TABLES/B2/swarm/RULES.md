@@ -66,3 +66,4 @@ A cl.exe that has used more than 60 seconds of processor time on one source hang
 - Count the tests that link without the row's object (build each test without it); every one stands in MODEL_TESTS.tsv or gets a real test. copiesonly.py decides, not the eye. "has no home" may be a name missing in the tables: look, never write a line by hand to silence it.
 - "No engine header for this class" in a head comment: check it in rebuild/include/engine. README table of local classes: class, row, result of the try.
 - Comments that name a class or helper which the kit removed are wrong: grep the old names in all sources of the kit at the end. Tests of a renamed row carry the new class and function name.
+- Disk (22:52): no full copy of a tree in a kit's work folder (one took 930 MB); links as in vtpre.sh (`cp -as`), at most 300 MB per kit, deleted before your answer. Do not delete objects that the next step reads (nv/vtp/KIT/n, h).

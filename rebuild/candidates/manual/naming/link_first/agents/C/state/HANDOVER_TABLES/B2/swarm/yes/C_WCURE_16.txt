@@ -1,0 +1,13 @@
+21:55 main: read the section 'Added 21:55' at the end of RULES.md: rows where only template copies change can keep their old test under five shown conditions.
+22:03 main: copiesonly.py is accepted, conditions in RULES.md 'Added 21:55'.
+22:17 main, ANSWER OF THE COORDINATOR to the header diff (binding):
+FABLE_RETAIL_CVILLAGER_CRATE: accepted.
+FABLE_RETAIL_MEANBANDIT_PREDICATE_DTOR_CALLED: NOT accepted in this form. At HEAD the row equals Fable.exe with ~CIsThingAlive only declared, no pragma, statement `SetPredicate(CIsThingAlive(Me));`. Name in the kit which copy is wrong at HEAD (??_GCIsThingAlive or another one that calls the undefined destructor) and whether the object uses it. Then measure in this order and give one line per try (bytes of Main, copies):
+ a) Main as at HEAD, the destructor's body as `inline` at the END of the row file, behind the class and the helper;
+ b) the body before the class, and a never-called helper function in the unnamed namespace in front of it that destroys a CIsThingAlive (retail's own reason: destructor compiled since CTraderToEscort::Main): the most honest form if it works;
+ c) the body in one of the three existing opt-ins of engine/CIsThingAlive.h;
+ d) only then a pragma in the smallest form: the retail statement stays, no named variable, no extra block; pragma around the function or in the row file, not in the middle of a shared body.
+If only the present text gives the bytes: hand in the table of the tries, it is then accepted with an `// Inline-budget:` line. Take the first form that works (a, b, c need no further word if the header does not change; else new diff). The other rows need not wait: 00ef4320 may go to a later kit (line in BACK.tsv) if nothing else stands on it.
+22:32 main: lane 3 has two trial places now: `bash $S/swarm/trial.sh COMMAND ..` instead of flock trial.lock; faster.
+22:39 main: C_GETSUBDEF_1 has LANDED. Lane 3 moves to 6abb1be221954b3a4f2ce29c94e511db3499b611 (PIN, wt_cb3, wt_cb3_t) as soon as the running readers end; new readers wait a moment at head3.lock, that is normal. Compare your base texts again (basesame.py), delete nv/vtp/KIT/h objects of changed rows.
+22:52 main: disk is short: your lanes/CB3/wc16/tree takes 930 MB. Use links (cp -as) as vtpre.sh does, and delete the tree as soon as you do not need it, at the latest before your answer.

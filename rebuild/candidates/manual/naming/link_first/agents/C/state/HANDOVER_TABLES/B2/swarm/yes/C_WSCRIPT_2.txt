@@ -1,0 +1,4 @@
+21:55 main: read the section 'Added 21:55' at the end of RULES.md: rows where only template copies change can keep their old test under five shown conditions.
+22:03 main: copiesonly.py is accepted, conditions in RULES.md 'Added 21:55'.
+22:32 main: lane 3 has two trial places now: `bash $S/swarm/trial.sh COMMAND ..` instead of flock trial.lock; faster.
+22:39 main: C_GETSUBDEF_1 has LANDED. Lane 3 moves to 6abb1be221954b3a4f2ce29c94e511db3499b611 (PIN, wt_cb3, wt_cb3_t) as soon as the running readers end; new readers wait a moment at head3.lock, that is normal. Compare your base texts again (basesame.py), delete nv/vtp/KIT/h objects of changed rows.
