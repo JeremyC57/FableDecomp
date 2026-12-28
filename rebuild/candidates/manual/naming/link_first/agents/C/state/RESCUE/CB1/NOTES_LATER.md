@@ -78,3 +78,8 @@ note: a missing #include makes the wine cl hang (rc 124), it is not a compiler l
 - 004f9df8, 28 Dec 04:45 (cb1tmp/fd2 w0): with FABLE_RETAIL_STLP_VECTOR_DTOR_OUTOFLINE (as 004ebe96) ??_G is right from /d2inlS10 on, own needs /d2inlS<8 (2..6 own EQUAL shape, 8 on expands ~). optimize("st") + inline_depth(1) round the class: ??_G 14 instructions as the home but `add esp,4` for `pop ecx`.
 04:29 004f9df8: cause found: VC7.1 expands ~CCardPositionsDef in ??_G only when the object has ONE call of it (cb1tmp/fd2 h0 h1); own needs a second call, so ??_G of this object cannot equal home; take with DIFFCOPY
 - right names for homes 00617D30 and 00615520 (calltgt lines allowed in C_MINIEXIT_1): take them into a later kit; PeekTCDriver<const CTCDRegionExit> only if the PDBs have it
+
+## 00428b10 (claimed by C), kit of its own (main 2026-12-28)
+Draft k/later_00428b10 (src, test, STRONGDEF.txt with the 17 rows). Note first: which of the 17 only declare NUISystem::CComponent, which header gives its destructor, whether Fable.exe calls 0x00428B10 from each or another function of the same name.
+00428b10, the 17 rows (k/later_00428b10/rows17.txt), read 2026-12-28: only 00546320 (0x00546372) and 006276f0 (0x0062773D) store the address 0x00428B10 themselves in Fable.exe; the 15 others never name it, they only call Reset 0x00429C6F or the constructor, so their DeleteData copy hangs on their own Reset/constructor copy. None includes engine/NUISystem_CComponent.h (the header with the destructor).
+- 0x00AD4A70 ~CUniqueVertex: compiler-made in both PDBs (class record), HEAD's row strong by hand; header QuadricOptimiserTypes.h declares it. Turn to pick-any later (MAY line).

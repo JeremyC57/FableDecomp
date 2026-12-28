@@ -1,0 +1,2 @@
+address	from	to	rule
+00c309e0	NODUPLICATES	ANY	compiler-generated destructor: CLoadMessage (libpk/CLoadMessageList.h) declares none. In Fable.exe the function stands behind the block of ~CLoadLog's file, 00c307e0 to 00c30940, between the two inline functions 00c309d0 and 00c309f0, and ~CLoadLog has it expanded at 00c3097d; the object of the landed ~CLoadLog 00c30940 holds it as a pick-any function

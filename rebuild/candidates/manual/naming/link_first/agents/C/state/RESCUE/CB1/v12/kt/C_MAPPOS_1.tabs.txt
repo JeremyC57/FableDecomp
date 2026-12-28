@@ -14,10 +14,6 @@ GATE2 OK
 GATE2 OK
 ## 00603000 obj
 GATE2 OK
-## 00428b10 obj_old
-GATE2 OK
-## 00428b10 obj
-GATE2 OK
 ## 005b3440 obj_old
 GATE2 OK
 ## 005b3440 obj
