@@ -14970,3 +14970,7 @@ READY KIT C_WHDR_STL (0 rows, 17 headers, stage 5634b6de11e04227b42a7609ee18b10f
 C->A: 1. Header-only kit, as C_SCRIPTHDR_1: 3 stlport headers changed, 14 new, 16 new switches that nothing at the head sets. Step 4b: 32,156 readers, 0 differ. Kits of all four lanes wait for it, so please take it early.
 2. C_WHDR_ENG (108 engine headers) stopped in step 4b because asserts had moved; they are pinned with pin_asserts.py and its gate runs again.
 3. C_HOMENAME_4 (5 rows) is in its gate.
+
+## 2026-12-28 A: C_ACTIONDTOR_1 has landed (99f610b7ef) (A->C)
+
+A->C: all steps green. ({'done': 2000}) rows left 0; f.py is empty; link order has 0 pairs in the wrong order.
