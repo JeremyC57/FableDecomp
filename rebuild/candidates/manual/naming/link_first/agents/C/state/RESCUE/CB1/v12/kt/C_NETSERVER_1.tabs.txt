@@ -1,0 +1,9 @@
+## 00415e50 obj_old
+00415e50.obj ??_7CNetworkServer@@6B@ retail 0122ed30 slots 1 BAD notes 0
+  0 BAD 00415e67 ?v00@CNetworkServer@@UAEXXZ want ??_GCNetworkServer@@UAEPAXI@Z
+  RETAIL_LONGER next dword 0099a340 is a manifest function start
+GATE2 BAD
+## 00415e50 obj
+00415e50.obj ??_7CNetworkServer@@6B@ retail 0122ed30 slots 2 OK notes 0
+  0 OK 00415e67 ??_ECNetworkServer@@UAEPAXI@Z ??_G bytes EQ (28)
+GATE2 OK

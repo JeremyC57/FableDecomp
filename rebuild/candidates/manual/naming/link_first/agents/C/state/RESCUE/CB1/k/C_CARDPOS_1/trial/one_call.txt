@@ -1,6 +1,0 @@
-h0 - G 14 ['??1?$vector@VC2DVector@@V?$a', '??1CParentDefClassBase@@UAE@', '??3@YAXPAX@Z'] ~ 0 [] own 0 0
-h0 /d2inlS9 G 14 ['??1?$vector@VC2DVector@@V?$a', '??1CParentDefClassBase@@UAE@', '??3@YAXPAX@Z'] ~ 0 [] own 0 0
-h0 /d2inlS10 G 14 ['??1?$vector@VC2DVector@@V?$a', '??1CParentDefClassBase@@UAE@', '??3@YAXPAX@Z'] ~ 0 [] own 0 0
-h1 - G 11 ['??1CCardPositionsDef@@UAE@XZ', '??3@YAXPAX@Z'] ~ 7 ['??1?$vector@VC2DVect', '??1CParentDefClassBa'] own 0 0
-h1 /d2inlS9 G 11 ['??1CCardPositionsDef@@UAE@XZ', '??3@YAXPAX@Z'] ~ 7 ['??1?$vector@VC2DVect', '??1CParentDefClassBa'] own 0 0
-h1 /d2inlS10 G 14 ['??1?$vector@VC2DVector@@V?$a', '??1CParentDefClassBase@@UAE@', '??3@YAXPAX@Z'] ~ 7 ['??1?$vector@VC2DVect', '??1CParentDefClassBa'] own 0 0

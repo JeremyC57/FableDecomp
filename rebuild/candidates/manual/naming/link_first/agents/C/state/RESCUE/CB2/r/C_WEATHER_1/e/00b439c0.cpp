@@ -2,7 +2,7 @@
 // Leaf: ?PeekLandscapeHeight@CEngineMap@@QBEMJJ@Z
 // Flags: /d2inlT1283
 // Inline-budget: /d2inlT1283 -- the smallest number for the whole file: 1282 fails at 0x00B40260 (see the included file).
-// Retail-asm: the shared engine/GFFloatToLongNear.h; addresses in the included file.
+// Retail-asm: 0x00B43AFC `fld dword ptr [esp+1Ch]` + 0x00B43B00 `fistp dword ptr [esp+18h]`: the shared engine/GFFloatToLongNear.h.
 // Retail: Fable.exe (TLC, VC7.1) @ 0x00B439C0, 356 bytes, `ret 8`.
 // The body is inline in engine/CEngineMap.h (engine_world_map_inline.hpp); the compiler writes this copy in the file of PeekMapNormal 0x00B3F5E0
 //   (engine_world_map.cpp), which is included here.

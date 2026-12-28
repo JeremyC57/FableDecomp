@@ -1,4 +1,0 @@
-== 004f9df8.obj
-r8 rows 10 includes of draft files 3
-004ebe96  28/38  same  89 runs  blocks home 3/3 copy 3/3    ??_GCCardPositionsDef@@UAEPAXI@Z
-   mistakes found 3 of 3

@@ -12,4 +12,6 @@ r('all outside the kit, are 0x0067F220','none of them among the 30, are 0x0067F2
 r('Rows outside the kit that still call one of these functions by another name','Rows that still call one of these functions by another name')
 r('COPIES DIFFERENT, NEW 4;','COPIES DIFFERENT, NEW 4 (the four unused copies of PK_DEBT.tsv, see on top);')
 r('NONAME lines 5','NONAME lines 5, all five the call of _M_fill_insert 0x0075BB00 in copies of resize by its public name, which HEAD does not have yet')
+r('\n13 functions take another name;','\n0x005790FC (std::uninitialized_fill_n for ExperienceSpendInfo) comes along with its text as it is: C_SHARED_1B gave it the switch FABLE_RETAIL_CHUNK_READER_PASS29, under which stlport/fable_containers.h makes _M_fill_insert protected, and this kit takes those lines out; the row does not use the function and its object is the same. The comment at the switch FABLE_RETAIL_STLP_THING_FILL_EXIT_PASS33 in stlport/fable_containers.h, which now also names 0x004F9DF8 (CCardPositionsDef), belongs to C_CARDPOS_1; no line of code changes there.\n\n13 functions take another name;')
+r('107 rows are in the kit','108 rows are in the kit'); r('The files of the other 67 rows','The files of the other 68 rows')
 open(f,'w').write(t)
