@@ -1,0 +1,5 @@
+# leaf ?ListRemove@CResource@@AAEXXZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	4	-	n	n	?GetCurrentFrame@CResourceList@@QBEKXZ
+NOADDR	NOADDR	-	-	pickany	6	-	n	n	?IsResourceAbortingEnabled@CResourceBank@@SI_NXZ
+EQ	EQ	009fc020	b,c	strong	80	80	n	n	?RemoveResource@CResourceList@@QAEXAAVCResource@@@Z
+EQ	EQ	009fc250	b,c	strong	260	260	n	n	?ProcessLoadingQueue@CResourceList@@QAEX_NN@Z

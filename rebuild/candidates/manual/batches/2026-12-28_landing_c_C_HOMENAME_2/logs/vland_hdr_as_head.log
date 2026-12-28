@@ -1,0 +1,45 @@
+addr       parity           behav  name
+007fc6f0   RELOCATION_MATCH PASS   InitTentaclesOnly
+007fc7a0   RELOCATION_MATCH PASS   StartLowAttackBeam
+007fc8e0   RELOCATION_MATCH PASS   OnInitialActivate
+009be2d0   RELOCATION_MATCH PASS   CalculateD3DPresentationInterval
+009fc250   RELOCATION_MATCH PASS   ProcessLoadingQueue
+00aed050   RELOCATION_MATCH PASS   GetApproximateTotalSplineLength
+
+WINS: 6
+  007fc6f0 RELOCATION_MATCH CTCKraken::?InitTentaclesOnly@CTCKraken@@AAEXXZ
+  007fc7a0 RELOCATION_MATCH CTCKraken::?StartLowAttackBeam@CTCKraken@@QAEXXZ
+  007fc8e0 RELOCATION_MATCH CTCKraken::?OnInitialActivate@CTCKraken@@UAEXXZ
+  009be2d0 RELOCATION_MATCH CDisplayManager::?CalculateD3DPresentationInterval@CDisplayManager@@AAEIABVCPresentationIntervalDesc@1@@Z
+  009fc250 RELOCATION_MATCH CResourceList::?ProcessLoadingQueue@CResourceList@@QAEX_NN@Z
+  00aed050 RELOCATION_MATCH CParticleEmitter::?GetApproximateTotalSplineLength@CParticleEmitter@NParticleEngine@@QAEMXZ
+addr       parity           behav  name
+007fc710   RELOCATION_MATCH PASS   InitTentaclesAndHead
+007fc7d0   RELOCATION_MATCH PASS   StartHighAttackBeam
+0081e810   RELOCATION_MATCH PASS   HeightAreaChanged
+009bfb30   RELOCATION_MATCH PASS   ResetDevice
+009fc410   RELOCATION_MATCH PASS   ProcessLoadingQueue
+00af3ee0   MATCH            PASS   GetApproximateTotalSplineLength
+
+WINS: 6
+  007fc710 RELOCATION_MATCH CTCKraken::?InitTentaclesAndHead@CTCKraken@@AAEXXZ
+  007fc7d0 RELOCATION_MATCH CTCKraken::?StartHighAttackBeam@CTCKraken@@QAEXXZ
+  0081e810 RELOCATION_MATCH CMap::?HeightAreaChanged@CMap@@QAEXPBVC2DBoxI@@@Z
+  009bfb30 RELOCATION_MATCH CDisplayManager::?ResetDevice@CDisplayManager@@AAE?AW4ECreateDeviceSuccess@1@ABUCCreateDeviceParameters@1@@Z
+  009fc410 RELOCATION_MATCH CResourceBank::?ProcessLoadingQueue@CResourceBank@@QAEX_NN@Z
+  00af3ee0 MATCH CParticleSystem::?GetApproximateTotalSplineLength@CParticleSystem@NParticleEngine@@QAEMXZ
+addr       parity           behav  name
+007fc730   RELOCATION_MATCH PASS   SetMode
+007fc820   RELOCATION_MATCH PASS   SetPhase
+008f5fa0   MATCH            PASS   AreaChanged
+009fc020   MATCH            PASS   RemoveResource
+00a23b00   RELOCATION_MATCH PASS   ProcessLoadingQueue
+009fbfb0   MATCH            PASS   ListRemove
+
+WINS: 6
+  007fc730 RELOCATION_MATCH CTCKraken::?SetMode@CTCKraken@@AAEXW4EKrakenMode@1@@Z
+  007fc820 RELOCATION_MATCH CTCKraken::?SetPhase@CTCKraken@@AAEXW4EKrakenBossPhase@1@@Z
+  008f5fa0 MATCH CHeightMap::?AreaChanged@CHeightMap@@AAEXABVC2DBoxI@@@Z
+  009fc020 MATCH CResourceList::?RemoveResource@CResourceList@@QAEXAAVCResource@@@Z
+  00a23b00 RELOCATION_MATCH CMeshDataBank::?ProcessLoadingQueue@CMeshDataBank@@QAEX_NN@Z
+  009fbfb0 MATCH CResource::?ListRemove@CResource@@AAEXXZ

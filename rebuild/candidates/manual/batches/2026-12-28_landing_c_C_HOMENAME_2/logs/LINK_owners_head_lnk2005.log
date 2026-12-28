@@ -1,0 +1,6 @@
+007fc7a0.obj : error LNK2005: "private: void __thiscall CTCKraken::InitTentaclesOnly(void)" (?InitTentaclesOnly@CTCKraken@@AAEXXZ) already defined in 007fc730.obj
+007fc7a0.obj : error LNK2005: "private: void __thiscall CTCKraken::InitTentaclesAndHead(void)" (?InitTentaclesAndHead@CTCKraken@@AAEXXZ) already defined in 007fc730.obj
+007fc7a0.obj : error LNK2005: "private: void __thiscall CTCKraken::SetMode(enum CTCKraken::EKrakenMode)" (?SetMode@CTCKraken@@AAEXW4EKrakenMode@1@@Z) already defined in 007fc730.obj
+007fc7d0.obj : error LNK2005: "private: void __thiscall CTCKraken::InitTentaclesOnly(void)" (?InitTentaclesOnly@CTCKraken@@AAEXXZ) already defined in 007fc730.obj
+007fc7d0.obj : error LNK2005: "private: void __thiscall CTCKraken::InitTentaclesAndHead(void)" (?InitTentaclesAndHead@CTCKraken@@AAEXXZ) already defined in 007fc730.obj
+007fc7d0.obj : error LNK2005: "private: void __thiscall CTCKraken::SetMode(enum CTCKraken::EKrakenMode)" (?SetMode@CTCKraken@@AAEXW4EKrakenMode@1@@Z) already defined in 007fc730.obj

@@ -1,0 +1,21 @@
+addr       parity           behav  name
+0045389e   RELOCATION_MATCH PASS   operator=
+00643f79   MATCH            PASS   UpdateTimer
+
+WINS: 2
+  0045389e RELOCATION_MATCH CActionUseDef::??4CActionUseDef@@QAEAAV0@ABV0@@Z
+  00643f79 MATCH NPlayerGui::CDrawQuestInfo::?UpdateTimer@CDrawQuestInfo@NPlayerGui@@QAEXJM@Z
+addr       parity           behav  name
+004e001a   RELOCATION_MATCH PASS   operator=
+009fbfb0   MATCH            PASS   ListRemove
+
+WINS: 2
+  004e001a RELOCATION_MATCH CCreatureNavigationDef::??4CCreatureNavigationDef@@QAEAAV0@ABV0@@Z
+  009fbfb0 MATCH CResource::?ListRemove@CResource@@AAEXXZ
+addr       parity           behav  name
+004e1367   RELOCATION_MATCH PASS   operator=
+00b2ad90   RELOCATION_MATCH PASS   ProcessLoading
+
+WINS: 2
+  004e1367 RELOCATION_MATCH CHeroSpecialMovementDef::??4CHeroSpecialMovementDef@@QAEAAV0@ABV0@@Z
+  00b2ad90 RELOCATION_MATCH CEngineSurfaceCompositionManager::?ProcessLoading@CEngineSurfaceCompositionManager@@QAEX_NN@Z

@@ -31,6 +31,9 @@ public:
     // complete list).
     void TouchResource();
 private:
+#ifdef FABLE_RETAIL_CRESOURCE_CRESOURCELIST_FRIEND
+    friend class CResourceList;                                          // opt-in (row 0x009FC250): RemoveResource calls the private ListRemove. The friend is an inference from that call
+#endif
     void ListRemove();                                                   // 0x009FBFB0
     void ListInsert(CResource* prev, CResource* next);                   // 0x009FBF90
 public:

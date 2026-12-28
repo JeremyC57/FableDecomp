@@ -1,0 +1,4 @@
+??0C2DCoordI@@QAE@JJ@Z
+??A?$vector@VCHeightMapCell@@V?$allocator@VCHeightMapCell@@@std@@@std@@QAEAAVCHeightMapCell@@I@Z
+?GetCell@CHeightMap@@QAEAAVCHeightMapCell@@ABVC2DCoordI@@@Z
+?begin@?$vector@VCHeightMapCell@@V?$allocator@VCHeightMapCell@@@std@@@std@@QAEPAVCHeightMapCell@@XZ

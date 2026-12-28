@@ -1,0 +1,8 @@
+NOTE	rebuild/tests/00/7f/CTCKraken_OnInitialActivate_007fc8e0_test.cpp: gains SHARED_HEADER_AVAILABLE CDefClassBase (engine/CDefClassBase.h)
+NOTE	rebuild/tests/00/7f/CTCKraken_OnInitialActivate_007fc8e0_test.cpp: new local class Definition (no shared header)
+NOTE	rebuild/tests/00/7f/CTCKraken_OnInitialActivate_007fc8e0_test.cpp: new local class Pair (no shared header)
+NOTE	rebuild/tests/00/9b/CDisplayManager_ResetDevice_009bfb30_test.cpp: new local class Parameters (no shared header)
+NOTE	rebuild/tests/00/9f/CResource_ListRemove_009fbfb0_test.cpp: new local class Resource (no shared header)
+NOTE	rebuild/tests/00/9f/CResourceList_RemoveResource_009fc020_test.cpp: new local class Resource (no shared header)
+NOTE	rebuild/tests/00/9f/CResourceList_ProcessLoadingQueue_009fc250_test.cpp: new local class Resource (no shared header)
+NOTE	rebuild/tests/00/af/CParticleSystem_GetApproximateTotalSplineLength_00af3ee0_test.cpp: new local class Component (no shared header)

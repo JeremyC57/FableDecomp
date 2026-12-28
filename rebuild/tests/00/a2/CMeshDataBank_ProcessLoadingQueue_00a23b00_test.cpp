@@ -1,12 +1,21 @@
-#include <cstdio>
-#include <cstdlib>
-#include <cstring>
-static char g_seq[64] = "";
-static void* g_ctx = 0; static double g_time = 0; static const void* g_qa = 0; struct CQueue { unsigned char m_body[4]; void Process(void* c, double t) { g_ctx = c; g_time = t; std::strcat(g_seq, (char*)(this == g_qa ? "A" : (const char*)m_body)); } };
-struct CBank { unsigned char _pad[0x170]; CQueue m_queueA; unsigned char _p[0xf4]; CQueue m_queueC; unsigned char _q[0x78]; CQueue m_queueB; CBank() { g_qa = &m_queueA; std::strcpy((char*)m_queueB.m_body, "B"); std::strcpy((char*)m_queueC.m_body, "C"); }
-    void ProcessLoadingQueue(void* c, double t) { m_queueA.Process(c, t); m_queueB.Process(c, t); m_queueC.Process(c, t); } };
-
-int main() {
-    CBank* b = new CBank; b->ProcessLoadingQueue((void*)5, 1.5); if (std::strcmp(g_seq, "ABC") || g_ctx != (void*)5 || g_time != 1.5) { std::printf("00a23b00_TEST FAIL\n"); return 1; } delete b;
-    std::printf("00a23b00_TEST PASS\n"); return 0;
+// Behaviour test for 0x00A23B00: CMeshDataBank::ProcessLoadingQueue(use time limit, end time) -- the queues of the three banks
+// The flag and the time go on as they came, each bank or list once, in this order.
+#include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
+static int g_fails;
+#define CHECK(c) do { if (!(c)) { ++g_fails; printf("line %d: %s\n", __LINE__, #c); } } while (0)
+static char g_log[2048]; static void Log(const char* what) { strcat(g_log, what); strcat(g_log, " "); }
+#define EXPECT(s) do { if (strcmp(g_log, s)) { ++g_fails; printf("line %d: ran      %s\n   expected %s\n", __LINE__, g_log, s); } g_log[0] = 0; } while (0)
+extern "C" void __fastcall Function(void* object, void* edx, bool useTimeLimit, double endTime);
+#pragma comment(linker, "/alternatename:@Function@20=?ProcessLoadingQueue@CMeshDataBank@@QAEX_NN@Z")
+static char g_object[0xC00]; static bool g_flag; static double g_end;
+extern "C" void __fastcall Process(void* part, void*, bool useTimeLimit, double endTime) { sprintf(g_log + strlen(g_log), "+%x ", (unsigned)((char*)part - g_object)); CHECK(useTimeLimit == g_flag && endTime == g_end); }
+#pragma comment(linker, "/alternatename:?ProcessLoadingQueue@CResourceBank@@QAEX_NN@Z=@Process@20")
+int main()
+{
+    static const double times[] = { 0.0, -1.5, 1234567.890625, 1e300 };
+    for (int k = 0; k < 8; ++k) { g_flag = (k & 1) != 0; g_end = times[k / 2]; memset(g_object, 0x5A, sizeof g_object); Function(g_object, 0, g_flag, g_end); EXPECT("+170 +2e4 +268 "); for (int i = 0; i < (int)sizeof g_object; ++i) CHECK(g_object[i] == 0x5A); }
+    printf(g_fails ? "00a23b00_TEST FAIL\n" : "00a23b00_TEST PASS\n");
+    return g_fails ? 1 : 0;
 }

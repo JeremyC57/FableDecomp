@@ -1,76 +1,23 @@
-#include <cstdio>
-class CIEngine { public: int id; };
-class C3DBoundingSphere { public: float Centre[3]; float Radius; };
-class CEnginePrimitivePrepareInfo { public: int id; };
-class CEnginePrimitiveHandle { public: int id; };
-struct CParticleSystem;
-struct CParticleUpdateParameters { unsigned char m_data[0x24]; };
-
-// Mock component: records what the system forwarded to it.
-struct CPSCBase {
-    int   m_calls;
-    float m_length;
-    bool  m_result;
-    const void* m_arg[5];
-    float m_time;
-    CPSCBase() : m_calls(0), m_length(0.0f), m_result(false), m_time(0.0f) { for (int i = 0; i < 5; ++i) m_arg[i] = 0; }
-    virtual void PreparePrimitives(float time, CEnginePrimitivePrepareInfo* info, CParticleSystem* system, CParticleUpdateParameters* params, CEnginePrimitiveHandle* handle)
-    { ++m_calls; m_time = time; m_arg[0] = info; m_arg[1] = system; m_arg[2] = params; m_arg[3] = handle; }
-    virtual bool GetBoundingSphereWorldSpace(C3DBoundingSphere* sphere, float time, CParticleSystem* system, CParticleUpdateParameters* params)
-    { ++m_calls; m_time = time; m_arg[0] = sphere; m_arg[1] = system; m_arg[2] = params; return m_result; }
-    virtual void EnterTimelineEnd() { ++m_calls; }
-    virtual bool Initialise(CIEngine* engine, CParticleSystem* system, CParticleUpdateParameters* params, CEnginePrimitiveHandle* handle)
-    { ++m_calls; m_arg[0] = engine; m_arg[1] = system; m_arg[2] = params; m_arg[3] = handle; return m_result; }
-    virtual void ClearAllPrimitives(CIEngine* engine, CEnginePrimitiveHandle* handle) { ++m_calls; m_arg[0] = engine; m_arg[1] = handle; }
-    virtual float GetApproximateSplineLength() { ++m_calls; return m_length; }
-};
-
-struct SCountBlock;
-struct CComponentPointer { CPSCBase* Object; SCountBlock* Block; CPSCBase* operator->() const { return Object; } };
-struct SComponentState { CComponentPointer Component; bool Enabled; unsigned long InstanceName; };
-struct SComponentEntry { long first; void* m_instanceVtable; SComponentState second; };
-
-struct CParticleSystem {
-    void* m_vtable; void* PParentEmitter; CIEngine* PEngine;
-    SComponentEntry* m_componentsFirst; SComponentEntry* m_componentsLast; SComponentEntry* m_componentsEnd;
-    unsigned char m_componentsCompare; bool m_componentsDirty;
-    void* Particles; void* Decals;
-    CParticleUpdateParameters UpdateParameters;
-    long NoActiveParticles; long NoActiveDecals;
-    bool Initialised : 1; bool Enabled : 1; bool Dead : 1; bool NormalisedTimeEnabled : 1;
-    bool UseAllAttractors : 1; bool Visible : 1; bool StayWithEmitter : 1; bool ScaleParticles : 1;
-    float GetApproximateTotalSplineLength()
-    {
-        float total = 0.0f;
-    SComponentEntry* it = m_componentsFirst;
-    SComponentEntry* last = m_componentsLast;
-    if (it != last) {
-        SComponentState* state = &it->second;
-        do {
-            if (state->Enabled) total += state->Component->GetApproximateSplineLength();
-            last = m_componentsLast;
-            ++it;
-            state = (SComponentState*)((char*)state + sizeof(SComponentEntry));
-        } while (it != last);
-    }
-        return total;
-    }
-};
-static CPSCBase g_c[3];
-static SComponentEntry g_e[3];
-static void Setup(CParticleSystem& s, CIEngine* engine)
-{
-    for (int i = 0; i < 3; ++i) { g_e[i].first = i; g_e[i].second.Component.Object = &g_c[i]; g_e[i].second.Component.Block = 0; g_e[i].second.Enabled = (i != 1); }
-    s.m_componentsFirst = g_e; s.m_componentsLast = g_e + 3; s.m_componentsEnd = g_e + 3; s.PEngine = engine;
-}
+// Behaviour test for 0x00AF3EE0: CParticleSystem::GetApproximateTotalSplineLength() -- the sum over the enabled components
+// None, one, and up to five components, every combination of enabled ones; each is asked through slot 31 of its class table.
+#include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
+static int g_fails;
+#define CHECK(c) do { if (!(c)) { ++g_fails; printf("line %d: %s\n", __LINE__, #c); } } while (0)
+template<class T> static T& At(void* object, int offset) { return *(T*)((char*)object + offset); }
+extern "C" float __fastcall Function(void* system);
+#pragma comment(linker, "/alternatename:@Function@4=?GetApproximateTotalSplineLength@CParticleSystem@NParticleEngine@@QAEMXZ")
+struct Component { void** Table; float Length; }; static Component g_components[5]; static char g_system[0x40], g_entries[5][0x18]; static int g_asked;
+static float __fastcall Length(Component* component) { g_asked |= 1 << (component - g_components); return component->Length; }
+static void __fastcall Wrong(void*) { CHECK(false); exit(1); }
 int main()
 {
-    CParticleSystem s; CIEngine e; Setup(s, &e);
-    g_c[0].m_length = 1.5f; g_c[1].m_length = 100.0f; g_c[2].m_length = 2.25f;
-    float total = s.GetApproximateTotalSplineLength();
-    if (total != 3.75f || g_c[1].m_calls != 0) { std::printf("00af3ee0_TEST FAIL\n"); return 1; }
-    s.m_componentsLast = s.m_componentsFirst;
-    if (s.GetApproximateTotalSplineLength() != 0.0f) { std::printf("00af3ee0_TEST FAIL\n"); return 1; }
-    std::printf("00af3ee0_TEST PASS\n");
-    return 0;
+    static const float lengths[] = { 1.5f, 2.25f, 1000.0f, 0.1f, 3e-3f }; void* table[40]; int i; for (i = 0; i < 40; ++i) table[i] = (void*)Wrong; table[31] = (void*)Length;
+    for (int count = 0; count < 6; ++count) for (int k = 0; k < 1 << count; ++k) {
+        float sum = 0.0f; memset(g_entries, 0x5A, sizeof g_entries); for (i = 0; i < count; ++i) { g_components[i].Table = table; g_components[i].Length = lengths[i]; At<void*>(g_entries[i], 8) = &g_components[i]; g_entries[i][0x10] = (char)(k >> i & 1); if (k >> i & 1) sum = lengths[i] + sum; }
+        At<void*>(g_system, 0xC) = g_entries; At<void*>(g_system, 0x10) = g_entries + count; g_asked = 0; CHECK(Function(g_system) == sum && g_asked == k);
+    }
+    printf(g_fails ? "00af3ee0_TEST FAIL\n" : "00af3ee0_TEST PASS\n");
+    return g_fails ? 1 : 0;
 }

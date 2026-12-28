@@ -23,6 +23,11 @@ private:
     void Clear();                                               // 0x008F6050 ?Clear@CHeightMap@@AAEXXZ
     void AlterHeightBy(long x, long y, float delta);            // 0x008F60C0 ?AlterHeightBy@CHeightMap@@AAEXJJM@Z
     void Resize(long sizeX, long sizeY, long offsetX, long offsetY);   // 0x008F61A0 ?Resize@CHeightMap@@AAEXJJJJ@Z
+#ifdef FABLE_RETAIL_CHEIGHTMAP_AREACHANGED
+    // Opt-in (row 0x0081E810 CMap::HeightAreaChanged): private in Ego_r.pdb and FableWin.pdb; CMap calls it, so CMap is a friend as below. Declaration only.
+    friend class CMap;
+    void AreaChanged(const C2DBoxI& area);                      // 0x008F5FA0
+#endif
     // FableWin.pdb inline accessors (?GetSizeXIncludingExtraCells@CHeightMap@@ABEJXZ, ?GetSizeYIncludingExtraCells@CHeightMap@@ABEJXZ,
     // ?GetIndexIntoCells@CHeightMap@@ABEJJJJJ@Z, ?GetCellIncludingExtraCellsAt@CHeightMap@@AAEAAVCHeightMapCell@@ABVC2DCoordI@@@Z).
     long GetSizeXIncludingExtraCells() const { return SizeXIncludingExtraCells; }

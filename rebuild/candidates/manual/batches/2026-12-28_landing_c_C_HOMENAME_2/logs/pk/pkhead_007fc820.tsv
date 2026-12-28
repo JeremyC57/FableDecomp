@@ -1,0 +1,5 @@
+# leaf ?SetPhase@CTCKraken@@QAEXJ@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	?begin@CThingList@@QBEPAUSListNode@@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	?end@CThingList@@QBEPAUSListNode@@XZ
+NOADDR	NOADDR	-	-	pickany	14	-	n	n	?empty@CThingList@@QBE_NXZ
+NOADDR	NOADDR	-	-	pickany	32	-	n	n	?InitTentaclesAndHead@CTCKraken@@QAEXXZ

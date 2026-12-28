@@ -250,6 +250,12 @@ public:
     long AddBarHealth(const CThingPhysical& thing, const CRGBColour& colour, const CCharString& symbol, float scale);   // 0x0064F885
 private:
 #endif
+#ifdef FABLE_RETAIL_CDRAWQUESTINFO_UPDATETIMER
+    // Opt-in (row 0x00643F79): public in Ego_r.pdb and FableWin.pdb; the body is empty. Declaration only.
+public:
+    void UpdateTimer(long id, float time);                               // 0x00643F79
+private:
+#endif
 #ifdef FABLE_RETAIL_CDRAWQUESTINFO_ADDELEMENT
     void AddElement(CCountedPointer<CQuestInfoElement> pelement);
 #endif

@@ -1,0 +1,12 @@
+??0C2DBoxI@@QAE@XZ
+??C?$scoped_ptr@VCHeightMap@@@boost@@QBEPAVCHeightMap@@XZ
+?GetBRX@C2DBoxI@@QBEJXZ
+?GetBRY@C2DBoxI@@QBEJXZ
+?GetTLX@C2DBoxI@@QBEJXZ
+?GetTLY@C2DBoxI@@QBEJXZ
+?Initialise@C2DBoxI@@QAEXJJJJ@Z
+?SetBRX@C2DBoxI@@QAEXJ@Z
+?SetBRY@C2DBoxI@@QAEXJ@Z
+?SetTLX@C2DBoxI@@QAEXJ@Z
+?SetTLY@C2DBoxI@@QAEXJ@Z
+?WorldUnitToHeightMapUnit@CMap@@SIJM@Z

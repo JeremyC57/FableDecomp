@@ -1,57 +1,21 @@
-#include <cstdio>
-#include <cstring>
-
-class CAnimationEntry { public: unsigned long id; };
-struct APair { unsigned long first; CAnimationEntry second; };
-
-struct ConsAlloc {
-    void construct(APair *ptr, double val);
-};
-
-struct OuterAlloc {
-    char pad[0x40];
-    ConsAlloc sub;
-    void Cons_val(APair *ptr, double val);
-};
-
-void OuterAlloc::Cons_val(APair *ptr, double val)
-{
-    sub.construct(ptr, val);
-}
-
-// Capture what construct received.
-static APair    *g_ptr;
-static double    g_val;
-static ConsAlloc *g_this;
-
-void ConsAlloc::construct(APair *ptr, double val)
-{
-    g_this = this;
-    g_ptr  = ptr;
-    g_val  = val;
-}
-
+// Behaviour test for 0x009FC410: CResourceBank::ProcessLoadingQueue(use time limit, end time) -- the queue of the list at +0x40
+// The flag and the time go on as they came, each bank or list once, in this order.
+#include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
+static int g_fails;
+#define CHECK(c) do { if (!(c)) { ++g_fails; printf("line %d: %s\n", __LINE__, #c); } } while (0)
+static char g_log[2048]; static void Log(const char* what) { strcat(g_log, what); strcat(g_log, " "); }
+#define EXPECT(s) do { if (strcmp(g_log, s)) { ++g_fails; printf("line %d: ran      %s\n   expected %s\n", __LINE__, g_log, s); } g_log[0] = 0; } while (0)
+extern "C" void __fastcall Function(void* object, void* edx, bool useTimeLimit, double endTime);
+#pragma comment(linker, "/alternatename:@Function@20=?ProcessLoadingQueue@CResourceBank@@QAEX_NN@Z")
+static char g_object[0xC00]; static bool g_flag; static double g_end;
+extern "C" void __fastcall Process(void* part, void*, bool useTimeLimit, double endTime) { sprintf(g_log + strlen(g_log), "+%x ", (unsigned)((char*)part - g_object)); CHECK(useTimeLimit == g_flag && endTime == g_end); }
+#pragma comment(linker, "/alternatename:?ProcessLoadingQueue@CResourceList@@QAEX_NN@Z=@Process@20")
 int main()
 {
-    OuterAlloc a;
-    APair storage;
-    storage.first = 0;
-    storage.second.id = 0;
-
-    // Build an 8-byte pair payload and view it as the double that is copied.
-    APair v;
-    v.first = 0x11223344UL;
-    v.second.id = 0x55667788UL;
-    double payload;
-    memcpy(&payload, &v, sizeof(double));
-
-    a.Cons_val(&storage, payload);
-
-    bool ok = true;
-    if (g_ptr != &storage) ok = false;
-    if (memcmp(&g_val, &v, sizeof(double)) != 0) ok = false;
-    if ((char*)g_this != (char*)&a + 0x40) ok = false;
-
-    printf(ok ? "CONS_VAL_OK\n" : "CONS_VAL_FAIL\n");
-    return ok ? 0 : 1;
+    static const double times[] = { 0.0, -1.5, 1234567.890625, 1e300 };
+    for (int k = 0; k < 8; ++k) { g_flag = (k & 1) != 0; g_end = times[k / 2]; memset(g_object, 0x5A, sizeof g_object); Function(g_object, 0, g_flag, g_end); EXPECT("+40 "); for (int i = 0; i < (int)sizeof g_object; ++i) CHECK(g_object[i] == 0x5A); }
+    printf(g_fails ? "009fc410_TEST FAIL\n" : "CONS_VAL_OK\n");
+    return g_fails ? 1 : 0;
 }
