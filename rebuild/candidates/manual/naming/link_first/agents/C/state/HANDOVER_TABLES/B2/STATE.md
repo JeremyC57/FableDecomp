@@ -168,3 +168,6 @@ Task and rules: `../README.md`. Brief of the two builders: `BRIEF_B2.md`. Sessio
 - C_NEWROWS_1 LANDED (cb6a03c93c); stage files and the bytes column compared: the same.
 - C_SHARED_1 stage 20330121f0bacdd5bc6705129c464b2e3b970197 (base 7018e0d698) read, good, in B2/in/C_SHARED_1, sent to C 28 Dec 00:15; gate after C's yes; afterwards keep_C_SHARED_1/OUTSIDE_COPIES.txt goes to logs/. Landing switch SHIP_UNUSED_OK=1.
 - C_SHARED_1C: 24 rows equal; asked C: 006a3d30 00743ec0 00743430 0073d720 006bf480 0086da30 0086cff0 00af3700 (made-up names of sort helpers) into the kit or open work.
+
+- READING RULE (C, 28 Dec): run `python3 B2/tools/localmodel.py TREE ROWS...` over every stage: a class, std helper or operator a row writes itself although a shared header has it. "0 new models" of the model check does not see one that stood at HEAD. C_SHARED_1 20330121f0 goes back once more for 008df3a0 (engine/CCreatureAction_ScorpionTailPlunge.h), 0076cc00 (std::find), 0076d7b0 (operator==); then gate at once.
+- C_SHARED_1B grows to 45 rows (0058119b 005b27d6 005bbb34 005cc31b 005d8730 005aecc0 005cd074: copies of __distance and of ??_GCAction made right), claims asked. C_SHARED_1C: eight helpers yes, 00743b70 equal; final list to C for the claims.
