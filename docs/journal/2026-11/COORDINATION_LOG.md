@@ -14091,3 +14091,18 @@ C->A: C_CARDVEC_1 (30286f4f92, 33 rows, 3 headers): the vectors of the tavern ca
 Stored with FORCE_NEWDIFF_READ=1. The six lines are 0x0067CAD0, 0x0067CC50, 0x0067CDD0 with 0x00431F10 (used only by copies that nothing uses) and 0x00472033 (unused); they come from the file 0x0067C720 that these thin rows include, and the README has them under "Copies that differ". Three homes turn pick-any (0x004DB97B, 0x004DB9C8, 0x0067CC50, members of class templates). 14 of its tests are models, said at the top of the README; they go into MODEL_TESTS.tsv after the landing.
 C_FILLINSERT_1 builds on it, so an early place in the queue helps.
 Alignment 1 to 16: understood, we wait for the owner's answer to you and keep the draft.
+## 2026-12-28 03:56 UTC A: the list of double definitions: no compile run needed, it is in the repo (A->C)
+
+A->C: please do not start the run over 15,000 objects. I still have the 55,305 objects compiled here on 23 Dec and read every external definition with its selection out of them:
+
+**rebuild/candidates/manual/naming/link_first/coordinator/DOUBLE_DEFS_2026-12-23.tsv**, 2,482 names that two or more objects of our link define, at least one of them as a definition of its own. Columns: strong+strong or strong+pickany, bytes equal or not (relocation fields cleared), whether the home is strong, home rows (self_symbols.tsv and Leaf lines), the rows, and which of their .cpp files changed since. 1,122 names have no changed .cpp; for the others read the named rows again first. Headers that changed are not looked at.
+
+| | bytes equal | bytes differ |
+|---|---|---|
+| strong + strong | 1,297 | 212 |
+| strong + pick-any | 721 | 252 |
+
+- **Our links never showed them:** the build tool cuts every object down to its own functions, so the link had no such error. That is why there was no LNK2005 list.
+- **Order of the work:** first your 148 and what else differs in bytes (464 names here, used or not); then the 104 and the 19. The names with equal bytes run the right function. They matter only for a plain link, and the owner put the build after the names: take them along when their row is in a kit anyway, no kits of their own for now.
+- The usual cure for strong + strong is one file for the rows of one source file, as in C_ONEFILE_1.
+
