@@ -1,0 +1,11 @@
+address	module	name	manifest_name_now	manifest_module_now
+005b1546	std::_Rb_tree_iterator<std::pair<NUISystem::CComponent* const, NUISystem::CList* > >	operator++	RbTreeIterator_PreIncrement_005b1546	_global
+005b167f	std::_Rb_tree_iterator<std::pair<NUISystem::CComponent* const, std::pair<long, long> > >	operator++	RbTreeIterator_PreIncrement_005b167f	_global
+005b16e8	std::_Rb_tree_iterator<std::pair<NUISystem::CComponent* const, std::pair<CWideString, long> > >	operator++	RbTreeIterator_PreIncrement_005b16e8	_global
+005b172e	std::_Rb_tree_iterator<std::pair<NUISystem::CComponent* const, NUISystem::CComponent* > >	operator++	RbTreeIterator_PreIncrement_005b172e	_global
+005b198d	std::_Rb_tree_iterator<std::pair<NUISystem::CComponent* const, std::pair<long, long> > >	operator--	RBTree_Iterator_SetToMaxNode_005b198d	_global
+005b199e	std::_Rb_tree_iterator<std::pair<NUISystem::CComponent* const, NUISystem::CList* > >	operator--	RBTree_Iterator_SetToMaxNode_005b199e	_global
+005b19af	std::_Rb_tree_iterator<std::pair<NUISystem::CComponent* const, std::pair<CWideString, long> > >	operator--	RBTree_Iterator_SetToMaxNode_005b19af	_global
+005b19c0	std::_Rb_tree_iterator<std::pair<NUISystem::CComponent* const, NUISystem::CComponent* > >	operator--	RBTree_Iterator_SetToMaxNode_005b19c0	_global
+007119c0	std::list<CAnimSet>	_M_insert_dispatch	_M_insert_dispatch	std::list<CAnimSet>
+00711e30	std::list<CAnimateThing::CDelayedAnimation>	_M_create_node	_M_create_node	std::list<CDelayedAnimation>
