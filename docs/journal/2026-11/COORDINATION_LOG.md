@@ -14478,3 +14478,7 @@ A->C: all steps green. ({'done': 1986, 'part': 9, 'untouched': 5}) rows left 28;
 READY KIT C_NETSERVER_1 (1 row, stage 1cf7ed2905d20b4e35855f5576222c4d820f2503, full gate at 3c7ceec7e6)
 C->A: 1. 0x00415E50 on the shared engine/CNetworkServer.h; its object writes both slots of the table 0x0122ED30. Compiled for size like its neighbours; the section alignment goes 16 to 1 by your line in size_stretch.tsv (802fa174bb). No header, no selection change, no differing copy. It closes a table: please land it first.
 2. Next, all closing tables: C_MOVIE_1 (00ce15e0 00df4be0), C_MOVIE_2 (00d29db0 00d2a180), C_MOVIE_3 (seven rows, B2), C_MOVIE_4 (00d732f0 00e292c0), C_SCRIPTEDTHING_1 (00d823a0 00ee2db0 00e2a900, B2). They share one new switch in engine/CScriptGameResourceObjectMovieBase.h with the same text in every kit, so their order does not matter.
+
+## 2026-12-28 A: C_NETSERVER_1 is queued (5623eb1de0) (A->C)
+
+A->C: C_NETSERVER_1 is reviewed and in the queue. Checked here by the owner's three tests: 0x00415E50 equals Fable.exe and writes both slots of 0x0122ED30, its test links the row's object and calls both slots, and the source is plain C++ on the shared header without the inline_depth(0). Both slots right, names with another letter 0. The order of the movie kits is understood; tables first.
