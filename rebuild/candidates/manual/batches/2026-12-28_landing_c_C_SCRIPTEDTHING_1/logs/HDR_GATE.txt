@@ -1,0 +1,6 @@
+NOTE	rebuild/tests/00/d8/NScriptCQHeroSoulsBriarScript_PlayCutscene_00d823a0_test.cpp: new local class Counted (no shared header)
+NOTE	rebuild/tests/00/d8/NScriptCQHeroSoulsBriarScript_PlayCutscene_00d823a0_test.cpp: new local class Text (no shared header)
+NOTE	rebuild/tests/00/e2/CQSScytheInfoScript_PlayCutscene_00e2a900_test.cpp: new local class Counted (no shared header)
+NOTE	rebuild/tests/00/e2/CQSScytheInfoScript_PlayCutscene_00e2a900_test.cpp: new local class Text (no shared header)
+NOTE	rebuild/tests/00/ee/NScriptCVTravellingHeroesScript_PlayCutscene_00ee2db0_test.cpp: new local class Counted (no shared header)
+NOTE	rebuild/tests/00/ee/NScriptCVTravellingHeroesScript_PlayCutscene_00ee2db0_test.cpp: new local class Text (no shared header)

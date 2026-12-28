@@ -1,0 +1,15 @@
+addr       parity           behav  name
+00d823a0   RELOCATION_MATCH PASS   PlayCutscene
+
+WINS: 1
+  00d823a0 RELOCATION_MATCH NScript::CQ_HeroSoulsBriarScript::?PlayCutscene@CQ_HeroSoulsBriarScript@NScript@@QAEXVCCharString@@@Z
+addr       parity           behav  name
+00e2a900   RELOCATION_MATCH PASS   PlayCutscene
+
+WINS: 1
+  00e2a900 RELOCATION_MATCH NScript::CQS_ScytheInfoScript::?PlayCutscene@CQS_ScytheInfoScript@NScript@@QAEXVCCharString@@_N@Z
+addr       parity           behav  name
+00ee2db0   RELOCATION_MATCH PASS   PlayCutscene
+
+WINS: 1
+  00ee2db0 RELOCATION_MATCH NScript::CV_TravellingHeroesScript::?PlayCutscene@CV_TravellingHeroesScript@NScript@@QAEXVCCharString@@@Z
