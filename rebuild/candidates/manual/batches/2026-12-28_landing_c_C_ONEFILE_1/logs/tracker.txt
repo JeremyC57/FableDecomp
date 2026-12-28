@@ -1,0 +1,6 @@
+moves 3 expected 3
+
+MOVE	005356a0	split_unknown	->	agree_descriptive	1	?clear@?$_List_base@V?$CCountedPointer@VCAction@NUISystem@@@@V?$allocator@V?$CCountedPointer@VCAction@NUISystem@@@@@std@@@std@@QAEXXZ
+MOVE	005359a0	agree_std	->	agree_pdb	1	??_G?$list@V?$CCountedPointer@VCAction@NUISystem@@@@V?$allocator@V?$CCountedPointer@VCAction@NUISystem@@@@@std@@@std@@QAEPAXI@Z
+MOVE	006ed8c0	agree_unverified	->	agree_pdb	1	?DeregisterAttackedCombatant@CCombatManager@@AAEXAAVCThingCreatureBase@@@Z
+addresses that gain a spelling outside EXPECTED_MOVES: 0

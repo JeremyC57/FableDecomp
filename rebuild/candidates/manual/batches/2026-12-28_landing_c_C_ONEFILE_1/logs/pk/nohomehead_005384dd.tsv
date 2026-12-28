@@ -1,0 +1,16 @@
+??0?$CCountedPointer@VCAction@NUISystem@@@@QAE@ABV0@@Z
+??0?$_List_iterator@V?$CCountedPointer@VCAction@NUISystem@@@@U?$_Nonconst_traits@V?$CCountedPointer@VCAction@NUISystem@@@@@std@@@std@@QAE@PAU_List_node_base@1@@Z
+??0?$_STLP_alloc_proxy@PAU?$_List_node@V?$CCountedPointer@VCAction@NUISystem@@@@@std@@U12@V?$allocator@U?$_List_node@V?$CCountedPointer@VCAction@NUISystem@@@@@std@@@2@@std@@QAE@ABV?$allocator@U?$_List_node@V?$CCountedPointer@VCAction@NUISystem@@@@@std@@@1@PAU?$_List_node@V?$CCountedPointer@VCAction@NUISystem@@@@@1@@Z
+??0?$allocator@U?$_List_node@V?$CCountedPointer@VCAction@NUISystem@@@@@std@@@std@@QAE@ABV01@@Z
+??0?$allocator@U?$_List_node@V?$CCountedPointer@VCAction@NUISystem@@@@@std@@@std@@QAE@XZ
+??0?$allocator@V?$CCountedPointer@VCAction@NUISystem@@@@@std@@QAE@XZ
+??0?$list@V?$CCountedPointer@VCAction@NUISystem@@@@V?$allocator@V?$CCountedPointer@VCAction@NUISystem@@@@@std@@@std@@QAE@ABV?$allocator@V?$CCountedPointer@VCAction@NUISystem@@@@@1@@Z
+??1?$_STLP_alloc_proxy@PAU?$_List_node@V?$CCountedPointer@VCAction@NUISystem@@@@@std@@U12@V?$allocator@U?$_List_node@V?$CCountedPointer@VCAction@NUISystem@@@@@std@@@2@@std@@QAE@XZ
+??1?$allocator@U?$_List_node@V?$CCountedPointer@VCAction@NUISystem@@@@@std@@@std@@QAE@XZ
+??1?$allocator@V?$CCountedPointer@VCAction@NUISystem@@@@@std@@QAE@XZ
+??_G?$CCountedPointer@VCAction@NUISystem@@@@QAEPAXI@Z
+?_M_create_node@?$list@V?$CCountedPointer@VCAction@NUISystem@@@@V?$allocator@V?$CCountedPointer@VCAction@NUISystem@@@@@std@@@std@@IAEPAU?$_List_node@V?$CCountedPointer@VCAction@NUISystem@@@@@2@ABV?$CCountedPointer@VCAction@NUISystem@@@@@Z
+?allocate@?$allocator@U?$_List_node@V?$CCountedPointer@VCAction@NUISystem@@@@@std@@@std@@QAEPAU?$_List_node@V?$CCountedPointer@VCAction@NUISystem@@@@@2@IPBX@Z
+?deallocate@?$allocator@U?$_List_node@V?$CCountedPointer@VCAction@NUISystem@@@@@std@@@std@@QAEXPAU?$_List_node@V?$CCountedPointer@VCAction@NUISystem@@@@@2@I@Z
+?end@?$list@V?$CCountedPointer@VCAction@NUISystem@@@@V?$allocator@V?$CCountedPointer@VCAction@NUISystem@@@@@std@@@std@@QAE?AU?$_List_iterator@V?$CCountedPointer@VCAction@NUISystem@@@@U?$_Nonconst_traits@V?$CCountedPointer@VCAction@NUISystem@@@@@std@@@2@XZ
+?insert@?$list@V?$CCountedPointer@VCAction@NUISystem@@@@V?$allocator@V?$CCountedPointer@VCAction@NUISystem@@@@@std@@@std@@QAE?AU?$_List_iterator@V?$CCountedPointer@VCAction@NUISystem@@@@U?$_Nonconst_traits@V?$CCountedPointer@VCAction@NUISystem@@@@@std@@@2@U32@ABV?$CCountedPointer@VCAction@NUISystem@@@@@Z

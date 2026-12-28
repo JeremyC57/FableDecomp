@@ -1,0 +1,5 @@
+# leaf ?clear@?$_List_base@V?$CCountedPointer@VCAction@NUISystem@@@@V?$allocator@V?$CCountedPointer@VCAction@NUISystem@@@@@std@@@std@@QAEXXZ  source_a=yes  
+EQ	EQ	00429160	a2,b	pickany	44	44	n	n	?ReleaseData@?$CCountedPointer@VCAction@NUISystem@@@@QAEXXZ
+EQ	EQ	00429b72	b	pickany	5	5	n	n	??1?$CCountedPointer@VCAction@NUISystem@@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	73	-	n	n	??_G?$CCountedPointer@VCAction@NUISystem@@@@QAEPAXI@Z
+NOADDR	NOADDR	-	-	pickany	18	-	n	n	?deallocate@?$allocator@U?$_List_node@V?$CCountedPointer@VCAction@NUISystem@@@@@std@@@std@@QAEXPAU?$_List_node@V?$CCountedPointer@VCAction@NUISystem@@@@@2@I@Z

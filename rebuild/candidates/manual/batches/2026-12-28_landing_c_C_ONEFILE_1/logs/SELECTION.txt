@@ -1,0 +1,2 @@
+SELECTION_CHANGE 005356a0 NODUPLICATES -> ANY NOT STATED (template) ?clear@?$_List_base@V?$CCountedPointer@VCAction@NUISystem@@@@V?$allocator@V?$CCountedPointer@VCAction@NUISystem@@@@@std@@@std@@QAEXXZ
+SELECTION_CHANGE summary: 13 rows measured, 12 unchanged, 1 changed, 0 not measured

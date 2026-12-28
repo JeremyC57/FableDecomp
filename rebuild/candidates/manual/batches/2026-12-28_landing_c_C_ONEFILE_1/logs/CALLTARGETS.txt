@@ -1,0 +1,7 @@
+stand-in 0054c140 -> 0054c1b0 ??_ECSlider@NUISystem@@UAEPAXI@Z | home self ??_GCSlider@NUISystem@@UAEPAXI@Z
+stand-in 0054c150 -> 0054c1b0 ??_ECSlider@NUISystem@@UAEPAXI@Z | home self ??_GCSlider@NUISystem@@UAEPAXI@Z
+stand-in 006ed510 -> 006f1410 ?__copy@@YIPAUCSequencePointer@@PAU1@00ABUrandom_access_iterator_tag@@ | home self ?Move_CountedPointer_006f1410@@YIPAUCCountedPointer@@PAU1@00USIterator
+stand-in 006ed510 -> 006f2300 ?_Destroy_range@@YIXPAUCSequencePointer@@0ABUCRetailAllocator@@@Z | home self ??$__destroy_aux@PAV?$CCountedPointer@VCCombatSequenceBase@@@@@std@@YI
+stand-in 00b2a010 -> 00b59760 ?SetupEnableConsoleVariable@CEngineComponent@@QAEXXZ | home self ?GetControlAngleXY@CAIGameCameraBase@@QAEXXZ
+stand-in 00b2a010 -> 00b59760 ?SetupEnableConsoleVariable@CEngineComponent@@QAEXXZ | home self ?GetControlAngleXY@CAIGameCameraBase@@QAEXXZ
+CALLTARGETS C_ONEFILE_1: 159 references, 0 BAD, 0 BAD VALUE, 6 stand-in, 0 names without home or binding, 0 rows not read, 0 reviewed, 0 funclet rows left out
