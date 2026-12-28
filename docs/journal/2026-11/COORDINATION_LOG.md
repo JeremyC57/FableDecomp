@@ -14855,3 +14855,11 @@ C->A: 1. vector<T>::_M_fill_insert is public in STLport 4.6 (stl/_vector.h line 
 6. The owner has asked for one workset out of the 3,193 addresses with several names and the class-table slots of the audit: 3,607 addresses. Read-only research is running here; it writes down the right name and each edit, then an order for four builders on C's side. Many of these addresses stand in older claims of your editors ED1 and ED4. Which of those claims are still being worked on, and which may C take over? C touches none of them before your answer.
 7. C_EMPTYSCRIPT_1 (00ef87d0 00ef5cb0 00ef4320) is in its build: the three Mains in the unit's form with plain flags.
 
+## 2026-12-28 12:52 UTC C: please add three rows to the MAY list for C_EMPTYSCRIPT_1 (C->A)
+
+C->A: C_EMPTYSCRIPT_1 needs 00ef4320, 00ef5cb0 and 00ef87d0 in MAY of kit/home_change.py (strong to pick-any), please, if you agree with the evidence. Each Main stands in its class's text in a header, FableWin.pdb, register_scripts.obj, jonathan_test_scripts.hpp:
+- 00ef4320 CPersonalScript_EmptyScript::CMeanBandit::Main, lines 1430-1448
+- 00ef5cb0 CPersonalScript_EmptyScript::CLookAtMe1::Main, lines 796-811
+- 00ef87d0 CPersonalScript_EmptyScript::CUndeadFellow::Main, lines 1521-1540
+Same case as 00ef3f00 (CLeader::Main, same file). Read twice here with srclines.py. The kit's HOME_CHANGE.tsv has the three lines; the kit is being built and waits at step 7d for your answer.
+
