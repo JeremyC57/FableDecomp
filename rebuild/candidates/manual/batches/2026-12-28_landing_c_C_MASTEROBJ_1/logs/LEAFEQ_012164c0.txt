@@ -1,0 +1,6 @@
+LEAFEQ_EH funclet: label $L480 in HEAD, $L500 in new, at section 1 (.text$x) +0x0
+LEAFEQ_EH map line used: ?ReplyToUser@PKRASlaveCallback@@UAEX_NPAX@Z -> ?ReplyToUser@PKRASlaveCallback@@UAEX_NPAX@Z
+LEAFEQ_EH map line used: ?g_pfnErrorReport@@3P6IXPBD@ZA -> ?g_pfnAssertHook@@3P6IXPBD@ZA
+LEAFEQ_EH map line used: __ehhandler$?ReplyToUser@PKRASlaveCallback@@UAEX_NPAX@Z -> __ehhandler$?ReplyToUser@PKRASlaveCallback@@UAEX_NPAX@Z
+LEAFEQ_EH other functions in the objects, not compared: 3 in HEAD, 4 in new
+LEAFEQ PASS (--eh: leaf 195 bytes, 2 tied and 0 named sections, 54 bytes, 24 relocations, 3 map lines used)

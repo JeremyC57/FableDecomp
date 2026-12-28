@@ -1,0 +1,6 @@
+# leaf ?Finalize@CMasterObject_00c4cd80@@QAE_NXZ  source_a=yes  
+EQ	EQ	00c08880	b	pickany	11	11	n	n	??0CString@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	30	-	n	n	??_GCMasterObject_00c4cd80@@QAEPAXI@Z
+NOADDR	NOADDR	-	-	static	8	-	n	n	$L400
+NOADDR	NOADDR	-	-	static	8	-	n	n	$L401
+NOADDR	NOADDR	-	-	static	10	-	y	y	__ehhandler$?Finalize@CMasterObject_00c4cd80@@QAE_NXZ

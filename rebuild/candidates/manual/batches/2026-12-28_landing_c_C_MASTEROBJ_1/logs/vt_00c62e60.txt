@@ -1,0 +1,3 @@
+00c62e60.obj ??_7PKRASlaveCallback@@6B@ retail 012b93dc slots 1 OK notes 0
+  BOUND 012b93dc from the landed bindings; stored by the instruction at 00c62f52
+GATE2 OK

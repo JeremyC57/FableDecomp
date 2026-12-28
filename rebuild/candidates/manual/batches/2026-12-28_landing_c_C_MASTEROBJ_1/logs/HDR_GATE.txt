@@ -1,0 +1,3 @@
+NOTE	rebuild/tests/00/c4/PKCBufferedReader_Refill_00c4a3b0_test.cpp: new local class Reader (no shared header)
+NOTE	rebuild/tests/00/c4/PKRACMasterObject_CMasterObjectLoadScriptInfo00c4c8b0_00c4c8b0_test.cpp: new local class Reader (no shared header)
+NOTE	rebuild/tests/00/c4/CMasterObject00c4c8b0_LoadSlave_00c4cab0_test.cpp: new local class Reader (no shared header)

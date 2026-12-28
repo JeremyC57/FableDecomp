@@ -1,110 +1,82 @@
-// Behaviour test for PKCBufferedReader::Refill (0x00C4A3B0): the window moves so the current block sits m_lookBehind blocks in
-// (backwards: idle slots in front of the first one are claimed; forwards: blocks behind are dropped), every idle slot after the
-// window is claimed up to the file's last block, and one remote read is issued per run of consecutive claimed slots (a run
-// is cut at slot 0 and at an unclaimed slot); each slot of a run records the run's first slot, whose address is the cookie.
-#include <cstdio>
-#include <cstring>
-#include <cstdlib>
-struct ReadCall { unsigned long offset, size, destOffset, cookieSlot; };
-static ReadCall g_reads[16];
-static int g_readCount = 0, g_traces = 0;
-struct CReader {
-    unsigned char* m_slotOwners; unsigned long m_blockSize, m_lookBehind, m_slotCount; unsigned char* m_pBufferMemory;
-    unsigned long m_size, m_firstBlock, m_firstSlot, m_blockCount, m_position, m_readsIssued;
-    unsigned long GetAvailableReadSize(unsigned long offset, unsigned long bytes)
-    {
-        return offset + bytes > m_size ? m_size - offset : bytes;
-    }
-    bool ReadRemote(unsigned long offset, unsigned long size, unsigned char* dest, unsigned char* cookie)
-    {
-        ReadCall c; c.offset = offset; c.size = size; c.destOffset = (unsigned long)(dest - m_pBufferMemory);
-        c.cookieSlot = (unsigned long)(cookie - m_slotOwners); g_reads[g_readCount++] = c;
-        return true;
-    }
-    void Flush(unsigned char* run, unsigned long offset, unsigned long& bytes)
-    {
-        unsigned char* dest = m_pBufferMemory + (run - m_slotOwners) * m_blockSize;
-        bytes = GetAvailableReadSize(offset, bytes);
-        if (!ReadRemote(offset, bytes, dest, run)) ++g_traces;
-        ++m_readsIssued;
-    }
-    void Refill()
-    {
-        long current = (long)(m_position / m_blockSize);
-        long move = current - (long)m_lookBehind;
-        if (labs(move) > (long)m_slotCount) ++g_traces;
-        if (move < 0) {
-            if (move < -(long)m_firstBlock) move = -(long)m_firstBlock;
-            for (; move != 0; ++move) {
-                unsigned long slot = (m_slotCount + m_firstSlot - 1) % m_slotCount;
-                if (m_slotOwners[slot] != 0xFF) break;
-                m_slotOwners[slot] = 0xFE; m_firstSlot = slot; ++m_blockCount; m_position += m_blockSize;
-                if (m_firstBlock == 0) ++g_traces;
-                --m_firstBlock;
-            }
-        } else if (move > 0) {
-            unsigned long count = m_blockCount - move;
-            if (m_blockCount > count) m_blockCount = count;
-            m_firstSlot = (m_firstSlot + move) % m_slotCount;
-            if (m_position < m_blockSize * move) ++g_traces;
-            m_position -= m_blockSize * move; m_firstBlock += move;
-        }
-        unsigned long claim = m_slotCount - m_blockCount;
-        unsigned long fileBlocks = (m_size + m_blockSize - 1) / m_blockSize;
-        unsigned long remaining = fileBlocks - (m_firstBlock + m_blockCount);
-        if (claim > remaining) claim = remaining;
-        for (; claim != 0; --claim) {
-            unsigned long slot = (m_firstSlot + m_blockCount) % m_slotCount;
-            if (m_slotOwners[slot] != 0xFF) break;
-            if (m_firstBlock + m_blockCount >= fileBlocks) ++g_traces;
-            m_slotOwners[slot] = 0xFE; ++m_blockCount;
-        }
-        unsigned char* run = 0; unsigned long offset = 0, bytes = 0;
-        for (unsigned long i = 0; i < m_blockCount; ++i) {
-            unsigned long slot = (m_firstSlot + i) % m_slotCount;
-            if (m_slotOwners[slot] == 0xFE) {
-                if (run) {
-                    if (slot != 0) { bytes += m_blockSize; m_slotOwners[slot] = *run; continue; }
-                    Flush(run, offset, bytes);
-                }
-                run = m_slotOwners + slot; *run = (unsigned char)slot;
-                offset = (m_firstBlock + i) * m_blockSize; bytes = m_blockSize;
-            } else if (run) {
-                Flush(run, offset, bytes); run = 0;
-            }
-        }
-        if (run) Flush(run, offset, bytes);
-    }
-};
-static bool Read(int i, unsigned long offset, unsigned long size, unsigned long dest, unsigned long cookie)
+// Behaviour test for 0x00C4A3B0: PKCBufferedReader::Refill()
+// It links the row's own object. Expected from the code of Fable.exe: the window moves until the current block has m_lookBehind blocks before it (backwards idle slots are claimed in front,
+// forwards blocks are dropped behind); every idle slot after the window is claimed up to the last block of the file; each run of claimed slots, cut at slot 0, is asked for with one
+// remote read, whose context is the address of the run's first slot. Faults are reported with their line, the work goes on after each.
+#include <stdio.h>
+#include <string.h>
+#include <stdlib.h>
+static int g_fails; static char g_log[4096], g_want[4096];
+#define CHECK(c) do { if (!(c)) { ++g_fails; if (g_fails < 20) printf("line %d: %s\n", __LINE__, #c); } } while (0)
+struct Reader { void* Table; unsigned char* Owners; unsigned long BlockSize, Word0c, LookBehind, SlotCount; void* Source; unsigned char* Memory; unsigned long Size, FirstBlock, FirstSlot, BlockCount, Position; unsigned char Rest[0x34]; unsigned long ReadsIssued; unsigned long Last; };
+static Reader g_reader; static unsigned char g_owners[8], g_memory[8 * 16]; static char g_source[4]; static unsigned int g_answers; static int g_reads, g_texts; static char g_text[256]; static bool g_hooked;
+static long Rest(unsigned long position, long size) { return position + size > g_reader.Size ? (long)(g_reader.Size - position) : size; }
+static void Put(char* to, const char* form, long a, long b = 0, long c = 0, long d = 0) { sprintf(to + strlen(to), form, a, b, c, d); }
+extern "C" long __fastcall Available(void* p, void*, unsigned long position, long size) { CHECK(p == &g_reader); return Rest(position, size); }
+extern "C" int __fastcall Read(void* p, void*, unsigned long offset, unsigned long size, unsigned char* to, unsigned char* context, void* callback)
 {
-    return g_reads[i].offset == offset && g_reads[i].size == size && g_reads[i].destOffset == dest && g_reads[i].cookieSlot == cookie;
+    CHECK(p == g_source && callback == &g_reader); Put(g_log, "read %ld+%ld to %ld slot %ld ", offset, size, (long)(to - g_memory), (long)(context - g_owners)); return 0x100 | ((g_answers >> (g_reads++ % 8)) & 1);
 }
+extern "C" char g_nil[] = ""; extern "C" char* g_pNil = g_nil;
+extern "C" char** __fastcall AddText(char** s, const char* text) { if (*s == g_nil) { *s = g_text; g_text[0] = 0; ++g_texts; } strcat(g_text, text); return s; }
+extern "C" char** __fastcall AddNumber(char** s, long n) { CHECK(*s == g_text); Put(g_text, "%ld", n); return s; }
+extern "C" void __fastcall DropText(char** s) { CHECK(*s == g_text); --g_texts; }
+static void __fastcall Hook(const char* text) { CHECK(text == g_text && !strncmp(text, ".\\PKCBufferedReader.cpp(", 24) && text[strlen(text) - 1] == '\n'); Put(g_log, "hook %ld ", atoi(text + 24)); }
+extern "C" void (__fastcall* g_hook)(const char*) = 0;
+extern "C" void* __fastcall Break(void* p) { CHECK(g_texts == 0); Put(g_log, "stop %ld ", atoi(g_text + 24)); return p; }
+#pragma comment(linker, "/alternatename:?ReadRemote@CAudioFile@@QAE_NKKPAXKPAUIUserCallback@@@Z=@Read@28")
+#pragma comment(linker, "/alternatename:?GetAvailableReadSize@PKCBufferedReader@@QAEJKJ@Z=@Available@16")
+#pragma comment(linker, "/alternatename:??6CString@@QAIAAV0@PBD@Z=@AddText@8")
+#pragma comment(linker, "/alternatename:??6CString@@QAIAAV0@J@Z=@AddNumber@8")
+#pragma comment(linker, "/alternatename:??1CString@@QAE@XZ=@DropText@4")
+#pragma comment(linker, "/alternatename:??0CDebugBreak@@QAE@XZ=@Break@4")
+#pragma comment(linker, "/alternatename:?g_pfnAssertHook@@3P6IXPBD@ZA=_g_hook")
+#pragma comment(linker, "/alternatename:?_afxPchNil@@3PADA=_g_pNil")
+extern "C" void __fastcall Function(void* reader);
+#pragma comment(linker, "/alternatename:@Function@4=?Refill@PKCBufferedReader@@QAEXXZ")
+// the expectation: the same work on a copy
+static int g_asked; static Reader m; static unsigned char o[8];
+static void Fault(long line) { if (g_hooked) Put(g_want, "hook %ld ", line); Put(g_want, "stop %ld ", line); }
+static void Ask(long run, unsigned long offset, unsigned long bytes, long line)
+{
+    bytes = Rest(offset, bytes); Put(g_want, "read %ld+%ld to %ld slot %ld ", offset, bytes, run * m.BlockSize, run); ++m.ReadsIssued; if (!((g_answers >> (g_asked++ % 8)) & 1)) Fault(line);
+}
+static void Expect()
+{
+    long move = (long)(m.Position / m.BlockSize) - (long)m.LookBehind; unsigned long i, slot; if (labs(move) > (long)m.SlotCount) Fault(121);
+    if (move < 0) {
+        if (move < -(long)m.FirstBlock) move = -(long)m.FirstBlock;
+        for (; move; ++move) { slot = (m.SlotCount + m.FirstSlot - 1) % m.SlotCount; if (o[slot] != 0xFF) break; o[slot] = 0xFE; m.FirstSlot = slot; ++m.BlockCount; m.Position += m.BlockSize; if (!m.FirstBlock) Fault(145); --m.FirstBlock; }
+    } else if (move > 0) {
+        unsigned long left = m.BlockCount - move; if (m.BlockCount > left) m.BlockCount = left; m.FirstSlot = (m.FirstSlot + move) % m.SlotCount; if (m.Position < m.BlockSize * move) Fault(170); m.Position -= m.BlockSize * move; m.FirstBlock += move;
+    }
+    unsigned long claim = m.SlotCount - m.BlockCount, blocks = (m.Size + m.BlockSize - 1) / m.BlockSize, after = blocks - (m.FirstBlock + m.BlockCount); if (claim > after) claim = after;
+    for (; claim; --claim) { slot = (m.FirstSlot + m.BlockCount) % m.SlotCount; if (o[slot] != 0xFF) break; if (m.FirstBlock + m.BlockCount >= blocks) Fault(196); o[slot] = 0xFE; ++m.BlockCount; }
+    long run = -1; unsigned long offset = 0, bytes = 0;
+    for (i = 0; i < m.BlockCount; ++i) {
+        slot = (m.FirstSlot + i) % m.SlotCount;
+        if (o[slot] == 0xFE) { if (run >= 0) { if (slot) { bytes += m.BlockSize; o[slot] = o[run]; continue; } Ask(run, offset, bytes, 229); } run = slot; o[slot] = (unsigned char)slot; offset = (m.FirstBlock + i) * m.BlockSize; bytes = m.BlockSize; }
+        else if (run >= 0) { Ask(run, offset, bytes, 256); run = -1; }
+    }
+    if (run >= 0) Ask(run, offset, bytes, 271);
+}
+#define NEXT(n) ((seed = seed * 1103515245 + 12345), (seed >> 16) % (n))
 int main()
 {
-    unsigned char owners[4]; unsigned char memory[40];
-    std::memset(owners, 0xFF, sizeof owners);
-    // 100-byte file in 10-byte blocks, 4 slots, no look-behind: the empty window claims all four slots in one read
-    CReader r = { owners, 10, 0, 4, memory, 100, 0, 0, 0, 0, 0 };
-    r.Refill();
-    bool ok = g_readCount == 1 && Read(0, 0, 40, 0, 0) && r.m_blockCount == 4 && owners[3] == 0 && r.m_readsIssued == 1;
-    // the reads complete; move forward two blocks: slots 0 and 1 are re-used for blocks 4 and 5 in one read
-    std::memset(owners, 0xFF, sizeof owners); r.m_position = 25; r.Refill();
-    ok = ok && r.m_firstBlock == 2 && r.m_firstSlot == 2 && r.m_position == 5 && r.m_blockCount == 4 && g_readCount == 2
-            && Read(1, 40, 20, 0, 0) && owners[1] == 0 && owners[2] == 0xFF;
-    // a run that would wrap is cut at slot 0
-    std::memset(owners, 0xFF, sizeof owners); g_readCount = 0;
-    CReader w = { owners, 10, 0, 4, memory, 100, 0, 3, 0, 0, 0 };
-    w.Refill();
-    ok = ok && g_readCount == 2 && Read(0, 0, 10, 30, 3) && Read(1, 10, 30, 0, 0) && owners[3] == 3 && owners[2] == 0;
-    // backwards with one block of look-behind: slot 0 is pulled in front (block 2), slot 3 claimed at the end (block 5);
-    // the last block is cut short by the end of the file
-    std::memset(owners, 0xFF, sizeof owners); g_readCount = 0;
-    CReader b = { owners, 10, 1, 4, memory, 55, 3, 1, 2, 0, 0 };
-    b.Refill();
-    ok = ok && b.m_firstBlock == 2 && b.m_firstSlot == 0 && b.m_position == 10 && b.m_blockCount == 4 && g_readCount == 2
-            && Read(0, 20, 10, 0, 0) && Read(1, 50, 5, 30, 3) && g_traces == 0;
-    if (!ok) { std::printf("00c4a3b0_TEST FAIL\n"); return 1; }
-    std::printf("00c4a3b0_TEST PASS\n");
-    return 0;
+    unsigned int seed = 1; int i, seen[7] = { 0 }; static const long number[7] = { 121, 145, 170, 196, 229, 256, 271 };
+    for (int turn = 0; turn < 60000; ++turn) {
+        memset(&g_reader, 0xAB, sizeof g_reader); g_reader.Owners = g_owners; g_reader.Source = g_source; g_reader.Memory = g_memory; g_reader.ReadsIssued = turn;
+        g_reader.BlockSize = 1 + NEXT(16); g_reader.SlotCount = 1 + NEXT(8); g_reader.LookBehind = NEXT(4); g_reader.Size = NEXT(300); g_reader.FirstBlock = NEXT(6); g_reader.FirstSlot = NEXT(g_reader.SlotCount);
+        // the number of blocks behind the window never exceeds what the window holds: past that the count would wrap
+        g_reader.Position = NEXT(80); long move = (long)(g_reader.Position / g_reader.BlockSize) - (long)g_reader.LookBehind; g_reader.BlockCount = NEXT(g_reader.SlotCount + 1); if (move > (long)g_reader.BlockCount) g_reader.Position = 0;
+        g_hooked = NEXT(2) != 0; g_hook = g_hooked ? Hook : 0; g_answers = NEXT(4) ? 0xFF : NEXT(256);
+        int busy = NEXT(4); for (i = 0; i < 8; ++i) g_owners[i] = (int)NEXT(4) < busy ? (unsigned char)NEXT(8) : 0xFF;
+        m = g_reader; memcpy(o, g_owners, 8); g_log[0] = g_want[0] = 0; g_reads = g_asked = g_texts = 0; Expect(); Function(&g_reader);
+        if (strcmp(g_log, g_want)) { if (++g_fails < 6) printf("turn %d: ran      %s\n   expected %s\n", turn, g_log, g_want); }
+        CHECK(!memcmp(&m, &g_reader, sizeof m) && !memcmp(o, g_owners, 8)); CHECK(g_texts == 0);
+        for (i = 0; i < 7; ++i) { char b[16]; sprintf(b, "stop %ld ", number[i]); if (strstr(g_want, b)) ++seen[i]; }
+    }
+    printf("faults seen"); for (i = 0; i < 7; ++i) printf(" %ld: %d", number[i], seen[i]); printf("\n");
+    CHECK(seen[4] && seen[5] && seen[6]);
+    printf(g_fails ? "00c4a3b0_TEST FAIL\n" : "00c4a3b0_TEST PASS\n");
+    return g_fails ? 1 : 0;
 }

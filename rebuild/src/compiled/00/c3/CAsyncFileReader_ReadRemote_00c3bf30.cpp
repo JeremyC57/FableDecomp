@@ -1,5 +1,5 @@
-// CAsyncFileReader::ReadRemote(unsigned long offset, unsigned long size, void* dest, unsigned long flags, IUserCallback* callback) -- libpk PKCFile.cpp remote read: a block-aligned request goes straight to the reader's block read (slot 1); otherwise a master object is created for the callback and the request is split into block runs -- an unaligned buffer as one padded script-info load, else a loop of slave loads with a padded head / short tail as script-info loads -- and the master is finalised
-// Leaf: ?ReadRemote@CAsyncFileReader@@QAE_NKKPAXKPAUIUserCallback@@@Z
+// CAudioFile::ReadRemote(unsigned long offset, unsigned long size, void* dest, unsigned long context, IUserCallback* callback) -- libpk PKCFile.cpp remote read: a block-aligned request goes straight to the reader's block read (slot 1); otherwise a master object is created for the callback and the request is split into block runs -- an unaligned buffer as one padded script-info load, else a loop of slave loads with a padded head / short tail as script-info loads -- and the master is finalised
+// Leaf: ?ReadRemote@CAudioFile@@QAE_NKKPAXKPAUIUserCallback@@@Z
 // Flags: /EHsc
 // Retail: Fable.exe (TLC, VC7.1) @ 0x00C3BF30, 1063 bytes, thiscall `ret 14h`, EH-framed (the CRACBuffer, state 0; the
 //   three trace lines, states 1-3). Callers 0x00C32038, 0x00C320C8 (the landed CRemoteLoader::LoadDataFromRemote binds
@@ -11,24 +11,12 @@
 //   0x00C4C080, dtor 0x00C4BF90, IsAligned 0x00C4C030 / IsRangeAligned 0x00C4C050 / IsAligned(bytes) 0x00C4BFA0,
 //   CheckAlignmentOffset 0x00C4C1D0, GetSize 0x00C4C020, GetPointer 0x00C4C000, GetHeadPadding 0x00C4C010, GetBlockCount
 //   0x00C4C2D0, GetFirstBlock 0x00C4C2C0, GetAlignedSize 0x00C4BFF0, GetAlignment 0x00C4BFC0; the master-object factory
-//   0x00C4CC90 (`__fastcall`: callback ecx, flags edx) and its LoadScriptInfo 0x00C4C8B0, LoadSlave 0x00C4CAB0, Finalize
+//   PKRACMasterObject::Create 0x00C4CC90 (`__fastcall`: callback ecx, context edx) and ReadPart 0x00C4C8B0, ReadBlocks 0x00C4CAB0, Finalise
 //   0x00C4CD80; the trace string 0x00C0DEC0 / 0x00C0DF00 / 0x00C0DF10 / ~CString 0x00C0BA40, CDebugBreak 0x00C16750.
-extern char* _afxPchNil;                                          // 0x0139C900
-typedef void (__fastcall* PFNASSERTHOOK)(const char* message);
-extern PFNASSERTHOOK g_pfnAssertHook;                           // 0x0143BB2C
-
-class CString {                                                 // libpk's MFC-style string (one word)
-public:
-    CString() : m_pchData(_afxPchNil) { }
-    ~CString();                                                 // 0x00C0BA40
-    CString& __fastcall operator<<(const char* text);           // 0x00C0DEC0
-    CString& __fastcall operator<<(long value);                 // 0x00C0DF00
-    CString& __fastcall operator<<(unsigned long value);        // 0x00C0DF10
-    char* m_pchData;
-};
-struct CDebugBreak {
-    CDebugBreak();                                              // 0x00C16750
-};
+#define FABLE_RETAIL_CSTRING_BUILDERS
+#define FABLE_RETAIL_CSTRING_ALLOCCOPY
+#define FABLE_RETAIL_CSTRING_DEFAULT_CTOR
+#include "engine/CString.h"
 
 class CRACBuffer {                                              // PKRACBuffer.cpp: a byte range seen as device blocks (0x18 bytes)
 public:
@@ -53,31 +41,18 @@ public:
     unsigned long  m_tailPadding;                               // +0x14
 };
 
-struct IUserCallback;
-struct CAsyncFileReader;
-class CMasterObject_00c4c8b0 {                                  // PKRACMasterObject.cpp
-public:
-    void LoadScriptInfo(CAsyncFileReader* reader, unsigned long block, unsigned long blocks, unsigned long padding, unsigned char* dest, unsigned long size);   // 0x00C4C8B0
-    void LoadSlave(CAsyncFileReader* reader, unsigned long block, unsigned long blocks, unsigned char* dest);   // 0x00C4CAB0
-    bool Finalize();                                            // 0x00C4CD80
-};
-CMasterObject_00c4c8b0* __fastcall CreateConsoleVariable_00c4cc90(IUserCallback* callback, unsigned long flags);   // 0x00C4CC90
+#define FABLE_RETAIL_CAUDIOFILE_READREMOTE
+#include "libpk/CAudioFile.h"
+#include "libpk/PKRACMasterObject.h"
 
-struct CAsyncFileReader {
-    virtual void v00();
-    virtual bool ReadBlocks(unsigned long block, unsigned long blocks, unsigned long size, void* dest, unsigned long flags, IUserCallback* callback);   // slot 1
-    virtual unsigned long GetBlockSize();                       // slot 2
-    bool ReadRemote(unsigned long offset, unsigned long size, void* dest, unsigned long flags, IUserCallback* callback);
-};
-
-bool CAsyncFileReader::ReadRemote(unsigned long offset, unsigned long size, void* dest, unsigned long flags, IUserCallback* callback)
+bool CAudioFile::ReadRemote(unsigned long offset, unsigned long size, void* dest, unsigned long context, IUserCallback* callback)
 {
     if (size == 0)
         return false;
-    CRACBuffer buffer((unsigned char*)dest, size, offset, GetBlockSize());
+    CRACBuffer buffer((unsigned char*)dest, size, offset, GetUnitSize());
     if (buffer.IsAligned() && buffer.IsRangeAligned())
-        return ReadBlocks(buffer.CheckAlignmentOffset(offset), buffer.CheckAlignmentOffset(size), size, dest, flags, callback);
-    CMasterObject_00c4c8b0* master = CreateConsoleVariable_00c4cc90(callback, flags);
+        return Read(buffer.CheckAlignmentOffset(offset), buffer.CheckAlignmentOffset(size), (void*)size, dest, (void*)context, callback);
+    PKRACMasterObject* master = PKRACMasterObject::Create(callback, context);
     if (!master) {
         {
             CString line;
@@ -88,7 +63,7 @@ bool CAsyncFileReader::ReadRemote(unsigned long offset, unsigned long size, void
         CDebugBreak();
     }
     if (!buffer.IsAligned()) {
-        master->LoadScriptInfo(this, buffer.GetFirstBlock(), buffer.GetBlockCount(), buffer.GetHeadPadding(), buffer.GetPointer(0), buffer.GetSize());
+        master->ReadPart(this, buffer.GetFirstBlock(), buffer.GetBlockCount(), buffer.GetHeadPadding(), buffer.GetPointer(0), buffer.GetSize());
     } else {
         unsigned long blocksLeft = buffer.GetBlockCount();
         unsigned long bytesLeft = buffer.GetSize();
@@ -114,7 +89,7 @@ bool CAsyncFileReader::ReadRemote(unsigned long offset, unsigned long size, void
             if (bytes > buffer.GetAlignedSize(blocks))
                 bytes = buffer.GetAlignedSize(blocks);
             if (padded) {
-                master->LoadScriptInfo(this, block, blocks, padding, out, bytes - padding);
+                master->ReadPart(this, block, blocks, padding, out, bytes - padding);
             } else {
                 if (padding != 0) {
                     {
@@ -134,7 +109,7 @@ bool CAsyncFileReader::ReadRemote(unsigned long offset, unsigned long size, void
                     }
                     CDebugBreak();
                 }
-                master->LoadSlave(this, block, blocks, out);
+                master->ReadBlocks(this, block, blocks, out);
             }
             blocksLeft -= blocks;
             bytesLeft -= bytes - padding;
@@ -143,5 +118,5 @@ bool CAsyncFileReader::ReadRemote(unsigned long offset, unsigned long size, void
             padding = 0;
         }
     }
-    return master->Finalize();
+    return master->Finalise();
 }

@@ -1,0 +1,3 @@
+# leaf ?SetBinaryLocation@CStreamSoundBank@@UAE_NPBG@Z  source_a=yes  
+NOADDR	NOADDR	-	-	static	8	-	n	n	$L4626
+NOADDR	NOADDR	-	-	static	10	-	y	y	__ehhandler$?SetBinaryLocation@CStreamSoundBank@@UAE_NPBG@Z

@@ -1,0 +1,18 @@
+orphan check: 14 symbols to census (--symbols)
+orphan check: 1489 landed candidate objects
+orphan check: preprocessor cache 2166 hits, 26 preprocessed, 25 hits repeated in full, 0 differ
+orphan check: symbol cache 1482 hits (703 of them thin rows read from their unit), 7 compiled ($S/orphan_cache)
+  ??0PKRACMasterObject@@QAE@PAUIUserCallback@@K@Z: 2 landed objects define or reference it, 2 not cleared
+  ??1PKRACMasterObject@@QAE@XZ: 4 landed objects define or reference it, 4 not cleared
+  ??_GPKRACMasterObject@@QAEPAXI@Z: 2 landed objects define or reference it, 2 not cleared
+  ?AddFailure@PKRACMasterObject@@QAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?AddSent@PKRACMasterObject@@QAEXXZ: 2 landed objects define or reference it, 2 not cleared
+  ?Complete@PKRACMasterObject@@QAEXXZ: 9 landed objects define or reference it, 9 not cleared
+  ?Create@PKRACMasterObject@@SIPAV1@PAUIUserCallback@@K@Z: 2 landed objects define or reference it, 2 not cleared
+  ?Finalise@PKRACMasterObject@@QAE_NXZ: 2 landed objects define or reference it, 2 not cleared
+  ?ReadBlocks@PKRACMasterObject@@QAEXPAVCAudioFile@@KKPAE@Z: 0 landed objects define or reference it, 0 not cleared
+  ?ReadPart@PKRACMasterObject@@QAEXPAVCAudioFile@@KKKPAEK@Z: 0 landed objects define or reference it, 0 not cleared
+  ?ReadRemote@CAudioFile@@QAE_NKKPAXKPAUIUserCallback@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Receive@?$PKCMailbox@USFileReply@@@@QAE?AUSFileReply@@XZ: 2 landed objects define or reference it, 2 not cleared
+  ?ReceiveObject@PKRACMasterObject@@QAEX_N@Z: 4 landed objects define or reference it, 4 not cleared
+  ?ReplyToUser@CUserMailboxCallback@@UAEX_NPAX@Z: 1 landed objects define or reference it, 1 not cleared

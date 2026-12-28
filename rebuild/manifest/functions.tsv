@@ -44536,7 +44536,7 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 00c1d9b0	GetStreamPosition	CStreamedSample	unknown	undefined	0		0			discovered	gapscan							
 00c1d9d0	PKCMailbox	PKCMailbox<SFileReply>	__fastcall	void	2	allocator<std::pair<CCharString,CScriptInfo>_> *,pair<CCharString,CScriptInfo> *	1	yes	accepted									
 00c1da30	Receive	PKCMailbox<SFileReply>	unknown	undefined	0		0	yes	accepted									
-00c1db60	Mailbox_ProcessReplyMessage	_global	unknown	undefined	0		0	yes	accepted									
+00c1db60	ReplyToUser	CUserMailboxCallback	unknown	undefined	0		0	yes	accepted									
 00c1dc40	Send	PKCMailbox<SFileReply>	unknown	undefined	0		0	yes	accepted									
 00c1dce0	~CReplyMailbox	CReplyMailbox	__fastcall	void	2	allocator<std::pair<CCharString,CScriptInfo>_> *,pair<CCharString,CScriptInfo> *	1	yes	accepted									
 00c1dd30	`scalar deleting destructor'	CStreamedSample	__thiscall	void *	2	CLandscapeBackgroundPatch *,uint	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\c1\CLandscapeBackgroundPatch_vectordeletingdestructor_00c1dd30.cpp
@@ -46235,7 +46235,7 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 00c3bb40	CAudioBankTableReader	CAudioBankTableReader	unknown	undefined	0		0	yes	accepted						PASS	PASS	MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\c3\global_EHepilog3_00c3bb40.cpp
 00c3bb50	Load	CAudioBankTableReader	unknown	undefined	0		0	yes	accepted									
 00c3bcb0	LoadCriteria	CAudioBankTableReader	unknown	undefined	0		0	yes	accepted									
-00c3bf30	CBankFile_ReadRemote	_global	unknown	undefined	0		0	yes	accepted									
+00c3bf30	ReadRemote	CAudioFile	unknown	undefined	0		0	yes	accepted									
 00c3c360	CodaMalloc	_global	__thiscall	void	2	CTCHeroStats *,CBase *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\c3\CTCHeroStats_CTCHeroStatsInformOfEventa_00c3c360.cpp
 00c3c370	CodaFree	_global	__thiscall	void	2	CTCHeroStats *,CBase *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\c3\CTCHeroStats_CTCHeroStatsInformOfEventb_00c3c370.cpp
 00c3c380	operator_new	CEngineSubPrimitiveBase	__fastcall	void *	1	uint	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\c3\global_operatornew_00c3c380.cpp
@@ -46879,17 +46879,17 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 00c4c1d0	Buffer_CheckAlignmentOffset	_global	unknown	undefined	0		0	yes	accepted									
 00c4c2c0	GetFramesRemaining	CCreatureActionBase	__thiscall	long	1	CCreatureActionBase *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\c4\CAnimationPlayer_GetFramesRemaining_00c4c2c0.cpp
 00c4c2d0	_Pop_heap_0<std::pair<unsigned_long,CSoundPair>*,std::pair<unsigned_long,class_CSoundPair>,CKeyPairCompareLess<unsigned_long,CSoundPair>_>	std	__fastcall	void	4	pair<unsigned_long,CSoundPair> *,pair<unsigned_long,CSoundPair> *,CKeyPairCompareLess<unsigned_long,CSoundPair>,pair<unsigned_long,CSoundPair> *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\c4\global_Popheap0_00c4c2d0.cpp
-00c4c2f0	CLockedQueue_00c4c2f0	CLockedQueue_00c4c2f0	__thiscall	undefined	3	CConsoleVariable *,CCharString *,long *	0	yes	accepted									
-00c4c330	AddString	CDebugString	__thiscall	void	2	CDebugString *,CWideString	1	yes	accepted									
-00c4c370	PKRACMasterObject_FinalizeObject	_global	unknown	undefined	0		0	yes	accepted									
-00c4c440	Complete	CMasterObject_00c4cd80	unknown	undefined	0		0	yes	accepted									
-00c4c6c0	PKRACDependency_OnFinalized	_global	unknown	undefined	0		0	yes	accepted									
-00c4c7a0	RACMasterObject_ReceiveObject	_global	unknown	undefined	0		0	yes	accepted									
-00c4c8b0	PKRACMasterObject_LoadScriptInfo	_global	unknown	undefined	0		0	yes	accepted									
-00c4cab0	LoadSlave	CMasterObject_00c4c8b0	unknown	undefined	0		0	yes	accepted									
-00c4cc90	PKRACMasterObject_CreateConsoleVariable	_global	unknown	undefined	0		0	yes	accepted									
-00c4cd80	PKRACMasterObject_Finalize	_global	unknown	undefined	0		0	yes	accepted									
-00c4ceb0	ScalarDeletingDtor_00c4ceb0	_global	__thiscall	void *	2	CLandscapeBackgroundPatch *,uint	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\c4\CLandscapeBackgroundPatch_vectordeletingdestructor_00c4ceb0.cpp
+00c4c2f0	PKRACMasterObject	PKRACMasterObject	__thiscall	undefined	3	CConsoleVariable *,CCharString *,long *	0	yes	accepted									
+00c4c330	AddFailure	PKRACMasterObject	__thiscall	void	2	CDebugString *,CWideString	1	yes	accepted									
+00c4c370	~PKRACMasterObject	PKRACMasterObject	unknown	undefined	0		0	yes	accepted									
+00c4c440	Complete	PKRACMasterObject	unknown	undefined	0		0	yes	accepted									
+00c4c6c0	AddSent	PKRACMasterObject	unknown	undefined	0		0	yes	accepted									
+00c4c7a0	ReceiveObject	PKRACMasterObject	unknown	undefined	0		0	yes	accepted									
+00c4c8b0	ReadPart	PKRACMasterObject	unknown	undefined	0		0	yes	accepted									
+00c4cab0	ReadBlocks	PKRACMasterObject	unknown	undefined	0		0	yes	accepted									
+00c4cc90	Create	PKRACMasterObject	unknown	undefined	0		0	yes	accepted									
+00c4cd80	Finalise	PKRACMasterObject	unknown	undefined	0		0	yes	accepted									
+00c4ceb0	`scalar deleting destructor'	PKRACMasterObject	__thiscall	void *	2	CLandscapeBackgroundPatch *,uint	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\c4\CLandscapeBackgroundPatch_vectordeletingdestructor_00c4ceb0.cpp
 00c4ced0	Link	CPooledNode	__fastcall	void	2	_func_uint_wchar_t *,_func_uint *	1	yes	accepted						PASS	PASS	MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\c4\global_WordWrapSetCallback_00c4ced0.cpp
 00c4cef0	Unlink	CPooledNode	__thiscall	void	1	CEngineScreenEffectDisplacementRenderer *	1	yes	accepted									
 00c4cf20	CCodaObject	CCodaObject	__thiscall	undefined	1	CIndexBuffer *	0	yes	accepted									

@@ -1,64 +1,46 @@
-// CMasterObject_00c4c8b0::LoadScriptInfo(reader, a, stride, b, c, d) -- EH-framed loader of a master object's script-slave buffer (the manifest's "PKRACMasterObject_LoadScriptInfo"): under the profiling lock on +0x10 (state 0) a finalised object (+0x28) raises "Dependancy already finalised - this could be a dead object!" (.\PKRACMasterObject.cpp line 98: an MFC-style string in a nested block handed to the log sink at 0x0143BB2C, then the empty trace temporary @ 0x00C16750); the reader's count (vtable +8) times the stride sizes a `new` CSBAgents (0x1c bytes, built @ 0x00C62C70 over this; the raw block in the dead reader-argument slot, state 2), a failed allocation raising "EMEM" (line 105, the string in the same dead slot, state 3); the reader's load (vtable +4: a, stride, b + d, the agents' buffer @ 0x00C62C20, the agents, the global slave class object at 0x0139CA38) on failure deletes the agents (vtable +0, flag 1) and resets the object (@ 0x00C4C330), on success commits it (@ 0x00C4C6C0)
-// Leaf: ?LoadScriptInfo@CMasterObject_00c4c8b0@@QAEXPAUIScriptReader_00c4c8b0@@PAXKPAD1K@Z
-// Vendor naming V2 (plan phase 1, header-first): PKCProtectionInstance / PKCCriticalSection come from the shared libpk/PKCProtectionInstance.h (was a local copy).
-// Retail: Fable.exe (TLC, VC7.1) function @ 0x00C4C8B0, oracle length 499 bytes. Built under /EHsc.
-// Retail bytes: 6a ff 68 e6 5f 21 01 64 a1 00 00 00 00 50 64 89 25 00 00 00 00 83 ec 10 53 55 56 8b e9 57 8d 45 10 50 8d 4c 24 1c e8 ... (`mov al,[ebp+28h] ; xor ebx,ebx ; cmp al,bl` guard, `push 1Ch ; call operator new`, `imul esi,[esp+38h]`, `push 139CA38h ; push esi ; call 0xC62C20` then `call [ebx+4]` and `test al,al`) ...
-// The class is named by address.
+// PKRACMasterObject::ReadPart(reader, block, blocks, offset, dest, size) -- start a read of whole blocks into a buffer of the slave, which copies the part that is wanted
+// Leaf: ?ReadPart@PKRACMasterObject@@QAEXPAVCAudioFile@@KKKPAEK@Z
+// Flags: /O2 /Oy /W3 /EHsc
+// Retail: Fable.exe (TLC, VC7.1) function @ 0x00C4C8B0, 499 bytes, `ret 18h`; built under /EHsc.
+// Name: the class after its file, the text ".\PKRACMasterObject.cpp" in the messages; member names descriptive (libpk stands in no PDB).
+// Callees of the message: CString::operator<< 0x00C0DEC0 and 0x00C0DF00, ~CString 0x00C0BA40, CDebugBreak 0x00C16750; the hook g_pfnAssertHook 0x0143BB2C.
+// Callees: PKRASlaveObject_Local::PKRASlaveObject_Local 0x00C62C70 and GetBuffer 0x00C62C20, the reader (slots 1 and 2), AddFailure 0x00C4C330, AddSent 0x00C4C6C0.
 #define FABLE_RETAIL_CSTRING_BUILDERS
 #define FABLE_RETAIL_CSTRING_ALLOCCOPY
 #define FABLE_RETAIL_CSTRING_DEFAULT_CTOR
-#include "engine/CString.h"              // CString over the nil characters 0x0139C900, its stream builders; CDebugBreak 0x00C16750
-#include "libpk/PKCProtectionInstance.h"
-typedef void (__fastcall* PFNLOGSINK_00c4c8b0)(const char* text);
-extern PFNLOGSINK_00c4c8b0 g_pfnLogSink_0143bb2c;   // 0x0143BB2C
+#include "engine/CString.h"
+#include "libpk/PKRACMasterObject.h"
+#include "libpk/CAudioFile.h"
+#include "libpk/PKRASlaveCallback.h"
+#include "libpk/PKRASlaveObject.h"
 
-struct CMasterObject_00c4c8b0;
-#include "libpk/PKRASlaveCallback.h"   // the reader's completion callback; g_RASlaveCallback 0x0139CA38
-
-#include "libpk/PKRASlaveObject.h"     // the slave object with a buffer, 0x1c bytes
-
-struct IScriptReader_00c4c8b0 {            // the reader interface: count at +8, load at +4
-    virtual void v00();
-    virtual bool Load(void* a, unsigned long stride, void* end, void* buffer, PKRASlaveObject_Local* slave, PKRASlaveCallback* callback);
-    virtual unsigned long GetCount();
-};
-
-struct CMasterObject_00c4c8b0 {
-    unsigned char _pad0[0x10];
-    unsigned char m_section[0x18];          // +0x10: the profiling section
-    bool m_finalised;                      // +0x28
-    void Reset();                          // 0x00C4C330
-    void Commit();                         // 0x00C4C6C0
-    void LoadScriptInfo(IScriptReader_00c4c8b0* reader, void* a, unsigned long stride, char* b, void* c, unsigned long d);
-};
-
-void CMasterObject_00c4c8b0::LoadScriptInfo(IScriptReader_00c4c8b0* reader, void* a, unsigned long stride, char* b, void* c, unsigned long d)
+void PKRACMasterObject::ReadPart(CAudioFile* reader, unsigned long block, unsigned long blocks, unsigned long offset, unsigned char* dest, unsigned long size)
 {
-    PKCProtectionInstance lock((PKCCriticalSection*)m_section);
-    if (m_finalised) {
+    PKCProtectionInstance lock(&Section);
+    if (Finalised) {
         {
             CString line;
             line << ".\\PKRACMasterObject.cpp" << "(" << 98L << ") : " << "Dependancy already finalised - this could be a dead object!" << "\n";
-            if (g_pfnLogSink_0143bb2c)
-                g_pfnLogSink_0143bb2c(line.m_pchData);
+            if (g_pfnAssertHook)
+                g_pfnAssertHook(line.m_pchData);
         }
         CDebugBreak();
     }
-    unsigned long count = reader->GetCount();
-    PKRASlaveObject_Local* slave = new PKRASlaveObject_Local(this, count * stride, d, (unsigned long)b, c);
+    unsigned long blockSize = reader->GetUnitSize();
+    PKRASlaveObject_Local* slave = new PKRASlaveObject_Local(this, blockSize * blocks, size, offset, dest);
     if (!slave) {
         {
             CString line;
             line << ".\\PKRACMasterObject.cpp" << "(" << 105L << ") : " << "EMEM" << "\n";
-            if (g_pfnLogSink_0143bb2c)
-                g_pfnLogSink_0143bb2c(line.m_pchData);
+            if (g_pfnAssertHook)
+                g_pfnAssertHook(line.m_pchData);
         }
         CDebugBreak();
     }
-    if (!reader->Load(a, stride, b + d, slave->GetBuffer(), slave, &g_RASlaveCallback)) {
+    if (!reader->Read(block, blocks, (void*)(offset + size), slave->GetBuffer(), slave, &g_RASlaveCallback)) {
         delete slave;
-        Reset();
+        AddFailure();
     } else {
-        Commit();
+        AddSent();
     }
 }

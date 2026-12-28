@@ -1,51 +1,27 @@
-// CDependency_00c4c6c0::OnFinalized() -- EH-framed: under a scoped lock over the member at +0x10 (state 0), when the flag at +0x28 is set a stack string logs `.\\PKRACMasterObject.cpp(71) : Dependancy finalised... this could be a dead object...` (in its own block, state 1; chained `__fastcall` builders, optional sink @ 0x0143BB2C, release @ 0x00C0BA40) and an empty trace temporary lands on a dead frame byte (@ 0x00C16750); the counter at +0 is incremented
-// Vendor naming V2 (plan phase 1, header-first): PKCProtectionInstance / PKCCriticalSection come from the shared libpk/PKCProtectionInstance.h (was a local copy).
-// Retail: Fable.exe (TLC, VC7.1) function @ 0x00C4C6C0, oracle length 220 bytes. Built under /EHsc.
-// Retail bytes:  ... lea eax,[esi+10h] ; push eax ; lea ecx,[esp+10h] ; call CScopedLock::CScopedLock ; mov al,[esi+28h] ; test al,al ; mov dword ptr [esp+1Ch],0 ; je bump ; mov ecx,[g_pchNil] ; mov [esp+8],ecx ; mov edx,offset file ; lea ecx,[esp+8] ; mov byte ptr [esp+1Ch],1 ; call Append ; ... AppendNumber(47h) ... ; mov eax,[g_pfnLogSink] ; test eax,eax ; je rel ; mov ecx,[esp+8] ; call eax ; rel: lea ecx,[esp+8] ; mov byte ptr [esp+1Ch],0 ; call ~CString ; lea ecx,[esp+7] ; call CTrace::CTrace ; bump: mov eax,[esi] ; inc eax ; lea ecx,[esp+0Ch] ; mov [esi],eax ; mov dword ptr [esp+1Ch],-1 ; call ~CScopedLock ; ...
-// The lock target is the member itself. The manifest label is a description; the class is
-// named by address.
-#include "libpk/PKCProtectionInstance.h"
-struct CLockTarget_00c4c6c0;
+// PKRACMasterObject::AddSent() -- count a read that was started
+// Leaf: ?AddSent@PKRACMasterObject@@QAEXXZ
+// Flags: /O2 /Oy /W3 /EHsc
+// Retail: Fable.exe (TLC, VC7.1) function @ 0x00C4C6C0, 220 bytes; built under /EHsc.
+// Name: the class after its file, the text ".\PKRACMasterObject.cpp" in the messages; member names descriptive (libpk stands in no PDB).
+// Callees of the message: CString::operator<< 0x00C0DEC0 and 0x00C0DF00, ~CString 0x00C0BA40, CDebugBreak 0x00C16750; the hook g_pfnAssertHook 0x0143BB2C.
+// Callees: PKCProtectionInstance 0x00C0FFC0 0x00C0FFE0. Callers: ReadPart 0x00C4C8B0 and ReadBlocks 0x00C4CAB0.
+#define FABLE_RETAIL_CSTRING_BUILDERS
+#define FABLE_RETAIL_CSTRING_ALLOCCOPY
+#define FABLE_RETAIL_CSTRING_DEFAULT_CTOR
+#include "engine/CString.h"
+#include "libpk/PKRACMasterObject.h"
 
-extern char* _afxPchNil;            // 0x0139C900
-typedef void (__fastcall* PFNLOGSINK_00c4c6c0)(const char* text);
-extern PFNLOGSINK_00c4c6c0 g_pfnLogSink_0143bb2c;   // 0x0143BB2C
-
-class CString { public:                  // MFC-style string: one word, the shared empty data for the default constructor
-    char* m_pchData;
-    CString() : m_pchData(_afxPchNil) { }
-    ~CString();                       // 0x00C0BA40
-    CString& __fastcall operator<<(const char* text);   // 0x00C0DEC0
-    CString& __fastcall operator<<(long value);   // 0x00C0DF00
-};
-
-struct CDebugBreak {                   // empty temporary (a debug-break helper): lands on a dead frame byte
-    CDebugBreak();                         // 0x00C16750
-};
-
-struct CLockTarget_00c4c6c0 {
-    unsigned char _body[0x18];
-};
-
-struct CDependency_00c4c6c0 {
-    long m_count;                          // +0
-    unsigned char _pad[0xc];
-    CLockTarget_00c4c6c0 m_lock;               // +0x10
-    bool m_finalised;                      // +0x28
-    void OnFinalized();
-};
-
-void CDependency_00c4c6c0::OnFinalized()
+void PKRACMasterObject::AddSent()
 {
-    PKCProtectionInstance lock((PKCCriticalSection*)&m_lock);
-    if (m_finalised) {
+    PKCProtectionInstance lock(&Section);
+    if (Finalised) {
         {
             CString line;
             line << ".\\PKRACMasterObject.cpp" << "(" << 71L << ") : " << "Dependancy finalised... this could be a dead object..." << "\n";
-            if (g_pfnLogSink_0143bb2c)
-                g_pfnLogSink_0143bb2c(line.m_pchData);
+            if (g_pfnAssertHook)
+                g_pfnAssertHook(line.m_pchData);
         }
         CDebugBreak();
     }
-    ++m_count;
+    ++NoSent;
 }

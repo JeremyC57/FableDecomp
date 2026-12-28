@@ -1,0 +1,17 @@
+??0CConsoleVariable_00c4cc90@@QAE@PAX0@Z	00c4c2f0
+??0CLockedQueue_00c4c2f0@@QAE@PAX0@Z	00c4c2f0
+??0CMailbox@@QAE@PAUCReplyHandler@@J@Z	00c1d9d0
+??1CMasterObject_00c4cd80@@QAE@XZ	00c4c370
+?CLandscapeBackgroundPatch_dtor_00c4c370@@YIXPAVCLandscapeBackgroundPatch@@@Z	00c4c370
+?Commit@CMasterObject_00c4c8b0@@QAEXXZ	00c4c6c0
+?Complete@CMasterObject_00c4c7a0@@QAEXXZ	00c4c440
+?CreateConsoleVariable_00c4cc90@@YIPAVCMasterObject_00c4c8b0@@PAUIUserCallback@@K@Z	00c4cc90
+?Dispatch@CMailbox@@QAEPAXPAX@Z	00c1da30
+?Finalize@CMasterObject_00c4c8b0@@QAE_NXZ	00c4cd80
+?LoadScriptInfo@CMasterObject_00c4c8b0@@QAEXPAUCAsyncFileReader@@KKKPAEK@Z	00c4c8b0
+?LoadScriptInfo@CMasterObject_00c4c8b0@@QAEXPAUIScriptReader_00c4c8b0@@PAXKPAD1K@Z	00c4c8b0,01215fc3,01215fcb,01215fd3,01215fde
+?LoadSlave@CMasterObject_00c4c8b0@@QAEXPAUCAsyncFileReader@@KKPAE@Z	00c4cab0
+?LoadSlave@CMasterObject_00c4c8b0@@QAEXPAUIScriptReader_00c4c8b0@@PAXK1@Z	00c4cab0,01215ff0,01215ff8,01216000,0121600b
+?Post@CMailboxQueue_00c1db60@@QAEJPAUSReply_00c1db60@@@Z	00c1dc40
+?ReadRemote@CAsyncFileReader@@QAE_NKKPAXKPAUIUserCallback@@@Z	00c3bf30,01214e90,01214e98,01214ea0,01214ea8
+?Reset@CMasterObject_00c4c8b0@@QAEXXZ	00c4c330

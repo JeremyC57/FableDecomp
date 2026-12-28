@@ -1,0 +1,5 @@
+# leaf ??0CDefaultAudioFile@@QAE@PAVPKCDefaultFileManager@@K@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	7	-	n	n	??1CAudioFile@@UAE@XZ
+EQ	EQ	00c33000	b,c	pickany	31	31	n	n	??_GCAudioFile@@UAEPAXI@Z
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	??0CAudioFile@@QAE@XZ
+EQ	EQ	00c33020	b,c	pickany	30	30	n	y	??_GCDefaultAudioFile@@UAEPAXI@Z

@@ -1,27 +1,69 @@
-#include <cstdio>
-#include <new>
-#include <cstring>
-static char g_nil[1] = { 0 }; static char* g_pchNil = g_nil; static char g_buf[256]; static int g_lines = 0, g_trace = 0; static const char* g_sunk = 0;
-struct Ln { char* p; Ln() : p(g_pchNil) { g_buf[0] = 0; ++g_lines; } ~Ln() {} Ln* Append(const char* t) { std::strcat(g_buf, t); p = g_buf; return this; } Ln* AppendNumber(long v) { char n[16]; std::sprintf(n, "%ld", v); std::strcat(g_buf, n); p = g_buf; return this; } }; typedef void (*Sink)(const char*); static void Sk(const char* t) { g_sunk = t; } static Sink g_sink = Sk; struct Tr { Tr() { ++g_trace; } };
-#define WARN(FILE, LINE, TEXT) { { Ln line; line.Append(FILE)->Append("(")->AppendNumber((long)(LINE))->Append(") : ")->Append(TEXT)->Append("\n"); if (g_sink) g_sink(line.p); } Tr(); }
-static int g_lk = 0; static unsigned char g_sec[8]; struct Pl { void* s; unsigned long t; Pl(void* x) : s(x), t(0) { ++g_lk; } ~Pl() { --g_lk; } };
-#include <cstdlib>
-static int g_ag = 0, g_des = 0, g_load = 0, g_reset = 0, g_commit = 0, g_cnt = 0; static bool g_fail = false, g_loadr = true; static unsigned long g_count = 4; static void* g_owner = 0; static unsigned long g_n = 0; static void* g_a1 = 0; static void* g_a2 = 0; static void* g_a3 = 0; static void* g_la = 0; static unsigned long g_ls = 0; static void* g_lend = 0; static void* g_lbuf = 0; static void* g_lag = 0; static void* g_lcls = 0; static int g_desf = 0;
-struct Mo; struct Cls { void* vt; }; static Cls g_cls;
-struct Ag { virtual void Destroy(int f) { ++g_des; g_desf = f; delete this; } unsigned char buf[0x18]; Ag(Mo* o, unsigned long n, void* a, void* b, void* c) { ++g_ag; g_owner = o; g_n = n; g_a1 = a; g_a2 = b; g_a3 = c; } virtual ~Ag() {} void* GetBuffer() { return buf; } static void* operator new(size_t n) throw() { return g_fail ? 0 : std::malloc(n); } static void operator delete(void* p) { std::free(p); } };
-struct Rd { virtual void v0() {} virtual bool Load(void* a, unsigned long s, void* e, void* b, Ag* g, Cls* k) { ++g_load; g_la = a; g_ls = s; g_lend = e; g_lbuf = b; g_lag = g; g_lcls = k; if (g_lk != 1) return false; return g_loadr; } virtual unsigned long GetCount() { ++g_cnt; return g_count; } };
-static void* Buf(Ag* g) { return g ? g->GetBuffer() : 0; }
-struct Mo { unsigned char p0[0x10]; unsigned char sec[0x18]; bool fin; void Reset() { ++g_reset; } void Commit() { ++g_commit; }
-    void LoadScriptInfo(Rd* reader, void* a, unsigned long stride, char* b, void* c, unsigned long d) { Pl lock(sec); if (fin) WARN(".\\PKRACMasterObject.cpp", 98, "Dependancy already finalised - this could be a dead object!"); unsigned long count = reader->GetCount(); Ag* agents = new Ag(this, count * stride, (void*)d, b, c); if (!agents) WARN(".\\PKRACMasterObject.cpp", 105, "EMEM"); if (!reader->Load(a, stride, b + d, Buf(agents), agents, &g_cls)) { if (agents) agents->Destroy(1); Reset(); } else { Commit(); } } };
-static bool Check() { Mo* m = (Mo*)std::calloc(1, sizeof(Mo)); Rd rd; int a, c; char b[64];
-    m->LoadScriptInfo(&rd, &a, 3, b, &c, 7); if (g_lines || g_cnt != 1 || g_ag != 1 || g_owner != m || g_n != 12 || g_a1 != (void*)7 || g_a2 != b || g_a3 != &c || g_load != 1 || g_la != &a || g_ls != 3 || g_lend != b + 7 || g_lag == 0 || g_lbuf != ((Ag*)g_lag)->buf || g_lcls != &g_cls || g_commit != 1 || g_reset || g_des || g_lk) return false; ((Ag*)g_lag)->Destroy(0); g_des = 0;
-    g_loadr = false; m->LoadScriptInfo(&rd, &a, 3, b, &c, 7); if (g_ag != 2 || g_load != 2 || g_des != 1 || g_desf != 1 || g_reset != 1 || g_commit != 1 || g_lines) return false;
-    m->fin = true; m->LoadScriptInfo(&rd, &a, 2, b, &c, 1); if (g_lines != 1 || g_trace != 1 || !std::strstr(g_buf, ".\\PKRACMasterObject.cpp(98) : Dependancy already finalised - this could be a dead object!\n") || g_n != 8 || g_reset != 2 || g_des != 2) return false;
-    m->fin = false; g_fail = true; m->LoadScriptInfo(&rd, &a, 3, b, &c, 7); bool ok = g_ag == 3 && g_lines == 2 && g_trace == 2 && std::strstr(g_buf, ".\\PKRACMasterObject.cpp(105) : EMEM\n") != 0 && g_load == 4 && g_lag == 0 && g_lbuf == 0 && g_des == 2 && g_reset == 3 && g_commit == 1 && g_lk == 0; std::free(m); return ok; }
-
+// Behaviour test for 0x00C4C8B0: PKRACMasterObject::ReadPart(reader, block, blocks, offset, dest, size)
+// It links the row's own object. Expected from the code of Fable.exe: a slave with a buffer of whole blocks is made, the reader fills the buffer; when it does not start the slave is deleted and a failure counted, else one more is sent. A finalised object (line 98) and no memory (line 105) are reported.
+#include <stdio.h>
+#include <string.h>
+static int g_fails; static char g_log[4096], g_want[4096];
+#define CHECK(c) do { if (!(c)) { ++g_fails; printf("line %d: %s\n", __LINE__, #c); } } while (0)
+static void Log(const char* what) { strcat(g_log, what); strcat(g_log, "\n"); }             // what happened, one line each
+static void Want(const char* what) { strcat(g_want, what); strcat(g_want, "\n"); }
+static void Expect(int line) { if (strcmp(g_log, g_want)) { if (++g_fails < 4) printf("line %d: ran\n%s   expected\n%s\n", line, g_log, g_want); } g_log[0] = g_want[0] = 0; }
+template<class T> static T& At(void* object, int offset) { return *(T*)((char*)object + offset); }
+// the message: the text is built up here, the hook gets it (or does not, when none is set), the text is destroyed, then the program breaks
+static char g_nil[] = "nil"; extern "C" { char* g_nilText = g_nil; } static char g_text[512]; static bool g_open; static char g_line[600];
+extern "C" void* __fastcall AddText(void* s, const char* text) { CHECK(*(char**)s == g_nil); g_open = true; strcat(g_text, text); return s; }
+extern "C" void* __fastcall AddNumber(void* s, long n) { CHECK(*(char**)s == g_nil && g_open); char b[16]; sprintf(b, "%d", (int)n); strcat(g_text, b); return s; }
+extern "C" void __fastcall EndText(void* s) { CHECK(*(char**)s == g_nil && g_open); g_open = false; sprintf(g_line, "text %s", g_text); Log(g_line); g_text[0] = 0; }
+static void __fastcall Hook(const char* text) { CHECK(text == g_nil && g_open); Log("hook"); }
+extern "C" { void (__fastcall* g_hook)(const char*) = Hook; } static void (*g_onBreak)();
+extern "C" void* __fastcall Break(void* p) { CHECK(!g_open && p); Log("break"); if (g_onBreak) g_onBreak(); return p; }
+static void WantMessage(const char* file, int line, const char* text) { if (g_hook) Want("hook"); sprintf(g_line, "text %s(%d) : %s\n", file, line, text); Want(g_line); Want("break"); }
+#pragma comment(linker, "/alternatename:?_afxPchNil@@3PADA=_g_nilText")
+#pragma comment(linker, "/alternatename:??6CString@@QAIAAV0@PBD@Z=@AddText@8")
+#pragma comment(linker, "/alternatename:??6CString@@QAIAAV0@J@Z=@AddNumber@8")
+#pragma comment(linker, "/alternatename:??1CString@@QAE@XZ=@EndText@4")
+#pragma comment(linker, "/alternatename:?g_pfnAssertHook@@3P6IXPBD@ZA=_g_hook")
+#pragma comment(linker, "/alternatename:??0CDebugBreak@@QAE@XZ=@Break@4")
+// the master object: +0 sent, +4 come back, +8 failures, +C callback, +10 section (18h bytes), +28 finalised, +2C context
+static char g_master[0x30]; static bool g_locked;
+static void Set(unsigned sent, unsigned back, unsigned failures, bool finalised) { memset(g_master, 0xAB, sizeof g_master); At<unsigned>(g_master, 0) = sent; At<unsigned>(g_master, 4) = back; At<unsigned>(g_master, 8) = failures; At<bool>(g_master, 0x28) = finalised; }
+static bool Is(unsigned sent, unsigned back, unsigned failures, bool finalised) { for (int i = 0x10; i < 0x30; ++i) if (i != 0x28 && g_master[i] != (char)0xAB) return false; return At<unsigned>(g_master, 0) == sent && At<unsigned>(g_master, 4) == back && At<unsigned>(g_master, 8) == failures && At<bool>(g_master, 0x28) == finalised; }
+static unsigned* g_watched; static void* g_lock;                                               // the lock logs the counter that the function changes
+static void LogLock(const char* what) { char b[32]; if (g_watched) sprintf(b, "%s %u", what, *g_watched); else strcpy(b, what); Log(b); }
+extern "C" void* __fastcall Lock(void* lock, void*, void* section) { CHECK(section == g_master + 0x10 && !g_locked); g_locked = true; g_lock = lock; LogLock("lock"); return lock; }
+extern "C" void __fastcall Unlock(void* lock) { CHECK(lock == g_lock && g_locked); g_locked = false; LogLock("unlock"); }
+#pragma comment(linker, "/alternatename:??0PKCProtectionInstance@@QAE@PAVPKCCriticalSection@@@Z=@Lock@12")
+#pragma comment(linker, "/alternatename:??1PKCProtectionInstance@@QAE@XZ=@Unlock@4")
+extern "C" void __fastcall Function(void* object, void*, void* reader, unsigned long block, unsigned long blocks, unsigned long offset, void* dest, unsigned long size);
+#pragma comment(linker, "/alternatename:@Function@32=?ReadPart@PKRACMasterObject@@QAEXPAVCAudioFile@@KKKPAEK@Z")
+// the reader: slot 1 starts the read of whole blocks, slot 2 gives the size of a block
+static char g_place[0x20]; static bool g_noMemory, g_starts; static char g_dest[4]; struct Reader { void** Table; }; static Reader g_reader; extern "C" { void* g_slaveCallback; }
+static void __fastcall NoSlot(void*) { CHECK(false); }
+static unsigned long __fastcall BlockSize(void* p) { CHECK(p == &g_reader && g_locked); Log("block size"); return 0x800; }
+static bool __fastcall Start(void* p, void*, unsigned long block, unsigned long blocks, unsigned long size, void* dest, unsigned long context, void* callback) { CHECK(p == &g_reader && g_locked && callback == &g_slaveCallback && context == (g_noMemory ? 0 : (unsigned long)g_place)); char b[96]; sprintf(b, "read block %lu count %lu size %lu to %s", block, blocks, size, dest == g_dest ? "dest" : dest == g_place + 0x10 ? "buffer" : "?"); Log(b); return g_starts; }
+static void* g_readerTable[] = { (void*)NoSlot, (void*)Start, (void*)BlockSize };
+extern "C" void __fastcall Sent(void* p) { CHECK(p == g_master && g_locked); Log("sent"); }
+extern "C" void __fastcall Failed(void* p) { CHECK(p == g_master && g_locked); Log("failed"); }
+static void* __fastcall DeleteSlave(void* p, void*, unsigned int flags) { CHECK(p == g_place && flags == 1 && g_locked); Log("delete slave"); return p; }
+static void* g_slaveTable[] = { (void*)DeleteSlave, (void*)NoSlot };
+void __cdecl operator delete(void*) { CHECK(false); }
+void* __cdecl operator new(size_t size) { CHECK(size == 0x1C && g_locked); Log("new"); return g_noMemory ? 0 : g_place; }
+extern "C" void* __fastcall MakeSlave(void* p, void*, void* owner, unsigned long count, unsigned long size, unsigned long offset, void* dest) { CHECK(p == g_place && owner == g_master && dest == g_dest && offset == 0x30 && size == 0x44); At<void*>(p, 0) = g_slaveTable; char b[64]; sprintf(b, "slave of %lu", count); Log(b); return p; }
+extern "C" void* __fastcall Buffer(void* p) { CHECK(p == (g_noMemory ? 0 : g_place)); return g_place + 0x10; }
+#pragma comment(linker, "/alternatename:?AddSent@PKRACMasterObject@@QAEXXZ=@Sent@4")
+#pragma comment(linker, "/alternatename:?AddFailure@PKRACMasterObject@@QAEXXZ=@Failed@4")
+#pragma comment(linker, "/alternatename:?g_RASlaveCallback@@3VPKRASlaveCallback@@A=_g_slaveCallback")
+#pragma comment(linker, "/alternatename:??0PKRASlaveObject_Local@@QAE@PAXKKK0@Z=@MakeSlave@28")
+#pragma comment(linker, "/alternatename:?GetBuffer@PKRASlaveObject_Local@@QAEPAXXZ=@Buffer@4")
 int main()
 {
-    if (!Check()) { std::printf("00c4c8b0_TEST FAIL\n"); return 1; }
-    std::printf("00c4c8b0_TEST PASS\n");
-    return 0;
+    for (int hooked = 0; hooked < 2; ++hooked) { g_hook = hooked ? Hook : 0;
+    for (int finalised = 0; finalised < 2; ++finalised) for (int noMemory = 0; noMemory < 2; ++noMemory) for (int starts = 0; starts < 2; ++starts) for (unsigned long blocks = 1; blocks < 4; ++blocks) {
+        g_reader.Table = g_readerTable; g_noMemory = noMemory != 0; g_starts = starts != 0; Set(4, 2, 1, finalised != 0); memset(g_place, 0, sizeof g_place);
+        Function(g_master, 0, &g_reader, 0x21, blocks, 0x30, g_dest, 0x44); char b[96]; Want("lock"); if (finalised) WantMessage(".\\PKRACMasterObject.cpp", 98, "Dependancy already finalised - this could be a dead object!");
+        Want("block size"); Want("new"); if (noMemory) WantMessage(".\\PKRACMasterObject.cpp", 105, "EMEM"); else { sprintf(b, "slave of %lu", 0x800 * blocks); Want(b); }
+        sprintf(b, "read block %d count %lu size %d to buffer", 0x21, blocks, 0x74); Want(b); if (starts) Want("sent"); else { if (!noMemory) Want("delete slave"); Want("failed"); }
+        Want("unlock"); Expect(__LINE__); CHECK(Is(4, 2, 1, finalised != 0));
+    } }
+    printf(g_fails ? "00c4c8b0_TEST FAIL\n" : "00c4c8b0_TEST PASS\n");
+    return g_fails ? 1 : 0;
 }
