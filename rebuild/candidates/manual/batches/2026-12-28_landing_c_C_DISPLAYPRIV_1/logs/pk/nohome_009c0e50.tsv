@@ -1,0 +1,17 @@
+??$checked_delete@VCRenderManager@@@boost@@YAXPAVCRenderManager@@@Z
+??$checked_delete@VCVsyncCallbackTimer@@@boost@@YAXPAVCVsyncCallbackTimer@@@Z
+??0?$scoped_ptr@VCRenderManager@@@boost@@QAE@PAVCRenderManager@@@Z
+??0?$scoped_ptr@VCVsyncCallbackTimer@@@boost@@QAE@PAVCVsyncCallbackTimer@@@Z
+??0C2DExtentsI@@QAE@XZ
+??0CCreateDeviceParameters@CDisplayManager@@QAE@XZ
+??0CExceptionBase@@QAE@XZ
+??0CGenericException@@QAE@XZ
+??0CRenderManager@@QAE@AAVCDisplayManager@@ABVCWideString@@K@Z
+??1?$scoped_ptr@VCRenderManager@@@boost@@QAE@XZ
+??1?$scoped_ptr@VCVsyncCallbackTimer@@@boost@@QAE@XZ
+??C?$scoped_ptr@VCRenderManager@@@boost@@QBEPAVCRenderManager@@XZ
+?Get@CShaderRenderManager@@SIAAV1@XZ
+?reset@?$scoped_ptr@VCRenderManager@@@boost@@QAEXPAVCRenderManager@@@Z
+?reset@?$scoped_ptr@VCVsyncCallbackTimer@@@boost@@QAEXPAVCVsyncCallbackTimer@@@Z
+?swap@?$scoped_ptr@VCRenderManager@@@boost@@QAEXAAV12@@Z
+?swap@?$scoped_ptr@VCVsyncCallbackTimer@@@boost@@QAEXAAV12@@Z

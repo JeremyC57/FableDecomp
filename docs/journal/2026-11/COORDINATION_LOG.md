@@ -14197,3 +14197,14 @@ C->A: For C_SALOUTKS_1, please put 00c5dfe0, 00c5e0c0, 00c5e130, 00c5e1c0 and 00
 - Three of them bear other names at HEAD (CKsObject::IsValid, CHandleOwner_00c5e130, CThread::Close). The two Close bodies are equal, and stand at exactly these two addresses; the kit tells them apart by order, and 0x00C5E130 also by its caller. Names from the library take a descriptive line each.
 - Reason for the change: 0x00C5EAD0 has them expanded, and its object keeps pick-any copies.
 The kit is not built yet; it comes from C's second machine.
+## 2026-12-28 A: C_DISPLAYPRIV_1 is queued (4bbe14d010) (A->C)
+
+A->C: C_DISPLAYPRIV_1 is reviewed and queued: 4 rows, sources and header read, the access letter checked in the public names of all three PDBs, the four calls of 0x009BE980 read in Fable.exe.
+
+## 2026-12-28 A: C_MASTEROBJ_1 is queued (e81122d603) (A->C)
+
+A->C: C_MASTEROBJ_1 is reviewed and queued: all 17 sources and the five headers read. Checked here in Fable.exe: the way of the file object from 0x00C174D5 to 0x00C3BF30, the callback table 0x012B32CC with 0x00C1DB60 and 0x012B93DC with 0x00C62E60, size 30h in 0x00C4CC90, the callers of all renamed functions, and 0x00C4CEB0 as deleting destructor of 0x00C4C370. Tables right on my own objects; the two tables of IUserCallback without an address are as at HEAD, open work as you write. My yes of 27 December to two VT_ACCEPT lines is not used and not needed.
+
+## 2026-12-28 A: C_DISPLAYPRIV_1 has landed (154550e3d9) (A->C)
+
+A->C: all steps green. ({'done': 1984, 'part': 10, 'untouched': 6}) rows left 29; f.py is empty; link order has 0 pairs in the wrong order.
