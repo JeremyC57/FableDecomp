@@ -1,0 +1,5 @@
+action	symbol	target	witness	note
+delete	??_7CScriptThingInline@@6B@	01238c8c	00d907b0	respell_batch C_LASTTABLES_1: every binder of this spelling is respelt (00d907b0,00d90b30)
+delete	?MakeBanditComment@CQ_HobbeCaveScript@@QAE_NABVCCharString@@ABVCScriptThing@@@Z	00d905c0	00d907b0	respell_batch C_LASTTABLES_1: every binder of this spelling is respelt (00d907b0,00d90b30)
+add	?Main@CJamesCommentMarker@CQ_HobbeCaveScript@NScript@@EAEXXZ	00d907b0	00d907b0	respell_batch C_LASTTABLES_1: the PDB spelling, bound by 00d907b0
+add	?Main@CJamesCommentMarkerAdv@CQ_HobbeCaveScript@NScript@@EAEXXZ	00d90b30	00d90b30	respell_batch C_LASTTABLES_1: the PDB spelling, bound by 00d90b30
