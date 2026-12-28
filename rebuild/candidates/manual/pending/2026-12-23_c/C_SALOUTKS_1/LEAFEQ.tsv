@@ -1,0 +1,11 @@
+address	head_leaf	new_leaf	map_old	map_new
+00c5dfe0	?IsValid@CKsObject@@QAEHXZ	?IsOpen@CSalFile@@QBE_NXZ
+00c5e0c0	?SetConnectionState@CSalKsPin@@QAE_NW4KSSTATE@@@Z	?SetConnectionState@CSalKsPin@@QAE_NW4KSSTATE@@@Z
+00c5e130	?CloseHandle_00c5e130@CHandleOwner_00c5e130@@QAEXXZ	?Close@CSalEvent@@QAEXXZ
+00c5e1c0	?Close@CThread@@QAEXXZ	?Close@CSalThread@@QAEXXZ
+00c5e630	?Shutdown@CHandleOwner_00c5e630@@QAEXXZ	?Release@CSalOutputKS@@UAEXXZ
+00c5ead0	?Kill@CWound_00c5eca0@@UAEXXZ	?ReleaseBuffer@CSalOutputKS@@UAEXXZ	?KSPROPSETID_Connection@@3UGUID@@B	__GUID_1d58c920_ac9b_11cf_a5d6_28db04c10000
+00c5ead0	?Kill@CWound_00c5eca0@@UAEXXZ	?ReleaseBuffer@CSalOutputKS@@UAEXXZ	?SetProperty@CKsObject@@QAE_NABUGUID@@KPAXK@Z	?SetProperty@CSalKsPin@@QAE_NABU_GUID@@KPAXK@Z
+00c5ed80	?ReturnConstant_00c5ed80@T@@QAEHXZ	?GetMinBufferSamples@CSalOutputKS@@UBEIXZ
+00c5ed90	??0CSalOutputKS@@QAE@XZ	??0CSalOutputKS@@QAE@XZ
+00c5edf0	?VecDel@T@@QAEPAXI@Z	??_GCSalOutputKS@@UAEPAXI@Z	?Dtor_00c5eca0@T@@QAEXXZ	??1CSalOutputKS@@UAE@XZ

@@ -1,0 +1,10 @@
+old_symbol	target
+?IsValid@CKsObject@@QAEHXZ	00c5dfe0
+?SetProperty@CKsObject@@QAE_NABUGUID@@KPAXK@Z	00c5e050
+?CloseHandle_00c5e130@CHandleOwner_00c5e130@@QAEXXZ	00c5e130
+?Close@CThread@@QAEXXZ	00c5e1c0
+?IsBelow_00c5e2a0@CClass_00c5e2a0@@QAEJXZ	00c5e2a0
+?Shutdown@CHandleOwner_00c5e630@@QAEXXZ	00c5e630
+?Kill@CWound_00c5eca0@@UAEXXZ	00c5ead0
+?ReturnConstant_00c5ed80@T@@QAEHXZ	00c5ed80
+?VecDel@T@@QAEPAXI@Z	00c5edf0
