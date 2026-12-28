@@ -1,0 +1,5 @@
+# leaf ?Main@CMK_GHC_HERO3@CQ_EndGameScript@NScript@@EAEXXZ  source_a=yes  
+EQ	EQ	006e7ab0	a,b	pickany	53	53	y	y	??1?$CCountedPointer@VCScriptGameResourceObjectMovieBase@@@@QAE@XZ
+EQ	EQ	006e70a0	c	pickany	36	36	n	y	??_GCScriptGameResourceObjectBase@@UAEPAXI@Z
+EQ	EQ	006e7bd0	c	pickany	87	87	n	y	??_GCScriptGameResourceObjectMovieBase@@UAEPAXI@Z
+EQ	EQ	00cdbf70	a,b,c	pickany	54	54	y	y	??0?$map@VCCharString@@VCScriptGameResourceObjectScriptedThingBase@@U?$less@VCCharString@@@std@@V?$allocator@U?$pair@$$CBVCCharString@@VCScriptGameResourceObjectScriptedThingBase@@@std@@@4@@std@@QAE@XZ

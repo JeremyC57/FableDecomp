@@ -1,0 +1,2 @@
+?Main@CMK_GHC_HERO3@CQ_EndGameScript@NScript@@EAEXXZ
+?Main@CMazeJournal@CQ_EndGameScript@NScript@@EAEXXZ

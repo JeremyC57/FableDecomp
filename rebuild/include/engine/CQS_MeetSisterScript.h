@@ -11,6 +11,9 @@
 #ifdef FABLE_RETAIL_NSCRIPT   // the retail NScript model only; no #error branch (VC7.1 under Wine spins on #error)
 #include "rebuild_abi.h"
 #include "engine/CLevelScriptBase.h"
+#ifdef FABLE_RETAIL_CQS_MEETSISTERSCRIPT_MESSENGER
+#include "engine/CEntityScriptBase.h"
+#endif
 class CScriptDataBase;
 class CGameScriptInterfaceBase;
 namespace NScript {
@@ -22,9 +25,27 @@ public:
     virtual void RegisterMain();                            // slot 1  0x00E28D40
     virtual void Main();                                    // slot 2  0x00E28DE0
     virtual void Init();                                    // slot 3  0x00E28D30
+#ifdef FABLE_RETAIL_CQS_MEETSISTERSCRIPT_MESSENGER
+    // The entity script "MeetSisterMessenger" (Ego_r.pdb: 28 bytes, ParentClass +0x14, PMasterData +0x18; class table 0x012E2230). Both PDBs:
+    // ?Alloc / ?GetParentScript / ?Main@CMeetSisterMessenger@CQS_MeetSisterScript@NScript@@, Main private.
+    class CMeetSisterMessenger : public CEntityScriptBase {
+    public:
+        CMeetSisterMessenger(CQS_MeetSisterScript&, CScriptDataBase*, const CScriptThing&);
+        static CCountedPointer<CEntityScriptBase> FABLE_FASTCALL Alloc(CQS_MeetSisterScript&, CScriptDataBase*, const CScriptThing&); // 0x00E28F70
+        virtual CScriptBase* GetParentScript() const;       // slot 3  0x00E29010
+    protected:
+        CQS_MeetSisterScript& ParentClass;                  // +0x14
+        CQ_SunnyvaleMasterData* PMasterData;                // +0x18
+    private:
+        virtual void Main();                                // slot 1  0x00E292C0
+    };
+#endif
 };
 }
-FABLE_STATIC_ASSERT(sizeof(NScript::CQS_MeetSisterScript) == 0x48);
+FABLE_STATIC_ASSERT_AT(27, sizeof(NScript::CQS_MeetSisterScript) == 0x48);
 
+#ifdef FABLE_RETAIL_CQS_MEETSISTERSCRIPT_MESSENGER
+FABLE_STATIC_ASSERT(sizeof(NScript::CQS_MeetSisterScript::CMeetSisterMessenger) == 0x1C);
+#endif
 #endif // FABLE_RETAIL_NSCRIPT
 #endif // FABLE_ENGINE_CQS_MEETSISTERSCRIPT_H

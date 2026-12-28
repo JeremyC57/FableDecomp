@@ -48756,3 +48756,6 @@ __real@45942000	01257088	005faba0
 ??0CNetworkServer@@QAE@XZ	00415e50	00415e50
 ?Main@CTargetForKey@CPersonalScript_GlobalThingsScript@NScript@@EAEXXZ	00ce15e0	00ce15e0
 ?Main@CTheKraken@CQ_TentacleKrakenBossFightScript@NScript@@EAEXXZ	00df4be0	00df4be0
+?Main@CMeetSisterMessenger@CQS_MeetSisterScript@NScript@@EAEXXZ	00e292c0	00e292c0
+?Main@CMK_GHC_HERO3@CQ_EndGameScript@NScript@@EAEXXZ	00d29db0	00d29db0
+?Main@CMazeJournal@CQ_EndGameScript@NScript@@EAEXXZ	00d2a180	00d2a180

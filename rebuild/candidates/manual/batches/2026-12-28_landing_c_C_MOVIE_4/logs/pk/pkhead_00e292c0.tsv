@@ -1,0 +1,10 @@
+# leaf ?Main@CMeetSisterMessenger@CQS_MeetSisterScript@NScript@@EAEXXZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	??1CScriptGameResourceObjectBaseDtor@@UAE@XZ
+EQ	EQ	006e70a0	t	pickany	36	36	n	y	??_GCScriptGameResourceObjectBaseDtor@@UAEPAXI@Z
+NEQ	NEQ	007e72a0	b	pickany	26	26	n	n	??0CScriptGameResourceObjectScriptedThingBase@@QAE@XZ
+NEQ	NEQ	007e7520	c	pickany	30	87	n	y	??_GCScriptGameResourceObjectScriptedThingBase@@UAEPAXI@Z
+NEQ	NEQ	006e7b60	b,c	pickany	26	26	n	n	??0CScriptGameResourceObjectMovieBase@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	30	-	n	n	??_GCMovieImpPointer@@QAEPAXI@Z
+NOADDR	NOADDR	-	-	pickany	54	-	n	n	??0CCutsceneCastMap@@QAE@XZ
+EQ	EQ	00cdbfb0	a,b	pickany	66	66	y	y	??1CCutsceneCastMap@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	25	-	n	n	?DestroyInline@CScriptGameResourceObjectMovieBase@@QAEXXZ

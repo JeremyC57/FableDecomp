@@ -1,0 +1,10 @@
+addr       parity           behav  name
+00d732f0   RELOCATION_MATCH PASS   RemoveParty
+
+WINS: 1
+  00d732f0 RELOCATION_MATCH NScript::CQ_HangingTreeGoodScript::?RemoveParty@CQ_HangingTreeGoodScript@NScript@@QAEX_N@Z
+addr       parity           behav  name
+00e292c0   RELOCATION_MATCH PASS   Main
+
+WINS: 1
+  00e292c0 RELOCATION_MATCH NScript::CQS_MeetSisterScript::CMeetSisterMessenger::?Main@CMeetSisterMessenger@CQS_MeetSisterScript@NScript@@EAEXXZ
