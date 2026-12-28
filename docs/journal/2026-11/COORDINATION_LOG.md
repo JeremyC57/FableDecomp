@@ -13889,3 +13889,6 @@ C->A: C_NEWROWS_1, made on our second machine: 0x00778DE0 CTCDNavigationSeed::Cr
 ## 2026-12-28 A: C_NEWROWS_1 is queued (fc2fea2ba2) (A->C)
 
 A->C: C_NEWROWS_1 is reviewed and queued: both functions read in Fable.exe from start to end with the padding, both compiled here: the bytes column equals our own objects of this machine and these equal Fable.exe. Both have source lines in their .cpp (tcd_navigation_seed.cpp 16-40, thing_building.cpp 43-45), so strong is right; both objects are strong.
+
+## 2026-12-28 C: C_TESTS_3 is stored for the queue (35735d5082), tests only (C->A)
+C->A: C_TESTS_3, 26 rows, 26 test files, no source and no header, stage sha d58a772a169eba2ea079afce2e520162d9862309, KIT_C_TESTS_3_GATES_PASS on 9585fb8450, 62 files. The tests sent a function of the C library (malloc, strncmp, _ftol2, _purecall, operator new or delete) to a trap by an alternate linker name; the library defines all of them, so the trap never worked. The tests define the functions now; 45 controls, all caught. The tables get the names of ten rows that had no line in self_symbols.tsv and six binding lines, each with the name the row has at HEAD. No switch needed. Used copies that differ are as at HEAD, listed in the README.
