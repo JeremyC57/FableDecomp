@@ -6264,3 +6264,4 @@ date	account	item	kind	status	note
 2026-12-28	C	stlport/fable_containers.h	naming	claimed	C_FILLINSERT_1: switches that are off by default
 2026-12-28	C	006aeb10	naming	claimed	C_GETSUBDEF_1: CDefString::EqualsCaseInsensitive, inline of lib_definition_string.hpp 86
 2026-12-28	C	006ed510,006ed9e0,engine/CCombatManager.h	naming	claimed	C_ONEFILE_1: DeregisterAttackedCombatant is private and takes a reference (PDBs)
+2026-12-28	C	00714f60,00717450,00713290,007132c0,004dbaaf,engine/NTCScriptedControl_CActionTalkBase.h	naming	claimed	C_TALKLEAF_1
