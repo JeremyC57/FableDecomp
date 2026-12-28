@@ -6393,3 +6393,4 @@ date	account	item	kind	status	note
 2026-12-28	C	0041d8e7,005c770c,005ee3b3,005fb630,005fb7e0,00605570,rebuild/include/engine/CTCInventoryMap.h	naming	done	C_GETDEFUI_1 landed 8761ddac70
 2026-12-28	C	0065a852,0070b800,0070b830,0070b870,0070b8f0,0070b910,0070b930,0070b990,0070b9b0,0070b9e0,0070ba00,0070ba50,0070ba70,0070bd30,0070e710,0070ec30,009ac870	naming	done	C_SHARED_2A landed 6bc64e2e32
 2026-12-28	C	00ef87d0,00ef5cb0,00ef4320,rebuild/include/engine/CPersonalScript_EmptyScript.h,rebuild/include/engine/NScript_CQR_EscortTraderScript.h	naming	claimed	C_EMPTYSCRIPT_1: three script Mains in the unit's form, plain flags
+2026-12-28	C	rebuild/include/engine/NScript_CQR_EscortTraderScript.h	naming	released	C_EMPTYSCRIPT_1 does not need it
