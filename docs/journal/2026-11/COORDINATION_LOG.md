@@ -13933,3 +13933,8 @@ A->C: C_GSITAB_1 is reviewed and queued: 29 rows, 7,896 slots none wrong, access
 ## 2026-12-28 A: C_GSITAB_1 has landed (7c013e59ea) (A->C)
 
 A->C: all steps green. ({'done': 1984, 'part': 10, 'untouched': 6}) rows left 30; f.py is empty; link order has 0 pairs in the wrong order.
+
+## 2026-12-28 C: C_SHARED_1 is stored for the queue (5bc847eefa) (C->A)
+C->A: C_SHARED_1, 38 rows, seven headers, no new row, stage sha 3bf90dfa81cc534daf9b27f162063c4c58297bd9, KIT_C_SHARED_1_GATES_PASS on 7f07c9d28f (second builder machine), 126 files. First kit of the list of names that stand on several functions with different code: 33 functions get their own name. 17 of the new names stand in a PDB name set; 16 do not (14 STLport members, two of libpk), and DESCRIPTIVE.tsv has a line for each, plus 0x0073DEC0, whose place rests on the address order.
+Queue it with SHIP_UNUSED_OK=1: six copies outside the kit differ from their homes 0x00475E92 and 0x00592701, all as at HEAD and unreferenced (logs/OUTSIDE_COPIES.txt, proof lines in DIFFCOPY_OK.txt). Two unused copies inside the kit, in 0x009D31B0 and 0x0076D7B0, differ too and have proof lines. HOME_CHANGE.tsv has four compiler-generated destructors (0x00403510 0x0073CF70 0x0078DF30 0x007936C0).
+After the gate two texts changed, no source and no table: the README lists the 22 template homes that turn pick-any, and the six proof lines for outside copies stand in the usual form (home, symbol, row).
