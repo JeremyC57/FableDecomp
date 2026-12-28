@@ -1,0 +1,8 @@
+004fa0a9	007d7a00	18	bytes	unused	DIFF at 8 CALL ??0CParentDefClassBase@@QAE@XZ not 009fbec0	??0CCardDef@@QAE@XZ
+004fa277	007d79c0	33	bytes	unused	DIFF at 0 CALL ??4CParentDefClassBase@@QAEAAV0@ABV0@@Z not a5be62bf	??4CCardDef@@QAEAAV0@ABV0@@Z
+0067cad0	00431f10	102	bytes	USED by ??4CParentDefClassBase@@QAEAAV0@ABV0@@Z, ??4CBlurredAttitudesDef@@QAEAAV0@ABV0@@Z	DIFF at 0	??4CDefClassBase@@QAEAAV0@ABV0@@Z
+0067cad0	00472033	14	bytes	unused	DIFF at 0 CALL _free not 504e94ff	??1?$vector@W4EOpinionAttitudeType@@V?$allocator@W4EOpinionAttitudeType@@@std@@@std@@QAE@XZ
+0067cc50	00431f10	102	bytes	USED by ??4CParentDefClassBase@@QAEAAV0@ABV0@@Z, ??4CBlurredAttitudesDef@@QAEAAV0@ABV0@@Z	DIFF at 0	??4CDefClassBase@@QAEAAV0@ABV0@@Z
+0067cc50	00472033	14	bytes	unused	DIFF at 0 CALL _free not 504e94ff	??1?$vector@W4EOpinionAttitudeType@@V?$allocator@W4EOpinionAttitudeType@@@std@@@std@@QAE@XZ
+0067cdd0	00431f10	102	bytes	USED by ??4CParentDefClassBase@@QAEAAV0@ABV0@@Z, ??4CBlurredAttitudesDef@@QAEAAV0@ABV0@@Z	DIFF at 0	??4CDefClassBase@@QAEAAV0@ABV0@@Z
+0067cdd0	00472033	14	bytes	unused	DIFF at 0 CALL _free not 504e94ff	??1?$vector@W4EOpinionAttitudeType@@V?$allocator@W4EOpinionAttitudeType@@@std@@@std@@QAE@XZ
