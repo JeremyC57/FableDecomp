@@ -1,0 +1,4 @@
+# leaf ??$_Destroy@VCIcicleData@CModeIceTrollGroundSmashIcicleAssault@NCreatureMode@@@std@@YIXPAVCIcicleData@CModeIceTrollGroundSmashIcicleAssault@NCreatureMode@@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	??1?$CIntelligentPointer@VCThing@@@@UAE@XZ
+EQ	EQ	0073cf70	b,c	pickany	19	19	n	n	??1CIcicleData@CModeIceTrollGroundSmashIcicleAssault@NCreatureMode@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	40	-	n	n	??_GCIcicleData@CModeIceTrollGroundSmashIcicleAssault@NCreatureMode@@QAEPAXI@Z

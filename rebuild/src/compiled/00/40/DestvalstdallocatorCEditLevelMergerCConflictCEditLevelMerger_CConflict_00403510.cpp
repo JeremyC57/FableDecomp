@@ -1,47 +1,14 @@
-// Leaf: ?Dest_val@@YIXPAUHost@@@Z
-// std::_Dest_val<std::allocator<CEditLevelMerger::CConflict>, CEditLevelMerger::CConflict>(CConflict*) -- destroy one CConflict in place
-// Retail: Fable.exe (TLC, VC7.1) @ 0x00403510, 61 bytes. Callees: member destructor A 0x00598000 (x4), member destructor B 0x0059B5D0 (x2).
-//
-// STLport's allocator "destroy" hook as instantiated for a vector<CEditLevelMerger::CConflict>: it
-// simply runs the CConflict destructor on the element. CConflict is the level-merge tool's record of one
-// clash between two edits of a map; it owns six sub-objects of two kinds, which the synthesised
-// destructor tears down in reverse declaration order (+0xBC, +0xB8, +0x94, +0x30, +0x2C, then +0x0C).
-// Only the level editor's merge path creates these, so in the shipped game the element count is
-// normally zero and this is never reached.
-//
-// Matching: a straight run of __fastcall member-destructor calls; the last one becomes a
-// `pop esi; jmp dtorA` tail. Mirrors _Dest_val<allocator<CMacro>,CMacro> at 0x004047A0.
-
-
-
+// CSystemManagerInit::~CSystemManagerInit() -- the implicit destructor: six strings, last member first
+// Leaf: ??1CSystemManagerInit@@QAE@XZ
+// Retail: Fable.exe (TLC, VC7.1) function @ 0x00403510, 61 bytes, thiscall.
+// Name: FableWin.pdb and Ego_d.pdb (main.obj); compiler-generated there. The strings are TempPath +0xBC, LogfileName +0xB8, the string of
+//    DisplayManagerInit at +0x94, StreamingFontBankHandle +0x30, FontBankHandle +0x2C and AppName +0x0C.
+// Callees: CWideString::~CWideString 0x0099B510 (four), CCharString::~CCharString 0x0099EAE0 (two).
 #define FABLE_RETAIL_CWIDESTRING
 #define FABLE_RETAIL_CCHARSTRING
-#include "fable_string.h"
-
-// CEditLevelMerger::CConflict, as far as the destructor touches it.
-struct Host {
-    char     pad0[0x0c];   // leading plain data
-    CWideString  m_0c;         // first owned sub-object (destroyed last, as the tail call)
-    char     pad1[0x2c - 0x10];
-    CCharString  m_2c;         // owned sub-object
-    CCharString  m_30;         // owned sub-object
-    char     pad2[0x94 - 0x34];
-    CWideString  m_94;         // owned sub-object
-    char     pad3[0xb8 - 0x98];
-    CWideString  m_b8;         // owned sub-object
-    CWideString  m_bc;         // last declared, destroyed first
-};
-
-// Naming (NF449 gen, 2026-11-25): callee-only respell of this row's destructor stand-in calls to the PDB destructor (T1 tracker;
-//   target self rows' Leaf), as a qualified destructor call on a bodiless declaration (no layout; rulings r2/r3):
-//   0x0099B510 ??1CWideString@@QAE@XZ (was @dtorA_0099b510@4)
-void __fastcall Dest_val(Host* self)
-{
-    // Reverse declaration order.
-    self->m_bc.~CWideString();
-    self->m_b8.~CWideString();
-    self->m_94.~CWideString();
-    self->m_30.~CCharString();
-    self->m_2c.~CCharString();
-    self->m_0c.~CWideString();
+#define FABLE_RETAIL_CSYSTEMMANAGER
+#include "engine/CSystemManagerInit.h"
+namespace {
+// Fidelity: scaffolding, not retail: makes the compiler emit the implicit destructor.
+void DestroyInit(CSystemManagerInit* object) { object->CSystemManagerInit::~CSystemManagerInit(); }
 }

@@ -1,0 +1,4 @@
+# leaf ?resize@CArrayPair@@QAEXIABUPair@@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	?begin@CArrayPair@@QBEPAUPair@@XZ
+NOADDR	NOADDR	-	-	pickany	4	-	n	n	?end@CArrayPair@@QBEPAUPair@@XZ
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	?size@CArrayPair@@QBEIXZ

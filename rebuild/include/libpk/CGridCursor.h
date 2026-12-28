@@ -8,6 +8,9 @@
 struct CVector3 {
     C3DVector Coordinates;
     C2DVector GetXY() const;
+#ifdef FABLE_RETAIL_CVECTOR3_GETMAGNITUDEANDNORMALISE
+    float GetMagnitudeAndNormalise();                          // opt-in: 0x00C258D0; the zero vector stays as it is and gives 0
+#endif
 #ifdef FABLE_RETAIL_CGRIDCURSOR_LIFETIME
     CVector3() : Coordinates(0.0f, 0.0f, 0.0f) { }             // the zeroes are stored after the member before it: a constructor of its own
 #endif

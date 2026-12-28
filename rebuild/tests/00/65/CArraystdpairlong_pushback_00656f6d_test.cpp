@@ -1,101 +1,30 @@
+// Behaviour test for 0x00656F6D: std::vector<CIntelligentPointer<CParticleEmitter>>::resize(n, x)
+// It links the row's own object. Expected from the code of Fable.exe: below the size, erase from n to the end; else _M_fill_insert of the missing elements at the end, also for none.
 #include <stdio.h>
-
-struct Pair {
-    long first;
-    long second;
-};
-
-struct CArrayPair {
-    Pair* _First;
-    Pair* _Last;
-
-    Pair* begin() const { return _First; }
-    Pair* end() const   { return _Last; }
-    unsigned int size() const { return (unsigned int)(_Last - _First); }
-
-    void erase_00656202(Pair* _F, Pair* _L);
-    void _Insert_n_006568f2(Pair* _Where, unsigned int _Count, const Pair& _Val);
-
-    void resize(unsigned int _Newsize, const Pair& _Val);
-};
-
-// Stub definitions of the masked members so the link resolves and the two
-// dispatch branches are exercised.  These record which branch ran and with
-// what arguments (offsets/counts), without doing real reallocation.
-static int   g_eraseCalled;
-static long  g_eraseFromIdx;   // begin()+_Newsize as an index
-static long  g_eraseCount;     // end()-first, number erased
-
-static int          g_insertCalled;
-static unsigned int g_insertCount;
-static long         g_insertValFirst;
-static long         g_insertValSecond;
-
-void CArrayPair::erase_00656202(Pair* _F, Pair* _L)
-{
-    g_eraseCalled  = 1;
-    g_eraseFromIdx = (long)(_F - _First);
-    g_eraseCount   = (long)(_L - _F);
-}
-
-void CArrayPair::_Insert_n_006568f2(Pair* _Where, unsigned int _Count, const Pair& _Val)
-{
-    g_insertCalled    = 1;
-    g_insertCount     = _Count;
-    g_insertValFirst  = _Val.first;
-    g_insertValSecond = _Val.second;
-    // _Where should be end().
-    if (_Where != _Last) g_insertCalled = 2;
-}
-
+#include <string.h>
+static int g_fails; static char g_log[512];
+#define CHECK(c) do { if (!(c)) { ++g_fails; printf("line %d: %s\n", __LINE__, #c); } } while (0)
+#define EXPECT(s) do { if (strcmp(g_log, s)) { ++g_fails; printf("line %d: ran      %s\n   expected %s\n", __LINE__, g_log, s); } g_log[0] = 0; } while (0)
+static char g_object[0x400]; static bool g_on;                                             // the C library frees memory of its own before and after the test
+static void Say(const char* what, void* p) { char b[32]; sprintf(b, "%s@%x ", what, (int)((char*)p - g_object)); strcat(g_log, b); }     // what happened, and the place in the object
+template<class T> static T& At(void* object, int offset) { return *(T*)((char*)object + offset); }
+extern "C" void __fastcall Function(void* vector, void* edx, unsigned int n, const void* value);
+#pragma comment(linker, "/alternatename:@Function@16=?resize@?$vector@V?$CIntelligentPointer@VCParticleEmitter@NParticleEngine@@@@V?$allocator@V?$CIntelligentPointer@VCParticleEmitter@NParticleEngine@@@@@std@@@std@@QAEXIABV?$CIntelligentPointer@VCParticleEmitter@NParticleEngine@@@@@Z")
+static char g_items[0x400]; static void* g_vector[3]; static char g_value[0x40]; static char* g_first; static char* g_last; static char* g_place; static unsigned int g_count; static int g_erased, g_filled;
+extern "C" void* __fastcall Erase(void* vector, void*, char* first, char* last) { CHECK(vector == g_vector); ++g_erased; g_first = first; g_last = last; return first; }
+#pragma comment(linker, "/alternatename:?erase@?$vector@V?$CIntelligentPointer@VCParticleEmitter@NParticleEngine@@@@V?$allocator@V?$CIntelligentPointer@VCParticleEmitter@NParticleEngine@@@@@std@@@std@@QAEPAV?$CIntelligentPointer@VCParticleEmitter@NParticleEngine@@@@PAV3@0@Z=@Erase@16")
+extern "C" void __fastcall Fill(void* vector, void*, char* place, unsigned int count, const void* value) { CHECK(vector == g_vector && value == g_value); ++g_filled; g_place = place; g_count = count; }
+#pragma comment(linker, "/alternatename:?_M_fill_insert@?$vector@V?$CIntelligentPointer@VCParticleEmitter@NParticleEngine@@@@V?$allocator@V?$CIntelligentPointer@VCParticleEmitter@NParticleEngine@@@@@std@@@std@@QAEXPAV?$CIntelligentPointer@VCParticleEmitter@NParticleEngine@@@@IABV3@@Z=@Fill@20")
 int main()
 {
-    Pair buf[5];
-    int i;
-    for (i = 0; i < 5; ++i) { buf[i].first = i; buf[i].second = i * 10; }
-
-    Pair val;
-    val.first = 0x1111;
-    val.second = 0x2222;
-
-    int ok = 1;
-
-    // Case 1: newsize (7) >= size (5) -> INSERT branch, count = 2.
-    CArrayPair a;
-    a._First = &buf[0];
-    a._Last  = &buf[5];   // size == 5
-    g_eraseCalled = g_insertCalled = 0;
-    g_insertCount = 0;
-    a.resize(7u, val);
-    if (g_insertCalled != 1) ok = 0;            // ran and _Where==end()
-    if (g_eraseCalled != 0) ok = 0;
-    if (g_insertCount != 2u) ok = 0;            // 7 - 5
-    if (g_insertValFirst != 0x1111) ok = 0;
-    if (g_insertValSecond != 0x2222) ok = 0;
-
-    // Case 2: newsize (3) < size (5) -> ERASE branch, from idx 3, count 2.
-    CArrayPair b;
-    b._First = &buf[0];
-    b._Last  = &buf[5];   // size == 5
-    g_eraseCalled = g_insertCalled = 0;
-    b.resize(3u, val);
-    if (g_eraseCalled != 1) ok = 0;
-    if (g_insertCalled != 0) ok = 0;
-    if (g_eraseFromIdx != 3) ok = 0;            // begin()+3
-    if (g_eraseCount != 2) ok = 0;              // end() - (begin()+3)
-
-    // Case 3: newsize == size (5) -> INSERT branch (jae), count 0.
-    CArrayPair c;
-    c._First = &buf[0];
-    c._Last  = &buf[5];
-    g_eraseCalled = g_insertCalled = 0;
-    g_insertCount = 999u;
-    c.resize(5u, val);
-    if (g_insertCalled != 1) ok = 0;
-    if (g_eraseCalled != 0) ok = 0;
-    if (g_insertCount != 0u) ok = 0;
-
-    if (ok) printf("CARRAY_PAIR_RESIZE_00656F6D_TEST PASS\n");
-    else    printf("CARRAY_PAIR_RESIZE_00475E92_TEST FAIL\n");
-    return ok ? 0 : 1;
+    g_on = true;
+    for (int size = 0; size < 6; ++size) for (int n = 0; n < 10; ++n) {
+        g_vector[0] = g_items; g_vector[1] = g_items + size * 8; g_vector[2] = g_items + sizeof g_items; g_erased = g_filled = 0; Function(g_vector, 0, n, g_value);
+        if (n < size) CHECK(g_erased == 1 && !g_filled && g_first == g_items + n * 8 && g_last == g_items + size * 8);
+        else CHECK(!g_erased && g_filled == 1 && g_place == g_items + size * 8 && g_count == (unsigned int)(n - size));
+        CHECK(g_vector[0] == g_items && g_vector[1] == g_items + size * 8 && g_vector[2] == g_items + sizeof g_items);
+    }
+    g_on = false;
+    printf(g_fails ? "00656f6d_TEST FAIL\n" : "CARRAY_PAIR_RESIZE_00656F6D_TEST PASS\n");
+    return g_fails ? 1 : 0;
 }

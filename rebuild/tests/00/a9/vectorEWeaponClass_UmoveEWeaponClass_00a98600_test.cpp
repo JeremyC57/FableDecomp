@@ -1,35 +1,32 @@
-#include <cstdio>
-typedef int EWeaponClass;
-struct Iter8 { EWeaponClass* a; EWeaponClass* b; };
-
-static Iter8* g_last_tmp;
-static int g_last_first;
-static void* g_last_self;
-
-EWeaponClass* callee_a98540_00a98540(void* self, int first, Iter8* tmp)
-{
-    g_last_self = self;
-    g_last_first = first;
-    g_last_tmp = tmp;
-    return tmp->a;
-}
-
-EWeaponClass* f_model(void* self, int first)
-{
-    Iter8 tmp;
-    tmp.a = 0;
-    tmp.b = 0;
-    return callee_a98540_00a98540(self, first, &tmp);
-}
-
+// Behaviour test for 0x00A98600: std::vector<CCountedPointer<C3DClothPrimitive> >::resize(n)
+// It links the row's own object. Expected from the code of Fable.exe: new elements are null pointers without a count; elements that go give their reference back, those that stay keep theirs.
+#include <stdio.h>
+#include <string.h>
+static int g_fails; static char g_log[512];
+#define CHECK(c) do { if (!(c)) { ++g_fails; printf("line %d: %s\n", __LINE__, #c); } } while (0)
+#define EXPECT(s) do { if (strcmp(g_log, s)) { ++g_fails; printf("line %d: ran      %s\n   expected %s\n", __LINE__, g_log, s); } g_log[0] = 0; } while (0)
+static char g_object[0x400]; static bool g_on;                                             // the C library frees memory of its own before and after the test
+static void Say(const char* what, void* p) { char b[32]; sprintf(b, "%s@%x ", what, (int)((char*)p - g_object)); strcat(g_log, b); }     // what happened, and the place in the object
+template<class T> static T& At(void* object, int offset) { return *(T*)((char*)object + offset); }
+extern "C" void __fastcall Function(void* vector, void* edx, unsigned int n);
+#pragma comment(linker, "/alternatename:@Function@12=?resize@?$vector@V?$CCountedPointer@VC3DClothPrimitive@@@@V?$allocator@V?$CCountedPointer@VC3DClothPrimitive@@@@@std@@@std@@QAEXI@Z")
+struct Info { unsigned long RefCount; void (__fastcall* DeleteFunc)(void*); void* Data; }; struct Pointer { void* Data; Info* Count; }; struct Vector { Pointer* First; Pointer* Last; Pointer* End; };
+static void __fastcall Never(void*) { CHECK(false); }
+extern "C" void* __cdecl malloc(unsigned int); extern "C" void __cdecl free(void*);
+void __cdecl operator delete(void*) { CHECK(false); }
 int main()
 {
-    EWeaponClass* r = f_model((void*)0x1234, 0x5678);
-    if (g_last_first == 0x5678 && g_last_self == (void*)0x1234 &&
-        g_last_tmp->a == 0 && g_last_tmp->b == 0 && r == 0) {
-        printf("PARITY_OK_a98600\n");
-    } else {
-        printf("FAIL\n");
+    g_on = true;
+    for (int room = 0; room < 2; ++room) for (int size = 0; size < 5; ++size) for (int n = 0; n < 9; ++n) {
+        Vector v; static Info info[5]; static char data[5]; int i, space = room ? 12 : size; v.First = space ? (Pointer*)malloc(space * 8) : 0; v.Last = v.First + size; v.End = v.First + space;
+        for (i = 0; i < 5; ++i) { info[i].RefCount = 3; info[i].DeleteFunc = Never; info[i].Data = data + i; }
+        for (i = 0; i < size; ++i) { v.First[i].Data = data + i; v.First[i].Count = info + i; }
+        Function(&v, 0, n); CHECK(v.Last - v.First == n && v.End >= v.Last);
+        for (i = 0; i < n; ++i) CHECK(i < size ? v.First[i].Data == data + i && v.First[i].Count == info + i : !v.First[i].Data && !v.First[i].Count);
+        for (i = 0; i < 5; ++i) CHECK(info[i].RefCount == (unsigned long)(i < size && i >= n ? 2 : 3));
+        free(v.First);
     }
-    return 0;
+    g_on = false;
+    printf(g_fails ? "00a98600_TEST FAIL\n" : "PARITY_OK_a98600\n");
+    return g_fails ? 1 : 0;
 }

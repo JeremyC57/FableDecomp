@@ -1,0 +1,66 @@
+addr       parity           behav  name
+00403510   RELOCATION_MATCH PASS   ~CSystemManagerInit
+00440650   RELOCATION_MATCH PASS   ~_List_base
+00475e92   RELOCATION_MATCH PASS   resize
+00593764   RELOCATION_MATCH PASS   clear
+0070b8a0   RELOCATION_MATCH PASS   clear
+0073dec0   RELOCATION_MATCH PASS   CIcicleData>
+007cbc80   RELOCATION_MATCH PASS   ~list
+009ab7c0   RELOCATION_MATCH PASS   ~_Rb_tree
+00b840a0   RELOCATION_MATCH PASS   resize
+00f35450   RELOCATION_MATCH PASS   resize
+
+WINS: 10
+  00403510 RELOCATION_MATCH CSystemManagerInit::??1CSystemManagerInit@@QAE@XZ
+  00440650 RELOCATION_MATCH std::_List_base<NPlayerGui::CScreenMessage>::??1?$_List_base@VCScreenMessage@NPlayerGui@@V?$allocator@VCScreenMessage@NPlayerGui@@@std@@@std@@QAE@XZ
+  00475e92 RELOCATION_MATCH std::vector<C2DVector>::?resize@?$vector@VC2DVector@@V?$allocator@VC2DVector@@@std@@@std@@QAEXIABVC2DVector@@@Z
+  00593764 RELOCATION_MATCH std::_List_base<std::pair<CCharString,CCharString>>::?clear@?$_List_base@U?$pair@VCCharString@@V1@@std@@V?$allocator@U?$pair@VCCharString@@V1@@std@@@2@@std@@QAEXXZ
+  0070b8a0 RELOCATION_MATCH std::_List_base<CAnimSet>::?clear@?$_List_base@VCAnimSet@@V?$allocator@VCAnimSet@@@std@@@std@@QAEXXZ
+  0073dec0 RELOCATION_MATCH std::??$_Destroy@VCIcicleData@CModeIceTrollGroundSmashIcicleAssault@NCreatureMode@@@std@@YIXPAVCIcicleData@CModeIceTrollGroundSmashIcicleAssault@NCreatureMode@@@Z
+  007cbc80 RELOCATION_MATCH std::list<std::pair<CIntelligentPointer<CThingObject>,bool>>::??1?$list@U?$pair@V?$CIntelligentPointer@VCThingObject@@@@_N@std@@V?$allocator@U?$pair@V?$CIntelligentPointer@VCThingObject@@@@_N@std@@@2@@std@@QAE@XZ
+  009ab7c0 RELOCATION_MATCH std::_Rb_tree<CWideString,CWideString,std::_Identity<CWideString>,std::less<CWideString>,std::allocator<CWideString>>::??1?$_Rb_tree@VCWideString@@V1@U?$_Identity@VCWideString@@@std@@U?$less@VCWideString@@@3@V?$allocator@VCWideString@@@3@@std@@QAE@XZ
+  00b840a0 RELOCATION_MATCH std::vector<CCountedPointer<CParticleSimulation>>::?resize@?$vector@V?$CCountedPointer@VCParticleSimulation@@@@V?$allocator@V?$CCountedPointer@VCParticleSimulation@@@@@std@@@std@@QAEXI@Z
+  00f35450 RELOCATION_MATCH std::vector<CHeroSoulsRoundDef>::?resize@?$vector@VCHeroSoulsRoundDef@@V?$allocator@VCHeroSoulsRoundDef@@@std@@@std@@QAEXIABVCHeroSoulsRoundDef@@@Z
+addr       parity           behav  name
+0043fe40   RELOCATION_MATCH PASS   clear
+00470a28   WARN RELOC_NAME: ?erase@?$vector@U?$pair@KVCDefString@@@std@@V?$allocator@U?$pair@KVCDefString@@@std@@@2@@std@@QAEPAU?$pair@KVCDefString@@@2@PAU32@0@Z -> 00470a66 labelled 'std::std::vector_copy_8byte_pair_norealloc'
+00470a28   RELOCATION_MATCH PASS   resize
+00591f62   RELOCATION_MATCH PASS   ~pair
+00656f6d   RELOCATION_MATCH PASS   resize
+0070d510   RELOCATION_MATCH PASS   ClearCombinationAnims
+0078df30   RELOCATION_MATCH PASS   ~PerCreatureInfo
+008fcf30   MATCH            PASS   UpdateMain
+009ac3c0   RELOCATION_MATCH PASS   ~set
+00c1d4e0   RELOCATION_MATCH PASS   NormaliseAxes
+
+WINS: 9
+  0043fe40 RELOCATION_MATCH std::_List_base<NPlayerGui::CScreenMessage>::?clear@?$_List_base@VCScreenMessage@NPlayerGui@@V?$allocator@VCScreenMessage@NPlayerGui@@@std@@@std@@QAEXXZ
+  00470a28 RELOCATION_MATCH std::vector<std::pair<unsigned_long,CDefString>>::?resize@?$vector@U?$pair@KVCDefString@@@std@@V?$allocator@U?$pair@KVCDefString@@@std@@@2@@std@@QAEXIABU?$pair@KVCDefString@@@2@@Z
+  00591f62 RELOCATION_MATCH std::pair<CCharString,CCharString>::??1?$pair@VCCharString@@V1@@std@@QAE@XZ
+  00656f6d RELOCATION_MATCH std::vector<CIntelligentPointer<NParticleEngine::CParticleEmitter>>::?resize@?$vector@V?$CIntelligentPointer@VCParticleEmitter@NParticleEngine@@@@V?$allocator@V?$CIntelligentPointer@VCParticleEmitter@NParticleEngine@@@@@std@@@std@@QAEXIABV?$CIntelligentPointer@VCParticleEmitter@NParticleEngine@@@@@Z
+  0070d510 RELOCATION_MATCH CAnimateThing::?ClearCombinationAnims@CAnimateThing@@QAEXXZ
+  0078df30 RELOCATION_MATCH CTCDivineWrath::PerCreatureInfo::??1PerCreatureInfo@CTCDivineWrath@@QAE@XZ
+  008fcf30 MATCH CAIStateGroupBase::?UpdateMain@CAIStateGroupBase@@QAEXXZ
+  009ac3c0 RELOCATION_MATCH std::set<CWideString>::??1?$set@VCWideString@@U?$less@VCWideString@@@std@@V?$allocator@VCWideString@@@3@@std@@QAE@XZ
+  00c1d4e0 RELOCATION_MATCH CMatrix3x4::?NormaliseAxes@CMatrix3x4@@QAEXXZ
+addr       parity           behav  name
+004404b0   RELOCATION_MATCH PASS   CSetTextInfo>
+00475dfa   RELOCATION_MATCH PASS   GFSerialiseVectorBinaryIn<C2DVector>
+00592701   RELOCATION_MATCH PASS   `scalar deleting destructor'
+006d5ac0   RELOCATION_MATCH PASS   InitCreaturePosition
+0073cf70   RELOCATION_MATCH PASS   ~CIcicleData
+007936c0   RELOCATION_MATCH PASS   ~PerCreatureInfo
+009aa880   RELOCATION_MATCH PASS   _M_erase
+00a98600   RELOCATION_MATCH PASS   resize
+00f34c50   RELOCATION_MATCH PASS   resize
+
+WINS: 9
+  004404b0 RELOCATION_MATCH std::??$_Destroy@VCSetTextInfo@CSubtitleRenderer@@@std@@YIXPAVCSetTextInfo@CSubtitleRenderer@@@Z
+  00475dfa RELOCATION_MATCH _global::??$GFSerialiseVectorBinaryIn@VC2DVector@@@@YIXAAVCMemoryDataInputStream@@AAV?$vector@VC2DVector@@V?$allocator@VC2DVector@@@std@@@std@@@Z
+  00592701 RELOCATION_MATCH std::pair<CCharString,CCharString>::??_G?$pair@VCCharString@@V1@@std@@QAEPAXI@Z
+  006d5ac0 RELOCATION_MATCH CThingAICreature::?InitCreaturePosition@CThingAICreature@@QAEXXZ
+  0073cf70 RELOCATION_MATCH NCreatureMode::CModeIceTrollGroundSmashIcicleAssault::CIcicleData::??1CIcicleData@CModeIceTrollGroundSmashIcicleAssault@NCreatureMode@@QAE@XZ
+  007936c0 RELOCATION_MATCH CTCUnholyPower::PerCreatureInfo::??1PerCreatureInfo@CTCUnholyPower@@QAE@XZ
+  009aa880 RELOCATION_MATCH std::_Rb_tree<CWideString,CWideString,std::_Identity<CWideString>,std::less<CWideString>,std::allocator<CWideString>>::?_M_erase@?$_Rb_tree@VCWideString@@V1@U?$_Identity@VCWideString@@@std@@U?$less@VCWideString@@@3@V?$allocator@VCWideString@@@3@@std@@AAEXPAU?$_Rb_tree_node@VCWideString@@@2@@Z
+  00a98600 RELOCATION_MATCH std::vector<CCountedPointer<C3DClothPrimitive>>::?resize@?$vector@V?$CCountedPointer@VC3DClothPrimitive@@@@V?$allocator@V?$CCountedPointer@VC3DClothPrimitive@@@@@std@@@std@@QAEXI@Z
+  00f34c50 RELOCATION_MATCH std::vector<CArenaRoundDef>::?resize@?$vector@VCArenaRoundDef@@V?$allocator@VCArenaRoundDef@@@std@@@std@@QAEXIABVCArenaRoundDef@@@Z

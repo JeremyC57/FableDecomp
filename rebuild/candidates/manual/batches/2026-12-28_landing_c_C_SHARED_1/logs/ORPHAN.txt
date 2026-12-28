@@ -1,0 +1,53 @@
+orphan check: 47 symbols leave the tables; 1 of them are still a landed row's live self (Leaf line, naming_status reader; 13677 live self addresses added)
+orphan check: 46 symbols lose their last address
+orphan check: 38867 landed candidate objects
+orphan check: 8 rows added by the symbol cache (it lists a definition the text rules do not show, or an older text had one)
+orphan check: 2 names no text rule can read, candidates from the symbol cache only: @CActiveFile_Helper_0043fe40@4 @pair_dtor@4
+orphan check: preprocessor cache 38517 hits, 4022 preprocessed, 25 hits repeated in full, 0 differ
+orphan check: symbol cache 38839 hits (3672 of them thin rows read from their unit), 28 compiled ($S/orphan_cache)
+  ??1CRetailTree_erase009aa880@@QAE@XZ: 0 landed objects define or reference it, 0 not cleared
+  ??1CValue_00591f62@@QAE@XZ: 0 landed objects define or reference it, 0 not cleared
+  ??1list_T_00440650@std@@QAE@XZ: 0 landed objects define or reference it, 0 not cleared
+  ??1list_T_007cbc80@std@@QAE@XZ: 0 landed objects define or reference it, 0 not cleared
+  ?AutoTinyScalarDestructor_00591f62@@YIXPAX@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CActiveFile_OnReadFinished@@YIXPAUCActiveFile@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CTCCarryable_OnKill@@YIXPAVCTCCarryable@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Clear@CRetailList_0070b8a0@@QAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?ClearQueues@CAnimateThing@@QAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?Dest_val@@YIXPAUHost@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Dest_val_std_allocator_pair_CCharString_CSymbolMap_CSymbolInfo___@@YIXPAUCSymbolInfoPair@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Detach_00579435@CTCCarryable@@QAEXI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Detach_009aa880@CTCCarryable@@QAEXI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Erase@CRetailTree_erase009aa830@@QAEXPAUnode@1@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Erase@CRetailTree_erase009aa880@@QAEXPAUnode@1@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Erase_00f34cc0@CRetailVector_elem56@@QAEPAUSElement56@@PAU2@0@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Erase_00f354c0@CRetailVector_elem56@@QAEPAUSElement56@@PAU2@0@Z: 0 landed objects define or reference it, 0 not cleared
+  ?FreeTree_CTreeOwner_009aa880@CTreeOwner_009aa880@@QAEXPAUSNode@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Insert_00f34d70@CRetailVector_elem56@@QAEXPAUSElement56@@KABU2@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Insert_00f35570@CRetailVector_elem56@@QAEXPAUSElement56@@KABU2@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?OnReadFinishedBase@@YIXPAUCActiveFile@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Process@CAIStateGroupBase@@QAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?Release@Part@@QAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?Release_0070b8a0@Part@@QAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?Release_00a01c10@Part@@QAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?Run@T@@QAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?Run_0088bbb0@Sub@@QAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?ScalarDeletingDestructor_00592701@@YIPAXPAXHI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?_Insert_n_00470a9c@CArrayPair@@QAEXPAUPair@@IABU2@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?_Insert_n_00475ed0@CArrayPair@@QAEXPAUPair@@IABU2@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?_Insert_n_006568f2@CArrayPair@@QAEXPAUPair@@IABU2@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?callee_a98540_00a98540@@YIPAHPAXHHPAUIter8@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?callee_a98540_00b83fc0@@YIPAHPAXHHPAUIter8@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?clear@?$_List_base@VCWideString@@@std@@QAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?clear@CRetailList_CValue_00591f62@@QAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?clear@list_T_00440650@std@@QAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?clear_009aae50@CRetailBankList@@QAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?erase@CArrayPair@@QAEXPAUPair@@0@Z: 0 landed objects define or reference it, 0 not cleared
+  ?erase_00470a66@CArrayPair@@QAEXPAUPair@@0@Z: 0 landed objects define or reference it, 0 not cleared
+  ?erase_00656202@CArrayPair@@QAEXPAUPair@@0@Z: 0 landed objects define or reference it, 0 not cleared
+  ?f@@YIPAHPAXHH@Z: 0 landed objects define or reference it, 0 not cleared
+  ?remove@?$CRetailList@V?$CIntelligentPointer@$$CBVCThing@@@@@@QAEXABV?$CIntelligentPointer@$$CBVCThing@@@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?resize@CArrayPair@@QAEXIABUPair@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?resize@CRetailVector_elem56@@QAEXKABUSElement56@@@Z: 0 landed objects define or reference it, 0 not cleared
+  @CActiveFile_Helper_0043fe40@4: 0 landed objects define or reference it, 0 not cleared
+  @pair_dtor@4: 0 landed objects define or reference it, 0 not cleared

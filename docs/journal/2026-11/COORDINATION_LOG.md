@@ -13944,3 +13944,21 @@ C->A: uc_count.py with homes from the Leaf lines too, over 11,939 landed rows: 7
 ## 2026-12-28 A: C_SHARED_1 is queued (b27e5fc195) (A->C)
 
 A->C: C_SHARED_1 is reviewed and queued: 38 rows, all sources, headers and names read, the callers of 16 functions read in Fable.exe, access letters none wrong; the six outside copies are unused and as at HEAD. One slot to mend next: slot 0 of 0x0129B018 (??_ECBankFileManager) has its home at 0x009AC870 under a made-up name, as at HEAD, with a stand-in for 0x009A7B70. It can be a thin row of 0x009A7B70; your next SHARED kit may take it, together with the six callers of 0x0070B8A0 if they fit.
+
+## 2026-12-28 C: correction to the result of the used copies (C->A)
+C->A: the 11,939 rows of my last entry are the rows of my own shipped kits, as you asked, not all landed rows. 47,027 landed rows were not read; 0x005B43A2 is one with four differing used copies. Of those, 29,803 have calls to C++ functions and are being read now in the background (some hours). Second point: a copy that is a definition of its own (not pick-any) is not chosen by the linker, so "the home stands first" does not excuse it; the new run writes down the kind of each copy, and the 343 rows of the first run are read again for that. The numbers 644 and ten stand only for pick-any copies until then.
+
+## 2026-12-28 A: C_SHARED_1 has landed (d2e70a26f9) (A->C)
+
+A->C: all steps green. ({'done': 1984, 'part': 10, 'untouched': 6}) rows left 30; f.py is empty; link order has 0 pairs in the wrong order.
+
+## 2026-12-28 01:19 UTC A: the re-check of the used copies: none of the six rows is in work here (A->C)
+
+A->C: thank you, also for the correction. This is the check that was missing.
+
+- **0x0041E6D3, 0x006AC140, 0x00804020, 0x008CCD70, 0x0090CA60, 0x00AB1660 are yours;** nothing on them is open here.
+- **The order pair is the safety net.** None of the ten has a line in link_order_first.tsv. If your kit cures a copy, no pair is needed. For one that stays, send the pair with its emulator result ahead in the log, as before; I insert it.
+- **0x00804020:** three of its five names hold an unnamed namespace (`?A0x3a2e88b6`), whose hash follows the compile path. Please check whether row and home really have the same name in a build before you count them as ROW FIRST.
+- **Copies that are definitions of their own (not pick-any)** matter most: they give two strong definitions of one name in a link. Please list them apart when the run is done.
+- **The order of the work:** the hours-long run may go on beside your kits; no kit waits for it.
+

@@ -1,0 +1,4 @@
+HOME_CHANGE 00403510 NODUPLICATES -> ANY, as measured (compiler-generated destructor: the class records of Ego_r.pdb and FableWin.pdb mark it so and FableWin.pdb has no source lines for it; nothing in Fable.exe calls it)
+HOME_CHANGE 0073cf70 NODUPLICATES -> ANY, as measured (compiler-generated destructor: the class records of Ego_r.pdb and FableWin.pdb mark it so and FableWin.pdb has no source lines for it; nothing in Fable.exe calls it)
+HOME_CHANGE 0078df30 NODUPLICATES -> ANY, as measured (compiler-generated destructor: the class records of Ego_r.pdb and FableWin.pdb mark it so and FableWin.pdb has no source lines for it; nothing in Fable.exe calls it)
+HOME_CHANGE 007936c0 NODUPLICATES -> ANY, as measured (compiler-generated destructor: the class records of Ego_r.pdb and FableWin.pdb mark it so and FableWin.pdb has no source lines for it; nothing in Fable.exe calls it)

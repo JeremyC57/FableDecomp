@@ -1,38 +1,23 @@
-#include <cstdio>
-
-// Behaviour model: _Dest_val destroys 3 consecutive elements at stride 0x0c, in order 0,1,2.
-struct Pair { char data[0x0c]; };
-
-static int g_destroyed[3];
-static int g_count = 0;
-static Pair* g_base = 0;
-
-static void pair_dtor(Pair* self) {
-    int idx = (int)(self - g_base);
-    if (idx >= 0 && idx < 3) g_destroyed[g_count] = idx;
-    g_count++;
-}
-
-static void Dest_val(Pair* p) {
-    pair_dtor(&p[0]);
-    pair_dtor(&p[1]);
-    pair_dtor(&p[2]);
-}
-
-int main() {
-    Pair arr[3];
-    g_base = arr;
-    g_count = 0;
-    Dest_val(arr);
-    // Expect exactly 3 destroys, in order 0,1,2.
-    if (g_count == 3 &&
-        g_destroyed[0] == 0 &&
-        g_destroyed[1] == 1 &&
-        g_destroyed[2] == 2 &&
-        sizeof(Pair) == 0x0c) {
-        printf("DESTVAL_OK\n");
-    } else {
-        printf("FAIL\n");
-    }
-    return 0;
+// Behaviour test for 0x00C1D4E0: CMatrix3x4::NormaliseAxes()
+// It links the row's own object. Expected from the code of Fable.exe: the vectors at 0, +C and +18 are normalised, in this order; the last row is not touched.
+#include <stdio.h>
+#include <string.h>
+static int g_fails; static char g_log[512];
+#define CHECK(c) do { if (!(c)) { ++g_fails; printf("line %d: %s\n", __LINE__, #c); } } while (0)
+#define EXPECT(s) do { if (strcmp(g_log, s)) { ++g_fails; printf("line %d: ran      %s\n   expected %s\n", __LINE__, g_log, s); } g_log[0] = 0; } while (0)
+static char g_object[0x400]; static bool g_on;                                             // the C library frees memory of its own before and after the test
+static void Say(const char* what, void* p) { char b[32]; sprintf(b, "%s@%x ", what, (int)((char*)p - g_object)); strcat(g_log, b); }     // what happened, and the place in the object
+template<class T> static T& At(void* object, int offset) { return *(T*)((char*)object + offset); }
+extern "C" void __fastcall Function(void* object);
+#pragma comment(linker, "/alternatename:@Function@4=?NormaliseAxes@CMatrix3x4@@QAEXXZ")
+extern "C" float __fastcall Normalise(void* vector) { Say("axis", vector); return 7.0f; }
+#pragma comment(linker, "/alternatename:?GetMagnitudeAndNormalise@CVector3@@QAEMXZ=@Normalise@4")
+int main()
+{
+    g_on = true;
+    for (int i = 0; i < 100; ++i) { Function(g_object); EXPECT("axis@0 axis@c axis@18 "); }          // a length left on the FPU stack would overflow it after eight calls
+    double a = 1.5, b = 2.25; CHECK(a * b == 3.375);
+    g_on = false;
+    printf(g_fails ? "00c1d4e0_TEST FAIL\n" : "DESTVAL_OK\n");
+    return g_fails ? 1 : 0;
 }

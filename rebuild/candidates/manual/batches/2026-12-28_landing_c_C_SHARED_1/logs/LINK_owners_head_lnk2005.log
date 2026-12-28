@@ -1,0 +1,15 @@
+004404b0.obj : error LNK2005: "void __fastcall Dest_val(struct Host *)" (?Dest_val@@YIXPAUHost@@@Z) already defined in 00403510.obj
+00475e92.obj : error LNK2005: "public: void __thiscall CArrayPair::resize(unsigned int,struct Pair const &)" (?resize@CArrayPair@@QAEXIABUPair@@@Z) already defined in 00470a28.obj
+00656f6d.obj : error LNK2005: "public: void __thiscall CArrayPair::resize(unsigned int,struct Pair const &)" (?resize@CArrayPair@@QAEXIABUPair@@@Z) already defined in 00470a28.obj
+0070d510.obj : error LNK2005: "public: void __thiscall Pair::Destroy(void)" (?Destroy@Pair@@QAEXXZ) already defined in 00591f62.obj
+0073cf70.obj : error LNK2005: "public: void __thiscall Pair::Destroy(void)" (?Destroy@Pair@@QAEXXZ) already defined in 00591f62.obj
+0073dec0.obj : error LNK2005: "public: void __thiscall Pair::Destroy(void)" (?Destroy@Pair@@QAEXXZ) already defined in 00591f62.obj
+0078df30.obj : error LNK2005: "public: void __thiscall Pair::Destroy(void)" (?Destroy@Pair@@QAEXXZ) already defined in 00591f62.obj
+007936c0.obj : error LNK2005: "public: void __thiscall Pair::Destroy(void)" (?Destroy@Pair@@QAEXXZ) already defined in 00591f62.obj
+007cbc20.obj : error LNK2005: "void __fastcall CActiveFile_OnReadFinished(struct CActiveFile *)" (?CActiveFile_OnReadFinished@@YIXPAUCActiveFile@@@Z) already defined in 00440d40.obj
+008fcf30.obj : error LNK2005: "public: void __thiscall T::Run(void)" (?Run@T@@QAEXXZ) already defined in 006d5ac0.obj
+009ab7c0.obj : error LNK2005: "public: __thiscall CRetailTree_erase009aa880::~CRetailTree_erase009aa880(void)" (??1CRetailTree_erase009aa880@@QAE@XZ) already defined in 009a7b70.obj
+009ac3c0.obj : error LNK2005: "public: __thiscall CRetailTree_erase009aa880::~CRetailTree_erase009aa880(void)" (??1CRetailTree_erase009aa880@@QAE@XZ) already defined in 009a7b70.obj
+009d31b0.obj : error LNK2005: "void __fastcall CTCCarryable_OnKill(class CTCCarryable *)" (?CTCCarryable_OnKill@@YIXPAVCTCCarryable@@@Z) already defined in 009aad20.obj
+00b840a0.obj : error LNK2005: "int * __fastcall f(void *,int,int)" (?f@@YIPAHPAXHH@Z) already defined in 00a98600.obj
+00f35450.obj : error LNK2005: "public: void __thiscall CRetailVector_elem56::resize(unsigned long,struct SElement56 const &)" (?resize@CRetailVector_elem56@@QAEXKABUSElement56@@@Z) already defined in 00f34c50.obj

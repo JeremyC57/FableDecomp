@@ -1,0 +1,4 @@
+# leaf ?_M_erase@?$_Rb_tree@VCWideString@@V1@U?$_Identity@VCWideString@@@std@@U?$less@VCWideString@@@3@V?$allocator@VCWideString@@@3@@std@@AAEXPAU?$_Rb_tree_node@VCWideString@@@2@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	18	-	n	n	?deallocate@?$allocator@U?$_Rb_tree_node@VCWideString@@@std@@@std@@QAEXPAU?$_Rb_tree_node@VCWideString@@@2@I@Z
+EQ	EQ	0040ec50	b,c	pickany	30	30	n	n	??_GCWideString@@QAEPAXI@Z
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	??$_Destroy@VCWideString@@@std@@YAXPAVCWideString@@@Z

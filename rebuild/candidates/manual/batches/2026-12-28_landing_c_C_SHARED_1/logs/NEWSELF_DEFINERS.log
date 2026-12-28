@@ -1,0 +1,37 @@
+orphan check: 33 symbols to census (--symbols)
+orphan check: 51123 landed candidate objects
+orphan check: preprocessor cache 55642 hits, 14 preprocessed, 25 hits repeated in full, 0 differ
+orphan check: symbol cache 51123 hits (4533 of them thin rows read from their unit), 0 compiled ($S/orphan_cache)
+  ??$_Destroy@VCIcicleData@CModeIceTrollGroundSmashIcicleAssault@NCreatureMode@@@std@@YIXPAVCIcicleData@CModeIceTrollGroundSmashIcicleAssault@NCreatureMode@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??$_Destroy@VCSetTextInfo@CSubtitleRenderer@@@std@@YIXPAVCSetTextInfo@CSubtitleRenderer@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??1?$_List_base@U?$pair@V?$CIntelligentPointer@VCThingObject@@@@_N@std@@V?$allocator@U?$pair@V?$CIntelligentPointer@VCThingObject@@@@_N@std@@@2@@std@@QAE@XZ: 3 landed objects define or reference it, 3 not cleared
+  ??1?$_List_base@VCScreenMessage@NPlayerGui@@V?$allocator@VCScreenMessage@NPlayerGui@@@std@@@std@@QAE@XZ: 5 landed objects define or reference it, 5 not cleared
+  ??1?$_Rb_tree@VCWideString@@V1@U?$_Identity@VCWideString@@@std@@U?$less@VCWideString@@@3@V?$allocator@VCWideString@@@3@@std@@QAE@XZ: 1 landed objects define or reference it, 1 not cleared
+  ??1?$list@U?$pair@V?$CIntelligentPointer@VCThingObject@@@@_N@std@@V?$allocator@U?$pair@V?$CIntelligentPointer@VCThingObject@@@@_N@std@@@2@@std@@QAE@XZ: 3 landed objects define or reference it, 3 not cleared
+  ??1?$list@VCScreenMessage@NPlayerGui@@V?$allocator@VCScreenMessage@NPlayerGui@@@std@@@std@@QAE@XZ: 5 landed objects define or reference it, 5 not cleared
+  ??1?$pair@VCCharString@@V1@@std@@QAE@XZ: 41 landed objects define or reference it, 41 not cleared
+  ??1?$set@VCWideString@@U?$less@VCWideString@@@std@@V?$allocator@VCWideString@@@3@@std@@QAE@XZ: 0 landed objects define or reference it, 0 not cleared
+  ??1CIcicleData@CModeIceTrollGroundSmashIcicleAssault@NCreatureMode@@QAE@XZ: 19 landed objects define or reference it, 19 not cleared
+  ??1CSystemManagerInit@@QAE@XZ: 2 landed objects define or reference it, 2 not cleared
+  ??1PerCreatureInfo@CTCDivineWrath@@QAE@XZ: 9 landed objects define or reference it, 9 not cleared
+  ??1PerCreatureInfo@CTCUnholyPower@@QAE@XZ: 8 landed objects define or reference it, 8 not cleared
+  ??_G?$pair@VCCharString@@V1@@std@@QAEPAXI@Z: 8 landed objects define or reference it, 8 not cleared
+  ?ClearCombinationAnims@CAnimateThing@@QAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?GetMagnitudeAndNormalise@CVector3@@QAEMXZ: 0 landed objects define or reference it, 0 not cleared
+  ?InitCreaturePosition@CThingAICreature@@QAEXXZ: 1 landed objects define or reference it, 1 not cleared
+  ?NormaliseAxes@CMatrix3x4@@QAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?UpdateMain@CAIStateGroupBase@@QAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?_M_erase@?$_Rb_tree@VCWideString@@V1@U?$_Identity@VCWideString@@@std@@U?$less@VCWideString@@@3@V?$allocator@VCWideString@@@3@@std@@AAEXPAU?$_Rb_tree_node@VCWideString@@@2@@Z: 1 landed objects define or reference it, 1 not cleared
+  ?clear@?$_List_base@U?$pair@VCCharString@@V1@@std@@V?$allocator@U?$pair@VCCharString@@V1@@std@@@2@@std@@QAEXXZ: 3 landed objects define or reference it, 3 not cleared
+  ?clear@?$_List_base@VCAnimSet@@V?$allocator@VCAnimSet@@@std@@@std@@QAEXXZ: 5 landed objects define or reference it, 5 not cleared
+  ?clear@?$_List_base@VCScreenMessage@NPlayerGui@@V?$allocator@VCScreenMessage@NPlayerGui@@@std@@@std@@QAEXXZ: 5 landed objects define or reference it, 5 not cleared
+  ?clear@?$_Rb_tree@VCWideString@@V1@U?$_Identity@VCWideString@@@std@@U?$less@VCWideString@@@3@V?$allocator@VCWideString@@@3@@std@@QAEXXZ: 1 landed objects define or reference it, 1 not cleared
+  ?clear@?$multimap@VCCharString@@KU?$less@VCCharString@@@std@@V?$allocator@U?$pair@$$CBVCCharString@@K@std@@@3@@std@@QAEXXZ: 1 landed objects define or reference it, 1 not cleared
+  ?remove@?$list@V?$CIntelligentPointer@$$CBVCThing@@@@V?$allocator@V?$CIntelligentPointer@$$CBVCThing@@@@@std@@@std@@QAEXABV?$CIntelligentPointer@$$CBVCThing@@@@@Z: 1 landed objects define or reference it, 1 not cleared
+  ?resize@?$vector@U?$pair@KVCDefString@@@std@@V?$allocator@U?$pair@KVCDefString@@@std@@@2@@std@@QAEXIABU?$pair@KVCDefString@@@2@@Z: 1 landed objects define or reference it, 1 not cleared
+  ?resize@?$vector@V?$CCountedPointer@VC3DClothPrimitive@@@@V?$allocator@V?$CCountedPointer@VC3DClothPrimitive@@@@@std@@@std@@QAEXI@Z: 1 landed objects define or reference it, 1 not cleared
+  ?resize@?$vector@V?$CCountedPointer@VCParticleSimulation@@@@V?$allocator@V?$CCountedPointer@VCParticleSimulation@@@@@std@@@std@@QAEXI@Z: 2 landed objects define or reference it, 2 not cleared
+  ?resize@?$vector@V?$CIntelligentPointer@VCParticleEmitter@NParticleEngine@@@@V?$allocator@V?$CIntelligentPointer@VCParticleEmitter@NParticleEngine@@@@@std@@@std@@QAEXIABV?$CIntelligentPointer@VCParticleEmitter@NParticleEngine@@@@@Z: 1 landed objects define or reference it, 1 not cleared
+  ?resize@?$vector@VC2DVector@@V?$allocator@VC2DVector@@@std@@@std@@QAEXIABVC2DVector@@@Z: 1 landed objects define or reference it, 1 not cleared
+  ?resize@?$vector@VCArenaRoundDef@@V?$allocator@VCArenaRoundDef@@@std@@@std@@QAEXIABVCArenaRoundDef@@@Z: 6 landed objects define or reference it, 6 not cleared
+  ?resize@?$vector@VCHeroSoulsRoundDef@@V?$allocator@VCHeroSoulsRoundDef@@@std@@@std@@QAEXIABVCHeroSoulsRoundDef@@@Z: 6 landed objects define or reference it, 6 not cleared

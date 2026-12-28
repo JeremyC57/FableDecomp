@@ -1,0 +1,10 @@
+??$ReadType@J@CDataInputStream@@QAEJXZ
+??0?$CPersistTraits@VC2DVector@@@@QAE@XZ
+??0C2DVector@@QAE@XZ
+??A?$vector@VC2DVector@@V?$allocator@VC2DVector@@@std@@@std@@QAEAAVC2DVector@@I@Z
+?Read@CDataInputStream@@QAEXPAXJ@Z
+?ReadSLONG@CDataInputStream@@QAEJXZ
+?TransferBinaryIn@?$CPersistTraits@VC2DVector@@@@QAEXAAVCMemoryDataInputStream@@AAVC2DVector@@@Z
+?begin@?$vector@VC2DVector@@V?$allocator@VC2DVector@@@std@@@std@@QAEPAVC2DVector@@XZ
+?end@?$vector@VC2DVector@@V?$allocator@VC2DVector@@@std@@@std@@QAEPAVC2DVector@@XZ
+?size@?$vector@VC2DVector@@V?$allocator@VC2DVector@@@std@@@std@@QBEIXZ

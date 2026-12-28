@@ -1,0 +1,2 @@
+00475dfa no-home debt copy changed: ??A?$vector@VC2DVector@@V?$allocator@VC2DVector@@@std@@@std@@QAEAAVC2DVector@@I@Z
+00475dfa no-home debt copy changed: ?Read@CDataInputStream@@QAEXPAXJ@Z
