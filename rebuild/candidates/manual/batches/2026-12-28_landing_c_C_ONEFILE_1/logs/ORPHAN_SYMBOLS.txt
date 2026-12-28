@@ -1,0 +1,2 @@
+??_GCActionList@@QAEPAXI@Z	005359a0
+?DeregisterAttackedCombatant@CCombatManager@@QAEXPAVCThingCreatureBase@@@Z	006ed8c0

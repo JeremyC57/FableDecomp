@@ -1,0 +1,28 @@
+addr       parity           behav  name
+0047a9f0   RELOCATION_MATCH PASS   AddEntry
+005384dd   WARN STANDIN_LEAF ?AddActionOnSelected@CList@NUISystem@@UAEXAAV?$CCountedPointer@VCAction@NUISystem@@@@@Z (catalog CList::AddActionOnInactive; names another function)
+005384dd   RELOCATION_MATCH PASS   AddActionOnInactive
+0054c150   WARN RELOC_NAME: ??_ECSlider@NUISystem@@UAEPAXI@Z -> 0054c1b0 labelled 'NUISystem::CSlider::`scalar deleting destructor''
+0054c150   RELOCATION_MATCH PASS   `vector deleting destructor'`adjustor{24}'
+
+WINS: 3
+  0047a9f0 RELOCATION_MATCH CHeroLogBook::?AddEntry@CHeroLogBook@@QAEXABVCWideString@@00W4ECategory@CHeroLogBookEntry@1@_N@Z
+  005384dd RELOCATION_MATCH NUISystem::CList::?AddActionOnSelected@CList@NUISystem@@UAEXAAV?$CCountedPointer@VCAction@NUISystem@@@@@Z
+  0054c150 RELOCATION_MATCH NUISystem::CSlider::??_ECSlider@NUISystem@@WBI@AEPAXI@Z
+addr       parity           behav  name
+005359a0   RELOCATION_MATCH PASS   `scalar deleting destructor'
+0054b360   RELOCATION_MATCH PASS   ~CSlider
+0054c1b0   RELOCATION_MATCH PASS   `scalar deleting destructor'
+
+WINS: 3
+  005359a0 RELOCATION_MATCH std::list<CCountedPointer<CAction> >::??_G?$list@V?$CCountedPointer@VCAction@NUISystem@@@@V?$allocator@V?$CCountedPointer@VCAction@NUISystem@@@@@std@@@std@@QAEPAXI@Z
+  0054b360 RELOCATION_MATCH NUISystem::CSlider::??1CSlider@NUISystem@@UAE@XZ
+  0054c1b0 RELOCATION_MATCH NUISystem::CSlider::??_GCSlider@NUISystem@@UAEPAXI@Z
+addr       parity           behav  name
+0053848f   RELOCATION_MATCH PASS   AddActionOnInactive
+0054c140   WARN RELOC_NAME: ??_ECSlider@NUISystem@@UAEPAXI@Z -> 0054c1b0 labelled 'NUISystem::CSlider::`scalar deleting destructor''
+0054c140   RELOCATION_MATCH PASS   `vector deleting destructor'`adjustor{4}'
+
+WINS: 2
+  0053848f RELOCATION_MATCH NUISystem::CList::?AddActionOnInactive@CList@NUISystem@@UAEXAAV?$CCountedPointer@VCAction@NUISystem@@@@@Z
+  0054c140 RELOCATION_MATCH NUISystem::CSlider::??_ECSlider@NUISystem@@W3AEPAXI@Z

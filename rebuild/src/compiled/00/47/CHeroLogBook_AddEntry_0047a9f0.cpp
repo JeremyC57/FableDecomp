@@ -46,8 +46,6 @@
 #include "engine/NUISystem_CUIMiscThingsDef.h"
 
 #pragma auto_inline(off)
-// Original UnassignString body is inlined by native99b510; NoStrings decrements at99b54c.
-CWideString::~CWideString(){UnassignString();--NoStrings;}
 // (NF361) CDefinitionManager::GetDef<T>(long, CDefPointer<const T>*): engine/CDefinitionManager.h GETDEF_GLOBAL_BODY (see the defines above).
 template<class C,class I> int __cdecl std::__char_traits_base<C,I>::compare(const C* first,const C* second,size_t count) {
     for(size_t i=0;i<count;++i)if(first[i]!=second[i])return first[i]<second[i]?-1:1;

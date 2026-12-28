@@ -1,0 +1,6 @@
+rc=145 LNK2005/LNK1169 lines=5
+0054c140.obj : error LNK2005: "public: virtual __thiscall NUISystem::CSlider::~CSlider(void)" (??1CSlider@NUISystem@@UAE@XZ) already defined in 0054b360.obj
+0054c150.obj : error LNK2005: "public: virtual __thiscall NUISystem::CSlider::~CSlider(void)" (??1CSlider@NUISystem@@UAE@XZ) already defined in 0054b360.obj
+0054c1b0.obj : error LNK2005: "public: virtual __thiscall NUISystem::CSlider::~CSlider(void)" (??1CSlider@NUISystem@@UAE@XZ) already defined in 0054b360.obj
+006ed8c0.obj : error LNK2005: "private: void __thiscall CCombatManager::DeregisterAttackingCombatant(class CThingCreatureBase &)" (?DeregisterAttackingCombatant@CCombatManager@@AAEXAAVCThingCreatureBase@@@Z) already defined in 006ed510.obj
+Z:\tmp\claude-0\s\849410746575\scratchpad\land_c_C_ONEFILE_1\lnk_oh\lnk.dll : fatal error LNK1169: one or more multiply defined symbols found

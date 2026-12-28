@@ -20,6 +20,7 @@
 #define FABLE_RETAIL_CLIST
 #define FABLE_RETAIL_STLP_LIST_PUSHBACK_NOINLINE
 #define FABLE_RETAIL_STLP_LIST_BASE_VISIBLE_NOINLINE
+#define FABLE_RETAIL_STLP_LIST_CLEAR_OUTOFLINE   // 0x005356A0: declared only, so this file writes no copy of it
 #include "engine/NUISystem_CList.h"
 
 void NUISystem::CList::AddActionOnSelected(CCountedPointer<NUISystem::CAction>& action)

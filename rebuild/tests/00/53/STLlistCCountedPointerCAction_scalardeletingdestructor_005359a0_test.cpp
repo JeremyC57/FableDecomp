@@ -1,61 +1,29 @@
-// Behaviour test for 005359a0: a copy of the source's model and logic with its out-of-line callees stubbed.
+// Behaviour test for 0x005359A0, the deleting destructor of std::list<CCountedPointer<NUISystem::CAction> >. It links the row's object.
+// The list is cleared, then its head node freed, if it has one, then the list itself, but only when bit 0 of the flags is set; the function gives the list back.
 #include <cstdio>
 #include <cstdlib>
 #include <cstring>
-#ifdef _MSC_VER
-typedef unsigned __int64 u64;
-#else
-typedef unsigned long long u64;
-#endif
-static int g_fail = 0;
-static void Check(bool ok, int line)
-{
-    if (!ok) {
-        g_fail = 1;
-        std::printf("check failed at line %d\n", line);
-    }
-}
-#define CHECK(c) Check((c) ? true : false, __LINE__)
 
-static int g_clearCalls = 0;
-static void* g_freed = 0;
-static void TrackedFree(void* p) { g_freed = p; std::free(p); }   // the CRT free 0x00BFEA14
-struct CActionList {
-    void* _M_node;
-    int Cleared;
-    CActionList() : _M_node(std::malloc(12)), Cleared(0) { }
-    void clear() { ++g_clearCalls; ++Cleared; }                    // stub for 0x005356A0
-    ~CActionList()
-    {
-        clear();
-        if (_M_node != 0)
-            TrackedFree(_M_node);
-    }
-};
-static void DeleteActionList(CActionList* list) { delete list; }
-static void RunTest()
+#pragma comment(linker, "/alternatename:@DeletingDestructor@12=??_G?$list@V?$CCountedPointer@VCAction@NUISystem@@@@V?$allocator@V?$CCountedPointer@VCAction@NUISystem@@@@@std@@@std@@QAEPAXI@Z")
+#pragma comment(linker, "/alternatename:?clear@?$_List_base@V?$CCountedPointer@VCAction@NUISystem@@@@V?$allocator@V?$CCountedPointer@VCAction@NUISystem@@@@@std@@@std@@QAEXXZ=@Clear@4")
+
+extern "C" void* __fastcall DeletingDestructor(void* list, int, unsigned int flags);
+
+static long g_node[3]; static void* g_list; static bool g_bad; static char g_log[20]; static int g_n;
+static void Log(char c) { if (g_n < 19) g_log[g_n++] = c; g_log[g_n] = 0; }
+extern "C" void __fastcall Clear(void* list) { Log(list == &g_list ? 'c' : '?'); }
+extern "C" void __cdecl free(void* block) { if (block == g_node) Log('n'); else if (block == &g_list) Log('?'); }     // the C library frees blocks of its own, those have no letter
+void __cdecl operator delete(void* block) { if (block == &g_list) Log('d'); else if (block) Log('?'); }
+
+static void Run(void* node, unsigned int flags, const char* expected)
 {
-    CActionList* list = new CActionList;
-    void* sentinel = list->_M_node;
-    DeleteActionList(list);
-    CHECK(g_clearCalls == 1 && g_freed == sentinel);
-    CActionList* empty = new CActionList;
-    std::free(empty->_M_node);
-    empty->_M_node = 0;                                            // no sentinel: only the clear
-    g_freed = 0;
-    DeleteActionList(empty);
-    CHECK(g_clearCalls == 2 && g_freed == 0);
-    DeleteActionList(0);                                           // delete of null does nothing
-    CHECK(g_clearCalls == 2);
+    g_list = node; g_n = 0; g_log[0] = 0; void* result = DeletingDestructor(&g_list, 0, flags);
+    if (result != &g_list || std::strcmp(g_log, expected)) { std::printf("flags %u: %s, expected %s\n", flags, g_log, expected); g_bad = true; }
 }
 
 int main()
 {
-    RunTest();
-    if (g_fail) {
-        std::printf("005359a0_TEST FAIL\n");
-        return 1;
-    }
-    std::printf("005359a0_TEST PASS\n");
-    return 0;
+    Run(g_node, 1, "cnd"); Run(g_node, 0, "cn"); Run(0, 1, "cd"); Run(0, 0, "c"); Run(g_node, 2, "cn"); Run(g_node, 3, "cnd");
+    if (g_bad) { std::printf("005359a0_TEST FAIL\n"); return 1; }
+    std::printf("005359a0_TEST PASS\n"); return 0;
 }

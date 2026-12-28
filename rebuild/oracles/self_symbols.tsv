@@ -4518,13 +4518,13 @@ address	symbol	status	leaf_given
 00535580	?Remove_00535580@CRemovalTable_00535580@@QAEXPAX@Z	RELOCATION_MATCH	Remove_00535580
 005355c0	?insert@?$list@V?$CCountedPointer@VCSpawnedFuncBase@@@@@@QAE?AU?$_List_iterator@V?$CCountedPointer@VCSpawnedFuncBase@@@@@@U2@ABV?$CCountedPointer@VCSpawnedFuncBase@@@@@Z	RELOCATION_MATCH	insert
 00535650	??1?$_Rb_tree@PAVCComponent@NUISystem@@PAV12@U?$_Identity@PAVCComponent@NUISystem@@@std@@U?$less@PAVCComponent@NUISystem@@@4@V?$allocator@PAVCComponent@NUISystem@@@4@@std@@QAE@XZ	RELOCATION_MATCH	??1?$_Rb_tree@PAVCComponent@NUISystem@@PAV12@U?$_Identity@PAVCComponent@NUISystem@@@std@@U?$less@PAVCComponent@NUISystem@@@4@V?$allocator@PAVCComponent@NUISystem@@@4@@std@@QAE@XZ
-005356a0	?clear@CRetailList_CountedPointer@@QAEXXZ	RELOCATION_MATCH	clear
+005356a0	?clear@?$_List_base@V?$CCountedPointer@VCAction@NUISystem@@@@V?$allocator@V?$CCountedPointer@VCAction@NUISystem@@@@@std@@@std@@QAEXXZ	RELOCATION_MATCH	?clear@?$_List_base@V?$CCountedPointer@VCAction@NUISystem@@@@V?$allocator@V?$CCountedPointer@VCAction@NUISystem@@@@@std@@@std@@QAEXXZ
 00535790	??1?$set@PAVCComponent@NUISystem@@U?$less@PAVCComponent@NUISystem@@@std@@V?$allocator@PAVCComponent@NUISystem@@@4@@std@@QAE@XZ	RELOCATION_MATCH	??1?$set@PAVCComponent@NUISystem@@U?$less@PAVCComponent@NUISystem@@@std@@V?$allocator@PAVCComponent@NUISystem@@@4@@std@@QAE@XZ
 005357e0	??1?$_List_base@V?$CCountedPointer@VCAction@NUISystem@@@@V?$allocator@V?$CCountedPointer@VCAction@NUISystem@@@@@std@@@std@@QAE@XZ	RELOCATION_MATCH	??1?$_List_base@V?$CCountedPointer@VCAction@NUISystem@@@@V?$allocator@V?$CCountedPointer@VCAction@NUISystem@@@@@std@@@std@@QAE@XZ
 00535800	??4?$list@PAVCComponent@NUISystem@@V?$allocator@PAVCComponent@NUISystem@@@std@@@std@@QAEAAV01@ABV01@@Z	RELOCATION_MATCH	??4?$list@PAVCComponent@NUISystem@@
 00535930	??0list_T_0x8_00535930@std@@QAE@UCRetailAllocator@@@Z	RELOCATION_MATCH	??0list_T_0x8_00535930@std@@
 00535950	??1list_T_00535950@std@@QAE@XZ	RELOCATION_MATCH	??1list_T_00535950@std@@
-005359a0	??_GCActionList@@QAEPAXI@Z	RELOCATION_MATCH	??_GCActionList@@
+005359a0	??_G?$list@V?$CCountedPointer@VCAction@NUISystem@@@@V?$allocator@V?$CCountedPointer@VCAction@NUISystem@@@@@std@@@std@@QAEPAXI@Z	RELOCATION_MATCH	??_G?$list@V?$CCountedPointer@VCAction@NUISystem@@@@V?$allocator@V?$CCountedPointer@VCAction@NUISystem@@@@@std@@@std@@QAEPAXI@Z
 005359d0	?_M_insert_overflow@?$vector@V?$CCountedPointer@VCComponent@NUISystem@@@@V?$allocator@V?$CCountedPointer@VCComponent@NUISystem@@@@@std@@@std@@IAEXPAV?$CCountedPointer@VCComponent@NUISystem@@@@ABV3@ABU__false_type@2@I_N@Z	RELOCATION_MATCH	?_M_insert_overflow@?$vector@V?$CCountedPointer@VCComponent@NUISystem@@@@V?$allocator@
 00535c10	?ScalarDeletingDestructor@CComponent@@QAEPAXI@Z	RELOCATION_MATCH	`scalar_deleting_destructor'
 00535e5a	?allocate@?$allocator@V?$map@KVCUIState@NUISystem@@U?$less@K@std@@V?$allocator@U?$pair@$$CBKVCUIState@NUISystem@@@std@@@4@@std@@@std@@QAEPAV?$map@KVCUIState@NUISystem@@U?$less@K@std@@V?$allocator@U?$pair@$$CBKVCUIState@NUISystem@@@std@@@4@@2@IPBX@Z	RELOCATION_MATCH	?allocate@?$allocator@V?$map@KVCUIState@NUISystem@@U?$less@K@std@@V?$allocator@U?$pair@$$CBKVCUIState@NUISystem@@@std@@@4@@std@@@std@@QAEPAV?$map@KVCUIState@NUISystem@@U?$less@K@std@@V?$allocator@U?$pair@$$CBKVCUIState@NUISystem@@@std@@@4@@2@IPBX@Z
@@ -8626,7 +8626,7 @@ address	symbol	status	leaf_given
 006ec7d0	?AddRing@CCombatWheel@@QAEAAUCCombatRing@@ABVCCombatTypeDef@@@Z	RELOCATION_MATCH	AddRing
 006ed270	?RegisterAttackedCombatant@CCombatManager@@AAEXAAVCThingCreatureBase@@0@Z	RELOCATION_MATCH	?RegisterAttackedCombatant@CCombatManager@@AAEXAAVCThingCreatureBase@@0@Z
 006ed510	?DeregisterAttackingCombatant@CCombatManager@@AAEXAAVCThingCreatureBase@@@Z	RELOCATION_MATCH	?DeregisterAttackingCombatant@CCombatManager@@AAEXAAVCThingCreatureBase@@@Z
-006ed8c0	?DeregisterAttackedCombatant@CCombatManager@@QAEXPAVCThingCreatureBase@@@Z	RELOCATION_MATCH	?DeregisterAttackedCombatant@CCombatManager
+006ed8c0	?DeregisterAttackedCombatant@CCombatManager@@AAEXAAVCThingCreatureBase@@@Z	RELOCATION_MATCH	?DeregisterAttackedCombatant@CCombatManager@@AAEXAAVCThingCreatureBase@@@Z
 006edc50	?RegisterCombatant@CCombatManager@@QAEXAAVCThingCreatureBase@@0_N@Z	RELOCATION_MATCH	?RegisterCombatant@CCombatManager@@QAEXAAVCThingCreatureBase@@0_N@Z
 006ee3d0	?DeleteData@?$CCountedPointer@VCCombatSequenceBase@@@@SIXPAX@Z	MATCH	?DeleteData@?$CCountedPointer@VCCombatSequenceBase@@@@SIXPAX@Z
 006ef360	??_GCOwner_006ef360@@QAEPAXI@Z	RELOCATION_MATCH	ScalarDeletingDestructor_COwner_006ef360
@@ -36022,3 +36022,9 @@ address	symbol	status	leaf_given
 00654dd4	??0?$pair@VC3DVector@@VCCharString@@@std@@QAE@ABU01@@Z	RELOCATION_MATCH	??0?$pair@VC3DVector@@VCCharString@@@std@@QAE@ABU01@@Z
 00654eb6	??4?$pair@VC3DVector@@VCCharString@@@std@@QAEAAU01@ABU01@@Z	RELOCATION_MATCH	??4?$pair@VC3DVector@@VCCharString@@@std@@QAEAAU01@ABU01@@Z
 00655828	??$__copy@PAU?$pair@VC3DVector@@VCCharString@@@std@@PAU12@H@std@@YIPAU?$pair@VC3DVector@@VCCharString@@@0@PAU10@00ABUrandom_access_iterator_tag@0@PAH@Z	RELOCATION_MATCH	??$__copy@PAU?$pair@VC3DVector@@VCCharString@@@std@@PAU12@H@std@@YIPAU?$pair@VC3DVector@@VCCharString@@@0@PAU10@00ABUrandom_access_iterator_tag@0@PAH@Z
+0053848f	?AddActionOnInactive@CList@NUISystem@@UAEXAAV?$CCountedPointer@VCAction@NUISystem@@@@@Z	RELOCATION_MATCH	?AddActionOnInactive@CList@NUISystem@@UAEXAAV?$CCountedPointer@VCAction@NUISystem@@@@@Z
+005384dd	?AddActionOnSelected@CList@NUISystem@@UAEXAAV?$CCountedPointer@VCAction@NUISystem@@@@@Z	RELOCATION_MATCH	?AddActionOnSelected@CList@NUISystem@@UAEXAAV?$CCountedPointer@VCAction@NUISystem@@@@@Z
+0054b360	??1CSlider@NUISystem@@UAE@XZ	RELOCATION_MATCH	??1CSlider@NUISystem@@UAE@XZ
+0054c140	??_ECSlider@NUISystem@@W3AEPAXI@Z	RELOCATION_MATCH	??_ECSlider@NUISystem@@W3AEPAXI@Z
+0054c150	??_ECSlider@NUISystem@@WBI@AEPAXI@Z	RELOCATION_MATCH	??_ECSlider@NUISystem@@WBI@AEPAXI@Z
+0054c1b0	??_GCSlider@NUISystem@@UAEPAXI@Z	RELOCATION_MATCH	??_GCSlider@NUISystem@@UAEPAXI@Z
