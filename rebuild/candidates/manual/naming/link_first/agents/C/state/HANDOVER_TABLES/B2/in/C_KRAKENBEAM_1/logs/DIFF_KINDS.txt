@@ -1,0 +1,55 @@
+# C_KRAKENBEAM_1: every changed line against 51f78e4007: 7 source files, 51 lines. X is the class the row declares.
+# lines	files	pattern
+1	1	+ #include "../src/compiled/00/7f/CTCKraken_SetMode_007fc730.cpp"
+1	1	+ (empty line)
+1	1	+ {
+1	1	+ }
+1	1	- #define FABLE_RETAIL_CCHARSTRING
+1	1	- #define FABLE_RETAIL_CINTELLIGENTPOINTER
+1	1	- #define FABLE_RETAIL_CTCBASE
+1	1	- #define FABLE_RETAIL_DEF_CLASS_BASE
+1	1	- #include "engine/CTCBase.h"
+1	1	- #include "engine/CTCKraken.h"
+1	1	- #include "engine/ETCInterfaceType.h"
+1	1	- #include "fable_string.h"
+1	1	- #include "stlport/fable_containers.h"
+1	1	- (empty line)
+1	1	- {
+1	1	- }
+
+# lines that fit no pattern, in full: 35
+007fc6f0	- // Unit: include-only row (Option S) of 0x007FC730, whose file defines this function.
+007fc6f0	+ // Unit: include-only row (Option S) of 0x007FC730, whose file defines this function (FableWin.pdb: tc_kraken.cpp, lines 172-178).
+007fc710	- // Unit: include-only row (Option S) of 0x007FC730, whose file defines this function.
+007fc710	+ // Unit: include-only row (Option S) of 0x007FC730, whose file defines this function (FableWin.pdb: tc_kraken.cpp, lines 182-184).
+007fc730	- // Unit: tc_kraken.cpp has InitTentaclesOnly 0x007FC6F0, InitTentaclesAndHead 0x007FC710, SetMode, StartLowAttackBeam 0x007FC7A0, StartHighAttackBeam 0x007FC7D0 and SetPhase 0x007FC820
+007fc730	- //   in this order; SetMode expands the first two, the last three expand SetMode. The file holds the six; the rows of the other five include it.
+007fc730	+ // Unit: tc_kraken.cpp has InitTentaclesOnly 0x007FC6F0, InitTentaclesAndHead 0x007FC710, SetMode, StartLowAttackBeam 0x007FC7A0, StartHighAttackBeam 0x007FC7D0, EndAttackBeam 0x007FC800 and
+007fc730	+ //   SetPhase 0x007FC820 in this order; SetMode expands the first two, the last four expand SetMode. The file holds the seven; the rows of the other six include it.
+007fc730	+ void CTCKraken::EndAttackBeam()                           // 0x007FC800
+007fc730	+     SetMode((EKrakenMode)3);
+007fc7a0	- // Unit: include-only row (Option S) of 0x007FC730, whose file defines this function.
+007fc7a0	+ // Unit: include-only row (Option S) of 0x007FC730, whose file defines this function (FableWin.pdb: tc_kraken.cpp, lines 537-540).
+007fc7d0	- // Unit: include-only row (Option S) of 0x007FC730, whose file defines this function.
+007fc7d0	+ // Unit: include-only row (Option S) of 0x007FC730, whose file defines this function (FableWin.pdb: tc_kraken.cpp, lines 544-547).
+007fc800	- #pragma optimize("s",on)
+007fc800	- // CTCKraken::EndAttackBeam() -- end the beam attack: Mode = 3, then kill the beam effect and the tentacles (SetMode(3) folded, as retail)
+007fc800	+ // CTCKraken::EndAttackBeam() -- ends the beam: mode 3, the beam effect and the tentacles go
+007fc800	- // Retail: Fable.exe (TLC, VC7.1) @ 0x007FC800, 23 bytes, thiscall: `mov dword [esi+64h],3 ; call 0x007FB870 ; mov ecx,esi ; jmp 0x007FB1C0`.
+007fc800	- // Name (NF348, 2026-11-24): Ego_r.pdb + FableWin.pdb ?EndAttackBeam@CTCKraken@@QAEXXZ; Ego_r KrakenLowAttackOutOf::Initialise calls
+007fc800	- //   EndAttackBeam twice, and retail 0x00923F60 calls 0x007FC800 twice (table witness); Ego_r donor order SetMode, StartLowAttackBeam,
+007fc800	- //   StartHighAttackBeam, EndAttackBeam, SetPhase = retail 0x007FC730 .. 0x007FC820. Was the free stand-in ?CTCKraken_EndAttackBeam@@YIXPAVCTCKraken@@@Z.
+007fc800	- //   Lands with row 0x0045C5F6 (??1CThingNoiseDef, NF355), which defined this symbol on a stand-in until then.
+007fc800	- // Layout: the shared engine/CTCKraken.h (Mode +0x64, EKrakenMode opaque: the literal is cast, as FrameUpdate 0x007FC9D0 casts its phase).
+007fc800	- // Callees (NF355): the private CTCKraken::KillBeamEffect 0x007FB870 and CTCKraken::KillTentacles 0x007FB1C0 (Ego_r.pdb
+007fc800	- //   ?KillBeamEffect@CTCKraken@@AAEXXZ / ?KillTentacles@CTCKraken@@AAEXXZ, both declared in the shared header; their landed rows define
+007fc800	- //   those names and SetMode 0x007FC730 binds them), instead of the free stand-ins @Kraken_PreEnd@4 / @Kraken_Finish@4.
+007fc800	+ // Retail: Fable.exe (TLC, VC7.1) @ 0x007FC800, 23 bytes.
+007fc800	+ // Name: Ego_r.pdb, FableWin.pdb and Ego_d.pdb.
+007fc800	+ // Unit: include-only row (Option S) of 0x007FC730, whose file defines this function (FableWin.pdb: tc_kraken.cpp, lines 551-553).
+007fc800	- void CTCKraken::EndAttackBeam()
+007fc800	-     Mode = (EKrakenMode)3;
+007fc800	-     KillBeamEffect();
+007fc800	-     KillTentacles();
+007fc820	- // Unit: include-only row (Option S) of 0x007FC730, whose file defines this function.
+007fc820	+ // Unit: include-only row (Option S) of 0x007FC730, whose file defines this function (FableWin.pdb: tc_kraken.cpp, lines 46-72).
