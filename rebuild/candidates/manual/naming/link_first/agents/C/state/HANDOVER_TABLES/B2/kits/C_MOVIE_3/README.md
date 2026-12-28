@@ -1,6 +1,6 @@
 # C_MOVIE_3: seven script functions stand on the real movie class; their class table comes right
 
-Account C kit, made on C's second machine. 7 rows, 7 new tests, no shared header, no switch, no flag. No own function changes a byte. Built with VC7.1 RTM (cl 13.10.3077) at 21fc1e10c2, gated at GATEDSHA.
+Account C kit, made on C's second machine. 7 rows, 7 new tests, no shared header, no switch, no flag. No own function changes a byte. Built with VC7.1 RTM (cl 13.10.3077) at 21fc1e10c2, gated at 6c03b2a55f.
 
 **Copies that differ from their home** (uc_count.py): used: 0 total / 0 new; unused: 0 new. At HEAD each of the seven had one unused copy that differs; all seven are gone.
 
