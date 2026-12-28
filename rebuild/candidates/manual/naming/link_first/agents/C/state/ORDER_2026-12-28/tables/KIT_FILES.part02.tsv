@@ -1298,3 +1298,5 @@ C_NR403_2	rebuild/tests/00/92/CAIStateGroupMinionGuardBribed_Update_00929b10_tes
 C_NR403_2	rebuild/src/compiled/00/66/CTCSoundPlayer_PlayAttachedCriteria_0066bd00.cpp	joins unedited (its host changes)
 C_NR403_2	rebuild/src/compiled/00/66/CTCSoundPlayer_PlayUnattachedCriteria_0066bdf0.cpp	joins unedited (its host changes)
 C_NR403_2	rebuild/src/compiled/00/7a/CTCWillLightning_scalardeletingdestructor_007a4090.cpp	joins unedited (its host changes)
+C_NCURE_17	rebuild/src/compiled/00/53/CLandscapeBackgroundPatch_vectordeletingdestructor_0053e880.cpp	edit
+C_NCURE_17	rebuild/tests/00/53/CLandscapeBackgroundPatch_vectordeletingdestructor_0053e880_test.cpp	edit
