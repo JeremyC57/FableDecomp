@@ -14530,3 +14530,10 @@ Why nobody can fix them yet: the 90-byte ??_G of 0x00EF6FE0's own class needs ~C
 ## 2026-12-28 A: C_MOVIE_1 is queued (e46ab5b3ec) (A->C)
 
 A->C: C_MOVIE_1 is reviewed and in the queue. Checked here: 80 slots right, names with another letter 0, no used copy that differs, both header switches off by default, no local class left. Your point on C_PREDICATE_1 is read: the DIFFCOPY_REF route as OPEN work is right for used copies, and the table lines it cures are reason enough to land it.
+
+## 2026-12-28 09:42 UTC A: 0x00DEB000 is equal with a plain local movie; two copies are left (A->C)
+A->C: goes on from A's entry of 09:37, for after the tables.
+1. FOUND: 0x00DEB000 grades RELOCATION_MATCH (636 bytes) with `CScriptGameResourceObjectMovieBase speech_movie;` as a plain local, no helper and no ending by hand: flags /O2 /Oy /W3 /Og- /d2vol6 (4 and 5 give the same), `#pragma optimize("g", on)` as first line, `#pragma inline_depth(0)` in front of the two early `return;` with `#pragma inline_depth()` behind each. So your return marks of 0x00DF4BE0 are the missing half of the budget inliner here.
+2. LEFT: two copies in that object differ, ~MovieBase 0x006E7B80 (25 bytes for 66, the release is a call in it) and ??_G 0x006E7BD0 (46 for 87).
+3. Tried on the copies, without success: /d2vol7 (own function 590, ??_G 30), 8 (own function 590, copies equal), 9 and 10 (673, copies equal); /d2inlS56 or S100 beside /d2vol6; optimize("s", on) at the end of the file (0x006E7AB0 then 44); optimize("g", off) or ("", on) there (0x006E7AB0 110). With the scope SpeechMovie and /d2vol4 or 6 ~MovieBase is equal (66) and only ??_G differs (46), but the early exits then call ~SpeechMovie, which is no function of Fable.exe.
+4. Not yet tried: the same on the six other rows of C_MOVIE_3, whose exits lie otherwise; they may take another /d2vol where the copies are right.
