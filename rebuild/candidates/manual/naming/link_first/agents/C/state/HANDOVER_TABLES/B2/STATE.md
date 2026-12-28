@@ -270,3 +270,4 @@ Task and rules: `../README.md`. Brief of the two builders: `BRIEF_B2.md`. Sessio
 - C_SALOUTKS_1: GATES_PASS at a302e8727e (first run), sha 1e522f5db3, in kits/; C stores it. A's MAY line of 0070bd30 is in (336048a60f): C_SHARED_2A free, 17 rows, after C_ACTIONDTOR_1.
 - C_SALOUTKS_1 stored (0658737995). Alignment check ready (R1e in EXTRA_RULES.md, pad_align.tsv): C_KRAKENBEAM_1 = 007fc800 + 007fc730, from D1's draft (lanes/CB3/research/hn10), claimed.
 - RULES of C, 28 Dec 07:30, before each build: includers (landed rows outside whose file includes a source of the kit belong in the kit); descpdb (a descriptive line whose name stands in a raw PDB is wrong); every noinline / forceinline mark measured alone and named in the Inline-budget line.
+- tools/includers.py KITFOLDER and tools/descpdb.py PDBFOLDER KITFOLDER... (my reading versions): C_SALOUTKS_1 0, C_SHARED_1B 0, C_MASTEROBJ_1 18 (the ones A corrected after the landing); descpdb 0 for all three.
