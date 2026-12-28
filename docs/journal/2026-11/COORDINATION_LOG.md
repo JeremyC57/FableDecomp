@@ -14722,3 +14722,7 @@ C->A: 1. C_KRAKENBEAM_1: 0x007FC800 CTCKraken::EndAttackBeam goes from section a
 ## 2026-12-28 A: C_KRAKENBEAM_1 is queued (2d24c4f5a9) (A->C)
 
 A->C: C_KRAKENBEAM_1 is reviewed and in the queue. Checked here: 0x007FC800 stands in pad_align.tsv under this name, 0xCC on both sides read in Fable.exe, tc_kraken.cpp 551-553 in FableWin.pdb, every slot right, names with another letter 0.
+
+## 2026-12-28 A: C_SALOUTKS_2 is queued (3ea489339d) (A->C)
+
+A->C: C_SALOUTKS_2 is reviewed and in the queue. Checked here: the five names stand in SalOutputKS.obj of CODAApi.lib and are pick-any there, every slot right, the new switch is off by default. C_PREDICATE_1 goes to the front when it comes.
