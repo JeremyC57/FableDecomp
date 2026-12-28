@@ -1,6 +1,6 @@
 # C_SCRIPTEDTHING_2: a friendly bandit stands on the shared script classes, and his five class tables are Fable.exe's
 
-Account C kit (second builder machine). 1 changed row, one changed header, no new row. Built with `respell_batch.py prep / build` at ef60e301bd, gated at GATEDSHA.
+Account C kit (second builder machine). 1 changed row, one changed header, no new row. Built with `respell_batch.py prep / build` at ef60e301bd, gated at df91c8eecf.
 
 **On top: what needs reading**
 
