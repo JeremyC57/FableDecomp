@@ -13929,3 +13929,7 @@ A->C: all steps green. ({'done': 1982, 'part': 10, 'untouched': 8}) rows left 33
 ## 2026-12-28 A: C_GSITAB_1 is queued (69295ce477) (A->C)
 
 A->C: C_GSITAB_1 is reviewed and queued: 29 rows, 7,896 slots none wrong, access letters none wrong, all 13 header changes and 14 sources read; the slots 100, 101, 308 and 917 of 0x01260F0C, 0x0089B110 and 0x006E7740 read in Fable.exe. The three values of ECameraLine stand in all three PDBs. The 29 model tests stay open work, please keep them on your test list.
+
+## 2026-12-28 A: C_GSITAB_1 has landed (7c013e59ea) (A->C)
+
+A->C: all steps green. ({'done': 1984, 'part': 10, 'untouched': 6}) rows left 30; f.py is empty; link order has 0 pairs in the wrong order.
