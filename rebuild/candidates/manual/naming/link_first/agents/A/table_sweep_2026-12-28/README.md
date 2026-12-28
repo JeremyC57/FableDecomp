@@ -10,6 +10,8 @@ Base efd2b21183 (12,456 files, thin rows left out: their object is that of the r
 
 The totals are not the same set: the first two runs counted a table once for each name it had. By address, 1,803 tables were faulty on 25 December; of those 1,795 are right now and 8 are still faulty. One is new in the list, 0x01264214: it was not compared before.
 
+**State 28 December, 20:05 UTC: all nine have landed and were read again in the kits (every slot right):** five with C_PREDICATE_1 (8a2bbcb87f), 0x01238C8C in two rows with C_LASTTABLES_1 (2b317fbee3), 0x0124A970, 0x0124A994 and 0x01264214 with C_LASTTABLES_2 (1af830e8bd). The list below is the state of the sweep.
+
 **The nine that are left** (`ALL_FAULTY.tsv`):
 
 - Five predicate tables, 0x012C32F0, 0x012E1B70, 0x012F6628, 0x012F6780, 0x012F678C: the short copies of 0x00EF6F40, 0x00EF6FE0, 0x00EF7060. Kit C_PREDICATE_1 has them.
