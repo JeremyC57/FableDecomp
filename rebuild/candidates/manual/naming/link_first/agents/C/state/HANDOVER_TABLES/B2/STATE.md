@@ -359,3 +359,4 @@ Task and rules: `../README.md`. Brief of the two builders: `BRIEF_B2.md`. Sessio
 - 28 Dec 17:50: Q13 done (44 rows: 16 cured, 16 partly and 12 pair; the 28 have only copies of cookbook 15 left, 00ef7ab0 counted with them). Running: Q06 Q11 Q12 Q14 R01.
 - 28 Dec 17:58: Q06 done (43 of 44; partly 00601310). Running: Q11 Q12 Q14 R01.
 - 28 Dec 18:05: Q11 done (43 of 44; partly 00d05a60, pair copy only). Running: Q12 Q14 R01. When Q12 is back: 00d06130 must get the FORCEINLINE form of 00d05a60, not the class HandleUse (refused in Q11).
+- 28 Dec 18:07: Q12 done (16 cured, 24 partly: 23 with pair copies of cookbook 15 only and 00d0f640, 3 pair, open 00d886b0); 00d06130 and 00d05a60 have the same FORCEINLINE form. Running: Q14 R01.
