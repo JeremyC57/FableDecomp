@@ -1,0 +1,5 @@
+action	symbol	target	witness	note
+delete	??_7CKsObject@@6B@	012b90d4	00c5dfd0	respell_batch C_SALOUTKS_2: every binder of this spelling is respelt (00c5dfd0)
+add	??0CSalFile@@QAE@XZ	00c5dfd0	00c5dfd0	respell_batch C_SALOUTKS_2: the PDB spelling, bound by 00c5dfd0
+add	??BCSalFile@@QAEPAXXZ	00c5dff0	00c5dff0	respell_batch C_SALOUTKS_2: the PDB spelling, bound by 00c5dff0
+add	?WriteData@CSalKsPin@@QAE_NPAUKSSTREAM_HEADER@@PAU_OVERLAPPED@@@Z	00c5e000	00c5e000	respell_batch C_SALOUTKS_2: the PDB spelling, bound by 00c5e000

@@ -1,0 +1,7 @@
+owner	old	new	target
+00c5dfd0	??0CKsObject@@QAE@XZ	??0CSalFile@@QAE@XZ	00c5dfd0
+00c5dfd0	??_7CKsObject@@6B@	??_7CSalFile@@6B@	012b90d4
+00c5dff0	?GetHandle@CKsObject@@QAEPAXXZ	??BCSalFile@@QAEPAXXZ	00c5dff0
+00c5e000	?WriteStream@CKsObject@@QAEHPAUKSSTREAM_HEADER@@PAU_OVERLAPPED@@@Z	?WriteData@CSalKsPin@@QAE_NPAUKSSTREAM_HEADER@@PAU_OVERLAPPED@@@Z	00c5e000
+00c5e180	?Create@CThread@@QAE_NP6GKPAX@Z00KK@Z	?Create@CSalThread@@QAE_NP6GKPAX@Z0PAU_SECURITY_ATTRIBUTES@@II@Z	00c5e180
+00c5e3f0	?Reset@CVtable_012b90d4_00c5ec50@@QAEXPAX@Z	?Attach@CSalFile@@QAEXPAX@Z	00c5e3f0

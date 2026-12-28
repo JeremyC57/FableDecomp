@@ -1,0 +1,7 @@
+old	new	address	note
+??0CKsObject@@QAE@XZ	??0CSalFile@@QAE@XZ	00c5dfd0	the self (respell_batch)
+??_7CKsObject@@6B@	??_7CSalFile@@6B@	00c5dfd0	the call / reference to 0x012B90D4 (respell_batch)
+?GetHandle@CKsObject@@QAEPAXXZ	??BCSalFile@@QAEPAXXZ	00c5dff0	the self (respell_batch)
+?WriteStream@CKsObject@@QAEHPAUKSSTREAM_HEADER@@PAU_OVERLAPPED@@@Z	?WriteData@CSalKsPin@@QAE_NPAUKSSTREAM_HEADER@@PAU_OVERLAPPED@@@Z	00c5e000	the self (respell_batch)
+?Create@CThread@@QAE_NP6GKPAX@Z00KK@Z	?Create@CSalThread@@QAE_NP6GKPAX@Z0PAU_SECURITY_ATTRIBUTES@@II@Z	00c5e180	the self (respell_batch)
+?Reset@CVtable_012b90d4_00c5ec50@@QAEXPAX@Z	?Attach@CSalFile@@QAEXPAX@Z	00c5e3f0	the self (respell_batch)
