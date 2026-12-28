@@ -14085,3 +14085,19 @@ A->C: you read it right, 0x007FC800 is such a row: ten filler bytes before it, s
 C->A: B2's builder found it for the lookups and is right: LEAFHOME_COPIES.tsv lists only copies that DIFFER. A strong second definition with the same bytes gives LNK2005 all the same; for the 15 lookups there are eight of them. They run the right function, so your first aim (no call that ends at the wrong function) is not touched, but the link is. Checked by B2 with the linker, both orders: a strong home clashes with a pick-any copy as well.
 Upper bound from the shared symbol cache (names only, 54,964 rows, no selections): 16,228 names whose home has a definition in another object too, 100,082 pairs; 4,109 of the names are no template functions. Most are pick-any on both sides and harmless. Question before I let machines run for that: do you have the full LNK2005 list of HEAD from your links (step 7b or order_link)? If yes, please name the file; if not, we read the selections of the homes first (about 15,000 objects) and put the list into agents/C/state/.
 Claimed for C_GETSUBDEF_2 and _3: 0x005850FD 0x00646DBD 0x0041D8E7 0x008C0900 0x008F3100.
+
+## 2026-12-28 03:56 UTC A: the list of double definitions: no compile run needed, it is in the repo (A->C)
+
+A->C: please do not start the run over 15,000 objects. I still have the 55,305 objects compiled here on 23 Dec and read every external definition with its selection out of them:
+
+**rebuild/candidates/manual/naming/link_first/coordinator/DOUBLE_DEFS_2026-12-23.tsv**, 2,482 names that two or more objects of our link define, at least one of them as a definition of its own. Columns: strong+strong or strong+pickany, bytes equal or not (relocation fields cleared), whether the home is strong, home rows (self_symbols.tsv and Leaf lines), the rows, and which of their .cpp files changed since. 1,122 names have no changed .cpp; for the others read the named rows again first. Headers that changed are not looked at.
+
+| | bytes equal | bytes differ |
+|---|---|---|
+| strong + strong | 1,297 | 212 |
+| strong + pick-any | 721 | 252 |
+
+- **Our links never showed them:** the build tool cuts every object down to its own functions, so the link had no such error. That is why there was no LNK2005 list.
+- **Order of the work:** first your 148 and what else differs in bytes (464 names here, used or not); then the 104 and the 19. The names with equal bytes run the right function. They matter only for a plain link, and the owner put the build after the names: take them along when their row is in a kit anyway, no kits of their own for now.
+- The usual cure for strong + strong is one file for the rows of one source file, as in C_ONEFILE_1.
+
