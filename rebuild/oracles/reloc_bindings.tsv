@@ -4332,8 +4332,8 @@ __imp__ReadFile@20	0143fed0	0099a960
 ?Lock@CCriticalSectionLock@@QAEXXZ	00a62980	009d6490
 ??1CRootPointer@@QAE@XZ	00a9a350	00aa79c0
 ?IsPerformingScriptTask@CScriptGameResourceObjectScriptedThingBase@@UBE_NXZ	007e7450	00cdfb00
-??1CBaseObjectDtor@@UAE@XZ	0099a430	00d22880
-??_7CScriptGameResourceObjectBaseDtor@@6B@	0126008c	00d22880
+??1CBaseObjectDtor@@UAE@XZ	0099a430	00d29db0
+??_7CScriptGameResourceObjectBaseDtor@@6B@	0126008c	00d29db0
 ?Destroy@CScriptGameResourceObjectScriptedThingBase@@QAEXXZ	007e74d0	00dc8c80
 ??_7CScriptThingInline@@6B@	01238c8c	00d907b0
 ?Erase@CCutsceneCastMap@@QAEXPAUnode@1@@Z	00cd344a	00f01480
@@ -27790,7 +27790,7 @@ _z_inflateInit_	00c02310	00a3a840
 ?OpenFileReadOnly@CBankFile@@UAE_NABVCWideString@@K@Z	009d1090	009d5820
 ??$find@J@?$_Rb_tree@JU?$pair@$$CBJUCFileBlock@CEngineStaticMapFileBlockManager@@@std@@U?$_Select1st@U?$pair@$$CBJUCFileBlock@CEngineStaticMapFileBlockManager@@@std@@@2@U?$less@J@2@V?$allocator@U?$pair@$$CBJUCFileBlock@CEngineStaticMapFileBlockManager@@@std@@@2@@std@@QBE?AU?$_Rb_tree_iterator@U?$pair@$$CBJUCFileBlock@CEngineStaticMapFileBlockManager@@@std@@U?$_Const_traits@U?$pair@$$CBJUCFileBlock@CEngineStaticMapFileBlockManager@@@std@@@2@@1@ABJ@Z	00be0930	00be0480
 ?PeekData@CBankFileAsyncData@@QBEPBXXZ	009d5580	00be04c0
-??4CHandlePImp@@QAEAAU0@ABU0@@Z	008ab1e0	00d22880
+??4CHandlePImp@@QAEAAU0@ABU0@@Z	008ab1e0	00d29db0
 ?AddLogbookStoryEntry@@YIXJ@Z	00cbe87f	00d29db0
 ??0CScriptGameResourceObjectMovieBase@@QAE@XZ	006e7b60	00d44cb0
 ??1CScriptGameResourceObjectMovieBase@@UAE@XZ	006e7b80	00d44cb0
@@ -48759,3 +48759,5 @@ __real@45942000	01257088	005faba0
 ?Main@CMeetSisterMessenger@CQS_MeetSisterScript@NScript@@EAEXXZ	00e292c0	00e292c0
 ?Main@CMK_GHC_HERO3@CQ_EndGameScript@NScript@@EAEXXZ	00d29db0	00d29db0
 ?Main@CMazeJournal@CQ_EndGameScript@NScript@@EAEXXZ	00d2a180	00d2a180
+?Main@CKG_ChiefBreakSiege@CQ_BreakSiegeScript@NScript@@EAEXXZ	00d22880	00d22880
+?Main@CM_HeroInsideHouse@CV_HauntedHouseScript@NScript@@EAEXXZ	00e96660	00e96660

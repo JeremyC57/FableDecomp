@@ -1,192 +1,166 @@
-// CM_HeroInsideHouse::Main() -- haunted house: lock the door behind the hero once he is inside, raise the two small red
-//   forcefields and a physical barrier, call the bodyguards, play CS_HAUNTED_DOORCLOSES; when the parent's clear flag is set
-//   drop everything, play the two "_OFF" effects and enable teleporting
-// Leaf: ?Main@CM_HeroInsideHouse@
-// Plan phase 3 (2026-11-04), C3DVector wave: the local C3DVector stand-in replaced by the shared engine/C3DVector.h (PDB C3DVector TPI 0x2783: public X/Y/Z at 0/4/8, size 12).
-// Shape: the barrier-here position is a __forceinline null-test accessor (the per-function inline budget otherwise puts the
-//   "_OFF" lines out of line); the physical-barrier position is a virtual GetPos on the GetThingWithScriptName temporary,
-//   which VC7.1 hoists ahead of the by-value "" argument. Handle ctor inline, dtor 0x007E74D0 / operator= 0x008ABD10 out of line.
-#include "fable_compiler.h"
-#define VPAD1(a) virtual void a() const;
-#define VPAD2(a) VPAD1(a##0) VPAD1(a##1)
-#define VPAD4(a) VPAD2(a##0) VPAD2(a##1)
-#define VPAD8(a) VPAD4(a##0) VPAD4(a##1)
-#define VPAD16(a) VPAD8(a##0) VPAD8(a##1)
-#define VPAD32(a) VPAD16(a##0) VPAD16(a##1)
-#define VPAD64(a) VPAD32(a##0) VPAD32(a##1)
-#define VPAD128(a) VPAD64(a##0) VPAD64(a##1)
-#define VPAD256(a) VPAD128(a##0) VPAD128(a##1)
-namespace NScript { class CPredicateBase; }
-#include "engine/C3DVector.h"
-class CCharString { public:
-    void* PStringData;
-    CCharString(const char* text, long length = -1);     // 0x0099EBF0
-    ~CCharString();                                      // 0x0099EAE0
-};
-void operator delete(void* p);                           // 0x00BFE9BC
-#include "engine/CCountedPointer.h"
-struct CScriptThingImp {
-    virtual void v00() const; virtual void v01() const; virtual void v02() const; virtual void v03() const; virtual void v04() const; virtual void v05() const;
-    virtual const C3DVector& GetPos() const;             // slot 6 (+0x18)
-    virtual void v07() const; virtual void v08() const; virtual void v09() const;
-    virtual float GetAngleXY() const;                    // slot 10 (+0x28)
-    VPAD64(i11_0)                                        // slots 11..74
-    virtual bool IsAlive() const;                        // slot 75 (+0x12c)
-};
-#include "engine/CBaseClass.h"                         // CBaseClass() 0x0099A2D0, ~CBaseClass 0x0099A2E0
-class CScriptThing : public CBaseClass { public:                       // 12 bytes, vtable 0x01238C8C
-protected:
-    static C3DVector NullCoord;                        // 0x0143E8E0 ?NullCoord@CScriptThing@@1VC3DVector@@A (Ego_r.pdb; engine/CScriptThing.h)
-public:
-    CCountedPointer<CScriptThingImp> PImp;               // +0x04
-    CScriptThing() { }
-    CScriptThing(const CScriptThing& other);             // 0x004ABE90
-    ~CScriptThing() { }                                  // out of line 0x004AA840
-    virtual void v01() const; virtual void v02() const; virtual void v03() const; virtual void v04() const; virtual void v05() const;
-    virtual const C3DVector& GetPos() const;                                   // slot 6 (+0x18)
-    FABLE_FORCEINLINE const C3DVector& PosOrZero() const { return PImp.Data == 0 ? NullCoord : PImp.Data->GetPos(); }
-};
-class CBaseObject { public:                                    // CBaseIntelligentPointer, vtable 0x0129A7D8
-    virtual void b000();
-    void* m_pIntelligentPointer;                        // +0x04
-protected:
-    CBaseObject();                                      // 0x0099A380
-    CBaseObject& operator=(const CBaseObject& other);   // 0x0099A3B0
-public:
-};
-struct CBaseObjectDtor {                                // destructor-only view of CBaseObject
-    void* m_pIntelligentPointer;
-    virtual ~CBaseObjectDtor();                         // 0x0099A430
-};
-struct CScriptGameResourceObjectBaseDtor : CBaseObjectDtor {   // vtable 0x0126008C
-    FABLE_FORCEINLINE virtual ~CScriptGameResourceObjectBaseDtor() { }
-};
-struct CHandlePImp {
-    void*           Data;
-    CCPPointerInfo* Info;
-    CHandlePImp() : Data(0), Info(0) { }
-};
-class CScriptGameResourceObjectScriptedThingBase : public CBaseObject { public:   // vtable 0x0127094C, 0x10 bytes
-    CHandlePImp PImp;                                   // +0x08 Data, +0x0c Info
-    CScriptGameResourceObjectScriptedThingBase() { }
-    virtual ~CScriptGameResourceObjectScriptedThingBase();      // 0x007E74D0
-    CScriptGameResourceObjectScriptedThingBase& operator=(const CScriptGameResourceObjectScriptedThingBase& other);   // 0x008ABD10
-    bool IsValid() const;                                 // 0x00CD23B9
-    void Release();                                     // 0x00CD2770
-};
-struct CMovieImpPointer {
-    void* Data;
-    void* Info;
-    ~CMovieImpPointer();                                // 0x006E7AB0
-};
-struct CMovieImpWords { void* Data; void* Info; };
-class CScriptGameResourceObjectMovieBase : public CBaseObject { public:   // vtable 0x01260EF4; destructor-less view, destroyed by hand
-    CMovieImpWords PImp;                                // +0x08
-    FABLE_FORCEINLINE CScriptGameResourceObjectMovieBase() { PImp.Data = 0; PImp.Info = 0; }
-    virtual void m001();
-    FABLE_FORCEINLINE void DestroyInline()
-    {
-        reinterpret_cast<CMovieImpPointer*>(&PImp)->~CMovieImpPointer();
-        reinterpret_cast<CScriptGameResourceObjectBaseDtor*>(this)->CScriptGameResourceObjectBaseDtor::~CScriptGameResourceObjectBaseDtor();
-    }
-};
-// Cast map: the shared STLport 4.6 map (stlport/fable_map.h, retail branch), Ego_r.pdb spelling map<CCharString, CScriptGameResourceObjectScriptedThingBase>:
-//   no-argument ctor 0x00CDBF70, ~map 0x00CDBFB0 and operator[] 0x00CD3D2E (the last two declared only, as 0x00D29880).
-#define FABLE_RETAIL_STLP_MAP
-// The tree destructor, clear 0x00CD3699 and _M_erase 0x00CD344A are other rows' COMDATs: declaration only here (NF178b).
-#define FABLE_RETAIL_STLP_TREE_MERASE_DECL_ONLY
-#define FABLE_RETAIL_STLP_TREE_DTOR_DECL_ONLY
-#define FABLE_RETAIL_STLP_MAP_DTOR_DECL_ONLY
-#define FABLE_RETAIL_STLP_MAP_INDEX_DECL_ONLY
-#include "stlport/fable_map.h"
-void __fastcall RunCutsceneMacro(const CCharString& name, std::map<CCharString, CScriptGameResourceObjectScriptedThingBase>& cast, std::map<CCharString, bool>* flags,
-                                 std::map<CCharString, CCharString>* args, bool a5, bool a6);   // 0x00CBFB7D
-void __fastcall AddLogbookStoryEntry(long entry);       // 0x00CBE87F
-bool __fastcall IsDistanceBetweenThingsUnder(const CScriptThing& a, const CScriptThing& b, float distance);   // 0x00CBE2FF
-enum EScriptAIPriority { SCRIPT_AI_PRIORITY_NONE };
-// CGameScriptInterface is the retail game-script interface from the shared headers (FABLE_RETAIL_NSCRIPT opt-in:
-//   CGameScriptInterface : CGameScriptInterfaceBase : CBaseClassNonCopyable : CBaseClass, vtable 0x01260F0C, 918 slots).
+// NScript::CV_HauntedHouseScript::CM_HeroInsideHouse::Main() -- haunted house: lock the door behind the hero once inside, raise the two small red forcefields and a physical barrier, call the
+//   bodyguards, play CS_HAUNTED_DOORCLOSES; when the cellar door is open, remove the four things, play the two "_OFF" effects and enable teleporting
+// Inline-budget: /Og- with `#pragma optimize("g", on)` and /d2vol8 -- VC7.1's second inliner, as in the landed 0x00D0FE80: it expands the thing's destructor in the first return (0x00E96780) and
+//   the null test of GetPos at 0x00E96777, 0x00E9681F, 0x00E96B45 and 0x00E96BB0. The counted pointer of CScriptThing is a forced specialisation, because retail expands it at 0x00E9678A.
+// Inline-budget: `#pragma inline_depth(0)` round single statements -- /d2vol gives the whole function one value and cannot keep a call at one site. Retail calls ~CScriptThing 0x004AA840 for the return
+//   after the check at 0x00E96716 (0x00E96C1D), for the temporary of CreatePhysicalBarrier (0x00E968E8), for those of the two "_OFF" effects (0x00E96B75, 0x00E96BE0) and at the end of the block
+//   (0x00E96BF9 to 0x00E96C1D); the returns after 0x00E96950 and 0x00E96978 call the handle's destructor 0x007E74D0 (0x00E96985) and those five, the returns after 0x00E96AA2 and 0x00E96AB9 the five.
+// FableWin.pdb has a local _Fail_Val of the empty class TRetVoid for the returns; as in 0x00D22880 the returns are plain, its empty Return() would take a part of the budget.
+// Leaf: ?Main@CM_HeroInsideHouse@CV_HauntedHouseScript@NScript@@EAEXXZ
+// Flags: /O2 /Oy /W3 /Og- /d2vol8
+// Retail: Fable.exe (TLC, VC7.1) @ 0x00E96660, 1482 bytes, thiscall.
+// Name: Ego_r.pdb, FableWin.pdb and Ego_d.pdb. Slot 1 of the class table 0x012ECD20.
+#ifdef _MSC_VER
+#pragma optimize("g", on)
+#endif
+#define FABLE_RETAIL_CSCRIPTGAMERESOURCEOBJECTMOVIEBASE_SPEECH_SCOPE
+#define FABLE_RETAIL_STLP_MAP_CTOR_NOINLINE
+#define FABLE_RETAIL_SCRIPT_RESOURCE_BASE_EXPAND_PASS31
 #define FABLE_RETAIL_NSCRIPT
-#include "engine/CGameScriptInterface.h"
-struct CHauntedHouseScript {
-    unsigned char _pad[0x50];
-    bool          HouseCleared;                         // +0x50 (descriptive)
-    unsigned char _pad51[2];
-    bool          HeroInside;                           // +0x53
-};
-class CEntityScriptBase
+#define FABLE_RETAIL_CENTITYSCRIPTBASE_ORIGINAL_MEMBERS
+#define FABLE_RETAIL_BASE_OBJECT
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_CV_HAUNTEDHOUSE_DECLS
+#define FABLE_RETAIL_CM_HEROINSIDEHOUSE_MEMBERS
+#define FABLE_RETAIL_HAUNTED_THING_MEMBERS_PASS31
+#define FABLE_RETAIL_CSCRIPTGAMERESOURCEOBJECTSCRIPTEDTHINGBASE_OUTOFLINE_ASSIGN
+#define FABLE_RETAIL_STLP_MAP_INDEX_DECL_ONLY
+#define FABLE_RETAIL_STLP_MAP_DTOR_DECL_ONLY
+#define FABLE_RETAIL_STLP_MAP
+#include "fable_string.h"
+#include "engine/CCountedPointer.h"
+class CScriptThing;
+template<> FABLE_FORCEINLINE CCountedPointer<CScriptThing>::~CCountedPointer()
 {
-public:
-    bool IsActiveThreadTerminating() const;   // 0x00F35B30
-};
-
-struct CM_HeroInsideHouse : public CEntityScriptBase {
-    void*                 __vftable;                    // +0x00
-    CGameScriptInterface* Game;                         // +0x04
-    CScriptThing          Me;                           // +0x08
-    CHauntedHouseScript*  ParentClass;                  // +0x14
-    void*                 PMasterData;                  // +0x18
-    void Main();
-};
-
-// Naming (NF443 gen, 2026-11-25): callee-only rebind of this row's calls to their PDB spellings (T1 tracker; the target
-//   self rows' Leaf / PDB name sets), through a bodiless declaration or the row's own model (no layout; rulings r2/r3, NF438 q1 friend):
-//   0x00E96C30 ?SendBodyguardsToTheRightPlace@CV_HauntedHouseScript@NScript@@QAEXVCCharString@@0@Z (was ?DoMission_BodyGuardSimple@CHauntedHouseScript@@QAEXVCCharString@@0@Z)
-namespace NScript { class CV_HauntedHouseScript { public: void SendBodyguardsToTheRightPlace(CCharString, CCharString); }; }
-void CM_HeroInsideHouse::Main()
-{
-    CScriptThing door = Game->GetThingWithScriptName("DoorToLock");
-    Game->OpenDoor(door);
-    Game->EntitySetAsDrawable(door, false);
-    while (!IsDistanceBetweenThingsUnder(Me, Game->GetHero(), 1.0f)) {
-        Game->NewScriptFrame();
-        if (IsActiveThreadTerminating())
-            return;
+    if (Info) {
+        --Info->RefCount;
+        if (Info->RefCount == 0) {
+            Info->DeleteFunc(Info->Data);
+            delete Info;
+        }
     }
-    if (IsActiveThreadTerminating())
-        return;
-    CScriptThing here = Game->GetThingWithScriptName("BarrierHere");
-    CScriptThing field1 = Game->CreateEffect("NEW_RED_FORCEFIELD_IDLE_SMALL_01", here.PosOrZero(), "", 0.0f, false, false);
-    CScriptThing field2 = Game->CreateEffect("NEW_RED_FORCEFIELD_IDLE_SMALL_02", here.PosOrZero(), "", 0.0f, false, false);
-    Game->SetTeleportingAsActive(false);
-    reinterpret_cast<NScript::CV_HauntedHouseScript*>(ParentClass)->SendBodyguardsToTheRightPlace("HH_BGuard1", "HH_BGuard2");
-    CScriptThing barrier = Game->CreatePhysicalBarrier(8.0f, Game->GetThingWithScriptName("M_ThePhysBarrier").GetPos(), 0, "");
+    Data = 0;
+    Info = 0;
+}
+
+#include "engine/CV_HauntedHouseScript.h"
+#include "engine/CScriptGameResourceObjectMovieBase.h"
+#include "engine/CWideScreenMagicPauseEntities.h"
+#include "engine/fable_script_cutscene.h"
+#include "engine/fable_script_distance.h"
+
+void NScript::CV_HauntedHouseScript::CM_HeroInsideHouse::Main()
+{
+    {   // the things end at the closing brace of this block, see there
+    CScriptThing LockableDoor = Game.GetThingWithScriptName("DoorToLock");
+    Game.OpenDoor(LockableDoor);
+    Game.EntitySetAsDrawable(LockableDoor, false);
+    while (!IsDistanceBetweenThingsUnder(Me, Game.GetHero(), 1.0f)) {
+        Game.NewScriptFrame();
+        if (IsActiveThreadTerminating()) return;
+    }
+#ifdef _MSC_VER
+#pragma inline_depth(0)
+#endif
+    if (IsActiveThreadTerminating()) return;
+#ifdef _MSC_VER
+#pragma inline_depth()
+#endif
+    CScriptThing FXBarrier = Game.GetThingWithScriptName("BarrierHere");
+    CScriptThing Forcefield1 = Game.CreateEffect("NEW_RED_FORCEFIELD_IDLE_SMALL_01", FXBarrier.GetPos(), "", 0.0f, false, false);
+    CScriptThing Forcefield2 = Game.CreateEffect("NEW_RED_FORCEFIELD_IDLE_SMALL_02", FXBarrier.GetPos(), "", 0.0f, false, false);
+    Game.SetTeleportingAsActive(false);
+    ParentClass.SendBodyguardsToTheRightPlace("HH_BGuard1", "HH_BGuard2");
+#ifdef _MSC_VER
+#pragma inline_depth(0)
+#endif
+    CScriptThing PhysBarrier = Game.CreatePhysicalBarrier(8.0f, Game.GetThingWithScriptName("M_ThePhysBarrier").GetPos(), 0, "");
+#ifdef _MSC_VER
+#pragma inline_depth()
+#endif
     {
-        CScriptGameResourceObjectScriptedThingBase hero;
-        if (hero.IsValid())
-            hero.Release();
-        while (!Game->StartScriptingEntity(Game->GetHero(), hero, (EScriptAIPriority)4)) {
-            Game->NewScriptFrame();
-            if (IsActiveThreadTerminating())
-                return;
+        CScriptGameResourceObjectScriptedThingBase seh_Hero;
+        if (seh_Hero.IsValid()) seh_Hero.Release();
+        while (!Game.StartScriptingEntity(Game.GetHero(), seh_Hero, (EScriptAIPriority)4)) {
+            Game.NewScriptFrame();
+#ifdef _MSC_VER
+#pragma inline_depth(0)
+#endif
+            if (IsActiveThreadTerminating()) return;
+#ifdef _MSC_VER
+#pragma inline_depth()
+#endif
         }
-        if (IsActiveThreadTerminating())
-            return;
-        std::map<CCharString, CScriptGameResourceObjectScriptedThingBase> cast;
-        cast["HERO"] = hero;
+#ifdef _MSC_VER
+#pragma inline_depth(0)
+#endif
+        if (IsActiveThreadTerminating()) return;
+#ifdef _MSC_VER
+#pragma inline_depth()
+#endif
+        std::map<CCharString, CScriptGameResourceObjectScriptedThingBase> mymap;
+        mymap["HERO"] = seh_Hero;
         {
-            CScriptGameResourceObjectMovieBase movie;
-            Game->StartMovieSequence("", movie);
-            CGameScriptInterface* game = Game;
-            game->PauseAllNonScriptedEntities(true);
-            RunCutsceneMacro("CS_HAUNTED_DOORCLOSES", cast, 0, 0, false, true);
-            game->PauseAllNonScriptedEntities(false);
-            movie.DestroyInline();
+            SpeechMovie speech;
+            Game.StartMovieSequence("", speech.movie);
+            CWideScreenMagicPauseEntities PauseMyEntitiesPlease(Game);
+            RunCutsceneMacro("CS_HAUNTED_DOORCLOSES", mymap, 0, 0, false, true);
         }
     }
-    ParentClass->HeroInside = true;
-    while (!ParentClass->HouseCleared) {
-        Game->NewScriptFrame();
-        if (IsActiveThreadTerminating())
-            return;
+    ParentClass.InHouse = true;
+    while (!ParentClass.CellarDoorOpen) {
+        Game.NewScriptFrame();
+#ifdef _MSC_VER
+#pragma inline_depth(0)
+#endif
+        if (IsActiveThreadTerminating()) return;
+#ifdef _MSC_VER
+#pragma inline_depth()
+#endif
     }
-    if (IsActiveThreadTerminating())
-        return;
-    Game->SetTeleportingAsActive(true);
-    Game->RemoveThing(barrier, false, true);
-    Game->RemoveThing(door, false, true);
-    Game->RemoveThing(field1, false, true);
-    Game->RemoveThing(field2, false, true);
-    Game->CreateEffect("NEW_RED_FORCEFIELD_IDLE_SMALL_01_OFF", here.PosOrZero(), "", 0.0f, false, false);
-    Game->CreateEffect("NEW_RED_FORCEFIELD_IDLE_SMALL_02_OFF", here.PosOrZero(), "", 0.0f, false, false);
+#ifdef _MSC_VER
+#pragma inline_depth(0)
+#endif
+    if (IsActiveThreadTerminating()) return;
+#ifdef _MSC_VER
+#pragma inline_depth()
+#endif
+    Game.SetTeleportingAsActive(true);
+    Game.RemoveThing(PhysBarrier, false, true);
+    Game.RemoveThing(LockableDoor, false, true);
+    Game.RemoveThing(Forcefield1, false, true);
+    Game.RemoveThing(Forcefield2, false, true);
+    {
+        // Descriptive locals (FSE's parameter names; FableWin.pdb has none here): the position is read before the statement whose CScriptThing temporary retail ends by a call.
+        CCharString boneName("");
+        CCharString effectName("NEW_RED_FORCEFIELD_IDLE_SMALL_01_OFF");
+        const C3DVector& position = FXBarrier.GetPos();
+#ifdef _MSC_VER
+#pragma inline_depth(0)
+#endif
+        Game.CreateEffect(effectName, position, boneName, 0.0f, false, false);
+#ifdef _MSC_VER
+#pragma inline_depth()
+#endif
+    }
+    {
+        CCharString boneName("");
+        CCharString effectName("NEW_RED_FORCEFIELD_IDLE_SMALL_02_OFF");
+        const C3DVector& position = FXBarrier.GetPos();
+#ifdef _MSC_VER
+#pragma inline_depth(0)
+#endif
+        Game.CreateEffect(effectName, position, boneName, 0.0f, false, false);
+#ifdef _MSC_VER
+#pragma inline_depth()
+#endif
+    }
+    // Retail ends the five things of this block by calls to 0x004AA840 (0x00E96BF9 to 0x00E96C1D).
+#ifdef _MSC_VER
+#pragma inline_depth(0)
+#endif
+    }
+#ifdef _MSC_VER
+#pragma inline_depth()
+#endif
 }

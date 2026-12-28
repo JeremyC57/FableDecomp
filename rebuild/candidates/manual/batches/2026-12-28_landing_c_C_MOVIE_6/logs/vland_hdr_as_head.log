@@ -1,0 +1,10 @@
+addr       parity           behav  name
+00d22880   RELOCATION_MATCH PASS   Main
+
+WINS: 1
+  00d22880 RELOCATION_MATCH NScript::CQ_BreakSiegeScript::CKG_ChiefBreakSiege::?Main@CKG_ChiefBreakSiege@CQ_BreakSiegeScript@NScript@@EAEXXZ
+addr       parity           behav  name
+00e96660   RELOCATION_MATCH PASS   Main
+
+WINS: 1
+  00e96660 RELOCATION_MATCH NScript::CV_HauntedHouseScript::CM_HeroInsideHouse::?Main@CM_HeroInsideHouse@CV_HauntedHouseScript@NScript@@EAEXXZ

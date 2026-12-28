@@ -25234,7 +25234,7 @@ address	symbol	status	leaf_given
 00e95f10	??0?$CSpawnedFunc@VCV_HauntedHouseScript@NScript@@@@QAE@ABVCCharString@@KPAVCV_HauntedHouseScript@NScript@@P823@AEXXZ@Z	RELOCATION_MATCH	??0?$CSpawnedFunc@VCV_HauntedHouseScript@NScript@@@@QAE@ABVCCharString@@KPAVCV_HauntedHouseScript@NScript@@P823@AEXXZ@Z
 00e95f80	?CreateActiveEntityScript@?$CEntityScriptBinding@VCV_HauntedHouseScript@NScript@@@@MAE?AV?$CCountedPointer@VCActiveEntityScriptBase@@@@ABVCScriptThing@@_K@Z	RELOCATION_MATCH	?CreateActiveEntityScript@?$CEntityScriptBinding@VCV_HauntedHouseScript@NScript@@@@MAE?AV?$CCountedPointer@VCActiveEntityScriptBase@@@@ABVCScriptThing@@_K@Z
 00e960e0	??_G?$CActiveEntityScript@VCV_HauntedHouseScript@NScript@@@@UAEPAXI@Z	RELOCATION_MATCH	??_G?$CActiveEntityScript@VCV_HauntedHouseScript@NScript@@@@UAEPAXI@Z
-00e96660	?Main@CM_HeroInsideHouse@@QAEXXZ	RELOCATION_MATCH	?Main@CM_HeroInsideHouse@
+00e96660	?Main@CM_HeroInsideHouse@CV_HauntedHouseScript@NScript@@EAEXXZ	RELOCATION_MATCH	?Main@CM_HeroInsideHouse@CV_HauntedHouseScript@NScript@@EAEXXZ
 00e96dd0	?Alloc@CV_HauntedHouseScript@NScript@@SIPAVCScriptBase@@PAVCScriptDataBase@@AAVCGameScriptInterfaceBase@@@Z	RELOCATION_MATCH	?Alloc@CV_HauntedHouseScript@NScript@@SIPAVCScriptBase@@PAVCScriptDataBase@@AAVCGameScriptInterfaceBase@@@Z
 00e96e10	??_GCV_HauntedHouseScript@NScript@@UAEPAXI@Z	RELOCATION_MATCH	??_GCV_HauntedHouseScript@NScript@@UAEPAXI@Z
 00e97fd0	?HeroHasAllDolls@CV_HeroDollsScript@NScript@@QAE_NXZ	RELOCATION_MATCH	HeroHasAllDolls
@@ -36069,3 +36069,4 @@ address	symbol	status	leaf_given
 00df4be0	?Main@CTheKraken@CQ_TentacleKrakenBossFightScript@NScript@@EAEXXZ	RELOCATION_MATCH	?Main@CTheKraken@CQ_TentacleKrakenBossFightScript@NScript@@EAEXXZ
 00d29db0	?Main@CMK_GHC_HERO3@CQ_EndGameScript@NScript@@EAEXXZ	RELOCATION_MATCH	?Main@CMK_GHC_HERO3@CQ_EndGameScript@NScript@@EAEXXZ
 00d2a180	?Main@CMazeJournal@CQ_EndGameScript@NScript@@EAEXXZ	RELOCATION_MATCH	?Main@CMazeJournal@CQ_EndGameScript@NScript@@EAEXXZ
+00d22880	?Main@CKG_ChiefBreakSiege@CQ_BreakSiegeScript@NScript@@EAEXXZ	RELOCATION_MATCH	?Main@CKG_ChiefBreakSiege@CQ_BreakSiegeScript@NScript@@EAEXXZ

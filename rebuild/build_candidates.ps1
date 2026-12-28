@@ -275611,6 +275611,7 @@ $catalog = @(
         Module = 'NScript::CQ_BreakSiegeScript::CKG_ChiefBreakSiege'
         Source = '00/d2/NScriptCQBreakSiegeScriptCKGChiefBreakSiege_Main_00d22880.cpp'
         TestSource = '00/d2/NScriptCQBreakSiegeScriptCKGChiefBreakSiege_Main_00d22880_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /Og- /d2vol8'
         PassPattern = '00d22880_TEST PASS'
     }
     [pscustomobject]@{
@@ -275623,9 +275624,10 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00e96660'
-        Module = 'CM_HeroInsideHouse'
+        Module = 'NScript::CV_HauntedHouseScript::CM_HeroInsideHouse'
         Source = '00/e9/CMHeroInsideHouse_Main_00e96660.cpp'
         TestSource = '00/e9/CMHeroInsideHouse_Main_00e96660_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /Og- /d2vol8'
         PassPattern = '00e96660_TEST PASS'
     }
     [pscustomobject]@{
