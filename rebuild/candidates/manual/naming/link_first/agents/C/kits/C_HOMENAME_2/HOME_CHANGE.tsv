@@ -1,0 +1,4 @@
+address	from	to	rule
+0045389e	NODUPLICATES	ANY	operator= that the compiler writes: compiler-generated in the class records of both PDBs, no source line, called only by its class's Copy (MAY list, A 2026-12-27)
+004e001a	NODUPLICATES	ANY	operator= that the compiler writes: compiler-generated in the class records of both PDBs, no source line, called only by its class's Copy (MAY list, A 2026-12-27)
+004e1367	NODUPLICATES	ANY	operator= that the compiler writes: compiler-generated in the class records of both PDBs, no source line, called only by its class's Copy (MAY list, A 2026-12-27)

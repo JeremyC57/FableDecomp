@@ -1,0 +1,1498 @@
+# C_HOMENAME_2: every changed line against a0692e65fb: 23 source files, 1902 lines. X is the class the row declares.
+# lines	files	pattern
+87	14	- (empty line)
+73	20	- };
+43	17	- }
+29	11	+ (empty line)
+29	17	- {
+24	13	+ }
+20	8	- public:
+12	9	+ {
+10	10	+ #define FABLE_RETAIL_CCHARSTRING
+9	9	+ #include "fable_string.h"
+8	8	+ #define FABLE_RETAIL_DEF_CLASS_BASE
+5	5	+ #include "../src/compiled/00/7f/CTCKraken_SetMode_007fc730.cpp"
+5	5	- private:
+4	4	+ #define FABLE_RETAIL_CRESOURCELIST
+4	4	+ #include "stlport/fable_containers.h"
+4	4	- #define FABLE_RETAIL_CINTELLIGENTPOINTER
+4	4	- class CThing;
+3	3	+ #define FABLE_RETAIL_C2DBOXI
+3	3	+ #define FABLE_RETAIL_CDEFSTRINGTABLE
+3	3	+ #define FABLE_RETAIL_CENGINEPERSISTENTPRIMITIVEBASE
+3	3	+ #define FABLE_RETAIL_SCOPED_PTR
+3	3	+ #define FABLE_RETAIL_STATICBLOCKS_TEXTURE_HELPERS
+3	3	+ #define FABLE_RETAIL_STLP_VECTOR
+3	3	- #define FABLE_RETAIL_DEF_CLASS_BASE
+3	3	- #include "engine/CDefClassBase.h" // ...
+3	3	- #include "engine/CDefPointer.h"
+3	3	- #include "engine/CIntelligentPointer.h"
+3	3	- #include "engine/CTCBase.h"
+3	3	- class CTCBoss;
+3	3	- namespace std {
+3	3	- protected:
+3	3	- } // ...
+2	2	+ #define FABLE_RETAIL_BASE_OBJECT
+2	2	+ #define FABLE_RETAIL_C2DBOXI_ACCESSORS
+2	2	+ #define FABLE_RETAIL_C3DVECTOR
+2	2	+ #define FABLE_RETAIL_CCLASS
+2	2	+ #define FABLE_RETAIL_CDISPLAYMANAGER
+2	2	+ #define FABLE_RETAIL_CDISPLAYMANAGER_CREATEDEVICE
+2	2	+ #define FABLE_RETAIL_CHEIGHTMAPCELL
+2	2	+ #define FABLE_RETAIL_CHEIGHTMAP_AREACHANGED
+2	2	+ #define FABLE_RETAIL_CIVCOUNTEDPOINTER
+2	2	+ #define FABLE_RETAIL_CMATRIX3X4
+2	2	+ #define FABLE_RETAIL_CPARTICLEEMITTER
+2	2	+ #define FABLE_RETAIL_CPARTICLESYSTEM
+2	2	+ #define FABLE_RETAIL_CPARTICLESYSTEM_SPLINELENGTH
+2	2	+ #define FABLE_RETAIL_CPIXELFORMAT
+2	2	+ #define FABLE_RETAIL_CRESOURCELIST_PROCESSLOADINGQUEUE
+2	2	+ #define FABLE_RETAIL_CSURFACE
+2	2	+ #define FABLE_RETAIL_CTCBASE
+2	2	+ #define FABLE_RETAIL_CTEXTURE
+2	2	+ #define FABLE_RETAIL_CTHING
+2	2	+ #define FABLE_RETAIL_CTHINGCREATUREBASE
+2	2	+ #define FABLE_RETAIL_CTHINGGAMEOBJECT
+2	2	+ #define FABLE_RETAIL_CTHINGPHYSICAL
+2	2	+ #define FABLE_RETAIL_STLP_LIST
+2	2	+ #include "../src/compiled/00/9f/CResourceList_ProcessLoadingQueue_009fc250.cpp"
+2	2	+ #include "engine/CDisplayManager.h"
+2	2	+ #include "engine/CHeightMap.h"
+2	2	+ #include "engine/CParticleSystem.h"
+2	2	+ #include "engine/CResourceBank.h"
+2	2	+ #include "engine/CTCBoss.h"
+2	2	+ #include "engine/CTCKraken.h"
+2	2	+ #include "engine/CThing.h"
+2	2	+ #include "engine/CThingCreatureBase.h"
+2	2	+ #include "engine/CThingPhysical.h"
+2	2	- #include "engine/CDefClassBase.h"
+2	2	- #include "engine/CResource.h"
+2	2	- #include "engine/CResourceList.h"
+2	2	- class CKrakenDef;
+2	2	- typedef long EKrakenBossPhase;
+1	1	+ #define FABLE_RETAIL_C2DBOXI_SETBR
+1	1	+ #define FABLE_RETAIL_C3DORIENTATIONINTERPOLATOR_GETINTERPOLATED
+1	1	+ #define FABLE_RETAIL_C3DPOSITIONINTERPOLATOR
+1	1	+ #define FABLE_RETAIL_C3DPOSITIONINTERPOLATOR_BASE
+1	1	+ #define FABLE_RETAIL_C3DPOSITIONINTERPOLATOR_PASS22_GETINTERPOLATED
+1	1	+ #define FABLE_RETAIL_C3DVECTOR_ACCURATE_MAGNITUDE
+1	1	+ #define FABLE_RETAIL_C3DVECTOR_ORIGINAL_GROUPED_CROSS_PASS22
+1	1	+ #define FABLE_RETAIL_C3DVECTOR_PACKED
+1	1	+ #define FABLE_RETAIL_CACTIONUSEDEF_MEMBER_TYPES
+1	1	+ #define FABLE_RETAIL_CACTIONUSEDEF_NATURAL_PADDING
+1	1	+ #define FABLE_RETAIL_CACTIONUSEDEF_TUTORIAL_CATEGORY_PASS33
+1	1	+ #define FABLE_RETAIL_CACTIONUSEDEF_VIRTUAL_MODEL
+1	1	+ #define FABLE_RETAIL_CARRAY
+1	1	+ #define FABLE_RETAIL_CCOMBATMANAGER_ISATTACKER
+1	1	+ #define FABLE_RETAIL_CCREATURENAVIGATIONDEF
+1	1	+ #define FABLE_RETAIL_CCREATURENAVIGATIONDEF_NATURAL_PADDING
+1	1	+ #define FABLE_RETAIL_CCREATURENAVIGATIONDEF_SUBDEF_BASE
+1	1	+ #define FABLE_RETAIL_CDECAL
+1	1	+ #define FABLE_RETAIL_CDECAL_CLEAR
+1	1	+ #define FABLE_RETAIL_CDISPLAYMANAGER_DEVICERESET
+1	1	+ #define FABLE_RETAIL_CDISPLAYMANAGER_RESETDEVICE
+1	1	+ #define FABLE_RETAIL_CDRAWQUESTINFO_UPDATETIMER
+1	1	+ #define FABLE_RETAIL_CENGINEINTERNALPRIMITIVEBASE_ATTACHED
+1	1	+ #define FABLE_RETAIL_CENGINEPRIMITIVEHANDLE
+1	1	+ #define FABLE_RETAIL_CENGINEPRIMITIVEHANDLE_CLEAR_DTOR
+1	1	+ #define FABLE_RETAIL_CENGINEPRIMITIVEPREPAREINFO
+1	1	+ #define FABLE_RETAIL_CENGINESURFACECOMPOSITIONMANAGER
+1	1	+ #define FABLE_RETAIL_CENGINESURFACECOMPOSITIONMANAGER_BANKS
+1	1	+ #define FABLE_RETAIL_CENGINESURFACECOMPOSITIONMANAGER_PROCESSLOADING
+1	1	+ #define FABLE_RETAIL_CGRAPHICDATABANK_DELAYS_PASS23
+1	1	+ #define FABLE_RETAIL_CGRAPHICDATABANK_ORIGINAL_METHODS_PASS22
+1	1	+ #define FABLE_RETAIL_CHEIGHTMAP_GETCELL
+1	1	+ #define FABLE_RETAIL_CHEROSPECIALMOVEMENTDEF
+1	1	+ #define FABLE_RETAIL_CHEROSPECIALMOVEMENTDEF_NATURAL_PADDING
+1	1	+ #define FABLE_RETAIL_CIENGINE
+1	1	+ #define FABLE_RETAIL_CINTELLIGENTPOINTER
+1	1	+ #define FABLE_RETAIL_CINTELLIGENTPOINTER_COMPARE_NULL_INT
+1	1	+ #define FABLE_RETAIL_CINTELLIGENTPOINTER_DEREFERENCE
+1	1	+ #define FABLE_RETAIL_CINTELLIGENTPOINTER_GET_ORIGINAL_CHAIN
+1	1	+ #define FABLE_RETAIL_CIVCOUNTEDPOINTER_ASSIGN
+1	1	+ #define FABLE_RETAIL_CIVCOUNTEDPOINTER_RELEASE_INNER
+1	1	+ #define FABLE_RETAIL_CMAP_HEIGHTAREACHANGED
+1	1	+ #define FABLE_RETAIL_CMAP_THEMEPALETTE
+1	1	+ #define FABLE_RETAIL_CMAP_WORLDUNITTOHEIGHTMAPUNIT
+1	1	+ #define FABLE_RETAIL_CMATRIX3X4_INVERSE_NO_TRANSLATE_PASS23
+1	1	+ #define FABLE_RETAIL_CMATRIX3X4_PARTICLE_ADD_SET
+1	1	+ #define FABLE_RETAIL_CMATRIX3X4_PLAIN_INLINE_PASS23
+1	1	+ #define FABLE_RETAIL_CMATRIX3X4_TRANSFORMVECTOR
+1	1	+ #define FABLE_RETAIL_CMESHDATABANK
+1	1	+ #define FABLE_RETAIL_CMESHDATABANK_BASES
+1	1	+ #define FABLE_RETAIL_CMESHDATABANK_CTOR
+1	1	+ #define FABLE_RETAIL_CMESHDATABANK_PROCESSLOADINGQUEUE
+1	1	+ #define FABLE_RETAIL_CPARTICLEEMITTER_SPLINELENGTH
+1	1	+ #define FABLE_RETAIL_CPARTICLEEMITTER_STARTFRAME_PASS23
+1	1	+ #define FABLE_RETAIL_CPARTICLESYSTEM_UPDATE
+1	1	+ #define FABLE_RETAIL_CPARTICLE_SPRITE
+1	1	+ #define FABLE_RETAIL_CPIXELFORMAT_SIGNED
+1	1	+ #define FABLE_RETAIL_CRESOURCEBANK_ABORTING
+1	1	+ #define FABLE_RETAIL_CRESOURCELIST_REMOVERESOURCE
+1	1	+ #define FABLE_RETAIL_CRESOURCE_CRESOURCELIST_FRIEND
+1	1	+ #define FABLE_RETAIL_CRESOURCE_TOUCHRESOURCE
+1	1	+ #define FABLE_RETAIL_CRIGHTHANDEDSET
+1	1	+ #define FABLE_RETAIL_CRIGHTHANDEDSET_INTERPOLATE
+1	1	+ #define FABLE_RETAIL_CSURFACE_ASSIGN
+1	1	+ #define FABLE_RETAIL_CSURFACE_BITMAP
+1	1	+ #define FABLE_RETAIL_CSURFACE_PIXELFORMAT
+1	1	+ #define FABLE_RETAIL_CSURFACE_PREALLOCATED
+1	1	+ #define FABLE_RETAIL_CTCTARGETED
+1	1	+ #define FABLE_RETAIL_CTHINGBASEDEF
+1	1	+ #define FABLE_RETAIL_CTHINGCREATUREBASE_LEAVEORBS
+1	1	+ #define FABLE_RETAIL_CTHING_GETTC_EXPANDED
+1	1	+ #define FABLE_RETAIL_CVECTORMAP_INSERT
+1	1	+ #define FABLE_RETAIL_CWORLD
+1	1	+ #define FABLE_RETAIL_CWORLD_COMBATMANAGER
+1	1	+ #define FABLE_RETAIL_IS_THING_ALIVE
+1	1	+ #define FABLE_RETAIL_PASS31_C2DBOXI_SETTL
+1	1	+ #define FABLE_RETAIL_STLP_SORT_FASTCALL
+1	1	+ #define FABLE_RETAIL_TUTORIAL_CATEGORIES_PASS26
+1	1	+ #include "engine/C2DBoxI.h"
+1	1	+ #include "engine/C2DExtentsI.h"
+1	1	+ #include "engine/CActionUseDef.h"
+1	1	+ #include "engine/CCombatManager.h"
+1	1	+ #include "engine/CComponentInstance.h"
+1	1	+ #include "engine/CCreatureNavigationDef.h"
+1	1	+ #include "engine/CEngineSurfaceCompositionManager.h"
+1	1	+ #include "engine/CGenericException.h"
+1	1	+ #include "engine/CHeroSpecialMovementDef.h"
+1	1	+ #include "engine/CKrakenDef.h"
+1	1	+ #include "engine/CMainGameComponent.h"
+1	1	+ #include "engine/CMap.h"
+1	1	+ #include "engine/CMeshDataBank.h"
+1	1	+ #include "engine/CParticleEmitter.h"
+1	1	+ #include "engine/CPixelFormat.h"
+1	1	+ #include "engine/CTCTargeted.h"
+1	1	+ #include "engine/CThingBaseDef.h"
+1	1	+ #include "engine/CWorld.h"
+1	1	+ #include "engine/ETCInterfaceType.h"
+1	1	+ #include "engine/GFGetTime.h"
+1	1	+ #include "engine/IDirect3D9.h"
+1	1	+ #include "engine/IDirect3DDevice9.h"
+1	1	+ #include "engine/NPlayerGui_CDrawQuestInfo.h"
+1	1	+ #include "engine/ThingAlive.h"
+1	1	+ namespace NParticleEngine {
+1	1	- #define FABLE_RETAIL_CRESOURCE_TOUCHRESOURCE
+1	1	- #define FABLE_RETAIL_STATICBLOCKS_TEXTURE_HELPERS
+1	1	- #include "engine/CCountedPointer.h"
+1	1	- #include "engine/CGenericException.h" // ...
+1	1	- #include "engine/CHeightMapCell.h"
+1	1	- #include "engine/CVectorMap.h"
+1	1	- #include "engine/CVsyncCallbackTimer.h" // ...
+1	1	- #include "engine/IDirect3D9.h" // ...
+1	1	- #include "engine/_quarantine/CMap.h"
+1	1	- #include "fable_compiler.h"
+1	1	- #undef CResourceList
+1	1	- class C3DBoundingSphere;
+1	1	- class CBaseObject;
+1	1	- class CEnginePrimitiveHandle;
+1	1	- class CEnginePrimitivePrepareInfo;
+1	1	- class CIEngine;
+1	1	- class CTCBase;
+1	1	- class CThingCreatureBase;
+1	1	- struct CParticleSystem;
+1	1	- struct IDirect3DDevice9;
+1	1	- struct IDirect3DSurface9;
+1	1	- struct SCountBlock;
+1	1	- virtual bool CanAbortResourceLoad(long unusedFrames) const; // ...
+1	1	- virtual bool IsResourceLoaded(); // ...
+1	1	- virtual float GetApproximateSplineLength(); // ...
+1	1	- virtual long GetNoActiveDecals(); // ...
+1	1	- virtual long __stdcall GetBackBuffer(unsigned int swapChain, unsigned int backBuffer, unsigned long type, IDirect3DSurface9** out); // ...
+1	1	- virtual long __stdcall GetDepthStencilSurface(IDirect3DSurface9** out); // ...
+1	1	- virtual long __stdcall QueryInterface(const void* iid, void** object);
+1	1	- virtual long __stdcall Reset(_D3DPRESENT_PARAMETERS_* presentationParameters); // ...
+1	1	- virtual long __stdcall v03(); virtual long __stdcall v04(); virtual long __stdcall v05(); virtual long __stdcall v06();
+1	1	- virtual long __stdcall v07(); virtual long __stdcall v08(); virtual long __stdcall v09(); virtual long __stdcall v10();
+1	1	- virtual long __stdcall v11(); virtual long __stdcall v12(); virtual long __stdcall v13(); virtual long __stdcall v14();
+1	1	- virtual long __stdcall v15();
+1	1	- virtual long __stdcall v17();
+1	1	- virtual long __stdcall v19(); virtual long __stdcall v20(); virtual long __stdcall v21(); virtual long __stdcall v22();
+1	1	- virtual long __stdcall v23(); virtual long __stdcall v24(); virtual long __stdcall v25(); virtual long __stdcall v26();
+1	1	- virtual long __stdcall v27(); virtual long __stdcall v28(); virtual long __stdcall v29(); virtual long __stdcall v30();
+1	1	- virtual long __stdcall v31(); virtual long __stdcall v32(); virtual long __stdcall v33(); virtual long __stdcall v34();
+1	1	- virtual long __stdcall v35(); virtual long __stdcall v36(); virtual long __stdcall v37(); virtual long __stdcall v38();
+1	1	- virtual long __stdcall v39();
+1	1	- virtual unsigned long GetUnloadableMemory(); // ...
+1	1	- virtual unsigned long __stdcall AddRef();
+1	1	- virtual unsigned long __stdcall Release();
+1	1	- virtual void ClearAllPrimitives(CIEngine* engine, CEnginePrimitiveHandle* handle); // ...
+1	1	- virtual void Destroy(); // ...
+1	1	- virtual void EnterTimelineEnd(); // ...
+1	1	- virtual void OnInitialActivate();
+1	1	- virtual void OnResourceLoadAborted(); // ...
+1	1	- virtual void OnResourceLoaded(); // ...
+1	1	- virtual void UnloadResource(); // ...
+1	1	- virtual void v00();
+1	1	- virtual void v00(); virtual void v01(); virtual void v02(); virtual void v03();
+1	1	- virtual void v01();
+1	1	- virtual void v04(); virtual void v05(); virtual void v06(); virtual void v07();
+1	1	- virtual void v08(); virtual void v09(); virtual void v10(); virtual void v11();
+1	1	- virtual void v12();
+1	1	- virtual void v14(); virtual void v15(); virtual void v16(); virtual void v17(); virtual void v18();
+1	1	- virtual void v20(); virtual void v21(); virtual void v22(); virtual void v23(); virtual void v24();
+1	1	- virtual void v27();
+1	1	- virtual void v30();
+1	1	- virtual ~X();
+
+# lines that fit no pattern, in full: 1259
+0045389e	- #pragma optimize("s",on)
+0045389e	- // CBase_00431f10_Derived_0045389e::operator=(const CBase_00431f10_Derived_0045389e&) -- CBase_00431f10::operator= @ 0x00431F10, then 4 members copied in declaration order
+0045389e	- // Retail: Fable.exe (TLC, VC7.1) function @ 0x0045389E, oracle length 45 bytes.
+0045389e	- // Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane (Wine + DDK
+0045389e	- //        13.10.4035 cl.exe); generated for a repeated body shape, see the batch README.
+0045389e	- //
+0045389e	- // Retail bytes:  push esi ; push edi ; mov edi,[esp+0Ch] ; push edi ; mov esi,ecx ; call CBase_00431f10::operator= ; mov eax,[edi+0x28] ; mov [esi+0x28],eax ; mov al,[edi+0x2c] ; mov [esi+0x2c],al ; mov al,[edi+0x2d] ; mov [esi+0x2d],al ; mov eax,[edi+0x30] ; mov [esi+0x30],eax ; pop edi ; mov eax,esi ; pop esi ; ret 4
+0045389e	- // Copy-assignment of a class derived from CBase_00431f10 (whose own operator= @ 0x00431F10 is out of
+0045389e	- // line): the base assignment runs first, then this class's 4 trailing members are copied in
+0045389e	- // declaration order and `this` is returned. Member types are not recoverable beyond their sizes
+0045389e	- // (`long` / `unsigned char`). The manifest label (`CThingBuildingDef::operator=`) is propagated;
+0045389e	- // the class is named by its base. One of 14 bodies of this shape.
+0045389e	+ // CActionUseDef::operator=(const CActionUseDef&) -- member by member copy, written by the compiler
+0045389e	+ // Leaf: ??4CActionUseDef@@QAEAAV0@ABV0@@Z
+0045389e	+ // Retail: Fable.exe (TLC, VC7.1) @ 0x0045389E. Name: FableWin.pdb and Ego_r.pdb.
+0045389e	+ // Both PDBs flag the function as compiler-generated. It calls CDefClassBase::operator= 0x00431F10. Its caller is CActionUseDef::Copy.
+0045389e	+ #pragma optimize("s", on)
+0045389e	+ namespace {
+0045389e	+ // Fidelity: scaffolding, not retail. The assignment makes the compiler write its own operator=.
+0045389e	+ void AssignActionUseDef(CActionUseDef& to, const CActionUseDef& from) { to = from; }
+0045389e	- struct CBase_00431f10_Derived_0045389e : CDefClassBase {
+0045389e	-     long m_28;                          // +0x28
+0045389e	-     unsigned char m_2c;                 // +0x2c
+0045389e	-     unsigned char m_2d;                 // +0x2d
+0045389e	-     unsigned char _gap3[0x2];
+0045389e	-     long m_30;                          // +0x30
+0045389e	-     CBase_00431f10_Derived_0045389e& operator=(const CBase_00431f10_Derived_0045389e& other);
+0045389e	- CBase_00431f10_Derived_0045389e& CBase_00431f10_Derived_0045389e::operator=(const CBase_00431f10_Derived_0045389e& other)
+0045389e	-     CDefClassBase::operator=(other);
+0045389e	-     m_28 = other.m_28;
+0045389e	-     m_2c = other.m_2c;
+0045389e	-     m_2d = other.m_2d;
+0045389e	-     m_30 = other.m_30;
+0045389e	-     return *this;
+004e001a	- #pragma optimize("s",on)
+004e001a	- // CBase_00431f10_Derived_004e001a::operator=(const CBase_00431f10_Derived_004e001a&) -- CBase_00431f10::operator= @ 0x00431F10, then 4 members copied in declaration order
+004e001a	- // Retail: Fable.exe (TLC, VC7.1) function @ 0x004E001A, oracle length 45 bytes.
+004e001a	- // Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane (Wine + DDK
+004e001a	- //        13.10.4035 cl.exe); generated for a repeated body shape, see the batch README.
+004e001a	- //
+004e001a	- // Retail bytes:  push esi ; push edi ; mov edi,[esp+0Ch] ; push edi ; mov esi,ecx ; call CBase_00431f10::operator= ; mov eax,[edi+0x28] ; mov [esi+0x28],eax ; mov eax,[edi+0x2c] ; mov [esi+0x2c],eax ; mov eax,[edi+0x30] ; mov [esi+0x30],eax ; mov al,[edi+0x34] ; mov [esi+0x34],al ; pop edi ; mov eax,esi ; pop esi ; ret 4
+004e001a	- // Copy-assignment of a class derived from CBase_00431f10 (whose own operator= @ 0x00431F10 is out of
+004e001a	- // line): the base assignment runs first, then this class's 4 trailing members are copied in
+004e001a	- // declaration order and `this` is returned. Member types are not recoverable beyond their sizes
+004e001a	- // (`long` / `unsigned char`). The manifest label (`CThingBuildingDef::operator=`) is propagated;
+004e001a	- // the class is named by its base. One of 14 bodies of this shape.
+004e001a	+ // CCreatureNavigationDef::operator=(const CCreatureNavigationDef&) -- member by member copy, written by the compiler
+004e001a	+ // Leaf: ??4CCreatureNavigationDef@@QAEAAV0@ABV0@@Z
+004e001a	+ // Retail: Fable.exe (TLC, VC7.1) @ 0x004E001A. Name: FableWin.pdb and Ego_r.pdb.
+004e001a	+ // Both PDBs flag the function as compiler-generated. It calls CDefClassBase::operator= 0x00431F10. Its caller is CCreatureNavigationDef::Copy.
+004e001a	+ #pragma optimize("s", on)
+004e001a	+ namespace {
+004e001a	+ // Fidelity: scaffolding, not retail. The assignment makes the compiler write its own operator=.
+004e001a	+ void AssignCreatureNavigationDef(CCreatureNavigationDef& to, const CCreatureNavigationDef& from) { to = from; }
+004e001a	- struct CBase_00431f10_Derived_004e001a : CDefClassBase {
+004e001a	-     long m_28;                          // +0x28
+004e001a	-     long m_2c;                          // +0x2c
+004e001a	-     long m_30;                          // +0x30
+004e001a	-     unsigned char m_34;                 // +0x34
+004e001a	-     CBase_00431f10_Derived_004e001a& operator=(const CBase_00431f10_Derived_004e001a& other);
+004e001a	- CBase_00431f10_Derived_004e001a& CBase_00431f10_Derived_004e001a::operator=(const CBase_00431f10_Derived_004e001a& other)
+004e001a	-     CDefClassBase::operator=(other);
+004e001a	-     m_28 = other.m_28;
+004e001a	-     m_2c = other.m_2c;
+004e001a	-     m_30 = other.m_30;
+004e001a	-     m_34 = other.m_34;
+004e001a	-     return *this;
+004e1367	- #pragma optimize("s",on)
+004e1367	- // CBase_00431f10_Derived_004e1367::operator=(const CBase_00431f10_Derived_004e1367&) -- CBase_00431f10::operator= @ 0x00431F10, then 4 members copied in declaration order
+004e1367	- // Retail: Fable.exe (TLC, VC7.1) function @ 0x004E1367, oracle length 45 bytes.
+004e1367	- // Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane (Wine + DDK
+004e1367	- //        13.10.4035 cl.exe); generated for a repeated body shape, see the batch README.
+004e1367	- //
+004e1367	- // Retail bytes:  push esi ; push edi ; mov edi,[esp+0Ch] ; push edi ; mov esi,ecx ; call CBase_00431f10::operator= ; mov eax,[edi+0x28] ; mov [esi+0x28],eax ; mov eax,[edi+0x2c] ; mov [esi+0x2c],eax ; mov eax,[edi+0x30] ; mov [esi+0x30],eax ; mov eax,[edi+0x34] ; mov [esi+0x34],eax ; pop edi ; mov eax,esi ; pop esi ; ret 4
+004e1367	- // Copy-assignment of a class derived from CBase_00431f10 (whose own operator= @ 0x00431F10 is out of
+004e1367	- // line): the base assignment runs first, then this class's 4 trailing members are copied in
+004e1367	- // declaration order and `this` is returned. Member types are not recoverable beyond their sizes
+004e1367	- // (`long` / `unsigned char`). The manifest label (`CThingBuildingDef::operator=`) is propagated;
+004e1367	- // the class is named by its base. One of 14 bodies of this shape.
+004e1367	+ // CHeroSpecialMovementDef::operator=(const CHeroSpecialMovementDef&) -- member by member copy, written by the compiler
+004e1367	+ // Leaf: ??4CHeroSpecialMovementDef@@QAEAAV0@ABV0@@Z
+004e1367	+ // Retail: Fable.exe (TLC, VC7.1) @ 0x004E1367. Name: FableWin.pdb and Ego_r.pdb.
+004e1367	+ // Both PDBs flag the function as compiler-generated. It calls CDefClassBase::operator= 0x00431F10. Its caller is CHeroSpecialMovementDef::Copy.
+004e1367	+ #pragma optimize("s", on)
+004e1367	+ namespace {
+004e1367	+ // Fidelity: scaffolding, not retail. The assignment makes the compiler write its own operator=.
+004e1367	+ void AssignHeroSpecialMovementDef(CHeroSpecialMovementDef& to, const CHeroSpecialMovementDef& from) { to = from; }
+004e1367	- struct CBase_00431f10_Derived_004e1367 : CDefClassBase {
+004e1367	-     long m_28;                          // +0x28
+004e1367	-     long m_2c;                          // +0x2c
+004e1367	-     long m_30;                          // +0x30
+004e1367	-     long m_34;                          // +0x34
+004e1367	-     CBase_00431f10_Derived_004e1367& operator=(const CBase_00431f10_Derived_004e1367& other);
+004e1367	- CBase_00431f10_Derived_004e1367& CBase_00431f10_Derived_004e1367::operator=(const CBase_00431f10_Derived_004e1367& other)
+004e1367	-     CDefClassBase::operator=(other);
+004e1367	-     m_28 = other.m_28;
+004e1367	-     m_2c = other.m_2c;
+004e1367	-     m_30 = other.m_30;
+004e1367	-     m_34 = other.m_34;
+004e1367	-     return *this;
+00643f79	- // Empty member hook. __fastcall this=ecx.
+00643f79	- struct T { void Hook(int a0, int a1); };
+00643f79	- void T::Hook(int a0, int a1) {}
+00643f79	+ // CDrawQuestInfo::UpdateTimer(id, time) -- does nothing in the release build
+00643f79	+ // Leaf: ?UpdateTimer@CDrawQuestInfo@NPlayerGui@@QAEXJM@Z
+00643f79	+ // Retail: Fable.exe (TLC, VC7.1) @ 0x00643F79, 3 bytes, `ret 8`.
+00643f79	+ // Name: Ego_r.pdb, FableWin.pdb and Ego_d.pdb; the empty body is FableWin's too.
+00643f79	+ void NPlayerGui::CDrawQuestInfo::UpdateTimer(long id, float time)
+007fc6f0	- // Byte-exact reconstruction of CTCKraken::InitTentaclesAndHead @ 0x007fc6f0
+007fc6f0	- // Leaf: InitTentaclesAndHead
+007fc6f0	+ // CTCKraken::InitTentaclesOnly() -- makes the tentacles when there are none, raises the sunken ones and ends the effects of the head
+007fc6f0	+ // Leaf: ?InitTentaclesOnly@CTCKraken@@AAEXXZ
+007fc6f0	+ // Retail: Fable.exe (TLC, VC7.1) @ 0x007fc6f0, 32 bytes.
+007fc6f0	+ // Name: Ego_r.pdb, FableWin.pdb and Ego_d.pdb.
+007fc6f0	+ // Unit: include-only row (Option S) of 0x007FC730, whose file defines this function.
+007fc6f0	- struct ListNode {
+007fc6f0	-     ListNode* next;
+007fc6f0	- // Naming (NF481 gen): 0x007FC210 ?CreateTentacles@CTCKraken@@AAEXXZ (was ?Kraken_sub_7fc210@@YIXPAVCTCKraken@@@Z, MEMBER)
+007fc6f0	- class CTCKraken {
+007fc6f0	-     void EndHeadEffects();   // 0x007FB150 (Ego_r.pdb ?EndHeadEffects@CTCKraken@@QAEXXZ)
+007fc6f0	- private: public:
+007fc6f0	-     char pad[0x44];
+007fc6f0	-     ListNode* list; // +0x44
+007fc6f0	-     void RaiseSunkenTentacles();   // 0x007FB610
+007fc6f0	- friend void __fastcall InitTentaclesAndHead(CTCKraken* self); private: void CreateTentacles(void);  /* NF481: PDB member added to the row's model */ };
+007fc6f0	- // callees (thiscall members modeled as __fastcall free fns)
+007fc6f0	- void __fastcall InitTentaclesAndHead(CTCKraken* self)
+007fc6f0	-     ListNode* n = self->list;
+007fc6f0	-     if (n->next == n) {
+007fc6f0	-         reinterpret_cast<CTCKraken*>(self)->CreateTentacles();
+007fc6f0	-     ((CTCKraken*)(self))->RaiseSunkenTentacles();
+007fc6f0	-     ((CTCKraken*)self)->EndHeadEffects();
+007fc710	- // CTCKraken::InitTentaclesAndHead @ 0x007fc710
+007fc710	- // Leaf: ?CTCKraken_InitTentaclesAndHead@@YIXPAVCTCKraken@@@Z
+007fc710	- struct ListNode { ListNode* next; };
+007fc710	- // Naming (NF481 gen): 0x007FC210 ?CreateTentacles@CTCKraken@@AAEXXZ (was ?CTCKraken_ClearTentacles@@YIXPAVCTCKraken@@@Z, MEMBER)
+007fc710	- class CTCKraken {
+007fc710	-     void EndHeadEffects();   // 0x007FB150 (Ego_r.pdb ?EndHeadEffects@CTCKraken@@QAEXXZ)
+007fc710	- private: public:
+007fc710	-     char pad[0x44];
+007fc710	-     ListNode* list; // +0x44
+007fc710	+ // CTCKraken::InitTentaclesAndHead() -- the same steps as InitTentaclesOnly
+007fc710	+ // Leaf: ?InitTentaclesAndHead@CTCKraken@@AAEXXZ
+007fc710	+ // Retail: Fable.exe (TLC, VC7.1) @ 0x007fc710, 32 bytes.
+007fc710	+ // Name: Ego_r.pdb, FableWin.pdb and Ego_d.pdb.
+007fc710	+ // Unit: include-only row (Option S) of 0x007FC730, whose file defines this function.
+007fc710	-     void RaiseSunkenTentacles();   // 0x007FB610
+007fc710	- friend void __fastcall CTCKraken_InitTentaclesAndHead(CTCKraken* self); private: void CreateTentacles(void);  /* NF481: PDB member added to the row's model */ };
+007fc710	-    // 0x7fc210
+007fc710	- void __fastcall CTCKraken_InitTentaclesAndHead(CTCKraken* self)
+007fc710	-     ListNode* head = self->list;
+007fc710	-     if (head->next == (ListNode*)head)
+007fc710	-         reinterpret_cast<CTCKraken*>(self)->CreateTentacles();
+007fc710	-     ((CTCKraken*)(self))->RaiseSunkenTentacles();
+007fc710	-     ((CTCKraken*)self)->EndHeadEffects();
+007fc730	- // CTCKraken::SetMode(EKrakenMode mode) -- store the kraken's mode and run its entry action: (re)create and raise the tentacles and end the head effects, kill the beam and the tentacles, or start the beam effect
+007fc730	+ // CTCKraken::SetMode(EKrakenMode mode) -- stores the mode and starts it: the tentacles come up, or the beam and the tentacles go, or the beam starts
+007fc730	- // Plan phase 5 (2026-11-05), CIntelligentPointer wave: the local CBaseIntelligentPointer / CIntelligentPointer stand-ins replaced by the shared engine/CIntelligentPointer.h, retail (byte-packed) branch FABLE_RETAIL_CINTELLIGENTPOINTER (Ego_r.pdb: vptr +0x0, PData +0x4; ctor 0x00A01B10, dtor 0x00A01C10, GetPItem 0x00A01B50, SetPItem 0x00A01B90).
+007fc730	- // Retail: Fable.exe (TLC, VC7.1) @ 0x007FC730, 104 bytes, thiscall, `ret 4`, 5-entry jump table at 0x007FC784.
+007fc730	- // Identity (proven): Ego_r.pdb ?SetMode@CTCKraken@@AAEXW4EKrakenMode@1@@Z, whose donor neighbours (CreateTentacles,
+007fc730	- //   InitTentaclesOnly, InitTentaclesAndHead, SetMode, StartLowAttackBeam, StartHighAttackBeam, EndAttackBeam, SetPhase,
+007fc730	- //   OnInitialActivate, FrameUpdate) sit in the same order in retail (0x007FC210 .. 0x007FC9D0; OnInitialActivate / FrameUpdate
+007fc730	- //   are CTCKraken vtable 0x01241B94 slots 6 / 9); the mode store at +0x64 is Ego_r CTCKraken::Mode (+0x74) shifted down by the
+007fc730	- //   two 4-byte STLport lists (ExplosionList, Tentacles: 12 bytes each in Ego_r); StartLowAttackBeam 0x007FC7A0 stores 4 and
+007fc730	- //   StartHighAttackBeam 5 into the same word before StartBeamEffect, EndAttackBeam 0x007FC800 stores 3 before KillBeamEffect +
+007fc730	- //   KillTentacles -- the same actions as the switch arms. Callers 0x00923C42 / 0x00924E59 (2).
+007fc730	- // Callees (Ego_r donor order = retail order): CreateTentacles 0x007FC210, RaiseSunkenTentacles 0x007FB610, EndHeadEffects
+007fc730	- //   0x007FB150, KillBeamEffect 0x007FB870, KillTentacles 0x007FB1C0, StartBeamEffect 0x007FB6A0.
+007fc730	- // Shape: modes 1 and 2 run InitTentaclesOnly / InitTentaclesAndHead (0x007FC6F0 / 0x007FC710, byte-identical bodies defined just
+007fc730	- //   above in the TU), which VC7.1 inlines and merges into one arm.
+007fc730	- // Layout: CTCBase (engine/CTCBase.h, 0xc) + the Ego_r CTCKraken members at STLport sizes.
+007fc730	+ // Retail: Fable.exe (TLC, VC7.1) @ 0x007FC730, 104 bytes, `ret 4`, jump table of five entries at 0x007FC784.
+007fc730	+ // Name: Ego_r.pdb, FableWin.pdb and Ego_d.pdb.
+007fc730	+ // Unit: tc_kraken.cpp has InitTentaclesOnly 0x007FC6F0, InitTentaclesAndHead 0x007FC710, SetMode, StartLowAttackBeam 0x007FC7A0, StartHighAttackBeam 0x007FC7D0 and SetPhase 0x007FC820
+007fc730	+ //   in this order; SetMode expands the first two, the last three expand SetMode. The file holds the six; the rows of the other five include it.
+007fc730	+ // Callees: CreateTentacles 0x007FC210, RaiseSunkenTentacles 0x007FB610, EndHeadEffects 0x007FB150, KillBeamEffect 0x007FB870, KillTentacles 0x007FB1C0, StartBeamEffect 0x007FB6A0;
+007fc730	+ //   StartLowAttackBeam, StartHighAttackBeam: _ftol2 0x00BFEA70, StartBeamEffect; CMainGameComponent::ConstantFPS 0x01375550.
+007fc730	+ //   SetPhase: CTCBase::GetWorld 0x00686A70, CTCBoss::SetNextBossPhase 0x007AEDA0, CCombatManager::IsAttacker 0x006E92C0, DeregisterCombatant 0x006ED9C0, RegisterCombatant 0x006EDC50,
+007fc730	+ //   IS_THING_ALIVE<CIntelligentPointer<CThing>> 0x004CC340.
+007fc730	- template <class _Tp> class allocator { public: };
+007fc730	- template <class _Tp, class _Alloc> class _STLP_alloc_proxy : public _Alloc { public:
+007fc730	-     _Tp _M_data;
+007fc730	- struct _List_node_base {
+007fc730	-     _List_node_base* _M_next;
+007fc730	-     _List_node_base* _M_prev;
+007fc730	- template <class _Tp> struct _List_node : public _List_node_base {
+007fc730	-     _Tp _M_data;
+007fc730	- template <class _Tp, class _Alloc> class _List_base { public:
+007fc730	-     typedef _List_node<_Tp> _Node;
+007fc730	-     _STLP_alloc_proxy<_Node*, allocator<_Node> > _M_node;   // +0x0
+007fc730	- template <class _Tp, class _Alloc = allocator<_Tp> > class list : public _List_base<_Tp, _Alloc> { public:
+007fc730	-     bool empty() const { return this->_M_node._M_data->_M_next == this->_M_node._M_data; }
+007fc730	- class CTCKraken : public CTCBase {
+007fc730	-     enum EKrakenMode { };
+007fc730	-     enum EKrakenBossPhase { };
+007fc730	-     void CreateTentacles();                              // 0x007FC210
+007fc730	-     void InitTentaclesOnly();                            // 0x007FC6F0
+007fc730	-     void InitTentaclesAndHead();                         // 0x007FC710
+007fc730	-     void SetMode(EKrakenMode mode);
+007fc730	-     void StartBeamEffect();                              // 0x007FB6A0
+007fc730	-     void KillBeamEffect();                               // 0x007FB870
+007fc730	-     void KillTentacles();                                // 0x007FB1C0
+007fc730	-     void RaiseSunkenTentacles();                         // 0x007FB610
+007fc730	-     void EndHeadEffects();                               // 0x007FB150
+007fc730	-     CDefPointer<const CKrakenDef>           PKrakenDef;          // +0x0c
+007fc730	-     CIntelligentPointer<CThing>             PChamber;            // +0x10
+007fc730	-     CIntelligentPointer<CThing>             PCentreMarker;       // +0x18
+007fc730	-     CIntelligentPointer<CThing>             PTarget;             // +0x20
+007fc730	-     CIntelligentPointer<CThing>             PHeadEffect;         // +0x28
+007fc730	-     std::list<CIntelligentPointer<CThing> > ExplosionList;       // +0x30
+007fc730	-     CIntelligentPointer<CThing>             PBeamWeaponEffect;   // +0x34
+007fc730	-     long                                    DelayBeforeBeam;     // +0x3c
+007fc730	-     CTCBoss*                                PTCBoss;             // +0x40
+007fc730	-     std::list<CIntelligentPointer<CThing> > Tentacles;           // +0x44
+007fc730	-     std::_List_node_base*                   AttackingTentacleIterator;   // +0x48 (list iterator)
+007fc730	-     long                                    TentacleStrikeCounter;       // +0x4c
+007fc730	-     bool                                    TentacleReadyToStrike;       // +0x50
+007fc730	-     bool                                    HeadTrackTarget;             // +0x51
+007fc730	-     bool                                    HeadHasBeenHit;              // +0x52
+007fc730	-     long                                    LastStrikeTick;              // +0x54
+007fc730	-     long                                    KillBeamCounter;             // +0x58
+007fc730	-     bool                                    ReturnHeadToWater;           // +0x5c
+007fc730	-     EKrakenBossPhase                        Phase;                       // +0x60
+007fc730	-     EKrakenMode                             Mode;                        // +0x64
+007fc730	- void CTCKraken::InitTentaclesOnly()
+007fc730	+ void CTCKraken::InitTentaclesOnly()                       // 0x007FC6F0
+007fc730	- void CTCKraken::InitTentaclesAndHead()
+007fc730	+ void CTCKraken::InitTentaclesAndHead()                    // 0x007FC710
+007fc730	-     if (Tentacles.empty())
+007fc730	-         CreateTentacles();
+007fc730	-     RaiseSunkenTentacles();
+007fc730	-     EndHeadEffects();
+007fc730	+     InitTentaclesOnly();
+007fc730	+ void CTCKraken::StartLowAttackBeam()                      // 0x007FC7A0
+007fc730	+     DelayBeforeBeam = (long)(PKrakenDef->DelayBeforeLowBeam * CMainGameComponent::GetConstantFPS());
+007fc730	+     SetMode((EKrakenMode)4);
+007fc730	+ void CTCKraken::StartHighAttackBeam()                     // 0x007FC7D0
+007fc730	+     DelayBeforeBeam = (long)(PKrakenDef->DelayBeforeHighBeam * CMainGameComponent::GetConstantFPS());
+007fc730	+     SetMode((EKrakenMode)5);
+007fc730	+ void CTCKraken::SetPhase(EKrakenBossPhase phase)          // 0x007FC820
+007fc730	+     CCombatManager& combat_manager = GetWorld().GetCombatManager();
+007fc730	+     CThingCreatureBase& creature = static_cast<CThingCreatureBase&>(GetParentThing());
+007fc730	+     Phase = phase;
+007fc730	+     PTCBoss->SetNextBossPhase(phase, false);
+007fc730	+     switch (Phase) {
+007fc730	+     case 0:
+007fc730	+     case 3:
+007fc730	+         if (combat_manager.IsAttacker(creature))
+007fc730	+             combat_manager.DeregisterCombatant(creature);
+007fc730	+         break;
+007fc730	+     case 1:
+007fc730	+     case 2:
+007fc730	+         if (!combat_manager.IsAttacker(creature)) {
+007fc730	+             if (IS_THING_ALIVE(PTarget)) {
+007fc730	+                 CThingCreatureBase& target = static_cast<CThingCreatureBase&>(*PTarget);
+007fc730	+                 combat_manager.RegisterCombatant(creature, target, false);
+007fc730	+         SetMode((EKrakenMode)1);
+007fc730	+         break;
+007fc7a0	- // CTCKraken::StartLowAttackBeam() -- arm the low beam attack: the delay before the beam is the def's DelayBeforeLowBeam seconds in frames, then enter mode 4 (SetMode starts the beam effect)
+007fc7a0	+ // CTCKraken::StartLowAttackBeam() -- starts the low beam: the delay before it from the definition, in frames, then mode 4
+007fc7a0	- // Plan phase 5 (2026-11-05), CIntelligentPointer wave: the local CBaseIntelligentPointer / CIntelligentPointer stand-ins replaced by the shared engine/CIntelligentPointer.h, retail (byte-packed) branch FABLE_RETAIL_CINTELLIGENTPOINTER (Ego_r.pdb: vptr +0x0, PData +0x4; ctor 0x00A01B10, dtor 0x00A01C10, GetPItem 0x00A01B50, SetPItem 0x00A01B90).
+007fc7a0	- // Retail: Fable.exe (TLC, VC7.1) @ 0x007FC7A0, 38 bytes, thiscall, tail jump to StartBeamEffect.
+007fc7a0	- // Identity (proven): Ego_r.pdb donor order SetMode, StartLowAttackBeam, StartHighAttackBeam, EndAttackBeam, SetPhase is the retail
+007fc7a0	- //   order 0x007FC730 (landed SetMode), 0x007FC7A0, 0x007FC7D0, 0x007FC800, 0x007FC820 (landed SetPhase); this body reads
+007fc7a0	- //   CKrakenDef +0x4C (Ego_r DelayBeforeLowBeam; the twin 0x007FC7D0 reads +0x50 DelayBeforeHighBeam) and enters mode 4 (the twin 5).
+007fc7a0	- //   The catalog label "StartHighAttackBeam" is wrong for this copy. Callers 0x0092415D / 0x0092416F (the kraken boss AI).
+007fc7a0	- // Callees: _ftol2 (the float-to-long conversion), CTCKraken::StartBeamEffect() 0x007FB6A0 (Ego_r ?StartBeamEffect@CTCKraken@@AAEXXZ),
+007fc7a0	- //   reached through SetMode(EKrakenMode) (Ego_r ?SetMode@CTCKraken@@AAEXW4EKrakenMode@1@@Z, landed 0x007FC730), defined above in the
+007fc7a0	- //   same TU as retail's TU holds it (0x007FC730, after InitTentaclesOnly / InitTentaclesAndHead): VC7.1 inlines it with the constant
+007fc7a0	- //   mode and folds the switch to the mode store + StartBeamEffect (case 4/5). EndAttackBeam 0x007FC800 is SetMode(3) folded the same
+007fc7a0	- //   way (mode store, KillBeamEffect, KillTentacles). A direct "Mode = 4; StartBeamEffect();" body compiles to the same bytes; the
+007fc7a0	- //   SetMode form is kept because SetMode's case 4/5 is exactly the beam-start entry action.
+007fc7a0	- // Globals: CMainGameComponent::ConstantFPS 0x01375550 (?ConstantFPS@CMainGameComponent@@1JA, protected static) through the inline
+007fc7a0	- //   PDB accessor GetConstantFPS() (?GetConstantFPS@CMainGameComponent@@SIJXZ).
+007fc7a0	- // Layout: CTCBase (engine/CTCBase.h) + the Ego_r CTCKraken members at STLport sizes, as the landed SetMode 0x007FC730:
+007fc7a0	- //   PKrakenDef +0x0C, DelayBeforeBeam +0x3C, Mode +0x64; CKrakenDef (engine/CDefClassBase.h base) DelayBeforeLowBeam +0x4C,
+007fc7a0	- //   DelayBeforeHighBeam +0x50 (Ego_r offsets: no container before them). Enumerator names of EKrakenMode are in no name set.
+007fc7a0	- template <class _Tp> class allocator { public: };
+007fc7a0	- template <class _Tp, class _Alloc> class _STLP_alloc_proxy : public _Alloc { public:
+007fc7a0	-     _Tp _M_data;
+007fc7a0	- struct _List_node_base {
+007fc7a0	-     _List_node_base* _M_next;
+007fc7a0	-     _List_node_base* _M_prev;
+007fc7a0	- template <class _Tp> struct _List_node : public _List_node_base {
+007fc7a0	-     _Tp _M_data;
+007fc7a0	- template <class _Tp, class _Alloc> class _List_base { public:
+007fc7a0	-     typedef _List_node<_Tp> _Node;
+007fc7a0	-     _STLP_alloc_proxy<_Node*, allocator<_Node> > _M_node;   // +0x0
+007fc7a0	- template <class _Tp, class _Alloc = allocator<_Tp> > class list : public _List_base<_Tp, _Alloc> { public:
+007fc7a0	-     bool empty() const { return this->_M_node._M_data->_M_next == this->_M_node._M_data; }
+007fc7a0	- class CMainGameComponent {
+007fc7a0	-     static long ConstantFPS;                                     // 0x01375550 ?ConstantFPS@CMainGameComponent@@1JA
+007fc7a0	-     static long __fastcall GetConstantFPS() { return ConstantFPS; }   // ?GetConstantFPS@CMainGameComponent@@SIJXZ (inline)
+007fc7a0	- class CKrakenDef : public CDefClassBase {
+007fc7a0	-     unsigned char _pad25[0x4c - sizeof(CDefClassBase)];
+007fc7a0	-     float         DelayBeforeLowBeam;                            // +0x4C
+007fc7a0	-     float         DelayBeforeHighBeam;                           // +0x50
+007fc7a0	- class CTCKraken : public CTCBase {
+007fc7a0	-     enum EKrakenMode { };
+007fc7a0	-     enum EKrakenBossPhase { };
+007fc7a0	-     void CreateTentacles();                              // 0x007FC210
+007fc7a0	-     void InitTentaclesOnly();                            // 0x007FC6F0
+007fc7a0	-     void InitTentaclesAndHead();                         // 0x007FC710
+007fc7a0	-     void SetMode(EKrakenMode mode);                      // 0x007FC730
+007fc7a0	-     void StartBeamEffect();                              // 0x007FB6A0
+007fc7a0	-     void KillBeamEffect();                               // 0x007FB870
+007fc7a0	-     void KillTentacles();                                // 0x007FB1C0
+007fc7a0	-     void RaiseSunkenTentacles();                         // 0x007FB610
+007fc7a0	-     void EndHeadEffects();                               // 0x007FB150
+007fc7a0	-     void StartLowAttackBeam();
+007fc7a0	-     CDefPointer<const CKrakenDef>           PKrakenDef;          // +0x0c
+007fc7a0	-     CIntelligentPointer<CThing>             PChamber;            // +0x10
+007fc7a0	-     CIntelligentPointer<CThing>             PCentreMarker;       // +0x18
+007fc7a0	-     CIntelligentPointer<CThing>             PTarget;             // +0x20
+007fc7a0	-     CIntelligentPointer<CThing>             PHeadEffect;         // +0x28
+007fc7a0	-     std::list<CIntelligentPointer<CThing> > ExplosionList;       // +0x30
+007fc7a0	-     CIntelligentPointer<CThing>             PBeamWeaponEffect;   // +0x34
+007fc7a0	-     long                                    DelayBeforeBeam;     // +0x3c
+007fc7a0	-     CTCBoss*                                PTCBoss;             // +0x40
+007fc7a0	-     std::list<CIntelligentPointer<CThing> > Tentacles;           // +0x44
+007fc7a0	-     std::_List_node_base*                   AttackingTentacleIterator;   // +0x48 (list iterator)
+007fc7a0	-     long                                    TentacleStrikeCounter;       // +0x4c
+007fc7a0	-     bool                                    TentacleReadyToStrike;       // +0x50
+007fc7a0	-     bool                                    HeadTrackTarget;             // +0x51
+007fc7a0	-     bool                                    HeadHasBeenHit;              // +0x52
+007fc7a0	-     long                                    LastStrikeTick;              // +0x54
+007fc7a0	-     long                                    KillBeamCounter;             // +0x58
+007fc7a0	-     bool                                    ReturnHeadToWater;           // +0x5c
+007fc7a0	-     EKrakenBossPhase                        Phase;                       // +0x60
+007fc7a0	-     EKrakenMode                             Mode;                        // +0x64
+007fc7a0	- void CTCKraken::InitTentaclesOnly()
+007fc7a0	-     if (Tentacles.empty())
+007fc7a0	-         CreateTentacles();
+007fc7a0	-     RaiseSunkenTentacles();
+007fc7a0	-     EndHeadEffects();
+007fc7a0	- void CTCKraken::InitTentaclesAndHead()
+007fc7a0	-     if (Tentacles.empty())
+007fc7a0	-         CreateTentacles();
+007fc7a0	-     RaiseSunkenTentacles();
+007fc7a0	-     EndHeadEffects();
+007fc7a0	- void CTCKraken::SetMode(EKrakenMode mode)
+007fc7a0	-     Mode = mode;
+007fc7a0	-     switch (mode) {
+007fc7a0	-     case 1: InitTentaclesOnly(); break;
+007fc7a0	-     case 2: InitTentaclesAndHead(); break;
+007fc7a0	-     case 3: KillBeamEffect(); KillTentacles(); break;
+007fc7a0	-     case 4:
+007fc7a0	-     case 5: StartBeamEffect(); break;
+007fc7a0	- void CTCKraken::StartLowAttackBeam()
+007fc7a0	-     DelayBeforeBeam = (long)(PKrakenDef->DelayBeforeLowBeam * CMainGameComponent::GetConstantFPS());
+007fc7a0	-     SetMode((EKrakenMode)4);
+007fc7a0	+ // Retail: Fable.exe (TLC, VC7.1) @ 0x007FC7A0, 38 bytes.
+007fc7a0	+ // Name: Ego_r.pdb, FableWin.pdb and Ego_d.pdb.
+007fc7a0	+ // Unit: include-only row (Option S) of 0x007FC730, whose file defines this function.
+007fc7d0	- // CTCKraken::StartHighAttackBeam() -- arm the high beam attack: the delay before the beam is the def's DelayBeforeHighBeam seconds in frames, then enter mode 5 (SetMode starts the beam effect)
+007fc7d0	+ // CTCKraken::StartHighAttackBeam() -- starts the high beam: the delay before it from the definition, in frames, then mode 5
+007fc7d0	- // Plan phase 5 (2026-11-05), CIntelligentPointer wave: the local CBaseIntelligentPointer / CIntelligentPointer stand-ins replaced by the shared engine/CIntelligentPointer.h, retail (byte-packed) branch FABLE_RETAIL_CINTELLIGENTPOINTER (Ego_r.pdb: vptr +0x0, PData +0x4; ctor 0x00A01B10, dtor 0x00A01C10, GetPItem 0x00A01B50, SetPItem 0x00A01B90).
+007fc7d0	- // Retail: Fable.exe (TLC, VC7.1) @ 0x007FC7D0, 38 bytes, thiscall, tail jump to StartBeamEffect.
+007fc7d0	- // Identity (proven): Ego_r.pdb donor order SetMode, StartLowAttackBeam, StartHighAttackBeam, EndAttackBeam, SetPhase is the retail
+007fc7d0	- //   order 0x007FC730 (landed SetMode), 0x007FC7A0, 0x007FC7D0, 0x007FC800, 0x007FC820 (landed SetPhase); this body reads
+007fc7d0	- //   CKrakenDef +0x50 (Ego_r DelayBeforeHighBeam; the twin 0x007FC7A0 reads +0x4C DelayBeforeLowBeam) and enters mode 5 (the twin 4).
+007fc7d0	- //   The catalog label is right for this copy. Caller 0x009242B0 (the kraken boss AI).
+007fc7d0	- // Callees: _ftol2 (the float-to-long conversion), CTCKraken::StartBeamEffect() 0x007FB6A0 (Ego_r ?StartBeamEffect@CTCKraken@@AAEXXZ),
+007fc7d0	- //   reached through SetMode(EKrakenMode) (Ego_r ?SetMode@CTCKraken@@AAEXW4EKrakenMode@1@@Z, landed 0x007FC730), defined above in the
+007fc7d0	- //   same TU as retail's TU holds it (0x007FC730, after InitTentaclesOnly / InitTentaclesAndHead): VC7.1 inlines it with the constant
+007fc7d0	- //   mode and folds the switch to the mode store + StartBeamEffect (case 4/5). EndAttackBeam 0x007FC800 is SetMode(3) folded the same
+007fc7d0	- //   way (mode store, KillBeamEffect, KillTentacles). A direct "Mode = 4; StartBeamEffect();" body compiles to the same bytes; the
+007fc7d0	- //   SetMode form is kept because SetMode's case 4/5 is exactly the beam-start entry action.
+007fc7d0	- // Globals: CMainGameComponent::ConstantFPS 0x01375550 (?ConstantFPS@CMainGameComponent@@1JA, protected static) through the inline
+007fc7d0	- //   PDB accessor GetConstantFPS() (?GetConstantFPS@CMainGameComponent@@SIJXZ).
+007fc7d0	- // Layout: CTCBase (engine/CTCBase.h) + the Ego_r CTCKraken members at STLport sizes, as the landed SetMode 0x007FC730:
+007fc7d0	- //   PKrakenDef +0x0C, DelayBeforeBeam +0x3C, Mode +0x64; CKrakenDef (engine/CDefClassBase.h base) DelayBeforeLowBeam +0x4C,
+007fc7d0	- //   DelayBeforeHighBeam +0x50 (Ego_r offsets: no container before them). Enumerator names of EKrakenMode are in no name set.
+007fc7d0	- template <class _Tp> class allocator { public: };
+007fc7d0	- template <class _Tp, class _Alloc> class _STLP_alloc_proxy : public _Alloc { public:
+007fc7d0	-     _Tp _M_data;
+007fc7d0	- struct _List_node_base {
+007fc7d0	-     _List_node_base* _M_next;
+007fc7d0	-     _List_node_base* _M_prev;
+007fc7d0	- template <class _Tp> struct _List_node : public _List_node_base {
+007fc7d0	-     _Tp _M_data;
+007fc7d0	- template <class _Tp, class _Alloc> class _List_base { public:
+007fc7d0	-     typedef _List_node<_Tp> _Node;
+007fc7d0	-     _STLP_alloc_proxy<_Node*, allocator<_Node> > _M_node;   // +0x0
+007fc7d0	- template <class _Tp, class _Alloc = allocator<_Tp> > class list : public _List_base<_Tp, _Alloc> { public:
+007fc7d0	-     bool empty() const { return this->_M_node._M_data->_M_next == this->_M_node._M_data; }
+007fc7d0	- class CMainGameComponent {
+007fc7d0	-     static long ConstantFPS;                                     // 0x01375550 ?ConstantFPS@CMainGameComponent@@1JA
+007fc7d0	-     static long __fastcall GetConstantFPS() { return ConstantFPS; }   // ?GetConstantFPS@CMainGameComponent@@SIJXZ (inline)
+007fc7d0	- class CKrakenDef : public CDefClassBase {
+007fc7d0	-     unsigned char _pad25[0x4c - sizeof(CDefClassBase)];
+007fc7d0	-     float         DelayBeforeLowBeam;                            // +0x4C
+007fc7d0	-     float         DelayBeforeHighBeam;                           // +0x50
+007fc7d0	- class CTCKraken : public CTCBase {
+007fc7d0	-     enum EKrakenMode { };
+007fc7d0	-     enum EKrakenBossPhase { };
+007fc7d0	-     void CreateTentacles();                              // 0x007FC210
+007fc7d0	-     void InitTentaclesOnly();                            // 0x007FC6F0
+007fc7d0	-     void InitTentaclesAndHead();                         // 0x007FC710
+007fc7d0	-     void SetMode(EKrakenMode mode);                      // 0x007FC730
+007fc7d0	-     void StartBeamEffect();                              // 0x007FB6A0
+007fc7d0	-     void KillBeamEffect();                               // 0x007FB870
+007fc7d0	-     void KillTentacles();                                // 0x007FB1C0
+007fc7d0	-     void RaiseSunkenTentacles();                         // 0x007FB610
+007fc7d0	-     void EndHeadEffects();                               // 0x007FB150
+007fc7d0	-     void StartHighAttackBeam();
+007fc7d0	-     CDefPointer<const CKrakenDef>           PKrakenDef;          // +0x0c
+007fc7d0	-     CIntelligentPointer<CThing>             PChamber;            // +0x10
+007fc7d0	-     CIntelligentPointer<CThing>             PCentreMarker;       // +0x18
+007fc7d0	-     CIntelligentPointer<CThing>             PTarget;             // +0x20
+007fc7d0	-     CIntelligentPointer<CThing>             PHeadEffect;         // +0x28
+007fc7d0	-     std::list<CIntelligentPointer<CThing> > ExplosionList;       // +0x30
+007fc7d0	-     CIntelligentPointer<CThing>             PBeamWeaponEffect;   // +0x34
+007fc7d0	-     long                                    DelayBeforeBeam;     // +0x3c
+007fc7d0	-     CTCBoss*                                PTCBoss;             // +0x40
+007fc7d0	-     std::list<CIntelligentPointer<CThing> > Tentacles;           // +0x44
+007fc7d0	-     std::_List_node_base*                   AttackingTentacleIterator;   // +0x48 (list iterator)
+007fc7d0	-     long                                    TentacleStrikeCounter;       // +0x4c
+007fc7d0	-     bool                                    TentacleReadyToStrike;       // +0x50
+007fc7d0	-     bool                                    HeadTrackTarget;             // +0x51
+007fc7d0	-     bool                                    HeadHasBeenHit;              // +0x52
+007fc7d0	-     long                                    LastStrikeTick;              // +0x54
+007fc7d0	-     long                                    KillBeamCounter;             // +0x58
+007fc7d0	-     bool                                    ReturnHeadToWater;           // +0x5c
+007fc7d0	-     EKrakenBossPhase                        Phase;                       // +0x60
+007fc7d0	-     EKrakenMode                             Mode;                        // +0x64
+007fc7d0	- void CTCKraken::InitTentaclesOnly()
+007fc7d0	-     if (Tentacles.empty())
+007fc7d0	-         CreateTentacles();
+007fc7d0	-     RaiseSunkenTentacles();
+007fc7d0	-     EndHeadEffects();
+007fc7d0	- void CTCKraken::InitTentaclesAndHead()
+007fc7d0	-     if (Tentacles.empty())
+007fc7d0	-         CreateTentacles();
+007fc7d0	-     RaiseSunkenTentacles();
+007fc7d0	-     EndHeadEffects();
+007fc7d0	- void CTCKraken::SetMode(EKrakenMode mode)
+007fc7d0	-     Mode = mode;
+007fc7d0	-     switch (mode) {
+007fc7d0	-     case 1: InitTentaclesOnly(); break;
+007fc7d0	-     case 2: InitTentaclesAndHead(); break;
+007fc7d0	-     case 3: KillBeamEffect(); KillTentacles(); break;
+007fc7d0	-     case 4:
+007fc7d0	-     case 5: StartBeamEffect(); break;
+007fc7d0	- void CTCKraken::StartHighAttackBeam()
+007fc7d0	-     DelayBeforeBeam = (long)(PKrakenDef->DelayBeforeHighBeam * CMainGameComponent::GetConstantFPS());
+007fc7d0	-     SetMode((EKrakenMode)5);
+007fc7d0	+ // Retail: Fable.exe (TLC, VC7.1) @ 0x007FC7D0, 38 bytes.
+007fc7d0	+ // Name: Ego_r.pdb, FableWin.pdb and Ego_d.pdb.
+007fc7d0	+ // Unit: include-only row (Option S) of 0x007FC730, whose file defines this function.
+007fc820	- // CTCKraken::SetPhase(EKrakenBossPhase phase) -- record the phase and pass it to the boss component; phases 0/3 take the kraken out of combat, phases 1/2 put it in combat against a live target and (re)start the tentacles and head
+007fc820	- // Leaf: ?SetPhase@CTCKraken@@QAEXJ@Z
+007fc820	- // Plan phase 5 (2026-11-05), CIntelligentPointer wave: the local CBaseIntelligentPointer / CIntelligentPointer stand-ins replaced by the shared engine/CIntelligentPointer.h, retail (byte-packed) branch FABLE_RETAIL_CINTELLIGENTPOINTER (Ego_r.pdb: vptr +0x0, PData +0x4; ctor 0x00A01B10, dtor 0x00A01C10, GetPItem 0x00A01B50, SetPItem 0x00A01B90).
+007fc820	- // Retail: Fable.exe (TLC, VC7.1) @ 0x007FC820, 180 bytes incl. the four-entry jump table 0x007FC8C4 (`ret 4`).
+007fc820	- // Callees: CTCBase::GetWorld @ 0x00686A70, CTCBoss::SetNextBossPhase(long, bool) @ 0x007AEDA0, CCombatManager::IsAttacker
+007fc820	- // @ 0x006E92C0 (const; was the descriptive IsCreatureAttacking, agentNF25b), DeregisterCombatant @ 0x006ED9C0, RegisterCombatant @ 0x006EDC50, IS_THING_ALIVE @ 0x004CC340 (`__fastcall`),
+007fc820	- // CBaseIntelligentPointer::GetPItem @ 0x00A01B50, CTCKraken::CreateTentacles @ 0x007FC210, RaiseSunkenTentacles @ 0x007FB610,
+007fc820	- // EndHeadEffects @ 0x007FB150 (the last three through the inline InitTentaclesAndHead, landed out of line at 0x007FC710).
+007fc820	- // Layout (retail; the VC6-style std::list is a single 4-byte head pointer, so CTCKraken sits 8 below Ego_r.pdb from +0x30): PTarget
+007fc820	- // +0x20 (CIntelligentPointer<CThing>), PTCBoss +0x40, Tentacles +0x44 (head node), Phase +0x60, Mode +0x64; CWorld's combat manager
+007fc820	- // +0x4C.
+007fc820	- // Shape: the combat manager and the parent thing are named locals read before the boss call (edi/ebx); the switch re-reads Phase.
+007fc820	- // The target is a named local (GetPItem runs before the `push 0`); the tentacle list is a class whose inline empty() compares
+007fc820	- // begin() with end() -- a direct `head->next == head` read is hoisted above the Mode store.
+007fc820	- // Naming (NF191, 2026-11-20, q4492): the local CIntelligentPointer_CThing stand-in replaced by the shared CIntelligentPointer<CThing>
+007fc820	- //   (engine/CIntelligentPointer.h; Ego_r.pdb member type) and the IS_THING_ALIVE template declaration (the out-of-line instance
+007fc820	- //   0x004CC340): the liveness test binds the FableWin.pdb
+007fc820	- //   ??$IS_THING_ALIVE@V?$CIntelligentPointer@VCThing@@@@@@YI_NABV?$CIntelligentPointer@VCThing@@@@@Z.
+007fc820	+ // CTCKraken::SetPhase(EKrakenBossPhase phase) -- stores the phase, tells the boss component, takes the kraken out of the combat (phases 0 and 3) or puts it in and raises the tentacles (phases 1 and 2)
+007fc820	+ // Leaf: ?SetPhase@CTCKraken@@AAEXW4EKrakenBossPhase@1@@Z
+007fc820	+ // Retail: Fable.exe (TLC, VC7.1) @ 0x007fc820, 180 bytes.
+007fc820	+ // Name: Ego_r.pdb, FableWin.pdb and Ego_d.pdb.
+007fc820	+ // Unit: include-only row (Option S) of 0x007FC730, whose file defines this function.
+007fc820	- class CCombatManager { public:
+007fc820	-     bool IsAttacker(const CThingCreatureBase& creature) const;                  // 0x006E92C0 ?IsAttacker@CCombatManager@@QBE_NABVCThingCreatureBase@@@Z (Ego_r + FableWin)
+007fc820	-     // NF122 (2026-11-20, q4266): Ego_r.pdb 0x007173E0 / FableWin.pdb 0x02412E40 ?DeregisterCombatant@CCombatManager@@QAEXAAVCThingCreatureBase@@@Z (by reference; engine/CCombatManager.h); was DeregisterCombatant(CThingCreatureBase*).
+007fc820	-     void DeregisterCombatant(CThingCreatureBase& creature);                     // 0x006ED9C0
+007fc820	-     // Naming (NF439 gen, 2026-11-25): callee 0x006EDC50 binds its PDB spelling ?RegisterCombatant@CCombatManager@@QAEXAAVCThingCreatureBase@@0_N@Z (T1 target; was ?RegisterCombatant@CCombatManager@@QAEXPAVCThingCreatureBase@@PAVCThing@@_N@Z).
+007fc820	-     void RegisterCombatant(CThingCreatureBase& creature, CThingCreatureBase& target, bool hostile);
+007fc820	- class CWorld { public:
+007fc820	-     unsigned char   _pad00[0x4c];
+007fc820	-     CCombatManager* CombatManager;                       // +0x4c
+007fc820	- template <class T> bool FABLE_FASTCALL IS_THING_ALIVE(const T& thing);   // 0x004CC340
+007fc820	- class CTCBoss { public:
+007fc820	-     void SetNextBossPhase(long phase, bool force);       // 0x007AEDA0
+007fc820	- struct SListNode { SListNode* next; SListNode* prev; };
+007fc820	- struct CThingList {                                      // VC6-style std::list<CIntelligentPointer<CThing> >: the head node only
+007fc820	-     SListNode* m_head;
+007fc820	-     SListNode* begin() const { return m_head->next; }
+007fc820	-     SListNode* end() const { return m_head; }
+007fc820	-     bool empty() const { return begin() == end(); }
+007fc820	- class CTCBase
+007fc820	-     CWorld& GetWorld() const;   // 0x00686A70
+007fc820	- class CTCKraken : public CTCBase {
+007fc820	-     void*                      __vfptr;                  // +0x00
+007fc820	-     CThingCreatureBase*        ParentThing;              // +0x04 (CTCBase)
+007fc820	-     unsigned char              _pad08[0x20 - 0x08];
+007fc820	-     CIntelligentPointer<CThing> PTarget;                 // +0x20
+007fc820	-     unsigned char              _pad28[0x40 - 0x28];
+007fc820	-     CTCBoss*                   PTCBoss;                  // +0x40
+007fc820	-     CThingList                 Tentacles;                // +0x44
+007fc820	-     unsigned char              _pad48[0x60 - 0x48];
+007fc820	-     EKrakenBossPhase           Phase;                    // +0x60
+007fc820	-     long                       Mode;                     // +0x64 EKrakenMode
+007fc820	-     void CreateTentacles();                              // 0x007FC210
+007fc820	-     void RaiseSunkenTentacles();                         // 0x007FB610
+007fc820	-     void EndHeadEffects();                               // 0x007FB150
+007fc820	-     void InitTentaclesAndHead()
+007fc820	-         if (Tentacles.empty())
+007fc820	-             CreateTentacles();
+007fc820	-         RaiseSunkenTentacles();
+007fc820	-         EndHeadEffects();
+007fc820	-     void SetPhase(EKrakenBossPhase phase);
+007fc820	- void CTCKraken::SetPhase(EKrakenBossPhase phase)
+007fc820	-     CCombatManager* combat = GetWorld().CombatManager;
+007fc820	-     CThingCreatureBase* thing = ParentThing;
+007fc820	-     Phase = phase;
+007fc820	-     PTCBoss->SetNextBossPhase(phase, false);
+007fc820	-     switch (Phase) {
+007fc820	-     case 0:
+007fc820	-     case 3:
+007fc820	-         if (combat->IsAttacker(*thing))
+007fc820	-             combat->DeregisterCombatant(*thing);
+007fc820	-         break;
+007fc820	-     case 1:
+007fc820	-     case 2:
+007fc820	-         if (!combat->IsAttacker(*thing)) {
+007fc820	-             if (IS_THING_ALIVE(PTarget)) {
+007fc820	-                 CThing* target = ((CThing*)PTarget.GetPItem());
+007fc820	-                 combat->RegisterCombatant(*thing, *(CThingCreatureBase*)target, false);
+007fc820	-         Mode = 1;
+007fc820	-         InitTentaclesAndHead();
+007fc820	-         break;
+007fc8e0	- // CTCKraken::OnInitialActivate() -- link the boss component and the kraken def, find the centre marker, reset the explosion list and the attack state, enter the boss's current phase, then make the kraken untargetable and clear its leave-experience-orbs override
+007fc8e0	+ // CTCKraken::OnInitialActivate() -- finds the boss component and the kraken's definition, the centre marker, clears the state of the attack, enters the boss's phase; the kraken cannot be
+007fc8e0	+ //   targeted and leaves no experience orbs
+007fc8e0	- // Plan phase 3 (2026-11-04), CVectorMap wave: the local CVectorMap / CKeyPairCompareLess / CArray / STLport stand-ins replaced by the shared engine/CVectorMap.h (Ego_r: CVectorMap<K,V,CompareType> derives CArray<pair<K,V> >, Compare +0x0C, Dirty +0x0D); map ends read through the inherited end(). Also: re-padded by-value maps +8.
+007fc8e0	- // Retail: Fable.exe (TLC, VC7.1) @ 0x007FC8E0, 230 bytes (plain `ret`). Vtable 0x01241B94 (CTCKraken, rtti-vtables.tsv) slot 6.
+007fc8e0	- // Callees: CVectorMap<ETCInterfaceType,CTCBase*>::LowerBound @ 0x0040F020 (twice: CTCBoss 0xAD, CTCTargeted 9),
+007fc8e0	- // CDefClassBase::GetSubDef<CKrakenDef>(CDefPointer*) @ 0x007FCD50 (manifest "GetSubDef<CAICreatureWillPowerIndicatorDef>",
+007fc8e0	- // propagated), CTCKraken::GetCentreMarker @ 0x007FBC90 (landed), the explosion list's clear @ 0x004B8050, CTCBoss::GetCurrentPhase
+007fc8e0	- // @ 0x007AED10, CTCKraken::SetPhase @ 0x007FC820; the thing def's virtual slot 1 on the last release.
+007fc8e0	- // Layout (retail, as SetPhase 0x007FC820): PKrakenDef +0x0C, ExplosionList +0x30, PTCBoss +0x40, Tentacles +0x44,
+007fc8e0	- // AttackingTentacleIterator +0x48, TentacleReadyToStrike +0x50, KillBeamCounter +0x58, ReturnHeadToWater +0x5C. CThing:
+007fc8e0	- // interface bitset +0x20, interface map +0x44, def pointer +0x70; CThingCreatureBase bit field byte +0x15C (PDB 0x184), bit 5 =
+007fc8e0	- // LeaveExperienceOrbsOverride. CTCTargeted (Ego_r.pdb) Targetable +0x10.
+007fc8e0	- // Shape: the parent thing is a block-scoped local for the first two statements (ebx, later the zero register); the boss lookup
+007fc8e0	- // is the out-parameter GetInterface writing PTCBoss; the thing def is an inline by-value getter whose
+007fc8e0	- // null tests share the zero register with the later clears; the targeted lookup is the unchecked `T* tc; GetInterface(&tc, 9);`
+007fc8e0	- // (the absent path reads the never-written local, as the landed 0x00898410).
+007fc8e0	- // Name fix (agentNF6 2026-11-10): CTCBoss::GetBossPhase 0x007AED10 is ?GetBossPhase@CTCBoss@@QBEJXZ (Ego_r.pdb / FableWin.pdb), was GetCurrentPhase / non-const.
+007fc8e0	+ // Retail: Fable.exe (TLC, VC7.1) @ 0x007FC8E0, 230 bytes, class table 0x01241B94 slot 6.
+007fc8e0	+ // Name: Ego_r.pdb, FableWin.pdb and Ego_d.pdb.
+007fc8e0	+ // Callees: CDefClassBase::GetSubDef<CKrakenDef> 0x007FCD50, GetCentreMarker 0x007FBC90, list::clear 0x004B8050, CTCBoss::GetBossPhase 0x007AED10, SetPhase 0x007FC820.
+007fc8e0	- enum ETCInterfaceType { };                                   // CTCBase interface type (values unused here)
+007fc8e0	- typedef CVectorMap<ETCInterfaceType, CTCBase*, CKeyPairCompareLess<ETCInterfaceType, CTCBase*> > CInterfaceMap;
+007fc8e0	- struct CDefPointee {
+007fc8e0	-     long m_refCount;                                     // +0x04
+007fc8e0	- template <class T> class CDefPointer { public:
+007fc8e0	-     T* Object;
+007fc8e0	-     CDefPointer(const CDefPointer& other) : Object(other.Object) { if (Object) ++Object->m_refCount; }
+007fc8e0	-     ~CDefPointer() { if (Object && --Object->m_refCount == 0) Object->Destroy(); }
+007fc8e0	-     T* operator->() const { return Object; }
+007fc8e0	- // Naming (NF442 gen, 2026-11-25): callee-only rebind of this row's calls to their PDB spellings (T1 tracker; the target
+007fc8e0	- //   self rows' Leaf / PDB name sets), through a bodiless declaration (no layout; rulings r2/r3):
+007fc8e0	- //   0x007FCD50 ??$GetSubDef@VCKrakenDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCKrakenDef@@@@@Z (was ?GetSubDef@CDefClassBase@@QAE_NPAV?$CDefPointer@VCKrakenDef@@@@@Z)
+007fc8e0	- class CDefClassBase : public CDefPointee { public:
+007fc8e0	-     template <class T1> bool GetSubDef(CDefPointer<T1 const>*) const;        // 0x007FCD50
+007fc8e0	- class CThing {
+007fc8e0	-     unsigned char              _pad00[0x20];
+007fc8e0	-     unsigned long              m_presentBits[9];         // +0x20
+007fc8e0	-     CInterfaceMap              m_interfaces;             // +0x44
+007fc8e0	-     unsigned char              _pad54[0x1c];
+007fc8e0	-     CDefPointer<CDefClassBase> PDef;                     // +0x70
+007fc8e0	-     CDefPointer<CDefClassBase> GetDef() const { return PDef; }
+007fc8e0	-     template<class T> FABLE_FORCEINLINE bool GetInterface(T** ppOut, long interfaceType)
+007fc8e0	-         if (m_presentBits[interfaceType >> 5] & (1UL << (interfaceType & 31))) {
+007fc8e0	-             ETCInterfaceType type = (ETCInterfaceType)(interfaceType);
+007fc8e0	-             CInterfaceMap* map = &m_interfaces;
+007fc8e0	-             CInterfaceMap::value_type* it = map->LowerBound(type);
+007fc8e0	-             if (it == map->end() || interfaceType < it->first)
+007fc8e0	-                 it = map->end();
+007fc8e0	-             *ppOut = (T*)it->second;
+007fc8e0	-             return true;
+007fc8e0	-         return false;
+007fc8e0	-     template<class T> FABLE_FORCEINLINE T* GetTC(long interfaceType)
+007fc8e0	-         T* tc;
+007fc8e0	-         GetInterface(&tc, interfaceType);
+007fc8e0	-         return tc;
+007fc8e0	- class CThingCreatureBase : public CThing {
+007fc8e0	-     unsigned char _pad74[0x15c - 0x74];
+007fc8e0	-     unsigned char CurrentlyFrameUpdating : 1;            // +0x15c bit 0
+007fc8e0	-     unsigned char Blinking : 1;
+007fc8e0	-     unsigned char MeleeAttacker : 1;
+007fc8e0	-     unsigned char MeleeAttacked : 1;
+007fc8e0	-     unsigned char LeaveDeadBodyOverride : 1;
+007fc8e0	-     unsigned char LeaveExperienceOrbsOverride : 1;       // bit 5
+007fc8e0	-     unsigned char FollowHeroThroughTeleporters : 1;
+007fc8e0	-     unsigned char HeadPosCached : 1;
+007fc8e0	- class CTCTargeted { public:
+007fc8e0	-     unsigned char _pad00[0x10];
+007fc8e0	-     bool          Targetable;                            // +0x10
+007fc8e0	- class CTCBoss { public:
+007fc8e0	-     long GetBossPhase() const;                              // 0x007AED10
+007fc8e0	- struct SListNode { SListNode* next; SListNode* prev; };
+007fc8e0	- struct CThingPointerList : std::list<CIntelligentPointer<CThing> > {                               // VC6-style std::list<CIntelligentPointer<CThing> >: the head node only
+007fc8e0	-     SListNode* Head() const { return (SListNode*)_M_node._M_data; }
+007fc8e0	- class CTCKraken {
+007fc8e0	-     CThingCreatureBase*       ParentThing;               // +0x04 (CTCBase)
+007fc8e0	-     unsigned char             _pad08[4];
+007fc8e0	-     CDefPointer<CKrakenDef>   PKrakenDef;                // +0x0c
+007fc8e0	-     unsigned char             _pad10[0x30 - 0x10];
+007fc8e0	-     CThingPointerList         ExplosionList;             // +0x30
+007fc8e0	-     unsigned char             _pad34[0x40 - 0x34];
+007fc8e0	-     CTCBoss*                  PTCBoss;                   // +0x40
+007fc8e0	-     CThingPointerList         Tentacles;                 // +0x44
+007fc8e0	-     SListNode*                AttackingTentacleIterator; // +0x48
+007fc8e0	-     long                      TentacleStrikeCounter;     // +0x4c
+007fc8e0	-     bool                      TentacleReadyToStrike;     // +0x50
+007fc8e0	-     bool                      HeadTrackTarget;           // +0x51
+007fc8e0	-     bool                      HeadHasBeenHit;            // +0x52
+007fc8e0	-     long                      LastStrikeTick;            // +0x54
+007fc8e0	-     long                      KillBeamCounter;           // +0x58
+007fc8e0	-     bool                      ReturnHeadToWater;         // +0x5c
+007fc8e0	-     private: void GetCentreMarker(); public:                              // 0x007FBC90
+007fc8e0	-     void SetPhase(EKrakenBossPhase phase);               // 0x007FC820
+007fc8e0	-         CThingCreatureBase* thing = ParentThing;
+007fc8e0	-         thing->GetInterface(&PTCBoss, 0xad);
+007fc8e0	-         thing->GetDef()->GetSubDef(reinterpret_cast<CDefPointer<CKrakenDef const>*>(&PKrakenDef));
+007fc8e0	+     GetParentThing().GetTC(&PTCBoss);
+007fc8e0	+     GetParentThing().GetPBaseDef()->GetSubDef(&PKrakenDef);
+007fc8e0	-     AttackingTentacleIterator = Tentacles.Head();
+007fc8e0	+     AttackingTentacleIterator = Tentacles.end();
+007fc8e0	-     SetPhase(PTCBoss->GetBossPhase());
+007fc8e0	-     ParentThing->GetTC<CTCTargeted>(9)->Targetable = false;
+007fc8e0	-     ParentThing->LeaveExperienceOrbsOverride = false;
+007fc8e0	+     SetPhase((EKrakenBossPhase)PTCBoss->GetBossPhase());
+007fc8e0	+     CTCTargeted* targeted;
+007fc8e0	+     GetParentThing().GetTC(&targeted);
+007fc8e0	+     targeted->SetTargetable(false);
+007fc8e0	+     static_cast<CThingCreatureBase&>(GetParentThing()).SetLeaveExperienceOrbsOverride(false);
+0081e810	- // CMap::HeightAreaChanged(C2DBoxI*) -- notify clipped height area and retain original region up to20.
+0081e810	- // Native0x0081e810 length247. Actual quarantined donor included; retail arrays are16bytes earlier.
+0081e810	- // CHeightMap::AreaChanged 0x008f5fa0; conversion helper _ftol2 0x00bfea70.
+0081e810	- class C2DBoxI { public: long MinX,MinY,MaxX,MaxY;
+0081e810	-  void Set(float x,float y,float xx,float yy) {MinX=(long)x;MinY=(long)y;MaxX=(long)xx;MaxY=(long)yy;}
+0081e810	- class CHeightMap { public: void AreaChanged(const C2DBoxI&); }; // 0x008f5fa0
+0081e810	- struct RetailMap {
+0081e810	-  unsigned char MapState[0x1a7c]; CHeightMap* HeightMap_ptr;
+0081e810	-  C2DBoxI ChangedHeightAreas[20],ChangedGameAreas[20];
+0081e810	-  long NoChangedHeightAreas,NoChangedGameAreas;float SeaLevel;
+0081e810	-  long WorldSizeX,WorldSizeY,HeightMapSizeX,HeightMapSizeY;
+0081e810	-  void HeightAreaChanged(C2DBoxI*);
+0081e810	- inline long MaxLong(long a,long b) { return a<b?b:a; }
+0081e810	- void RetailMap::HeightAreaChanged(C2DBoxI* area) {
+0081e810	-  C2DBoxI full;
+0081e810	-  if(!area){full.MinX=0;full.MinY=0;full.MaxX=WorldSizeX;full.MaxY=WorldSizeY;area=&full;}
+0081e810	-  C2DBoxI clipped;
+0081e810	-  clipped.MinX=(long)(float)MaxLong(area->MinX,0);
+0081e810	-  clipped.MinY=(long)(float)MaxLong(area->MinY,0);
+0081e810	-  clipped.MaxX=(long)(float)(HeightMapSizeX<area->MaxX?HeightMapSizeX:area->MaxX);
+0081e810	-  clipped.MaxY=(long)(float)(HeightMapSizeY<area->MaxY?HeightMapSizeY:area->MaxY);
+0081e810	-  HeightMap_ptr->AreaChanged(clipped);
+0081e810	-  if(NoChangedHeightAreas<20) ChangedHeightAreas[NoChangedHeightAreas++]=*area;
+0081e810	+ // CMap::HeightAreaChanged(area) -- tells the height map which part of it changed, and keeps the area in the list of up to 20; no area means the whole map
+0081e810	+ // Leaf: ?HeightAreaChanged@CMap@@QAEXPBVC2DBoxI@@@Z
+0081e810	+ // Retail: Fable.exe (TLC, VC7.1) @ 0x0081E810, 247 bytes, `ret 4`.
+0081e810	+ // Name: Ego_r.pdb, FableWin.pdb and Ego_d.pdb.
+0081e810	+ // Callees: CHeightMap::AreaChanged 0x008F5FA0, _ftol2 0x00BFEA70 (in the expanded WorldUnitToHeightMapUnit).
+0081e810	+ void CMap::HeightAreaChanged(const C2DBoxI* area)
+0081e810	+     C2DBoxI whole;
+0081e810	+     if (!area) {
+0081e810	+         whole.Initialise(0, 0, WorldSizeX, WorldSizeY);
+0081e810	+         area = &whole;
+0081e810	+     C2DBoxI changed;
+0081e810	+     changed.SetTLX(WorldUnitToHeightMapUnit((float)(0 > area->GetTLX() ? 0 : area->GetTLX())));
+0081e810	+     changed.SetTLY(WorldUnitToHeightMapUnit((float)(0 > area->GetTLY() ? 0 : area->GetTLY())));
+0081e810	+     changed.SetBRX(WorldUnitToHeightMapUnit((float)(HeightMapSizeX < area->GetBRX() ? HeightMapSizeX : area->GetBRX())));
+0081e810	+     changed.SetBRY(WorldUnitToHeightMapUnit((float)(HeightMapSizeY < area->GetBRY() ? HeightMapSizeY : area->GetBRY())));
+0081e810	+     HeightMap->AreaChanged(changed);
+0081e810	+     if (NoChangedHeightAreas < 20)
+0081e810	+         ChangedHeightAreas[NoChangedHeightAreas++] = *area;
+008f5fa0	- // CHeightMap::AreaChanged(const C2DBoxI&) -- queue a valid rectangle and mark every covered cell dirty; retail 0x008f5fa0 length 0xa5. The body copies MapUpdateAreas[30] at +0x1c, increments NoMapUpdateAreas at +0x1fc, then marks the cell Changed bit over the requested bounds. No CHeightMap header exists; the member offsets follow the landed CHeightMap::Update at 0x008f5f00, and CHeightMapCell uses the shared engine header.
+008f5fa0	- #ifdef _MSC_VER
+008f5fa0	- // Grade: MATCH -- q.py confirms the VC7.1 body; behavior passes under g++ and VC7.1.
+008f5fa0	- #else
+008f5fa0	- class CHeightMapCell { public: float Height; unsigned char EngineThemePaletteIndex[3]; unsigned char EngineBlend[2]; unsigned char NavPreferred[3]; };
+008f5fa0	- #endif
+008f5fa0	- class C2DBoxI { public: long MinX, MinY, MaxX, MaxY; };
+008f5fa0	- struct CHeightMapCellVector {
+008f5fa0	-     CHeightMapCell *first, *last, *end;
+008f5fa0	-     CHeightMapCell& operator[](long i) { return *(first + i); }
+008f5fa0	- class CHeightMap { public:
+008f5fa0	-     void *World;
+008f5fa0	-     void *_04;
+008f5fa0	-     void *Map;
+008f5fa0	-     unsigned long *WorldSeed;
+008f5fa0	-     CHeightMapCellVector Cells;
+008f5fa0	-     C2DBoxI MapUpdateAreas[30];
+008f5fa0	-     long NoMapUpdateAreas;
+008f5fa0	-     bool Changed;
+008f5fa0	-     long SizeX;
+008f5fa0	-     long SizeY;
+008f5fa0	-     void AreaChanged(C2DBoxI const&);
+008f5fa0	- void CHeightMap::AreaChanged(C2DBoxI const& area)
+008f5fa0	+ // CHeightMap::AreaChanged(area) -- keeps a valid area in the list of up to 30 and marks each of its cells as changed
+008f5fa0	+ // Leaf: ?AreaChanged@CHeightMap@@AAEXABVC2DBoxI@@@Z
+008f5fa0	+ // Retail: Fable.exe (TLC, VC7.1) @ 0x008F5FA0, 165 bytes, `ret 4`.
+008f5fa0	+ // Name: Ego_r.pdb, FableWin.pdb and Ego_d.pdb.
+008f5fa0	+ void CHeightMap::AreaChanged(const C2DBoxI& area)
+008f5fa0	-     if (area.MinX >= area.MaxX || area.MinY >= area.MaxY || NoMapUpdateAreas >= 30)
+008f5fa0	+     if (area.TLX >= area.BRX || area.TLY >= area.BRY || NoMapUpdateAreas >= 30)
+008f5fa0	-     for (long y = area.MinY; y < area.MaxY; ++y) {
+008f5fa0	-         CHeightMapCell *cell = &Cells[(SizeY - y) * (SizeX + 1) + area.MinX];
+008f5fa0	-         for (long x = area.MinX; x < area.MaxX; ++x, ++cell)
+008f5fa0	-             reinterpret_cast<unsigned char *>(cell)[9] |= 1;
+008f5fa0	+     for (long y = area.TLY; y < area.BRY; ++y) {
+008f5fa0	+         CHeightMapCell* cell = &GetCell(C2DCoordI(area.TLX, y));
+008f5fa0	+         for (long x = area.TLX; x < area.BRX; ++x, ++cell)
+008f5fa0	+             cell->Changed = true;
+009be2d0	- // CDisplayManager::CalculateD3DPresentationInterval(const CPresentationIntervalDesc& desc) -- map a presentation-interval description to the D3DPRESENT_INTERVAL_* flag: immediate when asked (or for an unknown count), else ONE/TWO/THREE/FOUR by VSyncCount (0 counts as one)
+009be2d0	- // Retail: Fable.exe (TLC, VC7.1) @ 0x009BE2D0, 84 bytes incl. the 5-entry jump table, `ret 4`. Called from
+009be2d0	- //   CDisplayManager's device-creation path (0x009BF90E, 0x009BF91F, 0x009BFCDA) with `this` in ecx.
+009be2d0	- // Callees: none.
+009be2d0	- // Shape: `cmp byte ptr [eax],0 ; jne immediate`, then the VSyncCount switch (`cmp eax,4 ; ja` + table, cases 0 and 1
+009be2d0	- //   share the ONE arm); every arm returns its constant directly (`mov eax,K ; ret 4`). `this` is unused.
+009be2d0	- //   CPresentationIntervalDesc as in the landed ChangePresentationInterval 0x009BFE70 (PresentImmediate +0,
+009be2d0	- //   PresentImmediateIfSyncMissed +1, VSyncCount +4). An earlier catalog cut of this row (wave 25, chunk 199) held two more
+009be2d0	- //   bodies; the row is now exactly this function and its table.
+009be2d0	- struct CPresentationIntervalDesc {
+009be2d0	-     bool PresentImmediate;                         // +0x00
+009be2d0	-     bool PresentImmediateIfSyncMissed;             // +0x01
+009be2d0	-     long VSyncCount;                               // +0x04
+009be2d0	- enum {
+009be2d0	-     D3DPRESENT_INTERVAL_ONE       = 0x00000001,
+009be2d0	-     D3DPRESENT_INTERVAL_TWO       = 0x00000002,
+009be2d0	-     D3DPRESENT_INTERVAL_THREE     = 0x00000004,
+009be2d0	-     D3DPRESENT_INTERVAL_FOUR      = 0x00000008,
+009be2d0	-     D3DPRESENT_INTERVAL_IMMEDIATE = 0x80000000
+009be2d0	- class CDisplayManager {
+009be2d0	-     unsigned long CalculateD3DPresentationInterval(const CPresentationIntervalDesc& desc);
+009be2d0	- unsigned long CDisplayManager::CalculateD3DPresentationInterval(const CPresentationIntervalDesc& desc)
+009be2d0	+ // CDisplayManager::CalculateD3DPresentationInterval(const CPresentationIntervalDesc&) -- the Direct3D interval for a wished VSync count
+009be2d0	+ // Leaf: ?CalculateD3DPresentationInterval@CDisplayManager@@AAEIABVCPresentationIntervalDesc@1@@Z
+009be2d0	+ // Retail: Fable.exe (TLC, VC7.1) @ 0x009BE2D0. Name: FableWin.pdb and Ego_r.pdb.
+009be2d0	+ unsigned int CDisplayManager::CalculateD3DPresentationInterval(const CPresentationIntervalDesc& desc)
+009be2d0	-             return D3DPRESENT_INTERVAL_ONE;
+009be2d0	+             return 0x00000001;                                   // D3DPRESENT_INTERVAL_ONE
+009be2d0	-             return D3DPRESENT_INTERVAL_TWO;
+009be2d0	+             return 0x00000002;                                   // D3DPRESENT_INTERVAL_TWO
+009be2d0	-             return D3DPRESENT_INTERVAL_THREE;
+009be2d0	+             return 0x00000004;                                   // D3DPRESENT_INTERVAL_THREE
+009be2d0	-             return D3DPRESENT_INTERVAL_FOUR;
+009be2d0	+             return 0x00000008;                                   // D3DPRESENT_INTERVAL_FOUR
+009be2d0	-     return D3DPRESENT_INTERVAL_IMMEDIATE;
+009be2d0	+     return 0x80000000;                                           // D3DPRESENT_INTERVAL_IMMEDIATE
+009bfb30	- // CDisplayManager::ResetDevice(const CCreateDeviceParameters&) -- remember the parameters, release the device-dependent surfaces and the back-buffer copy texture, re-pick the display mode, refill the present parameters (multisample validated against the device, interval only when exclusive), reset the device (device-lost reports 1 and sets the lost flag), re-read the adapter refresh rate and re-wrap the back / depth buffers, then rebuild the copy textures and run the post-reset callbacks
+009bfb30	+ // CDisplayManager::ResetDevice(parameters) -- gives back what hangs on the device, resets it for the new mode, and takes its buffers again
+009bfb30	- // Naming wave 25: CPixelFormat::Initialise 0x009E3830 is ?Initialise@CPixelFormat@@QAEXW4_D3DFORMAT@@@Z (Ego_r.pdb; no constructor:
+009bfb30	- //   the body returns nothing), the format a _D3DFORMAT; a CPixelFormat built from a format is the inline constructor calling it.
+009bfb30	+ // Retail: Fable.exe (TLC, VC7.1) @ 0x009BFB30, `ret 4`.
+009bfb30	+ // Name: Ego_r.pdb, FableWin.pdb and Ego_d.pdb. Model: 0x009BF7E0, CreateDevice.
+009bfb30	+ // Expanded functions of the same .cpp, written out here because their homes are functions of their own (CreateDevice, 0x009BF7E0, needs /EHsc, which this row does not have): IsAntiAliasingModeValid 0x009BE3C0, ReadDeviceRefreshRate 0x009BE340, CalcPresentationIntervalTime 0x009BE380.
+009bfb30	+ // Callees: PreDeviceReset 0x009BF500, PostDeviceReset 0x009BF550, GetClosestMode 0x009BF600, GetClosestDepthBufferFormat 0x009BEBB0, CalculateD3DPresentationInterval 0x009BE2D0,
+009bfb30	+ //   SetupDepthAndBackBufferTextures 0x009BEE40, and of CSurface, CTexture and CPixelFormat.
+009bfb30	+ CDisplayManager::ECreateDeviceSuccess CDisplayManager::ResetDevice(const CCreateDeviceParameters& parameters)
+009bfb30	+     LastDeviceCreationParameters = parameters;
+009bfb30	- struct IDirect3DDevice9 {
+009bfb30	- class C2DExtentsI { public: long X; long Y; };
+009bfb30	- class C2DBoxI { public:
+009bfb30	-     long TLX, TLY, BRX, BRY;
+009bfb30	-     C2DBoxI(long tlx, long tly, long brx, long bry) : TLX(tlx), TLY(tly), BRX(brx), BRY(bry) {}
+009bfb30	- struct SPixelFormatInfo {              // 36-byte format table entry
+009bfb30	-     unsigned long m_d3dFormat;         // +0 D3DFORMAT
+009bfb30	-     unsigned char _rest[0x20];
+009bfb30	- extern SPixelFormatInfo g_PixelFormatTable[];   // 0x0129BA40
+009bfb30	- class CPixelFormat { public:
+009bfb30	-     long FormatIndex;
+009bfb30	-     CPixelFormat() {}
+009bfb30	-     void Initialise(_D3DFORMAT format);         // 0x009E3830
+009bfb30	-     unsigned long GetD3DFormat() const { return g_PixelFormatTable[FormatIndex].m_d3dFormat; }
+009bfb30	- struct CPresentationIntervalDesc {
+009bfb30	-     bool PresentImmediate;
+009bfb30	-     bool PresentImmediateIfSyncMissed;
+009bfb30	-     long VSyncCount;
+009bfb30	- class CSurface { public:
+009bfb30	-     void*              _vtable;
+009bfb30	-     IDirect3DSurface9* PD3DSurface;
+009bfb30	-     unsigned long      AllocationSource;
+009bfb30	-     void*              PAllocatedMemory;
+009bfb30	-     void InitialiseFromPreallocatedSurface(IDirect3DSurface9* surface, bool flag);   // 0x009F2EC0
+009bfb30	-     C2DExtentsI GetDimensions() const;             // 0x009F2F90
+009bfb30	-     CPixelFormat GetPixelFormat() const;           // 0x009F2F60
+009bfb30	-     CSurface& operator=(const CSurface& other);    // 0x009F2E70
+009bfb30	-     void Uninitialise();                           // 0x009F2E20
+009bfb30	- class CTexture { public: void* _vtable; void* PD3DTexture; void Uninitialise(); };   // 0x009F9F70
+009bfb30	- struct C2DExtentsIRet { long X; long Y; };
+009bfb30	- class CDisplayManager { public:
+009bfb30	-     // NF140 (q4056): Ego_r.pdb / FableWin.pdb ?ResetDevice@CDisplayManager@@AAE?AW4ECreateDeviceSuccess@1@ABUCCreateDeviceParameters@1@@Z:
+009bfb30	-     // the result enum and the parameter block are nested in CDisplayManager (enumerators as Ego_d.pdb LF_ENUM / engine/CDisplayManager.h).
+009bfb30	-     enum ECreateDeviceSuccess { CREATE_DEVICE_FAILED = 0, CREATE_DEVICE_DEVICE_LOST = 1, CREATE_DEVICE_SUCCESS = 2 };
+009bfb30	-     struct CCreateDeviceParameters {
+009bfb30	-         void*                     WinHandle;            // +0x00
+009bfb30	-         C2DExtentsI               BackBufferDimensions; // +0x04
+009bfb30	-         long                      BackBufferBitDepth;   // +0x0c
+009bfb30	-         long                      ZBufferBitDepth;      // +0x10
+009bfb30	-         long                      BackBufferCount;      // +0x14
+009bfb30	-         long                      RefreshRate;          // +0x18
+009bfb30	-         bool                      ExclusiveMode;        // +0x1c
+009bfb30	-         CPresentationIntervalDesc PresentationInterval; // +0x20
+009bfb30	-         long                      MultisampleType;      // +0x28
+009bfb30	-     void*             _vtable;                     // +0x00
+009bfb30	-     void*             SystemManager;               // +0x04
+009bfb30	-     void*             PRenderManager;              // +0x08
+009bfb30	-     CSurface          RenderTargetSurface;         // +0x0c
+009bfb30	-     CSurface          RenderTargetDepthBuffer;     // +0x1c
+009bfb30	-     CSurface          BackBufferSurface;           // +0x2c
+009bfb30	-     CSurface          DepthBufferSurface;          // +0x3c
+009bfb30	-     CTexture          BackBufferCopyTexture;       // +0x4c
+009bfb30	-     IDirect3D9*       D3D;                         // +0x54
+009bfb30	-     IDirect3DDevice9* D3DDevice;                   // +0x58
+009bfb30	-     D3DDEVTYPE        DeviceType;                  // +0x5c D3DDeviceCaps.DeviceType
+009bfb30	-     unsigned long     AdapterOrdinal;              // +0x60 D3DDeviceCaps.AdapterOrdinal
+009bfb30	-     unsigned char     _caps08[0x14];
+009bfb30	-     unsigned long     DevCaps;                     // +0x78 D3DDeviceCaps.DevCaps
+009bfb30	-     unsigned char     _caps20[0x18c - 0x7c];
+009bfb30	-     C2DExtentsI       BackBufferDimensions;        // +0x18c
+009bfb30	-     C2DExtentsI       RenderTargetDimensions;      // +0x194
+009bfb30	-     long              NoBackBuffers;               // +0x19c
+009bfb30	-     bool              ExclusiveMode;               // +0x1a0
+009bfb30	-     long              MultisampleType;             // +0x1a4
+009bfb30	-     CPixelFormat      BackBufferFormat;            // +0x1a8
+009bfb30	-     CPixelFormat      DepthBufferFormat;           // +0x1ac
+009bfb30	-     bool              UsingRenderManager;          // +0x1b0
+009bfb30	-     bool              UsingShaderRenderManager;    // +0x1b1
+009bfb30	-     HWND              WindowHandle;                // +0x1b4
+009bfb30	-     _D3DDISPLAYMODE   CurrentMode;                 // +0x1b8
+009bfb30	-     long              RefreshRate;                 // +0x1c8
+009bfb30	-     CPresentationIntervalDesc PresentationInterval;   // +0x1cc
+009bfb30	-     float             PresentationIntervalTime;    // +0x1d4
+009bfb30	-     unsigned char     _pad1d8[0x218 - 0x1d8];
+009bfb30	-     long              CurrentScreenIndex;          // +0x218
+009bfb30	-     _D3DPRESENT_PARAMETERS_ PresentParams;         // +0x21c
+009bfb30	-     bool              VirtualCoordsResolutionIndependant;   // +0x254
+009bfb30	-     bool              DeviceLostFlag;              // +0x255
+009bfb30	-     unsigned char     _pad256[0x268 - 0x256];
+009bfb30	-     CCreateDeviceParameters LastDeviceCreationParameters;   // +0x268
+009bfb30	-     CVsyncCallbackTimer* VsyncCallbackTimer;       // +0x294
+009bfb30	-     private: _D3DDISPLAYMODE GetClosestMode(const C2DExtentsI& resolution, long colourDepth, bool fullScreen) const; public:   // 0x009BF600
+009bfb30	-     private: CPixelFormat GetClosestDepthBufferFormat(const _D3DDISPLAYMODE& mode, long depthBits) const; public:   // 0x009BEBB0 ?GetClosestDepthBufferFormat@CDisplayManager@@ABE?AVCPixelFormat@@ABU_D3DDISPLAYMODE@@J@Z (private const; Ego_r / FableWin; the donor ResetDevice calls it)
+009bfb30	-     unsigned long CalculateD3DPresentationInterval(const CPresentationIntervalDesc& desc);   // 0x009BE2D0
+009bfb30	-     private: bool SetupDepthAndBackBufferTextures(); public:        // 0x009BEE40
+009bfb30	-     void SetViewport(const C2DBoxI& box);          // 0x009BEF80
+009bfb30	-     void PreDeviceReset();                         // 0x009BF500
+009bfb30	-     bool PostDeviceReset();                        // 0x009BF550
+009bfb30	-     ECreateDeviceSuccess ResetDevice(const CCreateDeviceParameters& params);
+009bfb30	- CDisplayManager::ECreateDeviceSuccess CDisplayManager::ResetDevice(const CCreateDeviceParameters& params)
+009bfb30	-     LastDeviceCreationParameters = params;
+009bfb30	-     CurrentMode = GetClosestMode(params.BackBufferDimensions, params.BackBufferBitDepth, params.ExclusiveMode);
+009bfb30	+     CurrentMode = GetClosestMode(parameters.BackBufferDimensions, parameters.BackBufferBitDepth, parameters.ExclusiveMode);
+009bfb30	-     NoBackBuffers = params.BackBufferCount;
+009bfb30	-     PresentationInterval = params.PresentationInterval;
+009bfb30	+     NoBackBuffers = parameters.BackBufferCount;
+009bfb30	+     PresentationInterval = parameters.PresentationInterval;
+009bfb30	-     PresentParams.Windowed = !params.ExclusiveMode;
+009bfb30	-     if (params.MultisampleType != 0 && !PresentParams.Windowed) {
+009bfb30	-         CPixelFormat format;
+009bfb30	-         format.Initialise(PresentParams.BackBufferFormat);
+009bfb30	-         long multisample = params.MultisampleType;
+009bfb30	-         if (D3D->CheckDeviceMultiSampleType(0, DeviceType, (_D3DFORMAT)format.GetD3DFormat(), 0, (D3DMULTISAMPLE_TYPE)multisample, 0) == 0)
+009bfb30	-             MultisampleType = params.MultisampleType;
+009bfb30	+     PresentParams.Windowed = !parameters.ExclusiveMode;
+009bfb30	+     if (parameters.MultisampleType != SURFACE_MULTISAMPLE_NONE && !PresentParams.Windowed) {
+009bfb30	+         CPixelFormat pixel_format(PresentParams.BackBufferFormat);
+009bfb30	+         ESurfaceMultisampleType multisampling_mode = parameters.MultisampleType;
+009bfb30	+         if (D3D->CheckDeviceMultiSampleType(D3DADAPTER_DEFAULT, D3DDeviceCaps.DeviceType, pixel_format.GetAsD3DPixelFormat(), 0, (D3DMULTISAMPLE_TYPE)multisampling_mode, 0) == 0)
+009bfb30	+             MultisampleType = parameters.MultisampleType;
+009bfb30	-             MultisampleType = 0;
+009bfb30	-     } else
+009bfb30	-         MultisampleType = 0;
+009bfb30	+             MultisampleType = SURFACE_MULTISAMPLE_NONE;
+009bfb30	+     else
+009bfb30	+         MultisampleType = SURFACE_MULTISAMPLE_NONE;
+009bfb30	-     PresentParams.AutoDepthStencilFormat = (_D3DFORMAT)GetClosestDepthBufferFormat(CurrentMode, params.ZBufferBitDepth).GetD3DFormat();
+009bfb30	+     PresentParams.AutoDepthStencilFormat = GetClosestDepthBufferFormat(CurrentMode, parameters.ZBufferBitDepth).GetAsD3DPixelFormat();
+009bfb30	-     if (params.ExclusiveMode) {
+009bfb30	-         PresentParams.FullScreen_RefreshRateInHz = params.RefreshRate;
+009bfb30	+     if (parameters.ExclusiveMode) {
+009bfb30	+         PresentParams.FullScreen_RefreshRateInHz = parameters.RefreshRate;
+009bfb30	-     } else {
+009bfb30	+     else {
+009bfb30	-     long result = D3DDevice->Reset(&PresentParams);
+009bfb30	-     if (result < 0) {
+009bfb30	-         if (result == (long)0x88760868) {
+009bfb30	+     HRESULT hr = D3DDevice->Reset(&PresentParams);
+009bfb30	+     if (hr < 0) {
+009bfb30	+         if (hr == (HRESULT)0x88760868) {                                     // D3DERR_DEVICELOST
+009bfb30	-         _D3DDISPLAYMODE mode;
+009bfb30	-         if (D3D->GetAdapterDisplayMode(0, &mode) < 0)
+009bfb30	+         D3DDISPLAYMODE mode;
+009bfb30	+         if (D3D->GetAdapterDisplayMode(D3DADAPTER_DEFAULT, &mode) < 0)
+009bfb30	-     IDirect3DSurface9* backBuffer;
+009bfb30	-     if (D3DDevice->GetBackBuffer(0, 0, 0, &backBuffer) < 0)
+009bfb30	+     IDirect3DSurface9* pbackbuffer_surface;
+009bfb30	+     hr = D3DDevice->GetBackBuffer(0, 0, 0, &pbackbuffer_surface);
+009bfb30	+     if (hr < 0)
+009bfb30	-     BackBufferSurface.InitialiseFromPreallocatedSurface(backBuffer, false);
+009bfb30	+     BackBufferSurface.InitialiseFromPreallocatedSurface(pbackbuffer_surface, false);
+009bfb30	-     IDirect3DSurface9* depthBuffer;
+009bfb30	-     if (D3DDevice->GetDepthStencilSurface(&depthBuffer) < 0)
+009bfb30	+     IDirect3DSurface9* pdepthbuffer_surface;
+009bfb30	+     hr = D3DDevice->GetDepthStencilSurface(&pdepthbuffer_surface);
+009bfb30	+     if (hr < 0)
+009bfb30	-     DepthBufferSurface.InitialiseFromPreallocatedSurface(depthBuffer, false);
+009bfb30	+     DepthBufferSurface.InitialiseFromPreallocatedSurface(pdepthbuffer_surface, false);
+009bfb30	-     ExclusiveMode = params.ExclusiveMode;
+009bfb30	+     ExclusiveMode = parameters.ExclusiveMode;
+009bfb30	-     return PostDeviceReset() ? CREATE_DEVICE_SUCCESS : CREATE_DEVICE_FAILED;
+009bfb30	+     if (!PostDeviceReset())
+009bfb30	+         return CREATE_DEVICE_FAILED;
+009bfb30	+     return CREATE_DEVICE_SUCCESS;
+009fbfb0	- // CResource::ListRemove()
+009fbfb0	+ // CResource::ListRemove() -- takes the resource out of its list: the neighbours are joined if they still point back at it, and its own two links are cleared
+009fbfb0	- // Retail: Fable.exe (TLC, VC7.1) function @ 0x009FBFB0, oracle length 47 bytes.
+009fbfb0	- // Grade: landed -- byte-exact (MATCH/RELOCATION_MATCH) and behaviour PASS under the Linux lane
+009fbfb0	- //        (Wine + DDK 13.10.4035 cl.exe, 2026-10-13); the lander's winning pragma, if any, heads the file.
+009fbfb0	- //
+009fbfb0	- // Retail bytes:  mov eax,[ecx+10h] ; test eax,eax ; je R ; mov edx,[ecx+0Ch] ; cmp [edx+10h],ecx ; jne C ; cmp [eax+0Ch],ecx ; jne C ; mov [edx+10h],eax ; mov eax,[ecx+10h] ; mov edx,[ecx+0Ch] ; mov [eax+0Ch],edx ; C: mov dword ptr [ecx+0Ch],0 ; mov dword ptr [ecx+10h],0 ; R: ret
+009fbfb0	- // engine/CResource.h (PDB): +0x0C PrevResource, +0x10 NextResource (intrusive doubly linked list
+009fbfb0	- // with a sentinel, so a linked resource always has a next). Unlinks this resource: the neighbours
+009fbfb0	- // are re-joined only if they still point back at this resource (a consistency guard), then both
+009fbfb0	- // links are cleared.
+009fbfb0	- // Name (NF143, q4942): the private member ?ListRemove@CResource@@AAEXXZ (Ego_r.pdb 0x00B6BE60 + FableWin.pdb 0x031772B0; donor order
+009fbfb0	- //   ListInsert, ListRemove = retail 0x009FBF90, 0x009FBFB0), declared by engine/CResource.h (FABLE_RETAIL_CRESOURCE_TOUCHRESOURCE);
+009fbfb0	- //   was the stand-in CResource_Methods::ListRemove.
+009fbfb0	+ // Retail: Fable.exe (TLC, VC7.1) @ 0x009FBFB0.
+009fbfb0	+ // Name: Ego_r.pdb, FableWin.pdb and Ego_d.pdb.
+009fbfb0	+ // Unit: include-only row (Option S) of 0x009FC250, whose file defines this function.
+009fbfb0	- void CResource::ListRemove()
+009fbfb0	-     if (this->NextResource) {
+009fbfb0	-         if (this->PrevResource->NextResource == this && this->NextResource->PrevResource == this) {
+009fbfb0	-             this->PrevResource->NextResource = this->NextResource;
+009fbfb0	-             this->NextResource->PrevResource = this->PrevResource;
+009fbfb0	-         this->PrevResource = 0;
+009fbfb0	-         this->NextResource = 0;
+009fc020	- // CResourceList::RemoveResource(CResource& resource) -- release a resource from this list: detach it from the list, unlink it from its neighbours, uncount it and take its size off the allocated total
+009fc020	- // Retail: Fable.exe (TLC, VC7.1) function @ 0x009FC020, length 80 bytes.
+009fc020	- // Retail bytes:  mov eax,[esp+4] ; mov edx,[eax+10h] ; test edx,edx ; push esi ; mov dword ptr [eax+8],0 ; je S ; mov esi,[eax+0Ch] ;
+009fc020	- //                cmp [esi+10h],eax ; jne Z ; cmp [edx+0Ch],eax ; jne Z ; mov [esi+10h],edx ; mov edx,[eax+10h] ; mov esi,[eax+0Ch] ;
+009fc020	- //                mov [edx+0Ch],esi ; Z: mov dword ptr [eax+0Ch],0 ; mov dword ptr [eax+10h],0 ; S: mov esi,[ecx+20h] ;
+009fc020	- //                mov edx,[ecx+24h] ; dec esi ; mov [ecx+20h],esi ; mov eax,[eax+14h] ; sub edx,eax ; mov [ecx+24h],edx ; pop esi ; ret 4
+009fc020	- // Manifest label "CResourceBank::RemoveResource" names the wrong class: `this` carries ResourceCount (+0x20) and
+009fc020	- // AllocatedMemory (+0x24), the CResourceList members (engine/CResourceList.h), and the body mirrors
+009fc020	- // CResourceList::AddResource (0x009FBFE0). engine/CResource.h: +8 ResourceList, +0xC PrevResource, +0x10 NextResource,
+009fc020	- // +0x14 ResourceSize.
+009fc020	- // Shape: the landed CResource::ListRemove (0x009FBFB0) inlined after the ResourceList clear (the clear is scheduled
+009fc020	- // between the NextResource test and its branch); the two counters are updated in the speed form (both loaded first).
+009fc020	- #define CResourceList CResourceListFields
+009fc020	+ // CResourceList::RemoveResource(resource) -- takes the resource out of the list, and its size out of the sum
+009fc020	+ // Leaf: ?RemoveResource@CResourceList@@QAEXAAVCResource@@@Z
+009fc020	+ // Retail: Fable.exe (TLC, VC7.1) @ 0x009FC020.
+009fc020	+ // Name: Ego_r.pdb, FableWin.pdb and Ego_d.pdb.
+009fc020	+ // Unit: include-only row (Option S) of 0x009FC250, whose file defines this function.
+009fc020	- struct CResource_Methods : CResource {
+009fc020	-     void ListRemove()
+009fc020	-         if (this->NextResource) {
+009fc020	-             if (this->PrevResource->NextResource == this && this->NextResource->PrevResource == this) {
+009fc020	-                 this->PrevResource->NextResource = this->NextResource;
+009fc020	-                 this->NextResource->PrevResource = this->PrevResource;
+009fc020	-             this->PrevResource = 0;
+009fc020	-             this->NextResource = 0;
+009fc020	- class CResourceList : public CResourceListFields { public:
+009fc020	-     void RemoveResource(CResource& resource);
+009fc020	- void CResourceList::RemoveResource(CResource& resource)
+009fc020	-     resource.ResourceList = 0;
+009fc020	-     static_cast<CResource_Methods*>(&resource)->ListRemove();
+009fc020	-     this->ResourceCount--;
+009fc020	-     this->AllocatedMemory -= resource.ResourceSize;
+009fc250	- // CResourceList::ProcessLoadingQueue(bool limitTime, double endTime) -- walk the loading queue: abort the loads that may be aborted (when aborting is enabled), complete the ones that finished, restarting from the head after each removal; stop early once the time budget is spent
+009fc250	- // Retail: Fable.exe (TLC, VC7.1) function @ 0x009FC250, length 260 bytes (`ret 0Ch`).
+009fc250	- // Callees: GFGetTime @ 0x009E1BC0 (`__fastcall`, double on the FPU); CResource virtual slots 4 IsResourceLoaded (+0x10),
+009fc250	- // 5 OnResourceLoaded (+0x14), 6 CanAbortResourceLoad(long unusedFrames) const (+0x18, Ego_r.pdb ?CanAbortResourceLoad@CResource@@UBE_NJ@Z), 7 OnResourceLoadAborted (+0x1c)
+009fc250	- // (vtable 0x012354A4: 0x0042D950/60/70/80, labels from the manifest). Global: the abort-loads enable byte 0x01396C5C
+009fc250	- // (descriptive name).
+009fc250	- // Layout: engine/CResourceList.h (Head CResource +0x04, ResourceCount +0x20, AllocatedMemory +0x24, CurrentFrame +0x2c);
+009fc250	- // CResource as the landed copy ctor 0x0046649A (ResourceList +8, PrevResource +0xc, NextResource +0x10, ResourceSize +0x14,
+009fc250	- // LastUsedFrame +0x18).
+009fc250	- // Shape: the abort argument is `GetCurrentFrame() - resource->GetLastUsedFrame()` through two inline const accessors
+009fc250	- // (the plain member subtraction loads CurrentFrame first and rotates every later scratch register); the removal is an inline member (`ResourceList = 0`, the inline CResource::ListRemove of 0x009FBFB0 -- its two zero
+009fc250	- // stores share the hoisted ebx zero -- then the count/memory bookkeeping), expanded once per arm; the successor is read
+009fc250	- // into ebp before the tests; `GFGetTime() > endTime` gives `fcomp qword ; test ah,41h ; je exit`.
+009fc250	+ // CResourceList::ProcessLoadingQueue(use_time_limit, end_time) -- takes the resources that have finished loading, or whose loading may be given up, out of the list, until the time is over
+009fc250	+ // Leaf: ?ProcessLoadingQueue@CResourceList@@QAEX_NN@Z
+009fc250	+ // Retail: Fable.exe (TLC, VC7.1) @ 0x009FC250, 260 bytes, `ret 0Ch`.
+009fc250	+ // Name: Ego_r.pdb, FableWin.pdb and Ego_d.pdb.
+009fc250	+ // Unit: CResource::ListRemove 0x009FBFB0, RemoveResource 0x009FC020 and this function stand in one file; RemoveResource expands ListRemove, this function expands both. The rows of the other two include this file.
+009fc250	+ // Callees: GFGetTime 0x009E1BC0, CResource slots 4 to 7.
+009fc250	+ // Data: CResourceBank::ResourceAbortingEnabled 0x01396C5C.
+009fc250	- double __fastcall GFGetTime();                          // 0x009E1BC0
+009fc250	- extern bool g_bAbortResourceLoads;                      // 0x01396C5C
+009fc250	+ void CResource::ListRemove()                              // 0x009FBFB0
+009fc250	+     if (NextResource) {
+009fc250	+         if (PrevResource->NextResource == this && NextResource->PrevResource == this) {
+009fc250	+             PrevResource->NextResource = NextResource;
+009fc250	+             NextResource->PrevResource = PrevResource;
+009fc250	+         PrevResource = 0;
+009fc250	+         NextResource = 0;
+009fc250	- class CResource { public:                                      // vtable 0x012354A4, 0x1C bytes
+009fc250	-     long           IVRefCount;                          // +0x04 (CIVCountedPointeeBase)
+009fc250	-     CResourceList* ResourceList;                        // +0x08
+009fc250	-     CResource*     PrevResource;                        // +0x0C
+009fc250	-     CResource*     NextResource;                        // +0x10
+009fc250	-     unsigned long  ResourceSize;                        // +0x14
+009fc250	-     unsigned long  LastUsedFrame;                       // +0x18
+009fc250	-     unsigned long GetLastUsedFrame() const { return LastUsedFrame; }
+009fc250	-     void ListRemove()                                   // 0x009FBFB0 out of line elsewhere
+009fc250	-         if (NextResource) {
+009fc250	-             if (PrevResource->NextResource == this && NextResource->PrevResource == this) {
+009fc250	-                 PrevResource->NextResource = NextResource;
+009fc250	-                 NextResource->PrevResource = PrevResource;
+009fc250	-             PrevResource = 0;
+009fc250	-             NextResource = 0;
+009fc250	+ void CResourceList::RemoveResource(CResource& resource)    // 0x009FC020
+009fc250	+     resource.ResourceList = 0;
+009fc250	+     resource.ListRemove();
+009fc250	+     --ResourceCount;
+009fc250	+     AllocatedMemory -= resource.ResourceSize;
+009fc250	- struct CResourceList_Queue : CResourceList {
+009fc250	-     CResource* GetHead() { return reinterpret_cast<CResource*>(Head); }
+009fc250	-     unsigned long GetCurrentFrame() const { return CurrentFrame; }
+009fc250	-     void RemoveResource(CResource* resource)
+009fc250	-         resource->ResourceList = 0;
+009fc250	-         resource->ListRemove();
+009fc250	-         --ResourceCount;
+009fc250	-         AllocatedMemory -= resource->ResourceSize;
+009fc250	-     void ProcessLoadingQueue(bool limitTime, double endTime);
+009fc250	- void CResourceList_Queue::ProcessLoadingQueue(bool limitTime, double endTime)
+009fc250	+ void CResourceList::ProcessLoadingQueue(bool use_time_limit, double end_time)
+009fc250	-     CResource* resource = GetHead()->NextResource;
+009fc250	-     while (resource != GetHead()) {
+009fc250	+     CResource* resource = Head.NextResource;
+009fc250	+     while (resource != &Head) {
+009fc250	-         if (limitTime && GFGetTime() > endTime)
+009fc250	+         if (use_time_limit && GFGetTime() > end_time)
+009fc250	-         if (g_bAbortResourceLoads && resource->CanAbortResourceLoad(GetCurrentFrame() - resource->GetLastUsedFrame())) {
+009fc250	-             RemoveResource(resource);
+009fc250	+         if (CResourceBank::IsResourceAbortingEnabled() && resource->CanAbortResourceLoad(GetCurrentFrame() - resource->LastUsedFrame)) {
+009fc250	+             RemoveResource(*resource);
+009fc250	-             resource = GetHead()->NextResource;
+009fc250	+             resource = Head.NextResource;
+009fc250	-             RemoveResource(resource);
+009fc250	+             RemoveResource(*resource);
+009fc250	-             resource = GetHead()->NextResource;
+009fc250	+             resource = Head.NextResource;
+009fc410	- // _Cons_val<allocator<pair<unsigned long,CAnimationEntry> >, pair<...>, pair<...>&>
+009fc410	- // retail 0x009fc410  __fastcall, ret void, ret 0xc
+009fc410	- //
+009fc410	- // Standard Dinkumware allocator _Cons_val forwarder: constructs one element by
+009fc410	- // forwarding (ptr, value) to the construct helper living on the sub-allocator at
+009fc410	- // this+0x40.  The 8-byte pair<unsigned long,CAnimationEntry> value is copied
+009fc410	- // through the x87 stack (fld/fstp) -- VC7.1 models this 8-byte-by-value copy as a
+009fc410	- // double, so the value parameter is typed accordingly to reproduce that codegen.
+009fc410	+ // CResourceBank::ProcessLoadingQueue(use_time_limit, end_time) -- hands the call to the bank's loading queue
+009fc410	+ // Leaf: ?ProcessLoadingQueue@CResourceBank@@QAEX_NN@Z
+009fc410	+ // Retail: Fable.exe (TLC, VC7.1) @ 0x009FC410, `ret 0Ch`.
+009fc410	+ // Name: Ego_r.pdb, FableWin.pdb and Ego_d.pdb.
+009fc410	+ // Callee: CResourceList::ProcessLoadingQueue 0x009FC250.
+009fc410	- class CAnimationEntry { public: unsigned long id; };
+009fc410	- struct APair { unsigned long first; CAnimationEntry second; };
+009fc410	+ void CResourceBank::ProcessLoadingQueue(bool use_time_limit, double end_time)
+009fc410	+     LoadingQueue.ProcessLoadingQueue(use_time_limit, end_time);
+009fc410	- struct ConsAlloc {
+009fc410	-     void construct(APair *ptr, double val);
+009fc410	- struct OuterAlloc {
+009fc410	-     char pad[0x40];
+009fc410	-     ConsAlloc sub;   // sub-allocator with the construct helper at this+0x40
+009fc410	-     void Cons_val(APair *ptr, double val);
+009fc410	- void OuterAlloc::Cons_val(APair *ptr, double val)
+009fc410	-     sub.construct(ptr, val);
+00a23b00	- // CMeshDataBank::ProcessLoadingQueue(void* context, double time) -- run the three loading queues embedded at +0x170, +0x2e4 and +0x268 (0x009FC410 with (context, time) each)
+00a23b00	- // Name fix (PLAN3 S2_SIG1), signature on the existing model; bytes unchanged:
+00a23b00	- //   the self: ?ProcessLoadingQueue@CMeshDataBank@@QAEXPAXN@Z -> ?ProcessLoadingQueue@CMeshDataBank@@QAEX_NN@Z (Ego_r + FableWin)
+00a23b00	- //   the call to 0x009FC410: ?Process@CLoadingQueue_00a23b00@@QAEXPAXN@Z -> ?Process@CLoadingQueue_00a23b00@@QAEX_NN@Z (stand-in class, PDB letters)
+00a23b00	- // Retail: Fable.exe (TLC, VC7.1) function @ 0x00A23B00, length 80 bytes.
+00a23b00	+ // CMeshDataBank::ProcessLoadingQueue(use_time_limit, end_time) -- the loading queues of the meshes, the physics meshes and the animations
+00a23b00	- // Callees: 0x009FC410 (thiscall on each queue; the manifest label `_Cons_val<...>` is propagated). Shape: the context in edi, the double re-pushed through the FPU for each call, `ret 0Ch`.
+00a23b00	- struct CLoadingQueue_00a23b00 {
+00a23b00	-     unsigned char m_body[4];
+00a23b00	-     void Process(bool flag, double time);          // 0x009FC410
+00a23b00	+ // Retail: Fable.exe (TLC, VC7.1) @ 0x00A23B00, 80 bytes, `ret 0Ch`.
+00a23b00	+ // Name: Ego_r.pdb, FableWin.pdb and Ego_d.pdb.
+00a23b00	+ // Callee: CResourceBank::ProcessLoadingQueue 0x009FC410.
+00a23b00	- class CMeshDataBank { public:
+00a23b00	-     unsigned char          _pad00[0x170];
+00a23b00	-     CLoadingQueue_00a23b00 m_queueA;               // +0x170
+00a23b00	-     unsigned char          _pad174[0xf4];
+00a23b00	-     CLoadingQueue_00a23b00 m_queueC;               // +0x268
+00a23b00	-     unsigned char          _pad26c[0x78];
+00a23b00	-     CLoadingQueue_00a23b00 m_queueB;               // +0x2e4
+00a23b00	-     void ProcessLoadingQueue(bool flag, double time);
+00a23b00	+ void CMeshDataBank::ProcessLoadingQueue(bool use_time_limit, double end_time)
+00a23b00	+     MeshResourceBank.ProcessLoadingQueue(use_time_limit, end_time);
+00a23b00	+     PhysicsMeshResourceBank.ProcessLoadingQueue(use_time_limit, end_time);
+00a23b00	+     AnimationResourceBank.ProcessLoadingQueue(use_time_limit, end_time);
+00a23b00	- void CMeshDataBank::ProcessLoadingQueue(bool flag, double time)
+00a23b00	-     m_queueA.Process(flag, time);
+00a23b00	-     m_queueB.Process(flag, time);
+00a23b00	-     m_queueC.Process(flag, time);
+00aed050	- struct CSplineSeg {
+00aed050	-     char pad[0x50];
+00aed050	-     unsigned char flags;
+00aed050	+ // CParticleEmitter::GetApproximateTotalSplineLength() -- the sum of the spline lengths of the enabled particle systems
+00aed050	+ // Leaf: ?GetApproximateTotalSplineLength@CParticleEmitter@NParticleEngine@@QAEMXZ
+00aed050	+ // Retail: Fable.exe (TLC, VC7.1) @ 0x00AED050.
+00aed050	+ // Name: Ego_r.pdb and FableWin.pdb.
+00aed050	+ // Callee: CParticleSystem::GetApproximateTotalSplineLength 0x00AF3EE0.
+00aed050	- extern float __fastcall CSplineSeg_GetLen(CSplineSeg* s);
+00aed050	- struct CSplineRef {
+00aed050	-     CSplineSeg* seg;
+00aed050	-     int extra;
+00aed050	+ float CParticleEmitter::GetApproximateTotalSplineLength()
+00aed050	+     float length = 0.0f;
+00aed050	+     for (std::vector<CCountedPointer<CParticleSystem> >::iterator it = ParticleSystems.begin(); it != ParticleSystems.end(); ++it) {
+00aed050	+         if ((*it)->GetEnabled())
+00aed050	+             length += (*it)->GetApproximateTotalSplineLength();
+00aed050	+     return length;
+00aed050	- struct CParticleEmitter {
+00aed050	-     char pad[8];
+00aed050	-     CSplineRef* begin;
+00aed050	-     CSplineRef* end;
+00aed050	- float __fastcall CParticleEmitter_GetApproximateTotalSplineLength(CParticleEmitter* emitter)
+00aed050	-     float total = 0.0f;
+00aed050	-     CSplineRef* p = emitter->begin;
+00aed050	-     if (p != emitter->end) {
+00aed050	-         do {
+00aed050	-             CSplineSeg* seg = p->seg;
+00aed050	-             if (seg->flags & 0x2) {
+00aed050	-                 total += CSplineSeg_GetLen(seg);
+00aed050	-             ++p;
+00aed050	-         } while (p != emitter->end);
+00aed050	-     return total;
+00af3ee0	- // CParticleSystem::GetApproximateTotalSplineLength() -- sums GetApproximateSplineLength over every enabled component of the component map
+00af3ee0	- // Plan phase 5 (2026-11-05), CCountedPointer wave: the local CCountedPointer / count-block stand-ins replaced by the shared engine/CCountedPointer.h (Ego_r.pdb: CCountedPointer<T> Data +0x0 / Info +0x4; CCPPointerInfo RefCount +0x0 / DeleteFunc +0x4 / Data +0x8). Also: the local CCountedPointer members Object->Data, Block->Info are the header CCountedPointer's (same offsets).
+00af3ee0	+ // CParticleSystem::GetApproximateTotalSplineLength() -- the sum of the spline lengths of the enabled components
+00af3ee0	+ // Leaf: ?GetApproximateTotalSplineLength@CParticleSystem@NParticleEngine@@QAEMXZ
+00af3ee0	- // Callees: the component's virtual slot 31 (`call [eax+7Ch]`, returns float).
+00af3ee0	- // Shape: the float accumulator lives in the `push ecx` frame slot (zeroed with an immediate store), each call
+00af3ee0	- // result is added as `fadd [total] ; fstp [total]` (`total += f()`), the result is `fld [total]`. The loop is the
+00af3ee0	- // component-map walk of CParticleSystem::EnterTimelineEnd (0x00AF4070): entry pointer + component-state pointer
+00af3ee0	- // (`lea edi,[esi+8]`) in a do/while behind an entry test, m_last re-read after every call.
+00af3ee0	- struct CParticleUpdateParameters { unsigned char m_data[0x24]; };   // retail 0x24 bytes (PDB 0x2c)
+00af3ee0	+ // Name: Ego_r.pdb and FableWin.pdb.
+00af3ee0	+ // Callee: CPSCBase::GetApproximateSplineLength (virtual slot 31).
+00af3ee0	- class CPSCBase { public:                                    // particle-system component; slots by retail call offsets
+00af3ee0	-     virtual void PreparePrimitives(float time, CEnginePrimitivePrepareInfo* info, CParticleSystem* system,
+00af3ee0	-                                    CParticleUpdateParameters* params, CEnginePrimitiveHandle* handle);   // slot 13 (+0x34)
+00af3ee0	-     virtual bool GetBoundingSphereWorldSpace(C3DBoundingSphere* sphere, float time, CParticleSystem* system,
+00af3ee0	-                                              CParticleUpdateParameters* params);                        // slot 19 (+0x4c)
+00af3ee0	-     virtual bool Initialise(CIEngine* engine, CParticleSystem* system, CParticleUpdateParameters* params,
+00af3ee0	-                             CEnginePrimitiveHandle* handle);                                             // slot 28 (+0x70)
+00af3ee0	- // Tail of NParticleEngine::CComponentInstance after its vptr (PDB: vptr +0, Component +4, Enabled +0xc,
+00af3ee0	- // InstanceName +0x10). The retail loops walk a pointer to this part in step with the map iterator.
+00af3ee0	- struct SComponentState {
+00af3ee0	-     NParticleEngine::CCountedPointer<NParticleEngine::CPSCBase> Component;   // entry +0x08
+00af3ee0	-     bool          Enabled;                                                  // entry +0x10
+00af3ee0	-     unsigned long InstanceName;                                             // entry +0x14
+00af3ee0	- struct SComponentEntry {                             // pair<EPSCType, CComponentInstance>, 24 bytes
+00af3ee0	-     long            first;                           // +0x00 EPSCType
+00af3ee0	-     void*           m_instanceVtable;                // +0x04 CComponentInstance vptr
+00af3ee0	-     SComponentState second;                          // +0x08
+00af3ee0	- // CParticleSystem, retail layout (PDB names; the retail CVectorMap is 16 bytes and the STLport lists 4 bytes).
+00af3ee0	- struct CParticleSystem {
+00af3ee0	-     void*                     m_vtable;              // +0x00
+00af3ee0	-     void*                     PParentEmitter;        // +0x04
+00af3ee0	-     CIEngine*                 PEngine;               // +0x08
+00af3ee0	-     SComponentEntry*          m_componentsFirst;     // +0x0c  Components (CVectorMap: first/last/end, compare, dirty)
+00af3ee0	-     SComponentEntry*          m_componentsLast;      // +0x10
+00af3ee0	-     SComponentEntry*          m_componentsEnd;       // +0x14
+00af3ee0	-     unsigned char             m_componentsCompare;   // +0x18
+00af3ee0	-     bool                      m_componentsDirty;     // +0x19
+00af3ee0	-     void*                     Particles;             // +0x1c  (STLport list head node)
+00af3ee0	-     void*                     Decals;                // +0x20
+00af3ee0	-     CParticleUpdateParameters UpdateParameters;      // +0x24
+00af3ee0	-     long                      NoActiveParticles;     // +0x48
+00af3ee0	-     long                      NoActiveDecals;        // +0x4c
+00af3ee0	-     bool                      Initialised : 1;       // +0x50 bit 0
+00af3ee0	-     bool                      Enabled : 1;
+00af3ee0	-     bool                      Dead : 1;
+00af3ee0	-     bool                      NormalisedTimeEnabled : 1;
+00af3ee0	-     bool                      UseAllAttractors : 1;
+00af3ee0	-     bool                      Visible : 1;
+00af3ee0	-     bool                      StayWithEmitter : 1;
+00af3ee0	-     bool                      ScaleParticles : 1;    // bit 7
+00af3ee0	-     float GetApproximateTotalSplineLength();
+00af3ee0	-     float total = 0.0f;
+00af3ee0	-     SComponentEntry* it = m_componentsFirst;
+00af3ee0	-     SComponentEntry* last = m_componentsLast;
+00af3ee0	-     if (it != last) {
+00af3ee0	-         SComponentState* state = &it->second;
+00af3ee0	-         do {
+00af3ee0	-             if (state->Enabled)
+00af3ee0	-                 total += state->Component->GetApproximateSplineLength();
+00af3ee0	-             last = m_componentsLast;
+00af3ee0	-             ++it;
+00af3ee0	-             state = (SComponentState*)((char*)state + sizeof(SComponentEntry));
+00af3ee0	-         } while (it != last);
+00af3ee0	+     float length = 0.0f;
+00af3ee0	+     for (CVectorMap<EPSCType, CComponentInstance, CKeyPairCompareLess<EPSCType, CComponentInstance> >::iterator it = Components.begin();
+00af3ee0	+          it != Components.end(); ++it) {
+00af3ee0	+         CComponentInstance& instance = it->second;
+00af3ee0	+         if (instance.Enabled)
+00af3ee0	+             length += instance.Component->GetApproximateSplineLength();
+00af3ee0	-     return total;
+00af3ee0	+     return length;
+00b2ad90	- // CEngineSurfaceCompositionManager::ProcessLoading(bool, double) -- forwards the loading tick to its two graphic data banks (+0x4fc, +0x808)
+00b2ad90	- // Leaf: ProcessLoading
+00b2ad90	- // Retail: Fable.exe (TLC, VC7.1) function @ 0x00B2AD90, length 57 bytes. Manifest label "CTCHero::GiveTutorialForCategory" is
+00b2ad90	- // propagated; the name and signature are the Ego_r.pdb symbol ?ProcessLoading@CEngineSurfaceCompositionManager@@QAEX_NN@Z.
+00b2ad90	- // One caller, CEngineResourceManager::ProcessLoading @ 0x00B3B7F0 (call site 0x00B3B863), on the surface-composition manager
+00b2ad90	- // singleton @ 0x01436EAC (as in the landed CEngine::UpdateTextureMorphCache 0x00B239C0).
+00b2ad90	- // Callees: the bank ProcessLoading(bool, double) @ 0x009FC410 twice (manifest "_Cons_val<..CAnimationEntry..>" is propagated).
+00b2ad90	- // Shape: the double is re-copied for each call (`fld [esp+..] ; sub esp,8 ; fstp [esp]`, the first fld hoisted above the
+00b2ad90	- // pushes), the bool argument is kept in edi as a whole dword across both calls, `ret 0Ch`.
+00b2ad90	- // Local model: engine/CEngineSurfaceCompositionManager.h has the PDB (debug STL) layout, where the three CGraphicDataBank members
+00b2ad90	- // sit at +0x94/+0x41c/+0x7a4 (0x388 each); the retail release layout puts the two banks this body touches at +0x4fc and +0x808
+00b2ad90	- // (0x30c apart; which two of the three PDB banks they are is not established), so the header cannot be used and the banks
+00b2ad90	- // are modelled at their retail offsets.
+00b2ad90	- struct CGraphicDataBank_Calls {
+00b2ad90	-     unsigned char _body[0x30c];
+00b2ad90	-     void ProcessLoading(bool force, double time);           // 0x009FC410
+00b2ad90	+ // CEngineSurfaceCompositionManager::ProcessLoading(use_time_limit, end_time) -- the loading queues of the bank of finished surfaces and of the bank of custom textures
+00b2ad90	+ // Leaf: ?ProcessLoading@CEngineSurfaceCompositionManager@@QAEX_NN@Z
+00b2ad90	+ // Retail: Fable.exe (TLC, VC7.1) @ 0x00B2AD90, 57 bytes, `ret 0Ch`.
+00b2ad90	+ // Name: Ego_r.pdb, FableWin.pdb and Ego_d.pdb.
+00b2ad90	+ // Callee: CResourceBank::ProcessLoadingQueue 0x009FC410, the base of each bank at +0x164.
+00b2ad90	- struct CEngineSurfaceCompositionManager_Retail {
+00b2ad90	-     unsigned char _pad000[0x4fc];
+00b2ad90	-     CGraphicDataBank_Calls m_bankAt4FC;               // +0x4fc
+00b2ad90	-     CGraphicDataBank_Calls m_bankAt808;           // +0x808
+00b2ad90	-     void ProcessLoading(bool force, double time);
+00b2ad90	+ void CEngineSurfaceCompositionManager::ProcessLoading(bool use_time_limit, double end_time)
+00b2ad90	+     CompletedBankFile.ProcessLoadingQueue(use_time_limit, end_time);
+00b2ad90	+     CustomTextureBankFile.ProcessLoadingQueue(use_time_limit, end_time);
+00b2ad90	- void CEngineSurfaceCompositionManager_Retail::ProcessLoading(bool force, double time)
+00b2ad90	-     m_bankAt4FC.ProcessLoading(force, time);
+00b2ad90	-     m_bankAt808.ProcessLoading(force, time);
+CActionUseDef.h	(header) see README
+CCreatureNavigationDef.h	(header) see README
+CDisplayManager.h	(header) see README
+CEngineSurfaceCompositionManager.h	(header) see README
+CHeightMap.h	(header) see README
+CHeroSpecialMovementDef.h	(header) see README
+CMap.h	(header) see README
+CParticleEmitter.h	(header) see README
+CParticleSystem.h	(header) see README
+CResource.h	(header) see README
+CResourceBank.h	(header) see README
+CResourceList.h	(header) see README
+NPlayerGui_CDrawQuestInfo.h	(header) see README
