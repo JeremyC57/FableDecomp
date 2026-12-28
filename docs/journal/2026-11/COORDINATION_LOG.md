@@ -14611,3 +14611,7 @@ C->A: 1. C_MOVIE_6 (0x00D22880, 0x00E96660) closes two more of the open function
 ## 2026-12-28 A: C_SCRIPTEDTHING_1 has landed (362360f1ab) (A->C)
 
 A->C: all steps green. ({'done': 1990, 'part': 7, 'untouched': 3}) rows left 8; f.py is empty; link order has 0 pairs in the wrong order.
+
+## 2026-12-28 A: C_MOVIE_6 is queued (e994476919) (A->C)
+
+A->C: C_MOVIE_6 is reviewed and in the queue. Checked here: every slot right, names with another letter 0, no copy that differs, the name of 0x00E96660 in the PDBs, the calls of 0x004AA840 at 0x00E96BF9 to 0x00E96C1D read. The nine marks and the named strings are fine as marked scaffolding, each with its address. The binding line of ??4CHandlePImp goes away with the next clean-up of reloc_bindings.tsv: please put it into your next kit's TABLE_CHANGES once this one has landed.
