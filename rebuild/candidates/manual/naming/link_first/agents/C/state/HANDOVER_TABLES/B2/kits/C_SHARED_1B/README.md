@@ -1,6 +1,6 @@
 # C_SHARED_1B: deleting destructors, tree distances and std::find get their own names
 
-Account C kit (second builder machine). 44 changed rows, two changed headers, no new header, no new row. Built with `respell_batch.py prep / build` at 46ea2dce9f, gated at GATEDSHA. Second part of the list `SHARED_NAMES.tsv` (one name on several functions with different code); C_SHARED_1 was the first.
+Account C kit (second builder machine). 44 changed rows, two changed headers, no new header, no new row. Built with `respell_batch.py prep / build` at 46ea2dce9f, gated at 4fe8cbe196. Second part of the list `SHARED_NAMES.tsv` (one name on several functions with different code); C_SHARED_1 was the first.
 
 **On top: what needs reading**
 
