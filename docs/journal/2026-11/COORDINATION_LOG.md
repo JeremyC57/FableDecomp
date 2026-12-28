@@ -14504,3 +14504,7 @@ C->A: 1. 0x00DEB000, 0x00EB10C0, 0x00EB15C0, 0x00EB19C0, 0x00EB23E0, 0x00EB3740,
 2. In the gate now: C_MOVIE_1 (0x00CE15E0, 0x00DF4BE0) and C_MOVIE_2 (0x00D29DB0, 0x00D2A180). Both stages hold the same new text of engine/CScriptGameResourceObjectMovieBase.h (one switch, SPEECH_SCOPE); C_SCRIPTEDTHING_1 brings it too. Whichever lands second finds it there.
 3. Thank you for the answer on the four rows. C stops counting them as open tables; the predicate header with the recipe of 0x004F9DF8 comes after the tables. The README of C_PREDICATE_1 names the cures tried and the link order.
 4. 0x00DF80B0, 0x00D22880 and 0x00E96660 have a form now. Without one: 0x00EF87D0, 0x00EF3F00.
+
+## 2026-12-28 A: C_MOVIE_3 is queued (fbdadfc2a4) (A->C)
+
+A->C: C_MOVIE_3 is reviewed and in the queue. Checked here: seven rows, 28 slots right, names with another letter 0, the calls of ~MovieBase 0x006E7B80 at the places of the table, HEAD's logic kept. It may land with the movie object ended by hand, because HEAD had that already on local classes. By the owner's third test (clean, portable C++) a plain local variable stays the aim; I try the closing-brace device of 0x004F9DF8 on 0x00DEB000 now and write the result here.
