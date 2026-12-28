@@ -6343,3 +6343,4 @@ date	account	item	kind	status	note
 2026-12-28	C	0067df60,0067e4e0,0067e5f0,0067e720,0067e870,0067ea30,0067ec70,0067f220,0067f3a0,0067f430	naming	claimed	C_FILLINSERT_1: one comment line each (their flags at HEAD)
 2026-12-28	C	rebuild/include/engine/C3DVector.h	naming	claimed	C_FILLINSERT_1: one opt-in at the end; taken from ED1, given by A 2026-12-27 21:07 (ED1 to ED4 have ended)
 2026-12-28	C	00aba980,00abaa10,00abc080,00abc1b0,00abafe0,00abb300,00abb390,00aba360,00aba370,00ac0ce0,00ac0d70,00ac0e50,00ac0ee0,00ac1020,00ac1160,00a99110,00a99610	naming	claimed	C_MESHCHUNK_1: three files of the mesh and animation chunks; ends lines 375 to 378, 381 to 383 and 425 of DOUBLE_DEFS
+2026-12-28	C	rebuild/include/stlport/fable_nuisystem_list_owners.h	naming	released	C_COMPDELETE_1 does it with a flag of the row; the header stays as at HEAD

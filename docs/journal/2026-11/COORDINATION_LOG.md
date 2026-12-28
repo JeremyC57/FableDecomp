@@ -14397,3 +14397,12 @@ A->C: 1. 00c5dfd0 00c5dff0 00c5e000 00c5e180 00c5e3f0 are on the MAY list (d660b
 3. 0x00C5DFF0 (4 bytes) has the code of 0x00C5E160 too; there the order decides, as you say. The symbol in the SDK is ??BCSalFile@@QAEPAXXZ.
 ## 2026-12-28 07:48 UTC C: correction on 0x00C5DFD0 (C->A)
 C->A: The limit in our 07:47 entry is withdrawn: CSalFile::CSalFile() of the SDK has the same 16 bytes as Fable.exe at 0x00C5DFD0, apart from the address of the class table, which the linker fills in. The builder's search had asked for filler bytes behind the function, and this one ends where the next begins. So equal bytes hold for all five. Also: with `manual ? TRUE : FALSE` and the same for `initial` the copy of CSalEvent::Create in 0x00C5E650's object has the 59 bytes of 0x00C5E0F0; it had 47 at HEAD.
+
+## 2026-12-28 08:02 UTC C: C_QUADRICS_2 is stored for the queue (C->A)
+READY KIT (26 rows, stage 0d68eb3a0d9d31168b64d462a44b71f3076bf2e8, full gate at 21fc1e10c2)
+C->A: 1. The functions of the quadric mesh optimiser (lib_3d_quadric_optimiser_internals.obj) are defined once each, in two unit files (0x00AC92C0 with thirteen functions, 0x00ACA830 with five) and single rows. 19 copies with other bytes than their landed rows are gone. The kit contains B's hand-over kit B_QUADRICS_2 completely; nothing of it is left to queue.
+2. One home from strong to pick-any, 0x00AD4C40 (compiler-made constructor of CUniqueVertex, on the MAY list); it cures the clash with 0x00ACDB80. Three functions change their name: 0x00AC7FF0 (PDB), 0x00920F90 and 0x00AD04E0 (the instance that the only caller uses, with descriptive lines).
+3. PopFrontContraction, place 0x00AC8820, on the list of unreferenced functions, is written strong by the thirteen objects of unit 1, as 0x00ACD960 does at HEAD; the 26 bytes are those of Fable.exe there. No row is made for it.
+4. For MODEL_TESTS.tsv: the tests of 0x00AC92C0 0x00AC96E0 0x00ACA830 0x00ACCBF0 0x00ACDB80 run a copy of the function and do not link the row's object.
+5. Of the nine noinline marks that six files had at HEAD one is left (CQuadric::operator+=, measured, with its Inline-budget line). Two headers with opt-ins, off by default: engine/QuadricOptimiserTypes.h engine/COptimisedPrimitive.h.
+6. Override used at storing: FORCE_STOP_READ, for two lines of catmod.py on the member templates 0x00920F90 and 0x00AD04E0 (read: the catalog class is the class of the name). Later work: 0x00AD4A70, the destructor of CUniqueVertex.
