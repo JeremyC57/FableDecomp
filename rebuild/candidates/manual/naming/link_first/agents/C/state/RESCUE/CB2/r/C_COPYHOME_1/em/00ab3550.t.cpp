@@ -11,7 +11,6 @@
 #pragma comment(linker, "/alternatename:?_M_insert_overflow@?$vector@VCCharString@@V?$allocator@VCCharString@@@std@@@std@@IAEXPAVCCharString@@ABV3@ABU__false_type@2@I_N@Z=_Unexpected")
 #pragma comment(linker, "/alternatename:??0CCharString@@QAE@PBDJ@Z=_Unexpected")
 #pragma comment(linker, "/alternatename:??0CBaseClassNonCopyable@@IAE@XZ=_Unexpected")
-#pragma comment(linker, "/alternatename:??_GC3DAnimationBuilder@@UAEPAXI@Z=_Unexpected")
 
 extern "C" void Unexpected() { std::printf("FAIL unexpected call\n"); std::exit(2); }
 struct Builder { void* Table; void** First; void** Last; void** End; void* Guard; };

@@ -13,6 +13,7 @@
 //   the target is a named local, read before the creature's position. The mode's time is CBalverineBattleDef::TimeInTrees, 5 seconds
 //   when the creature has no such def.
 // The unused copy of GetSubDef in this object has the bytes of 0x008CD0D0.
+#define FABLE_RETAIL_CDEFPOINTER_CDEFCLASSBASE_RELEASE_SIZE_BODY
 #define FABLE_RETAIL_CTCCREATUREMODEMANAGER_ADDMODEPOINTER
 #define FABLE_RETAIL_CTHING_GETTC_EXPANDED
 #define FABLE_RETAIL_CCHARSTRING

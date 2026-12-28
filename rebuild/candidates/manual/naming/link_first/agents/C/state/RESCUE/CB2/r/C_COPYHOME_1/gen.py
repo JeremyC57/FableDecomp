@@ -2,7 +2,7 @@
 import re,subprocess,sys,os
 N='/tmp/claude-0/s/912842151751/scratchpad/lanes/CB2/r/C_COPYHOME_1/'
 for a in sys.argv[1:] or [f[:-4] for f in sorted(os.listdir(N+'b'))]:
-    t=open(N+'b/%s.cpp'%a).read(); o=subprocess.run(['python3','/tmp/claude-0/s/912842151751/scratchpad/lanes/CB2/r/C_PGUI_1/unres.py',N+'e/%s.obj'%a],capture_output=True,text=True,check=True).stdout.split('held:')[0].split('\n')[1:]
+    t=open(N+'b/%s.cpp'%a).read(); o=subprocess.run(['python3','/tmp/claude-0/s/912842151751/scratchpad/lanes/CB2/r/C_PGUI_1/unres.py',N+'e/%s.obj'%{'00ab3550':'00ab1660','00414ef0':'00ab1660'}.get(a,a)],capture_output=True,text=True,check=True).stdout.split('held:')[0].split('\n')[1:]
     O=[x.strip() for x in o if x.startswith('   ')]; L=[]; done=set()
     for s,n in re.findall(r'(?m)^//@T (\S+) (\S+)$',t): L.append((n,s)); done.add(s)
     st=re.findall(r'(?m)^//@S (\S+) (\S+)$',t); m=re.search(r'(?m)^//@SUBDEF (\S+)$',t)
@@ -12,7 +12,7 @@ for a in sys.argv[1:] or [f[:-4] for f in sorted(os.listdir(N+'b'))]:
     keep=set((re.search(r'(?m)^//@K (.*)$',t) or [0,''])[1].split())|{'__fltused','_free','_atexit','_memmove','_abort','_puts','??3@YAXPAX@Z','??2@YAPAXI@Z'}
     tr=[s for s in O if s not in done and s not in keep]
     L+=[(s,'_Unexpected') for s in tr]
-    slot0=[s for s in done if s.startswith('??_G')]; L+=[(s,'_Unexpected') for s in slot0 if (s,'_Unexpected') not in L]
+    slot0=[s for s in done if s.startswith('??_G')]; L+=[(s,'_Unexpected') for s in slot0 if (s,'_Unexpected') not in L and s not in [x for n,x in L if n.startswith('@')]]
     t=re.sub(r'(?m)^//@(?:[TSK]|SUBDEF) .*\n','',t)
     if m: t=t.replace('//@INCLUDE subdef\n','#define SUB_DEF_NAME "%s"\n'%m[1]+open(N+'subdef.inc').read())
     i=re.search(r'(?m)^(?!//)',t).start()

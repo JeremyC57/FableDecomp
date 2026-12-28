@@ -510,3 +510,11 @@ Each kit is read by the coordinator before its gate (method in REFERENCE.md sect
 - 28 Dec 02:00: C_COPYHOME_1: six CALLTGT_OK lines read and allowed (word for word). Tool calltgt.py NOT to be changed (refused step). Naming debt: 008059f0 008065c0 00807b70 0080a850 (unnamed-namespace classes), 00414ef0 = ~CArray<CCharString> (stand-in CCombatWheel_ResetRings).
 - 28 Dec 02:00: C_ALIVESLOT_1 = 9 rows: 00da6d50 00da7830 00ef87d0 006af290 0091cdc0 009226b0 0092c5a0 009683a0 00414ef0 (008d46d0 released).
 - 28 Dec 02:03: **C_MISSROWS_1 LANDED 5a51d95fdc**, lcheck 0 differ, claims done, census full at ae4a8c84de. 58,978 rows. Watcher b1d27bya8 (661), next 662.
+- 28 Dec 02:04: build folders of C_MISSROWS_1 deleted (28 stage files equal at 5a51d95fdc); kit folder kept (376K).
+- 28 Dec 02:06: 00414ef0 -> C_COPYHOME_1 (10 rows), C_ALIVESLOT_1 8 rows.
+- 28 Dec 02:20: C_COPYHOME_1 unused.ok line for 00414ef0 v 00ce7670 allowed (5 byte jmp, only .debug$F refers, home first in link order); emu_valid + DIFFCOPY line asked.
+- 28 Dec 02:27: 00969760 00922600 -> C_ALIVESLOT_1 (10 rows).
+- 28 Dec 02:29: **C_HOMENAME_1 ACCEPTED again a09787082b (34)**, gate runs at B2; store with FORCE_NEWDIFF_READ=1.
+- 28 Dec 02:36: **C_HOMENAME_1 STORED c3dfa2ab0e**, logged.
+- 28 Dec 02:37: C_CARDVEC_1: way A: 004dbaaf out (33 rows) -> C_TALKLEAF_1; built once more.
+- 28 Dec 02:39: C_MASTEROBJ_1: way D (novtable switch only in 00c62e60; header text to me before the build); question to A on vtbetter rule in the log.

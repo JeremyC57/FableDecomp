@@ -1,0 +1,24 @@
+diff --git a/rebuild/include/engine/CMessageEventFilters.h b/rebuild/include/engine/CMessageEventFilters.h
+index de4b3bf..f96d5ad 100644
+--- a/rebuild/include/engine/CMessageEventFilters.h
++++ b/rebuild/include/engine/CMessageEventFilters.h
+@@ -90,10 +90,15 @@ public:
+  // ??0CMessageEventFilter_IsOriginatedByThing@@QAE@ABVCThing@@@Z 0x006AF2B0 without emitting a pick-any copy of it.
+  CMessageEventFilter_IsOriginatedByThing(const CThing& thing);                                       // 0x006AF2B0
+ #elif defined(FABLE_RETAIL_CMESSAGEEVENTFILTERS_ORIGINATED_CTOR_INLINE)
+- // Opt-in (row 0x009415B0 CAIStateGroup_KidPlayHopscotch::Cleanup): the same constructor (Ego_r.pdb 0x006C99A0
+- // ??0CMessageEventFilter_IsOriginatedByThing@@QAE@ABVCThing@@@Z) without the noinline marker, for a TU whose retail bytes expand it in
+- // place (0x0094163A `mov ecx,[eax+18h]` .. 0x00941650). Same body, no layout change.
+- CMessageEventFilter_IsOriginatedByThing(const CThing& thing):UID(thing.GetUniqueID()){}
++ // Opt-in (row 0x009415B0 CAIStateGroup_KidPlayHopscotch::Cleanup): both constructors of the class. FableWin.pdb has the one that takes the id itself,
++ // ??0CMessageEventFilter_IsOriginatedByThing@@QAE@_K@Z, in the header (message_event_filters.hpp line 75) and in the object of that function, which
++ // expands it in retail (0x0094163A `mov ecx,[eax+18h]` .. 0x00941650); the other one stands in message_event_filters.cpp (line 74), so it is a call.
++ CMessageEventFilter_IsOriginatedByThing(const CThing& thing);                                       // 0x006AF2B0
++#ifdef _MSC_VER
++ CMessageEventFilter_IsOriginatedByThing(unsigned __int64 uid):UID(uid){}
++#else
++ CMessageEventFilter_IsOriginatedByThing(unsigned long long uid):UID(uid){}
++#endif
+ #else
+ #ifdef _MSC_VER
+  __declspec(noinline)

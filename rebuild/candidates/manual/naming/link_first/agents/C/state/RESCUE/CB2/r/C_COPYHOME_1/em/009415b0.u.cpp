@@ -7,7 +7,7 @@
 //   CMessageEventManager::FindMostRecentMessage<CFilter_Bind2<IsOfType, IsOriginatedByThing> > 0x0090DEE0 (the spelling of FableWin.pdb),
 //   CMessageEventManager::RemoveMessage 0x00493B5B.
 // Shape: IS_THING_ALIVE on the pointer at an odd address (the bool at +0x14 stands before it); the component is used without a test; the
-//   constructor of CMessageEventFilter_IsOriginatedByThing is expanded here (two dword copies).
+//   constructor of CMessageEventFilter_IsOriginatedByThing that takes the id is inline in the header and expanded here (two dword copies).
 #define FABLE_RETAIL_CTHING_ORIGINAL_VTABLE
 #define FABLE_RETAIL_BASE_OBJECT
 #define FABLE_RETAIL_CCLASS
@@ -68,7 +68,7 @@ void CAIStateGroup_KidPlayHopscotch::Cleanup()
         if (!ptc_action_points->IsActionPointFree())
             ptc_action_points->SetActionPointAsFree(HopscotchStartIndex);
         const CMessageEvent* message = GetWorld().GetMessageEventManager().FindMostRecentMessage(
-            GFFilter_Bind2(CMessageEventFilter_IsOfType(MESSAGE_EVENT_HOPSCOTCH_PLAYING), CMessageEventFilter_IsOriginatedByThing(GetCreature())));
+            GFFilter_Bind2(CMessageEventFilter_IsOfType(MESSAGE_EVENT_HOPSCOTCH_PLAYING), CMessageEventFilter_IsOriginatedByThing(GetCreature().GetUniqueID())));
         if (!message)
             GetWorld().GetMessageEventManager().RemoveMessage(message);
     }
