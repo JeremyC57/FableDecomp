@@ -270002,6 +270002,7 @@ $catalog = @(
         Module = 'NScript::CQ_EndGameScript::CMK_GHC_HERO3'
         Source = '00/d2/NScriptCQEndGameScriptCMKGHCHERO3_Main_00d29db0.cpp'
         TestSource = '00/d2/NScriptCQEndGameScriptCMKGHCHERO3_Main_00d29db0_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /Og- /d2vol8'
         PassPattern = '00d29db0_TEST PASS'
     }
     [pscustomobject]@{
@@ -275614,6 +275615,7 @@ $catalog = @(
         Module = 'NScript::CQ_EndGameScript::CMazeJournal'
         Source = '00/d2/NScriptCQEndGameScriptCMazeJournal_Main_00d2a180.cpp'
         TestSource = '00/d2/NScriptCQEndGameScriptCMazeJournal_Main_00d2a180_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /Og- /d2vol8'
         PassPattern = '00d2a180_TEST PASS'
     }
     [pscustomobject]@{

@@ -1,0 +1,10 @@
+addr       parity           behav  name
+00d29db0   RELOCATION_MATCH PASS   Main
+
+WINS: 1
+  00d29db0 RELOCATION_MATCH NScript::CQ_EndGameScript::CMK_GHC_HERO3::?Main@CMK_GHC_HERO3@CQ_EndGameScript@NScript@@EAEXXZ
+addr       parity           behav  name
+00d2a180   RELOCATION_MATCH PASS   Main
+
+WINS: 1
+  00d2a180 RELOCATION_MATCH NScript::CQ_EndGameScript::CMazeJournal::?Main@CMazeJournal@CQ_EndGameScript@NScript@@EAEXXZ
