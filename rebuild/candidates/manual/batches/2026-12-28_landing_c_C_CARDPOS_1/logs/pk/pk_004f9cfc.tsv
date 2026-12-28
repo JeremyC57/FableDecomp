@@ -1,0 +1,16 @@
+# leaf ??1CCardPositionsDef@@UAE@XZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	33	-	n	n	??4CCardPositionsDef@@QAEAAV0@ABV0@@Z
+NOADDR	NOADDR	-	-	pickany	1	-	n	n	??1?$allocator@VC2DVector@@@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	20	-	n	n	?deallocate@?$allocator@VC2DVector@@@std@@QAEXPAVC2DVector@@I@Z
+NOADDR	NOADDR	-	-	pickany	38	-	n	n	??$__uninitialized_copy@PAVCCardPositionsDef@@PAV1@@std@@YAPAVCCardPositionsDef@@PAV1@00ABU__false_type@0@@Z
+NOADDR	NOADDR	-	-	pickany	50	-	n	n	??$fill@PAVCCardPositionsDef@@V1@@std@@YAXPAVCCardPositionsDef@@0ABV1@@Z
+NOADDR	NOADDR	-	-	pickany	1	-	n	n	??$_Destroy@VC2DVector@@@std@@YAXPAVC2DVector@@@Z
+NOADDR	NOADDR	-	-	pickany	1	-	n	n	??1?$_STLP_alloc_proxy@PAVC2DVector@@V1@V?$allocator@VC2DVector@@@std@@@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	1	-	n	n	??$__destroy_aux@PAVC2DVector@@@std@@YAXPAVC2DVector@@0ABU__false_type@0@@Z
+NOADDR	NOADDR	-	-	pickany	14	-	n	n	??1?$_Vector_base@VC2DVector@@V?$allocator@VC2DVector@@@std@@@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	1	-	n	n	??$__destroy@PAVC2DVector@@V1@@std@@YAXPAVC2DVector@@00@Z
+NOADDR	NOADDR	-	-	pickany	1	-	n	n	??$_Destroy@PAVC2DVector@@@std@@YAXPAVC2DVector@@0@Z
+EQ	EQ	00440d60	a2,b,c	pickany	14	14	n	n	??1?$vector@VC2DVector@@V?$allocator@VC2DVector@@@std@@@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	39	-	n	n	??0CCardPositionsDef@@QAE@ABV0@@Z
+EQ	EQ	004f9df8	b,c	pickany	362	362	n	n	?_M_fill_insert@?$vector@VCCardPositionsDef@@V?$allocator@VCCardPositionsDef@@@std@@@std@@QAEXPAVCCardPositionsDef@@IABV3@@Z
+EQ	EQ	004ebe96	b,c	pickany	38	38	n	n	??_GCCardPositionsDef@@UAEPAXI@Z

@@ -1,0 +1,12 @@
+004f9cfc,004f9df8	??$__uninitialized_copy@PAVCCardPositionsDef@@PAV1@@std@@YAPAVCCardPositionsDef@@PAV1@00ABU__false_type@0@@Z	listed: unbooked, unreached
+004f9cfc,004f9df8	??$fill@PAVCCardPositionsDef@@V1@@std@@YAXPAVCCardPositionsDef@@0ABV1@@Z	listed: unbooked, unreached
+004f9cfc,004f9df8	??0CCardPositionsDef@@QAE@ABV0@@Z	listed: unbooked, unreached
+004f9cfc,004f9df8	??4CCardPositionsDef@@QAEAAV0@ABV0@@Z	listed: unbooked, unreached
+004f9df8	??$_Destroy@PAVC2DVector@@@std@@YAXPAVC2DVector@@0@Z	listed: unbooked, unreached
+004f9df8	??$_Destroy@VC2DVector@@@std@@YAXPAVC2DVector@@@Z	listed: unbooked, unreached
+004f9df8	??$__destroy@PAVC2DVector@@V1@@std@@YAXPAVC2DVector@@00@Z	listed: unbooked, unreached
+004f9df8	??$__destroy_aux@PAVC2DVector@@@std@@YAXPAVC2DVector@@0ABU__false_type@0@@Z	listed: unbooked, unreached
+004f9df8	??1?$_STLP_alloc_proxy@PAVC2DVector@@V1@V?$allocator@VC2DVector@@@std@@@std@@QAE@XZ	listed: unbooked, unreached
+004f9df8	??1?$_Vector_base@VC2DVector@@V?$allocator@VC2DVector@@@std@@@std@@QAE@XZ	listed: unbooked, unreached
+004f9df8	??1?$allocator@VC2DVector@@@std@@QAE@XZ	listed: unbooked, unreached
+004f9df8	?deallocate@?$allocator@VC2DVector@@@std@@QAEXPAVC2DVector@@I@Z	listed: unbooked, unreached

@@ -1,0 +1,2 @@
+SELECTION_CHANGE 004f9cfc NODUPLICATES -> ANY stated in HOME_CHANGE.tsv ??1CCardPositionsDef@@UAE@XZ
+SELECTION_CHANGE summary: 2 rows measured, 1 unchanged, 1 changed, 0 not measured

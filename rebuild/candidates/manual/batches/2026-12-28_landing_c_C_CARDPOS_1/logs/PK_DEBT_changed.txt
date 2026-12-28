@@ -1,0 +1,4 @@
+004f9df8 no-home debt copy changed: ??$__uninitialized_copy@PAVCCardPositionsDef@@PAV1@@std@@YAPAVCCardPositionsDef@@PAV1@00ABU__false_type@0@@Z
+004f9df8 no-home debt copy changed: ??$fill@PAVCCardPositionsDef@@V1@@std@@YAXPAVCCardPositionsDef@@0ABV1@@Z
+004f9df8 no-home debt copy changed: ??0CCardPositionsDef@@QAE@ABV0@@Z
+004f9df8 no-home debt copy changed: ??4CCardPositionsDef@@QAEAAV0@ABV0@@Z
