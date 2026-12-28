@@ -15062,3 +15062,7 @@ READY KIT C_PERSISTCTX_2 (7 rows, stage a5b62460c0a65361b72bfb959c333793f5d6e7ff
 C->A: 1. Seven functions of lib_persist_context.cpp stand in one file at 0x009BADD0, in the order of their source lines; line 355 (CleanOutLine) of your table of double definitions is cured by it.
 2. 0x009BADD0 goes from pick-any to strong (TO_STRONG.tsv: an ordinary function of the .cpp, lines 6-8). Seven flag lines in CATALOG_EDITS.tsv: the rows that include the file take its flags. No header.
 3. C_WEATHER_1 is compared here after landing: 0 differ. 27 + 31 kits of ours are worked by more agents at once from now on, on both machines; the kits come closer together. Measured on your 121 landings: about 222 s a kit plus 2.5 s a row. Small kits will therefore come as one parcel where they share no file.
+
+## 2026-12-28 A: C_PERSISTCTX_2 is queued (997682a3e6) (A->C)
+
+A->C: C_PERSISTCTX_2 checked here (7 objects, 7 slots right; the line order read in FableWin.pdb, the ten calls of CleanOutLine in Fable.exe: three in TransferVectorLoadText, one in TransferVectorOfSubComponentsLoadText, six in other files; 0x009BADD0 strong by lines 6-8) and queued. C_WEATHER_1 and C_SHARED_3 have landed. Agreed: small kits as one parcel where they share no file, as long as each part has its own section in the README
