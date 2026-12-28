@@ -1101,7 +1101,6 @@ bool CScriptGameResourceObjectScriptedThingBase::IsPerformingScriptTask() const 
 CScriptGameResourceObjectMovieBase::CScriptGameResourceObjectMovieBase(){observe(MovieCtor);CHECK(!is_movie);is_movie=true;}
 CScriptGameResourceObjectMovieBase::~CScriptGameResourceObjectMovieBase(){observe(MovieDtor);CHECK(is_movie&&!paused);is_movie=false;}
 NScript::CPersonalScript_EmptyScript::CPersonalScript_EmptyScript(CScriptDataBase* data,CGameScriptInterfaceBase& game):CLevelScriptBase<CEmptyData>(data,game),ReachedGoalInStealthMission(false){}
-CScriptBase* NScript::CPersonalScript_EmptyScript::CCinemaMan::GetParentScript() const{return &ParentClass;}
 int main(){
     for(int i=0;i<7;++i)handles[i].SetImplementation(CCountedPointer<CScriptThing>(new CinemaThing(i)));
     hero=&handles[6];CinemaGame game;NScript::CEmptyData data;NScript::CPersonalScript_EmptyScript parent(&data,game);

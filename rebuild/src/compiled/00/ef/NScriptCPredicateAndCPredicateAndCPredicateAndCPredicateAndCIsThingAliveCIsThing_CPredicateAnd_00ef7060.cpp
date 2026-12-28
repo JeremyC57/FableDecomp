@@ -1,57 +1,13 @@
 // NScript::CPredicate_And<CPredicate_And<CPredicate_And<CPredicate_And<CIsThingAlive,CIsThingAlive>,CIsThingAlive>,CIsThingAlive>,CIsThingAlive>::CPredicate_And(const CPredicate_And&)
-// -- copy constructor of the five-term script predicate: own vtable, the nested four-term
-// predicate copied inline (its vtable, the three-term predicate copied OUT OF LINE @ 0x00EF6F40,
-// its fourth CIsThingAlive term inline), then the fifth CIsThingAlive term inline
+// -- implicit copy constructor of the five-term script predicate: own vtable, the nested four-term
+// predicate copied inline (its vtable, the three-term predicate by a call @ 0x00EF6F40, its fourth term), then the fifth term
+// Leaf: ??0?$CPredicate_And@V?$CPredicate_And@V?$CPredicate_And@V?$CPredicate_And@VCIsThingAlive@NScript@@V12@@NScript@@VCIsThingAlive@2@@NScript@@VCIsThingAlive@2@@NScript@@VCIsThingAlive@2@@NScript@@QAE@ABV01@@Z
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x00EF7060, length 78 bytes (+ int3 padding).
-// Callees: CPredicate_And<CPredicate_And<CIsThingAlive,CIsThingAlive>,CIsThingAlive>::CPredicate_And(const&)
-// @ 0x00EF6F40, CScriptThing::CScriptThing(const CScriptThing&) @ 0x004ABE90 (x2).
-// Vtables (script module, no RTTI): 0x012F678C = this instantiation, 0x012F6780 = the nested
-// four-term predicate (its copy @ 0x00EF6FE0 is inlined here), 0x012C32F0 = CIsThingAlive.
-// The class names come from the manifest's operator&& label @ 0x00C1C810; the manifest label
-// "CConsoleCommandParameters::CConsoleCommandParameters" for this body is propagated and rejected.
+// Callees: the three-term copy constructor @ 0x00EF6F40, CScriptThing::CScriptThing(const CScriptThing&) @ 0x004ABE90 (x2).
+// Vtables (script module, no RTTI): 0x012F678C = this instantiation, 0x012F6780 = the nested four-term predicate (its copy
+// @ 0x00EF6FE0 is expanded here), 0x012C32F0 = CIsThingAlive.
+// Names: FableWin.pdb and Ego_d.pdb have this constructor and its vtable by these names.
 // Layout: vptr, nested predicate +0x04 (0x4c bytes), CIsThingAlive +0x50 (0x60 bytes).
-// Only the three-term copy is past the inliner's budget: it is declared out of line (an explicit
-// specialisation) while the four-term level stays the in-class inline; this level is defined out
-// of line so the TU emits it.
-// engine/CScriptThing.h (PDB): { vptr, PImp_Data, PImp_Info }, 12 bytes; modelled here as an opaque
-// 12-byte body because only its out-of-line copy constructor is used.
-class CCPPointerInfo;
-#include "engine/CCountedPointer.h"
-// CScriptThing: the retail model from engine/CScriptThing.h (: CBaseClass, vtable 0x01238C8C, 79 slots, 0xc).
-#define FABLE_RETAIL_NSCRIPT
-#include "engine/CScriptThing.h"
-
-// NScript predicates: the retail models from the shared headers (CPredicateBase: operator() / Clone / ~ slots 0-2; CIsThingAlive: CScriptThing Thing +0x04, 0x10).
-#include "engine/CIsThingAlive.h"
-namespace NScript {
-
-
-template<class TLeft, class TRight>
-class CPredicate_And { public:
-    virtual void v00();
-    TLeft  m_left;                             // +0x04
-    TRight m_right;                            // after the left term
-    CPredicate_And(const CPredicate_And& other) : m_left(other.m_left), m_right(other.m_right) { }
-};
-
-typedef CPredicate_And<CIsThingAlive, CIsThingAlive> CPredicate_And2;
-typedef CPredicate_And<CPredicate_And2, CIsThingAlive> CPredicate_And3;
-typedef CPredicate_And<CPredicate_And3, CIsThingAlive> CPredicate_And4;
-
-template<>
-CPredicate_And<CPredicate_And2, CIsThingAlive>::CPredicate_And(const CPredicate_And<CPredicate_And2, CIsThingAlive>& other);   // 0x00EF6F40
-
-template<>
-CPredicate_And<CPredicate_And4, CIsThingAlive>::CPredicate_And(const CPredicate_And<CPredicate_And4, CIsThingAlive>& other)
-    : m_left(other.m_left), m_right(other.m_right)
-{
-}
-
-// The explicit specialisation above is only emitted when something references it: this factory
-// (a plain `new` copy; the out-of-line constructor is not inlined into it) provides the reference.
-CPredicate_And<CPredicate_And4, CIsThingAlive>* CopyPredicate(const CPredicate_And<CPredicate_And4, CIsThingAlive>& other)
-{
-    return new CPredicate_And<CPredicate_And4, CIsThingAlive>(other);
-}
-
-}
+// Caller here: its constructor of six terms 0x00EF7020, which CCinemaMan::Main calls.
+// TU: thin row of 0x00EF5FF0 CCinemaMan::Main (register_scripts.obj, jonathan_test_scripts.hpp); included below with no code of its own.
+#include "../src/compiled/00/ef/NScriptCPersonalScriptEmptyScriptCCinemaMan_Main_00ef5ff0.cpp"

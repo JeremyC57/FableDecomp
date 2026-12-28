@@ -413,6 +413,62 @@ private:
     virtual void Init();
     virtual void Main();
 };
+class CPersonalScript_EmptyScript::CBanditWalker : public CEntityScriptBase {
+public:
+    typedef CPersonalScript_EmptyScript TParentClass;
+protected:
+    CPersonalScript_EmptyScript& ParentClass;
+    CEmptyData* PMasterData;
+public:
+#ifdef FABLE_RETAIL_BANDITWALKER_FACTORY_PASS31
+    CBanditWalker(CPersonalScript_EmptyScript& parent,CScriptDataBase* data,const CScriptThing& thing)
+        : CEntityScriptBase(parent.Game,thing),ParentClass(parent),PMasterData(static_cast<CEmptyData*>(data)) {}
+    // Inferred: the donor's marked-inline script factory and retail's 145-byte allocation path agree.
+    static CCountedPointer<CEntityScriptBase> FABLE_FASTCALL Alloc(CPersonalScript_EmptyScript& parent,
+            CScriptDataBase* data, const CScriptThing& thing)
+    {
+        return CCountedPointer<CEntityScriptBase>(new CBanditWalker(parent, data, thing));
+    }
+    virtual CScriptBase* GetParentScript() const { return &ParentClass; }
+#else
+    CBanditWalker(CPersonalScript_EmptyScript&,CScriptDataBase*,const CScriptThing&);
+    static CCountedPointer<CEntityScriptBase> FABLE_FASTCALL Alloc(CPersonalScript_EmptyScript&,CScriptDataBase*,const CScriptThing&);
+    virtual CScriptBase* GetParentScript() const;
+#endif
+    CEmptyData* GetMasterData();
+private:
+    virtual void Init();
+#ifdef FABLE_RETAIL_BANDITWALKER_MAIN_PASS31
+    virtual void Main()
+{
+    TRetVoid _Fail_Val;
+    CScriptThing marker1 = Game.GetThingWithScriptName("BanditRoute1");
+    CScriptThing marker2 = Game.GetThingWithScriptName("BanditRoute2");
+    SetPredicate(CIsThingAlive(Me) && CIsThingAlive(marker1) && CIsThingAlive(marker2));
+    Game.NewScriptFrame();
+    if (IsActiveThreadTerminating())
+        return _Fail_Val.Return();
+    CScriptGameResourceObjectScriptedThingBase seh_me;
+    if (seh_me.IsValid())
+        seh_me.Release();
+    while (!Game.StartScriptingEntity(Me, seh_me, SCRIPT_AI_PRIORITY_HIGHEST)) {
+        Game.NewScriptFrame();
+        if (IsActiveThreadTerminating())
+            return _Fail_Val.Return();
+    }
+    if (IsActiveThreadTerminating())
+        return _Fail_Val.Return();
+    seh_me.MoveToThing(marker1, 0.0f, ENTITY_MOVE_RUN, true, true, false, true);
+    while (!IsActiveThreadTerminating()) {
+        seh_me.FollowPreCalculatedRoute(marker1, ENTITY_MOVE_RUN, true, true);
+        seh_me.FollowPreCalculatedRoute(marker2, ENTITY_MOVE_RUN, true, true);
+        Game.NewScriptFrame();
+    }
+}
+#else
+    virtual void Main();
+#endif
+};
 class CPersonalScript_EmptyScript::CCinemaMan : public CEntityScriptBase {
 public:
     typedef CPersonalScript_EmptyScript TParentClass;
@@ -428,11 +484,12 @@ public:
         CPersonalScript_EmptyScript& parent, CScriptDataBase* data, const CScriptThing& thing) {
         return CCountedPointer<CEntityScriptBase>(new CCinemaMan(parent, data, thing));
     }
+    virtual CScriptBase* GetParentScript() const { return &ParentClass; }
 #else
     CCinemaMan(CPersonalScript_EmptyScript&,CScriptDataBase*,const CScriptThing&);
     static CCountedPointer<CEntityScriptBase> FABLE_FASTCALL Alloc(CPersonalScript_EmptyScript&,CScriptDataBase*,const CScriptThing&);
-#endif
     virtual CScriptBase* GetParentScript() const;
+#endif
     CEmptyData* GetMasterData();
 private:
     virtual void Init();
@@ -586,61 +643,6 @@ public:
 private:
     virtual void Init();
     virtual void Main();
-};
-class CPersonalScript_EmptyScript::CBanditWalker : public CEntityScriptBase {
-public:
-    typedef CPersonalScript_EmptyScript TParentClass;
-protected:
-    CPersonalScript_EmptyScript& ParentClass;
-    CEmptyData* PMasterData;
-public:
-#ifdef FABLE_RETAIL_BANDITWALKER_FACTORY_PASS31
-    CBanditWalker(CPersonalScript_EmptyScript& parent,CScriptDataBase* data,const CScriptThing& thing)
-        : CEntityScriptBase(parent.Game,thing),ParentClass(parent),PMasterData(static_cast<CEmptyData*>(data)) {}
-    // Inferred: the donor's marked-inline script factory and retail's 145-byte allocation path agree.
-    static CCountedPointer<CEntityScriptBase> FABLE_FASTCALL Alloc(CPersonalScript_EmptyScript& parent,
-            CScriptDataBase* data, const CScriptThing& thing)
-    {
-        return CCountedPointer<CEntityScriptBase>(new CBanditWalker(parent, data, thing));
-    }
-#else
-    CBanditWalker(CPersonalScript_EmptyScript&,CScriptDataBase*,const CScriptThing&);
-    static CCountedPointer<CEntityScriptBase> FABLE_FASTCALL Alloc(CPersonalScript_EmptyScript&,CScriptDataBase*,const CScriptThing&);
-#endif
-    virtual CScriptBase* GetParentScript() const;
-    CEmptyData* GetMasterData();
-private:
-    virtual void Init();
-#ifdef FABLE_RETAIL_BANDITWALKER_MAIN_PASS31
-    virtual void Main()
-{
-    TRetVoid _Fail_Val;
-    CScriptThing marker1 = Game.GetThingWithScriptName("BanditRoute1");
-    CScriptThing marker2 = Game.GetThingWithScriptName("BanditRoute2");
-    SetPredicate(CIsThingAlive(Me) && CIsThingAlive(marker1) && CIsThingAlive(marker2));
-    Game.NewScriptFrame();
-    if (IsActiveThreadTerminating())
-        return _Fail_Val.Return();
-    CScriptGameResourceObjectScriptedThingBase seh_me;
-    if (seh_me.IsValid())
-        seh_me.Release();
-    while (!Game.StartScriptingEntity(Me, seh_me, SCRIPT_AI_PRIORITY_HIGHEST)) {
-        Game.NewScriptFrame();
-        if (IsActiveThreadTerminating())
-            return _Fail_Val.Return();
-    }
-    if (IsActiveThreadTerminating())
-        return _Fail_Val.Return();
-    seh_me.MoveToThing(marker1, 0.0f, ENTITY_MOVE_RUN, true, true, false, true);
-    while (!IsActiveThreadTerminating()) {
-        seh_me.FollowPreCalculatedRoute(marker1, ENTITY_MOVE_RUN, true, true);
-        seh_me.FollowPreCalculatedRoute(marker2, ENTITY_MOVE_RUN, true, true);
-        Game.NewScriptFrame();
-    }
-}
-#else
-    virtual void Main();
-#endif
 };
 class CPersonalScript_EmptyScript::CLookAtMe1 : public CEntityScriptBase {
 public:

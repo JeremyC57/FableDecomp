@@ -1,0 +1,8 @@
+??_GCBanditWalker@CPersonalScript_EmptyScript@NScript@@UAEPAXI@Z
+??_GCCinemaMan@CPersonalScript_EmptyScript@NScript@@UAEPAXI@Z
+?Alloc@CBanditWalker@CPersonalScript_EmptyScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z
+?Alloc@CCinemaMan@CPersonalScript_EmptyScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z
+?GetParentScript@CBanditWalker@CPersonalScript_EmptyScript@NScript@@UBEPAVCScriptBase@@XZ
+?GetParentScript@CCinemaMan@CPersonalScript_EmptyScript@NScript@@UBEPAVCScriptBase@@XZ
+?Main@CMeanBandit@CPersonalScript_EmptyScript@NScript@@EAEXXZ
+?Main@CPersonalScript_EmptyScript@NScript@@UAEXXZ
