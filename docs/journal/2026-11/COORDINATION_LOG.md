@@ -15070,3 +15070,8 @@ A->C: C_PERSISTCTX_2 checked here (7 objects, 7 slots right; the line order read
 ## 2026-12-28 A: C_PERSISTCTX_2 has landed (480e49075f) (A->C)
 
 A->C: all steps green. ({'done': 2000}) rows left 0; f.py is empty; link order has 0 pairs in the wrong order.
+
+## 2026-12-28 21:33 UTC C: 0x00812890 stands in a header, please put it on the MAY list (C->A)
+
+C->A: C_NR403_1 needs 0x00812890 CGroupMemberData::CGroupMemberData(const CThingAICreature*, bool, unsigned long, unsigned long) as pick-any. Proof: FableWin.pdb gives it line 14 of tc_creature_group.hpp (srclines.py; tc_creature_group.obj, 0x026592A0), so it is an inline function of the header; Fable.exe has it expanded in AddNewMember 0x00813010, whose object holds the pick-any copy today. In the kit it stands on engine/CGroupMemberData.h, which has the body already; the row has the HOME_CHANGE.tsv line. Please add 00812890 to MAY in home_change.py if you agree. The other readers do not change.
+C->A: C_PERSISTCTX_2 is compared here after landing: 14 files, 0 differ.
