@@ -1,0 +1,25 @@
+export const meta = {
+  name: 'kit-swarm',
+  description: 'Work through kits of the naming/copy order: one agent prepares a kit, a second one checks it, then it is built and handed in',
+  phases: [{ title: 'Prepare', detail: 'hand edits, tests, trials, README data' }, { title: 'Check', detail: 'a fresh agent tries to refute the kit' }, { title: 'Finish', detail: 'cure findings, build, sha; one per lane at a time' }],
+}
+const R = 'Read /tmp/claude-0/s/912842151751/scratchpad/swarm/RULES.md first and keep to it. S=/tmp/claude-0/s/912842151751/scratchpad.'
+const sem = n => { let free = n; const q = []; return async f => { if (free > 0) free--; else await new Promise(r => q.push(r)); try { return await f() } finally { if (q.length) q.shift()(); else free++ } } }
+const slots = sem(args.agents || 5), lane = { 1: sem(1), 2: sem(1) }
+const strs = { type: 'array', items: { type: 'string' } }
+const PREP = { type: 'object', required: ['kit', 'state', 'rows', 'folder', 'done', 'header_diffs', 'questions', 'new_unused_copies', 'rows_left_out', 'not_run'], properties: {
+  kit: { type: 'string' }, state: { type: 'string', enum: ['ready_to_build', 'needs_main', 'blocked'] }, rows: { type: 'integer' }, folder: { type: 'string' }, done: { type: 'string' },
+  header_diffs: { ...strs, description: 'path of a .diff file per changed shared header, plus one line why; empty if none' }, questions: strs, new_unused_copies: strs, rows_left_out: strs, not_run: strs } }
+const CHECK = { type: 'object', required: ['kit', 'verdict', 'faults', 'checked'], properties: { kit: { type: 'string' }, verdict: { type: 'string', enum: ['sound', 'faults'] },
+  faults: { type: 'array', items: { type: 'object', required: ['row', 'fault', 'evidence', 'must_fix'], properties: { row: { type: 'string' }, fault: { type: 'string' }, evidence: { type: 'string' }, must_fix: { type: 'boolean' } } } }, checked: { type: 'string' } } }
+const FIN = { type: 'object', required: ['kit', 'state', 'sha', 'rows', 'summary', 'questions', 'logs'], properties: { kit: { type: 'string' }, state: { type: 'string', enum: ['built', 'stopped', 'waits_for_main'] }, sha: { type: 'string' }, rows: { type: 'integer' }, summary: { type: 'string' }, questions: strs, logs: strs } }
+log(`${args.kits.length} kits: ${args.kits.map(k => k.kit).join(', ')}`)
+return await pipeline(args.kits,
+  k => slots(() => agent(`${R}\n\nSTEP: PREPARE kit ${k.kit} (lane ${k.lane}; use the tools and the HOWTO of lane ${k.lane}, i.e. lanes/CB${k.lane}).\nState and orders of main for this kit:\n${k.note}\n\nBring the kit to the point where only the build is left: all hand edits, trials (own bytes of every row equal, used differing copies 0), tests with their controls, model check, chain / pretrial, tables and the text for the README. Do NOT build. If a shared header changes, write the diff to $S/swarm/hdr/${k.kit}/ and answer needs_main. Keep a short state file $S/swarm/state/${k.kit}.md, so that another agent can go on from there.`, { label: `prepare:${k.kit}`, phase: 'Prepare', schema: PREP })),
+  (p, k) => p && slots(() => agent(`${R}\n\nSTEP: CHECK kit ${k.kit} (lane ${k.lane}). Another agent prepared it; its answer:\n${JSON.stringify(p)}\nOrders of main for this kit:\n${k.note}\n\nYou change nothing. Try to refute the kit: read every changed source and test against HEAD (wt_coord) with diff, not only a sample; look for changed behaviour, statements or casts made to fit, wrong or unproven names (check the changed names in the PDB name lists and the call targets in Fable.exe), local classes with a shared header, bare pragmas or calling conventions in shared text, tests that do not link their row or whose control cannot fail, comments and README data that are not true, rows dropped without a reason, differing copies that are not named. Compile again a few rows whose evidence is thin. Report only faults that you can show with file and line or a log; must_fix only for what breaks a rule or a fact.`, { label: `check:${k.kit}`, phase: 'Check', schema: CHECK })).then(c => ({ p, c })),
+  (x, k) => {
+    if (!x || !x.p) return null
+    if (x.p.state !== 'ready_to_build' && !k.build_ok) return { kit: k.kit, prepared: x.p, check: x.c, finish: null }
+    return lane[k.lane](() => slots(() => agent(`${R}\n\nSTEP: FINISH kit ${k.kit} (lane ${k.lane}). Prepared: ${JSON.stringify(x.p)}\nFindings of the checker: ${JSON.stringify(x.c)}\nOrders of main for this kit:\n${k.note}\n\n1. Cure every must_fix fault that is true (say which are not, with evidence); try the changed rows again. 2. If a shared header changed that main has not accepted, or a question to main is open that decides about the build, stop with waits_for_main. 3. Build as the HOWTO says; you are the only one who builds in this lane now. Wait for the end word, cure honest stops, build again. 4. The steps after the build: copies of the built objects (used 0), README with the numbers from the logs, stage sha. No gate. Append kit, sha, rows and time to $S/swarm/BUILT.tsv.`, { label: `finish:${k.kit}`, phase: 'Finish', schema: FIN })))
+      .then(f => ({ kit: k.kit, prepared: x.p, check: x.c, finish: f }))
+  })

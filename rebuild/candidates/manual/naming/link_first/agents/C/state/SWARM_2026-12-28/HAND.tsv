@@ -1,0 +1,135 @@
+kit	lane	rows	files with hand edit	of these test files	of these headers	open lines	lines that follow another line	kinds	estimate agent minutes (hand edits only)	faults of the try	files with a proved supplier for every open name	texts with nothing to do	state
+C_WHDR_STL	1	0	0	0	0	0	0	-	0	0	0	0	landed
+C_WHDR_ENG	2	0	0	0	0	0	0	-	0	0	0	0	landed
+C_LASTTABLES_1	3	3	0	0	0	0	0	-	0	0	0	0	landed
+C_ACTIONDTOR_1	4	16	0	0	0	0	0	-	0	0	0	0	landed
+C_SHARED_3	4	14	0	0	0	0	0	-	0	0	0	0	stored
+C_HOMENAME_4	1	5	0	0	0	0	0	-	0	0	0	0	landed
+C_WEATHER_1	2	19	0	0	0	0	0	-	0	0	0	0	queued
+C_LASTTABLES_2	3	3	0	0	0	0	0	-	0	0	0	0	landed
+C_NSOUND_1	4	198	4	0	0	7	0	data or table name 4	7	1	4	0	machine 2: state not visible here
+C_GETSUBDEF_1	3	53	0	0	0	0	0	-	0	0	0	0	open
+C_ONEFILE_2	1	28	0	0	0	0	0	-	0	0	0	0	open
+C_NSOUND_2	4	55	19	1	3	39	0	caller spelling 5; own function: class to shared header 4; header edit 3; own function: name, class, types 3; callee class to shared header 3; test edit 1	38	1	10	0	open
+C_NR3P3_1	2	48	0	0	0	0	0	-	0	0	0	7	edits done (CB2)
+C_GETSUBDEF_3	3	20	0	0	0	0	0	-	0	0	0	0	open
+C_NR401_1	1	58	0	0	0	0	0	-	0	0	0	18	build running (CB1 21:01)
+C_NR403_1	2	53	0	0	0	0	0	-	0	1	0	18	edits done (CB2)
+C_GETSUBDEF_2	4	28	0	0	0	0	0	-	0	0	0	0	open
+C_NMIX_1	3	38	12	0	2	48	0	caller spelling 6; own function: name, class, types 4; header edit 2	29	0	2	0	open
+C_NFAULT_1	1	6	1	0	0	3	0	callee class to shared header 1	2	0	0	0	open
+C_COMPDELETE_1	2	18	0	0	0	0	0	-	0	0	0	0	open
+C_NSOUND_3	4	55	31	2	6	86	0	callee class to shared header 10; caller spelling 9; header edit 6; test edit 2; becomes thin row 1; own function: name, class, types 1; comment only 1; own function: class to shared header 1	68	3	20	0	open
+C_NR407_1	1	47	0	0	0	0	0	-	0	0	0	17	open
+C_NENGINE_1	3	34	16	3	0	26	3	local container to shared STL 9; test edit 3; caller spelling 2; own function: STL/template form 1; own function: name, class, types 1	34	2	8	0	open
+C_NR408_1	2	47	1	1	0	1	0	test edit 1	0	0	1	18	edits done (CB2 20:09)
+C_NSOUND_4	4	52	29	1	10	61	0	header edit 10; own function: class to shared header 6; caller spelling 5; own function: name, class, types 4; callee class to shared header 2; comment only 1; test edit 1	55	0	5	0	open
+C_NIPT2_1	1	65	35	1	0	43	1	smart pointer model to shared header 25; merge conflict 4; caller spelling 2; own function: name, class, types 1; own function: class to shared header 1; callee class to shared header 1; test edit 1	50	1	28	0	open
+C_NENGINE_2	3	66	8	1	1	9	0	local container to shared STL 4; header edit 1; becomes thin row 1; caller spelling 1; test edit 1	13	0	4	0	open
+C_NR407_2	2	28	16	0	0	24	4	local container to shared STL 9; becomes thin row 3; caller spelling 2; smart pointer model to shared header 1; own function: STL/template form 1	0	1	5	0	edits done (CB2 20:09)
+C_NSTL_1	4	31	6	0	0	12	6	local container to shared STL 5; callee class to shared header 1	12	0	6	0	open
+C_NIPT2_2	1	65	7	1	0	9	0	merge conflict 3; comment only 1; caller spelling 1; callee class to shared header 1; test edit 1	18	2	2	0	open
+C_NR407_3	2	52	7	0	0	14	0	local container to shared STL 7	0	0	7	0	edits done (CB2 20:26)
+C_NENGINE_3	3	4	1	0	0	1	0	local container to shared STL 1	2	0	0	0	open
+C_WSCRIPT_1	4	94	0	0	0	0	0	-	0	0	0	0	open
+C_NIPT2_3	1	30	4	0	0	4	0	comment only 1; smart pointer model to shared header 1; caller spelling 1; own function: name, class, types 1	4	0	2	0	open
+C_NR407_4	2	24	6	0	0	11	0	smart pointer model to shared header 4; local container to shared STL 1; caller spelling 1	18	0	5	0	edits begun (CB2 files 20:36)
+C_WSCRIPT_2	3	94	0	0	0	0	0	-	0	0	0	0	open
+C_WSCRIPT_3	4	94	0	0	0	0	0	-	4	2	0	0	open
+C_WSCRIPT_4	3	94	0	0	0	0	0	-	0	0	0	0	open
+C_WSCRIPT_5	4	99	0	0	0	0	0	-	0	0	0	0	open
+C_NR402_3	1	42	22	3	3	53	6	callee class to shared header 5; header edit 3; own function: name, class, types 3; data or table name 3; own function: class to shared header 3; test edit 3; caller spelling 1; local container to shared STL 1	83	0	4	0	open
+C_NR402_2	2	55	12	0	0	31	0	local container to shared STL 5; caller spelling 5; own function: STL/template form 2	55	0	7	0	edits begun (CB2 20:46)
+C_NTEXT_1	3	104	3	3	0	3	0	test edit 3	13	5	3	0	open
+C_NTEXT_2	4	104	1	1	0	1	0	test edit 1	3	1	0	9	open
+C_NR3P3_2	2	50	26	0	0	36	9	local container to shared STL 11; smart pointer model to shared header 9; merge conflict 6	53	2	14	0	edits begun (CB2 chain 21:01)
+C_NTEXT_3	3	104	3	3	0	3	0	test edit 3	3	0	1	2	open
+C_NTEXT_4	4	104	1	1	0	1	0	test edit 1	3	1	1	0	open
+C_NR401_2	1	38	24	0	1	36	7	merge conflict 8; local container to shared STL 4; caller spelling 3; own function: name, class, types 2; own function: STL/template form 2; data or table name 2; header edit 1; own function: class to shared header 1; callee class to shared header 1	52	0	4	2	open
+C_NTEXT_5	3	104	3	3	0	3	0	test edit 3	3	0	2	4	open
+C_NTEXT_6	4	96	0	0	0	0	0	-	0	0	0	0	open
+C_NR407_5	2	40	15	0	0	20	2	merge conflict 7; caller spelling 3; local container to shared STL 2; own function: name, class, types 2; own function: class to shared header 1	36	1	3	1	open
+C_NTEXT_7	3	40	9	3	0	11	2	own function: name, class, types 3; test edit 3; caller spelling 1; callee class to shared header 1; local container to shared STL 1	14	1	5	0	open
+C_NCURE_1	4	79	0	0	0	0	0	-	0	0	0	0	open
+C_NCURE_2	1	79	0	0	0	0	0	-	2	1	0	0	open
+C_NCURE_5	2	79	0	0	0	0	0	-	0	0	0	0	open
+C_NCURE_6	3	79	0	0	0	0	0	-	0	0	0	0	open
+C_NCURE_7	4	79	0	0	0	0	0	-	2	1	0	0	open
+C_NCURE_8	1	79	0	0	0	0	0	-	0	0	0	0	open
+C_NCURE_10	2	79	0	0	0	0	0	-	0	0	0	0	open
+C_NCURE_11	3	79	0	0	0	0	0	-	0	0	0	0	open
+C_NCURE_12	4	79	0	0	0	0	0	-	0	0	0	0	open
+C_NCURE_14	1	79	0	0	0	0	0	-	0	0	0	0	open
+C_NCURE_15	2	46	0	0	0	0	0	-	0	0	0	0	open
+C_WCURE_3	3	79	0	0	0	0	0	-	0	0	0	0	open
+C_WCURE_4	4	76	0	0	0	0	0	-	4	2	0	0	open
+C_WCURE_9	1	79	0	0	0	0	0	-	0	0	0	0	open
+C_WCURE_13	2	79	0	0	0	0	0	-	0	0	0	0	open
+C_WCURE_16	3	79	0	0	0	0	0	-	0	0	0	0	open
+C_NCURE_17	4	78	0	0	0	0	0	-	0	0	0	0	open
+C_NCURE_18	1	60	0	0	0	0	0	-	2	1	0	0	open
+C_NCURE_19	2	60	0	0	0	0	0	-	0	0	0	0	open
+C_NCURE_20	3	52	0	0	0	0	0	-	0	0	0	0	open
+C_NTEXT_8	4	107	91	0	0	125	14	local container to shared STL 36; own function: class to shared header 27; own function: name, class, types 12; own function: STL/template form 8; smart pointer model to shared header 4; caller spelling 3; callee class to shared header 1	181	0	30	0	open
+C_NTEXT_9	1	108	92	5	0	123	22	smart pointer model to shared header 20; own function: class to shared header 16; own function: name, class, types 15; caller spelling 15; local container to shared STL 10; own function: STL/template form 5; test edit 5; becomes thin row 2; callee class to shared header 2; data or table name 1; comment only 1	137	0	35	0	open
+C_NTEXT_10	2	100	87	0	0	141	2	caller spelling 35; own function: name, class, types 17; own function: class to shared header 11; callee class to shared header 10; local container to shared STL 10; own function: STL/template form 3; smart pointer model to shared header 1	147	0	23	0	open
+C_NCURE_21	3	37	23	1	0	33	3	local container to shared STL 9; own function: STL/template form 5; caller spelling 4; own function: name, class, types 2; merge conflict 1; callee class to shared header 1; test edit 1	48	1	12	0	open
+C_NHEAD_1	4	30	0	0	0	0	0	-	0	0	0	0	open
+C_NGDEL_1	1	66	4	0	0	6	2	becomes thin row 3; own function: name, class, types 1	5	0	0	1	open
+C_NHEAD_2	2	52	49	4	17	64	4	header edit 17; own function: class to shared header 10; own function: name, class, types 6; caller spelling 6; test edit 4; own function: STL/template form 3; local container to shared STL 2; callee class to shared header 1	82	0	11	0	open
+C_NGDEL_2	1	55	0	0	0	0	0	-	0	0	0	0	open
+C_NHEAD_3	3	55	28	0	14	43	0	header edit 14; caller spelling 5; own function: name, class, types 3; callee class to shared header 2; own function: class to shared header 2; data or table name 1; local container to shared STL 1	56	5	11	0	open
+C_NHEAD_4	4	57	32	1	11	63	12	header edit 11; own function: class to shared header 6; local container to shared STL 4; own function: name, class, types 3; own function: STL/template form 2; callee class to shared header 2; data or table name 1; caller spelling 1; merge conflict 1; test edit 1	67	2	10	0	open
+C_NHEAD_5	1	64	28	3	5	45	8	caller spelling 8; header edit 5; callee class to shared header 5; own function: name, class, types 4; test edit 3; local container to shared STL 1; own function: class to shared header 1; data or table name 1	41	0	12	0	open
+C_NMIX_2	2	60	0	0	0	0	0	-	0	0	0	0	open
+C_NMIX_3	3	60	1	1	0	1	0	test edit 1	9	4	1	1	open
+C_NMIX_4	4	60	2	2	0	2	0	test edit 2	2	0	1	0	open
+C_NMIX_5	1	60	0	0	0	0	0	-	0	0	0	0	open
+C_NMIX_6	2	60	4	4	0	4	0	test edit 4	6	1	4	0	open
+C_NMIX_7	3	60	2	2	0	2	0	test edit 2	2	0	2	1	open
+C_NMIX_8	4	58	1	1	0	1	0	test edit 1	1	0	1	2	open
+C_NMIX_9	1	45	2	2	0	2	0	test edit 2	2	0	2	1	open
+C_NMIX_10	2	59	1	1	0	1	0	test edit 1	1	0	1	0	open
+C_NMIX_11	3	48	2	2	0	2	0	test edit 2	2	0	1	0	open
+C_NHARD_1	4	27	0	0	0	0	0	-	0	0	0	0	open
+C_NHARD_2	1	23	0	0	0	0	0	-	0	0	0	0	open
+C_NMIX_12	2	55	35	0	0	47	3	local container to shared STL 19; own function: class to shared header 7; smart pointer model to shared header 4; own function: STL/template form 3; caller spelling 2	69	0	15	0	open
+C_NMIX_13	3	61	38	1	0	76	4	local container to shared STL 16; caller spelling 7; own function: class to shared header 6; callee class to shared header 6; own function: name, class, types 2; test edit 1	78	0	25	0	open
+C_NMIX_14	4	60	48	1	0	80	27	local container to shared STL 30; own function: class to shared header 10; own function: STL/template form 4; becomes thin row 2; callee class to shared header 1; test edit 1	98	0	21	0	open
+C_NMIX_15	1	60	40	1	0	70	8	local container to shared STL 24; own function: STL/template form 12; caller spelling 1; own function: name, class, types 1; data or table name 1; test edit 1	92	0	18	0	open
+C_NMIX_16	2	59	33	1	0	44	5	local container to shared STL 16; becomes thin row 6; own function: class to shared header 3; own function: name, class, types 2; smart pointer model to shared header 2; own function: STL/template form 1; caller spelling 1; callee class to shared header 1; test edit 1	61	1	23	1	open
+C_NMIX_17	3	52	39	0	0	87	2	callee class to shared header 13; own function: class to shared header 11; local container to shared STL 7; own function: STL/template form 3; data or table name 2; smart pointer model to shared header 2; caller spelling 1	86	0	15	0	open
+C_NMIX_18	4	61	45	2	0	75	20	local container to shared STL 25; own function: STL/template form 9; smart pointer model to shared header 2; comment only 2; callee class to shared header 2; test edit 2; own function: class to shared header 1; caller spelling 1; own function: name, class, types 1	97	4	17	0	open
+C_NMIX_19	1	60	44	0	0	82	24	local container to shared STL 20; own function: class to shared header 9; caller spelling 7; callee class to shared header 4; own function: STL/template form 3; smart pointer model to shared header 1	85	0	20	0	open
+C_NMIX_20	2	61	44	0	0	69	6	local container to shared STL 27; caller spelling 4; own function: STL/template form 4; own function: class to shared header 3; callee class to shared header 2; smart pointer model to shared header 2; own function: name, class, types 2	90	0	11	1	open
+C_NMIX_21	3	56	34	0	0	59	4	local container to shared STL 8; caller spelling 7; own function: class to shared header 6; callee class to shared header 6; own function: name, class, types 5; own function: STL/template form 1; becomes thin row 1	66	1	16	0	open
+C_NMIX_22	4	61	37	0	0	65	25	local container to shared STL 18; own function: class to shared header 6; smart pointer model to shared header 5; caller spelling 4; own function: STL/template form 3; callee class to shared header 1	68	0	24	0	open
+C_NMIX_23	1	61	49	2	0	90	28	own function: class to shared header 18; local container to shared STL 12; own function: name, class, types 8; caller spelling 7; own function: STL/template form 2; test edit 2	91	0	15	0	open
+C_NR407_6	2	18	14	0	0	24	3	callee class to shared header 7; local container to shared STL 6; smart pointer model to shared header 1	53	0	7	0	open
+C_NHARD_3	3	20	0	0	0	0	0	-	0	0	0	0	open
+C_NMIX_24	4	63	35	1	0	57	14	local container to shared STL 9; caller spelling 9; smart pointer model to shared header 5; own function: STL/template form 4; own function: name, class, types 4; becomes thin row 1; callee class to shared header 1; own function: class to shared header 1; test edit 1	57	0	17	0	open
+C_NHARD_4	1	22	15	0	0	40	18	local container to shared STL 9; own function: class to shared header 4; own function: STL/template form 2	68	0	3	3	open
+C_NHARD_5	2	24	7	0	0	14	5	local container to shared STL 4; own function: class to shared header 1; own function: STL/template form 1; callee class to shared header 1	32	1	4	0	open
+C_NHARD_6	3	21	13	0	0	20	1	local container to shared STL 9; own function: STL/template form 2; merge conflict 1; callee class to shared header 1	64	2	5	0	open
+C_NHARD_7	4	27	13	0	0	47	24	local container to shared STL 8; own function: STL/template form 2; own function: class to shared header 2; smart pointer model to shared header 1	60	0	7	0	open
+C_NHARD_8	1	27	18	1	0	38	9	own function: STL/template form 9; local container to shared STL 5; own function: class to shared header 2; caller spelling 1; test edit 1	91	2	2	0	open
+C_NHARD_9	2	26	22	1	1	56	29	local container to shared STL 10; own function: class to shared header 7; own function: STL/template form 2; header edit 1; callee class to shared header 1; test edit 1	90	0	6	0	open
+C_NHARD_10	3	24	14	0	0	42	6	local container to shared STL 7; own function: STL/template form 3; own function: class to shared header 2; callee class to shared header 2	75	0	3	0	open
+C_NHARD_11	1	20	13	1	0	19	6	local container to shared STL 10; own function: class to shared header 2; test edit 1	50	0	1	1	open
+C_NHARD_12	4	26	15	0	1	24	0	local container to shared STL 7; own function: STL/template form 3; own function: class to shared header 2; header edit 1; merge conflict 1; callee class to shared header 1	70	0	8	1	open
+C_NHARD_13	2	11	7	0	1	11	2	local container to shared STL 4; header edit 1; own function: name, class, types 1; caller spelling 1	26	0	4	0	open
+C_NHARD_17	3	22	11	0	0	17	0	local container to shared STL 4; caller spelling 2; smart pointer model to shared header 2; own function: STL/template form 2; own function: class to shared header 1	43	0	6	0	open
+C_NHARD_14	1	19	11	1	3	16	1	own function: name, class, types 4; header edit 3; callee class to shared header 1; own function: class to shared header 1; local container to shared STL 1; test edit 1	37	0	1	0	open
+C_NHARD_18	4	19	12	0	1	98	86	callee class to shared header 7; data or table name 2; header edit 1; own function: STL/template form 1; local container to shared STL 1	40	0	12	0	open
+C_NHARD_15	2	23	6	0	2	7	0	local container to shared STL 4; header edit 2	27	2	6	6	open
+C_NHARD_19	3	18	2	1	0	3	0	local container to shared STL 1; test edit 1	11	2	0	0	open
+C_NHARD_16	1	27	11	1	3	19	1	header edit 3; caller spelling 3; own function: name, class, types 2; local container to shared STL 1; own function: class to shared header 1; test edit 1	41	2	4	0	open
+C_NIPT2_4	2	59	21	0	3	37	8	caller spelling 9; own function: name, class, types 4; header edit 3; data or table name 2; own function: class to shared header 1; callee class to shared header 1; local container to shared STL 1	37	3	13	0	open
+C_NR402_1	1	48	5	1	0	9	0	local container to shared STL 3; own function: name, class, types 1; test edit 1	10	0	4	0	open
+C_NR403_2	2	34	1	0	0	4	0	data or table name 1	4	1	0	0	open
+C_PERSISTCTX_2	2	7	not in HOW_KIT.tsv	-	-	-	-	finished draft, taken from EXTRA.tsv	unknown	0	-	-	in work (CB2 chain done 20:35)
+C_STRPARSER_1	2	16	not in HOW_KIT.tsv	-	-	-	-	finished draft, taken from EXTRA.tsv	unknown	0	-	-	open
+C_MESHCHUNK_1	2	17	not in HOW_KIT.tsv	-	-	-	-	finished draft, taken from EXTRA.tsv	unknown	0	-	-	open
+C_CPPFORM_1	2	20	not in HOW_KIT.tsv	-	-	-	-	finished draft, taken from EXTRA.tsv	unknown	0	-	-	open
+C_ONEFILE_3	1	12	not in HOW_KIT.tsv	-	-	-	-	finished draft, taken from EXTRA.tsv	unknown	0	-	-	open
+C_BANKFILE_1	2	7	not in HOW_KIT.tsv	-	-	-	-	finished draft, taken from EXTRA.tsv	unknown	0	-	-	open

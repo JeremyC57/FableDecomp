@@ -1,0 +1,126 @@
+machine	wave	place	kit	joined with	waits for	rows	hand files	note
+1	0	1	C_NR401_1	-	-	34	0	hand work done (35 rows after 24 left), build started 21:01 (CB1); then README, gate
+1	0	2	C_PERSISTCTX_2	-	-	7	draft	gate passed 21:15, only storing and the landing are left
+1	0	3	C_NR403_1	-	-	30	0	ready to build (CB2 queue); review.ok for 009f4980
+1	0	4	C_NR3P3_1	-	-	43	0	ready to build after C_NR403_1; used-copies run on the built objects
+1	1	1	C_ONEFILE_2	-	-	28	0	runs; header accepted. Its landing frees C_STRPARSER_1, C_NHEAD_4, C_NCURE_17, C_NR402_1
+1	1	2	C_NR407_3	-	-	42	7	runs since 21:06 (swarm wave 1)
+1	1	3	C_NR408_1	-	-	29	1	runs since 21:06 (swarm wave 1)
+1	1	4	C_NR407_4	-	-	10	6	runs since 21:06 (swarm wave 1)
+1	1	5	C_NR407_2	-	-	28	16	runs since 21:06 (swarm wave 1)
+1	1	6	C_NR402_2	-	-	53	12	runs since 21:06 (swarm wave 1)
+1	1	7	C_NR3P3_2	-	-	81	26	runs since 21:06 (swarm wave 1)
+1	2	1	C_COMPDELETE_1	-	-	18	0	fable_map.h: alone of its kind; main confirms that the old wait for C_GETSUBDEF_3 is over (the clash rows landed with C_GETDEFUI_1); a trial must show 0 clashes. Over 5,000 readers: no second gate beside it; ORDER also names C_GETSUBDEF_3 (no shared file found)
+1	2	2	C_ONEFILE_3	-	-	12	draft	first of its wave with C_COMPDELETE_1: 6 kits wait. Two stlport hunks not accepted (NOTES_WAVE2.md)
+1	2	3	C_STRPARSER_1	-	C_ONEFILE_2 (M1 w1: fable_string.h)	16	draft	fable_string.h, after the landing of C_ONEFILE_2; header not yet seen by main; takes 009ba390. No second gate beside it
+1	2	4	C_MESHCHUNK_1	-	-	17	draft	takes four rows of C_WCURE_13
+1	2	5	C_NIPT2_1	-	C_GETSUBDEF_1 (M2 w1: 1 row file(s))	65	35	FAULTS 008081b0
+1	2	6	C_NR407_5	-	C_GETSUBDEF_1 (M2 w1: 2 row file(s))	41	15	staged; FAULTS 00bcd8f0
+1	2	7	C_NR407_1	-	-	47	0	-
+1	2	8	C_NTEXT_9	-	-	109	92	long hand work (92 files): start it first
+1	2	9	C_NTEXT_10	-	-	104	87	long hand work (87 files): start it first; /Gr family first
+1	3	1	C_NR402_3	-	C_GETSUBDEF_2 (M2 w2: 1 row file(s))	50	22	-
+1	3	2	C_NFAULT_1	-	C_GETSUBDEF_2 (M2 w2: 1 row file(s))	6	1	alone although small: DECISIONS 39 wants its behaviour fix early
+1	3	3	C_NIPT2_2	C_NIPT2_3	C_GETSUBDEF_1 (M2 w1: 2 row file(s)); C_NIPT2_1 (M1 w2: 11 row file(s)); C_NR401_1 (M1 w0: text of 009432c0 (lanes/CB1/SWARM_STATE.tsv))	65	7	one parcel, one agent (they share 008f5490)
+1	3	3	C_NIPT2_3	C_NIPT2_2	C_NIPT2_1 (M1 w2: 8 row file(s))	30	4	one parcel, one agent (they share 008f5490)
+1	3	4	C_NCURE_2	-	C_STRPARSER_1 (M1 w2: 1 row file(s))	86	0	FAULTS 004a3740
+1	3	5	C_WCURE_13	-	C_MESHCHUNK_1 (M1 w2: 4 row file(s)); C_ONEFILE_3 (M1 w2: 2 row file(s))	84	0	-
+1	3	6	C_NGDEL_1	-	-	66	4	-
+1	3	7	C_NR402_1	-	C_GETSUBDEF_1 (M2 w1: 1 row file(s)); C_ONEFILE_2 (M1 w1: 4 row file(s))	48	5	ORDER also names C_GETSUBDEF_2 (no shared file found)
+1	3	8	C_NCURE_8	-	-	93	0	-
+1	3	9	C_CPPFORM_1	-	-	24	draft	-
+1	4	1	C_NHEAD_5	-	-	64	28	-
+1	4	2	C_NMIX_15	-	-	64	40	-
+1	4	3	C_NMIX_12	-	-	55	35	-
+1	4	4	C_NCURE_14	-	C_ONEFILE_3 (M1 w2: 1 row file(s))	87	0	-
+1	4	5	C_NCURE_18	-	C_ONEFILE_3 (M1 w2: 1 row file(s))	65	0	guard in fable_nuisystem_list_owners.h asked by A
+1	4	6	C_NCURE_19	-	C_ONEFILE_3 (M1 w2: fable_containers.h)	63	0	guard in fable_containers.h asked by A: about 30,000 readers, no second gate beside it
+1	4	7	C_NCURE_15	-	C_ONEFILE_3 (M1 w2: 1 row file(s))	47	0	-
+1	4	8	C_NGDEL_2	-	C_GETSUBDEF_1 (M2 w1: 1 row file(s)); C_NGDEL_1 (M1 w3: trial of the form)	55	0	-
+1	5	1	C_NHEAD_2	-	-	56	49	over 5,000 readers: no second gate beside it
+1	5	2	C_NR407_6	-	C_NIPT2_1 (M1 w2: 1 row file(s)); C_NR407_3 (M1 w1: 2 row file(s)); C_NSOUND_1 (M2 w1: 14 row file(s)); C_NSOUND_3 (M2 w3: 2 row file(s))	25	14	ORDER also names C_NIPT2_3, C_NR407_4, C_NSOUND_4 (no shared file found)
+1	5	3	C_NMIX_23	-	-	62	49	-
+1	5	4	C_NR401_2	-	-	44	24	-
+1	5	5	C_NIPT2_4	-	-	59	21	-
+1	5	6	C_NHARD_4	C_NHARD_11	-	22	15	two agents, one build: only when both halves are clean and no header is open; else alone
+1	5	6	C_NHARD_11	C_NHARD_4	-	20	13	two agents, one build: only when both halves are clean and no header is open; else alone
+1	5	7	C_WCURE_9	-	-	79	0	-
+1	5	8	C_NCURE_5	-	-	80	0	-
+1	5	9	C_NCURE_10	-	-	90	0	-
+1	6	1	C_NMIX_19	-	-	61	44	-
+1	6	2	C_NMIX_20	-	-	64	44	compare 00af3700 00af3b70 00af3bf0 00af3c10 with drafts_b2/C_SHARED_1C
+1	6	3	C_NMIX_16	-	-	59	33	-
+1	6	4	C_NHARD_8	-	-	27	18	-
+1	6	5	C_NHARD_5	C_NHARD_15	-	24	7	two agents, one build: only when both halves are clean and no header is open; else alone
+1	6	5	C_NHARD_15	C_NHARD_5	-	41	6	two agents, one build: only when both halves are clean and no header is open; else alone
+1	6	6	C_NMIX_2	-	-	60	0	-
+1	6	7	C_NMIX_5	-	-	60	0	-
+1	6	8	C_NR403_2	-	-	37	1	A's condition on FABLE_RETAIL_CTCGUARD_DRIVER_CTOR (007b5110)
+1	7	1	C_NHARD_9	C_NHARD_13	-	26	22	two agents, one build: only when both halves are clean and no header is open; else alone
+1	7	1	C_NHARD_13	C_NHARD_9	-	11	7	two agents, one build: only when both halves are clean and no header is open; else alone
+1	7	2	C_NHARD_2	C_NHARD_14	C_WCURE_16 (M2 w1: CPersonalScript_EmptyScript.h)	24	0	two agents, one build: only when both halves are clean and no header is open; else alone
+1	7	2	C_NHARD_14	C_NHARD_2	-	19	11	two agents, one build: only when both halves are clean and no header is open; else alone
+1	7	3	C_NHARD_16	-	-	27	11	-
+1	7	4	C_NMIX_6	-	-	60	4	-
+1	7	5	C_NMIX_10	-	-	59	1	-
+1	7	6	C_NMIX_9	-	-	45	2	-
+2	1	1	C_GETSUBDEF_1	-	-	55	0	first of all: accepted, stale after C_WHDR_ENG (CTCBed.h), rebuild, new sha, gate. 11 kits share files with it
+2	1	2	C_GETSUBDEF_3	-	-	24	0	headers accepted; 6 kits share files with it
+2	1	3	C_NSOUND_1	-	-	457	4	in trial since about 21:00: build as it is, do not cut out the shared files now
+2	1	4	C_NMIX_1	-	-	51	12	headers accepted; takes 00c55270
+2	1	5	C_NTEXT_8	-	-	109	91	long hand work (91 files): start it first
+2	1	6	C_WCURE_16	-	-	79	0	holds CPersonalScript_EmptyScript.h, not off by default (DECISIONS 35a): header to main first
+2	1	7	C_WSCRIPT_1	-	-	94	0	-
+2	1	8	C_WSCRIPT_2	-	-	94	0	-
+2	1	9	C_NSTL_1	-	-	31	6	00cd344a: proof into the README, A decides
+2	2	1	C_GETSUBDEF_2	-	C_GETSUBDEF_1 (M2 w1: stands on its header)	28	0	first of its wave: 8 kits share files with it
+2	2	2	C_NSOUND_2	-	C_NSOUND_1 (M2 w1: 15 row file(s))	84	19	-
+2	2	3	C_NHEAD_3	-	C_NMIX_1 (M2 w1: CSalPlatform.h)	59	28	starts from the CSalPlatform.h of C_NMIX_1
+2	2	4	C_NMIX_17	-	C_NMIX_1 (M2 w1: 10 row file(s))	70	39	-
+2	2	5	C_NCURE_6	-	C_GETSUBDEF_3 (M2 w1: 1 row file(s))	79	0	-
+2	2	6	C_NCURE_7	-	C_GETSUBDEF_3 (M2 w1: 3 row file(s))	81	0	-
+2	2	7	C_NTEXT_1	-	-	106	3	-
+2	2	8	C_NTEXT_2	-	-	104	1	-
+2	2	9	C_WSCRIPT_3	-	-	94	0	-
+2	3	1	C_NENGINE_1	C_NENGINE_2 + C_NENGINE_3	C_GETSUBDEF_2 (M2 w2: 1 row file(s))	34	16	one parcel, one agent: 19 file overlaps between them; CTCHeroAttachableAppearanceModifiers.h on the landed text of C_GETSUBDEF_1
+2	3	1	C_NENGINE_2	C_NENGINE_1 + C_NENGINE_3	C_GETSUBDEF_1 (M2 w1: CTCHeroAttachableAppearanceModifiers.h); C_GETSUBDEF_2 (M2 w2: 1 row file(s))	70	8	one parcel, one agent: 19 file overlaps between them; CTCHeroAttachableAppearanceModifiers.h on the landed text of C_GETSUBDEF_1
+2	3	1	C_NENGINE_3	C_NENGINE_1 + C_NENGINE_2	-	5	1	one parcel, one agent: 19 file overlaps between them; CTCHeroAttachableAppearanceModifiers.h on the landed text of C_GETSUBDEF_1
+2	3	2	C_NSOUND_3	-	C_NSOUND_1 (M2 w1: 72 row file(s)); C_NSOUND_2 (M2 w2: 2 row file(s))	126	31	-
+2	3	3	C_NTEXT_7	-	C_GETSUBDEF_1 (M2 w1: 1 row file(s)); C_GETSUBDEF_3 (M2 w1: 2 row file(s))	40	9	-
+2	3	4	C_NMIX_11	-	C_GETSUBDEF_3 (M2 w1: 4 row file(s))	48	2	ORDER also names C_GETSUBDEF_2 (no shared file found)
+2	3	5	C_NMIX_14	-	-	60	48	-
+2	3	6	C_WSCRIPT_5	-	C_COMPDELETE_1 (M1 w2: 9 row file(s)); C_GETSUBDEF_1 (M2 w1: 5 row file(s)); C_GETSUBDEF_2 (M2 w2: 1 row file(s))	99	0	shares 9 files with C_COMPDELETE_1 of machine 1
+2	3	7	C_NCURE_20	-	C_ONEFILE_3 (M1 w2: 1 row file(s))	52	0	-
+2	4	1	C_NHEAD_4	-	C_COMPDELETE_1 (M1 w2: fable_map.h); C_GETSUBDEF_2 (M2 w2: 1 row file(s)); C_ONEFILE_2 (M1 w1: fable_string.h); C_STRPARSER_1 (M1 w2: fable_string.h)	63	32	fable_string.h and fable_map.h, NoStrings is not a switch: header to main first; no second gate beside it
+2	4	2	C_NCURE_17	-	C_COMPDELETE_1 (M1 w2: 7 row file(s)); C_GETSUBDEF_1 (M2 w1: 34 row file(s)); C_GETSUBDEF_2 (M2 w2: 13 row file(s)); C_GETSUBDEF_3 (M2 w1: 4 row file(s)); C_ONEFILE_2 (M1 w1: 4 row file(s))	79	0	takes 0053e880, 0053e4e0; stands on five landed kits
+2	4	3	C_NSOUND_4	-	C_NSOUND_1 (M2 w1: 27 row file(s)); C_NSOUND_3 (M2 w3: 2 row file(s))	82	29	-
+2	4	4	C_NMIX_24	-	C_GETSUBDEF_1 (M2 w1: 1 row file(s)); C_GETSUBDEF_3 (M2 w1: 1 row file(s))	73	35	ORDER also names C_GETSUBDEF_2, C_ONEFILE_2 (no shared file found)
+2	4	5	C_NCURE_21	-	C_COMPDELETE_1 (M1 w2: 1 row file(s))	37	23	-
+2	4	6	C_NHEAD_1	-	C_WCURE_16 (M2 w1: CPersonalScript_EmptyScript.h)	34	0	two headers not off by default (alextestScript, HelperPoint): to main first
+2	4	7	C_NTEXT_3	-	-	104	3	-
+2	4	8	C_NTEXT_6	-	-	119	0	ORDER also names C_GETSUBDEF_2 (no shared file found)
+2	4	9	C_WSCRIPT_4	-	-	94	0	-
+2	5	1	C_NMIX_18	-	-	61	45	-
+2	5	2	C_NMIX_13	-	-	63	38	-
+2	5	3	C_NHARD_6	C_NHARD_10	-	24	13	two agents, one build: only when both halves are clean and no header is open; else alone
+2	5	3	C_NHARD_10	C_NHARD_6	-	26	14	two agents, one build: only when both halves are clean and no header is open; else alone
+2	5	4	C_NTEXT_4	-	-	104	1	-
+2	5	5	C_NTEXT_5	-	-	153	3	-
+2	5	6	C_NCURE_1	-	-	82	0	-
+2	5	7	C_NCURE_11	-	-	83	0	-
+2	6	1	C_NMIX_22	-	-	63	37	-
+2	6	2	C_NMIX_21	-	-	61	34	-
+2	6	3	C_NHARD_7	C_NHARD_12	-	27	13	two agents, one build: only when both halves are clean and no header is open; else alone
+2	6	3	C_NHARD_12	C_NHARD_7	-	26	15	two agents, one build: only when both halves are clean and no header is open; else alone
+2	6	4	C_WCURE_3	-	-	79	0	-
+2	6	5	C_WCURE_4	-	-	76	0	-
+2	6	6	C_NCURE_12	-	-	86	0	-
+2	6	7	C_NMIX_3	-	-	60	1	-
+2	7	1	C_NHARD_17	-	C_GETSUBDEF_2 (M2 w2: 1 row file(s))	22	11	ORDER also names C_GETSUBDEF_3, C_ONEFILE_2 (no shared file found)
+2	7	2	C_NHARD_1	C_NHARD_18	-	27	0	00d408b0 (84 lines) goes to BACK.tsv, BUILDERS.md
+2	7	2	C_NHARD_18	C_NHARD_1	C_GETSUBDEF_1 (M2 w1: CTCEnemy.h + 2 row file(s)); C_WCURE_16 (M2 w1: CPersonalScript_EmptyScript.h)	19	12	00d408b0 (84 lines) goes to BACK.tsv, BUILDERS.md
+2	7	3	C_NHARD_3	C_NHARD_19	-	20	0	two agents, one build: only when both halves are clean and no header is open; else alone
+2	7	3	C_NHARD_19	C_NHARD_3	-	18	2	two agents, one build: only when both halves are clean and no header is open; else alone
+2	7	4	C_NMIX_4	-	-	60	2	-
+2	7	5	C_NMIX_7	-	-	61	2	-
+2	7	6	C_NMIX_8	-	-	71	1	-
