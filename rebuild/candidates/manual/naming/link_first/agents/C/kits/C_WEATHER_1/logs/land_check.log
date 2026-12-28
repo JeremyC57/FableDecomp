@@ -1,0 +1,173 @@
+[step 0] 20:44:25 +1s
+[step 0b] 20:44:41 +17s
+[step 0e] 20:45:09 +45s
+header snapshot: 38 staged sources / tests (0 new); HDR_AS_HEAD 4 rows
+[step 1] 20:45:10 +46s
+include_gate: 38 changed path(s), 15 includer line(s) (0 not carried, 0 flags_differ); 17 src/compiled include(s) checked in 61 file(s)
+placeholder_gate: 41 staged files, 0 new placeholder identifiers
+[step 1e] 20:45:17 +53s
+header policy: 38 staged sources / tests, 0 gained warnings, 99 notes (HDR_GATE.txt)
+[step 1b] 20:45:17 +53s
+catalog edits 12
+oracle edits 0
+rows: 0; owners: 29
+[step 2] 20:45:18 +54s
+catalog 0 manifest 0 oracle 0
+bounds added 0
+manifest gaps added 0 of 0
+flags bad 0
+manifest bad []
+[step 2b] 20:45:20 +56s
+strict headers: 29 rows, 4 in HDR_AS_HEAD.txt, 0 the strict regrade refuses
+strict leaf: 29 owners, 0 the regrade refuses
+[step 3] 20:45:22 +58s
+table lines 6 to apply; 0 adds already in the table
+{'add': 6} misses 0
+multi-target before 19 after 19 new []
+self_symbols lines added 16 replaced (in-place rows) 3
+descriptive lines added/replaced 0 (already present 0 )
+self_symbols symbols at 2+ addresses: HEAD 763, now 763; widened or new 0
+respelt selves 16; descriptive lines left on an old spelling 0
+names with several addresses: 19 (HEAD 19)
+[step 3d] 20:45:23 +59s
+orphan check: 0 symbols lose their last address
+[step 3b] 20:45:24 +60s
+# residual binders: 0
+[step 4] 20:45:25 +61s
+regrade 31 / 31 MATCH or RELOCATION_MATCH with PASS (strict headers + strict leaf)
+[step 4c] 20:47:04 +160s
+CALLTARGETS C_WEATHER_1: 582 references, 0 BAD, 0 BAD VALUE, 6 stand-in, 0 names without home or binding, 0 rows not read, 0 reviewed, 0 funclet rows left out
+[step 4d] 20:47:05 +161s
+ROWDATA C_WEATHER_1: 29 rows read, 87 things compared, 0 rows differ, 0 not read, 0 without an object, 0 library rows left out
+[step 4b] 20:47:05 +161s
+header includers to check 468 via 20 headers
+header equivalence: 468 includers, 13 differ (kit rows only: yes)
+[step 4w] 20:47:23 +179s
+datum witnesses: none
+[step 4p] 20:47:23 +179s
+einit proc anchors: none; einit thunks: none
+[step 5] 20:47:23 +179s
+0041c090 no-home pick-any copies gained 2: booked and graded EQ 0, listed (unbooked, unreached) 2, stopping 0 (static / strong copies with no address, not graded: 0)
+00b3f5e0 no-home debt copy changed: ?GetMap@CEngineWorldMap@@QBEPAVCEngineMap@@JJ@Z
+00b3f5e0 no-home debt copy changed: ?MapHasDataAtPoint@CEngineMap@@QBE_NJJ@Z
+00b3f5e0 no-home pick-any copies gained 4: booked and graded EQ 0, listed (unbooked, unreached) 4, stopping 0 (static / strong copies with no address, not graded: 0)
+00b3fc40 no-home debt copy changed: ?GetMap@CEngineWorldMap@@QBEPAVCEngineMap@@JJ@Z
+00b3fc40 no-home debt copy changed: ?MapHasDataAtPoint@CEngineMap@@QBE_NJJ@Z
+00b3fc40 no-home pick-any copies gained 4: booked and graded EQ 0, listed (unbooked, unreached) 4, stopping 0 (static / strong copies with no address, not graded: 0)
+00b40260 no-home debt copy changed: ?GetMap@CEngineWorldMap@@QBEPAVCEngineMap@@JJ@Z
+00b40260 no-home debt copy changed: ?MapHasDataAtPoint@CEngineMap@@QBE_NJJ@Z
+00b40260 no-home pick-any copies gained 12: booked and graded EQ 0, listed (unbooked, unreached) 12, stopping 0 (static / strong copies with no address, not graded: 0)
+00b40670 no-home debt copy changed: ?MapHasDataAtPoint@CEngineMap@@QBE_NJJ@Z
+00b40670 no-home pick-any copies gained 1: booked and graded EQ 0, listed (unbooked, unreached) 1, stopping 0 (static / strong copies with no address, not graded: 0)
+00b40bd0 no-home debt copy changed: ?GetMap@CEngineWorldMap@@QBEPAVCEngineMap@@JJ@Z
+00b40bd0 no-home debt copy changed: ?MapHasDataAtPoint@CEngineMap@@QBE_NJJ@Z
+00b40bd0 no-home pick-any copies gained 12: booked and graded EQ 0, listed (unbooked, unreached) 12, stopping 0 (static / strong copies with no address, not graded: 0)
+00b412a0 no-home debt copy changed: ?MapHasDataAtPoint@CEngineMap@@QBE_NJJ@Z
+00b412a0 no-home pick-any copies gained 11: booked and graded EQ 0, listed (unbooked, unreached) 11, stopping 0 (static / strong copies with no address, not graded: 0)
+00b41770 no-home debt copy changed: ?MapHasDataAtPoint@CEngineMap@@QBE_NJJ@Z
+00b41770 no-home pick-any copies gained 11: booked and graded EQ 0, listed (unbooked, unreached) 11, stopping 0 (static / strong copies with no address, not graded: 0)
+00b41a80 no-home debt copy changed: ?GetMap@CEngineWorldMap@@QBEPAVCEngineMap@@JJ@Z
+00b41a80 no-home debt copy changed: ?MapHasDataAtPoint@CEngineMap@@QBE_NJJ@Z
+00b41a80 no-home pick-any copies gained 12: booked and graded EQ 0, listed (unbooked, unreached) 12, stopping 0 (static / strong copies with no address, not graded: 0)
+00b41c30 no-home pick-any copies gained 15: booked and graded EQ 0, listed (unbooked, unreached) 15, stopping 0 (static / strong copies with no address, not graded: 0)
+00b43720 no-home debt copy changed: ?MapHasDataAtPoint@CEngineMap@@QBE_NJJ@Z
+00b43720 no-home pick-any copies gained 13: booked and graded EQ 0, listed (unbooked, unreached) 13, stopping 0 (static / strong copies with no address, not graded: 0)
+00b43870 no-home debt copy changed: ?MapHasDataAtPoint@CEngineMap@@QBE_NJJ@Z
+00b43870 no-home pick-any copies gained 13: booked and graded EQ 0, listed (unbooked, unreached) 13, stopping 0 (static / strong copies with no address, not graded: 0)
+00b439c0 no-home debt copy changed: ?MapHasDataAtPoint@CEngineMap@@QBE_NJJ@Z
+00b439c0 no-home pick-any copies gained 11: booked and graded EQ 0, listed (unbooked, unreached) 11, stopping 0 (static / strong copies with no address, not graded: 0)
+00b51f60 no-home pick-any copies gained 83: booked and graded EQ 0, listed (unbooked, unreached) 83, stopping 0 (static / strong copies with no address, not graded: 0)
+00b52090 no-home pick-any copies gained 80: booked and graded EQ 0, listed (unbooked, unreached) 80, stopping 0 (static / strong copies with no address, not graded: 0)
+00b52160 no-home pick-any copies gained 85: booked and graded EQ 0, listed (unbooked, unreached) 85, stopping 0 (static / strong copies with no address, not graded: 0)
+00b52dd0 no-home debt copy changed: ?GetMap@CEngineWorldMap@@QBEPAVCEngineMap@@JJ@Z
+00b52dd0 no-home debt copy changed: ?MapHasDataAtPoint@CEngineMap@@QBE_NJJ@Z
+00b52dd0 no-home pick-any copies gained 80: booked and graded EQ 0, listed (unbooked, unreached) 80, stopping 0 (static / strong copies with no address, not graded: 0)
+00b54890 no-home debt copy changed: ?GetMap@CEngineWorldMap@@QBEPAVCEngineMap@@JJ@Z
+00b54890 no-home debt copy changed: ?MapHasDataAtPoint@CEngineMap@@QBE_NJJ@Z
+00b54890 no-home debt copy changed: ?MapHasDataAtPoint@CEngineWorldMap@@QBE_NJJ@Z
+00b54890 no-home debt copy changed: ?PeekLandscapeHeight@CEngineWorldMap@@QBEMJJ@Z
+00b54890 no-home pick-any copies gained 34: booked and graded EQ 0, listed (unbooked, unreached) 34, stopping 0 (static / strong copies with no address, not graded: 0)
+00b54e30 no-home debt copy changed: ?GetMap@CEngineWorldMap@@QBEPAVCEngineMap@@JJ@Z
+00b54e30 no-home debt copy changed: ?MapHasDataAtPoint@CEngineMap@@QBE_NJJ@Z
+00b54e30 no-home debt copy changed: ?MapHasDataAtPoint@CEngineWorldMap@@QBE_NJJ@Z
+00b54e30 no-home debt copy changed: ?PeekLandscapeHeight@CEngineWorldMap@@QBEMJJ@Z
+00b54e30 no-home pick-any copies gained 9: booked and graded EQ 0, listed (unbooked, unreached) 9, stopping 0 (static / strong copies with no address, not graded: 0)
+00be6880 no-home pick-any copies gained 0: booked and graded EQ 0, listed (unbooked, unreached) 0, stopping 0 (static / strong copies with no address, not graded: 0)
+00be7d70 no-home pick-any copies gained 0: booked and graded EQ 0, listed (unbooked, unreached) 0, stopping 0 (static / strong copies with no address, not graded: 0)
+00beab40 no-home pick-any copies gained 0: booked and graded EQ 0, listed (unbooked, unreached) 0, stopping 0 (static / strong copies with no address, not graded: 1)
+00bf3860 no-home pick-any copies gained 0: booked and graded EQ 0, listed (unbooked, unreached) 0, stopping 0 (static / strong copies with no address, not graded: 0)
+00bf4570 no-home pick-any copies gained 0: booked and graded EQ 0, listed (unbooked, unreached) 0, stopping 0 (static / strong copies with no address, not graded: 0)
+00bf6130 no-home pick-any copies gained 0: booked and graded EQ 0, listed (unbooked, unreached) 0, stopping 0 (static / strong copies with no address, not graded: 0)
+00bf6160 no-home pick-any copies gained 0: booked and graded EQ 0, listed (unbooked, unreached) 0, stopping 0 (static / strong copies with no address, not graded: 0)
+00bf6930 no-home pick-any copies gained 0: booked and graded EQ 0, listed (unbooked, unreached) 0, stopping 0 (static / strong copies with no address, not graded: 0)
+00bf6d50 no-home pick-any copies gained 0: booked and graded EQ 0, listed (unbooked, unreached) 0, stopping 0 (static / strong copies with no address, not graded: 0)
+00bf8810 no-home pick-any copies gained 0: booked and graded EQ 0, listed (unbooked, unreached) 0, stopping 0 (static / strong copies with no address, not graded: 0)
+pk_all EQ 275 NOADDR 899 NEQ 0 (gained, NEQ_AMBIG included, of them debt copies changed: 0; owners' NEQ copies their HEAD objects also have, unchanged: 0; PK_DEBT copies object-identical to the landed emitter's: 0)
+harmless copies accepted: 0 (HARMLESS_used.txt); refused: 0 (HARMLESS_refused.txt)
+no-home pick-any copies gained: 0 stopping, 492 listed (unbooked, unreached; NOHOME_gained.txt)
+NOHOME_gained.txt: 492 lines in 94 (copies of one unit grouped)
+[step 6] 20:48:32 +248s
+vtgate2: 0 objects with a vftable, 0 OK, 0 as recorded in VT_ACCEPT.tsv
+vtgate2: 0 deleting destructors in these tables whose own row has another name (reported, HOME_NAME lines of land_*/vt_*.txt)
+[step 6b] 20:48:34 +250s
+new-self definers (N4_TOOLS3): 39 landed objects outside the kit define 1 of the 16 new selves (orphan cache census)
+strong-definition pre-check: 29 row objects, 114 self hits compiled, 0 clashes, 6 HEAD debt, 0 with a declared definer (judged by the link), 0 identical copies of a NODUPLICATES home fixed next (STRONGDEF.txt)
+selection-change check (tools02g): 1 symbols an owner now emits pick-any instead of NODUPLICATES, read with the new selves
+new-self check (S2_CST-2): 17 new selves (0 homes define no copy, 0 anonymous-namespace), 376 candidate objects read (40 landed compiled, 0 not compilable), 59 define the self: 59 identical pick-any copies, 0 T3 pick-any debt, 0 pre-existing outside copies listed (OUTSIDE_COPIES.txt)
+[step 7] 20:49:29 +305s
+link: no new row objects (in-place kit; the owner link 7b covers the changed rows)
+[step 7c] 20:49:29 +305s
+rename equality 00be6880: OBJEQ_RENAME PASS (0 map lines, 32 sections, 48 symbols)
+rename equality 00be7d70: OBJEQ_RENAME PASS (0 map lines, 49 sections, 77 symbols)
+rename equality 00beab40: OBJEQ_RENAME PASS (0 map lines, 7 sections, 10 symbols)
+rename equality 00bf3860: OBJEQ_RENAME PASS (0 map lines, 13 sections, 14 symbols)
+  00bf4570: $L / $T / goto label lines: kit 0, regenerated 6
+rename equality 00bf4570: OBJEQ_RENAME PASS (6 map lines, 126 sections, 198 symbols)
+rename equality 00bf6130: OBJEQ_RENAME PASS (0 map lines, 3 sections, 2 symbols)
+rename equality 00bf6160: OBJEQ_RENAME PASS (0 map lines, 3 sections, 2 symbols)
+rename equality 00bf6930: OBJEQ_RENAME PASS (0 map lines, 8 sections, 8 symbols)
+rename equality 00bf6d50: OBJEQ_RENAME PASS (0 map lines, 4 sections, 3 symbols)
+rename equality 00bf8810: OBJEQ_RENAME PASS (0 map lines, 17 sections, 23 symbols)
+[step 7d] 20:49:37 +313s
+SELECTION_CHANGE 0041c090 NODUPLICATES -> ANY stated in HOME_CHANGE.tsv ?Release@CGraphicFrameData@@QAEXXZ
+SELECTION_CHANGE 00b3f5e0 ANY -> NODUPLICATES stated in TO_STRONG.tsv (written in engine_world_map.cpp, lines 352-376 in FableWin.pdb (srclines.py), directly before PeekInterpolatedMapNormal; no other source file of Fable.exe expands it) ?PeekMapNormal@CEngineMap@@QBE?AVC3DVector@@JJ@Z
+SELECTION_CHANGE 00b43720 NODUPLICATES -> ANY stated in HOME_CHANGE.tsv ?PeekThemeId@CEngineMap@@QBEJJJJ@Z
+SELECTION_CHANGE 00b43870 NODUPLICATES -> ANY stated in HOME_CHANGE.tsv ?PeekThemeBlend@CEngineMap@@QBEEJJJ@Z
+SELECTION_CHANGE 00b439c0 NODUPLICATES -> ANY stated in HOME_CHANGE.tsv ?PeekLandscapeHeight@CEngineMap@@QBEMJJ@Z
+SELECTION_CHANGE summary: 29 rows measured, 24 unchanged, 5 changed, 0 not measured
+HOME_CHANGE 0041c090 NODUPLICATES -> ANY, as measured (inline in lib_graphic_frame.hpp, line 37 (FableWin.pdb); the body stands in engine/CGraphicFrame.h and every user expands it)
+HOME_CHANGE 00b43720 NODUPLICATES -> ANY, as measured (inline in engine_world_map_inline.hpp, lines 163-190 (FableWin.pdb); the body stands in engine/CEngineMap.h)
+HOME_CHANGE 00b43870 NODUPLICATES -> ANY, as measured (inline in engine_world_map_inline.hpp, lines 195-222 (FableWin.pdb); the body stands in engine/CEngineMap.h)
+HOME_CHANGE 00b439c0 NODUPLICATES -> ANY, as measured (inline in engine_world_map_inline.hpp, lines 228-262 (FableWin.pdb); the body stands in engine/CEngineMap.h)
+leaf equality 0041c090: LEAFEQ PASS (78 bytes, 3 relocations, map 1 lines)
+leaf equality 00b3f5e0: LEAFEQ PASS (1624 bytes, 25 relocations, map 1 lines)
+leaf equality 00b3fc40: LEAFEQ PASS (528 bytes, 9 relocations, map 1 lines)
+leaf equality 00b40260: LEAFEQ PASS (1037 bytes, 15 relocations, map 1 lines)
+leaf equality 00b40670: LEAFEQ PASS (1125 bytes, 15 relocations, map 1 lines)
+leaf equality 00b40bd0: LEAFEQ PASS (1736 bytes, 25 relocations, map 1 lines)
+leaf equality 00b412a0: LEAFEQ PASS (1081 bytes, 17 relocations, map 1 lines)
+leaf equality 00b41770: LEAFEQ PASS (777 bytes, 13 relocations, map 1 lines)
+leaf equality 00b41a80: LEAFEQ PASS (424 bytes, 8 relocations, map 1 lines)
+leaf equality 00b41c30: LEAFEQ PASS (377 bytes, 8 relocations, map 1 lines)
+leaf equality 00b43720: LEAFEQ PASS (324 bytes, 1 relocations, map 1 lines)
+leaf equality 00b43870: LEAFEQ PASS (324 bytes, 1 relocations, map 1 lines)
+leaf equality 00b439c0: LEAFEQ PASS (356 bytes, 4 relocations, map 1 lines)
+leaf equality 00b51f60: LEAFEQ PASS (292 bytes, 2 relocations, map 1 lines)
+leaf equality 00b52090: LEAFEQ PASS (142 bytes, 1 relocations, map 1 lines)
+leaf equality 00b52160: LEAFEQ PASS (235 bytes, 12 relocations, map 1 lines)
+leaf equality 00b52dd0: LEAFEQ PASS (4489 bytes, 23 relocations, map 1 lines)
+leaf equality 00b54890: LEAFEQ PASS (1431 bytes, 50 relocations, map 1 lines)
+leaf equality 00b54e30: LEAFEQ PASS (1901 bytes, 53 relocations, map 1 lines)
+[step 7b] 20:49:55 +331s
+owner link: 29 new owner objects + 0 definers: rc=0 LNK2005/LNK1169 lines=0; HEAD owner objects: rc=145 LNK2005/LNK1169 lines=16; LNK2005 symbols or definers gained 0
+[step 8] 20:49:56 +332s
+moves 0 expected 0
+addresses that gain a spelling outside EXPECTED_MOVES: 0
+[step 9] 20:50:12 +348s
+rebuild/candidates/manual/UNMATCHED_ROWS.tsv dropped 0
+rebuild/candidates/manual/UNMATCHED_NOW.tsv dropped 0
+RESERVED marked 0
+[step 10] 20:50:13 +349s
+[step end] 20:50:13 +349s
+steps (s): 0=16 0b=28 0e=1 1=7 1e=0 1b=1 2=2 2b=2 3=1 3d=1 3b=1 4=99 4c=1 4d=0 4b=18 4w=0 4p=0 5=69 6=2 6b=55 7=0 7c=8 7d=18 7b=1 8=16 9=1 10=0 total=349
+KIT_C_WEATHER_1_GATES_PASS

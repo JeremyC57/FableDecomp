@@ -1,0 +1,7 @@
+action	symbol	target	witness	note
+add	?Release@CGraphicFrameData@@QAEXXZ	0041c090	0041c090	respell_batch C_WEATHER_1: the PDB spelling, bound by 0041c090
+add	?PeekInterpolatedMapNormal@CEngineMap@@QBE?AVC3DVector@@MM@Z	00b3fc40	00b3fc40	respell_batch C_WEATHER_1: the PDB spelling, bound by 00b3fc40
+add	?PeekWaterType@CEngineMap@@QBE?AW4EWaterType@@JJ@Z	00b40670	00b40670	respell_batch C_WEATHER_1: the PDB spelling, bound by 00b40670
+add	?PeekInterpolatedWaterHeight@CEngineMap@@QBEMJJJ@Z	00b41770	00b41770	respell_batch C_WEATHER_1: the PDB spelling, bound by 00b41770
+add	?PeekWaterHeight@CEngineMap@@QBEMJJ@Z	00b41a80	00b41a80	respell_batch C_WEATHER_1: the PDB spelling, bound by 00b41a80
+add	?PeekInterpolatedWaterDepth@CEngineMap@@QBEMJJJ@Z	00b41c30	00b41c30	respell_batch C_WEATHER_1: the PDB spelling, bound by 00b41c30

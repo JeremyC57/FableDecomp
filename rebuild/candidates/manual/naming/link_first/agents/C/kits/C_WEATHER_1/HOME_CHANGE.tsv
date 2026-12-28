@@ -1,0 +1,5 @@
+address	from	to	rule
+0041c090	NODUPLICATES	ANY	inline in lib_graphic_frame.hpp, line 37 (FableWin.pdb); the body stands in engine/CGraphicFrame.h and every user expands it
+00b43720	NODUPLICATES	ANY	inline in engine_world_map_inline.hpp, lines 163-190 (FableWin.pdb); the body stands in engine/CEngineMap.h
+00b43870	NODUPLICATES	ANY	inline in engine_world_map_inline.hpp, lines 195-222 (FableWin.pdb); the body stands in engine/CEngineMap.h
+00b439c0	NODUPLICATES	ANY	inline in engine_world_map_inline.hpp, lines 228-262 (FableWin.pdb); the body stands in engine/CEngineMap.h
