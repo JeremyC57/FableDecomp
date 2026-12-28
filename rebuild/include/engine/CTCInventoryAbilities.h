@@ -124,6 +124,10 @@ public:
     void SetAbilityAsAvailable(EHeroAbility ability, bool available, bool reassign);                             // 0x005F6BD6
     bool IsAbleToUseAbility(EHeroAbility ability, bool checkCost) const;                                         // 0x005EE49A
 #endif
+#ifdef FABLE_RETAIL_CTCINVENTORYABILITIES_RESETASSIGNEDPC
+    // Nested opt-in (row 0x005F6A6F): ?ResetAssignedAbilitiesPC@CTCInventoryAbilities@@QAEXXZ (Ego_r.pdb + FableWin.pdb), out of line in retail.
+    void ResetAssignedAbilitiesPC();                                                                             // 0x005F6A6F
+#endif
 #ifdef FABLE_RETAIL_CTCINVENTORYABILITIES_BUTTONS
     // Nested opt-in (chunk 1008b, row 0x005F6BD6 SetAbilityAsAvailable): Ego_r.pdb / FableWin.pdb spellings, out of line in retail:
     // ?SetAbilityToButton@CTCInventoryAbilities@@QAEXW4EHeroAbility@@J_N@Z 0x005F6423 (landed) and
@@ -155,6 +159,14 @@ public:
 #endif
     long GetNumAssignedAbilityRows() const;                                                                      // 0x005EE183
     long GetNumAssignedReceivedExpressions() const;                                                              // 0x005EE24B
+#endif
+#ifdef FABLE_RETAIL_CTCINVENTORYABILITIES_ADDABILITYTOCORRECTLIST
+    // Opt-in (row 0x005EEFB7 and its caller 0x005F05E5; needs FABLE_RETAIL_CCHARSTRING): Ego_r.pdb / FableWin.pdb private const members.
+    // Declarations only: no layout change.
+private:
+    CCharString GetAbilityInventoryThingName(EHeroAbility ability) const;                                        // 0x005EDD04
+    void AddAbilityToCorrectList(EHeroAbility ability, std::vector<CCharString>& owned, std::vector<CCharString>& notOwned) const;   // 0x005EEFB7
+public:
 #endif
 #ifdef FABLE_RETAIL_CTCINVENTORYABILITIES_PRIORITISED
     // Opt-in (agentSND, 2026-11-10, rows 0x005F64DD / 0x005F6793 CycleAssignedAbilities / CycleAssignedExpressions): Ego_r.pdb +

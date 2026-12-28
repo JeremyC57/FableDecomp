@@ -47,7 +47,12 @@ public:
     // (inline in retail: IsProperSubsetOf 0x00AD8CA0 expands them around the map find call 0x006699C0).
     unsigned long GetGroupCount() const { return Groups.size(); }
     unsigned long GetGroup(unsigned long index) const { return Groups[index]; }
+#ifdef FABLE_RETAIL_CVERTEXGROUPBLOCK_HASGROUP_NAMED_ITERATOR
+    // Per-TU opt-in (row 0x00AD8ED0): the find result is a named iterator, end() is read again behind it (`cmp edx,[ebx+0Ch]` 0x00AD8FB3).
+    bool HasGroup(unsigned long group) const { std::map<unsigned long,long>::const_iterator it=GroupToIndexMap.find(group); return it!=GroupToIndexMap.end(); }
+#else
     bool HasGroup(unsigned long group) const { return GroupToIndexMap.find(group)!=GroupToIndexMap.end(); }
+#endif
 #ifdef FABLE_RETAIL_CVERTEXGROUPBLOCK_CLEAR_DECL
     // Per-TU opt-in (row 0x00AD90C0): ?Clear@CVertexGroupBlock@@QAEXXZ (Ego_r.pdb, FableWin.pdb), declaration only.
     void Clear();                           // 0x00AD90C0

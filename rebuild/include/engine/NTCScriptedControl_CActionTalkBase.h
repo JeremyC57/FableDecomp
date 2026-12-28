@@ -19,6 +19,15 @@ protected:
     float GetSpeechDurationSeconds() const;
     bool IsSoundPlaying() const { return SoundStartedPlaying; }
     virtual void DisplayText() = 0;
+#ifdef FABLE_RETAIL_CACTIONTALKBASE_GLOBALUSECAMERATAGS
+    // Opt-in (row 0x0088E500): FableWin.pdb 0x02A8AA80 ?SetGlobalUseCameraTags@CActionTalkBase@NTCScriptedControl@@SIX_N@Z, public
+    // static, inline in retail; the private static flag (Ego_d.pdb) is at 0x01380C30. No layout change.
+public:
+    static void FABLE_FASTCALL SetGlobalUseCameraTags(bool use) { GlobalUseCameraTags = use; }
+private:
+    static bool GlobalUseCameraTags;                                    // 0x01380C30
+protected:
+#endif
 #ifdef FABLE_RETAIL_CACTIONTALKBASE_RESETLASTCAMERATAGINDEX
     // Opt-in (account C, row 0x0089B110 CGameScriptInterface::StartMovieSequence): ?ResetLastCameraTagIndex@CActionTalkBase@NTCScriptedControl@@SIXXZ is a
     // function symbol of FableWin.pdb and Ego_d.pdb (none in Ego_r.pdb); expanded at 0x0089B1EF. The two private statics are data symbols of all three:

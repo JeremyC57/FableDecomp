@@ -424,6 +424,11 @@ public:
     unsigned char    Priority;                               // +0x11
     bool             Enabled;                                // +0x12
     unsigned char    _pad_0x13[0x1];                         // +0x13
+#ifdef FABLE_RETAIL_CAISTATEGROUPBASE_DESTROYITEM_DECL
+    // Retail opt-in (row 0x008FD1B0): declaration of 0x008FD1B0 only, under its decided name and types; off by default, no layout change.
+protected:
+    void DestroyItem(const class CCharString& itemName);   // 0x008FD1B0
+#endif
 };
 #pragma pack(pop)
 

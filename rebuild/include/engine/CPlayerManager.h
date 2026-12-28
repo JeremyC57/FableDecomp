@@ -66,6 +66,16 @@ private:
     long                    PlayerNeutral;                   // +0x18
     long                    MainPlayer;                      // +0x1c
     unsigned char           HeroSwapPlayerScriptNames[0xc];  // +0x20 vector<CCharString>
+#ifdef FABLE_RETAIL_CPLAYERMANAGER_GETSPIRITSCORETEXT_DECL
+    // Retail opt-in (row 0x00644424): declaration of 0x0044A2A0 only, under its decided name and types; off by default, no layout change.
+public:
+    bool GetSpiritScoreText(long, class CWideString&) const;   // 0x0044A2A0
+#endif
+#ifdef FABLE_RETAIL_CPLAYERMANAGER_GETMULTIPLAYERCOLOUR_DECL
+    // Retail opt-in (row 0x00449B60): declaration of 0x00449B60 only, under its decided name and types; off by default, no layout change.
+public:
+    class CRGBColour GetMultiplayerColour(long player) const;   // 0x00449B60
+#endif
 };
 FABLE_STATIC_ASSERT_AT(57, sizeof(CPlayerManager) == 0x2c);
 #else
@@ -124,6 +134,16 @@ public:
     // Add-only opt-in (naming agent NF289, 2026-11-23, binder 0x004166A8 CMainGameComponent::CreatePlayers): Ego_r.pdb / FableWin.pdb
     // ?CreatePlayers@CPlayerManager@@QAEXXZ (out of line at 0x0044A530, the landed self row). Declaration only: no layout change.
     void CreatePlayers();                                            // 0x0044A530
+#endif
+#ifdef FABLE_RETAIL_CPLAYERMANAGER_GETSPIRITSCORETEXT_DECL
+    // Retail opt-in (row 0x00644424): declaration of 0x0044A2A0 only, under its decided name and types; off by default, no layout change.
+public:
+    bool GetSpiritScoreText(long, class CWideString&) const;   // 0x0044A2A0
+#endif
+#ifdef FABLE_RETAIL_CPLAYERMANAGER_GETMULTIPLAYERCOLOUR_DECL
+    // Retail opt-in (row 0x00449B60): declaration of 0x00449B60 only, under its decided name and types; off by default, no layout change.
+public:
+    class CRGBColour GetMultiplayerColour(long player) const;   // 0x00449B60
 #endif
 };
 #pragma pack(pop)

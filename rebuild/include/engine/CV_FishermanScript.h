@@ -37,7 +37,18 @@ public:
     long FishermanTasks;                                                 // +0x54
     class CFisherman : public CEntityScriptBase {
     public:
+#ifdef FABLE_RETAIL_CV_FISHERMANSCRIPT_CFISHERMAN_ALLOC_INCLASS
+        // Opt-in: constructor and Alloc in the class (FableWin.pdb marks every nested entity-script Alloc inline), so that a unit that takes
+        // Alloc's address writes the class table 0x00E7B7B0 stores, and with it the in-class Main.
+        CFisherman(CV_FishermanScript& parent, CScriptDataBase* data, const CScriptThing& me)
+            : CEntityScriptBase(parent.Game, me), ParentClass(&parent) { PMasterData = (CQ_SunnyvaleMasterData*)data; }
+        static CCountedPointer<CEntityScriptBase> FABLE_FASTCALL Alloc(CV_FishermanScript& parent, CScriptDataBase* data, const CScriptThing& me)
+        {
+            return CCountedPointer<CEntityScriptBase>(new CFisherman(parent, data, me));   // 0x00E7B7B0
+        }
+#else
         static CCountedPointer<CEntityScriptBase> FABLE_FASTCALL Alloc(CV_FishermanScript&, CScriptDataBase*, const CScriptThing&); // 0x00E7B7B0
+#endif
         virtual CScriptBase* GetParentScript() const;                    // 0x00E7B850
     protected:
         CV_FishermanScript* ParentClass;                                 // +0x14
@@ -79,7 +90,16 @@ public:
         : CEntityScriptBase(*parent.Game, me), ParentClass(parent) { PMasterData = (CQ_SunnyvaleMasterData*)data; }
 #endif
 public:
+#ifdef FABLE_RETAIL_CV_FISHERMANSCRIPT_CFISHERMANWASP_ALLOC_INCLASS   // Opt-in: as CFisherman's
+    CFishermanWasp(CV_FishermanScript& parent, CScriptDataBase* data, const CScriptThing& me)
+        : CEntityScriptBase(parent.Game, me), ParentClass(parent) { PMasterData = (CQ_SunnyvaleMasterData*)data; }
+    static CCountedPointer<CEntityScriptBase> FABLE_FASTCALL Alloc(CV_FishermanScript& parent, CScriptDataBase* data, const CScriptThing& me)
+    {
+        return CCountedPointer<CEntityScriptBase>(new CFishermanWasp(parent, data, me));   // 0x00E7BA40
+    }
+#else
     static CCountedPointer<CEntityScriptBase> FABLE_FASTCALL Alloc(CV_FishermanScript&, CScriptDataBase*, const CScriptThing&);
+#endif
     virtual CScriptBase* GetParentScript() const;
 protected:
     CV_FishermanScript& ParentClass;

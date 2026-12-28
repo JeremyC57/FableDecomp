@@ -85,7 +85,11 @@ public:
     T* Get() const { return GetPointer(); }
     T* operator->()const { return GetPointer(); }
 #else
+#ifdef FABLE_RETAIL_CINTELLIGENTPOINTER_POINTEE_OPAQUE
+    T* Get() const { return (T*)GetPItem(); }
+#else
     T* Get() const { return static_cast<T*>(GetPItem()); }             // FableWin ?Get@?$CIntelligentPointer@..@@QBEPAV..@XZ
+#endif
 #ifdef FABLE_RETAIL_CINTELLIGENTPOINTER_ARROW_ASSERTED_BODY
     // Opt-in (agentR w22, 2026-11-15, row 0x00652FA4 NPlayerGui::CDrawQuickAccessIcons::Draw; replaces the FITTED ARROW_CHECKED_LOCALS
     // text there): the debug body with its one assert. FableWin.pdb ??C?$CIntelligentPointer@..@@QBEPAV..@XZ is 336 bytes / 92 instructions
@@ -178,7 +182,11 @@ private:
 #if defined(FABLE_RETAIL_CINTELLIGENTPOINTER_GET_ORIGINAL_CHAIN) || defined(FABLE_RETAIL_CINTELLIGENTPOINTER_COPY_ORIGINAL_CHAIN) || defined(FABLE_RETAIL_CINTELLIGENTPOINTER_DEREFERENCE)
     T* GetPointer()const{return static_cast<T*>(GetPItem());}
 #endif
-#if defined(FABLE_RETAIL_CTCTARGETINGAI_ATTACK) || defined(FABLE_RETAIL_CINTELLIGENTPOINTER_ORIGINAL_SETPTR_PASS22)
+#ifdef FABLE_RETAIL_CINTELLIGENTPOINTER_POINTEE_OPAQUE
+    // Opt-in for TUs in which T is only declared or is a row model without its bases: CBaseObject is the first base of every pointee
+    // (offset 0), so the conversion is the same address as the static_cast below. Same bytes; no layout change.
+    void SetPointer(const T* pointer) { SetPItem((CBaseObject*)pointer); }
+#elif defined(FABLE_RETAIL_CTCTARGETINGAI_ATTACK) || defined(FABLE_RETAIL_CINTELLIGENTPOINTER_ORIGINAL_SETPTR_PASS22)
 #ifdef FABLE_RETAIL_GROUP_ACTION_FACING
     void SetPointer(T* pointer) {
         SetPItem(const_cast<CBaseObject*>(static_cast<const CBaseObject*>(pointer)));
@@ -336,6 +344,13 @@ FABLE_STATIC_ASSERT_AT(32281, sizeof(CIntelligentPointer<CThingAICreature>) == 8
 #pragma optimize("",on)
 #endif
 #endif
+#ifdef FABLE_RETAIL_CINTELLIGENTPOINTER_CTHING_DTOR_FORCEINLINE
+// Inline-budget: rows 0x007A0D90 and 0x007A16F0 (one source file). Retail expands this destructor there (a direct call of the base destructor
+// 0x00A01C10) at a scope end where it calls ~CCountedPointer 0x007A3200; the row spells that call with inline_depth(0) at the brace.
+#include "fable_compiler.h"
+class CThing;
+template<> FABLE_FORCEINLINE CIntelligentPointer<CThing>::~CIntelligentPointer() {}
+#endif
 #ifdef FABLE_RETAIL_CINTELLIGENTPOINTER_CTHINGDEADCREATURE_SIZE_BODY
 // Fidelity: scaffolding, not retail. The scalar deleting destructor at 008FEA41 is compiled for size; same form as the
 // CThingAICreature block above. Include before any row-head optimize pragma (the restore uses optimize("",on)).
@@ -351,4 +366,40 @@ FABLE_STATIC_ASSERT_AT(8000, sizeof(CIntelligentPointer<CThingDeadCreature>) == 
 #pragma optimize("",on)
 #endif
 #endif
+// Speed deleting destructors. Fidelity: scaffolding, not retail. The home of each scalar deleting destructor below is compiled for speed; a TU that sets
+// optimize("s",on) after this header would emit it for size. VC7.1 assigns the generated function's mode when it reads the next declaration.
+// Include before any row-head optimize pragma.
+#ifdef FABLE_RETAIL_CINTELLIGENTPOINTER_CTHING_SPEED_DELETE   // home 0x004A9710
+class CThing;
+template<> inline CIntelligentPointer<CThing>::CIntelligentPointer() {}
+FABLE_STATIC_ASSERT_AT(8101, sizeof(CIntelligentPointer<CThing>) == 8);
+#endif
+#ifdef FABLE_RETAIL_CINTELLIGENTPOINTER_CTHING_CONST_SPEED_DELETE   // home 0x0048A4F0
+class CThing;
+template<> inline CIntelligentPointer<const CThing>::CIntelligentPointer() {}
+FABLE_STATIC_ASSERT_AT(8102, sizeof(CIntelligentPointer<const CThing>) == 8);
+#endif
+#ifdef FABLE_RETAIL_CINTELLIGENTPOINTER_CTHINGPLAYERCREATURE_SPEED_DELETE   // home 0x0044AA60
+class CThingPlayerCreature;
+template<> inline CIntelligentPointer<CThingPlayerCreature>::CIntelligentPointer() {}
+FABLE_STATIC_ASSERT_AT(8103, sizeof(CIntelligentPointer<CThingPlayerCreature>) == 8);
+#endif
+#ifdef FABLE_RETAIL_CINTELLIGENTPOINTER_CTHINGBUILDING_SPEED_DELETE   // home 0x0050F3A0
+class CThingBuilding;
+template<> inline CIntelligentPointer<CThingBuilding>::CIntelligentPointer() {}
+FABLE_STATIC_ASSERT_AT(8104, sizeof(CIntelligentPointer<CThingBuilding>) == 8);
+#endif
+#ifdef FABLE_RETAIL_CINTELLIGENTPOINTER_CVILLAGETASKTORCH_SIZE_DELETE   // home 0x008FEA5D, compiled for size
+class CVillageTaskTorch;
+template<> inline CIntelligentPointer<CVillageTaskTorch>::CIntelligentPointer();
+#ifdef _MSC_VER
+#pragma optimize("s",on)
+#endif
+template<> inline CIntelligentPointer<CVillageTaskTorch>::CIntelligentPointer() {}
+FABLE_STATIC_ASSERT_AT(8105, sizeof(CIntelligentPointer<CVillageTaskTorch>) == 8);
+#ifdef _MSC_VER
+#pragma optimize("",on)
+#endif
+#endif
+// end of the speed deleting destructors
 #endif

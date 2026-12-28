@@ -45,6 +45,11 @@ protected:
 public:
     static ETCInterfaceType FABLE_FASTCALL StatGetInterfaceType() { return TCI_HERO_RECEIVE_ITEMS; }
     void GiveItem(CThingObject& item, bool flag);                        // 0x007CAB30
+#ifdef FABLE_RETAIL_CTCHERORECEIVEITEMS_GIVEITEMS
+    // Opt-in (row 0x0074EE90 CTCContainerRewardHero::RewardHeroWithItems): both PDBs' GiveItems, out of line at 0x007CA9E0 (landed). Declaration only;
+    // needs fable_string.h and stlport/fable_containers.h before this header.
+    void GiveItems(const std::vector<std::pair<long, CCharString> >& items, CThing& giver, bool showMessage);   // 0x007CA9E0
+#endif
 #ifdef FABLE_RETAIL_CTCHERORECEIVEITEMS_PICKEDUP
     // Retail opt-in (chunk 2039, row 0x006ACA30 CThingPlayerCreature::OnCollisionWithObject): Ego_r.pdb / FableWin.pdb
     // ?HasPickedUpItem@CTCHeroReceiveItems@@QBE_NJ@Z and ?SetItemAsPickedUp@CTCHeroReceiveItems@@QAEXJ@Z, out of line in retail at

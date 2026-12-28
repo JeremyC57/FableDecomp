@@ -275,6 +275,11 @@ protected:
     bool UseSafeBinaryFormat;
     unsigned char _pad_0xc1[3];
     unsigned char RecompiledDefs[12];
+#ifdef FABLE_RETAIL_CDEFINITIONMANAGER_SCRAMBLEDEFS_DECL
+    // Retail opt-in (row 0x004189C2): declaration of 0x009AC9E0 only, under its decided name and types; off by default, no layout change.
+public:
+    void ScrambleDefs(bool value);   // 0x009AC9E0
+#endif
 };
 FABLE_STATIC_ASSERT_AT(146, sizeof(CDefinitionManager)==0xd0);
 #if defined(FABLE_RETAIL_CDEFINITIONMANAGER_INSTANTIATESUBDEF) && !defined(FABLE_RETAIL_DEFINITION_INDEX_OWNER)
@@ -351,7 +356,7 @@ bool CDefinitionManager::GetDef(long index,CDefPointer<const T>* out)const
 // point. Each body is the template body above with T = the def type, token for token, and needs the REREAD SetDynamicCast. Each pair
 // ends with optimize("", on), which restores the command-line default (VC7.1 has no push / pop for optimize), so this is valid only in a
 // TU with no optimize pragma above this include.
-#if defined(FABLE_RETAIL_CDEFINITIONMANAGER_GETDEF_CTHINGBASEDEF_SIZE_BODY) || defined(FABLE_RETAIL_CDEFINITIONMANAGER_GETDEF_CTHINGOBJECTDEF_SIZE_BODY) || defined(FABLE_RETAIL_CDEFINITIONMANAGER_GETDEF_CUIMISCTHINGSDEF_SIZE_BODY) || defined(FABLE_RETAIL_CDEFINITIONMANAGER_GETDEF_CEXPRESSIONDEF_SIZE_BODY)
+#if defined(FABLE_RETAIL_CDEFINITIONMANAGER_GETDEF_CTHINGBASEDEF_SIZE_BODY) || defined(FABLE_RETAIL_CDEFINITIONMANAGER_GETDEF_CTHINGOBJECTDEF_SIZE_BODY) || defined(FABLE_RETAIL_CDEFINITIONMANAGER_GETDEF_CUIMISCTHINGSDEF_SIZE_BODY) || defined(FABLE_RETAIL_CDEFINITIONMANAGER_GETDEF_CUIMISCTHINGSDEF_SIZE_BODY_EXPANDED) || defined(FABLE_RETAIL_CDEFINITIONMANAGER_GETDEF_CEXPRESSIONDEF_SIZE_BODY)
 #ifndef FABLE_RETAIL_CDEFPOINTER_SETDYNAMICCAST_REREAD
 #error the GetDef<T> size-body opt-ins need FABLE_RETAIL_CDEFPOINTER_SETDYNAMICCAST_REREAD (the retail re-reading SetDynamicCast)
 #endif
@@ -404,12 +409,20 @@ bool CDefinitionManager::GetDef<CThingObjectDef>(long index,CDefPointer<const CT
 #pragma optimize("", on)
 #endif
 #endif
-#ifdef FABLE_RETAIL_CDEFINITIONMANAGER_GETDEF_CUIMISCTHINGSDEF_SIZE_BODY
+#if defined(FABLE_RETAIL_CDEFINITIONMANAGER_GETDEF_CUIMISCTHINGSDEF_SIZE_BODY) || defined(FABLE_RETAIL_CDEFINITIONMANAGER_GETDEF_CUIMISCTHINGSDEF_SIZE_BODY_EXPANDED)
+// _SIZE_BODY_EXPANDED (rows 0x005FF190 0x0060C900 0x0060EEB0): the same size body without the noinline, for a file in which Fable.exe expands the lookup
+// (CTCInventoryMap::CreateMapMarkers 0x005FFEA0..0x005FFEDA); the out-of-line copy is still 0x0042B312. One of the two per file.
+// Inline-budget: noinline (_SIZE_BODY without _EXPANDED) -- callers of the size body 0x0042B312; visible without it, row 0x0060C900 expands the lookup at
+//   0x0060D069 too (9,699 for 9,635 bytes; that row stops it with inline_depth(0) at the call).
 namespace NUISystem { class CUIMiscThingsDef; }
 #if defined(_MSC_VER)
 #pragma optimize("y", off)
 #pragma optimize("s", on)
-template<> __declspec(noinline) inline
+template<>
+#ifndef FABLE_RETAIL_CDEFINITIONMANAGER_GETDEF_CUIMISCTHINGSDEF_SIZE_BODY_EXPANDED
+__declspec(noinline)
+#endif
+inline
 #else
 template<> inline
 #endif
@@ -1078,6 +1091,11 @@ public:
     unsigned char                       _pad_0xc1[0x1];      // +0xc1
     unsigned char                       _pad_0xc2[0x2];      // +0xc2
     unsigned char                       RecompiledDefs[0xc]; // +0xc4 map<unsigned_long,CDefPointer<CDefClassBase>,std::less<unsigned_long>,std::allocator<std::pair<unsigned_long_const_,CDefPointer<CDefClassBase>_>_>_> (retail 12-byte STLport map)
+#ifdef FABLE_RETAIL_CDEFINITIONMANAGER_SCRAMBLEDEFS_DECL
+    // Retail opt-in (row 0x004189C2): declaration of 0x009AC9E0 only, under its decided name and types; off by default, no layout change.
+public:
+    void ScrambleDefs(bool value);   // 0x009AC9E0
+#endif
 };
 #pragma pack(pop)
 

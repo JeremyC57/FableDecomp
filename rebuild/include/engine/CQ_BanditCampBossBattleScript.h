@@ -1026,7 +1026,8 @@ public:
         virtual CScriptBase* GetParentScript() const;
 #endif
     private:
-#ifdef FABLE_RETAIL_BANDIT_CAMP_ASSASSIN_INCLASS_MAIN_PASS30
+// FABLE_RETAIL_BANDIT_CAMP_ASSASSIN_MAIN_DECL_ONLY: for the units of Alloc and GetParentScript, which reach Main through the class table only.
+#if defined(FABLE_RETAIL_BANDIT_CAMP_ASSASSIN_INCLASS_MAIN_PASS30) && !defined(FABLE_RETAIL_BANDIT_CAMP_ASSASSIN_MAIN_DECL_ONLY)
         virtual void Main()
         {
             TRetVoid _Fail_Val;
@@ -1138,7 +1139,8 @@ public:
         virtual CScriptBase* GetParentScript() const;
 #endif
     private:
-#ifdef FABLE_RETAIL_BANDIT_CAMP_ASSASSIN_INCLASS_MAIN_PASS30
+// FABLE_RETAIL_BANDIT_CAMP_ASSASSIN_MAIN_DECL_ONLY: for the units of Alloc and GetParentScript, which reach Main through the class table only.
+#if defined(FABLE_RETAIL_BANDIT_CAMP_ASSASSIN_INCLASS_MAIN_PASS30) && !defined(FABLE_RETAIL_BANDIT_CAMP_ASSASSIN_MAIN_DECL_ONLY)
         virtual void Main()
         {
             TRetVoid _Fail_Val;

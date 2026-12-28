@@ -279,6 +279,9 @@ FABLE_STATIC_ASSERT_AT(175, sizeof(NScript::CQ_NewOakValeIntroScript::CNOVI_Barr
 namespace NScript {
 class CQ_NewOakValeIntroScript::CNOVI_AffairWife : public CEntityScriptBase {
 public:
+#ifdef FABLE_RETAIL_CQ_NEWOAKVALEINTROSCRIPT_CNOVI_AFFAIRWIFE_CTOR   // Opt-in: Alloc 0x00DB29A0 expands this constructor
+    CNOVI_AffairWife(CQ_NewOakValeIntroScript&, CScriptDataBase*, const CScriptThing&);
+#endif
     static CCountedPointer<CEntityScriptBase> FABLE_FASTCALL Alloc(CQ_NewOakValeIntroScript&, CScriptDataBase*, const CScriptThing&); // 0x00DB29A0
     virtual CScriptBase* GetParentScript() const;                        // 0x00DB2A40
 private:
@@ -293,6 +296,9 @@ protected:
 };
 class CQ_NewOakValeIntroScript::CNOVI_TeddyGirl : public CEntityScriptBase {
 public:
+#ifdef FABLE_RETAIL_CQ_NEWOAKVALEINTROSCRIPT_CNOVI_TEDDYGIRL_CTOR   // Opt-in: Alloc 0x00DAEF50 expands this constructor
+    CNOVI_TeddyGirl(CQ_NewOakValeIntroScript&, CScriptDataBase*, const CScriptThing&);
+#endif
     static CCountedPointer<CEntityScriptBase> FABLE_FASTCALL Alloc(CQ_NewOakValeIntroScript&, CScriptDataBase*, const CScriptThing&); // 0x00DAEF50
     virtual CScriptBase* GetParentScript() const;                        // 0x00DAEFF0
 private:

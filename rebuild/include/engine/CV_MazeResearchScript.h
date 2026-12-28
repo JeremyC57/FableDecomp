@@ -29,6 +29,11 @@ public:
     struct EmitVftable;
     CV_MazeResearchScript(CScriptDataBase* data, CGameScriptInterfaceBase& game, EmitVftable*) : CLevelScriptBase<CQ_SunnyvaleMasterData>(data, game) { }
 #endif
+#ifdef FABLE_RETAIL_CV_MAZERESEARCHSCRIPT_CTOR
+public:
+    // Opt-in (row 0x00EA76E0): the constructor, FableWin.pdb ??0CV_MazeResearchScript@NScript@@QAE@PAVCScriptDataBase@@AAVCGameScriptInterfaceBase@@@Z.
+    CV_MazeResearchScript(CScriptDataBase* data, CGameScriptInterfaceBase& game);   // 0x00EA76E0
+#endif
 public:
     virtual void RegisterMain();                                         // 0x00EA7760 (slot 1)
     virtual void Main();                                                 // 0x00EA7800 (slot 2)
@@ -63,7 +68,7 @@ private:
     virtual void Init();
 };
 }
-FABLE_STATIC_ASSERT(sizeof(NScript::CV_MazeResearchScript::CHistoryBookcase) == 0x1c);
+FABLE_STATIC_ASSERT_AT(66, sizeof(NScript::CV_MazeResearchScript::CHistoryBookcase) == 0x1c);
 #endif // FABLE_RETAIL_CV_MAZERESEARCHSCRIPT_CHISTORYBOOKCASE
 #endif // FABLE_RETAIL_NSCRIPT
 #endif // FABLE_ENGINE_CV_MAZERESEARCHSCRIPT_H

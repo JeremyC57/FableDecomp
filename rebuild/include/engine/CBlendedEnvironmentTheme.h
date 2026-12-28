@@ -15,6 +15,11 @@ class CEnvironmentLookupTexture;
 class CBlendedEnvironmentTheme {
 public:
     CBlendedEnvironmentTheme();
+#ifdef FABLE_RETAIL_CBLENDEDENVIRONMENTTHEME_COPY_CTOR_DECL
+    // Opt-in (Q08, row 0x00889880 and the vector members of this class): the copy constructor 0x008894A0 is called out of line by the vector helpers in
+    // Fable.exe. Declaration only: the implicit one also makes the unit write copies of the vector<float> / CArray<float> copy constructors it does not use.
+    CBlendedEnvironmentTheme(const CBlendedEnvironmentTheme& other);         // 0x008894A0
+#endif
 #ifndef FABLE_RETAIL_PALETTE_THEME_DTOR_IMPLICIT_PASS30
     ~CBlendedEnvironmentTheme();
 #endif

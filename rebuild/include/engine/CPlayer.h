@@ -300,6 +300,10 @@ public:
     // 0x00493400 / SetControlledCreature 0x00493570 between them in both): ?GetPPlayerCharacterThing@CPlayer@@QBEPAVCThing@@XZ
     // (`add ecx,34h ; jmp GetPItem`: PlayerCharacter), ?PeekPControlledCreature@CPlayer@@QBEPBVCThingPlayerCreature@@XZ (+0x2c).
     CThing* GetPPlayerCharacterThing() const;                    // 0x00487B70
+#ifdef FABLE_RETAIL_CPLAYER_SETPLAYERCHARACTER
+    // Per-TU opt-in (off by default; row 0x00487B80): Ego_r.pdb 0x00493400 / FableWin.pdb ?SetPlayerCharacter@CPlayer@@QAEXPAVCThingPlayerCreature@@@Z.
+    void SetPlayerCharacter(CThingPlayerCreature* creature);     // 0x00487B80
+#endif
     const CThingPlayerCreature* PeekPControlledCreature() const; // 0x00487DD0
     // Retail opt-in (chunk 718): Ego_r.pdb / FableWin.pdb ?DrawFreeCamDebug@CPlayer@@QBEXPBVC2DBoxF@@ABVCFontBank@@@Z (retail 0x00487570).
     void DrawFreeCamDebug(const C2DBoxF* box, const CFontBank& font) const;   // 0x00487570
@@ -687,6 +691,11 @@ public:
     // row 0x0048A1A0: ?InitPlayerHeroLogBook@CPlayer@@AAEXXZ
 private:
     void InitPlayerHeroLogBook();
+#endif
+#ifdef FABLE_RETAIL_CPLAYER_INITPLAYERGUI_DECL
+    // Retail opt-in (row 0x00487FB0): declaration of 0x00487FB0 only, under its decided name and types; off by default, no layout change.
+private:
+    void InitPlayerGui();   // 0x00487FB0
 #endif
 };
 #pragma pack(pop)

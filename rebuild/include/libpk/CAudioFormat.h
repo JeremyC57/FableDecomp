@@ -34,5 +34,10 @@ struct CAudioFormat {
         m_codec = 0;
     }
 #endif
+#ifdef FABLE_RETAIL_CAUDIOFORMAT_CHECKPLAYABLE_DECL
+    // Retail opt-in (row 0x00C26090): declaration of 0x00C2D7B0 only, under its decided name and types; off by default, no layout change.
+public:
+    long CheckPlayable();   // 0x00C2D7B0
+#endif
 };
 #endif

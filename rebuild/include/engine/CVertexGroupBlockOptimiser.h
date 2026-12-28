@@ -12,6 +12,12 @@ public:
     // FableWin 0x034F9BE0, retail PaintCurrentBlockSegment expands this mutable index.
     CVertexGroupBlock& operator[](unsigned long i) { return Blocks[i]; }
 #endif
+#ifdef FABLE_RETAIL_CVERTEXGROUPBLOCKOPTIMISER_COUNTREMAININGGROUPS
+public:
+    // FableWin.pdb / Ego_d.pdb names; inline in retail (0x00AD8ED0).
+    unsigned long GetBlockCount() const { return Blocks.size(); }
+    const CVertexGroupBlock& operator[](unsigned long i) const { return Blocks[i]; }
+#endif
 };
 
 class CVertexGroupBlockOptimiser {
@@ -55,6 +61,10 @@ private:
     unsigned long CalcMinimumBlocks(const CArray<unsigned long>&, unsigned long&, CArray<bool>&,
                                     unsigned long, unsigned long);
     unsigned long CalcCurrentBestTheoreticalResult();
+#ifdef FABLE_RETAIL_CVERTEXGROUPBLOCKOPTIMISER_COUNTREMAININGGROUPS
+    // Opt-in (row 0x00AD8ED0): Ego_r.pdb ?CountRemainingGroups@CVertexGroupBlockOptimiser@@ABEKXZ.
+    unsigned long CountRemainingGroups() const;
+#endif
 };
 #endif // FABLE_RETAIL_CVERTEXGROUPBLOCKOPTIMISER_PASS30
 #endif

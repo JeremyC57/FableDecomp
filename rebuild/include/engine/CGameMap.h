@@ -11,12 +11,26 @@
 // CMap is a friend. Inline bodies: FableWin.pdb debug sizes (fwsize, chunk 2055 scout/fwsize.txt).
 #include <stddef.h>
 #include "rebuild_abi.h"
+#ifdef FABLE_RETAIL_CGAMEMAP_INLINE_DTOR
+#include "fable_compiler.h"
+#endif
 #include "stlport/fable_containers.h"
 #include "engine/CBaseClassNonCopyable.h"
 #include "engine/C2DCoordI.h"
 class CWorld;class CMap;
+#ifdef FABLE_RETAIL_CGAMEMAP_CTOR
+// Opt-in (row 0x006B7760): Ego_r.pdb CGameMapInit, 8 bytes; the constructor reads both words (0x006B779D, 0x006B77A2).
+class CGameMapInit {
+public:
+    long SizeX;                                                                    // +0x00
+    long SizeY;                                                                    // +0x04
+};
+#endif
 class CGameMapCell {
 public:
+#ifdef FABLE_RETAIL_CGAMEMAP_CTOR
+    CGameMapCell() { }                                                             // leaves the cell unwritten (0x006B77CC passes raw frame bytes)
+#endif
     // FableWin.pdb ?SetAtmosTheme@CGameMapCell@@QAEXJE@Z (11i/24b), ?SetAtmosBlend@CGameMapCell@@QAEXJE@Z (11i/25b),
     // ?SetSoundTheme@CGameMapCell@@QAEXC@Z (10i/22b): plain /Od of these texts gives exactly those sizes (fwsize SAME).
     void SetAtmosTheme(long index, unsigned char theme) { AtmosThemes[index] = theme; }
@@ -46,7 +60,13 @@ private:
 class CGameMap : public CBaseClassNonCopyable {
     friend class CMap;
 public:
+#ifdef FABLE_RETAIL_CGAMEMAP_INLINE_DTOR
+    // Opt-in (row 0x006B7760): the class's own unit sees the empty body (??1 0x006B7570); its ??_G 0x006B81A0 has it expanded.
+    // Inline-budget: FABLE_FORCEINLINE -- ??_G; a plain inline body is called there (30 bytes) because the constructor makes the vtable first.
+    virtual FABLE_FORCEINLINE ~CGameMap() { }
+#else
     virtual ~CGameMap();                                                           // slot 0 (??_E 0x006B81A0)
+#endif
     // FableWin.pdb ?GetSizeX@CGameMap@@QBEJXZ / ?GetSizeY@CGameMap@@QBEJXZ (9i/17b each = `return SizeX;`, fwsize SAME).
     long GetSizeX() const { return SizeX; }
     long GetSizeY() const { return SizeY; }
@@ -58,6 +78,10 @@ public:
     void Resize(long width, long height, long x_offset, long y_offset);           // 0x006B75A0
 #endif
 private:
+#ifdef FABLE_RETAIL_CGAMEMAP_CTOR
+    CGameMap(CWorld& world, CMap& map, const CGameMapInit& init);                  // 0x006B7760 (Ego_r.pdb / FableWin.pdb, AAE)
+    void Clear();                                                                  // 0x006B7510 (?Clear@CGameMap@@AAEXXZ)
+#endif
     std::vector<CGameMapCell> Cells;                                               // +0x04
     CMap*                     Map;                                                 // +0x10
     CWorld*                   World;                                               // +0x14

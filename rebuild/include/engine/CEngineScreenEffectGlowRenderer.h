@@ -116,6 +116,16 @@ public:
 #endif
 private:
 #endif
+#ifdef FABLE_RETAIL_CENGINESCREENEFFECTGLOWRENDERER_SETVALUESFROMENVIRONMENTTHEME_DECL
+    // Retail opt-in (row 0x00B5F8C0): declaration of 0x00B5F8C0 only, under its decided name and types; off by default, no layout change.
+private:
+    void SetValuesFromEnvironmentTheme();   // 0x00B5F8C0
+#endif
+#ifdef FABLE_RETAIL_CENGINESCREENEFFECTGLOWRENDERER_SHOWGLOWTEXTURE_DECL
+    // Retail opt-in (row 0x00B61690): declaration of 0x00B61690 only, under its decided name and types; off by default, no layout change.
+private:
+    void ShowGlowTexture();   // 0x00B61690
+#endif
 };
 #else
 class CEngineScreenEffectGlowRenderer : public CEngineComponent {
@@ -124,6 +134,16 @@ public:
     virtual unsigned long PeekSceneFilterFlags() const;
 private:
     unsigned char _pad_0xc[0x274];              // +0xc members not modelled yet (Ego_r.pdb names; retail STLport sizes)
+#ifdef FABLE_RETAIL_CENGINESCREENEFFECTGLOWRENDERER_SETVALUESFROMENVIRONMENTTHEME_DECL
+    // Retail opt-in (row 0x00B5F8C0): declaration of 0x00B5F8C0 only, under its decided name and types; off by default, no layout change.
+private:
+    void SetValuesFromEnvironmentTheme();   // 0x00B5F8C0
+#endif
+#ifdef FABLE_RETAIL_CENGINESCREENEFFECTGLOWRENDERER_SHOWGLOWTEXTURE_DECL
+    // Retail opt-in (row 0x00B61690): declaration of 0x00B61690 only, under its decided name and types; off by default, no layout change.
+private:
+    void ShowGlowTexture();   // 0x00B61690
+#endif
 };
 #endif
 FABLE_STATIC_ASSERT_AT(81, sizeof(CEngineScreenEffectGlowRenderer) == 0x280);
@@ -180,6 +200,16 @@ public:
     unsigned char _pad_0x21d[0x1];                           // +0x21d
     unsigned char _pad_0x21e[0x2];                           // +0x21e
     unsigned char GlowToBackBufferVerts[0x60];               // +0x220 CTVertexColTex1[4]
+#ifdef FABLE_RETAIL_CENGINESCREENEFFECTGLOWRENDERER_SETVALUESFROMENVIRONMENTTHEME_DECL
+    // Retail opt-in (row 0x00B5F8C0): declaration of 0x00B5F8C0 only, under its decided name and types; off by default, no layout change.
+private:
+    void SetValuesFromEnvironmentTheme();   // 0x00B5F8C0
+#endif
+#ifdef FABLE_RETAIL_CENGINESCREENEFFECTGLOWRENDERER_SHOWGLOWTEXTURE_DECL
+    // Retail opt-in (row 0x00B61690): declaration of 0x00B61690 only, under its decided name and types; off by default, no layout change.
+private:
+    void ShowGlowTexture();   // 0x00B61690
+#endif
 };
 #pragma pack(pop)
 

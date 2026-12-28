@@ -102,7 +102,9 @@ public:
     // TransferIn calls out of line (0x006789B4). Visible but kept out of line, as for the STLport *_NOINLINE opt-ins: c2 then knows
     // the constructor keeps no address of the set, and TransferIn holds OpinionValues' start in edi across the calls of its
     // fill loop (0x006789B9 .. 0x006789E2 `fstp [edi+esi*4]`; declaration-only reloads it each pass). operator[] is inline.
-#ifdef _MSC_VER
+    // FABLE_RETAIL_COPINIONSET_CTOR_EXPANDED (row 0x00701750 GetThingOpinionOfPlayer): without the noinline, as that function expands
+    // the constructor (from 0x0070178D) while GetOpinions 0x00700AE0 in the same source calls it.
+#if defined(_MSC_VER) && !defined(FABLE_RETAIL_COPINIONSET_CTOR_EXPANDED)
     __declspec(noinline)
 #endif
 #ifdef FABLE_RETAIL_COPINIONSET_CTOR_SIZE_BODY

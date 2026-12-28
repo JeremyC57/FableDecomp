@@ -40,6 +40,21 @@ protected:
     virtual void Update();                                               // slot 12 0x009432C0
 #endif
 #endif
+#ifdef FABLE_RETAIL_CAISTATEGROUP_WORKATSCHOOL_CROUCHANDTALK_DECL
+    // Retail opt-in (row 0x00942820): declaration of 0x00942820 only, under its decided name and types; off by default, no layout change.
+protected:
+    bool CrouchAndTalk(float time);   // 0x00942820
+#endif
+#ifdef FABLE_RETAIL_CAISTATEGROUP_WORKATSCHOOL_PLAYLOOP_DECL
+    // Retail opt-in (row 0x00942820): declaration of 0x009426D0 only, under its decided name and types; off by default, no layout change.
+protected:
+    bool PlayLoop(float time, const class CCharString& into, const class CCharString& loop, const class CCharString& outOf);   // 0x009426D0
+#endif
+#ifdef FABLE_RETAIL_CAISTATEGROUP_WORKATSCHOOL_STANDANDTEACH_DECL
+    // Retail opt-in (row 0x009428A0): declaration of 0x009428A0 only, under its decided name and types; off by default, no layout change.
+protected:
+    bool StandAndTeach(float time);   // 0x009428A0
+#endif
 };
 #else
 #pragma pack(push, 1)
@@ -52,6 +67,21 @@ static CCharString FABLE_FASTCALL GetName(); static CAIStateGroupBase* FABLE_FAS
 #endif
     void*         __vftable;                                 // +0x00 vptr, or first dword of a flattened base subobject
     unsigned char _base_0x04[0x10];                          // +0x04 flattened base-class subobject(s)
+#ifdef FABLE_RETAIL_CAISTATEGROUP_WORKATSCHOOL_CROUCHANDTALK_DECL
+    // Retail opt-in (row 0x00942820): declaration of 0x00942820 only, under its decided name and types; off by default, no layout change.
+protected:
+    bool CrouchAndTalk(float time);   // 0x00942820
+#endif
+#ifdef FABLE_RETAIL_CAISTATEGROUP_WORKATSCHOOL_PLAYLOOP_DECL
+    // Retail opt-in (row 0x00942820): declaration of 0x009426D0 only, under its decided name and types; off by default, no layout change.
+protected:
+    bool PlayLoop(float time, const class CCharString& into, const class CCharString& loop, const class CCharString& outOf);   // 0x009426D0
+#endif
+#ifdef FABLE_RETAIL_CAISTATEGROUP_WORKATSCHOOL_STANDANDTEACH_DECL
+    // Retail opt-in (row 0x009428A0): declaration of 0x009428A0 only, under its decided name and types; off by default, no layout change.
+protected:
+    bool StandAndTeach(float time);   // 0x009428A0
+#endif
 };
 #pragma pack(pop)
 #endif

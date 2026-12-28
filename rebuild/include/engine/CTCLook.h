@@ -117,6 +117,11 @@ private:
  void UpdateLookTimer();
  bool IsTurningBody();
 
+#ifdef FABLE_RETAIL_CTCLOOK_TURNING_ANGLES_DECL
+ // Opt-in (row 0x00752E00): declarations only, for a unit that writes the retail bodies of 0x007525C0 / 0x00751E80 itself.
+ bool GetTurningAnglesAndCheckForTurningBody(float& a,float& b);         // 0x007525C0
+ bool GetTurningAngles(float& a,float& b);                               // 0x00751E80
+#else
 #ifdef _MSC_VER
  __declspec(noinline)
 #endif
@@ -143,6 +148,7 @@ private:
  }
  return false;
  }
+#endif
 #if defined(FABLE_RETAIL_CTCLOOK_SET_HEAD_LOOKING_PASS30) && !defined(FABLE_RETAIL_CTCLOOK_RANGE_OWNER_PASS30)
  bool IsWithinYZHeadRange(float angle) {
      return angle <= GetHeadTurnRangeYZUp() && angle >= -GetHeadTurnRangeYZDown();

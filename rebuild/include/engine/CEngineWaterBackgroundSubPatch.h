@@ -105,6 +105,11 @@ public:
     unsigned short       Height;                             // +0x56
     float                MinZ;                               // +0x58
     float                MaxZ;                               // +0x5c
+#ifdef FABLE_RETAIL_CENGINEWATERBACKGROUNDSUBPATCH_TESSELATEPATCH_DECL
+    // Retail opt-in (row 0x00BFD290): declaration of 0x00BFD290 only, under its decided name and types; off by default, no layout change.
+public:
+    bool TesselatePatch(class CTesselationData&);   // 0x00BFD290
+#endif
 };
 #pragma pack(pop)
 

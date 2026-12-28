@@ -85,6 +85,10 @@ public:
     // size-first (retail `cmp size,group ; jbe`). ClearParentHandle is forced inline: retail expands it in ClearDecal's loop
     // (0x00AF555A..0x00AF55D3), VC7.1's inline budget otherwise calls it there. ClearAll's PrimIDList.clear() calls the
     // out-of-line vector<CArray<long> >::erase 0x00AF7910; ParentHandleList.clear() expands (needs the __copy 0x00440260 declared).
+#ifdef FABLE_RETAIL_CDECAL_GETPARENTHANDLE_FORCEINLINE
+    // Opt-in (row 0x00AF5770): Inline-budget: retail expands it in ClearDecal (0x00AF5470..0x00AF54E8) with the handle assignment inside.
+    FABLE_FORCEINLINE
+#endif
     bool GetParentHandle(long group, CEnginePrimitiveHandle& handle) const {
         if (ParentHandleList.size() > group) { handle = ParentHandleList[group]; return !handle.IsNull(); }
         return false;
@@ -166,10 +170,20 @@ public:
     const C3DVector& GetPosition() const { return Position; }
     const CRightHandedSet& GetRightHandedSet() const { return RHSet; }
 #ifndef FABLE_RETAIL_CDECAL_CLEAR
+// Inline-budget: FABLE_FORCEINLINE (opt-in, row 0x00B1F200) -- Fable.exe expands this helper there; the default budget of that /Gr unit calls it, and a larger total
+//   budget (/d2inlT1156) also expands the vector instances 0x00440F00 0x00AFE6F0 0x00AFE7C0 0x00AFE910 further than their homes.
+#ifdef FABLE_RETAIL_CDECAL_SETPRIMITIVEINFO_FORCEINLINE
+    FABLE_FORCEINLINE   // see SetPrimitiveInfo below
+#endif
     bool GetPrimID(long group, long index, long& id) const {
         if (PrimIDList.size() > (unsigned long)group && PrimIDList[group].size() > (unsigned long)index) { id = PrimIDList[group][index]; return id >= 0; }
         return false;
     }
+#endif
+#ifdef FABLE_RETAIL_CDECAL_SETPRIMITIVEINFO_FORCEINLINE
+    // Opt-in (row 0x00B1F200): Inline-budget: retail expands it at 0x00B1FD55..0x00B1FE40; the default budget calls it. With the budget raised by
+    // /d2inlT1156 instead, the vector instances of the object (0x00440F00, 0x00AFE6F0, 0x00AFE7C0, 0x00AFE910) are expanded too far.
+    FABLE_FORCEINLINE
 #endif
     void SetPrimitiveInfo(long list, long index, const CEnginePrimitiveHandle& parent, long id)
     {

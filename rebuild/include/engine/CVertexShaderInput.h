@@ -20,11 +20,15 @@ public:
     };
     CVertexShaderInput();                                                // 0x00AB3B10
     void AddStream(unsigned long stream_index, const CVertexStreamFormat& format, bool generate_declaration);   // 0x00AB3B40
+#ifdef FABLE_RETAIL_CVERTEXSHADERINPUT_PEEKSTREAM
+    // Opt-in (row 0x00A914B0): FableWin.pdb ?PeekStream@CVertexShaderInput@@QBEABVCVertexStreamFormat@@K@Z, inline in retail (0x00A914D9).
+    const CVertexStreamFormat& PeekStream(unsigned long index) const { return DataStreams[index].StreamFormat; }
+#endif
 private:
     void GenerateD3DDeclaration();                                       // 0x00AB3870
     CArray<CStreamInfo>        DataStreams;                              // +0x04
     CArray<_D3DVERTEXELEMENT9> D3DDeclaration;                           // +0x10
     static const long          D3DTypes[];                               // 0x0129E9CC
 };
-FABLE_STATIC_ASSERT(sizeof(CVertexShaderInput) == 0x1c);
+FABLE_STATIC_ASSERT_AT(29, sizeof(CVertexShaderInput) == 0x1c);
 #endif

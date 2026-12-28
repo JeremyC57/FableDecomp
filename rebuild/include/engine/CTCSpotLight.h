@@ -133,6 +133,11 @@ public:
     CPrimitive*      LightPrimitive;                         // +0x20
     float            AccumilativeFlickerFactor;              // +0x24
     float            OldAccumilativeFlickerFactor;           // +0x28
+#ifdef FABLE_RETAIL_CTCSPOTLIGHT_FLAT_SETANGLE
+    // Opt-in (row 0x00731BE0, which defines it): ?SetAngle@CTCSpotLight@@QAEXM@Z, as FABLE_RETAIL_JACK_FLASH_FRAME_PASS29 declares it in the retail branch.
+    // Declaration only: no layout change.
+    void SetAngle(float angle);                              // 0x00731BE0
+#endif
 #ifdef FABLE_RETAIL_CTCSPOTLIGHT_VSLOTS
     // agentFAM03 (2026-11-11): retail virtuals missing from this declaration, declaration only (no layout change).
     // Slots: the TLC vtable aligned with the Xbox 360 Test PDB order on TLC-named slots; spellings: Ego_r / FableWin name sets.

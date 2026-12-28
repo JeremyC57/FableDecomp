@@ -19,6 +19,9 @@
 #include "stlport/fable_map.h"
 #endif
 class CRightHandedSet;
+#ifdef FABLE_RETAIL_CTCCAMERAPOINTSCRIPTEDSPLINE_EDITUPDATEINSERT
+class CCamera;
+#endif
 class CTCCameraPointScriptedSpline : public CTCCameraPointDefinitionBase {
 public:
 #ifdef FABLE_RETAIL_VT_CTCCAMERAPOINTSCRIPTEDSPLINE
@@ -50,6 +53,15 @@ public:
 #ifdef FABLE_RETAIL_CAMERA_MESSAGE_SEARCH_PASS32
     bool HasMessage(const CCharString& message);
 #endif
+#ifdef FABLE_RETAIL_CTCCAMERAPOINTSCRIPTEDSPLINE_EDITUPDATEINSERT
+    // Opt-in (row 0x0075E460): Ego_r.pdb / FableWin.pdb ?EditUpdateInsert@CTCCameraPointScriptedSpline@@QAEXABVCCamera@@@Z. Declarations only.
+    void EditUpdateInsert(const CCamera& camera);            // 0x0075E460
+#ifndef FABLE_RETAIL_SCRIPTED_SPLINE_UPDATE_PASS29
+private:
+    void UpdateSplines();                                    // 0x0075DDF0
+public:
+#endif
+#endif
     class CKeyCamera {                                       // 56 bytes (Ego_r.pdb)
     public:
 #ifdef FABLE_RETAIL_SCRIPTED_SPLINE_UPDATE_PASS29
@@ -62,6 +74,14 @@ public:
         float GetDuration()const{return Duration;}
 #endif
         float GetPauseTime() const { return PauseTime; }     // FableWin ?GetPauseTime@CKeyCamera@CTCCameraPointScriptedSpline@@QBEMXZ
+#ifdef FABLE_RETAIL_CTCCAMERAPOINTSCRIPTEDSPLINE_KEYCAMERA_CTORS
+        // Opt-in (rows 0x0075EF00 0x0075F0E0 0x0075F130 0x0075F180 0x0075F1F0 0x0075F3E0 0x0075F860 0x0075FAA0 0x0075FAE0): FableWin.pdb
+        // ??0CKeyCamera@CTCCameraPointScriptedSpline@@QAE@ABVC3DVector@@0MMMMM@Z, the copy constructor (Ego_r.pdb too) and
+        // ??4CKeyCamera@CTCCameraPointScriptedSpline@@QAEAAV01@ABV01@@Z, all out of line in retail. Declarations only, no layout change.
+        CKeyCamera(const C3DVector& pos, const C3DVector& look_direction, float fov, float roll, float shuttle_speed, float duration, float pause_time);   // 0x0075F180
+        CKeyCamera(const CKeyCamera& other);                 // 0x0075F1F0
+        CKeyCamera& operator=(const CKeyCamera& other);      // 0x0075EF00
+#endif
         CCharString GetEvent() const;                        // 0x0075C9B0 FableWin ?GetEvent@CKeyCamera@CTCCameraPointScriptedSpline@@QBE?AVCCharString@@XZ
         float DeltaIndex;                                    // +0x00
         C3DVector Pos;                                       // +0x04

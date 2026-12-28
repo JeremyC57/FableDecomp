@@ -21,6 +21,9 @@ public:
 #endif
 public:
     static ETCInterfaceType FABLE_FASTCALL StatGetInterfaceType() { return TCI_BED; }
+#ifdef FABLE_RETAIL_CTCBED_ONCREATE
+    virtual void OnCreate();                                             // slot 4, 0x00746860 (Ego_r.pdb / FableWin.pdb); declaration only
+#endif
     CDefPointer<const CBedDef> GetDefinition() const { return PDef; }
 #ifdef FABLE_RETAIL_CTCBED_CLEAR_PASS27
     void Clear();

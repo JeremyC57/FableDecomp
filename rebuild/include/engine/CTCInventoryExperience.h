@@ -7,6 +7,11 @@
 #include "stlport/fable_containers.h"
 class CTCHeroExperience;
 struct SExpSpendUndo {
+#ifdef FABLE_RETAIL_SEXPSPENDUNDO_CTOR_DECL
+    // Opt-in (cp M08, rows 0x005785B3 / 0x005786B5): Ego_r.pdb ??0SExpSpendUndo@@QAE@XZ, out of line in retail (0x005797A4: the four lists, then
+    // Levels and the eight values zeroed). Without it the implicit constructor leaves the longs unset and its copy differs. Declaration only.
+    SExpSpendUndo();                                         // 0x005797A4
+#endif
     void SaveBefore(CTCHeroExperience*);
     void SaveAfter(CTCHeroExperience*);
     void RevertExperiencePoints(CTCHeroExperience*);
@@ -55,6 +60,11 @@ namespace NUISystem { class CList; class CViewport; }
 // Ego_r.pdb SExpSpendUndo (global struct, 84 bytes there; four STLport lists of 4 bytes in retail): the per-stat / per-ability
 // undo record of the experience-spending screen.
 struct SExpSpendUndo {
+#ifdef FABLE_RETAIL_SEXPSPENDUNDO_CTOR_DECL
+    // Opt-in (cp M08, rows 0x005785B3 / 0x005786B5): Ego_r.pdb ??0SExpSpendUndo@@QAE@XZ, out of line in retail (0x005797A4: the four lists, then
+    // Levels and the eight values zeroed). Without it the implicit constructor leaves the longs unset and its copy differs. Declaration only.
+    SExpSpendUndo();                                         // 0x005797A4
+#endif
     void SaveBefore(CTCHeroExperience*);
     void SaveAfter(CTCHeroExperience*);
     void RevertExperiencePoints(CTCHeroExperience*);

@@ -28,6 +28,10 @@ struct CIDrawEnvironmentParams {
         CRGBFloatColour Colours[19];                                     // +0x000
         float Scalers[30];                                               // +0x130
         CIDrawEnvironmentTextureSet TextureSets[3];                      // +0x1a8
+#ifdef FABLE_RETAIL_CIDRAWENVIRONMENTPARAMS_THEMECHANNEL_COPY_DECL_ONLY
+        // Per-TU opt-in (row 0x006B6990): the implicit copy constructor, called out of line in retail at 0x006B6010. Declaration only; no layout change.
+        CThemeChannel(const CThemeChannel&);                             // 0x006B6010
+#endif
 #ifdef FABLE_RETAIL_CIDRAWENVIRONMENTPARAMS_SCREENEFFECTS
         // Opt-in (chunk 2019, row 0x006B42F0 CEnvironment::RenderUpdate): Ego_r.pdb / FableWin.pdb
         // ??0CThemeChannel@CIDrawEnvironmentParams@@QAE@XZ and ??1CThemeChannel@CIDrawEnvironmentParams@@QAE@XZ, out of line in retail at

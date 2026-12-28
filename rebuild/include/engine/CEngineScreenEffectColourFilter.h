@@ -60,6 +60,11 @@ private:
     C2DBoxI                     OldViewport;                // +0xcc
     CVertexShader               ScreenCopyVertexShader;     // +0xdc
     CPixelShader                ColourFilterPixelShader;    // +0xe4
+#ifdef FABLE_RETAIL_CENGINESCREENEFFECTCOLOURFILTER_UPDATEUVS_DECL
+    // Retail opt-in (row 0x00B5A160): declaration of 0x00B5A160 only, under its decided name and types; off by default, no layout change.
+private:
+    void UpdateUVs();   // 0x00B5A160
+#endif
 };
 #else
 class CEngineScreenEffectColourFilter : public CEngineComponent {
@@ -68,6 +73,11 @@ public:
     virtual unsigned long PeekSceneFilterFlags() const;
 private:
     unsigned char _pad_0xc[0xe0];               // +0xc members not modelled yet (Ego_r.pdb names; retail STLport sizes)
+#ifdef FABLE_RETAIL_CENGINESCREENEFFECTCOLOURFILTER_UPDATEUVS_DECL
+    // Retail opt-in (row 0x00B5A160): declaration of 0x00B5A160 only, under its decided name and types; off by default, no layout change.
+private:
+    void UpdateUVs();   // 0x00B5A160
+#endif
 };
 #endif
 FABLE_STATIC_ASSERT_AT(67, sizeof(CEngineScreenEffectColourFilter) == 0xec);
@@ -106,6 +116,11 @@ public:
     long          OldViewport_BRY;                           // +0xd8 C2DBoxI::BRY
     unsigned char ScreenCopyVertexShader[0x8];               // +0xdc CVertexShader
     unsigned char ColourFilterPixelShader[0x8];              // +0xe4 CPixelShader
+#ifdef FABLE_RETAIL_CENGINESCREENEFFECTCOLOURFILTER_UPDATEUVS_DECL
+    // Retail opt-in (row 0x00B5A160): declaration of 0x00B5A160 only, under its decided name and types; off by default, no layout change.
+private:
+    void UpdateUVs();   // 0x00B5A160
+#endif
 };
 #pragma pack(pop)
 

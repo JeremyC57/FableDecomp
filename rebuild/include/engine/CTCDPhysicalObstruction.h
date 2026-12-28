@@ -15,6 +15,10 @@
 #ifdef FABLE_RETAIL_CTCDPHYSICALOBSTRUCTION_FRAMEUPDATE
 #include "engine/CEnginePrimitiveHandle.h"
 #endif
+#ifdef FABLE_RETAIL_CTCDPHYSICALOBSTRUCTION_IGNORE_VECTOR
+#include "stlport/fable_containers.h"
+#include "engine/CIntelligentPointer.h"
+#endif
 #ifdef FABLE_RETAIL_VT_CTCDPHYSICALOBSTRUCTION
 #include "stlport/fable_containers.h"
 #include "engine/CEnginePrimitiveHandle.h"
@@ -67,7 +71,13 @@ public:
     C3DVector     EndPos;                                // +0x18
     long          LifeTimer;                             // +0x24
     float         Radius;                                // +0x28
+#ifdef FABLE_RETAIL_CTCDPHYSICALOBSTRUCTION_IGNORE_VECTOR
+    // Opt-in (row 0x007FD580 UpdateAdditionalImpulse): the member with its own type, as in the FABLE_RETAIL_VT_CTCDPHYSICALOBSTRUCTION class. No
+    // layout change.
+    std::vector<CIntelligentPointer<CThing> > ThingsToIgnoreObstruction;   // +0x2c
+#else
     unsigned char ThingsToIgnoreObstruction[0xc];        // +0x2c vector<CIntelligentPointer<CThing> >
+#endif
 #ifdef FABLE_RETAIL_CTCDPHYSICALOBSTRUCTION_FRAMEUPDATE
     // Retail opt-in (wf7, row 0x007FD650 FrameUpdate): the three debug line handles typed (Ego_r.pdb line1 / line2 / line3,
     // CEnginePrimitiveHandle, 8 bytes each: same 0x18 bytes), the slot 9 override ?FrameUpdate@CTCDPhysicalObstruction@@UAEXXZ and

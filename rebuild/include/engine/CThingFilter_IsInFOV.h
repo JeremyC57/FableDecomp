@@ -27,8 +27,15 @@ public:
   if(to_test_pos_direction.GetSquaredMagnitude()<0.01f)return true;
   if(!AngleTest3D)to_test_pos_direction.Z=0.0f;
   to_test_pos_direction.Normalise();
+#ifdef FABLE_RETAIL_CTHINGFILTER_ISINFOV_TWO_RETURNS
+  // Opt-in (row 0x00803D60): the out-of-line copy 0x006A7270 shares the `mov al,1` exit of the near test (0x006A7368 `je`): two return statements. With
+  // FABLE_RETAIL_C3DVECTOR_NORMALISE_PAREN_SQUARES_XYZ the copy made here has its bytes.
+  if(to_test_pos_direction.Dot(Direction)>CosFOV)return true;
+  return false;
+#else
   float cos_angle=to_test_pos_direction.Dot(Direction);
   return cos_angle>CosFOV;
+#endif
  }
 #else
 #ifdef FABLE_RETAIL_CTHINGFILTER_ISINFOV_CTOR

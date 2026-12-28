@@ -405,6 +405,26 @@ template<> template<> FABLE_DEFPTR_INLINE void CDefPointer<const CBonusItemDef>:
 #pragma optimize("", on)
 #endif
 #endif
+#ifdef FABLE_RETAIL_CDEFPOINTER_CAPPEARANCEMODIFIERDEF_SETDYNAMICCAST_SIZE_BODY
+// Add-only opt-in (rows of FABLE_RETAIL_CDEFCLASSBASE_GETSUBDEF_CAPPEARANCEMODIFIERDEF_SIZE_BODY; home 0x00592E9E), same device and same conditions as the
+// CBonusItemDef block above. Fidelity: scaffolding, not retail.
+class CDefClassBase;
+class CAppearanceModifierDef;
+#ifdef _MSC_VER
+#pragma optimize("s", on)
+#endif
+template<> template<> FABLE_DEFPTR_INLINE void CDefPointer<const CAppearanceModifierDef>::SetDynamicCast<const CDefClassBase>(const CDefPointer<const CDefClassBase>& other)
+{
+    if (Object != other.InternalGetObject()) {
+        Release();
+        Object = other.InternalGetObject();
+        if (Object) Object->AddRef();
+    }
+}
+#ifdef _MSC_VER
+#pragma optimize("", on)
+#endif
+#endif
 FABLE_STATIC_ASSERT_AT(180, sizeof(CDefPointer<CDefPointeeBase>) == 0x4);
 
 #endif // FABLE_RETAIL_DEF_CLASS_BASE

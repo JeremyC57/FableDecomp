@@ -10,6 +10,11 @@
 // no shared header stay opaque with their real type in a comment. Needs FABLE_RETAIL_DEF_CLASS_BASE.
 #include "engine/CParentDefClassBase.h"
 #include "engine/C2DVector.h"
+#ifdef FABLE_RETAIL_CREGIONDEF_SOUNDMAP
+// Opt-in (row 0x004564B5): the members SoundMap and WanderingPopulationScriptDefName with their real types (Ego_r.pdb). Needs
+// FABLE_RETAIL_CDEFSTRINGTABLE and FABLE_RETAIL_CSOUNDMAP. Same layout.
+#include "engine/CSoundMap.h"
+#endif
 class CRegionDef : public CParentDefClassBase {
 public:
     long          EnvironmentTheme;                          // +0x3c
@@ -17,10 +22,18 @@ public:
     long          InternalLightingChannelCount;              // +0x44
     long          CameraManagerSetIndex;                     // +0x48
     long          CameraManagerSetBuildingIndex;             // +0x4c
+#ifdef FABLE_RETAIL_CREGIONDEF_SOUNDMAP
+    CSoundMap     SoundMap;                                  // +0x50
+#else
     unsigned char SoundMap[0x20];                            // +0x50 CSoundMap (retail 0x20)
+#endif
     bool          PreventHeroWeaponUse;                      // +0x70
     bool          PreventHeroWillUse;                        // +0x71
+#ifdef FABLE_RETAIL_CREGIONDEF_SOUNDMAP
+    CDefString    WanderingPopulationScriptDefName;          // +0x74
+#else
     unsigned char WanderingPopulationScriptDefName[4];       // +0x74 CDefString
+#endif
     long          Music;                                     // +0x78
     unsigned char ReverbEnvironmentType[4];                  // +0x7c EReverbEnvironmentType
     float         ReverbEnvironmentLevel;                    // +0x80

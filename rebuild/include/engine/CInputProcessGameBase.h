@@ -48,6 +48,10 @@ public:
     // out of line at 0x00687A70 (called by name from the CInputProcessZTarget override). Declaration only.
     virtual bool AddToInterface(CInputProcessManager& manager);          // 0x00687A70
 #endif
+#ifdef FABLE_RETAIL_INPUTPROCESS_GETMOUSEMOVEMENT_DECL
+    // Opt-in, declaration only (row 0x00687FD0, out of line): Ego_r.pdb / FableWin.pdb ?GetMouseMovement@CInputProcessGameBase@@QBE?AVC2DVector@@ABVCInputEvent@@@Z (0x00687D20).
+    C2DVector GetMouseMovement(const CInputEvent& event) const;
+#endif
 #ifdef FABLE_RETAIL_INPUTPROCESS_ZTARGET
     bool IsEventGameAction(EGameAction action, const CInputEvent& event) const;
 protected:

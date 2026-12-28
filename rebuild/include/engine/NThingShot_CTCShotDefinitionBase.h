@@ -249,6 +249,16 @@ public:
 protected:
     void SetDieInSeconds(float seconds);
 #endif
+#ifdef FABLE_RETAIL_CTCSHOTDEFINITIONBASE_ISTODIE
+public:
+    bool IsToDie() const;   // 0x007BED10
+#endif
+#ifdef FABLE_RETAIL_CTCSHOTDEFINITIONBASE_KNOCKDOWN_DECLS
+    // Opt-in (rows 0x007BED70 0x007BED80): declarations only; no layout change.
+public:
+    bool IsKnockDown() const;    // 0x007BED70
+    bool IsDecapitate() const;   // 0x007BED80
+#endif
 };
 #ifdef FABLE_RETAIL_CTCSHOTDEFINITIONBASE_MOVEMENT
 FABLE_STATIC_ASSERT_AT(158, sizeof(CTCShotDefinitionBase)==0x9c);

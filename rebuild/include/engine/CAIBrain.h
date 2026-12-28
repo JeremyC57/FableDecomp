@@ -208,6 +208,11 @@ private:
 public:
     void InitCreaturePosition();
 #endif
+#ifdef FABLE_RETAIL_CAIBRAIN_FINDNEXTSTATEGROUPTOUSE_DECL
+    // Retail opt-in (row 0x0088B870): declaration of 0x0088B870 only, under its decided name and types; off by default, no layout change.
+private:
+    class CAIStateGroupBase* FindNextStateGroupToUse(long priority);   // 0x0088B870
+#endif
 };
 #pragma pack(pop)
 

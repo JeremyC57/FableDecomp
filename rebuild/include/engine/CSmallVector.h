@@ -83,6 +83,11 @@ public:
             Clear();
     }
     T& operator[](unsigned long index) { return Start[index]; }
+#ifdef FABLE_RETAIL_CSMALLVECTOR_RESIZE_NOINLINE_PUSH_BACK
+    // Opt-in (row 0x006FB640 for_each over CGetEventsFilteredByTime; off by default): push_back (home 0x006FAEC0) expanded around the
+    // visible resize above; FABLE_RETAIL_CSMALLVECTOR_PUSH_BACK declares resize only and cannot be combined with this block.
+    void push_back(const T& value) { resize(Size + 1, T()); Start[Size - 1] = value; }
+#endif
 protected:
     // FableWin.pdb ?Clear@..IAEXXZ, ?Allocate@..IAEXK@Z (retail 0x006FB110), ?Copy@..IAEXABV1@@Z (0x006FB5C0): the landed bodies.
     // GetSize and Min: descriptive, the spellings of the landed row 0x006FADE0.

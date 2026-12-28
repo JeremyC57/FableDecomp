@@ -5,6 +5,9 @@
 #include "rebuild_abi.h"
 
 class CWideString;
+#ifdef FABLE_RETAIL_CTHREADEDFILE_SETOBJECTPRIORITY
+#include "engine/EThreadedFilePriority.h"
+#endif
 
 #ifdef FABLE_RETAIL_CTHREADEDFILE
 #ifdef FABLE_RETAIL_CTHREADEDFILE_PROCESS_PASS27
@@ -33,6 +36,11 @@ private:
 public:
 #endif
     static class CThreadedFileManager* __fastcall GetManager() { return &Manager; }
+#endif
+#ifdef FABLE_RETAIL_CTHREADEDFILE_SETOBJECTPRIORITY
+    // K5 opt-in (row 0x0098F0E0 and its caller 0x009D5630): Ego_r.pdb + FableWin.pdb ?SetObjectPriority@CThreadedFile@@QAEXKW4EThreadedFilePriority@@@Z.
+    // Declaration only; define it before the first include, with FABLE_RETAIL_CTHREADEDFILE.
+    void SetObjectPriority(unsigned long uid, EThreadedFilePriority priority);   // 0x0098F0E0
 #endif
     CThreadedFile();                                                    // 0x0098DFD0
     bool Open(const CWideString& filename, bool noCaching);             // 0x0098E1E0

@@ -1,6 +1,13 @@
 #ifndef FABLE_ENGINE_CTCFLASHONHIT_H
 #define FABLE_ENGINE_CTCFLASHONHIT_H
 #include "engine/CTCBase.h"
+#ifdef FABLE_RETAIL_CTCFLASHONHIT_SIZE_OWNER
+// Per-TU opt-in, off by default (row 0x007E3420): the deleting destructor 0x004D62D1 is size-mode code in Fable.exe, and VC7.1 gives ??_G the
+// mode in force at the class definition. No effect on layout or on the members' own code.
+#ifdef _MSC_VER
+#pragma optimize("s", on)
+#endif
+#endif
 // TPI0x323a5 original fields. Native00667e45/48 and007e33a0 prove offsets.
 class CTCFlashOnHit : public CTCBase {
 private: long FadeInTime,FadeOutTime,LifeTime,Timer;
@@ -27,6 +34,11 @@ public:
     virtual CCharString GetClassTypeName() const;                        // slot 22 0x004D62BE
 #endif
 };
+#ifdef FABLE_RETAIL_CTCFLASHONHIT_SIZE_OWNER
+#ifdef _MSC_VER
+#pragma optimize("", on)
+#endif
+#endif
 FABLE_STATIC_ASSERT_AT(19, sizeof(CTCFlashOnHit)==0x1c);
 
 #endif
