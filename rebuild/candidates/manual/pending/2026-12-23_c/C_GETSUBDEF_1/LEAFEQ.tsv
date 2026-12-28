@@ -1,0 +1,56 @@
+address	head_leaf	new_leaf	map_old	map_new
+005af64e	?BuyItem@CTCInventoryTrade@@QAEXPAVCComponent@NUISystem@@J@Z	?BuyItem@CTCInventoryTrade@@QAEXPAVCComponent@NUISystem@@J@Z
+005b36e9	?OnCreate@CTCInventoryClothing@@UAEXXZ	?OnCreate@CTCInventoryClothing@@UAEXXZ
+005b3d7a	?SetThingAsWearingClothingSuit@CTCInventoryClothing@@AAEXAAVCThing@@J@Z	?SetThingAsWearingClothingSuit@CTCInventoryClothing@@AAEXAAVCThing@@J@Z	?_M_increment@@YAPAUSNode@@PAU1@@Z	?_M_increment@?$_Rb_global@_N@std@@SAPAU_Rb_tree_node_base@2@PAU32@@Z
+005b43a2	?AddClothingToThing@CTCInventoryClothing@@QAEXJPAVCThing@@@Z	?AddClothingToThing@CTCInventoryClothing@@QAEXJPAVCThing@@@Z
+005b4eba	?CalculateArmorValues@CTCInventoryClothing@@ABEXAAUArgPasser@1@J@Z	?CalculateArmorValues@CTCInventoryClothing@@ABEXAAUArgPasser@1@J@Z
+005b5be6	?OnItemHighlighted@CTCInventoryClothing@@UAEXJ@Z	?OnItemHighlighted@CTCInventoryClothing@@UAEXJ@Z
+005cbc36	?OnItemAdded@CTCInventoryWeapons@@MAEXJ_N0@Z	?OnItemAdded@CTCInventoryWeapons@@MAEXJ_N0@Z
+005cd33f	?OnCreate@CTCInventoryStats@@UAEXXZ	?OnCreate@CTCInventoryStats@@UAEXXZ
+005d66ba	?SetCreatureAsKilled@CTCInventoryStats@@QAEXPAVCThing@@@Z	?SetCreatureAsKilled@CTCInventoryStats@@QAEXPAVCThing@@@Z
+005f4a86	?OnCreate@CTCInventoryAbilities@@UAEXXZ	?OnCreate@CTCInventoryAbilities@@UAEXXZ
+0061a6a0	?OnCreate@CTCInventoryQuests@@UAEXXZ	?OnCreate@CTCInventoryQuests@@UAEXXZ
+00658fa2	?GetNextGuardTypeAndIncrement@CTCVillage@@QAEJXZ	?GetNextGuardTypeAndIncrement@CTCVillage@@QAEJXZ
+00659164	?OnCreate@CTCVillage@@UAEXXZ	?OnCreate@CTCVillage@@UAEXXZ
+00664ba0	?GetCurrentMeshRadius@CThingCreatureBase@@QBEMXZ	?GetCurrentMeshRadius@CThingCreatureBase@@QBEMXZ
+00665e90	?IsPickPocketable@CThingCreatureBase@@QBE_NXZ	?IsPickPocketable@CThingCreatureBase@@QBE_NXZ
+00666850	?GetPhonemeAnim@CThingCreatureBase@@MBEKABVCCharString@@@Z	?GetPhonemeAnim@CThingCreatureBase@@MBEKABVCCharString@@@Z
+00667d30	?OnHit@CThingCreatureBase@@UAEXAAVCHitParameters@@@Z	?OnHit@CThingCreatureBase@@UAEXAAVCHitParameters@@@Z
+006aeb10	?EqualsCaseInsensitive@CDefString@@QBE_NABVCCharString@@@Z	?EqualsCaseInsensitive@CDefString@@QBE_NABVCCharString@@@Z
+006aebf0	?IsCreatureAllowedInRegionAt@CTCRegionFollower@@QBE_NABVCThingAICreature@@ABVC3DVector@@@Z	?IsCreatureAllowedInRegionAt@CTCRegionFollower@@QBE_NABVCThingAICreature@@ABVC3DVector@@@Z
+006aeea0	?IsCreatureFollowingHeroAcrossRegions@CTCRegionFollower@@QBE_NABVCThingAICreature@@@Z	?IsCreatureFollowingHeroAcrossRegions@CTCRegionFollower@@QBE_NABVCThingAICreature@@@Z
+006ddcd0	?PlaySoundW@CTCTrophy@@AAEKABVCCharString@@@Z	?PlaySoundW@CTCTrophy@@AAEKABVCCharString@@@Z	?INVALID_SAMPLE_ID@@3KB	?g_InvalidSoundHandle@@3KA
+006de280	?TerminateMinigame@CTCTrophy@@AAEXXZ	?TerminateMinigame@CTCTrophy@@AAEXXZ
+006de8c0	?OnShowTrophyPerformAction@CTCTrophy@@QAEXAAVCThing@@@Z	?OnShowTrophyPerformAction@CTCTrophy@@QAEXAAVCThing@@@Z
+006e2c00	?OnCreate@CTCTalk@@UAEXXZ	?OnCreate@CTCTalk@@UAEXXZ
+006e3780	?GetPhonemeAnim@CTCTalk@@ABEKABVCCharString@@@Z	?GetPhonemeAnim@CTCTalk@@ABEKABVCCharString@@@Z
+00707930	?UploadChangesToGraphics@CTCHeroAttachableAppearanceModifiers@@QAEXXZ	?UploadChangesToGraphics@CTCHeroAttachableAppearanceModifiers@@QAEXXZ
+007079e0	?OnCreate@CTCHeroAttachableAppearanceModifiers@@UAEXXZ	?OnCreate@CTCHeroAttachableAppearanceModifiers@@UAEXXZ
+0071da70	?AddTattoo@CTCHeroMorph@@QAEXJ@Z	?AddTattoo@CTCHeroMorph@@QAEXJ@Z
+00729410	?SetExpression@CTCCreatureExpression@@QAEXJM@Z	?SetExpression@CTCCreatureExpression@@QAEXJM@Z
+007294a0	?FrameUpdate@CTCCreatureExpression@@UAEXXZ	?FrameUpdate@CTCCreatureExpression@@UAEXXZ
+0072f170	?SetupFromData@CTCDummyVillager@@QAEXKPAVCThingBuilding@@0_N@Z	?SetupFromData@CTCDummyVillager@@QAEXKPAVCThingBuilding@@0_N@Z
+007327f0	?OnCreate@CTCClock@@UAEXXZ	?OnCreate@CTCClock@@UAEXXZ
+00746860	?OnCreate@CTCBed@@UAEXXZ	?OnCreate@CTCBed@@UAEXXZ
+00757b30	?AddWound@CTCWound@@QAEXW4EBodyLocation@@@Z	?AddWound@CTCWound@@QAEXW4EBodyLocation@@@Z
+00757c90	?OnSerialise@CTCWound@@UAEXAAVCPersistContext@@_N@Z	?OnSerialise@CTCWound@@UAEXAAVCPersistContext@@_N@Z
+0076c810	?SetFaction@CTCEnemy@@QAEXABVCCharString@@@Z	?SetFaction@CTCEnemy@@QAEXABVCCharString@@@Z
+0076c8a0	??0CTCEnemy@@QAE@AAVCThing@@@Z	??0CTCEnemy@@QAE@AAVCThing@@@Z
+0076c9a0	?OnSerialise@CTCEnemy@@MAEXAAVCPersistContext@@_N@Z	?OnSerialise@CTCEnemy@@MAEXAAVCPersistContext@@_N@Z
+007744a0	??0CTCShop@@QAE@AAVCThing@@@Z	??0CTCShop@@QAE@AAVCThing@@@Z
+00783380	?SpawnCrowdMember@CTCBoastingCrowdControl@@QAE_NPAVCThing@@00@Z	?SpawnCrowdMember@CTCBoastingCrowdControl@@QAE_NPAVCThing@@00@Z
+007b7b60	?OnCreate@CTCOverheadDisplay@@UAEXXZ	?OnCreate@CTCOverheadDisplay@@UAEXXZ
+007cbdc0	?GetGold@CTCGold@@QBEJXZ	?GetGold@CTCGold@@QBEJXZ
+008077b0	??RCThingFilter_ViableProjectileAimingTarget@@QBE_NPAVCThing@@@Z	??RCThingFilter_ViableProjectileAimingTarget@@QBE_NPAVCThing@@@Z
+00811190	??0CEventKilledCreature@NEntityEvents@@QAE@ABVCThing@@0@Z	??0CEventKilledCreature@NEntityEvents@@QAE@ABVCThing@@0@Z
+00811470	?OnAdd@CEventKnockedOut@NEntityEvents@@UAEXABVCTCEntityEvents@@@Z	?OnAdd@CEventKnockedOut@NEntityEvents@@UAEXABVCTCEntityEvents@@@Z
+008115a0	?OnAdd@CEventDied@NEntityEvents@@UAEXABVCTCEntityEvents@@@Z	?OnAdd@CEventDied@NEntityEvents@@UAEXABVCTCEntityEvents@@@Z
+008648a0	?IsWillingToAttackTarget@NCreatureAI@@YI_NPBVCThingAICreature@@PBVCThing@@@Z	?IsWillingToAttackTarget@NCreatureAI@@YI_NPBVCThingAICreature@@PBVCThing@@@Z
+00864b30	?IsOverridingFactionEnemyOnTarget@NCreatureAI@@YI_NPBVCThingAICreature@@PBVCThing@@@Z	?IsOverridingFactionEnemyOnTarget@NCreatureAI@@YI_NPBVCThingAICreature@@PBVCThing@@@Z
+008af850	?PlayBattleCry@CombatDialogueManager@@QAE_NAAVCThingCreatureBase@@@Z	?PlayBattleCry@CombatDialogueManager@@QAE_NAAVCThingCreatureBase@@@Z
+008b7350	?Initialise@CCreatureAction_FodderPrimaryAttack@@UAEXXZ	?Initialise@CCreatureAction_FodderPrimaryAttack@@UAEXXZ
+008ed1f0	?InsertItem@CTCContainer@@QAEXJABVCCharString@@@Z	?InsertItem@CTCContainer@@QAEXJABVCCharString@@@Z
+00962c10	?IsRunnable@CAIStateGroup_VersusRockTroll@@MAE_NXZ	?IsRunnable@CAIStateGroup_VersusRockTroll@@MAE_NXZ	??_7CIntelligentPointerCreature@@6B@	??_7?$CIntelligentPointer@VCThingCreatureBase@@@@6B@
+00963640	?IsRunnable@CAIStateGroup_VersusScorpionKing@@MAE_NXZ	?IsRunnable@CAIStateGroup_VersusScorpionKing@@MAE_NXZ	?GetPFirstThing@CThingSearchTools@@QBE_NABVCThingFilter_HasScriptName@@PAPAVCThing@@@Z	??$GetPFirstThing@VCThingFilter_HasScriptName@@VCThing@@@CThingSearchTools@@QBE_NABVCThingFilter_HasScriptName@@PAPAVCThing@@@Z
+00963640	?IsRunnable@CAIStateGroup_VersusScorpionKing@@MAE_NXZ	?IsRunnable@CAIStateGroup_VersusScorpionKing@@MAE_NXZ	??_7CIntelligentPointerThing@@6B@	??_7?$CIntelligentPointer@VCThing@@@@6B@
+00963640	?IsRunnable@CAIStateGroup_VersusScorpionKing@@MAE_NXZ	?IsRunnable@CAIStateGroup_VersusScorpionKing@@MAE_NXZ	??_7CIntelligentPointerCreature@@6B@	??_7?$CIntelligentPointer@VCThingCreatureBase@@@@6B@

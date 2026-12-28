@@ -1,0 +1,4 @@
+Control: one artificial pair (home 0042ab58, strong copy, row 005cd33f) added to the list of the new objects; HEAD's list unchanged.
+NEW PAIR, not at HEAD: ??0?$_List_base@JV?$allocator@J@std@@@std@@QAE@ABV?$allocator@J@1@@Z | home 0042ab58, pickany | row 005cd33f, copy strong
+HEADPAIRS STOP 1 pairs that HEAD does not have
+exit 1

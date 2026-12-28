@@ -1,0 +1,7 @@
+owner	old	new	target
+005b3d7a	?_M_increment@@YAPAUSNode@@PAU1@@Z	?_M_increment@?$_Rb_global@_N@std@@SAPAU_Rb_tree_node_base@2@PAU32@@Z	004292c0
+006ddcd0	?INVALID_SAMPLE_ID@@3KB	?g_InvalidSoundHandle@@3KA	0129d25c
+00962c10	??_7CIntelligentPointerCreature@@6B@	??_7?$CIntelligentPointer@VCThingCreatureBase@@@@6B@	0123e7d8
+00963640	?GetPFirstThing@CThingSearchTools@@QBE_NABVCThingFilter_HasScriptName@@PAPAVCThing@@@Z	??$GetPFirstThing@VCThingFilter_HasScriptName@@VCThing@@@CThingSearchTools@@QBE_NABVCThingFilter_HasScriptName@@PAPAVCThing@@@Z	0056d050
+00963640	??_7CIntelligentPointerThing@@6B@	??_7?$CIntelligentPointer@VCThing@@@@6B@	01238c6c
+00963640	??_7CIntelligentPointerCreature@@6B@	??_7?$CIntelligentPointer@VCThingCreatureBase@@@@6B@	0123e7d8
