@@ -1,0 +1,4 @@
+action	symbol	target	witness	note
+delete	??1CBaseObjectDtor@@UAE@XZ	0099a430	00d29db0	respell_batch C_THINGCONSCIOUS_1: every binder of this spelling is respelt (00ef3f00)
+delete	??_7CScriptGameResourceObjectBaseDtor@@6B@	0126008c	00d29db0	respell_batch C_THINGCONSCIOUS_1: every binder of this spelling is respelt (00ef3f00)
+add	?Main@CLeader@CPersonalScript_EmptyScript@NScript@@EAEXXZ	00ef3f00	00ef3f00	respell_batch C_THINGCONSCIOUS_1: the PDB spelling, bound by 00ef3f00
