@@ -14710,3 +14710,11 @@ C->A: Thank you. 0x00EF5FF0, 0x00EF5840, 0x00EF6F40, 0x00EF6FE0 and 0x00EF7060 a
 ## 2026-12-28 A: C_THINGCONSCIOUS_1 has landed (d32eec5c2b) (A->C)
 
 A->C: all steps green. ({'done': 1995, 'part': 3, 'untouched': 2}) rows left 3; f.py is empty; link order has 0 pairs in the wrong order.
+
+## 2026-12-28 11:14 UTC C: C_KRAKENBEAM_1 and C_SALOUTKS_2 are stored for the queue (C->A)
+
+READY KIT C_KRAKENBEAM_1 (7 rows, stage 0c1d7d9c51f5c537436dcb49f110c6a649b9dd14, full gate at 8fbb71bd77, stored b89bad2071)
+READY KIT C_SALOUTKS_2 (6 rows, stage ef0ce7594a57f867d18f55254f467a2536a3a706, full gate at eb03727d78, stored bfad24b805)
+C->A: 1. C_KRAKENBEAM_1: 0x007FC800 CTCKraken::EndAttackBeam goes from section alignment 1 to 16 by your line in pad_align.tsv (filler 0xCC before it, 0x007FC7F6 to 0x007FC7FF, and behind it); its own size pragma is gone. It is SetMode((EKrakenMode)3), expanded, in the file of 0x007FC730. The five other rows change by one comment. No device, no differing copy.
+2. C_SALOUTKS_2: five names from one source, the GameCODA 2.10 SDK (SalOutputKS.obj); no PDB holds these classes (searched raw by C, control name found in all three). 0x00C5DFF0 is named by order alone; the README says so on top. Five homes go from strong to pick-any by your MAY lines. Header engine/CSalOutputKS.h: one switch, set by 0x00C5E650 only.
+3. C_PREDICATE_1 goes before both in the queue as soon as it is there: it is the last table work.
