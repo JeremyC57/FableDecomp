@@ -173,3 +173,4 @@ Task and rules: `../README.md`. Brief of the two builders: `BRIEF_B2.md`. Sessio
 - C_SHARED_1B grows to 45 rows (0058119b 005b27d6 005bbb34 005cc31b 005d8730 005aecc0 005cd074: copies of __distance and of ??_GCAction made right), claims asked. C_SHARED_1C: eight helpers yes, 00743b70 equal; final list to C for the claims.
 - C 28 Dec 00:26: 1B yes, 45 rows (005aecc0 first without its two __distance specialisations); 1C yes, 33 rows, fable_containers.h switch accepted, build only after C_FILLINSERT_1 (CB2) has landed. Order D3: SHARED_1, 1B, MASTEROBJ_1, 1C.
 - C_HOMENAME_2 (D1, next): 19 rows, 13 header texts in drafts_wait/HOMENAME_2_HDR, asked C 28 Dec; 007fc6f0/007fc710 same bytes, order from the PDBs only. C_HOMENAME_1 waits for build.lock.
+- C_HOMENAME_2: C says yes to all 13 headers, rows claimed (28 Dec 00:36); conditions sent to D1 (kraken pair: second leg from FableWin; skipped offsets; friend marked as inference; SetPhase private).
