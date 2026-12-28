@@ -1,0 +1,12 @@
+address	head_leaf	new_leaf	map_old	map_new
+00ef1b70	?Alloc@CBanditWalker@CPersonalScript_EmptyScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	?Alloc@CBanditWalker@CPersonalScript_EmptyScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z
+00ef1c10	?GetParentScript@CBanditWalker@CPersonalScript_EmptyScript@NScript@@UBEPAVCScriptBase@@XZ	?GetParentScript@CBanditWalker@CPersonalScript_EmptyScript@NScript@@UBEPAVCScriptBase@@XZ
+00ef1c30	??_GCBanditWalker@CPersonalScript_EmptyScript@NScript@@UAEPAXI@Z	??_GCBanditWalker@CPersonalScript_EmptyScript@NScript@@UAEPAXI@Z
+00ef1f90	?Alloc@CCinemaMan@CPersonalScript_EmptyScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	?Alloc@CCinemaMan@CPersonalScript_EmptyScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z
+00ef2030	?GetParentScript@CCinemaMan@CPersonalScript_EmptyScript@NScript@@UBEPAVCScriptBase@@XZ	?GetParentScript@CCinemaMan@CPersonalScript_EmptyScript@NScript@@UBEPAVCScriptBase@@XZ
+00ef2050	??_GCCinemaMan@CPersonalScript_EmptyScript@NScript@@UAEPAXI@Z	??_GCCinemaMan@CPersonalScript_EmptyScript@NScript@@UAEPAXI@Z
+00ef5840	?Main@CBanditWalker@CPersonalScript_EmptyScript@NScript@@EAEXXZ	?Main@CBanditWalker@CPersonalScript_EmptyScript@NScript@@EAEXXZ
+00ef5ff0	?Main@CCinemaMan@CPersonalScript_EmptyScript@NScript@@EAEXXZ	?Main@CCinemaMan@CPersonalScript_EmptyScript@NScript@@EAEXXZ
+00ef6f40	??0?$CPredicate_And@V?$CPredicate_And@VCIsThingAlive@NScript@@V12@@NScript@@VCIsThingAlive@2@@NScript@@QAE@ABV01@@Z	??0?$CPredicate_And@V?$CPredicate_And@VCIsThingAlive@NScript@@V12@@NScript@@VCIsThingAlive@2@@NScript@@QAE@ABV01@@Z
+00ef6fe0	??0?$CPredicate_And@V?$CPredicate_And@V?$CPredicate_And@VCIsThingAlive@NScript@@V12@@NScript@@VCIsThingAlive@2@@NScript@@VCIsThingAlive@2@@NScript@@QAE@ABV01@@Z	??0?$CPredicate_And@V?$CPredicate_And@V?$CPredicate_And@VCIsThingAlive@NScript@@V12@@NScript@@VCIsThingAlive@2@@NScript@@VCIsThingAlive@2@@NScript@@QAE@ABV01@@Z
+00ef7060	??0?$CPredicate_And@V?$CPredicate_And@V?$CPredicate_And@V?$CPredicate_And@VCIsThingAlive@NScript@@V12@@NScript@@VCIsThingAlive@2@@NScript@@VCIsThingAlive@2@@NScript@@VCIsThingAlive@2@@NScript@@QAE@ABV01@@Z	??0?$CPredicate_And@V?$CPredicate_And@V?$CPredicate_And@V?$CPredicate_And@VCIsThingAlive@NScript@@V12@@NScript@@VCIsThingAlive@2@@NScript@@VCIsThingAlive@2@@NScript@@VCIsThingAlive@2@@NScript@@QAE@ABV01@@Z

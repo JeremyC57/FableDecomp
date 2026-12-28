@@ -1,0 +1,14 @@
+// NScript::CPredicate_And<CPredicate_And<CIsThingAlive,CIsThingAlive>,CIsThingAlive>::CPredicate_And(const CPredicate_And&)
+// -- implicit copy constructor of the three-term script predicate: own vtable, the nested two-term
+// predicate copied inline (its vtable, then its two CIsThingAlive terms), then the third term
+// Leaf: ??0?$CPredicate_And@V?$CPredicate_And@VCIsThingAlive@NScript@@V12@@NScript@@VCIsThingAlive@2@@NScript@@QAE@ABV01@@Z
+// Retail: Fable.exe (TLC, VC7.1) function @ 0x00EF6F40, length 85 bytes (+ int3 padding).
+// Callee: CScriptThing::CScriptThing(const CScriptThing&) @ 0x004ABE90 (x3).
+// Vtables (script module, no RTTI): 0x012F6628 = this instantiation, 0x012E1B70 = the nested two-term predicate (its own copy
+// constructor @ 0x00EF5C00 is expanded here), 0x012C32F0 = CIsThingAlive.
+// Names: FableWin.pdb and Ego_d.pdb have this constructor and its vtable by these names.
+// Layout: vptr, nested predicate +0x04 (vptr, CIsThingAlive +0x08 / +0x18), CIsThingAlive +0x28 (0x38 bytes).
+// The deeper instantiations @ 0x00EF6FE0 / 0x00EF7060 call this copy (it is past the inliner's size budget).
+// Caller here: its constructor of four terms 0x00EF6F00, which CCinemaMan::Main calls.
+// TU: thin row of 0x00EF5FF0 CCinemaMan::Main (register_scripts.obj, jonathan_test_scripts.hpp); included below with no code of its own.
+#include "../src/compiled/00/ef/NScriptCPersonalScriptEmptyScriptCCinemaMan_Main_00ef5ff0.cpp"
