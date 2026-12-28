@@ -1,0 +1,6 @@
+# leaf ?CreateEffect@CGameScriptInterfaceMethods@@QBE?AUScriptMethods@@ABVCCharString@@ABU2@00_N2@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	16	-	n	n	??0CountedScriptImp@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	40	-	n	n	??1CountedScriptImp@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	26	-	n	n	??0ScriptMethods@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	52	-	n	n	??1ScriptMethods@@UAE@XZ
+NEQ	NEQ	004ab170	t	pickany	73	87	n	y	??_GScriptMethods@@UAEPAXI@Z

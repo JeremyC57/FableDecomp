@@ -1123,3 +1123,7 @@ o7 (GSITAB): after _3 is in the base merge inc/engine/CQuestManager.h 3-way with
 23:37 OPINIONMASK GATES_PASS
 23:56 GSITAB hdrpre 0 outside, trial clean; build 2 started (b3) on 6f073f6818
 00:00 OPINIONMASK landed 8706ca95e2; folder list sent. LEAFTYPE = 7 rows (0064dd9a out, v12/lt/dropped), new tests 00518dc0 004ac030; controls next
+00:30 GSITAB built; sha next
+00:32 gate C_GSITAB_1 started
+00:37 CARDVEC: 0067cad0/cc50/cdd0 copies now DIFFCOPY proof lines (7 lines, emu same), PK_DEBT refused by the builder's rule (copy is referred to by an unused copy); trial runs
+00:42 GSITAB GATES_PASS

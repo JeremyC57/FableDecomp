@@ -1,0 +1,33 @@
+moves 30 expected 30
+
+MOVE	004af610	split_fixable	->	agree_pdb	1	?IsQuestActive@CQuestManager@@QBE_NABVCCharString@@@Z
+MOVE	004b0c80	split_fixable	->	agree_pdb	1	?GetActiveQuestCardFromScriptName@CQuestManager@@QBEPAVCThing@@ABVCCharString@@@Z
+MOVE	004b0d30	split_fixable	->	agree_pdb	1	?SetQuestCardObjective@CQuestManager@@QAE_NABVCCharString@@000@Z
+MOVE	004c7e50	split_fixable	->	agree_pdb	1	?GetScriptThing@CThing@@QBE?AVCScriptThing@@XZ
+MOVE	005829cd	split_fixable	->	agree_pdb	1	?RemoveContextSensitivePreferredItem@CTCInventory@@QAE_NABVCCharString@@@Z
+MOVE	0058502d	split_fixable	->	agree_pdb	1	?AddContextSensitivePreferredItem@CTCInventory@@QAE_NABVCCharString@@JJ@Z
+MOVE	00634160	split_fixable	->	agree_pdb	1	?HasMode@CPlayer@@QBE_NW4EPlayerMode@@@Z
+MOVE	00639ba0	split_fixable	->	agree_pdb	1	?SetCurrentAreaName@CTCRegionDisplay@@QAEXABVCCharString@@M_N11@Z
+MOVE	00644efd	split_fixable	->	agree_pdb	1	?UpdateMiniGame@CDrawQuestInfo@NPlayerGui@@QAEXMJJ@Z
+MOVE	00661ff0	split_fixable	->	agree_pdb	1	?GetSex@CThingCreatureBase@@QBE?AW4ESex@@XZ
+MOVE	006a1620	split_fixable	->	agree_pdb	1	?IsThingCarryingRangedWeapon@CTCCarrying@@SI_NABVCThing@@@Z
+MOVE	006e0970	split_fixable	->	agree_pdb	1	?Create@CTCDParticleEmitter@@SIPAVCThing@@ABVCCharString@@ABVC3DVector@@_N@Z
+MOVE	006e5800	split_fixable	->	agree_pdb	1	?AddPersonToConversation@CScriptConversationManager@@QAEXJAAVCThing@@@Z
+MOVE	00734190	split_fixable	->	agree_pdb	1	?RemoveThingToAlwaysBlock@CTCCombat@@QAEXPBVCThing@@@Z
+MOVE	007352d0	split_fixable	->	agree_pdb	1	?AddThingToAlwaysBlock@CTCCombat@@QAEXPBVCThing@@@Z
+MOVE	00890250	rtti_identified	->	agree_pdb	1	?IsEntityWieldingRangedWeapon@CGameScriptInterface@@UBE_NABVCScriptThing@@@Z
+MOVE	008913c0	rtti_identified	->	agree_pdb	1	?IsHeroInTavernGame@CGameScriptInterface@@UBE_NXZ
+MOVE	00891c80	rtti_identified	->	agree_pdb	1	?UpdateMiniGameInfoBar@CGameScriptInterface@@UBEXM@Z
+MOVE	00896a30	rtti_identified	->	agree_pdb	1	?SetQuestCardObjective@CGameScriptInterface@@UBEXABVCCharString@@000@Z
+MOVE	00896e60	rtti_identified	->	agree_pdb	1	?SetPreferredQuickAccessItem@CGameScriptInterface@@UBEXABVCCharString@@JJ@Z
+MOVE	0089b110	rtti_identified	->	agree_pdb	1	?StartMovieSequence@CGameScriptInterface@@UAEXABVCCharString@@AAVCScriptGameResourceObjectMovieBase@@@Z
+MOVE	0089dff0	rtti_identified	->	agree_pdb	1	?EntitySetAlwaysBlockAttacksFromThing@CGameScriptInterface@@UBEXABVCScriptThing@@0_N@Z
+MOVE	0089e4c0	rtti_identified	->	agree_pdb	1	?AddScreenTitleMessage@CGameScriptInterface@@UBEXABVCCharString@@M_N@Z
+MOVE	0089f910	rtti_identified	->	agree_pdb	1	?CreateEffect@CGameScriptInterface@@UBE?AVCScriptThing@@ABVCCharString@@ABV2@00_N2@Z
+MOVE	0089f9e0	rtti_identified	->	agree_pdb	1	?CreateEffect@CGameScriptInterface@@UBE?AVCScriptThing@@ABVCCharString@@ABVC3DVector@@0M_N2@Z
+MOVE	0089fbb0	rtti_identified	->	agree_pdb	1	?CreateExperienceOrb@CGameScriptInterface@@UBE?AVCScriptThing@@ABVC3DVector@@J@Z
+MOVE	008a03f0	rtti_identified	->	agree_pdb	1	?ClearThingBestEnemyTarget@CGameScriptInterface@@UBEXABVCScriptThing@@@Z
+MOVE	008abba0	split_unknown	->	agree_pdb	1	?SetScriptTargetOverride@CTCTargetingAI@@QAEXPAVCThingCreatureBase@@@Z
+MOVE	01380c34	split_unknown	->	split_fixable	2	
+MOVE	013bad00	split_unknown	->	split_fixable	3	
+addresses that gain a spelling outside EXPECTED_MOVES: 0

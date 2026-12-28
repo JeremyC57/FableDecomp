@@ -118,6 +118,11 @@ public:
     bool GetEatingPoint(CThing& creature, C3DVector& pos, CRightHandedSet& rh_set, long& action_point_index, long& seat_index);   // 0x007B8B10
 #endif
 #endif
+#ifdef FABLE_RETAIL_CTCTAVERNTABLE_SETAVAILABLEFORUSE
+    // Opt-in (account C, row 0x008A1890 CGameScriptInterface::SetTavernTableAvailableForUse; needs FABLE_RETAIL_CTCTAVERNTABLE_FULL_LAYOUT):
+    // ?SetAvailableForUse@CTCTavernTable@@QAEX_N@Z is a function symbol of FableWin.pdb and Ego_d.pdb; expanded at 0x008A18E2. No layout change.
+    void SetAvailableForUse(bool available) { AvailableForUse = available; }
+#endif
 #ifdef FABLE_RETAIL_CTCTAVERNTABLE_GETSEAT
     // Retail opt-in (wf12, row 0x0096CB40 CAIStateGroup_EatAtTable::GetSeat): Ego_r.pdb / FableWin.pdb
     // ?GetSeat@CTCTavernTable@@QAE_NAAVCThing@@AAVC3DVector@@AAVCRightHandedSet@@AAJ3PBVCCharString@@@Z (retail 0x007B8840), out of

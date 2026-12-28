@@ -1,0 +1,4 @@
+?AddCommandLineToHistory@CConsole_Retail@@QAEXABVCConsoleCommandLine@@@Z	009eaf80
+?ResetHistory@CConsole@@AAEXXZ	009eac80
+?SendMessageToUser@CConsole_Retail@@QAEXABVCCharString@@@Z	009eb260
+?find@CInputMap@@QAEPAUSInputNode@@ABVCCharString@@@Z	009eed20

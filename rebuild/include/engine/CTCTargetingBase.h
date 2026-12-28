@@ -125,6 +125,13 @@ public: bool IsTargetedThingOfType(ETargetingType type) const;           // 0x00
 #ifdef FABLE_RETAIL_CTCTARGETINGAI_ATTACK
 protected: const CTargetingDef& GetTargetingDef()const{return *PTargetingDef;}
 #endif
+#ifdef FABLE_RETAIL_CTCTARGETINGBASE_SCRIPTOVERRIDE
+// Opt-in (account C, row 0x0089D970 CGameScriptInterface::EntityResetForceToLookAt): ?SetPScriptOverrideInterestingThing@CTCTargetingBase@@QAEXPAVCThing@@@Z
+// (Ego_r.pdb / FableWin.pdb, out of line at 0x007F5890) and ?SetScriptOverrideIgnoreEverything@CTCTargetingBase@@QAEX_N@Z (a function symbol of
+// FableWin.pdb and Ego_d.pdb; expanded at 0x0089D9C3, `mov byte ptr [esi+0Ch],0`). No layout change.
+public: void SetPScriptOverrideInterestingThing(CThing* thing);          // 0x007F5890
+public: void SetScriptOverrideIgnoreEverything(bool ignore) { ScriptOverrideIgnoreEverything = ignore; }
+#endif
 protected:bool ScriptOverrideIgnoreEverything;unsigned char PNearestInterestingThing[8],PScriptOverrideInterestingThing[8],PScriptOverrideRangedTarget[8],PTargetedThing[8];CDefPointer<const CTargetingDef> PTargetingDef;bool LookAtCamera;
 };
 FABLE_STATIC_ASSERT_AT(109, sizeof(CTCTargetingBase)==56);

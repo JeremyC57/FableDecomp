@@ -12,6 +12,11 @@ public:
 #ifdef FABLE_RETAIL_REWARD_PICKUP_PASS27
     void SetGold(long gold) { Gold=gold; }
 #endif
+#ifdef FABLE_RETAIL_CTCGOLD_ADDGOLD
+    // Opt-in (account C, row 0x0089DC70 CGameScriptInterface::EntityGiveGold): ?AddGold@CTCGold@@QAEXJ@Z is a function symbol of
+    // FableWin.pdb and Ego_d.pdb (Ego_r.pdb and Fable.exe have none); expanded at 0x0089DCBD..0x0089DCC6. No layout change.
+    void AddGold(long gold) { Gold += gold; }
+#endif
     long GetGold() const;                                                // 0x007CBDC0
 private:
     long Gold;                                                           // +0x0c

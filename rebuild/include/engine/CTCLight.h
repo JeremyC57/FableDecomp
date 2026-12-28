@@ -57,7 +57,13 @@ public:
 public:
  void SetActive(bool p0);
 public:
+#ifdef FABLE_RETAIL_CTCLIGHT_ISOVERRIDDEN
+ // Opt-in (account C, row 0x0089DF10 CGameScriptInterface::SetLightColour): ?IsOverridden@CTCLight@@QBE_NXZ is a function symbol of
+ // FableWin.pdb and Ego_d.pdb (none in Ego_r.pdb); expanded at 0x0089DF59 (`mov cl,[eax+1Dh]`). No layout change.
+ bool IsOverridden() const { return Overridden; }
+#else
  bool IsOverridden() const;
+#endif
 public:
  void SetOverridden(bool p0);
 public:

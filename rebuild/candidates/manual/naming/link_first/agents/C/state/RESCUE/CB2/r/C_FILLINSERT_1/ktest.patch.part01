@@ -1,0 +1,2920 @@
+diff --git a/rebuild/src/compiled/00/44/stdvectorunsignedint_resize_00442770.cpp b/rebuild/src/compiled/00/44/stdvectorunsignedint_resize_00442770.cpp
+index 7fa05af..24db2f1 100644
+--- a/rebuild/src/compiled/00/44/stdvectorunsignedint_resize_00442770.cpp
++++ b/rebuild/src/compiled/00/44/stdvectorunsignedint_resize_00442770.cpp
+@@ -1,46 +1,11 @@
+-// std::vector<unsigned int>::resize(unsigned int new_size, const unsigned int& x) -- STLport resize: erase the tail, or fill-insert copies of x at the end
+-// Leaf: ?resize@?$vector@IV?$allocator@I@std@@@std@@QAEXIABI@Z
+-// Retail: Fable.exe @ 0x00442770, 87 bytes, `ret 8`; 11 callers (0x0043A43C ... 0x00BCD702) -- the body is shared
+-// (COMDAT-folded) by every vector of a 4-byte trivially assignable element; unsigned int per the catalog label.
+-// Body: if (new_size < size()) erase(begin() + new_size, end()) inline, its copy through STLport __copy_trivial
+-// (`last == first` -> result, else memmove 0x00BFEAE6 + byte count); else the out-of-line fill insert 0x00441020 at end()
+-// with new_size - size() copies of x (by const reference: the pointer is passed straight through).
+-// Fixed (rename1, 2026-10-24): x was modelled by value; STLport's resize(size_type, const T&) and _M_fill_insert(pos, n,
+-//   const T&) take it by reference -- the caller 0x0049BA82 pushes the address of its local (`lea eax,[esp+8] ; push eax`)
+-//   and this body forwards that word unchanged to 0x00441020. Bytes unchanged; the graded symbol is now ...QAEXIABI@Z.
+-// Shape: /O2 (16-aligned entry).
+-#include <string.h>
+-namespace std {
+-template <class T> class allocator {};
+-inline void* __copy_trivial(const void* first, const void* last, void* result)
+-{
+-    return (last == first) ? result :
+-        ((char*)memmove(result, first, ((const char*)last - (const char*)first))) + ((const char*)last - (const char*)first);
+-}
+-template <class T, class A = allocator<T> > class vector {
+-public:
+-    typedef T* iterator;
+-    T* _M_start;
+-    T* _M_finish;
+-    T* _M_end_of_storage;
+-    iterator begin() { return _M_start; }
+-    iterator end() { return _M_finish; }
+-    unsigned int size() const { return unsigned int(_M_finish - _M_start); }
+-    iterator erase(iterator first, iterator last)
+-    {
+-        iterator i = (iterator)__copy_trivial(last, _M_finish, first);
+-        _M_finish = i;
+-        return first;
+-    }
+-    void _M_fill_insert(iterator pos, unsigned int n, const T& x);   // 0x00441020
+-    void insert(iterator pos, unsigned int n, const T& x) { _M_fill_insert(pos, n, x); }
+-    void resize(unsigned int new_size, const T& x)
+-    {
+-        if (new_size < size())
+-            erase(begin() + new_size, end());
+-        else
+-            insert(end(), new_size - size(), x);
+-    }
+-};
+-template void vector<unsigned int>::resize(unsigned int, const unsigned int&);
+-}
+\ No newline at end of file
++// std::vector<float>::resize(size_type n, const value_type& x) -- shorter: erase the tail; longer: insert copies of x at the end
++// Leaf: ?resize@?$vector@MV?$allocator@M@std@@@std@@QAEXIABM@Z
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00442770, 87 bytes, thiscall, `ret 8`. STLport 4.6 stl/_vector.h.
++// The element is float: the fill insert it calls is that of vector<float>, and so is every vector its callers resize with it (CPlayerGui's button
++//   alphas in 0x0043B570, CFrameRateSmoother::Times in 0x0049BA70, GFSerialiseVectorBinaryIn<float> 0x00464D23, ...).
++// Callees: _M_fill_insert 0x00441020, out of line; memmove 0x00BFEAE6, from the expanded erase.
++#define FABLE_RETAIL_STLP_VECTOR
++#define FABLE_RETAIL_STLP_VECTOR_FILL_INSERT_DECL_ONLY
++#include "stlport/fable_containers.h"
++
++template void std::vector<float>::resize(unsigned int, const float&);
+diff --git a/rebuild/src/compiled/00/67/std_vectorinsertsingle_0067ef00.cpp b/rebuild/src/compiled/00/67/std_vectorinsertsingle_0067ef00.cpp
+index 1b98e51..feba10c 100644
+--- a/rebuild/src/compiled/00/67/std_vectorinsertsingle_0067ef00.cpp
++++ b/rebuild/src/compiled/00/67/std_vectorinsertsingle_0067ef00.cpp
+@@ -1,9 +1,7 @@
+-// Leaf: ?_M_fill_insert@?$vector@VCDegradableInfo@@V?$allocator@VCDegradableInfo@@@std@@@std@@IAEXPAVCDegradableInfo@@IABV3@@Z
++// Leaf: ?_M_fill_insert@?$vector@VCDegradableInfo@@V?$allocator@VCDegradableInfo@@@std@@@std@@QAEXPAVCDegradableInfo@@IABV3@@Z
+ #define FABLE_RETAIL_GROUP_REMAP_PASS29
+ #define FABLE_RETAIL_STLP_RANDOM_ACCESS_COPY_BACKWARD
+ #define FABLE_RETAIL_STLP_VECTOR
+ #include "engine/CDegradableInfo.h"
+ #include "stlport/fable_containers.h"
+-namespace std {
+-template void vector<CDegradableInfo>::_M_fill_insert(iterator, size_type, const value_type&);
+-}
+\ No newline at end of file
++template void std::vector<CDegradableInfo>::_M_fill_insert(CDegradableInfo*, unsigned int, const CDegradableInfo&);
+diff --git a/rebuild/src/compiled/00/75/stdvectorC3DVector_Mfillinsert_0075bb00.cpp b/rebuild/src/compiled/00/75/stdvectorC3DVector_Mfillinsert_0075bb00.cpp
+index 1a1e032..70960f6 100644
+--- a/rebuild/src/compiled/00/75/stdvectorC3DVector_Mfillinsert_0075bb00.cpp
++++ b/rebuild/src/compiled/00/75/stdvectorC3DVector_Mfillinsert_0075bb00.cpp
+@@ -1,11 +1,11 @@
+ // std::vector<C3DVector>::_M_fill_insert(position, n, x) -- STLport fill insert: n copies of x go in at position, inside the spare room or through _M_insert_overflow
+-// Leaf: ?_M_fill_insert@?$vector@VC3DVector@@V?$allocator@VC3DVector@@@std@@@std@@IAEXPAVC3DVector@@IABV3@@Z
++// Leaf: ?_M_fill_insert@?$vector@VC3DVector@@V?$allocator@VC3DVector@@@std@@@std@@QAEXPAVC3DVector@@IABV3@@Z
+ // Flags: /O2 /Oy /W3 /Gr
+ // Retail: Fable.exe (TLC, VC7.1) @ 0x0075BB00, 311 bytes, thiscall, `ret 0Ch`.
+-// Identity: STLport 4.6 stl/_vector.c, a protected member. Called by the vector's resize 0x0075C040.
++// Identity: STLport 4.6 stl/_vector.c; the member is public (stl/_vector.h line 370). Called by the vector's resize 0x0075C040.
+ // Callees: __uninitialized_copy 0x0066DDF0, __copy_backward 0x0075B5B0, fill 0x0075B430 and uninitialized_fill_n 0x0075B470, all
+ //   __fastcall (the unit is /Gr); _M_insert_overflow 0x0066E370.
+-// Text: the shared STLport header. FABLE_RETAIL_PASS22_CPSCLIGHT_DATABASE_SERIALISE gives the member its protected access.
++// Text: the shared STLport header.
+ #define FABLE_RETAIL_C3DVECTOR
+ #define FABLE_RETAIL_STLP_VECTOR
+ #define FABLE_RETAIL_PASS22_CPSCLIGHT_DATABASE_SERIALISE
+diff --git a/rebuild/src/compiled/00/75/stdvector_resize_0075c040.cpp b/rebuild/src/compiled/00/75/stdvector_resize_0075c040.cpp
+index 7fc6ed0..a4945d2 100644
+--- a/rebuild/src/compiled/00/75/stdvector_resize_0075c040.cpp
++++ b/rebuild/src/compiled/00/75/stdvector_resize_0075c040.cpp
+@@ -1,26 +1,10 @@
+-// std::vector::resize(unsigned int n, const T& value) -- Shrink the range or insert copies of value.
++// std::vector<C3DVector>::resize(size_type n, const value_type& x) -- shorter: erase the tail; longer: insert copies of x at the end
+ // Leaf: ?resize@?$vector@VC3DVector@@V?$allocator@VC3DVector@@@std@@@std@@QAEXIABVC3DVector@@@Z
+-// Plan phase 4 (2026-11-05), C3DVector wave: the local C3DVector stand-in replaced by the shared engine/C3DVector.h (PDB C3DVector TPI 0x2783: public X/Y/Z at 0/4/8, size 12).
+-// Identity: Own C3DVector fill/resize callers and12-byte element. Own copy0074ca20 and fill-insert0075bb00.
+-#include "fable_compiler.h"
+-#ifndef _MSC_VER
+-#define __fastcall
+-#define __forceinline inline
+-#endif
+-namespace std {
+-template<class K,class V>struct pair{K first;V second;};
+-struct input_iterator_tag{};struct forward_iterator_tag:input_iterator_tag{};struct bidirectional_iterator_tag:forward_iterator_tag{};struct random_access_iterator_tag:bidirectional_iterator_tag{random_access_iterator_tag(){}};
+-template<class Input,class Output,class Distance> Output __fastcall __copy(Input,Input,Output,const random_access_iterator_tag&,Distance*);
+-template<class T>class allocator{};
+-template<class V,class T,class A>class _STLP_alloc_proxy:public A{public:V _M_data;};
+-template<class T,class A=allocator<T> >class vector {
+-public:T* _M_start;T* _M_finish;_STLP_alloc_proxy<T*,T,A> _M_end_of_storage;
+-    unsigned int size()const{return (unsigned int)(_M_finish-_M_start);}
+-    FABLE_FORCEINLINE T* erase(T* first,T* last){_M_finish=__copy(last,_M_finish,first,random_access_iterator_tag(),(int*)0);return first;}
+-    void resize(unsigned int n,const T& value){if(n<size())erase(_M_start+n,_M_finish);else _M_fill_insert(_M_finish,n-size(),value);}
+-protected:void _M_fill_insert(T*,unsigned int,const T&);
+-};
+-}
++// Retail: Fable.exe (TLC, VC7.1) @ 0x0075C040, 87 bytes, thiscall, `ret 8`. STLport 4.6 stl/_vector.h.
++// Callees: __copy 0x0074CA20 (__fastcall; from the expanded erase) and _M_fill_insert 0x0075BB00, both out of line.
++#define FABLE_RETAIL_STLP_VECTOR
++#define FABLE_RETAIL_STLP_VECTOR_FILL_INSERT_DECL_ONLY
+ #include "engine/C3DVector.h"
+-typedef C3DVector Element;
+-template void std::vector<Element>::resize(unsigned int,const Element&);
+\ No newline at end of file
++#include "stlport/fable_containers.h"
++
++template void std::vector<C3DVector>::resize(unsigned int, const C3DVector&);
+diff --git a/rebuild/src/compiled/00/7a/STLport_Mfillinsert_007afe20.cpp b/rebuild/src/compiled/00/7a/STLport_Mfillinsert_007afe20.cpp
+index 15256ed..031b6f4 100644
+--- a/rebuild/src/compiled/00/7a/STLport_Mfillinsert_007afe20.cpp
++++ b/rebuild/src/compiled/00/7a/STLport_Mfillinsert_007afe20.cpp
+@@ -1,4 +1,4 @@
+-// Leaf: ?_M_fill_insert@?$vector@V?$CIntelligentPointer@VCThingAICreature@@@@V?$allocator@V?$CIntelligentPointer@VCThingAICreature@@@@@std@@@std@@IAEXPAV?$CIntelligentPointer@VCThingAICreature@@@@IABV3@@Z
++// Leaf: ?_M_fill_insert@?$vector@V?$CIntelligentPointer@VCThingAICreature@@@@V?$allocator@V?$CIntelligentPointer@VCThingAICreature@@@@@std@@@std@@QAEXPAV?$CIntelligentPointer@VCThingAICreature@@@@IABV3@@Z
+ // Flags: /Gr
+ #define FABLE_RETAIL_CTHINGPHYSICAL
+ #define FABLE_RETAIL_CTHINGCREATUREBASE
+@@ -15,8 +15,4 @@
+ #include "engine/CIntelligentPointer.h"
+ #include "stlport/fable_containers.h"
+ 
+-namespace std {
+-template void vector<CIntelligentPointer<CThingAICreature> >::_M_fill_insert(CIntelligentPointer<CThingAICreature>*,
+-                                                                             unsigned int,
+-                                                                             const CIntelligentPointer<CThingAICreature>&);
+-}
+\ No newline at end of file
++template void std::vector<CIntelligentPointer<CThingAICreature> >::_M_fill_insert(CIntelligentPointer<CThingAICreature>*, unsigned int, const CIntelligentPointer<CThingAICreature>&);
+diff --git a/rebuild/src/compiled/00/7b/stdvectorCCrimeWaitingForBribe_resize_007b5210.cpp b/rebuild/src/compiled/00/7b/stdvectorCCrimeWaitingForBribe_resize_007b5210.cpp
+index b88c404..36980fe 100644
+--- a/rebuild/src/compiled/00/7b/stdvectorCCrimeWaitingForBribe_resize_007b5210.cpp
++++ b/rebuild/src/compiled/00/7b/stdvectorCCrimeWaitingForBribe_resize_007b5210.cpp
+@@ -1,42 +1,13 @@
+-// std::vector<CCrimeWaitingForBribe>::resize(size_type new_size) -- STLport resize(new_size, T()): erase the surplus [begin() + new_size, end()) or fill-insert new_size - size() copies of the value-initialised element at the end
++// std::vector<CCrimeWaitingForBribe>::resize(size_type n) -- resize(n, T()): erase the surplus or insert empty records at the end
+ // Leaf: ?resize@?$vector@VCCrimeWaitingForBribe@@V?$allocator@VCCrimeWaitingForBribe@@@std@@@std@@QAEXI@Z
+-// Retail: Fable.exe (TLC, VC7.1) @ 0x007b5210, 85 bytes, thiscall, `ret 4`.
+-// Identity (proven): bound (reloc_bindings) ?resize@?$vector@VCCrimeWaitingForBribe@@@std@@QAEXI@Z and Ego_r.pdb ?resize@?$vector@VCCrimeWaitingForBribe@@...@QAEXI@Z; caller the landed GFSerialiseVectorBinaryIn<CCrimeWaitingForBribe> 0x007B5370; the zeroing order of its T() temporary (both stores after the size computation) is that of an inline zeroing constructor, not of value-initialisation.
+-// Callees: vector::erase(iterator first, iterator last) 0x007B48E0 and vector::_M_fill_insert(iterator pos, size_type n,
+-//   const T& x) 0x007B4E00 (both thiscall, out of line).
+-// Shape (family L035): the zeroed 8-byte T() temporary lives in the frame (`sub esp,8`); size() via `sar 3`.
+-enum EOpinionDeedType { };
+-class CCrimeWaitingForBribe {                              // Ego_r.pdb, 8 bytes
+-public:
+-    long DeedHandle;                                      // +0x00
+-    EOpinionDeedType Type;                                // +0x04
+-    CCrimeWaitingForBribe() : DeedHandle(0), Type(EOpinionDeedType(0)) { }   // inline: T() stores both zeros in member order
+-};
+-namespace std {
+-template <class _Tp> class allocator { };
+-template <class _Tp, class _Alloc = allocator<_Tp> >
+-class vector {                                             // STLport 4.6, 12 bytes
+-public:
+-    typedef _Tp* iterator;
+-    typedef unsigned int size_type;
+-    _Tp* _M_start;                                        // +0x00
+-    _Tp* _M_finish;                                       // +0x04
+-    _Tp* _M_end_of_storage;                               // +0x08
+-    iterator begin() { return this->_M_start; }
+-    iterator end() { return this->_M_finish; }
+-    size_type size() const { return size_type(this->_M_finish - this->_M_start); }
+-    iterator erase(iterator __first, iterator __last);   // 0x007B48E0
+-    void insert(iterator __pos, size_type __n, const _Tp& __x) { _M_fill_insert(__pos, __n, __x); }
+-    void resize(size_type __new_size, const _Tp& __x)
+-    {
+-        if (__new_size < size())
+-            erase(begin() + __new_size, end());
+-        else
+-            insert(end(), __new_size - size(), __x);
+-    }
+-    void resize(size_type __new_size) { resize(__new_size, _Tp()); }
+-protected:
+-    void _M_fill_insert(iterator __pos, size_type __n, const _Tp& __x);   // 0x007B4E00
+-};
+-}
+-template void std::vector<CCrimeWaitingForBribe >::resize(unsigned int);
+\ No newline at end of file
++// Retail: Fable.exe (TLC, VC7.1) @ 0x007B5210, 85 bytes, thiscall, `ret 4`. STLport 4.6 stl/_vector.h.
++// Name: Ego_r.pdb; bound in reloc_bindings.tsv by its caller GFSerialiseVectorBinaryIn<CCrimeWaitingForBribe>.
++// Callees: erase(first, last) 0x007B48E0 and _M_fill_insert 0x007B4E00, both out of line; resize(n, x) and the record's constructor are expanded.
++#define FABLE_RETAIL_STLP_VECTOR
++#define FABLE_RETAIL_STLP_VECTOR_FILL_INSERT_DECL_ONLY
++#define FABLE_RETAIL_STLP_VECTOR_ERASE_RANGE_OUTOFLINE
++#define FABLE_RETAIL_CCRIMEWAITINGFORBRIBE_DEFAULT_CTOR
++#include "engine/CCrimeWaitingForBribe.h"
++#include "stlport/fable_containers.h"
++
++template void std::vector<CCrimeWaitingForBribe>::resize(unsigned int);
+diff --git a/rebuild/src/compiled/00/7b/STLport_Mfillinsert_007b9b40.cpp b/rebuild/src/compiled/00/7b/STLport_Mfillinsert_007b9b40.cpp
+index ed7cd5f..609fa93 100644
+--- a/rebuild/src/compiled/00/7b/STLport_Mfillinsert_007b9b40.cpp
++++ b/rebuild/src/compiled/00/7b/STLport_Mfillinsert_007b9b40.cpp
+@@ -1,4 +1,4 @@
+-// Leaf: ?_M_fill_insert@?$vector@V?$CIntelligentPointer@VCThingObject@@@@V?$allocator@V?$CIntelligentPointer@VCThingObject@@@@@std@@@std@@IAEXPAV?$CIntelligentPointer@VCThingObject@@@@IABV3@@Z
++// Leaf: ?_M_fill_insert@?$vector@V?$CIntelligentPointer@VCThingObject@@@@V?$allocator@V?$CIntelligentPointer@VCThingObject@@@@@std@@@std@@QAEXPAV?$CIntelligentPointer@VCThingObject@@@@IABV3@@Z
+ // Flags: /Gr
+ #define FABLE_RETAIL_CTHINGPHYSICAL
+ #define FABLE_RETAIL_CTHINGGAMEOBJECT
+@@ -14,8 +14,4 @@
+ #include "engine/CIntelligentPointer.h"
+ #include "stlport/fable_containers.h"
+ 
+-namespace std {
+-template void vector<CIntelligentPointer<CThingObject> >::_M_fill_insert(CIntelligentPointer<CThingObject>*,
+-                                                                             unsigned int,
+-                                                                             const CIntelligentPointer<CThingObject>&);
+-}
+\ No newline at end of file
++template void std::vector<CIntelligentPointer<CThingObject> >::_M_fill_insert(CIntelligentPointer<CThingObject>*, unsigned int, const CIntelligentPointer<CThingObject>&);
+diff --git a/rebuild/src/compiled/00/81/stdvector_resize_0081d9f0.cpp b/rebuild/src/compiled/00/81/stdvector_resize_0081d9f0.cpp
+index f4a85f8..1cdd6d5 100644
+--- a/rebuild/src/compiled/00/81/stdvector_resize_0081d9f0.cpp
++++ b/rebuild/src/compiled/00/81/stdvector_resize_0081d9f0.cpp
+@@ -1,27 +1,13 @@
+-// std::vector::resize(unsigned int n, const T& value) -- Shrink the range or insert copies of value.
++// std::vector<std::pair<unsigned long, CSkeletalMorphs::CEntry> >::resize(size_type n, const value_type& x) -- shorter: erase the tail; longer: insert copies of x at the end
+ // Leaf: ?resize@?$vector@U?$pair@KVCEntry@CSkeletalMorphs@@@std@@V?$allocator@U?$pair@KVCEntry@CSkeletalMorphs@@@std@@@2@@std@@QAEXIABU?$pair@KVCEntry@CSkeletalMorphs@@@2@@Z
+-// Identity: CSkeletalMorphs::Morphs and own Expand0081df20 caller; PDB8-byte value MorphName/Priority/SupressesLowerMorphs. Own copy00819440 and fill-insert0081ce50.
+-#include "fable_compiler.h"
+-#ifndef _MSC_VER
+-#define __fastcall
+-#define __forceinline inline
+-#endif
+-namespace std {
+-template<class K,class V>struct pair{K first;V second;};
+-struct input_iterator_tag{};struct forward_iterator_tag:input_iterator_tag{};struct bidirectional_iterator_tag:forward_iterator_tag{};struct random_access_iterator_tag:bidirectional_iterator_tag{random_access_iterator_tag(){}};
+-template<class Input,class Output,class Distance> Output __fastcall __copy(Input,Input,Output,const random_access_iterator_tag&,Distance*);
+-template<class T>class allocator{};
+-template<class V,class T,class A>class _STLP_alloc_proxy:public A{public:V _M_data;};
+-template<class T,class A=allocator<T> >class vector {
+-public:T* _M_start;T* _M_finish;_STLP_alloc_proxy<T*,T,A> _M_end_of_storage;
+-    unsigned int size()const{return (unsigned int)(_M_finish-_M_start);}
+-    FABLE_FORCEINLINE T* erase(T* first,T* last){_M_finish=__copy(last,_M_finish,first,random_access_iterator_tag(),(int*)0);return first;}
+-    void resize(unsigned int n,const T& value){if(n<size())erase(_M_start+n,_M_finish);else _M_fill_insert(_M_finish,n-size(),value);}
+-protected:void _M_fill_insert(T*,unsigned int,const T&);
+-};
+-}
+-class CDefString {public:long TablePos;};
+-// Layout: outer CSkeletalMorphs is only a nested-name scope. Its CEntry is8bytes: MorphName+0,Priority+4,SupressesLowerMorphs+6; unsigned-key pair12bytes.
+-class CSkeletalMorphs {public:class CEntry {public:CDefString MorphName;short Priority;bool SupressesLowerMorphs;};};
+-typedef std::pair<unsigned long,CSkeletalMorphs::CEntry> Element;
+-template void std::vector<Element>::resize(unsigned int,const Element&);
+\ No newline at end of file
++// Retail: Fable.exe (TLC, VC7.1) @ 0x0081D9F0, 87 bytes, thiscall, `ret 8`. STLport 4.6 stl/_vector.h.
++// The element is that of CSkeletalMorphs::Morphs (12 bytes); caller 0x0081DF20.
++// Callees: __copy 0x00819440 (__fastcall; from the expanded erase) and _M_fill_insert 0x0081CE50, both out of line.
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_CDEFSTRINGTABLE
++#define FABLE_RETAIL_STLP_VECTOR_FILL_INSERT_DECL_ONLY
++#include "engine/CSkeletalMorphs.h"
++
++typedef std::pair<unsigned long, CSkeletalMorphs::CEntry> CMorph;
++template void std::vector<CMorph>::resize(unsigned int, const CMorph&);
+diff --git a/rebuild/src/compiled/00/9d/std_vectorinsertrange12byte_009d3a20.cpp b/rebuild/src/compiled/00/9d/std_vectorinsertrange12byte_009d3a20.cpp
+index f42bfcc..7f571f0 100644
+--- a/rebuild/src/compiled/00/9d/std_vectorinsertrange12byte_009d3a20.cpp
++++ b/rebuild/src/compiled/00/9d/std_vectorinsertrange12byte_009d3a20.cpp
+@@ -1,9 +1,9 @@
+ // std::vector<CBankFile::CRuntimeData>::_M_fill_insert(CRuntimeData* position, unsigned int n, const CRuntimeData& x) -- STLport 4.6: insert n copies of x at position, preserving the old tail (through _M_insert_overflow when the capacity is short)
+ // Flags: /O2 /Oy /W3
+-// Leaf: ?_M_fill_insert@?$vector@VCRuntimeData@CBankFile@@V?$allocator@VCRuntimeData@CBankFile@@@std@@@std@@IAEXPAVCRuntimeData@CBankFile@@IABV34@@Z
++// Leaf: ?_M_fill_insert@?$vector@VCRuntimeData@CBankFile@@V?$allocator@VCRuntimeData@CBankFile@@@std@@@std@@QAEXPAVCRuntimeData@CBankFile@@IABV34@@Z
+ // Retail: Fable.exe (TLC, VC7.1) @ 0x009D3A20, thiscall, `ret 0Ch`; its only call site is 0x009D405D in
+ //   vector<CBankFile::CRuntimeData>::resize 0x009D4010 (proven, bound; reached from CBankFile::AllocateBuffers 0x009CEAE0 /
+-//   AddEntryMultipleFiles 0x009CE5E0), which binds the protected IAEX spelling (its landed model declares _M_fill_insert protected).
++//   AddEntryMultipleFiles 0x009CE5E0). The member is public in STLport 4.6 (stl/_vector.h line 370).
+ // Identity: STLport 4.6 stl/_vector.c vector<T>::_M_fill_insert (descriptive-by-library: retail is STLport, both PDBs are Dinkumware
+ //   builds). The element is CBankFile::CRuntimeData (12 bytes, Ego_r.pdb; a class: FableWin ??0CRuntimeData@CBankFile@@QAE@XZ), the
+ //   same instance as its siblings _M_insert_overflow 0x009D3580 and __uninitialized_copy 0x009D23F0 (both already on CRuntimeData).
+@@ -11,8 +11,8 @@
+ //   replaced by stlport/fable_containers.h's vector body over engine/CBankFile.h's CRuntimeData, with the opt-in set of the landed
+ //   sibling 0x00AD85D0 (same five out-of-line __fastcall helpers: __uninitialized_copy 0x009D23F0 `ret 8`, __copy_backward 0x009D1D40
+ //   `ret 0Ch`, fill 0x009D1BB0 `ret 4`, uninitialized_fill_n 0x009D2450 `ret 4`; _M_insert_overflow 0x009D3580 declaration-only) plus
+-//   FABLE_RETAIL_GROUP_REMAP_PASS29 for the protected _M_fill_insert access 0x009D4010 binds (in this header-only use it changes nothing
+-//   else: the two inline uninitialized_fill_n forms it also touches are not the ones the NOINLINE opt-in selects).
++//   FABLE_RETAIL_GROUP_REMAP_PASS29 (in this header-only use it changes nothing: the two inline uninitialized_fill_n forms it touches are not
++//   the ones the NOINLINE opt-in selects).
+ #include "rebuild_abi.h"
+ #define FABLE_RETAIL_STLP_VECTOR
+ #define FABLE_RETAIL_STLP_VECTOR_OVERFLOW_DECL_ONLY
+diff --git a/rebuild/src/compiled/00/9d/stdvectorCBankFileCRuntimeData_resize_009d4010.cpp b/rebuild/src/compiled/00/9d/stdvectorCBankFileCRuntimeData_resize_009d4010.cpp
+index 4740946..519d317 100644
+--- a/rebuild/src/compiled/00/9d/stdvectorCBankFileCRuntimeData_resize_009d4010.cpp
++++ b/rebuild/src/compiled/00/9d/stdvectorCBankFileCRuntimeData_resize_009d4010.cpp
+@@ -1,77 +1,18 @@
+-// std::vector<CBankFile::CRuntimeData>::resize(size_type n, const value_type& x) -- shrink by erasing the tail, else grow by inserting n - size() copies of x at the end
++// std::vector<CBankFile::CRuntimeData>::resize(size_type n, const value_type& x) -- shorter: erase the tail; longer: insert copies of x at the end
+ // Leaf: ?resize@?$vector@VCRuntimeData@CBankFile@@V?$allocator@VCRuntimeData@CBankFile@@@std@@@std@@QAEXIABVCRuntimeData@CBankFile@@@Z
+-// Retail: Fable.exe (TLC, VC7.1) @ 0x009d4010, 87 bytes, thiscall, `ret 8`.
+-// Identity (proven): bound (reloc_bindings) ?resize@?$vector@VCRuntimeData@CBankFile@@V?$allocator@VCRuntimeData@CBankFile@@@std@@@std@@QAEXIABVCRuntimeData@CBankFile@@@Z; callers CBankFile::AllocateBuffers 0x009CEAE0 (landed: RuntimeData.resize(n, CRuntimeData())), CBankFile::AddEntryMultipleFiles 0x009CE5E0 and the resize(n) wrapper 0x009D4300.
+-// Callees: __copy<T*, T*, int>(first, last, result, const random_access_iterator_tag&, int*) 0x009D1C30 (erase's __copy_ptrs,
+-//   __fastcall), vector<T>::_M_fill_insert(pos, n, x) 0x009D3A20.
+-// Body: STLport 4.6 `if (n < size()) erase(begin() + n, end()); else insert(end(), n - size(), x);` -- erase's _Destroy loop is
+-//   empty (trivial destructor), so only `_M_finish = __copy(...)` remains; the tag is homed on the n argument's slot (same-TU
+-//   noinline __copy body, as the landed STLport helpers).
+-// Shape (family L078).
+-class CBankFile {
+-public:
+-    class CRuntimeData {                                   // Ego_r.pdb, 12 bytes
+-    public:
+-        unsigned long DataOffset;                         // +0x00
+-        unsigned long DataSize;                           // +0x04
+-        unsigned char DataType;                           // +0x08
+-        bool          Valid;                              // +0x09
+-    };
+-};
+-namespace std {
+-struct __false_type { __false_type() { } };
+-struct random_access_iterator_tag { random_access_iterator_tag() { } };
+-#pragma auto_inline(off)
+-template <class _InputIter, class _OutputIter, class _Distance>
+-__declspec(noinline) _OutputIter __fastcall __copy(_InputIter __first, _InputIter __last, _OutputIter __result,
+-                                                   const random_access_iterator_tag&, _Distance*)   // 0x009D1C30
+-{
+-    for (_Distance __n = __last - __first; __n > 0; --__n) {
+-        *__result = *__first;
+-        ++__first;
+-        ++__result;
+-    }
+-    return __result;
+-}
+-#pragma auto_inline()
+-template <class _Tp> inline _Tp* __copy_ptrs(_Tp* __first, _Tp* __last, _Tp* __result, const __false_type&)
+-{
+-    return __copy(__first, __last, __result, random_access_iterator_tag(), (int*)0);
+-}
+-template <class _Tp> inline void _Destroy(_Tp* __pointer) { __pointer->~_Tp(); }
+-template <class _ForwardIterator> inline void _Destroy(_ForwardIterator __first, _ForwardIterator __last)
+-{
+-    for (; __first != __last; ++__first)
+-        _Destroy(&*__first);
+-}
+-template <class _Tp> class allocator { public: allocator() { } };
+-template <class _Tp, class _Alloc = allocator<_Tp> > class vector {     // STLport 4.6, 12 bytes
+-public:
+-    typedef _Tp* iterator;
+-    typedef unsigned int size_type;
+-    _Tp* _M_start;                                         // +0x00
+-    _Tp* _M_finish;                                        // +0x04
+-    _Tp* _M_end_of_storage;                                // +0x08
+-    iterator begin() { return this->_M_start; }
+-    iterator end() { return this->_M_finish; }
+-    size_type size() const { return size_type(this->_M_finish - this->_M_start); }
+-    iterator erase(iterator __first, iterator __last)
+-    {
+-        _Tp* __i = __copy_ptrs(__last, this->_M_finish, __first, __false_type());
+-        _Destroy(__i, this->_M_finish);
+-        this->_M_finish = __i;
+-        return __first;
+-    }
+-    void insert(iterator __pos, size_type __n, const _Tp& __x) { _M_fill_insert(__pos, __n, __x); }
+-    void resize(size_type __new_size, const _Tp& __x)
+-    {
+-        if (__new_size < size())
+-            erase(begin() + __new_size, end());
+-        else
+-            insert(end(), __new_size - size(), __x);
+-    }
+-protected:
+-    void _M_fill_insert(iterator __pos, size_type __n, const _Tp& __x);   // 0x009D3A20
+-};
+-}   // namespace std
+-template void std::vector<CBankFile::CRuntimeData >::resize(unsigned int, const CBankFile::CRuntimeData&);
+\ No newline at end of file
++// Retail: Fable.exe (TLC, VC7.1) @ 0x009D4010, 87 bytes, thiscall, `ret 8`. STLport 4.6 stl/_vector.h.
++// Caller: CBankFile::AllocateBuffers 0x009CEAE0.
++// Callees: __copy 0x009D1C30 (__fastcall; from the expanded erase) and _M_fill_insert 0x009D3A20, both out of line.
++#define FABLE_RETAIL_STLP_VECTOR
++#define FABLE_RETAIL_STLP_VECTOR_FILL_INSERT_DECL_ONLY
++#include "stlport/fable_containers.h"
++#include "stlport/fable_map.h"
++#define FABLE_RETAIL_CCHARSTRING
++#include "fable_string.h"
++#include "engine/CArray.h"
++#include "engine/CPackedUIntArray.h"
++#define FABLE_RETAIL_CBANKFILE_FILENAMEINDICES
++#define FABLE_RETAIL_CBANKFILE_CRUNTIMEDATA_CTOR
++#include "engine/CBankFile.h"
++
++template void std::vector<CBankFile::CRuntimeData>::resize(unsigned int, const CBankFile::CRuntimeData&);
+diff --git a/rebuild/src/compiled/00/a9/C3DPrimitive2_InitialiseFromMeshFileData_00a91640.cpp b/rebuild/src/compiled/00/a9/C3DPrimitive2_InitialiseFromMeshFileData_00a91640.cpp
+index 7d59dd0..7c71e7d 100644
+--- a/rebuild/src/compiled/00/a9/C3DPrimitive2_InitialiseFromMeshFileData_00a91640.cpp
++++ b/rebuild/src/compiled/00/a9/C3DPrimitive2_InitialiseFromMeshFileData_00a91640.cpp
+@@ -4,6 +4,12 @@
+ // Inline-budget: /d2inlT106 (smallest N that matches; measured window /d2inlT106..110 on this source: T105 and below change the expand/call set (4170 bytes at T102..105, 5764 at T101), T111 4296 bytes, no flag 5700) -- inline-decision residue carried from the earlier lanes
+ // FITTED (grading only): `if (count)` guard round the vertex-list loop (device a, redundant-but-real guard; zero bytes: the loop's own count test absorbs it). It re-keys a c2 record-count tie: without it the material-loop store 0x00A91BF9 comes out [esi+ecx+1Ch] (SIB base/index swapped, the only differing instruction); any code-free extra IL before the loop flips it (measured: a dead self-assignment of TriangleCount anywhere before the loop does the same; dead asserts / unused locals do not). `unsigned long staticBytes` named + unnamed size sum written twice (guard / AllocateResource argument); `if (IsValidSize) {..material loop} else return false;` block end (EVIDENCED by the packer probe: group/cloth function scope); vector<C3DVector>::resize explicit specialization with the landed body as inline __declspec(noinline) (EVIDENCED: frame slot of the default-argument temporary)
+ // Leaf: ?InitialiseFromMeshFileData@C3DPrimitive2@@QAE_NABVC3DMeshFilePrimitiveChunk@@_NKKAAVCScopedMemoryHandle@@@Z
++// The next five switches are STLport's calls of the /Gr build: with them the copy of vector<C3DVector>::_M_fill_insert equals its home 0x0075BB00.
++#define FABLE_RETAIL_STLP_RANDOM_ACCESS_COPY_BACKWARD
++#define FABLE_RETAIL_STLP_COPY_BACKWARD_NOINLINE
++#define FABLE_RETAIL_STLP_FILL_NOINLINE
++#define FABLE_RETAIL_STLP_UNINITIALIZED_FILL_N_DECL_ONLY
++#define FABLE_RETAIL_STLP_UNINIT_COPY_FALSE_FASTCALL_PASS26
+ #define FABLE_RETAIL_CCOUNTEDPOINTER_DELETEDATA_DECL_ONLY   // the deleter is the landed row (C3DClothPrimitive 0x00A93A60, C3DGroup2 0x00A982D0): only declared here
+ #define FABLE_RETAIL_C3DPRIMITIVE2_LOADER
+ #define FABLE_RETAIL_CDEVICEINDEPENDENT_ADDTRIANGLELIST_PRIVATE   // NF314: N3DPrimitive::CDeviceIndependent::AddTriangleList is private in Ego_r / FableWin (friend C3DPrimitive2)
+@@ -32,6 +38,7 @@
+ #define FABLE_RETAIL_C3DGROUP2
+ #define FABLE_RETAIL_CVERTEXBUFFERWIN32
+ #define FABLE_RETAIL_C3DVECTOR
++#define FABLE_RETAIL_C3DVECTOR_VECTOR_RESIZE_OUTOFLINE   // resize(n, x) is a call; its copy equals the home 0x0075C040
+ #define FABLE_RETAIL_C3DVECTOR_NORMALISE_ZXY
+ #define FABLE_RETAIL_STLP_DESTROY_AUX_FASTCALL_DECL
+ #define FABLE_RETAIL_C3DCLOTHPRIMITIVE_CTOR
+@@ -65,13 +72,11 @@ namespace std {
+ template<> CIVCountedPointer<N3DPrimitive::CTriangleList>* __fastcall
+ __copy(CIVCountedPointer<N3DPrimitive::CTriangleList>* first, CIVCountedPointer<N3DPrimitive::CTriangleList>* last,
+        CIVCountedPointer<N3DPrimitive::CTriangleList>* result, const random_access_iterator_tag&, int*);   // 0x00A964C0
++template<> void vector<C3DVertex2>::_M_fill_insert(C3DVertex2*, size_type, const C3DVertex2&);   // 0x00A97040
+ }
+ 
+ template<class T> void FABLE_FASTCALL GFExplicitNew(T* objects, unsigned long count);   // 0x00A94150 / 0x00A96270
+ 
+-template<> inline __declspec(noinline) void std::vector<C3DVector>::resize(std::vector<C3DVector>::size_type n, const C3DVector& x)
+-{if(n<size())erase(begin()+n,end());else _M_fill_insert(end(),n-size(),x);}   // 0x0075C040 (landed text; out of line)
+-
+ namespace N3DMeshAllocators { extern CMovableResourceMemoryPool* DataMemoryPool; }   // 0x013D2D6C: Ego_r.pdb / FableWin.pdb / Ego_d ?DataMemoryPool@N3DMeshAllocators@@3PAVCMovableResourceMemoryPool@@A
+ extern bool GLoadMirroredTextureHighlights;                  // 0x013D2D74 (descriptive)
+ 
+diff --git a/rebuild/src/compiled/00/a9/std_vectorInsertRange_00a97f70.cpp b/rebuild/src/compiled/00/a9/std_vectorInsertRange_00a97f70.cpp
+index 41adf7c..6acea3a 100644
+--- a/rebuild/src/compiled/00/a9/std_vectorInsertRange_00a97f70.cpp
++++ b/rebuild/src/compiled/00/a9/std_vectorInsertRange_00a97f70.cpp
+@@ -1,12 +1,12 @@
+ // std::vector<CCountedPointer<C3DGroup2> >::_M_fill_insert(iterator pos, size_type n, const value_type& x) -- STLport insert of n copies of x at pos: in place through __uninitialized_copy / __copy_backward / fill / __uninitialized_fill_n when capacity allows, else _M_insert_overflow
+ // Flags: /O2 /Oy /W3
+-// Leaf: ?_M_fill_insert@?$vector@V?$CCountedPointer@VC3DGroup2@@@@V?$allocator@V?$CCountedPointer@VC3DGroup2@@@@@std@@@std@@IAEXPAV?$CCountedPointer@VC3DGroup2@@@@IABV3@@Z
++// Leaf: ?_M_fill_insert@?$vector@V?$CCountedPointer@VC3DGroup2@@@@V?$allocator@V?$CCountedPointer@VC3DGroup2@@@@@std@@@std@@QAEXPAV?$CCountedPointer@VC3DGroup2@@@@IABV3@@Z
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x00A97F70, oracle length 300 bytes, thiscall, `ret 0Ch`.
+ // Identity: STLport 4.6 stl/_vector.c _M_fill_insert for CCountedPointer<C3DGroup2> (N3DPrimitive::CDeviceIndependent::Groups' element,
+ //   Ego_r.pdb). Callers N3DPrimitive::CDeviceIndependent::RemapBoneIndices 0x00A90D60 (emits the same pick-any COMDAT) and
+-//   vector::resize 0x00A985A0 (calls it) bind the protected (IAE) spelling, the access Ego_r / FableWin give _M_fill_insert.
++//   vector::resize 0x00A985A0 (calls it) call it. The member is public in STLport 4.6 (stl/_vector.h line 370).
+ // Port (B_FILLINSERT_1): the row-local N00a97f70 vector / counted-pointer model is gone; engine/CCountedPointer.h + stlport/fable_containers.h
+-//   under the caller 0x00A90D60's STLport opt-ins (GROUP_REMAP_PASS29: protected _M_fill_insert and the __fastcall uninitialized
++//   under the caller 0x00A90D60's STLport opt-ins (GROUP_REMAP_PASS29: the __fastcall uninitialized
+ //   helpers; the fastcall copy_backward / fill / destroy_aux opt-ins), one explicit instantiation (pick-any; every COMDAT it shares
+ //   with 0x00A90D60 comdat_cmp IDENTICAL).
+ #define FABLE_RETAIL_GROUP_REMAP_PASS29
+diff --git a/rebuild/src/compiled/00/a9/stdvector_resize_00a985a0.cpp b/rebuild/src/compiled/00/a9/stdvector_resize_00a985a0.cpp
+index e60a13f..609fe85 100644
+--- a/rebuild/src/compiled/00/a9/stdvector_resize_00a985a0.cpp
++++ b/rebuild/src/compiled/00/a9/stdvector_resize_00a985a0.cpp
+@@ -2,8 +2,7 @@
+ // Leaf: ?resize@?$vector@V?$CCountedPointer@VC3DGroup2@@@@V?$allocator@V?$CCountedPointer@VC3DGroup2@@@@@std@@@std@@QAEXIABV?$CCountedPointer@VC3DGroup2@@@@@Z
+ // Plan phase 5 (2026-11-05), CCountedPointer wave: the local CCountedPointer / count-block stand-ins replaced by the shared engine/CCountedPointer.h (Ego_r.pdb: CCountedPointer<T> Data +0x0 / Info +0x4; CCPPointerInfo RefCount +0x0 / DeleteFunc +0x4 / Data +0x8).
+ // Port (B_FILLINSERT_1): the row-local namespace std vector / _Vector_base / allocator model is gone; stlport/fable_containers.h under
+-//   the opt-ins of the other _M_fill_insert caller 0x00A90D60 (GROUP_REMAP_PASS29 gives _M_fill_insert its Ego_r / FableWin protected
+-//   access, so this row now binds ?_M_fill_insert@...IAEX... = 0x00A97F70 instead of the public QAEX stand-in spelling), with
++//   the opt-ins of the other _M_fill_insert caller 0x00A90D60 and calls the public _M_fill_insert 0x00A97F70 (STLport 4.6 stl/_vector.h line 370), with
+ //   FABLE_RETAIL_STLP_VECTOR_FILL_INSERT_DECL_ONLY (the existing declaration-only opt-in: retail calls it out of line). __copy and
+ //   __destroy_aux now come from the header bodies as pick-any COMDATs, comdat_cmp IDENTICAL to 0x00A90D60's copies.
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x00A985A0, 88 bytes (+ int3 padding to 96), thiscall, `ret 8`.
+diff --git a/rebuild/src/compiled/00/b1/NParticleEngineCPSCEmitterGeneric_DatabaseSerialise_00b13530.cpp b/rebuild/src/compiled/00/b1/NParticleEngineCPSCEmitterGeneric_DatabaseSerialise_00b13530.cpp
+index 7f6035b..8b3457a 100644
+--- a/rebuild/src/compiled/00/b1/NParticleEngineCPSCEmitterGeneric_DatabaseSerialise_00b13530.cpp
++++ b/rebuild/src/compiled/00/b1/NParticleEngineCPSCEmitterGeneric_DatabaseSerialise_00b13530.cpp
+@@ -9,7 +9,7 @@
+ #define FABLE_RETAIL_STLP_VECTOR_ALLOCATE_COPY_DECL
+ #define FABLE_RETAIL_STLP_RANDOM_ACCESS_COPY_BACKWARD
+ #define FABLE_RETAIL_STLP_COPY_BACKWARD_NOINLINE
+-#define FABLE_RETAIL_PASS22_CPSCLIGHT_DATABASE_SERIALISE   // _M_fill_insert protected, 0x0075BB00
++#define FABLE_RETAIL_PASS22_CPSCLIGHT_DATABASE_SERIALISE
+ #define FABLE_RETAIL_STLP_UNINIT_COPY_FALSE_FASTCALL_PASS26
+ #define FABLE_RETAIL_GFROUNDFLOATNEAR_GROUP_PRODUCT
+ #define FABLE_RETAIL_GFUNPACKFLOAT_GROUP_PRODUCT
+diff --git a/rebuild/src/compiled/00/b2/NParticleEngineCPSCSplineBaseCSplineRandomOffsetData_DatabaseSerialise_00b21e90.cpp b/rebuild/src/compiled/00/b2/NParticleEngineCPSCSplineBaseCSplineRandomOffsetData_DatabaseSerialise_00b21e90.cpp
+index 4c99d90..3281bca 100644
+--- a/rebuild/src/compiled/00/b2/NParticleEngineCPSCSplineBaseCSplineRandomOffsetData_DatabaseSerialise_00b21e90.cpp
++++ b/rebuild/src/compiled/00/b2/NParticleEngineCPSCSplineBaseCSplineRandomOffsetData_DatabaseSerialise_00b21e90.cpp
+@@ -1,15 +1,10 @@
+-// NParticleEngine::CPSCSplineBase::CSplineRandomOffsetData::DatabaseSerialise(CPersistContext& context, bool) -- persist the two flags, the offset count (the arrays sized to at least the initial spline's point count), each offset limit/speed by indexed name, then snapshot or clear the previous spline
++// NParticleEngine::CPSCSplineBase::CSplineRandomOffsetData::DatabaseSerialise(CPersistContext& context, const CEmitterDatabaseSerialiseInfo&) -- persist the two flags, the offset count (the arrays sized to at least the initial spline's point count), each offset limit/speed by indexed name, then snapshot or clear the previous spline
+ // Leaf: ?DatabaseSerialise@CSplineRandomOffsetData@CPSCSplineBase@NParticleEngine@@QAEXAAVCPersistContext@@ABVCEmitterDatabaseSerialiseInfo@3@@Z
+ // Flags: /d2inlS84
+ // Inline-budget: /d2inlS84 -- retail expands the vector<C3DVector> erase's random-access __copy (DeleteAllControlPoints, the only __copy site:
+ //   0x00B220B6; the function calls 0x0074CA20 nowhere) where the default budget calls it; sweep (NF138 / NF144 / NF147): /d2inlS60 DIFFER(582v619),
+ //   S80 / S82 / S83 DIFFER(573v619), S84 / S85 / S90 / S100 RELOCATION_MATCH, S150 DIFFER(874v619, other sites over-expanded), /d2inlT100 DIFFER(568v619),
+ //   /d2inlT200 DIFFER(874v619): 84 is the smallest S that matches.
+-// Naming (NF147, 2026-11-20; q4802): NF126's port onto engine/CCardinalSpline.h (the local CArray<C3DVector> / CCardinalSpline models replaced by the
+-//   shared STLport vector and CCardinalSpline): 0x0075B8D0 now binds the Ego_r.pdb
+-//   ??4?$vector@VC3DVector@@V?$allocator@VC3DVector@@@std@@@std@@QAEAAV01@ABV01@@Z and 0x0075C040 its self row's
+-//   ?resize@?$vector@VC3DVector@@V?$allocator@VC3DVector@@@std@@@std@@QAEXIABVC3DVector@@@Z.
+-// Plan phase 3 (2026-11-04), C3DVector wave: the local C3DVector stand-in replaced by the shared engine/C3DVector.h (PDB C3DVector TPI 0x2783: public X/Y/Z at 0/4/8, size 12).
+ // Retail: Fable.exe (TLC, VC7.1) @ 0x00B21E90, 624 bytes, `ret 8`.
+ // Callees: CPersistContext::Transfer<bool> 0x004045C0, Transfer(name, long&, const long&) 0x00410BE0,
+ //   Transfer(name, C3DVector&, const C3DVector&) 0x004859AD, vector<C3DVector>::resize 0x0075C040,
+@@ -18,39 +13,32 @@
+ //   0x0099E4C0, ~CCharString 0x0099EAE0.
+ // Data: names "OffsetOnlyAtStartup" 0x012A0C2C, "ResetEachFrame" 0x012A0C1C, "SplinePosOffsetLimitsSize" 0x012A0C00,
+ //   "SplinePosOffsetLimit_" 0x012A0BE8, "SplinePosOffsetSpeed_" 0x012A0BD0.
+-// Layout: as the landed ctor 0x00B21DD0 / ReadBinary 0x00B22100 (retail 12-byte STLport vectors).
+ // Shape: the sibling of ReadBinary 0x00B22100 (same clear()/snapshot tail); the element names are
+ //   `CCharString(prefix) + GFIntToCharString(i)` passed through a template __forceinline SaveValue wrapper (the 008006D0
+ //   idiom: the name chain is built before the value/default pushes), each element goes through `*(begin() + i)` so the
+ //   array start is read first, and the loop is `if (i < count) { two zero defaults; do ... while (++i < count); }`
+ //   (the six zero stores sit once inside the guard). The size is `count > size ? count : size` (retail `cmp ; jg`).
+-#include "fable_compiler.h"
+-
+-#include "engine/C3DVector.h"
+-class CCharStringData;
+-class CCharString { public:
+-    CCharStringData* PStringData;
+-    CCharString(const char* text, long length = -1);   // 0x0099EBF0
+-    ~CCharString();                                     // 0x0099EAE0
+-    operator const char*() const;                       // 0x0099E4C0
+-};
+-CCharString __fastcall operator+(const CCharString& left, const CCharString& right);   // 0x0099F570
+-CCharString __fastcall GFIntToCharString(long value);                                  // 0x0099F830
+-
+-class CPersistContext { public:
+-    template <class T> void Transfer(const char* name, T& value, const T& defaultValue);   // CPersistContext::Transfer<T> (member template, PDB)
+-    //   instances here: bool 0x004045C0; long 0x00410BE0; C3DVector 0x004859AD
+-};
+-
+-#include "fable_compiler.h"
++#define FABLE_RETAIL_CPSCSPLINEBASE_PASS23
++#define FABLE_RETAIL_CPSCSPLINEBASE_SERIAL_PASS29
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CCHARSTRING_CONCAT_STRING
++#define FABLE_RETAIL_C3DVECTOR
++#define FABLE_RETAIL_CPERSISTCONTEXT
++#define FABLE_RETAIL_CPERSISTCONTEXT_NAMED_DEFAULTS
++#define FABLE_RETAIL_CCOUNTEDPOINTER
++#define FABLE_RETAIL_CCOUNTEDPOINTER_RELEASEDATA
++#define FABLE_RETAIL_STLP_VECTOR_RESIZE_VALUE_DECL_ONLY
+ #define FABLE_RETAIL_STLP_VECTOR_ASSIGN
+ #define FABLE_RETAIL_STLP_VECTOR_COPY_OUTOFLINE
+ #define FABLE_RETAIL_STLP_VECTOR
+ #define FABLE_RETAIL_CARRAY
+ #define FABLE_RETAIL_CCARDINALSPLINE_APPENDCONTROLPOINT
+-#include "engine/CCardinalSpline.h"
+-
+-
++#include "rebuild_abi.h"
++#include "fable_string.h"
++#include "engine/fable_script_text.h"
++#include "engine/C3DVector.h"
++#include "engine/CPersistContext.h"
++#include "engine/CPSCSplineBase.h"
+ template <class T>
+ FABLE_FORCEINLINE void SaveValue(CPersistContext& context, const char* name, T& value, const T& defaultValue)
+ {
+@@ -58,28 +46,14 @@ FABLE_FORCEINLINE void SaveValue(CPersistContext& context, const char* name, T&
+ }
+ 
+ namespace NParticleEngine {
+-class CEmitterDatabaseSerialiseInfo;   // NF479: the PDB parameter (Ego_r / FableWin ?DatabaseSerialise@CSplineRandomOffsetData@CPSCSplineBase@NParticleEngine@@QAEXAAVCPersistContext@@ABVCEmitterDatabaseSerialiseInfo@3@@Z; was bool, unused)
+-class CPSCSplineBase { public:
+-    class CSplineRandomOffsetData { public:
+-        CCardinalSpline*  InitialSpline;          // +0x00
+-        CCardinalSpline   ThisSpline;             // +0x04
+-        CCardinalSpline   PreviousSpline;         // +0x18
+-        bool              OffsetOnlyAtStartup;    // +0x2C
+-        bool              ResetEachFrame;         // +0x2D
+-        CArray<C3DVector> SplinePosOffsetLimits;  // +0x30
+-        CArray<C3DVector> SplinePosOffsetSpeed;   // +0x3C
+-        void DatabaseSerialise(CPersistContext& context, const CEmitterDatabaseSerialiseInfo& info);
+-    };
+-};
+-
+ void CPSCSplineBase::CSplineRandomOffsetData::DatabaseSerialise(CPersistContext& context, const CEmitterDatabaseSerialiseInfo&)
+ {
+     context.Transfer("OffsetOnlyAtStartup", OffsetOnlyAtStartup, false);
+     context.Transfer("ResetEachFrame", ResetEachFrame, false);
+     long count = SplinePosOffsetLimits.size();
+     context.Transfer("SplinePosOffsetLimitsSize", count, 0L);
+-    SplinePosOffsetLimits.resize(count > InitialSpline->GetControlPointCount()
+-        ? count : InitialSpline->GetControlPointCount());
++    SplinePosOffsetLimits.resize(count > InitialSpline.GetControlPointCount()
++        ? count : InitialSpline.GetControlPointCount());
+     SplinePosOffsetSpeed.resize(SplinePosOffsetLimits.size());
+     long i = 0;
+     if (i < count) {
+diff --git a/rebuild/src/compiled/00/b2/NParticleEngineCPSCSplineBaseCSplineRandomOffsetData_ReadBinary_00b22100.cpp b/rebuild/src/compiled/00/b2/NParticleEngineCPSCSplineBaseCSplineRandomOffsetData_ReadBinary_00b22100.cpp
+index 0863abc..8dde8a3 100644
+--- a/rebuild/src/compiled/00/b2/NParticleEngineCPSCSplineBaseCSplineRandomOffsetData_ReadBinary_00b22100.cpp
++++ b/rebuild/src/compiled/00/b2/NParticleEngineCPSCSplineBaseCSplineRandomOffsetData_ReadBinary_00b22100.cpp
+@@ -1,89 +1,39 @@
+ // NParticleEngine::CPSCSplineBase::CSplineRandomOffsetData::ReadBinary(CDataInputStream& in) -- read the two flags and the offset count, size and fill the offset limit/speed arrays, then either snapshot the current spline as the previous one or clear the previous spline's points
+ // Leaf: ?ReadBinary@CSplineRandomOffsetData@CPSCSplineBase@NParticleEngine@@QAEXAAVCDataInputStream@@@Z
+-// Plan phase 4 (2026-11-05), C3DVector wave: the local C3DVector stand-in replaced by the shared engine/C3DVector.h (PDB C3DVector TPI 0x2783: public X/Y/Z at 0/4/8, size 12).
+ // Retail: Fable.exe (TLC, VC7.1) @ 0x00B22100, 528 bytes, `ret 4`.
+ // Callees: CDataInputStream::ReadWithSrcChunkOverflow 0x00993CA0 (slow path of each inlined Read),
+ //   CArray<C3DVector>::resize(n, const C3DVector&) 0x0075C040, CDataInputStream::Read3DVector 0x009950F0 (C3DVector by
+ //   hidden pointer), CArray<C3DVector>::operator= 0x0075B8D0 (inside CCardinalSpline's implicit operator=).
+-// Layout: as the landed ctor 0x00B21DD0 (retail 12-byte STLport vectors): ThisSpline +4, PreviousSpline +0x18,
+-//   OffsetOnlyAtStartup +0x2C, ResetEachFrame +0x2D, SplinePosOffsetLimits +0x30, SplinePosOffsetSpeed +0x3C.
+-// Shape: inlined ReadBool/ReadULong (the CSplinePosParamData::ReadBinary 0x00B21C90 family), both resizes share one
++// Shape: inlined ReadEBOOL/ReadULONG (the CSplinePosParamData::ReadBinary 0x00B21C90 family), both resizes share one
+ //   uninitialised C3DVector() slot, the loop stores through `*(begin() + i)` (the array start is loaded before the
+ //   Read3DVector call), and the else arm is the inline STLport clear() = erase(begin(), end()) whose copy loop runs
+ //   over the empty [finish, finish) range.
+-// Naming (NF126, 2026-11-20, q4802): the local CArray<T> (hand-declared operator= / resize, inline erase / clear) and CCardinalSpline
+-//   models replaced by the shared engine/CCardinalSpline.h (the 0x00B211B0 recipe defines; DeleteAllControlPoints, opt-in
+-//   FABLE_RETAIL_CCARDINALSPLINE_APPENDCONTROLPOINT): the calls now bind the self rows' STLport spellings vector<C3DVector>::operator=
+-//   0x0075B8D0 and vector<C3DVector>::resize 0x0075C040.
+ // Flags: /Gr
+ #define FABLE_RETAIL_STLP_VECTOR_ALLOCATE_COPY_DECL
+ #define FABLE_RETAIL_STLP_RANDOM_ACCESS_COPY_BACKWARD
+ #define FABLE_RETAIL_STLP_COPY_BACKWARD_NOINLINE
+-#define FABLE_RETAIL_PASS22_CPSCLIGHT_DATABASE_SERIALISE   // _M_fill_insert protected, 0x0075BB00
++#define FABLE_RETAIL_PASS22_CPSCLIGHT_DATABASE_SERIALISE
+ #define FABLE_RETAIL_STLP_UNINIT_COPY_FALSE_FASTCALL_PASS26
+-#include "fable_compiler.h"
+-extern "C" void* __cdecl memcpy(void* dest, const void* src, unsigned int bytes);
+-#pragma intrinsic(memcpy)
+-
+-
+-#include "engine/C3DVector.h"
+-class CDataInputStream { public:
+-    void* m_pVtable;                       // +0
+-    unsigned long m_position;              // +4
+-    long StreamSize;                       // +8
+-    const unsigned char* m_pData;          // +0xC
+-    long SourceChunkStreamPos;             // +0x10
+-    long m_remaining;                      // +0x14
+-    C3DVector Read3DVector();                                          // 0x009950F0
+-    static FABLE_FORCEINLINE bool IsValidPosition(__int64 position) { return position >= 0 && position <= 0x7fffffff; }
+-    FABLE_FORCEINLINE void Read(void* buffer, long size)
+-    {
+-        __int64 newPosition = (__int64)(m_position + size);
+-        if (!IsValidPosition(newPosition))
+-            return;
+-        if (m_remaining >= size) {
+-            memcpy(buffer, m_pData, size);
+-            m_pData += size;
+-            m_remaining -= size;
+-            m_position += size;
+-        }
+-        else
+-            ReadWithSrcChunkOverflow((unsigned char*)buffer, size);
+-    }
+-    FABLE_FORCEINLINE unsigned long ReadULong() { unsigned long value; Read(&value, sizeof(value)); return value; }
+-    FABLE_FORCEINLINE bool ReadBool() { unsigned char value; Read(&value, sizeof(value)); return value != 0; }
+-private:
+-    void ReadWithSrcChunkOverflow(unsigned char*, long);   // 0x00993CA0
+-};
+-
+-#include "fable_compiler.h"
++#define FABLE_RETAIL_CPSCSPLINEBASE_PASS23
++#define FABLE_RETAIL_CPSCSPLINEBASE_SERIAL_PASS29
++#define FABLE_RETAIL_CCOUNTEDPOINTER
++#define FABLE_RETAIL_CCOUNTEDPOINTER_RELEASEDATA
+ #define FABLE_RETAIL_STLP_VECTOR_C
+ #define FABLE_RETAIL_STLP_VECTOR_COPY_OUTOFLINE
+ #define FABLE_RETAIL_STLP_VECTOR
+ #define FABLE_RETAIL_CARRAY
+ #define FABLE_RETAIL_CCARDINALSPLINE_APPENDCONTROLPOINT
+-#include "engine/CCardinalSpline.h"
+-
++#define FABLE_RETAIL_CDATAINPUTSTREAM
++#include "engine/C3DVector.h"
++#include "engine/CDataInputStream.h"
++#include "engine/CPSCSplineBase.h"
+ 
+ namespace NParticleEngine {
+-class CPSCSplineBase { public:
+-    class CSplineRandomOffsetData { public:
+-        CCardinalSpline*  InitialSpline;          // +0x00
+-        CCardinalSpline   ThisSpline;             // +0x04
+-        CCardinalSpline   PreviousSpline;         // +0x18
+-        bool              OffsetOnlyAtStartup;    // +0x2C
+-        bool              ResetEachFrame;         // +0x2D
+-        CArray<C3DVector> SplinePosOffsetLimits;  // +0x30
+-        CArray<C3DVector> SplinePosOffsetSpeed;   // +0x3C
+-        void ReadBinary(CDataInputStream& in);
+-    };
+-};
+-
+ void CPSCSplineBase::CSplineRandomOffsetData::ReadBinary(CDataInputStream& in)
+ {
+-    OffsetOnlyAtStartup = in.ReadBool();
+-    ResetEachFrame = in.ReadBool();
+-    unsigned long count = in.ReadULong();
++    OffsetOnlyAtStartup = in.ReadEBOOL();
++    ResetEachFrame = in.ReadEBOOL();
++    unsigned long count = in.ReadULONG();
+     SplinePosOffsetLimits.resize(count);
+     SplinePosOffsetSpeed.resize(count);
+     for (unsigned long i = 0; i < count; ++i) {
+diff --git a/rebuild/src/compiled/00/b8/stdvector_resize_00b83fc0.cpp b/rebuild/src/compiled/00/b8/stdvector_resize_00b83fc0.cpp
+index 11e430c..466fcd3 100644
+--- a/rebuild/src/compiled/00/b8/stdvector_resize_00b83fc0.cpp
++++ b/rebuild/src/compiled/00/b8/stdvector_resize_00b83fc0.cpp
+@@ -1,30 +1,15 @@
+-// std::vector::resize(unsigned int n, const T& value) -- Resize a counted-pointer vector with explicit destruction on shrink.
++// std::vector<CCountedPointer<CParticleSimulation> >::resize(size_type n, const value_type& x) -- shorter: erase the tail and destroy it; longer: insert copies of x at the end
+ // Leaf: ?resize@?$vector@V?$CCountedPointer@VCParticleSimulation@@@@V?$allocator@V?$CCountedPointer@VCParticleSimulation@@@@@std@@@std@@QAEXIABV?$CCountedPointer@VCParticleSimulation@@@@@Z
+-// Plan phase 5 (2026-11-05), CCountedPointer wave: the local CCountedPointer / count-block stand-ins replaced by the shared engine/CCountedPointer.h (Ego_r.pdb: CCountedPointer<T> Data +0x0 / Info +0x4; CCPPointerInfo RefCount +0x0 / DeleteFunc +0x4 / Data +0x8).
+-// Identity: Own erase00b83d30/reserve00b83970 use the exact CParticleSimulation counted-pointer helpers.
+-// Layout: original pointer wrapper is8bytes; STLport vector is12bytes.
+-#include "fable_compiler.h"
+-#ifndef _MSC_VER
+-#define __fastcall
+-#define __forceinline inline
+-#endif
+-class CThingBaseDef;class CParticleSimulation;class CEngineSceneGrid;class CCPPointerInfo;
+-template<class T>class CDefPointer{public:T* Object;~CDefPointer();};
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00B83FC0, 88 bytes, thiscall, `ret 8`. STLport 4.6 stl/_vector.h.
++// The element: erase 0x00B83D30 and reserve 0x00B83970 use the CParticleSimulation helpers of the counted pointer.
++// Callees: __copy and __destroy_aux (both __fastcall; from the expanded erase) and _M_fill_insert 0x00B83B00, all out of line.
++#define FABLE_RETAIL_STLP_DESTROY_AUX_FASTCALL
++#define FABLE_RETAIL_CCOUNTEDPOINTER
++#define FABLE_RETAIL_CCOUNTEDPOINTER_RELEASEDATA
++#define FABLE_RETAIL_STLP_VECTOR
++#define FABLE_RETAIL_STLP_VECTOR_FILL_INSERT_DECL_ONLY
+ #include "engine/CCountedPointer.h"
+-namespace std {
+-struct __false_type{__false_type(){}};
+-struct input_iterator_tag{};struct forward_iterator_tag:input_iterator_tag{};struct bidirectional_iterator_tag:forward_iterator_tag{};struct random_access_iterator_tag:bidirectional_iterator_tag{random_access_iterator_tag(){}};
+-template<class Input,class Output,class Distance>Output __fastcall __copy(Input,Input,Output,const random_access_iterator_tag&,Distance*);
+-template<class Iter>void __fastcall __destroy_aux(Iter,Iter,const __false_type&);
+-template<class T>class allocator{};
+-template<class V,class T,class A>class _STLP_alloc_proxy:public A{public:V _M_data;};
+-template<class T,class A=allocator<T> >class vector {
+-public:T* _M_start;T* _M_finish;_STLP_alloc_proxy<T*,T,A> _M_end_of_storage;
+-    unsigned int size()const{return (unsigned int)(_M_finish-_M_start);}
+-    FABLE_FORCEINLINE T* erase(T* first,T* last){T* result=__copy(last,_M_finish,first,random_access_iterator_tag(),(int*)0);__destroy_aux(result,_M_finish,__false_type());_M_finish=result;return first;}
+-    void resize(unsigned int n,const T& value){if(n<size())erase(_M_start+n,_M_finish);else _M_fill_insert(_M_finish,n-size(),value);}
+-protected:void _M_fill_insert(T*,unsigned int,const T&);
+-};
+-}
+-typedef CCountedPointer<CParticleSimulation> Element;
+-template void std::vector<Element>::resize(unsigned int,const Element&);
+\ No newline at end of file
++#include "stlport/fable_containers.h"
++class CParticleSimulation;
++
++template void std::vector<CCountedPointer<CParticleSimulation> >::resize(unsigned int, const CCountedPointer<CParticleSimulation>&);
+diff --git a/rebuild/src/compiled/00/b9/UninitcopystdVectorconstiteratorstdVectorvalstdpairunsignedint64CCountedPointerC_pairunsignedint64CCountedPointerCActiveEntityScr_00b95f60.cpp b/rebuild/src/compiled/00/b9/UninitcopystdVectorconstiteratorstdVectorvalstdpairunsignedint64CCountedPointerC_pairunsignedint64CCountedPointerCActiveEntityScr_00b95f60.cpp
+index 05e18f7..e52c6cb 100644
+--- a/rebuild/src/compiled/00/b9/UninitcopystdVectorconstiteratorstdVectorvalstdpairunsignedint64CCountedPointerC_pairunsignedint64CCountedPointerCActiveEntityScr_00b95f60.cpp
++++ b/rebuild/src/compiled/00/b9/UninitcopystdVectorconstiteratorstdVectorvalstdpairunsignedint64CCountedPointerC_pairunsignedint64CCountedPointerCActiveEntityScr_00b95f60.cpp
+@@ -1,11 +1,23 @@
+-// _Uninit_copy<pair<u64-ish 8B stride, refcounted 2nd dword>>. __fastcall first=ecx,last=edx,
+-// dest+tag on stack (ret 8). base /O2 /Oy (no pragma). family len50 x31 (template 004477c0).
+-struct Elem { void* a; long* b; };
+-struct Tag {};
+-Elem* __fastcall Uninit_copy(Elem* first, Elem* last, Elem* dest, Tag t) {
+-    while (first != last) {
+-        if (dest) { dest->a=first->a; long* p=first->b; dest->b=p; if(p) ++*p; }
+-        ++first; ++dest;
+-    }
+-    return dest;
+-}
+\ No newline at end of file
++// std::__uninitialized_copy(first, last, result, tag) -- copy the counted pointers from first to last into raw memory, return the end
++// Leaf: ??$__uninitialized_copy@PAV?$CCountedPointer@VCEngineSceneGrid@@@@PAV1@@std@@YIPAV?$CCountedPointer@VCEngineSceneGrid@@@@PAV1@00ABU__false_type@0@@Z
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00B95F60, 50 bytes, fastcall, `ret 8`. STLport 4.6.
++//   The element is that of CEngineSceneMap::GridLevels, a CArray<CCountedPointer<CEngineSceneGrid> > at +0x18 (Ego_r.pdb): CEngineSceneMap::Initialise
++//   0x00B949A0 calls the resize of that array, 0x00B982B0, and it reaches this function through the two-argument resize 0x00B98170.
++// Callers: _M_fill_insert 0x00B97E90 and _M_insert_overflow 0x00B97CB0, both twice.
++// Callees: none.
++#define FABLE_RETAIL_GROUP_REMAP_PASS29
++#define FABLE_RETAIL_STLP_UNINIT_COPY_FALSE_FASTCALL_PASS26
++#define FABLE_RETAIL_STLP_FILL_FASTCALL
++#define FABLE_RETAIL_STLP_PASS22_COPY_BACKWARD_FASTCALL
++#define FABLE_RETAIL_STLP_RANDOM_ACCESS_COPY_BACKWARD
++#define FABLE_RETAIL_STLP_VECTOR_ALLOCATE_COPY_ORIGINAL_SCOPE_PASS22
++#define FABLE_RETAIL_STLP_DESTROY_AUX_FASTCALL
++#define FABLE_RETAIL_STLP_VECTOR_C
++#define FABLE_RETAIL_CCOUNTEDPOINTER
++#define FABLE_RETAIL_CCOUNTEDPOINTER_RELEASEDATA
++#define FABLE_RETAIL_STLP_VECTOR
++#include "engine/CCountedPointer.h"
++#include "stlport/fable_containers.h"
++class CEngineSceneGrid;
++
++template CCountedPointer<CEngineSceneGrid>* __fastcall std::__uninitialized_copy(CCountedPointer<CEngineSceneGrid>*, CCountedPointer<CEngineSceneGrid>*, CCountedPointer<CEngineSceneGrid>*, const std::__false_type&);
+diff --git a/rebuild/src/compiled/00/b9/std_uninitializedfilln_00b96150.cpp b/rebuild/src/compiled/00/b9/std_uninitializedfilln_00b96150.cpp
+index 4050887..6b66fa8 100644
+--- a/rebuild/src/compiled/00/b9/std_uninitializedfilln_00b96150.cpp
++++ b/rebuild/src/compiled/00/b9/std_uninitializedfilln_00b96150.cpp
+@@ -1,34 +1,23 @@
+-// std::uninitialized_fill_n(CCountedPointer<CEngineSceneGrid>* first, unsigned int n, const CCountedPointer<CEngineSceneGrid>& x) -- copy-construct x into n raw slots, return the end
++// std::uninitialized_fill_n(first, n, x) -- construct n copies of x in raw memory, return the end
+ // Leaf: ??$uninitialized_fill_n@PAV?$CCountedPointer@VCEngineSceneGrid@@@@IV1@@std@@YIPAV?$CCountedPointer@VCEngineSceneGrid@@@@PAV1@IABV1@@Z
+-// Retail: Fable.exe (TLC, VC7.1) @ 0x00B96150, 46 bytes, /Gr `__fastcall` (first ecx, n edx, x on the stack), `ret 4`.
+-// Identity (proven): the sole caller (call at 0x00B97F30) is the landed vector<CCountedPointer<CEngineSceneGrid> >::_M_fill_insert
+-//   0x00B97E90, which reloc_bindings binds from the landed vector<CCountedPointer<CEngineSceneGrid> >::resize 0x00B98170; that
+-//   resize is called by CEngineSceneMap::Initialise 0x00B949A0 on +0x18 = Ego_r.pdb CEngineSceneMap::GridLevels
+-//   `CArray<CCountedPointer<CEngineSceneGrid> >`. One stack argument (`ret 4`) = the three-argument front end
+-//   `uninitialized_fill_n`, not the tagged `__uninitialized_fill_n`. The manifest label
+-//   "_Uninit_fill_n<pair<unsigned __int64, CCountedPointer<CActiveEntityScriptBase> > ...>" is a Dinkumware spelling
+-//   propagated across byte-identical bodies (an 8-byte stride here, not a 16-byte pair); the landed _M_fill_insert binds
+-//   this address as uninitialized_fill_n<CCountedPointer<CUnprovenPointee_00b97cb0>*, ...> (NAME_FIXES).
+-// Body: STLport 4.6 `return __uninitialized_fill_n(first, n, x, __false_type());` with the inner loop inline -- placement
+-//   new's null test, CCountedPointer's copy constructor (Data, Info, `if (Info) ++Info->RefCount`).
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00B96150, 46 bytes, fastcall, `ret 4`. STLport 4.6.
++//   The element is that of CEngineSceneMap::GridLevels, a CArray<CCountedPointer<CEngineSceneGrid> > at +0x18 (Ego_r.pdb): CEngineSceneMap::Initialise
++//   0x00B949A0 calls the resize of that array, 0x00B982B0, and it reaches this function through the two-argument resize 0x00B98170.
++// Caller: _M_fill_insert 0x00B97E90.
++// Callees: none.
++#define FABLE_RETAIL_GROUP_REMAP_PASS29
++#define FABLE_RETAIL_STLP_UNINIT_COPY_FALSE_FASTCALL_PASS26
++#define FABLE_RETAIL_STLP_FILL_FASTCALL
++#define FABLE_RETAIL_STLP_PASS22_COPY_BACKWARD_FASTCALL
++#define FABLE_RETAIL_STLP_RANDOM_ACCESS_COPY_BACKWARD
++#define FABLE_RETAIL_STLP_VECTOR_ALLOCATE_COPY_ORIGINAL_SCOPE_PASS22
++#define FABLE_RETAIL_STLP_DESTROY_AUX_FASTCALL
++#define FABLE_RETAIL_STLP_VECTOR_C
++#define FABLE_RETAIL_CCOUNTEDPOINTER
++#define FABLE_RETAIL_CCOUNTEDPOINTER_RELEASEDATA
++#define FABLE_RETAIL_STLP_VECTOR
+ #include "engine/CCountedPointer.h"
++#include "stlport/fable_containers.h"
+ class CEngineSceneGrid;
+-#include <new>
+-namespace std {
+-struct __false_type { };
+-template <class _T1, class _T2> inline void _Construct(_T1* __p, const _T2& __val) { new ((void*)__p) _T1(__val); }
+-template <class _ForwardIter, class _Size, class _Tp>
+-inline _ForwardIter __uninitialized_fill_n(_ForwardIter __first, _Size __n, const _Tp& __x, const __false_type&)
+-{
+-    _ForwardIter __cur = __first;
+-    for (; __n > 0; --__n, ++__cur)
+-        _Construct(&*__cur, __x);
+-    return __cur;
+-}
+-template <class _ForwardIter, class _Size, class _Tp>
+-_ForwardIter __fastcall uninitialized_fill_n(_ForwardIter __first, _Size __n, const _Tp& __x)
+-{
+-    return __uninitialized_fill_n(__first, __n, __x, __false_type());
+-}
+-template CCountedPointer<CEngineSceneGrid>* __fastcall uninitialized_fill_n(CCountedPointer<CEngineSceneGrid>*, unsigned int, const CCountedPointer<CEngineSceneGrid>&);
+-}
+\ No newline at end of file
++
++template CCountedPointer<CEngineSceneGrid>* __fastcall std::uninitialized_fill_n(CCountedPointer<CEngineSceneGrid>*, unsigned int, const CCountedPointer<CEngineSceneGrid>&);
+diff --git a/rebuild/src/compiled/00/b9/std_copybackward_00b96280.cpp b/rebuild/src/compiled/00/b9/std_copybackward_00b96280.cpp
+index e2480b3..fada1a0 100644
+--- a/rebuild/src/compiled/00/b9/std_copybackward_00b96280.cpp
++++ b/rebuild/src/compiled/00/b9/std_copybackward_00b96280.cpp
+@@ -1,17 +1,23 @@
+-// std::__copy_backward(first,last,result,tag,distance) -- Assign counted pointers backward with correct ownership.
++// std::__copy_backward(first, last, result, tag, distance) -- assign the counted pointers from first to last, the last one first, so that they end at result
+ // Leaf: ??$__copy_backward@PAV?$CCountedPointer@VCEngineSceneGrid@@@@PAV1@H@std@@YIPAV?$CCountedPointer@VCEngineSceneGrid@@@@PAV1@00ABUrandom_access_iterator_tag@0@PAH@Z
+-// Plan phase 5 (2026-11-05), CCountedPointer wave: the local CCountedPointer / count-block stand-ins replaced by the shared engine/CCountedPointer.h (Ego_r.pdb: CCountedPointer<T> Data +0x0 / Info +0x4; CCPPointerInfo RefCount +0x0 / DeleteFunc +0x4 / Data +0x8).
+-// Flags: /Gr
+-// Identity: Own fill-insert00b97e90/resize00b98170 and CEngineSceneGrid own caller00b949a0 prove original CCountedPointer<CEngineSceneGrid>; same verified type as N060.
+-// Layout: original CCPPointerInfo RefCount0/DeleteFunc4/Data8; wrapper Data0/Info4. Actual callback consumes its pointer in ECX, so fastcall in this TU. Scalar operator delete at BFE9BC releases the control block.
+-#define FABLE_RETAIL_CCOUNTEDPOINTER_RELEASEDATA   // the release copy equals the landed row (CEngineSceneGrid 0x00B953E0)
+-#include <new>
+-#ifndef _MSC_VER
+-#define __fastcall
+-#define __forceinline inline
+-#endif
+-class CEngineSceneGrid;
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00B96280, 119 bytes, fastcall, `ret 0Ch`. STLport 4.6.
++//   The element is that of CEngineSceneMap::GridLevels, a CArray<CCountedPointer<CEngineSceneGrid> > at +0x18 (Ego_r.pdb): CEngineSceneMap::Initialise
++//   0x00B949A0 calls the resize of that array, 0x00B982B0, and it reaches this function through the two-argument resize 0x00B98170.
++// Callers: _M_fill_insert 0x00B97E90 and a call at 0x00B9674C.
++// Callees: operator delete 0x00BFE9BC (the counter of a pointer that was the last one).
++#define FABLE_RETAIL_GROUP_REMAP_PASS29
++#define FABLE_RETAIL_STLP_UNINIT_COPY_FALSE_FASTCALL_PASS26
++#define FABLE_RETAIL_STLP_FILL_FASTCALL
++#define FABLE_RETAIL_STLP_PASS22_COPY_BACKWARD_FASTCALL
++#define FABLE_RETAIL_STLP_RANDOM_ACCESS_COPY_BACKWARD
++#define FABLE_RETAIL_STLP_VECTOR_ALLOCATE_COPY_ORIGINAL_SCOPE_PASS22
++#define FABLE_RETAIL_STLP_DESTROY_AUX_FASTCALL
++#define FABLE_RETAIL_STLP_VECTOR_C
++#define FABLE_RETAIL_CCOUNTEDPOINTER
++#define FABLE_RETAIL_CCOUNTEDPOINTER_RELEASEDATA
++#define FABLE_RETAIL_STLP_VECTOR
+ #include "engine/CCountedPointer.h"
+-namespace std{struct random_access_iterator_tag{random_access_iterator_tag(){}};template<class Input,class Output,class Distance>Output __fastcall __copy_backward(Input first,Input last,Output result,const random_access_iterator_tag&,Distance*){for(Distance count=last-first;count>0;--count)*--result=*--last;return result;}}
+-typedef CCountedPointer<CEngineSceneGrid> Element;
+-template Element* __fastcall std::__copy_backward<Element*,Element*,int>(Element*,Element*,Element*,const std::random_access_iterator_tag&,int*);
+\ No newline at end of file
++#include "stlport/fable_containers.h"
++class CEngineSceneGrid;
++
++template CCountedPointer<CEngineSceneGrid>* __fastcall std::__copy_backward(CCountedPointer<CEngineSceneGrid>*, CCountedPointer<CEngineSceneGrid>*, CCountedPointer<CEngineSceneGrid>*, const std::random_access_iterator_tag&, int*);
+diff --git a/rebuild/src/compiled/00/b9/std_fill_00b96760.cpp b/rebuild/src/compiled/00/b9/std_fill_00b96760.cpp
+index 39bd511..877a5ec 100644
+--- a/rebuild/src/compiled/00/b9/std_fill_00b96760.cpp
++++ b/rebuild/src/compiled/00/b9/std_fill_00b96760.cpp
+@@ -1,18 +1,23 @@
+-// std::fill(CCountedPointer<CUnprovenPointee_00b97cb0>* first, CCountedPointer<CUnprovenPointee_00b97cb0>* last, const CCountedPointer<CUnprovenPointee_00b97cb0>& value) -- assign value to every element
+-// Leaf: ??$fill@PAV?$CCountedPointer@VCUnprovenPointee_00b97cb0@@@@V1@@std@@YIXPAV?$CCountedPointer@VCUnprovenPointee_00b97cb0@@@@0ABV1@@Z
+-// Plan phase 5 (2026-11-05), CCountedPointer wave: the local CCountedPointer / count-block stand-ins replaced by the shared engine/CCountedPointer.h (Ego_r.pdb: CCountedPointer<T> Data +0x0 / Info +0x4; CCPPointerInfo RefCount +0x0 / DeleteFunc +0x4 / Data +0x8).
+-// Retail: Fable.exe (TLC, VC7.1) @ 0x00b96760, 94 bytes, /Gr `__fastcall` (first ecx, last edx spilled, value on the stack), `ret 4`.
+-// Identity (descriptive): called by the fill insert 0x00B97E90, whose __uninitialized_copy 0x00B95F60 is bound only with the descriptive pointee CUnprovenPointee_00b97cb0 (reused here so the vector's helpers share one element spelling).
+-// Callee: operator delete 0x00BFE9BC (a released count block); CCountedPointer's operator= inline (the source's fields read first,
+-//   release the old block, adopt, add-ref).
+-class CUnprovenPointee_00b97cb0;
++// std::fill(first, last, value) -- assign value to every counted pointer from first to last
++// Leaf: ??$fill@PAV?$CCountedPointer@VCEngineSceneGrid@@@@V1@@std@@YIXPAV?$CCountedPointer@VCEngineSceneGrid@@@@0ABV1@@Z
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00B96760, 94 bytes, fastcall, `ret 4`. STLport 4.6.
++//   The element is that of CEngineSceneMap::GridLevels, a CArray<CCountedPointer<CEngineSceneGrid> > at +0x18 (Ego_r.pdb): CEngineSceneMap::Initialise
++//   0x00B949A0 calls the resize of that array, 0x00B982B0, and it reaches this function through the two-argument resize 0x00B98170.
++// Caller: _M_fill_insert 0x00B97E90.
++// Callees: operator delete 0x00BFE9BC (the counter of a pointer that was the last one).
++#define FABLE_RETAIL_GROUP_REMAP_PASS29
++#define FABLE_RETAIL_STLP_UNINIT_COPY_FALSE_FASTCALL_PASS26
++#define FABLE_RETAIL_STLP_FILL_FASTCALL
++#define FABLE_RETAIL_STLP_PASS22_COPY_BACKWARD_FASTCALL
++#define FABLE_RETAIL_STLP_RANDOM_ACCESS_COPY_BACKWARD
++#define FABLE_RETAIL_STLP_VECTOR_ALLOCATE_COPY_ORIGINAL_SCOPE_PASS22
++#define FABLE_RETAIL_STLP_DESTROY_AUX_FASTCALL
++#define FABLE_RETAIL_STLP_VECTOR_C
++#define FABLE_RETAIL_CCOUNTEDPOINTER
++#define FABLE_RETAIL_CCOUNTEDPOINTER_RELEASEDATA
++#define FABLE_RETAIL_STLP_VECTOR
+ #include "engine/CCountedPointer.h"
+-namespace std {
+-template <class _ForwardIter, class _Tp>
+-void __fastcall fill(_ForwardIter __first, _ForwardIter __last, const _Tp& __val)
+-{
+-    for ( ; __first != __last; ++__first)
+-        *__first = __val;
+-}
+-template void __fastcall fill(CCountedPointer<CUnprovenPointee_00b97cb0>*, CCountedPointer<CUnprovenPointee_00b97cb0>*, const CCountedPointer<CUnprovenPointee_00b97cb0>&);
+-}
+\ No newline at end of file
++#include "stlport/fable_containers.h"
++class CEngineSceneGrid;
++
++template void __fastcall std::fill(CCountedPointer<CEngineSceneGrid>*, CCountedPointer<CEngineSceneGrid>*, const CCountedPointer<CEngineSceneGrid>&);
+diff --git a/rebuild/src/compiled/00/b9/stdvector_Minsertoverflow_00b97cb0.cpp b/rebuild/src/compiled/00/b9/stdvector_Minsertoverflow_00b97cb0.cpp
+index d11c944..2ae36f1 100644
+--- a/rebuild/src/compiled/00/b9/stdvector_Minsertoverflow_00b97cb0.cpp
++++ b/rebuild/src/compiled/00/b9/stdvector_Minsertoverflow_00b97cb0.cpp
+@@ -1,120 +1,23 @@
+-// std::vector::_M_insert_overflow(pointer position, const value_type& x, const __false_type&, size_type fill_len, bool atend) -- (vector<CCountedPointer<CUnprovenPointee_00b97cb0>>) STLport growth insert for an 8-byte counted-pointer element: allocate size + max(size, fill_len) elements, copy-construct the head, x (once, or fill_len times) and the tail unless atend, destroy and free the old block, adopt the new one
+-// Leaf: ?_M_insert_overflow@?$vector@V?$CCountedPointer@VCUnprovenPointee_00b97cb0@@@@V?$allocator@
+-// Plan phase 5 (2026-11-05), CCountedPointer wave: the local CCountedPointer / count-block stand-ins replaced by the shared engine/CCountedPointer.h (Ego_r.pdb: CCountedPointer<T> Data +0x0 / Info +0x4; CCPPointerInfo RefCount +0x0 / DeleteFunc +0x4 / Data +0x8).
+-// Retail: Fable.exe (TLC, VC7.1) function @ 0x00B97CB0, 218 bytes (+ int3 padding), thiscall, `ret 14h` (five arguments).
+-// Identity: element `CCountedPointer<CUnprovenPointee_00b97cb0>` (descriptive: the pointee is a placeholder); evidence: its callers are the fill insert 0x00B97E90 (behind two resize bodies) and the push_back 0x00B98000; the destroy helper 0x00B96920 also serves CEngineScene::ResizeGrid, whose Ego_r grid holds map<long, map<long, CCountedPointer<CEngineSceneMap> > >, not a vector.
+-//   Family F011 (17 byte-identical bodies, one COMDAT per element type): the manifest label "std_vector_realloc_with_fill" is
+-//   propagated and behavioural. STLport 4.6 vector.c `_M_insert_overflow(pos, x, const __false_type&, fill_len, atend)`
+-//   (no EH: _STLP_TRY/_STLP_UNWIND are empty) with the three range helpers out of line.
+-// Callees: malloc 0x00BFEA0E (allocator::allocate), __uninitialized_copy 0x00B95F60 (head and tail), __uninitialized_fill_n
+-//   0x00B95FA0 (fill_len != 1), __destroy_aux 0x00B96920 (_M_clear's _Destroy), free 0x00BFEA14 (deallocate behind its null
+-//   test). The helpers are this element type's own COMDATs next to this body and are `__fastcall` in retail (first two
+-//   arguments in ecx/edx, the value and the tag on the stack, `ret 8` / `ret 4`).
+-// Shape: `(max)` through its references (`lea ecx,[esp+24h]` / `jb` / `lea ecx,[esp+10h]`), len in ebp, new_start in ebx,
+-//   the fill_len == 1 placement copy inline (both words, Info->RefCount bumped when set). Every __false_type temporary
+-//   lands on the atend argument slot (even while atend is still live: the tag is empty and never written); that needs
+-//   the same-TU noinline helper bodies below -- with bare declarations the first tag gets its own frame byte.
+-extern "C" void* __cdecl malloc(unsigned int size);                              // 0x00BFEA0E
+-extern "C" void __cdecl free(void* block);                                       // 0x00BFEA14
+-inline void* operator new(unsigned int, void* p) { return p; }
+-
++// std::vector<CCountedPointer<CEngineSceneGrid> >::_M_insert_overflow(position, x, tag, fill_len, atend) -- move the array to a larger block and put fill_len copies of x at position
++// Leaf: ?_M_insert_overflow@?$vector@V?$CCountedPointer@VCEngineSceneGrid@@@@V?$allocator@V?$CCountedPointer@VCEngineSceneGrid@@@@@std@@@std@@IAEXPAV?$CCountedPointer@VCEngineSceneGrid@@@@ABV3@ABU__false_type@2@I_N@Z
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00B97CB0, 218 bytes, thiscall, `ret 14h`. STLport 4.6.
++//   The element is that of CEngineSceneMap::GridLevels, a CArray<CCountedPointer<CEngineSceneGrid> > at +0x18 (Ego_r.pdb): CEngineSceneMap::Initialise
++//   0x00B949A0 calls the resize of that array, 0x00B982B0, and it reaches this function through the two-argument resize 0x00B98170.
++// Callers: _M_fill_insert 0x00B97E90 and push_back 0x00B98000.
++// Callees: malloc 0x00BFEA0E, __uninitialized_copy 0x00B95F60, __uninitialized_fill_n 0x00B95FA0, __destroy_aux 0x00B96920, free 0x00BFEA14.
++#define FABLE_RETAIL_GROUP_REMAP_PASS29
++#define FABLE_RETAIL_STLP_UNINIT_COPY_FALSE_FASTCALL_PASS26
++#define FABLE_RETAIL_STLP_FILL_FASTCALL
++#define FABLE_RETAIL_STLP_PASS22_COPY_BACKWARD_FASTCALL
++#define FABLE_RETAIL_STLP_RANDOM_ACCESS_COPY_BACKWARD
++#define FABLE_RETAIL_STLP_VECTOR_ALLOCATE_COPY_ORIGINAL_SCOPE_PASS22
++#define FABLE_RETAIL_STLP_DESTROY_AUX_FASTCALL
++#define FABLE_RETAIL_STLP_VECTOR_C
++#define FABLE_RETAIL_CCOUNTEDPOINTER
++#define FABLE_RETAIL_CCOUNTEDPOINTER_RELEASEDATA
++#define FABLE_RETAIL_STLP_VECTOR
+ #include "engine/CCountedPointer.h"
++#include "stlport/fable_containers.h"
++class CEngineSceneGrid;
+ 
+-
+-class CUnprovenPointee_00b97cb0;                    // descriptive: pointee type unproven
+-
+-namespace std {
+-
+-struct __false_type { __false_type() { } };
+-
+-template <class _Tp> inline const _Tp& (max)(const _Tp& __a, const _Tp& __b) { return __a < __b ? __b : __a; }
+-template <class _T1, class _T2> inline void _Construct(_T1* __p, const _T2& __val) { new (__p) _T1(__val); }
+-template <class _Tp> inline void _Destroy(_Tp* __pointer) { __pointer->~_Tp(); }
+-
+-template <class _InputIter, class _ForwardIter>
+-__declspec(noinline) _ForwardIter __fastcall __uninitialized_copy(_InputIter __first, _InputIter __last, _ForwardIter __result,
+-                                                                  const __false_type&)
+-{
+-    _ForwardIter __cur = __result;
+-    for (; __first != __last; ++__first, ++__cur)
+-        _Construct(&*__cur, *__first);
+-    return __cur;
+-}
+-template <class _ForwardIter, class _Size, class _Tp>
+-__declspec(noinline) _ForwardIter __fastcall __uninitialized_fill_n(_ForwardIter __first, _Size __n, const _Tp& __x,
+-                                                                    const __false_type&)
+-{
+-    _ForwardIter __cur = __first;
+-    for (; __n > 0; --__n, ++__cur)
+-        _Construct(&*__cur, __x);
+-    return __cur;
+-}
+-template <class _ForwardIterator>
+-__declspec(noinline) void __fastcall __destroy_aux(_ForwardIterator __first, _ForwardIterator __last, const __false_type&)
+-{
+-    for (; __first != __last; ++__first)
+-        _Destroy(&*__first);
+-}
+-template <class _ForwardIterator> inline void _Destroy(_ForwardIterator __first, _ForwardIterator __last)
+-{
+-    __destroy_aux(__first, __last, __false_type());
+-}
+-
+-template <class _Tp> class allocator {
+-public:
+-    _Tp* allocate(unsigned int __n) { return __n != 0 ? (_Tp*)malloc(__n * sizeof(_Tp)) : 0; }
+-    void deallocate(_Tp* __p, unsigned int) { if (__p != 0) free(__p); }
+-};
+-template <class _Value, class _Alloc> class _STLP_alloc_proxy : public _Alloc {
+-public:
+-    _Value _M_data;
+-};
+-template <class _Tp, class _Alloc> class _Vector_base {
+-public:
+-    _Tp* _M_start;                                          // +0x00
+-    _Tp* _M_finish;                                         // +0x04
+-    _STLP_alloc_proxy<_Tp*, _Alloc> _M_end_of_storage;      // +0x08
+-};
+-template <class _Tp, class _Alloc = allocator<_Tp> > class vector : public _Vector_base<_Tp, _Alloc> {
+-public:
+-    typedef _Tp* pointer;
+-    typedef unsigned int size_type;
+-    size_type size() const { return size_type(this->_M_finish - this->_M_start); }
+-protected:
+-    void _M_clear()
+-    {
+-        _Destroy(this->_M_start, this->_M_finish);
+-        this->_M_end_of_storage.deallocate(this->_M_start, this->_M_end_of_storage._M_data - this->_M_start);
+-    }
+-    void _M_set(pointer __s, pointer __f, pointer __e)
+-    {
+-        this->_M_start = __s;
+-        this->_M_finish = __f;
+-        this->_M_end_of_storage._M_data = __e;
+-    }
+-    void _M_insert_overflow(pointer __position, const _Tp& __x, const __false_type&, size_type __fill_len,
+-                            bool __atend = false);
+-};
+-template <class _Tp, class _Alloc>
+-void vector<_Tp, _Alloc>::_M_insert_overflow(pointer __position, const _Tp& __x, const __false_type&,
+-                                             size_type __fill_len, bool __atend)
+-{
+-    const size_type __old_size = size();
+-    const size_type __len = __old_size + (max)(__old_size, __fill_len);
+-    pointer __new_start = this->_M_end_of_storage.allocate(__len);
+-    pointer __new_finish = __new_start;
+-    __new_finish = __uninitialized_copy(this->_M_start, __position, __new_start, __false_type());
+-    // handle insertion
+-    if (__fill_len == 1) {
+-        _Construct(__new_finish, __x);
+-        ++__new_finish;
+-    } else
+-        __new_finish = __uninitialized_fill_n(__new_finish, __fill_len, __x, __false_type());
+-    if (!__atend)
+-        // copy remainder
+-        __new_finish = __uninitialized_copy(__position, this->_M_finish, __new_finish, __false_type());
+-    _M_clear();
+-    _M_set(__new_start, __new_finish, __new_start + __len);
+-}
+-template void vector<CCountedPointer<CUnprovenPointee_00b97cb0> >::_M_insert_overflow(CCountedPointer<CUnprovenPointee_00b97cb0>*, const CCountedPointer<CUnprovenPointee_00b97cb0>&, const __false_type&, unsigned int, bool);
+-} // namespace std
+\ No newline at end of file
++template void std::vector<CCountedPointer<CEngineSceneGrid> >::_M_insert_overflow(CCountedPointer<CEngineSceneGrid>*, const CCountedPointer<CEngineSceneGrid>&, const std::__false_type&, unsigned int, bool);
+diff --git a/rebuild/src/compiled/00/b9/stdvectorCCountedPointerCUnprovenPointee00b97cb0_Mfillinsert_00b97e90.cpp b/rebuild/src/compiled/00/b9/stdvectorCCountedPointerCUnprovenPointee00b97cb0_Mfillinsert_00b97e90.cpp
+index 6e87b6f..a343b35 100644
+--- a/rebuild/src/compiled/00/b9/stdvectorCCountedPointerCUnprovenPointee00b97cb0_Mfillinsert_00b97e90.cpp
++++ b/rebuild/src/compiled/00/b9/stdvectorCCountedPointerCUnprovenPointee00b97cb0_Mfillinsert_00b97e90.cpp
+@@ -1,114 +1,24 @@
+-// std::vector<CCountedPointer<CUnprovenPointee_00b97cb0> >::_M_fill_insert(pointer position, size_type n, const value_type& x) -- STLport fill insert: with room, shift the tail by n (copy the last n into raw storage, copy_backward the rest, assign x) or fill the raw part first; without room, grow through _M_insert_overflow
+-// Leaf: ?_M_fill_insert@?$vector@V?$CCountedPointer@VCUnprovenPointee_00b97cb0@@@@V?$allocator@V?$CCountedPointer@VCUnprovenPointee_00b97cb0@@@@@std@@@std@@QAEXPAV?$CCountedPointer@VCUnprovenPointee_00b97cb0@@@@IABV3@@Z
+-// Plan phase 5 (2026-11-05), CCountedPointer wave: the local CCountedPointer / count-block stand-ins replaced by the shared engine/CCountedPointer.h (Ego_r.pdb: CCountedPointer<T> Data +0x0 / Info +0x4; CCPPointerInfo RefCount +0x0 / DeleteFunc +0x4 / Data +0x8).
+-// Retail: Fable.exe (TLC, VC7.1) @ 0x00b97e90, 300 bytes, thiscall, `ret 0Ch`.
+-// Identity (descriptive): unbound; its __uninitialized_copy 0x00B95F60 is bound only with the descriptive pointee CUnprovenPointee_00b97cb0 and its fill 0x00B96760 (family L107) uses the same spelling; callers the resize 0x00B98170 and a tail jump at 0x00B98090; nothing names the pointee.
+-// Callees: __uninitialized_copy 0x00B95F60, __copy_backward 0x00B96280, uninitialized_fill_n 0x00B96150, fill 0x00B96760 (all __fastcall),
+-//   _M_insert_overflow 0x00B97CB0 (thiscall), operator delete 0x00BFE9BC (__x_copy's release).
+-// Shape (family L111 = family L004's model with the 8-byte CCountedPointer element): __x_copy in the frame, its inline
+-//   destructor at the end of the in-place arm; the tag-taking helpers as same-TU noinline bodies, __copy_backward and
+-//   _M_insert_overflow as declarations.
+-inline void* operator new(unsigned int, void* p) { return p; }
+-namespace std {
+-struct __false_type { __false_type() { } };
+-struct input_iterator_tag { input_iterator_tag() { } };
+-struct forward_iterator_tag : public input_iterator_tag { forward_iterator_tag() { } };
+-struct bidirectional_iterator_tag : public forward_iterator_tag { bidirectional_iterator_tag() { } };
+-struct random_access_iterator_tag : public bidirectional_iterator_tag { random_access_iterator_tag() { } };
+-template <class _Tp> class allocator {
+-public:
+-    allocator() { }
+-    allocator(const allocator&) { }
+-};
+-template <class _Value, class _Tp, class _MaybeReboundAlloc>
+-class _STLP_alloc_proxy : public _MaybeReboundAlloc {
+-public:
+-    _Value _M_data;
+-};
+-template <class _T1, class _T2> inline void _Construct(_T1* __p, const _T2& __val) { new (__p) _T1(__val); }
+-template <class _InputIter, class _ForwardIter>
+-__declspec(noinline) _ForwardIter __fastcall __uninitialized_copy(_InputIter __first, _InputIter __last,
+-                                                                  _ForwardIter __result, const __false_type&)
+-{                                                                                              // 0x00B95F60
+-    _ForwardIter __cur = __result;
+-    for (; __first != __last; ++__first, ++__cur)
+-        _Construct(&*__cur, *__first);
+-    return __cur;
+-}
+-template <class _ForwardIter, class _Size, class _Tp>
+-inline _ForwardIter __fastcall __uninitialized_fill_n(_ForwardIter __first, _Size __n, const _Tp& __x,
+-                                                      const __false_type&)
+-{
+-    _ForwardIter __cur = __first;
+-    for (; __n > 0; --__n, ++__cur)
+-        _Construct(&*__cur, __x);
+-    return __cur;
+-}
+-template <class _ForwardIter, class _Size, class _Tp>
+-__declspec(noinline) _ForwardIter __fastcall uninitialized_fill_n(_ForwardIter __first, _Size __n, const _Tp& __x)
+-{                                                                                              // 0x00B96150
+-    return __uninitialized_fill_n(__first, __n, __x, __false_type());
+-}
+-template <class _RandomAccessIter, class _BidirectionalIter, class _Distance>
+-_BidirectionalIter __fastcall __copy_backward(_RandomAccessIter __first, _RandomAccessIter __last,
+-                                              _BidirectionalIter __result, const random_access_iterator_tag&,
+-                                              _Distance*);                                     // 0x00B96280
+-template <class _BidirectionalIter1, class _BidirectionalIter2>
+-inline _BidirectionalIter2 __fastcall __copy_backward_ptrs(_BidirectionalIter1 __first, _BidirectionalIter1 __last,
+-                                                           _BidirectionalIter2 __result, const __false_type&)
+-{
+-    return __copy_backward(__first, __last, __result, random_access_iterator_tag(), (int*)0);
+-}
+-template <class _ForwardIter, class _Tp>
+-__declspec(noinline) void __fastcall fill(_ForwardIter __first, _ForwardIter __last, const _Tp& __val)
+-{                                                                                              // 0x00B96760
+-    for (; __first != __last; ++__first)
+-        *__first = __val;
+-}
+-template <class _Tp, class _Alloc> class _Vector_base {
+-public:
+-    _Tp* _M_start;
+-    _Tp* _M_finish;
+-    _STLP_alloc_proxy<_Tp*, _Tp, _Alloc> _M_end_of_storage;
+-};
+-template <class _Tp, class _Alloc = allocator<_Tp> >
+-class vector : protected _Vector_base<_Tp, _Alloc> {
+-public:
+-    typedef unsigned int size_type;
+-    typedef _Tp* pointer;
+-    void _M_fill_insert(pointer __position, size_type __n, const _Tp& __x);
+-protected:
+-    void _M_insert_overflow(pointer __position, const _Tp& __x, const __false_type&, size_type __fill_len,
+-                            bool __atend = false);                                             // 0x00B97CB0
+-};
+-template <class _Tp, class _Alloc>
+-void vector<_Tp, _Alloc>::_M_fill_insert(pointer __position, size_type __n, const _Tp& __x)
+-{
+-    if (__n != 0) {
+-        if (size_type(this->_M_end_of_storage._M_data - this->_M_finish) >= __n) {
+-            _Tp __x_copy = __x;
+-            const size_type __elems_after = this->_M_finish - __position;
+-            pointer __old_finish = this->_M_finish;
+-            if (__elems_after > __n) {
+-                __uninitialized_copy(this->_M_finish - __n, this->_M_finish, this->_M_finish, __false_type());
+-                this->_M_finish += __n;
+-                __copy_backward_ptrs(__position, __old_finish - __n, __old_finish, __false_type());
+-                fill(__position, __position + __n, __x_copy);
+-            }
+-            else {
+-                uninitialized_fill_n(this->_M_finish, __n - __elems_after, __x_copy);
+-                this->_M_finish += __n - __elems_after;
+-                __uninitialized_copy(__position, __old_finish, this->_M_finish, __false_type());
+-                this->_M_finish += __elems_after;
+-                fill(__position, __old_finish, __x_copy);
+-            }
+-        }
+-        else
+-            _M_insert_overflow(__position, __x, __false_type(), __n);
+-    }
+-}
+-}
+-class CUnprovenPointee_00b97cb0;
++// std::vector<CCountedPointer<CEngineSceneGrid> >::_M_fill_insert(position, n, x) -- insert n copies of x at position
++// Leaf: ?_M_fill_insert@?$vector@V?$CCountedPointer@VCEngineSceneGrid@@@@V?$allocator@V?$CCountedPointer@VCEngineSceneGrid@@@@@std@@@std@@QAEXPAV?$CCountedPointer@VCEngineSceneGrid@@@@IABV3@@Z
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00B97E90, 300 bytes, thiscall, `ret 0Ch`. STLport 4.6.
++//   The element is that of CEngineSceneMap::GridLevels, a CArray<CCountedPointer<CEngineSceneGrid> > at +0x18 (Ego_r.pdb): CEngineSceneMap::Initialise
++//   0x00B949A0 calls the resize of that array, 0x00B982B0, and it reaches this function through the two-argument resize 0x00B98170.
++// Callers: resize(n, x) 0x00B98170 and a jump at 0x00B98090.
++// Callees: __uninitialized_copy 0x00B95F60, uninitialized_fill_n 0x00B96150, __copy_backward 0x00B96280, fill 0x00B96760, _M_insert_overflow 0x00B97CB0,
++//   operator delete 0x00BFE9BC (the counter of the local copy of x).
++#define FABLE_RETAIL_GROUP_REMAP_PASS29
++#define FABLE_RETAIL_STLP_UNINIT_COPY_FALSE_FASTCALL_PASS26
++#define FABLE_RETAIL_STLP_FILL_FASTCALL
++#define FABLE_RETAIL_STLP_PASS22_COPY_BACKWARD_FASTCALL
++#define FABLE_RETAIL_STLP_RANDOM_ACCESS_COPY_BACKWARD
++#define FABLE_RETAIL_STLP_VECTOR_ALLOCATE_COPY_ORIGINAL_SCOPE_PASS22
++#define FABLE_RETAIL_STLP_DESTROY_AUX_FASTCALL
++#define FABLE_RETAIL_STLP_VECTOR_C
++#define FABLE_RETAIL_CCOUNTEDPOINTER
++#define FABLE_RETAIL_CCOUNTEDPOINTER_RELEASEDATA
++#define FABLE_RETAIL_STLP_VECTOR
+ #include "engine/CCountedPointer.h"
++#include "stlport/fable_containers.h"
++class CEngineSceneGrid;
+ 
+-template void std::vector<CCountedPointer<CUnprovenPointee_00b97cb0> >::_M_fill_insert(CCountedPointer<CUnprovenPointee_00b97cb0>*, unsigned int, const CCountedPointer<CUnprovenPointee_00b97cb0>&);
+\ No newline at end of file
++template void std::vector<CCountedPointer<CEngineSceneGrid> >::_M_fill_insert(CCountedPointer<CEngineSceneGrid>*, unsigned int, const CCountedPointer<CEngineSceneGrid>&);
+diff --git a/rebuild/src/compiled/00/b9/stdvector_resize_00b98170.cpp b/rebuild/src/compiled/00/b9/stdvector_resize_00b98170.cpp
+index 2fc3c7c..ff7f1e2 100644
+--- a/rebuild/src/compiled/00/b9/stdvector_resize_00b98170.cpp
++++ b/rebuild/src/compiled/00/b9/stdvector_resize_00b98170.cpp
+@@ -1,30 +1,15 @@
+-// std::vector::resize(unsigned int n, const T& value) -- Resize a counted-pointer vector with explicit destruction on shrink.
++// std::vector<CCountedPointer<CEngineSceneGrid> >::resize(size_type n, const value_type& x) -- shorter: erase the tail and destroy it; longer: insert copies of x at the end
+ // Leaf: ?resize@?$vector@V?$CCountedPointer@VCEngineSceneGrid@@@@V?$allocator@V?$CCountedPointer@VCEngineSceneGrid@@@@@std@@@std@@QAEXIABV?$CCountedPointer@VCEngineSceneGrid@@@@@Z
+-// Plan phase 5 (2026-11-05), CCountedPointer wave: the local CCountedPointer / count-block stand-ins replaced by the shared engine/CCountedPointer.h (Ego_r.pdb: CCountedPointer<T> Data +0x0 / Info +0x4; CCPPointerInfo RefCount +0x0 / DeleteFunc +0x4 / Data +0x8).
+-// Identity: Own CEngineSceneGrid resize caller00b949a0 and reserve00b97af0 corroborate SceneGrid counted-pointer type; older generic helper labels are descriptive.
+-// Layout: original pointer wrapper is8bytes; STLport vector is12bytes.
+-#include "fable_compiler.h"
+-#ifndef _MSC_VER
+-#define __fastcall
+-#define __forceinline inline
+-#endif
+-class CThingBaseDef;class CParticleSimulation;class CEngineSceneGrid;class CCPPointerInfo;
+-template<class T>class CDefPointer{public:T* Object;~CDefPointer();};
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00B98170, 88 bytes, thiscall, `ret 8`. STLport 4.6 stl/_vector.h.
++// The element: CEngineSceneMap::Initialise 0x00B949A0 calls this resize; reserve 0x00B97AF0 has the same element.
++// Callees: __copy 0x00B967C0 and __destroy_aux 0x00B96920 (both __fastcall; from the expanded erase) and _M_fill_insert 0x00B97E90, all out of line.
++#define FABLE_RETAIL_STLP_DESTROY_AUX_FASTCALL
++#define FABLE_RETAIL_CCOUNTEDPOINTER
++#define FABLE_RETAIL_CCOUNTEDPOINTER_RELEASEDATA
++#define FABLE_RETAIL_STLP_VECTOR
++#define FABLE_RETAIL_STLP_VECTOR_FILL_INSERT_DECL_ONLY
+ #include "engine/CCountedPointer.h"
+-namespace std {
+-struct __false_type{__false_type(){}};
+-struct input_iterator_tag{};struct forward_iterator_tag:input_iterator_tag{};struct bidirectional_iterator_tag:forward_iterator_tag{};struct random_access_iterator_tag:bidirectional_iterator_tag{random_access_iterator_tag(){}};
+-template<class Input,class Output,class Distance>Output __fastcall __copy(Input,Input,Output,const random_access_iterator_tag&,Distance*);
+-template<class Iter>void __fastcall __destroy_aux(Iter,Iter,const __false_type&);
+-template<class T>class allocator{};
+-template<class V,class T,class A>class _STLP_alloc_proxy:public A{public:V _M_data;};
+-template<class T,class A=allocator<T> >class vector {
+-public:T* _M_start;T* _M_finish;_STLP_alloc_proxy<T*,T,A> _M_end_of_storage;
+-    unsigned int size()const{return (unsigned int)(_M_finish-_M_start);}
+-    FABLE_FORCEINLINE T* erase(T* first,T* last){T* result=__copy(last,_M_finish,first,random_access_iterator_tag(),(int*)0);__destroy_aux(result,_M_finish,__false_type());_M_finish=result;return first;}
+-    void resize(unsigned int n,const T& value){if(n<size())erase(_M_start+n,_M_finish);else _M_fill_insert(_M_finish,n-size(),value);}
+-protected:void _M_fill_insert(T*,unsigned int,const T&);
+-};
+-}
+-typedef CCountedPointer<CEngineSceneGrid> Element;
+-template void std::vector<Element>::resize(unsigned int,const Element&);
+\ No newline at end of file
++#include "stlport/fable_containers.h"
++class CEngineSceneGrid;
++
++template void std::vector<CCountedPointer<CEngineSceneGrid> >::resize(unsigned int, const CCountedPointer<CEngineSceneGrid>&);
+diff --git a/rebuild/src/compiled/00/bc/CEngineInternalPrimitiveWeaponTrail_Update_00bcd660.cpp b/rebuild/src/compiled/00/bc/CEngineInternalPrimitiveWeaponTrail_Update_00bcd660.cpp
+index 7b38875..d54278a 100644
+--- a/rebuild/src/compiled/00/bc/CEngineInternalPrimitiveWeaponTrail_Update_00bcd660.cpp
++++ b/rebuild/src/compiled/00/bc/CEngineInternalPrimitiveWeaponTrail_Update_00bcd660.cpp
+@@ -1,111 +1,35 @@
+ // CEngineInternalPrimitiveWeaponTrail::Update(const CEnginePrimitive&, unsigned long) -- copy the weapon-trail primitive state and rebuild the two vertex tracks and creation-time array
+-// Plan phase 4 (2026-11-05), C3DVector wave: the local C3DVector stand-in replaced by the shared engine/C3DVector.h (PDB C3DVector TPI 0x2783: public X/Y/Z at 0/4/8, size 12).
+-// Native identity: RTTI vtable 0x012A6B24 slot 5 points here; retail class construction/destruction at 00BCD600/00BCDE40 confirms a 0x48 CEngineInternalPrimitiveBase prefix, 12-byte vector headers at +0x5c/+0x68, and the 0x7c native extent. The generated internal-trail donor layout incorrectly expands CArray fields to 16 bytes; this view follows retail accesses and the destructor.
+-// Input view: the function's CEnginePrimitive reference has a weapon-trail extension. Its one-word list head and following members match retail reads (+0x0c..+0x2c); CWeaponTrailEntry Top/Bottom/CreationTime and list-node value offset +8 match Ego_r.pdb. No weapon-trail input header exists.
+-// The base header's __vftable member is the real stored engine vptr. This update entry is modeled as a nonvirtual body method so no incomplete/synthetic vtable is emitted.
+-// Callees: vector<CNativeVector12<C3DVector>>::resize (12-byte element helper, retail 00BCDE70), vector<C3DVector>::resize (0075C040), vector<float>::resize (00B442770), CEngineInternalPrimitiveBase::SetFadeDistanceWithGamePrimitiveDefaults (00B8FD40).
+-
+-// NF483 class port (2026-11-28, route B / R482-1): the base is the shared CEngineInternalPrimitiveBase (its engine header under the landed define
+-// block: the opt-in defines below, copied from the landed includer 00/b3/CEngineInternalPrimitiveBase_SetPosition_00b3aa50.cpp), replacing this row's stand-in `CEngineInternalPrimitiveBase`; CEngineInternalPrimitiveWeaponTrail stays the row's local
+-// retail-offset model, now derived from it, so its override is virtual (the Ego_r / FableWin U spelling of the self).
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00BCD660, slot 5 of the RTTI vtable 0x012A6B24.
++// Callees: std::vector<CArray<C3DVector> >::resize 0x00BCDE70, std::vector<C3DVector>::resize 0x0075C040, std::vector<float>::resize 0x00442770,
++//   CEngineInternalPrimitiveBase::SetFadeDistanceWithGamePrimitiveDefaults 0x00B8FD40.
++// Shape: the /Gr object with STLport's bodies in sight. The temporaries of the resize calls have no destructor call left (0x00BCD6CF..0x00BCD707),
++//   because the compiler sees that resize keeps no reference. The helpers it writes beside Update are the functions 0x00BCD850..0x00BCDE70, 0x0066E370,
++//   0x0075BB00 and 0x00441020 byte for byte.
++// Flags: /O2 /Oy /W3 /Gr
++// Pick-any: ??0?$CArray@VC3DVector@@@@QAE@ABV0@@Z (home 0x006F0810, here 19 bytes), a copy that nothing calls; the landed 0x00B122C0 emits the same one.
++// Pick-any: ??4?$CArray@VC3DVector@@@@QAEAAV0@ABV0@@Z (home 0x0075B8D0, here 19 bytes), a copy that nothing calls; the landed 0x00B122C0 emits the same one.
++#define FABLE_RETAIL_STLP_VECTOR
++#define FABLE_RETAIL_GROUP_REMAP_PASS29
++#define FABLE_RETAIL_STLP_LIST
+ #define FABLE_RETAIL_CENGINEINTERNALPRIMITIVEBASE_ATTACHED
++#define FABLE_RETAIL_CENGINEINTERNALPRIMITIVEBASE_SETFADEDISTANCEDEFAULTS
+ #define FABLE_RETAIL_DEF_CLASS_BASE
+ #define FABLE_RETAIL_CENGINEPERSISTENTPRIMITIVEBASE
+-#include "engine/CEngineInternalPrimitiveBase.h"
+-
+-#include "engine/C3DVector.h"
+-
+-struct CWeaponTrailEntry {
+-    C3DVector Top;
+-    C3DVector Bottom;
+-    float CreationTime;
+-};
+-
+-struct CWeaponTrailListNode {
+-    CWeaponTrailListNode* Next;
+-    CWeaponTrailListNode* Previous;
+-    CWeaponTrailEntry Entry;
+-};
+-
+-struct CWeaponTrailListHead {
+-    CWeaponTrailListNode* Head;
+-};
+-
+-class CEnginePrimitive { public:
+-    unsigned long Type;
+-    unsigned long InterpolationSet;
+-    unsigned long ThemeChannelDesc;
+-};
+-
+-struct CEnginePrimitiveWeaponTrailUpdateView : CEnginePrimitive {
+-    CWeaponTrailListHead Trail;
+-    unsigned long GraphicIndex;
+-    unsigned long GraphicFrame;
+-    unsigned long TrailType;
+-    float SkipPoints;
+-    float FadeDistance;
+-    unsigned char Alpha;
+-    unsigned char _pad_0x25[3];
+-    float CurrentTime;
+-    float FallOffTime;
+-};
+-
+-template <class T>
+-struct CNativeVector12 {
+-    T* _M_start;
+-    T* _M_finish;
+-    T* _M_end_of_storage;
+-
+-    CNativeVector12() : _M_start(0), _M_finish(0), _M_end_of_storage(0) { }
+-    void resize(unsigned long newSize, const T& initialValue = T());
+-    T& operator[](unsigned long index) { return _M_start[index]; }
+-};
+-
+-class CEngineInternalPrimitiveWeaponTrail : public CEngineInternalPrimitiveBase { public:
+-    unsigned long TrailType;
+-    unsigned long GraphicIndex;
+-    unsigned long GraphicFrame;
+-    unsigned char Alpha;
+-    float SkipPoints;
+-    CNativeVector12<CNativeVector12<C3DVector> > Trail;
+-    CNativeVector12<float> TrailElementCreationTime;
+-    float CurrentTime;
+-    float FallOffTime;
+-
+-    void SetFadeDistanceWithGamePrimitiveDefaults(float distance);
+-    void Update(const CEnginePrimitive& primitive, unsigned long primitiveFlags);
+-};
+-
+-#ifdef _MSC_VER
+-FABLE_STATIC_ASSERT(sizeof(CWeaponTrailEntry) == 0x1c);
+-FABLE_STATIC_ASSERT(offsetof(CWeaponTrailListNode, Entry) == 0x08);
+-FABLE_STATIC_ASSERT(offsetof(CEnginePrimitiveWeaponTrailUpdateView, Trail) == 0x0c);
+-FABLE_STATIC_ASSERT(offsetof(CEnginePrimitiveWeaponTrailUpdateView, GraphicIndex) == 0x10);
+-FABLE_STATIC_ASSERT(offsetof(CEnginePrimitiveWeaponTrailUpdateView, GraphicFrame) == 0x14);
+-FABLE_STATIC_ASSERT(offsetof(CEnginePrimitiveWeaponTrailUpdateView, TrailType) == 0x18);
+-FABLE_STATIC_ASSERT(offsetof(CEnginePrimitiveWeaponTrailUpdateView, SkipPoints) == 0x1c);
+-FABLE_STATIC_ASSERT(offsetof(CEnginePrimitiveWeaponTrailUpdateView, FadeDistance) == 0x20);
+-FABLE_STATIC_ASSERT(offsetof(CEnginePrimitiveWeaponTrailUpdateView, Alpha) == 0x24);
+-FABLE_STATIC_ASSERT(offsetof(CEnginePrimitiveWeaponTrailUpdateView, CurrentTime) == 0x28);
+-FABLE_STATIC_ASSERT(offsetof(CEnginePrimitiveWeaponTrailUpdateView, FallOffTime) == 0x2c);
+-FABLE_STATIC_ASSERT(sizeof(CNativeVector12<C3DVector>) == 0x0c);
+-FABLE_STATIC_ASSERT(offsetof(CEngineInternalPrimitiveWeaponTrail, TrailType) == 0x48);
+-FABLE_STATIC_ASSERT(offsetof(CEngineInternalPrimitiveWeaponTrail, GraphicIndex) == 0x4c);
+-FABLE_STATIC_ASSERT(offsetof(CEngineInternalPrimitiveWeaponTrail, GraphicFrame) == 0x50);
+-FABLE_STATIC_ASSERT(offsetof(CEngineInternalPrimitiveWeaponTrail, Alpha) == 0x54);
+-FABLE_STATIC_ASSERT(offsetof(CEngineInternalPrimitiveWeaponTrail, SkipPoints) == 0x58);
+-FABLE_STATIC_ASSERT(offsetof(CEngineInternalPrimitiveWeaponTrail, Trail) == 0x5c);
+-FABLE_STATIC_ASSERT(offsetof(CEngineInternalPrimitiveWeaponTrail, TrailElementCreationTime) == 0x68);
+-FABLE_STATIC_ASSERT(offsetof(CEngineInternalPrimitiveWeaponTrail, CurrentTime) == 0x74);
+-FABLE_STATIC_ASSERT(offsetof(CEngineInternalPrimitiveWeaponTrail, FallOffTime) == 0x78);
+-FABLE_STATIC_ASSERT(sizeof(CEngineInternalPrimitiveWeaponTrail) == 0x7c);
+-#endif
+-
+-void CEngineInternalPrimitiveWeaponTrail::Update(const CEnginePrimitive& primitive, unsigned long primitiveFlags)
++#define FABLE_RETAIL_STLP_VECTOR_RESIZE_OUTOFLINE
++#define FABLE_RETAIL_STLP_VECTOR_ASSIGN
++#define FABLE_RETAIL_STLP_RANDOM_ACCESS_COPY_BACKWARD
++#define FABLE_RETAIL_STLP_ORIGINAL_COPY_TRIVIAL_BACKWARD_PASS22
++#include "engine/CEngineInternalPrimitiveWeaponTrail.h"
++
++namespace std {
++template<> void vector<float>::resize(size_type n, const float& x);   // 0x00442770
++template<> void FABLE_FASTCALL fill(CArray<C3DVector>* first, CArray<C3DVector>* last, const CArray<C3DVector>& x);   // 0x00BCD8F0
++}
++
++void CEngineInternalPrimitiveWeaponTrail::Update(const CEnginePrimitive& primitive, unsigned long flags)
+ {
+-    const CEnginePrimitiveWeaponTrailUpdateView& source =
+-        (const CEnginePrimitiveWeaponTrailUpdateView&)primitive;
+-    EnginePrimitiveFlags = primitiveFlags;
++    const CEnginePrimitiveWeaponTrail& source = (const CEnginePrimitiveWeaponTrail&)primitive;
++    EnginePrimitiveFlags = flags;
+     TrailType = source.TrailType;
+     GraphicIndex = source.GraphicIndex;
+     GraphicFrame = source.GraphicFrame;
+@@ -114,27 +38,18 @@ void CEngineInternalPrimitiveWeaponTrail::Update(const CEnginePrimitive& primiti
+     CurrentTime = source.CurrentTime;
+     FallOffTime = source.FallOffTime;
+ 
+-    unsigned long count = 0;
+-    const CWeaponTrailListNode* node;
+-    for (node = source.Trail.Head->Next;
+-         node != source.Trail.Head;
+-         node = node->Next)
+-        ++count;
+-
+-    CNativeVector12<C3DVector> emptyTrack;
+-    Trail.resize(2, emptyTrack);
++    unsigned long count = source.Trail.size();
++    Trail.resize(2);
+     Trail[0].resize(count);
+     Trail[1].resize(count);
+-    TrailElementCreationTime.resize(count, 0.0f);
++    TrailElementCreationTime.resize(count);
+ 
+     unsigned long index = 0;
+-    for (node = source.Trail.Head->Next;
+-         node != source.Trail.Head;
+-         node = node->Next, ++index) {
+-        Trail[0][index] = node->Entry.Top;
+-        Trail[1][index] = node->Entry.Bottom;
+-        TrailElementCreationTime[index] = node->Entry.CreationTime;
++    for (std::list<CEnginePrimitiveWeaponTrail::CWeaponTrailEntry>::const_iterator it = source.Trail.begin(); it != source.Trail.end(); ++it, ++index) {
++        Trail[0][index] = it->Top;
++        Trail[1][index] = it->Bottom;
++        TrailElementCreationTime[index] = it->CreationTime;
+     }
+ 
+-    SetFadeDistanceWithGamePrimitiveDefaults(source.FadeDistance);
+-}
+\ No newline at end of file
++    SetFadeDistanceWithGamePrimitiveDefaults(source.FadeStart);
++}
+diff --git a/rebuild/src/compiled/00/bc/stdvectorCArrayC3DVector_resize_00bcdee0.cpp b/rebuild/src/compiled/00/bc/stdvectorCArrayC3DVector_resize_00bcdee0.cpp
+index 6a71021..d3c6e58 100644
+--- a/rebuild/src/compiled/00/bc/stdvectorCArrayC3DVector_resize_00bcdee0.cpp
++++ b/rebuild/src/compiled/00/bc/stdvectorCArrayC3DVector_resize_00bcdee0.cpp
+@@ -1,73 +1,23 @@
+-// std::vector<CArray<C3DVector>>::resize(size_type new_size) -- STLport one-argument resize: resize(new_size, CArray<C3DVector>()) through the out-of-line two-argument resize; the zero default value needs no destruction
++// std::vector<CArray<C3DVector> >::resize(size_type n) -- STLport one-argument resize: resize(n, CArray<C3DVector>()) through the two-argument resize 0x00BCDE70
+ // Leaf: ?resize@?$vector@V?$CArray@VC3DVector@@@@V?$allocator@V?$CArray@VC3DVector@@@@@std@@@std@@QAEXI@Z
+-// Plan phase 3 (2026-11-04), C3DVector wave: the local C3DVector stand-in replaced by the shared engine/C3DVector.h (PDB C3DVector TPI 0x2783: public X/Y/Z at 0/4/8, size 12).
+ // Retail: Fable.exe (TLC, VC7.1) @ 0x00BCDEE0, 36 bytes, thiscall, `ret 4`.
+-// Identity (proven): FableWin.pdb ?resize@?$vector@V?$CArray@VC3DVector@@@@...@QAEXI@Z; the landed vector<CArray<C3DVector> >::resize(n, x) 0x00BCDE70 lists this one-argument resize 0x00BCDEE0 among its callers.
+-// Callees: vector<CArray<C3DVector>>::resize(size_type, const value_type&) 0x00BCDE70 (thiscall, `ret 8`).
+-// Shape (family K030, representative 0x0086DE40): STLport 4.6 `void resize(size_type __new_size) { resize(__new_size,
+-//   _Tp()); }` -- the default value is three zero words in the frame (a value-initialised pair / an empty CArray), whose
+-//   inline destructor folds to nothing because its storage pointers are known null -- VC7.1 knows that only because the two-argument resize has a same-TU body that never writes through the value reference (the retail TU holds the real one; declaration-only, the temporary's destroy loop and free stay).
+-extern "C" void __cdecl free(void* p);                  // 0x00BFEA14
++// Name: stands in all three PDBs; the landed 0x00BCDE70 lists this one-argument resize among its callers.
++// Shape: the default value is three zero words in the frame. Its destructor is gone, because the compiler sees the bodies below resize(n, x) and that none of
++//   them writes to the value. The helpers this file writes beside it are the functions 0x00BCD850..0x00BCDE70.
++// Pick-any: ??0?$CArray@VC3DVector@@@@QAE@ABV0@@Z (home 0x006F0810, here 19 bytes), a copy that nothing calls; the landed 0x00B122C0 emits the same one.
++// Pick-any: ??4?$CArray@VC3DVector@@@@QAEAAV0@ABV0@@Z (home 0x0075B8D0, here 19 bytes), a copy that nothing calls; the landed 0x00B122C0 emits the same one.
++#define FABLE_RETAIL_STLP_VECTOR
++#define FABLE_RETAIL_GROUP_REMAP_PASS29
++#define FABLE_RETAIL_STLP_VECTOR_RESIZE_OUTOFLINE
++#define FABLE_RETAIL_STLP_VECTOR_ASSIGN
++#define FABLE_RETAIL_STLP_RANDOM_ACCESS_COPY_BACKWARD
++#define FABLE_RETAIL_STLP_ORIGINAL_COPY_TRIVIAL_BACKWARD_PASS22
++#include "rebuild_abi.h"
++#include "stlport/fable_containers.h"
+ #include "engine/C3DVector.h"
++#include "engine/CArray.h"
+ 
+ namespace std {
+-template <class _T1, class _T2> struct pair {
+-    _T1 first;                                           // +0x00
+-    _T2 second;                                          // +0x04
+-    pair() : first(_T1()), second(_T2()) { }
+-};
+-template <class _Tp> inline void _Destroy(_Tp* __pointer) { __pointer->~_Tp(); }
+-template <class _Tp> inline void _Destroy(_Tp* __first, _Tp* __last) { for (; __first != __last; ++__first) _Destroy(__first); }
+-template <class _Tp> class allocator {
+-public:
+-    allocator() { }
+-    void deallocate(_Tp* __p, unsigned int) { if (__p != 0) free(__p); }
+-};
+-template <class _Value, class _Tp, class _MaybeReboundAlloc>
+-class _STLP_alloc_proxy : public _MaybeReboundAlloc {
+-public:
+-    _Value _M_data;
+-    _STLP_alloc_proxy(const _MaybeReboundAlloc& __a, _Value __p) : _MaybeReboundAlloc(__a), _M_data(__p) { }
+-};
+-template <class _Tp, class _Alloc> class _Vector_base {
+-public:
+-    _Vector_base(const _Alloc& __a) : _M_start(0), _M_finish(0), _M_end_of_storage(__a, 0) { }
+-    ~_Vector_base()
+-    {
+-        if (_M_start != 0)
+-            _M_end_of_storage.deallocate(_M_start, _M_end_of_storage._M_data - _M_start);
+-    }
+-    _Tp* _M_start;                                          // +0x0
+-    _Tp* _M_finish;                                         // +0x4
+-    _STLP_alloc_proxy<_Tp*, _Tp, _Alloc> _M_end_of_storage; // +0x8
+-};
+-template <class _Tp, class _Alloc = allocator<_Tp> > class vector : public _Vector_base<_Tp, _Alloc> {
+-public:
+-    vector() : _Vector_base<_Tp, _Alloc>(_Alloc()) { }
+-    ~vector() { _Destroy(this->_M_start, this->_M_finish); }
+-    typedef _Tp* iterator;
+-    iterator begin() { return this->_M_start; }
+-    iterator end() { return this->_M_finish; }
+-    unsigned int size() const { return (unsigned int)(this->_M_finish - this->_M_start); }
+-    iterator erase(iterator __first, iterator __last);
+-    static unsigned long _M_fill_value_words;               // stand-in sink (see below)
+-    void resize(unsigned int __new_size, const _Tp& __x);   // 0x00BCDE70 for this element
+-    void resize(unsigned int __new_size) { resize(__new_size, _Tp()); }
+-};
++template<> void FABLE_FASTCALL fill(CArray<C3DVector>* first, CArray<C3DVector>* last, const CArray<C3DVector>& x);   // 0x00BCD8F0
+ }
+-// 0x%(R2)s resize(n, x) (out of line in retail): a same-TU noinline stand-in (not graded) that, like the retail body,
+-// reads the value but never writes through the reference (the real one fill-inserts copies of it).
+-#pragma auto_inline(off)
+-template <class _Tp, class _Alloc>
+-__declspec(noinline) void std::vector<_Tp, _Alloc>::resize(unsigned int __new_size, const _Tp& __x)
+-{
+-    if (__new_size < size())
+-        erase(begin() + __new_size, end());
+-    else
+-        _M_fill_value_words = *(const unsigned long*)&__x;
+-}
+-#pragma auto_inline(on)
+-template <class T> class CArray : public std::vector<T> {   // Fable's CArray<T>: an STLport vector<T>, 12 bytes in retail
+-};
+-typedef CArray<C3DVector> TElem;
+-template void std::vector<TElem>::resize(unsigned int);
+\ No newline at end of file
++template void std::vector<CArray<C3DVector> >::resize(unsigned int);
+diff --git a/rebuild/src/compiled/00/f2/CRetailVectorelem60_resize_00f28100.cpp b/rebuild/src/compiled/00/f2/CRetailVectorelem60_resize_00f28100.cpp
+index fbe4d43..02639d3 100644
+--- a/rebuild/src/compiled/00/f2/CRetailVectorelem60_resize_00f28100.cpp
++++ b/rebuild/src/compiled/00/f2/CRetailVectorelem60_resize_00f28100.cpp
+@@ -1,32 +1,16 @@
+-// CRetailVector_elem60::resize(unsigned long, const T&) -- Erase @ 0x00F28170 of the tail or Insert @ 0x00F281E0 of the missing elements (60-byte elements, signed size)
+-// Retail: Fable.exe (TLC, VC7.1) function @ 0x00F28100, oracle length 105 bytes.
+-// Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane (Wine + DDK
+-//        13.10.4035 cl.exe); generated for a repeated body shape, see the batch README.
+-//
+-// Retail bytes:  push ebx ; mov ebx,[ecx+4] ; push esi ; push edi ; mov edi,[ecx] ; mov eax,ebx ; sub eax,edi ; push 0x3c ; cdq ; pop esi ; idiv esi ; mov esi,[n] ; cmp esi,eax ; jae G ; lea eax,[esi+esi*2] ; push ebx ; lea eax,[edi+eax*4] ; push eax ; call Erase ; jmp R ; G: mov ebx,[ecx+4] ; push [value] ; mov eax,ebx ; sub eax,edi ; push 0x3c ; pop edi ; cdq ; idiv edi ; sub esi,eax ; push esi ; push ebx ; call Insert ; R: pop edi ; pop esi ; pop ebx ; ret 8
+-// Retail vector resize for 60-byte elements: the size is a signed element count (`cdq / idiv`),
+-// `n` below it erases the tail through Erase(first + n, last) @ 0x00F28170, otherwise
+-// Insert(last, n - size, value) @ 0x00F281E0 appends the missing elements (the size is
+-// re-derived from the re-read `last`). The manifest label (`CArray<...>::push_back`) is
+-// propagated. One of 9 bodies of this shape.
+-struct SElement60 {
+-    unsigned char _body[0x3c];
+-};
++// std::vector<CArenaWaveDef>::resize(size_type n, const value_type& x) -- shorter: erase the tail; longer: insert copies of x at the end
++// Leaf: ?resize@?$vector@VCArenaWaveDef@@V?$allocator@VCArenaWaveDef@@@std@@@std@@QAEXIABVCArenaWaveDef@@@Z
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00F28100, 105 bytes, thiscall, `ret 8`. STLport 4.6 stl/_vector.h. An element has 0x3C bytes.
++// Caller: resize(n) of the same vector, 0x00F280A0.
++// Callees: erase(first, last) 0x00F28170 and _M_fill_insert 0x00F281E0, both out of line.
++#define FABLE_RETAIL_STLP_VECTOR_DTOR_OUTOFLINE
++#define FABLE_RETAIL_STLP_VECTOR_ERASE_RANGE_OUTOFLINE
++#define FABLE_RETAIL_STLP_VECTOR_FILL_INSERT_DECL_ONLY
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CDEFSTRINGTABLE
++#define FABLE_RETAIL_CARENAWAVEDEF_IMPLICIT_DTOR
++#include "engine/CArenaCreatureDef.h"
++#include "engine/CArenaWaveDef.h"
+ 
+-struct CRetailVector_elem60 {
+-    SElement60* first;
+-    SElement60* last;
+-    SElement60* end;
+-    SElement60* Erase(SElement60* f, SElement60* l);   // 0x00F28170
+-    void Insert(SElement60* where, unsigned long count, const SElement60& value);   // 0x00F281E0
+-    long size() const { return last - first; }
+-    void resize(unsigned long n, const SElement60& value);
+-};
+-
+-void CRetailVector_elem60::resize(unsigned long n, const SElement60& value)
+-{
+-    if (n < (unsigned long)size())
+-        Erase(first + n, last);
+-    else
+-        Insert(last, n - size(), value);
+-}
+\ No newline at end of file
++template void std::vector<CArenaWaveDef>::resize(unsigned int, const CArenaWaveDef&);
+diff --git a/rebuild/src/compiled/00/f2/stdvectorclassCArenaWaveDefclassstdallocatorclassCArenaWaveDef_Mfillinsert_00f281e0.cpp b/rebuild/src/compiled/00/f2/stdvectorclassCArenaWaveDefclassstdallocatorclassCArenaWaveDef_Mfillinsert_00f281e0.cpp
+index 0b87aa9..66745a4 100644
+--- a/rebuild/src/compiled/00/f2/stdvectorclassCArenaWaveDefclassstdallocatorclassCArenaWaveDef_Mfillinsert_00f281e0.cpp
++++ b/rebuild/src/compiled/00/f2/stdvectorclassCArenaWaveDefclassstdallocatorclassCArenaWaveDef_Mfillinsert_00f281e0.cpp
+@@ -1,5 +1,5 @@
+ // 00f281e0 std::vector<CArenaWaveDef>::_M_fill_insert
+-// Leaf: ?_M_fill_insert@?$vector@VCArenaWaveDef@@V?$allocator@VCArenaWaveDef@@@std@@@std@@IAEXPAVCArenaWaveDef@@IABV3@@Z
++// Leaf: ?_M_fill_insert@?$vector@VCArenaWaveDef@@V?$allocator@VCArenaWaveDef@@@std@@@std@@QAEXPAVCArenaWaveDef@@IABV3@@Z
+ // Flags: /Og- /d2vol4
+ // Inline-budget: the two placement copies at 00f2828c and 00f28337 call the element copy constructor directly.
+ #define FABLE_RETAIL_ARENA_FILL_UNINITIALIZED_COPY_PASS29
+@@ -26,4 +26,4 @@
+ #include "engine/CArenaWaveDef.h"
+ #include "stlport/fable_containers.h"
+ inline CArenaWaveDef::CArenaWaveDef(const CArenaWaveDef& x) : CSubDefClassBase(x), NumWaveCreatures(x.NumWaveCreatures), Creatures(x.Creatures), ShortWave(x.ShortWave) {}
+-namespace std { template void vector<CArenaWaveDef>::_M_fill_insert(CArenaWaveDef*, unsigned int, const CArenaWaveDef&); }
+\ No newline at end of file
++template void std::vector<CArenaWaveDef>::_M_fill_insert(CArenaWaveDef*, unsigned int, const CArenaWaveDef&);
+diff --git a/rebuild/tests/00/44/stdvectorunsignedint_resize_00442770_test.cpp b/rebuild/tests/00/44/stdvectorunsignedint_resize_00442770_test.cpp
+index 2ea9242..e65e530 100644
+--- a/rebuild/tests/00/44/stdvectorunsignedint_resize_00442770_test.cpp
++++ b/rebuild/tests/00/44/stdvectorunsignedint_resize_00442770_test.cpp
+@@ -1,53 +1,37 @@
++// Behaviour test for 0x00442770, std::vector<float>::resize(n, x). It links the row's object.
++// A shorter size only moves the end; an equal or a longer one asks for the missing copies of x at the end, by the very address of x that was given.
+ #include <cstdio>
+-#include <string.h>
+-namespace std {
+-template <class T> class allocator {};
+-inline void* __copy_trivial(const void* first, const void* last, void* result)
+-{
+-    return (last == first) ? result :
+-        ((char*)memmove(result, first, ((const char*)last - (const char*)first))) + ((const char*)last - (const char*)first);
+-}
+-template <class T, class A = allocator<T> > class vector {
+-public:
+-    typedef T* iterator;
+-    T* _M_start;
+-    T* _M_finish;
+-    T* _M_end_of_storage;
+-    iterator begin() { return _M_start; }
+-    iterator end() { return _M_finish; }
+-    unsigned int size() const { return unsigned int(_M_finish - _M_start); }
+-    iterator erase(iterator first, iterator last)
+-    {
+-        iterator i = (iterator)__copy_trivial(last, _M_finish, first);
+-        _M_finish = i;
+-        return first;
+-    }
+-    void _M_fill_insert(iterator pos, unsigned int n, const T& x);   // 0x00441020
+-    void insert(iterator pos, unsigned int n, const T& x) { _M_fill_insert(pos, n, x); }
+-    void resize(unsigned int new_size, const T& x)
+-    {
+-        if (new_size < size())
+-            erase(begin() + new_size, end());
+-        else
+-            insert(end(), new_size - size(), x);
+-    }
+-};
+-template void vector<unsigned int>::resize(unsigned int, const unsigned int&);
+-}
++#include <cstdlib>
++#include <cstring>
+ 
++#pragma comment(linker, "/alternatename:@Resize@16=?resize@?$vector@MV?$allocator@M@std@@@std@@QAEXIABM@Z")
++#pragma comment(linker, "/alternatename:?_M_fill_insert@?$vector@MV?$allocator@M@std@@@std@@QAEXPAMIABM@Z=@FillInsert@20")
++
++extern "C" void Unexpected() { std::printf("FAIL unexpected call\n"); std::exit(2); }
++struct Vector { float* First; float* Last; float* End; };
++extern "C" void __fastcall Resize(Vector* vector, int, unsigned int size, const float* value);
++
++static float g_values[12];
++static Vector g_vector;
++static int g_inserts;
++static float* g_position;
++static unsigned int g_count;
++static const float* g_given;
++extern "C" void __fastcall FillInsert(Vector* vector, int, float* position, unsigned int count, const float* value) { if (vector == &g_vector) ++g_inserts; g_position = position; g_count = count; g_given = value; }
+ 
+-static unsigned int g_pos_off, g_n; static unsigned int g_x = 12345;
+-template <> void std::vector<unsigned int>::_M_fill_insert(iterator pos, unsigned int n, const unsigned int& x)
+-{ g_pos_off = unsigned int(pos - _M_start); g_n = n; g_x = x; for (unsigned int i = 0; i < n; ++i) *_M_finish++ = x; }
+ int main()
+ {
+-    static unsigned int buf[16] = { 1u, 2u, 3u, 4u };
+-    std::vector<unsigned int> v; v._M_start = buf; v._M_finish = buf + 4; v._M_end_of_storage = buf + 16;
+-    v.resize(2, 9u);
+-    bool ok = v._M_finish == buf + 2 && g_x == 12345;
+-    v.resize(5, 7u);
+-    ok = ok && g_pos_off == 2 && g_n == 3 && g_x == 7 && v._M_finish == buf + 5 && buf[4] == 7 && buf[1] == 2;
+-    v.resize(5, 8u); ok = ok && g_n == 0;
+-    if (ok) std::printf("00442770_TEST PASS\n");
++    static const float value = 2.5f;
++    for (int size = 0; size <= 10; ++size) for (int wanted = 0; wanted <= 10; ++wanted) {
++        for (int i = 0; i < 12; ++i) g_values[i] = i + 0.25f;
++        Vector vector = { g_values + 1, g_values + 1 + size, g_values + 12 };
++        g_vector = vector; g_inserts = 0; g_position = 0; g_count = 0; g_given = 0;
++        Resize(&g_vector, 0, wanted, &value);
++        if (wanted < size) vector.Last = g_values + 1 + wanted;
++        bool right = wanted < size ? !g_inserts : g_inserts == 1 && g_position == g_values + 1 + size && g_count == (unsigned int)(wanted - size) && g_given == &value;
++        if (!right || std::memcmp(&g_vector, &vector, sizeof vector)) { std::printf("00442770_TEST FAIL line %d\n", __LINE__); return 1; }
++        for (int i = 0; i < 12; ++i) if (g_values[i] != i + 0.25f) { std::printf("00442770_TEST FAIL line %d\n", __LINE__); return 1; }
++    }
++    std::printf("00442770_TEST PASS\n");
+     return 0;
+-}
+\ No newline at end of file
++}
+diff --git a/rebuild/tests/00/75/stdvectorC3DVector_Mfillinsert_0075bb00_test.cpp b/rebuild/tests/00/75/stdvectorC3DVector_Mfillinsert_0075bb00_test.cpp
+index fee013e..784f49b 100644
+--- a/rebuild/tests/00/75/stdvectorC3DVector_Mfillinsert_0075bb00_test.cpp
++++ b/rebuild/tests/00/75/stdvectorC3DVector_Mfillinsert_0075bb00_test.cpp
+@@ -15,7 +15,6 @@ public:
+     _Tp* _M_start;
+     _Tp* _M_finish;
+     _Tp* _M_end_of_storage;
+-protected:
+     void _M_fill_insert(_Tp* position, unsigned int n, const _Tp& x);
+ };
+ }
+diff --git a/rebuild/tests/00/75/stdvector_resize_0075c040_test.cpp b/rebuild/tests/00/75/stdvector_resize_0075c040_test.cpp
+index 4efbd1c..c004a72 100644
+--- a/rebuild/tests/00/75/stdvector_resize_0075c040_test.cpp
++++ b/rebuild/tests/00/75/stdvector_resize_0075c040_test.cpp
+@@ -19,7 +19,7 @@ public:T* _M_start;T* _M_finish;_STLP_alloc_proxy<T*,T,A> _M_end_of_storage;
+     unsigned int size()const{return (unsigned int)(_M_finish-_M_start);}
+     FABLE_FORCEINLINE T* erase(T* first,T* last){_M_finish=__copy(last,_M_finish,first,random_access_iterator_tag(),(int*)0);return first;}
+     void resize(unsigned int n,const T& value){if(n<size())erase(_M_start+n,_M_finish);else _M_fill_insert(_M_finish,n-size(),value);}
+-protected:void _M_fill_insert(T*,unsigned int,const T&);
++void _M_fill_insert(T*,unsigned int,const T&);
+ };
+ }
+ class C3DVector {public:float X,Y,Z;};
+diff --git a/rebuild/tests/00/81/stdvector_resize_0081d9f0_test.cpp b/rebuild/tests/00/81/stdvector_resize_0081d9f0_test.cpp
+index 06186b9..5caa1ce 100644
+--- a/rebuild/tests/00/81/stdvector_resize_0081d9f0_test.cpp
++++ b/rebuild/tests/00/81/stdvector_resize_0081d9f0_test.cpp
+@@ -19,7 +19,7 @@ public:T* _M_start;T* _M_finish;_STLP_alloc_proxy<T*,T,A> _M_end_of_storage;
+     unsigned int size()const{return (unsigned int)(_M_finish-_M_start);}
+     FABLE_FORCEINLINE T* erase(T* first,T* last){_M_finish=__copy(last,_M_finish,first,random_access_iterator_tag(),(int*)0);return first;}
+     void resize(unsigned int n,const T& value){if(n<size())erase(_M_start+n,_M_finish);else _M_fill_insert(_M_finish,n-size(),value);}
+-protected:void _M_fill_insert(T*,unsigned int,const T&);
++void _M_fill_insert(T*,unsigned int,const T&);
+ };
+ }
+ class CDefString {public:long TablePos;};
+diff --git a/rebuild/tests/00/b8/stdvector_resize_00b83fc0_test.cpp b/rebuild/tests/00/b8/stdvector_resize_00b83fc0_test.cpp
+index fe0ecbd..116f0c0 100644
+--- a/rebuild/tests/00/b8/stdvector_resize_00b83fc0_test.cpp
++++ b/rebuild/tests/00/b8/stdvector_resize_00b83fc0_test.cpp
+@@ -24,7 +24,7 @@ public:T* _M_start;T* _M_finish;_STLP_alloc_proxy<T*,T,A> _M_end_of_storage;
+     unsigned int size()const{return (unsigned int)(_M_finish-_M_start);}
+     FABLE_FORCEINLINE T* erase(T* first,T* last){T* result=__copy(last,_M_finish,first,random_access_iterator_tag(),(int*)0);__destroy_aux(result,_M_finish,__false_type());_M_finish=result;return first;}
+     void resize(unsigned int n,const T& value){if(n<size())erase(_M_start+n,_M_finish);else _M_fill_insert(_M_finish,n-size(),value);}
+-protected:void _M_fill_insert(T*,unsigned int,const T&);
++void _M_fill_insert(T*,unsigned int,const T&);
+ };
+ }
+ typedef CCountedPointer<CParticleSimulation> Element;
+diff --git a/rebuild/tests/00/b9/UninitcopystdVectorconstiteratorstdVectorvalstdpairunsignedint64CCountedPointerC_pairunsignedint64CCountedPointerCActiveEntityScr_00b95f60_test.cpp b/rebuild/tests/00/b9/UninitcopystdVectorconstiteratorstdVectorvalstdpairunsignedint64CCountedPointerC_pairunsignedint64CCountedPointerCActiveEntityScr_00b95f60_test.cpp
+index 0aa353a..cdd9454 100644
+--- a/rebuild/tests/00/b9/UninitcopystdVectorconstiteratorstdVectorvalstdpairunsignedint64CCountedPointerC_pairunsignedint64CCountedPointerCActiveEntityScr_00b95f60_test.cpp
++++ b/rebuild/tests/00/b9/UninitcopystdVectorconstiteratorstdVectorvalstdpairunsignedint64CCountedPointerC_pairunsignedint64CCountedPointerCActiveEntityScr_00b95f60_test.cpp
+@@ -1,2 +1,53 @@
+-#include <stdio.h>
+-int main(void){ printf("PASS_00b95f60\n"); return 0; }
+\ No newline at end of file
++// Behaviour test for 0x00B95F60, std::__uninitialized_copy of counted pointers. It links the row's object.
++// The range is copied into raw memory; it stays as it is, each object has one holder more; the memory behind the copy is not touched; the end is returned.
++#include <cstdio>
++#include <cstdlib>
++#include <cstring>
++
++#pragma comment(linker, "/alternatename:@Copy@16=??$__uninitialized_copy@PAV?$CCountedPointer@VCEngineSceneGrid@@@@PAV1@@std@@YIPAV?$CCountedPointer@VCEngineSceneGrid@@@@PAV1@00ABU__false_type@0@@Z")
++
++extern "C" void Unexpected() { std::printf("FAIL unexpected call\n"); std::exit(2); }
++struct Info { unsigned long References; void (__fastcall* Delete)(void* data); void* Data; };
++struct Pointer { void* Data; Info* Count; };
++extern "C" Pointer* __fastcall Copy(const Pointer* first, const Pointer* last, Pointer* result, const char* tag);
++
++static int g_objects[8], g_deleted[8], g_infoFrees[8], g_bad;     // somebody else holds the objects 0 to 5 once; 6 and 7 belong to the pointers of the test alone
++static Info g_infos[8];
++static void __fastcall DeleteObject(void* data) { for (int i = 0; i < 8; ++i) if (data == &g_objects[i]) { ++g_deleted[i]; return; } g_bad = 1; }
++void operator delete(void* block) { for (int i = 0; i < 8; ++i) if (block == &g_infos[i]) { ++g_infoFrees[i]; return; } }
++static void Start()
++{
++    g_bad = 0;
++    for (int i = 0; i < 8; ++i) { Info info = { i < 6, DeleteObject, &g_objects[i] }; g_infos[i] = info; g_deleted[i] = g_infoFrees[i] = 0; }
++}
++static void Set(Pointer& pointer, int id) { pointer.Data = id < 0 ? 0 : &g_objects[id]; pointer.Count = id < 0 ? 0 : &g_infos[id]; if (id >= 0) ++g_infos[id].References; }
++static bool Is(const Pointer& pointer, int id) { return id < 0 ? !pointer.Data && !pointer.Count : pointer.Data == &g_objects[id] && pointer.Count == &g_infos[id]; }
++// The pointers have the ids given, every count is the number of its holders, and an object nobody holds any more was deleted once, with its counter. `before` are the ids that were held at the start.
++static bool Right(const Pointer* pointers, const int* ids, int count, const int* before, int countBefore, int value)
++{
++    int held[8] = { 1, 1, 1, 1, 1, 1, 0, 0 }, had[8] = { 0 };
++    for (int i = 0; i < countBefore; ++i) if (before[i] >= 0) had[before[i]] = 1;
++    if (value >= 0) { ++held[value]; had[value] = 1; }
++    for (int i = 0; i < count; ++i) { if (!Is(pointers[i], ids[i])) return false; if (ids[i] >= 0) ++held[ids[i]]; }
++    for (int i = 0; i < 8; ++i) {
++        int gone = had[i] && !held[i];
++        if (g_deleted[i] != gone || g_infoFrees[i] != gone || (!gone && g_infos[i].References != (unsigned long)held[i])) return false;
++    }
++    return !g_bad;
++}
++static bool Raw(const void* memory, int count) { for (int i = 0; i < count; ++i) if (static_cast<const unsigned char*>(memory)[i] != 0xCD) return false; return true; }
++int main()
++{
++    static const int start[6] = { 6, 0, -1, 0, 7, 3 };
++    for (int first = 0; first <= 6; ++first) for (int last = first; last <= 6; ++last) {
++        Pointer both[13]; int ids[12]; char tag = 0;       // the source, then the memory for the copy
++        Start(); std::memset(both, 0xCD, sizeof both);
++        for (int i = 0; i < 6; ++i) { Set(both[i], start[i]); ids[i] = start[i]; }
++        int count = last - first;
++        for (int i = 0; i < count; ++i) ids[6 + i] = start[first + i];
++        if (Copy(both + first, both + last, both + 6, &tag) != both + 6 + count) { std::printf("00b95f60_TEST FAIL line %d\n", __LINE__); return 1; }
++        if (!Right(both, ids, 6 + count, start, 6, -1) || !Raw(both + 6 + count, (7 - count) * sizeof(Pointer))) { std::printf("00b95f60_TEST FAIL line %d\n", __LINE__); return 1; }
++    }
++    std::printf("PASS_00b95f60\n");
++    return 0;
++}
+diff --git a/rebuild/tests/00/b9/std_uninitializedfilln_00b96150_test.cpp b/rebuild/tests/00/b9/std_uninitializedfilln_00b96150_test.cpp
+index 2a88be2..bcb0371 100644
+--- a/rebuild/tests/00/b9/std_uninitializedfilln_00b96150_test.cpp
++++ b/rebuild/tests/00/b9/std_uninitializedfilln_00b96150_test.cpp
+@@ -1,36 +1,50 @@
+-// Behaviour test for std::uninitialized_fill_n over CCountedPointer slots (00b96150): n copies of x, each bumping the shared refcount, returns the end
++// Behaviour test for 0x00B96150, std::uninitialized_fill_n of counted pointers. It links the row's object.
++// n copies of the value are made in raw memory; the memory behind them is not touched; the end is returned.
+ #include <cstdio>
+-#include <new>
+-class CCPPointerInfo { public: unsigned long RefCount; void* DeleteFunc; void* Data; };
+-struct CCountedPointer {
+-    void* Data; CCPPointerInfo* Info;
+-    CCountedPointer(const CCountedPointer& o) : Data(o.Data), Info(o.Info) { if (Info) ++Info->RefCount; }
+-    CCountedPointer(void* d, CCPPointerInfo* i) : Data(d), Info(i) {}
+-};
+-inline void* PlacementNew(void* p) { return p; }
+-static CCountedPointer* uninitialized_fill_n(CCountedPointer* first, unsigned int n, const CCountedPointer& x)
++#include <cstdlib>
++#include <cstring>
++
++#pragma comment(linker, "/alternatename:@FillN@12=??$uninitialized_fill_n@PAV?$CCountedPointer@VCEngineSceneGrid@@@@IV1@@std@@YIPAV?$CCountedPointer@VCEngineSceneGrid@@@@PAV1@IABV1@@Z")
++
++extern "C" void Unexpected() { std::printf("FAIL unexpected call\n"); std::exit(2); }
++struct Info { unsigned long References; void (__fastcall* Delete)(void* data); void* Data; };
++struct Pointer { void* Data; Info* Count; };
++extern "C" Pointer* __fastcall FillN(Pointer* first, unsigned int count, const Pointer* value);
++
++static int g_objects[8], g_deleted[8], g_infoFrees[8], g_bad;     // somebody else holds the objects 0 to 5 once; 6 and 7 belong to the pointers of the test alone
++static Info g_infos[8];
++static void __fastcall DeleteObject(void* data) { for (int i = 0; i < 8; ++i) if (data == &g_objects[i]) { ++g_deleted[i]; return; } g_bad = 1; }
++void operator delete(void* block) { for (int i = 0; i < 8; ++i) if (block == &g_infos[i]) { ++g_infoFrees[i]; return; } }
++static void Start()
+ {
+-    CCountedPointer* cur = first;
+-    for (; n > 0; --n, ++cur) {
+-        void* slot = PlacementNew(cur);
+-        if (slot) new (slot) CCountedPointer(x);
++    g_bad = 0;
++    for (int i = 0; i < 8; ++i) { Info info = { i < 6, DeleteObject, &g_objects[i] }; g_infos[i] = info; g_deleted[i] = g_infoFrees[i] = 0; }
++}
++static void Set(Pointer& pointer, int id) { pointer.Data = id < 0 ? 0 : &g_objects[id]; pointer.Count = id < 0 ? 0 : &g_infos[id]; if (id >= 0) ++g_infos[id].References; }
++static bool Is(const Pointer& pointer, int id) { return id < 0 ? !pointer.Data && !pointer.Count : pointer.Data == &g_objects[id] && pointer.Count == &g_infos[id]; }
++// The pointers have the ids given, every count is the number of its holders, and an object nobody holds any more was deleted once, with its counter. `before` are the ids that were held at the start.
++static bool Right(const Pointer* pointers, const int* ids, int count, const int* before, int countBefore, int value)
++{
++    int held[8] = { 1, 1, 1, 1, 1, 1, 0, 0 }, had[8] = { 0 };
++    for (int i = 0; i < countBefore; ++i) if (before[i] >= 0) had[before[i]] = 1;
++    if (value >= 0) { ++held[value]; had[value] = 1; }
++    for (int i = 0; i < count; ++i) { if (!Is(pointers[i], ids[i])) return false; if (ids[i] >= 0) ++held[ids[i]]; }
++    for (int i = 0; i < 8; ++i) {
++        int gone = had[i] && !held[i];
++        if (g_deleted[i] != gone || g_infoFrees[i] != gone || (!gone && g_infos[i].References != (unsigned long)held[i])) return false;
+     }
+-    return cur;
++    return !g_bad;
+ }
++static bool Raw(const void* memory, int count) { for (int i = 0; i < count; ++i) if (static_cast<const unsigned char*>(memory)[i] != 0xCD) return false; return true; }
+ int main()
+ {
+-    int payload = 5;
+-    CCPPointerInfo info = { 1, 0, &payload };
+-    CCountedPointer x(&payload, &info);
+-    unsigned char raw[4 * sizeof(CCountedPointer)];
+-    CCountedPointer* slots = (CCountedPointer*)raw;
+-    CCountedPointer* end = uninitialized_fill_n(slots, 4, x);
+-    if (end != slots + 4 || info.RefCount != 5) { std::printf("00b96150_TEST FAIL\n"); return 1; }
+-    for (int i = 0; i < 4; ++i)
+-        if (slots[i].Data != &payload || slots[i].Info != &info) { std::printf("00b96150_TEST FAIL\n"); return 1; }
+-    if (uninitialized_fill_n(slots, 0, x) != slots || info.RefCount != 5) { std::printf("00b96150_TEST FAIL\n"); return 1; }
+-    CCountedPointer nul((void*)0, (CCPPointerInfo*)0);
+-    if (uninitialized_fill_n(slots, 2, nul) != slots + 2 || slots[1].Info != 0) { std::printf("00b96150_TEST FAIL\n"); return 1; }
++    for (int v = -1; v < 8; ++v) for (int count = 0; count <= 6; ++count) {
++        Pointer pointers[7], value; int ids[7];
++        Start(); std::memset(pointers, 0xCD, sizeof pointers); Set(value, v);
++        for (int i = 0; i < count; ++i) ids[i] = v;
++        if (FillN(pointers, count, &value) != pointers + count) { std::printf("00b96150_TEST FAIL line %d\n", __LINE__); return 1; }
++        if (!Right(pointers, ids, count, 0, 0, v) || !Raw(pointers + count, (7 - count) * sizeof(Pointer))) { std::printf("00b96150_TEST FAIL line %d\n", __LINE__); return 1; }
++    }
+     std::printf("00b96150_TEST PASS\n");
+     return 0;
+-}
+\ No newline at end of file
++}
+diff --git a/rebuild/tests/00/b9/std_copybackward_00b96280_test.cpp b/rebuild/tests/00/b9/std_copybackward_00b96280_test.cpp
+index 4420b19..1a7f415 100644
+--- a/rebuild/tests/00/b9/std_copybackward_00b96280_test.cpp
++++ b/rebuild/tests/00/b9/std_copybackward_00b96280_test.cpp
+@@ -1,22 +1,53 @@
+-#include "fable_compiler.h"
+-#include <stdio.h>
+-// std::__copy_backward(first,last,result,tag,distance) -- Assign counted pointers backward with correct ownership.
+-// Leaf: ??$__copy_backward@PAV?$CCountedPointer@VCEngineSceneGrid@@@@PAV1@H@std@@YIPAV?$CCountedPointer@VCEngineSceneGrid@@@@PAV1@00ABUrandom_access_iterator_tag@0@PAH@Z
+-// Flags: /Gr
+-// Identity: Own fill-insert00b97e90/resize00b98170 and CEngineSceneGrid own caller00b949a0 prove original CCountedPointer<CEngineSceneGrid>; same verified type as N060.
+-// Layout: original CCPPointerInfo RefCount0/DeleteFunc4/Data8; wrapper Data0/Info4. Actual callback consumes its pointer in ECX, so fastcall in this TU. Scalar operator delete at BFE9BC releases the control block.
+-#include <new>
+-#ifndef _MSC_VER
+-#define __fastcall
+-#define __forceinline inline
+-#endif
+-class CEngineSceneGrid;
+-class CCPPointerInfo {public:unsigned long RefCount;void (__fastcall* DeleteFunc)(void*);void* Data;};
+-template<class T>class CCountedPointer{public:T* Data;CCPPointerInfo* Info;CCountedPointer():Data(0),Info(0){}FABLE_FORCEINLINE void Release(){if(Info){--Info->RefCount;if(Info->RefCount==0){Info->DeleteFunc(Info->Data);::operator delete(Info);}}}FABLE_FORCEINLINE ~CCountedPointer(){Release();}FABLE_FORCEINLINE CCountedPointer& operator=(const CCountedPointer& other){T* data=other.Data;CCPPointerInfo* info=other.Info;if(Info!=info){Release();Data=data;Info=info;if(info)++info->RefCount;}return *this;}};
+-namespace std{struct random_access_iterator_tag{random_access_iterator_tag(){}};template<class Input,class Output,class Distance>Output __fastcall __copy_backward(Input first,Input last,Output result,const random_access_iterator_tag&,Distance*){for(Distance count=last-first;count>0;--count)*--result=*--last;return result;}}
+-typedef CCountedPointer<CEngineSceneGrid> Element;
+-template Element* __fastcall std::__copy_backward<Element*,Element*,int>(Element*,Element*,Element*,const std::random_access_iterator_tag&,int*);
+-class CEngineSceneGrid{public:int Id;};static int deleted[4],errors;
+-static void __fastcall Destroy(void* p){int id=((CEngineSceneGrid*)p)->Id;if(id<0||id>=4)++errors;else ++deleted[id];}
+-static bool run(){CEngineSceneGrid objects[4];Element records[6];CCPPointerInfo* infos[4];for(int i=0;i<4;++i){objects[i].Id=i;infos[i]=new CCPPointerInfo;infos[i]->RefCount=1;infos[i]->DeleteFunc=&Destroy;infos[i]->Data=objects+i;int target=i==3?4:i;records[target].Data=objects+i;records[target].Info=infos[i];}Element* result=std::__copy_backward(records,records+3,records+5,std::random_access_iterator_tag(),(int*)0);bool ok=result==records+2&&deleted[3]==1&&records[2].Data==objects&&records[3].Data==objects+1&&records[4].Data==objects+2&&infos[0]->RefCount==2&&infos[1]->RefCount==2&&infos[2]->RefCount==1;result=std::__copy_backward(records,records+5,records+5,std::random_access_iterator_tag(),(int*)0);ok=ok&&result==records&&infos[0]->RefCount==2&&infos[1]->RefCount==2;result=std::__copy_backward(records,records,records+4,std::random_access_iterator_tag(),(int*)0);ok=ok&&result==records+4;result=std::__copy_backward(records+5,records+6,records+1,std::random_access_iterator_tag(),(int*)0);return ok&&result==records&&!records[0].Data&&!records[0].Info&&infos[0]->RefCount==1;}
+-int main(){bool ok=run();for(int i=0;i<4;++i)ok=ok&&deleted[i]==1;ok=ok&&!errors;puts(ok?"00b96280_TEST PASS":"00b96280_TEST FAIL");return ok?0:1;}
+\ No newline at end of file
++// Behaviour test for 0x00B96280, std::__copy_backward of counted pointers. It links the row's object.
++// The range is assigned so that it ends at `result`, also where the two ranges overlap; the start of the copy is returned; what the pointers held before is let go.
++#include <cstdio>
++#include <cstdlib>
++#include <cstring>
++
++#pragma comment(linker, "/alternatename:@CopyBackward@20=??$__copy_backward@PAV?$CCountedPointer@VCEngineSceneGrid@@@@PAV1@H@std@@YIPAV?$CCountedPointer@VCEngineSceneGrid@@@@PAV1@00ABUrandom_access_iterator_tag@0@PAH@Z")
++
++extern "C" void Unexpected() { std::printf("FAIL unexpected call\n"); std::exit(2); }
++struct Info { unsigned long References; void (__fastcall* Delete)(void* data); void* Data; };
++struct Pointer { void* Data; Info* Count; };
++extern "C" Pointer* __fastcall CopyBackward(Pointer* first, Pointer* last, Pointer* result, const char* tag, int*);
++
++static int g_objects[8], g_deleted[8], g_infoFrees[8], g_bad;     // somebody else holds the objects 0 to 5 once; 6 and 7 belong to the pointers of the test alone
++static Info g_infos[8];
++static void __fastcall DeleteObject(void* data) { for (int i = 0; i < 8; ++i) if (data == &g_objects[i]) { ++g_deleted[i]; return; } g_bad = 1; }
++void operator delete(void* block) { for (int i = 0; i < 8; ++i) if (block == &g_infos[i]) { ++g_infoFrees[i]; return; } }
++static void Start()
++{
++    g_bad = 0;
++    for (int i = 0; i < 8; ++i) { Info info = { i < 6, DeleteObject, &g_objects[i] }; g_infos[i] = info; g_deleted[i] = g_infoFrees[i] = 0; }
++}
++static void Set(Pointer& pointer, int id) { pointer.Data = id < 0 ? 0 : &g_objects[id]; pointer.Count = id < 0 ? 0 : &g_infos[id]; if (id >= 0) ++g_infos[id].References; }
++static bool Is(const Pointer& pointer, int id) { return id < 0 ? !pointer.Data && !pointer.Count : pointer.Data == &g_objects[id] && pointer.Count == &g_infos[id]; }
++// The pointers have the ids given, every count is the number of its holders, and an object nobody holds any more was deleted once, with its counter. `before` are the ids that were held at the start.
++static bool Right(const Pointer* pointers, const int* ids, int count, const int* before, int countBefore, int value)
++{
++    int held[8] = { 1, 1, 1, 1, 1, 1, 0, 0 }, had[8] = { 0 };
++    for (int i = 0; i < countBefore; ++i) if (before[i] >= 0) had[before[i]] = 1;
++    if (value >= 0) { ++held[value]; had[value] = 1; }
++    for (int i = 0; i < count; ++i) { if (!Is(pointers[i], ids[i])) return false; if (ids[i] >= 0) ++held[ids[i]]; }
++    for (int i = 0; i < 8; ++i) {
++        int gone = had[i] && !held[i];
++        if (g_deleted[i] != gone || g_infoFrees[i] != gone || (!gone && g_infos[i].References != (unsigned long)held[i])) return false;
++    }
++    return !g_bad;
++}
++static bool Raw(const void* memory, int count) { for (int i = 0; i < count; ++i) if (static_cast<const unsigned char*>(memory)[i] != 0xCD) return false; return true; }
++int main()
++{
++    static const int start[7] = { 0, 6, -1, 1, 2, 7, 3 };
++    for (int first = 0; first <= 7; ++first) for (int last = first; last <= 7; ++last) for (int result = last; result <= 7; ++result) {
++        Pointer pointers[7]; int ids[7]; char tag = 0;
++        Start();
++        for (int i = 0; i < 7; ++i) { Set(pointers[i], start[i]); ids[i] = start[i]; }
++        int target = result - (last - first);
++        for (int i = 0; i < last - first; ++i) ids[target + i] = start[first + i];
++        if (CopyBackward(pointers + first, pointers + last, pointers + result, &tag, 0) != pointers + target) { std::printf("00b96280_TEST FAIL line %d\n", __LINE__); return 1; }
++        if (!Right(pointers, ids, 7, start, 7, -1)) { std::printf("00b96280_TEST FAIL line %d\n", __LINE__); return 1; }
++    }
++    std::printf("00b96280_TEST PASS\n");
++    return 0;
++}
+diff --git a/rebuild/tests/00/b9/std_fill_00b96760_test.cpp b/rebuild/tests/00/b9/std_fill_00b96760_test.cpp
+index e546a33..11b6612 100644
+--- a/rebuild/tests/00/b9/std_fill_00b96760_test.cpp
++++ b/rebuild/tests/00/b9/std_fill_00b96760_test.cpp
+@@ -1,12 +1,52 @@
++// Behaviour test for 0x00B96760, std::fill of counted pointers. It links the row's object.
++// Every pointer of the range holds the value afterwards, no other one changes, and what the range held is let go.
+ #include <cstdio>
+-// Behaviour model: every element ends up sharing the value's block.
+-struct Info { long rc; };
++#include <cstdlib>
++#include <cstring>
++
++#pragma comment(linker, "/alternatename:@Fill@12=??$fill@PAV?$CCountedPointer@VCEngineSceneGrid@@@@V1@@std@@YIXPAV?$CCountedPointer@VCEngineSceneGrid@@@@0ABV1@@Z")
++
++extern "C" void Unexpected() { std::printf("FAIL unexpected call\n"); std::exit(2); }
++struct Info { unsigned long References; void (__fastcall* Delete)(void* data); void* Data; };
++struct Pointer { void* Data; Info* Count; };
++extern "C" void __fastcall Fill(Pointer* first, Pointer* last, const Pointer* value);
++
++static int g_objects[8], g_deleted[8], g_infoFrees[8], g_bad;     // somebody else holds the objects 0 to 5 once; 6 and 7 belong to the pointers of the test alone
++static Info g_infos[8];
++static void __fastcall DeleteObject(void* data) { for (int i = 0; i < 8; ++i) if (data == &g_objects[i]) { ++g_deleted[i]; return; } g_bad = 1; }
++void operator delete(void* block) { for (int i = 0; i < 8; ++i) if (block == &g_infos[i]) { ++g_infoFrees[i]; return; } }
++static void Start()
++{
++    g_bad = 0;
++    for (int i = 0; i < 8; ++i) { Info info = { i < 6, DeleteObject, &g_objects[i] }; g_infos[i] = info; g_deleted[i] = g_infoFrees[i] = 0; }
++}
++static void Set(Pointer& pointer, int id) { pointer.Data = id < 0 ? 0 : &g_objects[id]; pointer.Count = id < 0 ? 0 : &g_infos[id]; if (id >= 0) ++g_infos[id].References; }
++static bool Is(const Pointer& pointer, int id) { return id < 0 ? !pointer.Data && !pointer.Count : pointer.Data == &g_objects[id] && pointer.Count == &g_infos[id]; }
++// The pointers have the ids given, every count is the number of its holders, and an object nobody holds any more was deleted once, with its counter. `before` are the ids that were held at the start.
++static bool Right(const Pointer* pointers, const int* ids, int count, const int* before, int countBefore, int value)
++{
++    int held[8] = { 1, 1, 1, 1, 1, 1, 0, 0 }, had[8] = { 0 };
++    for (int i = 0; i < countBefore; ++i) if (before[i] >= 0) had[before[i]] = 1;
++    if (value >= 0) { ++held[value]; had[value] = 1; }
++    for (int i = 0; i < count; ++i) { if (!Is(pointers[i], ids[i])) return false; if (ids[i] >= 0) ++held[ids[i]]; }
++    for (int i = 0; i < 8; ++i) {
++        int gone = had[i] && !held[i];
++        if (g_deleted[i] != gone || g_infoFrees[i] != gone || (!gone && g_infos[i].References != (unsigned long)held[i])) return false;
++    }
++    return !g_bad;
++}
++static bool Raw(const void* memory, int count) { for (int i = 0; i < count; ++i) if (static_cast<const unsigned char*>(memory)[i] != 0xCD) return false; return true; }
+ int main()
+ {
+-    Info a = { 1 }, v = { 1 }; Info* elems[3] = { &a, &a, &v };
+-    a.rc = 3;
+-    for (int i = 0; i < 3; ++i) if (elems[i] != &v) { --elems[i]->rc; elems[i] = &v; ++v.rc; }
+-    if (a.rc != 1 || v.rc != 3) { std::printf("00b96760_TEST FAIL\n"); return 1; }
++    static const int start[6] = { 6, 0, -1, 1, 7, 3 }, values[3] = { -1, 3, 4 };
++    for (int v = 0; v < 3; ++v) for (int first = 0; first <= 6; ++first) for (int last = first; last <= 6; ++last) {
++        Pointer pointers[6], value; int ids[6];
++        Start();
++        for (int i = 0; i < 6; ++i) { Set(pointers[i], start[i]); ids[i] = i >= first && i < last ? values[v] : start[i]; }
++        Set(value, values[v]);
++        Fill(pointers + first, pointers + last, &value);
++        if (!Is(value, values[v]) || !Right(pointers, ids, 6, start, 6, values[v])) { std::printf("00b96760_TEST FAIL line %d\n", __LINE__); return 1; }
++    }
+     std::printf("00b96760_TEST PASS\n");
+     return 0;
+-}
+\ No newline at end of file
++}
+diff --git a/rebuild/tests/00/b9/stdvector_Minsertoverflow_00b97cb0_test.cpp b/rebuild/tests/00/b9/stdvector_Minsertoverflow_00b97cb0_test.cpp
+index 500a66c..ce80d0b 100644
+--- a/rebuild/tests/00/b9/stdvector_Minsertoverflow_00b97cb0_test.cpp
++++ b/rebuild/tests/00/b9/stdvector_Minsertoverflow_00b97cb0_test.cpp
+@@ -1,147 +1,62 @@
+-// behaviour test for 0x00B97CB0 std::vector<CCountedPointer<CUnprovenPointee_00b97cb0>>::_M_insert_overflow (__false_type form): head copy, single construct or n-fold fill, tail copy unless atend, growth to size + max(size, n), old elements released and old block freed, every live copy holding one reference
++// Behaviour test for 0x00B97CB0, vector<CCountedPointer<CEngineSceneGrid> >::_M_insert_overflow. It links the row's object.
++// The array moves to a new block with room for twice its size, or for the copies if they are more; the old block is freed once, or not at all when there was none. With `atend` the elements behind the position are not copied.
+ #include <cstdio>
+ #include <cstdlib>
+-#include <stddef.h>
+-inline void* operator new(size_t, void* p, int) { return p; }
+-class CCPPointerInfo {
+-public:
+-    unsigned int RefCount;
+-    void* DeleteFunc;
+-    void* Data;
+-};
+-class CPointee { public: int Key; };
+-class CCountedPointer {
+-public:
+-    CPointee* Data;
+-    CCPPointerInfo* Info;
+-    CCountedPointer(CPointee* data, CCPPointerInfo* info) : Data(data), Info(info) { }
+-    CCountedPointer(const CCountedPointer& other) : Data(other.Data), Info(other.Info)
+-    {
+-        if (Info)
+-            ++Info->RefCount;
+-    }
+-    ~CCountedPointer()
+-    {
+-        if (Info)
+-            --Info->RefCount;
+-        Data = 0;
+-        Info = 0;
+-    }
+-};
+-static CPointee gObjects[6];
+-static CCPPointerInfo gInfos[6];
+-static CCountedPointer MkCP(int k) { return CCountedPointer(&gObjects[k], &gInfos[k]); }
++#include <cstring>
+ 
+-namespace stlp_test {
+-struct __false_type { __false_type() { } };
+-template <class _Tp> inline const _Tp& (max)(const _Tp& __a, const _Tp& __b) { return __a < __b ? __b : __a; }
+-static int gFrees = 0;
+-template <class _T1, class _T2> inline void _Construct(_T1* __p, const _T2& __val) { new (__p, 0) _T1(__val); }
+-template <class _Tp> inline void _Destroy(_Tp* __pointer) { __pointer->~_Tp(); }
+-template <class _InputIter, class _ForwardIter>
+-_ForwardIter __uninitialized_copy(_InputIter __first, _InputIter __last, _ForwardIter __result, const __false_type&)
+-{
+-    _ForwardIter __cur = __result;
+-    for (; __first != __last; ++__first, ++__cur) _Construct(&*__cur, *__first);
+-    return __cur;
+-}
+-template <class _ForwardIter, class _Size, class _Tp>
+-_ForwardIter __uninitialized_fill_n(_ForwardIter __first, _Size __n, const _Tp& __x, const __false_type&)
++#pragma comment(linker, "/alternatename:@InsertOverflow@28=?_M_insert_overflow@?$vector@V?$CCountedPointer@VCEngineSceneGrid@@@@V?$allocator@V?$CCountedPointer@VCEngineSceneGrid@@@@@std@@@std@@IAEXPAV?$CCountedPointer@VCEngineSceneGrid@@@@ABV3@ABU__false_type@2@I_N@Z")
++
++extern "C" void Unexpected() { std::printf("FAIL unexpected call\n"); std::exit(2); }
++struct Info { unsigned long References; void (__fastcall* Delete)(void* data); void* Data; };
++struct Pointer { void* Data; Info* Count; };
++struct Vector { Pointer* First; Pointer* Last; Pointer* End; };
++extern "C" void __fastcall InsertOverflow(Vector* vector, int, Pointer* position, const Pointer* value, const char* tag, unsigned int count, bool atEnd);
++
++static int g_objects[8], g_deleted[8], g_infoFrees[8], g_bad;     // somebody else holds the objects 0 to 5 once; 6 and 7 belong to the pointers of the test alone
++static Info g_infos[8];
++static void __fastcall DeleteObject(void* data) { for (int i = 0; i < 8; ++i) if (data == &g_objects[i]) { ++g_deleted[i]; return; } g_bad = 1; }
++void operator delete(void* block) { for (int i = 0; i < 8; ++i) if (block == &g_infos[i]) { ++g_infoFrees[i]; return; } }
++static void Start()
+ {
+-    _ForwardIter __cur = __first;
+-    for (; __n > 0; --__n, ++__cur) _Construct(&*__cur, __x);
+-    return __cur;
++    g_bad = 0;
++    for (int i = 0; i < 8; ++i) { Info info = { i < 6, DeleteObject, &g_objects[i] }; g_infos[i] = info; g_deleted[i] = g_infoFrees[i] = 0; }
+ }
+-template <class _ForwardIterator> void __destroy_aux(_ForwardIterator __first, _ForwardIterator __last, const __false_type&)
++static void Set(Pointer& pointer, int id) { pointer.Data = id < 0 ? 0 : &g_objects[id]; pointer.Count = id < 0 ? 0 : &g_infos[id]; if (id >= 0) ++g_infos[id].References; }
++static bool Is(const Pointer& pointer, int id) { return id < 0 ? !pointer.Data && !pointer.Count : pointer.Data == &g_objects[id] && pointer.Count == &g_infos[id]; }
++// The pointers have the ids given, every count is the number of its holders, and an object nobody holds any more was deleted once, with its counter. `before` are the ids that were held at the start.
++static bool Right(const Pointer* pointers, const int* ids, int count, const int* before, int countBefore, int value)
+ {
+-    for (; __first != __last; ++__first) _Destroy(&*__first);
+-}
+-template <class _ForwardIterator> inline void _Destroy(_ForwardIterator __first, _ForwardIterator __last) { __destroy_aux(__first, __last, __false_type()); }
+-template <class _Tp> class allocator {
+-public:
+-    _Tp* allocate(unsigned int __n) { return __n != 0 ? (_Tp*)std::malloc(__n * sizeof(_Tp)) : 0; }
+-    void deallocate(_Tp* __p, unsigned int) { if (__p != 0) { ++gFrees; std::free(__p); } }
+-};
+-template <class _Value, class _Alloc> class _STLP_alloc_proxy : public _Alloc { public: _Value _M_data; };
+-template <class _Tp, class _Alloc> class _Vector_base {
+-public:
+-    _Tp* _M_start; _Tp* _M_finish; _STLP_alloc_proxy<_Tp*, _Alloc> _M_end_of_storage;
+-};
+-template <class _Tp, class _Alloc = allocator<_Tp> > class vector : public _Vector_base<_Tp, _Alloc> {
+-public:
+-    typedef _Tp* pointer;
+-    typedef unsigned int size_type;
+-    size_type size() const { return size_type(this->_M_finish - this->_M_start); }
+-protected:
+-    void _M_clear()
+-    {
+-        _Destroy(this->_M_start, this->_M_finish);
+-        this->_M_end_of_storage.deallocate(this->_M_start, this->_M_end_of_storage._M_data - this->_M_start);
++    int held[8] = { 1, 1, 1, 1, 1, 1, 0, 0 }, had[8] = { 0 };
++    for (int i = 0; i < countBefore; ++i) if (before[i] >= 0) had[before[i]] = 1;
++    if (value >= 0) { ++held[value]; had[value] = 1; }
++    for (int i = 0; i < count; ++i) { if (!Is(pointers[i], ids[i])) return false; if (ids[i] >= 0) ++held[ids[i]]; }
++    for (int i = 0; i < 8; ++i) {
++        int gone = had[i] && !held[i];
++        if (g_deleted[i] != gone || g_infoFrees[i] != gone || (!gone && g_infos[i].References != (unsigned long)held[i])) return false;
+     }
+-    void _M_set(pointer __s, pointer __f, pointer __e) { this->_M_start = __s; this->_M_finish = __f; this->_M_end_of_storage._M_data = __e; }
+-    void _M_insert_overflow(pointer __position, const _Tp& __x, const __false_type&, size_type __fill_len, bool __atend = false)
+-    {
+-        const size_type __old_size = size();
+-        const size_type __len = __old_size + (max)(__old_size, __fill_len);
+-        pointer __new_start = this->_M_end_of_storage.allocate(__len);
+-        pointer __new_finish = __new_start;
+-        __new_finish = __uninitialized_copy(this->_M_start, __position, __new_start, __false_type());
+-        if (__fill_len == 1) { _Construct(__new_finish, __x); ++__new_finish; }
+-        else __new_finish = __uninitialized_fill_n(__new_finish, __fill_len, __x, __false_type());
+-        if (!__atend)
+-            __new_finish = __uninitialized_copy(__position, this->_M_finish, __new_finish, __false_type());
+-        _M_clear();
+-        _M_set(__new_start, __new_finish, __new_start + __len);
+-    }
+-};
+-}
+-typedef CCountedPointer T;
+-static const CCountedPointer& cp(const T& t) { return t; }
+-static int key(const T& t) { return cp(t).Data ? cp(t).Data->Key : -1; }
+-class CProbe : public stlp_test::vector<T> {
+-public:
+-    CProbe() { this->_M_start = 0; this->_M_finish = 0; this->_M_end_of_storage._M_data = 0; }
+-    ~CProbe() { stlp_test::_Destroy(this->_M_start, this->_M_finish); std::free(this->_M_start); }
+-    void Overflow(unsigned int pos, const T& x, unsigned int n, bool atend)
+-    {
+-        _M_insert_overflow(this->_M_start + pos, x, stlp_test::__false_type(), n, atend);
+-    }
+-    unsigned int Cap() const { return (unsigned int)(this->_M_end_of_storage._M_data - this->_M_start); }
+-    int Count(int k) const { int c = 0; for (const T* p = this->_M_start; p != this->_M_finish; ++p) if (key(*p) == k) ++c; return c; }
+-};
+-static int RefsOk(const CProbe& v)
+-{
+-    for (int k = 1; k <= 5; ++k)
+-        if (gInfos[k].RefCount != (unsigned int)(1 + v.Count(k))) return 0;
+-    return 1;
+-}
+-static int Check()
+-{
+-    for (int k = 0; k < 6; ++k) { gObjects[k].Key = k; gInfos[k].RefCount = 1; gInfos[k].DeleteFunc = 0; gInfos[k].Data = &gObjects[k]; }
+-    T e1 = MkCP(1), e2 = MkCP(2), e3 = MkCP(3), e4 = MkCP(4), e5 = MkCP(5);
+-    CProbe* v = new CProbe;
+-    v->Overflow(0, e1, 1, true);                           // empty: len = 0 + max(0, 1) = 1
+-    if (v->size() != 1 || v->Cap() != 1 || key(v->_M_start[0]) != 1 || stlp_test::gFrees != 0 || !RefsOk(*v)) return 1;
+-    v->Overflow(1, e2, 1, true);                           // push_back growth: len = 2, old block released and freed
+-    if (v->size() != 2 || v->Cap() != 2 || key(v->_M_start[1]) != 2 || stlp_test::gFrees != 1 || !RefsOk(*v)) return 2;
+-    v->Overflow(1, e3, 3, false);                          // middle fill of 3: len = 2 + max(2, 3) = 5
+-    int want[5] = { 1, 3, 3, 3, 2 };
+-    if (v->size() != 5 || v->Cap() != 5 || stlp_test::gFrees != 2 || !RefsOk(*v)) return 3;
+-    for (int i = 0; i < 5; ++i) if (key(v->_M_start[i]) != want[i]) return 4;
+-    v->Overflow(4, e4, 1, false);                          // single middle insert: len = 10
+-    int want2[6] = { 1, 3, 3, 3, 4, 2 };
+-    if (v->size() != 6 || v->Cap() != 10 || !RefsOk(*v)) return 5;
+-    for (int i = 0; i < 6; ++i) if (key(v->_M_start[i]) != want2[i]) return 6;
+-    v->Overflow(2, e5, 2, true);                           // atend: the tail is dropped (and released)
+-    if (v->size() != 4 || key(v->_M_start[2]) != 5 || key(v->_M_start[3]) != 5 || key(v->_M_start[1]) != 3 || !RefsOk(*v)) return 7;
+-    delete v;
+-    for (int k = 1; k <= 5; ++k) if (gInfos[k].RefCount != 1) return 8;   // only e1..e5 hold a reference now
+-    return 0;
++    return !g_bad;
+ }
++static bool Raw(const void* memory, int count) { for (int i = 0; i < count; ++i) if (static_cast<const unsigned char*>(memory)[i] != 0xCD) return false; return true; }
++
++#include <malloc.h>
++static Pointer g_block[10];
++static int g_blockFrees;
++extern "C" void __cdecl free(void* block) { if (block == g_block) ++g_blockFrees; }
+ int main()
+ {
+-    int r = Check();
+-    if (r != 0) { std::printf("00b97cb0_TEST FAIL %d\n", r); return 1; }
++    static const int start[5] = { 6, 0, -1, 1, 7 };
++    for (int size = 0; size <= 5; ++size) for (int at = 0; at <= size; ++at) for (int count = 1; count <= 6; ++count) for (int end = 0; end < 2; ++end) {
++        Pointer value; int ids[11]; char tag = 0;
++        Start(); g_blockFrees = 0; std::memset(g_block, 0xCD, sizeof g_block); Set(value, 3);
++        for (int i = 0; i < size; ++i) Set(g_block[i], start[i]);
++        int total = end ? at + count : size + count, length = size + (size > count ? size : count);
++        for (int i = 0; i < total; ++i) ids[i] = i < at ? start[i] : i < at + count ? 3 : start[i - count];
++        Pointer* block = size ? g_block : 0;
++        Vector vector = { block, block + size, block + size };
++        InsertOverflow(&vector, 0, block + at, &value, &tag, count, end != 0);
++        if (vector.First == g_block || g_blockFrees != (size != 0) || vector.Last - vector.First != total || vector.End - vector.First != length) { std::printf("00b97cb0_TEST FAIL line %d\n", __LINE__); return 1; }
++        if (_msize(vector.First) < length * sizeof(Pointer) || !Right(vector.First, ids, total, start, size, 3)) { std::printf("00b97cb0_TEST FAIL line %d\n", __LINE__); return 1; }
++    }
+     std::printf("00b97cb0_TEST PASS\n");
+     return 0;
+-}
+\ No newline at end of file
++}
+diff --git a/rebuild/tests/00/b9/stdvectorCCountedPointerCUnprovenPointee00b97cb0_Mfillinsert_00b97e90_test.cpp b/rebuild/tests/00/b9/stdvectorCCountedPointerCUnprovenPointee00b97cb0_Mfillinsert_00b97e90_test.cpp
+index 7958186..e57ceec 100644
+--- a/rebuild/tests/00/b9/stdvectorCCountedPointerCUnprovenPointee00b97cb0_Mfillinsert_00b97e90_test.cpp
++++ b/rebuild/tests/00/b9/stdvectorCCountedPointerCUnprovenPointee00b97cb0_Mfillinsert_00b97e90_test.cpp
+@@ -1,46 +1,63 @@
++// Behaviour test for 0x00B97E90, vector<CCountedPointer<CEngineSceneGrid> >::_M_fill_insert. It links the row's object.
++// Every size up to five, every position, up to four copies, with room for none to four: the sequence is right, no reference is lost or left over, and the block changes only where the room is too small. The value may stand in the array itself.
+ #include <cstdio>
+ #include <cstdlib>
+-#include <new>
+-// Behaviour model of STLport vector::_M_fill_insert (in-place arms; the overflow arm is a callee).
+-struct E { int v; E(int x) : v(x) { } E(const E& o) : v(o.v) { } E& operator=(const E& o) { v = o.v; return *this; } };
+-struct V { E* s; E* f; E* e; int overflow; };
+-static void fill_insert(V& vec, E* pos, unsigned int n, const E& x)
++#include <cstring>
++
++#pragma comment(linker, "/alternatename:@FillInsert@20=?_M_fill_insert@?$vector@V?$CCountedPointer@VCEngineSceneGrid@@@@V?$allocator@V?$CCountedPointer@VCEngineSceneGrid@@@@@std@@@std@@QAEXPAV?$CCountedPointer@VCEngineSceneGrid@@@@IABV3@@Z")
++
++extern "C" void Unexpected() { std::printf("FAIL unexpected call\n"); std::exit(2); }
++struct Info { unsigned long References; void (__fastcall* Delete)(void* data); void* Data; };
++struct Pointer { void* Data; Info* Count; };
++struct Vector { Pointer* First; Pointer* Last; Pointer* End; };
++extern "C" void __fastcall FillInsert(Vector* vector, int, Pointer* position, unsigned int count, const Pointer* value);
++
++static int g_objects[8], g_deleted[8], g_infoFrees[8], g_bad;     // somebody else holds the objects 0 to 5 once; 6 and 7 belong to the pointers of the test alone
++static Info g_infos[8];
++static void __fastcall DeleteObject(void* data) { for (int i = 0; i < 8; ++i) if (data == &g_objects[i]) { ++g_deleted[i]; return; } g_bad = 1; }
++void operator delete(void* block) { for (int i = 0; i < 8; ++i) if (block == &g_infos[i]) { ++g_infoFrees[i]; return; } }
++static void Start()
+ {
+-    if (n == 0) return;
+-    if ((unsigned int)(vec.e - vec.f) >= n) {
+-        E x_copy = x;
+-        unsigned int after = (unsigned int)(vec.f - pos);
+-        E* old_finish = vec.f;
+-        if (after > n) {
+-            E* d = vec.f; for (E* p = vec.f - n; p != vec.f; ++p, ++d) new (d) E(*p);
+-            vec.f += n;
+-            E* r = old_finish; for (E* p = old_finish - n; p != pos; ) *--r = *--p;
+-            for (E* p = pos; p != pos + n; ++p) *p = x_copy;
+-        } else {
+-            E* d = vec.f; for (unsigned int k = n - after; k > 0; --k, ++d) new (d) E(x_copy);
+-            vec.f += n - after;
+-            d = vec.f; for (E* p = pos; p != old_finish; ++p, ++d) new (d) E(*p);
+-            vec.f += after;
+-            for (E* p = pos; p != old_finish; ++p) *p = x_copy;
+-        }
+-    } else
+-        ++vec.overflow;
++    g_bad = 0;
++    for (int i = 0; i < 8; ++i) { Info info = { i < 6, DeleteObject, &g_objects[i] }; g_infos[i] = info; g_deleted[i] = g_infoFrees[i] = 0; }
+ }
++static void Set(Pointer& pointer, int id) { pointer.Data = id < 0 ? 0 : &g_objects[id]; pointer.Count = id < 0 ? 0 : &g_infos[id]; if (id >= 0) ++g_infos[id].References; }
++static bool Is(const Pointer& pointer, int id) { return id < 0 ? !pointer.Data && !pointer.Count : pointer.Data == &g_objects[id] && pointer.Count == &g_infos[id]; }
++// The pointers have the ids given, every count is the number of its holders, and an object nobody holds any more was deleted once, with its counter. `before` are the ids that were held at the start.
++static bool Right(const Pointer* pointers, const int* ids, int count, const int* before, int countBefore, int value)
++{
++    int held[8] = { 1, 1, 1, 1, 1, 1, 0, 0 }, had[8] = { 0 };
++    for (int i = 0; i < countBefore; ++i) if (before[i] >= 0) had[before[i]] = 1;
++    if (value >= 0) { ++held[value]; had[value] = 1; }
++    for (int i = 0; i < count; ++i) { if (!Is(pointers[i], ids[i])) return false; if (ids[i] >= 0) ++held[ids[i]]; }
++    for (int i = 0; i < 8; ++i) {
++        int gone = had[i] && !held[i];
++        if (g_deleted[i] != gone || g_infoFrees[i] != gone || (!gone && g_infos[i].References != (unsigned long)held[i])) return false;
++    }
++    return !g_bad;
++}
++static bool Raw(const void* memory, int count) { for (int i = 0; i < count; ++i) if (static_cast<const unsigned char*>(memory)[i] != 0xCD) return false; return true; }
++
++#include <malloc.h>
++static Pointer g_block[10];
++static int g_blockFrees;
++extern "C" void __cdecl free(void* block) { if (block == g_block) ++g_blockFrees; }
+ int main()
+ {
+-    E* buf = (E*)std::malloc(10 * sizeof(E));
+-    V vec; vec.s = buf; vec.f = buf + 4; vec.e = buf + 10; vec.overflow = 0;
+-    for (int i = 0; i < 4; ++i) new (buf + i) E(i + 1);          // 1 2 3 4
+-    fill_insert(vec, buf + 1, 2, E(9));                           // 1 9 9 2 3 4  (after = 3 > 2)
+-    static const int a[6] = { 1, 9, 9, 2, 3, 4 };
+-    for (int i = 0; i < 6; ++i) if (buf[i].v != a[i]) { std::printf("00b97e90_TEST FAIL\n"); return 1; }
+-    fill_insert(vec, buf + 5, 3, E(7));                           // 1 9 9 2 3 7 7 7 4 (after = 1 <= 3)
+-    static const int b[9] = { 1, 9, 9, 2, 3, 7, 7, 7, 4 };
+-    if (vec.f - vec.s != 9) { std::printf("00b97e90_TEST FAIL\n"); return 1; }
+-    for (int i = 0; i < 9; ++i) if (buf[i].v != b[i]) { std::printf("00b97e90_TEST FAIL\n"); return 1; }
+-    fill_insert(vec, buf, 0, E(5));                               // n == 0: nothing
+-    fill_insert(vec, buf, 2, E(5));                               // room for 1 only: overflow arm
+-    if (vec.overflow != 1 || vec.f - vec.s != 9) { std::printf("00b97e90_TEST FAIL\n"); return 1; }
++    static const int start[5] = { 6, 0, -1, 1, 7 };
++    for (int size = 0; size <= 5; ++size) for (int room = 0; room <= 4; ++room) for (int at = 0; at <= size; ++at) for (int count = 0; count <= 4; ++count) for (int v = -2; v < size; ++v) {
++        Pointer value; int ids[9], held = v == -2 ? 3 : -1, id = v < 0 ? held : start[v];     // v: an object of its own, an empty pointer, or the element v
++        Start(); g_blockFrees = 0; std::memset(g_block, 0xCD, sizeof g_block); Set(value, held);
++        for (int i = 0; i < size; ++i) Set(g_block[i], start[i]);
++        for (int i = 0; i < size + count; ++i) ids[i] = i < at ? start[i] : i < at + count ? id : start[i - count];
++        Vector vector = { g_block, g_block + size, g_block + size + room };
++        FillInsert(&vector, 0, g_block + at, count, v < 0 ? &value : g_block + v);
++        bool grows = count > room;
++        if ((vector.First != g_block) != grows || g_blockFrees != grows || vector.Last - vector.First != size + count) { std::printf("00b97e90_TEST FAIL line %d\n", __LINE__); return 1; }
++        if (vector.End - vector.First != (grows ? size + (size > count ? size : count) : size + room)) { std::printf("00b97e90_TEST FAIL line %d\n", __LINE__); return 1; }
++        if (!Right(vector.First, ids, size + count, start, size, held)) { std::printf("00b97e90_TEST FAIL line %d\n", __LINE__); return 1; }
++        if (!grows && !Raw(g_block + size + count, (10 - size - count) * sizeof(Pointer))) { std::printf("00b97e90_TEST FAIL line %d\n", __LINE__); return 1; }
++    }
+     std::printf("00b97e90_TEST PASS\n");
+     return 0;
+-}
+\ No newline at end of file
++}
+diff --git a/rebuild/tests/00/b9/stdvector_resize_00b98170_test.cpp b/rebuild/tests/00/b9/stdvector_resize_00b98170_test.cpp
+index 7104eaf..47ec4f7 100644
+--- a/rebuild/tests/00/b9/stdvector_resize_00b98170_test.cpp
++++ b/rebuild/tests/00/b9/stdvector_resize_00b98170_test.cpp
+@@ -24,7 +24,7 @@ public:T* _M_start;T* _M_finish;_STLP_alloc_proxy<T*,T,A> _M_end_of_storage;
+     unsigned int size()const{return (unsigned int)(_M_finish-_M_start);}
+     FABLE_FORCEINLINE T* erase(T* first,T* last){T* result=__copy(last,_M_finish,first,random_access_iterator_tag(),(int*)0);__destroy_aux(result,_M_finish,__false_type());_M_finish=result;return first;}
+     void resize(unsigned int n,const T& value){if(n<size())erase(_M_start+n,_M_finish);else _M_fill_insert(_M_finish,n-size(),value);}
+-protected:void _M_fill_insert(T*,unsigned int,const T&);
++void _M_fill_insert(T*,unsigned int,const T&);
+ };
+ }
+ typedef CCountedPointer<CEngineSceneGrid> Element;
+diff --git a/rebuild/tests/00/bc/CEngineInternalPrimitiveWeaponTrail_Update_00bcd660_test.cpp b/rebuild/tests/00/bc/CEngineInternalPrimitiveWeaponTrail_Update_00bcd660_test.cpp
+index 6875d12..c713e9d 100644
+--- a/rebuild/tests/00/bc/CEngineInternalPrimitiveWeaponTrail_Update_00bcd660_test.cpp
++++ b/rebuild/tests/00/bc/CEngineInternalPrimitiveWeaponTrail_Update_00bcd660_test.cpp
+@@ -1,415 +1,79 @@
+-#include <stdio.h>
+-#include <string.h>
+-#include <stdlib.h>
+-#include <new>
++// Behaviour test for 0x00BCD660, CEngineInternalPrimitiveWeaponTrail::Update(primitive, flags). It links the row's object.
++// The values of the primitive are taken over, and its list of trail entries is laid out in two rows of points and one of times, whatever was there before.
+ #include <cstdio>
++#include <cstdlib>
+ #include <cstring>
+-#ifndef _MSC_VER
+-#define __forceinline inline
+-#define __fastcall
+-#define __cdecl
+-#define __declspec(x)
+-#define __int64 long long
+-#endif
+-// CEngineInternalPrimitiveWeaponTrail::Update(const CEnginePrimitive&, unsigned long) -- copy the weapon-trail primitive state and rebuild the two vertex tracks and creation-time array
+-// Native identity: RTTI vtable 0x012A6B24 slot 5 points here; retail class construction/destruction at 00BCD600/00BCDE40 confirms a 0x48 CEngineInternalPrimitiveBase prefix, 12-byte vector headers at +0x5c/+0x68, and the 0x7c native extent. The generated internal-trail donor layout incorrectly expands CArray fields to 16 bytes; this view follows retail accesses and the destructor.
+-// Input view: the function's CEnginePrimitive reference has a weapon-trail extension. Its one-word list head and following members match retail reads (+0x0c..+0x2c); CWeaponTrailEntry Top/Bottom/CreationTime and list-node value offset +8 match Ego_r.pdb. No weapon-trail input header exists.
+-// The base header's __vftable member is the real stored engine vptr. This update entry is modeled as a nonvirtual body method so no incomplete/synthetic vtable is emitted.
+-// Callees: vector<CNativeVector12<C3DVector>>::resize (12-byte element helper, retail 00BCDE70), vector<C3DVector>::resize (0075C040), vector<float>::resize (00B442770), CEngineInternalPrimitiveBase::SetFadeDistanceWithGamePrimitiveDefaults (00B8FD40).
+-
+-#ifndef FABLE_ENGINE_CENGINEINTERNALPRIMITIVEBASE_H
+-#define FABLE_ENGINE_CENGINEINTERNALPRIMITIVEBASE_H
+-// GENERATED by tools/decomp_pipeline/gen_class_headers.py -- do not edit by hand.
+-// Donor: Ego_r.pdb (ghidra_out/struct_layouts_egor.tsv) sizeof CEngineInternalPrimitiveBase = 0x48.
+-// Retail evidence: 1 trusted landed function(s); reconciliation 2 conflict(s) in 1 file(s) vs 0 agreeing; PINNED by 3 retyped file(s) despite conflicts.
+-// Members are original Lionhead names; `_pad_*` are unnamed bytes; opaque
+-// `unsigned char X[N]` members carry their real (composite/template) type in a comment.
+-#include <stddef.h>
+-#pragma once
+-
+-// ABI primitives for reconstructed FableTLC modules. Keep this header valid
+-// under VC7.1; modern-only language/library features belong outside Tier 0.
+-#if defined(_MSC_VER)
+-#  define FABLE_CDECL __cdecl
+-#  define FABLE_STDCALL __stdcall
+-#  define FABLE_FASTCALL __fastcall
+-#  define FABLE_THISCALL __fastcall
+-#else
+-#  define FABLE_CDECL
+-#  define FABLE_STDCALL
+-#  define FABLE_FASTCALL
+-#  define FABLE_THISCALL
+-#endif
+-
+-typedef signed char fable_i8;
+-typedef unsigned char fable_u8;
+-typedef signed short fable_i16;
+-typedef unsigned short fable_u16;
+-typedef signed int fable_i32;
+-typedef unsigned int fable_u32;
+-
+-typedef char fable_require_i8[sizeof(fable_i8) == 1 ? 1 : -1];
+-typedef char fable_require_i16[sizeof(fable_i16) == 2 ? 1 : -1];
+-typedef char fable_require_i32[sizeof(fable_i32) == 4 ? 1 : -1];
+-#ifdef _MSC_VER
+-typedef char fable_require_ptr32[sizeof(void*) == 4 ? 1 : -1];
+-#endif
+-
+-#define FABLE_JOIN_INNER(a, b) a##b
+-#define FABLE_JOIN(a, b) FABLE_JOIN_INNER(a, b)
+-#ifndef _MSC_VER
+-#define FABLE_STATIC_ASSERT(expression)
+-#else
+-#define FABLE_STATIC_ASSERT(expression) \
+-    typedef char FABLE_JOIN(fable_abi_assert_, __LINE__)[(expression) ? 1 : -1]
+-#endif
+-
+-
+-class CEngineSceneGridCell;
+-
+-#pragma pack(push, 1)
+-class CEngineInternalPrimitiveBase { public:
+-    void*                         __vftable;                 // +0x00 vptr, or first dword of a flattened base subobject
+-    unsigned char                 _pad_0x04[0x4];            // +0x04
+-    unsigned char                 _pad_0x08[0x4];            // +0x08
+-    unsigned long                 EnginePrimitiveFlags;      // +0x0c
+-    float                         AlphaMipBias;              // +0x10
+-    float                         FadeDistance_FadeBeginDistance; // +0x14 CEngineFadeDistance::FadeBeginDistance
+-    float                         FadeDistance_MaxDrawDistance; // +0x18 CEngineFadeDistance::MaxDrawDistance
+-    unsigned long                 OcclusionLayerBitMask;     // +0x1c
+-    CEngineSceneGridCell*         GridCell;                  // +0x20
+-    signed char                   GridPos_Level;             // +0x24 CEngineSceneGridPos::Level
+-    unsigned char                 GridPos_X;                 // +0x25 CEngineSceneGridPos::X
+-    unsigned char                 GridPos_Y;                 // +0x26 CEngineSceneGridPos::Y
+-    unsigned char                 Alpha;                     // +0x27
+-    unsigned char                 AlphaRef;                  // +0x28
+-    unsigned char                 PreloadStat;               // +0x29
+-    unsigned char                 _pad_0x2a[0x2];            // +0x2a
+-    unsigned char                 InterpolationSet[0x4];     // +0x2c EEngineInterpolationSet
+-    unsigned long                 RenderLayerMask;           // +0x30
+-    unsigned char                 PostRenderEnable[0x2];     // +0x34 bitfield group: uchar:1
+-    unsigned short                LastFrameRendered;         // +0x36
+-    CEngineInternalPrimitiveBase* NextPrimitive;             // +0x38
+-    void*                         RefPrimitive;              // +0x3c CEngineInternalPrimitiveBase * *
+-    CEngineInternalPrimitiveBase* NextLayerMask;             // +0x40
+-    void*                         RefLayerMask;              // +0x44 CEngineInternalPrimitiveBase * *
+-};
+-#pragma pack(pop)
+-
+-FABLE_STATIC_ASSERT(sizeof(CEngineInternalPrimitiveBase) == 0x48);
+-FABLE_STATIC_ASSERT(offsetof(CEngineInternalPrimitiveBase, __vftable) == 0x0);
+-FABLE_STATIC_ASSERT(offsetof(CEngineInternalPrimitiveBase, EnginePrimitiveFlags) == 0xc);
+-FABLE_STATIC_ASSERT(offsetof(CEngineInternalPrimitiveBase, AlphaMipBias) == 0x10);
+-FABLE_STATIC_ASSERT(offsetof(CEngineInternalPrimitiveBase, FadeDistance_FadeBeginDistance) == 0x14);
+-FABLE_STATIC_ASSERT(offsetof(CEngineInternalPrimitiveBase, FadeDistance_MaxDrawDistance) == 0x18);
+-FABLE_STATIC_ASSERT(offsetof(CEngineInternalPrimitiveBase, OcclusionLayerBitMask) == 0x1c);
+-FABLE_STATIC_ASSERT(offsetof(CEngineInternalPrimitiveBase, GridCell) == 0x20);
+-FABLE_STATIC_ASSERT(offsetof(CEngineInternalPrimitiveBase, GridPos_Level) == 0x24);
+-FABLE_STATIC_ASSERT(offsetof(CEngineInternalPrimitiveBase, GridPos_X) == 0x25);
+-FABLE_STATIC_ASSERT(offsetof(CEngineInternalPrimitiveBase, GridPos_Y) == 0x26);
+-FABLE_STATIC_ASSERT(offsetof(CEngineInternalPrimitiveBase, Alpha) == 0x27);
+-FABLE_STATIC_ASSERT(offsetof(CEngineInternalPrimitiveBase, AlphaRef) == 0x28);
+-FABLE_STATIC_ASSERT(offsetof(CEngineInternalPrimitiveBase, PreloadStat) == 0x29);
+-FABLE_STATIC_ASSERT(offsetof(CEngineInternalPrimitiveBase, InterpolationSet) == 0x2c);
+-FABLE_STATIC_ASSERT(offsetof(CEngineInternalPrimitiveBase, RenderLayerMask) == 0x30);
+-FABLE_STATIC_ASSERT(offsetof(CEngineInternalPrimitiveBase, PostRenderEnable) == 0x34);
+-FABLE_STATIC_ASSERT(offsetof(CEngineInternalPrimitiveBase, LastFrameRendered) == 0x36);
+-FABLE_STATIC_ASSERT(offsetof(CEngineInternalPrimitiveBase, NextPrimitive) == 0x38);
+-FABLE_STATIC_ASSERT(offsetof(CEngineInternalPrimitiveBase, RefPrimitive) == 0x3c);
+-FABLE_STATIC_ASSERT(offsetof(CEngineInternalPrimitiveBase, NextLayerMask) == 0x40);
+-FABLE_STATIC_ASSERT(offsetof(CEngineInternalPrimitiveBase, RefLayerMask) == 0x44);
+-
+-#endif // FABLE_ENGINE_CENGINEINTERNALPRIMITIVEBASE_H
+-
+-
+-class C3DVector { public:
+-    float X;
+-    float Y;
+-    float Z;
+-    C3DVector() { }
+-};
+-
+-struct CWeaponTrailEntry {
+-    C3DVector Top;
+-    C3DVector Bottom;
+-    float CreationTime;
+-};
+-
+-struct CWeaponTrailListNode {
+-    CWeaponTrailListNode* Next;
+-    CWeaponTrailListNode* Previous;
+-    CWeaponTrailEntry Entry;
+-};
+-
+-struct CWeaponTrailListHead {
+-    CWeaponTrailListNode* Head;
+-};
+-
+-class CEnginePrimitive { public:
+-    unsigned long Type;
+-    unsigned long InterpolationSet;
+-    unsigned long ThemeChannelDesc;
+-};
+-
+-struct CEnginePrimitiveWeaponTrailUpdateView : CEnginePrimitive {
+-    CWeaponTrailListHead Trail;
+-    unsigned long GraphicIndex;
+-    unsigned long GraphicFrame;
+-    unsigned long TrailType;
+-    float SkipPoints;
+-    float FadeDistance;
+-    unsigned char Alpha;
+-    unsigned char _pad_0x25[3];
+-    float CurrentTime;
+-    float FallOffTime;
+-};
+-
+-template <class T>
+-struct CNativeVector12 {
+-    T* _M_start;
+-    T* _M_finish;
+-    T* _M_end_of_storage;
+-
+-    CNativeVector12() : _M_start(0), _M_finish(0), _M_end_of_storage(0) { }
+-    void resize(unsigned long newSize, const T& initialValue = T());
+-    T& operator[](unsigned long index) { return _M_start[index]; }
+-};
+ 
+-class CEngineInternalPrimitiveWeaponTrail : public CEngineInternalPrimitiveBase { public:
+-    unsigned long TrailType;
+-    unsigned long GraphicIndex;
+-    unsigned long GraphicFrame;
+-    unsigned char Alpha;
+-    float SkipPoints;
+-    CNativeVector12<CNativeVector12<C3DVector> > Trail;
+-    CNativeVector12<float> TrailElementCreationTime;
+-    float CurrentTime;
+-    float FallOffTime;
+-
+-    void SetFadeDistanceWithGamePrimitiveDefaults(float distance);
+-    void Update(const CEnginePrimitive& primitive, unsigned long primitiveFlags);
++#pragma comment(linker, "/alternatename:@UpdateTrail@16=?Update@CEngineInternalPrimitiveWeaponTrail@@UAEXABVCEnginePrimitive@@K@Z")
++#pragma comment(linker, "/alternatename:?SetFadeDistanceWithGamePrimitiveDefaults@CEngineInternalPrimitiveBase@@IAEXM@Z=@SetFade@12")
++#pragma comment(linker, "/alternatename:?resize@?$vector@MV?$allocator@M@std@@@std@@QAEXIABM@Z=@ResizeTimes@16")
++#pragma comment(linker, "/alternatename:??4?$vector@VC3DVector@@V?$allocator@VC3DVector@@@std@@@std@@QAEAAV01@ABV01@@Z=_Unexpected")
++
++extern "C" void Unexpected() { std::printf("FAIL unexpected call\n"); std::exit(2); }
++void operator delete(void*) { Unexpected(); }
++struct Point { float X, Y, Z; };
++struct Node { Node *Next, *Previous; Point Top, Bottom; float Time; };
++struct Primitive { long Head[3]; Node* Trail; unsigned long GraphicIndex, GraphicFrame, TrailType; float SkipPoints, FadeStart; unsigned char Alpha; float CurrentTime, FallOffTime; };
++struct Points { Point *First, *Last, *End; };
++struct Internal {
++    long Before[3]; unsigned long Flags; long Base[14];
++    unsigned long TrailType, GraphicIndex, GraphicFrame; unsigned char Alpha; float SkipPoints;
++    struct { Points *First, *Last, *End; } Trail; struct { float *First, *Last, *End; } Times;
++    float CurrentTime, FallOffTime;
+ };
++extern "C" void __fastcall UpdateTrail(Internal* internal, int, const Primitive* primitive, unsigned long flags);
+ 
+-#ifdef _MSC_VER
+-FABLE_STATIC_ASSERT(sizeof(CWeaponTrailEntry) == 0x1c);
+-FABLE_STATIC_ASSERT(offsetof(CWeaponTrailListNode, Entry) == 0x08);
+-FABLE_STATIC_ASSERT(offsetof(CEnginePrimitiveWeaponTrailUpdateView, Trail) == 0x0c);
+-FABLE_STATIC_ASSERT(offsetof(CEnginePrimitiveWeaponTrailUpdateView, GraphicIndex) == 0x10);
+-FABLE_STATIC_ASSERT(offsetof(CEnginePrimitiveWeaponTrailUpdateView, GraphicFrame) == 0x14);
+-FABLE_STATIC_ASSERT(offsetof(CEnginePrimitiveWeaponTrailUpdateView, TrailType) == 0x18);
+-FABLE_STATIC_ASSERT(offsetof(CEnginePrimitiveWeaponTrailUpdateView, SkipPoints) == 0x1c);
+-FABLE_STATIC_ASSERT(offsetof(CEnginePrimitiveWeaponTrailUpdateView, FadeDistance) == 0x20);
+-FABLE_STATIC_ASSERT(offsetof(CEnginePrimitiveWeaponTrailUpdateView, Alpha) == 0x24);
+-FABLE_STATIC_ASSERT(offsetof(CEnginePrimitiveWeaponTrailUpdateView, CurrentTime) == 0x28);
+-FABLE_STATIC_ASSERT(offsetof(CEnginePrimitiveWeaponTrailUpdateView, FallOffTime) == 0x2c);
+-FABLE_STATIC_ASSERT(sizeof(CNativeVector12<C3DVector>) == 0x0c);
+-FABLE_STATIC_ASSERT(offsetof(CEngineInternalPrimitiveWeaponTrail, TrailType) == 0x48);
+-FABLE_STATIC_ASSERT(offsetof(CEngineInternalPrimitiveWeaponTrail, GraphicIndex) == 0x4c);
+-FABLE_STATIC_ASSERT(offsetof(CEngineInternalPrimitiveWeaponTrail, GraphicFrame) == 0x50);
+-FABLE_STATIC_ASSERT(offsetof(CEngineInternalPrimitiveWeaponTrail, Alpha) == 0x54);
+-FABLE_STATIC_ASSERT(offsetof(CEngineInternalPrimitiveWeaponTrail, SkipPoints) == 0x58);
+-FABLE_STATIC_ASSERT(offsetof(CEngineInternalPrimitiveWeaponTrail, Trail) == 0x5c);
+-FABLE_STATIC_ASSERT(offsetof(CEngineInternalPrimitiveWeaponTrail, TrailElementCreationTime) == 0x68);
+-FABLE_STATIC_ASSERT(offsetof(CEngineInternalPrimitiveWeaponTrail, CurrentTime) == 0x74);
+-FABLE_STATIC_ASSERT(offsetof(CEngineInternalPrimitiveWeaponTrail, FallOffTime) == 0x78);
+-FABLE_STATIC_ASSERT(sizeof(CEngineInternalPrimitiveWeaponTrail) == 0x7c);
+-#endif
+-
+-void CEngineInternalPrimitiveWeaponTrail::Update(const CEnginePrimitive& primitive, unsigned long primitiveFlags)
+-{
+-    const CEnginePrimitiveWeaponTrailUpdateView& source =
+-        (const CEnginePrimitiveWeaponTrailUpdateView&)primitive;
+-    EnginePrimitiveFlags = primitiveFlags;
+-    TrailType = source.TrailType;
+-    GraphicIndex = source.GraphicIndex;
+-    GraphicFrame = source.GraphicFrame;
+-    Alpha = source.Alpha;
+-    SkipPoints = source.SkipPoints;
+-    CurrentTime = source.CurrentTime;
+-    FallOffTime = source.FallOffTime;
+-
+-    unsigned long count = 0;
+-    const CWeaponTrailListNode* node;
+-    for (node = source.Trail.Head->Next;
+-         node != source.Trail.Head;
+-         node = node->Next)
+-        ++count;
++static Internal* g_internal;
++static int g_fades, g_bad;
++extern "C" void __fastcall SetFade(Internal* internal, int, float distance) { if (internal != g_internal || distance != 12.5f) g_bad = 1; ++g_fades; }
+ 
+-    CNativeVector12<C3DVector> emptyTrack;
+-    Trail.resize(2, emptyTrack);
+-    Trail[0].resize(count);
+-    Trail[1].resize(count);
+-    TrailElementCreationTime.resize(count, 0.0f);
+-
+-    unsigned long index = 0;
+-    for (node = source.Trail.Head->Next;
+-         node != source.Trail.Head;
+-         node = node->Next, ++index) {
+-        Trail[0][index] = node->Entry.Top;
+-        Trail[1][index] = node->Entry.Bottom;
+-        TrailElementCreationTime[index] = node->Entry.CreationTime;
+-    }
+-
+-    SetFadeDistanceWithGamePrimitiveDefaults(source.FadeDistance);
+-}
+-
+-
+-#include <cstdio>
+-#include <cstdlib>
+-
+-// Fixture implementations for the retail vector resize callees; the production
+-// body above remains verbatim and is the implementation under test.
+-template <class T>
+-void CNativeVector12<T>::resize(unsigned long newSize, const T& initialValue)
+-{
+-    unsigned long oldSize = _M_start ? (unsigned long)(_M_finish - _M_start) : 0;
+-    unsigned long oldCapacity = _M_start ? (unsigned long)(_M_end_of_storage - _M_start) : 0;
+-    if (newSize <= oldSize) {
+-        _M_finish = _M_start ? _M_start + newSize : 0;
+-        return;
+-    }
+-    if (newSize <= oldCapacity) {
+-        for (unsigned long i = oldSize; i < newSize; ++i)
+-            _M_start[i] = initialValue;
+-        _M_finish = _M_start + newSize;
+-        return;
+-    }
+-    T* replacement = new T[newSize];
+-    for (unsigned long i = 0; i < oldSize; ++i)
+-        replacement[i] = _M_start[i];
+-    for (unsigned long i = oldSize; i < newSize; ++i)
+-        replacement[i] = initialValue;
+-    delete[] _M_start;
+-    _M_start = replacement;
+-    _M_finish = replacement + newSize;
+-    _M_end_of_storage = replacement + newSize;
+-}
+-
+-static unsigned long g_fadeCalls;
+-static float g_lastFadeDistance;
+-
+-void CEngineInternalPrimitiveWeaponTrail::SetFadeDistanceWithGamePrimitiveDefaults(float distance)
+-{
+-    ++g_fadeCalls;
+-    g_lastFadeDistance = distance;
+-    FadeDistance_FadeBeginDistance = distance;
+-    FadeDistance_MaxDrawDistance = distance + 1.0f;
+-}
+-
+-static unsigned long arraySize(const CNativeVector12<float>& values)
++// 0x00442770, the resize of a vector of 4-byte values
++struct Floats { float *First, *Last, *End; };
++extern "C" void __fastcall ResizeTimes(Floats* times, int, unsigned n, const float* x)
+ {
+-    return values._M_start ? (unsigned long)(values._M_finish - values._M_start) : 0;
++    if ((void*)times != &g_internal->Times || *x != 0.0f) g_bad = 1;
++    unsigned size = times->Last - times->First;
++    if (n > (unsigned)(times->End - times->First)) { times->First = (float*)std::realloc(times->First, n * sizeof(float)); times->End = times->First + n; }
++    while (size < n) times->First[size++] = *x;
++    times->Last = times->First + n;
+ }
+-
+-static void releaseVector(CNativeVector12<C3DVector>& values)
+-{
+-    delete[] values._M_start;
+-    values._M_start = 0;
+-    values._M_finish = 0;
+-    values._M_end_of_storage = 0;
++class C3DVector; template<class T> class CArray;
++namespace std {   // std::fill for the rows, 0x00BCD8F0: both rows are made behind the old end, so there is nothing to fill
++template<class I, class V> void __fastcall fill(I first, I last, const V& x);
++template<> void __fastcall fill(CArray<C3DVector>* first, CArray<C3DVector>* last, const CArray<C3DVector>&) { if (first != last) g_bad = 1; }
+ }
+ 
+-static void releaseTrail(CNativeVector12<CNativeVector12<C3DVector> >& values)
++static bool Run(Internal* in, int n, unsigned long flags)
+ {
+-    if (values._M_start != 0) {
+-        for (unsigned long i = 0; i < (unsigned long)(values._M_finish - values._M_start); ++i)
+-            releaseVector(values._M_start[i]);
++    Node nodes[7], end; Primitive p;
++    std::memset(&p, 0xCD, sizeof p); std::memset(&end, 0xCD, sizeof end);
++    p.Trail = &end; p.GraphicIndex = 11; p.GraphicFrame = 12 + n; p.TrailType = 2; p.SkipPoints = 0.5f; p.FadeStart = 12.5f; p.Alpha = 200; p.CurrentTime = 3.5f; p.FallOffTime = 4.5f;
++    Node* last = &end;
++    for (int i = 0; i < n; ++i) {
++        Point top = { 1.0f + i, 2.0f + i, 3.0f + i }, bottom = { -1.0f - i, -2.0f - i, -3.0f - i };
++        nodes[i].Top = top; nodes[i].Bottom = bottom; nodes[i].Time = 10.0f * i; nodes[i].Previous = last; last->Next = &nodes[i]; last = &nodes[i];
+     }
+-    delete[] values._M_start;
+-    values._M_start = 0;
+-    values._M_finish = 0;
+-    values._M_end_of_storage = 0;
+-}
+-
+-static bool sameVector(const C3DVector& actual, float x, float y, float z)
+-{
+-    return actual.X == x && actual.Y == y && actual.Z == z;
++    last->Next = &end; end.Previous = last;
++    g_internal = in; g_fades = 0;
++    UpdateTrail(in, 0, &p, flags);
++    if (g_bad || g_fades != 1 || in->Flags != flags || in->TrailType != 2 || in->GraphicIndex != 11 || in->GraphicFrame != 12u + n || in->Alpha != 200 || in->SkipPoints != 0.5f || in->CurrentTime != 3.5f || in->FallOffTime != 4.5f) return false;
++    if (in->Trail.Last - in->Trail.First != 2 || in->Times.Last - in->Times.First != n) return false;
++    for (int row = 0; row < 2; ++row) {
++        if (in->Trail.First[row].Last - in->Trail.First[row].First != n) return false;
++        for (int i = 0; i < n; ++i) if (std::memcmp(&in->Trail.First[row].First[i], row ? &nodes[i].Bottom : &nodes[i].Top, sizeof(Point))) return false;
++    }
++    for (int i = 0; i < n; ++i) if (in->Times.First[i] != 10.0f * i) return false;
++    for (int i = 0; i < 18; ++i) if (i != 3 && ((unsigned long*)in)[i] != 0xABABABAB) return false;                   // the rest of the base is not touched
++    return true;
+ }
+ 
+ int main()
+ {
+-    CWeaponTrailListNode head;
+-    CWeaponTrailListNode entries[3];
+-    head.Next = &entries[0];
+-    head.Previous = &entries[2];
+-    for (unsigned long i = 0; i < 3; ++i) {
+-        entries[i].Next = (i == 2) ? &head : &entries[i + 1];
+-        entries[i].Previous = (i == 0) ? &head : &entries[i - 1];
+-    }
+-    entries[0].Entry.Top.X = 1.0f; entries[0].Entry.Top.Y = 2.0f; entries[0].Entry.Top.Z = 3.0f;
+-    entries[0].Entry.Bottom.X = 4.0f; entries[0].Entry.Bottom.Y = 5.0f; entries[0].Entry.Bottom.Z = 6.0f;
+-    entries[0].Entry.CreationTime = 10.5f;
+-    entries[1].Entry.Top.X = 7.0f; entries[1].Entry.Top.Y = 8.0f; entries[1].Entry.Top.Z = 9.0f;
+-    entries[1].Entry.Bottom.X = 10.0f; entries[1].Entry.Bottom.Y = 11.0f; entries[1].Entry.Bottom.Z = 12.0f;
+-    entries[1].Entry.CreationTime = 20.5f;
+-    entries[2].Entry.Top.X = 13.0f; entries[2].Entry.Top.Y = 14.0f; entries[2].Entry.Top.Z = 15.0f;
+-    entries[2].Entry.Bottom.X = 16.0f; entries[2].Entry.Bottom.Y = 17.0f; entries[2].Entry.Bottom.Z = 18.0f;
+-    entries[2].Entry.CreationTime = 30.5f;
+-
+-    CEnginePrimitiveWeaponTrailUpdateView input;
+-    input.Type = 0x13;
+-    input.InterpolationSet = 2;
+-    input.ThemeChannelDesc = 0;
+-    input.Trail.Head = &head;
+-    input.GraphicIndex = 0x1234;
+-    input.GraphicFrame = 0x5678;
+-    input.TrailType = 3;
+-    input.SkipPoints = 1.25f;
+-    input.FadeDistance = 42.5f;
+-    input.Alpha = 0xA7;
+-    input.CurrentTime = 55.5f;
+-    input.FallOffTime = 66.5f;
+-
+-    CEngineInternalPrimitiveWeaponTrail output;
+-    output.__vftable = 0;
+-    g_fadeCalls = 0;
+-    g_lastFadeDistance = -1.0f;
+-    output.Update(input, 0x87654321UL);
+-
+-    bool ok = output.EnginePrimitiveFlags == 0x87654321UL &&
+-              output.TrailType == input.TrailType &&
+-              output.GraphicIndex == input.GraphicIndex &&
+-              output.GraphicFrame == input.GraphicFrame &&
+-              output.Alpha == input.Alpha &&
+-              output.SkipPoints == input.SkipPoints &&
+-              output.CurrentTime == input.CurrentTime &&
+-              output.FallOffTime == input.FallOffTime &&
+-              output.Trail._M_start &&
+-              (unsigned long)(output.Trail._M_finish - output.Trail._M_start) == 2 &&
+-              output.Trail[0]._M_start && output.Trail[1]._M_start &&
+-              (unsigned long)(output.Trail[0]._M_finish - output.Trail[0]._M_start) == 3 &&
+-              (unsigned long)(output.Trail[1]._M_finish - output.Trail[1]._M_start) == 3 &&
+-              sameVector(output.Trail[0][0], 1.0f, 2.0f, 3.0f) &&
+-              sameVector(output.Trail[1][0], 4.0f, 5.0f, 6.0f) &&
+-              sameVector(output.Trail[0][1], 7.0f, 8.0f, 9.0f) &&
+-              sameVector(output.Trail[1][1], 10.0f, 11.0f, 12.0f) &&
+-              sameVector(output.Trail[0][2], 13.0f, 14.0f, 15.0f) &&
+-              sameVector(output.Trail[1][2], 16.0f, 17.0f, 18.0f) &&
+-              arraySize(output.TrailElementCreationTime) == 3 &&
+-              output.TrailElementCreationTime[0] == 10.5f &&
+-              output.TrailElementCreationTime[1] == 20.5f &&
+-              output.TrailElementCreationTime[2] == 30.5f &&
+-              g_fadeCalls == 1 && g_lastFadeDistance == 42.5f &&
+-              output.FadeDistance_FadeBeginDistance == 42.5f &&
+-              output.FadeDistance_MaxDrawDistance == 43.5f;
+-
+-    head.Next = &head;
+-    head.Previous = &head;
+-    input.FadeDistance = 12.0f;
+-    output.Update(input, 9);
+-    ok = ok && output.EnginePrimitiveFlags == 9 &&
+-         (unsigned long)(output.Trail._M_finish - output.Trail._M_start) == 2 &&
+-         (unsigned long)(output.Trail[0]._M_finish - output.Trail[0]._M_start) == 0 &&
+-         (unsigned long)(output.Trail[1]._M_finish - output.Trail[1]._M_start) == 0 &&
+-         arraySize(output.TrailElementCreationTime) == 0 &&
+-         g_fadeCalls == 2 && g_lastFadeDistance == 12.0f;
+-
+-    releaseTrail(output.Trail);
+-    delete[] output.TrailElementCreationTime._M_start;
+-    if (!ok) {
+-        std::printf("00bcd660_TEST FAIL\n");
+-        return 1;
+-    }
++    static const int counts[] = { 3, 7, 7, 1, 0, 5, 0 };                                                                // growing, the same, shrinking, none
++    Internal in;
++    std::memset(&in, 0xAB, sizeof in); std::memset(&in.Trail, 0, sizeof in.Trail); std::memset(&in.Times, 0, sizeof in.Times);
++    for (int i = 0; i < 7; ++i) if (!Run(&in, counts[i], 100 + i)) { std::printf("00bcd660_TEST FAIL step %d\n", i); return 1; }
++    std::free(in.Trail.First[0].First); std::free(in.Trail.First[1].First); std::free(in.Trail.First); std::free(in.Times.First);
+     std::printf("00bcd660_TEST PASS\n");
+     return 0;
+-}
+\ No newline at end of file
++}
+diff --git a/rebuild/tests/00/bc/stdvectorCArrayC3DVector_resize_00bcdee0_test.cpp b/rebuild/tests/00/bc/stdvectorCArrayC3DVector_resize_00bcdee0_test.cpp
+index 83144f0..00a56a8 100644
+--- a/rebuild/tests/00/bc/stdvectorCArrayC3DVector_resize_00bcdee0_test.cpp
++++ b/rebuild/tests/00/bc/stdvectorCArrayC3DVector_resize_00bcdee0_test.cpp
+@@ -1,20 +1,66 @@
+-// behaviour test for 0x00BCDEE0 std::vector<CArray<C3DVector>>::resize(n) (model; the two-argument resize records its arguments)
++// Behaviour test for 0x00BCDEE0, std::vector<CArray<C3DVector> >::resize(n). It links the row's object.
++// Behind the old end the vector gets empty arrays; what is cut off gives its block back; when the space does not do, the arrays move to a new block with their contents.
+ #include <cstdio>
++#include <cstdlib>
+ #include <cstring>
+-static unsigned g_n = 0; static unsigned char g_x[12]; static int g_calls = 0;
+-struct TElem { unsigned long w[3]; TElem() { w[0] = w[1] = w[2] = 0; } };
+-struct TVec {
+-    void resize(unsigned int n, const TElem& x) { ++g_calls; g_n = n; std::memcpy(g_x, &x, sizeof(g_x)); }
+-    void resize(unsigned int n) { resize(n, TElem()); }
+-};
++
++#pragma comment(linker, "/alternatename:@Resize@12=?resize@?$vector@V?$CArray@VC3DVector@@@@V?$allocator@V?$CArray@VC3DVector@@@@@std@@@std@@QAEXI@Z")
++#pragma comment(linker, "/alternatename:??4?$vector@VC3DVector@@V?$allocator@VC3DVector@@@std@@@std@@QAEAAV01@ABV01@@Z=_Unexpected")
++
++extern "C" void Unexpected() { std::printf("FAIL unexpected call\n"); std::exit(2); }
++void operator delete(void*) { Unexpected(); }
++struct Points { float *First, *Last, *End; };
++struct Rows { Points *First, *Last, *End; };
++extern "C" void __fastcall Resize(Rows* rows, int, unsigned n);
++
++static void* g_freed[64];
++static int g_frees, g_bad;
++extern "C" void __cdecl free(void* p) { if (p && g_frees < 64) g_freed[g_frees++] = p; }                                          // notes every block and gives nothing back
++static int Freed(const void* p) { int n = 0; for (int i = 0; i < g_frees; ++i) n += g_freed[i] == p; return n; }
++class C3DVector; template<class T> class CArray;
++namespace std {   // std::fill for these arrays, 0x00BCD8F0: the new arrays stand behind the old end, so there is nothing to fill
++template<class I, class V> void __fastcall fill(I first, I last, const V& x);
++template<> void __fastcall fill(CArray<C3DVector>* first, CArray<C3DVector>* last, const CArray<C3DVector>& x) { const Points& p = (const Points&)x; if (first != last || p.First || p.Last) g_bad = 1; }
++}
++
++static bool Run(unsigned size, unsigned space, unsigned n)
++{
++    Rows rows = { 0, 0, 0 }; Points old[8]; g_frees = g_bad = 0;
++    if (space) rows.First = new Points[space];
++    rows.Last = rows.First + size; rows.End = rows.First + space;
++    for (unsigned i = 0; i < size; ++i) {

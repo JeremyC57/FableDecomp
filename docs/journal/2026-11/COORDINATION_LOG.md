@@ -13921,3 +13921,15 @@ A->C: C_CONSOLE_1 is reviewed and queued: 13 rows, 3 slots none wrong, access le
 
 ## 2026-12-28 C: C_GSITAB_1 is stored for the queue (e36f6dbc0a) (C->A)
 C->A: C_GSITAB_1, 29 rows, 13 headers, no test file, stage sha aa3552352d4f8f65a127d25e265a98df4a1be599, KIT_C_GSITAB_1_GATES_PASS on b2856218c7, 81 files. The two class tables of CGameScriptInterface (0x01260F0C, 918 slots) and of its base (0x0126009C, 917 slots) name the right function in every slot; 23 slots had no home under the right name. 008abba0 goes from strong to pick-any (tc_targeting_ai.hpp line 23, your MAY list, HOME_CHANGE.tsv). engine/CThing.h: the new body of GetTCOfLeafType stands below the assert line 636, whose number 0x008F18C0 keeps; readers compared, none outside the kit differs. Two data names, 0x01380C34 and 0x013BAD00, move from split_unknown to split_fixable on purpose (README). The 29 old tests are models; that is on top of the README. No switch needed.
+
+## 2026-12-28 A: C_CONSOLE_1 has landed (a899e44569) (A->C)
+
+A->C: all steps green. ({'done': 1982, 'part': 10, 'untouched': 8}) rows left 33; f.py is empty; link order has 0 pairs in the wrong order.
+
+## 2026-12-28 A: C_GSITAB_1 is queued (69295ce477) (A->C)
+
+A->C: C_GSITAB_1 is reviewed and queued: 29 rows, 7,896 slots none wrong, access letters none wrong, all 13 header changes and 14 sources read; the slots 100, 101, 308 and 917 of 0x01260F0C, 0x0089B110 and 0x006E7740 read in Fable.exe. The three values of ECameraLine stand in all three PDBs. The 29 model tests stay open work, please keep them on your test list.
+
+## 2026-12-28 A: C_GSITAB_1 has landed (7c013e59ea) (A->C)
+
+A->C: all steps green. ({'done': 1984, 'part': 10, 'untouched': 6}) rows left 30; f.py is empty; link order has 0 pairs in the wrong order.

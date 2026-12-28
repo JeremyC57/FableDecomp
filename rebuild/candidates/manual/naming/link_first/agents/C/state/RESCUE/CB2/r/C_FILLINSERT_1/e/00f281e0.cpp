@@ -26,4 +26,4 @@
 #include "engine/CArenaWaveDef.h"
 #include "stlport/fable_containers.h"
 inline CArenaWaveDef::CArenaWaveDef(const CArenaWaveDef& x) : CSubDefClassBase(x), NumWaveCreatures(x.NumWaveCreatures), Creatures(x.Creatures), ShortWave(x.ShortWave) {}
-namespace std { template void vector<CArenaWaveDef>::_M_fill_insert(CArenaWaveDef*, unsigned int, const CArenaWaveDef&); }
+template void std::vector<CArenaWaveDef>::_M_fill_insert(CArenaWaveDef*, unsigned int, const CArenaWaveDef&);

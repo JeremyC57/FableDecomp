@@ -1,42 +1,36 @@
-// Leaf: ?CGameScriptInterface_EntitySetAlwaysBlockAttacksFromThing@@YIXPAX0PAUCEntityWrap@@1E@Z
-typedef unsigned char  u8;
-typedef unsigned long  u32;
-struct BlockSet { void* _node; void* _end; };
-class CThing { public: char _p0[0x24]; u32 flags; char _p1[0x44-0x28]; BlockSet blockSet; char _p2[0x91-0x4C]; u8 guardFlag; };
-struct CEntityWrap;
-typedef CThing* (__fastcall *ResolveFn)(CEntityWrap*);
-// agentNF17: the BlockSet2 stand-ins are the explicit specialisation CVectorMap<ETCInterfaceType, CTCBase*> (the landed 0x0074EE90
-//   idiom) and its std::pair value_type; 0x0040F020 is its LowerBound (NF14 / established spelling).
-class CTCBase;
-enum ETCInterfaceType { };
-namespace std { template <class T1, class T2> struct pair { T1 first; T2 second; }; }
-template <class K, class V> class CKeyPairCompareLess;
-template <class K, class V, class C> class CVectorMap;
-template <> class CVectorMap<ETCInterfaceType, CTCBase*, CKeyPairCompareLess<ETCInterfaceType, CTCBase*> > { public:
-    typedef std::pair<ETCInterfaceType, CTCBase*> value_type;
-    value_type* _M_start;                                   // +0x00 (the STLport vector)
-    value_type* _M_finish;                                  // +0x04
-    value_type* LowerBound(const ETCInterfaceType& key);    // 0x0040F020
-};
-typedef CVectorMap<ETCInterfaceType, CTCBase*, CKeyPairCompareLess<ETCInterfaceType, CTCBase*> > CInterfaceMap;
-struct Mapped { void Add(CThing* thing); void Remove(CThing* thing); };
-// Member modeled as __fastcall free fn: this in ecx (dead), unused edx, then 3 stack args (ret 0xc).
-void __fastcall CGameScriptInterface_EntitySetAlwaysBlockAttacksFromThing(void* self, void* edx, CEntityWrap* entityA, CEntityWrap* entityB, u8 alwaysBlock)
+// CGameScriptInterface::EntitySetAlwaysBlockAttacksFromThing(const CScriptThing&, const CScriptThing&, bool) const -- the entity always blocks the attacks of a thing, or no longer
+// Leaf: ?EntitySetAlwaysBlockAttacksFromThing@CGameScriptInterface@@UBEXABVCScriptThing@@0_N@Z
+// Retail: Fable.exe (TLC, VC7.1) @ 0x0089DFF0, slot 459 of the class table 0x01260F0C (its one reference).
+// Name: Ego_r.pdb, FableWin.pdb and Ego_d.pdb.
+#define FABLE_RETAIL_NSCRIPT
+#define FABLE_RETAIL_BASE_OBJECT
+#define FABLE_RETAIL_CTCBASE
+#define FABLE_RETAIL_CTHING
+#define FABLE_RETAIL_CTHING_GETTC_EXPANDED
+#define FABLE_RETAIL_CTHING_STATEACCESS
+#define FABLE_RETAIL_IS_THING_ALIVE
+#define FABLE_RETAIL_CTCCOMBAT
+#define FABLE_RETAIL_CTCCOMBAT_ADDTHINGTOALWAYSBLOCK_DECL
+#define FABLE_RETAIL_CTCCOMBAT_REMOVETHINGTOALWAYSBLOCK_DECL
+#include "engine/CGameScriptInterface.h"
+#include "engine/CCountedPointer.h"
+#include "engine/CScriptThing.h"
+#include "engine/CThing.h"
+#include "engine/ThingAlive.h"
+#include "engine/ECombatAbilityDataType.h"
+#include "engine/CTCCombat.h"
+
+void CGameScriptInterface::EntitySetAlwaysBlockAttacksFromThing(const CScriptThing& entity, const CScriptThing& attacker, bool always_block) const
 {
-    CThing* a = (*(ResolveFn**)entityA)[0x2c/4](entityA);
-    CThing* b = (*(ResolveFn**)entityB)[0x2c/4](entityB);
-    // Single short-circuit chain shifts liveness so VC7.1 parks the 2nd vtable in edx
-    // (mov edx,[ecx]; mov esi,eax; call [edx+2c]) -- matches retail's 0x000f..0x0013.
-    if (!a || (1 & a->guardFlag) || !b || (b->guardFlag & 1) || !(a->flags & 0x10000)) return;
-    ETCInterfaceType key = (ETCInterfaceType)0x30;
-    CInterfaceMap* bs = (CInterfaceMap*)((char*)a + 0x44);   // add esi,0x44 ; mov ecx,esi
-    CInterfaceMap::value_type* entry = bs->LowerBound(key);  // thiscall member
-    CInterfaceMap::value_type* end   = bs->_M_finish;        // mov esi,[esi+4]
-    CInterfaceMap::value_type* sel;
-    if (entry == end) sel = end;
-    else if (entry->first <= 0x30) sel = entry;
-    else sel = end;
-    Mapped* mapped = (Mapped*)sel->second;                   // mov ecx,[eax+4]
-    if (alwaysBlock) mapped->Add(b); else mapped->Remove(b);   // __fastcall members
+    CThing* p = entity.GetPThing();
+    CThing* p_attacker = attacker.GetPThing();
+    if (IS_THING_ALIVE(p) && IS_THING_ALIVE(p_attacker)) {
+        CTCCombat* combat;
+        if (p->GetTC(&combat)) {
+            if (always_block)
+                combat->AddThingToAlwaysBlock(p_attacker);
+            else
+                combat->RemoveThingToAlwaysBlock(p_attacker);
+        }
+    }
 }
-// Stand-in (owner rule 2026-11-05): CGameScriptInterface_EntitySetAlwaysBlockAttacksFromThing for CGameScriptInterface::EntitySetAlwaysBlockAttacksFromThing; RTTI vtable slot ?EntitySetAlwaysBlockAttacksFromThing@CGameScriptInterface@@UBEXABVCScriptThing@@0_N@Z + PDB name set (egor/fablewin).

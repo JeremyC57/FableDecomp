@@ -1,0 +1,10 @@
+# leaf ?MsgOnLevelLoaded@CGameScriptInterface@@UBE_NAAU?$CList@VCCharString@@@@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	??0CMessageEventFilter_IsOfType@@QAE@J@Z
+NOADDR	NOADDR	-	-	pickany	18	-	n	n	??0CMessageEventFilter_OccuredBetween@@QAE@JJ@Z
+NOADDR	NOADDR	-	-	pickany	18	-	n	n	??0CGameScriptInterface_MsgOnLevelLoaded_Callback@@QAE@PAVCWorld@@AAU?$CList@VCCharString@@@@@Z
+NOADDR	NOADDR	-	-	pickany	22	-	n	n	??9iterator@?$CList@VCCharString@@@@QBE_NABU01@@Z
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	??0iterator@?$CList@VCCharString@@@@QAE@PAUnode@1@@Z
+NOADDR	NOADDR	-	-	pickany	18	-	n	n	??0?$CFilter_Bind2@VCMessageEventFilter_IsOfType@@VCMessageEventFilter_OccuredBetween@@@@QAE@ABVCMessageEventFilter_IsOfType@@ABVCMessageEventFilter_OccuredBetween@@@Z
+NOADDR	NOADDR	-	-	pickany	13	-	n	n	?begin@?$CList@VCCharString@@@@QAE?AUiterator@1@XZ
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	?end@?$CList@VCCharString@@@@QAE?AUiterator@1@XZ
+NOADDR	NOADDR	-	-	pickany	18	-	n	n	??$?VVCMessageEventFilter_IsOfType@@VCMessageEventFilter_OccuredBetween@@@@YA?AV?$CFilter_Bind2@VCMessageEventFilter_IsOfType@@VCMessageEventFilter_OccuredBetween@@@@ABVCMessageEventFilter_IsOfType@@ABVCMessageEventFilter_OccuredBetween@@@Z

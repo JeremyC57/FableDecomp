@@ -1,0 +1,2 @@
+006e7740 no-home debt copy changed: ??0?$CCountedPointer@VCScriptThing@@@@QAE@XZ
+006e7740 no-home debt copy changed: ??1?$CCountedPointer@VCScriptThing@@@@QAE@XZ

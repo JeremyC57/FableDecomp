@@ -21,6 +21,10 @@
 #include "engine/CCountedPointer.h"
 #include "engine/CConsoleCommandBase.h"
 #endif
+#ifdef FABLE_RETAIL_CCONSOLE_HISTORY
+// (opt-in below: the command line history as an STLport list)
+#include "stlport/fable_containers.h"
+#endif
 class CFontBank;
 
 // FableWin complete TPI record 0xBCAD. Retail 009ECD80 gives the STLport
@@ -74,12 +78,37 @@ private:
 #else
     unsigned char RegisteredConsoleInputs[0xC]; // +0x40 TInputsMap
 #endif
+#if defined(FABLE_RETAIL_CCONSOLE_HISTORY) && !defined(FABLE_RETAIL_CCONSOLE_REGISTEREDINPUTS)
+public:
+    void SendMessageToUser(const CCharString& message);                                               // 0x009EB260
+private:
+#endif
+#ifdef FABLE_RETAIL_CCONSOLE_HISTORY
+    // Opt-in (rows 0x009EA4F0, 0x009EA5A0, 0x009EA660, 0x009EA980, 0x009EA9E0, 0x009EAB80, 0x009EAC80, 0x009EAF80, 0x009EB260): the history members as the list
+    // and the list iterators of all three PDBs, same offsets, and the private members of CConsole that work on it. Declarations only.
+    std::list<CConsoleCommandLine> CommandLineHistory;                     // +0x4C
+    std::list<CConsoleCommandLine>::iterator VisibleHistoryStart;          // +0x50
+    std::list<CConsoleCommandLine>::iterator VisibleHistoryFinish;         // +0x54
+    void AddCommandLineToHistory(const CConsoleCommandLine& line);         // 0x009EAF80
+    void ScrollToHistoryBeginning();                                       // 0x009EAC80
+    void SetHistoryMode();                                                 // 0x009EAB80
+    void PrevInHistory();                                                  // 0x009EA980
+    void NextInHistory();                                                  // 0x009EA9E0
+    void ResetHistory();                                                   // 0x009EAA40 (no row yet), expanded in 0x009EAB80
+    void ResetCommandLineBuffers();                                        // 0x009EA5A0
+    void RevertToUserEntry();                                              // 0x009EA660
+#else
     unsigned char CommandLineHistory[4];        // +0x4C STLport list
     void* VisibleHistoryStart;       // +0x50 STLport list iterator
     void* VisibleHistoryFinish;      // +0x54 STLport list iterator
+#endif
     long NumberOfHistoryLinesOnscreen;
     bool HistoryMode;
+#ifdef FABLE_RETAIL_CCONSOLE_HISTORY
+    std::list<CConsoleCommandLine>::iterator HistoryPos;                   // +0x60
+#else
     void* HistoryPos;                // +0x60 STLport list iterator
+#endif
     bool MovingIntoHistory;
     bool GuessMode;
     void* GuessPos;                  // +0x68 STLport tree iterator

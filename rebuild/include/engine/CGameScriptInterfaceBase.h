@@ -20,7 +20,9 @@
 
 class CGameScriptInterfaceBase : public CBaseClassNonCopyable {
 public:
+#ifndef FABLE_RETAIL_CGAMESCRIPTINTERFACE_IMPLICIT_DTORS
     virtual ~CGameScriptInterfaceBase();                                 // slot 0  0x006E7180 (scalar deleting)
+#endif // else (account C, rows 0x006E7740 0x006E7D50 0x006E7150 0x006E7180): the class records of Ego_r.pdb and FableWin.pdb mark it as the compiler's
     virtual void Error(const CCharString&, const CCharString&, const CCharString&, unsigned long) const = 0; //   1 0x0088DE00
     virtual void TraceMessage(const CCharString&) const = 0;                                             //   2 0x006E7D20
     virtual void Validate() const = 0;                                                                   //   3 0x006E72A0
@@ -328,7 +330,12 @@ public:
     virtual void SetBoastAsFailed(long, const CCharString&) const = 0;                                   // 305 0x008915B0
     virtual void SetBoastAsCompleted(long, const CCharString&) const = 0;                                // 306 0x008915E0
     virtual bool IsBoastTaken(long, const CCharString&) const = 0;                                       // 307 0x00891550
+#ifdef FABLE_RETAIL_CGAMESCRIPTINTERFACE_LOGBOOK_CATEGORY
+    // Opt-in (account C, the rows that write the class tables 0x0126009C and 0x01260F0C): the enum of both PDBs; include engine/CHeroLogBook.h first.
+    virtual void AddLogBookEntry(const CWideString&, const CWideString&, const CWideString&, CHeroLogBook::CHeroLogBookEntry::ECategory) const = 0; // 308 0x0088FE00
+#else
     virtual void AddLogBookEntry(const CWideString&, const CWideString&, const CWideString&, long) const = 0; // 308 0x0088FE00
+#endif
     virtual void KickOffQuestStartScreen(const CCharString&, bool, bool) const = 0;                      // 309 0x00896B60
     virtual void KickOffDeathScreen() const = 0;                                                         // 310 0x00896D20
     virtual void KickOffCreditsScreen(CCharString&) const = 0;                                           // 311 0x00896DF0

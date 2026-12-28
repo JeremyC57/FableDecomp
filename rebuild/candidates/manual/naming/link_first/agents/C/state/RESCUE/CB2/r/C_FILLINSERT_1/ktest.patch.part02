@@ -1,0 +1,190 @@
++        Points p = { 0, 0, 0 };
++        if (i != 1) { p.First = new float[6]; p.Last = p.First + 3; p.End = p.First + 6; p.First[0] = (float)i; p.First[1] = i + 0.25f; p.First[2] = i + 0.5f; }   // one array is empty
++        rows.First[i] = old[i] = p;
++    }
++    Points* before = rows.First;
++    Resize(&rows, 0, n);
++    const bool moved = n > space;
++    const unsigned grown = moved ? size + (n - size > size ? n - size : size) : space;
++    if (g_bad || rows.Last != rows.First + n || rows.End != rows.First + grown || (!moved && rows.First != before)) return false;
++    if (before && Freed(before) != (moved ? 1 : 0)) return false;                                                                 // the old block goes once, and only when the arrays moved
++    if (moved && (rows.First == before || Freed(rows.First))) return false;
++    int gone = moved && before ? 1 : 0;
++    for (unsigned i = 0; i < size; ++i) if (old[i].First) {
++        const bool stays = !moved && i < n;                                                                                       // a moved array is copied, and the old one goes
++        if (Freed(old[i].First) != (stays ? 0 : 1) || (stays && rows.First[i].First != old[i].First)) return false;
++        gone += !stays;
++    }
++    if (g_frees != gone) return false;
++    for (unsigned i = 0; i < n; ++i) {
++        const Points& p = rows.First[i];
++        if (i >= size || i == 1) { if (p.First != p.Last || p.First != p.End) return false; continue; }
++        if (Freed(p.First) || p.Last != p.First + 3 || p.First[0] != i || p.First[1] != i + 0.25f || p.First[2] != i + 0.5f) return false;
++        for (unsigned j = 0; j < i; ++j) if (rows.First[j].First == p.First) return false;
++    }
++    return true;
++}
++
+ int main()
+ {
+-    TVec v;
+-    std::memset(g_x, 0xCD, sizeof(g_x));
+-    v.resize(7u);
+-    int ok = g_calls == 1 && g_n == 7;
+-    for (int i = 0; i < 12; ++i) ok = ok && g_x[i] == 0;
+-    if (!ok) { std::printf("00bcdee0_TEST FAIL\n"); return 1; }
++    static const unsigned cases[][3] = { { 0, 0, 0 }, { 0, 0, 1 }, { 0, 0, 2 }, { 0, 4, 2 }, { 2, 4, 4 }, { 2, 2, 3 }, { 3, 3, 8 }, { 4, 6, 4 }, { 4, 6, 1 }, { 4, 4, 0 }, { 3, 5, 2 } };
++    for (int i = 0; i < 11; ++i)
++        if (!Run(cases[i][0], cases[i][1], cases[i][2])) { std::printf("00bcdee0_TEST FAIL case %d\n", i); return 1; }
+     std::printf("00bcdee0_TEST PASS\n");
+     return 0;
+-}
+\ No newline at end of file
++}
+diff --git a/rebuild/tests/00/f2/CRetailVectorelem60_resize_00f28100_test.cpp b/rebuild/tests/00/f2/CRetailVectorelem60_resize_00f28100_test.cpp
+index 89719d1..cd9a95f 100644
+--- a/rebuild/tests/00/f2/CRetailVectorelem60_resize_00f28100_test.cpp
++++ b/rebuild/tests/00/f2/CRetailVectorelem60_resize_00f28100_test.cpp
+@@ -1,11 +1,38 @@
++// Behaviour test for 0x00F28100, std::vector<CArenaWaveDef>::resize(n, x). It links the row's object.
++// A shorter size erases the tail; an equal or a longer one asks for the missing copies of x at the end, by the very address of x that was given.
+ #include <cstdio>
+-static int g_e = 0, g_i = 0; struct E { unsigned char b[60]; };
+-struct V { E* f; E* l; E* e; E* Er(E* a, E*) { ++g_e; l = a; return a; } void In(E*, unsigned long c, const E&) { g_i += (int)c; } long size() const { return l - f; } void R(unsigned long n, const E& v) { if (n < (unsigned long)size()) Er(f + n, l); else In(l, n - size(), v); } };
++#include <cstdlib>
++#include <cstring>
++
++#pragma comment(linker, "/alternatename:@Resize@16=?resize@?$vector@VCArenaWaveDef@@V?$allocator@VCArenaWaveDef@@@std@@@std@@QAEXIABVCArenaWaveDef@@@Z")
++#pragma comment(linker, "/alternatename:?erase@?$vector@VCArenaWaveDef@@V?$allocator@VCArenaWaveDef@@@std@@@std@@QAEPAVCArenaWaveDef@@PAV3@0@Z=@Erase@16")
++#pragma comment(linker, "/alternatename:?_M_fill_insert@?$vector@VCArenaWaveDef@@V?$allocator@VCArenaWaveDef@@@std@@@std@@QAEXPAVCArenaWaveDef@@IABV3@@Z=@FillInsert@20")
++
++extern "C" void Unexpected() { std::printf("FAIL unexpected call\n"); std::exit(2); }
++struct Wave { unsigned char Body[0x3C]; };
++struct Vector { Wave* First; Wave* Last; Wave* End; };
++extern "C" void __fastcall Resize(Vector* vector, int, unsigned int size, const Wave* value);
++
++static Wave g_waves[12], g_value;
++static Vector g_vector;
++static int g_erases, g_inserts;
++static Wave* g_from;
++static Wave* g_to;
++static unsigned int g_count;
++static const Wave* g_given;
++extern "C" Wave* __fastcall Erase(Vector* vector, int, Wave* first, Wave* last) { if (vector == &g_vector) ++g_erases; g_from = first; g_to = last; return first; }
++extern "C" void __fastcall FillInsert(Vector* vector, int, Wave* position, unsigned int count, const Wave* value) { if (vector == &g_vector) ++g_inserts; g_from = position; g_count = count; g_given = value; }
++
+ int main()
+ {
+-    E buf[4]; V v; v.f = buf; v.l = buf + 4; v.e = buf + 4; E x; v.R(2, x); if (g_e != 1 || v.l != buf + 2) { std::printf("00f28100_TEST FAIL\n"); return 1; }
+-    v.R(5, x); if (g_i != 3) { std::printf("00f28100_TEST FAIL\n"); return 1; }
+-
++    for (int size = 0; size <= 10; ++size) for (int wanted = 0; wanted <= 10; ++wanted) {
++        Vector vector = { g_waves + 1, g_waves + 1 + size, g_waves + 12 };
++        g_vector = vector; g_erases = g_inserts = 0; g_from = g_to = 0; g_count = 0; g_given = 0;
++        Resize(&g_vector, 0, wanted, &g_value);
++        bool right = wanted < size ? g_erases == 1 && !g_inserts && g_from == g_waves + 1 + wanted && g_to == g_waves + 1 + size
++                                   : !g_erases && g_inserts == 1 && g_from == g_waves + 1 + size && g_count == (unsigned int)(wanted - size) && g_given == &g_value;
++        if (!right || std::memcmp(&g_vector, &vector, sizeof vector)) { std::printf("00f28100_TEST FAIL line %d\n", __LINE__); return 1; }
++    }
+     std::printf("00f28100_TEST PASS\n");
+     return 0;
+-}
+\ No newline at end of file
++}
+diff --git a/rebuild/include/engine/C3DVector.h b/rebuild/include/engine/C3DVector.h
+index a140aac..61e549d 100644
+--- a/rebuild/include/engine/C3DVector.h
++++ b/rebuild/include/engine/C3DVector.h
+@@ -1057,4 +1057,30 @@ template<> inline void vector<C3DVector>::push_back(const C3DVector& x)
+ #endif
+ #endif
+ 
++#ifdef FABLE_RETAIL_C3DVECTOR_VECTOR_RESIZE_OUTOFLINE
++// Opt-in (row 0x00A91640): vector<C3DVector>::resize(n, x) called out of line, its home is 0x0075C040, while the file's other vectors keep
++// their inline resize. The texts are STLport's (_vector.h) with their inlining written down: erase(first, last) is expanded in resize, and
++// __copy is a call to its own function. With them the copy of resize equals the home. Fidelity: scaffolding, not retail.
++#include "stlport/fable_containers.h"
++namespace std {
++template<> C3DVector* __fastcall __copy(C3DVector* first, C3DVector* last, C3DVector* result, const random_access_iterator_tag&, int*);
++template<> FABLE_FORCEINLINE C3DVector* vector<C3DVector>::erase(C3DVector* first, C3DVector* last)
++{
++    this->_M_finish = __copy(last, this->_M_finish, first, random_access_iterator_tag(), (int*)0);
++    return first;
++}
++#ifdef _MSC_VER
++template<> inline __declspec(noinline) void vector<C3DVector>::resize(size_type n, const C3DVector& x)
++#else
++template<> inline void vector<C3DVector>::resize(size_type n, const C3DVector& x)
++#endif
++{
++    if (n < size())
++        erase(begin() + n, end());
++    else
++        _M_fill_insert(end(), n - size(), x);
++}
++}
++#endif
++
+ #endif
+diff --git a/b/rebuild/include/engine/CEngineInternalPrimitiveWeaponTrail.h b/rebuild/include/engine/CEngineInternalPrimitiveWeaponTrail.h
+new file mode 100644
+index 0000000..1a13541
+--- /dev/null
++++ b/rebuild/include/engine/CEngineInternalPrimitiveWeaponTrail.h
+@@ -0,0 +1,25 @@
++#ifndef FABLE_ENGINE_CENGINEINTERNALPRIMITIVEWEAPONTRAIL_H
++#define FABLE_ENGINE_CENGINEINTERNALPRIMITIVEWEAPONTRAIL_H
++// Ego_r.pdb and FableWin.pdb class record of CEngineInternalPrimitiveWeaponTrail, all members public in both. The offsets are retail's: the two arrays
++// take 12 bytes each there (16 in Ego_r.pdb). Class table 0x012A6B24. The destructor is compiler-generated in both records, so it is not declared
++// (0x00BCDE40, deleting form 0x00BCDE20). FABLE_RETAIL_CENGINEINTERNALPRIMITIVEBASE_ATTACHED and what it needs come from the row.
++#include "engine/CEngineInternalPrimitiveBase.h"
++#include "engine/CArray.h"
++#include "engine/C3DVector.h"
++#include "engine/CEnginePrimitiveWeaponTrail.h"
++class CEngineInternalPrimitiveWeaponTrail : public CEngineInternalPrimitiveBase {
++public:
++    CEngineInternalPrimitiveWeaponTrail();
++    virtual void Update(const CEnginePrimitive& primitive, unsigned long flags);    // 0x00BCD660
++    CEnginePrimitiveWeaponTrail::EWeaponTrailType TrailType;    // +0x48
++    unsigned long GraphicIndex;                                 // +0x4C
++    unsigned long GraphicFrame;                                 // +0x50
++    unsigned char Alpha;                                        // +0x54
++    float SkipPoints;                                           // +0x58
++    CArray<CArray<C3DVector> > Trail;                           // +0x5C
++    CArray<float> TrailElementCreationTime;                     // +0x68
++    float CurrentTime;                                          // +0x74
++    float FallOffTime;                                          // +0x78
++};
++FABLE_STATIC_ASSERT(sizeof(CEngineInternalPrimitiveWeaponTrail) == 0x7C);
++#endif
+diff --git a/rebuild/include/engine/CPSCSplineBase.h b/rebuild/include/engine/CPSCSplineBase.h
+index 2f96c46..54f5f0d 100644
+--- a/rebuild/include/engine/CPSCSplineBase.h
++++ b/rebuild/include/engine/CPSCSplineBase.h
+@@ -15,6 +15,7 @@ public:
+  public:
+   CSplineRandomOffsetData(const CCardinalSpline&);
+   void DatabaseSerialise(CPersistContext&,const CEmitterDatabaseSerialiseInfo&);
++  void ReadBinary(CDataInputStream&);   // 0x00B22100
+ #ifdef FABLE_RETAIL_CPSCSPLINEBASE_INITIALISE_PARTS
+   // Opt-in (account C, 2026-12-26; row 0x00B215A0): names of Ego_r.pdb and FableWin.pdb; Initialise (FableWin.pdb 0x02F5CEF0) is inline in Fable.exe,
+   // OffsetSplinePositions stands at 0x00B206B0. No layout change.
+diff --git a/rebuild/include/stlport/fable_containers.h b/rebuild/include/stlport/fable_containers.h
+index b93cc5c..307fcdf 100644
+--- a/rebuild/include/stlport/fable_containers.h
++++ b/rebuild/include/stlport/fable_containers.h
+@@ -1429,13 +1429,7 @@ public:
+ #else
+     void resize(size_type n) { resize(n,_Tp()); }
+ #endif
+-#if defined(FABLE_RETAIL_PASS22_CPSCLIGHT_DATABASE_SERIALISE) || defined(FABLE_RETAIL_GROUP_REMAP_PASS29) || defined(FABLE_RETAIL_CHUNK_READER_PASS29)
+-protected: // Original Ego_r/FableWin _M_fill_insert access; native0075BB00 is IAEX.
+-#endif
+-    void _M_fill_insert(iterator position,size_type n,const _Tp& x);
+-#ifdef FABLE_RETAIL_PASS22_CPSCLIGHT_DATABASE_SERIALISE
+-public:
+-#endif
++    void _M_fill_insert(iterator position,size_type n,const _Tp& x);   // public in STLport 4.6 stl/_vector.h (line 370)
+ #ifdef FABLE_RETAIL_STLP_VECTOR_RANGE_INSERT
+     // Per-TU opt-in (row 0x00523CF0, for the same-TU CThingManager::SaveEntitiesToScript / SaveEntitiesBinary bodies): STLport 4.6
+     // _vector.h `insert(iterator __pos, _InputIterator __first, _InputIterator __last)` -> _M_insert_dispatch -> _M_range_insert(...,

@@ -1,0 +1,8 @@
+??0?$CFilter_Bind2@VCMessageEventFilter_IsOfType@@VCMessageEventFilter_OccuredBetween@@@@QAE@ABVCMessageEventFilter_IsOfType@@ABVCMessageEventFilter_OccuredBetween@@@Z
+??0?$_List_iterator@VCCharString@@U?$_Nonconst_traits@VCCharString@@@std@@@std@@QAE@PAU_List_node_base@1@@Z
+??0CGameScriptInterface_MsgOnLevelLoaded_Callback@@QAE@ABVCWorld@@AAV?$list@VCCharString@@V?$allocator@VCCharString@@@std@@@std@@@Z
+??0CMessageEventFilter_IsOfType@@QAE@W4EMessageEventType@@@Z
+??0CMessageEventFilter_OccuredBetween@@QAE@JJ@Z
+?GetMessageEventManager@CWorld@@QAEAAVCMessageEventManager@@XZ
+?begin@?$list@VCCharString@@V?$allocator@VCCharString@@@std@@@std@@QAE?AU?$_List_iterator@VCCharString@@U?$_Nonconst_traits@VCCharString@@@std@@@2@XZ
+?end@?$list@VCCharString@@V?$allocator@VCCharString@@@std@@@std@@QAE?AU?$_List_iterator@VCCharString@@U?$_Nonconst_traits@VCCharString@@@std@@@2@XZ

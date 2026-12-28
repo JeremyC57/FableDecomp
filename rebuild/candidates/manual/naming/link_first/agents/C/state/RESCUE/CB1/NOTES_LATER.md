@@ -71,3 +71,4 @@ note: a missing #include makes the wine cl hang (rc 124), it is not a compiler l
 - 27 Dec: tried HASTC form on the 9 rows: 8 EQUAL, 6 lose the copy; 004a3740 DIFF 8908 v 8948 (cb1tmp/lt)
 - C_LEAFTYPE_1: nothing may move above line 636 of engine/CThing.h (__LINE__, 0x008F18C0)
 - 0064dd9a: later kit; try again once 00518dc0 has landed in its new form (its used copy of 00518dc0 differs at HEAD, new form differs in another way); draft v12/lt/dropped
+- models (tests without the row's object): 005fe840 007032f0 00802e00; all 29 of C_GSITAB_1

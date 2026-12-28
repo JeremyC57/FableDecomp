@@ -22,7 +22,7 @@
 #include "engine/CEngineInternalPrimitiveWeaponTrail.h"
 
 namespace std {
-template<> void vector<float>::resize(size_type n, const float& x);   // 0x00442770, the function for unsigned int, which Fable.exe calls here
+template<> void vector<float>::resize(size_type n, const float& x);   // 0x00442770
 template<> void FABLE_FASTCALL fill(CArray<C3DVector>* first, CArray<C3DVector>* last, const CArray<C3DVector>& x);   // 0x00BCD8F0
 }
 

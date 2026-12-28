@@ -1,0 +1,5 @@
+SAME	0x008ABBA0 new self (pickany) v 0x008A0260 (pickany): ?SetScriptTargetOverride@CTCTargetingAI@@QAEXPAVCThingCreatureBase@@@Z [comdat_cmp IDENTICAL]
+SAME	0x008ABBA0 new self (pickany) v 0x008C38B0 (pickany): ?SetScriptTargetOverride@CTCTargetingAI@@QAEXPAVCThingCreatureBase@@@Z [comdat_cmp IDENTICAL]
+SAME	0x008ABBA0 new self (pickany) v 0x008C3B50 (pickany): ?SetScriptTargetOverride@CTCTargetingAI@@QAEXPAVCThingCreatureBase@@@Z [comdat_cmp IDENTICAL]
+SAME	0x008ABBA0 new self (pickany) v 0x009547D0 (pickany): ?SetScriptTargetOverride@CTCTargetingAI@@QAEXPAVCThingCreatureBase@@@Z [comdat_cmp IDENTICAL]
+SAME	0x008ABBA0 new self (pickany) v 0x00974110 (pickany): ?SetScriptTargetOverride@CTCTargetingAI@@QAEXPAVCThingCreatureBase@@@Z [comdat_cmp IDENTICAL]

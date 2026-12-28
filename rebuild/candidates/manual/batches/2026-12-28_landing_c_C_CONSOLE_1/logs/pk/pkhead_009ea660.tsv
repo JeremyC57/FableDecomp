@@ -1,0 +1,4 @@
+# leaf ?RevertToUserEntry@CConsole@@AAEXXZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	26	-	n	n	?Reset@CConsoleCommandLine@@QAEXXZ
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	??4CBaseClass@@QAEAAV0@ABV0@@Z
+NOADDR	NOADDR	-	-	pickany	39	-	n	n	??4CConsoleCommandLine@@QAEAAV0@ABV0@@Z

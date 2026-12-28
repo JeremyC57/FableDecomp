@@ -59,7 +59,9 @@ public:
     // (`mov eax,[edi+28h]` 0x0089B6BD). Body only: no layout change.
     long GetCurrentScriptID() const { return CurrentScriptID; }
 #endif
+#ifndef FABLE_RETAIL_CGAMESCRIPTINTERFACE_IMPLICIT_DTORS
     virtual ~CGameScriptInterface();                                     // slot 0  0x006E7D50 (vector deleting)
+#endif // else (account C, rows 0x006E7740 0x006E7D50): the class records of Ego_r.pdb and FableWin.pdb mark it as the compiler's
 public:
     virtual void Error(const CCharString&, const CCharString&, const CCharString&, unsigned long) const; //   1 0x0088DE00
     virtual void TraceMessage(const CCharString&) const;                                                 //   2 0x006E7D20
@@ -368,7 +370,11 @@ public:
     virtual void SetBoastAsFailed(long, const CCharString&) const;                                       // 305 0x008915B0
     virtual void SetBoastAsCompleted(long, const CCharString&) const;                                    // 306 0x008915E0
     virtual bool IsBoastTaken(long, const CCharString&) const;                                           // 307 0x00891550
+#ifdef FABLE_RETAIL_CGAMESCRIPTINTERFACE_LOGBOOK_CATEGORY
+    virtual void AddLogBookEntry(const CWideString&, const CWideString&, const CWideString&, CHeroLogBook::CHeroLogBookEntry::ECategory) const; // 308 0x0088FE00
+#else
     virtual void AddLogBookEntry(const CWideString&, const CWideString&, const CWideString&, long) const; // 308 0x0088FE00
+#endif
     virtual void KickOffQuestStartScreen(const CCharString&, bool, bool) const;                          // 309 0x00896B60
     virtual void KickOffDeathScreen() const;                                                             // 310 0x00896D20
     virtual void KickOffCreditsScreen(CCharString&) const;                                               // 311 0x00896DF0
@@ -1020,7 +1026,12 @@ public:
     bool                    InMovieSequence;                 // +0x2c
     bool                    AllowScreenFadingIfAlreadyFaded; // +0x2d
     unsigned char           _pad_0x2e[0x2];                  // +0x2e
+#ifdef FABLE_RETAIL_CGAMESCRIPTINTERFACE_HEROSTHING
+    // Opt-in (account C, rows 0x006E7740 0x006E7D50): the member with its type (both PDBs); include engine/CScriptThing.h first. Same 0xc bytes.
+    CScriptThing            HeroSThing;                      // +0x30
+#else
     unsigned char           HeroSThing[0xc];                 // +0x30 CScriptThing
+#endif
 #ifdef FABLE_RETAIL_CGAMESCRIPTINTERFACE_SCRIPTTIMERS_MAP
     // Per-TU opt-in (NF185, row 0x006E76E0 SetTimer): the real STLport map (Ego_r.pdb CGameScriptInterface::ScriptTimers,
     // map<long,long>); the includer includes stlport/fable_map.h first. Same 0xc bytes at +0x3c.

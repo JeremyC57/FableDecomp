@@ -1,0 +1,27 @@
+orphan check: 23 symbols to census (--symbols)
+orphan check: 36805 landed candidate objects
+orphan check: preprocessor cache 32035 hits, 7694 preprocessed, 25 hits repeated in full, 0 differ
+orphan check: symbol cache 36795 hits (2924 of them thin rows read from their unit), 10 compiled ($S/orphan_cache)
+  ??0CGameScriptInterfaceBase@@QAE@XZ: 0 landed objects define or reference it, 0 not cleared
+  ??_GCGameScriptInterface@@UAEPAXI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?AddPersonToConversation@CGameScriptInterface@@UBEXJABVCScriptThing@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?AddScreenTitleMessage@CGameScriptInterface@@UBEXABVCCharString@@M_N@Z: 0 landed objects define or reference it, 0 not cleared
+  ?ClearThingBestEnemyTarget@CGameScriptInterface@@UBEXABVCScriptThing@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CreateEffect@CGameScriptInterface@@UBE?AVCScriptThing@@ABVCCharString@@ABV2@00_N2@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CreateEffect@CGameScriptInterface@@UBE?AVCScriptThing@@ABVCCharString@@ABVC3DVector@@0M_N2@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CreateExperienceOrb@CGameScriptInterface@@UBE?AVCScriptThing@@ABVC3DVector@@J@Z: 0 landed objects define or reference it, 0 not cleared
+  ?EntityGetBossPhase@CGameScriptInterface@@UBEJABVCScriptThing@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?EntityGetSex@CGameScriptInterface@@UBE?AW4ESex@@ABVCScriptThing@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?EntityGiveGold@CGameScriptInterface@@UBEXABVCScriptThing@@J@Z: 0 landed objects define or reference it, 0 not cleared
+  ?EntitySetAlwaysBlockAttacksFromThing@CGameScriptInterface@@UBEXABVCScriptThing@@0_N@Z: 0 landed objects define or reference it, 0 not cleared
+  ?IsEntityWieldingRangedWeapon@CGameScriptInterface@@UBE_NABVCScriptThing@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?IsHeroInTavernGame@CGameScriptInterface@@UBE_NXZ: 0 landed objects define or reference it, 0 not cleared
+  ?IsReportedOrUnreportedCrimeKnown@CGameScriptInterface@@UBE_NABVCScriptThing@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?MsgOnLevelLoaded@CGameScriptInterface@@UBE_NAAV?$list@VCCharString@@V?$allocator@VCCharString@@@std@@@std@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?SetLightColour@CGameScriptInterface@@UBEXABVCScriptThing@@ABVCRGBColour@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?SetPreferredQuickAccessItem@CGameScriptInterface@@UBEXABVCCharString@@JJ@Z: 0 landed objects define or reference it, 0 not cleared
+  ?SetQuestCardObjective@CGameScriptInterface@@UBEXABVCCharString@@000@Z: 0 landed objects define or reference it, 0 not cleared
+  ?SetScriptTargetOverride@CTCTargetingAI@@QAEXPAVCThingCreatureBase@@@Z: 4 landed objects define or reference it, 4 not cleared
+  ?SetTavernTableAvailableForUse@CGameScriptInterface@@UBEXABVCScriptThing@@_N@Z: 0 landed objects define or reference it, 0 not cleared
+  ?StartMovieSequence@CGameScriptInterface@@UAEXABVCCharString@@AAVCScriptGameResourceObjectMovieBase@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?UpdateMiniGameInfoBar@CGameScriptInterface@@UBEXM@Z: 0 landed objects define or reference it, 0 not cleared

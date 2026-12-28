@@ -1,22 +1,41 @@
-#include "engine/CGameScriptInterface.h"  // retyped onto the PDB layout; byte parity re-verified
-struct CharString896e60 { void* data; };
+// CGameScriptInterface::SetPreferredQuickAccessItem(const CCharString&, long, long) const -- give the hero's inventory a preferred item, or take it away with a slot below 0
+// Leaf: ?SetPreferredQuickAccessItem@CGameScriptInterface@@UBEXABVCCharString@@JJ@Z
+// Retail: Fable.exe (TLC, VC7.1) @ 0x00896E60, slot 312 of the class table 0x01260F0C (its one reference).
+// Name: Ego_r.pdb, FableWin.pdb and Ego_d.pdb.
+#define FABLE_RETAIL_NSCRIPT
+#define FABLE_RETAIL_PLAYER
+#define FABLE_RETAIL_BASE_OBJECT
+#define FABLE_RETAIL_CTCBASE
+#define FABLE_RETAIL_CTHING
+#define FABLE_RETAIL_CTHING_STATEACCESS
+#define FABLE_RETAIL_CTHING_GETTC_EXPANDED
+#define FABLE_RETAIL_IS_THING_ALIVE
+#define FABLE_RETAIL_CTHINGPHYSICAL
+#define FABLE_RETAIL_CTHINGGAMEOBJECT
+#define FABLE_RETAIL_CTHINGCREATUREBASE
+#define FABLE_RETAIL_CTHINGPLAYERCREATURE
+#define FABLE_RETAIL_CTCINVENTORYBASE
+#define FABLE_RETAIL_CTCINVENTORY_ORIGINAL_COMPLETE_CLASS_PASS22
+#include "engine/CGameScriptInterface.h"
+#include "fable_string.h"
+#include "stlport/fable_containers.h"
+#include "engine/CPlayerManager.h"
+#include "engine/CPlayer.h"
+#include "engine/CThing.h"
+#include "engine/ThingAlive.h"
+#include "engine/CThingPlayerCreature.h"
+#include "engine/CTCInventory.h"
 
-// agentNF17: the Entry/Map stand-ins are the explicit specialisation CVectorMap<ETCInterfaceType, CTCBase*> (the landed 0x0074EE90
-//   idiom) and its std::pair value_type; 0x0040F020 is its LowerBound (NF14 / established spelling).
-class CTCBase;
-enum ETCInterfaceType { };
-namespace std { template <class T1, class T2> struct pair { T1 first; T2 second; }; }
-template <class K, class V> class CKeyPairCompareLess;
-template <class K, class V, class C> class CVectorMap;
-template <> class CVectorMap<ETCInterfaceType, CTCBase*, CKeyPairCompareLess<ETCInterfaceType, CTCBase*> > { public:
-    typedef std::pair<ETCInterfaceType, CTCBase*> value_type;
-    value_type* _M_start;                                   // +0x00 (the STLport vector)
-    value_type* _M_finish;                                  // +0x04
-    value_type* LowerBound(const ETCInterfaceType& key);    // 0x0040F020
-};
-typedef CVectorMap<ETCInterfaceType, CTCBase*, CKeyPairCompareLess<ETCInterfaceType, CTCBase*> > CInterfaceMap;
-struct Inventory896e60 { void AddContextSensitivePreferredItem(const CharString896e60& name,long context,int slot); void RemoveContextSensitivePreferredItem(const CharString896e60& name); }; class CThingPlayerCreature; class CPlayer { public: CThingPlayerCreature* GetPControlledCreature() const; }; class CPlayerManager { public: CPlayer& GetMainPlayer();   /* 0x00449970 */ }; struct Target896e60;
-struct Target896e60 { unsigned char unused00[0x20]; unsigned long flags20; unsigned char unused24[0x20]; CInterfaceMap interfaces44; unsigned char unused4c[0x45]; unsigned char flags91; }; class CThingPlayerCreature : public Target896e60 { }; struct CGameScriptInterface_Methods : CGameScriptInterface {
-    void SetPreferredQuickAccessItem(const CharString896e60& itemName,long context,int slot) const;
-};
-void CGameScriptInterface_Methods::SetPreferredQuickAccessItem(const CharString896e60& itemName,long context,int slot) const{CPlayer* middle=(&PlayerManager->GetMainPlayer());Target896e60* target=middle->GetPControlledCreature();if(target==0||(target->flags91&1)!=0||(target->flags20&0x20000)==0)return;CInterfaceMap* map=&(target->interfaces44);ETCInterfaceType key=(ETCInterfaceType)0x11;CInterfaceMap::value_type* entry=map->LowerBound(key);if(entry==map->_M_finish||0x11<entry->first)entry=map->_M_finish;Inventory896e60* inventory=(Inventory896e60*)entry->second;if(inventory==0)return;if(slot>-1){inventory->AddContextSensitivePreferredItem(itemName,context,slot);return;}inventory->RemoveContextSensitivePreferredItem(itemName);}
+void CGameScriptInterface::SetPreferredQuickAccessItem(const CCharString& item_name, long context, long priority) const
+{
+    CThingPlayerCreature* hero = PlayerManager->GetMainPlayer().GetPControlledCreature();
+    if (IS_THING_ALIVE(hero)) {
+        CTCInventory* inventory;
+        if (hero->GetTC(&inventory) && inventory) {
+            if (priority > -1)
+                inventory->AddContextSensitivePreferredItem(item_name, context, priority);
+            else
+                inventory->RemoveContextSensitivePreferredItem(item_name);
+        }
+    }
+}

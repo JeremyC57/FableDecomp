@@ -1,21 +1,27 @@
-// Naming wave 18: the global stand-in g_holder (0x013B8790) is the private static CCountedPointer<CPlayerGui>
-// Plan phase 5 (2026-11-05), CCountedPointer wave: the local CCountedPointer / count-block stand-ins replaced by the shared engine/CCountedPointer.h (Ego_r.pdb: CCountedPointer<T> Data +0x0 / Info +0x4; CCPPointerInfo RefCount +0x0 / DeleteFunc +0x4 / Data +0x8).
-//   CTBaseSingletonNoDefaultAlloc<CPlayerGui>::PClass, read through the inline static accessor Get() (name-only: the bytes are unchanged).
-struct Inner {
-    void method(int a, int b, int c);
-};
-#include "engine/CCountedPointer.h"
-template <class T> class CTBaseSingletonNoDefaultAlloc {              // the CRTP singleton base of CPlayerGui
-    static CCountedPointer<T> PClass;                                // 0x013B8790 ?PClass@?$CTBaseSingletonNoDefaultAlloc@VCPlayerGui@@@@0V?$CCountedPointer@VCPlayerGui@@@@A (private static)
-public:
-    static T& __fastcall Get() { return *PClass; }                   // Ego_r / FableWin ?Get@?$CTBaseSingletonNoDefaultAlloc@VCPlayerGui@@@@SIAAVCPlayerGui@@XZ (inline)
-};
-class CPlayerGui { public:
-    unsigned char pad[0x1c8];
-    Inner* p1c8;
-};
+// CGameScriptInterface::UpdateMiniGameInfoBar(float) const -- set the bar of the mini-game box
+// Leaf: ?UpdateMiniGameInfoBar@CGameScriptInterface@@UBEXM@Z
+// Retail: Fable.exe (TLC, VC7.1) @ 0x00891C80, slot 343 of the class table 0x01260F0C (its one reference).
+// Name: Ego_r.pdb, FableWin.pdb and Ego_d.pdb.
+#define FABLE_RETAIL_NSCRIPT
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_CCLASS
+#define FABLE_RETAIL_DEF_CLASS_BASE
+#define FABLE_RETAIL_CINTELLIGENTPOINTER
+#define FABLE_RETAIL_SCOPED_PTR
+#define FABLE_RETAIL_NHEROINFORMATIONSCREENS_CMANAGER
+#define FABLE_RETAIL_CENGINEPERSISTENTPRIMITIVEBASE
+#define FABLE_RETAIL_CIVCOUNTEDPOINTER
+#define FABLE_RETAIL_CENGINEPRIMITIVEHANDLE
+#define FABLE_RETAIL_CPLAYERGUI
+#define FABLE_RETAIL_CPLAYERGUI_MEMBERS
+#define FABLE_RETAIL_CPLAYERGUI_GETQUESTINFO
+#define FABLE_RETAIL_CDRAWQUESTINFO_ORACLESYMBOLS
+#define FABLE_RETAIL_CDRAWQUESTINFO_UPDATEMINIGAME
+#include "engine/CGameScriptInterface.h"
+#include "engine/CPlayerGui.h"
+#include "engine/NPlayerGui_CDrawQuestInfo.h"
 
-void __stdcall CGameScriptInterface_UpdateMiniGameInfoBar(int param)
+void CGameScriptInterface::UpdateMiniGameInfoBar(float percentage) const
 {
-    CTBaseSingletonNoDefaultAlloc<CPlayerGui>::Get().p1c8->method(param, 0, 0);
+    CPlayerGui::Get().GetQuestInfo().UpdateMiniGame(percentage, 0, 0);
 }

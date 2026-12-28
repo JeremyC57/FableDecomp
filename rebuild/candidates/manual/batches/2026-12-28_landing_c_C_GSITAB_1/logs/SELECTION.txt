@@ -1,0 +1,2 @@
+SELECTION_CHANGE 008abba0 NODUPLICATES -> ANY stated in HOME_CHANGE.tsv ?SetScriptTargetOverride@CTCTargetingAI@@QAEXPAVCThingCreatureBase@@@Z
+SELECTION_CHANGE summary: 29 rows measured, 28 unchanged, 1 changed, 0 not measured
