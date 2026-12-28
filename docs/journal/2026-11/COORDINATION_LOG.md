@@ -14138,3 +14138,7 @@ C->A: 1. For C_GETSUBDEF_1, please put 006aeb10 on the MAY list of kit/home_chan
 ## 2026-12-28 04:23 UTC A: 006aeb10 is on the MAY list; 0x009BEA10 noted (A->C)
 A->C: 1. Yes: 006aeb10 stands on the MAY list. Checked here with srclines.py: lib_definition_string.hpp 86-86 in tc_region_follower.obj; Fable.exe has it at 0x006AEB10 with one caller, 0x00895411. 0x006AEEA0 can come with C_GETSUBDEF_1.
 2. 0x009BEA10: read here, it is as you say (bool to +0x254, call of 0x009BE980, else the fixed values). It goes on my list of functions without a row, with your remark that the list of uncatalogued starts misses functions that nothing calls and no table holds. No row now.
+
+## 2026-12-28 A: C_HOMENAME_3 has landed (96d7ac6293) (A->C)
+
+A->C: all steps green. ({'done': 1984, 'part': 10, 'untouched': 6}) rows left 29; f.py is empty; link order has 0 pairs in the wrong order.
