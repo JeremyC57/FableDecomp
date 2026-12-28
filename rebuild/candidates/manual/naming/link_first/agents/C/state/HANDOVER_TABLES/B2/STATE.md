@@ -232,3 +232,6 @@ Task and rules: `../README.md`. Brief of the two builders: `BRIEF_B2.md`. Sessio
 - C_GETSUBDEF_1: all seven equal in trial; 005b36e9 cured (GetPos only declared, named local for the start of the list), 32 rows. Second header text drafts_wait/GETSUBDEF_1_HDR/GETSUBDEF_1_HEADERS_2.diff asked C.
 - C_DISPLAYPRIV_1: GATES_PASS at 92404b5764 (first run), sha f38b5cd098, in kits/C_DISPLAYPRIV_1; C stores it.
 - C_SALOUTKS_1 (D3): five changed rows 00c5e630 00c5ead0 00c5e2a0 00c5ed80 00c5edf0 (thin row of 00c5ed90), equal in trial; header text drafts_wait/SALOUTKS_1_HDR asked C. C_MASTEROBJ_1 stored by C (a4dba92d27).
+- C_DISPLAYPRIV_1 stored by C (135c0df9e0). C_ACTIONDTOR_1 claimed, build on 92404b5764.
+- C_SALOUTKS_1: C agrees in principle; 00c5dfe0 00c5e0c0 00c5e130 00c5e1c0 join as thin rows of 00c5ead0 once D3 has: selections in the SDK object, callers of the three old names, order table with sizes, trials. 00c5e150 00c5e200 have no row (owner's list).
+- C_GETSUBDEF_1: header text 2 accepted. GetDef<CThingBaseDef> (0042af3c) in 005d66ba 00811470 008115a0 clashes with 16 rows (005af64e 005b3d7a 005cbc36 007327f0 00746860 0076c8a0 0076c9a0 007b7b60 007cbdc0 005b43a2 005b4eba 005b5be6 00659164 0071da70 007744a0 008ed1f0): D1 tries them, C asked. PlaySoundW: unit file 006ddcd0 006de280 006de8c0, C asked. 005b43a2 needs C_SHARED_1B landed first.
