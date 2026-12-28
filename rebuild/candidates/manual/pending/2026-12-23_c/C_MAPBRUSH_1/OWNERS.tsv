@@ -1,0 +1,12 @@
+address	leaf
+004fe510	?ApplyScriptedMapBrush@CWorldMap@@QAEXABVCCharString@@_N@Z
+0081e960	?GetScriptedMapBrush@CMap@@QAEAAVCScriptedMapBrush@@ABVCCharString@@@Z
+0081e9c0	?PeekScriptedMapBrush@CMap@@QBEABVCScriptedMapBrush@@J@Z
+0081e9f0	?PeekScriptedMapBrush@CMap@@QBEABVCScriptedMapBrush@@ABVCCharString@@@Z
+0081ef30	?SetEngineThemeAtIncludingExtraCells@CMap@@IAEXJJKK@Z
+008203a0	?ApplyScriptedMapBrushUpdate@CMap@@IAEXMABVCScriptedMapBrush@@@Z
+00820ab0	?UpdateScriptedMapBrushes@CMap@@IAEXXZ
+00820b80	?ApplyScriptedMapBrush@CMap@@QAEXABVCCharString@@_N@Z
+00820c90	?ApplyAllScriptedMapBrushes@CMap@@QAEXXZ
+00825440	?SetSizeZAt@CHeightMap@@AAEXABVC2DCoordI@@M@Z
+0088f480	?ApplyScriptBrush@CGameScriptInterface@@UBEXABVCCharString@@@Z

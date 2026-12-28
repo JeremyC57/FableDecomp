@@ -1,0 +1,10 @@
+address	from	to
+004fe510	split_unknown	agree_pdb
+0081e960	split_unknown	agree_pdb
+008203a0	agree_unverified	agree_pdb
+00820b80	split_fixable	agree_pdb
+00820c90	standin	agree_pdb
+00824790	split_unknown	agree_std
+0082e250	split_fixable	agree_pdb
+0081e9c0	agree_pdb	agree_descriptive
+0081e9f0	standin	agree_descriptive
