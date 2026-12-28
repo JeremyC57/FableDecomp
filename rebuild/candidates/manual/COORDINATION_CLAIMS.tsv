@@ -6288,3 +6288,4 @@ date	account	item	kind	status	note
 2026-12-28	C	009be980,009bf160,009bf220,009c0e50,engine/CDisplayManager.h	naming	done	C_DISPLAYPRIV_1 landed (154550e3d9)
 2026-12-28	C	00819440,00b95fa0,00b967c0	naming	claimed	C_HOMENAME_4 (later): STLport copy and fill helpers under their real template names
 2026-12-28	C	00c5e050	naming	claimed	C_SALOUTKS_1: CSalKsPin::SetProperty under its library name, called by 00c5ead0
+2026-12-28	C	004fe510,00820c90,0088f480	naming	claimed	C_MAPBRUSH_1: CWorldMap::ApplyScriptedMapBrush, CMap::ApplyAllScriptedMapBrushes and their caller
