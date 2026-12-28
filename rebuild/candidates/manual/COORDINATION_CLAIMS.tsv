@@ -6326,3 +6326,4 @@ date	account	item	kind	status	note
 2026-12-28	C	005cd33f,005f4a86,008648a0	naming	claimed	C_GETSUBDEF_1: taken from ED4 / given by A 2026-12-27 21:07 (ED1 to ED4 have ended)
 2026-12-28	C	01223da0,0122a550	naming	claimed	C_ONEFILE_2: initializer and atexit destructor of CWideString::NullString in the text of lib_wide_string.cpp
 2026-12-28	C	00760020,00760190	naming	claimed	C_CPPFORM_1: thin rows of the one text of tc_geometric_shapes.cpp (ends two strong pairs with 0x007634E0)
+2026-12-28	C	00920f90,00920ff0	naming	claimed	C_QUADRICS_2: vector<C3DVector>::_M_allocate_and_copy and reserve on the shared header
