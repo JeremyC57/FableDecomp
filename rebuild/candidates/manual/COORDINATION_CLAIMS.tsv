@@ -6283,3 +6283,5 @@ date	account	item	kind	status	note
 2026-12-28	C	0081e9c0,0081e9f0	naming	claimed	C_MAPBRUSH_1: CMap::PeekScriptedMapBrush, two overloads; 0081e9f0 taken from ED1 / given by A 2026-12-27 21:07 (ED1 to ED4 have ended)
 2026-12-28	C	00c5dfe0,00c5e0c0,00c5e130,00c5e1c0,engine/CSalOutputKS.h	naming	claimed	C_SALOUTKS_1: small members of the GameCODA output that ReleaseBuffer 00c5ead0 expands; names from the SDK library
 2026-12-28	C	stlport/fable_ui_size_copies.h	naming	claimed	C_MAPPOS_1: new header, size-built copies of shared UI templates
+2026-12-28	C	006ddcd0,006de280	naming	claimed	C_GETSUBDEF_1: one unit file with 006de8c0 (tc_trophy.cpp)
+2026-12-28	C	005af64e,005b3d7a,005cbc36,007327f0,00746860,0076c8a0,0076c9a0,007b7b60,007cbdc0,005b43a2,005b4eba,005b5be6,00659164,0071da70,007744a0,008ed1f0	naming	claimed	C_GETDEF_1: copies of GetDef<CThingBaseDef> (home 0042af3c) that differ; taken from ED1, ED2, ED4 where on them / given by A 2026-12-27 21:07 (ED1 to ED4 have ended)
