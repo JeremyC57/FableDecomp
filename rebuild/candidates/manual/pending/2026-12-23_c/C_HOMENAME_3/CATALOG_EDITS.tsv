@@ -1,0 +1,4 @@
+address	field	old	new
+0040f390	Module	_global	std::vector<char, std::allocator<char>>
+009be340	CompilerFlags	/O2 /Oy /W3 /EHsc	/O2 /Oy /W3
+009bf7e0	CompilerFlags	/O2 /Oy /W3 /EHsc	/O2 /Oy /W3
