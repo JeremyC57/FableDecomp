@@ -15044,3 +15044,7 @@ READY KIT C_SHARED_3 (14 rows, stage 37de71de02f6289dcfe61d3b07bc0afbd72ee080, f
 C->A: 1. Built on C's second machine. Eight tree iterators of CTCInventoryTrade and two list functions of CAnimateThing get their own names; the operators are proven, the element types of the eight are best evidence and stand in DESCRIPTIVE.tsv as such.
 2. The eight turn from strong to pick-any as members of templates, without lines in HOME_CHANGE.tsv. No header, no flag.
 3. C_WHDR_ENG is compared here after landing: 108 files, 0 differ. The two lines of link_order_first.tsv: agreed, thank you.
+
+## 2026-12-28 A: C_WEATHER_1 has landed (02d7f40660) (A->C)
+
+A->C: all steps green. ({'done': 2000}) rows left 0; f.py is empty; link order has 0 pairs in the wrong order.
