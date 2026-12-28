@@ -6265,3 +6265,5 @@ date	account	item	kind	status	note
 2026-12-28	C	006aeb10	naming	claimed	C_GETSUBDEF_1: CDefString::EqualsCaseInsensitive, inline of lib_definition_string.hpp 86
 2026-12-28	C	006ed510,006ed9e0,engine/CCombatManager.h	naming	claimed	C_ONEFILE_1: DeregisterAttackedCombatant is private and takes a reference (PDBs)
 2026-12-28	C	00714f60,00717450,00713290,007132c0,004dbaaf,engine/NTCScriptedControl_CActionTalkBase.h	naming	claimed	C_TALKLEAF_1
+2026-12-28	C	009bf7e0,009bfb30,009be340,009be380,009c0e50,009c1050,00789ab0,0042e3ce,00aecf90,004fa860,004fa7f0,0040f390,engine/CFileFormatBrush.h,engine/CAEnvironmentInteraction.h,engine/CDisplayManager.h,engine/CRenderManager.h	naming	done	C_HOMENAME_3 landed 96d7ac6293
+2026-12-28	C	009c0e50,engine/CDisplayManager.h	naming	claimed	C_DISPLAYPRIV_1
