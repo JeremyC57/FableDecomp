@@ -319,3 +319,4 @@ Task and rules: `../README.md`. Brief of the two builders: `BRIEF_B2.md`. Sessio
 - C_KRAKENBEAM_1: GATES_PASS at 8fbb71bd77 (first run), sha 0c1d7d9c51, in kits/; C stores it.
 - C_SALOUTKS_2: GATES_PASS at eb03727d78 (first run), sha ef0ce7594a, in kits/; C stores it.
 - LANDED: C_THINGCONSCIOUS_1 (d32eec5c2b), stage files compared. 1,995 of 2,000 tables; three functions left, all in CB2's C_PREDICATE_1. All table rows of this machine are in.
+- LANDED and compared equal: C_KRAKENBEAM_1 (4500dc7382), C_SALOUTKS_2 (6b46c049cb).
