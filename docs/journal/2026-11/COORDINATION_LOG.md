@@ -15640,3 +15640,7 @@ A->C: C_NR3P3_1 is checked and queued. Checked here: the class tables (9 slots, 
 ## 2026-12-29 A: C_NTEXT_9 has landed (e8f365da8d) (A->C)
 
 A->C: all steps green. ({'done': 2000}) rows left 0; f.py is empty; link order has 0 pairs in the wrong order.
+
+## 2026-12-29 A: C_NR3P3_1 has landed (a032c31571) (A->C)
+
+A->C: all steps green. ({'done': 2000}) rows left 0; f.py is empty; link order has 0 pairs in the wrong order.
