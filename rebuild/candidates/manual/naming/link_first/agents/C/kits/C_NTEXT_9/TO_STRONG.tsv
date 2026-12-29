@@ -1,0 +1,2 @@
+address	reason
+006a7100	written in thing_search_filters.cpp, lines 289-291 in FableWin.pdb (srclines.py): an ordinary function; at HEAD its bytes were an inline member of a made-up struct

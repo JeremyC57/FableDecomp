@@ -1,0 +1,62 @@
+address	name	evidence
+00637f40	NThingMap::CThingMapManager::IsToBePlacedInMapwho	Ego_r.pdb and FableWin.pdb have ?IsToBePlacedInMapwho@CThingMapManager@NThingMap@@QBE_NABVCTCMapwho@@ABVC3DVector@@@Z
+006380c0	NThingMap::CThingMapManager::Clear	Ego_r.pdb and FableWin.pdb have ?Clear@CThingMapManager@NThingMap@@IAEXXZ
+006463f0	NPlayerGui::CDrawQuestInfo::OracleSymbolPopFront	Ego_r.pdb and FableWin.pdb have ?OracleSymbolPopFront@CDrawQuestInfo@NPlayerGui@@QAEXXZ
+0064f6dc	NPlayerGui::CDrawQuestInfo::DrawOracleSymbols	Ego_r.pdb and FableWin.pdb have ?DrawOracleSymbols@CDrawQuestInfo@NPlayerGui@@QAEXABVCEnginePrimitivePrepareInfo@@@Z
+00656082	std::deque::_M_reallocate_map	STLport 4.6 std::deque::_M_reallocate_map for std::pair<CCharString, long>; _M_reserve_map_at_back 0x0065676F calls it; protected in STLport 4.6 and in the shared stlport/fable_deque.h; the row had this name at HEAD as a public member; in no PDB name set (egor / fablewin / egod_carved)
+0065676f	std::deque::_M_reserve_map_at_back	STLport 4.6 std::deque::_M_reserve_map_at_back for std::pair<CCharString, long>; _M_push_back_aux_v 0x006569DA calls it; the landed row 0x006569DA bound this name without the allocator; in no PDB name set (egor / fablewin / egod_carved)
+006569da	std::deque::_M_push_back_aux_v	STLport 4.6 std::deque::_M_push_back_aux_v for std::pair<CCharString, long>; push_back 0x00656E0C, in this kit, calls it; in no PDB name set (egor / fablewin / egod_carved)
+00656e0c	std::deque::push_back	STLport 4.6 std::deque::push_back for std::pair<CCharString, long>; the member of the shared stlport/fable_deque.h; the row had this name at HEAD without the allocator; in no PDB name set (egor / fablewin / egod_carved)
+0066caf0	CRegionMinimap::GetRegionMinimapTexture	Ego_r.pdb and FableWin.pdb have ?GetRegionMinimapTexture@CRegionMinimap@@QAEPAVCTexture@@XZ
+0066fae0	CTCCoopSpirit::ApplyMovementVector	Ego_r.pdb and FableWin.pdb have ?ApplyMovementVector@CTCCoopSpirit@@QAEXABVC3DVector@@@Z
+0066fb00	CTCCoopSpirit::AddExperience	Ego_r.pdb and FableWin.pdb have ?AddExperience@CTCCoopSpirit@@QAEXJ@Z
+0066fb20	CTCCoopSpirit::GetScore	Ego_r.pdb and FableWin.pdb have ?GetScore@CTCCoopSpirit@@QBEJXZ
+0067b7b0	std::_Destroy	STLport 4.6 std::_Destroy for CBlurredAttitudesDef; the landed row 0x0067D450 binds this name; in no PDB name set (egor / fablewin / egod_carved)
+0067b7e0	std::vector::_M_clear	STLport 4.6 std::vector::_M_clear for CBlurredAttitudesDef; the landed row 0x0067D450 binds this name; in no PDB name set (egor / fablewin / egod_carved)
+0067ee30	std::__insertion_sort	STLport 4.6 std::__insertion_sort for CDegradableInfo with CDegradableDef::CIsHealth1GTHealth2; the landed row 0x0067F0E0 binds this name; in no PDB name set (egor / fablewin / egod_carved)
+006925e0	CCreatureActionBase::GetPercentageComplete	Ego_r.pdb and FableWin.pdb have ?GetPercentageComplete@CCreatureActionBase@@QBEMXZ
+00697710	CGameCameraManager::GetNoControlMovementTime	Ego_r.pdb and FableWin.pdb have ?GetNoControlMovementTime@CGameCameraManager@@QBEMXZ
+006a4b80	CThingPhysical::SetScale	Ego_r.pdb and FableWin.pdb have ?SetScale@CThingPhysical@@QAEXM@Z
+006a7100	CThingFilter_IsOfType::operator()	Ego_r.pdb and FableWin.pdb have ??RCThingFilter_IsOfType@@QBE_NABVCThing@@@Z
+006a7400	CThingFilter_IsLyingDown::operator()	Ego_r.pdb and FableWin.pdb have ??RCThingFilter_IsLyingDown@@QBE_NABVCThing@@@Z
+006a7530	CThingFilter_HasScriptSupervision::operator()	Ego_r.pdb and FableWin.pdb have ??RCThingFilter_HasScriptSupervision@@QBE_NABVCThing@@@Z
+006c52d0	CPersistTraits::TransferBinaryOut	Ego_r.pdb and FableWin.pdb have ?TransferBinaryOut@?$CPersistTraits@V?$CIntelligentPointer@VCThing@@@@@@QAEXAAVCDataOutputStream@@AAV?$CIntelligentPointer@VCThing@@@@@Z
+006e3180	CTCTalk::GetAttitude	Ego_r.pdb and FableWin.pdb have ?GetAttitude@CTCTalk@@QBE?AW4EConversationAttitude@@XZ
+0071a6d0	CTCMapwho::IsToBePlacedInMapwho	Ego_r.pdb and FableWin.pdb have ?IsToBePlacedInMapwho@CTCMapwho@@QBE_NABVC3DVector@@@Z
+00722e80	std::_Destroy	STLport 4.6 std::_Destroy for CTCSmokeGenerator::CGenerationPos; the landed row 0x00722F30 binds this name; in no PDB name set (egor / fablewin / egod_carved)
+0072f0e0	CTCDummyVillager::SetRespawnable	Ego_r.pdb and FableWin.pdb have ?SetRespawnable@CTCDummyVillager@@QAEX_N@Z
+007332d0	CTCCombat::OnHit	Ego_r.pdb and FableWin.pdb have ?OnHit@CTCCombat@@QAEXABVCThing@@@Z
+007449e0	CTCPerceiveThing::SetAsIndirectlyAwareOfPerceivedThing	Ego_r.pdb and FableWin.pdb have ?SetAsIndirectlyAwareOfPerceivedThing@CTCPerceiveThing@@QAEXXZ
+00751610	CGetBestTurningAnim::CGetBestTurningAnim	Ego_r.pdb and FableWin.pdb have ??0CGetBestTurningAnim@?A0x13d3aedf@@QAE@ABVC3DVector@@0@Z
+00758470	CVectorMap::LowerBound	the game's CVectorMap::LowerBound for EBodyLocation, CWoundMorphs::CEntry; Ego_r.pdb and FableWin.pdb have the same member of the same class with the iterator class of a later STL as result; the pointer is the iterator of STLport 4.6; the landed row 0x00757870 calls it; in no PDB name set (egor / fablewin / egod_carved)
+00758570	CVectorMap::UpperBound	the game's CVectorMap::UpperBound for EBodyLocation, CWoundMorphs::CEntry; Ego_r.pdb and FableWin.pdb have the same member of the same class with the iterator class of a later STL as result; the pointer is the iterator of STLport 4.6; the landed row 0x00757870 calls it; in no PDB name set (egor / fablewin / egod_carved)
+007597c0	std::sort	STLport 4.6 std::sort for std::pair<EBodyLocation, CWoundMorphs::CEntry>; the landed row 0x00759820 binds this name; in no PDB name set (egor / fablewin / egod_carved)
+00784b20	CTCCreatureGroupBoastingCrowd::OnNoBoastsRemain	Ego_r.pdb and FableWin.pdb have ?OnNoBoastsRemain@CTCCreatureGroupBoastingCrowd@@QAEXXZ
+00787c07	CTCTrapBase::ManualActivate	Ego_r.pdb and FableWin.pdb have ?ManualActivate@CTCTrapBase@@QAEXXZ
+00788388	CTCTrapBase::ManualTrigger	Ego_r.pdb and FableWin.pdb have ?ManualTrigger@CTCTrapBase@@QAEXXZ
+0078be60	CTCBerserk::SetAnimationTime	Ego_r.pdb and FableWin.pdb have ?SetAnimationTime@CTCBerserk@@QAEXM@Z
+007a3b60	std::sort_heap	FableWin.pdb (one PDB) has ??$sort_heap@PAPAVCThing@@VCThingCompare_NearestToPos@@@std@@YIXPAPAVCThing@@0VCThingCompare_NearestToPos@@@Z
+007ba4f0	CTCTavernBar::FreeSlot	Ego_r.pdb and FableWin.pdb have ?FreeSlot@CTCTavernBar@@QAEXJ@Z
+00802370	CTCTargetingPlayer::StatRegisterClass	Ego_r.pdb and FableWin.pdb have ?StatRegisterClass@CTCTargetingPlayer@@SIXXZ
+00806ae0	NPlayerTargeting::CTargetPoint::CTargetPoint	FableWin.pdb (one PDB) has ??0CTargetPoint@NPlayerTargeting@@QAE@ABV01@@Z
+008076d0	std::__copy_backward	STLport 4.6 std::__copy_backward for NPlayerTargeting::CTargetPoint; __linear_insert 0x0080AA60 calls it; in no PDB name set (egor / fablewin / egod_carved)
+00807b70	std::remove_copy_if	STLport 4.6 std::remove_copy_if for NPlayerTargeting::CTargetPoint with CTargetPointIsNotEnemyOfThing; the landed row 0x00804020 binds this name; in no PDB name set (egor / fablewin / egod_carved)
+00809970	vector::push_back	Ego_r.pdb and FableWin.pdb have ?push_back@?$vector@VCTargetPoint@NPlayerTargeting@@V?$allocator@VCTargetPoint@NPlayerTargeting@@@std@@@std@@QAEXABVCTargetPoint@NPlayerTargeting@@@Z
+0080aa60	std::__linear_insert	STLport 4.6 std::__linear_insert for NPlayerTargeting::CTargetPoint with CThingCompare_BestForTargeting2; the landed row 0x0080B050 binds this name; in no PDB name set (egor / fablewin / egod_carved)
+0080e2a0	std::find_if	STLport 4.6 std::find_if for std::pair<CIntelligentPointer<CThing>, long> with CIsFirstElementEqualTo; the function had this name at HEAD, with the predicate as a struct; in no PDB name set (egor / fablewin / egod_carved)
+00829d90	CMiniMapDisplay::InitialiseMiniMapFileLoading_Region	Ego_r.pdb and FableWin.pdb have ?InitialiseMiniMapFileLoading_Region@CMiniMapDisplay@@QAEXABVCRegion@@ABVCCharString@@_N@Z
+008300e0	CThingAICreature::GetWanderWithInformation	Ego_r.pdb and FableWin.pdb have ?GetWanderWithInformation@CThingAICreature@@QBE_NXZ
+0083e1b0	CThingScriptUIDReplacer::GetReplacedUIDScript	Ego_r.pdb and FableWin.pdb have ?GetReplacedUIDScript@CThingScriptUIDReplacer@@QBEABVCCharString@@XZ
+00851920	CVirtualKeyboard::Confirm	Ego_r.pdb and FableWin.pdb have ?Confirm@CVirtualKeyboard@@QAEXXZ
+0088ba40	CAIBrain::ForceReset	Ego_r.pdb and FableWin.pdb have ?ForceReset@CAIBrain@@QAE_NAAVCBrainOutput@@@Z
+0088bb60	CAIBrain::ForceReset	Ego_r.pdb and FableWin.pdb have ?ForceReset@CAIBrain@@QAEXXZ
+008abbf0	CTCStockItem::SetPrice	Ego_r.pdb and FableWin.pdb have ?SetPrice@CTCStockItem@@QAEXJ@Z
+009263f0	std::__median	STLport 4.6 std::__median for CIntelligentPointer<CThing const>; the landed row 0x00927AA0 binds this name; in no PDB name set (egor / fablewin / egod_carved)
+00945e70	CIsSeatWithSpaceOwnedBy::operator()	FableWin.pdb (one PDB) has ??RCIsSeatWithSpaceOwnedBy@?A0x4bf27ef4@@QBE_NABV?$CIntelligentPointer@VCThing@@@@@Z
+0094a6d0	CAIStateGroup_GoToPub::WalkToPoint	Ego_r.pdb and FableWin.pdb have ?WalkToPoint@CAIStateGroup_GoToPub@@IAE_NABVC3DVector@@ABVCRightHandedSet@@@Z
+0094f090	CAIStateGroup_BalverineCornered::GetLandPos	Ego_r.pdb and FableWin.pdb have ?GetLandPos@CAIStateGroup_BalverineCornered@@ABE?AVC3DVector@@ABVCThing@@@Z
+00956650	CTCEntityEvents::HasEvent	Ego_r.pdb and FableWin.pdb have ??$HasEvent@VCIsEventOfTypeCreatedAfter@NEntityEvents@@@CTCEntityEvents@@QBE_NABVCIsEventOfTypeCreatedAfter@NEntityEvents@@@Z
+0095c680	CTCEntityEvents::GetEvent	Ego_r.pdb and FableWin.pdb have ??$GetEvent@$$CBVCEventHitBy@NEntityEvents@@V?$CFilter_Bind2@VCIsHitEventHitByShot@NEntityEvents@@VCIsEventCreatedAfter@2@@@@CTCEntityEvents@@QBE_NPAPBVCEventHitBy@NEntityEvents@@ABV?$CFilter_Bind2@VCIsHitEventHitByShot@NEntityEvents@@VCIsEventCreatedAfter@2@@@@Z
+0095c720	CTCEntityEvents::GetEvent	Ego_r.pdb and FableWin.pdb have ??$GetEvent@$$CBVCEventHitBy@NEntityEvents@@V?$CFilter_Bind2@VCIsHitEventHitByMelee@NEntityEvents@@VCIsEventCreatedAfter@2@@@@CTCEntityEvents@@QBE_NPAPBVCEventHitBy@NEntityEvents@@ABV?$CFilter_Bind2@VCIsHitEventHitByMelee@NEntityEvents@@VCIsEventCreatedAfter@2@@@@Z
+0096d2d0	CAIStateGroup_EatAtTavern::IsStaffed	Ego_r.pdb and FableWin.pdb have ?IsStaffed@CAIStateGroup_EatAtTavern@@IBE_NXZ
+00991330	CThreadedFileManager::`scalar_deleting_destructor'	Ego_r.pdb (one PDB) has ??_GCThreadedFileManager@@UAEPAXI@Z
