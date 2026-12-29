@@ -1,2 +1,3 @@
 address	symbol	kit	evidence
 0065fbe1	??RHasBuildingAsHomeOrWork@@QBE_NABV?$CIntelligentPointer@VCThingAICreature@@@@@Z	C_NMIX_17	FableWin.pdb: defined in the class body in tc_village.cpp 2308-2314; function 979 of tc_village.obj, between _Count_if and GFDebugPDynamicCast instances (written on demand), so inline
+00c17740	?GetChecked@?$PKCAutoDelete@UCBankData@@@@ (exact symbol in the kit)	C_NSOUND_3	member of the class template PKCAutoDelete: its trace text names libpk\PKCAutoDelete.h line 32; Release 0x00C17850 of the same template names line 42. Needed because its unwind row 01211ea0 is proven through it (leafeq_eh.py), as 00c48860 in C_NSOUND_2

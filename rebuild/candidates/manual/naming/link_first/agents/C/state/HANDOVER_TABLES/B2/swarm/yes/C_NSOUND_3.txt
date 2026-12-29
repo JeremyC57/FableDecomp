@@ -16,3 +16,10 @@ THE FINAL DIFF of CSoundSystemOwner.h goes to the coordinator once more before t
 
 29 Dec 03:12 main: take over from C_NSOUND_2: CInstance +0x170 m_length / GetLength 00c38890, +0x174 m_position / GetPosition 00c38880, +0x178 m_loopCount / GetLoopCount 00c38870; GetCurrentInfo(long* position, long* loopCount, long* length).
 05:06 main: the settled text of libpk/PKCStaticQueue.h (switches FABLE_RETAIL_PKCSTATICQUEUE_BODIES and _PUSH_POP) is here: swarm/prepared_C/C_NTEXT_10. This kit goes on top.
+07:08 COORDINATOR (binding), seven diffs read again (the older texts of B2/in/C_NSOUND_3_headers):
+- ACCEPTED: CAudioFormat.h, CSoundEventManager.h, PKCDefaultFileManager.h. CInstanceManager.h with the settled names GetCurrentInfo(long* position, long* loopCount, long* length).
+- Three change text OUTSIDE a switch, not accepted in that form (every reader whose preprocessed text changes would have to be a row of the kit):
+  * CSoundEventGroup.h, IsActive() const: a switch, off by default, e.g. FABLE_RETAIL_CSOUNDEVENTGROUP_ISACTIVE_CONST, used by the home 00c20840 and ALL its callers in this kit (the symbol goes from QAE to QBE; list the callers with callers.py); a LATER_ROWS line for taking the switch away.
+  * CSoundSystemOwner.h: right in content (PKCFileManager* FileManager / Loader, float RangeMin / RangeMax, the CSB.. classes out), but dozens of readers, also through CSoundSystem.h and PKCEventTriggers.h: one switch round both forms, the #defines and #includes at its top INSIDE the switch too. Users of CProcessor_00c09110 / CSBAgents / CSBDefaultAgents: 00c09380 00c094a0 00c09110 and their unwind rows 01210bae..01210c13: all take the new form in this kit, so that the old branch has no user of those classes.
+  * PKCAutoFile.h, CBankDataOwner out: five readers (00c17640 00c172f0 00c31d90 00c31db0 00c31d80): without a switch only if all five are rows of the kit; the README says which.
+The new diffs go to the coordinator again. libpk/IAudioStream.h: GetState becomes GetChannels, GetUnitSize 00c628a0 becomes GetLength (an agent of C_NHEAD_3 looks how far; see OVERLAPS.tsv).
