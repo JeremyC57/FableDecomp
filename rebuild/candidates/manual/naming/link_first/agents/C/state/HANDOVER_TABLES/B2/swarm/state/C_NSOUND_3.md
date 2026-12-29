@@ -1,2 +1,4 @@
-# C_NSOUND_3 (lane 4, folder lanes/CD2/n3): preparation on HEAD4 4c8d6bf941 and on top of the texts of C_NSOUND_2 (goes first). State 04:45
-Header texts: n3/mkhdr3.py writes n3/hdr. Drafts of rows on shared classes: d1.py d2.py d3.py d4.py write n3/v (all EQUAL, `bash n3/try.sh ROW..`); edit3.py puts them into st.
+# C_NSOUND_3 (lane 4, folder lanes/CD2/n3): PREPARED, NOT BUILT (no build: order of the owner). State 29 December, 05:45
+Base HEAD4 4c8d6bf941 plus the texts of C_NSOUND_2, which goes first. 64 rows, 9 shared headers, 222 landed rows join unedited (n3/joined.txt), 286 in all.
+Sources of truth: n3/st.orig (prepared texts merged), n3/edit3.py with d1..d5.py (all edits), n3/mkhdr3.py (headers), gent.py with tst.py gent3.py gent4.py (61 tests), names6.py and fill.sh (tables; copies in n3/keep). `bash n3/remake.sh` makes everything again; never while a trial of the kit runs.
+Whole kit: `bash n3/rest.sh` (full.sh: objects, tests, lists, copiesonly; tries, tests without object, k1.sh error controls, headtry), `bash n3/readers.sh` under lanes/hdrcmp.lock, then `bash n3/fill.sh`, `python3 n3/rdm.py` (README draft lanes/CD2/readme_nsound3.md -> readme_nsound3_v.md).

@@ -6,3 +6,4 @@
 - 05:25 (04:45 by the clock): 00846100 00846410 00706040 stand on the shared classes; 0060c900 0060eeb0 without the prepared text's made-up empty() test (switch FABLE_RETAIL_TARGET_GETTC_LOOKUP_PASS33).
 - 04:55 clock: texts final (hand/), objects EQUAL 26/26, used differing copies: 1 (00601310 00429c53, as at HEAD). copiesonly: 25 TEST_NEEDED, 00558e10 COPIES_ONLY. Now: own-object tests with a raw stand-in harness (tg.py, frame17.inc; model nstl1/th.py).
 - 05:00 clock: tg.py (record / write / run) + frame17.inc + spec17a.py run: 005b5be6 006aebf0 00706040 00846100 00846410 00868e50 recorded, rec/ROW.txt.
+- 07:00 (clock 05:17): harness records pass for all rows but 006096e0 00859ef0 00868e50/00869020 (these three need a test that includes the source: ADDR.cpp beside it). UI rows: spec17d.py; class tables from pr/*.obj; rr.sh ROW records and tells what is wrong.

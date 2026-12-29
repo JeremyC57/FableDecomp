@@ -1,0 +1,1 @@
+05:42 main: all_t.sh was started under trial4.lock and sourced lk.sh, which waits for the same lock: it stood still from 05:31 and with it all of lane 4. I stopped lk.sh (27674, 27675) and took the line out of all_t.sh; the run went on by itself after that. Look at its result: tests/ is written new by it.
