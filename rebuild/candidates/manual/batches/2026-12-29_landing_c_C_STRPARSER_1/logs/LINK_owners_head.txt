@@ -1,0 +1,11 @@
+rc=145 LNK2005/LNK1169 lines=10
+009b9940.obj : error LNK2005: "protected: bool __thiscall CStringParser::CalcInQuotes(bool,char const *,char const *)const " (?CalcInQuotes@CStringParser@@IBE_N_NPBD1@Z) already defined in 009b9570.obj
+009b99c0.obj : error LNK2005: "protected: bool __thiscall CStringParser::CalcInQuotes(bool,char const *,char const *)const " (?CalcInQuotes@CStringParser@@IBE_N_NPBD1@Z) already defined in 009b9570.obj
+009b9c60.obj : error LNK2005: "protected: bool __thiscall CStringParser::CalcInQuotes(bool,char const *,char const *)const " (?CalcInQuotes@CStringParser@@IBE_N_NPBD1@Z) already defined in 009b9570.obj
+009b9ce0.obj : error LNK2005: "protected: bool __thiscall CStringParser::CalcInQuotes(bool,char const *,char const *)const " (?CalcInQuotes@CStringParser@@IBE_N_NPBD1@Z) already defined in 009b9570.obj
+009b9d70.obj : error LNK2005: "protected: bool __thiscall CStringParser::CalcInQuotes(bool,char const *,char const *)const " (?CalcInQuotes@CStringParser@@IBE_N_NPBD1@Z) already defined in 009b9570.obj
+009b9e00.obj : error LNK2005: "protected: bool __thiscall CStringParser::CalcInQuotes(bool,char const *,char const *)const " (?CalcInQuotes@CStringParser@@IBE_N_NPBD1@Z) already defined in 009b9570.obj
+009ba1d0.obj : error LNK2005: "protected: bool __thiscall CStringParser::CalcInQuotes(bool,char const *,char const *)const " (?CalcInQuotes@CStringParser@@IBE_N_NPBD1@Z) already defined in 009b9570.obj
+009ba390.obj : error LNK2005: "public: long __thiscall CStringParser::SkipPastNewline(void)" (?SkipPastNewline@CStringParser@@QAEJXZ) already defined in 009b9d70.obj
+009ba5b0.obj : error LNK2005: "protected: bool __thiscall CStringParser::CalcInQuotes(bool,char const *,char const *)const " (?CalcInQuotes@CStringParser@@IBE_N_NPBD1@Z) already defined in 009b9570.obj
+Z:\tmp\claude-0\s\849410746575\scratchpad\land_c_C_STRPARSER_1\lnk_oh\lnk.dll : fatal error LNK1169: one or more multiply defined symbols found

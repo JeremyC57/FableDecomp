@@ -1,59 +1,44 @@
-// Behaviour test for 0x009B9D70 CStringParser::SkipPastNewline: the row's defines, includes and body verbatim, on a zeroed parser image
-// (String / CursorPos set through a derived accessor). The cursor moves past the rest of the line and the whole CR/LF run, the in-quotes
-// flag toggles once per quote character (" or ') in the skipped text, the count is returned; at the end of the string nothing moves and
-// 0 is returned; text without a newline is skipped to the terminator.
-#include <stdio.h>
-#include <string.h>
-#define FABLE_RETAIL_CCHARSTRING
-#define FABLE_RETAIL_CPARSEDITEM
-#define FABLE_RETAIL_CSTRINGPARSER
-#define FABLE_RETAIL_CSTRINGPARSER_MOVESTRINGPOS
-#define FABLE_RETAIL_CSTRINGPARSER_MOVESTRINGPOS_EGOD
-#include "engine/CStringParser.h"
+// Behaviour test for 0x009B9D70, CStringParser::SkipPastNewline(). It links the row's object.
+// The cursor goes over the rest of the line and over all line-end letters behind it; without a line end it goes to the end of the text.
+// The parser and the string as engine/CStringParser.h and fable_string.h lay them out.
+#include <cstdio>
+#include <cstdlib>
+#include <cstring>
 
-long CStringParser::SkipPastNewline()
-{
-    const char* pstring_start = GetStringPos() + String;
-    const char* pstring_end = GetStringPos() + String;
-    if (false) {} else for (; *pstring_end; ++pstring_end) {
-        if (*pstring_end == '\n' || *pstring_end == '\r') {
-            while (*pstring_end == '\n' || *pstring_end == '\r')
-                ++pstring_end;
-            break;
-        }
-    }
-    long no_chars_skipped = pstring_end - pstring_start;
-    MoveStringPos(no_chars_skipped);
-    return no_chars_skipped;
-}
+#pragma comment(linker, "/alternatename:@Run@4=?SkipPastNewline@CStringParser@@QAEJXZ")
+#pragma comment(linker, "/alternatename:??0CCharString@@QAE@PBDJ@Z=_Unexpected")
+#pragma comment(linker, "/alternatename:?SetAsSubString@CCharString@@QAEXPBDJ@Z=_Unexpected")
+#pragma comment(linker, "/alternatename:?NullChar@CCharString@@1DB=_Unexpected")
+#pragma comment(linker, "/alternatename:??1CCharString@@QAE@XZ=_Unexpected")
+#pragma comment(linker, "/alternatename:?InitAsFloat@CParsedItem@@QAEXPBDK@Z=_Unexpected")
+#pragma comment(linker, "/alternatename:?InitAsInteger@CParsedItem@@QAEXPBDK@Z=_Unexpected")
+#pragma comment(linker, "/alternatename:??BCCharString@@QBEPBDXZ=_Unexpected")
+#pragma comment(linker, "/alternatename:??4CCharString@@QAEABV0@ABV0@@Z=_Unexpected")
+#pragma comment(linker, "/alternatename:??YCCharString@@QAEABV0@D@Z=_Unexpected")
+#pragma comment(linker, "/alternatename:??0CCharString@@QAE@XZ=_Unexpected")
 
-struct CTestParser : CStringParser {
-    static void Set(CStringParser* p, const char* s, unsigned long pos, bool q) { CTestParser* t = static_cast<CTestParser*>(p); t->String = s; t->CursorPos.StringPos = pos; t->CursorPos.InQuotes = q; }
-    static unsigned long Pos(CStringParser* p) { return static_cast<CTestParser*>(p)->CursorPos.StringPos; }
-    static bool Quotes(CStringParser* p) { return static_cast<CTestParser*>(p)->CursorPos.InQuotes; }
-};
-static double g_buf[sizeof(CStringParser) / 8 + 1];
-static int g_fail = 0;
-static void check(int ok, const char* what) { if (!ok) { printf("FAIL %s\n", what); g_fail = 1; } }
+extern "C" void Unexpected() { std::printf("FAIL unexpected call\n"); std::exit(2); }
+struct Data { const char* Letters; unsigned long Length; };
+struct String { Data* PStringData; };
+struct Parser { void* Vptr; const char* Text; unsigned long BaseLineOffset; String Filename, TempCharString; void* Comments; void* ErrorCallback; bool InQuotes; char Pad[3]; unsigned long StringPos, Line; };
+static Parser g_before; static int g_bad;
+static void Set(Parser& p, const char* text, unsigned long pos, bool quotes) { std::memset(&p, 0xCD, sizeof p); p.Text = text; p.InQuotes = quotes; p.StringPos = pos; g_before = p; }
+// the cursor stands at pos with this quote state and nothing else in the parser has changed
+static bool Is(const Parser& p, unsigned long pos, bool quotes) { Parser q = g_before; q.StringPos = pos; q.InQuotes = quotes; return !g_bad && sizeof p == 0x28 && !std::memcmp(&p, &q, sizeof p); }
+extern "C" long __fastcall Run(Parser*);
+#define CHECK(x) if (!(x)) { std::printf("009b9d70_TEST FAIL line %d\n", __LINE__); return 1; }
+
 int main()
 {
-    memset(g_buf, 0, sizeof(g_buf));
-    CStringParser* p = reinterpret_cast<CStringParser*>(g_buf);
-    const char* text = "ab\"c\r\n\n\rnext 'x'\nlast";
-    CTestParser::Set(p, text, 0, false);
-    check(p->SkipPastNewline() == 8, "line plus the CR/LF run");
-    check(CTestParser::Pos(p) == 8 && text[8] == 'n', "cursor after the run");
-    check(CTestParser::Quotes(p) == true, "one quote toggles the flag");
-    check(p->SkipPastNewline() == 9, "second line");
-    check(CTestParser::Pos(p) == 17 && CTestParser::Quotes(p) == true, "two quotes toggle twice");
-    check(p->SkipPastNewline() == 4 && CTestParser::Pos(p) == 21, "no newline: to the terminator");
-    check(p->SkipPastNewline() == 0 && CTestParser::Pos(p) == 21 && CTestParser::Quotes(p) == true, "at the end: nothing");
-    CTestParser::Set(p, "x\r\ry", 1, true);
-    check(p->SkipPastNewline() == 2 && CTestParser::Pos(p) == 3 && CTestParser::Quotes(p) == true, "starting on the newline");
-    CTestParser::Set(p, "''\n", 0, true);
-    check(p->SkipPastNewline() == 3 && CTestParser::Quotes(p) == true, "apostrophes toggle too (twice)");
-    CTestParser::Set(p, "'\n", 0, false);
-    check(p->SkipPastNewline() == 2 && CTestParser::Quotes(p) == true, "apostrophe toggles");
-    if (!g_fail) printf("009b9d70_TEST PASS\n");
-    return g_fail;
+    Parser p; const char* text = "ab'c\r\n\n\r d\ne\"";
+    Set(p, text, 0, false); CHECK(Run(&p) == 8 && Is(p, 8, true));
+    Set(p, text, 3, false); CHECK(Run(&p) == 5 && Is(p, 8, false));
+    Set(p, text, 5, true); CHECK(Run(&p) == 3 && Is(p, 8, true));          // the cursor stands on a line end
+    Set(p, text, 8, true); CHECK(Run(&p) == 3 && Is(p, 11, true));
+    Set(p, text, 11, true); CHECK(Run(&p) == 2 && Is(p, 13, false));       // no line end any more
+    Set(p, text, 13, true); CHECK(Run(&p) == 0 && Is(p, 13, true));
+    Set(p, "a\r", 0, false); CHECK(Run(&p) == 2 && Is(p, 2, false));
+    Set(p, "a\rb", 0, false); CHECK(Run(&p) == 2 && Is(p, 2, false));      // a carriage return alone ends the line
+    std::printf("009b9d70_TEST PASS\n");
+    return 0;
 }

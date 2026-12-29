@@ -1,0 +1,12 @@
+orphan check: 8 symbols to census (--symbols)
+orphan check: 993 landed candidate objects
+orphan check: preprocessor cache 235 hits, 790 preprocessed, 25 hits repeated in full, 0 differ
+orphan check: symbol cache 989 hits (32 of them thin rows read from their unit), 4 compiled ($S/orphan_cache)
+  ?ReadAsUHUGE@CStringParser@@QAE_KXZ: 13 landed objects define or reference it, 13 not cleared
+  ?ReadNextSymbol@CStringParser@@IAE_NAAVCParsedItem@@@Z: 1 landed objects define or reference it, 1 not cleared
+  ?SkipPastNewline@CStringParser@@QAEJXZ: 3 landed objects define or reference it, 3 not cleared
+  ?SkipPastNextItemIfIs@CStringParser@@QAE_NABVCCharString@@@Z: 32 landed objects define or reference it, 32 not cleared
+  ?SkipPastString@CStringParser@@QAE_NABVCCharString@@@Z: 46 landed objects define or reference it, 46 not cleared
+  ?SkipPastWholeString@CStringParser@@QAE_NABVCCharString@@@Z: 19 landed objects define or reference it, 19 not cleared
+  ?SkipUntilWhitespace@CStringParser@@QAEJXZ: 3 landed objects define or reference it, 3 not cleared
+  ?SkipWhitespace@CStringParser@@QAEJXZ: 25 landed objects define or reference it, 25 not cleared

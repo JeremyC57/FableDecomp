@@ -34,6 +34,12 @@ long GetInteger() const { return Integer; }
 void InitAsInteger(const char* text,unsigned long length);
 // Chunk 756 (row 0x009B9770): Ego_r.pdb ?InitAsFloat@CParsedItem@@QAEXPBDK@Z (out of line, 0x009B9770).
 void InitAsFloat(const char* text,unsigned long length);
+#ifdef FABLE_RETAIL_CPARSEDITEM_INITAS_DECL
+// Opt-in (the file of lib_string_parser.cpp, row 0x009B9570): Ego_r.pdb / FableWin.pdb ?InitAsSymbol@CParsedItem@@QAEXPBDK@Z and
+// ?InitAsString@CParsedItem@@QAEXPBDK@Z. Declarations only.
+void InitAsSymbol(const char* string,unsigned long size);                // 0x009B96E0
+void InitAsString(const char* string,unsigned long size);                // 0x009B9830
+#endif
 #ifdef FABLE_RETAIL_CPARSEDITEM_SYMBOL
 // Chunk 778 (row 0x00615E70): Ego_r.pdb ?IsSymbol@CParsedItem@@QBE_NXZ (inline in retail: `cmp [item],1`) and
 // ?GetSymbol@CParsedItem@@QBEABVCCharString@@XZ (out of line, 0x009B9870 `lea eax,[ecx+8]`).

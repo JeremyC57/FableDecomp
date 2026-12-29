@@ -850,6 +850,10 @@ public:
     // 0x0099F180 (the macro parser appends one character: movsx eax,byte ptr [..] ; push eax ; call). Declaration only.
     const CCharString& operator+=(char);                       // 0x0099F180
 #endif
+#ifdef FABLE_RETAIL_CCHARSTRING_SETASSUBSTRING_DECL
+    // Opt-in (the file of lib_string_parser.cpp, row 0x009B9570): Ego_r.pdb / FableWin.pdb ?SetAsSubString@CCharString@@QAEXPBDJ@Z, out of line. Declaration only.
+    void SetAsSubString(const char* string, long length);      // 0x0099EF40
+#endif
 #ifdef FABLE_RETAIL_CCHARSTRING_APPEND_COUNT
     // Retail opt-in (row 0x00CBFB7D RunCutsceneMacro, SetLightScene verb): Ego_r.pdb / FableWin.pdb ?Append@CCharString@@QAEXDK@Z, out
     // of line in retail at 0x0099F3B0 (operator+=(char) 0x0099F180 calls the same helper with count 1). Declaration only.

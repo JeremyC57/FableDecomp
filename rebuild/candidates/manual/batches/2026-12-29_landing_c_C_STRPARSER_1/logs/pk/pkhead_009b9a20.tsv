@@ -1,0 +1,4 @@
+# leaf ?SkipUntilString@CStringParser@@QAE_NABVCCharString@@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	7	-	n	n	?GetCurrent@CStringParser@@QBEPBDXZ
+NOADDR	NOADDR	-	-	pickany	21	-	n	n	?IsAtEndOfText@CStringParser@@QBE_NXZ
+NOADDR	NOADDR	-	-	pickany	53	-	n	n	?MoveStringPos@CStringParser@@IAEXK@Z

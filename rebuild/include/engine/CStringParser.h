@@ -113,6 +113,10 @@ public:
     // ?ReadNextItemAsQuotedString@CStringParser@@QAE_NAAVCCharString@@@Z (retail 0x009BA1D0, landed; returns bool), out of line.
     bool ReadNextItemAsQuotedString(CCharString&);      // 0x009BA1D0
 #endif
+#ifdef FABLE_RETAIL_CSTRINGPARSER_OWN_FILE
+    // Opt-in (the file of lib_string_parser.cpp, row 0x009B9570): Ego_r.pdb / FableWin.pdb ?SkipUntilWholeString@CStringParser@@QAE_NABVCCharString@@@Z.
+    bool SkipUntilWholeString(const CCharString&);      // 0x009B9AA0
+#endif
     CCharString ReadAsStringUntilWhitespace();
     CCharString ReadAsSymbol();
     CCharString ReadAsString();
@@ -177,6 +181,15 @@ protected:
     }
 #endif
 #endif
+#endif
+#ifdef FABLE_RETAIL_CSTRINGPARSER_OWN_FILE
+    // (same opt-in) The protected functions of lib_string_parser.cpp that its file defines, besides CalcInQuotes (_CALCINQUOTES_DECL). Declarations only.
+    bool ReadNextNumber(CParsedItem&);                  // 0x009B9EE0
+    bool ReadNextString(CParsedItem&);                  // 0x009B9FC0
+    bool ReadNextSymbol(CParsedItem&);                  // 0x009B99C0
+    void MoveStringPos(unsigned long);                  // 0x009B9980
+    CCharString ReadStringBetween(const char*,const char*);   // 0x009B95C0
+    bool CharSeperatesString(char);                     // 0x009B96A0
 #endif
     const char* String;
     unsigned long BaseLineOffset;
