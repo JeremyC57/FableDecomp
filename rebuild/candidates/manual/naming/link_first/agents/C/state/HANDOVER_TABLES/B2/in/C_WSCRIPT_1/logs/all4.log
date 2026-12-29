@@ -1,0 +1,112 @@
+== remake 06:24
+C_WSCRIPT_1 -> SCRATCH/lanes/CD2/ws1/st.orig/: {'files': 93}; needs before it: -
+leaf 0056f177
+leaf 006b1960
+leaf 0093cb20
+00541120 0054e980 006b1960 00794d90 changed 4
+0
+REFRESHED ws1 4c8d6bf941
+93
+93
+REMAKEDONE
+== fill 06:40
+82 tests; without one: 
+93 rows 0 headers 0 pairs 0 own names
+open:
+
+CATALOG_EDITS 0
+== retail 06:41
+RETAIL rows 93 {'EQUAL': 93}
+== tests 06:41
+00476024 OBJ PASS
+00477cd2 OBJ PASS
+00478ae5 OBJ PASS
+00493ff8 TCC_FAIL Z:\tmp\claude-0\s\974823894990\scratchpad\lanes\CD2\ws1\rt\00493ff8.test.cpp(39) : error C3861: '_msize': identifier not found, even with argument-dependent lookup
+004941f2 TCC_FAIL Z:\tmp\claude-0\s\974823894990\scratchpad\lanes\CD2\ws1\rt\004941f2.test.cpp(41) : error C3861: '_msize': identifier not found, even with argument-dependent lookup
+004e3526 TCC_FAIL Z:\tmp\claude-0\s\974823894990\scratchpad\lanes\CD2\ws1\rt\004e3526.test.cpp(43) : error C3861: '_msize': identifier not found, even with argument-dependent lookup
+0053c7d9 OBJ PASS
+00541120 OBJ PASS
+0054e980 OBJ PASS
+00794d90 OBJ PASS
+006b1960 OBJ PASS
+== controls 06:44
+00493ff8 BASE DOES NOT PASS 00493ff8 TCC_FAIL Z:\tmp\claude-0\s\974823894990\scratchpad\lanes\CD2\ws1\rt\00493ff8.test.cpp(39) : error C3861: '_msize': identifier not found, even with argument-dependent lookup
+
+004941f2 BASE DOES NOT PASS 004941f2 TCC_FAIL Z:\tmp\claude-0\s\974823894990\scratchpad\lanes\CD2\ws1\rt\004941f2.test.cpp(41) : error C3861: '_msize': identifier not found, even with argument-dependent lookup
+
+004e3526 BASE DOES NOT PASS 004e3526 TCC_FAIL Z:\tmp\claude-0\s\974823894990\scratchpad\lanes\CD2\ws1\rt\004e3526.test.cpp(43) : error C3861: '_msize': identifier not found, even with argument-dependent lookup
+
+00794d90 NOT CAUGHT at +9d lea ecx, [ecx], displacement
+55 of 56 errors caught; rows 10 without a place 0
+0053c7d9 NOT CAUGHT at +a lea eax, [esp + 4], displacement
+3 of 4 errors caught; rows 1 without a place 0
+== oldtests 06:51
+      1  
+      1 OBJ PASS
+     92 SELF PASS
+== copiesonly 07:21
+     12 COPIES_ONLY	pass
+     81 TEST_NEEDED	pass
+== 6b 07:21
+clash rc 0
+strong-definition pre-check: 93 row objects, 439 self hits compiled, 0 clashes, 10 HEAD debt, 0 with a declared definer (judged by the link), 0 identical copies of a NODUPLICATES home fixed next (STRONGDEF.txt)
+6B VERDICT C_WSCRIPT_1 PASS rc 0, 0 clashes, 0 lines
+== chkall 07:26
+== gained
+rows 93 gained copies 0
+== access
+ACCESS names 1250 wrong 0
+== access_def
+objects 93 of 93 missing none | names with another letter 0
+== pdbname
+ws1 00531e90.cpp no Leaf or Name
+ws1 005331a0.cpp no Leaf or Name
+ws1 0053b321.cpp no Leaf or Name
+ws1 0053c7d9.cpp no Leaf or Name
+ws1 0053cd69.cpp no Leaf or Name
+ws1 00541120.cpp no Leaf or Name
+ws1 0054e980.cpp no Leaf or Name
+ws1 0056f177.cpp no Leaf or Name
+ws1 0056f30b.cpp no Leaf or Name
+ws1 005726a0.cpp no Leaf or Name
+ws1 005796fe.cpp no Leaf or Name
+ws1 005798a3.cpp no Leaf or Name
+ws1 00579958.cpp no Leaf or Name
+ws1 0057a124.cpp no Leaf or Name
+ws1 0057a1aa.cpp no Leaf or Name
+ws1 0057fd32.cpp no Leaf or Name
+ws1 0058034c.cpp no Leaf or Name
+ws1 00582ace.cpp no Leaf or Name
+ws1 0058315b.cpp no Leaf or Name
+ws1 00584b86.cpp no Leaf or Name
+ws1 0059cb90.cpp no Leaf or Name
+ws1 005b6a66.cpp no Leaf or Name
+ws1 005b70b8.cpp no Leaf or Name
+ws1 005c323a.cpp no Leaf or Name
+ws1 005c3444.cpp no Leaf or Name
+ws1 005c47d5.cpp no Leaf or Name
+ws1 005c5f11.cpp no Leaf or Name
+ws1 005f0dc5.cpp no Leaf or Name
+ws1 006b1960.cpp no Leaf or Name
+ws1 00794d90.cpp no Leaf or Name
+ws1 00864ff0.cpp no Leaf or Name
+ws1 009106e0.cpp no Leaf or Name
+ws1 0093ca60.cpp no Leaf or Name
+ws1 0093cab0.cpp no Leaf or Name
+ws1 0093cb20.cpp no Leaf or Name
+ws1 0093e870 claims ['FableWin'] exact ['Ego_d', 'FableWin'] other access [] ??$?0VCVillageTaskTorch@@@?$CIntelligentPointer@VCVillageTaskBase@@@@QAE@AAV?$CIntelligentPointer@VCVillageTas | FableWin.pdb has seven instances of this constructor for CVillageTaskB
+ws1 0093edb0 claims ['FableWin'] exact ['Ego_d', 'FableWin'] other access [] ??$?0VCVillageTaskPatrol@@@?$CIntelligentPointer@VCVillageTaskBase@@@@QAE@AAV?$CIntelligentPointer@VCVillageTa | FableWin.pdb has seven instances of this constructor for CVillageTaskB
+ws1 009407e0 claims ['FableWin'] exact ['Ego_d', 'FableWin'] other access [] ??$?0VCVillageTaskHorn@@@?$CIntelligentPointer@VCVillageTaskBase@@@@QAE@AAV?$CIntelligentPointer@VCVillageTask | FableWin.pdb has seven instances of this constructor for CVillageTaskB
+ws1 00940960.cpp no Leaf or Name
+ws1 00943aa0 claims ['FableWin'] exact ['Ego_d', 'FableWin'] other access [] ??$?0VCVillageTaskCarryCrate@@@?$CIntelligentPointer@VCVillageTaskBase@@@@QAE@AAV?$CIntelligentPointer@VCVilla | FableWin.pdb has seven instances of this constructor for CVillageTaskB
+CHKALLDONE
+== try 07:37
+C_WSCRIPT_1: 93 rows compiled in 36 s
+  own bytes equal 93; not judged (as today) 0; DIFFERENT or own name gone 0 (with nothing left to do: 0); no object 0 (with nothing left to do: 0)
+  rows with wrong used copies 0, more than today: -
+  rows with names that do not fit 0; of them with nothing left to do (an edit is missing): -
+== hg 07:42
+gained 0
+== vt6 07:42
+VT6 C_WSCRIPT_1 PASS, 23 rows with tables
+ALL4DONE

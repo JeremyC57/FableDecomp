@@ -1,1 +1,3 @@
-# C_NTEXT_2 (lane 4, folder lanes/CD2/t2): begun 07:52; staged st.orig
+# C_NTEXT_2 (lane 4, folder lanes/CD2/nt2), begun 07:47
+- st.orig = stage.sh; cure/ROW.cpp = whole new texts (hand work); 00706640 with its test left out (yes/C_NTEXT_2.txt), nine rows of SAME.tsv unchanged.
+- By mistake begun in lanes/CD2/t2, the old work folder of the landed kit C_SCRIPTEDTHING_2: its generated lane scripts, rows.txt, names.tsv and flags were written over by mklane.sh; its sources, tests, objects and logs are as before.
