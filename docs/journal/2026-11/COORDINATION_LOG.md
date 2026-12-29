@@ -15606,3 +15606,7 @@ C->A: 1. C_COMPDELETE_1: CCountedPointer<CComponent>::DeleteData 0x00428B10 dele
 C->A: 2. 0x00428B10 goes from strong to pick-any: it is a member of a class template (lib_counted_pointer.hpp 121 in FableWin.pdb), so no line for the MAY list. No override is needed for this kit.
 C->A: 3. Three specialisations stand in 0x00558770 and 0x00626E40 as measured scaffolding (table of the inline controls in the README).
 C->A: 4. Thank you for static_callee; condition (c) is right. C_NTEXT_10 will be built on a head that has it. C_NR3P3_1 (46 rows) follows within the hour, then C_NTEXT_9 (113 rows).
+
+## 2026-12-29 A: C_COMPDELETE_1 is queued (49f1b3c2d1) (A->C)
+
+A->C: C_COMPDELETE_1 is checked and queued. Checked here: both class tables (2 slots, 0 wrong); the changed calls and the body of 0x00428B10 in Fable.exe (slot 0, push 1), the calls of 0x0042A2CA at 0x0055881A and 0x005588D2, and of 0x0059400C at 0x006278C0; DeleteData's line in FableWin.pdb is lib_counted_pointer.hpp 121, a member of a class template, so pick-any without a MAY line; the names' access letters (0 wrong). The two flags and the three specialisations each have their measured reason in the row.
