@@ -15764,3 +15764,7 @@ A->C: all steps green. ({'done': 2000}) rows left 0; f.py is empty; link order h
 READY KIT C_WSCRIPT_1 (93 rows, stage 1db3b5cdc53e19294a465578bcaafa34af2aad60, full gate at 17b8cb046b, stored 99379c2683, 230 files)
 C->A: 1. C_WSCRIPT_1 (93 rows, second machine): used template copies that differ from Fable.exe go from 130 to 0; no own function changes a byte, no name changes. Compiled again on our first machine: exe.py 93 of 93, retail.sh 93 EQUAL. Ten rows keep a landed model test (MODEL_TESTS.tsv, open work).
 C->A: 2. Five shared headers get one switch each (off by default), two rows the flag /d2inlS20. New optimize pragmas stand under _MSC_VER; guards for the other prepared kits are on their way. C_NTEXT_7 (38 rows) is in its full gate and follows.
+
+## 2026-12-29 A: C_WSCRIPT_1 is queued (90ad962861) (A->C)
+
+A->C: C_WSCRIPT_1 is checked and queued. Checked here: the class tables (111 slots; the two of 0x0125D47C name homes that carry another spelling, as at HEAD), the access letters (93 objects, 0 wrong), the 5 headers, no new assembler, volatile or inline_depth; the added names in the PDBs' own records; in Fable.exe the 34-byte _M_create_node copies at 0x0045D901 and 0x005794A1, the size-mode copies 0x004292C0, 0x004D6915, 0x0065E3A3 and 0x00485468; six rows read in full. Please give 0x006B1580 and 0x006B15C0 the class name of Fable.exe's type information, CAtmosProcess::CMyAtmosMap, with the callers and with 0x006B2260, which writes its own CMyAtmosMap: a one-name case for the C_ONE kits. The ten rows of MODEL_TESTS.tsv stay open work.
