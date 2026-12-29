@@ -1,0 +1,9 @@
+??$ReadType@J@CDataInputStream@@QAEJXZ
+??0CEngineLocalDetailObjectDef@@QAE@XZ
+??1CEngineLocalDetailObjectDef@@UAE@XZ
+??A?$vector@VCEngineLocalDetailObjectDef@@V?$allocator@VCEngineLocalDetailObjectDef@@@std@@@std@@QAEAAVCEngineLocalDetailObjectDef@@I@Z
+?Read@CDataInputStream@@QAEXPAXJ@Z
+?ReadSLONG@CDataInputStream@@QAEJXZ
+?begin@?$vector@VCEngineLocalDetailObjectDef@@V?$allocator@VCEngineLocalDetailObjectDef@@@std@@@std@@QAEPAVCEngineLocalDetailObjectDef@@XZ
+?resize@?$vector@VCEngineLocalDetailObjectDef@@V?$allocator@VCEngineLocalDetailObjectDef@@@std@@@std@@QAEXI@Z
+?size@?$vector@VCEngineLocalDetailObjectDef@@V?$allocator@VCEngineLocalDetailObjectDef@@@std@@@std@@QBEIXZ

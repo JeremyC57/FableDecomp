@@ -14,7 +14,6 @@
 // (`push ecx ; mov eax,esp ; mov [eax],edx`, STLport's user copy constructor) and the dead `value` argument slot receives
 // the discarded hidden iterator result (`lea eax,[ebp+8] ; push eax`); the reference itself is forwarded (`push [ebp+8]`).
 #pragma optimize("s", on)
-#pragma optimize("y", off)
 #define FABLE_RETAIL_STLP_LIST_INSERT_OUTOFLINE
 #define FABLE_RETAIL_STLP_LIST_PUSHBACK_NOINLINE
 #include "stlport/fable_containers.h"

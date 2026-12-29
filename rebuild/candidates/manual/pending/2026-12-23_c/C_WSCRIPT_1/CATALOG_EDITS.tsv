@@ -1,0 +1,3 @@
+address	field	old	new
+0045dc78	CompilerFlags	-	/O2 /Oy /W3 /d2inlS20
+005796fe	CompilerFlags	-	/O2 /Oy /W3 /d2inlS20

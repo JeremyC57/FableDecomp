@@ -1,0 +1,55 @@
+addr       parity           behav  name
+0042c1c1   WARN STANDIN_LEAF ?insert_unique@?$_Rb_tree@W4EUsedKeys@CManager@NUISystem@@U?$pair@$$CBW4EUsedKeys@CManager@NUISystem@@J@std@@U?$_Select1st@U?$pair@$$CBW4EUsedKeys@CManager@NUISystem@@J@std@@@5@U?$less@W4EUsedKeys@CManager@NUISystem@@@5@V?$allocator@U?$pair@$$CBW4EUsedKeys@CManager@NUISystem@@J@std@@@5@@std@@QAE?AU?$_Rb_tree_iterator@U?$pair@$$CBW4EUsedKeys@CManager@NUISystem@@J@std@@U?$_Nonconst_traits@U?$pair@$$CBW4EUsedKeys@CManager@NUISystem@@J@std@@@2@@2@U32@ABU?$pair@$$CBW4EUsedKeys@CManager@NUISystem@@J@2@@Z (catalog _global::CMemoryAllocatorVariableSize_FindInsertPointLeft; names another function)
+0042c1c1   RELOCATION_MATCH PASS   CMemoryAllocatorVariableSize_FindInsertPointLeft
+00493ff8   RELOCATION_MATCH PASS   _M_insert_overflow
+005331a0   RELOCATION_MATCH PASS   GetDataFromDef
+0056f30b   RELOCATION_MATCH PASS   CloseInventory
+00584b86   RELOCATION_MATCH PASS   AssignThingPC
+009106e0   RELOCATION_MATCH PASS   SetSeat
+0093cb20   RELOCATION_MATCH PASS   Update
+
+WINS: 7
+  0042c1c1 RELOCATION_MATCH std::_Rb_tree<NUISystem::CManager::EUsedKeys, pair<const NUISystem::CManager::EUsedKeys, long>, ...>::?insert_unique@?$_Rb_tree@W4EUsedKeys@CManager@NUISystem@@U?$pair@$$CBW4EUsedKeys@CManager@NUISystem@@J@std@@U?$_Select1st@U?$pair@$$CBW4EUsedKeys@CManager@NUISystem@@J@std@@@5@U?$less@W4EUsedKeys@CManager@NUISystem@@@5@V?$allocator@U?$pair@$$CBW4EUsedKeys@CManager@NUISystem@@J@std@@@5@@std@@QAE?AU?$_Rb_tree_iterator@U?$pair@$$CBW4EUsedKeys@CManager@NUISystem@@J@std@@U?$_Nonconst_traits@U?$pair@$$CBW4EUsedKeys@CManager@NUISystem@@J@std@@@2@@2@U32@ABU?$pair@$$CBW4EUsedKeys@CManager@NUISystem@@J@2@@Z
+  00493ff8 RELOCATION_MATCH std::vector<CSubtitleRenderer::CEmbeddedGraphic>::?_M_insert_overflow@?$vector@VCEmbeddedGraphic@CSubtitleRenderer@@V?$allocator@VCEmbeddedGraphic@CSubtitleRenderer@@@std@@@std@@IAEXPAVCEmbeddedGraphic@CSubtitleRenderer@@ABV34@ABU__false_type@2@I_N@Z
+  005331a0 RELOCATION_MATCH NUISystem::CComponent::?GetDataFromDef@CComponent@NUISystem@@QAEXXZ
+  0056f30b RELOCATION_MATCH CTCInventoryExperience::?CloseInventory@CTCInventoryExperience@@UAEXXZ
+  00584b86 RELOCATION_MATCH CTCInventory::?AssignThingPC@CTCInventory@@QAEXJKPAVCComponent@NUISystem@@@Z
+  009106e0 RELOCATION_MATCH CAIStateGroup_UsesSeat::?SetSeat@CAIStateGroup_UsesSeat@@IAEXPAVCThingObject@@@Z
+  0093cb20 RELOCATION_MATCH CAIStateGroup_NonVillageGuardPatrol::?Update@CAIStateGroup_NonVillageGuardPatrol@@UAEXXZ
+addr       parity           behav  name
+0042e98f   RELOCATION_MATCH PASS   Init2
+004941f2   WARN RELOC_NAME: ??0CEmbeddedHighlight@CSubtitleRenderer@@QAE@ABV01@@Z -> 00493617 labelled '_unattributed::operator='
+004941f2   RELOCATION_MATCH PASS   _M_insert_overflow
+0053cd69   RELOCATION_MATCH PASS   erase
+005798a3   RELOCATION_MATCH PASS   erase
+006b1960   WARN SHARED_HEADER_AVAILABLE CDefPointeeBase (engine/CDefPointeeBase.h)
+006b1960   WARN SHARED_HEADER_AVAILABLE CDefPointer (engine/CDefPointer.h)
+006b1960   WARN SHARED_HEADER_AVAILABLE CSoundDef (engine/CSoundDef.h)
+006b1960   WARN SHARED_HEADER_AVAILABLE CDefinitionManager (engine/CDefinitionManager.h)
+006b1960   WARN SHARED_HEADER_AVAILABLE CGameDefinitionManager (engine/CGameDefinitionManager.h)
+006b1960   RELOCATION_MATCH PASS   CAtmosProcess
+0093ca60   RELOCATION_MATCH PASS   Cleanup
+
+WINS: 6
+  0042e98f RELOCATION_MATCH CNewFrontendGameComponent::?Init2@CNewFrontendGameComponent@@AAEXXZ
+  004941f2 RELOCATION_MATCH std::vector::?_M_insert_overflow@?$vector@VCEmbeddedHighlight@CSubtitleRenderer@@V?$allocator@VCEmbeddedHighlight@CSubtitleRenderer@@@std@@@std@@IAEXPAVCEmbeddedHighlight@CSubtitleRenderer@@ABV34@ABU__false_type@2@I_N@Z
+  0053cd69 RELOCATION_MATCH std::vector::?erase@?$vector@V?$map@KVCUIState@NUISystem@@U?$less@K@std@@V?$allocator@U?$pair@$$CBKVCUIState@NUISystem@@@std@@@4@@std@@V?$allocator@V?$map@KVCUIState@NUISystem@@U?$less@K@std@@V?$allocator@U?$pair@$$CBKVCUIState@NUISystem@@@std@@@4@@std@@@2@@std@@QAEPAV?$map@KVCUIState@NUISystem@@U?$less@K@std@@V?$allocator@U?$pair@$$CBKVCUIState@NUISystem@@@std@@@4@@2@PAV32@0@Z
+  005798a3 RELOCATION_MATCH std::vector::?erase@?$vector@UExperienceSpendInfo@CTCInventoryExperience@@V?$allocator@UExperienceSpendInfo@CTCInventoryExperience@@@std@@@std@@QAEPAUExperienceSpendInfo@CTCInventoryExperience@@PAU34@0@Z
+  006b1960 RELOCATION_MATCH CAtmosProcess::??0CAtmosProcess@@QAE@XZ
+  0093ca60 RELOCATION_MATCH CAIStateGroup_NonVillageGuardPatrol::?Cleanup@CAIStateGroup_NonVillageGuardPatrol@@UAEXXZ
+addr       parity           behav  name
+004695b3   RELOCATION_MATCH PASS   insert_unique
+004e3526   WARN STANDIN_LEAF ?_M_insert_overflow@?$vector@U?$pair@VCCharString@@VCRegisteredTCInfo@CTCBase@@@std@@V?$allocator@U?$pair@VCCharString@@VCRegisteredTCInfo@CTCBase@@@std@@@2@@std@@IAEXPAU?$pair@VCCharString@@VCRegisteredTCInfo@CTCBase@@@2@ABU32@ABU__false_type@2@I_N@Z (catalog _global::Vector_GrowReserve; names another function)
+004e3526   RELOCATION_MATCH PASS   Vector_GrowReserve
+0056f177   RELOCATION_MATCH PASS   GetExperienceStatPic
+0058034c   RELOCATION_MATCH PASS   erase
+00794d90   RELOCATION_MATCH PASS   CancelMove
+0093cab0   RELOCATION_MATCH PASS   FindNextGuardPatrolPosition
+
+WINS: 6
+  004695b3 RELOCATION_MATCH std::_Rb_tree<long, std::pair<long const, CBlendedParticleEffectSet>, std::_Select1st<std::pair<long const, CBlendedParticleEffectSet> >, std::less<long >, std::allocator<std::pair<long const, CBlendedParticleEffectSet> > >::?insert_unique@?$_Rb_tree@JU?$pair@$$CBJVCBlendedParticleEffectSet@@@std@@U?$_Select1st@U?$pair@$$CBJVCBlendedParticleEffectSet@@@std@@@2@U?$less@J@2@V?$allocator@U?$pair@$$CBJVCBlendedParticleEffectSet@@@std@@@2@@std@@QAE?AU?$pair@U?$_Rb_tree_iterator@U?$pair@$$CBJVCBlendedParticleEffectSet@@@std@@U?$_Nonconst_traits@U?$pair@$$CBJVCBlendedParticleEffectSet@@@std@@@2@@std@@_N@2@ABU?$pair@$$CBJVCBlendedParticleEffectSet@@@2@@Z
+  004e3526 RELOCATION_MATCH std::vector<std::pair<CCharString, CTCBase::CRegisteredTCInfo>>::?_M_insert_overflow@?$vector@U?$pair@VCCharString@@VCRegisteredTCInfo@CTCBase@@@std@@V?$allocator@U?$pair@VCCharString@@VCRegisteredTCInfo@CTCBase@@@std@@@2@@std@@IAEXPAU?$pair@VCCharString@@VCRegisteredTCInfo@CTCBase@@@2@ABU32@ABU__false_type@2@I_N@Z
+  0056f177 RELOCATION_MATCH CTCInventoryExperience::?GetExperienceStatPic@CTCInventoryExperience@@QAEPAVCComponent@NUISystem@@W4EHeroTrainableStatType@@@Z
+  0058034c RELOCATION_MATCH std::vector::?erase@?$vector@VCHeroMarriageInfo@@V?$allocator@VCHeroMarriageInfo@@@std@@@std@@QAEPAVCHeroMarriageInfo@@PAV3@0@Z
+  00794d90 RELOCATION_MATCH CTCUnholyPower::?CancelMove@CTCUnholyPower@@QAEXXZ
+  0093cab0 RELOCATION_MATCH CAIStateGroup_NonVillageGuardPatrol::?FindNextGuardPatrolPosition@CAIStateGroup_NonVillageGuardPatrol@@AAEXXZ

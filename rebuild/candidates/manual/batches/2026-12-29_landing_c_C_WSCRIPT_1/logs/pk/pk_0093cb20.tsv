@@ -1,0 +1,9 @@
+# leaf ?Update@CAIStateGroup_NonVillageGuardPatrol@@UAEXXZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	25	-	n	n	??0C3DVector@@QAE@ABV0@@Z
+NOADDR	NOADDR	-	-	pickany	7	-	n	n	?PeekNextNode@CThingTrackNode@@QBEPBV1@XZ
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	??1?$CIntelligentPointer@$$CBVCThingTrackNode@@@@UAE@XZ
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	?Get@?$CIntelligentPointer@$$CBVCThingTrackNode@@@@QBEPBVCThingTrackNode@@XZ
+EQ	EQ	00861800	b,c	pickany	26	26	n	n	??4?$CIntelligentPointer@$$CBVCThingTrackNode@@@@QAEAAV0@ABV0@@Z
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	?SetPointer@?$CIntelligentPointer@$$CBVCThingTrackNode@@@@AAEXPBVCThingTrackNode@@@Z
+EQ	EQ	0065e0f8	b,c	pickany	31	31	n	n	??0?$CIntelligentPointer@$$CBVCThingTrackNode@@@@QAE@PBVCThingTrackNode@@@Z
+EQ	EQ	0065e117	c	pickany	28	28	n	y	??_G?$CIntelligentPointer@$$CBVCThingTrackNode@@@@UAEPAXI@Z

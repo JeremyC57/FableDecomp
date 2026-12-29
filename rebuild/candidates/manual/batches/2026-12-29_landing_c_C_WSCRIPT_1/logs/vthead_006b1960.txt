@@ -1,0 +1,7 @@
+006b1960.obj ??_7?$CIntelligentPointer@VCThingMarker@@@@6B@ retail 0125a860 slots 1 OK notes 1
+  0 OK 0065d863 ??_E?$CIntelligentPointer@VCThingMarker@@@@UAEPAXI@Z NOTE ??_G bytes NEQ vs the retail slot (30; NOTE for template helpers only, BAD otherwise; ruling 9 allows ??_G names; the copy is pk_all's to judge)
+006b1960.obj ??_7CAtmosMap@CASoundManager@@6B@ retail 0125d470 slots 2 OK notes 0
+006b1960.obj ??_7CMyAtmosMap@CAtmosProcess@@6B@ retail 0125d47c slots 2 BAD notes 0
+  0 BAD 006b1580 ?GetBlockValue@CMyAtmosMap@CAtmosProcess@@UAEJABVC2DCoordI@@@Z want ?GetBlockValue@CMyAtmosMap@@UAEJABVC2DCoordI@@@Z
+  1 BAD 006b15c0 ?GetBlockHeight@CMyAtmosMap@CAtmosProcess@@UAEMABVC2DCoordI@@@Z want ?GetBlockHeight@CMyAtmosMap@@UAEMABVC2DCoordI@@@Z
+GATE2 BAD

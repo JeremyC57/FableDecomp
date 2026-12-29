@@ -1,0 +1,9 @@
+??$ReadType@J@CDataInputStream@@QAEJXZ
+??0CAbilityTrackLevelDef@@QAE@XZ
+??1CAbilityTrackLevelDef@@UAE@XZ
+??A?$vector@VCAbilityTrackLevelDef@@V?$allocator@VCAbilityTrackLevelDef@@@std@@@std@@QAEAAVCAbilityTrackLevelDef@@I@Z
+?Read@CDataInputStream@@QAEXPAXJ@Z
+?ReadSLONG@CDataInputStream@@QAEJXZ
+?begin@?$vector@VCAbilityTrackLevelDef@@V?$allocator@VCAbilityTrackLevelDef@@@std@@@std@@QAEPAVCAbilityTrackLevelDef@@XZ
+?resize@?$vector@VCAbilityTrackLevelDef@@V?$allocator@VCAbilityTrackLevelDef@@@std@@@std@@QAEXI@Z
+?size@?$vector@VCAbilityTrackLevelDef@@V?$allocator@VCAbilityTrackLevelDef@@@std@@@std@@QBEIXZ

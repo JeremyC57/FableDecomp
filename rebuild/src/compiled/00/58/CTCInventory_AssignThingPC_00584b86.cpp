@@ -1,7 +1,7 @@
 // CTCInventory::AssignThingPC(long, unsigned long, NUISystem::CComponent*) -- puts a thing into a PC quick-access slot: records it (SetThingAsQuickAccessItem), marks the container's old contents (the empty item, or the previous assignment icon) for deletion, creates a fresh assignment icon showing the thing's graphic, and gives it its actions: dropped nowhere = unassign this slot; dropped nowhere again = re-arm the spell / expression-item assignment; dropped on another slot = assign swapping (thing or spell's ability, and this slot); the icon watches mouse movement and becomes the container's contents
 // Leaf: ?AssignThingPC@CTCInventory@@QAEXJKPAVCComponent@NUISystem@@@Z
-// Retail: Fable.exe (TLC, VC7.1) @ 0x00584B86, 854 bytes, thiscall `leave ; ret 0Ch`; frame-pointer size TU (optimize("y",off) +
-//   ("s",on)), frame 0x34. Identity: Ego_r.pdb / FableWin.pdb ?AssignThingPC@CTCInventory@@QAEXJKPAVCComponent@NUISystem@@@Z; the
+// Retail: Fable.exe (TLC, VC7.1) @ 0x00584B86, 854 bytes, thiscall `leave ; ret 0Ch`; frame-pointer size TU (optimize("s",on)),
+//   frame 0x34. Identity: Ego_r.pdb / FableWin.pdb ?AssignThingPC@CTCInventory@@QAEXJKPAVCComponent@NUISystem@@@Z; the
 //   landed AssignThingSwappingPC 0x00584EDC calls it twice.
 // Callees: CTCInventory::SetThingAsQuickAccessItem 0x00584157; NUISystem::CManager::GetInstance 0x0041E5F2 / CreateComponent 0x0041DB1D;
 //   CCharString 0x0099EBF0 / ~ 0x0099EAE0; CComponent FindChild (slot 3), AddChildDynamically (60), SetDeletion (62), AddActionOnDropped
@@ -17,20 +17,19 @@
 //   handles' addresses from escaping: their dead `Object = 0` stores vanish and `this` shares its spill slot with the ability handle
 //   (frame 0x34, as retail). The swap action's slot parameter is pushed in both arms; the spell arm's tail then cross-jumps into the
 //   thing arm (retail's block order), where one shared push after the if/else lays the arms out consecutively.
-// Header: overlay FABLE_RETAIL_CTCINVENTORY_ASSIGNTHINGPC (hdr/engine/CTCInventory.h: the two declarations). CAbilityDef has no shared
-//   header (only _quarantine/): a local class on the shared CSubDefClassBase with the Ego_r.pdb member Ability at +0x28 and the inline
-//   StatGetTypeName of the landed 0x005936C2.
+// Header: overlay FABLE_RETAIL_CTCINVENTORY_ASSIGNTHINGPC (hdr/engine/CTCInventory.h: the two declarations). CAbilityDef comes
+//   from engine/CAbilityDef.h (Ability +0x28) with its inline StatGetTypeName (FABLE_RETAIL_CABILITYDEF_STATGETTYPENAME).
 // Locals: previous, manager, old, deletion, icon, sprite, action, isSpell, def, ability, swap are descriptive names.
 // DEF50 (R48-3 category B): the CActionParam inline-dtor opt-ins, so this TU's pick-any ??_GCActionParam* copies expand the
 // inline dtor as retail's 0x0041C88F / 0x0041C8C5 / 0x0047CE87 / 0x0047CEBD do. Row code unchanged.
 #define FABLE_RETAIL_CACTIONPARAMSLONG_INLINE_DTOR_PASS27
 #define FABLE_RETAIL_CACTIONPARAMULONG_INLINE_DTOR
-#pragma optimize("s", on)
 #define FABLE_RETAIL_CCOUNTEDPOINTER_RELEASEDATA
 #define FABLE_RETAIL_CCOUNTEDPOINTER_CALLED_CTOR
 #define FABLE_RETAIL_CCHARSTRING
 #define FABLE_RETAIL_CWIDESTRING
 #define FABLE_RETAIL_STLP_MAP
+#define FABLE_RETAIL_STLP_FALSE_TAG_POD
 #define FABLE_RETAIL_STLP_LIST
 #define FABLE_RETAIL_CTCBASE
 #define FABLE_RETAIL_CTCINVENTORYBASE
@@ -55,8 +54,11 @@
 #define FABLE_RETAIL_CDEFCLASSBASE_GETSUBDEF_BODY
 #define FABLE_RETAIL_CWORLD
 #define FABLE_RETAIL_CWORLD_PEEKDEFINITIONMANAGER
+#define FABLE_RETAIL_CACTION_ORIGINAL_DTOR_DECL_PASS26   // 0x0053FD00 as in Fable.exe
 #include "stlport/fable_containers.h"
 #include "stlport/fable_map.h"
+// Size mode starts behind the STLport headers: their small functions (operator!= 0x0041C7C0 / 0x0041C830, _M_incr 0x0041C7A0) are speed-optimized in Fable.exe.
+#pragma optimize("s", on)
 #include "fable_string.h"
 #include "engine/CSubDefClassBase.h"
 #include "engine/ETCInterfaceType.h"
@@ -73,23 +75,17 @@
 #include "engine/CWorld.h"
 #include "engine/CGameDefinitionManager.h"
 #include "engine/CThingObjectDef.h"
-#include "engine/EHeroAbility.h"
+#define FABLE_RETAIL_CDEFSTRINGTABLE
+#define FABLE_RETAIL_CABILITYDEF_STATGETTYPENAME
+#include "engine/CAbilityDef.h"
 
 using NUISystem::CComponent;
 using NUISystem::CAction;
 using NUISystem::CActionParamSLONG;
 using NUISystem::CActionParamULONG;
 
-// CAbilityDef has no shared header: RTTI .?AVCAbilityDef@@ : CSubDefClassBase (sizeof 0x25), Ego_r.pdb member Ability +0x28.
-class CAbilityDef : public CSubDefClassBase {
-public:
-    static CCharString FABLE_FASTCALL StatGetTypeName() { return CCharString("CAbilityDef", -1); }   // ?StatGetTypeName@CAbilityDef@@SI?AVCCharString@@XZ (inline)
-    EHeroAbility Ability;                                            // +0x28
-};
-
-// DEF50 (R48-3 category B): optimize("y", off) is scoped to this function (it was file-wide), so the TU's pick-any copies
+// No optimize("y", off): size mode gives this function its frame pointer by itself, and the TU's pick-any copies
 // (the CActionParam ??_G, list<CActionParam*> insert / _M_create_node, ...) build frame-pointer-omitted as retail's.
-#pragma optimize("y", off)
 void CTCInventory::AssignThingPC(long thingIndex, unsigned long slot, CComponent* container)
 {
     long previous = QuickAccessItems[slot];
@@ -144,4 +140,3 @@ void CTCInventory::AssignThingPC(long thingIndex, unsigned long slot, CComponent
     icon->AddActionOnDropped(swap);
     container->AddChildDynamically(icon);
 }
-#pragma optimize("y", on)

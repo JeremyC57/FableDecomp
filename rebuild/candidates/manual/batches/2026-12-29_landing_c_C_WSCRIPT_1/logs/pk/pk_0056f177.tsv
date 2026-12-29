@@ -1,0 +1,5 @@
+# leaf ?GetExperienceStatPic@CTCInventoryExperience@@QAEPAVCComponent@NUISystem@@W4EHeroTrainableStatType@@@Z  source_a=yes  
+EQ	EQ	0041ba30	a,b	pickany	25	25	y	y	??0?$CCountedPointer@VCGraphicDataBank@@@@QAE@ABV0@@Z
+EQ	EQ	004194b5	b	pickany	5	5	n	n	??1?$CCountedPointer@VCGraphicDataBank@@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??C?$CCountedPointer@VCGraphicDataBank@@@@QBEPAVCGraphicDataBank@@XZ
+NOADDR	NOADDR	-	-	pickany	20	-	n	n	?GetGraphicsBank@CManager@NUISystem@@QAE?AV?$CCountedPointer@VCGraphicDataBank@@@@XZ

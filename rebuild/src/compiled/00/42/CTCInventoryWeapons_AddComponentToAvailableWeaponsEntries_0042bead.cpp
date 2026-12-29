@@ -20,3 +20,7 @@ void CTCInventoryWeapons::AddComponentToAvailableWeaponsEntries(NUISystem::CComp
 {
     AvailableWeaponsEntries.push_back(entry);
 }
+
+#ifdef _MSC_VER
+#pragma optimize("s", on)   // mode at the end of the file = mode of the template copies: size
+#endif

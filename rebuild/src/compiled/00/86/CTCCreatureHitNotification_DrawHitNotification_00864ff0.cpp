@@ -45,3 +45,7 @@ void CTCCreatureHitNotification::DrawHitNotification(const CEnginePrimitivePrepa
             0.0f, current_time, 100.0f, 0.0f, ENGINE_INTERPOLATION_SET_DEFAULT));
     }
 }
+
+#ifdef _MSC_VER
+#pragma optimize("s", on)   // mode at the end of the file = mode of the template copies: size
+#endif

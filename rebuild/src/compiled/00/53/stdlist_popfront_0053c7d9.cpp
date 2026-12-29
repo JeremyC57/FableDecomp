@@ -14,3 +14,7 @@
 #include "stlport/fable_containers.h"
 namespace NUISystem { class CList; }
 template void std::list<NUISystem::CList*>::pop_front();
+
+#ifdef _MSC_VER
+#pragma optimize("s", on)   // mode at the end of the file = mode of the template copies: size
+#endif

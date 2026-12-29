@@ -6,7 +6,6 @@
 //   Its callee _M_insert 0x004E5BA7 is the same instance. STLport 4.6.2 source, descriptive-by-library. Was the stand-in
 //   `CRetailTree_longkey_ins004e5ba7::insert`; now an explicit instantiation over stlport/fable_map.h (FABLE_RETAIL_STLP_MAP body;
 //   FABLE_RETAIL_PASS22_LIP_SYNC_SAMPLE_READ: out-of-line _M_decrement), the landed 0x0042CEE3 pattern.
-#pragma optimize("y", off)
 #pragma optimize("s", on)
 #define FABLE_RETAIL_STLP_MAP
 #define FABLE_RETAIL_PASS22_LIP_SYNC_SAMPLE_READ
@@ -14,11 +13,7 @@
 #define FABLE_RETAIL_CCHARSTRING
 #define FABLE_RETAIL_CDEFSTRINGTABLE
 #define FABLE_RETAIL_CDEFSTRING_COMPARE_FRIEND
-#include "engine/CDefString.h"
-template<class T> class CCompareDefString {   // Ego_r.pdb / FableWin.pdb ??R?$CCompareDefString@J@@QBE_NABVCDefString@@0@Z; no shared header
-public:
-    bool operator()(const CDefString& a, const CDefString& b) const { return a.TablePos < b.TablePos; }
-};
+#include "engine/CFireEffectCreationSet.h"   // CDefString and CCompareDefString (both PDBs: ??R?$CCompareDefString@J@@QBE_NABVCDefString@@0@Z)
 namespace std {
 template pair<_Rb_tree<CDefString, pair<CDefString const, long>, _Select1st<pair<CDefString const, long> >, CCompareDefString<long>, allocator<pair<CDefString const, long> > >::iterator, bool> _Rb_tree<CDefString, pair<CDefString const, long>, _Select1st<pair<CDefString const, long> >, CCompareDefString<long>, allocator<pair<CDefString const, long> > >::insert_unique(const pair<CDefString const, long>&);
 }

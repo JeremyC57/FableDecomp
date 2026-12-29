@@ -20,6 +20,10 @@ public:
 #endif
     virtual bool IsRunnable();                                              // 0x0093CC60
 private:
+#ifdef FABLE_RETAIL_CAISTATEGROUP_NONVILLAGEGUARDPATROL_FINDNEXT
+    // Opt-in (row 0x0093CAB0): Ego_r.pdb, FableWin.pdb and Ego_d.pdb ?FindNextGuardPatrolPosition@CAIStateGroup_NonVillageGuardPatrol@@AAEXXZ (private). Declaration only.
+    void FindNextGuardPatrolPosition();                                     // 0x0093CAB0
+#endif
     CIntelligentPointer<const CThingTrackNode> CurrentGuardpostThing;       // +0x14
 };
 FABLE_STATIC_ASSERT_AT(15, sizeof(CAIStateGroup_NonVillageGuardPatrol) == 0x1c);

@@ -10,6 +10,7 @@
 #define FABLE_RETAIL_BASE_OBJECT
 #define FABLE_RETAIL_CVILLAGETASKCARRYCRATE
 #include "engine/CVillageTaskCarryCrate.h"
+#define FABLE_SIZE_DELETING_DTOR_ITEM CVillageTaskBase   // the deleting destructor 0x0065E3A3 is size mode in Fable.exe (28 bytes), this row speed mode
+#include "engine/CIntelligentPointer_SizeDeletingDtor.h"
 
 template CIntelligentPointer<CVillageTaskBase>::CIntelligentPointer(CIntelligentPointer<CVillageTaskCarryCrate>&);
-

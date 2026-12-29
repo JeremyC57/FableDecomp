@@ -17,7 +17,6 @@
 // Shape: the shared engine/CPersistContext.h body (FABLE_RETAIL_CPERSISTCONTEXT_TRANSFERVECTOROFSUBCOMPONENTS) instantiated for CQuickAccessItemButtonGuiDef
 //   (engine/CQuickAccessItemButtonGuiDef.h retail model); its `count > 0` test ahead of the load loop gives retail's inline-read registers.
 #define FABLE_RETAIL_STLP_VECTOR_RESIZE_VALUE_DECL_ONLY
-#pragma optimize("y", off)
 #pragma optimize("s", on)
 #define FABLE_RETAIL_CCHARSTRING
 #define FABLE_RETAIL_CWIDESTRING
