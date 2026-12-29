@@ -1,6 +1,6 @@
 # C_NMIX_1: the two full-HRTF renderers get their classes, and 14 rows of the mixer the platform object
 
-Account C kit, made on C's second machine. 57 rows, 30 new tests and 27 revised ones, 2 new shared headers, one shared header with one switch that is off by default. No own function changes a byte, no compiler flag changes. Built with VC7.1 RTM (cl 13.10.3077) at 6abb1be221, gated at GATEDSHA.
+Account C kit, made on C's second machine. 57 rows, 30 new tests and 27 revised ones, 2 new shared headers, one shared header with one switch that is off by default. No own function changes a byte, no compiler flag changes. Built with VC7.1 RTM (cl 13.10.3077) at 6abb1be221, gated at 692a9641d7.
 
 **On top: what needs reading**
 
@@ -30,7 +30,7 @@ The three tests of the owner, in one line each: *matches retail:* own functions 
 
 New ones: none. At HEAD the unused two were constructors of the made-up classes. The copies of the two deleting destructors have their homes in this kit (0x00C70A30, 0x00C71400).
 
-**Pairs of HEAD that the check before the build let through: 3 lines, three names, one row.** 0x00C6CC60 holds strong copies of `MixDelayTap` 0x00C6CC10, `MixDelayTapRampDown` 0x00C6CB80 and `MixDelayTapRampUp` 0x00C6CAF0, whose homes are strong too. HEAD has the same three; the user allowed old pairs on 2026-12-28. logs/HEAD_PAIRS.tsv, control in logs/HEAD_PAIRS_CONTROL.txt. The cure is one source file for the four functions, as in Fable.exe; it is not in this kit.
+**Pairs of HEAD that the check before the build let through: 3 lines, three names, one row.** 0x00C6CC60 holds strong copies of `MixDelayTap` 0x00C6CC10, `MixDelayTapRampDown` 0x00C6CB80 and `MixDelayTapRampUp` 0x00C6CAF0, whose homes are strong too. HEAD has the same three. What let them through is one early check of this builder's own build line (clash_t.py, before the build; the user's answer of 2026-12-28 for it: "Let old ones through"): it passes only pairs that HEAD has with the same name, home, row and selections. The full gate is unchanged and knows no such list; its step 6b compares with HEAD by itself and passed with "0 clashes, 3 HEAD debt" (logs/land_check.log). logs/HEAD_PAIRS.tsv, control in logs/HEAD_PAIRS_CONTROL.txt. The cure is one source file for the four functions, as in Fable.exe; it is not in this kit.
 
 ## 1. The two classes
 
