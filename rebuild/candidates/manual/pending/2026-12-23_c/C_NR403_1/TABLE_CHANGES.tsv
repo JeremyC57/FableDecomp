@@ -1,0 +1,28 @@
+action	symbol	target	witness	note
+delete	??_7CIntelligentPointer@@6B@	01237f14	00935530	respell_batch C_NR403_1: every binder of this spelling is respelt (00935530)
+delete	??_7CIntelligentPointer@@6B@	0125aaec	00669230	respell_batch C_NR403_1: every binder of this spelling is respelt (00669230)
+delete	??_7CIntelligentPointer@@6B@	01264bac	00812890	respell_batch C_NR403_1: every binder of this spelling is respelt (00812890)
+delete	??_7CIntelligentPointer@@6B@	0126552c	00712c20	respell_batch C_NR403_1: every binder of this spelling is respelt (00712c20,00712c80,00713850)
+delete	?Allocate@?$CSmallVector@VCEntry@CThingComponentSet@@$07@@QAEXK@Z	00463b30	00463ae0	respell_batch C_NR403_1: every binder of this spelling is respelt (00463ae0,00463b30)
+delete	?ConfiscateAllItems@InventoryMethods@@QAEXXZ	005bfa8e	008986d0	respell_batch C_NR403_1: every binder of this spelling is respelt (008986d0)
+delete	?ConfiscateAllItemsOfType@InventoryMethods@@QAEXJ@Z	005bfac6	00898840	respell_batch C_NR403_1: every binder of this spelling is respelt (00898840)
+delete	?Copy@CSmallVectorComponentEntries@@QAEXABU1@@Z	00463ae0	00463950	respell_batch C_NR403_1: every binder of this spelling is respelt (00463950)
+delete	?Copy@CSub@@QAEXPBU1@@Z	00456263	00456244	respell_batch C_NR403_1: every binder of this spelling is respelt (00456244)
+delete	?DoIt@@YIXPAX@Z	005bfa8e	008987e0	respell_batch C_NR403_1: every binder of this spelling is respelt (008987e0)
+delete	?GetPThing@CGameScriptThing@@QAEPAVCThing@@XZ	006af520	00744d00	respell_batch C_NR403_1: every binder of this spelling is respelt (00744d00)
+delete	?SetKiller@CThingDeadCreature@@QAEXPAVCThing@@@Z	00669230	00663f50	respell_batch C_NR403_1: every binder of this spelling is respelt (00663f50)
+delete	?Xfer_00469c3e@CPersistContext@@QAEXPAX@Z	00469c3e	00469c2e	respell_batch C_NR403_1: every binder of this spelling is respelt (00469c2e)
+add	?Copy@CTextureReplacementDef@@UAEXPBVCDefClassBase@@@Z	00456244	00456244	respell_batch C_NR403_1: the PDB spelling, bound by 00456244
+add	??4?$vector@VCEntry@CTextureReplacementDef@@V?$allocator@VCEntry@CTextureReplacementDef@@@std@@@std@@QAEAAV01@ABV01@@Z	00456263	00456244	respell_batch C_NR403_1: the PDB spelling, bound by 00456244
+add	?Copy@?$CSmallVector@VCEntry@CThingComponentSet@@$07@@IAEXABV1@@Z	00463ae0	00463950	respell_batch C_NR403_1: the PDB spelling, bound by 00463950
+add	?Allocate@?$CSmallVector@VCEntry@CThingComponentSet@@$07@@IAEXK@Z	00463b30	00463ae0	respell_batch C_NR403_1: the PDB spelling, bound by 00463ae0
+add	??0?$CIntelligentPointer@VCThingCreatureBase@@@@QAE@XZ	004d67a6	004d67a6	respell_batch C_NR403_1: the PDB spelling, bound by 004d67a6
+add	?SetKiller@CThingDeadCreature@@QAEXPBVCThingCreatureBase@@@Z	00669230	00663f50	respell_batch C_NR403_1: the PDB spelling, bound by 00663f50
+add	??$GetPTarget@VCThingCreatureBase@@@CMessageEvent@@QBEPAVCThingCreatureBase@@XZ	006af520	00744d00	respell_batch C_NR403_1: the PDB spelling, bound by 00744d00
+add	??0CGroupMemberData@@QAE@PBVCThingAICreature@@_NKK@Z	00812890	00812890	respell_batch C_NR403_1: the PDB spelling, bound by 00812890
+add	?ConfiscateAllHeroItems@CGameScriptInterface@@UBEXXZ	008986d0	008986d0	respell_batch C_NR403_1: the PDB spelling, bound by 008986d0
+add	?ConfiscateAllItems@CTCInventoryBase@NInventory@@QAEXXZ	005bfa8e	008986d0	respell_batch C_NR403_1: the PDB spelling, bound by 008986d0
+add	?ConfiscateAllHeroWeapons@CGameScriptInterface@@UBEXXZ	008987e0	008987e0	respell_batch C_NR403_1: the PDB spelling, bound by 008987e0
+add	?ConfiscateItemsOfTypeFromHero@CGameScriptInterface@@UBEXABVCCharString@@@Z	00898840	00898840	respell_batch C_NR403_1: the PDB spelling, bound by 00898840
+add	?ConfiscateAllItemsOfType@CTCInventoryBase@NInventory@@QAEXJ@Z	005bfac6	00898840	respell_batch C_NR403_1: the PDB spelling, bound by 00898840
+add	?Cleanup@CAIStateGroup_MinionFaceHero@@UAEXXZ	00935530	00935530	respell_batch C_NR403_1: the PDB spelling, bound by 00935530
