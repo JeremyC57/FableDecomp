@@ -99,3 +99,10 @@ A NEW unused copy that still differs after the forms of 05:06 is not decided by 
 
 ## Added 06:25 (coordinator): shared headers, text outside switches
 The header gate compares preprocessed TEXT. A change outside a switch is only possible when EVERY reader whose text changes is a row of the kit; "the objects are the same" is not enough. Else: one switch, off by default, with today's text letter for letter in the other branch, and a LATER_ROWS line in the README for the step that moves the other readers. Callers of a member whose decorated name changes (type, access) are rows of the kit; give the count.
+
+## Added 06:30 (coordinator, after an expert's check): NEW unused copies that differ are NOT allowed; look for the cause, in this order
+0. The forms of 05:06 (mode at the end of the file, the home row's switches).
+1. Is the TABLE wrong? Search Fable.exe for a body with the copy's bytes AND its call targets. Example CArray<C3DVector>: ??0 (19 bytes) is 0075f6a0 and ??4 is 00b15bb0; the tables gave the std::vector homes 006f0810 / 0075b8d0, because two rows (00bd8b30, 00b21dd0) bound them through a local made-up CArray. Compare with these two, and look for the same pattern with CArray of other types.
+2. Is the UNIT wrong? An ordinary function, an explicit instantiation or an address taken makes VC7.1 write out every inline helper on the way, even when all are expanded. A function that its real caller reaches through an inline VIRTUAL member whose class table is named (the constructor in the same unit) has them expanded and not written. Example 004618c9: as a thin row of 00458573 (constructor of CArmourDef, CArmourDef::Transfer inline) it has its 65 bytes and no operator++ copy.
+3. A thin row is compared with HEAD's object of its UNIT, not of the row: a copy may only look new.
+What is left keeps HEAD's text in the row and gets a line in $S/swarm/NEW_UNUSED_COPIES.tsv with the forms tried.
