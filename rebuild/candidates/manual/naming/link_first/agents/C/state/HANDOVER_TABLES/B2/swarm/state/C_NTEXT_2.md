@@ -1,4 +1,4 @@
-# C_NTEXT_2 (lane 4, folder lanes/CD2/nt2) - PREPARE, 29 December
+# C_NTEXT_2 (lane 4, folder lanes/CD2/nt2) - PREPARED, CHECKED; CURE of 29 December 12:16 (last section)
 - Base 4c8d6bf941 (lane head). 91 rows = 104 of the order - 00706640 (C_NR402_1 has it) - 9 with nothing to do - 7 left out (005b1a43 005b1a8d 005cc6c0 006b6560 006f25a0 00748af0 00bdb8e0: gate step 6b stops at copies in rows of C_NCURE_1, 5, 6, 7, 17, 19, C_NMIX_5 and in 00bdbb70, 005aecc0 (no kit); finished texts and tests in nt2/later) + 4 joined (005bba28 005bc29e as home and caller; 0058148d 00689370 as inline homes, HOME_CHANGE.tsv, need the MAY list of account A).
 - Texts: cure/ROW.cpp = whole hand-made texts (copied to src/ by r5.sh); rows without a cure/ file keep the prepared text in src/. Headers: hdrs.txt, mkhdr.sh writes hdr/, t/ and the 22 diffs in swarm/hdr/C_NTEXT_2 (all switches off by default; overlaps in OVERLAPS.tsv).
 - Tests: gent.py + gent1..6.py write tests/ROW.cpp (stubs gens.py), each links its own object; run7.sh ROW.. builds and runs, ctl3.py ROW.. makes the deliberate errors in the linked program (ctl.log).
@@ -9,3 +9,11 @@
 - Not built (order: preparation first).
 - State: all preparation done (r5.log, r6.log: 91 EQUAL to Fable.exe, 6b PASS 0 clashes, VT6 PASS, 91 tests PASS); waits for main: header diffs and the three MAY addresses. nt2/x was deleted, hobj.sh makes it again.
 - 29 December 12:2x, orders of main 08:58, 10:42, 11:31, 11:52 carried out: 006aeb60 has the PDB name on the shared header (namepairs.py: 0 pairs); CTCHeroAttachableAppearanceModifiers.h has the _CMODIFIERENTRY_VISIBLE text of C_NENGINE_1 word for word; Fill() without volatile in all 91 tests (volat.py 0 and 0), tests and error control again (91 PASS, 757 / 740, r7.log); twicebody.py 0; no noinline / auto_inline line in the kit; head comments read against the code, 10 corrected, their objects are the same (r8.log); readers again, 5,357 rows, only the six __FILE__ ones differ; 0070d030 stays with its Leaf.
+
+## CURE after the check (29 December 12:16 to 13:xx)
+- 006baa40 = ??0?$CPersistTraits@VCFaction@@@@QAE@XZ (FableWin.pdb 0x02446F00), explicit instantiation from engine/CPersistTraits.h. 00ae6c70 = vector<CParticleConstraintDebugLine>: the element of CParticleProgram::GetDebugLines 0x00AE2550 (dz.py: its growth code is expanded there), Fable.exe has no CParticleScriptParser; members from Ego_r.pdb, no shared header.
+- floor line out of 0068b2e0 0068b7c0 00691130; closeEvent takes GAME_EVENT_CLOSE_HERO_INFO_SCREEN (27 in all three PDBs): 23rd header diff, EGameEventType.diff, one switch, order of main 12:17. 0056e674: Result is an EHeroAbility, no cast.
+- ctl3.py: where the bytes of a function stand more than once, only the own place (first in .text) is changed; the ten rows without offset, constant, condition or store get int3 plus call target, argument offset, ret number. Tests of 006a73f0 and 006dd740 now also see a wrong `ret`.
+- r9.sh repeats everything (log r9.log, end word R9DONE).
+- The MAY list with 0058148d 00689370 00612980 (account A 12:04) is not in the lane head 4c8d6bf941: the build needs a head that has it.
+- For a later kit: homes 00ae4ea0, 00ae4ee0 (and 00ae50e0, 00ae7290) belong to the same vector<CParticleConstraintDebugLine>.

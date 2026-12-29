@@ -1,0 +1,14 @@
+--- a/rebuild/include/engine/CTCHeroStats.h
++++ b/rebuild/include/engine/CTCHeroStats.h
+@@ -76,6 +76,11 @@
+     void GetWivesInMarriageState(std::list<const CThingAICreature*>& wives, EMarriageState state) const;   // 0x0057AE53
+     bool PeekMarriageInfo(unsigned __int64 uid, CHeroMarriageInfo& info) const;                          // 0x0057AC89
+ #endif
++#ifdef FABLE_RETAIL_CTCHEROSTATS_RESETDEATHDEFAULTS
++    // Opt-in (rows 0x0057A5A5, 0x0057A5B6, 0x00896FD0, 0x008970F0): all three PDBs, public. Declarations only: no layout change.
++    void ResetDeathRecoverMarkerNameToDefault();                          // 0x0057A5A5
++    void ResetWhetherToFailQuestOnDeathToDefault();                       // 0x0057A5B6
++#endif
+ #ifdef FABLE_RETAIL_CTCHEROSTATS_KICK_PASS23
+  // Both original PDBs: ordinary public CThing& constructor and kick method.
+ #ifndef FABLE_RETAIL_GREETING_PASS23
