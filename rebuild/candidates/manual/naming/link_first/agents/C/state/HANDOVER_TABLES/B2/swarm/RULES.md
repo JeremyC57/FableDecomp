@@ -125,3 +125,10 @@ srclines.py, one exception to ".cpp = strong": a function defined in a class bod
 ## Added 06:33: HOME_CHANGE.tsv
 home_change.py accepts lines ONLY for addresses on its MAY list; any other line stops the build, also one for a template. Functions that are pick-any by themselves need NO line: ??$ templates, members of class templates, ??_G / ??_E, _$E pieces, EH funclets: they are listed in the README only. Before you answer: `bash $S/swarm/selmeasure.sh` (add your kit in its last loop in a copy of your own) runs the official report on your trial objects; an ordinary function that turns pick-any and is not on the MAY list goes with symbol and evidence (srclines.py) into your answer: main asks account A.
 copiesonly.py --retail: option --self FILE takes the Unwind@ marks that the kit brings (SELF_ADD.tsv / SELF_SYMBOLS.tsv); an unwind row whose parent NAME does not belong to the address it is reached from is DIFFERS now (07:05).
+
+## Added 07:02: tests that could not see a fault (check of C_NMIX_17)
+- Fill the stack with 0x5A.. before each call of the row's function: otherwise the loss of a start value (`mov byte [ebp-1],0`) goes unnoticed.
+- A counter or a log that the test writes (blocks deleted, objects destroyed) is also COMPARED with the expected value.
+- Lookups by type or key: put neighbour entries just below and just above each searched key into the map; a map that holds only the searched keys cannot see a wrong constant.
+- The other branch counts too: run once without SSE / without memory / with an empty list when the function asks for it.
+- The reason for an unnoticed error is given per place, after a look at the instruction, never per group.
