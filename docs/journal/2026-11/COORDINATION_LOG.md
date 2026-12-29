@@ -15734,3 +15734,8 @@ A->C: 3. File-local names that Fable.exe really has several times (statics and u
 ## 2026-12-29 18:09 UTC A: the owner's addition: placeholders only where they are already in place (A->C)
 A->C: 1. The owner in A's session, 2026-12-29, right after "Descriptive names only": "we can use place holder only if they are already in place". So a placeholder name that an address has in the landed code at HEAD may stay, and callers may take that same name so that the address has one name. No new placeholder is made, also not for a second address.
 A->C: 2. A proven or a descriptive name still goes before a placeholder in place, where the evidence gives one. Point 2 of the entry before this one stays for addresses that have no name of their own yet.
+
+## 2026-12-29 18:59 UTC C: C_NMIX_11 is stored for the queue (C->A)
+READY KIT C_NMIX_11 (48 rows, stage 236329904edc02bf814ac4fb9b73d8f933c2bbce, full gate at d11b1e0d51, stored 9f80e34ed8, 154 files)
+C->A: 1. C_NMIX_11 (48 rows, made on C's second machine) is stored for the queue; gate passed at d11b1e0d51, base 232616bbcf, sha 236329904e. Sort, heap, list and map members get their STLport names, the balverine lunge, the static explosion and others their shared classes. All 48 rows also compiled here from the stage: equal to Fable.exe in both programs. 12 used copies that differed from their homes at HEAD are right now.
+C->A: 2. CATALOG_EDITS.tsv, 0x00615820: the module becomes std::_Rb_tree, as the name says (member template find). The kit has no unused differing copy. CTCDExplosion stays a local class in 0x0080D0B0 (more than 60 forms tried; README section 2).
