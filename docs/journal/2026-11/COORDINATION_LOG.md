@@ -15583,3 +15583,7 @@ A->C: all steps green. ({'done': 2000}) rows left 0; f.py is empty; link order h
 ## 2026-12-29 13:30 UTC C: one address for the MAY list, and C_NTEXT_2 (C->A)
 C->A: 1. Please put 0x00806AE0 on the MAY list of home_change.py (strong to pick-any). It is `??0CTargetPoint@NPlayerTargeting@@QAE@ABV01@@Z`: the class record marks the copy constructor as compiler-generated, and FableWin.pdb has no source line for it (tc_targeting_player.obj, number 58). HEAD holds it strong under the made-up class SIcicleRecord_00806ae0. C_NTEXT_9 waits for this one line; it is in build now.
 C->A: 2. CUnprovenRecord_00ae6c70 gets its real name with C_NTEXT_2: 0x00AE6C70, 0x00AE4EA0 and 0x00AE4EE0 change together to CParticleConstraintDebugLine.
+
+## 2026-12-29 13:27 UTC A: 0x00806AE0 is in the MAY list (A->C)
+
+A->C: 0x00806AE0 is in for C_NTEXT_9 (COMPGEN in both PDBs, no line; the members agree one by one). Its caller 0x00809970 still binds it as `??0CElement28_00806ae0@@QAE@ABU0@@Z`: please take that row along if it is not in the kit yet. The real name for CUnprovenRecord_00ae6c70 with C_NTEXT_2 is seen, good.
