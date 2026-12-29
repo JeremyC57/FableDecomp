@@ -1034,3 +1034,13 @@ Owner's words: "stop kit work until all preparation is done, then do kit work so
 - 06:1x OWNER on new unused copies: "I am unsure, please consult extra high effort agent. remember match retail bytes and behavior and clean portable c++". NOT an approval. Agent (xhigh) started, writes $S/research/consult_unused/REPORT.md. Then: tell the owner its findings + ask for the decision. Until then: not allowed.
 - 06:15 B2 batch 1 (C_NTEXT_7) and 2 (C_NHEAD_3) read+answered; pool header must go behind a switch.
 - 06:14 Expert agent's answer (REPORT.md): do NOT grant; both cases curable. Verified by main (compile + bytes). Orders in yes files of C_NR402_1 / C_NR407_5, rule in RULES.md, B2 told. OWNER still to be asked: may the two new functions 0075f6a0 00b15bb0 (CArray<C3DVector> copy ctor / operator=) have the bytes column from OUR object, like the 14? To claim: 00458573 004615fb 00461660 00461695 00461894 00bd8b30.
+- 06:27 localdefs.py (from B2) in swarm/tool; agent 'Try shared headers in prepared kits' works on C_NTEXT_10 C_NR3P3_1 C_NGDEL_1 C_NR407_1 (folder research/hdrtry). After it: read changed texts again.
+- 06:27 B2 batch 3 (C_NMIX_11) read, accepted.
+- 06:32 B2 batch 4 (C_NMIX_17) read, accepted; swarm/MAY_WANTED.tsv collects strong->pick-any for A.
+- 06:47 OWNER DECISION 15 (29 Dec, words: "Allow our code"), answer to: "May I add the two small functions at 0x0075F6A0 and 0x00B15BB0 the same way as the earlier 14, once our compiled code matches retail exactly?" -> yes, only these two (C_NR407_5). New unused differing copies: owner was unsure, expert advised no, stays NOT allowed (cures in RULES.md).
+- 06:48 C_NCURE_8 (91) cured, header accepted; its texts are to be read. C_NR407_5 agent resumed with the CArray cure + 2 new rows.
+- 06:49 C_NCURE_8 (91) read by main, FINISHED (prepared).
+- 06:49 header diffs C_NIPT2_1 C_NGDEL_1 C_NR3P3_1 C_NTEXT_10 C_NHEAD_5 (13) read, accepted.
+- 07:02 Tools: exe.py/copiesonly.py/retail.sh take the kit's own Unwind@ marks (SELF_SYMBOLS.tsv column 4), copiesonly.py checks the parent's name (from B2). Old ones in swarm/prev. Tested: 01214558/0121456a EQUAL, swapped names DIFFERS, wrong mark BAD, 16 landed unwind rows EQUAL, C_NR408_1 same exe.out. C_NR3P3_2: exe.out of 28/29 Dec restored; its lv is empty (gate stopped), exekit again after its gate.
+- 07:03 B2 C_NHEAD_3 (81) read, accepted but for IAudioStream GetLength/GetState names + m_44; answer sent.
+- 07:04 diffs C_NR402_1 CArmourDef.h, C_NCURE_14 CEngineSceneRenderStats.h accepted.
