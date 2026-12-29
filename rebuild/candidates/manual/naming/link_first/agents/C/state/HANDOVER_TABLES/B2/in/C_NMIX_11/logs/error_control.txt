@@ -1,0 +1,102 @@
+00403c60 PASS | without the object NO EXE
+    errors 4 noticed 4 
+004564b5 PASS | without the object NO EXE
+    errors 8 noticed 8 
+004585e0 PASS | without the object NO EXE
+    errors 2 noticed 2 
+0045887f PASS | without the object NO EXE
+    errors 2 noticed 2 
+0045d2d1 PASS | without the object NO EXE
+    errors 2 noticed 2 
+00491ad2 PASS | without the object NO EXE
+    errors 37 noticed 36 ['jump at +22e je 0x24d']
+004d975c PASS | without the object NO EXE
+    errors 3 noticed 3 
+004d97b2 PASS | without the object NO EXE
+    errors 1 noticed 1 
+004d97ce PASS | without the object NO EXE
+    errors 2 noticed 2 
+0051c400 PASS | without the object NO EXE
+    errors 11 noticed 10 ['field at +1d lea ecx, [ecx]']
+00563920 PASS | without the object NO EXE
+    errors 23 noticed 23 
+00566fe0 PASS | without the object NO EXE
+    errors 10 noticed 10 
+00615820 PASS | without the object NO EXE
+    errors 10 noticed 10 
+0064dae0 PASS | without the object NO EXE
+    errors 13 noticed 13 
+0065602f PASS | without the object NO EXE
+    errors 3 noticed 3 
+00656239 PASS | without the object NO EXE
+    errors 5 noticed 5 
+006567ec PASS | without the object NO EXE
+    errors 2 noticed 1 ['field at +d lea eax, [ebp + 8]']
+006594bb PASS | without the object NO EXE
+    errors 15 noticed 15 
+006b7760 PASS | without the object NO EXE
+    errors 10 noticed 9 ['jump at +53 jg 0x59']
+0071ec60 PASS | without the object NO EXE
+    errors 6 noticed 6 
+0071ecf0 PASS | without the object NO EXE
+    errors 7 noticed 7 
+0071f570 PASS | without the object NO EXE
+    errors 8 noticed 8 
+0071f650 PASS | without the object NO EXE
+    errors 10 noticed 10 
+0071f710 PASS | without the object NO EXE
+    errors 13 noticed 13 
+0071fc20 PASS | without the object NO EXE
+    errors 9 noticed 9 
+0071fe70 PASS | without the object NO EXE
+    errors 4 noticed 4 
+00720d30 PASS | without the object NO EXE
+    errors 5 noticed 5 
+00721400 PASS | without the object NO EXE
+    errors 6 noticed 6 
+00721890 PASS | without the object NO EXE
+    errors 6 noticed 4 ['number at +5 mov eax, 0x2aaaaaab', 'number at +10 shr eax, 0x1f']
+007305f0 PASS | without the object NO EXE
+    errors 5 noticed 5 
+00789515 PASS | without the object NO EXE
+    errors 10 noticed 9 ['field at +24 lea eax, [ebp + 0xb]']
+007bed30 PASS | without the object NO EXE
+    errors 2 noticed 2 
+0081ee00 PASS | without the object NO EXE
+    errors 11 noticed 11 
+008cc8e0 PASS | without the object NO EXE
+    errors 5 noticed 5 
+009054f0 PASS | without the object NO EXE
+    no jump, store or field: chosen bytes by hand, see the end
+00905550 PASS | without the object NO EXE
+    errors 17 noticed 16 ['number at +c mov dword ptr [esp + 0xc], 0x40a00000']
+00989bf0 PASS | without the object NO EXE
+    errors 8 noticed 7 ['jump at +2b jne 0x4e']
+00cd2790 PASS | without the object NO EXE
+    errors 1 noticed 1 
+00cd2860 PASS | without the object NO EXE
+    errors 1 noticed 1 
+00cd2d61 PASS | without the object NO EXE
+    errors 4 noticed 4 
+00cd3187 PASS | without the object NO EXE
+    no jump, store or field: chosen bytes by hand, see the end
+00cd365e PASS | without the object NO EXE
+    errors 2 noticed 0 ['field at +5 lea eax, [ebp - 1]', 'field at +9 lea eax, [ebp - 1]']
+
+Chosen bytes by hand (row, place in the own function, byte before and after, what it does, result)
+009054f0 PASS | without the object NO EXE
+      +0 e8 -> b8, the call of GetFrame is a load of a number: FAIL exit 1
+      +5 a3 -> a1, the store of the frame is a load: FAIL exit 1
+      +6 00 -> 04, the frame is stored 4 bytes too far: FAIL exit 1
+    errors 3 noticed 3 
+00cd3187 PASS | without the object NO EXE
+      +3 08 -> 04, the result pointer is handed on in place of the key: FAIL exit 1
+      +c 04 -> 08, the node is written to the key: FAIL exit 1
+      +d 89 -> 8b, the store of the node is a load: FAIL exit 1
+      +10 c1 -> c0, the node is returned in place of the result pointer: FAIL exit 1
+    errors 4 noticed 4 
+00cd365e PASS | without the object NO EXE
+      +e f1 -> f0, the object is taken from the wrong register: FAIL exit 1
+      +f e8 -> b8, the call of the constructor of the tree is a load of a number: FAIL exit 5
+      +15 c6 -> c4, the stack pointer is returned in place of the object: FAIL exit 1
+    errors 3 noticed 3 

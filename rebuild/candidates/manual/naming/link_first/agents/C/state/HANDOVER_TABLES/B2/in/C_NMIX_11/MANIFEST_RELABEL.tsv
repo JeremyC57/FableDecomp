@@ -1,0 +1,28 @@
+address	module	name	manifest_name_now	manifest_module_now
+0045887f	CHitLocationDef	`scalar deleting destructor'	`scalar_deleting_destructor'	CHitLocationDef
+0045d2d1	CRegionDef	`scalar deleting destructor'	`scalar_deleting_destructor'	CRegionDef
+004d97b2	CTCAvoidRegionExit	`scalar deleting destructor'	`scalar_deleting_destructor'	CTCAvoidRegionExit
+004d97ce	CTCAvoidRegionExit	~CTCAvoidRegionExit	~CAggregate_004d97ce	_unattributed
+0051c400	std	sort	Sort_SElement4_0051c400	_global
+00615820	std::_Rb_tree	find	find	std::_Rb_tree<CUnprovenKey_00615820,CUnprovenValue_00615820,CUnprovenKeyOfValue_00615820,std::less<CUnprovenKey_00615820>,std::allocator<CUnprovenValue_00615820> >
+0065602f	std::list<NPlayerGui::CStatBar::CChangeText>	_M_create_node	Buynode	CRetailList_node0x2c
+00656239	std::list<NPlayerGui::CStatBar::CChangeText>	insert	StdList_Insert_00656239	_global
+006567ec	std::list<NPlayerGui::CStatBar::CChangeText>	push_back	CLuaTable_AddChangeText_Thunk	_global
+0071ec60	std	__unguarded_linear_insert	__unguarded_linear_insert	_global
+0071ecf0	std	__push_heap	_Push_heap	_global
+0071f570	std	__unguarded_insertion_sort_aux	__unguarded_insertion_sort_aux	_global
+0071f650	std	__adjust_heap	_Adjust_heap	_global
+0071f710	std	__push_heap	__push_heap	_global
+0071fc20	std	__unguarded_partition	__unguarded_partition	_global
+0071fe70	std	__make_heap	__make_heap	_global
+00720d30	std	sort_heap	_Sort_heap	std
+00721400	std	__partial_sort	__partial_sort	_global
+00721890	std	__final_insertion_sort	FinalInsertionSort_SElement12_00721890	_global
+00789515	std::vector<std::pair<CIntelligentPointer<CThing>, long> >	push_back	PushBack_CElement12_00788d88_00789515	_global
+007bed30	NThingShot::CTCShotDefinitionBase	SetKnockDown	SetMember_byte0x66_007bed30	_global
+008183e0	std	__insertion_sort	InsertionSort_008183e0	_global
+00818c20	std	sort	Sort_SElement32_00818c20	_global
+00cd2790	std::map<CCharString, CScriptGameResourceObjectScriptedThingBase>	begin	operator--	_global
+00cd2860	std::_Rb_tree_base<std::pair<const int, CCharString> >	_Rb_tree_base	CTree_AllocateNode	_global
+00cd2d61	std::_Rb_tree<int, std::pair<const int, CCharString> >	_Rb_tree	CTree_InitSentinelNode	_global
+00cd3187	std::map<CCharString, CScriptGameResourceObjectScriptedThingBase>	find	SetMiniMapRegionExitTextOffsetX	CRegion
