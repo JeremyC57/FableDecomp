@@ -1,3 +1,5 @@
 # C_NHEAD_3 (lane 3): hand work running. Head 4c8d6bf941. Begun 29 December 04:06
 S=SCRATCH ; L=$S/lanes/CB3. Staged text L/ord/C_NHEAD_3 (log beside it), work place L/nh3, input L/in/C_NHEAD_3.
 Work place L/nh3: src/ROW.cpp (s0 = prepared text), inc/ = trial headers, map.tsv = row, source, test, flags.txt, v.sh ROW = trial compile. 04:15: second agent took over. Pool rows (00c27ea0..00c28c20) and SAL rows (00c3e800 00c3f110 00c3f280 00c3f710 00c547d0) edited by the first agent.
+04:35: all hand edits done and EQUAL (mv.py). Input is MADE by nh3/mkin.py from nh3/src and nh3/inc into in/C_NHEAD_3 (run it after each edit). Kit copies of lane tools, because lane 3 scripts know only engine/ headers and no Compiler field: nh3/vtpre.sh, nh3/pt2.sh, nh3/catcommit.py, nh3/off.sh. Next: tests (nh3/tests.py + nh3/mkt.py), copiesonly, checks, README.
+Decisions: 00c2d0c0 left out (BACK.tsv); AcquireSound and the constructor take unsigned int (Fable.exe makes a temporary for the key); CSoundResource rows 00c377f0 00c377e0 00c37770 00c37840 and the visitor rows 00c36cb0 .. 00c37440 joined.

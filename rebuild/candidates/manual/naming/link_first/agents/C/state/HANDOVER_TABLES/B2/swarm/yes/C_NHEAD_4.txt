@@ -1,0 +1,1 @@
+04:45 main: C_COMPDELETE_1 changes only engine/NUISystem_CManager.h, NOT fable_map.h.

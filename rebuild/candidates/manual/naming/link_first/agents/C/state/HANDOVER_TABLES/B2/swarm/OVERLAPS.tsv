@@ -1,2 +1,3 @@
 rebuild/include/engine/CTCHeroAttachableAppearanceModifiers.h	C_NR402_1	C_NTEXT_7	switches _REMOVEALL and _EDIT, same text in both
 rebuild/include/engine/CTCInventoryClothing.h	C_NR402_1	C_NTEXT_7	switch _ADDCLOTHINGTOTHING, same text in both
+rebuild/include/engine/CTCInventoryAbilities.h	C_NTEXT_7	C_NHEAD_4	switch _ASSIGNABILITYSWAPPINGPC of C_NTEXT_7, 5 lines, off by default
