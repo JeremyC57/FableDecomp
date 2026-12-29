@@ -1,16 +1,18 @@
 # C_NSOUND_2 (lane 4, folder lanes/CD2/n2): PREPARED, NOT BUILT. Lands directly after C_NHEAD_3; C_NTEXT_10 has to be on the head too
-Base 4c8d6bf941 (commit.txt) plus two headers of kits that land first, laid into t/ and x/ by remake.sh: libpk/PKCStaticQueue.h (C_NTEXT_10) and libpk/CPKDecompressedStream.h (C_NHEAD_3). 72 rows, 9 headers, 83 rows run along (joined.txt), 155 in all. No ticket, no process, no built kit.
+Base 4c8d6bf941 (commit.txt) plus two headers of kits that land first, laid into t/ and x/ by remake.sh: libpk/PKCStaticQueue.h (C_NTEXT_10) and libpk/CPKDecompressedStream.h (C_NHEAD_3). 72 rows, 10 headers (the tenth is C_NTEXT_10's PKCStaticQueue.h with two more switches), 83 rows run along (joined.txt), 155 in all. No ticket, no process, no built kit.
 ## Changed since 57bc23204b
 - edit4.py (06:00): 00c48de0 00c48df0 00c48e00 00c48f20 instantiate the bodies of PKCStaticQueue.h; 00c4b270 and 00c4b300 have PKCStaticQueue<unsigned long>, 00c4b300 the shared PKCMailbox, PKCStaticQueue and CString.
 - edit5.py (08:56): 00c4bb00 and 00c4be80 join, PKCStaticQueue<unsigned long> on the shared header, class table 012b8364 ??_7?$PKCStaticQueue@K@@6B@; new tests. Their callers in Fable.exe: 00c4b270 (00c4b2e3), 00c4b300 (00c4b36f), 01215db0, 01215dd8. The nine unwind rows 01215db0 01215dbb 01215dc6 01215dd8 01215de3 01215dee 01215df6 01215dfe 01215e06 run along.
+- 11:50: constructor and destructor of the queue once in libpk/PKCStaticQueue.h (FABLE_RETAIL_PKCSTATICQUEUE_CTOR_DTOR); 00c48db0 00c48f80 00c4bb00 00c4be80 instantiate them. FABLE_RETAIL_PKCQUEUE_NOVTABLE (00c4be80 alone): no class table of the interface, which Fable.exe does not have either; without it the class-table check stops at a new unread table.
 - 00c47f10: CPKDecompressedStream and C16BitSamplePtr from C_NHEAD_3's header, GetLength for GetUnitSize; its test too. For it hdr/libpk/PKCBufferedReader.h has PKCMailbox<unsigned long> beside the class template.
 ## For C_NSOUND_3 (laid on this kit)
-New or changed texts: src and tests of 00c4bb00 00c4be80 00c47f10; hdr PKCBufferedReader.h, PKCBufferedReaderParams.h (comment). 00c4b270 and 00c4b300 are as at 06:00.
+Against the texts of 06:01: src 00c4bb00 00c4be80 (new rows) 00c47f10 00c48db0 00c48f80; tests 00c4bb00 00c4be80 (new) 00c47f10; hdr PKCStaticQueue.h (new), PKCBufferedReader.h, PKCBufferedReaderParams.h (one comment). 00c4b270 and 00c4b300 are as at 06:00.
 ## Open
 1. On the head with C_NHEAD_3: the pair 00c47f10 / 00c628a0 GetLength fits there; until then namepairs.py shows it as other_at_HEAD. The HAND.tsv line GetUnitSize -> GetLength of 00c47f10 goes when fill.sh runs on that head.
 2. The builder's proof of the unwind rows reads home_change.py from wt_cd2: ehtry2.py did it on trial objects.
 3. README says "on the built objects" and names logs/exe.txt: true only after the build; 72 + 83 = 155 against the built rows.txt.
 4. Unwind rows 01211d52 012143c0 012157f0 01215850 of renamed parents are not in the kit, as in the build stopped at 02:56.
 ## Build steps
-Lane on the head with both kits; remake.sh; r9.sh (everything without a build tree, end word R9DONE); fill.sh; expect_adv.py; fill.sh; rdm.py. Then ticket lane4, run.sh, expect.py, pre2.sh, fin.sh, copiesonly --retail over the 155 rows into logs/retail.tsv, swarm/tool/exekit.sh into logs/exe.txt, readaid, BUILT.tsv, README tokens.
-## Results: r9.log
+Lane on the head with both kits; remake.sh; r9.sh (everything without a build tree but the controls, end word R9DONE); fill.sh; expect_adv.py; fill.sh; rdm.py. Then ticket lane4, run.sh, expect.py, pre2.sh, fin.sh, copiesonly --retail over the 155 rows into logs/retail.tsv, swarm/tool/exekit.sh into logs/exe.txt, readaid, BUILT.tsv, README tokens.
+## Results on 4c8d6bf941
+RESULTS
