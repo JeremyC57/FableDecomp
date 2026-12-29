@@ -1,0 +1,21 @@
+address	field	old	new
+006463f0	Module	CRenderTarget	NPlayerGui::CDrawQuestInfo
+0064f6dc	Module	NPlayerGui_CDrawQuestInfo	NPlayerGui::CDrawQuestInfo
+006569da	Module	std::deque<std::pair<CCharString,long> >	std::deque
+00656e0c	Module	std::deque<std::pair<CCharString,long> >	std::deque
+0066caf0	Module	GetAnimFilter	CRegionMinimap
+0067b7b0	Module	_global	std
+0067b7e0	Module	CRetailVector_poly0x48	std::vector
+006925e0	Module	CInputTypeMouseMovementEvent	CCreatureActionBase
+006c52d0	Module	CPersistTraits<CIntelligentPointer<CThing> >	CPersistTraits
+00758470	Module	CVectorMap<EBodyLocation,CWoundMorphs::CEntry,CKeyPairCompareLess<EBodyLocation,CWoundMorphs::CEntry> >	CVectorMap
+00758570	Module	CVectorMap<EBodyLocation,CWoundMorphs::CEntry,CKeyPairCompareLess<EBodyLocation,CWoundMorphs::CEntry> >	CVectorMap
+007597c0	Module	CWoundMorphs	std
+00784b20	Module	CRenderTarget	CTCCreatureGroupBoastingCrowd
+00802370	Module	_global	CTCTargetingPlayer
+00806ae0	Module	SIcicleRecord_00806ae0	NPlayerTargeting::CTargetPoint
+00809970	Module	_global	vector
+0080aa60	Module	_global	std
+008300e0	Module	CTCPhysicsStandard	CThingAICreature
+0083e1b0	Module	CFourierAnalysis	CThingScriptUIDReplacer
+009263f0	Module	_global	std

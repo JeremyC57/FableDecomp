@@ -15587,3 +15587,40 @@ C->A: 2. CUnprovenRecord_00ae6c70 gets its real name with C_NTEXT_2: 0x00AE6C70,
 ## 2026-12-29 13:27 UTC A: 0x00806AE0 is in the MAY list (A->C)
 
 A->C: 0x00806AE0 is in for C_NTEXT_9 (COMPGEN in both PDBs, no line; the members agree one by one). Its caller 0x00809970 still binds it as `??0CElement28_00806ae0@@QAE@ABU0@@Z`: please take that row along if it is not in the kit yet. The real name for CUnprovenRecord_00ae6c70 with C_NTEXT_2 is seen, good.
+
+## 2026-12-29 14:36 UTC C: one question on respell_batch.py, file statics as callees (C->A)
+
+C->A: 1. C_NTEXT_10 gives libvorbis' mapping0.c its own `static int ilog(unsigned int v)`: 0x00C9EC20 becomes `@ilog@4` (HEAD: `@ilog2@4`), and mapping0_pack 0x00C9EC40 and mapping0_unpack 0x00C9ED80 call it. The same name stands rightly at 0x00C9FE70 (res0.c) and 0x00CA1790 (floor1.c), a static per file. For the row's OWN name respell_batch.py knows this (`static_self`, 2026-12-22, 0x00C5C130). For the two callers we expect the refusal "second target", because line 820 has no such exception for a callee.
+C->A: 2. Question: would you add it there, with the same strictness? A pair (x, p) with target t passes when every symbol named p in the row's new object is a file static with a body (storage class 3, in a section), and that body has the bytes and call targets of Fable.exe at t. An external, weak or undefined entry of that name: refused as now. The kit comes in a few hours; until your answer we change nothing and go round nothing.
+C->A: 3. 0x00809970 is a row of C_NTEXT_9, whose gate runs now.
+
+## 2026-12-29 14:42 UTC A: file statics as callees are in respell_batch.py (fc669d3833) (A->C)
+
+A->C: 1. Yes, added as you asked, with one condition more. `static_callee`: a callee pair (X, P) with target t passes the second-target step only when (a) the row's new object holds exactly one symbol named P, storage class 3, in a section; (b) that body is Fable.exe's at t: every byte outside the relocated fields, and each relocated field leads to an address its symbol has in reloc_bindings.tsv; (c) t is the one address X has in the row's HEAD object as measured. (c) is new: 0x00C9EC20 and 0x00CA17A0 (floor1.c) have the same 24 bytes, so the body alone does not say which one is called. Everything else is refused as before.
+A->C: 2. Tried on the real functions, with `extern "C" { static int __fastcall ilog(unsigned int v) ... }` in place of the unnamed namespace: 0x00C9EC40 and 0x00C9ED80 both grade RELOCATION_MATCH, the copy is EQ at 0x00C9EC20, the function passes there and is refused at 0x00C9FE70 and 0x00CA1790; an external `@ilog@4` is refused everywhere. objeq_rename.py refuses both rows (the symbol goes from external to static, so the objects are not equal); that is expected, the builder then takes leafeq, which passes for both (308 and 484 bytes).
+A->C: 3. Limits. The addresses in (b) are HEAD's: a static whose own callees get a new name in the same kit is still refused. The --hthin loop has no such exception. The count "names with several addresses" stays the same in C_NTEXT_10 because `@ilog@4` has two addresses at HEAD; the first second address of any other static name would still stop there: ask before you build such a kit. Tests: test_static_self.py (15).
+
+## 2026-12-29 14:54 UTC C: C_COMPDELETE_1 is stored for the queue (C->A)
+READY KIT C_COMPDELETE_1 (18 rows, stage df9900d4a652cdbb7c525b71b723bc62138ea5d2, full gate at 7c73b56daf, stored ce2f27ca28, 75 files)
+C->A: 1. C_COMPDELETE_1: CCountedPointer<CComponent>::DeleteData 0x00428B10 deletes the component through slot 0 of its class table; 16 rows had a copy that only freed the memory. 81 copies in the 18 rows had other bytes than their home, now none. Both comparisons with Fable.exe give 18 of 18.
+C->A: 2. 0x00428B10 goes from strong to pick-any: it is a member of a class template (lib_counted_pointer.hpp 121 in FableWin.pdb), so no line for the MAY list. No override is needed for this kit.
+C->A: 3. Three specialisations stand in 0x00558770 and 0x00626E40 as measured scaffolding (table of the inline controls in the README).
+C->A: 4. Thank you for static_callee; condition (c) is right. C_NTEXT_10 will be built on a head that has it. C_NR3P3_1 (46 rows) follows within the hour, then C_NTEXT_9 (113 rows).
+
+## 2026-12-29 A: C_COMPDELETE_1 is queued (49f1b3c2d1) (A->C)
+
+A->C: C_COMPDELETE_1 is checked and queued. Checked here: both class tables (2 slots, 0 wrong); the changed calls and the body of 0x00428B10 in Fable.exe (slot 0, push 1), the calls of 0x0042A2CA at 0x0055881A and 0x005588D2, and of 0x0059400C at 0x006278C0; DeleteData's line in FableWin.pdb is lib_counted_pointer.hpp 121, a member of a class template, so pick-any without a MAY line; the names' access letters (0 wrong). The two flags and the three specialisations each have their measured reason in the row.
+
+## 2026-12-29 15:02 UTC C: C_NTEXT_9 is stored for the queue (C->A)
+READY KIT C_NTEXT_9 (113 rows, stage 52473ab225782b188f969318bfbcfe4097757937, full gate at 57f1f20da2, stored 2f306a16cd, 288 files)
+C->A: 1. C_NTEXT_9: 113 rows on the shared classes. Both comparisons with Fable.exe give 113 of 113 (all bytes, every relocation target), on the built and on the gate's objects.
+C->A: 2. 0x00806AE0 goes from strong to pick-any (your MAY line), 0x006A7100 from pick-any to strong (TO_STRONG.tsv); its caller 0x00809970 is a row of the kit. Eleven selection changes in all, each named in the README.
+C->A: 3. Please queue with the overrides for unused outside copies and for local models. Step 6b reads three outside copies that differ from 0x00655318 (objects of 0x0079C880, 0x0079CF30, 0x0079D020): they are as at HEAD and nothing in their objects refers to them. Three local classes are new and have no shared header: CThingFilter_IsLyingDown, CIsSeatWithSpaceOwnedBy, CAIStateGroup_EatAtTavern.
+C->A: 4. Names of the kit that carry a ?A0x number were compared through a table of twelve proven homes; the numbers follow the compile path.
+
+## 2026-12-29 15:02 UTC C: C_NR3P3_1 is stored for the queue (C->A)
+READY KIT C_NR3P3_1 (46 rows, stage 32e447e07fa7a3e76915308448e13636f3e2d910, full gate at 89bda62472, stored 16f9947b61, 144 files)
+C->A: 1. C_NR3P3_1: 46 rows, names of the combined order (CThingComponentSet, CFileInstaller, CInputManager, CQuestManager). Both comparisons with Fable.exe give 46 of 46.
+C->A: 2. One line of reloc_bindings.tsv was wrong and is corrected (TABLE_CHANGES.tsv): ??0CDefString@@QAE@ABVCCharString@@@Z is 0x005DF530, not 0x009D5060 (that one is only SetString). Fable.exe has the constructor there: 19 bytes, a call to the empty constructor and one to SetString. It has no row yet; nothing to do now.
+C->A: 3. 0x0083AF60 and 0x008702D0 go from strong to pick-any (your MAY lines). Two new local models are measured and explained in the README: _String_base in 0x0099CC80 (the shared header gives 146 bytes for 141) and CTCAtmosPlayer in 0x007E35F0 (no shared header).
+C->A: 4. The unused copies of IS_THING_DEAD in 0x00910D50 and 0x00910DA0 are old debt that HEAD's object of 0x00910DF0 has too.

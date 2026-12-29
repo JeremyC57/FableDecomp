@@ -1,0 +1,36 @@
+action	symbol	target	witness	note
+rewitness	??0CDefString@@QAE@ABVCCharString@@@Z	009d5060	004670f5	respell_batch: 0x004670F5 still defines this spelling (gate step 3d census, N4_TOOLS1); the line stays
+delete	??0Entry_00870370@@QAE@XZ	008702d0	00870370	respell_batch C_NR3P3_1: every binder of this spelling is respelt (00870370)
+delete	?AllocateBuffer@CFileInstaller@@QAEPAUCBufferChunk@@_N@Z	009c3a60	009c3ae0	respell_batch C_NR3P3_1: every binder of this spelling is respelt (009c3a60,009c3ae0)
+delete	?CGameScriptInterface_FindOrCreateRumourCategory@@YGXVCCharString@@@Z	008ae660	008a9db0	respell_batch C_NR3P3_1: every binder of this spelling is respelt (008a9db0)
+delete	?CopyEntries@@YIPAUSCoverEntry@@PAU1@00ABUSRandomAccessIteratorTag@@J@Z	00786ec0	00786580	respell_batch C_NR3P3_1: every binder of this spelling is respelt (00786580)
+delete	?FindMostRecentMessage@CMessageEventManager@@QAEPAVCMessageEvent@@ABV?$CFilter_Bind3@VCMessageEventFilter_IsOfType@@VCMessageEventFilter_HasExtraData@@UCMessageEventFilter_IsForThing@@@@@Z	00910cf0	00910d50	respell_batch C_NR3P3_1: every binder of this spelling is respelt (00910d50,00910da0)
+delete	?FreeBuffer@CFileInstaller@@QAEXPAUCBufferChunk@@@Z	009c3330	009c3ae0	respell_batch C_NR3P3_1: every binder of this spelling is respelt (009c3ae0)
+delete	?IsEventInQueue@CInputManager@@QBE_NABVCInputEvent@@@Z	009f4d40	009f50a0	respell_batch C_NR3P3_1: every binder of this spelling is respelt (009f50a0)
+delete	?IsWearingAppearanceModifier@CTCHeroAttachableAppearanceModifiers_Retail@@QAE_NJJ@Z	00706000	0089b530	respell_batch C_NR3P3_1: every binder of this spelling is respelt (0089b530)
+delete	?PushBack@CTargetPointPairVector@@QAEXABUSTargetPointPair@@@Z	0077f130	0077f270	respell_batch C_NR3P3_1: every binder of this spelling is respelt (0077f270)
+delete	?Remove@SubList@@QAEXPAVCCharString@@@Z	004b9250	004b02f0	respell_batch C_NR3P3_1: every binder of this spelling is respelt (004b02f0)
+delete	?_M_throw_length_error@?$basic_string@GV?$char_traits@G@std@@V?$allocator@G@2@@std@@QBEXXZ	0099c550	0099cc80	respell_batch C_NR3P3_1: every binder of this spelling is respelt (0099cc80)
+delete	?push_back@CSmallVector_CEntry@@QAEXABUCEntry@@@Z	00870480	00870750	respell_batch C_NR3P3_1: every binder of this spelling is respelt (00870750)
+delete	?resize@?$CSmallVector@UCEntry@@$07@@QAEXJABUCEntry@@@Z	00870370	00870480	respell_batch C_NR3P3_1: every binder of this spelling is respelt (00870480,008707a0)
+rewitness	_TWO_PI	0124f2b8	005e1420	respell_batch: 0x005E1420 still defines this spelling (gate step 3d census, N4_TOOLS1); the line stays
+add	?Insert@?$CVectorMap@VCCharString@@VC3DVector@@V?$CKeyPairCompareLess@VCCharString@@VC3DVector@@@@@@QAEXABVCCharString@@ABVC3DVector@@@Z	0077f270	0077f270	respell_batch C_NR3P3_1: the PDB spelling, bound by 0077f270
+add	?push_back@?$vector@U?$pair@VCCharString@@VC3DVector@@@std@@V?$allocator@U?$pair@VCCharString@@VC3DVector@@@std@@@2@@std@@QAEXABU?$pair@VCCharString@@VC3DVector@@@2@@Z	0077f130	0077f270	respell_batch C_NR3P3_1: the PDB spelling, bound by 0077f270
+add	??$__copy@PAVCSkeletalMorph@CTCSkeletalMorph@@PAV12@H@std@@YIPAVCSkeletalMorph@CTCSkeletalMorph@@PAV12@00ABUrandom_access_iterator_tag@0@PAH@Z	00786ec0	00786580	respell_batch C_NR3P3_1: the PDB spelling, bound by 00786580
+add	??0?$CIntelligentPointer@$$CBVCThingAICreature@@@@QAE@ABV0@@Z	008124a0	008124a0	respell_batch C_NR3P3_1: the PDB spelling, bound by 008124a0
+add	??0?$CIntelligentPointer@$$CBVCThingAICreature@@@@QAE@PBVCThingAICreature@@@Z	00812550	00812550	respell_batch C_NR3P3_1: the PDB spelling, bound by 00812550
+add	?AddSkeletalMorph@CRandomAppearanceMorph@@QAEXKABVCCharString@@_N@Z	0086bb60	0086bb60	respell_batch C_NR3P3_1: the PDB spelling, bound by 0086bb60
+add	??0CEntry@CThingComponentSet@@QAE@XZ	008702d0	008702d0	respell_batch C_NR3P3_1: the PDB spelling, bound by 008702d0
+add	?resize@?$CSmallVector@VCEntry@CThingComponentSet@@$07@@QAEXJABVCEntry@CThingComponentSet@@@Z	00870370	00870370	respell_batch C_NR3P3_1: the PDB spelling, bound by 00870370
+add	?push_back@?$CSmallVector@VCEntry@CThingComponentSet@@$07@@QAEXABVCEntry@CThingComponentSet@@@Z	00870480	00870480	respell_batch C_NR3P3_1: the PDB spelling, bound by 00870480
+add	?Add@CThingComponentSet@@QAEXABVCCharString@@_N@Z	00870750	00870750	respell_batch C_NR3P3_1: the PDB spelling, bound by 00870750
+add	?IsWearingHairstyle@CGameScriptInterface@@UBE_NAAVCScriptThing@@ABVCCharString@@@Z	0089b530	0089b530	respell_batch C_NR3P3_1: the PDB spelling, bound by 0089b530
+add	?AddRumourCategory@CGameScriptInterface@@UBEXABVCCharString@@@Z	008a9db0	008a9db0	respell_batch C_NR3P3_1: the PDB spelling, bound by 008a9db0
+add	??0?$CIntelligentPointer@$$CBVCThingTrackNode@@@@QAE@XZ	008fe983	008fe983	respell_batch C_NR3P3_1: the PDB spelling, bound by 008fe983
+add	?FindYellForHelpEvent@CAIStateGroup_MinionGuardHeardYellForHelp@@AAEPBVCMessageEvent@@XZ	00910d50	00910d50	respell_batch C_NR3P3_1: the PDB spelling, bound by 00910d50
+add	?push_back@?$basic_string@GV?$char_traits@G@std@@V?$allocator@G@2@@std@@QAEXG@Z	0099cc80	0099cc80	respell_batch C_NR3P3_1: the PDB spelling, bound by 0099cc80
+add	?GetPDefClassInfo@CDefinitionManager@@IAEPAVCDefClassInfo@1@K@Z	009ad350	009ad350	respell_batch C_NR3P3_1: the PDB spelling, bound by 009ad350
+add	?UnloadResource@CGroupEntry@NGameText@@UAE_NXZ	009c7eb0	009c7eb0	respell_batch C_NR3P3_1: the PDB spelling, bound by 009c7eb0
+add	?IsEventInQueue@CInputManager@@IBE_NABVCInputEvent@@@Z	009f4d40	009f4d40	respell_batch C_NR3P3_1: the PDB spelling, bound by 009f4d40
+delete	??0CDefString@@QAE@ABVCCharString@@@Z	009d5060	0086bb60	C_NR3P3_1: every row that calls this name (0086bb60, 00870750) calls ?SetString@CDefString@@QAEXABVCCharString@@@Z there now: 0x009D5060 is SetString, the constructor stands at 0x005DF530
+add	??0CDefString@@QAE@ABVCCharString@@@Z	005df530	0086bb60	C_NR3P3_1: the constructor in Fable.exe, 19 bytes, no caller, no row; the copy in the object of 0x0086BB60 equals it (logs/CDEFSTRING_CTOR.txt)

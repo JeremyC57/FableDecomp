@@ -96,3 +96,13 @@ fable_string.h:675	comment "declaration only, no row defines it" is out of date 
 00a75460 00a75790 00a754a0 00a757f0 00a75730	CIsContainingSphere / CIsContainingPartOfSphere each stand in two rows, and 00a75730 writes the IsContaining loop: once in a shared header (C_NHEAD_5)
 0050ee40 0050f090 005102f0 00506bb0 008239d0	0x0050EE40 is the constructor CFileLargeThemePalette::CFileLargeThemePalette (returns this; the PDB declares CLayer::SetAllPolys void in CEngineLandscapeMeshBuilder, home 00a5cb00; callers 0051b940 0051c2f0 00821a80 have the constructor name already): rename the home and its four callers in one kit	A 29 Dec
 006edc50 006e9390 006ecea0 006ed030	one source for the four ordinary functions of combat_manager.cpp, so that GetCombatantInfo 006e9390 is called/expanded and not written out; texts in B2/in/LATER_006edc50 (C_NR403_1 edited 006ecea0)	C_NTEXT_1
+00733950 00738f90	CIsCombatAnimAppropriateFollowingCombo stands locally in both: once in a shared header	C_NTEXT_2
+005df530	??0CDefString@@QAE@ABVCCharString@@@Z, 19 bytes, uncalled, inline (lib_definition_string.hpp 58); gap without a row: new row needs the word of the owner	C_NR3P3_1
+004670f5	unused copy of ??0CDefString(const CCharString&) with 21 bytes (size mode, EBP frame) differs from retail 005df530; local CDefString class in the row	C_NR3P3_1
+00ae6660	copy constructor of CArray<C3DVertexBlend2>, 19 bytes, gap without a row (as 0075f6a0 and 005df530): new row needs the word of the owner	C_NMIX_24
+00956a70 00962af0	slot 29 of CTCTargetingBase is GetPBestEnemyCreatureForAttack, not GetPTargetedThing	C_NMIX_24
+0065846c 0065d750 00658e38 0065f5d2 006f95a0 006f96c0 006f8ea0 006fb240	local classes that the two new headers of C_NMIX_24 replace	C_NMIX_24
+00477428 004773f1	vector<float> copy constructor under vector<void*>; after C_NCURE_18 and C_NCURE_19; 006b6010 008894a0 have no cure yet	C_NMIX_24
+00757870 00757930 0088ba40 00829d90 008326a0 008b7ed0 007ba8c0 00807b70 008275b0 00856e50	local classes with a shared header, as at HEAD (README of C_NTEXT_9): declarations behind switches, then the shared headers	C_NTEXT_9
+006a2ba0	uncalled constructor (37 bytes, tc_carrying.cpp) stands under the name of 004a9730; another function, name open: no fitting class in the PDBs	C_NIPT2_1 left it out 29 Dec
+0080e060 0080df90 0080e2f0 0080e2a0	take engine/CIsFirstElementEqualTo.h (C_NIPT2_1)	-

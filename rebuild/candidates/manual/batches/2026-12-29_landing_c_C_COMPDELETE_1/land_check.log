@@ -1,0 +1,175 @@
+[step 0] 14:56:49 +1s
+[step 0b] 14:57:18 +30s
+[step 0e] 14:57:27 +39s
+header snapshot: 36 staged sources / tests (0 new); HDR_AS_HEAD 15 rows
+[step 1] 14:57:28 +40s
+include_gate: 36 changed path(s), 4 includer line(s) (0 not carried, 0 flags_differ); 4 src/compiled include(s) checked in 37 file(s)
+placeholder_gate: 37 staged files, 0 new placeholder identifiers
+[step 1e] 14:57:34 +46s
+header policy: 36 staged sources / tests, 0 gained warnings, 88 notes (HDR_GATE.txt)
+[step 1b] 14:57:35 +47s
+catalog edits 5
+oracle edits 0
+rows: 0; owners: 18
+[step 2] 14:57:35 +47s
+catalog 0 manifest 0 oracle 0
+bounds added 0
+manifest gaps added 0 of 0
+flags bad 0
+manifest bad []
+[step 2b] 14:57:37 +49s
+strict headers: 18 rows, 15 in HDR_AS_HEAD.txt, 0 the strict regrade refuses
+strict leaf: 18 owners, 0 the regrade refuses
+[step 3] 14:57:39 +51s
+table lines 4 to apply; 0 adds already in the table
+{'delete': 1, 'add': 3} misses 0
+multi-target before 19 after 19 new []
+self_symbols lines added 11 replaced (in-place rows) 7
+descriptive lines added/replaced 0 (already present 0 )
+self_symbols symbols at 2+ addresses: HEAD 763, now 763; widened or new 0
+respelt selves 11; descriptive lines left on an old spelling 0
+names with several addresses: 19 (HEAD 19)
+[step 3d] 14:57:40 +52s
+orphan check: 1 symbols leave the tables; 0 of them are still a landed row's live self (Leaf line, naming_status reader; 13617 live self addresses added)
+orphan check: 1 symbols lose their last address
+orphan check: 3 landed candidate objects
+orphan check: preprocessor cache 1 hits, 2 preprocessed, 1 hits repeated in full, 0 differ
+orphan check: symbol cache 3 hits (0 of them thin rows read from their unit), 0 compiled (/tmp/claude-0/-home-user-FableDecomp/5221bbec-fb18-575f-8649-a32d96bb1c2d/scratchpad/orphan_cache)
+  ?push_back@CChildVector@NUISystem@@QAEXABV?$CCountedPointer@VCComponent@NUISystem@@@@@Z: 0 landed objects define or reference it, 0 not cleared
+[step 3b] 14:57:56 +68s
+# residual binders: 0
+[step 4] 14:57:58 +70s
+regrade 19 / 19 MATCH or RELOCATION_MATCH with PASS (strict headers + strict leaf)
+[step 4c] 14:58:20 +92s
+CALLTARGETS C_COMPDELETE_1: 368 references, 0 BAD, 0 BAD VALUE, 0 stand-in, 0 names without home or binding, 0 rows not read, 0 reviewed, 0 funclet rows left out
+[step 4d] 14:58:21 +93s
+ROWDATA C_COMPDELETE_1: 18 rows read, 46 things compared, 0 rows differ, 0 not read, 0 without an object, 0 library rows left out
+[step 4b] 14:58:21 +93s
+header includers to check 413 via 1 headers
+header equivalence: 413 includers, 1 differ (kit rows only: yes)
+[step 4w] 14:58:32 +104s
+datum witnesses: none
+[step 4p] 14:58:32 +104s
+einit proc anchors: none; einit thunks: none
+[step 5] 14:58:32 +104s
+00428b10 no-home pick-any copies gained 0: booked and graded EQ 0, listed (unbooked, unreached) 0, stopping 0 (static / strong copies with no address, not graded: 0)
+00546320 no-home debt copy changed: ??0?$_Rb_tree_iterator@U?$pair@$$CBKVCUIState@NUISystem@@@std@@U?$_Nonconst_traits@U?$pair@$$CBKVCUIState@NUISystem@@@std@@@2@@std@@QAE@ABU01@@Z
+00546320 no-home debt copy changed: ??R?$less@K@std@@QBE_NABK0@Z
+00546320 no-home debt copy changed: ?lower_bound@?$_Rb_tree@KU?$pair@$$CBKVCUIState@NUISystem@@@std@@U?$_Select1st@U?$pair@$$CBKVCUIState@NUISystem@@@std@@@2@U?$less@K@2@V?$allocator@U?$pair@$$CBKVCUIState@NUISystem@@@std@@@2@@std@@QAE?AU?$_Rb_tree_iterator@U?$pair@$$CBKVCUIState@NUISystem@@@std@@U?$_Nonconst_traits@U?$pair@$$CBKVCUIState@NUISystem@@@std@@@2@@2@ABK@Z
+00546320 no-home debt copy changed: ?lower_bound@?$map@KVCUIState@NUISystem@@U?$less@K@std@@V?$allocator@U?$pair@$$CBKVCUIState@NUISystem@@@std@@@4@@std@@QAE?AU?$_Rb_tree_iterator@U?$pair@$$CBKVCUIState@NUISystem@@@std@@U?$_Nonconst_traits@U?$pair@$$CBKVCUIState@NUISystem@@@std@@@2@@2@ABK@Z
+00546320 no-home pick-any copies gained 5: booked and graded EQ 0, listed (unbooked, unreached) 5, stopping 0 (static / strong copies with no address, not graded: 0)
+00549230 no-home debt copy changed: ??0CCPPointerInfo@@QAE@KP6IXPAX@Z0@Z
+00549230 no-home pick-any copies gained 13: booked and graded EQ 0, listed (unbooked, unreached) 13, stopping 0 (static / strong copies with no address, not graded: 0)
+005566a0 no-home pick-any copies gained 5: booked and graded EQ 0, listed (unbooked, unreached) 5, stopping 0 (static / strong copies with no address, not graded: 0)
+00558770 no-home debt copy changed: ??0?$CCountedPointer@VCText@NUISystem@@@@QAE@XZ
+00558770 no-home debt copy changed: ??1?$CCountedPointer@VCText@NUISystem@@@@QAE@XZ
+00558770 no-home pick-any copies gained 11: booked and graded EQ 0, listed (unbooked, unreached) 11, stopping 0 (static / strong copies with no address, not graded: 0)
+005820e7 no-home debt copy changed: ??0CCPPointerInfo@@QAE@KP6IXPAX@Z0@Z
+005820e7 no-home pick-any copies gained 3: booked and graded EQ 0, listed (unbooked, unreached) 3, stopping 0 (static / strong copies with no address, not graded: 0)
+00582673 no-home debt copy changed: ??0CCPPointerInfo@@QAE@KP6IXPAX@Z0@Z
+00582673 no-home pick-any copies gained 3: booked and graded EQ 0, listed (unbooked, unreached) 3, stopping 0 (static / strong copies with no address, not graded: 0)
+005ae6af no-home debt copy changed: ??0CCPPointerInfo@@QAE@KP6IXPAX@Z0@Z
+005ae6af no-home debt copy changed: ??A?$vector@PAVCComponent@NUISystem@@V?$allocator@PAVCComponent@NUISystem@@@std@@@std@@QAEAAPAVCComponent@NUISystem@@I@Z
+005ae6af no-home pick-any copies gained 11: booked and graded EQ 0, listed (unbooked, unreached) 11, stopping 0 (static / strong copies with no address, not graded: 0)
+005ae9de no-home debt copy changed: ??0CCPPointerInfo@@QAE@KP6IXPAX@Z0@Z
+005ae9de no-home pick-any copies gained 10: booked and graded EQ 0, listed (unbooked, unreached) 10, stopping 0 (static / strong copies with no address, not graded: 0)
+005aeaee no-home debt copy changed: ??0CCPPointerInfo@@QAE@KP6IXPAX@Z0@Z
+005aeaee no-home pick-any copies gained 10: booked and graded EQ 0, listed (unbooked, unreached) 10, stopping 0 (static / strong copies with no address, not graded: 0)
+005b358c no-home debt copy changed: ??0CCPPointerInfo@@QAE@KP6IXPAX@Z0@Z
+005b358c no-home pick-any copies gained 3: booked and graded EQ 0, listed (unbooked, unreached) 3, stopping 0 (static / strong copies with no address, not graded: 0)
+005b3613 no-home debt copy changed: ??0CCPPointerInfo@@QAE@KP6IXPAX@Z0@Z
+005b3613 no-home pick-any copies gained 3: booked and graded EQ 0, listed (unbooked, unreached) 3, stopping 0 (static / strong copies with no address, not graded: 0)
+005ccf0e no-home pick-any copies gained 1: booked and graded EQ 0, listed (unbooked, unreached) 1, stopping 0 (static / strong copies with no address, not graded: 0)
+005ccffc no-home pick-any copies gained 1: booked and graded EQ 0, listed (unbooked, unreached) 1, stopping 0 (static / strong copies with no address, not graded: 0)
+005cdd86 no-home debt copy changed: ??0C2DCoordI@@QAE@JJ@Z
+005cdd86 no-home debt copy changed: ??0CRGBColour@@QAE@EEEE@Z
+005cdd86 no-home pick-any copies gained 31: booked and graded EQ 0, listed (unbooked, unreached) 31, stopping 0 (static / strong copies with no address, not graded: 0)
+005d64dd no-home debt copy changed: ??0C2DCoordI@@QAE@JJ@Z
+005d64dd no-home debt copy changed: ??0CCPPointerInfo@@QAE@KP6IXPAX@Z0@Z
+005d64dd no-home debt copy changed: ??0CRGBFloatColour@@QAE@MMMM@Z
+005d64dd no-home pick-any copies gained 26: booked and graded EQ 0, listed (unbooked, unreached) 26, stopping 0 (static / strong copies with no address, not graded: 0)
+00626e40 no-home debt copy changed: ??$PeekTC@$$CBVCTCTargetingBase@@@CThing@@QBE_NPAPBVCTCTargetingBase@@@Z
+00626e40 no-home debt copy changed: ??0?$_List_iterator@PAVCComponent@NUISystem@@U?$_Nonconst_traits@PAVCComponent@NUISystem@@@std@@@std@@QAE@ABU01@@Z
+00626e40 no-home debt copy changed: ??0?$list@PAVCComponent@NUISystem@@V?$allocator@PAVCComponent@NUISystem@@@std@@@std@@QAE@ABV?$allocator@PAVCComponent@NUISystem@@@1@@Z
+00626e40 no-home debt copy changed: ??0?$pair@JJ@std@@QAE@ABJ0@Z
+00626e40 no-home debt copy changed: ??E?$_List_iterator@PAVCComponent@NUISystem@@U?$_Const_traits@PAVCComponent@NUISystem@@@std@@@std@@QAEAAU01@XZ
+00626e40 no-home debt copy changed: ??R?$less@J@std@@QBE_NABJ0@Z
+00626e40 no-home debt copy changed: ?_M_empty_initialize@?$_Rb_tree@JU?$pair@$$CBJJ@std@@U?$_Select1st@U?$pair@$$CBJJ@std@@@2@U?$less@J@2@V?$allocator@U?$pair@$$CBJJ@std@@@2@@std@@AAEXXZ
+00626e40 no-home debt copy changed: ?_S_maskbit@?$_Base_bitset@$08@std@@SAKI@Z
+00626e40 no-home debt copy changed: ?_Unchecked_test@?$bitset@$0BBC@@std@@QBE_NI@Z
+00626e40 no-home debt copy changed: ?allocate@?$allocator@U?$_List_node@PAVCComponent@NUISystem@@@std@@@std@@QAEPAU?$_List_node@PAVCComponent@NUISystem@@@2@IPBX@Z
+00626e40 no-home debt copy changed: ?allocate@?$allocator@U?$_Rb_tree_node@U?$pair@$$CBJJ@std@@@std@@@std@@QAEPAU?$_Rb_tree_node@U?$pair@$$CBJJ@std@@@2@IPBX@Z
+00626e40 no-home debt copy changed: ?deallocate@?$allocator@U?$_List_node@PAVCComponent@NUISystem@@@std@@@std@@QAEXPAU?$_List_node@PAVCComponent@NUISystem@@@2@I@Z
+00626e40 no-home debt copy changed: ?deallocate@?$allocator@U?$_Rb_tree_node@U?$pair@$$CBJJ@std@@@std@@@std@@QAEXPAU?$_Rb_tree_node@U?$pair@$$CBJJ@std@@@2@I@Z
+00626e40 no-home debt copy changed: ?find@?$map@JJU?$less@J@std@@V?$allocator@U?$pair@$$CBJJ@std@@@2@@std@@QAE?AU?$_Rb_tree_iterator@U?$pair@$$CBJJ@std@@U?$_Nonconst_traits@U?$pair@$$CBJJ@std@@@2@@2@ABJ@Z
+00626e40 no-home debt copy changed: ?insert@?$map@JJU?$less@J@std@@V?$allocator@U?$pair@$$CBJJ@std@@@2@@std@@QAE?AU?$pair@U?$_Rb_tree_iterator@U?$pair@$$CBJJ@std@@U?$_Nonconst_traits@U?$pair@$$CBJJ@std@@@2@@std@@_N@2@ABU?$pair@$$CBJJ@2@@Z
+00626e40 no-home pick-any copies gained 44: booked and graded EQ 0, listed (unbooked, unreached) 44, stopping 0 (static / strong copies with no address, not graded: 0)
+006276f0 no-home debt copy changed: ??$GetTC@VCTCInventory@@@CThing@@QAE_NPAPAVCTCInventory@@@Z
+006276f0 no-home debt copy changed: ??$PeekTC@$$CBVCTCTargetingBase@@@CThing@@QBE_NPAPBVCTCTargetingBase@@@Z
+006276f0 no-home debt copy changed: ??$max@I@std@@YAABIABI0@Z
+006276f0 no-home debt copy changed: ??0?$_List_iterator@PAVCComponent@NUISystem@@U?$_Nonconst_traits@PAVCComponent@NUISystem@@@std@@@std@@QAE@ABU01@@Z
+006276f0 no-home debt copy changed: ??0?$list@PAVCComponent@NUISystem@@V?$allocator@PAVCComponent@NUISystem@@@std@@@std@@QAE@ABV?$allocator@PAVCComponent@NUISystem@@@1@@Z
+006276f0 no-home debt copy changed: ??0?$pair@JJ@std@@QAE@ABJ0@Z
+006276f0 no-home debt copy changed: ??E?$_List_iterator@PAVCComponent@NUISystem@@U?$_Const_traits@PAVCComponent@NUISystem@@@std@@@std@@QAEAAU01@XZ
+006276f0 no-home debt copy changed: ??R?$less@J@std@@QBE_NABJ0@Z
+006276f0 no-home debt copy changed: ?_M_empty_initialize@?$_Rb_tree@JU?$pair@$$CBJJ@std@@U?$_Select1st@U?$pair@$$CBJJ@std@@@2@U?$less@J@2@V?$allocator@U?$pair@$$CBJJ@std@@@2@@std@@AAEXXZ
+006276f0 no-home debt copy changed: ?_S_maskbit@?$_Base_bitset@$08@std@@SAKI@Z
+006276f0 no-home debt copy changed: ?_Unchecked_test@?$bitset@$0BBC@@std@@QBE_NI@Z
+006276f0 no-home debt copy changed: ?allocate@?$allocator@U?$_List_node@PAVCComponent@NUISystem@@@std@@@std@@QAEPAU?$_List_node@PAVCComponent@NUISystem@@@2@IPBX@Z
+006276f0 no-home debt copy changed: ?allocate@?$allocator@U?$_Rb_tree_node@U?$pair@$$CBJJ@std@@@std@@@std@@QAEPAU?$_Rb_tree_node@U?$pair@$$CBJJ@std@@@2@IPBX@Z
+006276f0 no-home debt copy changed: ?allocate@?$allocator@U?$pair@JJ@std@@@std@@QAEPAU?$pair@JJ@2@IPBX@Z
+006276f0 no-home debt copy changed: ?deallocate@?$allocator@U?$_List_node@PAVCComponent@NUISystem@@@std@@@std@@QAEXPAU?$_List_node@PAVCComponent@NUISystem@@@2@I@Z
+006276f0 no-home debt copy changed: ?deallocate@?$allocator@U?$_Rb_tree_node@U?$pair@$$CBJJ@std@@@std@@@std@@QAEXPAU?$_Rb_tree_node@U?$pair@$$CBJJ@std@@@2@I@Z
+006276f0 no-home debt copy changed: ?deallocate@?$allocator@U?$pair@JJ@std@@@std@@QAEXPAU?$pair@JJ@2@I@Z
+006276f0 no-home debt copy changed: ?find@?$map@JJU?$less@J@std@@V?$allocator@U?$pair@$$CBJJ@std@@@2@@std@@QAE?AU?$_Rb_tree_iterator@U?$pair@$$CBJJ@std@@U?$_Nonconst_traits@U?$pair@$$CBJJ@std@@@2@@2@ABJ@Z
+006276f0 no-home debt copy changed: ?insert@?$map@JJU?$less@J@std@@V?$allocator@U?$pair@$$CBJJ@std@@@2@@std@@QAE?AU?$pair@U?$_Rb_tree_iterator@U?$pair@$$CBJJ@std@@U?$_Nonconst_traits@U?$pair@$$CBJJ@std@@@2@@std@@_N@2@ABU?$pair@$$CBJJ@2@@Z
+006276f0 no-home pick-any copies gained 51: booked and graded EQ 0, listed (unbooked, unreached) 51, stopping 0 (static / strong copies with no address, not graded: 0)
+pk_all EQ 182 NOADDR 389 NEQ 0 (gained, NEQ_AMBIG included, of them debt copies changed: 0; owners' NEQ copies their HEAD objects also have, unchanged: 0; PK_DEBT copies object-identical to the landed emitter's: 0)
+harmless copies accepted: 0 (HARMLESS_used.txt); refused: 0 (HARMLESS_refused.txt)
+no-home pick-any copies gained: 0 stopping, 231 listed (unbooked, unreached; NOHOME_gained.txt)
+NOHOME_gained.txt: 231 lines in 135 (copies of one unit grouped)
+[step 6] 14:59:01 +133s
+vtgate2: 1 objects with a vftable, 1 OK, 0 as recorded in VT_ACCEPT.tsv
+vtgate2: 0 deleting destructors in these tables whose own row has another name (reported, HOME_NAME lines of land_*/vt_*.txt)
+[step 6b] 14:59:02 +134s
+new-self definers (N4_TOOLS3): 93 landed objects outside the kit define 1 of the 12 new selves (orphan cache census)
+strong-definition pre-check: 18 row objects, 163 self hits compiled, 0 clashes, 0 HEAD debt, 0 with a declared definer (judged by the link), 0 identical copies of a NODUPLICATES home fixed next (STRONGDEF.txt)
+selection-change check (tools02g): 1 symbols an owner now emits pick-any instead of NODUPLICATES, read with the new selves
+new-self check (S2_CST-2): 12 new selves (0 homes define no copy, 0 anonymous-namespace), 321 candidate objects read (119 landed compiled, 0 not compilable), 110 define the self: 110 identical pick-any copies, 0 T3 pick-any debt, 0 pre-existing outside copies listed (OUTSIDE_COPIES.txt)
+[step 7] 15:01:21 +273s
+link: no new row objects (in-place kit; the owner link 7b covers the changed rows)
+[step 7c] 15:01:21 +273s
+rename equality 00428b10: OBJEQ_RENAME PASS (0 map lines, 2 sections, 1 symbols)
+[step 7d] 15:01:22 +274s
+SELECTION_CHANGE 00428b10 NODUPLICATES -> ANY NOT STATED (template) ?DeleteData@?$CCountedPointer@VCComponent@NUISystem@@@@SIXPAX@Z
+SELECTION_CHANGE summary: 18 rows measured, 17 unchanged, 1 changed, 0 not measured
+leaf equality 00546320: LEAFEQ PASS (648 bytes, 25 relocations, map 1 lines)
+leaf equality 00549230: LEAFEQ PASS (515 bytes, 8 relocations, map 1 lines)
+leaf equality 005566a0: LEAFEQ PASS (257 bytes, 7 relocations, map 1 lines)
+leaf equality 00558770: LEAFEQ PASS (472 bytes, 14 relocations, map 2 lines)
+leaf equality 005820e7: LEAFEQ PASS (135 bytes, 11 relocations, map 1 lines)
+leaf equality 00582673: LEAFEQ PASS (135 bytes, 11 relocations, map 1 lines)
+leaf equality 005ae6af: LEAFEQ PASS (444 bytes, 22 relocations, map 1 lines)
+leaf equality 005ae9de: LEAFEQ PASS (272 bytes, 11 relocations, map 1 lines)
+leaf equality 005aeaee: LEAFEQ PASS (272 bytes, 11 relocations, map 1 lines)
+leaf equality 005b358c: LEAFEQ PASS (135 bytes, 11 relocations, map 1 lines)
+leaf equality 005b3613: LEAFEQ PASS (135 bytes, 11 relocations, map 1 lines)
+leaf equality 005ccf0e: LEAFEQ PASS (120 bytes, 9 relocations, map 1 lines)
+leaf equality 005ccffc: LEAFEQ PASS (120 bytes, 9 relocations, map 1 lines)
+leaf equality 005cdd86: LEAFEQ PASS (864 bytes, 48 relocations, map 1 lines)
+leaf equality 005d64dd: LEAFEQ PASS (477 bytes, 22 relocations, map 1 lines)
+leaf equality 00626e40: LEAFEQ PASS (1471 bytes, 61 relocations, map 3 lines)
+leaf equality 006276f0: LEAFEQ PASS (1260 bytes, 77 relocations, map 7 lines)
+[step 7b] 15:01:29 +281s
+owner link: 18 new owner objects + 0 definers: rc=0 LNK2005/LNK1169 lines=0; HEAD owner objects: rc=145 LNK2005/LNK1169 lines=19; LNK2005 symbols or definers gained 0
+[step 8] 15:01:30 +282s
+moves 1 expected 1
+addresses that gain a spelling outside EXPECTED_MOVES: 0
+[step 9] 15:01:42 +294s
+rebuild/candidates/manual/UNMATCHED_ROWS.tsv dropped 0
+rebuild/candidates/manual/UNMATCHED_NOW.tsv dropped 0
+RESERVED marked 0
+[step 10] 15:01:42 +294s
+[step end] 15:01:42 +294s
+steps (s): 0=29 0b=9 0e=1 1=6 1e=1 1b=0 2=2 2b=2 3=1 3d=16 3b=2 4=22 4c=1 4d=0 4b=11 4w=0 4p=0 5=29 6=1 6b=139 7=0 7c=1 7d=7 7b=1 8=12 9=0 10=0 total=294
+KIT_C_COMPDELETE_1_GATES_PASS

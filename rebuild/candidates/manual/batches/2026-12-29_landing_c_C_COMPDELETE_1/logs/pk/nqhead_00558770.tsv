@@ -1,0 +1,6 @@
+00428b10	?DeleteData@?$CCountedPointer@VCComponent@NUISystem@@@@SIXPAX@Z
+0042925c	?ReleaseData@?$CCountedPointer@VCText@NUISystem@@@@QAEXXZ
+00429460	?ShareData@?$CCountedPointer@VCText@NUISystem@@@@QAEXPAVCText@NUISystem@@PAVCCPPointerInfo@@@Z
+00429c15	??0?$CCountedPointer@VCComponent@NUISystem@@@@QAE@PAVCComponent@NUISystem@@@Z
+00429c53	??1?$CCountedPointer@VCComponent@NUISystem@@@@QAE@XZ
+0042a2ca	??$SetStaticCast@VCComponent@NUISystem@@@?$CCountedPointer@VCText@NUISystem@@@@QAEXABV?$CCountedPointer@VCComponent@NUISystem@@@@@Z

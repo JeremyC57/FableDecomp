@@ -1,0 +1,24 @@
+address	module	name	manifest_name_now	manifest_module_now
+006463f0	NPlayerGui::CDrawQuestInfo	OracleSymbolPopFront	DetachTarget	CRenderTarget
+0064f6dc	NPlayerGui::CDrawQuestInfo	DrawOracleSymbols	DrawOracleSymbols	_global
+00656082	std::deque	_M_reallocate_map	_M_reallocate_map	std::deque<std::pair<CCharString, long>, std::allocator<std::pair<CCharString, long>>>
+0065676f	std::deque	_M_reserve_map_at_back	_M_reserve_map_at_back	std::deque<std::pair<CCharString, long>, std::allocator<std::pair<CCharString, long>>>
+006569da	std::deque	_M_push_back_aux_v	_M_push_back_aux_v	std::deque<std::pair<CCharString,long> >
+00656e0c	std::deque	push_back	push_back	std::deque<std::pair<CCharString,long> >
+0066caf0	CRegionMinimap	GetRegionMinimapTexture	GetAnimFilter	NCreatureMode::CModeBlock
+0067b7b0	std	_Destroy	Destroy_0067b7b0	_global
+0067b7e0	std::vector	_M_clear	~CRetailVector_poly0x48	CRetailVector_poly0x48
+006c52d0	CPersistTraits	TransferBinaryOut	TransferBinaryOut	CPersistTraits<CIntelligentPointer<CThing> >
+00722e80	std	_Destroy	_Destroy_range<std::_Destroy_range<std::allocator<CSpeechFrame>_>	_global
+00758470	CVectorMap	LowerBound	LowerBound	CVectorMap<EBodyLocation,CWoundMorphs::CEntry,CKeyPairCompareLess<EBodyLocation,CWoundMorphs::CEntry> >
+00758570	CVectorMap	UpperBound	UpperBound	CVectorMap<EBodyLocation,CWoundMorphs::CEntry,CKeyPairCompareLess<EBodyLocation,CWoundMorphs::CEntry> >
+007597c0	std	sort	SortMap	CWoundMorphs
+00784b20	CTCCreatureGroupBoastingCrowd	OnNoBoastsRemain	DetachTarget	CRenderTarget
+007ba4f0	CTCTavernBar	FreeSlot	FreeBarPoint	CTCTavernBar
+00802370	CTCTargetingPlayer	StatRegisterClass	InitTargetingPlayerFlags_00802370	_global
+00806ae0	NPlayerTargeting::CTargetPoint	CTargetPoint	SIcicleRecord_00806ae0	SIcicleRecord_00806ae0
+00809970	vector	push_back	PushBack_CElement28_00806ae0_00809970	_global
+0080aa60	std	__linear_insert	__linear_insert<CTargetPoint*, CTargetPoint, CThingCompare_BestForTargeting2>	_global
+008300e0	CThingAICreature	GetWanderWithInformation	CanCollideWithLandscape	CTCPhysicsStandard
+0083e1b0	CThingScriptUIDReplacer	GetReplacedUIDScript	CFourierAnalysis	CFourierAnalysis
+009263f0	std	__median	_Med3<CIntelligentPointer<const CThing>>	_global

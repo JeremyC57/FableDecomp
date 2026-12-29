@@ -85,7 +85,8 @@ Per edited row (build):
      an X the row binds at two targets reverts it (the rename would move both). (account B, 2026-12-22) The row's own self is not external when
      its new object defines P as a file static and holds no other symbol of that name: storage class 3 in the object's symbol table, since the
      decorated name of a file static is the external one's (static_self; the landing's own reading, reloc_identity.second_target). A callee
-     pair keeps the refusal: there P is an external reference;
+     pair keeps the refusal where P is an external reference; it passes when P is a file static of the row's own new object, too, and that body
+     is the function of Fable.exe at the target, the one address X has in the row's HEAD object (static_callee, 2026-12-29);
   5. pk_all --leaf: a pick-any copy that differs from its home and is new in the row reverts it. One case is no debt (account B, 2026-12-23): pk_all
      reads the copy at an address that its name has only from lines this kit takes away. The copy is skipped when the row respells the name there
      or has no line for the name, every row that gives the name that address respells it in this kit, and nothing refers to the copy but its own
@@ -817,6 +818,8 @@ def build(a):
                 vac = handed_over(p, far, B, wit, P_, rows, L, hand); far -= set(vac); a._vac += [(o, p, t_, need) for t_, need in sorted(vac.items())]
             if far and static_self(o, x, p, ln, P_.get(o + '#self') or '', nsy):
                 print('%s: its self %s is a file static in the new object; the name at %s is another function' % (o, p[:60], ','.join(sorted(far)[:3]))); continue
+            if far and xt == {ln['target']} and static_callee(p, ln['target'], no, nsy, tgt_of):   # xt: the measured address; another function can have the same bytes
+                print('%s: %s, which it calls at %s, is a file static of the new object with the body Fable.exe has there; the name at %s is another function' % (o, p[:60], ln['target'], ','.join(sorted(far)[:3]))); continue
             if far and not PER_TU.match(p) and not standin(p): bad = 'second target: %s is already bound at %s' % (p[:60], ','.join(sorted(far)[:3])); break
         if bad: revert(bad); continue
         # 3. proof
@@ -1487,6 +1490,29 @@ def static_self(o, x, p, ln, hself, syms):
     if ln.get('self') != 'y' or not hself or x != hself or ln['target'] != o: return False
     e = [s for s in syms.values() if s['name'] == p]
     return bool(e) and all(s['cls'] == 3 and s['sec'] > 0 for s in e)
+
+def static_callee(p, target, obj, syms, tgt_of):
+    """(asked by account C, 2026-12-29; first case C_NTEXT_10: mapping0.c, res0.c and floor1.c of libvorbis have a `static int ilog` each) True when the
+    name p, bound at another address too, is the row's own copy of the function at TARGET: every symbol named p in the row's new object (SYMS) is a file static
+    with a body, as in static_self, and that body is Fable.exe's at TARGET: every byte outside the relocated fields, and each relocated field leads to an
+    address that its symbol has in the tables (TGT_OF: symbol -> addresses). No Fable.exe, a second body, a symbol without a line: False."""
+    e = [s for s in syms.values() if s['name'] == p]
+    if len(e) != 1 or e[0]['cls'] != 3 or e[0]['sec'] <= 0 or not re.fullmatch(r'[0-9a-f]{8}', target or ''): return False
+    if CO not in sys.path: sys.path.insert(0, CO)
+    import inretail as IR
+    try: text = IR.load_exe()
+    except OSError: return False
+    f = [(code, rel) for nm, code, rel in IR.functions(obj, p) if nm == p]
+    if len(f) != 1 or not f[0][0]: return False
+    code, rel = f[0]; at = int(target, 16)
+    here = next((sec[at - va:at - va + len(code)] for va, sec in text if va <= at < va + len(sec)), b'')
+    field = {x for off, _, _ in rel for x in range(off, off + 4)}
+    if len(here) != len(code) or any(here[i] != code[i] for i in range(len(code)) if i not in field): return False
+    for off, typ, name in rel:
+        if off + 4 > len(code) or typ not in (6, 0x14): return False   # IMAGE_REL_I386_DIR32, REL32
+        to = int.from_bytes(here[off:off + 4], 'little') - int.from_bytes(code[off:off + 4], 'little') + (at + off + 4 if typ == 0x14 else 0)
+        if '%08x' % (to & 0xffffffff) not in tgt_of.get(name, ()): return False
+    return True
 
 def handover_open(vac, ok, tabset=None, tch=()):
     """The hand-overs (taker, P, T, rows) of the proven takers that did not come about: a row at the old address did not prove, or (TABSET given) the

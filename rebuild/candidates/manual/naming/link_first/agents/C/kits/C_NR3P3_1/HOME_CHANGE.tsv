@@ -1,0 +1,3 @@
+address	from	to	rule
+008702d0	NODUPLICATES	ANY	default constructor written in the class: thing_component_set.hpp line 22 (FableWin.pdb line table), supplied by definition_manager.obj; Fable.exe expands it in 0x00870480 (home_change.py MAY list, 603f83ccc1)
+0083af60	NODUPLICATES	ANY	getter written in the class: hit_parameters.hpp line 123 (FableWin.pdb line table), supplied by thing_game_object.obj, while the class has an object of its own, hit_parameters.obj; home_change.py MAY list

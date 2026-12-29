@@ -13100,7 +13100,6 @@ _floor0_map_lazy_init@12	00ca36e0	00ca39c0
 ?_M_destroy_nodes@?$_Deque_base@W4ETutorialCategory@@V?$allocator@W4ETutorialCategory@@@std@@@std@@IAEXPAPAW4ETutorialCategory@@0@Z	0040e130	00412210
 ?IsEntityScriptBound@CScriptBase@@QBE_NABVCCharString@@@Z	00cb7d60	004afbb0
 ?OnScriptedEntityInterrupted@CScriptBase@@QAEX_K@Z	00cb7bc0	004afbb0
-?push_back@CChildVector@NUISystem@@QAEXABV?$CCountedPointer@VCComponent@NUISystem@@@@@Z	00535ad0	00558770
 ?OnLeftClicked@CClickable@NUISystem@@UAEXXZ	0055af60	0055a5d0
 ??$GFSerialiseVectorBinaryIn@K@@YIXAAVCMemoryDataInputStream@@AAV?$vector@KV?$allocator@K@std@@@std@@@Z	004648a1	005e9840
 ??$GFSerialiseVectorBinaryOut@K@@YIXAAVCDataOutputStream@@AAV?$vector@KV?$allocator@K@std@@@std@@@Z	0046486f	005e9840
@@ -48775,3 +48774,6 @@ __real@45942000	01257088	005faba0
 ?ClearChildPrimitive@CEngineInternalPrimitiveParticleGroup@@UAEXK@Z	00bbce10	00bbce10
 ?GetNonLoopingDuration@C3DAnimFileRootChunk@@QBEMXZ	00a99610	00a99610
 ?GetMap@C3DMeshFileMaterialChunk@@QAE?AV?$CCountedPointer@VC3DMeshFileMapChunk@@@@W4EMaterialMapType@@@Z	00ac1020	00ac1020
+?AddTextLine@CComponentContainer@NUISystem@@UAEXABVCWideString@@VCRGBColour@@KJ@Z	00546320	00546320
+?Initialise@CRedefinerList@NUISystem@@UAEXXZ	005566a0	005566a0
+?Initialise@CKeyRedefiner@NUISystem@@UAEXXZ	00558770	00558770
