@@ -1,0 +1,6 @@
+4960 files 4301 rows more ['00415fc1', '0044c653', '0045417e', '004a3740', '004a88f0', '004acf90', '004bda30', '004bdb40', '004c0560', '004c08c0', '004c0c80', '004c1060']
+4301
+rows checked 4301 -> differing lines in SCRATCH/lanes/CD2/x24/out/eq.tsv
+rows that differ: 004fb310 006f7e20 006f7e60 006f7e80 006f7ea0 006f7ee0 006f7f20 006f7f50 006f7f70 006f7ff0 006f8050 006f8070 006f8090 006f80b0 006f80d0 006f8140 006f81d0 006f81f0 0093b640 0094fdf0 00951fb0 
+READERSDONE
+readers: 4301; 21 lines of eq.tsv, equal once the folder in __FILE__ is the same: 21, different: 0

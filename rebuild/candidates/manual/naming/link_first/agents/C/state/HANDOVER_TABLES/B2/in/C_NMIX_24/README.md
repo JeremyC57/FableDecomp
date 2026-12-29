@@ -1,0 +1,86 @@
+# C_NMIX_24: 77 functions stand under retail's names and call their neighbours by the names of the PDBs
+
+Account C kit (second builder machine). 77 changed rows, 14 changed and 5 new shared headers, no new row. Built with `respell_batch.py prep / build` at BASESHA, gated at GATEDSHA.
+
+**On top: what needs reading**
+
+- **13 rows change their compiler flags** (`CATALOG_EDITS.tsv`): 0x00AE3920 gets `/Gr`, and the 12 rows of `CTriangleStripifier2` get `/GS`. Without `/GS` the copies of 0x00F3C990 and 0x00A96F00 have no stack cookie, which Fable.exe has. The own bytes of the rows are the same with both sets.
+- **14 shared headers get declarations** behind switches that are off by default and that only rows of this kit set, so no other file reads another text: `C3DAnimationStats.h`, `C3DGroup2.h`, `C3DMeshObject.h`, `CAIBrain.h`, `CAIStateGroupBase.h`, `CAIStateGroup_LightHomeCandle.h`, `CAIStateGroup_StealthSeekEnemy.h`, `CAIStateGroup_TavernKeeper.h`, `CCombatActionBase.h`, `CParticleProgram.h`, `CTCShopKeeper.h`, `CTCTavernBar.h`, `CTCWeaponTrail.h`, `CThingAICreature.h` (all in `rebuild/include/engine`). Each function has its access from the PDBs; no layout changes. The size check at the end of `CTCTavernBar.h` keeps the line number in its name (`FABLE_STATIC_ASSERT_AT`).
+- **5 new shared headers** for classes that had none, from the class records of FableWin.pdb and the sizes of Ego_r.pdb: `CCreatureAction_DragonFlyInto.h`, `CIsCandleNeedingChanging.h`, `CNearestBuildingWithProperty.h`, `NAnimationEvents_CIsEventIndexEqualTo.h` and `CTCSoundAtmosphere.h`. The last one is the text of C_NTEXT_1 letter for letter; the kit that lands second does not bring it again.
+- **Lands after C_NENGINE_1.** 0x0065B854 of that kit holds copies of `_M_create_node` and `insert` that differ from 0x0065F317 and 0x0065FCCA, which get their true names here; gate step 6b stops on the two until that kit has landed. With its text of 0x0065B854 in place step 6b gives 78 objects and 0 clashes (`logs/kitchkx.log`).
+- **Every row has a test of its own code:** 69 tests link the object of their row, 8 compile its source, because a name of an unnamed namespace can not be linked from another file (0x00783380, 0x00859A70, 0x0085AFD0, 0x0085B0D0, 0x008686E0, 0x008687A0, 0x00868A80, 0x008F4B00). 76 are new; the one of 0x00A868C0 is that of HEAD, which links the object already, with 60 more meshes. The stack is filled before each call, so that a lost start value shows (with 0x5A; in the `CTriangleStripifier2` tests with 0x5A, 0xA5 and 0 in turn). There is no `MODEL_TESTS.tsv`.
+- **One wrong name stays, because its caller is in another kit:** 0x0088BAC0 `IsReadyToRunStateGroupWithHigherScriptPriorityThan` takes an `EScriptAIPriority` in all three PDBs. The caller 0x008326A0 (C_NMIX_23) binds the form with `long`; both have to change together.
+- **C_NCURE_7 has to use the new name of 0x00773C00.** `CTCShop::SetStockState` takes `CTCShop::ESTOCK_STATE` now, so its row 0x007751A0 has to call that form. The two other callers that bound the form with `long`, 0x00927DF0 and 0x00927EA0, are rows of this kit.
+- **7 rows joined after the first check,** because their callers or homes change here: 0x00927DF0 and 0x00927EA0 (see above); 0x00946730 `IsCandleInNeedOfChanging`, which all three PDBs have as `(const CThing&) const`, with its callers 0x00946850 and 0x00946C60; 0x009B4A20, which is `CArray<unsigned short>::push_back` and not the one of `std::vector`, with its caller 0x00A868C0. Of all sources that name such an array and `push_back` only 0x00A868C0 called the vector's form (16 compiled). 0x00A868C0 keeps its flag /d2inlT52: with the appends written in `CArray` VC7.1 gives Fable.exe's bytes at 52 to 61. The rows 0x00A86110 and 0x00A86CD0 include its file and join in the build; their functions have all their bytes with the new text (1,967 and 331, `logs/thin_a868.log`).
+- **Three rows of the order's 73 are not in the kit.** 0x008F3020 landed in C_GETSUBDEF_3 with the right calls; nothing was left to do. 0x00477428 is `vector<float>`'s copy constructor and stands under `vector<void*>`. When it takes its true name, 20 landed rows hold a copy of that function which differs from it and which their code calls, and gate step 6b stops. C_NCURE_18 and C_NCURE_19 cure 18 of them; 0x006B6010 and 0x008894A0 have no cure yet. 0x004773F1 calls 0x00477428 and goes with it. Both are for a kit after those two.
+- **Clean portable C++.** No assembler, no `volatile`. Marks for the compiler, each taken away once on a trial object (`logs/marks.log`):
+  - 0x0056AD40: a specialisation of `CCountedPointer<CList>::SetStaticCast` with `__declspec(noinline)`, new here; without it `Activate` has 4,289 bytes instead of 4,284. The two conditions `&& true` and `false ||` stood at HEAD, with their explanation.
+  - 0x00F3E120: a specialisation of `std::uninitialized_fill_n<long*>` with `FABLE_FORCEINLINE`, new here; without it the copy of 0x00440F00 has 280 bytes instead of 276.
+  - 0x00F3E120: **two STLport loops for `CArray<long>` are written with `while` instead of `for`, new here. This form was chosen because it fits, not proven to be retail's.** With STLport's `for` the copies of 0x00AFE5C0 and 0x00AFE4B0 have 46 and 42 bytes instead of 115 and 127. The unit also holds the functions 0x00F3C990 (`FillInPolygons`), 0x00F3BDD0, 0x00F3D320 and 0x00F3E6B0, written like their own rows, as at HEAD.
+  - 0x00783380: `FABLE_FORCEINLINE` on `GFRandom` and `WrapAngle` stood at HEAD; with plain `inline` the function has 753 and 727 bytes instead of 768.
+- **Used copies that differ from their home:** 0 new. No copy that nothing calls is new either. HEAD's text of 0x00AE81F0 bound the copy constructor of `CArray<C3DVertexBlend2>` to 0x00AE5D80; that is the one of `std::vector<C3DVertexBlend2>`. The body of 19 bytes that calls it stands in Fable.exe at 0x00AE6660, a function without a row, and it is what VC7.1 writes in 0x00AE7530, 0x00AE81F0 and 0x00AE83D0. The wrong binding ends with this kit.
+
+## 1. What changes, and why
+
+**Problem.** The functions stood under stand-in names or in classes that the rows wrote for themselves, so a link would not have joined callers and functions.
+
+**Change.** Every function and every callee has the name of the PDBs, or the name of the STLport template that it is. HEAD's texts of these rows define 422 classes themselves; 273 of them, in 50 rows, stand in a shared engine header too, 40 more are STLport's own (`logs/localdefs_head.txt`). 3 are left (`logs/localdefs.txt`, section 3). Some of the wrong names that end here:
+
+| Row | Old name | Name now |
+|---|---|---|
+| 0x0043E060 | `std::fill_n<unsigned long*, ..>` | `std::fill_n<float*, unsigned int, float>` |
+| 0x006604D1 | `ListWrapper_006604d1::ListPushFrontWrapper_006604d1` | `std::list<CIntelligentPointer<CThingBuilding> >::push_back` |
+| 0x006F9720 | `CAnimationEventQuery_006f9720::AnimHasEvent` | `NAnimationEvents::CManager::AnimHasEvent` |
+| 0x0088B910 | `CKeyedRecordOwner0088b910::FindLastRecordBelow` | `CAIBrain::GetUpdateZone` |
+| 0x008FCF50 | `C008fcf50::M` | `CAIStateGroupBase::ClearTerminateFlag` |
+| 0x0094FEB0 | `DragonMethods::StayIdleAndTurnToFace` | `CAIStateGroup_JackDragon::StayIdleAndTurnToFace` |
+| 0x00946730 | `IsCandleInNeedOfChanging(CThing*)` | `IsCandleInNeedOfChanging(const CThing&) const` |
+| 0x009B4A20 | `std::vector<unsigned short>::push_back` | `CArray<unsigned short>::push_back` |
+| 0x00B54100, 0x00B54210 | `CEngineWeatherRendererMethods` | `CEngineWeatherRenderer::RenderRainBox`, `RenderSnowBox` |
+
+No function changes a byte.
+
+**Wrong calls that the shared headers showed.** They stood behind class tables written in the rows, where no name is compared:
+
+- 0x008F47E0 calls `CTCPhysicsBase::EnablePhysics` (slot 36) and `ResetPosition` (slot 31); the text said `SetFlying` and `SetPosition`.
+- 0x0088BCB0 asks the state group `IsStillValid` (slot 5) and `IsTimingCritical` (slot 7) and starts it with `OnActivate` (slot 2); the text said `IsRunnable`, `UpdateEveryFrame` and `Start`. The brain runs its own process with `RunSuspendableProcess` (slot 1); the text said `SuspendableProcess`, which is slot 4. The number it takes from the creature is `CThing::UniqueID`, the flag is `AISuspended`.
+- 0x00969470 waits with the brain's `SuspendSuspendableProcess` (slot 2); the text said `WaitForNextUpdate`, a name that no PDB has.
+- 0x00783380 sets `LevelPersistent`, `AllowedToFollowHero` and `FollowHeroThroughTeleporters`; the text said `InCrowd`, `NoLOD` and `IsCrowdMember`. The component that turns the villager is `CTCPhysicsBase`.
+- 0x008F4B00: slot 62 is `GetFrameUpdateTime`, and the two values of the animation set are `CurrentPercentageComplete` and `LastPercentageComplete`.
+
+## 2. Evidence
+
+- All 77 rows are equal to Fable.exe: `copiesonly.py --retail` on the 77 objects compares every byte, the target of every relocation, the EH tables and the strings with Fable.exe alone: 77 EQUAL, no unknown name (`logs/retail.tsv`).
+- Checks before the gate, with the kit applied at PREBASE: STEPS
+- Behaviour tests, `logs/kit_tests.log`: TESTLINE. Deliberate errors: in a copy of the finished test program one place of the row's function was changed, one at a time: every store to memory was taken out, every conditional jump turned round, and up to twelve displacements and constants a row changed, both the short and the long ones (`logs/ctl.log`; displacements from `esp` and `ebp` and the targets of calls and jumps were left alone). 1,654 of 1,917 are noticed, at least one in each of the 69 rows. The 8 tests that compile their source notice all 95 wrong versions of it (`logs/ctls.log`).
+- Class tables, gate step 6: STEP6.
+- The 14 changed headers with their switches off: the text of all 4,301 landed files that read them is the same (`logs/readers.log`; 21 of them show the folder of the file in an assert message, which differs between the two trees).
+- Strong to pick-any: 0x0065F317, 0x0065FCCA, 0x006604D1 and 0x00AE8490 are members of class templates, which the compiler makes only so. FableWin.pdb has `push_back` of the list in STL's own `list` (lines 716 to 718) and that of `CArray` in `lib_array.hpp` (lines 44 to 47), so both are inline there; the other two have no function of the same name in FableWin.pdb.
+- Five new own names stand in no PDB; all are instances of STLport 4.6 templates and get their lines in `descriptive_names.tsv`: 0x0043E060, 0x0056D130, 0x0065F317, 0x0065FCCA, 0x006604D1.
+
+## 3. Not checked, and open work
+
+- One local class stays although an engine header has the name. Two more have no header: `CThingFilter_IsValidCombatSpline` (0x0085AFD0, with 0x0085B0D0 in one file) and `CGetMatchingStrikeEndEventName` (0x00859A70) belong to the unnamed namespace of one source file of Fable.exe.
+
+| Row | Class that stays | Why |
+|---|---|---|
+| 0x0088BAC0 | `CAIBrain` | the PDBs give the first parameter of the function as `EScriptAIPriority`; the caller 0x008326A0 (C_NMIX_23) binds the form with `long`. With the declaration of the PDBs in the header the function has all its 155 bytes too; the name changes in C_NMIX_23, together with the caller |
+
+- The deliberate errors that no test catches: 263, each with its place, its change and its reason in `logs/miss.tsv`. 92 only give nothing back to the heap. 22 are in 0x00F3D200, a check of a debug build: it counts in lists of its own and gives nothing back. The others: a search has found its key already, because the thing's bit for the component is set; a value that is overwritten before it is read, that nobody reads, or that stands there already; more room than asked for; filling that nothing runs. In 0x00F3EA50 one way is never run by the test (+2E5 to +2F8): a section without a triangle.
+- Seen outside the kit: 0x00956A70 and 0x00962AF0 call slot 29 of `CTCTargetingBase` `GetPTargetedThing`; it is `GetPBestEnemyCreatureForAttack`.
+- Names of an unnamed namespace join only inside one file, as at HEAD: 0x00859A70 calls 0x0085B720, 0x00856780, 0x00859040 and 0x00858E00, which stand in files of their own, and 0x00859EF0 (not in this kit) calls 0x0085B0D0. One source file for all of them is later work.
+- 0x0093B740: the second assignment of `PEnemy` is written out as `SetPItem(GetPItem())`, because VC7.1 calls `operator=` there and Fable.exe has it expanded; HEAD had a made-up member with a forced inline mark for it.
+- Header `CNearestBuildingWithProperty.h` and `NAnimationEvents_CIsEventIndexEqualTo.h`: other landed rows (0x0065846C, 0x0065D750, 0x00658E38, 0x0065F5D2; 0x006F95A0, 0x006F96C0, 0x006F8EA0, 0x006FB240) still write these classes themselves; they can take the headers later.
+- The order of functions in a linked image.
+
+## Used copies that call a name without a home (NONAME, `usedcopies.py`)
+
+NONAMELINE
+
+## Copies that differ from their landed function at HEAD already
+
+NEQOLD
+
+## Landing
+- Queue subject: `land: 77 functions stand under retail's names and call their neighbours by the names of the PDBs (C_NMIX_24)`
+- Body: `The functions stood under stand-in names or in classes that the rows wrote for themselves. They take the names of the PDBs or of the STLport templates that they are, on the shared headers. 77 rows change; 14 shared headers get declarations behind switches that are off by default, 5 are new. 13 rows get the compiler flags that their copies need. No function changes a byte.`

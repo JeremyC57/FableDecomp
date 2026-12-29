@@ -1,0 +1,23 @@
+== objects+tests 13:43
+0085afd0 ed ??RCThingFilter_IsValidCombatSpline@?A0x@@QBE_NABVCThing@@@Z 
+0085b0d0 ed ??$GetAllThings@VCThing@@V?$vector@PAVCThing@@V?$allocator@PAVCThing@@@std@@@std@@VCThingFilter_IsValidCombatS 
+008686e0 ed ?GetArmourThresholdValueFromArmourWeights@?A0x@@YIMW4EDamageAttribute@@ABV?$multimap@V?$CDefPointer@$$CBVCArmo 
+008687a0 ed ?GetArmourResponseDamageAttributeDamageMultiplier@?A0x@@YI_NW4EDamageAttribute@@ABV?$multimap@V?$CDefPointer@$ 
+00868a80 ed ?GetArmourResponseAugmentationDamageMultiplier@?A0x@@YI_NW4EObjectAugmentationType@@ABV?$multimap@V?$CDefPoint 
+77
+CUDONE
+77
+== fill 13:48
+77 rows 19 headers 90 pairs 28 own names
+in advance, written 29 of 29 derived; same state at HEAD:
+== copiesonly 13:48
+      3 COPIES_ONLY	pass
+      6 NAME_ONLY	pass
+     68 TEST_NEEDED	pass
+     77 EQUAL
+RETAIL rows 77 {'EQUAL': 77}
+pairs 0 fitted at HEAD 0
+templates in two or more rows 0
+files with new volatile: src 0 tests 0
+0088bac0	CAIBrain	176	engine/CAIBrain.h:43	-
+Q4DONE

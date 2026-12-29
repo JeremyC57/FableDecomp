@@ -1,0 +1,13 @@
+--- a/rebuild/include/engine/CThingAICreature.h
++++ b/rebuild/include/engine/CThingAICreature.h
+@@ -194,6 +194,10 @@
+     // inline in retail (bit 1 of +0x1C8 = AISuspended below). Body only, no layout change.
+     bool IsAISuspended() const { return AISuspended; }
+ #endif
++#ifdef FABLE_RETAIL_CTHINGAICREATURE_REQUIRESAUTOPLACEMENT
++    // Opt-in (row 0x0088BCB0): ?RequiresAutoPlacement@CThingAICreature@@QAE_NXZ, Ego_r.pdb, FableWin.pdb and Ego_d.pdb. Declaration only.
++    bool RequiresAutoPlacement();                                        // 0x00833710
++#endif
+ #ifdef FABLE_RETAIL_CTHINGAICREATURE_ONCREATE
+     // Add-only opt-in (row 0x00833A70): Ego_r.pdb / FableWin.pdb ?OnCreate@CThingAICreature@@MAE_NXZ, the CThingCreatureBase override. Declaration only.
+ protected:
