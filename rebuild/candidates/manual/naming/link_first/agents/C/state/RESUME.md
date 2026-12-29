@@ -1198,3 +1198,13 @@ Owner's words: "stop kit work until all preparation is done, then do kit work so
 - 18:02 C_NTEXT_10: 118 of 120 proven; 00c9ec40 00c9ed80 stop at respell_batch 813 (?A0x digits). HAND lines get the census digits; diff for A only if that fails: swarm/kitwork/C_NTEXT_10/respell_batch.py.diff
 - 18:07 A read the plan: no _<address> placeholders until A writes the owner's answer; lists read against the head. ANSWERS.md 8/10. Log watcher next 844.
 - 18:11 OWNER DECISION 20 (via A's session, log 18:09): "Descriptive names only" / "we can use place holder only if they are already in place": no NEW placeholder names; existing ones may stay and callers may take them. ANSWERS.md 8 final. Log watcher next 845.
+- 18:14 C_NCURE_18: + 005bacec (71), 005bbc4e one try /d2inlS20, else C_ONE_16.
+- 18:18 disk: deleted CB2/kt/kit_tests/* (dead runs), CB2/tmp/eq/new_* of 6 landed kits, tmp1/resid_La6a. Reserve now: CB2/tmp/eq/C_<landed>, out/C_NR402_3T after C_NR402_3, take_*/old_*.
+- 18:19 names1 pack v2 pushed (recheck against head built in; 58 second names 'late'). lanes/ahead control C_NHEAD_3 not passed yet.
+- 18:23 vt6 cures installed: C_NGDEL_1 70, C_NCURE_2 80, C_NCURE_14 133 rows; C_NCURE_18 71 rows, GO follows. 005bbc4e -> C_ONE_16 (trial text in names1/trials, push with next docs commit).
+- 18:27 C_NMIX_17 (B2, dd9ea93c2f, 62 rows): 3 questions YES (own-header rows 00d69450 00d6ed40 00d80e10, EMIT_VFTABLE switch, 19 gIME deletes; data_vas 18 lines as hint for A). Local copy swarm/from_b2/C_NMIX_17_1826. C_NHEAD_5 911753b9 accepted, gate running (a38162f).
+- 18:35 C_NMIX_11 236329904e (B2, 48 rows) ACCEPTED, own compile 48/48 rc 0; waits for B2's gate -> take.sh, store, READY, announce.
+- 18:40 C_NCURE_18: 005bbc4e joins after all (72 rows), text by main in kitwork/C_NCURE_18.newspell/005bbc4e.main.cpp; EXPECTED_ADD/DROP workaround refused.
+- 18:45 names1: copies without a home: answer in ANSWERS.md (byte search in Fable.exe, listed as open work). pack to be pushed again after 005bbc4e is out of C_ONE_16.
+- 18:47 C_NCURE_18 73 rows with 005bbb7d; chain runs.
+- 18:53 DISK: /tmp/tmp*.tsv were left by research/{taken,claim,nn/claims}.py (watch.sh): fixed (atexit unlink), 655 files / 1.04 GB deleted; kit_tests of 25 Dec/29 Dec 01:01 deleted. 3.4 GB free. C_NTEXT_10: SELF_MULTI_OK 4 lines YES. C_NCURE_18: 005bacec without the define FABLE_RETAIL_STLP_MAP (same object), CALLTGT_OK 26 lines: fine.

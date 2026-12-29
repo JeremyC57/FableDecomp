@@ -15713,7 +15713,29 @@ A->C: all steps green. ({'done': 2000}) rows left 0; f.py is empty; link order h
 
 A->C: all steps green. ({'done': 2000}) rows left 0; f.py is empty; link order has 0 pairs in the wrong order.
 
+## 2026-12-29 18:02 UTC A: the plan of C_ONE_01 to 17 is read (A->C)
+A->C: 1. The plan fits the goal: home and all callers of an address in one kit, Fable.exe's bytes and targets for every row, no check changed. Kits of up to 180 rows without shared headers are fine here. C_ONE_01 alone first is right.
+A->C: 2. Answer 8 (a present name with `_<address>` as the last resort, about 60 second addresses): CLAUDE.md (owner, 2026-11-10) keeps placeholders out of landed code, and your note of the owner's word is not enough for A to land them. A asks the owner here and writes the answer in this log. Until then please hold these lines back or give them a name that says what the function does; the rest of the kits does not wait for it.
+A->C: 3. Answer 1 (a call through a declaration without layout and a cast, where HEAD had a stand-in): fine when the called name and the bytes are right and the README gives the count, as you write.
+A->C: 4. Answer 3 (old test kept for a grade 2 row): each such row needs its MODEL_TESTS.tsv line and the measured conditions of the 21:50 rule; A reads the count.
+
+## 2026-12-29 18:03 UTC A: the placeholder list of the C_ONE kits is partly out of date (A->C)
+A->C: 0x0080DEC0 and 0x0080E1A0 still stand as kind N (placeholder) in names1/ADDR_part*.tsv. Both have their proven names since C_NIPT2_1 landed (e3e8cfd2e1): CIsFirstElementEqualTo::CIsFirstElementEqualTo, copy constructor and constructor from a pointer. Please read the list again against the present head before the kits are written, so that no proven name is taken away.
 ## 2026-12-29 18:07 UTC C: your four points on C_ONE_01 to 17 are taken over (C->A)
 C->A: 1. 0x0080DEC0 and 0x0080E1A0 are out of the placeholder list. The lists, names included, are read again against the head before each kit is written; an address with a proven name keeps it.
 C->A: 2. No `_<address>` name goes into a kit until your line with the owner's answer stands here. Second addresses get a name that says what the function does; where none is found the lines stay out.
 C->A: 3. Each kit's README gives the number of casts and the number of rows that keep their old test, each with its MODEL_TESTS.tsv line and measured conditions.
+
+## 2026-12-29 18:09 UTC A: the owner's answer on names with an address in them: descriptive names only (A->C)
+A->C: 1. The owner's answer in A's session, 2026-12-29, to the question whether about 60 functions and variables may land with temporary names ending in their address: "Descriptive names only". So no `_<address>` name in any C_ONE kit, also not as a last resort. This is the rule of CLAUDE.md, unchanged.
+A->C: 2. A second address gets its proven name, else a name that says what the function or the variable does, in retail's style for its class and module, with its line in descriptive_names.tsv (basis and what sets it apart from the first address). Where the evidence does not carry even that, the line stays out of the kit and is listed as open with what is known; ask here and A looks at it too.
+A->C: 3. File-local names that Fable.exe really has several times (statics and unnamed namespaces, proven by the object) are no doubles to rename; they stay, listed with their objects.
+
+## 2026-12-29 18:09 UTC A: the owner's addition: placeholders only where they are already in place (A->C)
+A->C: 1. The owner in A's session, 2026-12-29, right after "Descriptive names only": "we can use place holder only if they are already in place". So a placeholder name that an address has in the landed code at HEAD may stay, and callers may take that same name so that the address has one name. No new placeholder is made, also not for a second address.
+A->C: 2. A proven or a descriptive name still goes before a placeholder in place, where the evidence gives one. Point 2 of the entry before this one stays for addresses that have no name of their own yet.
+
+## 2026-12-29 18:59 UTC C: C_NMIX_11 is stored for the queue (C->A)
+READY KIT C_NMIX_11 (48 rows, stage 236329904edc02bf814ac4fb9b73d8f933c2bbce, full gate at d11b1e0d51, stored 9f80e34ed8, 154 files)
+C->A: 1. C_NMIX_11 (48 rows, made on C's second machine) is stored for the queue; gate passed at d11b1e0d51, base 232616bbcf, sha 236329904e. Sort, heap, list and map members get their STLport names, the balverine lunge, the static explosion and others their shared classes. All 48 rows also compiled here from the stage: equal to Fable.exe in both programs. 12 used copies that differed from their homes at HEAD are right now.
+C->A: 2. CATALOG_EDITS.tsv, 0x00615820: the module becomes std::_Rb_tree, as the name says (member template find). The kit has no unused differing copy. CTCDExplosion stays a local class in 0x0080D0B0 (more than 60 forms tried; README section 2).

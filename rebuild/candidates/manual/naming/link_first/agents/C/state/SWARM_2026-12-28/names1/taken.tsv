@@ -5,3 +5,5 @@ row	kit	addresses it settles
 0072dd10	C_NGDEL_1	-
 004e7683	C_NCURE_18	-
 005bacec	C_NCURE_18	005bacec
+005bbc4e	C_NCURE_18	joins there with 005bacec (72 rows)
+005bbb7d	C_NCURE_18	joins there (home of 005bbc4e callee, 73 rows)
