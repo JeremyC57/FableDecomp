@@ -1,0 +1,31 @@
+--- a/rebuild/include/libpk/CAmbientSoundList.h
++++ b/rebuild/include/libpk/CAmbientSoundList.h
+@@ -11,11 +11,28 @@
+ #include "libpk/PKCTRKeyedList.h"
+ #include "libpk/PKCTRRedblackTree.h"
+ 
++#ifdef FABLE_RETAIL_CSOUNDRESOURCE_MEMBERS                  // opt-in (kit C_NHEAD_3): the class with all its members (20 bytes, `push 14h` at 0x00C2A409) and functions
++class CResourceRegistry;
++struct CSoundEventManager;
++#endif
+ struct CSoundResource {                                   // only what the lists read; 0x00C377B0 adds to the peak
+     const unsigned long& GetNumber() const { return m_number; }
++#ifdef FABLE_RETAIL_CSOUNDRESOURCE_MEMBERS
++    CSoundResource(CResourceRegistry* registry, unsigned int number);   // 0x00C37770
++    ~CSoundResource();                                                  // 0x00C37930
++    CSoundEventManager* GetEventManager();                              // 0x00C377E0
++    void DropFinishedVoice();                                           // 0x00C377F0
++    void Update();                                                      // 0x00C37840
++    CResourceRegistry* m_pRegistry;                         // +0x00
++    long m_voice;                                           // +0x04 the playing event, -1: none
++#else
+     unsigned char _pad00[8];
++#endif
+     unsigned long m_number;                                 // +0x08
+     float Peak;                                             // +0x0C
++#ifdef FABLE_RETAIL_CSOUNDRESOURCE_MEMBERS
++    long m_refCount;                                        // +0x10
++#endif
+ };
+ 
+ class CAmbientSoundList : public PKCTRUnkeyedList<CSoundResource> {   // table 0x012B7CE8, over 0x012B7C58

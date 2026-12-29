@@ -1,0 +1,128 @@
+--- a/rebuild/include/libpk/PKCHandleBasedMemoryPool.h
++++ b/rebuild/include/libpk/PKCHandleBasedMemoryPool.h
+@@ -14,24 +14,10 @@
+ //   Dinkumware subset below: operator[] = `*(begin() + _Pos)` over the one-pointer _Ptrit iterator class, which VC7.1 keeps as
+ //   a dead `lea` after the slot load (InternalSetResource 0x00C28540, InternalGetResource 0x00C28560). Include this header in
+ //   a translation unit that uses no other std:: container header.
+-// CHeader is the pool's 32-byte area header (Ego_r: CHandleBasedMemoryPool::CHeader). The landed rows bind it at global scope
+-//   (`PAUCHeader@@`), as engine/CHandleBasedMemoryPool.h forward-declares it, so it stays there.
++// CHeader is the pool's 32-byte area header, nested as in the engine twin (Ego_r / FableWin: CHandleBasedMemoryPool::CHeader, class key V).
+ #ifndef FABLE_LIBPK_PKCHANDLEBASEDMEMORYPOOL_H
+ #define FABLE_LIBPK_PKCHANDLEBASEDMEMORYPOOL_H
+ 
+-struct CHeader {                                // PKCHandleBasedMemoryPool::CHeader, 32 bytes in front of every area
+-    void*          Resource;                    // +0x00
+-    long           Handle;                      // +0x04
+-    long           Size;                        // +0x08
+-    short          Padding;                     // +0x0c
+-    unsigned char  Status;                      // +0x0e ('N' free, 'T' taken)
+-    unsigned char  Locked;                      // +0x0f
+-    CHeader**      RefAvailable;                // +0x10
+-    CHeader*       NextAvailable;               // +0x14
+-    CHeader*       PrevContiguous;              // +0x18
+-    CHeader*       NextContiguous;              // +0x1c
+-};
+-
+ #ifdef FABLE_RETAIL_LIBPK_HANDLEINFO_DINKUMWARE
+ // Original VC7.1 standard header, supplied by the RTM compiler distribution.
+ #include <vector>
+@@ -120,16 +106,17 @@
+ #endif
+ class PKCHandleBasedMemoryPool {
+ public:
++    class CHeader {                             // 32 bytes in front of every area; fields as in the engine twin
++    public:
+ #if defined(FABLE_RETAIL_LIBPK_HANDLEINFO_DINKUMWARE) || defined(FABLE_RETAIL_HANDLE_POOL_LIFETIME_PASS33)
+     // Retail opt-in (Codex pass22): original both-PDB nested types plus native
+     // pool allocation/free and C298D0's four-byte non-scalar element operations.
+     // Existing owner-approved libpk identity retained; default branch untouched.
+-    class CHeader {
+-    public:
+         CHeader();
+         unsigned char* GetDataPointer();
+         bool IsAllocated() const;
+         long GetPaddedSize() const;
++#endif
+         void* Resource;
+         long Handle;
+         long Size;
+@@ -141,6 +128,7 @@
+         CHeader* PrevContiguous;
+         CHeader* NextContiguous;
+     };
++#if defined(FABLE_RETAIL_LIBPK_HANDLEINFO_DINKUMWARE) || defined(FABLE_RETAIL_HANDLE_POOL_LIFETIME_PASS33)
+     class CHandleInfo {
+     public:
+         CHandleInfo();
+@@ -171,12 +159,12 @@
+     long                  LockCount;            // +0x18
+     long                  LargestFreeArea;      // +0x1c
+ #ifdef FABLE_RETAIL_LIBPK_POOL_AREAS
+-    // Names of the engine twin's words (Ego_r.pdb CHandleBasedMemoryPool); the constructor 0x00C28AE0 stores 0x80000, 0x100000, 1 and 0x10.
+-    unsigned long         MaxFreeSizeBeforeDefrag;      // +0x20
+-    unsigned long         MaxFreeSizeBeforeFailure;     // +0x24
+-    long                  m_28;                         // +0x28
+-    long                  m_2c;                         // +0x2c
+-    long                  MaxBlocksToTryOnPartialDefrag; // +0x30 (0x00C28240 stores its second argument)
++    // Names of the engine twin's words (Ego_r.pdb CHandleBasedMemoryPool); the constructor 0x00C28AE0 stores 0x80000, 0x100000, 1 and 0x10 from +0x20 on.
++    long                  MaxFreeSizeBeforeDefrag;      // +0x20 (signed here: Allocate 0x00C28C20 compares with jge)
++    long                  MaxFreeSizeBeforeFailure;     // +0x24
++    long                  EnableFullDefragIfPartialFails; // +0x28 (Allocate 0x00C28C20 tests it before the full Defragment)
++    long                  MaxBlocksToTryOnPartialDefrag; // +0x2c (PartialDefragment 0x00C28870 stops at this count)
++    long                  MemoryFlags;                  // +0x30 (0x00C28240 stores its second argument; no landed function reads it)
+ #else
+     unsigned char         _pad20[0x34 - 0x20];
+ #endif
+@@ -187,7 +175,7 @@
+     void ReleaseBuffer();
+ #endif
+ #ifdef FABLE_RETAIL_LIBPK_PANEL_FAILURE_HANDLER
+-    long Allocate(long* handle, long size);                                 // 0x00C28C20
++    int Allocate(long* handle, long size);                                 // 0x00C28C20
+     void SetFailureHandler(PKCFailedAllocationHandler* handler)             // inline; both PDBs: ?SetFailureHandler@CHandleBasedMemoryPool@@ of the engine twin
+     {
+         if (handler)
+@@ -219,20 +207,31 @@
+     ~PKCHandleBasedMemoryPool();
+ #endif
+ #ifdef FABLE_RETAIL_LIBPK_POOL_AREAS
+-    // Retail opt-in: the pool's own functions, with the names Ego_r.pdb gives them in the engine twin CHandleBasedMemoryPool. Declarations only.
+-    void       ReleaseBuffer();                                                     // 0x00C27E60 (no PDB name)
+-    ::CHeader* CreateArea(void* address, unsigned long size, ::CHeader* prev, ::CHeader* next);   // 0x00C27EA0
+-    void       InsertFreeArea_00c27ef0(::CHeader* area);                            // 0x00C27EF0 (the landed spelling; the engine twin's name is InsertFreeArea)
+-    void       RemoveFreeArea(::CHeader* area);                                     // 0x00C27F50
+-    ::CHeader* CombineAreas(::CHeader* first, ::CHeader* second);                   // 0x00C27F80 (the libpk build returns the merged area)
+-    ::CHeader* FindFreeArea(long size);                                             // 0x00C27FD0
+-    void       ClearFreeLists() throw();                                            // 0x00C28200
+-    ::CHeader* CombineAdjacentAreas(::CHeader* area);                               // 0x00C282E0 (the libpk build returns the merged area)
+-    void       ResizeArea(::CHeader* area, long newSize);                           // 0x00C28290
+-    void       Defragment();                                                        // 0x00C28400
++    // Retail opt-in: the pool's own functions, names and access of the engine twin CHandleBasedMemoryPool (Ego_r.pdb, FableWin.pdb). Declarations only.
++    void     ReleaseBuffer();                                                       // 0x00C27E60 (no PDB name)
++    void     Defragment();                                                          // 0x00C28400
++private:
++    CHeader* CreateArea(void* address, unsigned long size, CHeader* prev, CHeader* next);   // 0x00C27EA0
++    void     InsertFreeArea(CHeader* area);                                         // 0x00C27EF0
++    void     RemoveFreeArea(CHeader* area);                                         // 0x00C27F50
++    CHeader* CombineAreas(CHeader* first, CHeader* second);                         // 0x00C27F80 (the libpk build returns the merged area)
++    CHeader* FindFreeArea(long size);                                               // 0x00C27FD0
++    void     ClearFreeLists() throw();                                              // 0x00C28200
++    CHeader* CombineAdjacentAreas(CHeader* area);                                   // 0x00C282E0 (the libpk build returns the merged area)
++    void     ResizeArea(CHeader* area, long newSize);                               // 0x00C28290
++    CHeader* FindLargestFreeArea();                                                 // 0x00C28050
++    void     UpdateLargestFreeArea();                                               // 0x00C28080
++    int      TestIfAreaIsGrowable(CHeader* area, long required);                    // 0x00C28120 (the libpk build returns int, as the next)
++    int      GrowFreeArea(CHeader*& area);                                          // 0x00C286F0
++    void     MoveArea(CHeader* from, CHeader* to);                                  // 0x00C28580
++    int      InternalAllocate(long* handle, long size);                             // 0x00C28B80
++    long     InternalAllocateHandle();                                              // 0x00C28A80
++    void     InternalFreeHandle(long handle);                                       // 0x00C28610
++public:
++    int      PartialDefragment(long size);                                          // 0x00C28870
+ #endif
+ #if defined(FABLE_RETAIL_LIBPK_POOL_AREAS) || defined(FABLE_RETAIL_LIBPK_EVENT_LISTS_PASS33)
+-    void Initialise(unsigned long size, long maxBlocksToTry);                       // 0x00C28240
++    void Initialise(unsigned long size, long memoryFlags);                          // 0x00C28240
+ #endif
+ protected:
+     void  InternalSetResource(long handle, void* resource);   // 0x00C28540

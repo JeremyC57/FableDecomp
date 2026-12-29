@@ -1,0 +1,15 @@
+--- a/rebuild/include/engine/CLandscapeBackgroundTreeNode.h
++++ b/rebuild/include/engine/CLandscapeBackgroundTreeNode.h
+@@ -109,6 +109,12 @@
+ public:
+ #endif
+ #endif
++#ifdef FABLE_RETAIL_LANDSCAPE_BACKGROUND_TREE_NODE_NEW
++    // Opt-in (kit C_NHEAD_3, row 0x00BDC180): ??2CLandscapeBackgroundTreeNode@@SIPAXIPAVCMovableResource@@@Z and
++    // ??3CLandscapeBackgroundTreeNode@@SIXPAXPAVCMovableResource@@@Z (both PDBs). Declarations only.
++    static void* __fastcall operator new(unsigned int size, CMovableResource* owner);                          // 0x00BF62E0
++    static void __fastcall operator delete(void* block, CMovableResource* owner);
++#endif
+ #ifdef FABLE_RETAIL_LANDSCAPE_BACKGROUND_TREE_NODE_STATICLOD
+     // Opt-in (FIX3, row 0x00BF8810 UpdateStaticLOD; needs the UPDATEBACKGROUNDLOD opt-in for UpdateStaticLOD itself): Ego_r.pdb /
+     // FableWin.pdb ?GetDesiredLODBand@CLandscapeBackgroundTreeNode@@QAEJXZ (retail 0x00BF7DF0) and the private load-task members

@@ -1,0 +1,12 @@
+--- a/rebuild/include/libpk/CPtrArray.h
++++ b/rebuild/include/libpk/CPtrArray.h
+@@ -17,6 +17,9 @@
+ #elif defined(FABLE_RETAIL_CPTRARRAY_DTOR_DECL)
+     ~CPtrArray();                                  // out of line in retail
+ #endif
++#ifdef FABLE_RETAIL_CPTRARRAY_GETAT                // opt-in (row 0x00C44CE0): expanded there, no copy of its own
++    T GetAt(unsigned long index) const { return m_data[index]; }
++#endif
+     void Grow(unsigned long);
+     void Add(T entry) {
+         if (m_capacity - m_count == 0) Grow(1);
