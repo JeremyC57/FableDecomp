@@ -1,4 +1,5 @@
-// Self-contained full-body test: real shared class models and controlled external operations.
+// Behaviour test for 0x0090E5D0 CAIStateGroup_BanditGossip::Update(), linked with the object of the row (this file only declares Update): the classes
+// are the ones of the shared headers, every function that the row calls outside its object is a recorder that checks its arguments.
 #include <assert.h>
 #include <stdio.h>
 #include <stdlib.h>
@@ -43,11 +44,6 @@ enum ESex{};enum EAIStateGroupType{};enum EScriptAIPriority{};enum EReactionSpee
 #define FABLE_RETAIL_CTCSOLIDTOTHING_CTOR_PASS23
 #define FABLE_RETAIL_CMESSAGEEVENTMANAGER_CTOR
 #include "engine/EMessageEventType.h"
-// 0090e5d0 CAIStateGroup_BanditGossip::Update() -- pairs gossip partners, approaches and performs a bandit interaction.
-// Inline-budget: native FindMostRecentMessage0090EBE0 expands the real Bind3 predicate; RTM trace scores it78 against default74. T80 is the first row-budget probe.
-// Retail:0x0090E5D0,1367 bytes,thiscall,complete body.
-// Flags: /d2inlT80
-// Leaf: ?Update@CAIStateGroup_BanditGossip@@MAEXXZ
 #include "fable_compiler.h"
 #define FABLE_RETAIL_CTCBASE
 #define FABLE_RETAIL_CTHING
@@ -143,71 +139,7 @@ template<> inline bool FABLE_FASTCALL IS_THING_DEAD<CIntelligentPointer<CThingAI
 #pragma optimize("",on)
 #endif
 
-void CAIStateGroup_BanditGossip::Update()
-{
-    WasCarryingWeapon=false;
-    Critical=false;
-    CIntelligentPointer<CThingAICreature> other_person=0;
-    CTCGossip* gossip=0;
-    CTCGossip* other_gossip=0;
-    GetCreature().GetTC(&gossip);
-    bool submissive;
-    const CMessageEvent* event=GetWorld().GetMessageEventManager().FindMostRecentMessage(
-        GFFilter_Bind3(CMessageEventFilter_IsOfType(MESSAGE_EVENT_REQUEST_GOSSIP),
-            CMessageEventFilter_ThingSearchFilter<CThingFilter_In2DRange>(CThingFilter_In2DRange(GetCreature().GetPos(),16.0f)),
-            CMessageEventFilter_ThingSearchFilter<CThingFilter_IsValidGossipee>(CThingFilter_IsValidGossipee(GetCreature()))));
-    if(event){
-        other_person=event->GetPOriginator<CThingAICreature>();
-        GetWorld().GetMessageEventManager().RemoveMessage(event);
-        if(!IS_THING_ALIVE(other_person)){Terminate();return;}
-        other_person->GetTC(&other_gossip);
-        gossip->Gossipee=other_person;
-        gossip->MyTurnToSpeak=true;
-        other_gossip->Gossipee=&GetCreature();
-        other_gossip->MyTurnToSpeak=false;
-        submissive=false;
-    }else{
-        GetWorld().GetMessageEventManager().AddMessage(MESSAGE_EVENT_REQUEST_GOSSIP,CMainGameComponent::GetConstantFPS()*4,
-            GetCreature().PeekPos(),&GetCreature(),0,16.0f,16.0f,0);
-        long wait_till_frame=CWorld::GetFrame()+CMainGameComponent::GetConstantFPS()*4;
-        while(IS_THING_DEAD(gossip->Gossipee)){
-            if(AIAction_DoNothing()==AI_ACTION_TERMINATE_PROCESS||CWorld::GetFrame()>wait_till_frame){Terminate();return;}
-        }
-        other_person=gossip->Gossipee;
-        other_person->GetTC(&other_gossip);
-        submissive=true;
-    }
-    if(other_person.Get()==0){Terminate();return;}
-    if(AIAction_LookAtThing(ACTION_REPEAT_UNTIL_FINISHED,other_person,17,0.0027777f)!=AI_ACTION_FINISHED){Terminate();return;}
-    EAIActionReturn ret=AI_ACTION_FINISHED;
-    bool nav_route_calculated;
-    do{
-        ret=AIAction_MoveToThingProximity(ACTION_REPEAT_CALLBACK,other_person,2.0f,nav_route_calculated,AI_MOVEMENT_WALKING,true,false,true,true,0.0f);
-    }while(ret==AI_ACTION_IN_PROGRESS);
-    if(ret!=AI_ACTION_FINISHED){Terminate();return;}
-    if(CTCCarrying::IsThingCarryingWeapon(GetCreature())){
-        if(AIAction_PerformActionAndWait(CCreatureAction_SheatheWeapons(GetCreature()),false)!=AI_ACTION_FINISHED){Terminate();return;}
-        WasCarryingWeapon=true;
-    }
-    if(IS_THING_DEAD(other_person)){Terminate();return;}
-    CTCSolidToThing* ptc_solid_to_thing=0;
-    if(!GetCreature().GetTC(&ptc_solid_to_thing)){
-        CCharString solid_name("CTCSolidToThing");
-        ptc_solid_to_thing=static_cast<CTCSolidToThing*>(GetCreature().AddTC(solid_name,false,0));
-    }
-    ptc_solid_to_thing->AddThingNotSolidTo(other_person.Get());
-    char* interactions[3]={"VILLAGER_INTERACTION_BANDIT_PUSHING","VILLAGER_INTERACTION_BANDIT_HOLDING","VILLAGER_INTERACTION_BANDIT_TELLING_OFF"};
-    CCharString interaction(interactions[GFRandom(3,GetPWorldSeed())]);
-    Critical=true;
-    AIAction_InteractWith(ACTION_REPEAT_UNTIL_FINISHED,other_person,interaction,100,submissive);
-    Critical=false;
-    GetCreature().RemoveTC(TCI_SOLID_TO_THING);
-    if(WasCarryingWeapon){
-        if(AIAction_PerformActionAndWait(CCreatureAction_UnsheatheWeapons(GetCreature()),false)!=AI_ACTION_FINISHED){Terminate();return;}
-        WasCarryingWeapon=false;
-    }
-    Terminate();
-}
+
 
 #include "engine/CWorld.h"
 #include "engine/CWorldMap.h"
@@ -224,6 +156,19 @@ void CAIStateGroup_BanditGossip::Update()
 #include "engine/CThingBaseDef.h"
 #include "engine/CSubDefClassBase.h"
 #include "engine/CCamera.h"
+
+#ifdef _MSC_VER
+// this file opens the protected members (public, see above), which changes the access letter of the names; the row's object has the real ones
+#pragma comment(linker, "/alternatename:?ConstantFPS@CMainGameComponent@@1JA=?ConstantFPS@CMainGameComponent@@2JA")
+#pragma comment(linker, "/alternatename:?AIAction_InteractWith@CAIStateGroupBase@@IAE?AW4EAIActionReturn@@W4EAIActionRepeat@@V?$CIntelligentPointer@VCThingAICreature@@@@VCCharString@@H_N@Z=?AIAction_InteractWith@CAIStateGroupBase@@QAE?AW4EAIActionReturn@@W4EAIActionRepeat@@V?$CIntelligentPointer@VCThingAICreature@@@@VCCharString@@H_N@Z")
+#pragma comment(linker, "/alternatename:?GetPWorldSeed@CAIStateGroupBase@@IBEPAKXZ=?GetPWorldSeed@CAIStateGroupBase@@QBEPAKXZ")
+#pragma comment(linker, "/alternatename:?AIAction_PerformActionAndWait@CAIStateGroupBase@@IAE?AW4EAIActionReturn@@ABVCCreatureActionBase@@_N@Z=?AIAction_PerformActionAndWait@CAIStateGroupBase@@QAE?AW4EAIActionReturn@@ABVCCreatureActionBase@@_N@Z")
+#pragma comment(linker, "/alternatename:?AIAction_MoveToThingProximity@CAIStateGroupBase@@IAE?AW4EAIActionReturn@@W4EAIActionRepeat@@V?$CIntelligentPointer@$$CBVCThing@@@@MAA_NW4EMovementType@@_N444M@Z=?AIAction_MoveToThingProximity@CAIStateGroupBase@@QAE?AW4EAIActionReturn@@W4EAIActionRepeat@@V?$CIntelligentPointer@$$CBVCThing@@@@MAA_NW4EMovementType@@_N444M@Z")
+#pragma comment(linker, "/alternatename:?AIAction_LookAtThing@CAIStateGroupBase@@IAE?AW4EAIActionReturn@@W4EAIActionRepeat@@V?$CIntelligentPointer@$$CBVCThing@@@@JM@Z=?AIAction_LookAtThing@CAIStateGroupBase@@QAE?AW4EAIActionReturn@@W4EAIActionRepeat@@V?$CIntelligentPointer@$$CBVCThing@@@@JM@Z")
+#pragma comment(linker, "/alternatename:?AIAction_DoNothing@CAIStateGroupBase@@IAE?AW4EAIActionReturn@@XZ=?AIAction_DoNothing@CAIStateGroupBase@@QAE?AW4EAIActionReturn@@XZ")
+#pragma comment(linker, "/alternatename:?GetWorld@CAIStateGroupBase@@IBEAAVCWorld@@XZ=?GetWorld@CAIStateGroupBase@@QBEAAVCWorld@@XZ")
+#pragma comment(linker, "/alternatename:?Update@CAIStateGroup_BanditGossip@@UAEXXZ=?Update@CAIStateGroup_BanditGossip@@MAEXXZ")
+#endif
 
 struct TestState {
  int frames,fps,arrival,waitTerminate,waiting,moveProgress,moveFinal,lookResult,sheatheResult,unsheatheResult,interactionResult;
@@ -533,9 +478,9 @@ int main(){CGame game;Game=&game;CMainGameComponentInit ci;CMainGameComponent co
    context.Manager.AddMessage((EMessageEventType)0,20,zero,&context.Other,0,16,16,0);
    state.preparing=false;context.Script.Update();assert(state.terminated&&!context.Script.Critical&&state.strings==0&&state.constructed==state.destroyed);
    assert(state.removed==state.wantIncoming&&state.requests==1-state.wantIncoming&&state.kindTests>=4&&state.rangeTests>=2&&state.validTests>=1);
-   if(state.removed&&(!state.initialDead&&!state.killRemove)){assert(context.SelfGossip.MyTurnToSpeak&&!context.OtherGossip.MyTurnToSpeak&&context.OtherGossip.Gossipee.Get()==&context.Me);++coverage[0];}
+   if(state.removed&&(!state.initialDead&&!state.killRemove)){assert(context.SelfGossip.MyTurnToSpeak&&!context.OtherGossip.MyTurnToSpeak&&context.OtherGossip.Gossipee.Get()==&context.Me);assert(context.SelfGossip.Gossipee.Get()==&context.Other||state.killMove==2||state.killSheathe==2);++coverage[0];}
    if(state.removed&&(state.initialDead||state.killRemove)){assert(!state.looks&&!state.moves&&!state.interacted&&!context.Script.WasCarryingWeapon);++coverage[1];}
-   if(!state.removed){if(state.looks){assert((state.initialPartner&&!state.initialDead)||state.arrival==120);assert(context.SelfGossip.Gossipee.Get()==&context.Other||state.killMove==2||state.killSheathe==2);++coverage[2];}else{assert(state.waitCalls>0&&state.frames<=121);++coverage[3];}}
+   if(!state.removed){if(state.looks){assert((state.initialPartner&&!state.initialDead)||state.arrival==120);assert(context.SelfGossip.Gossipee.Get()==&context.Other||state.killMove==2||state.killSheathe==2);++coverage[2];}else{assert(state.waitCalls>0&&state.frames<=121);assert(state.frames==121||state.waitCalls==state.waitTerminate);++coverage[3];}}
    if(state.moves)assert(state.lookResult==AI_ACTION_FINISHED&&state.moves==state.moveProgress+1);
    if(state.interacted){assert(state.solidRemoved==1&&state.randomCalls==1);++coverage[4];if(state.carrying){assert(state.sheathed==1&&state.sheatheResult==AI_ACTION_FINISHED&&state.unsheathed==1);assert(context.Script.WasCarryingWeapon==(state.unsheatheResult!=AI_ACTION_FINISHED));++coverage[5];}else assert(!state.sheathed&&!state.unsheathed&&!context.Script.WasCarryingWeapon);if(!state.initialSolid)assert(state.solidCtorSeen);else assert(!state.solidCtorSeen);++coverage[7+state.randomSeed];}
    else{assert(!state.solidRemoved&&!state.randomCalls);if(state.sheathed&&state.sheatheResult==AI_ACTION_FINISHED)assert(context.Script.WasCarryingWeapon);else assert(!context.Script.WasCarryingWeapon);if(state.killMove==2||state.killSheathe==2)++coverage[6];}

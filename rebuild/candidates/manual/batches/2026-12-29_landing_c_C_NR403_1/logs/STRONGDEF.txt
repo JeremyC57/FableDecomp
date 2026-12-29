@@ -1,0 +1,6 @@
+SAME	0x00617BB0 new self (pickany) v 0x005FABA0 (pickany): ??$GetAllThings@VCThingCreatureBase@@V?$list@PBVCThingCreatureBase@@V?$allocator@PBVCThingCreatureBase@@@std@@ [comdat_cmp IDENTICAL]
+SAME	0x00617BB0 new self (pickany) v 0x005FBAA0 (pickany): ??$GetAllThings@VCThingCreatureBase@@V?$list@PBVCThingCreatureBase@@V?$allocator@PBVCThingCreatureBase@@@std@@ [comdat_cmp IDENTICAL]
+SAME	0x00617BB0 new self (pickany) v 0x005FE840 (pickany): ??$GetAllThings@VCThingCreatureBase@@V?$list@PBVCThingCreatureBase@@V?$allocator@PBVCThingCreatureBase@@@std@@ [comdat_cmp IDENTICAL]
+SAME	0x00617BB0 new self (pickany) v 0x00603000 (pickany): ??$GetAllThings@VCThingCreatureBase@@V?$list@PBVCThingCreatureBase@@V?$allocator@PBVCThingCreatureBase@@@std@@ [comdat_cmp IDENTICAL]
+SAME	0x00812890 new self (pickany) v 0x00813010 (pickany): ??0CGroupMemberData@@QAE@PBVCThingAICreature@@_NKK@Z [comdat_cmp IDENTICAL]
+SAME	0x00812890 new self (pickany) v 0x008132D0 (pickany): ??0CGroupMemberData@@QAE@PBVCThingAICreature@@_NKK@Z [comdat_cmp IDENTICAL]

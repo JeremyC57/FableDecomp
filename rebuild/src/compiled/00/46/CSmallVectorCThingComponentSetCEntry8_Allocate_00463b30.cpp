@@ -1,5 +1,5 @@
 // CSmallVector<CThingComponentSet::CEntry,8>::Allocate(unsigned long n) -- drop the current array and allocate n default entries (Name -1, DriverType 0, Override false)
-// Leaf: ?Allocate@
+// Leaf: ?Allocate@?$CSmallVector@VCEntry@CThingComponentSet@@$07@@IAEXK@Z
 // Retail: Fable.exe @ 0x00463B30, 109 bytes, `ret 4`. FableWin.pdb ?Allocate@?$CSmallVector@VCEntry@CThingComponentSet@@$07@@IAEXK@Z (protected).
 // Layout: Ego_r.pdb CSmallVector<T,8> = Start (T*, +0) and Size (+4, signed char); the shared model below is the
 //   one all twelve CSmallVector rows of this batch match with (resize/push_back/erase public, Clear/Allocate/Copy protected).
@@ -34,6 +34,7 @@ public:
     void resize(long n, const T& fill);
     void push_back(const T& value);
     T* erase(T* where);
+protected:
     void Clear();
     void Allocate(unsigned long n);
     void Copy(const CSmallVector& other);

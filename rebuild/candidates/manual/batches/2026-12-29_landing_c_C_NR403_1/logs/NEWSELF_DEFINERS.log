@@ -1,0 +1,19 @@
+orphan check: 15 symbols to census (--symbols)
+orphan check: 37588 landed candidate objects
+orphan check: preprocessor cache 41147 hits, 5 preprocessed, 25 hits repeated in full, 0 differ
+orphan check: symbol cache 37587 hits (3564 of them thin rows read from their unit), 1 compiled ($S/orphan_cache)
+  ??$GetAllThings@VCThingCreatureBase@@V?$list@PBVCThingCreatureBase@@V?$allocator@PBVCThingCreatureBase@@@std@@@std@@V?$CFilter_Bind2@VCThingFilter_HasTC@@VCThingFilter_InMap@@@@@CThingSearchTools@@QBEXABV?$CFilter_Bind2@VCThingFilter_HasTC@@VCThingFilter_InMap@@@@AAV?$list@PBVCThingCreatureBase@@V?$allocator@PBVCThingCreatureBase@@@std@@@std@@@Z: 4 landed objects define or reference it, 4 not cleared
+  ??0CGroupMemberData@@QAE@PBVCThingAICreature@@_NKK@Z: 2 landed objects define or reference it, 2 not cleared
+  ?Allocate@?$CSmallVector@VCEntry@CThingComponentSet@@$07@@IAEXK@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Copy@?$CSmallVector@VCEntry@CThingComponentSet@@$07@@IAEXABV1@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Copy@CTextureReplacementDef@@UAEXPBVCDefClassBase@@@Z: 3 landed objects define or reference it, 3 not cleared
+  ?DrawInventoryText@CTCInventoryBase@NInventory@@QAEXVC2DVector@@ABVCFontBank@@ABVCWideString@@W4ETextLayout@2@ABVCRGBColour@@_N@Z: 6 landed objects define or reference it, 6 not cleared
+  ?GenerateMipmaps@CTexture@@QAEXKK@Z: 4 landed objects define or reference it, 4 not cleared
+  ?IsPerformingASneakingIncompatibleAction@CThingCreatureBase@@QBE_NXZ: 1 landed objects define or reference it, 1 not cleared
+  ?Lock@CHandleBasedMemoryPool@@QAEXJ@Z: 6 landed objects define or reference it, 6 not cleared
+  ?Lock@CScratchBuffer@@QAE_NPAPAX@Z: 4 landed objects define or reference it, 4 not cleared
+  ?SetCanItemBeUsed@CTCInventoryBase@NInventory@@IAEXJ@Z: 1 landed objects define or reference it, 1 not cleared
+  ?SetKiller@CThingDeadCreature@@QAEXPBVCThingCreatureBase@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?SetLocked@CTCScriptedControl@@QAEXAAVCScriptGameResourceObjectScriptedThing@@W4EScriptAIPriority@@@Z: 31 landed objects define or reference it, 31 not cleared
+  ?Update@CAIStateGroup_BanditGossip@@MAEXXZ: 3 landed objects define or reference it, 3 not cleared
+  ?_M_insert_overflow@?$vector@VCEntry@CTextureReplacementDef@@V?$allocator@VCEntry@CTextureReplacementDef@@@std@@@std@@IAEXPAVCEntry@CTextureReplacementDef@@ABV34@ABU__false_type@2@I_N@Z: 1 landed objects define or reference it, 1 not cleared

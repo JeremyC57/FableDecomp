@@ -1,0 +1,1 @@
+HOME_CHANGE 00812890 NODUPLICATES -> ANY, as measured (inline in tc_creature_group.hpp, line 14 (FableWin.pdb, srclines.py); the body stands in engine/CGroupMemberData.h, and 0x00813010 expands it)

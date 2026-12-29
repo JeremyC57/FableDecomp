@@ -1,0 +1,3 @@
+# leaf ?IsPerformingASneakingIncompatibleAction@CThingCreatureBase@@QBE_NXZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	7	-	n	n	?PeekPCurrentAction@CThingCreatureBase@@QBEPBVCCreatureActionBase@@XZ
+NOADDR	NOADDR	-	-	pickany	4	-	n	n	?IsFinished@CCreatureActionBase@@QBE_NXZ

@@ -117,10 +117,26 @@ const CAnimationEntry& __fastcall CCreatureActionBase::GetRandomAnimFromName(con
 extern "C" CCreatureActionBase* __fastcall ActionBaseBoundary(CCreatureActionBase* self,void*,CThingCreatureBase& owner,float speed,float blend,const CAnimationEntry& animation,const CSoundPair& sound,long start,long end) {
 if(self!=actionAddress || &owner!=ownerAddress || &animation!=animationAddress || speed!=-1.0f || blend!=0 || sound.FirstSound || sound.LastSound || start || end || events!=2)abort(); ++events;return self; }
 #pragma comment(linker,"/alternatename:??0CCreatureActionBase@@QAE@AAVCThingCreatureBase@@MMABVCAnimationEntry@@ABVCSoundPair@@JJ@Z=@ActionBaseBoundary@36")
+static bool goneWatch; static const void* goneAddress; static unsigned goneCount, freeCount;
 CBaseIntelligentPointer::CBaseIntelligentPointer() : PData(0) {if(events!=4)abort();++events;}
-CBaseIntelligentPointer::~CBaseIntelligentPointer(){}
+CBaseIntelligentPointer::~CBaseIntelligentPointer(){if(!goneWatch || this!=goneAddress)abort();++goneCount;}
+void __cdecl operator delete(void* p) { if(goneWatch){if(p!=goneAddress || goneCount!=1)abort();++freeCount;} }   // records only, nothing is released
+// the class table of the pointer member: its first entry destroys the pointer (flag 0) or destroys and frees it (flag 1), and leaves the item alone
+static bool PointerTable(unsigned char* member)
+{
+    void* item = (void*)0x11223344; memcpy(member + 4, &item, 4);
+    CBaseIntelligentPointer* pointer = reinterpret_cast<CBaseIntelligentPointer*>(member);
+    goneAddress = pointer; goneWatch = true; goneCount = freeCount = 0;
+    void* table = ReadField<void*>(member, 0);
+    pointer->~CBaseIntelligentPointer();
+    if (goneCount != 1 || freeCount != 0 || ReadField<void*>(member, 4) != item) return false;
+    memcpy(member, &table, 4); goneCount = 0;
+    delete pointer;
+    goneWatch = false;
+    return goneCount == 1 && freeCount == 1 && ReadField<void*>(member, 4) == item;
+}
 typedef CCreatureAction_AimMissileWeapon Action;
-int main(){for(int i=0;i<4;++i){union{double align;unsigned char b[sizeof(CThingCreatureBase)];} creature;union{double align;unsigned char b[sizeof(CAnimationEntry)];} anim;union{double align;unsigned char b[sizeof(Action)];} x;memset(x.b,0xee,sizeof x.b);events=0;ownerAddress=reinterpret_cast<CThingCreatureBase*>(creature.b);animationAddress=reinterpret_cast<CAnimationEntry*>(anim.b);Action* action=reinterpret_cast<Action*>(x.b);actionAddress=action; if(CallSelected(action,0,*ownerAddress)!=action || events!=5 || !ReadField<void*>(action,0) || !ReadField<void*>(action,sizeof(Action)-8) || ReadField<void*>(action,sizeof(Action)-4))return 1;}puts("00718650_TEST PASS");return 0;}
+int main(){for(int i=0;i<4;++i){union{double align;unsigned char b[sizeof(CThingCreatureBase)];} creature;union{double align;unsigned char b[sizeof(CAnimationEntry)];} anim;union{double align;unsigned char b[sizeof(Action)];} x;memset(x.b,0xee,sizeof x.b);events=0;ownerAddress=reinterpret_cast<CThingCreatureBase*>(creature.b);animationAddress=reinterpret_cast<CAnimationEntry*>(anim.b);Action* action=reinterpret_cast<Action*>(x.b);actionAddress=action; if(CallSelected(action,0,*ownerAddress)!=action || events!=5 || !ReadField<void*>(action,0) || !ReadField<void*>(action,sizeof(Action)-8) || ReadField<void*>(action,sizeof(Action)-4))return 1; if(!PointerTable(x.b+sizeof(Action)-8))return 2;}puts("00718650_TEST PASS");return 0;}
 
 // Uncalled sibling service and virtual-table boundaries in this production object.
 extern "C" void __cdecl UnusedActionBoundary0(){ printf("Unexpected ??0CBaseIntelligentPointer@@QAE@XZ\n"); fflush(stdout); exit(16); }

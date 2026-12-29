@@ -60,6 +60,10 @@ public:
     // Original FableWin 0x02B6E390 calls the intelligent-pointer accessor on PKiller.
     const CThingCreatureBase* GetKiller() const { return PKiller.Get(); }
 #endif
+#ifdef FABLE_RETAIL_CTHINGDEADCREATURE_SETKILLER
+    // Opt-in (row 0x00669230): Ego_r.pdb and FableWin.pdb ?SetKiller@CThingDeadCreature@@QAEXPBVCThingCreatureBase@@@Z (public). Declaration only.
+    void SetKiller(const CThingCreatureBase* pkiller);                   // 0x00669230
+#endif
 #ifdef FABLE_RETAIL_CTHINGDEADCREATURE_GETANIMATIONFILTER
     // Opt-in (chunk 2053, row 0x0087F3A0): FableWin.pdb ?GetAnimationFilter@CThingDeadCreature@@QBEAAVCAnimFilterBase@@XZ (debug copy
     // 0x02878DD0, listed right after CCombatAction_KickThingOnGround::PerformAction: its first user; no Ego_r.pdb / Fable.exe copy: the
