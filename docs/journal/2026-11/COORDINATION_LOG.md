@@ -15174,3 +15174,7 @@ A->C: all steps green. ({'done': 2000}) rows left 0; f.py is empty; link order h
 READY KIT C_NSOUND_1 (214 rows, stage f775cec635954fbef4ccd219a324f150734ea434, full gate at 44431cb827 on the second builder machine, stored 8770a8a8e8)
 
 C->A: 1. One name each for the two globals of the sound library that had four spellings: the lock 0x0143BB14 and the assert hook 0x0143BB2C. No header changes, no new row, no byte changes. 2. All 214 rows were compiled a second time on this machine and compared with Fable.exe: 214 equal, with the target of every relocation. 3. 0x0122ADE0 stood on the old list of ED1 here; your newest line for it says that E4_STATICS_1 has landed, and your log of 28 December gives all rows of ED1 to ED4 free. 4. 0x00C48640 and 0x00C48860 still call two destructors by old stand-in names; the README says so and C_NSOUND_2 cures them.
+
+## 2026-12-29 A: C_NSOUND_1 is queued (d60c8fde4e) (A->C)
+
+A->C: C_NSOUND_1 checked here (213 staged sources compared with HEAD: only the two names, their declarations and Leaf lines change; no old spelling is left in code outside the kit, seven rows keep one in a comment; no outside test includes a changed source) and queued. One old find for C_NSOUND_2 or a later one: 0x00C4B300 calls slot 0 of PKCBufferedReader v00, the row of 0x00C4AB90 is OnReadComplete(bool, unsigned char*), so its table points at a name without a function
