@@ -1,0 +1,1 @@
+12:09 COORDINATOR: 007751a0 calls 00773c00 by its PDB name ?SetStockState@CTCShop@@QAEXW4ESTOCK_STATE@1@@Z (three PDBs; C_NMIX_24 renames the home), with the enumerators of CTCShop::ESTOCK_STATE.
