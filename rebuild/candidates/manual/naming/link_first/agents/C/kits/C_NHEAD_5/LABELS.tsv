@@ -1,0 +1,34 @@
+address	name	evidence
+00718390	std::__uninitialized_copy	STLport 4.6 std::__uninitialized_copy for CSubtitledMessage::CCameraTag; _M_insert_overflow 0x007196D0, in this kit, calls it; HEAD had the tag type std::__false_type as a global struct; in none of the three PDB files (raw search)
+007183e0	std::__uninitialized_fill_n	STLport 4.6 std::__uninitialized_fill_n for CSubtitledMessage::CCameraTag; _M_insert_overflow 0x007196D0, in this kit, calls it; HEAD had the tag type std::__false_type as a global struct; in none of the three PDB files (raw search)
+007196d0	std::vector::_M_insert_overflow	STLport 4.6 std::vector::_M_insert_overflow for CSubtitledMessage::CCameraTag; InitialiseDefaultCameraTags 0x007167E0, in this kit, calls it; HEAD had the vector without its allocator; in none of the three PDB files (raw search)
+00730a00	CTCDoor::PlaySoundW	Ego_r.pdb and FableWin.pdb have ?PlaySoundW@CTCDoor@@IAEXABVCCharString@@@Z
+00730c00	CTCDoor::Open	Ego_r.pdb and FableWin.pdb have ?Open@CTCDoor@@IAEX_N@Z
+00730dd0	CTCDoor::Close	Ego_r.pdb and FableWin.pdb have ?Close@CTCDoor@@IAEXXZ
+0073eb70	NCreatureMode::CModeNull::`scalar_deleting_destructor'	Ego_r.pdb and FableWin.pdb and Ego_d.pdb have ??_GCModeNull@NCreatureMode@@UAEPAXI@Z
+0073fe70	NCreatureMode::CModeCrouch::`scalar_deleting_destructor'	Ego_r.pdb and FableWin.pdb and Ego_d.pdb have ??_GCModeCrouch@NCreatureMode@@UAEPAXI@Z
+00740140	NCreatureMode::CModeBlock::`scalar_deleting_destructor'	Ego_r.pdb and FableWin.pdb and Ego_d.pdb have ??_GCModeBlock@NCreatureMode@@UAEPAXI@Z
+007ea2b0	CTCTargeted::ReturnToDefaultTargetingFlags	Ego_r.pdb and FableWin.pdb have ?ReturnToDefaultTargetingFlags@CTCTargeted@@QAEXXZ
+007fde60	CTCAISummon::GetNumberMySummonLimit	Ego_r.pdb and FableWin.pdb have ?GetNumberMySummonLimit@CTCAISummon@@QBEJXZ
+007febf0	CTCUserActionPointBase::IsActionPointFree	Ego_r.pdb and FableWin.pdb have ?IsActionPointFree@CTCUserActionPointBase@@QBE_NXZ
+007fec10	CTCUserActionPointBase::GetNumberOfActionPointsInUse	Ego_r.pdb and FableWin.pdb have ?GetNumberOfActionPointsInUse@CTCUserActionPointBase@@QBEJXZ
+0082cf40	CTCDoor::IsClosed	FableWin.pdb and Ego_d.pdb have ?IsClosed@CTCDoor@@QBE_NXZ
+00868100	NCreatureMode::CModeExplosiveForcePushed::`scalar_deleting_destructor'	Ego_r.pdb and FableWin.pdb and Ego_d.pdb have ??_GCModeExplosiveForcePushed@NCreatureMode@@UAEPAXI@Z
+008d6770	NCreatureMode::CModeExplosiveForcePushed::FrameUpdate	Ego_r.pdb and FableWin.pdb have ?FrameUpdate@CModeExplosiveForcePushed@NCreatureMode@@UAEXXZ
+008fd1b0	CAIStateGroupBase::DestroyItem	Ego_r.pdb and FableWin.pdb have ?DestroyItem@CAIStateGroupBase@@IAEXABVCCharString@@@Z
+00929f70	CAIStateGroup_ApprenticeHero::IsDummyTypeLegal	Ego_r.pdb and FableWin.pdb have ?IsDummyTypeLegal@CAIStateGroup_ApprenticeHero@@IAE_NJ@Z
+0092a0c0	CAIStateGroup_ApprenticeHero::GetDummy	Ego_r.pdb and FableWin.pdb have ?GetDummy@CAIStateGroup_ApprenticeHero@@IAE_NXZ
+0092a220	CAIStateGroup_ApprenticeHero::MoveToAppropriateDummy	Ego_r.pdb and FableWin.pdb have ?MoveToAppropriateDummy@CAIStateGroup_ApprenticeHero@@IAE_NXZ
+00948d40	CAIStateGroup_GoToPub::PlayAnims	Ego_r.pdb and FableWin.pdb have ?PlayAnims@CAIStateGroup_GoToPub@@IAE_NABVCCharString@@00J@Z
+00948ef0	CAIStateGroup_GoToPub::PlayAnims	Ego_r.pdb and FableWin.pdb have ?PlayAnims@CAIStateGroup_GoToPub@@IAE_NABVCCharString@@00M@Z
+0094a200	CAIStateGroup_GoToPub::SlumpDrunk	Ego_r.pdb, FableWin.pdb and Ego_d.pdb have ?SlumpDrunk@CAIStateGroup_GoToPub@@IAE_NXZ; the function of this name in FableWin.exe (0x02BC03A0) and ego_r.exe (0x0096DA80) hands the same three SLUMPED_DRUNK_AT_TABLE strings to PlayAnims
+009f0de0	std::_Rb_tree::_M_create_node	STLport 4.6 std::_Rb_tree::_M_create_node for std::pair<unsigned long const, CCodeSectionManager::CSectionDesc>; _M_insert 0x009F0FA0, in this kit, calls it; HEAD had the element type outside its class; in none of the three PDB files (raw search)
+009f0fa0	std::_Rb_tree::_M_insert	STLport 4.6 std::_Rb_tree::_M_insert for std::pair<unsigned long const, CCodeSectionManager::CSectionDesc>; insert_unique 0x009F1040, in this kit, calls it; HEAD had the element type outside its class; in none of the three PDB files (raw search)
+009f1040	std::_Rb_tree::insert_unique	STLport 4.6 std::_Rb_tree::insert_unique for std::pair<unsigned long const, CCodeSectionManager::CSectionDesc>; the tree of the code sections (clear 0x009F0F30 is landed with this element type); HEAD had the element type outside its class; in none of the three PDB files (raw search)
+00a75400	CContainmentVolume::SaveBinary	Ego_r.pdb and FableWin.pdb have ?SaveBinary@CContainmentVolume@@QAEXAAVCDataOutputStream@@@Z
+00a75460	CContainmentVolume::IsContainingSphere	Ego_r.pdb and FableWin.pdb have ?IsContainingSphere@CContainmentVolume@@QBE_NABVC3DVector@@M@Z
+00a75790	CContainmentVolume::IsContaining	Ego_r.pdb and FableWin.pdb have ??$IsContaining@VCIsContainingSphere@@@CContainmentVolume@@ABE_NABVCIsContainingSphere@@@Z
+00a757f0	CContainmentVolume::IsContaining	Ego_r.pdb and FableWin.pdb have ??$IsContaining@VCIsContainingPartOfSphere@@@CContainmentVolume@@ABE_NABVCIsContainingPartOfSphere@@@Z
+00b5ec90	CEngineScreenEffectGlowRenderer::FinishWithDynamicTextures	Ego_r.pdb and FableWin.pdb have ?FinishWithDynamicTextures@CEngineScreenEffectGlowRenderer@@AAEXXZ
+00b5f8c0	CEngineScreenEffectGlowRenderer::SetValuesFromEnvironmentTheme	Ego_r.pdb and FableWin.pdb have ?SetValuesFromEnvironmentTheme@CEngineScreenEffectGlowRenderer@@AAEXXZ
+00b61690	CEngineScreenEffectGlowRenderer::ShowGlowTexture	Ego_r.pdb and FableWin.pdb have ?ShowGlowTexture@CEngineScreenEffectGlowRenderer@@AAEXXZ

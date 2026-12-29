@@ -1,0 +1,2 @@
+009f1040	004294e2	64	bytes	unused	DIFF at 1	?_M_decrement@?$_Rb_global@_N@std@@SAPAU_Rb_tree_node_base@2@PAU32@@Z
+00d0c410	006e7bd0	46	bytes	USED by ??_7CScriptGameResourceObjectMovieBase@@6B@	DIFF at 3 CALL ??1?$CCountedPointer@VCScriptGameResourceObjectMov not ff8af09b CALL ??1CBaseObject@@MAE@XZ not ff76c473 CALL ??3@YAXPAX@Z not c4f17c46	??_GCScriptGameResourceObjectMovieBase@@UAEPAXI@Z
