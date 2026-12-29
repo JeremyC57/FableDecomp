@@ -153,3 +153,6 @@ Account A takes 827 rows for `#pragma optimize("s", on)` (kits A_SIZE_1..4). Pre
 
 ## Added 11:20 (coordinator): no own copy of a check
 A check that prints too much is NEVER answered with an own copy of the check. Its lines are settled one by one, by name, or main is asked. A copy may differ from the lane's script only in paths and trees and in the kit's own data (names, header folder), and its answer says so. A result that rests on a script whose judgement was changed counts as not proven. And: every new test with a counted pointer or definition has the second run with count 1 (08:52).
+
+## Added 11:50 (main): bodies written twice
+Before "prepared", "checked" and "cured": `python3 $S/swarm/twicebody.py KITINPUT TREE`. It lists members and function templates whose body stands in two or more rows of the kit. A line NEW is cured (landed switch first, else once in the shared header behind a switch) or stands in the README with the measured length; as_at_HEAD lines get one try too.
