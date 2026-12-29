@@ -1,0 +1,4 @@
+# leaf ??_GCThingGraphicArgPasser@CScreenEffectPriorityStack@NScreenEffect@@QAEPAXI@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	??1?$CIntelligentPointer@VCThing@@@@UAE@XZ
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	??1CThingGraphicArgPasser@CScreenEffectPriorityStack@NScreenEffect@@QAE@XZ
+NOADDR	NOADDR	-	-	strong	9	-	n	n	?EmitDeletingDestructor@?A0x43ea776c@@YAXPAUCThingGraphicArgPasser@CScreenEffectPriorityStack@NScreenEffect@@@Z

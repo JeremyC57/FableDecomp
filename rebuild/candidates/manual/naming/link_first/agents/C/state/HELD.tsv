@@ -275,3 +275,5 @@ order	kit	rows	stage	gated_at	gate	folder	needs
 274	C_NSOUND_1	214	f775cec635	44431cb827	KIT_C_NSOUND_1_GATES_PASS	agents/C/kits/C_NSOUND_1	nothing
 275	C_NR407_3	45	1c2f43fd47	2118395ee2	KIT_C_NR407_3_GATES_PASS	agents/C/kits/C_NR407_3	nothing
 276	C_NMIX_1	57	21af457225	692a9641d7	KIT_C_NMIX_1_GATES_PASS	agents/C/kits/C_NMIX_1	nothing
+277	C_NR403_1	29	2836db0a34	d1a62a65b5	KIT_C_NR403_1_GATES_PASS	agents/C/kits/C_NR403_1	nothing
+278	C_NR407_4	9	03d791e79c	d1a62a65b5	KIT_C_NR407_4_GATES_PASS	agents/C/kits/C_NR407_4	nothing

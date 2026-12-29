@@ -1,0 +1,26 @@
+moves 23 expected 23
+
+MOVE	00456244	rtti_identified	->	agree_pdb	1	?Copy@CTextureReplacementDef@@UAEXPBVCDefClassBase@@@Z
+MOVE	00456263	split_fixable	->	agree_pdb	1	??4?$vector@VCEntry@CTextureReplacementDef@@V?$allocator@VCEntry@CTextureReplacementDef@@@std@@@std@@QAEAAV01@ABV01@@Z
+MOVE	00463ae0	split_unknown	->	agree_pdb	1	?Copy@?$CSmallVector@VCEntry@CThingComponentSet@@$07@@IAEXABV1@@Z
+MOVE	00463b30	agree_unverified	->	agree_pdb	1	?Allocate@?$CSmallVector@VCEntry@CThingComponentSet@@$07@@IAEXK@Z
+MOVE	00469c3e	split_unknown	->	agree_descriptive	1	??$TransferVector@VCEntry@CTextureReplacementDef@@@CPersistContext@@QAEXAAV?$vector@VCEntry@CTextureReplacementDef@@V?$allocator@VCEntry@CTextureReplacementDef@@@std@@@std@@@Z
+MOVE	00469fc8	split_unknown	->	agree_std	1	?_M_insert_overflow@?$vector@VCEntry@CTextureReplacementDef@@V?$allocator@VCEntry@CTextureReplacementDef@@@std@@@std@@IAEXPAVCEntry@CTextureReplacementDef@@ABV34@ABU__false_type@2@I_N@Z
+MOVE	005bc4df	split_fixable	->	agree_pdb	1	?SetCanItemBeUsed@CTCInventoryBase@NInventory@@IAEXJ@Z
+MOVE	005bce49	split_fixable	->	agree_pdb	1	?DrawInventoryText@CTCInventoryBase@NInventory@@QAEXVC2DVector@@ABVCFontBank@@ABVCWideString@@W4ETextLayout@2@ABVCRGBColour@@_N@Z
+MOVE	005bfa8e	split_fixable	->	agree_pdb	1	?ConfiscateAllItems@CTCInventoryBase@NInventory@@QAEXXZ
+MOVE	005bfac6	split_fixable	->	agree_pdb	1	?ConfiscateAllItemsOfType@CTCInventoryBase@NInventory@@QAEXJ@Z
+MOVE	00617bb0	split_fixable	->	agree_pdb	1	??$GetAllThings@VCThingCreatureBase@@V?$list@PBVCThingCreatureBase@@V?$allocator@PBVCThingCreatureBase@@@std@@@std@@V?$CFilter_Bind2@VCThingFilter_HasTC@@VCThingFilter_InMap@@@@@CThingSearchTools@@QBEXABV?$CFilter_Bind2@VCThingFilter_HasTC@@VCThingFilter_InMap@@@@AAV?$list@PBVCThingCreatureBase@@V?$allocator@PBVCThingCreatureBase@@@std@@@std@@@Z
+MOVE	00662620	split_fixable	->	agree_pdb	1	?IsPerformingASneakingIncompatibleAction@CThingCreatureBase@@QBE_NXZ
+MOVE	00669230	split_unknown	->	agree_pdb	1	?SetKiller@CThingDeadCreature@@QAEXPBVCThingCreatureBase@@@Z
+MOVE	006af520	split_fixable	->	agree_pdb	1	??$GetPTarget@VCThingCreatureBase@@@CMessageEvent@@QBEPAVCThingCreatureBase@@XZ
+MOVE	00712c20	split_fixable	->	agree_pdb	1	?SetLocked@CTCScriptedControl@@QAEXAAVCScriptGameResourceObjectScriptedThing@@W4EScriptAIPriority@@@Z
+MOVE	00812890	agree_unverified	->	agree_pdb	1	??0CGroupMemberData@@QAE@PBVCThingAICreature@@_NKK@Z
+MOVE	009f4980	split_fixable	->	agree_pdb	1	?Lock@CScratchBuffer@@QAE_NPAPAX@Z
+MOVE	009f9e60	split_fixable	->	agree_pdb	1	?GenerateMipmaps@CTexture@@QAEXKK@Z
+MOVE	00a026f0	split_fixable	->	agree_pdb	1	?Lock@CHandleBasedMemoryPool@@QAEXJ@Z
+MOVE	01237f14	split_fixable	->	agree_pdb	1	
+MOVE	0125aaec	split_fixable	->	agree_pdb	1	
+MOVE	01264bac	split_fixable	->	agree_pdb	1	
+MOVE	0126552c	split_fixable	->	agree_pdb	1	
+addresses that gain a spelling outside EXPECTED_MOVES: 0

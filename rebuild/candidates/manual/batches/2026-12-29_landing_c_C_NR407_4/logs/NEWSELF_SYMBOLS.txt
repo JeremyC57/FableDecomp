@@ -1,0 +1,8 @@
+??1CCreatureAction_ShowToSheatheTrophy@@UAE@XZ
+??1CMarkerInfo@CMiniMapDisplay@@QAE@XZ
+??1CTCFireheartMinigame@@UAE@XZ
+??_G?$pair@V?$CIntelligentPointer@$$CBVCThing@@@@VCDangerStatus@NStealth@@@std@@QAEPAXI@Z
+??_G?$pair@V?$CIntelligentPointer@VCThing@@@@PAVCTCBase@@@std@@QAEPAXI@Z
+??_GCActiveDialogueInfo@NSpeechGainManager@@QAEPAXI@Z
+??_GCMarkerInfo@CMiniMapDisplay@@QAEPAXI@Z
+??_GCThingGraphicArgPasser@CScreenEffectPriorityStack@NScreenEffect@@QAEPAXI@Z

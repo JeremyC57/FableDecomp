@@ -1,0 +1,4 @@
+# leaf ??_GCActiveDialogueInfo@NSpeechGainManager@@QAEPAXI@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	??1?$CIntelligentPointer@VCThing@@@@UAE@XZ
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	??1CActiveDialogueInfo@NSpeechGainManager@@QAE@XZ
+NOADDR	NOADDR	-	-	strong	9	-	n	n	?EmitCActiveDialogueInfoDeletingDestructor@?A0xfd5fe405@@YAXPAVCActiveDialogueInfo@NSpeechGainManager@@@Z

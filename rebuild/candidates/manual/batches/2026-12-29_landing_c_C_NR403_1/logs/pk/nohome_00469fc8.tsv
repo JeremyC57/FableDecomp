@@ -1,0 +1,8 @@
+??$_Construct@VCEntry@CTextureReplacementDef@@V12@@std@@YAXPAVCEntry@CTextureReplacementDef@@ABV12@@Z
+??$__uninitialized_copy@VCEntry@CTextureReplacementDef@@@std@@YAPAVCEntry@CTextureReplacementDef@@PAV12@00ABU__false_type@0@@Z
+??$__uninitialized_fill_n@VCEntry@CTextureReplacementDef@@@std@@YAPAVCEntry@CTextureReplacementDef@@PAV12@IABV12@ABU__false_type@0@@Z
+??$max@I@std@@YAABIABI0@Z
+?_M_clear@?$vector@VCEntry@CTextureReplacementDef@@V?$allocator@VCEntry@CTextureReplacementDef@@@std@@@std@@QAEXXZ
+?_M_set@?$vector@VCEntry@CTextureReplacementDef@@V?$allocator@VCEntry@CTextureReplacementDef@@@std@@@std@@QAEXPAVCEntry@CTextureReplacementDef@@00@Z
+?allocate@?$vector@VCEntry@CTextureReplacementDef@@V?$allocator@VCEntry@CTextureReplacementDef@@@std@@@std@@SAPAVCEntry@CTextureReplacementDef@@I@Z
+?size@?$vector@VCEntry@CTextureReplacementDef@@V?$allocator@VCEntry@CTextureReplacementDef@@@std@@@std@@QBEIXZ

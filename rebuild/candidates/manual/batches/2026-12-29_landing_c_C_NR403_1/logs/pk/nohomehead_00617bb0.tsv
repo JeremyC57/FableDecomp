@@ -1,0 +1,13 @@
+??$?RVCThingCreatureBase@@@?$CFilter_Bind2@VCThingFilter_HasTC@@VCThingFilter_InMap@@@@QBE_NABVCThingCreatureBase@@@Z
+??$IsThingOfType@VCThingCreatureBase@@@@YA_NPBVCThing@@@Z
+??0iterator@?$CResultList@PAVCThingCreatureBase@@@@QAE@PAUSNode@1@@Z
+??0iterator@CThingList@@QAE@PAUSNode@1@@Z
+??9iterator@CThingList@@QBE_NABU01@@Z
+??Diterator@CThingList@@QBEPAVCThing@@XZ
+??Eiterator@CThingList@@QAEAAU01@XZ
+?_M_create_node@?$CResultList@PAVCThingCreatureBase@@@@QAEPAUSNode@1@ABQAVCThingCreatureBase@@@Z
+?begin@CThingList@@QAE?AUiterator@1@XZ
+?end@?$CResultList@PAVCThingCreatureBase@@@@QAE?AUiterator@1@XZ
+?end@CThingList@@QAE?AUiterator@1@XZ
+?insert@?$CResultList@PAVCThingCreatureBase@@@@QAE?AUiterator@1@U21@ABQAVCThingCreatureBase@@@Z
+?push_back@?$CResultList@PAVCThingCreatureBase@@@@QAEXABQAVCThingCreatureBase@@@Z

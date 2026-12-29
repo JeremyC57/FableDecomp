@@ -1,0 +1,2 @@
+SELECTION_CHANGE 00812890 NODUPLICATES -> ANY stated in HOME_CHANGE.tsv ??0CGroupMemberData@@QAE@PBVCThingAICreature@@_NKK@Z
+SELECTION_CHANGE summary: 29 rows measured, 28 unchanged, 1 changed, 0 not measured

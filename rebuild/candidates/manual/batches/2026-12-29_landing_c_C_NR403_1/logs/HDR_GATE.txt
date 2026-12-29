@@ -1,0 +1,49 @@
+NOTE	rebuild/tests/00/45/CTextureReplacementDef_Copy_00456244_test.cpp: gains SHARED_HEADER_AVAILABLE CDefClassBase (engine/CDefClassBase.h)
+NOTE	rebuild/tests/00/45/CTextureReplacementDef_Copy_00456244_test.cpp: new local class CEntry (no shared header)
+NOTE	rebuild/tests/00/45/CTextureReplacementDef_Copy_00456244_test.cpp: new local class vector (no shared header)
+NOTE	rebuild/tests/00/46/CTextureReplacementDef_Transfer_00469c2e_test.cpp: gains SHARED_HEADER_AVAILABLE CTextureReplacementDef (engine/CTextureReplacementDef.h)
+NOTE	rebuild/tests/00/46/CTextureReplacementDef_Transfer_00469c2e_test.cpp: new local class CEntry (no shared header)
+NOTE	rebuild/tests/00/46/CTextureReplacementDef_Transfer_00469c2e_test.cpp: new local class vector (no shared header)
+NOTE	rebuild/tests/00/4d/CIntelligentPointer_CThingCreatureBase_CIntelligentPointer_004d67a6_test.cpp: 2 declarations added to the local model of CIntelligentPointer, which has a shared header
+NOTE	rebuild/tests/00/4d/CIntelligentPointer_CThingCreatureBase_CIntelligentPointer_004d67a6_test.cpp: new local class SFrame (no shared header)
+NOTE	rebuild/tests/00/5b/CTCInventoryBase_SetCanItemBeUsed_005bc4df_test.cpp: new local class CTCInventoryBase (no shared header)
+NOTE	rebuild/tests/00/5b/CTCInventoryBase_DrawInventoryText_005bce49_test.cpp: new local class CTCInventoryBase (no shared header)
+NOTE	rebuild/tests/00/61/CThingSearchTools_GetAllThings_00617bb0_test.cpp: gains SHARED_HEADER_AVAILABLE CThingSearchTools (engine/CThingSearchTools.h)
+NOTE	rebuild/tests/00/61/CThingSearchTools_GetAllThings_00617bb0_test.cpp: 1 declarations added to the local model of CThingFilter_HasTC, which has a shared header
+NOTE	rebuild/tests/00/61/CThingSearchTools_GetAllThings_00617bb0_test.cpp: 1 declarations added to the local model of CThingFilter_InMap, which has a shared header
+NOTE	rebuild/tests/00/61/CThingSearchTools_GetAllThings_00617bb0_test.cpp: new local class list (no shared header)
+NOTE	rebuild/tests/00/66/CThingCreatureBase_IsPerformingASneakingIncompatibleAction_00662620_test.cpp: new local class CSlots (no shared header)
+NOTE	rebuild/tests/00/66/CIntelligentPointer_CThingCreatureBase_CIntelligentPointer_00668b60_test.cpp: 2 declarations added to the local model of CIntelligentPointer, which has a shared header
+NOTE	rebuild/tests/00/66/CIntelligentPointer_CThingCreatureBase_CIntelligentPointer_00668b60_test.cpp: new local class SFrame (no shared header)
+NOTE	rebuild/tests/00/66/unattributed_AssignTarget00669230_00669230_test.cpp: gains SHARED_HEADER_AVAILABLE CThingDeadCreature (engine/CThingDeadCreature.h)
+NOTE	rebuild/tests/00/66/unattributed_AssignTarget00669230_00669230_test.cpp: new local class CBaseIntelligentPointer (no shared header)
+NOTE	rebuild/tests/00/6e/CIntelligentPointer_CThingCreatureBase_CIntelligentPointer_006ef410_test.cpp: 2 declarations added to the local model of CIntelligentPointer, which has a shared header
+NOTE	rebuild/tests/00/6e/CIntelligentPointer_CThingCreatureBase_CIntelligentPointer_006ef410_test.cpp: new local class SFrame (no shared header)
+NOTE	rebuild/src/compiled/00/71/CTCScriptedControl_InterruptControl_00713850.cpp: 1 declarations added to the local model of CTCScriptedControl, which has a shared header
+NOTE	rebuild/tests/00/71/CTCScriptedControl_InterruptControl_00713850_test.cpp: gains SHARED_HEADER_AVAILABLE CCountedPointer (engine/CCountedPointer.h)
+NOTE	rebuild/tests/00/71/CTCScriptedControl_InterruptControl_00713850_test.cpp: gains SHARED_HEADER_AVAILABLE CQuestManager (engine/CQuestManager.h)
+NOTE	rebuild/tests/00/71/CTCScriptedControl_InterruptControl_00713850_test.cpp: gains SHARED_HEADER_AVAILABLE CTBaseSingletonNoDefaultAlloc (engine/CTBaseSingletonNoDefaultAlloc.h)
+NOTE	rebuild/tests/00/71/CTCScriptedControl_InterruptControl_00713850_test.cpp: gains SHARED_HEADER_AVAILABLE CTCScriptedControl (engine/CTCScriptedControl.h)
+NOTE	rebuild/tests/00/71/CTCScriptedControl_InterruptControl_00713850_test.cpp: new local class CBaseIntelligentPointer (no shared header)
+NOTE	rebuild/tests/00/71/CTCScriptedControl_InterruptControl_00713850_test.cpp: new local class SNode (no shared header)
+NOTE	rebuild/tests/00/71/CTCScriptedControl_InterruptControl_00713850_test.cpp: new local class _List_base (no shared header)
+NOTE	rebuild/src/compiled/00/74/CTCPerceiveAlert_FindAlertEvent_00744d00.cpp: 2 declarations added to the local model of CMessageEvent, which has a shared header
+NOTE	rebuild/tests/00/74/CTCPerceiveAlert_FindAlertEvent_00744d00_test.cpp: gains SHARED_HEADER_AVAILABLE CFilter_Bind2 (engine/CFilter_Bind2.h)
+NOTE	rebuild/tests/00/74/CTCPerceiveAlert_FindAlertEvent_00744d00_test.cpp: gains SHARED_HEADER_AVAILABLE CTCBase (engine/CTCBase.h)
+NOTE	rebuild/tests/00/74/CTCPerceiveAlert_FindAlertEvent_00744d00_test.cpp: gains SHARED_HEADER_AVAILABLE CTCEnemy (engine/CTCEnemy.h)
+NOTE	rebuild/tests/00/74/CTCPerceiveAlert_FindAlertEvent_00744d00_test.cpp: gains SHARED_HEADER_AVAILABLE CTCPerceiveThing (engine/CTCPerceiveThing.h)
+NOTE	rebuild/tests/00/74/CTCPerceiveAlert_FindAlertEvent_00744d00_test.cpp: new local class CBaseIntelligentPointer (no shared header)
+NOTE	rebuild/tests/00/89/CGameScriptInterfaceMethods_ConfiscateAllHeroItems_008986d0_test.cpp: new local class SEntry (no shared header)
+NOTE	rebuild/tests/00/89/CGameScriptInterfaceMethods_ConfiscateAllHeroItems_008986d0_test.cpp: new local class SHero (no shared header)
+NOTE	rebuild/tests/00/89/CGameScriptInterface_ConfiscateAllHeroWeapons_008987e0_test.cpp: gains SHARED_HEADER_AVAILABLE CGameScriptInterface (engine/CGameScriptInterface.h)
+NOTE	rebuild/tests/00/89/CGameScriptInterface_ConfiscateAllHeroWeapons_008987e0_test.cpp: gains SHARED_HEADER_AVAILABLE CPlayer (engine/CPlayer.h)
+NOTE	rebuild/tests/00/89/CGameScriptInterface_ConfiscateAllHeroWeapons_008987e0_test.cpp: gains SHARED_HEADER_AVAILABLE CPlayerManager (engine/CPlayerManager.h)
+NOTE	rebuild/tests/00/89/CGameScriptInterface_ConfiscateAllHeroWeapons_008987e0_test.cpp: new local class CTCInventoryBase (no shared header)
+NOTE	rebuild/tests/00/89/CGameScriptInterface_ConfiscateAllHeroWeapons_008987e0_test.cpp: new local class SEntry (no shared header)
+NOTE	rebuild/tests/00/89/CGameScriptInterface_ConfiscateAllHeroWeapons_008987e0_test.cpp: new local class SHero (no shared header)
+NOTE	rebuild/tests/00/89/CGameScriptInterfaceMethods_ConfiscateItemsOfTypeFromHero_00898840_test.cpp: gains SHARED_HEADER_AVAILABLE CDefinitionManager (engine/CDefinitionManager.h)
+NOTE	rebuild/tests/00/89/CGameScriptInterfaceMethods_ConfiscateItemsOfTypeFromHero_00898840_test.cpp: new local class SEntry (no shared header)
+NOTE	rebuild/tests/00/89/CGameScriptInterfaceMethods_ConfiscateItemsOfTypeFromHero_00898840_test.cpp: new local class SHero (no shared header)
+NOTE	rebuild/src/compiled/00/9f/CScratchBuffer_Lock_009f4980.cpp: new local class CScratchBuffer (no shared header)
+NOTE	rebuild/tests/00/9f/CTexture_GenerateMipmaps_009f9e60_test.cpp: 1 declarations added to the local model of CTexture, which has a shared header
+NOTE	rebuild/src/compiled/00/a0/CHandleBasedMemoryPool_Lock_00a026f0.cpp: 1 declarations added to the local model of CHandleBasedMemoryPool, which has a shared header

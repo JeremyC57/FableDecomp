@@ -736,6 +736,10 @@ public:
     void SetHiddenOnMiniMap(bool hidden);
 #endif
     bool IsPerformingAnyAction() const;                                  // 0x006622A0
+#ifdef FABLE_RETAIL_CTHINGCREATUREBASE_SNEAKINGINCOMPATIBLE
+    // Nested opt-in (row 0x00662620): Ego_r.pdb / FableWin.pdb ?IsPerformingASneakingIncompatibleAction@CThingCreatureBase@@QBE_NXZ. Declaration only.
+    bool IsPerformingASneakingIncompatibleAction() const;                // 0x00662620
+#endif
     const class CAnimationEntry& GetRandomAnimFromName(const CCharString& name, long index) const;   // 0x00662D80
 #ifdef FABLE_RETAIL_CTHINGCREATUREBASE_ANIMDURATION
     // Nested opt-in (chunk 2010, row 0x00716DE0 CActionTalkBase::Update): Ego_r.pdb / FableWin.pdb ?GetAnimDuration@CThingCreatureBase@@QBEMJ@Z

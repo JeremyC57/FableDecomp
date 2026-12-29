@@ -1,14 +1,19 @@
+// public: virtual void __thiscall CTextureReplacementDef::Copy(CDefClassBase const *) -- assigns the other definition, which is of this class too
+// Leaf: ?Copy@CTextureReplacementDef@@UAEXPBVCDefClassBase@@@Z
+// Retail: Fable.exe (TLC, VC7.1) @ 0x00456244.
+// Name: as in the PDB name sets; the class is the one of the shared header.
+#define FABLE_RETAIL_CPERSISTCONTEXT
 #define FABLE_RETAIL_DEF_CLASS_BASE
-#include "engine/CDefClassBase.h"                       // retail def chain (0x25 packed, vtable 0x01230BCC)
-struct CSub { void Copy(const CSub* o); };
-class CTextureReplacementDef { public:
-    char base[0x28];
-    CSub sub;
-    void CTextureReplacementDef_Copy(const CTextureReplacementDef* o);
-};
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_CDEFSTRINGTABLE
+#define FABLE_RETAIL_CARRAY
+#define FABLE_RETAIL_HERO_MODIFIER_GRAPHICS_PASS29
+#define FABLE_RETAIL_CTEXTUREREPLACEMENTDEF_VIRTUAL_DECLS
+#define FABLE_RETAIL_STLP_VECTOR_ASSIGN
+#include "engine/CPersistContext.h"
+#include "engine/CTextureReplacementDef.h"
 
-void CTextureReplacementDef::CTextureReplacementDef_Copy(const CTextureReplacementDef* o)
+void CTextureReplacementDef::Copy(const CDefClassBase* other)
 {
-    ((CDefClassBase*)(this))->operator=(*(const CDefClassBase*)(o));
-    this->sub.Copy(&o->sub);
+    *this = *static_cast<const CTextureReplacementDef*>(other);
 }

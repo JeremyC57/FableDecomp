@@ -1,0 +1,18 @@
+addr       parity           behav  name
+005bc4df   RELOCATION_MATCH PASS   SetCanItemBeUsed
+009f9e60   WARN RELOC_ALIAS: _D3DXFilterTexture@16 -> 00bfefce is the import thunk 'D3DX9_25.DLL::D3DXFilterTexture'
+009f9e60   RELOCATION_MATCH PASS   GenerateMipmaps
+
+WINS: 2
+  005bc4df RELOCATION_MATCH CTCInventoryBase::?SetCanItemBeUsed@CTCInventoryBase@NInventory@@IAEXJ@Z
+  009f9e60 RELOCATION_MATCH CTexture::?GenerateMipmaps@CTexture@@QAEXKK@Z
+addr       parity           behav  name
+00718650   RELOCATION_MATCH PASS   CCreatureAction_AimMissileWeapon
+
+WINS: 1
+  00718650 RELOCATION_MATCH CCreatureAction_AimMissileWeapon::??0CCreatureAction_AimMissileWeapon@@QAE@AAVCThingCreatureBase@@@Z
+addr       parity           behav  name
+0090e5d0   RELOCATION_MATCH PASS   Update
+
+WINS: 1
+  0090e5d0 RELOCATION_MATCH CAIStateGroup_BanditGossip::?Update@CAIStateGroup_BanditGossip@@MAEXXZ

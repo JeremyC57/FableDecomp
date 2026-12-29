@@ -1,6 +1,6 @@
 // CSmallVector<CThingComponentSet::CEntry,8>::Copy(const CSmallVector<CThingComponentSet::CEntry,8>& other) -- make this a copy of `other`: Allocate(other.Size) then element-wise CEntry copy (dword, dword, byte)
-// Leaf: ?Copy@
-// Retail: Fable.exe @ 0x00463AE0, 80 bytes, `ret 4`. FableWin.pdb ?Copy@?$CSmallVector@VCEntry@CThingComponentSet@@$07@@IAEXABV1@@Z (protected);
+// Leaf: ?Copy@?$CSmallVector@VCEntry@CThingComponentSet@@$07@@IAEXABV1@@Z
+// Retail: Fable.exe @ 0x00463AE0, 75 bytes, `ret 4`. FableWin.pdb ?Copy@?$CSmallVector@VCEntry@CThingComponentSet@@$07@@IAEXABV1@@Z (protected);
 //   Allocate is the out-of-line 0x00463B30.
 // Layout: Ego_r.pdb CSmallVector<T,8> = Start (T*, +0) and Size (+4, signed char); the shared model below is the
 //   one all twelve CSmallVector rows of this batch match with (resize/push_back/erase public, Clear/Allocate/Copy protected).
@@ -35,8 +35,10 @@ public:
     void push_back(const T& value);
     T* erase(T* where);
     void Clear();
+protected:
     void Allocate(unsigned long n);                       // 0x00463B30 (out of line)
     void Copy(const CSmallVector& other);
+public:
 };
 template <class T, int N> void CSmallVector<T, N>::Copy(const CSmallVector& other)
 {

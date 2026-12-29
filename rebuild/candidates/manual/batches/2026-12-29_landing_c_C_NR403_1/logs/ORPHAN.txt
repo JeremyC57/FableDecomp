@@ -1,0 +1,25 @@
+orphan check: 20 symbols leave the tables; 0 of them are still a landed row's live self (Leaf line, naming_status reader; 13624 live self addresses added)
+orphan check: 20 symbols lose their last address
+orphan check: 37456 landed candidate objects
+orphan check: preprocessor cache 36824 hits, 4176 preprocessed, 25 hits repeated in full, 0 differ
+orphan check: symbol cache 37411 hits (3544 of them thin rows read from their unit), 45 compiled ($S/orphan_cache)
+  ??$GetAllThings@VCThingCreatureBase@@U?$CResultList@PAVCThingCreatureBase@@@@V?$CFilter_Bind2@VCThingFilter_HasTC@@VCThingFilter_InMap@@@@@CThingSearchToolsMethods@@QAEXABV?$CFilter_Bind2@VCThingFilter_HasTC@@VCThingFilter_InMap@@@@AAU?$CResultList@PAVCThingCreatureBase@@@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??0CGroupMemberData@@QAE@PAVCBaseObject@@_NKK@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Allocate@?$CSmallVector@VCEntry@CThingComponentSet@@$07@@QAEXK@Z: 0 landed objects define or reference it, 0 not cleared
+  ?AssignTarget_00669230@CClass_00669230@@QAEXPAVCBaseObject@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CTextureReplacementDef_Copy@CTextureReplacementDef@@QAEXPBV1@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?ConfiscateAllItems@InventoryMethods@@QAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?ConfiscateAllItemsOfType@InventoryMethods@@QAEXJ@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Copy@?$CSmallVector@VCEntry@CThingComponentSet@@$07@@QAEXABV1@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Copy@CSmallVectorComponentEntries@@QAEXABU1@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Copy@CSub@@QAEXPBU1@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?DoIt@@YIXPAX@Z: 0 landed objects define or reference it, 0 not cleared
+  ?DrawInventoryText@CTCInventoryBase_Retail@@QAEXVC2DVector@@PAVCFontBank@@PAVCWideString@@W4ETextLayout@@PAVCRGBColour@@_N@Z: 0 landed objects define or reference it, 0 not cleared
+  ?GetPThing@CGameScriptThing@@QAEPAVCThing@@XZ: 0 landed objects define or reference it, 0 not cleared
+  ?GetRegion@CNavSwitchableLeafNode@@QAE_NPAPAVCNavRegion@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?IsPerformingASneakingIncompatibleAction@CThingCreatureBase@@QAEJXZ: 0 landed objects define or reference it, 0 not cleared
+  ?SetCanItemBeUsed@CTCInventoryBase_Retail@@QAEXJ@Z: 0 landed objects define or reference it, 0 not cleared
+  ?SetKiller@CThingDeadCreature@@QAEXPAVCThing@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?SetLocked@CTCScriptedControl@@QAEXPAVCBaseObject@@J@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Xfer_00469c3e@CPersistContext@@QAEXPAX@Z: 0 landed objects define or reference it, 0 not cleared
+  ?_M_insert_overflow@?$vector@VCEntry@CTextureReplacementDef@@@std@@QAEXPAVCEntry@CTextureReplacementDef@@ABV34@ABU__false_type@2@I_N@Z: 0 landed objects define or reference it, 0 not cleared

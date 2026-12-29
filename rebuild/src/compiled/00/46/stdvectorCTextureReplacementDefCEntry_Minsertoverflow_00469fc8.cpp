@@ -1,14 +1,16 @@
-// std::vector<CTextureReplacementDef::CEntry>::_M_insert_overflow(CTextureReplacementDef::CEntry* position, const CTextureReplacementDef::CEntry& x, const __false_type&, unsigned int fillLength, bool atEnd) -- STLport growth path: allocate old+max(old,n), copy the head, construct n copies of x, copy the tail unless inserting at the end, free the old block
-// Leaf: ?_M_insert_overflow@?$vector@VCEntry@CTextureReplacementDef@@
+// protected: void __thiscall std::vector<CTextureReplacementDef::CEntry, std::allocator<CTextureReplacementDef::CEntry>>::_M_insert_overflow(CTextureReplacementDef::CEntry *, CTextureReplacementDef::CEntry const &, std::__false_type const &, unsigned int, bool)
+// Leaf: ?_M_insert_overflow@?$vector@VCEntry@CTextureReplacementDef@@V?$allocator@VCEntry@CTextureReplacementDef@@@std@@@std@@IAEXPAVCEntry@CTextureReplacementDef@@ABV34@ABU__false_type@2@I_N@Z
 // Retail: Fable.exe (TLC, VC7.1) @ 0x00469FC8, 232 bytes, thiscall `ret 14h`; size TU with a frame pointer.
 // Identity (proven): reloc_bindings names it ?_M_insert_overflow@?$vector@VCEntry@CTextureReplacementDef@@...; its only caller is that vector's
 //   _M_fill_insert 0x00469E74 (landed).
 // Callees: malloc 0x00BFEA0E, free 0x00BFEA14.
 // Shape (family K100, representative 0x00469FC8): the landed vector<CSoundBankEntry>::_M_insert_overflow 0x0046AECC
 //   verbatim with an 8-byte element (two dword moves per null-checked placement copy).
+// Name: the STLport 4.6 form of this body on its real element types (no PDB name set lists this instance).
 #include "fable_compiler.h"
 #pragma optimize("y", off)
 #pragma optimize("s", on)
+namespace std { template <class T> class allocator; }
 extern "C" void* __cdecl malloc(unsigned int bytes);                                   // 0x00BFEA0E
 extern "C" void __cdecl free(void* block);                                            // 0x00BFEA14
 
@@ -41,7 +43,7 @@ template <class T> FABLE_FORCEINLINE T* __uninitialized_fill_n(T* first, unsigne
         _Construct(cur, x);
     return cur;
 }
-template <class T> class vector {
+template <class T, class A1 = allocator<T > > class vector {
 public:
     T* _M_start;                    // +0x00
     T* _M_finish;                   // +0x04
@@ -50,9 +52,9 @@ public:
     static FABLE_FORCEINLINE T* allocate(unsigned int n) { return n != 0 ? (T*)malloc(n * sizeof(T)) : 0; }
     FABLE_FORCEINLINE void _M_clear() { if (_M_start != 0) free(_M_start); }
     FABLE_FORCEINLINE void _M_set(T* s, T* f, T* e) { _M_start = s; _M_finish = f; _M_end_of_storage = e; }
-    void _M_insert_overflow(T* position, const T& x, const __false_type&, unsigned int fillLength, bool atEnd);
+    protected: void _M_insert_overflow(T*, T const&, std::__false_type const&, unsigned int, bool); public:
 };
-template <class T> void vector<T>::_M_insert_overflow(T* position, const T& x, const __false_type&, unsigned int fillLength, bool atEnd)
+template <class T, class A1> void vector<T, A1>::_M_insert_overflow(T* position, const T& x, const __false_type&, unsigned int fillLength, bool atEnd)
 {
     const unsigned int oldSize = size();
     const unsigned int length = oldSize + (max)(oldSize, fillLength);

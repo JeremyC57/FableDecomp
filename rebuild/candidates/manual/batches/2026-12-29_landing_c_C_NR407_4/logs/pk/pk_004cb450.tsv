@@ -1,0 +1,4 @@
+# leaf ??_G?$pair@V?$CIntelligentPointer@VCThing@@@@PAVCTCBase@@@std@@QAEPAXI@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	??1?$CIntelligentPointer@VCThing@@@@UAE@XZ
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	??1?$pair@V?$CIntelligentPointer@VCThing@@@@PAVCTCBase@@@std@@QAE@XZ
+NOADDR	NOADDR	-	-	strong	9	-	n	n	?EmitDeletingDestructor@?A0xaff2adc3@@YAXPAU?$pair@V?$CIntelligentPointer@VCThing@@@@PAVCTCBase@@@std@@@Z

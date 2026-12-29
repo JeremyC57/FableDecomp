@@ -1,82 +1,58 @@
+// Behaviour test for 0x007E7ED0, the implicit destructor of CTCFireheartMinigame. It links the row's object.
+// The definition loses a user (Delete, slot 1 of its table, for the last one); every handle of the vector is destroyed in turn (slot 0 with 0) and the block goes to free; the counted
+//   implementation of ScriptData loses a user (delete function, then the block, for the last one); ScriptData gets the table of its base before ~CBaseObject; the CTCBase part is last.
 #include <cstdio>
-#include <stdlib.h>
-static int g_defDeleted = 0, g_handleDtors = 0, g_impDestroyed = 0, g_blockDeleted = 0, g_baseObj = 0, g_tcBase = 0, g_freed = 0;
-class CFireheartMinigameDef { public:
-    virtual void Delete() const { ++g_defDeleted; }
-    long RefCount;
-};
-template<class T> class CDefPointer { public:
-    T* Object;
-    ~CDefPointer()
-    {
-        if (Object) {
-            T* object = Object;
-            if (--const_cast<CFireheartMinigameDef*>(object)->RefCount == 0)
-                object->Delete();
-            Object = 0;
-        }
-    }
-};
-class CBaseObject { public: virtual ~CBaseObject() { ++g_baseObj; } void* IntelligentPointer; };
-struct CScriptThingImp { void DestroySelf() { ++g_impDestroyed; } };
-struct SCountBlock { long Count; void (CScriptThingImp::*Destroy)(); CScriptThingImp* Object; };
-struct CCountedPointer {
-    CScriptThingImp* Data; SCountBlock* Info;
-    ~CCountedPointer()
-    {
-        if (Info) {
-            --Info->Count;
-            if (Info->Count == 0) { (Info->Object->*Info->Destroy)(); ++g_blockDeleted; delete Info; }
-        }
-        Data = 0; Info = 0;
-    }
-};
-class CScriptGameResourceObjectBase : public CBaseObject { public: ~CScriptGameResourceObjectBase() { } };
-class CScriptGameResourceObjectScriptedThingBase : public CScriptGameResourceObjectBase { public: CCountedPointer PImp; };
-class CEnginePrimitiveHandle { public: virtual ~CEnginePrimitiveHandle() { ++g_handleDtors; } void* Data; };
-template <class T> void _Destroy(T* first, T* last) { for (; first != last; ++first) first->~T(); }
-template <class T> struct CRetailVector {
-    T* _M_start; T* _M_finish; T* _M_end_of_storage;
-    ~CRetailVector() { _Destroy(_M_start, _M_finish); if (_M_start) { ++g_freed; free(_M_start); } }
-};
-class CTCBase { public: virtual void v00() { } ~CTCBase() { ++g_tcBase; } };
-class CTCFireheartMinigame : public CTCBase { public:
-    CScriptGameResourceObjectScriptedThingBase ScriptData;
-    bool QuitWithDelay;
-    CRetailVector<CEnginePrimitiveHandle> Handles;
-    CDefPointer<const CFireheartMinigameDef> PDef;
-    ~CTCFireheartMinigame();
-};
-CTCFireheartMinigame::~CTCFireheartMinigame()
+#include <cstdlib>
+#include <cstring>
+
+#pragma comment(linker, "/alternatename:@Run@4=??1CTCFireheartMinigame@@UAE@XZ")
+#pragma comment(linker, "/alternatename:??1CBaseObject@@MAE@XZ=@ObjectDestroy@4")
+#pragma comment(linker, "/alternatename:??1CTCBase@@UAE@XZ=@BaseDestroy@4")
+#pragma comment(linker, "/alternatename:_g_baseTable=??_7CScriptGameResourceObjectBase@@6B@")
+#pragma comment(linker, "/alternatename:?Validate@CBaseObject@@UBEXXZ=_Unexpected")
+
+struct Block { unsigned long Count; void (__fastcall* Delete)(void*); void* Data; };
+struct Definition { void* const* Table; unsigned long Count; };
+struct Handle { void* const* Table; void* Data; };
+extern "C" { extern void* const g_baseTable[]; void Unexpected() { std::printf("007e7ed0_TEST FAIL unexpected call\n"); std::exit(2); } }
+static union { unsigned char Bytes[0x9C]; void* Words[0x27]; } g_object;     // sizeof CTCFireheartMinigame in Fable.exe (static assert of its engine header; Ego_r.pdb has 0xA0)
+static Definition g_def; static Handle g_handles[4]; static Block g_block; static int g_script; static bool g_running;
+static char g_log[128];
+static void Note(const char* what, int n) { if (std::strlen(g_log) < 110) std::sprintf(g_log + std::strlen(g_log), "%s%x ", what, n); }
+extern "C" void __fastcall Run(void* object);
+static void __fastcall Wrong(void*) { Note("WRONG", 0); }
+static void __fastcall DefDelete(Definition* def) { Note(def == &g_def && def->Count == 0 ? "def" : "BAD", 0); }
+static void* __fastcall HandleDestroy(Handle* handle, int, unsigned int flags) { Note(flags ? "BAD" : "h", int(handle - g_handles)); return handle; }
+static void __fastcall ScriptDelete(void* p) { Note(p == &g_script && g_block.Count == 0 ? "o" : "BAD", 0); }
+void operator delete(void* p) { Note(p == &g_block ? "b" : "BAD", 0); }
+extern "C" void __cdecl free(void* p) { if (g_running) Note(p == g_handles ? "free" : "BAD", 0); }
+extern "C" void __fastcall ObjectDestroy(void** p) { Note(p[0] == (const void*)g_baseTable && !g_object.Words[0x20] && !g_object.Words[0x21] ? "object" : "BAD", int((unsigned char*)p - g_object.Bytes)); }
+extern "C" void __fastcall BaseDestroy(unsigned char* p) { Note("base", int(p - g_object.Bytes)); }
+static void* const g_defTable[3] = { (void*)Wrong, (void*)DefDelete, (void*)Wrong };
+static void* const g_handleTable[2] = { (void*)HandleDestroy, (void*)Wrong };
+
+static bool Try(unsigned long defUsers, int handles, bool vector, unsigned long scriptUsers, const char* wanted)
 {
+    std::memset(&g_object, 0xCD, sizeof g_object); g_log[0] = 0;
+    g_def.Table = g_defTable; g_def.Count = defUsers; for (int i = 0; i < 4; ++i) g_handles[i].Table = g_handleTable;
+    g_block.Count = scriptUsers; g_block.Delete = ScriptDelete; g_block.Data = &g_script;
+    void** w = g_object.Words;
+    w[0x26] = defUsers ? &g_def : 0;                                                                    // PDef +0x98
+    w[0x23] = vector ? g_handles : 0; w[0x24] = vector ? g_handles + handles : 0; w[0x25] = vector ? g_handles + 4 : 0;   // Handles +0x8C
+    w[0x20] = scriptUsers ? &g_script : 0; w[0x21] = scriptUsers ? &g_block : 0;                        // ScriptData.PImp +0x80
+    unsigned char before[0x78]; std::memcpy(before, g_object.Bytes, sizeof before);
+    g_running = true; Run(&g_object); g_running = false;
+    bool good = !std::strcmp(g_log, wanted) && !std::memcmp(before, g_object.Bytes, sizeof before)
+        && g_def.Count == (defUsers ? defUsers - 1 : 0) && g_block.Count == (scriptUsers ? scriptUsers - 1 : 0);
+    if (!good) std::printf("007e7ed0_TEST FAIL %lu %d %lu, log %s\n", defUsers, handles, scriptUsers, g_log);
+    return good;
 }
-#include <new>
+
 int main()
 {
-    CFireheartMinigameDef def; def.RefCount = 1;
-    CScriptThingImp imp;
-    SCountBlock* block = new SCountBlock; block->Count = 1; block->Destroy = &CScriptThingImp::DestroySelf; block->Object = &imp;
-    {
-        CTCFireheartMinigame* m = (CTCFireheartMinigame*)malloc(sizeof(CTCFireheartMinigame));
-        new (m) CTCFireheartMinigame;
-        CEnginePrimitiveHandle* hs = (CEnginePrimitiveHandle*)malloc(sizeof(CEnginePrimitiveHandle) * 3);
-        for (int i = 0; i < 3; ++i) new (&hs[i]) CEnginePrimitiveHandle;
-        m->Handles._M_start = hs; m->Handles._M_finish = hs + 3; m->Handles._M_end_of_storage = hs + 3;
-        m->PDef.Object = &def; m->ScriptData.PImp.Data = &imp; m->ScriptData.PImp.Info = block;
-        m->~CTCFireheartMinigame();
-        if (g_defDeleted != 1 || g_handleDtors != 3 || g_freed != 1 || g_impDestroyed != 1 || g_blockDeleted != 1 || g_baseObj != 1 || g_tcBase != 1 || m->PDef.Object != 0)
-        { std::printf("007e7ed0_TEST FAIL\n"); return 1; }
-        free(m);
-    }
-    {
-        def.RefCount = 2;
-        CTCFireheartMinigame* m = (CTCFireheartMinigame*)malloc(sizeof(CTCFireheartMinigame));
-        new (m) CTCFireheartMinigame;
-        m->Handles._M_start = m->Handles._M_finish = 0; m->PDef.Object = &def; m->ScriptData.PImp.Info = 0;
-        m->~CTCFireheartMinigame();
-        if (g_defDeleted != 1 || def.RefCount != 1 || g_freed != 1 || g_blockDeleted != 1 || g_tcBase != 2) { std::printf("007e7ed0_TEST FAIL\n"); return 1; }
-        free(m);
-    }
+    if (!Try(0, 0, false, 0, "object78 base0 ")) return 1;
+    if (!Try(1, 3, true, 1, "def0 h0 h1 h2 free0 o0 b0 object78 base0 ")) return 1;
+    if (!Try(2, 0, true, 3, "free0 object78 base0 ")) return 1;
     std::printf("007e7ed0_TEST PASS\n");
     return 0;
 }

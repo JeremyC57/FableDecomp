@@ -1,0 +1,10 @@
+address	test	why
+00463950	rebuild/tests/00/46/CThingBaseDef_operator_00463950_test.cpp	names only; the test holds a copy of the function
+00463ae0	rebuild/tests/00/46/CSmallVectorCThingComponentSetCEntry8_Copy_00463ae0_test.cpp	names only; the test holds a copy of the function
+00463b30	rebuild/tests/00/46/CSmallVectorCThingComponentSetCEntry8_Allocate_00463b30_test.cpp	names only; the test holds a copy of the function
+00469fc8	rebuild/tests/00/46/stdvectorCTextureReplacementDefCEntry_Minsertoverflow_00469fc8_test.cpp	names only; the test holds a copy of the function
+005bc4df	rebuild/tests/00/5b/CTCInventoryBase_SetCanItemBeUsed_005bc4df_test.cpp	names only; the test holds a copy of the function
+005bce49	rebuild/tests/00/5b/CTCInventoryBase_DrawInventoryText_005bce49_test.cpp	names only; the test holds a copy of the function
+00663f50	rebuild/tests/00/66/CThingCreatureBase_OnDie_00663f50_test.cpp	names only; the test holds a copy of the function
+009f4980	rebuild/tests/00/9f/CScratchBuffer_Lock_009f4980_test.cpp	names only; the test holds a copy of the function
+00a026f0	rebuild/tests/00/a0/CHandleBasedMemoryPool_Lock_00a026f0_test.cpp	names only; the test holds a copy of the function

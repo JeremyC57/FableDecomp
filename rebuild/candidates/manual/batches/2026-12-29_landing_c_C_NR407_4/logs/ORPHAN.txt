@@ -1,0 +1,18 @@
+orphan check: 12 symbols leave the tables; 0 of them are still a landed row's live self (Leaf line, naming_status reader; 13629 live self addresses added)
+orphan check: 12 symbols lose their last address
+orphan check: 38407 landed candidate objects
+orphan check: 2 names no text rule can read, candidates from the symbol cache only: _ForwardCall_0043e0a0 _ForwardTarget_00a01c10
+orphan check: preprocessor cache 41934 hits, 27 preprocessed, 25 hits repeated in full, 0 differ
+orphan check: symbol cache 38380 hits (3554 of them thin rows read from their unit), 27 compiled ($S/orphan_cache)
+  ??1CAggregate_006dd6c0@@QAE@XZ: 0 landed objects define or reference it, 0 not cleared
+  ??1CIntelligentPointer@@QAE@XZ: 0 landed objects define or reference it, 0 not cleared
+  ??1CMember_00a01c10@@QAE@XZ: 0 landed objects define or reference it, 0 not cleared
+  ??1CTCBase@@QAE@XZ: 0 landed objects define or reference it, 0 not cleared
+  ?Dtor_00a01c10@T@@QAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?ScalarDeletingDestructor_0043f700@T@@QAEPAXI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?ScalarDeletingDestructor_004cb450@T@@QAEPAXI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?ScalarDeletingDestructor_006a2900@T@@QAEPAXI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?ScalarDeletingDestructor_006e44e0@T@@QAEPAXI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?ScalarDeletingDestructor_00748370@T@@QAEPAXI@Z: 0 landed objects define or reference it, 0 not cleared
+  _ForwardCall_0043e0a0: 0 landed objects define or reference it, 0 not cleared
+  _ForwardTarget_00a01c10: 0 landed objects define or reference it, 0 not cleared

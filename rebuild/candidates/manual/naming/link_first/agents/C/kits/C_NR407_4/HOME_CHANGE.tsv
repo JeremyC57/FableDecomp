@@ -1,0 +1,4 @@
+address	from	to	rule
+0043e0a0	NODUPLICATES	ANY	destructor written by the compiler (type records of Ego_r.pdb and FableWin.pdb, tpi_flags.py), implicit form; the class has no vftable; no reference in Fable.exe
+006dd6c0	NODUPLICATES	ANY	destructor written by the compiler (type records of Ego_r.pdb and FableWin.pdb, tpi_flags.py), implicit form, no store of its own class table; no reference in Fable.exe
+007e7ed0	NODUPLICATES	ANY	destructor written by the compiler (type records of Ego_r.pdb and FableWin.pdb, tpi_flags.py), implicit form, no store of its own class table; only call from its deleting destructor 0x007E7EB0

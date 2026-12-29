@@ -1,0 +1,11 @@
+NOTE	rebuild/tests/00/43/gapscan_sub0043e0a0_0043e0a0_test.cpp: new local class Object (no shared header)
+NOTE	rebuild/tests/00/43/CLandscapeBackgroundPatch_vectordeletingdestructor_0043f700_test.cpp: new local class Object (no shared header)
+NOTE	rebuild/tests/00/4c/CLandscapeBackgroundPatch_vectordeletingdestructor_004cb450_test.cpp: new local class Object (no shared header)
+NOTE	rebuild/tests/00/6a/CLandscapeBackgroundPatch_vectordeletingdestructor_006a2900_test.cpp: new local class Object (no shared header)
+NOTE	rebuild/src/compiled/00/6e/CTCDParticleEmitter_CTCDParticleEmitter_006e1e60.cpp: 10 declarations added to the local model of CTCDParticleEmitter, which has a shared header
+NOTE	rebuild/tests/00/6e/CTCDParticleEmitter_CTCDParticleEmitter_006e1e60_test.cpp: new local class Block (no shared header)
+NOTE	rebuild/tests/00/6e/CLandscapeBackgroundPatch_vectordeletingdestructor_006e44e0_test.cpp: new local class Object (no shared header)
+NOTE	rebuild/tests/00/74/CLandscapeBackgroundPatch_vectordeletingdestructor_00748370_test.cpp: new local class Object (no shared header)
+NOTE	rebuild/tests/00/7e/CTCFireheartMinigame_CTCFireheartMinigame_007e7ed0_test.cpp: new local class Block (no shared header)
+NOTE	rebuild/tests/00/7e/CTCFireheartMinigame_CTCFireheartMinigame_007e7ed0_test.cpp: new local class Definition (no shared header)
+NOTE	rebuild/tests/00/7e/CTCFireheartMinigame_CTCFireheartMinigame_007e7ed0_test.cpp: new local class Handle (no shared header)

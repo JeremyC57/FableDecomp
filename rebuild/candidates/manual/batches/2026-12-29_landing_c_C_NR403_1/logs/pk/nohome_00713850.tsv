@@ -1,0 +1,10 @@
+??0?$_List_iterator@V?$CCountedPointer@VCActionBase@CTCScriptedControl@@@@U?$_Nonconst_traits@V?$CCountedPointer@VCActionBase@CTCScriptedControl@@@@@std@@@std@@QAE@PAU_List_node_base@1@@Z
+??1?$CIntelligentPointer@VCScriptGameResourceObjectScriptedThing@@@@UAE@XZ
+??D?$CCountedPointer@VCQuestManager@@@@QBEAAVCQuestManager@@XZ
+??D?$_List_iterator@V?$CCountedPointer@VCActionBase@CTCScriptedControl@@@@U?$_Nonconst_traits@V?$CCountedPointer@VCActionBase@CTCScriptedControl@@@@@std@@@std@@QBEAAV?$CCountedPointer@VCActionBase@CTCScriptedControl@@@@XZ
+?Get@?$CTBaseSingletonNoDefaultAlloc@VCQuestManager@@@@SIAAVCQuestManager@@XZ
+?GetCurrentAction@CTCScriptedControl@@QAEPAVCActionBase@1@XZ
+?SetPointer@?$CIntelligentPointer@VCScriptGameResourceObjectScriptedThing@@@@AAEXPBVCScriptGameResourceObjectScriptedThing@@@Z
+?begin@?$list@V?$CCountedPointer@VCActionBase@CTCScriptedControl@@@@V?$allocator@V?$CCountedPointer@VCActionBase@CTCScriptedControl@@@@@std@@@std@@QAE?AU?$_List_iterator@V?$CCountedPointer@VCActionBase@CTCScriptedControl@@@@U?$_Nonconst_traits@V?$CCountedPointer@VCActionBase@CTCScriptedControl@@@@@std@@@2@XZ
+?empty@?$list@V?$CCountedPointer@VCActionBase@CTCScriptedControl@@@@V?$allocator@V?$CCountedPointer@VCActionBase@CTCScriptedControl@@@@@std@@@std@@QBE_NXZ
+?front@?$list@V?$CCountedPointer@VCActionBase@CTCScriptedControl@@@@V?$allocator@V?$CCountedPointer@VCActionBase@CTCScriptedControl@@@@@std@@@std@@QAEAAV?$CCountedPointer@VCActionBase@CTCScriptedControl@@@@XZ

@@ -8,7 +8,7 @@ static void GFACoordToVCoord(const C2DVector* in, C2DVector* out) { out->X = in-
 static C2DVector g_drawn; static float g_scale = 0.0f; static bool g_shadow = false; static int g_draws = 0;
 static void Draw2DText(C2DVector* position, CWideString*, CFontBank*, CRGBColour*, float scale, bool shadow) { g_drawn = *position; g_scale = scale; g_shadow = shadow; ++g_draws; }
 enum ETextLayout { TEXT_LAYOUT_LEFT = 0, TEXT_LAYOUT_CENTRE = 1, TEXT_LAYOUT_RIGHT = 2 };
-struct CTCInventoryBase_Retail {
+struct CTCInventoryBase {
     void DrawInventoryText(C2DVector position, CFontBank* font, CWideString* text, ETextLayout layout, CRGBColour* colour, bool shadow)
     {
         GFACoordToVCoord(&position, &position);
@@ -21,7 +21,7 @@ struct CTCInventoryBase_Retail {
 };
 int main()
 {
-    CTCInventoryBase_Retail inv; CFontBank font; CWideString text = { 40.0f }; CRGBColour c = { 0xffffffff };
+    CTCInventoryBase inv; CFontBank font; CWideString text = { 40.0f }; CRGBColour c = { 0xffffffff };
     C2DVector p = { 100.0f, 50.0f };
     inv.DrawInventoryText(p, &font, &text, TEXT_LAYOUT_LEFT, &c, true);
     if (g_drawn.X != 200.0f || g_drawn.Y != 100.0f || g_scale != 1.0f || !g_shadow) { std::printf("005bce49_TEST FAIL\n"); return 1; }

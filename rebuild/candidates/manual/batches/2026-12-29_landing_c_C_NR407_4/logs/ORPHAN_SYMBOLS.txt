@@ -1,0 +1,12 @@
+??1CAggregate_006dd6c0@@QAE@XZ	006dd6c0
+??1CIntelligentPointer@@QAE@XZ	00a01c10
+??1CMember_00a01c10@@QAE@XZ	00a01c10
+??1CTCBase@@QAE@XZ	00686830
+?Dtor_00a01c10@T@@QAEXXZ	00a01c10
+?ScalarDeletingDestructor_0043f700@T@@QAEPAXI@Z	0043f700
+?ScalarDeletingDestructor_004cb450@T@@QAEPAXI@Z	004cb450
+?ScalarDeletingDestructor_006a2900@T@@QAEPAXI@Z	006a2900
+?ScalarDeletingDestructor_006e44e0@T@@QAEPAXI@Z	006e44e0
+?ScalarDeletingDestructor_00748370@T@@QAEPAXI@Z	00748370
+_ForwardCall_0043e0a0	0043e0a0
+_ForwardTarget_00a01c10	00a01c10

@@ -1,0 +1,10 @@
+selection	2	2	same
+size	155	155	same
+value	0	0	same
+bytes	7ab5828c434cc3e642b43b2562f69dbe0ffb4280	7ab5828c434cc3e642b43b2562f69dbe0ffb4280	same
+relocs	4	4	same
+  reloc	+6	type 20	?PeekClassList@CThingSearchTools@@IBEABV?$list@PAVCClass@@V?$allocator@PAVCClass@@@std@@@std@@XZ
+  reloc	+51	type 20	??RCThingFilter_HasTC@@QBE_NABVCThing@@@Z
+  reloc	+5e	type 20	??RCThingFilter_InMap@@QBE_NABVCThing@@@Z
+  reloc	+6c	type 20	_malloc
+IDENTICAL

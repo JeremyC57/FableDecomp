@@ -1,0 +1,14 @@
+# leaf ?ReactToAlerts@CTCPerceiveThing@@AAEXXZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	12	-	n	n	?IsDead@CThing@@QBE_NXZ
+NOADDR	NOADDR	-	-	pickany	4	-	n	n	?GetTypeFlags@CThing@@QBEKXZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	?StatGetTypeFlags@CThing@@SIKXZ
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	??0CMessageEventFilter_IsOfType@@QAE@J@Z
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	??0CMessageEventFilter_CanBeSeenOrHeard@@QAE@PBVCThing@@@Z
+NOADDR	NOADDR	-	-	pickany	4	-	n	n	?GetPMessageEventManager@CWorld@@QBEPAVCMessageEventManager@@XZ
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	?Get@?$CIntelligentPointer@$$CBVCThing@@@@QBEPBVCThing@@XZ
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	?Get@?$CIntelligentPointer@VCThing@@@@QBEPAVCThing@@XZ
+NOADDR	NOADDR	-	-	pickany	8	-	n	n	??$IsThingOfType@VCThing@@@@YA_NABQBVCThing@@@Z
+NOADDR	NOADDR	-	-	pickany	18	-	n	n	??0?$CFilter_Bind2@VCMessageEventFilter_IsOfType@@VCMessageEventFilter_CanBeSeenOrHeard@@@@QAE@ABVCMessageEventFilter_IsOfType@@ABVCMessageEventFilter_CanBeSeenOrHeard@@@Z
+EQ	EQ	007446a0	b	pickany	8	8	n	n	?GetPerceivedThing@CTCPerceiveThing@@QBEPBVCThing@@XZ
+EQ	EQ	007449b0	a,b,c	pickany	36	36	y	y	?SetAsDirectlyAwareOfPerceivedThing@CTCPerceiveThing@@QAEXXZ
+NOADDR	NOADDR	-	-	pickany	18	-	n	n	??$?VVCMessageEventFilter_IsOfType@@VCMessageEventFilter_CanBeSeenOrHeard@@@@YA?AV?$CFilter_Bind2@VCMessageEventFilter_IsOfType@@VCMessageEventFilter_CanBeSeenOrHeard@@@@ABVCMessageEventFilter_IsOfType@@ABVCMessageEventFilter_CanBeSeenOrHeard@@@Z

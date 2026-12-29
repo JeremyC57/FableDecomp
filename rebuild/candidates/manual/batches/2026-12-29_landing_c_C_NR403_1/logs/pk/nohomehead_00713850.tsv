@@ -1,0 +1,8 @@
+??0CIntelligentPointer@@QAE@PAVCBaseObject@@@Z
+??1CIntelligentPointer@@UAE@XZ
+??D?$CCountedPointer@VCQuestManager@@@@QBEAAVCQuestManager@@XZ
+?Get@?$CTBaseSingletonNoDefaultAlloc@VCQuestManager@@@@SIAAVCQuestManager@@XZ
+?GetCurrentAction@CTCScriptedControl@@QAEPAVCActionBase@1@XZ
+?clear@?$list@V?$CCountedPointer@VCActionBase@CTCScriptedControl@@@@V?$allocator@V?$CCountedPointer@VCActionBase@CTCScriptedControl@@@@@std@@@std@@QAEXXZ
+?empty@?$list@V?$CCountedPointer@VCActionBase@CTCScriptedControl@@@@V?$allocator@V?$CCountedPointer@VCActionBase@CTCScriptedControl@@@@@std@@@std@@QBE_NXZ
+?front@?$list@V?$CCountedPointer@VCActionBase@CTCScriptedControl@@@@V?$allocator@V?$CCountedPointer@VCActionBase@CTCScriptedControl@@@@@std@@@std@@QAEAAV?$CCountedPointer@VCActionBase@CTCScriptedControl@@@@XZ

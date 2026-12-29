@@ -20,7 +20,13 @@ class CThingCreatureBase;
 #endif
 class CTCScriptedControl : public CTCBase {
 private:
+#ifdef FABLE_RETAIL_CTCSCRIPTEDCONTROL_SCRIPTHANDLE
+    // Opt-in (rows 0x00712C20 SetLocked, 0x00712C80 ClearLocked; needs engine/CIntelligentPointer.h and FABLE_RETAIL_CINTELLIGENTPOINTER): the member
+    // typed as Ego_r.pdb has it (8 bytes, +0x0c). Same layout as the byte array below.
+    CIntelligentPointer<CScriptGameResourceObjectScriptedThing> PScriptHandleImp;
+#else
     unsigned char PScriptHandleImp[8]; // CIntelligentPointer<CScriptGameResourceObjectScriptedThing>.
+#endif
 #ifdef FABLE_RETAIL_CTCSCRIPTEDCONTROL_ACTIONLIST
     // Opt-in (agentNF5, 2026-11-10, row 0x007137D0 AddAction; needs FABLE_RETAIL_CTCSCRIPTEDCONTROL_ACTIONBASE, FABLE_RETAIL_STLP_LIST
     // and engine/CCountedPointer.h): the member typed as Ego_r.pdb has it, STLport list<CCountedPointer<CActionBase> > (4 bytes,

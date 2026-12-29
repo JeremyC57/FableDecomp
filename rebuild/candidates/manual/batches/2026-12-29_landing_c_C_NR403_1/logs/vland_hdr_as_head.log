@@ -1,0 +1,89 @@
+addr       parity           behav  name
+00456244   RELOCATION_MATCH PASS   Copy
+00463b30   WARN SHARED_HEADER_AVAILABLE CDefString (engine/CDefString.h)
+00463b30   WARN SHARED_HEADER_AVAILABLE CThingComponentSet (engine/CThingComponentSet.h)
+00463b30   WARN SHARED_HEADER_AVAILABLE CSmallVector (engine/CSmallVector.h)
+00463b30   RELOCATION_MATCH PASS   Allocate
+004d67a6   RELOCATION_MATCH PASS   CIntelligentPointer
+00662620   MATCH            PASS   IsPerformingASneakingIncompatibleAction
+00669230   RELOCATION_MATCH PASS   SetKiller
+00712c80   RELOCATION_MATCH PASS   ClearLocked
+00812890   RELOCATION_MATCH PASS   CGroupMemberData
+00898840   RELOCATION_MATCH PASS   ConfiscateItemsOfTypeFromHero
+00a026f0   WARN SHARED_HEADER_AVAILABLE CHandleBasedMemoryPool (engine/CHandleBasedMemoryPool.h)
+00a026f0   MATCH            PASS   Lock
+
+WINS: 9
+  00456244 RELOCATION_MATCH CTextureReplacementDef::?Copy@CTextureReplacementDef@@UAEXPBVCDefClassBase@@@Z
+  00463b30 RELOCATION_MATCH CSmallVector<CThingComponentSet::CEntry,8>::?Allocate@?$CSmallVector@VCEntry@CThingComponentSet@@$07@@IAEXK@Z
+  004d67a6 RELOCATION_MATCH CIntelligentPointer<CThingCreatureBase>::??0?$CIntelligentPointer@VCThingCreatureBase@@@@QAE@XZ
+  00662620 MATCH CThingCreatureBase::?IsPerformingASneakingIncompatibleAction@CThingCreatureBase@@QBE_NXZ
+  00669230 RELOCATION_MATCH CThingDeadCreature::?SetKiller@CThingDeadCreature@@QAEXPBVCThingCreatureBase@@@Z
+  00712c80 RELOCATION_MATCH CTCScriptedControl::?ClearLocked@CTCScriptedControl@@QAEXXZ
+  00812890 RELOCATION_MATCH CGroupMemberData::??0CGroupMemberData@@QAE@PBVCThingAICreature@@_NKK@Z
+  00898840 RELOCATION_MATCH CGameScriptInterface::?ConfiscateItemsOfTypeFromHero@CGameScriptInterface@@UBEXABVCCharString@@@Z
+  00a026f0 MATCH CHandleBasedMemoryPool::?Lock@CHandleBasedMemoryPool@@QAEXJ@Z
+addr       parity           behav  name
+00463950   RELOCATION_MATCH PASS   operator=
+00469c2e   WARN RELOC_NAME: ??$TransferVector@VCEntry@CTextureReplacementDef@@@CPersistContext@@QAEXAAV?$vector@VCEntry@CTextureReplacementDef@@V?$allocator@VCEntry@CTextureReplacementDef@@@std@@@std@@@Z -> 00469c3e labelled 'CPersistContext::TransferBinary_00469c3e'
+00469c2e   RELOCATION_MATCH PASS   Transfer
+005bce49   RELOCATION_MATCH PASS   DrawInventoryText
+00663f50   WARN SHARED_HEADER_AVAILABLE CSpecialEffectsDef (engine/CSpecialEffectsDef.h)
+00663f50   WARN SHARED_HEADER_AVAILABLE CDefPointer (engine/CDefPointer.h)
+00663f50   WARN SHARED_HEADER_AVAILABLE CDefClassBase (engine/CDefClassBase.h)
+00663f50   WARN SHARED_HEADER_AVAILABLE CTCPhysicsBase (engine/CTCPhysicsBase.h)
+00663f50   WARN SHARED_HEADER_AVAILABLE CTCCreatureModeManager (engine/CTCCreatureModeManager.h)
+00663f50   WARN SHARED_HEADER_AVAILABLE CTCEntityEvents (engine/CTCEntityEvents.h)
+00663f50   WARN SHARED_HEADER_AVAILABLE CMessageEventManager (engine/CMessageEventManager.h)
+00663f50   WARN SHARED_HEADER_AVAILABLE CWorld (engine/CWorld.h)
+00663f50   WARN SHARED_HEADER_AVAILABLE CMainGameComponent (engine/CMainGameComponent.h)
+00663f50   WARN SHARED_HEADER_AVAILABLE CThing (engine/CThing.h)
+00663f50   WARN SHARED_HEADER_AVAILABLE CTCDParticleEmitter (engine/CTCDParticleEmitter.h)
+00663f50   WARN SHARED_HEADER_AVAILABLE CThingCreatureDef (engine/CThingCreatureDef.h)
+00663f50   WARN SHARED_HEADER_AVAILABLE CThingPhysical (engine/CThingPhysical.h)
+00663f50   WARN SHARED_HEADER_AVAILABLE CThingCreatureBase (engine/CThingCreatureBase.h)
+00663f50   WARN SHARED_HEADER_AVAILABLE CThingDeadCreature (engine/CThingDeadCreature.h)
+00663f50   WARN SHARED_HEADER_AVAILABLE CTCDExperienceOrb (engine/CTCDExperienceOrb.h)
+00663f50   WARN RELOC_NAME: ?OnDie@CThingPhysical@@MAEXXZ -> 006a4cf0 labelled 'CThingPhysical::Kill'
+00663f50   RELOCATION_MATCH PASS   OnDie
+006ef410   RELOCATION_MATCH PASS   CIntelligentPointer
+00713850   WARN SHARED_HEADER_AVAILABLE CQuestManager (engine/CQuestManager.h)
+00713850   WARN SHARED_HEADER_AVAILABLE CTCScriptedControl (engine/CTCScriptedControl.h)
+00713850   RELOCATION_MATCH PASS   InterruptControl
+008986d0   RELOCATION_MATCH PASS   ConfiscateAllHeroItems
+00935530   RELOCATION_MATCH PASS   Cleanup
+
+WINS: 8
+  00463950 RELOCATION_MATCH CThingBaseDef::??4CThingBaseDef@@QAEAAV0@ABV0@@Z
+  00469c2e RELOCATION_MATCH CTextureReplacementDef::?Transfer@CTextureReplacementDef@@UAEXAAVCPersistContext@@@Z
+  005bce49 RELOCATION_MATCH CTCInventoryBase::?DrawInventoryText@CTCInventoryBase@NInventory@@QAEXVC2DVector@@ABVCFontBank@@ABVCWideString@@W4ETextLayout@2@ABVCRGBColour@@_N@Z
+  00663f50 RELOCATION_MATCH CThingCreatureBase::?OnDie@CThingCreatureBase@@UAEXXZ
+  006ef410 RELOCATION_MATCH CIntelligentPointer<CThingCreatureBase>::??0?$CIntelligentPointer@VCThingCreatureBase@@@@QAE@ABV0@@Z
+  00713850 RELOCATION_MATCH CTCScriptedControl::?InterruptControl@CTCScriptedControl@@QAEXXZ
+  008986d0 RELOCATION_MATCH CGameScriptInterface::?ConfiscateAllHeroItems@CGameScriptInterface@@UBEXXZ
+  00935530 RELOCATION_MATCH CAIStateGroup_MinionFaceHero::?Cleanup@CAIStateGroup_MinionFaceHero@@UAEXXZ
+addr       parity           behav  name
+00463ae0   WARN SHARED_HEADER_AVAILABLE CDefString (engine/CDefString.h)
+00463ae0   WARN SHARED_HEADER_AVAILABLE CThingComponentSet (engine/CThingComponentSet.h)
+00463ae0   WARN SHARED_HEADER_AVAILABLE CSmallVector (engine/CSmallVector.h)
+00463ae0   RELOCATION_MATCH PASS   Copy
+00469fc8   WARN SHARED_HEADER_AVAILABLE CTextureReplacementDef (engine/CTextureReplacementDef.h)
+00469fc8   WARN STANDIN_LEAF ?_M_insert_overflow@?$vector@VCEntry@CTextureReplacementDef@@V?$allocator@VCEntry@CTextureReplacementDef@@@std@@@std@@IAEXPAVCEntry@CTextureReplacementDef@@ABV34@ABU__false_type@2@I_N@Z (catalog _global::Vector_Reallocate; names another function)
+00469fc8   RELOCATION_MATCH PASS   Vector_Reallocate
+00617bb0   RELOCATION_MATCH PASS   GetAllThings
+00668b60   RELOCATION_MATCH PASS   CIntelligentPointer
+00712c20   RELOCATION_MATCH PASS   SetLocked
+00744d00   WARN SHARED_HEADER_AVAILABLE CMessageEvent (engine/CMessageEvent.h)
+00744d00   RELOCATION_MATCH PASS   ReactToAlerts
+008987e0   RELOCATION_MATCH PASS   ConfiscateAllHeroWeapons
+009f4980   MATCH            PASS   Lock
+
+WINS: 8
+  00463ae0 RELOCATION_MATCH CSmallVector<CThingComponentSet::CEntry,8>::?Copy@?$CSmallVector@VCEntry@CThingComponentSet@@$07@@IAEXABV1@@Z
+  00469fc8 RELOCATION_MATCH std::vector<CTextureReplacementDef::CEntry>::?_M_insert_overflow@?$vector@VCEntry@CTextureReplacementDef@@V?$allocator@VCEntry@CTextureReplacementDef@@@std@@@std@@IAEXPAVCEntry@CTextureReplacementDef@@ABV34@ABU__false_type@2@I_N@Z
+  00617bb0 RELOCATION_MATCH CThingSearchTools::??$GetAllThings@VCThingCreatureBase@@V?$list@PBVCThingCreatureBase@@V?$allocator@PBVCThingCreatureBase@@@std@@@std@@V?$CFilter_Bind2@VCThingFilter_HasTC@@VCThingFilter_InMap@@@@@CThingSearchTools@@QBEXABV?$CFilter_Bind2@VCThingFilter_HasTC@@VCThingFilter_InMap@@@@AAV?$list@PBVCThingCreatureBase@@V?$allocator@PBVCThingCreatureBase@@@std@@@std@@@Z
+  00668b60 RELOCATION_MATCH CIntelligentPointer<CThingCreatureBase>::??0?$CIntelligentPointer@VCThingCreatureBase@@@@QAE@PAVCThingCreatureBase@@@Z
+  00712c20 RELOCATION_MATCH CTCScriptedControl::?SetLocked@CTCScriptedControl@@QAEXAAVCScriptGameResourceObjectScriptedThing@@W4EScriptAIPriority@@@Z
+  00744d00 RELOCATION_MATCH CTCPerceiveThing::?ReactToAlerts@CTCPerceiveThing@@AAEXXZ
+  008987e0 RELOCATION_MATCH CGameScriptInterface::?ConfiscateAllHeroWeapons@CGameScriptInterface@@UBEXXZ
+  009f4980 MATCH CScratchBuffer::?Lock@CScratchBuffer@@QAE_NPAPAX@Z

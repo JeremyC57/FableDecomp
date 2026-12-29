@@ -1,0 +1,6 @@
+# leaf ?Allocate@?$CSmallVector@VCEntry@CThingComponentSet@@$07@@IAEXK@Z  source_a=yes  
+EQ	EQ	0042d9d0	b,c	pickany	9	9	n	n	??0CDefString@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	17	-	n	n	??0CEntry@CThingComponentSet@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	?GetSize@?$CSmallVector@VCEntry@CThingComponentSet@@$07@@QBEJXZ
+NOADDR	NOADDR	-	-	pickany	26	-	n	n	?Clear@?$CSmallVector@VCEntry@CThingComponentSet@@$07@@IAEXXZ
+EQ	EQ	004038c0	b,c	pickany	48	48	n	n	??_H@YGXPAXIHP6EPAX0@Z@Z

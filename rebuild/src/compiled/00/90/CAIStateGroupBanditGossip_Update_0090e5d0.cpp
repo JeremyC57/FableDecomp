@@ -3,6 +3,7 @@
 // Retail:0x0090E5D0,1367 bytes,thiscall,complete body.
 // Flags: /d2inlT80
 // Leaf: ?Update@CAIStateGroup_BanditGossip@@MAEXXZ
+#define FABLE_RETAIL_TRESPASSER_CREATURE_POINTER_OWNER_PASS32   // 0x004D6931 as in Fable.exe
 #include "fable_compiler.h"
 #define FABLE_RETAIL_CTCBASE
 #define FABLE_RETAIL_CTHING

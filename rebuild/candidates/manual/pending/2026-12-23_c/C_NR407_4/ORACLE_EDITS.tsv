@@ -1,0 +1,7 @@
+address	field	old	new
+0043e0a0	name	sub_0043e0a0	CMiniMapDisplay::CMarkerInfo::~CMarkerInfo
+0043f700	name	_global::ScalarDeletingDtor_of_CBaseIntelligentPointer_derived_0043f700	CMiniMapDisplay::CMarkerInfo::`scalar deleting destructor'
+004cb450	name	_global::ScalarDeletingDtor_of_CBaseIntelligentPointer_derived_004cb450	std::pair<CIntelligentPointer<CThing>,CTCBase*>::`scalar deleting destructor'
+006a2900	name	_global::ScalarDeletingDtor_of_CBaseIntelligentPointer_derived_006a2900	NScreenEffect::CScreenEffectPriorityStack::CThingGraphicArgPasser::`scalar deleting destructor'
+006e44e0	name	_global::ScalarDeletingDtor_of_CBaseIntelligentPointer_derived_006e44e0	NSpeechGainManager::CActiveDialogueInfo::`scalar deleting destructor'
+00748370	name	_global::ScalarDeletingDtor_of_CBaseIntelligentPointer_derived_00748370	std::pair<CIntelligentPointer<const CThing>,NStealth::CDangerStatus>::`scalar deleting destructor'

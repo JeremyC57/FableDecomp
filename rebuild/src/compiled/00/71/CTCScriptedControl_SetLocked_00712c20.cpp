@@ -1,45 +1,31 @@
-// CTCScriptedControl::SetLocked(CBaseObject*, long) -- locks the scripted control onto a thing: the thing goes through a temporary CIntelligentPointer into the controller pointer at +0xc, then the locked flag (+0x18) is set and the lock argument (+0x1c) stored
+// CTCScriptedControl::SetLocked(CScriptGameResourceObjectScriptedThing&, EScriptAIPriority) -- locks the scripted control onto a thing: the thing goes through a temporary CIntelligentPointer<CScriptGameResourceObjectScriptedThing> into PScriptHandleImp at +0xc, then the locked flag (+0x18) is set and the priority (+0x1c) stored
+// Leaf: ?SetLocked@CTCScriptedControl@@QAEXAAVCScriptGameResourceObjectScriptedThing@@W4EScriptAIPriority@@@Z
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x00712C20, length 82 bytes (+14 int3 padding).
 // Callees: CBaseIntelligentPointer::CBaseIntelligentPointer @ 0x00A01B10, GetPItem @ 0x00A01B50, SetPItem @ 0x00A01B90,
-// ~CBaseIntelligentPointer @ 0x00A01C10; the temporary's vtable is this module's CIntelligentPointer copy 0x0126552C.
+// ~CBaseIntelligentPointer @ 0x00A01C10; the temporary's vtable is this module's CIntelligentPointer<CScriptGameResourceObjectScriptedThing> copy 0x0126552C.
 // Caller: CScriptGameResourceObjectScriptedThing @ 0x009039D0. CTCScriptedControl::IsActive (0x004C70F0) reads the same
-// byte at +0x18, which confirms the class. Shape: the landed "temporary CIntelligentPointer" family (0x0084B1C0); the second
-// argument is read only after the temporary's destructor (`mov ecx,[esp+14h]`), the two stores follow the source order;
-// they sit after the destructor only because the temporary lives in an inner scope.
-class CBaseObject;
+// byte at +0x18, which confirms the class.
+// Class: engine/CTCScriptedControl.h, members as in Ego_r.pdb.
+// Shape: the assignment from `&thing` makes a temporary pointer and destroys it; the two stores follow (`mov ecx,[esp+14h]` reads the priority after the destructor).
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_CTCBASE
+#define FABLE_RETAIL_CINTELLIGENTPOINTER
+#define FABLE_RETAIL_CINTELLIGENTPOINTER_ASSIGN
+#define FABLE_RETAIL_CINTELLIGENTPOINTER_POINTEE_OPAQUE   // the pointee is only declared here
+#define FABLE_RETAIL_CTCSCRIPTEDCONTROL_ACTIONBASE
+#define FABLE_RETAIL_CTCSCRIPTEDCONTROL_ADD_ACTION
+#define FABLE_RETAIL_SCRIPTEDTHING_ACTION_OWNERS
+#define FABLE_RETAIL_CTCSCRIPTEDCONTROL_SCRIPTHANDLE
+#include "fable_string.h"
+#include "engine/ETCInterfaceType.h"
+enum EScriptAIPriority;
+class CScriptGameResourceObjectScriptedThing;
+#include "engine/CIntelligentPointer.h"
+#include "engine/CTCScriptedControl.h"
 
-struct CBaseIntelligentPointer {
-    virtual void v00();
-    CBaseObject* m_pItem;                  // +4
-    CBaseIntelligentPointer();             // 0x00A01B10
-    virtual ~CBaseIntelligentPointer();            // 0x00A01C10
-    void SetPItem(CBaseObject* item);      // 0x00A01B90
-public:
-    CBaseObject* GetPItem() const;   // 0x00A01B50
-};
-
-struct CIntelligentPointer : CBaseIntelligentPointer {
-    virtual void v00();
-    CIntelligentPointer() : CBaseIntelligentPointer() { }
-};
-
-class CTCScriptedControl { public:
-    unsigned char _pad[0xc];
-    CBaseIntelligentPointer m_pController;   // +0xc
-    unsigned char _pad14[4];
-    unsigned char m_locked;                  // +0x18
-    unsigned char _pad19[3];
-    long m_lockType;                         // +0x1c
-    void SetLocked(CBaseObject* thing, long lockType);
-};
-
-void CTCScriptedControl::SetLocked(CBaseObject* thing, long lockType)
+void CTCScriptedControl::SetLocked(CScriptGameResourceObjectScriptedThing& thing, EScriptAIPriority priority)
 {
-    {
-        CIntelligentPointer pointer;
-        pointer.SetPItem(thing);
-        m_pController.SetPItem(pointer.GetPItem());
-    }
-    m_locked = 1;
-    m_lockType = lockType;
+    PScriptHandleImp = &thing;
+    Locked = true;
+    ScriptAIPriority = priority;
 }

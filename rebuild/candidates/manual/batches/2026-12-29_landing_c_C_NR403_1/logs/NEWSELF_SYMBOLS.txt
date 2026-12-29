@@ -1,0 +1,15 @@
+??$GetAllThings@VCThingCreatureBase@@V?$list@PBVCThingCreatureBase@@V?$allocator@PBVCThingCreatureBase@@@std@@@std@@V?$CFilter_Bind2@VCThingFilter_HasTC@@VCThingFilter_InMap@@@@@CThingSearchTools@@QBEXABV?$CFilter_Bind2@VCThingFilter_HasTC@@VCThingFilter_InMap@@@@AAV?$list@PBVCThingCreatureBase@@V?$allocator@PBVCThingCreatureBase@@@std@@@std@@@Z
+??0CGroupMemberData@@QAE@PBVCThingAICreature@@_NKK@Z
+?Allocate@?$CSmallVector@VCEntry@CThingComponentSet@@$07@@IAEXK@Z
+?Copy@?$CSmallVector@VCEntry@CThingComponentSet@@$07@@IAEXABV1@@Z
+?Copy@CTextureReplacementDef@@UAEXPBVCDefClassBase@@@Z
+?DrawInventoryText@CTCInventoryBase@NInventory@@QAEXVC2DVector@@ABVCFontBank@@ABVCWideString@@W4ETextLayout@2@ABVCRGBColour@@_N@Z
+?GenerateMipmaps@CTexture@@QAEXKK@Z
+?IsPerformingASneakingIncompatibleAction@CThingCreatureBase@@QBE_NXZ
+?Lock@CHandleBasedMemoryPool@@QAEXJ@Z
+?Lock@CScratchBuffer@@QAE_NPAPAX@Z
+?SetCanItemBeUsed@CTCInventoryBase@NInventory@@IAEXJ@Z
+?SetKiller@CThingDeadCreature@@QAEXPBVCThingCreatureBase@@@Z
+?SetLocked@CTCScriptedControl@@QAEXAAVCScriptGameResourceObjectScriptedThing@@W4EScriptAIPriority@@@Z
+?Update@CAIStateGroup_BanditGossip@@MAEXXZ
+?_M_insert_overflow@?$vector@VCEntry@CTextureReplacementDef@@V?$allocator@VCEntry@CTextureReplacementDef@@@std@@@std@@IAEXPAVCEntry@CTextureReplacementDef@@ABV34@ABU__false_type@2@I_N@Z
