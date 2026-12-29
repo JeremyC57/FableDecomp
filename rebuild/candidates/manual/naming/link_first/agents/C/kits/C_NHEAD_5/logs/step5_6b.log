@@ -1,0 +1,25 @@
+step4 regrade 73 / 73
+CALLTARGETS C_NHEAD_5: 1228 references, 0 BAD, 0 BAD VALUE, 2 stand-in, 0 names without home or binding, 0 rows not read, 0 reviewed, 0 funclet rows left out
+ROWDATA C_NHEAD_5: 73 rows read, 214 things compared, 0 rows differ, 0 not read, 0 without an object, 0 library rows left out
+ownhead C_NHEAD_5 73 objects
+009f1040 HEAD debt, unchanged 004294e2 ?_M_decrement@?$_Rb_global@_N@std@@SAPAU_Rb_tree_node_base@2@PAU32@@Z
+00d0c410 HEAD debt, unchanged 006e7bd0 ??_GCScriptGameResourceObjectMovieBase@@UAEPAXI@Z
+step5 C_NHEAD_5 73 rows done
+new-self definers (N4_TOOLS3): 3 landed objects outside the kit define 3 of the 42 new selves (orphan cache census)
+strong-definition pre-check: 73 row objects, 218 self hits compiled, 0 clashes, 2 HEAD debt, 0 with a declared definer (judged by the link), 0 identical copies of a NODUPLICATES home fixed next (STRONGDEF.txt)
+selection-change check (tools02g): 0 symbols an owner now emits pick-any instead of NODUPLICATES, read with the new selves
+new-self check (S2_CST-2): 42 new selves (0 homes define no copy, 0 anonymous-namespace), 3065 candidate objects read (48 landed compiled, 0 not compilable), 6 define the self: 6 identical pick-any copies, 0 T3 pick-any debt, 0 pre-existing outside copies listed (OUTSIDE_COPIES.txt)
+ 
+strongdef exit 0
+SELECTION_CHANGE 0073eb70 NODUPLICATES -> ANY NOT STATED (deleting destructor) ??_GCModeNull@NCreatureMode@@UAEPAXI@Z
+SELECTION_CHANGE 0073fe70 NODUPLICATES -> ANY NOT STATED (deleting destructor) ??_GCModeCrouch@NCreatureMode@@UAEPAXI@Z
+SELECTION_CHANGE 00740140 NODUPLICATES -> ANY NOT STATED (deleting destructor) ??_GCModeBlock@NCreatureMode@@UAEPAXI@Z
+SELECTION_CHANGE 00868100 NODUPLICATES -> ANY NOT STATED (deleting destructor) ??_GCModeExplosiveForcePushed@NCreatureMode@@UAEPAXI@Z
+SELECTION_CHANGE summary: 73 rows measured, 69 unchanged, 4 changed, 0 not measured
+ 
+00d0c410 better than HEAD
+step6 C_NHEAD_5: 11 objects with class tables, exit 0
+usedcopies:
+usedcopies exit 1
+009f1040	004294e2	64	bytes	unused	DIFF at 1	?_M_decrement@?$_Rb_global@_N@std@@SAPAU_Rb_tree_node_base@2@PAU32@@Z
+00d0c410	006e7bd0	46	bytes	USED by ??_7CScriptGameResourceObjectMovieBase@@6B@	DIFF at 3 CALL ??1?$CCountedPointer@VCScriptGameResourceObjectMov not ff8af09b CALL ??1CBaseObject@@MAE@XZ not ff76c473 CALL ??3@YAXPAX@Z not c4f17c46	??_GCScriptGameResourceObjectMovieBase@@UAEPAXI@Z
