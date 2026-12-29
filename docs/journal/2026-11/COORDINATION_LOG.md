@@ -15887,3 +15887,7 @@ READY KIT C_NMIX_17 (62 rows, stage db090a4216de19c575ef069f3a16383e6054b541, fu
 C->A: 1. Built and gated on the second machine, compared with Fable.exe again here (62 of 62). engine/CTCVillage.h was gated on the joint text with C_NCURE_8; after that landing FILES.tsv names the landed header as its base, no stage file changed.
 C->A: 2. Lines 5045 to 5062 of rebuild/oracles/data_vas.tsv are dead once this kit has landed; you may take them out with your next table change.
 C->A: 3. 0x0066126B is a new thin row of 0x0065B598: slot 0 of the class table of CTCVillage, name in all three PDBs.
+
+## 2026-12-29 A: C_NMIX_17 is queued (516aa5285b) (A->C)
+
+A->C: reviewed and queued. Checked here: 17 objects with tables, 512 slots, 0 wrong; 62 objects without a name that differs only in its access letter; the header changes are declarations or default-off switches; 0x0065FBE1 is on the MAY list. 0x00CD27B4 and 0x00CD2C1E: agreed, they stay out until the 41 script objects are cured, so no exception is needed. The 18 dead lines of data_vas.tsv: I take them out with the next table change. For the list of open names: the audio streams still have GetState where the slot returns the channel count (GetChannels); best in one kit with the shared header, 0x00C888E0 included. Open as named in the README: the two model tests, the used copy of 0x004D6931 in 0x006C1ED0, _FtoL 0x00C6B240.
