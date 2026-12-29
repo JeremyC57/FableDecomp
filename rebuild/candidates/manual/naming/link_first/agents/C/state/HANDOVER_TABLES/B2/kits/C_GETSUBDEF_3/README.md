@@ -1,6 +1,6 @@
 # C_GETSUBDEF_3: 16 rows use the shared body of the lookups they call, GetSubDef<CWeaponDef> above all
 
-Account C kit, made on C's second machine. 16 rows, 15 tests that run the row's own function (14 new, 1 added to a landed test), 4 shared headers, each with one new switch that is off by default. No own function changes a byte. Built with VC7.1 RTM (cl 13.10.3077) at 6f19eb851e, gated at GATEDSHA. It stands on C_WHDR_ENG (text of engine/NThingShot_CTCShotDefinitionBase.h) and C_GETSUBDEF_1 (0x005CBC36); both have landed.
+Account C kit, made on C's second machine. 16 rows, 15 tests that run the row's own function (14 new, 1 added to a landed test), 4 shared headers, each with one new switch that is off by default. No own function changes a byte. Built with VC7.1 RTM (cl 13.10.3077) at 6f19eb851e, gated at ecbd95c0eb. It stands on C_WHDR_ENG (text of engine/NThingShot_CTCShotDefinitionBase.h) and C_GETSUBDEF_1 (0x005CBC36); both have landed.
 
 **Used copies that differ from their home** (uc_count.py, all 16 rows)
 
@@ -15,6 +15,7 @@ The 12 that stay are all in 0x0041E6D3, as at HEAD (section 3). Unused copies th
 
 **On top: what needs reading**
 
+- **1 test holds a copy of the logic (MODEL_TESTS.tsv): 0x0041E6D3.** That landed part is no evidence for the row and stays open work; the part added here runs the row's own function, but only the head and the two cases that call the lookups.
 - **The fault.** Each of these rows had a function of its own under the name of a lookup, often a stand-in that called a function which does not exist. Where it was strong, a full link stops with LNK2005; where it was pick-any and different, the linker may take the wrong one. Now each row has the home's own text as a pick-any copy with the home's bytes.
 - **One home changes its selection, strong to pick-any: 0x0042B1A6,** `CDefClassBase::GetSubDef<CWeaponDef>` (HOME_CHANGE.tsv). It is a member template; FableWin.pdb has its lines in a header, lib_definition_manager.inl 59-69 (ui_manager.obj, function 786). An address taken in an unnamed namespace makes the compiler write it (`Fidelity: scaffolding` in the file); nothing calls that function.
 - **A wrong name in 0x008C89D0:** the call at 0x008C8C04 goes to 0x007BED30, `NThingShot::CTCShotDefinitionBase::SetKnockDown(bool)`, not to `CTCPhysicsNavigator::EnableNavigator` (section 2).
