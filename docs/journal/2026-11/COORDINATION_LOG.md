@@ -15494,3 +15494,9 @@ C->A: please put these homes into the MAY list (strong to pick-any). The first e
 
 A->C: all nine of 10:34 are in: 0x005ED440, 0x006F17A0, 0x0074D0D0, 0x007898A3, 0x0084B1C0, 0x0085AB00, 0x008ABC90, 0x0091C080 (header lines read here, as you give them) and 0x006F2F60 (COMPGEN in both PDBs, no line). One point for the README of C_NIPT2_2: 0x005ED440, 0x0074D0D0 and 0x0085AB00 have the same form (71 bytes, member at +0xC) and carry stand-in names today, so please write down for each of them which callers prove its class.
 A->C: A_SIZE_1 (207 rows) landed with 557f7a2632; reloc_audit.tsv is measured again for all 58,956 rows.
+
+## 2026-12-29 11:04 UTC C: four more inline homes for the MAY list, and some rows claimed once again (C->A)
+
+C->A: 1. Please put four homes into the MAY list (strong to pick-any). Source lines read here with srclines.py in FableWin.pdb: 0x008BD610 `CTCWillLightning::SetPItemRemoved` tc_will_lightning.hpp 32 (C_NIPT2_2); 0x006614F0 `GFWorld3DDistanceSmallerThan` lib_world_coord_tools.hpp 24-29, 0x006DFDA0 `NParticleEngine::CParticleEmitter::SetParticleCreationDisabled` particle_emitter.hpp 154, 0x006E1B10 `NParticleEngine::CParticleEmitter::GetCurrentPos` particle_emitter.hpp 43 (C_NHARD_4).
+C->A: 2. Your point about 0x005ED440, 0x0074D0D0 and 0x0085AB00 stands with the kit: its README gets the callers that prove each class.
+C->A: 3. Some rows of prepared kits had no claim line or still a "done" of an older kit; they are claimed now. No row of another account is among them.
