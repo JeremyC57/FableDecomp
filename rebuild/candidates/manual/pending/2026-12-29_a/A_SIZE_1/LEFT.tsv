@@ -1,0 +1,5 @@
+owner	target	X	P	reason
+004167cd	004167cd	-	?GetCurrentFrameFinishTimeApproximation@CMainGameComponent@@QAENXZ	owner source has no census cache entry at HEAD (run the census for it first)
+0041cc11	0041cc11	-	?ProcessEvent@CControllerDisconnect@NUISystem@@UAEXW4EEvent@2@@Z	owner source has no census cache entry at HEAD (run the census for it first)
+004644fa	004644fa	-	?Copy@CThingSwitchDef@@UAEXPBVCDefClassBase@@@Z	owner source has no census cache entry at HEAD (run the census for it first)
+0047989b	0047989b	-	?Transfer@CEngineLocalDetailGeneratorDef@@UAEXAAVCPersistContext@@@Z	owner source has no census cache entry at HEAD (run the census for it first)
