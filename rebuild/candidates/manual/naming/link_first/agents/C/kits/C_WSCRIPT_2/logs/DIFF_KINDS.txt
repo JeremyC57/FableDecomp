@@ -1,0 +1,2013 @@
+# C_WSCRIPT_2: every changed line against 6f19eb851e: 90 source files, 2594 lines. X is the class the row declares.
+# lines	files	pattern
+132	11	- }
+103	17	- };
+96	8	- (empty line)
+61	40	+ (empty line)
+56	10	- {
+50	14	- public:
+18	18	+ #include "engine/ETCInterfaceType.h"
+14	6	- protected:
+11	5	- private:
+9	9	+ #include "stlport/fable_containers.h"
+9	9	- namespace std {
+8	4	- } // ...
+5	5	+ #include "stlport/fable_map.h"
+4	4	+ #define FABLE_RETAIL_CCHARSTRING
+4	4	+ #define FABLE_RETAIL_CTCBASE
+4	4	+ #define FABLE_RETAIL_STLP_MAP
+4	4	+ #define FABLE_RETAIL_STLP_TREE_INSERT_UNIQUE_HINT_BODY
+4	4	+ #include "engine/EHeroAbility.h"
+3	3	+ #define FABLE_RETAIL_DEF_CLASS_BASE
+3	3	+ #include "fable_string.h"
+2	2	+ #define FABLE_RETAIL_CWIDESTRING
+2	2	+ #include "engine/NUISystem_CList.h"
+2	2	+ #include "engine/NUISystem_CManager.h"
+2	2	- #define FABLE_RETAIL_CCHARSTRING
+2	2	- #define FABLE_RETAIL_STLP_TREE_MFIND_NOINLINE
+2	2	- #include "stlport/fable_containers.h"
+2	2	- #include "stlport/fable_map.h"
+1	1	+ #define FABLE_RETAIL_C3DVECTOR_CROSS_GROUP_LEADING_PRODUCTS
+1	1	+ #define FABLE_RETAIL_C3DVECTOR_CROSS_OPERATOR_PASS29
+1	1	+ #define FABLE_RETAIL_C3DVECTOR_ORIGINAL_GROUPED_CROSS_PASS22
+1	1	+ #define FABLE_RETAIL_CCLASS
+1	1	+ #define FABLE_RETAIL_CCOUNTEDPOINTER_CALLED_CTOR
+1	1	+ #define FABLE_RETAIL_CCOUNTEDPOINTER_RELEASEDATA
+1	1	+ #define FABLE_RETAIL_CCREATUREACTIONBASE
+1	1	+ #define FABLE_RETAIL_CCREATUREACTION_PLAYINTOLOOPOUTOFANIMATION_IMPLICIT_DTOR
+1	1	+ #define FABLE_RETAIL_CDEFINITIONMANAGER
+1	1	+ #define FABLE_RETAIL_CDRAINLIFEDEF_PASS22
+1	1	+ #define FABLE_RETAIL_CENGINEPERSISTENTPRIMITIVEBASE
+1	1	+ #define FABLE_RETAIL_CGAMEDEFINITIONMANAGER_HEROSTATSDEF
+1	1	+ #define FABLE_RETAIL_CINTELLIGENTPOINTER
+1	1	+ #define FABLE_RETAIL_CMANAGER_DESCRIPTIONSCROLLING
+1	1	+ #define FABLE_RETAIL_CMANAGER_WORLDINIT
+1	1	+ #define FABLE_RETAIL_CRESOURCELIST
+1	1	+ #define FABLE_RETAIL_CTCBASE_PEEKPLAYERMANAGER
+1	1	+ #define FABLE_RETAIL_CTCBASE_WORLDSEED
+1	1	+ #define FABLE_RETAIL_CTCHEROONLINESCOREBOARD_MEMBERS
+1	1	+ #define FABLE_RETAIL_CTCHEROONLINESCOREBOARD_NETWORK
+1	1	+ #define FABLE_RETAIL_CTCHEROOPINIONDEEDLOG
+1	1	+ #define FABLE_RETAIL_CTCINVENTORYABILITIES
+1	1	+ #define FABLE_RETAIL_CTCINVENTORYABILITIES_MAGIC
+1	1	+ #define FABLE_RETAIL_CTCINVENTORYBASE
+1	1	+ #define FABLE_RETAIL_CTCINVENTORYTRADE
+1	1	+ #define FABLE_RETAIL_CTCINVENTORY_CONTEXTSENSITIVEITEM
+1	1	+ #define FABLE_RETAIL_CTCINVENTORY_ORIGINAL_COMPLETE_CLASS_PASS22
+1	1	+ #define FABLE_RETAIL_CTHING
+1	1	+ #define FABLE_RETAIL_CTHINGCREATUREBASE
+1	1	+ #define FABLE_RETAIL_CTHINGGAMEOBJECT
+1	1	+ #define FABLE_RETAIL_CTHINGPHYSICAL
+1	1	+ #define FABLE_RETAIL_CTHINGPLAYERCREATURE
+1	1	+ #define FABLE_RETAIL_CTHING_GETTC_EXPANDED
+1	1	+ #define FABLE_RETAIL_CUSERPROFILEMANAGER_SCOREBOARD
+1	1	+ #define FABLE_RETAIL_GFRANDOM_OUTOFLINE
+1	1	+ #define FABLE_RETAIL_LHHTTP2
+1	1	+ #define FABLE_RETAIL_PLAYER
+1	1	+ #define FABLE_RETAIL_STLP_BITSET_TEST_DECL
+1	1	+ #define FABLE_RETAIL_STLP_MAP_ORIGINAL_INSERT_BODY
+1	1	+ #include "engine/CCreatureAction_PlayIntoLoopOutOfAnimation.h"
+1	1	+ #include "engine/CFadeInFadeOutBase.h"
+1	1	+ #include "engine/CFireEffectCreationSet.h" // ...
+1	1	+ #include "engine/CGameDefinitionManager.h"
+1	1	+ #include "engine/CHeroStatsDef.h"
+1	1	+ #include "engine/CMainGameComponent.h"
+1	1	+ #include "engine/CPlayer.h"
+1	1	+ #include "engine/CPlayerManager.h"
+1	1	+ #include "engine/CSpecialAbilitiesDrainLifeDef.h"
+1	1	+ #include "engine/CTCHeroOnlineScoreboard.h"
+1	1	+ #include "engine/CTCHeroOpinionDeedLog.h"
+1	1	+ #include "engine/CTCInventory.h"
+1	1	+ #include "engine/CTCInventoryAbilities.h"
+1	1	+ #include "engine/CTCInventoryTrade.h"
+1	1	+ #include "engine/CThingPlayerCreature.h"
+1	1	+ #include "engine/CWorld.h"
+1	1	+ #include "engine/EOpinionPostDeedType.h"
+1	1	+ #include "engine/FRONTEND_SCREEN.h"
+1	1	+ #include "engine/GFRandom.h"
+1	1	+ #include "engine/NUISystem_CDeletion.h"
+1	1	+ class CPersistContext;
+1	1	+ }
+1	1	- #define FABLE_RETAIL_C3DVECTOR_CROSS_MEMBER_XY_GROUP
+1	1	- #define FABLE_RETAIL_CCOUNTEDPOINTER_CALLED_CTOR
+1	1	- #define FABLE_RETAIL_CCOUNTEDPOINTER_RELEASEDATA
+1	1	- #define FABLE_RETAIL_CTHING_GETTC_EXPANDED
+1	1	- #define FABLE_RETAIL_STLP_BITSET_TEST_DECL
+1	1	- #define FABLE_RETAIL_STLP_LIST_BASE_DTOR_VISIBLE_NOINLINE
+1	1	- #include "engine/C3DVector.h"
+1	1	- #include "engine/CCountedPointer.h"
+1	1	- #include "engine/CDefString.h"
+1	1	- #include "engine/CManager.h"
+1	1	- #include "engine/CParentDefClassBase.h"
+1	1	- #include "engine/CPlayerManager.h"
+1	1	- #include "engine/CThing.h"
+1	1	- #include "engine/CVectorMap.h"
+1	1	- #include "engine/EOpinionDeedType.h"
+1	1	- #include "engine/NUISystem_CComponent.h"
+1	1	- #include "engine/NUISystem_CList.h"
+1	1	- #include "engine/NUISystem_CManager.h"
+1	1	- #include "fable_compiler.h"
+1	1	- #include "fable_string.h"
+1	1	- #undef CManager
+1	1	- class CComponent;
+1	1	- class CFaction;
+1	1	- class CTCBase;
+1	1	- class CThingAICreature;
+1	1	- class CThingCreatureBase;
+1	1	- namespace NUISystem {
+1	1	- virtual const CChildVector& GetChildren(); // ...
+1	1	- virtual const long* GetAmountLeft(); // ...
+1	1	- virtual long GetType(); // ...
+1	1	- virtual unsigned long GetSizeofClass();
+1	1	- virtual void Copy(const CDefClassBase*);
+1	1	- virtual void Transfer(CPersistContext&);
+1	1	- virtual void v00(); virtual void v01(); virtual void v02(); virtual void v03(); virtual void v04(); virtual void v05();
+1	1	- virtual void v06(); virtual void v07(); virtual void v08(); virtual void v09(); virtual void v10(); virtual void v11();
+1	1	- virtual void v12(); virtual void v13(); virtual void v14(); virtual void v15(); virtual void v16(); virtual void v17();
+1	1	- virtual void v18(); virtual void v19(); virtual void v20(); virtual void v21(); virtual void v22(); virtual void v23();
+1	1	- virtual void v24(); virtual void v25(); virtual void v26(); virtual void v27(); virtual void v28(); virtual void v29();
+1	1	- virtual void v30(); virtual void v31(); virtual void v32(); virtual void v33(); virtual void v34(); virtual void v35();
+1	1	- virtual void v36(); virtual void v37(); virtual void v38(); virtual void v39(); virtual void v40(); virtual void v41();
+1	1	- virtual void v42(); virtual void v43(); virtual void v44(); virtual void v45(); virtual void v46(); virtual void v47();
+1	1	- virtual void v48(); virtual void v49(); virtual void v50(); virtual void v51(); virtual void v52();
+1	1	- virtual void v54(); virtual void v55(); virtual void v56(); virtual void v57(); virtual void v58(); virtual void v59();
+1	1	- virtual void v60(); virtual void v61(); virtual void v62();
+1	1	- virtual void v64();
+1	1	- virtual ~X(); // ...
+
+# lines that fit no pattern, in full: 1875
+0042b98b	+ // Flags: /d2inlS20
+0042b98b	+ // Inline-budget: /d2inlS20 -- STLport's inline _Construct (placement new of the pair copy) inside this unit's copy of _M_create_node: retail expands it
+0042b98b	+ //   there (0x0042B5A8), plain VC7.1 /Os keeps it a call. The same flag as the row of that function has; the row's own function has the same bytes without it.
+0042b98b	- //   frame-pointer size TU (`optimize("y",off)` + `("s",on)`).
+0042b98b	+ //   frame-pointer size TU (`optimize("s", on)` keeps the frame pointer here).
+0042b98b	- #pragma optimize("y", off)
+0042ba99	+ // Flags: /d2inlS20
+0042ba99	+ // Inline-budget: /d2inlS20 -- STLport's inline _Construct (placement new of the pair copy) inside this unit's copy of _M_create_node: retail expands it
+0042ba99	+ //   there (0x0042B5CA), plain VC7.1 /Os keeps it a call. The same flag as the row of that function has; the row's own function has the same bytes without it.
+0042ba99	- //   frame-pointer size TU (`optimize("y",off)` + `("s",on)`).
+0042ba99	+ //   frame-pointer size TU (`optimize("s", on)` keeps the frame pointer here).
+0042ba99	- #pragma optimize("y", off)
+0042bba7	+ // Flags: /d2inlS20
+0042bba7	+ // Inline-budget: /d2inlS20 -- STLport's inline _Construct (placement new of the pair copy) inside this unit's copy of _M_create_node: retail expands it
+0042bba7	+ //   there (0x0042B5EC), plain VC7.1 /Os keeps it a call. The same flag as the row of that function has; the row's own function has the same bytes without it.
+0042bba7	- //   frame-pointer size TU (`optimize("y",off)` + `("s",on)`).
+0042bba7	+ //   frame-pointer size TU (`optimize("s", on)` keeps the frame pointer here).
+0042bba7	- #pragma optimize("y", off)
+0042c43f	+ // Leaf: ?CTC_FindInterface_0x10e@CTC10e@@QAE_NPAH@Z
+0042c43f	- enum ETCInterfaceType { };                                   // CTCBase interface type (values unused here)
+0042c43f	+ #ifdef _MSC_VER
+0042c43f	+ #pragma optimize("", on)   // mode at the end of the file = mode of the template copies: speed
+0042c43f	+ #endif
+0042c48b	+ // Leaf: ?CTC_FindInterface_0x11@InterfaceContainer@@QAE_NPAH@Z
+0042c48b	- enum ETCInterfaceType { };                                   // CTCBase interface type (values unused here)
+0042c48b	+ #ifdef _MSC_VER
+0042c48b	+ #pragma optimize("", on)   // mode at the end of the file = mode of the template copies: speed
+0042c48b	+ #endif
+0042c4d6	+ // Leaf: ?CTC_FindInterface_0x17@CTC17@@QAE_NPAH@Z
+0042c4d6	- enum ETCInterfaceType { };                                   // CTCBase interface type (values unused here)
+0042c4d6	+ #ifdef _MSC_VER
+0042c4d6	+ #pragma optimize("", on)   // mode at the end of the file = mode of the template copies: speed
+0042c4d6	+ #endif
+0042c521	+ // Leaf: ?CTC_FindInterface_4@CTCInterface4@@QAE_NPAH@Z
+0042c521	- enum ETCInterfaceType { };                                   // CTCBase interface type (values unused here)
+0042c521	+ #ifdef _MSC_VER
+0042c521	+ #pragma optimize("", on)   // mode at the end of the file = mode of the template copies: speed
+0042c521	+ #endif
+0042c56c	+ // Leaf: ?CTCBase_FindInterfaceType_0x19@CTC19@@QAE_NPAH@Z
+0042c56c	- enum ETCInterfaceType { };                                   // CTCBase interface type (values unused here)
+0042c56c	+ #ifdef _MSC_VER
+0042c56c	+ #pragma optimize("", on)   // mode at the end of the file = mode of the template copies: speed
+0042c56c	+ #endif
+0042c5b7	+ // Leaf: ?CTCBase_FindInterfaceType_0x16@CTC16@@QAE_NPAH@Z
+0042c5b7	- enum ETCInterfaceType { };                                   // CTCBase interface type (values unused here)
+0042c5b7	+ #ifdef _MSC_VER
+0042c5b7	+ #pragma optimize("", on)   // mode at the end of the file = mode of the template copies: speed
+0042c5b7	+ #endif
+0042c602	+ // Leaf: ?CTCBase_FindInterfaceType_0x29@CTC29@@QAE_NPAH@Z
+0042c602	- enum ETCInterfaceType { };                                   // CTCBase interface type (values unused here)
+0042c602	+ #ifdef _MSC_VER
+0042c602	+ #pragma optimize("", on)   // mode at the end of the file = mode of the template copies: speed
+0042c602	+ #endif
+0042c64d	+ // Leaf: ?CTCBase_FindInterfaceType_0xe8@CTCInterfaceE8@@QAE_NPAH@Z
+0042c64d	- enum ETCInterfaceType { };                                   // CTCBase interface type (values unused here)
+0042c64d	+ #ifdef _MSC_VER
+0042c64d	+ #pragma optimize("", on)   // mode at the end of the file = mode of the template copies: speed
+0042c64d	+ #endif
+0042c699	+ // Leaf: ?CTCBase_FindInterfaceType_0x1b@CTC1b@@QAE_NPAH@Z
+0042c699	- enum ETCInterfaceType { };                                   // CTCBase interface type (values unused here)
+0042c699	+ #ifdef _MSC_VER
+0042c699	+ #pragma optimize("", on)   // mode at the end of the file = mode of the template copies: speed
+0042c699	+ #endif
+0042c6e4	+ // Leaf: ?CTCBase_FindInterfaceType_0x6f@CTC6f@@QAE_NPAH@Z
+0042c6e4	- enum ETCInterfaceType { };                                   // CTCBase interface type (values unused here)
+0042c6e4	+ #ifdef _MSC_VER
+0042c6e4	+ #pragma optimize("", on)   // mode at the end of the file = mode of the template copies: speed
+0042c6e4	+ #endif
+0042c72f	+ // Leaf: ?CTCBase_FindInterfaceType_0x13@CTC13@@QAE_NPAH@Z
+0042c72f	- enum ETCInterfaceType { };                                   // CTCBase interface type (values unused here)
+0042c72f	+ #ifdef _MSC_VER
+0042c72f	+ #pragma optimize("", on)   // mode at the end of the file = mode of the template copies: speed
+0042c72f	+ #endif
+0042c77a	+ // Leaf: ?CTCBase_FindInterfaceType_0x14@CTC14@@QAE_NPAH@Z
+0042c77a	- enum ETCInterfaceType { };                                   // CTCBase interface type (values unused here)
+0042c77a	+ #ifdef _MSC_VER
+0042c77a	+ #pragma optimize("", on)   // mode at the end of the file = mode of the template copies: speed
+0042c77a	+ #endif
+0042c7c5	+ // Leaf: ?CTCBase_FindInterfaceType_0x12@CTC12@@QAE_NPAH@Z
+0042c7c5	- enum ETCInterfaceType { };                                   // CTCBase interface type (values unused here)
+0042c7c5	+ #ifdef _MSC_VER
+0042c7c5	+ #pragma optimize("", on)   // mode at the end of the file = mode of the template copies: speed
+0042c7c5	+ #endif
+0042c810	+ // Leaf: ?CTCBase_FindInterfaceType_0xf6@CTCf6@@QAE_NPAH@Z
+0042c810	- enum ETCInterfaceType { };                                   // CTCBase interface type (values unused here)
+0042c810	+ #ifdef _MSC_VER
+0042c810	+ #pragma optimize("", on)   // mode at the end of the file = mode of the template copies: speed
+0042c810	+ #endif
+0042c85c	+ // Leaf: ?CTCBase_FindInterfaceType_0x10d@CTC10d@@QAE_NPAH@Z
+0042c85c	- enum ETCInterfaceType { };                                   // CTCBase interface type (values unused here)
+0042c85c	+ #ifdef _MSC_VER
+0042c85c	+ #pragma optimize("", on)   // mode at the end of the file = mode of the template copies: speed
+0042c85c	+ #endif
+0042c8a8	+ // Leaf: ?CTCBase_FindInterfaceType_0xd0@CTCd0@@QAE_NPAH@Z
+0042c8a8	- enum ETCInterfaceType { };                                   // CTCBase interface type (values unused here)
+0042c8a8	+ #ifdef _MSC_VER
+0042c8a8	+ #pragma optimize("", on)   // mode at the end of the file = mode of the template copies: speed
+0042c8a8	+ #endif
+0042c8f4	+ // Leaf: ?CTCBase_FindInterfaceType_0xfc@CTCfc@@QAE_NPAH@Z
+0042c8f4	- enum ETCInterfaceType { };                                   // CTCBase interface type (values unused here)
+0042c8f4	+ #ifdef _MSC_VER
+0042c8f4	+ #pragma optimize("", on)   // mode at the end of the file = mode of the template copies: speed
+0042c8f4	+ #endif
+00457936	- #pragma optimize("s",on)
+00457936	- //   are smaller than the Ego_r Dinkumware ones). No engine header models CSpecialAbilitiesDrainLifeDef, so it is declared here.
+00457936	+ //   are smaller than the Ego_r Dinkumware ones). The class is engine/CSpecialAbilitiesDrainLifeDef.h (FABLE_RETAIL_CDRAINLIFEDEF_PASS22).
+00457936	+ // Emission harness (not a retail function): the class declares no destructor (retail's stores no vtable); a qualified
+00457936	+ // call makes VC7.1 emit the implicit destructor's COMDAT, as the deleting destructor's call does in retail.
+00457936	+ #pragma optimize("s",on)
+00457936	- class CSpecialAbilitiesDrainLifeDef : public CParentDefClassBase {
+00457936	-     static CDefClassBase* FABLE_FASTCALL Alloc();
+00457936	-     CSpecialAbilitiesDrainLifeDef();                                   // 0x00457936
+00457936	-     std::vector<float> AmountOfHealthSucked;
+00457936	-     std::vector<long> NumEffects;
+00457936	-     std::vector<float> SpellRange;
+00457936	-     std::vector<CCharString> ShotName;
+00457936	-     float SpellDelaySecs;
+00457936	- // Emission harness (not a retail function): the class declares no destructor (retail's stores no vtable); a qualified
+00457936	- // call makes VC7.1 emit the implicit destructor's COMDAT, as the deleting destructor's call does in retail.
+00457936	- void DestroyCSpecialAbilitiesDrainLifeDef(CSpecialAbilitiesDrainLifeDef* def)
+00457936	+ // Fidelity: scaffolding, not retail: never called.
+00457936	+ namespace {
+00457936	+ void DestroyDirectly(CSpecialAbilitiesDrainLifeDef* def)
+00457936	+ #ifdef _MSC_VER
+00457936	+ #pragma optimize("", on)   // mode at the end of the file = mode of the template copies: speed
+00457936	+ #endif
+0045ca8f	+ // Flags: /d2inlS20
+0045ca8f	+ // Inline-budget: /d2inlS20 -- STLport's inline _Construct (placement new of the pair copy) inside this unit's copy of _M_create_node: retail expands it
+0045ca8f	+ //   there (0x0045C8A1), plain VC7.1 /Os keeps it a call. The same flag as the row of that function has; the row's own function has the same bytes without it.
+0045ca8f	- //   frame-pointer size TU (`optimize("y",off)` + `("s",on)`).
+0045ca8f	+ //   frame-pointer size TU (`optimize("s", on)` keeps the frame pointer here).
+0045ca8f	- #pragma optimize("y", off)
+0045e0fa	+ // Flags: /d2inlS20
+0045e0fa	+ // Inline-budget: /d2inlS20 -- STLport's inline _Construct (placement new of the pair copy) inside this unit's copy of _M_create_node: retail expands it
+0045e0fa	+ //   there (0x0045DE2F), plain VC7.1 /Os keeps it a call. The same flag as the row of that function has; the row's own function has the same bytes without it.
+0045e0fa	- //   frame-pointer size TU (`optimize("y",off)` + `("s",on)`).
+0045e0fa	+ //   frame-pointer size TU (`optimize("s", on)` keeps the frame pointer here).
+0045e0fa	- #pragma optimize("y", off)
+0045e4b4	+ // Flags: /d2inlS20
+0045e4b4	+ // Inline-budget: /d2inlS20 -- STLport's inline _Construct (placement new of the pair copy) inside this unit's copy of _M_create_node: retail expands it
+0045e4b4	+ //   there (0x0045E2B1), plain VC7.1 /Os keeps it a call. The same flag as the row of that function has; the row's own function has the same bytes without it.
+0045e4b4	- //   frame-pointer size TU (`optimize("y",off)` + `("s",on)`).
+0045e4b4	+ //   frame-pointer size TU (`optimize("s", on)` keeps the frame pointer here).
+0045e4b4	- #pragma optimize("y", off)
+0045ee0e	+ // Flags: /d2inlS20
+0045ee0e	+ // Inline-budget: /d2inlS20 -- STLport's inline _Construct (placement new of the pair copy) inside this unit's copy of _M_create_node: retail expands it
+0045ee0e	+ //   there (0x0045E797), plain VC7.1 /Os keeps it a call. The same flag as the row of that function has; the row's own function has the same bytes without it.
+0045ee0e	- //   frame-pointer size TU (`optimize("y",off)` + `("s",on)`).
+0045ee0e	+ //   frame-pointer size TU (`optimize("s", on)` keeps the frame pointer here).
+0045ee0e	- #pragma optimize("y", off)
+0045f4fd	+ // Flags: /d2inlS20
+0045f4fd	+ // Inline-budget: /d2inlS20 -- STLport's inline _Construct (placement new of the pair copy) inside this unit's copy of _M_create_node: retail expands it
+0045f4fd	+ //   there (0x0045F13D), plain VC7.1 /Os keeps it a call. The same flag as the row of that function has; the row's own function has the same bytes without it.
+0045f4fd	- //   frame-pointer size TU (`optimize("y",off)` + `("s",on)`).
+0045f4fd	+ //   frame-pointer size TU (`optimize("s", on)` keeps the frame pointer here).
+0045f4fd	- #pragma optimize("y", off)
+0046180c	+ // Flags: /d2inlS20
+0046180c	+ // Inline-budget: /d2inlS20 -- STLport's inline _Construct (placement new of the pair copy) inside this unit's copy of _M_create_node: retail expands it
+0046180c	+ //   there (0x0046149E), plain VC7.1 /Os keeps it a call. The same flag as the row of that function has; the row's own function has the same bytes without it.
+0046180c	- //   frame-pointer size TU (`optimize("y",off)` + `("s",on)`).
+0046180c	+ //   frame-pointer size TU (`optimize("s", on)` keeps the frame pointer here).
+0046180c	- #pragma optimize("y", off)
+00463eb4	+ // Flags: /d2inlS20
+00463eb4	+ // Inline-budget: /d2inlS20 -- STLport's inline _Construct (placement new of the pair copy) inside this unit's copy of _M_create_node: retail expands it
+00463eb4	+ //   there (0x004622EC), plain VC7.1 /Os keeps it a call. The same flag as the row of that function has; the row's own function has the same bytes without it.
+00463eb4	- //   frame-pointer size TU (`optimize("y",off)` + `("s",on)`).
+00463eb4	+ //   frame-pointer size TU (`optimize("s", on)` keeps the frame pointer here).
+00463eb4	- #pragma optimize("y", off)
+004647b9	+ // Flags: /d2inlS20
+004647b9	+ // Inline-budget: /d2inlS20 -- STLport's inline _Construct (placement new of the pair copy) inside this unit's copy of _M_create_node: retail expands it
+004647b9	+ //   there (0x004630E7), plain VC7.1 /Os keeps it a call. The same flag as the row of that function has; the row's own function has the same bytes without it.
+004647b9	- //   frame-pointer size TU (`optimize("y",off)` + `("s",on)`).
+004647b9	+ //   frame-pointer size TU (`optimize("s", on)` keeps the frame pointer here).
+004647b9	- #pragma optimize("y", off)
+004669bf	+ // Flags: /d2inlS20
+004669bf	+ // Inline-budget: /d2inlS20 -- STLport's inline _Construct (placement new of the pair copy) inside this unit's copy of _M_create_node: retail expands it
+004669bf	+ //   there (0x00462411), plain VC7.1 /Os keeps it a call. The same flag as the row of that function has; the row's own function has the same bytes without it.
+004669bf	- //   frame-pointer size TU (`optimize("y",off)` + `("s",on)`).
+004669bf	+ //   frame-pointer size TU (`optimize("s", on)` keeps the frame pointer here).
+004669bf	- #pragma optimize("y", off)
+0046fbc9	+ // Flags: /d2inlS20
+0046fbc9	+ // Inline-budget: /d2inlS20 -- STLport's inline _Construct (placement new of the pair copy) inside this unit's copy of _M_create_node: retail expands it
+0046fbc9	+ //   there (0x0045C4D2), plain VC7.1 /Os keeps it a call. The same flag as the row of that function has; the row's own function has the same bytes without it.
+0046fbc9	- //   frame-pointer size TU (`optimize("y",off)` + `("s",on)`).
+0046fbc9	+ //   frame-pointer size TU (`optimize("s", on)` keeps the frame pointer here).
+0046fbc9	- #pragma optimize("y", off)
+00472a05	+ // Flags: /d2inlS20
+00472a05	+ // Inline-budget: /d2inlS20 -- STLport's inline _Construct (placement new of the pair copy) inside this unit's copy of _M_create_node: retail expands it
+00472a05	+ //   there (0x00466255), plain VC7.1 /Os keeps it a call. The same flag as the row of that function has; the row's own function has the same bytes without it.
+00472a05	- //   frame-pointer size TU (`optimize("y",off)` + `("s",on)`).
+00472a05	+ //   frame-pointer size TU (`optimize("s", on)` keeps the frame pointer here).
+00472a05	- #pragma optimize("y", off)
+004e51f6	+ // Flags: /d2inlS20
+004e51f6	+ // Inline-budget: /d2inlS20 -- STLport's inline _Construct (placement new of the pair copy) inside this unit's copy of _M_create_node: retail expands it
+004e51f6	+ //   there (0x004E4FEF), plain VC7.1 /Os keeps it a call. The same flag as the row of that function has; the row's own function has the same bytes without it.
+004e51f6	- //   frame-pointer size TU (`optimize("y",off)` + `("s",on)`).
+004e51f6	+ //   frame-pointer size TU (`optimize("s", on)` keeps the frame pointer here).
+004e51f6	- #pragma optimize("y", off)
+004e5425	+ // Flags: /d2inlS20
+004e5425	+ // Inline-budget: /d2inlS20 -- STLport's inline _Construct (placement new of the pair copy) inside this unit's copy of _M_create_node: retail expands it
+004e5425	+ //   there (0x004E4ECA), plain VC7.1 /Os keeps it a call. The same flag as the row of that function has; the row's own function has the same bytes without it.
+004e5425	- //   frame-pointer size TU (`optimize("y",off)` + `("s",on)`).
+004e5425	+ //   frame-pointer size TU (`optimize("s", on)` keeps the frame pointer here).
+004e5425	- #pragma optimize("y", off)
+004e57ac	+ // Flags: /d2inlS20
+004e57ac	+ // Inline-budget: /d2inlS20 -- STLport's inline _Construct (placement new of the pair copy) inside this unit's copy of _M_create_node: retail expands it
+004e57ac	+ //   there (0x004E55CF), plain VC7.1 /Os keeps it a call. The same flag as the row of that function has; the row's own function has the same bytes without it.
+004e57ac	- //   frame-pointer size TU (`optimize("y",off)` + `("s",on)`).
+004e57ac	+ //   frame-pointer size TU (`optimize("s", on)` keeps the frame pointer here).
+004e57ac	- #pragma optimize("y", off)
+004e5ba7	+ // Flags: /d2inlS20
+004e5ba7	+ // Inline-budget: /d2inlS20 -- STLport's inline _Construct (placement new of the pair copy) inside this unit's copy of _M_create_node: retail expands it
+004e5ba7	+ //   there (0x004E597B), plain VC7.1 /Os keeps it a call. The same flag as the row of that function has; the row's own function has the same bytes without it.
+004e5ba7	- //   frame-pointer size TU (`optimize("y",off)` + `("s",on)`).
+004e5ba7	+ //   frame-pointer size TU (`optimize("s", on)` keeps the frame pointer here).
+004e5ba7	- #pragma optimize("y", off)
+004e5ba7	- template<class T> class CCompareDefString {   // Ego_r.pdb / FableWin.pdb ??R?$CCompareDefString@J@@QBE_NABVCDefString@@0@Z; no shared header
+004e5ba7	-     bool operator()(const CDefString& a, const CDefString& b) const { return a.TablePos < b.TablePos; }
+004e6466	+ // Flags: /d2inlS20
+004e6466	+ // Inline-budget: /d2inlS20 -- STLport's inline _Construct (placement new of the pair copy) inside this unit's copy of _M_create_node: retail expands it
+004e6466	+ //   there (0x004E6210), plain VC7.1 /Os keeps it a call. The same flag as the row of that function has; the row's own function has the same bytes without it.
+004e6466	- //   frame-pointer size TU (`optimize("y",off)` + `("s",on)`).
+004e6466	+ //   frame-pointer size TU (`optimize("s", on)` keeps the frame pointer here).
+004e6466	- #pragma optimize("y", off)
+004e699e	+ // Flags: /d2inlS20
+004e699e	+ // Inline-budget: /d2inlS20 -- STLport's inline _Construct (placement new of the pair copy) inside this unit's copy of _M_create_node: retail expands it
+004e699e	+ //   there (0x004E6623), plain VC7.1 /Os keeps it a call. The same flag as the row of that function has; the row's own function has the same bytes without it.
+004e699e	- //   frame-pointer size TU (`optimize("y",off)` + `("s",on)`).
+004e699e	+ //   frame-pointer size TU (`optimize("s", on)` keeps the frame pointer here).
+004e699e	- #pragma optimize("y", off)
+004e6c39	+ // Flags: /d2inlS20
+004e6c39	+ // Inline-budget: /d2inlS20 -- STLport's inline _Construct (placement new of the pair copy) inside this unit's copy of _M_create_node: retail expands it
+004e6c39	+ //   there (0x004E6748), plain VC7.1 /Os keeps it a call. The same flag as the row of that function has; the row's own function has the same bytes without it.
+004e6c39	- //   frame-pointer size TU (`optimize("y",off)` + `("s",on)`).
+004e6c39	+ //   frame-pointer size TU (`optimize("s", on)` keeps the frame pointer here).
+004e6c39	- #pragma optimize("y", off)
+004e7c3b	+ // Flags: /d2inlS20
+004e7c3b	+ // Inline-budget: /d2inlS20 -- STLport's inline _Construct (placement new of the pair copy) inside this unit's copy of _M_create_node: retail expands it
+004e7c3b	+ //   there (0x004E4429), plain VC7.1 /Os keeps it a call. The same flag as the row of that function has; the row's own function has the same bytes without it.
+004e7c3b	- //   frame-pointer size TU (`optimize("y",off)` + `("s",on)`).
+004e7c3b	+ //   frame-pointer size TU (`optimize("s", on)` keeps the frame pointer here).
+004e7c3b	- #pragma optimize("y", off)
+004e94c8	+ // Flags: /d2inlS20
+004e94c8	+ // Inline-budget: /d2inlS20 -- STLport's inline _Construct (placement new of the pair copy) inside this unit's copy of _M_create_node: retail expands it
+004e94c8	+ //   there (0x004E4D19), plain VC7.1 /Os keeps it a call. The same flag as the row of that function has; the row's own function has the same bytes without it.
+004e94c8	- //   frame-pointer size TU (`optimize("y",off)` + `("s",on)`).
+004e94c8	+ //   frame-pointer size TU (`optimize("s", on)` keeps the frame pointer here).
+004e94c8	- #pragma optimize("y", off)
+004ec79d	+ // Flags: /d2inlS20
+004ec79d	+ // Inline-budget: /d2inlS20 -- STLport's inline _Construct (placement new of the pair copy) inside this unit's copy of _M_create_node: retail expands it
+004ec79d	+ //   there (0x004EC31C), plain VC7.1 /Os keeps it a call. The same flag as the row of that function has; the row's own function has the same bytes without it.
+004ec79d	- //   frame-pointer size TU (`optimize("y",off)` + `("s",on)`).
+004ec79d	+ //   frame-pointer size TU (`optimize("s", on)` keeps the frame pointer here).
+004ec79d	- #pragma optimize("y", off)
+004eca59	+ // Flags: /d2inlS20
+004eca59	+ // Inline-budget: /d2inlS20 -- STLport's inline _Construct (placement new of the pair copy) inside this unit's copy of _M_create_node: retail expands it
+004eca59	+ //   there (0x004EC441), plain VC7.1 /Os keeps it a call. The same flag as the row of that function has; the row's own function has the same bytes without it.
+004eca59	- //   frame-pointer size TU (`optimize("y",off)` + `("s",on)`).
+004eca59	+ //   frame-pointer size TU (`optimize("s", on)` keeps the frame pointer here).
+004eca59	- #pragma optimize("y", off)
+004ecee6	+ // Flags: /d2inlS20
+004ecee6	+ // Inline-budget: /d2inlS20 -- STLport's inline _Construct (placement new of the pair copy) inside this unit's copy of _M_create_node: retail expands it
+004ecee6	+ //   there (0x004E9AB1), plain VC7.1 /Os keeps it a call. The same flag as the row of that function has; the row's own function has the same bytes without it.
+004ecee6	- //   frame-pointer size TU (`optimize("y",off)` + `("s",on)`).
+004ecee6	+ //   frame-pointer size TU (`optimize("s", on)` keeps the frame pointer here).
+004ecee6	- #pragma optimize("y", off)
+0057b783	- // Leaf: Vomit
+0057b783	- // NF84 (round 7, q11050 binder): the local CThingCreatureBase model's IsFreeToPerformAction respelt in place to the Ego_r.pdb /
+0057b783	- //   FableWin.pdb form ?IsFreeToPerformAction@CThingCreatureBase@@QBE_NABVCCreatureActionBase@@@Z (const, by const reference; the
+0057b783	- //   landed self row 0x00662210 defines it), as NF83 did in 0x00662210 itself; the call passes the action by reference.
+0057b783	- // Plan phase 4 (2026-11-05), C3DVector wave (rows with a second value class, from their landed source): the local C3DVector stand-in replaced by the shared engine/C3DVector.h (PDB C3DVector TPI 0x2783: public X/Y/Z at 0/4/8, size 12).
+0057b783	- // Plan phase 3 (2026-11-04), CVectorMap wave: the local CVectorMap / CKeyPairCompareLess / CArray / STLport stand-ins replaced by the shared engine/CVectorMap.h (Ego_r: CVectorMap<K,V,CompareType> derives CArray<pair<K,V> >, Compare +0x0C, Dirty +0x0D); map ends read through the inherited end(). Also: the empty local std::bitset stand-in is the STLport bitset<274> (36 bytes) of stlport/fable_containers.h, test() declared only under FABLE_RETAIL_STLP_BITSET_TEST_DECL (retail calls 0x00410DE0); bitset pad _pad_0x21[0x23] removed.
+0057b783	- // Naming wave 18: the interface-presence stand-in CPresenceBits is std::bitset<274> (STLport 4.6); its test is ?test@?$bitset@$0BBC@@std@@QBE_NI@Z (name-only).
+0057b783	- // Naming wave 18: the global stand-in g_framesPerSecond (0x01375550) is the protected static long CMainGameComponent::ConstantFPS, read through the
+0057b783	- //   inline static accessor GetConstantFPS() as retail code outside the class does (name-only: the bytes are unchanged).
+0057b783	+ // Leaf: ?Vomit@CTCHeroStats@@QAEXXZ
+0057b783	+ // The components a thing has are a std::bitset<274> (STLport 4.6); its test is ?test@?$bitset@$0BBC@@std@@QBE_NI@Z, declared only (FABLE_RETAIL_STLP_BITSET_TEST_DECL): Fable.exe calls 0x00410DE0.
+0057b783	+ // The frames per second (0x01375550) are the protected static long CMainGameComponent::ConstantFPS, read through the
+0057b783	+ //   inline static accessor GetConstantFPS() as retail code outside the class does.
+0057b783	- // comes from the unchecked out-parameter GetInterface written as the one-ternary entry pick (component straight into
+0057b783	- // ecx; the miss path reads the never-written out word); interface 0x51 is the opinion deed log (if-form pick).
+0057b783	+ // comes from the unchecked out-parameter GetTC of engine/CThing.h, whose entry pick is one ternary (component straight into
+0057b783	+ // ecx; the miss path reads the never-written out word); interface 0x51 is the opinion deed log.
+0057b783	+ // Classes: all from the shared headers but CTCHeroStats itself, which engine/CTCHeroStats.h has without a declaration of Vomit. The network switch of
+0057b783	+ //   the scoreboard brings the enumerators of EOnlineScoreboardActivity (OSA_PUKINGS = 15); the switches from CWIDESTRING to SCOREBOARD are what it needs.
+0057b783	- typedef CVectorMap<ETCInterfaceType, CTCBase*, CKeyPairCompareLess<ETCInterfaceType, CTCBase*> > CInterfaceMap;
+0057b783	- class CCreatureActionBase { public:
+0057b783	-     unsigned char _body[0xA4];
+0057b783	- class CCreatureAction_PlayIntoLoopOutOfAnimation : public CCreatureActionBase { public:
+0057b783	-     unsigned char _anim[0x14];
+0057b783	-     CCharString   LoopAnimName;                      // +0xBC
+0057b783	-     CCharString   OutOfAnimName;                     // +0xC0
+0057b783	-     CCreatureAction_PlayIntoLoopOutOfAnimation(CThingCreatureBase& creature, const CCharString& into,
+0057b783	-         const CCharString& loop, const CCharString& outOf, float loopTime, bool b, long c, long d);   // 0x008427E0
+0057b783	- class CThingCreatureBase : public CThing { public:
+0057b783	-     bool IsFreeToPerformAction(const CCreatureActionBase& action) const;   // 0x00662210
+0057b783	-     bool SetCurrentAction(const CCreatureActionBase& action);        // 0x006644F0
+0057b783	- class CThingPlayerCreature : public CThingCreatureBase { public:};
+0057b783	- class CPlayer { public:
+0057b783	-     CThingPlayerCreature* GetPControlledCreature() const;   // 0x00487DC0
+0057b783	- // CPlayerManager: the shared model engine/CPlayerManager.h (Ego_r.pdb CPlayerManager; the five accessors declared
+0057b783	- //   there with their retail addresses: GetPlayer 0x004498C0 / 0x00449910, GetMainPlayer 0x00449970 / 0x00449960,
+0057b783	- //   GetMainPlayerNumber 0x00449700).
+0057b783	- class CTCHeroOnlineScoreboard { public:
+0057b783	-     enum EOnlineScoreboardActivity { };   /* NF35: nested enum, Ego_r + FableWin ?UpdateScoreForActivity@CTCHeroOnlineScoreboard@@QAEXW4EOnlineScoreboardActivity@1@M_N@Z */
+0057b783	-     void UpdateScoreForActivity(EOnlineScoreboardActivity activity, float score, bool onlyIfBetter);  // 0x0055F3B0
+0057b783	- enum EOpinionPostDeedType { };                   // Ego_r.pdb enum (values used here by number)
+0057b783	- class CTCHeroOpinionDeedLog { public:
+0057b783	-     long PostDeed(EOpinionDeedType type, const C3DVector& position, const CThing* thing, CThingAICreature* creature,
+0057b783	-                   EOpinionPostDeedType postType, bool b1, bool b2, const CFaction* faction, bool b3, long l1);   // 0x006C6990 Ego_r.pdb / FableWin.pdb (engine/CTCHeroOpinionDeedLog.h)
+0057b783	- class CHeroStatsDef { public:
+0057b783	-     unsigned char _pad_0x00[0x8C];
+0057b783	-     long          MinVomitSeconds;                   // +0x8C
+0057b783	-     long          MaxVomitSeconds;                   // +0x90
+0057b783	-     unsigned char _pad_0x94[0x8];
+0057b783	-     float         DrunkennessPerVomitSecond;         // +0x9C
+0057b783	- class CGameDefinitionManager { public:
+0057b783	-     unsigned char  _pad_0x00[0xDC];
+0057b783	-     CHeroStatsDef* PHeroStatsDef;                    // +0xDC CDefPointer<const CHeroStatsDef>::Object
+0057b783	- unsigned long __fastcall GFRandom(unsigned long range, unsigned long* seed);   // 0x004CDAE0
+0057b783	- class CWorld { public: static long __fastcall GetFrame(); };                 // 0x0049D870
+0057b783	- class CMainGameComponent {
+0057b783	-     static long ConstantFPS;                             // 0x01375550 ?ConstantFPS@CMainGameComponent@@1JA (protected static)
+0057b783	-     static long __fastcall GetConstantFPS() { return ConstantFPS; }   // Ego_r / FableWin ?GetConstantFPS@CMainGameComponent@@SIJXZ (inline)
+0057b783	- class CTCBase
+0057b783	-     const CGameDefinitionManager& GetDefinitionManager() const;   // 0x006869D0
+0057b783	-     unsigned long* GetPWorldSeed() const;   // 0x00686DA0
+0057b783	-     const CPlayerManager& PeekPlayerManager() const;   // 0x00686D50
+0057b783	- class CTCHeroStats : public CTCBase { public:
+0057b783	-     void*         __vftable;                         // +0x000
+0057b783	-     CThing*       ParentThing;                       // +0x004 CTCBase
+0057b783	-     unsigned char _pad_0x008[0xE4];
+0057b783	+ class CTCHeroStats : public CTCBase { public:      // CTCBase: 0xC bytes, ParentThing +0x004
+0057b783	+     unsigned char _pad_0x00c[0xE0];
+0057b783	-     float seconds = (Drunkenness - 3.0f) / GetHeroStatsDef()->DrunkennessPerVomitSecond;
+0057b783	-     if (GetHeroStatsDef()->MaxVomitSeconds < seconds)
+0057b783	-         seconds = (float)GetHeroStatsDef()->MaxVomitSeconds;
+0057b783	-     float loopTime = (float)(GetHeroStatsDef()->MinVomitSeconds +
+0057b783	-                              GFRandom((long)(seconds + 1.0f - GetHeroStatsDef()->MinVomitSeconds), GetPWorldSeed()));
+0057b783	+     float seconds = (Drunkenness - 3.0f) / GetHeroStatsDef()->PintsOfSobrietyPerSecondOfPuke;
+0057b783	+     if (GetHeroStatsDef()->MaxVomitTime < seconds)
+0057b783	+         seconds = (float)GetHeroStatsDef()->MaxVomitTime;
+0057b783	+     float loopTime = (float)(GetHeroStatsDef()->MinVomitTime +
+0057b783	+                              GFRandom((long)(seconds + 1.0f - GetHeroStatsDef()->MinVomitTime), GetPWorldSeed()));
+0057b783	-     scoreboard->UpdateScoreForActivity((CTCHeroOnlineScoreboard::EOnlineScoreboardActivity)15, (float)NumberOfVomits, false);
+0057b783	+     scoreboard->UpdateScoreForActivity(CTCHeroOnlineScoreboard::OSA_PUKINGS, (float)NumberOfVomits, false);
+0057b783	-                 DeedHandle = log->PostDeed(OPINION_DEED_TYPE_EXPRESSION_FART, hero->GetPos(), 0, 0, (EOpinionPostDeedType)7, false, true, 0, false, 0);
+0057b783	+                 DeedHandle = log->PostDeed(OPINION_DEED_TYPE_EXPRESSION_FART, hero->GetPos(), 0, 0, OPINION_POST_DEED_TYPE_ALL, false, true, 0, false, 0);
+0057b783	+ #ifdef _MSC_VER
+0057b783	+ #pragma optimize("", on)   // mode at the end of the file = mode of the template copies: speed
+0057b783	+ #endif
+0059310d	- // Pragma: optimize("s", on) + optimize("y", off) -- a frame-pointer size TU (`push ebp ; mov ebp,esp`).
+0059310d	- #pragma optimize("y", off)
+0059310d	+ // Pragma: optimize("s", on) -- a frame-pointer size TU (`push ebp ; mov ebp,esp`).
+0059310d	- #include <new>
+0059310d	- class CTCInventory {
+0059310d	-     class CContextSensitiveItem {                       // 12 bytes (PDB: ThingDefIndex, ButtonIndex, Priority)
+0059310d	-         long ThingDefIndex, ButtonIndex, Priority;
+0059310d	- typedef CTCInventory::CContextSensitiveItem TElem;
+00593139	- // Pragma: optimize("s", on) + optimize("y", off) -- a frame-pointer size TU (`push ebp ; mov ebp,esp`).
+00593139	+ // Pragma: optimize("s", on) -- a frame-pointer size TU (`push ebp ; mov ebp,esp`).
+00593139	- #pragma optimize("y", off)
+00593139	- #include <stddef.h>
+00593139	+ template std::pair<long, long>* std::vector<std::pair<long, long> >::erase(std::pair<long, long>*);
+00593139	- struct __false_type { __false_type() { } };
+00593139	- struct random_access_iterator_tag { random_access_iterator_tag() { } };
+00593139	- template <class _Tp> class allocator { public: allocator() { } };
+00593139	- template <class _T1, class _T2> struct pair {
+00593139	-     _T1 first;
+00593139	-     _T2 second;
+00593139	- template <class _Value, class _Tp, class _MaybeReboundAlloc>
+00593139	- class _STLP_alloc_proxy : public _MaybeReboundAlloc {
+00593139	-     _Value _M_data;
+00593139	- template <class _Tp, class _Alloc>
+00593139	- class _Vector_base {
+00593139	-     _Tp* _M_start;                                              // +0x00
+00593139	-     _Tp* _M_finish;                                             // +0x04
+00593139	-     _STLP_alloc_proxy<_Tp*, _Tp, _Alloc> _M_end_of_storage;     // +0x08
+00593139	- template <class _RandomAccessIter, class _OutputIter, class _Distance>                  // 0x0059269B (same-TU body)
+00593139	- __declspec(noinline) _OutputIter __fastcall __copy(_RandomAccessIter __first, _RandomAccessIter __last,
+00593139	-                                                    _OutputIter __result, const random_access_iterator_tag&, _Distance*)
+00593139	-     for (_Distance __n = __last - __first; __n > 0; --__n) {
+00593139	-         *__result = *__first;
+00593139	-         ++__first;
+00593139	-         ++__result;
+00593139	-     return __result;
+00593139	- template <class _Tp>
+00593139	- inline _Tp* __copy_ptrs(_Tp* __first, _Tp* __last, _Tp* __result, const __false_type&)
+00593139	-     return __copy(__first, __last, __result, random_access_iterator_tag(), (ptrdiff_t*)0);
+00593139	- template <class _Tp> inline void _Destroy(_Tp* __pointer) { __pointer->~_Tp(); }
+00593139	- template <class _Tp, class _Alloc = allocator<_Tp> >
+00593139	- class vector : protected _Vector_base<_Tp, _Alloc> {
+00593139	-     typedef _Tp* iterator;
+00593139	-     typedef __false_type _TrivialAss;
+00593139	-     iterator end() { return this->_M_finish; }
+00593139	-     iterator erase(iterator __position)
+00593139	-         if (__position + 1 != end())
+00593139	-             __copy_ptrs(__position + 1, this->_M_finish, __position, _TrivialAss());
+00593139	-         --this->_M_finish;
+00593139	-         _Destroy(this->_M_finish);
+00593139	-         return __position;
+00593139	- typedef std::pair<long, long> TElem;
+00593139	- template std::vector<TElem>::iterator std::vector<TElem>::erase(std::vector<TElem>::iterator);
+00593bd6	- // Model: STLport 4.6 stl/_tree.h + stl/_tree.c text in namespace std (/Os TU, frame pointers); explicit instantiation emits the member as
+00593bd6	- //   its own COMDAT, as retail kept every used inline member (no /OPT:REF). Replaces the invented stand-in (was CRetailTree_longkey_buy0059388f::Insert).
+00593bd6	+ // Model: the STLport 4.6 _tree.c body of stlport/fable_map.h (FABLE_RETAIL_STLP_MAP_ORIGINAL_INSERT_BODY, as the landed 0x0042CB08) in a
+00593bd6	+ //   size TU with frame pointers; explicit instantiation emits the member as its own COMDAT, as retail kept every used inline member (no /OPT:REF). Replaces the invented stand-in (was CRetailTree_longkey_buy0059388f::Insert).
+00593bd6	- #pragma optimize("y", off)
+00593bd6	+ // Flags: /d2inlS20
+00593bd6	+ // Inline-budget: /d2inlS20 -- STLport's inline _Construct (placement new of the pair copy) inside this unit's copy of _M_create_node: retail expands it
+00593bd6	+ //   there (0x0059388F), plain VC7.1 /Os keeps it a call. The same flag as the rows of the other tree inserts have; the row's own function has the same bytes without it.
+00593bd6	- extern "C" void* __cdecl malloc(unsigned int __size);   // 0x00BFEA0E
+00593bd6	- extern "C" void __cdecl free(void* __p);                 // 0x00BFEA14
+00593bd6	- inline void* __cdecl operator new(unsigned int, void* __p) { return __p; }
+00593bd6	- inline void __cdecl operator delete(void*, void*) { }
+00593bd6	- template <class _Tp> class allocator {
+00593bd6	-     typedef _Tp value_type;
+00593bd6	-     allocator() { }
+00593bd6	-     allocator(const allocator<_Tp>&) { }
+00593bd6	-     _Tp* allocate(unsigned int __n, const void* = 0) { return __n != 0 ? (_Tp*)malloc(__n * sizeof(_Tp)) : 0; }
+00593bd6	-     void deallocate(_Tp* __p, unsigned int) { if (__p != 0) free(__p); }
+00593bd6	- template <class _Value, class _Tp, class _MaybeReboundAlloc>
+00593bd6	- class _STLP_alloc_proxy : public _MaybeReboundAlloc {
+00593bd6	-     _Value _M_data;
+00593bd6	-     _STLP_alloc_proxy(const _MaybeReboundAlloc& __a, _Value __p) : _MaybeReboundAlloc(__a), _M_data(__p) { }
+00593bd6	- template <class _T1, class _T2> struct pair {
+00593bd6	-     typedef _T1 first_type;
+00593bd6	-     typedef _T2 second_type;
+00593bd6	-     _T1 first;
+00593bd6	-     _T2 second;
+00593bd6	-     pair() : first(_T1()), second(_T2()) { }
+00593bd6	-     pair(const _T1& __a, const _T2& __b) : first(__a), second(__b) { }
+00593bd6	- template <class _Arg1, class _Arg2, class _Result> struct binary_function {
+00593bd6	-     typedef _Arg1 first_argument_type;
+00593bd6	-     typedef _Arg2 second_argument_type;
+00593bd6	-     typedef _Result result_type;
+00593bd6	- template <class _Tp> struct less : public binary_function<_Tp, _Tp, bool> {
+00593bd6	-     bool operator()(const _Tp& __x, const _Tp& __y) const { return __x < __y; }
+00593bd6	- template <class _Tp> struct _Identity {
+00593bd6	-     const _Tp& operator()(const _Tp& __x) const { return __x; }
+00593bd6	- template <class _Pair> struct _Select1st {
+00593bd6	-     const typename _Pair::first_type& operator()(const _Pair& __x) const { return __x.first; }
+00593bd6	- template <class _T1, class _T2> FABLE_FORCEINLINE void _Construct(_T1* __p, const _T2& __val) { new (__p) _T1(__val); }
+00593bd6	- template <class _Tp> inline void _Destroy(_Tp* __pointer) { __pointer->~_Tp(); }
+00593bd6	- template <class _ForwardIterator> inline void _Destroy(_ForwardIterator __first, _ForwardIterator __last) { for (; __first != __last; ++__first) _Destroy(&*__first); }
+00593bd6	- struct input_iterator_tag { };
+00593bd6	- struct forward_iterator_tag : public input_iterator_tag { };
+00593bd6	- struct bidirectional_iterator_tag : public forward_iterator_tag { };
+00593bd6	- struct _Rb_tree_node_base {
+00593bd6	-     typedef bool _Color_type;
+00593bd6	-     typedef _Rb_tree_node_base* _Base_ptr;
+00593bd6	-     _Color_type _M_color;
+00593bd6	-     _Base_ptr   _M_parent;
+00593bd6	-     _Base_ptr   _M_left;
+00593bd6	-     _Base_ptr   _M_right;
+00593bd6	-     static _Base_ptr __cdecl _S_minimum(_Base_ptr __x) { while (__x->_M_left != 0) __x = __x->_M_left; return __x; }
+00593bd6	-     static _Base_ptr __cdecl _S_maximum(_Base_ptr __x) { while (__x->_M_right != 0) __x = __x->_M_right; return __x; }
+00593bd6	- template <class _Value> struct _Rb_tree_node : public _Rb_tree_node_base {
+00593bd6	-     _Value _M_value_field;
+00593bd6	- template <class _Dummy> class _Rb_global {
+00593bd6	-     typedef _Rb_tree_node_base* _Base_ptr;
+00593bd6	-     static void __cdecl _Rebalance(_Rb_tree_node_base* __x, _Rb_tree_node_base*& __root);                 // 0x0042971D
+00593bd6	-     static _Rb_tree_node_base* __cdecl _Rebalance_for_erase(_Rb_tree_node_base* __z, _Rb_tree_node_base*& __root,
+00593bd6	-                                                             _Rb_tree_node_base*& __leftmost,
+00593bd6	-                                                             _Rb_tree_node_base*& __rightmost);              // 0x0042A34E
+00593bd6	-     static _Rb_tree_node_base* __cdecl _M_increment(_Rb_tree_node_base* __x);
+00593bd6	-     static _Rb_tree_node_base* __cdecl _M_decrement(_Rb_tree_node_base* __x);
+00593bd6	- typedef _Rb_global<bool> _Rb_global_inst;
+00593bd6	- template <class _Dummy>
+00593bd6	- _Rb_tree_node_base* __cdecl _Rb_global<_Dummy>::_M_increment(_Rb_tree_node_base* _M_node)
+00593bd6	-     if (_M_node->_M_right != 0) {
+00593bd6	-         _M_node = _M_node->_M_right;
+00593bd6	-         while (_M_node->_M_left != 0)
+00593bd6	-             _M_node = _M_node->_M_left;
+00593bd6	-     else {
+00593bd6	-         _Base_ptr __y = _M_node->_M_parent;
+00593bd6	-         while (_M_node == __y->_M_right) {
+00593bd6	-             _M_node = __y;
+00593bd6	-             __y = __y->_M_parent;
+00593bd6	-         if (_M_node->_M_right != __y)
+00593bd6	-             _M_node = __y;
+00593bd6	-     return _M_node;
+00593bd6	- template <class _Dummy>
+00593bd6	- _Rb_tree_node_base* __cdecl _Rb_global<_Dummy>::_M_decrement(_Rb_tree_node_base* _M_node)
+00593bd6	-     if (_M_node->_M_color == false && _M_node->_M_parent->_M_parent == _M_node)
+00593bd6	-         _M_node = _M_node->_M_right;
+00593bd6	-     else if (_M_node->_M_left != 0) {
+00593bd6	-         _Base_ptr __y = _M_node->_M_left;
+00593bd6	-         while (__y->_M_right != 0)
+00593bd6	-             __y = __y->_M_right;
+00593bd6	-         _M_node = __y;
+00593bd6	-     else {
+00593bd6	-         _Base_ptr __y = _M_node->_M_parent;
+00593bd6	-         while (_M_node == __y->_M_left) {
+00593bd6	-             _M_node = __y;
+00593bd6	-             __y = __y->_M_parent;
+00593bd6	-         _M_node = __y;
+00593bd6	-     return _M_node;
+00593bd6	- template <class _Iterator> struct iterator_traits {
+00593bd6	-     typedef typename _Iterator::iterator_category iterator_category;
+00593bd6	-     typedef typename _Iterator::value_type value_type;
+00593bd6	-     typedef typename _Iterator::difference_type difference_type;
+00593bd6	- template <class _InputIterator>
+00593bd6	- inline typename iterator_traits<_InputIterator>::difference_type __cdecl
+00593bd6	- __distance(const _InputIterator& __first, const _InputIterator& __last, const input_iterator_tag&)
+00593bd6	-     typename iterator_traits<_InputIterator>::difference_type __n = 0;
+00593bd6	-     _InputIterator __it(__first);
+00593bd6	-     while (__it != __last) {
+00593bd6	-         ++__it; ++__n;
+00593bd6	-     return __n;
+00593bd6	- template <class _InputIterator>
+00593bd6	- inline typename iterator_traits<_InputIterator>::difference_type __cdecl
+00593bd6	- distance(const _InputIterator& __first, const _InputIterator& __last)
+00593bd6	-     return __distance(__first, __last, typename iterator_traits<_InputIterator>::iterator_category());
+00593bd6	- struct _Rb_tree_base_iterator {
+00593bd6	-     typedef _Rb_tree_node_base* _Base_ptr;
+00593bd6	-     _Base_ptr _M_node;
+00593bd6	- inline bool operator==(const _Rb_tree_base_iterator& __x, const _Rb_tree_base_iterator& __y) { return __x._M_node == __y._M_node; }
+00593bd6	- inline bool operator!=(const _Rb_tree_base_iterator& __x, const _Rb_tree_base_iterator& __y) { return __x._M_node != __y._M_node; }
+00593bd6	- template <class _Tp> struct _Nonconst_traits {
+00593bd6	-     typedef _Tp value_type;
+00593bd6	-     typedef _Tp& reference;
+00593bd6	-     typedef _Tp* pointer;
+00593bd6	- template <class _Tp> struct _Const_traits {
+00593bd6	-     typedef _Tp value_type;
+00593bd6	-     typedef const _Tp& reference;
+00593bd6	-     typedef const _Tp* pointer;
+00593bd6	- template <class _Value, class _Traits> struct _Rb_tree_iterator : public _Rb_tree_base_iterator {
+00593bd6	-     typedef bidirectional_iterator_tag iterator_category;
+00593bd6	-     typedef int difference_type;
+00593bd6	-     typedef _Value value_type;
+00593bd6	-     typedef typename _Traits::reference reference;
+00593bd6	-     typedef typename _Traits::pointer pointer;
+00593bd6	-     typedef _Rb_tree_iterator<_Value, _Traits> _Self;
+00593bd6	-     typedef _Rb_tree_node<_Value>* _Link_type;
+00593bd6	-     _Rb_tree_iterator() { _M_node = 0; }
+00593bd6	-     _Rb_tree_iterator(_Link_type __x) { _M_node = __x; }
+00593bd6	-     _Rb_tree_iterator(const _Rb_tree_iterator<_Value, _Nonconst_traits<_Value> >& __it) { _M_node = __it._M_node; }
+00593bd6	-     reference operator*() const { return _Link_type(_M_node)->_M_value_field; }
+00593bd6	-     pointer operator->() const { return &(operator*()); }
+00593bd6	-     _Self& operator++() { _M_node = _Rb_global_inst::_M_increment(_M_node); return *this; }
+00593bd6	-     _Self operator++(int) { _Self __tmp = *this; _M_node = _Rb_global_inst::_M_increment(_M_node); return __tmp; }
+00593bd6	-     _Self& operator--() { _M_node = _Rb_global_inst::_M_decrement(_M_node); return *this; }
+00593bd6	-     _Self operator--(int) { _Self __tmp = *this; _M_node = _Rb_global_inst::_M_decrement(_M_node); return __tmp; }
+00593bd6	- template <class _Tp, class _Alloc> struct _Rb_tree_base {
+00593bd6	-     typedef _Rb_tree_node<_Tp> _Node;
+00593bd6	-     typedef _Alloc allocator_type;
+00593bd6	-     _Rb_tree_base(const allocator_type& __a) : _M_header(allocator<_Node>(), (_Node*)0) { _M_header._M_data = _M_header.allocate(1); }
+00593bd6	-     ~_Rb_tree_base() { _M_header.deallocate(_M_header._M_data, 1); }
+00593bd6	-     _STLP_alloc_proxy<_Node*, _Node, allocator<_Node> > _M_header;
+00593bd6	- template <class _Key, class _Value, class _KeyOfValue, class _Compare, class _Alloc>
+00593bd6	- class _Rb_tree : public _Rb_tree_base<_Value, _Alloc> {
+00593bd6	-     typedef _Rb_tree_base<_Value, _Alloc> _Base;
+00593bd6	-     typedef _Rb_tree_node_base* _Base_ptr;
+00593bd6	-     typedef _Rb_tree_node<_Value> _Node;
+00593bd6	-     typedef bool _Color_type;
+00593bd6	-     typedef _Key key_type;
+00593bd6	-     typedef _Value value_type;
+00593bd6	-     typedef value_type& reference;
+00593bd6	-     typedef const value_type& const_reference;
+00593bd6	-     typedef _Rb_tree_node<_Value>* _Link_type;
+00593bd6	-     typedef unsigned int size_type;
+00593bd6	-     typedef int difference_type;
+00593bd6	-     typedef typename _Base::allocator_type allocator_type;
+00593bd6	-     enum { _S_rb_tree_red = false, _S_rb_tree_black = true };
+00593bd6	-     _Link_type _M_create_node(const value_type& __x)
+00593bd6	-         _Link_type __tmp = this->_M_header.allocate(1);
+00593bd6	-         _Construct(&__tmp->_M_value_field, __x);
+00593bd6	-         return __tmp;
+00593bd6	-     FABLE_FORCEINLINE _Link_type _M_clone_node(_Link_type __x)
+00593bd6	-         _Link_type __tmp = _M_create_node(__x->_M_value_field);
+00593bd6	-         __tmp->_M_color = __x->_M_color;
+00593bd6	-         __tmp->_M_left = 0;
+00593bd6	-         __tmp->_M_right = 0;
+00593bd6	-         return __tmp;
+00593bd6	-     size_type _M_node_count;
+00593bd6	-     _Compare _M_key_compare;
+00593bd6	-     _Link_type& _M_root() const { return (_Link_type&)this->_M_header._M_data->_M_parent; }
+00593bd6	-     _Link_type& _M_leftmost() const { return (_Link_type&)this->_M_header._M_data->_M_left; }
+00593bd6	-     _Link_type& _M_rightmost() const { return (_Link_type&)this->_M_header._M_data->_M_right; }
+00593bd6	-     static _Link_type& __cdecl _S_left(_Link_type __x) { return (_Link_type&)(__x->_M_left); }
+00593bd6	-     static _Link_type& __cdecl _S_right(_Link_type __x) { return (_Link_type&)(__x->_M_right); }
+00593bd6	-     static _Link_type& __cdecl _S_parent(_Link_type __x) { return (_Link_type&)(__x->_M_parent); }
+00593bd6	-     static reference __cdecl _S_value(_Link_type __x) { return __x->_M_value_field; }
+00593bd6	-     static const _Key& __cdecl _S_key(_Link_type __x) { return _KeyOfValue()(_S_value(__x)); }
+00593bd6	-     static _Color_type& __cdecl _S_color(_Link_type __x) { return (_Color_type&)(__x->_M_color); }
+00593bd6	-     static _Link_type& __cdecl _S_left(_Base_ptr __x) { return (_Link_type&)(__x->_M_left); }
+00593bd6	-     static _Link_type& __cdecl _S_right(_Base_ptr __x) { return (_Link_type&)(__x->_M_right); }
+00593bd6	-     static _Link_type& __cdecl _S_parent(_Base_ptr __x) { return (_Link_type&)(__x->_M_parent); }
+00593bd6	-     static reference __cdecl _S_value(_Base_ptr __x) { return ((_Link_type)__x)->_M_value_field; }
+00593bd6	-     static const _Key& __cdecl _S_key(_Base_ptr __x) { return _KeyOfValue()(_S_value(_Link_type(__x))); }
+00593bd6	-     static _Color_type& __cdecl _S_color(_Base_ptr __x) { return (_Color_type&)(_Link_type(__x)->_M_color); }
+00593bd6	-     static _Link_type __cdecl _S_minimum(_Link_type __x) { return (_Link_type)_Rb_tree_node_base::_S_minimum(__x); }
+00593bd6	-     static _Link_type __cdecl _S_maximum(_Link_type __x) { return (_Link_type)_Rb_tree_node_base::_S_maximum(__x); }
+00593bd6	-     typedef _Rb_tree_iterator<value_type, _Nonconst_traits<value_type> > iterator;
+00593bd6	-     typedef _Rb_tree_iterator<value_type, _Const_traits<value_type> > const_iterator;
+00593bd6	-     iterator _M_insert(_Base_ptr __x, _Base_ptr __y, const value_type& __v, _Base_ptr __w = 0);
+00593bd6	-     _Link_type _M_copy(_Link_type __x, _Link_type __p);
+00593bd6	-     void _M_erase(_Link_type __x);
+00593bd6	-     _Rb_tree() : _Rb_tree_base<_Value, _Alloc>(allocator_type()), _M_node_count(0), _M_key_compare(_Compare()) { _M_empty_initialize(); }
+00593bd6	-     _Rb_tree(const _Compare& __comp) : _Rb_tree_base<_Value, _Alloc>(allocator_type()), _M_node_count(0), _M_key_compare(__comp) { _M_empty_initialize(); }
+00593bd6	-     _Rb_tree(const _Compare& __comp, const allocator_type& __a) : _Rb_tree_base<_Value, _Alloc>(__a), _M_node_count(0), _M_key_compare(__comp) { _M_empty_initialize(); }
+00593bd6	-     ~_Rb_tree() { clear(); }
+00593bd6	-     _Rb_tree<_Key, _Value, _KeyOfValue, _Compare, _Alloc>& operator=(const _Rb_tree<_Key, _Value, _KeyOfValue, _Compare, _Alloc>& __x);
+00593bd6	-     void _M_empty_initialize()
+00593bd6	-         _S_color(this->_M_header._M_data) = _S_rb_tree_red;
+00593bd6	-         _M_root() = 0;
+00593bd6	-         _M_leftmost() = this->_M_header._M_data;
+00593bd6	-         _M_rightmost() = this->_M_header._M_data;
+00593bd6	-     iterator begin() { return iterator(_M_leftmost()); }
+00593bd6	-     const_iterator begin() const { return const_iterator(_M_leftmost()); }
+00593bd6	-     iterator end() { return iterator(this->_M_header._M_data); }
+00593bd6	-     const_iterator end() const { return const_iterator(this->_M_header._M_data); }
+00593bd6	-     bool empty() const { return _M_node_count == 0; }
+00593bd6	-     size_type size() const { return _M_node_count; }
+00593bd6	-     pair<iterator, bool> insert_unique(const value_type& __x);
+00593bd6	-     iterator insert_equal(const value_type& __x);
+00593bd6	-     iterator insert_unique(iterator __position, const value_type& __x);
+00593bd6	-     iterator insert_equal(iterator __position, const value_type& __x);
+00593bd6	-     void erase(iterator __position)
+00593bd6	-         _Link_type __y = (_Link_type)_Rb_global_inst::_Rebalance_for_erase(__position._M_node,
+00593bd6	-                                                                            this->_M_header._M_data->_M_parent,
+00593bd6	-                                                                            this->_M_header._M_data->_M_left,
+00593bd6	-                                                                            this->_M_header._M_data->_M_right);
+00593bd6	-         _Destroy(&__y->_M_value_field);
+00593bd6	-         this->_M_header.deallocate(__y, 1);
+00593bd6	-         --_M_node_count;
+00593bd6	-     size_type erase(const key_type& __x);
+00593bd6	-     void erase(iterator __first, iterator __last)
+00593bd6	-         if (__first == begin() && __last == end())
+00593bd6	-             clear();
+00593bd6	-         else
+00593bd6	-             while (__first != __last) erase(__first++);
+00593bd6	-     void clear()
+00593bd6	-         if (_M_node_count != 0) {
+00593bd6	-             _M_erase(_M_root());
+00593bd6	-             _M_leftmost() = this->_M_header._M_data;
+00593bd6	-             _M_root() = 0;
+00593bd6	-             _M_rightmost() = this->_M_header._M_data;
+00593bd6	-             _M_node_count = 0;
+00593bd6	-     iterator find(const key_type& __x) { return iterator(_M_find(__x)); }
+00593bd6	-     const_iterator find(const key_type& __x) const { return const_iterator(_M_find(__x)); }
+00593bd6	-     _Rb_tree_node<_Value>* _M_find(const key_type& __k) const
+00593bd6	-         _Link_type __y = this->_M_header._M_data;
+00593bd6	-         _Link_type __x = _M_root();
+00593bd6	-         while (__x != 0)
+00593bd6	-             if (!_M_key_compare(_S_key(__x), __k))
+00593bd6	-                 __y = __x, __x = _S_left(__x);
+00593bd6	-             else
+00593bd6	-                 __x = _S_right(__x);
+00593bd6	-         if (__y == this->_M_header._M_data || _M_key_compare(__k, _S_key(__y)))
+00593bd6	-             __y = this->_M_header._M_data;
+00593bd6	-         return __y;
+00593bd6	-     _Link_type _M_lower_bound(const key_type& __k) const
+00593bd6	-         _Link_type __y = this->_M_header._M_data;
+00593bd6	-         _Link_type __x = _M_root();
+00593bd6	-         while (__x != 0)
+00593bd6	-             if (!_M_key_compare(_S_key(__x), __k))
+00593bd6	-                 __y = __x, __x = _S_left(__x);
+00593bd6	-             else
+00593bd6	-                 __x = _S_right(__x);
+00593bd6	-         return __y;
+00593bd6	-     _Link_type _M_upper_bound(const key_type& __k) const
+00593bd6	-         _Link_type __y = this->_M_header._M_data;
+00593bd6	-         _Link_type __x = _M_root();
+00593bd6	-         while (__x != 0)
+00593bd6	-             if (_M_key_compare(__k, _S_key(__x)))
+00593bd6	-                 __y = __x, __x = _S_left(__x);
+00593bd6	-             else
+00593bd6	-                 __x = _S_right(__x);
+00593bd6	-         return __y;
+00593bd6	-     size_type count(const key_type& __x) const;
+00593bd6	-     iterator lower_bound(const key_type& __x) { return iterator(_M_lower_bound(__x)); }
+00593bd6	-     const_iterator lower_bound(const key_type& __x) const { return const_iterator(_M_lower_bound(__x)); }
+00593bd6	-     iterator upper_bound(const key_type& __x) { return iterator(_M_upper_bound(__x)); }
+00593bd6	-     const_iterator upper_bound(const key_type& __x) const { return const_iterator(_M_upper_bound(__x)); }
+00593bd6	-     pair<iterator, iterator> equal_range(const key_type& __x) { return pair<iterator, iterator>(lower_bound(__x), upper_bound(__x)); }
+00593bd6	- template <class _Key, class _Value, class _KeyOfValue, class _Compare, class _Alloc>
+00593bd6	- typename _Rb_tree<_Key, _Value, _KeyOfValue, _Compare, _Alloc>::iterator
+00593bd6	- _Rb_tree<_Key, _Value, _KeyOfValue, _Compare, _Alloc>::_M_insert(_Rb_tree_node_base* __x_, _Rb_tree_node_base* __y_, const _Value& __v, _Rb_tree_node_base* __w_)
+00593bd6	-     _Link_type __w = (_Link_type)__w_;
+00593bd6	-     _Link_type __x = (_Link_type)__x_;
+00593bd6	-     _Link_type __y = (_Link_type)__y_;
+00593bd6	-     _Link_type __z;
+00593bd6	-     if (__y == this->_M_header._M_data ||
+00593bd6	-         (__w == 0 &&
+00593bd6	-          (__x != 0 ||
+00593bd6	-           _M_key_compare(_KeyOfValue()(__v), _S_key(__y))))) {
+00593bd6	-         __z = _M_create_node(__v);
+00593bd6	-         _S_left(__y) = __z;
+00593bd6	-         if (__y == this->_M_header._M_data) {
+00593bd6	-             _M_root() = __z;
+00593bd6	-             _M_rightmost() = __z;
+00593bd6	-         else if (__y == _M_leftmost())
+00593bd6	-             _M_leftmost() = __z;
+00593bd6	-     else {
+00593bd6	-         __z = _M_create_node(__v);
+00593bd6	-         _S_right(__y) = __z;
+00593bd6	-         if (__y == _M_rightmost())
+00593bd6	-             _M_rightmost() = __z;
+00593bd6	-     _S_parent(__z) = __y;
+00593bd6	-     _S_left(__z) = 0;
+00593bd6	-     _S_right(__z) = 0;
+00593bd6	-     _Rb_global_inst::_Rebalance(__z, this->_M_header._M_data->_M_parent);
+00593bd6	-     ++_M_node_count;
+00593bd6	-     return iterator(__z);
+00593bd6	- template _Rb_tree<long, std::pair<long const, NUISystem::CComponent*> , std::_Select1st<std::pair<long const, NUISystem::CComponent*> >, less<long >, allocator<std::pair<long const, NUISystem::CComponent*>  > >::iterator _Rb_tree<long, std::pair<long const, NUISystem::CComponent*> , std::_Select1st<std::pair<long const, NUISystem::CComponent*> >, less<long >, allocator<std::pair<long const, NUISystem::CComponent*>  > >::_M_insert(_Rb_tree_node_base*, _Rb_tree_node_base*, const std::pair<long const, NUISystem::CComponent*> &, _Rb_tree_node_base*);
+00593bd6	+ template _Rb_tree<long, pair<const long, NUISystem::CComponent*>, _Select1st<pair<const long, NUISystem::CComponent*> >, less<long>, allocator<pair<const long, NUISystem::CComponent*> > >::iterator _Rb_tree<long, pair<const long, NUISystem::CComponent*>, _Select1st<pair<const long, NUISystem::CComponent*> >, less<long>, allocator<pair<const long, NUISystem::CComponent*> > >::_M_insert(_Rb_tree_node_base*, _Rb_tree_node_base*, const pair<const long, NUISystem::CComponent*>&, _Rb_tree_node_base*);
+005940ec	- //   ++/-- going through the _Rb_global helpers; the signed key compares (jle / jl / setl). The helpers' STLport bodies sit in
+005940ec	- //   this TU as noinline stand-ins: VC7.1 then sees they write no memory and keeps v's key in a register across the steps.
+005940ec	- #pragma optimize("y", off)
+005940ec	+ //   ++/-- going through the _Rb_global helpers; the signed key compares (jle / jl / setl). The helpers' STLport bodies come
+005940ec	+ //   with stlport/fable_map.h, out of line: VC7.1 then sees they write no memory and keeps v's key in a register across the steps.
+005940ec	- extern "C" void* __cdecl malloc(unsigned int size);    // 0x00BFEA0E
+005940ec	- extern "C" void __cdecl free(void* block);              // 0x00BFEA14
+005940ec	- inline void* operator new(unsigned int, void* p) { return p; }
+005940ec	- template <class _Tp> class allocator {
+005940ec	-     allocator() { }
+005940ec	- template <class _Tp, class _Alloc> class _STLP_alloc_proxy : public _Alloc {
+005940ec	-     _Tp _M_data;
+005940ec	- template <class _T1, class _T2> struct pair {
+005940ec	-     typedef _T1 first_type;
+005940ec	-     typedef _T2 second_type;
+005940ec	-     _T1 first;
+005940ec	-     _T2 second;
+005940ec	-     pair(const _T1& __a, const _T2& __b) : first(__a), second(__b) { }
+005940ec	-     template <class _U1, class _U2> pair(const pair<_U1, _U2>& __p) : first(__p.first), second(__p.second) { }
+005940ec	-     pair(const pair<_T1, _T2>& __o) : first(__o.first), second(__o.second) { }
+005940ec	- template <class _T1, class _T2>
+005940ec	- inline bool __fastcall operator<(const pair<_T1, _T2>& __x, const pair<_T1, _T2>& __y)
+005940ec	-     return __x.first < __y.first || (!(__y.first < __x.first) && __x.second < __y.second);
+005940ec	+ template _Rb_tree<long, pair<const long, NUISystem::CComponent*>, _Select1st<pair<const long, NUISystem::CComponent*> >, less<long>, allocator<pair<const long, NUISystem::CComponent*> > >::iterator _Rb_tree<long, pair<const long, NUISystem::CComponent*>, _Select1st<pair<const long, NUISystem::CComponent*> >, less<long>, allocator<pair<const long, NUISystem::CComponent*> > >::insert_unique(_Rb_tree<long, pair<const long, NUISystem::CComponent*>, _Select1st<pair<const long, NUISystem::CComponent*> >, less<long>, allocator<pair<const long, NUISystem::CComponent*> > >::iterator, const pair<const long, NUISystem::CComponent*>&);
+005940ec	- template <class _Tp> struct less {
+005940ec	-     bool operator()(const _Tp& __x, const _Tp& __y) const { return __x < __y; }
+005940ec	- template <class _Tp> struct _Identity {
+005940ec	-     const _Tp& operator()(const _Tp& __x) const { return __x; }
+005940ec	- template <class _Pair> struct _Select1st {
+005940ec	-     const typename _Pair::first_type& operator()(const _Pair& __x) const { return __x.first; }
+005940ec	- struct _Rb_tree_node_base {
+005940ec	-     typedef bool _Color_type;
+005940ec	-     typedef _Rb_tree_node_base* _Base_ptr;
+005940ec	-     _Color_type _M_color;                               // +0x00
+005940ec	-     _Base_ptr   _M_parent;                              // +0x04
+005940ec	-     _Base_ptr   _M_left;                                // +0x08
+005940ec	-     _Base_ptr   _M_right;                               // +0x0C
+005940ec	- template <class _Value> struct _Rb_tree_node : public _Rb_tree_node_base {
+005940ec	-     _Value _M_value_field;                              // +0x10
+005940ec	- template <class _Dummy> class _Rb_global {
+005940ec	-     typedef _Rb_tree_node_base* _Base_ptr;
+005940ec	-     static void __cdecl _Rebalance(_Base_ptr __x, _Base_ptr& __root);                         // 0x0042971D
+005940ec	-     static _Base_ptr __cdecl _Rebalance_for_erase(_Base_ptr __z, _Base_ptr& __root,
+005940ec	-                                                   _Base_ptr& __leftmost, _Base_ptr& __rightmost);   // 0x0042A34E
+005940ec	-     static _Base_ptr __cdecl _M_increment(_Base_ptr __x);                                    // 0x004292C0
+005940ec	-     static _Base_ptr __cdecl _M_decrement(_Base_ptr __x);                                    // 0x004294E2
+005940ec	- typedef _Rb_global<bool> _Rb_global_inst;
+005940ec	- // STLport 4.6 _tree.c bodies, kept out of line (retail calls them): visible in the TU, VC7.1 sees they write no memory
+005940ec	- template <class _Dummy> __declspec(noinline) _Rb_tree_node_base* __cdecl
+005940ec	- _Rb_global<_Dummy>::_M_increment(_Rb_tree_node_base* _M_node)
+005940ec	-     if (_M_node->_M_right != 0) {
+005940ec	-         _M_node = _M_node->_M_right;
+005940ec	-         while (_M_node->_M_left != 0)
+005940ec	-             _M_node = _M_node->_M_left;
+005940ec	-     else {
+005940ec	-         _Base_ptr __y = _M_node->_M_parent;
+005940ec	-         while (_M_node == __y->_M_right) {
+005940ec	-             _M_node = __y;
+005940ec	-             __y = __y->_M_parent;
+005940ec	-         if (_M_node->_M_right != __y)
+005940ec	-             _M_node = __y;
+005940ec	-     return _M_node;
+005940ec	- template <class _Dummy> __declspec(noinline) _Rb_tree_node_base* __cdecl
+005940ec	- _Rb_global<_Dummy>::_M_decrement(_Rb_tree_node_base* _M_node)
+005940ec	-     if (_M_node->_M_color == false && _M_node->_M_parent->_M_parent == _M_node)
+005940ec	-         _M_node = _M_node->_M_right;
+005940ec	-     else if (_M_node->_M_left != 0) {
+005940ec	-         _Base_ptr __y = _M_node->_M_left;
+005940ec	-         while (__y->_M_right != 0)
+005940ec	-             __y = __y->_M_right;
+005940ec	-         _M_node = __y;
+005940ec	-     else {
+005940ec	-         _Base_ptr __y = _M_node->_M_parent;
+005940ec	-         while (_M_node == __y->_M_left) {
+005940ec	-             _M_node = __y;
+005940ec	-             __y = __y->_M_parent;
+005940ec	-         _M_node = __y;
+005940ec	-     return _M_node;
+005940ec	- struct _Rb_tree_base_iterator {
+005940ec	-     typedef _Rb_tree_node_base* _Base_ptr;
+005940ec	-     _Base_ptr _M_node;
+005940ec	-     void _M_increment() { _M_node = _Rb_global_inst::_M_increment(_M_node); }
+005940ec	-     void _M_decrement() { _M_node = _Rb_global_inst::_M_decrement(_M_node); }
+005940ec	- template <class _Tp> struct _Nonconst_traits { typedef _Tp value_type; typedef _Tp& reference; typedef _Tp* pointer; };
+005940ec	- template <class _Tp> struct _Const_traits { typedef _Tp value_type; typedef const _Tp& reference; typedef const _Tp* pointer; };
+005940ec	- template <class _Value, class _Traits> struct _Rb_tree_iterator : public _Rb_tree_base_iterator {
+005940ec	-     typedef _Rb_tree_iterator<_Value, _Traits> _Self;
+005940ec	-     typedef _Rb_tree_node<_Value>* _Link_type;
+005940ec	-     _Rb_tree_iterator() { }
+005940ec	-     _Rb_tree_iterator(_Link_type __x) { _M_node = __x; }
+005940ec	-     _Rb_tree_iterator(const _Self& __it) { _M_node = __it._M_node; }
+005940ec	-     typename _Traits::reference operator*() const { return _Link_type(_M_node)->_M_value_field; }
+005940ec	-     _Self& operator++() { _M_increment(); return *this; }
+005940ec	-     _Self& operator--() { _M_decrement(); return *this; }
+005940ec	-     bool operator==(const _Self& __y) const { return _M_node == __y._M_node; }
+005940ec	-     bool operator!=(const _Self& __y) const { return _M_node != __y._M_node; }
+005940ec	- template <class _Key, class _Value, class _KeyOfValue, class _Compare, class _Alloc>
+005940ec	- class _Rb_tree {
+005940ec	-     typedef _Rb_tree_node_base* _Base_ptr;
+005940ec	-     typedef _Rb_tree_node<_Value> _Node;
+005940ec	-     typedef _Node* _Link_type;
+005940ec	-     typedef _Key key_type;
+005940ec	-     typedef _Value value_type;
+005940ec	-     typedef _Rb_tree_iterator<value_type, _Nonconst_traits<value_type> > iterator;
+005940ec	-     typedef _Rb_tree_iterator<value_type, _Const_traits<value_type> > const_iterator;
+005940ec	-     _STLP_alloc_proxy<_Link_type, allocator<_Node> > _M_header;   // +0x00
+005940ec	-     unsigned int _M_node_count;                                    // +0x04
+005940ec	-     _Compare     _M_key_compare;                                   // +0x08
+005940ec	-     _Link_type _M_allocate_node() { return (_Link_type)malloc(sizeof(_Node)); }
+005940ec	-     void _M_deallocate_node(_Link_type __p) { if (__p != 0) free(__p); }
+005940ec	-     _Link_type _M_create_node(const value_type& __x)
+005940ec	-         _Link_type __tmp = _M_allocate_node();
+005940ec	-         new (&__tmp->_M_value_field) value_type(__x);
+005940ec	-         return __tmp;
+005940ec	-     _Link_type _M_clone_node(_Link_type __x)
+005940ec	-         _Link_type __tmp = _M_create_node(__x->_M_value_field);
+005940ec	-         __tmp->_M_color = __x->_M_color;
+005940ec	-         __tmp->_M_left = 0;
+005940ec	-         __tmp->_M_right = 0;
+005940ec	-         return __tmp;
+005940ec	-     _Link_type& _M_root() const { return (_Link_type&)_M_header._M_data->_M_parent; }
+005940ec	-     _Link_type& _M_leftmost() const { return (_Link_type&)_M_header._M_data->_M_left; }
+005940ec	-     _Link_type& _M_rightmost() const { return (_Link_type&)_M_header._M_data->_M_right; }
+005940ec	-     static _Link_type& _S_left(_Base_ptr __x) { return (_Link_type&)(__x->_M_left); }
+005940ec	-     static _Link_type& _S_right(_Base_ptr __x) { return (_Link_type&)(__x->_M_right); }
+005940ec	-     // map key access spelled directly: STLport's `_KeyOfValue()(_S_value(x))` temporary makes VC7.1 load the node key
+005940ec	-     // before v.first (2 bytes longer); the map's _Select1st reads the same `.first`.
+005940ec	-     static const _Key& _S_key(_Base_ptr __x) { return ((_Link_type)__x)->_M_value_field.first; }
+005940ec	-     iterator begin() { return iterator(_M_leftmost()); }
+005940ec	-     iterator end() { return iterator(_M_header._M_data); }
+005940ec	-     iterator _M_insert(_Base_ptr __x, _Base_ptr __y, const value_type& __v, _Base_ptr __w = 0);   // 0x00593BD6
+005940ec	-     _Link_type _M_copy(_Link_type __x, _Link_type __p);
+005940ec	-     pair<iterator, bool> insert_unique(const value_type& __x);       // 0x00593C5E
+005940ec	-     iterator insert_unique(iterator __position, const value_type& __x);
+005940ec	-     unsigned int size() const { return _M_node_count; }
+005940ec	-     _Base_ptr _M_lower_bound(const key_type& __k) const;
+005940ec	-     void erase(iterator __position)
+005940ec	-         _Link_type __y = (_Link_type)_Rb_global_inst::_Rebalance_for_erase(__position._M_node,
+005940ec	-             _M_header._M_data->_M_parent, _M_header._M_data->_M_left, _M_header._M_data->_M_right);
+005940ec	-         __y->_M_value_field.~value_type();
+005940ec	-         _M_deallocate_node(__y);
+005940ec	-         --_M_node_count;
+005940ec	- template <class _Key, class _Value, class _KeyOfValue, class _Compare, class _Alloc>
+005940ec	- typename _Rb_tree<_Key, _Value, _KeyOfValue, _Compare, _Alloc>::iterator
+005940ec	- _Rb_tree<_Key, _Value, _KeyOfValue, _Compare, _Alloc>::insert_unique(iterator __position, const value_type& __v)
+005940ec	-     if (__position._M_node == _M_header._M_data->_M_left) {   // begin()
+005940ec	-         if (size() <= 0)
+005940ec	-             return insert_unique(__v).first;
+005940ec	-         if (_M_key_compare(_KeyOfValue()(__v), _S_key(__position._M_node)))
+005940ec	-             return _M_insert(__position._M_node, __position._M_node, __v);
+005940ec	-         else {
+005940ec	-             bool __comp_pos_v = _M_key_compare(_S_key(__position._M_node), _KeyOfValue()(__v));
+005940ec	-             if (__comp_pos_v == false)
+005940ec	-                 return __position;
+005940ec	-             iterator __after = __position;
+005940ec	-             ++__after;
+005940ec	-             if (__after._M_node == _M_header._M_data)
+005940ec	-                 return _M_insert(0, __position._M_node, __v, __position._M_node);
+005940ec	-             if (_M_key_compare(_KeyOfValue()(__v), _S_key(__after._M_node))) {
+005940ec	-                 if (_S_right(__position._M_node) == 0)
+005940ec	-                     return _M_insert(0, __position._M_node, __v, __position._M_node);
+005940ec	-                 else
+005940ec	-                     return _M_insert(__after._M_node, __after._M_node, __v);
+005940ec	-             else
+005940ec	-                 return insert_unique(__v).first;
+005940ec	-     else if (__position._M_node == _M_header._M_data) {   // end()
+005940ec	-         if (_M_key_compare(_S_key(_M_rightmost()), _KeyOfValue()(__v)))
+005940ec	-             return _M_insert(0, _M_rightmost(), __v, __position._M_node);
+005940ec	-         else
+005940ec	-             return insert_unique(__v).first;
+005940ec	-     else {
+005940ec	-         iterator __before = __position;
+005940ec	-         --__before;
+005940ec	-         bool __comp_v_pos = _M_key_compare(_KeyOfValue()(__v), _S_key(__position._M_node));
+005940ec	-         if (__comp_v_pos && _M_key_compare(_S_key(__before._M_node), _KeyOfValue()(__v))) {
+005940ec	-             if (_S_right(__before._M_node) == 0)
+005940ec	-                 return _M_insert(0, __before._M_node, __v, __before._M_node);
+005940ec	-             else
+005940ec	-                 return _M_insert(__position._M_node, __position._M_node, __v);
+005940ec	-         else {
+005940ec	-             iterator __after = __position;
+005940ec	-             ++__after;
+005940ec	-             bool __comp_pos_v = !__comp_v_pos;
+005940ec	-             if (!__comp_v_pos)
+005940ec	-                 __comp_pos_v = _M_key_compare(_S_key(__position._M_node), _KeyOfValue()(__v));
+005940ec	-             if ((!__comp_v_pos) && __comp_pos_v &&
+005940ec	-                 (__after._M_node == _M_header._M_data || _M_key_compare(_KeyOfValue()(__v), _S_key(__after._M_node)))) {
+005940ec	-                 if (_S_right(__position._M_node) == 0)
+005940ec	-                     return _M_insert(0, __position._M_node, __v, __position._M_node);
+005940ec	-                 else
+005940ec	-                     return _M_insert(__after._M_node, __after._M_node, __v);
+005940ec	-             else {
+005940ec	-                 if (__comp_v_pos == __comp_pos_v)
+005940ec	-                     return __position;
+005940ec	-                 else
+005940ec	-                     return insert_unique(__v).first;
+005940ec	- typedef std::pair<const long, NUISystem::CComponent* > TValue;
+005940ec	- typedef std::_Rb_tree<long, TValue, std::_Select1st<TValue>, std::less<long >, std::allocator<TValue> > TTree;
+005940ec	- template TTree::iterator TTree::insert_unique(TTree::iterator, const TValue&);
+0059485b	- #pragma optimize("y", off)
+0059485b	+ // The out-of-line __copy COMDAT (0x005926CE) has its body in stlport/fable_containers.h (the tag never touched): VC7.1 then homes the
+0059485b	+ // empty tag temporary over first's argument slot as retail does (GOTCHAS 2026-10-20: COMDAT template instantiations deserve bodies).
+0059485b	- class CFadeInFadeOutBase {                                // Ego_r.pdb, 28 bytes
+0059485b	-     bool Active;
+0059485b	-     float FadeInTime;
+0059485b	-     float FadeOutTime;
+0059485b	-     bool Closing;
+0059485b	-     bool Opening;
+0059485b	-     float OpenTimer;
+0059485b	-     float CloseTimer;
+0059485b	-     unsigned long ToColour;                                 // CRGBColour
+0059485b	+ template CFadeInFadeOutBase* std::vector<CFadeInFadeOutBase>::erase(CFadeInFadeOutBase*, CFadeInFadeOutBase*);
+0059485b	- struct __false_type { __false_type() { } };
+0059485b	- struct random_access_iterator_tag { random_access_iterator_tag() { } };
+0059485b	- // The out-of-line __copy COMDAT (0x005926CE) with its body in the TU (`auto_inline(off)`, the tag never touched): VC7.1 then homes the
+0059485b	- // empty tag temporary over first's argument slot as retail does (GOTCHAS 2026-10-20: COMDAT template instantiations deserve bodies).
+0059485b	- #pragma auto_inline(off)
+0059485b	- template <class _RandomAccessIter, class _OutputIter, class _Distance>
+0059485b	- _OutputIter __fastcall __copy(_RandomAccessIter __first, _RandomAccessIter __last, _OutputIter __result,
+0059485b	-                               const random_access_iterator_tag&, _Distance*)
+0059485b	-     for (_Distance __n = __last - __first; __n > 0; --__n) {
+0059485b	-         *__result = *__first;
+0059485b	-         ++__first;
+0059485b	-         ++__result;
+0059485b	-     return __result;
+0059485b	- #pragma auto_inline(on)
+0059485b	- template <class _InputIter, class _OutputIter>
+0059485b	- inline _OutputIter __copy_ptrs(_InputIter __first, _InputIter __last, _OutputIter __result, const __false_type&)
+0059485b	-     return __copy(__first, __last, __result, random_access_iterator_tag(), (int*)0);
+0059485b	- template <class _Tp> inline void _Destroy(_Tp* __pointer) { __pointer->~_Tp(); }
+0059485b	- template <class _ForwardIterator> inline void _Destroy(_ForwardIterator __first, _ForwardIterator __last)
+0059485b	-     for (; __first != __last; ++__first)
+0059485b	-         _Destroy(&*__first);
+0059485b	- template <class _Tp> class allocator { public: allocator() { } };
+0059485b	- template <class _Tp, class _Alloc = allocator<_Tp> > class vector {
+0059485b	-     _Tp* _M_start;                                          // +0x00
+0059485b	-     _Tp* _M_finish;                                         // +0x04
+0059485b	-     _Tp* _M_end_of_storage;                                 // +0x08 (the _STLP_alloc_proxy's pointer)
+0059485b	-     _Tp* erase(_Tp* __first, _Tp* __last)
+0059485b	-         _Tp* __i = __copy_ptrs(__last, this->_M_finish, __first, __false_type());
+0059485b	-         _Destroy(__i, this->_M_finish);
+0059485b	-         this->_M_finish = __i;
+0059485b	-         return __first;
+0059485b	- template CFadeInFadeOutBase* std::vector<CFadeInFadeOutBase >::erase(CFadeInFadeOutBase* __first, CFadeInFadeOutBase* __last);
+005958f5	- // GetInstance()->PInputManager (+0x20) = input; GetInstance()->SetDefinitionManager(definitions) (0x0041CD89, stores +0x64);
+005958f5	+ // GetInstance()->SetInputManager(input) (inline, +0x20); GetInstance()->SetDefinitionManager(definitions) (0x0041CD89, stores +0x64);
+005958f5	- // Layout (supersedes any local-model note above): engine/CManager.h now has the retail STLport 4.6 offsets, so the data
+005958f5	- //   members come from the shared header; the class below keeps only the declarations this body needs.
+005958f5	- #define CManager CManagerDonor
+005958f5	+ // CManager is the shared engine/NUISystem_CManager.h, CWideString comes with it (fable_string.h). The two classes below stay local: engine/CFrontEndManager.h does not
+005958f5	+ //   declare Init, engine/CUserProfileManager.h does not declare DeleteTempSavesForProfile.
+005958f5	- #pragma optimize("y", off)
+005958f5	- class CWideString { public: void* PStringData; };
+005958f5	- // (FABLE_RETAIL_STLP_VECTOR_DTOR_OUTOFLINE). CWideString stays the row's pre-existing local model.
+005958f5	+ // (FABLE_RETAIL_STLP_VECTOR_DTOR_OUTOFLINE). CWideString: see above.
+005958f5	- template <class T> class CTBaseSingleton {
+005958f5	-     static T& __fastcall Get();                          // 0x0040D2A0 for CUserProfileManager
+005958f5	- class CManager : public CManagerDonor {
+005958f5	-     static CManager* __fastcall GetInstance();           // 0x0041E5F2
+005958f5	-     void SetMeshBank(CCountedPointer<CMeshDataBank> bank);          // 0x0041D198
+005958f5	-     void SetDefinitionManager(CDefinitionManager* definitions);    // 0x0041CD89
+005958f5	-     CManager::GetInstance()->PInputManager = input;
+005958f5	+     CManager::GetInstance()->SetInputManager(input);
+0059b1be	+ // Flags: /d2inlS20
+0059b1be	+ // Inline-budget: /d2inlS20 -- STLport's inline _Construct (placement new of the pair copy) inside this unit's copy of _M_create_node: retail expands it
+0059b1be	+ //   there (0x0059AFAB), plain VC7.1 /Os keeps it a call. The same flag as the row of that function has; the row's own function has the same bytes without it.
+0059b1be	- //   frame-pointer size TU (`optimize("y",off)` + `("s",on)`).
+0059b1be	+ //   frame-pointer size TU (`optimize("s", on)` keeps the frame pointer here).
+0059b1be	- #pragma optimize("y", off)
+0059b246	- #pragma optimize("y", off)
+0059b35c	- //   ++/-- going through the _Rb_global helpers; the signed key compares (jle / jl / setl). The helpers' STLport bodies sit in
+0059b35c	- //   this TU as noinline stand-ins: VC7.1 then sees they write no memory and keeps v's key in a register across the steps.
+0059b35c	- #pragma optimize("y", off)
+0059b35c	+ //   ++/-- going through the _Rb_global helpers; the signed key compares (jle / jl / setl). The helpers' STLport bodies come
+0059b35c	+ //   with stlport/fable_map.h, out of line: VC7.1 then sees they write no memory and keeps v's key in a register across the steps.
+0059b35c	- extern "C" void* __cdecl malloc(unsigned int size);    // 0x00BFEA0E
+0059b35c	- extern "C" void __cdecl free(void* block);              // 0x00BFEA14
+0059b35c	- inline void* operator new(unsigned int, void* p) { return p; }
+0059b35c	- enum FRONTEND_SCREEN { FRONTEND_SCREEN_FORCE_DWORD = 0x7fffffff };
+0059b35c	- template <class _Tp> class allocator {
+0059b35c	-     allocator() { }
+0059b35c	- template <class _Tp, class _Alloc> class _STLP_alloc_proxy : public _Alloc {
+0059b35c	-     _Tp _M_data;
+0059b35c	- template <class _T1, class _T2> struct pair {
+0059b35c	-     typedef _T1 first_type;
+0059b35c	-     typedef _T2 second_type;
+0059b35c	-     _T1 first;
+0059b35c	-     _T2 second;
+0059b35c	-     pair(const _T1& __a, const _T2& __b) : first(__a), second(__b) { }
+0059b35c	-     template <class _U1, class _U2> pair(const pair<_U1, _U2>& __p) : first(__p.first), second(__p.second) { }
+0059b35c	-     pair(const pair<_T1, _T2>& __o) : first(__o.first), second(__o.second) { }
+0059b35c	- template <class _T1, class _T2>
+0059b35c	- inline bool __fastcall operator<(const pair<_T1, _T2>& __x, const pair<_T1, _T2>& __y)
+0059b35c	-     return __x.first < __y.first || (!(__y.first < __x.first) && __x.second < __y.second);
+0059b35c	+ template _Rb_tree<FRONTEND_SCREEN, pair<const FRONTEND_SCREEN, NUISystem::CComponent*>, _Select1st<pair<const FRONTEND_SCREEN, NUISystem::CComponent*> >, less<FRONTEND_SCREEN>, allocator<pair<const FRONTEND_SCREEN, NUISystem::CComponent*> > >::iterator _Rb_tree<FRONTEND_SCREEN, pair<const FRONTEND_SCREEN, NUISystem::CComponent*>, _Select1st<pair<const FRONTEND_SCREEN, NUISystem::CComponent*> >, less<FRONTEND_SCREEN>, allocator<pair<const FRONTEND_SCREEN, NUISystem::CComponent*> > >::insert_unique(_Rb_tree<FRONTEND_SCREEN, pair<const FRONTEND_SCREEN, NUISystem::CComponent*>, _Select1st<pair<const FRONTEND_SCREEN, NUISystem::CComponent*> >, less<FRONTEND_SCREEN>, allocator<pair<const FRONTEND_SCREEN, NUISystem::CComponent*> > >::iterator, const pair<const FRONTEND_SCREEN, NUISystem::CComponent*>&);
+0059b35c	- template <class _Tp> struct less {
+0059b35c	-     bool operator()(const _Tp& __x, const _Tp& __y) const { return __x < __y; }
+0059b35c	- template <class _Tp> struct _Identity {
+0059b35c	-     const _Tp& operator()(const _Tp& __x) const { return __x; }
+0059b35c	- template <class _Pair> struct _Select1st {
+0059b35c	-     const typename _Pair::first_type& operator()(const _Pair& __x) const { return __x.first; }
+0059b35c	- struct _Rb_tree_node_base {
+0059b35c	-     typedef bool _Color_type;
+0059b35c	-     typedef _Rb_tree_node_base* _Base_ptr;
+0059b35c	-     _Color_type _M_color;                               // +0x00
+0059b35c	-     _Base_ptr   _M_parent;                              // +0x04
+0059b35c	-     _Base_ptr   _M_left;                                // +0x08
+0059b35c	-     _Base_ptr   _M_right;                               // +0x0C
+0059b35c	- template <class _Value> struct _Rb_tree_node : public _Rb_tree_node_base {
+0059b35c	-     _Value _M_value_field;                              // +0x10
+0059b35c	- template <class _Dummy> class _Rb_global {
+0059b35c	-     typedef _Rb_tree_node_base* _Base_ptr;
+0059b35c	-     static void __cdecl _Rebalance(_Base_ptr __x, _Base_ptr& __root);                         // 0x0042971D
+0059b35c	-     static _Base_ptr __cdecl _Rebalance_for_erase(_Base_ptr __z, _Base_ptr& __root,
+0059b35c	-                                                   _Base_ptr& __leftmost, _Base_ptr& __rightmost);   // 0x0042A34E
+0059b35c	-     static _Base_ptr __cdecl _M_increment(_Base_ptr __x);                                    // 0x004292C0
+0059b35c	-     static _Base_ptr __cdecl _M_decrement(_Base_ptr __x);                                    // 0x004294E2
+0059b35c	- typedef _Rb_global<bool> _Rb_global_inst;
+0059b35c	- // STLport 4.6 _tree.c bodies, kept out of line (retail calls them): visible in the TU, VC7.1 sees they write no memory
+0059b35c	- template <class _Dummy> __declspec(noinline) _Rb_tree_node_base* __cdecl
+0059b35c	- _Rb_global<_Dummy>::_M_increment(_Rb_tree_node_base* _M_node)
+0059b35c	-     if (_M_node->_M_right != 0) {
+0059b35c	-         _M_node = _M_node->_M_right;
+0059b35c	-         while (_M_node->_M_left != 0)
+0059b35c	-             _M_node = _M_node->_M_left;
+0059b35c	-     else {
+0059b35c	-         _Base_ptr __y = _M_node->_M_parent;
+0059b35c	-         while (_M_node == __y->_M_right) {
+0059b35c	-             _M_node = __y;
+0059b35c	-             __y = __y->_M_parent;
+0059b35c	-         if (_M_node->_M_right != __y)
+0059b35c	-             _M_node = __y;
+0059b35c	-     return _M_node;
+0059b35c	- template <class _Dummy> __declspec(noinline) _Rb_tree_node_base* __cdecl
+0059b35c	- _Rb_global<_Dummy>::_M_decrement(_Rb_tree_node_base* _M_node)
+0059b35c	-     if (_M_node->_M_color == false && _M_node->_M_parent->_M_parent == _M_node)
+0059b35c	-         _M_node = _M_node->_M_right;
+0059b35c	-     else if (_M_node->_M_left != 0) {
+0059b35c	-         _Base_ptr __y = _M_node->_M_left;
+0059b35c	-         while (__y->_M_right != 0)
+0059b35c	-             __y = __y->_M_right;
+0059b35c	-         _M_node = __y;
+0059b35c	-     else {
+0059b35c	-         _Base_ptr __y = _M_node->_M_parent;
+0059b35c	-         while (_M_node == __y->_M_left) {
+0059b35c	-             _M_node = __y;
+0059b35c	-             __y = __y->_M_parent;
+0059b35c	-         _M_node = __y;
+0059b35c	-     return _M_node;
+0059b35c	- struct _Rb_tree_base_iterator {
+0059b35c	-     typedef _Rb_tree_node_base* _Base_ptr;
+0059b35c	-     _Base_ptr _M_node;
+0059b35c	-     void _M_increment() { _M_node = _Rb_global_inst::_M_increment(_M_node); }
+0059b35c	-     void _M_decrement() { _M_node = _Rb_global_inst::_M_decrement(_M_node); }
+0059b35c	- template <class _Tp> struct _Nonconst_traits { typedef _Tp value_type; typedef _Tp& reference; typedef _Tp* pointer; };
+0059b35c	- template <class _Tp> struct _Const_traits { typedef _Tp value_type; typedef const _Tp& reference; typedef const _Tp* pointer; };
+0059b35c	- template <class _Value, class _Traits> struct _Rb_tree_iterator : public _Rb_tree_base_iterator {
+0059b35c	-     typedef _Rb_tree_iterator<_Value, _Traits> _Self;
+0059b35c	-     typedef _Rb_tree_node<_Value>* _Link_type;
+0059b35c	-     _Rb_tree_iterator() { }
+0059b35c	-     _Rb_tree_iterator(_Link_type __x) { _M_node = __x; }
+0059b35c	-     _Rb_tree_iterator(const _Self& __it) { _M_node = __it._M_node; }
+0059b35c	-     typename _Traits::reference operator*() const { return _Link_type(_M_node)->_M_value_field; }
+0059b35c	-     _Self& operator++() { _M_increment(); return *this; }
+0059b35c	-     _Self& operator--() { _M_decrement(); return *this; }
+0059b35c	-     bool operator==(const _Self& __y) const { return _M_node == __y._M_node; }
+0059b35c	-     bool operator!=(const _Self& __y) const { return _M_node != __y._M_node; }
+0059b35c	- template <class _Key, class _Value, class _KeyOfValue, class _Compare, class _Alloc>
+0059b35c	- class _Rb_tree {
+0059b35c	-     typedef _Rb_tree_node_base* _Base_ptr;
+0059b35c	-     typedef _Rb_tree_node<_Value> _Node;
+0059b35c	-     typedef _Node* _Link_type;
+0059b35c	-     typedef _Key key_type;
+0059b35c	-     typedef _Value value_type;
+0059b35c	-     typedef _Rb_tree_iterator<value_type, _Nonconst_traits<value_type> > iterator;
+0059b35c	-     typedef _Rb_tree_iterator<value_type, _Const_traits<value_type> > const_iterator;
+0059b35c	-     _STLP_alloc_proxy<_Link_type, allocator<_Node> > _M_header;   // +0x00
+0059b35c	-     unsigned int _M_node_count;                                    // +0x04
+0059b35c	-     _Compare     _M_key_compare;                                   // +0x08
+0059b35c	-     _Link_type _M_allocate_node() { return (_Link_type)malloc(sizeof(_Node)); }
+0059b35c	-     void _M_deallocate_node(_Link_type __p) { if (__p != 0) free(__p); }
+0059b35c	-     _Link_type _M_create_node(const value_type& __x)
+0059b35c	-         _Link_type __tmp = _M_allocate_node();
+0059b35c	-         new (&__tmp->_M_value_field) value_type(__x);
+0059b35c	-         return __tmp;
+0059b35c	-     _Link_type _M_clone_node(_Link_type __x)
+0059b35c	-         _Link_type __tmp = _M_create_node(__x->_M_value_field);
+0059b35c	-         __tmp->_M_color = __x->_M_color;
+0059b35c	-         __tmp->_M_left = 0;
+0059b35c	-         __tmp->_M_right = 0;
+0059b35c	-         return __tmp;
+0059b35c	-     _Link_type& _M_root() const { return (_Link_type&)_M_header._M_data->_M_parent; }
+0059b35c	-     _Link_type& _M_leftmost() const { return (_Link_type&)_M_header._M_data->_M_left; }
+0059b35c	-     _Link_type& _M_rightmost() const { return (_Link_type&)_M_header._M_data->_M_right; }
+0059b35c	-     static _Link_type& _S_left(_Base_ptr __x) { return (_Link_type&)(__x->_M_left); }
+0059b35c	-     static _Link_type& _S_right(_Base_ptr __x) { return (_Link_type&)(__x->_M_right); }
+0059b35c	-     // map key access spelled directly: STLport's `_KeyOfValue()(_S_value(x))` temporary makes VC7.1 load the node key
+0059b35c	-     // before v.first (2 bytes longer); the map's _Select1st reads the same `.first`.
+0059b35c	-     static const _Key& _S_key(_Base_ptr __x) { return ((_Link_type)__x)->_M_value_field.first; }
+0059b35c	-     iterator begin() { return iterator(_M_leftmost()); }
+0059b35c	-     iterator end() { return iterator(_M_header._M_data); }
+0059b35c	-     iterator _M_insert(_Base_ptr __x, _Base_ptr __y, const value_type& __v, _Base_ptr __w = 0);   // 0x0059B1BE
+0059b35c	-     _Link_type _M_copy(_Link_type __x, _Link_type __p);
+0059b35c	-     pair<iterator, bool> insert_unique(const value_type& __x);       // 0x0059B246
+0059b35c	-     iterator insert_unique(iterator __position, const value_type& __x);
+0059b35c	-     unsigned int size() const { return _M_node_count; }
+0059b35c	-     _Base_ptr _M_lower_bound(const key_type& __k) const;
+0059b35c	-     void erase(iterator __position)
+0059b35c	-         _Link_type __y = (_Link_type)_Rb_global_inst::_Rebalance_for_erase(__position._M_node,
+0059b35c	-             _M_header._M_data->_M_parent, _M_header._M_data->_M_left, _M_header._M_data->_M_right);
+0059b35c	-         __y->_M_value_field.~value_type();
+0059b35c	-         _M_deallocate_node(__y);
+0059b35c	-         --_M_node_count;
+0059b35c	- template <class _Key, class _Value, class _KeyOfValue, class _Compare, class _Alloc>
+0059b35c	- typename _Rb_tree<_Key, _Value, _KeyOfValue, _Compare, _Alloc>::iterator
+0059b35c	- _Rb_tree<_Key, _Value, _KeyOfValue, _Compare, _Alloc>::insert_unique(iterator __position, const value_type& __v)
+0059b35c	-     if (__position._M_node == _M_header._M_data->_M_left) {   // begin()
+0059b35c	-         if (size() <= 0)
+0059b35c	-             return insert_unique(__v).first;
+0059b35c	-         if (_M_key_compare(_KeyOfValue()(__v), _S_key(__position._M_node)))
+0059b35c	-             return _M_insert(__position._M_node, __position._M_node, __v);
+0059b35c	-         else {
+0059b35c	-             bool __comp_pos_v = _M_key_compare(_S_key(__position._M_node), _KeyOfValue()(__v));
+0059b35c	-             if (__comp_pos_v == false)
+0059b35c	-                 return __position;
+0059b35c	-             iterator __after = __position;
+0059b35c	-             ++__after;
+0059b35c	-             if (__after._M_node == _M_header._M_data)
+0059b35c	-                 return _M_insert(0, __position._M_node, __v, __position._M_node);
+0059b35c	-             if (_M_key_compare(_KeyOfValue()(__v), _S_key(__after._M_node))) {
+0059b35c	-                 if (_S_right(__position._M_node) == 0)
+0059b35c	-                     return _M_insert(0, __position._M_node, __v, __position._M_node);
+0059b35c	-                 else
+0059b35c	-                     return _M_insert(__after._M_node, __after._M_node, __v);
+0059b35c	-             else
+0059b35c	-                 return insert_unique(__v).first;
+0059b35c	-     else if (__position._M_node == _M_header._M_data) {   // end()
+0059b35c	-         if (_M_key_compare(_S_key(_M_rightmost()), _KeyOfValue()(__v)))
+0059b35c	-             return _M_insert(0, _M_rightmost(), __v, __position._M_node);
+0059b35c	-         else
+0059b35c	-             return insert_unique(__v).first;
+0059b35c	-     else {
+0059b35c	-         iterator __before = __position;
+0059b35c	-         --__before;
+0059b35c	-         bool __comp_v_pos = _M_key_compare(_KeyOfValue()(__v), _S_key(__position._M_node));
+0059b35c	-         if (__comp_v_pos && _M_key_compare(_S_key(__before._M_node), _KeyOfValue()(__v))) {
+0059b35c	-             if (_S_right(__before._M_node) == 0)
+0059b35c	-                 return _M_insert(0, __before._M_node, __v, __before._M_node);
+0059b35c	-             else
+0059b35c	-                 return _M_insert(__position._M_node, __position._M_node, __v);
+0059b35c	-         else {
+0059b35c	-             iterator __after = __position;
+0059b35c	-             ++__after;
+0059b35c	-             bool __comp_pos_v = !__comp_v_pos;
+0059b35c	-             if (!__comp_v_pos)
+0059b35c	-                 __comp_pos_v = _M_key_compare(_S_key(__position._M_node), _KeyOfValue()(__v));
+0059b35c	-             if ((!__comp_v_pos) && __comp_pos_v &&
+0059b35c	-                 (__after._M_node == _M_header._M_data || _M_key_compare(_KeyOfValue()(__v), _S_key(__after._M_node)))) {
+0059b35c	-                 if (_S_right(__position._M_node) == 0)
+0059b35c	-                     return _M_insert(0, __position._M_node, __v, __position._M_node);
+0059b35c	-                 else
+0059b35c	-                     return _M_insert(__after._M_node, __after._M_node, __v);
+0059b35c	-             else {
+0059b35c	-                 if (__comp_v_pos == __comp_pos_v)
+0059b35c	-                     return __position;
+0059b35c	-                 else
+0059b35c	-                     return insert_unique(__v).first;
+0059b35c	- typedef std::pair<const FRONTEND_SCREEN, NUISystem::CComponent* > TValue;
+0059b35c	- typedef std::_Rb_tree<FRONTEND_SCREEN, TValue, std::_Select1st<TValue>, std::less<FRONTEND_SCREEN >, std::allocator<TValue> > TTree;
+0059b35c	- template TTree::iterator TTree::insert_unique(TTree::iterator, const TValue&);
+0059d0b8	- // Retail: Fable.exe (TLC, VC7.1) function @ 0x0059D0B8, length 249 bytes, `ret 8`. Frame-pointer size TU: optimize("y",off) +
+0059d0b8	- // ("s",on). FableWin.pdb ?FinalConstructSubtitles@CTCInventoryTrade@@AAEXPAVCComponent@NUISystem@@AAV?$map@...@std@@@Z.
+0059d0b8	+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x0059D0B8, length 249 bytes, `ret 8`. Frame-pointer size TU:
+0059d0b8	+ // optimize("s",on). FableWin.pdb ?FinalConstructSubtitles@CTCInventoryTrade@@AAEXPAVCComponent@NUISystem@@AAV?$map@...@std@@@Z.
+0059d0b8	- // Shape: the landed FinalRefreshSubtitles (0x0059D761) text logic and stand-in `find` (same-TU noinline body, as accepted
+0059d0b8	- // there), the landed CTCInventoryStats::CreateTitlePC (0x005CCFFC) creation: the manager fetched into a local before the
+0059d0b8	+ // Shape: the landed FinalRefreshSubtitles (0x0059D761) text logic and its `find` (below), the landed CTCInventoryStats::CreateTitlePC (0x005CCFFC) creation: the manager fetched into a local before the
+0059d0b8	- #pragma optimize("y", off)
+0059d65a	- // Retail: Fable.exe (TLC, VC7.1) function @ 0x0059D65A, length 263 bytes, `ret 0Ch`. Frame-pointer size TU: optimize("y",off) +
+0059d65a	- // ("s",on). FableWin.pdb ?FinalConstructSubtitlesPC@CTCInventoryTrade@@AAEXPAVCComponent@NUISystem@@AAV?$map@...@std@@0@Z.
+0059d65a	+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x0059D65A, length 263 bytes, `ret 0Ch`. Frame-pointer size TU:
+0059d65a	+ // optimize("s",on). FableWin.pdb ?FinalConstructSubtitlesPC@CTCInventoryTrade@@AAEXPAVCComponent@NUISystem@@AAV?$map@...@std@@0@Z.
+0059d65a	- // Shape: the console twin's (see 0x0059D0B8): manager first, the stand-in `find` (same-TU noinline body as in the landed
+0059d65a	- // FinalRefreshSubtitles 0x0059D761), the name conversion homed in the dead `component` slot, the counted-pointer local.
+0059d65a	+ // Shape: the console twin's (see 0x0059D0B8): manager first, the `find` of the landed FinalRefreshSubtitles 0x0059D761,
+0059d65a	+ // the name conversion homed in the dead `component` slot, the counted-pointer local.
+0059d65a	- // FABLE_RETAIL_CTCINVENTORYTRADE_FINALSUBTITLES), the spelling the landed caller ConstructSubtitlesPC 0x0059E4D7 (it binds a stand-in today; see NOTES) binds; the map is the real STLport
+0059d65a	+ // FABLE_RETAIL_CTCINVENTORYTRADE_FINALSUBTITLES), the spelling the landed caller ConstructSubtitlesPC 0x0059E4D7 binds; the map is the real STLport
+0059d65a	- #pragma optimize("y", off)
+0059d761	- // Retail: Fable.exe (TLC, VC7.1) function @ 0x0059D761, length 191 bytes (`ret 8`). Frame-pointer size TU: optimize("y",off) + ("s",on).
+0059d761	+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x0059D761, length 191 bytes (`ret 8`). Frame-pointer size TU: optimize("s",on).
+0059d761	- #pragma optimize("y", off)
+0059db82	- // CTCInventoryTrade::RefreshEntriesAmountsAndAvailabilities(NUISystem::CComponent* component, std::map<NUISystem::CComponent*, NUISystem::CList*>& lists) -- console trade screen: for each list child (type 8) of a category component, counts the sold-out entries of its mapped list (both counts) or, with no mapped list, recurses into its type-7 children adding one plus their counts; then shows the right selection arrow (UI_SELECTION_ARROW_RIGHT) when something was counted, else hides it and resets the arrow's action
+0059db82	- // Leaf: RefreshEntriesAmountsAndAvailabilities@CTCInventoryTrade
+0059db82	- // Retail: Fable.exe (TLC, VC7.1) @ 0x0059DB82, 642 bytes, `ret 0Ch` (hidden pair result). Frame-pointer size TU: optimize("y",off) + ("s",on).
+0059db82	+ // CTCInventoryTrade::RefreshEntriesAmountsAndAvailabilities(NUISystem::CComponent* component, std::map<NUISystem::CComponent*, NUISystem::CList*>& lists) -- console trade screen: for each list child (type 8) of a category component, counts the entries of its mapped list that are not to be deleted (both counts) or, with no mapped list, recurses into its type-7 children adding one plus their counts; then shows the right selection arrow (UI_SELECTION_ARROW_RIGHT) when something was counted, else hides it and resets the arrow's action
+0059db82	+ // Leaf: ?RefreshEntriesAmountsAndAvailabilities@CTCInventoryTrade@@AAE?AU?$pair@KK@std@@PAVCComponent@NUISystem@@AAV?$map@PAVCComponent@NUISystem@@PAVCList@2@U?$less@PAVCComponent@NUISystem@@@std@@V?$allocator@U?$pair@QAVCComponent@NUISystem@@PAVCList@2@@std@@@5@@3@@Z
+0059db82	+ // Retail: Fable.exe (TLC, VC7.1) @ 0x0059DB82, 642 bytes, `ret 0Ch` (hidden pair result). Frame-pointer size TU: optimize("s",on).
+0059db82	- // Callees: CComponent slots 8 (+0x20, FindChild(CCharString) by value), 53 (+0xD4 children), 60 (+0xF0), 62 (+0xF8, a CAction by
+0059db82	- // value), 63 (+0xFC amount left), 65 (+0x104 type), 93 (+0x174) and 95 (+0x17C) (names of 60/62/93/95 descriptive); the map find
+0059db82	- // @ 0x005B1A43 (same-TU STLport body, the landed 0x0059FAFE lever), CCharString @ 0x0099EBF0 / ~ @ 0x0099EAE0, CFrontEndManager::
+0059db82	+ // Callees: CComponent slots 8, 53, 60, 62, 63, 65, 93 and 95 (names: see NF179 below); the map find
+0059db82	+ // @ 0x005B1A43 (same-TU STLport body, the landed 0x0059FAFE lever), CCharString @ 0x0099EBF0 / ~ @ 0x0099EAE0, NUISystem::CManager::
+0059db82	- // NUISystem::CAction() @ 0x0042BED4 / copy @ 0x0042CD84 / its list dtor @ 0x0042ABCA.
+0059db82	+ // NUISystem::CDeletion() @ 0x0042BED4 / copy @ 0x0042CD84 / its list dtor @ 0x0042ABCA.
+0059db82	- #pragma optimize("y", off)
+0059db82	- #pragma optimize("s", on)
+0059db82	- // map<NUISystem::CComponent*, NUISystem::CList*> (FableWin.pdb parameter type), with STLport's _M_find member template called out of line
+0059db82	- // (FABLE_RETAIL_STLP_TREE_MFIND_NOINLINE), so the call @ 0x005B1A43 binds
+0059db82	+ // map<NUISystem::CComponent*, NUISystem::CList*> (FableWin.pdb parameter type), with STLport's _M_find member template called out of line,
+0059db82	+ // so the call @ 0x005B1A43 binds
+0059db82	- class CTCInventoryTrade { private:              // Ego_r.pdb / FableWin.pdb: private members (AAE), as engine/CTCInventoryTrade.h
+0059db82	-     std::pair<unsigned long, unsigned long> RefreshEntriesAmountsAndAvailabilities(NUISystem::CComponent* component, std::map<NUISystem::CComponent*, NUISystem::CList*>& lists);
+0059db82	+ #pragma optimize("s", on)   // after the includes: their inline functions are compiled in the mode of the place where they stand, for speed as in Fable.exe
+0059e6bd	- // CTCInventoryTrade::RecurseRefreshEntriesAmountsAndAvailabilitiesPC(NUISystem::CComponent* component, std::map<NUISystem::CComponent*, NUISystem::CList*>& lists) -- PC trade screen: as the console RefreshEntriesAmountsAndAvailabilities (0x0059DB82) but it recurses only into sold-out type-7 children and always hides the PC_MENU_ENTRY_ARROW (resetting its action) when nothing was counted
+0059e6bd	- // Leaf: RecurseRefreshEntriesAmountsAndAvailabilitiesPC
+0059e6bd	- // Retail: Fable.exe (TLC, VC7.1) @ 0x0059E6BD, 656 bytes, `ret 0Ch` (hidden pair result). Frame-pointer size TU: optimize("y",off) + ("s",on).
+0059e6bd	+ // CTCInventoryTrade::RecurseRefreshEntriesAmountsAndAvailabilitiesPC(NUISystem::CComponent* component, std::map<NUISystem::CComponent*, NUISystem::CList*>& lists) -- PC trade screen: as the console RefreshEntriesAmountsAndAvailabilities (0x0059DB82) but it recurses only into the type-7 children that are not to be deleted and always hides the PC_MENU_ENTRY_ARROW (resetting its action) when nothing was counted
+0059e6bd	+ // Leaf: ?RecurseRefreshEntriesAmountsAndAvailabilitiesPC@CTCInventoryTrade@@AAE?AU?$pair@KK@std@@PAVCComponent@NUISystem@@AAV?$map@PAVCComponent@NUISystem@@PAVCList@2@U?$less@PAVCComponent@NUISystem@@@std@@V?$allocator@U?$pair@QAVCComponent@NUISystem@@PAVCList@2@@std@@@5@@3@@Z
+0059e6bd	+ // Retail: Fable.exe (TLC, VC7.1) @ 0x0059E6BD, 656 bytes, `ret 0Ch` (hidden pair result). Frame-pointer size TU: optimize("s",on).
+0059e6bd	- // Callees: as 0x0059DB82 (same component slots, map find 0x005B1A43, CCharString, CreateComponent, counted pointer, CAction).
+0059e6bd	+ // Callees: as 0x0059DB82 (same component slots, map find 0x005B1A43, CCharString, CreateComponent, counted pointer, CDeletion).
+0059e6bd	- #pragma optimize("y", off)
+0059e6bd	- #pragma optimize("s", on)
+0059e6bd	+ #pragma optimize("s", on)   // after the includes: their inline functions are compiled in the mode of the place where they stand, for speed as in Fable.exe
+0059fafe	- // CTCInventoryTrade::RefreshEntriesAmountsAndAvailabilitiesPC(NUISystem::CComponent* component, std::map<NUISystem::CComponent*, NUISystem::CList*>& lists) -- count a category component's entries for the PC trade screen: for a list component (type 8) with a mapped list, the type-7 entries with nothing left (both counts); otherwise recurse into each type-7 child, adding one plus its counts
+0059fafe	- // Leaf: RefreshEntriesAmountsAndAvailabilitiesPC
+0059fafe	+ // CTCInventoryTrade::RefreshEntriesAmountsAndAvailabilitiesPC(NUISystem::CComponent* component, std::map<NUISystem::CComponent*, NUISystem::CList*>& lists) -- count a category component's entries for the PC trade screen: for a list component (type 8) with a mapped list, the type-7 entries that are not to be deleted (both counts); otherwise recurse into each type-7 child, adding one plus its counts
+0059fafe	+ // Leaf: ?RefreshEntriesAmountsAndAvailabilitiesPC@CTCInventoryTrade@@AAE?AU?$pair@KK@std@@PAVCComponent@NUISystem@@AAV?$map@PAVCComponent@NUISystem@@PAVCList@2@U?$less@PAVCComponent@NUISystem@@@std@@V?$allocator@U?$pair@QAVCComponent@NUISystem@@PAVCList@2@@std@@@5@@3@@Z
+0059fafe	- // optimize("y",off) + ("s",on). FableWin.pdb ?RefreshEntriesAmountsAndAvailabilitiesPC@CTCInventoryTrade@@AAE?AU?$pair@KK@std@@
+0059fafe	+ // optimize("s",on). FableWin.pdb ?RefreshEntriesAmountsAndAvailabilitiesPC@CTCInventoryTrade@@AAE?AU?$pair@KK@std@@
+0059fafe	- // Callees: NUISystem::CComponent virtual slots 53 (+0xD4, the child vector), 65 (+0x104, the component type) and 63 (+0xFC, a
+0059fafe	- // pointer to the entry's remaining amount; names descriptive), map<CComponent*, CList*>::find @ 0x005B1A43 (catalog
+0059fafe	+ // Callees: NUISystem::CComponent virtual slots 53 GetChildren (+0xD4), 65 GetType (+0x104) and 63 GetDeletion (+0xFC;
+0059fafe	+ // engine/NUISystem_CComponent.h, engine/NUISystem_CDeletion.h, as the recursion 0x0059E6BD), map<CComponent*, CList*>::find @ 0x005B1A43 (catalog
+0059fafe	- // defined in this TU with its real STLport body (out of line, auto_inline off) so the caller hands it the component
+0059fafe	- // argument slot itself instead of homing a key copy there (GOTCHAS 24l lever);
+0059fafe	+ // the shared stlport/fable_map.h's, whose _M_find is called out of line, and the caller hands it the component
+0059fafe	+ // argument slot itself instead of homing a key copy there;
+0059fafe	- #pragma optimize("y", off)
+0059fafe	- #pragma optimize("s", on)
+0059fafe	- // map<NUISystem::CComponent*, NUISystem::CList*> (FableWin.pdb parameter type), with STLport's _M_find member template called out of line
+0059fafe	- // (FABLE_RETAIL_STLP_TREE_MFIND_NOINLINE), so the call @ 0x005B1A43 binds
+0059fafe	+ // map<NUISystem::CComponent*, NUISystem::CList*> (FableWin.pdb parameter type), with STLport's _M_find member template called out of line,
+0059fafe	+ // so the call @ 0x005B1A43 binds
+0059fafe	- struct SChildPointer {                          // CCountedPointer<NUISystem::CComponent>
+0059fafe	-     CComponent* m_pObject;
+0059fafe	-     void*       m_pCount;
+0059fafe	-     CComponent* operator->() const { return m_pObject; }
+0059fafe	- struct CChildVector {                           // vector<CCountedPointer<CComponent> > (12 bytes)
+0059fafe	-     SChildPointer* _M_start;
+0059fafe	-     SChildPointer* _M_finish;
+0059fafe	-     SChildPointer* _M_end_of_storage;
+0059fafe	-     unsigned long size() const { return _M_finish - _M_start; }
+0059fafe	-     const SChildPointer& operator[](unsigned long i) const { return _M_start[i]; }
+0059fafe	- class CComponent { public:
+0059fafe	- class CList : public CComponent { public:
+0059fafe	+ #pragma optimize("s", on)   // after the includes: their inline functions are compiled in the mode of the place where they stand, for speed as in Fable.exe
+0059fafe	-     const NUISystem::CChildVector& children = component->GetChildren();
+0059fafe	-     if (component->GetType() == 8) {
+0059fafe	+     const std::vector<CCountedPointer<NUISystem::CComponent> >& children = component->GetChildren();
+0059fafe	+     if (component->GetType() == NUISystem::UI_TYPE_LIST) {
+0059fafe	-                 if (list->GetChildren()[i]->GetType() == 7 && *list->GetChildren()[i]->GetAmountLeft() == 0) {
+0059fafe	+                 if (list->GetChildren()[i]->GetType() == NUISystem::UI_TYPE_MENU_ENTRY && list->GetChildren()[i]->GetDeletion().Method == NUISystem::CDeletion::UI_DO_NOT_DELETE) {
+0059fafe	-                 if (children[i]->GetType() == 7) {
+0059fafe	-                     std::pair<unsigned long, unsigned long> sub = RecurseRefreshEntriesAmountsAndAvailabilitiesPC(children[i].m_pObject, lists);
+0059fafe	+                 if (children[i]->GetType() == NUISystem::UI_TYPE_MENU_ENTRY) {
+0059fafe	+                     std::pair<unsigned long, unsigned long> sub = RecurseRefreshEntriesAmountsAndAvailabilitiesPC(children[i].Data, lists);
+005b2df4	+ #ifdef _MSC_VER
+005b2df4	+ #pragma optimize("", on)   // mode at the end of the file = mode of the template copies: speed
+005b2df4	+ #endif
+005bb72e	+ #ifdef _MSC_VER
+005bb72e	+ #pragma optimize("", on)   // mode at the end of the file = mode of the template copies: speed
+005bb72e	+ #endif
+005bb779	+ #ifdef _MSC_VER
+005bb779	+ #pragma optimize("", on)   // mode at the end of the file = mode of the template copies: speed
+005bb779	+ #endif
+005bb7c4	+ #ifdef _MSC_VER
+005bb7c4	+ #pragma optimize("", on)   // mode at the end of the file = mode of the template copies: speed
+005bb7c4	+ #endif
+005bb80f	+ #ifdef _MSC_VER
+005bb80f	+ #pragma optimize("", on)   // mode at the end of the file = mode of the template copies: speed
+005bb80f	+ #endif
+005bb999	+ #ifdef _MSC_VER
+005bb999	+ #pragma optimize("", on)   // mode at the end of the file = mode of the template copies: speed
+005bb999	+ #endif
+005bf32d	+ #ifdef _MSC_VER
+005bf32d	+ #pragma optimize("", on)   // mode at the end of the file = mode of the template copies: speed
+005bf32d	+ #endif
+005d85de	- #pragma optimize("y", off)
+005f6423	- // Leaf: SetAbilityToButton
+005f6423	+ // Leaf: ?SetAbilityToButton@CTCInventoryAbilities@@QAEXW4EHeroAbility@@J_N@Z
+005f6423	- // Shape: frame-pointer size TU (`optimize("y", off)` + `("s", on)`); FableWin.pdb names the CVectorMap members Find /
+005f6423	+ // Shape: frame-pointer size TU (`optimize("s", on)`); FableWin.pdb names the CVectorMap members Find /
+005f6423	- #pragma optimize("y", off)
+005f6bd6	- //   (`#pragma optimize("y", off)` + `optimize("s", on)`, like its neighbours OnInitialActivate 0x005F6B47 / SetAbilityToButton 0x005F6423).
+005f6bd6	+ //   (`#pragma optimize("s", on)`, like its neighbours OnInitialActivate 0x005F6B47 / SetAbilityToButton 0x005F6423).
+005f6bd6	- #pragma optimize("y", off)
+005f8750	- // Pragma: optimize("s", on) + optimize("y", off) -- a frame-pointer size TU (`push ebp ; mov ebp,esp`).
+005f8750	+ // Pragma: optimize("s", on) -- a frame-pointer size TU (`push ebp ; mov ebp,esp`).
+005f8750	- #pragma optimize("y", off)
+005f8750	- #include <stddef.h>
+005f8750	- enum EHeroAbility { };
+005f8750	- struct __false_type { __false_type() { } };
+005f8750	- struct random_access_iterator_tag { random_access_iterator_tag() { } };
+005f8750	- template <class _Tp> class allocator { public: allocator() { } };
+005f8750	- template <class _T1, class _T2> struct pair {
+005f8750	-     _T1 first;
+005f8750	-     _T2 second;
+005f8750	- template <class _Value, class _Tp, class _MaybeReboundAlloc>
+005f8750	- class _STLP_alloc_proxy : public _MaybeReboundAlloc {
+005f8750	-     _Value _M_data;
+005f8750	- template <class _Tp, class _Alloc>
+005f8750	- class _Vector_base {
+005f8750	-     _Tp* _M_start;                                              // +0x00
+005f8750	-     _Tp* _M_finish;                                             // +0x04
+005f8750	-     _STLP_alloc_proxy<_Tp*, _Tp, _Alloc> _M_end_of_storage;     // +0x08
+005f8750	- template <class _RandomAccessIter, class _OutputIter, class _Distance>                  // 0x005F7B76 (same-TU body)
+005f8750	- __declspec(noinline) _OutputIter __fastcall __copy(_RandomAccessIter __first, _RandomAccessIter __last,
+005f8750	-                                                    _OutputIter __result, const random_access_iterator_tag&, _Distance*)
+005f8750	-     for (_Distance __n = __last - __first; __n > 0; --__n) {
+005f8750	-         *__result = *__first;
+005f8750	-         ++__first;
+005f8750	-         ++__result;
+005f8750	-     return __result;
+005f8750	- template <class _Tp>
+005f8750	- inline _Tp* __copy_ptrs(_Tp* __first, _Tp* __last, _Tp* __result, const __false_type&)
+005f8750	-     return __copy(__first, __last, __result, random_access_iterator_tag(), (ptrdiff_t*)0);
+005f8750	- template <class _Tp> inline void _Destroy(_Tp* __pointer) { __pointer->~_Tp(); }
+005f8750	- template <class _Tp, class _Alloc = allocator<_Tp> >
+005f8750	- class vector : protected _Vector_base<_Tp, _Alloc> {
+005f8750	-     typedef _Tp* iterator;
+005f8750	-     typedef __false_type _TrivialAss;
+005f8750	-     iterator end() { return this->_M_finish; }
+005f8750	-     iterator erase(iterator __position)
+005f8750	-         if (__position + 1 != end())
+005f8750	-             __copy_ptrs(__position + 1, this->_M_finish, __position, _TrivialAss());
+005f8750	-         --this->_M_finish;
+005f8750	-         _Destroy(this->_M_finish);
+005f8750	-         return __position;
+005f8750	- typedef EHeroAbility TElem;
+005f8750	- template std::vector<TElem>::iterator std::vector<TElem>::erase(std::vector<TElem>::iterator);
+005f8750	+ template EHeroAbility* std::vector<EHeroAbility>::erase(EHeroAbility*);
+005f87c0	- // Pragma: optimize("s", on) + optimize("y", off) -- a frame-pointer size TU (`push ebp ; mov ebp,esp`).
+005f87c0	+ // Pragma: optimize("s", on) -- a frame-pointer size TU (`push ebp ; mov ebp,esp`).
+005f87c0	- #pragma optimize("y", off)
+005f87c0	- #include <stddef.h>
+005f87c0	- enum EHeroAbility { };
+005f87c0	- struct __false_type { __false_type() { } };
+005f87c0	- struct random_access_iterator_tag { random_access_iterator_tag() { } };
+005f87c0	- template <class _Tp> class allocator { public: allocator() { } };
+005f87c0	- template <class _T1, class _T2> struct pair {
+005f87c0	-     _T1 first;
+005f87c0	-     _T2 second;
+005f87c0	- template <class _Value, class _Tp, class _MaybeReboundAlloc>
+005f87c0	- class _STLP_alloc_proxy : public _MaybeReboundAlloc {
+005f87c0	-     _Value _M_data;
+005f87c0	- template <class _Tp, class _Alloc>
+005f87c0	- class _Vector_base {
+005f87c0	-     _Tp* _M_start;                                              // +0x00
+005f87c0	-     _Tp* _M_finish;                                             // +0x04
+005f87c0	-     _STLP_alloc_proxy<_Tp*, _Tp, _Alloc> _M_end_of_storage;     // +0x08
+005f87c0	- template <class _RandomAccessIter, class _OutputIter, class _Distance>                  // 0x005F7B9B (same-TU body)
+005f87c0	- __declspec(noinline) _OutputIter __fastcall __copy(_RandomAccessIter __first, _RandomAccessIter __last,
+005f87c0	-                                                    _OutputIter __result, const random_access_iterator_tag&, _Distance*)
+005f87c0	-     for (_Distance __n = __last - __first; __n > 0; --__n) {
+005f87c0	-         *__result = *__first;
+005f87c0	-         ++__first;
+005f87c0	-         ++__result;
+005f87c0	-     return __result;
+005f87c0	- template <class _Tp>
+005f87c0	- inline _Tp* __copy_ptrs(_Tp* __first, _Tp* __last, _Tp* __result, const __false_type&)
+005f87c0	-     return __copy(__first, __last, __result, random_access_iterator_tag(), (ptrdiff_t*)0);
+005f87c0	- template <class _Tp> inline void _Destroy(_Tp* __pointer) { __pointer->~_Tp(); }
+005f87c0	- template <class _Tp, class _Alloc = allocator<_Tp> >
+005f87c0	- class vector : protected _Vector_base<_Tp, _Alloc> {
+005f87c0	-     typedef _Tp* iterator;
+005f87c0	-     typedef __false_type _TrivialAss;
+005f87c0	-     iterator end() { return this->_M_finish; }
+005f87c0	-     iterator erase(iterator __position)
+005f87c0	-         if (__position + 1 != end())
+005f87c0	-             __copy_ptrs(__position + 1, this->_M_finish, __position, _TrivialAss());
+005f87c0	-         --this->_M_finish;
+005f87c0	-         _Destroy(this->_M_finish);
+005f87c0	-         return __position;
+005f87c0	- typedef std::pair<long, EHeroAbility> TElem;
+005f87c0	- template std::vector<TElem>::iterator std::vector<TElem>::erase(std::vector<TElem>::iterator);
+005f87c0	+ template std::pair<long, EHeroAbility>* std::vector<std::pair<long, EHeroAbility> >::erase(std::pair<long, EHeroAbility>*);
+005f926b	+ // Flags: /d2inlS20
+005f926b	+ // Inline-budget: /d2inlS20 -- STLport's inline _Construct (placement new of the pair copy) inside this unit's copy of _M_create_node: retail expands it
+005f926b	+ //   there (0x005F8C41), plain VC7.1 /Os keeps it a call. The same flag as the row of that function has; the row's own function has the same bytes without it.
+005f926b	- //   frame-pointer size TU (`optimize("y",off)` + `("s",on)`).
+005f926b	+ //   frame-pointer size TU (`optimize("s", on)` keeps the frame pointer here).
+005f926b	- #pragma optimize("y", off)
+005f957e	- //   bodies, tags homed in the dead __atend slot) in a frame-pointer size module: `optimize("y", off)` + `optimize("s", on)`;
+005f957e	+ //   bodies, tags homed in the dead __atend slot) in a frame-pointer size module: `optimize("s", on)`;
+005f957e	- #pragma optimize("y", off)
+005f957e	- enum EHeroAbility { HERO_ABILITY_NULL = 0 };
+005f9714	- // Leaf: ?insert_unique@?$_Rb_tree@W4EUISpellCategory@CTCInventoryAbilities@@
+005f9714	+ // Leaf: ?insert_unique@?$_Rb_tree@W4EUISpellCategory@CTCInventoryAbilities@@U?$pair@$$CBW4EUISpellCategory@CTCInventoryAbilities@@PAVCComponent@NUISystem@@@std@@U?$_Select1st@U?$pair@$$CBW4EUISpellCategory@CTCInventoryAbilities@@PAVCComponent@NUISystem@@@std@@@4@U?$less@W4EUISpellCategory@CTCInventoryAbilities@@@4@V?$allocator@U?$pair@$$CBW4EUISpellCategory@CTCInventoryAbilities@@PAVCComponent@NUISystem@@@std@@@4@@std@@QAE?AU?$_Rb_tree_iterator@U?$pair@$$CBW4EUISpellCategory@CTCInventoryAbilities@@PAVCComponent@NUISystem@@@std@@U?$_Nonconst_traits@U?$pair@$$CBW4EUISpellCategory@CTCInventoryAbilities@@PAVCComponent@NUISystem@@@std@@@2@@2@U32@ABU?$pair@$$CBW4EUISpellCategory@CTCInventoryAbilities@@PAVCComponent@NUISystem@@@2@@Z
+005f9714	- //   ++/-- going through the _Rb_global helpers; the signed key compares (jle / jl / setl). The helpers' STLport bodies sit in
+005f9714	- //   this TU as noinline stand-ins: VC7.1 then sees they write no memory and keeps v's key in a register across the steps.
+005f9714	- #pragma optimize("y", off)
+005f9714	+ //   ++/-- going through the _Rb_global helpers; the signed key compares (jle / jl / setl). The helpers' STLport bodies come
+005f9714	+ //   with stlport/fable_map.h, out of line: VC7.1 then sees they write no memory and keeps v's key in a register across the steps.
+005f9714	- extern "C" void* __cdecl malloc(unsigned int size);    // 0x00BFEA0E
+005f9714	- extern "C" void __cdecl free(void* block);              // 0x00BFEA14
+005f9714	- inline void* operator new(unsigned int, void* p) { return p; }
+005f9714	- class CTCInventoryAbilities { public: enum EUISpellCategory { EUISpellCategory_FORCE_DWORD = 0x7fffffff }; };
+005f9714	- template <class _Tp> class allocator {
+005f9714	-     allocator() { }
+005f9714	- template <class _Tp, class _Alloc> class _STLP_alloc_proxy : public _Alloc {
+005f9714	-     _Tp _M_data;
+005f9714	- template <class _T1, class _T2> struct pair {
+005f9714	-     typedef _T1 first_type;
+005f9714	-     typedef _T2 second_type;
+005f9714	-     _T1 first;
+005f9714	-     _T2 second;
+005f9714	-     pair(const _T1& __a, const _T2& __b) : first(__a), second(__b) { }
+005f9714	-     template <class _U1, class _U2> pair(const pair<_U1, _U2>& __p) : first(__p.first), second(__p.second) { }
+005f9714	-     pair(const pair<_T1, _T2>& __o) : first(__o.first), second(__o.second) { }
+005f9714	- template <class _T1, class _T2>
+005f9714	- inline bool __fastcall operator<(const pair<_T1, _T2>& __x, const pair<_T1, _T2>& __y)
+005f9714	-     return __x.first < __y.first || (!(__y.first < __x.first) && __x.second < __y.second);
+005f9714	+ template _Rb_tree<CTCInventoryAbilities::EUISpellCategory, pair<const CTCInventoryAbilities::EUISpellCategory, NUISystem::CComponent*>, _Select1st<pair<const CTCInventoryAbilities::EUISpellCategory, NUISystem::CComponent*> >, less<CTCInventoryAbilities::EUISpellCategory>, allocator<pair<const CTCInventoryAbilities::EUISpellCategory, NUISystem::CComponent*> > >::iterator _Rb_tree<CTCInventoryAbilities::EUISpellCategory, pair<const CTCInventoryAbilities::EUISpellCategory, NUISystem::CComponent*>, _Select1st<pair<const CTCInventoryAbilities::EUISpellCategory, NUISystem::CComponent*> >, less<CTCInventoryAbilities::EUISpellCategory>, allocator<pair<const CTCInventoryAbilities::EUISpellCategory, NUISystem::CComponent*> > >::insert_unique(_Rb_tree<CTCInventoryAbilities::EUISpellCategory, pair<const CTCInventoryAbilities::EUISpellCategory, NUISystem::CComponent*>, _Select1st<pair<const CTCInventoryAbilities::EUISpellCategory, NUISystem::CComponent*> >, less<CTCInventoryAbilities::EUISpellCategory>, allocator<pair<const CTCInventoryAbilities::EUISpellCategory, NUISystem::CComponent*> > >::iterator, const pair<const CTCInventoryAbilities::EUISpellCategory, NUISystem::CComponent*>&);
+005f9714	- template <class _Tp> struct less {
+005f9714	-     bool operator()(const _Tp& __x, const _Tp& __y) const { return __x < __y; }
+005f9714	- template <class _Tp> struct _Identity {
+005f9714	-     const _Tp& operator()(const _Tp& __x) const { return __x; }
+005f9714	- template <class _Pair> struct _Select1st {
+005f9714	-     const typename _Pair::first_type& operator()(const _Pair& __x) const { return __x.first; }
+005f9714	- struct _Rb_tree_node_base {
+005f9714	-     typedef bool _Color_type;
+005f9714	-     typedef _Rb_tree_node_base* _Base_ptr;
+005f9714	-     _Color_type _M_color;                               // +0x00
+005f9714	-     _Base_ptr   _M_parent;                              // +0x04
+005f9714	-     _Base_ptr   _M_left;                                // +0x08
+005f9714	-     _Base_ptr   _M_right;                               // +0x0C
+005f9714	- template <class _Value> struct _Rb_tree_node : public _Rb_tree_node_base {
+005f9714	-     _Value _M_value_field;                              // +0x10
+005f9714	- template <class _Dummy> class _Rb_global {
+005f9714	-     typedef _Rb_tree_node_base* _Base_ptr;
+005f9714	-     static void __cdecl _Rebalance(_Base_ptr __x, _Base_ptr& __root);                         // 0x0042971D
+005f9714	-     static _Base_ptr __cdecl _Rebalance_for_erase(_Base_ptr __z, _Base_ptr& __root,
+005f9714	-                                                   _Base_ptr& __leftmost, _Base_ptr& __rightmost);   // 0x0042A34E
+005f9714	-     static _Base_ptr __cdecl _M_increment(_Base_ptr __x);                                    // 0x004292C0
+005f9714	-     static _Base_ptr __cdecl _M_decrement(_Base_ptr __x);                                    // 0x004294E2
+005f9714	- typedef _Rb_global<bool> _Rb_global_inst;
+005f9714	- // STLport 4.6 _tree.c bodies, kept out of line (retail calls them): visible in the TU, VC7.1 sees they write no memory
+005f9714	- template <class _Dummy> __declspec(noinline) _Rb_tree_node_base* __cdecl
+005f9714	- _Rb_global<_Dummy>::_M_increment(_Rb_tree_node_base* _M_node)
+005f9714	-     if (_M_node->_M_right != 0) {
+005f9714	-         _M_node = _M_node->_M_right;
+005f9714	-         while (_M_node->_M_left != 0)
+005f9714	-             _M_node = _M_node->_M_left;
+005f9714	-     else {
+005f9714	-         _Base_ptr __y = _M_node->_M_parent;
+005f9714	-         while (_M_node == __y->_M_right) {
+005f9714	-             _M_node = __y;
+005f9714	-             __y = __y->_M_parent;
+005f9714	-         if (_M_node->_M_right != __y)
+005f9714	-             _M_node = __y;
+005f9714	-     return _M_node;
+005f9714	- template <class _Dummy> __declspec(noinline) _Rb_tree_node_base* __cdecl
+005f9714	- _Rb_global<_Dummy>::_M_decrement(_Rb_tree_node_base* _M_node)
+005f9714	-     if (_M_node->_M_color == false && _M_node->_M_parent->_M_parent == _M_node)
+005f9714	-         _M_node = _M_node->_M_right;
+005f9714	-     else if (_M_node->_M_left != 0) {
+005f9714	-         _Base_ptr __y = _M_node->_M_left;
+005f9714	-         while (__y->_M_right != 0)
+005f9714	-             __y = __y->_M_right;
+005f9714	-         _M_node = __y;
+005f9714	-     else {
+005f9714	-         _Base_ptr __y = _M_node->_M_parent;
+005f9714	-         while (_M_node == __y->_M_left) {
+005f9714	-             _M_node = __y;
+005f9714	-             __y = __y->_M_parent;
+005f9714	-         _M_node = __y;
+005f9714	-     return _M_node;
+005f9714	- struct _Rb_tree_base_iterator {
+005f9714	-     typedef _Rb_tree_node_base* _Base_ptr;
+005f9714	-     _Base_ptr _M_node;
+005f9714	-     void _M_increment() { _M_node = _Rb_global_inst::_M_increment(_M_node); }
+005f9714	-     void _M_decrement() { _M_node = _Rb_global_inst::_M_decrement(_M_node); }
+005f9714	- template <class _Tp> struct _Nonconst_traits { typedef _Tp value_type; typedef _Tp& reference; typedef _Tp* pointer; };
+005f9714	- template <class _Tp> struct _Const_traits { typedef _Tp value_type; typedef const _Tp& reference; typedef const _Tp* pointer; };
+005f9714	- template <class _Value, class _Traits> struct _Rb_tree_iterator : public _Rb_tree_base_iterator {
+005f9714	-     typedef _Rb_tree_iterator<_Value, _Traits> _Self;
+005f9714	-     typedef _Rb_tree_node<_Value>* _Link_type;
+005f9714	-     _Rb_tree_iterator() { }
+005f9714	-     _Rb_tree_iterator(_Link_type __x) { _M_node = __x; }
+005f9714	-     _Rb_tree_iterator(const _Self& __it) { _M_node = __it._M_node; }
+005f9714	-     typename _Traits::reference operator*() const { return _Link_type(_M_node)->_M_value_field; }
+005f9714	-     _Self& operator++() { _M_increment(); return *this; }
+005f9714	-     _Self& operator--() { _M_decrement(); return *this; }
+005f9714	-     bool operator==(const _Self& __y) const { return _M_node == __y._M_node; }
+005f9714	-     bool operator!=(const _Self& __y) const { return _M_node != __y._M_node; }
+005f9714	- template <class _Key, class _Value, class _KeyOfValue, class _Compare, class _Alloc>
+005f9714	- class _Rb_tree {
+005f9714	-     typedef _Rb_tree_node_base* _Base_ptr;
+005f9714	-     typedef _Rb_tree_node<_Value> _Node;
+005f9714	-     typedef _Node* _Link_type;
+005f9714	-     typedef _Key key_type;
+005f9714	-     typedef _Value value_type;
+005f9714	-     typedef _Rb_tree_iterator<value_type, _Nonconst_traits<value_type> > iterator;
+005f9714	-     typedef _Rb_tree_iterator<value_type, _Const_traits<value_type> > const_iterator;
+005f9714	-     _STLP_alloc_proxy<_Link_type, allocator<_Node> > _M_header;   // +0x00
+005f9714	-     unsigned int _M_node_count;                                    // +0x04
+005f9714	-     _Compare     _M_key_compare;                                   // +0x08
+005f9714	-     _Link_type _M_allocate_node() { return (_Link_type)malloc(sizeof(_Node)); }
+005f9714	-     void _M_deallocate_node(_Link_type __p) { if (__p != 0) free(__p); }
+005f9714	-     _Link_type _M_create_node(const value_type& __x)
+005f9714	-         _Link_type __tmp = _M_allocate_node();
+005f9714	-         new (&__tmp->_M_value_field) value_type(__x);
+005f9714	-         return __tmp;
+005f9714	-     _Link_type _M_clone_node(_Link_type __x)
+005f9714	-         _Link_type __tmp = _M_create_node(__x->_M_value_field);
+005f9714	-         __tmp->_M_color = __x->_M_color;
+005f9714	-         __tmp->_M_left = 0;
+005f9714	-         __tmp->_M_right = 0;
+005f9714	-         return __tmp;
+005f9714	-     _Link_type& _M_root() const { return (_Link_type&)_M_header._M_data->_M_parent; }
+005f9714	-     _Link_type& _M_leftmost() const { return (_Link_type&)_M_header._M_data->_M_left; }
+005f9714	-     _Link_type& _M_rightmost() const { return (_Link_type&)_M_header._M_data->_M_right; }
+005f9714	-     static _Link_type& _S_left(_Base_ptr __x) { return (_Link_type&)(__x->_M_left); }
+005f9714	-     static _Link_type& _S_right(_Base_ptr __x) { return (_Link_type&)(__x->_M_right); }
+005f9714	-     // map key access spelled directly: STLport's `_KeyOfValue()(_S_value(x))` temporary makes VC7.1 load the node key
+005f9714	-     // before v.first (2 bytes longer); the map's _Select1st reads the same `.first`.
+005f9714	-     static const _Key& _S_key(_Base_ptr __x) { return ((_Link_type)__x)->_M_value_field.first; }
+005f9714	-     iterator begin() { return iterator(_M_leftmost()); }
+005f9714	-     iterator end() { return iterator(_M_header._M_data); }
+005f9714	-     iterator _M_insert(_Base_ptr __x, _Base_ptr __y, const value_type& __v, _Base_ptr __w = 0);   // 0x005F915D
+005f9714	-     _Link_type _M_copy(_Link_type __x, _Link_type __p);
+005f9714	-     pair<iterator, bool> insert_unique(const value_type& __x);       // 0x005F91E5
+005f9714	-     iterator insert_unique(iterator __position, const value_type& __x);
+005f9714	-     unsigned int size() const { return _M_node_count; }
+005f9714	-     _Base_ptr _M_lower_bound(const key_type& __k) const;
+005f9714	-     void erase(iterator __position)
+005f9714	-         _Link_type __y = (_Link_type)_Rb_global_inst::_Rebalance_for_erase(__position._M_node,
+005f9714	-             _M_header._M_data->_M_parent, _M_header._M_data->_M_left, _M_header._M_data->_M_right);
+005f9714	-         __y->_M_value_field.~value_type();
+005f9714	-         _M_deallocate_node(__y);
+005f9714	-         --_M_node_count;
+005f9714	- template <class _Key, class _Value, class _KeyOfValue, class _Compare, class _Alloc>
+005f9714	- typename _Rb_tree<_Key, _Value, _KeyOfValue, _Compare, _Alloc>::iterator
+005f9714	- _Rb_tree<_Key, _Value, _KeyOfValue, _Compare, _Alloc>::insert_unique(iterator __position, const value_type& __v)
+005f9714	-     if (__position._M_node == _M_header._M_data->_M_left) {   // begin()
+005f9714	-         if (size() <= 0)
+005f9714	-             return insert_unique(__v).first;
+005f9714	-         if (_M_key_compare(_KeyOfValue()(__v), _S_key(__position._M_node)))
+005f9714	-             return _M_insert(__position._M_node, __position._M_node, __v);
+005f9714	-         else {
+005f9714	-             bool __comp_pos_v = _M_key_compare(_S_key(__position._M_node), _KeyOfValue()(__v));
+005f9714	-             if (__comp_pos_v == false)
+005f9714	-                 return __position;
+005f9714	-             iterator __after = __position;
+005f9714	-             ++__after;
+005f9714	-             if (__after._M_node == _M_header._M_data)
+005f9714	-                 return _M_insert(0, __position._M_node, __v, __position._M_node);
+005f9714	-             if (_M_key_compare(_KeyOfValue()(__v), _S_key(__after._M_node))) {
+005f9714	-                 if (_S_right(__position._M_node) == 0)
+005f9714	-                     return _M_insert(0, __position._M_node, __v, __position._M_node);
+005f9714	-                 else
+005f9714	-                     return _M_insert(__after._M_node, __after._M_node, __v);
+005f9714	-             else
+005f9714	-                 return insert_unique(__v).first;
+005f9714	-     else if (__position._M_node == _M_header._M_data) {   // end()
+005f9714	-         if (_M_key_compare(_S_key(_M_rightmost()), _KeyOfValue()(__v)))
+005f9714	-             return _M_insert(0, _M_rightmost(), __v, __position._M_node);
+005f9714	-         else
+005f9714	-             return insert_unique(__v).first;
+005f9714	-     else {
+005f9714	-         iterator __before = __position;
+005f9714	-         --__before;
+005f9714	-         bool __comp_v_pos = _M_key_compare(_KeyOfValue()(__v), _S_key(__position._M_node));
+005f9714	-         if (__comp_v_pos && _M_key_compare(_S_key(__before._M_node), _KeyOfValue()(__v))) {
+005f9714	-             if (_S_right(__before._M_node) == 0)
+005f9714	-                 return _M_insert(0, __before._M_node, __v, __before._M_node);
+005f9714	-             else
+005f9714	-                 return _M_insert(__position._M_node, __position._M_node, __v);
+005f9714	-         else {
+005f9714	-             iterator __after = __position;
+005f9714	-             ++__after;
+005f9714	-             bool __comp_pos_v = !__comp_v_pos;
+005f9714	-             if (!__comp_v_pos)
+005f9714	-                 __comp_pos_v = _M_key_compare(_S_key(__position._M_node), _KeyOfValue()(__v));
+005f9714	-             if ((!__comp_v_pos) && __comp_pos_v &&
+005f9714	-                 (__after._M_node == _M_header._M_data || _M_key_compare(_KeyOfValue()(__v), _S_key(__after._M_node)))) {
+005f9714	-                 if (_S_right(__position._M_node) == 0)
+005f9714	-                     return _M_insert(0, __position._M_node, __v, __position._M_node);
+005f9714	-                 else
+005f9714	-                     return _M_insert(__after._M_node, __after._M_node, __v);
+005f9714	-             else {
+005f9714	-                 if (__comp_v_pos == __comp_pos_v)
+005f9714	-                     return __position;
+005f9714	-                 else
+005f9714	-                     return insert_unique(__v).first;
+005f9714	- typedef std::pair<const CTCInventoryAbilities::EUISpellCategory, NUISystem::CComponent* > TValue;
+005f9714	- typedef std::_Rb_tree<CTCInventoryAbilities::EUISpellCategory, TValue, std::_Select1st<TValue>, std::less<CTCInventoryAbilities::EUISpellCategory >, std::allocator<TValue> > TTree;
+005f9714	- template TTree::iterator TTree::insert_unique(TTree::iterator, const TValue&);
+005f9853	- //   ++/-- going through the _Rb_global helpers; the signed key compares (jle / jl / setl). The helpers' STLport bodies sit in
+005f9853	- //   this TU as noinline stand-ins: VC7.1 then sees they write no memory and keeps v's key in a register across the steps.
+005f9853	- #pragma optimize("y", off)
+005f9853	+ //   ++/-- going through the _Rb_global helpers; the signed key compares (jle / jl / setl). The helpers' STLport bodies come
+005f9853	+ //   with stlport/fable_map.h, out of line: VC7.1 then sees they write no memory and keeps v's key in a register across the steps.
+005f9853	- extern "C" void* __cdecl malloc(unsigned int size);    // 0x00BFEA0E
+005f9853	- extern "C" void __cdecl free(void* block);              // 0x00BFEA14
+005f9853	- inline void* operator new(unsigned int, void* p) { return p; }
+005f9853	- enum EHeroAbility { EHeroAbility_FORCE_DWORD = 0x7fffffff };
+005f9853	- template <class _Tp> class allocator {
+005f9853	-     allocator() { }
+005f9853	- template <class _Tp, class _Alloc> class _STLP_alloc_proxy : public _Alloc {
+005f9853	-     _Tp _M_data;
+005f9853	- template <class _T1, class _T2> struct pair {
+005f9853	-     typedef _T1 first_type;
+005f9853	-     typedef _T2 second_type;
+005f9853	-     _T1 first;
+005f9853	-     _T2 second;
+005f9853	-     pair(const _T1& __a, const _T2& __b) : first(__a), second(__b) { }
+005f9853	-     template <class _U1, class _U2> pair(const pair<_U1, _U2>& __p) : first(__p.first), second(__p.second) { }
+005f9853	-     pair(const pair<_T1, _T2>& __o) : first(__o.first), second(__o.second) { }
+005f9853	- template <class _T1, class _T2>
+005f9853	- inline bool __fastcall operator<(const pair<_T1, _T2>& __x, const pair<_T1, _T2>& __y)
+005f9853	-     return __x.first < __y.first || (!(__y.first < __x.first) && __x.second < __y.second);
+005f9853	+ template _Rb_tree<EHeroAbility, pair<const EHeroAbility, NUISystem::CComponent*>, _Select1st<pair<const EHeroAbility, NUISystem::CComponent*> >, less<EHeroAbility>, allocator<pair<const EHeroAbility, NUISystem::CComponent*> > >::iterator _Rb_tree<EHeroAbility, pair<const EHeroAbility, NUISystem::CComponent*>, _Select1st<pair<const EHeroAbility, NUISystem::CComponent*> >, less<EHeroAbility>, allocator<pair<const EHeroAbility, NUISystem::CComponent*> > >::insert_unique(_Rb_tree<EHeroAbility, pair<const EHeroAbility, NUISystem::CComponent*>, _Select1st<pair<const EHeroAbility, NUISystem::CComponent*> >, less<EHeroAbility>, allocator<pair<const EHeroAbility, NUISystem::CComponent*> > >::iterator, const pair<const EHeroAbility, NUISystem::CComponent*>&);
+005f9853	- template <class _Tp> struct less {
+005f9853	-     bool operator()(const _Tp& __x, const _Tp& __y) const { return __x < __y; }
+005f9853	- template <class _Tp> struct _Identity {
+005f9853	-     const _Tp& operator()(const _Tp& __x) const { return __x; }
+005f9853	- template <class _Pair> struct _Select1st {
+005f9853	-     const typename _Pair::first_type& operator()(const _Pair& __x) const { return __x.first; }
+005f9853	- struct _Rb_tree_node_base {
+005f9853	-     typedef bool _Color_type;
+005f9853	-     typedef _Rb_tree_node_base* _Base_ptr;
+005f9853	-     _Color_type _M_color;                               // +0x00
+005f9853	-     _Base_ptr   _M_parent;                              // +0x04
+005f9853	-     _Base_ptr   _M_left;                                // +0x08
+005f9853	-     _Base_ptr   _M_right;                               // +0x0C
+005f9853	- template <class _Value> struct _Rb_tree_node : public _Rb_tree_node_base {
+005f9853	-     _Value _M_value_field;                              // +0x10
+005f9853	- template <class _Dummy> class _Rb_global {
+005f9853	-     typedef _Rb_tree_node_base* _Base_ptr;
+005f9853	-     static void __cdecl _Rebalance(_Base_ptr __x, _Base_ptr& __root);                         // 0x0042971D
+005f9853	-     static _Base_ptr __cdecl _Rebalance_for_erase(_Base_ptr __z, _Base_ptr& __root,
+005f9853	-                                                   _Base_ptr& __leftmost, _Base_ptr& __rightmost);   // 0x0042A34E
+005f9853	-     static _Base_ptr __cdecl _M_increment(_Base_ptr __x);                                    // 0x004292C0
+005f9853	-     static _Base_ptr __cdecl _M_decrement(_Base_ptr __x);                                    // 0x004294E2
+005f9853	- typedef _Rb_global<bool> _Rb_global_inst;
+005f9853	- // STLport 4.6 _tree.c bodies, kept out of line (retail calls them): visible in the TU, VC7.1 sees they write no memory
+005f9853	- template <class _Dummy> __declspec(noinline) _Rb_tree_node_base* __cdecl
+005f9853	- _Rb_global<_Dummy>::_M_increment(_Rb_tree_node_base* _M_node)
+005f9853	-     if (_M_node->_M_right != 0) {
+005f9853	-         _M_node = _M_node->_M_right;
+005f9853	-         while (_M_node->_M_left != 0)
+005f9853	-             _M_node = _M_node->_M_left;
+005f9853	-     else {
+005f9853	-         _Base_ptr __y = _M_node->_M_parent;
+005f9853	-         while (_M_node == __y->_M_right) {
+005f9853	-             _M_node = __y;
+005f9853	-             __y = __y->_M_parent;
+005f9853	-         if (_M_node->_M_right != __y)
+005f9853	-             _M_node = __y;
+005f9853	-     return _M_node;
+005f9853	- template <class _Dummy> __declspec(noinline) _Rb_tree_node_base* __cdecl
+005f9853	- _Rb_global<_Dummy>::_M_decrement(_Rb_tree_node_base* _M_node)
+005f9853	-     if (_M_node->_M_color == false && _M_node->_M_parent->_M_parent == _M_node)
+005f9853	-         _M_node = _M_node->_M_right;
+005f9853	-     else if (_M_node->_M_left != 0) {
+005f9853	-         _Base_ptr __y = _M_node->_M_left;
+005f9853	-         while (__y->_M_right != 0)
+005f9853	-             __y = __y->_M_right;
+005f9853	-         _M_node = __y;
+005f9853	-     else {
+005f9853	-         _Base_ptr __y = _M_node->_M_parent;
+005f9853	-         while (_M_node == __y->_M_left) {
+005f9853	-             _M_node = __y;
+005f9853	-             __y = __y->_M_parent;
+005f9853	-         _M_node = __y;
+005f9853	-     return _M_node;
+005f9853	- struct _Rb_tree_base_iterator {
+005f9853	-     typedef _Rb_tree_node_base* _Base_ptr;
+005f9853	-     _Base_ptr _M_node;
+005f9853	-     void _M_increment() { _M_node = _Rb_global_inst::_M_increment(_M_node); }
+005f9853	-     void _M_decrement() { _M_node = _Rb_global_inst::_M_decrement(_M_node); }
+005f9853	- template <class _Tp> struct _Nonconst_traits { typedef _Tp value_type; typedef _Tp& reference; typedef _Tp* pointer; };
+005f9853	- template <class _Tp> struct _Const_traits { typedef _Tp value_type; typedef const _Tp& reference; typedef const _Tp* pointer; };
+005f9853	- template <class _Value, class _Traits> struct _Rb_tree_iterator : public _Rb_tree_base_iterator {
+005f9853	-     typedef _Rb_tree_iterator<_Value, _Traits> _Self;
+005f9853	-     typedef _Rb_tree_node<_Value>* _Link_type;
+005f9853	-     _Rb_tree_iterator() { }
+005f9853	-     _Rb_tree_iterator(_Link_type __x) { _M_node = __x; }
+005f9853	-     _Rb_tree_iterator(const _Self& __it) { _M_node = __it._M_node; }
+005f9853	-     typename _Traits::reference operator*() const { return _Link_type(_M_node)->_M_value_field; }
+005f9853	-     _Self& operator++() { _M_increment(); return *this; }
+005f9853	-     _Self& operator--() { _M_decrement(); return *this; }
+005f9853	-     bool operator==(const _Self& __y) const { return _M_node == __y._M_node; }
+005f9853	-     bool operator!=(const _Self& __y) const { return _M_node != __y._M_node; }
+005f9853	- template <class _Key, class _Value, class _KeyOfValue, class _Compare, class _Alloc>
+005f9853	- class _Rb_tree {
+005f9853	-     typedef _Rb_tree_node_base* _Base_ptr;
+005f9853	-     typedef _Rb_tree_node<_Value> _Node;
+005f9853	-     typedef _Node* _Link_type;
+005f9853	-     typedef _Key key_type;
+005f9853	-     typedef _Value value_type;
+005f9853	-     typedef _Rb_tree_iterator<value_type, _Nonconst_traits<value_type> > iterator;
+005f9853	-     typedef _Rb_tree_iterator<value_type, _Const_traits<value_type> > const_iterator;
+005f9853	-     _STLP_alloc_proxy<_Link_type, allocator<_Node> > _M_header;   // +0x00
+005f9853	-     unsigned int _M_node_count;                                    // +0x04
+005f9853	-     _Compare     _M_key_compare;                                   // +0x08
+005f9853	-     _Link_type _M_allocate_node() { return (_Link_type)malloc(sizeof(_Node)); }
+005f9853	-     void _M_deallocate_node(_Link_type __p) { if (__p != 0) free(__p); }
+005f9853	-     _Link_type _M_create_node(const value_type& __x)
+005f9853	-         _Link_type __tmp = _M_allocate_node();
+005f9853	-         new (&__tmp->_M_value_field) value_type(__x);
+005f9853	-         return __tmp;
+005f9853	-     _Link_type _M_clone_node(_Link_type __x)
+005f9853	-         _Link_type __tmp = _M_create_node(__x->_M_value_field);
+005f9853	-         __tmp->_M_color = __x->_M_color;
+005f9853	-         __tmp->_M_left = 0;
+005f9853	-         __tmp->_M_right = 0;
+005f9853	-         return __tmp;
+005f9853	-     _Link_type& _M_root() const { return (_Link_type&)_M_header._M_data->_M_parent; }
+005f9853	-     _Link_type& _M_leftmost() const { return (_Link_type&)_M_header._M_data->_M_left; }
+005f9853	-     _Link_type& _M_rightmost() const { return (_Link_type&)_M_header._M_data->_M_right; }
+005f9853	-     static _Link_type& _S_left(_Base_ptr __x) { return (_Link_type&)(__x->_M_left); }
+005f9853	-     static _Link_type& _S_right(_Base_ptr __x) { return (_Link_type&)(__x->_M_right); }
+005f9853	-     // map key access spelled directly: STLport's `_KeyOfValue()(_S_value(x))` temporary makes VC7.1 load the node key
+005f9853	-     // before v.first (2 bytes longer); the map's _Select1st reads the same `.first`.
+005f9853	-     static const _Key& _S_key(_Base_ptr __x) { return ((_Link_type)__x)->_M_value_field.first; }
+005f9853	-     iterator begin() { return iterator(_M_leftmost()); }
+005f9853	-     iterator end() { return iterator(_M_header._M_data); }
+005f9853	-     iterator _M_insert(_Base_ptr __x, _Base_ptr __y, const value_type& __v, _Base_ptr __w = 0);   // 0x005F926B
+005f9853	-     _Link_type _M_copy(_Link_type __x, _Link_type __p);
+005f9853	-     pair<iterator, bool> insert_unique(const value_type& __x);       // 0x005F92F3
+005f9853	-     iterator insert_unique(iterator __position, const value_type& __x);
+005f9853	-     unsigned int size() const { return _M_node_count; }
+005f9853	-     _Base_ptr _M_lower_bound(const key_type& __k) const;
+005f9853	-     void erase(iterator __position)
+005f9853	-         _Link_type __y = (_Link_type)_Rb_global_inst::_Rebalance_for_erase(__position._M_node,
+005f9853	-             _M_header._M_data->_M_parent, _M_header._M_data->_M_left, _M_header._M_data->_M_right);
+005f9853	-         __y->_M_value_field.~value_type();
+005f9853	-         _M_deallocate_node(__y);
+005f9853	-         --_M_node_count;
+005f9853	- template <class _Key, class _Value, class _KeyOfValue, class _Compare, class _Alloc>
+005f9853	- typename _Rb_tree<_Key, _Value, _KeyOfValue, _Compare, _Alloc>::iterator
+005f9853	- _Rb_tree<_Key, _Value, _KeyOfValue, _Compare, _Alloc>::insert_unique(iterator __position, const value_type& __v)
+005f9853	-     if (__position._M_node == _M_header._M_data->_M_left) {   // begin()
+005f9853	-         if (size() <= 0)
+005f9853	-             return insert_unique(__v).first;
+005f9853	-         if (_M_key_compare(_KeyOfValue()(__v), _S_key(__position._M_node)))
+005f9853	-             return _M_insert(__position._M_node, __position._M_node, __v);
+005f9853	-         else {
+005f9853	-             bool __comp_pos_v = _M_key_compare(_S_key(__position._M_node), _KeyOfValue()(__v));
+005f9853	-             if (__comp_pos_v == false)
+005f9853	-                 return __position;
+005f9853	-             iterator __after = __position;
+005f9853	-             ++__after;
+005f9853	-             if (__after._M_node == _M_header._M_data)
+005f9853	-                 return _M_insert(0, __position._M_node, __v, __position._M_node);
+005f9853	-             if (_M_key_compare(_KeyOfValue()(__v), _S_key(__after._M_node))) {
+005f9853	-                 if (_S_right(__position._M_node) == 0)
+005f9853	-                     return _M_insert(0, __position._M_node, __v, __position._M_node);
+005f9853	-                 else
+005f9853	-                     return _M_insert(__after._M_node, __after._M_node, __v);
+005f9853	-             else
+005f9853	-                 return insert_unique(__v).first;
+005f9853	-     else if (__position._M_node == _M_header._M_data) {   // end()
+005f9853	-         if (_M_key_compare(_S_key(_M_rightmost()), _KeyOfValue()(__v)))
+005f9853	-             return _M_insert(0, _M_rightmost(), __v, __position._M_node);
+005f9853	-         else
+005f9853	-             return insert_unique(__v).first;
+005f9853	-     else {
+005f9853	-         iterator __before = __position;
+005f9853	-         --__before;
+005f9853	-         bool __comp_v_pos = _M_key_compare(_KeyOfValue()(__v), _S_key(__position._M_node));
+005f9853	-         if (__comp_v_pos && _M_key_compare(_S_key(__before._M_node), _KeyOfValue()(__v))) {
+005f9853	-             if (_S_right(__before._M_node) == 0)
+005f9853	-                 return _M_insert(0, __before._M_node, __v, __before._M_node);
+005f9853	-             else
+005f9853	-                 return _M_insert(__position._M_node, __position._M_node, __v);
+005f9853	-         else {
+005f9853	-             iterator __after = __position;
+005f9853	-             ++__after;
+005f9853	-             bool __comp_pos_v = !__comp_v_pos;
+005f9853	-             if (!__comp_v_pos)
+005f9853	-                 __comp_pos_v = _M_key_compare(_S_key(__position._M_node), _KeyOfValue()(__v));
+005f9853	-             if ((!__comp_v_pos) && __comp_pos_v &&
+005f9853	-                 (__after._M_node == _M_header._M_data || _M_key_compare(_KeyOfValue()(__v), _S_key(__after._M_node)))) {
+005f9853	-                 if (_S_right(__position._M_node) == 0)
+005f9853	-                     return _M_insert(0, __position._M_node, __v, __position._M_node);
+005f9853	-                 else
+005f9853	-                     return _M_insert(__after._M_node, __after._M_node, __v);
+005f9853	-             else {
+005f9853	-                 if (__comp_v_pos == __comp_pos_v)
+005f9853	-                     return __position;
+005f9853	-                 else
+005f9853	-                     return insert_unique(__v).first;
+005f9853	- typedef std::pair<const EHeroAbility, NUISystem::CComponent* > TValue;
+005f9853	- typedef std::_Rb_tree<EHeroAbility, TValue, std::_Select1st<TValue>, std::less<EHeroAbility >, std::allocator<TValue> > TTree;
+005f9853	- template TTree::iterator TTree::insert_unique(TTree::iterator, const TValue&);
+0064a3a1	- #pragma optimize("y", off)
+00656d5e	- #pragma optimize("y", off)
+00656d5e	- class CCharString { public: void* PStringData; };
+0065fa0a	- //   (frame pointer kept, optimize("y", off)).
+0065fa0a	+ //   (frame pointer kept, optimize("s", on)).
+0065fa0a	- #pragma optimize("y", off)
+0065fa0a	- #pragma optimize("s", on)
+0065fa0a	+ #pragma optimize("s", on)   // after the includes: their inline functions are compiled in the mode of the place where they stand, for speed as in Fable.exe
+0065fa34	- //   (frame pointer kept, optimize("y", off)).
+0065fa34	+ //   (frame pointer kept, optimize("s", on)).
+0065fa34	- #pragma optimize("y", off)
+0065fa34	- #pragma optimize("s", on)
+0065fa34	+ #pragma optimize("s", on)   // after the includes: their inline functions are compiled in the mode of the place where they stand, for speed as in Fable.exe
+0065fa88	- //   (frame pointer kept, optimize("y", off)).
+0065fa88	+ //   (frame pointer kept, optimize("s", on)).
+0065fa88	- #pragma optimize("y", off)
+0065fa88	- #pragma optimize("s", on)
+0065fa88	+ #pragma optimize("s", on)   // after the includes: their inline functions are compiled in the mode of the place where they stand, for speed as in Fable.exe
+0065fab2	- //   (frame pointer kept, optimize("y", off)).
+0065fab2	+ //   (frame pointer kept, optimize("s", on)).
+0065fab2	- #pragma optimize("y", off)
+0065fab2	- #pragma optimize("s", on)
+0065fab2	+ #pragma optimize("s", on)   // after the includes: their inline functions are compiled in the mode of the place where they stand, for speed as in Fable.exe
+0066000a	- #pragma optimize("s", on)
+0066000a	- #pragma optimize("y", off)
+0066000a	+ #pragma optimize("s", on)   // after the includes: their inline functions are compiled in the mode of the place where they stand, for speed as in Fable.exe
+00660b5d	- #pragma optimize("y", off)
+00660b5d	- #pragma optimize("s", on)
+00660b5d	+ #pragma optimize("s", on)   // after the includes: their inline functions are compiled in the mode of the place where they stand, for speed as in Fable.exe
+007884f5	- #pragma optimize("y", off)
+007893ae	- #pragma optimize("y", off)
+007bc004	- // Same-TU recipe (landed sibling 0x007BBB3B, same pragmas): FABLE_RETAIL_CRIGHTHANDEDSET_CTOR_INLINE (the CRightHandedSet temporary keeps
+007bc004	+ // Same-TU recipe (landed sibling 0x007BBB3B): FABLE_RETAIL_CRIGHTHANDEDSET_CTOR_INLINE (the CRightHandedSet temporary keeps
+007bc004	- //   FABLE_RETAIL_C3DVECTOR_CROSS_MEMBER_XY_GROUP (the member Cross text that sibling landed with: puts `fild ConstantFPS` ahead of the
+007bc004	- //   PShotDef reload and `mov ecx,ebx` after `push eax`, 0x007BC115..0x007BC128).
+007bc004	+ //   the member Cross of 0x00C25860 (the three CROSS switches of that row: Cross calls operator^, each component has its first product in a bracket),
+007bc004	+ //   which puts `fild ConstantFPS` ahead of the PShotDef reload and `mov ecx,ebx` after `push eax`, 0x007BC115..0x007BC128. The unused copy of
+007bc004	+ //   Cross in this object equals 0x00C25860 with it.
+007bc004	- #ifdef _MSC_VER
+007bc004	- #pragma optimize("y", off)
+007bc004	- #pragma optimize("s", on)
+007bc004	- #endif
+007bc004	+ #ifdef _MSC_VER
+007bc004	+ #pragma optimize("s", on)   // after the includes: their inline functions are compiled in the mode of the place where they stand, for speed as in Fable.exe
+007bc004	+ #endif
+00cbf6dc	- #pragma optimize("y", off)
+00cbf6dc	- class CCharString { public:
+00cbf6dc	-     void* PStringData;
+00cbf6dc	-     CCharString(const char* text, long length = -1);   // 0x0099EBF0
+00cbf6dc	-     ~CCharString();                                    // 0x0099EAE0
+00cbf6dc	- void operator delete(void* p);                          // 0x00BFE9BC (MSVCR71)
+00cbf6dc	- template <class _Tp> class allocator { public: allocator() { } };
+00cbf6dc	- template <class _Value, class _Tp, class _MaybeReboundAlloc>
+00cbf6dc	- class _STLP_alloc_proxy : public _MaybeReboundAlloc { public: _Value _M_data; };
+00cbf6dc	- template <class _Tp, class _Alloc> class _Vector_base { public:
+00cbf6dc	-     _Tp* _M_start;
+00cbf6dc	-     _Tp* _M_finish;
+00cbf6dc	-     _STLP_alloc_proxy<_Tp*, _Tp, _Alloc> _M_end_of_storage;
+00cbf6dc	- template <class _Tp, class _Alloc = allocator<_Tp> > class vector : public _Vector_base<_Tp, _Alloc> { public:
+00cbf6dc	-     typedef unsigned int size_type;
+00cbf6dc	-     typedef const _Tp& const_reference;
+00cbf6dc	-     size_type size() const { return size_type(this->_M_finish - this->_M_start); }
+00cbf6dc	-     const_reference operator[](size_type __n) const { return *(this->_M_start + __n); }
+00cd300b	- //   frame-pointer size TU (`optimize("y",off)` + `("s",on)`).
+00cd300b	+ //   frame-pointer size TU (`optimize("s", on)` keeps the frame pointer here).
+00cd300b	- #pragma optimize("y", off)
+00cd3093	- #pragma optimize("y", off)
