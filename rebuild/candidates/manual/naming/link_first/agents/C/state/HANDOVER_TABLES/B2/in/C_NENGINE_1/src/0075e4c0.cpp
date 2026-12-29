@@ -18,7 +18,7 @@
 //   SelectedKeyCamera +0x74, MyMessages +0x98 (4-byte list), MessageToBeSent +0x9c, Tension +0xa4, TimeToPlay +0xac, ValidAnimList +0xc0
 //   (set<long>, header node pointer); offsets confirmed by the retail reads [edi+0xac] / [edi+0xa4] / [edi+0xc0] / [edi+0x68] / [eax+0x74].
 // Shape: the two-argument Transfer is FABLE_RETAIL_CPERSISTCONTEXT_NAMED_DEFAULTS (name converted first, then GetDefaultVal); the
-//   Transfer<T> switch bodies sit above the caller under `#pragma auto_inline(off)` (chunk 824) so VC7.1 hoists the zero default
+//   Transfer<T> switch bodies sit above the caller (chunk 824) so VC7.1 hoists the zero default
 //   temporaries of both key loops into their preheaders; the load arm's AnimationSpeed / RollAngle are explicit three-argument
 //   Transfers (their pushes precede the name build, 0x0075EC90 / 0x0075ECC7); the anim index and its symbol are named locals (anim,
 //   anim_name in FableWin.pdb); the save index is `GFIntToCharString(index++)`.
@@ -60,7 +60,6 @@ template <> inline CCharString __fastcall CPersistContext::GetDefaultVal<CCharSt
 template <> inline float __fastcall CPersistContext::GetDefaultVal<float>() { return 0.0f; }
 template <> inline C3DVector __fastcall CPersistContext::GetDefaultVal<C3DVector>() { return C3DVector(0.0f, 0.0f, 0.0f); }
 
-#pragma auto_inline(off)
 template <> void CPersistContext::Transfer<float>(const char* name, float& value, const float& defaultValue)
 {
     CheckCRC(name);
@@ -175,7 +174,6 @@ template <> void CPersistContext::Transfer<CCharString>(const char* name, CCharS
         __assume(0);
     }
 }
-#pragma auto_inline(on)
 
 extern template void std::vector<CCharString>::_M_insert_overflow(CCharString*, const CCharString&, const std::__false_type&, unsigned int, bool);   // 0x00433530, called, not copied here
 extern template void std::vector<CTCCameraPointScriptedSpline::CKeyCamera>::_M_insert_overflow(CTCCameraPointScriptedSpline::CKeyCamera*, const CTCCameraPointScriptedSpline::CKeyCamera&, const std::__false_type&, unsigned int, bool);   // 0x0075F860, called, not copied here

@@ -156,3 +156,6 @@ A check that prints too much is NEVER answered with an own copy of the check. It
 
 ## Added 11:50 (main): bodies written twice
 Before "prepared", "checked" and "cured": `python3 $S/swarm/twicebody.py KITINPUT TREE`. It lists members and function templates whose body stands in two or more rows of the kit. A line NEW is cured (landed switch first, else once in the shared header behind a switch) or stands in the README with the measured length; as_at_HEAD lines get one try too.
+
+## Added 11:27: noinline / auto_inline in a row
+Take every `__declspec(noinline)` and `#pragma auto_inline` line of an own source away once, on a trial object: when all functions, copies and call targets stay the same, the line goes; when not, the README says what happens without it (C_NENGINE_1: three of four rows did not need them).

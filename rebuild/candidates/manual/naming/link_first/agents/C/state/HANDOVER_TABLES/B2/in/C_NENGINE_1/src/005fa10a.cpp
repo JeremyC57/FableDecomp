@@ -22,10 +22,10 @@ class CHeroAbilityDef;
 // copies of 0x005F79F7 and 0x005F7A1D came out in frame-pointer form; here they equal their homes.
 #pragma optimize("s", on)
 namespace std {
-template<> inline __declspec(noinline) CDefPointer<const CHeroAbilityDef>* __fastcall __uninitialized_copy(CDefPointer<const CHeroAbilityDef>* first,CDefPointer<const CHeroAbilityDef>* last,CDefPointer<const CHeroAbilityDef>* result,const __false_type&) {
+template<> inline CDefPointer<const CHeroAbilityDef>* __fastcall __uninitialized_copy(CDefPointer<const CHeroAbilityDef>* first,CDefPointer<const CHeroAbilityDef>* last,CDefPointer<const CHeroAbilityDef>* result,const __false_type&) {
     CDefPointer<const CHeroAbilityDef>* cur=result;for(;first!=last;++first,++cur) _Construct(&*cur,*first);return cur;
 }
-template<> inline __declspec(noinline) CDefPointer<const CHeroAbilityDef>* __fastcall __uninitialized_fill_n(CDefPointer<const CHeroAbilityDef>* first,unsigned int n,const CDefPointer<const CHeroAbilityDef>& x,const __false_type&) {
+template<> inline CDefPointer<const CHeroAbilityDef>* __fastcall __uninitialized_fill_n(CDefPointer<const CHeroAbilityDef>* first,unsigned int n,const CDefPointer<const CHeroAbilityDef>& x,const __false_type&) {
     CDefPointer<const CHeroAbilityDef>* cur=first;for(;n>0;--n,++cur) _Construct(&*cur,x);return cur;
 }
 }

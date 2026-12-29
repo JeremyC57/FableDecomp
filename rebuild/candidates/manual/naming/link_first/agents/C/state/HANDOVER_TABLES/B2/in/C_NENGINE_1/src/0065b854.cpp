@@ -101,10 +101,9 @@
 // The TU's own out-of-line template body (retail COMDAT): std::find<const EVillageTaskType*, EVillageTaskType> 0x0065E5A4 ->
 // std::__find 0x0065D9EE (STLport 4.6 _algobase.c).
 template <class T> bool __fastcall IS_THING_ALIVE(const T& thing);
-#pragma auto_inline(off)
 namespace std {
 template <class _RandomAccessIter, class _Tp>
-__declspec(noinline) _RandomAccessIter __fastcall __find(_RandomAccessIter __first, _RandomAccessIter __last, const _Tp& __val,
+_RandomAccessIter __fastcall __find(_RandomAccessIter __first, _RandomAccessIter __last, const _Tp& __val,
                                                          const random_access_iterator_tag&)
 {
     int __trip_count = (__last - __first) >> 2;
@@ -133,12 +132,11 @@ __declspec(noinline) _RandomAccessIter __fastcall __find(_RandomAccessIter __fir
     }
 }
 template <class _InputIter, class _Tp>
-__declspec(noinline) _InputIter __fastcall find(_InputIter __first, _InputIter __last, const _Tp& __val)
+_InputIter __fastcall find(_InputIter __first, _InputIter __last, const _Tp& __val)
 {
     return __find(__first, __last, __val, random_access_iterator_tag());
 }
 }
-#pragma auto_inline(on)
 void CTCVillage::AddThingToVillage(CThing& thing)
 {
     CTCVillageMember* villageMember;
