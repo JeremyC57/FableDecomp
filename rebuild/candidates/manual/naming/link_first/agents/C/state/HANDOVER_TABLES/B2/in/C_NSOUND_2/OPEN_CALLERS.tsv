@@ -1,0 +1,19 @@
+caller	home	name used	name of the home	later kit
+00c168b0	01211d48	__ehhandler$??0PKCWideString@@QAE@PBG@Z	None	none yet
+00c16900	01211d5a	__ehhandler$??0PKCWideString@@QAE@ABV0@@Z	None	none yet
+00c169d0	01211d08	__ehhandler$?Resize@?$PKCAutoDeleteArray@G@@QAEXK@Z	None	none yet
+00c16b10	01211d28	__ehhandler$??A?$PKCAutoDeleteArray@G@@QAEAAGK@Z	None	none yet
+00c2d2f0	01213ae7	__ehhandler$??0CInstanceManager@@QAE@PAVPKCFileManager@@ABUPKCBufferedReaderParams@@KKKM@Z	None	none yet
+00c354a0	012143cb	__ehhandler$??1PKCThreadManager@@QAE@XZ	None	none yet
+00c47f10	00c628a0	?GetLength@CPKDecompressedStream@@QAEJXZ	?ForwardToMemberVirtualIfSet_00c628a0@CAIBrain@@QAEHXZ	none yet
+00c47f10	01215939	__ehhandler$?Run@CASyncDecoderWorker@@UAEXXZ	None	none yet
+00c48220	01215956	__ehhandler$??1CASyncDecoderWorker@@QAE@XZ	None	none yet
+00c48300	0121597a	__ehhandler$?RequestSeek@CASyncDecoder@@QAEXJMJPAUCDecoderSeekReplyMailbox@@@Z	None	none yet
+00c483a0	0121598c	__ehhandler$?RequestRead@CASyncDecoder@@QAEXPAVCCodaFrame@@PAUCDecoderReadReplyMailbox@@@Z	None	none yet
+00c48430	0121599e	__ehhandler$?RequestExit@CASyncDecoder@@QAEXPAUCDecoderExitReplyMailbox@@@Z	None	none yet
+00c484b0	012159b0	__ehhandler$?RequestOpen@CASyncDecoder@@QAEXPAVPKCFileManager@@PBGABUPKCBufferedReaderParams@@PAUCDecoderOpenReplyMailbox@@@Z	None	none yet
+00c48560	012159c2	__ehhandler$?RequestClose@CASyncDecoder@@QAEXPAUCDecoderCloseReplyMailbox@@@Z	None	none yet
+00c485e0	012159d7	__ehhandler$??0CASyncDecoderWorker@@QAE@XZ	None	none yet
+00c48800	012157f8	__ehhandler$??0?$PKCMailbox@USDecoderMessage@@@@QAE@PAV?$PKCQueue@USDecoderMessage@@@@J@Z	None	none yet
+00c48860	01215839	__ehhandler$?Receive@?$PKCMailbox@USDecoderMessage@@@@QAE?AUSDecoderMessage@@XZ	None	none yet
+00c48960	01215858	__ehhandler$?Send@?$PKCMailbox@USDecoderMessage@@@@QAEJPBUSDecoderMessage@@@Z	None	none yet

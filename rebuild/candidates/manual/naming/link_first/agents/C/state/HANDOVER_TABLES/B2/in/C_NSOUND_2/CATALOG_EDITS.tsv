@@ -1,0 +1,48 @@
+address	field	old	new
+00c167e0	Module	_global	PKCWideString
+00c16800	Module	_global	PKCWideString
+00c16820	Module	PKCWideString_00c16820	PKCWideString
+00c16890	Module	_global	PKCWideString
+00c168a0	Module	_global	PKCWideString
+00c168b0	Module	_unattributed	PKCWideString
+00c16900	Module	_unattributed	PKCWideString
+00c16950	Module	CIntelligentPointer<CThingCreatureBase>	PKCWideString
+00c169d0	Module	PKCAutoDeleteArray	PKCAutoDeleteArray<unsigned short>
+00c16b10	Module	PKCAutoDeleteArray	PKCAutoDeleteArray<unsigned short>
+00c354a0	Module	_unattributed	PKCThreadManager
+00c38510	Module	CRampedParamOwner_00c38510	CSoundAtmosChannel
+00c38830	Module	CAnimFilterNoGroup	CInstance
+00c38840	Module	CAnimFilterNoGroup	CInstance
+00c38870	Module	_global	CInstance
+00c38880	Module	_global	CInstance
+00c38890	Module	_global	CInstance
+00c38a20	Module	CTCActivationReceptorBase	CInstance
+00c38cd0	Module	CSlotRequest_00c38cd0	CInstance
+00c3a8f0	Module	CRampedParam_00c3a8f0	CInterpolatedFloat
+00c46f40	Module	_unattributed	CAmbientSource
+00c47eb0	Module	GetAnimFilter	SDecoderMessage
+00c47ec0	Module	GetAnimFilter	SDecoderMessage
+00c47ed0	Module	GetAnimFilter	SDecoderMessage
+00c47ee0	Module	GetAnimFilter	SDecoderMessage
+00c47ef0	Module	GetAnimFilter	SDecoderMessage
+00c47f00	Module	CAIStateGroup_BirdFlyToFood_00c48300	CASyncDecoder
+00c47f10	Module	CAsyncDecoder_00c48640	CASyncDecoderWorker
+00c48220	Module	CVtable_012b8034	CASyncDecoderWorker
+00c48300	Module	_unattributed	CASyncDecoder
+00c483a0	Module	_unattributed	CASyncDecoder
+00c48430	Module	_unattributed	CASyncDecoder
+00c484b0	Module	_unattributed	CASyncDecoder
+00c48560	Module	_unattributed	CASyncDecoder
+00c485e0	Module	_unattributed	CASyncDecoderWorker
+00c48770	Module	SCreatureRecord_00c48770	SOpenArgs
+00c48800	Module	_unattributed	PKCMailbox<SDecoderMessage>
+00c48860	Module	_unattributed	PKCMailbox<SDecoderMessage>
+00c48960	Module	_unattributed	PKCMailbox<SDecoderMessage>
+00c48d90	Module	CPointerHolder_00c48d90	SOpenArgs
+00c48de0	Module	_gapscan	PKCStaticQueue<SDecoderMessage>
+00c48df0	Module	_gapscan	PKCStaticQueue<SDecoderMessage>
+00c48f20	Module	CAIStateGroup_HoverHornetQueen	PKCStaticQueue<SDecoderMessage>
+00c49100	Module	SQueuedSoundEvent	SDecoderMessage
+00c4bb00	Module	PKCStaticQueue	PKCStaticQueue<unsigned long>
+00c4be80	Module	PKCStaticQueue	PKCStaticQueue<unsigned long>
+00c38a20	PassPattern	AddTrigger_PASS	00c38a20_TEST PASS

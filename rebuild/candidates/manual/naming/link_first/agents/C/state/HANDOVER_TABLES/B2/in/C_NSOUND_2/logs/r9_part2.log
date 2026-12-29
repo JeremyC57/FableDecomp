@@ -1,0 +1,48 @@
+== run1 on 4c8d6bf9419e4d7250b7866455a03f9bd7a739ad 11:20
+72
+72
+00c1682
+RUN1DONE
+== objects unlike those before 29 December, 11:50 11:26
+n 00c48f80 differs
+== tries 11:26
+none.obj built
+     72 LINK_FAIL
+NOOBJDONE
+HCDONE
+== joined 11:46
+joined rows 83 objects 166 missing 0
+== fill 11:51
+72 rows 10 headers 157 pairs 48 own names
+('00c4bb00', 'Module', 'PKCStaticQueue', 'PKCStaticQueue<unsigned long>')
+('00c4be80', 'Module', 'PKCStaticQueue', 'PKCStaticQueue<unsigned long>')
+('00c4bb00', 'name', 'PKCStaticQueue<SReadRequest>::~PKCStaticQueue', 'PKCStaticQueue<unsigned long>::~PKCStaticQueue')
+('00c4be80', 'name', 'PKCStaticQueue<SReadRequest>::PKCStaticQueue', 'PKCStaticQueue<unsigned long>::PKCStaticQueue')
+('00c4bb00', '??_7?$PKCStaticQueue@USReadRequest@@@@6B@', '012b8364', '??_7?$PKCStaticQueue@K@@6B@')
+('00c4be80', '??_7?$PKCQueue@USReadRequest@@@@6B@', '?', '??_7?$PKCQueue@K@@6B@ ??_7?$PKCStaticQueue@K@@6B@')
+('00c4be80', '??_7?$PKCStaticQueue@USReadRequest@@@@6B@', '012b8364', '??_7?$PKCQueue@K@@6B@ ??_7?$PKCStaticQueue@K@@6B@')
+NO LINE 00c4be80 ??_7?$PKCQueue@USReadRequest@@@@6B@ ? ??_7?$PKCQueue@K@@6B@ ??_7?$PKCStaticQueue@K@@6B@
+NO LINE 00c4be80 ??_7?$PKCStaticQueue@USReadRequest@@@@6B@ 012b8364 ??_7?$PKCQueue@K@@6B@ ??_7?$PKCStaticQueue@K@@6B@
+joining rows 83 lines 161 rows with lines 43
+unwind rows of renamed parents: 24, missing in the kit 4
+== retail 11:51
+     72 EQUAL
+     83 EQUAL
+== unwind 11:58
+UNWIND TESTS 45 not PASS 0
+61 rows; whole object equal under the map: 26
+01211d00 00c169d0 | FAIL COMDAT selection of the leaf: NODUPLICATES v ANY (no line for 00c169d0 in HOME_CHANGE.tsv) | FAIL COMDAT selection of the leaf: NODUPLICATES v ANY (HOME_CHANGE.tsv: two lines for 00c169d0)
+01211d20 00c16b10 | FAIL COMDAT selection of the leaf: NODUPLICATES v ANY (no line for 00c16b10 in HOME_CHANGE.tsv) | FAIL COMDAT selection of the leaf: NODUPLICATES v ANY (HOME_CHANGE.tsv: two lines for 00c169d0)
+01215810 00c48860 | FAIL COMDAT selection of the leaf: NODUPLICATES v ANY (no line for 00c48860 in HOME_CHANGE.tsv) | FAIL COMDAT selection of the leaf: NODUPLICATES v ANY (HOME_CHANGE.tsv: two lines for 00c169d0)
+01215818 00c48860 | FAIL COMDAT selection of the leaf: NODUPLICATES v ANY (no line for 00c48860 in HOME_CHANGE.tsv) | FAIL COMDAT selection of the leaf: NODUPLICATES v ANY (HOME_CHANGE.tsv: two lines for 00c169d0)
+01215820 00c48860 | FAIL COMDAT selection of the leaf: NODUPLICATES v ANY (no line for 00c48860 in HOME_CHANGE.tsv) | FAIL COMDAT selection of the leaf: NODUPLICATES v ANY (HOME_CHANGE.tsv: two lines for 00c169d0)
+61 rows; whole object equal under the map: 26
+== lists 12:07
+SELECTION_CHANGE summary: 72 rows measured, 62 unchanged, 10 changed, 0 not measured
+home_change rc 0
+    L=os.environ['L']; F=sys.argv[1]; H=glob.glob(L+'/v12/kt/head_*')[0]+'/rebuild/src/compiled/'; D=L+'/v12/%s/src/'%F; rows=set(open(L+'/v12/%s/all.lst'%F).read().split())
+unwind rows of renamed parents: 24, missing in the kit 4
+C_NSOUND_2 unwind rows 51 not in MODEL 51
+  STOP GONE ??_7?$PKCStaticQueue@USReadRequest@@@@6B@ (BAD at HEAD) is not emitted any more and no VT_GONE.tsv line names the row that emits it
+VT6 C_NSOUND_2 STOP, 2 of 9 rows
+== chkall 12:10

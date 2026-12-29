@@ -1,0 +1,36 @@
+--- a/rebuild/include/libpk/PKCBufferedReader.h
++++ b/rebuild/include/libpk/PKCBufferedReader.h
+@@ -1,18 +1,16 @@
+ #ifndef FABLE_LIBPK_PKCBUFFEREDREADER_H
+ #define FABLE_LIBPK_PKCBUFFEREDREADER_H
+ #ifdef FABLE_RETAIL_PKCBUFFEREDREADER_POLL_PASS23
++#ifndef FABLE_RETAIL_PKCMAILBOX_TEMPLATE
+ #define FABLE_RETAIL_PKCMAILBOX_BUFFEREDREADER_PASS23
++#endif
+ #include "libpk/PKCMailbox.h"
+ // Layout: actual native reader00c4b160 uses mailbox+48 and outstanding+68.
+ // Untouched leading state remains opaque; no fields or vtable are fabricated.
+ // Class stem is the original PKCBufferedReader.cpp assertion; field and Poll
+ // names are descriptive, with unavailable original libpk symbols documented.
+ #if defined(FABLE_RETAIL_CSEGMENTFILE_PASS23) || defined(FABLE_RETAIL_LIBPK_DECODER_FACTORY_PASS23)
+-// Native C3AB00 parameter-value constructor and C4B300 config reads.
+-struct PKCBufferedReaderParams {
+- unsigned long Granularity,ExtraBuffers,BaseBuffers;
+- PKCBufferedReaderParams(unsigned long g,unsigned long e,unsigned long b):Granularity(g),ExtraBuffers(e),BaseBuffers(b){}
+-};
++#include "libpk/PKCBufferedReaderParams.h"
+ #endif
+ class PKCBufferedReader {
+ public:
+@@ -31,7 +29,11 @@
+ #else
+  unsigned char _unknown00[0x48];
+ #endif
++#ifdef FABLE_RETAIL_PKCMAILBOX_TEMPLATE
++ PKCMailbox<unsigned long> m_mailbox;   // beside the class template (row 0x00C47F10); the same 0x20 bytes
++#else
+  PKCMailbox m_mailbox;
++#endif
+  long m_outstanding;
+ #if defined(FABLE_RETAIL_CSEGMENTFILE_PASS23) || defined(FABLE_RETAIL_LIBPK_DECODER_FACTORY_PASS23)
+  // Native C4B300 initializes the final word+6c; range-wrapper fields start+70.
