@@ -336,7 +336,7 @@ row	grade	note	header switch
 0091e700	3	new local class with a shared header: CTCEntityEvents	-
 009267a0	2	-	-
 00927b60	2	no home for ??$__lg@H@std@@YAHH@Z ??$__unguarded_insertion_sort@PAV?$CIntelligentPointer@$$CBVCThing@@@@P6I_NV1@0@Z@std@@YAXPAV?$CIntelligentPointer@$$CBVCThing@@@@0P6I_NV1@1@Z@Z ??$__final_insertion_	-
-00929b10	1	-	-
+00929b10	3	old name left at 0138cb98 0138cb9c 0138cba0 0138cba4	-
 00938960	3	new local class with a shared header: CTCEntityEvents	-
 00939d00	1	-	-
 00939d70	1	-	-
@@ -348,7 +348,7 @@ row	grade	note	header switch
 0096eb40	1	-	-
 0097d360	2	no home for ?GetMessageEventManager@CWorld@@QBEABVCMessageEventManager@@XZ ??0CMessageEventFilter_IsOfType@@QAE@W4EMessageEventType@@@Z ??0?$CFilter_Bind2@VCMessageEventFilter_IsOfType@@VCMessageEvent	-
 0097f5b0	1	-	-
-009825f0	1	-	-
+009825f0	3	own name is ?Evaluate@CAIFilter_NoOtherYellForHelp@@UAE_NXZ	-
 00984a20	1	-	-
 00984b40	3	new local class with a shared header: CAIStateGroup_OpinionReactionRoot	-
 00988350	1	-	-
@@ -436,8 +436,8 @@ row	grade	note	header switch
 00a986d0	1	-	-
 00a98760	2	no home for ??1?$allocator@VCDataElement@CVertexStreamFormat@@@std@@QAE@XZ ??1?$_STLP_alloc_proxy@PAVCDataElement@CVertexStreamFormat@@V12@V?$allocator@VCDataElement@CVertexStreamFormat@@@std@@@std@@Q	-
 00a987b0	2	no home for ??1?$allocator@VCDataElement@CVertexStreamFormat@@@std@@QAE@XZ ??1?$_STLP_alloc_proxy@PAVCDataElement@CVertexStreamFormat@@V12@V?$allocator@VCDataElement@CVertexStreamFormat@@@std@@@std@@Q	-
-00aa0fa0	2	-	-
-00aa2110	2	-	-
+00aa0fa0	3	old name left at 013d2880	-
+00aa2110	3	old name left at 013d2880	-
 00aa48d0	1	-	-
 00aa8f40	1	-	-
 00ab4540	2	no home for ??0__false_type@std@@QAE@XZ ??1?$allocator@VCDataElement@CVertexStreamFormat@@@std@@QAE@XZ ?deallocate@?$allocator@VCDataElement@CVertexStreamFormat@@@std@@QAEXPAVCDataElement@CVertexStrea	-
@@ -478,7 +478,7 @@ row	grade	note	header switch
 00c16680	1	-	-
 00c16690	1	-	-
 00c19610	1	-	-
-00c1c030	1	-	-
+00c1c030	3	old name left at 00c33400	-
 00c1c230	1	-	-
 00c1e640	1	-	-
 00c20c50	1	-	-

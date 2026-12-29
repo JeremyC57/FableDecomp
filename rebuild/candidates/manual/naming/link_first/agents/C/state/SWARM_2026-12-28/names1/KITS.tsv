@@ -1,18 +1,18 @@
 kit	machine	order	what	addresses	rows	rows with proven text	rows to write	of the proven ones: only names change (test stays)	of the proven ones: copies change (new test, or write again)	headers	waits for (running kits)
-C_ONE_01	here	1	most texts are proven already	198	179	142	37	84	56	0	-
+C_ONE_01	here	1	most texts are proven already	264	177	140	37	84	56	0	-
 C_ONE_02	B2	1	most texts are proven already	187	179	122	57	83	39	0	-
-C_ONE_03	here	2	most texts are proven already	148	179	126	53	107	18	0	-
-C_ONE_04	B2	2	most texts are proven already	173	177	146	31	88	52	0	-
-C_ONE_05	here	3	groups that change a shared header	17	32	14	18	12	2	5	-
-C_ONE_06	B2	3	texts to write	146	181	64	117	37	18	0	-
-C_ONE_07	here	4	texts to write	147	178	67	111	24	21	0	-
-C_ONE_08	B2	4	texts to write	161	178	47	131	29	13	0	-
-C_ONE_09	here	5	texts to write	168	181	31	150	19	9	0	-
-C_ONE_10	B2	5	texts to write	156	180	37	143	17	14	0	-
-C_ONE_11	here	6	texts to write	148	178	34	144	22	10	0	-
-C_ONE_12	B2	6	texts to write	83	169	78	91	46	26	0	-
-C_ONE_13	here	7	shares rows with running kits	54	141	83	58	17	13	0	C_NCURE_8 C_NENGINE_1 C_NHARD_2 C_NHEAD_5 C_NIPT2_2 C_NR407_5 C_NTEXT_1 C_NTEXT_2 C_NTEXT_8 C_WSCRIPT_1
-C_ONE_14	B2	7	shares rows with running kits	70	141	75	66	16	16	1	C_NCURE_14 C_NENGINE_1 C_NGDEL_1 C_NHARD_2 C_NHEAD_5 C_NIPT2_2 C_NMIX_11 C_NMIX_17 C_NR402_3 C_NR407_5 C_NSOUND_2 C_NSOUND_3 C_NTEXT_10 C_NTEXT_2 C_WCURE_13
-C_ONE_15	here	8	decisions and copies with other bytes	68	110	56	54	27	18	0	-
-C_ONE_16	B2	8	decisions and copies with other bytes	92	104	61	43	21	39	0	C_NCURE_2 C_NSOUND_2 C_NSOUND_3 C_WCURE_13
+C_ONE_03	here	2	most texts are proven already	148	178	125	53	107	18	0	-
+C_ONE_04	B2	2	most texts are proven already	173	171	137	34	88	49	0	-
+C_ONE_05	here	3	groups that change a shared header	16	32	13	19	11	2	5	-
+C_ONE_06	B2	3	texts to write	142	168	54	114	36	18	0	-
+C_ONE_07	here	4	texts to write	146	155	45	110	24	21	0	-
+C_ONE_08	B2	4	texts to write	155	169	42	127	29	13	0	-
+C_ONE_09	here	5	texts to write	154	171	28	143	19	9	0	-
+C_ONE_10	B2	5	texts to write	142	167	31	136	17	14	0	-
+C_ONE_11	here	6	texts to write	137	166	32	134	22	10	0	-
+C_ONE_12	B2	6	texts to write	78	158	71	87	45	26	0	-
+C_ONE_13	here	7	shares rows with running kits	52	83	28	55	17	11	0	C_NCURE_8 C_NENGINE_1 C_NHARD_2 C_NHEAD_5 C_NIPT2_2 C_NR407_5 C_NTEXT_1 C_NTEXT_2 C_NTEXT_8 C_WSCRIPT_1
+C_ONE_14	B2	7	shares rows with running kits	69	97	26	71	14	12	1	C_NCURE_14 C_NENGINE_1 C_NGDEL_1 C_NHARD_2 C_NHEAD_5 C_NIPT2_2 C_NMIX_11 C_NMIX_17 C_NR402_3 C_NR407_5 C_NSOUND_2 C_NSOUND_3 C_NTEXT_10 C_NTEXT_2 C_WCURE_13
+C_ONE_15	here	8	decisions and copies with other bytes	66	98	45	53	27	18	0	-
+C_ONE_16	B2	8	decisions and copies with other bytes	92	103	60	43	21	39	0	C_NCURE_2 C_NSOUND_2 C_NSOUND_3 C_WCURE_13
 C_ONE_17	here	9	second names that the running kits leave behind	11	15	0	15	0	0	0	C_NENGINE_1 C_NMIX_24 C_NSOUND_2 C_NSOUND_3 C_NTEXT_2 C_NTEXT_8 and every C_ONE kit with a row of it
