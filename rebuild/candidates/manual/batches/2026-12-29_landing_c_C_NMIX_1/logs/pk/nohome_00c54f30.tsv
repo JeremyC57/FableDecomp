@@ -1,0 +1,7 @@
+?GetEAX@CCodaContext@@QBEPAVCCodaEAX@@XZ
+?GetMixBufs@CSalMixer@@QAEAAY05PAHXZ
+?GetMixer@CSalPlatform@@QBEPAVCSalMixer@@XZ
+?GetReadBuffer@CSalSwBuffer@@QBEPBXXZ
+?GetReverb@CSalPlatform@@QBEPAVCSalBaseReverb@@XZ
+?IsActive@CSalReverb@@QBE_NXZ
+?IsHardwareEAX@CCodaEAX@@QAE_NXZ

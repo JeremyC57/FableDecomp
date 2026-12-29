@@ -40,11 +40,7 @@
 #include "engine/CSalOpenALVoice.h"
 #include "engine/CSalOpenAL3DVoice.h"
 #include "engine/CSalOpenAL2DVoice.h"
-struct CAudioMaster {
-    unsigned char  _pad00[0x54];
-    long           PendingUpdate;                        // +0x54
-};
-extern CAudioMaster* g_pAudioMaster;                     // 0x0143BC2C
+#include "engine/CSalPlatform.h"   // g_pSal 0x0143BC2C
 
 struct CFadeParams {
     float          Time;                                 // +0x00
@@ -115,7 +111,7 @@ void CSalOpenALVoice::CalcParams(const CCodaSource* pcSource, CREFTIME rtTime)
         ((CAudioSource*)pThis)->ComputePitchScale((SPitchProperties const*)props->PitchTime, rtTime);
         flags |= 0x20;
     }
-    if (flags || g_pAudioMaster->PendingUpdate) {
+    if (flags || g_pSal->GetUpdate()) {
         if (Is3D()) {
             const CCoda3DSource* stream = sound->IsStreamed() ? (const CCoda3DSource*)sound : 0;
             static_cast<CSalOpenAL3DVoice*>(this)->CalcParams(stream, flags);

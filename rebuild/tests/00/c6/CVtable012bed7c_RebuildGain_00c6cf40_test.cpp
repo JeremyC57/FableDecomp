@@ -1,4 +1,4 @@
-// Behaviour test (NF447, linked against the row object over engine/CSalRenderPanDelay*.h; replaces the HEAD self-contained mirror) of
+// Behaviour test (NF447, linked against the row object over engine/CSalRenderPanDelay*.h) of
 // CSalRenderPanDelay::UpdateFilters 0x00C6CF40: m_bUpdate = bNew; the new set (bNew) or the live set is rebuilt from m_fGainPan / m_itd and
 // m_fGain: filters 0 / 1 always, 2 / 3 only with four or more output channels, 4 / 5 never; the other set is untouched.
 #define FABLE_RETAIL_CSALPLATFORM_CREATE_MIXER_PASS23
@@ -24,9 +24,10 @@ static short*& Audio(void* o) { return At<short*>(o, 0x178); }
 static FilterPanDelay* Params(void* o, unsigned which) { return At<FilterPanDelay*>(o, which ? 0x1e0 : 0x1dc); }
 static int g_called = 0;
 static int g_updates = 0; static bool g_lastNew = false;
-struct CAudioMaster { unsigned char _pad[0x1bc]; unsigned long m_outputChannels; };
-static CAudioMaster g_master;
-CAudioMaster* g_pAudioMaster = &g_master;
+class CSalPlatform;
+static unsigned long g_platform[0x1d8 / 4];                                 // the platform object g_pSal points at
+static unsigned long& g_outputChannels = g_platform[0x1bc / 4];             // CSalPlatform::GetSWOutputChannels reads it
+CSalPlatform* g_pSal = reinterpret_cast<CSalPlatform*>(g_platform);
 CSalRenderPanDelay::CSalRenderPanDelay() { m_pAudio = reinterpret_cast<short*>((reinterpret_cast<unsigned long>(m_audioBuffer + 32) + 15) & ~15UL); std::memset(&m_paramsA, 0, sizeof(m_paramsA)); std::memset(&m_paramsB, 0, sizeof(m_paramsB)); m_pParamsCurrent = &m_paramsA; m_pParamsNew = &m_paramsB; for (int i = 0; i < 6; ++i) { m_fGainPan[i] = 0.0f; m_itd[i] = 0; } }
 CSalRenderPanDelay::~CSalRenderPanDelay() { }
 void CSalRenderPanDelay::ClearFilterHistory() { g_called = 0xcad0; }
@@ -46,11 +47,11 @@ int main()
     CSalRender* r = new CSalRenderPanDelay;
     float g[6] = { 1.0f, 0.25f, 3.0f, 0.1f, 1.0f, 1.0f }; unsigned d[6] = { 10, 20, 30, 40, 50, 60 };
     for (int i = 0; i < 6; ++i) { At<float>(r, 0x1e4 + 4 * i) = g[i]; At<unsigned>(r, 0x1fc + 4 * i) = d[i]; }
-    g_master.m_outputChannels = 2; At<bool>(r, 0x24) = true;
+    g_outputChannels = 2; At<bool>(r, 0x24) = true;
     r->SetGain(0.5f, 0, false);
     ok = ok && !At<bool>(r, 0x24) && Filter(r, 0, 0, 10, 16384, 128) && Filter(r, 0, 1, 20, 4096, 32) && Filter(r, 0, 2, 0, 0, 0);
     ok = ok && Filter(r, 1, 0, 0, 0, 0);
-    g_master.m_outputChannels = 4;
+    g_outputChannels = 4;
     r->SetGain(0.5f, 0, true);
     ok = ok && At<bool>(r, 0x24) && Filter(r, 1, 0, 10, 16384, 128) && Filter(r, 1, 1, 20, 4096, 32) && Filter(r, 1, 2, 30, 0x7fff, 0xff);
     ok = ok && Filter(r, 1, 3, 40, 1638, 12) && Filter(r, 1, 4, 0, 0, 0) && Filter(r, 0, 2, 0, 0, 0);

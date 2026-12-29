@@ -1,70 +1,29 @@
-#include <cstdio>
-#include <cstring>
-struct CAudioMaster {                                  // libpk's master object (global 0x0143BC2C)
-    unsigned char _pad000[0x1bc];
-    unsigned long m_outputChannels;                    // +0x1bc (4 and up: the rear pair is mixed too)
-};
-extern CAudioMaster* g_pAudioMaster;                   // 0x0143BC2C
-struct SResampleVoice {                                // 0x124-byte voice record (two per set, sets at effect +0x64c / +0x650)
-    unsigned char  _pad000[0x110];
-    unsigned long  m_phase;                            // +0x110
-    unsigned char  _pad114[0x4];
-    long           m_offset;                           // +0x118 samples back from the block start
-    unsigned long  m_increment;                        // +0x11c
-    unsigned char  m_muted;                            // +0x120
-    unsigned char  m_swapOutputs;                      // +0x121
-    unsigned short m_pan;                              // +0x122
-};
-void ResampleStereoRampMMX(const short* source, unsigned long phase, unsigned long increment, unsigned long count,
-                           long* first, long* second, unsigned short pan, long startGain, long gainStep);   // 0x00C7AB20
-void ResampleMonoRampMMX(const short* source, unsigned long phase, unsigned long increment, unsigned long count,
-                         long* output, long startGain, long gainStep);                                      // 0x00C79440
-void ResampleStereoMMX(const short* source, unsigned long phase, unsigned long increment, unsigned long count,
-                       long* first, long* second, unsigned short pan);                                     // 0x00C79FD0
-void ResampleMonoMMX(const short* source, unsigned long phase, unsigned long increment, unsigned long count,
-                     long* output);                                                                         // 0x00C78A10
-void MixVoiceFadeOut(const short* buffer, const SResampleVoice* voice, long* front, long* rear)
-{
-    if (g_pAudioMaster->m_outputChannels >= 4) {
-        if (voice->m_swapOutputs)
-            ResampleStereoRampMMX(buffer - voice->m_offset, voice->m_phase, voice->m_increment, 0x20, rear, front, voice->m_pan, 0x7fff, -0x100);
-        else
-            ResampleStereoRampMMX(buffer - voice->m_offset, voice->m_phase, voice->m_increment, 0x20, front, rear, voice->m_pan, 0x7fff, -0x100);
-    } else
-        ResampleMonoRampMMX(buffer - voice->m_offset, voice->m_phase, voice->m_increment, 0x20, front, 0x7fff, -0x100);
-}static CAudioMaster g_master;
-CAudioMaster* g_pAudioMaster = &g_master;
-static int g_which; static const short* g_src; static unsigned long g_phase, g_inc, g_count;
-static long* g_first; static long* g_second; static unsigned short g_pan; static long g_start, g_step;
-void ResampleStereoRampMMX(const short* source, unsigned long phase, unsigned long increment, unsigned long count,
-                           long* first, long* second, unsigned short pan, long startGain, long gainStep)
-{ g_which = 1; g_src = source; g_phase = phase; g_inc = increment; g_count = count; g_first = first; g_second = second; g_pan = pan; g_start = startGain; g_step = gainStep; }
-void ResampleMonoRampMMX(const short* source, unsigned long phase, unsigned long increment, unsigned long count,
-                         long* output, long startGain, long gainStep)
-{ g_which = 2; g_src = source; g_phase = phase; g_inc = increment; g_count = count; g_first = output; g_second = 0; g_start = startGain; g_step = gainStep; }
-void ResampleStereoMMX(const short* source, unsigned long phase, unsigned long increment, unsigned long count,
-                       long* first, long* second, unsigned short pan)
-{ g_which = 3; g_src = source; g_phase = phase; g_inc = increment; g_count = count; g_first = first; g_second = second; g_pan = pan; }
-void ResampleMonoMMX(const short* source, unsigned long phase, unsigned long increment, unsigned long count,
-                     long* output)
-{ g_which = 4; g_src = source; g_phase = phase; g_inc = increment; g_count = count; g_first = output; g_second = 0; }
-static int fail() { std::printf("00c702e0_TEST FAIL\n"); return 1; }
+// Behaviour test for 0x00C702E0: CSalRenderHrtfMMX::HrtfFadeOut(source, filter, front, rear) -- one block through the ramped kernels
+// One, two, four and six output channels, both orders of the outputs, delays of 0 and 40 samples; every argument of the kernels.
+#include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
+static int g_fails;
+#define CHECK(c) do { if (!(c)) { ++g_fails; printf("line %d: %s\n", __LINE__, #c); } } while (0)
+static char g_log[2048]; static void Log(const char* what) { strcat(g_log, what); strcat(g_log, " "); }
+#define EXPECT(s) do { if (strcmp(g_log, s)) { ++g_fails; printf("line %d: ran      %s\n   expected %s\n", __LINE__, g_log, s); } g_log[0] = 0; } while (0)
+template<class T> static T& At(void* object, int offset) { return *(T*)((char*)object + offset); }
+extern "C" void __cdecl CFunction(const short* source, const void* filter, long* front, long* rear);
+#pragma comment(linker, "/alternatename:_CFunction=?HrtfFadeOut@CSalRenderHrtfMMX@@CAXPBFPBUFilterHrtfMMX@@PAH2@Z")
+extern "C" { char g_sal[0x1D8]; void* g_salPointer = g_sal; }
+#pragma comment(linker, "/alternatename:?g_pSal@@3PAVCSalPlatform@@A=_g_salPointer")
+static short g_source[400]; static char g_filter[0x124]; static long g_front[1], g_rear[1];
+static void SetFilter(int major, bool reverse, bool silent) { memset(g_filter, 0x5A, sizeof g_filter); At<long>(g_filter, 0x110) = 0x1234560; At<long>(g_filter, 0x118) = major; At<long>(g_filter, 0x11C) = 3; At<bool>(g_filter, 0x120) = silent; At<bool>(g_filter, 0x121) = reverse; At<unsigned short>(g_filter, 0x122) = 0xBEEF; }
+#define COMMON CHECK(source == g_source + 200 - At<long>(g_filter, 0x118) && coeffs == 0x1234560 && minor == 3 && count == g_count)
+static unsigned long g_count = 32;
+extern "C" void __cdecl Two(const short* source, unsigned long coeffs, unsigned long minor, unsigned long count, long* first, long* second, unsigned short aux, short start, short step) { COMMON; CHECK(aux == 0xBEEF && start == 0x7FFF && step == -0x100); CHECK(first != second && (first == g_front || first == g_rear) && (second == g_front || second == g_rear)); Log(first == g_front ? "front-rear" : "rear-front"); }
+extern "C" void __cdecl One(const short* source, unsigned long coeffs, unsigned long minor, unsigned long count, long* output, short start, short step) { COMMON; CHECK(output == g_front && start == 0x7FFF && step == -0x100); Log("one"); }
+#pragma comment(linker, "/alternatename:?ResampleStereoRampMMX@@YAXPBFKKKPAJ1GFF@Z=_Two")
+#pragma comment(linker, "/alternatename:?ResampleMonoRampMMX@@YAXPBFKKKPAJFF@Z=_One")
 int main()
 {
-    static short history[256];
-    static long front[128], rear[128];
-    static SResampleVoice v;
-    std::memset(&v, 0, sizeof(v));
-    v.m_phase = 0x1234; v.m_increment = 0x8000; v.m_offset = 10; v.m_pan = 0xBEEF;
-    g_master.m_outputChannels = 2;                      // stereo output: mono resampler into the front buffer
-    MixVoiceFadeOut(history + 128, &v, front, rear);
-    if (g_which != 2 || g_src != history + 118 || g_phase != 0x1234 || g_inc != 0x8000 || g_count != 0x20 || g_first != front || g_start != 0x7fff || g_step != -0x100) return fail();
-    g_master.m_outputChannels = 4;                      // quad: front then rear
-    MixVoiceFadeOut(history + 128, &v, front, rear);
-    if (g_which != 1 || g_first != front || g_second != rear || g_pan != 0xBEEF || g_start != 0x7fff || g_step != -0x100) return fail();
-    v.m_swapOutputs = 1;                                // swapped
-    MixVoiceFadeOut(history + 128, &v, front, rear);
-    if (g_which != 1 || g_first != rear || g_second != front) return fail();
-    std::printf("00c702e0_TEST PASS\n");
-    return 0;
+    static const int channels[4] = { 1, 2, 4, 6 };
+    for (int k = 0; k < 16; ++k) { At<int>(g_sal, 0x1BC) = channels[k & 3]; bool reverse = (k & 4) != 0; SetFilter(k & 8 ? 40 : 0, reverse, false); CFunction(g_source + 200, g_filter, g_front, g_rear); EXPECT((k & 3) < 2 ? "one " : reverse ? "rear-front " : "front-rear "); }
+    printf(g_fails ? "00c702e0_TEST FAIL\n" : "00c702e0_TEST PASS\n");
+    return g_fails ? 1 : 0;
 }

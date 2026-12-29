@@ -1,5 +1,4 @@
-// Behaviour test (NF452, linked against the row object over engine/CSalRenderPan*.h; replaces the HEAD test of the local CVtable_012bed90
-// model) of
+// Behaviour test (NF452, linked against the row object over engine/CSalRenderPan*.h) of
 // CSalRenderPan::UpdateFilters 0x00C6DEA0: m_bUpdate = bNew; the new set (bNew) or the live set is rebuilt from m_fGainPan and m_fGain:
 // entries 0 / 1 always, 2 / 3 only with four or more output channels, 4 / 5 never; the other set is untouched.
 #define FABLE_RETAIL_CSALPLATFORM_CREATE_MIXER_PASS23
@@ -24,12 +23,13 @@ static FilterPan* Params(void* o, unsigned which) { return At<FilterPan*>(o, whi
 static bool Pan(void* o, unsigned which, int i, unsigned short gain, short delta) { return Params(o, which)[i].gain == gain && Params(o, which)[i].gainDelta == delta; }
 static int g_called = 0;
 static int g_updates = 0; static bool g_lastNew = false;
-struct CAudioMaster { unsigned char _pad[0x1bc]; unsigned long m_outputChannels; };   // the rows' view of g_pSal (+0x1BC output channels)
-static CAudioMaster g_master;
-CAudioMaster* g_pAudioMaster = &g_master;
+class CSalPlatform;
+static unsigned long g_platform[0x1d8 / 4];                                 // the platform object g_pSal points at
+static unsigned long& g_outputChannels = g_platform[0x1bc / 4];             // CSalPlatform::GetSWOutputChannels reads it
+CSalPlatform* g_pSal = reinterpret_cast<CSalPlatform*>(g_platform);
 CSalRenderPan::CSalRenderPan() { std::memset(&m_paramsA, 0, sizeof(m_paramsA)); std::memset(&m_paramsB, 0, sizeof(m_paramsB)); m_pParamsCurrent = &m_paramsA; m_pParamsNew = &m_paramsB; for (int i = 0; i < 6; ++i) m_fGainPan[i] = 0.0f; }
 CSalRenderPan::~CSalRenderPan() { }
-void CSalRenderPan::Process(const short*, int*(&)[4]) { g_called = 0xdba0; }   // 0x00C6DBA0 (no row)
+void CSalRenderPan::Process(const short*, int*(&)[4]) { g_called = 0xdba0; }   // 0x00C6DBA0
 void CSalRenderPanSSE2::Process(const short*, int*(&)[4]) { g_called = 0xe410; }
 void CSalRenderPanMMX::Process(const short*, int*(&)[4]) { g_called = 0xf990; }
 // The private helpers are reached through member stubs of the slots the unit does not define: SetGain stores the gain and calls UpdateFilters
@@ -43,10 +43,10 @@ int main()
     CSalRender* r = new CSalRenderPan;
     float g[6] = { 1.0f, 0.25f, 3.0f, 0.1f, 1.0f, 1.0f };
     for (int i = 0; i < 6; ++i) At<float>(r, 0x60 + 4 * i) = g[i];
-    g_master.m_outputChannels = 2; At<bool>(r, 0x24) = true;
+    g_outputChannels = 2; At<bool>(r, 0x24) = true;
     r->SetGain(0.5f, 0, false);
     ok = ok && !At<bool>(r, 0x24) && Pan(r, 0, 0, 16384, 128) && Pan(r, 0, 1, 4096, 32) && Pan(r, 0, 2, 0, 0) && Pan(r, 1, 0, 0, 0);
-    g_master.m_outputChannels = 4;
+    g_outputChannels = 4;
     r->SetGain(0.5f, 0, true);
     ok = ok && At<bool>(r, 0x24) && Pan(r, 1, 0, 16384, 128) && Pan(r, 1, 1, 4096, 32) && Pan(r, 1, 2, 0x7fff, 0xff);
     ok = ok && Pan(r, 1, 3, 1638, 12) && Pan(r, 1, 4, 0, 0) && Pan(r, 0, 2, 0, 0);

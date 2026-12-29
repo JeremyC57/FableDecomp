@@ -7,25 +7,26 @@
 //   of the vtables 0x012BED7C, 0x012B8A64 and 0x012B8AA0 (the SIMD classes inherit it).
 // Name (NF447, two sources): the GameCODA 2.10 SDK CodeView declares the virtual CSalRenderPanDelay::SetPosition(float, float, float, float,
 //   const float*, bool, bool), slot 4 of CSalRender (engine/CSalRender.h), and the SDK Release ?SetPosition@CSalRenderPanDelay is 150
-//   instructions, this body's count (NF441 CLASS_TABLE); retail pops 28 argument bytes = that signature (NF445 sigcheck_19.tsv). Was
-//   ?Update@CVtable_012bed7c@@UAEXMMMMPBM_N1@Z (descriptive stand-in).
+//   instructions, this body's count (NF441 CLASS_TABLE); retail pops 28 argument bytes = that signature (NF445 sigcheck_19.tsv).
 // Callees: 0x00C400D0 (cdecl, 5 args: the output configuration, 4 here, the azimuth, the elevation, two out pointers to 0x34-byte filter
 //   records whose word +0x32 is the delay; filter3dGetFilterPair of the GameCODA SDK), and the private CSalRenderPanDelay::UpdateFilters(const
 //   bool) 0x00C6CF40 (the SDK Release SetPosition relocates to it at +0x1F2; retail `call 0x00C6CF40` at 0x00C6D341; ported in the same batch).
 // Shape: a function-scope float gain[6] (the frame is 0x20: two record pointers + six floats; the stereo arm reuses gain[0..1]),
 //   sin()/cos() intrinsics on the inline `x * 0.017453292f` (a float `angle` local is rounded through memory and spills), the
 //   compiler homes cos*0.4, 0.6-sin*0.4 and cos*0.4+0.6 in the dead x / y / force parameter slots.
+#define FABLE_RETAIL_CSALPLATFORM_GETSWOUTPUTCHANNELS
+#define FABLE_RETAIL_PASS22_CSALSW_CALCPARAMS
+#define FABLE_RETAIL_PASS22_CCODACONTEXT_CREATE
 #define FABLE_RETAIL_CSALPLATFORM_CREATE_MIXER_PASS23
 #define FABLE_RETAIL_CSALRENDER_MEMBERS
 #define FABLE_RETAIL_FILTER3D
 #include "engine/CSalRenderPanDelay.h"   // CSalRenderPanDelay (vtable 0x012BED7C; m_fGainPan +0x1E4, m_itd +0x1FC) : CSalRender (m_fGain +0x20)
+#include "engine/CSalPlatform.h"   // g_pSal 0x0143BC2C
 #include "engine/CSalHrtf.h"             // FirFilter (timeDelay +0x32), filter3dGetFilterPair 0x00C400D0
 #include <math.h>
 #ifdef _MSC_VER
 #pragma intrinsic(sin, cos)
 #endif
-struct CAudioMaster { unsigned char _pad[0x1bc]; unsigned long m_outputChannels; };
-extern CAudioMaster* g_pAudioMaster;                                        // 0x0143BC2C
 
 void CSalRenderPanDelay::SetPosition(float x, float y, float, float volume, const float*, bool crossfade, bool force)
 {
@@ -41,7 +42,7 @@ void CSalRenderPanDelay::SetPosition(float x, float y, float, float volume, cons
         m_itd[3] = second->timeDelay;
         changed = true;
     }
-    if (g_pAudioMaster->m_outputChannels >= 4) {
+    if (g_pSal->GetSWOutputChannels() >= 4) {
         float s = (float)sin(x * 0.017453292f) * 0.4f;
         float c = (float)cos(x * 0.017453292f) * 0.4f;
         gain[0] = (c + 0.6f) * (0.6f - s);

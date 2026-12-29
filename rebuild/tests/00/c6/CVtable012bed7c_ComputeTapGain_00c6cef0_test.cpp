@@ -1,4 +1,4 @@
-// Behaviour test (NF447, linked against the row object over engine/CSalRenderPanDelay*.h; replaces the HEAD self-contained mirror) of
+// Behaviour test (NF447, linked against the row object over engine/CSalRenderPanDelay*.h) of
 // CSalRenderPanDelay::Params3DInit 0x00C6CEF0: delay as given, Q15 gain = round(fGainPan * m_fGain * 32767) capped at 0x7fff (negative
 // products wrap high and cap too), ramp step gain >> 7.
 #define FABLE_RETAIL_CSALPLATFORM_CREATE_MIXER_PASS23
@@ -24,9 +24,10 @@ static short*& Audio(void* o) { return At<short*>(o, 0x178); }
 static FilterPanDelay* Params(void* o, unsigned which) { return At<FilterPanDelay*>(o, which ? 0x1e0 : 0x1dc); }
 static int g_called = 0;
 static int g_updates = 0; static bool g_lastNew = false;
-struct CAudioMaster { unsigned char _pad[0x1bc]; unsigned long m_outputChannels; };
-static CAudioMaster g_master;
-CAudioMaster* g_pAudioMaster = &g_master;
+class CSalPlatform;
+static unsigned long g_platform[0x1d8 / 4];                                 // the platform object g_pSal points at
+static unsigned long& g_outputChannels = g_platform[0x1bc / 4];             // CSalPlatform::GetSWOutputChannels reads it
+CSalPlatform* g_pSal = reinterpret_cast<CSalPlatform*>(g_platform);
 CSalRenderPanDelay::CSalRenderPanDelay() { m_pAudio = reinterpret_cast<short*>((reinterpret_cast<unsigned long>(m_audioBuffer + 32) + 15) & ~15UL); std::memset(&m_paramsA, 0, sizeof(m_paramsA)); std::memset(&m_paramsB, 0, sizeof(m_paramsB)); m_pParamsCurrent = &m_paramsA; m_pParamsNew = &m_paramsB; for (int i = 0; i < 6; ++i) { m_fGainPan[i] = 0.0f; m_itd[i] = 0; } }
 CSalRenderPanDelay::~CSalRenderPanDelay() { }
 void CSalRenderPanDelay::ClearFilterHistory() { g_called = 0xcad0; }
@@ -51,6 +52,7 @@ int main()
     r->SetPosition(3, 0.1f, 40, 0, 0, true, false);   ok = ok && Filter(r, 1, 3, 40, 1638, 12);
     r->SetPosition(4, -1.0f, 50, 0, 0, false, false); ok = ok && Filter(r, 0, 4, 50, 0x7fff, 0xff);
     ok = ok && Filter(r, 0, 5, 0, 0, 0) && Filter(r, 1, 0, 0, 0, 0) && g_called == 0;
+    r->SetPosition(0, 2.0f * 32765.0f / 32767.0f, 10, 0, 0, false, false); ok = ok && Filter(r, 0, 0, 10, 32765, 255);   // just under the limit
     delete r;
     if (!ok) { std::printf("00c6cef0_TEST FAIL\n"); return 1; }
     std::printf("00c6cef0_TEST PASS\n");

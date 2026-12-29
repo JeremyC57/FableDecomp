@@ -13,25 +13,22 @@
 //   no code reference, no binding as a target.
 // Model: `this` is engine/CSalSwBaseVoice.h; m_pMixBuffer +0xD8; CSalSwBuffer::GetNumChannels is the +0x10 read, re-read every pass.
 // Callees: virtual slot 25 MixReverbInput (0x00C3F580 empty here, 0x00C5CDC0 in the 2D voice) with the platform's reverb pointer
-//   (0x0143BC2C -> +0x17C; the global keeps the stand-in spelling this row binds today, ?g_pCodaSystem@@3PAUCCodaSystem@@A, the SDK's
-//   g_pSal); virtual slot 26 MixChannel; CSalSwBuffer::Remove 0x00C5CF20.
+//   (0x0143BC2C -> +0x17C; g_pSal->GetReverb()); virtual slot 26 MixChannel; CSalSwBuffer::Remove 0x00C5CF20.
 // Shape: `nChannels == 1 ? 0 : i` is `dec ; neg ; sbb ; and`.
 #define FABLE_RETAIL_PASS22_CSALSW_CALCPARAMS
 #define FABLE_RETAIL_CSALSWBUFFER_ISEMPTY
 #define FABLE_RETAIL_CSALSW_UPDATE_PASS30
 #define FABLE_RETAIL_CSALPLATFORM_CREATE_SW_PASS23
+#define FABLE_RETAIL_CSALSW3D_CALCPARAMS   // GetReverb
+#define FABLE_RETAIL_PASS22_CCODA3D_CREATE
 #include "engine/CSalSwBaseVoice.h"
-
-struct CCodaSystem {                                // landed stand-in spelling of the platform object (the SDK's CSalPlatform, g_pSal)
-    unsigned char _pad[0x17c];
-    CSalReverb*   m_pMixer;                         // +0x17c the reverb the 2D voice's MixReverbInput feeds
-};
-extern CCodaSystem* g_pCodaSystem;                  // 0x0143BC2C
+#include "engine/CSalPlatform.h"          // g_pSal 0x0143BC2C
+#include "engine/CSalOpenALReverb.h"      // CSalBaseReverb : CSalReverb
 
 void CSalSwBaseVoice::Mix(CSalSwBuffer& rBuffer, unsigned int nChannels, bool bReverb)
 {
     if (bReverb)
-        MixReverbInput(g_pCodaSystem->m_pMixer, rBuffer, nChannels);
+        MixReverbInput(g_pSal->GetReverb(), rBuffer, nChannels);
     for (unsigned int i = 0; i < m_pMixBuffer->GetNumChannels(); ++i)
         MixChannel(rBuffer, i, nChannels == 1 ? 0 : i);
     rBuffer.Remove(0x80);

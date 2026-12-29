@@ -1,0 +1,6 @@
+# leaf ?UpdateFilters@CSalRenderPan@@AAEX_N@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	?Enter@CSalMutex@@QAEXXZ
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	?Leave@CSalMutex@@QAEXXZ
+NOADDR	NOADDR	-	-	pickany	7	-	n	n	?GetSWOutputChannels@CSalPlatform@@QBEIXZ
+NOADDR	NOADDR	-	-	pickany	13	-	n	n	?FtoL@@YAJM@Z
+EQ	EQ	00c6de60	a,b,c	strong	59	59	y	y	?Params3DInit@CSalRenderPan@@AAEXPAUFilterPan@@M@Z

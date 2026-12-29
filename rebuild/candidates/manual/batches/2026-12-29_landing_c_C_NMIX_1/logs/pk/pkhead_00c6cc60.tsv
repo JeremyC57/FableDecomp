@@ -1,0 +1,8 @@
+# leaf ?Process@CSalRenderPanDelay@@UAEXPBFAAY03PAH@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	?Enter@CSalMutex@@QAEXXZ
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	?Leave@CSalMutex@@QAEXXZ
+EQ	EQ	00c6caf0	a,b,c	strong	139	139	y	y	?MixDelayTapRampUp@@YAXPBFPBUSDelayTap@@PAJ@Z
+EQ	EQ	00c6cb80	a,b,c	strong	143	143	y	y	?MixDelayTapRampDown@@YAXPBFPBUSDelayTap@@PAJ@Z
+EQ	EQ	00c6cc10	a,b,c	strong	76	76	y	y	?MixDelayTap@@YAXPBFKPBUSDelayTap@@PAJ@Z
+NOADDR	NOADDR	-	-	static	1	-	n	n	?TapOf@@YAPBUSDelayTap@@ABUFilterPanDelay@@@Z
+NOADDR	NOADDR	-	-	static	1	-	n	n	?AccumulatorOf@@YAPAJPAH@Z

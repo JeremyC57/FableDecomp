@@ -1,100 +1,37 @@
-#include <cstdio>
-#include <cstring>
-#ifndef _MSC_VER
-#define __cdecl
-#define __stdcall
-#define __fastcall
-#define __declspec(x)
-typedef long long __int64;
-#endif
-#define EnterCriticalSection TestEnterCriticalSection
-#define LeaveCriticalSection TestLeaveCriticalSection
-struct _RTL_CRITICAL_SECTION;
-extern "C" void __stdcall EnterCriticalSection(_RTL_CRITICAL_SECTION* section);
-extern "C" void __stdcall LeaveCriticalSection(_RTL_CRITICAL_SECTION* section);
-
-struct SVoiceTap;                                      // tap descriptor (word at +0x32: the fractional delay)
-
-struct SFilteredVoice {                                // 0x2a4 bytes
-    unsigned char _pad000[0x2a1];
-    bool          m_swapOutputs;                       // +0x2a1
-    unsigned char _pad2a2[0x2];
-};
-
-struct CVtable_012beda4 {                              // vtable 0x012BEDA4, 0x28 bytes
-    virtual void v00();
-    void*          m_lockVtable;                       // +0x04
-    _RTL_CRITICAL_SECTION* Lock() { return reinterpret_cast<_RTL_CRITICAL_SECTION*>(m_lockSection); }
-    unsigned char  m_lockSection[0x18];                // +0x08
-    float          m_volume;                           // +0x20
-    bool           m_crossfade;                        // +0x24
-    unsigned char  _pad25[0x3];
-};
-
-class CVtable_012bede0 : public CVtable_012beda4 {     // vtable 0x012BEDE0
-public:
-    unsigned char    _pad028[0x194];
-    SFilteredVoice   m_sets[2][2];                     // +0x1bc
-    SFilteredVoice*  m_pCurrent;                       // +0xc4c
-    SFilteredVoice*  m_pPending;                       // +0xc50
-    float            m_gains[2];                       // +0xc54
-    float            m_front;                          // +0xc5c
-    float            m_rear;                           // +0xc60
-    const SVoiceTap* m_taps[2];                        // +0xc64
-
-    virtual void v00();
-    void SetupVoice(SFilteredVoice* voice, float gain, const SVoiceTap* tap);   // 0x00C70F80
-    void UpdateVoices(bool crossfade);
-};
-
-void CVtable_012bede0::UpdateVoices(bool crossfade)
+// Behaviour test for 0x00C71120: CSalRenderHrtfSSE2::UpdateFilters(new) -- sets both filters up, under the lock
+// The set in use and the other one; rear louder, front louder and equal.
+#include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
+static int g_fails;
+#define CHECK(c) do { if (!(c)) { ++g_fails; printf("line %d: %s\n", __LINE__, #c); } } while (0)
+static char g_log[2048]; static void Log(const char* what) { strcat(g_log, what); strcat(g_log, " "); }
+#define EXPECT(s) do { if (strcmp(g_log, s)) { ++g_fails; printf("line %d: ran      %s\n   expected %s\n", __LINE__, g_log, s); } g_log[0] = 0; } while (0)
+template<class T> static T& At(void* object, int offset) { return *(T*)((char*)object + offset); }
+extern "C" void __fastcall Function(void* self, void* edx, bool other);
+#pragma comment(linker, "/alternatename:@Function@12=?UpdateFilters@CSalRenderHrtfSSE2@@AAEX_N@Z")
+extern "C" __declspec(dllimport) char* __stdcall GetModuleHandleA(const char*); extern "C" __declspec(dllimport) int __stdcall VirtualProtect(void*, unsigned long, unsigned long, unsigned long*);
+static void Import(const char* name, void* function)                       // the test puts its own function into the import slot of the program
 {
-    EnterCriticalSection(Lock());
-    m_crossfade = crossfade;
-    if (crossfade) {
-        m_pPending[0].m_swapOutputs = m_pPending[1].m_swapOutputs = m_rear > m_front;
-        SetupVoice(&m_pPending[0], m_gains[0], m_taps[0]);
-        SetupVoice(&m_pPending[1], m_gains[1], m_taps[1]);
-    } else {
-        m_pCurrent[0].m_swapOutputs = m_pCurrent[1].m_swapOutputs = m_rear > m_front;
-        SetupVoice(&m_pCurrent[0], m_gains[0], m_taps[0]);
-        SetupVoice(&m_pCurrent[1], m_gains[1], m_taps[1]);
-    }
-    LeaveCriticalSection(Lock());
+    char* base = GetModuleHandleA(0); long* entry = (long*)(base + *(long*)(base + *(long*)(base + 0x3C) + 0x80)); int found = 0;
+    for (; entry[3]; entry += 5) for (long *names = (long*)(base + entry[0]), *slots = (long*)(base + entry[4]); *names; ++names, ++slots)
+        if (*names > 0 && !strcmp(base + *names + 2, name)) { unsigned long old; CHECK(VirtualProtect(slots, 4, 4, &old)); *slots = (long)function; ++found; }
+    CHECK(found == 1);
 }
-
-static int fail() { std::printf("00c71120_TEST FAIL\n"); return 1; }
-static bool nearly(float a, float b) { float d = a - b; if (d < 0) d = -d; return d < 1e-3f; }
-static int g_enter = 0, g_leave = 0; static _RTL_CRITICAL_SECTION* g_lock = 0; static int g_lockMismatch = 0;
-extern "C" void __stdcall TestEnterCriticalSection(_RTL_CRITICAL_SECTION* s) { ++g_enter; g_lock = s; }
-extern "C" void __stdcall TestLeaveCriticalSection(_RTL_CRITICAL_SECTION* s) { ++g_leave; if (s != g_lock) g_lockMismatch = 1; }
-void CVtable_012beda4::v00() { }
-void CVtable_012bede0::v00() { }
-static SFilteredVoice* g_voice[4]; static float g_gain[4]; static const SVoiceTap* g_tap[4]; static bool g_swap[4]; static int g_held[4]; static int g_calls = 0;
-void CVtable_012bede0::SetupVoice(SFilteredVoice* voice, float gain, const SVoiceTap* tap)
-{ g_voice[g_calls] = voice; g_gain[g_calls] = gain; g_tap[g_calls] = tap; g_swap[g_calls] = voice->m_swapOutputs; g_held[g_calls] = g_enter - g_leave; ++g_calls; }
-static CVtable_012bede0 g_fx;
+static char* g_locked;
+static void __stdcall Enter(void* section) { CHECK(section == g_locked); Log("lock"); }
+static void __stdcall Leave(void* section) { CHECK(section == g_locked); Log("unlock"); }
+static char g_self[0xC6C], g_fir[2]; static char* g_set; static bool g_reverse, g_other;
+extern "C" void __fastcall Init(void* self, void*, char* filter, float gain, const char* fir) { int right = filter == g_set + 0x2A4; CHECK(self == g_self && filter == g_set + right * 0x2A4 && gain == 1.5f + right && fir == g_fir + right && At<bool>(g_set, 0x2A1) == g_reverse && At<bool>(g_set + 0x2A4, 0x2A1) == g_reverse && At<bool>(g_self, 0x24) == g_other); Log(right ? "right" : "left"); }
+#pragma comment(linker, "/alternatename:?Params3DInit@CSalRenderHrtfSSE2@@AAEXPAUFilterHrtfSSE2@@MPBUFirFilter@@@Z=@Init@20")
 int main()
 {
-    static int tapA, tapB;
-    CVtable_012bede0& fx = g_fx;
-    fx.m_pCurrent = &fx.m_sets[0][0]; fx.m_pPending = &fx.m_sets[1][0];
-    fx.m_gains[0] = 0.5f; fx.m_gains[1] = 0.75f;
-    fx.m_taps[0] = reinterpret_cast<const SVoiceTap*>(&tapA); fx.m_taps[1] = reinterpret_cast<const SVoiceTap*>(&tapB);
-    fx.m_front = 0.25f; fx.m_rear = 0.75f;                   // rear louder: the outputs swap
-    fx.UpdateVoices(true);                                   // cross-fade: the pending set is rebuilt
-    if (!fx.m_crossfade || g_enter != 1 || g_leave != 1 || g_lockMismatch || g_lock != fx.Lock()) return fail();
-    if (g_calls != 2 || g_voice[0] != &fx.m_pPending[0] || g_voice[1] != &fx.m_pPending[1]) return fail();
-    if (g_gain[0] != 0.5f || g_gain[1] != 0.75f || g_tap[0] != fx.m_taps[0] || g_tap[1] != fx.m_taps[1]) return fail();
-    if (!g_swap[0] || !g_swap[1] || g_held[0] != 1 || g_held[1] != 1) return fail();
-    if (fx.m_pCurrent[0].m_swapOutputs || fx.m_pCurrent[1].m_swapOutputs) return fail();
-    fx.m_pCurrent[0].m_swapOutputs = fx.m_pCurrent[1].m_swapOutputs = true;
-    fx.m_front = 0.5f; fx.m_rear = 0.5f;                     // balanced: no swap
-    g_calls = 0;
-    fx.UpdateVoices(false);                                  // in place: the current set is rebuilt
-    if (fx.m_crossfade || g_enter != 2 || g_leave != 2 || g_calls != 2) return fail();
-    if (g_voice[0] != &fx.m_pCurrent[0] || g_voice[1] != &fx.m_pCurrent[1] || g_swap[0] || g_swap[1]) return fail();
-    if (fx.m_pCurrent[0].m_swapOutputs || fx.m_pCurrent[1].m_swapOutputs || !fx.m_pPending[0].m_swapOutputs) return fail();
-    std::printf("00c71120_TEST PASS\n");
-    return 0;
+    Import("EnterCriticalSection", (void*)Enter); Import("LeaveCriticalSection", (void*)Leave); g_locked = g_self + 8;
+    for (int k = 0; k < 6; ++k) {
+        g_other = (k & 1) != 0; static const float rear[3] = { 0.75f, 0.25f, 0.5f }; memset(g_self, 0x5A, sizeof g_self); At<char*>(g_self, 0xC4C) = g_self + 0x704; At<char*>(g_self, 0xC50) = g_self + 0x1BC; g_set = g_self + (g_other ? 0x1BC : 0x704); g_reverse = k / 2 == 0;
+        At<float>(g_self, 0xC54) = 1.5f; At<float>(g_self, 0xC54 + 4) = 2.5f; At<float>(g_self, 0xC5C) = 0.5f; At<float>(g_self, 0xC60) = rear[k / 2]; At<char*>(g_self, 0xC64) = g_fir; At<char*>(g_self, 0xC68) = g_fir + 1;
+        Function(g_self, 0, g_other); EXPECT("lock left right unlock "); CHECK(At<bool>(g_self, 0x24) == g_other && At<char>(g_self, (g_other ? 0x704 : 0x1BC) + 0x2A1) == 0x5A);
+    }
+    printf(g_fails ? "00c71120_TEST FAIL\n" : "00c71120_TEST PASS\n");
+    return g_fails ? 1 : 0;
 }

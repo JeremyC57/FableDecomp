@@ -9,10 +9,9 @@
 // the same ramp for the voice's single gain. The ring at +0x1F0 is a CAudioRingBuffer (landed 0x00C5CE00.. model; read
 // pointer = data +0x1F4 + read position +0x204 * frame bytes +0x1FC); +0x5C is the channel count. Descriptive method name
 // (GameCODA, no PDB/RTTI).
-// Callees (on g_pCodaSystem->+0x58, the CSalMixer accumulator, ctor 0x00C591F0): MixFrameMonoFade 0x00C58210 / MixFrameMono
-// 0x00C581D0, MixFrameDiscreteStereoFade 0x00C58420 / MixFrameDiscreteStereo 0x00C58370, MixFrameDiscreteQuadFade 0x00C58880 / 0x00C58740 (landed as
-// CUnprovenAudioBuffer_00C591F0::RouteShort4: same class, the un-ramped quad twin; NAME_FIXES.tsv), MixFrameDiscrete5Point1Fade
-// 0x00C58CE0 / MixFrameDiscrete5Point1 0x00C58AB0.
+// Callees (on g_pSal->GetMixer(), the CSalMixer accumulator, ctor 0x00C591F0): MixFrameMonoFade 0x00C58210 / MixFrameMono
+// 0x00C581D0, MixFrameDiscreteStereoFade 0x00C58420 / MixFrameDiscreteStereo 0x00C58370, MixFrameDiscreteQuadFade 0x00C58880 /
+// MixFrameDiscreteQuad 0x00C58740, MixFrameDiscrete5Point1Fade 0x00C58CE0 / MixFrameDiscrete5Point1 0x00C58AB0.
 // Shape: the per-speaker step is `(target - level) / 128` on zero-extended words (`cdq ; and edx,7Fh ; add ; sar 7`) into
 // a short[6] local; every ramped arm ends with the same six level := target word copies, which VC7.1 cross-jumps into one
 // tail.
@@ -20,13 +19,12 @@
 #define FABLE_RETAIL_CSALPLATFORM_CREATE_MIXER_PASS23
 #define FABLE_RETAIL_CSALMIXER_CHANNEL_FRAME
 #define FABLE_RETAIL_CSALMIXER_DISCRETE_FRAMES
+#define FABLE_RETAIL_CSALPLATFORM_GETMIXER
+#define FABLE_RETAIL_PASS22_CSALSW_CALCPARAMS
+#define FABLE_RETAIL_PASS22_CCODACONTEXT_CREATE
 #include "rebuild_abi.h"
 #include "engine/CSalMixer.h"
-struct CCodaSystem {
-    unsigned char _pad[0x58];
-    CSalMixer*   m_pMixer;                     // +0x58
-};
-extern CCodaSystem* g_pCodaSystem;                  // 0x0143BC2C
+#include "engine/CSalPlatform.h"   // g_pSal 0x0143BC2C
 
 class CAudioRingBuffer {                            // vtable 0x012B8FC4 (the landed 0x00C5CE00.. rows)
 public:
@@ -58,7 +56,7 @@ public:
 void CSoftwareStreamVoice::MixRingBlock()
 {
     const short* src = (const short*)m_ring.ReadPointer();
-    CSalMixer* mix = g_pCodaSystem->m_pMixer;
+    CSalMixer* mix = g_pSal->GetMixer();
     short steps[6];
     if (m_numChannels == 1) {
         if (m_levelRampPending) {

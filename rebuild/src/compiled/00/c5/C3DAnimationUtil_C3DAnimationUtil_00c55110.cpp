@@ -10,6 +10,6 @@
 // Name (NF452, two sources; NF441 NAME_FIXES): (1) the SDK Release SalSw3DVoice.obj CreateRenderer calls ??0CSalRenderDisableMMX in the default
 //   (disabled-HRTF) case of its MMX branch, where retail 0x00C55270 calls 0x00C55110 after CodaMalloc(0x38), in the same call order (CodaMalloc +
 //   DisableMMX, PanMMX, PanDelay...); the SDK COMDAT is byte-identical in shape (base ctor call + vftable store, 18 bytes); (2) the vtable's own
-//   slot 2 (Process 0x00C6FE10 over the MMX kernel 0x00C6FC80; NF441 CLASS_TABLE). Was the shared stand-in ??0C3DAnimationUtil@@QAE@XZ (a propagated label).
-// Flags: /EHsc (the unit's).
+//   slot 2 (Process 0x00C6FE10 over the MMX kernel 0x00C6FC80; NF441 CLASS_TABLE).
+// Flags: /EHsc
 #include "../src/compiled/00/c5/CAudioSource_CreateProcessor_00c55270.cpp"

@@ -8,12 +8,10 @@
 // Name (two sources): (1) GameCODA 2.10 SDK CODAApi.lib Release/SalSw3DVoice.obj: the private ?CreateRenderer@CSalSw3DVoice@@AAEPAVCSalRender@@
 //   W4CHRTFMODE@@@Z is one of the two relocations of ?Initialize@CSalSw3DVoice (retail 0x00C55680 calls 0x00C55270 there); (2) the body:
 //   CHRTFMODE values 0x100000 / 0x200000 / 0x400000 (engine/CodaProcessingTypes.h) select the SDK CSalRenderHrtf / PanDelay / Pan /
-//   Disable families, each in an SSE2 and an MMX variant (CSalCpuInfo SSE2 flag 0x0143BC7D). Was the stand-in
-//   ?CreateProcessor@CAudioSource@@QAEPAVCVtable_012beda4@@K@Z (NF444 / NF445 closure).
-// Callees keep the spellings the table binds today (out of this batch): DetectCpu 0x00C52E40 (?Initialize@CSalCpuInfo) behind
-//   g_cpuDetected 0x0143BC78 / g_cpuHasSSE2 0x0143BC7D; CodaMalloc 0x00C3C360 (the CCodaObjectBase operator new); the constructors
-//   CVtable_012bede0 0x00C70B00 (CSalRenderHrtfSSE2), CVtable_012bedcc 0x00C70120 (CSalRenderHrtfMMX) (local models over the shared
-//   engine/CSalRender.h base, no derived header yet; their overrides carry the SDK CSalRender signatures); CSalRenderPanSSE2 0x00C55090 /
+//   Disable families, each in an SSE2 and an MMX variant (CSalCpuInfo::HasSSE2).
+// Callees: CSalCpuInfo::Initialize 0x00C52E40 through the inline constructor of CSalCpuInfo (m_bInitialized 0x0143BC78, m_bHasSSE2 0x0143BC7D);
+//   CodaMalloc 0x00C3C360 (the CCodaObjectBase operator new); the constructors
+//   CSalRenderHrtfSSE2 0x00C70B00, CSalRenderHrtfMMX 0x00C70120 (engine/CSalRenderHrtfSSE2.h / MMX.h); CSalRenderPanSSE2 0x00C55090 /
 //   CSalRenderPanMMX 0x00C550F0 (engine/CSalRenderPanSSE2.h / MMX.h) and CSalRenderDisableSSE2 0x00C550B0 / CSalRenderDisableMMX 0x00C55110
 //   (engine/CSalRenderDisableSSE2.h / MMX.h), NF452: inline constructors that VC7.1 calls out of line here, as retail and the SDK Release
 //   object do; and CSalRenderPanDelay 0x00C6CA20, base of
@@ -28,6 +26,8 @@
 #define FABLE_RETAIL_CSALRENDER_MEMBERS
 #include "engine/CSalSw3DVoice.h"
 #include "engine/CSalRender.h"
+#include "engine/CSalRenderHrtfSSE2.h"       // CSalRenderHrtfSSE2 (vtable 0x012BEDE0), 0xC6C bytes
+#include "engine/CSalRenderHrtfMMX.h"        // CSalRenderHrtfMMX (vtable 0x012BEDCC), 0x66C bytes
 #include "engine/CSalRenderPanDelaySSE2.h"   // NF447: CSalRenderPanDelaySSE2 (vtable 0x012B8A64) : CSalRenderPanDelay (0x00C6CA20)
 #include "engine/CSalRenderPanDelayMMX.h"    // NF447: CSalRenderPanDelayMMX (vtable 0x012B8AA0)
 #include "engine/CSalRenderDisableSSE2.h"    // NF452: CSalRenderDisableSSE2 (vtable 0x012B8A8C) : CSalRenderDisable (0x00C6E760)
@@ -35,39 +35,15 @@
 #include "engine/CSalRenderPanSSE2.h"        // NF452: CSalRenderPanSSE2 (vtable 0x012B8A78) : CSalRenderPan (0x00C6D9D0)
 #include "engine/CSalRenderPanMMX.h"         // NF452: CSalRenderPanMMX (vtable 0x012B8AB4)
 
-extern bool g_cpuDetected;                                                  // 0x0143BC78
-extern bool g_cpuHasSSE2;                                                   // 0x0143BC7D
-void DetectCpu();                                                           // 0x00C52E40
-
-class CVtable_012bede0 : public CSalRender {                                // full HRTF renderer (SSE2), 0xC6C bytes
-public:
-    CVtable_012bede0();                                                     // 0x00C70B00
-    virtual ~CVtable_012bede0();                                            // 0x00C70BB0
-    virtual void ClearFilterHistory();
-    virtual void Process(const short*, int*(&)[4]);
-    virtual void SetGain(float, const float*, bool);
-    virtual void SetPosition(float, float, float, float, const float*, bool, bool);
-    unsigned char m_state[0xc6c - 0x28];
-};
-class CVtable_012bedcc : public CSalRender {                                // full HRTF renderer (MMX / C), 0x66C bytes
-public:
-    CVtable_012bedcc();                                                     // 0x00C70120
-    virtual ~CVtable_012bedcc();                                            // 0x00C701D0
-    virtual void ClearFilterHistory();
-    virtual void Process(const short*, int*(&)[4]);
-    virtual void SetGain(float, const float*, bool);
-    virtual void SetPosition(float, float, float, float, const float*, bool, bool);
-    unsigned char m_state[0x66c - 0x28];
-};
+#include "engine/CSalCpuInfo.h"
 
 CSalRender* CSalSw3DVoice::CreateRenderer(CHRTFMODE mode)
 {
-    if (!g_cpuDetected)
-        DetectCpu();
-    if (g_cpuHasSSE2) {
+    CSalCpuInfo cpu;
+    if (CSalCpuInfo::HasSSE2()) {
         switch (mode) {
         case C_HRTF_FULL:
-            return new CVtable_012bede0;
+            return new CSalRenderHrtfSSE2;
         case C_HRTF_DELAY:
             return new CSalRenderPanDelaySSE2;
         case C_HRTF_VOLPAN:
@@ -78,7 +54,7 @@ CSalRender* CSalSw3DVoice::CreateRenderer(CHRTFMODE mode)
     } else {
         switch (mode) {
         case C_HRTF_FULL:
-            return new CVtable_012bedcc;
+            return new CSalRenderHrtfMMX;
         case C_HRTF_DELAY:
             return new CSalRenderPanDelayMMX;
         case C_HRTF_VOLPAN:

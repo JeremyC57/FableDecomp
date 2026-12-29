@@ -1,0 +1,2 @@
+SAME	0x00C70A30 new self (pickany) v 0x00C701D0 (pickany): ??_GCSalRenderHrtfMMX@@UAEPAXI@Z [comdat_cmp IDENTICAL]
+SAME	0x00C71400 new self (pickany) v 0x00C70BB0 (pickany): ??_GCSalRenderHrtfSSE2@@UAEPAXI@Z [comdat_cmp IDENTICAL]

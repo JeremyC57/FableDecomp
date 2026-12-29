@@ -1,0 +1,4 @@
+# leaf ?HrtfFadeOut@CSalRenderHrtfMMX@@CAXPBFPBUFilterHrtfMMX@@PAH2@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	7	-	n	n	?GetSWOutputChannels@CSalPlatform@@QBEIXZ
+NOADDR	NOADDR	-	-	static	1	-	n	n	?AccumulatorOf@@YAPAJPAH@Z
+NOADDR	NOADDR	-	-	static	7	-	n	n	?CoeffsOf@@YAKPBUFilterHrtfMMX@@@Z

@@ -1,42 +1,28 @@
-// Behaviour test (NF445, linked against the row object over engine/CSalRender.h; replaces the HEAD self-contained mirror) of the scalar
-// deleting destructor 00c71400 of CVtable_012bede0 (slot 0 of its vtable): delete through a base pointer runs the derived destructor, then the
-// CSalRender base destructor, each once and in that order, then frees the object once through the class allocator (CodaFree).
-#define FABLE_RETAIL_CSALPLATFORM_CREATE_MIXER_PASS23
-#define FABLE_RETAIL_CSALOUTPUTKS_INLINE_MEMBERS
-#define FABLE_RETAIL_CCODAOBJECTBASE_INLINE_DTOR
-#define FABLE_RETAIL_CSALRENDER_MEMBERS
-#include "engine/CSalRender.h"
-#include <cstdio>
-#include <cstdlib>
-static int g_baseCtors = 0, g_baseDtors = 0, g_dtors = 0, g_frees = 0, g_order = 0, g_baseAt = 0, g_derivedAt = 0, g_clear = 0;
-static void* g_lastFree = 0;
-extern "C" void* __cdecl CodaMalloc(unsigned int n) { return std::malloc(n); }
-extern "C" void __cdecl CodaFree(void* p) { ++g_frees; g_lastFree = p; std::free(p); }
-CSalRender::CSalRender() : m_fGain(0.0f), m_bUpdate(false) { ++g_baseCtors; }
-CSalRender::~CSalRender() { ++g_baseDtors; g_baseAt = ++g_order; }
-void CSalRender::ClearFilterHistory() { }
-
-class CVtable_012bede0 : public CSalRender {     // vtable 0x012BEDE0
-public:
-    CVtable_012bede0() { }                             // out of line at 0x00C70B00 in retail
-    virtual ~CVtable_012bede0();                       // 0x00C70BB0
-    virtual void ClearFilterHistory();                // slot 1: own override (retail 0x012BEDE0 slot 1)
-    virtual void Process(const short*, int*(&)[4]);   // slots 2-4: own overrides in retail 0x012BEDE0 (SDK signatures;
-    virtual void SetGain(float, const float*, bool);  //   the landed method rows still carry their stand-in spellings)
-    virtual void SetPosition(float, float, float, float, const float*, bool, bool);
-};
-
-CVtable_012bede0::~CVtable_012bede0() { ++g_dtors; g_derivedAt = ++g_order; }
-void CVtable_012bede0::ClearFilterHistory() { ++g_clear; }
-void CVtable_012bede0::Process(const short*, int*(&)[4]) { }
-void CVtable_012bede0::SetGain(float, const float*, bool) { }
-void CVtable_012bede0::SetPosition(float, float, float, float, const float*, bool, bool) { }
+// Behaviour test for 0x00C71400: CSalRenderHrtfSSE2::the deleting destructor -- the destructor, then the library's delete when bit 0 of the flags is set
+// Flags 0 to 3; the call returns the object.
+#include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
+static int g_fails;
+#define CHECK(c) do { if (!(c)) { ++g_fails; printf("line %d: %s\n", __LINE__, #c); } } while (0)
+static char g_log[2048]; static void Log(const char* what) { strcat(g_log, what); strcat(g_log, " "); }
+#define EXPECT(s) do { if (strcmp(g_log, s)) { ++g_fails; printf("line %d: ran      %s\n   expected %s\n", __LINE__, g_log, s); } g_log[0] = 0; } while (0)
+extern "C" void __cdecl Unused() { printf("unexpected call\n"); exit(1); }                                  // what only other functions of the file use
+#pragma comment(linker, "/alternatename:??0CSalRender@@QAE@XZ=_Unused")
+#pragma comment(linker, "/alternatename:?ClearFilterHistory@CSalRenderHrtfSSE2@@UAEXXZ=_Unused")
+#pragma comment(linker, "/alternatename:?Process@CSalRenderHrtfSSE2@@UAEXPBFAAY03PAH@Z=_Unused")
+#pragma comment(linker, "/alternatename:?SetGain@CSalRenderHrtfSSE2@@UAEXMPBM_N@Z=_Unused")
+#pragma comment(linker, "/alternatename:?SetPosition@CSalRenderHrtfSSE2@@UAEXMMMMPBM_N1@Z=_Unused")
+extern "C" void* __fastcall Function(void* self, void* edx, unsigned int flags);
+#pragma comment(linker, "/alternatename:@Function@12=??_GCSalRenderHrtfSSE2@@UAEPAXI@Z")
+static long g_self[4];
+extern "C" void __fastcall Destroy(void* self) { CHECK(self == g_self); Log("destroy"); }
+extern "C" void __cdecl Free(void* self) { CHECK(self == g_self); Log("free"); }
+#pragma comment(linker, "/alternatename:??1CSalRenderHrtfSSE2@@UAE@XZ=@Destroy@4")
+#pragma comment(linker, "/alternatename:_CodaFree=_Free")
 int main()
 {
-    CVtable_012bede0* r = new CVtable_012bede0;
-    CCodaObjectBase* p = r; delete p;
-    bool ok = g_baseCtors == 1 && g_dtors == 1 && g_baseDtors == 1 && g_derivedAt == 1 && g_baseAt == 2 && g_frees == 1 && g_lastFree == (void*)r;
-    if (!ok) { std::printf("00c71400_TEST FAIL\n"); return 1; }
-    std::printf("00c71400_TEST PASS\n");
-    return 0;
+    for (unsigned int flags = 0; flags < 4; ++flags) { CHECK(Function(g_self, 0, flags) == g_self); EXPECT(flags & 1 ? "destroy free " : "destroy "); }
+    printf(g_fails ? "00c71400_TEST FAIL\n" : "00c71400_TEST PASS\n");
+    return g_fails ? 1 : 0;
 }

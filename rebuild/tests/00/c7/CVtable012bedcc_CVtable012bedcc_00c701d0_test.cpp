@@ -1,37 +1,27 @@
-// Behaviour test (NF445, linked against the row object over engine/CSalRender.h; replaces the HEAD self-contained mirror) of the HRTF
-// renderer destructor 0x00C701D0 (CVtable_012bedcc): destroying the renderer through a base pointer runs the derived destructor (the row) and
-// then the CSalRender base destructor (0x00C6E630) once, and frees the object once.
-#define FABLE_RETAIL_CSALPLATFORM_CREATE_MIXER_PASS23
-#define FABLE_RETAIL_CSALOUTPUTKS_INLINE_MEMBERS
-#define FABLE_RETAIL_CCODAOBJECTBASE_INLINE_DTOR
-#include "engine/CSalRender.h"
-#include <cstdio>
-#include <cstdlib>
-static int g_baseCtors = 0, g_baseDtors = 0, g_dtors = 0, g_frees = 0, g_order = 0, g_baseAt = 0, g_derivedAt = 0, g_clear = 0;
-static void* g_lastFree = 0;
-extern "C" void* __cdecl CodaMalloc(unsigned int n) { return std::malloc(n); }
-extern "C" void __cdecl CodaFree(void* p) { ++g_frees; g_lastFree = p; std::free(p); }
-CSalRender::~CSalRender() { ++g_baseDtors; g_baseAt = ++g_order; }
-void CSalRender::ClearFilterHistory() { }
-class CVtable_012bedcc : public CSalRender {        // vtable 0x012BEDCC
-public:
-    virtual ~CVtable_012bedcc();
-    virtual void ClearFilterHistory();                // slot 1: own override (retail 0x012BEDCC slot 1)
-    virtual void Process(const short*, int*(&)[4]);   // slots 2-4: own overrides in retail 0x012BEDCC (SDK signatures;
-    virtual void SetGain(float, const float*, bool);  //   the landed method rows still carry their stand-in spellings)
-    virtual void SetPosition(float, float, float, float, const float*, bool, bool);
-};
-void CVtable_012bedcc::ClearFilterHistory() { ++g_clear; }
-void CVtable_012bedcc::Process(const short*, int*(&)[4]) { }
-void CVtable_012bedcc::SetGain(float, const float*, bool) { }
-void CVtable_012bedcc::SetPosition(float, float, float, float, const float*, bool, bool) { }
+// Behaviour test for 0x00C701D0: CSalRenderHrtfMMX::the destructor -- stores the class table and runs the base destructor
+// The object is otherwise left alone.
+#include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
+static int g_fails;
+#define CHECK(c) do { if (!(c)) { ++g_fails; printf("line %d: %s\n", __LINE__, #c); } } while (0)
+static char g_log[2048]; static void Log(const char* what) { strcat(g_log, what); strcat(g_log, " "); }
+#define EXPECT(s) do { if (strcmp(g_log, s)) { ++g_fails; printf("line %d: ran      %s\n   expected %s\n", __LINE__, g_log, s); } g_log[0] = 0; } while (0)
+extern "C" void __cdecl Unused() { printf("unexpected call\n"); exit(1); }                                  // what only other functions of the file use
+#pragma comment(linker, "/alternatename:??_GCSalRenderHrtfMMX@@UAEPAXI@Z=_Unused")
+#pragma comment(linker, "/alternatename:?ClearFilterHistory@CSalRenderHrtfMMX@@UAEXXZ=_Unused")
+#pragma comment(linker, "/alternatename:?Process@CSalRenderHrtfMMX@@UAEXPBFAAY03PAH@Z=_Unused")
+#pragma comment(linker, "/alternatename:?SetGain@CSalRenderHrtfMMX@@UAEXMPBM_N@Z=_Unused")
+#pragma comment(linker, "/alternatename:?SetPosition@CSalRenderHrtfMMX@@UAEXMMMMPBM_N1@Z=_Unused")
+#pragma comment(linker, "/alternatename:_CodaFree=_Unused")
+extern "C" void __fastcall Function(void* self);
+#pragma comment(linker, "/alternatename:@Function@4=??1CSalRenderHrtfMMX@@UAE@XZ")
+static long g_self[0x66C / 4];
+extern "C" void __fastcall EndBase(void* self) { CHECK(self == g_self && g_self[0] != 0x5A5A5A5A); Log("base"); }
+#pragma comment(linker, "/alternatename:??1CSalRender@@UAE@XZ=@EndBase@4")
 int main()
 {
-    CVtable_012bedcc* r = new CVtable_012bedcc;
-    r->ClearFilterHistory();
-    CCodaObjectBase* p = r; delete p;
-    bool ok = g_clear == 1 && g_baseDtors == 1 && g_frees == 1 && g_lastFree == (void*)r;
-    if (!ok) { std::printf("00c701d0_TEST FAIL\n"); return 1; }
-    std::printf("00c701d0_TEST PASS\n");
-    return 0;
+    memset(g_self, 0x5A, sizeof g_self); Function(g_self); EXPECT("base "); for (int i = 1; i < 0x66C / 4; ++i) CHECK(g_self[i] == 0x5A5A5A5A);
+    printf(g_fails ? "00c701d0_TEST FAIL\n" : "00c701d0_TEST PASS\n");
+    return g_fails ? 1 : 0;
 }

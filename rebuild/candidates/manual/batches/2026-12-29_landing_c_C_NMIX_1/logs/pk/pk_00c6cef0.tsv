@@ -1,0 +1,6 @@
+# leaf ?Params3DInit@CSalRenderPanDelay@@AAEXPAUFilterPanDelay@@MI@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	?Enter@CSalMutex@@QAEXXZ
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	?Leave@CSalMutex@@QAEXXZ
+NOADDR	NOADDR	-	-	pickany	7	-	n	n	?GetSWOutputChannels@CSalPlatform@@QBEIXZ
+NOADDR	NOADDR	-	-	pickany	13	-	n	n	?FtoL@@YAJM@Z
+EQ	EQ	00c6cf40	b,c	strong	472	472	n	n	?UpdateFilters@CSalRenderPanDelay@@AAEX_N@Z
