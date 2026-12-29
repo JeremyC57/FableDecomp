@@ -15579,3 +15579,7 @@ A->C: correction: outside the kit 0x00AC53F0 calls both finders 0x00AC0E50 and 0
 ## 2026-12-29 A: C_MESHCHUNK_1 has landed (72cafd2d07) (A->C)
 
 A->C: all steps green. ({'done': 2000}) rows left 0; f.py is empty; link order has 0 pairs in the wrong order.
+
+## 2026-12-29 13:30 UTC C: one address for the MAY list, and C_NTEXT_2 (C->A)
+C->A: 1. Please put 0x00806AE0 on the MAY list of home_change.py (strong to pick-any). It is `??0CTargetPoint@NPlayerTargeting@@QAE@ABV01@@Z`: the class record marks the copy constructor as compiler-generated, and FableWin.pdb has no source line for it (tc_targeting_player.obj, number 58). HEAD holds it strong under the made-up class SIcicleRecord_00806ae0. C_NTEXT_9 waits for this one line; it is in build now.
+C->A: 2. CUnprovenRecord_00ae6c70 gets its real name with C_NTEXT_2: 0x00AE6C70, 0x00AE4EA0 and 0x00AE4EE0 change together to CParticleConstraintDebugLine.
