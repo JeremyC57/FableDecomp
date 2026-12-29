@@ -532,3 +532,4 @@ Task and rules: `../README.md`. Brief of the two builders: `BRIEF_B2.md`. Sessio
 - 29 Dec 20:03: C_NTEXT_7 ACCEPTED (sha dc768b791469ca9d7ca849712a5ae2a200cc0bdb), its gate starts by itself after the one of C_WSCRIPT_1. C_NMIX_17: YES of C to the 18 lines, its build runs in lane 3.
 - 29 Dec 20:10: C_WSCRIPT_1 KIT_C_WSCRIPT_1_GATES_PASS at 17b8cb046b, sha 1db3b5cdc5, in kits/C_WSCRIPT_1; C stores it, A lands it. The gate of C_NTEXT_7 runs.
 - 29 Dec 20:14: the official step 6b reader runs ahead over all kits not built yet (warning of C: pairs of HEAD stop at the gate too); table goes to C.
+- 29 Dec 20:18: C_WSCRIPT_1 stored (99379c2683), announced to A. go/C_NCURE_6 is down: cures now, builds after the line HEAD MOVED (C_WSCRIPT_1 landed, lane 3 free after C_NMIX_17).
