@@ -1,0 +1,15 @@
+address	module	name	manifest_name_now	manifest_module_now
+0042a168	std::_List_base	clear	StdList_Clear_0042a168	_global
+00440550	std::vector	erase	erase	std::vector<float>
+0045cfde	std::vector	operator=	operator=	std::vector<std::pair<unsigned long,CSoundPair> >
+0045d125	std::vector	_M_allocate_and_copy	_M_allocate_and_copy	std::vector<std::pair<unsigned long, CSoundPair> >
+0047040e	CSoundMap	CSoundMap	CNavigationLayer	CNavQuadTree::CNavigationLayer
+004706f6	std::vector	resize	resize	CRetailVector_elem12
+004e45f7	CThunderBattleDef	operator=	operator=	_unattributed
+0053cb02	std::list	insert	Insert	CRetailList_0053cb02
+0065e5a4	std	find	find<enum EVillageTaskType const*,enum EVillageTaskType>	std
+006b6e40	std	__uninitialized_fill_n	UninitFillN_CElement12_006b6840_006b6e40	_global
+006dba30	std	_Construct	_Cons_val<std::allocator<std::pair<CWideString_const_,float>_>,std::pair<CWideString_const_,float>,std::pair<CWideString,float>_>	std
+009f8a90	std::_List_base	~_List_base	~list	std::list<T_009f8a90>
+009f8ad0	std::list	~list	~list	std::list<T_009f8ad0>
+00be4400	CArray	push_back	AddLearnedExpression	_global

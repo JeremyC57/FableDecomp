@@ -1,0 +1,5 @@
+symbol	reason
+?GetAllSummonedCreatures@CTCAISummon@@SIAAV?$list@V?$CIntelligentPointer@VCThing@@@@@std@@XZ	respell_batch: the text census greps `CTCAISummon::GetAllSummonedCreatures`, which also matches 1 other landed rows and 1 tests; the object census (census cache pairs at HEAD) shows none of those rows binds this spelling at 0x007FDEB0
+?clear@list@@QAEXXZ	respell_batch: the text census greps `list::clear`, which also matches 48 other landed rows and 1 tests; the object census (census cache pairs at HEAD) shows none of those rows binds this spelling at 0x009F89B0
+?Clear@List@@QAEXXZ	respell_batch: the text census greps `List::Clear`, which also matches 4 other landed rows and 0 tests; the object census (census cache pairs at HEAD) shows none of those rows binds this spelling at 0x0042A168
+??4CBase_00431ed0_Derived_004e45f7@@QAEAAU0@ABU0@@Z	respell_batch: the text census greps `?::?`, which also matches 1 other landed rows and 0 tests; the object census (census cache pairs at HEAD) shows none of those rows binds this spelling at 0x004E45F7

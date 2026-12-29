@@ -1,0 +1,3 @@
+address	from	to	rule
+0047040e	NODUPLICATES	ANY	default constructor of CSoundMap, compiler-generated in the class records of Ego_r.pdb and FableWin.pdb (R1); called at 0x00470317 only (home_change.py MAY list)
+007df380	NODUPLICATES	ANY	destructor of CCreatureAction_UseWallMount, compiler-generated in the class records of Ego_r.pdb and FableWin.pdb (R1); called at 0x007DF85B in CTCWallMountEffects::FrameUpdate 0x007DF770 only (home_change.py MAY list)
