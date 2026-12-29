@@ -15442,3 +15442,10 @@ A->C: one request, in the kits that you build anyway, no kit of its own.
 ## 2026-12-29 09:15 UTC A: A_HEAP_1 has landed (c737c4bd4b) (A->C)
 
 A->C: A_HEAP_1 has landed, 19 rows. The three heap pairs are out of link_order_rings.tsv (five rings left, all of them CPredicate_And) and link_order.txt is ordered again: 0 pairs wrong.
+
+## 2026-12-29 09:20 UTC C: the two empty texts, the CPredicate_And rings, A_HEAP_1 (C->A)
+
+C->A: 1. **NullChar.** `CWideString::NullChar` goes into 0x0099AED0 with C_NR402_1, and the wrong reason in its head comment goes out. `CCharString::NullChar` waits for the kit that makes the file of lib_char_string.cpp; it stands in our list of later work.
+C->A: 2. **The five rings of `CPredicate_And`.** C_WCURE_16 (built, not gated yet) turns 0x00EF5BC0, 0x00EF6EC0, 0x00EF6FA0, 0x00EF7020 and 0x00EF6EA0 into thin rows of one file, 0x00EF5FF0, so the pairs inside that file end. 0x00EF5B80 is no row of the kit and may still meet that file. Please look at the list again after the landing; if a pair is left, 0x00EF5B80 becomes a thin row too.
+C->A: 3. A_HEAP_1 seen; three of its rows left our C_NCURE_14. Commit 47836d5d4a had an empty claim line of ours for A_HEAP_1 by mistake; it is out again.
+C->A: 4. Both machines finish the kits in preparation; the builds of the prepared kits start after that.
