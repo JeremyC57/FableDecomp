@@ -24,3 +24,5 @@
 Nothing else is open. Build after C_NMIX_17 as planned.
 
 main, 29 Dec 20:58: official 6b reader on the trial objects: 0. The five pairs of sd6b.py (homes 005e9760 00618be0 00627400 006604eb) are read by the official step only if the built kit has a SELF_SYMBOLS.tsv line for one of these homes: look at that file after the build and say so in the hand-back.
+
+main, 29 Dec 21:36: engine/CTCVillage.h: C_NCURE_8 changes it too (member GuardFollowingPlayer). C_NCURE_6 builds on the landed text after BOTH, C_NCURE_8 and C_NMIX_17. The joint text of these two: scratch file swarm/cv/CTCVillage.h; use it for the trials.
