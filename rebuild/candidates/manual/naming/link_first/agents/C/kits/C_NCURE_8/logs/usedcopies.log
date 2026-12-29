@@ -1,0 +1,26 @@
+006cf530	00592e6f	52	bytes	unused	DIFF at 1	??$SetDynamicCast@$$CBVCDefClassBase@@@?$CDefPointer@$$CBVCGiftDef@@@@QAEXABV?$CDefPointer@$$CBVCDefClassBase@@@@@Z
+006d1250	00592e9e	52	bytes	unused	DIFF at 1	??$SetDynamicCast@$$CBVCDefClassBase@@@?$CDefPointer@$$CBVCAppearanceModifierDef@@@@QAEXABV?$CDefPointer@$$CBVCDefClassBase@@@@@Z
+006d1250	005b1b5e	47	bytes	unused	DIFF at 8 CALL ??3@YAXPAX@Z not c6e67484	??_G?$CDefPointer@$$CBVCThingBaseDef@@@@QAEPAXI@Z
+006d1250	0042ab58	32	bytes	unused	DIFF at 3 CALL _malloc not 89433468	??0?$_List_base@JV?$allocator@J@std@@@std@@QAE@ABV?$allocator@J@1@@Z
+006d1250	005b31ac	42	bytes	unused	DIFF at 5 CALL _free not 001e8b2e	??1?$vector@V?$CDefPointer@$$CBVCThingBaseDef@@@@V?$allocator@V?$CDefPointer@$$CBVCThingBaseDef@@@@@std@@@std@@QAE@XZ
+006dc1f0	004db853	51	bytes	unused	DIFF at 3 CALL ?_M_erase@?$_Rb_tree@W4EHeroExperienceStatCategory not 40d6bef5	?clear@?$_Rb_tree@W4EHeroExperienceStatCategory@@U?$pair@$$CBW4EHeroExperienceStatCategory@@M@std@@U?$_Select1st@U?$pair@$$CBW4EHeroExperien
+006dc1f0	004dd1db	66	bytes	unused	DIFF at 3 CALL ?_M_erase@?$_Rb_tree@W4EHeroExperienceStatCategory not c3ac2af2 CALL _free not c6d8de58	??1?$_Rb_tree@W4EHeroExperienceStatCategory@@U?$pair@$$CBW4EHeroExperienceStatCategory@@M@std@@U?$_Select1st@U?$pair@$$CBW4EHeroExperienceSt
+006dc450	004db853	51	bytes	unused	DIFF at 3 CALL ?_M_erase@?$_Rb_tree@W4EHeroExperienceStatCategory not 40d6bef5	?clear@?$_Rb_tree@W4EHeroExperienceStatCategory@@U?$pair@$$CBW4EHeroExperienceStatCategory@@M@std@@U?$_Select1st@U?$pair@$$CBW4EHeroExperien
+006dc450	004dd1db	66	bytes	unused	DIFF at 3 CALL ?_M_erase@?$_Rb_tree@W4EHeroExperienceStatCategory not c3ac2af2 CALL _free not c6d8de58	??1?$_Rb_tree@W4EHeroExperienceStatCategory@@U?$pair@$$CBW4EHeroExperienceStatCategory@@M@std@@U?$_Select1st@U?$pair@$$CBW4EHeroExperienceSt
+006dc9b0	004e7749	51	bytes	unused	DIFF at 3 CALL ?_M_erase@?$_Rb_tree@W4EDamageAttribute@@U?$pair@$ not 40d77deb	?clear@?$_Rb_tree@W4EDamageAttribute@@U?$pair@$$CBW4EDamageAttribute@@VCHeroStatIncreaseData@@@std@@U?$_Select1st@U?$pair@$$CBW4EDamageAttri
+006dcbf0	004db853	51	bytes	unused	DIFF at 3 CALL ?_M_erase@?$_Rb_tree@W4EHeroExperienceStatCategory not 40d6bef5	?clear@?$_Rb_tree@W4EHeroExperienceStatCategory@@U?$pair@$$CBW4EHeroExperienceStatCategory@@M@std@@U?$_Select1st@U?$pair@$$CBW4EHeroExperien
+006dcbf0	004dd1db	66	bytes	unused	DIFF at 3 CALL ?_M_erase@?$_Rb_tree@W4EHeroExperienceStatCategory not c3ac2af2 CALL _free not c6d8de58	??1?$_Rb_tree@W4EHeroExperienceStatCategory@@U?$pair@$$CBW4EHeroExperienceStatCategory@@M@std@@U?$_Select1st@U?$pair@$$CBW4EHeroExperienceSt
+006dcbf0	004f9934	46	bytes	unused	DIFF at d CALL ??0?$map@W4EHeroExperienceStatCategory@@MU?$less@W not c6da995c	?_M_create_node@?$_Rb_tree@W4EDamageAttribute@@U?$pair@$$CBW4EDamageAttribute@@VCHeroStatIncreaseData@@@std@@U?$_Select1st@U?$pair@$$CBW4EDa
+006dd1c0	004e7749	51	bytes	unused	DIFF at 3 CALL ?_M_erase@?$_Rb_tree@W4EDamageAttribute@@U?$pair@$ not 40d77deb	?clear@?$_Rb_tree@W4EDamageAttribute@@U?$pair@$$CBW4EDamageAttribute@@VCHeroStatIncreaseData@@@std@@U?$_Select1st@U?$pair@$$CBW4EDamageAttri
+006dd1c0	004db853	51	bytes	unused	DIFF at 3 CALL ?_M_erase@?$_Rb_tree@W4EHeroExperienceStatCategory not 40d6bef5	?clear@?$_Rb_tree@W4EHeroExperienceStatCategory@@U?$pair@$$CBW4EHeroExperienceStatCategory@@M@std@@U?$_Select1st@U?$pair@$$CBW4EHeroExperien
+006dd1c0	004dd1db	66	bytes	unused	DIFF at 3 CALL ?_M_erase@?$_Rb_tree@W4EHeroExperienceStatCategory not c3ac2af2 CALL _free not c6d8de58	??1?$_Rb_tree@W4EHeroExperienceStatCategory@@U?$pair@$$CBW4EHeroExperienceStatCategory@@M@std@@U?$_Select1st@U?$pair@$$CBW4EHeroExperienceSt
+00705d40	00660e23	70	bytes	unused	DIFF at 0 CALL ?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCT not 7662540c	??$GetTC@VCTCVolumeContainmentTracker@@@CThing@@QAE_NPAPAVCTCVolumeContainmentTracker@@@Z
+0076eb00	004676bb	58	bytes	unused	DIFF at 0 CALL _memmove not 47d03ce8	?erase@?$vector@_NV?$allocator@_N@std@@@std@@QAEPA_NPA_N0@Z
+0076eb00	00467686	85	bytes	unused	DIFF at 1 CALL _memmove not 5f4676b7 CALL ?_M_fill_insert@?$vector@_NV?$allocator@_N@std@@@s not 0cbc762c	?resize@?$vector@_NV?$allocator@_N@std@@@std@@QAEXIAB_N@Z
+007cacb0	005c15f1	73	bytes	unused	DIFF at 0 CALL ?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCT not 8bac5ad9	??$PeekTC@$$CBVCTCFish@@@CThing@@QBE_NPAPBVCTCFish@@@Z
+007cacb0	005c163d	70	bytes	unused	DIFF at 0 CALL ?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCT not 1b585c26	??$PeekTC@$$CBVCTCInventoryItem@@@CThing@@QBE_NPAPBVCTCInventoryItem@@@Z
+009609b0	00434740	45	bytes	unused	DIFF at 1	??0C2DBoxI@@QAE@ABVC2DCoordI@@J@Z
+009609b0	006564b3	70	bytes	unused	DIFF at 0 CALL ?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCT not 3561aa9c	??$PeekTC@$$CBVCTCPerceiveThing@@@CThing@@QBE_NPAPBVCTCPerceiveThing@@@Z
+009609b0	00660f6a	70	bytes	unused	DIFF at 0 CALL ?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCT not 52625553	??$PeekTC@$$CBVCTCHeroOpinionDeedLog@@@CThing@@QBE_NPAPBVCTCHeroOpinionDeedLog@@@Z
+0097fea0	004d69ec	27	bytes	unused	DIFF at 8	?Release@?$CDefPointer@$$CBVCExpressionDef@@@@QAEXXZ
+0097fea0	004d99bf	27	bytes	unused	DIFF at 8	??1?$CDefPointer@$$CBVCExpressionDef@@@@QAE@XZ

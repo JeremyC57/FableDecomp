@@ -1,0 +1,26 @@
+action	symbol	target	witness	note
+delete	?_M_insert_overflow@?$vector@F@@QAEXPAFABFABU__true_type@@I_N@Z	00710980	0070d2f0	respell_batch C_NCURE_8: every binder of this spelling is respelt (0070d2f0)
+delete	?_M_insert_overflow@?$vector@VCTransitionBlendAlpha@@@@QAEXPAVCTransitionBlendAlpha@@ABV2@ABU__true_type@@I_N@Z	00710f70	0070d2f0	respell_batch C_NCURE_8: every binder of this spelling is respelt (0070d2f0)
+add	?push_back@?$vector@VCEngineTextureMorph@@V?$allocator@VCEngineTextureMorph@@@std@@@std@@QAEXABVCEngineTextureMorph@@@Z	006cb470	006cb470	respell_batch C_NCURE_8: the PDB spelling, bound by 006cb470
+add	??1?$CPersistTraits@VCHeroStatIncreaseData@@@@QAE@XZ	006dc1f0	006dc1f0	respell_batch C_NCURE_8: the PDB spelling, bound by 006dc1f0
+add	?clear@?$map@W4EDamageAttribute@@VCHeroStatIncreaseData@@U?$less@W4EDamageAttribute@@@std@@V?$allocator@U?$pair@$$CBW4EDamageAttribute@@VCHeroStatIncreaseData@@@std@@@4@@std@@QAEXXZ	006dc9b0	006dc9b0	respell_batch C_NCURE_8: the PDB spelling, bound by 006dc9b0
+add	?resize@?$vector@VCAttackHistoryCombo@@V?$allocator@VCAttackHistoryCombo@@@std@@@std@@QAEXI@Z	006dd4a0	006dd4a0	respell_batch C_NCURE_8: the PDB spelling, bound by 006dd4a0
+add	?IsNaked@CTCHeroAttachableAppearanceModifiers@@QBE_NXZ	00706290	00706290	respell_batch C_NCURE_8: the PDB spelling, bound by 00706290
+add	??$__uninitialized_copy@PAVCEngineTextureDecal@@PAV1@@std@@YIPAVCEngineTextureDecal@@PAV1@00ABU__false_type@0@@Z	0070aa50	0070aa50	respell_batch C_NCURE_8: the PDB spelling, bound by 0070aa50
+add	??_GCModeCarryingPlateStand@NCreatureMode@@UAEPAXI@Z	0073fcb0	0073fcb0	respell_batch C_NCURE_8: the PDB spelling, bound by 0073fcb0
+add	??_GCModeCarryingGoodsStand@NCreatureMode@@UAEPAXI@Z	0073fd80	0073fd80	respell_batch C_NCURE_8: the PDB spelling, bound by 0073fd80
+add	?OnInitialActivate@CTCTavernTable@@UAEXXZ	007b90f0	007b90f0	respell_batch C_NCURE_8: the PDB spelling, bound by 007b90f0
+add	?push_back@?$vector@V?$CIntelligentPointer@VCThingObject@@@@V?$allocator@V?$CIntelligentPointer@VCThingObject@@@@@std@@@std@@QAEXABV?$CIntelligentPointer@VCThingObject@@@@@Z	007bab60	007bab60	respell_batch C_NCURE_8: the PDB spelling, bound by 007bab60
+add	?InitAttachedEffects@CTCShotDefinitionMultiArrow@NThingShot@@MAEXXZ	007bdd77	007bdd77	respell_batch C_NCURE_8: the PDB spelling, bound by 007bdd77
+add	??0?$pair@V?$CIntelligentPointer@VCThingObject@@@@_N@std@@QAE@ABV?$CIntelligentPointer@VCThingObject@@@@AB_N@Z	007ca5a0	007ca5a0	respell_batch C_NCURE_8: the PDB spelling, bound by 007ca5a0
+add	??$_Construct@U?$pair@V?$CIntelligentPointer@VCThingObject@@@@_N@std@@U12@@std@@YIXPAU?$pair@V?$CIntelligentPointer@VCThingObject@@@@_N@0@ABU10@@Z	007ca600	007ca600	respell_batch C_NCURE_8: the PDB spelling, bound by 007ca600
+add	?GlobalUpdate@CTCHeroReceiveItems@@UAEX_N@Z	007cacb0	007cacb0	respell_batch C_NCURE_8: the PDB spelling, bound by 007cacb0
+add	??0CAIStateGroup_MinionSitAtWork@@QAE@XZ	008ff28d	008ff28d	respell_batch C_NCURE_8: the PDB spelling, bound by 008ff28d
+add	?Init@CV_FishingCompetitionScript@NScript@@UAEXXZ	00e7f330	00e7f330	respell_batch C_NCURE_8: the PDB spelling, bound by 00e7f330
+add	??_GCCreatureAction_HeroLoadRangedWeapon@@UAEPAXI@Z	0078af00	0078af00	respell_batch C_NCURE_8: the PDB spelling, bound by 0078af00
+add	?Clone@CCreatureAction_HeroLoadRangedWeapon@@UBEPAVCCreatureActionBase@@XZ	0078bd30	0078bd30	respell_batch C_NCURE_8: the PDB spelling, bound by 0078bd30
+add	??_GCCreatureAction_DowseFire@@UAEPAXI@Z	0084b3e0	0084b3e0	respell_batch C_NCURE_8: the PDB spelling, bound by 0084b3e0
+add	?Clone@CCreatureAction_DowseFire@@UBEPAVCCreatureActionBase@@XZ	0084c510	0084c510	respell_batch C_NCURE_8: the PDB spelling, bound by 0084c510
+add	??_GCAIStateGroup_MinionSitAtWork@@UAEPAXI@Z	008ff29f	008ff29f	respell_batch C_NCURE_8: the PDB spelling, bound by 008ff29f
+add	??0CAIStateGroup_MazeShieldedChase@@QAE@XZ	009007c7	009007c7	respell_batch C_NCURE_8: the PDB spelling, bound by 009007c7
+add	??0CAIStateGroup_MazeTutorialBattleTeleport@@QAE@XZ	0090082b	0090082b	respell_batch C_NCURE_8: the PDB spelling, bound by 0090082b
