@@ -1,0 +1,7 @@
+00818c20	??$sort@PAUTHitLocationIntersectionElement@?A0xf558f7e1@@UTHitLocationIntersectionElementPred@2@@std@@YIXPAUTHitLocationIntersectionElement@?A0xf558f7e1@@0UTHitLocationIntersectionElementPred@2@@Z
+??$__insertion_sort@PAUTHitLocationIntersectionElement@?A0xf558f7e1@@UTHitLocationIntersectionElementPred@2@@std@@YIXPAUTHitLocationIntersectionElement@?A0xf558f7e1@@0UTHitLocationIntersectionElementPred@2@@Z	008183e0
+??$__introsort_loop@PAUTHitLocationIntersectionElement@?A0xf558f7e1@@U12@HUTHitLocationIntersectionElementPred@2@@std@@YIXPAUTHitLocationIntersectionElement@?A0xf558f7e1@@00HUTHitLocationIntersectionElementPred@2@@Z	00818b00
+??$__unguarded_insertion_sort_aux@PAUTHitLocationIntersectionElement@?A0xf558f7e1@@U12@UTHitLocationIntersectionElementPred@2@@std@@YIXPAUTHitLocationIntersectionElement@?A0xf558f7e1@@00UTHitLocationIntersectionElementPred@2@@Z	00817540
+??$sort@PAUTHitLocationIntersectionElement@?A0x2975d46c@@UTHitLocationIntersectionElementPred@2@@std@@YIXPAUTHitLocationIntersectionElement@?A0x2975d46c@@0UTHitLocationIntersectionElementPred@2@@Z	00818c20
+?GetExplosionEffectInterpolate@?A0x2567a066@@YIMABVCExplosionDef@@M@Z	0080c190
+?GetPBestHitLocationFromList@?A0x2975d46c@@YIPAVCHitLocation@NHitLocations@@PBUTHitLocationIntersectionElement@1@KABVC3DVector@@AAV5@2@Z	00815f00

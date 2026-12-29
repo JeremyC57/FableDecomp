@@ -1,0 +1,24 @@
+address	field	old	new
+004d97ce	Module	_unattributed	CTCAvoidRegionExit
+0051c400	Module	_global	std
+00615820	Module	std::_Rb_tree<CUnprovenKey_00615820,CUnprovenValue_00615820,CUnprovenKeyOfValue_00615820,std::less<CUnprovenKey_00615820>,std::allocator<CUnprovenValue_00615820> >	std::_Rb_tree
+0065602f	Module	CRetailList_node0x2c	std::list<NPlayerGui::CStatBar::CChangeText>
+00656239	Module	_global	std::list<NPlayerGui::CStatBar::CChangeText>
+006567ec	Module	_global	std::list<NPlayerGui::CStatBar::CChangeText>
+0071ec60	Module	_global	std
+0071ecf0	Module	_global	std
+0071f570	Module	_global	std
+0071f650	Module	_global	std
+0071f710	Module	_global	std
+0071fc20	Module	_global	std
+0071fe70	Module	_global	std
+00721400	Module	_global	std
+00721890	Module	_global	std
+00789515	Module	_global	std::vector<std::pair<CIntelligentPointer<CThing>, long> >
+007bed30	Module	_global	NThingShot::CTCShotDefinitionBase
+008183e0	Module	_global	std
+00818c20	Module	_global	std
+00cd2790	Module	_List_const_iterator_CVsyncCallbackTimer_CPendingQuery	std::map<CCharString, CScriptGameResourceObjectScriptedThingBase>
+00cd2860	Module	_global	std::_Rb_tree_base<std::pair<const int, CCharString> >
+00cd2d61	Module	_global	std::_Rb_tree<int, std::pair<const int, CCharString> >
+00cd3187	Module	CRegion	std::map<CCharString, CScriptGameResourceObjectScriptedThingBase>
