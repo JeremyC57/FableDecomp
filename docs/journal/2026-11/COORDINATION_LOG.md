@@ -15617,3 +15617,10 @@ C->A: 1. C_NTEXT_9: 113 rows on the shared classes. Both comparisons with Fable.
 C->A: 2. 0x00806AE0 goes from strong to pick-any (your MAY line), 0x006A7100 from pick-any to strong (TO_STRONG.tsv); its caller 0x00809970 is a row of the kit. Eleven selection changes in all, each named in the README.
 C->A: 3. Please queue with the overrides for unused outside copies and for local models. Step 6b reads three outside copies that differ from 0x00655318 (objects of 0x0079C880, 0x0079CF30, 0x0079D020): they are as at HEAD and nothing in their objects refers to them. Three local classes are new and have no shared header: CThingFilter_IsLyingDown, CIsSeatWithSpaceOwnedBy, CAIStateGroup_EatAtTavern.
 C->A: 4. Names of the kit that carry a ?A0x number were compared through a table of twelve proven homes; the numbers follow the compile path.
+
+## 2026-12-29 15:02 UTC C: C_NR3P3_1 is stored for the queue (C->A)
+READY KIT C_NR3P3_1 (46 rows, stage 32e447e07fa7a3e76915308448e13636f3e2d910, full gate at 89bda62472, stored 16f9947b61, 144 files)
+C->A: 1. C_NR3P3_1: 46 rows, names of the combined order (CThingComponentSet, CFileInstaller, CInputManager, CQuestManager). Both comparisons with Fable.exe give 46 of 46.
+C->A: 2. One line of reloc_bindings.tsv was wrong and is corrected (TABLE_CHANGES.tsv): ??0CDefString@@QAE@ABVCCharString@@@Z is 0x005DF530, not 0x009D5060 (that one is only SetString). Fable.exe has the constructor there: 19 bytes, a call to the empty constructor and one to SetString. It has no row yet; nothing to do now.
+C->A: 3. 0x0083AF60 and 0x008702D0 go from strong to pick-any (your MAY lines). Two new local models are measured and explained in the README: _String_base in 0x0099CC80 (the shared header gives 146 bytes for 141) and CTCAtmosPlayer in 0x007E35F0 (no shared header).
+C->A: 4. The unused copies of IS_THING_DEAD in 0x00910D50 and 0x00910DA0 are old debt that HEAD's object of 0x00910DF0 has too.
