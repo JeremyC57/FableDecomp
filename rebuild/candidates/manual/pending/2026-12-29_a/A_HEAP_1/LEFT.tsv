@@ -1,0 +1,5 @@
+owner	target	X	P	reason
+00b48be0	00b48be0	-	??0?$CDynamicObjectHeap@$0M@$0BA@@@QAE@_N@Z	owner source has no census cache entry at HEAD (run the census for it first)
+00b496b0	00b496b0	-	??_G?$CDynamicObjectHeap@$0M@$0BA@@@UAEPAXI@Z	owner source has no census cache entry at HEAD (run the census for it first)
+00b49660	00b49660	-	?Alloc@?$CDynamicObjectHeap@$0DI@$0BA@@@QAEPAXJ@Z	owner source has no census cache entry at HEAD (run the census for it first)
+00b480e0	00b49010	-	?CreateMoreBlocks@?$CDynamicObjectHeap@$0DI@$0BA@@@AAEXXZ	owner source has no census cache entry at HEAD (run the census for it first)

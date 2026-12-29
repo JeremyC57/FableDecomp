@@ -1,0 +1,31 @@
+00b48e10   RELOCATION_MATCH PASS   Release
+00b49640   RELOCATION_MATCH PASS   ~CDynamicObjectHeap
+00b495a0   RELOCATION_MATCH PASS   ~CDynamicObjectHeap
+00b49660   RELOCATION_MATCH PASS   Alloc
+00b495f0   WARN STANDIN_LEAF ??1?$CDynamicObjectHeap@$0EI@$0BA@@@UAE@XZ (catalog CDynamicObjectHeap<72,16>::CDynamicObjectHeap; names another function)
+00b495f0   RELOCATION_MATCH PASS   CDynamicObjectHeap
+00b480e0   WARN SHARED_HEADER_AVAILABLE CRGBFloatColour (engine/CRGBFloatColour.h)
+00b480e0   WARN SHARED_HEADER_AVAILABLE CDynamicObjectHeap (engine/CDynamicObjectHeap.h)
+00b480e0   WARN SHARED_HEADER_AVAILABLE CEngineInternalPrimitiveShadowedSpotLight (engine/CEngineInternalPrimitiveShadowedSpotLight.h)
+00b480e0   WARN SHARED_HEADER_AVAILABLE CEngineLightingManager (engine/CEngineLightingManager.h)
+00b480e0   RELOCATION_MATCH PASS   AddLightPrimitive
+00b48cb0   RELOCATION_MATCH PASS   CDynamicObjectHeap
+00b48f20   RELOCATION_MATCH PASS   CreateMoreBlocks
+00b495c0   RELOCATION_MATCH PASS   Alloc
+00b496e0   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00b495a0   RELOCATION_MATCH PASS   ~CDynamicObjectHeap
+00b49660   RELOCATION_MATCH PASS   Alloc
+00b48be0   RELOCATION_MATCH PASS   CDynamicObjectHeap
+00b48d40   RELOCATION_MATCH PASS   Release
+00b48f90   RELOCATION_MATCH PASS   CreateMoreBlocks
+00b49610   RELOCATION_MATCH PASS   Alloc
+00b49710   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00b495f0   WARN STANDIN_LEAF ??1?$CDynamicObjectHeap@$0EI@$0BA@@@UAE@XZ (catalog CDynamicObjectHeap<72,16>::CDynamicObjectHeap; names another function)
+00b495f0   RELOCATION_MATCH PASS   CDynamicObjectHeap
+00b48c70   RELOCATION_MATCH PASS   Release
+00b48d80   RELOCATION_MATCH PASS   CDynamicObjectHeap
+00b49010   RELOCATION_MATCH PASS   CreateMoreBlocks
+00b496b0   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00b48e10   RELOCATION_MATCH PASS   Release
+00b49640   RELOCATION_MATCH PASS   ~CDynamicObjectHeap
+strict leaf + headers: 24 / 24 MATCH or RELOCATION_MATCH with PASS

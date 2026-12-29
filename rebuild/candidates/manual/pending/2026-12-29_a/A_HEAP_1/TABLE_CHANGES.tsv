@@ -1,0 +1,3 @@
+action	symbol	target	witness	note
+delete	?CreateMoreBlocks@?$CDynamicObjectHeap@$0DI@$0BA@@@QAEXXZ	00b49010	00b480e0	respell_batch A_HEAP_1: every binder of this spelling is respelt (00b480e0,00b49010,00b49660)
+add	?CreateMoreBlocks@?$CDynamicObjectHeap@$0DI@$0BA@@@AAEXXZ	00b49010	00b480e0	respell_batch A_HEAP_1: the PDB spelling, bound by 00b480e0
