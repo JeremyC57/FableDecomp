@@ -1,43 +1,23 @@
+// Links the row object: CThingPhysical::SetScale stores the scale at +0x9C and hands it to the component at +0x64.
 #include <stdio.h>
-
-// WN1C wfn1 (2026-12-01): the row now tail-calls NGraphicAppearance::CTCGraphicAppearance::SetScale(float) 0x004BFA50
-// (?SetScale@CTCGraphicAppearance@NGraphicAppearance@@QAEXM@Z); the test supplies that member instead of the stand-in sub_4bfa50.
+#include <string.h>
 namespace NGraphicAppearance { class CTCGraphicAppearance { public: void SetScale(float scale); }; }
-typedef NGraphicAppearance::CTCGraphicAppearance Sub64;
-
-class CThingPhysical { public:
-    char pad[0x64];
-    Sub64* f64;      // +0x64
-    char pad2[0x9c - 0x64 - 4];
-    float f9c;       // +0x9c
-};
-
-void __fastcall CThingPhysical_SetScale(CThingPhysical* physical, int edx, float scale);
-
-static int g_called = 0;
-static Sub64* g_arg = 0;
-static float g_scale = 0.0f;
-void NGraphicAppearance::CTCGraphicAppearance::SetScale(float scale) { g_called++; g_arg = this; g_scale = scale; }
-
+static int g_calls; static const void* g_this; static float g_scale;
+void NGraphicAppearance::CTCGraphicAppearance::SetScale(float scale) { ++g_calls; g_this = this; g_scale = scale; }
+class CThingPhysical { public: void SetScale(float scale); };
+#define CHECK(x) if (!(x)) { printf("006a4b80_TEST FAIL line %d\n", __LINE__); return 1; }
 int main()
 {
-    CThingPhysical o;
-    for (int i = 0; i < (int)sizeof(o); ++i) ((char*)&o)[i] = 0;
-
-    // case 1: f64 null -> no tail call, scale stored
-    o.f64 = 0;
-    CThingPhysical_SetScale(&o, 0, 3.5f);
-    bool ok1 = (o.f9c == 3.5f) && (g_called == 0);
-
-    // case 2: f64 non-null -> tail call with f64 and scale
-    Sub64* fake = (Sub64*)0x12345678;
-    o.f64 = fake;
-    CThingPhysical_SetScale(&o, 0, 7.25f);
-    bool ok2 = (o.f9c == 7.25f) && (g_called == 1) && (g_arg == fake) && (g_scale == 7.25f);
-
-    if (ok1 && ok2)
-        printf("006a4b80_TEST PASS\n");
-    else
-        printf("FAIL ok1=%d ok2=%d f9c=%f called=%d scale=%f\n", ok1, ok2, o.f9c, g_called, g_scale);
+    unsigned long thing[48], before[48];
+    for (int i = 0; i < 48; ++i) before[i] = thing[i] = 0x1000 + i;
+    thing[25] = 0;
+    ((CThingPhysical*)thing)->SetScale(3.5f);
+    CHECK(*(float*)&thing[39] == 3.5f && g_calls == 0)
+    thing[25] = 0x01234560;
+    ((CThingPhysical*)thing)->SetScale(7.25f);
+    CHECK(*(float*)&thing[39] == 7.25f && g_calls == 1 && g_this == (void*)0x01234560 && g_scale == 7.25f)
+    thing[25] = before[25]; thing[39] = before[39];
+    CHECK(memcmp(thing, before, sizeof thing) == 0)
+    printf("006a4b80_TEST PASS\n");
     return 0;
 }

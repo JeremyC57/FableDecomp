@@ -1,0 +1,4 @@
+# leaf ?RemoveThingFromCoverList@CCoverListOwner_00786580@@QAEXPAVCThing@@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0SRandomAccessIteratorTag@@QAE@XZ
+EQ	EQ	004133a0	b,c	pickany	30	30	n	n	??_GCCharString@@QAEPAXI@Z
+NOADDR	NOADDR	-	-	pickany	55	-	n	n	?Erase@CCoverEntryVector@@QAEXPAUSCoverEntry@@@Z

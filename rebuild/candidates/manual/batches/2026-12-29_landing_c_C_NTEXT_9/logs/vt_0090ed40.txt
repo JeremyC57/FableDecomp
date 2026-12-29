@@ -1,0 +1,3 @@
+0090ed40.obj ??_7?$CIntelligentPointer@$$CBVCMessageEvent@@@@6B@ retail 0128b0c0 slots 1 OK notes 0
+  0 OK 008feb21 ??_E?$CIntelligentPointer@$$CBVCMessageEvent@@@@UAEPAXI@Z ??_G bytes EQ (28)
+GATE2 OK

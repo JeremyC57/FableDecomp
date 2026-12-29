@@ -1,0 +1,5 @@
+stand-in 008326a0 -> 006d5a90 ?UpdateBrain@CThingAICreature@@QAE_NJPAVCBrainOutput@@@Z | home self ?UpdateBrain@@YI_NPAVCThingAICreature@@HJPAX@Z
+stand-in 00945a90 -> 00945fd0 ??$find_if@U?$_List_iterator@V?$CIntelligentPointer@VCThing@@@@U?$_Con | home self ?FindIfCookingPot@@YI?AUSThingListIterator@@U1@0UCIsCookingPot@@@Z
+stand-in 00945b10 -> 00946020 ??$find_if@U?$_List_iterator@V?$CIntelligentPointer@VCThing@@@@U?$_Con | home self ?FindIfFreeChair@@YI?AUSThingListIterator@@U1@0UCIsFreeChairInBuilding
+stand-in 00945e70 -> 007febf0 ?IsActionPointFree@CTCUserActionPointBase@@QBE_NXZ | home self ?Free@C@@QAE_NXZ
+CALLTARGETS C_NTEXT_9: 546 references, 0 BAD, 0 BAD VALUE, 4 stand-in, 0 names without home or binding, 0 rows not read, 0 reviewed, 2 funclet rows left out

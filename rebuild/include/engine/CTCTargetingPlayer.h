@@ -22,6 +22,12 @@
 #include "engine/NPlayerTargeting.h"
 #endif
 class CTCTargetingPlayer : public CTCTargetingBase {
+#ifdef FABLE_RETAIL_CTCTARGETINGPLAYER_STATREGISTERCLASS_DECL
+public:
+    // Ego_r.pdb 0x007FD580 / FableWin.pdb 0x024CCAD0 ?StatRegisterClass@CTCTargetingPlayer@@SIXXZ. Declaration only.
+    static void FABLE_FASTCALL StatRegisterClass();                      // 0x00802370
+private:
+#endif
 #ifdef FABLE_RETAIL_CTCTARGETINGPLAYER_SETASPICKUPNEWLOCKTARGET
 public:
     // Opt-in (rows 0x008023A0, 0x007A16F0): both PDBs, public. Declaration only.

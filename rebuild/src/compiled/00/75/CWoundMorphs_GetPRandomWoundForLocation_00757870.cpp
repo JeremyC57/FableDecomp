@@ -1,6 +1,6 @@
 // CWoundMorphs::GetPRandomWoundForLocation(EBodyLocation location, unsigned long& seed, long& index) const -- sort the morph map if dirty, count the entries for the location, pick one with the world LCG and return its CEntry (index = its position in the map)
-// Leaf: GetPRandomWoundForLocation
-// Retail: Fable.exe (TLC, VC7.1) @ 0x00757870, 180 bytes (+12 int3), `ret 0Ch`. Ego_r.pdb
+// Leaf: ?GetPRandomWoundForLocation@CWoundMorphs@@QBEPBVCEntry@1@W4EBodyLocation@@AAKAAJ@Z
+// Retail: Fable.exe (TLC, VC7.1) @ 0x00757870, 182 bytes (+10 int3), `ret 0Ch`. Ego_r.pdb
 //   `?GetPRandomWoundForLocation@CWoundMorphs@@QBEPBVCEntry@1@W4EBodyLocation@@AAKAAJ@Z`; the landed caller
 //   CTCWound::AddWound (0x00757B30) cites this address under that name.
 // Callees: sort<pair<EBodyLocation,CEntry>*, CKeyPairCompareLess> @ 0x007597C0 (__fastcall, landed),
@@ -48,8 +48,8 @@ public:
     value_type* EndOfStorage;                                // +0x08
     C           Compare;                                     // +0x0C
     bool        Dirty;                                       // +0x0D
-    value_type* LowerBound(const K& key) const;              // 0x00758470
-    value_type* UpperBound(const K& key) const;              // 0x00758570
+    const value_type* LowerBound(const K& key) const;              // 0x00758470
+    const value_type* UpperBound(const K& key) const;              // 0x00758570
 };
 
 class CWoundMorphs { public:
@@ -72,14 +72,16 @@ class CWoundMorphs { public:
 };
 
 typedef std::pair<EBodyLocation, CWoundMorphs::CEntry> TWoundPair;
-void __fastcall sort(TWoundPair* first, TWoundPair* last, CWoundMorphs::TCompare comp);   // 0x007597C0
+namespace std {
+template <class RandomAccessIter, class Compare> void __fastcall sort(RandomAccessIter first, RandomAccessIter last, Compare comp);   // 0x007597C0
+}
 
 const CWoundMorphs::CEntry* CWoundMorphs::GetPRandomWoundForLocation(EBodyLocation location, unsigned long& seed,
                                                                      long& index) const
 {
     const CEntry* result = 0;
     if (Morphs.Dirty) {
-        sort(Morphs.First, Morphs.Last, Morphs.Compare);
+        std::sort(Morphs.First, Morphs.Last, Morphs.Compare);
         Morphs.Dirty = false;
     }
     long count = Morphs.UpperBound(location) - Morphs.LowerBound(location);

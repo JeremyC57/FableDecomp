@@ -27,7 +27,10 @@ enum EInputDeviceType { INPUT_DEVICE_TYPE_NULL, INPUT_DEVICE_TYPE_JOYSTICK, INPU
 #else
 enum EInputDeviceType { };
 #endif
-#ifdef FABLE_RETAIL_KEYBOARD_MAINTAINED_TIME_PASS30
+#if defined(FABLE_RETAIL_CINPUTEVENT_KEYBOARD_SETTERS)
+// Opt-in (row 0x009F50A0): the first values of the enum in all three PDBs (IE_NULL, IE_KEY_PRESSED, IE_KEY_HELD, IE_KEY_RELEASED).
+enum EInputEventType { IE_NULL, IE_KEY_PRESSED, IE_KEY_HELD, IE_KEY_RELEASED };
+#elif defined(FABLE_RETAIL_KEYBOARD_MAINTAINED_TIME_PASS30)
 // Ego_d TPI 0x26D2. UpdateMaintainedEvents tests this value before restamping a key.
 enum EInputEventType { IE_KEY_HELD = 2 };
 #else
@@ -93,6 +96,13 @@ public:
     void SetAsJoystickButtonReleased(long button, float pressure, const C2DVector& position, double time);   // 0x00A04110
     void SetAsJoystickPosition(const C2DVector& position, double time);                                     // 0x00A04030
     void SetAsJoystickPosition2(const C2DVector& position, double time);                                    // 0x00A04060
+#endif
+#ifdef FABLE_RETAIL_CINPUTEVENT_KEYBOARD_SETTERS
+    // Opt-in (row 0x009F50A0): ?SetAsKeyboardKeyPressed@CInputEvent@@QAEXW4EInputKey@@N@Z and ...Held@ / ...Released@...@@NN@Z in all three
+    // PDBs. Declarations only.
+    void SetAsKeyboardKeyPressed(EInputKey key, double time);                                               // 0x00A03BF0
+    void SetAsKeyboardKeyHeld(EInputKey key, double start_time, double time);                               // 0x00A03C20
+    void SetAsKeyboardKeyReleased(EInputKey key, double start_time, double time);                           // 0x00A03C50
 #endif
 #ifdef FABLE_RETAIL_CINPUTEVENT_MOUSE_SETTERS
     // Retail opt-in (chunk Q6, row 0x00A66FD0 CMouse::ProcessMaintainedEventsFromEvent): the mouse accessor and held-button setters,

@@ -1,4 +1,19 @@
-#include "rebuild_abi.h"
-struct S { virtual void s0(){} virtual void s1(){} virtual void s2(){} virtual void s3(){} virtual void s4(){} virtual void s5(){} virtual void s6(){} virtual void s7(){} virtual void s8(){} virtual void s9(){} virtual void s10(){} virtual void s11(){} virtual void s12(){} virtual void s13(){} virtual void s14(){} virtual void Ask(int a){} };
-struct C { char p[0xc]; S* fc; void Ask(int a); };
-void C::Ask(int a){ if(this->fc) this->fc->Ask(a); }
+// CTCAtmosPlayer::SetPos(const C3DVector& position) -- hands the position on to the sound emitter, if there is one
+// Leaf: ?SetPos@CTCAtmosPlayer@@QAEXABVC3DVector@@@Z
+// Retail: Fable.exe (TLC, VC7.1) function @ 0x007E35F0, length 17 bytes.
+// Callee: the emitter's virtual function at +0x3c (CASoundEmitter::SetPos).
+// Layout: PSoundEmitter +0x0c, AtmosDefIndex +0x10 (Ego_r.pdb); the base is CTCBase (run-time type data of Fable.exe). No shared header has the class yet.
+#include "engine/CTCBase.h"
+#include "engine/CASoundEmitter.h"
+class CTCAtmosPlayer : public CTCBase {
+public:
+    void SetPos(const C3DVector& position);
+private:
+    CASoundEmitter* PSoundEmitter;
+    long            AtmosDefIndex;
+};
+void CTCAtmosPlayer::SetPos(const C3DVector& position)
+{
+    if (PSoundEmitter)
+        PSoundEmitter->SetPos(position);
+}

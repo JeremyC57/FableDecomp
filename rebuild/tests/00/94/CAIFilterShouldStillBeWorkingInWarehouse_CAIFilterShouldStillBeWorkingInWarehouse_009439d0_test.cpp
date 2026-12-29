@@ -1,51 +1,23 @@
-// Behaviour test for 009439d0 (CAIFilter_ShouldStillBeWorkingInWarehouse destructor): the members are destroyed in reverse order -- PCreature, then PTask -- through the intelligent-pointer base destructor.
-#include <cstdio>
-static const void* g_destroyed[4];
-static int g_count = 0;
-class CThing { public: int id; };
-class CTCVillage { public: int id; };
-class CVillageTaskCarryCrate;
-class CThingAICreature;
-struct CBaseIntelligentPointer {
-    virtual void v00() { }
-    CThing* PItem;
-    CBaseIntelligentPointer() : PItem(0) { }
-    ~CBaseIntelligentPointer() { g_destroyed[g_count++] = this; PItem = 0; }   // stands in for 0x00A01C10
-};
-template <class T> class CIntelligentPointer : public CBaseIntelligentPointer { public:
-    virtual void v00() { }
-};
-class CAIStateGroupBase { public:
-    class CAIFilterBase { public:
-        virtual bool operator()(CThing* thing) const { return thing != 0; }
-        ~CAIFilterBase() { }
-    };
-};
-class CAIFilter_ShouldStillBeWorkingInWarehouse : public CAIStateGroupBase::CAIFilterBase {
-public:
-    CTCVillage*                                  PTCVillage;
-    CIntelligentPointer<CVillageTaskCarryCrate>  PTask;
-    CIntelligentPointer<CThingAICreature>        PCreature;
-    CAIFilter_ShouldStillBeWorkingInWarehouse() : PTCVillage(0) { }
-    virtual bool operator()(CThing* thing) const { return thing != 0 && PTCVillage != 0; }
-    ~CAIFilter_ShouldStillBeWorkingInWarehouse();
-};
-CAIFilter_ShouldStillBeWorkingInWarehouse::~CAIFilter_ShouldStillBeWorkingInWarehouse()
-{
-}
+// Links the row object: the destructor of CAIFilter_ShouldStillBeWorkingInWarehouse ends its two pointers, the last one first, and leaves the table of the base.
+#include <stdio.h>
+#include <string.h>
+class CBaseIntelligentPointer { public: virtual ~CBaseIntelligentPointer(); };
+static int g_ended, g_asked; static const void* g_gone[4]; static unsigned long g_tableThen; static unsigned long* g_filter;
+CBaseIntelligentPointer::~CBaseIntelligentPointer() { if (g_ended < 4) g_gone[g_ended] = this; ++g_ended; g_tableThen = g_filter[0]; }
+class CAIStateGroupBase { public: class CAIFilterBase { public: virtual bool operator()() const; }; };
+bool CAIStateGroupBase::CAIFilterBase::operator()() const { ++g_asked; return this == (void*)g_filter; }
+class CAIFilter_ShouldStillBeWorkingInWarehouse { public: ~CAIFilter_ShouldStillBeWorkingInWarehouse(); };
+#define CHECK(x) if (!(x)) { printf("009439d0_TEST FAIL line %d\n", __LINE__); return 1; }
 int main()
 {
-    const void* task = 0;
-    const void* creature = 0;
-    {
-        CAIFilter_ShouldStillBeWorkingInWarehouse filter;
-        CTCVillage village;
-        filter.PTCVillage = &village;
-        task = &filter.PTask;
-        creature = &filter.PCreature;
-        if (g_count != 0) { std::printf("009439d0_TEST FAIL\n"); return 1; }
-    }
-    if (g_count != 2 || g_destroyed[0] != creature || g_destroyed[1] != task) { std::printf("009439d0_TEST FAIL\n"); return 1; }
-    std::printf("009439d0_TEST PASS\n");
+    unsigned long filter[7], i; for (i = 0; i < 7; ++i) filter[i] = 0x100 + i;
+    g_filter = filter;
+    ((CAIFilter_ShouldStillBeWorkingInWarehouse*)filter)->~CAIFilter_ShouldStillBeWorkingInWarehouse();
+    CHECK(g_ended == 2 && g_gone[0] == filter + 4 && g_gone[1] == filter + 2 && g_tableThen == 0x100)
+    for (i = 1; i < 7; ++i) CHECK(i == 2 || i == 4 || filter[i] == 0x100 + i)      // 2 and 4: the table word our own destructor writes
+    CHECK(filter[0] != 0x100)
+    const CAIStateGroupBase::CAIFilterBase* base = (const CAIStateGroupBase::CAIFilterBase*)filter;
+    CHECK((*base)() && g_asked == 1)                                           // through the first slot of the table it left
+    printf("009439d0_TEST PASS\n");
     return 0;
 }

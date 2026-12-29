@@ -1253,7 +1253,6 @@ row_object	must_stand_before	function	behaviour_of_the_copy	name_used
 004110b0	00cdc070	??$Transfer@J@CPersistContext@@QAEXPBDAAJ@Z	same	True
 00412020	004fe2a0	??_GCMemoryFile@@UAEPAXI@Z	same	False
 0040dce0	00626e40	??$IS_THING_ALIVE@PAVCThing@@@@YI_NABQAVCThing@@@Z	same	True
-0040dce0	006276f0	??$IS_THING_ALIVE@PAVCThing@@@@YI_NABQAVCThing@@@Z	same	True
 0040dce0	006aa2e0	??$IS_THING_ALIVE@PAVCThing@@@@YI_NABQAVCThing@@@Z	same	True
 0040dce0	006aabe0	??$IS_THING_ALIVE@PAVCThing@@@@YI_NABQAVCThing@@@Z	same	True
 0040f020	0041e6d3	?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@@@QAEPAU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@ABW4ETCInterfaceType@@@Z	same	True
@@ -1597,7 +1596,7 @@ row_object	must_stand_before	function	behaviour_of_the_copy	name_used
 004118c0	005f1b10	?HasTC@CThing@@QBE_NW4ETCInterfaceType@@@Z	same	True
 004118c0	005f4c8f	?HasTC@CThing@@QBE_NW4ETCInterfaceType@@@Z	same	True
 004118c0	005f519f	?HasTC@CThing@@QBE_NW4ETCInterfaceType@@@Z	same	True
-004118c0	006276f0	?HasTC@CThing@@QBE_NW4ETCInterfaceType@@@Z	same	True
+004118c0	00626e40	?HasTC@CThing@@QBE_NW4ETCInterfaceType@@@Z	same	True
 004118c0	006495a8	?HasTC@CThing@@QBE_NW4ETCInterfaceType@@@Z	same	True
 004118c0	00649e8b	?HasTC@CThing@@QBE_NW4ETCInterfaceType@@@Z	same	True
 004118c0	0064a060	?HasTC@CThing@@QBE_NW4ETCInterfaceType@@@Z	same	True
@@ -2895,7 +2894,6 @@ row_object	must_stand_before	function	behaviour_of_the_copy	name_used
 00429c53	00626750	??1?$CCountedPointer@VCComponent@NUISystem@@@@QAE@XZ	same	True
 00429c53	00626e40	??1?$CCountedPointer@VCComponent@NUISystem@@@@QAE@XZ	same	True
 00429c53	00627400	??1?$CCountedPointer@VCComponent@NUISystem@@@@QAE@XZ	same	True
-00429c53	006276f0	??1?$CCountedPointer@VCComponent@NUISystem@@@@QAE@XZ	same	True
 0042a141	00549b20	?clear@?$_List_base@PAVCActionParam@NUISystem@@V?$allocator@PAVCActionParam@NUISystem@@@std@@@std@@QAEXXZ	same	True
 0042a141	0054b4b0	?clear@?$_List_base@PAVCActionParam@NUISystem@@V?$allocator@PAVCActionParam@NUISystem@@@std@@@std@@QAEXXZ	same	True
 0042a141	00601310	?clear@?$_List_base@PAVCActionParam@NUISystem@@V?$allocator@PAVCActionParam@NUISystem@@@std@@@std@@QAEXXZ	same	True
@@ -3914,7 +3912,6 @@ row_object	must_stand_before	function	behaviour_of_the_copy	name_used
 0042a008	00622a00	?_M_create_node@?$list@PAVCComponent@NUISystem@@V?$allocator@PAVCComponent@NUISystem@@@std@@@std@@IAEPAU?$_List_node@PAVCComponent@NUISystem@@@2@ABQAVCComponent@NUISystem@@@Z	same	True
 0042a008	00626e40	?_M_create_node@?$list@PAVCComponent@NUISystem@@V?$allocator@PAVCComponent@NUISystem@@@std@@@std@@IAEPAU?$_List_node@PAVCComponent@NUISystem@@@2@ABQAVCComponent@NUISystem@@@Z	same	True
 0042a008	00627400	?_M_create_node@?$list@PAVCComponent@NUISystem@@V?$allocator@PAVCComponent@NUISystem@@@std@@@std@@IAEPAU?$_List_node@PAVCComponent@NUISystem@@@2@ABQAVCComponent@NUISystem@@@Z	same	True
-0042a008	006276f0	?_M_create_node@?$list@PAVCComponent@NUISystem@@V?$allocator@PAVCComponent@NUISystem@@@std@@@std@@IAEPAU?$_List_node@PAVCComponent@NUISystem@@@2@ABQAVCComponent@NUISystem@@@Z	same	True
 0048550c	00485815	??1?$CDefPointer@VCDefClassBase@@@@QAE@XZ	same	False
 0048550c	004c04c0	??1?$CDefPointer@VCDefClassBase@@@@QAE@XZ	same	False
 0048550c	004ff750	??1?$CDefPointer@VCDefClassBase@@@@QAE@XZ	same	False
@@ -4410,7 +4407,6 @@ row_object	must_stand_before	function	behaviour_of_the_copy	name_used
 00429c15	00626750	??0?$CCountedPointer@VCComponent@NUISystem@@@@QAE@PAVCComponent@NUISystem@@@Z	same	True
 00429c15	00626e40	??0?$CCountedPointer@VCComponent@NUISystem@@@@QAE@PAVCComponent@NUISystem@@@Z	same	True
 00429c15	00627400	??0?$CCountedPointer@VCComponent@NUISystem@@@@QAE@PAVCComponent@NUISystem@@@Z	same	True
-00429c15	006276f0	??0?$CCountedPointer@VCComponent@NUISystem@@@@QAE@PAVCComponent@NUISystem@@@Z	same	True
 00429c6f	005ff190	?Reset@?$CCountedPointer@VCComponent@NUISystem@@@@QAEXPAVCComponent@NUISystem@@@Z	same	True
 00429c6f	00607330	?Reset@?$CCountedPointer@VCComponent@NUISystem@@@@QAEXPAVCComponent@NUISystem@@@Z	same	True
 00429c6f	006096e0	?Reset@?$CCountedPointer@VCComponent@NUISystem@@@@QAEXPAVCComponent@NUISystem@@@Z	same	True
@@ -4436,7 +4432,6 @@ row_object	must_stand_before	function	behaviour_of_the_copy	name_used
 0042a18f	00622a00	?clear@?$_List_base@PAVCComponent@NUISystem@@V?$allocator@PAVCComponent@NUISystem@@@std@@@std@@QAEXXZ	same	True
 0042a18f	00626e40	?clear@?$_List_base@PAVCComponent@NUISystem@@V?$allocator@PAVCComponent@NUISystem@@@std@@@std@@QAEXXZ	same	True
 0042a18f	00627400	?clear@?$_List_base@PAVCComponent@NUISystem@@V?$allocator@PAVCComponent@NUISystem@@@std@@@std@@QAEXXZ	same	True
-0042a18f	006276f0	?clear@?$_List_base@PAVCComponent@NUISystem@@V?$allocator@PAVCComponent@NUISystem@@@std@@@std@@QAEXXZ	same	True
 00429a62	0055fec0	??4?$CCountedPointer@VCTexture@@@@QAEAAV0@ABV0@@Z	same	True
 00429a62	00563920	??4?$CCountedPointer@VCTexture@@@@QAEAAV0@ABV0@@Z	same	True
 00429a62	009fc950	??4?$CCountedPointer@VCTexture@@@@QAEAAV0@ABV0@@Z	same	True
@@ -4513,7 +4508,6 @@ row_object	must_stand_before	function	behaviour_of_the_copy	name_used
 0042ab8a	00622a00	?insert@?$list@PAVCComponent@NUISystem@@V?$allocator@PAVCComponent@NUISystem@@@std@@@std@@QAE?AU?$_List_iterator@PAVCComponent@NUISystem@@U?$_Nonconst_traits@PAVCComponent@NUISystem@@@std@@@2@U32@ABQAVCComponent@NUISystem@@@Z	same	True
 0042ab8a	00626e40	?insert@?$list@PAVCComponent@NUISystem@@V?$allocator@PAVCComponent@NUISystem@@@std@@@std@@QAE?AU?$_List_iterator@PAVCComponent@NUISystem@@U?$_Nonconst_traits@PAVCComponent@NUISystem@@@std@@@2@U32@ABQAVCComponent@NUISystem@@@Z	same	True
 0042ab8a	00627400	?insert@?$list@PAVCComponent@NUISystem@@V?$allocator@PAVCComponent@NUISystem@@@std@@@std@@QAE?AU?$_List_iterator@PAVCComponent@NUISystem@@U?$_Nonconst_traits@PAVCComponent@NUISystem@@@std@@@2@U32@ABQAVCComponent@NUISystem@@@Z	same	True
-0042ab8a	006276f0	?insert@?$list@PAVCComponent@NUISystem@@V?$allocator@PAVCComponent@NUISystem@@@std@@@std@@QAE?AU?$_List_iterator@PAVCComponent@NUISystem@@U?$_Nonconst_traits@PAVCComponent@NUISystem@@@std@@@2@U32@ABQAVCComponent@NUISystem@@@Z	same	True
 0042b677	00684610	?size@?$list@JV?$allocator@J@std@@@std@@QBEIXZ	same	True
 0042b707	0053ddd0	?size@?$list@PAVCList@NUISystem@@V?$allocator@PAVCList@NUISystem@@@std@@@std@@QBEIXZ	same	True
 0042b707	00549440	?size@?$list@PAVCList@NUISystem@@V?$allocator@PAVCList@NUISystem@@@std@@@std@@QBEIXZ	same	True
@@ -4532,7 +4526,6 @@ row_object	must_stand_before	function	behaviour_of_the_copy	name_used
 0042abaf	00622a00	??0?$_List_base@PAVCComponent@NUISystem@@V?$allocator@PAVCComponent@NUISystem@@@std@@@std@@QAE@ABV?$allocator@PAVCComponent@NUISystem@@@1@@Z	same	True
 0042abaf	00626e40	??0?$_List_base@PAVCComponent@NUISystem@@V?$allocator@PAVCComponent@NUISystem@@@std@@@std@@QAE@ABV?$allocator@PAVCComponent@NUISystem@@@1@@Z	same	True
 0042abaf	00627400	??0?$_List_base@PAVCComponent@NUISystem@@V?$allocator@PAVCComponent@NUISystem@@@std@@@std@@QAE@ABV?$allocator@PAVCComponent@NUISystem@@@1@@Z	same	True
-0042abaf	006276f0	??0?$_List_base@PAVCComponent@NUISystem@@V?$allocator@PAVCComponent@NUISystem@@@std@@@std@@QAE@ABV?$allocator@PAVCComponent@NUISystem@@@1@@Z	same	True
 0042abca	00531e90	??1?$_List_base@PAVCComponent@NUISystem@@V?$allocator@PAVCComponent@NUISystem@@@std@@@std@@QAE@XZ	same	True
 0042abca	00531ec0	??1?$_List_base@PAVCComponent@NUISystem@@V?$allocator@PAVCComponent@NUISystem@@@std@@@std@@QAE@XZ	same	True
 0042abca	00532d90	??1?$_List_base@PAVCComponent@NUISystem@@V?$allocator@PAVCComponent@NUISystem@@@std@@@std@@QAE@XZ	same	True
@@ -4549,7 +4542,6 @@ row_object	must_stand_before	function	behaviour_of_the_copy	name_used
 0042abca	00622a00	??1?$_List_base@PAVCComponent@NUISystem@@V?$allocator@PAVCComponent@NUISystem@@@std@@@std@@QAE@XZ	same	True
 0042abca	00626e40	??1?$_List_base@PAVCComponent@NUISystem@@V?$allocator@PAVCComponent@NUISystem@@@std@@@std@@QAE@XZ	same	True
 0042abca	00627400	??1?$_List_base@PAVCComponent@NUISystem@@V?$allocator@PAVCComponent@NUISystem@@@std@@@std@@QAE@XZ	same	True
-0042abca	006276f0	??1?$_List_base@PAVCComponent@NUISystem@@V?$allocator@PAVCComponent@NUISystem@@@std@@@std@@QAE@XZ	same	True
 0042abe1	00532d90	?clear@?$_Rb_tree@KU?$pair@$$CBKVCUIState@NUISystem@@@std@@U?$_Select1st@U?$pair@$$CBKVCUIState@NUISystem@@@std@@@2@U?$less@K@2@V?$allocator@U?$pair@$$CBKVCUIState@NUISystem@@@std@@@2@@std@@QAEXXZ	same	True
 0042abe1	005334a0	?clear@?$_Rb_tree@KU?$pair@$$CBKVCUIState@NUISystem@@@std@@U?$_Select1st@U?$pair@$$CBKVCUIState@NUISystem@@@std@@@2@U?$less@K@2@V?$allocator@U?$pair@$$CBKVCUIState@NUISystem@@@std@@@2@@std@@QAEXXZ	same	True
 0042abe1	00533720	?clear@?$_Rb_tree@KU?$pair@$$CBKVCUIState@NUISystem@@@std@@U?$_Select1st@U?$pair@$$CBKVCUIState@NUISystem@@@std@@@2@U?$less@K@2@V?$allocator@U?$pair@$$CBKVCUIState@NUISystem@@@std@@@2@@std@@QAEXXZ	same	True
@@ -4585,7 +4577,6 @@ row_object	must_stand_before	function	behaviour_of_the_copy	name_used
 0042b4c3	00622a00	??$_M_insert_dispatch@U?$_List_iterator@PAVCComponent@NUISystem@@U?$_Const_traits@PAVCComponent@NUISystem@@@std@@@std@@@?$list@PAVCComponent@NUISystem@@V?$allocator@PAVCComponent@NUISystem@@@std@@@std@@QAEXU?$_List_iterator@PAVCComponent@NUISystem@@U?$_Nonconst_traits@PAVCComponent@NUISystem@@@std@@@1@U?$_List_iterator@PAVCComponent@NUISystem@@U?$_Const_traits@PAVCComponent@NUISystem@@@std@@@1@1ABU__false_type@1@@Z	same	True
 0042b4c3	00626e40	??$_M_insert_dispatch@U?$_List_iterator@PAVCComponent@NUISystem@@U?$_Const_traits@PAVCComponent@NUISystem@@@std@@@std@@@?$list@PAVCComponent@NUISystem@@V?$allocator@PAVCComponent@NUISystem@@@std@@@std@@QAEXU?$_List_iterator@PAVCComponent@NUISystem@@U?$_Nonconst_traits@PAVCComponent@NUISystem@@@std@@@1@U?$_List_iterator@PAVCComponent@NUISystem@@U?$_Const_traits@PAVCComponent@NUISystem@@@std@@@1@1ABU__false_type@1@@Z	same	True
 0042b4c3	00627400	??$_M_insert_dispatch@U?$_List_iterator@PAVCComponent@NUISystem@@U?$_Const_traits@PAVCComponent@NUISystem@@@std@@@std@@@?$list@PAVCComponent@NUISystem@@V?$allocator@PAVCComponent@NUISystem@@@std@@@std@@QAEXU?$_List_iterator@PAVCComponent@NUISystem@@U?$_Nonconst_traits@PAVCComponent@NUISystem@@@std@@@1@U?$_List_iterator@PAVCComponent@NUISystem@@U?$_Const_traits@PAVCComponent@NUISystem@@@std@@@1@1ABU__false_type@1@@Z	same	True
-0042b4c3	006276f0	??$_M_insert_dispatch@U?$_List_iterator@PAVCComponent@NUISystem@@U?$_Const_traits@PAVCComponent@NUISystem@@@std@@@std@@@?$list@PAVCComponent@NUISystem@@V?$allocator@PAVCComponent@NUISystem@@@std@@@std@@QAEXU?$_List_iterator@PAVCComponent@NUISystem@@U?$_Nonconst_traits@PAVCComponent@NUISystem@@@std@@@1@U?$_List_iterator@PAVCComponent@NUISystem@@U?$_Const_traits@PAVCComponent@NUISystem@@@std@@@1@1ABU__false_type@1@@Z	same	True
 0042b755	00532d90	??1?$_Rb_tree@KU?$pair@$$CBKVCUIState@NUISystem@@@std@@U?$_Select1st@U?$pair@$$CBKVCUIState@NUISystem@@@std@@@2@U?$less@K@2@V?$allocator@U?$pair@$$CBKVCUIState@NUISystem@@@std@@@2@@std@@QAE@XZ	same	True
 0042b755	005334a0	??1?$_Rb_tree@KU?$pair@$$CBKVCUIState@NUISystem@@@std@@U?$_Select1st@U?$pair@$$CBKVCUIState@NUISystem@@@std@@@2@U?$less@K@2@V?$allocator@U?$pair@$$CBKVCUIState@NUISystem@@@std@@@2@@std@@QAE@XZ	same	True
 0042b755	00533720	??1?$_Rb_tree@KU?$pair@$$CBKVCUIState@NUISystem@@@std@@U?$_Select1st@U?$pair@$$CBKVCUIState@NUISystem@@@std@@@2@U?$less@K@2@V?$allocator@U?$pair@$$CBKVCUIState@NUISystem@@@std@@@2@@std@@QAE@XZ	same	True
@@ -4605,7 +4596,6 @@ row_object	must_stand_before	function	behaviour_of_the_copy	name_used
 0042b945	00622a00	??$insert@U?$_List_iterator@PAVCComponent@NUISystem@@U?$_Const_traits@PAVCComponent@NUISystem@@@std@@@std@@@?$list@PAVCComponent@NUISystem@@V?$allocator@PAVCComponent@NUISystem@@@std@@@std@@QAEXU?$_List_iterator@PAVCComponent@NUISystem@@U?$_Nonconst_traits@PAVCComponent@NUISystem@@@std@@@1@U?$_List_iterator@PAVCComponent@NUISystem@@U?$_Const_traits@PAVCComponent@NUISystem@@@std@@@1@1@Z	same	True
 0042b945	00626e40	??$insert@U?$_List_iterator@PAVCComponent@NUISystem@@U?$_Const_traits@PAVCComponent@NUISystem@@@std@@@std@@@?$list@PAVCComponent@NUISystem@@V?$allocator@PAVCComponent@NUISystem@@@std@@@std@@QAEXU?$_List_iterator@PAVCComponent@NUISystem@@U?$_Nonconst_traits@PAVCComponent@NUISystem@@@std@@@1@U?$_List_iterator@PAVCComponent@NUISystem@@U?$_Const_traits@PAVCComponent@NUISystem@@@std@@@1@1@Z	same	True
 0042b945	00627400	??$insert@U?$_List_iterator@PAVCComponent@NUISystem@@U?$_Const_traits@PAVCComponent@NUISystem@@@std@@@std@@@?$list@PAVCComponent@NUISystem@@V?$allocator@PAVCComponent@NUISystem@@@std@@@std@@QAEXU?$_List_iterator@PAVCComponent@NUISystem@@U?$_Nonconst_traits@PAVCComponent@NUISystem@@@std@@@1@U?$_List_iterator@PAVCComponent@NUISystem@@U?$_Const_traits@PAVCComponent@NUISystem@@@std@@@1@1@Z	same	True
-0042b945	006276f0	??$insert@U?$_List_iterator@PAVCComponent@NUISystem@@U?$_Const_traits@PAVCComponent@NUISystem@@@std@@@std@@@?$list@PAVCComponent@NUISystem@@V?$allocator@PAVCComponent@NUISystem@@@std@@@std@@QAEXU?$_List_iterator@PAVCComponent@NUISystem@@U?$_Nonconst_traits@PAVCComponent@NUISystem@@@std@@@1@U?$_List_iterator@PAVCComponent@NUISystem@@U?$_Const_traits@PAVCComponent@NUISystem@@@std@@@1@1@Z	same	True
 0042bed4	00531ec0	??0CDeletion@NUISystem@@QAE@XZ	same	True
 0042bed4	005334a0	??0CDeletion@NUISystem@@QAE@XZ	same	True
 0042bed4	00533720	??0CDeletion@NUISystem@@QAE@XZ	same	True
@@ -4623,7 +4613,6 @@ row_object	must_stand_before	function	behaviour_of_the_copy	name_used
 0042bed4	00622a00	??0CDeletion@NUISystem@@QAE@XZ	same	True
 0042bed4	00626e40	??0CDeletion@NUISystem@@QAE@XZ	same	True
 0042bed4	00627400	??0CDeletion@NUISystem@@QAE@XZ	same	True
-0042bed4	006276f0	??0CDeletion@NUISystem@@QAE@XZ	same	True
 0042bf06	00531ec0	??0?$list@PAVCComponent@NUISystem@@V?$allocator@PAVCComponent@NUISystem@@@std@@@std@@QAE@ABV01@@Z	same	True
 0042bf06	0053e0c0	??0?$list@PAVCComponent@NUISystem@@V?$allocator@PAVCComponent@NUISystem@@@std@@@std@@QAE@ABV01@@Z	same	True
 0042bf06	00545b10	??0?$list@PAVCComponent@NUISystem@@V?$allocator@PAVCComponent@NUISystem@@@std@@@std@@QAE@ABV01@@Z	same	True
@@ -4633,7 +4622,6 @@ row_object	must_stand_before	function	behaviour_of_the_copy	name_used
 0042bf06	00622a00	??0?$list@PAVCComponent@NUISystem@@V?$allocator@PAVCComponent@NUISystem@@@std@@@std@@QAE@ABV01@@Z	same	True
 0042bf06	00626e40	??0?$list@PAVCComponent@NUISystem@@V?$allocator@PAVCComponent@NUISystem@@@std@@@std@@QAE@ABV01@@Z	same	True
 0042bf06	00627400	??0?$list@PAVCComponent@NUISystem@@V?$allocator@PAVCComponent@NUISystem@@@std@@@std@@QAE@ABV01@@Z	same	True
-0042bf06	006276f0	??0?$list@PAVCComponent@NUISystem@@V?$allocator@PAVCComponent@NUISystem@@@std@@@std@@QAE@ABV01@@Z	same	True
 0042bef2	00490be0	?find@?$map@VCCharString@@JU?$less@VCCharString@@@std@@V?$allocator@U?$pair@$$CBVCCharString@@J@std@@@3@@std@@QBE?AU?$_Rb_tree_iterator@U?$pair@$$CBVCCharString@@J@std@@U?$_Const_traits@U?$pair@$$CBVCCharString@@J@std@@@2@@2@ABVCCharString@@@Z	same	True
 0042bef2	004fe510	?find@?$map@VCCharString@@JU?$less@VCCharString@@@std@@V?$allocator@U?$pair@$$CBVCCharString@@J@std@@@3@@std@@QBE?AU?$_Rb_tree_iterator@U?$pair@$$CBVCCharString@@J@std@@U?$_Const_traits@U?$pair@$$CBVCCharString@@J@std@@@2@@2@ABVCCharString@@@Z	same	True
 0042bef2	0064a639	?find@?$map@VCCharString@@JU?$less@VCCharString@@@std@@V?$allocator@U?$pair@$$CBVCCharString@@J@std@@@3@@std@@QBE?AU?$_Rb_tree_iterator@U?$pair@$$CBVCCharString@@J@std@@U?$_Const_traits@U?$pair@$$CBVCCharString@@J@std@@@2@@2@ABVCCharString@@@Z	same	True
@@ -4680,7 +4668,6 @@ row_object	must_stand_before	function	behaviour_of_the_copy	name_used
 0042cd84	00622a00	??0CDeletion@NUISystem@@QAE@ABV01@@Z	same	True
 0042cd84	00626e40	??0CDeletion@NUISystem@@QAE@ABV01@@Z	same	True
 0042cd84	00627400	??0CDeletion@NUISystem@@QAE@ABV01@@Z	same	True
-0042cd84	006276f0	??0CDeletion@NUISystem@@QAE@ABV01@@Z	same	True
 00429f43	0042aa29	?DeleteData@?$CCountedPointer@VCAction@NUISystem@@@@SIXPAX@Z	same	True
 00429f43	0053da30	?DeleteData@?$CCountedPointer@VCAction@NUISystem@@@@SIXPAX@Z	same	True
 00429f43	00540620	?DeleteData@?$CCountedPointer@VCAction@NUISystem@@@@SIXPAX@Z	same	True
@@ -6052,7 +6039,6 @@ row_object	must_stand_before	function	behaviour_of_the_copy	name_used
 004da2ac	0058f016	?_M_erase@?$_Rb_tree@JU?$pair@$$CBJJ@std@@U?$_Select1st@U?$pair@$$CBJJ@std@@@2@U?$less@J@2@V?$allocator@U?$pair@$$CBJJ@std@@@2@@std@@AAEXPAU?$_Rb_tree_node@U?$pair@$$CBJJ@std@@@2@@Z	same	True
 004da2ac	005907ab	?_M_erase@?$_Rb_tree@JU?$pair@$$CBJJ@std@@U?$_Select1st@U?$pair@$$CBJJ@std@@@2@U?$less@J@2@V?$allocator@U?$pair@$$CBJJ@std@@@2@@std@@AAEXPAU?$_Rb_tree_node@U?$pair@$$CBJJ@std@@@2@@Z	same	True
 004da2ac	00626e40	?_M_erase@?$_Rb_tree@JU?$pair@$$CBJJ@std@@U?$_Select1st@U?$pair@$$CBJJ@std@@@2@U?$less@J@2@V?$allocator@U?$pair@$$CBJJ@std@@@2@@std@@AAEXPAU?$_Rb_tree_node@U?$pair@$$CBJJ@std@@@2@@Z	same	True
-004da2ac	006276f0	?_M_erase@?$_Rb_tree@JU?$pair@$$CBJJ@std@@U?$_Select1st@U?$pair@$$CBJJ@std@@@2@U?$less@J@2@V?$allocator@U?$pair@$$CBJJ@std@@@2@@std@@AAEXPAU?$_Rb_tree_node@U?$pair@$$CBJJ@std@@@2@@Z	same	True
 004da2ac	006cf1d0	?_M_erase@?$_Rb_tree@JU?$pair@$$CBJJ@std@@U?$_Select1st@U?$pair@$$CBJJ@std@@@2@U?$less@J@2@V?$allocator@U?$pair@$$CBJJ@std@@@2@@std@@AAEXPAU?$_Rb_tree_node@U?$pair@$$CBJJ@std@@@2@@Z	same	True
 004da2ac	006cf530	?_M_erase@?$_Rb_tree@JU?$pair@$$CBJJ@std@@U?$_Select1st@U?$pair@$$CBJJ@std@@@2@U?$less@J@2@V?$allocator@U?$pair@$$CBJJ@std@@@2@@std@@AAEXPAU?$_Rb_tree_node@U?$pair@$$CBJJ@std@@@2@@Z	same	True
 004da4fa	004e3526	??$__uninitialized_copy@PAU?$pair@VCCharString@@VCRegisteredTCInfo@CTCBase@@@std@@PAU12@@std@@YIPAU?$pair@VCCharString@@VCRegisteredTCInfo@CTCBase@@@0@PAU10@00ABU__false_type@0@@Z	same	True
@@ -6086,12 +6072,10 @@ row_object	must_stand_before	function	behaviour_of_the_copy	name_used
 004db853	006dcbf0	?clear@?$_Rb_tree@W4EHeroExperienceStatCategory@@U?$pair@$$CBW4EHeroExperienceStatCategory@@M@std@@U?$_Select1st@U?$pair@$$CBW4EHeroExperienceStatCategory@@M@std@@@3@U?$less@W4EHeroExperienceStatCategory@@@3@V?$allocator@U?$pair@$$CBW4EHeroExperienceStatCategory@@M@std@@@3@@std@@QAEXXZ	same	True
 004db853	006dd1c0	?clear@?$_Rb_tree@W4EHeroExperienceStatCategory@@U?$pair@$$CBW4EHeroExperienceStatCategory@@M@std@@U?$_Select1st@U?$pair@$$CBW4EHeroExperienceStatCategory@@M@std@@@3@U?$less@W4EHeroExperienceStatCategory@@@3@V?$allocator@U?$pair@$$CBW4EHeroExperienceStatCategory@@M@std@@@3@@std@@QAEXXZ	same	True
 004db91f	00626e40	?clear@?$_Rb_tree@JU?$pair@$$CBJJ@std@@U?$_Select1st@U?$pair@$$CBJJ@std@@@2@U?$less@J@2@V?$allocator@U?$pair@$$CBJJ@std@@@2@@std@@QAEXXZ	same	True
-004db91f	006276f0	?clear@?$_Rb_tree@JU?$pair@$$CBJJ@std@@U?$_Select1st@U?$pair@$$CBJJ@std@@@2@U?$less@J@2@V?$allocator@U?$pair@$$CBJJ@std@@@2@@std@@QAEXXZ	same	True
 004db91f	006cf1d0	?clear@?$_Rb_tree@JU?$pair@$$CBJJ@std@@U?$_Select1st@U?$pair@$$CBJJ@std@@@2@U?$less@J@2@V?$allocator@U?$pair@$$CBJJ@std@@@2@@std@@QAEXXZ	same	True
 004db91f	006cf530	?clear@?$_Rb_tree@JU?$pair@$$CBJJ@std@@U?$_Select1st@U?$pair@$$CBJJ@std@@@2@U?$less@J@2@V?$allocator@U?$pair@$$CBJJ@std@@@2@@std@@QAEXXZ	same	True
 004db91f	00774610	?clear@?$_Rb_tree@JU?$pair@$$CBJJ@std@@U?$_Select1st@U?$pair@$$CBJJ@std@@@2@U?$less@J@2@V?$allocator@U?$pair@$$CBJJ@std@@@2@@std@@QAEXXZ	same	True
 004db948	00626e40	??0?$_Rb_tree_base@U?$pair@$$CBJJ@std@@V?$allocator@U?$pair@$$CBJJ@std@@@2@@std@@QAE@ABV?$allocator@U?$pair@$$CBJJ@std@@@1@@Z	same	True
-004db948	006276f0	??0?$_Rb_tree_base@U?$pair@$$CBJJ@std@@V?$allocator@U?$pair@$$CBJJ@std@@@2@@std@@QAE@ABV?$allocator@U?$pair@$$CBJJ@std@@@1@@Z	same	True
 004db948	00774610	??0?$_Rb_tree_base@U?$pair@$$CBJJ@std@@V?$allocator@U?$pair@$$CBJJ@std@@@2@@std@@QAE@ABV?$allocator@U?$pair@$$CBJJ@std@@@1@@Z	same	True
 004db948	00778100	??0?$_Rb_tree_base@U?$pair@$$CBJJ@std@@V?$allocator@U?$pair@$$CBJJ@std@@@2@@std@@QAE@ABV?$allocator@U?$pair@$$CBJJ@std@@@1@@Z	same	True
 004dba86	00678460	?clear@?$_Rb_tree@W4EOpinionAttitudeType@@U?$pair@$$CBW4EOpinionAttitudeType@@M@std@@U?$_Select1st@U?$pair@$$CBW4EOpinionAttitudeType@@M@std@@@3@U?$less@W4EOpinionAttitudeType@@@3@V?$allocator@U?$pair@$$CBW4EOpinionAttitudeType@@M@std@@@3@@std@@QAEXXZ	same	True
@@ -6105,9 +6089,7 @@ row_object	must_stand_before	function	behaviour_of_the_copy	name_used
 004dd287	0058f016	??0?$_Rb_tree@JU?$pair@$$CBJJ@std@@U?$_Select1st@U?$pair@$$CBJJ@std@@@2@U?$less@J@2@V?$allocator@U?$pair@$$CBJJ@std@@@2@@std@@QAE@ABU?$less@J@1@ABV?$allocator@U?$pair@$$CBJJ@std@@@1@@Z	same	True
 004dd287	005907ab	??0?$_Rb_tree@JU?$pair@$$CBJJ@std@@U?$_Select1st@U?$pair@$$CBJJ@std@@@2@U?$less@J@2@V?$allocator@U?$pair@$$CBJJ@std@@@2@@std@@QAE@ABU?$less@J@1@ABV?$allocator@U?$pair@$$CBJJ@std@@@1@@Z	same	True
 004dd287	00626e40	??0?$_Rb_tree@JU?$pair@$$CBJJ@std@@U?$_Select1st@U?$pair@$$CBJJ@std@@@2@U?$less@J@2@V?$allocator@U?$pair@$$CBJJ@std@@@2@@std@@QAE@ABU?$less@J@1@ABV?$allocator@U?$pair@$$CBJJ@std@@@1@@Z	same	True
-004dd287	006276f0	??0?$_Rb_tree@JU?$pair@$$CBJJ@std@@U?$_Select1st@U?$pair@$$CBJJ@std@@@2@U?$less@J@2@V?$allocator@U?$pair@$$CBJJ@std@@@2@@std@@QAE@ABU?$less@J@1@ABV?$allocator@U?$pair@$$CBJJ@std@@@1@@Z	same	True
 004dd2b1	00626e40	??1?$_Rb_tree@JU?$pair@$$CBJJ@std@@U?$_Select1st@U?$pair@$$CBJJ@std@@@2@U?$less@J@2@V?$allocator@U?$pair@$$CBJJ@std@@@2@@std@@QAE@XZ	same	True
-004dd2b1	006276f0	??1?$_Rb_tree@JU?$pair@$$CBJJ@std@@U?$_Select1st@U?$pair@$$CBJJ@std@@@2@U?$less@J@2@V?$allocator@U?$pair@$$CBJJ@std@@@2@@std@@QAE@XZ	same	True
 004dd2b1	006cf1d0	??1?$_Rb_tree@JU?$pair@$$CBJJ@std@@U?$_Select1st@U?$pair@$$CBJJ@std@@@2@U?$less@J@2@V?$allocator@U?$pair@$$CBJJ@std@@@2@@std@@QAE@XZ	same	True
 004dd2b1	006cf530	??1?$_Rb_tree@JU?$pair@$$CBJJ@std@@U?$_Select1st@U?$pair@$$CBJJ@std@@@2@U?$less@J@2@V?$allocator@U?$pair@$$CBJJ@std@@@2@@std@@QAE@XZ	same	True
 004dd2b1	00774610	??1?$_Rb_tree@JU?$pair@$$CBJJ@std@@U?$_Select1st@U?$pair@$$CBJJ@std@@@2@U?$less@J@2@V?$allocator@U?$pair@$$CBJJ@std@@@2@@std@@QAE@XZ	same	True
@@ -6115,10 +6097,9 @@ row_object	must_stand_before	function	behaviour_of_the_copy	name_used
 004dd3ee	00679560	??1?$_Rb_tree@W4EOpinionAttitudeType@@U?$pair@$$CBW4EOpinionAttitudeType@@M@std@@U?$_Select1st@U?$pair@$$CBW4EOpinionAttitudeType@@M@std@@@3@U?$less@W4EOpinionAttitudeType@@@3@V?$allocator@U?$pair@$$CBW4EOpinionAttitudeType@@M@std@@@3@@std@@QAE@XZ	same	False
 004df4e7	006cd890	??_GCNavigatorExternalInterface@@UAEPAXI@Z	same	False
 004df54f	006cc1e0	??1?$vector@PBVCSteeringAgent@@V?$allocator@PBVCSteeringAgent@@@std@@@std@@QAE@XZ	same	True
-004df86c	006276f0	??0?$map@JJU?$less@J@std@@V?$allocator@U?$pair@$$CBJJ@std@@@2@@std@@QAE@XZ	same	True
+004df86c	00626e40	??0?$map@JJU?$less@J@std@@V?$allocator@U?$pair@$$CBJJ@std@@@2@@std@@QAE@XZ	same	True
 004df86c	00774610	??0?$map@JJU?$less@J@std@@V?$allocator@U?$pair@$$CBJJ@std@@@2@@std@@QAE@XZ	same	True
 004df885	00626e40	??1?$map@JJU?$less@J@std@@V?$allocator@U?$pair@$$CBJJ@std@@@2@@std@@QAE@XZ	same	True
-004df885	006276f0	??1?$map@JJU?$less@J@std@@V?$allocator@U?$pair@$$CBJJ@std@@@2@@std@@QAE@XZ	same	True
 004df885	006cf1d0	??1?$map@JJU?$less@J@std@@V?$allocator@U?$pair@$$CBJJ@std@@@2@@std@@QAE@XZ	same	True
 004df885	006cf530	??1?$map@JJU?$less@J@std@@V?$allocator@U?$pair@$$CBJJ@std@@@2@@std@@QAE@XZ	same	True
 004df885	00774610	??1?$map@JJU?$less@J@std@@V?$allocator@U?$pair@$$CBJJ@std@@@2@@std@@QAE@XZ	same	True
@@ -6442,7 +6423,7 @@ row_object	must_stand_before	function	behaviour_of_the_copy	name_used
 0059400c	005c8176	?_M_insert_overflow@?$vector@U?$pair@JJ@std@@V?$allocator@U?$pair@JJ@std@@@2@@std@@IAEXPAU?$pair@JJ@2@ABU32@ABU__false_type@2@I_N@Z	same	True
 0059400c	005c8459	?_M_insert_overflow@?$vector@U?$pair@JJ@std@@V?$allocator@U?$pair@JJ@std@@@2@@std@@IAEXPAU?$pair@JJ@2@ABU32@ABU__false_type@2@I_N@Z	same	True
 0059400c	005c9a95	?_M_insert_overflow@?$vector@U?$pair@JJ@std@@V?$allocator@U?$pair@JJ@std@@@2@@std@@IAEXPAU?$pair@JJ@2@ABU32@ABU__false_type@2@I_N@Z	same	True
-0059400c	006276f0	?_M_insert_overflow@?$vector@U?$pair@JJ@std@@V?$allocator@U?$pair@JJ@std@@@2@@std@@IAEXPAU?$pair@JJ@2@ABU32@ABU__false_type@2@I_N@Z	same	True
+0059400c	00626e40	?_M_insert_overflow@?$vector@U?$pair@JJ@std@@V?$allocator@U?$pair@JJ@std@@@2@@std@@IAEXPAU?$pair@JJ@2@ABU32@ABU__false_type@2@I_N@Z	same	True
 005947b6	005a30a1	?push_back@?$vector@U?$pair@JJ@std@@V?$allocator@U?$pair@JJ@std@@@2@@std@@QAEXABU?$pair@JJ@2@@Z	same	True
 005947b6	005a4cdd	?push_back@?$vector@U?$pair@JJ@std@@V?$allocator@U?$pair@JJ@std@@@2@@std@@QAEXABU?$pair@JJ@2@@Z	same	True
 005947b6	005b76d1	?push_back@?$vector@U?$pair@JJ@std@@V?$allocator@U?$pair@JJ@std@@@2@@std@@QAEXABU?$pair@JJ@2@@Z	same	True
@@ -6452,7 +6433,7 @@ row_object	must_stand_before	function	behaviour_of_the_copy	name_used
 005947b6	005c8459	?push_back@?$vector@U?$pair@JJ@std@@V?$allocator@U?$pair@JJ@std@@@2@@std@@QAEXABU?$pair@JJ@2@@Z	same	True
 005947b6	005c9a95	?push_back@?$vector@U?$pair@JJ@std@@V?$allocator@U?$pair@JJ@std@@@2@@std@@QAEXABU?$pair@JJ@2@@Z	same	True
 005947b6	005f519f	?push_back@?$vector@U?$pair@JJ@std@@V?$allocator@U?$pair@JJ@std@@@2@@std@@QAEXABU?$pair@JJ@2@@Z	same	True
-005947b6	006276f0	?push_back@?$vector@U?$pair@JJ@std@@V?$allocator@U?$pair@JJ@std@@@2@@std@@QAEXABU?$pair@JJ@2@@Z	same	True
+005947b6	00626e40	?push_back@?$vector@U?$pair@JJ@std@@V?$allocator@U?$pair@JJ@std@@@2@@std@@QAEXABU?$pair@JJ@2@@Z	same	True
 00594821	00626110	?insert@?$map@JPAVCComponent@NUISystem@@U?$less@J@std@@V?$allocator@U?$pair@$$CBJPAVCComponent@NUISystem@@@std@@@4@@std@@QAE?AU?$_Rb_tree_iterator@U?$pair@$$CBJPAVCComponent@NUISystem@@@std@@U?$_Nonconst_traits@U?$pair@$$CBJPAVCComponent@NUISystem@@@std@@@2@@2@U32@ABU?$pair@$$CBJPAVCComponent@NUISystem@@@2@@Z	same	False
 005949c3	00626110	??A?$map@JPAVCComponent@NUISystem@@U?$less@J@std@@V?$allocator@U?$pair@$$CBJPAVCComponent@NUISystem@@@std@@@4@@std@@QAEAAPAVCComponent@NUISystem@@ABJ@Z	same	True
 00592f92	00626e40	??$_M_find@J@?$_Rb_tree@JU?$pair@$$CBJJ@std@@U?$_Select1st@U?$pair@$$CBJJ@std@@@2@U?$less@J@2@V?$allocator@U?$pair@$$CBJJ@std@@@2@@std@@ABEPAU?$_Rb_tree_node@U?$pair@$$CBJJ@std@@@1@ABJ@Z	same	True
@@ -8750,7 +8731,7 @@ row_object	must_stand_before	function	behaviour_of_the_copy	name_used
 00428b10	005ccffc	?DeleteData@?$CCountedPointer@VCComponent@NUISystem@@@@SIXPAX@Z	not decided	True
 00428b10	005cdd86	?DeleteData@?$CCountedPointer@VCComponent@NUISystem@@@@SIXPAX@Z	not decided	True
 00428b10	005d64dd	?DeleteData@?$CCountedPointer@VCComponent@NUISystem@@@@SIXPAX@Z	not decided	True
-00428b10	006276f0	?DeleteData@?$CCountedPointer@VCComponent@NUISystem@@@@SIXPAX@Z	not decided	True
+00428b10	00626e40	?DeleteData@?$CCountedPointer@VCComponent@NUISystem@@@@SIXPAX@Z	not decided	True
 004292c0	0052d900	?_M_increment@?$_Rb_global@_N@std@@SAPAU_Rb_tree_node_base@2@PAU32@@Z	not decided	False
 004292c0	0052d940	?_M_increment@?$_Rb_global@_N@std@@SAPAU_Rb_tree_node_base@2@PAU32@@Z	not decided	False
 004292c0	0052dec0	?_M_increment@?$_Rb_global@_N@std@@SAPAU_Rb_tree_node_base@2@PAU32@@Z	not decided	False

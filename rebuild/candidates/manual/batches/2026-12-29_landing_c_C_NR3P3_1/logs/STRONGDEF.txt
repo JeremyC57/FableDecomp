@@ -1,0 +1,12 @@
+SAME	0x0077F270 new self (pickany) v 0x0077DC40 (pickany): ?Insert@?$CVectorMap@VCCharString@@VC3DVector@@V?$CKeyPairCompareLess@VCCharString@@VC3DVector@@@@@@QAEXABVCCh [comdat_cmp IDENTICAL]
+SAME	0x0083AF60 new self (pickany) v 0x00839420 (pickany): ?GetPHitMaterialDef@CHitParameters@@QBE?AV?$CDefPointer@$$CBVCMaterialDef@@@@XZ [comdat_cmp IDENTICAL]
+SAME	0x0083AF60 new self (pickany) v 0x00839940 (pickany): ?GetPHitMaterialDef@CHitParameters@@QBE?AV?$CDefPointer@$$CBVCMaterialDef@@@@XZ [comdat_cmp IDENTICAL]
+SAME	0x008702D0 new self (pickany) v 0x00463B30 (pickany): ??0CEntry@CThingComponentSet@@QAE@XZ [comdat_cmp IDENTICAL]
+SAME	0x008702D0 new self (pickany) v 0x008707A0 (pickany): ??0CEntry@CThingComponentSet@@QAE@XZ [comdat_cmp IDENTICAL]
+SAME	0x009F6A70 new self (pickany) v 0x009F53C0 (pickany): ??1CInputEventPackage@@QAE@XZ [comdat_cmp IDENTICAL]
+SAME	0x009F6A70 new self (pickany) v 0x009F6E00 (pickany): ??1CInputEventPackage@@QAE@XZ [comdat_cmp IDENTICAL]
+SAME	0x009F6A70 new self (pickany) v 0x009F6ED0 (pickany): ??1CInputEventPackage@@QAE@XZ [comdat_cmp IDENTICAL]
+HEAD	00995a80 (pickany) v 0x00993EA0 (strong): ?WriteULONG@CDataOutputStream@@QAEXK@Z
+HEAD	009c4f20 (pickany) v 0x009C6DE0 (strong): ??1CActiveFile@CFileInstaller@@QAE@XZ
+HEAD	009c4f20 (strong) v 0x009C42F0 (strong): ?ProcessFileReadCompletion@CFileInstaller@@IAEXXZ
+HEAD	009c71a0 (pickany) v 0x009C6DE0 (strong): ??1CActiveFile@CFileInstaller@@QAE@XZ

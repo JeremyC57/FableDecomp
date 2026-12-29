@@ -1,169 +1,30 @@
-#include <cstdio>
-#ifndef _MSC_VER
-#define __fastcall
-#endif
-class CCPPointerInfo { public:
-    long  RefCount;
-    void (__fastcall* DeleteFunc)(void* data);
-    void* Data;
-};
-template <class T> class CCountedPointer { public:
-    T*              Data;
-    CCPPointerInfo* Info;
-    CCountedPointer() : Data(0), Info(0) {}           // test only: lets the test build list nodes
-    CCountedPointer(const CCountedPointer& other) : Data(other.Data), Info(other.Info)
-    {
-        if (Info)
-            ++Info->RefCount;
-    }
-    ~CCountedPointer()
-    {
-        if (Info && --Info->RefCount == 0) {
-            Info->DeleteFunc(Info->Data);
-            delete Info;
-        }
-    }
-    T* operator->() const { return Data; }
-};
-class CThing { public:
-    int            Tag;                               // test: stands for the script name
-    unsigned short DefGlobalIndex;
-    unsigned char  StateBits;
-};
-namespace NEntityEvents {
-class CEventBase { public:
-    virtual ~CEventBase() {}
-    virtual long GetType() const = 0;
-    long WorldFrame;
-};
-// test event: one record holding every attribute the filters read
-class CEventHitBase : public CEventBase { public:
-    CThing* Hitting;
-    CThing* Weapon;
-    bool KnockDown, Decapitate, Blocked, Shot, Melee, FlourishHit, Flourish;
-    virtual bool IsFlourish() const { return FlourishHit; }
-    CThing* GetPThingHitting() const { return Hitting; }
-    CThing* GetPWeapon() const { return Weapon; }
-    bool IsKnockDown() const { return KnockDown; }
-    bool IsDecapitate() const { return Decapitate; }
-};
-class CEventHitBy : public CEventHitBase { public: enum { EventType = 0x1 }; };
-class CEventHitBySpecialAbility : public CEventHitBase { public: enum { EventType = 0x1b }; };
-class CEventHitThing : public CEventHitBase { public: enum { EventType = 0x1d }; };
-class CEventShotStruck : public CEventHitBase { public: enum { EventType = 0x27 }; };
-}
+// Links the row object: CTCEntityEvents::HasEvent with the filter type and frame: the newest event first, the frame must be later.
+#include <stdio.h>
+#include <string.h>
+class CTCEntityEvents;
+struct Event { virtual long s0() { return 0; } virtual long GetType() { ++asked; return type; } long frame; long type; int asked; };
+struct Node { Node *next, *prev; Event* event; void* block; };
 
-namespace NEntityEvents { class CIsEventOfTypeCreatedAfter { public: long Type; long WorldFrame; bool operator()(const CEventBase* e) const { return e->GetType() == Type && e->WorldFrame > WorldFrame; } }; }
-
-struct CTestEvent : NEntityEvents::CEventHitBase {
-    long Type;
-    long GetType() const { return Type; }
-};
-static int g_deleted = 0;
-static void __fastcall DeleteEvent(void* data) { ++g_deleted; (void)data; }
-struct CEventList {
-    struct SNode { SNode* _M_next; SNode* _M_prev; CCountedPointer<NEntityEvents::CEventBase> _M_data; };
-    SNode* _M_node;
-    struct const_iterator {                           // STLport _List_iterator
-        SNode* _M_node;
-        const_iterator(SNode* node) : _M_node(node) {}
-        const CCountedPointer<NEntityEvents::CEventBase>& operator*() const { return _M_node->_M_data; }
-        const_iterator& operator--() { _M_node = _M_node->_M_prev; return *this; }
-        bool operator!=(const const_iterator& o) const { return _M_node != o._M_node; }
-    };
-    struct reverse_iterator {                         // STLport reverse_iterator: *it is *--(copy of base)
-        const_iterator current;
-        reverse_iterator(const_iterator it) : current(it) {}
-        const CCountedPointer<NEntityEvents::CEventBase>& operator*() const { const_iterator tmp = current; return *--tmp; }
-        reverse_iterator& operator++() { --current; return *this; }
-        const_iterator base() const { return current; }
-        bool operator!=(const reverse_iterator& o) const { return base() != o.base(); }
-    };
-    const_iterator begin() const { return const_iterator(_M_node->_M_next); }
-    const_iterator end() const { return const_iterator(_M_node); }
-    reverse_iterator rbegin() const { return reverse_iterator(end()); }
-    reverse_iterator rend() const { return reverse_iterator(begin()); }
-};
-struct CTCEntityEventsMethods {
-    CEventList List;
-    const CEventList& GetEvents() const { return List; }
-    template <class TEvent, class TFilter> bool GetEvent(TEvent** out, const TFilter& filter) const;
-    template <class TFilter> bool HasEvent(const TFilter& filter) const;
-};
-template <class TFilter>
-bool CTCEntityEventsMethods::HasEvent(const TFilter& filter) const
-{
-    for (CEventList::reverse_iterator it = GetEvents().rbegin(); it != GetEvents().rend(); ++it)
-    {
-        if (filter((*it).Data))
-            return true;
-    }
-    return false;
-}
-template <class TEvent, class TFilter>
-bool CTCEntityEventsMethods::GetEvent(TEvent** out, const TFilter& filter) const
-{
-    for (CEventList::reverse_iterator it = GetEvents().rbegin(); it != GetEvents().rend(); ++it)
-    {
-        CCountedPointer<NEntityEvents::CEventBase> event = *it;
-        if (event->GetType() == TEvent::EventType && filter((TEvent*)event.Data))
-        {
-            *out = (TEvent*)event.Data;
-            return true;
-        }
-    }
-    return false;
-}
-
-CThing g_attacker;
-CThing g_named;
-CThing g_weapon;
-CThing g_deadweapon;
-static const int N = 64;
-CTestEvent g_events[N];
-CEventList::SNode g_nodes[N + 1];
-CCPPointerInfo* g_infos[N];
-
+namespace NEntityEvents { class CIsEventOfTypeCreatedAfter { public: long Type, WorldFrame; }; }
+class CTCEntityEvents { public: template<class F> bool HasEvent(const F& filter) const; };
+static bool Has(const CTCEntityEvents* list, long type, long frame) { NEntityEvents::CIsEventOfTypeCreatedAfter filter; filter.Type = type; filter.WorldFrame = frame; return list->HasEvent(filter); }
+#define CHECK(x) if (!(x)) { printf("00956650_TEST FAIL line %d\n", __LINE__); return 1; }
 int main()
 {
-    static const long types[4] = { 0x1b, 0x1, 0x2, 0x1b };
-    int i = 0;
-    CEventList::SNode* head = &g_nodes[N];
-    head->_M_next = head; head->_M_prev = head;
-    for (i = 0; i < N; ++i) {
-        CTestEvent& e = g_events[i];
-        e.Type = types[i % 4];
-        e.WorldFrame = i;
-        CCPPointerInfo* info = new CCPPointerInfo;
-        info->RefCount = 1; info->DeleteFunc = DeleteEvent; info->Data = &e;
-        g_infos[i] = info;
-        CEventList::SNode* n = &g_nodes[i];
-        n->_M_data.Data = &e; n->_M_data.Info = info;
-        n->_M_next = head; n->_M_prev = head->_M_prev;
-        head->_M_prev->_M_next = n; head->_M_prev = n;
-    }
-    CTCEntityEventsMethods list;
-    list.List._M_node = head;
-    NEntityEvents::CIsEventOfTypeCreatedAfter yes = { 0x2, 40 };
-    NEntityEvents::CIsEventOfTypeCreatedAfter no = { 0x2, 62 };
-    int any_yes = 0, any_no = 0;
-    for (i = 0; i < N; ++i) {
-        const CTestEvent& e = g_events[i];
-        if (e.Type == 0x2 && e.WorldFrame > 40) any_yes = 1;
-        if (e.Type == 0x2 && e.WorldFrame > 62) any_no = 1;
-    }
-    int bad = 0;
-    if (!any_yes || any_no) bad = 1;
-    if (!list.HasEvent(yes) || list.HasEvent(no)) bad = 1;
-    CEventList::SNode empty;
-    empty._M_next = &empty; empty._M_prev = &empty;
-    CTCEntityEventsMethods none;
-    none.List._M_node = &empty;
-    if (none.HasEvent(yes)) bad = 1;
-    for (i = 0; i < N; ++i)
-        if (g_infos[i]->RefCount != 1) bad = 1;
-    if (g_deleted != 0) bad = 1;
-    if (bad) { std::printf("00956650_TEST FAIL\n"); return 1; }
-    std::printf("00956650_TEST PASS\n");
+    Event events[4]; Node head, nodes[4]; int i; unsigned long component[4];
+    static const long types[4] = { 7, 8, 7, 9 }, frames[4] = { 10, 20, 30, 40 };
+    for (i = 0; i < 4; ++i) { events[i].type = types[i]; events[i].frame = frames[i]; events[i].asked = 0; nodes[i].event = &events[i]; nodes[i].block = 0;
+        nodes[i].next = i < 3 ? &nodes[i + 1] : &head; nodes[i].prev = i ? &nodes[i - 1] : &head; }
+    head.next = nodes; head.prev = nodes + 3; component[3] = (unsigned long)&head; const CTCEntityEvents* list = (const CTCEntityEvents*)component;
+
+    CHECK(Has(list, 9, 39) && events[3].asked == 1 && events[2].asked == 0 && events[0].asked == 0)      // the newest first
+    CHECK(!Has(list, 9, 40) && events[3].asked == 2 && events[0].asked == 1)
+    CHECK(Has(list, 7, 29) && events[1].asked == 1 && events[0].asked == 1)
+    CHECK(Has(list, 7, 9) && !Has(list, 7, 30) && Has(list, 8, 0) && !Has(list, 8, 20) && !Has(list, 5, -1))
+    nodes[0].next = &head; nodes[0].prev = &head; head.next = head.prev = &nodes[0];
+    CHECK(Has(list, 7, 9) && !Has(list, 7, 10) && !Has(list, 9, 0))
+    head.next = head.prev = &head;
+    CHECK(!Has(list, 7, 0))
+    printf("00956650_TEST PASS\n");
     return 0;
 }

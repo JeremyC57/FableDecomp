@@ -1,5 +1,5 @@
 // CTCTavernGameCoinBase::ClearBoard() -- kills every owned coin thing that is still alive, then empties the coin list
-// Leaf: ClearBoard
+// Leaf: ?ClearBoard@CTCTavernGameCoinBase@@QAEXXZ
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x008EF950, 171 bytes (plain `ret`). Ego_r.pdb
 // `?ClearBoard@CTCTavernGameCoinBase@@QAEXXZ`.
 // Callees: CBaseIntelligentPointer::GetPItem() const 0x00A01B50 (x3 per coin); CThing::Kill(bool) 0x004C9B80 (true);
@@ -13,61 +13,47 @@
 //        a third GetPItem for the Kill; the shared ebx = 1 serves both the dead-bit mask and the `true` push; the clear is
 //        the inline STLport `erase(begin(), end())`: `__copy(last, finish, first, tag, (int*)0)`, the range destroy, then
 //        `finish = i` (as the landed CTCTavernGame::ClearBox 0x005EC5C0).
-class CBaseObject;
-
-#include "engine/CThing.h"
-
-#pragma pack(push, 1)
-class CBaseObjectPointer;
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_CCLASS
+#define FABLE_RETAIL_DEF_CLASS_BASE
+#define FABLE_RETAIL_CDEFSTRINGTABLE
+#define FABLE_RETAIL_CRESOURCELIST
+#define FABLE_RETAIL_CDEFINITIONMANAGER
+#define FABLE_RETAIL_CTCBASE
+#define FABLE_RETAIL_CTHING
+#define FABLE_RETAIL_CTHING_GETTC_EXPANDED
 #define FABLE_RETAIL_CINTELLIGENTPOINTER
-#include "engine/CIntelligentPointer.h"
+#define FABLE_RETAIL_CINTELLIGENTPOINTER_ASSIGN
+#define FABLE_RETAIL_CINTELLIGENTPOINTER_ASSIGN_DIRECT
+#define FABLE_RETAIL_CTCTAVERNGAME
+#define FABLE_RETAIL_CTCTAVERNGAME_GETDEF_OUTOFLINE
+#define FABLE_RETAIL_CTCTAVERNGAME_GETGAMESTATE
+#define FABLE_RETAIL_CGAMECOMPONENT
+#define FABLE_RETAIL_CMAINGAMECOMPONENT
+#define FABLE_RETAIL_SCOPED_PTR
+#define FABLE_RETAIL_C3DVECTOR
+#define FABLE_RETAIL_C3DVECTOR_PACKED
+#define FABLE_RETAIL_C2DVECTOR
+#define FABLE_RETAIL_C2DVECTOR_NORMALISE
+#define FABLE_RETAIL_CRIGHTHANDEDSET
+#include "stlport/fable_containers.h"
+#include "engine/C3DVector.h"
+#include "engine/C2DVector.h"
+#include "engine/CRightHandedSet.h"
+#include "engine/CTavernGameDef.h"
+#include "engine/CTavernGameShoveHaPennyDef.h"
+#include "engine/CDefinitionManager.h"
+#include "engine/CTCTavernGame.h"
+#include "engine/CTCTavernGameCoinBase.h"
+#include "engine/CTCTavernGameShoveHaPenny.h"
+#include "fable_game.h"
+#include "engine/EGameAction.h"
+#include "engine/Coin.h"
 
-#pragma pack(pop)
-
-class Coin { public:                                   // 0x3c bytes
-    virtual ~Coin();
-    unsigned char _pad_0x04[0x20];
-    bool          Owned;                        // +0x24
-    CIntelligentPointer<CThing> Thing;             // +0x25
-    float         Radius;                       // +0x30
-    long          Owner;                        // +0x34
-    unsigned long Sound;                        // +0x38
-};
-
-struct random_access_iterator_tag { random_access_iterator_tag() { } };
-Coin* __fastcall __copy(Coin* first, Coin* last, Coin* result, const random_access_iterator_tag& tag, int* distance);   // 0x008F02E0
-
-struct CCoinVector {                            // STLport vector<Coin> (12 bytes)
-    Coin* _M_start;
-    Coin* _M_finish;
-    Coin* _M_end_of_storage;
-    Coin* begin() { return _M_start; }
-    Coin* end() { return _M_finish; }
-    static void _Destroy(Coin* first, Coin* last)
-    {
-        for (; first != last; ++first)
-            first->~Coin();
-    }
-    Coin* erase(Coin* first, Coin* last)
-    {
-        Coin* i = __copy(last, _M_finish, first, random_access_iterator_tag(), (int*)0);
-        _Destroy(i, _M_finish);
-        _M_finish = i;
-        return first;
-    }
-    void clear() { erase(begin(), end()); }
-};
-
-struct CTCTavernGameCoinBase {
-    virtual void v00();
-    unsigned char _body04[0xfc - 0x04];         // CTCTavernGame (retail 0xf0) + Arrow, Arrow1, Arrow2
-    CCoinVector   Coins;                        // +0xfc
-    void ClearBoard();
-};
 
 void CTCTavernGameCoinBase::ClearBoard()
 {
-    for (Coin* coin = Coins.begin(); coin != Coins.end(); ++coin) {
+    for (std::vector<Coin>::iterator coin = Coins.begin(); coin != Coins.end(); ++coin) {
         if (coin->Thing.Get() && !coin->Thing.Get()->IsDead() && coin->Owned)
             coin->Thing.Get()->Kill(true);
     }

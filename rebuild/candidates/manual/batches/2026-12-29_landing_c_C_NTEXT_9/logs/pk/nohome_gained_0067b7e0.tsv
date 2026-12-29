@@ -1,0 +1,6 @@
+??$_Destroy@PAVCBlurredAttitudesDef@@@std@@YAXPAVCBlurredAttitudesDef@@0@Z
+??$_Destroy@VCBlurredAttitudesDef@@@std@@YAXPAVCBlurredAttitudesDef@@@Z
+??$__destroy@PAVCBlurredAttitudesDef@@V1@@std@@YAXPAVCBlurredAttitudesDef@@00@Z
+??$__destroy_aux@PAVCBlurredAttitudesDef@@@std@@YAXPAVCBlurredAttitudesDef@@0ABU__false_type@0@@Z
+??0__false_type@std@@QAE@XZ
+?deallocate@?$allocator@VCBlurredAttitudesDef@@@std@@QAEXPAVCBlurredAttitudesDef@@I@Z

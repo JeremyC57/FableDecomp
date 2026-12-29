@@ -1,0 +1,9 @@
+selection	2	2	same
+size	52	52	same
+value	0	0	same
+bytes	0141af3b2669dba6d45b066fed35bbf038728290	0141af3b2669dba6d45b066fed35bbf038728290	same
+relocs	3	3	same
+  reloc	+e	type 20	?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ
+  reloc	+19	type 20	?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ
+  reloc	+2a	type 20	?WriteUHUGE@CDataOutputStream@@QAEX_K@Z
+IDENTICAL

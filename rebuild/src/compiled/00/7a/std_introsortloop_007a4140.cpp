@@ -2,7 +2,7 @@
 // Leaf: ??$__introsort_loop@PAPAVCThing@@PAV1@HVCThingCompare_NearestToPos@@@std@@YIXPAPAVCThing@@00HVCThingCompare_NearestToPos@@@Z
 // Plan phase 4 (2026-11-05), C3DVector wave: the local C3DVector stand-in replaced by the shared engine/C3DVector.h (PDB C3DVector TPI 0x2783: public X/Y/Z at 0/4/8, size 12). Also: local GetLengthSquared respelled GetSquaredMagnitude (the header / FableWin.pdb method, same computation).
 // Identity: proven; lightning target sort; own comparator0x7A2F90 bool CThingCompare_NearestToPos::operator()<CThing>, own linked partialsort0x7A3FA0 and search0x7A5190.
-// Layout: no comparator/vector header. Real C3DVector user copy constructor preserves by-value comparator12bytes. Same-TU comparator and STL helpers contain genuine null checks, distance calculation and full algorithms. CThingCompare_Nearest intentionally returns the nearer pointer, so STL tests pointer truth as retail does.
+// Classes: engine/CThingCompare_NearestToPos.h and engine/C3DVector.h. Real C3DVector user copy constructor preserves by-value comparator12bytes. Same-TU comparator and STL helpers contain genuine null checks, distance calculation and full algorithms. CThingCompare_Nearest intentionally returns the nearer pointer, so STL tests pointer truth as retail does.
 #include <string.h>
 #ifndef _MSC_VER
 #define __fastcall
@@ -11,11 +11,9 @@
 #define NOINLINE __declspec(noinline)
 #endif
 #include "engine/C3DVector.h"
-class CThing {
-public:
-    C3DVector const& GetPos() const;   // 0x004C73D0 (Ego_r.pdb ?GetPos@CThing@@QBEABVC3DVector@@XZ)
-private:  }; class CThingObject:public CThing {};
-class CThingCompare_NearestToPos { public: C3DVector Pos; template<class T> NOINLINE bool operator()(T* a,T* b) const { if(!a) return false; if(!b) return true; C3DVector da=((CThing*)a)->GetPos()-Pos; C3DVector db=((CThing*)b)->GetPos()-Pos; return da.GetSquaredMagnitude()<db.GetSquaredMagnitude(); } };
+#include "engine/CThing.h"
+#include "engine/CThingCompare_NearestToPos.h"
+template<class T> NOINLINE bool CThingCompare_NearestToPos::operator()(T* a,T* b) const { if(!a) return false; if(!b) return true; C3DVector da=a->GetPos()-Pos; C3DVector db=b->GetPos()-Pos; if(da.GetSquaredMagnitude()<db.GetSquaredMagnitude()) return true; return false; }
 typedef CThing* Element;
 namespace std {
 template<class Iter,class Distance,class T,class Compare> NOINLINE void __fastcall __push_heap(Iter first,Distance hole,Distance top,T value,Compare comp) { Distance parent=(hole-1)/2; while(hole>top && comp(*(first+parent),value)) { *(first+hole)=*(first+parent); hole=parent; parent=(hole-1)/2; } *(first+hole)=value; }
@@ -28,7 +26,7 @@ template<class Iter,class Compare> void __fastcall __insertion_sort(Iter first,I
 template<class Iter,class Compare> void __fastcall __final_insertion_sort(Iter first,Iter last,Compare comp) { if(last-first>16) { __insertion_sort(first,first+16,comp); __unguarded_insertion_sort_aux(first+16,last,(Element*)0,comp); } else __insertion_sort(first,last,comp); }
 template<class T,class Compare> NOINLINE const T& __fastcall __median(const T& a,const T& b,const T& c,Compare comp) { if(comp(a,b)) { if(comp(b,c)) return b; else if(comp(a,c)) return c; else return a; } else if(comp(a,c)) return a; else if(comp(b,c)) return c; else return b; }
 template<class Iter,class T,class Compare> NOINLINE Iter __fastcall __unguarded_partition(Iter first,Iter last,T pivot,Compare comp) { while(true) { while(comp(*first,pivot)) ++first; --last; while(comp(pivot,*last)) --last; if(!(first<last)) return first; T value=*first; *first=*last; *last=value; ++first; } }
-template<class Iter,class Compare> NOINLINE void __fastcall sort_heap(Iter first,Iter last,Compare comp) { while(last-first>1) { --last; Element value=*last; *last=*first; __adjust_heap(first,0,int(last-first),value,comp); } }
+template<class Iter,class Compare> void __fastcall sort_heap(Iter first,Iter last,Compare comp);   // 0x007A3B60
 template<class Iter,class T,class Compare> NOINLINE void __fastcall __partial_sort(Iter first,Iter middle,Iter last,T*,Compare comp) { __make_heap(first,middle,comp,(T*)0,(int*)0); for(Iter i=middle;i<last;++i) if(comp(*i,*first)) { T value=*i; *i=*first; __adjust_heap(first,0,int(middle-first),value,comp); } sort_heap(first,middle,comp); }
 template<class Iter,class T,class Size,class Compare> void __fastcall __introsort_loop(Iter first,Iter last,T*,Size depth,Compare comp) { while(last-first>16) { if(depth==0) { __partial_sort(first,last,last,(T*)0,comp); return; } --depth; Iter cut=__unguarded_partition(first,last,T(__median(*first,*(first+(last-first)/2),*(last-1),comp)),comp); __introsort_loop(cut,last,(T*)0,depth,comp); last=cut; } }
 }

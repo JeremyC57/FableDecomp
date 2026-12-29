@@ -1,106 +1,34 @@
-// Behaviour test for 006f2b30 (std::__partition<CProng*, CIsProngUsable>): usable prongs (no occupier or a dead one,
-// and not blocked) move to the front; the returned pointer is the first unusable prong.
+// Takes in the source of the row, whose class stands in the unnamed namespace of that file: std::__partition brings the free, unblocked prongs to the front.
 #include <cstdio>
+#include <cstring>
+#include <cstdlib>
+#include "../src/compiled/00/6f/std_partition_006f2b30.cpp"
+CBaseObject* CBaseIntelligentPointer::GetPItem() const { return (CBaseObject*)((void**)this)[1]; }
 
-class CThingCreatureBase {
-public:
-    unsigned char Dead : 1;
-    bool IsDead() const { return Dead; }
-};
-
-class CBaseIntelligentPointer {                // the retail class is polymorphic; only GetPItem matters here
-public:
-    CThingCreatureBase* PData;
-    CThingCreatureBase* GetPItem() const { return PData; }   // 0x00A01B50 stand-in
-};
-
-class CProng {
-public:
-    bool Blocked;
-    float Prong[3];
-    long ProngBlockageTimer;
-    CBaseIntelligentPointer POccupier;
-    bool IsBlocked() const { return Blocked; }
-    CThingCreatureBase* GetPOccupyingAttacker() const { return POccupier.GetPItem(); }
-};
-
-class CIsProngUsable {
-public:
-    bool operator()(const CProng& prong) const
-    {
-        const CThingCreatureBase* occupier = prong.GetPOccupyingAttacker();
-        return (occupier == 0 || occupier->IsDead()) && !prong.IsBlocked();
-    }
-};
-
-struct input_iterator_tag { input_iterator_tag() {} };
-struct forward_iterator_tag : public input_iterator_tag { forward_iterator_tag() {} };
-struct bidirectional_iterator_tag : public forward_iterator_tag { bidirectional_iterator_tag() {} };
-
-template<class T> void iter_swap(T* a, T* b)   // 0x006F15E0 stand-in
-{
-    T tmp = *a;
-    *a = *b;
-    *b = tmp;
-}
-
-template<class BidirectionalIter, class Predicate>
-BidirectionalIter __partition(BidirectionalIter first, BidirectionalIter last, Predicate pred, const bidirectional_iterator_tag&)
-{
-    while (true) {
-        while (true)
-            if (first == last)
-                return first;
-            else if (pred(*first))
-                ++first;
-            else
-                break;
-        --last;
-        while (true)
-            if (first == last)
-                return first;
-            else if (!pred(*last))
-                --last;
-            else
-                break;
-        iter_swap(first, last);
-        ++first;
-    }
-}
-
+typedef CDefendingCombatantInfo::CProng CProng;
+static int g_swaps;
+template<> void __fastcall std::swap<CProng>(CProng& a, CProng& b) { char t[28]; ++g_swaps; std::memcpy(t, (void*)&a, 28); std::memcpy((void*)&a, (void*)&b, 28); std::memcpy((void*)&b, t, 28); }
+#define CHECK(x) if (!(x)) { std::printf("006f2b30_TEST FAIL line %d\n", __LINE__); return 1; }
 int main()
 {
-    CThingCreatureBase alive, dead;
-    alive.Dead = 0;
-    dead.Dead = 1;
-    CProng prongs[6];
-    // usable: 1 (dead occupier), 3 (empty), 5 (empty); unusable: 0 (alive), 2 (blocked), 4 (alive)
-    for (int i = 0; i < 6; ++i) {
-        prongs[i].Blocked = false;
-        prongs[i].ProngBlockageTimer = i;
-        prongs[i].POccupier.PData = 0;
-    }
-    prongs[0].POccupier.PData = &alive;
-    prongs[1].POccupier.PData = &dead;
-    prongs[2].Blocked = true;
-    prongs[4].POccupier.PData = &alive;
-    CProng* mid = __partition(prongs, prongs + 6, CIsProngUsable(), bidirectional_iterator_tag());
-    int ok = mid == prongs + 3;
-    CIsProngUsable usable;
-    for (int i = 0; i < 6; ++i)
-        if (usable(prongs[i]) != (i < 3))
-            ok = 0;
-    long sum = 0;
-    for (int i = 0; i < 6; ++i)
-        sum += 1L << prongs[i].ProngBlockageTimer;
-    if (sum != 63)
-        ok = 0;
-    CProng* none = __partition(prongs, prongs, CIsProngUsable(), bidirectional_iterator_tag());
-    if (none != prongs)
-        ok = 0;
-    if (!ok) {
-        std::printf("006f2b30_TEST FAIL\n");
-        return 1;
+    static unsigned long people[2][0x100 / 4]; ((unsigned char*)people[1])[0x91] = 1;                       // the first lives, the second is dead
+    CHECK(sizeof(CProng) == 28)
+    for (int n = 0; n <= 5; ++n) {
+        int all = 1; for (int i = 0; i < n; ++i) all *= 4;
+        for (int c = 0; c < all; ++c) {                                          // kind of a prong: 0 no attacker, 1 a dead one, 2 a living one, 3 blocked
+            unsigned char mem[6 * 28]; std::memset(mem, 0, sizeof mem); int k = c, usable = 0, left = 0, right = 0, kinds[5];
+            for (int i = 0; i < n; ++i, k /= 4) { kinds[i] = k % 4; if (kinds[i] < 2) ++usable; }
+            for (int i = 0; i < n; ++i) {
+                unsigned char* p = mem + 28 * i; p[0] = kinds[i] == 3; *(void**)(p + 24) = kinds[i] == 1 ? people[1] : kinds[i] == 2 ? people[0] : 0; p[5] = (unsigned char)(i + 1);
+                if (i < usable && kinds[i] >= 2) ++left; if (i >= usable && kinds[i] < 2) ++right;
+            }
+            g_swaps = 0; CProng* first = (CProng*)mem;
+            CProng* mid = std::__partition(first, first + n, CIsProngUsable(), std::bidirectional_iterator_tag());
+            CHECK(mid == first + usable && left == right && g_swaps == left)
+            int seen = 0;
+            for (int i = 0; i < n; ++i) { unsigned char* p = mem + 28 * i; int id = p[5]; CHECK(id >= 1 && id <= n) seen |= 1 << id; CHECK((kinds[id - 1] < 2) == (i < usable)) if ((id - 1 < usable) == (i < usable)) CHECK(id == i + 1) }
+            CHECK(seen == (2 << n) - 2)
+        }
     }
     std::printf("006f2b30_TEST PASS\n");
     return 0;

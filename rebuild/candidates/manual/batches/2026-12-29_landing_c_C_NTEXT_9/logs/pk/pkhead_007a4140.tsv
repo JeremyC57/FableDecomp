@@ -1,0 +1,14 @@
+# leaf ??$__introsort_loop@PAPAVCThing@@PAV1@HVCThingCompare_NearestToPos@@@std@@YIXPAPAVCThing@@00HVCThingCompare_NearestToPos@@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	25	-	n	n	??0C3DVector@@QAE@MMM@Z
+NOADDR	NOADDR	-	-	pickany	25	-	n	n	??0C3DVector@@QAE@ABV0@@Z
+NOADDR	NOADDR	-	-	pickany	35	-	n	n	??GC3DVector@@QBE?BV0@ABV0@@Z
+NOADDR	NOADDR	-	-	pickany	31	-	n	n	?GetSquaredMagnitude@C3DVector@@QBEMXZ
+NOADDR	NOADDR	-	-	pickany	25	-	n	n	??0CThingCompare_NearestToPos@@QAE@ABV0@@Z
+NEQ	NEQ	007a2f90	a2,b	pickany	180	167	n	y	??$?RVCThing@@@CThingCompare_NearestToPos@@QBE_NPAVCThing@@0@Z
+EQ	EQ	007a30b0	a2,b,c	pickany	97	97	n	y	??$__push_heap@PAPAVCThing@@HPAV1@VCThingCompare_NearestToPos@@@std@@YIXPAPAVCThing@@HHPAV1@VCThingCompare_NearestToPos@@@Z
+EQ	EQ	007a3380	a,b	pickany	132	132	y	y	??$__median@PAVCThing@@VCThingCompare_NearestToPos@@@std@@YIABQAVCThing@@ABQAV1@00VCThingCompare_NearestToPos@@@Z
+EQ	EQ	007a36a0	a,b	pickany	126	126	y	y	??$__unguarded_partition@PAPAVCThing@@PAV1@VCThingCompare_NearestToPos@@@std@@YIPAPAVCThing@@PAPAV1@0PAV1@VCThingCompare_NearestToPos@@@Z
+EQ	EQ	007a34a0	a2,b	pickany	135	135	n	y	??$__adjust_heap@PAPAVCThing@@HPAV1@VCThingCompare_NearestToPos@@@std@@YIXPAPAVCThing@@HHPAV1@VCThingCompare_NearestToPos@@@Z
+NEQ	NEQ	007a3b60	a2,b,c	pickany	89	89	n	y	??$sort_heap@PAPAVCThing@@VCThingCompare_NearestToPos@@@std@@YIXPAPAVCThing@@0VCThingCompare_NearestToPos@@@Z
+EQ	EQ	007a37b0	a2,b	pickany	84	84	n	y	??$__make_heap@PAPAVCThing@@VCThingCompare_NearestToPos@@PAV1@H@std@@YIXPAPAVCThing@@0VCThingCompare_NearestToPos@@0PAH@Z
+EQ	EQ	007a3fa0	a,b	pickany	172	172	y	y	??$__partial_sort@PAPAVCThing@@PAV1@VCThingCompare_NearestToPos@@@std@@YIXPAPAVCThing@@000VCThingCompare_NearestToPos@@@Z

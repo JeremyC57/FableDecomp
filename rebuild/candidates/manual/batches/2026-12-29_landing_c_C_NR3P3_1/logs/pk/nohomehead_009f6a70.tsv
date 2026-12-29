@@ -1,0 +1,5 @@
+??$_Destroy@VCInputEvent@@@std@@YAXPAVCInputEvent@@0@Z
+??$_Destroy@VCInputEvent@@@std@@YAXPAVCInputEvent@@@Z
+??$__destroy_aux@PAVCInputEvent@@@std@@YAXPAVCInputEvent@@0ABU__false_type@0@@Z
+??1?$_Vector_base@VCInputEvent@@V?$allocator@VCInputEvent@@@std@@@std@@QAE@XZ
+?deallocate@?$allocator@VCInputEvent@@@std@@QAEXPAVCInputEvent@@I@Z

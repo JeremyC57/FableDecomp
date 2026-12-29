@@ -17,6 +17,11 @@ public:
     void DeleteAllEmitterTemplates() { Emitters.clear(); CurrentHandle=1; }
 protected:
     void Load(CAFile&,const CEmitterDatabaseSerialiseInfo&);
+#ifdef FABLE_RETAIL_CPARTICLEEMITTERDATABASE_SAVE_DECL
+    // Ego_r.pdb / FableWin.pdb ?Save@CParticleEmitterDatabase@NParticleEngine@@IAEXAAVCAFile@@ABVCEmitterDatabaseSerialiseInfo@2@@Z
+    // (protected). Declaration only.
+    void Save(CAFile&,const CEmitterDatabaseSerialiseInfo&);              // 0x00AE8810
+#endif
     CSymbolMap SymbolMap;
     bool UsingSymbolMap;
     CVectorMap<long,CCountedPointer<CParticleEmitter> > Emitters;
@@ -25,5 +30,5 @@ protected:
     CCharString ParFilename,HeaderFilename;
 };
 }
-FABLE_STATIC_ASSERT(sizeof(NParticleEngine::CParticleEmitterDatabase)==0x4c);
+FABLE_STATIC_ASSERT_AT(28, sizeof(NParticleEngine::CParticleEmitterDatabase)==0x4c);
 #endif

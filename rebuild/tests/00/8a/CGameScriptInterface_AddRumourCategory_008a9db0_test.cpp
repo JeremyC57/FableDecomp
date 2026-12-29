@@ -8,7 +8,7 @@ class CCharString { public:
 
 static int g_findCalled = 0;
 static unsigned int g_lastVal = 0;
-void __stdcall CGameScriptInterface_FindOrCreateRumourCategory(CCharString category)
+void __stdcall AddGossip(CCharString category)
 {
     g_findCalled++;
     g_lastVal = category.value;
@@ -21,7 +21,7 @@ class CGameScriptInterface { public:
 
 void CGameScriptInterface::AddRumourCategory(const CCharString& category) const
 {
-    CGameScriptInterface_FindOrCreateRumourCategory(category);
+    AddGossip(category);
 }
 
 int main(void)

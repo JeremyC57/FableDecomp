@@ -1,4 +1,4 @@
-// `dynamic atexit destructor for 'CThreadedFile::Manager'' -- destroys the static CThreadedFile::Manager at exit
+// `dynamic atexit destructor for 'CThreadedFile::Manager'' -- destroys the static CThreadedFile::Manager at exit (through ~CThreadedFileManager 0x0098E690)
 // Leaf: _$E2
 // Retail: Fable.exe @ 0x0122A4D0, 10 bytes: the `_$E2` that the initializer row 0x01223D20 registers with _atexit.
 // Name: Ego_r.pdb lib_threaded_file.obj and FableWin.pdb have `dynamic atexit destructor for 'CThreadedFile::Manager''.

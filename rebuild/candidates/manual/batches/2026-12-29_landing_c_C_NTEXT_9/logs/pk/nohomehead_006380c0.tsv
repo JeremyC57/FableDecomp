@@ -1,0 +1,9 @@
+??$_Destroy@J@std@@YAXPAJ@Z
+??A?$CThingMapArray@UCThingMapInfo@NThingMap@@@NThingMap@@QAEAAUCThingMapInfo@1@K@Z
+?Clear@CActiveThingMapsArray@NThingMap@@QAEXXZ
+?Clear@CThingMapInfoArray@NThingMap@@QAEXXZ
+?Copy@CActiveThingMapsArray@NThingMap@@SAPAPAUCThingMapInfo@2@PAPAU32@00@Z
+?Copy@CThingMapInfoArray@NThingMap@@SAPAUCThingMapInfo@2@PAU32@00@Z
+?Set@C2DExtentsI@NThingMap@@QAEXJJ@Z
+?deallocate@?$allocator@U?$_Rb_tree_node@J@std@@@std@@QAEXPAU?$_Rb_tree_node@J@2@I@Z
+?size@?$CThingMapArray@UCThingMapInfo@NThingMap@@@NThingMap@@QBEKXZ

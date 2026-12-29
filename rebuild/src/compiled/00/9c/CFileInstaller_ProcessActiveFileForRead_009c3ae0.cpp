@@ -16,76 +16,11 @@
 //   memset after the join, then Offset and hEvent set; the transfer size is the remainder rounded up to the sector size
 //   and capped at the sector-rounded chunk size; the rounded byte count is homed in the dead `file` slot, the chunk in
 //   the `push ecx` frame word.
-extern "C" void* __cdecl memset(void* dst, int value, unsigned int count);
+#include "engine/CFileInstaller.h"
 #pragma intrinsic(memset)
-void* __cdecl operator new(unsigned int size);         // 0x00BFEA1A
-void __cdecl operator delete(void* p);                  // 0x00BFE9BC (MSVCR71)
-
-struct _OVERLAPPED {
-    unsigned long Internal;
-    unsigned long InternalHigh;
-    unsigned long Offset;
-    unsigned long OffsetHigh;
-    void*         hEvent;
-};
-typedef void (__stdcall *LPOVERLAPPED_COMPLETION_ROUTINE_Fable)(unsigned long error, unsigned long bytes, _OVERLAPPED* overlapped);
-extern "C" __declspec(dllimport) int __stdcall ReadFileEx(void* file, void* buffer, unsigned long bytes, _OVERLAPPED* overlapped,
-                                                        LPOVERLAPPED_COMPLETION_ROUTINE_Fable routine);   // IAT 0x0143FDF4
-
-struct CBufferChunk {
-    unsigned char* Mem;
-    bool Used;                                          // +0x04
-    bool IsInput;                                       // +0x05
-};
-
-class CFileInstaller { public:
-    class CActiveFile { public:
-        void*         SrcFileHandle;                    // +0x00
-        void*         DstFileHandle;                    // +0x04
-        unsigned long CurrentSrcOffset;                 // +0x08
-        unsigned long NoBytesRead;                      // +0x0c
-        unsigned long NoBytesWritten;                   // +0x10
-        unsigned long InputSize;                        // +0x14
-        unsigned long OutputSize;                       // +0x18
-        void*         PFileInfo[2];                     // +0x1c
-        unsigned long MinWriteSize;                     // +0x24
-        unsigned long MinReadSize;                      // +0x28
-    };
-    class CActiveRead { public:                                // 0x28 bytes
-        CActiveFile*     PActiveFile;                   // +0x00
-        long             FilePos;                       // +0x04
-        long             TransferSize;                  // +0x08
-        CBufferChunk*    PBufferChunk;                  // +0x0c
-        _OVERLAPPED OverlappedInfo;                // +0x10
-        CFileInstaller*  PFileInstaller;                // +0x24
-        CActiveRead(CFileInstaller* installer, CActiveFile& file, CBufferChunk* chunk, long pos)
-            : PActiveFile(&file), FilePos(pos), PBufferChunk(chunk), PFileInstaller(installer) {}
-    };
-
-    void*          _vptr;                               // +0x00
-    unsigned char  _pad04[0x28 - 0x04];
-    unsigned char* PReadBuffer;                         // +0x28
-    unsigned char* PWriteBuffer;                        // +0x2c
-    long           AvailableBuffers;                    // +0x30
-    long           AllocatedInputBuffers;               // +0x34
-    unsigned char  _pad38[0x58 - 0x38];
-    long           NoActiveReads;                       // +0x58
-    long           NoActiveWrites;                      // +0x5c
-    bool           WriteMode;                           // +0x60
-    unsigned long  BufferChunkSize;                     // +0x64
-    unsigned long  NoBufferChunks;                      // +0x68
-
-    CBufferChunk* AllocateBuffer(bool pending);         // 0x009C3A60
-    void FreeBuffer(CBufferChunk* chunk);               // 0x009C3330
-    protected: static void __fastcall SetDirtyDiscError(bool error); public:   // 0x009C3530
-protected:
-    static void __stdcall OnFileReadCompletion(unsigned long error, unsigned long bytes, _OVERLAPPED* overlapped);   // 0x009C37A0
-public:
-    protected:
-    void ProcessActiveFileForRead(CActiveFile& file);
-    public:
-};
-
+extern "C" __declspec(dllimport) int __stdcall ReadFileEx(void* file, void* buffer, unsigned long bytes, _OVERLAPPED* overlapped, void (__stdcall *routine)(unsigned long, unsigned long, _OVERLAPPED*));
+inline CFileInstaller::CActiveRead::CActiveRead(CFileInstaller* installer, CActiveFile& file, CBufferChunk* chunk, long pos)
+    : PActiveFile(&file), FilePos(pos), PBufferChunk(chunk), PFileInstaller(installer) {}
 void CFileInstaller::ProcessActiveFileForRead(CActiveFile& file)
 {
     if (file.CurrentSrcOffset < file.InputSize) {

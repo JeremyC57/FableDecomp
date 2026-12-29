@@ -1,0 +1,15 @@
+??$_Destroy@PAVCoin@@@std@@YAXPAVCoin@@0@Z
+??$_Destroy@VCoin@@@std@@YAXPAVCoin@@@Z
+??$__copy_ptrs@PAVCoin@@PAV1@@std@@YAPAVCoin@@PAV1@00ABU__false_type@0@@Z
+??$__destroy@PAVCoin@@V1@@std@@YAXPAVCoin@@00@Z
+??$__destroy_aux@PAVCoin@@@std@@YAXPAVCoin@@0ABU__false_type@0@@Z
+??0__false_type@std@@QAE@XZ
+??0bidirectional_iterator_tag@std@@QAE@XZ
+??0forward_iterator_tag@std@@QAE@XZ
+??0random_access_iterator_tag@std@@QAE@XZ
+??4Mass@@QAEAAV0@ABV0@@Z
+?Get@?$CIntelligentPointer@VCThing@@@@QBEPAVCThing@@XZ
+?IsDead@CThing@@QBE_NXZ
+?begin@?$vector@VCoin@@V?$allocator@VCoin@@@std@@@std@@QAEPAVCoin@@XZ
+?clear@?$vector@VCoin@@V?$allocator@VCoin@@@std@@@std@@QAEXXZ
+?end@?$vector@VCoin@@V?$allocator@VCoin@@@std@@@std@@QAEPAVCoin@@XZ

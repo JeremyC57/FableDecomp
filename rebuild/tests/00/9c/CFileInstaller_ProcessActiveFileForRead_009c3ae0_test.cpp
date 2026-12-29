@@ -1,112 +1,77 @@
-// 009c3ae0 behaviour test: CFileInstaller::ProcessActiveFileForRead (control flow + data of the final.cpp body)
+// Behaviour test for 0x009C3AE0 CFileInstaller::ProcessActiveFileForRead(CActiveFile&), linked with the row's object (the test only declares the function): the
+// next block of the source is read with ReadFileEx into the read buffer. The block is what is left of the file, at most the chunk size in whole sectors, and the
+// read asks for whole sectors. A read that cannot start gives the chunk back and reports the disc. Without a free chunk the installer goes over to writing.
 #include <stdio.h>
 #include <string.h>
-#include <stdlib.h>
 #include <stddef.h>
-#ifndef _MSC_VER
-#define __stdcall
-#define __fastcall
-#endif
-static int g_fail = 0;
-#define CHECK(c) do { if (!(c)) { printf("FAIL line %d: %s\n", __LINE__, #c); g_fail = 1; } } while (0)
-struct OVERLAPPED_Fable { unsigned long Internal, InternalHigh, Offset, OffsetHigh; void* hEvent; };
-typedef void (__stdcall *LPOVERLAPPED_COMPLETION_ROUTINE_Fable)(unsigned long, unsigned long, OVERLAPPED_Fable*);
-static int g_readOk = 1; static unsigned long g_readBytes = 0; static OVERLAPPED_Fable* g_readOv = 0; static void* g_readBuf = 0;
-int ReadFileEx(void* file, void* buffer, unsigned long bytes, OVERLAPPED_Fable* ov, LPOVERLAPPED_COMPLETION_ROUTINE_Fable)
-{ g_readBytes = bytes; g_readOv = ov; g_readBuf = buffer; return g_readOk; }
-struct CBufferChunk { unsigned char* Mem; bool Used; bool IsInput; };
-static CBufferChunk g_chunk; static int g_freed = 0, g_dirty = 0, g_allocs = 0; static bool g_haveChunk = true;
+#define CHECK(c) do { if (!(c)) { printf("FAIL line %d: %s log %s\n", __LINE__, #c, g_log); return 1; } } while (0)
+static char g_log[32]; static void Log(char c) { int n = (int)strlen(g_log); if (n < 31) { g_log[n] = c; g_log[n + 1] = 0; } }
+struct _OVERLAPPED { unsigned long Internal, InternalHigh, Offset, OffsetHigh; void* hEvent; };
+typedef void (__stdcall* Routine)(unsigned long, unsigned long, _OVERLAPPED*);
 class CFileInstaller { public:
-    class CActiveFile { public:
-        void* SrcFileHandle; void* DstFileHandle; unsigned long CurrentSrcOffset; unsigned long NoBytesRead; unsigned long NoBytesWritten;
-        unsigned long InputSize; unsigned long OutputSize; void* PFileInfo[2]; unsigned long MinWriteSize; unsigned long MinReadSize;
-    };
-    class CActiveRead { public:
-        CActiveFile* PActiveFile; long FilePos; long TransferSize; CBufferChunk* PBufferChunk; OVERLAPPED_Fable OverlappedInfo; CFileInstaller* PFileInstaller;
-        CActiveRead(CFileInstaller* installer, CActiveFile& file, CBufferChunk* chunk, long pos)
-            : PActiveFile(&file), FilePos(pos), PBufferChunk(chunk), PFileInstaller(installer) {}
-    };
-    unsigned char* PReadBuffer;
-    long AvailableBuffers;
-    long AllocatedInputBuffers;
-    long NoActiveReads;
-    bool WriteMode;
-    unsigned long BufferChunkSize;
-    unsigned long NoBufferChunks;
-    CBufferChunk* AllocateBuffer(bool) { ++g_allocs; return g_haveChunk ? &g_chunk : 0; }
-    void FreeBuffer(CBufferChunk*) { ++g_freed; }
-    static void __fastcall SetDirtyDiscError(bool e) { g_dirty = e ? 1 : 2; }
-    static void __stdcall OnFileReadCompletion(unsigned long, unsigned long, OVERLAPPED_Fable*) {}
+    class CBufferChunk { public: unsigned char* Mem; bool Used, IsInput; };
+    class CActiveFile { public: unsigned long Word[0xb0 / 4]; };                        // SrcFileHandle +0, CurrentSrcOffset +8, InputSize +0x14, MinReadSize +0x28
+    unsigned long Word[0x80 / 4];
+    static Routine Completion() { return OnFileReadCompletion; }
+    static void Run(CFileInstaller& installer, CActiveFile& file) { installer.ProcessActiveFileForRead(file); }
+protected:
+    CBufferChunk* AllocateBuffer(bool input);
+    void FreeBuffer(CBufferChunk* chunk);
+    static void __fastcall SetDirtyDiscError(bool error);
+    static void __stdcall OnFileReadCompletion(unsigned long error, unsigned long bytes, _OVERLAPPED* overlapped);
     void ProcessActiveFileForRead(CActiveFile& file);
 };
-void CFileInstaller::ProcessActiveFileForRead(CActiveFile& file)
+struct Read { CFileInstaller::CActiveFile* File; long FilePos, TransferSize; CFileInstaller::CBufferChunk* Chunk; _OVERLAPPED Overlapped; CFileInstaller* Installer; };   // CActiveRead, 0x28 bytes
+static CFileInstaller::CBufferChunk g_chunk; static CFileInstaller g_installer; static CFileInstaller::CActiveFile g_file; static bool g_haveChunk; static int g_readOk;
+static unsigned char g_heap[0x40]; static void* g_handle; static void* g_buffer; static unsigned long g_bytes; static _OVERLAPPED* g_overlapped; static Routine g_routine;
+void* __cdecl operator new(size_t n) { Log(n == 0x28 ? 'N' : '!'); memset(g_heap, 0xCD, sizeof(g_heap)); return g_heap; }
+void __cdecl operator delete(void* p) { Log(p == g_heap ? 'D' : '!'); }
+CFileInstaller::CBufferChunk* CFileInstaller::AllocateBuffer(bool input) { Log(this == &g_installer && input ? 'A' : '!'); return g_haveChunk ? &g_chunk : 0; }   // 0x009C3A60
+void CFileInstaller::FreeBuffer(CBufferChunk* chunk) { Log(this == &g_installer && chunk == &g_chunk ? 'F' : '!'); }                                                // 0x009C3330
+void __fastcall CFileInstaller::SetDirtyDiscError(bool error) { Log(error ? 'E' : '!'); }                                                                            // 0x009C3530
+void __stdcall CFileInstaller::OnFileReadCompletion(unsigned long, unsigned long, _OVERLAPPED*) { Log('!'); }                                                        // 0x009C37A0
+extern "C" int __stdcall fix_read(void* file, void* buffer, unsigned long bytes, _OVERLAPPED* overlapped, Routine routine)
+{ Log('R'); g_handle = file; g_buffer = buffer; g_bytes = bytes; g_overlapped = overlapped; g_routine = routine; return g_readOk; }
+extern "C" { __declspec(dllimport) void* __stdcall GetModuleHandleA(const char*); __declspec(dllimport) int __stdcall VirtualProtect(void*, unsigned long, unsigned long, unsigned long*);
+__declspec(dllimport) int __stdcall ReadFileEx(void*, void*, unsigned long, _OVERLAPPED*, Routine); }
+static int Redirect()                                      // the row calls the import of KERNEL32 ReadFileEx: put the stand-in into the program's import address table
 {
-    if (file.CurrentSrcOffset < file.InputSize) {
-        if (AllocatedInputBuffers < NoBufferChunks - 1 && AvailableBuffers) {
-            CBufferChunk* chunk = AllocateBuffer(true);
-            if (chunk) {
-                CActiveRead* read = new CActiveRead(this, file, chunk, file.CurrentSrcOffset);
-                memset(&read->OverlappedInfo, 0, sizeof(read->OverlappedInfo));
-                read->OverlappedInfo.Offset = file.CurrentSrcOffset;
-                read->OverlappedInfo.hEvent = read;
-                unsigned long minRead = file.MinReadSize;
-                unsigned long size = file.InputSize - file.CurrentSrcOffset;
-                if (file.CurrentSrcOffset == 0 && size > file.InputSize) {
-                    unsigned long rem = size % BufferChunkSize;
-                    if (rem)
-                        size = (rem + minRead - 1) / minRead * minRead;
-                }
-                unsigned long chunkMax = BufferChunkSize / minRead * minRead;
-                if (size > chunkMax)
-                    size = chunkMax;
-                read->TransferSize = size;
-                unsigned long bytes = (size + minRead - 1) / minRead * minRead;
-                if (ReadFileEx(file.SrcFileHandle, PReadBuffer, bytes, &read->OverlappedInfo, OnFileReadCompletion)) {
-                    file.CurrentSrcOffset += bytes;
-                    ++NoActiveReads;
-                } else {
-                    SetDirtyDiscError(true);
-                    FreeBuffer(chunk);
-                    delete read;
-                }
-            }
-        } else
-            WriteMode = true;
-    }
+    unsigned char* base = (unsigned char*)GetModuleHandleA(0); unsigned long* table = (unsigned long*)(base + *(long*)(base + 0x3c) + 0x18 + 0x60 + 12 * 8); int n = 0; unsigned long old;
+    void** slot = (void**)(base + table[0]);
+    for (unsigned long i = 0; i < table[1] / 4; ++i) if (slot[i] == (void*)&ReadFileEx) { VirtualProtect(&slot[i], 4, 0x40, &old); slot[i] = (void*)fix_read; ++n; }
+    return n;
+}
+static CFileInstaller g_before;
+static void Prepare(unsigned long offset, unsigned long size, unsigned long sector, unsigned long chunkSize)
+{
+    int i; for (i = 0; i < 0x80 / 4; ++i) g_installer.Word[i] = 0x5A5A5A00 + i; for (i = 0; i < 0xb0 / 4; ++i) g_file.Word[i] = 0xA5A5A500 + i;
+    g_installer.Word[0x28 / 4] = 0x7000; g_installer.Word[0x30 / 4] = 1; g_installer.Word[0x34 / 4] = 0; g_installer.Word[0x58 / 4] = 5; g_installer.Word[0x60 / 4] = 0; g_installer.Word[0x64 / 4] = chunkSize; g_installer.Word[0x68 / 4] = 4;
+    g_file.Word[0] = 0x1234; g_file.Word[2] = offset; g_file.Word[5] = size; g_file.Word[0x28 / 4] = sector; g_before = g_installer; g_haveChunk = true; g_readOk = 1; g_log[0] = 0; g_bytes = 0;
+}
+static bool Done(unsigned long reads, unsigned long offset, unsigned long write)          // the installer and the file afterwards: nothing else may change
+{
+    int i; CFileInstaller want = g_before; want.Word[0x58 / 4] = reads; ((unsigned char*)want.Word)[0x60] = (unsigned char)write;
+    for (i = 0; i < 0xb0 / 4; ++i) if (i != 0 && i != 2 && i != 5 && i != 0x28 / 4 && g_file.Word[i] != 0xA5A5A500 + i) return false;
+    return memcmp(&want, &g_installer, sizeof(want)) == 0 && g_file.Word[2] == offset;
+}
+static bool Asked(long position, long transfer, unsigned long bytes)
+{
+    Read* r = (Read*)g_heap; const _OVERLAPPED& o = r->Overlapped;
+    return g_handle == (void*)0x1234 && g_buffer == (void*)0x7000 && g_bytes == bytes && g_overlapped == &o && g_routine == CFileInstaller::Completion() && r->File == &g_file && r->FilePos == position && r->TransferSize == transfer
+        && r->Chunk == &g_chunk && r->Installer == &g_installer && o.Internal == 0 && o.InternalHigh == 0 && o.Offset == (unsigned long)position && o.OffsetHigh == 0 && o.hEvent == r && g_heap[0x28] == 0xCD;
 }
 int main()
 {
-    CFileInstaller fi; unsigned char buf[4]; fi.PReadBuffer = buf; fi.AvailableBuffers = 1; fi.AllocatedInputBuffers = 0;
-    fi.NoActiveReads = 0; fi.WriteMode = false; fi.BufferChunkSize = 1000; fi.NoBufferChunks = 4;
-    CFileInstaller::CActiveFile f; memset(&f, 0, sizeof f); f.InputSize = 2500; f.MinReadSize = 64; f.CurrentSrcOffset = 0;
-
-    // first read: size 2500 > chunkMax (1000/64*64 = 960) -> 960, bytes 960
-    fi.ProcessActiveFileForRead(f);
-    CHECK(g_allocs == 1 && g_readBytes == 960 && f.CurrentSrcOffset == 960 && fi.NoActiveReads == 1);
-    CFileInstaller::CActiveRead* r = (CFileInstaller::CActiveRead*)((char*)g_readOv - offsetof(CFileInstaller::CActiveRead, OverlappedInfo));
-    CHECK(r->TransferSize == 960 && r->FilePos == 0 && r->OverlappedInfo.Offset == 0 && r->OverlappedInfo.hEvent == r && r->OverlappedInfo.Internal == 0);
-    CHECK(g_readBuf == buf && r->PBufferChunk == &g_chunk && r->PActiveFile == &f);
-    delete r;
-
-    // tail read: 2500-1920 = 580 -> bytes rounded up to 640
-    f.CurrentSrcOffset = 1920;
-    fi.ProcessActiveFileForRead(f);
-    r = (CFileInstaller::CActiveRead*)((char*)g_readOv - offsetof(CFileInstaller::CActiveRead, OverlappedInfo));
-    CHECK(r->TransferSize == 580 && g_readBytes == 640 && f.CurrentSrcOffset == 2560 && fi.NoActiveReads == 2 && r->OverlappedInfo.Offset == 1920);
-    delete r;
-
-    // read failure: dirty disc, buffer freed, offset kept
-    f.CurrentSrcOffset = 100; g_readOk = 0;
-    fi.ProcessActiveFileForRead(f);
-    CHECK(g_dirty == 1 && g_freed == 1 && f.CurrentSrcOffset == 100 && fi.NoActiveReads == 2);
-    g_readOk = 1;
-
-    // no chunk: nothing; no buffers available: write mode; finished file: nothing
-    g_haveChunk = false; int a = g_allocs; fi.ProcessActiveFileForRead(f); CHECK(g_allocs == a + 1 && f.CurrentSrcOffset == 100);
-    g_haveChunk = true; fi.AvailableBuffers = 0; fi.ProcessActiveFileForRead(f); CHECK(fi.WriteMode);
-    fi.WriteMode = false; fi.AvailableBuffers = 1; fi.AllocatedInputBuffers = 3; fi.ProcessActiveFileForRead(f); CHECK(fi.WriteMode);
-    fi.WriteMode = false; f.CurrentSrcOffset = 2500; a = g_allocs; fi.ProcessActiveFileForRead(f); CHECK(!fi.WriteMode && g_allocs == a);
-
-    if (!g_fail) printf("009c3ae0_TEST PASS\n");
-    return g_fail;
+    CHECK(sizeof(Read) == 0x28 && Redirect() == 1);
+    Prepare(0, 2500, 64, 1000); CFileInstaller::Run(g_installer, g_file); CHECK(strcmp(g_log, "ANR") == 0 && Asked(0, 960, 960) && Done(6, 960, 0));       // a full chunk: 15 sectors
+    Prepare(1920, 2500, 64, 1000); CFileInstaller::Run(g_installer, g_file); CHECK(strcmp(g_log, "ANR") == 0 && Asked(1920, 580, 640) && Done(6, 2560, 0)); // the rest, in whole sectors
+    Prepare(0, 128, 64, 1000); CFileInstaller::Run(g_installer, g_file); CHECK(Asked(0, 128, 128) && Done(6, 128, 0));
+    Prepare(100, 101, 1, 1000); g_installer.Word[0x34 / 4] = 2; g_before = g_installer; CFileInstaller::Run(g_installer, g_file); CHECK(Asked(100, 1, 1) && Done(6, 101, 0));   // the last chunk that may hold input
+    Prepare(100, 2500, 64, 1000); g_readOk = 0; CFileInstaller::Run(g_installer, g_file); CHECK(strcmp(g_log, "ANREFD") == 0 && Done(5, 100, 0));         // the read does not start
+    Prepare(100, 2500, 64, 1000); g_haveChunk = false; CFileInstaller::Run(g_installer, g_file); CHECK(strcmp(g_log, "A") == 0 && Done(5, 100, 0));
+    Prepare(100, 2500, 64, 1000); g_installer.Word[0x30 / 4] = 0; g_before = g_installer; CFileInstaller::Run(g_installer, g_file); CHECK(g_log[0] == 0 && Done(5, 100, 1));    // no free buffer
+    Prepare(100, 2500, 64, 1000); g_installer.Word[0x34 / 4] = 3; g_before = g_installer; CFileInstaller::Run(g_installer, g_file); CHECK(g_log[0] == 0 && Done(5, 100, 1));    // one chunk stays for output
+    Prepare(2500, 2500, 64, 1000); CFileInstaller::Run(g_installer, g_file); CHECK(g_log[0] == 0 && Done(5, 2500, 0));                                     // all is read
+    printf("009c3ae0_TEST PASS\n");
+    return 0;
 }

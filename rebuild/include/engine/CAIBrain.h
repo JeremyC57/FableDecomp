@@ -80,6 +80,10 @@ public:
     // out of line at 0x0088BB60 (ForceAIReset tail-jumps to it with the PBrain item in ecx). Declaration only; no layout change.
     void ForceReset();                                                   // 0x0088BB60
 #endif
+#ifdef FABLE_RETAIL_CAIBRAIN_FORCERESET_OUTPUT_DECL
+    // Ego_r.pdb / FableWin.pdb ?ForceReset@CAIBrain@@QAE_NAAVCBrainOutput@@@Z (public). Declaration only.
+    bool ForceReset(CBrainOutput& output);                               // 0x0088BA40
+#endif
 #ifdef FABLE_RETAIL_CAIBRAIN_INITCREATUREPOSITION
 // agentFAM04 (2026-11-11): Ego_r.pdb / FableWin.pdb ?InitCreaturePosition@CAIBrain@@QAEXXZ, out of line at 0x0088BBB0
 // (CThingAICreature::SetPositionUsingBrain 0x00830350 tail-jumps to it with the PBrain item in ecx). Declaration only; no layout change.

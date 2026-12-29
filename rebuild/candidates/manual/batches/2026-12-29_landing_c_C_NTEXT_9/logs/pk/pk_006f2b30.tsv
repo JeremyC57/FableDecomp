@@ -1,0 +1,5 @@
+# leaf ??$__partition@PAVCProng@CDefendingCombatantInfo@@VCIsProngUsable@?A0x03281bf2@@@std@@YIPAVCProng@CDefendingCombatantInfo@@PAV12@0VCIsProngUsable@?A0x03281bf2@@ABUbidirectional_iterator_tag@0@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	12	-	n	n	?IsDead@CThing@@QBE_NXZ
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	?Get@?$CIntelligentPointer@VCThingCreatureBase@@@@QBEPAVCThingCreatureBase@@XZ
+NOADDR	NOADDR	-	-	pickany	8	-	n	n	?GetPOccupyingAttacker@CProng@CDefendingCombatantInfo@@QBEPAVCThingCreatureBase@@XZ
+NOADDR	NOADDR	-	-	pickany	46	-	n	n	??RCIsProngUsable@?A0x03281bf2@@QBE_NABVCProng@CDefendingCombatantInfo@@@Z

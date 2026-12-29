@@ -1,23 +1,24 @@
-// Behaviour test for 0x0080E400: IsThrownByExplosion: true only for a mode-managed thing in ExplosiveForcePushed (0x42)
-#include <stdio.h>
-static int g_fail = 0;
-#define CHECK(c) do { if (!(c)) { printf("FAIL line %d\n", __LINE__); g_fail = 1; } } while (0)
-
-struct SMode { unsigned long Type; unsigned long GetType() const { return Type; } };
-struct SThing { unsigned long Bits[8]; SMode* Mode;
-    bool HasTC(long k) const { return (Bits[k >> 5] & (1UL << (k & 31))) != 0; } };
-
-static bool IsThrownByExplosion(const SThing& t)
-{
-    if (t.HasTC(0x31) && t.Mode->GetType() == 0x42) return true;
-    return false;
-}
+// Takes in the source of the row, whose class stands in the unnamed namespace of that file: CThingFilter_IsThrownByExplosion: true only for a creature in mode 0x42.
+#include <cstdio>
+#include <cstring>
+#include <cstdlib>
+#include "../src/compiled/00/80/CThingFilterIsThrownByExplosion_operator_0080e400.cpp"
+static const void* g_manager; static int g_bad; static long g_type;
+struct TMode { void* table; }; static TMode g_mode;
+static unsigned long __fastcall Kind(void* mode) { if (mode != (void*)&g_mode) ++g_bad; return g_type; }
+static void* g_table[2] = { 0, (void*)Kind };
+CTCCreatureModeManager::CModeBase& CTCCreatureModeManager::GetCurrentMode() const { if ((const void*)this != g_manager) ++g_bad; g_mode.table = g_table; return *(CModeBase*)&g_mode; }
+#define CHECK(x) if (!(x)) { std::printf("0080e400_TEST FAIL line %d\n", __LINE__); return 1; }
 int main()
 {
-    SMode m; m.Type = 0x42; SThing t; for (int i = 0; i < 8; ++i) t.Bits[i] = 0; t.Mode = &m;
-    CHECK(!IsThrownByExplosion(t));
-    t.Bits[1] = 0x20000; CHECK(IsThrownByExplosion(t));
-    m.Type = 0x5f; CHECK(!IsThrownByExplosion(t));
-    if (!g_fail) printf("0080e400_TEST PASS\n");
-    return g_fail;
+    static unsigned long thing[64], manager[8], other[2][8]; struct Entry { long key; void* tc; } entries[3];
+    entries[0].key = 0x30; entries[0].tc = other[0]; entries[1].key = 0x31; entries[1].tc = manager; entries[2].key = 0x32; entries[2].tc = other[1]; g_manager = manager;
+    thing[17] = (unsigned long)entries; thing[18] = (unsigned long)(entries + 3); const CThing& it = *(const CThing*)thing; CThingFilter_IsThrownByExplosion filter;
+    for (g_type = 0; g_type < 0x100; ++g_type) {
+        thing[9] = 0xFFFDFFFF; CHECK(filter(it) == false)                        // no mode manager
+        thing[9] = 0x20000; CHECK(filter(it) == (g_type == 0x42))
+    }
+    CHECK(g_bad == 0)
+    std::printf("0080e400_TEST PASS\n");
+    return 0;
 }

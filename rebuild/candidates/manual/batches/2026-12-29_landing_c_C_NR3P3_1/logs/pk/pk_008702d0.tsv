@@ -1,0 +1,3 @@
+# leaf ??0CEntry@CThingComponentSet@@QAE@XZ  source_a=yes  
+EQ	EQ	0042d9d0	b,c	pickany	9	9	n	n	??0CDefString@@QAE@XZ
+EQ	EQ	00870480	b,c	pickany	82	82	n	n	?push_back@?$CSmallVector@VCEntry@CThingComponentSet@@$07@@QAEXABVCEntry@CThingComponentSet@@@Z

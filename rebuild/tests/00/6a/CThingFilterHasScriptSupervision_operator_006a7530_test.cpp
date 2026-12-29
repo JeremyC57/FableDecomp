@@ -1,15 +1,19 @@
-// Behaviour test for 0x006A7530 (filter: thing's IsUnderScriptSupervision() == wanted). Self-contained: CThing is a stub.
-#include <cstdio>
-static int g_ret = 0;
-class CThing { public: bool IsUnderScriptSupervision() const { return g_ret != 0; } };
-class CThingFilter_HasScriptSupervision { public: bool m_wanted; };
-static bool Op(CThingFilter_HasScriptSupervision* filter, CThing* thing) { return thing->IsUnderScriptSupervision() == filter->m_wanted; }
-int main(){
-    CThing t; CThingFilter_HasScriptSupervision f;
-    f.m_wanted = true;  g_ret = 1; bool a = Op(&f,&t);
-    f.m_wanted = true;  g_ret = 0; bool b = Op(&f,&t);
-    f.m_wanted = false; g_ret = 0; bool c = Op(&f,&t);
-    f.m_wanted = false; g_ret = 1; bool d = Op(&f,&t);
-    if (a && !b && c && !d) { std::printf("006a7530_TEST PASS\n"); return 0; }
-    std::printf("006a7530_TEST FAIL\n"); return 1;
+// Links the row object: CThingFilter_HasScriptSupervision: true when CThing::IsUnderScriptSupervision answers what the filter holds.
+#include <stdio.h>
+#include <string.h>
+class CThing { public: bool IsUnderScriptSupervision() const; };
+static bool g_answer; static int g_calls; static const void* g_this;
+bool CThing::IsUnderScriptSupervision() const { ++g_calls; g_this = this; return g_answer; }
+class CThingFilter_HasScriptSupervision { public: bool operator()(const CThing&) const; bool wanted; };
+#define CHECK(x) if (!(x)) { printf("006a7530_TEST FAIL line %d\n", __LINE__); return 1; }
+int main()
+{
+    CThingFilter_HasScriptSupervision filter;
+    const CThing* thing = (const CThing*)0x01234560;
+    filter.wanted = true;  g_answer = true;  CHECK(filter(*thing) && g_this == thing)
+    filter.wanted = true;  g_answer = false; CHECK(!filter(*thing))
+    filter.wanted = false; g_answer = false; CHECK(filter(*thing))
+    filter.wanted = false; g_answer = true;  CHECK(!filter(*(const CThing*)0x02345670) && g_calls == 4 && g_this == (void*)0x02345670)
+    printf("006a7530_TEST PASS\n");
+    return 0;
 }

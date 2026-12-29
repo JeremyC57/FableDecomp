@@ -1,0 +1,4 @@
+??RCIsProngUsable@?A0x03281bf2@@QBE_NABVCProng@CDefendingCombatantInfo@@@Z
+?Get@?$CIntelligentPointer@VCThingCreatureBase@@@@QBEPAVCThingCreatureBase@@XZ
+?GetPOccupyingAttacker@CProng@CDefendingCombatantInfo@@QBEPAVCThingCreatureBase@@XZ
+?IsDead@CThing@@QBE_NXZ

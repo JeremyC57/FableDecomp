@@ -1,34 +1,28 @@
-#include <cstdio>
-class C3DVector { public: float x, y, z; };
-class CTCMapwho;
-struct CThingMapManager {
-    bool m_overlap; CTCMapwho* m_last;
-    bool IsOverlappingCells(CTCMapwho* m, const C3DVector&) { m_last = m; return m_overlap; }
-};
-class CWorldMap { public:
-    CThingMapManager* m_pThingMapManager; float m_size;
-    bool IsPosInMap(const C3DVector& p) { return p.x >= 0 && p.x < m_size && p.y >= 0 && p.y < m_size; }
-};
-static CWorldMap* g_map;
-class CTCMapwho { public:
-    CWorldMap* GetWorldMap() { return g_map; }
-    bool IsToBePlacedInMapwho(const C3DVector& pos)
-    {
-        if (GetWorldMap()->IsPosInMap(pos)) return true;
-        CThingMapManager* manager = GetWorldMap()->m_pThingMapManager;
-        if (!manager->IsOverlappingCells(this, pos)) return false;
-        return true;
-    }
-};
+// Links the row object: CTCMapwho::IsToBePlacedInMapwho: true inside the world map, else the answer of the thing-map manager at +0x10 of the world map.
+#include <stdio.h>
+#include <string.h>
+class C3DVector;
+class CWorldMap { public: bool IsPosInMap(const C3DVector& pos) const; };
+class CTCBase { protected: const CWorldMap& PeekWorldMap() const; };
+class CTCMapwho { public: bool IsToBePlacedInMapwho(const C3DVector& pos) const; };
+namespace NThingMap { class CThingMapManager { public: bool IsToBePlacedInMapwho(const CTCMapwho& mapwho, const C3DVector& pos) const; }; }
+static unsigned long g_map[8], g_self[4]; static float g_pos[3];
+static bool g_inside, g_touches; static int g_peeks, g_asked, g_wrong;
+const CWorldMap& CTCBase::PeekWorldMap() const { ++g_peeks; if (this != (const void*)g_self) ++g_wrong; return *(const CWorldMap*)g_map; }
+bool CWorldMap::IsPosInMap(const C3DVector& pos) const { if (this != (const void*)g_map || &pos != (const void*)g_pos) ++g_wrong; return g_inside; }
+bool NThingMap::CThingMapManager::IsToBePlacedInMapwho(const CTCMapwho& mapwho, const C3DVector& pos) const
+{
+    ++g_asked; if (this != (const void*)0x01234560 || &mapwho != (const void*)g_self || &pos != (const void*)g_pos) ++g_wrong; return g_touches;
+}
+#define CHECK(x) if (!(x)) { printf("0071a6d0_TEST FAIL line %d\n", __LINE__); return 1; }
 int main()
 {
-    CThingMapManager mgr; mgr.m_overlap = false; mgr.m_last = 0;
-    CWorldMap map; map.m_pThingMapManager = &mgr; map.m_size = 100.0f; g_map = &map;
-    CTCMapwho m; C3DVector in = { 5, 5, 0 }, out = { -5, 5, 0 };
-    if (!m.IsToBePlacedInMapwho(in) || mgr.m_last != 0) { std::printf("0071a6d0_TEST FAIL\n"); return 1; }
-    if (m.IsToBePlacedInMapwho(out) || mgr.m_last != &m) { std::printf("0071a6d0_TEST FAIL\n"); return 1; }
-    mgr.m_overlap = true;
-    if (!m.IsToBePlacedInMapwho(out)) { std::printf("0071a6d0_TEST FAIL\n"); return 1; }
-    std::printf("0071a6d0_TEST PASS\n");
+    g_map[4] = 0x01234560;
+    const CTCMapwho* mapwho = (const CTCMapwho*)g_self; const C3DVector& pos = *(const C3DVector*)g_pos;
+    g_inside = true;  g_touches = false; CHECK(mapwho->IsToBePlacedInMapwho(pos) && g_peeks == 1 && g_asked == 0)
+    g_inside = false; g_touches = false; CHECK(!mapwho->IsToBePlacedInMapwho(pos) && g_peeks == 3 && g_asked == 1)
+    g_inside = false; g_touches = true;  CHECK(mapwho->IsToBePlacedInMapwho(pos) && g_peeks == 5 && g_asked == 2)
+    CHECK(g_wrong == 0)
+    printf("0071a6d0_TEST PASS\n");
     return 0;
 }

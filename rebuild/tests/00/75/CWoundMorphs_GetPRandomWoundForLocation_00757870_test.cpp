@@ -1,100 +1,41 @@
-// Behaviour test for 0x00757870 CWoundMorphs::GetPRandomWoundForLocation(EBodyLocation, unsigned long&, long&) const
-#include <cstdio>
-
-typedef unsigned int u32;
-enum EBodyLocation { LOC0 = 0, LOC1 = 1, LOC2 = 2, LOC3 = 3, LOC5 = 5 };
-
-static int g_sortCalls = 0;
-
-u32 GFROR13(u32 value) { return (value >> 13) | (value << 19); }
-
-inline u32 GFRandom(u32 range, u32* seed)
+// Links the row object: CWoundMorphs::GetPRandomWoundForLocation sorts a changed map first and then picks one of the entries of the location by the next number of the seed.
+#include <stdio.h>
+#include <string.h>
+enum EBodyLocation { BODY_LOCATION_NONE = 0 };
+namespace std { template<class A, class B> struct pair { A first; B second; }; template<class I, class C> void __fastcall sort(I first, I last, C comp); }
+template<class K, class V> class CKeyPairCompareLess { public: bool operator()(const std::pair<K, V>& a, const std::pair<K, V>& b) const { return a.first < b.first; } };
+template<class K, class V, class C> class CVectorMap { public: typedef std::pair<K, V> P; P *First, *Last, *End; C Compare; bool Dirty; const P* LowerBound(const K& key) const; const P* UpperBound(const K& key) const; };
+class CWoundMorphs { public: class CEntry { public: long words[10]; };
+    const CEntry* GetPRandomWoundForLocation(EBodyLocation location, unsigned long& seed, long& index) const; const CEntry* GetPWoundWithIndex(long index) const; };
+typedef CKeyPairCompareLess<EBodyLocation, CWoundMorphs::CEntry> Less; typedef CVectorMap<EBodyLocation, CWoundMorphs::CEntry, Less> Map; typedef std::pair<EBodyLocation, CWoundMorphs::CEntry> Pair;
+static int g_sorts, g_bad; static Pair *g_first, *g_last;
+template<class I, class C> void __fastcall std::sort(I first, I last, C comp)
 {
-    *seed = *seed * 0x24a1 + 0x24df;
-    *seed = GFROR13(*seed);
-    return range ? *seed % range : 0;
+    ++g_sorts; if (first != g_first || last != g_last) ++g_bad;
+    for (I i = first; i != last; ++i) for (I k = i; k != first && comp(*k, k[-1]); --k) { Pair t = *k; *k = k[-1]; k[-1] = t; }
 }
+template void __fastcall std::sort<Pair*, Less>(Pair*, Pair*, Less);
+static void Fill(Map& map, Pair* list) { static const int keys[7] = { 6, 2, 4, 2, 9, 2, 4 }; for (int i = 0; i < 7; ++i) { list[i].first = (EBodyLocation)keys[i]; for (int k = 0; k < 10; ++k) list[i].second.words[k] = 100 * i + k; }
+    map.First = g_first = list; map.Last = g_last = list + 7; map.End = list + 7; map.Dirty = true; }
 
-struct CEntry { EBodyLocation Location; int Payload[9]; };
-struct TWoundPair { EBodyLocation first; CEntry second; };
-struct TCompare { bool operator()(const TWoundPair& a, const TWoundPair& b) const { return a.first < b.first; } };
-
-void sort(TWoundPair* first, TWoundPair* last, TCompare comp)
-{
-    ++g_sortCalls;
-    for (TWoundPair* i = first; i != last; ++i)
-        for (TWoundPair* j = i; j != first && comp(*j, *(j - 1)); --j) {
-            TWoundPair t = *j; *j = *(j - 1); *(j - 1) = t;
-        }
-}
-
-struct TMap {
-    TWoundPair* First;
-    TWoundPair* Last;
-    TWoundPair* EndOfStorage;
-    TCompare    Compare;
-    bool        Dirty;
-    TWoundPair* LowerBound(const EBodyLocation& key) const
-    {
-        TWoundPair* p = First;
-        while (p != Last && p->first < key) ++p;
-        return p;
-    }
-    TWoundPair* UpperBound(const EBodyLocation& key) const
-    {
-        TWoundPair* p = First;
-        while (p != Last && !(key < p->first)) ++p;
-        return p;
-    }
-};
-
-class CWoundMorphs { public:
-    mutable TMap Morphs;
-    const CEntry* GetPRandomWoundForLocation(EBodyLocation location, u32& seed, long& index) const;
-};
-
-const CEntry* CWoundMorphs::GetPRandomWoundForLocation(EBodyLocation location, u32& seed, long& index) const
-{
-    const CEntry* result = 0;
-    if (Morphs.Dirty) {
-        sort(Morphs.First, Morphs.Last, Morphs.Compare);
-        Morphs.Dirty = false;
-    }
-    long count = Morphs.UpperBound(location) - Morphs.LowerBound(location);
-    if (count != 0) {
-        u32 r = GFRandom(count, &seed);
-        const TWoundPair* entry = Morphs.LowerBound(location) + r;
-        result = &entry->second;
-        index = entry - Morphs.First;
-    }
-    return result;
-}
-
+template<class K, class V, class C> const std::pair<K, V>* CVectorMap<K, V, C>::LowerBound(const K& key) const { if (Dirty) ++g_bad; P* p = First; while (p != Last && p->first < key) ++p; return p; }
+template<class K, class V, class C> const std::pair<K, V>* CVectorMap<K, V, C>::UpperBound(const K& key) const { if (Dirty) ++g_bad; P* p = First; while (p != Last && !(key < p->first)) ++p; return p; }
+template class CVectorMap<EBodyLocation, CWoundMorphs::CEntry, Less>;
+static unsigned long g_in, g_out; static int g_rolls;
+long __fastcall GFROR13(unsigned long value) { g_in = value; ++g_rolls; return (long)g_out; }
+#define CHECK(x) if (!(x)) { printf("00757870_TEST FAIL line %d\n", __LINE__); return 1; }
 int main()
 {
-    TWoundPair data[6];
-    EBodyLocation keys[6] = { LOC2, LOC1, LOC2, LOC5, LOC2, LOC0 };
-    for (int i = 0; i < 6; ++i) { data[i].first = keys[i]; data[i].second.Location = keys[i]; data[i].second.Payload[0] = 100 + i; }
-    CWoundMorphs m;
-    m.Morphs.First = data; m.Morphs.Last = data + 6; m.Morphs.EndOfStorage = data + 6; m.Morphs.Dirty = true;
-    int ok = 1;
-    u32 seed = 12345;
-    long index = -1;
-    // three LOC2 entries -> after the sort they are data[2..4]
-    const CEntry* e = m.GetPRandomWoundForLocation(LOC2, seed, index);
-    u32 s = 12345; s = s * 0x24a1 + 0x24df; s = GFROR13(s);
-    long want = 2 + (long)(s % 3);
-    if (g_sortCalls != 1 || m.Morphs.Dirty) ok = 0;
-    if (seed != s || index != want || e != &data[want].second || e->Location != LOC2) ok = 0;
-    // second call: no re-sort, seed advances again
-    e = m.GetPRandomWoundForLocation(LOC5, seed, index);
-    s = s * 0x24a1 + 0x24df; s = GFROR13(s);
-    if (g_sortCalls != 1 || seed != s || index != 5 || e != &data[5].second) ok = 0;
-    // absent location: null result, seed and index untouched
-    index = 77;
-    e = m.GetPRandomWoundForLocation(LOC3, seed, index);
-    if (e != 0 || index != 77 || seed != s) ok = 0;
-    if (!ok) { std::printf("00757870_TEST FAIL\n"); return 1; }
-    std::printf("00757870_TEST PASS\n");
+    static Pair list[9]; static Map map; Fill(map, list); const CWoundMorphs* self = (const CWoundMorphs*)&map; unsigned long seed = 5; long index = 77; int i;
+    CHECK(self->GetPRandomWoundForLocation((EBodyLocation)3, seed, index) == 0 && seed == 5 && index == 77 && g_rolls == 0 && g_sorts == 1 && !map.Dirty)
+    for (i = 0; i < 6; ++i) {
+        seed = 5 + i; g_out = 0xFFFFFFF0u + i;                                 // a big number: the division is one without sign
+        CHECK(self->GetPRandomWoundForLocation((EBodyLocation)2, seed, index) == &list[(0xFFFFFFF0u + i) % 3].second && index == (long)((0xFFFFFFF0u + i) % 3))
+        CHECK(seed == g_out && g_in == (5 + i) * 0x24a1 + 0x24df && g_rolls == i + 1)
+    }
+    g_out = 7; CHECK(self->GetPRandomWoundForLocation((EBodyLocation)4, seed, index) == &list[4].second && index == 4)
+    CHECK(self->GetPRandomWoundForLocation((EBodyLocation)9, seed, index) == &list[6].second && index == 6)
+    CHECK(self->GetPRandomWoundForLocation((EBodyLocation)10, seed, index) == 0 && index == 6 && g_sorts == 1 && g_bad == 0)
+    printf("00757870_TEST PASS\n");
     return 0;
 }

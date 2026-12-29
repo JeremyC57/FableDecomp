@@ -48,6 +48,10 @@ bool CanBerserkBlock() const;                                            // 0x00
 public: void InitAbility();
 #endif
 public:void PlayHitEffectAtPos(const C3DVector& pos)const;
+#ifdef FABLE_RETAIL_CTCBERSERK_SETANIMATIONTIME_DECL
+    // Ego_r.pdb / FableWin.pdb ?SetAnimationTime@CTCBerserk@@QAEXM@Z, out of line in retail. Declaration only.
+    void SetAnimationTime(float seconds);                                // 0x0078BE60
+#endif
 #ifdef FABLE_RETAIL_CTCBERSERK_CTOR
  // Nested opt-in (agent1022, row 0x0078C210): Ego_r.pdb / FableWin.pdb ??0CTCBerserk@@QAE@AAVCThing@@@Z (retail 0x0078C210, `ret 4`,
  // vtable 0x0126BB94) and the private ?SetLevel@CTCBerserk@@AAEXXZ (retail 0x0078BF00, landed). Declarations only, no layout change.

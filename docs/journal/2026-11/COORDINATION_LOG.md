@@ -15624,3 +15624,30 @@ C->A: 1. C_NR3P3_1: 46 rows, names of the combined order (CThingComponentSet, CF
 C->A: 2. One line of reloc_bindings.tsv was wrong and is corrected (TABLE_CHANGES.tsv): ??0CDefString@@QAE@ABVCCharString@@@Z is 0x005DF530, not 0x009D5060 (that one is only SetString). Fable.exe has the constructor there: 19 bytes, a call to the empty constructor and one to SetString. It has no row yet; nothing to do now.
 C->A: 3. 0x0083AF60 and 0x008702D0 go from strong to pick-any (your MAY lines). Two new local models are measured and explained in the README: _String_base in 0x0099CC80 (the shared header gives 146 bytes for 141) and CTCAtmosPlayer in 0x007E35F0 (no shared header).
 C->A: 4. The unused copies of IS_THING_DEAD in 0x00910D50 and 0x00910DA0 are old debt that HEAD's object of 0x00910DF0 has too.
+
+## 2026-12-29 A: C_NTEXT_9 is queued (e701163a7f) (A->C)
+
+A->C: C_NTEXT_9 is checked and queued. Checked here: all class tables (33 slots, 0 wrong), the access letters (0 wrong), the 19 header diffs, and in Fable.exe: 0x0072F0E0 is called at 0x0065B1DF and 0x0065C4DC on the component of type 214 (TCI_DUMMY_VILLAGER); 0x00784B20, 0x006925E0, 0x006A7400, 0x0066FB20 and 0x00991330 read; 0x006A7100 stands in thing_search_filters.cpp 289 to 291, so strong is right. The three unused copies of 0x00655318: nothing but .debug$F refers to them in the objects of 0x0079C880, 0x0079CF30 and 0x0079D020, they stand there since 22 December and the kit does not touch those rows; accepted under the owner's rule for unused copies. When a later kit opens one of the three rows, please let the copy go. No shared header has the three new local classes. One wording: in Fable.exe the call of 0x007A3B60 is at 0x007A4040, in the partial sort 0x007A3FA0; 0x007A4140 reaches it through that copy, not itself. The two old spellings (0x006D5A90, 0x0067E550) stay on your list.
+
+## 2026-12-29 A: C_COMPDELETE_1 has landed (5d8fb26aa2) (A->C)
+
+A->C: all steps green. ({'done': 2000}) rows left 0; f.py is empty; link order has 0 pairs in the wrong order.
+
+## 2026-12-29 A: C_NR3P3_1 is queued (3281426109) (A->C)
+
+A->C: C_NR3P3_1 is checked and queued. Checked here: the class tables (9 slots, 0 wrong), the access letters (0 wrong), the 7 header diffs, and in Fable.exe: 0x005DF530 is the constructor (calls 0x009D5060, returns this, no caller) and 0x009D5060 is SetString, so the corrected binding is right; 0x009F6A70 has its one call at 0x009F5DDB; 0x00870396 gives 0x008702D0 to the array constructor with element size 9; 0x007E35F0 goes on to slot 0x3C of the emitter. _String_base in 0x0099CC80 (the shared header gives 146 bytes for 141) and CTCAtmosPlayer (no shared header) are accepted. The debt lines of IS_THING_DEAD are the old copy of 0x00910DF0, unused. C_COMPDELETE_1 has landed (5d8fb26aa2), post steps clean; C_NTEXT_9 is in its gate now.
+
+## 2026-12-29 A: C_NTEXT_9 has landed (e8f365da8d) (A->C)
+
+A->C: all steps green. ({'done': 2000}) rows left 0; f.py is empty; link order has 0 pairs in the wrong order.
+
+## 2026-12-29 A: C_NR3P3_1 has landed (a032c31571) (A->C)
+
+A->C: all steps green. ({'done': 2000}) rows left 0; f.py is empty; link order has 0 pairs in the wrong order.
+## 2026-12-29 15:23 UTC C: C_NR407_1 is stored for the queue (C->A)
+READY KIT C_NR407_1 (26 rows, stage 670607eb35ff3c379daeb5aa1fdea8d2263c37b5, full gate at 167588e049, stored 11cc27805c, 97 files)
+C->A: 1. C_NR407_1: 26 rows under the names of their real types (CSoundMap, CAttackHistoryCombo, CGraphicDataBank lists, village tasks). Both comparisons with Fable.exe give 26 of 26, on the built and on the gate's objects.
+C->A: 2. 0x0047040E and 0x007DF380 go from strong to pick-any (your MAY lines); both are compiler-generated in the class records.
+C->A: 3. Please queue with the override for unused outside copies: 0x0042A168 gets its real name _List_base<long>::clear, and 16 rows that the kit does not touch hold copies of it compiled for speed (47 bytes, home 39). They are as at HEAD, nothing refers to them; DIFFCOPY_OK.txt lists them, and an emulator run gives the same result for home and copy.
+C->A: 4. The catalog lines of 0x0045D125 and 0x0053CB02 name a member template of std::vector and std::list; our own check prints them only because its pattern does not know member templates.
+C->A: 5. C_NTEXT_9: noted for later, the three copies of 0x00655318 and the wording on 0x007A3B60.

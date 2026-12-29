@@ -1,555 +1,159 @@
-// Standalone cases for the selected quest source, with dependency doubles.
+// Behaviour test for 0x004B1D30 CQuestManager::SetQuestAsCompleted, linked with the row's object.
+// The three functions stand in one file (0x004B1D30's, as in quest_manager.cpp), so the test links that object. Every function it calls is a stub that writes
+// a short entry into a log: who is called, with what. Things and components are bytes at the offsets that Fable.exe reads.
 #include <stdio.h>
-#include <string>
-#include <vector>
-#define FABLE_RETAIL_C3DVECTOR
-#define FABLE_RETAIL_IS_THING_ALIVE
-#include "engine/C3DVector.h"
-#include "engine/EMessageEventType.h"
-#include "engine/ETCInterfaceType.h"
-#include "engine/ThingAlive.h"
-#include "fable_assert.h"
+#include <string.h>
+#include <stdlib.h>
+static char g_log[4096]; static int g_fail = 0;
+static void Log(const char* f, long a, long b, long c, long d) { char t[160]; sprintf(t, f, a, b, c, d); if (strlen(g_log) + strlen(t) < sizeof(g_log)) strcat(g_log, t); }
+static void Check(int line, const char* want) { if (strcmp(g_log, want)) { printf("FAIL line %d\n got  %s\n want %s\n", line, g_log, want); g_fail = 1; } g_log[0] = 0; }
+#define CHECK(c) do { if (!(c)) { printf("FAIL line %d: %s\n", __LINE__, #c); g_fail = 1; } } while (0)
 
-typedef std::string CCharString;
-typedef std::wstring CWideString;
-
-class CThing;
-class CTCQuestCompletionUI;
-class CTCHeroStats;
-class CTCQuestCard;
-class CTCInventoryItem;
-
-namespace NInventory {
-class CTCInventoryBase {
-public:
-    explicit CTCInventoryBase(bool hasSpace = true) : PersistentCalls(0), SpaceCalls(0),
-        LastDef(-1), HasSpace(hasSpace) {}
-    bool IsSpaceInInventoryForItem(long def)
-    {
-        ++SpaceCalls;
-        LastDef = def;
-        return HasSpace;
-    }
-    void SetQuestPersistFlagForAllItems(bool value)
-    {
-        if (value)
-            ++PersistentCalls;
-    }
-    unsigned PersistentCalls, SpaceCalls;
-    long LastDef;
-    bool HasSpace;
+struct Pair { long Key; void* Tc; };
+struct Thing {                                     // the head of a CThing: the component bits at +0x20, the sorted component map at +0x44
+    unsigned char Data[0x100]; Pair Map[12]; int Count;
+    void Clear() { memset(Data, 0, sizeof(Data)); Count = 0; Bind(); }
+    void Bind() { Pair** v = (Pair**)(Data + 0x44); v[0] = Map; v[1] = v[2] = Map + Count; }
+    void Give(long key, void* tc) { Data[0x20 + key / 8] |= 1 << (key % 8); int i = Count++; while (i > 0 && Map[i - 1].Key > key) { Map[i] = Map[i - 1]; --i; } Map[i].Key = key; Map[i].Tc = tc; Bind(); }
 };
-}
-
-class CTCInventory : public NInventory::CTCInventoryBase {};
-class CTCInventoryWeapons : public NInventory::CTCInventoryBase {};
-class CTCInventoryClothing : public NInventory::CTCInventoryBase {};
-
-class CThing {
-public:
-    CThing() : Dead(false), Definition(0), Pos(1, 2, 3), DefName("card-type"),
-        QuestCard(0), InventoryItem(0), HasInventoryItem(false) {}
-    bool IsDead() const { return Dead; }
-    unsigned long GetDefGlobalIndex() const { return Definition; }
-    const C3DVector& GetPos() const { return Pos; }
-    const CCharString& GetDefName() const { return DefName; }
-    bool GetTC(CTCQuestCard** result)
-    {
-        if (QuestCard)
-            *result = QuestCard;
-        return QuestCard != 0;
-    }
-    bool GetTC(CTCInventoryItem** result)
-    {
-        if (HasInventoryItem)
-            *result = InventoryItem;
-        return HasInventoryItem;
-    }
-    bool Dead;
-    unsigned long Definition;
-    C3DVector Pos;
-    CCharString DefName;
-    CTCQuestCard* QuestCard;
-    CTCInventoryItem* InventoryItem;
-    bool HasInventoryItem;
-};
-
-class CThingPlayerCreature : public CThing {
-public:
-    CThingPlayerCreature() : Ui(0), Stats(0), Inventory(0), Weapons(0), Clothing(0),
-        DynamicInventory(0), LastInventoryType(TCI_INVENTORY) {}
-    bool GetTC(CTCQuestCompletionUI** result) { return Report(Ui, result); }
-    bool GetTC(CTCHeroStats** result) { return Report(Stats, result); }
-    bool GetTC(CTCInventory** result) { return Report(Inventory, result); }
-    bool GetTC(CTCInventoryWeapons** result) { return Report(Weapons, result); }
-    bool GetTC(CTCInventoryClothing** result) { return Report(Clothing, result); }
-    bool GetTC(ETCInterfaceType type, NInventory::CTCInventoryBase** result)
-    {
-        LastInventoryType = type;
-        return Report(DynamicInventory, result);
-    }
-    CTCQuestCompletionUI* Ui;
-    CTCHeroStats* Stats;
-    CTCInventory* Inventory;
-    CTCInventoryWeapons* Weapons;
-    CTCInventoryClothing* Clothing;
-    NInventory::CTCInventoryBase* DynamicInventory;
-    ETCInterfaceType LastInventoryType;
-private:
-    template<class T> static bool Report(T* value, T** result)
-    {
-        if (value)
-            *result = value;
-        return value != 0;
-    }
-};
-
-class CThingObject : public CThing {
-public:
-    struct Spawn {
-        long Definition;
-        CThingObject* Result;
-        Spawn(long def, CThingObject* result) : Definition(def), Result(result) {}
-    };
-    static CThingObject* Create(long def, const C3DVector& pos, long player,
-                                const void* orientation, unsigned long flags, const CCharString& script)
-    {
-        if (Calls >= Plan.size() || def != Plan[Calls].Definition || pos.X != 1 ||
-            pos.Y != 2 || pos.Z != 3 || player != 4 || orientation != 0 || flags != 0 ||
-            !script.empty()) {
-            Correct = false;
-            return 0;
-        }
-        return Plan[Calls++].Result;
-    }
-    static std::vector<Spawn> Plan;
-    static unsigned Calls;
-    static bool Correct;
-};
-
-std::vector<CThingObject::Spawn> CThingObject::Plan;
-unsigned CThingObject::Calls;
-bool CThingObject::Correct;
-
-class CTCQuestCompletionUI {
-public:
-    enum CompletionType { QUEST_SUCCESS = 1 };
-    CTCQuestCompletionUI() : Calls(0), Correct(false) {}
-    void Activate(CompletionType type, const CCharString& script, bool a,
-                  const CWideString& summary, bool b)
-    {
-        ++Calls;
-        Correct = type == QUEST_SUCCESS && script == "quest" && !a && summary.empty() && b;
-    }
-    unsigned Calls;
-    bool Correct;
-};
-
-class CTCHeroStats {
-public:
-    CTCHeroStats() : Quests(0), Core(0), Feat(0), Optional(0), Gold(0), RewardGold(0), Renown(0),
-        CorrectGoldDisplay(false) {}
-    long GetNumCompletedAQuest() const { return Quests; }
-    long GetNumCompletedACoreQuest() const { return Core; }
-    long GetNumCompletedAFeatQuest() const { return Feat; }
-    long GetNumCompletedAnOptionalQuest() const { return Optional; }
-    void SetNumCompletedAQuest(long n) { Quests = n; }
-    void SetNumCompletedACoreQuest(long n) { Core = n; }
-    void SetNumCompletedAFeatQuest(long n) { Feat = n; }
-    void SetNumCompletedAnOptionalQuest(long n) { Optional = n; }
-    void AddMoney(long n, bool display) { Gold += n; CorrectGoldDisplay = display; }
-    void AddRewardMoney(long n) { RewardGold += n; }
-    void AddRenown(long n) { Renown += n; }
-    long Quests, Core, Feat, Optional, Gold, RewardGold, Renown;
-    bool CorrectGoldDisplay;
-};
-
-class CQuestCardDef {
-public:
-    std::vector<long> RewardObjects;
-};
-
-template<class T> class CDefPointer {
-public:
-    explicit CDefPointer(T* item) : Item(item) {}
-    bool IsNull() const { return Item == 0; }
-    T* operator->() const { return Item; }
-private:
-    T* Item;
-};
-
-class CTCQuestCard {
-public:
-    CTCQuestCard() : Finished(false), Core(false), Feat(false), Def(0), CoreCalls(0) {}
-    void SetAsFinished(bool finished) { Finished = finished; }
-    bool IsCore() const { ++CoreCalls; return Core; }
-    bool IsFeat() const { return Feat; }
-    CDefPointer<const CQuestCardDef> GetPDef() const { return CDefPointer<const CQuestCardDef>(Def); }
-    long GetGoldReward() const { return 19; }
-    long GetRenownReward() const { return 5; }
-    bool Finished, Core, Feat;
-    CQuestCardDef* Def;
-    mutable unsigned CoreCalls;
-};
-
-class CTCInventoryItem {
-public:
-    CTCInventoryItem() : Calls(0), Correct(false), ReceivedInventory(0) {}
-    ETCInterfaceType GetInventoryType() const { return TCI_INVENTORY_WEAPONS; }
-    bool AddToInventory(NInventory::CTCInventoryBase& inventory, bool a, bool b, long c, bool d, bool e)
-    {
-        ++Calls;
-        Correct = !a && b && c == 0 && d && !e;
-        ReceivedInventory = &inventory;
-        return true;
-    }
-    unsigned Calls;
-    bool Correct;
-    NInventory::CTCInventoryBase* ReceivedInventory;
-};
-
-class CMessageEventManager {
-public:
-    CMessageEventManager() : Correct(true), ExpectedIndex(7) {}
-    void AddMessage(EMessageEventType type, unsigned long lifetime, const C3DVector& pos,
-                    CThing* first, CThing* second, float a, float b, long index)
-    {
-        Types.push_back(type);
-        Correct = Correct && lifetime == 50 && pos.X == 0 && pos.Y == 0 && pos.Z == 0 &&
-                  !first && !second && a == 0 && b == 0 && index == ExpectedIndex;
-    }
-    std::vector<EMessageEventType> Types;
-    bool Correct;
-    long ExpectedIndex;
-};
-
-class CWorld {
-public:
-    CWorld() : Saves(0), ForceSave(false), CheckpointExists(true) {}
-    CMessageEventManager& GetMessageEventManager() { return Messages; }
-    bool AutoSave(bool force) { ++Saves; ForceSave = force; return true; }
-    static void DeleteCheckPointSave() { ++Deletes; }
-    void SetAutoSaveCheckPointExists(bool exists) { CheckpointExists = exists; }
-    CMessageEventManager Messages;
-    unsigned Saves;
-    bool ForceSave, CheckpointExists;
-    static unsigned Deletes;
-};
-
-unsigned CWorld::Deletes;
-
-class CPlayer {
-public:
-    CPlayer() : Hero(0) {}
-    CThingPlayerCreature* GetPControlledCreature() const { return Hero; }
-    CThingPlayerCreature* Hero;
-};
-
-class CPlayerManager {
-public:
-    CPlayer& GetMainPlayer() { return Player; }
-    CPlayer Player;
-};
-
-class CMainGameComponent {
-public:
-    static CMainGameComponent* Get() { return Instance; }
-    CPlayerManager& GetPlayerManager() { return Players; }
-    CPlayerManager Players;
-    static CMainGameComponent* Instance;
-};
-
-CMainGameComponent* CMainGameComponent::Instance;
-
-template<class T> class CIntelligentPointer {
-public:
-    CIntelligentPointer(T* item) : Item(item) {}
-    T* Get() const { return Item; }
-private:
-    T* Item;
-};
-
-class CQuestManager {
-public:
-    class CActiveQuest {
-    public:
-        CActiveQuest() : Persistent(true) {}
-        void SetPersistent(bool persistent) { Persistent = persistent; }
-        bool Persistent;
-    };
-
-    explicit CQuestManager(CWorld& world) : World(world), Registration(7), Card(0), Quest(0),
-        FinishScreenCalls(0), CorrectScript(true) {}
-
-    bool SetQuestAsCompleted(const CCharString&, bool, bool, bool);
-    long GetIndexFromRegisteredQuest(const CCharString& script) { CheckScript(script); return Registration; }
-    void OnQuestFinishScreenDisplayed(const CCharString& script) { CheckScript(script); ++FinishScreenCalls; }
-    CThing* GetActiveQuestCardFromScriptName(const CCharString& script) { CheckScript(script); return Card; }
-    void RemoveAvailableQuestCardType(const CCharString& def) { RemovedType = def; }
-    void RemoveActiveQuestCard(const CCharString& script) { CheckScript(script); Card = 0; }
-    CActiveQuest* GetActiveQuestFromScriptName(const CCharString& script) { CheckScript(script); return Quest; }
-    void CheckScript(const CCharString& script) { CorrectScript = CorrectScript && script == "quest"; }
-
-    CWorld& World;
-    long Registration;
-    CThing* Card;
-    CActiveQuest* Quest;
-    unsigned FinishScreenCalls;
-    bool CorrectScript;
-    CCharString RemovedType;
-    std::vector<CIntelligentPointer<CThing> > CompletedQuestCards;
-};
-
-bool CQuestManager::SetQuestAsCompleted(const CCharString& script_name, bool display_screen,
-                                       bool auto_save, bool force_regular_auto_save)
+static unsigned char g_qm[0x100], g_world[0x200], g_messages[4], g_players[4], g_player[4], g_ui[4], g_stats[0x100], g_card[0x40], g_quest[0x40], g_bag[3][4], g_item[2][4], g_pos[12], g_table[4];
+static Thing g_hero, g_cardThing, g_object[2];
+static void* g_main[8];
+static Thing* g_heroNow; static Thing* g_cardNow; static void* g_questNow; static long g_index, g_core, g_space, g_bagType;
+struct Def { void** Vtable; long RefCount; unsigned char Pad[0x4c - 8]; long* First; long* Last; long* End; };   // CQuestCardDef: the reward objects at +0x4c
+static Def g_def; static long g_defs[2]; static int g_released;
+static long Id(const void* p)
 {
-    long index = GetIndexFromRegisteredQuest(script_name);
-    if (index > -1) {
-        CTCQuestCard* ptc_quest_card = 0;
-        World.GetMessageEventManager().AddMessage(MESSAGE_EVENT_QUEST_COMPLETED_BEFORE_SCREEN_SHOWN,
-                                                  50, C3DVector(0, 0, 0), 0, 0, 0, 0, index);
-        if (!display_screen)
-            World.GetMessageEventManager().AddMessage(MESSAGE_EVENT_QUEST_COMPLETED,
-                                                      50, C3DVector(0, 0, 0), 0, 0, 0, 0, index);
-        CThingPlayerCreature* phero =
-            CMainGameComponent::Get()->GetPlayerManager().GetMainPlayer().GetPControlledCreature();
-        if (IS_THING_ALIVE(phero)) {
-            if (display_screen) {
-                CTCQuestCompletionUI* ptc_ui;
-                if (!phero->GetTC(&ptc_ui))
-                    FABLE_RETAIL_ASSERT_ARM(false);
-                ptc_ui->Activate(CTCQuestCompletionUI::QUEST_SUCCESS, script_name, false, L"", true);
-            } else {
-                OnQuestFinishScreenDisplayed(script_name);
-            }
-
-            CThing* pquest_card = GetActiveQuestCardFromScriptName(script_name);
-            if (pquest_card) {
-                if (!pquest_card->GetTC(&ptc_quest_card))
-                    FABLE_RETAIL_ASSERT_ARM(false);
-                if (ptc_quest_card) {
-                    ptc_quest_card->SetAsFinished(true);
-                    CompletedQuestCards.push_back(pquest_card);
-                    CTCHeroStats* ptc_hero_stats = 0;
-                    if (!phero->GetTC(&ptc_hero_stats))
-                        FABLE_RETAIL_ASSERT_ARM(false);
-                    ptc_hero_stats->SetNumCompletedAQuest(ptc_hero_stats->GetNumCompletedAQuest() + 1);
-                    if (ptc_quest_card->IsCore())
-                        ptc_hero_stats->SetNumCompletedACoreQuest(ptc_hero_stats->GetNumCompletedACoreQuest() + 1);
-                    else if (ptc_quest_card->IsFeat())
-                        ptc_hero_stats->SetNumCompletedAFeatQuest(ptc_hero_stats->GetNumCompletedAFeatQuest() + 1);
-                    else
-                        ptc_hero_stats->SetNumCompletedAnOptionalQuest(ptc_hero_stats->GetNumCompletedAnOptionalQuest() + 1);
-
-                    if (!ptc_quest_card->GetPDef().IsNull()) {
-                        ptc_hero_stats->AddMoney(ptc_quest_card->GetGoldReward(), true);
-                        ptc_hero_stats->AddRewardMoney(ptc_quest_card->GetGoldReward());
-                        ptc_hero_stats->AddRenown(ptc_quest_card->GetRenownReward());
-                        for (unsigned long count = 0; count < ptc_quest_card->GetPDef()->RewardObjects.size(); count++) {
-                            CThing* pobject = CThingObject::Create(ptc_quest_card->GetPDef()->RewardObjects[count],
-                                                                  phero->GetPos(), 4, 0, 0, "");
-                            if (pobject) {
-                                CTCInventoryItem* ptc_item = 0;
-                                if (!pobject->GetTC(&ptc_item))
-                                    FABLE_RETAIL_ASSERT_ARM(false);
-                                if (ptc_item) {
-                                    NInventory::CTCInventoryBase* ptc_inventory;
-                                    if (!phero->GetTC(ptc_item->GetInventoryType(), &ptc_inventory))
-                                        FABLE_RETAIL_ASSERT_ARM(false);
-                                    if (ptc_inventory->IsSpaceInInventoryForItem(pobject->GetDefGlobalIndex()))
-                                        ptc_item->AddToInventory(*ptc_inventory, false, true, 0, true, false);
-                                }
-                            }
-                        }
-                    }
-                }
-
-                RemoveAvailableQuestCardType(pquest_card->GetDefName());
-                RemoveActiveQuestCard(script_name);
-            }
-
-            CTCInventory* ptc_inventory;
-            if (phero->GetTC(&ptc_inventory))
-                ptc_inventory->SetQuestPersistFlagForAllItems(true);
-            CTCInventoryWeapons* ptc_inventory_weapons;
-            if (phero->GetTC(&ptc_inventory_weapons))
-                ptc_inventory_weapons->SetQuestPersistFlagForAllItems(true);
-            CTCInventoryClothing* ptc_inventory_clothing;
-            if (phero->GetTC(&ptc_inventory_clothing))
-                ptc_inventory_clothing->SetQuestPersistFlagForAllItems(true);
-        }
-
-        CActiveQuest* pquest = GetActiveQuestFromScriptName(script_name);
-        if (pquest)
-            pquest->SetPersistent(false);
-        if (auto_save && ptc_quest_card && ptc_quest_card->IsCore())
-            World.AutoSave(force_regular_auto_save);
-        CWorld::DeleteCheckPointSave();
-        World.SetAutoSaveCheckPointExists(false);
-        return true;
-    }
-    return false;
+    static const void* const known[] = { g_qm, g_world, g_messages, g_players, g_player, &g_hero, g_ui, g_stats, g_card, &g_cardThing, g_bag[0], g_bag[1], g_bag[2], g_item[0], g_item[1], &g_object[0], &g_object[1], g_pos, g_table, g_quest, g_qm + 0x58, g_qm + 0x60 };
+    for (int i = 0; i < sizeof(known) / sizeof(known[0]); ++i) if (known[i] == p) return "qwmpPhusctABCijxyvTaLK"[i];
+    return (long)p == 0x1111 ? 'N' : (long)p == 0x2222 ? 'R' : p == 0 ? '0' : '?';
 }
-
-struct Scenario {
-    Scenario() : Manager(World)
-    {
-        CMainGameComponent::Instance = &Game;
-        CWorld::Deletes = 0;
-        CThingObject::Plan.clear();
-        CThingObject::Calls = 0;
-        CThingObject::Correct = true;
-        Game.Players.Player.Hero = &Hero;
-        Hero.Ui = &Screen;
-        Hero.Stats = &Stats;
-        Hero.Inventory = &Inventory;
-        Hero.Weapons = &Weapons;
-        Hero.Clothing = &Clothing;
-        Hero.DynamicInventory = &Weapons;
-        Manager.Card = &QuestThing;
-        QuestThing.QuestCard = &QuestCard;
-        Manager.Quest = &ActiveQuest;
-    }
-
-    bool Complete(bool show = false, bool save = false, bool force = false)
-    {
-        return Manager.SetQuestAsCompleted("quest", show, save, force);
-    }
-
-    bool CheckMessages(bool show) const
-    {
-        const CMessageEventManager& messages = World.Messages;
-        return messages.Correct && messages.Types.size() == (show ? 1U : 2U) &&
-               messages.Types[0] == MESSAGE_EVENT_QUEST_COMPLETED_BEFORE_SCREEN_SHOWN &&
-               (show || messages.Types[1] == MESSAGE_EVENT_QUEST_COMPLETED) && Manager.CorrectScript;
-    }
-
-    bool CheckFinish() const
-    {
-        return !World.CheckpointExists && CWorld::Deletes == 1 && !ActiveQuest.Persistent;
-    }
-
-    CMainGameComponent Game;
-    CWorld World;
-    CQuestManager Manager;
-    CThingPlayerCreature Hero;
-    CTCQuestCompletionUI Screen;
-    CTCHeroStats Stats;
-    CTCInventory Inventory;
-    CTCInventoryWeapons Weapons;
-    CTCInventoryClothing Clothing;
-    CThing QuestThing;
-    CTCQuestCard QuestCard;
-    CQuestCardDef Definition;
-    CQuestManager::CActiveQuest ActiveQuest;
+extern "C" {
+void* fix_main = g_main; long fix_table;
+long __fastcall fix_index(void* self, int, void* name) { Log("I%c%c ", Id(self), Id(name), 0, 0); return g_index; }
+void* __fastcall fix_message(void* self, int, long type, long radius, const float* at, void* a, void* b, long c, long d, long index)
+{ Log("M%c%ld,%ld", Id(self), type, radius, 0); Log(",%ld,%ld ", index, a == 0 && b == 0 && c == 0 && d == 0 && at[0] == 0 && at[1] == 0 && at[2] == 0, 0, 0); return 0; }
+void* __fastcall fix_mainplayer(void* self) { CHECK(self == g_players); return g_player; }
+void* __fastcall fix_creature(void* self) { CHECK(self == g_player); return g_heroNow; }
+void __fastcall fix_activate(void* self, int, long type, void* name, long flag, void** reason, long offer) { Log("U%c%ld%c%ld", Id(self), type, Id(name), flag & 0xff); Log(",%c%ld ", Id(reason) == '?' ? Id(*reason) : Id(reason), offer & 0xff, 0, 0); }
+long __fastcall fix_finish(void* self, int, void* name) { Log("F%c%c ", Id(self), Id(name), 0, 0); return 1; }
+void* __fastcall fix_questcard(void* self, int, void* name) { Log("G%c%c ", Id(self), Id(name), 0, 0); return g_cardNow; }
+void* __fastcall fix_defname(void* self, int, long* result) { Log("D%c ", Id(self), 0, 0, 0); *result = 77; return result; }
+void* __fastcall fix_getstring(void* self, int, long* result, long at) { CHECK(self == &fix_table); Log("S%ld ", at, 0, 0, 0); *result = 0x4444; return result; }
+void __fastcall fix_removeif(void* self, int, long* name) { Log("X%c%lx ", Id(self), name == (long*)0x1111 ? 0x1111 : *name, 0, 0); }
+void __fastcall fix_strdtor(long* self) { Log("~%lx ", *self, 0, 0, 0); }
+void __fastcall fix_available(void* self, int, void* name, long flag) { Log("V%c%c%ld ", Id(self), Id(name), flag & 0xff, 0); }
+void* __fastcall fix_widector(void** self, int, const unsigned short* text) { CHECK(text[0] == 0); *self = (void*)0x2222; return self; }
+void __fastcall fix_widedtor(void** self) { CHECK(*self == (void*)0x2222); Log("W ", 0, 0, 0, 0); }
+void* __fastcall fix_ipctor(void** self, int, void* thing) { self[2] = thing; return self; }
+void __fastcall fix_ipdtor(void** self) { Log("p%c ", Id(self[2]), 0, 0, 0); }
+void __fastcall fix_pushcard(void* self, int, void** pointer) { Log("K%c%c ", Id(self), Id(pointer[2]), 0, 0); }
+long __fastcall fix_iscore(void* self) { CHECK(self == g_card); return g_core; }
+void __fastcall fix_money(void* self, int, long n, long flag) { Log("$%c%ld,%ld ", Id(self), n, flag & 0xff, 0); }
+void __fastcall fix_reward(void* self, int, long n) { Log("r%c%ld ", Id(self), n, 0, 0); }
+void __fastcall fix_renown(void* self, int, long n) { Log("n%c%ld ", Id(self), n, 0, 0); }
+void* __fastcall fix_strctor(long* self, int, const char* text, long length) { CHECK(text[0] == 0 && length == -1); *self = 0x5555; return self; }
+void* __fastcall fix_getpos(void* self) { CHECK(self == &g_hero); return g_pos; }
+void* __fastcall fix_create(long def, void* at, long player, void* set, unsigned long flags, long* name)
+{ Log("O%ld%c%ld", def, Id(at), player, 0); Log(",%ld%ld,%lx ", set == 0, flags, *name, 0); return def == 0 ? 0 : &g_object[def - 1]; }
+long __fastcall fix_bagtype(void* self) { Log("T%c ", Id(self), 0, 0, 0); return g_bagType; }
+long __fastcall fix_space(void* self, int, long def) { Log("s%c%lx ", Id(self), def, 0, 0); return g_space; }
+long __fastcall fix_add(void* self, int, void* bag, long a, long b, long c, long d, long e) { Log("A%c%c%lx", Id(self), Id(bag), (a & 0xff) << 12 | (b & 0xff) << 8 | c << 4 | (d & 0xff), 0); Log("%ld ", e & 0xff, 0, 0, 0); return 1; }
+void __fastcall fix_removecard(void* self, int, void* name) { Log("C%c%c ", Id(self), Id(name), 0, 0); }
+void __fastcall fix_persist(void* self, int, long flag) { Log("P%c%ld ", Id(self), flag & 0xff, 0, 0); }
+void* __fastcall fix_quest(void* self, int, void* name) { Log("Q%c%c ", Id(self), Id(name), 0, 0); return g_questNow; }
+long __fastcall fix_autosave(void* self, int, long force) { Log("Z%c%ld ", Id(self), force & 0xff, 0, 0); return 1; }
+void __fastcall fix_checkpoint() { Log("E ", 0, 0, 0, 0); }
+}
+void __fastcall ReleaseDef(void* self) { CHECK(self == &g_def); ++g_released; }
+static void* g_defVtable[2] = { 0, (void*)ReleaseDef };
+#pragma comment(linker, "/alternatename:?PMainGameComponent@CMainGameComponent@@1PAV1@A=_fix_main")
+#pragma comment(linker, "/alternatename:?GDefStringTable@@3VCDefStringTable@@A=_fix_table")
+#pragma comment(linker, "/alternatename:?GetIndexFromRegisteredQuest@CQuestManager@@QBEJABVCCharString@@@Z=@fix_index@12")
+#pragma comment(linker, "/alternatename:?AddMessage@CMessageEventManager@@QAEPAVCMessageEvent@@W4EMessageEventType@@KABVC3DVector@@PAVCThing@@2MMJ@Z=@fix_message@40")
+#pragma comment(linker, "/alternatename:?GetMainPlayer@CPlayerManager@@QAEAAVCPlayer@@XZ=@fix_mainplayer@4")
+#pragma comment(linker, "/alternatename:?GetPControlledCreature@CPlayer@@QBEPAVCThingPlayerCreature@@XZ=@fix_creature@4")
+#pragma comment(linker, "/alternatename:?Activate@CTCQuestCompletionUI@@QAEXW4CompletionType@1@ABVCCharString@@_NABVCWideString@@2@Z=@fix_activate@28")
+#pragma comment(linker, "/alternatename:?OnQuestFinishScreenDisplayed@CQuestManager@@QAE_NABVCCharString@@@Z=@fix_finish@12")
+#pragma comment(linker, "/alternatename:?GetActiveQuestCardFromScriptName@CQuestManager@@QBEPAVCThing@@ABVCCharString@@@Z=@fix_questcard@12")
+#pragma comment(linker, "/alternatename:?GetDefName@CThing@@QBE?AVCDefString@@XZ=@fix_defname@12")
+#pragma comment(linker, "/alternatename:?GetString@CDefStringTable@@QBE?AVCCharString@@J@Z=@fix_getstring@16")
+#pragma comment(linker, "/alternatename:??1CCharString@@QAE@XZ=@fix_strdtor@4")
+#pragma comment(linker, "/alternatename:?RemoveActiveQuestCardAndMakeAvailableAgain@CQuestManager@@QAEXABVCCharString@@_N@Z=@fix_available@16")
+#pragma comment(linker, "/alternatename:??0CWideString@@QAE@PBG@Z=@fix_widector@12")
+#pragma comment(linker, "/alternatename:??1CWideString@@QAE@XZ=@fix_widedtor@4")
+#pragma comment(linker, "/alternatename:??0?$CIntelligentPointer@VCThing@@@@QAE@PAVCThing@@@Z=@fix_ipctor@12")
+#pragma comment(linker, "/alternatename:??1CBaseIntelligentPointer@@UAE@XZ=@fix_ipdtor@4")
+#pragma comment(linker, "/alternatename:?push_back@?$list@V?$CIntelligentPointer@VCThing@@@@V?$allocator@V?$CIntelligentPointer@VCThing@@@@@std@@@std@@QAEXABV?$CIntelligentPointer@VCThing@@@@@Z=@fix_pushcard@12")
+#pragma comment(linker, "/alternatename:?IsCore@CTCQuestCard@@QBE_NXZ=@fix_iscore@4")
+#pragma comment(linker, "/alternatename:?AddMoney@CTCHeroStats@@QAEXJ_N@Z=@fix_money@16")
+#pragma comment(linker, "/alternatename:?AddRewardMoney@CTCHeroStats@@QAEXJ@Z=@fix_reward@12")
+#pragma comment(linker, "/alternatename:?AddRenown@CTCHeroStats@@QAEXJ@Z=@fix_renown@12")
+#pragma comment(linker, "/alternatename:??0CCharString@@QAE@PBDJ@Z=@fix_strctor@16")
+#pragma comment(linker, "/alternatename:?GetPos@CThing@@QBEABVC3DVector@@XZ=@fix_getpos@4")
+#pragma comment(linker, "/alternatename:?Create@CThingObject@@SIPAV1@JABVC3DVector@@JPBVCRightHandedSet@@KABVCCharString@@@Z=@fix_create@24")
+#pragma comment(linker, "/alternatename:?GetInventoryType@CTCInventoryItem@@QBE?AW4ETCInterfaceType@@XZ=@fix_bagtype@4")
+#pragma comment(linker, "/alternatename:?IsSpaceInInventoryForItem@CTCInventoryBase@NInventory@@QBE_NJ@Z=@fix_space@12")
+#pragma comment(linker, "/alternatename:?AddToInventory@CTCInventoryItem@@QAE_NAAVCTCInventoryBase@NInventory@@_N1J11@Z=@fix_add@32")
+#pragma comment(linker, "/alternatename:?RemoveActiveQuestCard@CQuestManager@@QAEXABVCCharString@@@Z=@fix_removecard@12")
+#pragma comment(linker, "/alternatename:?SetQuestPersistFlagForAllItems@CTCInventoryBase@NInventory@@QAEX_N@Z=@fix_persist@12")
+#pragma comment(linker, "/alternatename:?GetActiveQuestFromScriptName@CQuestManager@@QBEPAVCActiveQuest@1@ABVCCharString@@@Z=@fix_quest@12")
+#pragma comment(linker, "/alternatename:?AutoSave@CWorld@@QAE_N_N@Z=@fix_autosave@12")
+#pragma comment(linker, "/alternatename:?DeleteCheckPointSave@CWorld@@SIXXZ=@fix_checkpoint@0")
+static void Reset()
+{
+    memset(g_qm, 0x5A, sizeof(g_qm)); memset(g_world, 0x5A, sizeof(g_world)); memset(g_card, 0, sizeof(g_card)); memset(g_quest, 0x5A, sizeof(g_quest)); memset(g_stats, 0, sizeof(g_stats));
+    g_main[7] = g_players; *(void**)(g_qm + 0x7c) = g_world; *(void**)(g_world + 0x60) = g_messages;
+    g_hero.Clear(); g_cardThing.Clear(); g_object[0].Clear(); g_object[1].Clear();
+    g_hero.Give(4, g_stats); g_hero.Give(0xfc, g_ui); g_cardThing.Give(0x6c, g_card);
+    g_def.Vtable = g_defVtable; g_def.RefCount = 1; g_def.First = g_defs; g_def.Last = g_def.End = g_defs + 2; g_defs[0] = 1; g_defs[1] = 2; g_released = 0;
+    *(void**)(g_card + 0xc) = &g_def; *(long*)(g_card + 0x14) = -1; *(long*)(g_card + 0x2c) = 500; *(long*)(g_card + 0x30) = 60;
+    g_index = 3; g_heroNow = &g_hero; g_cardNow = &g_cardThing; g_questNow = g_quest; g_core = 0; g_space = 1; g_bagType = 0x11; g_log[0] = 0;
+}
+class CCharString; class CWideString;
+class CIsQuestCardWithDefName { public: long* DefName; };
+namespace std { template <class T> class allocator { }; template <class T, class A> class list { public: template <class P> void remove_if(P pred) { fix_removeif(this, 0, pred.DefName); } }; }   // 0x004B9250
+class CQuestManager { public:
+    class CQuestCard;
+    void RemoveAvailableQuestCardType(const CCharString& def_name);
+    bool SetQuestAsCompleted(const CCharString& script_name, bool display_screen, bool auto_save, bool force_regular_auto_save);
+    bool SetQuestAsFailed(const CCharString& script_name, bool display_screen, const CWideString& reason, bool offer_teleport_to_guild);
 };
-
-static bool RejectedQuest()
-{
-    Scenario test;
-    test.Manager.Registration = -1;
-    return !test.Complete(true, true, true) && test.World.Messages.Types.empty() &&
-           test.World.CheckpointExists && test.ActiveQuest.Persistent && CWorld::Deletes == 0 &&
-           test.Manager.Card == &test.QuestThing;
-}
-
-static bool HeroUnavailable(bool missing)
-{
-    Scenario test;
-    if (missing)
-        test.Game.Players.Player.Hero = 0;
-    else
-        test.Hero.Dead = true;
-    return test.Complete(true, true, true) && test.CheckMessages(true) && test.CheckFinish() &&
-           test.Screen.Calls == 0 && test.Manager.Card == &test.QuestThing && test.World.Saves == 0 &&
-           test.Inventory.PersistentCalls == 0 && test.Weapons.PersistentCalls == 0 &&
-           test.Clothing.PersistentCalls == 0;
-}
-
-static bool MissingCard(bool missingComponent)
-{
-    Scenario test;
-    if (missingComponent)
-        test.QuestThing.QuestCard = 0;
-    else
-        test.Manager.Card = 0;
-    test.Hero.Inventory = 0;
-    test.Hero.Clothing = 0;
-    test.Manager.Quest = 0;
-
-    return test.Complete(false, true, false) && test.CheckMessages(false) &&
-           test.Manager.FinishScreenCalls == 1 && test.Manager.Card == 0 &&
-           test.Manager.CompletedQuestCards.empty() && test.World.Saves == 0 &&
-           test.Inventory.PersistentCalls == 0 && test.Weapons.PersistentCalls == 1 &&
-           test.Clothing.PersistentCalls == 0 && !test.World.CheckpointExists && CWorld::Deletes == 1 &&
-           test.Manager.RemovedType == (missingComponent ? "card-type" : "");
-}
-
-static bool CheckQuestClass(bool core, bool feat, bool save, bool force)
-{
-    Scenario test;
-    test.QuestCard.Core = core;
-    test.QuestCard.Feat = feat;
-    bool saves = save && core;
-    return test.Complete(true, save, force) && test.CheckMessages(true) && test.CheckFinish() &&
-           test.Screen.Calls == 1 && test.Screen.Correct && test.Manager.FinishScreenCalls == 0 &&
-           test.QuestCard.Finished && test.Manager.Card == 0 && test.Manager.RemovedType == "card-type" &&
-           test.Manager.CompletedQuestCards.size() == 1 &&
-           test.Manager.CompletedQuestCards[0].Get() == &test.QuestThing &&
-           test.Stats.Quests == 1 && test.Stats.Core == (core ? 1 : 0) &&
-           test.Stats.Feat == (!core && feat ? 1 : 0) && test.Stats.Optional == (!core && !feat ? 1 : 0) &&
-           test.Stats.Gold == 0 && test.Stats.RewardGold == 0 && test.Stats.Renown == 0 &&
-           test.Inventory.PersistentCalls == 1 && test.Weapons.PersistentCalls == 1 &&
-           test.Clothing.PersistentCalls == 1 && test.World.Saves == (saves ? 1U : 0U) &&
-           (!saves || test.World.ForceSave == force) && test.QuestCard.CoreCalls == (save ? 2U : 1U);
-}
-
-static bool Rewards(bool full, bool empty)
-{
-    Scenario test;
-    test.QuestCard.Def = &test.Definition;
-    test.Weapons.HasSpace = !full;
-    CThingObject missingTC;
-    CThingObject nullTC;
-    nullTC.HasInventoryItem = true;
-    CThingObject success;
-    CTCInventoryItem item;
-    success.Definition = 24;
-    success.HasInventoryItem = true;
-    success.InventoryItem = &item;
-    if (!empty) {
-        test.Definition.RewardObjects.push_back(21);
-        test.Definition.RewardObjects.push_back(22);
-        test.Definition.RewardObjects.push_back(23);
-        test.Definition.RewardObjects.push_back(24);
-        CThingObject::Plan.push_back(CThingObject::Spawn(21, 0));
-        CThingObject::Plan.push_back(CThingObject::Spawn(22, &missingTC));
-        CThingObject::Plan.push_back(CThingObject::Spawn(23, &nullTC));
-        CThingObject::Plan.push_back(CThingObject::Spawn(24, &success));
-    }
-    if (!test.Complete() || !test.CheckFinish() || !test.CheckMessages(false) ||
-        !CThingObject::Correct || test.Stats.Gold != 19 || test.Stats.RewardGold != 19 ||
-        test.Stats.Renown != 5 || !test.Stats.CorrectGoldDisplay)
-        return false;
-    if (empty)
-        return CThingObject::Calls == 0 && test.Weapons.SpaceCalls == 0 && item.Calls == 0;
-    return CThingObject::Calls == 4 && test.Weapons.SpaceCalls == 1 && test.Weapons.LastDef == 24 &&
-           test.Hero.LastInventoryType == TCI_INVENTORY_WEAPONS &&
-           item.Calls == (full ? 0U : 1U) &&
-           (full || (item.Correct && item.ReceivedInventory == &test.Weapons));
-}
-
+template void std::list<CQuestManager::CQuestCard, std::allocator<CQuestManager::CQuestCard> >::remove_if(CIsQuestCardWithDefName);
+static const CCharString& Name() { return *(const CCharString*)0x1111; }
+static const CWideString& Reason() { return *(const CWideString*)0x2222; }
+static CQuestManager& Qm() { return *(CQuestManager*)g_qm; }
+static bool QmIs(bool changed) { unsigned char want[0x100]; memset(want, 0x5A, sizeof(want)); *(void**)(want + 0x7c) = g_world; if (changed) want[0x8f] = 1; return memcmp(want, g_qm, sizeof(want)) == 0; }
+static bool Stats(long at, long value, long at2, long value2) { long* s = (long*)g_stats; bool ok = true; for (int i = 0; i < 64; ++i) ok = ok && s[i] == (i * 4 == at ? value : i * 4 == at2 ? value2 : 0); return ok; }
 int main()
 {
-    if (!RejectedQuest() || !HeroUnavailable(true) || !HeroUnavailable(false))
-        return 1;
-    if (!MissingCard(false) || !MissingCard(true))
-        return 2;
-    if (!CheckQuestClass(true, false, true, true) || !CheckQuestClass(true, false, true, false) ||
-        !CheckQuestClass(true, false, false, false) || !CheckQuestClass(false, true, true, false) ||
-        !CheckQuestClass(false, false, true, false))
-        return 3;
-    if (!Rewards(false, false) || !Rewards(true, false) || !Rewards(false, true))
-        return 4;
-    puts("004b1d30_TEST PASS");
+    // no such quest: nothing happens
+    Reset(); g_index = -1; CHECK(!Qm().SetQuestAsCompleted(Name(), true, true, true)); Check(__LINE__, "IqN "); CHECK(QmIs(false) && g_world[0x140] == 0x5A);
+    // no hero, or a dead one: messages (53 before the screen; 51 only without the screen), the quest is no longer kept, the check point goes
+    Reset(); g_index = 0; g_heroNow = 0; CHECK(Qm().SetQuestAsCompleted(Name(), true, true, true)); Check(__LINE__, "IqN Mm53,50,0,1 QqN E "); CHECK(QmIs(false) && g_world[0x140] == 0 && g_quest[0x24] == 0 && g_quest[0x25] == 0x5A);
+    Reset(); g_hero.Data[0x91] = 1; g_questNow = 0; CHECK(Qm().SetQuestAsCompleted(Name(), false, true, true)); Check(__LINE__, "IqN Mm53,50,3,1 Mm51,50,3,1 QqN E "); CHECK(g_quest[0x24] == 0x5A);
+    // no quest card; the three bags of the hero
+    Reset(); g_cardNow = 0; g_hero.Give(0x11, g_bag[0]); g_hero.Give(0x13, g_bag[1]); g_hero.Give(0x12, g_bag[2]); CHECK(Qm().SetQuestAsCompleted(Name(), true, true, false));
+    Check(__LINE__, "IqN Mm53,50,3,1 Uu1N0,R1 W GqN PA1 PB1 PC1 QqN E "); CHECK(QmIs(false) && Stats(-1, 0, -1, 0));
+    // an optional quest with two rewards: the first goes into the bag, the second is no inventory item
+    Reset(); g_hero.Give(0x11, g_bag[0]); g_object[0].Give(0x1a, g_item[0]); g_object[0].Data[0x8c] = 0x34; g_object[0].Data[0x8d] = 0x12; g_object[0].Data[0x8e] = 9;
+    CHECK(Qm().SetQuestAsCompleted(Name(), false, true, true));
+    Check(__LINE__, "IqN Mm53,50,3,1 Mm51,50,3,1 FqN GqN KKt pt $s500,1 rs500 ns60 O1v4,10,5555 ~5555 Ti sA1234 AiA1010 O2v4,10,5555 ~5555 Dt S77 XL4444 ~4444 CqN PA1 QqN E ");
+    CHECK(QmIs(true) && g_card[0x10] == 1 && Stats(0xbc, 1, 0xc8, 1) && g_def.RefCount == 1 && g_released == 0);
+    // a core quest: saved; no room in the bag; a reward that could not be made
+    Reset(); g_core = 1; g_space = 0; g_defs[0] = 0; g_bagType = 0x25; g_hero.Give(0x25, g_bag[1]); g_object[1].Give(0x1a, g_item[1]); *(long*)(g_card + 0x14) = 7;
+    CHECK(Qm().SetQuestAsCompleted(Name(), false, true, true));
+    Check(__LINE__, "IqN Mm53,50,3,1 Mm51,50,3,1 FqN GqN KKt pt $s500,1 rs500 ns60 O0v4,10,5555 ~5555 O2v4,10,5555 ~5555 Tj sB0 Dt S77 XL4444 ~4444 CqN QqN Zw1 E ");
+    CHECK(Stats(0xbc, 1, 0xc0, 1));
+    Reset(); g_core = 1; g_def.Last = g_defs; CHECK(Qm().SetQuestAsCompleted(Name(), true, false, true)); Check(__LINE__, "IqN Mm53,50,3,1 Uu1N0,R1 W GqN KKt pt $s500,1 rs500 ns60 Dt S77 XL4444 ~4444 CqN QqN E ");
+    Reset(); g_core = 1; g_def.Last = g_defs; CHECK(Qm().SetQuestAsCompleted(Name(), true, true, false)); Check(__LINE__, "IqN Mm53,50,3,1 Uu1N0,R1 W GqN KKt pt $s500,1 rs500 ns60 Dt S77 XL4444 ~4444 CqN QqN Zw0 E ");
+    // a feat (a feat number of 0 counts) without a definition: no rewards
+    Reset(); *(void**)(g_card + 0xc) = 0; *(long*)(g_card + 0x14) = 0; *(long*)(g_stats + 0xbc) = 8; CHECK(Qm().SetQuestAsCompleted(Name(), true, true, true));
+    Check(__LINE__, "IqN Mm53,50,3,1 Uu1N0,R1 W GqN KKt pt Dt S77 XL4444 ~4444 CqN QqN E "); CHECK(Stats(0xbc, 9, 0xc4, 1));
+    // the last reference of a definition is released by its own virtual function
+    Reset(); g_def.RefCount = 0; g_def.Last = g_defs; CHECK(Qm().SetQuestAsCompleted(Name(), true, true, true)); CHECK(g_released == 2);
+    // a card without the card component: only the names go
+    g_log[0] = 0; Reset(); g_cardThing.Clear(); CHECK(Qm().SetQuestAsCompleted(Name(), true, true, true)); Check(__LINE__, "IqN Mm53,50,3,1 Uu1N0,R1 W GqN Dt S77 XL4444 ~4444 CqN QqN E "); CHECK(QmIs(true) && Stats(-1, 0, -1, 0));
+    puts(g_fail ? "004b1d30_TEST FAIL" : "004b1d30_TEST PASS");
+    return g_fail;
 }

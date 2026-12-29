@@ -42,14 +42,18 @@ public:
     unsigned char _pad_0x1e[0x2];                            // +0x1e
     long          RangeAttackCount;                          // +0x20
     long          FrameOfLastHit;                            // +0x24
+#ifdef FABLE_RETAIL_CAISTATEGROUP_HOVERHORNETQUEENTAKEDAMAGE_FINDHITEVENT
+    // Ego_r.pdb / FableWin.pdb ?FindHitEvent@CAIStateGroup_HoverHornetQueenTakeDamage@@QAE_NXZ. Declaration only.
+    bool FindHitEvent();                                                 // 0x0095A7D0
+#endif
 };
 #pragma pack(pop)
-FABLE_STATIC_ASSERT(sizeof(CAIStateGroup_HoverHornetQueenTakeDamage) == 0x28);
-FABLE_STATIC_ASSERT(offsetof(CAIStateGroup_HoverHornetQueenTakeDamage, LashOut) == 0x1c);
-FABLE_STATIC_ASSERT(offsetof(CAIStateGroup_HoverHornetQueenTakeDamage, bIsRangeAttack) == 0x1d);
-FABLE_STATIC_ASSERT(offsetof(CAIStateGroup_HoverHornetQueenTakeDamage, _pad_0x1e) == 0x1e);
-FABLE_STATIC_ASSERT(offsetof(CAIStateGroup_HoverHornetQueenTakeDamage, RangeAttackCount) == 0x20);
-FABLE_STATIC_ASSERT(offsetof(CAIStateGroup_HoverHornetQueenTakeDamage, FrameOfLastHit) == 0x24);
+FABLE_STATIC_ASSERT_AT(47, sizeof(CAIStateGroup_HoverHornetQueenTakeDamage) == 0x28);
+FABLE_STATIC_ASSERT_AT(48, offsetof(CAIStateGroup_HoverHornetQueenTakeDamage, LashOut) == 0x1c);
+FABLE_STATIC_ASSERT_AT(49, offsetof(CAIStateGroup_HoverHornetQueenTakeDamage, bIsRangeAttack) == 0x1d);
+FABLE_STATIC_ASSERT_AT(50, offsetof(CAIStateGroup_HoverHornetQueenTakeDamage, _pad_0x1e) == 0x1e);
+FABLE_STATIC_ASSERT_AT(51, offsetof(CAIStateGroup_HoverHornetQueenTakeDamage, RangeAttackCount) == 0x20);
+FABLE_STATIC_ASSERT_AT(52, offsetof(CAIStateGroup_HoverHornetQueenTakeDamage, FrameOfLastHit) == 0x24);
 #else
 #pragma pack(push, 1)
 #ifdef FABLE_RETAIL_CAISTATEGROUP_GETNAME_ALLOC

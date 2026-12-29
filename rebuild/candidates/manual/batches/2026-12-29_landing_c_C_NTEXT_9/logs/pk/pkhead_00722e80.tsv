@@ -1,0 +1,6 @@
+# leaf ??$_Destroy@VCGenerationPos@CTCSmokeGenerator@@@std@@YIXPAVCGenerationPos@CTCSmokeGenerator@@0@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	??1?$CIntelligentPointer@VCThing@@@@UAE@XZ
+NOADDR	NOADDR	-	-	pickany	8	-	n	n	??1CGenerationPos@CTCSmokeGenerator@@QAE@XZ
+EQ	EQ	00722930	c	pickany	33	33	n	n	??_GCGenerationPos@CTCSmokeGenerator@@QAEPAXI@Z
+NOADDR	NOADDR	-	-	pickany	12	-	n	n	??$_Destroy@VCGenerationPos@CTCSmokeGenerator@@@std@@YAXPAVCGenerationPos@CTCSmokeGenerator@@@Z
+NOADDR	NOADDR	-	-	pickany	34	-	n	n	??$__destroy_aux@PAVCGenerationPos@CTCSmokeGenerator@@@std@@YAXPAVCGenerationPos@CTCSmokeGenerator@@0ABU__false_type@0@@Z

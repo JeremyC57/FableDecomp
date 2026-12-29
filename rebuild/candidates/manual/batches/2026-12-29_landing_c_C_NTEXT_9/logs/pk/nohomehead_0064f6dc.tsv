@@ -1,0 +1,9 @@
+??0C2DVector@@QAE@MM@Z
+??A?$vector@VCEnginePrimitiveHandle@@V?$allocator@VCEnginePrimitiveHandle@@@std@@@std@@QAEAAVCEnginePrimitiveHandle@@I@Z
+??D?$CCountedPointer@VCPlayerGui@@@@QBEAAVCPlayerGui@@XZ
+??YC2DVector@@QAEAAV0@ABV0@@Z
+?Get@?$CTBaseSingletonNoDefaultAlloc@VCPlayerGui@@@@SIAAVCPlayerGui@@XZ
+?SetPersistentPrimitive@EngineMethods@@QAEXAAVCEnginePrimitiveHandle@@ABVCEnginePrimitive@@K@Z
+?begin@?$vector@VCEnginePrimitiveHandle@@V?$allocator@VCEnginePrimitiveHandle@@@std@@@std@@QAEPAVCEnginePrimitiveHandle@@XZ
+?empty@OracleList@@QBE_NXZ
+?size@OracleList@@QBEKXZ

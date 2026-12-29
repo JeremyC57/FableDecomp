@@ -206,6 +206,12 @@ public:
     EMiniGameType GetMiniGameType() const;                               // 0x00644D54
 #endif
 private:
+#ifdef FABLE_RETAIL_CDRAWQUESTINFO_DRAWORACLESYMBOLS_DECL
+public:
+    // Ego_r.pdb / FableWin.pdb ?DrawOracleSymbols@CDrawQuestInfo@NPlayerGui@@QAEXABVCEnginePrimitivePrepareInfo@@@Z. Declaration only.
+    void DrawOracleSymbols(const CEnginePrimitivePrepareInfo& info);     // 0x0064F6DC
+private:
+#endif
 #ifdef FABLE_RETAIL_CDRAWQUESTINFO_DRAW
     // Retail opt-in (wfA2, row 0x00439070 CPlayerGui::DrawPreparePrimitivesForEngine): Ego_r.pdb / FableWin.pdb
     // ?Draw@CDrawQuestInfo@NPlayerGui@@QAEXABVCEnginePrimitivePrepareInfo@@_N@Z (retail 0x00654438, landed) and

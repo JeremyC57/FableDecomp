@@ -1,41 +1,23 @@
-// NF418 (2026-11-25): the row now returns the float literal 0.0f (retail's pooled __real@00000000, 0x0122DEDC) instead of the data symbol
-// g_defaultNoControlMovementTime; the test's definition of that symbol is gone and case 1 expects 0.0f (a mutated literal fails).
-// Layout: retail STLport 4.6 header offsets; member names re-bound by the bytes this body touches: `InsideHeroCount` -> `ControlNoControlMovementStartFrame` (+0xc0).
-#include "engine/CGameCameraManager.h"
-#include "engine/CMainGameComponent.h"
+// Links the row object: CGameCameraManager::GetNoControlMovementTime: 0 without a start frame, else the frames since then through the constant frame rate.
 #include <stdio.h>
-
-
-
-float __fastcall CGameCameraManager_GetNoControlMovementTime(CGameCameraManager *manager);
-
-// ---- trivial extern stub defs so the test links ----
-// NF166 (round 10): the divisor 0x01375550 is the protected static CMainGameComponent::ConstantFPS (engine/CMainGameComponent.h);
-//   the test defines it (was the stand-in g_noControlTimeDivisor).
+#include <string.h>
+#include "engine/CMainGameComponent.h"
 long CMainGameComponent::ConstantFPS = 1000;
-static int g_fakeNow = 5500;
-class CWorld { public: static long __fastcall GetFrame(); };   // 0x0049D870 ?GetFrame@CWorld@@SIJXZ
-long __fastcall CWorld::GetFrame() { return g_fakeNow; }
-
-int main(void)
+static long g_now = 5500; static int g_calls;
+class CWorld { public: static long __fastcall GetFrame(); };                 // 0x0049D870 ?GetFrame@CWorld@@SIJXZ
+long __fastcall CWorld::GetFrame() { ++g_calls; return g_now; }
+class CGameCameraManager { public: float GetNoControlMovementTime() const; };
+#define CHECK(x) if (!(x)) { printf("00697710_TEST FAIL line %d\n", __LINE__); return 1; }
+int main()
 {
-    CGameCameraManager cm;
-    for (int i = 0; i < (int)sizeof(cm); ++i) ((char*)&cm)[i] = 0;
-
-    // Case 1: start time == 0 -> returns the default global (fld path).
-    cm.ControlNoControlMovementStartFrame = 0;
-    float r0 = CGameCameraManager_GetNoControlMovementTime(&cm);
-
-    // Case 2: start time set -> (now - start)/divisor. now=5500 -> (5500-2500)/1000 = 3.0
-    cm.ControlNoControlMovementStartFrame = 2500;
-    float r1 = CGameCameraManager_GetNoControlMovementTime(&cm);
-
-    int ok = (r0 == 0.0f) && (r1 == 3.0f);
-
-    printf("r0=%f r1=%f\n", r0, r1);
-    if (ok)
-        printf("CGAMECAMERAMANAGER_00697710_TEST PASS\n");
-    else
-        printf("CGAMECAMERAMANAGER_00697710_TEST FAIL\n");
-    return ok ? 0 : 1;
+    static unsigned long manager[0x100], before[0x100];
+    for (int i = 0; i < 0x100; ++i) manager[i] = 77 + i;
+    manager[0xc0 / 4] = 0;
+    CHECK(((CGameCameraManager*)manager)->GetNoControlMovementTime() == 0.0f && g_calls == 0)
+    manager[0xc0 / 4] = 2500;
+    memcpy(before, manager, sizeof manager);
+    CHECK(((CGameCameraManager*)manager)->GetNoControlMovementTime() == 3.0f && g_calls == 1)
+    CHECK(memcmp(manager, before, sizeof manager) == 0)
+    printf("CGAMECAMERAMANAGER_00697710_TEST PASS\n");
+    return 0;
 }

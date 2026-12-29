@@ -1,27 +1,41 @@
-#include <cstdio>
-// Behaviour model of CAIStateGroup_GoToPub::FreeBarPoint @ 0x00949320: interface 0xB9 lookup, free the index, reset to -1.
-class CTCBase { public: int x; };
-struct CInterfaceMap { struct SEntry { long type; CTCBase* component; }; SEntry* first; SEntry* last;
-    SEntry* LowerBound(const long* type) { SEntry* it = first; while (it != last && it->type < *type) ++it; return it; } };
-class CThing { public: unsigned char _pad0[0x20]; unsigned long m_presentBits[9]; CInterfaceMap m_interfaces;
-    template<class T> bool GetInterface(T** ppOut, long interfaceType) {
-        if (m_presentBits[interfaceType >> 5] & (1UL << (interfaceType & 31))) { long type = interfaceType; CInterfaceMap* map = &m_interfaces;
-            CInterfaceMap::SEntry* it = map->LowerBound(&type); if (it == map->last || interfaceType < it->type) it = map->last; *ppOut = (T*)it->component; return true; }
-        return false; } };
-static long g_freed = -99;
-struct CTCBarPoints : CTCBase { void FreeBarPoint(long i) { g_freed = i; } };
-struct CBaseIntelligentPointer { virtual void v00() {} CThing* m_pItem; CThing* GetPItem() { return m_pItem; } };
-struct CAIStateGroup_GoToPub { CBaseIntelligentPointer m_pBar; long m_barPointIndex;
-    void FreeBarPoint() { CTCBarPoints* p = 0; m_pBar.GetPItem()->GetInterface(&p, 0xB9); p->FreeBarPoint(m_barPointIndex); m_barPointIndex = -1; } };
+// Links the row object: CAIStateGroup_GoToPub::FreeBarPoint gives the bar point back to the bar (component kind 0xb9) and forgets its index.
+#include <stdio.h>
+#include <string.h>
+class CBaseObject;
+class CBaseIntelligentPointer { public: CBaseObject* GetPItem() const; void* table; CBaseObject* Item; };
+CBaseObject* CBaseIntelligentPointer::GetPItem() const { return Item; }
+
+struct Component { unsigned long words[8]; };
+struct Entry { long kind; void* component; };
+struct Thing {                                            // flags of the components at +0x20, their sorted map at +0x44
+    unsigned long words[128]; Entry entries[4];
+    void Init(long kind, void* component, void* other)
+    {
+        memset(this, 0, sizeof *this);
+        entries[0].kind = kind - 1; entries[0].component = other; entries[1].kind = kind; entries[1].component = component; entries[2].kind = kind + 1; entries[2].component = other;
+        words[17] = (unsigned long)entries; words[18] = (unsigned long)(entries + 3); words[19] = (unsigned long)(entries + 4);
+        words[8 + (kind >> 5)] |= 1UL << (kind & 31); ((unsigned char*)words)[0x91] = 0xFE;           // alive: bit 0 is clear
+    }
+    void Drop(long kind) { words[8 + (kind >> 5)] = ~(1UL << (kind & 31)); }    // every component of the word but this one
+    void Past(void* component) { entries[1].kind += 2; entries[2].kind += 2; entries[3].kind = 0; entries[3].component = component; }     // no entry of the kind: the end of the map is read
+    void Kill() { ((unsigned char*)words)[0x91] |= 1; }
+};
+
+class CTCTavernBar { public: void FreeSlot(long index); };
+class CAIStateGroup_GoToPub { public: void Run() { FreeBarPoint(); } protected: void FreeBarPoint(); };
+static int g_calls; static long g_index; static const void* g_bar;
+void CTCTavernBar::FreeSlot(long index) { ++g_calls; g_index = index; g_bar = this; }
+#define CHECK(x) if (!(x)) { printf("00949320_TEST FAIL line %d\n", __LINE__); return 1; }
 int main()
 {
-    CTCBarPoints bar; CInterfaceMap::SEntry entries[2] = { { 0x10, 0 }, { 0xB9, &bar } };
-    CThing thing; for (int i = 0; i < 9; ++i) thing.m_presentBits[i] = 0; thing.m_presentBits[5] |= 1UL << 25;
-    thing.m_interfaces.first = entries; thing.m_interfaces.last = entries + 2;
-    CAIStateGroup_GoToPub g; g.m_pBar.m_pItem = &thing; g.m_barPointIndex = 4;
-    g.FreeBarPoint();
-    bool ok = g_freed == 4 && g.m_barPointIndex == -1;
-    if (!ok) { std::printf("00949320_TEST FAIL\n"); return 1; }
-    std::printf("00949320_TEST PASS\n");
+    Component bar, other; static Thing thing; thing.Init(0xb9, &bar, &other);
+    unsigned long group[32], before[32]; for (int i = 0; i < 32; ++i) before[i] = group[i] = 0x100 + i;
+    before[8] = group[8] = (unsigned long)&thing; group[29] = 6; before[29] = 0xFFFFFFFF;
+    ((CAIStateGroup_GoToPub*)group)->Run();
+    CHECK(g_calls == 1 && g_index == 6 && g_bar == &bar && memcmp(group, before, sizeof group) == 0)
+    thing.entries[1].kind = 0xba; thing.entries[3].kind = 0; thing.entries[3].component = &other;
+    ((CAIStateGroup_GoToPub*)group)->Run();                                    // no entry of the kind: the end of the map is read
+    CHECK(g_calls == 2 && g_index == -1 && g_bar == &other)
+    printf("00949320_TEST PASS\n");
     return 0;
 }

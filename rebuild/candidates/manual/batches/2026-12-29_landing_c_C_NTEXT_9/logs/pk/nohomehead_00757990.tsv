@@ -1,0 +1,6 @@
+??0CEntry@CWoundMorphs@@QAE@XZ
+??0CEntryPair@CWoundMorphs@@QAE@XZ
+?GetData@CEntryVector@CWoundMorphs@@QAEPAUCEntryPair@2@XZ
+?IsValidPosition@CMemoryDataInputStream@@SA_N_J@Z
+?Read@CMemoryDataInputStream@@QAEXPAXJ@Z
+?size@CEntryVector@CWoundMorphs@@QBEKXZ

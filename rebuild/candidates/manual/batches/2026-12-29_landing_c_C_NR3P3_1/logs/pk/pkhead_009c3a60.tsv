@@ -1,0 +1,4 @@
+# leaf ?AllocateBuffer@CFileInstaller@@QAEPAUCBufferChunk@@_N@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	?begin@CBufferChunkArray@@QAEPAUCBufferChunk@@XZ
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	?size@CBufferChunkArray@@QAEKXZ
+NOADDR	NOADDR	-	-	pickany	12	-	n	n	??ACBufferChunkArray@@QAEAAUCBufferChunk@@K@Z

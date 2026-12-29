@@ -56,6 +56,14 @@ public:
     // compiler-generated ~CThingBaseDef 0x00454B4C on its Components member (+0x39).
     ~CThingComponentSet();
 #endif
+#ifdef FABLE_RETAIL_CTHINGCOMPONENTSET_ADD
+    // Opt-in (row 0x00870750): Ego_r.pdb + FableWin.pdb ?Add@CThingComponentSet@@QAEXABVCCharString@@_N@Z. Declaration only.
+    void Add(const CCharString& name, bool override);        // 0x00870750
+#endif
+#ifdef FABLE_RETAIL_CTHINGCOMPONENTSET_TRANSFERBINARYIN
+    // Opt-in (row 0x008707A0): Ego_r.pdb + FableWin.pdb ?TransferBinaryIn@CThingComponentSet@@QAEXAAVCMemoryDataInputStream@@@Z. Declaration only.
+    void TransferBinaryIn(class CMemoryDataInputStream& is); // 0x008707A0
+#endif
 };
 #pragma pack(pop)
 

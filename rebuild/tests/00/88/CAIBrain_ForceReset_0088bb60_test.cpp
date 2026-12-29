@@ -1,25 +1,33 @@
-#include <cstdio>
-#include <cstdlib>
-#include <cstring>
-static char g_seq[128] = "";
-static void note(const char* s) { std::strcat(g_seq, s); }
-class CCreatureActionBase { public: int x; }; static long g_destroyed = 0; static void* g_output = 0;
-struct SCountBlock { long m_references; void (*m_pfnDestroy)(CCreatureActionBase*); CCreatureActionBase* m_pObject; };
-static void DestroyAction(CCreatureActionBase*) { ++g_destroyed; note("D"); }
-struct CCountedPointer { CCreatureActionBase* m_pObject; SCountBlock* m_pCount; CCountedPointer() : m_pObject(0), m_pCount(0) { }
-    ~CCountedPointer() { if (m_pCount) { --m_pCount->m_references; if (m_pCount->m_references == 0) { m_pCount->m_pfnDestroy(m_pCount->m_pObject); delete m_pCount; } } m_pObject = 0; m_pCount = 0; } };
-struct CBaseIntelligentPointer { virtual void v00() { } void* m_pItem; CBaseIntelligentPointer() : m_pItem(0) { } ~CBaseIntelligentPointer() { note("I"); } };
-struct CIntelligentPointer : CBaseIntelligentPointer { };
-class C3DVector { public: float X, Y, Z; }; class CNavigationInput { public: long m_00, m_04, m_08, m_0c, m_10, m_14; };
-class CBrainOutput { public: unsigned long Types; long LookFlags; CNavigationInput NavigationInput; CCountedPointer PAction; C3DVector MoveToPos; C3DVector LookAtPos; CIntelligentPointer LookAtThing;
-    CBrainOutput() : Types(0), LookFlags(0) { note("C"); } };
-static CCreatureActionBase g_action;
-class CAIBrain { public: bool ForceReset(CBrainOutput* output) { note("R"); g_output = output; SCountBlock* b = new SCountBlock; b->m_references = 1; b->m_pfnDestroy = DestroyAction; b->m_pObject = &g_action; output->PAction.m_pObject = &g_action; output->PAction.m_pCount = b; return true; }
-    void ForceResetWithOutput() { CBrainOutput output; ForceReset(&output); } };
-
+// Links the row object: CAIBrain::ForceReset(): a local output for the other ForceReset; its thing pointer and its action are released behind it.
+#include <stdio.h>
+#include <string.h>
+#include <stdlib.h>
+class CBaseIntelligentPointer { public: virtual ~CBaseIntelligentPointer(); };
+class CBrainOutput { public: CBrainOutput(); unsigned long words[18]; };
+class CAIBrain { public: void ForceReset(); bool ForceReset(CBrainOutput& output); };
+struct Block { long refs; void (__fastcall* destroy)(void* object); void* object; };
+static int g_order, g_wrong, g_deleted; static Block* g_block; static CBrainOutput* g_output;
+static void __fastcall DestroyAction(void* object) { g_order = g_order * 10 + 4; if (object != (void*)0x01230000) ++g_wrong; }
+void operator delete(void* pointer) { if (pointer == g_block && pointer) { ++g_deleted; g_order = g_order * 10 + 5; } }
+CBrainOutput::CBrainOutput() { g_order = g_order * 10 + 1; g_output = this; memset(words, 0, 17 * 4); }
+CBaseIntelligentPointer::~CBaseIntelligentPointer() { g_order = g_order * 10 + 3; if ((unsigned long*)this != g_output->words + 16) ++g_wrong; }
+bool CAIBrain::ForceReset(CBrainOutput& output)
+{
+    g_order = g_order * 10 + 2;
+    if (this != (CAIBrain*)0x07650000 || &output != g_output) ++g_wrong;
+    output.words[8] = 0x01230000; output.words[9] = (unsigned long)g_block;
+    return true;
+}
+#define CHECK(x) if (!(x)) { printf("0088bb60_TEST FAIL line %d\n", __LINE__); return 1; }
 int main()
 {
-    CAIBrain brain; brain.ForceResetWithOutput(); if (std::strcmp(g_seq, "CRID") || g_destroyed != 1 || g_output == 0) { std::printf("0088bb60_TEST FAIL\n"); return 1; }
-    std::printf("0088bb60_TEST PASS\n");
+    CAIBrain* brain = (CAIBrain*)0x07650000; Block block = { 2, DestroyAction, (void*)0x01230000 };
+    brain->ForceReset();                                                       // no action
+    CHECK(g_order == 123 && g_wrong == 0)
+    g_order = 0; g_block = &block; brain->ForceReset();                        // someone else holds the action
+    CHECK(g_order == 123 && g_wrong == 0 && block.refs == 1 && g_deleted == 0)
+    g_order = 0; brain->ForceReset();                                          // the last holder
+    CHECK(g_order == 12345 && g_wrong == 0 && block.refs == 0 && g_deleted == 1)
+    printf("0088bb60_TEST PASS\n");
     return 0;
 }

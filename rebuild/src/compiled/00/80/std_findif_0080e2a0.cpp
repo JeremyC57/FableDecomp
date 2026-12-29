@@ -1,5 +1,5 @@
 // std::find_if(std::pair<CIntelligentPointer<CThing>,long>* first, std::pair<CIntelligentPointer<CThing>,long>* last, CIsFirstElementEqualTo pred) -- STLport find_if over (intelligent pointer, value) pairs: forward to the random-access __find_if with a copy of the predicate (the first pair whose thing is the predicate's thing)
-// Leaf: ??$find_if@
+// Leaf: ??$find_if@PAU?$pair@V?$CIntelligentPointer@VCThing@@@@J@std@@VCIsFirstElementEqualTo@?A0xee23666a@@@std@@YIPAU?$pair@V?$CIntelligentPointer@VCThing@@@@J@0@PAU10@0VCIsFirstElementEqualTo@?A0xee23666a@@@Z
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x0080E2A0, length 75 bytes (+ int3 padding), `ret 8`, the iterator in eax.
 // Callers: no direct call or absolute reference (xref.py finds none); the only other caller of the callee is the
 //   remove-matching helper @ 0x0080E2F0 (call 0x0080E34B).
@@ -17,30 +17,16 @@
 //   shape, kept out of line with `__declspec(noinline)` as in retail): with a bare declaration the tag gets its own
 //   `push ecx` frame byte (77 v 75). The leaf is `??$find_if@` because `find_if` also matches the larger __find_if.
 // Label correction: the catalog's `_Tree<_Tmap_traits<long,long,less<long>,...>>` is propagated (the body is find_if).
-#include "fable_compiler.h"
-class CBaseObject;
-class CThing;
-
-class CBaseIntelligentPointer {
-public:
-    CBaseIntelligentPointer();                 // 0x00A01B10
-    virtual ~CBaseIntelligentPointer();        // 0x00A01C10
-    CBaseObject* GetPItem() const;             // 0x00A01B50
-    void SetPItem(CBaseObject* item);          // 0x00A01B90
-    void* PData;                               // +0x4
-};
-
-template <class T> class CIntelligentPointer : public CBaseIntelligentPointer {   // vtable 0x01238C6C for CThing
-public:
-    FABLE_FORCEINLINE CIntelligentPointer(const CIntelligentPointer& other) { SetPItem(other.GetPItem()); }
-};
+#define FABLE_RETAIL_CTCBASE
+#define FABLE_RETAIL_CTHING
+#define FABLE_RETAIL_CINTELLIGENTPOINTER
+#define FABLE_RETAIL_CINTELLIGENTPOINTER_COPY
+#define FABLE_RETAIL_SHOP_POINTER_COPY_LOCAL
+#include "engine/CThing.h"
+#include "engine/CIntelligentPointer.h"
+#include "stlport/fable_containers.h"
 
 namespace std {
-template <class T1, class T2> struct pair {
-    T1 first;
-    T2 second;
-};
-struct random_access_iterator_tag { random_access_iterator_tag() { } };
 
 // STLport's random-access __find_if (0x0080E060), in the TU as in retail (an instantiated template).
 template <class RandomAccessIter, class Predicate>
@@ -82,9 +68,10 @@ InputIter __fastcall find_if(InputIter first, InputIter last, Predicate pred)
 typedef std::pair<CIntelligentPointer<CThing>, long> CThingEntry;   // 12 bytes
 
 namespace {
-struct CIsFirstElementEqualTo {
-    CIntelligentPointer<CThing> Thing;         // +0x0 (8 bytes)
-    bool operator()(const CThingEntry& entry) const { return entry.first.GetPItem() == Thing.GetPItem(); }
+class CIsFirstElementEqualTo {
+public:
+    CIntelligentPointer<CThing> Value;         // +0x0 (8 bytes)
+    bool operator()(const CThingEntry& entry) const { return entry.first.GetPItem() == Value.GetPItem(); }
 };
 }
 

@@ -1,0 +1,13 @@
+SELECTION_CHANGE 0067b7b0 NODUPLICATES -> ANY NOT STATED (template) ??$_Destroy@PAVCBlurredAttitudesDef@@@std@@YIXPAVCBlurredAttitudesDef@@0@Z
+SELECTION_CHANGE 0067b7e0 NODUPLICATES -> ANY NOT STATED (template) ?_M_clear@?$vector@VCBlurredAttitudesDef@@V?$allocator@VCBlurredAttitudesDef@@@std@@@std@@IAEXXZ
+SELECTION_CHANGE 0067ee30 NODUPLICATES -> ANY NOT STATED (template) ??$__insertion_sort@PAVCDegradableInfo@@VCIsHealth1GTHealth2@CDegradableDef@@@std@@YIXPAVCDegradableInfo@@0VCIsHealth1GTHealth2@CDegradableDef@@@Z
+SELECTION_CHANGE 006a7100 ANY -> NODUPLICATES stated in TO_STRONG.tsv (written in thing_search_filters.cpp, lines 289-291 in FableWin.pdb (srclines.py): an ordinary function; at HEAD its bytes were an inline member of a made-up struct) ??RCThingFilter_IsOfType@@QBE_NABVCThing@@@Z
+SELECTION_CHANGE 007597c0 NODUPLICATES -> ANY NOT STATED (template) ??$sort@PAU?$pair@W4EBodyLocation@@VCEntry@CWoundMorphs@@@std@@V?$CKeyPairCompareLess@W4EBodyLocation@@VCEntry@CWoundMorphs@@@@@std@@YIXPAU?$pair@W4EBodyLocation@@VCEntry@CWoundMorphs@@@0@0V?$CKeyPairCompareLess@W4EBodyLocation@@VCEntry@CWoundMorphs@@@@@Z
+SELECTION_CHANGE 007a3b60 NODUPLICATES -> ANY NOT STATED (template) ??$sort_heap@PAPAVCThing@@VCThingCompare_NearestToPos@@@std@@YIXPAPAVCThing@@0VCThingCompare_NearestToPos@@@Z
+SELECTION_CHANGE 00806ae0 NODUPLICATES -> ANY stated in HOME_CHANGE.tsv ??0CTargetPoint@NPlayerTargeting@@QAE@ABV01@@Z
+SELECTION_CHANGE 008076d0 NODUPLICATES -> ANY NOT STATED (template) ??$__copy_backward@PAVCTargetPoint@NPlayerTargeting@@PAV12@H@std@@YIPAVCTargetPoint@NPlayerTargeting@@PAV12@00ABUrandom_access_iterator_tag@0@PAH@Z
+SELECTION_CHANGE 00809970 NODUPLICATES -> ANY NOT STATED (template) ?push_back@?$vector@VCTargetPoint@NPlayerTargeting@@V?$allocator@VCTargetPoint@NPlayerTargeting@@@std@@@std@@QAEXABVCTargetPoint@NPlayerTargeting@@@Z
+SELECTION_CHANGE 0080aa60 NODUPLICATES -> ANY NOT STATED (template) ??$__linear_insert@PAVCTargetPoint@NPlayerTargeting@@V12@VCThingCompare_BestForTargeting2@@@std@@YIXPAVCTargetPoint@NPlayerTargeting@@0V12@VCThingCompare_BestForTargeting2@@@Z
+SELECTION_CHANGE 0080e2a0 not measured: its function is not found in the HEAD object
+SELECTION_CHANGE 00991330 NODUPLICATES -> ANY NOT STATED (deleting destructor) ??_GCThreadedFileManager@@UAEPAXI@Z
+SELECTION_CHANGE summary: 112 rows measured, 101 unchanged, 11 changed, 1 not measured

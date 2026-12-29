@@ -1,0 +1,31 @@
+orphan check: 27 symbols to census (--symbols)
+orphan check: 38479 landed candidate objects
+orphan check: preprocessor cache 42036 hits, 75 preprocessed, 25 hits repeated in full, 0 differ
+orphan check: symbol cache 38473 hits (3632 of them thin rows read from their unit), 6 compiled ($S/orphan_cache)
+  ??$__copy@PAV?$CCountedPointer@VCShape@NShape@@@@PAV1@H@std@@YIPAV?$CCountedPointer@VCShape@NShape@@@@PAV1@00ABUrandom_access_iterator_tag@0@PAH@Z: 1 landed objects define or reference it, 1 not cleared
+  ??$__unguarded_partition@PAPAVCThing@@PAV1@VCThingCompare_BestForTargeting2@@@std@@YIPAPAVCThing@@PAPAV1@0PAV1@VCThingCompare_BestForTargeting2@@@Z: 1 landed objects define or reference it, 1 not cleared
+  ??0CEntry@CThingComponentSet@@QAE@XZ: 1 landed objects define or reference it, 1 not cleared
+  ??1CInputEventPackage@@QAE@XZ: 3 landed objects define or reference it, 3 not cleared
+  ?AddSkeletalMorph@CRandomAppearanceMorph@@QAEXKABVCCharString@@_N@Z: 0 landed objects define or reference it, 0 not cleared
+  ?AllocateBuffer@CFileInstaller@@IAEPAVCBufferChunk@1@_N@Z: 1 landed objects define or reference it, 1 not cleared
+  ?ClearSkeletalMorphs@CTCSkeletalMorph@@QAEXJ@Z: 6 landed objects define or reference it, 6 not cleared
+  ?ConsoleAddKeyBinding@CConsole@@SIXAAV1@ABV?$vector@VCGenericVar@@V?$allocator@VCGenericVar@@@std@@@std@@@Z: 1 landed objects define or reference it, 1 not cleared
+  ?FindYellForHelpEvent@CAIStateGroup_MinionGuardHeardYellForHelp@@AAEPBVCMessageEvent@@XZ: 0 landed objects define or reference it, 0 not cleared
+  ?GetPHitMaterialDef@CHitParameters@@QBE?AV?$CDefPointer@$$CBVCMaterialDef@@@@XZ: 2 landed objects define or reference it, 2 not cleared
+  ?Insert@?$CVectorMap@VCCharString@@VC3DVector@@V?$CKeyPairCompareLess@VCCharString@@VC3DVector@@@@@@QAEXABVCCharString@@ABVC3DVector@@@Z: 1 landed objects define or reference it, 1 not cleared
+  ?IsEventInQueue@CInputManager@@IBE_NABVCInputEvent@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?IsRotatedOnMap@CMarkerInfo@CMiniMapDisplay@@QBE_NXZ: 1 landed objects define or reference it, 1 not cleared
+  ?IsWearingHairstyle@CGameScriptInterface@@UBE_NAAVCScriptThing@@ABVCCharString@@@Z: 4 landed objects define or reference it, 4 not cleared
+  ?ProcessAlways@CFileInstaller@@IAEXXZ: 1 landed objects define or reference it, 1 not cleared
+  ?RemoveAvailableQuestCardType@CQuestManager@@QAEXABVCCharString@@@Z: 3 landed objects define or reference it, 3 not cleared
+  ?SetPos@CTCAtmosPlayer@@QAEXABVC3DVector@@@Z: 1 landed objects define or reference it, 1 not cleared
+  ?SetQuestAsCompleted@CQuestManager@@QAE_NABVCCharString@@_N11@Z: 7 landed objects define or reference it, 7 not cleared
+  ?SetQuestAsFailed@CQuestManager@@QAE_NABVCCharString@@_NABVCWideString@@1@Z: 3 landed objects define or reference it, 3 not cleared
+  ?UnloadResource@CGroupEntry@NGameText@@UAE_NXZ: 1 landed objects define or reference it, 1 not cleared
+  ?Update@CAIStateGroup_MinionGuardHeardYellForHelp@@UAEXXZ: 3 landed objects define or reference it, 3 not cleared
+  ?WritePresizedString@CDataOutputStream@@QAEXABVCCharString@@@Z: 4 landed objects define or reference it, 4 not cleared
+  ?WriteString@CDataOutputStream@@QAEXABVCCharString@@@Z: 6 landed objects define or reference it, 6 not cleared
+  ?WriteStringNewLine@CDataOutputStream@@QAEXABVCCharString@@@Z: 1 landed objects define or reference it, 1 not cleared
+  ?push_back@?$CSmallVector@VCEntry@CThingComponentSet@@$07@@QAEXABVCEntry@CThingComponentSet@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?push_back@?$basic_string@GV?$char_traits@G@std@@V?$allocator@G@2@@std@@QAEXG@Z: 0 landed objects define or reference it, 0 not cleared
+  ?resize@?$CSmallVector@VCEntry@CThingComponentSet@@$07@@QAEXJABVCEntry@CThingComponentSet@@@Z: 0 landed objects define or reference it, 0 not cleared

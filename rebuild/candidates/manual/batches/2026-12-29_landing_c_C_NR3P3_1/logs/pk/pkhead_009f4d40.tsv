@@ -1,0 +1,3 @@
+# leaf ?IsEventInQueue@CInputManager@@QAE_NABVCInputEvent@@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	?begin@?$CRetailVector@VCInputEvent@@@@QAEPAVCInputEvent@@XZ
+NOADDR	NOADDR	-	-	pickany	14	-	n	n	??A?$CRetailVector@VCInputEvent@@@@QAEAAVCInputEvent@@J@Z

@@ -25,7 +25,7 @@ public:
     void Insert(const K& key, const V& value);
 };
 class CCharString { public: void* PStringData; };
-class CDefString { public: long TablePos; CDefString() { } CDefString(const CCharString& name); };
+class CDefString { public: long TablePos; CDefString() { } void SetString(const CCharString& string); };
 class CRandomAppearanceMorph {
 public:
     class CTextureMorph { public: unsigned long NewTexture; unsigned long GroupID; };
@@ -47,7 +47,7 @@ protected:
 typedef std::pair<long, CRandomAppearanceMorph::CSkeletalMorph> Element;
 static void Fill(Element* p, unsigned int v) { p->first = v; p->second.GroupID = v; p->second.Name.TablePos = v * 5; p->second.AllowVariation = (v & 1) != 0; }
 static bool Is(const Element* p, unsigned int v) { return p->first == (long)v && p->second.GroupID == (long)v && p->second.Name.TablePos == (long)(v * 5) && p->second.AllowVariation == ((v & 1) != 0); }
-CDefString::CDefString(const CCharString& name) : TablePos((long)name.PStringData) { }   // 0x009D5060
+void CDefString::SetString(const CCharString& string) { TablePos = (long)string.PStringData; }   // 0x009D5060
 
 // The landed std::sort 0x0086DD80; Update passes the map's comparator by value.
 static int g_sorts = 0;

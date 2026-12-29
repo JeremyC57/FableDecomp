@@ -1,153 +1,40 @@
-// CAIStateGroup_EatAtTavern::IsStaffed() -- find a live village resident whose WorkBuilding is this tavern.
-// Retail 0x0096D2D0, 175 bytes. GetBuilding virtual slot 14; LowerBound 0x004365B0;
-// GFGetPVillageInterface 0x007EE540 and intelligent pointer GetPItem 0x00A01B50.
-// Retail WorkBuilding is +0x170 (donor +0x198); shared engine headers retain the donor layout.
-#include "fable_compiler.h"
-#include "engine/CAIStateGroupBase.h"
-#include "engine/CAIBrain.h"
-#include "engine/CThingAICreature.h"
-#include "engine/CTCVillage.h"
-struct CTCVillager;
-struct CRetailInterfaceMap {
-    struct Entry { long Type; void* Component; };
-    Entry* First;
-    Entry* Last;
-    Entry* LowerBound(const long*) const; // 0x004365B0
-};
-// Retail CThing prefix: PDB UsingComponents name, compact component map; Dead is +0x91 vs donor +0xa1.
-struct CRetailThingView {
-    unsigned char _prefix[0x20];
-    unsigned long UsingComponents[9];
-    CRetailInterfaceMap Components;
-    unsigned char _beforeDead[0x91-0x4c];
-    unsigned char Dead:1;
-    template<class T> FABLE_FORCEINLINE bool GetInterface(T** out, long type) {
-        if (UsingComponents[type >> 5] & (1UL << (type & 31))) {
-            long key = type;
-            CRetailInterfaceMap* map = &Components;
-            CRetailInterfaceMap::Entry* it = map->LowerBound(&key);
-            if (it == map->Last || type < it->Type) it = map->Last;
-            *out = (T*)it->Component;
-            return true;
-        }
-        return false;
-    }
-};
-struct CIntelligentPointerView {
-    void* __vftable;
-    CThingAICreature* Object;
-    CThingAICreature* GetPItem() const; // 0x00A01B50
-};
-struct CVillagePersonNode {
-    CVillagePersonNode* Next;
-    CVillagePersonNode* Previous;
-    CIntelligentPointerView Value;
-};
-// The engine village header retains donor 12-byte lists (+0x34 VillagePeople).
-// Retail lists are one head pointer, so VillagePeople is +0x2c; no header is redefined.
-struct CVillagePeopleList { CVillagePersonNode* Head; };
-struct CRetailVillagePeopleView {
-    unsigned char _beforePeople[0x2c];
-    CVillagePeopleList VillagePeople;
-};
-CTCVillage* __fastcall GFGetPVillageInterface(CTCVillager*); // 0x007EE540
-inline CRetailThingView* ThingView(CThingAICreature* p) { return (CRetailThingView*)p; }
+// Links the row object: CAIStateGroup_EatAtTavern::IsStaffed: one living person of the creature's village works in the building of the state.
+#include <stdio.h>
+#include <string.h>
+class CBaseObject;
+class CBaseIntelligentPointer { public: CBaseObject* GetPItem() const; void* table; CBaseObject* Item; };
+CBaseObject* CBaseIntelligentPointer::GetPItem() const { return Item; }
 
-
-class CThingBuilding;
-struct IStateGroupBuildingView {
-    virtual void Slot00();
-    virtual void Slot01();
-    virtual void Slot02();
-    virtual void Slot03();
-    virtual void Slot04();
-    virtual void Slot05();
-    virtual void Slot06();
-    virtual void Slot07();
-    virtual void Slot08();
-    virtual void Slot09();
-    virtual void Slot10();
-    virtual void Slot11();
-    virtual void Slot12();
-    virtual void Slot13();
-    virtual CThingBuilding* GetBuilding();
-};
-struct CRetailWorkerView {
-    unsigned char _beforeWorkBuilding[0x170];
-    CIntelligentPointerView WorkBuilding;
-    FABLE_FORCEINLINE CIntelligentPointerView& GetWorkBuilding() { return WorkBuilding; }
-};
-bool __fastcall IsStaffed(CAIStateGroupBase* self, void*)
+enum ETCInterfaceType { T0 }; class CTCBase;
+namespace std { template<class A, class B> struct pair { A first; B second; }; }
+template<class K, class V> class CKeyPairCompareLess;
+typedef std::pair<ETCInterfaceType, CTCBase*> TEntry;
+static int g_wrong; static const void* g_villager; static void* g_village;
+class CTCVillage; class CTCVillageMember { public: CTCVillage* GetPVillage() const; };
+CTCVillage* CTCVillageMember::GetPVillage() const { if (this != g_villager) ++g_wrong; return (CTCVillage*)g_village; }
+class CAIStateGroup_EatAtTavern { public: bool Run() const { return IsStaffed(); } protected: bool IsStaffed() const; };
+static void* __fastcall Building(void*) { return (void*)0x01230000; }
+struct Person { Person *next, *prev; void* table; unsigned long* thing; };
+#define CHECK(x) if (!(x)) { printf("0096d2d0_TEST FAIL line %d\n", __LINE__); return 1; }
+int main()
 {
-    CThingBuilding* building = ((IStateGroupBuildingView*)self)->GetBuilding();
-    CTCVillager* villager;
-    if (ThingView(self->PBrain->Creature)->GetInterface(&villager, 0x23)) {
-        CTCVillage* owner = GFGetPVillageInterface(villager);
-        if (owner) {
-            CRetailVillagePeopleView* village = (CRetailVillagePeopleView*)owner;
-            for (CVillagePersonNode* person = village->VillagePeople.Head->Next;
-                 person != village->VillagePeople.Head; person = person->Next) {
-                CIntelligentPointerView* p = &person->Value;
-                if (p->GetPItem() && !ThingView(p->GetPItem())->Dead &&
-                    (void*)((CRetailWorkerView*)p->GetPItem())->GetWorkBuilding().GetPItem() == building) return true;
-            }
-        }
-    }
-    return false;
-}
-
-void IStateGroupBuildingView::Slot00() {}
-void IStateGroupBuildingView::Slot01() {}
-void IStateGroupBuildingView::Slot02() {}
-void IStateGroupBuildingView::Slot03() {}
-void IStateGroupBuildingView::Slot04() {}
-void IStateGroupBuildingView::Slot05() {}
-void IStateGroupBuildingView::Slot06() {}
-void IStateGroupBuildingView::Slot07() {}
-void IStateGroupBuildingView::Slot08() {}
-void IStateGroupBuildingView::Slot09() {}
-void IStateGroupBuildingView::Slot10() {}
-void IStateGroupBuildingView::Slot11() {}
-void IStateGroupBuildingView::Slot12() {}
-void IStateGroupBuildingView::Slot13() {}
-
-#include <cstdio>
-#include <cstring>
-struct CTCVillager {};
-static CTCVillage* villageResult;
-static CThingBuilding* buildingResult;
-CRetailInterfaceMap::Entry* CRetailInterfaceMap::LowerBound(const long* key) const {
- Entry* p=First;while(p!=Last && p->Type<*key)++p;return p;
-}
-CTCVillage* __fastcall GFGetPVillageInterface(CTCVillager*) { return villageResult; }
-CThingAICreature* CIntelligentPointerView::GetPItem() const { return Object; }
-CThingBuilding* IStateGroupBuildingView::GetBuilding() { return buildingResult; }
-struct CTestState : IStateGroupBuildingView { CAIBrain* Brain; };
-int main() {
- CAIBrain brain; CTestState state; CRetailThingView creature;
- std::memset(&brain,0,sizeof brain);std::memset(&creature,0,sizeof creature);
- brain.Creature=(CThingAICreature*)&creature;state.Brain=&brain;
- CTCVillager villager; CRetailInterfaceMap::Entry entries[2];
- entries[0].Type=0x23;entries[0].Component=&villager;entries[1].Type=0x7fffffff;entries[1].Component=0;
- creature.Components.First=entries;creature.Components.Last=entries+1;
- CVillagePersonNode head,n1,n2;head.Next=&head;
- CRetailVillagePeopleView village;village.VillagePeople.Head=&head;villageResult=(CTCVillage*)&village;
- char tavernToken,otherToken;buildingResult=(CThingBuilding*)&tavernToken;
- if(IsStaffed((CAIStateGroupBase*)&state,0)) return 1;
- creature.UsingComponents[1]=8;villageResult=0;
- if(IsStaffed((CAIStateGroupBase*)&state,0)) return 2;
- villageResult=(CTCVillage*)&village;if(IsStaffed((CAIStateGroupBase*)&state,0)) return 3;
- CRetailWorkerView first,second;std::memset(&first,0,sizeof first);std::memset(&second,0,sizeof second);
- head.Next=&n1;n1.Next=&n2;n2.Next=&head;
- n1.Value.Object=(CThingAICreature*)&first;n2.Value.Object=(CThingAICreature*)&second;
- first.WorkBuilding.Object=(CThingAICreature*)&otherToken;
- second.WorkBuilding.Object=(CThingAICreature*)&tavernToken;
- ThingView((CThingAICreature*)&second)->Dead=1;
- if(IsStaffed((CAIStateGroupBase*)&state,0)) return 4;
- ThingView((CThingAICreature*)&second)->Dead=0;
- if(!IsStaffed((CAIStateGroupBase*)&state,0)) return 5;
- n2.Value.Object=0;if(IsStaffed((CAIStateGroupBase*)&state,0)) return 6;
- first.WorkBuilding.Object=(CThingAICreature*)&tavernToken;
- if(!IsStaffed((CAIStateGroupBase*)&state,0)) return 7;
- std::printf("0096d2d0_TEST PASS\n");return 0;
+    static void* table[15]; table[14] = (void*)Building;
+    unsigned long group[2], brain[8], creature[40], people[3][96], village[12]; TEntry entries[3]; Person head, list[3]; int i;
+    memset(creature, 0, sizeof creature); memset(people, 0, sizeof people);
+    group[0] = (unsigned long)table; group[1] = (unsigned long)brain; brain[6] = (unsigned long)creature; creature[9] = 8; creature[17] = (unsigned long)entries; creature[18] = (unsigned long)(entries + 2);
+    for (i = 0; i < 3; ++i) { entries[i].first = (ETCInterfaceType)(0x22 + i); entries[i].second = (CTCBase*)&entries[i]; }
+    g_villager = &entries[1]; g_village = village; village[11] = (unsigned long)&head;
+    for (i = 0; i < 3; ++i) { list[i].next = i < 2 ? &list[i + 1] : &head; list[i].thing = people[i]; people[i][0x174 / 4] = 0x01230004; ((unsigned char*)people[i])[0x91] = 0xFE; }
+    head.next = list; const CAIStateGroup_EatAtTavern* state = (const CAIStateGroup_EatAtTavern*)group;
+    CHECK(!state->Run())                                                       // all work elsewhere
+    people[2][0x174 / 4] = 0x01230000; CHECK(state->Run())
+    ((unsigned char*)people[2])[0x91] = 0xFF; CHECK(!state->Run())                // dead
+    list[2].thing = 0; CHECK(!state->Run())
+    people[0][0x174 / 4] = 0x01230000; CHECK(state->Run())
+    g_village = 0; CHECK(!state->Run()); g_village = village;
+    creature[9] = ~8UL; CHECK(!state->Run()); creature[9] = 8;
+    head.next = &head; CHECK(!state->Run()); head.next = list;
+    entries[1].first = (ETCInterfaceType)0x24; g_villager = &entries[2]; CHECK(state->Run() && g_wrong == 0)           // no entry of the kind: the end of the map is read
+    printf("0096d2d0_TEST PASS\n");
+    return 0;
 }

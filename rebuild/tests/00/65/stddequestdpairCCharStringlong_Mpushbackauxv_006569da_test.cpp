@@ -1,36 +1,34 @@
-// Behaviour test for 0x006569DA deque<pair<CCharString,long>>::_M_push_back_aux_v (model copy, 8-byte elements, 16 per block)
-#include <cstdio>
-#include <cstdlib>
-#include <new>
-static int g_live = 0;
-struct Elem { int text; long time; Elem(int t, long v) : text(t), time(v) { ++g_live; } Elem(const Elem& o) : text(o.text), time(o.time) { ++g_live; } ~Elem() { --g_live; } };
-struct Iter {
-    Elem* cur; Elem* first; Elem* last; Elem** node;
-    void set_node(Elem** n) { last = (first = *(node = n)) + 16; }
-};
-struct Deque {
-    Iter start; Iter finish; Elem** map; unsigned int map_size; int reserved;
-    void reserve_map_at_back() { ++reserved; }
-    void push_back_aux(const Elem& t)
-    {
-        Elem t_copy = t;
-        reserve_map_at_back();
-        *(finish.node + 1) = (Elem*)malloc(16 * sizeof(Elem));
-        if (finish.cur) new (finish.cur) Elem(t_copy);
-        finish.set_node(finish.node + 1);
-        finish.cur = finish.first;
-    }
-};
+// Links the row object: deque<pair<CCharString, long> >::_M_push_back_aux_v: a copy first, room in the map, a new block of 128 bytes, the element, the finish in the new block.
+#include <stdio.h>
+#include <string.h>
+class CCharString { public: ~CCharString(); long Text; };
+static int g_gone, g_copies, g_reserve; static const void *g_goneAt, *g_from[2], *g_to[2], *g_reserveAt; static unsigned int g_nodes;
+CCharString::~CCharString() { ++g_gone; g_goneAt = this; }
+namespace std {
+template<class A, class B> struct pair { A first; B second; pair(const pair& other); };
+template<class T> class allocator;
+template<class T, class A> class deque { public: void Push(const T& t) { _M_push_back_aux_v(t); } protected: void _M_push_back_aux_v(const T& t); void _M_reserve_map_at_back(unsigned int nodes); };
+}
+typedef std::pair<CCharString, long> TPair;
+typedef std::deque<TPair, std::allocator<TPair> > TDeque;
+template<> TPair::pair(const TPair& other) { if (g_copies < 2) { g_from[g_copies] = &other; g_to[g_copies] = this; } ++g_copies; first.Text = other.first.Text + 1; second = other.second; }
+template<> void TDeque::_M_reserve_map_at_back(unsigned int nodes) { ++g_reserve; g_reserveAt = this; g_nodes = nodes; if (g_copies != 1) g_nodes = 99; }
+#define CHECK(x) if (!(x)) { printf("006569da_TEST FAIL line %d\n", __LINE__); return 1; }
 int main()
 {
-    Elem* map[4] = { 0, 0, 0, 0 };
-    map[1] = (Elem*)malloc(16 * sizeof(Elem));
-    Deque d; d.map = map; d.map_size = 4; d.reserved = 0;
-    d.finish.set_node(map + 1); d.finish.cur = d.finish.last - 1;      // one slot left: the aux path
-    d.start = d.finish;
-    d.push_back_aux(Elem(5, 600));
-    if (d.reserved != 1 || map[2] == 0 || d.finish.node != map + 2 || d.finish.cur != map[2] || d.finish.last != map[2] + 16 ||
-        map[1][15].text != 5 || map[1][15].time != 600 || g_live != 1) { std::printf("006569da_TEST FAIL\n"); return 1; }
-    std::printf("006569da_TEST PASS\n");
+    unsigned long source[2] = { 40, 1234 }, block[32]; unsigned long* map[4] = { 0, block, 0, 0 };
+    unsigned long words[12];
+    for (int i = 0; i < 12; ++i) words[i] = 0x100 + i;
+    memset(block, 0, sizeof block);
+    words[4] = (unsigned long)&block[30]; words[5] = (unsigned long)block; words[6] = (unsigned long)&block[32]; words[7] = (unsigned long)&map[1];
+    ((TDeque*)words)->Push(*(const TPair*)source);
+    CHECK(g_copies == 2 && g_from[0] == source && g_from[1] == g_to[0] && g_to[1] == &block[30] && block[30] == 42 && block[31] == 1234)
+    CHECK(g_reserve == 1 && g_reserveAt == words && g_nodes == 1 && g_gone == 1 && g_goneAt == g_to[0])
+    CHECK(map[2] != 0 && words[4] == (unsigned long)map[2] && words[5] == (unsigned long)map[2] && words[6] == (unsigned long)(map[2] + 32) && words[7] == (unsigned long)&map[2])
+    CHECK(words[0] == 0x100 && words[3] == 0x103 && words[8] == 0x108 && words[9] == 0x109)
+    words[4] = 0; words[7] = (unsigned long)&map[1]; g_copies = 0;            // no place to construct in: only the copy is made
+    ((TDeque*)words)->Push(*(const TPair*)source);
+    CHECK(g_copies == 1 && g_gone == 2)
+    printf("006569da_TEST PASS\n");
     return 0;
 }

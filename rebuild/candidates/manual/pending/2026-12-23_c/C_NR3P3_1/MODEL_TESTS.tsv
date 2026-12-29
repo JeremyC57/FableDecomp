@@ -1,0 +1,6 @@
+address	test	why
+008185b0	rebuild/tests/00/81/NMaths_GetRootsNumericallyCVeryRandomFunctionToFindThe_008185b0_test.cpp	the function has a name in an unnamed namespace and the plain link of the gate drops it, so the test runs only its own model there; run with the function of the row with /OPT:NOREF, with controls: logs/NOREF_TESTS.txt
+0087aa10	rebuild/tests/00/87/NMaths_GetRootsNumericallyCTanMethod_0087aa10_test.cpp	the function has a name in an unnamed namespace and the plain link of the gate drops it, so the test runs only its own model there; run with the function of the row with /OPT:NOREF, with controls: logs/NOREF_TESTS.txt
+0087aff0	rebuild/tests/00/87/NMaths_GetRootsNumericallyCCotMethod_0087aff0_test.cpp	the function has a name in an unnamed namespace and the plain link of the gate drops it, so the test runs only its own model there; run with the function of the row with /OPT:NOREF, with controls: logs/NOREF_TESTS.txt
+008a9db0	rebuild/tests/00/8a/CGameScriptInterface_AddRumourCategory_008a9db0_test.cpp	names only (co.sh NAME_ONLY: one name changes); the test holds a copy of the function
+009f50a0	rebuild/tests/00/9f/CInputManager_IsKeyboardEventInQueue_009f50a0_test.cpp	names only (co.sh NAME_ONLY: one name changes); the test holds a copy of the function

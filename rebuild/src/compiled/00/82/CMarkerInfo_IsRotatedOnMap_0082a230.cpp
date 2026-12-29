@@ -1,34 +1,20 @@
-// CMarkerInfo::IsRotatedOnMap() -- true unless the marker's icon (+8) is one of the five fixed (non-rotating) gui icons of the gui def (PeekGuiDef @ 0x00438570 -> +0x958: the dwords +0x28, +0x18, +0x1c, +0x20, +0x24)
-// Retail: Fable.exe (TLC, VC7.1) function @ 0x0082A230, length 64 bytes.
-// Leaf: IsRotatedOnMap
+// CMiniMapDisplay::CMarkerInfo::IsRotatedOnMap() const -- true unless the marker's graphic (+8) is one of the numbers 6 to 10 of the marker graphics in the GUI definition (+0x958, offsets +0x18 to +0x28)
+// Retail: Fable.exe (TLC, VC7.1) function @ 0x0082A230, length 49 bytes.
+// Leaf: ?IsRotatedOnMap@CMarkerInfo@CMiniMapDisplay@@QBE_NXZ
 // Callees: PeekGuiDef @ 0x00438570 (`__fastcall`, no arguments). Shape: five compares with one shared false exit, `ret`.
-struct SGuiMarkerIcons_0082a230 {
-    unsigned char _pad00[0x18];
-    long m_iconA;                                  // +0x18
-    long m_iconB;                                  // +0x1c
-    long m_iconC;                                  // +0x20
-    long m_iconD;                                  // +0x24
-    long m_iconE;                                  // +0x28
-};
-class CPlayerGuiDef { public:
-    unsigned char           _pad00[0x958];
-    SGuiMarkerIcons_0082a230* m_pMarkerIcons;      // +0x958
-};
-class CPlayerGui {
-public:
-    static const CPlayerGuiDef& __fastcall PeekGuiDef();   // 0x00438570
-};   // 0x00438570
+#define FABLE_RETAIL_CPLAYERGUI_PEEKGUIDEF_DECL
+#define FABLE_RETAIL_CPLAYERGUIDEF_MINIMAPMARKERGRAPHICS
+#define FABLE_RETAIL_CMINIMAPDISPLAY
+#define FABLE_RETAIL_CMINIMAPDISPLAY_MARKER_DRAW_PASS26
+#include "engine/CMiniMapDisplay.h"
+class CPlayerGuiDef;
+#include "engine/CPlayerGui.h"
+#include "engine/CPlayerGuiDef.h"
 
-struct CMarkerInfo {
-    unsigned char _pad00[8];
-    long          m_icon;                          // +0x08
-    bool IsRotatedOnMap();
-};
-
-bool CMarkerInfo::IsRotatedOnMap()
+bool CMiniMapDisplay::CMarkerInfo::IsRotatedOnMap() const
 {
-    SGuiMarkerIcons_0082a230* icons = CPlayerGui::PeekGuiDef().m_pMarkerIcons;
-    if (m_icon == icons->m_iconE || m_icon == icons->m_iconA || m_icon == icons->m_iconB || m_icon == icons->m_iconC || m_icon == icons->m_iconD)
+    const CPlayerGuiDef& def = CPlayerGui::PeekGuiDef();
+    if (GraphicIndex == def.MiniMapMarkerGraphics[10] || GraphicIndex == def.MiniMapMarkerGraphics[6] || GraphicIndex == def.MiniMapMarkerGraphics[7] || GraphicIndex == def.MiniMapMarkerGraphics[8] || GraphicIndex == def.MiniMapMarkerGraphics[9])
         return false;
     return true;
 }

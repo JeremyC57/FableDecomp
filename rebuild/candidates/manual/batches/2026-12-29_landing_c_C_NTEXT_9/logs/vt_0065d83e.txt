@@ -1,0 +1,3 @@
+0065d83e.obj ??_7?$CIntelligentPointer@VCThingMarker@@@@6B@ retail 0125a860 slots 1 OK notes 0
+  0 OK 0065d863 ??_E?$CIntelligentPointer@VCThingMarker@@@@UAEPAXI@Z ??_G bytes EQ (28)
+GATE2 OK

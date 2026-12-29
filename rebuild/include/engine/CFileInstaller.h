@@ -123,7 +123,10 @@ public:
  bool IsWriteFinished()const;
  void OnReadFinished();
  void OnWriteFinished();
-#ifdef FABLE_RETAIL_FILE_INSTALLER_PROCESS_READS
+#ifdef FABLE_RETAIL_CFILEINSTALLER_CACTIVEFILE_IMPLICIT_DTOR
+ // Opt-in (rows 0x009C4F20, 0x009C71A0): the compiler's own destructor, not declared here. The list functions expand it and the deleting destructor
+ // 0x009C6EE0 calls it (0x009C6DE0), as in retail.
+#elif defined(FABLE_RETAIL_FILE_INSTALLER_PROCESS_READS)
  FABLE_FORCEINLINE ~CActiveFile() { }
 #else
  ~CActiveFile();

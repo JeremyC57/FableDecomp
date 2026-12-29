@@ -1,0 +1,63 @@
+addr       parity           behav  name
+00656082   RELOCATION_MATCH PASS   _M_reallocate_map
+00656e0c   RELOCATION_MATCH PASS   push_back
+0066fb00   MATCH            PASS   AddExperience
+0067b7e0   RELOCATION_MATCH PASS   _M_clear
+006a7530   RELOCATION_MATCH PASS   operator()
+007332d0   RELOCATION_MATCH PASS   OnHit
+00787c07   MATCH            PASS   ManualActivate
+00809970   RELOCATION_MATCH PASS   push_back
+00851920   RELOCATION_MATCH PASS   Confirm
+
+WINS: 9
+  00656082 RELOCATION_MATCH std::deque::?_M_reallocate_map@?$deque@U?$pair@VCCharString@@J@std@@V?$allocator@U?$pair@VCCharString@@J@std@@@2@@std@@IAEXI_N@Z
+  00656e0c RELOCATION_MATCH std::deque::?push_back@?$deque@U?$pair@VCCharString@@J@std@@V?$allocator@U?$pair@VCCharString@@J@std@@@2@@std@@QAEXABU?$pair@VCCharString@@J@2@@Z
+  0066fb00 MATCH CTCCoopSpirit::?AddExperience@CTCCoopSpirit@@QAEXJ@Z
+  0067b7e0 RELOCATION_MATCH std::vector::?_M_clear@?$vector@VCBlurredAttitudesDef@@V?$allocator@VCBlurredAttitudesDef@@@std@@@std@@IAEXXZ
+  006a7530 RELOCATION_MATCH CThingFilter_HasScriptSupervision::??RCThingFilter_HasScriptSupervision@@QBE_NABVCThing@@@Z
+  007332d0 RELOCATION_MATCH CTCCombat::?OnHit@CTCCombat@@QAEXABVCThing@@@Z
+  00787c07 MATCH CTCTrapBase::?ManualActivate@CTCTrapBase@@QAEXXZ
+  00809970 RELOCATION_MATCH vector::?push_back@?$vector@VCTargetPoint@NPlayerTargeting@@V?$allocator@VCTargetPoint@NPlayerTargeting@@@std@@@std@@QAEXABVCTargetPoint@NPlayerTargeting@@@Z
+  00851920 RELOCATION_MATCH CVirtualKeyboard::?Confirm@CVirtualKeyboard@@QAEXXZ
+addr       parity           behav  name
+0065676f   RELOCATION_MATCH PASS   _M_reserve_map_at_back
+0066caf0   MATCH            PASS   GetRegionMinimapTexture
+0066fb20   MATCH            PASS   GetScore
+006a7100   MATCH            PASS   operator()
+006c52d0   RELOCATION_MATCH PASS   TransferBinaryOut
+007449e0   RELOCATION_MATCH PASS   SetAsIndirectlyAwareOfPerceivedThing
+00802370   RELOCATION_MATCH PASS   StatRegisterClass
+008275b0   RELOCATION_MATCH PASS   ReadFromFile
+00956650   MATCH            PASS   HasEvent
+
+WINS: 9
+  0065676f RELOCATION_MATCH std::deque::?_M_reserve_map_at_back@?$deque@U?$pair@VCCharString@@J@std@@V?$allocator@U?$pair@VCCharString@@J@std@@@2@@std@@IAEXI@Z
+  0066caf0 MATCH CRegionMinimap::?GetRegionMinimapTexture@CRegionMinimap@@QAEPAVCTexture@@XZ
+  0066fb20 MATCH CTCCoopSpirit::?GetScore@CTCCoopSpirit@@QBEJXZ
+  006a7100 MATCH CThingFilter_IsOfType::??RCThingFilter_IsOfType@@QBE_NABVCThing@@@Z
+  006c52d0 RELOCATION_MATCH CPersistTraits::?TransferBinaryOut@?$CPersistTraits@V?$CIntelligentPointer@VCThing@@@@@@QAEXAAVCDataOutputStream@@AAV?$CIntelligentPointer@VCThing@@@@@Z
+  007449e0 RELOCATION_MATCH CTCPerceiveThing::?SetAsIndirectlyAwareOfPerceivedThing@CTCPerceiveThing@@QAEXXZ
+  00802370 RELOCATION_MATCH CTCTargetingPlayer::?StatRegisterClass@CTCTargetingPlayer@@SIXXZ
+  008275b0 RELOCATION_MATCH CReplaceSerialise<CFileFormatHeightMapCell,COldFileFormatHeightMapCell6>::?ReadFromFile@?$CReplaceSerialise@VCFileFormatHeightMapCell@@VCOldFileFormatHeightMapCell6@@@@QAEXAAVCAFile@@PAVCASuspendableProcess@@@Z
+  00956650 MATCH CTCEntityEvents::??$HasEvent@VCIsEventOfTypeCreatedAfter@NEntityEvents@@@CTCEntityEvents@@QBE_NABVCIsEventOfTypeCreatedAfter@NEntityEvents@@@Z
+addr       parity           behav  name
+006569da   RELOCATION_MATCH PASS   _M_push_back_aux_v
+0066fae0   MATCH            PASS   ApplyMovementVector
+0067b7b0   MATCH            PASS   _Destroy
+006a7400   RELOCATION_MATCH PASS   operator()
+006f1bf0   RELOCATION_MATCH PASS   erase
+007597c0   RELOCATION_MATCH PASS   sort
+00807b70   RELOCATION_MATCH PASS   remove_copy_if
+0083e1b0   MATCH            PASS   GetReplacedUIDScript
+0122a4d0   RELOCATION_MATCH PASS   `dynamic atexit destructor for 'Manager''
+
+WINS: 9
+  006569da RELOCATION_MATCH std::deque::?_M_push_back_aux_v@?$deque@U?$pair@VCCharString@@J@std@@V?$allocator@U?$pair@VCCharString@@J@std@@@2@@std@@IAEXABU?$pair@VCCharString@@J@2@@Z
+  0066fae0 MATCH CTCCoopSpirit::?ApplyMovementVector@CTCCoopSpirit@@QAEXABVC3DVector@@@Z
+  0067b7b0 MATCH std::??$_Destroy@PAVCBlurredAttitudesDef@@@std@@YIXPAVCBlurredAttitudesDef@@0@Z
+  006a7400 RELOCATION_MATCH CThingFilter_IsLyingDown::??RCThingFilter_IsLyingDown@@QBE_NABVCThing@@@Z
+  006f1bf0 RELOCATION_MATCH std::_Rb_tree::?erase@?$_Rb_tree@_KU?$pair@$$CB_KPAVCThingCreatureBase@@@std@@U?$_Select1st@U?$pair@$$CB_KPAVCThingCreatureBase@@@std@@@2@U?$less@_K@2@V?$allocator@U?$pair@$$CB_KPAVCThingCreatureBase@@@std@@@2@@std@@QAEXU?$_Rb_tree_iterator@U?$pair@$$CB_KPAVCThingCreatureBase@@@std@@U?$_Nonconst_traits@U?$pair@$$CB_KPAVCThingCreatureBase@@@std@@@2@@2@0@Z
+  007597c0 RELOCATION_MATCH std::??$sort@PAU?$pair@W4EBodyLocation@@VCEntry@CWoundMorphs@@@std@@V?$CKeyPairCompareLess@W4EBodyLocation@@VCEntry@CWoundMorphs@@@@@std@@YIXPAU?$pair@W4EBodyLocation@@VCEntry@CWoundMorphs@@@0@0V?$CKeyPairCompareLess@W4EBodyLocation@@VCEntry@CWoundMorphs@@@@@Z
+  00807b70 RELOCATION_MATCH std::??$remove_copy_if@PAVCTargetPoint@NPlayerTargeting@@PAV12@VCTargetPointIsNotEnemyOfThing@?A0x@@@std@@YIPAVCTargetPoint@NPlayerTargeting@@PAV12@00VCTargetPointIsNotEnemyOfThing@?A0x@@@Z
+  0083e1b0 MATCH CThingScriptUIDReplacer::?GetReplacedUIDScript@CThingScriptUIDReplacer@@QBEABVCCharString@@XZ
+  0122a4d0 RELOCATION_MATCH CThreadedFile::_$E2

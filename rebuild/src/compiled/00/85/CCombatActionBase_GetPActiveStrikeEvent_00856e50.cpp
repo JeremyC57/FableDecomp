@@ -10,26 +10,27 @@
 //   0x0085A9C0 (__fastcall under /Gr: the hidden functor return in ecx, both iterators and the 12-byte functor by value).
 // Layout: CCreatureActionBase FramesRunning +0x1c (rebuild/include/engine/CCreatureActionBase.h); the STLport strike-event
 //   list (one sentinel pointer) at +0xbc. Functor {frame, kept event = 0, earliest finish = 1000000}.
-class CCountedPointerInfo;
-#include "engine/CCountedPointer.h"
-
+#define FABLE_RETAIL_KRAKEN_ROAR
+#define FABLE_RETAIL_CCREATUREACTIONBASE
+#define FABLE_RETAIL_CCREATUREACTIONBASE_FULL_MEMBERS
+#define FABLE_RETAIL_CTHINGCREATUREBASE
+#define FABLE_RETAIL_BASE_OBJECT
+#define FABLE_RETAIL_CCLASS
+#define FABLE_RETAIL_DEF_CLASS_BASE
+#define FABLE_RETAIL_CDEFSTRINGTABLE
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_CINTELLIGENTPOINTER
+#define FABLE_RETAIL_CTHING
+#define FABLE_RETAIL_CTCBASE
+#define FABLE_RETAIL_CTHINGPHYSICAL
+#define FABLE_RETAIL_CTHINGGAMEOBJECT
+#define FABLE_RETAIL_C3DVECTOR
 #define FABLE_RETAIL_STLP_LIST
+#include "engine/CThingCreatureBase.h"
+#include "engine/CCombatActionBase.h"
 #include "stlport/fable_containers.h"
 #include "stlport/fable_algorithm.h"
 
-class CCombatActionBase {
-public:
-    class CStrikeEvent;
-protected:
-    CStrikeEvent* GetPActiveStrikeEvent();
-public:
-    unsigned char _pad_0x00[0x1c];
-    long          FramesRunning;                                 // +0x1c
-    unsigned char _pad_0x20[0x9c];
-    std::list<CCountedPointer<CStrikeEvent> > StrikeEvents;      // +0xbc
-};
-
-namespace {
 namespace {   // the PDBs have it in an anonymous namespace
 class CGetActiveStrikeEventThatIsFirstToFinish {
 public:
@@ -39,7 +40,6 @@ public:
     CCombatActionBase::CStrikeEvent* PStrikeEvent;
     long                             FirstFinishFrame;
 };
-}
 }
 
 CCombatActionBase::CStrikeEvent* CCombatActionBase::GetPActiveStrikeEvent()

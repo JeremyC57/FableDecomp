@@ -1,117 +1,37 @@
-#include <cstdio>
-#ifndef _MSC_VER
-#define FABLE_ENGINE_CTHINGMAPMANAGER_H
-class CWorld;
-#endif
-// NThingMap::CThingMapManager::Clear() -- delete thing maps, empty active lookups and reset map dimensions/counters
-// Leaf: Clear
-// Retail006380C0,188 bytes ending ret0063817B;4 following int3 bytes excluded.
-// Propagated CShaderResource::CloseShaderBank owner wrong: native Init00638540 calls this,
-// matching PDB NThingMap::CThingMapManager::Clear. Shared donor fields reconcile16-byte
-// containers to retail12: ThingMaps8,ActiveThingMaps14,ActiveGameMaps20,NoThings2c,Dimensions30.
-//8-byte CThingMapInfo=(PThingMap,RefCount), actual virtual dtor slot0; set Erase004A9CB0.
+// Links the row object: CThingMapManager::Clear deletes the maps through slot 0, empties the two lists and the set of longs, clears the counters.
+#include <stdio.h>
 #include <string.h>
-#include "engine/CThingMapManager.h"
-namespace NThingMap {
-class CThingMap { public:virtual ~CThingMap();};
-struct CThingMapInfo {CThingMap* PThingMap;long RefCount;};
-template<class T> struct CThingMapArray {
-    T* Start;T* Finish;T* End;
-    unsigned long size()const {return Finish-Start;}
-    T& operator[](unsigned long i) {return Start[i];}
-};
-struct CThingMapInfoArray : CThingMapArray<CThingMapInfo> {
-    static CThingMapInfo* Copy(CThingMapInfo* first,CThingMapInfo* last,CThingMapInfo* result) {
-        for(long n=last-first;n>0;--n,++first,++result) *result=*first;
-        return result;
-    }
-    void Clear() {Finish=Copy(Finish,Finish,Start);}
-};
-struct CActiveThingMapsArray : CThingMapArray<CThingMapInfo*> {
-    static CThingMapInfo** Copy(CThingMapInfo** first,CThingMapInfo** last,CThingMapInfo** result) {
-        if(first==last) return result;
-        long bytes=(char*)last-(char*)first;
-        return (CThingMapInfo**)((char*)memmove(result,first,bytes)+bytes);
-    }
-    void Clear() {Finish=Copy(Finish,Finish,Start);}
-};
-struct CActiveGameMapsSet {
-    struct Node {unsigned char Color;unsigned char Pad[3];Node* Parent;Node* Left;Node* Right;};
-    Node* Head;unsigned long Count;unsigned char Comparator;
-    void Erase(Node*); //004A9CB0
-    void Clear() {
-        if(Count) {Erase(Head->Parent);Head->Left=Head;Head->Parent=0;Head->Right=Head;Count=0;}
-    }
-};
-struct C2DExtentsI {long X,Y;C2DExtentsI() {} C2DExtentsI(long x,long y):X(x),Y(y) {} void Set(long x,long y) {X=x;Y=y;}};
-struct CThingMapManagerClearView {
-    void* VTable;CWorld* PWorld;
-    CThingMapInfoArray ThingMaps;
-    CActiveThingMapsArray ActiveThingMaps;
-    CActiveGameMapsSet ActiveGameMaps;
-    long NoThings;C2DExtentsI Dimensions;
-    void Clear();
-};
-void CThingMapManagerClearView::Clear() {
-    for(unsigned long i=0;i<ThingMaps.size();++i) {
-        if(ThingMaps[i].PThingMap) {delete ThingMaps[i].PThingMap;ThingMaps[i].PThingMap=0;}
-    }
-    ThingMaps.Clear();ActiveThingMaps.Clear();ActiveGameMaps.Clear();
-    NoThings=0;Dimensions.Set(0,0);
-}
-}
-
-namespace NThingMap {
-static CThingMapManagerClearView* active;
-static CThingMapInfo* replacement;
-static int bad,destroyed,baseDestroyed,erased,moveStorage;
-static CThingMap* expectedMaps[2];
-CThingMap::~CThingMap() {++baseDestroyed;}
-struct Map : CThingMap {
-    int ID;
-    Map(int id):ID(id) {}
-    ~Map() {
-        if(ID!=destroyed || active->NoThings!=17 || active->Dimensions.X!=23 || active->Dimensions.Y!=29 ||
-           erased || active->ThingMaps.Finish-active->ThingMaps.Start!=3) bad=1;
-        ++destroyed;
-        if(ID==0 && moveStorage) {
-            for(int i=0;i<3;++i) replacement[i]=active->ThingMaps.Start[i];
-            active->ThingMaps.Start=replacement;active->ThingMaps.Finish=replacement+3;active->ThingMaps.End=replacement+3;
-        }
-    }
-};
-void CActiveGameMapsSet::Erase(Node* root) {
-    if(this!=&active->ActiveGameMaps || root!=Head->Parent || active->ThingMaps.Finish!=active->ThingMaps.Start ||
-       active->ActiveThingMaps.Finish!=active->ActiveThingMaps.Start || active->NoThings!=17 || active->Dimensions.X!=23) bad=1;
-    ++erased;
-}
-static int run(int empty,int nonemptyTree,int relocate) {
-    CThingMapManagerClearView manager;active=&manager;
-    CThingMapInfo original[3],moved[3];replacement=moved;
-    Map* a=empty?0:new Map(0);Map* b=empty?0:new Map(1);expectedMaps[0]=a;expectedMaps[1]=b;
-    original[0].PThingMap=a;original[0].RefCount=31;original[1].PThingMap=0;original[1].RefCount=37;original[2].PThingMap=b;original[2].RefCount=41;
-    manager.ThingMaps.Start=original;manager.ThingMaps.Finish=original+(empty?0:3);manager.ThingMaps.End=original+3;
-    CThingMapInfo* actives[3]={original,original+1,original+2};
-    manager.ActiveThingMaps.Start=actives;manager.ActiveThingMaps.Finish=actives+(empty?0:3);manager.ActiveThingMaps.End=actives+3;
-    CActiveGameMapsSet::Node head,root;
-    manager.ActiveGameMaps.Head=&head;manager.ActiveGameMaps.Count=nonemptyTree?2:0;manager.ActiveGameMaps.Comparator=47;
-    head.Parent=nonemptyTree?&root:0;head.Left=nonemptyTree?&root:&head;head.Right=nonemptyTree?&root:&head;
-    manager.NoThings=17;manager.Dimensions.X=23;manager.Dimensions.Y=29;manager.PWorld=(CWorld*)&root;
-    bad=destroyed=baseDestroyed=erased=0;moveStorage=relocate;
-    manager.Clear();
-    CThingMapInfo* data=(!empty && relocate)?moved:original;
-    if(bad || destroyed!=(empty?0:2) || baseDestroyed!=destroyed || erased!=nonemptyTree ||
-       manager.ThingMaps.Start!=data || manager.ThingMaps.Finish!=data || manager.ThingMaps.End!=data+3 ||
-       manager.ActiveThingMaps.Start!=actives || manager.ActiveThingMaps.Finish!=actives || manager.ActiveThingMaps.End!=actives+3 ||
-       manager.ActiveGameMaps.Count || manager.ActiveGameMaps.Head!=&head || manager.ActiveGameMaps.Comparator!=47 ||
-       head.Parent || head.Left!=&head || head.Right!=&head || manager.NoThings || manager.Dimensions.X || manager.Dimensions.Y ||
-       manager.PWorld!=(CWorld*)&root) return 0;
-    if(!empty && (data[0].PThingMap || data[1].PThingMap || data[2].PThingMap || data[0].RefCount!=31 || data[1].RefCount!=37 || data[2].RefCount!=41)) return 0;
-    return true;
-}
-}
-int main() {
-    using namespace NThingMap;
-    if(!run(1,0,0) || !run(1,1,0) || !run(0,0,0) || !run(0,1,1)) {printf("006380c0_TEST FAIL\n");return 1;}
-    printf("006380c0_TEST PASS\n");return 0;
+#include <stdlib.h>
+namespace NThingMap { class CThingMapManager { public: void Run() { Clear(); } protected: void Clear(); }; }
+static int g_deleted, g_flags; static const void* g_last;
+struct Map { virtual void* Destroy(unsigned int flags) { ++g_deleted; g_flags += flags; g_last = this; return this; } };
+#define CHECK(x) if (!(x)) { printf("006380c0_TEST FAIL line %d\n", __LINE__); return 1; }
+int main()
+{
+    Map maps[2];
+    unsigned long infos[6] = { (unsigned long)&maps[0], 7, 0, 8, (unsigned long)&maps[1], 9 };
+    unsigned long active[2] = { 1, 2 };
+    unsigned long* header = (unsigned long*)malloc(24); unsigned long* node = (unsigned long*)malloc(24);
+    memset(header, 0, 24); memset(node, 0, 24);
+    header[1] = header[2] = header[3] = (unsigned long)node; node[1] = (unsigned long)header; node[4] = 5;
+    unsigned long manager[15], before[15];
+    for (int i = 0; i < 15; ++i) manager[i] = 0x100 + i;
+    manager[2] = (unsigned long)infos; manager[3] = (unsigned long)(infos + 6);
+    manager[5] = (unsigned long)active; manager[6] = (unsigned long)(active + 2);
+    manager[8] = (unsigned long)header; manager[9] = 1;
+    memcpy(before, manager, sizeof manager);
+    ((NThingMap::CThingMapManager*)manager)->Run();
+    CHECK(g_deleted == 2 && g_flags == 2 && g_last == &maps[1] && infos[0] == 0 && infos[4] == 0 && infos[1] == 7 && infos[3] == 8 && infos[5] == 9)
+    CHECK(manager[3] == (unsigned long)infos && manager[6] == (unsigned long)active)
+    CHECK(manager[9] == 0 && header[1] == 0 && header[2] == (unsigned long)header && header[3] == (unsigned long)header)
+    CHECK(manager[11] == 0 && manager[12] == 0 && manager[13] == 0)
+    before[3] = manager[3]; before[6] = manager[6]; before[9] = before[11] = before[12] = before[13] = 0;
+    CHECK(memcmp(manager, before, sizeof manager) == 0)
+    ((NThingMap::CThingMapManager*)manager)->Run();                           // everything is empty now
+    CHECK(g_deleted == 2 && manager[3] == (unsigned long)infos && manager[9] == 0)
+    header[2] = 0x222; header[3] = 0x333;                                     // a set with the count 0 is left alone
+    ((NThingMap::CThingMapManager*)manager)->Run();
+    CHECK(header[2] == 0x222 && header[3] == 0x333)
+    printf("006380c0_TEST PASS\n");
+    return 0;
 }

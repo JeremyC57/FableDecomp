@@ -1,16 +1,34 @@
-#include <cstdio>
-static int g_i = 0, g_f = 0; struct E { unsigned char b[44]; }; struct Cmp { void* c; };
-template<class S> inline S Lg(S n) { S k; for (k = 0; n != 1; n >>= 1) ++k; return k; }
-static void __fastcall IL(E*, E*, E*, long d, Cmp) { g_i += d; }
-static void __fastcall IS(E*, E*, Cmp) { ++g_f; }
-static void __fastcall UA(E*, E*, E*, Cmp) { g_f += 10; }
-static void __fastcall FS(E* f, E* l, Cmp c) { if (l - f > 16) { IS(f, f + 16, c); UA(f + 16, l, (E*)0, c); } else IS(f, l, c); }
-static void __fastcall So(E* f, E* l, Cmp c) { if (f != l) { IL(f, l, (E*)0, Lg(l - f) * 2, c); FS(f, l, c); } }
+// Links the row object: std::sort hands the range to __introsort_loop with twice its logarithm, then to __final_insertion_sort; both are recorded here.
+#include <stdio.h>
+#include <string.h>
+enum EBodyLocation { NONE };
+class CWoundMorphs { public: class CEntry { public: long words[10]; }; };
+namespace std { template<class A, class B> struct pair { A first; B second; }; }
+template<class K, class V> class CKeyPairCompareLess {};
+
+typedef std::pair<EBodyLocation, CWoundMorphs::CEntry> TEntry;
+typedef CKeyPairCompareLess<EBodyLocation, CWoundMorphs::CEntry> TLess;
+namespace std {
+template<class I, class C> void __fastcall sort(I first, I last, C comp);
+template<class I, class T, class D, class C> void __fastcall __introsort_loop(I first, I last, T*, D depth, C comp);
+template<class I, class C> void __fastcall __final_insertion_sort(I first, I last, C comp);
+}
+static int g_order; static const TEntry *g_f1, *g_l1, *g_f2, *g_l2, *g_type; static int g_depth;
+template<> void __fastcall std::__introsort_loop(TEntry* f, TEntry* l, TEntry* t, int depth, TLess) { g_order = g_order * 10 + 1; g_f1 = f; g_l1 = l; g_type = t; g_depth = depth; }
+template<> void __fastcall std::__final_insertion_sort(TEntry* f, TEntry* l, TLess) { g_order = g_order * 10 + 2; g_f2 = f; g_l2 = l; }
+#define CHECK(x) if (!(x)) { printf("007597c0_TEST FAIL line %d\n", __LINE__); return 1; }
 int main()
 {
-    E a[20]; Cmp c = { 0 }; So(a, a + 20, c); if (g_i != 8 || g_f != 11) { std::printf("007597c0_TEST FAIL\n"); return 1; }
-    So(a, a + 3, c); if (g_i != 10 || g_f != 12) { std::printf("007597c0_TEST FAIL\n"); return 1; }
-
-    std::printf("007597c0_TEST PASS\n");
+    static TEntry a[40]; TLess less;
+    std::sort(a + 1, a + 1, less);
+    CHECK(g_order == 0)
+    std::sort(a, a + 20, less);
+    CHECK(g_order == 12 && g_f1 == a && g_l1 == a + 20 && g_f2 == a && g_l2 == a + 20 && g_type == 0 && g_depth == 8)
+    g_order = 0;
+    std::sort(a + 2, a + 3, less);
+    CHECK(g_order == 12 && g_f1 == a + 2 && g_l2 == a + 3 && g_depth == 0)
+    std::sort(a, a + 3, less);  CHECK(g_depth == 2)
+    std::sort(a, a + 32, less); CHECK(g_depth == 10)
+    printf("007597c0_TEST PASS\n");
     return 0;
 }

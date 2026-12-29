@@ -1,55 +1,50 @@
-// NThingMap::CThingMapManager::Init(CWorld* world, long unused) -- resets the mapwho level table, binds the world, clears the game maps and sizes the 128-unit cell grid to the world map's bounds
-// Leaf: ?Init@CThingMapManager
-// Retail: Fable.exe (TLC, VC7.1) function @ 0x00638540, length 114 bytes (`ret 8`; the second argument is never read).
-// Callees: the namespace-scope level-table initialiser NThingMap::InitLayerInfo @ 0x006379D0 (__fastcall, both PDBs; writes the level globals 0x013BA848/0x013BA84C),
-// the manager's game-map clear @ 0x006380C0 (walks the 8-byte cells at +8; manifest "CShaderResource::CloseShaderBank" is a
-// propagated label), CWorld vtable slot 12 (+0x30, GetWorldMap), CWorldMap vtable slot 13 (+0x34, the world bounds as const C2DBoxI&),
-// the cell vector's resize(n) @ 0x00639810 (manifest "vector<pair<CCharString,long>>::resize" propagated).
-// Layout (retail, local model): CThingMapManager PWorld +0x04, game-map cell vector (8-byte cells) +0x08, grid Width +0x30 / Height +0x34
-// (PDB Dimensions C2DExtentsI at +0x3c; retail containers narrower).
-// Shape: GetWorldMap()->GetBounds() is called once per extent with the inline box GetWidth()/GetHeight() (box in ecx);
-// `/ 128` signed; Height is stored after the
-// resize argument push (Width re-read from the member).
-class C2DBoxI { public:
-    long TLX, TLY, BRX, BRY;
-    long GetWidth() const { return BRX - TLX; }
-    long GetHeight() const { return BRY - TLY; }
-};
-class CWorldMap { public:
-    virtual void v000(); virtual void v001(); virtual void v002(); virtual void v003(); virtual void v004(); virtual void v005(); virtual void v006(); virtual void v007(); virtual void v008(); virtual void v009(); virtual void v010(); virtual void v011(); virtual void v012();
-    virtual const C2DBoxI& GetBounds() const;   // slot 13 (+0x34)
-};
-class CWorld { public:
-    virtual void v000(); virtual void v001(); virtual void v002(); virtual void v003(); virtual void v004(); virtual void v005(); virtual void v006(); virtual void v007(); virtual void v008(); virtual void v009(); virtual void v010(); virtual void v011();
-    virtual CWorldMap* GetWorldMap();           // slot 12 (+0x30)
-};
-namespace NThingMap {
-void __fastcall InitLayerInfo();                // 0x006379D0 (Ego_r / FableWin ?InitLayerInfo@NThingMap@@YIXXZ, a namespace function)
-struct SGameMapCell { void* PMap; long Count; };
-struct CGameMapCellVector {                     // STLport vector<SGameMapCell>
-    SGameMapCell* _M_start;
-    SGameMapCell* _M_finish;
-    SGameMapCell* _M_end_of_storage;
-    void resize(unsigned int n);                // 0x00639810
-};
-class CThingMapManager { public:
-    void*              __vftable;               // +0x00
-    CWorld*            PWorld;                  // +0x04
-    CGameMapCellVector Cells;                   // +0x08
-    unsigned char      _pad14[0x30 - 0x14];
-    long               Width;                   // +0x30
-    long               Height;                  // +0x34
-    void ClearGameMaps();                       // 0x006380C0
-    void Init(CWorld* world, long unused);
-};
+// NThingMap::CThingMapManager::Init(CWorld* world, long) -- sets up the layer table, keeps the world, clears the maps and makes the grid of 128-unit cells that covers the world map
+// Leaf: ?Init@CThingMapManager@NThingMap@@QAEXPAVCWorld@@J@Z
+// Retail: Fable.exe (TLC, VC7.1) function @ 0x00638540, length 114 bytes (`ret 8`; the second argument is never read). Name: Ego_r.pdb and FableWin.pdb.
+// Callees: NThingMap::InitLayerInfo 0x006379D0, Clear 0x006380C0, CWorld::GetWorldMap (slot 12), CWorldMap::GetDimensions (slot 13), vector<CThingMapInfo>::resize(n)
+//   0x00639810.
+// Layout: the shared engine/CThingMapManager.h: PWorld +0x04, ThingMaps +0x08, Dimensions +0x30.
+// Shape: the box is asked for once per extent; `/ 128` signed; Dimensions.Y is stored after the push of the resize argument.
+#define FABLE_RETAIL_STLP_VECTOR_RESIZE_ONE_DECL   // retail calls vector<CThingMapInfo>::resize(n) 0x00639810
+#define FABLE_RETAIL_CTHINGMAPMANAGER_PLACE_PASS27
+#define FABLE_RETAIL_CTHINGMAP_INITLAYERINFO
+#define FABLE_RETAIL_C2DBOXI_GETWIDTH
+#define FABLE_RETAIL_C2DBOXI_GETHEIGHT
+#define FABLE_RETAIL_CTCBASE
+#define FABLE_RETAIL_CTHING
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_CTCMAPWHO
+#define FABLE_RETAIL_CTCMAPWHO_PASS22_SHARED_NODE
+#define FABLE_RETAIL_CTCMAPWHO_SETINMAP
+#define FABLE_RETAIL_MAP_VALIDATE
+#define FABLE_RETAIL_CTHINGMAPMANAGER
+#define FABLE_RETAIL_CTCPHYSICSBASE
+#define FABLE_RETAIL_C3DVECTOR
+#define FABLE_RETAIL_C3DVECTOR_TO2D
+#define FABLE_RETAIL_C2DVECTOR
+#define FABLE_RETAIL_ASSERT_DEAD_ARM
+#define FABLE_RETAIL_CTHINGMAP_LAYERINFO
+#define FABLE_RETAIL_C2DCOORDI_TOFLOAT
+#define FABLE_RETAIL_C2DCOORDI_NOTEQUAL
+#define FABLE_RETAIL_C2DCOORDI_ORIGINAL_COMPARE_PASS27
+#include "fable_assert.h"
+#include "engine/CThing.h"
+#include "engine/CTCMapwho.h"
+#include "engine/CTCPhysicsBase.h"
+#define FABLE_RETAIL_CTHINGMAPMANAGER_INIT
+#define FABLE_RETAIL_CTHINGMAPMANAGER_CLEAR_DECL
+#include "engine/CThingMapManager.h"
+#define FABLE_RETAIL_CWORLD
+#define FABLE_RETAIL_CWORLDMAP
+#include "engine/CWorld.h"
+#include "engine/CWorldMap.h"
 
-void CThingMapManager::Init(CWorld* world, long unused)
+void NThingMap::CThingMapManager::Init(CWorld* world, long)
 {
-    InitLayerInfo();
+    NThingMap::InitLayerInfo();
     PWorld = world;
-    ClearGameMaps();
-    Width = world->GetWorldMap()->GetBounds().GetWidth() / 128;
-    Height = world->GetWorldMap()->GetBounds().GetHeight() / 128;
-    Cells.resize(Width * Height);
-}
+    Clear();
+    Dimensions.X = world->GetWorldMap().GetDimensions().GetWidth() / 128;
+    Dimensions.Y = world->GetWorldMap().GetDimensions().GetHeight() / 128;
+    ThingMaps.resize(Dimensions.X * Dimensions.Y);
 }

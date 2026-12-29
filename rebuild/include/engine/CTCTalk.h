@@ -86,6 +86,10 @@ public:
     void PlayRandomLipMovement();                                        // 0x006E2A50
     float GetCurrentSpeechDuration() const;                              // 0x006E2840
     void SetAttitude(EConversationAttitude attitude) { Attitude = attitude; }
+#ifdef FABLE_RETAIL_CTCTALK_GETATTITUDE_DECL
+    // Ego_r.pdb / FableWin.pdb ?GetAttitude@CTCTalk@@QBE?AW4EConversationAttitude@@XZ (public, const). Declaration only.
+    EConversationAttitude GetAttitude() const;                              // 0x006E3180
+#endif
 #endif
 #ifdef FABLE_RETAIL_CTCTALK_PLAYSPEECH
     // Nested opt-in (wf10 row 0x006E3580 PlaySpeech): Ego_r.pdb / FableWin.pdb ?PlayLipMovement@CTCTalk@@QAEXAAVCASoundBank@@J@Z (0x006E29A0),

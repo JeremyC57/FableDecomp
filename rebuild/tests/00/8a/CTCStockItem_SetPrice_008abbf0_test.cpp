@@ -1,74 +1,22 @@
-// Behaviour test for CTCStockItem::SetPrice (0x008ABBF0): the price is stored; the price-tag primitive is notified when
-// this is its last handle, its reference dropped and the handle emptied.
-#include <cstdio>
-
-class CEnginePrimitiveHandle;
-static int g_notified = 0, g_destroyed = 0;
-static CEnginePrimitiveHandle* g_notifiedHandle = 0;
-
-class CEnginePersistentPrimitiveBase {
-public:
-    long RefCount;
-    virtual ~CEnginePersistentPrimitiveBase() { }
-    virtual void Destroy() { ++g_destroyed; }
-    virtual void OnLastHandleReleased(CEnginePrimitiveHandle* handle) { ++g_notified; g_notifiedHandle = handle; }
-    void Release() { if (--RefCount == 0) Destroy(); }
-};
-
-class CIVCountedPointer {
-public:
-    CEnginePersistentPrimitiveBase* Object;
-    CEnginePersistentPrimitiveBase* operator->() const { return Object; }
-    bool IsUnique() const { return Object != 0 && Object->RefCount == 1; }
-    CIVCountedPointer& operator=(int)
-    {
-        if (Object) {
-            Object->Release();
-            Object = 0;
-        }
-        Object = 0;
-        return *this;
-    }
-};
-
-class CEnginePrimitiveHandle {
-public:
-    CIVCountedPointer Data;
-    void Release()
-    {
-        if (Data.IsUnique())
-            Data->OnLastHandleReleased(this);
-        Data = 0;
-    }
-};
-
-class CTCStockItem { public:
-    bool                   ForSale;
-    long                   Price;
-    CEnginePrimitiveHandle PrimHandle;
-    CEnginePrimitiveHandle& GetPrimHandle() { return PrimHandle; }
-    void SetPrice(long price);
-};
-
-void CTCStockItem::SetPrice(long price)
-{
-    Price = price;
-    GetPrimHandle().Release();
-}
-
+// Links the row object: CTCStockItem::SetPrice: the price is kept, the price tag is told when this is its last handle, then let go.
+#include <stdio.h>
+#include <string.h>
+struct Primitive { long refs; virtual void s0() { ++bad; } virtual void Destroy() { ++destroyed; } virtual void s2() { ++bad; } virtual void Last(void* handle) { ++told; last = handle; refsThen = refs; }
+    int bad, destroyed, told; long refsThen; void* last; };
+class CTCStockItem { public: void SetPrice(long price); };
+#define CHECK(x) if (!(x)) { printf("008abbf0_TEST FAIL line %d\n", __LINE__); return 1; }
 int main()
 {
-    CEnginePersistentPrimitiveBase prim; prim.RefCount = 2;
-    CTCStockItem item; item.Price = 0; item.PrimHandle.Data.Object = &prim;
-    item.SetPrice(150);                                     // shared primitive: no notification
-    if (item.Price != 150 || g_notified || g_destroyed || prim.RefCount != 1 || item.PrimHandle.Data.Object) { std::printf("008abbf0_TEST FAIL\n"); return 1; }
-    item.PrimHandle.Data.Object = &prim;                    // now the last handle
-    item.SetPrice(75);
-    if (item.Price != 75 || g_notified != 1 || g_notifiedHandle != &item.PrimHandle || g_destroyed != 1 || item.PrimHandle.Data.Object) {
-        std::printf("008abbf0_TEST FAIL\n"); return 1;
-    }
-    item.SetPrice(5);                                       // empty handle
-    if (item.Price != 5 || g_notified != 1) { std::printf("008abbf0_TEST FAIL\n"); return 1; }
-    std::printf("008abbf0_TEST PASS\n");
+    Primitive tag; tag.refs = 2; tag.bad = tag.destroyed = tag.told = 0; tag.last = 0;
+    CHECK(((unsigned long*)&tag)[1] == 2)
+    unsigned long item[9], before[9]; for (int i = 0; i < 9; ++i) before[i] = item[i] = 0x100 + i;
+    item[6] = (unsigned long)&tag; before[6] = 0;
+    before[4] = 150; ((CTCStockItem*)item)->SetPrice(150);                     // another handle holds the tag too
+    CHECK(memcmp(item, before, sizeof item) == 0 && tag.refs == 1 && tag.told == 0 && tag.destroyed == 0)
+    item[6] = (unsigned long)&tag; before[4] = 75; ((CTCStockItem*)item)->SetPrice(75);
+    CHECK(memcmp(item, before, sizeof item) == 0 && tag.refs == 0 && tag.told == 1 && tag.last == item + 5 && tag.refsThen == 1 && tag.destroyed == 1)
+    before[4] = 5; ((CTCStockItem*)item)->SetPrice(5);                         // no tag
+    CHECK(memcmp(item, before, sizeof item) == 0 && tag.told == 1 && tag.destroyed == 1 && tag.bad == 0)
+    printf("008abbf0_TEST PASS\n");
     return 0;
 }

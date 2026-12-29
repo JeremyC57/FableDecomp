@@ -1,0 +1,5 @@
+# leaf ?resize@?$CSmallVector@VCEntry@CThingComponentSet@@$07@@QAEXJABVCEntry@CThingComponentSet@@@Z  source_a=yes  
+EQ	EQ	004038c0	a,b,c	pickany	48	48	y	y	??_H@YGXPAXIHP6EPAX0@Z@Z
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	?GetSize@?$CSmallVector@VCEntry@CThingComponentSet@@$07@@IBEJXZ
+NOADDR	NOADDR	-	-	pickany	15	-	n	n	?Min@?$CSmallVector@VCEntry@CThingComponentSet@@$07@@KIABJABJ0@Z
+NOADDR	NOADDR	-	-	pickany	26	-	n	n	?Clear@?$CSmallVector@VCEntry@CThingComponentSet@@$07@@IAEXXZ

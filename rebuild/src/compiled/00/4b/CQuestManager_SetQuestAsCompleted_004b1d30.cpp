@@ -1,5 +1,8 @@
 // CQuestManager::SetQuestAsCompleted -- finish a registered quest and award its quest card.
 // Leaf: ?SetQuestAsCompleted@CQuestManager@@QAE_NABVCCharString@@_N11@Z
+// Retail: Fable.exe (TLC, VC7.1) @ 0x004B1D30, 1352 bytes.
+// This file also holds RemoveAvailableQuestCardType (0x004B02F0) and SetQuestAsFailed (0x004B2280). All three stand in quest_manager.cpp (FableWin.pdb), and the two
+// others expand RemoveAvailableQuestCardType, so they need its body in their own source file. The rows of 0x004B02F0 and 0x004B2280 include this file.
 // Flags: none
 #define FABLE_RETAIL_ASSERT_DEAD_ARM
 #define FABLE_RETAIL_CQUESTMANAGER_COMPLETE_PASS26
@@ -188,4 +191,35 @@ bool CQuestManager::SetQuestAsCompleted(const CCharString& script_name, bool dis
         return true;
     }
     return false;
+}
+
+bool CQuestManager::SetQuestAsFailed(const CCharString& script_name,bool display_screen,const CWideString& reason,bool offer_teleport_to_guild)
+{
+ long index=GetIndexFromRegisteredQuest(script_name);
+ if(index>-1) {
+  World.GetMessageEventManager().AddMessage(MESSAGE_EVENT_QUEST_FAILED_BEFORE_SCREEN_SHOWN,50,C3DVector(0,0,0),0,0,0,0,index);
+  if(!display_screen)
+   World.GetMessageEventManager().AddMessage(MESSAGE_EVENT_QUEST_FAILED,50,C3DVector(0,0,0),0,0,0,0,index);
+  CThingPlayerCreature* phero=CMainGameComponent::Get()->GetPlayerManager().GetMainPlayer().GetPControlledCreature();
+  if(IS_THING_ALIVE(phero)) {
+   if(display_screen) {
+    CTCQuestCompletionUI* ptc_ui;
+    phero->GetTC(&ptc_ui);
+    ptc_ui->Activate((CTCQuestCompletionUI::CompletionType)2,script_name,false,reason,offer_teleport_to_guild);
+   } else OnQuestFinishScreenDisplayed(script_name);
+   CThing* pquest_card=GetActiveQuestCardFromScriptName(script_name);
+   if(pquest_card) {
+    CTCQuestCard* ptc_quest_card;
+    pquest_card->GetTC(&ptc_quest_card);
+    if(ptc_quest_card)ptc_quest_card->SetAsFinished(true);
+    CTCHeroStats* ptc_hero_stats;
+    phero->GetTC(&ptc_hero_stats);
+    ptc_hero_stats->SetNumFailedAQuest(ptc_hero_stats->GetNumFailedAQuest()+1);
+    RemoveAvailableQuestCardType(pquest_card->GetDefName());
+   }
+   RemoveActiveQuestCardAndMakeAvailableAgain(script_name,false);
+  }
+  return true;
+ }
+ return false;
 }

@@ -1,0 +1,16 @@
+??$GFDebugPDynamicCast@PBVCTCBase@@PBVCTCTargeted@@@@YIPBVCTCTargeted@@PBVCTCBase@@PBV0@@Z
+??$PeekTC@$$CBVCTCTargeted@@@CThing@@QBE_NPAPBVCTCTargeted@@@Z
+??$iter_swap@PAPAVCThing@@PAPAV1@@std@@YAXPAPAVCThing@@0@Z
+??$swap@PAVCThing@@@std@@YAXAAPAVCThing@@0@Z
+?Find@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@@@QBEPBU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@ABW4ETCInterfaceType@@@Z
+?GetTargetingFlags@CTCTargeted@@QBEKXZ
+?IsDead@CThing@@QBE_NXZ
+?StatGetInterfaceType@CTCTargeted@@SI?AW4ETCInterfaceType@@XZ
+?_M_getword@?$_Base_bitset@$08@std@@QBEKI@Z
+?_S_maskbit@?$_Base_bitset@$08@std@@SAKI@Z
+?_S_whichbit@?$_Base_bitset@$08@std@@SAII@Z
+?_S_whichword@?$_Base_bitset@$08@std@@SAII@Z
+?_Unchecked_test@?$bitset@$0BBC@@std@@QBE_NI@Z
+?__stl_throw_out_of_range@std@@YAXPBD@Z
+?begin@?$vector@U?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@V?$allocator@U?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@@2@@std@@QBEPBU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@2@XZ
+?end@?$vector@U?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@V?$allocator@U?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@@2@@std@@QBEPBU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@2@XZ

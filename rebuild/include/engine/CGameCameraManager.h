@@ -419,6 +419,10 @@ class CThing; class C3DVector;
 #pragma pack(push, 1)
 class CGameCameraManager {
 public:
+#ifdef FABLE_RETAIL_CGAMECAMERAMANAGER_GETNOCONTROLMOVEMENTTIME_DECL
+    // Ego_r.pdb / FableWin.pdb ?GetNoControlMovementTime@CGameCameraManager@@QBEMXZ, out of line in retail. Declaration only.
+    float GetNoControlMovementTime() const;                  // 0x00697710
+#endif
 #ifdef FABLE_RETAIL_RUMBLE_ACTIVATION_PASS33
     void SetEarthquakeAt(const C3DVector&, float strength, float length, bool global);
 #endif

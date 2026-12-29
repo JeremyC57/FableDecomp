@@ -12,6 +12,8 @@ extern "C" void* __fastcall r23_get(void* self, int edx_unused, unsigned long cr
 // CCRC::Calc (0x004014A0), called by GetPDefClassInfo(const CCharString&); this fixture stands in for it and is never reached here.
 extern "C" unsigned long __fastcall fixture_crc_calc(unsigned long seed, const void* data, unsigned long count) { (void)data; (void)count; return seed; }
 #pragma comment(linker, "/alternatename:?Calc@CCRC@@SIKKPBXK@Z=@fixture_crc_calc@12")
+extern "C" const char fixture_null_char = 0;                          // CCharString::NullChar 0x0129AAF4: the unit names it, this function does not read it
+#pragma comment(linker, "/alternatename:?NullChar@CCharString@@1DB=_fixture_null_char")
 int main(void)
 {
     static const unsigned long keys[5] = { 10, 20, 35, 1000, 0xF0000000ul };

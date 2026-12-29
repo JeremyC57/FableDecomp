@@ -1,55 +1,47 @@
-// NThingMap::CThingMapManager::Clear() -- delete thing maps, empty active lookups and reset map dimensions/counters
-// Leaf: Clear
-// Retail006380C0,188 bytes ending ret0063817B;4 following int3 bytes excluded.
-// Propagated CShaderResource::CloseShaderBank owner wrong: native Init00638540 calls this,
-// matching PDB NThingMap::CThingMapManager::Clear. Shared donor fields reconcile16-byte
-// containers to retail12: ThingMaps8,ActiveThingMaps14,ActiveGameMaps20,NoThings2c,Dimensions30.
-//8-byte CThingMapInfo=(PThingMap,RefCount), actual virtual dtor slot0; set Erase004A9CB0.
-// Binder port (run erase, 2026-12-08): ActiveGameMaps (Ego_r set<long,std::less<long>,std::allocator<long> >, retail +0x20) is the shared
-//   STLport std::set<long> of stlport/fable_map.h, cleared through its inline clear(), so the erase call binds std::_Rb_tree<long,...>::_M_erase
-//   0x004A9CB0 by its STLport spelling (was the made-up ?Erase@CActiveGameMapsSet@NThingMap@@QAEXPAUNode@12@@Z). Self and view unchanged.
-#include <string.h>
-#include "engine/CThingMapManager.h"
+// NThingMap::CThingMapManager::Clear() -- deletes the thing maps, empties the lists of active maps and sets the counters and the dimensions back to 0
+// Leaf: ?Clear@CThingMapManager@NThingMap@@IAEXXZ
+// Retail: Fable.exe (TLC, VC7.1) @ 0x006380C0, 188 bytes. Name: Ego_r.pdb and FableWin.pdb. Caller: Init 0x00638540.
+// Layout: the shared engine/CThingMapManager.h: ThingMaps +0x08, ActiveThingMaps +0x14, ActiveGameMaps +0x20, NoThings +0x2C, Dimensions +0x30.
+// Callees: the virtual destructor of CThingMap (slot 0), memmove, std::_Rb_tree<long, ...>::_M_erase 0x004A9CB0 (inside std::set<long>::clear).
 #define FABLE_RETAIL_STLP_TREE_ERASE   // STLport _set.h clear() (`_M_t.clear()`)
 #define FABLE_RETAIL_STLP_TREE_MERASE_NOINLINE   // retail calls _M_erase 0x004A9CB0 out of line (no recursion level in place)
-#include "stlport/fable_map.h"
-namespace NThingMap {
-class CThingMap { public:virtual ~CThingMap();};
-struct CThingMapInfo {CThingMap* PThingMap;long RefCount;};
-template<class T> struct CThingMapArray {
-    T* Start;T* Finish;T* End;
-    unsigned long size()const {return Finish-Start;}
-    T& operator[](unsigned long i) {return Start[i];}
-};
-struct CThingMapInfoArray : CThingMapArray<CThingMapInfo> {
-    static CThingMapInfo* Copy(CThingMapInfo* first,CThingMapInfo* last,CThingMapInfo* result) {
-        for(long n=last-first;n>0;--n,++first,++result) *result=*first;
-        return result;
+#define FABLE_RETAIL_C2DEXTENTSI_INITIALISE
+#define FABLE_RETAIL_CTHINGMAPMANAGER_PLACE_PASS27
+#define FABLE_RETAIL_CTCBASE
+#define FABLE_RETAIL_CTHING
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_CTCMAPWHO
+#define FABLE_RETAIL_CTCMAPWHO_PASS22_SHARED_NODE
+#define FABLE_RETAIL_CTCMAPWHO_SETINMAP
+#define FABLE_RETAIL_MAP_VALIDATE
+#define FABLE_RETAIL_CTHINGMAPMANAGER
+#define FABLE_RETAIL_CTCPHYSICSBASE
+#define FABLE_RETAIL_C3DVECTOR
+#define FABLE_RETAIL_C3DVECTOR_TO2D
+#define FABLE_RETAIL_C2DVECTOR
+#define FABLE_RETAIL_ASSERT_DEAD_ARM
+#define FABLE_RETAIL_CTHINGMAP_LAYERINFO
+#define FABLE_RETAIL_C2DCOORDI_TOFLOAT
+#define FABLE_RETAIL_C2DCOORDI_NOTEQUAL
+#define FABLE_RETAIL_C2DCOORDI_ORIGINAL_COMPARE_PASS27
+#include "fable_assert.h"
+#include "engine/CThing.h"
+#include "engine/CTCMapwho.h"
+#include "engine/CTCPhysicsBase.h"
+#define FABLE_RETAIL_CTHINGMAPMANAGER_CLEAR_DECL
+#include "engine/CThingMapManager.h"
+
+void NThingMap::CThingMapManager::Clear()
+{
+    for (unsigned long i = 0; i < ThingMaps.size(); ++i) {
+        if (ThingMaps[i].PThingMap) {
+            delete ThingMaps[i].PThingMap;
+            ThingMaps[i].PThingMap = 0;
+        }
     }
-    void Clear() {Finish=Copy(Finish,Finish,Start);}
-};
-struct CActiveThingMapsArray : CThingMapArray<CThingMapInfo*> {
-    static CThingMapInfo** Copy(CThingMapInfo** first,CThingMapInfo** last,CThingMapInfo** result) {
-        if(first==last) return result;
-        long bytes=(char*)last-(char*)first;
-        return (CThingMapInfo**)((char*)memmove(result,first,bytes)+bytes);
-    }
-    void Clear() {Finish=Copy(Finish,Finish,Start);}
-};
-struct C2DExtentsI {long X,Y;C2DExtentsI() {} C2DExtentsI(long x,long y):X(x),Y(y) {} void Set(long x,long y) {X=x;Y=y;}};
-struct CThingMapManagerClearView {
-    void* VTable;CWorld* PWorld;
-    CThingMapInfoArray ThingMaps;
-    CActiveThingMapsArray ActiveThingMaps;
-    std::set<long> ActiveGameMaps;
-    long NoThings;C2DExtentsI Dimensions;
-    void Clear();
-};
-void CThingMapManagerClearView::Clear() {
-    for(unsigned long i=0;i<ThingMaps.size();++i) {
-        if(ThingMaps[i].PThingMap) {delete ThingMaps[i].PThingMap;ThingMaps[i].PThingMap=0;}
-    }
-    ThingMaps.Clear();ActiveThingMaps.Clear();ActiveGameMaps.clear();
-    NoThings=0;Dimensions.Set(0,0);
-}
+    ThingMaps.clear();
+    ActiveThingMaps.clear();
+    ActiveGameMaps.clear();
+    NoThings = 0;
+    Dimensions.Initialise(0, 0);
 }

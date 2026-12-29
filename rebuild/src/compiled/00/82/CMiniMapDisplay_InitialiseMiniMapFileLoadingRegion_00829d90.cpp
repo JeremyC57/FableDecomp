@@ -1,10 +1,10 @@
-// CMiniMapDisplay::InitialiseMiniMapFileLoading_Region(const CWorldRegion* region, const CCharString& levelName, bool regenerate)
+// CMiniMapDisplay::InitialiseMiniMapFileLoading_Region(const CRegion& region, const CCharString& levelName, bool regenerate)
 //   -- reset the region minimap, make sure both minimap directories exist, size it for the region on the world map, then
 //   build "<region name>.tga" in the cache and data directories and the level's "Data\\Levels\\<level>.wld" time stamp:
 //   a data-directory TGA (else a cache-directory TGA) is loaded unless `regenerate` is set and the .wld is newer, in which
 //   case the minimap is generated into the cache path; with neither file it is generated only when `regenerate` is set;
 //   a loaded minimap builds its texture, which is kept at +0x50, and frees its data
-// Leaf: ?InitialiseMiniMapFileLoading_Region@CMiniMapDisplay@@QAEXPBUCWorldRegion@@ABVCCharString@@_N@Z
+// Leaf: ?InitialiseMiniMapFileLoading_Region@CMiniMapDisplay@@QAEXABVCRegion@@ABVCCharString@@_N@Z
 // Naming wave 18: the global stand-in g_pMainGameComponent (0x013B86A0) is the protected static CMainGameComponent::PMainGameComponent, read through the
 //   inline static accessor Get() as retail code outside the class does (name-only: the bytes are unchanged).
 // Retail: Fable.exe (TLC, VC7.1) @ 0x00829D90, 648 bytes (`ret 0Ch`).
@@ -27,21 +27,21 @@
 //   `dynamic initializer for '...'`, defining rows named by agentFAM09):
 //   0x013BAF38 minimapFilePathArtist (global; initializer 0x0121F530), was g_MiniMapDataDirectory.
 //   0x013BAF3C minimapFilePathProgmr (global; initializer 0x0121F550), was g_MiniMapCacheDirectory.
-class CWideString { public:
-    void* Data;
-    CWideString(const unsigned short* text);            // 0x0099B6B0
-    ~CWideString();                                     // 0x0099B510
-};
-CWideString __fastcall operator+(const CWideString& a, const CWideString& b);      // 0x0099BE70
-CWideString __fastcall operator+(const CWideString& a, const unsigned short* b);   // 0x0099BF30
-
-class CCharString { public:
-    void* Data;
-    CCharString(const CCharString& other);              // 0x0099EC30
-    ~CCharString();                                     // 0x0099EAE0
-    CWideString ToWideString() const;                   // 0x0099E480
-};
-CCharString __fastcall operator+(const CCharString& a, const char* b);   // 0x0099F600
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_CWIDESTRING
+#define FABLE_RETAIL_DEF_CLASS_BASE
+#define FABLE_RETAIL_CREGION
+#define FABLE_RETAIL_CWORLD
+#define FABLE_RETAIL_CWORLDMAP
+#define FABLE_RETAIL_CMAINGAMECOMPONENT
+#define FABLE_RETAIL_CMAINGAMECOMPONENT_WORLD
+#define FABLE_RETAIL_CMAINGAMECOMPONENT_GETWORLD
+#include "fable_string.h"
+#include "stlport/fable_containers.h"
+#include "engine/CRegion.h"
+#include "engine/CWorld.h"
+#include "engine/CWorldMap.h"
+#include "engine/CMainGameComponent.h"
 
 
 class CDateAndTime { public:
@@ -64,43 +64,24 @@ class CAFile { public:
 extern CWideString minimapFilePathArtist;              // 0x013BAF38
 extern CWideString minimapFilePathProgmr;             // 0x013BAF3C
 
-class CWorldMap;
-class CWorld { public:
-    virtual void v00(); virtual void v01(); virtual void v02(); virtual void v03(); virtual void v04();
-    virtual void v05(); virtual void v06(); virtual void v07(); virtual void v08(); virtual void v09();
-    virtual void v10(); virtual void v11(); virtual void v12();
-    virtual CWorldMap* GetWorldMap();                   // slot 13
-};
-class CMainGameComponent {
-protected:
-    static CMainGameComponent* PMainGameComponent;      // 0x013B86A0 ?PMainGameComponent@CMainGameComponent@@1PAV1@A (protected static; ESTABLISHED_SPELLINGS)
-public:
-    static CMainGameComponent* __fastcall Get() { return PMainGameComponent; }   // Ego_r / FableWin ?Get@CMainGameComponent@@SIPAV1@XZ (inline)
-private: public:
-    unsigned char _pad[0x24];
-    CWorld* World;                                      // +0x24
-};
 
-static inline CWideString ToWide(CCharString text)
+static inline CWideString GetRegionMinimapTGAName(const CRegion& region)
 {
-    return text.ToWideString();
+    CCharString name = region.GetName();
+    CCharString filename = name + ".tga";
+    return filename.ToWideString();
 }
 
-struct CWorldRegion {
-    unsigned char _pad[0x18];
-    CCharString Name;                                   // +0x18
-    CCharString GetName() const { return Name; }
-};
 
 class CTexture;
 struct CRegionMinimap {
     void Initialise();                                                      // 0x0066DBB0
-    void InitialiseRegionMinimapSize(const CWorldMap& map, const class CRegion& region);   // 0x0066CC40
+    void InitialiseRegionMinimapSize(const CWorldMap& map, const CRegion& region);   // 0x0066CC40
     void LoadRegionMinimapTGAFile(const CWideString& path);                 // 0x0066CA80
     void CreateRegionMinimapTGAFile(const CWorldMap& worldMap, const CWideString& filename);   // 0x0066DC50 (Ego_r.pdb / FableWin.pdb)
     bool IsValid() const;                                                   // 0x0066C610
     void InitialiseTexture();                                               // 0x0066CB00
-    CTexture* GetTexture() const;                                           // 0x0066CAF0
+    CTexture* GetRegionMinimapTexture();                                           // 0x0066CAF0
     void ReleaseSurface();                                                  // 0x0066C7A0 (Ego_r.pdb / FableWin.pdb)
 };
 
@@ -108,10 +89,10 @@ class CMiniMapDisplay { public:
     unsigned char _pad[0x50];
     CTexture* RegionTexture;                            // +0x50
     CRegionMinimap RegionMinimap;                       // +0x54
-    void InitialiseMiniMapFileLoading_Region(const CWorldRegion* region, const CCharString& levelName, bool regenerate);
+    void InitialiseMiniMapFileLoading_Region(const CRegion& region, const CCharString& levelName, bool regenerate);
 };
 
-void CMiniMapDisplay::InitialiseMiniMapFileLoading_Region(const CWorldRegion* region, const CCharString& levelName,
+void CMiniMapDisplay::InitialiseMiniMapFileLoading_Region(const CRegion& region, const CCharString& levelName,
                                                           bool regenerate)
 {
     RegionMinimap.Initialise();
@@ -119,9 +100,9 @@ void CMiniMapDisplay::InitialiseMiniMapFileLoading_Region(const CWorldRegion* re
         CAFile::CreateDirectoryW(minimapFilePathArtist);
     if (!CAFile::PathExists(minimapFilePathProgmr))
         CAFile::CreateDirectoryW(minimapFilePathProgmr);
-    CWorldMap* worldMap = CMainGameComponent::Get()->World->GetWorldMap();
-    RegionMinimap.InitialiseRegionMinimapSize(*worldMap, *reinterpret_cast<const CRegion*>(region));
-    CWideString tgaName = ToWide(region->GetName() + ".tga");
+    const CWorldMap& worldMap = CMainGameComponent::Get()->PeekWorld().PeekWorldMap();
+    RegionMinimap.InitialiseRegionMinimapSize(worldMap, region);
+    CWideString tgaName = GetRegionMinimapTGAName(region);
     CWideString cachePath = minimapFilePathProgmr + tgaName;
     CWideString dataPath = minimapFilePathArtist + tgaName;
     CDateAndTime cacheTime;
@@ -131,20 +112,20 @@ void CMiniMapDisplay::InitialiseMiniMapFileLoading_Region(const CWorldRegion* re
     if (CAFile::PathExists(dataPath)) {
         dataTime = CAFile::GetFileModifiedTime(dataPath);
         if (regenerate && wldTime > dataTime)
-            RegionMinimap.CreateRegionMinimapTGAFile(*worldMap, cachePath);
+            RegionMinimap.CreateRegionMinimapTGAFile(worldMap, cachePath);
         else
             RegionMinimap.LoadRegionMinimapTGAFile(dataPath);
     } else if (CAFile::PathExists(cachePath)) {
         cacheTime = CAFile::GetFileModifiedTime(cachePath);
         if (regenerate && wldTime > cacheTime)
-            RegionMinimap.CreateRegionMinimapTGAFile(*worldMap, cachePath);
+            RegionMinimap.CreateRegionMinimapTGAFile(worldMap, cachePath);
         else
             RegionMinimap.LoadRegionMinimapTGAFile(cachePath);
     } else if (regenerate)
-        RegionMinimap.CreateRegionMinimapTGAFile(*worldMap, cachePath);
+        RegionMinimap.CreateRegionMinimapTGAFile(worldMap, cachePath);
     if (RegionMinimap.IsValid()) {
         RegionMinimap.InitialiseTexture();
-        RegionTexture = RegionMinimap.GetTexture();
+        RegionTexture = RegionMinimap.GetRegionMinimapTexture();
         RegionMinimap.ReleaseSurface();
     }
 }

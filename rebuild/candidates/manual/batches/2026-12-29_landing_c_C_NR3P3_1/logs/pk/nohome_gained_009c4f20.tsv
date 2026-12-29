@@ -1,0 +1,8 @@
+??0?$_List_iterator@VCActiveFile@CFileInstaller@@U?$_Nonconst_traits@VCActiveFile@CFileInstaller@@@std@@@std@@QAE@PAU_List_node_base@1@@Z
+??1?$_STLP_alloc_proxy@PAU?$_List_node@PAVCActiveRead@CFileInstaller@@@std@@U12@V?$allocator@U?$_List_node@PAVCActiveRead@CFileInstaller@@@std@@@2@@std@@QAE@XZ
+??1?$_STLP_alloc_proxy@PAU?$_List_node@VCPendingWrite@CFileInstaller@@@std@@U12@V?$allocator@U?$_List_node@VCPendingWrite@CFileInstaller@@@std@@@2@@std@@QAE@XZ
+??1?$allocator@U?$_List_node@PAVCActiveRead@CFileInstaller@@@std@@@std@@QAE@XZ
+??1?$allocator@U?$_List_node@VCPendingWrite@CFileInstaller@@@std@@@std@@QAE@XZ
+??D?$_List_iterator@VCActiveFile@CFileInstaller@@U?$_Nonconst_traits@VCActiveFile@CFileInstaller@@@std@@@std@@QBEAAVCActiveFile@CFileInstaller@@XZ
+?begin@?$list@VCActiveFile@CFileInstaller@@V?$allocator@VCActiveFile@CFileInstaller@@@std@@@std@@QAE?AU?$_List_iterator@VCActiveFile@CFileInstaller@@U?$_Nonconst_traits@VCActiveFile@CFileInstaller@@@std@@@2@XZ
+?erase@?$list@VCActiveFile@CFileInstaller@@V?$allocator@VCActiveFile@CFileInstaller@@@std@@@std@@QAE?AU?$_List_iterator@VCActiveFile@CFileInstaller@@U?$_Nonconst_traits@VCActiveFile@CFileInstaller@@@std@@@2@U32@@Z

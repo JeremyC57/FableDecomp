@@ -1,146 +1,72 @@
-#include "fable_compiler.h"
-#include <cstdio>
-#include <cstring>
-#if !defined(_MSC_VER)
-#define __int64 long long
-#define __fastcall
-#define __cdecl
-#define __stdcall
-#define __forceinline inline
-#define __declspec(x)
-#endif
-#if !defined(_MSC_VER)
-#include <stdint.h>
-#undef __int64
-#define __int64 int64_t
-#define long int  /* the retail stream fields and reads are 4 bytes */
-#define memcpy test_memcpy
-extern "C" void* test_memcpy(void* d, const void* s, unsigned int n) { return std::memmove(d, s, n); }
-#endif
-// CThingComponentSet::TransferBinaryIn(CMemoryDataInputStream* stream) -- read the entry count, resize the entry vector to it (new entries default), read the raw 9-byte entries over it and skip the end marker
-// Leaf: TransferBinaryIn
-// Retail: Fable.exe (TLC, VC7.1) function @ 0x008707A0, length 327 bytes (`ret 4`). The inverse of the landed
-//   CThingComponentSet::TransferBinaryOut (0x008708F0: count, raw entries, end marker 0x01AB6CCE).
-// Callees: CSmallVector<CThingComponentSet::CEntry, 8>::resize(long, const CEntry&) @ 0x00870370 (as landed 0x00870480;
-//   manifest label names the CANavQuadTreeNode instantiation, propagated), CDataInputStream::ReadWithSrcChunkOverflow
-//   @ 0x00993CA0 (when the current chunk runs out).
-// Layout: Entries.Start +0, Entries.Size (signed char) +4, CEntry 9 bytes packed (Ego_r.pdb, as the landed siblings);
-//   CMemoryDataInputStream position +4, chunk read pointer +0xC, bytes left in the chunk +0x14 (as landed 0x007AD7F0).
-// Shape: the inlined stream Read (64-bit position range check, inline memcpy or the overflow call) three times; the count
-//   is homed in the dead stream-argument slot, the end marker's value is never used (its copy is dropped); the byte count
-//   of the entry read is tested `> 0` first; the chunk test is written `size <= m_remaining` (`cmp size,[+14h] ; jg`).
-extern "C" void* __cdecl memcpy(void* dest, const void* src, unsigned int bytes);
-#pragma intrinsic(memcpy)
-
-#pragma pack(push, 1)
-class CDefString { public:
-    long TablePos;
-    CDefString() : TablePos(-1) { }
+// Behaviour test for 0x008707A0 CThingComponentSet::TransferBinaryIn(CMemoryDataInputStream&), linked with the row's object (the test only declares the
+// function): the entry count is read, the vector resized to it with a default entry, the nine-byte entries read over the array and the four bytes of the
+// end marker skipped. Every read takes the bytes from the current chunk when they fit, else it goes to ReadWithSrcChunkOverflow; a read that would end
+// beyond position 0x7fffffff does nothing.
+#include <stdio.h>
+#include <string.h>
+#define CHECK(c) do { if (!(c)) { printf("FAIL line %d: %s log %s\n", __LINE__, #c, g_log); return 1; } } while (0)
+static char g_log[64]; static void Log(char c) { int n = (int)strlen(g_log); if (n < 63) { g_log[n] = c; g_log[n + 1] = 0; } }
+class CDataInputStream { friend class CMemoryDataInputStream; void ReadWithSrcChunkOverflow(unsigned char* buffer, long size); };
+class CMemoryDataInputStream : public CDataInputStream { public:
+    void* Vtable; unsigned long Position; long Pad08; const unsigned char* PData; long Pad10; long Remaining;
 };
-
-struct CEntry {                         // CThingComponentSet::CEntry, 9 bytes (PDB: packed)
-    CDefString Name;                    // +0x00
-    unsigned long DriverType;           // +0x04
-    bool Override;                      // +0x08
-    CEntry() : DriverType(0), Override(false) { }
-};
-#pragma pack(pop)
-
-class CMemoryDataInputStream { public:
-    void* m_pVtable;                       // +0
-    unsigned long m_position;              // +4
-    long m_08;
-    const unsigned char* m_pData;          // +0xC  current chunk read pointer
-    long m_10;
-    long m_remaining;                      // +0x14 bytes left in the current chunk
-    void ReadWithSrcChunkOverflow(unsigned char* buffer, long size);   // 0x00993CA0
-    static FABLE_FORCEINLINE bool IsValidPosition(__int64 position) { return position >= 0 && position <= 0x7fffffff; }
-    FABLE_FORCEINLINE void Read(void* buffer, long size)
-    {
-        __int64 newPosition = (__int64)(m_position + size);
-        if (!IsValidPosition(newPosition))
-            return;
-        if (size <= m_remaining) {
-            memcpy(buffer, m_pData, size);
-            m_pData += size;
-            m_remaining -= size;
-            m_position += size;
-        }
-        else
-            ReadWithSrcChunkOverflow((unsigned char*)buffer, size);
-    }
-    FABLE_FORCEINLINE long ReadLong()
-    {
-        long value;
-        Read(&value, sizeof(value));
-        return value;
-    }
-};
-
-template<class T, int N> class CSmallVector { public:
-    T* Start;                           // +0x00
-    signed char Size;                   // +0x04
-    void resize(long n, const T& fill);     // 0x00870370
-    T* GetData() { return Size > 0 ? Start : (T*)this; }
-};
-
+template <class T, long N> class CSmallVector { public: T* Start; signed char Size; void resize(long n, const T& fill); };
 class CThingComponentSet { public:
-    CSmallVector<CEntry, 8> Entries;    // +0x00
-    void TransferBinaryIn(CMemoryDataInputStream* stream);
+    class CEntry { public: unsigned char Data[9]; };
+    CSmallVector<CEntry, 8> Entries;
+    void TransferBinaryIn(CMemoryDataInputStream& stream);
 };
-
-void CThingComponentSet::TransferBinaryIn(CMemoryDataInputStream* stream)
+static unsigned char g_array[1200]; static long g_count = 0; static bool g_defaultFill = false; static void* g_vector = 0;
+static unsigned char* g_buffer[4]; static long g_size[4]; static int g_overflows = 0; static unsigned char g_file[1400]; static CMemoryDataInputStream* g_stream = 0;
+void CDataInputStream::ReadWithSrcChunkOverflow(unsigned char* buffer, long size)                                              // 0x00993CA0
 {
-    long count = stream->ReadLong();
-    Entries.resize(count, CEntry());
-    CEntry* data = Entries.GetData();
-    long bytes = Entries.Size * sizeof(CEntry);
-    if (bytes > 0)
-        stream->Read(data, bytes);
-    stream->ReadLong();
+    Log('O'); if (g_overflows < 4) { g_buffer[g_overflows] = buffer; g_size[g_overflows] = size; } ++g_overflows;
+    if ((void*)this != (void*)g_stream) Log('!');
+    memcpy(buffer, g_file + g_stream->Position, size); g_stream->Position += size;
 }
-
-
-static long g_resizeN = -99; static int g_overflows = 0;
-static CEntry g_store[8];
-template<class T, int N> void CSmallVector<T, N>::resize(long n, const T& fill)
+template <> void CSmallVector<CThingComponentSet::CEntry, 8>::resize(long n, const CThingComponentSet::CEntry& fill)            // 0x00870370
 {
-    g_resizeN = n;
-    if (!(fill.Name.TablePos == -1 && fill.DriverType == 0 && !fill.Override)) return;
-    Start = g_store; Size = (signed char)n;
-    for (long i = 0; i < n; ++i) g_store[i] = fill;
+    static const unsigned char empty[9] = { 0xFF, 0xFF, 0xFF, 0xFF, 0, 0, 0, 0, 0 };
+    Log('R'); g_count = n; g_vector = this; g_defaultFill = memcmp(fill.Data, empty, 9) == 0;
+    if (n > 0) { Start = (CThingComponentSet::CEntry*)g_array; Size = (signed char)n; } else { Start = 0; Size = 0; }
 }
-void CMemoryDataInputStream::ReadWithSrcChunkOverflow(unsigned char* buffer, long size)
+static CMemoryDataInputStream s; static CThingComponentSet g_set;
+static void Prepare(long count, long remaining)
 {
-    ++g_overflows;
-    memcpy(buffer, m_pData, size); m_pData += size; m_position += size; m_remaining = 0;
+    int i; for (i = 0; i < (int)sizeof(g_file); ++i) g_file[i] = (unsigned char)(i * 7 + 3);
+    memcpy(g_file, &count, 4); memset(g_array, 0x5A, sizeof(g_array)); memset(&g_set, 0x5A, sizeof(g_set)); memset(&s, 0x11, sizeof(s));
+    s.Position = 0; s.PData = g_file; s.Remaining = remaining; g_stream = &s; g_log[0] = 0; g_overflows = 0; g_count = -99; g_vector = 0; g_defaultFill = false;
 }
-#define CHECK(c) if (!(c)) { std::printf("008707a0_TEST FAIL line %d\n", __LINE__); return 1; }
-
+static bool Array(int entries)
+{
+    if (entries > 0 && memcmp(g_array, g_file + 4, entries * 9) != 0) return false;
+    for (int i = entries * 9; i < (int)sizeof(g_array); ++i) if (g_array[i] != 0x5A) return false;
+    return s.Vtable == (void*)0x11111111 && s.Pad08 == 0x11111111 && s.Pad10 == 0x11111111;
+}
 int main()
 {
-    unsigned char buf[64];
-    long two = 2, marker = 0x01AB6CCE;
-    memcpy(buf, &two, 4);
-    for (int i = 0; i < 18; ++i) buf[4 + i] = (unsigned char)(0x10 + i);
-    memcpy(buf + 22, &marker, 4);
-    CMemoryDataInputStream st;
-    st.m_pVtable = 0; st.m_position = 0; st.m_08 = 0; st.m_pData = buf; st.m_10 = 0; st.m_remaining = 26;
-    CThingComponentSet set;
-    set.Entries.Start = 0; set.Entries.Size = 0;
-    set.TransferBinaryIn(&st);
-    CHECK(g_resizeN == 2 && set.Entries.Size == 2 && set.Entries.Start == g_store);
-    CHECK(((unsigned char*)g_store)[0] == 0x10 && ((unsigned char*)g_store)[17] == 0x21);
-    CHECK(st.m_position == 26 && st.m_pData == buf + 26 && st.m_remaining == 0 && g_overflows == 0);
-    // short chunk: the entries and the marker go through the overflow path
-    st.m_position = 0; st.m_pData = buf; st.m_remaining = 6; g_store[0].DriverType = 0;
-    set.TransferBinaryIn(&st);
-    CHECK(g_overflows == 2 && st.m_position == 26 && ((unsigned char*)g_store)[17] == buf[21]);
-    // empty set: no entry read at all, only count and marker
-    long zero = 0; memcpy(buf, &zero, 4); memcpy(buf + 4, &marker, 4);
-    st.m_position = 0; st.m_pData = buf; st.m_remaining = 8; g_overflows = 0;
-    set.TransferBinaryIn(&st);
-    CHECK(g_resizeN == 0 && st.m_position == 8 && st.m_remaining == 0 && g_overflows == 0);
-    std::printf("008707a0_TEST PASS\n");
+    int n;
+    for (n = 0; n <= 127; ++n) {                               // everything is in the chunk, the last read takes its last byte
+        Prepare(n, 8 + 9 * n); g_set.TransferBinaryIn(s);
+        CHECK(strcmp(g_log, "R") == 0 && g_count == n && g_defaultFill && g_vector == &g_set && Array(n));
+        CHECK(s.Position == (unsigned long)(8 + 9 * n) && s.Remaining == 0 && s.PData == g_file + 8 + 9 * n);
+    }
+    Prepare(3, 100); g_set.TransferBinaryIn(s);
+    CHECK(s.Position == 35 && s.Remaining == 65 && s.PData == g_file + 35 && Array(3));
+    Prepare(3, 34); g_set.TransferBinaryIn(s);                 // the end marker does not fit: only its read overflows
+    CHECK(strcmp(g_log, "RO") == 0 && g_size[0] == 4 && s.Remaining == 3 && s.PData == g_file + 31 && s.Position == 35 && Array(3));
+    Prepare(3, 30); g_set.TransferBinaryIn(s);                 // the entries do not fit, one byte short; then the marker still finds the old chunk
+    CHECK(strcmp(g_log, "RO") == 0 && g_buffer[0] == g_array && g_size[0] == 27 && s.Remaining == 22 && s.PData == g_file + 8 && s.Position == 35 && Array(3));
+    Prepare(2, 3); g_set.TransferBinaryIn(s);                  // nothing fits
+    CHECK(strcmp(g_log, "OROO") == 0 && g_count == 2 && g_size[0] == 4 && g_buffer[1] == g_array && g_size[1] == 18 && g_size[2] == 4 && s.Remaining == 3 && s.PData == g_file && s.Position == 26 && Array(2));
+    Prepare(-5, 64); g_set.TransferBinaryIn(s);                // a negative count reads no entries
+    CHECK(strcmp(g_log, "R") == 0 && g_count == -5 && s.Position == 8 && Array(0) && g_set.Entries.Start == 0 && g_set.Entries.Size == 0);
+    Prepare(200, 64); g_set.TransferBinaryIn(s);               // the size of the vector counts, and it is a signed byte
+    CHECK(strcmp(g_log, "R") == 0 && g_count == 200 && s.Position == 8 && Array(0));
+    Prepare(200, 64); s.Position = 5000; g_set.TransferBinaryIn(s);         // the same further on in the stream, where a negative step would be a valid position
+    CHECK(strcmp(g_log, "R") == 0 && s.Position == 5008 && s.Remaining == 56 && s.PData == g_file + 8 && Array(0));
+    Prepare(3, 100); s.Position = 0x7ffffffb; g_set.TransferBinaryIn(s);    // the count ends at 0x7fffffff, the rest would go beyond
+    CHECK(strcmp(g_log, "R") == 0 && g_count == 3 && s.Position == 0x7ffffffful && s.Remaining == 96 && Array(0));
+    printf("008707a0_TEST PASS\n");
     return 0;
 }

@@ -1,83 +1,28 @@
-// Behaviour test for 0080e2a0: std::find_if over pair<CIntelligentPointer<CThing>, long> entries with CIsFirstElementEqualTo (the 4x-unrolled random-access __find_if)
+// Takes in the source of the row, whose class stands in the unnamed namespace of that file: std::find_if: the first entry whose thing is the one of the predicate.
 #include <cstdio>
-
-class CThing { public: int Id; };
-class CBaseIntelligentPointer {
-public:
-    CBaseIntelligentPointer() : PData(0) { }
-    virtual ~CBaseIntelligentPointer() { }
-    void* GetPItem() const { return PData; }
-    void SetPItem(void* item) { PData = item; }
-    void* PData;
-};
-template <class T> class CIntelligentPointer : public CBaseIntelligentPointer {
-public:
-    CIntelligentPointer() { }
-    CIntelligentPointer(const CIntelligentPointer& other) : CBaseIntelligentPointer() { SetPItem(other.GetPItem()); }
-};
-template <class T1, class T2> struct Pair {
-    T1 first;
-    T2 second;
-};
-struct RandomAccessIteratorTag { RandomAccessIteratorTag() { } };
-template <class RandomAccessIter, class Predicate>
-RandomAccessIter FindIfImpl(RandomAccessIter first, RandomAccessIter last, Predicate pred, const RandomAccessIteratorTag&)
-{
-    int trip_count = (int)(last - first) >> 2;
-    for (; trip_count > 0; --trip_count) {
-        if (pred(*first)) return first;
-        ++first;
-        if (pred(*first)) return first;
-        ++first;
-        if (pred(*first)) return first;
-        ++first;
-        if (pred(*first)) return first;
-        ++first;
-    }
-    switch (last - first) {
-    case 3:
-        if (pred(*first)) return first;
-        ++first;
-    case 2:
-        if (pred(*first)) return first;
-        ++first;
-    case 1:
-        if (pred(*first)) return first;
-    case 0:
-    default:
-        return last;
-    }
-}
-template <class InputIter, class Predicate>
-InputIter FindIf(InputIter first, InputIter last, Predicate pred)
-{
-    return FindIfImpl(first, last, pred, RandomAccessIteratorTag());
-}
-typedef Pair<CIntelligentPointer<CThing>, long> CThingEntry;
-struct CIsFirstElementEqualTo {
-    CIntelligentPointer<CThing> Thing;
-    bool operator()(const CThingEntry& entry) const { return entry.first.GetPItem() == Thing.GetPItem(); }
-};
-
+#include <cstring>
+#include <cstdlib>
+#include "../src/compiled/00/80/std_findif_0080e2a0.cpp"
+static int g_live, g_wrong; static const void* g_at[16];
+static void Born(const void* p) { ++g_live; for (int i = 0; i < 16; ++i) if (!g_at[i]) { g_at[i] = p; return; } ++g_wrong; }
+static void Dies(const void* p) { --g_live; for (int i = 0; i < 16; ++i) if (g_at[i] == p) { g_at[i] = 0; return; } ++g_wrong; }
+CBaseIntelligentPointer::CBaseIntelligentPointer() { Born(this); ((void**)this)[1] = 0; }
+CBaseIntelligentPointer::~CBaseIntelligentPointer() { Dies(this); }
+void CBaseIntelligentPointer::SetPItem(CBaseObject* item) { ((void**)this)[1] = item; }
+CBaseObject* CBaseIntelligentPointer::GetPItem() const { return (CBaseObject*)((void**)this)[1]; }
+#define CHECK(x) if (!(x)) { std::printf("0080e2a0_TEST FAIL line %d\n", __LINE__); return 1; }
 int main()
 {
-    CThing things[7];
-    CThingEntry entries[7];
-    for (int i = 0; i < 7; ++i) { things[i].Id = i; entries[i].first.SetPItem(&things[i]); entries[i].second = 10 * i; }
-    bool ok = true;
-    for (int n = 0; n <= 7; ++n) {
-        for (int k = 0; k < 7; ++k) {
-            CIsFirstElementEqualTo pred;
-            pred.Thing.SetPItem(&things[k]);
-            CThingEntry* r = FindIf(entries, entries + n, pred);
-            ok = ok && r == (k < n ? entries + k : entries + n);
-        }
+    static unsigned long things[10][4]; struct Entry { void* table; void* item; long number; } entries[9]; CThingEntry* first = (CThingEntry*)entries;
+    CHECK(sizeof(CThingEntry) == 12 && sizeof(CIsFirstElementEqualTo) == 8)
+    for (int i = 0; i < 9; ++i) { entries[i].table = 0; entries[i].item = things[i]; entries[i].number = i; }
+    for (int n = 0; n <= 9; ++n) for (int want = 0; want < 10; ++want) {
+        { CIsFirstElementEqualTo equal; equal.Value.SetPItem((CBaseObject*)things[want]); CHECK(std::find_if(first, first + n, equal) == first + (want < n ? want : n)) CHECK(g_live == 1) }
+        CHECK(g_live == 0 && g_wrong == 0)
     }
-    CThing other;
-    CIsFirstElementEqualTo miss;
-    miss.Thing.SetPItem(&other);
-    ok = ok && FindIf(entries, entries + 7, miss) == entries + 7;
-    if (!ok) { std::printf("0080e2a0_TEST FAIL\n"); return 1; }
+    entries[2].item = entries[6].item = 0;                                        // two empty ones: the first is found
+    { CIsFirstElementEqualTo equal; CHECK(std::find_if(first, first + 9, equal) == first + 2 && std::find_if(first + 3, first + 9, equal) == first + 6 && std::find_if(first + 7, first + 9, equal) == first + 9) }
+    CHECK(g_live == 0 && g_wrong == 0)
     std::printf("0080e2a0_TEST PASS\n");
     return 0;
 }

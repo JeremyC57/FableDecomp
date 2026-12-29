@@ -1,0 +1,1 @@
+0122a4d0.obj : error LNK2005: "private: static class CThreadedFileManager CThreadedFile::Manager" (?Manager@CThreadedFile@@0VCThreadedFileManager@@A) already defined in 01223d20.obj

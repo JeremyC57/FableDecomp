@@ -1,0 +1,6 @@
+# leaf ??$sort_heap@PAPAVCThing@@VCThingCompare_NearestToPos@@@std@@YIXPAPAVCThing@@0VCThingCompare_NearestToPos@@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	25	-	n	n	??0C3DVector@@QAE@ABV0@@Z
+NOADDR	NOADDR	-	-	pickany	25	-	n	n	??0CThingCompare_NearestToPos@@QAE@ABV0@@Z
+NOADDR	NOADDR	-	-	pickany	60	-	n	n	??$__pop_heap@PAPAVCThing@@PAV1@VCThingCompare_NearestToPos@@H@std@@YAXPAPAVCThing@@00PAV1@VCThingCompare_NearestToPos@@PAH@Z
+NOADDR	NOADDR	-	-	pickany	63	-	n	n	??$__pop_heap_aux@PAPAVCThing@@PAV1@VCThingCompare_NearestToPos@@@std@@YAXPAPAVCThing@@00VCThingCompare_NearestToPos@@@Z
+NOADDR	NOADDR	-	-	pickany	63	-	n	n	??$pop_heap@PAPAVCThing@@VCThingCompare_NearestToPos@@@std@@YAXPAPAVCThing@@0VCThingCompare_NearestToPos@@@Z

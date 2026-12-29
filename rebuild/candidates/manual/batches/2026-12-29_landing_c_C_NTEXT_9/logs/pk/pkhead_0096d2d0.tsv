@@ -1,0 +1,5 @@
+# leaf ?IsStaffed@@YI_NPAVCAIStateGroupBase@@PAX@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	?ThingView@@YAPAUCRetailThingView@@PAVCThingAICreature@@@Z
+NOADDR	NOADDR	-	-	pickany	7	-	n	n	?GetWorkBuilding@CRetailWorkerView@@QAEAAV?$CIntelligentPointer@VCThingAICreature@@@@XZ
+NEQ	NEQ	00a01b50	b	pickany	5	54	n	n	?GetPItem@?$CIntelligentPointer@VCThingAICreature@@@@QBEPAVCThingAICreature@@XZ
+NOADDR	NOADDR	-	-	pickany	86	-	n	n	??$GetInterface@UCTCVillager@@@CRetailThingView@@QAE_NPAPAUCTCVillager@@J@Z

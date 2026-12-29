@@ -1,0 +1,7 @@
+??$_Copy_Construct@U?$pair@VCCharString@@J@std@@U12@@std@@YAXPAU?$pair@VCCharString@@J@0@ABU10@@Z
+??1?$pair@VCCharString@@J@std@@QAE@XZ
+?_M_set_node@?$_Deque_iterator@U?$pair@VCCharString@@J@std@@@std@@QAEXPAPAU?$pair@VCCharString@@J@2@@Z
+?_S_buffer_size@?$_Deque_iterator@U?$pair@VCCharString@@J@std@@@std@@SAIXZ
+?__deque_buf_size@std@@YAII@Z
+?allocate@?$allocator@U?$pair@VCCharString@@J@std@@@std@@QAEPAU?$pair@VCCharString@@J@2@IPBX@Z
+?buffer_size@?$_Deque_base@U?$pair@VCCharString@@J@std@@@std@@SAIXZ
