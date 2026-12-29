@@ -1,6 +1,6 @@
 # C_NTEXT_7: retail's names for 38 rows and their callees, shared classes in place of local ones
 
-Account C kit, made on C's second machine. 38 rows, 37 new tests and one extended test, one new shared header, eleven shared headers with small declaration switches that are off by default, one new compiler flag. No own function changes a byte. Built with VC7.1 RTM (cl 13.10.3077) at 232616bbcf, gated at GATEDSHA.
+Account C kit, made on C's second machine. 38 rows, 37 new tests and one extended test, one new shared header, eleven shared headers with small declaration switches that are off by default, one new compiler flag. No own function changes a byte. Built with VC7.1 RTM (cl 13.10.3077) at dc142d2fb9, gated at GATEDSHA.
 
 **On top: what needs reading**
 
@@ -19,7 +19,7 @@ Account C kit, made on C's second machine. 38 rows, 37 new tests and one extende
 
 The three tests of the owner, in one line each: *matches retail:* own functions have the bytes of Fable.exe, relocation targets included (logs/retail.tsv). *Behaves as retail:* 38 tests link the rows' own objects. *Clean portable C++:* 36 rows lose local classes, 37 of the 38 have none left, no new asm, no volatile, no new pragma but the size and speed modes that the homes of the copies have.
 
-**Pairs of HEAD that the check before the build let through: one name in one row** (0x0041E6D3: `CCountedPointer<NUISystem::CComponent>::DeleteData`, pick-any copy, strong home 0x00428B10). One early check of this builder's own build line (clash_t.py) lets through only pairs that HEAD has with the same name, home, row and selections (the user's answer of 2026-12-28 for it: "Let old ones through"); the full gate is unchanged and knows no such list. logs/HEAD_PAIRS.tsv, control with a pair that HEAD does not have in logs/HEAD_PAIRS_CONTROL.txt. Step 6b on the trial objects: 0 clashes, 1 line of HEAD's debt.
+**Strong and pick-any (step 6b, clash_t.py):** 0 clashes and no debt of HEAD in the rows of this kit. The one pair that stood at HEAD before (0x0041E6D3, the pick-any copy of `CCountedPointer<NUISystem::CComponent>::DeleteData`, home 0x00428B10) is gone since C_COMPDELETE_1 landed: the home is pick-any now.
 
 **Copies that differ from their home**
 
@@ -81,7 +81,7 @@ How the twelve of 0x0041E6D3 were cured: the headers of the iterators and of CPi
 
 ## 2. Shared headers
 
-Eleven headers with small switches that are off by default: one switch each, CAnimateThing.h two. Declarations only, but for four one-line getters. Nothing moves in any class. With the switches off no reader changes its preprocessed text: 2,891 rows see CNetworkClient.h, 2,883 CMainGameComponent.h, 226 CTCHeroStats.h, 131 CTCInventoryAbilities.h, 44 CTCInventoryClothing.h, 129 CTCCombat.h, 111 CAnimateThing.h, 32 CParticleProgram.h, 14 C3DClothPrimitive.h, 13 CThreadedFileManager.h, 5 C3DMeshFileClothChunk.h; none differs (logs/readers.txt).
+Eleven headers with small switches that are off by default: one switch each, CAnimateThing.h two. Declarations only, but for four one-line getters. Nothing moves in any class. With the switches off no reader changes its preprocessed text: 2,921 rows see CNetworkClient.h, 2,913 CMainGameComponent.h, 227 CTCHeroStats.h, 131 CTCInventoryAbilities.h, 49 CTCInventoryClothing.h, 131 CTCCombat.h, 111 CAnimateThing.h, 32 CParticleProgram.h, 16 C3DClothPrimitive.h, 15 CThreadedFileManager.h, 5 C3DMeshFileClothChunk.h; none differs (logs/readers.txt).
 
 | Header | Switch | What it declares |
 |---|---|---|
@@ -99,7 +99,7 @@ Eleven headers with small switches that are off by default: one switch each, CAn
 | CParticleProgram.h | FABLE_RETAIL_CPARTICLEPROGRAM_ADDGROUP | `ReserveGroups`, `AddGroup` |
 | C3DClothPrimitive.h | FABLE_RETAIL_C3DCLOTHPRIMITIVE_CTOR_FROM_CHUNK | the constructor from a C3DMeshFileClothChunk, for use with the virtual destructor of the switch .._VIRTUAL_DTOR |
 
-All names stand in Ego_r.pdb and FableWin.pdb, but the four getters: FableWin.pdb and Ego_d.pdb. The names of the last four headers, and the virtual destructor of C3DClothPrimitive, were searched in the raw files: all three PDBs have them, but `IsMainAnimLooping`. C_NHARD_2 edits CTCCombat.h and C_NHEAD_3 CParticleProgram.h too, with other switches at other places.
+All names stand in Ego_r.pdb and FableWin.pdb, but the four getters: FableWin.pdb and Ego_d.pdb. The names of the last four headers, and the virtual destructor of C3DClothPrimitive, were searched in the raw files: all three PDBs have them, but `IsMainAnimLooping`. C_NHEAD_3 (CParticleProgram.h) and C_NCURE_17 (CTCInventoryClothing.h) have landed, each with another switch at another place; this kit's lines stand on their texts. C_NHARD_2 edits CTCCombat.h too, with other switches at other places.
 
 ## 3. Local classes
 
@@ -155,4 +155,4 @@ The kit changes none of these 2 copies. They come from classes in the rows that 
 ## Landing
 
 - Queue subject: `land: 38 functions and the calls to them carry retail's names, on the shared classes (C_NTEXT_7)`
-- CParticleProgram.h is edited by C_NHEAD_3 too, CTCCombat.h by C_NHARD_2, CTCInventoryClothing.h by C_NR402_1: the kit that lands second lays its hunk on the other's text and makes its BASE line new.
+- CTCCombat.h is edited by C_NHARD_2 too, CTCInventoryClothing.h by C_NR402_1: the kit that lands second lays its hunk on the other's text and makes its BASE line new.

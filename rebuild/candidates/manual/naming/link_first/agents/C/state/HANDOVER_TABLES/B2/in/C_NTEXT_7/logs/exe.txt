@@ -76,4 +76,4 @@ EXE C_NTEXT_7 rows 38 equal to Fable.exe 38 other bytes 0 other target 0
 00b5a160	EQUAL	116 bytes in 3 sections, all targets proven
 00b8fad0	EQUAL	112 bytes in 1 sections, all targets proven
 RETAIL rows 38 {'EQUAL': 38}
-rc 0 stage 7c008cf1b78b12153377733185042f7d2cccfca0
+rc 0 stage dc768b791469ca9d7ca849712a5ae2a200cc0bdb

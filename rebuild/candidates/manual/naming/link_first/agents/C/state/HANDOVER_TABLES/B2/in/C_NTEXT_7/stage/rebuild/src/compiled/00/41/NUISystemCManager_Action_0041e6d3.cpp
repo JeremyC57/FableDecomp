@@ -101,7 +101,9 @@
 #define FABLE_RETAIL_CACTION_ISVALID
 #define FABLE_RETAIL_CPIXELFORMAT
 #define FABLE_RETAIL_CCLICKABLE_SHARED_ACTION
+#ifdef _MSC_VER
 #pragma optimize("", on)                                     // iterator operators of the list and the tree: 0x0041C7C0, 0x0041C7A0, 0x0041C7B0 are speed code
+#endif
 #define FABLE_RETAIL_INVENTORY_WEAPONS_LIFETIME_PASS33
 #define FABLE_RETAIL_CTCINVENTORYWEAPONS_METHODS
 #define FABLE_RETAIL_CTCINVENTORYWEAPONS_STRINGS
@@ -114,18 +116,26 @@
 #define FABLE_RETAIL_CTCWEAPON
 #define FABLE_RETAIL_CTCWEAPON_DAMAGE
 #include "stlport/fable_containers.h"
+#ifdef _MSC_VER
 #pragma optimize("s", on)
+#endif
 #include "stlport/fable_string.h"
 #include "engine/CArray.h"
 #pragma optimize("t", on)                                    // GFStringsAreEqual in fable_string.h: the copy equals 0x00401490
 #include "fable_string.h"
 #pragma optimize("s", on)
+#ifdef _MSC_VER
 #pragma optimize("", on)
+#endif
 #include "stlport/fable_ui_size_copies.h"
+#ifdef _MSC_VER
 #pragma optimize("s", on)
+#endif
 #include "engine/ETCInterfaceType.h"
 #include "engine/CVectorMap.h"
+#ifdef _MSC_VER
 #pragma optimize("s", on)
+#endif
 #include "engine/CThing.h"
 #include "engine/CSubDefClassBase.h"
 #include "engine/CDefinitionManager.h"
@@ -163,9 +173,13 @@
 #include "engine/NUISystem_CEditBox.h"
 #include "engine/NUISystem_CUIMiscThingsDef.h"
 #include "engine/C2DExtentsI.h"
+#ifdef _MSC_VER
 #pragma optimize("", on)                                     // CPixelFormat(long, long, long, long): the copy equals 0x0041C850
+#endif
 #include "engine/CPixelFormat.h"
+#ifdef _MSC_VER
 #pragma optimize("s", on)
+#endif
 #include "engine/CTexture.h"
 #pragma optimize("t", on)                                    // ~CSurface: the copy of its deleting destructor equals 0x0041C9C0
 #include "engine/CSurface.h"
@@ -211,7 +225,9 @@ template<> inline size_t list<NUISystem::CList*>::size() const
 // the interface classes are size code, as this unit is. VC7.1 gives a template instance the mode at the end of the file and an
 // explicit specialization the one at its definition: the text of engine/CCountedPointer.h once more. The constructor is not expanded
 // (__declspec(noinline) of the class declaration, FABLE_RETAIL_CCOUNTEDPOINTER_VISIBLE_CALLED_CTOR, holds for the specialization).
+#ifdef _MSC_VER
 #pragma optimize("", on)
+#endif
 template<> inline void CCountedPointer<CTexture>::ReleaseData()
 {
     if (Info) {
@@ -233,7 +249,9 @@ template<> inline CCountedPointer<CTexture>::CCountedPointer(CTexture* data) : D
     else
         Info = 0;
 }
+#ifdef _MSC_VER
 #pragma optimize("s", on)
+#endif
 namespace std { template <> unsigned long& map<CCharString, unsigned long>::operator[](const CCharString&); }   // out of line at 0x0042D131: declared, so this unit makes no copy of its own
 
 class CObjectAugmentationsDef : public CDefClassBase {

@@ -1,4 +1,4 @@
-# C_NTEXT_7: every changed line against 232616bbcf: 38 source files, 2373 lines. X is the class the row declares.
+# C_NTEXT_7: every changed line against dc142d2fb9: 38 source files, 2391 lines. X is the class the row declares.
 # lines	files	pattern
 101	24	- };
 69	18	- (empty line)
@@ -360,7 +360,7 @@
 1	1	- virtual void w08(); virtual void w09(); virtual void w10(); virtual void w11(); virtual void w12();
 1	1	- virtual ~X();
 
-# lines that fit no pattern, in full: 1482
+# lines that fit no pattern, in full: 1500
 004189c2	- // Naming wave 18: PDisplayManager is GPDisplayManager (?GPDisplayManager@@3PAVCDisplayManager@@A); ChatGPT pass 10 audit, raw Ego_r public.
 004189c2	- // Retail 0x004189C2, 438 bytes, `ret 4` after `leave`. PDB ?Run@CMainGameComponent@@UAE_NPAPAVCGameComponent@@@Z.
 004189c2	- // Callees: the client's empty 0x004AE9C0, __fastcall GFGetTime 0x009E1BC0, GetCurrentGameTime 0x00416231, the two
@@ -498,14 +498,27 @@
 0041e6d3	+ //   UI_ACTION_TYPE_LOAD_PHOTO (0x00426788 calls ReleaseData 0x0041BB30); as a plain inline VC7.1 calls the destructor 0x0041BC90 there.
 0041e6d3	+ // Inline-budget: FABLE_FORCEINLINE on CCharString::operator< (the switch below) -- std::less<CCharString> 0x0042AAB3 expands it before its call to
 0041e6d3	+ //   0x00429950; without it the copy of 0x0042AAB3 calls operator< and _M_find 0x0042B467 (76 bytes) expands less (75 bytes, other code).
+0041e6d3	+ #ifdef _MSC_VER
 0041e6d3	+ #pragma optimize("", on)                                     // iterator operators of the list and the tree: 0x0041C7C0, 0x0041C7A0, 0x0041C7B0 are speed code
+0041e6d3	+ #endif
+0041e6d3	+ #ifdef _MSC_VER
 0041e6d3	+ #pragma optimize("s", on)
+0041e6d3	+ #endif
+0041e6d3	+ #ifdef _MSC_VER
 0041e6d3	+ #pragma optimize("", on)
+0041e6d3	+ #endif
+0041e6d3	+ #ifdef _MSC_VER
 0041e6d3	+ #pragma optimize("s", on)
+0041e6d3	+ #endif
+0041e6d3	+ #ifdef _MSC_VER
 0041e6d3	+ #pragma optimize("s", on)
+0041e6d3	+ #endif
+0041e6d3	+ #ifdef _MSC_VER
 0041e6d3	+ #pragma optimize("", on)                                     // CPixelFormat(long, long, long, long): the copy equals 0x0041C850
+0041e6d3	+ #endif
+0041e6d3	+ #ifdef _MSC_VER
 0041e6d3	+ #pragma optimize("s", on)
-0041e6d3	+ #pragma optimize("s", on)
+0041e6d3	+ #endif
 0041e6d3	+ // list::size() 0x0042B677, 0x0042B636, 0x0042B707 come from a unit that expands the iterator's operator!=; here it is noinline (Action calls
 0041e6d3	+ // 0x0041C7C0), so these bodies compare the nodes themselves, as operator!= does. Only declaring size() changes Action (36309 bytes).
 0041e6d3	+ template<> inline size_t list<long>::size() const
@@ -536,7 +549,9 @@
 0041e6d3	+ // the interface classes are size code, as this unit is. VC7.1 gives a template instance the mode at the end of the file and an
 0041e6d3	+ // explicit specialization the one at its definition: the text of engine/CCountedPointer.h once more. The constructor is not expanded
 0041e6d3	+ // (__declspec(noinline) of the class declaration, FABLE_RETAIL_CCOUNTEDPOINTER_VISIBLE_CALLED_CTOR, holds for the specialization).
+0041e6d3	+ #ifdef _MSC_VER
 0041e6d3	+ #pragma optimize("", on)
+0041e6d3	+ #endif
 0041e6d3	+ template<> inline void CCountedPointer<CTexture>::ReleaseData()
 0041e6d3	+     if (Info) {
 0041e6d3	+         --Info->RefCount;
@@ -552,6 +567,9 @@
 0041e6d3	+         Info = new CCPPointerInfo(1, DeleteData, (void*)Data);
 0041e6d3	+     else
 0041e6d3	+         Info = 0;
+0041e6d3	+ #ifdef _MSC_VER
+0041e6d3	+ #pragma optimize("s", on)
+0041e6d3	+ #endif
 0041e6d3	- enum EWeaponClass { };
 0041e6d3	- class CWeaponDef : public CDefClassBase {
 0041e6d3	-     static CCharString __fastcall StatGetTypeName() { return CCharString("CWeaponDef", -1); }   // ?StatGetTypeName@CWeaponDef@@SI?AVCCharString@@XZ (inline)
