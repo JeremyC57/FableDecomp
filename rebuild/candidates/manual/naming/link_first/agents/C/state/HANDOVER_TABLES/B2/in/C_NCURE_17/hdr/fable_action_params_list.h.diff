@@ -1,0 +1,40 @@
+--- a/rebuild/include/stlport/fable_action_params_list.h
++++ b/rebuild/include/stlport/fable_action_params_list.h
+@@ -137,6 +137,37 @@
+ #endif
+ #endif // FABLE_RETAIL_STLP_ACTION_LIST_OWNERS_PASS33
+ 
++#if defined(FABLE_RETAIL_STLP_ACTION_LIST_BASE_CTOR_SIZE_BODIES) && !defined(FABLE_RETAIL_STLP_ACTION_LIST_OWNERS_PASS33)
++// Scaffolding, not retail: only the two list base constructors of NUISystem::CAction's lists in size mode, 0x0042AB01 (CActionParam*) and 0x0042AB58 (long) in Fable.exe.
++// For a speed-built row that the allocators of the block above change: 0x006096E0. The text is that of FABLE_RETAIL_STLP_LIST_BASE_CONVERT_ALLOCATOR in stlport/fable_containers.h.
++// Off by default. Include it before engine/NUISystem_CAction.h; the block ends with optimize("", on).
++#ifdef _MSC_VER
++#pragma optimize("s", on)
++#endif
++namespace NUISystem { class CActionParam; }
++namespace std {
++template<> inline _List_base<NUISystem::CActionParam*, allocator<NUISystem::CActionParam*> >::_List_base(const allocator<NUISystem::CActionParam*>& a)
++    : _M_node(a, (_List_node<NUISystem::CActionParam*>*)0)
++{
++    _List_node<NUISystem::CActionParam*>* n = _M_node.allocate(1);
++    n->_M_next = n;
++    n->_M_prev = n;
++    _M_node._M_data = n;
++}
++template<> inline _List_base<long, allocator<long> >::_List_base(const allocator<long>& a)
++    : _M_node(a, (_List_node<long>*)0)
++{
++    _List_node<long>* n = _M_node.allocate(1);
++    n->_M_next = n;
++    n->_M_prev = n;
++    _M_node._M_data = n;
++}
++}
++#ifdef _MSC_VER
++#pragma optimize("", on)
++#endif
++#endif // FABLE_RETAIL_STLP_ACTION_LIST_BASE_CTOR_SIZE_BODIES
++
+ #if defined(FABLE_RETAIL_STLP_ACTION_PARAM_LIST_SIZE_OWNERS_PASS26) && defined(_MSC_VER)
+ namespace NUISystem { class CActionParam; }
+ namespace std {

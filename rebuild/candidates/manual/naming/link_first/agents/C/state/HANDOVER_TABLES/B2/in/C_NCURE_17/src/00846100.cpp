@@ -127,7 +127,6 @@ template<> bool CDefClassBase::GetSubDef<CAppearanceModifierDef>(CDefPointer<con
 // line (??1?$_List_base@JV?$allocator@J@std@@@std@@QAE@XZ 0x0042AB73), declared here as an explicit specialisation, no body.
 template<> std::_List_base<long, std::allocator<long> >::~_List_base();
 
-#pragma auto_inline(off)
 // STLport 4.6 _list.c list::remove, the same-TU instance retail calls out of line (0x0084ACE0, ?remove@?$list@JV?$allocator@J@std@@@std@@QAEXABJ@Z).
 template<> void std::list<long>::remove(const long& __val)
 {
@@ -140,7 +139,6 @@ template<> void std::list<long>::remove(const long& __val)
         __first = __next;
     }
 }
-#pragma auto_inline(on)
 
 class CCreatureAction_WearGameObject : public CCreatureActionBase {   // Ego_r.pdb, FableWin.pdb; no engine header
 public:

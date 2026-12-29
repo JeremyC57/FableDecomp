@@ -16,6 +16,8 @@
 #define FABLE_RETAIL_CRESOURCELIST
 #define FABLE_RETAIL_CTCHEROATTACHABLEAPPEARANCEMODIFIERS_LIST
 #define FABLE_RETAIL_STLP_LIST
+#define FABLE_RETAIL_STLP_ACTION_LIST_OWNERS_PASS33   // list<long>: 0x0042AB58, 0x0042AB73 and clear are size code
+#define FABLE_RETAIL_STLP_ALLOC_PROXY_REBIND   // the switch above needs it
 // Pick-any (NF361): CDefinitionManager::GetDef<T>(long, CDefPointer<const T>*) takes the engine/CDefinitionManager.h body
 //   (GETDEF_GLOBAL_BODY with the retail re-reading SetDynamicCast) in place of the former same-TU template, and the NF349 size-body
 //   opt-in gives the out-of-line GetDef<CThingObjectDef> copy owner 0x0042B040's optimize("y", off) / ("s", on) body
@@ -24,6 +26,7 @@
 #define FABLE_RETAIL_CDEFPOINTER_SETDYNAMICCAST_REREAD
 #define FABLE_RETAIL_CDEFINITIONMANAGER_GETDEF_CTHINGOBJECTDEF_SIZE_BODY
 #include "fable_compiler.h"
+#include "stlport/fable_action_params_list.h"
 #include "engine/CDefClassBase.h"
 #include "engine/ETCInterfaceType.h"
 #include "engine/CThing.h"
@@ -48,32 +51,6 @@ template<> bool CDefClassBase::GetSubDef<CAppearanceModifierDef>(CDefPointer<con
         return true;
     }
     return false;
-}
-#ifdef _MSC_VER
-#pragma optimize("", on)
-#endif
-// Copies of this unit: the shared text of clear and ~_List_base<long>, specialized inline only for the size mode their homes in Fable.exe have.
-#ifdef _MSC_VER
-#pragma optimize("s", on)
-#endif
-namespace std {
-template <> inline void _List_base<long, allocator<long> >::clear()
-{
-    _List_node<long>* cur = (_List_node<long>*)_M_node._M_data->_M_next;
-    while (cur != _M_node._M_data) {
-        _List_node<long>* tmp = cur;
-        cur = (_List_node<long>*)cur->_M_next;
-        _Destroy(&tmp->_M_data);
-        _M_node.deallocate(tmp, 1);
-    }
-    _M_node._M_data->_M_next = _M_node._M_data;
-    _M_node._M_data->_M_prev = _M_node._M_data;
-}
-template <> inline _List_base<long, allocator<long> >::~_List_base()
-{
-    clear();
-    _M_node.deallocate(_M_node._M_data, 1);
-}
 }
 #ifdef _MSC_VER
 #pragma optimize("", on)

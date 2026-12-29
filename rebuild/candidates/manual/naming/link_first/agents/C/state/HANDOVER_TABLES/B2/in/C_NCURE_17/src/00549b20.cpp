@@ -32,49 +32,24 @@
 #define FABLE_RETAIL_CACTIONPARAM_SIZE_OWNER                 // copies as their homes: ??_GCActionParam 0x0041C88F is size code
 #define FABLE_RETAIL_CACTION_ORIGINAL_DTOR_DECL_PASS26       // ~CAction is out of line (0x0053FD00)
 #define FABLE_RETAIL_CCOUNTEDPOINTER_DELETEDATA_DECL_ONLY    // DeleteData 0x00429F43 is size code: address only, no copy here
-#define FABLE_RETAIL_STLP_LIST_BASE_DTOR_DECL_ONLY           // ~_List_base 0x0042AB1C / 0x0042AB73 are size code
 #define FABLE_STLP_OUTOFLINE_UNINIT_COPY                     // the vector's _M_insert_overflow 0x0054A2A0 calls its range helpers
-#define FABLE_RETAIL_STLP_ACTION_PARAM_LIST_SIZE_OWNERS_PASS26   // list<CActionParam*> members 0x0042B646, 0x0042AADC, 0x00429FBE are size code
+#define FABLE_RETAIL_STLP_ACTION_LIST_OWNERS_PASS33          // list<CActionParam*>, list<long>: 0x0042AB01, 0x0042AB58, 0x0042AB1C, 0x0042AB73, 0x00429FBE, 0x0042AADC, 0x0042B646
+#define FABLE_RETAIL_STLP_ALLOC_PROXY_REBIND                 // the switch above needs it
+#define FABLE_RETAIL_CCOUNTEDPOINTER_NUISYSTEM_CACTION_ADOPT_SIZE_BODY   // CCountedPointer<CAction>(CAction*) 0x0042AA29 is size code
+#include "fable_compiler.h"
 #include "stlport/fable_action_params_list.h"
 #include "engine/CDefPointer.h"
-// CAction::CAction 0x0042BE50, the two list base constructors it calls (0x0042AB01, 0x0042AB58) and CCountedPointer<CAction>(CAction*)
-// 0x0042AA29 are size code: the texts of the shared headers under optimize("s").
+// CAction::CAction 0x0042BE50 is size code: the text of the shared header under optimize("s").
 #include "engine/NUISystem_CComponent.h"
 #include "stlport/fable_containers.h"
 #ifdef _MSC_VER
 #pragma optimize("s", on)
 #endif
-namespace std {
-template<> inline _List_base<NUISystem::CActionParam*, allocator<NUISystem::CActionParam*> >::_List_base(const allocator<NUISystem::CActionParam*>& a) : _M_node(a, (_List_node<NUISystem::CActionParam*>*)0)   // 0x0042AB01
-{
-    _List_node<NUISystem::CActionParam*>* n = _M_node.allocate(1);
-    n->_M_next = n;
-    n->_M_prev = n;
-    _M_node._M_data = n;
-}
-template<> inline _List_base<long, allocator<long> >::_List_base(const allocator<long>& a) : _M_node(a, (_List_node<long>*)0)   // 0x0042AB58
-{
-    _List_node<long>* n = _M_node.allocate(1);
-    n->_M_next = n;
-    n->_M_prev = n;
-    _M_node._M_data = n;
-}
-// list(const allocator&) in size mode too: CAction::CAction then calls the two _List_base constructors, as 0x0042BE61 / 0x0042BE6D do (in speed mode it
-// calls a 32-byte list constructor that Fable.exe does not have there).
-template<> inline list<NUISystem::CActionParam*, allocator<NUISystem::CActionParam*> >::list(const allocator<NUISystem::CActionParam*>& a) : _List_base<NUISystem::CActionParam*, allocator<NUISystem::CActionParam*> >(a) { }
-template<> inline list<long, allocator<long> >::list(const allocator<long>& a) : _List_base<long, allocator<long> >(a) { }
-}
 #include "engine/NUISystem_CAction.h"
-template<> inline CCountedPointer<NUISystem::CAction>::CCountedPointer(NUISystem::CAction* data) : Data(data)   // 0x0042AA29
-{
-    if (data)
-        Info = new CCPPointerInfo(1, DeleteData, (void*)Data);
-    else
-        Info = 0;
-}
 #ifdef _MSC_VER
 #pragma optimize("", on)
 #endif
+#include "engine/NUISystem_CountedPointerSizeBodies.h"
 namespace NUISystem {
 inline void CAction::AddParam(CActionParam* param) { UIActionParams.push_back(param); }   // 0x0053FDB0, speed code
 }

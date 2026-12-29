@@ -148,9 +148,7 @@
 
 using namespace NUISystem;
 
-#pragma auto_inline(off)
 // (NF361) CDefinitionManager::GetDef<T>(long, CDefPointer<const T>*): engine/CDefinitionManager.h GETDEF_GLOBAL_BODY (see the defines above).
-#pragma auto_inline(on)
 // Same-TU body of the protected static CBasicString<char>::Compare (out of line at 0x00411570, landed as global 0x00411570): retail
 // expands it inside the inlined CCharString::operator== of the boast loop (0x0061FB4A..0x0061FB7A).
 template<class T> long __fastcall CBasicString<T>::Compare(const T* a, const T* b)

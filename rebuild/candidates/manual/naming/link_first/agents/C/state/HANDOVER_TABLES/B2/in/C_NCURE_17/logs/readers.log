@@ -4,3 +4,6 @@ rows checked 554 -> differing lines in SCRATCH/lanes/CD2/nc17/out/eq.tsv
 rows that differ: 005bc1b0 
 READERSDONE
 005bc1b0 looked at by hand (09:33): cpp output of both trees differs only in the path of __FILE__ of ../src/compiled/00/5b/..._005b9641.cpp; objects of both trees equal but for the time stamp and that path
+two headers of the last step (NUISystem_CountedPointerSizeBodies.h, fable_action_params_list.h; 14 files, 40 rows with the 26 of the kit; HEAD's texts, plain headers against the kit's seven):
+rows checked 40 -> differing lines in SCRATCH/lanes/CD2/nc17/out/eq2.tsv
+rows that differ: (none)

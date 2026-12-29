@@ -49,8 +49,11 @@
 #define FABLE_RETAIL_CRESOURCELIST
 #define FABLE_RETAIL_CTCHEROATTACHABLEAPPEARANCEMODIFIERS_LIST
 #define FABLE_RETAIL_STLP_LIST
+#define FABLE_RETAIL_STLP_ACTION_LIST_OWNERS_PASS33   // list<long>: 0x0042AB58, 0x0042AB73 and clear are size code
+#define FABLE_RETAIL_STLP_ALLOC_PROXY_REBIND   // the switch above needs it
 #include "stlport/fable_map.h"
 #include "fable_compiler.h"
+#include "stlport/fable_action_params_list.h"
 #include "engine/CDefPointer.h"
 #include "engine/CArmourDef.h"
 #include "engine/CCompareDefPointer.h"
@@ -84,41 +87,15 @@ template<> bool CDefClassBase::GetSubDef<CAppearanceModifierDef>(CDefPointer<con
 #ifdef _MSC_VER
 #pragma optimize("", on)
 #endif
-// Copies of this unit: the shared text of clear and ~_List_base<long>, specialized inline only for the size mode their homes in Fable.exe have.
-#ifdef _MSC_VER
-#pragma optimize("s", on)
-#endif
-namespace std {
-template <> inline void _List_base<long, allocator<long> >::clear()
-{
-    _List_node<long>* cur = (_List_node<long>*)_M_node._M_data->_M_next;
-    while (cur != _M_node._M_data) {
-        _List_node<long>* tmp = cur;
-        cur = (_List_node<long>*)cur->_M_next;
-        _Destroy(&tmp->_M_data);
-        _M_node.deallocate(tmp, 1);
-    }
-    _M_node._M_data->_M_next = _M_node._M_data;
-    _M_node._M_data->_M_prev = _M_node._M_data;
-}
-template <> inline _List_base<long, allocator<long> >::~_List_base()
-{
-    clear();
-    _M_node.deallocate(_M_node._M_data, 1);
-}
-}
-#ifdef _MSC_VER
-#pragma optimize("", on)
-#endif
 
 // The armour helpers are this TU's anonymous-namespace functions (Ego_r.pdb ?...@?A0x23f4dc30@@YI...; retail 0x008686E0..0x00868E50, all
-// called only from here). Two bodies are visible, as they are in the retail TU, and kept out of line as retail calls them: the
+// called only from here). Two bodies are visible, as they are in the retail TU; VC7.1 calls them, as retail does: the
 // texts of the landed rows 0x00868E50 (GetArmourWeightsFromThing)
 // and 0x00868A80 (GetArmourResponseAugmentationDamageMultiplier). Seeing them, VC7.1 knows the weight total and the augmentation
 // buff are written only through their references and CHitParameters is not touched: the map header and `it->second = 0` stores
 // sink below the argument pushes (0x00869065 / 0x0086922A) and Augmentations' end stays in edi across the buff loop (0x00869256).
 namespace {
-__declspec(noinline) void FABLE_FASTCALL GetArmourWeightsFromThing(const CThing& thing,
+void FABLE_FASTCALL GetArmourWeightsFromThing(const CThing& thing,
     std::multimap<CDefPointer<const CArmourDef>,float,CCompareDefPointer<const CArmourDef,float> >& armour_weights,
     float& total_armour_weight)                                                                               // 0x00868E50
 {
@@ -149,7 +126,7 @@ float FABLE_FASTCALL GetArmourThresholdValueFromArmourWeights(EDamageAttribute a
 bool FABLE_FASTCALL GetArmourResponseDamageAttributeDamageMultiplier(EDamageAttribute attribute,
     const std::multimap<CDefPointer<const CArmourDef>,float,CCompareDefPointer<const CArmourDef,float> >& armour_weights,
     float total_armour_weight, float& multiplier);                                                            // 0x008687A0
-__declspec(noinline) bool FABLE_FASTCALL GetArmourResponseAugmentationDamageMultiplier(EObjectAugmentationType augmentation,
+bool FABLE_FASTCALL GetArmourResponseAugmentationDamageMultiplier(EObjectAugmentationType augmentation,
     const std::multimap<CDefPointer<const CArmourDef>,float,CCompareDefPointer<const CArmourDef,float> >& armour_weights,
     float total_armour_weight, float& multiplier)                                                             // 0x00868A80
 {

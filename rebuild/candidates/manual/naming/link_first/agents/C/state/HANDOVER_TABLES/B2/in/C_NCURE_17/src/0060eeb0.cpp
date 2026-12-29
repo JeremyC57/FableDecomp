@@ -161,9 +161,7 @@
 #include "engine/CTCInventoryQuests.h"
 
 using namespace NUISystem;
-#pragma auto_inline(off)
 // (NF361) CDefinitionManager::GetDef<T>(long, CDefPointer<const T>*): engine/CDefinitionManager.h GETDEF_GLOBAL_BODY (see the defines above).
-#pragma auto_inline(on)
 // The unit's earlier use of the implicit std::map<long, std::pair<long, long> >::~map (see the row 0x005FF190; never called).
 inline void DefineRegionQuestMapDestructor() { std::map<long, std::pair<long, long> > counts; }
 // Ego_r.pdb / FableWin.pdb ?GetGuildSealRecallRegion@CTCInventoryMap@@ABEJXZ (landed out of line at 0x005FA990, same text): retail
@@ -178,7 +176,6 @@ inline long CTCInventoryMap::GetGuildSealRecallRegion() const
     return 0;
 }
 
-#pragma auto_inline(off)
 void CTCInventoryMap::CreateMapMarkers(NUISystem::CComponent* parent, std::vector<CRegion>& regions)
 {
     NUISystem::CManager* manager = NUISystem::CManager::GetInstance();
@@ -341,7 +338,6 @@ void CTCInventoryMap::CreateMapMarkers(NUISystem::CComponent* parent, std::vecto
         }
     }
 }
-#pragma auto_inline(on)
 CComponent* CTCInventoryMap::ConstructPCMapList(bool check_only, bool* has_regions)
 {
     PanMode = false;

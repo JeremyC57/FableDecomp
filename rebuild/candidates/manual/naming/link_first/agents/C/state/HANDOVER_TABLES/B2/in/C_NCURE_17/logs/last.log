@@ -1,52 +1,46 @@
-== tests 09:40
+== remake 11:47
+REMAKEDONE
+== objects 11:47
 25
-source 00859ef0.cpp
-Z:\tmp\claude-0\s\912842151751\scratchpad\lanes\CD2\ht\rebuild\include\engine\CThing.h(500) : error C2039: 'StatGetInterfaceType' : is not a member of 'CTCCreatureHitNotification'
-        Z:\tmp\claude-0\s\912842151751\scratchpad\lanes\CD2\ht\rebuild\include\engine\CTCCreatureHitNotification.h(18) : see declaration of 'CTCCreatureHitNotification'
-        Z:\tmp\claude-0\s\974823894990\scratchpad\lanes\CD2\nc17\rt\00859ef0.cpp(139) : see reference to function template instantiation 'bool CThing::GetTC<CTCCreatureHitNotification>(T ** )' being compiled
-        with
-        [
-            T=CTCCreatureHitNotification
-        ]
-Z:\tmp\claude-0\s\912842151751\scratchpad\lanes\CD2\ht\rebuild\include\engine\CThing.h(500) : error C3861: 'StatGetInterfaceType': identifier not found, even with argument-dependent lookup
-
-00859ef0 
-== lists 10:04
-26 rows 5 headers 0 pairs 0 own names
+00868e50 ed ?GetArmourWeightsFromThing@?A0x6a595c5f@@YIXABVCThing@@AAV?$multimap@V?$CDefPointer@$$CBVCArmourDef@@@@MV?$CCo 
+OBJDONE
+== tests 11:53
+26
+== lists 11:55
+26 rows 7 headers 0 pairs 0 own names
 open:
 
-== retail 10:04
+== retail 11:55
 RETAIL rows 26 {'EQUAL': 26}
      26 EQUAL
-== copiesonly 10:04
+== copiesonly 11:55
       1 COPIES_ONLY	pass
-      1 TEST_NEEDED	not run
-     24 TEST_NEEDED	pass
-== chkall 10:05
-differing copies: HEAD used 133 unused 238; kit used 1 unused 36
+     25 TEST_NEEDED	pass
+== chkall 11:55
+differing copies: HEAD used 133 unused 238; kit used 1 unused 34
 new used [] new unused []
 == gained
 rows 26 gained copies 0
 == access
-ACCESS names 2853 wrong 0
+ACCESS names 2861 wrong 0
 == access_def
 objects 26 of 26 missing none | names with another letter 0
 == pdbname
-== 6b 10:26
+== 6b 12:02
 clash rc 0
    0061a260 ?IsQuestCardAvailable@CTCInventoryQuests@@QBE_NABVCTCQuestCard@@@Z | pickany copy v strong home (HEAD had it: pickany) | 0061b610 0061e6d0 00622a00
    00859ec0 ?SetUpCombatAnimationNotes@CCombatActionBase@@IAEXXZ | strong copy v strong home (HEAD had it: strong) | 00859ef0
    0084ace0 ?remove@?$list@JV?$allocator@J@std@@@std@@QAEXABJ@Z | strong copy v pickany home (HEAD had it: strong) | 00846100
 == C_NCURE_17 26 objects, rc 0 missing 
-strong-definition pre-check: 26 row objects, 852 self hits compiled, 0 clashes, 31 HEAD debt, 0 with a declared definer (judged by the link), 0 identical copies of a NODUPLICATES home fixed next (STRONGDEF.txt)
+strong-definition pre-check: 26 row objects, 858 self hits compiled, 0 clashes, 31 HEAD debt, 0 with a declared definer (judged by the link), 0 identical copies of a NODUPLICATES home fixed next (STRONGDEF.txt)
 new-self check (S2_CST-2): 1 new selves (0 homes define no copy, 0 anonymous-namespace), 25 candidate objects read (0 landed compiled, 0 not compilable), 0 define the self: 0 identical pick-any copies, 0 T3 pick-any debt, 0 pre-existing outside copies listed (
 no self line now and none in the kit (name unchanged): 00558e10 005af64e 005b4a95 005b4eba 0060c900 0060eeb0 0061b610 0061e6d0 00622a00 006aebf0 00859ef0 00869020 008946e0 00894820 00894950
 6B VERDICT C_NCURE_17 PASS rc 0, 0 clashes, 0 lines
 
 SD6BDONE
 CHKDONE
-== vt6 10:52
+== vt6 12:05
 VT6 C_NCURE_17 PASS, 13 rows with tables
-== hg 11:05
+== hg 12:09
 gained 0
 LASTDONE

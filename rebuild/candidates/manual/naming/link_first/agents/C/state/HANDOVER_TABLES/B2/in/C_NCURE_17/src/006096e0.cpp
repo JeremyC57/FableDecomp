@@ -84,32 +84,19 @@
 #define FABLE_RETAIL_CACTIONPARAM_SIZE_OWNER
 #define FABLE_RETAIL_CACTIONPARAMULONG_SIZE_OWNER
 #define FABLE_RETAIL_CCOUNTEDPOINTER_CACTION_DTOR_SIZE_BODY   // 0x00429B72, 0x00429160
+#define FABLE_RETAIL_CCOUNTEDPOINTER_NUISYSTEM_CACTION_ADOPT_SIZE_BODY   // 0x0042AA29
+#define FABLE_RETAIL_STLP_ACTION_LIST_BASE_CTOR_SIZE_BODIES   // 0x0042AB01, 0x0042AB58; with the full block FABLE_RETAIL_STLP_ACTION_LIST_OWNERS_PASS33 the function has 12784 bytes, not 12832
 #include "fable_compiler.h"
 #include "stlport/fable_containers.h"
 #include "stlport/fable_map.h"
 #include "fable_string.h"
 #include "engine/CCountedPointer.h"
 #include "engine/NUISystem_CComponent.h"
-// NUISystem::CAction and the two list base constructors that its constructor 0x0042BE50 calls are size code (0x0042AB01, 0x0042AB58).
+// The two list base constructors that NUISystem::CAction's constructor 0x0042BE50 calls (0x0042AB01, 0x0042AB58), and that constructor, are size code.
+#include "stlport/fable_action_params_list.h"
 #ifdef _MSC_VER
 #pragma optimize("s", on)
 #endif
-namespace std {
-template<> inline _List_base<NUISystem::CActionParam*, allocator<NUISystem::CActionParam*> >::_List_base(const allocator<NUISystem::CActionParam*>& a) : _M_node(a, (_List_node<NUISystem::CActionParam*>*)0)   // 0x0042AB01
-{
-    _List_node<NUISystem::CActionParam*>* n = _M_node.allocate(1);
-    n->_M_next = n;
-    n->_M_prev = n;
-    _M_node._M_data = n;
-}
-template<> inline _List_base<long, allocator<long> >::_List_base(const allocator<long>& a) : _M_node(a, (_List_node<long>*)0)   // 0x0042AB58
-{
-    _List_node<long>* n = _M_node.allocate(1);
-    n->_M_next = n;
-    n->_M_prev = n;
-    _M_node._M_data = n;
-}
-}
 #include "engine/NUISystem_CAction.h"
 #ifdef _MSC_VER
 #pragma optimize("", on)
@@ -145,19 +132,7 @@ class CRightHandedSet;
 template<> void FABLE_FASTCALL CCountedPointer<NUISystem::CAction>::DeleteData(void* data);        // 0x00429F43
 template<> CCountedPointer<NUISystem::CComponent>::CCountedPointer(NUISystem::CComponent* data);   // 0x00429C15
 template<> void CCountedPointer<NUISystem::CComponent>::Reset(NUISystem::CComponent* data);        // 0x00429C6F
-#ifdef _MSC_VER
-#pragma optimize("s", on)
-#endif
-template<> inline CCountedPointer<NUISystem::CAction>::CCountedPointer(NUISystem::CAction* data) : Data(data)   // 0x0042AA29
-{
-    if (data)
-        Info = new CCPPointerInfo(1, DeleteData, (void*)Data);
-    else
-        Info = 0;
-}
-#ifdef _MSC_VER
-#pragma optimize("", on)
-#endif
+#include "engine/NUISystem_CountedPointerSizeBodies.h"
 
 using NUISystem::CComponent;
 using NUISystem::CAction;

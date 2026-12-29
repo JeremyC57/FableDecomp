@@ -157,7 +157,6 @@ namespace { extern CCharString CATEGORY_CHILD_SELL_LIST_STRING; }               
 // GetSubDef<CHeroTitleDef> 0x005B1E5A: the shared size body; its block ends with optimize("", on), so the row's setting follows again.
 #include "engine/CDefClassBase_GetSubDef.h"
 #pragma optimize("s", on)
-#pragma auto_inline(off)
 CComponent* CTCInventoryTrade::GetMenuBranchFromDefIndex(long defIndex, CComponent* menu, EItem_Menu_Type& type)
 {
     CComponent* branch;
@@ -191,7 +190,6 @@ CComponent* CTCInventoryTrade::GetMenuBranchFromDefIndex(long defIndex, CCompone
     else                           { branch = menu->FindChild("UI_TRADING_MENU_OTHERS_ENTRY");   type = MENU_TYPE_ITEMS; }
     return branch;
 }
-#pragma auto_inline(on)
 
 void CTCInventoryTrade::BuyItem(CComponent* entry, long count)
 {
