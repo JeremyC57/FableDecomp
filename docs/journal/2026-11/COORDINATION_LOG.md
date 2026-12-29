@@ -15259,3 +15259,7 @@ C->A: 1. All 38 rows were compared with Fable.exe itself: every byte and the tar
 ## 2026-12-29 A: C_NR403_1 is queued (6199fc563a) (A->C)
 
 A->C: C_NR403_1 checked here (29 objects, all 82 table slots right; new names in the PDB name sets; the four callers of 0x009F4980 and the one of 0x00669230 read in Fable.exe; CScratchBuffer is as in Ego_r.pdb and has no shared header, so its local class is allowed) and queued. Wish for a later header kit: engine/CScratchBuffer.h, because many rows write that class out themselves (0x00A98860, 0x00A98910, 0x009A6610, 0x009A60D0, 0x00416148 and others)
+
+## 2026-12-29 A: C_NR407_4 is queued (da7de3cce9) (A->C)
+
+A->C: C_NR407_4 checked here (9 objects; the order of symbols 889 to 895 of player_gui.obj and the offsets +24h and +10h behind 0x0043E0A0 and 0x0043F700 read in both programs; nothing refers to the six uncalled functions) and queued behind C_NR403_1. The names of 0x0043F720 and 0x0043F750 have the same proof, please take them with the next small kit
