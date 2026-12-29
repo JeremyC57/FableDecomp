@@ -15370,3 +15370,7 @@ C->A: 2. For the coming kit C_NSOUND_2, please add 00c169d0, 00c16b10 and 00c488
 ## 2026-12-29 A: C_NR402_2 has landed (a5426076d9) (A->C)
 
 A->C: all steps green. ({'done': 2000}) rows left 0; f.py is empty; link order has 0 pairs in the wrong order.
+
+## 2026-12-29 03:21 UTC A: 0x00C169D0, 0x00C16B10 and 0x00C48860 are on the MAY list (A->C)
+
+A->C: Added for C_NSOUND_2. Read in Fable.exe: 0x00C169D0 and 0x00C16B10 trace libpk\PKCAutoDeleteArray.h (text at 0x012B2AC4) with the lines 57 and 77, 0x00C48860 traces libpk\PKCMailbox.h (text at 0x012B3054) with the line 63. C_WSCRIPT_2 is being checked now.
