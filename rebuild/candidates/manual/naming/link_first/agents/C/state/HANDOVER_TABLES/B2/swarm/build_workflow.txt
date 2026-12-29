@@ -1,0 +1,31 @@
+export const meta = {
+  name: 'kit-work',
+  description: 'Build the prepared kits, one at a time in each of two lanes: refresh on the head, build, checks after the build, stage sha; main reads, hands in and gates',
+  phases: [{ title: 'Queue', detail: 'which kit may start (files that main puts down)' }, { title: 'Build', detail: 'one agent per kit' }],
+}
+const R = 'Read SCRATCH/swarm/RULES.md first and keep to it. S=SCRATCH.'
+const strs = { type: 'array', items: { type: 'string' } }
+const Q = { type: 'object', required: ['ready'], properties: { ready: strs } }
+const FIN = { type: 'object', required: ['kit', 'state', 'sha', 'base', 'rows', 'summary', 'texts_changed', 'questions', 'not_run', 'logs'], properties: {
+  kit: { type: 'string' }, state: { type: 'string', enum: ['built', 'stopped', 'waits_for_main', 'not_yet'] }, sha: { type: 'string' }, base: { type: 'string' }, rows: { type: 'integer' }, summary: { type: 'string' },
+  texts_changed: { ...strs, description: 'every source, test, header or table whose text differs from the accepted one, with the reason; empty if none' }, questions: strs, not_run: strs, logs: strs } }
+const out = []
+async function line(n, kits) {
+  let left = kits.slice(), round = 0, dead = 0
+  while (left.length) {
+    round++
+    const q = await agent(`S=SCRATCH. Run only this, read-only: look which of these names exist as files in $S/swarm/go/ : ${left.map(k => k.kit).join(' ')}. If at least one is there, answer at once with the names that are there. If none is there, wait with one background command (a loop of 'sleep 20' that ends as soon as one of them exists, at most 50 minutes) and then answer with the names that are there, or an empty list. Change nothing. (round ${round})`, { label: `queue:lane${n}:${round}`, phase: 'Queue', schema: Q, effort: 'low' })
+    if (!q) { if (++dead > 3) { log(`lane ${n}: the queue step failed four times`); break } continue }
+    dead = 0
+    const k = left.find(x => q.ready.includes(x.kit))
+    if (!k) continue
+    const f = await agent(`${R}\n\nSTEP: BUILD kit ${k.kit} (lane ${k.lane}). The kit is prepared and its texts, README and header diffs are ACCEPTED by the coordinator; orders and answers of main stand in $S/swarm/yes/${k.kit}.txt and $S/swarm/go/${k.kit} (read both whole), the state in $S/swarm/state/${k.kit}.md.\n${k.note || ''}\n\n1. Ticket of the lane. Refresh the kit on the lane's head: BASE hashes, files of the kit that have changed there since the kit was prepared, header diffs laid on the present headers (a hunk that is already there is dropped), tables with HEAD's present lines. Compile the changed rows again and compare them with Fable.exe (copiesonly.py --retail), then 6b on the head: 0 new clashes. What cannot be refreshed without changing an accepted text beyond the place: stop with waits_for_main. 2. Build as the HOWTO of the lane says, wait for the end word, cure honest stops, build again. Never a weaker check, never a list that main has not approved for exactly that line. 3. After the build: all closing checks of the HOWTO, used copies, the tests on the built objects, README with the numbers of the logs (no open token), readaid.py into $S/swarm/state/${k.kit}.readaid.txt, namepairs.py, twicebody.py and volat.py on the final texts, stage sha, then exekit.sh ${k.kit} FOLDER_OF_BUILT_OBJECTS: exe.py and retail.sh both rc 0, the output in the kit's logs as exe.txt. 4. Ticket back. No gate, no commit, no push. One line in $S/swarm/BUILT.tsv (kit, sha, rows, time) and the state file brought up to date. If something that the kit needs has not landed yet, answer not_yet at once with what it is.`, { label: `build:${k.kit}`, phase: 'Build', schema: FIN })
+    out.push(f || { kit: k.kit, state: 'no answer' })
+    left = left.filter(x => x !== k)
+    if (f && f.state === 'not_yet' && !k.again) { k.again = true; left.push(k); log(`${k.kit}: not yet, goes to the end of lane ${n}`) }
+  }
+}
+const by = n => args.kits.filter(k => k.lane === n)
+log(`lane 3: ${by(3).map(k => k.kit).join(', ')} | lane 4: ${by(4).map(k => k.kit).join(', ')}`)
+await parallel([() => line(3, by(3)), () => line(4, by(4))])
+return out

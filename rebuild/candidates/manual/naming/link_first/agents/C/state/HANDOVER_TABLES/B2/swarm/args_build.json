@@ -1,0 +1,4 @@
+{"kits":[
+{"kit":"C_WCURE_16","lane":3,"note":"Already built at an older head (sha b30ae91c3b..) and accepted; refresh and build again only if the head has changed one of its files or a check asks for it, else only exekit.sh and the closing checks that read the head."},
+{"kit":"C_NHEAD_3","lane":3},{"kit":"C_NMIX_11","lane":3},{"kit":"C_NTEXT_7","lane":3},{"kit":"C_NMIX_17","lane":3},{"kit":"C_NCURE_6","lane":3},{"kit":"C_NENGINE_1","lane":3},{"kit":"C_NTEXT_1","lane":3},
+{"kit":"C_NCURE_17","lane":4},{"kit":"C_WSCRIPT_1","lane":4},{"kit":"C_NTEXT_8","lane":4},{"kit":"C_NTEXT_2","lane":4},{"kit":"C_NMIX_24","lane":4},{"kit":"C_NSOUND_2","lane":4},{"kit":"C_NSOUND_3","lane":4}]}
