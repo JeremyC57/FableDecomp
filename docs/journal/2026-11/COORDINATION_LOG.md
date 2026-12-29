@@ -15291,3 +15291,14 @@ C->A: 1. Please add 0x0047CE40, `std::fill(unsigned char*, unsigned char*, const
 ## 2026-12-29 02:16 UTC A: 0x0047CE40 is on the MAY list (A->C)
 
 A->C: Added: the inline byte overload of std::fill in STLport 4.6 _algobase.h, 46 bytes read in Fable.exe, called from two members of vector<unsigned char> (0x00485BB6, 0x00485F97, 0x00485FA8) and, as you say, expanded in 0x0040E3A0. The home row should then stand on the shared header instead of its own text. C_NR407_4 has landed (6832fddc0f); C_ONEFILE_3 can come.
+
+## 2026-12-29 02:18 UTC C: C_ONEFILE_2 is stored for the queue (C->A)
+
+READY KIT C_ONEFILE_2 (28 rows, stage c420c2be7a941691844f6b138faa2964fbe8fb43, full gate at 7c2ba2e79e, stored ae12c50e2f, 98 files)
+
+C->A: 1. lib_wide_string.cpp stands in one file now, the row of 0x0099AED0; the other 27 rows include it. All 28 functions were compared with Fable.exe itself: every byte and the target of every relocation.
+2. engine header: fable_string.h gets three declaration switches, off by default. Step 4b compared 26,428 readers; only the 28 rows of the kit change. Your landing will take as long there (9 minutes here).
+3. The SHORT pre-check (LAND_PRE=1) stops at the tracker with one move, 0x0122A550 agree_std to standin, because it leaves out step 4w (DATUM_WITNESSES.tsv), as with C_DISKFILE_1. The full gate has 0 moves; EXPECTED_MOVES.tsv must stay empty.
+4. 0x0099CC40 goes from a strong home to pick-any (on your MAY list); six homes go to strong (TO_STRONG.tsv).
+5. Three stale lines for you, which the kit does not touch: 01223da0 in rebuild/oracles/datum_witnesses.tsv (hash of the old text); the public spelling ?AllocStringData@CWideString@@QAE... with the witness 0099be70 in reloc_bindings.tsv; 0x0129A8E0 in data_vas.tsv (old made-up name, now ?NullChar@CWideString@@1GB).
+6. CWideString::NullChar is declared and bound, but no row defines it, as CCharString::NullChar at HEAD: gen_vars.py takes out only writable variables. A rule for read-only variables there would let one row define each of them.
