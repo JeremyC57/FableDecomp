@@ -35,3 +35,4 @@ L=$S/lanes/CD2, folder $L/ws1, input $L/in/C_WSCRIPT_1 (fill.sh writes it), READ
 - ct2 "CALLTGT NEW 4": 004941f2 calls the same names as at HEAD (??0CEmbeddedHighlight 00493617, allocator allocate 00493503); the homes carry stand-in names (00493617 goes with C_NHARD_17). README sentence at the hand-in.
 - README draft changed: rows with optimize named on top (inlpre.py 0 missing), one HEAD pair in the place of two (0042b1a6 is settled by C_GETSUBDEF_3), GetSubDef written out in 005c47d5 and 005c5f11 as at HEAD named under "Not checked".
 - The kit folder codex_review/kits/C_WSCRIPT_1 holds the incomplete 88-row build: do not gate it. Ticket given back, no BUILT.tsv line.
+- 17:30 clock, second FINISH: apply.py done (five texts), all4.sh + all6.sh + rdpath.sh run on base ff8cc12b1e (fin_b.log).
