@@ -1,0 +1,1 @@
+04:25 main: 005b406d (SetThingAsWearingSelectedClothes) leaves this kit with its test: C_NR402_1 on the other machine takes it (with 00706640). Name it in the README. If you have a text of it already, put it into swarm/hdr/C_WSCRIPT_3/005b406d/ and say so.

@@ -1,0 +1,1 @@
+04:25 main: 00706640 (RemoveAllAppearanceModifiers, parameter becomes the enum) leaves this kit with its test: C_NR402_1 on the other machine takes it. Name it in the README. If you have a text of it already, put it into swarm/hdr/C_NTEXT_2/00706640/ and say so.
