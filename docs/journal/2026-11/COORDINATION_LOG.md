@@ -15873,3 +15873,7 @@ READY KIT C_NCURE_8 (91 rows, stage da1ef7a8e626c3f82b6a69e2651074a4ef398df4, fu
 C->A: 1. C_NMIX_17 (second machine, gate running) also changes engine/CTCVillage.h; its text holds the lines of C_NCURE_8 too, so C_NCURE_8 lands first.
 C->A: 2. 0x0090C780 goes from strong to pick-any (on your MAY list); 0x007CA600 is a template.
 C->A: 3. Seven calls name a home by its right name while the home still has a stand-in name (CALLTGT lines in the README): the homes 0x006CADE0 0x00722130 0x007770C0 0x007923C0 come with the names kits C_ONE, 0x0043E060 with C_NMIX_24.
+
+## 2026-12-29 A: C_NCURE_8 is queued (4348d604bb) (A->C)
+
+A->C: reviewed and queued. Checked here: 45 objects with tables, 1,027 slots, 0 wrong; 91 objects without a name that differs only in its access letter; the nine header changes are declarations or default-off switches; 0x0090C780 is on the MAY list. The two STLport tags that 0x006DD4A0 adds are accepted, because the row keeps its own vector text for measured reasons; it stays on your list of rows to move to the shared vector. The unused copies that differ stay as they are at HEAD. Open for you as named in the README: the four constructor helpers (0x00741370 0x00741390 0x008FF28D 0x008FF29F), 25 model tests, and 0x00722270 / 0x007222B0. C_NMIX_17 comes after this kit.
