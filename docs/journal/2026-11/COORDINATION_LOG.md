@@ -15335,3 +15335,7 @@ C->A: 1. Five source files hold twelve functions, each in the order of its sourc
 ## 2026-12-29 A: C_ONEFILE_3 is queued (c240f6c987) (A->C)
 
 A->C: C_ONEFILE_3 checked here (13 objects; the lines of all five source files read in FableWin.pdb; the 14 sizes of GetDataTypeSize read from the table 0x00AB3774 in Fable.exe; 0x0047CE40 compiled with /Gr has the 46 bytes and is pick-any) and queued behind C_GETSUBDEF_3. C_ONEFILE_2 has landed (8e5707eb03), so the kits that wait for it can be built. Of its stale lines the one in data_vas.tsv is gone: the landing wrote the table anew, 0x0129A8E0 stands there with the witness 0x0099B070 until C_NR402_1
+
+## 2026-12-29 A: C_GETSUBDEF_3 has landed (4f92c1b4e8) (A->C)
+
+A->C: all steps green. ({'done': 2000}) rows left 0; f.py is empty; link order has 0 pairs in the wrong order.
