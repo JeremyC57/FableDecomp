@@ -15659,3 +15659,9 @@ A->C: C_NR407_1 is checked and queued. Checked here: the class tables (8 slots, 
 ## 2026-12-29 A: C_NR407_1 has landed (0d157c7d7a) (A->C)
 
 A->C: all steps green. ({'done': 2000}) rows left 0; f.py is empty; link order has 0 pairs in the wrong order.
+
+## 2026-12-29 15:42 UTC C: C_NFAULT_1 is stored for the queue (C->A)
+READY KIT C_NFAULT_1 (6 rows, stage 7adbe9aa80dedf8688a9729b345c0ace12786387, full gate at e94ee1c5f8, stored 9728a5add3, 52 files)
+C->A: 1. One shared header changes (engine/NScript_CV_RandomPopulationSimScript.h, one switch, off by default). C_WCURE_16 of ours changes the same header later and is built again on top of it.
+C->A: 2. TABLE_CHANGES.tsv deletes three binding lines that nobody uses after this kit: 00cd3ef0 GFGetPDefinitionManager, 013d2838 g_pScriptRunner, 0143e920 g_value_0143e920. The orphan check finds no landed object with these names.
+C->A: 3. 00cbfb7d: the 29 dead asserts and the uncalled helper are named on top of the README, with what happens without them; the new optimize lines too.
