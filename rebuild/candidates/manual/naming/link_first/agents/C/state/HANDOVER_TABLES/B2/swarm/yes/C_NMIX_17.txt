@@ -6,3 +6,4 @@
 08:19: account A has put 0065fbe1 on the MAY list (merged from FullDecomp-C).
 08:23 COORDINATOR: 58 rows ACCEPTED with both CTCVillage.h switches (stay there) and HasBuildingAsHomeOrWork.h; README line of 00c59960 corrected (float&). PREPARED AND FINISHED. 0065fbe1 on the MAY list. Order C_NMIX_11, C_NMIX_17, C_WCURE_16 (exekit.sh, gate); C_NTEXT_7 and C_NHEAD_3 in between.
 08:56 COORDINATOR: 0095f9a0 -> 006aeb60 accepted; C_NTEXT_2 is built soon after this kit.
+15:36 COORDINATOR: README, part above '## 1': every new inline control with row address and device word in one line (RULES.md, last section; tool/inlpre.py shows what is missing: this kit has some).

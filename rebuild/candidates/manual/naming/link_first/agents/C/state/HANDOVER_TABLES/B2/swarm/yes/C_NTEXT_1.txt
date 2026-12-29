@@ -5,3 +5,4 @@
 12:01 main: RegisterAttackingCombatant 0x006EDA80 in CCombatManager.h: C_NTEXT_2 (lands first) declares it behind FABLE_RETAIL_CCOMBATMANAGER_REGISTERATTACKINGCOMBATANT (swarm/hdr/C_NTEXT_2/CCombatManager.diff). This kit takes that switch and keeps only UpdateAttackingCombatantsList behind its own; no member is declared twice.
 12:03 COORDINATOR: 0065f744 is claimed for this kit.
 12:51 COORDINATOR: ACCEPTED at a58f0e979b (111 texts, README, all header diffs). Before the build the 6b trial on the new head must be 0 (0047f58b 00597228 00659800 006c3e80 gone). 006edc50 stays with the lookup written out.
+15:36 COORDINATOR: README, part above '## 1': every new inline control with row address and device word in one line (RULES.md, last section; tool/inlpre.py shows what is missing: this kit has some).
