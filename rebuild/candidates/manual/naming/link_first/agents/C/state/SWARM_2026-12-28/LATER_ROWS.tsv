@@ -60,3 +60,8 @@ CEngineWaterRenderer.h	AddForegroundWaterPatchToRenderList(CWaterPatchMesh * con
 libpk/PKCHandleBasedMemoryPool.h	1,048 readers: give them FABLE_RETAIL_PKC_POOL_ENGINE_TWIN, then take the old branch away (trial: 473 objects the same)	C_NHEAD_3
 00c62790	C16BitSamplePtr and SAudioBuffer are one record: one name, with all decoders	C_NHEAD_3
 00b812f0	g_pEngineSimulationManager / g_pEngineCamera -> NEngineInternal::GPSimulationManager / GPCamera, all rows with the old names	C_NHEAD_3
+00b217b0	NParticleEngine::CPSCSplineBase::CSplinePosParamData::Copy, 25 bytes, name in Ego_r.pdb and FableWin.pdb; new row, needs the owner's word	C_NR407_5
+0041e6d3	C_NTEXT_7	29 local classes of HEAD left; add missing declarations behind switches and take the group CThingBaseDef CThingObjectDef CTCInventoryItem CQuestManager CTCBoastUI CTCTavernGame CPlayerGui over together; model test
+00d0c2c0 00d0c360 00d0c370 00d0ee40	OnPersist private + Alloc of CBanditForger; text and test of 00d0c2c0 in lanes/CB1/v12/nh5/extra	C_NHEAD_5
+006b1580 006b15c0	class is CAtmosProcess::CMyAtmosMap (type information in Fable.exe); table of 006b1960 already names them so	C_WSCRIPT_1
+00668a80 00665860	landed as CAnimSet::IsFinished; the 23 bytes (empty list or Finished bit) are what CAnimateThing::IsMainAnimFinished does in FableWin.exe, CAnimSet::IsFinished there reads only the bit; prove, then rename with the caller	C_NTEXT_7
