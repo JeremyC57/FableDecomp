@@ -5,7 +5,7 @@
 // Descriptive: ambient cube, apex and level names follow the landed constructor and dump routine.
 // Layout: eight 28-byte apex records with distance at +24, then the 52-byte level parameter at +224.
 #include "libpk/CFader.h"
-#ifdef FABLE_RETAIL_AMBIENT_CUBE_RESETDISTANCES
+#if defined(FABLE_RETAIL_AMBIENT_CUBE_RESETDISTANCES) || defined(FABLE_RETAIL_AMBIENT_CUBE_APPLYFALLOFF)
 #include "libpk/CFloatPair.h"
 #endif
 
@@ -27,6 +27,9 @@ public:
     void SetCentre(const C3DVector& centre);
 #ifdef FABLE_RETAIL_AMBIENT_CUBE_RESETDISTANCES   // opt-in (kit C_PKTABLES_5)
     void ResetDistances(const CFloatPair& range);                        // 0x00C457E0
+#endif
+#ifdef FABLE_RETAIL_AMBIENT_CUBE_APPLYFALLOFF   // opt-in (kit C_NHEAD_3)
+    void ApplyFalloff(const CFloatPair& distances);                      // 0x00C458A0
 #endif
     void InterpolateLevel(const C3DVector& factors,float time);
 #ifdef FABLE_RETAIL_AMBIENT_CUBE_UPDATELEVEL

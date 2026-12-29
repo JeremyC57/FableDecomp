@@ -1,0 +1,8 @@
+?PeekEngineMap@CEngineLandscapeMap@@QBEPBVCEngineMap@@XZ
+?PeekMaxCoord@C3DBoundingBox@@QBEABVC3DVector@@XZ
+?PeekMaxZ@CLandscapeBackgroundTreeNode@@QBEMXZ
+?PeekMinCoord@C3DBoundingBox@@QBEABVC3DVector@@XZ
+?PeekMinZ@CLandscapeBackgroundTreeNode@@QBEMXZ
+?PeekWorldX@CEngineMap@@QBEJXZ
+?PeekWorldY@CEngineMap@@QBEJXZ
+?SetMinMax@C3DBoundingBox@@QAEXABVC3DVector@@0@Z

@@ -1,34 +1,24 @@
-// Behaviour test for the atexit destructor (0x01229480) of CTCWife::WifeAppearanceDialogueGroupStemNames: at exit it destroys the 16 strings of the table,
-// the last one first, each exactly once.
-// The row's own source is included, so the compiler generates the initializer and the atexit destructor of the table here too. CExitCheck is
-// constructed before the table, so its destructor runs after the table's atexit destructor and sees what that did.
+// Behaviour test for 0x01229480: the destructor of the table CTCWife::WifeAppearanceDialogueGroupStemNames, which the initializer 0x0121E260 registers
+// The row's object holds both. At the exit, after main, the sixteen strings are destroyed, the last one first; an object that ends after the table prints the result.
 #include <stdio.h>
-enum { kStrings = 16 };
-static int g_built = 0, g_destroyed = 0;
-static const void* g_builtAt[kStrings];             // the table's strings in the order of their construction
-static const void* g_destroyedAt[kStrings];
-static void Built(const void* string) { if (g_built < kStrings) g_builtAt[g_built] = string; ++g_built; }
-static void Destroyed(const void* string) { if (g_destroyed < kStrings) g_destroyedAt[g_destroyed] = string; ++g_destroyed; }
-static bool g_mainPassed = false;
-struct CExitCheck { ~CExitCheck(); };
-static CExitCheck g_exitCheck;
-#include "../src/compiled/01/21/CTCWife_EWifeAppearanceDialogueGroupStemNames_0121e260.cpp"
-
-CCharString::CCharString(const char*, long) : PStringData(0) { Built(this); }
-CCharString::~CCharString() { Destroyed(this); }
-
-CExitCheck::~CExitCheck()
+#include <stdlib.h>
+#include <string.h>
+static int g_fails;
+#define CHECK(c) do { if (!(c)) { ++g_fails; printf("line %d: %s\n", __LINE__, #c); } } while (0)
+extern "C" { extern long g_table[16]; }                                                                    // the table of the row's object
+#pragma comment(linker, "/alternatename:_g_table=?WifeAppearanceDialogueGroupStemNames@CTCWife@@0QBVCCharString@@B")
+#pragma comment(linker, "/alternatename:??0CCharString@@QAE@PBDJ@Z=@Construct@16")
+#pragma comment(linker, "/alternatename:??1CCharString@@QAE@XZ=@Destroy@4")
+static int g_built, g_left; static bool g_exit;
+#pragma init_seg(lib)
+static struct CAtExit { ~CAtExit() { CHECK(g_exit && g_left == 0); printf(g_fails ? "AUTO_TINY_01229480_TEST FAIL\n" : "AUTO_TINY_01229480_TEST PASS\n"); } } g_atExit;      // built before the table, so it ends after it
+extern "C" void* __fastcall Construct(long* self, void*, const char*, long) { ++g_built; return self; }
+extern "C" void __fastcall Destroy(void* self)
 {
-    bool ok = g_mainPassed && g_built == kStrings && g_destroyed == kStrings;
-    for (int index = 0; ok && index < kStrings; ++index)
-        ok = g_destroyedAt[index] == g_builtAt[kStrings - 1 - index];
-    printf(ok ? "AUTO_TINY_01229480_TEST PASS\n" : "AUTO_TINY_01229480_TEST FAIL\n");
+    CHECK(g_exit && g_left > 0 && self == g_table + g_left - 1); --g_left;
 }
-
 int main()
 {
-    if (g_built != kStrings || g_destroyed != 0) return 1;       // nothing of the table is destroyed before the exit
-    g_destroyed = 0;
-    g_mainPassed = true;
-    return 0;
+    CHECK(g_built == 16); g_left = 16; g_exit = true;
+    return g_fails ? 1 : 0;
 }

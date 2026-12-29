@@ -13,8 +13,8 @@
 //   slot 1 = HandleFailedAllocation 0x00C22080), PKCHandleBasedMemoryPool::Allocate(long* handle, long size) @ 0x00C28C20.
 // Layout: the event set's pool sits at +0x334 (manager +0x360, the pool the stream buffers Lock/Unlock); this
 //   library's pool variant keeps an embedded default handler (one vptr) at +0x34 and the current handler pointer
-//   at +0x38, one word above the engine's PKCHandleBasedMemoryPool (FailureHandler +0x34 in engine/
-//   PKCHandleBasedMemoryPool.h), so the pool is modelled locally.
+//   at +0x38, one word above the engine's CHandleBasedMemoryPool (FailureHandler +0x34 in engine/
+//   CHandleBasedMemoryPool.h); the set is libpk/CSoundEventSet.h, its pool libpk/PKCHandleBasedMemoryPool.h.
 // Shape: the handler is a polymorphic stack object with an empty inline virtual destructor: EH state 0 before the
 //   allocation and no destructor code (or -1 store) on the normal paths. The handle is a local homed in the dead
 //   `key` argument slot (`lea ecx,[esp+2Ch]`); the default handler is restored right after the call (inline
@@ -22,23 +22,18 @@
 //   ternary `handler ? handler : &m_defaultHandler` forms the default address in ecx (retail: edx), a direct
 //   member store reschedules the whole call sequence.
 
+#define FABLE_RETAIL_PKC_POOL_ENGINE_TWIN
 #define FABLE_RETAIL_HANDLE_POOL_LIFETIME_PASS33
 #define FABLE_RETAIL_LIBPK_PANEL_FAILURE_HANDLER
-#include "libpk/PKCHandleBasedMemoryPool.h"
-
-struct CSoundEventSet {                          // +0x2C of the manager
-    unsigned char          _pad000[0x334];
-    PKCHandleBasedMemoryPool m_pool;              // +0x334
-    long AllocateHandle(CSoundEventManager* manager, long size, long key);
-};
+#include "libpk/CSoundEventSet.h"
 
 long CSoundEventSet::AllocateHandle(CSoundEventManager* manager, long size, long key)
 {
     CPanelFailedAllocationHandler handler(manager, key);
-    m_pool.SetFailureHandler(&handler);
+    Pool.SetFailureHandler(&handler);
     long handle;
-    long ok = m_pool.Allocate(&handle, size);
-    m_pool.SetFailureHandler(0);
+    int ok = Pool.Allocate(&handle, size);
+    Pool.SetFailureHandler(0);
     if (!ok)
         return -1;
     return handle;

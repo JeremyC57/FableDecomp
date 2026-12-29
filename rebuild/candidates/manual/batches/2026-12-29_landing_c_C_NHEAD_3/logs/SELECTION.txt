@@ -1,0 +1,2 @@
+SELECTION_CHANGE 00c2aab0 NODUPLICATES -> ANY NOT STATED (deleting destructor) ??_GCSoundResource@@QAEPAXI@Z
+SELECTION_CHANGE summary: 88 rows measured, 87 unchanged, 1 changed, 0 not measured

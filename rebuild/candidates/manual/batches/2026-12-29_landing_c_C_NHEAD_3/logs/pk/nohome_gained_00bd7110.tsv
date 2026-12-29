@@ -1,0 +1,12 @@
+??A?$CArray@V?$CCountedPointer@VC3DClothPrimitive@@@@@@QAEAAV?$CCountedPointer@VC3DClothPrimitive@@@@I@Z
+??C?$CCountedPointer@VC3DClothPrimitive@@@@QBEPAVC3DClothPrimitive@@XZ
+??C?$CIVCountedPointer@VCEnginePrimitiveSimulationInfo@@@@QBEPAVCEnginePrimitiveSimulationInfo@@XZ
+?Get@?$CIVCountedPointer@VCEnginePrimitiveSimulationInfo@@@@QBEPAVCEnginePrimitiveSimulationInfo@@XZ
+?GetCurrentBulletTimeInterpolate@CEngineInternalPrimitiveBase@@QBEMXZ
+?GetCurrentInterpolate@CEngineInternalPrimitiveBase@@QBEMXZ
+?GetParent@CEngineSubPrimitiveAnimatedMesh@@QAEPAVCEngineInternalPrimitiveAnimatedMesh@@XZ
+?GetParentBase@CEngineSubPrimitiveBase@@QAEPAVCEngineInternalPrimitiveBase@@XZ
+?GetPrimitiveIndex@C3DClothPrimitive@@QBEKXZ
+?PeekMesh@CEngineInternalPrimitiveAnimatedMesh@@QBEABVC3DMesh2@@XZ
+?PeekRenderInfo@CEngineInternalPrimitiveAnimatedMesh@@QBEPBVCEngineRenderInfoAnimatedMesh@@XZ
+?begin@?$vector@V?$CCountedPointer@VC3DClothPrimitive@@@@V?$allocator@V?$CCountedPointer@VC3DClothPrimitive@@@@@std@@@std@@QAEPAV?$CCountedPointer@VC3DClothPrimitive@@@@XZ

@@ -1,0 +1,44 @@
+moves 41 expected 41
+
+MOVE	00bdd930	split_unknown	->	agree_pdb	1	?RenderUpdate@CObjectCacheGroupCollection@CLocalDetailCacheMap@@QAEXABVCEngineCamera@@MMKM@Z
+MOVE	00bdda80	split_unknown	->	agree_pdb	1	?RenderUpdate@CQuadTreeElement@CLocalDetailCacheMap@@QAEXMABVCEngineCamera@@K@Z
+MOVE	00bddd70	split_unknown	->	agree_pdb	1	?Render@CLocalDetailCacheMap@@QAEXABVCEngineCamera@@M@Z
+MOVE	00be5bb0	split_fixable	->	agree_pdb	1	??2CLandscapeBackgroundPatch@@SIPAXIPAVCMovableResource@@@Z
+MOVE	00bf62e0	split_fixable	->	agree_pdb	1	??2CLandscapeBackgroundTreeNode@@SIPAXIPAVCMovableResource@@@Z
+MOVE	00bf6f80	split_fixable	->	agree_pdb	1	?BuildDefaultSection@CLandscapeBackgroundTreeNode@@QAEXJJJJ@Z
+MOVE	00c1bda0	split_unknown	->	agree_descriptive	1	?GetAttenuation@CFloatPair@@QBEMM@Z
+MOVE	00c20340	split_unknown	->	agree_descriptive	1	?GetDistance@CSoundPosition@@QBEMABVC3DVector@@@Z
+MOVE	00c27ef0	standin	->	agree_descriptive	1	?InsertFreeArea@PKCHandleBasedMemoryPool@@AAEXPAVCHeader@1@@Z
+MOVE	00c28050	split_unknown	->	agree_descriptive	1	?FindLargestFreeArea@PKCHandleBasedMemoryPool@@AAEPAVCHeader@1@XZ
+MOVE	00c28610	split_unknown	->	agree_descriptive	1	?InternalFreeHandle@PKCHandleBasedMemoryPool@@AAEXJ@Z
+MOVE	00c28c20	split_unknown	->	agree_descriptive	1	?Allocate@PKCHandleBasedMemoryPool@@QAEHPAJJ@Z
+MOVE	00c29b30	split_unknown	->	agree_std	1	?push_back@?$vector@PAVCHeader@PKCHandleBasedMemoryPool@@V?$allocator@PAVCHeader@PKCHandleBasedMemoryPool@@@std@@@std@@QAEXABQAVCHeader@PKCHandleBasedMemoryPool@@@Z
+MOVE	00c29c30	split_unknown	->	agree_std	1	?push_back@?$vector@VCHandleInfo@PKCHandleBasedMemoryPool@@V?$allocator@VCHandleInfo@PKCHandleBasedMemoryPool@@@std@@@std@@QAEXABVCHandleInfo@PKCHandleBasedMemoryPool@@@Z
+MOVE	00c2a3d0	split_unknown	->	agree_descriptive	1	?AcquireSound@CResourceRegistry@@QAEPAUCSoundResource@@I@Z
+MOVE	00c2a600	split_unknown	->	agree_descriptive	1	?ReleaseSound@CResourceRegistry@@QAEXPAUCSoundResource@@@Z
+MOVE	00c2aab0	generated_linkonly	->	agree_descriptive	1	??_GCSoundResource@@QAEPAXI@Z
+MOVE	00c34440	split_unknown	->	agree_descriptive	1	?GetGain@CQuadHolder@@QBEMPBUCSoundEventManager@@@Z
+MOVE	00c36210	split_unknown	->	agree_descriptive	1	?ApplyFalloff@CResourceWorld@@QAEXXZ
+MOVE	00c377e0	standin	->	agree_descriptive	1	?GetEventManager@CSoundResource@@QAEPAUCSoundEventManager@@XZ
+MOVE	00c377f0	standin	->	agree_descriptive	1	?DropFinishedVoice@CSoundResource@@QAEXXZ
+MOVE	00c37930	split_unknown	->	agree_descriptive	1	??1CSoundResource@@QAE@XZ
+MOVE	00c3e800	split_unknown	->	agree_descriptive	1	?ProcessXtc@CSalPlatform@@QAEXXZ
+MOVE	00c3f110	split_unknown	->	agree_descriptive	1	?SetSWOutputConfig@CSalPlatform@@AAE_NW4COUTPUTCONFIG@@@Z
+MOVE	00c3f280	split_unknown	->	agree_descriptive	1	?GetFallbackOutputConfig@CSalPlatform@@AAE?AW4COUTPUTCONFIG@@W42@@Z
+MOVE	00c3f710	split_unknown	->	agree_descriptive	1	?SetSWOutputConfig@CSalPlatform@@AAE_NXZ
+MOVE	00c458a0	split_unknown	->	agree_descriptive	1	?ApplyFalloff@CAmbientCube@@QAEXABUCFloatPair@@@Z
+MOVE	00c547d0	split_unknown	->	agree_descriptive	1	?Process@CSalXTC@@QAEXPAH0@Z
+MOVE	00c62780	split_unknown	->	agree_descriptive	1	?GetPosition@CPKDecompressedStream@@QAEJXZ
+MOVE	00c62790	split_unknown	->	agree_descriptive	1	?Read@CPKDecompressedStream@@QAEJPAVC16BitSamplePtr@@K@Z
+MOVE	00c628a0	split_unknown	->	agree_descriptive	1	?GetLength@CPKDecompressedStream@@QAEJXZ
+MOVE	00c628c0	split_unknown	->	agree_descriptive	1	?GetUserData@CPKDecompressedStream@@QAEJXZ
+MOVE	00c628d0	split_unknown	->	agree_descriptive	1	?GetRate@CPKDecompressedStream@@QAEJXZ
+MOVE	00c628f0	split_unknown	->	agree_descriptive	1	?GetChannels@CPKDecompressedStream@@QAEJXZ
+MOVE	00c62a30	split_unknown	->	agree_descriptive	1	?Advance@C16BitSamplePtr@@QAEXJ@Z
+MOVE	01211d52	standin	->	agree_unverified	1	??0PKCWideString@@QAE@ABV0@@Z
+MOVE	01213540	agree_unverified	->	agree_std	1	?AcquireSound@CResourceRegistry@@QAEPAUCSoundResource@@I@Z
+MOVE	01216430	agree_unverified	->	agree_std	1	?Read@CPKDecompressedStream@@QAEJPAVC16BitSamplePtr@@K@Z
+MOVE	012b4160	split_unknown	->	agree_descriptive	1	
+MOVE	013bab40	split_unknown	->	agree_pdb	1	
+MOVE	0143b8e0	split_fixable	->	agree_pdb	1	
+addresses that gain a spelling outside EXPECTED_MOVES: 0

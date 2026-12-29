@@ -1,0 +1,129 @@
+addr       parity           behav  name
+00bdc180   WARN RELOC_NAME: ??2CLandscapeBackgroundTreeNode@@SIPAXIPAVCMovableResource@@@Z -> 00bf62e0 labelled 'std::_Cons_val<std::allocator<std::pair<unsigned_long,CAnimationEntry>_>,std::pair<unsigned_long,CAnimationEntry>,std::pair<unsigned_long,class_CAnimationEntry>&>'
+00bdc180   RELOCATION_MATCH PASS   UpdateBackgroundLOD
+00c16900   WARN RELOC_NAME: ?fn_00c16800@@YIHPAURG@@@Z -> 00c16800 labelled 'CWorldMap::GetNextRegionOnRouteTo'
+00c16900   RELOCATION_MATCH PASS   PKCWideString
+00c27ef0   MATCH            PASS   InsertFreeArea
+00c27fd0   MATCH            PASS   FindFreeArea
+00c28290   RELOCATION_MATCH PASS   ResizeArea
+00c28400   RELOCATION_MATCH PASS   Defragment
+00c28610   MATCH            PASS   InternalFreeHandle
+00c2aab0   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00c36cc0   RELOCATION_MATCH PASS   Visit
+00c36fb0   RELOCATION_MATCH PASS   PostFraction
+00c37410   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00c37770   MATCH            PASS   CSoundResource
+00c3f110   RELOCATION_MATCH PASS   SetSWOutputConfig
+00c458a0   RELOCATION_MATCH PASS   ApplyFalloff
+00c628c0   MATCH            PASS   GetUserData
+01229480   RELOCATION_MATCH PASS   `dynamic atexit destructor'
+012134d1   RELOCATION_MATCH PASS   Unwind@012134d1
+01214558   RELOCATION_MATCH PASS   Unwind@01214558
+01215918   RELOCATION_MATCH PASS   Unwind@01215918
+01216430   RELOCATION_MATCH PASS   Unwind@01216430
+
+WINS: 20
+  00bdc180 RELOCATION_MATCH CEngineLandscapeMap::?UpdateBackgroundLOD@CEngineLandscapeMap@@QAE?AW4LS_LOADING_STATUS@@AAVCLandscapeGPUUpdateQueue@@N_N@Z
+  00c16900 RELOCATION_MATCH PKCWideString::??0PKCWideString@@QAE@ABV0@@Z
+  00c27ef0 MATCH PKCHandleBasedMemoryPool::?InsertFreeArea@PKCHandleBasedMemoryPool@@AAEXPAVCHeader@1@@Z
+  00c27fd0 MATCH PKCHandleBasedMemoryPool::?FindFreeArea@PKCHandleBasedMemoryPool@@AAEPAVCHeader@1@J@Z
+  00c28290 RELOCATION_MATCH PKCHandleBasedMemoryPool::?ResizeArea@PKCHandleBasedMemoryPool@@AAEXPAVCHeader@1@J@Z
+  00c28400 RELOCATION_MATCH PKCHandleBasedMemoryPool::?Defragment@PKCHandleBasedMemoryPool@@QAEXXZ
+  00c28610 MATCH PKCHandleBasedMemoryPool::?InternalFreeHandle@PKCHandleBasedMemoryPool@@AAEXJ@Z
+  00c2aab0 RELOCATION_MATCH CSoundResource::??_GCSoundResource@@QAEPAXI@Z
+  00c36cc0 RELOCATION_MATCH CMaxValueVisitor::?Visit@CMaxValueVisitor@@UAEXPAUCResourceWorld@@@Z
+  00c36fb0 RELOCATION_MATCH CGridCursor::?PostFraction@CGridCursor@@QAEXPAUCVector3@@@Z
+  00c37410 RELOCATION_MATCH CGridFractionVisitor::??_GCGridFractionVisitor@@UAEPAXI@Z
+  00c37770 MATCH CSoundResource::??0CSoundResource@@QAE@PAVCResourceRegistry@@I@Z
+  00c3f110 RELOCATION_MATCH CSalPlatform::?SetSWOutputConfig@CSalPlatform@@AAE_NW4COUTPUTCONFIG@@@Z
+  00c458a0 RELOCATION_MATCH CAmbientCube::?ApplyFalloff@CAmbientCube@@QAEXABUCFloatPair@@@Z
+  00c628c0 MATCH CPKDecompressedStream::?GetUserData@CPKDecompressedStream@@QAEJXZ
+  01229480 RELOCATION_MATCH CTCWife::WifeAppearanceDialogueGroupStemNames::_$E2
+  012134d1 RELOCATION_MATCH _global::?PartialDefragment@PKCHandleBasedMemoryPool@@QAEHJ@Z
+  01214558 RELOCATION_MATCH _global::?PostFraction@CGridCursor@@QAEXPAUCVector3@@@Z
+  01215918 RELOCATION_MATCH _global::?Run@CASyncDecoder@@UAEXXZ
+  01216430 RELOCATION_MATCH _global::?Read@CPKDecompressedStream@@QAEJPAVC16BitSamplePtr@@K@Z
+addr       parity           behav  name
+00bdd930   RELOCATION_MATCH PASS   RenderUpdate
+00c1bda0   RELOCATION_MATCH PASS   GetAttenuation
+00c27f50   MATCH            PASS   RemoveFreeArea
+00c28200   MATCH            PASS   ClearFreeLists
+00c282e0   RELOCATION_MATCH PASS   CombineAdjacentAreas
+00c28540   MATCH            PASS   InternalSetResource
+00c28ae0   RELOCATION_MATCH PASS   PKCHandleBasedMemoryPool
+00c36210   RELOCATION_MATCH PASS   ApplyFalloff
+00c36d80   RELOCATION_MATCH PASS   CGridFractionVisitor
+00c37000   RELOCATION_MATCH PASS   GetMaxRadius
+00c37430   RELOCATION_MATCH PASS   ~CMaxValueVisitor
+00c377e0   MATCH            PASS   GetEventManager
+00c3f280   RELOCATION_MATCH PASS   GetFallbackOutputConfig
+00c547d0   MATCH            PASS   Process
+00c628f0   MATCH            PASS   GetChannels
+01211d52   RELOCATION_MATCH PASS   Unwind@01211d52
+012134e3   RELOCATION_MATCH PASS   Unwind@012134e3
+0121456a   RELOCATION_MATCH PASS   Unwind@0121456a
+01215920   RELOCATION_MATCH PASS   Unwind@01215920
+
+WINS: 19
+  00bdd930 RELOCATION_MATCH CLocalDetailCacheMap::CObjectCacheGroupCollection::?RenderUpdate@CObjectCacheGroupCollection@CLocalDetailCacheMap@@QAEXABVCEngineCamera@@MMKM@Z
+  00c1bda0 RELOCATION_MATCH CFloatPair::?GetAttenuation@CFloatPair@@QBEMM@Z
+  00c27f50 MATCH PKCHandleBasedMemoryPool::?RemoveFreeArea@PKCHandleBasedMemoryPool@@AAEXPAVCHeader@1@@Z
+  00c28200 MATCH PKCHandleBasedMemoryPool::?ClearFreeLists@PKCHandleBasedMemoryPool@@AAEXXZ
+  00c282e0 RELOCATION_MATCH PKCHandleBasedMemoryPool::?CombineAdjacentAreas@PKCHandleBasedMemoryPool@@AAEPAVCHeader@1@PAV21@@Z
+  00c28540 MATCH PKCHandleBasedMemoryPool::?InternalSetResource@PKCHandleBasedMemoryPool@@IAEXJPAX@Z
+  00c28ae0 RELOCATION_MATCH PKCHandleBasedMemoryPool::??0PKCHandleBasedMemoryPool@@QAE@XZ
+  00c36210 RELOCATION_MATCH CResourceWorld::?ApplyFalloff@CResourceWorld@@QAEXXZ
+  00c36d80 RELOCATION_MATCH CGridFractionVisitor::??0CGridFractionVisitor@@QAE@PAUCVector3@@@Z
+  00c37000 RELOCATION_MATCH CGridCursor::?GetMaxRadius@CGridCursor@@QAEMXZ
+  00c37430 RELOCATION_MATCH CMaxValueVisitor::??1CMaxValueVisitor@@UAE@XZ
+  00c377e0 MATCH CSoundResource::?GetEventManager@CSoundResource@@QAEPAUCSoundEventManager@@XZ
+  00c3f280 RELOCATION_MATCH CSalPlatform::?GetFallbackOutputConfig@CSalPlatform@@AAE?AW4COUTPUTCONFIG@@W42@@Z
+  00c547d0 MATCH CSalXTC::?Process@CSalXTC@@QAEXPAH0@Z
+  00c628f0 MATCH CPKDecompressedStream::?GetChannels@CPKDecompressedStream@@QAEJXZ
+  01211d52 RELOCATION_MATCH _global::??0PKCWideString@@QAE@ABV0@@Z
+  012134e3 RELOCATION_MATCH _global::??0PKCHandleBasedMemoryPool@@QAE@XZ
+  0121456a RELOCATION_MATCH _global::?GetMaxRadius@CGridCursor@@QAEMXZ
+  01215920 RELOCATION_MATCH _global::?Run@CASyncDecoder@@UAEXXZ
+addr       parity           behav  name
+00bddd70   RELOCATION_MATCH PASS   Render
+00c27ea0   MATCH            PASS   CreateArea
+00c27f80   RELOCATION_MATCH PASS   CombineAreas
+00c28240   WARN RELOC_NAME: ?PoolAlloc@@YIPAXK@Z -> 00c16670 labelled 'CTimer::~CTimer'
+00c28240   RELOCATION_MATCH PASS   Initialise
+00c28380   MATCH            PASS   GetPointerFromHandle
+00c28560   MATCH            PASS   InternalGetResource
+00c2a3d0   RELOCATION_MATCH PASS   AcquireSound
+00c36cb0   WARN RELOC_NAME: ?UpdateLevel@CAmbientZone@@QAEXABVC3DVector@@@Z -> 00c36430 labelled 'CActionSummonerLightningAttackTarget::InitParticleMorphs'
+00c36cb0   RELOCATION_MATCH PASS   Visit
+00c36da0   RELOCATION_MATCH PASS   CMaxValueVisitor
+00c37400   RELOCATION_MATCH PASS   ~CGridFractionVisitor
+00c37440   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00c3e800   RELOCATION_MATCH PASS   ProcessXtc
+00c3f710   RELOCATION_MATCH PASS   SetSWOutputConfig
+00c62780   MATCH            PASS   GetPosition
+00c62a30   MATCH            PASS   Advance
+01212b26   RELOCATION_MATCH PASS   Unwind@01212b26
+01213540   RELOCATION_MATCH PASS   Unwind@01213540
+01215910   RELOCATION_MATCH PASS   Unwind@01215910
+0121592b   RELOCATION_MATCH PASS   Unwind@0121592b
+
+WINS: 19
+  00bddd70 RELOCATION_MATCH CLocalDetailCacheMap::?Render@CLocalDetailCacheMap@@QAEXABVCEngineCamera@@M@Z
+  00c27ea0 MATCH PKCHandleBasedMemoryPool::?CreateArea@PKCHandleBasedMemoryPool@@AAEPAVCHeader@1@PAXKPAV21@1@Z
+  00c27f80 RELOCATION_MATCH PKCHandleBasedMemoryPool::?CombineAreas@PKCHandleBasedMemoryPool@@AAEPAVCHeader@1@PAV21@0@Z
+  00c28240 RELOCATION_MATCH PKCHandleBasedMemoryPool::?Initialise@PKCHandleBasedMemoryPool@@QAEXKJ@Z
+  00c28380 MATCH PKCHandleBasedMemoryPool::?GetPointerFromHandle@PKCHandleBasedMemoryPool@@QAEPAXJ@Z
+  00c28560 MATCH PKCHandleBasedMemoryPool::?InternalGetResource@PKCHandleBasedMemoryPool@@IAEPAXJ@Z
+  00c2a3d0 RELOCATION_MATCH CResourceRegistry::?AcquireSound@CResourceRegistry@@QAEPAUCSoundResource@@I@Z
+  00c36cb0 RELOCATION_MATCH CGridFractionVisitor::?Visit@CGridFractionVisitor@@UAEXPAUCResourceWorld@@@Z
+  00c36da0 RELOCATION_MATCH CMaxValueVisitor::??0CMaxValueVisitor@@QAE@XZ
+  00c37400 RELOCATION_MATCH CGridFractionVisitor::??1CGridFractionVisitor@@UAE@XZ
+  00c37440 RELOCATION_MATCH CMaxValueVisitor::??_GCMaxValueVisitor@@UAEPAXI@Z
+  00c3e800 RELOCATION_MATCH CSalPlatform::?ProcessXtc@CSalPlatform@@QAEXXZ
+  00c3f710 RELOCATION_MATCH CSalPlatform::?SetSWOutputConfig@CSalPlatform@@AAE_NXZ
+  00c62780 MATCH CPKDecompressedStream::?GetPosition@CPKDecompressedStream@@QAEJXZ
+  00c62a30 MATCH C16BitSamplePtr::?Advance@C16BitSamplePtr@@QAEXJ@Z
+  01212b26 RELOCATION_MATCH _global::?AllocateHandle@CSoundEventSet@@QAEJPAUCSoundEventManager@@JJ@Z
+  01213540 RELOCATION_MATCH _global::?AcquireSound@CResourceRegistry@@QAEPAUCSoundResource@@I@Z
+  01215910 RELOCATION_MATCH _global::?Run@CASyncDecoder@@UAEXXZ
+  0121592b RELOCATION_MATCH _global::?Run@CASyncDecoder@@UAEXXZ

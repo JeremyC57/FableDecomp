@@ -1,17 +1,23 @@
-// Behaviour test for 00c36da0: CMaxValueVisitor constructor -- maximum starts at 0.0f, Visit keeps the largest value
-#include <cstdio>
-struct IValueVisitor { virtual void Visit(void* item) = 0; virtual ~IValueVisitor() {} };
-struct CMaxValueVisitor : IValueVisitor {
-    float m_max;
-    CMaxValueVisitor() : m_max(0) {}
-    virtual void Visit(void* item) { float v = *(float*)item; if (v > m_max) m_max = v; }
-};
+// Behaviour test for 0x00C36DA0: CMaxValueVisitor::CMaxValueVisitor()
+// The class table (its slot 0 is Visit) and the maximum 0.
+#include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
+static int g_fails;
+#define CHECK(c) do { if (!(c)) { ++g_fails; printf("line %d: %s\n", __LINE__, #c); } } while (0)
+static char g_log[2048]; static void Log(const char* what) { strcat(g_log, what); strcat(g_log, " "); }
+#define EXPECT(s) do { if (strcmp(g_log, s)) { ++g_fails; printf("line %d: ran      %s\n   expected %s\n", __LINE__, g_log, s); } g_log[0] = 0; } while (0)
+extern "C" void __cdecl Unused() { printf("unexpected call\n"); exit(1); }                                  // what only other functions of the file use
+#pragma comment(linker, "/alternatename:??_GCMaxValueVisitor@@UAEPAXI@Z=_Unused")
+#pragma comment(linker, "/alternatename:??_GCResourceWorldVisitor@@UAEPAXI@Z=_Unused")
+extern "C" void* __fastcall Function(void* self);
+#pragma comment(linker, "/alternatename:@Function@4=??0CMaxValueVisitor@@QAE@XZ")
+extern "C" void __fastcall Visit(void* self, void*, void* world) { CHECK(world == (void*)0x77); Log("visit"); }
+#pragma comment(linker, "/alternatename:?Visit@CMaxValueVisitor@@UAEXPAUCResourceWorld@@@Z=@Visit@12")
+static void CheckTable(void* object) { typedef void (__fastcall *TVisit)(void*, void*, void*); void** table = *(void***)object; CHECK(*(unsigned char*)table[0] == 0x55); ((TVisit)table[0])(object, 0, (void*)0x77); EXPECT("visit "); }
 int main()
 {
-    CMaxValueVisitor v; bool ok = v.m_max == 0.0f; IValueVisitor* p = &v;
-    float a = 2.5f, b = -1.0f, c = 1.0f; p->Visit(&a); p->Visit(&b); p->Visit(&c);
-    ok = ok && v.m_max > 2.49f && v.m_max < 2.51f && sizeof(v) == 8;
-    if (!ok) { std::printf("00c36da0_TEST FAIL\n"); return 1; }
-    std::printf("00c36da0_TEST PASS\n");
-    return 0;
+    static long object[3] = { 0x5A5A5A5A, 0x5A5A5A5A, 0x5A5A5A5A }; CHECK(Function(object) == object && object[1] == 0 && object[2] == 0x5A5A5A5A); CheckTable(object);
+    printf(g_fails ? "00c36da0_TEST FAIL\n" : "00c36da0_TEST PASS\n");
+    return g_fails ? 1 : 0;
 }

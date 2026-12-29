@@ -1,31 +1,10 @@
-// Leaf: ?TestIfAreaIsGrowable@PKCHandleBasedMemoryPool@@QAEHPAUCHeader@@J@Z
+// Leaf: ?TestIfAreaIsGrowable@PKCHandleBasedMemoryPool@@AAEHPAVCHeader@1@J@Z
 // PKCHandleBasedMemoryPool::TestIfAreaIsGrowable(CHeader*,long) -- test adjacent movable blocks.
 // Retail 00c28120,210 bytes. Genuine virtual CanMoveResource native slot1.
-// Actual donor header retained for reference; native virtual slots differ: retail
-// MoveResource at0, CanMoveResource at1; donor slot0 is deleting destructor.
-#define PKCHandleBasedMemoryPool CHandleBasedMemoryPoolDonor
-#include "engine/CHandleBasedMemoryPool.h"
-#undef PKCHandleBasedMemoryPool
-struct CHeader {
- void* Resource; int Handle,Size; short Padding; unsigned char Status,Locked;
- CHeader** RefAvailable; CHeader *NextAvailable,*PrevContiguous,*NextContiguous;
-};
-class PKCHandleBasedMemoryPool { public:
- virtual void MoveResource(void*,int,void*,void*,unsigned int); // native slot0
- virtual int CanMoveResource(void*,int); // native slot1; full EAX tested
- int TestIfAreaIsGrowable(CHeader*,long);
- int GrowFreeArea(CHeader*&);
- void RemoveFreeArea(CHeader*); // 00c27f50
- CHeader* FindFreeArea(int); // 00c27fd0
- void InsertFreeArea(CHeader*); // 00c27ef0
- void MoveArea(CHeader*,CHeader*); // 00c28580
- CHeader* CombineAdjacentAreas(CHeader*); // 00c282e0
-};
-#ifdef _MSC_VER
-FABLE_STATIC_ASSERT(sizeof(CHeader)==32);
-FABLE_STATIC_ASSERT(offsetof(CHeader,PrevContiguous)==24);
-FABLE_STATIC_ASSERT(offsetof(CHeader,NextContiguous)==28);
-#endif
+// The virtual slots differ from the engine's pool: here MoveResource is slot 0 and CanMoveResource slot 1, there slot 0 is the deleting destructor.
+#define FABLE_RETAIL_PKC_POOL_ENGINE_TWIN
+#define FABLE_RETAIL_LIBPK_POOL_AREAS
+#include "libpk/PKCHandleBasedMemoryPool.h"
 
 int PKCHandleBasedMemoryPool::TestIfAreaIsGrowable(CHeader* area,long required) {
  char* start=(char*)(area+1);

@@ -1,63 +1,25 @@
-// Behaviour test for 00c3e800: CAudioDevice::UpdateMeters -- with a primary output and an enabled meter sink, primes (zeroes) both level meters once, feeds the front pair and, for 4+ channels, the rear pair; otherwise un-primes
-#include <cstdio>
+// Behaviour test for 0x00C3E800: CSalPlatform::ProcessXtc()
+// No output, no software 3D voice, headphones, two and four channels; the first use clears both states, a pause makes the next use clear them again.
+#include <stdio.h>
+#include <stdlib.h>
 #include <string.h>
-
-struct CMixer {
-    long m_frontLeft, m_frontRight, m_rearLeft, m_rearRight;
-};
-struct CLevelMeter {
-    long m_words[0x23];
-    void Process(long left, long right) { m_words[0] += left; m_words[1] += right; ++m_words[2]; }
-};
-
-struct CAudioDevice {
-    CMixer* m_pMixer;
-    CLevelMeter m_frontMeter;
-    CLevelMeter m_rearMeter;
-    void* m_pPrimary;
-    long m_meterMode;
-    unsigned long m_channels;
-    bool m_metersPrimed;
-    void* m_pMeterSink;
-    void UpdateMeters()
-    {
-        if (!m_pPrimary)
-            return;
-        if (m_pMeterSink && m_meterMode != 1) {
-            if (!m_metersPrimed) {
-                m_metersPrimed = true;
-                memset(&m_frontMeter, 0, sizeof(m_frontMeter));
-                memset(&m_rearMeter, 0, sizeof(m_rearMeter));
-            }
-            m_frontMeter.Process(m_pMixer->m_frontLeft, m_pMixer->m_frontRight);
-            if (m_channels >= 4)
-                m_rearMeter.Process(m_pMixer->m_rearLeft, m_pMixer->m_rearRight);
-        } else
-            m_metersPrimed = false;
-    }
-};
-
-static int fail() { std::printf("00c3e800_TEST FAIL\n"); return 1; }
-
+static int g_fails;
+#define CHECK(c) do { if (!(c)) { ++g_fails; printf("line %d: %s\n", __LINE__, #c); } } while (0)
+static char g_log[2048]; static void Log(const char* what) { strcat(g_log, what); strcat(g_log, " "); }
+#define EXPECT(s) do { if (strcmp(g_log, s)) { ++g_fails; printf("line %d: ran      %s\n   expected %s\n", __LINE__, g_log, s); } g_log[0] = 0; } while (0)
+template<class T> static T& At(void* object, int offset) { return *(T*)((char*)object + offset); }
+extern "C" void __fastcall Function(void* self);
+#pragma comment(linker, "/alternatename:@Function@4=?ProcessXtc@CSalPlatform@@QAEXXZ")
+static long g_sal[0x200 / 4], g_mixer[0x30 / 4];
+extern "C" void __fastcall Process(void* self, void*, long left, long right) { if (self == (char*)g_sal + 0x5c) { CHECK(left == 0x11 && right == 0x12); Log("front"); } else { CHECK(self == (char*)g_sal + 0xe8 && left == 0x13 && right == 0x14); Log("rear"); } }
+#pragma comment(linker, "/alternatename:?Process@CSalXTC@@QAEXPAH0@Z=@Process@16")
+static bool Cleared() { int zero = 0; for (int i = 0x5c / 4; i < 0x174 / 4; ++i) zero += !g_sal[i]; CHECK(zero == 0 || zero == 0x46); CHECK(g_sal[0x174 / 4] == 0x5A5A5A5A); bool all = zero == 0x46; memset((char*)g_sal + 0x5c, 0x5A, 0x118); return all; }
+static void Run(int output, int voices, int config, int channels) { g_sal[0x180 / 4] = output; g_sal[0x1cc / 4] = voices; g_sal[0x1b8 / 4] = config; g_sal[0x1bc / 4] = channels; Function(g_sal); }
 int main()
 {
-    int primary, sink;
-    CMixer mixer = { 1, 2, 3, 4 };
-    CAudioDevice d;
-    d.m_pMixer = &mixer; d.m_pPrimary = 0; d.m_meterMode = 0; d.m_channels = 2;
-    d.m_metersPrimed = false; d.m_pMeterSink = &sink;
-    d.m_frontMeter.m_words[2] = 55; d.m_rearMeter.m_words[2] = 66;
-    d.UpdateMeters();                                                // no primary: nothing
-    if (d.m_metersPrimed || d.m_frontMeter.m_words[2] != 55) return fail();
-    d.m_pPrimary = &primary;
-    d.UpdateMeters();                                                // primes, stereo
-    if (!d.m_metersPrimed || d.m_frontMeter.m_words[0] != 1 || d.m_frontMeter.m_words[2] != 1 || d.m_rearMeter.m_words[2] != 0) return fail();
-    d.m_channels = 4;
-    d.UpdateMeters();                                                // already primed, quad
-    if (d.m_frontMeter.m_words[2] != 2 || d.m_rearMeter.m_words[0] != 3 || d.m_rearMeter.m_words[1] != 4) return fail();
-    d.m_meterMode = 1;
-    d.UpdateMeters();                                                // meters off: un-prime
-    if (d.m_metersPrimed || d.m_frontMeter.m_words[2] != 2) return fail();
-    std::printf("00c3e800_TEST PASS\n");
-    return 0;
+    memset(g_sal, 0x5A, sizeof g_sal); g_sal[0x58 / 4] = (long)g_mixer; g_mixer[1] = 0x11; g_mixer[2] = 0x12; g_mixer[3] = 0x13; g_mixer[4] = 0x14; At<bool>(g_sal, 0x1c4) = false;
+    Run(0, 1, 4, 4); EXPECT(""); CHECK(!Cleared() && !At<bool>(g_sal, 0x1c4)); Run(1, 1, 4, 2); EXPECT("front "); CHECK(Cleared() && At<bool>(g_sal, 0x1c4)); Run(1, 1, 8, 4); EXPECT("front rear "); CHECK(!Cleared()); Run(1, 1, 8, 3); EXPECT("front "); Run(1, 1, 0x40, 6); EXPECT("front rear ");
+    Run(0, 0, 4, 4); EXPECT(""); CHECK(At<bool>(g_sal, 0x1c4)); Run(1, 0, 4, 4); EXPECT(""); CHECK(!At<bool>(g_sal, 0x1c4) && !Cleared()); Run(1, 2, 4, 4); EXPECT("front rear "); CHECK(Cleared()); Run(1, 2, 1, 4); EXPECT(""); CHECK(!At<bool>(g_sal, 0x1c4) && !Cleared());
+    printf(g_fails ? "00c3e800_TEST FAIL\n" : "00c3e800_TEST PASS\n");
+    return g_fails ? 1 : 0;
 }

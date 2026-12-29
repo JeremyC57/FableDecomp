@@ -10,6 +10,7 @@
 //   knows it leaves edx alone and parks `this` there (`mov edx,ecx ; ... call ; lea ecx,[edx+10h]`).
 #define FABLE_RETAIL_C3DVECTOR_LIBPK_IMPLICIT_COPY_PASS23
 #define FABLE_RETAIL_AUDIO_GRID_CURSOR_PASS32
+#define FABLE_RETAIL_CGRIDCURSOR_VISITORS
 #include "libpk/CGridCursorOwners.h"
 
 // Same-TU body of the visitor constructor (retail 0x00C36D80, landed separately): a noinline stand-in (not under

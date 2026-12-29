@@ -1,0 +1,9 @@
+stand-in 00c28240 -> 00c16670 ?PoolAlloc@@YIPAXK@Z | home self ?ForwardToGlobalVirtual_00c16670@@YIXPAUT@@@Z
+stand-in 00c47f10 -> 00c48860 ?Take@CDecoderRequestMailbox@@QAE?AUSDecoderMessage@@XZ | home self ?Take@CMailbox_00c48860@@QAE?AUCMessage_00c48860@@XZ
+stand-in 00c47f10 -> 00c47ec0 ?CloseReply@SDecoderMessage@@QAEAAPAUCDecoderCloseReplyMailbox@@XZ | home self ?M@C_00c47ec0@@QAEPAXXZ
+stand-in 00c47f10 -> 00c47ed0 ?SeekArgs@SDecoderMessage@@QAEAAUSSeekArgs@@XZ | home self ?M@C_00c47ed0@@QAEPAXXZ
+stand-in 00c47f10 -> 00c47ee0 ?ReadArgs@SDecoderMessage@@QAEAAUSReadArgs@@XZ | home self ?M@C_00c47ee0@@QAEPAXXZ
+stand-in 00c47f10 -> 00c47eb0 ?OpenArgs@SDecoderMessage@@QAEAAUSOpenArgs@@XZ | home self ?M@C00c47eb0@@QAEPAXXZ
+stand-in 00c47f10 -> 00c168a0 ??BPKCWideString@@QAEPAGXZ | home self _ForwardCall_00c168a0
+stand-in 00c47f10 -> 00c47ef0 ?ExitReply@SDecoderMessage@@QAEAAPAUCDecoderExitReplyMailbox@@XZ | home self ?M@C_00c47ef0@@QAEPAXXZ
+CALLTARGETS C_NHEAD_3: 268 references, 0 BAD, 0 BAD VALUE, 8 stand-in, 0 names without home or binding, 0 rows not read, 0 reviewed, 14 funclet rows left out

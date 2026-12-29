@@ -6,6 +6,7 @@
 // Layout: libpk/PKCHandleBasedMemoryPool.h. The pool holds its default failure handler (+0x34, vftable 0x012B37FC) and a pointer to the current one (+0x38); the engine's pool has only the pointer.
 // Shape: retail opens an exception frame but stores no state. ClearFreeLists does not throw; the frame comes from the handle vector's VC7.1 default constructor, `vector() { _Buy(0); }`,
 //   whose call of the throwing _Xlen (0x00C28DC0) folds away after the frame is laid out. Retail's FuncInfo 0x0136CED0 has one unwind action (the handler at +0x34, funclet 0x012134E3).
+#define FABLE_RETAIL_PKC_POOL_ENGINE_TWIN
 #define FABLE_RETAIL_HANDLE_POOL_LIFETIME_PASS33
 #define FABLE_RETAIL_LIBPK_EVENT_LISTS_PASS33
 #define FABLE_RETAIL_LIBPK_POOL_CONSTRUCTOR
@@ -23,6 +24,6 @@ PKCHandleBasedMemoryPool::PKCHandleBasedMemoryPool()
     FailureHandler = &DefaultFailureHandler;
     MaxFreeSizeBeforeDefrag = 0x80000;
     MaxFreeSizeBeforeFailure = 0x100000;
-    m_28 = 1;
-    m_2c = 0x10;
+    EnableFullDefragIfPartialFails = 1;
+    MaxBlocksToTryOnPartialDefrag = 0x10;
 }

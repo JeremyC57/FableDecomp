@@ -1,43 +1,33 @@
-// Behaviour test for 00c37000: CVoiceSet::GetMaxValue -- a stack visitor keeps the largest item value, starting from 0
-#include <cstdio>
-struct SItem { float m_value; float GetValue() const { return m_value; } };
-struct IValueVisitor {
-    virtual void Visit(void* item) = 0;
-    virtual ~IValueVisitor() { }
-};
-struct CMaxValueVisitor : IValueVisitor {
-    float m_max;
-    CMaxValueVisitor() : m_max(0) { }
-    virtual void Visit(void* item)
-    {
-        if (((SItem*)item)->GetValue() > m_max)
-            m_max = ((SItem*)item)->GetValue();
-    }
-};
-struct IItemCollection {
-    SItem* m_items; int m_count;
-    void ForEach(IValueVisitor* visitor) { for (int i = 0; i < m_count; ++i) visitor->Visit(&m_items[i]); }
-};
-struct CVoiceSet {
-    IItemCollection m_items;
-    float GetMaxValue()
-    {
-        CMaxValueVisitor visitor;
-        m_items.ForEach(&visitor);
-        return visitor.m_max;
-    }
-};
+// Behaviour test for 0x00C37000: CGridCursor::GetMaxRadius()
+// Slot 10 of the items at +0x10 gets a visitor that starts at 0; what it holds then is returned; also when it throws.
+#include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
+static int g_fails;
+#define CHECK(c) do { if (!(c)) { ++g_fails; printf("line %d: %s\n", __LINE__, #c); } } while (0)
+static char g_log[2048]; static void Log(const char* what) { strcat(g_log, what); strcat(g_log, " "); }
+#define EXPECT(s) do { if (strcmp(g_log, s)) { ++g_fails; printf("line %d: ran      %s\n   expected %s\n", __LINE__, g_log, s); } g_log[0] = 0; } while (0)
+template<class T> static T& At(void* object, int offset) { return *(T*)((char*)object + offset); }
+extern "C" void __cdecl Unused() { printf("unexpected call\n"); exit(1); }                                  // what only other functions of the file use
+#pragma comment(linker, "/alternatename:??_GCMaxValueVisitor@@UAEPAXI@Z=_Unused")
+#pragma comment(linker, "/alternatename:??_GCResourceWorldVisitor@@UAEPAXI@Z=_Unused")
+extern "C" float __fastcall Function(void* self);
+#pragma comment(linker, "/alternatename:@Function@4=?GetMaxRadius@CGridCursor@@QAEMXZ")
+static void __cdecl Wrong() { printf("a slot that nobody asks for\n"); exit(1); }
+static void* g_table[40]; static void* TableWith(int slot, void* function) { for (int i = 0; i < 40; ++i) if (!g_table[i]) g_table[i] = (void*)Wrong; g_table[slot] = function; return g_table; }
+extern "C" void __fastcall Visit(void* self, void*, void* world) { CHECK(world == (void*)0x77); Log("visit"); }
+#pragma comment(linker, "/alternatename:?Visit@CMaxValueVisitor@@UAEXPAUCResourceWorld@@@Z=@Visit@12")
+static void CheckTable(void* object) { typedef void (__fastcall *TVisit)(void*, void*, void*); void** table = *(void***)object; CHECK(*(unsigned char*)table[0] == 0x55); ((TVisit)table[0])(object, 0, (void*)0x77); EXPECT("visit "); }
+static char g_cursor[0x50]; static int g_throw; static char g_fraction[12];
+extern "C" void __fastcall Each(void* self, void*, void* visitor)
+{
+    CHECK(self == g_cursor + 0x10); CheckTable(visitor); Log("each"); CHECK(At<long>(visitor, 4) == 0); At<float>(visitor, 4) = 3.5f;
+    if (g_throw) throw 5;
+}
 int main()
 {
-    SItem items[4] = { {0.25f}, {0.75f}, {0.5f}, {-2.0f} };
-    CVoiceSet set; set.m_items.m_items = items; set.m_items.m_count = 4;
-    float m = set.GetMaxValue();
-    float d = m - 0.75f; if (d < 0) d = -d;
-    int ok = d < 1e-6f;
-    set.m_items.m_count = 0;
-    ok = ok && set.GetMaxValue() == 0.0f;
-    set.m_items.m_items = items + 3; set.m_items.m_count = 1;
-    ok = ok && set.GetMaxValue() == 0.0f;   // negative values never beat the initial 0
-    std::printf(ok ? "00c37000_TEST PASS\n" : "00c37000_TEST FAIL\n");
-    return ok ? 0 : 1;
+    At<void*>(g_cursor, 0x10) = TableWith(10, (void*)Each); CHECK(Function(g_cursor) == 3.5f); EXPECT("each ");
+    g_throw = 1; int caught = 0; try { Function(g_cursor); } catch (int value) { caught = value; } CHECK(caught == 5); EXPECT("each ");                 // the unwind function runs the destructor of the visitor
+    printf(g_fails ? "00c37000_TEST FAIL\n" : "00c37000_TEST PASS\n");
+    return g_fails ? 1 : 0;
 }

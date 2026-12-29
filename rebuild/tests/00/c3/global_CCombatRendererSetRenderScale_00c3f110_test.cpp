@@ -1,36 +1,33 @@
-// 00c3f110 CCombatRenderer_SetRenderScale
-// Flags: /O2 /Oy /W3
-// Leaf: SetRenderScale
-namespace X_00c3f110{
-// Layout: interface methods identified by virtual slots only. Object +20 is current setting; original names remain unknown.
-struct ScaleController{virtual void Slot0()=0;virtual void Recreate()=0;unsigned char Reserved[28];unsigned Setting;};
-struct ScaleResource{virtual void Slot0()=0;virtual void Slot1()=0;virtual void Slot2()=0;virtual bool Create(unsigned,void*)=0;virtual bool CreateSecondary(void*)=0;virtual void Release()=0;};
-extern unsigned CurrentSetting;extern void*Device;
-// Layout: retail receiver +58 controller, +180/+184 resources, +1b8 requested mode, +1bc actual setting. Manifest class/method are descriptive placeholders; no active header exists.
-struct CCombatRenderer{unsigned char Prefix[0x58];ScaleController*Controller;unsigned char Middle[0x124];ScaleResource*Primary;ScaleResource*Secondary;unsigned char Tail[0x30];unsigned Mode,Setting;bool SetRenderScale(unsigned);};
-bool CCombatRenderer::SetRenderScale(unsigned mode){
- unsigned setting;
- switch(mode){
- case 1:Mode=1;setting=2;break;
- case 4:Mode=4;setting=2;break;
- case 8:Mode=8;setting=4;break;
- case 64:case 128:Mode=64;setting=6;break;
- default:Mode=64;setting=6;break;
- }
- if(Setting!=setting){Setting=setting;CurrentSetting=setting;ScaleController*controller=Controller;controller->Setting=setting;controller->Recreate();Primary->Release();
- if(Secondary){Secondary->Release();if(!Secondary->CreateSecondary(Device))return false;}
- return Primary->Create(setting,Device);
- }
- return true;
-}
-}
-
+// Behaviour test for 0x00C3F110: CSalPlatform::SetSWOutputConfig(config)
+// All values from 0 to 256: the configuration that is stored and the channels. A change tells caps, mixer, output and reverb output; without one nothing is asked; each of the two buffers can fail.
 #include <stdio.h>
-#include <assert.h>
+#include <stdlib.h>
 #include <string.h>
-#include <stddef.h>
-namespace X_00c3f110{unsigned CurrentSetting;void*Device;
-struct ControllerFixture:ScaleController{unsigned calls;ControllerFixture():calls(0){}void Slot0(){}void Recreate(){++calls;}};
-struct ResourceFixture:ScaleResource{unsigned released,created,secondary,lastSetting;void*lastDevice;bool result;ResourceFixture():released(0),created(0),secondary(0),lastSetting(0),lastDevice(0),result(true){}void Slot0(){}void Slot1(){}void Slot2(){}bool Create(unsigned n,void*d){++created;lastSetting=n;lastDevice=d;return result;}bool CreateSecondary(void*d){++secondary;lastDevice=d;return result;}void Release(){++released;}};
+static int g_fails;
+#define CHECK(c) do { if (!(c)) { ++g_fails; printf("line %d: %s\n", __LINE__, #c); } } while (0)
+static char g_log[2048]; static void Log(const char* what) { strcat(g_log, what); strcat(g_log, " "); }
+#define EXPECT(s) do { if (strcmp(g_log, s)) { ++g_fails; printf("line %d: ran      %s\n   expected %s\n", __LINE__, g_log, s); } g_log[0] = 0; } while (0)
+extern "C" bool __fastcall Function(void* self, void*, unsigned int config);
+#pragma comment(linker, "/alternatename:@Function@12=?SetSWOutputConfig@CSalPlatform@@AAE_NW4COUTPUTCONFIG@@@Z")
+static void __cdecl Wrong() { printf("a slot that nobody asks for\n"); exit(1); }
+static void* g_table[40]; static void* TableWith(int slot, void* function) { for (int i = 0; i < 40; ++i) if (!g_table[i]) g_table[i] = (void*)Wrong; g_table[slot] = function; return g_table; }
+static long g_sal[0x200 / 4], g_mixer[0x30 / 4];
+extern "C" { long g_caps[0x100 / 4]; } static void *g_output, *g_reverb; static int g_channels; static bool g_outputOk, g_reverbOk;
+#pragma comment(linker, "/alternatename:?g_SalCaps@@3U_CCAPS@@A=_g_caps")
+extern "C" void __fastcall Reset(long* self) { CHECK(self == g_mixer && self[8] == g_channels && g_caps[0x7c / 4] == g_channels && g_sal[0x1bc / 4] == g_channels); Log("reset"); }
+extern "C" void __fastcall Release(void* self) { Log(self == &g_output ? "release" : "release-reverb"); CHECK(self == &g_output || self == &g_reverb); }
+extern "C" bool __fastcall Reverb(void* self, void*, int samples) { CHECK(self == &g_reverb && samples == 128); Log("reverb"); return g_reverbOk; }
+extern "C" bool __fastcall Buffer(void* self, void*, int channels, int samples) { CHECK(self == &g_output && channels == g_channels && samples == 128); Log("buffer"); return g_outputOk; }
+static bool Run(unsigned int config, long before, bool reverb) { memset(g_sal, 0x5A, sizeof g_sal); g_sal[0x58 / 4] = (long)g_mixer; g_sal[0x180 / 4] = (long)&g_output; g_sal[0x184 / 4] = reverb ? (long)&g_reverb : 0; g_sal[0x1bc / 4] = before; g_caps[0x6c / 4] = 128; g_caps[0x7c / 4] = 77; return Function(g_sal, 0, config); }
+int main()
+{
+    TableWith(1, (void*)Reset); TableWith(3, (void*)Buffer); TableWith(4, (void*)Reverb); g_output = g_reverb = TableWith(5, (void*)Release); g_mixer[0] = (long)g_output;
+    for (unsigned int config = 0; config <= 256; ++config) {
+        int stored = config == 1 || config == 4 || config == 8 ? config : 0x40; g_channels = stored < 8 ? 2 : stored == 8 ? 4 : 6; g_outputOk = g_reverbOk = true; g_mixer[8] = 1;
+        CHECK(Run(config, g_channels, true)); EXPECT(""); CHECK(g_sal[0x1b8 / 4] == stored && g_sal[0x1bc / 4] == g_channels && g_mixer[8] == 1 && g_caps[0x7c / 4] == 77);
+        CHECK(Run(config, 0, true)); EXPECT("reset release release-reverb reverb buffer "); CHECK(g_sal[0x1b8 / 4] == stored && g_sal[0x1bc / 4] == g_channels); CHECK(Run(config, 0, false)); EXPECT("reset release buffer ");
+        g_outputOk = false; CHECK(!Run(config, 0, true)); EXPECT("reset release release-reverb reverb buffer "); g_outputOk = true; g_reverbOk = false; CHECK(!Run(config, 0, true)); EXPECT("reset release release-reverb reverb ");
+    }
+    printf(g_fails ? "00c3f110_TEST FAIL\n" : "00c3f110_TEST PASS\n");
+    return g_fails ? 1 : 0;
 }
-int main(){using namespace X_00c3f110;assert(offsetof(CCombatRenderer,Mode)==0x1b8&&offsetof(ScaleController,Setting)==0x20);unsigned modes[]={0,1,2,4,8,64,128,129,0xffffffff};for(unsigned i=0;i<sizeof(modes)/sizeof(modes[0]);++i){CCombatRenderer r;memset(&r,0,sizeof(r));ControllerFixture c;ResourceFixture primary,secondary;r.Controller=&c;r.Primary=&primary;r.Secondary=&secondary;int device;Device=&device;assert(r.SetRenderScale(modes[i]));unsigned mode=modes[i]==1?1:modes[i]==4?4:modes[i]==8?8:64;unsigned setting=mode<=4?2:mode==8?4:6;assert(r.Mode==mode&&r.Setting==setting&&CurrentSetting==setting&&c.Setting==setting&&c.calls==1);assert(primary.created==1&&primary.released==1&&secondary.secondary==1&&secondary.released==1&&primary.lastDevice==Device&&primary.lastSetting==setting);assert(r.SetRenderScale(modes[i])&&primary.created==1);r.Setting=0;secondary.result=false;assert(!r.SetRenderScale(modes[i])&&primary.created==1);r.Setting=0;r.Secondary=0;primary.result=false;assert(!r.SetRenderScale(modes[i])&&primary.created==2);}puts("00c3f110_TEST PASS");return 0;}

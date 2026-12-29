@@ -1,132 +1,21 @@
-// behaviour test for 0x00C28200 PKCHandleBasedMemoryPool::ClearFreeLists: all 256 buckets emptied
-#include <cstdio>
-#include <string.h>
+// Behaviour test for 0x00C28200: PKCHandleBasedMemoryPool::ClearFreeLists()
+// The 256 lists and nothing else.
+#include <stdio.h>
 #include <stdlib.h>
-
-struct CHeader {
-    void*          Resource;
-    long           Handle;
-    long           Size;
-    short          Padding;
-    unsigned char  Status;
-    unsigned char  Locked;
-    CHeader**      RefAvailable;
-    CHeader*       NextAvailable;
-    CHeader*       PrevContiguous;
-    CHeader*       NextContiguous;
-};
-
-static int g_inserted = 0, g_removed = 0, g_released = 0, g_moves = 0;
-static CHeader* g_lastInserted = 0;
-static unsigned long g_lastMoveSize = 0;
-
-struct CTestPool {
-    void*    Buffer;
-    void*    UnalignedBuffer;
-    long     PoolSize;
-    long     AllocatedSize;
-    long     MaxBlocksToTryOnPartialDefrag;
-    CHeader* FreeLists[256];
-    CHeader* HandleTable[16];
-    void RemoveFreeArea(CHeader* area) { ++g_removed; area->Status = 0; }
-    void InsertFreeArea(CHeader* area) { ++g_inserted; g_lastInserted = area; }
-    void ReleaseBuffer() { ++g_released; }
-    void MoveResource(void* resource, long, void* from, void* to, unsigned long size) { ++g_moves; g_lastMoveSize = size; memmove(to, from, size); (void)resource; }
-    CHeader* CreateArea(void* address, unsigned long size, CHeader* prev, CHeader* next);
-    CHeader* CombineAreas(CHeader* first, CHeader* second);
-    void ClearFreeLists();
-    void Initialise(long poolSize, long maxBlocksToTry);
-    void ResizeArea(CHeader* area, long newSize);
-    void MoveArea(CHeader* from, CHeader* to);
-};
-
-static void* PoolAlloc(unsigned long size) { return malloc(size); }
-
-CHeader* CTestPool::CreateArea(void* address, unsigned long size, CHeader* prev, CHeader* next)
-{
-    CHeader* area = (CHeader*)address;
-    area->Size = size - sizeof(CHeader);
-    area->Padding = 0;
-    area->Status = 'N';
-    area->Locked = 0;
-    area->PrevContiguous = prev;
-    area->NextContiguous = next;
-    area->Resource = 0;
-    if (prev)
-        prev->NextContiguous = area;
-    if (next)
-        next->PrevContiguous = area;
-    return area;
-}
-
-CHeader* CTestPool::CombineAreas(CHeader* first, CHeader* second)
-{
-    RemoveFreeArea(first);
-    RemoveFreeArea(second);
-    CHeader* next = second->NextContiguous;
-    first->NextContiguous = next;
-    if (next)
-        next->PrevContiguous = first;
-    first->Size += second->Size + sizeof(CHeader);
-    first->Status = 'N';
-    InsertFreeArea(first);
-    return first;
-}
-
-void CTestPool::ClearFreeLists()
-{
-    memset(FreeLists, 0, sizeof(FreeLists));
-}
-
-void CTestPool::Initialise(long poolSize, long maxBlocksToTry)
-{
-    ReleaseBuffer();
-    PoolSize = poolSize;
-    MaxBlocksToTryOnPartialDefrag = maxBlocksToTry;
-    UnalignedBuffer = PoolAlloc(poolSize + 16);
-    Buffer = (void*)(((size_t)UnalignedBuffer + 15) / 16 * 16);
-    InsertFreeArea(CreateArea(Buffer, PoolSize, 0, 0));
-}
-
-void CTestPool::ResizeArea(CHeader* area, long newSize)
-{
-    long spare = area->Size - newSize;
-    if (spare > (long)sizeof(CHeader)) {
-        InsertFreeArea(CreateArea((char*)area + newSize + sizeof(CHeader), spare, area, area->NextContiguous));
-        area->Size = newSize;
-    } else {
-        area->Size = newSize;
-        area->Padding = (short)spare;
-    }
-}
-
-void CTestPool::MoveArea(CHeader* from, CHeader* to)
-{
-    long size = from->Size;
-    MoveResource(from->Resource, from->Handle, (char*)from + sizeof(CHeader), (char*)to + sizeof(CHeader), size);
-    RemoveFreeArea(to);
-    ResizeArea(to, size);
-    to->Resource = from->Resource;
-    to->Status = from->Status;
-    to->Handle = from->Handle;
-    to->Locked = from->Locked;
-    HandleTable[from->Handle] = to;
-    AllocatedSize += to->Padding - from->Padding;
-    from->Status = 'N';
-    InsertFreeArea(from);
-}
-
-static unsigned char g_arena[4096];
-
+#include <string.h>
+static int g_fails;
+#define CHECK(c) do { if (!(c)) { ++g_fails; printf("line %d: %s\n", __LINE__, #c); } } while (0)
+template<class T> static T& At(void* object, int offset) { return *(T*)((char*)object + offset); }
+extern "C" void __fastcall Function(void* self);
+#pragma comment(linker, "/alternatename:@Function@4=?ClearFreeLists@PKCHandleBasedMemoryPool@@AAEXXZ")
+static char g_pool[0x450]; static long g_memory[0x400]; static void* g_slots[8]; enum { NEXT = 0x14, PREV = 0x10, BEFORE = 0x18, AFTER = 0x1c };        // offsets in an area: free-list link, the link to it, the areas beside it
+static void Empty() { memset(g_pool, 0, sizeof g_pool); memset(g_memory, 0, sizeof g_memory); }
+static void*& List(int bucket) { return At<void*>(g_pool, 0x3c + 4 * bucket); }
+static char* Area(int at, long size, int status) { char* a = (char*)g_memory + at; At<long>(a, 8) = size; At<char>(a, 0xe) = (char)status; return a; }
+static void Link(int bucket, char* area) { At<void*>(area, NEXT) = List(bucket); if (List(bucket)) At<void*>(List(bucket), PREV) = area + NEXT; At<void*>(area, PREV) = &List(bucket); List(bucket) = area; }
 int main()
 {
-    CTestPool pool;
-    for (int i = 0; i < 256; ++i) pool.FreeLists[i] = (CHeader*)g_arena;
-    pool.HandleTable[0] = (CHeader*)g_arena;
-    pool.ClearFreeLists();
-    bool ok = pool.HandleTable[0] == (CHeader*)g_arena;
-    for (int j = 0; j < 256; ++j) ok = ok && pool.FreeLists[j] == 0;
-    if (!ok) { std::printf("00c28200_TEST FAIL\n"); return 1; }
-    std::printf("00c28200_TEST PASS\n");
-    return 0;
+    memset(g_pool, 0x5A, sizeof g_pool); Function(g_pool); for (int i = 0; i < (int)sizeof g_pool; ++i) CHECK(g_pool[i] == (i >= 0x3c && i < 0x43c ? 0 : 0x5A));
+    printf(g_fails ? "00c28200_TEST FAIL\n" : "00c28200_TEST PASS\n");
+    return g_fails ? 1 : 0;
 }

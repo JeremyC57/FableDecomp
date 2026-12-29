@@ -1,3 +1,4 @@
+// Leaf: ?UpdateBackgroundLOD@CEngineLandscapeMap@@QAE?AW4LS_LOADING_STATUS@@AAVCLandscapeGPUUpdateQueue@@N_N@Z
 // NF131 (2026-11-20, q6182): the header block's stream is an ordinary local built from GetBlockData(id) and the block size, as
 //   retail does (`push [esi+34h]` size ; `push [esi+30h]` id ; call 0x00BE04C0 ; `push eax` ; call 0x00994930, `ret 8` popping both).
 //   The old form (a two-argument GetBlockData, a one-argument ctor placed at +4 into a byte buffer and an explicit dtor call) gave the
@@ -10,7 +11,6 @@
 #define FABLE_RETAIL_CENGINESTATICMAPFILEBLOCKMANAGER_GETBLOCKDATA
 #define FABLE_RETAIL_CMEMORYDATAINPUTSTREAM_LOD_CTOR
 #define FABLE_RETAIL_CMEMORYDATAINPUTSTREAM_LOD_SHARED
-#include <new>
 // Callee respelled (NF177, PRIORITY q12088): 0x00BE0480 was ?IsBlockLoaded@CEngineStaticMapFileBlockManager@@QAE_NJ@Z; now the Ego_r.pdb
 //   0x00A41DE0 / FableWin.pdb 0x02DF7220 const ?IsBlockLoaded@CEngineStaticMapFileBlockManager@@QBE_NJ@Z (the self row's spelling).
 #define FABLE_RETAIL_CENGINESTATICMAPFILEBLOCKMANAGER_ISBLOCKLOADED_CONST
@@ -44,9 +44,7 @@ LS_LOADING_STATUS CEngineLandscapeMap::UpdateBackgroundLOD(
             }
             if (StaticMapFileBlockManager->IsBlockLoaded(BackgroundHeaderBlockId))
             {
-                void* storage = AllocateLandscapeBackgroundTreeNode(0xE8, this);
-                BackgroundTree = storage != 0 ?
-                    new(storage) CLandscapeBackgroundTreeNode(this, 0, LandscapeMapIndex) : 0;
+                BackgroundTree = new(this) CLandscapeBackgroundTreeNode(this, 0, LandscapeMapIndex);
                 if (BackgroundTree != 0)
                 {
                     CMemoryDataInputStream stream(StaticMapFileBlockManager->GetBlockData(BackgroundHeaderBlockId),
@@ -62,9 +60,7 @@ LS_LOADING_STATUS CEngineLandscapeMap::UpdateBackgroundLOD(
         }
         else if (OwnerMap->EdgeHeightFile == 0)
         {
-            void* storage = AllocateLandscapeBackgroundTreeNode(0xE8, this);
-            BackgroundTree = storage != 0 ?
-                new(storage) CLandscapeBackgroundTreeNode(this, 0, LandscapeMapIndex) : 0;
+            BackgroundTree = new(this) CLandscapeBackgroundTreeNode(this, 0, LandscapeMapIndex);
             BackgroundTree->BuildDefaultSection(
                 0, 0, OwnerMap->BackgroundWidth, OwnerMap->BackgroundHeight);
         }

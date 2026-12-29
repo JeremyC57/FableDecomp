@@ -1,32 +1,30 @@
-// CAudioOutput_00c3f280::GetFallbackSpeakerMode(long mode) -- next speaker mode to try when `mode` cannot be opened: 1, 2 and 4 fall back to 0 (give up), 8 to 4, 64 to 8, 128 to 64, anything else to 128
-// Leaf: ?GetFallbackSpeakerMode@CAudioOutput_00c3f280@@
+// CSalPlatform::GetFallbackOutputConfig(COUTPUTCONFIG config) -- the next output configuration to try when this one cannot be opened: 7.1 to 5.1 to quad to stereo, then none; headphones and mono have none; any other value starts at 7.1
+// Leaf: ?GetFallbackOutputConfig@CSalPlatform@@AAE?AW4COUTPUTCONFIG@@W42@@Z
 // Retail: Fable.exe (TLC, VC7.1) @ 0x00C3F280, 212 bytes = 0x40 code + a 5-entry dword jump table + a 128-entry byte
 //   index table (row padding after it), __fastcall `ret 4` (`this` unused).
-// Library: libpk audio output (no PDB/RTTI); descriptive names. Single caller 0x00C3F710: `for (m = current; m; m =
-//   GetFallbackSpeakerMode(m)) if (TryOpen(m)) return true;` (0x00C3F110 opens a mode). The values pair with
-//   ApplySpeakerMode 0x00C3D710 (0 none, 8 quad, 64 5.1, 128 7.1). The manifest's "Render_QualityLevelAdjustment" is
-//   propagated.
-// Jump table (checked by hand against the retail bytes): index 0 -> `xor eax,eax` (cases 1, 2, 4), 1 -> 4 (case 8),
+// Library: the older GameCODA fork in Fable.exe; SDK 2.10 has no such function, so the name is descriptive. Its single caller is
+//   SetSWOutputConfig() 0x00C3F710, whose name and class come from the SDK (CODAApi.lib, SalPlatform.obj).
+// Jump table (checked by hand against Fable.exe): index 0 -> `xor eax,eax` (cases 1, 2, 4), 1 -> 4 (case 8),
 //   2 -> 8 (case 64), 3 -> 0x40 (case 128), 4 -> 0x80 (every other value in 1..128 and the `ja` default).
 // Shape: a dense switch over 1..128 with a byte index table; each case its own `ret 4`.
-struct CAudioOutput_00c3f280 {
-    long GetFallbackSpeakerMode(long mode);
-};
+#define FABLE_RETAIL_PASS22_CSALSW_CALCPARAMS   // the SDK class CCodaObject (engine/CCodaObject.h)
+#define FABLE_RETAIL_CSALPLATFORM_SW_OUTPUT_FALLBACK
+#include "engine/CSalPlatform.h"
 
-long CAudioOutput_00c3f280::GetFallbackSpeakerMode(long mode)
+COUTPUTCONFIG CSalPlatform::GetFallbackOutputConfig(COUTPUTCONFIG config)
 {
-    switch (mode) {
-    case 1:
-    case 2:
-    case 4:
-        return 0;
-    case 8:
-        return 4;
-    case 64:
-        return 8;
-    case 128:
-        return 64;
+    switch (config) {
+    case C_OUTPUT_HEADPHONES:
+    case C_OUTPUT_MONO:
+    case C_OUTPUT_STEREO:
+        return C_OUTPUT_NONE;
+    case C_OUTPUT_QUAD:
+        return C_OUTPUT_STEREO;
+    case C_OUTPUT_5POINT1:
+        return C_OUTPUT_QUAD;
+    case C_OUTPUT_7POINT1:
+        return C_OUTPUT_5POINT1;
     default:
-        return 128;
+        return C_OUTPUT_7POINT1;
     }
 }

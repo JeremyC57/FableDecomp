@@ -1,0 +1,4 @@
+# leaf ?ReleaseSounds@CAmbientEmitter@@QAEXXZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	7	-	n	n	?GetBank@CAmbientEmitter@@QBEPAVCSoundBank@@XZ
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	?GetFirst@?$PKCTRList@UCSoundResource@@@@QAEPAUCSoundResource@@XZ
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	?RemoveItem@?$PKCTRList@UCSoundResource@@@@QAEXPAUCSoundResource@@@Z

@@ -44,7 +44,7 @@ enum EOpinionAttitudeType;                                   // MS forward enum 
 #ifdef FABLE_RETAIL_CTCWIFE_APPEARANCEBOOL
 enum EWifeAppearanceCategories;                              // MS forward enum (Ego_r.pdb; enumerator names not in the name sets)
 #endif
-#if defined(FABLE_RETAIL_CTCWIFE_NOTICEQUERIES) && !defined(FABLE_RETAIL_CTCWIFE_APPEARANCEBOOL)
+#if (defined(FABLE_RETAIL_CTCWIFE_NOTICEQUERIES) || defined(FABLE_RETAIL_CTCWIFE_APPEARANCESTEMS)) && !defined(FABLE_RETAIL_CTCWIFE_APPEARANCEBOOL)
 enum EWifeAppearanceCategories;                              // MS forward enum (as under _APPEARANCEBOOL; agent BEH6 opt-in below)
 #endif
 
@@ -206,6 +206,15 @@ private:
     // ?MarriageEnabledMaleVoice@CTCWife@@2VCCharString@@B. Static member: no layout change.
 public:
     static const CCharString MarriageEnabledMaleVoice;                   // 0x013BAB2C
+#endif
+#ifdef FABLE_RETAIL_CTCWIFE_APPEARANCESTEMS
+    // Opt-in (kit C_NHEAD_3, rows 0x0121E260 / 0x01229480 / 0x00985F40): ?WifeAppearanceDialogueGroupStemNames@CTCWife@@0QBVCCharString@@B (private; both
+    // PDBs name its initializer) and FableWin.pdb's public ?GetWifeAppearanceDialogueStem@CTCWife@@QBEABVCCharString@@W4EWifeAppearanceCategories@@@Z,
+    // expanded in retail (0x00985F40). Static member and inline body: no layout change.
+private:
+    static const CCharString WifeAppearanceDialogueGroupStemNames[16];   // 0x013BAB40
+public:
+    const CCharString& GetWifeAppearanceDialogueStem(EWifeAppearanceCategories category) const { return WifeAppearanceDialogueGroupStemNames[category]; }
 #endif
 #ifdef FABLE_RETAIL_CTCWIFE_ONHERORETURNTOREGION
 public:

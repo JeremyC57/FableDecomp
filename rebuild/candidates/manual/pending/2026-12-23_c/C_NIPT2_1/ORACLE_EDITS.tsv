@@ -1,0 +1,4 @@
+address	field	old	new
+007aed40	name	CTCBoss::Getter_007aed40	CTCBoss::GetStrikesSinceHitHero
+0080dec0	name	CIntelligentPointer<CThing>::CIntelligentPointer	CIsFirstElementEqualTo::CIsFirstElementEqualTo
+0080e1a0	name	CIntelligentPointer<CThing>::CIntelligentPointer	CIsFirstElementEqualTo::CIsFirstElementEqualTo

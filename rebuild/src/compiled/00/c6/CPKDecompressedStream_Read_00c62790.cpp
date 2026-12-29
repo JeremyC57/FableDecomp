@@ -1,5 +1,5 @@
-// CPKDecompressedStream::Read(const C16BitSamplePtr& destination, long frames) -- decompress up to `frames` 16-bit frames into the destination, rewinding the decompressor while loops remain (m_userData: -1 forever, n > 0 counts down, 0 marks the stream finished); returns the frames read, 0 once finished, -1 on a decoder error or without a decompressor
-// Leaf: ?Read@CPKDecompressedStream@@
+// CPKDecompressedStream::Read(C16BitSamplePtr* destination, unsigned long frames) -- decompress up to `frames` 16-bit frames into the destination, rewinding the decompressor while loops remain (m_userData: -1 forever, n > 0 counts down, 0 marks the stream finished); returns the frames read, 0 once finished, -1 on a decoder error or without a decompressor
+// Leaf: ?Read@CPKDecompressedStream@@QAEJPAVC16BitSamplePtr@@K@Z
 // Grade: RELOCATION_MATCH -- `total += read` ahead of `m_position += read` gives retail's read-modify-write `add dword
 //   ptr [esi+8],eax` (the member update first made VC7.1 load/add/store it)
 // Flags: /EHsc
@@ -13,44 +13,21 @@
 //   Read, Decode and Advance are descriptive (libpk has no PDB or RTTI).
 // Shape: the destination is copied into a local cursor (implicit copy constructor, its destructor is the EH state 0);
 //   a decode error sets both the result and m_position to -1; the rewind result goes straight into m_position.
-class C16BitSamplePtr {
-public:
-    short* m_pData;                                    // +0x00
-    long   m_channels;                                 // +0x04 shorts per frame
-    ~C16BitSamplePtr();                                // 0x00C62A20 (empty, out of line)
-    void Advance(long frames);                         // 0x00C62A30
-};
-class CDecompressorInterface {
-public:
-    virtual ~CDecompressorInterface();
-    virtual long GetUnitSize();                        // slot 1 (+0x04)
-    virtual long Seek(long position, bool relative);   // slot 2 (+0x08)
-    virtual long Decode(C16BitSamplePtr& destination, long frames);   // slot 3 (+0x0c)
-    virtual long GetRate();                            // slot 4 (+0x10)
-};
-class CPKSourceObject;
-class CPKDecompressedStream {
-public:
-    CPKSourceObject*        m_pSource;                 // +0x00
-    CDecompressorInterface* m_pDecompressor;           // +0x04
-    long                    m_position;                // +0x08
-    long                    m_userData;                // +0x0c loops left: -1 forever, 0 last pass
-    bool                    m_bFlag;                   // +0x10 finished
-    long Read(const C16BitSamplePtr& destination, long frames);
-};
+#include "libpk/CPKDecompressedStream.h"
 
-long CPKDecompressedStream::Read(const C16BitSamplePtr& destination, long frames)
+// SAudioBuffer (libpk/IAudioStream.h) is the decoders' view of the same two words: the samples and the channel count.
+long CPKDecompressedStream::Read(C16BitSamplePtr* destination, unsigned long frames)
 {
     long total = 0;
-    if (!m_pDecompressor)
+    if (!m_stream)
         return -1;
     if (m_position < 0)
         return -1;
-    if (m_bFlag)
+    if (m_finished)
         return 0;
-    C16BitSamplePtr cursor(destination);
+    C16BitSamplePtr cursor(*destination);
     while (frames) {
-        long read = m_pDecompressor->Decode(cursor, frames);
+        long read = m_stream->Read(reinterpret_cast<SAudioBuffer*>(&cursor), frames);
         if (read < 0) {
             total = -1;
             m_position = total;
@@ -65,7 +42,7 @@ long CPKDecompressedStream::Read(const C16BitSamplePtr& destination, long frames
         if (!frames)
             break;
         if (m_userData) {
-            m_position = m_pDecompressor->Seek(0, true);
+            m_position = m_stream->Seek(0, true);
             if (m_position < 0) {
                 total = -1;
                 break;
@@ -73,7 +50,7 @@ long CPKDecompressedStream::Read(const C16BitSamplePtr& destination, long frames
             if (m_userData > 0)
                 --m_userData;
         } else {
-            m_bFlag = true;
+            m_finished = true;
             break;
         }
     }

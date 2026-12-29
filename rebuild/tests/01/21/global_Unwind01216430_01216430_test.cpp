@@ -1,59 +1,38 @@
-// behaviour test for the parked 0x00C62790 CPKDecompressedStream::Read (copy of the logic over a stub decompressor)
-#include <cstdio>
-class C16BitSamplePtr { public:
-    short* m_pData; long m_channels;
-    void Advance(long frames) { m_pData += frames * m_channels; }
-};
-class CDecompressorInterface { public:
-    long m_left, m_length, m_chunk, m_seeks; bool m_fail;
-    long Seek(long, bool) { ++m_seeks; m_left = m_length; return m_fail ? -1 : 0; }
-    long Decode(C16BitSamplePtr& d, long frames)
-    {
-        long n = frames < m_chunk ? frames : m_chunk; if (n > m_left) n = m_left;
-        for (long i = 0; i < n * d.m_channels; ++i) d.m_pData[i] = 7;
-        m_left -= n; return n;
-    }
-};
-class CPKDecompressedStream { public:
-    void* m_pSource; CDecompressorInterface* m_pDecompressor; long m_position; long m_userData; bool m_bFlag;
-    long Read(const C16BitSamplePtr& destination, long frames);
-};
-long CPKDecompressedStream::Read(const C16BitSamplePtr& destination, long frames)
+// Behaviour test for 0x01216430: the unwind function 0x01216430 of CPKDecompressedStream::Read 0x00C62790
+// Run through its parent: a decoder that throws; the cursor is ended once.
+#include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
+static int g_fails;
+#define CHECK(c) do { if (!(c)) { ++g_fails; printf("line %d: %s\n", __LINE__, #c); } } while (0)
+static char g_log[2048]; static void Log(const char* what) { strcat(g_log, what); strcat(g_log, " "); }
+#define EXPECT(s) do { if (strcmp(g_log, s)) { ++g_fails; printf("line %d: ran      %s\n   expected %s\n", __LINE__, g_log, s); } g_log[0] = 0; } while (0)
+template<class T> static T& At(void* object, int offset) { return *(T*)((char*)object + offset); }
+extern "C" long __fastcall Function(void* self, void*, long* destination, unsigned long frames);
+#pragma comment(linker, "/alternatename:@Function@16=?Read@CPKDecompressedStream@@QAEJPAVC16BitSamplePtr@@K@Z")
+static void __cdecl Wrong() { printf("a slot that nobody asks for\n"); exit(1); }
+static void* g_table[40]; static void* TableWith(int slot, void* function) { for (int i = 0; i < 40; ++i) if (!g_table[i]) g_table[i] = (void*)Wrong; g_table[slot] = function; return g_table; }
+static char g_stream[0x14]; static void* g_decoder; static short g_samples[8]; static long g_script[8], g_asked[8]; static int g_step, g_seek, g_throw, g_ended; static long g_cursor;
+extern "C" long __fastcall Decode(void* self, void*, long* cursor, long frames) { CHECK(self == &g_decoder && cursor[0] == g_cursor && cursor[1] == 2 && frames == g_asked[g_step]); Log("decode"); if (g_throw) throw 5; return g_script[g_step++]; }
+extern "C" long __fastcall Seek(void* self, void*, long position, int exact) { CHECK(self == &g_decoder && position == 0 && (exact & 0xFF) == 1); Log("seek"); return g_seek; }
+extern "C" void __fastcall Advance(long* self, void*, long frames) { self[0] += 4 * frames; g_cursor = self[0]; Log("advance"); }
+extern "C" void __fastcall End(void* self) { ++g_ended; }
+#pragma comment(linker, "/alternatename:?Advance@C16BitSamplePtr@@QAEXJ@Z=@Advance@12")
+#pragma comment(linker, "/alternatename:??1C16BitSamplePtr@@QAE@XZ=@End@4")
+static long Run(long frames, long loops, long position, bool finished, int seek, long a0, long s0, long a1, long s1, long a2, long s2)
 {
-    long total = 0;
-    if (!m_pDecompressor) return -1;
-    if (m_position < 0) return -1;
-    if (m_bFlag) return 0;
-    C16BitSamplePtr cursor(destination);
-    while (frames) {
-        long read = m_pDecompressor->Decode(cursor, frames);
-        if (read < 0) { total = -1; m_position = total; break; }
-        if (read > 0) { m_position += read; total += read; frames -= read; cursor.Advance(read); }
-        if (!frames) break;
-        if (m_userData) {
-            m_position = m_pDecompressor->Seek(0, true);
-            if (m_position < 0) { total = -1; break; }
-            if (m_userData > 0) --m_userData;
-        } else { m_bFlag = true; break; }
-    }
-    return total;
+    long destination[2]; destination[0] = (long)g_samples; destination[1] = 2; g_cursor = destination[0]; g_step = g_ended = 0; g_seek = seek; g_asked[0] = a0; g_script[0] = s0; g_asked[1] = a1; g_script[1] = s1; g_asked[2] = a2; g_script[2] = s2;
+    At<void*>(g_stream, 4) = &g_decoder; At<long>(g_stream, 8) = position; At<long>(g_stream, 0xc) = loops; At<bool>(g_stream, 0x10) = finished; long read = Function(g_stream, 0, destination, frames); CHECK(destination[0] == (long)g_samples && destination[1] == 2); return read;
 }
+static void After(long position, long loops, bool finished, int ended) { CHECK(At<long>(g_stream, 8) == position && At<long>(g_stream, 0xc) == loops && At<bool>(g_stream, 0x10) == finished && g_ended == ended); }
 int main()
 {
-    short buf[64] = { 0 };
-    CDecompressorInterface d = { 5, 5, 100, 0, false };
-    CPKDecompressedStream s = { 0, &d, 0, 1, false };
-    C16BitSamplePtr p = { buf, 2 };
-    long r = s.Read(p, 8);                 // 5 frames, rewind (1 loop left -> 0), 3 more
-    if (r != 8 || d.m_seeks != 1 || s.m_userData != 0 || s.m_position != 3 || buf[15] != 7 || buf[16] != 0) { std::printf("00c62790_TEST FAIL\n"); return 1; }
-    r = s.Read(p, 8);                      // 2 left, no loops: finished
-    if (r != 2 || !s.m_bFlag) { std::printf("00c62790_TEST FAIL\n"); return 1; }
-    if (s.Read(p, 8) != 0) { std::printf("00c62790_TEST FAIL\n"); return 1; }
-    CPKDecompressedStream z = { 0, 0, 0, 0, false };
-    if (z.Read(p, 1) != -1) { std::printf("00c62790_TEST FAIL\n"); return 1; }
-    CDecompressorInterface f = { 1, 1, 4, 0, true };
-    CPKDecompressedStream e = { 0, &f, 0, -1, false };
-    if (e.Read(p, 4) != -1 || e.m_position != -1) { std::printf("00c62790_TEST FAIL\n"); return 1; }
-    std::printf("01216430_TEST PASS\n");
-    return 0;
+    TableWith(2, (void*)Seek); g_decoder = TableWith(3, (void*)Decode); CHECK(Function(g_stream, 0, 0, 5) == -1);
+    CHECK(Run(10, 0, -1, false, 0, 0, 0, 0, 0, 0, 0) == -1); EXPECT(""); After(-1, 0, false, 0); CHECK(Run(10, 0, 5, true, 0, 0, 0, 0, 0, 0, 0) == 0); EXPECT(""); After(5, 0, true, 0); CHECK(Run(0, 3, 5, false, 0, 0, 0, 0, 0, 0, 0) == 0); EXPECT(""); After(5, 3, false, 1);
+    CHECK(Run(10, 0, 5, false, 0, 10, 10, 0, 0, 0, 0) == 10); EXPECT("decode advance "); After(15, 0, false, 1); CHECK(Run(10, 0, 5, false, 0, 10, 4, 0, 0, 0, 0) == 4); EXPECT("decode advance "); After(9, 0, true, 1); CHECK(Run(10, 0, 5, false, 0, 10, 0, 0, 0, 0, 0) == 0); EXPECT("decode "); After(5, 0, true, 1);
+    CHECK(Run(10, 2, 5, false, 0, 10, 4, 6, 3, 3, 3) == 10); EXPECT("decode advance seek decode advance seek decode advance "); After(3, 0, false, 1); CHECK(Run(10, -1, 5, false, 1, 10, 4, 6, 0, 6, 6) == 10); EXPECT("decode advance seek decode seek decode advance "); After(7, -1, false, 1);
+    CHECK(Run(10, 2, 5, false, -3, 10, 4, 0, 0, 0, 0) == -1); EXPECT("decode advance seek "); After(-3, 2, false, 1); CHECK(Run(10, 2, 5, false, 0, 10, 4, 6, -9, 0, 0) == -1); EXPECT("decode advance seek decode "); After(-1, 1, false, 1);
+    g_throw = 1; int caught = 0; try { Run(10, 0, 5, false, 0, 10, 0, 0, 0, 0, 0); } catch (int value) { caught = value; } CHECK(caught == 5 && g_ended == 1); EXPECT("decode ");                 // the unwind function ends the cursor
+    printf(g_fails ? "01216430_TEST FAIL\n" : "01216430_TEST PASS\n");
+    return g_fails ? 1 : 0;
 }

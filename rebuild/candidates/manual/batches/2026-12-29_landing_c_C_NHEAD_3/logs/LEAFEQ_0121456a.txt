@@ -1,0 +1,5 @@
+LEAFEQ_EH funclet: label $L1429 in HEAD, $L1429 in new, at section 1 (.text$x) +0x0
+LEAFEQ_EH map line used: ?GetMaxRadius@CGridCursor@@QAEMXZ -> ?GetMaxRadius@CGridCursor@@QAEMXZ
+LEAFEQ_EH map line used: __ehhandler$?GetMaxRadius@CGridCursor@@QAEMXZ -> __ehhandler$?GetMaxRadius@CGridCursor@@QAEMXZ
+LEAFEQ_EH other functions in the objects, not compared: 6 in HEAD, 6 in new
+LEAFEQ PASS (--eh: leaf 74 bytes, 2 tied and 0 named sections, 54 bytes, 10 relocations, 2 map lines used)

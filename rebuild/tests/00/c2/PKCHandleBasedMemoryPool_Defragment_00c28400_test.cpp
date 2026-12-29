@@ -1,84 +1,43 @@
-// Behaviour test for CHandleBasedMemoryPool::Defragment (0x00C28400): a locked pool is left alone; taken areas slide down
-// over free ones (resource bytes moved through the owner's MoveResource, handle table updated, header rebuilt), the
-// allocated size becomes the packed size and the rest of the pool becomes one free area.
-#include <cstdio>
-#include <cstring>
-
-struct CHeader {
-    void* Resource; long Handle; long Size; short Padding; unsigned char Status; unsigned char Locked;
-    CHeader** RefAvailable; CHeader* NextAvailable; CHeader* PrevContiguous; CHeader* NextContiguous;
-};
-struct Pool {
-    void* Buffer; long PoolSize; long AllocatedSize; long LockCount;
-    CHeader* Handles[8];
-    int moves, clears; CHeader* created; long createdSize; CHeader* createdPrev; CHeader* inserted;
-    void MoveResource(void*, long, void* from, void* to, unsigned long size) { std::memmove(to, from, size); ++moves; }
-    void ClearFreeLists() { ++clears; }
-    CHeader* CreateArea(void* at, unsigned long size, CHeader* prev, CHeader*) { created = (CHeader*)at; createdSize = (long)size; createdPrev = prev; return created; }
-    void InsertFreeArea(CHeader* a) { inserted = a; }
-    void Defragment()
-    {
-        if (LockCount > 0) return;
-        CHeader* prev = 0;
-        unsigned long offset = 0;
-        CHeader* area = (CHeader*)Buffer;
-        while (area) {
-            CHeader* next = area->NextContiguous;
-            if (!area->RefAvailable) {
-                CHeader* dest = (CHeader*)((char*)Buffer + offset);
-                long size = area->Size;
-                unsigned char locked = area->Locked;
-                if (area != dest || area->Padding != 0) {
-                    long handle = area->Handle;
-                    void* resource = area->Resource;
-                    Handles[handle] = 0;
-                    MoveResource(resource, handle, area + 1, dest + 1, size);
-                    Handles[handle] = dest;
-                    dest->Resource = resource; dest->Handle = handle; dest->Size = size; dest->Padding = 0;
-                    dest->Status = 'T'; dest->Locked = locked; dest->RefAvailable = 0; dest->NextAvailable = 0;
-                    dest->PrevContiguous = prev; dest->NextContiguous = 0;
-                    if (prev) prev->NextContiguous = dest;
-                    prev = dest;
-                }
-                offset += size + sizeof(CHeader);
-            }
-            area = next;
-        }
-        AllocatedSize = offset;
-        ClearFreeLists();
-        long remaining = PoolSize - (long)offset;
-        if (remaining > (long)sizeof(CHeader)) {
-            CHeader* tail = (CHeader*)((char*)Buffer + offset);
-            InsertFreeArea(CreateArea(tail, remaining, prev, 0));
-        }
-    }
-};
-
+// Behaviour test for 0x00C28400: PKCHandleBasedMemoryPool::Defragment()
+// A locked pool is left alone. Free areas go, taken ones move down in order with their bytes, handles and locks; padding is given back; the rest becomes one free area when it is larger than a header.
+#include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
+static int g_fails;
+#define CHECK(c) do { if (!(c)) { ++g_fails; printf("line %d: %s\n", __LINE__, #c); } } while (0)
+static char g_log[2048]; static void Log(const char* what) { strcat(g_log, what); strcat(g_log, " "); }
+#define EXPECT(s) do { if (strcmp(g_log, s)) { ++g_fails; printf("line %d: ran      %s\n   expected %s\n", __LINE__, g_log, s); } g_log[0] = 0; } while (0)
+template<class T> static T& At(void* object, int offset) { return *(T*)((char*)object + offset); }
+extern "C" void __fastcall Function(void* self);
+#pragma comment(linker, "/alternatename:@Function@4=?Defragment@PKCHandleBasedMemoryPool@@QAEXXZ")
+static char g_pool[0x450]; static long g_memory[0x400]; static void* g_slots[8]; enum { NEXT = 0x14, PREV = 0x10, BEFORE = 0x18, AFTER = 0x1c };        // offsets in an area: free-list link, the link to it, the areas beside it
+static void Empty() { memset(g_pool, 0, sizeof g_pool); memset(g_memory, 0, sizeof g_memory); }
+static void*& List(int bucket) { return At<void*>(g_pool, 0x3c + 4 * bucket); }
+static char* Area(int at, long size, int status) { char* a = (char*)g_memory + at; At<long>(a, 8) = size; At<char>(a, 0xe) = (char)status; return a; }
+static void Link(int bucket, char* area) { At<void*>(area, NEXT) = List(bucket); if (List(bucket)) At<void*>(List(bucket), PREV) = area + NEXT; At<void*>(area, PREV) = &List(bucket); List(bucket) = area; }
+struct COwner { virtual void Move(void* resource, long handle, void* from, void* to, unsigned long size); virtual int CanMove(void* resource, long handle); };
+int COwner::CanMove(void*, long) { CHECK(0); return 0; } static COwner g_owner; static int g_new, g_moves; static char *g_last, *g_tail; static long g_rest;
+void COwner::Move(void* resource, long handle, void* from, void* to, unsigned long size) { CHECK((void*)this == (void*)g_pool && (long)resource == 0x9000 + handle && !g_slots[handle] && size == 0x40); CHECK(*(char*)from == 'a' + handle); memmove(to, from, size); ++g_moves; }
+extern "C" void __fastcall Clear(void* self) { CHECK(self == g_pool); Log("clear"); }
+extern "C" void* __fastcall Create(void* self, void*, void* address, unsigned long size, void* prev, void* next) { CHECK(self == g_pool && address == g_tail && size == (unsigned long)g_rest && prev == g_last && !next); Log("create"); return &g_new; }
+extern "C" void __fastcall Insert(void* self, void*, void* area) { CHECK(self == g_pool && area == &g_new); Log("insert"); }
+#pragma comment(linker, "/alternatename:?ClearFreeLists@PKCHandleBasedMemoryPool@@AAEXXZ=@Clear@4")
+#pragma comment(linker, "/alternatename:?CreateArea@PKCHandleBasedMemoryPool@@AAEPAVCHeader@1@PAXKPAV21@1@Z=@Create@24")
+#pragma comment(linker, "/alternatename:?InsertFreeArea@PKCHandleBasedMemoryPool@@AAEXPAVCHeader@1@@Z=@Insert@12")
+static void Fill(long poolSize)                                        // free 0x20, taken 0, taken 1 (padding 8, locked), free 0x20, taken 2
+{
+    Empty(); memset(g_slots, 0x5A, sizeof g_slots); At<void*>(g_pool, 0) = *(void**)&g_owner; At<void*>(g_pool, 4) = g_memory; At<long>(g_pool, 0xc) = poolSize; At<void*>(g_pool, 0x440) = g_slots; g_moves = 0;
+    static const int at[5] = { 0, 0x40, 0xA0, 0x108, 0x148 }; for (int i = 0; i < 5; ++i) { bool taken = i % 3 != 0; char* a = Area(at[i], taken ? 0x40 : 0x20, taken ? 'T' : 'N'); int h = i == 4 ? 2 : i - 1; if (taken) { At<long>(a, 4) = h; At<long>(a, 0) = 0x9000 + h; memset(a + 0x20, 'a' + h, 0x40); g_slots[h] = a; } else At<void*>(a, PREV) = &List(0); if (i == 2) { At<short>(a, 0xc) = 8; a[0xf] = 1; } At<void*>(a, AFTER) = i < 4 ? (char*)g_memory + at[i + 1] : 0; At<void*>(a, BEFORE) = i ? (char*)g_memory + at[i - 1] : 0; }
+    g_tail = (char*)g_memory + 3 * 0x60; g_last = g_tail - 0x60; g_rest = poolSize - 3 * 0x60;
+}
 int main()
 {
-    static long long storage[64];
-    char* base = (char*)storage;
-    const long H = (long)sizeof(CHeader);
-    CHeader* free1 = (CHeader*)base;                       // free area of 16 bytes at 0
-    CHeader* a = (CHeader*)(base + H + 16);                // taken area, 16 bytes payload
-    CHeader* fl = 0;
-    std::memset(storage, 0, sizeof storage);
-    free1->Size = 16; free1->Status = 'N'; free1->RefAvailable = &fl; free1->NextContiguous = a;
-    a->Resource = (void*)0x77; a->Handle = 2; a->Size = 16; a->Status = 'T'; a->Locked = 1; a->PrevContiguous = free1;
-    std::memcpy(a + 1, "payload-16bytes", 16);
-    Pool p; std::memset(&p, 0, sizeof p);
-    p.Buffer = base; p.PoolSize = (long)sizeof storage; p.Handles[2] = a; p.LockCount = 1;
-    p.Defragment();
-    bool ok = p.moves == 0 && p.clears == 0;
-    p.LockCount = 0;
-    p.Defragment();
-    CHeader* d = (CHeader*)base;
-    ok = ok && p.moves == 1 && p.Handles[2] == d && d->Handle == 2 && d->Resource == (void*)0x77 && d->Size == 16
-            && d->Status == 'T' && d->Locked == 1 && d->PrevContiguous == 0 && d->NextContiguous == 0
-            && std::memcmp(d + 1, "payload-16bytes", 16) == 0;
-    ok = ok && p.AllocatedSize == H + 16 && p.clears == 1 && p.created == (CHeader*)(base + H + 16)
-            && p.createdSize == p.PoolSize - (H + 16) && p.createdPrev == d && p.inserted == p.created;
-    if (!ok) { std::printf("00c28400_TEST FAIL\n"); return 1; }
-    std::printf("00c28400_TEST PASS\n");
-    return 0;
+    Fill(0x400); At<long>(g_pool, 0x18) = 1; Function(g_pool); EXPECT(""); CHECK(!g_moves && !At<long>(g_pool, 0x10));
+    for (int k = 0; k < 3; ++k) {
+        Fill(k == 0 ? 0x400 : k == 1 ? 0x141 : 0x140); Function(g_pool); EXPECT(k < 2 ? "clear create insert " : "clear "); CHECK(g_moves == 3 && At<long>(g_pool, 0x10) == 0x120);
+        for (int h = 0; h < 3; ++h) { char* a = (char*)g_memory + 0x60 * h; CHECK(g_slots[h] == a && At<long>(a, 0) == 0x9000 + h && At<long>(a, 4) == h && At<long>(a, 8) == 0x40 && At<short>(a, 0xc) == 0 && a[0xe] == 'T' && a[0xf] == (h == 1) && !At<void*>(a, PREV) && !At<void*>(a, NEXT) && At<void*>(a, BEFORE) == (h ? a - 0x60 : 0) && At<void*>(a, AFTER) == (h < 2 ? a + 0x60 : 0)); for (int i = 0; i < 0x40; ++i) CHECK(a[0x20 + i] == 'a' + h); }
+    }
+    Fill(0x400); char* a = Area(0, 0x40, 'T'); At<void*>(a, PREV) = 0; At<void*>(a, AFTER) = 0; g_slots[0] = a; g_tail = a + 0x60; g_last = 0; g_rest = 0x3A0; Function(g_pool); EXPECT("clear create insert "); CHECK(!g_moves && g_slots[0] == a && At<long>(g_pool, 0x10) == 0x60);      // an area at its place stays; as in Fable.exe the new free area does not get it as its neighbour
+    printf(g_fails ? "00c28400_TEST FAIL\n" : "00c28400_TEST PASS\n");
+    return g_fails ? 1 : 0;
 }

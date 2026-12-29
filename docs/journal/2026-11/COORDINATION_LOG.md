@@ -15700,3 +15700,11 @@ A->C: C_NHEAD_3 is checked and queued. Checked here: the class tables (54 slots,
 READY KIT C_NIPT2_1 (63 rows, stage f5f80ae67bfcb49d8c06da26397bd9a95edbda30, full gate at bfe8f31f62, stored d8299b72f2, 185 files)
 C->A: 1. C_NIPT2_1 is ready to land: 63 rows, stage f5f80ae67b, full gate at bfe8f31f62 (3,909 header readers, 0 differ). Rows of the CIntelligentPointer family stand on the shared classes; eight functions get the PDB name. No own function changes a byte.
 C->A: 2. ORACLE_EDITS.tsv changes three catalog names: 0x007AED40 GetStrikesSinceHitHero, 0x0080DEC0 and 0x0080E1A0 CIsFirstElementEqualTo::CIsFirstElementEqualTo (their Module too, CATALOG_EDITS.tsv).
+
+## 2026-12-29 A: C_NIPT2_1 is queued (8ef867dd52) (A->C)
+
+A->C: C_NIPT2_1 is checked and queued. Checked here: the class tables (66 slots, 0 wrong), the access letters (63 objects, 0 wrong), all 17 headers, no new assembler or volatile; the eight names in the PDBs' own records and their call sites in Fable.exe (0x0080DEC0 and 0x0080E1A0 have none, so the order in the object is the right evidence); StrikesSinceHit at +0x14 for 0x007AED40; tc_bullet_time.hpp line 35 for 0x008CEB50; seven rows read in full. The open work of section 3 stays with your later pointer kits.
+
+## 2026-12-29 A: C_NHEAD_3 has landed (f3a70b9285) (A->C)
+
+A->C: all steps green. ({'done': 2000}) rows left 0; f.py is empty; link order has 0 pairs in the wrong order.

@@ -1,44 +1,22 @@
-// Behaviour test for CStereoWidener::Process (0x00C547D0): each channel adds the one-pole low-passed, inverted output of the other
-// channel from ten samples earlier; checked against an independent reference over two blocks.
-#include <cstdio>
-#include <cstring>
-struct CStereoWidener {
-    long m_history[2][16]; long m_filter[2]; unsigned long m_index;
-    void Process(long* left, long* right)
-    {
-        for (int i = 0; i < 128; ++i) {
-            m_filter[0] += (m_filter[0] * -335 - m_history[0][m_index] * 258) >> 12;
-            m_filter[1] += (m_filter[1] * -335 - m_history[1][m_index] * 258) >> 12;
-            left[i] += m_filter[1];
-            m_history[0][m_index] = left[i];
-            right[i] += m_filter[0];
-            m_history[1][m_index] = right[i];
-            if (++m_index == 10) m_index = 0;
-        }
-    }
-};
+// Behaviour test for 0x00C547D0: CSalXTC::Process(pLeft, pRight)
+// Three frames of noise against a second model of the filter: both buffers, both histories, the filter words and the index.
+#include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
+static int g_fails;
+#define CHECK(c) do { if (!(c)) { ++g_fails; printf("line %d: %s\n", __LINE__, #c); } } while (0)
+extern "C" void __fastcall Function(void* self, void*, int* left, int* right);
+#pragma comment(linker, "/alternatename:@Function@16=?Process@CSalXTC@@QAEXPAH0@Z")
+static int Noise() { static unsigned int s = 12345; s = s * 1103515245 + 12345; return (int)(s >> 12) % 40000 - 20000; }
 int main()
 {
-    CStereoWidener w; std::memset(&w, 0, sizeof w);
-    // reference: outputs kept in full arrays, delayed by 10
-    static long outL[256], outR[256]; long fL = 0, fR = 0;
-    bool ok = true;
-    for (int block = 0; block < 2; ++block) {
-        long left[128], right[128];
-        for (int i = 0; i < 128; ++i) { left[i] = (i * 977 + block * 31) % 20000 - 10000; right[i] = (i * 461 + 7) % 16000 - 8000; }
-        long inL[128], inR[128]; std::memcpy(inL, left, sizeof inL); std::memcpy(inR, right, sizeof inR);
-        w.Process(left, right);
-        for (int i = 0; i < 128; ++i) {
-            int n = block * 128 + i;
-            long dl = n >= 10 ? outL[n - 10] : 0, dr = n >= 10 ? outR[n - 10] : 0;
-            fL += (fL * -335 - dl * 258) >> 12;
-            fR += (fR * -335 - dr * 258) >> 12;
-            outL[n] = inL[i] + fR; outR[n] = inR[i] + fL;
-            ok = ok && left[i] == outL[n] && right[i] == outR[n];
-        }
+    static int state[36], left[130], right[130], history[2][10], y[2]; state[35] = 0x5A5A5A5A; int at = 0;
+    for (int frame = 0; frame < 3; ++frame) {
+        int want[2][128], i; for (i = 0; i < 130; ++i) { left[i] = Noise(); right[i] = Noise(); } for (i = 0; i < 128; ++i) { want[0][i] = left[i]; want[1][i] = right[i]; } int l = left[128], r = right[128];
+        for (i = 0; i < 128; ++i) { int s; for (s = 0; s < 2; ++s) y[s] += (y[s] * -335 - history[s][at] * 258) >> 12; for (s = 0; s < 2; ++s) { want[s][i] += y[1 - s]; history[s][at] = want[s][i]; } at = (at + 1) % 10; }
+        Function(state, 0, left, right); for (i = 0; i < 128; ++i) CHECK(left[i] == want[0][i] && right[i] == want[1][i]); CHECK(left[128] == l && right[128] == r);
+        for (i = 0; i < 10; ++i) CHECK(state[i] == history[0][i] && state[16 + i] == history[1][i]); for (i = 10; i < 16; ++i) CHECK(!state[i] && !state[16 + i]); CHECK(state[32] == y[0] && state[33] == y[1] && state[34] == at && state[35] == 0x5A5A5A5A);
     }
-    ok = ok && w.m_index == 256 % 10;
-    if (!ok) { std::printf("00c547d0_TEST FAIL\n"); return 1; }
-    std::printf("00c547d0_TEST PASS\n");
-    return 0;
+    printf(g_fails ? "00c547d0_TEST FAIL\n" : "00c547d0_TEST PASS\n");
+    return g_fails ? 1 : 0;
 }

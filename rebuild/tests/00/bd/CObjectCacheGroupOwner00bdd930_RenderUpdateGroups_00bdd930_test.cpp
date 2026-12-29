@@ -1,15 +1,22 @@
-#include <cstdio>
-class CEngineCamera { public: int x; };
-static int g_calls = 0; static float g_sum = 0; static unsigned long g_c = 0; static const CEngineCamera* g_cam = 0;
-struct CGroup { unsigned char _pad[0xc]; CGroup* m_pNext; void RenderUpdate(CEngineCamera* cam, float a, float b, unsigned long c, float d) { ++g_calls; g_cam = cam; g_sum += a + b + d; g_c = c; } };
-struct COwner { unsigned char _pad[0x20]; CGroup* m_pGroups; unsigned char _pad24[0x12]; unsigned char m_renderEnabled : 1;
-    void RenderUpdateGroups(CEngineCamera* cam, float a, float b, unsigned long c, float d) { if (m_renderEnabled) { for (CGroup* g = m_pGroups; g; g = g->m_pNext) g->RenderUpdate(cam, a, b, c, d); } } };
+// Behaviour test for 0x00BDD930: CObjectCacheGroupCollection::RenderUpdate(camera, near, far, clip flags, lod distance)
+// Every value of the flag byte at +0x36 (bit 0 counts); chains of 0 to 3 collections (+0x20, next +0xc); all five arguments at each call.
+#include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
+static int g_fails;
+#define CHECK(c) do { if (!(c)) { ++g_fails; printf("line %d: %s\n", __LINE__, #c); } } while (0)
+template<class T> static T& At(void* object, int offset) { return *(T*)((char*)object + offset); }
+extern "C" void __fastcall Function(void* self, void*, const void* camera, float nearDistance, float farDistance, unsigned long clip, float lod);
+#pragma comment(linker, "/alternatename:@Function@28=?RenderUpdate@CObjectCacheGroupCollection@CLocalDetailCacheMap@@QAEXABVCEngineCamera@@MMKM@Z")
+static char g_group[0x38], g_items[3][0x18]; static int g_camera, g_calls;
+extern "C" void __fastcall Update(void* self, void*, const void* camera, float nearDistance, float farDistance, unsigned long clip, float lod) { CHECK(self == g_items[g_calls] && camera == &g_camera && nearDistance == 1.0f && farDistance == 2.0f && clip == 0x1234 && lod == 4.0f); ++g_calls; }
+#pragma comment(linker, "/alternatename:?RenderUpdate@CObjectTypeCollection@CLocalDetailCacheMap@@QAEXABVCEngineCamera@@MMKM@Z=@Update@28")
 int main()
 {
-    CEngineCamera cam; CGroup g2; g2.m_pNext = 0; CGroup g1; g1.m_pNext = &g2; COwner o; o.m_pGroups = &g1; o.m_renderEnabled = 0;
-    o.RenderUpdateGroups(&cam, 1, 2, 3, 4); if (g_calls != 0) { std::printf("00bdd930_TEST FAIL\n"); return 1; }
-    o.m_renderEnabled = 1; o.RenderUpdateGroups(&cam, 1.0f, 2.0f, 3, 4.0f);
-    if (g_calls != 2 || g_sum != 14.0f || g_c != 3 || g_cam != &cam) { std::printf("00bdd930_TEST FAIL\n"); return 1; }
-    o.m_pGroups = 0; o.RenderUpdateGroups(&cam, 1, 2, 3, 4); if (g_calls != 2) { std::printf("00bdd930_TEST FAIL\n"); return 1; }
-    std::printf("00bdd930_TEST PASS\n"); return 0;
+    for (int count = 0; count < 4; ++count) for (int flags = 0; flags < 256; ++flags) {
+        memset(g_group, 0x5A, sizeof g_group); memset(g_items, 0x5A, sizeof g_items); At<void*>(g_group, 0x20) = count ? g_items[0] : 0; for (int i = 0; i < count; ++i) At<void*>(g_items[i], 0xc) = i + 1 < count ? g_items[i + 1] : 0;
+        g_group[0x36] = (char)flags; g_calls = 0; Function(g_group, 0, &g_camera, 1.0f, 2.0f, 0x1234, 4.0f); CHECK(g_calls == (flags & 1 ? count : 0));
+    }
+    printf(g_fails ? "00bdd930_TEST FAIL\n" : "00bdd930_TEST PASS\n");
+    return g_fails ? 1 : 0;
 }

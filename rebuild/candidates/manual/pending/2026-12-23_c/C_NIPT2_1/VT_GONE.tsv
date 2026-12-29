@@ -1,0 +1,4 @@
+address	head_table	emitter	emitter_table
+00954690	??_7CIntelligentPointerTarget@@6B@	00954690	??_7?$CIntelligentPointer@VCThing@@@@6B@
+00911630	??_7CIntelligentPointerTarget@@6B@	00911630	??_7?$CIntelligentPointer@$$CBVCThingGameObject@@@@6B@
+00911630	??_7CIntelligentPointerConstThing@@6B@	00911630	??_7?$CIntelligentPointer@$$CBVCThing@@@@6B@

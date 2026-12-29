@@ -1,0 +1,3 @@
+address	field	old	new
+0080dec0	Module	CIntelligentPointer<CThing>	CIsFirstElementEqualTo	the function is a constructor of this class (FableWin.pdb and Ego_d.pdb, tcd_explosion.obj)
+0080e1a0	Module	CIntelligentPointer<CThing>	CIsFirstElementEqualTo	the function is a constructor of this class (FableWin.pdb and Ego_d.pdb, tcd_explosion.obj)

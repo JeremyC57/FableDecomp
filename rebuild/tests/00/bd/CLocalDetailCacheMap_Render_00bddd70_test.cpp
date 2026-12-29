@@ -1,13 +1,18 @@
-#include <cstdio>
-
-class CEngineCamera { public: int x; };
-static float g_d = 0; static void* g_c = 0; static long g_f = -1;
-struct QT { unsigned char pad[0x48]; unsigned char Flags; void RenderUpdate(float d, CEngineCamera* c, long f) { g_d = d; g_c = c; g_f = f; } };
-struct M { unsigned char pad[0xc]; QT QuadTree; void Render(CEngineCamera* c, float d) { QT* t = &QuadTree; if (t->Flags & 2) t->RenderUpdate(d, c, 0); } };
+// Behaviour test for 0x00BDDD70: CLocalDetailCacheMap::Render(camera, lod_distance)
+// Every value of the flag byte at +0x54: only bit 1 asks for the update; the quad tree at +0xc gets the distance, the camera and no clip flags.
+#include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
+static int g_fails;
+#define CHECK(c) do { if (!(c)) { ++g_fails; printf("line %d: %s\n", __LINE__, #c); } } while (0)
+extern "C" void __fastcall Function(void* self, void*, const void* camera, float distance);
+#pragma comment(linker, "/alternatename:@Function@16=?Render@CLocalDetailCacheMap@@QAEXABVCEngineCamera@@M@Z")
+static char g_map[0x70]; static int g_camera; static int g_calls;
+extern "C" void __fastcall Update(void* self, void*, float distance, const void* camera, unsigned long flags) { ++g_calls; CHECK(self == g_map + 0xc && distance == 1.5f && camera == &g_camera && flags == 0); }
+#pragma comment(linker, "/alternatename:?RenderUpdate@CQuadTreeElement@CLocalDetailCacheMap@@QAEXMABVCEngineCamera@@K@Z=@Update@20")
 int main()
 {
-    CEngineCamera cam; M m; m.QuadTree.Flags = 0; m.Render(&cam, 1.5f); if (g_c) { std::printf("00bddd70_TEST FAIL\n"); return 1; }
-    m.QuadTree.Flags = 2; m.Render(&cam, 1.5f); if (g_c != &cam || g_d != 1.5f || g_f != 0) { std::printf("00bddd70_TEST FAIL\n"); return 1; }
-    std::printf("00bddd70_TEST PASS\n");
-    return 0;
+    for (int flags = 0; flags < 256; ++flags) { g_map[0x54] = (char)flags; g_calls = 0; Function(g_map, 0, &g_camera, 1.5f); CHECK(g_calls == (flags >> 1 & 1)); }
+    printf(g_fails ? "00bddd70_TEST FAIL\n" : "00bddd70_TEST PASS\n");
+    return g_fails ? 1 : 0;
 }

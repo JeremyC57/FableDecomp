@@ -23,6 +23,10 @@ public:
 #ifdef FABLE_RETAIL_CRESOURCEREGISTRY_RELEASE_ENTRY
     void ReleaseEntry(CResourceWorld* entry);                           // opt-in (row 0x00C2A5C0)
 #endif
+#ifdef FABLE_RETAIL_CSOUNDRESOURCE_MEMBERS                              // opt-in (kit C_NHEAD_3): with the full CSoundResource
+    CSoundResource* AcquireSound(unsigned int number);                 // 0x00C2A3D0
+    void ReleaseSound(CSoundResource* sound);                           // 0x00C2A600
+#endif
     PKCDeferredBank* m_pSystem;                                         // +0x00
     bool m_bDirty;                                                      // +0x04 look at every map again
     CGridCursorList m_cursors;                                          // +0x08

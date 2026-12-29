@@ -76,6 +76,10 @@ public:
   }
   return true;}
 #endif
+#ifdef FABLE_RETAIL_CENGINECAMERA_CLIPSPHERE_FLAGS
+ // Opt-in (kit C_NHEAD_3, row 0x00BDDA80): ?ClipSphere@CEngineCamera@@QBE_NABVC3DVector@@MPAK@Z (both PDBs). Declaration only.
+ bool ClipSphere(const C3DVector& centre,float radius,unsigned long* clip_flags)const;   // 0x00B30480
+#endif
  const C3DVector& PeekCameraPos()const{return CameraDesc.WorldPosition;}
 #ifdef FABLE_RETAIL_RADIAL_WORLD_TRACK_PASS29
  float PeekNearZ()const{return CameraDesc.NearZPlane;}

@@ -1,15 +1,22 @@
-#include "rebuild_abi.h"
-#include <cstdio>
-struct CStateGroup {
-    virtual int v0(){return 100;} virtual int v1(){return 101;} virtual int v2(){return 102;}
-    virtual int v3(){return 103;} virtual int v4(){return 104;}
-};
-class CAIBrain { public: void *pad0; CStateGroup *m_group; int ForwardToMemberVirtualIfSet_00c628a0(); };
-int CAIBrain::ForwardToMemberVirtualIfSet_00c628a0(){ if(m_group==0) return -1; return m_group->v1(); }
-int main(){
-    CAIBrain b; b.m_group=0;
-    if(b.ForwardToMemberVirtualIfSet_00c628a0()!=-1){std::printf("BADNULL\n");return 1;}
-    CStateGroup g; b.m_group=&g;
-    b.ForwardToMemberVirtualIfSet_00c628a0();
-    std::printf("AIDBG28A0_OK\n"); return 0;
+// Behaviour test for 0x00C628A0: CPKDecompressedStream::GetLength()
+// Without a decoder -1; with one its slot 1, unchanged.
+#include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
+static int g_fails;
+#define CHECK(c) do { if (!(c)) { ++g_fails; printf("line %d: %s\n", __LINE__, #c); } } while (0)
+static char g_log[2048]; static void Log(const char* what) { strcat(g_log, what); strcat(g_log, " "); }
+#define EXPECT(s) do { if (strcmp(g_log, s)) { ++g_fails; printf("line %d: ran      %s\n   expected %s\n", __LINE__, g_log, s); } g_log[0] = 0; } while (0)
+template<class T> static T& At(void* object, int offset) { return *(T*)((char*)object + offset); }
+extern "C" long __fastcall Function(void* self);
+#pragma comment(linker, "/alternatename:@Function@4=?GetLength@CPKDecompressedStream@@QAEJXZ")
+static void __cdecl Wrong() { printf("a slot that nobody asks for\n"); exit(1); }
+static void* g_table[40]; static void* TableWith(int slot, void* function) { for (int i = 0; i < 40; ++i) if (!g_table[i]) g_table[i] = (void*)Wrong; g_table[slot] = function; return g_table; }
+static char g_stream[0x14]; static void* g_decoder;
+extern "C" long __fastcall Ask(void* self) { CHECK(self == &g_decoder); Log("ask"); return -77; }
+int main()
+{
+    CHECK(Function(g_stream) == -1); EXPECT(""); g_decoder = TableWith(1, (void*)Ask); At<void*>(g_stream, 4) = &g_decoder; CHECK(Function(g_stream) == -77); EXPECT("ask ");
+    printf(g_fails ? "00c628a0_TEST FAIL\n" : "AIDBG28A0_OK\n");
+    return g_fails ? 1 : 0;
 }

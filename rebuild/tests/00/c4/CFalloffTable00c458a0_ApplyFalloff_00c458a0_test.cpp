@@ -1,12 +1,20 @@
-#include <cstdio>
-#include <cstdlib>
-#include <cstring>
-static int g_calls = 0;
-struct CFalloffCurve_00c1bda0 { float Calculate(float v) { ++g_calls; return v * 2.0f + 1.0f; } };
-struct SFalloffEntry { float m_value; unsigned char _rest[0x18]; };
-struct CFalloffTable_00c458a0 { unsigned char _pad[0x18]; SFalloffEntry m_entries[8]; void ApplyFalloff(CFalloffCurve_00c1bda0& c) { for (long i = 0; i < 8; ++i) m_entries[i].m_value = c.Calculate(m_entries[i].m_value); } };
-int main() {
-    CFalloffTable_00c458a0 t; CFalloffCurve_00c1bda0 c; for (int i = 0; i < 8; ++i) t.m_entries[i].m_value = (float)i; t.ApplyFalloff(c);
-    if (g_calls != 8 || t.m_entries[0].m_value != 1.0f || t.m_entries[7].m_value != 15.0f) { std::printf("00c458a0_TEST FAIL\n"); return 1; }
-    std::printf("00c458a0_TEST PASS\n"); return 0;
+// Behaviour test for 0x00C458A0: CAmbientCube::ApplyFalloff(distances)
+// All eight corners, each with its own distance; nothing else of the cube changes.
+#include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
+static int g_fails;
+#define CHECK(c) do { if (!(c)) { ++g_fails; printf("line %d: %s\n", __LINE__, #c); } } while (0)
+template<class T> static T& At(void* object, int offset) { return *(T*)((char*)object + offset); }
+extern "C" void __fastcall Function(void* self, void*, const void* pair);
+#pragma comment(linker, "/alternatename:@Function@12=?ApplyFalloff@CAmbientCube@@QAEXABUCFloatPair@@@Z")
+static float g_pair[2]; static int g_calls;
+extern "C" float __fastcall Attenuation(void* self, void*, float distance) { CHECK(self == g_pair && distance == 100.0f + g_calls); return 0.5f + g_calls++; }
+#pragma comment(linker, "/alternatename:?GetAttenuation@CFloatPair@@QBEMM@Z=@Attenuation@12")
+int main()
+{
+    static long cube[80]; for (int i = 0; i < 80; ++i) cube[i] = 0x5A5A5A5A; int k; for (k = 0; k < 8; ++k) At<float>(cube, 0x18 + 0x1c * k) = 100.0f + k; Function(cube, 0, g_pair); CHECK(g_calls == 8);
+    for (k = 0; k < 8; ++k) { CHECK(At<float>(cube, 0x18 + 0x1c * k) == 0.5f + k); cube[6 + 7 * k] = 0x5A5A5A5A; } for (k = 0; k < 80; ++k) CHECK(cube[k] == 0x5A5A5A5A);
+    printf(g_fails ? "00c458a0_TEST FAIL\n" : "00c458a0_TEST PASS\n");
+    return g_fails ? 1 : 0;
 }

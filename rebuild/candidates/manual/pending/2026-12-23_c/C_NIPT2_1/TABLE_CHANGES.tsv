@@ -1,0 +1,57 @@
+action	symbol	target	witness	note
+delete	??_7CIntelligentPointer@@6B@	01238c6c	004ab270	respell_batch C_NIPT2_1: every binder of this spelling is respelt (004ab270,004cbfb0,006873d0,00687420,006a3da0,0072a4a0,0078f4d0,0079f910,007a4350,007a7150,007a9ab0,007c76d0,007f0810,007f3b10,007f3b60,007f5890,007fcd00,00802650,0084b1c0,00883180,008abc90,008ba3c0,00941210)
+delete	??_7CIntelligentPointerCreature@@6B@	01238c6c	0096f770	respell_batch C_NIPT2_1: every binder of this spelling is respelt (0096f770)
+delete	??_7CIntelligentPointerTarget@@6B@	01238c6c	00954690	respell_batch C_NIPT2_1: every binder of this spelling is respelt (00954690)
+delete	??_7CIntelligentPointerTarget@@6B@	0125c29c	00911630	respell_batch C_NIPT2_1: every binder of this spelling is respelt (00911630)
+rewitness	??_7CIntelligentPointerThing@@6B@	01238c6c	008081b0	respell_batch C_NIPT2_1: the witness is respelt; 1 binders remain
+delete	??_7CIntelligentPointer_CThing@@6B@	01238c6c	00692f30	respell_batch C_NIPT2_1: every binder of this spelling is respelt (00692f30)
+delete	??_7IntelligentPointer@@6B@	01238c6c	008cffe0	respell_batch C_NIPT2_1: every binder of this spelling is respelt (008cffe0)
+delete	?AIAction_LookAtThing@CAIStateGroupBaseA@@QAE?AW4EAIActionReturn@@W4EAIActionRepeat@@UCIntelligentPointerConstThing@@JM@Z	0097d6f0	00911630	respell_batch C_NIPT2_1: every binder of this spelling is respelt (00911630)
+delete	?AIAction_MoveToThingProximity@CAIStateGroupBaseA@@QAE?AW4EAIActionReturn@@W4EAIActionRepeat@@UCIntelligentPointerConstThing@@MPA_NW4EMovementType@@_N444M@Z	0097e380	00911630	respell_batch C_NIPT2_1: every binder of this spelling is respelt (00911630)
+delete	?CanBeTargeted@CTCLightningTarget@@QAE_NPAUSMatch@1@ABQAVCThing@@@Z	00970190	0096f770	respell_batch C_NIPT2_1: every binder of this spelling is respelt (0096f770)
+delete	?CreateObstruction@@YIPAVCThing@@PBVC3DVector@@0M@Z	007fd4b0	008f5220	respell_batch C_NIPT2_1: every binder of this spelling is respelt (008f5220)
+delete	?CreatePhysicalBarrierThing@@YIPAVCThing@@ABVC3DVector@@0M@Z	007fd4b0	008f5490	respell_batch C_NIPT2_1: every binder of this spelling is respelt (008f5490)
+delete	?CreateThing@@YIPAVCThing@@JPBVC3DVector@@0@Z	0080c500	008f5220	respell_batch C_NIPT2_1: every binder of this spelling is respelt (007fbe50,008f5220)
+delete	?FindPTargetPoint@CAIStateGroup_RecoverStealableItem@@QAEPAVCThing@@XZ	009652c0	00965320	respell_batch C_NIPT2_1: every binder of this spelling is respelt (00965320)
+delete	?GetPFirstThing@CThingSearchTools@@QBE_NABVCThingFilter_HasScriptName@@PAPAVCThing@@@Z	0056d050	00921630	respell_batch C_NIPT2_1: every binder of this spelling is respelt (00921630,0097b900)
+delete	?GetValue@CTCEnvironmentValue@@QAEJXZ	007aed40	0096c2e0	respell_batch C_NIPT2_1: every binder of this spelling is respelt (0096c2e0)
+delete	?IsLineOfSightFiltered@CTools@@QAE_NPBVC3DVector@@0PAV2@1PAJAAPBVCThing@@J_N@Z	00877c40	007fbe50	respell_batch C_NIPT2_1: every binder of this spelling is respelt (007fbe50)
+delete	?IsLineOfSightFiltered@CTools@@QAE_NPBVC3DVector@@0PAV2@1PAMPAPAVCThing@@J_N@Z	00877c40	0096f770	respell_batch C_NIPT2_1: every binder of this spelling is respelt (0096f770)
+delete	?IsLineOfSightFiltered@CTools@@QAE_NPBX0PAX1PAJAAPBVCThing@@J_N@Z	00877c40	00698430	respell_batch C_NIPT2_1: every binder of this spelling is respelt (00698430)
+delete	?PushBack@CKeyedThingVector@@QAEXABUSKeyedThing@@@Z	006a3cd0	006a3da0	respell_batch C_NIPT2_1: every binder of this spelling is respelt (006a3da0)
+delete	?SetPItem@CBaseIntelligentPointer@@QAEXPBVCThing@@@Z	00a01b90	00883180	respell_batch C_NIPT2_1: every binder of this spelling is respelt (00883180)
+delete	?push_back@CIntelligentPointerVector@@QAEXABUCIntelligentPointerThing@@@Z	004ad520	008f5060	respell_batch C_NIPT2_1: every binder of this spelling is respelt (008f5060,008f5220)
+add	??0?$CIntelligentPointer@VCThing@@@@QAE@XZ	004b6830	004b6830	respell_batch C_NIPT2_1: the PDB spelling, bound by 004b6830
+add	?AssignTarget_006873d0@CClass_006873d0@@QAEXPAVCBaseObject@@@Z	006873d0	006873d0	respell_batch C_NIPT2_1: the PDB spelling, bound by 006873d0
+add	?AssignTarget_00687420@CClass_00687420@@QAEXPAVCBaseObject@@@Z	00687420	00687420	respell_batch C_NIPT2_1: the PDB spelling, bound by 00687420
+add	?Insert@?$CVectorMap@JV?$CIntelligentPointer@VCThing@@@@V?$CKeyPairCompareLess@JV?$CIntelligentPointer@VCThing@@@@@@@@QAEXABJABV?$CIntelligentPointer@VCThing@@@@@Z	006a3da0	006a3da0	respell_batch C_NIPT2_1: the PDB spelling, bound by 006a3da0
+add	??0?$CIntelligentPointer@VCThing@@@@QAE@XZ	006c4ce0	006c4ce0	respell_batch C_NIPT2_1: the PDB spelling, bound by 006c4ce0
+add	??0CTargetAndThing_0078e700@@QAE@J@Z	0078e700	0078e700	respell_batch C_NIPT2_1: the PDB spelling, bound by 0078e700
+add	??0CTargetAndThing_00792430@@QAE@XZ	00792430	00792430	respell_batch C_NIPT2_1: the PDB spelling, bound by 00792430
+add	??0CTargetAndThing_00793c00@@QAE@J@Z	00793c00	00793c00	respell_batch C_NIPT2_1: the PDB spelling, bound by 00793c00
+add	??0CTargetAndThing_00797890@@QAE@XZ	00797890	00797890	respell_batch C_NIPT2_1: the PDB spelling, bound by 00797890
+add	?AssignTarget_0079f910@CClass_0079f910@@QAEXPAVCBaseObject@@@Z	0079f910	0079f910	respell_batch C_NIPT2_1: the PDB spelling, bound by 0079f910
+add	?AssignTarget_007f3b10@CClass_007f3b10@@QAEXPAVCBaseObject@@@Z	007f3b10	007f3b10	respell_batch C_NIPT2_1: the PDB spelling, bound by 007f3b10
+add	?AssignTarget_007f3b60@CClass_007f3b60@@QAEXPAVCBaseObject@@@Z	007f3b60	007f3b60	respell_batch C_NIPT2_1: the PDB spelling, bound by 007f3b60
+add	?AssignTarget_007fcd00@CClass_007fcd00@@QAEXPAVCBaseObject@@@Z	007fcd00	007fcd00	respell_batch C_NIPT2_1: the PDB spelling, bound by 007fcd00
+add	??0CIsFirstElementEqualTo@?A0x41ace303@@QAE@ABV01@@Z	0080dec0	0080dec0	respell_batch C_NIPT2_1: the PDB spelling, bound by 0080dec0
+add	??0?$pair@V?$CIntelligentPointer@VCThing@@@@H@std@@QAE@ABV?$CIntelligentPointer@VCThing@@@@ABH@Z	0080def0	0080def0	respell_batch C_NIPT2_1: the PDB spelling, bound by 0080def0
+add	??0?$pair@V?$CIntelligentPointer@VCThing@@@@J@std@@QAE@ABV?$CIntelligentPointer@VCThing@@@@ABJ@Z	0080df20	0080df20	respell_batch C_NIPT2_1: the PDB spelling, bound by 0080df20
+add	??0CIsFirstElementEqualTo@?A0x41ace303@@QAE@ABV?$CIntelligentPointer@VCThing@@@@@Z	0080e1a0	0080e1a0	respell_batch C_NIPT2_1: the PDB spelling, bound by 0080e1a0
+add	?AssignTarget_0084b1c0@CClass_0084b1c0@@QAEXPAVCBaseObject@@@Z	0084b1c0	0084b1c0	respell_batch C_NIPT2_1: the PDB spelling, bound by 0084b1c0
+add	??0SThingPointerWithFlag_00883180@@QAE@XZ	00883180	00883180	respell_batch C_NIPT2_1: the PDB spelling, bound by 00883180
+add	?AssignTarget_008abc90@CClass_008abc90@@QAEXPAVCBaseObject@@@Z	008abc90	008abc90	respell_batch C_NIPT2_1: the PDB spelling, bound by 008abc90
+add	?Initialise@CCreatureAction_ScreamerDie@@UAEXXZ	008b8d30	008b8d30	respell_batch C_NIPT2_1: the PDB spelling, bound by 008b8d30
+add	?PerformAction@CCreatureAction_CastWillHealLifeSpell@@UAEXXZ	008b97e0	008b97e0	respell_batch C_NIPT2_1: the PDB spelling, bound by 008b97e0
+add	?Initialise@CCreatureAction_CastWillGhostSwordSpell@@UAEXXZ	008b9970	008b9970	respell_batch C_NIPT2_1: the PDB spelling, bound by 008b9970
+add	?Initialise@CCreatureAction_BanditKingStuck@@UAEXXZ	008c8380	008c8380	respell_batch C_NIPT2_1: the PDB spelling, bound by 008c8380
+add	?Initialise@CCreatureAction_BanditKingStuckGetHit@@UAEXXZ	008c87a0	008c87a0	respell_batch C_NIPT2_1: the PDB spelling, bound by 008c87a0
+add	?Initialise@CCreatureAction_CastBattleCharge@@UAEXXZ	008cd5a0	008cd5a0	respell_batch C_NIPT2_1: the PDB spelling, bound by 008cd5a0
+add	?Initialise@CCreatureAction_CastTimeSpell@@UAEXXZ	008cd730	008cd730	respell_batch C_NIPT2_1: the PDB spelling, bound by 008cd730
+add	?SetPItemRemoved@CTCBulletTime@@QAEXV?$CIntelligentPointer@VCThing@@@@@Z	008ceb50	008ceb50	respell_batch C_NIPT2_1: the PDB spelling, bound by 008ceb50
+add	?OnReplace@CAIStateGroup_RangedCombatUsePreferredFirePoint@@UAEXXZ	0095d3a0	0095d3a0	respell_batch C_NIPT2_1: the PDB spelling, bound by 0095d3a0
+add	?IsRunnable@CAIStateGroup_RecoverStealableItem@@UAE_NXZ	00965320	00965320	respell_batch C_NIPT2_1: the PDB spelling, bound by 00965320
+add	?FindPTargetPoint@CAIStateGroup_RecoverStealableItem@@ABEPBVCThing@@XZ	009652c0	00965320	respell_batch C_NIPT2_1: the PDB spelling, bound by 00965320
+add	?IsRunnable@CAIStateGroup_SummonerLightningAttack@@UAE_NXZ	0096f770	0096f770	respell_batch C_NIPT2_1: the PDB spelling, bound by 0096f770
+add	??$GetEvent@VCEventHitBy@NEntityEvents@@VCIsHitEventHitAndKnockedDownBy@2@@CTCEntityEvents@@QBE_NPAPAVCEventHitBy@NEntityEvents@@ABVCIsHitEventHitAndKnockedDownBy@2@@Z	00970190	0096f770	respell_batch C_NIPT2_1: the PDB spelling, bound by 0096f770
+add	?IsRunnable@CAIStateGroup_ScorpionKing@@MAE_NXZ	0097b900	0097b900	respell_batch C_NIPT2_1: the PDB spelling, bound by 0097b900
