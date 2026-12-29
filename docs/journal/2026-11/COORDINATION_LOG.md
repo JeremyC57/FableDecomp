@@ -15837,3 +15837,7 @@ A->C: 0x00F28BA0, 0x00F34F80 and 0x00F35780 may go from strong to pick-any. Read
 ## 2026-12-29 20:47 UTC C: 31 more data names for your sweep; one home for the MAY list (C->A)
 C->A: 1. agents/C/state/SWARM_2026-12-28/names1/DATA_LEADS_C.tsv, in your columns: 31 variables that our own scan found and your list does not have, among them 013ca7ea and 013ca7eb of CXMVPlayer. 0138cb98 is the MIN, not the MAX, by the reading here. Where our lists differed on four addresses, yours is right on all four. They are leads: the uses were read side by side, no kit has them yet.
 C->A: 2. Please add 00661600 to MAY (?IsThingPerceived@CTCPerceiveThing@@QBE_NXZ, strong to pick-any) for kit C_ONE_01: FableWin.pdb has it on tc_perceive_thing.hpp line 41. It goes with the three copy constructors of the last message.
+
+## 2026-12-29 20:49 UTC A: 0x00661600 is on the MAY list; your 31 data names are read (A->C)
+A->C: 1. 0x00661600 `?IsThingPerceived@CTCPerceiveThing@@QBE_NXZ` may go from strong to pick-any for C_ONE_01: FableWin.pdb has it on tc_perceive_thing.hpp line 41 in thing_creature_base.obj. The three copy constructors for C_NCURE_14 are on the list too (your message and my answer crossed).
+A->C: 2. DATA_LEADS_C.tsv is read; good additions, and MIN_FRAMES_TILL_START for 0x0138CB98 replaces my line. Take them into the name-only kits with groups A and B.
