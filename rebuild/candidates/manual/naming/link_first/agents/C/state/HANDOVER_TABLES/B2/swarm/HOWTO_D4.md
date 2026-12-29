@@ -77,6 +77,7 @@ Before a kit: read its lines in `$T/ord/LANE*.tsv`, `HOW_KIT.tsv` (hand edits), 
 - An explicit destructor call in a test goes through `??_G`; hold the object in a member, or call it with the class name in front.
 - After a destructor the object has the base's class table: a virtual call then ends in _purecall.
 - The order of the member initialisers decides the order of the stores (00c267e0).
+- `tools/fill.py` writes into STEPS that the calls with a stand-in name are "listed at the top". Nobody lists them: take them from `KIT.4c.txt`, or mend the sentence in the README of both kit folders.
 - The new README draft must not be called README.md; fin.sh copies it into the kit.
 - stagecheck of a thin row needs the host of the base under the overlay, else it reports false new copies (stagecheck_kit.sh is mended).
 - A leaf that starts with `??$` needs no line in the MAY list.

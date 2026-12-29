@@ -1,0 +1,302 @@
+READAID SCRATCH/codex_review/kits/C_NSOUND_1/stage
+base SCRATCH/lanes/CD2/tree (ef60e301bd); files 269: changed 269 (headers 0, sources 201, tests 68), new 0, equal to the base 0
+Rows by address (t = its test). `120- text` old line, `120+ text` new line, 120 = number in this output; `-= 120-134` / `+= 120-134` = old / new lines equal to those (word for word; in part 4 but for the comments behind them); `^` = rows that have these lines too. SETn: at the end.
+!! the line end at the end of the file changed: SET2 (73 rows)
+
+== 0. MARKS (read first; each points to a full line below)
+-- comment that holds code or flags: 20
+  1+ c08a80:2 compiler flags in the comment
+  1+ c10e50:2 compiler flags in the comment
+  1+ c16b10:2 compiler flags in the comment
+  1+ c169d0:2 compiler flags in the comment
+  1+ c14dd0:2 compiler flags in the comment
+  1+ c15aa0:2 compiler flags in the comment
+  1+ c15b00:2 compiler flags in the comment
+  1+ c12270:3 compiler flags in the comment
+  1+ c10f40:2 compiler flags in the comment
+  1+ c355e0:3 compiler flags in the comment
+  1+ c312c0:2 compiler flags in the comment
+  1+ c31560:2 compiler flags in the comment
+  1+ c31710:2 compiler flags in the comment
+  1+ c392f0:2 compiler flags in the comment
+  1+ c394b0:2 compiler flags in the comment
+  1+ c39670:2 compiler flags in the comment
+  1+ c39830:2 compiler flags in the comment
+  1+ c399f0:2 compiler flags in the comment
+  1+ c35510:2 compiler flags in the comment
+  1+ c4c1d0:2 compiler flags in the comment
+-- equal lines in another order: 2
+  c2cad0:11-12 two lines in the other order than in 7 files: extern PKCCriticalSection g_soundSystemLock ; | # include "libpk/CSoundSystemOwner.h"
+  c11520t:40-41 two lines in the other order than in 31 files: PKCCriticalSection g_soundSystemLock ; | PKCCriticalSection :: PKCCriticalSection ( ) { } PKCCriticalSection ...
+-- odd one out: one value, sign, keyword or cast away from the same line elsewhere: 21
+  17(line 35) c29fc0: `\` where a line that 54 files have has `(nothing)`: if ( g_pfnAssertHook ) \
+  18(line 36) c29fc0: `\` where a line that 27 files have has `(nothing)`: g_pfnAssertHook ( s . m_pBuffer ) ; \
+  17(line 35) c2a150: `\` where a line that 54 files have has `(nothing)`: if ( g_pfnAssertHook ) \
+  18(line 36) c2a150: `\` where a line that 27 files have has `(nothing)`: g_pfnAssertHook ( s . m_pBuffer ) ; \
+  17(line 35) c2a090: `\` where a line that 54 files have has `(nothing)`: if ( g_pfnAssertHook ) \
+  18(line 36) c2a090: `\` where a line that 27 files have has `(nothing)`: g_pfnAssertHook ( s . m_pBuffer ) ; \
+  21(line 41) c32950: `\` where a line that 54 files have has `(nothing)`: if ( g_pfnAssertHook ) \
+  22(line 42) c32950: `\` where a line that 21 files have has `(nothing)`: g_pfnAssertHook ( line . m_pchData ) ; \
+  21(line 36) c4a1a0: `\` where a line that 54 files have has `(nothing)`: if ( g_pfnAssertHook ) \
+  22(line 37) c4a1a0: `\` where a line that 21 files have has `(nothing)`: g_pfnAssertHook ( line . m_pchData ) ; \
+  21(line 37) c4ac70: `\` where a line that 54 files have has `(nothing)`: if ( g_pfnAssertHook ) \
+  22(line 38) c4ac70: `\` where a line that 21 files have has `(nothing)`: g_pfnAssertHook ( line . m_pchData ) ; \
+  17(line 36) c73d90: `\` where a line that 54 files have has `(nothing)`: if ( g_pfnAssertHook ) \
+  18(line 37) c73d90: `\` where a line that 27 files have has `(nothing)`: g_pfnAssertHook ( s . m_pBuffer ) ; \
+  swap(line 7) c17740t: `0` where a line that 3 files have has `Report`: static void ( * g_pfnAssertHook ) ( const char * ) = 0 ;
+  swap(line 7) c131c0t: `static` where a line that 147 files have has `extern`: static PKCCriticalSection g_soundSystemLock ;
+  31(line 23) c29fc0t: `\` where a line that 54 files have has `(nothing)`: if ( g_pfnAssertHook ) \
+  31(line 23) c2a150t: `\` where a line that 54 files have has `(nothing)`: if ( g_pfnAssertHook ) \
+  31(line 23) c2a090t: `\` where a line that 54 files have has `(nothing)`: if ( g_pfnAssertHook ) \
+  17(line 30) c73d90t: `\` where a line that 54 files have has `(nothing)`: if ( g_pfnAssertHook ) \
+  18(line 31) c73d90t: `\` where a line that 27 files have has `(nothing)`: g_pfnAssertHook ( s . m_pBuffer ) ; \
+-- line left out of a block that is otherwise equal: 4
+  c08b80:9 10 files have a line more before this one: # include "libpk/PKCProtectionInstance.h"
+  c120a0:27 5 files have a line more before this one: # include "libpk/CPooledResource.h"
+  c15e30:8 3 files have a line more before this one: # include "libpk/CInstanceManager.h"
+  c267e0:151 2 files have a line more before this one: return - 1 ;
+-- one word changed in a line: 8
+  11 c191b0:8 `void` -> `char` (old line 8) x3: char* m_pBuffer;
+  12 c191b0:9 `void` -> `char` (old line 9) x3: CString(char* buffer) : m_pBuffer(buffer) { }
+  17 c29fc0:35 `g_pfnErrorReport` -> `g_pfnAssertHook` (old line 35) x5: if (g_pfnAssertHook)                                                           \
+  18 c29fc0:36 `g_pfnErrorReport` -> `g_pfnAssertHook` (old line 36) x5: g_pfnAssertHook(s.m_pBuffer);                                              \
+  21 c32950:41 `g_pfnLogSink_0143bb2c` -> `g_pfnAssertHook` (old line 41) x3: if (g_pfnAssertHook)                                                                           \
+  22 c32950:42 `g_pfnLogSink_0143bb2c` -> `g_pfnAssertHook` (old line 42) x3: g_pfnAssertHook(line.m_pchData);                                                           \
+  31 c29fc0t:23 `g_pfnErrorReport` -> `g_pfnAssertHook` (old line 23) x3: if (g_pfnAssertHook)                                                           \
+  32 c29fc0t:24 `g_pfnErrorReport` -> `g_pfnAssertHook` (old line 24) x3: g_pfnAssertHook(s.m_text);                                                 \
+-- the same with another name in one place: 24
+  swap(line 47) c094a0: `timer` where a line that 144 files have has `lock`: PKCProtectionInstance timer ( & g_soundSystemLock ) ;
+  swap(line 9) c16b10: `PFNLOGSINK_00c16b10` where a line that 6 files have has `PFNLOGSINK`: extern PFNLOGSINK_00c16b10 g_pfnAssertHook ;
+  swap(line 11) c169d0: `PFNLOGSINK_00c169d0` where a line that 6 files have has `PFNLOGSINK`: extern PFNLOGSINK_00c169d0 g_pfnAssertHook ;
+  swap(line 86) c19340: `s` where a line that 21 files have has `line`: g_pfnAssertHook ( s . m_pchData ) ;
+  swap(line 17) c191b0: `PFNLOGSINK_00c191b0` where a line that 6 files have has `PFNLOGSINK`: extern PFNLOGSINK_00c191b0 g_pfnAssertHook ;
+  swap(line 24) c191b0: `m_pBuffer` where a line that 21 files have has `m_pchData`: g_pfnAssertHook ( line . m_pBuffer ) ;
+  swap(line 17) c388a0: `PFNLOGSINK_00c388a0` where a line that 6 files have has `PFNLOGSINK`: extern PFNLOGSINK_00c388a0 g_pfnAssertHook ;
+  swap(line 15) c355e0: `PFNLOGSINK_00c355e0` where a line that 6 files have has `PFNLOGSINK`: extern PFNLOGSINK_00c355e0 g_pfnAssertHook ;
+  swap(line 19) c328b0: `PFNLOGSINK_00c328b0` where a line that 6 files have has `PFNLOGSINK`: extern PFNLOGSINK_00c328b0 g_pfnAssertHook ;
+  swap(line 26) c328b0: `m_pBuffer` where a line that 21 files have has `m_pchData`: g_pfnAssertHook ( line . m_pBuffer ) ;
+  swap(line 10) c312c0: `PFNLOGSINK_00c312c0` where a line that 6 files have has `PFNLOGSINK`: extern PFNLOGSINK_00c312c0 g_pfnAssertHook ;
+  swap(line 10) c31560: `PFNLOGSINK_00c31560` where a line that 6 files have has `PFNLOGSINK`: extern PFNLOGSINK_00c31560 g_pfnAssertHook ;
+  swap(line 10) c31710: `PFNLOGSINK_00c31710` where a line that 6 files have has `PFNLOGSINK`: extern PFNLOGSINK_00c31710 g_pfnAssertHook ;
+  swap(line 6) c327b0: `PFNLOGSINK_00c327b0` where a line that 6 files have has `PFNLOGSINK`: extern PFNLOGSINK_00c327b0 g_pfnAssertHook ;
+  swap(line 6) c324f0: `PFNLOGSINK_00c324f0` where a line that 6 files have has `PFNLOGSINK`: extern PFNLOGSINK_00c324f0 g_pfnAssertHook ;
+  swap(line 23) c35510: `PFNLOGSINK_00c35510` where a line that 6 files have has `PFNLOGSINK`: extern PFNLOGSINK_00c35510 g_pfnAssertHook ;
+  swap(line 49) c35510: `m_pBuffer` where a line that 21 files have has `m_pchData`: g_pfnAssertHook ( line . m_pBuffer ) ;
+  swap(line 11) c491e0: `PFNLOGSINK_00c4c8b0` where a line that 6 files have has `PFNLOGSINK`: extern PFNLOGSINK_00c4c8b0 g_pfnAssertHook ;
+  swap(line 10) c48640: `PFNLOGSINK_00c48640` where a line that 6 files have has `PFNLOGSINK`: extern PFNLOGSINK_00c48640 g_pfnAssertHook ;
+  swap(line 9) c4c1d0: `PFNLOGSINK_00c4c1d0` where a line that 6 files have has `PFNLOGSINK`: extern PFNLOGSINK_00c4c1d0 g_pfnAssertHook ;
+  swap(line 13) c48860: `PFNLOGSINK_00c48860` where a line that 6 files have has `PFNLOGSINK`: extern PFNLOGSINK_00c48860 g_pfnAssertHook ;
+  swap(line 14) c62c70: `PFNLOGSINK_00c62c70` where a line that 6 files have has `PFNLOGSINK`: extern PFNLOGSINK_00c62c70 g_pfnAssertHook ;
+  swap(line 34) c08ae0t: `CScopedLock` where a line that 144 files have has `PKCProtectionInstance`: CScopedLock lock ( & g_soundSystemLock ) ;
+  swap(line 27) c17740t: `m_buffer` where a line that 27 files have has `m_pBuffer`: g_pfnAssertHook ( s . m_buffer ) ;
+
+== 1. ON TOP: changed code in full
+=== 1, sources
+--- rebuild/src/compiled/00/c0/unattributed_FrameUpdate00c08a80_00c08a80.cpp
+@ c08a80 new 2   after `(file edge)` before `#include "libpk/PKCProtectionInstance.h"`  x20: also SET1 (19 rows)
+    1+ // Flags: /O2 /Oy /W3 /EHsc
+      other place in c16b10 c4c1d0: after `(file edge)` before `extern char* _afxPchNil; // 0x0139C900`
+      other place in c169d0 c312c0 c31560 c31710: after `(file edge)` before `void* __cdecl operator new(unsigned int size);`
+      other place in c355e0: after `(file edge)` before `extern "C" __declspec(dllimport) void* __stdcall CreateThread(void* attributes, unsigne...`
+      other place in c35510: after `(file edge)` before `class CString { public: // one word: the shared buffer`
+--- rebuild/src/compiled/00/c1/CAudioListener00c11150_GetValue_00c11150.cpp
+@ c11150 old 18 new 18   after `#include "libpk/PKCProtectionInstance.h"` before `float CSoundEventManager::GetPlatform2DGain()`  x2: also c15f10:4
+    2- extern unsigned char g_AudioProfileSection_0143bb14[1];   // 0x0143BB14
+    3+ extern PKCCriticalSection g_soundSystemLock;   // 0x0143BB14
+      ^ 3 x2, also in c12300:21
+      other place in c15f10: after `#include "libpk/PKCProtectionInstance.h"` before `class CSoundPlayer {`
+@ c11150 old 22 new 22   after `{` before `return Platform2DGain;`  x2: also c15f10:13
+    4-     PKCProtectionInstance lock((PKCCriticalSection*)g_AudioProfileSection_0143bb14);
+    5+     PKCProtectionInstance lock(&g_soundSystemLock);
+      other place in c15f10: after `{` before `}`
+--- rebuild/src/compiled/00/c1/CPanel_GetItemStatistics_00c12300.cpp
+@ c12300 old 20 (removed)   after `struct CGlobalLockTarget;` before `#include "libpk/PKCProtectionInstance.h"`
+    6- extern CGlobalLockTarget g_lock_0143bb14;       // 0x0143BB14
+@ c12300 old 54 new 53   after `{` before `stats->m_count3 = 0;`
+    7-     PKCProtectionInstance lock((PKCCriticalSection*)&g_lock_0143bb14);
+    8+     PKCProtectionInstance lock(&g_soundSystemLock);
+--- rebuild/src/compiled/00/c1/global_WarnNotMorphable00c191b0_00c191b0.cpp
+@ c191b0 old 8 new 8   after `class CString { public: // one word: the shared buffer` before `~CString(); // 0x00C0BA40`  x3: also c328b0:10 c35510:10
+    9-     void* m_pBuffer;
+   10-     CString(void* buffer) : m_pBuffer(buffer) { }
+   11+     char* m_pBuffer;
+   12+     CString(char* buffer) : m_pBuffer(buffer) { }
+@ c191b0 old 15 new 15   after `};` before `extern char* _afxPchNil; // 0x0139C900`
+   13- typedef void (__fastcall* PFNLOGSINK_00c191b0)(void* buffer);
+   14+ typedef void (__fastcall* PFNLOGSINK_00c191b0)(const char* text);
+--- rebuild/src/compiled/00/c2/PKCSemaphore_PKCSemaphore_00c29fc0.cpp
+@ c29fc0 old 35 new 35   after `s << ".\\PKCSemaphore.cpp" << "(" << (long)(line) << ") : " << text << "\n"; \` before `} \`  x5: also c2a150:35 c2a090:35 c73d90:36 c73d90t:30
+   15-             if (g_pfnErrorReport)                                                           \
+   16-                 g_pfnErrorReport(s.m_pBuffer);                                              \
+   17+             if (g_pfnAssertHook)                                                           \
+   18+                 g_pfnAssertHook(s.m_pBuffer);                                              \
+      other place in c73d90 c73d90t: after `s << ".\\CDecompressorInterface.cpp" << "(" << (long)(line) << ") : " << text << "\n"; \` before `} \`
+--- rebuild/src/compiled/00/c3/PKCTRArray_ResizeAllocation_00c32950.cpp
+@ c32950 old 41 new 41   after `line << ".\\PKCTRArray.cpp" << "(" << line_no << ") : " << message << "\n"; \` before `} \`  x3: also c4a1a0:36 c4ac70:37
+   19-             if (g_pfnLogSink_0143bb2c)                                                                           \
+   20-                 g_pfnLogSink_0143bb2c(line.m_pchData);                                                           \
+   21+             if (g_pfnAssertHook)                                                                           \
+   22+                 g_pfnAssertHook(line.m_pchData);                                                           \
+      other place in c4a1a0 c4ac70: after `line << ".\\PKCBufferedReader.cpp" << "(" << line_no << ") : " << message << "\n"; \` before `} \`
+--- rebuild/src/compiled/00/c3/global_WarnNotMorphable00c328b0_00c328b0.cpp
+@ c328b0 old 17 new 17   after `};` before `extern char* _afxPchNil; // 0x0139C900`
+   23- typedef void (__fastcall* PFNLOGSINK_00c328b0)(void* buffer);
+   24+ typedef void (__fastcall* PFNLOGSINK_00c328b0)(const char* text);
+--- rebuild/src/compiled/00/c3/unattributed_ProcessThreadManager00c35510_00c35510.cpp
+@ c35510 old 19 new 21   after `};` before `extern char* _afxPchNil; // 0x0139C900`
+   25- typedef void (__fastcall* PFNLOGSINK_00c35510)(void* buffer);
+   26+ typedef void (__fastcall* PFNLOGSINK_00c35510)(const char* text);
+=== 1, tests
+--- rebuild/tests/00/c1/PKCOneShotQueueSFileReply_Push_00c1de50_test.cpp
+@ c1de50t old 17 new 17   after `#define TRACE(file, line, msg) { { CString s(g_pDebugBuffer); s << file << "(" << (long...` before `static int Fail(const char* a) { std::printf("%s_TEST FAIL\n", a); return 1; }`  x6: also c325f0t:17 c326d0t:17 c4ab90t:17 c4b060t:17 c49010t:17
+   27-     if (g_pfnErrorReport) g_pfnErrorReport(s.m_pBuffer); } CDebugBreak(); }
+   28+     if (g_pfnAssertHook) g_pfnAssertHook(s.m_pBuffer); } CDebugBreak(); }
+--- rebuild/tests/00/c2/PKCSemaphore_PKCSemaphore_00c29fc0_test.cpp
+@ c29fc0t old 23 new 23   after `s << ".\\PKCSemaphore.cpp" << "(" << (long)(line) << ") : " << text << "\n"; \` before `} \`  x3: also c2a150t:23 c2a090t:23
+   29-             if (g_pfnErrorReport)                                                           \
+   30-                 g_pfnErrorReport(s.m_text);                                                 \
+   31+             if (g_pfnAssertHook)                                                           \
+   32+                 g_pfnAssertHook(s.m_text);                                                 \
+
+== 2. NAME SWAPS (whole lines equal but for one-to-one names; old name gone from the file, new one not there before)
+  g_lock_0143bb14 -> g_soundSystemLock  x371  SET3 (181 rows)  (g_settingsLock also becomes this)
+  g_pfnErrorReport -> g_pfnAssertHook  x124  SET4 (45 rows)  (g_pfnLogSink, g_pfnLogSink_0143bb2c also becomes this)
+  g_pfnLogSink -> g_pfnAssertHook  x16  c25a50:17,49,50 c31b90:28,74,75 c31a70:13,42,43 c25a50t:9,31,32 c31a70t:9,29,30,44  (g_pfnErrorReport, g_pfnLogSink_0143bb2c also becomes this)
+  g_pfnLogSink_0143bb2c -> g_pfnAssertHook  x81  SET5 (24 rows)  (g_pfnErrorReport, g_pfnLogSink also becomes this)
+  g_settingsLock -> g_soundSystemLock  x29  SET6 (10 rows)  (g_lock_0143bb14 also becomes this)
+
+== 3. ADDED CODE (each text once; `^` = rows that have the same lines)
+--- rebuild/src/compiled/00/c1/CPanel_GetItemStatistics_00c12300.cpp
+@ new 21   after `#include "libpk/PKCProtectionInstance.h"`
+    += 3  c12300:21
+
+== 4. LOCAL CLASSES REMOVED (members once per different body) and forward declarations
+forward declarations removed:
+  struct CGlobalLockTarget ;  [c12300]
+local classes altered (text in part 1 or 3): C16BitSamplePtr [c62a50t:21]; CAutoDeletePointer [c17740t:18]; CSoundSystem_00c131c0 [c131c0t:34]; CString [c191b0:7 c328b0:9 c35510:9]; Manager [c1a510t:31]; PKCTRMorphable [c18870t:48]
+
+== 5. INCLUDES AND SWITCHES
+
+== 6. COMMENTS, BLANK LINES, LAYOUT
+per file (layout = same code, other blanks, line breaks or comment behind it): SET7 (30 rows): layout+ 1 layout- 1; SET8 (28 rows): comment+ 1 comment- 1 layout+ 1 layout- 1; c08a80 c10e50 c14dd0 c15aa0 c15b00 c10f40 c35510: comment+ 1 layout+ 1 layout- 1; c12300: blank+ 1 blank- 1 layout+ 1 layout- 1; c11ac0 c12940 122ade0: comment+ 1 comment- 1; c16b10 c169d0 c312c0 c31560 c31710 c4c1d0: comment+ 2 comment- 1 layout+ 1 layout- 1; 1224b20: comment+ 2 comment- 1
+new comment lines without an address, size or name: 0 (not shown). With one, each text once: 48
+ [c08ae0]
+  // Leaf: ?WaitForSprite@CSoundSystem@@QAEXXZ
+ [c08a80]
+  // Leaf: ?FrameUpdate@CCreatureActionHeroJump_00c08a80@@QAEXXZ
+ [c17740]
+  // Leaf: ?GetChecked@CAutoDeletePointer@@QAEPAXXZ
+ [c10e50]
+  // Leaf: ?SetLightingParameters@CEnginePrimitiveRenderer2D_00c10e50@@QAEXABUC3DVector_00c10e50@@00@Z
+ [c11ac0]
+  // Callees: PKCProtectionInstance ctor/dtor 0x00C0FFC0 / 0x00C0FFE0 over g_soundSystemLock (0x0143BB14),
+ [c12e50]
+  // is the libpk descriptive class (no PDB). Callees are their landed selfs; the lock is g_soundSystemLock (wfm4 AUDIO choice, debt).
+ [c12940]
+  // Callees: PKCProtectionInstance 0x00C0FFC0 / 0x00C0FFE0 over g_soundSystemLock; CSoundPlayParameters() 0x00C1BD10, Initialise
+ [c16b10]
+  // Leaf: ?At@CAutoDeleteArray_00c16b10@@QAEPAGK@Z
+  // Retail bytes: ... push ecx ; push ebx ; push esi ; mov ebx,ecx ; mov esi,[ebx+4] ; push edi ; mov edi,[esp+20h] ; cmp edi,esi ; jb done ; mov eax,[g_pchNil] ; mov [esp+0Ch],eax ; mov edx,offset "d:\dev\audio\ver_fable_1.5_b\libpk\PKCAutoDeleteArray.h" ; lea ecx,[esp+0Ch] ; mov dword ptr [esp+18h],0 ; call Append ; ... "(" ... mov edx,4Dh ; ... call AppendNumber ; ... ") : " ... "Index " ... mov edx,edi ; ... call AppendNumber(unsigned) ; ... " is out of range (" ... mov edx,esi ; ... call AppendNumber(unsigned) ; ... ")" ... "\n" ; mov eax,[g_pfnAssertHook] ; test eax,eax ; je skip ; mov ecx,[esp+0Ch] ; call eax ; skip: lea ecx,[esp+0Ch] ; mov dword ptr [esp+18h],-1 ; call ~CString ; lea ecx,[esp+20h] ; call CTrace::CTrace ; done: mov ecx,[ebx] ; lea eax,[ecx+edi*2] ; ... ret 4
+ [c169d0]
+  // Leaf: ?Resize@CAutoDeleteArray_00c169d0@@QAEXK@Z
+  // Retail bytes: ... mov ebx,[esp+18h] ; push esi ; mov esi,ecx ; mov eax,[esi+4] ; cmp ebx,eax ; je done ; test ebx,ebx ; jne grow ; test eax,eax ; je a ; mov eax,[esi] ; push eax ; call operator delete ; add esp,4 ; mov [esi],ebx ; a: mov dword ptr [esi+4],0 ; ... ret 4 ; grow: lea ecx,[ebx+ebx] ; push edi ; push ecx ; call operator new ; mov edi,eax ; add esp,4 ; test edi,edi ; jne copy ; mov edx,[g_pchNil] ; mov [esp+0Ch],edx ; mov edx,offset "d:\dev\audio\ver_fable_1.5_b\libpk\PKCAutoDeleteArray.h" ; lea ecx,[esp+0Ch] ; mov [esp+18h],eax ; call Append ; ... mov edx,39h ; ... call AppendNumber ; ... call Append ("EMEM") ; ... call Append ("\n") ; mov eax,[g_pfnAssertHook] ; test eax,eax ; je skip ; mov ecx,[esp+0Ch] ; call eax ; skip: lea ecx,[esp+0Ch] ; mov dword ptr [esp+18h],-1 ; call ~CString ; lea ecx,[esp+20h] ; call CTrace::CTrace ; copy: mov eax,[esi+4] ; cmp eax,ebx ; mov ecx,ebx ; jae b ; mov ecx,eax ; b: test ecx,ecx ; je c ; xor eax,eax ; test ecx,ecx ; jbe c ; loop: mov edx,[esi] ; MOVunsigned short ; inc eax ; cmp eax,ecx ; jb loop ; c: mov eax,[esi] ; test eax,eax ; je d ; push eax ; call operator delete ; add esp,4 ; d: mov [esi],edi ; mov [esi+4],ebx ; pop edi ; done: ... ret 4
+ [c1a370]
+  // hook g_pfnAssertHook 0x0143BB2C, CDebugBreak 0x00C16750: the dominant landed spellings), KERNEL32 CloseHandle (import
+ [c1a510]
+  // g_pfnAssertHook 0x0143BB2C) and CDebugBreak 0x00C16750.
+ [c18870]
+  // trace stream (CString 0x00C0DEC0 / 0x00C0DF00 / ~0x00C0BA40, _afxPchNil 0x0139C900, g_pfnAssertHook 0x0143BB2C,
+ [c14dd0]
+  // Leaf: ?Advance@CActionSummonerLightning_00c14dd0@@QAEXXZ
+ [c15aa0]
+  // Leaf: ?Update@CTarget_00c08a80@@QAEXXZ
+ [c15b00]
+  // Leaf: ?HasAnimationTriggers@CAnimateThing_00c15b00@@QAE_NXZ
+ [c10f40]
+  // Leaf: ?Update@CPhysicalPrimitiveMesh_00c10f40@@QAEXABUC3DVector_00c10f40@@@Z
+ [c29fc0]
+  // Leaf: ??0PKCSemaphore@@QAE@JJ@Z
+ [c2a150]
+  // Leaf: ?Release@PKCSemaphore@@QAEXXZ
+ [c2a090]
+  // Leaf: ?Wait@PKCSemaphore@@QAEXXZ
+ [c25a50]
+  // Leaf: ?InitiateShutdown@PKCTimerManager@@QAEXXZ
+ [c388a0]
+  // Leaf: ?CheckFrameStreamer@CInstance_00c388a0@@QAEJXZ
+ [c32950]
+  // Leaf: ?ResizeAllocation@PKCTRArray@@QAEXK@Z
+ [c355e0]
+  // Retail bytes: ... mov eax,[esp+14h] ; push esi ; push edi ; mov esi,ecx ; push 1 ; push 0 ; lea ecx,[esi+8] ; mov [esp+10h],esi ; mov [esi],eax ; mov dword ptr [esi+4],0 ; call CEventPart::CEventPart ; mov ecx,[esp+20h] ; xor eax,eax ; xor edi,edi ; test ecx,ecx ; mov dword ptr [esp+14h],0 ; je a ; mov eax,[ecx] ; mov edi,[ecx+4] ; a: push 0 ; push 0 ; push esi ; push offset ThreadProc ; push eax ; push 0 ; call [__imp_CreateThread] ; test eax,eax ; mov [esi+4],eax ; jne b ; mov ecx,[g_pchNil] ; mov [esp+1Ch],ecx ; mov edx,offset ".\PKCThreadManager.cpp" ; lea ecx,[esp+1Ch] ; mov byte ptr [esp+14h],1 ; call Append ; ... mov edx,17h ; ... call AppendNumber ; ... call Append ("Problems starting thread") ; ... call Append ("\n") ; mov eax,[g_pfnAssertHook] ; test eax,eax ; je skip ; mov ecx,[esp+1Ch] ; call eax ; skip: lea ecx,[esp+1Ch] ; mov byte ptr [esp+14h],0 ; call ~CString ; lea ecx,[esp+1Ch] ; call CTrace::CTrace ; b: test edi,edi ; je done ; mov edx,[esi+4] ; push edi ; push edx ; call [__imp_SetThreadPriority] ; done: ... mov eax,esi ; ... ret 8
+ [c31a70]
+  // Leaf: ?ValidateWriter@PKSerialiseCParser@@QAEPAVPKSerialiseCWriter@@XZ
+ [c312c0]
+  // Leaf: ?CreateEntry@CAutoMapOwner_00c312c0@@QAEPAUCEntry_00c312c0@@PBQAX@Z
+  // Retail bytes: ... push 20h ; mov edi,ecx ; call operator new ; add esp,4 ; mov [esp+8],eax ; test eax,eax ; mov dword ptr [esp+14h],0 ; je null ; mov ecx,[esp+1Ch] ; mov edx,[ecx] ; push edx ; mov ecx,eax ; call CEntry::CEntry ; mov esi,eax ; jmp got ; null: xor esi,esi ; got: test esi,esi ; mov dword ptr [esp+14h],-1 ; jne reg ; mov edx,[g_pchNil] ; mov [esp+8],edx ; mov edx,offset "d:\dev\audio\ver_fable_1.5_b\libpk\PKCAutoMap.h" ; lea ecx,[esp+8] ; mov dword ptr [esp+14h],1 ; call Append ; ... mov edx,28h ; ... call AppendNumber ; ... call Append ("EMEM") ; ... call Append ("\n") ; mov eax,[g_pfnAssertHook] ; test eax,eax ; je skip ; mov ecx,[esp+8] ; call eax ; skip: lea ecx,[esp+8] ; mov dword ptr [esp+14h],-1 ; call ~CString ; lea ecx,[esp+1Ch] ; call CTrace::CTrace ; reg: mov eax,[edi] ; push esi ; mov ecx,edi ; call [eax+24h] ; ... mov eax,esi ; ... ret 4
+ [c31560]
+  // Leaf: ?CreateEntry@CAutoMapOwner_00c31560@@QAEPAUCEntry_00c31560@@PBQAX@Z
+  // Retail bytes: ... push 30h ; mov edi,ecx ; call operator new ; add esp,4 ; mov [esp+8],eax ; test eax,eax ; mov dword ptr [esp+14h],0 ; je null ; mov ecx,[esp+1Ch] ; mov edx,[ecx] ; push edx ; mov ecx,eax ; call CEntry::CEntry ; mov esi,eax ; jmp got ; null: xor esi,esi ; got: test esi,esi ; mov dword ptr [esp+14h],-1 ; jne reg ; mov edx,[g_pchNil] ; mov [esp+8],edx ; mov edx,offset "d:\dev\audio\ver_fable_1.5_b\libpk\PKCAutoMap.h" ; lea ecx,[esp+8] ; mov dword ptr [esp+14h],1 ; call Append ; ... mov edx,28h ; ... call AppendNumber ; ... call Append ("EMEM") ; ... call Append ("\n") ; mov eax,[g_pfnAssertHook] ; test eax,eax ; je skip ; mov ecx,[esp+8] ; call eax ; skip: lea ecx,[esp+8] ; mov dword ptr [esp+14h],-1 ; call ~CString ; lea ecx,[esp+1Ch] ; call CTrace::CTrace ; reg: mov eax,[edi] ; push esi ; mov ecx,edi ; call [eax+24h] ; ... mov eax,esi ; ... ret 4
+ [c31710]
+  // Leaf: ?CreateEntry@CAutoMapOwner_00c31710@@QAEPAUCEntry_00c31710@@PAX@Z
+  // Retail bytes: ... push 0Ch ; mov edi,ecx ; call operator new ; add esp,4 ; mov [esp+8],eax ; test eax,eax ; mov dword ptr [esp+14h],0 ; je null ; mov ecx,[esp+1Ch] ; push ecx ; mov ecx,eax ; call CEntry::CEntry ; mov esi,eax ; jmp got ; null: xor esi,esi ; got: test esi,esi ; mov dword ptr [esp+14h],-1 ; jne reg ; mov edx,[g_pchNil] ; mov [esp+8],edx ; mov edx,offset "d:\dev\audio\ver_fable_1.5_b\libpk\PKCAutoMap.h" ; lea ecx,[esp+8] ; mov dword ptr [esp+14h],1 ; call Append ; ... mov edx,28h ; ... call AppendNumber ; ... call Append ("EMEM") ; ... call Append ("\n") ; mov eax,[g_pfnAssertHook] ; test eax,eax ; je skip ; mov ecx,[esp+8] ; call eax ; skip: lea ecx,[esp+8] ; mov dword ptr [esp+14h],-1 ; call ~CString ; lea ecx,[esp+1Ch] ; call CTrace::CTrace ; reg: mov eax,[edi] ; push esi ; mov ecx,edi ; call [eax+24h] ; ... mov eax,esi ; ... ret 4
+ [c392f0 c394b0 c39670 c39830 c399f0]
+  // Retail bytes: push -1 ; push offset __ehhandler ; mov eax,fs:[0] ; push eax ; mov fs:[0],esp ; sub esp,10h ; push esi ; mov esi,ecx ; lea ecx,[esi+1Ch] ; call PKCSemaphore::Acquire ; push esi ; lea ecx,[esp+10h] ; call PKCProtectionInstance::PKCProtectionInstance ; mov ecx,[esi+18h] ; mov eax,[ecx] ; mov dword ptr [esp+1Ch],0 ; call [eax+8] ; test eax,eax ; ja D ; mov ecx,[_afxPchNil] ; mov [esp+8],ecx ; mov edx,offset lit ; lea ecx,[esp+8] ; mov byte ptr [esp+1Ch],1 ; call operator<< ; (mov edx,piece ; mov ecx,eax ; call operator<<) x5 ; mov eax,[g_pfnAssertHook] ; test eax,eax ; je S ; mov ecx,[esp+8] ; call eax ; S: lea ecx,[esp+8] ; mov byte ptr [esp+1Ch],0 ; call ~CString ; lea ecx,[esp+7] ; call CDebugBreak::CDebugBreak ; D: mov ecx,[esi+18h] ; mov esi,[message] ; mov edx,[ecx] ; push esi ; call [edx] ; lea ecx,[esp+0Ch] ; mov dword ptr [esp+1Ch],-1 ; call ~PKCProtectionInstance ; mov ecx,[esp+14h] ; mov eax,esi ; pop esi ; mov fs:[0],ecx ; add esp,1Ch ; ret 4
+ [c35510]
+  // Leaf: ?ProcessThreadManager@CThreadHost_00c35510@@QAEJPAUCThreadManager_00c35510@@@Z
+ [c4a1a0]
+  // Leaf: ?GetAvailableReadSize@PKCBufferedReader@@QAEJKJ@Z
+ [c4b890]
+  // "Error: Expecting to be processing SOME bytes!"); _afxPchNil / g_pfnAssertHook (held spellings, D4).
+ [c4ac70]
+  // Leaf: ?ReturnBuffer@PKCBufferedReader@@QAEXPA_N@Z
+ [c4aa40]
+  // Retail bytes: ... mov ebx,[esp+18h] ; push esi ; mov esi,ecx ; cmp ebx,[esi+20h] ; jbe ok ; ... xor al,al ; ... ret 4 ; ok: mov ecx,[esi+8] ; xor edx,edx ; mov eax,ebx ; div ecx ; push ebp ; push edi ; mov edi,ecx ; mov edx,ebx ; imul edi,eax ; sub edx,edi ; mov edi,[esi+24h] ; cmp eax,edi ; jb outside ; mov ebp,[esi+2Ch] ; add ebp,edi ; cmp eax,ebp ; jae outside ; imul edi,ecx ; cmp ebx,edi ; jae inside ; mov eax,[g_pchNil] ; mov [esp+10h],eax ; xor ebp,ebp ; mov edx,offset "PKCBufferedReader.cpp" ; lea ecx,[esp+10h] ; mov [esp+1Ch],ebp ; call Append ; ... mov edx,19Eh ; ... call AppendNumber ; ... call Append ("Error: Byte offset out of scope???|!!???") ; ... call Append ("\n") ; mov eax,[g_pfnAssertHook] ; cmp eax,ebp ; je skip ; mov ecx,[esp+10h] ; call eax ; skip: lea ecx,[esp+10h] ; mov dword ptr [esp+1Ch],-1 ; call ~CString ; lea ecx,[esp+24h] ; call CTrace::CTrace ; inside: mov ecx,[esi+24h] ; imul ecx,[esi+8] ; sub ebx,ecx ; mov [esi+30h],ebx ; jmp refill ; outside: mov edi,[esi+10h] ; xor ebp,ebp ; cmp edi,eax ; mov [esi+28h],ebp ; mov [esi+2Ch],ebp ; mov [esi+24h],eax ; mov [esi+30h],edx ; jbe a ; mov edi,eax ; a: cmp edi,ebp ; je refill ; imul ecx,edi ; sub eax,edi ; add ecx,edx ; mov [esi+24h],eax ; mov [esi+30h],ecx ; refill: mov ecx,esi ; call Refill ; ... mov al,1 ; ... ret 4
+ [c48640]
+  // Retail bytes: ... sub esp,14h ; push ebx ; push esi ; mov esi,ecx ; mov [esp+10h],esi ; call CDecoderBase::CDecoderBase ; xor ebx,ebx ; push 0Ch ; mov [esp+28h],ebx ; mov [esi+38h],ebx ; mov [esp+1Ch],ebx ; mov dword ptr [esp+18h],3000h ; call operator new ; add esp,4 ; mov [esp+0Ch],eax ; cmp eax,ebx ; mov byte ptr [esp+24h],1 ; je null ; lea ecx,[esp+14h] ; push ecx ; push esi ; mov ecx,eax ; call CWorkerThread::CWorkerThread ; jmp got ; null: xor eax,eax ; got: cmp eax,ebx ; mov byte ptr [esp+24h],bl ; mov [esi+38h],eax ; jne done ; mov edx,[g_pchNil] ; mov [esp+0Ch],edx ; mov edx,offset ".\CASyncDecoder.cpp" ; lea ecx,[esp+0Ch] ; mov byte ptr [esp+24h],2 ; call Append ; ... mov edx,0C1h ; ... call AppendNumber ; ... call Append ("EMEM") ; ... call Append ("\n") ; mov eax,[g_pfnAssertHook] ; cmp eax,ebx ; je skip ; mov ecx,[esp+0Ch] ; call eax ; skip: lea ecx,[esp+0Ch] ; mov byte ptr [esp+24h],bl ; call ~CString ; lea ecx,[esp+0Bh] ; call CTrace::CTrace ; done: ... mov eax,esi ; ... ret
+ [c4c1d0]
+  // Leaf: ?CheckAlignmentOffset@CBuffer_00c4c1d0@@QAEKK@Z
+  // Retail bytes: ... mov edi,[esp+20h] ; mov ebx,ecx ; mov esi,[ebx+0Ch] ; xor edx,edx ; mov eax,edi ; div esi ; test edx,edx ; je ok ; mov eax,[g_pchNil] ; mov [esp+0Ch],eax ; mov edx,offset ".\PKRACBuffer.cpp" ; lea ecx,[esp+0Ch] ; mov dword ptr [esp+18h],0 ; call Append ; mov edx,offset "(" ; ... call Append ; mov edx,51h ; ... call AppendNumber ; mov edx,offset ") : " ; ... call Append ; mov edx,offset "your byte request (" ; ... call Append ; mov edx,edi ; mov ecx,eax ; call AppendNumber(unsigned) ; mov edx,offset ") was not aligned to " ; ... call Append ; mov edx,esi ; mov ecx,eax ; call AppendNumber(unsigned) ; mov edx,offset "\n" ; ... call Append ; mov eax,[g_pfnAssertHook] ; test eax,eax ; je skip ; mov ecx,[esp+0Ch] ; call eax ; skip: lea ecx,[esp+0Ch] ; mov dword ptr [esp+18h],-1 ; call ~CString ; lea ecx,[esp+20h] ; call CTrace::CTrace ; ok: mov ecx,[esp+10h] ; mov eax,edi ; pop edi ; xor edx,edx ; div dword ptr [ebx+0Ch] ; ... ret 4
+ [c48860]
+  // Retail bytes: ... sub esp,14h ; push esi ; mov esi,ecx ; lea ecx,[esi+1Ch] ; mov dword ptr [esp+0Ch],0 ; call CSemaphore::Acquire ; push esi ; lea ecx,[esp+14h] ; call CProfileLock::CProfileLock ; mov ecx,[esi+18h] ; mov eax,[ecx] ; mov dword ptr [esp+20h],1 ; call [eax+8] ; test eax,eax ; ja pop ; mov ecx,[g_pchNil] ; mov [esp+8],ecx ; mov edx,offset "d:\dev\audio\ver_fable_1.5_b\libpk\PKCMailbox.h" ; lea ecx,[esp+8] ; mov byte ptr [esp+20h],2 ; call Append ; ... mov edx,3Fh ; ... call AppendNumber ; ... call Append (text) ; ... call Append ("\n") ; mov eax,[g_pfnAssertHook] ; test eax,eax ; je skip ; mov ecx,[esp+8] ; call eax ; skip: lea ecx,[esp+8] ; mov byte ptr [esp+20h],1 ; call ~CString ; lea ecx,[esp+7] ; call CTrace::CTrace ; pop: mov ecx,[esi+18h] ; mov esi,[esp+28h] ; mov edx,[ecx] ; push esi ; call [edx] ; lea ecx,[esp+10h] ; mov dword ptr [esp+0Ch],1 ; mov byte ptr [esp+20h],0 ; call ~CProfileLock ; ... mov eax,esi ; ... ret 4
+ [c62a50]
+  // and the report sink g_pfnAssertHook 0x0143BB2C.
+ [c62c70]
+  // Retail bytes: ... push ecx ; mov eax,[esp+14h] ; push ebx ; push esi ; push edi ; mov esi,ecx ; push eax ; mov [esp+10h],esi ; call CSlaveObject::CSlaveObject ; mov edi,[esp+24h] ; mov ecx,[esp+28h] ; mov edx,[esp+2Ch] ; mov eax,[esp+30h] ; xor ebx,ebx ; cmp edi,ebx ; mov [esp+18h],ebx ; mov dword ptr [esi],12B938Ch ; mov [esi+8],edi ; mov [esi+0Ch],ecx ; mov [esi+10h],edx ; mov [esi+14h],ebx ; mov [esi+18h],eax ; ja alloc ; mov ecx,[g_pchNil] ; mov [esp+20h],ecx ; mov edx,offset ".\PKRASlaveObject_Local.cpp" ; lea ecx,[esp+20h] ; mov byte ptr [esp+18h],1 ; call Append ; ... mov edx,0Fh ; ... call AppendNumber ; ... call Append ("Expecting to be reading some data!") ; ... call Append ("\n") ; mov eax,[g_pfnAssertHook] ; cmp eax,ebx ; je skip ; mov ecx,[esp+20h] ; call eax ; skip: lea ecx,[esp+20h] ; mov [esp+18h],bl ; call ~CString ; lea ecx,[esp+20h] ; call CTrace::CTrace ; alloc: push edi ; call operator new ; add esp,4 ; cmp eax,ebx ; mov [esi+14h],eax ; jne done ; (the same warning with 11h and "EMEM", state 2) ; done: ... mov eax,esi ; ... ret 14h
+ [c73d90]
+  // Leaf: ?DestroyDecompressor@@YIXPAVCDecompressor@@@Z
+ [122ade0]
+  // `dynamic atexit destructor for 'g_soundSystemLock'' -- destroys the static g_soundSystemLock at exit
+ [1224b20]
+  // dynamic initializer for PKCCriticalSection g_soundSystemLock @ 0x0143BB14 -- default-constructs it out of line, then registers its destructor with atexit
+  // Leaf: _$E1
+
+== 7. TESTS
+  !! NO LINK to the row found, only names, includes, comments changed: c0af90t c0b060t c11520t
+  DEFINES A COPY of CSoundSystem::CSoundSystem, only names, includes, comments changed: c094a0t
+  DEFINES A COPY of CSoundSystem::WaitForSprite, only names, includes, comments changed: c08ae0t
+  calls it by its C++ name (extern), only names, includes, comments changed: SET9 (12 rows)
+  INCLUDES A SOURCE, calls it by its C++ name (extern), only names, includes, comments changed: SET10 (37 rows)
+  DEFINES A COPY of CSoundEventManager::PlayEvent, only names, includes, comments changed: c12e50t
+  !! NO LINK to the row found, code changed: c1de50t c49010t
+  calls it by its C++ name (extern), code changed: c29fc0t c2a150t c2a090t c325f0t c326d0t c4ab90t c4b060t
+  DEFINES A COPY of PKCTimerManager::InitiateShutdown, only names, includes, comments changed: c25a50t
+  DEFINES A COPY of PKSerialiseCParser::ValidateWriter, only names, includes, comments changed: c31a70t
+  DEFINES A COPY of DestroyDecompressor, code changed: c73d90t
+  INCLUDES A SOURCE, only names, includes, comments changed: 12115bat
+  source changed, test not in the stage: SET11 (134 rows)
+  lines with a check (old->new; gone and new ones are in full in 1 or 3): c0af90t 15->15 (gone 2, new 2); c094a0t 13->13 (gone 1, new 1); c0b060t 15->15 (gone 2, new 2); c08c50t 9->9 (gone 1, new 1); c08b80t 10->10 (gone 1, new 1); c09110t 11->11 (gone 1, new 1); c09270t 9->9 (gone 1, new 1); c12e50t 45->45 (gone 2, new 2); c11520t 13->13 (gone 2, new 2); c12d50t 17->17 (gone 3, new 3); c48860t 6->6 (gone 1, new 1)
+
+== SETS
+SET1: c10e50 c10f40 c12270 c14dd0 c15aa0 c15b00 c169d0 c16b10 c312c0 c31560 c31710 c35510 c355e0 c392f0 c394b0 c39670 c39830 c399f0 c4c1d0
+SET2: 1224b20 c08a80 c08ae0 c094a0 c0af90 c10e50 c10f40 c11520 c12270 c12300 c12720 c127c0 c12e50 c14dd0 c15aa0 c15b00 c15d50 c15f10 c15f30 c15f60 c15f90 c15fc0 c15ff0 c16020 c169d0 c16b10 c17740 c18870 c191b0 c19340 c1a370 c1a510 c1a9c0 c1de50 c25a50 c267e0 c29fc0 c2a090 c2a150 c312c0 c31560 c31710 c31a70 c31b90 c324f0 c325f0 c326d0 c327b0 c328b0 c32950 c35510 c355e0 c388a0 c392f0 c394b0 c39670 c39830 c399f0 c48640 c48860 c48e00 c49010 c4a1a0 c4aa40 c4ab90 c4ac70 c4b060 c4b300 c4b890 c4c1d0 c62a50 c62c70 c73d90
+SET3: 12115bat 1224b20 c088d0 c088d0t c08940 c08a00 c08a80 c08ae0 c08ae0t c08b80 c08b80t c08c50 c08c50t c08d40 c09110 c09110t c091f0 c09270 c09270t c092d0 c094a0 c094a0t c0aa10 c0aa40 c0aad0 c0ab60 c0ac00 c0ac30 c0b380 c0e600 c0e980 c0eb70 c10b00 c10b30 c10ba0 c10c10 c10dd0 c10e50 c10f40 c10fe0 c110a0 c11120 c11180 c111c0 c11200 c11330 c113b0 c11430 c114b0 c11520 c11520t c115d0 c11650 c11710 c11710t c11780 c11780t c117f0 c117f0t c11860 c11860t c118e0 c11950 c119d0 c11ac0 c11c00 c11f50 c120a0 c12140 c12270 c123b0 c12460 c12520 c125e0 c12680 c12720 c127c0 c12880 c12880t c12940 c12cd0 c12d50 c12d50t c13140 c131c0 c131c0t c13310 c133d0 c13470 c14820 c14820t c14860 c14860t c14890 c14890t c148c0 c148c0t c14930 c14930t c14970 c14970t c149e0 c149e0t c14b20 c14b20t c14b50 c14b50t c14bc0 c14bc0t c14ca0 c14ca0t c14d00 c14d00t c14dd0 c15aa0 c15b00 c15b90 c15c00 c15c70 c15cd0 c15d50 c15e30 c15ea0 c15f30 c15f60 c15f90 c15fc0 c15ff0 c16020 c161a0 c16310 c16310t c164b0 c164b0t c19760 c19850 c198c0 c199a0 c19ad0 c19b70 c19c10 c19cb0 c19d20 c19d90 c1c110 c1e280 c1e280t c1e300 c1e300t c1e4d0 c1e4d0t c1e500 c1e500t c1e570 c1e570t c267e0 c26de0 c29ec0 c29f70 c2c590 c2c590t c2c600 c2c600t c2c750 c2c750t c2c7e0 c2c7e0t c2c8f0 c2c8f0t c2c970 c2c970t c2c9d0 c2c9d0t c2ca40 c2ca40t c2cad0 c2cad0t c38410 c38410t c38600 c38600t
+SET4: c17740 c17740t c17e60 c17f30 c18000 c180d0 c18270 c18340 c18410 c187a0 c18870 c18870t c19340 c1a370 c1a510 c1a510t c1a9c0 c1de50 c1de50t c29fc0 c29fc0t c2a090 c2a090t c2a150 c2a150t c325f0 c325f0t c326d0 c326d0t c392f0 c394b0 c39670 c39830 c399f0 c48e00 c49010 c49010t c4ab90 c4ab90t c4b060 c4b060t c62a50 c62a50t c73d90 c73d90t
+SET5: c169d0 c16b10 c191b0 c312c0 c31560 c31710 c324f0 c327b0 c328b0 c32950 c35510 c355e0 c388a0 c48640 c48860 c48860t c491e0 c4a1a0 c4aa40 c4ac70 c4b300 c4b890 c4c1d0 c62c70
+SET6: c0af90 c0af90t c0b060 c0b060t c10a90 c10a90t c10d40 c10d40t c12e50 c12e50t
+SET7: c094a0 c0af90 c11520 c12270 c12720 c127c0 c15d50 c15f10 c15f30 c15f60 c15f90 c15fc0 c15ff0 c16020 c191b0 c19340 c1a9c0 c1de50 c267e0 c31b90 c324f0 c325f0 c326d0 c327b0 c328b0 c48e00 c49010 c4ab90 c4b060 c4b300
+SET8: c08ae0 c12e50 c17740 c18870 c1a370 c1a510 c25a50 c29fc0 c2a090 c2a150 c31a70 c32950 c355e0 c388a0 c392f0 c394b0 c39670 c39830 c399f0 c48640 c48860 c4a1a0 c4aa40 c4ac70 c4b890 c62a50 c62c70 c73d90
+SET9: c08b80t c08c50t c09110t c09270t c10a90t c10d40t c12d50t c131c0t c17740t c18870t c1a510t c62a50t
+SET10: c088d0t c11710t c11780t c117f0t c11860t c12880t c14820t c14860t c14890t c148c0t c14930t c14970t c149e0t c14b20t c14b50t c14bc0t c14ca0t c14d00t c16310t c164b0t c1e280t c1e300t c1e4d0t c1e500t c1e570t c2c590t c2c600t c2c750t c2c7e0t c2c8f0t c2c970t c2c9d0t c2ca40t c2cad0t c38410t c38600t c48860t
+SET11: 1224b20 122ade0 c08940 c08a00 c08a80 c08d40 c091f0 c092d0 c0aa10 c0aa40 c0aad0 c0ab60 c0ac00 c0ac30 c0b380 c0e600 c0e980 c0eb70 c10b00 c10b30 c10ba0 c10c10 c10dd0 c10e50 c10f40 c10fe0 c110a0 c11120 c11150 c11180 c111c0 c11200 c11330 c113b0 c11430 c114b0 c115d0 c11650 c118e0 c11950 c119d0 c11ac0 c11c00 c11f50 c120a0 c12140 c12270 c12300 c123b0 c12460 c12520 c125e0 c12680 c12720 c127c0 c12940 c12cd0 c13140 c13310 c133d0 c13470 c14dd0 c15aa0 c15b00 c15b90 c15c00 c15c70 c15cd0 c15d50 c15e30 c15ea0 c15f10 c15f30 c15f60 c15f90 c15fc0 c15ff0 c16020 c161a0 c169d0 c16b10 c17e60 c17f30 c18000 c180d0 c18270 c18340 c18410 c187a0 c191b0 c19340 c19760 c19850 c198c0 c199a0 c19ad0 c19b70 c19c10 c19cb0 c19d20 c19d90 c1a370 c1a9c0 c1c110 c267e0 c26de0 c29ec0 c29f70 c312c0 c31560 c31710 c31b90 c324f0 c327b0 c328b0 c32950 c35510 c355e0 c388a0 c392f0 c394b0 c39670 c39830 c399f0 c48640 c48e00 c491e0 c4a1a0 c4aa40 c4ac70 c4b300 c4b890 c4c1d0 c62c70
+ACCOUNT removed 776 = 776 (part 1: 43 + part 2: 621 + part 4: 1 + part 6: 111), added 809 = 809 (part 1: 62 + part 2: 621 + part 3: 1 + part 6: 125)
+END
