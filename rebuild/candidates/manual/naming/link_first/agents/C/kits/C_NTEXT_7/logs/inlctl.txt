@@ -1,0 +1,3 @@
+named     0041e6d3 forceinline 0 -> 1
+named     0041e6d3 optimize 8 -> 13
+INLCTL C_NTEXT_7: 2 new inline controls, 0 not named on top
