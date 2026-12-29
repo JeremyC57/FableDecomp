@@ -4,3 +4,4 @@
 - 09:00: cure/ holds the rows up to 00691130, all EQUAL (q.sh ROW); header switches in hdrs.txt (hdr.py). Next: 0069c380 and up
 - 09:35: cure/ done up to 0073d250, all EQUAL
 - 10:15: all 94 rows EQUAL as single compiles (cure/); next: hobj.sh, copiesonly, chkall, tests, tables
+- 11:00: copiesonly co0.tsv: 21 NAME_ONLY, 73 need own-object tests; tests written by gent.py + gent1..4.py (stubs gens.py), run with trun.sh LOG ROW..

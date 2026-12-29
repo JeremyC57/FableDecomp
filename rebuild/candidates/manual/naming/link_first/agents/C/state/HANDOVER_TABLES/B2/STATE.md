@@ -418,3 +418,4 @@ Task and rules: `../README.md`. Brief of the two builders: `BRIEF_B2.md`. Sessio
 - 29 Dec 08:22: C_NHEAD_3 FINISHED (86 rows, accepted). MAY list has 0065fbe1 now. Order: C_NHEAD_3, C_NTEXT_10 (other machine), C_NSOUND_2, C_NSOUND_3. Finished: C_NMIX_11 C_NTEXT_7 C_NHEAD_3.
 - 29 Dec 08:24: C_NMIX_17 FINISHED (accepted). Finished: C_NMIX_11 C_NTEXT_7 C_NHEAD_3 C_NMIX_17. Build order: C_NMIX_11, C_NMIX_17, then C_WCURE_16 (exekit, gate); C_NTEXT_7 and C_NHEAD_3 in between.
 - 29 Dec 08:30: C_NCURE_17 (26 rows) prepared: used differing copies 133 to 1 (as at HEAD); four NEW unused differing copies in 00846100 00846410 008da0f0 must go (order in yes/C_NCURE_17.txt); its check runs next. The later kits answer LATER as planned.
+- 29 Dec 08:42: C_NSOUND_3 prepared (64 changed + 222 joined rows, 286 EQUAL), its check runs next. It lands after C_NHEAD_3, C_NTEXT_10, C_NSOUND_2; it does not wait for C_NMIX_21 (later kit).
