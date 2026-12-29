@@ -6,6 +6,7 @@ C_NCURE_8	1	build	C_NR407_1	91 rows, texts accepted; must stand on the landed C_
 C_NR402_3	1	build	-	55 rows, texts accepted at 08:20; README sentence list there. ehconf.py ends with a traceback on 0122ad60: use the copy in the kit folder that skips this row.; ehconf: use lanes/CB1/v12/nr3/k0/ehconf_x.py; CEngineLandscapeMap.h: if C_NTEXT_10 has landed take v12/nr3/k0/lp/CEngineLandscapeMap.h.after_C_NTEXT_10.diff (OVERLAP.tsv)
 C_NHEAD_5	1	build	-	73 rows, answers in swarm/yes/C_NHEAD_5.txt.
 C_NR407_5	1	build	-	37 rows and two new rows 0075f6a0 and 00b15bb0; the bytes column of the two new rows is filled from OUR compiled object once it equals Fable.exe (owner 06:46), for these two only.
+C_NCURE_14	1	build	-	130 rows, all texts and the README read and accepted (11:2x). Compile everything fresh. kitfiles/VT_GONE.tsv must keep both lines after mkkit.sh. fable_containers.h and CPersistContext.h have many readers: the reader comparison under swarm/equiv.lock; its full gate runs ALONE (no other gate beside it). 94 step 6b clashes stand at HEAD (table in the README); a new one is a fault. CEngineScene.h also in C_NR402_3 (OVERLAP.tsv).
 C_NR3P3_2	2	gate	-	Built and accepted, sha 6d4d59b13004c556975f011ff0235d755342cab7 (built on 5439169436). Its lanes/CB2/run_C_NR3P3_2/lv is EMPTY: fill it by the lane's own step (HOWTO) before headcmp and the gate, then exekit again. If the head comparison shows a changed file, build again.
 C_NR408_1	2	gate	-	Built and accepted, sha 454baf3cc70ec09ce6956ebd0f1fdf651f54f036, exekit 26 of 26. Step 6b names two outside copies (007f2dc0 007f3e90), accepted by main for exactly these two.
 C_NTEXT_10	2	build	-	118 rows; prekit.ok (15 lines) and selfdef.ok (16 lines) approved. Texts changed by the shared-header try: research/hdrtry. The C_NSOUND_2 of machine 2 waits for this kit (PKCStaticQueue.h).; CEngineLandscapeMap.h: if C_NR402_3 has landed drop this kit's change to it (OVERLAP.tsv)
@@ -14,6 +15,7 @@ C_COMPDELETE_1	2	build	-	18 rows. Chain again on the head first; pairhome, pairb
 C_NCURE_18	2	build	C_COMPDELETE_1	69 rows after the cure; texts read and accepted
 C_MESHCHUNK_1	2	build	-	17 rows, texts accepted. C_WCURE_13 waits for it.
 C_NR402_1	2	build	-	53 rows, texts accepted at 08:20 and 10:3x (NullChar); OPTION_S needs "0122a550 0099aed0", step 4w with DATUM_WITNESSES.tsv; 004615fb is on the MAY list since 08:19.
+C_NHARD_4	2	build	C_NTEXT_10	74 rows, texts and README read and accepted. After C_NTEXT_10: SetUpdateStarted in CPSCBase.h once under both switches (OVERLAP.tsv). prekit.ok nine NO PAIR lines. HOME_CHANGE.tsv four lines, all in A's MAY list.
 C_CPPFORM_1	2	build	-	24 rows, texts accepted.
 C_NIPT2_1	2	build	-	63 rows, texts accepted 07:42. C_NIPT2_2 waits for it.
 C_NGDEL_1	2	build	-	69 rows; MAY lines are there; 0072c6e0 may have changed by the shared-header try (research/hdrtry).

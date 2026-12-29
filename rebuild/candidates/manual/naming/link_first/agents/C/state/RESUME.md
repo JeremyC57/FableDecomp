@@ -1088,3 +1088,25 @@ Owner's words: "stop kit work until all preparation is done, then do kit work so
 - 10:22 C_NR407_5 finished (37 + 2 new rows), read, READY for build (one lane 1 build).
 - 10:22 header diffs C_NCURE_14 (4), C_WCURE_13 (1) accepted.
 - 10:33 C_NR402_1 (53) finished; C_NHEAD_5 READY; C_NCURE_18 texts read, one helper to change (agent aa803f...); C_NHARD_4 agent a9a171... resumed with 4 joining rows. Preparation still: C_NHARD_2 C_NIPT2_2 C_NCURE_2 C_WCURE_13, cure C_NCURE_14.
+- 10:35 B2 C_NENGINE_1 (106, joined _2 _3) prepared, 6 header diffs accepted; 0070b1c0 stays in C_NCURE_8; order C_NCURE_8, C_NCURE_6, C_NENGINE_1. A asked for nine MAY lines (C_NIPT2_2 8, C_NHARD_2 1). Census refill A_SIZE_1 task b4lau9n06.
+- 10:36 real: A_SIZE_1 LANDED 557f7a2632, compared, claims done, census filled (refill.sh)
+- 10:36 MAY lines of C_NIPT2_2/C_NHARD_2 in. Watcher 816 bi62zhk46.
+- 10:43 B2 C_NSOUND_3 (66+223): texts, README, 8 header diffs read and accepted; one last pass after C_NSOUND_2 (libpk headers for PKCBufferedReader, PKCDefaultFileManager, PKCTRRedblackMap).
+- 10:50 C_NHARD_4: 00415d70 00415dd0 join (claimed), 2 new header switches accepted.
+- 10:57 Disk: identical snapshot files of finished kits share one copy (research/linksame.py KEEP TREE..: nk1 n75 nfa against nr3/kt/head_1017891cdf; files there must not be edited in place). 4.0 GB free. C_NCURE_2 answers in swarm/yes (00ab3b10 00ab4690 -> C_NIPT2_4; 0049c9b0 stays HEAD unless cured; helpers without strong function).
+- 10:57 B2 C_NCURE_6 (77) prepared, 13 header diffs + flags accepted, two unused copies old debt, 005c9a95 -> later kit after C_WSCRIPT_1; its check runs.
+- 11:02 B2 C_WSCRIPT_1 (93) FINISHED, ready to build: six last texts + 5 header diffs accepted (texts in swarm/from_b2/ws1b).
+- 11:04 C_NHARD_4: 006614f0 006dfda0 006e1b10 join (thin rows of 00aee9f0). Asked A for 4 MAY lines: those + 008bd610 (C_NIPT2_2). claimchk.py reads '0x' and blanks now; claims refreshed (cc2168bde8). C_NCURE_2 cure running.
+- 11:04 C_NCURE_18 (69) FINISHED, all texts read; ready after C_COMPDELETE_1. 004ae360 has no row (LATER_ROWS).
+- 11:07 tooldiff.py: lane 1 script copies = lane's own (only paths/temp files). B2 C_NCURE_6: 6b not proven until its cure runs the unchanged script.
+- 11:08 C_NCURE_14 (130) FINISHED: texts and README read, ready for the build (gate alone; VT_GONE.tsv two lines; fresh compile).
+- 11:08 B2 compared all its check scripts: only C_NCURE_6's sd6b_own.py judges differently (unchanged one ordered); gate tools unchanged.
+- 11:10 A: 4 MAY lines in; A_SIZE_2 landed 543ebdab8f (refill running); A_SIZE_3/4 follow. Watcher 817 bho38dvze.
+- 11:11 real: A_SIZE_2 LANDED 543ebdab8f, compared, claims done, census filled (refill.sh)
+- 11:16 C_NHARD_4: 73 texts + README accepted; 00aed2f0 joins (74), agent finishes; in KITS.tsv lane 2 after C_NTEXT_10.
+- 11:17 B2 C_NCURE_17 (26) accepted: texts, README, 5 header diffs (draftread/C_NCURE_17). README must name 125 untested arms as open.
+- 11:17 CORRECTION C_NCURE_17: NOT finished. 00549b20 0054b4b0 006096e0 00868e50 00869020 must take the template members from a shared header (rule 'once'); yes withdrawn for these five, 21 texts + 5 diffs stay accepted.
+- 11:17 searched all kits held here for the same specialization in 2+ rows: only C_NCURE_17 brings new ones; 3 old groups in LATER_ROWS.tsv.
+- 11:18 B2 searched its kits: twice-written template bodies new only in C_NTEXT_8 (5 rows), C_NSOUND_2 (4 rows, PKCStaticQueue.h switch on top of C_NTEXT_10: agreed), C_NCURE_17; 3 more as at HEAD in C_NCURE_6. Being cured there.
+- 11:23 B2 C_NENGINE_1 (105) accepted: texts, README, 6 diffs; builds after C_NCURE_6 and C_NCURE_8 landed (6b must be 0 then). Our 0070b1c0 (C_NCURE_8) writes only _M_clear, no _M_insert_overflow copy.
+- 11:24 C_NIPT2_2 (84): texts+README read, five points in swarm/yes; check running.

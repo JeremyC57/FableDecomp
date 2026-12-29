@@ -6485,3 +6485,4 @@ date	account	item	kind	status	note
 2026-12-29	C	0x005b3d7a 0x005b43a2	naming	claimed	C_NR402_1, once again
 2026-12-29	C	0x00aa7590 0x00aa76d0 0x00aa7710 0x00aa7850 0x00aa84f0 0x00aa8d50 0x00aa8d80	naming	claimed	C_CPPFORM_1, once again
 2026-12-29	C	0x00566330 0x006614f0 0x006dfda0 0x006e1b10	naming	claimed	C_NHARD_4: the last three are inline functions of headers that 0x00AEE9F0 expands
+2026-12-29	C	006e8bd0,00961ab0,00961b90,00961c50	naming	claimed	callers of renamed rows of C_NIPT2_2

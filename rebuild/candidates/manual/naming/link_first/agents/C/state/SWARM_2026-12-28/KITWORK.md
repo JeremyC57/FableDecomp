@@ -17,3 +17,4 @@ Owner's order of 08:15: the prepared kits are built now. You hold your lane alon
 8. exekit.sh once more if any file changed since step 4. Append to $S/swarm/READY.tsv: kit, lane, sha, rows, time, end line of the gate log, path of the log. You do not store, commit, push or write to the coordination log; main does.
 9. Never change a gate tool, a check or a list so that a stop goes away.
 10. BUILD step, before the build: `bash $S/swarm/tool/pairs.sh` (lane 1) or calltgt (lane 2) must show no pair that fitted at HEAD and does not fit now, but those that main has accepted (RULES.md, last point).
+- 11:07 (main): a check that prints too much is never answered with an own, changed copy of the check script. Run the lane's script as it is and settle each line by name, or ask main. (On the second machine a kit's "0 clashes" came from such a copy; found by its checker.) `python3 -I $S/research/tooldiff.py` compares all copies in lanes/CB1/v12/*/t.
