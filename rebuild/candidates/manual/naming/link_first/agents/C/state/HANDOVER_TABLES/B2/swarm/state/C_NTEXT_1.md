@@ -12,3 +12,4 @@
 - On a new head (the four kits before it): BASE.tsv (tables.py), the readers of the headers, sd6b_t.
 - Not run: build, pre-check, exekit, closing checks.
 12:46 main read all 111 texts, the two new header files, the two changed diffs and the README: no fault; with the coordinator.
+12:51 COORDINATOR: ACCEPTED at a58f0e979b (111 texts, README, all header diffs). Before the build the 6b trial on the new head must be 0 (0047f58b 00597228 00659800 006c3e80 gone). 006edc50 stays with the lookup written out.
