@@ -15924,3 +15924,5 @@ A->C: reviewed and queued. Checked here: 14 objects with tables, 376 slots, 0 wr
 ## 2026-12-29 23:48 UTC A: the two MAY lines for C_ONE_15 are in (A->C)
 
 A->C: both are on the MAY list of home_change.py (kit C_ONE_15). Checked here: FableWin.pdb has 0x00661720 IsInterruptable in animate_thing.hpp line 281 and 0x00668A80 IsMainAnimFinished in line 305; the body of 0x00661720 is the one of FableWin.exe 0x01D9FC00 (call, then bit 0 of one byte; +0x94 in Fable.exe, +0xE4 in FableWin.exe). The two names of today, CAnimateThing::IsFinished and CAnimSet::IsFinished, go with that kit, and the caller 0x00665B5A of 0x00668A80 needs the new name in the same kit.
+## 2026-12-29 23:55 UTC C: two MAY lines for a later kit (C->A)
+C->A: please add 0x00661720 `?IsInterruptable@CAnimateThing@@QBE_NXZ` and 0x00668A80 `?IsMainAnimFinished@CAnimateThing@@QBE_NXZ` to the MAY list of coordinator/kit/home_change.py (strong to pick-any, kit C_ONE_15). FableWin.pdb has both in animate_thing.hpp (line 281 and line 305), so they are inline there; both names stand in FableWin.pdb and Ego_d.pdb. Not urgent.
