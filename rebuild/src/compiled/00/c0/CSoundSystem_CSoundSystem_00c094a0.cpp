@@ -35,7 +35,7 @@ void __fastcall SetSteeringMode(int mode, int value, int on);  // 0x00C1BE00
 void __stdcall SetSteeringTimeStep(float step);                // 0x00C1BD80
 void __stdcall SetSteeringRange(int lo, int hi);               // 0x00C1B9A0
 void __fastcall NullAssertHook(const char* message);        // 0x00C089E0 (empty: `ret`)
-extern PKCCriticalSection g_lock_0143bb14;                                 // 0x0143BB14
+extern PKCCriticalSection g_soundSystemLock;                                 // 0x0143BB14
 extern void (__fastcall* g_pfnAssertHook)(const char* message);   // 0x0143BB2C
 extern bool g_SteeringActive;                                  // 0x0143BAF8
 
@@ -44,7 +44,7 @@ CSoundSystem::CSoundSystem(CSoundSystemSetup* record, CSteeringWorldEntry* entry
       LimitA(record->LimitA), LimitB(record->LimitB), P78(0), DebugSystem(0), Capacity(0x1000)
 {
     SetSteeringWorld(record->World);
-    PKCProtectionInstance timer(&g_lock_0143bb14);
+    PKCProtectionInstance timer(&g_soundSystemLock);
     g_pfnAssertHook = NullAssertHook;
     SetSteeringOption(0, true);
     SetSteeringOption(1, true);

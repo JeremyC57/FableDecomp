@@ -1,6 +1,6 @@
 // PKCTimerManager::InitiateShutdown() -- warn "Shutdown already initiated..." (PKCTimerManager.cpp line 33) when the shutdown flag is already set, then set it
 // Flags: /EHsc
-// Leaf: InitiateShutdown
+// Leaf: ?InitiateShutdown@PKCTimerManager@@QAEXXZ
 // Retail: Fable.exe (TLC, VC7.1) @ 0x00C25A50, 190 bytes (`ret`), built under /EHsc. Descriptive member names (no PDB
 //   covers the libpk audio library; the warning names the source file ".\PKCTimerManager.cpp"): the manifest's
 //   "PKCTimerManager_Close" is close; the body only raises the shutdown flag at +4. Its only caller 0x00C25C20 calls
@@ -14,7 +14,7 @@
 //   after the EH-frame restore load.
 
 typedef void (__fastcall* PFNLOGSINK)(const char* text);
-extern PFNLOGSINK g_pfnLogSink;                 // 0x0143BB2C
+extern PFNLOGSINK g_pfnAssertHook;                 // 0x0143BB2C
 extern char* _afxPchNil;                  // 0x0139C900 (the shared empty string buffer)
 
 class CString {                                 // the library's MFC-style string (one word)
@@ -46,8 +46,8 @@ void PKCTimerManager::InitiateShutdown()
         {
             CString line;
             line << ".\\PKCTimerManager.cpp" << "(" << 33L << ") : " << "Shutdown already initiated..." << "\n";
-            if (g_pfnLogSink)
-                g_pfnLogSink(line.m_pchData);
+            if (g_pfnAssertHook)
+                g_pfnAssertHook(line.m_pchData);
         }
         CDebugBreak();
     }

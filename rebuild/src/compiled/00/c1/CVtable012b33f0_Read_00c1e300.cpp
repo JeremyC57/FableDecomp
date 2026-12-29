@@ -16,14 +16,14 @@
 void* __cdecl operator new[](unsigned int size);         // 0x00BFEB22
 #include "libpk/PKCProtectionInstance.h"
 #include "libpk/CCustomDriver.h"
-extern PKCCriticalSection g_lock_0143bb14;        // 0x0143BB14
+extern PKCCriticalSection g_soundSystemLock;        // 0x0143BB14
 
 long __fastcall ReadChunkExtent_00c347b0(void* first, void* second, long* outStart, long* outEnd);   // 0x00C347B0
 long __fastcall DecodeAdpcmToPcm(CAudioFormat* format, const void* source, void* destination, unsigned long destinationSize);   // 0x00C34630
 
 int CDriver::SyncLoad16BitData(void* buffer, unsigned int& offset, unsigned int& size)
 {
-    PKCProtectionInstance lock(&g_lock_0143bb14);
+    PKCProtectionInstance lock(&g_soundSystemLock);
     if (m_pSample->CopyData(buffer) < 0)
         return -1;
     CAudioFormat format = m_pSample->m_format;

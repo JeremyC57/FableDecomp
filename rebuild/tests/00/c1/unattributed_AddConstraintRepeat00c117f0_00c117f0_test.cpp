@@ -5,9 +5,9 @@
 #define CHECK(x) if (!(x)) { std::printf("00c117f0_TEST FAIL: %s\n", #x); return 1; }
 PKCCriticalSection::PKCCriticalSection() { }
 PKCCriticalSection::~PKCCriticalSection() { }
-PKCCriticalSection g_lock_0143bb14;
+PKCCriticalSection g_soundSystemLock;
 static int held, calls, wrong; static float time; static CFader* fader;
-PKCProtectionInstance::PKCProtectionInstance(PKCCriticalSection* s) { ++held; if (s != &g_lock_0143bb14) ++wrong; }
+PKCProtectionInstance::PKCProtectionInstance(PKCCriticalSection* s) { ++held; if (s != &g_soundSystemLock) ++wrong; }
 PKCProtectionInstance::~PKCProtectionInstance() { --held; }
 void CFader::SetFadeOutTime(float t) { ++calls; time = t; fader = this; if (held != 1) ++wrong; }
 int main()

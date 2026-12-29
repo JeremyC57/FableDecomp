@@ -1,0 +1,58 @@
+action	symbol	target	witness	note
+delete	??1CValue_004ae0e0@@QAE@XZ	004ae0e0	006e6e50	respell_batch C_NR407_3: every binder of this spelling is respelt (006e6e50)
+delete	??1CValue_00a01c10@@QAE@XZ	00a01c10	00782f60	respell_batch C_NR407_3: every binder of this spelling is respelt (00782f60,008131b0,00883230)
+delete	?Copy@@YIPAUCActionEventPointer@@PAU1@00ABUSRandomTag@@PAJ@Z	006962c0	00694020	respell_batch C_NR407_3: every binder of this spelling is respelt (00694020)
+delete	?Destroy_range@@YIXPAUCActionEventPointer@@0ABUSRandomTag@@@Z	00696790	00694020	respell_batch C_NR407_3: every binder of this spelling is respelt (00694020)
+delete	?Erase@CCombatantMap@@QAEXPAUSNode@@@Z	006f4c20	006f4e40	respell_batch C_NR407_3: every binder of this spelling is respelt (006f4e40)
+delete	?Find_if@@YIPAUCActionEventPointer@@PAU1@0UCIsActionEventDone@@ABUSRandomTag@@@Z	00695e30	00694020	respell_batch C_NR407_3: every binder of this spelling is respelt (00694020)
+delete	?For_each@@YI?AUCDispatchActionEventIfActivationFrame@@PAUCActionEventPointer@@0U1@@Z	00695b20	00694020	respell_batch C_NR407_3: every binder of this spelling is respelt (00694020)
+delete	?Helper_0042a34e@@YAPAXPAXPAPAX11@Z	0042a34e	004c36c0	respell_batch C_NR407_3: every binder of this spelling is respelt (004c36c0,004c66a0,00528300,005285d0,00528b00,0052de10,0052df90,00535160,00535580,005e8dd0,00623a00,00624080,006c7530,006c7ca0,006d3ca0,006d4110,006f0930,006f0c30,006f1890,00776f60,0079f030,0079f260,007e9160,0082efe0,0082f020,0082f2d0,0082f350,008351b0,00883450,00990070,00990190,009d7630,009d7a50,00a21520,00a21a50)
+delete	?Rebalance_for_erase@@YAPAUSCutSceneNode@@PAU1@AAPAU1@11@Z	0042a34e	00694020	respell_batch C_NR407_3: every binder of this spelling is respelt (00694020)
+delete	?Remove_copy_if@@YIPAUCActionEventPointer@@PAU1@00UCIsActionEventDone@@@Z	00696240	00694020	respell_batch C_NR407_3: every binder of this spelling is respelt (00694020)
+delete	?erase@?$_Rb_tree@_KU?$pair@$$CB_KV?$CIntelligentPointer@VCThing@@@@@std@@U?$_Select1st@U?$pair@$$CB_KV?$CIntelligentPointer@VCThing@@@@@std@@@2@U?$less@_K@2@V?$allocator@U?$pair@$$CB_KV?$CIntelligentPointer@VCThing@@@@@std@@@2@@std@@QAEXU?$_Rb_tree_iterator@U?$pair@$$CB_KV?$CIntelligentPointer@VCThing@@@@@std@@U?$_Nonconst_traits@U?$pair@$$CB_KV?$CIntelligentPointer@VCThing@@@@@std@@@2@@2@@Z	00783cc0	00783a30	respell_batch C_NR407_3: every binder of this spelling is respelt (00783a30,00783cc0)
+rewitness	_EraseTreeNode	0042a34e	0045deba	respell_batch C_NR407_3: the witness is respelt; 7 binders remain
+rewitness	_Unlink_0042a34e	0042a34e	009f0e30	respell_batch C_NR407_3: the witness is respelt; 1 binders remain
+add	?Remove_004c36c0@CRemovalTable_004c36c0@@QAEXPAX@Z	004c36c0	004c36c0	respell_batch C_NR407_3: the PDB spelling, bound by 004c36c0
+add	?Remove_004c66a0@CRemovalTable_004c66a0@@QAEXPAX@Z	004c66a0	004c66a0	respell_batch C_NR407_3: the PDB spelling, bound by 004c66a0
+add	?Remove_00528300@CRemovalTable_00528300@@QAEXPAX@Z	00528300	00528300	respell_batch C_NR407_3: the PDB spelling, bound by 00528300
+add	?Remove_005285d0@CRemovalTable_005285d0@@QAEXPAX@Z	005285d0	005285d0	respell_batch C_NR407_3: the PDB spelling, bound by 005285d0
+add	?Remove_00528b00@CRemovalTable_00528b00@@QAEXPAX@Z	00528b00	00528b00	respell_batch C_NR407_3: the PDB spelling, bound by 00528b00
+add	?Remove_0052de10@CRemovalTable_0052de10@@QAEXPAX@Z	0052de10	0052de10	respell_batch C_NR407_3: the PDB spelling, bound by 0052de10
+add	?Remove_0052df90@CRemovalTable_0052df90@@QAEXPAX@Z	0052df90	0052df90	respell_batch C_NR407_3: the PDB spelling, bound by 0052df90
+add	?Remove_00535160@CRemovalTable_00535160@@QAEXPAX@Z	00535160	00535160	respell_batch C_NR407_3: the PDB spelling, bound by 00535160
+add	?Remove_00535580@CRemovalTable_00535580@@QAEXPAX@Z	00535580	00535580	respell_batch C_NR407_3: the PDB spelling, bound by 00535580
+add	?Remove_005e8dd0@CRemovalTable_005e8dd0@@QAEXPAX@Z	005e8dd0	005e8dd0	respell_batch C_NR407_3: the PDB spelling, bound by 005e8dd0
+add	?Remove_00623a00@CRemovalTable_00623a00@@QAEXPAX@Z	00623a00	00623a00	respell_batch C_NR407_3: the PDB spelling, bound by 00623a00
+add	?Remove_00624080@CRemovalTable_00624080@@QAEXPAX@Z	00624080	00624080	respell_batch C_NR407_3: the PDB spelling, bound by 00624080
+add	??$for_each@PAV?$CCountedPointer@VCActionEventBase@NCreatureAction@@@@VCDispatchActionEventIfActivationFrame@NCreatureAction@@@std@@YI?AVCDispatchActionEventIfActivationFrame@NCreatureAction@@PAV?$CCountedPointer@VCActionEventBase@NCreatureAction@@@@0V12@@Z	00695b20	00694020	respell_batch C_NR407_3: the PDB spelling, bound by 00694020
+add	??$__find_if@PAV?$CCountedPointer@VCActionEventBase@NCreatureAction@@@@VCIsActionEventFinished@NCreatureAction@@@std@@YIPAV?$CCountedPointer@VCActionEventBase@NCreatureAction@@@@PAV1@0VCIsActionEventFinished@NCreatureAction@@ABUrandom_access_iterator_tag@0@@Z	00695e30	00694020	respell_batch C_NR407_3: the PDB spelling, bound by 00694020
+add	??$remove_copy_if@PAV?$CCountedPointer@VCActionEventBase@NCreatureAction@@@@PAV1@VCIsActionEventFinished@NCreatureAction@@@std@@YIPAV?$CCountedPointer@VCActionEventBase@NCreatureAction@@@@PAV1@00VCIsActionEventFinished@NCreatureAction@@@Z	00696240	00694020	respell_batch C_NR407_3: the PDB spelling, bound by 00694020
+add	??$__copy@PAV?$CCountedPointer@VCActionEventBase@NCreatureAction@@@@PAV1@H@std@@YIPAV?$CCountedPointer@VCActionEventBase@NCreatureAction@@@@PAV1@00ABUrandom_access_iterator_tag@0@PAH@Z	006962c0	00694020	respell_batch C_NR407_3: the PDB spelling, bound by 00694020
+add	?Remove_006c7530@CRemovalTable_006c7530@@QAEXPAX@Z	006c7530	006c7530	respell_batch C_NR407_3: the PDB spelling, bound by 006c7530
+add	?Remove_006c7ca0@CRemovalTable_006c7ca0@@QAEXPAX@Z	006c7ca0	006c7ca0	respell_batch C_NR407_3: the PDB spelling, bound by 006c7ca0
+add	?Remove_006d3ca0@CRemovalTable_006d3ca0@@QAEXPAX@Z	006d3ca0	006d3ca0	respell_batch C_NR407_3: the PDB spelling, bound by 006d3ca0
+add	?Remove_006d4110@CRemovalTable_006d4110@@QAEXPAX@Z	006d4110	006d4110	respell_batch C_NR407_3: the PDB spelling, bound by 006d4110
+add	?erase@?$map@JVCScriptConversation@@U?$less@J@std@@V?$allocator@U?$pair@$$CBJVCScriptConversation@@@std@@@3@@std@@QAEXU?$_Rb_tree_iterator@U?$pair@$$CBJVCScriptConversation@@@std@@U?$_Nonconst_traits@U?$pair@$$CBJVCScriptConversation@@@std@@@2@@2@@Z	006e6e50	006e6e50	respell_batch C_NR407_3: the PDB spelling, bound by 006e6e50
+add	?Remove_006f0930@CRemovalTable_006f0930@@QAEXPAX@Z	006f0930	006f0930	respell_batch C_NR407_3: the PDB spelling, bound by 006f0930
+add	?Remove_006f0c30@CRemovalTable_006f0c30@@QAEXPAX@Z	006f0c30	006f0c30	respell_batch C_NR407_3: the PDB spelling, bound by 006f0c30
+add	?Remove_006f1890@CRemovalTable_006f1890@@QAEXPAX@Z	006f1890	006f1890	respell_batch C_NR407_3: the PDB spelling, bound by 006f1890
+add	?Remove_00776f60@CRemovalTable_00776f60@@QAEXPAX@Z	00776f60	00776f60	respell_batch C_NR407_3: the PDB spelling, bound by 00776f60
+add	?erase@?$_Rb_tree@_KU?$pair@$$CB_KV?$CIntelligentPointer@VCThing@@@@@std@@U?$_Select1st@U?$pair@$$CB_KV?$CIntelligentPointer@VCThing@@@@@std@@@2@U?$less@_K@2@V?$allocator@U?$pair@$$CB_KV?$CIntelligentPointer@VCThing@@@@@std@@@2@@std@@QAEXU?$_Rb_tree_iterator@U?$pair@$$CB_KV?$CIntelligentPointer@VCThing@@@@@std@@U?$_Nonconst_traits@U?$pair@$$CB_KV?$CIntelligentPointer@VCThing@@@@@std@@@2@@2@@Z	00782f60	00782f60	respell_batch C_NR407_3: the PDB spelling, bound by 00782f60
+add	?erase@?$map@_KV?$CIntelligentPointer@VCThing@@@@U?$less@_K@std@@V?$allocator@U?$pair@$$CB_KV?$CIntelligentPointer@VCThing@@@@@std@@@3@@std@@QAEXU?$_Rb_tree_iterator@U?$pair@$$CB_KV?$CIntelligentPointer@VCThing@@@@@std@@U?$_Nonconst_traits@U?$pair@$$CB_KV?$CIntelligentPointer@VCThing@@@@@std@@@2@@2@@Z	00783cc0	00783a30	respell_batch C_NR407_3: the PDB spelling, bound by 00783a30
+add	?Remove_0079f030@CRemovalTable_0079f030@@QAEXPAX@Z	0079f030	0079f030	respell_batch C_NR407_3: the PDB spelling, bound by 0079f030
+add	?Remove_0079f260@CRemovalTable_0079f260@@QAEXPAX@Z	0079f260	0079f260	respell_batch C_NR407_3: the PDB spelling, bound by 0079f260
+add	?Remove_007e9160@CRemovalTable_007e9160@@QAEXPAX@Z	007e9160	007e9160	respell_batch C_NR407_3: the PDB spelling, bound by 007e9160
+add	?erase@?$_Rb_tree@_KU?$pair@$$CB_KVCGroupMemberData@@@std@@U?$_Select1st@U?$pair@$$CB_KVCGroupMemberData@@@std@@@2@U?$less@_K@2@V?$allocator@U?$pair@$$CB_KVCGroupMemberData@@@std@@@2@@std@@QAEXU?$_Rb_tree_iterator@U?$pair@$$CB_KVCGroupMemberData@@@std@@U?$_Nonconst_traits@U?$pair@$$CB_KVCGroupMemberData@@@std@@@2@@2@@Z	008131b0	008131b0	respell_batch C_NR407_3: the PDB spelling, bound by 008131b0
+add	?Remove_0082efe0@CRemovalTable_0082efe0@@QAEXPAX@Z	0082efe0	0082efe0	respell_batch C_NR407_3: the PDB spelling, bound by 0082efe0
+add	?Remove_0082f020@CRemovalTable_0082f020@@QAEXPAX@Z	0082f020	0082f020	respell_batch C_NR407_3: the PDB spelling, bound by 0082f020
+add	?Remove_0082f2d0@CRemovalTable_0082f2d0@@QAEXPAX@Z	0082f2d0	0082f2d0	respell_batch C_NR407_3: the PDB spelling, bound by 0082f2d0
+add	?Remove_0082f350@CRemovalTable_0082f350@@QAEXPAX@Z	0082f350	0082f350	respell_batch C_NR407_3: the PDB spelling, bound by 0082f350
+add	?Remove_008351b0@CRemovalTable_008351b0@@QAEXPAX@Z	008351b0	008351b0	respell_batch C_NR407_3: the PDB spelling, bound by 008351b0
+add	?erase@?$_Rb_tree@PAVCThing@@U?$pair@QAVCThing@@VCThingGraphicByPassFlagState@CScreenFilterEntry@CScreenEffectPriorityStack@NScreenEffect@@@std@@U?$_Select1st@U?$pair@QAVCThing@@VCThingGraphicByPassFlagState@CScreenFilterEntry@CScreenEffectPriorityStack@NScreenEffect@@@std@@@3@U?$less@PAVCThing@@@3@V?$allocator@U?$pair@QAVCThing@@VCThingGraphicByPassFlagState@CScreenFilterEntry@CScreenEffectPriorityStack@NScreenEffect@@@std@@@3@@std@@QAEXU?$_Rb_tree_iterator@U?$pair@QAVCThing@@VCThingGraphicByPassFlagState@CScreenFilterEntry@CScreenEffectPriorityStack@NScreenEffect@@@std@@U?$_Nonconst_traits@U?$pair@QAVCThing@@VCThingGraphicByPassFlagState@CScreenFilterEntry@CScreenEffectPriorityStack@NScreenEffect@@@std@@@2@@2@@Z	00883230	00883230	respell_batch C_NR407_3: the PDB spelling, bound by 00883230
+add	?Remove_00883450@CRemovalTable_00883450@@QAEXPAX@Z	00883450	00883450	respell_batch C_NR407_3: the PDB spelling, bound by 00883450
+add	?Remove_00990070@CRemovalTable_00990070@@QAEXPAX@Z	00990070	00990070	respell_batch C_NR407_3: the PDB spelling, bound by 00990070
+add	?Remove_00990190@CRemovalTable_00990190@@QAEXPAX@Z	00990190	00990190	respell_batch C_NR407_3: the PDB spelling, bound by 00990190
+add	?Remove_009d7630@CRemovalTable_009d7630@@QAEXPAX@Z	009d7630	009d7630	respell_batch C_NR407_3: the PDB spelling, bound by 009d7630
+add	?Remove_009d7a50@CRemovalTable_009d7a50@@QAEXPAX@Z	009d7a50	009d7a50	respell_batch C_NR407_3: the PDB spelling, bound by 009d7a50
+add	?Remove_00a21520@CRemovalTable_00a21520@@QAEXPAX@Z	00a21520	00a21520	respell_batch C_NR407_3: the PDB spelling, bound by 00a21520
+add	?Remove_00a21a50@CRemovalTable_00a21a50@@QAEXPAX@Z	00a21a50	00a21a50	respell_batch C_NR407_3: the PDB spelling, bound by 00a21a50

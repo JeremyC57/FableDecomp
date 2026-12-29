@@ -17,7 +17,7 @@ class CString { public:
 };
 struct CDebugBreak { CDebugBreak(); };                     // 0x00C16750
 extern char* _afxPchNil;                               // 0x0139C900
-extern void (__fastcall* g_pfnErrorReport)(const char*);   // 0x0143BB2C
+extern void (__fastcall* g_pfnAssertHook)(const char*);   // 0x0143BB2C
 
 // libpk PKCTRArray.cpp (no PDB): vtable 0x012B4E80, entry block +0x04, capacity +0x08, count +0x0C (as the landed
 // ResizeAllocation 0x00C32950 and destructor 0x00C32BF0).
@@ -38,8 +38,8 @@ void* PKCTRArray::GetLast()
         {
             CString s(_afxPchNil);
             s << ".\\PKCTRArray.cpp" << "(" << 212 << ") : " << "Error: Null item" << "\n";
-            if (g_pfnErrorReport)
-                g_pfnErrorReport(s.m_pBuffer);
+            if (g_pfnAssertHook)
+                g_pfnAssertHook(s.m_pBuffer);
         }
         CDebugBreak();
     }

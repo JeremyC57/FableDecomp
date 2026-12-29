@@ -12,7 +12,7 @@
 //   Its two lists take the visitors through slot 10, ForEach. GetScope returns it.
 #include "libpk/CItemList.h"       // CItemDispatcher and its two lists
 #include "libpk/PKCProtectionInstance.h"
-extern PKCCriticalSection g_lock_0143bb14;        // 0x0143BB14
+extern PKCCriticalSection g_soundSystemLock;        // 0x0143BB14
 #include "libpk/CEventTriggerVisitors.h"
 #include "libpk/PKCEventTriggers.h"   // the class, table 0x012B2F98, slot 5
 
@@ -26,7 +26,7 @@ CNumericEventTriggerVisitor::~CNumericEventTriggerVisitor()  // 0x00C19F10
 
 int PKCEventTriggers::GetEventTriggers(LHA::CBank* bank, LHA::CEventTriggers::CCallback& callback)
 {
-    PKCProtectionInstance lock(&g_lock_0143bb14);
+    PKCProtectionInstance lock(&g_soundSystemLock);
     CItemDispatcher* triggers = GetScope(bank);
     CTextEventTriggerVisitor textVisitor(&callback);
     CNumericEventTriggerVisitor numericVisitor(&callback);

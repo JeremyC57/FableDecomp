@@ -1,4 +1,4 @@
-// `dynamic atexit destructor for 'g_lock_0143bb14'' -- destroys the static g_lock_0143bb14 at exit
+// `dynamic atexit destructor for 'g_soundSystemLock'' -- destroys the static g_soundSystemLock at exit
 // Leaf: _$E2
 // Retail: Fable.exe @ 0x0122ADE0, 10 bytes: the `_$E2` that the initializer row 0x01224B20 registers with _atexit.
 // Name: the function is compiler-generated; the static is named in the initializer row.

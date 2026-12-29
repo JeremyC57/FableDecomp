@@ -32,11 +32,11 @@
 #include "libpk/CSoundEventManager.h"
 #include "libpk/CSoundEventGroup.h"
 #include "libpk/CPooledResource.h"
-extern PKCCriticalSection g_lock_0143bb14;        // 0x0143BB14
+extern PKCCriticalSection g_soundSystemLock;        // 0x0143BB14
 
 unsigned int CSoundEventManager::GetWaitingEventCount()
 {
-    PKCProtectionInstance lock(&g_lock_0143bb14);
+    PKCProtectionInstance lock(&g_soundSystemLock);
     unsigned int count = 0;
     for (unsigned long i = 0; i < m_events.Events.m_count; ++i) {
         CSoundEvent* event = m_events.Events.Get(i);

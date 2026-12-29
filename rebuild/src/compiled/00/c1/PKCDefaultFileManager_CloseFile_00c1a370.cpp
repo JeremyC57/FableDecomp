@@ -11,7 +11,7 @@
 //   label "FileManager_CloseHandle" is descriptive.
 // Callees: PKCTRRedblackMap::Find 0x00C1AE50 (bound) and the map's remove-by-key 0x00C1B7D0 (unbound: descriptive
 //   `Remove`), the libpk trace stream (CString 0x00C0DEC0 / 0x00C0DF00 / ~0x00C0BA40, buffer _afxPchNil 0x0139C900,
-//   hook g_pfnErrorReport 0x0143BB2C, CDebugBreak 0x00C16750: the dominant landed spellings), KERNEL32 CloseHandle (import
+//   hook g_pfnAssertHook 0x0143BB2C, CDebugBreak 0x00C16750: the dominant landed spellings), KERNEL32 CloseHandle (import
 //   0x0143FE30), operator delete 0x00BFE9BC.
 // Shape: the map's Find and remove-by-key have same-TU bodies (`#pragma auto_inline(off)`; Find is the landed GetFileSize
 //   body, Remove a stand-in that never keeps the key's address): VC7.1 then homes the first trace string in the dead `key`
@@ -30,7 +30,7 @@ class CString { public:
 };
 struct CDebugBreak { CDebugBreak(); };                     // 0x00C16750
 extern char* _afxPchNil;                               // 0x0139C900
-extern void (__fastcall* g_pfnErrorReport)(const char*);   // 0x0143BB2C
+extern void (__fastcall* g_pfnAssertHook)(const char*);   // 0x0143BB2C
 
 struct SOpenFile_00c1a370 {
     void*         m_hFile;                 // +0x00 Win32 handle
@@ -98,16 +98,16 @@ void PKCDefaultFileManager::CloseFile(unsigned long key)
     if (m_files.Find(&key, (void**)&file) != 0) {
         CString s(_afxPchNil);
         s << ".\\PKCDefaultFileManager.cpp" << "(" << 65 << ") : " << "something has gone wrong here" << "\n";
-        if (g_pfnErrorReport)
-            g_pfnErrorReport(s.m_pBuffer);
+        if (g_pfnAssertHook)
+            g_pfnAssertHook(s.m_pBuffer);
         return;
     }
     if (file->m_refCount <= 0) {
         {
             CString s(_afxPchNil);
             s << ".\\PKCDefaultFileManager.cpp" << "(" << 68 << ") : " << "Reference count for file out of sync" << "\n";
-            if (g_pfnErrorReport)
-                g_pfnErrorReport(s.m_pBuffer);
+            if (g_pfnAssertHook)
+                g_pfnAssertHook(s.m_pBuffer);
         }
         CDebugBreak();
     }

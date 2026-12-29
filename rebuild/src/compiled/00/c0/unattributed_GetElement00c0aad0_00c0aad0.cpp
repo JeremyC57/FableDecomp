@@ -7,11 +7,11 @@
 #define FABLE_RETAIL_AUDIOPARAMBLOCK_TABLE
 #include "libpk/PKCProtectionInstance.h"
 #include "libpk/CAudioParamBlock.h"
-extern PKCCriticalSection g_lock_0143bb14;                  // 0x0143BB14
+extern PKCCriticalSection g_soundSystemLock;                  // 0x0143BB14
 
 float CAudioParamBlock::GetPitchSendFader(unsigned int fader)
 {
-    PKCProtectionInstance lock(&g_lock_0143bb14);
+    PKCProtectionInstance lock(&g_soundSystemLock);
     if (fader >= 8)
         return 0.0f;
     return m_pitchFactors[fader];

@@ -8,13 +8,13 @@
 #include "libpk/CSoundAtmos.h"
 #include "libpk/CResourceRegistry.h"
 #include "libpk/PKCProtectionInstance.h"
-extern PKCCriticalSection g_lock_0143bb14;        // 0x0143BB14
+extern PKCCriticalSection g_soundSystemLock;        // 0x0143BB14
 #include "libpk/CSoundSystemOwner.h"              // CSoundSystem, CSoundEventManager
 #include "engine/LHA_CEventPlayOptions.h"         // LHA::CVector
 
 int CSoundAtmos::Play(unsigned int id, float gain, const LHA::CVector& position, bool a, bool b)
 {
-    PKCProtectionInstance lock(&g_lock_0143bb14);
+    PKCProtectionInstance lock(&g_soundSystemLock);
     LHA::CVector local(position);
     long handle = m_pSystem->m_pSoundSystem->EventManager->m_nextId++;
     return m_pSystem->m_pInstances->CreateInstance(this, handle, id, gain, &local, a, b);

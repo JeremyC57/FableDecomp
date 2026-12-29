@@ -14,7 +14,7 @@ struct CString {
 struct CDebugBreak { CDebugBreak() { g_breaks++; } };
 static char* g_pDebugBuffer = 0;
 static void Report(const char* text) { g_reports++; std::strcpy(g_last, text); }
-static void (*g_pfnErrorReport)(const char*) = Report;
+static void (*g_pfnAssertHook)(const char*) = Report;
 
 class PKCContainer {
 public:
@@ -54,8 +54,8 @@ struct PKCTRMorphable {
             {
                 CString s(g_pDebugBuffer);
                 s << ".\\PKCTRMorphable.cpp" << "(" << 50 << ") : " << "Error: NULL implimentation" << "\n";
-                if (g_pfnErrorReport)
-                    g_pfnErrorReport(s.m_pBuffer);
+                if (g_pfnAssertHook)
+                    g_pfnAssertHook(s.m_pBuffer);
             }
             CDebugBreak();
             return;   /* the retail body goes on to call through the null pointer; the test stops here */

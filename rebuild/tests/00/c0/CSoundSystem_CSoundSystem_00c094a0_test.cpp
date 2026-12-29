@@ -76,7 +76,7 @@ void __fastcall SetSteeringMode(int mode, int value, int on);  // 0x00C1BE00
 void __stdcall SetSteeringTimeStep(float step);                // 0x00C1BD80
 void __stdcall SetSteeringRange(int lo, int hi);               // 0x00C1B9A0
 void __fastcall NullAssertHook(const char* message);        // 0x00C089E0 (empty: `ret`)
-extern char g_lock_0143bb14[];                                 // 0x0143BB14
+extern char g_soundSystemLock[];                                 // 0x0143BB14
 extern void (__fastcall* g_pfnAssertHook)(const char* message);   // 0x0143BB2C
 extern bool g_SteeringActive;                                  // 0x0143BAF8
 
@@ -107,7 +107,7 @@ CSoundSystem::CSoundSystem(CSoundSystemSetup* record, CSteeringWorldEntry* entry
       LimitA(record->LimitA), LimitB(record->LimitB), P78(0), P7C(0), Capacity(0x1000)
 {
     SetSteeringWorld(record->World);
-    CScopedSteeringTimer timer(g_lock_0143bb14);
+    CScopedSteeringTimer timer(g_soundSystemLock);
     g_pfnAssertHook = NullAssertHook;
     SetSteeringOption(0, true);
     SetSteeringOption(1, true);
@@ -154,7 +154,7 @@ void __fastcall SetSteeringMode(int mode, int value, int on) { g_mode[0] = mode;
 void __stdcall SetSteeringTimeStep(float step) { g_step = step; }
 void __stdcall SetSteeringRange(int lo, int hi) { g_range[0] = lo; g_range[1] = hi; }
 void __fastcall NullAssertHook(const char*) {}
-char g_lock_0143bb14[8];
+char g_soundSystemLock[8];
 void (__fastcall* g_pfnAssertHook)(const char*) = 0;
 bool g_SteeringActive = false;
 CSoundSystem::~CSoundSystem() {}
@@ -168,7 +168,7 @@ int main()
     Check(g->Tree.Data == (void*)&g->Tree.Header && g_treeUnique == 0 && g_listBuilt == 1, __LINE__);
     Check(g->LimitA == 9 && g->LimitB == 7 && g->P78 == 0 && g->P7C == 0 && g->Capacity == 0x1000, __LINE__);
     Check(g->P60 == 0 && g->P64 == 0, __LINE__);
-    Check(g_world == (void*)&r && g_worldOrder < g_timerOrder && g_timerArg == (void*)g_lock_0143bb14 && g_timerOn == 1 && g_timerOff == 1, __LINE__);
+    Check(g_world == (void*)&r && g_worldOrder < g_timerOrder && g_timerArg == (void*)g_soundSystemLock && g_timerOn == 1 && g_timerOff == 1, __LINE__);
     Check(g_pfnAssertHook == NullAssertHook && g_SteeringActive, __LINE__);
     Check(g_opt[0] == 1 && g_opt[1] == 1 && g_mode[0] == 2 && g_mode[1] == 8 && g_mode[2] == 1, __LINE__);
     Check(g_step == 0.25f && g_range[0] == -4 && g_range[1] == 44, __LINE__);

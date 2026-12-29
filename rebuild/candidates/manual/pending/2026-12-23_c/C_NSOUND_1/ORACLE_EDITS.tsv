@@ -1,0 +1,2 @@
+address	field	old	new
+0122ade0	name	_global::`dynamic atexit destructor for 'g_lock_0143bb14''	_global::`dynamic atexit destructor for 'g_soundSystemLock''

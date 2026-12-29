@@ -1,5 +1,5 @@
 // PKCTRArray::ResizeAllocation(unsigned long growBy) -- grow the array's pointer block by growBy entries: allocate the larger block, copy the old entries across, free the old block and record the new block and capacity (asserting a positive growth, a successful allocation and an existing old block)
-// Leaf: ?ResizeAllocation@PKCTRArray@@
+// Leaf: ?ResizeAllocation@PKCTRArray@@QAEXK@Z
 // Flags: /EHsc
 // Retail: Fable.exe (TLC, VC7.1) @ 0x00C32950, 559 bytes (+ int3 padding), `ret 4`. Built under /EHsc (one EH state
 //   per assertion's log line: 0, 1, 2; the -1 restore value is held in edi). Callers: 0x00C32B91 (a tail jump) and
@@ -19,7 +19,7 @@ void  __cdecl operator delete(void* block);             // 0x00BFE9BC
 
 extern char* _afxPchNil;                         // 0x0139C900
 typedef void (__fastcall* PFNLOGSINK)(const char* text);
-extern PFNLOGSINK g_pfnLogSink_0143bb2c;                // 0x0143BB2C
+extern PFNLOGSINK g_pfnAssertHook;                // 0x0143BB2C
 
 class CString { public:                                        // MFC-style string: one word
     char* m_pchData;
@@ -38,8 +38,8 @@ struct CDebugBreak {                                         // empty debug-brea
         {                                                                                                        \
             CString line;                                                                                        \
             line << ".\\PKCTRArray.cpp" << "(" << line_no << ") : " << message << "\n"; \
-            if (g_pfnLogSink_0143bb2c)                                                                           \
-                g_pfnLogSink_0143bb2c(line.m_pchData);                                                           \
+            if (g_pfnAssertHook)                                                                           \
+                g_pfnAssertHook(line.m_pchData);                                                           \
         }                                                                                                        \
         CDebugBreak();                                                                                                \
     }

@@ -1,0 +1,3 @@
+HEAD	00c1a370 (strong) v 0x00C1AE50 (strong): ?Find@PKCTRRedblackMap@@QAEJPBKPAPAX@Z
+HEAD	00c1a370 (strong) v 0x00C1B7D0 (strong): ?Remove@PKCTRRedblackMap@@QAEJPBK@Z
+HEAD	00c1a510 (strong) v 0x00C1B720 (strong): ?Insert@PKCTRRedblackMap_00c1b720@@QAEJPBKPBQAX@Z

@@ -6,11 +6,11 @@
 #include "libpk/CSoundEventManager.h"
 #include "libpk/CAudioResources.h"
 #include "libpk/PKCProtectionInstance.h"
-extern PKCCriticalSection g_settingsLock;
+extern PKCCriticalSection g_soundSystemLock;
 
 int CSoundEventManager::SetOutputConfig(LHA::CEngine::EOutputConfigs selection)
 {
-    PKCProtectionInstance lock(&g_settingsLock);
+    PKCProtectionInstance lock(&g_soundSystemLock);
     Resources->SetHeadphones(selection == LHA::CEngine::E_OUTPUT_CONFIG_HEADPHONES);
     return 0;
 }

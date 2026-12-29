@@ -7,10 +7,10 @@
 #include "libpk/CSoundAtmos.h"
 #include "libpk/CResourceRegistry.h"
 #include "libpk/PKCProtectionInstance.h"
-extern PKCCriticalSection g_lock_0143bb14;        // 0x0143BB14
+extern PKCCriticalSection g_soundSystemLock;        // 0x0143BB14
 
 int CSoundAtmos::AddToMapSystem(unsigned int id, float a, float b, float c, float d, float e)
 {
-    PKCProtectionInstance lock(&g_lock_0143bb14);
+    PKCProtectionInstance lock(&g_soundSystemLock);
     return m_pSystem->m_pResources->AddEntry(this, id, e, a, b, c, d);
 }

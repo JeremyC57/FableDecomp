@@ -6,10 +6,10 @@
 // Naming (kit C_EVENT_LISTS_1, 2026-12-26): the self was ?Query@CHTE_Executioner_00c2c9d0@@QAEJPAX@Z.
 #include "libpk/CSoundAtmos.h"
 #include "libpk/PKCProtectionInstance.h"
-extern PKCCriticalSection g_lock_0143bb14;        // 0x0143BB14
+extern PKCCriticalSection g_soundSystemLock;        // 0x0143BB14
 
 LHA::CChannel* CSoundAtmos::GetChannel(unsigned int index)
 {
-    PKCProtectionInstance lock(&g_lock_0143bb14);
+    PKCProtectionInstance lock(&g_soundSystemLock);
     return m_channels.GetItemByIndex(index);
 }

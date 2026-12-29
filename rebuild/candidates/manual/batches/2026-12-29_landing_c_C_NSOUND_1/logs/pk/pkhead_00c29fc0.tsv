@@ -1,0 +1,4 @@
+# leaf ??0PKCSemaphore@@QAE@JJ@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	??0CString@@QAE@PAD@Z
+NOADDR	NOADDR	-	-	static	8	-	n	n	$L360
+NOADDR	NOADDR	-	-	static	10	-	y	y	__ehhandler$??0PKCSemaphore@@QAE@JJ@Z

@@ -3,7 +3,7 @@
 // Retail 0x00C327B0. Slot 13 at 012b4e80. Passes each slot address to the visitor, diagnosing null elements at source line 220. The PKCTRList.h implementation slot map and the PKCTRArray.cpp diagnostic identify this operation.
 extern char* _afxPchNil;            // 0x0139C900
 typedef void (__fastcall* PFNLOGSINK_00c327b0)(const char* text);
-extern PFNLOGSINK_00c327b0 g_pfnLogSink_0143bb2c;   // 0x0143BB2C
+extern PFNLOGSINK_00c327b0 g_pfnAssertHook;   // 0x0143BB2C
 
 class CString { public:                  // MFC-style string: one word, the shared empty data for the default constructor
     char* m_pchData;
@@ -35,8 +35,8 @@ void PKCTRArray::ForEach(void* visitor)
             {
                 CString line;
                 line << ".\\PKCTRArray.cpp" << "(" << 220L << ") : " << "Error: Null item" << "\n";
-                if (g_pfnLogSink_0143bb2c)
-                    g_pfnLogSink_0143bb2c(line.m_pchData);
+                if (g_pfnAssertHook)
+                    g_pfnAssertHook(line.m_pchData);
             }
             CDebugBreak();
         }

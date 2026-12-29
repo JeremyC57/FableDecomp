@@ -9,10 +9,10 @@
 //   gives the read-modify-write `or dword ptr [esi+7C8h],2` of 0x00C10DD0. No EH frame: nothing between the lock's construction and destruction can throw.
 #define FABLE_RETAIL_CSOUNDEVENTMANAGER_CHANGE_BITS
 #include "libpk/CSoundSystemOwner.h"
-extern PKCCriticalSection g_lock_0143bb14;                  // 0x0143BB14
+extern PKCCriticalSection g_soundSystemLock;                  // 0x0143BB14
 
 void CSoundEventManager::MarkGainChanged()
 {
-    PKCProtectionInstance lock(&g_lock_0143bb14);
+    PKCProtectionInstance lock(&g_soundSystemLock);
     GainChanged = 1;
 }

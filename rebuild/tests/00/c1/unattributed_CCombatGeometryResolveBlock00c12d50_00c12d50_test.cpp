@@ -16,7 +16,7 @@
 #include "libpk/CSoundEventGroup.h"
 #include "libpk/PKCProtectionInstance.h"
 #include <string.h>
-extern PKCCriticalSection g_lock_0143bb14;
+extern PKCCriticalSection g_soundSystemLock;
 FABLE_STATIC_ASSERT(offsetof(CSoundEventManager,m_events)==0x2c);
 FABLE_STATIC_ASSERT(offsetof(CSoundEventSet,ActiveGroups)==0xd8);
 FABLE_STATIC_ASSERT(offsetof(CSoundEventSet,Groups)==0x318);
@@ -39,15 +39,15 @@ static unsigned calls;
 
 inline PKCCriticalSection::PKCCriticalSection() {}
 inline PKCCriticalSection::~PKCCriticalSection() {}
-PKCCriticalSection g_lock_0143bb14;
+PKCCriticalSection g_soundSystemLock;
 static unsigned depth,entered,left;
 inline PKCProtectionInstance::PKCProtectionInstance(PKCCriticalSection* lock)
     : m_pSection(lock),m_tick(++depth) {
-    check(lock==&g_lock_0143bb14);
+    check(lock==&g_soundSystemLock);
     ++entered;
 }
 inline PKCProtectionInstance::~PKCProtectionInstance() {
-    check(m_tick==depth && m_pSection==&g_lock_0143bb14);
+    check(m_tick==depth && m_pSection==&g_soundSystemLock);
     --depth;
     ++left;
 }
@@ -81,7 +81,7 @@ inline CSoundEvent* CSoundEventManager::StartEvent(CDriver* d,long bits,const CP
 }
 
 int main() {
-    { PKCProtectionInstance testLock(&g_lock_0143bb14); check(depth==1); }
+    { PKCProtectionInstance testLock(&g_soundSystemLock); check(depth==1); }
     check(!depth && entered==left);
     Image<CSoundEventManager> a; Image<CDriver> b; Image<LHA::CEventPlayOptions> c; Image<CSoundEvent> e;
     manager=a.clear(); driver=b.clear(); settings=c.clear(); event=e.clear();

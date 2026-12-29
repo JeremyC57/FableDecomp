@@ -13,7 +13,7 @@
 //   sweep1 class set (CSoundEventManager: ~CSoundEventManager 0x00C13470 stores that vtable; DispatchToEntry slot 24,
 //   CountWaitingEvents slot 30, CountPlayingEvents slot 31). libpk has no PDB or RTTI: the method name is descriptive. The
 //   catalog's "Combat_IterateAnimationsForCombo" is propagated.
-// Callees: PKCProtectionInstance ctor/dtor 0x00C0FFC0 / 0x00C0FFE0 over g_lock_0143bb14 (0x0143BB14),
+// Callees: PKCProtectionInstance ctor/dtor 0x00C0FFC0 / 0x00C0FFE0 over g_soundSystemLock (0x0143BB14),
 //   PKCEventTriggers::Find 0x00C196A0 (the pointer sits at +0x68 of the manager's +4 owner),
 //   the found object's virtual slot 5 (its entry table) and the table's slots 4 / 5 / 6 (entry count of a group, group
 //   count, entry (group, index)), and this manager's own slot 18 0x00C119D0 (state of (tag, entry); landed under the
@@ -25,7 +25,7 @@
 #define FABLE_RETAIL_CSOUNDEVENTMANAGER_LHA_ENGINE
 #include "libpk/CSoundEventManager.h"
 #include "libpk/PKCProtectionInstance.h"
-extern PKCCriticalSection g_lock_0143bb14;          // 0x0143BB14: the module's critical section
+extern PKCCriticalSection g_soundSystemLock;          // 0x0143BB14: the module's critical section
 
 
 #include "libpk/PKCEventTriggers.h"       // the map of the events, 0x00C196A0
@@ -37,7 +37,7 @@ struct CUnprovenOwner_00C11AC0 {                    // the manager's +4 owner
 
 int CSoundEventManager::FindEvent(unsigned int tag, const LHA::CET& et)
 {
-    PKCProtectionInstance lock(&g_lock_0143bb14);
+    PKCProtectionInstance lock(&g_soundSystemLock);
     CNamedEntry* entry = reinterpret_cast<CUnprovenOwner_00C11AC0*>(Owner)->m_pEventTriggers->Find(et);
     if (entry == 0)
         return -1;

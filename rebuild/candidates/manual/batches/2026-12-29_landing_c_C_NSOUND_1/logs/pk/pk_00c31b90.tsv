@@ -1,0 +1,5 @@
+# leaf ?TransferString@PKSerialiseCParser@@QAE_NAAVCString@@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??BCString@@QBEPBDXZ
+EQ	EQ	00c08880	b	pickany	11	11	n	n	??0CString@@QAE@XZ
+NOADDR	NOADDR	-	-	static	8	-	n	n	$L390
+NOADDR	NOADDR	-	-	static	10	-	y	y	__ehhandler$?TransferString@PKSerialiseCParser@@QAE_NAAVCString@@@Z

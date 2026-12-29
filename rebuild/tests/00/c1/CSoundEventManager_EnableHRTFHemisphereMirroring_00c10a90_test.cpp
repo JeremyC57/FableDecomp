@@ -9,7 +9,7 @@
 #define FABLE_TEST_WORLD_MODE
 #include "../tests/00/c1/PositionalAudioManagerFixture.inc"
 
-PKCCriticalSection g_soundLock, g_settingsLock;
+PKCCriticalSection g_soundLock, g_soundSystemLock;
 PKCCriticalSection::PKCCriticalSection() {}
 PKCCriticalSection::~PKCCriticalSection() {}
 static unsigned entered, left, depth, updates, outputs;
@@ -45,7 +45,7 @@ int main() {
         resource.SourcePositionsEnabled=(seed&1)!=0;
         resource.Headphones=from!=0;
         manager.HemisphereMirroringEnabled=from!=0;
-        wantedLock=&g_settingsLock; manager.EnableHRTFHemisphereMirroring(requested);
+        wantedLock=&g_soundSystemLock; manager.EnableHRTFHemisphereMirroring(requested);
         assert(manager.HemisphereMirroringEnabled==requested && entered==1 && updates==1 && !outputs);
         assert(!depth && entered==left && resource.m_14==seed);
         assert(resource.SourcePositionsEnabled==((seed&1)!=0));

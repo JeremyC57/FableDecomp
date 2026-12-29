@@ -1,3 +1,5 @@
+// Leaf: ?HasAnimationTriggers@CAnimateThing_00c15b00@@QAE_NXZ
+// Flags: /O2 /Oy /W3 /EHsc
 // CAnimateThing_00c15b00::HasAnimationTriggers() -- EH-framed: under a scoped lock over the global @ 0x0143BB14, true when there is no target at +8, else the target's out-of-line query (@ 0x00C2D160) kept in bl across the lock's destructor
 // Vendor naming V2 (plan phase 1, header-first): PKCProtectionInstance / PKCCriticalSection come from the shared libpk/PKCProtectionInstance.h (was a local copy).
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x00C15B00, oracle length 133 bytes. Built under /EHsc.
@@ -6,7 +8,7 @@
 // sunk into the path that needs it). The manifest label is propagated; the class is named by
 // address.
 #include "libpk/PKCProtectionInstance.h"
-extern PKCCriticalSection g_lock_0143bb14;        // 0x0143BB14
+extern PKCCriticalSection g_soundSystemLock;        // 0x0143BB14
 
 
 struct CTarget_00c15b00 {
@@ -21,7 +23,7 @@ struct CAnimateThing_00c15b00 {
 
 bool CAnimateThing_00c15b00::HasAnimationTriggers()
 {
-    PKCProtectionInstance lock(&g_lock_0143bb14);
+    PKCProtectionInstance lock(&g_soundSystemLock);
     CTarget_00c15b00* target = m_pTarget;
     if (!target)
         return true;

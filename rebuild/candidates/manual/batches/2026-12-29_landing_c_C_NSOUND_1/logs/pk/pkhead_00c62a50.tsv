@@ -1,0 +1,5 @@
+# leaf ??0C16BitSamplePtr@@QAE@PAFJ@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	??0CString@@QAE@PAD@Z
+NOADDR	NOADDR	-	-	static	8	-	n	n	$L347
+NOADDR	NOADDR	-	-	static	8	-	n	n	$L348
+NOADDR	NOADDR	-	-	static	10	-	y	y	__ehhandler$??0C16BitSamplePtr@@QAE@PAFJ@Z

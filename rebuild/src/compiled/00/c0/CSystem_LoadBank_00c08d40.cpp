@@ -15,14 +15,14 @@
 #include "libpk/CSoundSystemOwner.h"
 #include "libpk/PKCAutoDelete.h"
 
-extern PKCCriticalSection g_lock_0143bb14;                              // 0x0143BB14
+extern PKCCriticalSection g_soundSystemLock;                              // 0x0143BB14
 void __fastcall WideToMultiByte(const unsigned short* source, char* dest, int destSize);   // 0x00C16760
 class PKCFileManager;
 bool __fastcall OpenBankFile(PKCFileManager* files, const unsigned short* path, CStreamSoundBank* bank, const SBankRequest* request);        // 0x00C17640
 
 LHA::CBank* CSoundSystem::LoadBank(const unsigned short* fileName, const LHA::CLoadBankOptions& options)
 {
-    PKCProtectionInstance lock(&g_lock_0143bb14);
+    PKCProtectionInstance lock(&g_soundSystemLock);
     CStreamSoundBank* bank = new CStreamSoundBank(this);
     PKCAutoDelete<CStreamSoundBank> owner(bank);
     if (bank == 0) {

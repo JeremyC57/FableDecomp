@@ -5,11 +5,11 @@
 // Name: slot 3 of LHA::CMusicSystem in the type record of FableWin.pdb and Ego_r.pdb; the class CSoundPlayer is descriptive.
 #include "libpk/PKCProtectionInstance.h"
 #include "libpk/CSoundPlayer.h"
-extern PKCCriticalSection g_lock_0143bb14;                  // 0x0143BB14
+extern PKCCriticalSection g_soundSystemLock;                  // 0x0143BB14
 
 void CSoundPlayer::SetGlobalGain(float gain)
 {
-    PKCProtectionInstance lock(&g_lock_0143bb14);
+    PKCProtectionInstance lock(&g_soundSystemLock);
     Gain = gain;
     UpdateGain();
 }

@@ -1,0 +1,9 @@
+old_symbol	target
+?BinarySearchTree_EraseNode@MapEraseState@@QAEXK@Z	0042adb6
+?Move_CountedPointer_006962c0@@YIPAUCCountedPointer@@PAU1@00USIteratorTag@@1@Z	006962c0
+?Erase_CRetailTree_006e6e50@CRetailTree_006e6e50@@QAEKPAUSNode@1@@Z	006e6e50
+?DestroyNodeAndCleanup@CCombatantMap@@QAEXPAUSNode@@0@Z	006f4e40
+?Erase_CRetailTree_00782f60@CRetailTree_00782f60@@QAEKPAUSNode@1@@Z	00782f60
+?erase@?$_Rb_tree@_KU?$pair@$$CB_KV?$CIntelligentPointer@VCThing@@@@@std@@U?$_Select1st@U?$pair@$$CB_KV?$CIntelligentPointer@VCThing@@@@@std@@@2@U?$less@_K@2@V?$allocator@U?$pair@$$CB_KV?$CIntelligentPointer@VCThing@@@@@std@@@2@@std@@QAEXU?$_Rb_tree_iterator@U?$pair@$$CB_KV?$CIntelligentPointer@VCThing@@@@@std@@U?$_Nonconst_traits@U?$pair@$$CB_KV?$CIntelligentPointer@VCThing@@@@@std@@@2@@2@@Z	00783cc0
+?Erase_CRetailTree_008131b0@CRetailTree_008131b0@@QAEKPAUSNode@1@@Z	008131b0
+?Erase_CRetailTree_00883230@CRetailTree_00883230@@QAEKPAUSNode@1@@Z	00883230

@@ -15,7 +15,7 @@
 // Retail bytes:  push -1 ; push offset __ehhandler ; mov eax,fs:[0] ; push eax ; mov fs:[0],esp ; sub esp,8 ; push esi ; mov esi,ecx ; push offset g_lock ; lea ecx,[esp+8] ; call PKCProtectionInstance::PKCProtectionInstance ; mov ecx,esi ; mov dword ptr [esp+14h],0 ; call OnActivate ; mov ecx,[esi+34h] ; call CAudioParamBlock::Update ; mov ecx,[esi+38h] ; call CSoundEventManager::Update ; mov ecx,[esi+64h] ; test ecx,ecx ; pop esi ; je skip ; call CThird::Advance ; skip: lea ecx,[esp] ; mov dword ptr [esp+10h],-1 ; call ~PKCProtectionInstance ; mov ecx,[esp+8] ; mov fs:[0],ecx ; add esp,14h ; ret
 // No vtable store and no return value. The member pointers are called, not deleted.
 #include "libpk/PKCProtectionInstance.h"
-extern PKCCriticalSection g_lock_0143bb14;        // 0x0143BB14
+extern PKCCriticalSection g_soundSystemLock;        // 0x0143BB14
 
 
 struct CAudioParamBlock { void Update(); };       // 0x00C0AF20
@@ -34,7 +34,7 @@ struct CSoundSystem {
 
 void CSoundSystem::Update()
 {
-    PKCProtectionInstance lock(&g_lock_0143bb14);
+    PKCProtectionInstance lock(&g_soundSystemLock);
     PurgeUnreferencedOwners();
     m_pParams->Update();
     m_pEventManager->Update();

@@ -11,11 +11,11 @@
 #include "libpk/PKCProtectionInstance.h"
 #include "libpk/CAudioParamBlock.h"
 #include "libpk/CSoundSystemOwner.h"
-extern PKCCriticalSection g_lock_0143bb14;                  // 0x0143BB14
+extern PKCCriticalSection g_soundSystemLock;                  // 0x0143BB14
 
 void CAudioParamBlock::SetGainSendFader(unsigned int fader, float gain, float time)
 {
-    PKCProtectionInstance lock(&g_lock_0143bb14);
+    PKCProtectionInstance lock(&g_soundSystemLock);
     if (fader < 16) {
         m_gains[fader].SetTarget(gain, 0.0f, time);
         m_soundSystem->EventManager->MarkGainChanged();

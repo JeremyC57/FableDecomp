@@ -4,7 +4,7 @@ static int g_fail = 0;
 #define CHECK(c) do { if (!(c)) { g_fail = 1; std::printf("check failed at line %d\n", __LINE__); } } while (0)
 static int g_locks = 0, g_unlocks = 0;
 class PKCCriticalSection { public: int dummy; };
-static PKCCriticalSection g_lock_0143bb14;
+static PKCCriticalSection g_soundSystemLock;
 class PKCProtectionInstance { public:
     PKCCriticalSection* m_pTarget; long m_state;
     PKCProtectionInstance(PKCCriticalSection* t) : m_pTarget(t), m_state(1) { g_locks++; }
@@ -42,7 +42,7 @@ class CSoundSystem_00c131c0 { public:
     }
     long PlaySoundList(ISoundListSource_00c131c0* source, CSoundRequest_00c131c0* request)
     {
-        PKCProtectionInstance lock(&g_lock_0143bb14);
+        PKCProtectionInstance lock(&g_soundSystemLock);
         CSoundInstance_00c131c0* previous = 0;
         for (unsigned long i = 0; i < source->GetList()->GetCount(); i++)
         {

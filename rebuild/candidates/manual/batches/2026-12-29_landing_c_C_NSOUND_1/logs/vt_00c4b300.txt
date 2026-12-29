@@ -1,0 +1,4 @@
+00c4b300.obj ??_7PKCBufferedReader@@6B@ retail 012b8458 slots 1 BAD notes 0
+  BOUND 012b8458 from the landed bindings; stored by the instruction at 00c4b290, 00c4b326
+  0 BAD 00c4ab90 ?v00@PKCBufferedReader@@UAEXXZ want ?OnReadComplete@PKCBufferedReader@@UAEX_NPAE@Z
+GATE2 BAD

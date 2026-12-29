@@ -86,12 +86,12 @@ template<class T> inline long PKCTRList<T>::GetCount() { abort(); return 0; }
 template<class T> static void require(T p) { assert(p!=0); }
 static unsigned entered, made;
 static CSoundSystem* current;
-PKCCriticalSection g_lock_0143bb14;
+PKCCriticalSection g_soundSystemLock;
 inline PKCCriticalSection::PKCCriticalSection() {}
 inline PKCCriticalSection::~PKCCriticalSection() {}
 inline PKCProtectionInstance::PKCProtectionInstance(PKCCriticalSection* guard)
 {
-    assert(guard==&g_lock_0143bb14 && !entered);
+    assert(guard==&g_soundSystemLock && !entered);
     entered=1;
 }
 inline PKCProtectionInstance::~PKCProtectionInstance() { assert(entered==1); entered=0; }
@@ -131,7 +131,7 @@ inline bool FABLE_FASTCALL ExtractBankMetaData(PKCFileManager* files, const unsi
 
 int main()
 {
-    { PKCProtectionInstance guard(&g_lock_0143bb14); }
+    { PKCProtectionInstance guard(&g_soundSystemLock); }
     require(&ExtractBankMetaData);
     PKCBinaryDataWriterStream request(&output);
     for (unsigned i=0;i<4096;++i) {

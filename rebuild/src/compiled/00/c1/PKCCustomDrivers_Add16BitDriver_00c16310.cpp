@@ -17,13 +17,13 @@
 #include "libpk/PKCCustomDrivers.h"
 #include "libpk/CAudioFormat.h"
 #include "libpk/PKCProtectionInstance.h"
-extern PKCCriticalSection g_lock_0143bb14;
+extern PKCCriticalSection g_soundSystemLock;
 
 #include "libpk/CCustomDriver.h"
 
 LHA::CDriver* PKCCustomDrivers::Add16BitDriver(void* data, const LHA::C16BitDescriptor& desc, const LHA::CResourceOptions& options)
 {
-    PKCProtectionInstance lock(&g_lock_0143bb14);
+    PKCProtectionInstance lock(&g_soundSystemLock);
     CAudioFormat format;
     format.m_length = desc.ByteSize;
     format.m_loopStart = 0;

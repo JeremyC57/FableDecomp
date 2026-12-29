@@ -1,3 +1,5 @@
+// Leaf: ?Update@CPhysicalPrimitiveMesh_00c10f40@@QAEXABUC3DVector_00c10f40@@@Z
+// Flags: /O2 /Oy /W3 /EHsc
 // CPhysicalPrimitiveMesh_00c10f40::Update(const C3DVector&) -- EH-framed: under a scoped lock over the global @ 0x0143BB14, when the position at +8 differs from the argument (`__fastcall` compare @ 0x00C256F0) it is assigned (implicit memberwise assignment, three dword moves), the owner at +0x7bc is told to update from the three vectors at +8, +0x14 and +0x20 (@ 0x00C1C280) and bit 2 of the flags at +0x7c8 is set
 // Vendor naming V2 (plan phase 1, header-first): PKCProtectionInstance / PKCCriticalSection come from the shared libpk/PKCProtectionInstance.h (was a local copy).
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x00C10F40, oracle length 152 bytes. Built under /EHsc.
@@ -6,7 +8,7 @@
 // constructor (its implicit assignment copies through one base register). The manifest label
 // is propagated; the class is named by address.
 #include "libpk/PKCProtectionInstance.h"
-extern PKCCriticalSection g_lock_0143bb14;        // 0x0143BB14
+extern PKCCriticalSection g_soundSystemLock;        // 0x0143BB14
 
 
 struct C3DVector_00c10f40 {
@@ -35,7 +37,7 @@ struct CPhysicalPrimitiveMesh_00c10f40 {
 
 void CPhysicalPrimitiveMesh_00c10f40::Update(const C3DVector_00c10f40& position)
 {
-    PKCProtectionInstance lock(&g_lock_0143bb14);
+    PKCProtectionInstance lock(&g_soundSystemLock);
     if (!VectorsEqual_00c256f0(&m_position, &position)) {
         m_position = position;
         m_pOwner->Update(&m_position, &m_14, &m_20);

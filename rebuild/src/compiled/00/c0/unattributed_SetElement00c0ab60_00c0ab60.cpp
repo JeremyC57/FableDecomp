@@ -10,11 +10,11 @@
 #include "libpk/PKCProtectionInstance.h"
 #include "libpk/CAudioParamBlock.h"
 #include "libpk/CSoundSystemOwner.h"
-extern PKCCriticalSection g_lock_0143bb14;                  // 0x0143BB14
+extern PKCCriticalSection g_soundSystemLock;                  // 0x0143BB14
 
 void CAudioParamBlock::SetPitchSendFader(unsigned int fader, float pitch)
 {
-    PKCProtectionInstance lock(&g_lock_0143bb14);
+    PKCProtectionInstance lock(&g_soundSystemLock);
     if (fader < 8 && m_pitchFactors[fader] != pitch) {
         m_pitchFactors[fader] = pitch;
         m_soundSystem->EventManager->MarkPitchChanged();

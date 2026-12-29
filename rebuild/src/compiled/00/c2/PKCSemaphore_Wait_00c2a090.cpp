@@ -8,7 +8,7 @@
 // Shape: built under /EHsc (EH state 0 while the message stream lives). The error report is the library's macro (as in the
 //   landed 0x00C37610 error handler): the stream over the shared nil buffer, `file << "(" << line << ") : " << text << "\n"`,
 //   the hook call, the stream destroyed, then an empty CDebugBreak temporary in the high byte of the frame word (`lea ecx,[esp+3]`).
-// Leaf: ?Wait@PKCSemaphore
+// Leaf: ?Wait@PKCSemaphore@@QAEXXZ
 // Vendor naming V2 (plan phase 1, header-first): PKCSemaphore comes from the shared libpk/PKCSemaphore.h (was a local copy).
 // Flags: /EHsc
 class CString { public:                        // 4 bytes: the message text (the library CString over the shared nil buffer)
@@ -24,7 +24,7 @@ struct CDebugBreak {                        // empty class whose constructor bre
 };
 
 extern char* _afxPchNil;                // 0x0139C900 (the nil string's buffer)
-extern void (__fastcall* g_pfnErrorReport)(const char* text);   // 0x0143BB2C
+extern void (__fastcall* g_pfnAssertHook)(const char* text);   // 0x0143BB2C
 
 // libpk's error report: "<file>(<line>) : <text>\n" to the installed report hook, then a debugger break.
 #define PK_REPORT_ERROR(line, text)                                                         \
@@ -32,8 +32,8 @@ extern void (__fastcall* g_pfnErrorReport)(const char* text);   // 0x0143BB2C
         {                                                                                   \
             CString s(_afxPchNil);                                                 \
             s << ".\\PKCSemaphore.cpp" << "(" << (long)(line) << ") : " << text << "\n";  \
-            if (g_pfnErrorReport)                                                           \
-                g_pfnErrorReport(s.m_pBuffer);                                              \
+            if (g_pfnAssertHook)                                                           \
+                g_pfnAssertHook(s.m_pBuffer);                                              \
         }                                                                                   \
         CDebugBreak();                                                                      \
     }

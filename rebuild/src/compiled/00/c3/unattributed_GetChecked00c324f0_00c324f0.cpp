@@ -3,7 +3,7 @@
 // Retail 0x00C324F0. Slot 9 at 012b4e80. Checks the index against the count at +0xc and diagnoses a null element at source line 190. The PKCTRList.h implementation slot map and the PKCTRArray.cpp diagnostic identify this operation.
 extern char* _afxPchNil;            // 0x0139C900
 typedef void (__fastcall* PFNLOGSINK_00c324f0)(const char* text);
-extern PFNLOGSINK_00c324f0 g_pfnLogSink_0143bb2c;   // 0x0143BB2C
+extern PFNLOGSINK_00c324f0 g_pfnAssertHook;   // 0x0143BB2C
 
 class CString { public:                  // MFC-style string: one word, the shared empty data for the default constructor
     char* m_pchData;
@@ -32,8 +32,8 @@ void* PKCTRArray::GetItemByIndex(long index)
         {
             CString line;
             line << ".\\PKCTRArray.cpp" << "(" << 190L << ") : " << "Error: Null item" << "\n";
-            if (g_pfnLogSink_0143bb2c)
-                g_pfnLogSink_0143bb2c(line.m_pchData);
+            if (g_pfnAssertHook)
+                g_pfnAssertHook(line.m_pchData);
         }
         CDebugBreak();
     }

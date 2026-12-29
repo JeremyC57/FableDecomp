@@ -1,0 +1,2 @@
+address	name	evidence
+0122ade0	_global::`dynamic atexit destructor for 'g_soundSystemLock''	no PDB name; the name of the landed initializer row 0x01224B20 with the lock under its one name

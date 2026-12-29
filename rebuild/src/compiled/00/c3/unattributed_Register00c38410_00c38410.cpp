@@ -6,10 +6,10 @@
 // Naming (kit C_ATMOS_1, 2026-12-26): the self was ?DeleteMe@CConstraintRepeat_00c38470@@UAEXXZ.
 #include "libpk/CSoundAtmos.h"
 #include "libpk/PKCProtectionInstance.h"
-extern PKCCriticalSection g_lock_0143bb14;        // 0x0143BB14
+extern PKCCriticalSection g_soundSystemLock;        // 0x0143BB14
 
 void CSoundAtmosChannel::DeleteMe()
 {
-    PKCProtectionInstance lock(&g_lock_0143bb14);
+    PKCProtectionInstance lock(&g_soundSystemLock);
     m_pAtmos->DeleteChannel(this);
 }

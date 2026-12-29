@@ -6,11 +6,11 @@
 // Naming (kit C_PKTABLES_4, 2026-12-25): the self was ?QueryClampedValue_00c198c0@@YGJPAUCEntry_00c198c0@@K@Z.
 #include "libpk/PKCEventTriggers.h"
 #include "libpk/PKCProtectionInstance.h"
-extern PKCCriticalSection g_lock_0143bb14;        // 0x0143BB14
+extern PKCCriticalSection g_soundSystemLock;        // 0x0143BB14
 
 int PKCEventTriggers::GetEntryVariationCount(CNamedEntry* entry, unsigned int subEvent)
 {
-    PKCProtectionInstance lock(&g_lock_0143bb14);
+    PKCProtectionInstance lock(&g_soundSystemLock);
     if (subEvent >= entry->GetList()->GetSubEventCount())
         return -1;
     return entry->GetList()->GetVariationCount(subEvent);

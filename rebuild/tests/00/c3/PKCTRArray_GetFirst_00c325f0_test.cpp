@@ -5,7 +5,7 @@ static char g_debugText[512];
 static char* g_pDebugBuffer = g_debugText;
 static int g_reports = 0, g_breaks = 0;
 static void ReportStub(const char*) { ++g_reports; }
-static void (*g_pfnErrorReport)(const char*) = ReportStub;
+static void (*g_pfnAssertHook)(const char*) = ReportStub;
 struct CString {
     char* m_pBuffer;
     CString(char* buffer) : m_pBuffer(buffer) { m_pBuffer[0] = 0; }
@@ -14,7 +14,7 @@ struct CString {
 };
 struct CDebugBreak { CDebugBreak() { ++g_breaks; } };
 #define TRACE(file, line, msg) { { CString s(g_pDebugBuffer); s << file << "(" << (long)line << ") : " << msg << "\n"; \
-    if (g_pfnErrorReport) g_pfnErrorReport(s.m_pBuffer); } CDebugBreak(); }
+    if (g_pfnAssertHook) g_pfnAssertHook(s.m_pBuffer); } CDebugBreak(); }
 static int Fail(const char* a) { std::printf("%s_TEST FAIL\n", a); return 1; }
 // Behaviour test for 0x00C325F0 PKCTRArray::GetFirst
 struct PKCTRArray {

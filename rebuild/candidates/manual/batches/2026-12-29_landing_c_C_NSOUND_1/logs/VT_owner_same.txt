@@ -1,0 +1,1 @@
+00c4b300 (owner) same verdict as its HEAD object

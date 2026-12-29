@@ -8,7 +8,7 @@
 void* __cdecl operator new[](unsigned int size);   // 0x00BFEB22 (MSVCR71 ??_U thunk)
 extern char* _afxPchNil;            // 0x0139C900
 typedef void (__fastcall* PFNLOGSINK_00c4c8b0)(const char* text);
-extern PFNLOGSINK_00c4c8b0 g_pfnLogSink_0143bb2c;   // 0x0143BB2C
+extern PFNLOGSINK_00c4c8b0 g_pfnAssertHook;   // 0x0143BB2C
 
 class CString { public:                  // MFC-style string: one word, the shared empty data for the default constructor
     char* m_pchData;
@@ -31,8 +31,8 @@ CCodaFrame::CCodaFrame(unsigned long channels, unsigned long samples)
         {
             CString line;
             line << ".\\CFrame.cpp" << "(" << 11L << ") : " << "Expecting at least one channel!" << "\n";
-            if (g_pfnLogSink_0143bb2c)
-                g_pfnLogSink_0143bb2c(line.m_pchData);
+            if (g_pfnAssertHook)
+                g_pfnAssertHook(line.m_pchData);
         }
         CDebugBreak();
     }
@@ -40,8 +40,8 @@ CCodaFrame::CCodaFrame(unsigned long channels, unsigned long samples)
         {
             CString line;
             line << ".\\CFrame.cpp" << "(" << 12L << ") : " << "Expecting frame to contain at least one sample!" << "\n";
-            if (g_pfnLogSink_0143bb2c)
-                g_pfnLogSink_0143bb2c(line.m_pchData);
+            if (g_pfnAssertHook)
+                g_pfnAssertHook(line.m_pchData);
         }
         CDebugBreak();
     }
@@ -50,8 +50,8 @@ CCodaFrame::CCodaFrame(unsigned long channels, unsigned long samples)
         {
             CString line;
             line << ".\\CFrame.cpp" << "(" << 14L << ") : " << "EMEM" << "\n";
-            if (g_pfnLogSink_0143bb2c)
-                g_pfnLogSink_0143bb2c(line.m_pchData);
+            if (g_pfnAssertHook)
+                g_pfnAssertHook(line.m_pchData);
         }
         CDebugBreak();
     }

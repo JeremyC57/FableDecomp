@@ -11,8 +11,8 @@ static const void* g_a[8]; static long g_n[8]; static int g_nLocks = 0; static v
 void* __cdecl operator new(size_t size) { g_size = size; return std::calloc(1, size); }
 void __cdecl operator delete(void* block) { g_freed = block; ++g_nFreed; }
 PKCCriticalSection::PKCCriticalSection() { }  PKCCriticalSection::~PKCCriticalSection() { }
-PKCCriticalSection g_lock_0143bb14;
-PKCProtectionInstance::PKCProtectionInstance(PKCCriticalSection* section) { m_pSection = section; m_tick = 0; if (section == &g_lock_0143bb14) { Log("("); ++g_nLocks; } }
+PKCCriticalSection g_soundSystemLock;
+PKCProtectionInstance::PKCProtectionInstance(PKCCriticalSection* section) { m_pSection = section; m_tick = 0; if (section == &g_soundSystemLock) { Log("("); ++g_nLocks; } }
 PKCProtectionInstance::~PKCProtectionInstance() { Log(")"); --g_nLocks; }
 int PKCContainer_00c17b70::IsArray() { return 0; }  int PKCContainer_00c17b70::IsTree() { return 0; }  void PKCContainer_00c17b70::MorphToArray(void*) { }  void PKCContainer_00c17b70::MorphToTree(void*) { }  void PKCContainer_00c17b70::Reserve(long) { }
 void PKCContainer_00c17b70::Add(void*, void*) { }  void PKCContainer_00c17b70::Remove(void*, void*) { }  void* PKCContainer_00c17b70::Find(void*, const void*) { return 0; }  void* PKCContainer_00c17b70::FindByKey(void*, const void*) { return 0; }

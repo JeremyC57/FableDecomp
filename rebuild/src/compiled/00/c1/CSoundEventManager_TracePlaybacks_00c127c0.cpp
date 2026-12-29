@@ -27,7 +27,7 @@
 #include "libpk/PKCProtectionInstance.h"
 #include "libpk/CCodaPlayback.h"
 #include "libpk/PKCFrallocStatic.h"
-extern PKCCriticalSection g_lock_0143bb14;  // 0x0143BB14: the module's critical section
+extern PKCCriticalSection g_soundSystemLock;  // 0x0143BB14: the module's critical section
 extern char* _afxPchNil;            // 0x0139C900
 
 
@@ -56,7 +56,7 @@ struct CSoundEventManager {
 
 void CSoundEventManager::TracePlaybacks()
 {
-    PKCProtectionInstance lock(&g_lock_0143bb14);
+    PKCProtectionInstance lock(&g_soundSystemLock);
     UpdateItems();
     for (unsigned long i = 0; i < GetNumPlaybacks(); ++i) {
         CCodaPlayback* slot = GetPlayback(i);

@@ -12,7 +12,7 @@ struct CString {
 static char g_lastReport[256];
 static int g_reports = 0, g_breaks = 0;
 static void ReportHook(const char* text) { ++g_reports; std::strcpy(g_lastReport, text); }
-static void (*g_pfnErrorReport)(const char* text) = ReportHook;
+static void (*g_pfnAssertHook)(const char* text) = ReportHook;
 struct CDebugBreak { CDebugBreak() { ++g_breaks; } };
 
 #define PK_REPORT_ERROR(line, text)                                                         \
@@ -20,8 +20,8 @@ struct CDebugBreak { CDebugBreak() { ++g_breaks; } };
         {                                                                                   \
             CString s;                                                                 \
             s << ".\\PKCSemaphore.cpp" << "(" << (long)(line) << ") : " << text << "\n";  \
-            if (g_pfnErrorReport)                                                           \
-                g_pfnErrorReport(s.m_text);                                                 \
+            if (g_pfnAssertHook)                                                           \
+                g_pfnAssertHook(s.m_text);                                                 \
         }                                                                                   \
         CDebugBreak();                                                                      \
     }

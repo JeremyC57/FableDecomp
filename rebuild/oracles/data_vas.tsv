@@ -6023,7 +6023,7 @@ va	section	kind	evidence
 0x0143BAF4	.data	bound	_WATER_MESH_VERT_SPAN_COSINE (witness 01224af0)
 0x0143BAF8	.data	bound	?g_bJumping_0143baf8@@3EA (witness 00c09380)
 0x0143BAFC	.data	bound	?g_soundLock@@3VPKCCriticalSection@@A (witness 00c27890)
-0x0143BB14	.data	bound	?g_AudioProfileSection_0143bb14@@3PAEA (witness 00c11150)
+0x0143BB14	.data	bound	?g_soundSystemLock@@3VPKCCriticalSection@@A (witness 00c088d0)
 0x0143BB2C	.data	bound	?g_pfnAssertHook@@3P6IXPBD@ZA (witness 00c0ba40)
 0x0143BB30	.data	bound	?g_bCaseInsensitiveStrings@@3_NA (witness 00c0bce0)
 0x0143BB34	.data	bound	?g_DefaultAllocator@@3VCDefaultAllocator@@A (witness 00c16690)

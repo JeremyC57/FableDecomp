@@ -1,0 +1,13 @@
+orphan check: 8 symbols leave the tables; 0 of them are still a landed row's live self (Leaf line, naming_status reader; 13636 live self addresses added)
+orphan check: 8 symbols lose their last address
+orphan check: 32 landed candidate objects
+orphan check: preprocessor cache 57 hits, 0 preprocessed, 25 hits repeated in full, 0 differ
+orphan check: symbol cache 32 hits (25 of them thin rows read from their unit), 0 compiled ($S/orphan_cache)
+  ?g_AudioProfileSection_0143bb14@@3PAEA: 0 landed objects define or reference it, 0 not cleared
+  ?g_lock_0143bb14@@3UCGlobalLockTarget@@A: 0 landed objects define or reference it, 0 not cleared
+  ?g_lock_0143bb14@@3VPKCCriticalSection@@A: 0 landed objects define or reference it, 0 not cleared
+  ?g_pfnErrorReport@@3P6IXPBD@ZA: 0 landed objects define or reference it, 0 not cleared
+  ?g_pfnLogSink@@3P6IXPBD@ZA: 0 landed objects define or reference it, 0 not cleared
+  ?g_pfnLogSink_0143bb2c@@3P6IXPAX@ZA: 0 landed objects define or reference it, 0 not cleared
+  ?g_pfnLogSink_0143bb2c@@3P6IXPBD@ZA: 0 landed objects define or reference it, 0 not cleared
+  ?g_settingsLock@@3VPKCCriticalSection@@A: 0 landed objects define or reference it, 0 not cleared

@@ -6,11 +6,11 @@
 #include "libpk/CSoundSystem.h"
 #include "libpk/CSoundAtmos.h"
 #include "libpk/CResourceRegistry.h"
-extern PKCCriticalSection g_lock_0143bb14;
+extern PKCCriticalSection g_soundSystemLock;
 
 void CSoundSystem::EnableAtmosSystem(const LHA::CInitialiseAtmosOptions& options)
 {
-    PKCProtectionInstance lock(&g_lock_0143bb14);
+    PKCProtectionInstance lock(&g_soundSystemLock);
     if (Atmos) {
         static_cast<PKCDeferredBank*>(Atmos)->m_pResources->m_pGameMap = options.GameMap;
         return;

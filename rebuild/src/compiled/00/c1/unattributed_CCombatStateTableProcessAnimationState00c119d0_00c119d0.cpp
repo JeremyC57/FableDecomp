@@ -16,7 +16,7 @@
 #define FABLE_RETAIL_PLAY_PARAMETER_OVERRIDE_PASS32
 #include "libpk/CSoundEventManager.h"
 #include "libpk/PKCProtectionInstance.h"
-extern PKCCriticalSection g_lock_0143bb14;  // 0x0143BB14: the module's critical section
+extern PKCCriticalSection g_soundSystemLock;  // 0x0143BB14: the module's critical section
 
 
 // NF53: the key is the shared libpk CSampleRef (libpk/CSampleRef.h: ctor 0x00C25C50 zeroes the four words, Bind 0x00C25C70 stores
@@ -67,7 +67,7 @@ int CSoundEventManager::FindEvent(unsigned int tag, LHA::CDriver* driver)
 {
     CCombatStateTable_00c119d0* self = reinterpret_cast<CCombatStateTable_00c119d0*>(this);   // the landed layout view of this row
     CEntry_00c119d0* entry = reinterpret_cast<CEntry_00c119d0*>(driver);
-    PKCProtectionInstance lock(&g_lock_0143bb14);
+    PKCProtectionInstance lock(&g_soundSystemLock);
     if (entry) {
         CSampleRef key;
         key.Bind(entry->m_pSample, (long)entry, entry->m_params.GetGroup(), (long)tag);

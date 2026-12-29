@@ -17,11 +17,11 @@
 #include "libpk/CSoundEventManager.h"
 #include "libpk/CCustomDriver.h"
 #include "libpk/CStreamBuffer.h"
-extern PKCCriticalSection g_lock_0143bb14;        // 0x0143BB14
+extern PKCCriticalSection g_soundSystemLock;        // 0x0143BB14
 
 void CStreamCompletionHandler::Process(CStreamBuffer* buffer)
 {
-    PKCProtectionInstance lock(&g_lock_0143bb14);
+    PKCProtectionInstance lock(&g_soundSystemLock);
     long result = buffer->FinishLoading(Owner, buffer->LoadSuccess);
     CSample* sample = buffer->m_pSample;
     if (sample) {

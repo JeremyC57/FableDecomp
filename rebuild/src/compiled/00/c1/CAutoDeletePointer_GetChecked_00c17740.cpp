@@ -1,5 +1,5 @@
 // CAutoDeletePointer::GetChecked() -- libpk's PKCAutoDelete.h accessor: an empty wrapper logs `PKCAutoDelete.h(32) : Should have checked first...` through a stack log line (shared buffer, optional sink) and raises the trace temporary; returns the held pointer either way
-// Leaf: GetChecked
+// Leaf: ?GetChecked@CAutoDeletePointer@@QAEPAXXZ
 // Flags: /EHsc
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x00C17740, 186 bytes (+ int3 padding), __fastcall `ret`, EH-framed.
 // Identity: a second instantiation of the landed CAutoDeletePointer::GetChecked @ 0x00C09920 (byte-identical body,
@@ -18,7 +18,7 @@ class CString { public:
 };
 struct CDebugBreak { CDebugBreak(); };                     // 0x00C16750
 extern char* _afxPchNil;                               // 0x0139C900
-extern void (__fastcall* g_pfnErrorReport)(const char*);   // 0x0143BB2C
+extern void (__fastcall* g_pfnAssertHook)(const char*);   // 0x0143BB2C
 
 struct CAutoDeletePointer {
     void* m_pObject;
@@ -31,8 +31,8 @@ void* CAutoDeletePointer::GetChecked()
         {
             CString s(_afxPchNil);
             s << "d:\\dev\\audio\\ver_fable_1.5_b\\libpk\\PKCAutoDelete.h" << "(" << 32 << ") : " << "Should have checked first..." << "\n";
-            if (g_pfnErrorReport)
-                g_pfnErrorReport(s.m_pBuffer);
+            if (g_pfnAssertHook)
+                g_pfnAssertHook(s.m_pBuffer);
         }
         CDebugBreak();
     }

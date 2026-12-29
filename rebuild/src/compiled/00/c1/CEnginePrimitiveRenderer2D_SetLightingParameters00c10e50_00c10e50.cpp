@@ -1,3 +1,5 @@
+// Leaf: ?SetLightingParameters@CEnginePrimitiveRenderer2D_00c10e50@@QAEXABUC3DVector_00c10e50@@00@Z
+// Flags: /O2 /Oy /W3 /EHsc
 // CEnginePrimitiveRenderer2D::SetLightingParameters(const C3DVector&, const C3DVector&, const C3DVector&) -- EH-framed: under a scoped lock over the global @ 0x0143BB14, unless the three vectors at +8/+0x14/+0x20 already equal the arguments (`__fastcall` compare @ 0x00C256F0, short-circuited) they are assigned (POD dword copies through a fresh address register each) and the owner at +0x7bc updated with the three members (@ 0x00C1C280); the flags at +0x7c8 gain bit 2
 // Vendor naming V2 (plan phase 1, header-first): PKCProtectionInstance / PKCCriticalSection come from the shared libpk/PKCProtectionInstance.h (was a local copy).
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x00C10E50, oracle length 230 bytes. Built under /EHsc.
@@ -5,7 +7,7 @@
 // The copies keep their address registers for the update's pushes (a user operator= folds
 // the addresses away). Named from the manifest (the caller at 0x00C10FE0 landed).
 #include "libpk/PKCProtectionInstance.h"
-extern PKCCriticalSection g_lock_0143bb14;        // 0x0143BB14
+extern PKCCriticalSection g_soundSystemLock;        // 0x0143BB14
 
 
 struct C3DVector_00c10e50 {
@@ -31,7 +33,7 @@ struct CEnginePrimitiveRenderer2D_00c10e50 {
 
 void CEnginePrimitiveRenderer2D_00c10e50::SetLightingParameters(const C3DVector_00c10e50& a, const C3DVector_00c10e50& b, const C3DVector_00c10e50& c)
 {
-    PKCProtectionInstance lock(&g_lock_0143bb14);
+    PKCProtectionInstance lock(&g_soundSystemLock);
     if (!(m_a.Equals(a) && m_b.Equals(b) && m_c.Equals(c))) {
         m_a = a;
         m_b = b;

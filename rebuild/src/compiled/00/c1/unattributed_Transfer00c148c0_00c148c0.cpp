@@ -7,10 +7,10 @@
 #include "libpk/CSoundAtmos.h"
 #include "libpk/CResourceRegistry.h"
 #include "libpk/PKCProtectionInstance.h"
-extern PKCCriticalSection g_lock_0143bb14;        // 0x0143BB14
+extern PKCCriticalSection g_soundSystemLock;        // 0x0143BB14
 
 void PKCDeferredBank::SetMapHandleGain(unsigned int handle, float gain)
 {
-    PKCProtectionInstance lock(&g_lock_0143bb14);
+    PKCProtectionInstance lock(&g_soundSystemLock);
     m_pResources->SetEntryValue(handle, gain);
 }

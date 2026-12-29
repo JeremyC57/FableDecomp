@@ -6,7 +6,7 @@
 #define FABLE_RETAIL_CSTRING_DEFAULT_CTOR
 #include "engine/CString.h"
 // CDebugBreak 0x00C16750 comes from engine/CString.h.
-extern void (__fastcall* g_pfnErrorReport)(const char*);   // 0x0143BB2C
+extern void (__fastcall* g_pfnAssertHook)(const char*);   // 0x0143BB2C
 
 class CUnprovenArrayComparator {          // the libpk container comparator (landed PKCTRArray::Remove model)
 public:
@@ -82,8 +82,8 @@ void PKCTRRedblackTree::Remove(void* owner, void* value)
             {
                 CString s;
                 s << ".\\PKCTRRedblackTree.cpp" << "(" << 368L << ") : " << "Error: Key not found" << "\n";
-                if (g_pfnErrorReport)
-                    g_pfnErrorReport(s.m_pchData);
+                if (g_pfnAssertHook)
+                    g_pfnAssertHook(s.m_pchData);
             }
             CDebugBreak();
         }

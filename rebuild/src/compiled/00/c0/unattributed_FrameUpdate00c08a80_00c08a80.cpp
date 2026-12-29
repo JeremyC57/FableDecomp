@@ -1,3 +1,5 @@
+// Leaf: ?FrameUpdate@CCreatureActionHeroJump_00c08a80@@QAEXXZ
+// Flags: /O2 /Oy /W3 /EHsc
 // CCreatureActionHeroJump_00c08a80::FrameUpdate() -- EH-framed: under a scoped lock over the global @ 0x0143BB14, the object at +0x60 is updated out of line (@ 0x00C15AA0) when present
 // Vendor naming V2 (plan phase 1, header-first): PKCProtectionInstance / PKCCriticalSection come from the shared libpk/PKCProtectionInstance.h (was a local copy).
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x00C08A80, oracle length 93 bytes. Built under /EHsc.
@@ -6,7 +8,7 @@
 // pointer (esi is popped before the branch since `this` is no longer needed). The manifest label
 // is propagated; the class is named by address.
 #include "libpk/PKCProtectionInstance.h"
-extern PKCCriticalSection g_lock_0143bb14;        // 0x0143BB14
+extern PKCCriticalSection g_soundSystemLock;        // 0x0143BB14
 
 
 struct CTarget_00c08a80 {
@@ -21,7 +23,7 @@ struct CCreatureActionHeroJump_00c08a80 {
 
 void CCreatureActionHeroJump_00c08a80::FrameUpdate()
 {
-    PKCProtectionInstance lock(&g_lock_0143bb14);
+    PKCProtectionInstance lock(&g_soundSystemLock);
     if (m_pTarget)
         m_pTarget->Update();
 }

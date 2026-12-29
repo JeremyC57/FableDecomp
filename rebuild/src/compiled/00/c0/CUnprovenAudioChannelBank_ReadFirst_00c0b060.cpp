@@ -7,11 +7,11 @@
 #define FABLE_RETAIL_AUDIOPARAMBLOCK_TABLE
 #include "libpk/PKCProtectionInstance.h"
 #include "libpk/CAudioParamBlock.h"
-extern PKCCriticalSection g_settingsLock;                  // 0x0143BB14
+extern PKCCriticalSection g_soundSystemLock;                  // 0x0143BB14
 
 float CAudioParamBlock::GetInstantaneousGainSendFader(unsigned int fader)
 {
-    PKCProtectionInstance lock(&g_settingsLock);
+    PKCProtectionInstance lock(&g_soundSystemLock);
     if (fader >= 16)
         return 0.0f;
     CRampedParam& gain = m_gains[fader];

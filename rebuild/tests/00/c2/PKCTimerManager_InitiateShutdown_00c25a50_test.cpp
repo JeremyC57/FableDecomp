@@ -6,7 +6,7 @@ static char g_log[256];
 static int g_breaks = 0;
 typedef void (*PFNLOGSINK)(const char* text);
 static void Sink(const char* text) { std::strcat(g_log, text); }
-static PFNLOGSINK g_pfnLogSink = Sink;
+static PFNLOGSINK g_pfnAssertHook = Sink;
 
 class CString {
 public:
@@ -28,8 +28,8 @@ void PKCTimerManager::InitiateShutdown()
         {
             CString line;
             line.Append(".\\PKCTimerManager.cpp")->Append("(")->AppendNumber(33)->Append(") : ")->Append("Shutdown already initiated...")->Append("\n");
-            if (g_pfnLogSink)
-                g_pfnLogSink(line.m_pchData);
+            if (g_pfnAssertHook)
+                g_pfnAssertHook(line.m_pchData);
         }
         CDebugBreak();
     }

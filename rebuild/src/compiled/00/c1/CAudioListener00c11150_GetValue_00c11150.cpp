@@ -15,10 +15,10 @@
 #define FABLE_RETAIL_CSOUNDEVENTMANAGER_LHA_ENGINE
 #include "libpk/CSoundEventManager.h"
 #include "libpk/PKCProtectionInstance.h"
-extern unsigned char g_AudioProfileSection_0143bb14[1];   // 0x0143BB14
+extern PKCCriticalSection g_soundSystemLock;   // 0x0143BB14
 
 float CSoundEventManager::GetPlatform2DGain()
 {
-    PKCProtectionInstance lock((PKCCriticalSection*)g_AudioProfileSection_0143bb14);
+    PKCProtectionInstance lock(&g_soundSystemLock);
     return Platform2DGain;
 }

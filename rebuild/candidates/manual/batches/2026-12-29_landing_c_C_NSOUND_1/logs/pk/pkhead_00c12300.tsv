@@ -1,0 +1,6 @@
+# leaf ?GetItemStatistics@CPanel@@QAEXPAUCPanelItemStats@@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	4	-	n	n	?GetNumItems@CPanel@@QAEKXZ
+NOADDR	NOADDR	-	-	pickany	7	-	n	n	?GetTotal@CPanel@@QBEJXZ
+NOADDR	NOADDR	-	-	pickany	8	-	n	n	?GetItem@CPanel@@QAEPAUCSoundEvent@@K@Z
+NOADDR	NOADDR	-	-	static	8	-	n	n	$L390
+NOADDR	NOADDR	-	-	static	10	-	y	y	__ehhandler$?GetItemStatistics@CPanel@@QAEXPAUCPanelItemStats@@@Z

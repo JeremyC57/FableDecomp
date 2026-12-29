@@ -1,0 +1,45 @@
+0042adb6	TEST_NEEDED	pass	2: 19 lines differ, first: "struct MapEraseState" -> "namespace NUISystem { class CComponent; }" || 4: copy ?deallocate@?$allocator@U?$_Rb_tree_node@U?$pair@QAVCComponent@NUISystem@@PAV12@@std@@@std@@@std@@QAEXPAU?$_Rb_tree_node@U?$pair@QAVCComponent@NUIS... (new) has no home (+2 more)
+004c36c0	NAME_ONLY	pass	1 names changed
+004c66a0	NAME_ONLY	pass	1 names changed
+00528300	NAME_ONLY	pass	1 names changed
+005285d0	NAME_ONLY	pass	1 names changed
+00528b00	NAME_ONLY	pass	1 names changed
+0052de10	NAME_ONLY	pass	1 names changed
+0052df90	NAME_ONLY	pass	1 names changed
+00535160	NAME_ONLY	pass	1 names changed
+00535580	NAME_ONLY	pass	1 names changed
+005e8dd0	NAME_ONLY	pass	1 names changed
+00623a00	NAME_ONLY	pass	1 names changed
+00624080	NAME_ONLY	pass	1 names changed
+00694020	TEST_NEEDED	pass	2: 63 lines differ, first: "void* __cdecl operator new(unsigned int size);" -> "namespace std { template <class InputIter, class OutputIter, class Predicate> OutputIter FABLE_FASTCALL remove_copy_if(InputIter first, InputIter l..." || 4: linker directives (.drectve) differ (+21 more)
+006962c0	TEST_NEEDED	pass	2: 35 lines differ, first: "struct SCountBlock {" -> "namespace NCreatureAction { class CActionEventBase; }" || 4: copy ?ReleaseData@?$CCountedPointer@VCActionEventBase@NCreatureAction@@@@QAEXXZ (new) has no home (+2 more)
+006c7530	NAME_ONLY	pass	1 names changed
+006c7ca0	NAME_ONLY	pass	1 names changed
+006d3ca0	NAME_ONLY	pass	1 names changed
+006d4110	NAME_ONLY	pass	1 names changed
+006e6e50	TEST_NEEDED	pass	2: 27 lines differ, first: "extern "C" void __cdecl free(void* block);" -> "template void std::map<long, CScriptConversation>::erase(std::map<long, CScriptConversation>::iterator);" || 4: copy ??0__false_type@std@@QAE@XZ (new) has no home (+25 more)
+006f0930	NAME_ONLY	pass	1 names changed
+006f0c30	NAME_ONLY	pass	1 names changed
+006f1890	NAME_ONLY	pass	1 names changed
+006f4e40	TEST_NEEDED	pass	2: 94 lines differ, first: "extern "C" void __cdecl free(void* block);" -> "namespace std {" || 4: linker directives (.drectve) differ (+32 more)
+00776f60	NAME_ONLY	pass	1 names changed
+00782f60	TEST_NEEDED	pass	2: 27 lines differ, first: "extern "C" void __cdecl free(void* block);" -> "class CThing;" || 4: copy ?deallocate@?$allocator@U?$_Rb_tree_node@U?$pair@$$CB_KV?$CIntelligentPointer@VCThing@@@@@std@@@std@@@std@@QAEXPAU?$_Rb_tree_node@U?$pair@$$CB_KV?$... (new) has no home (+5 more)
+00783a30	TEST_NEEDED	pass	4: copy ?deallocate@?$allocator@U?$_Rb_tree_node@U?$pair@$$CB_KV?$CIntelligentPointer@VCThing@@@@@std@@@std@@@std@@QAEXPAU?$_Rb_tree_node@U?$pair@$$CB_KV?$... (new) has no home (+4 more)
+00783cc0	TEST_NEEDED	pass	2: 79 lines differ, first: "extern "C" void __cdecl free(void* block);" -> "class CThing;" || 4: copy ??0?$_Rb_tree_iterator@U?$pair@$$CB_KV?$CIntelligentPointer@VCThing@@@@@std@@U?$_Nonconst_traits@U?$pair@$$CB_KV?$CIntelligentPointer@VCThing@@@@@s... (new) has no home (+1 more)
+0079f030	NAME_ONLY	pass	1 names changed
+0079f260	NAME_ONLY	pass	1 names changed
+007e9160	NAME_ONLY	pass	1 names changed
+008131b0	TEST_NEEDED	pass	2: 27 lines differ, first: "extern "C" void __cdecl free(void* block);" -> "template void std::_Rb_tree<unsigned __int64, std::pair<unsigned __int64 const, CGroupMemberData>, std::_Select1st<std::pair<unsigned __int64 const..." || 4: copy ??1?$CIntelligentPointer@$$CBVCThingAICreature@@@@UAE@XZ (new) has no home (+5 more)
+0082efe0	NAME_ONLY	pass	1 names changed
+0082f020	NAME_ONLY	pass	1 names changed
+0082f2d0	NAME_ONLY	pass	1 names changed
+0082f350	NAME_ONLY	pass	1 names changed
+008351b0	NAME_ONLY	pass	1 names changed
+00883230	TEST_NEEDED	pass	2: 27 lines differ, first: "extern "C" void __cdecl free(void* block);" -> "typedef NScreenEffect::CScreenEffectPriorityStack::CScreenFilterEntry::CThingGraphicByPassFlagState CByPassState;" || 4: copy ??1?$CIntelligentPointer@VCThing@@@@UAE@XZ (new) has no home (+6 more)
+00883450	NAME_ONLY	pass	1 names changed
+00990070	NAME_ONLY	pass	1 names changed
+00990190	NAME_ONLY	pass	1 names changed
+009d7630	NAME_ONLY	pass	1 names changed
+009d7a50	NAME_ONLY	pass	1 names changed
+00a21520	NAME_ONLY	pass	1 names changed
+00a21a50	NAME_ONLY	pass	1 names changed

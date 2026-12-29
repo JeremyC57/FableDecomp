@@ -14,7 +14,7 @@
 #define FABLE_RETAIL_CSOUNDEVENTMANAGER_LHA_ENGINE
 #include "libpk/CSoundEventManager.h"
 #include "libpk/PKCProtectionInstance.h"
-extern PKCCriticalSection g_lock_0143bb14;        // 0x0143BB14
+extern PKCCriticalSection g_soundSystemLock;        // 0x0143BB14
 
 
 struct CTarget_00c10ba0 {
@@ -23,6 +23,6 @@ struct CTarget_00c10ba0 {
 
 int CSoundEventManager::GetSampleRate()
 {
-    PKCProtectionInstance lock(&g_lock_0143bb14);
+    PKCProtectionInstance lock(&g_soundSystemLock);
     return (int)reinterpret_cast<CTarget_00c10ba0*>(Resources)->Get();
 }

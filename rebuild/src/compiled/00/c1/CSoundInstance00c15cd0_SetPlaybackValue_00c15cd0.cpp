@@ -4,10 +4,10 @@
 #include "libpk/PKCProtectionInstance.h"
 #include "libpk/CSoundPlayer.h"
 #include "libpk/CInstanceManager.h"
-extern PKCCriticalSection g_lock_0143bb14;  // 0x0143BB14: the module's critical section
+extern PKCCriticalSection g_soundSystemLock;  // 0x0143BB14: the module's critical section
 
 void CSoundPlayer::Stop(unsigned int fadeOutMS)
 {
-    PKCProtectionInstance lock(&g_lock_0143bb14);
+    PKCProtectionInstance lock(&g_soundSystemLock);
     Instances->FadeOutAll((float)fadeOutMS);
 }

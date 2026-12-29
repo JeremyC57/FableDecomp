@@ -37,14 +37,14 @@
 #include "libpk/CSoundEventManager.h"
 void __cdecl operator delete(void* block);
 #include "libpk/CStreamQueues.h"             // the two helpers; their destructors are the compiler's
-extern PKCCriticalSection g_lock_0143bb14;  // 0x0143BB14: the module's critical section
+extern PKCCriticalSection g_soundSystemLock;  // 0x0143BB14: the module's critical section
 
 class CTimerHost { public: unsigned char _body[0x18]; ~CTimerHost(); };   // +0x7C4 (ctor 0x00C25B10, dtor 0x00C25C20)
 
 CSoundEventManager::~CSoundEventManager()
 {
     {
-        PKCProtectionInstance lock(&g_lock_0143bb14);
+        PKCProtectionInstance lock(&g_soundSystemLock);
         StopAllEvents();
     }
     if (Timer) {                           // each clear sits inside its own test (retail places the store before the join)

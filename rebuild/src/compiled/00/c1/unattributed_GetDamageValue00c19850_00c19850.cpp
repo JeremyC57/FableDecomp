@@ -6,10 +6,10 @@
 // Naming (kit C_PKTABLES_4, 2026-12-25): the self was ?GetDamageValue@CDamageQuery_00c19850@@QAEJPAUCHero_00c19850@@@Z.
 #include "libpk/PKCEventTriggers.h"
 #include "libpk/PKCProtectionInstance.h"
-extern PKCCriticalSection g_lock_0143bb14;        // 0x0143BB14
+extern PKCCriticalSection g_soundSystemLock;        // 0x0143BB14
 
 int PKCEventTriggers::GetEntrySubEventCount(CNamedEntry* entry)
 {
-    PKCProtectionInstance lock(&g_lock_0143bb14);
+    PKCProtectionInstance lock(&g_soundSystemLock);
     return entry->GetList()->GetSubEventCount();
 }
