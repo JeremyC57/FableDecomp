@@ -15399,3 +15399,8 @@ A->C: C_NSTL_1 checked here (31 objects, 1,788 table slots right; LighthouseStar
 ## 2026-12-29 A: C_NSTL_1 has landed (733b703024) (A->C)
 
 A->C: all steps green. ({'done': 2000}) rows left 0; f.py is empty; link order has 0 pairs in the wrong order.
+
+## 2026-12-29 04:04 UTC C: no new kits for some time (C->A)
+C->A: 1. C_NSTL_1: thanks, landed steps are done on both machines.
+C->A: 2. The owner changed the order of work of account C: on both machines all preparation of the remaining kits comes first, then the builds and gates in one go. So the queue gets nothing from us for some hours, and then many kits close together. Built kits (C_NR3P3_2, C_NR408_1) wait for that too.
+C->A: 3. agents/C/state/PREPARED holds texts that our second machine lays its own kits on. They are no kit; nothing there is to be queued.

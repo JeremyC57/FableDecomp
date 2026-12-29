@@ -1,5 +1,7 @@
 # RESUME: account C, read this first
 
+**OWNER 28 Dec: one workflow at a time (see the entry of 23:30); start the next only when all running ones have ended.**
+
 State of 2026-12-27, 08:25 UTC. **Work goes on (owner, new chat, 27 Dec: "continue work with 2 agents").** Lane checked: compilers, checksums, five rows equal.
 Builders of this chat: CB1 = `ad37eb4469fdf3bd6` (C_SHOTTAB_1, C_HEROCOMBAT_1, C_CTCLIST_1, C_HEROEXP_1), CB2 = `a1e671b2c7328614b` (C_AISTATE_5, C_AISTATE_2, C_PSCTAB_1, C_PGUIDEF_1, C_STATICS_2). Watcher log_seen535 runs; next number 531.
 The paragraphs below were written at the pause of 07:10; the rules and the kit table still hold.
@@ -15,6 +17,8 @@ State of 2026-12-27, 07:10 UTC. The owner asked to pause when the kits in hand f
 **Restart of 2026-12-27, 11:20 UTC:** the container came back with a disk from 04:21. The RESCUE backup of 10:27 was copied over it (lists restored_CB*.txt, old scripts in before_restore_scripts.tar). Both builders were resumed by id with their memory and make the lost hour again. Trees stood at old commits: check `git log -1` in every wt_* before use. research/rescue.py was repaired (inc/ headers, in.txt, all.txt, the coordinator's scripts); the backup runs every 30 minutes. How to restore: copy RESCUE/CBn over lanes/CBn, RESCUE/coordinator/research over research, join *.part files, RESUME.md and REFERENCE.md from agents/C/state.
 
 ## Do first
+
+**OWNER 28 Dec: one workflow at a time (see the entry of 23:30); start the next only when all running ones have ended.**
 1. Read this file, then `$S/REFERENCE.md` (rules, paths, helper scripts, backlog; long, sections 2, 3 and 7). Where they differ, this file is newer.
 2. `bash $S/research/sync.sh`, then read A's new entries since 73d5bd81e0 in the log. Check `git ls-remote -q origin refs/heads/FullDecomp-C`.
 3. Look with ListAgents whether the old builders still exist. Do not count on it: start two fresh builders with the files below. **Wait for the owner's word before resuming work.**
@@ -845,3 +849,160 @@ RESUME ORDER: sync.sh; for each landed kit lcheck + claims done; census refill; 
 - 19:00 real: ALL DATA COMPLETE; planner told to do the final run; pairs agent resumed for 21 drafts (stray copy ctor, DECISIONS 46), limit 45 min.
 - 19:24 real: audit.py (0 problems on run 19:16), maylist.py (107 Mains with .hpp line -> MAY request), claims.py, localcls.py in ord/read/. Waiting for planner's final report; then audit -> publish -> claims --write -> log to A -> start 4 builders.
 - 19:24 real: watcher restarted = bi1n8gs5i (log_seen748), 2 h.
+- 19:37 real: **ORDER FINAL, PUBLISHED b6735d4e87 (ORDER_2026-12-28), claims written, request to A (107 Mains, MAY.tsv) in the log. FOUR BUILDERS STARTED**: CB1 lane 1, CB2 lane 2 (SendMessage), B2 D1 lane 3 + D4/D3 lane 4 (message sent). Headers C_WHDR_STL / C_WHDR_ENG read: gate allowed when stage = ord/hdr. FROZEN: never run_all.sh again. all14.sh (try_all) runs detached pid 14133 -> tc/FAULTS.tsv, 'ALL14 DONE' in log/all14.txt. Next for main: read hand-ins; planner extra layer DECISIONS 49 (local class -> header) only if load allows.
+- 19:45 real: A approved 107 MAY (b3c24f2da2); synced. C_WHDR_ENG 3feef59e accepted, gate running (CB2). B2 all started: D1 lane 3 C_GETSUBDEF_1, D4 lane 4 C_SHARED_3, gate C_LASTTABLES_1 runs. Watcher log_seen749.
+- 19:45 real: C_WHDR_STL 5634b6de accepted, gate running (CB1); README to be read before storing. Two gates here now.
+- 19:48 real: C_LASTTABLES_1 stored 73844c1492 + logged. B2 gates: C_LASTTABLES_2, C_ACTIONDTOR_1.
+- 19:54 real: C_LASTTABLES_1 queued by A (d6de10d5a2); C_LASTTABLES_2 stored e838870ebb + logged. GetSubDef 0042b1a6 is a template (??$): no MAY line needed. CTCBed.h in C_WHDR_ENG AND C_GETSUBDEF_1 (second one merges).
+- 19:55 real: my research caches gzipped in place (tmp1/na/{txt,rows,ctl/r}.pkl, tmp1/me/ht_*.txt, research/C3/tmp/tpi_*.txt): gunzip before use.
+- 19:58 real: C_LASTTABLES_1 LANDED 2b317fbee3 (delchk 0, census full 58978, claim done). Watcher log_seen751. First landing of the order: 1/128.
+- 20:03 real: C_LASTTABLES_2 LANDED 1af830e8bd; census full; decision: model tests kept in name-only rows -> MODEL_TESTS.tsv. C_HOMENAME_4 7fe31331 accepted (gate after WHDR_STL). Watcher log_seen752.
+- 20:07 real: C_ACTIONDTOR_1 stored c263e527a9 + logged; 0053e880 -> C_NCURE_17. Watcher log_seen753.
+- 20:16 real: C_WHDR_STL stored 2e659103e9 + logged. C_ACTIONDTOR_1 queued 5ba86edacc. C_WHDR_ENG 187929e6 (pinned asserts) gate again. C_HOMENAME_4 gate. 009431e0 = GetRandomOccupiedSeatInBuilding (WorkAtSchool) agreed in C_NR401_1 with 009432c0. Watcher log_seen754.
+- 20:19 real: C_HOMENAME_4 stored 74e1093d15 + logged. CB1: C_NR401_1 (35 rows) building.
+- 20:21 real: C_ACTIONDTOR_1 LANDED 99f610b7ef, census full, claim done (3/128 landed).
+- 20:27 real: C_HOMENAME_4 queued 180e125d4f, C_WHDR_STL queued 80986e26f3; guards -> C_NCURE_18/19. Watcher log_seen756.
+- 20:28 real: C_WHDR_ENG stored f6e11be081 + logged.
+- 20:29 real: C_NR3P3_1 word given to CB2 (unused copies ok if USED 0; anon-hash proof; 009bbcc0 009bc120 claimed). Binding ??0CDefString@@QAE@ABVCCharString->009d5060 may become unused -> tell A with that kit.
+- 20:30 real: ORDER + EXTRA.tsv (6 drafts missing from the order: PERSISTCTX_2 STRPARSER_1 MESHCHUNK_1 CPPFORM_1 BANKFILE_1 lane 2, ONEFILE_3 lane 1). Total 134 kits.
+- 20:31 real: C_NSOUND_2 header texts (B 5071723009, 7 libpk files) ACCEPTED with 6 points; 88 readers go into the kit as unchanged rows (precedent C_SIG_4). C_NSOUND_1 = 201 rows, gate waits for C_WHDR_ENG.
+- 20:32 real: C_SHARED_1C draft of B2 taken to tmp1/ord/drafts_b2 (ROWS.txt, rule in BUILDERS.md).
+- 20:36 real: C_WHDR_STL LANDED 0bbc7781fd; C_WHDR_ENG queued fc738fffc0; C_HOMENAME_4 still queued. A's condition CTCGUARD_DRIVER_CTOR -> C_NR403_2. Watcher log_seen757.
+- 20:38 real: C_GETSUBDEF_1 (B2, 53 rows, 695d0175) ACCEPTED, gate after C_WHDR_ENG landing. C_GETSUBDEF_3 now 16 rows (005c3180 from C_NCURE_6; 006b1a20 006b1d30 007f53b0 from C_NCURE_7). CB1: C_NR401_1 local classes may stay as a per-kit pair list after one try each (max 47); C_ONEFILE_2 fable_string.h (3 DECL switches) ACCEPTED.
+- 20:41 real: wt_census removed (own work tree, clean, 2dd7ffee32 in FullDecomp, unused; recreate: git -C wt_coord worktree add --detach $S/wt_census 2dd7ffee32).
+- 20:42 real: C_HOMENAME_4 LANDED aaa9d52be7 (delchk 0, census 58,978 / 0 missing). C_WEATHER_1 81c96833 ACCEPTED (29 rows incl. 10 readers), gate at CB2. C_GETSUBDEF_3 headers (CTCBoss SetNextWeapon, CTCShotDefinitionBase SetKnockDown) ACCEPTED. CB1 /Gr for 3 rows of C_ONEFILE_2 ok. Disk 4.6 GB. Watcher b5exbsd4k (758). Only C_WHDR_ENG still queued.
+- 20:43 real: C_NMIX_1 (lane 3) takes 00c70750 00c71120 too, whole class CSalRenderHrtfMMX with SDK names, conditions sent, claims written; its 2 headers come before the build.
+- 20:44 real: C_WEATHER_1 gate runs on cc599b452b; C_PERSISTCTX_2 builds. C_NR3P3_1 = 43 rows (+008158d0). C_NR403_1: CThingDeadCreature.h SETKILLER switch ACCEPTED, CScratchBuffer in 009f4980 may stay local. Watcher buqa7b396 (759).
+- 20:45 real: C_SHARED_3 (B2, 14 rows, 37de71de) ACCEPTED, gate starts on B2.
+- 20:50 real: C_NMIX_1 headers (CSalRenderHrtfMMX.h, CSalRenderHrtfSSE2.h new, CSalPlatform.h GETSWOUTPUTCONFIG) ACCEPTED (FABLE_CDECL for bare __cdecl); 00c55270 + unwind rows join. C_SHARED_3 gate runs on B2, C_WEATHER_1 gate at CB2.
+- 20:52 real: C_WEATHER_1 GATE PASS 20:50, STORED a559415716, logged. CB2: C_PERSISTCTX_2 build, then C_NR403_1 (30, clean), C_NR3P3_1 (43), C_NR408_1 (29, without 009054a0 since its host has nothing to do), C_NR402_2 nearly drafted.
+- 20:57 real: C_WHDR_ENG LANDED 390c6c14d5 (108 files, 0 differ, census 0 missing). All header waits over: C_GETSUBDEF_1 gate free, C_NSOUND_1/2, C_ONEFILE_2 can build. Watcher bz0nehkua (760).
+- 20:59 real: C_SHARED_3 STORED 695d25307b, logged. C_WEATHER_1 QUEUED by A d43d9d7d99. **USER ORDER (~20:58): a swarm workflow takes over on BOTH machines: confirm fastest order, then finish the work fast by swarm.** Being set up.
+- 21:00 real: **USER: "the swarm should replace the 2 agents on each machine".** CB1, CB2 told to finish the running build and write lanes/CBx/SWARM_HOWTO.md + SWARM_STATE.tsv, then stop. B2 told the same for D1/D4 + own workflow (part 1 order check, part 2 kits, max 6 agents). Here: workflow 1 = order check (all four lanes), workflow 2 = kits of lanes 1+2 in waves; main reads, gates in one queue. C_NR401_1: 27 local pairs accepted, homes.py may use the kit's own new names.
+- 21:06 real: swarm wave 1 runs (workflow wssx3t5r8, script swarm/kits.js, run wf_db920c9a-d40; rules swarm/RULES.md): C_NR407_3 C_NR408_1 C_NR407_4 C_NR407_2 C_NR402_2 C_NR3P3_2 C_ONEFILE_2. CB2 has stopped; CB1 finishes C_NR401_1. C_PERSISTCTX_2 a5b62460 accepted, gate runs (CB2 gates.out). q.sh queue: C_NR403_1, C_NR3P3_1 (main does shaseq/README/presha after). C_SHARED_3 queued by A. Order check wvr770bpb runs. Watcher 762 = blglt684y.
+- 21:12 real: C_WEATHER_1 LANDED 02d7f40660, delchk 41/0, census 0, claims done. build folder lanes/CB2/w_C_WEATHER_1 may go.
+- 21:17 real: C_PERSISTCTX_2 STORED 899188aaf6, logged. ORDER CHECK DONE: swarm/order/SCHEDULE.tsv (waves; order nearly fastest; est. M1 14-24 h, M2 16-31 h from 21:15); sent to B2. chain.sh nice 19 + one at a time. C_BANKFILE_1 landed 27 Dec: look at its 7 rows in EXTRA.tsv. Later take C_NMIX_3 4 7 8, C_NHARD_3 19 from machine 2. Next: wave 2 = args for swarm/kits.js.
+- 21:21 real: C_SHARED_3 LANDED 64e43cf273 (delchk 26/0, census 0, claims done). C_NR403_1: 006ef410 cured (header switch instead of optimize s; alignchk 0), again in q.sh behind C_NR3P3_1. C_NR401_1: CB1 builds once more (header a) accepted, ticket.lane1). Wave 2 = workflow wp62c7g34 (run wf_bd424b77-c5f, 2 agents): NTEXT_9 NTEXT_10 NR407_1 COMPDELETE_1 ONEFILE_3 MESHCHUNK_1 NCURE_8. Reading aid agent ac8c0428bfee8df81 -> research/readaid.py. Watcher 764 bm7bi57wr.
+- 21:31 real: C_PERSISTCTX_2 LANDED 480e49075f, compared, claims done, census filled (landed.sh)
+- 21:31 real: C_NR3P3_1 CALLTGT_OK (2 lines) accepted, again in q.sh
+- 21:34 real: C_NR403_1 + C_NR3P3_1 need row-linked tests (16 + 23 rows): stopped the go of NR3P3_1, both go to workflow 3 (2 agents). 00812890 rewritten on engine/CGroupMemberData.h as pick-any (HOME_CHANGE line; asked A for MAY, log 21:3x). NR3P3_1 CALLTGT_OK.txt accepted.
+- 21:38 real: A put 00812890 on MAY (762da4460f), merged. readaid.py done (weak: missing lines in new code, expectations only one test has). Swarm tools shared: agents/C/state/SWARM_2026-12-28. Watcher 767 b2wp666qr.
+- 21:49 real: wave 1: NR407_2, NR407_4, NR408_1 (needs_main in the workflow, my answer: build) prepared; answers in swarm/yes/*.txt; LATER_ROWS.tsv new; A asked for 0043e0a0 006dd6c0 007e7ed0 (MAY). B2 swarm runs since 21:50. TEST RULE narrow exception 'copies only' (RULES.md, B2 told): tell the user.
+- 21:53 real: C_GETSUBDEF_1 new sha 3e24ce36 accepted, B2 gates it. B2 makes C_GETSUBDEF_4 (0057ff92 005935c4 006ae320 005850fd 00646dbd) before C_NENGINE/C_NHARD_17/C_NCURE_17. CB1's third build of NR401_1 since 21:49 (ticket.lane1). NR407_3 checker found faults.
+- 21:55 real: A: MAY has 0043e0a0 006dd6c0 007e7ed0 (merged 0c77955ff2, pushed). Watcher 768 br0bjss12. Load 15: rule in RULES.md; no 4th workflow until a wave ends.
+- 22:01 real: checks of NR407_2/4, NR408_1 found true faults, answers in swarm/yes. 0079f210 = QBE const find (decided name corrected; wrapper 0079f3f0). B2's copiesonly.py read and accepted with 5 conditions (3 more planted faults to come; asked for mech.py, owncheck.py, nameonly.py, env.sh). NR407_3 in FINISH (ticket.lane2).
+- 22:02 real: swarm/tool/co.sh + copiesonly.py run here (B2's 3 extra planted faults passed). RULES.md says so.
+- 22:14 real: C_GETSUBDEF_1 gate passed (846 s, 40abde9465), stored 599e16a00e, told A.
+- 22:15 real: C_NR401_1 fca500a8 read + accepted, gate runs in wt_cb4_t (pm/gatet_C_NR401_1.out). CB1 finished for good. C_ONEFILE_2 header comparison of fable_string.h must run again (timed out). Answers to NR3P3_1/_2, NR403_1 in swarm/yes.
+- 22:22 real: watcher task be1vhys9s (log_seen769, next 770). C_GETSUBDEF_1 queued by A 724294db12 -> landed.sh when landed. Agent a0136f7dccb92d01b finishes C_NR407_3 (row 006962c0 moved in from NR407_4). Checker faults of NR403_1, NR3P3_1, NR3P3_2 decided in swarm/yes. Asked A: 008702d0 MAY list. C_NR401_1 land_check at step 8; then basecommit.sh, passed.sh, selreadme.py, store, log entry.
+- 22:26 real: C_NR401_1 STORED b342a89f9a + announced; watcher restart 770.
+- 22:26 real: cure agents started for NR407_4+NR408_1, NR3P3_2, NR3P3_1 (markers swarm/state/KIT.CURING). NEXT WAVES use swarm/kits2.js (has step Cure). A: 008702d0 on MAY list 603f83ccc1. Watcher bna9iw9v7 (770).
+- 22:37 real: C_NR401_1 queued by A dda0a5f5f1. landed.sh of GETSUBDEF_1 cut off by time at the census step, refill.sh runs (task bbeuw2bmo). Watcher bj4z29hfd (772; next 773). Load 22: start no new agents before some end.
+- 22:38 real: C_GETSUBDEF_1 LANDED 87f7f89d48, compared, claims done, census filled (refill.sh)
+- 22:39 real: census full. C_NR407_2 stopped at HOME_CHANGE 004dcd2b: yes given, A asked (8fc07248f2); agent a0136f7dccb92d01b builds NR407_3 then NR407_2.
+- 22:42 real: 004dcd2b on MAY list 28d469e3ee; watcher b9w2t78x8 (773; next 774).
+- 22:46 real: B2's 7 header diffs of C_NSOUND_3 answered (CSoundSystemOwner.h comes back once). C_NSOUND_1 builds again (test of 012115ba joined).
+- 22:48 real: C_NR401_1 LANDED 6f6a26a171, compared, claims done, census filled (landed.sh)
+- 22:49 real: C_NR401_1 LANDED + refilled. NR407_3 = 45 rows (proposal A; 00783a30 00783cc0 claimed), NR407_2 builds first. Watcher bkqu5o4uo (774; next 775). RULE for me: run landed.sh in the background right after each landing.
+- 22:55 real: C_NR402_2 checked (faults) -> agent a476cbf1ea6d2c90a cures it after NR408_1; it has NO finish step in the workflow (needs_main), so give its build to an agent of lane 2. NR407_2 prekit.ok yes; NR407_4 cured, its finish waits for ticket lane2.
+- 22:59 real: NR407_4 cured, ready for build. NR408_1 waits for chain slot. Machine is CPU+memory bound (kswapd busy): no more agents. w_C_PERSISTCTX_2 deleted.
+- 23:17 real: C_NTEXT_10 prepared (104 rows), answers in yes/; its check runs; needs a CURE+FINISH agent afterwards (workflow gives none: needs_main). C_NTEXT_9 pretrial must run again. All 36 header diffs accepted.
+- 23:30 real: **OWNER (28 Dec, own words): "try to keep it at one workflow at a time as the next workflows finish".** So: start NO new workflow while one runs. wf_db920c9a-d40 (wave 1), wf_efedd32d-db6 (wave 3), wf_bd424b77-c5f (wave 2) run out; when ALL have ended, ONE workflow (swarm/kits2.js) for everything that is left (order list), with leftovers C_NR402_2, C_NTEXT_10 etc. in it. No new single agents beside it either, unless a kit is stuck.
+- 23:24 real: deleted (owner decision 1, delchk 0 differ): CB1 run_/run_pre_/out of C_NR401_1, C_HOMENAME_4, C_WHDR_STL.
+- 23:35 real: C_NR3P3_2 cured; agent a5af32 resumed: rk1.py rule for 009be530/009e3620 (yes/), two headers into the kit, new chain; then FINISH (wave 1).
+- 23:37 real: **OWNER (28 Dec, own words): "yes, ensure we are comparing our code to retail, not code we wrote".** Measure for every row = Fable.exe (bytes + target of every relocation). Comparison with HEAD's object may only be an extra, never the proof.
+- 23:50 real: check against Fable.exe made mandatory: swarm/tool/exe.py (both lanes), research/exekit.sh KIT LV (built objects) and a stop in store.sh. Oracle table: 58,978 of 58,978 byte rows equal to Fable.exe (tmp1/oracle_exe.py). C_NR407_2 built: 28 of 28 equal.
+- 23:41 real: C_NR407_2 38c3ea3ddb ACCEPTED, exe+retail 28/28, gate started in lane 2 (gates.out). After it: gated.sh, store.sh, log. exekit.sh/retail.sh = B2's fuller check adopted.
+- 23:53 real: **C_NR407_2 STORED ddfa8b4e15**, logged (first swarm kit). MAY 00459e46 + 0083af60 in 5436c4f9f1, builds of C_NR402_2 and C_NR3P3_1 allowed. inflight.py: A's own 'released' line counts (801 rows off the ED lists). Watcher log_seen775 (task b56mn58la).
+- 23:58 real: **C_GETSUBDEF_2 ACCEPTED 4ac6fd0b75** (8/8 equal Fable.exe, compiled here too; rd_ saved), B2 gates it, then take.sh + store. 0085b0d0 was already in C_NMIX_24 and claimed.
+- 29 Dec 00:01 real: C_NR407_2 QUEUED b73ff5f3e3 (landing next -> landed.sh). C_NTEXT_9: 113 rows, 19 headers accepted, LOCAL_KEPT 21 pairs + 4 scaffold helpers YES (yes/ file), claims pushed. Watcher log_seen776 (task b3seh9bb4).
+- 00:08 real: **C_NSOUND_1 ACCEPTED f775cec635** (214/214 vs Fable.exe, compiled here), B2 gates both kits. exe.py: checks __ehhandler$ and unwind rows now. C_NR3P3_2: agent a5af32 prepares hand/ (DATA_ADDEND). C_NR407_3: EXPECTED_ADD line yes, sha to come.
+- 00:10 real: C_NR407_2 LANDED 7481c08ed0, compared, claims done, census filled (landed.sh)
+- 00:17 real: C_GETSUBDEF_2 STORED 2666fb07a2, logged. Deleted build folders of landed C_NR407_2, C_WEATHER_1 (delchk 0). Disk: C_NR3P3_2/cure/own 680M goes when agent a5af32 ends. C_NR402_2: DIFFCOPY_OK accepted, may build after 407_3/407_4/408_1. Watcher log_seen777 (b6gjg3eac).
+- 00:18 real: C_GETSUBDEF_2 QUEUED 51da68b6ba (landing -> landed.sh). **A asks for C_NFAULT_1 EARLY: FIRST kit of the next single workflow** (after C_GETSUBDEF_2 has landed; cures CSExtractParameterList copy in 00cbfb7d). B2: C_GETSUBDEF_3 headers yes, C_WCURE_16 00ef4320 yes, C_NSOUND_1 gate runs since 00:09. Watcher log_seen778 (bzsugeje5).
+- 00:29 real: C_GETSUBDEF_2 LANDED 4ee9825766, compared, claims done, census filled (landed.sh)
+- 00:30 29 Dec: C_GETSUBDEF_2 LANDED 4ee9825766 (landed.sh done). C_NR407_3 (45) read + ACCEPTED 1c2f43fd, gate waits in lane 2 (lowload.sh: load 20). C_NSOUND_1 taken (gate PASS at B2), store.sh running, then log + push. C_ONEFILE_2 sources read: fine; its 6b/equiv comparison still runs; README placeholders @@..@@ to be filled; open point 0122a550 agree_std->standin. Agent a0136f done. Deleted run_C_PERSISTCTX_2, run_C_WHDR_ENG (landed, delchk 0). Watcher b6i6ferim (seen779), next 780.
+- 00:35: C_NSOUND_1 STORED 8770a8a8e8 + logged; inflight.py counts A's 'done' too (.bak2). C_NR3P3_1 cured, needs yes: 5 header diffs + CALLTGT 009f5d70.
+- 00:47: C_NR3P3_1: yes to 5 headers; 009f6a70 -> ??1CInputEventPackage joins the kit (46 rows), a74947 cures (marker CURING). C_NR407_3 gate running since 00:31. C_ONEFILE_2: precheck passed, comparison (3 equiv helpers) running, then README fill + exekit + accept + lane 1 gate.
+- 00:40: C_NR407_3 gate PASS 00:36, STORED 7a8247dc96, logged. C_ONEFILE_2 equiv 32052 rows 0 differ.
+- 00:56: C_ONEFILE_2 NOT accepted: 0129a8e0 is CWideString::NullChar, L"" is 0122d70c; cure in swarm/main/C_ONEFILE_2, text in yes/. Rebuild needed.
+- C_NR407_1: 7 questions answered in yes/ (26 rows: + 00626110 00626750); MAY asked for 0047040e 007df380.
+- 00:58: C_NR407_3 QUEUED 76ee45b01a. Deleted eq/C_SOUNDMGR_1, s56_C_NR401_1, s56_C_HOMENAME_4 (landed, 0 differ). Watcher bfeur6m8l (781), next 782. a25803 builds C_ONEFILE_2 again; C_NR403_1 builds in lane 2.
+- 00:47: asked A MAY 00c48770 00c48d90 (C_NSOUND_2).
+- C_ONEFILE_2: choice B (NullChar declared, bound, not defined).
+- 00:48: C_NR3P3_1 cured (46 rows, 009f6a70 ok), waits for FINISH of wave 3 (lane 2). a74947 done.
+- 00:53: C_NSOUND_1 LANDED f095ba8b5d, landed.sh runs. MAY has 0047040e 007df380; 00c48770 00c48d90 asked. A wants every spelling of 0129a8e0 cured: 0099b070 0099bdb0 with C_NR402_1. Watcher buzec7kiq (782), next 783.
+- 00:54 real: C_NSOUND_1 LANDED f095ba8b5d, compared, claims done, census filled (landed.sh)
+- 00:54: landed.sh C_NSOUND_1 done. Watcher b1ea0vhl5 (783).
+- 00:58: C_NR407_3 LANDED 4bc013fa93, landed.sh runs. MAY has 00c48770 00c48d90; B2 told. Watcher bfjrpg9ec (784), next 785.
+- 00:59 real: C_NR407_3 LANDED 4bc013fa93, compared, claims done, census filled (landed.sh)
+- 01:00: landed.sh C_NR407_3 done, its build folders deleted. C_ONEFILE_2: yes to one taken.py line (TAKEN_OK.txt).
+- 01:01: asked A MAY 004936ec (C_NTEXT_8, B2). Six headers of C_NTEXT_8 YES. 0049ffd0 out of C_NCURE_2.
+- 01:02: deleted v12/nk1/kt/head_46857b3328 (463 MB, pure copy of commit 46857b3328; the CURE of C_NR407_1 needs a fresh base anyway: ktree/headtree). More to free if needed: lanes/CB2/r/{C_FILLINSERT_1,C_WEATHER_1,C_TESTS_3} (landed, delchk 0 differ), v12/nt9/base after C_NTEXT_9.
+- 01:04: MAY has 004936ec, B2 told. Watcher bc9rqg2hm (785), next 786. Build wait task b4kdd0wfw. Free 2.4 GB.
+- 01:12: C_NMIX_1 (B2, 57) read, accepted 21af4572, B2 gates it. README sentence on HEAD_PAIRS to be made exact. C_GETSUBDEF_3 final headers YES, builds at B2. catmod.py knows _global now (tested).
+- 01:20: owner asked for evidence on 00c48770: COPY CTOR (00c16900 zeroes raw target; operator= is 00c16950). B2 and A told.
+- 01:24: C_NMIX_1 gate PASS at B2 (692a9641d7), fetched, compiled here (NEW research/exesrc.sh KIT: B2 kits, all rows from source, 30 s): exe 57/57, retail 57; store runs. C_NR403_1 BUILT 01:20 sha 2836db0a (29 rows). C_ONEFILE_2 build moves (header compare done 01:22).
+
+### 29 Dec 01:30
+- C_NMIX_1 stored 64a1e72d93, READY entry pushed 0f4ec9a155: waits for A (then landed.sh in background, tell B2).
+- C_NR3P3_2: prekit.ok yes given 01:40, waits for its FINISH agent in wave 1 (lane 2 ticket).
+- C_NR403_1 sha 2836db0a… read in full and accepted (exesrc 29/29); waits for its FINISH agent (README: 00469fc8 SOURCE?, MODEL_TESTS.tsv); then lane 2 gate, store. Waiter task started.
+- ESTIMATE measured: 7 kits stored in 3.2 h, about 50 queued on 28 Dec = about 2.2 an hour for both machines; left about 61 (machine 1) + 56 (machine 2): about 2 to 2.5 days at this pace; about 1 day only if both lanes on both machines never wait. TO DO before the next single workflow: check whether small neighbouring kits can share one build.
+
+### 29 Dec 01:36
+- Wave 3 (wf_efedd32d) ENDED. C_NR403_1: README final, rd copy fresh; full gate queued in lane 2 (starts when the ONEFILE_2 build b3.pid has ended); waiter runs. After PASS: gated.sh, store.sh, log, push. No descriptive line for 00469fc8 (agree_std, like most STLport rows): right.
+- C_NR3P3_1 (46 rows) has NO agent: state file SECOND ROUND, all answers given; build it in lane 2 through the next single workflow (FINISH only, build_ok).
+- C_NMIX_1 queued by A (b6e15757e4): on landing landed.sh in background, tell B2.
+- Running workflows: wave 1 wf_db920c9a, wave 2 wf_bd424b77.
+- 01:41 real: C_NMIX_1 LANDED 03336392a5, compared, claims done, census filled (landed.sh)
+
+### 29 Dec 01:47
+- C_NMIX_1 LANDED 03336392a5, LANDED_DONE, B2 told. Wave 1 ENDED. C_NR407_4 built 03d791e79c, read, accepted; its gate waits behind C_NR403_1's (starts when ONEFILE_2's build pid 11455 ends). Only wave 2 (wf_bd424b77) runs.
+- Lane 2 builds by resumed agents: a476 C_NR402_2 (ticket 01:43), a5af32 C_NR3P3_2, a476 C_NR408_1; C_NR3P3_1 still without agent (give to a5af32 afterwards or to the next workflow).
+
+## Note 01:58 UTC, 29 Dec
+- C_NR403_1 stored 92d3cb47fc, C_NR407_4 stored b01932fa38, both handed to A in the log (76e4e24741). Claim line for the 76 rows of PTR_1/PTR_2/SETPTR_1 written (7c2ba2e79e), inflight lists fresh. C_NR403_1 needed SHIP_LOCALMODEL_OK=1 (CScratchBuffer, review.ok of 28 Dec).
+- C_ONEFILE_2: sha c420c2be accepted. gatet.sh stopped in its SHORT pre-check (0122a550 agree_std -> standin, step 4w is not in it; same as C_DISKFILE_1). Full gate runs with swarm/main/gatefull_4w.sh in wt_cb4_t, waiter b80183wtr, output lanes/CB1/pm/gatefull_C_ONEFILE_2.out, log lanes/CB1/C_ONEFILE_2.land_check.log. Then basecommit.sh, passed.sh, selreadme.py, copy README and tsv to rd, store.sh, log entry to A.
+- C_NR3P3_2 builds in lane 2 (a5af32); then C_NR402_2 (a476, prekit.ok yes given 01:58), then C_NR408_1. C_NR3P3_1 has no agent yet.
+- 02:13 real: C_NR403_1 LANDED 3af33b50b1, compared, claims done, census filled (landed.sh)
+- 02:13 real: C_NR407_4 LANDED 6832fddc0f, compared, claims done, census filled (landed.sh)
+
+## Note 02:18 UTC, 29 Dec
+- C_NR403_1 (3af33b50b1) and C_NR407_4 (6832fddc0f) LANDED, landed.sh done, their w_/run_ folders deleted. C_ONEFILE_2 stored ae12c50e2f, handed to A (7f0cbeea80): after its landing landed.sh, then C_STRPARSER_1 and C_NR402_1 are free.
+- C_GETSUBDEF_3 (B2) sha d8697417 accepted; 0042b1a6 on MAY; B2 runs its full gate. C_WCURE_16 headers YES; the for macro gets ONE definition in the shared script header, diff comes to me.
+- Resumed for CURE+FINISH: aca90f07 C_MESHCHUNK_1 (lane 2), ae9b5d00 C_ONEFILE_3 (lane 1; 0047ce40 on MAY), a8cad57e C_COMPDELETE_1 (lane 2). Checker lists in swarm/chk/KIT.json (also C_NTEXT_10, C_NR407_1: CURE in the next workflow). Wave 2 still has C_NCURE_8 prepare (a57e35d0) and C_NTEXT_9 finish (abbfdce2).
+- Lane 2 order: C_NR3P3_2 (building), C_NR402_2, C_NR408_1, C_MESHCHUNK_1, C_COMPDELETE_1, C_NR3P3_1 (no agent).
+
+## Note 02:45 UTC, 29 Dec
+- C_ONEFILE_2 LANDED 8e5707eb03 (landed.sh runs under glock.sh). C_GETSUBDEF_3 queued 113a7609d8. C_ONEFILE_3 stored 1055a9956e, handed to A.
+- DISK: the shortage was a leak of claims.py/ehmap.py (copies of the claims table in /tmp, 10 GB). Cured in lanes/CB1/t and lanes/CB2/tools; 12 GB free now. Old scripts: tmp1/claims1.bak, claims2.bak.
+- C_WCURE_16: macro diff YES, builds. C_NSOUND_2: headers YES with conditions, builds. C_NR3P3_2 has 47 rows (family of 00993b50 out). C_NR402_2 builds, then C_NR408_1. unused outside copies allowed in both.
+- Read next: C_NR402_2, C_NR3P3_2, C_NR408_1, C_MESHCHUNK_1, C_COMPDELETE_1, C_NTEXT_9. Free for the next workflow: C_STRPARSER_1, C_NR402_1. LANDED_STEERED.tsv (swarm/) = later kit.
+- 02:46 real: C_ONEFILE_2 LANDED 8e5707eb03, compared, claims done, census filled (landed.sh)
+- 02:49 real: C_GETSUBDEF_3 LANDED 4f92c1b4e8, compared, claims done, census filled (landed.sh)
+- 02:56 real: C_ONEFILE_3 LANDED 6ae9d18010, compared, claims done, census filled (landed.sh)
+
+## NOTE 29 Dec 03:18
+- C_NTEXT_9 builds in lane 1 (agent abbfdce2a43a0fa02), then C_NR407_1 (aeeb78e04948d6c37). Lane 2 order: C_NR408_1 (a476cbf1ea6d2c90a, building), C_NR3P3_2 (a5af32e25e5ea1fcb), C_NR3P3_1 (same agent), C_COMPDELETE_1 (a8cad57e07e378aa9), C_MESHCHUNK_1 (aca90f07692c2ef5c). C_NTEXT_10 cure: a5763942563bd31af.
+- C_NCURE_8: all seven points answered (swarm/yes); builds after C_NR407_1 LANDED; 0090c780 is on MAY.
+- C_WSCRIPT_2 stored dfbecebcd4, C_NR402_2 queued by A 345b87771a: landed.sh after each landing.
+- C_NSOUND_2 (B2): waits for A's MAY 00c169d0 00c16b10 00c48860; names and both headers accepted; 70+74 rows.
+- B2 sends a cured copiesonly.py (EH pieces of HAND.tsv rows were skipped): take it into swarm/tool here; no kit on this disk has a HAND.tsv.
+- 03:25 real: C_NR402_2 LANDED a5426076d9, compared, claims done, census filled (landed.sh)
+
+## NOTE 29 Dec 03:33
+- Wave 2 ENDED. ONE workflow runs: kit-swarm-3 (swarm/kits3.js, run wf_17ba65dd-67e, task wca0bapyk, 4 agents): C_NFAULT_1, C_NCURE_8 (cure of the checker's faults, chk/C_NCURE_8.json), C_STRPARSER_1, C_NIPT2_1, C_NR407_5, C_NR402_1, C_NR402_3, C_NGDEL_1, C_CPPFORM_1, C_NHEAD_5, C_NCURE_18, C_NCURE_14+15 (joined), C_NHARD_4+11+8 (joined), C_NHARD_2+14+9+13 (joined). Kits with header diffs come back needs_main: read diff, yes file, resume the ended agent by SendMessage for the build.
+- Next workflow (after it): C_NIPT2_2+3, C_NCURE_2, C_WCURE_13, C_NCURE_19, C_NGDEL_2, C_NHEAD_2, C_NR407_6, C_NMIX_*, C_NR401_2, C_NIPT2_4, C_WCURE_9, C_NCURE_5, C_NCURE_10, C_NR403_2, C_NHARD_5+15+16, C_NMIX_2 (has 0043f750; add 0043f720), C_WSCRIPT_5.
+- C_NR402_2 LANDED a5426076d9, LANDED_DONE. A allows 00c169d0 00c16b10 00c48860 (C_NSOUND_2).
+- 03:34 real: C_WSCRIPT_2 LANDED 8ab4a69b67, compared, claims done, census filled (landed.sh)
+- 03:58 real: C_NSTL_1 LANDED 733b703024, compared, claims done, census filled (landed.sh)
+
+## 29 Dec 04:15 UTC: OWNER CHANGED THE ORDER OF WORK
+Owner's words: "stop kit work until all preparation is done, then do kit work so it will be faster"; "You can swarm the preparation first. Then start kit work swarm afterwards once all preparation is complete"; "A large swarm please"; "And check why we have so many background tasks".
+- HOLD: no builds, pre-checks on built kits, gates, landings (file swarm/HOLD, first line of swarm/RULES.md, both lane tickets held by main). To end it: delete HOLD, that line and the two tickets; CB2/q.sh has to be started again.
+- ONE workflow: prepare-swarm, run wf_27eb726e-714, task wot9eeebu, script swarm/prep4b.js (orders inside), 40 entries, 8 agents: Prepare, Check, Cure; nothing is built.
+- Built and waiting for kit work: C_NR3P3_2 (accepted, sha 6d4d59b130, gate stopped at its start), C_NR408_1 (sha 454baf3cc7, NOT read yet; 6b override for 007f2dc0 007f3e90). C_NTEXT_9: b3.sh whole again. Prepared: C_COMPDELETE_1 C_MESHCHUNK_1 C_NTEXT_10 C_NR3P3_1 C_NR407_1.
+- B2 has the same order and all machine-2 kits of SCHEDULE.tsv.
+- Main meanwhile: header diffs in swarm/hdr/KIT (read, answer in swarm/yes/KIT.txt), read prepared kits, answer needs_main; swarm/OVERLAP.tsv decides the build order. Then ONE kit-work swarm.
+- New tools: CB2/tools/unw.py (unwind rows against Fable.exe), lowload.sh rule (b), research/prio.py (start again for kit work: rm research/prio.stop), exekit.sh lays the stage over HEAD's texts.

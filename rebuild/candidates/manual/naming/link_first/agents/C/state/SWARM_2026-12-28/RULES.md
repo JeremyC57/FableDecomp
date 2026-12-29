@@ -1,3 +1,5 @@
+**HOLD since 04:01, 29 Dec. Owner: stop kit work (builds, pre-checks on built kits, gates, landings) until ALL preparation is done; then kit work. Preparation, checks and cures go on. A FINISH step returns at once with state waits_for_main and the words HOLD; it builds nothing and does not wait. (file swarm/HOLD; ends when main deletes it.)**
+
 # Rules for every agent of the swarm (main, 28 December 2026, 21:10)
 You make ONE kit. You know nothing of the project's past: read, in this order, this page; the HOWTO of your lane (lanes/CB1/SWARM_HOWTO.md for lane 1, lanes/CB2/SWARM_HOWTO.md for lane 2);
 your kit's lines in lanes/CB?/SWARM_STATE.tsv; tmp1/ord/BUILDERS.md, DECISIONS.md; tmp1/cp/COOKBOOK.md sections 14 to 19. S=/tmp/claude-0/s/912842151751/scratchpad.
@@ -66,3 +68,22 @@ State facts with the log they stand in. What was not run is called not run. Ques
 - Lane 1's own trial compares with HEAD's object (obj_old): exe.py is run in addition for every kit of lane 1.
 - main runs research/exekit.sh on the gate's objects; store.sh refuses a kit without it.
 - `bash $S/swarm/tool/retail.sh KIT SRC OBJ ROWS [NAMES.tsv ..]` (absolute paths) goes further: exception tables, strings and unwind blocks too. Both must say every row EQUAL. co.sh calls a row NAME_ONLY only when it also equals Fable.exe.
+
+## Script rows: the original loop form (29 Dec, proven in FableWin.exe 0x03AEEE49 and on four rows)
+The script units were compiled with `#define for if(0){}else for`. An endless loop is `for (;; Game.NewScriptFrame()) { if (IsActiveThreadTerminating()) return; .. }` with one more terminate check BEHIND the loop. Try this form FIRST when a script row expands ~CScriptThing (or another destructor) that Fable.exe calls; it replaces inline_depth pragmas, helpers and named variables. HEAD's `while (!IsActiveThreadTerminating())` is not the original.
+
+## Lessons of the second wave (29 Dec 03:30): all seven kits had faults in the check
+- Name every helper, specialization, pragma or switch the kit ADDS to a row, in the README on top and in your answer, with the measurement (what the row or copy is without it). "Fidelity: scaffolding" text that HEAD does not have is a question to main, never a silent cure. First look how the landed HOME of that copy gets its bytes, and use its text.
+- "Right behind", "in the middle of", counts (tests, classes, controls), switch tables: read them again in Fable.exe or count them by script from the final files; a script that searches source text must leave comments out.
+- Copy controls.tsv, MODEL_TESTS.tsv and logs into the kit AFTER the last run. A list older than the last run is a fault.
+- For EVERY local class: is there a shared header (also stlport/, campfire_types.h, fable_string.h, NEntityEvents_*.h)? One try, result in LOCAL_KEPT.tsv.
+- A header diff that changes after main's yes needs a new yes.
+- copiesonly.py / retail.sh now also reads EH code and tables (cured 29 Dec 03:22); exe.py does not. Both stay needed.
+- Joined kits (KIT_A+KIT_B in one order): one folder, one README, one stage under the FIRST kit's name; the README says which orders it holds.
+
+## Preparation swarm (main, 29 Dec 04:10; owner: all preparation first, then all kit work)
+- Up to 8 agents work here at once and nothing is built. So no step waits for a build and none is made; "chain" or "pretrial" to its good end word is the goal.
+- Heavy comparisons (all readers of a header, equiv_check, hdreqd) run ONCE, at the end, under `flock swarm/reader.lock` and `nice -n 19`; never one per edit. A background script ends by itself; no script waits for a ticket or a landing.
+- Many kits are prepared before the first lands. Before you change a SHARED header, look for `swarm/hdr/*/<Header>.h.diff` of another kit. If there is one, lay your switch on top of its text, and write one line into swarm/OVERLAP.tsv (`>>`, tab: file, first kit, second kit, what). The same for a row or test file that another kit's folder has already changed.
+- Do not declare a function twice behind two switches: use the switch of the other kit's diff.
+- Write the state file early (folder, rows, what is done, what comes next) and after each large step.
