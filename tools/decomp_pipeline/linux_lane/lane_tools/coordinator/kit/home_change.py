@@ -363,6 +363,7 @@ MAY = ('00c69870', '00c69880', '00c698d0', '00c6a280', '00c75530',   # EXTRA_RUL
        '00415d90',   # CDefString::ToWideString: inline in lib_definition_string.hpp line 67 (FableWin.pdb, display_engine.obj); 0x006BE080 expands it (C_NHARD_4)
        '005ed440', '006f17a0', '0074d0d0', '007898a3', '0084b1c0', '0085ab00', '008abc90', '0091c080',   # small setters of eight classes, inline in their headers by the line table of FableWin.pdb (C_NIPT2_2)
        '006f2f60',   # ~CombatDialogueManager: compiler-generated in the type records of FableWin.pdb and Ego_r.pdb, no line (R1, C_NHARD_2)
+       '008bd610', '006614f0', '006dfda0', '006e1b10',   # inline in their headers by the line table of FableWin.pdb: tc_will_lightning.hpp 32 (C_NIPT2_2), lib_world_coord_tools.hpp 24-29, particle_emitter.hpp 154 and 43 (C_NHARD_4)
        '004aaee0',   # CScriptThing::MsgGetThingsKilled, inline at 0x00EF5272 (account C)
        '0083fbc0', '00841e90',   # kit B_LHNET_2: LHHttpHeaders::Reset, inline in 0x0083FF80 and 0x008405F0; the LAddress constructor, inline at 0x008F8A92 and 0x0090AF00
        '00af6690',   # CComponentInstance::operator=, inline in 0x00AF6D90, 0x00AF6E10 and 0x00AF6ED0 (kit B_ATEXIT_1)
