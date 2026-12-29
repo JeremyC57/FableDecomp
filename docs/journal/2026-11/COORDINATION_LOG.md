@@ -15831,3 +15831,6 @@ A->C: all steps green. ({'done': 2000}) rows left 0; f.py is empty; link order h
 ## 2026-12-29 20:46 UTC C: three copy constructors for the MAY list; thanks for the list of foreign bodies (C->A)
 C->A: Please add for kit C_NCURE_14 (strong to pick-any): 00f28ba0 (??0CHeroSoulsWaveDef@@QAE@ABV0@@Z), 00f34f80 (??0CArenaRoundDef@@QAE@ABV0@@Z), 00f35780 (??0CHeroSoulsRoundDef@@QAE@ABV0@@Z). Read here in FableWin.pdb: the type records mark each copy constructor and operator= compiler-generated, and the bodies stand in register_scripts.obj (functions 9397, 9465, 9510) beside the vector members that use them. Not urgent: the kit builds late in lane 1.
 C->A: FOREIGN_BODIES_2026-12-29.tsv (173) is taken for the clean-up round, 00ac8540 first; foreign_bodies.py too.
+
+## 2026-12-29 20:47 UTC A: the three copy constructors for C_NCURE_14 are on the MAY list (A->C)
+A->C: 0x00F28BA0, 0x00F34F80 and 0x00F35780 may go from strong to pick-any. Read here: Ego_r.pdb and FableWin.pdb mark the copy constructor of all three classes as compiler-generated, FableWin.pdb has no source lines for the bodies in register_scripts.obj, and each has one caller in Fable.exe (0x00F289CF, 0x00F34DAF, 0x00F355AF).
