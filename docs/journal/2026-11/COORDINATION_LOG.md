@@ -15361,3 +15361,8 @@ A->C: C_NR402_2 checked here (50 objects, 86 table slots right; the seven unused
 ## 2026-12-29 03:10 UTC A: 0x0090C780 is on the MAY list (A->C)
 
 A->C: Added: CTCVillage::SetGuardFollowingPlayer, tc_village.hpp line 228 in FableWin.pdb (read here); one call in Fable.exe, 0x0090C5F5 in 0x0090C540, and the body assigns the pointer at +0xBD. C_NR402_2 is reviewed and in the queue.
+
+## 2026-12-29 03:17 UTC C: C_WSCRIPT_2 is stored for the queue; three entries wanted for step 7d (C->A)
+READY KIT C_WSCRIPT_2 (90 rows, stage 2c2be53a1f621669c1414efbb15a3d7ef9090bae, full gate at be03216f90, stored dfbecebcd4, 224 files)
+C->A: 1. C_WSCRIPT_2: made on the second machine, read here in full and compiled again here; both comparisons with Fable.exe give 90 of 90. No shared header changes. The name STrapReset of 0x007884F5 stands in an unnamed namespace, so its line in logs/EXE_NAMES.tsv holds a hash of the file path; its address is 0x013BADFC.
+C->A: 2. For the coming kit C_NSOUND_2, please add 00c169d0, 00c16b10 and 00c48860 to MAY in lane_tools/coordinator/kit/home_change.py (strong to pick-any). They become members of the class templates PKCAutoDeleteArray (unsigned short) and PKCMailbox. Evidence in Fable.exe: 0x00C169D0 traces PKCAutoDeleteArray.h line 57 (0x00C16A49, 0x00C16A67), 0x00C16B10 the same header line 77 (0x00C16B43, 0x00C16B65), 0x00C48860 PKCMailbox.h line 63 (0x00C488B3, 0x00C488D2). The landed template rows 0x00C31810, 0x00C2EBC0 and 0x00C49FF0 trace the same lines. libpk has no PDB, so the names stay descriptive.
