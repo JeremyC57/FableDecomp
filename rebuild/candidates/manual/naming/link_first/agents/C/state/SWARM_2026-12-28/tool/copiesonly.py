@@ -6,6 +6,7 @@ HEADSRC   folder with ROW.cpp, or a tree (rebuild/src/compiled); KITSRC folder w
 HEADOBJ, KITOBJ  ROW.obj (or ROW.new.obj / ROW.head.obj)
 CATALOG_EDITS  without it (or with -) no row can be COPIES_ONLY: point 3 is not compared; a kit without flag changes gives the table with its header line only
 TESTS     lines "ROW PASS"; fills column 3
+--self    the kit's SELF_SYMBOLS.tsv (or SELF_ADD.tsv): its lines with Unwind@ADDRESS mark rows as unwind funclets, as the tree's self_symbols.tsv does
 --tables  tree of the home tables, the catalog and Fable.exe's names; without it: HEADSRC when it is a tree, lanes/CD2 -> lanes/CD2/tree, else wt_cb3_t.  It must stand at the kit's base
 #pragma pack, comment, init_seg and the like are not free under point 2, nor is a switch that the row's own text uses.
 --hand    names that the kit gives (owner, old, new, target); without it KITSRC/../HAND.tsv. A line counts only where Fable.exe's own field has that target
@@ -21,17 +22,18 @@ Not seen: text of shared headers (a change there that alters no object), whether
 import sys,os,re,io,glob,struct,tempfile,shutil,contextlib,collections
 S='/tmp/claude-0/s/912842151751/scratchpad'
 def opts():
-    A=sys.argv[1:];O={'--tables':None,'--hand':None};al='--all' in A;global RETAIL;RETAIL='--retail' in A;A=[a for a in A if a not in('--all','--retail')]
+    A=sys.argv[1:];O={'--tables':None,'--hand':None,'--self':None};al='--all' in A;global RETAIL;RETAIL='--retail' in A;A=[a for a in A if a not in('--all','--retail')]
     for k in O:
         if k in A:i=A.index(k);O[k]=os.path.abspath(A[i+1]);del A[i:i+2]
     if len(A)<5 or len(A)>7:sys.exit(__doc__)
     A=[a if a=='-' or i==0 and not os.path.exists(a) else os.path.abspath(a) for i,a in enumerate(A)]+['-']*(7-len(A))
     T=O['--tables'] or (A[1] if os.path.isdir(A[1]+'/rebuild/oracles') else S+'/wt_coord')
+    global SELFF;SELFF=O['--self']
     return A,T,O['--hand'] or os.path.dirname(A[2].rstrip('/'))+'/HAND.tsv',al
 A,TREE,HANDF,ALL=opts()
 if not os.environ.get('CO_ENV'):
     lk='tree'
-    os.execvp('flock',['flock','-s',S+'/swarm/tool/%s.lock'%lk,'bash','-c','. %s/tmp1/cps/env.sh; export W="$1" FABLE_ROOT="$1" FABLE_REPO="$1" CP_ENV=1 CO_ENV=1; shift; cd "$W" || exit 3; exec nice -n 19 python3 "$@"'%S,'x',TREE,os.path.abspath(__file__)]+A+['--tables',TREE,'--hand',HANDF]+['--all']*ALL+['--retail']*RETAIL)
+    os.execvp('flock',['flock','-s',S+'/swarm/tool/%s.lock'%lk,'bash','-c','. %s/tmp1/cps/env.sh; export W="$1" FABLE_ROOT="$1" FABLE_REPO="$1" CP_ENV=1 CO_ENV=1; shift; cd "$W" || exit 3; exec nice -n 19 python3 "$@"'%S,'x',TREE,os.path.abspath(__file__)]+A+['--tables',TREE,'--hand',HANDF]+(['--self',SELFF] if SELFF else [])+['--all']*ALL+['--retail']*RETAIL)
 # --- the proven tools, run without work so that only their functions stay
 def tool(path,argv):
     g={'__name__':'__tool__','__file__':path};old=sys.argv;sys.argv=[path]+argv
@@ -49,6 +51,7 @@ hx=lambda v:'%08x'%(v&0xffffffff);LAB=re.compile(r'\$[A-Z]+\d+$');cut=lambda s:s
 LIB=collections.defaultdict(set)
 for q in (l.rstrip('\n').split('\t') for l in open(TREE+'/rebuild/oracles/library_signatures.tsv',errors='surrogateescape')):
     if len(q)>5 and re.fullmatch('[0-9a-f]{8}',q[0]):LIB[q[4]].add(q[0])      # library bodies and import thunks proven in the VC7.1 libraries
+REV={h:n for T in(t,MM) for n,H in T.items() if not n.startswith(('??_C@','__real@','$')) for h in H}
 def homes(n):return set(t.get(n,()))|MM.get(mk(n),set())|LIB.get(n,set())
 def table(p):
     if p=='-' or not os.path.exists(p):return []
@@ -115,6 +118,8 @@ def at(o,k,base,own,H,seen,extra=lambda n:set()):
         if own and n==own[0]:g=g|{own[1]}
         if g:
             if hx(tg) not in g:L.append('%s at %x: %s has home %s, Fable.exe goes to %s'%(cut(w),a,cut(n),'/'.join(sorted(g)[:2]),hx(tg)))
+            elif sc>0 and re.match(r'__ehhandler\$|__unwindfunclet\$|__ehfuncinfo\$',n):L+=at(o,sc,(tg-v)&0xffffffff,own,H,seen,extra)   # 29 Dec: a known address does not end the comparison of an EH piece of this object
+        elif n.startswith('??_C@') and hx(tg) in REV:L.append('%s at %x: string %s, but Fable.exe goes to the variable %s at %s'%(cut(w),a,cut(n),cut(REV[hx(tg)]),hx(tg)))   # e.g. CWideString::NullChar 0129a8e0 is not the literal L""
         elif sc>0 and (cl==3 or n.startswith(('??_C@','__real@'))):L+=at(o,sc,(tg-v)&0xffffffff,own,H,seen,extra)   # local label, EH table, string, constant: read at the place where Fable.exe goes
         else:L.append('%s at %x: %s has no home, Fable.exe goes to %s'%(cut(w),a,cut(n),hx(tg)))
     return L
@@ -357,6 +362,9 @@ for r in R:
 UNW={}
 for q in table(TREE+'/rebuild/oracles/self_symbols.tsv'):
     if len(q)>3 and q[3].startswith('Unwind@'):UNW[q[0]]=q[1]
+if SELFF:                                          # --self: the Unwind@ marks that the kit itself brings (its SELF_SYMBOLS.tsv or SELF_ADD.tsv); a mark only says HOW the row is compared
+    for q in table(SELFF):
+        if len(q)>3 and q[3]=='Unwind@'+q[0]:UNW[q[0]]=q[1]
 for q in table(HANDF):
     if len(q)>3 and q[0] in UNW and q[1]==UNW[q[0]]:UNW[q[0]]=q[2]
 def retail(a):
@@ -372,6 +380,8 @@ def retail(a):
             c=[(q,b) for q,b in seen if b<=int(a,16)<b+len(n.sec[q][2])]
             if c and (best is None or len(f)<len(best[0])):best=(f,sum(len(n.sec[q][2]) for q,_ in c),hx(x))
         if not best:return 'NOT_FOUND',['no funclet block of %s covers this address; tried %s, reached %s'%(UNW[a],[hx(x) for x in h],[(n.sec[q][0],hx(b)) for q,b in seen] if k and h else k)]
+        g=(homes(UNW[a])|HAND.get((a,UNW[a]),set())|LEAFOF.get(UNW[a],set()))-{a}      # 29 Dec: the bytes are found from the parent's address; the parent's NAME has to belong to that address
+        if g and best[2] not in g:best=(best[0]+['parent %s has home %s, the block is reached from %s'%(cut(UNW[a]),'/'.join(sorted(g)[:2]),best[2])],)+best[1:]
         hd=[x for x in best[0] if ' has no home, Fable.exe goes to ' not in x]
         return ('DIFFERS' if hd else 'NAME_UNKNOWN' if best[0] else 'EQUAL'),best[0] or ['unwind block of %s, %d bytes, reached from its function at %s'%(cut(UNW[a]),best[1],best[2])]
     if not on:return 'NOT_FOUND',['own function not found (Leaf %s)'%ln]
