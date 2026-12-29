@@ -20,7 +20,6 @@ row	datum_target	symbol	row_sha1	note
 0121ea80	013bacc0	?CHIMNEY_FOCUS_START_NAME@@3VCCharString@@B	c9676722eaf8bd3b8e9814fba2b7bcf934683e26	NF501 w2: the row's compiled leaf binds this datum (reloc_identity); R501-1
 0121eb60	013bacdc	?STAB_POS@@3VCCharString@@B	cc7aba3ea091c1760dc3b773c6b53cd3abb8c1d4	NF501 w2: the row's compiled leaf binds this datum (reloc_identity); R501-1
 01223d00	013bc470	?SingletonInstance@CShaderRenderManager@@0V1@A	4e0cdea9081bba1ad8b56b5efa7bf6b42b759a60	NF501 w2: the row's compiled leaf binds this datum (reloc_identity); R501-1
-01223da0	013bca24	?NullString@CWideString@@2V1@A	3f9593bae88b079ad874454f348d8dc9c2f5a711	NF501 w2: the row's compiled leaf binds this datum (reloc_identity); R501-1
 01224ca5	0143e91c	?GlobalConsoleCutsceneName@@3VCCharString@@A	9cc01428aef1c71578b7c43c83b73eec031eafa6	NF501 w2: the row's compiled leaf binds this datum (reloc_identity); R501-1
 01224ce0	0143e934	?NPCAttitudeStrings@@3PAVCCharString@@A	1b672977ad9d22fcb602590dbbaadecbe524f6f5	NF501 w2: the row's compiled leaf binds this datum (reloc_identity); R501-1
 01228af1	013b8760	?PClass@CStartupDefinitionManager@@1V?$CCountedPointer@VCStartupDefinitionManager@@@@A	f87fa274d3428c7088614208c4d5fb16afb57d9d	NF501 w2: the row's compiled leaf binds this datum (reloc_identity); R501-1

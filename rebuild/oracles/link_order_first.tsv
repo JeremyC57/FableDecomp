@@ -7187,7 +7187,6 @@ row_object	must_stand_before	function	behaviour_of_the_copy	name_used
 00450ccc	00ad8ed0	??0?$_Vector_base@_NV?$allocator@_N@std@@@std@@QAE@IABV?$allocator@_N@1@@Z	same	True
 00450ccc	00ad9980	??0?$_Vector_base@_NV?$allocator@_N@std@@@std@@QAE@IABV?$allocator@_N@1@@Z	same	True
 00450ccc	00b3be10	??0?$_Vector_base@_NV?$allocator@_N@std@@@std@@QAE@IABV?$allocator@_N@1@@Z	same	True
-00450ccc	00b3c5d0	??0?$_Vector_base@_NV?$allocator@_N@std@@@std@@QAE@IABV?$allocator@_N@1@@Z	same	True
 00450ccc	00f3bdd0	??0?$_Vector_base@_NV?$allocator@_N@std@@@std@@QAE@IABV?$allocator@_N@1@@Z	same	True
 00450ccc	00f3d320	??0?$_Vector_base@_NV?$allocator@_N@std@@@std@@QAE@IABV?$allocator@_N@1@@Z	same	True
 00450e3a	00678760	??0?$_Vector_base@MV?$allocator@M@std@@@std@@QAE@IABV?$allocator@M@1@@Z	same	True
@@ -7235,7 +7234,6 @@ row_object	must_stand_before	function	behaviour_of_the_copy	name_used
 00451583	00ad8ed0	??0?$vector@_NV?$allocator@_N@std@@@std@@QAE@IAB_NABV?$allocator@_N@1@@Z	same	True
 00451583	00ad9980	??0?$vector@_NV?$allocator@_N@std@@@std@@QAE@IAB_NABV?$allocator@_N@1@@Z	same	True
 00451583	00b3be10	??0?$vector@_NV?$allocator@_N@std@@@std@@QAE@IAB_NABV?$allocator@_N@1@@Z	same	True
-00451583	00b3c5d0	??0?$vector@_NV?$allocator@_N@std@@@std@@QAE@IAB_NABV?$allocator@_N@1@@Z	same	True
 00451583	00f3bdd0	??0?$vector@_NV?$allocator@_N@std@@@std@@QAE@IAB_NABV?$allocator@_N@1@@Z	same	True
 00451583	00f3d320	??0?$vector@_NV?$allocator@_N@std@@@std@@QAE@IAB_NABV?$allocator@_N@1@@Z	same	True
 00451583	00f3e120	??0?$vector@_NV?$allocator@_N@std@@@std@@QAE@IAB_NABV?$allocator@_N@1@@Z	same	True
@@ -7309,8 +7307,7 @@ row_object	must_stand_before	function	behaviour_of_the_copy	name_used
 00464931	00b21a50	?resize@?$vector@KV?$allocator@K@std@@@std@@QAEXIABK@Z	same	True
 00464931	00b21c90	?resize@?$vector@KV?$allocator@K@std@@@std@@QAEXIABK@Z	same	True
 00464931	00b22b40	?resize@?$vector@KV?$allocator@K@std@@@std@@QAEXIABK@Z	same	True
-00464931	00b3c4b0	?resize@?$vector@KV?$allocator@K@std@@@std@@QAEXIABK@Z	same	True
-00464931	00b3c5d0	?resize@?$vector@KV?$allocator@K@std@@@std@@QAEXIABK@Z	same	True
+00464931	00b3be10	?resize@?$vector@KV?$allocator@K@std@@@std@@QAEXIABK@Z	same	True
 00464931	00f3a890	?resize@?$vector@KV?$allocator@K@std@@@std@@QAEXIABK@Z	same	True
 0046496f	004ff150	?erase@?$vector@KV?$allocator@K@std@@@std@@QAEPAKPAK0@Z	same	True
 0046496f	005e9820	?erase@?$vector@KV?$allocator@K@std@@@std@@QAEPAKPAK0@Z	same	True
@@ -7330,13 +7327,12 @@ row_object	must_stand_before	function	behaviour_of_the_copy	name_used
 0046496f	00b22b40	?erase@?$vector@KV?$allocator@K@std@@@std@@QAEPAKPAK0@Z	same	True
 0046496f	00b2f8b0	?erase@?$vector@KV?$allocator@K@std@@@std@@QAEPAKPAK0@Z	same	True
 0046496f	00b2f9f0	?erase@?$vector@KV?$allocator@K@std@@@std@@QAEPAKPAK0@Z	same	True
-0046496f	00b3c4b0	?erase@?$vector@KV?$allocator@K@std@@@std@@QAEPAKPAK0@Z	same	True
-0046496f	00b3c5d0	?erase@?$vector@KV?$allocator@K@std@@@std@@QAEPAKPAK0@Z	same	True
+0046496f	00b3be10	?erase@?$vector@KV?$allocator@K@std@@@std@@QAEPAKPAK0@Z	same	True
 0046496f	00b905a0	?erase@?$vector@KV?$allocator@K@std@@@std@@QAEPAKPAK0@Z	same	True
 0046496f	00bb3e80	?erase@?$vector@KV?$allocator@K@std@@@std@@QAEPAKPAK0@Z	same	True
 0046496f	00f3a890	?erase@?$vector@KV?$allocator@K@std@@@std@@QAEPAKPAK0@Z	same	True
 004649a3	00b21a50	?_M_fill_insert@?$vector@KV?$allocator@K@std@@@std@@QAEXPAKIABK@Z	not decided	True
-004649a3	00b3c5d0	?_M_fill_insert@?$vector@KV?$allocator@K@std@@@std@@QAEXPAKIABK@Z	not decided	True
+004649a3	00b3be10	?_M_fill_insert@?$vector@KV?$allocator@K@std@@@std@@QAEXPAKIABK@Z	not decided	True
 00464ace	004ff150	?_M_insert_overflow@?$vector@KV?$allocator@K@std@@@std@@IAEXPAKABKABU__true_type@2@I_N@Z	same	True
 00464ace	005178a0	?_M_insert_overflow@?$vector@KV?$allocator@K@std@@@std@@IAEXPAKABKABU__true_type@2@I_N@Z	same	True
 00464ace	005e8220	?_M_insert_overflow@?$vector@KV?$allocator@K@std@@@std@@IAEXPAKABKABU__true_type@2@I_N@Z	same	True
@@ -7354,7 +7350,7 @@ row_object	must_stand_before	function	behaviour_of_the_copy	name_used
 00464ace	00ad91f0	?_M_insert_overflow@?$vector@KV?$allocator@K@std@@@std@@IAEXPAKABKABU__true_type@2@I_N@Z	same	True
 00464ace	00ae2e20	?_M_insert_overflow@?$vector@KV?$allocator@K@std@@@std@@IAEXPAKABKABU__true_type@2@I_N@Z	same	True
 00464ace	00b21a50	?_M_insert_overflow@?$vector@KV?$allocator@K@std@@@std@@IAEXPAKABKABU__true_type@2@I_N@Z	same	True
-00464ace	00b3c5d0	?_M_insert_overflow@?$vector@KV?$allocator@K@std@@@std@@IAEXPAKABKABU__true_type@2@I_N@Z	same	True
+00464ace	00b3be10	?_M_insert_overflow@?$vector@KV?$allocator@K@std@@@std@@IAEXPAKABKABU__true_type@2@I_N@Z	same	True
 00464ace	00b63800	?_M_insert_overflow@?$vector@KV?$allocator@K@std@@@std@@IAEXPAKABKABU__true_type@2@I_N@Z	same	True
 00464ace	00b67ec0	?_M_insert_overflow@?$vector@KV?$allocator@K@std@@@std@@IAEXPAKABKABU__true_type@2@I_N@Z	differs	True
 00464ace	00b905a0	?_M_insert_overflow@?$vector@KV?$allocator@K@std@@@std@@IAEXPAKABKABU__true_type@2@I_N@Z	same	True
@@ -7568,7 +7564,6 @@ row_object	must_stand_before	function	behaviour_of_the_copy	name_used
 00485b18	00a92740	?erase@?$vector@EV?$allocator@E@std@@@std@@QAEPAEPAE0@Z	not decided	True
 00485b18	00b2c8e0	?erase@?$vector@EV?$allocator@E@std@@@std@@QAEPAEPAE0@Z	not decided	True
 00485b18	00b3be10	?erase@?$vector@EV?$allocator@E@std@@@std@@QAEPAEPAE0@Z	not decided	True
-00485b18	00b3c5d0	?erase@?$vector@EV?$allocator@E@std@@@std@@QAEPAEPAE0@Z	not decided	True
 00485b18	00b67ec0	?erase@?$vector@EV?$allocator@E@std@@@std@@QAEPAEPAE0@Z	not decided	True
 00486189	004861df	?resize@?$vector@EV?$allocator@E@std@@@std@@QAEXIABE@Z	same	True
 00486189	004a21f0	?resize@?$vector@EV?$allocator@E@std@@@std@@QAEXIABE@Z	same	True
@@ -7580,7 +7575,6 @@ row_object	must_stand_before	function	behaviour_of_the_copy	name_used
 00486189	00a92740	?resize@?$vector@EV?$allocator@E@std@@@std@@QAEXIABE@Z	same	True
 00486189	00b2c8e0	?resize@?$vector@EV?$allocator@E@std@@@std@@QAEXIABE@Z	same	True
 00486189	00b3be10	?resize@?$vector@EV?$allocator@E@std@@@std@@QAEXIABE@Z	same	True
-00486189	00b3c5d0	?resize@?$vector@EV?$allocator@E@std@@@std@@QAEXIABE@Z	same	True
 00486189	00b67ec0	?resize@?$vector@EV?$allocator@E@std@@@std@@QAEXIABE@Z	same	True
 00485ff3	0049a0b0	?push_back@?$vector@JV?$allocator@J@std@@@std@@QAEXABJ@Z	same	True
 00485ff3	004ff080	?push_back@?$vector@JV?$allocator@J@std@@@std@@QAEXABJ@Z	same	True
@@ -7619,7 +7613,6 @@ row_object	must_stand_before	function	behaviour_of_the_copy	name_used
 00485ff3	00aebaf0	?push_back@?$vector@JV?$allocator@J@std@@@std@@QAEXABJ@Z	same	True
 00485ff3	00aebc90	?push_back@?$vector@JV?$allocator@J@std@@@std@@QAEXABJ@Z	same	True
 00485ff3	00b3be10	?push_back@?$vector@JV?$allocator@J@std@@@std@@QAEXABJ@Z	same	True
-00485ff3	00b3c5d0	?push_back@?$vector@JV?$allocator@J@std@@@std@@QAEXABJ@Z	same	True
 00485ff3	00b48220	?push_back@?$vector@JV?$allocator@J@std@@@std@@QAEXABJ@Z	same	True
 00485ff3	00bb1640	?push_back@?$vector@JV?$allocator@J@std@@@std@@QAEXABJ@Z	same	True
 00485ff3	00bb8610	?push_back@?$vector@JV?$allocator@J@std@@@std@@QAEXABJ@Z	same	True
@@ -7639,7 +7632,6 @@ row_object	must_stand_before	function	behaviour_of_the_copy	name_used
 004861df	00a3ad20	?resize@?$vector@EV?$allocator@E@std@@@std@@QAEXI@Z	same	True
 004861df	00b2c8e0	?resize@?$vector@EV?$allocator@E@std@@@std@@QAEXI@Z	same	True
 004861df	00b3be10	?resize@?$vector@EV?$allocator@E@std@@@std@@QAEXI@Z	same	True
-004861df	00b3c5d0	?resize@?$vector@EV?$allocator@E@std@@@std@@QAEXI@Z	same	True
 00485fe8	0049a0b0	?clear@?$vector@VCCharString@@V?$allocator@VCCharString@@@std@@@std@@QAEXXZ	same	True
 00485fe8	0049b8d0	?clear@?$vector@VCCharString@@V?$allocator@VCCharString@@@std@@@std@@QAEXXZ	same	True
 00485fe8	004a08d0	?clear@?$vector@VCCharString@@V?$allocator@VCCharString@@@std@@@std@@QAEXXZ	same	True
@@ -7702,7 +7694,7 @@ row_object	must_stand_before	function	behaviour_of_the_copy	name_used
 00485aa7	00621c80	?erase@?$vector@PAVCComponent@NUISystem@@V?$allocator@PAVCComponent@NUISystem@@@std@@@std@@QAEPAPAVCComponent@NUISystem@@PAPAV34@0@Z	not decided	True
 00485aa7	00625a20	?erase@?$vector@PAVCComponent@NUISystem@@V?$allocator@PAVCComponent@NUISystem@@@std@@@std@@QAEPAPAVCComponent@NUISystem@@PAPAV34@0@Z	not decided	True
 00485b6c	00a5b650	?_M_insert_overflow@?$vector@EV?$allocator@E@std@@@std@@IAEXPAEABEABU__true_type@2@I_N@Z	same	True
-00485b6c	00b3c5d0	?_M_insert_overflow@?$vector@EV?$allocator@E@std@@@std@@IAEXPAEABEABU__true_type@2@I_N@Z	same	True
+00485b6c	00b3be10	?_M_insert_overflow@?$vector@EV?$allocator@E@std@@@std@@IAEXPAEABEABU__true_type@2@I_N@Z	same	True
 00485d25	0056ac80	?clear@?$vector@PAVCComponent@NUISystem@@V?$allocator@PAVCComponent@NUISystem@@@std@@@std@@QAEXXZ	same	True
 00485d25	005e41e0	?clear@?$vector@PAVCComponent@NUISystem@@V?$allocator@PAVCComponent@NUISystem@@@std@@@std@@QAEXXZ	same	True
 00485d25	005fce60	?clear@?$vector@PAVCComponent@NUISystem@@V?$allocator@PAVCComponent@NUISystem@@@std@@@std@@QAEXXZ	same	True
@@ -7711,7 +7703,7 @@ row_object	must_stand_before	function	behaviour_of_the_copy	name_used
 00485d25	00621720	?clear@?$vector@PAVCComponent@NUISystem@@V?$allocator@PAVCComponent@NUISystem@@@std@@@std@@QAEXXZ	same	True
 00485d25	00621c80	?clear@?$vector@PAVCComponent@NUISystem@@V?$allocator@PAVCComponent@NUISystem@@@std@@@std@@QAEXXZ	same	True
 00485d25	00625a20	?clear@?$vector@PAVCComponent@NUISystem@@V?$allocator@PAVCComponent@NUISystem@@@std@@@std@@QAEXXZ	same	True
-00485f3a	00b3c5d0	?_M_fill_insert@?$vector@EV?$allocator@E@std@@@std@@QAEXPAEIABE@Z	not decided	True
+00485f3a	00b3be10	?_M_fill_insert@?$vector@EV?$allocator@E@std@@@std@@QAEXPAEIABE@Z	not decided	True
 00487050	007bbb3b	??0CRightHandedSet@@QAE@ABVC3DVector@@0@Z	same	True
 00487050	007bbe34	??0CRightHandedSet@@QAE@ABVC3DVector@@0@Z	same	True
 00487050	007bc004	??0CRightHandedSet@@QAE@ABVC3DVector@@0@Z	same	True
@@ -7788,8 +7780,8 @@ row_object	must_stand_before	function	behaviour_of_the_copy	name_used
 00493a5a	004940ac	??$__copy@PAVCEmbeddedHighlight@CSubtitleRenderer@@PAV12@H@std@@YIPAVCEmbeddedHighlight@CSubtitleRenderer@@PAV12@00ABUrandom_access_iterator_tag@0@PAH@Z	same	True
 0049b480	0049b5a0	?_M_insert_overflow@?$vector@VCTexture@@V?$allocator@VCTexture@@@std@@@std@@IAEXPAVCTexture@@ABV3@ABU__false_type@2@I_N@Z	same	True
 0049b480	0049b6b0	?_M_insert_overflow@?$vector@VCTexture@@V?$allocator@VCTexture@@@std@@@std@@IAEXPAVCTexture@@ABV3@ABU__false_type@2@I_N@Z	same	True
-0049b480	00b3c5d0	?_M_insert_overflow@?$vector@VCTexture@@V?$allocator@VCTexture@@@std@@@std@@IAEXPAVCTexture@@ABV3@ABU__false_type@2@I_N@Z	same	True
-0049b5a0	00b3c5d0	?_M_fill_insert@?$vector@VCTexture@@V?$allocator@VCTexture@@@std@@@std@@QAEXPAVCTexture@@IABV3@@Z	differs	True
+0049b480	00b3be10	?_M_insert_overflow@?$vector@VCTexture@@V?$allocator@VCTexture@@@std@@@std@@IAEXPAVCTexture@@ABV3@ABU__false_type@2@I_N@Z	same	True
+0049b5a0	00b3be10	?_M_fill_insert@?$vector@VCTexture@@V?$allocator@VCTexture@@@std@@@std@@QAEXPAVCTexture@@IABV3@@Z	differs	True
 0049b760	00cbfb7d	?resize@?$vector@VCCharString@@V?$allocator@VCCharString@@@std@@@std@@QAEXI@Z	same	True
 0049b760	00e54990	?resize@?$vector@VCCharString@@V?$allocator@VCCharString@@@std@@@std@@QAEXI@Z	same	True
 0049b760	00e81d10	?resize@?$vector@VCCharString@@V?$allocator@VCCharString@@@std@@@std@@QAEXI@Z	same	True
@@ -8538,7 +8530,6 @@ row_object	must_stand_before	function	behaviour_of_the_copy	name_used
 004cca80	0083e1f0	??$Transfer@_K@CPersistContext@@QAEXPBDAA_K@Z	differs	False
 004cdae0	009c9280	?GFRandom@@YIKKPAK@Z	same	True
 004cdae0	00b3be10	?GFRandom@@YIKKPAK@Z	same	True
-004cdae0	00b3c5d0	?GFRandom@@YIKKPAK@Z	same	True
 004d0e20	00acd0e0	??1?$set@KU?$less@K@std@@V?$allocator@K@2@@std@@QAE@XZ	same	True
 004d62d1	007e3420	??_GCTCFlashOnHit@@UAEPAXI@Z	same	False
 004d6915	004dda37	??_G?$CIntelligentPointer@VCThingCreatureBase@@@@UAEPAXI@Z	same	False

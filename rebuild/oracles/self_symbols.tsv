@@ -1857,7 +1857,7 @@ address	symbol	status	leaf_given
 0047cb50	??A?$map@W4ECategory@CHeroLogBookEntry@CHeroLogBook@@V?$vector@VCHeroLogBookEntry@CHeroLogBook@@V?$allocator@VCHeroLogBookEntry@CHeroLogBook@@@std@@@std@@U?$less@W4ECategory@CHeroLogBookEntry@CHeroLogBook@@@5@V?$allocator@U?$pair@$$CBW4ECategory@CHeroLogBookEntry@CHeroLogBook@@V?$vector@VCHeroLogBookEntry@CHeroLogBook@@V?$allocator@VCHeroLogBookEntry@CHeroLogBook@@@std@@@std@@@std@@@5@@std@@QAEAAV?$vector@VCHeroLogBookEntry@CHeroLogBook@@V?$allocator@VCHeroLogBookEntry@CHeroLogBook@@@std@@@1@ABW4ECategory@CHeroLogBookEntry@CHeroLogBook@@@Z	RELOCATION_MATCH	??A?$map@W4ECategory@CHeroLogBookEntry@CHeroLogBook@@V?$vector@VCHeroLogBookEntry@CHeroLogBook@@V?$allocator@VCHeroLogBookEntry@CHeroLogBook@@@std@@@std@@U?$less@W4ECategory@CHeroLogBookEntry@CHeroLogBook@@@5@V?$allocator@U?$pair@$$CBW4ECategory@CHeroLogBookEntry@CHeroLogBook@@V?$vector@VCHeroLogBookEntry@CHeroLogBook@@V?$allocator@VCHeroLogBookEntry@CHeroLogBook@@@std@@@std@@@std@@@5@@std@@QAEAAV?$vector@VCHeroLogBookEntry@CHeroLogBook@@V?$allocator@VCHeroLogBookEntry@CHeroLogBook@@@std@@@1@ABW4ECategory@CHeroLogBookEntry@CHeroLogBook@@@Z
 0047ccd0	?_M_insert_overflow@?$vector@VCQuestDesc@CHeroLogBook@@V?$allocator@VCQuestDesc@CHeroLogBook@@@std@@@std@@IAEXPAVCQuestDesc@CHeroLogBook@@ABV34@ABU__false_type@2@I_N@Z	RELOCATION_MATCH	?_M_insert_overflow@?$vector@VCQuestDesc@CHeroLogBook@@V?$allocator@VCQuestDesc@CHeroLogBook@@@std@@@std@@IAEXPAVCQuestDesc@CHeroLogBook@@ABV34@ABU__false_type@2@I_N@Z
 0047cde0	?push_back@?$vector@VCQuestDesc@CHeroLogBook@@V?$allocator@VCQuestDesc@CHeroLogBook@@@std@@@std@@QAEXABVCQuestDesc@CHeroLogBook@@@Z	RELOCATION_MATCH	?push_back@?$vector@VCQuestDesc@CHeroLogBook@@V?$allocator@VCQuestDesc@CHeroLogBook@@@std@@@std@@QAEXABVCQuestDesc@CHeroLogBook@@@Z
-0047ce40	?fill@std@@YIXPAE0ABE@Z	MATCH	?fill@std@@
+0047ce40	?fill@std@@YIXPAE0ABE@Z	MATCH	?fill@std@@YIXPAE0ABE@Z
 0047ce87	??_GCActionParamState@NUISystem@@UAEPAXI@Z	RELOCATION_MATCH	??_GCActionParamState@NUISystem@@UAEPAXI@Z
 0047cebd	??_GCActionParamSLONG@NUISystem@@UAEPAXI@Z	RELOCATION_MATCH	??_GCActionParamSLONG@NUISystem@@UAEPAXI@Z
 0047cef3	??_GCActionParamEBOOL@NUISystem@@UAEPAXI@Z	RELOCATION_MATCH	??_GCActionParamEBOOL@NUISystem@@UAEPAXI@Z
@@ -20257,7 +20257,7 @@ address	symbol	status	leaf_given
 00add240	?BlockRead@CLHFile@@UAE_NIIIPAX0PAVCCallback@CFile@LHA@@@Z	RELOCATION_MATCH	?BlockRead@CLHFile@@UAE_NIIIPAX0PAVCCallback@CFile@LHA@@@Z
 00add330	?DeleteMe@CLHFile@@UAEXXZ	RELOCATION_MATCH	?DeleteMe@CLHFile@@UAEXXZ
 00add5d0	??_GCLHFileCompletionCallback@@UAEPAXI@Z	RELOCATION_MATCH	??_GCLHFileCompletionCallback@@UAEPAXI@Z
-00add920	?AccurateBuildFromPoints@C3DBoundingSphere@@QAEXPBVC3DVector@@JM@Z	RELOCATION_MATCH	AccurateBuildFromPoints
+00add920	?AccurateBuildFromPoints@C3DBoundingSphere@@QAEXPBVC3DVector@@JM@Z	RELOCATION_MATCH	?AccurateBuildFromPoints@C3DBoundingSphere@@QAEXPBVC3DVector@@JM@Z
 00addfe0	?Transform@CMatrix34_Retail@@QBEXAAVC4DVector@@M@Z	MATCH	Transform
 00adebc0	?CalculateMatrix@C3DBoundingBox@@QBEXAAVCMatrix3x4@@@Z	RELOCATION_MATCH	CalculateMatrix@C3DBoundingBox
 00adecc0	?IntersectsSolid@C3DBoundingBox@@QBE_NABVC3DBoundingSphere@@@Z	RELOCATION_MATCH	IntersectsSolid
@@ -36155,3 +36155,11 @@ address	symbol	status	leaf_given
 0099cc40	??0CWideStringData@@QAE@PBGJ@Z	RELOCATION_MATCH	??0CWideStringData@@QAE@PBGJ@Z
 01223da0	_$E1	RELOCATION_MATCH	_$E1
 0122a550	_$E2	RELOCATION_MATCH	_$E2
+00ab3740	?GetDataTypeSize@CVertexStreamFormat@@SIKW4EVertexStreamDataType@@@Z	RELOCATION_MATCH	?GetDataTypeSize@CVertexStreamFormat@@SIKW4EVertexStreamDataType@@@Z
+00ab37b0	?CalculateVertexSize@CVertexStreamFormat@@QBEKXZ	RELOCATION_MATCH	?CalculateVertexSize@CVertexStreamFormat@@QBEKXZ
+00ab3870	?GenerateD3DDeclaration@CVertexShaderInput@@AAEXXZ	RELOCATION_MATCH	?GenerateD3DDeclaration@CVertexShaderInput@@AAEXXZ
+00b3be10	?BuildAlphaStippleTexture@CEngineResourceManager@@AAEXJAAV?$CArray@E@@@Z	RELOCATION_MATCH	?BuildAlphaStippleTexture@CEngineResourceManager@@AAEXJAAV?$CArray@E@@@Z
+00be2cd0	?BuildSharedIndexBufferGenerationTables@CEngineLandscapeMeshBuilder@@QAEXPAVC2DCoordI@@PAG1JJAAJ@Z	RELOCATION_MATCH	?BuildSharedIndexBufferGenerationTables@CEngineLandscapeMeshBuilder@@QAEXPAVC2DCoordI@@PAG1JJAAJ@Z
+00be3110	?BuildSharedIndexBuffers@CEngineLandscapeMeshBuilder@@AAEXXZ	RELOCATION_MATCH	?BuildSharedIndexBuffers@CEngineLandscapeMeshBuilder@@AAEXXZ
+00f35c60	?PerlinNoise@CNoise@NFractal@@QBEMABVC2DVector@@@Z	RELOCATION_MATCH	?PerlinNoise@CNoise@NFractal@@QBEMABVC2DVector@@@Z
+00f36a30	?GetFractalHeight@CHeteroTerrainFractal@NFractal@@UBENABVC2DVector@@@Z	RELOCATION_MATCH	?GetFractalHeight@CHeteroTerrainFractal@NFractal@@UBENABVC2DVector@@@Z

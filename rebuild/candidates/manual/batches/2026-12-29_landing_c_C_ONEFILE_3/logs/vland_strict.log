@@ -1,0 +1,31 @@
+addr       parity           behav  name
+0047ce40   MATCH            PASS   fill
+00b3be10   RELOCATION_MATCH PASS   BuildAlphaStippleTexture
+00f35c60   RELOCATION_MATCH PASS   PerlinNoise
+00b3c4b0   RELOCATION_MATCH PASS   BuildHWStipplePatterns
+
+WINS: 4
+  0047ce40 MATCH std::?fill@std@@YIXPAE0ABE@Z
+  00b3be10 RELOCATION_MATCH CEngineResourceManager::?BuildAlphaStippleTexture@CEngineResourceManager@@AAEXJAAV?$CArray@E@@@Z
+  00f35c60 RELOCATION_MATCH NFractal::CNoise::?PerlinNoise@CNoise@NFractal@@QBEMABVC2DVector@@@Z
+  00b3c4b0 RELOCATION_MATCH CEngineResourceManager::?BuildHWStipplePatterns@CEngineResourceManager@@AAEXABV?$CArray@E@@@Z
+addr       parity           behav  name
+00ab3870   RELOCATION_MATCH PASS   GenerateD3DDeclaration
+00b3c5d0   RELOCATION_MATCH PASS   SetupAlphaStippleTexture
+00f36a30   RELOCATION_MATCH PASS   GetFractalHeight
+00be3110   RELOCATION_MATCH PASS   BuildSharedIndexBuffers
+
+WINS: 4
+  00ab3870 RELOCATION_MATCH CVertexShaderInput::?GenerateD3DDeclaration@CVertexShaderInput@@AAEXXZ
+  00b3c5d0 RELOCATION_MATCH CEngineResourceManager::?SetupAlphaStippleTexture@CEngineResourceManager@@AAEX_N@Z
+  00f36a30 RELOCATION_MATCH NFractal::CHeteroTerrainFractal::?GetFractalHeight@CHeteroTerrainFractal@NFractal@@UBENABVC2DVector@@@Z
+  00be3110 RELOCATION_MATCH CEngineLandscapeMeshBuilder::?BuildSharedIndexBuffers@CEngineLandscapeMeshBuilder@@AAEXXZ
+addr       parity           behav  name
+00add690   RELOCATION_MATCH PASS   FastBuildFromPoints
+00be2cd0   RELOCATION_MATCH PASS   BuildSharedIndexBufferGenerationTables
+00add920   RELOCATION_MATCH PASS   AccurateBuildFromPoints
+
+WINS: 3
+  00add690 RELOCATION_MATCH C3DBoundingSphere::?FastBuildFromPoints@C3DBoundingSphere@@QAEXPBVC3DVector@@J@Z
+  00be2cd0 RELOCATION_MATCH CEngineLandscapeMeshBuilder::?BuildSharedIndexBufferGenerationTables@CEngineLandscapeMeshBuilder@@QAEXPAVC2DCoordI@@PAG1JJAAJ@Z
+  00add920 RELOCATION_MATCH C3DBoundingSphere::?AccurateBuildFromPoints@C3DBoundingSphere@@QAEXPBVC3DVector@@JM@Z

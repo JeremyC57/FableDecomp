@@ -1,123 +1,63 @@
-// Behaviour test for C3DBoundingSphere::AccurateBuildFromPoints (0x00ADD920): model and body verbatim from final.cpp
-// (the same-TU FastBuildFromPoints stand-in included); checks the refined sphere still contains every point, is no worse than
-// the fast sphere, converges on a symmetric set, and leaves the sphere alone for count == 0.
-#include <stdio.h>
-#ifndef _MSC_VER
-#define __declspec(x)
-#define __cdecl
-#define _snprintf snprintf
-#endif
-class C3DVector {
-public:
-    float X, Y, Z;
-    C3DVector() {}
-    C3DVector(float x, float y, float z) : X(x), Y(y), Z(z) {}
-    C3DVector operator-(const C3DVector& o) const { return C3DVector(X - o.X, Y - o.Y, Z - o.Z); }
-    C3DVector operator*(float s) const { return C3DVector(X * s, Y * s, Z * s); }
-    C3DVector& operator+=(const C3DVector& o) { X += o.X; Y += o.Y; Z += o.Z; return *this; }
-    float GetLengthSquared() const { return X * X + Y * Y + Z * Z; }
-};
-extern "C" double __cdecl sqrt(double);
-#pragma intrinsic(sqrt)
-class C3DBoundingSphere {
-public:
-    C3DVector Center;   // +0x00
-    float Radius;       // +0x0c
-    void FastBuildFromPoints(const C3DVector* points, long count);                 // 0x00ADD690
-    void AccurateBuildFromPoints(const C3DVector* points, long count, float accuracy);
-};
+// Behaviour test for 0x00ADD920, C3DBoundingSphere::AccurateBuildFromPoints(points, count, error). It links the row's object.
+// It starts from the sphere of FastBuildFromPoints. While the step (first 0.25) is above `error`, the centre moves by step * way to the farthest point, and
+// the step shrinks to three quarters each time the farthest point is no nearer than the best so far. The best centre and its radius are the result.
+// The numbers are compared with the same rule in double precision; without points the sphere stays as the fast one, all 0.
+#include <cstdio>
+#include <cstdlib>
+#include <cstring>
 
-__declspec(noinline) void C3DBoundingSphere::FastBuildFromPoints(const C3DVector* points, long count)
+#pragma comment(linker, "/alternatename:@Run@20=?AccurateBuildFromPoints@C3DBoundingSphere@@QAEXPBVC3DVector@@JM@Z")
+
+#include <cmath>
+struct Vector { float X, Y, Z; };
+struct Sphere { Vector Center; float Radius; };
+static bool Near(double a, double b) { return std::fabs(a - b) < 0.00002 * (1 + std::fabs(b)); }
+static double Away(const Vector& a, const double* c) { double x = a.X - c[0], y = a.Y - c[1], z = a.Z - c[2]; return x * x + y * y + z * z; }
+// The box around the points and the origin, its centre, and the farthest point from it.
+static double Fast(const Vector* p, int n, double* c)
 {
-    C3DVector sum(0.0f, 0.0f, 0.0f);
-    for (long i = 0; i < count; ++i)
-        sum += points[i];
-    float inv = count ? 1.0f / (float)count : 0.0f;
-    Center = sum * inv;
-    float radiusSquared = 0.0f;
-    for (long j = 0; j < count; ++j) {
-        float d = (points[j] - Center).GetLengthSquared();
-        if (d > radiusSquared)
-            radiusSquared = d;
+    double lo[3] = { 0, 0, 0 }, hi[3] = { 0, 0, 0 };
+    for (int i = 0; i < n; ++i) { double v[3] = { p[i].X, p[i].Y, p[i].Z }; for (int k = 0; k < 3; ++k) { if (v[k] < lo[k]) lo[k] = v[k]; if (v[k] > hi[k]) hi[k] = v[k]; } }
+    for (int k = 0; k < 3; ++k) c[k] = (lo[k] + hi[k]) / 2;
+    double far = 0; for (int i = 0; i < n; ++i) if (Away(p[i], c) > far) far = Away(p[i], c);
+    return std::sqrt(far);
+}
+static void Points(Vector* p, int pattern)
+{
+    for (int i = 0; i < 17; ++i) {
+        float x = (i % 5) * 1.5f + 1, y = (i % 3) * 2 + 0.25f, z = (12 - i) * 0.5f + (i % 7) * 0.125f;
+        if (pattern == 1) { x = -x; y = -y; z = -z - 9; }
+        if (pattern == 2) { if (i % 2) x = -x; if (i % 3) z = -z; }
+        if (pattern == 3) { x = 7; y = -2; z = 3; }
+        if (pattern > 3) { x *= 0.5f; y *= 0.5f; z *= 0.5f; }
+        p[i].X = x; p[i].Y = y; p[i].Z = z;
     }
-    Radius = (float)sqrt(radiusSquared);
+    if (pattern > 3) { float* v = &p[(pattern - 4) / 6].X + (pattern - 4) / 2 % 3; *v = pattern % 2 ? -90.0f - pattern : 90.0f + pattern; }      // one point lies far out: each of the first nine, in each direction
 }
-void C3DBoundingSphere::AccurateBuildFromPoints(const C3DVector* points, long count, float accuracy)
-{
-    FastBuildFromPoints(points, count);
-    if (count == 0)
-        return;
-    float bestRadiusSquared = 1e30f;
-    C3DVector bestCenter;
-    bestCenter.X = Center.X;
-    bestCenter.Y = Center.Y;
-    bestCenter.Z = Center.Z;
-    float step = 0.25f;
-    if (step > accuracy) do {
-        float d;
-        float farthest = 0.0f;
-        unsigned long farthestIndex = 0;
-        unsigned long i = 0;
-        if (count >= 4) {
-            do {
-                d = (points[i] - Center).GetLengthSquared();
-                if (d > farthest) { farthest = d; farthestIndex = i; }
-                d = (points[i + 1] - Center).GetLengthSquared();
-                if (d > farthest) { farthest = d; farthestIndex = i + 1; }
-                d = (points[i + 2] - Center).GetLengthSquared();
-                if (d > farthest) { farthest = d; farthestIndex = i + 2; }
-                d = (points[i + 3] - Center).GetLengthSquared();
-                if (d > farthest) { farthest = d; farthestIndex = i + 3; }
-                i += 4;
-            } while (i < (unsigned long)(count - 3));
-        }
-        for (; i < (unsigned long)count; ++i) {
-            d = (points[i] - Center).GetLengthSquared();
-            if (d > farthest) { farthest = d; farthestIndex = i; }
-        }
-        if (farthest < bestRadiusSquared) {
-            bestRadiusSquared = farthest;
-            bestCenter = Center;
-            Center += (points[farthestIndex] - Center) * step;
-        } else {
-            Center += (points[farthestIndex] - Center) * step;
-            step *= 0.75;
-        }
-    } while (step > accuracy);
-    Center = bestCenter;
-    Radius = (float)sqrt(bestRadiusSquared);
-}
+extern "C" void __fastcall Run(Sphere* sphere, int, const Vector* points, long count, float error);
+#define CHECK(x) if (!(x)) { std::printf("00add920_TEST FAIL line %d\n", __LINE__); return 1; }
 
-static int g_fail = 0;
-#define CHECK(c) do { if (!(c)) { g_fail++; printf("FAIL line %d: %s\n", __LINE__, #c); } } while (0)
-static float Abs(float v) { return v < 0.0f ? -v : v; }
-static float Dist(const C3DVector& a, const C3DVector& b) { return (float)sqrt((a - b).GetLengthSquared()); }
 int main()
 {
-    C3DVector cube[8];
-    int n = 0;
-    for (int x = 0; x < 2; ++x) for (int y = 0; y < 2; ++y) for (int z = 0; z < 2; ++z)
-        cube[n++] = C3DVector(x ? 3.0f : 1.0f, y ? 7.0f : 1.0f, z ? 5.0f : 1.0f);
-    C3DBoundingSphere fast; fast.FastBuildFromPoints(cube, 8);
-    C3DBoundingSphere s; s.AccurateBuildFromPoints(cube, 8, 0.0001f);
-    for (int i = 0; i < 8; ++i)
-        CHECK(Dist(cube[i], s.Center) <= s.Radius + 1e-3f);
-    CHECK(s.Radius <= fast.Radius + 1e-4f);
-    CHECK(Abs(s.Center.X - 2.0f) < 0.05f && Abs(s.Center.Y - 4.0f) < 0.05f && Abs(s.Center.Z - 3.0f) < 0.05f);
-    // 5 points: exercises the unrolled block once and the remainder loop
-    C3DVector five[5] = { C3DVector(0, 0, 0), C3DVector(10, 0, 0), C3DVector(0, 10, 0), C3DVector(0, 0, 10), C3DVector(10, 10, 10) };
-    C3DBoundingSphere t; t.AccurateBuildFromPoints(five, 5, 0.001f);
-    for (int j = 0; j < 5; ++j)
-        CHECK(Dist(five[j], t.Center) <= t.Radius + 1e-3f);
-    // a single point: zero radius
-    C3DBoundingSphere one; one.AccurateBuildFromPoints(five + 1, 1, 0.001f);
-    CHECK(Abs(one.Center.X - 10.0f) < 1e-4f && one.Radius < 1e-4f);
-    // count == 0: the fast build runs, the refinement is skipped and the sphere is left as the fast build set it
-    C3DBoundingSphere z; z.Center = C3DVector(9, 9, 9); z.Radius = 9.0f;
-    z.AccurateBuildFromPoints(five, 0, 0.001f);
-    CHECK(z.Center.X == 0.0f && z.Radius == 0.0f);
-    char line[64];
-    _snprintf(line, sizeof(line), "00add920_TEST %s", g_fail ? "FAIL" : "PASS");
-    puts(line);
-    return g_fail ? 1 : 0;
+    static const float limit[] = { 0.3f, 0.25f, 0.2f, 0.1f, 0.02f, 0.001f }; int better = 0;
+    for (int pattern = 0; pattern < 58; ++pattern) for (int n = 0; n <= 17; ++n) for (int l = 0; l < 6; ++l) {
+        Vector p[17]; Points(p, pattern); Sphere s; std::memset(&s, 0x55, sizeof s); double c[3], best[3], r = Fast(p, n, c), least = 1e30, step = 0.25; std::memcpy(best, c, sizeof c);
+        Run(&s, 0, p, n, limit[l]);
+        if (!n) { CHECK(s.Center.X == 0 && s.Center.Y == 0 && s.Center.Z == 0 && s.Radius == 0); continue; }
+        int steps = 0;
+        while (step > limit[l]) {
+            double far = 0; int at = 0; for (int i = 0; i < n; ++i) if (Away(p[i], c) > far) { far = Away(p[i], c); at = i; }
+            bool nearer = far < least; if (nearer) { least = far; std::memcpy(best, c, sizeof c); }
+            c[0] += (p[at].X - c[0]) * step; c[1] += (p[at].Y - c[1]) * step; c[2] += (p[at].Z - c[2]) * step; if (!nearer) step *= 0.75; ++steps;
+        }
+        double root = std::sqrt(least); if (steps && root < r * 0.98) ++better;
+        if (!steps) { CHECK(Near(s.Center.X, best[0]) && Near(s.Center.Y, best[1]) && Near(s.Center.Z, best[2]) && s.Radius > 9.9e14f && s.Radius < 1.01e15f); continue; }      // no step at all: the radius is the root of the first limit, 1e30
+        double inside = 0; double got[3] = { s.Center.X, s.Center.Y, s.Center.Z }; for (int i = 0; i < n; ++i) if (Away(p[i], got) > inside) inside = Away(p[i], got);
+        CHECK(std::fabs(s.Radius - std::sqrt(inside)) < 0.0005 * (1 + s.Radius));      // the radius belongs to the centre
+        CHECK(std::fabs(s.Radius - root) < 0.01 * (1 + root) && s.Radius < r * 1.0001 + 0.0001);
+        if (steps < 4) CHECK(Near(s.Center.X, best[0]) && Near(s.Center.Y, best[1]) && Near(s.Center.Z, best[2]) && Near(s.Radius, root));
+    }
+    CHECK(better > 20);
+    std::printf("00add920_TEST PASS\n");
+    return 0;
 }

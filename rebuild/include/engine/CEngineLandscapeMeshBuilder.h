@@ -38,6 +38,13 @@ public:
     void BuildSharedIndexBufferGenerationTables(class C2DCoordI* verts, unsigned short* tri_striped_indicies, unsigned short* tri_list_indicies,
                                                 long width, long height, long& tri_striped_index_count);   // 0x00BE2CD0
 #endif
+#ifdef FABLE_RETAIL_CENGINELANDSCAPEMESHBUILDER_BUILDSHAREDINDEXBUFFERS
+    // Opt-in (row 0x00BE3110): Ego_r.pdb, FableWin.pdb and Ego_d.pdb ?BuildSharedIndexBuffers@CEngineLandscapeMeshBuilder@@AAEXXZ (private,
+    // engine_landscape_mesh_builder.cpp 195-219). Declaration only.
+private:
+    void BuildSharedIndexBuffers();                                      // 0x00BE3110
+public:
+#endif
 #ifdef FABLE_RETAIL_CENGINELANDSCAPEMESHBUILDER_GETSHAREDINDEXBUFFER
     // Add-only opt-in (agent FIX6, row 0x00BFE050 CLandscapeLayerMesh::LoadForeground): FableWin.pdb (one PDB)
     // ?GetSharedIndexBuffer@CEngineLandscapeMeshBuilder@@QAEPAVCIndexBuffer@@JJ@Z (0x02CB1FB0: SharedIndexBuffers[first][second] after

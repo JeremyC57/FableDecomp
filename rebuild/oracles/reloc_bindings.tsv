@@ -48784,3 +48784,4 @@ __real@45942000	01257088	005faba0
 ?NullChar@CWideString@@1GB	0129a8e0	0099af00
 ??0CWideStringData@@QAE@PBGJ@Z	0099cc40	0099cc40
 ?SetKnockDown@CTCShotDefinitionBase@NThingShot@@QAEX_N@Z	007bed30	008c89d0
+?GetFractalHeight@CHeteroTerrainFractal@NFractal@@UBENABVC2DVector@@@Z	00f36a30	00f36a30

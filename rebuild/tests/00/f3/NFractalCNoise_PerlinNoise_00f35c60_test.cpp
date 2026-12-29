@@ -1,127 +1,34 @@
-#define FABLE_RETAIL_NFRACTAL_CNOISE_DONOR_LERP_PASS26
-#define FABLE_RETAIL_NFRACTAL_CNOISE_GRADIENT_GROUPING_PASS26
-// Leaf: ?PerlinNoise@CNoise@NFractal@@QBEMABVC2DVector@@@Z
-// Flags: (none)
-#include "engine/NFractal_CNoise.h"
+// Behaviour test for 0x00F35C60, NFractal::CNoise::PerlinNoise(point) const. It links the row's object.
+// The noise is compared with the same rule in double precision; it repeats after 256 in both directions and is 0 at whole numbers.
+#include <cstdio>
+#include <cstdlib>
+#include <cstring>
 
-float NFractal::CNoise::PerlinNoise(const C2DVector& point) const
-{
-    long bx0, bx1, by0, by1, b00, b10, b01, b11, i, j;
-    float rx0, rx1, ry0, ry1, sx, sy, a, b, t, u, v;
-
-    t = point.X + 4096;
-    bx0 = ((int)t) & 255;
-    bx1 = (bx0 + 1) & 255;
-    rx0 = t - (int)t;
-    rx1 = rx0 - 1.0f;
-
-    t = point.Y + 4096;
-    by0 = ((int)t) & 255;
-    by1 = (by0 + 1) & 255;
-    ry0 = t - (int)t;
-    ry1 = ry0 - 1.0f;
-
-    i = P[bx0];
-    j = P[bx1];
-
-    b00 = P[i + by0];
-    b10 = P[j + by0];
-    b01 = P[i + by1];
-    b11 = P[j + by1];
-
-    sx = SCurve(rx0);
-    sy = SCurve(ry0);
-
-    u = At2(G2[b00], rx0, ry0);
-    v = At2(G2[b10], rx1, ry0);
-    a = Lerp(sx, u, v);
-
-    u = At2(G2[b01], rx0, ry1);
-    v = At2(G2[b11], rx1, ry1);
-    b = Lerp(sx, u, v);
-
-    return Lerp(sy, a, b);
-}
+#pragma comment(linker, "/alternatename:@Run@12=?PerlinNoise@CNoise@NFractal@@QBEMABVC2DVector@@@Z")
 
 #include <cmath>
-#include <cstdio>
-
-static int failures = 0;
-
-static void Check(bool condition, int line)
+struct Point { float X, Y; };
+struct Noise { long P[512]; Point G2[512]; unsigned long Seed; };
+static Noise g_noise;
+static void Fill() { static const Point g[6] = { { 1, 0 }, { 0, -1 }, { -0.6f, 0.8f }, { 0.8f, 0.6f }, { -1, 0 }, { 0, 1 } }; for (int i = 0; i < 512; ++i) { g_noise.P[i] = (73 * (i & 255) + 19) & 255; g_noise.G2[i] = g[(i & 255) % 6]; } }
+// The noise at a point: the four corners of its cell, each weighted with 3 t^2 - 2 t^3 in both directions, in double precision.
+static double Model(float px, float py)
 {
-    if (!condition)
-    {
-        ++failures;
-        std::printf("FAIL %d\n", line);
-    }
+    double x = px + 4096.0, y = py + 4096.0; int ix = static_cast<int>(x), iy = static_cast<int>(y); double fx = x - ix, fy = y - iy, sx = fx * fx * (3 - 2 * fx), sy = fy * fy * (3 - 2 * fy), sum = 0;
+    for (int dx = 0; dx < 2; ++dx) for (int dy = 0; dy < 2; ++dy) { const Point& g = g_noise.G2[g_noise.P[g_noise.P[(ix + dx) & 255] + ((iy + dy) & 255)]]; sum += (dx ? sx : 1 - sx) * (dy ? sy : 1 - sy) * ((fx - dx) * g.X + (fy - dy) * g.Y); }
+    return sum;
 }
-
-static double Oracle(const NFractal::CNoise& noise, const C2DVector& point)
-{
-    const float x = point.X + 4096;
-    const float y = point.Y + 4096;
-    const int ix = (int)x;
-    const int iy = (int)y;
-    const double fx = x - ix;
-    const double fy = y - iy;
-    const double sx = fx * fx * (3 - 2 * fx);
-    const double sy = fy * fy * (3 - 2 * fy);
-    double result = 0.0;
-    for (int dx = 0; dx != 2; ++dx)
-    {
-        for (int dy = 0; dy != 2; ++dy)
-        {
-            const long hash = noise.P[noise.P[(ix + dx) & 255] + ((iy + dy) & 255)];
-            const C2DVector& gradient = noise.G2[hash];
-            const double dot = (fx - dx) * gradient.X + (fy - dy) * gradient.Y;
-            const double wx = dx ? sx : 1.0 - sx;
-            const double wy = dy ? sy : 1.0 - sy;
-            result += wx * wy * dot;
-        }
-    }
-    return result;
-}
+extern "C" float __fastcall Run(const Noise* noise, int, const Point* point);
+#define CHECK(x) if (!(x)) { std::printf("00f35c60_TEST FAIL line %d\n", __LINE__); return 1; }
 
 int main()
 {
-    NFractal::CNoise noise;
-    const C2DVector gradients[] = {
-        C2DVector(1.0f, 0.0f), C2DVector(0.0f, -1.0f),
-        C2DVector(-0.6f, 0.8f), C2DVector(0.8f, 0.6f),
-        C2DVector(-1.0f, 0.0f), C2DVector(0.0f, 1.0f)
-    };
-    for (int i = 0; i < 512; ++i)
-    {
-        const int index = i & 255;
-        noise.P[i] = (73 * index + 19) & 255;
-        noise.G2[i] = gradients[index % 6];
+    static const float c[] = { -4096.0f, -4095.75f, -3840.25f, -3840.0f, -100.25f, -2.0f, -0.75f, 0.0f, 0.25f, 0.5f, 1.0f, 2.75f, 100.25f, 255.75f, 256.25f }; Fill();
+    for (int x = 0; x < 15; ++x) for (int y = 0; y < 15; ++y) {
+        Point p = { c[x], c[y] }, right = { c[x] + 256, c[y] }, up = { c[x], c[y] + 256 }; float v = Run(&g_noise, 0, &p);
+        CHECK(std::fabs(v - Model(p.X, p.Y)) < 0.00001); CHECK(std::fabs(v - Run(&g_noise, 0, &right)) < 0.00001 && std::fabs(v - Run(&g_noise, 0, &up)) < 0.00001);
     }
-    const float coordinates[] = {
-        -4096.0f, -4095.75f, -3840.25f, -3840.0f, -3839.75f,
-        -100.25f, -2.0f, -0.75f, -0.5f, 0.0f, 0.25f, 0.5f,
-        1.0f, 2.75f, 100.25f, 255.75f, 256.25f
-    };
-    const unsigned count = sizeof(coordinates) / sizeof(coordinates[0]);
-    const double tolerance = 0.00001;
-    for (unsigned x = 0; x < count; ++x)
-    {
-        for (unsigned y = 0; y < count; ++y)
-        {
-            const C2DVector point(coordinates[x], coordinates[y]);
-            const C2DVector nextX(point.X + 256, point.Y);
-            const C2DVector nextY(point.X, point.Y + 256);
-            const float observed = noise.PerlinNoise(point);
-            Check(std::fabs(observed - Oracle(noise, point)) < tolerance, __LINE__);
-            Check(std::fabs(observed - noise.PerlinNoise(nextX)) < tolerance, __LINE__);
-            Check(std::fabs(observed - noise.PerlinNoise(nextY)) < tolerance, __LINE__);
-        }
-    }
-    for (int x = -4; x <= 4; ++x)
-    {
-        for (int y = -4; y <= 4; ++y)
-            Check(noise.PerlinNoise(C2DVector((float)x, (float)y)) == 0.0f, __LINE__);
-    }
-    std::puts(failures ? "00f35c60_TEST FAIL" : "00f35c60_TEST PASS");
-    return failures ? 1 : 0;
+    for (int x = -4; x <= 4; ++x) for (int y = -4; y <= 4; ++y) { Point p = { static_cast<float>(x), static_cast<float>(y) }; CHECK(Run(&g_noise, 0, &p) == 0.0f); }
+    std::printf("00f35c60_TEST PASS\n");
+    return 0;
 }

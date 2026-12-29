@@ -248101,6 +248101,7 @@ $catalog = @(
         Module = 'CEngineResourceManager'
         Source = '00/b3/CEngineResourceManager_BuildHWStipplePatterns_00b3c4b0.cpp'
         TestSource = '00/b3/CEngineResourceManager_BuildHWStipplePatterns_00b3c4b0_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /Gr'
         PassPattern = '00b3c4b0_TEST PASS'
     }
     [pscustomobject]@{
@@ -289466,6 +289467,7 @@ $catalog = @(
         Module = 'std'
         Source = '00/47/std_fill_0047ce40.cpp'
         TestSource = '00/47/std_fill_0047ce40_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /Gr'
         PassPattern = '0047ce40_TEST PASS'
     }
     [pscustomobject]@{
@@ -362900,6 +362902,7 @@ $catalog = @(
         Module = 'CEngineLandscapeMeshBuilder'
         Source = '00/be/CEngineLandscapeMeshBuilder_BuildSharedIndexBuffers_00be3110.cpp'
         TestSource = '00/be/CEngineLandscapeMeshBuilder_BuildSharedIndexBuffers_00be3110_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /GS'
         PassPattern = '00be3110_TEST PASS'
     }
     [pscustomobject]@{
@@ -380923,6 +380926,7 @@ $catalog = @(
         Module = 'CEngineResourceManager'
         Source = '00/b3/CEngineResourceManager_BuildAlphaStippleTexture_00b3be10.cpp'
         TestSource = '00/b3/CEngineResourceManager_BuildAlphaStippleTexture_00b3be10_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /Gr'
         PassPattern = '00b3be10_TEST PASS'
     }
     [pscustomobject]@{
@@ -396964,6 +396968,7 @@ $catalog = @(
         Module = 'CEngineResourceManager'
         Source = '00/b3/CEngineResourceManager_SetupAlphaStippleTexture_00b3c5d0.cpp'
         TestSource = '00/b3/CEngineResourceManager_SetupAlphaStippleTexture_00b3c5d0_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /Gr'
         PassPattern = '00b3c5d0_TEST PASS'
     }
     [pscustomobject]@{

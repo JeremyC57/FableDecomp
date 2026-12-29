@@ -1,0 +1,9 @@
+rc=145 LNK2005/LNK1169 lines=8
+00ab37b0.obj : error LNK2005: "public: static unsigned long __fastcall CVertexStreamFormat::GetDataTypeSize(enum EVertexStreamDataType)" (?GetDataTypeSize@CVertexStreamFormat@@SIKW4EVertexStreamDataType@@@Z) already defined in 00ab3740.obj
+00ab3870.obj : error LNK2005: "public: static unsigned long __fastcall CVertexStreamFormat::GetDataTypeSize(enum EVertexStreamDataType)" (?GetDataTypeSize@CVertexStreamFormat@@SIKW4EVertexStreamDataType@@@Z) already defined in 00ab3740.obj
+00add920.obj : error LNK2005: "public: void __thiscall C3DBoundingSphere::FastBuildFromPoints(class C3DVector const *,long)" (?FastBuildFromPoints@C3DBoundingSphere@@QAEXPBVC3DVector@@J@Z) already defined in 00add690.obj
+00b3c5d0.obj : error LNK2005: "private: void __thiscall CEngineResourceManager::BuildHWStipplePatterns(class CArray<unsigned char> const &)" (?BuildHWStipplePatterns@CEngineResourceManager@@AAEXABV?$CArray@E@@@Z) already defined in 00b3c4b0.obj
+00b3c5d0.obj : error LNK2005: "private: void __thiscall CEngineResourceManager::BuildAlphaStippleTexture(long,class CArray<unsigned char> &)" (?BuildAlphaStippleTexture@CEngineResourceManager@@AAEXJAAV?$CArray@E@@@Z) already defined in 00b3be10.obj
+00be3110.obj : error LNK2005: "public: void __thiscall CEngineLandscapeMeshBuilder::BuildSharedIndexBufferGenerationTables(class C2DCoordI *,unsigned short *,unsigned short *,long,long,long &)" (?BuildSharedIndexBufferGenerationTables@CEngineLandscapeMeshBuilder@@QAEXPAVC2DCoordI@@PAG1JJAAJ@Z) already defined in 00be2cd0.obj
+00f36a30.obj : error LNK2005: "public: float __thiscall NFractal::CNoise::PerlinNoise(class C2DVector const &)const " (?PerlinNoise@CNoise@NFractal@@QBEMABVC2DVector@@@Z) already defined in 00f35c60.obj
+Z:\tmp\claude-0\s\849410746575\scratchpad\land_c_C_ONEFILE_3\lnk_oh\lnk.dll : fatal error LNK1169: one or more multiply defined symbols found

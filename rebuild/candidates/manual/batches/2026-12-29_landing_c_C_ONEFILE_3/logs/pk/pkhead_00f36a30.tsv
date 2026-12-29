@@ -1,0 +1,7 @@
+# leaf ?GetFractalHeight@CHeteroTerrainFractal@NFractal@@UBENABVC2DVector@@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	19	-	n	n	??0C2DVector@@QAE@ABV0@@Z
+NOADDR	NOADDR	-	-	pickany	25	-	n	n	?SCurve@CNoise@NFractal@@ABEMM@Z
+NOADDR	NOADDR	-	-	pickany	19	-	n	n	?Lerp@CNoise@NFractal@@ABEMMMM@Z
+NOADDR	NOADDR	-	-	pickany	22	-	n	n	?At2@CNoise@NFractal@@ABEMABVC2DVector@@MM@Z
+NEQ	NEQ	00f35c60	a,b,c	strong	320	316	y	y	?PerlinNoise@CNoise@NFractal@@QBEMABVC2DVector@@@Z
+NOADDR	NOADDR	-	-	pickany	33	-	n	n	??$GFLimit@NNN@@YIXAANABN1@Z

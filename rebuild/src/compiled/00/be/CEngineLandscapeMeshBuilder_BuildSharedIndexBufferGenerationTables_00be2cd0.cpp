@@ -6,10 +6,19 @@
 #define FABLE_RETAIL_CARRAY
 #define FABLE_RETAIL_CARRAY_GETASCARRAY_START
 #define FABLE_RETAIL_CENGINELANDSCAPEMESHBUILDER_GENERATIONTABLES
+#define FABLE_RETAIL_CENGINELANDSCAPEMESHBUILDER_BUILDSHAREDINDEXBUFFERS
+#define FABLE_RETAIL_CINDEXBUFFER
+#define FABLE_RETAIL_CENGINERESOURCEMANAGER
 #include <string.h>
 #include "engine/CArray.h"
 #include "engine/C2DCoordI.h"
 #include "engine/CEngineLandscapeMeshBuilder.h"
+#include "engine/CEngineResourceManager.h"
+#include "engine/CIndexBuffer.h"
+#include "engine/EIndexBufferFormat.h"
+#include "engine/EIndexBufferPool.h"
+#include "engine/EPrimitiveType.h"
+#include "engine/NEngineInternal.h"
 #ifdef _MSC_VER
 #pragma intrinsic(memset)
 #endif
@@ -99,6 +108,24 @@ void CEngineLandscapeMeshBuilder::BuildSharedIndexBufferGenerationTables(C2DCoor
                     }
                 }
             }
+        }
+    }
+}
+
+void CEngineLandscapeMeshBuilder::BuildSharedIndexBuffers()
+{
+    for (long width = 2; width <= 16; width *= 2) {
+        for (long height = 2; height <= 16; height *= 2) {
+            CArray<unsigned short> temp_index_stream(width * height * 12);
+            C2DCoordI dummy_vert_table[289];
+            long index_count = 0;
+            BuildSharedIndexBufferGenerationTables(dummy_vert_table, temp_index_stream.GetAsCArray(), 0, width, height, index_count);
+            CIndexBuffer* buffer = new CIndexBuffer(index_count * 2, NEngineInternal::GPResourceManager->GetIndexBufferUsage(), IB_FORMAT_16,
+                NEngineInternal::GPResourceManager->GetIndexBufferMemPool(), PT_TRIANGLE_STRIP);
+            unsigned char* iptr = buffer->Lock(0, 0, 0);
+            memcpy(iptr, temp_index_stream.GetAsCArray(), index_count * 2);
+            buffer->Unlock();
+            SharedIndexBuffers[width][height] = buffer;
         }
     }
 }

@@ -1,0 +1,26 @@
+# leaf ?BuildSharedIndexBuffers@CEngineLandscapeMeshBuilder@@AAEXXZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0__true_type@std@@QAE@XZ
+NEQ	NEQ	00be2cd0	a,b,c	strong	27	1088	y	y	?BuildSharedIndexBufferGenerationTables@CEngineLandscapeMeshBuilder@@QAEXPAVC2DCoordI@@PAG1JJAAJ@Z
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	?GetZeroSizeArray@?$CArray@G@@AAEPAGXZ
+NOADDR	NOADDR	-	-	pickany	8	-	n	n	?size@?$vector@GV?$allocator@G@std@@@std@@QBEIXZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	?front@?$vector@GV?$allocator@G@std@@@std@@QAEAAGXZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0?$allocator@G@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	1	-	n	n	??1?$allocator@G@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	1	-	n	n	??1?$_STLP_alloc_proxy@PAGGV?$allocator@G@std@@@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	18	-	n	n	?deallocate@?$allocator@G@std@@QAEXPAGI@Z
+EQ	EQ	0050b550	c	pickany	27	27	n	n	?allocate@?$allocator@G@std@@QAEPAGIPBX@Z
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	??0?$allocator@G@std@@QAE@ABV01@@Z
+NOADDR	NOADDR	-	-	pickany	1	-	n	n	??$__destroy_aux@PAG@std@@YAXPAG0ABU__true_type@0@@Z
+NOADDR	NOADDR	-	-	pickany	31	-	n	n	??$fill_n@PAGIG@std@@YAPAGPAGIABG@Z
+NOADDR	NOADDR	-	-	pickany	16	-	n	n	?GetAsCArray@?$CArray@G@@QAEPAGXZ
+NOADDR	NOADDR	-	-	pickany	14	-	n	n	??1?$_Vector_base@GV?$allocator@G@std@@@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	??0?$_STLP_alloc_proxy@PAGGV?$allocator@G@std@@@std@@QAE@ABV?$allocator@G@1@PAG@Z
+NOADDR	NOADDR	-	-	pickany	1	-	n	n	??$__destroy@PAGG@std@@YAXPAG00@Z
+NOADDR	NOADDR	-	-	pickany	31	-	n	n	??$__uninitialized_fill_n@PAGIG@std@@YAPAGPAGIABGABU__true_type@0@@Z
+NOADDR	NOADDR	-	-	pickany	52	-	n	n	??0?$_Vector_base@GV?$allocator@G@std@@@std@@QAE@IABV?$allocator@G@1@@Z
+NOADDR	NOADDR	-	-	pickany	1	-	n	n	??$_Destroy@PAG@std@@YAXPAG0@Z
+NOADDR	NOADDR	-	-	pickany	31	-	n	n	??$uninitialized_fill_n@PAGIG@std@@YAPAGPAGIABG@Z
+NOADDR	NOADDR	-	-	pickany	14	-	n	n	??1?$vector@GV?$allocator@G@std@@@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	89	-	n	n	??0?$vector@GV?$allocator@G@std@@@std@@QAE@IABGABV?$allocator@G@1@@Z
+NOADDR	NOADDR	-	-	pickany	14	-	n	n	??1?$CArray@G@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	41	-	n	n	??0?$CArray@G@@QAE@I@Z

@@ -15339,3 +15339,7 @@ A->C: C_ONEFILE_3 checked here (13 objects; the lines of all five source files r
 ## 2026-12-29 A: C_GETSUBDEF_3 has landed (4f92c1b4e8) (A->C)
 
 A->C: all steps green. ({'done': 2000}) rows left 0; f.py is empty; link order has 0 pairs in the wrong order.
+
+## 2026-12-29 A: C_ONEFILE_3 has landed (6ae9d18010) (A->C)
+
+A->C: all steps green. ({'done': 2000}) rows left 0; f.py is empty; link order has 0 pairs in the wrong order.

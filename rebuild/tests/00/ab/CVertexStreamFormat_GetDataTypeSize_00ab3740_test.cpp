@@ -1,36 +1,22 @@
-// Behaviour test for CVertexStreamFormat::GetDataTypeSize(EVertexStreamDataType) @ 0x00AB3740
+// Behaviour test for 0x00AB3740, CVertexStreamFormat::GetDataTypeSize(type). It links the row's object.
+// Bytes of one element of each type; a value outside 0 to 13 gives 0.
 #include <cstdio>
+#include <cstdlib>
+#include <cstring>
 
-static unsigned int GetDataTypeSize(int type)
-{
-    switch (type) {
-    case 0:  return 4;
-    case 1:
-    case 6:
-    case 11: return 8;
-    case 2:  return 12;
-    case 3:  return 16;
-    case 4:  return 4;
-    case 5:  return 4;
-    case 7:  return 4;
-    case 8:  return 2;
-    case 9:  return 4;
-    case 10: return 6;
-    case 12: return 4;
-    case 13: return 4;
-    }
-    return 0;
-}
+#pragma comment(linker, "/alternatename:@Run@4=?GetDataTypeSize@CVertexStreamFormat@@SIKW4EVertexStreamDataType@@@Z")
+#pragma comment(linker, "/alternatename:?_M_fill_insert@?$vector@U_D3DVERTEXELEMENT9@@V?$allocator@U_D3DVERTEXELEMENT9@@@std@@@std@@QAEXPAU_D3DVERTEXELEMENT9@@IABU3@@Z=_Unexpected")
+#pragma comment(linker, "/alternatename:?D3DTypes@CVertexShaderInput@@0QBJB=_Unexpected")
+
+extern "C" void Unexpected() { std::printf("FAIL unexpected call\n"); std::exit(2); }
+static const unsigned long g_sizes[16] = { 4, 8, 12, 16, 4, 4, 8, 4, 2, 4, 6, 8, 4, 4, 0, 0 };      // jump table of 0x00AB3740: types 0 to 13, everything above counts 0
+extern "C" unsigned long __fastcall Run(unsigned long type);
+#define CHECK(x) if (!(x)) { std::printf("00ab3740_TEST FAIL line %d\n", __LINE__); return 1; }
 
 int main()
 {
-    // Retail jump table at 0x00AB3774, read entry by entry.
-    static const unsigned int expected[14] = { 4, 8, 12, 16, 4, 4, 8, 4, 2, 4, 6, 8, 4, 4 };
-    int ok = 1;
-    for (int i = 0; i < 14; ++i)
-        if (GetDataTypeSize(i) != expected[i]) ok = 0;
-    if (GetDataTypeSize(14) != 0 || GetDataTypeSize(-1) != 0 || GetDataTypeSize(100) != 0) ok = 0;
-    if (!ok) { std::printf("00ab3740_TEST FAIL\n"); return 1; }
+    for (unsigned long t = 0; t < 1000; ++t) CHECK(Run(t) == (t < 16 ? g_sizes[t] : 0));
+    CHECK(Run(0x7ffffffful) == 0); CHECK(Run(0x80000000ul) == 0); CHECK(Run(0xfffffffful) == 0);
     std::printf("00ab3740_TEST PASS\n");
     return 0;
 }
