@@ -1,0 +1,41 @@
+moves 38 expected 38
+
+MOVE	004ae9c0	split_unknown	->	agree_pdb	1	?WaitForSync@CNetworkClient@@QAEXXZ
+MOVE	005140a0	split_unknown	->	agree_descriptive	1	??$__push_heap@PAPAVCThingBuilding@@HPAV1@VCIsHouseLargerThan@@@std@@YIXPAPAVCThingBuilding@@HHPAV1@VCIsHouseLargerThan@@@Z
+MOVE	0057de14	split_unknown	->	agree_pdb	1	?ApplyPenaltyForDeath@CTCHeroStats@@QAEXXZ
+MOVE	005b43a2	split_fixable	->	agree_pdb	1	?AddClothingToThing@CTCInventoryClothing@@QAEXJPAVCThing@@@Z
+MOVE	005b4ea8	split_fixable	->	agree_pdb	1	?AddClothingToMannequin@CTCInventoryClothing@@QAEXJ@Z
+MOVE	005f4519	split_unknown	->	agree_pdb	1	?AssignAbilitySwappingPC@CTCInventoryAbilities@@QAEXJKJPAVCComponent@NUISystem@@0@Z
+MOVE	006637d0	split_fixable	->	agree_pdb	1	?CreateWeaponHitTargetEffect@?A0x9aa601b7@@YIXPBVCThing@@ABVC3DVector@@1_N22@Z
+MOVE	006d6340	split_unknown	->	agree_pdb	1	?ApplyPenaltyForDeath@CTCHeroExperience@@QAEXXZ
+MOVE	0071ff00	split_unknown	->	agree_std	1	??$__adjust_heap@PAU?$pair@JVCTextureLayer@CTCHeroMorph@@@std@@HU12@V?$CKeyPairCompareLess@JVCTextureLayer@CTCHeroMorph@@@@@std@@YIXPAU?$pair@JVCTextureLayer@CTCHeroMorph@@@0@HHU10@V?$CKeyPairCompareLess@JVCTextureLayer@CTCHeroMorph@@@@@Z
+MOVE	007214a0	split_fixable	->	agree_pdb	1	??$sort_heap@PAU?$pair@JVCTextureLayer@CTCHeroMorph@@@std@@V?$CKeyPairCompareLess@JVCTextureLayer@CTCHeroMorph@@@@@std@@YIXPAU?$pair@JVCTextureLayer@CTCHeroMorph@@@0@0V?$CKeyPairCompareLess@JVCTextureLayer@CTCHeroMorph@@@@@Z
+MOVE	00730610	split_fixable	->	agree_pdb	1	?IsLockableByOwner@CTCDoor@@QBE_NXZ
+MOVE	00731be0	split_fixable	->	agree_pdb	1	?SetAngle@CTCSpotLight@@QAEXM@Z
+MOVE	00734210	split_fixable	->	agree_pdb	1	?SetBlockPercentageChance@CTCCombat@@QAEXMW4EWeaponClass@@@Z
+MOVE	0073a760	split_fixable	->	agree_pdb	1	?GetNoFramesBeforePlayingIdleAnims@CModeBase@CTCCreatureModeManager@@IAEJW4EMode@NCreatureMode@@@Z
+MOVE	0073a7d0	split_fixable	->	agree_pdb	1	?GetNoFramesBeforePlayingWaveAnims@CModeBase@CTCCreatureModeManager@@IAEJW4EMode@NCreatureMode@@@Z
+MOVE	00749d60	split_fixable	->	agree_pdb	1	?StatRegisterClass@CTCCreatureGenerator@@SIXXZ
+MOVE	00749dc0	split_fixable	->	agree_pdb	1	?AreAllCreaturesAlive@CTCCreatureGenerator@@QBE_NXZ
+MOVE	0077b070	split_fixable	->	agree_pdb	1	?SetPTCReceptor@CTCActivationTrigger@@QAEXPAVCTCActivationReceptorBase@@@Z
+MOVE	007bed70	split_fixable	->	agree_pdb	1	?IsKnockDown@CTCShotDefinitionBase@NThingShot@@QBE_NXZ
+MOVE	007bed80	split_fixable	->	agree_pdb	1	?IsDecapitate@CTCShotDefinitionBase@NThingShot@@QBE_NXZ
+MOVE	007c3000	split_fixable	->	agree_pdb	1	?CancelMove@CTCDrainLife@@QAEXXZ
+MOVE	00819b10	split_unknown	->	agree_descriptive	1	??$__push_heap@PAU?$pair@W4EHeroMorphType@@VCTextureMorphEntry@@@std@@HU12@V?$CKeyPairCompareLess@W4EHeroMorphType@@VCTextureMorphEntry@@@@@std@@YIXPAU?$pair@W4EHeroMorphType@@VCTextureMorphEntry@@@0@HHU10@V?$CKeyPairCompareLess@W4EHeroMorphType@@VCTextureMorphEntry@@@@@Z
+MOVE	0081aa50	split_unknown	->	agree_descriptive	1	??$__adjust_heap@PAU?$pair@W4EHeroMorphType@@VCTextureMorphEntry@@@std@@HU12@V?$CKeyPairCompareLess@W4EHeroMorphType@@VCTextureMorphEntry@@@@@std@@YIXPAU?$pair@W4EHeroMorphType@@VCTextureMorphEntry@@@0@HHU10@V?$CKeyPairCompareLess@W4EHeroMorphType@@VCTextureMorphEntry@@@@@Z
+MOVE	0081b730	split_unknown	->	agree_descriptive	1	??$__unguarded_partition@PAU?$pair@W4EHeroMorphType@@VCTextureMorphEntry@@@std@@U12@V?$CKeyPairCompareLess@W4EHeroMorphType@@VCTextureMorphEntry@@@@@std@@YIPAU?$pair@W4EHeroMorphType@@VCTextureMorphEntry@@@0@PAU10@0U10@V?$CKeyPairCompareLess@W4EHeroMorphType@@VCTextureMorphEntry@@@@@Z
+MOVE	0081b910	split_unknown	->	agree_descriptive	1	??$__pop_heap@PAU?$pair@W4EHeroMorphType@@VCTextureMorphEntry@@@std@@U12@V?$CKeyPairCompareLess@W4EHeroMorphType@@VCTextureMorphEntry@@@@H@std@@YIXPAU?$pair@W4EHeroMorphType@@VCTextureMorphEntry@@@0@00U10@V?$CKeyPairCompareLess@W4EHeroMorphType@@VCTextureMorphEntry@@@@PAH@Z
+MOVE	0081bad0	agree_std	->	agree_descriptive	1	??$__make_heap@PAU?$pair@W4EHeroMorphType@@VCTextureMorphEntry@@@std@@V?$CKeyPairCompareLess@W4EHeroMorphType@@VCTextureMorphEntry@@@@U12@H@std@@YIXPAU?$pair@W4EHeroMorphType@@VCTextureMorphEntry@@@0@0V?$CKeyPairCompareLess@W4EHeroMorphType@@VCTextureMorphEntry@@@@0PAH@Z
+MOVE	0081c670	split_unknown	->	agree_pdb	1	??$sort_heap@PAU?$pair@W4EHeroMorphType@@VCTextureMorphEntry@@@std@@V?$CKeyPairCompareLess@W4EHeroMorphType@@VCTextureMorphEntry@@@@@std@@YIXPAU?$pair@W4EHeroMorphType@@VCTextureMorphEntry@@@0@0V?$CKeyPairCompareLess@W4EHeroMorphType@@VCTextureMorphEntry@@@@@Z
+MOVE	0081d450	split_unknown	->	agree_descriptive	1	??$__partial_sort@PAU?$pair@W4EHeroMorphType@@VCTextureMorphEntry@@@std@@U12@V?$CKeyPairCompareLess@W4EHeroMorphType@@VCTextureMorphEntry@@@@@std@@YIXPAU?$pair@W4EHeroMorphType@@VCTextureMorphEntry@@@0@000V?$CKeyPairCompareLess@W4EHeroMorphType@@VCTextureMorphEntry@@@@@Z
+MOVE	0098e1b0	split_unknown	->	agree_pdb	1	?ProcessDirtyDiscError@CThreadedFileManager@@SIXXZ
+MOVE	009ac9e0	split_unknown	->	agree_pdb	1	?ScrambleDefs@CDefinitionManager@@QAEX_N@Z
+MOVE	009e3940	split_fixable	->	agree_pdb	1	?IsCompressed@CPixelFormat@@QBE_NXZ
+MOVE	009e3970	split_fixable	->	agree_pdb	1	?IsSigned@CPixelFormat@@QBE_NXZ
+MOVE	009f8c10	split_unknown	->	agree_pdb	1	?Update@CProfileManager@@QAEXXZ
+MOVE	00a0a940	split_fixable	->	agree_pdb	1	?Init@CRenderManagerCore@@QAEXPAUIDirect3DDevice9@@@Z
+MOVE	00aa7ea0	split_fixable	->	agree_pdb	1	?CountSubChunksOfType@CChunkedFileSuperChunk@@QBEKPBD@Z
+MOVE	00abfcd0	split_fixable	->	agree_pdb	1	?HasExtendedProperties@C3DMeshFileMaterialChunk@@QBE_NXZ
+MOVE	00b5a160	split_fixable	->	agree_pdb	1	?UpdateUVs@CEngineScreenEffectColourFilter@@AAEXXZ
+MOVE	00b8fad0	split_fixable	->	agree_pdb	1	?RegisterPrimitiveManager@CEnginePrimitiveTypeInfo@@QAEXPAVCEnginePrimitiveManager@@@Z
+addresses that gain a spelling outside EXPECTED_MOVES: 0

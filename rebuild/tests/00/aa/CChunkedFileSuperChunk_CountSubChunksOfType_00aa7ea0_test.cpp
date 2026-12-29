@@ -1,59 +1,26 @@
-// Behaviour test for 0x00AA7EA0 CChunkedFileSuperChunk::CountSubChunksOfType: known chunks of the code; counted copies balanced.
-#include <cstdio>
-#include <cstring>
-class CChunkedFileSuperChunk;
-class CDataOutputStream { public:
-    unsigned char buf[256]; long pos; long end;
-    CDataOutputStream() : pos(0), end(0) { std::memset(buf, 0, sizeof(buf)); }
-    void SetPosition(long p) { pos = p; }
-    long GetPosition() { return pos; }
-    void Write(const void* d, long n) { std::memcpy(buf + pos, d, n); pos += n; if (pos > end) end = pos; }
-    void WriteLong(long v) { int x = (int)v; Write(&x, 4); }
-};
-class CChunkedFileChunk { public:
-    long unknown; long bodySize;
-    char ChunkType[5];
-    CChunkedFileSuperChunk* Parent;
-    CChunkedFileChunk(const char* t, long size, long unk) : unknown(unk), bodySize(size), Parent(0) { std::memcpy(ChunkType, t, 5); }
-    long IsUnknownType() const { return unknown; }
-    void WriteToFile(CDataOutputStream& s) const { for (long i = 0; i < bodySize; ++i) { unsigned char b = (unsigned char)(0xA0 + i); s.Write(&b, 1); } }
-};
-struct SCountBlock { long m_references; };
-struct CChunkPointer { CChunkedFileChunk* Object; SCountBlock* Count; };
-struct CChunkArray {
-    CChunkPointer* m_pFirst; CChunkPointer* m_pLast; CChunkPointer* m_pEnd;
-    CChunkPointer* begin() const { return m_pFirst; }
-    CChunkPointer* end() const { return m_pLast; }
-    unsigned long size() const { return (unsigned long)(m_pLast - m_pFirst); }
-    CChunkPointer* erase(CChunkPointer* p) { for (CChunkPointer* q = p; q + 1 < m_pLast; ++q) *q = *(q + 1); --m_pLast; return p; }
-};
-struct CChunkRef {
-    CChunkedFileChunk* Object; SCountBlock* Count;
-    CChunkRef(const CChunkPointer& o) : Object(o.Object), Count(o.Count) { if (Count) ++Count->m_references; }
-    ~CChunkRef() { if (Count) --Count->m_references; }
-    CChunkedFileChunk* operator->() const { return Object; }
-};
-class CChunkedFileSuperChunk { public:
-    CChunkArray SubChunks;
-    long CountSubChunksOfType(const char* type) const
-    {
-        long count = 0;
-        for (CChunkPointer* it = SubChunks.begin(); it != SubChunks.end(); ++it) {
-            CChunkRef chunk(*it);
-            if (!chunk->IsUnknownType() && std::strcmp(type, chunk->ChunkType) == 0) ++count;
-        }
-        return count;
-    }
-};
+// Behaviour test for 0x00AA7EA0: CChunkedFileSuperChunk::CountSubChunksOfType(const char*) const -- counts the known sub-chunks with the given code
+// Each chunk is held while it is asked; the end of the list is read again after every chunk; the last holder deletes.
+#include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
+static int g_fails;
+#define CHECK(c) do { if (!(c)) { ++g_fails; printf("line %d: %s\n", __LINE__, #c); } } while (0)
+extern "C" unsigned long __fastcall Function(const void* self, void*, const char* type);
+#pragma comment(linker, "/alternatename:@Function@12=?CountSubChunksOfType@CChunkedFileSuperChunk@@QBEKPBD@Z")
+struct Count { long References; void (__fastcall* Delete)(void*); void* Data; };
+struct Chunk { void** Table; char Type[8]; long Unknown; Count* Held; } g_chunk[8];
+struct Entry { Chunk* Data; Count* Info; } g_entry[9]; static long g_self[11], g_deleted; static int g_cut = -1; static void* g_table[5];
+static void __fastcall Wrong() { CHECK(!"wrong slot"); }
+static int __fastcall IsUnknown(Chunk* chunk) { if (chunk->Held) CHECK(chunk->Held->References == (chunk - g_chunk == 5 ? 1 : 2)); if (chunk - g_chunk == g_cut) g_self[5] = (long)(g_entry + g_cut + 1); return chunk->Unknown; }
+static void __fastcall Delete(void* data) { CHECK(data == &g_chunk[5]); ++g_deleted; }
+static void Fill(int n) { for (int i = 0; i < 8; ++i) { g_chunk[i].Table = g_table; strcpy(g_chunk[i].Type, i & 1 ? "VGRP" : "MTLE"); g_chunk[i].Unknown = i == 3; g_entry[i].Data = &g_chunk[i];
+    if (i == 6) g_entry[i].Info = 0; else { g_entry[i].Info = new Count; g_entry[i].Info->References = i == 5 ? 0 : 1; g_entry[i].Info->Delete = Delete; g_entry[i].Info->Data = &g_chunk[i]; } g_chunk[i].Held = g_entry[i].Info; } g_self[4] = (long)g_entry; g_self[5] = (long)(g_entry + n); g_deleted = 0; }
 int main()
 {
-    CChunkedFileChunk a("MESH", 0, 0), b("MESH", 0, 1), c("MESH", 0, 0), d("ANIM", 0, 0);
-    SCountBlock blk = { 1 };
-    CChunkPointer items[4] = { { &a, &blk }, { &b, 0 }, { &c, 0 }, { &d, 0 } };
-    CChunkedFileSuperChunk s; s.SubChunks.m_pFirst = items; s.SubChunks.m_pLast = items + 4;
-    if (s.CountSubChunksOfType("MESH") != 2 || s.CountSubChunksOfType("ANIM") != 1 || s.CountSubChunksOfType("NONE") != 0 || blk.m_references != 1) {
-        std::printf("00aa7ea0_TEST FAIL\n"); return 1;
-    }
-    std::printf("00aa7ea0_TEST PASS\n");
-    return 0;
+    g_table[0] = g_table[1] = g_table[2] = g_table[3] = (void*)Wrong; g_table[4] = (void*)IsUnknown; memset(g_self, 0, sizeof g_self);
+    for (int n = 0; n <= 8; ++n) for (int w = 0; w < 3; ++w) { Fill(n); int want = 0, i; for (i = 0; i < n; ++i) if (w < 2 && (i & 1) == w && i != 3) ++want;
+        CHECK(Function(g_self, 0, w == 0 ? "MTLE" : w == 1 ? "VGRP" : "VGR") == (unsigned long)want); CHECK(g_deleted == (n > 5)); for (i = 0; i < 8; ++i) if (g_entry[i].Info && i != 5) CHECK(g_entry[i].Info->References == 1); }
+    for (g_cut = 0; g_cut < 5; ++g_cut) { Fill(8); CHECK(Function(g_self, 0, "MTLE") == (unsigned long)(g_cut / 2 + 1)); CHECK(!g_deleted); }
+    printf(g_fails ? "00aa7ea0_TEST FAIL\n" : "00aa7ea0_TEST PASS\n");
+    return g_fails ? 1 : 0;
 }

@@ -121,6 +121,11 @@ public:
     // FableWin.pdb ?OnInitialActivate@CTCInventoryClothing@@UAEXXZ (Ego_r donor 0x0055F38A). Requires FABLE_RETAIL_CTCINVENTORYCLOTHING_CALCULATE.
     virtual void OnInitialActivate();                                                       // slot 6 0x005B3AEF
 #endif
+#ifdef FABLE_RETAIL_CTCINVENTORYCLOTHING_ADDCLOTHINGTOTHING
+    // Opt-in (row 0x005B4EA8): Ego_r.pdb and FableWin.pdb, public. Declarations only: no layout change.
+    void AddClothingToThing(long item, CThing* thing);                                      // 0x005B43A2
+    void AddClothingToMannequin(long item);                                                 // 0x005B4EA8
+#endif
 #ifdef FABLE_RETAIL_CTCINVENTORYCLOTHING_REFRESH
     // Per-TU opt-in (chunk 1003, row 0x005B690B): Ego_r.pdb / FableWin.pdb ?RefreshDescriptions@CTCInventoryClothing@@QAEXXZ
     // (public, Ego_r donor 0x005609A0). Declaration only.

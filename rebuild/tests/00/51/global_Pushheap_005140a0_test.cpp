@@ -1,31 +1,23 @@
-// behaviour test for 0x005140a0 _Push_heap (CThingBuilding* elements)
-#include <cstdio>
-class CThingBuilding { public: int size; };
-class CIsHouseLargerThan { public: char m_tag; bool operator()(CThingBuilding* a, CThingBuilding* b) const { return a->size > b->size; } };
-static void _Push_heap(CThingBuilding** first, long hole, long top, CThingBuilding* value, CIsHouseLargerThan comp)
-{
-    long parent = (hole - 1) / 2;
-    while (hole > top && comp(first[parent], value)) {
-        first[hole] = first[parent];
-        hole = parent;
-        parent = (hole - 1) / 2;
-    }
-    first[hole] = value;
-}
+// Behaviour test for 0x005140A0: std::__push_heap of the houses with CIsHouseLargerThan
+// Against the step written out below; the comparator is asked with (parent, value).
+#include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
+static int g_fails;
+#define CHECK(c) do { if (!(c)) { ++g_fails; printf("line %d: %s\n", __LINE__, #c); } } while (0)
+extern "C" void __fastcall Function(long** first, int hole, int top, long* value, long larger);
+#pragma comment(linker, "/alternatename:@Function@20=??$__push_heap@PAPAVCThingBuilding@@HPAV1@VCIsHouseLargerThan@@@std@@YIXPAPAVCThingBuilding@@HHPAV1@VCIsHouseLargerThan@@@Z")
+static long g_house[17]; static long* g_heap[16]; static long* g_want[16]; static unsigned long g_seed = 1; static long Next(long range) { g_seed = g_seed * 1103515245 + 12345; return (long)((g_seed >> 16) % range); }
+extern "C" bool __fastcall Larger(const char* self, void*, const long* parent, const long* value) { CHECK(*self == 0x42 && parent >= g_house && parent < g_house + 16 && value == g_house + 16); return *parent > *value; }
+#pragma comment(linker, "/alternatename:??RCIsHouseLargerThan@@QBE_NPBVCThingBuilding@@0@Z=@Larger@16")
+
 int main()
 {
-    CIsHouseLargerThan c; c.m_tag = 0;
-    static const int sizes[7] = { 5, 1, 8, 3, 9, 2, 4 };
-    static CThingBuilding objs[7];
-    CThingBuilding* heap[7];
-    for (int i = 0; i < 7; ++i) { objs[i].size = sizes[i]; _Push_heap(heap, i, 0, &objs[i], c);
-        for (int k = 1; k <= i; ++k) if (c(heap[(k - 1) / 2], heap[k])) { std::printf("005140a0_TEST FAIL\n"); return 1; } }
-    if (heap[0] != &objs[1]) { std::printf("005140a0_TEST FAIL\n"); return 1; }
-    // hole == top: the value is stored without a comparison
-    CThingBuilding* keep = heap[0];
-    _Push_heap(heap, 0, 0, heap[6], c);
-    if (heap[0] != heap[6]) { std::printf("005140a0_TEST FAIL\n"); return 1; }
-    heap[0] = keep;
-    std::printf("005140a0_TEST PASS\n");
-    return 0;
+    for (int round = 0; round < 40; ++round) for (int hole = 0; hole < 15; ++hole) for (int top = 0; top <= hole; ++top) {
+        int i; for (i = 0; i < 16; ++i) g_heap[i] = g_want[i] = &(g_house[i] = Next(9)); long* value = &(g_house[16] = Next(9));
+        int at = hole; while (at > top && *g_want[(at - 1) / 2] > *value) { g_want[at] = g_want[(at - 1) / 2]; at = (at - 1) / 2; } g_want[at] = value;      // up to `top`, past every smaller parent
+        Function(g_heap, hole, top, value, 0x42); for (i = 0; i < 16; ++i) CHECK(g_heap[i] == g_want[i]);
+    }
+    printf(g_fails ? "005140a0_TEST FAIL\n" : "005140a0_TEST PASS\n");
+    return g_fails ? 1 : 0;
 }

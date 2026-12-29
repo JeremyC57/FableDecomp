@@ -1,0 +1,7 @@
+# leaf ?CountSubChunksOfType@CChunkedFileSuperChunk@@QBEKPBD@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	4	-	n	n	?GetChunkType@CChunkedFileChunk@@QBEPBDXZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	?begin@?$vector@V?$CCountedPointer@VCChunkedFileChunk@@@@V?$allocator@V?$CCountedPointer@VCChunkedFileChunk@@@@@std@@@std@@QBEPBV?$CCountedPointer@VCChunkedFileChunk@@@@XZ
+NOADDR	NOADDR	-	-	pickany	4	-	n	n	?end@?$vector@V?$CCountedPointer@VCChunkedFileChunk@@@@V?$allocator@V?$CCountedPointer@VCChunkedFileChunk@@@@@std@@@std@@QBEPBV?$CCountedPointer@VCChunkedFileChunk@@@@XZ
+NOADDR	NOADDR	-	-	pickany	25	-	n	n	??0?$CCountedPointer@VCChunkedFileChunk@@@@QAE@ABV0@@Z
+NOADDR	NOADDR	-	-	pickany	53	-	n	n	??1?$CCountedPointer@VCChunkedFileChunk@@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??C?$CCountedPointer@VCChunkedFileChunk@@@@QBEPAVCChunkedFileChunk@@XZ

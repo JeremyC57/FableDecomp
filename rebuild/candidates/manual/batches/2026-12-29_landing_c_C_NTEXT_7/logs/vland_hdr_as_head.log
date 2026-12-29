@@ -1,0 +1,79 @@
+addr       parity           behav  name
+004189c2   WARN RELOC_NAME: ?BeginInputSaving@CMainGameComponent@@IAEXABVCWideString@@@Z -> 00416268 labelled 'CMainGameComponent::BeginInputLoading'
+004189c2   WARN RELOC_NAME: ?UpdateAverageFrameDuration@CMainGameComponent@@IAEXN@Z -> 00416202 labelled 'CEngineSubPrimitiveBase::operator_new'
+004189c2   RELOCATION_MATCH PASS   Run
+0057de14   RELOCATION_MATCH PASS   ApplyPenaltyForDeath
+00730610   MATCH            PASS   IsLockableByOwner
+009fd2b0   RELOCATION_MATCH PASS   GetTextureType
+00ac3e00   RELOCATION_MATCH PASS   C3DClothPrimitive
+
+WINS: 5
+  004189c2 RELOCATION_MATCH CMainGameComponent::?Run@CMainGameComponent@@UAE_NPAPAVCGameComponent@@@Z
+  0057de14 RELOCATION_MATCH CTCHeroStats::?ApplyPenaltyForDeath@CTCHeroStats@@QAEXXZ
+  00730610 MATCH CTCDoor::?IsLockableByOwner@CTCDoor@@QBE_NXZ
+  009fd2b0 RELOCATION_MATCH CGraphicDataBank::?GetTextureType@CGraphicDataBank@@ABE?AW4ETextureType@1@ABVCGraphicHeader@1@_N@Z
+  00ac3e00 RELOCATION_MATCH C3DClothPrimitive::??0C3DClothPrimitive@@QAE@ABVC3DMeshFileClothChunk@@@Z
+addr       parity           behav  name
+0041e6d3   WARN SHARED_HEADER_AVAILABLE CObjectAugmentationsDef (engine/CObjectAugmentationsDef.h)
+0041e6d3   WARN SHARED_HEADER_AVAILABLE CEngineGraphic (engine/CEngineGraphic.h)
+0041e6d3   WARN SHARED_HEADER_AVAILABLE CThingBaseDef (engine/CThingBaseDef.h)
+0041e6d3   WARN SHARED_HEADER_AVAILABLE CThingObjectDef (engine/CThingObjectDef.h)
+0041e6d3   WARN SHARED_HEADER_AVAILABLE CAnimationEntry (engine/CAnimationEntry.h)
+0041e6d3   WARN SHARED_HEADER_AVAILABLE CThingPlayerCreature (engine/CThingPlayerCreature.h)
+0041e6d3   WARN SHARED_HEADER_AVAILABLE CTCHeroStats (engine/CTCHeroStats.h)
+0041e6d3   WARN SHARED_HEADER_AVAILABLE CTCInventoryMap (engine/CTCInventoryMap.h)
+0041e6d3   WARN SHARED_HEADER_AVAILABLE CTCInventoryQuests (engine/CTCInventoryQuests.h)
+0041e6d3   WARN SHARED_HEADER_AVAILABLE CTCInventoryExperience (engine/CTCInventoryExperience.h)
+0041e6d3   WARN SHARED_HEADER_AVAILABLE CTCInventory (engine/CTCInventory.h)
+0041e6d3   WARN SHARED_HEADER_AVAILABLE CTCInventoryClothing (engine/CTCInventoryClothing.h)
+0041e6d3   WARN SHARED_HEADER_AVAILABLE CHeroAbilityDef (engine/CHeroAbilityDef.h)
+0041e6d3   WARN SHARED_HEADER_AVAILABLE CTCInventoryAbilities (engine/CTCInventoryAbilities.h)
+0041e6d3   WARN SHARED_HEADER_AVAILABLE CTCInventoryTrade (engine/CTCInventoryTrade.h)
+0041e6d3   WARN SHARED_HEADER_AVAILABLE CTCInventoryItem (engine/CTCInventoryItem.h)
+0041e6d3   WARN SHARED_HEADER_AVAILABLE CTBaseSingletonNoDefaultAlloc (engine/CTBaseSingletonNoDefaultAlloc.h)
+0041e6d3   WARN SHARED_HEADER_AVAILABLE CQuestManager (engine/CQuestManager.h)
+0041e6d3   WARN SHARED_HEADER_AVAILABLE CTCBoastUI (engine/CTCBoastUI.h)
+0041e6d3   WARN SHARED_HEADER_AVAILABLE CTCTavernGame (engine/CTCTavernGame.h)
+0041e6d3   WARN SHARED_HEADER_AVAILABLE CTCQuestCompletionUI (engine/CTCQuestCompletionUI.h)
+0041e6d3   WARN SHARED_HEADER_AVAILABLE CTCInGameMenu (engine/CTCInGameMenu.h)
+0041e6d3   WARN SHARED_HEADER_AVAILABLE CPlayerGui (engine/CPlayerGui.h)
+0041e6d3   WARN SHARED_HEADER_AVAILABLE CTCPhotojournalCapture (engine/CTCPhotojournalCapture.h)
+0041e6d3   WARN SHARED_HEADER_AVAILABLE CTCHeroOnlineScoreboard (engine/CTCHeroOnlineScoreboard.h)
+0041e6d3   WARN SHARED_HEADER_AVAILABLE CFrontEndManager (engine/CFrontEndManager.h)
+0041e6d3   WARN RELOC_NAME: ??$find@U?$_List_iterator@PAVCComponent@NUISystem@@U?$_Nonconst_traits@PAVCComponent@NUISystem@@@std@@@std@@PAVCComponent@NUISystem@@@std@@YI?AU?$_List_iterator@PAVCComponent@NUISystem@@U?$_Nonconst_traits@PAVCComponent@NUISystem@@@std@@@0@U10@0ABQAVCComponent@NUISystem@@@Z -> 0042a291 labelled '_unattributed::CVector_0042a291'
+0041e6d3   WARN RELOC_NAME: ?erase@?$list@PAVCComponent@NUISystem@@V?$allocator@PAVCComponent@NUISystem@@@std@@@std@@QAE?AU?$_List_iterator@PAVCComponent@NUISystem@@U?$_Nonconst_traits@PAVCComponent@NUISystem@@@std@@@2@U32@@Z -> 00429b52 labelled 'LinkedList_RemoveNode'
+0041e6d3   WARN RELOC_NAME: ?DropQuest@CTCInventoryMap@@QAEXJ@Z -> 005fa900 labelled '_global::SetMember_dword0x1a4_005fa900'
+0041e6d3   WARN RELOC_NAME: ?find@?$map@KVCUIState@NUISystem@@U?$less@K@std@@V?$allocator@U?$pair@$$CBKVCUIState@NUISystem@@@std@@@4@@std@@QAE?AU?$_Rb_tree_iterator@U?$pair@$$CBKVCUIState@NUISystem@@@std@@U?$_Nonconst_traits@U?$pair@$$CBKVCUIState@NUISystem@@@std@@@2@@2@ABK@Z -> 0042b6dc labelled 'CRegion::SetMiniMapRegionExitTextOffsetX'
+0041e6d3   WARN RELOC_NAME: ??E?$_Rb_tree_iterator@U?$pair@$$CBKVCUIState@NUISystem@@@std@@U?$_Nonconst_traits@U?$pair@$$CBKVCUIState@NUISystem@@@std@@@2@@std@@QAEAAU01@XZ -> 00429cfb labelled '_global::RbTreeIterator_PreIncrement_00429cfb'
+0041e6d3   WARN RELOC_NAME: ?SetDefaultValuesGameplay@CUserProfileManager@@QAEXXZ -> 00408360 labelled 'CPlayerGui::ForceClose'
+0041e6d3   WARN RELOC_NAME: ?SetWeaponMappingToMenuEntry@CTCInventoryWeapons@@QAEXPAVCComponent@NUISystem@@J@Z -> 0042d405 labelled 'CTCInventoryClothing::SetClothingMappingToMenuEntry'
+0041e6d3   WARN RELOC_NAME: ?GetNumberOfSellItems@CTCInventoryTrade@@QBEJPAVCComponent@NUISystem@@@Z -> 0042cd3e labelled 'FID_conflict:max_size'
+0041e6d3   WARN RELOC_NAME: ?GetNumberOfBuyItems@CTCInventoryTrade@@QBEJPAVCComponent@NUISystem@@@Z -> 0042cd61 labelled 'FID_conflict:max_size'
+0041e6d3   WARN RELOC_NAME: ??E?$_Rb_tree_iterator@U?$pair@$$CBVCCharString@@K@std@@U?$_Nonconst_traits@U?$pair@$$CBVCCharString@@K@std@@@2@@std@@QAEAAU01@XZ -> 00429cea labelled '_global::RbTreeIterator_PreIncrement_00429cea'
+0041e6d3   RELOCATION_MATCH PASS   Action
+005f4519   RELOCATION_MATCH PASS   AssignAbilitySwappingPC
+00862780   WARN RELOC_NAME: ?GetHasInformation@CThingAICreature@@QBE_NXZ -> 008300d0 labelled 'CTCPhysicsStandard::CanCollideWithLandscape'
+00862780   WARN RELOC_NAME: ?GetWaveWithInformation@CThingAICreature@@QBE_NXZ -> 008300f0 labelled 'CTCPhysicsStandard::CanCollideWithLandscape'
+00862780   RELOCATION_MATCH PASS   UpdateIdleAnim
+00a0a940   RELOCATION_MATCH PASS   Init
+00b5a160   RELOCATION_MATCH PASS   UpdateUVs
+
+WINS: 5
+  0041e6d3 RELOCATION_MATCH NUISystem::CManager::?Action@CManager@NUISystem@@UAEXAAV?$CCountedPointer@VCAction@NUISystem@@@@@Z
+  005f4519 RELOCATION_MATCH CTCInventoryAbilities::?AssignAbilitySwappingPC@CTCInventoryAbilities@@QAEXJKJPAVCComponent@NUISystem@@0@Z
+  00862780 RELOCATION_MATCH CModeStandBase::?UpdateIdleAnim@CModeStandBase@@AAEXAAVCAnimateThing@@@Z
+  00a0a940 RELOCATION_MATCH CRenderManagerCore::?Init@CRenderManagerCore@@QAEXPAUIDirect3DDevice9@@@Z
+  00b5a160 RELOCATION_MATCH CEngineScreenEffectColourFilter::?UpdateUVs@CEngineScreenEffectColourFilter@@AAEXXZ
+addr       parity           behav  name
+005140a0   RELOCATION_MATCH PASS   __push_heap
+006637d0   RELOCATION_MATCH PASS   CreateWeaponHitTargetEffect
+008977f0   RELOCATION_MATCH PASS   ApplyHeroPenaltyForDeath
+00aa7ea0   RELOCATION_MATCH PASS   CountSubChunksOfType
+00b8fad0   RELOCATION_MATCH PASS   RegisterPrimitiveManager
+
+WINS: 5
+  005140a0 RELOCATION_MATCH std::??$__push_heap@PAPAVCThingBuilding@@HPAV1@VCIsHouseLargerThan@@@std@@YIXPAPAVCThingBuilding@@HHPAV1@VCIsHouseLargerThan@@@Z
+  006637d0 RELOCATION_MATCH _global::?CreateWeaponHitTargetEffect@?A0x9aa601b7@@YIXPBVCThing@@ABVC3DVector@@1_N22@Z
+  008977f0 RELOCATION_MATCH CGameScriptInterface::?ApplyHeroPenaltyForDeath@CGameScriptInterface@@UBEXXZ
+  00aa7ea0 RELOCATION_MATCH CChunkedFileSuperChunk::?CountSubChunksOfType@CChunkedFileSuperChunk@@QBEKPBD@Z
+  00b8fad0 RELOCATION_MATCH CEnginePrimitiveTypeInfo::?RegisterPrimitiveManager@CEnginePrimitiveTypeInfo@@QAEXPAVCEnginePrimitiveManager@@@Z

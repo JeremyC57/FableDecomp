@@ -1,31 +1,37 @@
-// 007214a0 N007214a0::sort_heap<Element,CKeyPairCompareLess> (STLport; catalog: _Sort_heap<std::pair<long,CTCHeroMorph::CTextureLayer>*,CKeyPairCompareLess<long,CTCHeroMorph::_Sort_heap<std::pair<long,CTCHeroMorph::CTextureLayer>*,CKeyPairCompareLess<long,CTCHeroMorph::CTextureLa)
-// Flags: /O2 /Oy /W3 /Gr
-// Leaf: sort_heap
-// Layout: PDB8268-8275 physical Colour B0,G1,R2,A3; retail721561-7215a0 copies components at2,1,0,3. Stride24; enclosing payload identity descriptive because manifest type conflicts with observed colors.
-#include "fable_compiler.h"
-#include <new>
-namespace N007214a0 {
-
-struct CKeyPairCompareLess {unsigned int State;};
-
-struct Colour {unsigned char B,G,R,A;Colour(){}FABLE_FORCEINLINE void Set(unsigned char red,unsigned char green,unsigned char blue,unsigned char alpha){R=red;G=green;B=blue;A=alpha;}FABLE_FORCEINLINE Colour(const Colour& o){Set(o.R,o.G,o.B,o.A);}};
-struct Element {int Key;unsigned int A,B,C;Colour D,E;Element(){} FABLE_FORCEINLINE Element(const Element& o):Key(o.Key),A(o.A),B(o.B),C(o.C),D(o.D),E(o.E) {}};
-template<class T,class C> void __fastcall __adjust_heap(T*,int,int,T,C);
-template<class T,class C> FABLE_FORCEINLINE void __pop_heap(T* first,T* last,C comp){T* result=last-1;T value=*result;*result=*first;__adjust_heap(first,0,int(result-first),value,comp);}
-template<class T,class C> void __fastcall sort_heap(T* first,T* last,C comp) {
- while(last-first>1) __pop_heap(first,last--,comp);
+// Behaviour test for 0x007214A0: std::sort_heap of the texture layers of the hero (long, CTCHeroMorph::CTextureLayer)
+// Every heap comes out sorted, with every element once and nothing else touched.
+#include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
+static int g_fails;
+#define CHECK(c) do { if (!(c)) { ++g_fails; printf("line %d: %s\n", __LINE__, #c); } } while (0)
+class CTCHeroMorph { public: class CTextureLayer { public: long Data[5]; }; }; class CTextureMorphEntry { public: long Data[5]; }; enum EHeroMorphType { };
+template<class K, class V> class CKeyPairCompareLess { }; namespace std { template<class A, class B> struct pair { A first; B second; }; }
+typedef std::pair<long, CTCHeroMorph::CTextureLayer> Pair; typedef CKeyPairCompareLess<long, CTCHeroMorph::CTextureLayer> Less;         // the key and the 20 bytes that go with it; the names are those of the element types, so that the linker takes the stand-ins below
+static Pair Make(long key, long mark) { Pair p; p.first = key; for (int i = 0; i < 5; ++i) p.second.Data[i] = (mark * 1000 + key * 10 + i) * 0x9E3779B1UL; return p; }      // no two bytes of an element alike by rule
+static bool Same(const Pair& a, const Pair& b) { return !memcmp(&a, &b, sizeof a); }
+static bool Whole(const Pair& p) { unsigned long number = p.second.Data[0] * 0x0E8B2F51UL; for (int i = 1; i < 5; ++i) if (p.second.Data[i] * 0x0E8B2F51UL != number + i) return false; return (long)(number % 1000) == p.first * 10; }      // 0E8B2F51h: the inverse of the factor above
+static unsigned long g_seed = 1; static long Next(long range) { g_seed = g_seed * 1103515245 + 12345; return (long)((g_seed >> 16) % range); }
+static void Sift(Pair* first, int hole, int length, Pair value)                // the heap step that the function leaves to another one
+{
+    for (;;) { int child = 2 * hole + 1; if (child >= length) break; if (child + 1 < length && first[child].first < first[child + 1].first) ++child; if (!(value.first < first[child].first)) break; first[hole] = first[child]; hole = child; }
+    first[hole] = value;
 }
-template void __fastcall sort_heap<Element,CKeyPairCompareLess>(Element*,Element*,CKeyPairCompareLess);
+static bool IsHeap(const Pair* p, int n) { for (int i = 1; i < n; ++i) if (p[(i - 1) / 2].first < p[i].first) return false; return true; }
 
+extern "C" void __fastcall Function(Pair* first, Pair* last, long less);
+#pragma comment(linker, "/alternatename:@Function@12=??$sort_heap@PAU?$pair@JVCTextureLayer@CTCHeroMorph@@@std@@V?$CKeyPairCompareLess@JVCTextureLayer@CTCHeroMorph@@@@@std@@YIXPAU?$pair@JVCTextureLayer@CTCHeroMorph@@@0@0V?$CKeyPairCompareLess@JVCTextureLayer@CTCHeroMorph@@@@@Z")
+static Pair g_heap[17], g_copy[17]; static int g_left;
+static void Adjust(Pair* first, int hole, int length, Pair value) { CHECK(first == g_heap + 1 && hole == 0 && length == --g_left && Whole(value)); Sift(first, hole, length, value); }
+namespace std { template<class I, class D, class T, class C> void __fastcall __adjust_heap(I first, D hole, D length, T value, C) { Adjust(first, hole, length, value); } } template void __fastcall std::__adjust_heap(Pair*, int, int, Pair, Less);
+int main()
+{
+    for (int round = 0; round < 40; ++round) for (int n = 0; n <= 15; ++n) {
+        int i, k; for (i = 0; i < 17; ++i) g_heap[i] = Make(Next(9), i); for (i = n / 2; i-- > 0;) Sift(g_heap + 1, i, n, g_heap[1 + i]); CHECK(IsHeap(g_heap + 1, n)); memcpy(g_copy, g_heap, sizeof g_heap); g_left = n;
+        Function(g_heap + 1, g_heap + 1 + n, 0); CHECK(g_left == (n > 1 ? 1 : n));
+        for (i = 1; i < n; ++i) CHECK(g_heap[i].first <= g_heap[i + 1].first); for (i = 1; i <= n; ++i) { int found = 0; for (k = 1; k <= n; ++k) if (Same(g_heap[i], g_copy[k])) ++found; CHECK(found == 1); }
+        CHECK(Same(g_heap[0], g_copy[0])); for (i = n + 1; i < 17; ++i) CHECK(Same(g_heap[i], g_copy[i]));
+    }
+    printf(g_fails ? "007214a0_TEST FAIL\n" : "007214a0_TEST PASS\n");
+    return g_fails ? 1 : 0;
 }
-
-#include <cstdio>
-namespace N007214a0 {
-template<class T,class C>void __fastcall __adjust_heap(T* first,int hole,int length,T value,C comp){int top=hole;int child=hole*2+2;while(child<length){if(first[child].Key<first[child-1].Key)--child;first[hole]=first[child];hole=child;child=hole*2+2;}if(child==length){first[hole]=first[child-1];hole=child-1;}int parent=(hole-1)/2;while(hole>top&&first[parent].Key<value.Key){first[hole]=first[parent];hole=parent;parent=(hole-1)/2;}first[hole]=value;}
-void Init(Element& e,int key,unsigned int id){e.Key=key;e.A=100+id;e.B=200+id;e.C=300+id;e.D.B=(unsigned char)(11+id);e.D.G=(unsigned char)(21+id);e.D.R=(unsigned char)(31+id);e.D.A=(unsigned char)(41+id);e.E.B=(unsigned char)(51+id);e.E.G=(unsigned char)(61+id);e.E.R=(unsigned char)(71+id);e.E.A=(unsigned char)(81+id);}
-bool Payload(const Element& e,unsigned int id){return e.A==100+id&&e.B==200+id&&e.C==300+id&&e.D.B==11+id&&e.D.G==21+id&&e.D.R==31+id&&e.D.A==41+id&&e.E.B==51+id&&e.E.G==61+id&&e.E.R==71+id&&e.E.A==81+id;}
-}
-int main(){using namespace N007214a0;if(sizeof(Colour)!=4||sizeof(Element)!=24)return 1;CKeyPairCompareLess comp;comp.State=0;Element a[10];for(int i=0;i<10;++i)Init(a[i],7-i,i);sort_heap(a,a+7,comp);for(int j=0;j<7;++j)if(a[j].Key!=j+1||!Payload(a[j],6-j))return 2;
- int keys[7]={4,4,3,2,2,1,1};bool seen[7];for(int k=0;k<7;++k){Init(a[k],keys[k],k);seen[k]=false;}sort_heap(a,a+7,comp);for(int n=0;n<7;++n){unsigned int id=a[n].A-100;if(id>=7||seen[id]||!Payload(a[n],id)||(n&&a[n-1].Key>a[n].Key))return 3;seen[id]=true;}
- Init(a[0],5,8);sort_heap(a,a,comp);sort_heap(a,a+1,comp);if(a[0].Key!=5||!Payload(a[0],8))return 4;Init(a[0],2,8);Init(a[1],1,9);sort_heap(a,a+2,comp);if(a[0].Key!=1||!Payload(a[0],9)||a[1].Key!=2||!Payload(a[1],8))return 5;
- std::printf("007214a0_TEST PASS\n");return 0;}

@@ -26413,7 +26413,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00749dc0'
-        Module = '_global'
+        Module = 'CTCCreatureGenerator'
         Source = '00/74/CThingFilterIsUnconscious_operator_00749dc0.cpp'
         TestSource = '00/74/CThingFilterIsUnconscious_operator_00749dc0_test.cpp'
         PassPattern = 'AUTO_TINY_00749dc0_TEST PASS'
@@ -66468,14 +66468,14 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '007bed70'
-        Module = '_global'
+        Module = 'NThingShot::CTCShotDefinitionBase'
         Source = '00/7b/GetCanItemBeQuickAssigned_GetCanItemBeQuickAssigned_007bed70.cpp'
         TestSource = '00/7b/GetCanItemBeQuickAssigned_GetCanItemBeQuickAssigned_007bed70_test.cpp'
         PassPattern = 'OK_007bed70'
     }
     [pscustomobject]@{
         Address = '007bed80'
-        Module = '_global'
+        Module = 'NThingShot::CTCShotDefinitionBase'
         Source = '00/7b/GetCanItemBeQuickAssigned_GetCanItemBeQuickAssigned_007bed80.cpp'
         TestSource = '00/7b/GetCanItemBeQuickAssigned_GetCanItemBeQuickAssigned_007bed80_test.cpp'
         PassPattern = 'OK_007bed80'
@@ -66804,7 +66804,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '0077b070'
-        Module = '_global'
+        Module = 'CTCActivationTrigger'
         Source = '00/77/AddExclusiveObserver_AddExclusiveObserver_0077b070.cpp'
         TestSource = '00/77/AddExclusiveObserver_AddExclusiveObserver_0077b070_test.cpp'
         PassPattern = 'OK_0077b070'
@@ -68889,7 +68889,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '004ae9c0'
-        Module = '_global'
+        Module = 'CNetworkClient'
         Source = '00/4a/E2_E2_004ae9c0.cpp'
         TestSource = '00/4a/E2_E2_004ae9c0_test.cpp'
         PassPattern = 'OK_004ae9c0'
@@ -69120,14 +69120,14 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00749d60'
-        Module = '_global'
+        Module = 'CTCCreatureGenerator'
         Source = '00/74/E2_E2_00749d60.cpp'
         TestSource = '00/74/E2_E2_00749d60_test.cpp'
         PassPattern = 'OK_00749d60'
     }
     [pscustomobject]@{
         Address = '007c3000'
-        Module = '_global'
+        Module = 'CTCDrainLife'
         Source = '00/7c/E2_E2_007c3000.cpp'
         TestSource = '00/7c/E2_E2_007c3000_test.cpp'
         PassPattern = 'OK_007c3000'
@@ -69155,14 +69155,14 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '0098e1b0'
-        Module = '_global'
+        Module = 'CThreadedFileManager'
         Source = '00/98/E2_E2_0098e1b0.cpp'
         TestSource = '00/98/E2_E2_0098e1b0_test.cpp'
         PassPattern = 'OK_0098e1b0'
     }
     [pscustomobject]@{
         Address = '009ac9e0'
-        Module = '_global'
+        Module = 'CDefinitionManager'
         Source = '00/9a/E2_E2_009ac9e0.cpp'
         TestSource = '00/9a/E2_E2_009ac9e0_test.cpp'
         PassPattern = 'OK_009ac9e0'
@@ -69225,7 +69225,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '009f8c10'
-        Module = '_global'
+        Module = 'CProfileManager'
         Source = '00/9f/E2_E2_009f8c10.cpp'
         TestSource = '00/9f/E2_E2_009f8c10_test.cpp'
         PassPattern = 'OK_009f8c10'
@@ -276287,7 +276287,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '007214a0'
-        Module = '_Sort_heap<std::pair<long,CTCHeroMorph::CTextureLayer>*,CKeyPairCompareLess<long,CTCHeroMorph'
+        Module = 'std'
         Source = '00/72/SortheapstdpairlongCTCHeroMorphCTextureLayerCKeyPairCompareLesslongCTCHeroMorph_CTextureLayer_007214a0.cpp'
         TestSource = '00/72/SortheapstdpairlongCTCHeroMorphCTextureLayerCKeyPairCompareLesslongCTCHeroMorph_CTextureLayer_007214a0_test.cpp'
         CompilerFlags = '/O2 /Oy /W3 /Gr'
@@ -276783,6 +276783,7 @@ $catalog = @(
         Module = '_global'
         Source = '00/66/global_CreateWeaponHitTargetEffect_006637d0.cpp'
         TestSource = '00/66/global_CreateWeaponHitTargetEffect_006637d0_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /d2inlS20'
         PassPattern = '006637d0_TEST PASS'
     }
     [pscustomobject]@{
@@ -283539,7 +283540,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '0081aa50'
-        Module = '_global'
+        Module = 'std'
         Source = '00/81/global_Adjustheap_0081aa50.cpp'
         TestSource = '00/81/global_Adjustheap_0081aa50_test.cpp'
         CompilerFlags = '/O2 /Oy /W3 /Gr'
@@ -286065,7 +286066,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '005140a0'
-        Module = '_global'
+        Module = 'std'
         Source = '00/51/global_Pushheap_005140a0.cpp'
         TestSource = '00/51/global_Pushheap_005140a0_test.cpp'
         PassPattern = '005140a0_TEST PASS'
@@ -286157,7 +286158,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00819b10'
-        Module = '_global'
+        Module = 'std'
         Source = '00/81/global_Pushheap_00819b10.cpp'
         TestSource = '00/81/global_Pushheap_00819b10_test.cpp'
         PassPattern = '00819b10_TEST PASS'
@@ -286761,7 +286762,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '0081b910'
-        Module = '_global'
+        Module = 'std'
         Source = '00/81/global_popheap_0081b910.cpp'
         TestSource = '00/81/global_popheap_0081b910_test.cpp'
         PassPattern = '0081b910_TEST PASS'

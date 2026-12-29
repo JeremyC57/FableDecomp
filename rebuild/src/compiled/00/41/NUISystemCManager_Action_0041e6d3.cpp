@@ -32,6 +32,17 @@
 #define FABLE_RETAIL_STLP_TREE_CONSTFIND   // MINIMAP's const find: retail calls 0x0042BEF2; a declaration-only twin exposes `found`
 #define FABLE_RETAIL_STLP_BITSET_TEST_DECL
 #define FABLE_RETAIL_CTHING
+#define FABLE_RETAIL_STLP_LESS_CCHARSTRING_SIZE_BODY
+#define FABLE_RETAIL_CCHARSTRING_LESS_INLINE
+// Inline-budget: FABLE_FORCEINLINE on the speed specialization CCountedPointer<CTexture>::~CCountedPointer: Fable.exe expands it at the end of
+//   UI_ACTION_TYPE_LOAD_PHOTO (0x00426788 calls ReleaseData 0x0041BB30); as a plain inline VC7.1 calls the destructor 0x0041BC90 there.
+// Inline-budget: FABLE_FORCEINLINE on CCharString::operator< (the switch below) -- std::less<CCharString> 0x0042AAB3 expands it before its call to
+//   0x00429950; without it the copy of 0x0042AAB3 calls operator< and _M_find 0x0042B467 (76 bytes) expands less (75 bytes, other code).
+#define FABLE_RETAIL_CCHARSTRING_FORCEINLINE_LESS
+#define FABLE_RETAIL_STLP_TREE_BOUNDS_OUTOFLINE
+#define FABLE_RETAIL_STLP_CUISTATE_MAP_OWNERS_PASS28           // map<unsigned long, CUIState>::operator[] 0x0042D5B1
+#define FABLE_RETAIL_STLP_LIST_INSERT_DISPATCH_DECL_PASS33   // only called: 0x0042B4C3
+#define FABLE_RETAIL_CVECTORMAP_LOWERBOUND_SPEED_OWNER     // 0x0040F020
 #define FABLE_RETAIL_CTHING_GETTC_EXPANDED
 #define FABLE_RETAIL_CMANAGER
 #define FABLE_RETAIL_CMANAGER_ACTION
@@ -90,12 +101,41 @@
 #define FABLE_RETAIL_CACTION_ISVALID
 #define FABLE_RETAIL_CPIXELFORMAT
 #define FABLE_RETAIL_CCLICKABLE_SHARED_ACTION
+#ifdef _MSC_VER
+#pragma optimize("", on)                                     // iterator operators of the list and the tree: 0x0041C7C0, 0x0041C7A0, 0x0041C7B0 are speed code
+#endif
+#define FABLE_RETAIL_INVENTORY_WEAPONS_LIFETIME_PASS33
+#define FABLE_RETAIL_CTCINVENTORYWEAPONS_METHODS
+#define FABLE_RETAIL_CTCINVENTORYWEAPONS_STRINGS
+#define FABLE_RETAIL_CTCQUICKACCESSMENU_ISACTIVE
+#define FABLE_RETAIL_CTCQUICKACCESSMENU_ISQUITTING_ACTIVATE
+#define FABLE_RETAIL_CTCQUICKACCESSMENU_DEACTIVATE
+#define FABLE_RETAIL_CDRAWBETTINGHUD_PASS30
+#define FABLE_RETAIL_CPLAYERGUIDEF_CLASS
+#define FABLE_RETAIL_CWORLD
+#define FABLE_RETAIL_CTCWEAPON
+#define FABLE_RETAIL_CTCWEAPON_DAMAGE
+#include "stlport/fable_containers.h"
+#ifdef _MSC_VER
+#pragma optimize("s", on)
+#endif
 #include "stlport/fable_string.h"
 #include "engine/CArray.h"
 #pragma optimize("t", on)                                    // GFStringsAreEqual in fable_string.h: the copy equals 0x00401490
 #include "fable_string.h"
 #pragma optimize("s", on)
+#ifdef _MSC_VER
+#pragma optimize("", on)
+#endif
+#include "stlport/fable_ui_size_copies.h"
+#ifdef _MSC_VER
+#pragma optimize("s", on)
+#endif
 #include "engine/ETCInterfaceType.h"
+#include "engine/CVectorMap.h"
+#ifdef _MSC_VER
+#pragma optimize("s", on)
+#endif
 #include "engine/CThing.h"
 #include "engine/CSubDefClassBase.h"
 #include "engine/CDefinitionManager.h"
@@ -133,11 +173,85 @@
 #include "engine/NUISystem_CEditBox.h"
 #include "engine/NUISystem_CUIMiscThingsDef.h"
 #include "engine/C2DExtentsI.h"
+#ifdef _MSC_VER
+#pragma optimize("", on)                                     // CPixelFormat(long, long, long, long): the copy equals 0x0041C850
+#endif
 #include "engine/CPixelFormat.h"
+#ifdef _MSC_VER
+#pragma optimize("s", on)
+#endif
 #include "engine/CTexture.h"
 #pragma optimize("t", on)                                    // ~CSurface: the copy of its deleting destructor equals 0x0041C9C0
 #include "engine/CSurface.h"
 #pragma optimize("s", on)
+// list::size() 0x0042B677, 0x0042B636, 0x0042B707 come from a unit that expands the iterator's operator!=; here it is noinline (Action calls
+// 0x0041C7C0), so these bodies compare the nodes themselves, as operator!= does. Only declaring size() changes Action (36309 bytes).
+namespace std {
+template<> inline size_t list<long>::size() const
+{
+    size_t n = 0;
+    const_iterator it = begin();
+    const const_iterator last = end();
+    while (it._M_node != last._M_node) {
+        ++it;
+        ++n;
+    }
+    return n;
+}
+template<> inline size_t list<NUISystem::CActionParam*>::size() const
+{
+    size_t n = 0;
+    const_iterator it = begin();
+    const const_iterator last = end();
+    while (it._M_node != last._M_node) {
+        ++it;
+        ++n;
+    }
+    return n;
+}
+template<> inline size_t list<NUISystem::CList*>::size() const
+{
+    size_t n = 0;
+    const_iterator it = begin();
+    const const_iterator last = end();
+    while (it._M_node != last._M_node) {
+        ++it;
+        ++n;
+    }
+    return n;
+}
+}
+// CCountedPointer<CTexture>: the members below are speed code in Fable.exe (0x0041BB30, 0x0041BC90, 0x0041BD80, 0x0041C030), the ones of
+// the interface classes are size code, as this unit is. VC7.1 gives a template instance the mode at the end of the file and an
+// explicit specialization the one at its definition: the text of engine/CCountedPointer.h once more. The constructor is not expanded
+// (__declspec(noinline) of the class declaration, FABLE_RETAIL_CCOUNTEDPOINTER_VISIBLE_CALLED_CTOR, holds for the specialization).
+#ifdef _MSC_VER
+#pragma optimize("", on)
+#endif
+template<> inline void CCountedPointer<CTexture>::ReleaseData()
+{
+    if (Info) {
+        --Info->RefCount;
+        if (Info->RefCount == 0) {
+            Info->DeleteFunc(Info->Data);
+            delete Info;
+        }
+    }
+    Data = 0;
+    Info = 0;
+}
+template<> FABLE_FORCEINLINE CCountedPointer<CTexture>::~CCountedPointer() { ReleaseData(); }
+template<> inline void FABLE_FASTCALL CCountedPointer<CTexture>::DeleteData(void* data) { delete static_cast<CTexture*>(data); }
+template<> inline CCountedPointer<CTexture>::CCountedPointer(CTexture* data) : Data(data)
+{
+    if (data)
+        Info = new CCPPointerInfo(1, DeleteData, (void*)Data);
+    else
+        Info = 0;
+}
+#ifdef _MSC_VER
+#pragma optimize("s", on)
+#endif
 namespace std { template <> unsigned long& map<CCharString, unsigned long>::operator[](const CCharString&); }   // out of line at 0x0042D131: declared, so this unit makes no copy of its own
 
 class CObjectAugmentationsDef : public CDefClassBase {
@@ -183,13 +297,8 @@ public:
 //   self rows' Leaf / PDB name sets), through a bodiless declaration (no layout; rulings r2/r3):
 //   0x005F0DC5 ?AssignAbilityPC@CTCInventoryAbilities@@QAEXJKPAVCComponent@NUISystem@@@Z (was ?AssignAbilityPC@CTCInventoryAbilities@@QAEXW4EHeroAbility@@KPAVCComponent@NUISystem@@@Z)
 //   0x005DC340 ?GetAnim@CAnimationSet@@QBEABVCAnimationEntry@@ABVCCharString@@JABVCAnimFilterBase@@@Z (was ?GetAnimation@CAnimationSet@@QBEPBVCAnimationEntry@@ABVCCharString@@JABVCAnimFilterBase@@@Z)
-enum EWeaponClass { };
-class CWeaponDef : public CDefClassBase {
-public:
-    static CCharString __fastcall StatGetTypeName() { return CCharString("CWeaponDef", -1); }   // ?StatGetTypeName@CWeaponDef@@SI?AVCCharString@@XZ (inline)
-    unsigned char _pad_0x25[0x2c - sizeof(CDefClassBase)];
-    EWeaponClass Class;                                              // +0x2c
-};
+#include "engine/EWeaponClass.h"
+#include "engine/CWeaponDef.h"
 
 namespace std {
 // STLport 4.6 _algo.h find() for input iterators (__fastcall in the retail build: Ego_r ??$find@..@std@@YI..).
@@ -230,8 +339,8 @@ template <> inline bool CDefClassBase::GetSubDef<CWeaponDef>(CDefPointer<const C
 }
 #pragma auto_inline(on)
 
-enum EHeroAbility { };
-enum EHeroTrainableStatType { };
+#include "engine/EHeroAbility.h"
+#include "engine/EHeroTrainableStatType.h"
 
 class CThingPlayerCreature : public CThing { };
 // FableWin.pdb ?GetPPlayerCharacter@CPlayer@@QBEPAVCThingPlayerCreature@@XZ, inline in retail (engine/CThingPlayerCreature.h body).
@@ -248,25 +357,7 @@ public:
     long NumTeleports;                                               // +0x10c
 };
 
-class CTCInventoryWeapons : public NInventory::CTCInventoryBase {
-public:
-    virtual const std::vector<long>& GetInitialItems() const;        // slot 86 0x005C2F07
-    virtual NUISystem::CComponent* ConstructScreenPC(NUISystem::CComponent*);   // slot 87 0x005C9A95
-    void SetThingAsActiveWeapon(long, NUISystem::CComponent*);       // 0x005CB2B0
-    void RefreshWeaponDescriptions();                                // 0x005CACB9
-    void AugmentWeapon(long, long, bool&);                           // 0x005C44FA
-    long GetFreeAugmentationSlotForWeapon(long);                     // 0x005C4671
-    static const CCharString& __fastcall GetWeaponDescriptionString();   // 0x005C2DE1 ("Weapon_Descriptions" 0x013B8BAC)
-    static const CCharString& __fastcall GetWeaponTitleString();     // 0x005C2DE7 ("Weapon_Title" 0x013B8BB4)
-    float GetActiveMeleeWeaponDamage() const;                        // 0x005C4769
-    float GetActiveProjectileWeaponDamage() const;                   // 0x005C3180
-    void ConstructWeaponDescriptionContainer(NUISystem::CComponent*, long, float) const;   // 0x005C90FC
-    void SetWeaponMappingToMenuEntry(NUISystem::CComponent*, long);  // 0x0042D405 (this TU, out of line)
-    void AddComponentToAvailableWeaponsEntries(NUISystem::CComponent*);   // 0x0042BEAD (this TU, out of line)
-    void RefreshAugmentationsLeftDescriptions();                     // 0x005C69AA
-    unsigned char _pad_0x130[0x198 - 0x130];
-    std::list<NUISystem::CComponent*> AvailableWeaponsEntries;      // +0x198
-};
+#include "engine/CTCInventoryWeapons.h"
 class CTCInventoryMap : public NInventory::CTCInventoryBase {
 public:
     bool IsTeleportValid() const;                                    // 0x005FAA60
@@ -339,14 +430,7 @@ public:
     static const CCharString& __fastcall GetClothingTitleString();   // 0x005B34C7 ("Clothing_Title" 0x013B8B98)
     void SetClothingMappingToMenuEntry(NUISystem::CComponent*, long);   // 0x0042D41E (this TU, out of line)
 };
-class CTCInventoryStats : public NInventory::CTCInventoryBase {
-public:
-    virtual NUISystem::CComponent* ConstructPersonalityList(NUISystem::CComponent*);   // slot 86 0x005CE0E6
-    virtual NUISystem::CComponent* ConstructExperienceList(NUISystem::CComponent*);    // slot 87 0x005D6748
-    virtual NUISystem::CComponent* ConstructExperienceListPC(NUISystem::CComponent*);  // slot 88 0x005D7081
-    virtual NUISystem::CComponent* ConstructPersonalityListPC(NUISystem::CComponent*); // slot 89 0x005D1F0C
-    static CWideString __fastcall GetXString();                      // 0x005CC772
-};
+#include "engine/CTCInventoryStats.h"
 class CHeroAbilityDef : public CDefClassBase {
 public:
     unsigned char _pad_0x0c[0x98 - sizeof(CDefClassBase)];
@@ -368,19 +452,14 @@ public:
     // FableWin.pdb ?GetSpellSlotToSwap@CTCInventoryAbilities@@QAEJXZ / ?GetComponentSlotToSwap@CTCInventoryAbilities@@QAEPAVCComponent@NUISystem@@XZ
     long GetSpellSlotToSwap() { return SpellSlotToSwap; }
     NUISystem::CComponent* GetComponentSlotToSwap() { return PComponentSlotToSwap; }
-    void AssignAbilitySwappingPC(EHeroAbility, unsigned long, long, NUISystem::CComponent*, NUISystem::CComponent*);   // 0x005F4519
+    void AssignAbilitySwappingPC(long, unsigned long, long, NUISystem::CComponent*, NUISystem::CComponent*);   // 0x005F4519
     CDefPointer<const CHeroAbilityDef> GetAbilityPDef(EHeroAbility) const;        // 0x005EDFD9
     unsigned char _pad_0x130[0x134 - 0x130];
     EHeroAbility SpellToAssign;                                      // +0x134
     long SpellSlotToSwap;                                            // +0x138
     NUISystem::CComponent* PComponentSlotToSwap;                     // +0x13c
 };
-class CTCQuickAccessMenu : public CTCBase {
-public:
-    bool IsActive() const;                                           // 0x00625930
-    bool IsQuitting() const;                                         // 0x00625940
-    void Deactivate();                                               // 0x00625920
-};
+#include "engine/CTCQuickAccessMenu.h"
 class CTCInventoryTrade : public NInventory::CTCInventoryBase {
 public:
     virtual void OpenInventoryPC();                                  // slot 86 0x005AE86B
@@ -438,10 +517,7 @@ class CTCTavernGame {
 public:
     void ChangeBet(bool);                                            // 0x005EB810
 };
-class CTCGamePlayer : public CTCBase {
-public:
-    CTCTavernGame* GetGame() const;                                  // 0x005EDC90
-};
+#include "engine/CTCGamePlayer.h"
 class CTCQuestCompletionUI : public CTCBase {
 public:
     bool IsActive() const { return Active; }
@@ -462,11 +538,7 @@ public:
     unsigned char _pad_0x00[0x84];
     std::vector<CCharString> FileRegionMiniMapNames;                 // +0x84
 };
-class CPlayerGuiDef {
-public:
-    unsigned char _pad_0x000[0x94c];
-    std::map<CCharString, long> MiniMapGraphics;                     // +0x94c
-};
+#include "engine/CPlayerGuiDef.h"
 enum EXboxControllerButton;
 class CPlayerGui : public CTBaseSingletonNoDefaultAlloc<CPlayerGui> {
 public:
@@ -478,10 +550,7 @@ public:
     bool LiveGuiMode;                                                // +0x2be
 };
 class CWeapon;
-class CTCWeapon {
-public:
-    static bool __fastcall IsMeleeWeaponClass(EWeaponClass);         // 0x005DA510
-};
+#include "engine/CTCWeapon.h"
 class CTCPhotojournalCapture {
 public:
     void SetDiscardScreenshot(bool discard) { DiscardScreenShot = discard; }
@@ -496,10 +565,7 @@ public:
     void OnOkClicked();                                              // 0x0055EE20
 };
 CWideString __fastcall GFIntToWideString(long);                      // 0x00405F00
-class CWorld {
-public:
-    void ResetToFrontEnd();                                          // 0x0049DCC0
-};
+#include "engine/CWorld.h"
 #define FABLE_RETAIL_IS_THING_ALIVE
 #define FABLE_RETAIL_IS_THING_ALIVE_THING_SPEED_OWNER   // the copy equals 0x0040DCE0
 #include "engine/ThingAlive.h"

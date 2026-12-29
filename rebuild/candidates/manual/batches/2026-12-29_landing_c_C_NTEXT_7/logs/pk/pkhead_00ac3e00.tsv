@@ -1,0 +1,18 @@
+# leaf ??0C3DClothPrimitive@@QAE@ABVC3DMeshFileClothChunk@@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	25	-	n	n	??0CCPPointerInfo@@QAE@KP6IXPAX@Z0@Z
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	??1CDataInputStream@@UAE@XZ
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	??1CMemoryDataInputStream@@UAE@XZ
+NOADDR	NOADDR	-	-	pickany	14	-	n	n	??1?$CArray@VC3DVertexBlend2@@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	6	-	n	n	?size@?$CArray@E@@QBEKXZ
+NOADDR	NOADDR	-	-	pickany	12	-	n	n	?GetData@?$CArray@E@@QBEPBXXZ
+NOADDR	NOADDR	-	-	pickany	16	-	n	n	??0?$CCountedPointer@VCParticleProgram@@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	53	-	n	n	??1?$CCountedPointer@VCParticleProgram@@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??C?$CCountedPointer@VCParticleProgram@@@@QBEPAVCParticleProgram@@XZ
+NOADDR	NOADDR	-	-	pickany	53	-	n	n	??1?$CCountedPointer@$$CBVC3DMeshFileGroupChunk@@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	53	-	n	n	?ReleaseData@?$CCountedPointer@VCParticleProgram@@@@QAEXXZ
+NOADDR	NOADDR	-	-	pickany	53	-	n	n	?ReleaseData@?$CCountedPointer@$$CBVC3DMeshFileGroupChunk@@@@QAEXXZ
+NOADDR	NOADDR	-	-	pickany	15	-	n	n	??1C3DGroup2@@QAE@XZ
+EQ	EQ	00ac3ff0	a,b,c	pickany	103	103	y	y	?Reset@?$CCountedPointer@VCParticleProgram@@@@QAEXPAVCParticleProgram@@@Z
+NOADDR	NOADDR	-	-	pickany	67	-	n	n	?ShareData@?$CCountedPointer@$$CBVC3DMeshFileGroupChunk@@@@QAEXPBVC3DMeshFileGroupChunk@@PAVCCPPointerInfo@@@Z
+NOADDR	NOADDR	-	-	pickany	72	-	n	n	??4?$CCountedPointer@$$CBVC3DMeshFileGroupChunk@@@@QAEAAV0@ABV0@@Z
+EQ	EQ	00a96000	c	pickany	30	30	n	y	??_GC3DClothPrimitive@@UAEPAXI@Z

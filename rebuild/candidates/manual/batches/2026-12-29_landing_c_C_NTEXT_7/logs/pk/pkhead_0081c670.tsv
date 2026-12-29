@@ -1,0 +1,4 @@
+# leaf ?sort_heap@@YIXPAUSTextureMorphPair@@0UCKeyPairCompareLess@@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	49	-	n	n	??0STextureMorphPair@@QAE@ABU0@@Z
+NOADDR	NOADDR	-	-	pickany	71	-	n	n	?__pop_heap_aux@@YAXPAUSTextureMorphPair@@00UCKeyPairCompareLess@@@Z
+NOADDR	NOADDR	-	-	pickany	71	-	n	n	?pop_heap@@YAXPAUSTextureMorphPair@@0UCKeyPairCompareLess@@@Z

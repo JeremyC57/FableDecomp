@@ -1,0 +1,10 @@
+??0?$CDefPointer@$$CBVCRegionDef@@@@QAE@ABV0@@Z
+??1?$CDefPointer@$$CBVCRegionDef@@@@QAE@XZ
+??C?$scoped_ptr@VCDisplayEngine@@@boost@@QBEPAVCDisplayEngine@@XZ
+??D?$scoped_ptr@VCWorld@@@boost@@QBEAAVCWorld@@XZ
+?AddRef@CIVCountedPointeeBase@@QBEXXZ
+?Get3DEngine@CDisplayEngine@@QAEAAVCIEngine@@XZ
+?Get@?$CCountedPointer@VCProfileManager@@@@QBEPAVCProfileManager@@XZ
+?GetProfileManager@CSystemManager@@QAEPAVCProfileManager@@XZ
+?PeekWorld@CMainGameComponent@@QBEABVCWorld@@XZ
+?Release@?$CDefPointer@$$CBVCRegionDef@@@@QAEXXZ

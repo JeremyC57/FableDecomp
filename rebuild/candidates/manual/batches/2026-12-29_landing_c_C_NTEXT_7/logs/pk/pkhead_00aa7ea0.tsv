@@ -1,0 +1,6 @@
+# leaf ?CountSubChunksOfType@CChunkedFileSuperChunk@@QBEJPBD@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	?begin@CChunkArray@@QBEPAUCChunkPointer@@XZ
+NOADDR	NOADDR	-	-	pickany	4	-	n	n	?end@CChunkArray@@QBEPAUCChunkPointer@@XZ
+NOADDR	NOADDR	-	-	pickany	25	-	n	n	??0CChunkRef@@QAE@ABUCChunkPointer@@@Z
+NOADDR	NOADDR	-	-	pickany	53	-	n	n	??1CChunkRef@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??CCChunkRef@@QBEPAVCChunkedFileChunk@@XZ

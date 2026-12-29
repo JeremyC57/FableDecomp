@@ -15,7 +15,8 @@
 //    CONSTRUCT_STYLE_CARDS_LIST (only when the screen has no STYLE_CARDS_LIST child), ASSIGN_SPELL_TO_ITEM_SLOT_PC (plain v
 //    swapping assignment of the spell's ABXY priority, then the spell to assign is cleared).
 // Plain C++98 (VC7.1 and g++). This part holds a copy of the logic. The second part runs the row's own function from its object: AUGMENT and LOAD_WEAPON_DESC,
-// the two cases that call GetSubDef<CObjectAugmentationsDef> 0x0042AF9E and GetSubDef<CWeaponDef> 0x0042B1A6.
+// the two cases that call GetSubDef<CObjectAugmentationsDef> 0x0042AF9E and GetSubDef<CWeaponDef> 0x0042B1A6, and ASSIGN_SPELL_PC, which
+// calls AssignAbilityPC 0x005F0DC5 or AssignAbilitySwappingPC 0x005F4519.
 #include <cstdio>
 #include <cstring>
 namespace Logic {            // the model has classes with the names of the row's: apart from them in the link
@@ -581,6 +582,8 @@ static char g_log[2048]; static void Log(const char* what) { strcat(g_log, what)
 #define EXPECT(s) do { if (strcmp(g_log, s)) { ++g_fails; printf("line %d: ran      %s\n   expected %s\n", __LINE__, g_log, s); } g_log[0] = 0; } while (0)
 template<class T> static T& At(void* object, int offset) { return *(T*)((char*)object + offset); }
 extern "C" void __cdecl Unused() { printf("unexpected call\n"); exit(1); }                                  // what only other functions of the file use
+#pragma comment(linker, "/alternatename:??M?$CBasicString@D@@QBE_NABV0@@Z=_Unused")
+#pragma comment(linker, "/alternatename:?insert@?$map@KVCUIState@NUISystem@@U?$less@K@std@@V?$allocator@U?$pair@$$CBKVCUIState@NUISystem@@@std@@@4@@std@@QAE?AU?$_Rb_tree_iterator@U?$pair@$$CBKVCUIState@NUISystem@@@std@@U?$_Nonconst_traits@U?$pair@$$CBKVCUIState@NUISystem@@@std@@@2@@2@U32@ABU?$pair@$$CBKVCUIState@NUISystem@@@2@@Z=_Unused")
 #pragma comment(linker, "/alternatename:??0CAction@NUISystem@@QAE@XZ=_Unused")
 #pragma comment(linker, "/alternatename:??0CCharString@@QAE@XZ=_Unused")
 #pragma comment(linker, "/alternatename:??0CGameEvent@@QAE@J@Z=_Unused")
@@ -595,7 +598,6 @@ extern "C" void __cdecl Unused() { printf("unexpected call\n"); exit(1); }      
 #pragma comment(linker, "/alternatename:??9CCharString@@QBE_NPBD@Z=_Unused")
 #pragma comment(linker, "/alternatename:??A?$map@VCCharString@@KU?$less@VCCharString@@@std@@V?$allocator@U?$pair@$$CBVCCharString@@K@std@@@3@@std@@QAEAAKABVCCharString@@@Z=_Unused")
 #pragma comment(linker, "/alternatename:??H@YI?AVCWideString@@ABV0@0@Z=_Unused")
-#pragma comment(linker, "/alternatename:??MCCharString@@QBE_NABV0@@Z=_Unused")
 #pragma comment(linker, "/alternatename:??RCAnimFilterNoGroup@@UBE_NABVCAnimationEntry@@@Z=_Unused")
 #pragma comment(linker, "/alternatename:??YCWideString@@QAEABV0@ABV0@@Z=_Unused")
 #pragma comment(linker, "/alternatename:??_GCAnimFilterBase@@UAEPAXI@Z=_Unused")
@@ -611,8 +613,6 @@ extern "C" void __cdecl Unused() { printf("unexpected call\n"); exit(1); }      
 #pragma comment(linker, "/alternatename:?AdjustVideoOptionsSliders@CTCInventory@@QAEXXZ=_Unused")
 #pragma comment(linker, "/alternatename:?Apply@CUserProfileManager@@QAEXXZ=_Unused")
 #pragma comment(linker, "/alternatename:?AssignAbility@CTCInventoryAbilities@@QAEXJK@Z=_Unused")
-#pragma comment(linker, "/alternatename:?AssignAbilityPC@CTCInventoryAbilities@@QAEXJKPAVCComponent@NUISystem@@@Z=_Unused")
-#pragma comment(linker, "/alternatename:?AssignAbilitySwappingPC@CTCInventoryAbilities@@QAEXW4EHeroAbility@@KJPAVCComponent@NUISystem@@1@Z=_Unused")
 #pragma comment(linker, "/alternatename:?AssignThingPC@CTCInventory@@QAEXJKPAVCComponent@NUISystem@@@Z=_Unused")
 #pragma comment(linker, "/alternatename:?AssignThingSwappingPC@CTCInventory@@QAEXJKJPAVCComponent@NUISystem@@0@Z=_Unused")
 #pragma comment(linker, "/alternatename:?BoastTaken@CTCBoastUI@@QAEXPBVCBoast@CQuestManager@@@Z=_Unused")
@@ -673,13 +673,11 @@ extern "C" void __cdecl Unused() { printf("unexpected call\n"); exit(1); }      
 #pragma comment(linker, "/alternatename:?GetItemDescriptionString@CTCInventory@@SIABVCCharString@@XZ=_Unused")
 #pragma comment(linker, "/alternatename:?GetItemIconString@CTCInventory@@SIABVCCharString@@XZ=_Unused")
 #pragma comment(linker, "/alternatename:?GetItemNameTableString@CTCInventory@@SIABVCCharString@@XZ=_Unused")
-#pragma comment(linker, "/alternatename:?GetMainPlayer@CPlayerManager@@QAEAAVCPlayer@@XZ=_Unused")
 #pragma comment(linker, "/alternatename:?GetMainPlayer@CPlayerManager@@QBEABVCPlayer@@XZ=_Unused")
 #pragma comment(linker, "/alternatename:?GetMainPlayerNumber@CPlayerManager@@QBEJXZ=_Unused")
 #pragma comment(linker, "/alternatename:?GetMoralityMax@CTCHeroStats@@QBEJXZ=_Unused")
 #pragma comment(linker, "/alternatename:?GetNumberOfBuyItems@CTCInventoryTrade@@QBEJPAVCComponent@NUISystem@@@Z=_Unused")
 #pragma comment(linker, "/alternatename:?GetNumberOfSellItems@CTCInventoryTrade@@QBEJPAVCComponent@NUISystem@@@Z=_Unused")
-#pragma comment(linker, "/alternatename:?GetPControlledCreature@CPlayer@@QBEPAVCThingPlayerCreature@@XZ=_Unused")
 #pragma comment(linker, "/alternatename:?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ=_Unused")
 #pragma comment(linker, "/alternatename:?GetPerItemDataForItem@CTCInventoryBase@NInventory@@QBEPBVCPerItemData@2@J@Z=_Unused")
 #pragma comment(linker, "/alternatename:?GetQuestPositionAndRemoveIt@CTCInventoryQuests@@QAEJJ@Z=_Unused")
@@ -774,7 +772,15 @@ extern "C" void __cdecl Unused() { printf("unexpected call\n"); exit(1); }      
 #pragma comment(linker, "/alternatename:?Uninitialise@CSurface@@QAEXXZ=_Unused")
 #pragma comment(linker, "/alternatename:?Uninitialise@CTexture@@QAEXXZ=_Unused")
 #pragma comment(linker, "/alternatename:?_M_insert@?$_Rb_tree@KU?$pair@$$CBKVCUIState@NUISystem@@@std@@U?$_Select1st@U?$pair@$$CBKVCUIState@NUISystem@@@std@@@2@U?$less@K@2@V?$allocator@U?$pair@$$CBKVCUIState@NUISystem@@@std@@@2@@std@@AAE?AU?$_Rb_tree_iterator@U?$pair@$$CBKVCUIState@NUISystem@@@std@@U?$_Nonconst_traits@U?$pair@$$CBKVCUIState@NUISystem@@@std@@@2@@2@PAU_Rb_tree_node_base@2@0ABU?$pair@$$CBKVCUIState@NUISystem@@@2@0@Z=_Unused")
-#pragma comment(linker, "/alternatename:?insert_unique@?$_Rb_tree@KU?$pair@$$CBKVCUIState@NUISystem@@@std@@U?$_Select1st@U?$pair@$$CBKVCUIState@NUISystem@@@std@@@2@U?$less@K@2@V?$allocator@U?$pair@$$CBKVCUIState@NUISystem@@@std@@@2@@std@@QAE?AU?$_Rb_tree_iterator@U?$pair@$$CBKVCUIState@NUISystem@@@std@@U?$_Nonconst_traits@U?$pair@$$CBKVCUIState@NUISystem@@@std@@@2@@2@U32@ABU?$pair@$$CBKVCUIState@NUISystem@@@2@@Z=_Unused")
+// The copy of a deletion's parent list goes through list<CComponent*>::_M_insert_dispatch 0x0042B4C3; the list is always empty here, so nothing is inserted.
+// The name is too long for /alternatename.
+namespace NUISystem { class CComponent; }
+namespace std {
+struct __false_type { }; template<class T> class allocator; template<class T> struct _Const_traits; template<class T> struct _Nonconst_traits; template<class T, class Traits> struct _List_iterator { void* Node; };
+template<class T, class A> class list { public: template<class I> void _M_insert_dispatch(_List_iterator<T, _Nonconst_traits<T> > position, I first, I last, const __false_type&); };
+typedef _List_iterator<NUISystem::CComponent*, _Const_traits<NUISystem::CComponent*> > TConstIterator;
+template<> template<> void list<NUISystem::CComponent*, allocator<NUISystem::CComponent*> >::_M_insert_dispatch<TConstIterator>(_List_iterator<NUISystem::CComponent*, _Nonconst_traits<NUISystem::CComponent*> >, TConstIterator first, TConstIterator last, const __false_type&) { CHECK(first.Node == last.Node); }
+}
 extern "C" void __fastcall Function(void* self, void* edx, void** action);
 #pragma comment(linker, "/alternatename:@Function@12=?Action@CManager@NUISystem@@UAEXAAV?$CCountedPointer@VCAction@NUISystem@@@@@Z")
 struct Node { Node* Next; Node* Prev; void* Data; };            // std::list: one pointer to the end node
@@ -804,7 +810,7 @@ static void SetLookup(bool has, long count)            // count: what others hol
 
 struct Part { long Type; void* Object; };
 static void SetParts(char* thing, Part* parts, int n) { memset(thing + 0x20, 0, 36); for (int i = 0; i < n; ++i) At<unsigned long>(thing, 0x20 + (parts[i].Type >> 5) * 4) |= 1UL << (parts[i].Type & 31); At<Part*>(thing, 0x44) = parts; At<Part*>(thing, 0x48) = parts + n; At<Part*>(thing, 0x4C) = parts + n; }
-static char g_self[0x80], g_weapons[0x200], g_hero[0xC0], g_heroStats[0x20], g_gui[0x2C0]; static void* g_selfTable[1]; static void* g_viewTable[160];
+static char g_self[0x100], g_weapons[0x200], g_hero[0xC0], g_heroStats[0x20], g_gui[0x2C0]; static void* g_selfTable[1]; static void* g_viewTable[160];
 static char g_view[4][0x40]; static const char* const g_viewName[4] = { "container", "viewport", "parent", "position" }; static bool g_augmentation, g_known, g_works, g_present, g_melee;
 static const char* NameOf(void* view) { for (int i = 0; i < 4; ++i) if (view == g_view[i]) return g_viewName[i]; return "unknown"; }
 static void LogF(const char* format, ...) { char line[200]; va_list v; va_start(v, format); vsprintf(line, format, v); va_end(v); Log(line); }
@@ -851,6 +857,15 @@ static void __fastcall AddFake(void* view, void*, void* child) { LogF("fake:%s:%
 #pragma comment(linker, "/alternatename:?GetActiveProjectileWeaponDamage@CTCInventoryWeapons@@QBEMXZ=@ShotDamage@4")
 #pragma comment(linker, "/alternatename:?ConstructWeaponDescriptionContainer@CTCInventoryWeapons@@QBEXPAVCComponent@NUISystem@@JM@Z=@Construct@20")
 #pragma comment(linker, "/alternatename:?SetWeaponMappingToMenuEntry@CTCInventoryWeapons@@QAEXPAVCComponent@NUISystem@@J@Z=@SetMapping@16")
+static char g_abilities[0x200], g_round[0x20], g_player[4];                                          // ASSIGN_SPELL_PC
+extern "C" void* __fastcall MainPlayer(void* players) { CHECK(players == g_round); return g_player; }
+extern "C" void* __fastcall Controlled(const void* player) { CHECK(player == g_player); return g_hero; }
+extern "C" void __fastcall AssignSpell(void* self, void*, long ability, unsigned long slot, void* entry) { CHECK(self == g_abilities); LogF("assign:%d:%u:%s", ability, slot, NameOf(entry)); }
+extern "C" void __fastcall SwapSpell(void* self, void*, long ability, unsigned long slot, long from, void* entry, void* fromEntry) { CHECK(self == g_abilities); LogF("swap:%d:%u:%d:%s:%s", ability, slot, from, NameOf(entry), NameOf(fromEntry)); }
+#pragma comment(linker, "/alternatename:?GetMainPlayer@CPlayerManager@@QAEAAVCPlayer@@XZ=@MainPlayer@4")
+#pragma comment(linker, "/alternatename:?GetPControlledCreature@CPlayer@@QBEPAVCThingPlayerCreature@@XZ=@Controlled@4")
+#pragma comment(linker, "/alternatename:?AssignAbilityPC@CTCInventoryAbilities@@QAEXJKPAVCComponent@NUISystem@@@Z=@AssignSpell@20")
+#pragma comment(linker, "/alternatename:?AssignAbilitySwappingPC@CTCInventoryAbilities@@QAEXJKJPAVCComponent@NUISystem@@0@Z=@SwapSpell@28")
 int main()
 {
     if (Logic::LogicTest()) return 1;
@@ -871,6 +886,17 @@ int main()
         action[0] = 2001; action[1] = (long)Fill(views, view, few ? 2 : 4); action[2] = (long)Fill(things, thing, 0); action[3] = valid; char want[500] = ""; if (valid && !few) strcpy(want, "find:parent ");
         if (runs) sprintf(want + strlen(want), "make:%s %sconstruct:container:%s map:container name:container fake:viewport:container child:parent:container %s%scontainer-gone ", live ? "PC_COMPONENT_CONTAINER_DESCRIPTION_TEMPLATE" : "UI_TEXT_CONTAINER_DESCRIPTION_TEMPLATE_ONE_OFF", live ? "position:position:container " : "", g_melee ? "12.5" : "90", count ? "" : "def-gone ", last ? "base-gone " : "");
         Function(g_self, 0, &pointer); EXPECT(want); if (last) { CHECK(At<long>(g_base[0], 4) == 0); At<long>(g_base[0], 4) = 3; } LOOKED(runs, count);
+    }
+    static long slotValue[3] = { 0, 0, 0 }; void* spellViews[3] = { g_view[2] + 0x18, g_view[1] + 0x18, slotValue }; At<void*>(g_round, 0x1C) = g_round; g_gamePointer = g_round;
+    for (k = 0; k < 256; ++k) {            // ASSIGN_SPELL_PC, 244
+        bool valid = (k & 1) != 0, swapping = (k & 2) != 0, chosen = (k & 4) != 0, there = (k & 8) != 0, noEntry = (k & 16) != 0; int part = k >> 5 & 3; long ability = chosen ? 5 + k : 0, slot = 1 + k * 3, from = k * 7; slotValue[2] = slot;
+        // part 0: the hero's abilities after a component of a lower number, 1: alone, 2: no such component, 3: before one of a higher number
+        Part spells[2] = { { part == 0 ? 0x10 : 0x6F, part == 0 ? (void*)g_gui : there ? g_abilities : 0 }, { part == 0 ? 0x6F : 0x90, part == 0 && there ? (void*)g_abilities : part == 0 ? 0 : (void*)g_gui } }; if (part == 2) spells[0].Type = 0x6E; SetParts(g_hero, spells, part == 1 ? 1 : 2);
+        memset(g_abilities, 0x5A, sizeof g_abilities); At<long>(g_abilities, 0x134) = ability; At<long>(g_abilities, 0x138) = from; At<void*>(g_abilities, 0x13C) = g_view[3]; g_self[0xCA] = g_self[0xCC] = 0x33; g_self[0xCB] = swapping;
+        void* noViews[3] = { g_view[2] + 0x18, 0, slotValue }; action[0] = 244; action[1] = (long)Fill(views, noEntry ? noViews : spellViews, 3); action[2] = (long)Fill(things, thing, 0); action[3] = valid; bool runs = valid && part != 2 && there && chosen; char want[200] = "";
+        const char* entry = noEntry ? "unknown" : "viewport"; if (runs && swapping) sprintf(want, "swap:%ld:%ld:%ld:%s:position ", ability, slot, from, entry); else if (runs) sprintf(want, "assign:%ld:%ld:%s ", ability, slot, entry);
+        Function(g_self, 0, &pointer); EXPECT(want); CHECK(g_self[0xCB] == (runs ? 0 : (int)swapping) && g_self[0xCA] == 0x33 && g_self[0xCC] == 0x33);
+        CHECK(At<long>(g_abilities, 0x134) == (runs ? 0 : ability) && At<long>(g_abilities, 0x138) == from && At<void*>(g_abilities, 0x13C) == g_view[3] && At<long>(g_abilities, 0x130) == 0x5A5A5A5A && At<long>(g_abilities, 0x140) == 0x5A5A5A5A);
     }
     printf(g_fails ? "0041e6d3_TEST FAIL\n" : "0041e6d3_TEST PASS\n");
     return g_fails ? 1 : 0;

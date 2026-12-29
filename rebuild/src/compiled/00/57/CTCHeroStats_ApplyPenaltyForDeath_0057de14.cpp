@@ -1,50 +1,32 @@
 // CTCHeroStats::ApplyPenaltyForDeath() -- takes the hero-stats definition's renown and money losses on death off the hero (always as losses, whatever their sign)
+// Leaf: ?ApplyPenaltyForDeath@CTCHeroStats@@QAEXXZ
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x0057DE14, length 67 bytes.
-// Callees: CTCBase::GetDefinitionManager() const 0x006869D0 (twice), CTCHeroStats::AddRenown(long)
-//          0x0057D8BE, CTCHeroStats::AddMoney(long, bool) 0x0057B327 (Ego_r PDB:
-//          ?ApplyPenaltyForDeath@CTCHeroStats@@QAEXXZ, ?AddMoney@CTCHeroStats@@QAEXJ_N@Z).
-// The game definition manager (no PDB layout) holds the hero-stats def object at +0xdc; in retail
-// CHeroStatsDef the PDB's RenownLossOnDeath (+0x58) and MoneyLossOnDeath (+0x5c) sit 4 bytes lower.
-// Shape: `-abs(x)` is the intrinsic `cdq ; xor ; sub ; neg`; the definition manager is fetched again
-// for the second penalty (two calls, as written).
-// Retry 10b: the second penalty reads the def object through a named `const CHeroStatsDef_Retail* def` local (the
-// money-loss magnitude local of the parked form kept ecx for the middle load; the def local gives retail's eax chain).
+// Callees: CTCBase::GetDefinitionManager() const 0x006869D0 (twice), CTCHeroStats::AddRenown(long) 0x0057D8BE,
+//          CTCHeroStats::AddMoney(long, bool) 0x0057B327 (names: Ego_r.pdb and FableWin.pdb).
+// The game definition manager holds the hero-stats definition at +0xDC; RenownLossOnDeath stands at +0x54 and MoneyLossOnDeath at +0x58.
+// Shape: `-abs(x)` is the intrinsic `cdq ; xor ; sub ; neg`; the definition manager is fetched again for the second penalty (two calls, as written).
+// The second penalty reads the definition through a named pointer: without it the middle load stands in ecx, Fable.exe has it in eax.
 #include <stdlib.h>
-#define CTCHeroStats CTCHeroStatsLayout
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_DEF_CLASS_BASE
+#define FABLE_RETAIL_CTCBASE
+#define FABLE_RETAIL_CTCHEROSTATS
+#define FABLE_RETAIL_CTCHEROSTATS_BRIBE
+#define FABLE_RETAIL_CTCHEROSTATS_ADDMONEY
+#define FABLE_RETAIL_CTCHEROSTATS_ADDRENOWN
+#define FABLE_RETAIL_CTCHEROSTATS_APPLYPENALTYFORDEATH
+#define FABLE_RETAIL_CRESOURCELIST
+#define FABLE_RETAIL_CDEFINITIONMANAGER
+#define FABLE_RETAIL_CGAMEDEFINITIONMANAGER
+#define FABLE_RETAIL_CGAMEDEFINITIONMANAGER_HEROSTATSDEF
+#include "fable_string.h"
 #include "engine/CTCHeroStats.h"
-#undef CTCHeroStats
-class CGameDefinitionManager;
+#include "engine/CGameDefinitionManager.h"
+#include "engine/CHeroStatsDef.h"
 
-class CTCBase
-{
-protected:
-    const CGameDefinitionManager& GetDefinitionManager() const;   // 0x006869D0
-};
-class CTCHeroStats : public CTCBase, public CTCHeroStatsLayout
-{
-public:
-    void AddMoney(long, bool);   // 0x0057B327
-    void AddRenown(long);   // 0x0057D8BE
-};
-
-struct CHeroStatsDef_Retail {
-    unsigned char _pad_0x00[0x54];
-    long          RenownLossOnDeath;           // +0x54 (PDB +0x58)
-    long          MoneyLossOnDeath;            // +0x58 (PDB +0x5c)
-};
-
-class CGameDefinitionManager { public:
-    unsigned char               _pad_0x00[0xdc];
-    const CHeroStatsDef_Retail* PHeroStatsDef;  // +0xdc
-};
-
-struct CTCHeroStats_Methods : CTCHeroStats {
-    void ApplyPenaltyForDeath();
-};
-
-void CTCHeroStats_Methods::ApplyPenaltyForDeath()
+void CTCHeroStats::ApplyPenaltyForDeath()
 {
     AddRenown(-abs(GetDefinitionManager().PHeroStatsDef->RenownLossOnDeath));
-    const CHeroStatsDef_Retail* def = GetDefinitionManager().PHeroStatsDef;
+    const CHeroStatsDef* def = GetDefinitionManager().PHeroStatsDef;
     AddMoney(-abs(def->MoneyLossOnDeath), true);
 }

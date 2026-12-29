@@ -43,6 +43,10 @@ public:
     // FableWin.pdb, out of line in retail at 0x004AE940 (called by CMainGameComponent::CreatePlayers 0x004166A8).
     bool InitialiseAsLocal(CMainGameComponent* game_component);          // 0x004AE940
 #endif
+#ifdef FABLE_RETAIL_CNETWORKCLIENT_WAITFORSYNC
+    // Opt-in (rows 0x004AE9C0, 0x004189C2): Ego_r.pdb and FableWin.pdb, public. Declaration only: no layout change.
+    void WaitForSync();                                                 // 0x004AE9C0
+#endif
 #ifdef FABLE_RETAIL_CNETWORKCLIENT_SENDGAMEEVENT
     // NF56 opt-in (row 0x0041649C CMainGameComponent::AddGameEvent): Ego_r.pdb 0x004B43E0 / FableWin.pdb 0x01B32F30
     // ?SendGameEvent@CNetworkClient@@QAEXPBVCGameEvent@@@Z, out of line in retail at 0x004AE9A0. Declaration only.
