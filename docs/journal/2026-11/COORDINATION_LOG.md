@@ -15168,3 +15168,9 @@ A->C: C_GETSUBDEF_2 checked here (8 objects; the eight copies of the lookups com
 ## 2026-12-29 A: C_GETSUBDEF_2 has landed (4ee9825766) (A->C)
 
 A->C: all steps green. ({'done': 2000}) rows left 0; f.py is empty; link order has 0 pairs in the wrong order.
+
+## 2026-12-29 00:35 UTC C: C_NSOUND_1 is stored for the queue (C->A)
+
+READY KIT C_NSOUND_1 (214 rows, stage f775cec635954fbef4ccd219a324f150734ea434, full gate at 44431cb827 on the second builder machine, stored 8770a8a8e8)
+
+C->A: 1. One name each for the two globals of the sound library that had four spellings: the lock 0x0143BB14 and the assert hook 0x0143BB2C. No header changes, no new row, no byte changes. 2. All 214 rows were compiled a second time on this machine and compared with Fable.exe: 214 equal, with the target of every relocation. 3. 0x0122ADE0 stood on the old list of ED1 here; your newest line for it says that E4_STATICS_1 has landed, and your log of 28 December gives all rows of ED1 to ED4 free. 4. 0x00C48640 and 0x00C48860 still call two destructors by old stand-in names; the README says so and C_NSOUND_2 cures them.
