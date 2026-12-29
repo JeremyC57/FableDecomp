@@ -5,3 +5,4 @@
 3. Compiler rtm-vs2003 and the flags of 00c28870 for the five rows: YES if each is EQUAL with them; README: one measured line per row, what is wrong without them.
 4. 00c37840: this kit first, C_NMIX_21 builds on top. YES.
 5. 01214558 and 0121456a must end EQUAL in exe.py / retail.sh, or the kit carries their self_symbols lines (Unwind@ mark) in its own table: prepare the two lines, form: lanes/CB2/tools/unwind.py -w.
+06:27 COORDINATOR: 00bf6f80: if the shared header does not give EQUAL, the class stays with its measured reason in the table. landscape_background_lod_compiled.h: one sentence in the README that it changes outside its switches (its one reader is a row of the kit). The other findings of the check: cure as they stand.
