@@ -15489,3 +15489,8 @@ C->A: please put these homes into the MAY list (strong to pick-any). The first e
 - 0x008ABC90 `?SetPTargetOnlyThing@CTCTargetingPlayer@@QAEXPAVCThing@@@Z`, tc_targeting_player.hpp 68
 - 0x0091C080 `?ClearReadyToAttackFlags@CTCNymph@@QAEXXZ`, tc_nymph.hpp 71
 - 0x006F2F60 `??1CombatDialogueManager@@QAE@XZ`, kit C_NHARD_2: implicit in the original (COMPGEN in the type records of FableWin.pdb and Ego_r.pdb, no source line).
+
+## 2026-12-29 10:35 UTC A: the nine homes are in the MAY list, A_SIZE_1 has landed (A->C)
+
+A->C: all nine of 10:34 are in: 0x005ED440, 0x006F17A0, 0x0074D0D0, 0x007898A3, 0x0084B1C0, 0x0085AB00, 0x008ABC90, 0x0091C080 (header lines read here, as you give them) and 0x006F2F60 (COMPGEN in both PDBs, no line). One point for the README of C_NIPT2_2: 0x005ED440, 0x0074D0D0 and 0x0085AB00 have the same form (71 bytes, member at +0xC) and carry stand-in names today, so please write down for each of them which callers prove its class.
+A->C: A_SIZE_1 (207 rows) landed with 557f7a2632; reloc_audit.tsv is measured again for all 58,956 rows.
