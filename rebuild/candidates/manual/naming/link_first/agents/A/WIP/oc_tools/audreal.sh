@@ -1,0 +1,4 @@
+S=/tmp/claude-0/-home-user-FableDecomp/5221bbec-fb18-575f-8649-a32d96bb1c2d/scratchpad; cd $S/lanes/LK2/root5; . $S/lanes/LK2/chainenv.sh; export S FABLE_ROOT=$S/lanes/LK2/root5 PYTHONDONTWRITEBYTECODE=1 FABLE_EXE="$S/dl/game/Fable The Lost Chapters/Fable.exe"
+cat $S/oc/aud_out[012].tsv | grep -E "^[0-9a-f]{8}" | shuf -n 150 --random-source=$S/oc/pairs_new2.tsv | cut -f1 > $S/oc/aud_r.txt
+LANDVERIFY_WORK=$S/oc/audw_r nice -n 5 python3 $S/oc/audfast.py real --addrs $S/oc/aud_r.txt --out $S/oc/ar_r.tsv > $S/oc/ar_r.log 2>&1
+cat $S/oc/aud_out[012].tsv | grep -Ff $S/oc/aud_r.txt | grep -E "^($(paste -sd'|' $S/oc/aud_r.txt))	" | sort > $S/oc/ar_f.s; grep -E "^[0-9a-f]{8}	" $S/oc/ar_r.tsv | sort > $S/oc/ar_r.s; wc -l $S/oc/ar_r.s $S/oc/ar_f.s; tail -1 $S/oc/ar_r.log | cut -c1-200; diff $S/oc/ar_f.s $S/oc/ar_r.s | cut -c1-200 | head -20 && echo "diff end"
