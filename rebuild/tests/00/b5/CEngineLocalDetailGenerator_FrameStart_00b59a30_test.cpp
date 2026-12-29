@@ -1,138 +1,43 @@
-#include <cstdio>
-#include <cstring>
-#ifndef _MSC_VER
-#define __fastcall
-#define __stdcall
-#define __cdecl
-#define __forceinline inline
-#define __declspec(x)
-#endif
-// Behaviour test: the model and logic below are a copy of the src/ file; the callees are test doubles.
-// CEngineLocalDetailGenerator::FrameStart(const CEngineComponentParams&) -- when local detail is enabled: on off-world-tick frames update every loaded map's local-detail cache against the time budget (now + LocalDetailMaxUpdateTime), then render every cache from the engine camera, and remember the camera position
-// Leaf: FrameStart
-// Retail: Fable.exe (TLC, VC7.1) @ 0x00B59A30, 203 bytes, `ret 4` (frame pointer, 8-byte aligned stack for the double).
-//   Mangled ?FrameStart@CEngineLocalDetailGenerator@@UAEXABVCEngineComponentParams@@@Z (vtable 0x012A2588 slot 1).
-// Callees: GFGetFastSubFrameTimer 0x009E1C70 (`__fastcall`, double), CLocalDetailCacheMap::Update(double) 0x00BDED90,
-//   CLocalDetailCacheMap::Render(CEngineCamera*, float) 0x00BDDD70. Globals: the engine camera 0x01436EA0
-//   (CameraDesc.WorldPosition +0x54, Ego_r.pdb agrees), the engine state 0x01436E8C (loaded-map list at +0x2c).
-// Layout (retail, as the landed ctor 0x00B59B60 / LoadNewScene 0x00B599C0): OldCameraPos +0x18, LocalDetailMaxUpdateTime
-//   +0x30, LocalDetailEnabled +0x34 (the PDB members sit 0x38 higher); CEngineComponentParams::OffWorldTickProcessFlag +0x7c.
-// Shape: the landed LoadNewScene list walks (a pointer local to the list, the head re-read after each call, each node's map
-//   +4 cache null-tested); the time budget is a named double local; the camera position a C3DVector local built by the
-//   memberwise user copy ctor (direct offsets) and assigned to OldCameraPos at the end (implicit assignment: `add ebx,18h`);
-//   the render loop reads the camera global into a local first thing in the body (retail loads it at the rotated latch,
-//   before the cache test).
-class C3DVector { public:
-    float X, Y, Z;
-    C3DVector() { }
-    C3DVector(const C3DVector& o) : X(o.X), Y(o.Y), Z(o.Z) { }
-};
-
-class CEngineCamera { public:
-    unsigned char _pad[0x54];
-    C3DVector     WorldPosition;                       // +0x54 (CameraDesc.WorldPosition)
-};
-extern CEngineCamera* g_pEngineCamera;                 // 0x01436EA0
-
-double __fastcall GFGetFastSubFrameTimer();            // 0x009E1C70
-
-class CLocalDetailCacheMap { public:
-    bool Update(double time);                          // 0x00BDED90
-    void Render(CEngineCamera* camera, float alpha);   // 0x00BDDD70
-};
-
-class CEngineMap { public:
-    void*                 LandscapeMap;                // +0x00
-    CLocalDetailCacheMap* LocalDetailCacheMap;         // +0x04
-};
-
-struct SMapListNode {                                  // VC6 std::list node
-    SMapListNode* m_pNext;                             // +0x00
-    SMapListNode* m_pPrev;                             // +0x04
-    CEngineMap*   m_pMap;                              // +0x08
-};
-struct CMapList {
-    SMapListNode* m_pHead;                             // +0x00 sentinel
-    unsigned long m_size;                              // +0x04
-};
-struct SEngineState {
-    unsigned char _pad[0x2c];
-    CMapList      m_loadedMaps;                        // +0x2c
-};
-extern SEngineState* g_pEngineState;                   // 0x01436E8C
-
-class CEngineComponentParams { public:
-    unsigned char _pad[0x7c];
-    bool          OffWorldTickProcessFlag;             // +0x7c
-};
-
-class CEngineLocalDetailGenerator { public:
-    virtual void FrameStart(const CEngineComponentParams& params);
-    unsigned char _pad04[0x18 - 4];
-    C3DVector     OldCameraPos;                        // +0x18
-    unsigned char _pad24[0x30 - 0x24];
-    float         LocalDetailMaxUpdateTime;            // +0x30
-    bool          LocalDetailEnabled;                  // +0x34
-    bool          DynamicUpdateEnabled;                // +0x35
-};
-
-void CEngineLocalDetailGenerator::FrameStart(const CEngineComponentParams& params)
+// Behaviour test for 0x00B59A30: CEngineLocalDetailGenerator::FrameStart(params)
+// Local detail off; frames with and without the off-tick flag; maps with and without a cache; the time limit is the clock plus the allowed time; the camera position is kept, as it was before the caches ran.
+#include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
+static int g_fails;
+#define CHECK(c) do { if (!(c)) { ++g_fails; printf("line %d: %s\n", __LINE__, #c); } } while (0)
+static char g_log[2048]; static void Log(const char* what) { strcat(g_log, what); strcat(g_log, " "); }
+#define EXPECT(s) do { if (strcmp(g_log, s)) { ++g_fails; printf("line %d: ran      %s\n   expected %s\n", __LINE__, g_log, s); } g_log[0] = 0; } while (0)
+template<class T> static T& At(void* object, int offset) { return *(T*)((char*)object + offset); }
+extern "C" void __fastcall Function(void* self, void*, const void* params);
+#pragma comment(linker, "/alternatename:@Function@12=?FrameStart@CEngineLocalDetailGenerator@@UAEXABVCEngineComponentParams@@@Z")
+#define LISTAT 0x2c
+static char g_lists[64], g_nodes[3][12], g_maps[3][8]; static int g_caches[3], g_unused; static float g_camera[24]; extern "C" { void* g_listsPointer = g_lists; void* g_cameraPointer = g_camera; }
+static int IndexOf(void* cache) { return (int)((int*)cache - g_caches); }
+static void SetUp(int count, int holes)
 {
-    if (!LocalDetailEnabled)
-        return;
-    double endTime = GFGetFastSubFrameTimer() + LocalDetailMaxUpdateTime;
-    C3DVector cameraPos = g_pEngineCamera->WorldPosition;
-    CMapList* maps = &g_pEngineState->m_loadedMaps;
-    SMapListNode* node;
-    if (params.OffWorldTickProcessFlag) {
-        for (node = maps->m_pHead->m_pNext; node != maps->m_pHead; node = node->m_pNext) {
-            CLocalDetailCacheMap* cache = node->m_pMap->LocalDetailCacheMap;
-            if (cache)
-                cache->Update(endTime);
-        }
-    }
-    for (node = maps->m_pHead->m_pNext; node != maps->m_pHead; node = node->m_pNext) {
-        CEngineCamera* camera = g_pEngineCamera;
-        CLocalDetailCacheMap* cache = node->m_pMap->LocalDetailCacheMap;
-        if (cache)
-            cache->Render(camera, 0.0f);
-    }
-    OldCameraPos = cameraPos;
+    char* head = g_nodes[2]; char* list = g_lists + LISTAT; At<void*>(list, 0) = head; char* last = head;
+    for (int i = 0; i < count; ++i) { At<void*>(last, 0) = g_nodes[i]; last = g_nodes[i]; At<void*>(last, 8) = g_maps[i]; At<void*>(g_maps[i], 4) = holes >> i & 1 ? 0 : (void*)&g_caches[i]; }
+    At<void*>(last, 0) = head;
 }
-
-// ---- test doubles and driver ----
-static int g_log[32]; static int g_n = 0; static double g_time = -1.0; static CEngineCamera* g_cameraSeen = 0;
-static void Log(int v) { if (g_n < 32) g_log[g_n++] = v; }
-double __fastcall GFGetFastSubFrameTimer() { return 10.0; }
-static CLocalDetailCacheMap g_caches[3];
-bool CLocalDetailCacheMap::Update(double time) { g_time = time; Log(10 + (int)(this - g_caches)); return true; }
-void CLocalDetailCacheMap::Render(CEngineCamera* camera, float alpha) { g_cameraSeen = camera; Log(20 + (int)(this - g_caches) + (alpha == 0.0f ? 0 : 50)); }
-static CEngineCamera g_camera;
-CEngineCamera* g_pEngineCamera = &g_camera;
-static SEngineState g_state;
-SEngineState* g_pEngineState = &g_state;
+static char g_self[0x80], g_params[0x80];
+extern "C" double __cdecl Clock() { return 10.0; }
+extern "C" int __fastcall Update(void* self, void*, double time) { CHECK(time == 10.5); g_camera[22] = 77.0f; Log(IndexOf(self) ? "update1" : "update0"); return 1; }
+extern "C" void __fastcall Render(void* self, void*, const void* camera, float distance) { CHECK(camera == g_camera && distance == 0.0f); g_camera[21] = 88.0f; Log(IndexOf(self) ? "render1" : "render0"); }
+#pragma comment(linker, "/alternatename:?Update@CLocalDetailCacheMap@@QAE_NN@Z=@Update@16")
+#pragma comment(linker, "/alternatename:?Render@CLocalDetailCacheMap@@QAEXABVCEngineCamera@@M@Z=@Render@16")
+#pragma comment(linker, "/alternatename:?GFGetFastSubFrameTimer@@YINXZ=_Clock")
+#pragma comment(linker, "/alternatename:?GPEngineWorldMap@NEngineInternal@@3PAVCEngineWorldMap@@A=_g_listsPointer")
+#pragma comment(linker, "/alternatename:?GPCamera@NEngineInternal@@3PAVCEngineCamera@@A=_g_cameraPointer")
+static void Run(bool enabled, bool offTick)
+{
+    memset(g_self, 0x5A, sizeof g_self); At<float>(g_self, 0x30) = 0.5f; g_self[0x34] = enabled; memset(g_params, 0x5A, sizeof g_params); g_params[0x7c] = offTick; g_camera[21] = 1.0f; g_camera[22] = 2.0f; g_camera[23] = 3.0f; Function(g_self, 0, g_params);
+    if (enabled) CHECK(At<float>(g_self, 0x18) == 1.0f && At<float>(g_self, 0x1c) == 2.0f && At<float>(g_self, 0x20) == 3.0f); else CHECK(At<long>(g_self, 0x18) == 0x5A5A5A5A && At<long>(g_self, 0x20) == 0x5A5A5A5A);
+    CHECK(At<long>(g_self, 0x14) == 0x5A5A5A5A && At<long>(g_self, 0x24) == 0x5A5A5A5A);
+}
 int main()
 {
-    static CEngineMap maps[3]; static SMapListNode head, n0, n1, n2;
-    maps[0].LocalDetailCacheMap = &g_caches[0]; maps[1].LocalDetailCacheMap = 0; maps[2].LocalDetailCacheMap = &g_caches[2];
-    head.m_pNext = &n0; n0.m_pNext = &n1; n1.m_pNext = &n2; n2.m_pNext = &head;
-    n0.m_pMap = &maps[0]; n1.m_pMap = &maps[1]; n2.m_pMap = &maps[2];
-    g_state.m_loadedMaps.m_pHead = &head;
-    g_camera.WorldPosition.X = 1.0f; g_camera.WorldPosition.Y = 2.0f; g_camera.WorldPosition.Z = 3.0f;
-    static CEngineLocalDetailGenerator gen; gen.LocalDetailEnabled = true; gen.LocalDetailMaxUpdateTime = 0.5f;
-    gen.OldCameraPos.X = gen.OldCameraPos.Y = gen.OldCameraPos.Z = 0.0f;
-    static CEngineComponentParams params; params.OffWorldTickProcessFlag = true;
-    gen.FrameStart(params);
-    static const int want1[] = { 10, 12, 20, 22 };
-    bool ok = g_n == 4 && g_time == 10.5 && g_cameraSeen == &g_camera && gen.OldCameraPos.X == 1.0f && gen.OldCameraPos.Z == 3.0f;
-    for (int i = 0; ok && i < 4; ++i) ok = g_log[i] == want1[i];
-    g_n = 0; params.OffWorldTickProcessFlag = false; g_camera.WorldPosition.Y = 7.0f;
-    gen.FrameStart(params);                            // no updates, only renders
-    ok = ok && g_n == 2 && g_log[0] == 20 && g_log[1] == 22 && gen.OldCameraPos.Y == 7.0f;
-    g_n = 0; gen.LocalDetailEnabled = false; g_camera.WorldPosition.Y = 9.0f;
-    gen.FrameStart(params);                            // disabled: nothing
-    ok = ok && g_n == 0 && gen.OldCameraPos.Y == 7.0f;
-    if (!ok) { std::printf("00b59a30_TEST FAIL\n"); return 1; }
-    std::printf("00b59a30_TEST PASS\n");
-    return 0;
+    SetUp(2, 0); Run(false, true); EXPECT(""); Run(true, true); EXPECT("update0 update1 render0 render1 "); Run(true, false); EXPECT("render0 render1 ");
+    SetUp(2, 1); Run(true, true); EXPECT("update1 render1 "); SetUp(1, 1); Run(true, true); EXPECT(""); SetUp(0, 0); Run(true, true); EXPECT("");
+    printf(g_fails ? "00b59a30_TEST FAIL\n" : "00b59a30_TEST PASS\n");
+    return g_fails ? 1 : 0;
 }

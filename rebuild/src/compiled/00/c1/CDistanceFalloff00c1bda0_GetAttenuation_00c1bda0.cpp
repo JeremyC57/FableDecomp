@@ -1,5 +1,5 @@
-// CDistanceFalloff_00c1bda0::GetAttenuation(float distance) -- distance attenuation between the near (+0) and far (+4) radii: 0 at or beyond far, 1 at or inside near, else ((far - distance) / (far - near)) raised to the module's falloff exponent
-// Leaf: GetAttenuation
+// CFloatPair::GetAttenuation(float distance) -- distance attenuation between the near (+0) and far (+4) radii: 0 at or beyond far, 1 at or inside near, else ((far - distance) / (far - near)) raised to the module's falloff exponent
+// Leaf: ?GetAttenuation@CFloatPair@@QBEMM@Z
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x00C1BDA0, 89 bytes (+ int3 padding), __fastcall `ret 4`, float in st(0).
 // Callers: 0x00C3449F, 0x00C344AC, 0x00C458B5 (the libpk 3D voice code). Globals: the exponent @ 0x0139C974 (set by
 //   0x00C1BD80 = pow(K, -x)); constants 0.0f @ 0x0122DEDC, 1.0f @ 0x0122DED8. Callee: MSVCR71 _CIpow (0x00BFEB40, the
@@ -13,16 +13,13 @@ extern "C" double __cdecl pow(double x, double y);
 
 extern float g_falloffExponent;            // 0x0139C974
 
-struct CDistanceFalloff_00c1bda0 {
-    float m_near;                          // +0x00
-    float m_far;                           // +0x04
-    float GetAttenuation(float distance);
-};
+#define FABLE_RETAIL_CFLOATPAIR_GETATTENUATION
+#include "libpk/CFloatPair.h"
 
-float CDistanceFalloff_00c1bda0::GetAttenuation(float distance)
+float CFloatPair::GetAttenuation(float distance) const
 {
-    float span = m_far - m_near;
-    float remaining = m_far - distance;
+    float span = Y - X;
+    float remaining = Y - distance;
     if (remaining <= 0.0f)
         return 0.0f;
     if (remaining >= span)

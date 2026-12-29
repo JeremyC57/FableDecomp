@@ -4,6 +4,9 @@ struct CFloatPair {
     float X, Y;
     float GetX() const;
     float GetY() const;
+#ifdef FABLE_RETAIL_CFLOATPAIR_GETATTENUATION
+    float GetAttenuation(float distance) const;                          // opt-in (kit C_NHEAD_3): 0x00C1BDA0, X the near and Y the far distance
+#endif
 #ifdef FABLE_RETAIL_LIBPK_SOUND_RANGES_PASS33
     void SetX(float);
     void SetY(float);

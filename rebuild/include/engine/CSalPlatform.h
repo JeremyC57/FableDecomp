@@ -204,6 +204,14 @@ private:
  bool CreateSwBufferedDirectSound(const CPLATFORMDESC*);
 #endif
 #endif
+#ifdef FABLE_RETAIL_CSALPLATFORM_SW_OUTPUT_FALLBACK
+#ifndef FABLE_RETAIL_CSALPLATFORM_CREATE_MIXER_PASS23
+ bool SetSWOutputConfig();                                     // 0x00C3F710, SDK 2.10 ?SetSWOutputConfig@CSalPlatform@@AAE_NXZ
+#endif
+ // Opt-in (rows 0x00C3F110, 0x00C3F280, 0x00C3F710): the two helpers of SetSWOutputConfig() in the older fork; the SDK has neither. Descriptive names.
+ bool SetSWOutputConfig(COUTPUTCONFIG config);                 // 0x00C3F110
+ COUTPUTCONFIG GetFallbackOutputConfig(COUTPUTCONFIG config);  // 0x00C3F280
+#endif
  CSalMixer *m_pMixer;
  CSalXTC m_xtcFront;
  CSalXTC m_xtcRear;

@@ -1,103 +1,32 @@
-// Behaviour test for PKCHandleBasedMemoryPool::Allocate @ 0x00C28C20 (copy of the model and logic; callees are fakes).
-#include <cstdio>
-
-class CFailedAllocationHandler { public:
-    int calls;
-    int freesPerCall;
-    int budget;                       // how many calls succeed
-    struct CPool* pool;
-    int HandleFailedAllocation(long size);
-};
-struct CPool {
-    long PoolSize;
-    long AllocatedSize;
-    long LargestFreeArea;
-    long MaxFreeSizeBeforeDefrag;
-    long MaxFreeSizeBeforeFailure;
-    long EnableFullDefragIfPartialFails;
-    CFailedAllocationHandler* FailureHandler;
-    int partialCalls, partialResult, defragCalls, allocCalls;
-
-    int PartialDefragment(long) { ++partialCalls; return partialResult; }
-    void Defragment() { ++defragCalls; LargestFreeArea = PoolSize - AllocatedSize; }
-    int InternalAllocate(long* handle, long size) { ++allocCalls; *handle = size; return 1; }
-
-    int Allocate(long* handle, long size)
-    {
-        if (FailureHandler) {
-            while (size > PoolSize - AllocatedSize) {
-                if (!FailureHandler->HandleFailedAllocation(size))
-                    return 0;
-            }
-            while (LargestFreeArea < size) {
-                if (PoolSize - AllocatedSize >= MaxFreeSizeBeforeDefrag + size)
-                    break;
-                if (!FailureHandler->HandleFailedAllocation(size))
-                    break;
-            }
-            if (LargestFreeArea < size && !PartialDefragment(size)) {
-                while (LargestFreeArea < size) {
-                    if (PoolSize - AllocatedSize >= MaxFreeSizeBeforeFailure + size)
-                        break;
-                    if (!FailureHandler->HandleFailedAllocation(size))
-                        break;
-                }
-                if (LargestFreeArea < size && !PartialDefragment(size)) {
-                    if (EnableFullDefragIfPartialFails)
-                        Defragment();
-                    else
-                        return 0;
-                }
-            }
-        }
-        return InternalAllocate(handle, size);
-    }
-};
-int CFailedAllocationHandler::HandleFailedAllocation(long)
-{
-    ++calls;
-    if (calls > budget)
-        return 0;
-    pool->AllocatedSize -= freesPerCall;
-    return 1;
-}
-
-static void Reset(CPool& p, CFailedAllocationHandler& h)
-{
-    p.PoolSize = 1000; p.AllocatedSize = 0; p.LargestFreeArea = 1000;
-    p.MaxFreeSizeBeforeDefrag = 100; p.MaxFreeSizeBeforeFailure = 200; p.EnableFullDefragIfPartialFails = 1;
-    p.FailureHandler = &h; p.partialCalls = 0; p.partialResult = 0; p.defragCalls = 0; p.allocCalls = 0;
-    h.calls = 0; h.freesPerCall = 50; h.budget = 100; h.pool = &p;
-}
-
+// Behaviour test for 0x00C28C20: PKCHandleBasedMemoryPool::Allocate(handle, size)
+// No failure handler; the handler makes room, gives up, or is not asked because enough is free; no, a first and a second partial defragmentation; the full one with and without the flag at +0x28.
+#include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
+static int g_fails;
+#define CHECK(c) do { if (!(c)) { ++g_fails; printf("line %d: %s\n", __LINE__, #c); } } while (0)
+static char g_log[2048]; static void Log(const char* what) { strcat(g_log, what); strcat(g_log, " "); }
+#define EXPECT(s) do { if (strcmp(g_log, s)) { ++g_fails; printf("line %d: ran      %s\n   expected %s\n", __LINE__, g_log, s); } g_log[0] = 0; } while (0)
+extern "C" int __fastcall Function(void* self, void*, long* handle, long size);
+#pragma comment(linker, "/alternatename:@Function@16=?Allocate@PKCHandleBasedMemoryPool@@QAEHPAJJ@Z")
+static long g_pool[0x454 / 4]; static long g_handle; static int g_asked, g_enough, g_frees, g_partial, g_partials;
+struct CHandler { virtual void Slot0(); virtual int Failed(long size); }; static CHandler g_handler; void CHandler::Slot0() { CHECK(0); }
+int CHandler::Failed(long size) { CHECK(this == &g_handler && size == 0x100); Log("ask"); if (++g_asked > g_enough) return 0; g_pool[4] -= g_frees; g_pool[7] += g_frees; return 0x100; }
+extern "C" int __fastcall Partial(void* self, void*, long size) { CHECK(self == g_pool && size == 0x100); Log("partial"); if (g_partial == -1) g_pool[7] = 0x100; return ++g_partials == g_partial; }
+extern "C" void __fastcall Full(void* self) { CHECK(self == g_pool); Log("full"); }
+extern "C" int __fastcall Take(void* self, void*, long* handle, long size) { CHECK(self == g_pool && handle == &g_handle && size == 0x100); Log("take"); return 0x55; }
+#pragma comment(linker, "/alternatename:?PartialDefragment@PKCHandleBasedMemoryPool@@QAEHJ@Z=@Partial@12")
+#pragma comment(linker, "/alternatename:?Defragment@PKCHandleBasedMemoryPool@@QAEXXZ=@Full@4")
+#pragma comment(linker, "/alternatename:?InternalAllocate@PKCHandleBasedMemoryPool@@AAEHPAJJ@Z=@Take@16")
+static int Run(int free, int largest, int enough, int frees, int partial, int flag) { g_pool[3] = 0x10000; g_pool[4] = 0x10000 - free; g_pool[7] = largest; g_pool[8] = 0x80; g_pool[9] = 0x200; g_pool[10] = flag; g_asked = g_partials = 0; g_enough = enough; g_frees = frees; g_partial = partial; return Function(g_pool, 0, &g_handle, 0x100); }
 int main()
 {
-    CPool p; CFailedAllocationHandler h; long handle = 0;
-    // 1. plenty of room: straight to InternalAllocate, no handler calls
-    Reset(p, h);
-    if (p.Allocate(&handle, 64) != 1 || handle != 64 || h.calls != 0 || p.allocCalls != 1) { std::printf("00c28c20_TEST FAIL\n"); return 1; }
-    // 2. no handler: allocates even when full
-    Reset(p, h); p.FailureHandler = 0; p.AllocatedSize = 1000;
-    if (p.Allocate(&handle, 64) != 1 || p.allocCalls != 1) { std::printf("00c28c20_TEST FAIL\n"); return 1; }
-    // 3. pool full and the handler gives up at once: 0, nothing allocated
-    Reset(p, h); p.AllocatedSize = 990; h.budget = 0;
-    if (p.Allocate(&handle, 64) != 0 || p.allocCalls != 0 || h.calls != 1) { std::printf("00c28c20_TEST FAIL\n"); return 1; }
-    // 4. pool full: the handler frees 30 per call until 64 bytes are free (20 -> 50 -> 80: 2 calls), then allocates
-    Reset(p, h); p.AllocatedSize = 980; h.freesPerCall = 30;
-    if (p.Allocate(&handle, 64) != 1 || h.calls != 2 || p.allocCalls != 1) { std::printf("00c28c20_TEST FAIL\n"); return 1; }
-    // 5. fragmented: room but the largest area is too small, handler refuses, partial defrag fails twice,
-    //    full defrag enabled -> Defragment then allocate
-    Reset(p, h); p.LargestFreeArea = 10; h.budget = 0;
-    if (p.Allocate(&handle, 64) != 1 || p.partialCalls != 2 || p.defragCalls != 1 || p.allocCalls != 1) { std::printf("00c28c20_TEST FAIL\n"); return 1; }
-    // 6. same with full defrag disabled -> 0
-    Reset(p, h); p.LargestFreeArea = 10; h.budget = 0; p.EnableFullDefragIfPartialFails = 0;
-    if (p.Allocate(&handle, 64) != 0 || p.partialCalls != 2 || p.defragCalls != 0 || p.allocCalls != 0) { std::printf("00c28c20_TEST FAIL\n"); return 1; }
-    // 7. partial defrag succeeds on the first try -> allocate without full defrag
-    Reset(p, h); p.LargestFreeArea = 10; h.budget = 0; p.partialResult = 1;
-    if (p.Allocate(&handle, 64) != 1 || p.partialCalls != 1 || p.defragCalls != 0) { std::printf("00c28c20_TEST FAIL\n"); return 1; }
-    // 8. free total already above the defrag threshold: no handler calls in the second wait
-    Reset(p, h); p.LargestFreeArea = 10; p.partialResult = 1;   // free 1000 >= 100 + 64
-    if (p.Allocate(&handle, 64) != 1 || h.calls != 0) { std::printf("00c28c20_TEST FAIL\n"); return 1; }
-    std::printf("00c28c20_TEST PASS\n");
-    return 0;
+    CHECK(Run(0, 0, 0, 0, 0, 0) == 0x55); EXPECT("take "); g_pool[0x38 / 4] = (long)&g_handler;
+    CHECK(Run(0x100, 0x100, 0, 0, 0, 0) == 0x55); EXPECT("take "); CHECK(Run(0xFF, 0x100, 0, 0, 0, 0) == 0); EXPECT("ask "); CHECK(Run(0, 0, 9, 0x40, 0, 0) == 0x55); EXPECT("ask ask ask ask take ");
+    CHECK(Run(0x100, 0x20, 9, 0x20, 1, 0) == 0x55); EXPECT("ask ask ask ask partial take "); CHECK(Run(0x17F, 0x20, 0, 0, 1, 0) == 0x55); EXPECT("ask partial take "); CHECK(Run(0x180, 0x20, 0, 0, 1, 0) == 0x55); EXPECT("partial take "); CHECK(Run(0x100, 0xC0, 9, 0x40, 0, 0) == 0x55); EXPECT("ask take ");
+    CHECK(Run(0x180, 0, 1, 0x20, 2, 0) == 0x55); EXPECT("partial ask ask partial take "); CHECK(Run(0x300, 0, 9, 0x20, 2, 0) == 0x55); EXPECT("partial partial take "); CHECK(Run(0x180, 0xE0, 9, 0x20, 0, 0) == 0x55); EXPECT("partial ask take "); CHECK(Run(0x2C0, 0, 9, 0x20, 2, 0) == 0x55); EXPECT("partial ask ask partial take ");
+    CHECK(Run(0, 0, 2, 0x40, 1, 0) == 0); EXPECT("ask ask ask "); CHECK(Run(0x180, 0, 0, 0, -1, 0) == 0x55); EXPECT("partial take ");
+    CHECK(Run(0x300, 0, 0, 0, 0, 0) == 0); EXPECT("partial partial "); CHECK(Run(0x300, 0, 0, 0, 0, 0x100) == 0x55); EXPECT("partial partial full take ");
+    printf(g_fails ? "00c28c20_TEST FAIL\n" : "00c28c20_TEST PASS\n");
+    return g_fails ? 1 : 0;
 }

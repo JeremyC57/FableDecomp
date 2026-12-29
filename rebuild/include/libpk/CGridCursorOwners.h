@@ -46,13 +46,21 @@ struct CSequenceTrack {
 struct CGridFractionVisitor : CGridCursorVisitor {
     CVector3* Fraction;
     CGridFractionVisitor(CVector3* fraction);
+#ifdef FABLE_RETAIL_CGRIDCURSOR_VISITORS       // as in libpk/CGridCursor.h: the base is CResourceWorldVisitor
+    virtual void Visit(CResourceWorld* world);
+#else
     virtual void Visit(void* item);
+#endif
 };
 
 struct CMaxValueVisitor : CGridCursorVisitor {
     float m_max;
     CMaxValueVisitor();
+#ifdef FABLE_RETAIL_CGRIDCURSOR_VISITORS       // as in libpk/CGridCursor.h: the base is CResourceWorldVisitor
+    virtual void Visit(CResourceWorld* world);
+#else
     virtual void Visit(void* item);
+#endif
 };
 
 CGridCellKey* __fastcall AddCellOffset(CGridCellKey* destination, const CGridCellKey& origin,

@@ -1,0 +1,8 @@
+??0C3DBoundingSphere@@QAE@ABV0@@Z
+?GetBlockOnLoad@CEnginePrimitiveRenderer@@QBE_NXZ
+?GetBoundingSphere@C3DMeshInfo@@QBE?AVC3DBoundingSphere@@XZ
+?GetClothPrimitive@C3DPrimitive2@@QBEPAVC3DClothPrimitive@@K@Z
+?GetCurrentInterpolate@CEngineInternalPrimitiveBase@@QBEMXZ
+?PeekCameraPos@CEngineCamera@@QBEABVC3DVector@@XZ
+?PeekObjectTransform@CEngineSubPrimitiveStaticMesh@@QBEABVCMatrix3x4@@XZ
+?PeekParent@CEngineSubPrimitiveStaticMesh@@QBEPBVCEngineInternalPrimitiveStaticMesh@@XZ

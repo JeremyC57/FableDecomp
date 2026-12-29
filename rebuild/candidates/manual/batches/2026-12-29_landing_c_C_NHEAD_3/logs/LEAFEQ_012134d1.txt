@@ -1,0 +1,11 @@
+LEAFEQ_EH funclet: label $L8167 in HEAD, $L8473 in new, at section 1 (.text$x) +0x0
+LEAFEQ_EH map line used: ??1?$vector@PAUCHeader@@V?$allocator@PAUCHeader@@@std@@@std@@QAE@XZ -> ??1?$vector@PAVCHeader@PKCHandleBasedMemoryPool@@V?$allocator@PAVCHeader@PKCHandleBasedMemoryPool@@@std@@@std@@QAE@XZ
+LEAFEQ_EH map line used: ?FindLargestFreeArea@PKCHandleBasedMemoryPool@@QAEPAUCHeader@@XZ -> ?FindLargestFreeArea@PKCHandleBasedMemoryPool@@AAEPAVCHeader@1@XZ
+LEAFEQ_EH map line used: ?GrowFreeArea@PKCHandleBasedMemoryPool@@QAEHAAPAUCHeader@@@Z -> ?GrowFreeArea@PKCHandleBasedMemoryPool@@AAEHAAPAVCHeader@1@@Z
+LEAFEQ_EH map line used: ?PartialDefragment@PKCHandleBasedMemoryPool@@QAEHJ@Z -> ?PartialDefragment@PKCHandleBasedMemoryPool@@QAEHJ@Z
+LEAFEQ_EH map line used: ?TestIfAreaIsGrowable@PKCHandleBasedMemoryPool@@QAEHPAUCHeader@@J@Z -> ?TestIfAreaIsGrowable@PKCHandleBasedMemoryPool@@AAEHPAVCHeader@1@J@Z
+LEAFEQ_EH map line used: ?UpdateLargestFreeArea@PKCHandleBasedMemoryPool@@QAEXXZ -> ?UpdateLargestFreeArea@PKCHandleBasedMemoryPool@@AAEXXZ
+LEAFEQ_EH map line used: ?push_back@?$vector@PAUCHeader@@V?$allocator@PAUCHeader@@@std@@@std@@QAEXABQAUCHeader@@@Z -> ?push_back@?$vector@PAVCHeader@PKCHandleBasedMemoryPool@@V?$allocator@PAVCHeader@PKCHandleBasedMemoryPool@@@std@@@std@@QAEXABQAVCHeader@PKCHandleBasedMemoryPool@@@Z
+LEAFEQ_EH map line used: __ehhandler$?PartialDefragment@PKCHandleBasedMemoryPool@@QAEHJ@Z -> __ehhandler$?PartialDefragment@PKCHandleBasedMemoryPool@@QAEHJ@Z
+LEAFEQ_EH other functions in the objects, not compared: 60 in HEAD, 61 in new
+LEAFEQ PASS (--eh: leaf 522 bytes, 2 tied and 0 named sections, 54 bytes, 20 relocations, 8 map lines used)

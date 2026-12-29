@@ -1,0 +1,8 @@
+00c286f0.obj ??_7length_error@std@@6B@ retail 012b2644 slots 2 OK notes 0
+  BOUND 012b2644 from the landed bindings; stored by the instruction at 00c109dd, 00c10a10, 00c138a3
+  0 OK 00c109f0 ??_Elength_error@std@@UAEPAXI@Z ??_G by name
+00c286f0.obj ??_7logic_error@std@@6B@ retail 012b263c slots 2 OK notes 0
+  BOUND 012b263c from the landed bindings; stored by the instruction at 00c10913, 00c1095d, 00c13886
+  0 OK 00c109b0 ??_Elogic_error@std@@UAEPAXI@Z ??_G by name
+  END next table 012b2644 starts here, stored by the instruction at 00c109dd
+GATE2 OK

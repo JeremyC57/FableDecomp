@@ -1,32 +1,32 @@
-// Behaviour test for 0x00C28AE0: the members are zeroed, the lists cleared, the default handler installed and the defaults set; the row's own source is compiled in.
-#include <cstdio>
-#include <cstdlib>
-#include <cstring>
-#include "../src/compiled/00/c2/PKCHandleBasedMemoryPool_PKCHandleBasedMemoryPool_00c28ae0.cpp"
-
-static char g_nil[4]; char* _afxPchNil = g_nil; static int g_clears = 0;
-void __cdecl operator delete(void*) throw() { }
-static int g_nameDtors = 0; CString::~CString() { ++g_nameDtors; }
-void PKCHandleBasedMemoryPool::ClearFreeLists() throw() { ++g_clears; if (FailureHandler != 0) g_clears = 100; for (int i = 0; i < 256; ++i) FreeLists[i] = 0; }
-inline void* operator new(size_t, void* p, int) { return p; }
-int PKCFailedAllocationHandler::HandleFailedAllocation(long) { return 0; }
-void PKCHandleBasedMemoryPool::MoveResource(void*, long, void*, void*, unsigned long) { }
-int PKCHandleBasedMemoryPool::CanMoveResource(void*, long) { return 1; }
-void PKCHandleBasedMemoryPool::ValidateResource(void*) { }
-void std::vector<PKCHandleBasedMemoryPool::CHandleInfo>::_Xlen() const { std::abort(); }
+// Behaviour test for 0x00C28AE0: PKCHandleBasedMemoryPool::PKCHandleBasedMemoryPool()
+// Every word of the 0x454 bytes that is set, the three that are not, the order (the lists are cleared before the handler is set), and the default handler through its class table.
+#include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
+static int g_fails;
+#define CHECK(c) do { if (!(c)) { ++g_fails; printf("line %d: %s\n", __LINE__, #c); } } while (0)
+static char g_log[2048]; static void Log(const char* what) { strcat(g_log, what); strcat(g_log, " "); }
+#define EXPECT(s) do { if (strcmp(g_log, s)) { ++g_fails; printf("line %d: ran      %s\n   expected %s\n", __LINE__, g_log, s); } g_log[0] = 0; } while (0)
+extern "C" void __cdecl Unused() { printf("unexpected call\n"); exit(1); }                                  // what only other functions of the file use
+#pragma comment(linker, "/alternatename:??_GPKCFailedAllocationHandler@@UAEPAXI@Z=_Unused")
+#pragma comment(linker, "/alternatename:?CanMoveResource@PKCHandleBasedMemoryPool@@UAEHPAXJ@Z=_Unused")
+#pragma comment(linker, "/alternatename:?MoveResource@PKCHandleBasedMemoryPool@@UAEXPAXJ00K@Z=_Unused")
+#pragma comment(linker, "/alternatename:?ValidateResource@PKCHandleBasedMemoryPool@@UAEXPAX@Z=_Unused")
+#pragma comment(linker, "/alternatename:?_Xlen@?$vector@VCHandleInfo@PKCHandleBasedMemoryPool@@V?$allocator@VCHandleInfo@PKCHandleBasedMemoryPool@@@std@@@std@@IBEXXZ=_Unused")
+extern "C" void* __fastcall Function(void* self);
+#pragma comment(linker, "/alternatename:@Function@4=??0PKCHandleBasedMemoryPool@@QAE@XZ")
+static long g_pool[0x454 / 4 + 1]; extern "C" { long g_nil = 0x5150; }
+extern "C" void __fastcall Clear(long* self) { CHECK(self == g_pool && !self[0x38 / 4] && self[0x44c / 4] == -1); Log("clear"); for (int i = 0; i < 256; ++i) self[0x3c / 4 + i] = 0; }
+extern "C" int __fastcall Failed(void* self, void*, long size) { CHECK(self == g_pool + 0x34 / 4 && size == 9); Log("handler"); return 3; }
+#pragma comment(linker, "/alternatename:?ClearFreeLists@PKCHandleBasedMemoryPool@@AAEXXZ=@Clear@4")
+#pragma comment(linker, "/alternatename:?HandleFailedAllocation@PKCFailedAllocationHandler@@UAEHJ@Z=@Failed@12")
+#pragma comment(linker, "/alternatename:?_afxPchNil@@3PADA=_g_nil")
 int main()
 {
-    int ok = 1;
-    PKCHandleBasedMemoryPool* pool = (PKCHandleBasedMemoryPool*)std::calloc(1, sizeof(PKCHandleBasedMemoryPool));   // no constructor: the members are set by hand
-    std::memset(pool, 0xcd, sizeof *pool);
-    if (new (pool, 0) PKCHandleBasedMemoryPool != pool || sizeof *pool != 0x454) ok = 0;
-    if (pool->Buffer || pool->UnalignedBuffer || pool->PoolSize || pool->AllocatedSize || pool->NumAllocations || pool->LockCount) ok = 0;
-    if (pool->LargestFreeArea != (long)0xcdcdcdcd || pool->MaxBlocksToTryOnPartialDefrag != (long)0xcdcdcdcd) ok = 0;     // not set here
-    if (g_clears != 1 || pool->FailureHandler != &pool->DefaultFailureHandler || (char*)&pool->DefaultFailureHandler - (char*)pool != 0x34) ok = 0;
-    if (pool->MaxFreeSizeBeforeDefrag != 0x80000 || pool->MaxFreeSizeBeforeFailure != 0x100000 || pool->m_28 != 1 || pool->m_2c != 0x10) ok = 0;
-    if (pool->Handles._Myfirst || pool->Handles._Mylast || pool->Handles._Myend || pool->FirstUnusedHandle != -1) ok = 0;
-    if (pool->FreeLists[0] || pool->FreeLists[255] || g_nameDtors != 0) ok = 0;
-    if (*(char**)&pool->Name != g_nil || pool->DefaultFailureHandler.HandleFailedAllocation(5) != 0) ok = 0;
-    std::printf(ok ? "00c28ae0_TEST PASS\n" : "00c28ae0_TEST FAIL\n");
-    return ok ? 0 : 1;
+    int i; for (i = 0; i < 0x454 / 4 + 1; ++i) g_pool[i] = 0x5A5A5A5A; CHECK(Function(g_pool) == g_pool); EXPECT("clear "); for (i = 1; i < 7; ++i) CHECK(!g_pool[i]); CHECK(g_pool[7] == 0x5A5A5A5A && g_pool[0x30 / 4] == 0x5A5A5A5A);          // the largest size and the word at +0x30 are not set
+    CHECK(g_pool[8] == 0x80000 && g_pool[9] == 0x100000 && g_pool[10] == 1 && g_pool[11] == 0x10 && g_pool[0x38 / 4] == (long)(g_pool + 0x34 / 4)); for (i = 0; i < 256; ++i) CHECK(!g_pool[0x3c / 4 + i]);
+    CHECK(!g_pool[0x440 / 4] && !g_pool[0x444 / 4] && !g_pool[0x448 / 4] && g_pool[0x44c / 4] == -1 && g_pool[0x450 / 4] == 0x5150 && g_pool[0x454 / 4] == 0x5A5A5A5A);
+    typedef int (__fastcall *THandler)(void*, void*, long); void* handler = (void*)g_pool[0x38 / 4]; CHECK(((THandler)(*(void***)handler)[1])(handler, 0, 9) == 3); EXPECT("handler ");
+    printf(g_fails ? "00c28ae0_TEST FAIL\n" : "00c28ae0_TEST PASS\n");
+    return g_fails ? 1 : 0;
 }

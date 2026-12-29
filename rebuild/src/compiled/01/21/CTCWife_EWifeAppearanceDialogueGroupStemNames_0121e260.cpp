@@ -11,32 +11,18 @@
 //   `...'CTCWife::WifeAppearanceDialogueGroupStemNames'` for CTCWife; (2) the sixteen literals are the per-category stems of the
 //   wife's appearance dialogue groups (EWifeAppearanceCategories, the argument of CTCWife::GetAppearanceChangedNoticed /
 //   ClearAppearanceChangedNoticed) and the landed CAIStateGroup_OpinionReactionRoot::WifeClothingUpdate 0x00985F40 indexes the
-//   table 0x013BAB40 by that category and appends the attitude suffix. Catalog row "_gapscan::sub_0121e260" carried no name; the
-//   landed 0x00985F40 bound 0x013BAB40 as an invented `?g_WifeAppearanceLinePrefix@@3PAVCCharString@@A` (NAME_FIXES.tsv).
+//   table 0x013BAB40 by that category and appends the attitude suffix.
 // Not a toolchain-library object: a compiler-generated initializer of a Fable static (no CRT/vendor .lib contains it).
 // Shape: a braced array initializer of a class with a converting constructor: VC7.1 constructs each element in place with the
 //   literal through the implicit CCharString(const char*, long = -1) (`push -1 ; push <literal> ; mov ecx,<element> ; call`), then
 //   registers the array's atexit destructor. Callees: CCharString(const char*, long) 0x0099EBF0 (??0CCharString@@QAE@PBDJ@Z),
 //   ~CCharString 0x0099EAE0 (inside the `$E2` thunk), _atexit 0x004012BC.
-class CCharStringData;
-class CCharString { public:
-    CCharString(const char* text, long length = -1);     // 0x0099EBF0
-    ~CCharString();                                      // 0x0099EAE0
-    CCharStringData* PStringData;
-};
+#define FABLE_RETAIL_CTCWIFE
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_CTCWIFE_APPEARANCESTEMS
+#include "engine/CTCWife.h"
 
-enum EWifeAppearanceCategories {                         // the index of the stem table (16 categories)
-    WIFE_APPEARANCE_GENERAL, WIFE_APPEARANCE_HEAD, WIFE_APPEARANCE_BODY, WIFE_APPEARANCE_HANDS, WIFE_APPEARANCE_LEGS,
-    WIFE_APPEARANCE_FEET, WIFE_APPEARANCE_HAIR, WIFE_APPEARANCE_BEARD, WIFE_APPEARANCE_MOUSTACHE, WIFE_APPEARANCE_TATTOO,
-    WIFE_APPEARANCE_FATNESS, WIFE_APPEARANCE_THINNER, WIFE_APPEARANCE_MORESCARS, WIFE_APPEARANCE_BALDNESS,
-    WIFE_APPEARANCE_NAKED, WIFE_APPEARANCE_BARETORSO, NUM_WIFE_APPEARANCE_CATEGORIES
-};
-
-class CTCWife { public:
-    static CCharString WifeAppearanceDialogueGroupStemNames[NUM_WIFE_APPEARANCE_CATEGORIES];   // 0x013BAB40
-};
-
-CCharString CTCWife::WifeAppearanceDialogueGroupStemNames[NUM_WIFE_APPEARANCE_CATEGORIES] = {
+const CCharString CTCWife::WifeAppearanceDialogueGroupStemNames[16] = {
     "TEXT_AI_WIFE_OPINION_ACT_CLOTHING_GENERAL_",      // 0x0125F608
     "TEXT_AI_WIFE_OPINION_ACT_CLOTHING_HEAD_",         // 0x0125F5E0
     "TEXT_AI_WIFE_OPINION_ACT_CLOTHING_BODY_",         // 0x0125F5B8

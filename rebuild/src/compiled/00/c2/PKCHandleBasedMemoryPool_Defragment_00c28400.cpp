@@ -10,7 +10,7 @@
 //   CreateArea 0x00C27EA0 + InsertFreeArea 0x00C27EF0. Callers: Allocate 0x00C28C20 (landed, binds this spelling).
 // Callees: the virtual MoveResource(void*, long, void*, void*, unsigned long) (slot 0 of this copy's vtable),
 //   ClearFreeLists @ 0x00C28200, CreateArea(void*, unsigned long, CHeader*, CHeader*) @ 0x00C27EA0, InsertFreeArea(CHeader*)
-//   @ 0x00C27EF0 (the landed spelling InsertFreeArea_00c27ef0).
+//   @ 0x00C27EF0.
 // Layout: the landed Allocate / MoveArea / Free model (Buffer +4, PoolSize +0xc, AllocatedSize +0x10, LockCount +0x18,
 //   free lists +0x3c, the Dinkumware handle vector at +0x43c whose _Myfirst is +0x440).
 // Shape: the handle table is a Dinkumware vector<CHeader*>; operator[] = `*(begin() + _Pos)` over the one-pointer iterator,
@@ -19,6 +19,7 @@
 //   memory-homed; the header fields are written in retail's order. The tail free area's address is a named local inside the
 //   size test: as a c2 candidate it takes eax ahead of `remaining` (ecx), and the reloaded `prev` takes edx -- retail's
 //   registers; passed as an expression it is a rotation temporary and the three registers come out rotated by one.
+#define FABLE_RETAIL_PKC_POOL_ENGINE_TWIN
 #define FABLE_RETAIL_LIBPK_POOL_AREAS
 #include "libpk/PKCHandleBasedMemoryPool.h"
 
@@ -64,6 +65,6 @@ void PKCHandleBasedMemoryPool::Defragment()
     long remaining = PoolSize - offset;
     if (remaining > (long)sizeof(CHeader)) {
         CHeader* tail = (CHeader*)((char*)Buffer + offset);
-        InsertFreeArea_00c27ef0(CreateArea(tail, remaining, prev, 0));
+        InsertFreeArea(CreateArea(tail, remaining, prev, 0));
     }
 }

@@ -42,6 +42,12 @@ struct XtcState {
  unsigned int index;
 };
 class CSalXTC {
+#ifdef FABLE_RETAIL_CSALXTC_PROCESS
+ // Opt-in (rows 0x00C3E800, 0x00C547D0): SDK 2.10 ?Process@CSalXTC@@QAEXPAH0@Z (SalXTC.obj). Declaration only.
+public:
+ void Process(int* pLeft, int* pRight);                        // 0x00C547D0
+private:
+#endif
  XtcState m_xtc;
 };
 struct _C3DSOURCEENVFX {

@@ -1,22 +1,17 @@
-// CFalloffTable_00c458a0::ApplyFalloff(CFalloffCurve& curve) -- replace the first float of each of the eight 0x1c-byte entries at +0x18 with the curve's falloff of it
-// Retail: Fable.exe (TLC, VC7.1) function @ 0x00C458A0, length 38 bytes.
-// Callees: the curve's Calculate @ 0x00C1BDA0 (on the curve, the float by value, a float result in st0: the manifest label "Render_CalculateAlphaFalloff").
-// Shape: a counted loop (`mov edi,8 ; ... ; dec edi ; jne`) over the entry pointer in esi (`add esi,1Ch`), the result stored with `fstp dword ptr [esi]`; the
-// loop head is aligned with `nop`. The chunk label "CEngineResourceManager::UnloadShaderCode" is propagated; the class is named by address.
-struct CFalloffCurve_00c1bda0 {
-    float Calculate(float value);                  // 0x00C1BDA0
-};
+// CAmbientCube::ApplyFalloff(const CFloatPair& distances) -- each corner's closest listener distance becomes the attenuation at that distance
+// Leaf: ?ApplyFalloff@CAmbientCube@@QAEXABUCFloatPair@@@Z
+// Retail: Fable.exe (TLC, VC7.1) function @ 0x00C458A0, length 40 bytes.
+// Name: descriptive (libpk has no PDB or RTTI). ResetDistances 0x00C457E0 and UpdateLevel 0x00C45980 of the same class stand beside it; the only caller is
+//   CResourceWorld::ApplyFalloff 0x00C36210. The catalog label "CEngineResourceManager::UnloadShaderCode" is propagated.
+// Callee: CFloatPair::GetAttenuation 0x00C1BDA0, once for each corner.
+// Shape: a counted loop (`mov edi,8 ; ... ; dec edi ; jne`) over the running address in esi (`add esi,1Ch`); the loop head is aligned with `nop`.
+#define FABLE_RETAIL_AMBIENT_CUBE_INTERPOLATE_PASS29
+#define FABLE_RETAIL_AMBIENT_CUBE_APPLYFALLOFF
+#define FABLE_RETAIL_CFLOATPAIR_GETATTENUATION
+#include "engine/CAmbientCube.h"
 
-struct SFalloffEntry { float m_value; unsigned char _rest[0x18]; };   // 0x1c bytes
-
-struct CFalloffTable_00c458a0 {
-    unsigned char _pad[0x18];
-    SFalloffEntry m_entries[8];                    // +0x18
-    void ApplyFalloff(CFalloffCurve_00c1bda0& curve);
-};
-
-void CFalloffTable_00c458a0::ApplyFalloff(CFalloffCurve_00c1bda0& curve)
+void CAmbientCube::ApplyFalloff(const CFloatPair& distances)
 {
-    for (long i = 0; i < 8; ++i)
-        m_entries[i].m_value = curve.Calculate(m_entries[i].m_value);
+    for (int i = 0; i < 8; ++i)
+        m_apexes[i].m_minDistance = distances.GetAttenuation(m_apexes[i].m_minDistance);
 }

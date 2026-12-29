@@ -1,47 +1,23 @@
-// Behaviour test for CSharedEntry::CSharedEntry (0x00C37770): fields initialised (owner, -1, key, 0, 0) before the
-// entry registers itself with the owner's keyed list.
-#include <cstdio>
-
-class CSharedEntry;
-static CSharedEntry* g_added = 0; static long g_indexAtAdd = 0; static long g_refAtAdd = 99;
-
-struct CSharedEntryList {
-    virtual ~CSharedEntryList() {}
-    virtual void Add(CSharedEntry* entry);
-};
-
-class CSharedEntryTable {
-public:
-    unsigned char    _pad_0x00[0x38];
-    CSharedEntryList m_entries;
-};
-
-class CSharedEntry {
-public:
-    CSharedEntry(CSharedEntryTable* table, void* key);
-    CSharedEntryTable* m_pTable;
-    long               m_index;
-    void*              m_key;
-    long               m_0c;
-    long               m_refCount;
-};
-
-void CSharedEntryList::Add(CSharedEntry* entry) { g_added = entry; g_indexAtAdd = entry->m_index; g_refAtAdd = entry->m_refCount; }
-
-CSharedEntry::CSharedEntry(CSharedEntryTable* table, void* key)
-    : m_pTable(table), m_index(-1), m_key(key), m_0c(0), m_refCount(0)
-{
-    table->m_entries.Add(this);
-}
-
+// Behaviour test for 0x00C37770: CSoundResource::CSoundResource(registry, number)
+// All five members, and the sound is complete when slot 9 of the list gets it.
+#include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
+static int g_fails;
+#define CHECK(c) do { if (!(c)) { ++g_fails; printf("line %d: %s\n", __LINE__, #c); } } while (0)
+static char g_log[2048]; static void Log(const char* what) { strcat(g_log, what); strcat(g_log, " "); }
+#define EXPECT(s) do { if (strcmp(g_log, s)) { ++g_fails; printf("line %d: ran      %s\n   expected %s\n", __LINE__, g_log, s); } g_log[0] = 0; } while (0)
+template<class T> static T& At(void* object, int offset) { return *(T*)((char*)object + offset); }
+extern "C" void* __fastcall Function(void* self, void*, void* registry, unsigned int number);
+#pragma comment(linker, "/alternatename:@Function@16=??0CSoundResource@@QAE@PAVCResourceRegistry@@I@Z")
+static void __cdecl Wrong() { printf("a slot that nobody asks for\n"); exit(1); }
+static void* g_table[40]; static void* TableWith(int slot, void* function) { for (int i = 0; i < 40; ++i) if (!g_table[i]) g_table[i] = (void*)Wrong; g_table[slot] = function; return g_table; }
+static char g_registry[0xD4], g_sound[0x18];
+static void Whole() { CHECK(At<void*>(g_sound, 0) == g_registry && At<long>(g_sound, 4) == -1 && At<long>(g_sound, 8) == 0x1234 && At<long>(g_sound, 0xc) == 0 && At<long>(g_sound, 0x10) == 0 && At<long>(g_sound, 0x14) == 0x5A5A5A5A); }
+extern "C" void __fastcall Add(void* self, void*, void* sound) { CHECK(self == g_registry + 0x38 && sound == g_sound); Whole(); Log("add"); }
 int main()
 {
-    CSharedEntryTable table;
-    int keyObject = 5;
-    CSharedEntry e(&table, &keyObject);
-    if (e.m_pTable != &table || e.m_index != -1 || e.m_key != &keyObject || e.m_0c != 0 || e.m_refCount != 0
-        || g_added != &e || g_indexAtAdd != -1 || g_refAtAdd != 0)
-        { std::printf("00c37770_TEST FAIL\n"); return 1; }
-    std::printf("00c37770_TEST PASS\n");
-    return 0;
+    At<void*>(g_registry, 0x38) = TableWith(9, (void*)Add); memset(g_sound, 0x5A, sizeof g_sound); CHECK(Function(g_sound, 0, g_registry, 0x1234) == g_sound); EXPECT("add "); Whole();
+    printf(g_fails ? "00c37770_TEST FAIL\n" : "00c37770_TEST PASS\n");
+    return g_fails ? 1 : 0;
 }

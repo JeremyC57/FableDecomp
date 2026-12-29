@@ -1,0 +1,16 @@
+LEAFEQ_EH funclet: label $L1185 in HEAD, $L1268 in new, at section 1 (.text$x) +0x1b
+LEAFEQ_EH map line used: ??0CIntelligentPointer_00c16900@@QAE@ABU0@@Z -> ??0PKCWideString@@QAE@ABV0@@Z
+LEAFEQ_EH map line used: ??1CIntelligentPointer_00c16900@@QAE@XZ -> ??1PKCWideString@@QAE@XZ
+LEAFEQ_EH map line used: ??1SDecoderRequest@@QAE@XZ -> ??1SDecoderMessage@@QAE@XZ
+LEAFEQ_EH map line used: ?CloseReply@SDecoderRequest@@QAEAAPAUCDecoderCloseReplyMailbox@@XZ -> ?CloseReply@SDecoderMessage@@QAEAAPAUCDecoderCloseReplyMailbox@@XZ
+LEAFEQ_EH map line used: ?ExitReply@SDecoderRequest@@QAEAAPAUCDecoderExitReplyMailbox@@XZ -> ?ExitReply@SDecoderMessage@@QAEAAPAUCDecoderExitReplyMailbox@@XZ
+LEAFEQ_EH map line used: ?Get@CIntelligentPointer_00c16900@@QBEPBGXZ -> ??BPKCWideString@@QAEPAGXZ
+LEAFEQ_EH map line used: ?GetUnitSize@CPKDecompressedStream@@QAEJXZ -> ?GetLength@CPKDecompressedStream@@QAEJXZ
+LEAFEQ_EH map line used: ?OpenArgs@SDecoderRequest@@QAEAAUSOpenArgs@@XZ -> ?OpenArgs@SDecoderMessage@@QAEAAUSOpenArgs@@XZ
+LEAFEQ_EH map line used: ?ReadArgs@SDecoderRequest@@QAEAAUSReadArgs@@XZ -> ?ReadArgs@SDecoderMessage@@QAEAAUSReadArgs@@XZ
+LEAFEQ_EH map line used: ?Run@CASyncDecoder@@UAEXXZ -> ?Run@CASyncDecoder@@UAEXXZ
+LEAFEQ_EH map line used: ?SeekArgs@SDecoderRequest@@QAEAAUSSeekArgs@@XZ -> ?SeekArgs@SDecoderMessage@@QAEAAUSSeekArgs@@XZ
+LEAFEQ_EH map line used: ?Take@CMailbox_00c48860@@QAE?AUSDecoderRequest@@XZ -> ?Take@CDecoderRequestMailbox@@QAE?AUSDecoderMessage@@XZ
+LEAFEQ_EH map line used: __ehhandler$?Run@CASyncDecoder@@UAEXXZ -> __ehhandler$?Run@CASyncDecoder@@UAEXXZ
+LEAFEQ_EH other functions in the objects, not compared: 4 in HEAD, 4 in new
+LEAFEQ PASS (--eh: leaf 784 bytes, 2 tied and 0 named sections, 111 bytes, 56 relocations, 13 map lines used)

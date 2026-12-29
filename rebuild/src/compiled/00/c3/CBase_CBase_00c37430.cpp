@@ -1,4 +1,4 @@
-// CMaxValueVisitor::~CMaxValueVisitor() -- the compiler-generated virtual destructor: re-installs the abstract visitor vtable 0x012B4160
+// CMaxValueVisitor::~CMaxValueVisitor() -- the compiler-generated virtual destructor: re-installs the table 0x012B4160 of its base CResourceWorldVisitor
 // Leaf: ??1CMaxValueVisitor@@UAE@XZ
 // Flags: /EHsc
 // Retail: Fable.exe (TLC, VC7.1) @ 0x00C37430, thiscall; called by the scalar deleting destructor 0x00C37440 (slot 1 of

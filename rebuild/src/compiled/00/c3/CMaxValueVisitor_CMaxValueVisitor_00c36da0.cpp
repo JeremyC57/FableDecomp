@@ -7,6 +7,7 @@
 // C32X s4ai: the class comes from the shared libpk/CGridCursorOwners.h (was a local model with the same layout).
 #define FABLE_RETAIL_C3DVECTOR_LIBPK_IMPLICIT_COPY_PASS23
 #define FABLE_RETAIL_AUDIO_GRID_CURSOR_PASS32
+#define FABLE_RETAIL_CGRIDCURSOR_VISITORS
 #include "libpk/CGridCursorOwners.h"
 
 CMaxValueVisitor::CMaxValueVisitor()

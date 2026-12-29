@@ -1,131 +1,40 @@
-// Behaviour test for 00c37840: the model below is a copy of src/00c37840.cpp (compiled separately), driven by test doubles.
-#include <cstdio>
-#include <cstring>
-#ifndef _MSC_VER
-#define __fastcall
-#define __stdcall
-#define __cdecl
-#define __fastcall
-#define __forceinline inline
-#define __int64 long long
-#endif
-#define FABLE_RETAIL_PACKED_RESOURCE_OPTIONS_PASS31
-#include "libpk/CSoundPlayParameterOverride.h"   // CSoundPlayParameterOverride (0x1c bytes, constructor 0x00C203A0; best-guess name)
-
-struct CNavigationLayer {                               // 16 bytes
-    void* m_pFirst;                                     // +0x00
-    void* m_pSecond;                                    // +0x04
-    void* m_pThird;                                     // +0x08
-    unsigned char m_flag;                               // +0x0c
-    CNavigationLayer();                                 // 0x00C20390
-};
-
-struct CPKVoiceParams {                      // 0x50 bytes
-    CSoundPlayParameterOverride m_filter;
-    long  m_loopCount;                                  // +0x1c
-    long  m_delay;                                      // +0x20
-    float m_volume;                                     // +0x24
-    float m_pitch;                                      // +0x28
-    long  m_priority;                                   // +0x2c
-    CNavigationLayer m_links;                           // +0x30
-    long  m_flags;                                      // +0x40
-    short m_group;                                      // +0x44
-    long  m_owner;                                      // +0x48
-    long  m_user;                                       // +0x4c
-    CPKVoiceParams()
-        : m_loopCount(0), m_delay(0), m_volume(1.0f), m_pitch(1.0f), m_priority(0),
-          m_flags(0), m_group(0), m_owner(0), m_user(0) {}
-    void SetFilter_00c20440(long filter);               // 0x00C20440 (thiscall: ecx + one stack argument)
-};
-
-struct CSoundEventManager {
-    virtual void v00() {} virtual void v01() {} virtual void v02() {} virtual void v03() {} virtual void v04() {}
-    virtual void v05() {} virtual void v06() {} virtual void v07() {} virtual void v08() {} virtual void v09() {}
-    virtual void v10() {} virtual void v11() {} virtual void v12() {} virtual void v13() {} virtual void v14() {}
-    virtual void v15() {} virtual void v16() {} virtual void v17() {} virtual void v18() {} virtual void v19() {}
-    virtual void v20() {} virtual void v21() {}
-    virtual void StopVoice(long handle);                // slot 22 (+0x58)
-    virtual void v23() {} virtual void v24() {}
-    virtual void SetVoiceVolume(long handle, float volume);         // slot 25 (+0x64)
-    long Play(long soundID, long flags, const CPKVoiceParams* params);   // 0x00C13140
-};
-
-struct CSoundLoop_00c377f0 {
-    void* m_pOwner;                                     // +0x00
-    long  m_voice;                                      // +0x04 (-1: not playing)
-    long  m_soundID;                                    // +0x08
-    float m_volume;                                     // +0x0c
-    void DropFinishedVoice();                  // 0x00C377F0
-    CSoundEventManager* GetEventManager();   // 0x00C377E0
-    void Update();
-};
-
-void CSoundLoop_00c377f0::Update()
-{
-    DropFinishedVoice();
-    long voice = m_voice;
-    if (m_volume == 0.0f) {
-        if (voice != -1) {
-            GetEventManager()->StopVoice(voice);
-            m_voice = -1;
-        }
-        return;
-    }
-    if (voice == -1) {
-        CPKVoiceParams params;
-        params.m_loopCount = -1;
-        params.m_priority = 0;
-        params.SetFilter_00c20440(-1);
-        params.m_volume = m_volume;
-        m_voice = GetEventManager()->Play(m_soundID, 0, &params);
-    } else {
-        GetEventManager()->SetVoiceVolume(voice, m_volume);
-    }
-}
-
-// ---- test doubles and driver ----
-static int g_stops = 0, g_volumes = 0, g_plays = 0, g_drops = 0, g_filter = 0, g_bad = 0, g_lastStopped = 0;
-static float g_lastVolume = 0.0f, g_playVolume = 0.0f;
-static long g_playSound = 0;
-static bool g_finished = false;
-CSoundPlayParameterOverride::CSoundPlayParameterOverride() : WhichParams(0), WhichGainSendFaders(0), WhichPitchSendFaders(0) {}
-CNavigationLayer::CNavigationLayer() : m_pFirst(0), m_pSecond(0), m_pThird(0), m_flag(0) {}
-void CPKVoiceParams::SetFilter_00c20440(long filter) { g_filter = (int)filter; m_filter.WhichParams |= 0x20; }
-void CSoundEventManager::StopVoice(long handle) { ++g_stops; g_lastStopped = (int)handle; }
-void CSoundEventManager::SetVoiceVolume(long handle, float volume) { ++g_volumes; g_lastVolume = volume; if (handle != 7) g_bad = 1; }
-long CSoundEventManager::Play(long soundID, long flags, const CPKVoiceParams* p)
-{
-    ++g_plays; g_playSound = soundID; g_playVolume = p->m_volume;
-    if (flags != 0 || p->m_loopCount != -1 || p->m_priority != 0 || p->m_pitch != 1.0f || p->m_delay != 0) g_bad = 1;
-    if (p->m_flags != 0 || p->m_group != 0 || p->m_owner != 0 || p->m_user != 0 || (p->m_filter.WhichParams & 0x20) == 0) g_bad = 1;
-    if (p->m_links.m_pFirst != 0 || p->m_links.m_flag != 0) g_bad = 1;
-    return 7;
-}
-static CSoundEventManager g_system;
-void CSoundLoop_00c377f0::DropFinishedVoice() { ++g_drops; if (g_finished) m_voice = -1; }
-CSoundEventManager* CSoundLoop_00c377f0::GetEventManager() { return &g_system; }
-
+// Behaviour test for 0x00C37840: CSoundResource::Update()
+// Peak zero with and without an event; a peak without an event starts one (every word of the 80 bytes of parameters); a peak with an event sets its gain.
+#include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
+static int g_fails;
+#define CHECK(c) do { if (!(c)) { ++g_fails; printf("line %d: %s\n", __LINE__, #c); } } while (0)
+static char g_log[2048]; static void Log(const char* what) { strcat(g_log, what); strcat(g_log, " "); }
+#define EXPECT(s) do { if (strcmp(g_log, s)) { ++g_fails; printf("line %d: ran      %s\n   expected %s\n", __LINE__, g_log, s); } g_log[0] = 0; } while (0)
+template<class T> static T& At(void* object, int offset) { return *(T*)((char*)object + offset); }
+extern "C" void __fastcall Function(void* self);
+#pragma comment(linker, "/alternatename:@Function@4=?Update@CSoundResource@@QAEXXZ")
+static void __cdecl Wrong() { printf("a slot that nobody asks for\n"); exit(1); }
+static void* g_table[40]; static void* TableWith(int slot, void* function) { for (int i = 0; i < 40; ++i) if (!g_table[i]) g_table[i] = (void*)Wrong; g_table[slot] = function; return g_table; }
+static char g_sound[0x14]; static void* g_manager; static float g_position; static int g_state;
+extern "C" void* __fastcall Manager(void* self) { CHECK(self == g_sound); return &g_manager; }
+#pragma comment(linker, "/alternatename:?GetEventManager@CSoundResource@@QAEPAUCSoundEventManager@@XZ=@Manager@4")
+static int g_over;
+extern "C" void __fastcall Drop(void* self) { CHECK(self == g_sound); Log("drop"); if (g_over) At<long>(g_sound, 4) = -1; }
+extern "C" void __fastcall Stop(void* self, void*, unsigned int event) { CHECK(self == &g_manager && event == 0x77); Log("stop"); }
+extern "C" void __fastcall Gain(void* self, void*, unsigned int event, float gain) { CHECK(self == &g_manager && event == 0x77 && gain == 0.25f); Log("gain"); }
+static char* g_params; extern "C" void* __fastcall Override(char* self) { g_params = self; for (int i = 0; i < 7; ++i) At<long>(self, 4 * i) = 0x1000 + i; return self; }
+extern "C" void* __fastcall Place(char* self) { CHECK(self == g_params + 0x30); for (int i = 0; i < 4; ++i) At<long>(self, 4 * i) = 0x2000 + i; return self; }
+extern "C" void __fastcall Loop(char* self, void*, long count) { CHECK(self == g_params && count == -1); At<long>(self, 0) = 0x3000; Log("loop"); }
+extern "C" long __fastcall Play(void* self, void*, long sound, long flags, char* p) { CHECK(self == &g_manager && sound == 0x55 && flags == 0 && p == g_params); static const long want[20] = { 0x3000, 0x1001, 0x1002, 0x1003, 0x1004, 0x1005, 0x1006, -1, 0, 0x3E800000, 0x3F800000, 0, 0x2000, 0x2001, 0x2002, 0x2003, 0, 0, 0, 0 };
+    for (int i = 0; i < 20; ++i) CHECK((i == 17 ? At<unsigned short>(p, 4 * i) : At<long>(p, 4 * i)) == want[i]); Log("play"); return 0x99; }
+#pragma comment(linker, "/alternatename:?DropFinishedVoice@CSoundResource@@QAEXXZ=@Drop@4")
+#pragma comment(linker, "/alternatename:??0CSoundPlayParameterOverride@@QAE@XZ=@Override@4")
+#pragma comment(linker, "/alternatename:??0CSoundPosition@@QAE@XZ=@Place@4")
+#pragma comment(linker, "/alternatename:?SetLoopCount@CSoundPlayParameterOverride@@QAEXH@Z=@Loop@12")
+#pragma comment(linker, "/alternatename:?Play@CSoundEventManager@@QAEJJJPBUCPKVoiceParams@@@Z=@Play@20")
+static void Run(long event, float peak, int over) { At<long>(g_sound, 4) = event; At<long>(g_sound, 8) = 0x55; At<float>(g_sound, 0xc) = peak; g_over = over; Function(g_sound); }
 int main()
 {
-    bool ok = true;
-    CSoundLoop_00c377f0 loop;
-    loop.m_pOwner = 0; loop.m_voice = -1; loop.m_soundID = 1234; loop.m_volume = 0.5f;
-
-    loop.Update();                                    // silent + audible volume: start the voice
-    ok = ok && g_plays == 1 && loop.m_voice == 7 && g_playSound == 1234 && g_playVolume == 0.5f && g_filter == -1;
-    loop.m_volume = 0.25f;
-    loop.Update();                                    // playing: new volume pushed
-    ok = ok && g_volumes == 1 && g_lastVolume == 0.25f && g_plays == 1;
-    loop.m_volume = 0.0f;
-    loop.Update();                                    // zero volume: stop it
-    ok = ok && g_stops == 1 && g_lastStopped == 7 && loop.m_voice == -1;
-    loop.Update();                                    // already stopped: nothing
-    ok = ok && g_stops == 1 && g_plays == 1 && g_volumes == 1;
-    loop.m_volume = 1.0f; loop.m_voice = 7; g_finished = true;
-    loop.Update();                                    // the voice finished: restarted
-    ok = ok && g_plays == 2 && loop.m_voice == 7 && g_drops == 5 && !g_bad;
-
-    if (!ok) { std::printf("00c37840_TEST FAIL\n"); return 1; }
-    std::printf("00c37840_TEST PASS\n");
-    return 0;
+    TableWith(22, (void*)Stop); g_manager = TableWith(25, (void*)Gain);
+    Run(-1, 0.0f, 0); EXPECT("drop "); CHECK(At<long>(g_sound, 4) == -1); Run(0x77, 0.0f, 0); EXPECT("drop stop "); CHECK(At<long>(g_sound, 4) == -1); Run(0x77, 0.0f, 1); EXPECT("drop ");
+    Run(0x77, 0.25f, 0); EXPECT("drop gain "); CHECK(At<long>(g_sound, 4) == 0x77); Run(-1, 0.25f, 0); EXPECT("drop loop play "); CHECK(At<long>(g_sound, 4) == 0x99); Run(0x77, 0.25f, 1); EXPECT("drop loop play "); CHECK(At<float>(g_sound, 0xc) == 0.25f);
+    printf(g_fails ? "00c37840_TEST FAIL\n" : "00c37840_TEST PASS\n");
+    return g_fails ? 1 : 0;
 }

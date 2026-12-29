@@ -1,0 +1,102 @@
+addr       parity           behav  name
+00985f40   RELOCATION_MATCH PASS   WifeClothingUpdate
+00b812f0   WARN SHARED_HEADER_AVAILABLE CEngineSimulationManager (engine/CEngineSimulationManager.h)
+00b812f0   RELOCATION_MATCH PASS   Render
+00bf6f80   WARN RELOC_NAME: ??2CLandscapeBackgroundPatch@@SIPAXIPAVCMovableResource@@@Z -> 00be5bb0 labelled 'std::_Cons_val<std::allocator<std::pair<unsigned_long,CAnimationEntry>_>,std::pair<unsigned_long,CAnimationEntry>,std::pair<unsigned_long,class_CAnimationEntry>&>'
+00bf6f80   RELOCATION_MATCH PASS   BuildDefaultSection
+00c28080   MATCH            PASS   UpdateLargestFreeArea
+00c28690   RELOCATION_MATCH PASS   Free
+00c28a80   RELOCATION_MATCH PASS   InternalAllocateHandle
+00c2a600   RELOCATION_MATCH PASS   ReleaseSound
+00c37840   WARN SHARED_HEADER_AVAILABLE CSoundEventManager (libpk/CSoundEventManager.h)
+00c37840   RELOCATION_MATCH PASS   Update
+00c44ce0   RELOCATION_MATCH PASS   AcquireSounds
+00c628a0   MATCH            PASS   GetLength
+00c27ef0   MATCH            PASS   InsertFreeArea
+012134d1   RELOCATION_MATCH PASS   Unwind@012134d1
+01215920   RELOCATION_MATCH PASS   Unwind@01215920
+01229480   RELOCATION_MATCH PASS   `dynamic atexit destructor'
+
+WINS: 14
+  00985f40 RELOCATION_MATCH CAIStateGroup_OpinionReactionRoot::?WifeClothingUpdate@CAIStateGroup_OpinionReactionRoot@@AAE_NW4EOpinionAttitudeType@@@Z
+  00b812f0 RELOCATION_MATCH CEngineClothSimulationStaticMesh::?Render@CEngineClothSimulationStaticMesh@@QAEXABVC3DPrimitive2@@ABVCEngineSubPrimitiveStaticMesh@@W4ERenderPassType@@@Z
+  00bf6f80 RELOCATION_MATCH CLandscapeBackgroundTreeNode::?BuildDefaultSection@CLandscapeBackgroundTreeNode@@QAEXJJJJ@Z
+  00c28080 MATCH PKCHandleBasedMemoryPool::?UpdateLargestFreeArea@PKCHandleBasedMemoryPool@@AAEXXZ
+  00c28690 RELOCATION_MATCH PKCHandleBasedMemoryPool::?Free@PKCHandleBasedMemoryPool@@QAEXJ@Z
+  00c28a80 RELOCATION_MATCH PKCHandleBasedMemoryPool::?InternalAllocateHandle@PKCHandleBasedMemoryPool@@AAEJXZ
+  00c2a600 RELOCATION_MATCH CResourceRegistry::?ReleaseSound@CResourceRegistry@@QAEXPAUCSoundResource@@@Z
+  00c37840 RELOCATION_MATCH CSoundResource::?Update@CSoundResource@@QAEXXZ
+  00c44ce0 RELOCATION_MATCH CAmbientEmitter::?AcquireSounds@CAmbientEmitter@@QAEXXZ
+  00c628a0 MATCH CPKDecompressedStream::?GetLength@CPKDecompressedStream@@QAEJXZ
+  00c27ef0 MATCH PKCHandleBasedMemoryPool::?InsertFreeArea@PKCHandleBasedMemoryPool@@AAEXPAVCHeader@1@@Z
+  012134d1 RELOCATION_MATCH _global::?PartialDefragment@PKCHandleBasedMemoryPool@@QAEHJ@Z
+  01215920 RELOCATION_MATCH _global::?Run@CASyncDecoder@@UAEXXZ
+  01229480 RELOCATION_MATCH CTCWife::WifeAppearanceDialogueGroupStemNames::_$E2
+addr       parity           behav  name
+00b599c0   RELOCATION_MATCH PASS   LoadNewScene
+00bd7110   RELOCATION_MATCH PASS   RenderSubPrimitive
+00c22100   RELOCATION_MATCH PASS   AllocateHandle
+00c28120   MATCH            PASS   TestIfAreaIsGrowable
+00c286f0   RELOCATION_MATCH PASS   GrowFreeArea
+00c28b80   RELOCATION_MATCH PASS   InternalAllocate
+00c34440   WARN RELOC_NAME: ?GetGain@CAudioParamBlock@@QBEMMG@Z -> 00c0b420 labelled 'CTarget::Apply'
+00c34440   RELOCATION_MATCH PASS   GetGain
+00c37930   RELOCATION_MATCH PASS   ~CSoundResource
+00c47f10   WARN RELOC_NAME: ?Take@CDecoderRequestMailbox@@QAE?AUSDecoderMessage@@XZ -> 00c48860 labelled '_global::PKCMailbox_ProcessMessage'
+00c47f10   WARN RELOC_NAME: ?CloseReply@SDecoderMessage@@QAEAAPAUCDecoderCloseReplyMailbox@@XZ -> 00c47ec0 labelled 'NCreatureMode::CModeBlock::GetAnimFilter'
+00c47f10   WARN RELOC_NAME: ?SeekArgs@SDecoderMessage@@QAEAAUSSeekArgs@@XZ -> 00c47ed0 labelled 'NCreatureMode::CModeBlock::GetAnimFilter'
+00c47f10   WARN RELOC_NAME: ?ReadArgs@SDecoderMessage@@QAEAAUSReadArgs@@XZ -> 00c47ee0 labelled 'NCreatureMode::CModeBlock::GetAnimFilter'
+00c47f10   WARN RELOC_NAME: ?OpenArgs@SDecoderMessage@@QAEAAUSOpenArgs@@XZ -> 00c47eb0 labelled 'NCreatureMode::CModeBlock::GetAnimFilter'
+00c47f10   WARN RELOC_NAME: ??BPKCWideString@@QAEPAGXZ -> 00c168a0 labelled '_global::TailJmp_GetNextRegionOnRouteTo_00c168a0'
+00c47f10   WARN RELOC_NAME: ?ExitReply@SDecoderMessage@@QAEAAPAUCDecoderExitReplyMailbox@@XZ -> 00c47ef0 labelled 'NCreatureMode::CModeBlock::GetAnimFilter'
+00c47f10   WARN RELOC_NAME: ?ProcessMessage@CDecoderExitReplyMailbox@@QAEJPAX@Z -> 00c48c80 labelled '_global::SyncQueue_TryEnqueueLocked_E'
+00c47f10   RELOCATION_MATCH PASS   Run
+00c628d0   MATCH            PASS   GetRate
+00c2aab0   RELOCATION_MATCH PASS   `scalar deleting destructor'
+01215910   RELOCATION_MATCH PASS   Unwind@01215910
+0121592b   RELOCATION_MATCH PASS   Unwind@0121592b
+
+WINS: 13
+  00b599c0 RELOCATION_MATCH CEngineLocalDetailGenerator::?LoadNewScene@CEngineLocalDetailGenerator@@UAE_NABVCEngineComponentLoadNewSceneParams@@@Z
+  00bd7110 RELOCATION_MATCH CEnginePrimitiveManagerAnimatedMeshesBase::?RenderSubPrimitive@CEnginePrimitiveManagerAnimatedMeshesBase@@UAEXAAVCEngineSubPrimitiveBase@@W4ERenderPassType@@@Z
+  00c22100 RELOCATION_MATCH CSoundEventSet::?AllocateHandle@CSoundEventSet@@QAEJPAUCSoundEventManager@@JJ@Z
+  00c28120 MATCH PKCHandleBasedMemoryPool::?TestIfAreaIsGrowable@PKCHandleBasedMemoryPool@@AAEHPAVCHeader@1@J@Z
+  00c286f0 RELOCATION_MATCH PKCHandleBasedMemoryPool::?GrowFreeArea@PKCHandleBasedMemoryPool@@AAEHAAPAVCHeader@1@@Z
+  00c28b80 RELOCATION_MATCH PKCHandleBasedMemoryPool::?InternalAllocate@PKCHandleBasedMemoryPool@@AAEHPAJJ@Z
+  00c34440 RELOCATION_MATCH CQuadHolder::?GetGain@CQuadHolder@@QBEMPBUCSoundEventManager@@@Z
+  00c37930 RELOCATION_MATCH CSoundResource::??1CSoundResource@@QAE@XZ
+  00c47f10 RELOCATION_MATCH CAsyncDecoder_00c48640::?Run@CASyncDecoder@@UAEXXZ
+  00c628d0 MATCH CPKDecompressedStream::?GetRate@CPKDecompressedStream@@QAEJXZ
+  00c2aab0 RELOCATION_MATCH CSoundResource::??_GCSoundResource@@QAEPAXI@Z
+  01215910 RELOCATION_MATCH _global::?Run@CASyncDecoder@@UAEXXZ
+  0121592b RELOCATION_MATCH _global::?Run@CASyncDecoder@@UAEXXZ
+addr       parity           behav  name
+00b59a30   RELOCATION_MATCH PASS   FrameStart
+00bdda80   RELOCATION_MATCH PASS   RenderUpdate
+00c28050   MATCH            PASS   FindLargestFreeArea
+00c28580   RELOCATION_MATCH PASS   MoveArea
+00c28870   RELOCATION_MATCH PASS   PartialDefragment
+00c28c20   RELOCATION_MATCH PASS   Allocate
+00c377f0   RELOCATION_MATCH PASS   DropFinishedVoice
+00c44b80   RELOCATION_MATCH PASS   ReleaseSounds
+00c62790   RELOCATION_MATCH PASS   Read
+0121e260   WARN RELOC_NAME: _$E2 -> 01229480 labelled 'CTCWife::WifeAppearanceDialogueGroupStemNames::`dynamic atexit destructor''
+0121e260   RELOCATION_MATCH PASS   `dynamic initializer'
+01212b26   RELOCATION_MATCH PASS   Unwind@01212b26
+01215918   RELOCATION_MATCH PASS   Unwind@01215918
+01216430   RELOCATION_MATCH PASS   Unwind@01216430
+
+WINS: 13
+  00b59a30 RELOCATION_MATCH CEngineLocalDetailGenerator::?FrameStart@CEngineLocalDetailGenerator@@UAEXABVCEngineComponentParams@@@Z
+  00bdda80 RELOCATION_MATCH CLocalDetailCacheMap::CQuadTreeElement::?RenderUpdate@CQuadTreeElement@CLocalDetailCacheMap@@QAEXMABVCEngineCamera@@K@Z
+  00c28050 MATCH PKCHandleBasedMemoryPool::?FindLargestFreeArea@PKCHandleBasedMemoryPool@@AAEPAVCHeader@1@XZ
+  00c28580 RELOCATION_MATCH PKCHandleBasedMemoryPool::?MoveArea@PKCHandleBasedMemoryPool@@AAEXPAVCHeader@1@0@Z
+  00c28870 RELOCATION_MATCH PKCHandleBasedMemoryPool::?PartialDefragment@PKCHandleBasedMemoryPool@@QAEHJ@Z
+  00c28c20 RELOCATION_MATCH PKCHandleBasedMemoryPool::?Allocate@PKCHandleBasedMemoryPool@@QAEHPAJJ@Z
+  00c377f0 RELOCATION_MATCH CSoundResource::?DropFinishedVoice@CSoundResource@@QAEXXZ
+  00c44b80 RELOCATION_MATCH CAmbientEmitter::?ReleaseSounds@CAmbientEmitter@@QAEXXZ
+  00c62790 RELOCATION_MATCH CPKDecompressedStream::?Read@CPKDecompressedStream@@QAEJPAVC16BitSamplePtr@@K@Z
+  0121e260 RELOCATION_MATCH CTCWife::_$E1
+  01212b26 RELOCATION_MATCH _global::?AllocateHandle@CSoundEventSet@@QAEJPAUCSoundEventManager@@JJ@Z
+  01215918 RELOCATION_MATCH _global::?Run@CASyncDecoder@@UAEXXZ
+  01216430 RELOCATION_MATCH _global::?Read@CPKDecompressedStream@@QAEJPAVC16BitSamplePtr@@K@Z

@@ -1,76 +1,28 @@
-// Behaviour test for 0x00C34440 CVoiceParams::GetGain: the channel's parameter block maps gain * gainScale (with the
-// gain mask); a zero result or an unpositioned voice returns it unchanged, otherwise it is scaled by the distance
-// falloff and by (1 - second falloff * amount).
-#include <cstdio>
-#include <cmath>
-
-static float g_lastBlockValue = 0.0f;
-static unsigned short g_lastMask = 0;
-static float g_blockFactor = 1.0f;
-
-struct ParamBlock {
-    float GetGain(float value, unsigned short mask) const { g_lastBlockValue = value; g_lastMask = mask; return value * g_blockFactor; }
-};
-struct Channel { ParamBlock* Params; };
-struct Vec { float x, y, z; };
-struct Context { Channel* Chan; Vec Listener; };
-struct Position {
-    Vec P;
-    float GetDistance(const Vec* l) const
-    {
-        float dx = P.x - l->x, dy = P.y - l->y, dz = P.z - l->z;
-        return std::sqrt(dx * dx + dy * dy + dz * dz);
-    }
-};
-struct Falloff {
-    float Near, Far;
-    float GetAttenuation(float d) const
-    {
-        if (d <= Near) return 1.0f;
-        if (d >= Far) return 0.0f;
-        return (Far - d) / (Far - Near);
-    }
-};
-struct Voice {
-    Position Pos;
-    unsigned long Positioned;
-    Falloff First, Second;
-    float SecondAmount, Gain, GainScale;
-    unsigned short GainMask;
-    float GetGain(const Context* context) const
-    {
-        float gain = GainScale * Gain;
-        float value = context->Chan->Params->GetGain(gain, GainMask);
-        if (value != 0.0f && Positioned) {
-            float distance = Pos.GetDistance(&context->Listener);
-            float attenuation = First.GetAttenuation(distance);
-            float falloff = 1.0f - Second.GetAttenuation(distance) * SecondAmount;
-            float scale = attenuation * value;
-            value = scale * falloff;
-        }
-        return value;
-    }
-};
-
-static int near_(float a, float b) { return std::fabs(a - b) < 1e-5f; }
-
+// Behaviour test for 0x00C34440: CQuadHolder::GetGain(manager)
+// The product of the two gains and the mask go through the parameter block; a zero gain and a voice without a position end there; else the attenuation of the distance and the fade, whose part is at +0x24.
+#include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
+#include <math.h>
+static int g_fails;
+#define CHECK(c) do { if (!(c)) { ++g_fails; printf("line %d: %s\n", __LINE__, #c); } } while (0)
+static char g_log[2048]; static void Log(const char* what) { strcat(g_log, what); strcat(g_log, " "); }
+#define EXPECT(s) do { if (strcmp(g_log, s)) { ++g_fails; printf("line %d: ran      %s\n   expected %s\n", __LINE__, g_log, s); } g_log[0] = 0; } while (0)
+template<class T> static T& At(void* object, int offset) { return *(T*)((char*)object + offset); }
+extern "C" float __fastcall Function(void* self, void*, const void* manager);
+#pragma comment(linker, "/alternatename:@Function@12=?GetGain@CQuadHolder@@QBEMPBUCSoundEventManager@@@Z")
+static char g_holder[0x40], g_manager[0x20], g_system[0x84]; static int g_params; static float g_gain;
+extern "C" float __fastcall Gain(void* self, void*, float value, unsigned long mask) { CHECK(self == &g_params && value == 6.0f && mask == 0xFEDC); Log("gain"); return g_gain; }
+extern "C" float __fastcall Distance(void* self, void*, const void* listener) { CHECK(self == g_holder && listener == g_manager + 8); Log("distance"); return 12.0f; }
+extern "C" float __fastcall Attenuation(void* self, void*, float distance) { CHECK(distance == 12.0f); if (self == g_holder + 0x14) { Log("near"); return 0.5f; } CHECK(self == g_holder + 0x1c); Log("fade"); return 0.25f; }
+#pragma comment(linker, "/alternatename:?GetGain@CAudioParamBlock@@QBEMMG@Z=@Gain@16")
+#pragma comment(linker, "/alternatename:?GetDistance@CSoundPosition@@QBEMABVC3DVector@@@Z=@Distance@12")
+#pragma comment(linker, "/alternatename:?GetAttenuation@CFloatPair@@QBEMM@Z=@Attenuation@12")
 int main()
 {
-    ParamBlock block; Channel chan = { &block };
-    Context ctx; ctx.Chan = &chan; ctx.Listener.x = 0.0f; ctx.Listener.y = 0.0f; ctx.Listener.z = 0.0f;
-    Voice v;
-    v.Pos.P.x = 6.0f; v.Pos.P.y = 0.0f; v.Pos.P.z = 8.0f;          // distance 10
-    v.Positioned = 0; v.First.Near = 5.0f; v.First.Far = 15.0f;     // attenuation 0.5 at 10
-    v.Second.Near = 0.0f; v.Second.Far = 20.0f;                      // second attenuation 0.5 at 10
-    v.SecondAmount = 0.5f; v.Gain = 0.8f; v.GainScale = 0.5f; v.GainMask = 0x21;
-    int ok = 1;
-    if (!near_(v.GetGain(&ctx), 0.4f) || !near_(g_lastBlockValue, 0.4f) || g_lastMask != 0x21) ok = 0;   // unpositioned
-    v.Positioned = 1;
-    if (!near_(v.GetGain(&ctx), 0.4f * 0.5f * (1.0f - 0.5f * 0.5f))) ok = 0;                          // 0.15
-    g_blockFactor = 0.0f;
-    if (v.GetGain(&ctx) != 0.0f) ok = 0;                                                               // zero short-cut
-    g_blockFactor = 2.0f; ctx.Listener.x = 6.0f; ctx.Listener.z = 8.0f;                              // distance 0
-    if (!near_(v.GetGain(&ctx), 0.8f * 1.0f * (1.0f - 1.0f * 0.5f))) ok = 0;                          // 0.4
-    std::printf(ok ? "00c34440_TEST PASS\n" : "00c34440_TEST FAIL\n");
-    return ok ? 0 : 1;
+    At<float>(g_holder, 0x2c) = 2.0f; At<float>(g_holder, 0x30) = 3.0f; At<unsigned long>(g_holder, 0x3c) = 0x1111FEDC; At<float>(g_holder, 0x24) = 0.8f; At<void*>(g_manager, 4) = g_system; At<void*>(g_system, 0x34) = &g_params;
+    g_gain = 4.0f; CHECK(Function(g_holder, 0, g_manager) == 4.0f); EXPECT("gain "); At<long>(g_holder, 0x10) = 1; g_gain = 0.0f; CHECK(Function(g_holder, 0, g_manager) == 0.0f); EXPECT("gain ");
+    g_gain = 4.0f; CHECK(fabs(Function(g_holder, 0, g_manager) - 4.0 * 0.5 * (1.0 - 0.25 * 0.8)) < 1e-5); EXPECT("gain distance near fade ");
+    printf(g_fails ? "00c34440_TEST FAIL\n" : "00c34440_TEST PASS\n");
+    return g_fails ? 1 : 0;
 }

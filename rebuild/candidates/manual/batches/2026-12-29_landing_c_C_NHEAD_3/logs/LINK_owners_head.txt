@@ -1,0 +1,35 @@
+rc=145 LNK2005/LNK1169 lines=34
+00c286f0.obj : error LNK2005: "public: void __thiscall PKCHandleBasedMemoryPool::InsertFreeArea_00c27ef0(struct CHeader *)" (?InsertFreeArea_00c27ef0@PKCHandleBasedMemoryPool@@QAEXPAUCHeader@@@Z) already defined in 00c27ef0.obj
+00c28870.obj : error LNK2005: "public: void __thiscall PKCHandleBasedMemoryPool::UpdateLargestFreeArea(void)" (?UpdateLargestFreeArea@PKCHandleBasedMemoryPool@@QAEXXZ) already defined in 00c28080.obj
+00c28870.obj : error LNK2005: "public: int __thiscall PKCHandleBasedMemoryPool::GrowFreeArea(struct CHeader * &)" (?GrowFreeArea@PKCHandleBasedMemoryPool@@QAEHAAPAUCHeader@@@Z) already defined in 00c286f0.obj
+00c36fb0.obj : error LNK2005: "public: __thiscall CGridFractionVisitor::CGridFractionVisitor(struct CVector3 *)" (??0CGridFractionVisitor@@QAE@PAUCVector3@@@Z) already defined in 00c36d80.obj
+00c37000.obj : error LNK2005: "public: __thiscall CMaxValueVisitor::CMaxValueVisitor(void)" (??0CMaxValueVisitor@@QAE@XZ) already defined in 00c36da0.obj
+00c37400.obj : error LNK2005: "public: __thiscall CGridFractionVisitor::CGridFractionVisitor(struct CVector3 *)" (??0CGridFractionVisitor@@QAE@PAUCVector3@@@Z) already defined in 00c36d80.obj
+00c37410.obj : error LNK2005: "public: __thiscall CGridFractionVisitor::CGridFractionVisitor(struct CVector3 *)" (??0CGridFractionVisitor@@QAE@PAUCVector3@@@Z) already defined in 00c36d80.obj
+00c37430.obj : error LNK2005: "public: __thiscall CMaxValueVisitor::CMaxValueVisitor(void)" (??0CMaxValueVisitor@@QAE@XZ) already defined in 00c36da0.obj
+00c37440.obj : error LNK2005: "public: __thiscall CMaxValueVisitor::CMaxValueVisitor(void)" (??0CMaxValueVisitor@@QAE@XZ) already defined in 00c36da0.obj
+01229480.obj : error LNK2005: "public: static class CCharString * CTCWife::WifeAppearanceDialogueGroupStemNames" (?WifeAppearanceDialogueGroupStemNames@CTCWife@@2PAVCCharString@@A) already defined in 0121e260.obj
+01211d52.obj : error LNK2005: "public: __thiscall CIntelligentPointer_00c16900::CIntelligentPointer_00c16900(struct CIntelligentPointer_00c16900 const &)" (??0CIntelligentPointer_00c16900@@QAE@ABU0@@Z) already defined in 00c16900.obj
+01212b26.obj : error LNK2005: "public: long __thiscall CSoundEventSet::AllocateHandle(struct CSoundEventManager *,long,long)" (?AllocateHandle@CSoundEventSet@@QAEJPAUCSoundEventManager@@JJ@Z) already defined in 00c22100.obj
+012134d1.obj : error LNK2005: "public: struct CHeader * __thiscall PKCHandleBasedMemoryPool::FindLargestFreeArea(void)" (?FindLargestFreeArea@PKCHandleBasedMemoryPool@@QAEPAUCHeader@@XZ) already defined in 00c28870.obj
+012134d1.obj : error LNK2005: "public: void __thiscall PKCHandleBasedMemoryPool::UpdateLargestFreeArea(void)" (?UpdateLargestFreeArea@PKCHandleBasedMemoryPool@@QAEXXZ) already defined in 00c28080.obj
+012134d1.obj : error LNK2005: "public: int __thiscall PKCHandleBasedMemoryPool::GrowFreeArea(struct CHeader * &)" (?GrowFreeArea@PKCHandleBasedMemoryPool@@QAEHAAPAUCHeader@@@Z) already defined in 00c286f0.obj
+012134d1.obj : error LNK2005: "public: int __thiscall PKCHandleBasedMemoryPool::PartialDefragment(long)" (?PartialDefragment@PKCHandleBasedMemoryPool@@QAEHJ@Z) already defined in 00c28870.obj
+012134e3.obj : error LNK2005: "public: __thiscall PKCHandleBasedMemoryPool::PKCHandleBasedMemoryPool(void)" (??0PKCHandleBasedMemoryPool@@QAE@XZ) already defined in 00c28ae0.obj
+01213540.obj : error LNK2005: "public: class CSharedEntry * __thiscall CSharedEntryTable::Acquire(void *)" (?Acquire@CSharedEntryTable@@QAEPAVCSharedEntry@@PAX@Z) already defined in 00c2a3d0.obj
+01214558.obj : error LNK2005: "public: __thiscall CGridFractionVisitor::CGridFractionVisitor(struct CVector3 *)" (??0CGridFractionVisitor@@QAE@PAUCVector3@@@Z) already defined in 00c36d80.obj
+01214558.obj : error LNK2005: "public: void __thiscall CGridCursor::PostFraction(struct CVector3 *)" (?PostFraction@CGridCursor@@QAEXPAUCVector3@@@Z) already defined in 00c36fb0.obj
+0121456a.obj : error LNK2005: "public: __thiscall CMaxValueVisitor::CMaxValueVisitor(void)" (??0CMaxValueVisitor@@QAE@XZ) already defined in 00c36da0.obj
+0121456a.obj : error LNK2005: "public: float __thiscall CGridCursor::GetMaxRadius(void)" (?GetMaxRadius@CGridCursor@@QAEMXZ) already defined in 00c37000.obj
+01215910.obj : error LNK2005: "public: virtual void __thiscall CASyncDecoder::Run(void)" (?Run@CASyncDecoder@@UAEXXZ) already defined in 00c47f10.obj
+01215918.obj : error LNK2005: "public: virtual void __thiscall CASyncDecoder::Run(void)" (?Run@CASyncDecoder@@UAEXXZ) already defined in 00c47f10.obj
+01215920.obj : error LNK2005: "public: virtual void __thiscall CASyncDecoder::Run(void)" (?Run@CASyncDecoder@@UAEXXZ) already defined in 00c47f10.obj
+0121592b.obj : error LNK2005: "public: virtual void __thiscall CASyncDecoder::Run(void)" (?Run@CASyncDecoder@@UAEXXZ) already defined in 00c47f10.obj
+01216430.obj : error LNK2005: "public: long __thiscall CPKDecompressedStream::Read(class C16BitSamplePtr const &,long)" (?Read@CPKDecompressedStream@@QAEJABVC16BitSamplePtr@@J@Z) already defined in 00c62790.obj
+MSVCRT.lib(msvcrt.dll) : error LNK2005: "public: virtual __thiscall exception::~exception(void)" (??1exception@@UAE@XZ) already defined in LIBC.lib(stdexcpt.obj)
+MSVCRT.lib(msvcrt.dll) : error LNK2005: "public: __thiscall exception::exception(void)" (??0exception@@QAE@XZ) already defined in LIBC.lib(stdexcpt.obj)
+MSVCRT.lib(msvcrt.dll) : error LNK2005: "public: __thiscall exception::exception(class exception const &)" (??0exception@@QAE@ABV0@@Z) already defined in LIBC.lib(stdexcpt.obj)
+MSVCRT.lib(msvcrt.dll) : error LNK2005: _memmove already defined in LIBC.lib(memmove.obj)
+MSVCRT.lib(ti_inst.obj) : error LNK2005: "private: __thiscall type_info::type_info(class type_info const &)" (??0type_info@@AAE@ABV0@@Z) already defined in LIBC.lib(typinfo.obj)
+MSVCRT.lib(ti_inst.obj) : error LNK2005: "private: class type_info & __thiscall type_info::operator=(class type_info const &)" (??4type_info@@AAEAAV0@ABV0@@Z) already defined in LIBC.lib(typinfo.obj)
+Z:\tmp\claude-0\s\849410746575\scratchpad\land_c_C_NHEAD_3\lnk_oh\lnk.dll : fatal error LNK1169: one or more multiply defined symbols found

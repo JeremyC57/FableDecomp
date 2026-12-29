@@ -1,0 +1,15 @@
+# leaf ?RenderSubPrimitive@CEnginePrimitiveManagerAnimatedMeshesBase@@UAEXAAVCEngineSubPrimitiveBase@@W4ERenderPassType@@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	14	-	n	n	?GetCurrentInterpolate@CEngineInternalPrimitiveBase@@QBEMXZ
+NOADDR	NOADDR	-	-	pickany	7	-	n	n	?GetCurrentBulletTimeInterpolate@CEngineInternalPrimitiveBase@@QBEMXZ
+EQ	EQ	004038c0	b,c	pickany	48	48	n	n	??_H@YGXPAXIHP6EPAX0@Z@Z
+EQ	EQ	00401400	b	pickany	49	49	n	n	??_I@YGXPAXIHP6EX0@Z@Z
+NOADDR	NOADDR	-	-	pickany	7	-	n	n	?PeekRenderInfo@CEngineInternalPrimitiveAnimatedMesh@@QBEPBVCEngineRenderInfoAnimatedMesh@@XZ
+NOADDR	NOADDR	-	-	pickany	7	-	n	n	?PeekMesh@CEngineInternalPrimitiveAnimatedMesh@@QBEABVC3DMesh2@@XZ
+NOADDR	NOADDR	-	-	pickany	4	-	n	n	?GetParentBase@CEngineSubPrimitiveBase@@QAEPAVCEngineInternalPrimitiveBase@@XZ
+NOADDR	NOADDR	-	-	pickany	4	-	n	n	?GetParent@CEngineSubPrimitiveAnimatedMesh@@QAEPAVCEngineInternalPrimitiveAnimatedMesh@@XZ
+NOADDR	NOADDR	-	-	pickany	4	-	n	n	?GetPrimitiveIndex@C3DClothPrimitive@@QBEKXZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??C?$CIVCountedPointer@VCEnginePrimitiveSimulationInfo@@@@QBEPAVCEnginePrimitiveSimulationInfo@@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	?Get@?$CIVCountedPointer@VCEnginePrimitiveSimulationInfo@@@@QBEPAVCEnginePrimitiveSimulationInfo@@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??C?$CCountedPointer@VC3DClothPrimitive@@@@QBEPAVC3DClothPrimitive@@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	?begin@?$vector@V?$CCountedPointer@VC3DClothPrimitive@@@@V?$allocator@V?$CCountedPointer@VC3DClothPrimitive@@@@@std@@@std@@QAEPAV?$CCountedPointer@VC3DClothPrimitive@@@@XZ
+NOADDR	NOADDR	-	-	pickany	12	-	n	n	??A?$CArray@V?$CCountedPointer@VC3DClothPrimitive@@@@@@QAEAAV?$CCountedPointer@VC3DClothPrimitive@@@@I@Z

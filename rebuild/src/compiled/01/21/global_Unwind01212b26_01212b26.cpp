@@ -1,3 +1,5 @@
+// Leaf: ?AllocateHandle@CSoundEventSet@@QAEJPAUCSoundEventManager@@JJ@Z
+// Flags: /O2 /Oy /W3 /EHsc
 // EH unwind funclet @ 0x01212B26 of CSoundEventSet::AllocateHandle (parent @ 0x00C22100): VC7.1 emits the
 // unwind funclets and the __ehhandler thunk of an EH-framed function as one block after the function;
 // the linker placed Fable's blocks at 0x0121xxxx. This funclet is 8 bytes at +0x0 of the parent's

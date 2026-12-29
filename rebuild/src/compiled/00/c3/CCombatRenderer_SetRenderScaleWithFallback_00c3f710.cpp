@@ -1,36 +1,25 @@
-// CCombatRenderer::SetRenderScaleWithFallback() -- try the configured scale and each fallback until one applies; with no configuration, scale 4
+// CSalPlatform::SetSWOutputConfig() -- set the software mixer up for the speakers the system reports, or for the next smaller configuration that opens; stereo when there is no output configuration object
+// Leaf: ?SetSWOutputConfig@CSalPlatform@@AAE_NXZ
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x00C3F710, length 68 bytes.
-// Callees: CCombatRenderer::SetRenderScale(long) @ 0x00C3F110 (bool; manifest "CCombatRenderer_SetRenderScale" is a
-// placeholder label), CCombatRenderer::GetFallbackRenderScale(long) @ 0x00C3F280 (long, 0 ends the chain; the
-// manifest's "Render_QualityLevelAdjustment" is a placeholder). The configuration object is the pointer at
-// +0x188 whose +4 is the first scale. No PDB layout exists for CCombatRenderer (local model).
-// Shape: `if (!config) return SetRenderScale(4);` passes the callee's al straight through (`call ; pop edi ;
-// ret`); the loop `for (scale = first; scale; scale = Fallback(scale)) if (Set(scale)) return true; return false;`
-// with `mov al,1` / `xor al,al` tails.
-struct CRenderScaleConfig {
-    unsigned char _pad[4];
-    long m_firstScale;                          // +0x04
-};
+// Name: SDK 2.10 (CODAApi.lib, SalPlatform.obj). The two callees exist only in the older fork (descriptive names):
+//   SetSWOutputConfig(COUTPUTCONFIG) @ 0x00C3F110, GetFallbackOutputConfig(COUTPUTCONFIG) @ 0x00C3F280 (0 ends the chain).
+// Shape: `if (!config) return SetSWOutputConfig(C_OUTPUT_STEREO);` passes the callee's al straight through (`call ; pop edi ;
+// ret`); the loop has `mov al,1` / `xor al,al` tails.
+#define FABLE_RETAIL_PASS22_CSALSW_CALCPARAMS   // the SDK class CCodaObject (engine/CCodaObject.h)
+#define FABLE_RETAIL_CSALPLATFORM_SW_OUTPUT_FALLBACK
+#include "engine/CSalPlatform.h"
+#include "engine/CSalOutputConfig.h"
 
-struct CCombatRenderer {
-    unsigned char _pad[0x188];
-    CRenderScaleConfig* m_pScaleConfig;         // +0x188
-    bool SetRenderScale(long scale);            // 0x00C3F110
-    long GetFallbackRenderScale(long scale);    // 0x00C3F280
-    bool SetRenderScaleWithFallback();
-};
-
-bool CCombatRenderer::SetRenderScaleWithFallback()
+bool CSalPlatform::SetSWOutputConfig()
 {
-    CRenderScaleConfig* config = m_pScaleConfig;
-    if (config != 0) {                           // the loop is the fall-through block, the null case sits last
-        long scale = config->m_firstScale;
-        while (scale != 0) {
-            if (SetRenderScale(scale))
+    if (m_pOutputConfig != 0) {                   // the loop is the fall-through block, the null case sits last
+        COUTPUTCONFIG config = m_pOutputConfig->Get();
+        while (config != C_OUTPUT_NONE) {
+            if (SetSWOutputConfig(config))
                 return true;
-            scale = GetFallbackRenderScale(scale);
+            config = GetFallbackOutputConfig(config);
         }
         return false;
     }
-    return SetRenderScale(4);
+    return SetSWOutputConfig(C_OUTPUT_STEREO);
 }

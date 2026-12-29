@@ -24,10 +24,15 @@ static unsigned char g_blockData[8];
 static double g_managerStorage[4];
 static double g_nodeStorage[0xE8 / 8];
 
-void* __fastcall AllocateLandscapeBackgroundTreeNode(unsigned long bytes, CEngineLandscapeMap*)
+static CMovableResource* g_nodeOwner;
+static CEngineLandscapeMap* g_map;
+static int g_notActive;                                                     // updates that ran while the map did not say so
+void* __fastcall CLandscapeBackgroundTreeNode::operator new(unsigned int bytes, CMovableResource* owner)
 {
-    return operator new(bytes);
+    g_nodeOwner = owner;
+    return ::operator new(bytes);
 }
+void __fastcall CLandscapeBackgroundTreeNode::operator delete(void*, CMovableResource*) { abort(); }
 
 void CEngineStaticMapFileBlockManager::AddRequest(long, long, bool) { ++g_addRequests; }
 bool CEngineStaticMapFileBlockManager::IsBlockLoaded(long) const { return g_loaded; }
@@ -61,24 +66,27 @@ void CLandscapeBackgroundTreeNode::BuildDefaultSection(long, long, long width, l
 { ++g_defaults; g_width = width; g_height = height; }
 void CLandscapeBackgroundTreeNode::LoadHeader(CDataInputStream&) { ++g_headers; }
 LS_LOADING_STATUS CLandscapeBackgroundTreeNode::UpdateStaticLOD(double, bool, CEngineStaticMapFileBlockManager*)
-{ ++g_updates; return g_updateStatus; }
+{ ++g_updates; if (!g_map->LandscapeUpdateActive) ++g_notActive; return g_updateStatus; }
 void CEngineLandscapeMap::ReleaseFileBlockLoad() { ++g_releases; }
 
 static void Reset()
 {
     g_addRequests = g_finished = g_constructed = g_defaults = g_headers = g_updates = g_releases = 0;
     g_loaded = false;
+    g_nodeOwner = 0;
     g_updateStatus = LS_LOADING_READY;
     g_width = g_height = 0;
 }
 
 int main()
 {
-    CEngineLandscapeMap map;
+    static double mapStorage[(sizeof(CEngineLandscapeMap) + 7) / 8];         // the class is abstract: its members are all this function reads
+    CEngineLandscapeMap& map = *reinterpret_cast<CEngineLandscapeMap*>(mapStorage);
+    g_map = &map;
     CEngineMap owner;
     CEngineStaticMapFileBlockManager& manager = *reinterpret_cast<CEngineStaticMapFileBlockManager*>(g_managerStorage);
     CLandscapeGPUUpdateQueue queue;
-    CLandscapeBackgroundTreeNode* existing = new(g_nodeStorage) CLandscapeBackgroundTreeNode(&map, 0, 0);
+    CLandscapeBackgroundTreeNode* existing = ::new(g_nodeStorage) CLandscapeBackgroundTreeNode(&map, 0, 0);
 
     Reset(); memset(&map, 0, sizeof(map));
     map.StaticMapFileBlockManager = &manager;
@@ -97,14 +105,15 @@ int main()
     owner.BackgroundWidth = 12; owner.BackgroundHeight = 34;
     map.OwnerMap = &owner; map.StaticMapFileBlockManager = &manager;
     if (map.UpdateBackgroundLOD(queue, 2.0, false) != LS_LOADING_READY) return 5;
-    if (g_constructed != 1 || g_defaults != 1 || g_width != 12 || g_height != 34 || g_updates != 1) return 6;
+    if (g_nodeOwner != &map || g_constructed != 1 || g_defaults != 1 || g_width != 12 || g_height != 34 || g_updates != 1) return 6;
 
     Reset(); memset(&map, 0, sizeof(map)); memset(&owner, 0, sizeof(owner));
     map.OwnerMap = &owner; map.StaticMapFileBlockManager = &manager;
     map.BackgroundLoadEntry = &map; map.BackgroundHeaderBlockId = 9; map.BackgroundHeaderBlockSize = 8;
     g_loaded = true;
     if (map.UpdateBackgroundLOD(queue, 3.0, false) != LS_LOADING_READY) return 7;
-    if (g_constructed != 1 || g_headers != 1 || g_releases != 1 || g_updates != 1) return 8;
+    if (g_nodeOwner != &map || g_constructed != 1 || g_headers != 1 || g_releases != 1 || g_updates != 1) return 8;
+    if (g_notActive || map.LandscapeUpdateActive) return 9;
     printf("LANDSCAPE_BACKGROUND_LOD_TEST PASS\n");
     return 0;
 }

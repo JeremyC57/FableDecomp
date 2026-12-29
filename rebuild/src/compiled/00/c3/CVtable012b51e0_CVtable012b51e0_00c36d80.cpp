@@ -10,6 +10,7 @@
 //   respell; was CVtable_012b51e0).
 #define FABLE_RETAIL_C3DVECTOR_LIBPK_IMPLICIT_COPY_PASS23
 #define FABLE_RETAIL_AUDIO_GRID_CURSOR_PASS32
+#define FABLE_RETAIL_CGRIDCURSOR_VISITORS
 #include "libpk/CGridCursorOwners.h"
 
 CGridFractionVisitor::CGridFractionVisitor(CVector3* fraction)

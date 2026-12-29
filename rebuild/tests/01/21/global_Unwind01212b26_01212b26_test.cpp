@@ -1,31 +1,31 @@
-// Behaviour test for 0x00C22100 CSoundEventSet::AllocateHandle: install a stack failure handler around the pool allocation, restore the default one, return the handle or -1.
-// The row's own source is compiled in.
-#include <cstdio>
-#include <cstring>
-#include "../src/compiled/01/21/global_Unwind01212b26_01212b26.cpp"
-
-static int g_dummy; static CSoundEventManager* const g_manager = (CSoundEventManager*)&g_dummy;   // only its address is used
-static int g_handlerCalls = 0; static long g_free = 100, g_next = 5, g_seenKey = 0; static CSoundEventManager* g_seenManager = 0; static int g_defaultDuringCall = 0;
-int PKCFailedAllocationHandler::HandleFailedAllocation(long) { return 0; }
-int CPanelFailedAllocationHandler::HandleFailedAllocation(long) { ++g_handlerCalls; g_seenKey = m_key; g_seenManager = m_pManager; return 0; }
-CPanelFailedAllocationHandler::CPanelFailedAllocationHandler(CSoundEventManager* manager, long key) : m_pManager(manager), m_key(key) { }
-long PKCHandleBasedMemoryPool::Allocate(long* handle, long size)         // stand-in for 0x00C28C20
-{
-    if (FailureHandler == &DefaultFailureHandler) ++g_defaultDuringCall;
-    if (size > g_free) { FailureHandler->HandleFailedAllocation(size); return 0; }
-    g_free -= size; *handle = g_next++; return 1;
-}
-inline void* operator new(size_t, void* p, int) { return p; }
-
+// Behaviour test for 0x01212B26: the unwind function 0x01212B26 of CSoundEventSet::AllocateHandle 0x00C22100
+// Run through its parent: Allocate throws; the destructor of the handler runs.
+#include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
+static int g_fails;
+#define CHECK(c) do { if (!(c)) { ++g_fails; printf("line %d: %s\n", __LINE__, #c); } } while (0)
+static char g_log[2048]; static void Log(const char* what) { strcat(g_log, what); strcat(g_log, " "); }
+#define EXPECT(s) do { if (strcmp(g_log, s)) { ++g_fails; printf("line %d: ran      %s\n   expected %s\n", __LINE__, g_log, s); } g_log[0] = 0; } while (0)
+template<class T> static T& At(void* object, int offset) { return *(T*)((char*)object + offset); }
+extern "C" void __cdecl Unused() { printf("unexpected call\n"); exit(1); }                                  // what only other functions of the file use
+#pragma comment(linker, "/alternatename:??_GPKCFailedAllocationHandler@@UAEPAXI@Z=_Unused")
+#pragma comment(linker, "/alternatename:?HandleFailedAllocation@PKCFailedAllocationHandler@@UAEHJ@Z=_Unused")
+extern "C" long __fastcall Function(void* self, void*, void* manager, long size, long key);
+#pragma comment(linker, "/alternatename:@Function@20=?AllocateHandle@CSoundEventSet@@QAEJPAUCSoundEventManager@@JJ@Z")
+static char g_set[0x334 + 0x454]; static int g_owner, g_result, g_throw; static void* g_default; static char* g_handler; static long g_table;
+extern "C" void* __fastcall Construct(long* self, void*, void* manager, long key) { CHECK(manager == &g_owner && key == 7); self[0] = 0x1111; self[1] = 0x2222; self[2] = 0x3333; g_handler = (char*)self; Log("handler"); return self; }
+extern "C" int __fastcall Allocate(void* self, void*, long* handle, long size) { CHECK(self == g_set + 0x334 && size == 60); CHECK(At<char*>(self, 0x38) == g_handler && At<long>(g_handler, 0) == 0x1111 && At<long>(g_handler, 4) == 0x2222); Log("allocate"); *handle = 0x55; if (g_throw) throw 5; return g_result; }
+#pragma comment(linker, "/alternatename:??0CPanelFailedAllocationHandler@@QAE@PAUCSoundEventManager@@J@Z=@Construct@16")
+#pragma comment(linker, "/alternatename:?Allocate@PKCHandleBasedMemoryPool@@QAEHPAJJ@Z=@Allocate@16")
+static void Fresh() { memset(g_set, 0x5A, sizeof g_set); At<void*>(g_set, 0x334 + 0x38) = 0; g_default = g_set + 0x334 + 0x34; }
 int main()
 {
-    static long raw[(sizeof(CSoundEventSet) + 3) / 4]; CSoundEventSet* set = (CSoundEventSet*)raw;   // the pool's own constructor is another row
-    PKCHandleBasedMemoryPool& pool = set->m_pool; new (&pool.DefaultFailureHandler, 0) PKCFailedAllocationHandler; pool.FailureHandler = &pool.DefaultFailureHandler;
-    int ok = (char*)&pool.FailureHandler - (char*)&pool == 0x38;
-    if (set->AllocateHandle(g_manager, 60, 7) != 5 || pool.FailureHandler != &pool.DefaultFailureHandler) ok = 0;
-    if (set->AllocateHandle(g_manager, 60, 9) != -1 || g_handlerCalls != 1 || g_seenKey != 9 || g_seenManager != g_manager) ok = 0;
-    if (pool.FailureHandler != &pool.DefaultFailureHandler) ok = 0;
-    if (set->AllocateHandle(g_manager, 40, 1) != 6 || g_defaultDuringCall != 0) ok = 0;
-    std::printf(ok ? "01212b26_TEST PASS\n" : "01212b26_TEST FAIL\n");
-    return ok ? 0 : 1;
+    Fresh(); g_result = 1; CHECK(Function(g_set, 0, &g_owner, 60, 7) == 0x55); EXPECT("handler allocate "); CHECK(At<void*>(g_set, 0x334 + 0x38) == g_default && At<long>(g_set, 0x334 + 0x34) == 0x5A5A5A5A);
+    Fresh(); g_result = 0; CHECK(Function(g_set, 0, &g_owner, 60, 7) == -1); EXPECT("handler allocate "); CHECK(At<void*>(g_set, 0x334 + 0x38) == g_default);
+    Fresh(); g_result = 256; CHECK(Function(g_set, 0, &g_owner, 60, 7) == 0x55); EXPECT("handler allocate ");                                          // the whole int is tested
+    Fresh(); g_throw = 1; int caught = 0; try { Function(g_set, 0, &g_owner, 60, 7); } catch (int value) { caught = value; g_table = At<long>(g_handler, 0); }      // in the handler of the exception the frame still stands
+    CHECK(caught == 5 && g_table != 0x1111 && g_table != 0x5A5A5A5A); EXPECT("handler allocate "); CHECK(At<char*>(g_set, 0x334 + 0x38) == g_handler);           // the unwind function has run the destructor: the class table of the base; the pool keeps the pointer, as in Fable.exe
+    printf(g_fails ? "01212b26_TEST FAIL\n" : "01212b26_TEST PASS\n");
+    return g_fails ? 1 : 0;
 }

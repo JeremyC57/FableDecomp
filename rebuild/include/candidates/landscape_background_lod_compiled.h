@@ -99,7 +99,6 @@ FABLE_STATIC_ASSERT_AT(42, sizeof(CMemoryDataInputStream) == 0x18);
 #endif // FABLE_RETAIL_CMEMORYDATAINPUTSTREAM_LOD_SHARED
 
 class CEngineLandscapeMap;
-void* __fastcall AllocateLandscapeBackgroundTreeNode(unsigned long bytes, CEngineLandscapeMap* map);
 
 #ifdef FABLE_RETAIL_LANDSCAPE_BACKGROUND_LOD_ENGINE_CLASSES
 #ifndef FABLE_RETAIL_C3DVECTOR
@@ -126,6 +125,9 @@ void* __fastcall AllocateLandscapeBackgroundTreeNode(unsigned long bytes, CEngin
 #ifndef FABLE_RETAIL_LANDSCAPE_BACKGROUND_TREE_NODE_UPDATEBACKGROUNDLOD
 #define FABLE_RETAIL_LANDSCAPE_BACKGROUND_TREE_NODE_UPDATEBACKGROUNDLOD
 #endif
+#ifndef FABLE_RETAIL_LANDSCAPE_BACKGROUND_TREE_NODE_NEW
+#define FABLE_RETAIL_LANDSCAPE_BACKGROUND_TREE_NODE_NEW
+#endif
 #include "engine/CLandscapeBackgroundTreeNode.h"
 #else // FABLE_RETAIL_LANDSCAPE_BACKGROUND_LOD_ENGINE_CLASSES
 class CLandscapeBackgroundTreeNode
@@ -143,9 +145,15 @@ public:
 #endif // FABLE_RETAIL_LANDSCAPE_BACKGROUND_LOD_ENGINE_CLASSES
 
 class CEngineLandscapeMap
+#ifdef FABLE_RETAIL_LANDSCAPE_BACKGROUND_LOD_ENGINE_CLASSES
+    : public CMovableResource                                            // RTTI base at 0 (ghidra_out/rtti_bases.tsv)
+{
+public:
+#else
 {
 public:
     fable_u8 pad_00[4];
+#endif
     CLandscapeBackgroundTreeNode* BackgroundTree;
     fable_u8 pad_08[0x0C];
     CEngineMap* OwnerMap;

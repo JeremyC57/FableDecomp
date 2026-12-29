@@ -9,6 +9,7 @@
 // Layout: the shared libpk model (libpk/PKCHandleBasedMemoryPool.h): a VC7.1 Dinkumware vector<CHeader*> at +0x43C
 //   (_Myfirst +0x440); engine/CHandleBasedMemoryPool.h has the engine layout.
 // Shape: the dead `lea eax,[eax+ecx*4]` after the slot load is Dinkumware's `operator[]` (`*(begin() + _Pos)` over _Ptrit).
+#define FABLE_RETAIL_PKC_POOL_ENGINE_TWIN
 #include "libpk/PKCHandleBasedMemoryPool.h"
 
 void PKCHandleBasedMemoryPool::InternalSetResource(long handle, void* resource)

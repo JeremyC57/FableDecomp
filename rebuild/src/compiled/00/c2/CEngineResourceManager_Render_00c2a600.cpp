@@ -1,21 +1,13 @@
-// Leaf: ?CEngineResourceManager_Render@@YIXPAVCEngineResourceManager@@HPAUParam@@@Z
-struct Param;
+// CResourceRegistry::ReleaseSound(CSoundResource* sound) -- take one reference off; the last one deletes the sound
+// Leaf: ?ReleaseSound@CResourceRegistry@@QAEXPAUCSoundResource@@@Z
+// Retail: Fable.exe (TLC, VC7.1) @ 0x00C2A600, 30 bytes.
+// Name: descriptive (libpk has no PDB or RTTI); pair of AcquireSound 0x00C2A3D0. Caller: CAmbientEmitter::ReleaseSounds 0x00C44B80.
+// Callees: ~CSoundResource 0x00C37930, operator delete 0x00BFE9BC. The registry itself is not used.
+#define FABLE_RETAIL_CSOUNDRESOURCE_MEMBERS
+#include "libpk/CResourceRegistry.h"
 
-void __fastcall Param_method(Param* self);         // 0xc37930
-void operator delete(void*);   // 0xbfe9bc
-
-struct Param {
-    char pad[0x10];
-    int refcount;   // +0x10
-};
-
-class CEngineResourceManager { public: char x; };
-
-void __fastcall CEngineResourceManager_Render(CEngineResourceManager* self, int edx, Param* p)
+void CResourceRegistry::ReleaseSound(CSoundResource* sound)
 {
-    (void)self;
-    if (--p->refcount == 0) {
-        Param_method(p);
-        operator delete(p);
-    }
+    if (--sound->m_refCount == 0)
+        delete sound;
 }

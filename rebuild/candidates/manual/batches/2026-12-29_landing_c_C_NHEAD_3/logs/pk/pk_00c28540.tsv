@@ -1,0 +1,7 @@
+# leaf ?InternalSetResource@PKCHandleBasedMemoryPool@@IAEXJPAX@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??D?$_Ptrit@PAVCHeader@PKCHandleBasedMemoryPool@@@std@@QBEAAPAVCHeader@PKCHandleBasedMemoryPool@@XZ
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	??0?$_Ptrit@PAVCHeader@PKCHandleBasedMemoryPool@@@std@@QAE@PAPAVCHeader@PKCHandleBasedMemoryPool@@@Z
+NOADDR	NOADDR	-	-	pickany	18	-	n	n	??Y?$_Ptrit@PAVCHeader@PKCHandleBasedMemoryPool@@@std@@QAEAAV01@H@Z
+NOADDR	NOADDR	-	-	pickany	12	-	n	n	?begin@?$vector@PAVCHeader@PKCHandleBasedMemoryPool@@V?$allocator@PAVCHeader@PKCHandleBasedMemoryPool@@@std@@@std@@QAE?AV?$_Ptrit@PAVCHeader@PKCHandleBasedMemoryPool@@@2@XZ
+NOADDR	NOADDR	-	-	pickany	18	-	n	n	??H?$_Ptrit@PAVCHeader@PKCHandleBasedMemoryPool@@@std@@QBE?AV01@H@Z
+NOADDR	NOADDR	-	-	pickany	13	-	n	n	??A?$vector@PAVCHeader@PKCHandleBasedMemoryPool@@V?$allocator@PAVCHeader@PKCHandleBasedMemoryPool@@@std@@@std@@QAEAAPAVCHeader@PKCHandleBasedMemoryPool@@I@Z

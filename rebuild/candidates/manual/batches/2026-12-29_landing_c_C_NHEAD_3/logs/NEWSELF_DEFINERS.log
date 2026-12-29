@@ -1,0 +1,51 @@
+orphan check: 47 symbols to census (--symbols)
+orphan check: 1744 landed candidate objects
+orphan check: preprocessor cache 2065 hits, 329 preprocessed, 25 hits repeated in full, 0 differ
+orphan check: symbol cache 1744 hits (650 of them thin rows read from their unit), 0 compiled ($S/orphan_cache)
+  ??0CSoundResource@@QAE@PAVCResourceRegistry@@I@Z: 0 landed objects define or reference it, 0 not cleared
+  ??0PKCWideString@@QAE@ABV0@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??1CSoundResource@@QAE@XZ: 0 landed objects define or reference it, 0 not cleared
+  ??_GCSoundResource@@QAEPAXI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?AcquireSound@CResourceRegistry@@QAEPAUCSoundResource@@I@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Advance@C16BitSamplePtr@@QAEXJ@Z: 0 landed objects define or reference it, 0 not cleared
+  ?ApplyFalloff@CAmbientCube@@QAEXABUCFloatPair@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?ApplyFalloff@CResourceWorld@@QAEXXZ: 1 landed objects define or reference it, 1 not cleared
+  ?BuildDefaultSection@CLandscapeBackgroundTreeNode@@QAEXJJJJ@Z: 0 landed objects define or reference it, 0 not cleared
+  ?ClearFreeLists@PKCHandleBasedMemoryPool@@AAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?CombineAdjacentAreas@PKCHandleBasedMemoryPool@@AAEPAVCHeader@1@PAV21@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CombineAreas@PKCHandleBasedMemoryPool@@AAEPAVCHeader@1@PAV21@0@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CreateArea@PKCHandleBasedMemoryPool@@AAEPAVCHeader@1@PAXKPAV21@1@Z: 0 landed objects define or reference it, 0 not cleared
+  ?DropFinishedVoice@CSoundResource@@QAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?FindFreeArea@PKCHandleBasedMemoryPool@@AAEPAVCHeader@1@J@Z: 0 landed objects define or reference it, 0 not cleared
+  ?FindLargestFreeArea@PKCHandleBasedMemoryPool@@AAEPAVCHeader@1@XZ: 0 landed objects define or reference it, 0 not cleared
+  ?GetAttenuation@CFloatPair@@QBEMM@Z: 0 landed objects define or reference it, 0 not cleared
+  ?GetChannels@CPKDecompressedStream@@QAEJXZ: 0 landed objects define or reference it, 0 not cleared
+  ?GetEventManager@CSoundResource@@QAEPAUCSoundEventManager@@XZ: 0 landed objects define or reference it, 0 not cleared
+  ?GetFallbackOutputConfig@CSalPlatform@@AAE?AW4COUTPUTCONFIG@@W42@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?GetGain@CQuadHolder@@QBEMPBUCSoundEventManager@@@Z: 31 landed objects define or reference it, 31 not cleared
+  ?GetLength@CPKDecompressedStream@@QAEJXZ: 0 landed objects define or reference it, 0 not cleared
+  ?GetPosition@CPKDecompressedStream@@QAEJXZ: 0 landed objects define or reference it, 0 not cleared
+  ?GetRate@CPKDecompressedStream@@QAEJXZ: 0 landed objects define or reference it, 0 not cleared
+  ?GetUserData@CPKDecompressedStream@@QAEJXZ: 0 landed objects define or reference it, 0 not cleared
+  ?GrowFreeArea@PKCHandleBasedMemoryPool@@AAEHAAPAVCHeader@1@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?InsertFreeArea@PKCHandleBasedMemoryPool@@AAEXPAVCHeader@1@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?InternalAllocate@PKCHandleBasedMemoryPool@@AAEHPAJJ@Z: 0 landed objects define or reference it, 0 not cleared
+  ?InternalAllocateHandle@PKCHandleBasedMemoryPool@@AAEJXZ: 0 landed objects define or reference it, 0 not cleared
+  ?InternalFreeHandle@PKCHandleBasedMemoryPool@@AAEXJ@Z: 0 landed objects define or reference it, 0 not cleared
+  ?MoveArea@PKCHandleBasedMemoryPool@@AAEXPAVCHeader@1@0@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Process@CSalXTC@@QAEXPAH0@Z: 0 landed objects define or reference it, 0 not cleared
+  ?ProcessXtc@CSalPlatform@@QAEXXZ: 1 landed objects define or reference it, 1 not cleared
+  ?Read@CPKDecompressedStream@@QAEJPAVC16BitSamplePtr@@K@Z: 0 landed objects define or reference it, 0 not cleared
+  ?ReleaseSound@CResourceRegistry@@QAEXPAUCSoundResource@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?RemoveFreeArea@PKCHandleBasedMemoryPool@@AAEXPAVCHeader@1@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Render@CLocalDetailCacheMap@@QAEXABVCEngineCamera@@M@Z: 0 landed objects define or reference it, 0 not cleared
+  ?RenderUpdate@CObjectCacheGroupCollection@CLocalDetailCacheMap@@QAEXABVCEngineCamera@@MMKM@Z: 0 landed objects define or reference it, 0 not cleared
+  ?RenderUpdate@CQuadTreeElement@CLocalDetailCacheMap@@QAEXMABVCEngineCamera@@K@Z: 0 landed objects define or reference it, 0 not cleared
+  ?ResizeArea@PKCHandleBasedMemoryPool@@AAEXPAVCHeader@1@J@Z: 0 landed objects define or reference it, 0 not cleared
+  ?SetSWOutputConfig@CSalPlatform@@AAE_NW4COUTPUTCONFIG@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?SetSWOutputConfig@CSalPlatform@@AAE_NXZ: 12 landed objects define or reference it, 12 not cleared
+  ?TestIfAreaIsGrowable@PKCHandleBasedMemoryPool@@AAEHPAVCHeader@1@J@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Update@CSoundResource@@QAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?UpdateLargestFreeArea@PKCHandleBasedMemoryPool@@AAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?Visit@CGridFractionVisitor@@UAEXPAUCResourceWorld@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Visit@CMaxValueVisitor@@UAEXPAUCResourceWorld@@@Z: 0 landed objects define or reference it, 0 not cleared

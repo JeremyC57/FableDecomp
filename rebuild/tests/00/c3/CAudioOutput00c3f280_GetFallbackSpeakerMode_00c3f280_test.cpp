@@ -1,33 +1,16 @@
-// Behaviour test for 00c3f280: CAudioOutput::GetFallbackSpeakerMode -- the next simpler speaker configuration for a mode
-#include <cstdio>
-
-struct CAudioOutput {
-    long GetFallbackSpeakerMode(long mode)
-    {
-        switch (mode) {
-        case 1:
-        case 2:
-        case 4:
-            return 0;
-        case 8:
-            return 4;
-        case 64:
-            return 8;
-        case 128:
-            return 64;
-        default:
-            return 128;
-        }
-    }
-};
-
+// Behaviour test for 0x00C3F280: CSalPlatform::GetFallbackOutputConfig(config)
+// All values from 0 to 256 and two large ones.
+#include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
+static int g_fails;
+#define CHECK(c) do { if (!(c)) { ++g_fails; printf("line %d: %s\n", __LINE__, #c); } } while (0)
+extern "C" int __fastcall Function(void* self, void*, unsigned int config);
+#pragma comment(linker, "/alternatename:@Function@12=?GetFallbackOutputConfig@CSalPlatform@@AAE?AW4COUTPUTCONFIG@@W42@@Z")
 int main()
 {
-    static const long modes[9] = { 1, 2, 4, 8, 64, 128, 0, 3, 256 };
-    static const long want[9] = { 0, 0, 0, 4, 8, 64, 128, 128, 128 };
-    CAudioOutput out;
-    for (int i = 0; i < 9; ++i)
-        if (out.GetFallbackSpeakerMode(modes[i]) != want[i]) { std::printf("00c3f280_TEST FAIL\n"); return 1; }
-    std::printf("00c3f280_TEST PASS\n");
-    return 0;
+    for (unsigned int config = 0; config <= 256; ++config) CHECK(Function(0, 0, config) == (config == 1 || config == 2 || config == 4 ? 0 : config == 8 ? 4 : config == 0x40 ? 8 : config == 0x80 ? 0x40 : 0x80));
+    CHECK(Function(0, 0, 0xFFFFFFFF) == 0x80 && Function(0, 0, 0x80000001) == 0x80);
+    printf(g_fails ? "00c3f280_TEST FAIL\n" : "00c3f280_TEST PASS\n");
+    return g_fails ? 1 : 0;
 }

@@ -1,0 +1,21 @@
+# leaf ?Render@CEngineClothSimulationStaticMesh@@QAEXABVC3DPrimitive2@@ABVCEngineSubPrimitiveStaticMesh@@W4ERenderPassType@@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	7	-	n	n	_sqrtf
+NOADDR	NOADDR	-	-	pickany	7	-	n	n	?sqrt@@YAMM@Z
+NOADDR	NOADDR	-	-	pickany	25	-	n	n	??0C3DVector@@QAE@MMM@Z
+NOADDR	NOADDR	-	-	pickany	25	-	n	n	??0C3DVector@@QAE@ABV0@@Z
+NOADDR	NOADDR	-	-	pickany	35	-	n	n	??GC3DVector@@QBE?BV0@ABV0@@Z
+NOADDR	NOADDR	-	-	pickany	31	-	n	n	?GetSquaredMagnitude@C3DVector@@QBEMXZ
+EQ	EQ	00c25970	b,c	pickany	33	33	n	n	?GetMagnitude@C3DVector@@QBEMXZ
+NOADDR	NOADDR	-	-	pickany	4	-	n	n	?GetParticleCount@CParticleSimulation@@QBEKXZ
+NOADDR	NOADDR	-	-	pickany	4	-	n	n	?GetInitialSimulation@CParticleProgram@@QBEABVCParticleSimulation@@XZ
+NOADDR	NOADDR	-	-	pickany	10	-	n	n	?GetVertexPositionCount@CParticleProgram@@QBEKXZ
+NOADDR	NOADDR	-	-	pickany	4	-	n	n	?GetOwner@CEngineSubPrimitiveStaticMesh@@QBEPAVCEngineInternalPrimitiveStaticMesh@@XZ
+NOADDR	NOADDR	-	-	pickany	8	-	n	n	?PeekCameraPos@@YAABVC3DVector@@PBVCEngineCamera@@@Z
+EQ	EQ	00b806e0	a,b	strong	151	151	y	y	?CalculateFadeOut@CEngineClothSimulationMeshBase@@IBEMABVC3DVector@@@Z
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	?Get@?$CCountedPointer@VCParticleProgram@@@@QBEPAVCParticleProgram@@XZ
+NOADDR	NOADDR	-	-	pickany	12	-	n	n	??A?$CArray@V?$CCountedPointer@VC3DClothPrimitive@@@@@@QBEABV?$CCountedPointer@VC3DClothPrimitive@@@@I@Z
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??C?$CCountedPointer@VCEngineClothRenderer@@@@QBEPAVCEngineClothRenderer@@XZ
+NOADDR	NOADDR	-	-	pickany	12	-	n	n	??A?$CArray@V?$CCountedPointer@VCParticleSimulation@@@@@@QAEAAV?$CCountedPointer@VCParticleSimulation@@@@I@Z
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	?size@?$vector@V?$CCountedPointer@VCParticleSimulation@@@@V?$allocator@V?$CCountedPointer@VCParticleSimulation@@@@@std@@@std@@QBEIXZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	?Get@?$CCountedPointer@VC3DClothPrimitive@@@@QBEPAVC3DClothPrimitive@@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	?Get@?$CCountedPointer@VCParticleSimulation@@@@QBEPAVCParticleSimulation@@XZ

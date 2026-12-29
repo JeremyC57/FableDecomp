@@ -13,6 +13,7 @@
 //   implicit constructor out of line) gives VC7.1 the same knowledge.
 #define FABLE_RETAIL_C3DVECTOR_LIBPK_IMPLICIT_COPY_PASS23
 #define FABLE_RETAIL_AUDIO_GRID_CURSOR_PASS32
+#define FABLE_RETAIL_CGRIDCURSOR_VISITORS
 #include "libpk/CGridCursorOwners.h"
 
 __declspec(noinline) CMaxValueVisitor::CMaxValueVisitor()

@@ -1,57 +1,33 @@
-// CAudioDevice_00c3e800::UpdateMeters() -- feed the output level meters for this frame: with a primary output (+0x180) and metering enabled (+0x1cc set, mode +0x1b8 not 1) the two 0x8c-byte meters (+0x5c front, +0xe8 rear) are zeroed on first use (+0x1c4 latch) and then given the mixer's front pair (mixer +4/+8) and, for four or more channels (+0x1bc), its rear pair (+0xc/+0x10); otherwise the latch is cleared
-// Leaf: ?UpdateMeters@CAudioDevice_00c3e800@@
+// CSalPlatform::ProcessXtc() -- run the cross-talk canceller over this frame of the software mixer: with an output, a software 3D voice playing and no headphones the states of the front and the rear pair (+0x5c, +0xe8) are cleared on the first use and then process the mixer's front buffers and, from four channels on, its rear buffers; otherwise the next use clears them again
+// Leaf: ?ProcessXtc@CSalPlatform@@QAEXXZ
 // Retail: Fable.exe (TLC, VC7.1) @ 0x00C3E800, 142 bytes (+ int3 padding), __fastcall, plain `ret`.
-// Library: libpk audio (no PDB/RTTI); descriptive names. Same device object as BeginFrame 0x00C3E760; single caller
-//   the audio system's frame update 0x00C3D582. The manifest's "Audio_ProcessMixingIfNeeded" is propagated.
-// Callee: the meter's Process(left, right) 0x00C547D0 (thiscall).
+// Name: SDK 2.10 (CODAApi.lib, SalPlatform.obj); the members are the SDK's (CODAApiDbg.lib, class CSalPlatform). Single caller CCodaContext::Process
+//   0x00C3D470 (at 0x00C3D582).
+// Callee: CSalXTC::Process(int*, int*) 0x00C547D0.
 // Shape: the constant 1 of the mode compare (`mov eax,1 ; cmp ecx,eax`) is reused for the latch store; two inline
 //   memsets (`mov ecx,23h ; lea edi ; rep stosd` each) share the zero eax; the "else" clears the latch and falls into the
 //   shared exit.
 #include <string.h>
+#define FABLE_RETAIL_PASS22_CCODACONTEXT_CREATE
+#define FABLE_RETAIL_CSALXTC_PROCESS
+#define FABLE_RETAIL_CSALPLATFORM_CREATE_MIXER_PASS23
+#define FABLE_RETAIL_CSALMIXER_CHANNEL_FRAME
+#include "engine/CSalPlatform.h"
+#include "engine/CSalMixer.h"
 
-struct CMixer_00c3e800 {
-    unsigned char _pad_0x00[4];
-    long m_frontLeft;                           // +0x04
-    long m_frontRight;                          // +0x08
-    long m_rearLeft;                            // +0x0c
-    long m_rearRight;                           // +0x10
-};
-
-struct CLevelMeter_00c3e800 {                   // 0x8c bytes
-    long m_words[0x23];
-    void Process(long left, long right);        // 0x00C547D0
-};
-
-struct CAudioDevice_00c3e800 {
-    unsigned char _pad_0x000[0x58];
-    CMixer_00c3e800* m_pMixer;                  // +0x058
-    CLevelMeter_00c3e800 m_frontMeter;          // +0x05c
-    CLevelMeter_00c3e800 m_rearMeter;           // +0x0e8
-    unsigned char _pad_0x174[0x0c];
-    void* m_pPrimary;                           // +0x180
-    unsigned char _pad_0x184[0x34];
-    long m_meterMode;                           // +0x1b8 (1: off)
-    unsigned long m_channels;                   // +0x1bc
-    unsigned char _pad_0x1c0[4];
-    bool m_metersPrimed;                        // +0x1c4
-    unsigned char _pad_0x1c5[7];
-    void* m_pMeterSink;                         // +0x1cc
-    void UpdateMeters();
-};
-
-void CAudioDevice_00c3e800::UpdateMeters()
+void CSalPlatform::ProcessXtc()
 {
-    if (!m_pPrimary)
+    if (!m_pOutputStream)
         return;
-    if (m_pMeterSink && m_meterMode != 1) {
-        if (!m_metersPrimed) {
-            m_metersPrimed = true;
-            memset(&m_frontMeter, 0, sizeof(m_frontMeter));
-            memset(&m_rearMeter, 0, sizeof(m_rearMeter));
+    if (m_nSw3DVoicesPlaying && m_SWOutputConfig != C_OUTPUT_HEADPHONES) {
+        if (!m_bXtcProcessing) {
+            m_bXtcProcessing = true;
+            memset(&m_xtcFront, 0, sizeof(m_xtcFront));
+            memset(&m_xtcRear, 0, sizeof(m_xtcRear));
         }
-        m_frontMeter.Process(m_pMixer->m_frontLeft, m_pMixer->m_frontRight);
-        if (m_channels >= 4)
-            m_rearMeter.Process(m_pMixer->m_rearLeft, m_pMixer->m_rearRight);
+        m_xtcFront.Process(m_pMixer->GetMixBufs()[0], m_pMixer->GetMixBufs()[1]);
+        if (m_nSWOutputChannels >= 4)
+            m_xtcRear.Process(m_pMixer->GetMixBufs()[2], m_pMixer->GetMixBufs()[3]);
     } else
-        m_metersPrimed = false;
+        m_bXtcProcessing = false;
 }

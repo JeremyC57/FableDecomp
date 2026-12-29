@@ -1,43 +1,27 @@
-// Behaviour test for 00c44ce0: CAmbientEmitter::AcquireSounds -- acquire every sound id of the definition and add it to the list
-#include <cstdio>
-
-struct CSoundResource { unsigned int m_id; };
-static CSoundResource g_pool[8];
-struct CSoundBank { CSoundResource* Acquire(unsigned int id) { g_pool[id].m_id = id; return &g_pool[id]; } };
-struct CAmbientScene { CSoundBank* m_pBank; };
-struct CAmbientZone { CAmbientScene* m_pScene; };
-struct CPtrArray { unsigned int* m_data; unsigned int m_capacity; unsigned int m_count;
-    unsigned int GetAt(unsigned int i) const { return m_data[i]; } };
-struct CSoundSet { unsigned int m_header[2]; CPtrArray m_soundIds; };
-struct CAmbientDef { unsigned int m_words[2]; CSoundSet* m_pSounds; };
-struct CList {
-    CSoundResource* m_items[8]; int m_count;
-    void AddItem(CSoundResource* s) { m_items[m_count++] = s; }
-};
-struct CAmbientEmitter {
-    CAmbientZone* m_pZone; CAmbientDef* m_pDef; CList m_sounds;
-    CSoundBank* GetBank() const { return m_pZone->m_pScene->m_pBank; }
-    void AcquireSounds()
-    {
-        CPtrArray& ids = m_pDef->m_pSounds->m_soundIds;
-        for (unsigned int i = 0; i < ids.m_count; ++i)
-            m_sounds.AddItem(GetBank()->Acquire(ids.GetAt(i)));
-    }
-};
-
+// Behaviour test for 0x00C44CE0: CAmbientEmitter::AcquireSounds()
+// Definitions with 0 to 3 sound numbers: each is acquired from the registry and put into the list, in order.
+#include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
+static int g_fails;
+#define CHECK(c) do { if (!(c)) { ++g_fails; printf("line %d: %s\n", __LINE__, #c); } } while (0)
+static char g_log[2048]; static void Log(const char* what) { strcat(g_log, what); strcat(g_log, " "); }
+#define EXPECT(s) do { if (strcmp(g_log, s)) { ++g_fails; printf("line %d: ran      %s\n   expected %s\n", __LINE__, g_log, s); } g_log[0] = 0; } while (0)
+template<class T> static T& At(void* object, int offset) { return *(T*)((char*)object + offset); }
+extern "C" void __fastcall Function(void* self);
+#pragma comment(linker, "/alternatename:@Function@4=?AcquireSounds@CAmbientEmitter@@QAEXXZ")
+static void __cdecl Wrong() { printf("a slot that nobody asks for\n"); exit(1); }
+static void* g_table[40]; static void* TableWith(int slot, void* function) { for (int i = 0; i < 40; ++i) if (!g_table[i]) g_table[i] = (void*)Wrong; g_table[slot] = function; return g_table; }
+static char g_emitter[0x8c], g_zone[0x168], g_cursor[0x50], g_registry[0xD4], g_sounds[3][0x14]; static int g_next;
+static void SetUp() { At<void*>(g_emitter, 0) = g_zone; At<void*>(g_zone, 0) = g_cursor; At<void*>(g_cursor, 0) = g_registry; g_next = 0; }
+static char g_definition[0xc], g_set[0x14]; static unsigned long g_numbers[3] = { 0x11, 0x80000022, 0x33 };
+extern "C" void* __fastcall Acquire(void* self, void*, unsigned int number) { CHECK(self == g_registry && number == g_numbers[g_next]); Log("acquire"); return g_sounds[g_next]; }
+extern "C" void __fastcall Add(void* self, void*, void* sound) { CHECK(self == g_emitter + 0x50 && sound == g_sounds[g_next]); ++g_next; Log("add"); }
+#pragma comment(linker, "/alternatename:?AcquireSound@CResourceRegistry@@QAEPAUCSoundResource@@I@Z=@Acquire@12")
 int main()
 {
-    CSoundBank bank; CAmbientScene scene = { &bank }; CAmbientZone zone = { &scene };
-    unsigned int ids[3] = { 5, 2, 7 };
-    CSoundSet set = { { 0, 0 }, { ids, 3, 3 } };
-    CAmbientDef def = { { 0, 0 }, &set };
-    CAmbientEmitter e; e.m_pZone = &zone; e.m_pDef = &def; e.m_sounds.m_count = 0;
-    e.AcquireSounds();
-    int ok = e.m_sounds.m_count == 3 && e.m_sounds.m_items[0] == &g_pool[5] && e.m_sounds.m_items[2] == &g_pool[7] && g_pool[2].m_id == 2;
-    set.m_soundIds.m_count = 0;
-    e.AcquireSounds();
-    ok &= e.m_sounds.m_count == 3;
-    if (!ok) { std::printf("00c44ce0_TEST FAIL\n"); return 1; }
-    std::printf("00c44ce0_TEST PASS\n");
-    return 0;
+    At<void*>(g_emitter, 0x50) = TableWith(9, (void*)Add); At<void*>(g_emitter, 4) = g_definition; At<void*>(g_definition, 8) = g_set; At<void*>(g_set, 8) = g_numbers; At<long>(g_set, 0xc) = 9; static const char* const want[4] = { "", "acquire add ", "acquire add acquire add ", "acquire add acquire add acquire add " };
+    for (int count = 0; count < 4; ++count) { SetUp(); At<long>(g_set, 0x10) = count; Function(g_emitter); EXPECT(want[count]); }
+    printf(g_fails ? "00c44ce0_TEST FAIL\n" : "00c44ce0_TEST PASS\n");
+    return g_fails ? 1 : 0;
 }

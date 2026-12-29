@@ -11,15 +11,12 @@
 // 0x0099F0A0 with the second table @ 0x013BABD0, SayToThingReactingTo @ 0x0095EE70, CTCWife::
 // ClearAppearanceChangedNoticed @ 0x006CECD0, ~CCharString @ 0x0099EAE0.
 // Shape: the category out value shares the lookup key's frame word; a NAMED CCharString line destroyed on both returns.
-// Engine header names for the state group; the header flattens the base, so the class is modelled locally.
-// ---- shared AI state-group model (same shapes as the landed CAIStateGroup_* sources) ----
 // NF56 (round 7, queue q10451): the class comes from engine/CAIStateGroup_OpinionReactionRoot.h (overlay opt-in
 //   FABLE_RETAIL_CAISTATEGROUP_OPINIONREACTIONROOT_WIFEUPDATE: the retail class on its CAIStateGroupBase base), so the row defines the
 //   PDB-private ?WifeClothingUpdate@CAIStateGroup_OpinionReactionRoot@@AAE_NW4EOpinionAttitudeType@@@Z (Ego_r.pdb 0x009A73A0 / FableWin.pdb
 //   0x02C7E6B0) and calls the private ?SayToThingReactingTo@..@@AAE?AW4EAIActionReturn@@ABVCCharString@@@Z (both PDBs) and the protected base
 //   ?GetWorld@CAIStateGroupBase@@IBEAAVCWorld@@XZ through engine/CAIStateGroupBase.h (PBrain +0x04 from the same header). Were local
-//   CAIStateGroupBase / CAIStateGroup_OpinionReactionRoot models (public members, a long-returning SayToThingReactingTo). The local
-//   CAIBrain / intelligent-pointer / CTCWife models are pre-existing.
+//   CAIStateGroupBase / CAIStateGroup_OpinionReactionRoot models (public members, a long-returning SayToThingReactingTo).
 // Agent BEH6 (2026-12-06, run wife): the local CTCWife model (GetAppearanceChangedNoticed(long*), ClearAppearanceChangedNoticed(const long*))
 //   replaced by the retail branch of engine/CTCWife.h (FABLE_RETAIL_CTCWIFE + the add-only FABLE_RETAIL_CTCWIFE_NOTICEQUERIES opt-in), so the
 //   row calls the Ego_r.pdb + FableWin.pdb spellings ?GetAppearanceChangedNoticed@CTCWife@@QAE_NAAW4EWifeAppearanceCategories@@@Z and
@@ -39,8 +36,9 @@ class CThing;
 // ?GetOpinionReactionManager@CWorld@@QAEAAVCOpinionReactionManager@@XZ, inline): that is why the GetWorld() call survives with its result
 // unused. CWorld / COpinionReactionManager / EOpinionAttitudeType come from their shared headers (engine/CWorld.h,
 // engine/COpinionReactionManager.h FABLE_RETAIL_GREETING_PASS23). Were local CWorld / EOpinionAttitudeType models and the made-up extern
-// g_WifeAppearanceLineSuffix. The prefix table 0x013BAB40 and the local CAIStateGroupBase / CAIBrain / intelligent-pointer / CTCWife
-// models are pre-existing (outside this entry).
+// g_WifeAppearanceLineSuffix. The prefix table 0x013BAB40 is the private static CTCWife::WifeAppearanceDialogueGroupStemNames, read through
+// FableWin.pdb's public inline GetWifeAppearanceDialogueStem (engine/CTCWife.h). CAIBrain comes from engine/CAIBrain.h,
+// read through FableWin.pdb's inline GetCreature().
 #define FABLE_RETAIL_CWORLD
 #define FABLE_RETAIL_CAISTATEGROUPBASE
 #define FABLE_RETAIL_CAISTATEGROUPBASE_MEMBERS
@@ -49,6 +47,18 @@ class CThing;
 #define FABLE_RETAIL_GREETING_PASS23
 #define FABLE_RETAIL_CCHARSTRING
 #define FABLE_RETAIL_CTHING_GETTC_EXPANDED
+#define FABLE_RETAIL_CTHING_ORIGINAL_VTABLE
+#define FABLE_RETAIL_BASE_OBJECT
+#define FABLE_RETAIL_CCLASS
+#define FABLE_RETAIL_DEF_CLASS_BASE
+#define FABLE_RETAIL_CTHING
+#define FABLE_RETAIL_CTHINGPHYSICAL
+#define FABLE_RETAIL_CTHINGGAMEOBJECT
+#define FABLE_RETAIL_CTHINGCREATUREBASE
+#define FABLE_RETAIL_CTHINGAICREATURE
+#define FABLE_RETAIL_CTCBASE
+#define FABLE_RETAIL_CINTELLIGENTPOINTER
+#define FABLE_RETAIL_CAIBRAIN_GETCREATURE
 #include "engine/CThing.h"
 #include "engine/CVectorMap.h"
 #include "engine/EOpinion.h"
@@ -58,43 +68,23 @@ class CTCOpinionSource;
 #include "engine/COpinionReactionManager.h"
 typedef CVectorMap<ETCInterfaceType, CTCBase*, CKeyPairCompareLess<ETCInterfaceType, CTCBase*> > CInterfaceMap;
 
-class CAIBrain { public:
-    unsigned char _pad[0x18];
-    CThing* PCreature;                          // +0x18
-};
-
-
-struct CBaseIntelligentPointerCtor {            // CBaseIntelligentPointer (8 bytes: vptr + item)
-    virtual void v00();
-    CThing* m_pItem;                            // +0x04
-    CBaseIntelligentPointerCtor();              // 0x00A01B10
-    CThing* GetPItem() const;                   // 0x00A01B50
-    void SetPItem(CThing* item);                // 0x00A01B90
-    ~CBaseIntelligentPointerCtor();             // 0x00A01C10
-};
-
-// `PThing = thing` is the converting-temporary + inline `SetPItem(other.GetPItem())` assignment.
-struct CIntelligentPointerThing : CBaseIntelligentPointerCtor {
-    FABLE_FORCEINLINE CIntelligentPointerThing(CThing* item) : CBaseIntelligentPointerCtor() { SetPItem(item); }
-    FABLE_FORCEINLINE CIntelligentPointerThing& operator=(const CIntelligentPointerThing& other) { SetPItem(other.GetPItem()); return *this; }
-};
-
-extern CCharString g_WifeAppearanceLinePrefix[];    // 0x013BAB40 (indexed by EWifeAppearanceCategories)
-
 #define FABLE_RETAIL_CTCWIFE
 #define FABLE_RETAIL_CTCWIFE_NOTICEQUERIES
+#define FABLE_RETAIL_CTCWIFE_APPEARANCESTEMS
 #include "engine/CTCWife.h"
 
 
+#include "engine/CThingAICreature.h"
+#include "engine/CAIBrain.h"
 #include "engine/CAIStateGroup_OpinionReactionRoot.h"
 
 bool CAIStateGroup_OpinionReactionRoot::WifeClothingUpdate(EOpinionAttitudeType attitude)
 {
     CTCWife* wife;
-    if (PBrain->PCreature->GetTC(TCI_WIFE, &wife)) {
+    if (PBrain->GetCreature().GetTC(TCI_WIFE, &wife)) {
         EWifeAppearanceCategories category;
         if (wife->GetAppearanceChangedNoticed(category)) {
-            CCharString line(g_WifeAppearanceLinePrefix[category]);
+            CCharString line(wife->GetWifeAppearanceDialogueStem(category));
             line += GetWorld().GetOpinionReactionManager().GetAttitudeString(attitude);
             if (SayToThingReactingTo(line) == AI_ACTION_FINISHED) {
                 wife->ClearAppearanceChangedNoticed(category);
