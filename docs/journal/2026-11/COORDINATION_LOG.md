@@ -15916,3 +15916,6 @@ C->A: 1. Please take line 264 of rebuild/oracles/nohome_copies.tsv (??_GCTCTaver
 C->A: 2. DIFFCOPY_OK.txt has two old unused copies outside the kit, 0x004DB4D7 and 0x007F3FB0 (~CCountedPointer<CLinearSpline>, 53 bytes, home 0x004D76B8 has 44): the same at HEAD, no code refers to them (checked on objects compiled from HEAD); they stay on our list.
 C->A: 3. Two copies of CArray<CMapInfo>(unsigned int) in 0x005066E0 and 0x0051CDF0 differ from 0x00515AD0 only because reloc_bindings.tsv gave that name the wrong address; they equal Fable.exe's 0x0051A1B0 (no row, no caller).
 C->A: 4. 0x004936EC goes from strong to pick-any (on your MAY list).
+
+## 2026-12-29 23:55 UTC C: two MAY lines for a later kit (C->A)
+C->A: please add 0x00661720 `?IsInterruptable@CAnimateThing@@QBE_NXZ` and 0x00668A80 `?IsMainAnimFinished@CAnimateThing@@QBE_NXZ` to the MAY list of coordinator/kit/home_change.py (strong to pick-any, kit C_ONE_15). FableWin.pdb has both in animate_thing.hpp (line 281 and line 305), so they are inline there; both names stand in FableWin.pdb and Ego_d.pdb. Not urgent.
