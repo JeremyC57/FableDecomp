@@ -908,8 +908,8 @@ address	row	now	wanted
 00995eb0	00995eb0	?Write@CDataOutputStream@@QAEXABUCByteBlock@@@Z	?Write@CDataOutputStream@@QAEXABVCMemoryDataOutputStream@@@Z
 009964e0	009964e0	?ReadWithChunking@CDataInputStreamReader@@QAEXAAVCDataOutputStream@@K@Z	?CopyTo@CDataInputStream@@QAEXAAVCDataOutputStream@@K@Z
 009964e0	00996970	?Method_009964e0@CCallTarget_009964e0@@QAEXPAUCCallWithSelf_Retail@@PAX@Z	?CopyTo@CDataInputStream@@QAEXAAVCDataOutputStream@@K@Z
-00996970	00996970	?CallWithSelf@CCallWithSelf_Retail@@QAEXPAUCCallTarget_009964e0@@PAX@Z	?ReadFromInputStream@CMemoryDataOutputStream@@QAEXAAVCDataInputStream@@K@Z
-00996970	009d4ab0	?ReadFromInputStream@CMemoryDataOutputStream@@QAEXAAUCDataInputStreamReader@@J@Z	?ReadFromInputStream@CMemoryDataOutputStream@@QAEXAAVCDataInputStream@@K@Z
+00996970	00996970	?CallWithSelf@CCallWithSelf_Retail@@QAEXPAUCCallTarget_009964e0@@PAX@Z	?CopyFrom@CDataOutputStream@@QAEXAAVCDataInputStream@@K@Z
+00996970	009d4ab0	?ReadFromInputStream@CMemoryDataOutputStream@@QAEXAAUCDataInputStreamReader@@J@Z	?CopyFrom@CDataOutputStream@@QAEXAAVCDataInputStream@@K@Z
 00996af0	00a99840	??0CMemoryDataOutputStreamMethods@X_00a99840@@QAE@XZ	??0CMemoryDataOutputStream@@QAE@XZ
 00996af0	00a9ba70	??0CMemoryDataOutputStreamMethods@X_00a9ba70@@QAE@XZ	??0CMemoryDataOutputStream@@QAE@XZ
 00996b30	00a99840	??1CMemoryDataOutputStreamMethods@X_00a99840@@QAE@XZ	??1CMemoryDataOutputStream@@UAE@XZ

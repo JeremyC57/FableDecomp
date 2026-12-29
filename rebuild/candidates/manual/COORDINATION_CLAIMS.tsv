@@ -6534,3 +6534,5 @@ date	account	item	kind	status	note
 2026-12-29	C	00a69b20	naming	claimed	C_WCURE_13: CManagedTexture::operator=, same file as its destructor and Release
 2026-12-29	C	00c739c0,00f28bd0,00f34fb0,00f357b0,0122adb0	naming	claimed	C_NCURE_14: second strong copies of homes of the kit (thin rows, and three vector rows on the shared vector)
 2026-12-29	C	00a69b20	naming	released	C_WCURE_13: left the kit again (its file writes a copy of CGraphicFrame::UnInitialise, whose homes are strong)
+2026-12-29	C	0065ad37	naming	claimed	C_NMIX_17: holds the predicate 0065fbe1 as a second single definition; now inline
+2026-12-29	C	00864250,00864d00	naming	claimed	C_ONE_01: one name per address, first names kit

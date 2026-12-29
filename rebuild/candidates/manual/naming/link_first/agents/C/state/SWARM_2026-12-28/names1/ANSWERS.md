@@ -56,3 +56,16 @@ How the rest is used (order: two-name addresses first, owner 29 Dec):
 1. An address of the lists whose reader rows or own row are in a C_ONE kit anyway goes along in that kit (functions 41 left, variables of groups A and B: 33 fully inside our kit rows), after one use was read in Fable.exe.
 2. The other function names and the variables of A and B (about 214 in all, about 170 rows) become ONE or TWO name-only kits at the end of the C_ONE kits, before the clean-up kits. 'local:NAME' is a static: spelling after the kind of static (file static ?NAME@@3.., function static ?NAME@?n??Func..), never as an extern of another row.
 3. Groups check and conflict: only leads, not before that.
+
+## 29 Dec 20:55 main: 0043e060, and a coverage check
+- 0043e060 = ??$fill_n@PAMIM@std@@YIPAMPAMIABM@Z (fill_n<float*>): its ONE caller in Fable.exe is 00451701 inside 004516e7, the constructor vector<float>(n, value, a); caller table says it already, only the home's row says unsigned long. Put it into a C_ONE kit with room (home row 0043e060). It stands as split_unknown in the tracker and was in none of the plan's lists.
+- So please check once: every address with two or more names in research/naming_now/NAMES.tsv (split_*) must stand in ADDR.tsv, second_names, late_names, or be a row/callee of a prepared kit that cures it. List what is in none of them: names1/uncovered.tsv.
+
+## 29 Dec 21:20 main: two names of C_NTEXT_10 get their original form later (from A, 21:18)
+- 00c0a860 = LHA::CEventPlayOptions::OverrideLoopCount(int), 00c0a880 = ::OverrideInterruptable(bool): both stand in the TYPE RECORDS of Ego_r.pdb and FableWin.pdb (our README said the method names stand in no PDB: we had searched symbols only). A sends the names of the whole class; the rows and their callers go into a C_ONE kit after C_NTEXT_10 has landed (rows of the kit: do not start before).
+- Rule for "in no PDB": the raw search AND the method lists of the class's type record (tmp1/tpi_all_{Ego_r,FableWin}.pdb.txt) before a name is called descriptive.
+- 00af5890 CParticleSystem::Clear is proven (FableWin.exe 02f19f70, Ego_r.exe same 16 bytes).
+
+## 29 Dec 21:21 main: LHA::CEventPlayOptions, all fifteen names from A's log entry of 21:19 (type records of Ego_r.pdb and FableWin.pdb, order, parameters, bits and members agree)
+Rows for C_ONE_17 (it has room; after C_NTEXT_10's landing): header engine/LHA_CEventPlayOptions.h, 00c0a860 OverrideLoopCount(int), 00c0a880 OverrideInterruptable(bool), 00c0a8a0 OverrideGainFaderSend(unsigned int, bool), 00c0a8c0 OverridePitchFaderSend(unsigned int, bool), callers 00aabd50 00aabf60; four descriptive lines go; the mangled letter of the first fader parameter is I, not K. The other eleven (00c0a800..00c0a920) have no row and no caller: declare them under these names in the header if the header names them at all.
+A compared all other LHA classes and the 125 slots of eleven tables: nothing else differs, so the typerecord check may skip LHA.

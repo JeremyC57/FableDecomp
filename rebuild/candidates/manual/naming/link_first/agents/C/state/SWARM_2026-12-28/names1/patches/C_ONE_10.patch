@@ -1756,35 +1756,6 @@ diff --git a/rebuild/src/compiled/00/9d/CRetailTreeerase009d3e80_Erase_009d3e80.
 +typedef std::pair<const CCharString, CArray<unsigned long> > Value;
 +typedef std::_Rb_tree<CCharString, Value, std::_Select1st<Value>, std::less<CCharString>, std::allocator<Value> > Tree;
 +template void Tree::_M_erase(std::_Rb_tree_node<Value>*);
-diff --git a/rebuild/src/compiled/00/9d/CDefStringTable_ReadTable_009d4ab0.cpp b/rebuild/src/compiled/00/9d/CDefStringTable_ReadTable_009d4ab0.cpp
---- a/rebuild/src/compiled/00/9d/CDefStringTable_ReadTable_009d4ab0.cpp
-+++ b/rebuild/src/compiled/00/9d/CDefStringTable_ReadTable_009d4ab0.cpp
-@@ -17,4 +17,5 @@
- #define FABLE_CDATAINPUTSTREAM_FRIEND struct CDataInputStreamReader   // reaches the private CDataInputStream::ReadWithSrcChunkOverflow (0x00993CA0)
- #include "engine/CDataInputStream.h"
-+class CDataInputStream;
- extern "C" void* __cdecl memcpy(void* dest, const void* src, unsigned int bytes);
- #pragma intrinsic(memcpy)
-@@ -48,10 +49,10 @@ struct CDataInputStreamReader : CDataInputStream {         // the engine layout
- class CMemoryDataOutputStream { public:                           // 24 bytes
-     unsigned char _body[0x18];
--    void ReadFromInputStream(CDataInputStreamReader& in, long size);   // 0x00996970
-+    void ReadFromInputStream(CDataInputStream& in, unsigned long size);   // 0x00996970
-     void const* PeekData() const;                                      // 0x00995E70
- public:
-     void ReserveSize(unsigned long);   // 0x00996BC0
- };
--extern void* g_pStringTableData;                           // 0x013CA824
-+extern const char* GDefStringDebug;                           // 0x013CA824
- 
- struct CDefStringTable {
-@@ -74,4 +75,4 @@ void CDefStringTable::ReadTable(CDataInputStream& stream)
-     data->ReserveSize(size);
-     data->ReadFromInputStream(in, size);
--    g_pStringTableData = (unsigned char*)((void*)data->PeekData()) + 4;
-+    GDefStringDebug = (const char*)data->PeekData() + 4;
- }
-\ No newline at end of file
 diff --git a/rebuild/src/compiled/00/9d/CDefStringTable_AddString_009d4f90.cpp b/rebuild/src/compiled/00/9d/CDefStringTable_AddString_009d4f90.cpp
 --- a/rebuild/src/compiled/00/9d/CDefStringTable_AddString_009d4f90.cpp
 +++ b/rebuild/src/compiled/00/9d/CDefStringTable_AddString_009d4f90.cpp

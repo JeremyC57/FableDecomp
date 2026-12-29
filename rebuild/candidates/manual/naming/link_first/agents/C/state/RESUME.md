@@ -1251,3 +1251,12 @@ Owner's words: "stop kit work until all preparation is done, then do kit work so
 - 20:25 C_NR402_3 LANDED a376496034 (landed.sh runs); B2 told -> C_NTEXT_8 builds; gate agent a07e7272bbd9afa1a resumed for C_NTEXT_10; MAY has 00a695c0; A's FOREIGN_BODIES list (173) in names1/from_a. Round: 17 kits, 782 functions. Watcher log_seen855 bbc1kck6c.
 - 20:27 real: C_NR402_3 LANDED a376496034, compared, claims done, census filled (landed.sh)
 - 20:27 C_NR402_3 LANDED_DONE (96 same), build folders deleted (465 MB).
+- 20:46 C_NCURE_18 66 rows GO queued (behind C_STRPARSER_1). C_WCURE_13 79 rows (00a8b6c0 leaves). C_NCURE_14 cures YES (8 points), claims written, MAY 00f28ba0 00f34f80 00f35780 asked.
+- 20:47 C_ONE_01: 6b reader 20 clashes/10 homes, cures ordered (4 templates, 00661600 MAY asked, 006a4df0 008645e0 strong, 005f9e60 leaves). sd7.sh fixed (__ names; READER STOPPED).
+- 20:55 C_NCURE_8 da1ef7a8e6 ACCEPTED (7 calltgt lines yes), gate after C_NTEXT_10's. 0043e060 added to names plan; coverage check ordered.
+- 20:57 B2: 6b reader over its 10 kits: 0 clashes in our landing order (needs 0070b1c0 in C_NCURE_8, 0047f58b/00597228 in C_NCURE_2/_18). C_NMIX_17 builds since 20:47, C_NTEXT_8 since 20:57.
+- 21:06 C_WCURE_13 75 rows accepted, build now. C_NCURE_14 134 rows, two header adds accepted. C_NMIX_24's CTCTavernBar.h diff is stale (B2 told). stalehdr.py.
+- 21:16 C_NTEXT_10 STORED 8e9b551504 and announced. After landing: C_NSOUND_2/3 (B2), C_NHARD_4, C_NIPT2_2.
+- 21:20 C_NTEXT_10 QUEUED by A (d42ce4692b). Later names: 00c0a860 OverrideLoopCount(int), 00c0a880 OverrideInterruptable(bool); rule: type records too.
+- 21:21 LHA CEventPlayOptions names -> C_ONE_17 (ANSWERS.md).
+- 21:30 C_NMIX_17 ACCEPTED db090a4216 (combined CTCVillage.h with C_NCURE_8, C_NCURE_8 lands first; store with SHIP_BEFORE). C_ONE_01 READY FOR BUILD (names1/in/C_ONE_01, sha of folder 9fea7df2ff).
