@@ -1211,3 +1211,20 @@ Owner's words: "stop kit work until all preparation is done, then do kit work so
 - 19:00 C_NMIX_11 stored 9f80e34ed8 + announced; C_NHEAD_5 GATES_PASS (d11b1e0d51), store runs (store_C_NHEAD_5.out), then announce. C_NTEXT_10: ilog2 add line out YES. names1 pack v3 pushed c557acdc70.
 - 19:03 C_NHEAD_5 stored 1c789dcacf + announced. C_NR402_3: RESIDUAL_OK 4 lines YES, rebuild (36 min), agent a309d55.
 - 19:04 C_NTEXT_10: EXPECTED_ADD 36 lines YES. LATER for A: naming_status.py counts vendor file statics with a Vendor-proof line (ilog, ilog2 of libvorbis: 00c9fe70 00ca1790 00c9ec20 00c8db60 00c8f060 00ca17a0) as standin 'shared name': propose agree by vendor_signatures.tsv.
+- 19:07 A queued C_NMIX_11 d5115c095b, C_NHEAD_5 d1b6f1d7a6 (watcher log_seen846 b7fpknzjx). New rule+tool msvcguard.py; guards to add: 00cd34c5 (nc14) 00455c43 (NCURE_2) 005be3b1 005be62c (NR402_1): in yes files.
+- 19:15 C_NMIX_11 LANDED 7113f7c379; landed.sh runs (landed_C_NMIX_11.out); B2 told -> builds C_NMIX_17. Watcher log_seen847 bospq0u3x.
+- 19:20 real: C_NMIX_11 LANDED 7113f7c379, compared, claims done, census filled (landed.sh)
+- 19:24 C_NHEAD_5 LANDED 259ed71b0f; landed.sh runs; B2 told. This round: 14 of ours, 597 functions. After LANDED_DONE: delete lanes/CB1/v12/nh5/kt (556 MB), run_/s56_/out C_NHEAD_5 after delchk.
+- 19:27 C_WSCRIPT_1 1db3b5cd (B2, 93 rows) ACCEPTED, own compile 93/93 rc 0; B2 gates -> take, store, READY, announce.
+- 19:28 B2 C_NTEXT_8 (117 rows, +0051cdf0) texts ACCEPTED again: 005d92d0 end mode, 0051cdf0 thunk joins; copy 0051a1b0 checked = Fable.exe (19 bytes, calls 00515ad0). Builds after C_WSCRIPT_1 LANDED. Copy: swarm/from_b2/nt8d.
+- 19:30 real: C_NHEAD_5 LANDED 259ed71b0f, compared, claims done, census filled (landed.sh)
+- 19:32 C_NHEAD_5 LANDED_DONE 151 files same; build folders deleted. Census full. C_NTEXT_10 PRE6 OK.
+- 19:33 C_NCURE_18 GO stopped 19:29 on the census gap during landed.sh; a47950 told to requeue.
+- 19:34 C_NMIX_17: 18 EXPECTED_ADD lines (places inside gIME 013b7cd8..013b7d2c to '-') YES.
+- 19:37 C_NTEXT_7 dc768b79 ACCEPTED (own compile 38/38). B2 gates it after C_WSCRIPT_1.
+- 19:38 C_NCURE_18 / C_NCURE_2: sd7.ok lists withdrawn (gate 6b stops on them); a47950 cures or drops rows, runs the 6b reader over all prepared kits.
+- 19:41 C_WSCRIPT_1 GATES_PASS (B2, b77b59b441); store.sh runs (store_C_WSCRIPT_1.out) -> announce. Result watcher restarted.
+- 19:42 C_WSCRIPT_1 STORED 99379c2683, announced.
+- 19:44 C_NR402_3 c252c46968 ACCEPTED; a309d55a88cb23b0a gates it (wt_cb4_t, gate.lock shared). C_NCURE_8 builds in lane 1.
+- 19:45 C_WSCRIPT_1 QUEUED 90ad962861. A: 006b1580 006b15c0 006b2260 -> CAtmosProcess::CMyAtmosMap in a C_ONE kit. Watcher log_seen849 b1kbmo8pm.
+- 19:49 CUTSCENE done: draft EQUAL by own compile, saved state/CUTSCENE_00cbfb7d; kit C_CUTSCENE_1 first in the clean-up round (names first).

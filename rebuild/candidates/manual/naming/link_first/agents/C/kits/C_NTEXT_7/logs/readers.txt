@@ -1,0 +1,66 @@
+== C3DClothPrimitive.h
+engine/C3DClothPrimitive.h: seen by 16 rows (0 of them through another row's source) and 0 other headers
+16
+equiv rc 0
+rows checked 16 -> differing lines in EQUIV.tsv
+rows that differ: 0
+== C3DMeshFileClothChunk.h
+engine/C3DMeshFileClothChunk.h: seen by 5 rows (0 of them through another row's source) and 0 other headers
+5
+equiv rc 0
+rows checked 5 -> differing lines in EQUIV.tsv
+rows that differ: 0
+== CAnimateThing.h
+engine/CAnimateThing.h: seen by 111 rows (26 of them through another row's source) and 3 other headers
+111
+equiv rc 0
+rows checked 111 -> differing lines in EQUIV.tsv
+rows that differ: 0
+== CMainGameComponent.h
+engine/CMainGameComponent.h: seen by 2913 rows (405 of them through another row's source) and 28 other headers
+2913
+equiv rc 0
+rows checked 2913 -> differing lines in EQUIV.tsv
+rows that differ: 0
+== CNetworkClient.h
+engine/CNetworkClient.h: seen by 2921 rows (407 of them through another row's source) and 29 other headers
+2921
+equiv rc 0
+rows checked 2921 -> differing lines in EQUIV.tsv
+rows that differ: 0
+== CParticleProgram.h
+engine/CParticleProgram.h: seen by 32 rows (0 of them through another row's source) and 0 other headers
+32
+equiv rc 0
+rows checked 32 -> differing lines in EQUIV.tsv
+rows that differ: 0
+== CTCCombat.h
+engine/CTCCombat.h: seen by 131 rows (28 of them through another row's source) and 0 other headers
+131
+equiv rc 0
+rows checked 131 -> differing lines in EQUIV.tsv
+rows that differ: 0
+== CTCHeroStats.h
+engine/CTCHeroStats.h: seen by 227 rows (18 of them through another row's source) and 0 other headers
+227
+equiv rc 0
+rows checked 227 -> differing lines in EQUIV.tsv
+rows that differ: 0
+== CTCInventoryAbilities.h
+engine/CTCInventoryAbilities.h: seen by 131 rows (23 of them through another row's source) and 0 other headers
+131
+equiv rc 0
+rows checked 131 -> differing lines in EQUIV.tsv
+rows that differ: 0
+== CTCInventoryClothing.h
+engine/CTCInventoryClothing.h: seen by 49 rows (7 of them through another row's source) and 0 other headers
+49
+equiv rc 0
+rows checked 49 -> differing lines in EQUIV.tsv
+rows that differ: 0
+== CThreadedFileManager.h
+engine/CThreadedFileManager.h: seen by 15 rows (2 of them through another row's source) and 0 other headers
+15
+equiv rc 0
+rows checked 15 -> differing lines in EQUIV.tsv
+rows that differ: 0

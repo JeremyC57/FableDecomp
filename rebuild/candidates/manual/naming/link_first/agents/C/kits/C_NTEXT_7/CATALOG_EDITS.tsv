@@ -1,0 +1,17 @@
+address	field	old	new
+004ae9c0	Module	_global	CNetworkClient
+005140a0	Module	_global	std
+006637d0	CompilerFlags	-	/O2 /Oy /W3 /d2inlS20
+007214a0	Module	_Sort_heap<std::pair<long,CTCHeroMorph::CTextureLayer>*,CKeyPairCompareLess<long,CTCHeroMorph	std
+00749d60	Module	_global	CTCCreatureGenerator
+00749dc0	Module	_global	CTCCreatureGenerator
+0077b070	Module	_global	CTCActivationTrigger
+007bed70	Module	_global	NThingShot::CTCShotDefinitionBase
+007bed80	Module	_global	NThingShot::CTCShotDefinitionBase
+007c3000	Module	_global	CTCDrainLife
+00819b10	Module	_global	std
+0081aa50	Module	_global	std
+0081b910	Module	_global	std
+0098e1b0	Module	_global	CThreadedFileManager
+009ac9e0	Module	_global	CDefinitionManager
+009f8c10	Module	_global	CProfileManager

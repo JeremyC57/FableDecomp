@@ -1,0 +1,39 @@
+action	symbol	target	witness	note
+delete	??$__adjust_heap@UElement@N007214a0@@UCKeyPairCompareLess@2@@N007214a0@@YIXPAUElement@0@HHU10@UCKeyPairCompareLess@0@@Z	0071ff00	007214a0	respell_batch C_NTEXT_7: every binder of this spelling is respelt (007214a0)
+delete	?ApplyPenaltyForDeath@CTCHeroExperience_Retail@@QAEXXZ	006d6340	008977f0	respell_batch C_NTEXT_7: every binder of this spelling is respelt (008977f0)
+delete	?ApplyPenaltyForDeath@CTCHeroStats_Retail@@QAEXXZ	0057de14	008977f0	respell_batch C_NTEXT_7: every binder of this spelling is respelt (008977f0)
+delete	?AssignAbilitySwappingPC@CTCInventoryAbilities@@QAEXW4EHeroAbility@@KJPAVCComponent@NUISystem@@1@Z	005f4519	0041e6d3	respell_batch C_NTEXT_7: every binder of this spelling is respelt (0041e6d3)
+delete	?CountSubChunksOfType@C3DMeshFileClothChunk@@QBEKPBD@Z	00aa7ea0	00ac3e00	respell_batch C_NTEXT_7: every binder of this spelling is respelt (00ac3e00)
+delete	?FableHasExtHelper_abfcd0@@YGHPBD@Z	00aa7ea0	00abfcd0	respell_batch C_NTEXT_7: every binder of this spelling is respelt (00abfcd0)
+delete	?GFFrameHook@@YIXXZ	0098e1b0	004189c2	respell_batch C_NTEXT_7: every binder of this spelling is respelt (004189c2)
+delete	?GetNoFramesBeforePlayingIdleAnims@CModeBase@@QAEJW4EMode@@@Z	0073a760	00862780	respell_batch C_NTEXT_7: every binder of this spelling is respelt (00862780)
+delete	?GetNoFramesBeforePlayingWaveAnims@CModeBase@@QAEJW4EMode@@@Z	0073a7d0	00862780	respell_batch C_NTEXT_7: every binder of this spelling is respelt (00862780)
+delete	?IsCompressed@CPixelFormatMethods@@QBE_NXZ	009e3940	009fd2b0	respell_batch C_NTEXT_7: every binder of this spelling is respelt (009fd2b0)
+delete	?IsSigned@CPixelFormatMethods@@QBE_NXZ	009e3970	009fd2b0	respell_batch C_NTEXT_7: every binder of this spelling is respelt (009fd2b0)
+delete	?SetCombatAbility@CTCInterface30@@QAEXM_N@Z	00734210	0089aff0	respell_batch C_NTEXT_7: every binder of this spelling is respelt (0089aff0)
+delete	?Start@CNetworkClient@@QAEXXZ	004ae9c0	004189c2	respell_batch C_NTEXT_7: every binder of this spelling is respelt (004189c2)
+delete	?Tick@CSingleton44C6B0@@QAEXJ@Z	009ac9e0	004189c2	respell_batch C_NTEXT_7: every binder of this spelling is respelt (004189c2)
+delete	?Update@CSystemObjectF8@@QAEXXZ	009f8c10	004189c2	respell_batch C_NTEXT_7: every binder of this spelling is respelt (004189c2)
+delete	?_Push_heap@@YIXPAU?$pair@W4EHeroMorphType@@VCTextureMorphEntry@@@@JJU1@V?$CKeyPairCompareLess@W4EHeroMorphType@@VCTextureMorphEntry@@@@@Z	00819b10	0081aa50	respell_batch C_NTEXT_7: every binder of this spelling is respelt (0081aa50)
+delete	?__adjust_heap@@YIXPAUSKeyedRecord20@@JJU1@UCKeyPairCompareLess@@@Z	0081aa50	0081b910	respell_batch C_NTEXT_7: every binder of this spelling is respelt (0081b910)
+delete	?__adjust_heap@std@@YIXPAU?$pair@JVCTextureMorphEntry@@@1@HHU21@UCKeyPairCompareLess@1@@Z	0081aa50	0081bad0	respell_batch C_NTEXT_7: every binder of this spelling is respelt (0081bad0)
+delete	?__make_heap@std@@YIXPAU?$pair@JVCTextureMorphEntry@@@1@0UCKeyPairCompareLess@1@0PAH@Z	0081bad0	0081d450	respell_batch C_NTEXT_7: every binder of this spelling is respelt (0081bad0,0081d450)
+delete	?__pop_heap@@YIXPAUSTextureMorphPair@@00U1@UCKeyPairCompareLess@@PAH@Z	0081b910	0081c670	respell_batch C_NTEXT_7: every binder of this spelling is respelt (0081c670)
+delete	?__pop_heap@std@@YIXPAU?$pair@JVCTextureMorphEntry@@@1@00U21@UCKeyPairCompareLess@1@PAH@Z	0081b910	0081d450	respell_batch C_NTEXT_7: every binder of this spelling is respelt (0081d450)
+delete	?h_005b4ea8@@YGHHH@Z	005b43a2	005b4ea8	respell_batch C_NTEXT_7: every binder of this spelling is respelt (005b4ea8)
+delete	?sort_heap@std@@YIXPAU?$pair@JVCTextureMorphEntry@@@1@0UCKeyPairCompareLess@1@@Z	0081c670	0081d450	respell_batch C_NTEXT_7: every binder of this spelling is respelt (0081d450)
+add	?WaitForSync@CNetworkClient@@QAEXXZ	004ae9c0	004189c2	respell_batch C_NTEXT_7: the PDB spelling, bound by 004189c2
+add	?ProcessDirtyDiscError@CThreadedFileManager@@SIXXZ	0098e1b0	004189c2	respell_batch C_NTEXT_7: the PDB spelling, bound by 004189c2
+add	?Update@CProfileManager@@QAEXXZ	009f8c10	004189c2	respell_batch C_NTEXT_7: the PDB spelling, bound by 004189c2
+add	?ScrambleDefs@CDefinitionManager@@QAEX_N@Z	009ac9e0	004189c2	respell_batch C_NTEXT_7: the PDB spelling, bound by 004189c2
+add	?AssignAbilitySwappingPC@CTCInventoryAbilities@@QAEXJKJPAVCComponent@NUISystem@@0@Z	005f4519	0041e6d3	respell_batch C_NTEXT_7: the PDB spelling, bound by 0041e6d3
+add	?ApplyPenaltyForDeath@CTCHeroStats@@QAEXXZ	0057de14	0057de14	respell_batch C_NTEXT_7: the PDB spelling, bound by 0057de14
+add	?ApplyPenaltyForDeath@CTCHeroExperience@@QAEXXZ	006d6340	006d6340	respell_batch C_NTEXT_7: the PDB spelling, bound by 006d6340
+add	??$__push_heap@PAU?$pair@W4EHeroMorphType@@VCTextureMorphEntry@@@std@@HU12@V?$CKeyPairCompareLess@W4EHeroMorphType@@VCTextureMorphEntry@@@@@std@@YIXPAU?$pair@W4EHeroMorphType@@VCTextureMorphEntry@@@0@HHU10@V?$CKeyPairCompareLess@W4EHeroMorphType@@VCTextureMorphEntry@@@@@Z	00819b10	00819b10	respell_batch C_NTEXT_7: the PDB spelling, bound by 00819b10
+add	??$__adjust_heap@PAU?$pair@W4EHeroMorphType@@VCTextureMorphEntry@@@std@@HU12@V?$CKeyPairCompareLess@W4EHeroMorphType@@VCTextureMorphEntry@@@@@std@@YIXPAU?$pair@W4EHeroMorphType@@VCTextureMorphEntry@@@0@HHU10@V?$CKeyPairCompareLess@W4EHeroMorphType@@VCTextureMorphEntry@@@@@Z	0081aa50	0081aa50	respell_batch C_NTEXT_7: the PDB spelling, bound by 0081aa50
+add	??$__pop_heap@PAU?$pair@W4EHeroMorphType@@VCTextureMorphEntry@@@std@@U12@V?$CKeyPairCompareLess@W4EHeroMorphType@@VCTextureMorphEntry@@@@H@std@@YIXPAU?$pair@W4EHeroMorphType@@VCTextureMorphEntry@@@0@00U10@V?$CKeyPairCompareLess@W4EHeroMorphType@@VCTextureMorphEntry@@@@PAH@Z	0081b910	0081b910	respell_batch C_NTEXT_7: the PDB spelling, bound by 0081b910
+add	??$__make_heap@PAU?$pair@W4EHeroMorphType@@VCTextureMorphEntry@@@std@@V?$CKeyPairCompareLess@W4EHeroMorphType@@VCTextureMorphEntry@@@@U12@H@std@@YIXPAU?$pair@W4EHeroMorphType@@VCTextureMorphEntry@@@0@0V?$CKeyPairCompareLess@W4EHeroMorphType@@VCTextureMorphEntry@@@@0PAH@Z	0081bad0	0081bad0	respell_batch C_NTEXT_7: the PDB spelling, bound by 0081bad0
+add	??$sort_heap@PAU?$pair@W4EHeroMorphType@@VCTextureMorphEntry@@@std@@V?$CKeyPairCompareLess@W4EHeroMorphType@@VCTextureMorphEntry@@@@@std@@YIXPAU?$pair@W4EHeroMorphType@@VCTextureMorphEntry@@@0@0V?$CKeyPairCompareLess@W4EHeroMorphType@@VCTextureMorphEntry@@@@@Z	0081c670	0081c670	respell_batch C_NTEXT_7: the PDB spelling, bound by 0081c670
+add	?GetNoFramesBeforePlayingWaveAnims@CModeBase@CTCCreatureModeManager@@IAEJW4EMode@NCreatureMode@@@Z	0073a7d0	00862780	respell_batch C_NTEXT_7: the PDB spelling, bound by 00862780
+add	?GetNoFramesBeforePlayingIdleAnims@CModeBase@CTCCreatureModeManager@@IAEJW4EMode@NCreatureMode@@@Z	0073a760	00862780	respell_batch C_NTEXT_7: the PDB spelling, bound by 00862780
+add	?SetBlockPercentageChance@CTCCombat@@QAEXMW4EWeaponClass@@@Z	00734210	0089aff0	respell_batch C_NTEXT_7: the PDB spelling, bound by 0089aff0

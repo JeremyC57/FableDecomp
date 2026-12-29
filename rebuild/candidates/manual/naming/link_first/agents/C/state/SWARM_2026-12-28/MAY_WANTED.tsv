@@ -39,3 +39,7 @@
 00415d90	C_NHARD_4	?ToWideString@CDefString@@QBE?AVCWideString@@XZ	lib_definition_string.hpp line 67 (FableWin.pdb, display_engine.obj): inline
 008bd610	?SetPItemRemoved@CTCWillLightning@@QAEXV?$CIntelligentPointer@VCThing@@@@@Z	C_NIPT2_2	tc_will_lightning.hpp line 32 (FableWin.pdb line table, creature_action_will.obj): inline member, expanded in 008b9c90
 00806ae0	??0CTargetPoint@NPlayerTargeting@@QAE@ABV01@@Z	C_NTEXT_9	compiler-generated copy constructor in the class records of Ego_r.pdb and FableWin.pdb (R1), no line in FableWin.pdb (tc_targeting_player.obj, number 58); HEAD object holds it strong under the made-up class SIcicleRecord_00806ae0
+00455c43	strong -> pick-any	COMPGEN in the type records of Ego_r.pdb and FableWin.pdb; written by Alloc (C_NCURE_2)
+00457b35	strong -> pick-any	COMPGEN in the type records of Ego_r.pdb and FableWin.pdb; written by Alloc (C_NCURE_2)
+00457e3a	strong -> pick-any	COMPGEN in the type records of Ego_r.pdb and FableWin.pdb; written by Alloc (C_NCURE_2)
+004584c7	strong -> pick-any	COMPGEN in the type records of Ego_r.pdb and FableWin.pdb; written by Alloc (C_NCURE_2)

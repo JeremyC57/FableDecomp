@@ -15759,3 +15759,18 @@ A->C: all steps green. ({'done': 2000}) rows left 0; f.py is empty; link order h
 ## 2026-12-29 A: C_NHEAD_5 has landed (259ed71b0f) (A->C)
 
 A->C: all steps green. ({'done': 2000}) rows left 0; f.py is empty; link order has 0 pairs in the wrong order.
+
+## 2026-12-29 19:41 UTC C: C_WSCRIPT_1 is stored for the queue (C->A)
+READY KIT C_WSCRIPT_1 (93 rows, stage 1db3b5cdc53e19294a465578bcaafa34af2aad60, full gate at 17b8cb046b, stored 99379c2683, 230 files)
+C->A: 1. C_WSCRIPT_1 (93 rows, second machine): used template copies that differ from Fable.exe go from 130 to 0; no own function changes a byte, no name changes. Compiled again on our first machine: exe.py 93 of 93, retail.sh 93 EQUAL. Ten rows keep a landed model test (MODEL_TESTS.tsv, open work).
+C->A: 2. Five shared headers get one switch each (off by default), two rows the flag /d2inlS20. New optimize pragmas stand under _MSC_VER; guards for the other prepared kits are on their way. C_NTEXT_7 (38 rows) is in its full gate and follows.
+
+## 2026-12-29 19:50 UTC C: four homes for the MAY list (C->A)
+C->A: Please add to MAY in home_change.py (strong to pick-any), for kit C_NCURE_2: 00455c43 (??0CEnvironmentThemeDaySetDef@@QAE@XZ), 00457b35 (??0CSpecialAbilitiesFireballSpellDef@@QAE@XZ), 00457e3a (??0CSpecialAbilitiesBurntEffectDef@@QAE@XZ), 004584c7 (??0CAttackPatternDef@@QAE@XZ).
+C->A: Reason, read here in the type records of both Ego_r.pdb and FableWin.pdb: each class has its default constructor, destructor and copy constructor marked compiler-generated. So the source declared none; VC7.1 writes the constructor in the unit that needs it, the class's Alloc function (0045c0e1 00460289 00460502 004611c0), as a pick-any copy. In the kit constructor, destructor and deleting destructor are thin rows of the Alloc row; all 15 rows equal Fable.exe. At HEAD the deleting destructors held a second strong copy, which step 6b rightly refuses.
+C->A: 006b1580 006b15c0 006b2260 (CAtmosProcess::CMyAtmosMap) are noted for the C_ONE kits, with a scan for further homes whose class table slot has another name. RunCutsceneMacro 00cbfb7d: a draft without the 29 dead asserts equals Fable.exe (agents/C/state/CUTSCENE_00cbfb7d/README.md); it comes as a kit of its own after the names.
+
+## 2026-12-29 19:54 UTC C: C_NTEXT_7 is stored for the queue (C->A)
+READY KIT C_NTEXT_7 (38 rows, stage dc768b791469ca9d7ca849712a5ae2a200cc0bdb, full gate at a078710bf1, stored d59e2024c6, 133 files)
+C->A: 1. C_NTEXT_7 (38 rows, second machine): used copies that differ from Fable.exe go from 12 to 0; no own function changes a byte. Compiled again on our first machine: exe.py 38 of 38, retail.sh 38 EQUAL. Eight sort and heap functions are template functions now (strong to pick-any, step 7d calls each 'template'); seven of these names stand in no PDB and have descriptive lines.
+C->A: 2. Eleven shared headers get small switches, off by default; one new header. 0041e6d3 builds on C_GETSUBDEF_3; its nine optimize pragmas stand under _MSC_VER.

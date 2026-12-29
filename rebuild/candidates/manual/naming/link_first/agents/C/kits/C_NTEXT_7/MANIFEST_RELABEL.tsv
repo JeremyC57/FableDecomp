@@ -1,0 +1,14 @@
+address	module	name	manifest_name_now	manifest_module_now
+004ae9c0	CNetworkClient	WaitForSync	Nop_ret0_004ae9c0	_global
+005140a0	std	__push_heap	_Push_heap	_global
+007214a0	std	sort_heap	_Sort_heap<std::pair<long,CTCHeroMorph::CTextureLayer>*,CKeyPairCompareLess<long,CTCHeroMorph::_Sort_heap<std::pair<long,CTCHeroMorph::CTextureLayer>*,CKeyPairCompareLess<long,CTCHeroMorph::CTextureLayer>_>	_global
+00749d60	CTCCreatureGenerator	StatRegisterClass	Nop_ret0_00749d60	_global
+00749dc0	CTCCreatureGenerator	AreAllCreaturesAlive	ReturnFalse_ret0_00749dc0	_global
+0077b070	CTCActivationTrigger	SetPTCReceptor	SetMember_dword0xc_0077b070	_global
+007c3000	CTCDrainLife	CancelMove	Nop_ret0_007c3000	_global
+00819b10	std	__push_heap	_Push_heap	_global
+0081aa50	std	__adjust_heap	_Adjust_heap	_global
+0081b910	std	__pop_heap	__pop_heap	_global
+0098e1b0	CThreadedFileManager	ProcessDirtyDiscError	Nop_ret0_0098e1b0	_global
+009ac9e0	CDefinitionManager	ScrambleDefs	Nop_ret4_009ac9e0	_global
+009f8c10	CProfileManager	Update	Nop_ret0_009f8c10	_global

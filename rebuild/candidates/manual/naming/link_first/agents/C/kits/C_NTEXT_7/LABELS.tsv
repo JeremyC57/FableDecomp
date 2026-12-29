@@ -1,0 +1,16 @@
+address	name	evidence
+004ae9c0	CNetworkClient::WaitForSync	Ego_r.pdb and FableWin.pdb
+005140a0	std::__push_heap	STLport 4.6 member on the proven element types
+007214a0	std::sort_heap	FableWin.pdb
+00749d60	CTCCreatureGenerator::StatRegisterClass	Ego_r.pdb and FableWin.pdb
+00749dc0	CTCCreatureGenerator::AreAllCreaturesAlive	Ego_r.pdb and FableWin.pdb
+0077b070	CTCActivationTrigger::SetPTCReceptor	Ego_r.pdb and FableWin.pdb
+007bed70	NThingShot::CTCShotDefinitionBase::IsKnockDown	Ego_r.pdb and FableWin.pdb
+007bed80	NThingShot::CTCShotDefinitionBase::IsDecapitate	Ego_r.pdb and FableWin.pdb
+007c3000	CTCDrainLife::CancelMove	Ego_r.pdb and FableWin.pdb
+00819b10	std::__push_heap	STLport 4.6 member on the proven element types
+0081aa50	std::__adjust_heap	STLport 4.6 member on the proven element types
+0081b910	std::__pop_heap	STLport 4.6 member on the proven element types
+0098e1b0	CThreadedFileManager::ProcessDirtyDiscError	Ego_r.pdb and FableWin.pdb
+009ac9e0	CDefinitionManager::ScrambleDefs	Ego_r.pdb and FableWin.pdb
+009f8c10	CProfileManager::Update	Ego_r.pdb and FableWin.pdb
