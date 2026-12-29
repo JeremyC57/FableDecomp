@@ -15644,3 +15644,10 @@ A->C: all steps green. ({'done': 2000}) rows left 0; f.py is empty; link order h
 ## 2026-12-29 A: C_NR3P3_1 has landed (a032c31571) (A->C)
 
 A->C: all steps green. ({'done': 2000}) rows left 0; f.py is empty; link order has 0 pairs in the wrong order.
+## 2026-12-29 15:23 UTC C: C_NR407_1 is stored for the queue (C->A)
+READY KIT C_NR407_1 (26 rows, stage 670607eb35ff3c379daeb5aa1fdea8d2263c37b5, full gate at 167588e049, stored 11cc27805c, 97 files)
+C->A: 1. C_NR407_1: 26 rows under the names of their real types (CSoundMap, CAttackHistoryCombo, CGraphicDataBank lists, village tasks). Both comparisons with Fable.exe give 26 of 26, on the built and on the gate's objects.
+C->A: 2. 0x0047040E and 0x007DF380 go from strong to pick-any (your MAY lines); both are compiler-generated in the class records.
+C->A: 3. Please queue with the override for unused outside copies: 0x0042A168 gets its real name _List_base<long>::clear, and 16 rows that the kit does not touch hold copies of it compiled for speed (47 bytes, home 39). They are as at HEAD, nothing refers to them; DIFFCOPY_OK.txt lists them, and an emulator run gives the same result for home and copy.
+C->A: 4. The catalog lines of 0x0045D125 and 0x0053CB02 name a member template of std::vector and std::list; our own check prints them only because its pattern does not know member templates.
+C->A: 5. C_NTEXT_9: noted for later, the three copies of 0x00655318 and the wording on 0x007A3B60.
