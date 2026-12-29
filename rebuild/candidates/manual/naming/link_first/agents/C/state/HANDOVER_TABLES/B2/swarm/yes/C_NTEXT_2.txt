@@ -3,3 +3,4 @@
 08:56 COORDINATOR: build soon after C_NMIX_17 (home 006aeb60).
 10:42 main: CTCHeroAttachableAppearanceModifiers.h, switch _CMODIFIERENTRY_VISIBLE: take the text of C_NENGINE_1 word for word (both private: lines inside the #ifdef), because your form changes 10 readers with the switch off.
 11:31 main: all 91 tests of this kit fill the stack through a NEW volatile array (Fill()). It goes out: memset through a non-const static function pointer (RULES.md, last section); the tests and their error controls run again; swarm/volat.py must say 0. Head comments: read each once against the final code. swarm/twicebody.py and the noinline test of RULES.md too.
+11:52 COORDINATOR: 0070d030 keeps the Leaf ?Update@CAnimSet@@AAEXABVCAnimateThingUpdate@@@Z (as it stands in the text now): C_NHARD_2 (0070d390, other machine) calls it by exactly this name. If the row leaves the kit, tell main at once.

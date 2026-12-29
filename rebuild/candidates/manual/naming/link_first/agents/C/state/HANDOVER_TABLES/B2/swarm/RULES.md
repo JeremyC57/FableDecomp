@@ -163,3 +163,6 @@ Take every `__declspec(noinline)` and `#pragma auto_inline` line of an own sourc
 ## Added 11:31 (coordinator): no new volatile in tests, head comments
 - Tests need no `volatile` (docs/pipeline/ASM_RULES.md). Fill the stack with memset in a function of its own, called through a non-const static function pointer. Check: `python3 $S/swarm/volat.py KITINPUT TREE` must say 0 and 0.
 - Last step of every kit: read each head comment once against the final code (locals, calls and helpers of the old text).
+
+## Added 11:52 (coordinator): error control and field offsets
+The control changes field offsets of BOTH lengths, one byte and four (another machine's tool had only the one-byte ones). Our scripts (objmut.py, objmut2.py, rt*.py, ctl.py) do; a new script must too. Offsets from esp / ebp that a script leaves out are named in the README.
