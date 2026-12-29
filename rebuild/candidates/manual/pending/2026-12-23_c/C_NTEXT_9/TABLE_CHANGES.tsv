@@ -1,0 +1,103 @@
+action	symbol	target	witness	note
+delete	??$iter_swap@PAVCProng@CDefendingCombatantInfo@@PAV12@@std@@YIXPAVCProng@CDefendingCombatantInfo@@0@Z	006f15e0	006f2b30	respell_batch C_NTEXT_9: every binder of this spelling is respelt (006f2b30)
+delete	??0CCombatAction_StabThing@@QAE@PAVCThingCreatureBase@@PAVCThing@@@Z	0094e5f0	009624d0	respell_batch C_NTEXT_9: every binder of this spelling is respelt (009624d0)
+delete	??0CElement28_00806ae0@@QAE@ABU0@@Z	00806ae0	00809970	respell_batch C_NTEXT_9: every binder of this spelling is respelt (00809970)
+delete	??1CThreadedFileManager@@QAE@XZ	0098e690	0122a4d0	respell_batch C_NTEXT_9: every binder of this spelling is respelt (0122a4d0)
+delete	??9CCharStringMethods@@QBE_NPBD@Z	0099e960	00897630	respell_batch C_NTEXT_9: every binder of this spelling is respelt (00897630)
+delete	?AIAction_CombatPerformActionAndWait@CAIStateGroupBase@@QAEJPAVCCombatActionBase@@_N@Z	0097da40	009624d0	respell_batch C_NTEXT_9: every binder of this spelling is respelt (009624d0)
+delete	?Activate@CTCTrap_Retail@@QAEXXZ	00787c07	00895130	respell_batch C_NTEXT_9: every binder of this spelling is respelt (00895130)
+delete	?CThreadedFileManager_dtor@@YIXPAVCThreadedFileManager@@@Z	0098e690	00991330	respell_batch C_NTEXT_9: every binder of this spelling is respelt (00991330)
+delete	?ClearGameMaps@CThingMapManager@NThingMap@@QAEXXZ	006380c0	00638540	respell_batch C_NTEXT_9: every binder of this spelling is respelt (00638540)
+delete	?Do_744730@@YIXPAVCTCPerceiveThing@@@Z	00744730	007449e0	respell_batch C_NTEXT_9: every binder of this spelling is respelt (007449e0)
+delete	?FinalInsertionSort_007593c0@@YIXPAUSElement44@@0USCompare@@@Z	007593c0	007597c0	respell_batch C_NTEXT_9: every binder of this spelling is respelt (007597c0)
+delete	?FindIfCookingPot@@YI?AUSThingListIterator@@U1@0UCIsCookingPot@@@Z	00945fd0	00945a90	respell_batch C_NTEXT_9: every binder of this spelling is respelt (00945a90)
+delete	?FindIfFreeChair@@YI?AUSThingListIterator@@U1@0UCIsFreeChairInBuilding@@@Z	00946020	00945b10	respell_batch C_NTEXT_9: every binder of this spelling is respelt (00945b10)
+delete	?ForceReset@CAIBrain@@QAE_NPAVCBrainOutput@@@Z	0088ba40	008326a0	respell_batch C_NTEXT_9: every binder of this spelling is respelt (008326a0,0088ba40)
+delete	?ForceReset@CAIBrain_0088bb60@@QAE_NPAVCBrainOutput@@@Z	0088ba40	0088bb60	respell_batch C_NTEXT_9: every binder of this spelling is respelt (0088bb60)
+delete	?FreeBarPoint@CTCBarPoints@@QAEXJ@Z	007ba4f0	00949320	respell_batch C_NTEXT_9: every binder of this spelling is respelt (00949320)
+delete	?GetCurrentMode@CModeComponent@@QAEPAUCMode@@XZ	0073a6e0	006e3180	respell_batch C_NTEXT_9: every binder of this spelling is respelt (006e3180)
+delete	?GetCurrentMode@CTCCreatureModeManager@@QBEAAVCModeBase@NCreatureMode@@XZ	0073a6e0	0080e400	respell_batch C_NTEXT_9: every binder of this spelling is respelt (007fda20,0080e400)
+delete	?GetDeedEffectsDef@CTCHeroOpinionDeedLog@@QAE?AV?$CDefPointer@VCOpinionDeedEffectsDef@@@@J@Z	006c5630	0095fed0	respell_batch C_NTEXT_9: every binder of this spelling is respelt (0095fed0)
+delete	?GetEvent@CTCEntityEvents@@QAE_NPAPBVCEventHitBy@NEntityEvents@@ABV?$CFilter_Bind2@UCIsHitEventHitByRanged@NEntityEvents@@VCIsEventCreatedAfter@2@@@@Z	0095c680	0095a7d0	respell_batch C_NTEXT_9: every binder of this spelling is respelt (0095a7d0)
+delete	?GetEvent@CTCEntityEvents@@QAE_NPAPBVCEventHitBy@NEntityEvents@@ABV?$CFilter_Bind2@VCIsHitEventHitByMelee@NEntityEvents@@VCIsEventCreatedAfter@2@@@@Z	0095c720	0095a7d0	respell_batch C_NTEXT_9: every binder of this spelling is respelt (0095a7d0)
+delete	?GetMaxSize@COldFileFormatHeightMapCell6@@SIJJJ@Z	00826560	008275b0	respell_batch C_NTEXT_9: every binder of this spelling is respelt (008275b0)
+delete	?GetObject@CTCEpicSpellTarget@@QBEPAUCTypedObject@@XZ	0073a6e0	006a8d30	respell_batch C_NTEXT_9: every binder of this spelling is respelt (006a8d30)
+delete	?GetRelativePathName@@YI?AVCCharString@@ABV1@0@Z	00998570	00ae8810	respell_batch C_NTEXT_9: every binder of this spelling is respelt (00ae8810)
+delete	?GetTexture@CRegionMinimap@@QBEPAVCTexture@@XZ	0066caf0	00829d90	respell_batch C_NTEXT_9: every binder of this spelling is respelt (00829d90)
+delete	?HasEvent@CTCEntityEvents@@QBE_NABVCIsEventOfTypeCreatedAfter@NEntityEvents@@@Z	00956650	00954c60	respell_batch C_NTEXT_9: every binder of this spelling is respelt (00954c60)
+delete	?HasMode@CTCCreatureModeManager@@QAE_NJ@Z	0073a8a0	009624d0	respell_batch C_NTEXT_9: every binder of this spelling is respelt (009624d0)
+delete	?InsertGrow@CRetailVector_CElement28_00806ae0@@QAEXPAUCElement28_00806ae0@@ABU2@ABUSScalarTag@@K_N@Z	008092d0	00809970	respell_batch C_NTEXT_9: every binder of this spelling is respelt (00809970)
+delete	?IntrosortLoop_00759660@@YIXPAUSElement44@@00JUSCompare@@@Z	00759660	007597c0	respell_batch C_NTEXT_9: every binder of this spelling is respelt (007597c0)
+delete	?IsOverlappingCells@CThingMapManager@@QAE_NPAVCTCMapwho@@ABVC3DVector@@@Z	00637f40	0071a6d0	respell_batch C_NTEXT_9: every binder of this spelling is respelt (0071a6d0)
+delete	?LowerBound@?$CVectorMap@W4EBodyLocation@@VCEntry@CWoundMorphs@@V?$CKeyPairCompareLess@W4EBodyLocation@@VCEntry@CWoundMorphs@@@@@@QBEPAU?$pair@W4EBodyLocation@@VCEntry@CWoundMorphs@@@std@@ABW4EBodyLocation@@@Z	00758470	00757870	respell_batch C_NTEXT_9: every binder of this spelling is respelt (00757870)
+delete	?OnActionUse@CTCTavernBar@@QAEXJ@Z	007ba4f0	007ba8c0	respell_batch C_NTEXT_9: every binder of this spelling is respelt (007ba8c0)
+delete	?Reset@CTCTrap@@QAEXXZ	00787c07	0097b780	respell_batch C_NTEXT_9: every binder of this spelling is respelt (0097b780)
+delete	?ShouldPlayUnsheatheWeaponAction@@YI_NPAVCThing@@W4EUnsheatheWeaponType@@PA_N2@Z	008b7cf0	008b7ed0	respell_batch C_NTEXT_9: every binder of this spelling is respelt (008b7ed0)
+delete	?SortEntries@@YIXPAUCEntryPair@CWoundMorphs@@0UCCompare@2@@Z	007597c0	00757990	respell_batch C_NTEXT_9: every binder of this spelling is respelt (00757990)
+delete	?ToLower@CCharStringLowerView@@QBE?AVCCharString@@XZ	0099ed10	009ccdf0	respell_batch C_NTEXT_9: every binder of this spelling is respelt (009ccdf0)
+delete	?TransferBinaryOut@?$CPersistTraits@V?$CIntelligentPointer@VCThing@@@@@@QAEXPAVCDataOutputStream@@ABV?$CIntelligentPointer@VCThing@@@@@Z	006c52d0	006c9a10	respell_batch C_NTEXT_9: every binder of this spelling is respelt (006c9a10)
+delete	?UpperBound@?$CVectorMap@W4EBodyLocation@@VCEntry@CWoundMorphs@@V?$CKeyPairCompareLess@W4EBodyLocation@@VCEntry@CWoundMorphs@@@@@@QBEPAU?$pair@W4EBodyLocation@@VCEntry@CWoundMorphs@@@std@@ABW4EBodyLocation@@@Z	00758570	00757870	respell_batch C_NTEXT_9: every binder of this spelling is respelt (00757870)
+delete	?WalkToPoint@CAIStateGroup_GoToPub@@QAE_NPAVC3DVector@@PAVCRightHandedSet@@@Z	0094a6d0	0094aac0	respell_batch C_NTEXT_9: every binder of this spelling is respelt (0094aac0)
+delete	?_M_erase@?$_Rb_tree@_KU?$pair@$$CB_KPAVCThingCreatureBase@@@std@@U?$_Select1st@U?$pair@$$CB_KPAVCThingCreatureBase@@@std@@@2@U?$less@_K@2@V?$allocator@U?$pair@$$CB_KPAVCThingCreatureBase@@@std@@@2@@std@@QAEXPAU?$_Rb_tree_node@U?$pair@$$CB_KPAVCThingCreatureBase@@@std@@@2@@Z	006efc70	006f1bf0	respell_batch C_NTEXT_9: every binder of this spelling is respelt (006f1bf0)
+delete	?_M_push_back_aux_v@?$deque@U?$pair@VCCharString@@J@std@@@std@@IAEXABU?$pair@VCCharString@@J@2@@Z	006569da	00656e0c	respell_batch C_NTEXT_9: every binder of this spelling is respelt (006569da,00656e0c)
+delete	?_M_reallocate_map@?$deque@U?$pair@VCCharString@@J@std@@V?$allocator@U?$pair@VCCharString@@J@std@@@2@@std@@QAEXI_N@Z	00656082	0065676f	respell_batch C_NTEXT_9: every binder of this spelling is respelt (00656082,0065676f)
+delete	?_M_reserve_map_at_back@?$deque@U?$pair@VCCharString@@J@std@@@std@@IAEXI@Z	0065676f	006569da	respell_batch C_NTEXT_9: every binder of this spelling is respelt (006569da)
+delete	?__adjust_heap@@YIXPAPAVCThing@@HHPAV1@VCThingCompare_NearestToPos@@@Z	007a34a0	007a3b60	respell_batch C_NTEXT_9: every binder of this spelling is respelt (007a3b60)
+delete	?__copy@@YIPAVCoin@@PAV1@00ABUrandom_access_iterator_tag@@PAH@Z	008f02e0	008ef950	respell_batch C_NTEXT_9: every binder of this spelling is respelt (008ef950)
+delete	?__copy_backward@@YIPAVCTargetPoint@NPlayerTargeting@@PAV12@00ABUrandom_access_iterator_tag@@PAJ@Z	008076d0	0080aa60	respell_batch C_NTEXT_9: every binder of this spelling is respelt (0080aa60)
+delete	?__unguarded_linear_insert@@YIXPAVCTargetPoint@NPlayerTargeting@@V12@VCThingCompare_BestForTargeting2@@@Z	0080a340	0080aa60	respell_batch C_NTEXT_9: every binder of this spelling is respelt (0080aa60)
+delete	?detach_helper@@YIXPAUSub@@@Z	00655a2e	006463f0	respell_batch C_NTEXT_9: every binder of this spelling is respelt (006463f0)
+delete	?g_TargetingFlag_013baf20@@3_NA	013baf20	00802370	respell_batch C_NTEXT_9: every binder of this spelling is respelt (00802370)
+delete	?g_TargetingFlag_013baf21@@3_NA	013baf21	00802370	respell_batch C_NTEXT_9: every binder of this spelling is respelt (00802370)
+delete	?resize@CEntryVector@CWoundMorphs@@QAEXKABUCEntryPair@2@@Z	007595f0	00757990	respell_batch C_NTEXT_9: every binder of this spelling is respelt (00757990)
+delete	?resize@CGameMapCellVector@NThingMap@@QAEXI@Z	00639810	00638540	respell_batch C_NTEXT_9: every binder of this spelling is respelt (00638540)
+delete	?sort@@YIXPAU?$pair@W4EBodyLocation@@VCEntry@CWoundMorphs@@@std@@0V?$CKeyPairCompareLess@W4EBodyLocation@@VCEntry@CWoundMorphs@@@@@Z	007597c0	00757870	respell_batch C_NTEXT_9: every binder of this spelling is respelt (00757870,00757930)
+add	?IsToBePlacedInMapwho@CThingMapManager@NThingMap@@QBE_NABVCTCMapwho@@ABVC3DVector@@@Z	00637f40	00637f40	respell_batch C_NTEXT_9: the PDB spelling, bound by 00637f40
+add	?Clear@CThingMapManager@NThingMap@@IAEXXZ	006380c0	006380c0	respell_batch C_NTEXT_9: the PDB spelling, bound by 006380c0
+add	?resize@?$vector@VCThingMapInfo@CThingMapManager@NThingMap@@V?$allocator@VCThingMapInfo@CThingMapManager@NThingMap@@@std@@@std@@QAEXI@Z	00639810	00638540	respell_batch C_NTEXT_9: the PDB spelling, bound by 00638540
+add	??0?$CIntelligentPointer@VCParticleEmitter@NParticleEngine@@@@QAE@XZ	00654893	00654893	respell_batch C_NTEXT_9: the PDB spelling, bound by 00654893
+add	?_M_reallocate_map@?$deque@U?$pair@VCCharString@@J@std@@V?$allocator@U?$pair@VCCharString@@J@std@@@2@@std@@IAEXI_N@Z	00656082	00656082	respell_batch C_NTEXT_9: the PDB spelling, bound by 00656082
+add	?_M_reserve_map_at_back@?$deque@U?$pair@VCCharString@@J@std@@V?$allocator@U?$pair@VCCharString@@J@std@@@2@@std@@IAEXI@Z	0065676f	0065676f	respell_batch C_NTEXT_9: the PDB spelling, bound by 0065676f
+add	?_M_push_back_aux_v@?$deque@U?$pair@VCCharString@@J@std@@V?$allocator@U?$pair@VCCharString@@J@std@@@2@@std@@IAEXABU?$pair@VCCharString@@J@2@@Z	006569da	006569da	respell_batch C_NTEXT_9: the PDB spelling, bound by 006569da
+add	?push_back@?$deque@U?$pair@VCCharString@@J@std@@V?$allocator@U?$pair@VCCharString@@J@std@@@2@@std@@QAEXABU?$pair@VCCharString@@J@2@@Z	00656e0c	00656e0c	respell_batch C_NTEXT_9: the PDB spelling, bound by 00656e0c
+add	??0?$CIntelligentPointer@VCThingMarker@@@@QAE@ABV0@@Z	0065d83e	0065d83e	respell_batch C_NTEXT_9: the PDB spelling, bound by 0065d83e
+add	?GetRegionMinimapTexture@CRegionMinimap@@QAEPAVCTexture@@XZ	0066caf0	0066caf0	respell_batch C_NTEXT_9: the PDB spelling, bound by 0066caf0
+add	??0?$CIntelligentPointer@VCThingMarker@@@@QAE@XZ	006b2500	006b2500	respell_batch C_NTEXT_9: the PDB spelling, bound by 006b2500
+add	?TransferBinaryOut@?$CPersistTraits@V?$CIntelligentPointer@VCThing@@@@@@QAEXAAVCDataOutputStream@@AAV?$CIntelligentPointer@VCThing@@@@@Z	006c52d0	006c52d0	respell_batch C_NTEXT_9: the PDB spelling, bound by 006c52d0
+add	?LowerBound@?$CVectorMap@W4EBodyLocation@@VCEntry@CWoundMorphs@@V?$CKeyPairCompareLess@W4EBodyLocation@@VCEntry@CWoundMorphs@@@@@@QBEPBU?$pair@W4EBodyLocation@@VCEntry@CWoundMorphs@@@std@@ABW4EBodyLocation@@@Z	00758470	00757870	respell_batch C_NTEXT_9: the PDB spelling, bound by 00757870
+add	?UpperBound@?$CVectorMap@W4EBodyLocation@@VCEntry@CWoundMorphs@@V?$CKeyPairCompareLess@W4EBodyLocation@@VCEntry@CWoundMorphs@@@@@@QBEPBU?$pair@W4EBodyLocation@@VCEntry@CWoundMorphs@@@std@@ABW4EBodyLocation@@@Z	00758570	00757870	respell_batch C_NTEXT_9: the PDB spelling, bound by 00757870
+add	??$__final_insertion_sort@PAU?$pair@W4EBodyLocation@@VCEntry@CWoundMorphs@@@std@@V?$CKeyPairCompareLess@W4EBodyLocation@@VCEntry@CWoundMorphs@@@@@std@@YIXPAU?$pair@W4EBodyLocation@@VCEntry@CWoundMorphs@@@0@0V?$CKeyPairCompareLess@W4EBodyLocation@@VCEntry@CWoundMorphs@@@@@Z	007593c0	007597c0	respell_batch C_NTEXT_9: the PDB spelling, bound by 007597c0
+add	?ManualActivate@CTCTrapBase@@QAEXXZ	00787c07	00787c07	respell_batch C_NTEXT_9: the PDB spelling, bound by 00787c07
+add	??RCThingFilter_IsAffectedByObstructions@?A0x173e77ef@@QBE_NABVCThing@@@Z	007fda20	007fda20	respell_batch C_NTEXT_9: the PDB spelling, bound by 007fda20
+add	??$__copy_backward@PAVCTargetPoint@NPlayerTargeting@@PAV12@H@std@@YIPAVCTargetPoint@NPlayerTargeting@@PAV12@00ABUrandom_access_iterator_tag@0@PAH@Z	008076d0	008076d0	respell_batch C_NTEXT_9: the PDB spelling, bound by 008076d0
+add	?push_back@?$vector@VCTargetPoint@NPlayerTargeting@@V?$allocator@VCTargetPoint@NPlayerTargeting@@@std@@@std@@QAEXABVCTargetPoint@NPlayerTargeting@@@Z	00809970	00809970	respell_batch C_NTEXT_9: the PDB spelling, bound by 00809970
+add	??$find_if@PAU?$pair@V?$CIntelligentPointer@VCThing@@@@J@std@@VCIsFirstElementEqualTo@?A0xee23666a@@@std@@YIPAU?$pair@V?$CIntelligentPointer@VCThing@@@@J@0@PAU10@0VCIsFirstElementEqualTo@?A0xee23666a@@@Z	0080e2a0	0080e2a0	respell_batch C_NTEXT_9: the PDB spelling, bound by 0080e2a0
+add	??RCThingFilter_IsThrownByExplosion@?A0xadee8dee@@QBE_NABVCThing@@@Z	0080e400	0080e400	respell_batch C_NTEXT_9: the PDB spelling, bound by 0080e400
+add	?GetMaxSize@?$CReplaceSerialise@VCOldFileFormatHeightMapCell6@@VCOldFileFormatHeightMapCell5@@@@SIJJJ@Z	00826560	008275b0	respell_batch C_NTEXT_9: the PDB spelling, bound by 008275b0
+add	?ForceReset@CAIBrain@@QAE_NAAVCBrainOutput@@@Z	0088ba40	008326a0	respell_batch C_NTEXT_9: the PDB spelling, bound by 008326a0
+add	?SetTrapAsActive@CGameScriptInterface@@UBEXABVCScriptThing@@_N@Z	00895130	00895130	respell_batch C_NTEXT_9: the PDB spelling, bound by 00895130
+add	?GetPreviouslyWieldedRangedWeaponName@CGameScriptInterface@@UBE_NAAVCCharString@@@Z	00897630	00897630	respell_batch C_NTEXT_9: the PDB spelling, bound by 00897630
+add	??0?$CIntelligentPointer@VCThingDeadCreature@@@@QAE@XZ	008fe971	008fe971	respell_batch C_NTEXT_9: the PDB spelling, bound by 008fe971
+add	??0?$CIntelligentPointer@VCVillageTaskTorch@@@@QAE@XZ	008fe995	008fe995	respell_batch C_NTEXT_9: the PDB spelling, bound by 008fe995
+add	??0?$CIntelligentPointer@VCVillageTaskPatrol@@@@QAE@XZ	008fe9a7	008fe9a7	respell_batch C_NTEXT_9: the PDB spelling, bound by 008fe9a7
+add	??0?$CIntelligentPointer@VCVillageTaskCarryCrate@@@@QAE@XZ	008fe9ef	008fe9ef	respell_batch C_NTEXT_9: the PDB spelling, bound by 008fe9ef
+add	??0?$CIntelligentPointer@VCVillageTaskCrowd@@@@QAE@XZ	008fea01	008fea01	respell_batch C_NTEXT_9: the PDB spelling, bound by 008fea01
+add	??0?$CIntelligentPointer@$$CBVCMessageEvent@@@@QAE@XZ	008fea13	008fea13	respell_batch C_NTEXT_9: the PDB spelling, bound by 008fea13
+add	??0?$CIntelligentPointer@$$CBVCMessageEvent@@@@QAE@PBVCMessageEvent@@@Z	0090ed40	0090ed40	respell_batch C_NTEXT_9: the PDB spelling, bound by 0090ed40
+add	??0?$CIntelligentPointer@VCThingDeadCreature@@@@QAE@PAVCThingDeadCreature@@@Z	00936750	00936750	respell_batch C_NTEXT_9: the PDB spelling, bound by 00936750
+add	??0?$CIntelligentPointer@VCVillageTaskTorch@@@@QAE@PAVCVillageTaskTorch@@@Z	0093e7e0	0093e7e0	respell_batch C_NTEXT_9: the PDB spelling, bound by 0093e7e0
+add	??0?$CIntelligentPointer@VCVillageTaskPatrol@@@@QAE@PAVCVillageTaskPatrol@@@Z	0093ed30	0093ed30	respell_batch C_NTEXT_9: the PDB spelling, bound by 0093ed30
+add	??1CAIFilter_ShouldStillBeWorkingInWarehouse@@QAE@XZ	009439d0	009439d0	respell_batch C_NTEXT_9: the PDB spelling, bound by 009439d0
+add	??0?$CIntelligentPointer@VCVillageTaskCarryCrate@@@@QAE@PAVCVillageTaskCarryCrate@@@Z	00943a10	00943a10	respell_batch C_NTEXT_9: the PDB spelling, bound by 00943a10
+add	??0?$CIntelligentPointer@VCVillageTaskCarryCrate@@@@QAE@ABV0@@Z	00943a30	00943a30	respell_batch C_NTEXT_9: the PDB spelling, bound by 00943a30
+add	??$find_if@U?$_List_iterator@V?$CIntelligentPointer@VCThing@@@@U?$_Const_traits@V?$CIntelligentPointer@VCThing@@@@@std@@@std@@VCIsCookingPot@?A0x9f870b53@@@std@@YI?AU?$_List_iterator@V?$CIntelligentPointer@VCThing@@@@U?$_Const_traits@V?$CIntelligentPointer@VCThing@@@@@std@@@0@U10@0VCIsCookingPot@?A0x9f870b53@@@Z	00945fd0	00945a90	respell_batch C_NTEXT_9: the PDB spelling, bound by 00945a90
+add	??$find_if@U?$_List_iterator@V?$CIntelligentPointer@VCThing@@@@U?$_Const_traits@V?$CIntelligentPointer@VCThing@@@@@std@@@std@@VCIsSeatWithSpaceOwnedBy@?A0x22e742d7@@@std@@YI?AU?$_List_iterator@V?$CIntelligentPointer@VCThing@@@@U?$_Const_traits@V?$CIntelligentPointer@VCThing@@@@@std@@@0@U10@0VCIsSeatWithSpaceOwnedBy@?A0x22e742d7@@@Z	00946020	00945b10	respell_batch C_NTEXT_9: the PDB spelling, bound by 00945b10
+add	?WalkToPoint@CAIStateGroup_GoToPub@@IAE_NABVC3DVector@@ABVCRightHandedSet@@@Z	0094a6d0	0094a6d0	respell_batch C_NTEXT_9: the PDB spelling, bound by 0094a6d0
+add	??$HasEvent@VCIsEventOfTypeCreatedAfter@NEntityEvents@@@CTCEntityEvents@@QBE_NABVCIsEventOfTypeCreatedAfter@NEntityEvents@@@Z	00956650	00954c60	respell_batch C_NTEXT_9: the PDB spelling, bound by 00954c60
+add	??$GetEvent@$$CBVCEventHitBy@NEntityEvents@@V?$CFilter_Bind2@VCIsHitEventHitByShot@NEntityEvents@@VCIsEventCreatedAfter@2@@@@CTCEntityEvents@@QBE_NPAPBVCEventHitBy@NEntityEvents@@ABV?$CFilter_Bind2@VCIsHitEventHitByShot@NEntityEvents@@VCIsEventCreatedAfter@2@@@@Z	0095c680	0095a7d0	respell_batch C_NTEXT_9: the PDB spelling, bound by 0095a7d0
+add	??$GetEvent@$$CBVCEventHitBy@NEntityEvents@@V?$CFilter_Bind2@VCIsHitEventHitByMelee@NEntityEvents@@VCIsEventCreatedAfter@2@@@@CTCEntityEvents@@QBE_NPAPBVCEventHitBy@NEntityEvents@@ABV?$CFilter_Bind2@VCIsHitEventHitByMelee@NEntityEvents@@VCIsEventCreatedAfter@2@@@@Z	0095c720	0095a7d0	respell_batch C_NTEXT_9: the PDB spelling, bound by 0095a7d0
+add	?IsStillValid@CAIStateGroup_DeedReactionRoot@@UBE_NXZ	0095fed0	0095fed0	respell_batch C_NTEXT_9: the PDB spelling, bound by 0095fed0
+add	?Cleanup@CAIStateGroup_ScorpionKing@@UAEXXZ	0097b780	0097b780	respell_batch C_NTEXT_9: the PDB spelling, bound by 0097b780
+add	??_GCThreadedFileManager@@UAEPAXI@Z	00991330	00991330	respell_batch C_NTEXT_9: the PDB spelling, bound by 00991330
+add	??1CThreadedFileManager@@UAE@XZ	0098e690	00991330	respell_batch C_NTEXT_9: the PDB spelling, bound by 00991330
+add	?GetRelativeFilePath@CAFile@@SI?AVCCharString@@ABV2@0@Z	00998570	00ae8810	respell_batch C_NTEXT_9: the PDB spelling, bound by 00ae8810
