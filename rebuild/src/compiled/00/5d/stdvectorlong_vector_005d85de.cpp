@@ -14,7 +14,6 @@
 // Port (agent DEF34): was a row-local std::vector<long> model whose self ??0?$vector@JV?$allocator@J@std@@@std@@QAE@ABV01@@Z is also
 //   0x00514160's (T3 nf345) and whose callee spelling bound _Vector_base<long> at 0x005D82F3 (DEF33 NAME_FIXES). Now the shared
 //   stlport/fable_containers.h vector, element from engine/NUISystem_CComponent.h; explicit instantiation of the copy constructor only.
-#pragma optimize("y", off)
 #pragma optimize("s", on)
 #include "rebuild_abi.h"
 #define FABLE_RETAIL_STLP_COPY_TRIVIAL_OUTOFLINE

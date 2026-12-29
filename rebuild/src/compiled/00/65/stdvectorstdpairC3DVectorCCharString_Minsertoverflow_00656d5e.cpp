@@ -9,11 +9,11 @@
 //   TU (the K102 shape with the copy/fill helpers out of line: their STLport bodies sit in this TU as noinline stand-ins, as in
 //   the landed 0x007B6EF0 / 0x005BC0FB rows, so VC7.1 homes each tag in the top byte of the atEnd slot [ebp+1Bh]).
 #include "fable_compiler.h"
-#pragma optimize("y", off)
 #pragma optimize("s", on)
 extern "C" void* __cdecl malloc(unsigned int bytes);                                   // 0x00BFEA0E
 inline void* operator new(unsigned int, void* where) { return where; }
-class CCharString { public: void* PStringData; };
+#define FABLE_RETAIL_CCHARSTRING
+#include "fable_string.h"
 #include "engine/C3DVector.h"
 namespace std {
 template <class _T1, class _T2> struct pair {

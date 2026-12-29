@@ -1,0 +1,6 @@
+??$_Construct@U?$pair@JW4EHeroAbility@@@std@@U12@@std@@YAXPAU?$pair@JW4EHeroAbility@@@0@ABU10@@Z
+??$max@I@std@@YAABIABI0@Z
+??0?$pair@JW4EHeroAbility@@@std@@QAE@ABU01@@Z
+?_M_set@?$vector@U?$pair@JW4EHeroAbility@@@std@@V?$allocator@U?$pair@JW4EHeroAbility@@@std@@@2@@std@@IAEXPAU?$pair@JW4EHeroAbility@@@2@00@Z
+?allocate@?$allocator@U?$pair@JW4EHeroAbility@@@std@@@std@@QAEPAU?$pair@JW4EHeroAbility@@@2@I@Z
+?deallocate@?$allocator@U?$pair@JW4EHeroAbility@@@std@@@std@@QAEXPAU?$pair@JW4EHeroAbility@@@2@I@Z

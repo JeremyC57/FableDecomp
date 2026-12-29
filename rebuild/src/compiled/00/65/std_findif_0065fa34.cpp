@@ -9,10 +9,8 @@
 //   instantiation per task type as __fastcall (YI); retail is STLport 4.6, so the iterator is _List_iterator<T, _Nonconst_traits<T> >
 //   (descriptive-by-library). Was the stand-in `CRangeString_0065fa34::Construct_CRangeString_0065fa34` (local SIterator model).
 // Shape: explicit instantiation of stlport/fable_algorithm.h find_if (FABLE_RETAIL_STLP_FIND_IF_INPUT) in the binder's size TU
-//   (frame pointer kept, optimize("y", off)).
+//   (frame pointer kept, optimize("s", on)).
 // Flags: none
-#pragma optimize("y", off)
-#pragma optimize("s", on)
 #define FABLE_RETAIL_DEF_CLASS_BASE
 #define FABLE_RETAIL_BASE_OBJECT
 #define FABLE_RETAIL_CINTELLIGENTPOINTER
@@ -26,6 +24,7 @@
 #define FABLE_RETAIL_CVILLAGETASKPATROL
 #include "engine/CVillageTaskPatrol.h"
 #include "stlport/fable_algorithm.h"
+#pragma optimize("s", on)   // after the includes: their inline functions are compiled in the mode of the place where they stand, for speed as in Fable.exe
 
 template std::list<CCountedPointer<CVillageTaskPatrol> >::iterator FABLE_FASTCALL std::find_if(
     std::list<CCountedPointer<CVillageTaskPatrol> >::iterator, std::list<CCountedPointer<CVillageTaskPatrol> >::iterator, CIsTask);

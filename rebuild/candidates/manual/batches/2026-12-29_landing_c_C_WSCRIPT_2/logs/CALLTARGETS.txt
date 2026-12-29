@@ -1,0 +1,9 @@
+stand-in 0059310d -> 0059266b ??$__copy@PAVCContextSensitiveItem@CTCInventory@@PAV12@H@std@@YIPAVCCo | home self ??$__copy@PAUCContextSensitiveItem@@PAU1@H@std@@YIPAUCContextSensitive
+stand-in 005958f5 -> 00406770 ?DeleteTempSavesForProfile@CUserProfileManager@@QAEXABVCWideString@@@Z | home self ?$E2@@YGXPAX@Z
+stand-in 0059d0b8 -> 005b1a8d ??$_M_find@PAVCComponent@NUISystem@@@?$_Rb_tree@PAVCComponent@NUISyste | home self ?_M_find@?$_Rb_tree@PAVCComponent@NUISystem@@U?$pair@QAVCComponent@NUI
+stand-in 0059d65a -> 005b1a8d ??$_M_find@PAVCComponent@NUISystem@@@?$_Rb_tree@PAVCComponent@NUISyste | home self ?_M_find@?$_Rb_tree@PAVCComponent@NUISystem@@U?$pair@QAVCComponent@NUI
+stand-in 0059d761 -> 005b1a8d ??$_M_find@PAVCComponent@NUISystem@@@?$_Rb_tree@PAVCComponent@NUISyste | home self ?_M_find@?$_Rb_tree@PAVCComponent@NUISystem@@U?$pair@QAVCComponent@NUI
+stand-in 0059db82 -> 005b1a43 ??$_M_find@PAVCComponent@NUISystem@@@?$_Rb_tree@PAVCComponent@NUISyste | home self ?_M_find@?$_Rb_tree@PAVCComponent@NUISystem@@U?$pair@QAVCComponent@NUI
+stand-in 0059e6bd -> 005b1a43 ??$_M_find@PAVCComponent@NUISystem@@@?$_Rb_tree@PAVCComponent@NUISyste | home self ?_M_find@?$_Rb_tree@PAVCComponent@NUISystem@@U?$pair@QAVCComponent@NUI
+stand-in 0059fafe -> 005b1a43 ??$_M_find@PAVCComponent@NUISystem@@@?$_Rb_tree@PAVCComponent@NUISyste | home self ?_M_find@?$_Rb_tree@PAVCComponent@NUISystem@@U?$pair@QAVCComponent@NUI
+CALLTARGETS C_WSCRIPT_2: 403 references, 0 BAD, 0 BAD VALUE, 8 stand-in, 0 names without home or binding, 0 rows not read, 0 reviewed, 0 funclet rows left out

@@ -1,0 +1,11 @@
+??$__uninitialized_copy@PAVCComponent@NUISystem@@@std@@YAPAPAVCComponent@NUISystem@@PBQAV12@0PAPAV12@ABU__true_type@0@@Z
+??0?$_STLP_alloc_proxy@PAPAVCComponent@NUISystem@@PAV12@V?$allocator@PAVCComponent@NUISystem@@@std@@@std@@QAE@ABV?$allocator@PAVCComponent@NUISystem@@@1@PAPAVCComponent@NUISystem@@@Z
+??0?$allocator@PAVCComponent@NUISystem@@@std@@QAE@ABV01@@Z
+??0__true_type@std@@QAE@XZ
+??1?$_STLP_alloc_proxy@PAPAVCComponent@NUISystem@@PAV12@V?$allocator@PAVCComponent@NUISystem@@@std@@@std@@QAE@XZ
+??1?$_Vector_base@PAVCComponent@NUISystem@@V?$allocator@PAVCComponent@NUISystem@@@std@@@std@@QAE@XZ
+??1?$allocator@PAVCComponent@NUISystem@@@std@@QAE@XZ
+?allocate@?$allocator@PAVCComponent@NUISystem@@@std@@QAEPAPAVCComponent@NUISystem@@IPBX@Z
+?deallocate@?$allocator@PAVCComponent@NUISystem@@@std@@QAEXPAPAVCComponent@NUISystem@@I@Z
+?get_allocator@?$vector@PAVCComponent@NUISystem@@V?$allocator@PAVCComponent@NUISystem@@@std@@@std@@QBE?AV?$allocator@PAVCComponent@NUISystem@@@2@XZ
+?size@?$vector@PAVCComponent@NUISystem@@V?$allocator@PAVCComponent@NUISystem@@@std@@@std@@QBEIXZ

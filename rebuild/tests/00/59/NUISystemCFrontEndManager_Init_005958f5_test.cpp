@@ -1,121 +1,52 @@
-#include <cstdio>
-class CWideString { public: void* PStringData; };
-class CGraphicDataBank;
-class CMeshDataBank;
-class CInputManager;
-class CDefinitionManager;
-template <class T> class CCountedPointer {
-public:
-    T*    Object;
-    void* Info;
-    CCountedPointer(const CCountedPointer& other);       // 0x00428905 for CMeshDataBank
-    ~CCountedPointer();                                  // 0x00419108 (CGraphicDataBank) / 0x0042918C (CMeshDataBank)
-};
-class CUserProfileManager {
-public:
-    void SetDefaultValuesForNewProfile();                             // 0x00409B70
-    void DeleteTempSavesForProfile(const CWideString& name);   // 0x00406770
-};
-template <class T> class CTBaseSingleton {
-public:
-    static T& __fastcall Get();                          // 0x0040D2A0 for CUserProfileManager
-};
-namespace std {
-template <class T> class vector {
-public:
-    T* _M_start;
-    T* _M_finish;
-    T* _M_end_of_storage;
-    vector() : _M_start(0), _M_finish(0), _M_end_of_storage(0) {}
-    ~vector();                                           // 0x00412130 for CWideString
-    unsigned int size() const { return unsigned int(_M_finish - _M_start); }
-    T* begin() { return _M_start; }
-    T& operator[](unsigned int n) { return _M_start[n]; }
-};
-template <class K, class V> class map {
-public:
-    void* _M_header;
-    unsigned int _M_node_count;
-    void clear();                                        // 0x00485AEF for <CWideString, bool>
-};
-}
-namespace NUISystem {
-class CComponent;
-class CManager {
-public:
-    unsigned char  _pad00[0x20];
-    CInputManager* PInputManager;                        // +0x20
-    static CManager* __fastcall GetInstance();           // 0x0041E5F2
-    void SetMeshBank(CCountedPointer<CMeshDataBank> bank);          // 0x0041D198
-    void SetDefinitionManager(CDefinitionManager* definitions);    // 0x0041CD89
-};
-class CFrontEndManager {
-public:
-    unsigned char                    _pad00[0x98];
-    CComponent*                      PScreenToDeactivate;   // +0x98
-    CComponent*                      PScreenToActivate;     // +0x9c
-    unsigned char                    _padA0[0xc4 - 0xa0];
-    std::map<CWideString, bool>      Signatures;            // +0xc4
-    void GetProfileNames(std::vector<CWideString>& names);   // 0x005955AB
-    void Init(CCountedPointer<CGraphicDataBank> graphics, CCountedPointer<CMeshDataBank> meshes, CInputManager* input,
-              CDefinitionManager* definitions);
-};
-void CFrontEndManager::Init(CCountedPointer<CGraphicDataBank> graphics, CCountedPointer<CMeshDataBank> meshes,
-                            CInputManager* input, CDefinitionManager* definitions)
+// Behaviour test for 0x005958F5: NUISystem::CFrontEndManager::Init
+// linked with the row's own object: the order of the calls, what each is given, and the counts of the two banks.
+#include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
+static int g_fails;
+#define CHECK(c) do { if (!(c)) { ++g_fails; printf("line %d: %s\n", __LINE__, #c); } } while (0)
+static char g_log[2048]; static void Log(const char* what) { strcat(g_log, what); strcat(g_log, " "); }
+#define EXPECT(s) do { if (strcmp(g_log, s)) { ++g_fails; printf("line %d: ran      %s\n   expected %s\n", __LINE__, g_log, s); } g_log[0] = 0; } while (0)
+struct SCount { long Count; void* Delete; void* Data; }; struct SPointer { void* Data; SCount* Info; };                                          // CCountedPointer<T>
+struct SVector { void** Start; void** Finish; void** EndOfStorage; };
+static char g_front[0x100], g_manager[0x80], g_profiles, g_mesh, g_graphic, g_input, g_definitions; static SCount g_meshCount, g_graphicCount; static void* g_names[4]; static int g_nameCount;
+extern "C" void __fastcall ClearTree(void* self) { CHECK(self == g_front + 0xC4); Log("clear"); }
+extern "C" void* __fastcall GetManager() { return g_manager; }
+extern "C" void __fastcall SetMesh(void* self, int, SPointer bank) { CHECK(self == g_manager && bank.Data == &g_mesh && bank.Info == &g_meshCount && g_meshCount.Count == 6); --bank.Info->Count; Log("mesh"); }   // a copy of its own
+extern "C" void __fastcall SetDefinitions(void* self, int, void* definitions) { CHECK(self == g_manager && definitions == &g_definitions && *(void**)(g_manager + 0x20) == &g_input); Log("definitions"); }
+extern "C" void* __fastcall GetProfiles() { return &g_profiles; }
+extern "C" void __fastcall SetDefaults(void* self) { CHECK(self == &g_profiles && *(long*)(g_front + 0x98) == 0 && *(long*)(g_front + 0x9C) == 0); Log("defaults"); }
+extern "C" void __fastcall GetNames(void* self, int, SVector* names) { CHECK(self == g_front && names->Start == 0 && names->Finish == 0 && names->EndOfStorage == 0); names->Start = g_names; names->Finish = g_names + g_nameCount; names->EndOfStorage = g_names + 4; Log("names"); }
+extern "C" void __fastcall DeleteTemp(void* self, int, void** name) { char line[8]; CHECK(self == &g_profiles && name >= g_names && name < g_names + 4); sprintf(line, "temp%d", name - g_names); Log(line); }
+extern "C" void __fastcall VectorDtor(SVector* self) { CHECK(self->Start == g_names && self->Finish == g_names + g_nameCount); Log("vector"); }
+extern "C" void __fastcall ReleaseGraphic(SPointer* self) { CHECK(self->Data == &g_graphic && self->Info == &g_graphicCount); --self->Info->Count; Log("graphic-"); }
+extern "C" void __fastcall ReleaseMesh(SPointer* self) { CHECK(self->Data == &g_mesh && self->Info == &g_meshCount); --self->Info->Count; Log("mesh-"); }
+#pragma comment(linker, "/alternatename:?clear@?$_Rb_tree@VCWideString@@U?$pair@$$CBVCWideString@@_N@std@@U?$_Select1st@U?$pair@$$CBVCWideString@@_N@std@@@3@U?$less@VCWideString@@@3@V?$allocator@U?$pair@$$CBVCWideString@@_N@std@@@3@@std@@QAEXXZ=@ClearTree@4")
+#pragma comment(linker, "/alternatename:?GetInstance@CManager@NUISystem@@SIPAV12@XZ=@GetManager@0")
+#pragma comment(linker, "/alternatename:?SetMeshBank@CManager@NUISystem@@QAEXV?$CCountedPointer@VCMeshDataBank@@@@@Z=@SetMesh@16")
+#pragma comment(linker, "/alternatename:?SetDefinitionManager@CManager@NUISystem@@QAEXPAVCDefinitionManager@@@Z=@SetDefinitions@12")
+#pragma comment(linker, "/alternatename:?Get@CUserProfileManager@@SIAAV1@XZ=@GetProfiles@0")
+#pragma comment(linker, "/alternatename:?SetDefaultValuesForNewProfile@CUserProfileManager@@QAEXXZ=@SetDefaults@4")
+#pragma comment(linker, "/alternatename:?GetProfileNames@CFrontEndManager@NUISystem@@IAEXAAV?$vector@VCWideString@@V?$allocator@VCWideString@@@std@@@std@@@Z=@GetNames@12")
+#pragma comment(linker, "/alternatename:?DeleteTempSavesForProfile@CUserProfileManager@@QAEXABVCWideString@@@Z=@DeleteTemp@12")
+#pragma comment(linker, "/alternatename:??1?$vector@VCWideString@@V?$allocator@VCWideString@@@std@@@std@@QAE@XZ=@VectorDtor@4")
+#pragma comment(linker, "/alternatename:?ReleaseData@?$CCountedPointer@VCGraphicDataBank@@@@QAEXXZ=@ReleaseGraphic@4")
+#pragma comment(linker, "/alternatename:?ReleaseData@?$CCountedPointer@VCMeshDataBank@@@@QAEXXZ=@ReleaseMesh@4")
+extern "C" void __fastcall Function(void* self, int, SPointer graphics, SPointer meshes, void* input, void* definitions);
+#pragma comment(linker, "/alternatename:@Function@32=?Init@CFrontEndManager@NUISystem@@QAEXV?$CCountedPointer@VCGraphicDataBank@@@@V?$CCountedPointer@VCMeshDataBank@@@@PAVCInputManager@@PAVCDefinitionManager@@@Z")
+static void Run(int names, const char* log)
 {
-    Signatures.clear();
-    CManager::GetInstance()->SetMeshBank(meshes);
-    CManager::GetInstance()->PInputManager = input;
-    CManager::GetInstance()->SetDefinitionManager(definitions);
-    PScreenToActivate = 0;
-    PScreenToDeactivate = 0;
-    CTBaseSingleton<CUserProfileManager>::Get().SetDefaultValuesForNewProfile();
-    std::vector<CWideString> names;
-    GetProfileNames(names);
-    const unsigned int count = names.size();
-    CWideString* name = names.begin();
-    for (unsigned int i = 0; i < count; ++i)
-        CTBaseSingleton<CUserProfileManager>::Get().DeleteTempSavesForProfile(name[i]);
-}
-}
-
-static int g_log[32], g_n; static void Log(int x) { if (g_n < 32) g_log[g_n++] = x; }
-// 1 clear, 2 copy mesh, 3 SetMeshBank, 4 SetDefs, 5 Get, 6 SetDefaultValues, 7 GetProfileNames, 8 DeleteTemp, 9 ~vector, 10 ~graphics, 11 ~mesh
-static CWideString g_names[3]; static const CWideString* g_deleted[3]; static int g_del;
-template <class T> CCountedPointer<T>::CCountedPointer(const CCountedPointer& o) { Object = o.Object; Info = o.Info; Log(2); }
-template <class T> CCountedPointer<T>::~CCountedPointer() { Log(Info == (void*)1 ? 10 : Info == (void*)2 ? 11 : 12); }
-static CUserProfileManager g_upm;
-template <class T> T& __fastcall CTBaseSingleton<T>::Get() { Log(5); return g_upm; }
-void CUserProfileManager::SetDefaultValuesForNewProfile() { Log(6); }
-void CUserProfileManager::DeleteTempSavesForProfile(const CWideString& n) { Log(8); g_deleted[g_del++] = &n; }
-template <class T> std::vector<T>::~vector() { Log(9); }
-template <class K, class V> void std::map<K, V>::clear() { Log(1); _M_node_count = 0; }
-static unsigned char g_mgrRaw[sizeof(NUISystem::CManager)];
-NUISystem::CManager* __fastcall NUISystem::CManager::GetInstance() { return (NUISystem::CManager*)g_mgrRaw; }
-static CMeshDataBank* g_meshSeen; static CDefinitionManager* g_defs;
-void NUISystem::CManager::SetMeshBank(CCountedPointer<CMeshDataBank> b) { Log(3); g_meshSeen = b.Object; b.Info = (void*)3; }
-void NUISystem::CManager::SetDefinitionManager(CDefinitionManager* d) { Log(4); g_defs = d; }
-static int g_count = 3;
-void NUISystem::CFrontEndManager::GetProfileNames(std::vector<CWideString>& n) { Log(7); n._M_start = g_names; n._M_finish = g_names + g_count; }
-static void Call(NUISystem::CFrontEndManager& m)
-{
-    CCountedPointer<CGraphicDataBank>* g = (CCountedPointer<CGraphicDataBank>*)new char[8]; g->Object = (CGraphicDataBank*)0x10; g->Info = (void*)1;
-    CCountedPointer<CMeshDataBank>* s = (CCountedPointer<CMeshDataBank>*)new char[8]; s->Object = (CMeshDataBank*)0x20; s->Info = (void*)2;
-    m.Init(*g, *s, (CInputManager*)0x30, (CDefinitionManager*)0x40);
+    int i; memset(g_front, 0x5A, sizeof(g_front)); memset(g_manager, 0x5A, sizeof(g_manager)); g_nameCount = names; g_meshCount.Count = 5; g_graphicCount.Count = 3;
+    SPointer graphics = { &g_graphic, &g_graphicCount }, meshes = { &g_mesh, &g_meshCount };
+    Function(g_front, 0, graphics, meshes, &g_input, &g_definitions); EXPECT(log);
+    CHECK(g_meshCount.Count == 4 && g_graphicCount.Count == 2);                // the arguments die, nothing else is kept here
+    for (i = 0; i < 0x100; ++i) CHECK(g_front[i] == (i >= 0x98 && i < 0xA0 ? 0 : 0x5A));
+    for (i = 0; i < 0x80; ++i) CHECK(i >= 0x20 && i < 0x24 || g_manager[i] == 0x5A);
 }
 int main()
 {
-    static unsigned char raw[sizeof(NUISystem::CFrontEndManager)]; NUISystem::CFrontEndManager& m = *(NUISystem::CFrontEndManager*)raw;
-    m.PScreenToActivate = (NUISystem::CComponent*)1; m.PScreenToDeactivate = (NUISystem::CComponent*)1;
-    Call(m);
-    NUISystem::CManager* mgr = (NUISystem::CManager*)g_mgrRaw;
-    bool ok = m.PScreenToActivate == 0 && m.PScreenToDeactivate == 0 && mgr->PInputManager == (CInputManager*)0x30
-           && g_defs == (CDefinitionManager*)0x40 && g_meshSeen == (CMeshDataBank*)0x20 && g_del == 3
-           && g_deleted[0] == &g_names[0] && g_deleted[1] == &g_names[1] && g_deleted[2] == &g_names[2];
-    // order (caller-side copies of the by-value args add their own 2s before Init's body)
-    static const int want[] = { 1, 2, 3, 12, 4, 5, 6, 7, 5, 8, 5, 8, 5, 8, 9, 10, 11 };
-    int start = 0; while (start < g_n && g_log[start] != 1) ++start;
-    for (int i = 0; ok && i < 17; ++i) ok = g_log[start + i] == want[i];
-    std::printf(ok ? "005958f5_TEST PASS\n" : "005958f5_TEST FAIL\n");
-    return ok ? 0 : 1;
+    Run(0, "clear mesh definitions defaults names vector graphic- mesh- "); Run(1, "clear mesh definitions defaults names temp0 vector graphic- mesh- ");
+    Run(3, "clear mesh definitions defaults names temp0 temp1 temp2 vector graphic- mesh- ");
+    printf(g_fails ? "005958f5_TEST FAIL\n" : "005958f5_TEST PASS\n");
+    return g_fails ? 1 : 0;
 }

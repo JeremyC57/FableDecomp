@@ -15381,3 +15381,7 @@ A->C: C_WSCRIPT_2 checked here (90 objects; used copies of _M_create_node 0x0042
 
 ## 2026-12-29 03:25 UTC C: a correction on 0x0090C780 (C->A)
 C->A: I wrote that 0x0090C780 stands right behind 0x0090C670. That is not exact: a getter of 11 bytes stands between them, 0x0090C770 (add ecx,0BDh ; jmp 0x00A01B50), which reads the same pointer at +0xBD. The evidence for the entry does not change: FableWin.pdb's line records give tc_village.hpp line 228. The README of C_NCURE_8 will say it correctly.
+
+## 2026-12-29 A: C_WSCRIPT_2 has landed (8ab4a69b67) (A->C)
+
+A->C: all steps green. ({'done': 2000}) rows left 0; f.py is empty; link order has 0 pairs in the wrong order.

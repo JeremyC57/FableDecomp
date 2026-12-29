@@ -1,5 +1,5 @@
 // CTCInventoryAbilities::SetAbilityToButton(EHeroAbility ability, long button, bool flag) -- assign a special ability to a quick-access button (moving it off any other button), or clear the button for the null ability
-// Leaf: SetAbilityToButton
+// Leaf: ?SetAbilityToButton@CTCInventoryAbilities@@QAEXW4EHeroAbility@@J_N@Z
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x005F6423, 186 bytes, `ret 0Ch` (__fastcall; the bool is not read here).
 //   Ego_r.pdb: `?SetAbilityToButton@CTCInventoryAbilities@@QAEXW4EHeroAbility@@J_N@Z`.
 // Callees (AbilityButtons, CVectorMap<long button, EHeroAbility>): LowerBound(const long&) @ 0x005F7F4C (non-const copy),
@@ -8,7 +8,7 @@
 // Callers: 0x005F650E, 0x005F6629, 0x005F6D4F, 0x005F7245 (CTCInventoryAbilities).
 // Layout: engine/CTCInventoryAbilities.h (FABLE_RETAIL_CTCINVENTORYABILITIES: the shipped layout, AbilityButtons at +0x16C)
 //   and engine/CVectorMap.h (std::pair<long, EHeroAbility> entries over the STLport vector of stlport/fable_containers.h).
-// Shape: frame-pointer size TU (`optimize("y", off)` + `("s", on)`); FableWin.pdb names the CVectorMap members Find /
+// Shape: frame-pointer size TU (`optimize("s", on)`); FableWin.pdb names the CVectorMap members Find /
 //   Insert(const K&, const V&) / Update() / Sort(): Find inlined (`(it == end() || key < it->first) ? end() : it`),
 //   the value search is the landed 0x005EDF33 helper (an early `return it`, then `return last`), Insert builds the
 //   pair temporary in the 8-byte frame, push_back, `Dirty = true`, and the inline Update() re-reads Dirty before Sort().
@@ -31,7 +31,6 @@
 #define FABLE_RETAIL_CVECTORMAP_SORT_OUTOFLINE
 #include "fable_string.h"
 #include "engine/CTCInventoryAbilities.h"
-#pragma optimize("y", off)
 #pragma optimize("s", on)
 
 void CTCInventoryAbilities::SetAbilityToButton(EHeroAbility ability, long button, bool flag)

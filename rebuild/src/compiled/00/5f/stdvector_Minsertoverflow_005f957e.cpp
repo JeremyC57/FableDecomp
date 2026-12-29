@@ -4,16 +4,15 @@
 // Identity (probable): its only caller is the push_back 0x005F9C4F that the landed CTCInventoryAbilities::SetAbilityToButton 0x005F6423 uses on AbilityButtons (Ego_r.pdb CVectorMap<long, EHeroAbility, CKeyPairCompareLess<long, EHeroAbility> >, whose storage is the pair vector); the landed CVectorMap<long,long>::Add 0x005F9E36 also calls that push_back with two dwords.
 // Callees: malloc 0x00BFEA0E, std::__uninitialized_copy 0x005F8274 and std::__uninitialized_fill_n 0x005F8299 (`__fastcall`), free 0x00BFEA14.
 // Shape (family M147, representative 0x0059400C): the M124 model (STLport 4.6, range helpers out of line with visible
-//   bodies, tags homed in the dead __atend slot) in a frame-pointer size module: `optimize("y", off)` + `optimize("s", on)`;
+//   bodies, tags homed in the dead __atend slot) in a frame-pointer size module: `optimize("s", on)`;
 //   the old size lives in the frame because (max) takes it by reference.
 #include "fable_compiler.h"
-#pragma optimize("y", off)
 #pragma optimize("s", on)
 extern "C" void* __cdecl malloc(unsigned int size);                              // 0x00BFEA0E
 extern "C" void __cdecl free(void* block);                                       // 0x00BFEA14
 inline void* operator new(unsigned int, void* p) { return p; }
 
-enum EHeroAbility { HERO_ABILITY_NULL = 0 };
+#include "engine/EHeroAbility.h"
 namespace std {
 
 struct __true_type { };

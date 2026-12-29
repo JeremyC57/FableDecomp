@@ -1,87 +1,74 @@
-// Behaviour test for 0059d761: body copied from src/0059d761.cpp (NInventory::CTCInventoryTrade::FinalRefreshSubtitles), callees stubbed.
-#include <cstdio>
-#include <cstring>
-static int fails = 0;
-#define CHECK(c) do { if (!(c)) { ++fails; printf("FAIL %d: %s\n", __LINE__, #c); } } while (0)
-class CCharString { public:
-    void* PStringData;
-    CCharString(const char* text, long length = -1) : PStringData((void*)text) { CHECK(length == -1); }
-    ~CCharString() { }
-};
-static int g_wideCtors = 0, g_wideDtors = 0;
-class CWideString { public:
-    void* PStringData;
-    char text[64];
-    CWideString() : PStringData(0) { text[0] = 0; ++g_wideCtors; }
-    CWideString(const CWideString& o) : PStringData(o.PStringData) { strcpy(text, o.text); ++g_wideCtors; }
-    ~CWideString() { ++g_wideDtors; }
-    const CWideString& operator=(const CWideString& other) { strcpy(text, other.text); return *this; }
-    const CWideString& operator+=(const CWideString& other) { strcat(text, other.text); return *this; }
-};
-CWideString __fastcall GetXString() { CWideString s; strcpy(s.text, " x"); return s; }
-CWideString __fastcall GFIntToWideString(long value) { CWideString s; sprintf(s.text, "%ld", value); return s; }
-static int g_setText = 0; static char g_lastText[64]; static const char* g_findName = 0; static long g_childType = -1;
-namespace NUISystem {
-struct CTextSource {
-    CWideString text;
-    virtual const CWideString& GetText() { return text; }
-};
-class CComponent { public:
-    CTextSource child; CComponent* pcSubtitle;
-    virtual CComponent* FindChild(CCharString name) { g_findName = (const char*)name.PStringData; return pcSubtitle; }
-    virtual CTextSource* GetChildOfType(long type) { g_childType = type; return &child; }
-    virtual void SetText(const CWideString& text, bool a, bool b) { ++g_setText; strcpy(g_lastText, text.text); CHECK(a && b); }
-};
-}
-struct SSubtitleNode {
-    unsigned char          _base[0x10];
-    NUISystem::CComponent* Component;
-    CWideString            Text;
-    long                   Count;
-};
-static SSubtitleNode* g_found = 0; static int g_finds = 0;
-struct CSubtitleMap {
-    SSubtitleNode* _M_header;
-    unsigned long  _M_node_count;
-    long           _M_key_compare;
-    SSubtitleNode* find(NUISystem::CComponent* const& key) { ++g_finds; return g_found ? g_found : _M_header; }
-    SSubtitleNode* end() const { return _M_header; }
-};
-namespace NInventory {
-struct CTCInventoryTrade {
-    void FinalRefreshSubtitles(NUISystem::CComponent* component, CSubtitleMap& subtitles);
-};
-void CTCInventoryTrade::FinalRefreshSubtitles(NUISystem::CComponent* component, CSubtitleMap& subtitles)
+// Behaviour test for 0x0059D761: CTCInventoryTrade::FinalRefreshSubtitlesPC
+// linked with the row's own object: which text goes into the child PC_SUBTITLE.
+#include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
+static int g_fails;
+#define CHECK(c) do { if (!(c)) { ++g_fails; printf("line %d: %s\n", __LINE__, #c); } } while (0)
+static char g_log[2048]; static void Log(const char* what) { strcat(g_log, what); strcat(g_log, " "); }
+#define EXPECT(s) do { if (strcmp(g_log, s)) { ++g_fails; printf("line %d: ran      %s\n   expected %s\n", __LINE__, g_log, s); } g_log[0] = 0; } while (0)
+struct SCount { long Count; void (__fastcall* Delete)(void*); void* Data; };                              // the block behind a CCountedPointer
+struct SComponent;
+struct SPointer { SComponent* Data; SCount* Info; };                                                      // CCountedPointer<NUISystem::CComponent>
+struct SVector { SPointer* Start; SPointer* Finish; SPointer* EndOfStorage; };
+struct SDeletion { long Method; void* List; };
+struct SComponent { void** VTable; const char* Name; long Type; SDeletion Deletion; SVector Children; SPointer Items[6]; SComponent* Found; const char* Text; };
+static void Note(const char* who, const char* what) { char line[128]; sprintf(line, "%s.%s", who, what); Log(line); }
+extern "C" void __fastcall Unexpected() { printf("unexpected virtual call\n"); exit(1); }
+static void* g_table[160];
+static SComponent g_pool[24]; static int g_used;
+static SComponent* New(const char* name, long type, long method)
 {
-    SSubtitleNode* found = subtitles.find(component);
-    NUISystem::CComponent* owner = component;
-    CWideString text;
-    if (found == subtitles.end()) {
-        text = owner->GetChildOfType(6)->GetText();
-    } else {
-        text = found->Text;
-        if (found->Count > 0) {
-            text += GetXString();
-            text += GFIntToWideString(found->Count);
-        }
-    }
-    owner->FindChild("PC_SUBTITLE")->SetText(text, true, true);
+    SComponent* c = g_pool + g_used++; memset(c, 0, sizeof(*c)); c->VTable = g_table; c->Name = name; c->Type = type; c->Deletion.Method = method; c->Children.Start = c->Children.Finish = c->Items; c->Children.EndOfStorage = c->Items + 6; return c;
 }
-}
+static void Add(SComponent* parent, SComponent* child) { parent->Children.Finish->Data = child; ++parent->Children.Finish; }
+static const void* g_live[32];                                                                            // the string objects alive, by address
+static void Born(const void* p) { int i; for (i = 0; i < 32; ++i) CHECK(g_live[i] != p); for (i = 0; i < 32; ++i) if (!g_live[i]) { g_live[i] = p; return; } CHECK(!"room"); }
+static bool Alive(const void* p) { for (int i = 0; i < 32; ++i) if (g_live[i] == p) return true; return false; }
+static void Dies(const void* p) { CHECK(Alive(p)); for (int i = 0; i < 32; ++i) if (g_live[i] == p) g_live[i] = 0; }
+static int g_names;                                                                                       // CCharString objects alive
+extern "C" const char** __fastcall NameCtor(const char** self, int, const char* text, long length) { ++g_names; Born(self); CHECK(length == -1); *self = text; return self; }
+#pragma comment(linker, "/alternatename:??0CCharString@@QAE@PBDJ@Z=@NameCtor@16")
+static SCount g_count;
+extern "C" void __fastcall Deleted(void*) { Log("deleted"); }
+struct SNode { long Color; SNode* Parent; SNode* Left; SNode* Right; SComponent* Key; const char* Text; long Count; };         // the map's node, the key at +0x10
+struct SMap { SNode* Header; unsigned long Count; };
+static SMap g_map; static SNode g_header, g_node;
+static void Map(SComponent* key) { memset(&g_header, 0, sizeof(g_header)); memset(&g_node, 0, sizeof(g_node)); g_map.Header = &g_header; g_header.Left = g_header.Right = key ? &g_node : &g_header; g_header.Parent = key ? &g_node : 0; g_node.Parent = &g_header; g_node.Key = key; g_map.Count = key != 0; }
+
+static int g_texts; static char g_chars[32][64]; static int g_char;                                       // CWideString: one pointer to its text
+extern "C" const char** __fastcall TextCtor(const char** self) { ++g_texts; Born(self); *self = ""; return self; }
+extern "C" void __fastcall TextDtor(const char** self) { --g_texts; Dies(self); *self = 0; }
+extern "C" const char** __fastcall TextAssign(const char** self, int, const char* const* from) { CHECK(Alive(self)); *self = *from; return self; }
+extern "C" const char** __fastcall TextAppend(const char** self, int, const char* const* more) { CHECK(Alive(self) && Alive(more)); char* t = g_chars[g_char++ & 31]; sprintf(t, "%s%s", *self, *more); *self = t; return self; }
+extern "C" const char** __fastcall GetX(const char** result) { ++g_texts; Born(result); *result = " x "; return result; }
+extern "C" const char** __fastcall NumberText(const char** result, long number) { ++g_texts; Born(result); char* t = g_chars[g_char++ & 31]; sprintf(t, "%ld", number); *result = t; return result; }
+#pragma comment(linker, "/alternatename:??0CWideString@@QAE@XZ=@TextCtor@4")
+#pragma comment(linker, "/alternatename:??1CWideString@@QAE@XZ=@TextDtor@4")
+#pragma comment(linker, "/alternatename:??4CWideString@@QAEABV0@ABV0@@Z=@TextAssign@12")
+#pragma comment(linker, "/alternatename:??YCWideString@@QAEABV0@ABV0@@Z=@TextAppend@12")
+#pragma comment(linker, "/alternatename:?GetXString@CTCInventoryStats@@SI?AVCWideString@@XZ=@GetX@4")
+#pragma comment(linker, "/alternatename:?GFIntToWideString@@YI?AVCWideString@@J@Z=@NumberText@8")
+static SComponent *C, *T;
+extern "C" SComponent* __fastcall FirstOfType(SComponent* self, int, long type) { CHECK(type == 6); Note(self->Name, "first"); return T; }
+extern "C" const char** __fastcall GetValue(SComponent* self) { Note(self->Name, "value"); return &self->Text; }
+extern "C" void __fastcall SetValue(SComponent* self, int, const char* const* text, unsigned long a, unsigned long b) { CHECK((unsigned char)a == 1 && (unsigned char)b == 1); Note(self->Name, "set"); Note("", *text); }
+static char g_self;
+
+extern "C" SComponent* __fastcall FindChild(SComponent* self, int, const char* name) { --g_names; Dies(&name); Note(self->Name, "find"); Note(name, "name"); return self->Found; }
+extern "C" void __fastcall Function(void* self, int, SComponent* component, SMap* subtitles);
+#pragma comment(linker, "/alternatename:@Function@16=?FinalRefreshSubtitlesPC@CTCInventoryTrade@@AAEXPAVCComponent@NUISystem@@AAV?$map@PAVCComponent@NUISystem@@U?$pair@VCWideString@@J@std@@U?$less@PAVCComponent@NUISystem@@@4@V?$allocator@U?$pair@QAVCComponent@NUISystem@@U?$pair@VCWideString@@J@std@@@std@@@4@@std@@@Z")
+static void Run(const char* log) { g_names = g_texts = 0; Function(&g_self, 0, C, &g_map); EXPECT(log); CHECK(g_names == 0 && g_texts == 0); }
 int main()
 {
-    static NUISystem::CComponent component, subtitle; component.pcSubtitle = &subtitle; strcpy(component.child.text.text, "Apple");
-    static SSubtitleNode header, node; strcpy(node.Text.text, "Pear"); node.Count = 0;
-    CSubtitleMap map; map._M_header = &header; map._M_node_count = 0; map._M_key_compare = 0;
-    NInventory::CTCInventoryTrade trade;
-    // no entry: the component's own type-6 child text
-    g_found = 0; trade.FinalRefreshSubtitles(&component, map);
-    CHECK(g_finds == 1 && g_childType == 6 && g_setText == 1 && strcmp(g_lastText, "Apple") == 0 && strcmp(g_findName, "PC_SUBTITLE") == 0);
-    // entry without a count: its text
-    g_found = &node; trade.FinalRefreshSubtitles(&component, map); CHECK(g_setText == 2 && strcmp(g_lastText, "Pear") == 0);
-    // entry with a count: text + " x" + count
-    node.Count = 3; trade.FinalRefreshSubtitles(&component, map); CHECK(g_setText == 3 && strcmp(g_lastText, "Pear x3") == 0);
-    CHECK(g_wideDtors > 0);
-    if (fails == 0) printf("0059d761_TEST PASS\n"); else printf("0059d761_TEST FAIL\n");
-    return fails;
+    for (int i = 0; i < 160; ++i) g_table[i] = (void*)Unexpected;
+    g_table[3] = (void*)FindChild; g_table[9] = (void*)FirstOfType; g_table[142] = (void*)GetValue; g_table[144] = (void*)SetValue;
+    C = New("C", 9, 0); T = New("T", 6, 0); T->Text = "child"; C->Found = New("S", 6, 0);
+    Map(0); Run("C.first T.value C.find PC_SUBTITLE.name S.set .child ");                     // no entry: the text of the component's own text child
+    Map(T); g_node.Text = "entry"; g_node.Count = 5; Run("C.first T.value C.find PC_SUBTITLE.name S.set .child ");                                  // an entry of another component
+    Map(C); g_node.Text = "entry"; g_node.Count = 0; Run("C.find PC_SUBTITLE.name S.set .entry "); g_node.Count = -3; Run("C.find PC_SUBTITLE.name S.set .entry ");
+    g_node.Count = 1; Run("C.find PC_SUBTITLE.name S.set .entry x 1 "); g_node.Count = 250; Run("C.find PC_SUBTITLE.name S.set .entry x 250 ");                    // a number above 0 is written behind it
+    CHECK(!strcmp(g_node.Text, "entry"));
+    printf(g_fails ? "0059d761_TEST FAIL\n" : "0059d761_TEST PASS\n");
+    return g_fails ? 1 : 0;
 }

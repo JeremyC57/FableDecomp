@@ -1,7 +1,7 @@
 // CTCInventoryAbilities::SetAbilityAsAvailable(EHeroAbility ability, bool available, bool reassign) -- mark an ability (un)available; on a newly available one record it in ReceivedAbilityOrder (first empty slot, else over the first duplicate), put it on the first free special-move button and flag the tutorial when more abilities than buttons are held; on a newly lost one take it off its button and out of ReceivedAbilityOrder; optionally step the assigned row back one page and re-cycle
 // Leaf: ?SetAbilityAsAvailable@CTCInventoryAbilities@@QAEXW4EHeroAbility@@_N1@Z
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x005F6BD6, 618 bytes, thiscall `ret 0Ch`; frame-pointer size TU
-//   (`#pragma optimize("y", off)` + `optimize("s", on)`, like its neighbours OnInitialActivate 0x005F6B47 / SetAbilityToButton 0x005F6423).
+//   (`#pragma optimize("s", on)`, like its neighbours OnInitialActivate 0x005F6B47 / SetAbilityToButton 0x005F6423).
 // Identity: Ego_r.pdb 0x00585AD8 and FableWin.pdb both name ?SetAbilityAsAvailable@CTCInventoryAbilities@@QAEXW4EHeroAbility@@_N1@Z;
 //   caller CThingPlayerCreature::LearnAbility 0x006AC690.
 // Callees: CTCBase::PeekPlayerManager() const 0x00686D50, CPlayerManager::GetMainPlayer() const 0x00449960,
@@ -40,7 +40,6 @@
 #include "engine/CPlayerManager.h"
 #include "engine/CPlayer.h"
 #include "engine/CGamePlayerInterface.h"
-#pragma optimize("y", off)
 #pragma optimize("s", on)
 
 inline bool CTCInventoryAbilities::IsAbilityAvailable(EHeroAbility ability) const

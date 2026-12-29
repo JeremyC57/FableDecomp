@@ -1,23 +1,22 @@
 // CTCInventoryTrade::FinalConstructSubtitlesPC(NUISystem::CComponent* component, CSubtitleMap& subtitles, NUISystem::CComponent* list) -- PC layout: build a PC_SUBTITLE text component for `component` (its own type-6 child text when it has no entry in `subtitles`, otherwise the entry's text plus " x N" for a positive count), add it under `component` and register it with `list`
 // Leaf: ?FinalConstructSubtitlesPC@CTCInventoryTrade@@AAEXPAVCComponent@NUISystem@@AAV?$map@PAVCComponent@NUISystem@@U?$pair@VCWideString@@J@std@@U?$less@PAVCComponent@NUISystem@@@4@V?$allocator@U?$pair@QAVCComponent@NUISystem@@U?$pair@VCWideString@@J@std@@@std@@@4@@std@@0@Z
 // Plan phase 5 (2026-11-05), CCountedPointer wave: the local CCountedPointer / count-block stand-ins replaced by the shared engine/CCountedPointer.h (Ego_r.pdb: CCountedPointer<T> Data +0x0 / Info +0x4; CCPPointerInfo RefCount +0x0 / DeleteFunc +0x4 / Data +0x8). Also: the local CCountedPointer members m_pObject->Data, m_pCount->Info are the header CCountedPointer's (same offsets).
-// Retail: Fable.exe (TLC, VC7.1) function @ 0x0059D65A, length 263 bytes, `ret 0Ch`. Frame-pointer size TU: optimize("y",off) +
-// ("s",on). FableWin.pdb ?FinalConstructSubtitlesPC@CTCInventoryTrade@@AAEXPAVCComponent@NUISystem@@AAV?$map@...@std@@0@Z.
+// Retail: Fable.exe (TLC, VC7.1) function @ 0x0059D65A, length 263 bytes, `ret 0Ch`. Frame-pointer size TU:
+// optimize("s",on). FableWin.pdb ?FinalConstructSubtitlesPC@CTCInventoryTrade@@AAEXPAVCComponent@NUISystem@@AAV?$map@...@std@@0@Z.
 // Callees: as the console twin FinalConstructSubtitles 0x0059D0B8 ("PC_SUBTITLE" @ 0x01230428 instead of
 // "UI_ONE_OFF_SUBTITLE"), with component virtual slot 60 (+0xF0) for the add and `list` virtual slot 124 (+0x1F0, the raw
 // component pointer pushed from the counted pointer's object word) after it; both slot names are descriptive.
-// Shape: the console twin's (see 0x0059D0B8): manager first, the stand-in `find` (same-TU noinline body as in the landed
-// FinalRefreshSubtitles 0x0059D761), the name conversion homed in the dead `component` slot, the counted-pointer local.
+// Shape: the console twin's (see 0x0059D0B8): manager first, the `find` of the landed FinalRefreshSubtitles 0x0059D761,
+// the name conversion homed in the dead `component` slot, the counted-pointer local.
 // Name fix (agentNF 2026-11-10): 0x004291DE is CCountedPointer<NUISystem::CComponent>::ReleaseData (the destructor is the 5-byte
 //   `jmp` COMDAT 0x00429C53; Ego_r.pdb ??1 is 5 bytes): FABLE_RETAIL_CCOUNTEDPOINTER_RELEASEDATA (engine/CCountedPointer.h).
 // Naming (NF168, 2026-11-20): moved onto the shared headers. Own name: Ego_r.pdb / FableWin.pdb private
 // ?FinalConstructSubtitlesPC@CTCInventoryTrade@@AAEXPAVCComponent@NUISystem@@AAV?$map@...@std@@0@Z (engine/CTCInventoryTrade.h opt-in
-// FABLE_RETAIL_CTCINVENTORYTRADE_FINALSUBTITLES), the spelling the landed caller ConstructSubtitlesPC 0x0059E4D7 (it binds a stand-in today; see NOTES) binds; the map is the real STLport
+// FABLE_RETAIL_CTCINVENTORYTRADE_FINALSUBTITLES), the spelling the landed caller ConstructSubtitlesPC 0x0059E4D7 binds; the map is the real STLport
 // map<CComponent*, pair<CWideString,long> > whose _M_find 0x005B1A8D is called out of line (FABLE_RETAIL_STLP_TREE_MFIND_NOINLINE, the
 // NF50 trade-refresh form); component slots 9 / 142 / 144 / 59 / 60 / 124 are FindFirstChildOfType / CText::GetValue / CText::SetValue /
 // AddChild / AddChildDynamically / AddPositionChild (engine/NUISystem_CComponent.h); callee 0x005CC772 is CTCInventoryStats::GetXString.
 #define FABLE_RETAIL_CCOUNTEDPOINTER_RELEASEDATA
-#pragma optimize("y", off)
 #pragma optimize("s", on)
 #define FABLE_RETAIL_CCHARSTRING
 #define FABLE_RETAIL_CWIDESTRING

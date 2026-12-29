@@ -1,0 +1,8 @@
+# leaf ?_M_insert_overflow@?$vector@U?$pair@V?$CIntelligentPointer@VCThing@@@@J@std@@V?$allocator@U?$pair@V?$CIntelligentPointer@VCThing@@@@J@std@@@2@@std@@IAEXPAU?$pair@V?$CIntelligentPointer@VCThing@@@@J@2@ABU32@ABU__false_type@2@I_N@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??2@YIPAXIPAX@Z
+NOADDR	NOADDR	-	-	pickany	12	-	n	n	?size@?$vector@U?$pair@V?$CIntelligentPointer@VCThing@@@@J@std@@V?$allocator@U?$pair@V?$CIntelligentPointer@VCThing@@@@J@std@@@2@@std@@QBEIXZ
+NOADDR	NOADDR	-	-	pickany	23	-	n	n	?_M_set@?$vector@U?$pair@V?$CIntelligentPointer@VCThing@@@@J@std@@V?$allocator@U?$pair@V?$CIntelligentPointer@VCThing@@@@J@std@@@2@@std@@IAEXPAU?$pair@V?$CIntelligentPointer@VCThing@@@@J@2@00@Z
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	??$_Construct@U?$pair@V?$CIntelligentPointer@VCThing@@@@J@std@@U12@@std@@YIXPAU?$pair@V?$CIntelligentPointer@VCThing@@@@J@0@ABU10@@Z
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	??$max@I@std@@YIABIABI0@Z
+EQ	EQ	00788f17	a,b	pickany	43	43	y	y	??$__uninitialized_copy@PAU?$pair@V?$CIntelligentPointer@VCThing@@@@J@std@@PAU12@@std@@YIPAU?$pair@V?$CIntelligentPointer@VCThing@@@@J@0@PAU10@00ABU__false_type@0@@Z
+EQ	EQ	00788f42	a,b	pickany	38	38	y	y	??$__uninitialized_fill_n@PAU?$pair@V?$CIntelligentPointer@VCThing@@@@J@std@@IU12@@std@@YIPAU?$pair@V?$CIntelligentPointer@VCThing@@@@J@0@PAU10@IABU10@ABU__false_type@0@@Z

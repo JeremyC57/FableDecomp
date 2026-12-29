@@ -1,0 +1,3 @@
+?SetInputManager@CManager@NUISystem@@QAEXPAVCInputManager@@@Z
+??0?$_STLP_alloc_proxy@PAVCWideString@@V1@V?$allocator@VCWideString@@@std@@@std@@QAE@ABV?$allocator@VCWideString@@@1@PAVCWideString@@@Z
+?deallocate@?$allocator@VCWideString@@@std@@QAEXPAVCWideString@@I@Z

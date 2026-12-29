@@ -1,5 +1,4 @@
 // GiveGameInfo(const std::vector<CCharString>& info) -- show each game-info text page as a hero yes/no question with a "TEXT_GUI_SKIP" answer inside a movie sequence with every non-scripted entity paused, yielding script frames until the page is answered or the script thread is stopping
-#pragma optimize("y", off)
 #pragma optimize("s", on)
 // Leaf: ?GiveGameInfo@@YIXABV?$vector@VCCharString@@V?$allocator@VCCharString@@@std@@@std@@@Z
 // Plan phase 5 (2026-11-05), CCountedPointer wave: the local CCountedPointer / count-block stand-ins replaced by the shared engine/CCountedPointer.h (Ego_r.pdb: CCountedPointer<T> Data +0x0 / Info +0x4; CCPPointerInfo RefCount +0x0 / DeleteFunc +0x4 / Data +0x8).
@@ -20,12 +19,9 @@
 // Shape: the wait loop is `while (Msg...() < 0) { if (runner && runner->StopRunning) break; NewScriptFrame(); }` (its test
 //   sits at the bottom); each CCharString argument is a named local in its own block (GOTCHAS: a bare temporary
 //   passes the ctor's returned `this`), declared 4th, 3rd, 2nd argument as retail builds them.
-class CCharString { public:
-    void* PStringData;
-    CCharString(const char* text, long length = -1);   // 0x0099EBF0
-    ~CCharString();                                    // 0x0099EAE0
-};
-void operator delete(void* p);                          // 0x00BFE9BC (MSVCR71)
+#define FABLE_RETAIL_CCHARSTRING
+#include "fable_string.h"
+#include "stlport/fable_containers.h"
 #include "engine/CCountedPointer.h"
 #define FABLE_RETAIL_BASE_OBJECT
 #include "engine/CBaseObject.h"                       // : CBaseClass, vtable 0x0129A7D8 (~ slot 0, Validate slot 1)
@@ -46,23 +42,6 @@ extern CGameScriptInterfaceBase* pDSTGame;   // 0x0143E8F8 ?pDSTGame@@3PAVCGameS
 #include "engine/CSuspendableProcessMicrothread.h"     // retail CASuspendableProcess: Running +4, StopRunning +5
 
 #include "engine/CWideScreenMagicPauseEntities.h"   // Ego_r TPI: protected Game; ctor(CGameScriptInterfaceBase&) inline, retail calls the COMDAT 0x00CBE09A
-
-namespace std {
-template <class _Tp> class allocator { public: allocator() { } };
-template <class _Value, class _Tp, class _MaybeReboundAlloc>
-class _STLP_alloc_proxy : public _MaybeReboundAlloc { public: _Value _M_data; };
-template <class _Tp, class _Alloc> class _Vector_base { public:
-    _Tp* _M_start;
-    _Tp* _M_finish;
-    _STLP_alloc_proxy<_Tp*, _Tp, _Alloc> _M_end_of_storage;
-};
-template <class _Tp, class _Alloc = allocator<_Tp> > class vector : public _Vector_base<_Tp, _Alloc> { public:
-    typedef unsigned int size_type;
-    typedef const _Tp& const_reference;
-    size_type size() const { return size_type(this->_M_finish - this->_M_start); }
-    const_reference operator[](size_type __n) const { return *(this->_M_start + __n); }
-};
-}
 
 void __fastcall GiveGameInfo(const std::vector<CCharString>& info)
 {

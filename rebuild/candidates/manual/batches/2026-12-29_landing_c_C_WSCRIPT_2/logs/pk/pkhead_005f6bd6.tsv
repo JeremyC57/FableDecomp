@@ -1,0 +1,24 @@
+# leaf ?SetAbilityAsAvailable@CTCInventoryAbilities@@QAEXW4EHeroAbility@@_N1@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0forward_iterator_tag@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0bidirectional_iterator_tag@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	?begin@?$vector@W4EHeroAbility@@V?$allocator@W4EHeroAbility@@@std@@@std@@QAEPAW4EHeroAbility@@XZ
+NOADDR	NOADDR	-	-	pickany	4	-	n	n	?end@?$vector@W4EHeroAbility@@V?$allocator@W4EHeroAbility@@@std@@@std@@QAEPAW4EHeroAbility@@XZ
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	?size@?$vector@W4EHeroAbility@@V?$allocator@W4EHeroAbility@@@std@@@std@@QBEIXZ
+NOADDR	NOADDR	-	-	pickany	15	-	n	n	??A?$vector@W4EHeroAbility@@V?$allocator@W4EHeroAbility@@@std@@@std@@QAEAAW4EHeroAbility@@I@Z
+NOADDR	NOADDR	-	-	pickany	4	-	n	n	?end@?$vector@U?$pair@JW4EHeroAbility@@@std@@V?$allocator@U?$pair@JW4EHeroAbility@@@std@@@2@@std@@QAEPAU?$pair@JW4EHeroAbility@@@2@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	?begin@?$vector@W4EHeroAbility@@V?$allocator@W4EHeroAbility@@@std@@@std@@QBEPBW4EHeroAbility@@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	?begin@?$vector@U?$pair@JV?$CDefPointer@$$CBVCHeroAbilityDef@@@@@std@@V?$allocator@U?$pair@JV?$CDefPointer@$$CBVCHeroAbilityDef@@@@@std@@@2@@std@@QAEPAU?$pair@JV?$CDefPointer@$$CBVCHeroAbilityDef@@@@@2@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	?begin@?$vector@U?$pair@JV?$CDefPointer@$$CBVCHeroAbilityDef@@@@@std@@V?$allocator@U?$pair@JV?$CDefPointer@$$CBVCHeroAbilityDef@@@@@std@@@2@@std@@QBEPBU?$pair@JV?$CDefPointer@$$CBVCHeroAbilityDef@@@@@2@XZ
+NOADDR	NOADDR	-	-	pickany	19	-	n	n	??$max@J@std@@YAABJABJ0@Z
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	?begin@?$vector@U?$pair@JW4EHeroAbility@@@std@@V?$allocator@U?$pair@JW4EHeroAbility@@@std@@@2@@std@@QAEPAU?$pair@JW4EHeroAbility@@@2@XZ
+NEQ	NEQ	005f7acc	a2,b	pickany	103	100	n	y	??$__find@PAW4EHeroAbility@@W41@@std@@YIPAW4EHeroAbility@@PAW41@0ABW41@ABUrandom_access_iterator_tag@0@@Z
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0random_access_iterator_tag@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	15	-	n	n	??A?$vector@W4EHeroAbility@@V?$allocator@W4EHeroAbility@@@std@@@std@@QBEABW4EHeroAbility@@I@Z
+NOADDR	NOADDR	-	-	pickany	15	-	n	n	??A?$vector@U?$pair@JV?$CDefPointer@$$CBVCHeroAbilityDef@@@@@std@@V?$allocator@U?$pair@JV?$CDefPointer@$$CBVCHeroAbilityDef@@@@@std@@@2@@std@@QAEAAU?$pair@JV?$CDefPointer@$$CBVCHeroAbilityDef@@@@@1@I@Z
+NOADDR	NOADDR	-	-	pickany	15	-	n	n	??A?$vector@U?$pair@JV?$CDefPointer@$$CBVCHeroAbilityDef@@@@@std@@V?$allocator@U?$pair@JV?$CDefPointer@$$CBVCHeroAbilityDef@@@@@std@@@2@@std@@QBEABU?$pair@JV?$CDefPointer@$$CBVCHeroAbilityDef@@@@@1@I@Z
+NEQ	NEQ	005f7f4c	a,b	pickany	64	61	y	y	?LowerBound@?$CVectorMap@JW4EHeroAbility@@V?$CKeyPairCompareLess@JW4EHeroAbility@@@@@@QAEPAU?$pair@JW4EHeroAbility@@@std@@ABJ@Z
+NOADDR	NOADDR	-	-	pickany	35	-	n	n	??$ValFind@W4EHeroAbility@@@?$CVectorMap@JW4EHeroAbility@@V?$CKeyPairCompareLess@JW4EHeroAbility@@@@@@QAEPAU?$pair@JW4EHeroAbility@@@std@@ABW4EHeroAbility@@@Z
+EQ	EQ	005f8150	a,b	pickany	19	19	y	y	??$find@PAW4EHeroAbility@@W41@@std@@YIPAW4EHeroAbility@@PAW41@0ABW41@@Z
+NEQ	NEQ	005edf08	b,c	pickany	26	23	n	n	?IsAbilityAvailable@CTCInventoryAbilities@@QBE_NW4EHeroAbility@@@Z
+EQ	EQ	005ee146	b,c	pickany	61	61	n	n	?GetNumAssignedReceivedAbilities@CTCInventoryAbilities@@QBEJXZ
+NOADDR	NOADDR	-	-	pickany	37	-	n	n	?Find@?$CVectorMap@JW4EHeroAbility@@V?$CKeyPairCompareLess@JW4EHeroAbility@@@@@@QAEPAU?$pair@JW4EHeroAbility@@@std@@ABJ@Z

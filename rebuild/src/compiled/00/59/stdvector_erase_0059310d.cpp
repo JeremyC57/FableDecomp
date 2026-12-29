@@ -12,17 +12,13 @@
 //   --_M_finish; _Destroy(_M_finish); return __position;` with __copy_ptrs(__false_type) = `__copy(first, last, result,
 //   random_access_iterator_tag(), (ptrdiff_t*)0)`; __copy is a same-TU noinline body (retail's sits a few hundred bytes
 //   earlier in the same TU).
-// Pragma: optimize("s", on) + optimize("y", off) -- a frame-pointer size TU (`push ebp ; mov ebp,esp`).
-#pragma optimize("y", off)
+// Pragma: optimize("s", on) -- a frame-pointer size TU (`push ebp ; mov ebp,esp`).
 #pragma optimize("s", on)
-#include <new>
-#include "stlport/fable_containers.h"
-class CTCInventory {
-public:
-    class CContextSensitiveItem {                       // 12 bytes (PDB: ThingDefIndex, ButtonIndex, Priority)
-    public:
-        long ThingDefIndex, ButtonIndex, Priority;
-    };
-};
-typedef CTCInventory::CContextSensitiveItem TElem;
+class CPersistContext;
+#include "engine/ETCInterfaceType.h"
+#define FABLE_RETAIL_DEF_CLASS_BASE
+#define FABLE_RETAIL_CTCBASE
+#define FABLE_RETAIL_CTCINVENTORY_ORIGINAL_COMPLETE_CLASS_PASS22
+#define FABLE_RETAIL_CTCINVENTORY_CONTEXTSENSITIVEITEM
+#include "engine/CTCInventory.h"
 template CTCInventory::CContextSensitiveItem* std::vector<CTCInventory::CContextSensitiveItem>::erase(CTCInventory::CContextSensitiveItem*);

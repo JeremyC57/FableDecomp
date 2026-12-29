@@ -1,0 +1,6 @@
+??$_Construct@U?$pair@$$CBW4EOpinion@@M@std@@U12@@std@@YAXPAU?$pair@$$CBW4EOpinion@@M@0@ABU10@@Z
+??0?$_Rb_tree_iterator@U?$pair@$$CBW4EOpinion@@M@std@@U?$_Nonconst_traits@U?$pair@$$CBW4EOpinion@@M@std@@@2@@std@@QAE@PAU?$_Rb_tree_node@U?$pair@$$CBW4EOpinion@@M@std@@@1@@Z
+??0?$pair@$$CBW4EOpinion@@M@std@@QAE@ABU01@@Z
+??R?$_Select1st@U?$pair@$$CBW4EOpinion@@M@std@@@std@@QBEABW4EOpinion@@ABU?$pair@$$CBW4EOpinion@@M@1@@Z
+??R?$less@W4EOpinion@@@std@@QBE_NABW4EOpinion@@0@Z
+?allocate@?$allocator@U?$_Rb_tree_node@U?$pair@$$CBW4EOpinion@@M@std@@@std@@@std@@QAEPAU?$_Rb_tree_node@U?$pair@$$CBW4EOpinion@@M@std@@@2@IPBX@Z

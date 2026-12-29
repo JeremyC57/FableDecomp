@@ -1,13 +1,8 @@
 // CTCHeroStats::Vomit() -- makes the hero throw up: plays the puke into/loop/out-of action for a drunkenness-scaled random time, counts it, posts the deed and empties the beer reservoir
-// Leaf: Vomit
-// NF84 (round 7, q11050 binder): the local CThingCreatureBase model's IsFreeToPerformAction respelt in place to the Ego_r.pdb /
-//   FableWin.pdb form ?IsFreeToPerformAction@CThingCreatureBase@@QBE_NABVCCreatureActionBase@@@Z (const, by const reference; the
-//   landed self row 0x00662210 defines it), as NF83 did in 0x00662210 itself; the call passes the action by reference.
-// Plan phase 4 (2026-11-05), C3DVector wave (rows with a second value class, from their landed source): the local C3DVector stand-in replaced by the shared engine/C3DVector.h (PDB C3DVector TPI 0x2783: public X/Y/Z at 0/4/8, size 12).
-// Plan phase 3 (2026-11-04), CVectorMap wave: the local CVectorMap / CKeyPairCompareLess / CArray / STLport stand-ins replaced by the shared engine/CVectorMap.h (Ego_r: CVectorMap<K,V,CompareType> derives CArray<pair<K,V> >, Compare +0x0C, Dirty +0x0D); map ends read through the inherited end(). Also: the empty local std::bitset stand-in is the STLport bitset<274> (36 bytes) of stlport/fable_containers.h, test() declared only under FABLE_RETAIL_STLP_BITSET_TEST_DECL (retail calls 0x00410DE0); bitset pad _pad_0x21[0x23] removed.
-// Naming wave 18: the interface-presence stand-in CPresenceBits is std::bitset<274> (STLport 4.6); its test is ?test@?$bitset@$0BBC@@std@@QBE_NI@Z (name-only).
-// Naming wave 18: the global stand-in g_framesPerSecond (0x01375550) is the protected static long CMainGameComponent::ConstantFPS, read through the
-//   inline static accessor GetConstantFPS() as retail code outside the class does (name-only: the bytes are unchanged).
+// Leaf: ?Vomit@CTCHeroStats@@QAEXXZ
+// The components a thing has are a std::bitset<274> (STLport 4.6); its test is ?test@?$bitset@$0BBC@@std@@QBE_NI@Z, declared only (FABLE_RETAIL_STLP_BITSET_TEST_DECL): Fable.exe calls 0x00410DE0.
+// The frames per second (0x01375550) are the protected static long CMainGameComponent::ConstantFPS, read through the
+//   inline static accessor GetConstantFPS() as retail code outside the class does.
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x0057B783, 596 bytes; size TU with the biased `lea ebp,[esp-78h]` frame:
 // `#pragma optimize("s", on)` alone (adding `optimize("y", off)` as the smaller CTCHeroStats rows gives `mov ebp,esp`).
 // Callees: CTCBase::PeekPlayerManager() @ 0x00686D50, CPlayerManager::GetMainPlayer() @ 0x00449960,
@@ -23,97 +18,53 @@
 // Shape: the loop time is `(Drunkenness - 3) / def` capped at the def's maximum, then a random whole number of seconds
 // from the def's minimum (unsigned GFRandom result, hence the 2^32 fix-up); the animation names are implicit
 // const char* -> const CCharString& conversions (all built before the first push). The scoreboard (interface 0x10D)
-// comes from the unchecked out-parameter GetInterface written as the one-ternary entry pick (component straight into
-// ecx; the miss path reads the never-written out word); interface 0x51 is the opinion deed log (if-form pick).
+// comes from the unchecked out-parameter GetTC of engine/CThing.h, whose entry pick is one ternary (component straight into
+// ecx; the miss path reads the never-written out word); interface 0x51 is the opinion deed log.
 // Layout: retail CTCHeroStats sits 0x18 below the PDB here (engine/CTCHeroStats.h): NumberOfVomits +0xEC (PDB +0xF4),
 // Drunkenness +0x19C (PDB +0x1B4), BeerReservoir +0x1A0, FrameToVomit +0x1AC, DeedHandle +0x1B0, FrameEndVomit +0x1B4.
+// Classes: all from the shared headers but CTCHeroStats itself, which engine/CTCHeroStats.h has without a declaration of Vomit. The network switch of
+//   the scoreboard brings the enumerators of EOnlineScoreboardActivity (OSA_PUKINGS = 15); the switches from CWIDESTRING to SCOREBOARD are what it needs.
 #pragma optimize("s", on)
 
-class CTCBase;
-
 #define FABLE_RETAIL_STLP_BITSET_TEST_DECL
-#include "engine/CVectorMap.h"
-
 #define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_CTHING
 #define FABLE_RETAIL_CTHING_GETTC_EXPANDED
-#include "engine/CThing.h"
-typedef CVectorMap<ETCInterfaceType, CTCBase*, CKeyPairCompareLess<ETCInterfaceType, CTCBase*> > CInterfaceMap;
-
-#include "engine/C3DVector.h"
-
-class CCreatureActionBase { public:
-    virtual ~CCreatureActionBase();   // slot 0 (retail scalar deleting dtor; was placeholder v00); 0x00693EF0
-    unsigned char _body[0xA4];
-};
-class CThingCreatureBase;
-class CCreatureAction_PlayIntoLoopOutOfAnimation : public CCreatureActionBase { public:
-    unsigned char _anim[0x14];
-    CCharString   LoopAnimName;                      // +0xBC
-    CCharString   OutOfAnimName;                     // +0xC0
-    CCreatureAction_PlayIntoLoopOutOfAnimation(CThingCreatureBase& creature, const CCharString& into,
-        const CCharString& loop, const CCharString& outOf, float loopTime, bool b, long c, long d);   // 0x008427E0
-};
-
-class CThingCreatureBase : public CThing { public:
-    bool IsFreeToPerformAction(const CCreatureActionBase& action) const;   // 0x00662210
-    bool SetCurrentAction(const CCreatureActionBase& action);        // 0x006644F0
-};
-class CThingPlayerCreature : public CThingCreatureBase { public:};
-class CPlayer { public:
-    CThingPlayerCreature* GetPControlledCreature() const;   // 0x00487DC0
-};
-// CPlayerManager: the shared model engine/CPlayerManager.h (Ego_r.pdb CPlayerManager; the five accessors declared
-//   there with their retail addresses: GetPlayer 0x004498C0 / 0x00449910, GetMainPlayer 0x00449970 / 0x00449960,
-//   GetMainPlayerNumber 0x00449700).
+#define FABLE_RETAIL_CTHINGPHYSICAL
+#define FABLE_RETAIL_CTHINGGAMEOBJECT
+#define FABLE_RETAIL_CTHINGCREATUREBASE
+#define FABLE_RETAIL_CTHINGPLAYERCREATURE
+#define FABLE_RETAIL_CCREATUREACTIONBASE
+#define FABLE_RETAIL_CCREATUREACTION_PLAYINTOLOOPOUTOFANIMATION_IMPLICIT_DTOR
+#define FABLE_RETAIL_CTCBASE
+#define FABLE_RETAIL_CTCBASE_PEEKPLAYERMANAGER
+#define FABLE_RETAIL_CTCBASE_WORLDSEED
+#define FABLE_RETAIL_CTCHEROONLINESCOREBOARD_MEMBERS
+#define FABLE_RETAIL_CTCHEROONLINESCOREBOARD_NETWORK
+#define FABLE_RETAIL_CTCHEROOPINIONDEEDLOG
+#define FABLE_RETAIL_CWIDESTRING
+#define FABLE_RETAIL_LHHTTP2
+#define FABLE_RETAIL_CRESOURCELIST
+#define FABLE_RETAIL_CDEFINITIONMANAGER
+#define FABLE_RETAIL_CUSERPROFILEMANAGER_SCOREBOARD
+#define FABLE_RETAIL_CGAMEDEFINITIONMANAGER_HEROSTATSDEF
+#define FABLE_RETAIL_PLAYER
+#include "engine/CThingPlayerCreature.h"
+#include "engine/CCreatureAction_PlayIntoLoopOutOfAnimation.h"
+#include "engine/CTCHeroOnlineScoreboard.h"
+#include "engine/CTCHeroOpinionDeedLog.h"
+#include "engine/EOpinionPostDeedType.h"
+#include "engine/CGameDefinitionManager.h"
+#include "engine/CHeroStatsDef.h"
 #include "engine/CPlayerManager.h"
+#include "engine/CPlayer.h"
+#include "engine/CMainGameComponent.h"
+#include "engine/CWorld.h"
+#define FABLE_RETAIL_GFRANDOM_OUTOFLINE
+#include "engine/GFRandom.h"
 
-class CTCHeroOnlineScoreboard { public:
-    enum EOnlineScoreboardActivity { };   /* NF35: nested enum, Ego_r + FableWin ?UpdateScoreForActivity@CTCHeroOnlineScoreboard@@QAEXW4EOnlineScoreboardActivity@1@M_N@Z */
-    void UpdateScoreForActivity(EOnlineScoreboardActivity activity, float score, bool onlyIfBetter);  // 0x0055F3B0
-};
-class CThingAICreature;
-class CFaction;
-#include "engine/EOpinionDeedType.h"
-enum EOpinionPostDeedType { };                   // Ego_r.pdb enum (values used here by number)
-class CTCHeroOpinionDeedLog { public:
-    long PostDeed(EOpinionDeedType type, const C3DVector& position, const CThing* thing, CThingAICreature* creature,
-                  EOpinionPostDeedType postType, bool b1, bool b2, const CFaction* faction, bool b3, long l1);   // 0x006C6990 Ego_r.pdb / FableWin.pdb (engine/CTCHeroOpinionDeedLog.h)
-};
-
-class CHeroStatsDef { public:
-    unsigned char _pad_0x00[0x8C];
-    long          MinVomitSeconds;                   // +0x8C
-    long          MaxVomitSeconds;                   // +0x90
-    unsigned char _pad_0x94[0x8];
-    float         DrunkennessPerVomitSecond;         // +0x9C
-};
-
-class CGameDefinitionManager { public:
-    unsigned char  _pad_0x00[0xDC];
-    CHeroStatsDef* PHeroStatsDef;                    // +0xDC CDefPointer<const CHeroStatsDef>::Object
-};
-
-unsigned long __fastcall GFRandom(unsigned long range, unsigned long* seed);   // 0x004CDAE0
-class CWorld { public: static long __fastcall GetFrame(); };                 // 0x0049D870
-class CMainGameComponent {
-protected:
-    static long ConstantFPS;                             // 0x01375550 ?ConstantFPS@CMainGameComponent@@1JA (protected static)
-public:
-    static long __fastcall GetConstantFPS() { return ConstantFPS; }   // Ego_r / FableWin ?GetConstantFPS@CMainGameComponent@@SIJXZ (inline)
-};
-
-class CTCBase
-{
-protected:
-    const CGameDefinitionManager& GetDefinitionManager() const;   // 0x006869D0
-    unsigned long* GetPWorldSeed() const;   // 0x00686DA0
-    const CPlayerManager& PeekPlayerManager() const;   // 0x00686D50
-};
-
-class CTCHeroStats : public CTCBase { public:
-    void*         __vftable;                         // +0x000
-    CThing*       ParentThing;                       // +0x004 CTCBase
-    unsigned char _pad_0x008[0xE4];
+class CTCHeroStats : public CTCBase { public:      // CTCBase: 0xC bytes, ParentThing +0x004
+    unsigned char _pad_0x00c[0xE0];
     long          NumberOfVomits;                    // +0x0EC (PDB +0xF4)
     unsigned char _pad_0x0f0[0xAC];
     float         Drunkenness;                       // +0x19C (PDB +0x1B4)
@@ -131,23 +82,23 @@ class CTCHeroStats : public CTCBase { public:
 void CTCHeroStats::Vomit()
 {
     CThingPlayerCreature* hero = PeekPlayerManager().GetMainPlayer().GetPControlledCreature();
-    float seconds = (Drunkenness - 3.0f) / GetHeroStatsDef()->DrunkennessPerVomitSecond;
-    if (GetHeroStatsDef()->MaxVomitSeconds < seconds)
-        seconds = (float)GetHeroStatsDef()->MaxVomitSeconds;
-    float loopTime = (float)(GetHeroStatsDef()->MinVomitSeconds +
-                             GFRandom((long)(seconds + 1.0f - GetHeroStatsDef()->MinVomitSeconds), GetPWorldSeed()));
+    float seconds = (Drunkenness - 3.0f) / GetHeroStatsDef()->PintsOfSobrietyPerSecondOfPuke;
+    if (GetHeroStatsDef()->MaxVomitTime < seconds)
+        seconds = (float)GetHeroStatsDef()->MaxVomitTime;
+    float loopTime = (float)(GetHeroStatsDef()->MinVomitTime +
+                             GFRandom((long)(seconds + 1.0f - GetHeroStatsDef()->MinVomitTime), GetPWorldSeed()));
     CCreatureAction_PlayIntoLoopOutOfAnimation action(*hero, "ST_PUKE_INTO", "ST_PUKE_LOOP", "ST_PUKE_OUTOF", loopTime,
                                                       false, 0, 1);
     ++NumberOfVomits;
     CTCHeroOnlineScoreboard* scoreboard;
     ParentThing->GetTC(TCI_HERO_ONLINE_SCOREBOARD, &scoreboard);
-    scoreboard->UpdateScoreForActivity((CTCHeroOnlineScoreboard::EOnlineScoreboardActivity)15, (float)NumberOfVomits, false);
+    scoreboard->UpdateScoreForActivity(CTCHeroOnlineScoreboard::OSA_PUKINGS, (float)NumberOfVomits, false);
     if (hero->IsFreeToPerformAction(action)) {
         FrameToVomit = -1;
         if (hero) {
             CTCHeroOpinionDeedLog* log;
             if (hero->GetTC(TCI_HERO_OPINION_DEED_LOG, &log))
-                DeedHandle = log->PostDeed(OPINION_DEED_TYPE_EXPRESSION_FART, hero->GetPos(), 0, 0, (EOpinionPostDeedType)7, false, true, 0, false, 0);
+                DeedHandle = log->PostDeed(OPINION_DEED_TYPE_EXPRESSION_FART, hero->GetPos(), 0, 0, OPINION_POST_DEED_TYPE_ALL, false, true, 0, false, 0);
             hero->SetCurrentAction(action);
         }
         long fps = CMainGameComponent::GetConstantFPS();
@@ -155,3 +106,7 @@ void CTCHeroStats::Vomit()
         BeerReservoir = 0.0f;
     }
 }
+
+#ifdef _MSC_VER
+#pragma optimize("", on)   // mode at the end of the file = mode of the template copies: speed
+#endif

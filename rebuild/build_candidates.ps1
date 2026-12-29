@@ -165224,6 +165224,7 @@ $catalog = @(
         Module = 'std::_Rb_tree<NUISystem::CManager::EUsedKeys, std::pair<NUISystem::CManager::EUsedKeys const, long>, std::_Select1st<std::pair<NUISystem::CManager::EUsedKeys const, long> >, std::less<NUISystem::CManager::EUsedKeys >, std::allocator<std::pair<NUISystem::CManager::EUsedKeys const, long> > >'
         Source = '00/42/stdRbtree_Minsert_0042ba99.cpp'
         TestSource = '00/42/stdRbtree_Minsert_0042ba99_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /d2inlS20'
         PassPattern = '0042ba99_TEST PASS'
     }
     [pscustomobject]@{
@@ -165231,6 +165232,7 @@ $catalog = @(
         Module = 'std::_Rb_tree<long, std::pair<long const, EEngine2DLayer>, std::_Select1st<std::pair<long const, EEngine2DLayer> >, std::less<long >, std::allocator<std::pair<long const, EEngine2DLayer> > >'
         Source = '00/42/stdRbtree_Minsert_0042bba7.cpp'
         TestSource = '00/42/stdRbtree_Minsert_0042bba7_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /d2inlS20'
         PassPattern = '0042bba7_TEST PASS'
     }
     [pscustomobject]@{
@@ -165245,6 +165247,7 @@ $catalog = @(
         Module = 'std::_Rb_tree<EOpinionReactionType, std::pair<EOpinionReactionType const, bool>, std::_Select1st<std::pair<EOpinionReactionType const, bool> >, std::less<EOpinionReactionType >, std::allocator<std::pair<EOpinionReactionType const, bool> > >'
         Source = '00/45/stdRbtree_Minsert_0045e0fa.cpp'
         TestSource = '00/45/stdRbtree_Minsert_0045e0fa_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /d2inlS20'
         PassPattern = '0045e0fa_TEST PASS'
     }
     [pscustomobject]@{
@@ -165252,6 +165255,7 @@ $catalog = @(
         Module = 'std::_Rb_tree<EOpinionDeedType, std::pair<EOpinionDeedType const, bool>, std::_Select1st<std::pair<EOpinionDeedType const, bool> >, std::less<EOpinionDeedType >, std::allocator<std::pair<EOpinionDeedType const, bool> > >'
         Source = '00/45/stdRbtree_Minsert_0045e4b4.cpp'
         TestSource = '00/45/stdRbtree_Minsert_0045e4b4_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /d2inlS20'
         PassPattern = '0045e4b4_TEST PASS'
     }
     [pscustomobject]@{
@@ -165259,6 +165263,7 @@ $catalog = @(
         Module = 'std::_Rb_tree<EOpinionAttitudeType, std::pair<EOpinionAttitudeType const, bool>, std::_Select1st<std::pair<EOpinionAttitudeType const, bool> >, std::less<EOpinionAttitudeType >, std::allocator<std::pair<EOpinionAttitudeType const, bool> > >'
         Source = '00/45/stdRbtree_Minsert_0045ee0e.cpp'
         TestSource = '00/45/stdRbtree_Minsert_0045ee0e_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /d2inlS20'
         PassPattern = '0045ee0e_TEST PASS'
     }
     [pscustomobject]@{
@@ -165266,6 +165271,7 @@ $catalog = @(
         Module = 'std::_Rb_tree<EOpinion, std::pair<EOpinion const, float>, std::_Select1st<std::pair<EOpinion const, float> >, std::less<EOpinion >, std::allocator<std::pair<EOpinion const, float> > >'
         Source = '00/45/stdRbtree_Minsert_0045f4fd.cpp'
         TestSource = '00/45/stdRbtree_Minsert_0045f4fd_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /d2inlS20'
         PassPattern = '0045f4fd_TEST PASS'
     }
     [pscustomobject]@{
@@ -165273,6 +165279,7 @@ $catalog = @(
         Module = 'std::_Rb_tree<EObjectAugmentationType, std::pair<EObjectAugmentationType const, float>, std::_Select1st<std::pair<EObjectAugmentationType const, float> >, std::less<EObjectAugmentationType >, std::allocator<std::pair<EObjectAugmentationType const, float> > >'
         Source = '00/46/stdRbtree_Minsert_0046180c.cpp'
         TestSource = '00/46/stdRbtree_Minsert_0046180c_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /d2inlS20'
         PassPattern = '0046180c_TEST PASS'
     }
     [pscustomobject]@{
@@ -165287,6 +165294,7 @@ $catalog = @(
         Module = 'std::_Rb_tree<EHeroTrainableStatType, std::pair<EHeroTrainableStatType const, long>, std::_Select1st<std::pair<EHeroTrainableStatType const, long> >, std::less<EHeroTrainableStatType >, std::allocator<std::pair<EHeroTrainableStatType const, long> > >'
         Source = '00/46/stdRbtree_Minsert_00463eb4.cpp'
         TestSource = '00/46/stdRbtree_Minsert_00463eb4_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /d2inlS20'
         PassPattern = '00463eb4_TEST PASS'
     }
     [pscustomobject]@{
@@ -165294,6 +165302,7 @@ $catalog = @(
         Module = 'std::_Rb_tree<EWorldMapNameGraphic, std::pair<EWorldMapNameGraphic const, unsigned long>, std::_Select1st<std::pair<EWorldMapNameGraphic const, unsigned long> >, std::less<EWorldMapNameGraphic >, std::allocator<std::pair<EWorldMapNameGraphic const, unsigned long> > >'
         Source = '00/46/stdRbtree_Minsert_004647b9.cpp'
         TestSource = '00/46/stdRbtree_Minsert_004647b9_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /d2inlS20'
         PassPattern = '004647b9_TEST PASS'
     }
     [pscustomobject]@{
@@ -165308,6 +165317,7 @@ $catalog = @(
         Module = 'std::_Rb_tree<EHeroTrainableStatType, std::pair<EHeroTrainableStatType const, float>, std::_Select1st<std::pair<EHeroTrainableStatType const, float> >, std::less<EHeroTrainableStatType >, std::allocator<std::pair<EHeroTrainableStatType const, float> > >'
         Source = '00/46/stdRbtree_Minsert_004669bf.cpp'
         TestSource = '00/46/stdRbtree_Minsert_004669bf_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /d2inlS20'
         PassPattern = '004669bf_TEST PASS'
     }
     [pscustomobject]@{
@@ -165322,6 +165332,7 @@ $catalog = @(
         Module = 'std::_Rb_tree<ECombatCreatureType, std::pair<ECombatCreatureType const, long>, std::_Select1st<std::pair<ECombatCreatureType const, long> >, std::less<ECombatCreatureType >, std::allocator<std::pair<ECombatCreatureType const, long> > >'
         Source = '00/46/stdRbtree_Minsert_0046fbc9.cpp'
         TestSource = '00/46/stdRbtree_Minsert_0046fbc9_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /d2inlS20'
         PassPattern = '0046fbc9_TEST PASS'
     }
     [pscustomobject]@{
@@ -165329,6 +165340,7 @@ $catalog = @(
         Module = 'std::_Rb_tree<long, std::pair<long const, CCharString>, std::_Select1st<std::pair<long const, CCharString> >, std::less<long >, std::allocator<std::pair<long const, CCharString> > >'
         Source = '00/47/stdRbtree_Minsert_00472a05.cpp'
         TestSource = '00/47/stdRbtree_Minsert_00472a05_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /d2inlS20'
         PassPattern = '00472a05_TEST PASS'
     }
     [pscustomobject]@{
@@ -165336,6 +165348,7 @@ $catalog = @(
         Module = 'std::_Rb_tree<long, std::pair<long const, float>, std::_Select1st<std::pair<long const, float> >, std::less<long >, std::allocator<std::pair<long const, float> > >'
         Source = '00/4e/stdRbtree_Minsert_004e51f6.cpp'
         TestSource = '00/4e/stdRbtree_Minsert_004e51f6_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /d2inlS20'
         PassPattern = '004e51f6_TEST PASS'
     }
     [pscustomobject]@{
@@ -165343,6 +165356,7 @@ $catalog = @(
         Module = 'std::_Rb_tree<long, std::pair<long const, long>, std::_Select1st<std::pair<long const, long> >, std::less<long >, std::allocator<std::pair<long const, long> > >'
         Source = '00/4e/stdRbtree_Minsert_004e5425.cpp'
         TestSource = '00/4e/stdRbtree_Minsert_004e5425_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /d2inlS20'
         PassPattern = '004e5425_TEST PASS'
     }
     [pscustomobject]@{
@@ -165350,6 +165364,7 @@ $catalog = @(
         Module = 'std::_Rb_tree<EClothingSuitPart, std::pair<EClothingSuitPart const, long>, std::_Select1st<std::pair<EClothingSuitPart const, long> >, std::less<EClothingSuitPart >, std::allocator<std::pair<EClothingSuitPart const, long> > >'
         Source = '00/4e/stdRbtree_Minsert_004e57ac.cpp'
         TestSource = '00/4e/stdRbtree_Minsert_004e57ac_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /d2inlS20'
         PassPattern = '004e57ac_TEST PASS'
     }
     [pscustomobject]@{
@@ -165357,6 +165372,7 @@ $catalog = @(
         Module = 'std::_Rb_tree<CDefString, std::pair<CDefString const, long>, std::_Select1st<std::pair<CDefString const, long> >, CCompareDefString<long>, std::allocator<std::pair<CDefString const, long> > >'
         Source = '00/4e/stdRbtree_Minsert_004e5ba7.cpp'
         TestSource = '00/4e/stdRbtree_Minsert_004e5ba7_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /d2inlS20'
         PassPattern = '004e5ba7_TEST PASS'
     }
     [pscustomobject]@{
@@ -165364,6 +165380,7 @@ $catalog = @(
         Module = 'std::_Rb_tree<EIdleStateGroup, std::pair<EIdleStateGroup const, long>, std::_Select1st<std::pair<EIdleStateGroup const, long> >, std::less<EIdleStateGroup >, std::allocator<std::pair<EIdleStateGroup const, long> > >'
         Source = '00/4e/stdRbtree_Minsert_004e6466.cpp'
         TestSource = '00/4e/stdRbtree_Minsert_004e6466_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /d2inlS20'
         PassPattern = '004e6466_TEST PASS'
     }
     [pscustomobject]@{
@@ -165371,6 +165388,7 @@ $catalog = @(
         Module = 'std::_Rb_tree<EQuakeStrength, std::pair<EQuakeStrength const, float>, std::_Select1st<std::pair<EQuakeStrength const, float> >, std::less<EQuakeStrength >, std::allocator<std::pair<EQuakeStrength const, float> > >'
         Source = '00/4e/stdRbtree_Minsert_004e699e.cpp'
         TestSource = '00/4e/stdRbtree_Minsert_004e699e_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /d2inlS20'
         PassPattern = '004e699e_TEST PASS'
     }
     [pscustomobject]@{
@@ -165378,6 +165396,7 @@ $catalog = @(
         Module = 'std::_Rb_tree<EQuakeLength, std::pair<EQuakeLength const, float>, std::_Select1st<std::pair<EQuakeLength const, float> >, std::less<EQuakeLength >, std::allocator<std::pair<EQuakeLength const, float> > >'
         Source = '00/4e/stdRbtree_Minsert_004e6c39.cpp'
         TestSource = '00/4e/stdRbtree_Minsert_004e6c39_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /d2inlS20'
         PassPattern = '004e6c39_TEST PASS'
     }
     [pscustomobject]@{
@@ -165385,6 +165404,7 @@ $catalog = @(
         Module = 'std::_Rb_tree<EQuestCardPrerequisite, std::pair<EQuestCardPrerequisite const, long>, std::_Select1st<std::pair<EQuestCardPrerequisite const, long> >, std::less<EQuestCardPrerequisite >, std::allocator<std::pair<EQuestCardPrerequisite const, long> > >'
         Source = '00/4e/stdRbtree_Minsert_004e7c3b.cpp'
         TestSource = '00/4e/stdRbtree_Minsert_004e7c3b_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /d2inlS20'
         PassPattern = '004e7c3b_TEST PASS'
     }
     [pscustomobject]@{
@@ -165399,6 +165419,7 @@ $catalog = @(
         Module = 'std::_Rb_tree<EObjectAugmentationType, std::pair<EObjectAugmentationType const, long>, std::_Select1st<std::pair<EObjectAugmentationType const, long> >, std::less<EObjectAugmentationType >, std::allocator<std::pair<EObjectAugmentationType const, long> > >'
         Source = '00/4e/stdRbtree_Minsert_004e94c8.cpp'
         TestSource = '00/4e/stdRbtree_Minsert_004e94c8_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /d2inlS20'
         PassPattern = '004e94c8_TEST PASS'
     }
     [pscustomobject]@{
@@ -165406,6 +165427,7 @@ $catalog = @(
         Module = 'std::_Rb_tree<EObjectAugmentationType, std::pair<EObjectAugmentationType const, CDefString>, std::_Select1st<std::pair<EObjectAugmentationType const, CDefString> >, std::less<EObjectAugmentationType >, std::allocator<std::pair<EObjectAugmentationType const, CDefString> > >'
         Source = '00/4e/stdRbtree_Minsert_004ec79d.cpp'
         TestSource = '00/4e/stdRbtree_Minsert_004ec79d_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /d2inlS20'
         PassPattern = '004ec79d_TEST PASS'
     }
     [pscustomobject]@{
@@ -165413,6 +165435,7 @@ $catalog = @(
         Module = 'std::_Rb_tree<EObjectAugmentationType, std::pair<EObjectAugmentationType const, CObjectAugmentationParticleSet>, std::_Select1st<std::pair<EObjectAugmentationType const, CObjectAugmentationParticleSet> >, std::less<EObjectAugmentationType >, std::allocator<std::pair<EObjectAugmentationType const, CObjectAugmentationParticleSet> > >'
         Source = '00/4e/stdRbtree_Minsert_004eca59.cpp'
         TestSource = '00/4e/stdRbtree_Minsert_004eca59_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /d2inlS20'
         PassPattern = '004eca59_TEST PASS'
     }
     [pscustomobject]@{
@@ -165420,6 +165443,7 @@ $catalog = @(
         Module = 'std::_Rb_tree<EOpinionAttitudeType, std::pair<EOpinionAttitudeType const, float>, std::_Select1st<std::pair<EOpinionAttitudeType const, float> >, std::less<EOpinionAttitudeType >, std::allocator<std::pair<EOpinionAttitudeType const, float> > >'
         Source = '00/4e/stdRbtree_Minsert_004ecee6.cpp'
         TestSource = '00/4e/stdRbtree_Minsert_004ecee6_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /d2inlS20'
         PassPattern = '004ecee6_TEST PASS'
     }
     [pscustomobject]@{
@@ -165448,6 +165472,7 @@ $catalog = @(
         Module = 'std::_Rb_tree<long, std::pair<long const, NUISystem::CComponent*>, std::_Select1st<std::pair<long const, NUISystem::CComponent*> >, std::less<long>, std::allocator<std::pair<long const, NUISystem::CComponent*> > >'
         Source = '00/59/stdRbtree_Minsert_00593bd6.cpp'
         TestSource = '00/59/stdRbtree_Minsert_00593bd6_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /d2inlS20'
         PassPattern = '00593bd6_TEST PASS'
     }
     [pscustomobject]@{
@@ -165455,6 +165480,7 @@ $catalog = @(
         Module = 'std::_Rb_tree<FRONTEND_SCREEN, std::pair<FRONTEND_SCREEN const, NUISystem::CComponent*>, std::_Select1st<std::pair<FRONTEND_SCREEN const, NUISystem::CComponent*> >, std::less<FRONTEND_SCREEN >, std::allocator<std::pair<FRONTEND_SCREEN const, NUISystem::CComponent*> > >'
         Source = '00/59/stdRbtree_Minsert_0059b1be.cpp'
         TestSource = '00/59/stdRbtree_Minsert_0059b1be_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /d2inlS20'
         PassPattern = '0059b1be_TEST PASS'
     }
     [pscustomobject]@{
@@ -165490,6 +165516,7 @@ $catalog = @(
         Module = 'std::_Rb_tree<EHeroAbility, std::pair<EHeroAbility const, NUISystem::CComponent*>, std::_Select1st<std::pair<EHeroAbility const, NUISystem::CComponent*> >, std::less<EHeroAbility >, std::allocator<std::pair<EHeroAbility const, NUISystem::CComponent*> > >'
         Source = '00/5f/stdRbtree_Minsert_005f926b.cpp'
         TestSource = '00/5f/stdRbtree_Minsert_005f926b_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /d2inlS20'
         PassPattern = '005f926b_TEST PASS'
     }
     [pscustomobject]@{
@@ -165504,6 +165531,7 @@ $catalog = @(
         Module = 'std::_Rb_tree<NUISystem::CComponent*, std::pair<NUISystem::CComponent* const, long>, std::_Select1st<std::pair<NUISystem::CComponent* const, long> >, std::less<NUISystem::CComponent*>, std::allocator<std::pair<NUISystem::CComponent* const, long> > >'
         Source = '00/42/stdRbtree_Minsert_0042b98b.cpp'
         TestSource = '00/42/stdRbtree_Minsert_0042b98b_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /d2inlS20'
         PassPattern = '0042b98b_TEST PASS'
     }
     [pscustomobject]@{
@@ -165525,6 +165553,7 @@ $catalog = @(
         Module = 'std::_Rb_tree<unsigned long, std::pair<unsigned long const, long>, std::_Select1st<std::pair<unsigned long const, long> >, std::less<unsigned long >, std::allocator<std::pair<unsigned long const, long> > >'
         Source = '00/45/stdRbtree_Minsert_0045ca8f.cpp'
         TestSource = '00/45/stdRbtree_Minsert_0045ca8f_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /d2inlS20'
         PassPattern = '0045ca8f_TEST PASS'
     }
     [pscustomobject]@{

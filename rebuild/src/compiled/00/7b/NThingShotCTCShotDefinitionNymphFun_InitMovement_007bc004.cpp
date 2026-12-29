@@ -9,26 +9,25 @@
 //   (50 B, the RandomiseShotDirection statement) and lines 101..104 (8 / 27 / 8 / 34 B) have exactly the sibling's sizes (its 204..208),
 //   so `up = line_to_target.CrossWithUp().Cross(line_to_target)` and the accessor GetShotAccuracyPercentage() are the sibling's text.
 //   Line 106 (36 B) is `PShotDef->Speed / GetConstantFPS()` (VC7.1 /Od 30 B + VC10's 6-byte float spill; `GetShotDef().Speed` gives 27).
-// Same-TU recipe (landed sibling 0x007BBB3B, same pragmas): FABLE_RETAIL_CRIGHTHANDEDSET_CTOR_INLINE (the CRightHandedSet temporary keeps
+// Same-TU recipe (landed sibling 0x007BBB3B): FABLE_RETAIL_CRIGHTHANDEDSET_CTOR_INLINE (the CRightHandedSet temporary keeps
 //   its own slot ebp-5Ch next to the RandomiseShotDirection result at ebp-44h; retail still calls 0x00487050) and
-//   FABLE_RETAIL_C3DVECTOR_CROSS_MEMBER_XY_GROUP (the member Cross text that sibling landed with: puts `fild ConstantFPS` ahead of the
-//   PShotDef reload and `mov ecx,ebx` after `push eax`, 0x007BC115..0x007BC128).
+//   the member Cross of 0x00C25860 (the three CROSS switches of that row: Cross calls operator^, each component has its first product in a bracket),
+//   which puts `fild ConstantFPS` ahead of the PShotDef reload and `mov ecx,ebx` after `push eax`, 0x007BC115..0x007BC128. The unused copy of
+//   Cross in this object equals 0x00C25860 with it.
 // Callees: CBaseIntelligentPointer::GetPItem 0x00A01B50 (CIntelligentPointer::Get), IS_THING_ALIVE<const CThing*> 0x00436380
 //   (__fastcall, out of line), CThing::GetPos 0x004C73D0, CTCBase::GetWorldMap 0x00686D30, CWorldMap::GetHeightZBelowPos 0x0063E480,
 //   __ftol2 0x00BFEA70 (GetShotAccuracyPercentage, inline), CTCBase::GetWorld 0x00686A70, CWorld::GetWorldSeed 0x0049D810,
 //   NThingShot::RandomiseShotDirection 0x007BEBE0, C3DVector::AccurateNormalise 0x00A14440 (twice), CRightHandedSet::CRightHandedSet
 //   0x00487050, CTCPhysicsBase::ResetRHSet (virtual +0x80), CTCPhysicsBase::ApplyAcceleration 0x006B0210, CTCPhysicsBase::EnableGravity
 //   (virtual +0x98); CMainGameComponent::ConstantFPS 0x01375550 (GetConstantFPS, inline). Pool floats 0.5f 0x0122F59C, 0.0f 0x0122DEDC.
-#ifdef _MSC_VER
-#pragma optimize("y", off)
-#pragma optimize("s", on)
-#endif
 #define FABLE_RETAIL_CTCBASE
 #define FABLE_RETAIL_CINTELLIGENTPOINTER
 #define FABLE_RETAIL_CTHING
 #define FABLE_RETAIL_C3DVECTOR
 #define FABLE_RETAIL_C3DVECTOR_CROSSWITHUP
-#define FABLE_RETAIL_C3DVECTOR_CROSS_MEMBER_XY_GROUP
+#define FABLE_RETAIL_C3DVECTOR_ORIGINAL_GROUPED_CROSS_PASS22
+#define FABLE_RETAIL_C3DVECTOR_CROSS_GROUP_LEADING_PRODUCTS
+#define FABLE_RETAIL_C3DVECTOR_CROSS_OPERATOR_PASS29
 #define FABLE_RETAIL_CRIGHTHANDEDSET
 #define FABLE_RETAIL_CRIGHTHANDEDSET_CTOR_INLINE
 #define FABLE_RETAIL_CTCPHYSICSBASE
@@ -48,6 +47,9 @@
 #include "engine/CWorldMap.h"
 #include "engine/CMainGameComponent.h"
 #include "engine/NThingShot_CTCShotDefinitionNymphFun.h"
+#ifdef _MSC_VER
+#pragma optimize("s", on)   // after the includes: their inline functions are compiled in the mode of the place where they stand, for speed as in Fable.exe
+#endif
 template <class T> bool FABLE_FASTCALL IS_THING_ALIVE(const T& thing);   // <const CThing*> 0x00436380
 namespace NThingShot {
 C3DVector FABLE_FASTCALL RandomiseShotDirection(const C3DVector& direction, long accuracy, unsigned long* seed); // 0x007BEBE0

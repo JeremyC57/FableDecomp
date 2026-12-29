@@ -12,7 +12,6 @@
 //   new_finish in the frame. The constructor-less __false_type tags get no store and share the padding of the `atend` slot
 //   ([ebp+1Bh]) because this TU compiles both callee bodies (STLport's loops, instantiated above) ahead of the growth insert.
 // Element: std::pair<CIntelligentPointer<CThing>, long> (12 bytes)
-#pragma optimize("y", off)
 #pragma optimize("s", on)
 inline void* operator new(unsigned int, void* __p) { return __p; }
 namespace std {

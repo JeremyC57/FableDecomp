@@ -12,7 +12,6 @@
 // (and a same-TU stand-in GetSubDef body) onto the shared headers (new engine/CTCMeleeTrap.h, CTCTrapBase.h retail opt-in).
 // 0x0042B0A2 binds GetSubDef<CAppearanceDef> (was ?GetSubDef@CDefClassBase@@QAE_NAAUCAppearanceDefPointer@@@Z), 0x005DC2E0
 // CAnimationSet::AnimExists (was FindAnimationByName); the row's own symbol is the PDB protected virtual MAEXXZ (was QAEXXZ).
-#pragma optimize("y", off)
 #pragma optimize("s", on)
 #define FABLE_RETAIL_DEF_CLASS_BASE
 #define FABLE_RETAIL_CDEFINITIONMANAGER
