@@ -9,6 +9,9 @@
 - pt.log 31 PASS; again.log: none of the 29 links without the object; ctl.log 232 errors, 224 caught, the 8 others explained in the README.
 - last_done.log (6f19eb851e, same objects): used differing copies HEAD 38, kit 29, new 0, new unused 0, gained 0, access 0 wrong; 6b in the frozen tree PASS, 0 clashes, no new self; VT6 PASS, 27 rows with tables. Own selection of all 31 rows unchanged (homechk rc 0).
 - Not run: 6b in wt_cd2 (kitchk0.sh), owncheck.py, headtry.sh, the build line.
+## FINISH step, 29 Dec 02:55 (base 53040946ed)
+- Check's findings all true, cured by nstl1/edit4.py (enumerators, no CHeldMovie, no needless braces, Inline-budget lines, 00d45060 comment); loop form: 00e05360 without region, 00e2a320 two regions. Tries: nstl1/tries.tsv (mktries.py, tr/). again4.log = tests, controls, copies, 6b, class tables after it.
+- Next: ticket lane4, build1.sh.
 ## Build
 1. If HEAD4 has moved: `bash nstl1/cmt.sh` (texts, objects, retail again; cmt.log, CMTDONE).
 2. Ticket lane4. `bash nstl1/build1.sh > nstl1/build1.log` (takes the base from lanes/HEAD4), then HOWTO step 14: expect.py, pre2.sh, fin.sh (fin.sh runs rdm.py: README ../readme_nstl1.md -> readme_nstl1_v.md, MODEL_TESTS.tsv, retail.tsv and ctl.log into the kit).

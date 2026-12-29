@@ -116,6 +116,7 @@ def at(o,k,base,own,H,seen,extra=lambda n:set()):
         if own and n==own[0]:g=g|{own[1]}
         if g:
             if hx(tg) not in g:L.append('%s at %x: %s has home %s, Fable.exe goes to %s'%(cut(w),a,cut(n),'/'.join(sorted(g)[:2]),hx(tg)))
+            elif sc>0 and re.match(r'__ehhandler\$|__unwindfunclet\$|__ehfuncinfo\$',n):L+=at(o,sc,(tg-v)&0xffffffff,own,H,seen,extra)   # 29 Dec: a known address does not end the comparison of an EH piece of this object
         elif n.startswith('??_C@') and hx(tg) in REV:L.append('%s at %x: string %s, but Fable.exe goes to the variable %s at %s'%(cut(w),a,cut(n),cut(REV[hx(tg)]),hx(tg)))   # e.g. CWideString::NullChar 0129a8e0 is not the literal L""
         elif sc>0 and (cl==3 or n.startswith(('??_C@','__real@'))):L+=at(o,sc,(tg-v)&0xffffffff,own,H,seen,extra)   # local label, EH table, string, constant: read at the place where Fable.exe goes
         else:L.append('%s at %x: %s has no home, Fable.exe goes to %s'%(cut(w),a,cut(n),hx(tg)))

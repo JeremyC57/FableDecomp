@@ -1,13 +1,16 @@
-# C_NSOUND_2 (lane 4, folder lanes/CD2/n2): state 29 December, 02:40
-Cured after the check, NOT built. Waits for the word of the coordinator on the header diffs in swarm/hdr/C_NSOUND_2 (before/ = the texts accepted before). Base of the last full round 2e271a9715; 6b, class tables, readers, unwind tests and the object comparison on 53040946ed (HEAD4). No ticket held.
-65 rows (58 + 00c354a0 00c25c20 00c2d490 00c2d2f0 00c16050 00c4b300 00c4b270), 65 own-object tests, 9 headers (new against before: CInstanceManager.h, CSoundAtmos.h). No MODEL_TESTS.
-## Hand work
-edit1.py, edit2.py (former), edit3.py (cures), hdr/ (headers, edited directly), gent.py (tests; gent_edit.py and newtests.py are its history), names6.py. remake.sh makes everything again from st.orig and patches run7.sh (pass word of 00c38a20).
-## Results (n2/)
-run1.log 65 EQUAL, 65 PASS; out/retail.tsv 65 EQUAL against Fable.exe; noobj.log no test links without its object; k1.log 236 of 247 errors caught, the 11 others with reason in the README (rdm.py stops when one has none); chkall.log 0 gained, 0 access faults; vt6.log PASS 7 rows; lists.log home_change rc 0, no old name used outside; trial.log / kitchk.log 6b PASS, 0 clashes, 1 HEAD debt (00c2d2b0 in 00c2d420); unwt.log 45 unwind rows PASS; readers.log 1,573, rdcmp.log 87 outside readers read another text, 16 differ in names only; headtry.log 65 of 65 same on FullDecomp-B; hc/go.log tries of three local classes with their header.
-## Next (build)
-1. `cat lanes/HEAD4`; if moved: `flock -s lanes/head4.lock bash n2/remake.sh`, then n2/allnow.sh (everything again).
-2. Ticket lane4, `bash n2/run.sh` (lists, 6b, vt6, build line), n2/expect.py, n2/pre2.sh, n2/fin.sh (HOWTO 13 to 15), copiesonly --retail on the built objects, swarm/tool/exekit.sh. Give logs/retail.tsv to the kit's logs (README names it).
-3. CATALOG_EDITS.tsv holds a PassPattern line (00c38a20), the first of its kind: kit_tests.py and catalog_edits.py take it by their text; not run in a build yet.
-4. README readme_nsound2.md -> rdm.py -> readme_nsound2_v.md; open tokens BASESHA GATEDSHA PREBASE STEPS STEP6 TESTLINE NONAMELINE NEQOLD. After the build look: did the 45 unwind rows and the 87 readers join?
-BACK.tsv: C_NMIX_21 leaves 00c354a0 out; C_NSOUND_3 finds slot 0 done.
+# C_NSOUND_2 (lane 4, folder lanes/CD2/n2): state 29 December, 03:25
+Coordinator's yes to the headers (02:33) is worked in. BUILD STOPPED ONCE (02:56), NOT BUILT, no stage sha. No ticket held. WAITS FOR ACCOUNT A: three entries in MAY of home_change.py: 00c169d0 00c16b10 00c48860.
+Base 53040946ed (HEAD4). 70 rows, 70 own-object tests, 9 headers; 74 landed rows join unedited (n2/joined.txt: 22 ordinary, 52 unwind rows), 144 rows in rows.txt of the built kit.
+## Point 1: names (all read in Fable.exe, README on top)
++0x170 m_length / GetLength 00c38890; +0x174 m_position / GetPosition 00c38880; +0x178 m_loopCount / GetLoopCount 00c38870; GetCurrentInfo(position, loopCount, length). Rows 00c38870 00c38880 00c38a40 00c38ac0 00c39130 joined for it. C_NSOUND_3: its text of CInstanceManager.h and 00c15d50 has to take these.
+## Point 2: no switch; the builder (respell_batch --headers) puts the readers into rows.txt.
+## The stop, and what cures it
+C_NSOUND_2.build.log: rows that do not prove. (a) lines for the names in the joining rows were missing: cured, n2/unwhand.py writes them (targets from Fable.exe), fill.sh adds them to HAND.tsv. (b) five unwind rows (01211d00, 01211d20, 01215810, 01215818, 01215820): their parents are members of class templates and turn strong -> pick-any; leafeq_eh.py wants a HOME_CHANGE.tsv line for the parent, home_change.py allows a line only for MAY.
+n2/ehtry.log: the builder's proof of all 52 on its own objects: 26 equal as whole objects, 21 PASS, the five fail for (b) alone (second column: PASS with a private copy of the list in a trial folder, deleted).
+## Next, when A's entries stand on the head and main has moved lane 4
+1. n2/keep/HOME_CHANGE.lines: add the three lines (text in n2/keep/HOME_CHANGE.wait), then `bash n2/remake.sh`; if the head changed libpk or a row: `bash n2/rest.sh` with run1.sh before it.
+2. n2/joinobj holds the objects of the stopped build for unwhand.py: make them again from b/C_NSOUND_2/_work/obj when a joining row changed.
+3. (retail check: HAND without the __ehhandler lines) Ticket lane4, `bash n2/run.sh`, n2/expect.py, n2/pre2.sh, n2/fin.sh, copiesonly --retail on the built objects into logs/retail.tsv, swarm/tool/exekit.sh into logs/exe.txt, readaid, sha, BUILT.tsv.
+## Results on 53040946ed (n2/)
+run1.log 70 EQUAL, tests 69 PASS there, 00c39130 PASS after its test was mended (run7.sh; k1.log and noobj.log ran on it); out/r70.tsv and out/retail_joined.tsv: 70 and 74 EQUAL against Fable.exe (copiesonly --retail with out/hand_noeh.tsv = HAND.tsv without the `__ehhandler$` lines: with them the tool stops before the unwind pieces and says NOT_FOUND for 20 unwind rows); k1.log 253 of 264 errors caught, 11 with reason; noobj.log 0 link; chkall.log 0 gained; kitchk.log 6b PASS, 0 clashes; vt6.log PASS 7; unwt.log 45 PASS; headtry.log 70 of 70; altstage 0.
+README has 70 changed + 74 joining = 144 rows; check that against the built rows.txt.

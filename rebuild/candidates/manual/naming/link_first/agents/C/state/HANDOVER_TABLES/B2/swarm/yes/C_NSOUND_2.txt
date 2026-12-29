@@ -15,3 +15,5 @@
 4. Checked by the coordinator in Fable.exe: 00c16890 jumps to 00c16800, 00c168a0 to 00c167e0; 00c38830 / 38870 / 38880 / 38890 read +0xF8 / +0x178 / +0x174 / +0x170; 00c49100 has one caller, 00c490cc.
 Then build. No new diff needed if only the names of point 1 change.
 02:49 main: C_ONEFILE_2 (fable_string.h) and C_GETSUBDEF_3 have LANDED; the lanes move to 33f173f585ee6bb0d2cd7829fb55449643fa11e2 as soon as the running builds end. If fable_string.h is in your kit or your rows read it: compile again on the new head.
+
+29 Dec 03:12 main: build stopped; MAY entries for 00c169d0 00c16b10 00c48860 asked of A through C. Names GetLength/GetPosition/GetLoopCount (+0x170/+0x174/+0x178) and the five new rows (70 changed + 74 unedited) sent to C. copiesonly --retail now also compares the EH pieces whose address is given: the whole HAND table can be used (hand_noeh.tsv not needed).
