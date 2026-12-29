@@ -1,0 +1,3 @@
+delete	?ilog@?A0x860c6455@@YIHI@Z	00c9ec20	00c9ec40	C_NTEXT_10: its only witness 00c9ec40 calls @ilog@4, the file static of mapping0.c
+delete	?ilog@?A0xccd9a8bb@@YIHI@Z	00c9ec20	00c9ed80	C_NTEXT_10: its only witness 00c9ed80 calls @ilog@4, the file static of mapping0.c
+add	_c_dfDIJoystick	012ae20c	00ab6b10	C_NTEXT_10: the joystick data format of dinput8.lib that 00ab6b10 passes to SetDataFormat, like the landed lines of _c_dfDIMouse, _c_dfDIMouse2 and _c_dfDIKeyboard

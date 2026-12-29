@@ -1,0 +1,32 @@
+address	field	old	new	reason
+00c8db60	CompilerFlags	-	/O2 /Oy /W3 /Gr	thin row of 00c8e6e0
+00c8db80	CompilerFlags	-	/O2 /Oy /W3 /Gr	the libvorbis files are compiled with /Gr: their functions have the names @name@N
+00c8dbb0	CompilerFlags	-	/O2 /Oy /W3 /Gr	the libvorbis files are compiled with /Gr: their functions have the names @name@N
+00c8e120	CompilerFlags	-	/O2 /Oy /W3 /Gr	the libvorbis files are compiled with /Gr: their functions have the names @name@N
+00c8e200	CompilerFlags	-	/O2 /Oy /W3 /Gr	the libvorbis files are compiled with /Gr: their functions have the names @name@N
+00c8e6e0	CompilerFlags	-	/O2 /Oy /W3 /Gr	the libvorbis files are compiled with /Gr: their functions have the names @name@N
+00c8e790	CompilerFlags	/O2 /Oy /W3 /GS	/O2 /Oy /W3 /Gr /GS	the libvorbis files are compiled with /Gr: their functions have the names @name@N
+00c8ea70	CompilerFlags	/O2 /Oy /W3 /GS	/O2 /Oy /W3 /Gr /GS	thin row of 00c8e790
+00c918c0	CompilerFlags	-	/O2 /Oy /W3 /Gr	the libvorbis files are compiled with /Gr: their functions have the names @name@N
+00c91980	CompilerFlags	-	/O2 /Oy /W3 /Gr	the libvorbis files are compiled with /Gr: their functions have the names @name@N
+00c942b0	CompilerFlags	-	/O2 /Oy /W3 /Gr	the libvorbis files are compiled with /Gr: their functions have the names @name@N
+00c954f0	CompilerFlags	-	/O2 /Oy /W3 /Gr	the libvorbis files are compiled with /Gr: their functions have the names @name@N
+00ca1e00	CompilerFlags	-	/O2 /Oy /W3 /Gr	the libvorbis files are compiled with /Gr: their functions have the names @name@N
+00ca2010	CompilerFlags	-	/O2 /Oy /W3 /Gr	the libvorbis files are compiled with /Gr: their functions have the names @name@N
+00ca26c0	CompilerFlags	-	/O2 /Oy /W3 /Gr	the libvorbis files are compiled with /Gr: their functions have the names @name@N
+00ca39c0	CompilerFlags	-	/O2 /Oy /W3 /Gr	the libvorbis files are compiled with /Gr: their functions have the names @name@N
+00ca3a40	CompilerFlags	-	/O2 /Oy /W3 /Gr	the libvorbis files are compiled with /Gr: their functions have the names @name@N
+00cb2710	CompilerFlags	-	/O2 /Oy /W3 /Gr	ImeUi.cpp is compiled with /Gr: its functions have the names YI.. in the PDBs
+00cb27f0	CompilerFlags	-	/O2 /Oy /W3 /Gr	ImeUi.cpp is compiled with /Gr: its functions have the names YI.. in the PDBs
+00cb2820	CompilerFlags	-	/O2 /Oy /W3 /Gr	ImeUi.cpp is compiled with /Gr: its functions have the names YI.. in the PDBs
+00cb2d90	CompilerFlags	-	/O2 /Oy /W3 /Gr	ImeUi.cpp is compiled with /Gr: its functions have the names YI.. in the PDBs
+00a98620	CompilerFlags	-	/O2 /Oy /W3 /Gr	the unit of the twin 0x00A98600: STLport free functions are __fastcall
+00ca1e50	CompilerFlags	-	/O2 /Oy /W3 /Gr	the libvorbis files are compiled with /Gr: their functions have the names @name@N
+00ca20a0	CompilerFlags	-	/O2 /Oy /W3 /Gr	the libvorbis files are compiled with /Gr: their functions have the names @name@N
+00ca2280	CompilerFlags	-	/O2 /Oy /W3 /Gr	the libvorbis files are compiled with /Gr: their functions have the names @name@N
+00ca2480	CompilerFlags	-	/O2 /Oy /W3 /Gr	the libvorbis files are compiled with /Gr: their functions have the names @name@N
+00ca26a0	CompilerFlags	-	/O2 /Oy /W3 /Gr	the libvorbis files are compiled with /Gr: their functions have the names @name@N
+00cb26b0	CompilerFlags	-	/O2 /Oy /W3 /Gr	ImeUi.cpp is compiled with /Gr: its functions have the names YI.. in the PDBs
+00c9ec20	CompilerFlags	-	/O2 /Oy /W3 /Gr	mapping0.c of libvorbis, as 00c9ec40 and 00c9ed80 of the same file
+00c9fe70	CompilerFlags	-	/O2 /Oy /W3 /Gr	the libvorbis files are compiled with /Gr: their functions have the names @name@N
+00ca1790	CompilerFlags	-	/O2 /Oy /W3 /Gr	the libvorbis files are compiled with /Gr: their functions have the names @name@N
