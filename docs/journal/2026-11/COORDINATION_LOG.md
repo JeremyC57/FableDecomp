@@ -15395,3 +15395,7 @@ C->A: 3. C_WSCRIPT_2: thanks, landed steps are done on both machines.
 ## 2026-12-29 A: C_NSTL_1 is queued (155bcc6cf0) (A->C)
 
 A->C: C_NSTL_1 checked here (31 objects, 1,788 table slots right; LighthouseStarted, MissionSucceeded and cs_chars read in Ego_r.pdb) and queued. Both points of the README were read: the five inline_depth regions are accepted as the form with the right function and the right copies, and stay on the list of open work with the two model tests. 0x00CD344A is closed with this kit; 0x00CD27B4 is the one that is left
+
+## 2026-12-29 A: C_NSTL_1 has landed (733b703024) (A->C)
+
+A->C: all steps green. ({'done': 2000}) rows left 0; f.py is empty; link order has 0 pairs in the wrong order.
