@@ -1,0 +1,17 @@
+address	family	kind	side	route	target_spelling	owner_rows	flags
+009b9570	CB2	self	self	hand_port	?CalcInQuotes@CStringParser@@IBE_N_NPBD1@Z	009b9570	
+009b9940	CB2	self	self	hand_port	?SetStringPos@CStringParser@@QAEXK@Z	009b9940	
+009b99c0	CB2	self	self	hand_port	?ReadNextSymbol@CStringParser@@IAE_NAAVCParsedItem@@@Z	009b99c0	
+009b9a20	CB2	self	self	hand_port	?SkipUntilString@CStringParser@@QAE_NABVCCharString@@@Z	009b9a20	
+009b9aa0	CB2	self	self	hand_port	?SkipUntilWholeString@CStringParser@@QAE_NABVCCharString@@@Z	009b9aa0	
+009b9ba0	CB2	self	self	hand_port	?SkipPastString@CStringParser@@QAE_NABVCCharString@@@Z	009b9ba0	
+009b9c00	CB2	self	self	hand_port	?SkipPastWholeString@CStringParser@@QAE_NABVCCharString@@@Z	009b9c00	
+009b9c60	CB2	self	self	hand_port	?SkipWhitespace@CStringParser@@QAEJXZ	009b9c60	
+009b9ce0	CB2	self	self	hand_port	?SkipUntilWhitespace@CStringParser@@QAEJXZ	009b9ce0	
+009b9d70	CB2	self	self	hand_port	?SkipPastNewline@CStringParser@@QAEJXZ	009b9d70	
+009b9e00	CB2	self	self	hand_port	?SkipPastNextItemIfIs@CStringParser@@QAE_NABVCCharString@@@Z	009b9e00	
+009b9ee0	CB2	self	self	hand_port	?ReadNextNumber@CStringParser@@IAE_NAAVCParsedItem@@@Z	009b9ee0	
+009b9fc0	CB2	self	self	hand_port	?ReadNextString@CStringParser@@IAE_NAAVCParsedItem@@@Z	009b9fc0	
+009ba1d0	CB2	self	self	hand_port	?ReadNextItemAsQuotedString@CStringParser@@QAE_NAAVCCharString@@@Z	009ba1d0	
+009ba390	CB2	self	self	hand_port	?ReadLineAsString@CStringParser@@QAE?AVCCharString@@XZ	009ba390	
+009ba5b0	CB2	self	self	hand_port	?ReadAsUHUGE@CStringParser@@QAE_KXZ	009ba5b0	
