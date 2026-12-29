@@ -1,3 +1,11 @@
+# C_NMIX_17 (lane 3): BUILD STOPPED at the first tool step, 29 December 20:12, base 46e263a9e2, 62 rows, no stage sha. WAITS FOR MAIN: one PK_DEBT line (question at the end of this file). Ticket taken 19:35, given back 20:10. Both trees clean.
+- Input now: EXPECTED_ADD.tsv 70 lines (YES 19:34), HAND.tsv with the BUILT ?A0x number of 009a25d0 (f2d0f268, before 07e69781; standing answer c), TWONAME_OK.txt 3 lines ?A0x only (standing answer d, tested with a wrong letter, logs/twoname.txt), logs/HEAD_PAIRS*. n17/HAND.trial = with the trial number. After a new chk2.sh run: put f2d0f268 in again, and copy n17/in_accepted/tests/00405350.cpp over in/ (mkt.py drops one line of it).
+- All trials on 46e263a9e2 (n17/chk2.log, sh2/C_NMIX_17): retail 62 EQUAL, tests 62 PASS, 6b 0 clashes / 3 HEAD debt, calltgt NEW 0, lm / hdrpol 0, class tables n17/vtk19.out stopping 0, header readers n17/hdr19.log 7 headers 0 differ (CTCVillage.h 217 rows). Not again: CodaEnvironment.h and CRuntimeScriptedEntityPersist.h (their text is unchanged since the comparison). Tracker (n17/ah) 71 of 71, PRECHECK_PASS.
+- n17/line6.sh: the pair check wants all 62 objects, so n17/thin.sh puts HEAD's texts of the three thin rows 00c74420 00c74450 00c74480 into src for that step only; result: 3 HEAD pairs, 0 new.
+- The stopped build compiled all 62 rows: every function as in the trial objects (62 of 62), 62 EQUAL with Fable.exe; leafeq.py --data-addend passes for 00404a90 and 00405350 (19 places each). Only 0066126b is refused.
+- README: moves, the sentence on gIME, data_vas hint with lines 5045 to 5062, TWONAME_OK, 217 readers are in. Open marks BASESHA GATEDSHA.
+- NEXT after a yes: `cp n17/proposed/src/0066126b.cpp in/C_NMIX_17/src/; cp n17/proposed/PK_DEBT.tsv in/C_NMIX_17/`; one README sentence (PK_DEBT.tsv, 1 line); compare the head; ticket; `rm -f sh2/fin17.done; nohup bash sh2/after17.sh`; then `bash n17/end17.sh` (all closing checks).
+---
 # C_NMIX_17 (lane 3): PREPARED on head 52f0df184a, 29 December 19:33, 62 rows, NOT BUILT, WAITS FOR MAIN (question at the end of this file). No ticket was taken. Lane 3 still at dc142d2fb9 (ticket C_NTEXT_7).
 N=lanes/CB3/n17; the input before this step: N/pre19 (in, README).
 - Base: only engine/CTCVillage.h changed (C_NMIX_11's landed text = the text the accepted diff was made on; BASE.tsv has 74dd23ee..). N/basechk.py REPO REV checks all 71 lines: 0 changed now. The nine accepted diffs laid on the head give in/hdr letter for letter.
@@ -33,7 +41,7 @@ Order: C_NMIX_11, this kit, C_WCURE_16. CTCVillage.h lies on the text of C_NMIX_
 Left: 00cb9740 (no edit), 00cd27b4 00cd2c1e (6b, 41 objects outside; texts n17/left). Joined: 00e80cd0 00e80cf0 (04:18), 00d6ed60 00d83350 0065ad37 006c1ed0 (6b).
 A test that includes its row's source (009a25d0) must not go through rt2.py; n17/ctl.sh runs it. Its text did not change in the cure.
 
-## QUESTION to main and the coordinator, 29 December 19:33 (EXPECTED_ADD.tsv, 18 lines, no standing answer covers them)
+## ANSWERED (YES 19:34): question of 29 December 19:33 (EXPECTED_ADD.tsv, 18 lines, no standing answer covers them)
 TABLE_ADD.tsv (19 delete lines, YES of 18:27) takes the only name from 18 addresses inside the object gIME 0x013B7CD8, so the tracker reports them as moves to `-` (no name) and stops with CHAIN_STOP. This was not measured when the yes was given. They are members of gIME, no variables of their own; the names were made up (17) or not in the PDB list (DefaultAppearance). Needed, word for word (file: lanes/CB3/n17/proposed/ADD_18.tsv; whole new list: proposed/EXPECTED_ADD.tsv, 70 lines, measured 71 of 71 with it):
 013b7ce4	split_unknown	-
 013b7ce8	standin	-
@@ -54,3 +62,10 @@ TABLE_ADD.tsv (19 delete lines, YES of 18:27) takes the only name from 18 addres
 013b7d21	standin	-
 013b7d28	standin	-
 Precedent: lines to `-` stand in EXPECTED_MOVES.tsv of the landed kit C_UITABLES_3 (859a72d11b). Other way: leave TABLE_ADD.tsv out; the 19 dead lines stay in reloc_bindings.tsv, the kit then passes with the present list (53 of 53), and README and its hint change. Proposal: take the 18 lines.
+
+## QUESTION to main and the coordinator, 29 December 20:12 (PK_DEBT.tsv, one line; respell_batch.py stops without it)
+The joined thin row 0066126b has the object of 0065b598, and with it the unused copy of ~set<long> (5 bytes, home 004ac8a0 has 66) that 0065b598 has at HEAD. The builder tool compares the row with its OWN object at HEAD, so the copy reads as new. Needed, word for word:
+0066126b	??1?$set@JU?$less@J@std@@V?$allocator@J@2@@std@@QAE@XZ	0065b598
+and in the source of 0066126b, before its #include, one comment line: // Pick-any: ??1?$set@JU?$less@J@std@@V?$allocator@J@2@@std@@QAE@XZ 0x004AC8A0: the object of 0x0065B598 holds an unused copy of 5 bytes (home 66), as at HEAD; a thin row has the same object.
+It is the case of EXTRA_RULES, ruling of 2026-12-18 (unused copy, identical to that of a landed row); the tool's own test (pk_debt_check) says yes on the trial objects: nothing refers to the copy, identical to HEAD's object of 0065b598. Files: lanes/CB3/n17/proposed/PK_DEBT.tsv and src/0066126b.cpp.
+Other way: 0066126b leaves the kit again and keeps HEAD's text and stand-in name (61 rows).
