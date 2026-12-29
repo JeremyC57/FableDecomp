@@ -6510,3 +6510,4 @@ date	account	item	kind	status	note
 2026-12-29	C	006e11f0	naming	claimed	C_NCURE_18: its 0.9f is the named constant NUMBER_OF_SECONDS_TO_WAIT_FOR_PARTICLE_TO_CREATE 0x0125FEDC, the literal __real@3f666666 stands at 0x01253AF0
 2026-12-29	C	00c16900,01211d52	naming	claimed	C_NHEAD_3: moved from C_NSOUND_2 (copy constructor of PKCWideString and its unwind row), 00c47f10 calls it there
 2026-12-29	C	006e13e0	naming	claimed	C_NCURE_18: joins with 006e11f0, the same named constant 0x0125FEDC
+2026-12-29	C	0042a168,00440550,0045cfde,0045d125,0047040e,004706f6,004d3422,004e45f7,0053cb02,00626110,00626750,0065e5a4,006b6e40,006dba30,006dca50,007df380,007df770,007fe670,0080f240,009f86c0,009f89b0,009f8a90,009f8ad0,009f8af0,00a6bcd0,00be4400,rebuild/include/engine/CGraphicBankManager.h,rebuild/include/engine/CTCAISummon.h,rebuild/include/engine/CTCClock.h	naming	done	C_NR407_1 landed 0d157c7d7a
