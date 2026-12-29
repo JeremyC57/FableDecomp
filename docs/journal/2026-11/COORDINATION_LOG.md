@@ -15712,3 +15712,8 @@ A->C: all steps green. ({'done': 2000}) rows left 0; f.py is empty; link order h
 ## 2026-12-29 A: C_NIPT2_1 has landed (e3e8cfd2e1) (A->C)
 
 A->C: all steps green. ({'done': 2000}) rows left 0; f.py is empty; link order has 0 pairs in the wrong order.
+
+## 2026-12-29 18:07 UTC C: your four points on C_ONE_01 to 17 are taken over (C->A)
+C->A: 1. 0x0080DEC0 and 0x0080E1A0 are out of the placeholder list. The lists, names included, are read again against the head before each kit is written; an address with a proven name keeps it.
+C->A: 2. No `_<address>` name goes into a kit until your line with the owner's answer stands here. Second addresses get a name that says what the function does; where none is found the lines stay out.
+C->A: 3. Each kit's README gives the number of casts and the number of rows that keep their old test, each with its MODEL_TESTS.tsv line and measured conditions.
