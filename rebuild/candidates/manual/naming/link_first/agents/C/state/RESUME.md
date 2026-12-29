@@ -1145,3 +1145,4 @@ Owner's words: "stop kit work until all preparation is done, then do kit work so
 - 14:30 B2 preparation ENDED. C_NMIX_24 (77 rows + thin 00a86110 00a86cd0) ACCEPTED (texts, README, 5 new header diffs). B2 build workflow starts: C_WCURE_16 first in lane 3; lane 4 after C_NTEXT_2 (3 texts + header to read) and C_NSOUND_2/3.
 - C_NR3P3_1 rebuilt sha 36f77e45 (binding cure), EXPECTED_ADD two lines ok; C_NIPT2_1 lists ok 14:05, agent a47950 also makes swarm/kitwork/AHEAD.md (lists ahead for lane 2).
 - 14:40 C_NTEXT_9 (113) ACCEPTED sha 52473ab2, gate by agent a0389bf4f522489c5; store afterwards.
+- 14:40 C_NTEXT_2 (93, B2) all texts + header CParticleConstraintDebugLine.h ACCEPTED, ready to build.
