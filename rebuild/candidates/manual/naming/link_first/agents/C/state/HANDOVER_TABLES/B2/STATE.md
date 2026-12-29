@@ -515,3 +515,4 @@ Task and rules: `../README.md`. Brief of the two builders: `BRIEF_B2.md`. Sessio
 - 29 Dec 18:36: ANSWER OF THE OWNER on placeholders (log of A 18:09; names1/ANSWERS.md point 8): descriptive names only, no NEW `_<address>` name; one that stands at the head may stay, and callers may take that same name.
 - 29 Dec 18:45: the pack names1/ is replaced by C (setup.sh checks every address against the head and corrects the kit lists); merged. 005bacec left C_ONE_16.
 - 29 Dec 18:58: C_NMIX_17 cured (62 rows: 00d69450 00d6ed40 00d80e10 0066126b joined), three questions with C (in/C_NMIX_17); after the yes and the landing of C_NMIX_11 a NEW agent builds it (n17/hown.sh, sh2/after17.sh; the workflow does not take it again).
+- 29 Dec 19:03: C said YES to all three points of C_NMIX_17 (yes/C_NMIX_17.txt); build after C_NMIX_11 has landed.
