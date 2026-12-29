@@ -1,0 +1,84 @@
+address	errors	noticed	not noticed	why the place cannot matter
+0041db64	1	1		
+0041db74	1	1		
+00429f43	1	1		
+0042b4c3	2	2		
+0042b646	2	2		
+0042b687	2	2		
+0042b6b8	2	2		
+0042ba13	8	8		
+0042bb21	8	8		
+0042bc2f	8	8		
+0042bead	1	1		
+0042c082	8	7	+11d je 0x43, constant	+11d: the jump is never taken: on both ways to it (from +e4 with the flag 1 and cl 0, from +fb with the flag 0 and cl 1) the two compared bytes differ
+0042c1c1	8	7	+11d je 0x43, constant	+11d: the jump is never taken: on both ways to it (from +e4 with the flag 1 and cl 0, from +fb with the flag 0 and cl 1) the two compared bytes differ
+0042c300	8	7	+11d je 0x43, constant	+11d: the jump is never taken: on both ways to it (from +e4 with the flag 1 and cl 0, from +fb with the flag 0 and cl 1) the two compared bytes differ
+0042cb08	8	8		
+0042cee3	8	8		
+0042d2c6	8	7	+11d je 0x43, constant	+11d: the jump is never taken: on both ways to it (from +e4 with the flag 1 and cl 0, from +fb with the flag 0 and cl 1) the two compared bytes differ
+0042d5b1	4	4		
+0042e98f	8	8		
+00431363	8	8		
+0045ca09	8	8		
+0045dc78	8	8		
+0045e074	8	8		
+0045e42e	8	8		
+0045ed88	8	8		
+0045f477	8	8		
+00461786	8	8		
+004619ba	8	8		
+00461c63	8	8		
+00463e2e	8	8		
+00465d36	8	8		
+004695b3	8	8		
+0046fb43	8	8		
+0047297f	8	8		
+00476024	8	8		
+00477cd2	8	8		
+00478ae5	8	8		
+00493ff8	8	8		
+004941f2	8	8		
+004e3526	8	8		
+004e539f	8	8		
+004e5726	8	8		
+004e5b21	8	8		
+004e63e0	8	8		
+004e6918	8	8		
+004e6bb3	8	8		
+004e7bb5	8	8		
+004e9213	8	8		
+004e9442	8	8		
+004ec717	8	8		
+004ec9d3	8	8		
+004ece60	8	8		
+00531e90	2	2		
+005331a0	8	8		
+0053b321	8	8		
+0053c7d9	4	3	+a lea eax, [esp + 4], displacement	+a: the place on the own stack for the iterator that erase gives back; pop_front gives back nothing and never reads it
+0053cd69	4	3	+5 push 0, constant	+5: the argument is the null distance pointer of STLport's __copy, which chooses the overload and is never read
+00541120	8	8		
+0054e980	8	8		
+0056f177	8	8		
+0056f30b	8	8		
+005726a0	8	8		
+005796fe	8	8		
+005798a3	3	2	+4 push 0, constant	+4: the argument is the null distance pointer of STLport's __copy, which chooses the overload and is never read
+00579958	8	8		
+0057a124	8	8		
+0057a1aa	8	8		
+0057fd32	5	4	+14 push 0, constant	+14: the argument is the null distance pointer of STLport's __copy, which chooses the overload and is never read
+0058034c	3	2	+4 push 0, constant	+4: the argument is the null distance pointer of STLport's __copy, which chooses the overload and is never read
+00584b86	8	8		
+005c47d5	8	8		
+006b1960	8	8		
+00794d90	8	7	+9d lea ecx, [ecx], displacement	+9d: a filler in front of a loop: the jump at +9b goes over it, it is never executed
+00864ff0	8	6	+bb mov dword ptr [eax + 4], eax, displacement; +d3 jne 0x50, constant	+bb: the backward link of the list head, which the next call gives back; nobody reads it; +d3: the changed jump goes to +4f, a nop in front of the same loop
+009106e0	1	1		
+0093ca60	2	2		
+0093cab0	4	4		
+0093cb20	8	8		
+0093e870	1	1		
+0093edb0	1	1		
+009407e0	1	1		
+00940960	8	8		
+00943aa0	1	1		

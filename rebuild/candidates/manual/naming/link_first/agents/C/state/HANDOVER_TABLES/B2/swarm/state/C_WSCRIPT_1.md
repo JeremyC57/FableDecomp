@@ -1,4 +1,4 @@
-# C_WSCRIPT_1 (lane 4): WAITS FOR MAIN (29 Dec, 17:35): the first build proved 88 of 93 rows; five texts need a word (last section)
+# C_WSCRIPT_1 (lane 4): **BUILT**, base ff8cc12b1ec4c15bd3e2ee0eb0036d1d722a25be, stage sha 1db3b5cdc53e19294a465578bcaafa34af2aad60, 93 rows (second build, last section)
 L=$S/lanes/CD2, folder $L/ws1, input $L/in/C_WSCRIPT_1 (fill.sh writes it), README draft $L/readme_wscript1.md (rdm.py fills it -> readme_wscript1_v.md). Trials stand on head 4c8d6bf9419e4d7250b7866455a03f9bd7a739ad.
 - 93 rows (004940ac goes with C_NTEXT_8). Five shared headers get one switch each (hdr.py -> hdr/, diffs in swarm/hdr/C_WSCRIPT_1), two rows the flag /d2inlS20 (CATALOG_EDITS.tsv, flags.tsv). No name, no table line changes. HOME_CHANGE, DESCRIPTIVE, HAND are empty.
 - Texts: remake.sh = st.orig (prepared texts) + edit1.py + edit2.py + new/ (29 whole texts, guarded by new.md5: it stops when HEAD's text of such a row changes). Do not edit src/ by hand.
@@ -37,3 +37,11 @@ L=$S/lanes/CD2, folder $L/ws1, input $L/in/C_WSCRIPT_1 (fill.sh writes it), READ
 - The kit folder codex_review/kits/C_WSCRIPT_1 holds the incomplete 88-row build: do not gate it. Ticket given back, no BUILT.tsv line.
 - 17:30 clock, second FINISH: apply.py done (five texts), all4.sh + all6.sh + rdpath.sh run on base ff8cc12b1e (fin_b.log).
 - 18:35 trials on ff8cc12b1e as before (all4.log, all6.log, rdpath.log: 3,058 readers; HEAD debts of 6b 10 -> 0 since C_COMPDELETE_1), alignment lq/align.py; ticket lane4 held, build1.sh runs.
+## Second build, 19:23 (base ff8cc12b1e): BUILT, not gated, not committed
+- 93 of 93 rows proven, 181 files (93 sources, 83 tests, 5 headers). Sources that differ from the accepted ones: 0093e870 0093edb0 009407e0 00943aa0 004e1d20, as accepted 17:27 (lq/accepted_src = before). Tests and header texts unchanged.
+- Trials: all4.log, all6.log (all6s.sh: without the second run of 6b / chkall / class tables on the same objects), rdpath.log (3,058 readers), rt5.log. Alignment: lq/align.py -> align.tsv: 0053c7d9 16 -> 1 (address mod 16 = 9), all others as at HEAD.
+- Build: build1.log, C_WSCRIPT_1.pb.log (PRECHECK_PASS, 6b 0 clashes 0 HEAD debts, 7b OK, tests 93 of 93, no tracker move), ct2.log (NEW 0 copies), fin.log (FINDONE). Step 3d did not run: the kit has no table line.
+- exekit.sh rc 0 (93 / 93), names_here.tsv 5 names checked by nameshere.py; inlctl 15, 0 not named; kitcheck_base.sh: 181 fresh, nothing else; readaid.txt END.
+- Not run: the full gate, selreadme.py (needs the gate's log), objmut on the four constructors with objmut2.py (no place to change; CONTROL.tsv has one error each from objmut.py STACK=1, on the objects of the earlier text).
+- t/ x/ rt/ deleted (tools/refresh.sh ws1 makes them again). Ticket given back.
+- 19:27 clock: base.json, after.json, oldinc of runb_C_WSCRIPT_1 deleted (room). Newer landed heads since the base touch no file of the kit and no name its objects use (checked up to 52f0df184a); origin/FullDecomp-C is at 4833e24869, not in the checkout.

@@ -1,0 +1,16 @@
+named     00541120 optimize 0 -> 1
+named     0054e980 optimize 0 -> 1
+named     0093ca60 optimize 0 -> 1
+named     0093cab0 optimize 0 -> 1
+named     0093cb20 optimize 0 -> 1
+named     0042bead optimize 0 -> 1
+named     00940960 optimize 0 -> 1
+named     005331a0 optimize 0 -> 1
+named     00531e90 optimize 0 -> 1
+named     0053c7d9 optimize 0 -> 1
+named     0041db74 optimize 0 -> 1
+named     0041db64 optimize 0 -> 1
+named     009106e0 optimize 0 -> 1
+named     00864ff0 optimize 0 -> 1
+named     006b1960 optimize 0 -> 1
+INLCTL C_WSCRIPT_1: 15 new inline controls, 0 not named on top

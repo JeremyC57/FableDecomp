@@ -1,0 +1,11 @@
+address	test	what
+004e1d20	rebuild/tests/00/4e/std_popheap_004e1d20_test.cpp	copies only: the own bytes and names are as at HEAD, and every template copy that changed equals its landed function
+00582ace	rebuild/tests/00/58/CTCInventory_ConstructStyleEntry_00582ace_test.cpp	copies only: the own bytes and names are as at HEAD, and every template copy that changed equals its landed function
+0058315b	rebuild/tests/00/58/CTCInventory_ConstructStyleEntryPC_0058315b_test.cpp	copies only: the own bytes and names are as at HEAD, and every template copy that changed equals its landed function
+0059cb90	rebuild/tests/00/59/CTCInventoryTrade_AddWantedItemToList_0059cb90_test.cpp	copies only: the own bytes and names are as at HEAD, and every template copy that changed equals its landed function
+005b6a66	rebuild/tests/00/5b/CTCInventoryClothing_ConstructClothingListPC_005b6a66_test.cpp	copies only: the own bytes and names are as at HEAD, and every template copy that changed equals its landed function
+005b70b8	rebuild/tests/00/5b/CTCInventoryClothing_ConstructClothingList_005b70b8_test.cpp	copies only: the own bytes and names are as at HEAD, and every template copy that changed equals its landed function
+005c323a	rebuild/tests/00/5c/CTCInventoryWeapons_ConstructWieldEntry_005c323a_test.cpp	copies only: the own bytes and names are as at HEAD, and every template copy that changed equals its landed function
+005c3444	rebuild/tests/00/5c/CTCInventoryWeapons_ConstructWieldEntryPC_005c3444_test.cpp	copies only: the own bytes and names are as at HEAD, and every template copy that changed equals its landed function
+005c5f11	rebuild/tests/00/5c/CTCInventoryWeapons_ConstructAugEntryPC_005c5f11_test.cpp	copies only: the own bytes and names are as at HEAD, and every template copy that changed equals its landed function
+005f0dc5	rebuild/tests/00/5f/CTCInventoryAbilities_AssignAbilityPC_005f0dc5_test.cpp	copies only: the own bytes and names are as at HEAD, and every template copy that changed equals its landed function
