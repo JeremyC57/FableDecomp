@@ -1,4 +1,4 @@
-# C_NTEXT_8 (lane 4, folder lanes/CD2/t8) - cured after the check, READY FOR THE BUILD, not built (order: preparation first)
+# C_NTEXT_8 (lane 4, folder lanes/CD2/t8) - cured after the check, accepted by C with two things to finish (yes/C_NTEXT_8.txt, 07:20), not built (order: preparation first)
 - Base 4c8d6bf941 (lane head since 04:10; commit.txt). 116 rows = 103 of the order + 13 (00625a20 since 06:00, the host of the thin row 00628610; 0056e5ca 005c14c4 00661287 0066124b 006611f7 004c46c0 00496fd0, hosts 0049d550 0049d6b0, and 0049ffd0 004940ac 0058301a of other kits; the later kits drop 0049ffd0 00496fd0 0058301a 004940ac). The build adds the unedited thin rows 0043e420 and 0051d1e0.
 - Left out, HEAD's text stays: 005bb4e6 0052bd10 0052c630 005ede7f (finished texts: t8/later).
 - Texts: edit.py = st.orig + edit1..9 + editc.py (whole cured texts of cure/). hdr.py writes the six header texts. After a move of the lane: `refresh.sh t8`, then `r5.sh` (all checks, tests, controls, end word R5DONE); r6.sh = the same without tests and controls, compares the objects with those before.
