@@ -41,3 +41,9 @@ STATE: only the build is left; it waits for the order of main. After the build: 
 - 17:30 17:29 order done: 00491ad2 comment out, DESCRIPTIVE delete 013bb660, EXPECTED_ADD with its line (54); em11.py takes nothing out any more; README renewed.
 - 17:38 ticket taken 17:38, build runs: sh2/build11.out, fin_C_NMIX_11.log, end sh2/fin11.done; then nx11/end11.sh, README @BUILT@.
 - 17:55 first build: all rows proven, chain good, stopped by em11.py: ?A0x numbers of the built objects differ from the trial ones (nx11/num.py put the built ones into HAND, 3 Leaf lines, 2 DESCRIPTIVE lines, TWONAME_OK; standing answer c). Second build started. hand_fix.py gives TRIAL numbers: after a new chkkit run num.py again.
+
+## BUILT 29 December 18:30: stage 236329904edc02bf814ac4fb9b73d8f933c2bbce, base 232616bbcf, 48 rows, 99 files. Ticket given back
+- Pre-check PASS, moves 54 of 54; 6b 0 clashes / 1 HEAD debt; tests 48 PASS; exe.py 48, retail.sh 48, rc 0 (coordinator's form of exekit, lanes/CD2/nc17/exekit_coord.sh, with research/rd_C_NMIX_11/names_here.tsv, 7 names, nameshere.py ok; the lane's exekit.sh, which does not read that file, ends rc 1 only for the ?A0x names of 0080d0b0 008169b0 00818c20). inlctl 0, namepairs 0, twicebody 0, volat 0 0, kitcheck 99 fresh, readaid rc 0 (swarm/state/C_NMIX_11.readaid.txt).
+- ?A0x numbers of the BUILT objects differ from the proposed ones: 00817540 3d0aad3c, 008183e0 1979f504, 00818c20 f558f7e1, 0080d0b0 2567a066, 008168b0 cb4ed9a4, 008169b0 2975d46c (nx11/num.py).
+- selcheck.py (fin log) STOP for 14 ??$ templates: they need no line (RULES 06:33; home_change.py --report exit 0). stagecheck NEWDIFF 0045887f: wt_coord stands at 27 December and lacks a landed switch of CHitLocationDef.h; on the built objects 0 copies differ.
+- Closing output: nx11/end11.out; README: codex_review/kits/C_NMIX_11/README.md. Not run: gate.

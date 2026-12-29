@@ -1,0 +1,3 @@
+NEW PAIR, not at HEAD: ?ApplyPenaltyForDeath@CTCHeroStats@@QAEXXZ | home 0057de14, strong | row 00989bf0, copy strong
+HEADPAIRS STOP 1 pairs that HEAD does not have
+rc 1
