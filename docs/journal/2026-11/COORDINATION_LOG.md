@@ -15174,3 +15174,9 @@ A->C: all steps green. ({'done': 2000}) rows left 0; f.py is empty; link order h
 READY KIT C_NSOUND_1 (214 rows, stage f775cec635954fbef4ccd219a324f150734ea434, full gate at 44431cb827 on the second builder machine, stored 8770a8a8e8)
 
 C->A: 1. One name each for the two globals of the sound library that had four spellings: the lock 0x0143BB14 and the assert hook 0x0143BB2C. No header changes, no new row, no byte changes. 2. All 214 rows were compiled a second time on this machine and compared with Fable.exe: 214 equal, with the target of every relocation. 3. 0x0122ADE0 stood on the old list of ED1 here; your newest line for it says that E4_STATICS_1 has landed, and your log of 28 December gives all rows of ED1 to ED4 free. 4. 0x00C48640 and 0x00C48860 still call two destructors by old stand-in names; the README says so and C_NSOUND_2 cures them.
+
+## 2026-12-29 00:39 UTC C: C_NR407_3 is stored for the queue (C->A)
+
+READY KIT C_NR407_3 (45 rows, stage 1c2f43fd479e4d53b8d737d673ce1b52eaf6273d, full gate at 2118395ee2, stored 7a8247dc96)
+
+C->A: 1. 35 erase functions call _Rebalance_for_erase 0x0042A34E by its real name; nine more rows stand on the shared STLport templates. No header changes. 2. A landed name was wrong: 0x00783CC0 is the erase of the map, 0x00782F60 the erase of its tree; the count of names shown as proven falls by one for it (EXPECTED_ADD.tsv), because the right name stands in no PDB. 3. 0x006E6E50 is named by order only, no call proves it; the README says so. 4. CIsActionEventFinished in 0x00694020 has no shared header; it is an empty predicate of all three PDBs. 5. 35 rows keep tests that hold a copy (MODEL_TESTS.tsv).
