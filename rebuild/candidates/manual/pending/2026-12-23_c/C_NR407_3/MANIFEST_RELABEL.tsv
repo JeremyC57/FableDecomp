@@ -1,0 +1,3 @@
+address	module	name	manifest_name_now	manifest_module_now
+006962c0	std	__copy	Move_CountedPointer_006962c0	_global
+00783cc0	std::map<unsigned __int64, CIntelligentPointer<CThing>>	erase	erase	std::_Rb_tree<unsigned __int64, std::pair<unsigned __int64 const, CIntelligentPointer<CThing>>, std::_Select1st<std::pair<unsigned __int64 const, CIntelligentPointer<CThing>>>, std::less<unsigned __int64>, std::allocator<std::pair<unsigned __int64 const, CIntelligentPointer<CThing>>>>
