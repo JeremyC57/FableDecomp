@@ -1,0 +1,117 @@
+EQUAL 00c54f30 own  245 bytes 10 relocations ?Mix@CSalSw3DVoice@@UAEXAAVCSalSwBuffer@@I_N@Z
+EQUAL 00c55070 thin 18 bytes 2 relocations ??0CSalRenderPanDelaySSE2@@QAE@XZ
+EQUAL 00c55090 thin 18 bytes 2 relocations ??0CSalRenderPanSSE2@@QAE@XZ
+EQUAL 00c550b0 thin 18 bytes 2 relocations ??0CSalRenderDisableSSE2@@QAE@XZ
+EQUAL 00c550d0 thin 18 bytes 2 relocations ??0CSalRenderPanDelayMMX@@QAE@XZ
+EQUAL 00c550f0 thin 18 bytes 2 relocations ??0CSalRenderPanMMX@@QAE@XZ
+EQUAL 00c55110 thin 18 bytes 2 relocations ??0CSalRenderDisableMMX@@QAE@XZ
+EQUAL 00c55270 own  587 bytes 33 relocations ?CreateRenderer@CSalSw3DVoice@@AAEPAVCSalRender@@W4CHRTFMODE@@@Z
+EQUAL 00c5b0f0 own  116 bytes 2 relocations ?Mix@CSalSwBaseVoice@@MAEXAAVCSalSwBuffer@@I_N@Z
+EQUAL 00c5c360 own  1173 bytes 15 relocations ?MixRingBlock@CSoftwareStreamVoice@@QAEXXZ
+EQUAL 00c6cc60 own  648 bytes 15 relocations ?Process@CSalRenderPanDelay@@UAEXPBFAAY03PAH@Z
+EQUAL 00c6cef0 own  66 bytes 1 relocations ?Params3DInit@CSalRenderPanDelay@@AAEXPAUFilterPanDelay@@MI@Z
+EQUAL 00c6cf40 thin 472 bytes 12 relocations ?UpdateFilters@CSalRenderPanDelay@@AAEX_N@Z
+EQUAL 00c6d150 own  511 bytes 13 relocations ?SetPosition@CSalRenderPanDelay@@UAEXMMMMPBM_N1@Z
+EQUAL 00c6d630 own  808 bytes 17 relocations ?Process@CSalRenderPanDelaySSE2@@UAEXPBFAAY03PAH@Z
+EQUAL 00c6de60 own  59 bytes 1 relocations ?Params3DInit@CSalRenderPan@@AAEXPAUFilterPan@@M@Z
+EQUAL 00c6dea0 thin 369 bytes 12 relocations ?UpdateFilters@CSalRenderPan@@AAEX_N@Z
+EQUAL 00c6e410 own  533 bytes 18 relocations ?Process@CSalRenderPanSSE2@@UAEXPBFAAY03PAH@Z
+EQUAL 00c6eef0 own  507 bytes 18 relocations ?Process@CSalRenderDisableSSE2@@UAEXPBFAAY03PAH@Z
+EQUAL 00c6f3e0 own  834 bytes 17 relocations ?Process@CSalRenderPanDelayMMX@@UAEXPBFAAY03PAH@Z
+EQUAL 00c6f990 own  533 bytes 18 relocations ?Process@CSalRenderPanMMX@@UAEXPBFAAY03PAH@Z
+EQUAL 00c6fe10 own  507 bytes 18 relocations ?Process@CSalRenderDisableMMX@@UAEXPBFAAY03PAH@Z
+EQUAL 00c70040 own  141 bytes 0 relocations ?mmxMemcpy128@@YAXPAXPBX@Z
+EQUAL 00c70120 own  167 bytes 2 relocations ??0CSalRenderHrtfMMX@@QAE@XZ
+EQUAL 00c701d0 own  11 bytes 2 relocations ??1CSalRenderHrtfMMX@@UAE@XZ
+EQUAL 00c701e0 own  92 bytes 0 relocations ?ClearFilterHistory@CSalRenderHrtfMMX@@UAEXXZ
+EQUAL 00c70240 own  160 bytes 3 relocations ?HrtfFadeIn@CSalRenderHrtfMMX@@CAXPBFPBUFilterHrtfMMX@@PAH2@Z
+EQUAL 00c702e0 own  163 bytes 3 relocations ?HrtfFadeOut@CSalRenderHrtfMMX@@CAXPBFPBUFilterHrtfMMX@@PAH2@Z
+EQUAL 00c70390 own  228 bytes 4 relocations ?Hrtf@CSalRenderHrtfMMX@@CAXPBFIPBUFilterHrtfMMX@@PAH2@Z
+EQUAL 00c70480 own  294 bytes 9 relocations ?Process@CSalRenderHrtfMMX@@UAEXPBFAAY03PAH@Z
+EQUAL 00c705b0 own  415 bytes 5 relocations ?Params3DInit@CSalRenderHrtfMMX@@AAEXPAUFilterHrtfMMX@@MPBUFirFilter@@@Z
+EQUAL 00c70750 own  225 bytes 5 relocations ?UpdateFilters@CSalRenderHrtfMMX@@AAEX_N@Z
+EQUAL 00c70840 own  92 bytes 1 relocations ?SetGain@CSalRenderHrtfMMX@@UAEXMPBM_N@Z
+EQUAL 00c708a0 own  397 bytes 19 relocations ?SetPosition@CSalRenderHrtfMMX@@UAEXMMMMPBM_N1@Z
+EQUAL 00c70a30 thin 30 bytes 2 relocations ??_GCSalRenderHrtfMMX@@UAEPAXI@Z
+EQUAL 00c70a60 own  91 bytes 0 relocations ?sse2Memcpy128@@YAXPAXPBX@Z
+EQUAL 00c70b00 own  167 bytes 2 relocations ??0CSalRenderHrtfSSE2@@QAE@XZ
+EQUAL 00c70bb0 own  11 bytes 2 relocations ??1CSalRenderHrtfSSE2@@UAE@XZ
+EQUAL 00c70bc0 own  66 bytes 0 relocations ?ClearFilterHistory@CSalRenderHrtfSSE2@@UAEXXZ
+EQUAL 00c70c10 own  160 bytes 3 relocations ?HrtfFadeIn@CSalRenderHrtfSSE2@@CAXPBFPBUFilterHrtfSSE2@@PAH2@Z
+EQUAL 00c70cb0 own  163 bytes 3 relocations ?HrtfFadeOut@CSalRenderHrtfSSE2@@CAXPBFPBUFilterHrtfSSE2@@PAH2@Z
+EQUAL 00c70d60 own  228 bytes 4 relocations ?Hrtf@CSalRenderHrtfSSE2@@CAXPBFIPBUFilterHrtfSSE2@@PAH2@Z
+EQUAL 00c70e50 own  294 bytes 9 relocations ?Process@CSalRenderHrtfSSE2@@UAEXPBFAAY03PAH@Z
+EQUAL 00c70f80 own  415 bytes 5 relocations ?Params3DInit@CSalRenderHrtfSSE2@@AAEXPAUFilterHrtfSSE2@@MPBUFirFilter@@@Z
+EQUAL 00c71120 own  225 bytes 5 relocations ?UpdateFilters@CSalRenderHrtfSSE2@@AAEX_N@Z
+EQUAL 00c71210 own  92 bytes 1 relocations ?SetGain@CSalRenderHrtfSSE2@@UAEXMPBM_N@Z
+EQUAL 00c71270 own  397 bytes 19 relocations ?SetPosition@CSalRenderHrtfSSE2@@UAEXMMMMPBM_N1@Z
+EQUAL 00c71400 thin 30 bytes 2 relocations ??_GCSalRenderHrtfSSE2@@UAEPAXI@Z
+EQUAL 00c72e00 own  475 bytes 17 relocations ?CalcParams@CSalOpenALVoice@@AAEXPBVCCodaSource@@_J@Z
+EQUAL 01216180 thin 88 bytes 8 relocations ?CreateRenderer@CSalSw3DVoice@@AAEPAVCSalRender@@W4CHRTFMODE@@@Z
+EQUAL 0121618b thin 77 bytes 7 relocations ?CreateRenderer@CSalSw3DVoice@@AAEPAVCSalRender@@W4CHRTFMODE@@@Z
+EQUAL 01216196 thin 66 bytes 6 relocations ?CreateRenderer@CSalSw3DVoice@@AAEPAVCSalRender@@W4CHRTFMODE@@@Z
+EQUAL 012161a1 thin 55 bytes 5 relocations ?CreateRenderer@CSalSw3DVoice@@AAEPAVCSalRender@@W4CHRTFMODE@@@Z
+EQUAL 012161ac thin 44 bytes 4 relocations ?CreateRenderer@CSalSw3DVoice@@AAEPAVCSalRender@@W4CHRTFMODE@@@Z
+EQUAL 012161b7 thin 33 bytes 3 relocations ?CreateRenderer@CSalSw3DVoice@@AAEPAVCSalRender@@W4CHRTFMODE@@@Z
+EQUAL 012161c2 thin 22 bytes 2 relocations ?CreateRenderer@CSalSw3DVoice@@AAEPAVCSalRender@@W4CHRTFMODE@@@Z
+EQUAL 012161cd thin 11 bytes 1 relocations ?CreateRenderer@CSalSw3DVoice@@AAEPAVCSalRender@@W4CHRTFMODE@@@Z
+EXE C_NMIX_1 rows 57 equal to Fable.exe 57 other bytes 0 other target 0
+00c54f30	EQUAL	245 bytes in 1 sections, all targets proven
+00c55070	EQUAL	18 bytes in 1 sections, all targets proven
+00c55090	EQUAL	18 bytes in 1 sections, all targets proven
+00c550b0	EQUAL	18 bytes in 1 sections, all targets proven
+00c550d0	EQUAL	18 bytes in 1 sections, all targets proven
+00c550f0	EQUAL	18 bytes in 1 sections, all targets proven
+00c55110	EQUAL	18 bytes in 1 sections, all targets proven
+00c55270	EQUAL	777 bytes in 3 sections, all targets proven
+00c5b0f0	EQUAL	116 bytes in 1 sections, all targets proven
+00c5c360	EQUAL	1173 bytes in 1 sections, all targets proven
+00c6cc60	EQUAL	648 bytes in 1 sections, all targets proven
+00c6cef0	EQUAL	70 bytes in 2 sections, all targets proven
+00c6cf40	EQUAL	476 bytes in 2 sections, all targets proven
+00c6d150	EQUAL	523 bytes in 4 sections, all targets proven
+00c6d630	EQUAL	808 bytes in 1 sections, all targets proven
+00c6de60	EQUAL	63 bytes in 2 sections, all targets proven
+00c6dea0	EQUAL	373 bytes in 2 sections, all targets proven
+00c6e410	EQUAL	533 bytes in 1 sections, all targets proven
+00c6eef0	EQUAL	507 bytes in 1 sections, all targets proven
+00c6f3e0	EQUAL	834 bytes in 1 sections, all targets proven
+00c6f990	EQUAL	533 bytes in 1 sections, all targets proven
+00c6fe10	EQUAL	507 bytes in 1 sections, all targets proven
+00c70040	EQUAL	141 bytes in 1 sections, all targets proven
+00c70120	EQUAL	167 bytes in 1 sections, all targets proven
+00c701d0	EQUAL	11 bytes in 1 sections, all targets proven
+00c701e0	EQUAL	92 bytes in 1 sections, all targets proven
+00c70240	EQUAL	160 bytes in 1 sections, all targets proven
+00c702e0	EQUAL	163 bytes in 1 sections, all targets proven
+00c70390	EQUAL	228 bytes in 1 sections, all targets proven
+00c70480	EQUAL	294 bytes in 1 sections, all targets proven
+00c705b0	EQUAL	419 bytes in 2 sections, all targets proven
+00c70750	EQUAL	225 bytes in 1 sections, all targets proven
+00c70840	EQUAL	92 bytes in 1 sections, all targets proven
+00c708a0	EQUAL	417 bytes in 6 sections, all targets proven
+00c70a30	EQUAL	30 bytes in 1 sections, all targets proven
+00c70a60	EQUAL	91 bytes in 1 sections, all targets proven
+00c70b00	EQUAL	167 bytes in 1 sections, all targets proven
+00c70bb0	EQUAL	11 bytes in 1 sections, all targets proven
+00c70bc0	EQUAL	66 bytes in 1 sections, all targets proven
+00c70c10	EQUAL	160 bytes in 1 sections, all targets proven
+00c70cb0	EQUAL	163 bytes in 1 sections, all targets proven
+00c70d60	EQUAL	228 bytes in 1 sections, all targets proven
+00c70e50	EQUAL	294 bytes in 1 sections, all targets proven
+00c70f80	EQUAL	419 bytes in 2 sections, all targets proven
+00c71120	EQUAL	225 bytes in 1 sections, all targets proven
+00c71210	EQUAL	92 bytes in 1 sections, all targets proven
+00c71270	EQUAL	417 bytes in 6 sections, all targets proven
+00c71400	EQUAL	30 bytes in 1 sections, all targets proven
+00c72e00	EQUAL	485 bytes in 2 sections, all targets proven
+01216180	EQUAL	unwind block of ?CreateRenderer@CSalSw3DVoice@@AAEPAVCSalRender@@W4CHRTFMODE@@@Z, 98 bytes, reached from its function at 00c55270
+0121618b	EQUAL	unwind block of ?CreateRenderer@CSalSw3DVoice@@AAEPAVCSalRender@@W4CHRTFMODE@@@Z, 98 bytes, reached from its function at 00c55270
+01216196	EQUAL	unwind block of ?CreateRenderer@CSalSw3DVoice@@AAEPAVCSalRender@@W4CHRTFMODE@@@Z, 98 bytes, reached from its function at 00c55270
+012161a1	EQUAL	unwind block of ?CreateRenderer@CSalSw3DVoice@@AAEPAVCSalRender@@W4CHRTFMODE@@@Z, 98 bytes, reached from its function at 00c55270
+012161ac	EQUAL	unwind block of ?CreateRenderer@CSalSw3DVoice@@AAEPAVCSalRender@@W4CHRTFMODE@@@Z, 98 bytes, reached from its function at 00c55270
+012161b7	EQUAL	unwind block of ?CreateRenderer@CSalSw3DVoice@@AAEPAVCSalRender@@W4CHRTFMODE@@@Z, 98 bytes, reached from its function at 00c55270
+012161c2	EQUAL	unwind block of ?CreateRenderer@CSalSw3DVoice@@AAEPAVCSalRender@@W4CHRTFMODE@@@Z, 98 bytes, reached from its function at 00c55270
+012161cd	EQUAL	unwind block of ?CreateRenderer@CSalSw3DVoice@@AAEPAVCSalRender@@W4CHRTFMODE@@@Z, 98 bytes, reached from its function at 00c55270
+RETAIL rows 57 {'EQUAL': 57}
+rc 0 stage 21af457225b8071101b3d00ad8b5f973ce0413d1
