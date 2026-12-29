@@ -1,0 +1,514 @@
+home	copy_row	function	used_in_the_object	result_in_fable_exe	order_today
+004c31e0	004c3250	??0C3DMeshObject@@QAE@XZ	False	form in retail elsewhere, call targets fit	was wrong, now right
+0053fd00	00429f43	??1CAction@NUISystem@@QAE@XZ	True	not in retail	was wrong, now right
+005797a4	005785b3	??0SExpSpendUndo@@QAE@XZ	True	not in retail	was wrong, now right
+005797a4	005786b5	??0SExpSpendUndo@@QAE@XZ	True	not in retail	was wrong, now right
+005cc6c0	0057f78f	?TransferOut@?$CPersistTraits@J@@QBEXAAVCPersistContext@@AAVCCharString@@PBJ@Z	False	form in retail elsewhere, call targets fit	was wrong, now right
+006255b0	00621a20	??4CCategory@NInventory@@QAEAAV01@ABV01@@Z	True	not in retail	was wrong, now right
+006622a0	006621c0	?IsPerformingAnyAction@CThingCreatureBase@@QBE_NXZ	False	not in retail	was wrong, now right
+007865e0	007874c0	??0CTCSkeletalMorph@@QAE@AAVCThing@@@Z	False	not in retail	was wrong, now right
+007a43a0	007a50f0	??0CTCWillEnflame@@QAE@AAVCThing@@@Z	False	not in retail	was wrong, now right
+007e0b50	007e0db0	??0CTCEffectOnDie@@QAE@AAVCThing@@@Z	False	not in retail	was wrong, now right
+007ea290	006aabe0	?IsZTargetable@CTCTargeted@@QBE_NXZ	False	not in retail	was wrong, now right
+008ee9b0	008ee910	??0Mass@@QAE@XZ	False	form in retail elsewhere, call targets fit	was wrong, now right
+0098dfd0	00991450	??0CThreadedFile@@QAE@XZ	False	not in retail	was wrong, now right
+009c6de0	009c53a0	??1CActiveFile@CFileInstaller@@QAE@XZ	False	not in retail	was wrong, now right
+009de6f0	009d9c80	??4CQuickDrawTriInfo@@QAEAAV0@ABV0@@Z	True	not in retail	was wrong, now right
+009de6f0	009da9f0	??4CQuickDrawTriInfo@@QAEAAV0@ABV0@@Z	True	not in retail	was wrong, now right
+00a695c0	00a69590	??0CVolumeTexture@@QAE@XZ	False	form in retail elsewhere, call targets fit	was wrong, now right
+00ab3b10	00a98760	??0CVertexShaderInput@@QAE@XZ	False	form in retail elsewhere, call targets fit	was wrong, now right
+00ab3b10	00a987b0	??0CVertexShaderInput@@QAE@XZ	False	form in retail elsewhere, call targets fit	was wrong, now right
+00abf7b0	00abfaa0	??0C3DMeshMaterial@@QAE@XZ	False	not in retail	was wrong, now right
+00af6550	00af6b90	??0CComponentInstance@NParticleEngine@@QAE@XZ	False	form in retail elsewhere, call targets fit	was wrong, now right
+00b443b0	00b429e0	??1CEngineStaticMapFileBlockManager@@QAE@XZ	False	form in retail elsewhere, call targets fit	was wrong, now right
+00b49810	00b46280	?CalcShortestDistanceToPointSquared@C3DBoundingBox@@QBEMABVC3DVector@@@Z	False	not in retail	was wrong, now right
+00b4af50	00b4a700	??0CEngineCameraDesc@@QAE@ABU0@@Z	True	not in retail	was wrong, now right
+00b8eb00	00b8d420	?DrawBuffersIndexed@CShaderRenderManager@@QAEXAAVCVertexBufferWin32@@KKAAVCIndexBuffer@@KKW4EPrimitiveType@@@Z	False	not in retail	was wrong, now right
+00b9c2e0	00b9a4a0	?ClipBoundingBox@CShadowClipVolume@@QBE_NABVC3DBoundingBox@@@Z	False	not in retail	was wrong, now right
+00caf480	00caf230	??1CDeferredCommand@@UAE@XZ	True	not in retail	was wrong, now right
+00d7c700	00d80c00	??0CQ_HeroSoulsArenaScript@NScript@@QAE@PAVCScriptDataBase@@AAVCGameScriptInterfaceBase@@@Z	False	not in retail	was wrong, now right
+00ef5b80	00ef5bc0	??_G?$CPredicate_And@V?$CPredicate_And@VCIsThingAlive@NScript@@V12@@NScript@@VCIsThingAlive@2@@NScript@@UAEPAXI@Z	-	not in retail	was wrong, now right
+00ef5b80	00ef5c40	??_G?$CPredicate_And@V?$CPredicate_And@VCIsThingAlive@NScript@@V12@@NScript@@VCIsThingAlive@2@@NScript@@UAEPAXI@Z	-	not in retail	was wrong, now right
+00ef5b80	00ef6d50	??_G?$CPredicate_And@V?$CPredicate_And@VCIsThingAlive@NScript@@V12@@NScript@@VCIsThingAlive@2@@NScript@@UAEPAXI@Z	-	not in retail	was wrong, now right
+00ef6ec0	00ef7020	??_G?$CPredicate_And@V?$CPredicate_And@V?$CPredicate_And@V?$CPredicate_And@V?$CPredicate_And@VCIsThingAlive@NScript@@V12@@NScript@@VCIsThingAlive@2@@NScript@@VCIsThingAlive@2@@NScript@@VCIsThingAlive@2@@NScript@@VCIsThingAlive@2@@NScript@@UAEPAXI@Z	-	not in retail	was wrong, now right
+00f28850	00f26f40	??0CHeroSoulsWaveDef@@QAE@XZ	False	shape only, call targets differ	was wrong, now right
+00f336f0	00e54d60	??0CConversation@@QAE@XZ	False	shape only, call targets differ	was wrong, now right
+00f33dc0	00d34f60	??0CFireHeartPatternDef@@QAE@XZ	False	form in retail elsewhere, call targets fit	was wrong, now right
+00f34c30	00f25b40	??0CArenaRoundDef@@QAE@XZ	False	shape only, call targets differ	was wrong, now right
+00f35430	00f26df0	??0CHeroSoulsRoundDef@@QAE@XZ	False	shape only, call targets differ	was wrong, now right
+0040ec50	0047b880	??_GCWideString@@QAEPAXI@Z	False	form in retail elsewhere, call targets fit	right
+0040ec50	0047fe83	??_GCWideString@@QAEPAXI@Z	False	form in retail elsewhere, call targets fit	right
+0040ec50	005b76d1	??_GCWideString@@QAEPAXI@Z	False	form in retail elsewhere, call targets fit	right
+0040ec50	005b8743	??_GCWideString@@QAEPAXI@Z	False	form in retail elsewhere, call targets fit	right
+0040ec50	005f519f	??_GCWideString@@QAEPAXI@Z	False	form in retail elsewhere, call targets fit	right
+0040ec50	005f8b7d	??_GCWideString@@QAEPAXI@Z	False	form in retail elsewhere, call targets fit	right
+004118c0	007bdb66	?HasTC@CThing@@QBE_NW4ETCInterfaceType@@@Z	False	shape only, call targets differ	right
+004118c0	007bdcfc	?HasTC@CThing@@QBE_NW4ETCInterfaceType@@@Z	False	shape only, call targets differ	right
+004118c0	007be0f9	?HasTC@CThing@@QBE_NW4ETCInterfaceType@@@Z	False	shape only, call targets differ	right
+004133a0	00433273	??_GCCharString@@QAEPAXI@Z	True	not in retail	right
+004133a0	00455dff	??_GCCharString@@QAEPAXI@Z	False	form in retail elsewhere, call targets fit	right
+004133a0	0047f58b	??_GCCharString@@QAEPAXI@Z	False	form in retail elsewhere, call targets fit	right
+004133a0	0047fe83	??_GCCharString@@QAEPAXI@Z	False	form in retail elsewhere, call targets fit	right
+004133a0	004d7aad	??_GCCharString@@QAEPAXI@Z	False	form in retail elsewhere, call targets fit	right
+004133a0	0057e2f1	??_GCCharString@@QAEPAXI@Z	True	not in retail	right
+004133a0	0058af10	??_GCCharString@@QAEPAXI@Z	False	form in retail elsewhere, call targets fit	right
+004133a0	005954ad	??_GCCharString@@QAEPAXI@Z	False	form in retail elsewhere, call targets fit	right
+004133a0	00597228	??_GCCharString@@QAEPAXI@Z	False	form in retail elsewhere, call targets fit	right
+004133a0	00597df7	??_GCCharString@@QAEPAXI@Z	False	form in retail elsewhere, call targets fit	right
+004133a0	005f6e40	??_GCCharString@@QAEPAXI@Z	True	not in retail	right
+004133a0	0099e9b0	??_GCCharString@@QAEPAXI@Z	False	not in retail	right
+004133a0	00cbfb7d	??_GCCharString@@QAEPAXI@Z	False	form in retail elsewhere, call targets fit	right
+004159b0	0047d21c	??0CGameEvent@@QAE@J@Z	False	not in retail	right
+004159b0	0047d78b	??0CGameEvent@@QAE@J@Z	False	not in retail	right
+004159b0	0047e9ae	??0CGameEvent@@QAE@J@Z	False	not in retail	right
+004159b0	0048dd94	??0CGameEvent@@QAE@J@Z	False	not in retail	right
+004159b0	00492bab	??0CGameEvent@@QAE@J@Z	False	not in retail	right
+004159b0	0057df85	??0CGameEvent@@QAE@J@Z	False	not in retail	right
+004159b0	005bc527	??0CGameEvent@@QAE@J@Z	False	not in retail	right
+004159b0	0064d6a8	??0CGameEvent@@QAE@J@Z	False	not in retail	right
+004159e0	0048dd94	?AddUBYTE@CGameEvent@@QAEXE@Z	False	not in retail	right
+004159e0	00492bab	?AddUBYTE@CGameEvent@@QAEXE@Z	False	not in retail	right
+00415bd0	004167da	?GetWidth@CSurface@@QBEKXZ	False	not in retail	right
+00415bd0	00417418	?GetWidth@CSurface@@QBEKXZ	False	not in retail	right
+00415bd0	009f36e0	?GetWidth@CSurface@@QBEKXZ	False	not in retail	right
+00415bd0	009f39a0	?GetWidth@CSurface@@QBEKXZ	False	not in retail	right
+00415bd0	009f3b00	?GetWidth@CSurface@@QBEKXZ	True	not in retail	right
+00415bd0	009f3da0	?GetWidth@CSurface@@QBEKXZ	False	not in retail	right
+00415bd0	009f4190	?GetWidth@CSurface@@QBEKXZ	False	not in retail	right
+00415bd0	009f4390	?GetWidth@CSurface@@QBEKXZ	False	not in retail	right
+00415bd0	009f4590	?GetWidth@CSurface@@QBEKXZ	False	not in retail	right
+00415bf0	009f36e0	?GetHeight@CSurface@@QBEKXZ	False	not in retail	right
+00415bf0	009f39a0	?GetHeight@CSurface@@QBEKXZ	False	not in retail	right
+00415bf0	009f3b00	?GetHeight@CSurface@@QBEKXZ	True	not in retail	right
+00415bf0	009f3da0	?GetHeight@CSurface@@QBEKXZ	False	not in retail	right
+00415bf0	009f4190	?GetHeight@CSurface@@QBEKXZ	False	not in retail	right
+00415bf0	009f4390	?GetHeight@CSurface@@QBEKXZ	False	not in retail	right
+00415bf0	009f4590	?GetHeight@CSurface@@QBEKXZ	False	not in retail	right
+00419220	009f1a80	??0CGameEventPackage@@QAE@XZ	False	not in retail	right
+0041c150	00b2d1b0	?UnInitialise@CGraphicFrame@@QAEXXZ	False	not in retail	right
+0041c7e0	0045d7fe	?_S_minimum@_Rb_tree_node_base@std@@SAPAU12@PAU12@@Z	False	not in retail	right
+0041c800	0045d7fe	?_S_maximum@_Rb_tree_node_base@std@@SAPAU12@PAU12@@Z	False	not in retail	right
+0041c830	0042b854	??9_Rb_tree_base_iterator@std@@QBE_NABU01@@Z	False	not in retail	right
+0041c830	0042cde0	??9_Rb_tree_base_iterator@std@@QBE_NABU01@@Z	False	not in retail	right
+0041c830	004753d4	??9_Rb_tree_base_iterator@std@@QBE_NABU01@@Z	False	not in retail	right
+0041c830	00475c5e	??9_Rb_tree_base_iterator@std@@QBE_NABU01@@Z	False	not in retail	right
+0041c830	0047ed0a	??9_Rb_tree_base_iterator@std@@QBE_NABU01@@Z	False	not in retail	right
+0041c830	00490be0	??9_Rb_tree_base_iterator@std@@QBE_NABU01@@Z	False	not in retail	right
+0041c830	0056f30b	??9_Rb_tree_base_iterator@std@@QBE_NABU01@@Z	False	not in retail	right
+0041c830	00570332	??9_Rb_tree_base_iterator@std@@QBE_NABU01@@Z	False	not in retail	right
+0041c830	00571280	??9_Rb_tree_base_iterator@std@@QBE_NABU01@@Z	False	not in retail	right
+0041c830	005726a0	??9_Rb_tree_base_iterator@std@@QBE_NABU01@@Z	False	not in retail	right
+0041c830	005729d8	??9_Rb_tree_base_iterator@std@@QBE_NABU01@@Z	False	not in retail	right
+0041c830	00573792	??9_Rb_tree_base_iterator@std@@QBE_NABU01@@Z	False	not in retail	right
+0041c830	0057770a	??9_Rb_tree_base_iterator@std@@QBE_NABU01@@Z	False	not in retail	right
+0041c830	005778ca	??9_Rb_tree_base_iterator@std@@QBE_NABU01@@Z	False	not in retail	right
+0041c830	0057de57	??9_Rb_tree_base_iterator@std@@QBE_NABU01@@Z	False	not in retail	right
+0041c830	0057df85	??9_Rb_tree_base_iterator@std@@QBE_NABU01@@Z	False	not in retail	right
+0041c830	0057e2f1	??9_Rb_tree_base_iterator@std@@QBE_NABU01@@Z	False	not in retail	right
+0041c830	00580658	??9_Rb_tree_base_iterator@std@@QBE_NABU01@@Z	False	not in retail	right
+0041c830	0058578b	??9_Rb_tree_base_iterator@std@@QBE_NABU01@@Z	False	not in retail	right
+0041c830	0058807d	??9_Rb_tree_base_iterator@std@@QBE_NABU01@@Z	False	not in retail	right
+0041c830	0058af10	??9_Rb_tree_base_iterator@std@@QBE_NABU01@@Z	False	not in retail	right
+0041c830	0058f9bc	??9_Rb_tree_base_iterator@std@@QBE_NABU01@@Z	False	not in retail	right
+0041c830	005954ad	??9_Rb_tree_base_iterator@std@@QBE_NABU01@@Z	False	not in retail	right
+0041c830	005957d9	??9_Rb_tree_base_iterator@std@@QBE_NABU01@@Z	False	not in retail	right
+0041c830	00595cc1	??9_Rb_tree_base_iterator@std@@QBE_NABU01@@Z	False	not in retail	right
+0041c830	0059de04	??9_Rb_tree_base_iterator@std@@QBE_NABU01@@Z	False	not in retail	right
+0041c830	0059de76	??9_Rb_tree_base_iterator@std@@QBE_NABU01@@Z	False	not in retail	right
+0041c830	005a04f7	??9_Rb_tree_base_iterator@std@@QBE_NABU01@@Z	False	not in retail	right
+0041c830	005a30a1	??9_Rb_tree_base_iterator@std@@QBE_NABU01@@Z	False	not in retail	right
+0041c830	005a3734	??9_Rb_tree_base_iterator@std@@QBE_NABU01@@Z	False	not in retail	right
+0041c830	005a4cdd	??9_Rb_tree_base_iterator@std@@QBE_NABU01@@Z	False	not in retail	right
+0041c830	005a5b31	??9_Rb_tree_base_iterator@std@@QBE_NABU01@@Z	False	not in retail	right
+0041c830	005a8175	??9_Rb_tree_base_iterator@std@@QBE_NABU01@@Z	False	not in retail	right
+0041c830	005a887d	??9_Rb_tree_base_iterator@std@@QBE_NABU01@@Z	False	not in retail	right
+0041c830	005a9a87	??9_Rb_tree_base_iterator@std@@QBE_NABU01@@Z	False	not in retail	right
+0041c830	005a9cbe	??9_Rb_tree_base_iterator@std@@QBE_NABU01@@Z	False	not in retail	right
+0041c830	005aaf28	??9_Rb_tree_base_iterator@std@@QBE_NABU01@@Z	False	not in retail	right
+0041c830	005ad571	??9_Rb_tree_base_iterator@std@@QBE_NABU01@@Z	False	not in retail	right
+0041c830	005af64e	??9_Rb_tree_base_iterator@std@@QBE_NABU01@@Z	False	not in retail	right
+0041c830	005b01fe	??9_Rb_tree_base_iterator@std@@QBE_NABU01@@Z	False	not in retail	right
+0041c830	005b1ff4	??9_Rb_tree_base_iterator@std@@QBE_NABU01@@Z	False	not in retail	right
+0041c830	005b220b	??9_Rb_tree_base_iterator@std@@QBE_NABU01@@Z	False	not in retail	right
+0041c830	005b228d	??9_Rb_tree_base_iterator@std@@QBE_NABU01@@Z	False	not in retail	right
+0041c830	005b48a2	??9_Rb_tree_base_iterator@std@@QBE_NABU01@@Z	False	not in retail	right
+0041c830	005b4a95	??9_Rb_tree_base_iterator@std@@QBE_NABU01@@Z	False	not in retail	right
+0041c830	005b76d1	??9_Rb_tree_base_iterator@std@@QBE_NABU01@@Z	False	not in retail	right
+0041c830	005b8743	??9_Rb_tree_base_iterator@std@@QBE_NABU01@@Z	False	not in retail	right
+0041c830	005bb102	??9_Rb_tree_base_iterator@std@@QBE_NABU01@@Z	False	not in retail	right
+0041c830	005c4f42	??9_Rb_tree_base_iterator@std@@QBE_NABU01@@Z	False	not in retail	right
+0041c830	005c90fc	??9_Rb_tree_base_iterator@std@@QBE_NABU01@@Z	False	not in retail	right
+0041c830	005cacb9	??9_Rb_tree_base_iterator@std@@QBE_NABU01@@Z	False	not in retail	right
+0041c830	005cc292	??9_Rb_tree_base_iterator@std@@QBE_NABU01@@Z	False	not in retail	right
+0041c830	005cdccb	??9_Rb_tree_base_iterator@std@@QBE_NABU01@@Z	False	not in retail	right
+0041c830	005ce0e6	??9_Rb_tree_base_iterator@std@@QBE_NABU01@@Z	False	not in retail	right
+0041c830	005d1f0c	??9_Rb_tree_base_iterator@std@@QBE_NABU01@@Z	False	not in retail	right
+0041c830	005d8561	??9_Rb_tree_base_iterator@std@@QBE_NABU01@@Z	False	not in retail	right
+0041c830	005d8978	??9_Rb_tree_base_iterator@std@@QBE_NABU01@@Z	False	not in retail	right
+0041c830	005eeff2	??9_Rb_tree_base_iterator@std@@QBE_NABU01@@Z	False	not in retail	right
+0041c830	005f0c5f	??9_Rb_tree_base_iterator@std@@QBE_NABU01@@Z	False	not in retail	right
+0041c830	005f0dc5	??9_Rb_tree_base_iterator@std@@QBE_NABU01@@Z	False	not in retail	right
+0041c830	005f11a9	??9_Rb_tree_base_iterator@std@@QBE_NABU01@@Z	False	not in retail	right
+0041c830	005f1320	??9_Rb_tree_base_iterator@std@@QBE_NABU01@@Z	False	not in retail	right
+0041c830	005f1b10	??9_Rb_tree_base_iterator@std@@QBE_NABU01@@Z	False	not in retail	right
+0041c830	005f519f	??9_Rb_tree_base_iterator@std@@QBE_NABU01@@Z	False	not in retail	right
+0041c830	0064a639	??9_Rb_tree_base_iterator@std@@QBE_NABU01@@Z	False	not in retail	right
+0041c830	0065a075	??9_Rb_tree_base_iterator@std@@QBE_NABU01@@Z	False	not in retail	right
+0041c850	0041e6d3	??0CPixelFormat@@QAE@JJJJ@Z	True	not in retail	right
+0041c930	005e5f30	??0CSoundInit@@QAE@XZ	False	not in retail	right
+0041c930	00629de0	??0CSoundInit@@QAE@XZ	False	not in retail	right
+0041c930	00629f50	??0CSoundInit@@QAE@XZ	False	not in retail	right
+0041c930	0066a920	??0CSoundInit@@QAE@XZ	False	not in retail	right
+0041c930	0066b120	??0CSoundInit@@QAE@XZ	False	not in retail	right
+0041c930	006e3580	??0CSoundInit@@QAE@XZ	False	not in retail	right
+0041c930	007cacb0	??0CSoundInit@@QAE@XZ	True	not in retail	right
+0041c930	007e60f0	??0CSoundInit@@QAE@XZ	False	not in retail	right
+0041c930	0088f570	??0CSoundInit@@QAE@XZ	False	not in retail	right
+0041c930	00891170	??0CSoundInit@@QAE@XZ	False	not in retail	right
+0041c930	008a0a20	??0CSoundInit@@QAE@XZ	False	not in retail	right
+00428b10	00546320	?DeleteData@?$CCountedPointer@VCComponent@NUISystem@@@@SIXPAX@Z	True	form in retail elsewhere, call targets fit	right
+00428b10	00549230	?DeleteData@?$CCountedPointer@VCComponent@NUISystem@@@@SIXPAX@Z	True	form in retail elsewhere, call targets fit	right
+00428b10	005566a0	?DeleteData@?$CCountedPointer@VCComponent@NUISystem@@@@SIXPAX@Z	True	form in retail elsewhere, call targets fit	right
+00428b10	00558770	?DeleteData@?$CCountedPointer@VCComponent@NUISystem@@@@SIXPAX@Z	True	form in retail elsewhere, call targets fit	right
+00428b10	005820e7	?DeleteData@?$CCountedPointer@VCComponent@NUISystem@@@@SIXPAX@Z	True	form in retail elsewhere, call targets fit	right
+00428b10	00582673	?DeleteData@?$CCountedPointer@VCComponent@NUISystem@@@@SIXPAX@Z	True	form in retail elsewhere, call targets fit	right
+00428b10	005ae6af	?DeleteData@?$CCountedPointer@VCComponent@NUISystem@@@@SIXPAX@Z	True	form in retail elsewhere, call targets fit	right
+00428b10	005ae9de	?DeleteData@?$CCountedPointer@VCComponent@NUISystem@@@@SIXPAX@Z	True	form in retail elsewhere, call targets fit	right
+00428b10	005aeaee	?DeleteData@?$CCountedPointer@VCComponent@NUISystem@@@@SIXPAX@Z	True	form in retail elsewhere, call targets fit	right
+00428b10	005b358c	?DeleteData@?$CCountedPointer@VCComponent@NUISystem@@@@SIXPAX@Z	True	form in retail elsewhere, call targets fit	right
+00428b10	005b3613	?DeleteData@?$CCountedPointer@VCComponent@NUISystem@@@@SIXPAX@Z	True	form in retail elsewhere, call targets fit	right
+00428b10	005ccf0e	?DeleteData@?$CCountedPointer@VCComponent@NUISystem@@@@SIXPAX@Z	True	form in retail elsewhere, call targets fit	right
+00428b10	005ccffc	?DeleteData@?$CCountedPointer@VCComponent@NUISystem@@@@SIXPAX@Z	True	form in retail elsewhere, call targets fit	right
+00428b10	005cdd86	?DeleteData@?$CCountedPointer@VCComponent@NUISystem@@@@SIXPAX@Z	True	form in retail elsewhere, call targets fit	right
+00428b10	005d64dd	?DeleteData@?$CCountedPointer@VCComponent@NUISystem@@@@SIXPAX@Z	True	form in retail elsewhere, call targets fit	right
+00428b10	006276f0	?DeleteData@?$CCountedPointer@VCComponent@NUISystem@@@@SIXPAX@Z	True	form in retail elsewhere, call targets fit	right
+004292c0	0052d900	?_M_increment@?$_Rb_global@_N@std@@SAPAU_Rb_tree_node_base@2@PAU32@@Z	False	not in retail	right
+004292c0	0052d940	?_M_increment@?$_Rb_global@_N@std@@SAPAU_Rb_tree_node_base@2@PAU32@@Z	False	not in retail	right
+004292c0	0052dec0	?_M_increment@?$_Rb_global@_N@std@@SAPAU_Rb_tree_node_base@2@PAU32@@Z	False	not in retail	right
+004292c0	0052e0a0	?_M_increment@?$_Rb_global@_N@std@@SAPAU_Rb_tree_node_base@2@PAU32@@Z	False	not in retail	right
+004292c0	00535320	?_M_increment@?$_Rb_global@_N@std@@SAPAU_Rb_tree_node_base@2@PAU32@@Z	False	not in retail	right
+004292c0	0055bd50	?_M_increment@?$_Rb_global@_N@std@@SAPAU_Rb_tree_node_base@2@PAU32@@Z	False	not in retail	right
+00429880	00570332	?GetRGBColour@CRGBFloatColour@@QBE?AVCRGBColour@@XZ	False	not in retail	right
+00429880	00571280	?GetRGBColour@CRGBFloatColour@@QBE?AVCRGBColour@@XZ	False	not in retail	right
+00429880	00bae2d0	?GetRGBColour@CRGBFloatColour@@QBE?AVCRGBColour@@XZ	False	not in retail	right
+00429880	00bb30a0	?GetRGBColour@CRGBFloatColour@@QBE?AVCRGBColour@@XZ	False	not in retail	right
+00429880	00bb3e80	?GetRGBColour@CRGBFloatColour@@QBE?AVCRGBColour@@XZ	False	not in retail	right
+00429e29	005331a0	??0CUIState@NUISystem@@QAE@ABV01@@Z	True	not in retail	right
+00429e29	005ff190	??0CUIState@NUISystem@@QAE@ABV01@@Z	True	not in retail	right
+00429e29	0060c900	??0CUIState@NUISystem@@QAE@ABV01@@Z	True	not in retail	right
+00429e29	0060eeb0	??0CUIState@NUISystem@@QAE@ABV01@@Z	True	not in retail	right
+0042a990	00431606	??MCCharString@@QBE_NABV0@@Z	False	not in retail	right
+0042aab3	00431606	??R?$less@VCCharString@@@std@@QBE_NABVCCharString@@0@Z	False	not in retail	right
+0042ab58	00bb8690	??0?$_List_base@JV?$allocator@J@std@@@std@@QAE@ABV?$allocator@J@1@@Z	False	form in retail elsewhere, call targets fit	right
+0042ab58	00bbea70	??0?$_List_base@JV?$allocator@J@std@@@std@@QAE@ABV?$allocator@J@1@@Z	False	form in retail elsewhere, call targets fit	right
+0042ab58	00bc1420	??0?$_List_base@JV?$allocator@J@std@@@std@@QAE@ABV?$allocator@J@1@@Z	False	form in retail elsewhere, call targets fit	right
+0042ab58	00bc3410	??0?$_List_base@JV?$allocator@J@std@@@std@@QAE@ABV?$allocator@J@1@@Z	False	form in retail elsewhere, call targets fit	right
+0042ab58	00bc4cd0	??0?$_List_base@JV?$allocator@J@std@@@std@@QAE@ABV?$allocator@J@1@@Z	False	form in retail elsewhere, call targets fit	right
+0042ab58	00be1a00	??0?$_List_base@JV?$allocator@J@std@@@std@@QAE@ABV?$allocator@J@1@@Z	False	form in retail elsewhere, call targets fit	right
+0042ac0a	0055cbe0	??0?$_List_base@PAVCObserver@NUISystem@@V?$allocator@PAVCObserver@NUISystem@@@std@@@std@@QAE@ABV?$allocator@PAVCObserver@NUISystem@@@1@@Z	False	form in retail elsewhere, call targets fit	right
+0042be50	00544c10	??0CAction@NUISystem@@QAE@XZ	False	not in retail	right
+0042be50	00549b20	??0CAction@NUISystem@@QAE@XZ	True	not in retail	right
+0042be50	0054b4b0	??0CAction@NUISystem@@QAE@XZ	True	not in retail	right
+0042be50	00601310	??0CAction@NUISystem@@QAE@XZ	False	not in retail	right
+0042be50	006096e0	??0CAction@NUISystem@@QAE@XZ	True	not in retail	right
+0042be50	0060c900	??0CAction@NUISystem@@QAE@XZ	False	not in retail	right
+0042be50	0060eeb0	??0CAction@NUISystem@@QAE@XZ	False	not in retail	right
+0042be50	0061b610	??0CAction@NUISystem@@QAE@XZ	True	not in retail	right
+0042be50	0061e6d0	??0CAction@NUISystem@@QAE@XZ	True	not in retail	right
+0042be50	00622a00	??0CAction@NUISystem@@QAE@XZ	True	not in retail	right
+0042be50	00626110	??0CAction@NUISystem@@QAE@XZ	False	not in retail	right
+0042be50	00626750	??0CAction@NUISystem@@QAE@XZ	False	not in retail	right
+0042dae0	0042f5a9	??0CDefClassInit@@QAE@ABVCCharString@@P6IPAVCDefClassBase@@XZ@Z	False	not in retail	right
+0042dae0	0044c72b	??0CDefClassInit@@QAE@ABVCCharString@@P6IPAVCDefClassBase@@XZ@Z	False	not in retail	right
+00430022	00a2d650	??0?$_Rb_tree_base@U?$pair@$$CBVCCharString@@J@std@@V?$allocator@U?$pair@$$CBVCCharString@@J@std@@@2@@std@@QAE@ABV?$allocator@U?$pair@$$CBVCCharString@@J@std@@@1@@Z	False	form in retail elsewhere, call targets fit	right
+0043019f	00a2d650	??0?$_Rb_tree@VCCharString@@U?$pair@$$CBVCCharString@@J@std@@U?$_Select1st@U?$pair@$$CBVCCharString@@J@std@@@3@U?$less@VCCharString@@@3@V?$allocator@U?$pair@$$CBVCCharString@@J@std@@@3@@std@@QAE@ABU?$less@VCCharString@@@1@ABV?$allocator@U?$pair@$$CBVCCharString@@J@std@@@1@@Z	False	form in retail elsewhere, call targets fit	right
+0043027a	00674790	?clear@?$_Rb_tree@VCCharString@@U?$pair@$$CBVCCharString@@J@std@@U?$_Select1st@U?$pair@$$CBVCCharString@@J@std@@@3@U?$less@VCCharString@@@3@V?$allocator@U?$pair@$$CBVCCharString@@J@std@@@3@@std@@QAEXXZ	False	form in retail elsewhere, call targets fit	right
+0043027a	009d4e90	?clear@?$_Rb_tree@VCCharString@@U?$pair@$$CBVCCharString@@J@std@@U?$_Select1st@U?$pair@$$CBVCCharString@@J@std@@@3@U?$less@VCCharString@@@3@V?$allocator@U?$pair@$$CBVCCharString@@J@std@@@3@@std@@QAEXXZ	False	form in retail elsewhere, call targets fit	right
+00431020	00520670	??$Transfer@K@CPersistContext@@QAEXAAK@Z	False	not in retail	right
+00431020	00521620	??$Transfer@K@CPersistContext@@QAEXAAK@Z	False	not in retail	right
+00431020	00524ec0	??$Transfer@K@CPersistContext@@QAEXAAK@Z	False	not in retail	right
+00431061	006d8f10	??$Transfer@M@CPersistContext@@QAEXAAM@Z	False	not in retail	right
+00431061	00830fe0	??$Transfer@M@CPersistContext@@QAEXAAM@Z	False	not in retail	right
+00431102	00520670	??$Transfer@J@CPersistContext@@QAEXAAJ@Z	False	not in retail	right
+00431102	00521620	??$Transfer@J@CPersistContext@@QAEXAAJ@Z	False	not in retail	right
+00431102	00524290	??$Transfer@J@CPersistContext@@QAEXAAJ@Z	False	not in retail	right
+00431102	00524ec0	??$Transfer@J@CPersistContext@@QAEXAAJ@Z	False	not in retail	right
+00431493	00675e20	??$TransferMap@JVCCharString@@@CPersistContext@@QAEXAAV?$map@VCCharString@@JU?$less@VCCharString@@@std@@V?$allocator@U?$pair@$$CBVCCharString@@J@std@@@3@@std@@@Z	False	shape only, call targets differ	right
+0043314a	004c84b0	??$Transfer@_N@CPersistContext@@QAEXAA_N@Z	False	not in retail	right
+0043314a	004ca390	??$Transfer@_N@CPersistContext@@QAEXAA_N@Z	False	not in retail	right
+00437210	00646762	?GetVStringExtents@CFontBank@@QBE?AVC2DExtentsF@@ABVCWideString@@@Z	True	not in retail	right
+0043f9b0	00440100	??4CEnginePrimitiveHandle@@QAEAAV0@ABV0@@Z	False	not in retail	right
+0043f9b0	00440260	??4CEnginePrimitiveHandle@@QAEAAV0@ABV0@@Z	False	not in retail	right
+0043f9b0	00440390	??4CEnginePrimitiveHandle@@QAEAAV0@ABV0@@Z	False	not in retail	right
+0043f9b0	004a3740	??4CEnginePrimitiveHandle@@QAEAAV0@ABV0@@Z	False	form in retail elsewhere, call targets fit	right
+0044c0c0	00f263d0	??0CSubDefClassBase@@QAE@XZ	False	shape only, call targets differ	right
+0044c0c0	00f280e0	??0CSubDefClassBase@@QAE@XZ	False	shape only, call targets differ	right
+0044c0c0	00f28850	??0CSubDefClassBase@@QAE@XZ	False	shape only, call targets differ	right
+0044c0c0	00f336f0	??0CSubDefClassBase@@QAE@XZ	False	shape only, call targets differ	right
+0044c0c0	00f33dc0	??0CSubDefClassBase@@QAE@XZ	False	shape only, call targets differ	right
+0044c0c0	00f344c0	??0CSubDefClassBase@@QAE@XZ	False	shape only, call targets differ	right
+0044c0c0	00f34c30	??0CSubDefClassBase@@QAE@XZ	False	shape only, call targets differ	right
+0044c0c0	00f35430	??0CSubDefClassBase@@QAE@XZ	False	shape only, call targets differ	right
+00450ba0	00676be0	??1CThingComponentSet@@QAE@XZ	False	form in retail elsewhere, call targets fit	right
+00450e3a	008185b0	??0?$_Vector_base@MV?$allocator@M@std@@@std@@QAE@IABV?$allocator@M@1@@Z	False	form in retail elsewhere, call targets fit	right
+00450e6e	00693b30	??0?$_Rb_tree_base@U?$pair@$$CBJVCCharString@@@std@@V?$allocator@U?$pair@$$CBJVCCharString@@@std@@@2@@std@@QAE@ABV?$allocator@U?$pair@$$CBJVCCharString@@@std@@@1@@Z	False	form in retail elsewhere, call targets fit	right
+00450e6e	00693dc0	??0?$_Rb_tree_base@U?$pair@$$CBJVCCharString@@@std@@V?$allocator@U?$pair@$$CBJVCCharString@@@std@@@2@@std@@QAE@ABV?$allocator@U?$pair@$$CBJVCCharString@@@std@@@1@@Z	False	form in retail elsewhere, call targets fit	right
+0045110c	0067b160	?clear@?$_Rb_tree@W4EOpinionReactionType@@U?$pair@$$CBW4EOpinionReactionType@@_N@std@@U?$_Select1st@U?$pair@$$CBW4EOpinionReactionType@@_N@std@@@3@U?$less@W4EOpinionReactionType@@@3@V?$allocator@U?$pair@$$CBW4EOpinionReactionType@@_N@std@@@3@@std@@QAEXXZ	False	form in retail elsewhere, call targets fit	right
+0045170f	00693b30	??0?$_Rb_tree@JU?$pair@$$CBJVCCharString@@@std@@U?$_Select1st@U?$pair@$$CBJVCCharString@@@std@@@2@U?$less@J@2@V?$allocator@U?$pair@$$CBJVCCharString@@@std@@@2@@std@@QAE@ABU?$less@J@1@ABV?$allocator@U?$pair@$$CBJVCCharString@@@std@@@1@@Z	False	form in retail elsewhere, call targets fit	right
+0045170f	00693dc0	??0?$_Rb_tree@JU?$pair@$$CBJVCCharString@@@std@@U?$_Select1st@U?$pair@$$CBJVCCharString@@@std@@@2@U?$less@J@2@V?$allocator@U?$pair@$$CBJVCCharString@@@std@@@2@@std@@QAE@ABU?$less@J@1@ABV?$allocator@U?$pair@$$CBJVCCharString@@@std@@@1@@Z	False	form in retail elsewhere, call targets fit	right
+0045433f	009d4e90	??1?$_Rb_tree@VCCharString@@U?$pair@$$CBVCCharString@@J@std@@U?$_Select1st@U?$pair@$$CBVCCharString@@J@std@@@3@U?$less@VCCharString@@@3@V?$allocator@U?$pair@$$CBVCCharString@@J@std@@@3@@std@@QAE@XZ	False	form in retail elsewhere, call targets fit	right
+00458aa7	006765a0	??0CHeroAbilityStatWeight@@QAE@XZ	False	form in retail elsewhere, call targets fit	right
+0045de51	00679560	??0?$_Rb_tree@W4EOpinionReactionType@@U?$pair@$$CBW4EOpinionReactionType@@_N@std@@U?$_Select1st@U?$pair@$$CBW4EOpinionReactionType@@_N@std@@@3@U?$less@W4EOpinionReactionType@@@3@V?$allocator@U?$pair@$$CBW4EOpinionReactionType@@_N@std@@@3@@std@@QAE@ABU?$less@W4EOpinionReactionType@@@1@ABV?$allocator@U?$pair@$$CBW4EOpinionReactionType@@_N@std@@@1@@Z	False	form in retail elsewhere, call targets fit	right
+0045de51	00679560	??0?$_Rb_tree_base@U?$pair@$$CBW4EOpinionReactionType@@_N@std@@V?$allocator@U?$pair@$$CBW4EOpinionReactionType@@_N@std@@@2@@std@@QAE@ABV?$allocator@U?$pair@$$CBW4EOpinionReactionType@@_N@std@@@1@@Z	False	form in retail elsewhere, call targets fit	right
+00466813	00675e20	??$TransferMap@MW4EHeroTrainableStatType@@@CPersistContext@@QAEXAAV?$map@W4EHeroTrainableStatType@@MU?$less@W4EHeroTrainableStatType@@@std@@V?$allocator@U?$pair@$$CBW4EHeroTrainableStatType@@M@std@@@3@@std@@@Z	False	shape only, call targets differ	right
+0046f6af	004769d0	??4CLensFlareElementDef@@QAEAAV0@ABV0@@Z	False	not in retail	right
+00471e17	00479466	??4COpinionDeedReactionDef@@QAEAAV0@ABV0@@Z	True	not in retail	right
+00472033	0047955b	??1?$vector@W4EOpinionAttitudeType@@V?$allocator@W4EOpinionAttitudeType@@@std@@@std@@QAE@XZ	False	form in retail elsewhere, call targets fit	right
+00472033	0067c370	??1?$vector@W4EOpinionAttitudeType@@V?$allocator@W4EOpinionAttitudeType@@@std@@@std@@QAE@XZ	False	form in retail elsewhere, call targets fit	right
+00472033	0067c520	??1?$vector@W4EOpinionAttitudeType@@V?$allocator@W4EOpinionAttitudeType@@@std@@@std@@QAE@XZ	False	form in retail elsewhere, call targets fit	right
+00472033	0067c6d0	??1?$vector@W4EOpinionAttitudeType@@V?$allocator@W4EOpinionAttitudeType@@@std@@@std@@QAE@XZ	False	form in retail elsewhere, call targets fit	right
+00472033	0067c720	??1?$vector@W4EOpinionAttitudeType@@V?$allocator@W4EOpinionAttitudeType@@@std@@@std@@QAE@XZ	False	form in retail elsewhere, call targets fit	right
+00472033	0067c7e0	??1?$vector@W4EOpinionAttitudeType@@V?$allocator@W4EOpinionAttitudeType@@@std@@@std@@QAE@XZ	False	form in retail elsewhere, call targets fit	right
+00472033	0067c8b0	??1?$vector@W4EOpinionAttitudeType@@V?$allocator@W4EOpinionAttitudeType@@@std@@@std@@QAE@XZ	False	form in retail elsewhere, call targets fit	right
+00472033	0067c9f0	??1?$vector@W4EOpinionAttitudeType@@V?$allocator@W4EOpinionAttitudeType@@@std@@@std@@QAE@XZ	False	form in retail elsewhere, call targets fit	right
+00472033	0067ca70	??1?$vector@W4EOpinionAttitudeType@@V?$allocator@W4EOpinionAttitudeType@@@std@@@std@@QAE@XZ	False	form in retail elsewhere, call targets fit	right
+00472033	0067cb20	??1?$vector@W4EOpinionAttitudeType@@V?$allocator@W4EOpinionAttitudeType@@@std@@@std@@QAE@XZ	False	form in retail elsewhere, call targets fit	right
+00472033	0067d6b0	??1?$vector@W4EOpinionAttitudeType@@V?$allocator@W4EOpinionAttitudeType@@@std@@@std@@QAE@XZ	False	form in retail elsewhere, call targets fit	right
+00475e92	00ae7b10	?resize@?$vector@VC2DVector@@V?$allocator@VC2DVector@@@std@@@std@@QAEXIABVC2DVector@@@Z	False	shape only, call targets differ	right
+0047889d	0047a2f5	??4CAbilityTrackDef@@QAEAAV0@ABV0@@Z	True	not in retail	right
+00485033	007b7140	?Release@?$CDefPointer@VCDefClassBase@@@@QAEXXZ	False	form in retail elsewhere, call targets fit	right
+00485033	0096c2e0	?Release@?$CDefPointer@VCDefClassBase@@@@QAEXXZ	False	form in retail elsewhere, call targets fit	right
+00485420	00993b50	??_GCMemoryDataInputStream@@UAEPAXI@Z	True	form in retail elsewhere, call targets fit	right
+0048550c	007b7140	??1?$CDefPointer@VCDefClassBase@@@@QAE@XZ	False	form in retail elsewhere, call targets fit	right
+0048550c	0096c2e0	??1?$CDefPointer@VCDefClassBase@@@@QAE@XZ	False	form in retail elsewhere, call targets fit	right
+00485b18	00bebe90	?erase@?$vector@EV?$allocator@E@std@@@std@@QAEPAEPAE0@Z	False	form in retail elsewhere, call targets fit	right
+00485cf1	005253f0	??1CPersistContextReadSection@@QAE@XZ	False	not in retail	right
+00487520	00487aa0	?IsMainPlayer@CPlayer@@QBE_NXZ	False	not in retail	right
+00487520	00487bd0	?IsMainPlayer@CPlayer@@QBE_NXZ	False	not in retail	right
+00487520	004888c0	?IsMainPlayer@CPlayer@@QBE_NXZ	False	not in retail	right
+00487520	00489d40	?IsMainPlayer@CPlayer@@QBE_NXZ	False	not in retail	right
+00487520	0048a210	?IsMainPlayer@CPlayer@@QBE_NXZ	False	not in retail	right
+00487520	0087c580	?IsMainPlayer@CPlayer@@QBE_NXZ	False	not in retail	right
+0048db13	005e78f0	?IsPerformingRegionLoad@CWorld@@QBE_NXZ	False	not in retail	right
+0048db13	007e2790	?IsPerformingRegionLoad@CWorld@@QBE_NXZ	False	not in retail	right
+0048db13	0082b7e0	?IsPerformingRegionLoad@CWorld@@QBE_NXZ	False	not in retail	right
+0048db35	006286f0	?IsSubtitlingEnabled@CUserProfileManager@@QBE_NXZ	False	not in retail	right
+0048db35	007173d0	?IsSubtitlingEnabled@CUserProfileManager@@QBE_NXZ	False	not in retail	right
+0048db35	0088f890	?IsSubtitlingEnabled@CUserProfileManager@@QBE_NXZ	False	not in retail	right
+00493b5b	00939dd0	?RemoveMessage@CMessageEventManager@@QAEXPBVCMessageEvent@@@Z	False	not in retail	right
+004978a0	00934870	?GFFloatRandom@@YIMMPAK@Z	False	not in retail	right
+004979a0	00b891b0	??1CRenderTarget@@UAE@XZ	False	not in retail	right
+004a9730	004a3740	??0?$CIntelligentPointer@VCThing@@@@QAE@ABV0@@Z	False	form in retail elsewhere, call targets fit	right
+004a9730	0065574c	??0?$CIntelligentPointer@VCThing@@@@QAE@ABV0@@Z	False	not in retail	right
+004a9730	0065b854	??0?$CIntelligentPointer@VCThing@@@@QAE@ABV0@@Z	False	not in retail	right
+004a9730	0076a990	??0?$CIntelligentPointer@VCThing@@@@QAE@ABV0@@Z	False	form in retail elsewhere, call targets fit	right
+004a9730	00783f00	??0?$CIntelligentPointer@VCThing@@@@QAE@ABV0@@Z	False	form in retail elsewhere, call targets fit	right
+004a9730	00788f17	??0?$CIntelligentPointer@VCThing@@@@QAE@ABV0@@Z	False	not in retail	right
+004a9730	00788f42	??0?$CIntelligentPointer@VCThing@@@@QAE@ABV0@@Z	False	not in retail	right
+004a9730	00881a40	??0?$CIntelligentPointer@VCThing@@@@QAE@ABV0@@Z	False	form in retail elsewhere, call targets fit	right
+004ab570	005ad305	?clear@?$_Rb_tree@JJU?$_Identity@J@std@@U?$less@J@2@V?$allocator@J@2@@std@@QAEXXZ	True	shape only, call targets differ	right
+004ac190	005b9641	?clear@?$_Rb_tree@VCCharString@@V1@U?$_Identity@VCCharString@@@std@@U?$less@VCCharString@@@3@V?$allocator@VCCharString@@@3@@std@@QAEXXZ	False	shape only, call targets differ	right
+004ac8a0	0065b400	??1?$set@JU?$less@J@std@@V?$allocator@J@2@@std@@QAE@XZ	False	shape only, call targets differ	right
+004b6830	006e2af0	??0?$CIntelligentPointer@VCThing@@@@QAE@XZ	False	not in retail	right
+004c3090	006992a0	??0CEnginePrimitiveLine@@QAE@_KABVC3DVector@@1ABVCRGBColour@@MW4EEnginePrimitiveBlendMode@@K_NW4EEngineInterpolationSet@@W4EEnginePrimitiveBlendOp@@@Z	False	not in retail	right
+004c3090	00761280	??0CEnginePrimitiveLine@@QAE@_KABVC3DVector@@1ABVCRGBColour@@MW4EEnginePrimitiveBlendMode@@K_NW4EEngineInterpolationSet@@W4EEnginePrimitiveBlendOp@@@Z	False	not in retail	right
+004c3090	00761980	??0CEnginePrimitiveLine@@QAE@_KABVC3DVector@@1ABVCRGBColour@@MW4EEnginePrimitiveBlendMode@@K_NW4EEngineInterpolationSet@@W4EEnginePrimitiveBlendOp@@@Z	True	not in retail	right
+004c3090	007fd650	??0CEnginePrimitiveLine@@QAE@_KABVC3DVector@@1ABVCRGBColour@@MW4EEnginePrimitiveBlendMode@@K_NW4EEngineInterpolationSet@@W4EEnginePrimitiveBlendOp@@@Z	True	not in retail	right
+004c3090	00833c00	??0CEnginePrimitiveLine@@QAE@_KABVC3DVector@@1ABVCRGBColour@@MW4EEnginePrimitiveBlendMode@@K_NW4EEngineInterpolationSet@@W4EEnginePrimitiveBlendOp@@@Z	True	not in retail	right
+004c3090	00875fb0	??0CEnginePrimitiveLine@@QAE@_KABVC3DVector@@1ABVCRGBColour@@MW4EEnginePrimitiveBlendMode@@K_NW4EEngineInterpolationSet@@W4EEnginePrimitiveBlendOp@@@Z	False	not in retail	right
+004c3120	00833c00	??0CEnginePrimitiveText@@QAE@_KABVC3DVector@@MABVCWideString@@ABVCFontBank@@ABVCRGBColour@@_NW4EEngineInterpolationSet@@@Z	True	not in retail	right
+004c31e0	0076e2f0	??0C3DMeshObject@@QAE@XZ	False	not in retail	right
+004c7cc0	0051e630	?GetDefName@CThing@@QBE?AVCDefString@@XZ	False	not in retail	right
+004c88e0	004c9120	?SerialiseThingInfo@CThing@@SIX_NAAVCCharString@@AAVCSerialiseInfo@1@@Z	False	not in retail	right
+004d6c66	004e1d20	??0CRegisteredTCInfo@CTCBase@@QAE@ABV01@@Z	True	not in retail	right
+004d78c5	004e1d20	??4CRegisteredTCInfo@CTCBase@@QAEAAV01@ABV01@@Z	True	not in retail	right
+004db88a	006daec0	?clear@?$_Rb_tree@JU?$pair@$$CBJVCDefString@@@std@@U?$_Select1st@U?$pair@$$CBJVCDefString@@@std@@@2@U?$less@J@2@V?$allocator@U?$pair@$$CBJVCDefString@@@std@@@2@@std@@QAEXXZ	False	form in retail elsewhere, call targets fit	right
+004dba86	0067b2e0	?clear@?$_Rb_tree@W4EOpinionAttitudeType@@U?$pair@$$CBW4EOpinionAttitudeType@@M@std@@U?$_Select1st@U?$pair@$$CBW4EOpinionAttitudeType@@M@std@@@3@U?$less@W4EOpinionAttitudeType@@@3@V?$allocator@U?$pair@$$CBW4EOpinionAttitudeType@@M@std@@@3@@std@@QAEXXZ	False	form in retail elsewhere, call targets fit	right
+004dbbed	008015b0	?clear@?$_Rb_tree@W4EIdleStateGroup@@U?$pair@$$CBW4EIdleStateGroup@@J@std@@U?$_Select1st@U?$pair@$$CBW4EIdleStateGroup@@J@std@@@3@U?$less@W4EIdleStateGroup@@@3@V?$allocator@U?$pair@$$CBW4EIdleStateGroup@@J@std@@@3@@std@@QAEXXZ	False	form in retail elsewhere, call targets fit	right
+004dbc3a	00801570	?clear@?$_Rb_tree@W4EIdleStateGroup@@U?$pair@$$CBW4EIdleStateGroup@@PAVCAIStateGroupBase@@@std@@U?$_Select1st@U?$pair@$$CBW4EIdleStateGroup@@PAVCAIStateGroupBase@@@std@@@3@U?$less@W4EIdleStateGroup@@@3@V?$allocator@U?$pair@$$CBW4EIdleStateGroup@@PAVCAIStateGroupBase@@@std@@@3@@std@@QAEXXZ	False	form in retail elsewhere, call targets fit	right
+004e26bc	00679560	??0?$_Rb_tree@W4EOpinionAttitudeType@@U?$pair@$$CBW4EOpinionAttitudeType@@M@std@@U?$_Select1st@U?$pair@$$CBW4EOpinionAttitudeType@@M@std@@@3@U?$less@W4EOpinionAttitudeType@@@3@V?$allocator@U?$pair@$$CBW4EOpinionAttitudeType@@M@std@@@3@@std@@QAE@ABU?$less@W4EOpinionAttitudeType@@@1@ABV?$allocator@U?$pair@$$CBW4EOpinionAttitudeType@@M@std@@@1@@Z	False	form in retail elsewhere, call targets fit	right
+004e26bc	00679560	??0?$_Rb_tree_base@U?$pair@$$CBW4EOpinionAttitudeType@@M@std@@V?$allocator@U?$pair@$$CBW4EOpinionAttitudeType@@M@std@@@2@@std@@QAE@ABV?$allocator@U?$pair@$$CBW4EOpinionAttitudeType@@M@std@@@1@@Z	False	form in retail elsewhere, call targets fit	right
+0050f410	00659800	??0?$CIntelligentPointer@VCThingAICreature@@@@QAE@ABV0@@Z	True	not in retail	right
+0050f410	0065b854	??0?$CIntelligentPointer@VCThingAICreature@@@@QAE@ABV0@@Z	False	not in retail	right
+0050f410	006604eb	??0?$CIntelligentPointer@VCThingAICreature@@@@QAE@ABV0@@Z	False	not in retail	right
+0050f850	0051b880	??E?$_Rb_tree_iterator@U?$pair@QAVCThingBuilding@@V?$list@PAVCThingAICreature@@V?$allocator@PAVCThingAICreature@@@std@@@std@@@std@@U?$_Nonconst_traits@U?$pair@QAVCThingBuilding@@V?$list@PAVCThingAICreature@@V?$allocator@PAVCThingAICreature@@@std@@@std@@@std@@@2@@std@@QAEAAU01@XZ	False	not in retail	right
+005110b0	00514db0	??0CMapInfo@@QAE@ABV0@@Z	True	not in retail	right
+00519b80	00507650	??4CRegion@@QAEAAV0@ABV0@@Z	True	not in retail	right
+00519b80	0051a9d0	??4CRegion@@QAEAAV0@ABV0@@Z	True	not in retail	right
+00519b80	0051ab90	??4CRegion@@QAEAAV0@ABV0@@Z	True	not in retail	right
+0051a900	0051b420	??0CRegion@@QAE@ABV0@@Z	True	not in retail	right
+0051a900	0051ba50	??0CRegion@@QAE@ABV0@@Z	True	not in retail	right
+0051a900	0061b610	??0CRegion@@QAE@ABV0@@Z	True	not in retail	right
+0051a900	0061e6d0	??0CRegion@@QAE@ABV0@@Z	True	not in retail	right
+0051a900	00622a00	??0CRegion@@QAE@ABV0@@Z	True	not in retail	right
+0051ed80	0051fd80	?GetPThingWithUID@CThingManager@@QAEPAVCThing@@_K@Z	False	not in retail	right
+00528340	00524290	?clear@?$_Rb_tree@_KU?$pair@$$CB_KVCPersistedDeadEntity@CEntityRuntimePersistence@NThingManager@@@std@@U?$_Select1st@U?$pair@$$CB_KVCPersistedDeadEntity@CEntityRuntimePersistence@NThingManager@@@std@@@2@U?$less@_K@2@V?$allocator@U?$pair@$$CB_KVCPersistedDeadEntity@CEntityRuntimePersistence@NThingManager@@@std@@@2@@std@@QAEXXZ	True	not in retail	right
+0052e470	005379f5	?ConvertX@CUIScreenUnitConverter@NUISystem@@SIMM@Z	True	not in retail	right
+0052e4d0	00537776	?ConvertY@CUIScreenUnitConverter@NUISystem@@SIMM@Z	True	not in retail	right
+0052e4d0	005379f5	?ConvertY@CUIScreenUnitConverter@NUISystem@@SIMM@Z	True	not in retail	right
+00535cd0	005379f5	?ContainsPoint@C2DBoxF@@QBE_NABVC2DVector@@@Z	True	not in retail	right
+0053fd00	00582ace	??1CAction@NUISystem@@QAE@XZ	True	not in retail	right
+0053fd00	0058315b	??1CAction@NUISystem@@QAE@XZ	True	not in retail	right
+0053fd00	00584b86	??1CAction@NUISystem@@QAE@XZ	True	not in retail	right
+0053fd00	0059cb90	??1CAction@NUISystem@@QAE@XZ	True	not in retail	right
+0053fd00	0059d270	??1CAction@NUISystem@@QAE@XZ	True	not in retail	right
+0053fd00	0059ed42	??1CAction@NUISystem@@QAE@XZ	True	not in retail	right
+0053fd00	0059f51e	??1CAction@NUISystem@@QAE@XZ	True	not in retail	right
+0053fd00	0059fee3	??1CAction@NUISystem@@QAE@XZ	True	not in retail	right
+0053fd00	005b6a66	??1CAction@NUISystem@@QAE@XZ	True	not in retail	right
+0053fd00	005b70b8	??1CAction@NUISystem@@QAE@XZ	True	not in retail	right
+0053fd00	005c323a	??1CAction@NUISystem@@QAE@XZ	True	not in retail	right
+0053fd00	005c3444	??1CAction@NUISystem@@QAE@XZ	True	not in retail	right
+0053fd00	005c3e91	??1CAction@NUISystem@@QAE@XZ	True	not in retail	right
+0053fd00	005c47d5	??1CAction@NUISystem@@QAE@XZ	True	not in retail	right
+0053fd00	005c574e	??1CAction@NUISystem@@QAE@XZ	True	not in retail	right
+0053fd00	005c5f11	??1CAction@NUISystem@@QAE@XZ	True	not in retail	right
+0053fd00	005eeff2	??1CAction@NUISystem@@QAE@XZ	True	not in retail	right
+0053fd00	005f0dc5	??1CAction@NUISystem@@QAE@XZ	True	not in retail	right
+0053fd00	005f1526	??1CAction@NUISystem@@QAE@XZ	True	not in retail	right
+0053fd00	005f1b10	??1CAction@NUISystem@@QAE@XZ	True	not in retail	right
+0053fd00	005f519f	??1CAction@NUISystem@@QAE@XZ	True	not in retail	right
+0053fdb0	00544d20	?AddParam@CAction@NUISystem@@QAEXPAVCActionParam@2@@Z	False	not in retail	right
+005485b0	0059697a	?IsCameraYZInverted@CUserProfileManager@@QBE_NXZ	False	not in retail	right
+00548610	00652fa4	?IsHUDTooltipEnabled@CUserProfileManager@@QBE_NXZ	False	not in retail	right
+005795c3	009d31b0	?clear@?$_Rb_tree@VCCharString@@U?$pair@$$CBVCCharString@@K@std@@U?$_Select1st@U?$pair@$$CBVCCharString@@K@std@@@3@U?$less@VCCharString@@@3@V?$allocator@U?$pair@$$CBVCCharString@@K@std@@@3@@std@@QAEXXZ	False	form in retail elsewhere, call targets fit	right
+0057a2d0	0057dc22	?ceil@@YAMM@Z	True	not in retail	right
+0057a2d0	00c271f0	?ceil@@YAMM@Z	False	not in retail	right
+0057a57a	008999a0	?GetStaminaPercentage@CTCHeroStats@@QBEMXZ	False	not in retail	right
+0057ff92	005b3c95	??$GetSubDef@VCAppearanceModifierDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCAppearanceModifierDef@@@@@Z	True	not in retail	right
+0057ff92	00706290	??$GetSubDef@VCAppearanceModifierDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCAppearanceModifierDef@@@@@Z	True	not in retail	right
+0057ff92	00706370	??$GetSubDef@VCAppearanceModifierDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCAppearanceModifierDef@@@@@Z	True	not in retail	right
+0057ff92	007066a0	??$GetSubDef@VCAppearanceModifierDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCAppearanceModifierDef@@@@@Z	True	not in retail	right
+0057ff92	00706880	??$GetSubDef@VCAppearanceModifierDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCAppearanceModifierDef@@@@@Z	True	not in retail	right
+0057ff92	00706950	??$GetSubDef@VCAppearanceModifierDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCAppearanceModifierDef@@@@@Z	True	not in retail	right
+005812ae	00694020	?SetActionSpeedMultiplier@CTCHaste@@QAEXPAXM@Z	False	not in retail	right
+005812ae	006a02b0	?SetActionSpeedMultiplier@CTCHaste@@QAEXPAXM@Z	False	not in retail	right
+005812ae	0078b410	?SetActionSpeedMultiplier@CTCHaste@@QAEXPAXM@Z	False	not in retail	right
+005812ae	008c7280	?SetActionSpeedMultiplier@CTCHaste@@QAEXPAXM@Z	False	not in retail	right
+005812ae	008cdd40	?SetActionSpeedMultiplier@CTCHaste@@QAEXPAXM@Z	False	not in retail	right
+005812ae	008e6780	?SetActionSpeedMultiplier@CTCHaste@@QAEXPAXM@Z	False	not in retail	right
+00592701	0076e620	??_G?$pair@VCCharString@@V1@@std@@QAEPAXI@Z	False	form in retail elsewhere, call targets fit	right
+00592701	00770090	??_G?$pair@VCCharString@@V1@@std@@QAEPAXI@Z	False	form in retail elsewhere, call targets fit	right
+00592701	007701c0	??_G?$pair@VCCharString@@V1@@std@@QAEPAXI@Z	False	form in retail elsewhere, call targets fit	right
+00592701	007704a0	??_G?$pair@VCCharString@@V1@@std@@QAEPAXI@Z	False	form in retail elsewhere, call targets fit	right
+005935c4	005b3d7a	??$GetSubDef@VCHeroSuitDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCHeroSuitDef@@@@@Z	True	not in retail	right
+0059422b	008039a0	??$PeekTC@$$CBVCTCCarrying@@@CThing@@QBE_NPAPBVCTCCarrying@@@Z	False	shape only, call targets differ	right
+005b12f4	005a3734	??0?$pair@VCWideString@@J@std@@QAE@ABU01@@Z	True	not in retail	right
+005b12f4	005a8175	??0?$pair@VCWideString@@J@std@@QAE@ABU01@@Z	True	not in retail	right
+005b12f4	005af64e	??0?$pair@VCWideString@@J@std@@QAE@ABU01@@Z	True	not in retail	right
+005b33f4	00665860	??0CAnimInit@@QAE@EKJW4EAnimUpdateMode@@_NKJ@Z	True	not in retail	right
+005b33f4	0070b4d0	??0CAnimInit@@QAE@EKJW4EAnimUpdateMode@@_NKJ@Z	False	not in retail	right
+005b33f4	00732850	??0CAnimInit@@QAE@EKJW4EAnimUpdateMode@@_NKJ@Z	False	not in retail	right
+005b33f4	00752f30	??0CAnimInit@@QAE@EKJW4EAnimUpdateMode@@_NKJ@Z	False	not in retail	right
+005b33f4	0077d230	??0CAnimInit@@QAE@EKJW4EAnimUpdateMode@@_NKJ@Z	False	not in retail	right
+005b33f4	007f8c20	??0CAnimInit@@QAE@EKJW4EAnimUpdateMode@@_NKJ@Z	False	not in retail	right
+005b33f4	007f8f30	??0CAnimInit@@QAE@EKJW4EAnimUpdateMode@@_NKJ@Z	False	not in retail	right
+005b33f4	007f9010	??0CAnimInit@@QAE@EKJW4EAnimUpdateMode@@_NKJ@Z	False	not in retail	right
+005b33f4	00835e30	??0CAnimInit@@QAE@EKJW4EAnimUpdateMode@@_NKJ@Z	False	not in retail	right
+005b33f4	008d6ac0	??0CAnimInit@@QAE@EKJW4EAnimUpdateMode@@_NKJ@Z	False	not in retail	right
+005b33f4	008ea9f0	??0CAnimInit@@QAE@EKJW4EAnimUpdateMode@@_NKJ@Z	False	not in retail	right
+005b33f4	008eacb0	??0CAnimInit@@QAE@EKJW4EAnimUpdateMode@@_NKJ@Z	False	not in retail	right
+005bb9fa	006ca8c0	??0CEngineTextureMorph@@QAE@ABV0@@Z	False	form in retail elsewhere, call targets fit	right
+005bb9fa	006cb0d0	??0CEngineTextureMorph@@QAE@ABV0@@Z	False	form in retail elsewhere, call targets fit	right
+005bb9fa	006cb390	??0CEngineTextureMorph@@QAE@ABV0@@Z	False	form in retail elsewhere, call targets fit	right
+005bb9fa	006cb470	??0CEngineTextureMorph@@QAE@ABV0@@Z	False	form in retail elsewhere, call targets fit	right
+005bb9fa	00707b10	??0CEngineTextureMorph@@QAE@ABV0@@Z	False	form in retail elsewhere, call targets fit	right
+005bb9fa	00b2f060	??0CEngineTextureMorph@@QAE@ABV0@@Z	False	form in retail elsewhere, call targets fit	right
+005bb9fa	00b2f5e0	??0CEngineTextureMorph@@QAE@ABV0@@Z	False	form in retail elsewhere, call targets fit	right
+005cc10e	00705d40	??$GetSubDef@VCCarryableDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCCarryableDef@@@@@Z	True	not in retail	right
+0062e900	0087cdf0	??1CCombatActionBase@@UAE@XZ	True	not in retail	right
+0062e900	0087cec0	??1CCombatActionBase@@UAE@XZ	True	not in retail	right
+0063ef50	0063fd40	??RCThingFilter_OverlappingCircle@@QBE_NABVCThing@@@Z	True	not in retail	right
+0063ef50	0066a1e0	??RCThingFilter_OverlappingCircle@@QBE_NABVCThing@@@Z	True	not in retail	right
+0063ef50	00750e30	??RCThingFilter_OverlappingCircle@@QBE_NABVCThing@@@Z	False	not in retail	right
+0063ef50	007512e0	??RCThingFilter_OverlappingCircle@@QBE_NABVCThing@@@Z	False	not in retail	right
+00642000	00641c30	??0CEnginePrimitiveLight@@QAE@_KABVC3DVector@@ABVCRGBColour@@MMW4EEngineInterpolationSet@@K@Z	False	not in retail	right
+006550e2	0076d7b0	?erase@?$list@V?$CIntelligentPointer@$$CBVCThing@@@@V?$allocator@V?$CIntelligentPointer@$$CBVCThing@@@@@std@@@std@@QAE?AU?$_List_iterator@V?$CIntelligentPointer@$$CBVCThing@@@@U?$_Nonconst_traits@V?$CIntelligentPointer@$$CBVCThing@@@@@std@@@2@U32@@Z	False	form in retail elsewhere, call targets fit	right
+00655a2e	00ac8170	?pop_front@?$list@JV?$allocator@J@std@@@std@@QAEXXZ	False	form in retail elsewhere, call targets fit	right
+00655c13	0076d270	?_M_create_node@?$list@V?$CIntelligentPointer@$$CBVCThing@@@@V?$allocator@V?$CIntelligentPointer@$$CBVCThing@@@@@std@@@std@@IAEPAU?$_List_node@V?$CIntelligentPointer@$$CBVCThing@@@@@2@ABV?$CIntelligentPointer@$$CBVCThing@@@@@Z	False	form in retail elsewhere, call targets fit	right
+0065617d	0076d270	?push_back@?$list@V?$CIntelligentPointer@$$CBVCThing@@@@V?$allocator@V?$CIntelligentPointer@$$CBVCThing@@@@@std@@@std@@QAEXABV?$CIntelligentPointer@$$CBVCThing@@@@@Z	False	not in retail	right
+0065e3a3	0093e870	??_G?$CIntelligentPointer@VCVillageTaskBase@@@@UAEPAXI@Z	True	form in retail elsewhere, call targets fit	right
+0065e3a3	0093edb0	??_G?$CIntelligentPointer@VCVillageTaskBase@@@@UAEPAXI@Z	True	form in retail elsewhere, call targets fit	right
+0065e3a3	0093fa90	??_G?$CIntelligentPointer@VCVillageTaskBase@@@@UAEPAXI@Z	True	form in retail elsewhere, call targets fit	right
+0065e3a3	009405a0	??_G?$CIntelligentPointer@VCVillageTaskBase@@@@UAEPAXI@Z	True	form in retail elsewhere, call targets fit	right
+0065e3a3	009407e0	??_G?$CIntelligentPointer@VCVillageTaskBase@@@@UAEPAXI@Z	True	form in retail elsewhere, call targets fit	right
+0065e3a3	00943aa0	??_G?$CIntelligentPointer@VCVillageTaskBase@@@@UAEPAXI@Z	True	form in retail elsewhere, call targets fit	right
+00661640	00669040	??RCThingFilter_SolidToThing@@QBE_NABVCThing@@@Z	False	not in retail	right
+00661720	007468c0	?IsFinished@CAnimateThing@@QBE_NXZ	False	form in retail elsewhere, call targets fit	right
+00661720	007f8e20	?IsFinished@CAnimateThing@@QBE_NXZ	False	form in retail elsewhere, call targets fit	right
+006622a0	006622d0	?IsPerformingAnyAction@CThingCreatureBase@@QBE_NXZ	False	not in retail	right
+006622a0	006643c0	?IsPerformingAnyAction@CThingCreatureBase@@QBE_NXZ	False	not in retail	right
+006689e0	00877eb0	??RCThingFilter_OverlappingSphere@@QBE_NABVCThing@@@Z	False	not in retail	right
+006689e0	00877f40	??RCThingFilter_OverlappingSphere@@QBE_NABVCThing@@@Z	False	not in retail	right
+00674790	0043151d	?clear@?$map@VCCharString@@JU?$less@VCCharString@@@std@@V?$allocator@U?$pair@$$CBVCCharString@@J@std@@@3@@std@@QAEXXZ	False	shape only, call targets differ	right
+00674790	00475026	?clear@?$map@VCCharString@@JU?$less@VCCharString@@@std@@V?$allocator@U?$pair@$$CBVCCharString@@J@std@@@3@@std@@QAEXXZ	False	shape only, call targets differ	right
+0067b160	0045df5e	?clear@?$map@W4EOpinionReactionType@@_NU?$less@W4EOpinionReactionType@@@std@@V?$allocator@U?$pair@$$CBW4EOpinionReactionType@@_N@std@@@3@@std@@QAEXXZ	False	shape only, call targets differ	right
+0067b2e0	004ecdac	?clear@?$map@W4EOpinionAttitudeType@@MU?$less@W4EOpinionAttitudeType@@@std@@V?$allocator@U?$pair@$$CBW4EOpinionAttitudeType@@M@std@@@3@@std@@QAEXXZ	False	shape only, call targets differ	right
+006815f0	006861c0	??0COpinionTransientOffset@@QAE@XZ	False	form in retail elsewhere, call targets fit	right
+00689370	00c8cb70	?floor@@YAMM@Z	False	not in retail	right
+006a7270	00803d60	??RCThingFilter_IsInFOV@@QBE_NABVC3DVector@@@Z	True	not in retail	right
+006a8240	00744fb0	??RCThingFilter_NoiseCanBeHeardFromPosition@@QBE_NABVCThing@@@Z	True	not in retail	right
+006cec80	006cff10	?IsMarriedToThePlayer@CTCWife@@QBE_NXZ	False	not in retail	right
+006cec80	006d0410	?IsMarriedToThePlayer@CTCWife@@QBE_NXZ	False	not in retail	right
+006e0590	006e0be0	?SetAlwaysUpdate@CTCDParticleEmitter@@QAEX_N@Z	False	not in retail	right
+006e92c0	006e99b0	?IsAttacker@CCombatManager@@QBE_NABVCThingCreatureBase@@@Z	False	not in retail	right
+0070bfc0	007100a0	?SetAlpha@CAnimSet@@QAEXM@Z	False	not in retail	right
+0072e690	0072f040	??0CTCActionUseBuyHouse@@QAE@AAVCThing@@@Z	False	not in retail	right
+0073e8f0	00867010	??0CAnimFilterOfGroup@@QAE@ABVCCharString@@@Z	False	not in retail	right
+0073e8f0	0096dd10	??0CAnimFilterOfGroup@@QAE@ABVCCharString@@@Z	False	not in retail	right
+00751e80	00752e00	?GetTurningAngles@CTCLook@@AAE_NAAM0@Z	True	not in retail	right
+007525c0	00752e00	?GetTurningAnglesAndCheckForTurningBody@CTCLook@@AAE_NAAM0@Z	True	not in retail	right
+007688e0	00769980	??0CObjectAugmentationSoundSet@@QAE@ABV0@@Z	False	form in retail elsewhere, call targets fit	right
+007688e0	0076a110	??0CObjectAugmentationSoundSet@@QAE@ABV0@@Z	False	form in retail elsewhere, call targets fit	right
+007688e0	0076aff0	??0CObjectAugmentationSoundSet@@QAE@ABV0@@Z	False	form in retail elsewhere, call targets fit	right
+00769040	0076a990	??0AttackParticleAndEndPoints@@QAE@ABU0@@Z	False	not in retail	right
+0079a6e0	0079bdf0	??0CTCSummonSpell@@QAE@AAVCThing@@@Z	False	not in retail	right
+007a0770	007a0d90	??1CLightningBeam@CTCWillLightning@@QAE@XZ	True	not in retail	right
+007a0770	007a4210	??1CLightningBeam@CTCWillLightning@@QAE@XZ	True	not in retail	right
+007ace20	00cbfb7d	?clear@?$_Rb_tree@VCCharString@@U?$pair@$$CBVCCharString@@_N@std@@U?$_Select1st@U?$pair@$$CBVCCharString@@_N@std@@@3@U?$less@VCCharString@@@3@V?$allocator@U?$pair@$$CBVCCharString@@_N@std@@@3@@std@@QAEXXZ	True	form in retail elsewhere, call targets fit	right
+007d7a00	004fa0a9	??0CCardDef@@QAE@XZ	False	form in retail elsewhere, call targets fit	right
+007e72a0	00cbfb7d	??_GCScriptGameResourceObjectScriptedThingBase@@UAEPAXI@Z	True	form in retail elsewhere, call targets fit	right
+007e72a0	00d2c530	??_GCScriptGameResourceObjectScriptedThingBase@@UAEPAXI@Z	True	form in retail elsewhere, call targets fit	right
+007e72a0	00d49d50	??_GCScriptGameResourceObjectScriptedThingBase@@UAEPAXI@Z	True	form in retail elsewhere, call targets fit	right
+007e72a0	00df2380	??_GCScriptGameResourceObjectScriptedThingBase@@UAEPAXI@Z	True	form in retail elsewhere, call targets fit	right
+007e72a0	00e49980	??_GCScriptGameResourceObjectScriptedThingBase@@UAEPAXI@Z	True	form in retail elsewhere, call targets fit	right
+007e72a0	00e998f0	??_GCScriptGameResourceObjectScriptedThingBase@@UAEPAXI@Z	True	form in retail elsewhere, call targets fit	right
+007e72a0	00ec0ba0	??_GCScriptGameResourceObjectScriptedThingBase@@UAEPAXI@Z	True	form in retail elsewhere, call targets fit	right
+007e72a0	00ec1ef0	??_GCScriptGameResourceObjectScriptedThingBase@@UAEPAXI@Z	True	form in retail elsewhere, call targets fit	right
+007ea290	008031e0	?IsZTargetable@CTCTargeted@@QBE_NXZ	False	not in retail	right
+007ea290	008091a0	?IsZTargetable@CTCTargeted@@QBE_NXZ	False	not in retail	right
+00827830	00a12ee0	?Sort@?$CVectorMap@JV?$CCountedPointer@VCContainmentVolume@@@@V?$CKeyPairCompareLess@JV?$CCountedPointer@VCContainmentVolume@@@@@@@@QAEXXZ	False	not in retail	right
+008ee9b0	008effd0	??0Mass@@QAE@XZ	False	form in retail elsewhere, call targets fit	right
+00905330	00cbfb7d	??0CScriptGameResourceObjectScriptedThingBase@@QAE@ABV0@@Z	True	not in retail	right
+009d5620	00af12a0	?Sizeof@CBankFileAsyncData@@QBEKXZ	False	form in retail elsewhere, call targets fit	right
+009de890	009e11a0	??0CQuickDrawTriInfo@@QAE@ABV0@@Z	True	not in retail	right
+009e1dd0	009e2240	?GFAYToVY@@YIMM@Z	False	not in retail	right
+00a1a260	00a1c010	?IsRouteClear@CNavigatorAStar@@ABE_NABVCNavWayPoint@@0_N@Z	False	not in retail	right
+00a32960	00a71910	??4C3DMeshVolume@@QAEAAV0@ABV0@@Z	False	form in retail elsewhere, call targets fit	right
+00a4d330	00a4d920	?CalcLocalBoneTransformation@C3DAnimation2@@QBEXAAVC3DKeyframe@@KM@Z	False	not in retail	right
+00a56530	00b814b0	??DCMatrix3x4@@QBE?AVC3DVector@@ABV1@@Z	False	not in retail	right
+00a56530	00b81640	??DCMatrix3x4@@QBE?AVC3DVector@@ABV1@@Z	False	not in retail	right
+00a5eb70	00a91180	??1CVertexShaderInput@@UAE@XZ	False	not in retail	right
+00a986d0	00a91180	??1CVertexShaderInputAnimated@N3DPrimitive@@UAE@XZ	False	not in retail	right
+00ab1660	00ce7670	??1?$CArray@VCCharString@@@@QAE@XZ	False	form in retail elsewhere, call targets fit	right
+00ac40c0	00ae7ef0	??0C3DGroup2@@QAE@XZ	False	form in retail elsewhere, call targets fit	right
+00ac40c0	00ae7fa0	??0C3DGroup2@@QAE@XZ	False	form in retail elsewhere, call targets fit	right
+00af8f80	00af90c0	?ScaleParticleDimensions@CParticleSystem@NParticleEngine@@QBEXAAM@Z	True	not in retail	right
+00af8f80	00b00db0	?ScaleParticleDimensions@CParticleSystem@NParticleEngine@@QBEXAAM@Z	True	not in retail	right
+00b49810	00b4ced0	?CalcShortestDistanceToPointSquared@C3DBoundingBox@@QBEMABVC3DVector@@@Z	False	not in retail	right
+00b49810	00b9a4a0	?CalcShortestDistanceToPointSquared@C3DBoundingBox@@QBEMABVC3DVector@@@Z	False	not in retail	right
+00b49810	00b9c2e0	?CalcShortestDistanceToPointSquared@C3DBoundingBox@@QBEMABVC3DVector@@@Z	False	not in retail	right
+00b4af50	00b665e0	??0CEngineCameraDesc@@QAE@ABU0@@Z	True	not in retail	right
+00b8eb00	00b903d0	?DrawBuffersIndexed@CShaderRenderManager@@QAEXAAVCVertexBufferWin32@@KKAAVCIndexBuffer@@KKW4EPrimitiveType@@@Z	False	not in retail	right
+00b93e40	00b94540	??1CEngineSceneGrid@@UAE@XZ	True	not in retail	right
+00bc9b30	00bc9b80	?FindNode@CEngineTreeFilerBase@@AAEPAUCNodeHeader@1@PAU21@PAK@Z	True	not in retail	right
+00be2740	00bf9fa0	?PeekFadeEnd@CLocalDetailObjectCollectionType@@QBEMXZ	False	form in retail elsewhere, call targets fit	right
+00c0b8c0	00c0c0c0	?GetData@CString@@QBEPAUCStringData@@XZ	False	not in retail	right
+00c1df50	00c32060	??0CReplyMailbox@@QAE@XZ	False	shape only, call targets differ	right
+00c4b270	00c3aac0	??1PKCBufferedReader@@QAE@XZ	False	not in retail	right
+00c74f60	00c754a0	??0CFloatAllpassSection@@QAE@XZ	False	form in retail elsewhere, call targets fit	right
+00c75410	00c754a0	??0CFloatDiffuser@@QAE@XZ	False	not in retail	right
+00c88780	00c88870	??0COggVorbisStream@@QAE@PAXABUSStreamSegment@@@Z	False	not in retail	right
+00cd3699	00e3e720	?clear@?$_Rb_tree@VCCharString@@U?$pair@$$CBVCCharString@@VCScriptGameResourceObjectScriptedThingBase@@@std@@U?$_Select1st@U?$pair@$$CBVCCharString@@VCScriptGameResourceObjectScriptedThingBase@@@std@@@3@U?$less@VCCharString@@@3@V?$allocator@U?$pair@$$CBVCCharString@@VCScriptGameResourceObjectScriptedThingBase@@@std@@@3@@std@@QAEXXZ	False	shape only, call targets differ	right
+00cd3699	00e80d60	?clear@?$_Rb_tree@VCCharString@@U?$pair@$$CBVCCharString@@VCScriptGameResourceObjectScriptedThingBase@@@std@@U?$_Select1st@U?$pair@$$CBVCCharString@@VCScriptGameResourceObjectScriptedThingBase@@@std@@@3@U?$less@VCCharString@@@3@V?$allocator@U?$pair@$$CBVCCharString@@VCScriptGameResourceObjectScriptedThingBase@@@std@@@3@@std@@QAEXXZ	False	shape only, call targets differ	right
+00e7dde0	00e7e020	?Clone@CIsVariableFalse@NScript@@UBEPAVCPredicateBase@2@XZ	True	form in retail elsewhere, call targets fit	right

@@ -1,0 +1,1324 @@
+row	own_function_with_optimize_s	other_functions_of_the_object	symbol	object_in_the_pdb	taken_by
+00415e83	own function equal	0 other functions, 0 change	?OnPreDeviceReset@CMainGameComponent@@UAEXXZ	main_game_component.obj	A
+00415e84	own function equal	0 other functions, 0 change	?ValidateDefinitions@CMainGameComponent@@IAEXXZ	main_game_component.obj	A
+00415fbc	own function equal	0 other functions, 0 change	?PeekDefinitionManager@CMainGameComponent@@QBEABVCGameDefinitionManager@@XZ	main_game_component.obj	A
+00415fc1	own function equal	1 other functions, 0 change	?ConvertSecondsToWF@CMainGameComponent@@SIJM@Z	main_game_component.obj	
+00415fd3	own function equal	1 other functions, 0 change	?ConvertWFToSeconds@CMainGameComponent@@SIMM@Z	main_game_component.obj	A
+00416047	own function equal	1 other functions, 0 change	?SignalFrameUpdate@CMainGameComponent@@QAEXXZ	main_game_component.obj	A
+00416225	own function equal	0 other functions, 0 change	?GetCurrentServerFrame@CMainGameComponent@@QBEJXZ	main_game_component.obj	
+00416231	own function equal	0 other functions, 0 change	?GetCurrentGameTime@CMainGameComponent@@IBENXZ	main_game_component.obj	A
+00416258	own function equal	0 other functions, 0 change	?GetPredictedTimeSinceLastRenderFrame@CMainGameComponent@@IBENXZ	main_game_component.obj	A
+00416296	own function equal	0 other functions, 0 change	?IsControllerDisconnected@CMainGameComponent@@QBE_NXZ	main_game_component.obj	
+00416359	own function equal	1 other functions, 0 change	?GetPPlayerInterface@CMainGameComponent@@QAEPAVCGamePlayerInterface@@XZ	main_game_component.obj	A
+004167c8	own function equal	0 other functions, 0 change	?GetCurrentWorldFrame@CMainGameComponent@@QBEJXZ	main_game_component.obj	A
+004167cd	own function equal	0 other functions, 0 change	?GetCurrentFrameFinishTimeApproximation@CMainGameComponent@@QAENXZ	-	A
+00418f47	own function equal	0 other functions, 0 change	?get@?$scoped_ptr@VCWorld@@@boost@@QBEPAVCWorld@@XZ	main_game_component.obj	A
+00418fbc	own function equal	0 other functions, 0 change	??0?$CCountedPointer@VCAEnvironmentInteraction@NParticleEngine@@@@QAE@ABV0@@Z	main_game_component.obj	A
+00419028	own function equal	0 other functions, 0 change	?DeleteData@?$CCountedPointer@VCFontBank@@@@SIXPAX@Z	main_game_component.obj	A
+00419036	own function equal	0 other functions, 0 change	?DeleteData@?$CCountedPointer@VCGraphicDataBank@@@@SIXPAX@Z	definition_manager.obj	A
+00419086	own function equal	0 other functions, 0 change	?DeleteData@?$CCountedPointer@VCAEnvironmentInteraction@NParticleEngine@@@@SIXPAX@Z	main_game_component.obj	A
+00419091	own function equal	0 other functions, 0 change	?DeleteData@?$CCountedPointer@VCPlayerGui@@@@SIXPAX@Z	main_game_component.obj	A
+004195f8	own function equal	0 other functions, 0 change	?StoreMemberReturnThis_004195f8@T@@QAEPAU1@HH@Z	-	A
+0041c965	own function equal	1 other functions, 1 change	?SetSpellToAssign@CTCInventoryAbilities@@QAEXW4EHeroAbility@@@Z	ui_manager.obj	
+0041c972	own function equal	1 other functions, 1 change	?SetSpellSlotToSwap@CTCInventoryAbilities@@QAEXJ@Z	ui_manager.obj	
+0041c994	own function equal	1 other functions, 1 change	?SetComponentSlotToSwap@CTCInventoryAbilities@@QAEXPAVCComponent@NUISystem@@@Z	ui_manager.obj	
+0041ca31	own function equal	1 other functions, 1 change	?SetThingToAssign@CTCInventory@@QAEXJ@Z	ui_manager.obj	
+0041ca3e	own function equal	1 other functions, 1 change	?SetThingSlotToSwap@CTCInventory@@QAEXJ@Z	ui_manager.obj	
+0041ca52	own function equal	1 other functions, 1 change	?SetComponentSlotToSwap@CTCInventory@@QAEXPAVCComponent@NUISystem@@@Z	ui_manager.obj	
+0041cb56	own function equal	0 other functions, 0 change	?SetYesCallBack@CYesNo@NUISystem@@UAEXP6IXXZ@Z	ui_manager.obj	A
+0041cb63	own function equal	0 other functions, 0 change	?SetNoCallBack@CYesNo@NUISystem@@UAEXP6IXXZ@Z	ui_manager.obj	A
+0041cbd7	own function equal	0 other functions, 0 change	?SetOkCallBack@COk@NUISystem@@UAEXP6IXXZ@Z	ui_manager.obj	A
+0041cc11	own function equal	0 other functions, 0 change	?ProcessEvent@CControllerDisconnect@NUISystem@@UAEXW4EEvent@2@@Z	ui_manager.obj	A
+0041cd89	own function equal	0 other functions, 0 change	?SetDefinitionManager@CManager@NUISystem@@QAEXPAVCDefinitionManager@@@Z	ui_manager.obj	
+0041cf1f	own function equal	0 other functions, 0 change	?SetDescriptionScrollingToMax@CManager@NUISystem@@QAEX_N@Z	ui_manager.obj	
+0041cf2c	own function equal	0 other functions, 0 change	?GetDescriptionScrollingToMax@CManager@NUISystem@@QAE_NXZ	ui_manager.obj	
+0041cf33	own function equal	0 other functions, 0 change	?SetDescriptionScrollingOffset@CManager@NUISystem@@QAEXM@Z	ui_manager.obj	
+0041d207	own function equal	0 other functions, 0 change	?ClearActionParams@CManager@NUISystem@@UAEXXZ	ui_manager.obj	A
+0041db64	own function equal	8 other functions, 4 change	?AddUIActionParam@CManager@NUISystem@@UAEXPAVCActionParam@2@@Z	ui_manager.obj	
+0041db74	own function equal	8 other functions, 4 change	?AddThingActionParam@CManager@NUISystem@@UAEXJ@Z	ui_manager.obj	
+0041e61b	own function equal	0 other functions, 0 change	?ShowErrorMessageOnInstance@CManager@NUISystem@@SIXJ@Z	-	
+00428905	own function equal	0 other functions, 0 change	??0?$CCountedPointer@VCMeshDataBank@@@@QAE@ABV0@@Z	new_frontend_game_component.obj	A
+00428928	own function equal	0 other functions, 0 change	??0?$CCountedPointer@VCComponent@NUISystem@@@@QAE@ABV0@@Z	tc_in_game_menu.obj	
+0042899b	own function equal	3 other functions, 2 change	??F?$_List_iterator@PAVCActionParam@NUISystem@@U?$_Nonconst_traits@PAVCActionParam@NUISystem@@@std@@@std@@QAE?AU01@H@Z	-	
+00428ae7	own function equal	0 other functions, 0 change	?DeleteData@?$CCountedPointer@VCMeshDataBank@@@@SIXPAX@Z	new_frontend_game_component.obj	A
+00428ef4	own function equal	0 other functions, 0 change	?ReturnThis_00428ef4@T@@QAEPAU1@H@Z	-	A
+004294d1	own function equal	0 other functions, 0 change	??0CClass_004294d1@@QAE@ABUCAllocator@@@Z	-	A
+00429a79	own function equal	1 other functions, 0 change	??A?$vector@VCCharString@@V?$allocator@VCCharString@@@std@@@std@@QAEAAVCCharString@@I@Z	progress_debug_display.obj	A
+00429a85	own function equal	2 other functions, 0 change	?begin@?$list@PAVCActionParam@NUISystem@@V?$allocator@PAVCActionParam@NUISystem@@@std@@@std@@QAE?AU?$_List_iterator@PAVCActionParam@NUISystem@@U?$_Nonconst_traits@PAVCActionParam@NUISystem@@@std@@@2@XZ	-	A
+00429d8e	own function equal	0 other functions, 0 change	??1?$CCountedPointer@VCList@NUISystem@@@@QAE@XZ	tc_in_game_menu.obj	A
+00429e16	own function equal	1 other functions, 0 change	??1?$pair@$$CBVCCharString@@V?$CCountedPointer@VCComponent@NUISystem@@@@@std@@QAE@XZ	ui_manager.obj	A
+0042a33f	own function equal	0 other functions, 0 change	??0CStringOwner_0042a33f@@QAE@XZ	-	A
+0042bea9	own function equal	0 other functions, 0 change	?GetExclusiveObserver@CObservable@NUISystem@@UAEPAVCObserver@2@XZ	ui_manager.obj	A
+0042bead	own function equal	8 other functions, 4 change	?AddComponentToAvailableWeaponsEntries@CTCInventoryWeapons@@QAEXPAVCComponent@NUISystem@@@Z	ui_manager.obj	
+0042d405	own function equal	0 other functions, 0 change	?SetWeaponMappingToMenuEntry@CTCInventoryWeapons@@QAEXPAVCComponent@NUISystem@@J@Z	ui_manager.obj	A
+0042d41e	own function equal	0 other functions, 0 change	?SetClothingMappingToMenuEntry@CTCInventoryClothing@@QAEXPAVCComponent@NUISystem@@J@Z	ui_manager.obj	
+0042d437	own function equal	2 other functions, 1 change	?RemoveFromItemSellList@CTCInventoryTrade@@QAEXPAVCComponent@NUISystem@@@Z	ui_manager.obj	
+0042d44a	own function equal	2 other functions, 1 change	?RemoveFromItemBuyList@CTCInventoryTrade@@QAEXPAVCComponent@NUISystem@@@Z	ui_manager.obj	
+0042d4f7	own function equal	0 other functions, 0 change	?SetKeyPressed@CManager@NUISystem@@UAEXG@Z	-	A
+0042d506	own function equal	0 other functions, 0 change	?GetKeyPressed@CManager@NUISystem@@UAEGXZ	-	A
+0042d50e	own function equal	0 other functions, 0 change	?SetWeaponsInventory@CManager@NUISystem@@UAEXPAVCTCInventoryWeapons@@@Z	ui_manager.obj	A
+0042d518	own function equal	0 other functions, 0 change	?SetMapInventory@CManager@NUISystem@@UAEXPAVCTCInventoryMap@@@Z	ui_manager.obj	A
+0042d522	own function equal	0 other functions, 0 change	?SetQuestInventory@CManager@NUISystem@@UAEXPAVCTCInventoryQuests@@@Z	ui_manager.obj	A
+0042d52c	own function equal	0 other functions, 0 change	?SetTCHeroExperienceInventory@CManager@NUISystem@@UAEXPAVCTCHeroExperience@@@Z	ui_manager.obj	A
+0042d536	own function equal	0 other functions, 0 change	?SetAbilitiesInventory@CManager@NUISystem@@UAEXPAVCTCInventoryAbilities@@@Z	ui_manager.obj	A
+0042d54a	own function equal	0 other functions, 0 change	?SetInventory@CManager@NUISystem@@UAEXPAVCTCInventory@@@Z	ui_manager.obj	A
+0042d554	own function equal	0 other functions, 0 change	?SetInventoryClothing@CManager@NUISystem@@UAEXPAVCTCInventoryClothing@@@Z	ui_manager.obj	A
+0042d55e	own function equal	0 other functions, 0 change	?SetInventoryTrade@CManager@NUISystem@@UAEXPAVCTCInventoryTrade@@@Z	ui_manager.obj	A
+0042d568	own function equal	0 other functions, 0 change	?SetPlayerThing@CManager@NUISystem@@UAEXPAVCThing@@@Z	ui_manager.obj	A
+0042d572	own function equal	0 other functions, 0 change	?SetNumberAugmentations@CManager@NUISystem@@UAEXK@Z	ui_manager.obj	A
+0042d57c	own function equal	0 other functions, 0 change	?GetNumberAugmentations@CManager@NUISystem@@UBEKXZ	ui_manager.obj	A
+0042d58a	own function equal	0 other functions, 0 change	?GetChange@CManager@NUISystem@@UAE?AW4EChange@12@XZ	ui_manager.obj	A
+0042d58e	own function equal	0 other functions, 0 change	?GetMetaLayer@CManager@NUISystem@@UAEJXZ	ui_manager.obj	A
+0042d5aa	own function equal	0 other functions, 0 change	?GetRightStickForce@CManager@NUISystem@@UAEAAVC2DVector@@XZ	ui_manager.obj	A
+0042dc5c	own function equal	0 other functions, 0 change	?ChangeTextureColourDepth@CNewFrontendGameComponent@@UAEXJ@Z	new_frontend_game_component.obj	A
+0042dc5f	own function equal	0 other functions, 0 change	?OnPreDeviceReset@CNewFrontendGameComponent@@UAEXXZ	new_frontend_game_component.obj	A
+0042dec5	own function equal	0 other functions, 0 change	?InitialiseInput@CNewFrontendGameComponent@@AAEXXZ	new_frontend_game_component.obj	A
+0042f7c1	own function equal	1 other functions, 1 change	??1CEngineInit@@QAE@XZ	new_frontend_game_component.obj	
+0042f804	own function equal	0 other functions, 0 change	?GetIntMember_0042f804@T@@QAEHXZ	-	A
+0042f864	own function equal	0 other functions, 0 change	?DeleteData@?$CCountedPointer@$$CBVCFontBank@@@@SIXPAX@Z	new_frontend_game_component.obj	A
+0042f887	own function equal	0 other functions, 0 change	?DeleteData@?$CCountedPointer@VCIEngine@@@@SIXPAX@Z	new_frontend_game_component.obj	A
+0042f8a4	own function equal	0 other functions, 0 change	?DeleteData@?$CCountedPointer@VCASoundBank@@@@SIXPAX@Z	-	A
+00430004	own function equal	4 other functions, 0 change	??0?$_Vector_base@VCWideString@@V?$allocator@VCWideString@@@std@@@std@@QAE@ABV?$allocator@VCWideString@@@1@@Z	-	A
+0043368b	own function equal	0 other functions, 0 change	?InitAndCompile@CStartupDefinitionManager@@UAEXXZ	startup_definition_manager.obj	
+0043368c	own function equal	0 other functions, 0 change	?ErrorCallback@CStartupDefinitionManager@@KIXABVCCharString@@@Z	startup_definition_manager.obj	A
+0043368d	own function equal	1 other functions, 0 change	?Get@CStartupDefinitionManager@@SIAAV1@XZ	startup_definition_manager.obj	A
+00433cb5	own function equal	0 other functions, 0 change	?DeleteData@?$CCountedPointer@VCStartupDefinitionManager@@@@SIXPAX@Z	startup_definition_manager.obj	A
+0044c2e2	own function equal	0 other functions, 0 change	?GetSizeofClass@CHeroMarriageDef@@UAEKXZ	definition_manager.obj	A
+0044c6af	own function equal	0 other functions, 0 change	?ErrorCallback@CGameDefinitionManager@@KIXABVCCharString@@@Z	definition_manager.obj	A
+0044c71f	own function equal	0 other functions, 0 change	?Set@CGameDefinitionManager@@SIXPAV1@@Z	definition_manager.obj	A
+0044eafd	own function equal	0 other functions, 0 change	?DeleteData@?$CCountedPointer@VCGameDefinitionManager@@@@SIXPAX@Z	definition_manager.obj	A
+0045019a	own function equal	8 other functions, 1 change	??1?$vector@KV?$allocator@K@std@@@std@@QAE@XZ	definition_manager.obj	
+004502eb	own function equal	2 other functions, 0 change	??0?$_STLP_alloc_proxy@PAKKV?$allocator@K@std@@@std@@QAE@ABV?$allocator@K@1@PAK@Z	-	A
+0045036f	own function equal	2 other functions, 0 change	??0?$_STLP_alloc_proxy@PA_N_NV?$allocator@_N@std@@@std@@QAE@ABV?$allocator@_N@1@PA_N@Z	-	A
+00450c72	own function equal	7 other functions, 1 change	??0?$vector@KV?$allocator@K@std@@@std@@QAE@ABV?$allocator@K@1@@Z	-	
+0045151c	own function equal	3 other functions, 1 change	??1?$_Vector_base@KV?$allocator@K@std@@@std@@QAE@XZ	-	
+00452593	own function equal	0 other functions, 0 change	?Transfer@CSpecialAbilitiesDrainLifeDataDef@@UAEXAAVCPersistContext@@@Z	definition_manager.obj	A
+004525a3	own function equal	0 other functions, 0 change	?Transfer@CSpecialAbilitiesForcePushDataDef@@UAEXAAVCPersistContext@@@Z	definition_manager.obj	A
+004525e3	own function equal	0 other functions, 0 change	?GetSizeofClass@CVillagePeopleDef@@UAEKXZ	definition_manager.obj	A
+00452ccd	own function equal	0 other functions, 0 change	?Transfer@CDragonActionHoverDef@@UAEXAAVCPersistContext@@@Z	definition_manager.obj	A
+004536a9	own function equal	0 other functions, 0 change	?Copy@CThingMultiArrowShotDef@@UAEXPBVCDefClassBase@@@Z	definition_manager.obj	A
+00453705	own function equal	0 other functions, 0 change	?Copy@CInventoryItemDef@@UAEXPBVCDefClassBase@@@Z	definition_manager.obj	A
+00453899	own function equal	0 other functions, 0 change	?Copy@CActionUseDef@@UAEXPBVCDefClassBase@@@Z	definition_manager.obj	A
+004538e5	own function equal	0 other functions, 0 change	?GetSizeofClass@CTargetingDef@@UAEKXZ	definition_manager.obj	A
+0045390c	own function equal	0 other functions, 0 change	?Copy@CHeroMarriageDef@@UAEXPBVCDefClassBase@@@Z	definition_manager.obj	A
+00453c1b	own function equal	0 other functions, 0 change	?Copy@CContextSensitiveItemDef@@UAEXPBVCDefClassBase@@@Z	definition_manager.obj	A
+00453ce5	own function equal	0 other functions, 0 change	?Copy@CHeroTitleDef@@UAEXPBVCDefClassBase@@@Z	definition_manager.obj	A
+00453d41	own function equal	0 other functions, 0 change	?Copy@CTattooDef@@UAEXPBVCDefClassBase@@@Z	definition_manager.obj	A
+00453f5e	own function equal	0 other functions, 0 change	?Copy@CCombatAbilityStrafeDef@@UAEXPBVCDefClassBase@@@Z	definition_manager.obj	A
+00453f8e	own function equal	0 other functions, 0 change	?Copy@CCombatAbilityUseProjectileWeaponDef@@UAEXPBVCDefClassBase@@@Z	definition_manager.obj	A
+00454038	own function equal	0 other functions, 0 change	?Copy@CDragonActionNapalmDef@@UAEXPBVCDefClassBase@@@Z	definition_manager.obj	A
+0045417e	own function equal	0 other functions, 0 change	?Copy@CBriarRoseDef@@UAEXPBVCDefClassBase@@@Z	definition_manager.obj	A
+004541da	own function equal	0 other functions, 0 change	?Copy@CSnowTrollDef@@UAEXPBVCDefClassBase@@@Z	definition_manager.obj	A
+0045473a	own function equal	0 other functions, 0 change	?CVillagePeopleDef_Copy@@YIXPAX0@Z	-	
+00454993	own function equal	0 other functions, 0 change	?Copy@CHitLocationsDef@@UAEXPBVCDefClassBase@@@Z	definition_manager.obj	A
+00454b88	own function equal	0 other functions, 0 change	?GetSizeofClass@CThingBuildingDef@@UAEKXZ	definition_manager.obj	A
+00454dc5	own function equal	0 other functions, 0 change	?GetSizeofClass@CThingHolySiteDef@@UAEKXZ	definition_manager.obj	A
+00454dcb	own function equal	0 other functions, 0 change	?Transfer@CThingHolySiteDef@@UAEXAAVCPersistContext@@@Z	definition_manager.obj	A
+00454e1b	own function equal	0 other functions, 0 change	?GetSizeofClass@CThingMarkerDef@@UAEKXZ	definition_manager.obj	A
+00454f59	own function equal	0 other functions, 0 change	?GetSizeofClass@CThingVillageDef@@UAEKXZ	definition_manager.obj	A
+00454fbd	own function equal	0 other functions, 0 change	?GetSizeofClass@CThingPhysicalSwitchDef@@UAEKXZ	definition_manager.obj	A
+004554a4	own function equal	0 other functions, 0 change	?GetSizeofClass@CInventoryDef@@UAEKXZ	definition_manager.obj	A
+00455893	own function equal	0 other functions, 0 change	?GetSizeofClass@CSkyDef@@UAEKXZ	definition_manager.obj	A
+004558bf	own function equal	1 other functions, 1 change	??0CEnvironmentDef@@QAE@XZ	definition_manager.obj	
+004558d9	own function equal	0 other functions, 0 change	?GetSizeofClass@CEnvironmentDef@@UAEKXZ	definition_manager.obj	A
+00455c43	own function equal	19 other functions, 7 change	??0CEnvironmentThemeDaySetDef@@QAE@XZ	definition_manager.obj	
+00455d22	own function equal	0 other functions, 0 change	?GetSizeofClass@CMaterialDef@@UAEKXZ	definition_manager.obj	A
+00455ddd	own function equal	0 other functions, 0 change	?GetSizeofClass@CCombatTypeDef@@UAEKXZ	definition_manager.obj	A
+00455f14	own function equal	0 other functions, 0 change	?GetSizeofClass@CThingNoiseDef@@UAEKXZ	definition_manager.obj	A
+00455fa8	own function equal	1 other functions, 0 change	?AreDefaultValsApplied@?$CPersistContext_TransferableSubComponent@VCTCNoiseDef@@@@EAE_NXZ	definition_manager.obj	
+00455fca	own function equal	31 other functions, 4 change	??0CCreatureGenerationFamilyDef@@QAE@XZ	definition_manager.obj	
+00456087	own function equal	0 other functions, 0 change	?GetSizeofClass@CHeroAbilityDef@@UAEKXZ	definition_manager.obj	A
+0045617c	own function equal	0 other functions, 0 change	?GetSizeofClass@CHeroStatsDef@@UAEKXZ	definition_manager.obj	A
+00456244	own function changes	3 other functions, 2 change	?Copy@CTextureReplacementDef@@UAEXPBVCDefClassBase@@@Z	definition_manager.obj	
+004564e5	own function equal	0 other functions, 0 change	?GetSizeofClass@CRegionDef@@UAEKXZ	definition_manager.obj	A
+004564eb	own function equal	17 other functions, 7 change	??0CFactionDef@@QAE@XZ	definition_manager.obj	
+00456531	own function equal	0 other functions, 0 change	?_Dest_val@@YIXPAUOwner@@@Z	-	
+004569a1	own function equal	0 other functions, 0 change	?GetSizeofClass@CExpressionDef@@UAEKXZ	definition_manager.obj	A
+00456d9e	own function equal	0 other functions, 0 change	?GetSizeofClass@COpinionDeedEffectsDef@@UAEKXZ	definition_manager.obj	A
+00456df5	own function equal	0 other functions, 0 change	?GetSizeofClass@CCombatDialogueDef@@UAEKXZ	definition_manager.obj	A
+00457028	own function equal	0 other functions, 0 change	?GetSizeofClass@COpinionSourceDef@@UAEKXZ	definition_manager.obj	A
+00457095	own function equal	0 other functions, 0 change	?GetSizeofClass@CSpecialAbilitiesAssassinRushDef@@UAEKXZ	definition_manager.obj	A
+004571e8	own function equal	0 other functions, 0 change	?GetSizeofClass@CSpecialAbilitiesMultiStrikeDef@@UAEKXZ	definition_manager.obj	A
+00457285	own function equal	0 other functions, 0 change	?GetSizeofClass@CSpecialAbilitiesMultiArrowDef@@UAEKXZ	definition_manager.obj	A
+004573db	own function equal	0 other functions, 0 change	?GetSizeofClass@CSpecialAbilitiesBerserkDef@@UAEKXZ	definition_manager.obj	A
+004575da	own function equal	0 other functions, 0 change	?GetSizeofClass@CSpecialAbilitiesBulletTimeDef@@UAEKXZ	definition_manager.obj	A
+004576b9	own function equal	0 other functions, 0 change	?GetSizeofClass@CSpecialAbilitiesForcePushDef@@UAEKXZ	definition_manager.obj	A
+00457738	own function equal	0 other functions, 0 change	?GetSizeofClass@CSpecialAbilitiesEnflameDef@@UAEKXZ	definition_manager.obj	A
+00457829	own function equal	0 other functions, 0 change	?GetSizeofClass@CSpecialAbilitiesPhysicalShieldDef@@UAEKXZ	definition_manager.obj	
+00457b35	own function equal	16 other functions, 3 change	??0CSpecialAbilitiesFireballSpellDef@@QAE@XZ	definition_manager.obj	
+00457c7e	own function equal	0 other functions, 0 change	?GetSizeofClass@CSpecialAbilitiesLightningSpellDef@@UAEKXZ	definition_manager.obj	A
+00457e3a	own function equal	16 other functions, 3 change	??0CSpecialAbilitiesBurntEffectDef@@QAE@XZ	definition_manager.obj	
+004580ef	own function equal	0 other functions, 0 change	?GetSizeofClass@CSpecialAbilitiesDivineWrathDef@@UAEKXZ	definition_manager.obj	A
+004582b4	own function equal	0 other functions, 0 change	?GetSizeofClass@CSpecialAbilitiesUnholyPowerDef@@UAEKXZ	definition_manager.obj	A
+00458454	own function equal	0 other functions, 0 change	?GetSizeofClass@CSoundDef@@UAEKXZ	definition_manager.obj	A
+004584c7	own function equal	16 other functions, 3 change	??0CAttackPatternDef@@QAE@XZ	definition_manager.obj	
+00458a2d	own function equal	0 other functions, 0 change	?GetSizeofClass@CGlobalDef@@UAEKXZ	definition_manager.obj	A
+00458b7b	own function equal	0 other functions, 0 change	?GetSizeofClass@CHeroCombatDef@@UAEKXZ	definition_manager.obj	A
+00458d69	own function equal	0 other functions, 0 change	?GetSizeofClass@CThingShotDef@@UAEKXZ	definition_manager.obj	A
+00459129	own function equal	0 other functions, 0 change	?GetSizeofClass@CThingObjectDef@@UAEKXZ	definition_manager.obj	A
+00459353	own function equal	0 other functions, 0 change	?Transfer@CCreatureAbilityDef@@UAEXAAVCPersistContext@@@Z	definition_manager.obj	A
+0045954d	own function equal	0 other functions, 0 change	?Transfer@CThingGroupDef@@UAEXAAVCPersistContext@@@Z	definition_manager.obj	A
+00459764	own function equal	0 other functions, 0 change	?Transfer@CEngineThemeGroupDef@@UAEXAAVCPersistContext@@@Z	definition_manager.obj	A
+00459795	own function equal	0 other functions, 0 change	?GetSizeofClass@CEngineThemeDef@@UAEKXZ	definition_manager.obj	A
+00459e24	own function equal	0 other functions, 0 change	?GetSizeofClass@CPlayerGuiDef@@UAEKXZ	definition_manager.obj	A
+0045a154	own function equal	0 other functions, 0 change	?Copy@CInventoryDef@@UAEXPBVCDefClassBase@@@Z	definition_manager.obj	A
+0045bce4	own function equal	5 other functions, 1 change	?_M_clear@?$vector@KV?$allocator@K@std@@@std@@IAEXXZ	-	
+0045bdb1	own function equal	0 other functions, 0 change	?Copy@CMessageEventDef@@UAEXPBVCDefClassBase@@@Z	definition_manager.obj	A
+0045be26	own function equal	0 other functions, 0 change	?Copy@CEnvironmentDef@@UAEXPBVCDefClassBase@@@Z	definition_manager.obj	A
+0045c10d	own function equal	0 other functions, 0 change	?Copy@CMaterialDef@@UAEXPBVCDefClassBase@@@Z	definition_manager.obj	A
+0045c2e3	own function equal	0 other functions, 0 change	?Copy@CCombatTypeDef@@UAEXPBVCDefClassBase@@@Z	definition_manager.obj	A
+0045c549	own function equal	0 other functions, 0 change	?CSoundThemeDef_Copy@@YIXPAVCSoundThemeDef@@PAX@Z	-	
+0045c60f	own function equal	0 other functions, 0 change	?Copy@CCreatureGenerationFamilyDef@@UAEXPBVCDefClassBase@@@Z	definition_manager.obj	A
+0045c75b	own function equal	6 other functions, 1 change	?_M_clear@?$vector@W4ECreatureGeneratorGenerateType@@V?$allocator@W4ECreatureGeneratorGenerateType@@@std@@@std@@IAEXXZ	-	
+0045c77f	own function equal	3 other functions, 3 change	?Copy@CSpecialEffectsDef@@UAEXPBVCDefClassBase@@@Z	definition_manager.obj	
+0045cb17	own function equal	0 other functions, 0 change	?Copy@CHeroAbilityDef@@UAEXPBVCDefClassBase@@@Z	definition_manager.obj	A
+0045cbff	own function equal	0 other functions, 0 change	?Copy@CAppearanceModifierDef@@UAEXPBVCDefClassBase@@@Z	definition_manager.obj	A
+0045ce43	own function equal	0 other functions, 0 change	?Copy@CRegionDef@@UAEXPBVCDefClassBase@@@Z	definition_manager.obj	A
+0045d2f7	own function equal	0 other functions, 0 change	?Copy@CFactionDef@@UAEXPBVCDefClassBase@@@Z	definition_manager.obj	A
+0045d33f	own function equal	0 other functions, 0 change	?Copy@CCameraModeDef@@UAEXPBVCDefClassBase@@@Z	definition_manager.obj	A
+0045d578	own function equal	0 other functions, 0 change	?Copy@CCameraManagerSetDef@@UAEXPBVCDefClassBase@@@Z	definition_manager.obj	A
+0045d5ce	own function equal	0 other functions, 0 change	?Copy@CHeroPostcardGeneratorDef@@UAEXPBVCDefClassBase@@@Z	definition_manager.obj	A
+0045d637	own function equal	0 other functions, 0 change	?Copy@CExpressionDef@@UAEXPBVCDefClassBase@@@Z	definition_manager.obj	A
+0045d724	own function equal	0 other functions, 0 change	?Copy@CTargetingDef@@UAEXPBVCDefClassBase@@@Z	definition_manager.obj	A
+0045e182	own function equal	0 other functions, 0 change	?Copy@COpinionDeedMaskDef@@UAEXPBVCDefClassBase@@@Z	definition_manager.obj	A
+0045e555	own function equal	0 other functions, 0 change	?Copy@CCombatDialogueDef@@UAEXPBVCDefClassBase@@@Z	definition_manager.obj	A
+0045e65b	own function equal	0 other functions, 0 change	?Copy@COpinionPersonalityDef@@UAEXPBVCDefClassBase@@@Z	definition_manager.obj	A
+0045ee96	own function equal	0 other functions, 0 change	?Copy@COpinionSourceDef@@UAEXPBVCDefClassBase@@@Z	definition_manager.obj	A
+0045f585	own function equal	0 other functions, 0 change	?Copy@CSpecialAbilitiesAssassinRushDef@@UAEXPBVCDefClassBase@@@Z	definition_manager.obj	A
+0045f711	own function equal	0 other functions, 0 change	?Copy@CSpecialAbilitiesMultiStrikeDef@@UAEXPBVCDefClassBase@@@Z	definition_manager.obj	A
+0045f7c2	own function equal	0 other functions, 0 change	?Copy@CSpecialAbilitiesMultiArrowDef@@UAEXPBVCDefClassBase@@@Z	definition_manager.obj	A
+0045f84f	own function equal	0 other functions, 0 change	?Copy@CSpecialAbilitiesBerserkDef@@UAEXPBVCDefClassBase@@@Z	definition_manager.obj	A
+0045fabc	own function equal	0 other functions, 0 change	?Copy@CSpecialAbilitiesBulletTimeDef@@UAEXPBVCDefClassBase@@@Z	definition_manager.obj	A
+0045fd4e	own function equal	0 other functions, 0 change	?Copy@CSpecialAbilitiesForcePushDef@@UAEXPBVCDefClassBase@@@Z	definition_manager.obj	A
+0045fe26	own function equal	0 other functions, 0 change	?Copy@CSpecialAbilitiesEnflameDef@@UAEXPBVCDefClassBase@@@Z	definition_manager.obj	A
+0045fede	own function equal	0 other functions, 0 change	?Copy@CSpecialAbilitiesPhysicalShieldDef@@UAEXPBVCDefClassBase@@@Z	definition_manager.obj	
+004600c6	own function equal	0 other functions, 0 change	?Copy@CSpecialAbilitiesDrainLifeDef@@UAEXPBVCDefClassBase@@@Z	definition_manager.obj	
+0046012c	own function equal	0 other functions, 0 change	?Copy@CSpecialAbilitiesHealLifeDef@@UAEXPBVCDefClassBase@@@Z	definition_manager.obj	A
+004601e5	own function equal	0 other functions, 0 change	?Copy@CSpecialAbilitiesTurncoatSpellDef@@UAEXPBVCDefClassBase@@@Z	definition_manager.obj	A
+00460251	own function equal	0 other functions, 0 change	?Copy@CSpecialAbilitiesFireballSpellDef@@UAEXPBVCDefClassBase@@@Z	definition_manager.obj	A
+0046029f	own function equal	0 other functions, 0 change	?Copy@CSpecialAbilitiesLightningSpellDef@@UAEXPBVCDefClassBase@@@Z	definition_manager.obj	A
+00460452	own function equal	0 other functions, 0 change	?Copy@CSpecialAbilitiesSummonSpellDef@@UAEXPBVCDefClassBase@@@Z	definition_manager.obj	A
+004604ca	own function equal	0 other functions, 0 change	?Copy@CSpecialAbilitiesBurntEffectDef@@UAEXPBVCDefClassBase@@@Z	definition_manager.obj	A
+00460518	own function equal	0 other functions, 0 change	?Copy@CSpecialAbilitiesElectrocutedEffectDef@@UAEXPBVCDefClassBase@@@Z	definition_manager.obj	A
+00460584	own function equal	0 other functions, 0 change	?Copy@CSpecialAbilitiesDrunkennessDef@@UAEXPBVCDefClassBase@@@Z	definition_manager.obj	A
+00460652	own function equal	0 other functions, 0 change	?Copy@CSpecialAbilitiesDivineWrathDef@@UAEXPBVCDefClassBase@@@Z	definition_manager.obj	A
+004608c1	own function equal	0 other functions, 0 change	?Copy@CSpecialAbilitiesUnholyPowerDef@@UAEXPBVCDefClassBase@@@Z	definition_manager.obj	A
+00460a14	own function equal	0 other functions, 0 change	?Copy@CSpecialAbilitiesCreatureTintDef@@UAEXPBVCDefClassBase@@@Z	definition_manager.obj	A
+00460a5c	own function equal	0 other functions, 0 change	?Copy@CSoundDef@@UAEXPBVCDefClassBase@@@Z	definition_manager.obj	A
+004611a1	own function changes	1 other functions, 0 change	?Copy@CAttackPatternDef@@UAEXPBVCDefClassBase@@@Z	definition_manager.obj	
+0046133f	own function equal	0 other functions, 0 change	?Copy@CArmourDef@@UAEXPBVCDefClassBase@@@Z	definition_manager.obj	A
+00461ac8	own function equal	0 other functions, 0 change	?Copy@CHitLocationDef@@UAEXPBVCDefClassBase@@@Z	definition_manager.obj	A
+00461b98	own function equal	3 other functions, 0 change	?Copy@CCombatAbilityBlockLightWeaponAttackDef@@UAEXPBVCDefClassBase@@@Z	definition_manager.obj	
+00461d0d	own function equal	3 other functions, 0 change	?Copy@CCombatAbilityBlockHeavyWeaponAttackDef@@UAEXPBVCDefClassBase@@@Z	definition_manager.obj	
+00461d2c	own function equal	3 other functions, 0 change	?Copy@CCombatAbilityBlockProjectileWeaponAttackDef@@UAEXPBVCDefClassBase@@@Z	definition_manager.obj	
+00461d4b	own function equal	0 other functions, 0 change	?Copy@CCombatSequenceDef@@UAEXPBVCDefClassBase@@@Z	definition_manager.obj	A
+00461eaf	own function equal	6 other functions, 1 change	?_M_clear@?$vector@W4EActionRegisteredType@@V?$allocator@W4EActionRegisteredType@@@std@@@std@@IAEXXZ	-	
+00461ed3	own function equal	0 other functions, 0 change	?Copy@CLightningDef@@UAEXPBVCDefClassBase@@@Z	definition_manager.obj	A
+00461f77	own function equal	0 other functions, 0 change	?Copy@CHeroCombatDef@@UAEXPBVCDefClassBase@@@Z	definition_manager.obj	A
+00462595	own function equal	6 other functions, 1 change	?_M_clear@?$vector@W4EWeaponClass@@V?$allocator@W4EWeaponClass@@@std@@@std@@IAEXXZ	-	
+00462678	own function equal	0 other functions, 0 change	?Copy@CThingShotDef@@UAEXPBVCDefClassBase@@@Z	definition_manager.obj	A
+0046280e	own function changes	1 other functions, 0 change	?Copy@CCreatureAbilityDef@@UAEXPBVCDefClassBase@@@Z	definition_manager.obj	
+0046284b	own function changes	1 other functions, 0 change	?Copy@CThingGroupDef@@UAEXPBVCDefClassBase@@@Z	definition_manager.obj	
+004628cb	own function equal	0 other functions, 0 change	?Copy@CPlayerMovementDef@@UAEXPBVCDefClassBase@@@Z	definition_manager.obj	A
+00462969	own function equal	0 other functions, 0 change	?Copy@CSimBuildingDef@@UAEXPBVCDefClassBase@@@Z	definition_manager.obj	A
+004629b9	own function changes	1 other functions, 0 change	?Copy@CEngineThemeGroupDef@@UAEXPBVCDefClassBase@@@Z	definition_manager.obj	
+004629f6	own function equal	0 other functions, 0 change	?Copy@CEngineThemeDef@@UAEXPBVCDefClassBase@@@Z	definition_manager.obj	A
+00462ca2	own function equal	0 other functions, 0 change	?FreeStorage_00462ca2@@YIXPAUCActiveFile@@@Z	-	
+00462f42	own function equal	5 other functions, 1 change	?_M_clear@?$vector@_NV?$allocator@_N@std@@@std@@IAEXXZ	-	
+0046311f	own function equal	0 other functions, 0 change	?Copy@CSimVoicesDef@@UAEXPBVCDefClassBase@@@Z	definition_manager.obj	A
+00463923	own function changes	1 other functions, 0 change	?Copy@CThingNoiseDef@@UAEXPBVCDefClassBase@@@Z	definition_manager.obj	
+00463b9d	own function equal	0 other functions, 0 change	?Copy@CEntitySoundDef@@UAEXPBVCDefClassBase@@@Z	definition_manager.obj	A
+00463bdb	own function equal	3 other functions, 0 change	?Copy@CCombatAbilityBlockUnarmedAttackDef@@UAEXPBVCDefClassBase@@@Z	definition_manager.obj	
+004642f5	own function equal	0 other functions, 0 change	?Copy@CThingObjectDef@@UAEXPBVCDefClassBase@@@Z	definition_manager.obj	A
+004643ca	own function equal	0 other functions, 0 change	?Copy@CThingBuildingDef@@UAEXPBVCDefClassBase@@@Z	definition_manager.obj	A
+004644fa	own function equal	0 other functions, 0 change	?Copy@CThingSwitchDef@@UAEXPBVCDefClassBase@@@Z	definition_manager.obj	A
+00464531	own function equal	0 other functions, 0 change	?Copy@CThingPhysicalSwitchDef@@UAEXPBVCDefClassBase@@@Z	definition_manager.obj	A
+00464b8a	own function equal	0 other functions, 0 change	?Transfer@CSimVoicesDef@@UAEXAAVCPersistContext@@@Z	definition_manager.obj	A
+00465eae	own function equal	0 other functions, 0 change	?Copy@CGlobalDef@@UAEXPBVCDefClassBase@@@Z	definition_manager.obj	A
+00469c2e	own function equal	0 other functions, 0 change	?Transfer@CTextureReplacementDef@@UAEXAAVCPersistContext@@@Z	definition_manager.obj	
+0046c284	own function equal	0 other functions, 0 change	?Transfer@CAttackPatternDef@@UAEXAAVCPersistContext@@@Z	definition_manager.obj	A
+0046c294	own function equal	0 other functions, 0 change	?Transfer@CObjectFamilyDef@@UAEXAAVCPersistContext@@@Z	definition_manager.obj	
+0046f49f	own function equal	0 other functions, 0 change	?Copy@CAbilityButtonGuiDef@@UAEXPBVCDefClassBase@@@Z	definition_manager.obj	A
+0046f4eb	own function equal	0 other functions, 0 change	?Copy@CSkyDef@@UAEXPBVCDefClassBase@@@Z	definition_manager.obj	A
+0046f77c	own function equal	0 other functions, 0 change	?Copy@CLensFlareElementDef@@UAEXPBVCDefClassBase@@@Z	definition_manager.obj	A
+0047040e	own function equal	0 other functions, 0 change	?CNavigationLayer_ctor@@YIPAUCNavigationLayer@@PAU1@@Z	-	
+00470cd8	own function equal	0 other functions, 0 change	?Sort@?$CVectorMap@KVCSoundPair@@V?$CKeyPairCompareLess@KVCSoundPair@@@@@@QAEXXZ	definition_manager.obj	A
+0047119a	own function equal	0 other functions, 0 change	?Sort@?$CVectorMap@KVCDefString@@V?$CKeyPairCompareLess@KVCDefString@@@@@@QAEXXZ	definition_manager.obj	A
+004717c2	own function equal	0 other functions, 0 change	?Copy@CAppearanceDef@@UAEXPBVCDefClassBase@@@Z	definition_manager.obj	A
+00471a72	own function equal	0 other functions, 0 change	?Copy@COpinionDeedEffectsDef@@UAEXPBVCDefClassBase@@@Z	definition_manager.obj	A
+00471c9a	own function equal	2 other functions, 1 change	??0COpinionTransientOffset@@QAE@ABV0@@Z	definition_manager.obj	
+00471f52	own function equal	6 other functions, 1 change	?_M_clear@?$vector@W4EOpinionAttitudeType@@V?$allocator@W4EOpinionAttitudeType@@@std@@@std@@IAEXXZ	-	
+00472046	own function equal	0 other functions, 0 change	?Copy@COpinionDeedReactionDef@@UAEXPBVCDefClassBase@@@Z	definition_manager.obj	A
+00472e7e	own function equal	0 other functions, 0 change	?Copy@CEnvironmentThemeDaySetDef@@UAEXPBVCDefClassBase@@@Z	definition_manager.obj	A
+004732da	own function equal	0 other functions, 0 change	?GetSizeofClass@CEnvironmentThemeDef@@UAEKXZ	definition_manager.obj	A
+004734b2	own function equal	0 other functions, 0 change	?Copy@CEnvironmentThemeDef@@UAEXPBVCDefClassBase@@@Z	definition_manager.obj	A
+00477288	own function changes	1 other functions, 0 change	?Copy@CEngineLocalDetailGeneratorDef@@UAEXPBVCDefClassBase@@@Z	definition_manager.obj	
+00477698	own function equal	0 other functions, 0 change	?GetSizeofClass@CEngineLocalDetailObjectDef@@UAEKXZ	definition_manager.obj	A
+0047795f	own function equal	0 other functions, 0 change	?Copy@CEngineLocalDetailObjectDef@@UAEXPBVCDefClassBase@@@Z	definition_manager.obj	A
+00477c65	own function equal	0 other functions, 0 change	?Copy@CEngineLocalDetailLayerDef@@UAEXPBVCDefClassBase@@@Z	definition_manager.obj	A
+0047852e	own function equal	0 other functions, 0 change	?Copy@CAppearanceModifierScalingDef@@UAEXPBVCDefClassBase@@@Z	definition_manager.obj	A
+00478743	own function equal	3 other functions, 1 change	??1?$_Vector_base@VCAbilityTrackLevelDef@@V?$allocator@VCAbilityTrackLevelDef@@@std@@@std@@QAE@XZ	-	
+00478871	own function equal	0 other functions, 0 change	?Copy@CAbilityTrackLevelDef@@UAEXPBVCDefClassBase@@@Z	definition_manager.obj	A
+00478a68	own function equal	0 other functions, 0 change	?Copy@CAbilityTrackDef@@UAEXPBVCDefClassBase@@@Z	definition_manager.obj	A
+0047989b	own function equal	0 other functions, 0 change	?Transfer@CEngineLocalDetailGeneratorDef@@UAEXAAVCPersistContext@@@Z	definition_manager.obj	A
+0047cfee	own function equal	1 other functions, 1 change	?SetAsStarting3DRendering@CWorld@@QAEXXZ	tc_in_game_menu.obj	
+0047d008	own function equal	0 other functions, 0 change	?LoadGame@CTCInGameMenu@@QAEXJ@Z	tc_in_game_menu.obj	A
+0047e186	own function equal	0 other functions, 0 change	?AddLearnedExpression@S@@QAEXPAVCPersistContext@@@Z	-	
+0048544c	own function equal	0 other functions, 0 change	?GetIntMember_0048544c@T@@QAEHXZ	-	A
+0048573d	own function equal	0 other functions, 0 change	?ClearPreviousSelected@CList@NUISystem@@SIXXZ	tc_in_game_menu.obj	A
+00485cd2	own function equal	0 other functions, 0 change	??0CPersistContextReadSection@@QAE@XZ	tc_in_game_menu.obj	A
+00485cf1	own function equal	4 other functions, 1 change	??1CPersistContextReadSection@@QAE@XZ	tc_in_game_menu.obj	
+0048db08	own function equal	0 other functions, 0 change	?GetCharMember_0048db08@T@@QAEDXZ	-	A
+0048db98	own function equal	0 other functions, 0 change	?HasNonEmptyName@CNamedThing_Retail@@QAE_NXZ	-	
+004933e6	own function equal	0 other functions, 0 change	?PrepareForLoad@CSubtitleRenderer@@QAEXXZ	subtitle_renderer.obj	A
+004935f8	own function equal	1 other functions, 1 change	??0CEmbeddedGraphic@CSubtitleRenderer@@QAE@ABV01@@Z	subtitle_renderer.obj	
+0049378c	own function equal	0 other functions, 0 change	??0CStringOwner_0049378c@@QAE@XZ	-	
+00494168	own function equal	3 other functions, 1 change	??0?$queue@VCSetTextInfo@CSubtitleRenderer@@V?$deque@VCSetTextInfo@CSubtitleRenderer@@V?$allocator@VCSetTextInfo@CSubtitleRenderer@@@std@@@std@@@std@@QAE@XZ	subtitle_renderer.obj	
+004d2a74	own function equal	1 other functions, 1 change	?StatGetClassTypeName@CTCTargetingAI@@SI?AVCCharString@@XZ	tc_register.obj	
+004d2a91	own function equal	1 other functions, 1 change	?StatGetClassTypeName@CTCTargeted@@SI?AVCCharString@@XZ	tc_register.obj	
+004d2b04	own function equal	1 other functions, 1 change	?StatGetClassTypeName@CTCActionUseTorch@@SI?AVCCharString@@XZ	tc_register.obj	
+004d2b17	own function equal	1 other functions, 1 change	?StatGetClassTypeName@CTCRotate@@SI?AVCCharString@@XZ	tc_register.obj	
+004d2b77	own function equal	0 other functions, 0 change	?HasFrameUpdate@CTCRotate@@UBE_NXZ	tc_register.obj	A
+004d2b7a	own function equal	1 other functions, 1 change	?StatGetClassTypeName@CTCActionUseSign@@SI?AVCCharString@@XZ	tc_register.obj	
+004d2bb3	own function equal	1 other functions, 1 change	?StatGetClassTypeName@CTCActionUsePickUpGenericBox@@SI?AVCCharString@@XZ	tc_register.obj	
+004d2bc6	own function equal	1 other functions, 1 change	?StatGetClassTypeName@CTCActionUsePutInInventory@@SI?AVCCharString@@XZ	tc_register.obj	
+004d2bd9	own function equal	1 other functions, 1 change	?StatGetClassTypeName@CTCActionUseMapTable@@SI?AVCCharString@@XZ	tc_register.obj	
+004d2bec	own function equal	1 other functions, 1 change	?StatGetClassTypeName@CTCActionUseSearch@@SI?AVCCharString@@XZ	tc_register.obj	
+004d2bff	own function equal	1 other functions, 1 change	?StatGetClassTypeName@CTCActionUseBlowHorn@@SI?AVCCharString@@XZ	tc_register.obj	
+004d2c2f	own function equal	1 other functions, 1 change	?StatGetClassTypeName@CTCActionUseBuyOrSteal@@SI?AVCCharString@@XZ	tc_register.obj	
+004d2c42	own function equal	1 other functions, 1 change	?StatGetClassTypeName@CTCActionUseWindow@@SI?AVCCharString@@XZ	tc_register.obj	
+004d2c55	own function equal	1 other functions, 1 change	?StatGetClassTypeName@CTCActionUseAcceptBoast@@SI?AVCCharString@@XZ	tc_register.obj	
+004d2c68	own function equal	1 other functions, 1 change	?StatGetClassTypeName@CTCActionUseStartExtrapolationMorph@@SI?AVCCharString@@XZ	tc_register.obj	
+004d2c7b	own function equal	1 other functions, 1 change	?StatGetClassTypeName@CTCActionUseBed@@SI?AVCCharString@@XZ	tc_register.obj	
+004d2c8e	own function equal	1 other functions, 1 change	?StatGetClassTypeName@CTCActionUseKickChicken@@SI?AVCCharString@@XZ	tc_register.obj	
+004d2ca1	own function equal	1 other functions, 1 change	?StatGetClassTypeName@CTCCarriedActionUseLamp@@SI?AVCCharString@@XZ	tc_register.obj	
+004d2cb4	own function equal	1 other functions, 1 change	?StatGetClassTypeName@CTCCarriedActionUseDrop@@SI?AVCCharString@@XZ	tc_register.obj	
+004d2cc7	own function equal	1 other functions, 1 change	?StatGetClassTypeName@CTCCarriedActionUseDropGenericBox@@SI?AVCCharString@@XZ	tc_register.obj	
+004d2cda	own function equal	1 other functions, 1 change	?StatGetClassTypeName@CTCCarriedActionUseGive@@SI?AVCCharString@@XZ	tc_register.obj	
+004d2ced	own function equal	1 other functions, 1 change	?StatGetClassTypeName@CTCCarriedActionUseGiveBeer@@SI?AVCCharString@@XZ	tc_register.obj	
+004d2d13	own function equal	1 other functions, 1 change	?StatGetClassTypeName@CTCCarriedActionUseShow@@SI?AVCCharString@@XZ	tc_register.obj	
+004d2d26	own function equal	1 other functions, 1 change	?StatGetClassTypeName@CTCCarriedActionUseFood@@SI?AVCCharString@@XZ	tc_register.obj	
+004d2d39	own function equal	1 other functions, 1 change	?StatGetClassTypeName@CTCCarriedActionUseFish@@SI?AVCCharString@@XZ	tc_register.obj	
+004d2d4c	own function equal	1 other functions, 1 change	?StatGetClassTypeName@CTCCarriedActionUsePotion@@SI?AVCCharString@@XZ	tc_register.obj	
+004d2d5f	own function equal	1 other functions, 1 change	?StatGetClassTypeName@CTCCarriedActionUseWallMount@@SI?AVCCharString@@XZ	tc_register.obj	
+004d2d72	own function equal	1 other functions, 1 change	?StatGetClassTypeName@CTCCarriedActionUseTrophy@@SI?AVCCharString@@XZ	tc_register.obj	
+004d2d85	own function equal	1 other functions, 1 change	?StatGetClassTypeName@CTCActionUseSwitch@@SI?AVCCharString@@XZ	tc_register.obj	
+004d2dc8	own function equal	1 other functions, 1 change	?StatGetClassTypeName@CTCUndeadSoul@@SI?AVCCharString@@XZ	tc_register.obj	
+004d2e07	own function equal	0 other functions, 0 change	?HasFrameUpdate@CTCUndeadSoul@@UBE_NXZ	tc_register.obj	A
+004d2e61	own function equal	1 other functions, 1 change	?StatGetClassTypeName@CTCQuestCard@@SI?AVCCharString@@XZ	tc_register.obj	
+004d2ea7	own function equal	1 other functions, 1 change	?StatGetClassTypeName@CTCInventoryClothing@@SI?AVCCharString@@XZ	tc_register.obj	
+004d2f96	own function equal	1 other functions, 1 change	?StatGetClassTypeName@CTCHeroExperience@@SI?AVCCharString@@XZ	tc_register.obj	
+004d2fc9	own function equal	1 other functions, 1 change	?StatGetClassTypeName@CTCHeroStats@@SI?AVCCharString@@XZ	tc_register.obj	
+004d30db	own function equal	1 other functions, 1 change	?StatGetClassTypeName@CTCInventoryItem@@SI?AVCCharString@@XZ	tc_register.obj	
+004d313b	own function equal	1 other functions, 1 change	?StatGetClassTypeName@CTCScriptedControl@@SI?AVCCharString@@XZ	tc_register.obj	
+004d314e	own function equal	1 other functions, 1 change	?StatGetClassTypeName@CTCMeshAutomaticEntityCreator@@SI?AVCCharString@@XZ	tc_register.obj	
+004d318d	own function equal	1 other functions, 1 change	?StatGetClassTypeName@CTCThingOwner@@SI?AVCCharString@@XZ	tc_register.obj	
+004d3208	own function equal	1 other functions, 1 change	?StatGetClassTypeName@CTCBuyableHouse@@SI?AVCCharString@@XZ	tc_register.obj	
+004d3238	own function equal	1 other functions, 1 change	?StatGetClassTypeName@CTCActionUseBuyHouse@@SI?AVCCharString@@XZ	tc_register.obj	
+004d327e	own function equal	1 other functions, 1 change	?StatGetClassTypeName@CTCDummyVillager@@SI?AVCCharString@@XZ	tc_register.obj	
+004d32c7	own function equal	1 other functions, 1 change	?StatGetClassTypeName@CTCWife@@SI?AVCCharString@@XZ	tc_register.obj	
+004d32f7	own function equal	1 other functions, 1 change	?StatGetClassTypeName@CTCDoor@@SI?AVCCharString@@XZ	tc_register.obj	
+004d333d	own function equal	1 other functions, 1 change	?StatGetClassTypeName@CTCLight@@SI?AVCCharString@@XZ	tc_register.obj	
+004d336d	own function equal	1 other functions, 1 change	?StatGetClassTypeName@CTCJackShield@@SI?AVCCharString@@XZ	tc_register.obj	
+004d339d	own function equal	1 other functions, 1 change	?StatGetClassTypeName@CTCJackPillar@@SI?AVCCharString@@XZ	tc_register.obj	
+004d33f9	own function equal	1 other functions, 1 change	?StatGetClassTypeName@CTCSpotLight@@SI?AVCCharString@@XZ	tc_register.obj	
+004d343f	own function equal	1 other functions, 1 change	?StatGetClassTypeName@CTCClock@@SI?AVCCharString@@XZ	tc_register.obj	
+004d3485	own function equal	1 other functions, 1 change	?StatGetClassTypeName@CTCHero@@SI?AVCCharString@@XZ	tc_register.obj	
+004d3498	own function equal	1 other functions, 1 change	?StatGetClassTypeName@CTCWeatherVane@@SI?AVCCharString@@XZ	tc_register.obj	
+004d34d7	own function equal	0 other functions, 0 change	?HasFrameUpdate@CTCWeatherVane@@UBE_NXZ	tc_register.obj	A
+004d3533	own function equal	1 other functions, 1 change	?StatGetClassTypeName@CTCCombat@@SI?AVCCharString@@XZ	tc_register.obj	
+004d3563	own function equal	1 other functions, 1 change	?StatGetClassTypeName@CTCCreatureModeManager@@SI?AVCCharString@@XZ	tc_register.obj	
+004d3576	own function equal	1 other functions, 1 change	?StatGetClassTypeName@CTCCreatedEntity@@SI?AVCCharString@@XZ	tc_register.obj	
+004d3589	own function equal	1 other functions, 1 change	?StatGetClassTypeName@CTCOwnedEntity@@SI?AVCCharString@@XZ	tc_register.obj	
+004d35b9	own function equal	1 other functions, 1 change	?StatGetClassTypeName@CTCPerceiveThing@@SI?AVCCharString@@XZ	tc_register.obj	
+004d35ff	own function equal	1 other functions, 1 change	?StatGetClassTypeName@CTCBed@@SI?AVCCharString@@XZ	tc_register.obj	
+004d362f	own function equal	1 other functions, 1 change	?StatGetClassTypeName@CTCStealth@@SI?AVCCharString@@XZ	tc_register.obj	
+004d3675	own function equal	1 other functions, 1 change	?StatGetClassTypeName@CTCNoise@@SI?AVCCharString@@XZ	tc_register.obj	
+004d3688	own function equal	1 other functions, 1 change	?StatGetClassTypeName@CTCCupboard@@SI?AVCCharString@@XZ	tc_register.obj	
+004d36cb	own function equal	0 other functions, 0 change	?HasFrameUpdate@CTCCupboard@@UBE_NXZ	tc_register.obj	A
+004d36eb	own function equal	1 other functions, 1 change	?StatGetClassTypeName@CTCTrophy@@SI?AVCCharString@@XZ	tc_register.obj	
+004d376d	own function equal	1 other functions, 1 change	?StatGetClassTypeName@CTCMapwho@@SI?AVCCharString@@XZ	tc_register.obj	
+004d37b3	own function equal	1 other functions, 1 change	?StatGetClassTypeName@CTCCreatureGenerator@@SI?AVCCharString@@XZ	tc_register.obj	
+004d37e3	own function equal	1 other functions, 1 change	?StatGetClassTypeName@CTCContainerRewardHero@@SI?AVCCharString@@XZ	tc_register.obj	
+004d3813	own function equal	1 other functions, 1 change	?StatGetClassTypeName@CTCChest@@SI?AVCCharString@@XZ	tc_register.obj	
+004d3844	own function equal	1 other functions, 1 change	?StatGetClassTypeName@CTCActionUseChest@@SI?AVCCharString@@XZ	tc_register.obj	
+004d3874	own function equal	1 other functions, 1 change	?StatGetClassTypeName@CTCDiscovery@@SI?AVCCharString@@XZ	tc_register.obj	
+004d38a4	own function equal	1 other functions, 1 change	?StatGetClassTypeName@CTCExplodingObject@@SI?AVCCharString@@XZ	tc_register.obj	
+004d38cd	own function equal	1 other functions, 1 change	?StatGetClassTypeName@CTCSearchableContainer@@SI?AVCCharString@@XZ	tc_register.obj	
+004d3959	own function equal	1 other functions, 1 change	?StatGetClassTypeName@CTCHeroRememberCrimes@@SI?AVCCharString@@XZ	tc_register.obj	
+004d3989	own function equal	1 other functions, 1 change	?StatGetClassTypeName@CTCWound@@SI?AVCCharString@@XZ	tc_register.obj	
+004d39bc	own function equal	1 other functions, 1 change	?StatGetClassTypeName@CTCPhysicsRigidBody@@SI?AVCCharString@@XZ	tc_register.obj	
+004d39cf	own function equal	1 other functions, 1 change	?StatGetClassTypeName@CTCDCameraPoint@@SI?AVCCharString@@XZ	tc_register.obj	
+004d39eb	own function equal	1 other functions, 1 change	?StatGetClassTypeName@CTCCameraPointBuilding@@SI?AVCCharString@@XZ	tc_register.obj	
+004d3a1f	own function equal	0 other functions, 0 change	?HasFrameUpdate@CTCCameraPointDefinitionBase@@UBE_NXZ	tc_register.obj	A
+004d3a22	own function equal	0 other functions, 0 change	?IsHeroTheSubject@CTCCameraPointDefinitionBase@@UBE_NXZ	tc_register.obj	A
+004d3a26	own function equal	0 other functions, 0 change	?IsComponentSerialisable@CTCCameraPointDefinitionBase@@UBE_NXZ	tc_register.obj	A
+004d3a29	own function equal	0 other functions, 0 change	?SetLeafDataInWindow@CTCCameraPointDefinitionBase@@UBEXAAVCGuiVarTransferStruct@@@Z	tc_register.obj	A
+004d3a2c	own function equal	0 other functions, 0 change	?GetLeafDataFromWindow@CTCCameraPointDefinitionBase@@UAEXABVCGuiVarTransferStruct@@@Z	tc_register.obj	A
+004d3a2f	own function equal	0 other functions, 0 change	?OnSerialseLeaf@CTCCameraPointDefinitionBase@@UAEXAAVCPersistContext@@@Z	tc_register.obj	A
+004d3a32	own function equal	0 other functions, 0 change	?UpdateActiveCameraPosition@CTCCameraPointDefinitionBase@@MAEXXZ	tc_register.obj	A
+004d3a9f	own function equal	0 other functions, 0 change	?GetCameraPointType@CTCCameraPointFixedPoint@@UBE?AW4ECameraPointType@@XZ	tc_register.obj	A
+004d3aa2	own function equal	1 other functions, 1 change	?StatGetClassTypeName@CTCCameraPointFixedDolly@@SI?AVCCharString@@XZ	tc_register.obj	
+004d3ae1	own function equal	1 other functions, 1 change	?StatGetClassTypeName@CTCCameraPointTrack@@SI?AVCCharString@@XZ	tc_register.obj	
+004d3b2e	own function equal	1 other functions, 1 change	?StatGetClassTypeName@CTCCameraPointGeneralCase@@SI?AVCCharString@@XZ	tc_register.obj	
+004d3b8c	own function equal	1 other functions, 1 change	?StatGetClassTypeName@CTCCameraPointDead@@SI?AVCCharString@@XZ	tc_register.obj	
+004d3beb	own function equal	1 other functions, 1 change	?StatGetClassTypeName@CTCCameraPointScripted@@SI?AVCCharString@@XZ	tc_register.obj	
+004d3c1e	own function equal	1 other functions, 1 change	?StatGetClassTypeName@CTCCameraPointScriptedSpline@@SI?AVCCharString@@XZ	tc_register.obj	
+004d3c4e	own function equal	1 other functions, 1 change	?StatGetClassTypeName@CTCShapeManager@@SI?AVCCharString@@XZ	tc_register.obj	
+004d3c7e	own function equal	1 other functions, 1 change	?StatGetClassTypeName@CTCEmoteIcon@@SI?AVCCharString@@XZ	tc_register.obj	
+004d3cae	own function equal	1 other functions, 1 change	?StatGetClassTypeName@CTCWeapon@@SI?AVCCharString@@XZ	tc_register.obj	
+004d3cde	own function equal	1 other functions, 1 change	?StatGetClassTypeName@CTCObjectAugmentations@@SI?AVCCharString@@XZ	tc_register.obj	
+004d3cfb	own function equal	1 other functions, 1 change	?StatGetClassTypeName@CTCCarryable@@SI?AVCCharString@@XZ	tc_register.obj	
+004d3d56	own function equal	1 other functions, 1 change	?StatGetClassTypeName@CTCCarrying@@SI?AVCCharString@@XZ	tc_register.obj	
+004d3d86	own function equal	1 other functions, 1 change	?StatGetClassTypeName@CTCEnemy@@SI?AVCCharString@@XZ	tc_register.obj	
+004d3db6	own function equal	1 other functions, 1 change	?StatGetClassTypeName@CTCBandit@@SI?AVCCharString@@XZ	tc_register.obj	
+004d3dfc	own function equal	1 other functions, 1 change	?StatGetClassTypeName@CTCDParticleEmitter@@SI?AVCCharString@@XZ	tc_register.obj	
+004d3e73	own function equal	1 other functions, 1 change	?StatGetClassTypeName@CTCSmashableWindow@@SI?AVCCharString@@XZ	tc_register.obj	
+004d3e86	own function equal	1 other functions, 1 change	?StatGetClassTypeName@CTCSmashableBarrier@@SI?AVCCharString@@XZ	tc_register.obj	
+004d3eb6	own function equal	1 other functions, 1 change	?StatGetClassTypeName@CTCDegradableBarrier@@SI?AVCCharString@@XZ	tc_register.obj	
+004d3ee6	own function equal	1 other functions, 1 change	?StatGetClassTypeName@CTCThingUIDDummyForSerialisation@@SI?AVCCharString@@XZ	tc_register.obj	
+004d3ef9	own function equal	1 other functions, 1 change	?StatGetClassTypeName@CTCDNone@@SI?AVCCharString@@XZ	tc_register.obj	
+004d3f28	own function equal	0 other functions, 0 change	?IsDriver@CTCDriverBase@@UBE_NXZ	tc_register.obj	A
+004d3f2b	own function equal	0 other functions, 0 change	?CreateAdditionalTCs@CTCDriverBase@@UAEXXZ	tc_register.obj	A
+004d3f4d	own function equal	0 other functions, 0 change	?DrawPreparePrimitivesForRendering@CTCDNone@@UAEXABVCEnginePrimitivePrepareInfo@@@Z	tc_register.obj	
+004d3fbd	own function equal	1 other functions, 1 change	?StatGetClassTypeName@CTCCreatureOpinionOfHero@@SI?AVCCharString@@XZ	tc_register.obj	
+004d4099	own function equal	1 other functions, 1 change	?StatGetClassTypeName@CTCShop@@SI?AVCCharString@@XZ	tc_register.obj	
+004d40ac	own function equal	1 other functions, 1 change	?StatGetClassTypeName@CTCBlacksmiths@@SI?AVCCharString@@XZ	tc_register.obj	
+004d40eb	own function equal	1 other functions, 1 change	?StatGetClassTypeName@CTCStockItem@@SI?AVCCharString@@XZ	tc_register.obj	
+004d415a	own function equal	1 other functions, 1 change	?StatGetClassTypeName@CTCGift@@SI?AVCCharString@@XZ	tc_register.obj	
+004d41cc	own function equal	1 other functions, 1 change	?StatGetClassTypeName@CTCFamilyMember@@SI?AVCCharString@@XZ	tc_register.obj	
+004d41df	own function equal	1 other functions, 1 change	?StatGetClassTypeName@CTCDNavigationSeed@@SI?AVCCharString@@XZ	tc_register.obj	
+004d4232	own function equal	1 other functions, 1 change	?StatGetClassTypeName@CTCDHeroSuit@@SI?AVCCharString@@XZ	tc_register.obj	
+004d4249	own function equal	1 other functions, 1 change	?StatGetClassTypeName@CTCDInternalMarker@@SI?AVCCharString@@XZ	tc_register.obj	
+004d4278	own function equal	0 other functions, 0 change	?GetInterfaceType@CTCDInternalMarker@@UBE?AW4ETCInterfaceType@@XZ	tc_register.obj	A
+004d429b	own function equal	1 other functions, 1 change	?StatGetClassTypeName@CTCDRegionEntrance@@SI?AVCCharString@@XZ	tc_register.obj	
+004d42ef	own function equal	0 other functions, 0 change	?IsComponentSerialisable@CTCDRegionEntrance@@UBE_NXZ	tc_register.obj	A
+004d430f	own function equal	1 other functions, 1 change	?StatGetClassTypeName@CTCDRegionExit@@SI?AVCCharString@@XZ	tc_register.obj	
+004d4326	own function equal	1 other functions, 1 change	?StatGetClassTypeName@CTCActivationReceptorChest@@SI?AVCCharString@@XZ	tc_register.obj	
+004d4339	own function equal	1 other functions, 1 change	?StatGetClassTypeName@CTCActivationReceptorCreatureGenerator@@SI?AVCCharString@@XZ	tc_register.obj	
+004d4369	own function equal	1 other functions, 1 change	?StatGetClassTypeName@CTCDExperienceOrb@@SI?AVCCharString@@XZ	tc_register.obj	
+004d4393	own function equal	1 other functions, 1 change	?StatGetClassTypeName@CTCActivationReceptorRelay@@SI?AVCCharString@@XZ	tc_register.obj	
+004d43a6	own function equal	1 other functions, 1 change	?StatGetClassTypeName@CTCActivationTrigger@@SI?AVCCharString@@XZ	tc_register.obj	
+004d43f3	own function equal	0 other functions, 0 change	?OnHitByMelee@CTCActivationTrigger@@UAEXXZ	tc_register.obj	A
+004d43f4	own function equal	0 other functions, 0 change	?OnHitByShot@CTCActivationTrigger@@UAEXXZ	tc_register.obj	A
+004d43f5	own function equal	0 other functions, 0 change	?IsComponentSerialisable@CTCActivationTrigger@@UBE_NXZ	tc_register.obj	A
+004d4415	own function equal	1 other functions, 1 change	?StatGetClassTypeName@CTCGraphicAppearanceAnimatedMesh@NGraphicAppearance@@SI?AVCCharString@@XZ	tc_register.obj	
+004d4445	own function equal	1 other functions, 1 change	?StatGetClassTypeName@CTCGraphicAppearanceStaticMesh@NGraphicAppearance@@SI?AVCCharString@@XZ	tc_register.obj	
+004d4475	own function equal	1 other functions, 1 change	?StatGetClassTypeName@CTCGraphicAppearanceStaticMeshFadeOutOnProximity@NGraphicAppearance@@SI?AVCCharString@@XZ	tc_register.obj	
+004d44a5	own function equal	1 other functions, 1 change	?StatGetClassTypeName@CTCGraphicAppearanceSprite@NGraphicAppearance@@SI?AVCCharString@@XZ	tc_register.obj	
+004d44d5	own function equal	1 other functions, 1 change	?StatGetClassTypeName@CTCAnimationComplex@@SI?AVCCharString@@XZ	tc_register.obj	
+004d4505	own function equal	1 other functions, 1 change	?StatGetClassTypeName@CTCGraphicAppearance@NGraphicAppearance@@SI?AVCCharString@@XZ	tc_register.obj	
+004d4535	own function equal	1 other functions, 1 change	?StatGetClassTypeName@CTCHeroAttachableAppearanceModifiers@@SI?AVCCharString@@XZ	tc_register.obj	
+004d458e	own function equal	1 other functions, 1 change	?StatGetClassTypeName@CTCCreatureItemLevitationNymph@@SI?AVCCharString@@XZ	tc_register.obj	
+004d45b4	own function equal	1 other functions, 1 change	?StatGetClassTypeName@CTCCreatureHive@@SI?AVCCharString@@XZ	tc_register.obj	
+004d45f7	own function equal	0 other functions, 0 change	?HasFrameUpdate@CTCCreatureHive@@UBE_NXZ	tc_register.obj	A
+004d4617	own function equal	1 other functions, 1 change	?StatGetClassTypeName@CTCHeroCentre@@SI?AVCCharString@@XZ	tc_register.obj	
+004d465d	own function equal	1 other functions, 1 change	?StatGetClassTypeName@CTCHeroCentreDoorMarker@@SI?AVCCharString@@XZ	tc_register.obj	
+004d468d	own function equal	1 other functions, 1 change	?StatGetClassTypeName@CTCHeroGuide@@SI?AVCCharString@@XZ	tc_register.obj	
+004d46bd	own function equal	1 other functions, 1 change	?StatGetClassTypeName@CTCFlammable@@SI?AVCCharString@@XZ	tc_register.obj	
+004d4716	own function equal	1 other functions, 1 change	?StatGetClassTypeName@CTCBoastingPosition@@SI?AVCCharString@@XZ	tc_register.obj	
+004d4746	own function equal	1 other functions, 1 change	?StatGetClassTypeName@CTCBoastingArea@@SI?AVCCharString@@XZ	tc_register.obj	
+004d4776	own function equal	1 other functions, 1 change	?StatGetClassTypeName@CTCBoastingCrowdControl@@SI?AVCCharString@@XZ	tc_register.obj	
+004d4789	own function equal	1 other functions, 1 change	?StatGetClassTypeName@CTCCreatureGroup@@SI?AVCCharString@@XZ	tc_register.obj	
+004d47b9	own function equal	1 other functions, 1 change	?StatGetClassTypeName@CTCCreatureGroupBoastingCrowd@@SI?AVCCharString@@XZ	tc_register.obj	
+004d47e9	own function equal	1 other functions, 1 change	?StatGetClassTypeName@CTCVolumeContainmentTracker@@SI?AVCCharString@@XZ	tc_register.obj	
+004d4819	own function equal	1 other functions, 1 change	?StatGetClassTypeName@CTCSkeletalMorph@@SI?AVCCharString@@XZ	tc_register.obj	
+004d482c	own function equal	1 other functions, 1 change	?StatGetClassTypeName@CTCSwitchableNavigation@@SI?AVCCharString@@XZ	tc_register.obj	
+004d48be	own function equal	1 other functions, 1 change	?StatGetClassTypeName@CTCBob@@SI?AVCCharString@@XZ	tc_register.obj	
+004d48ee	own function equal	1 other functions, 1 change	?StatGetClassTypeName@CTCRegionFollower@@SI?AVCCharString@@XZ	tc_register.obj	
+004d4944	own function equal	1 other functions, 1 change	?StatGetClassTypeName@CTCDayOrNightOnlySupport@@SI?AVCCharString@@XZ	tc_register.obj	
+004d4974	own function equal	1 other functions, 1 change	?StatGetClassTypeName@CTCProjectileTrap@@SI?AVCCharString@@XZ	tc_register.obj	
+004d49a4	own function equal	1 other functions, 1 change	?StatGetClassTypeName@CTCMeleeTrap@@SI?AVCCharString@@XZ	tc_register.obj	
+004d49b7	own function equal	1 other functions, 1 change	?StatGetClassTypeName@CTCHitLocations@@SI?AVCCharString@@XZ	tc_register.obj	
+004d49ca	own function equal	1 other functions, 1 change	?StatGetClassTypeName@CTCMoneyReceiver@@SI?AVCCharString@@XZ	tc_register.obj	
+004d49fd	own function equal	0 other functions, 0 change	?GetInterfaceType@CTCMoneyReceiver@@UBE?AW4ETCInterfaceType@@XZ	tc_register.obj	A
+004d4a56	own function equal	1 other functions, 1 change	?StatGetClassTypeName@CTCAnimatingObject@@SI?AVCCharString@@XZ	tc_register.obj	
+004d4a86	own function equal	1 other functions, 1 change	?StatGetClassTypeName@CTCBerserk@@SI?AVCCharString@@XZ	tc_register.obj	
+004d4ab9	own function equal	1 other functions, 1 change	?StatGetClassTypeName@CTCDivineWrath@@SI?AVCCharString@@XZ	tc_register.obj	
+004d4aec	own function equal	1 other functions, 1 change	?StatGetClassTypeName@CTCUnholyPower@@SI?AVCCharString@@XZ	tc_register.obj	
+004d4aff	own function equal	1 other functions, 1 change	?StatGetClassTypeName@CTCHaste@@SI?AVCCharString@@XZ	tc_register.obj	
+004d4b2f	own function equal	1 other functions, 1 change	?StatGetClassTypeName@CTCForcePushed@@SI?AVCCharString@@XZ	tc_register.obj	
+004d4b5f	own function equal	1 other functions, 1 change	?StatGetClassTypeName@CTCRegionDisplay@@SI?AVCCharString@@XZ	tc_register.obj	
+004d4b72	own function equal	1 other functions, 1 change	?StatGetClassTypeName@CTCExpression@@SI?AVCCharString@@XZ	tc_register.obj	
+004d4b9b	own function equal	1 other functions, 1 change	?StatGetClassTypeName@CTCCarriedActionUseExpression@@SI?AVCCharString@@XZ	tc_register.obj	
+004d4bcb	own function equal	1 other functions, 1 change	?StatGetClassTypeName@CTCShopKeeper@@SI?AVCCharString@@XZ	tc_register.obj	
+004d4bfb	own function equal	1 other functions, 1 change	?StatGetClassTypeName@CTCSummonSpell@@SI?AVCCharString@@XZ	tc_register.obj	
+004d4c2b	own function equal	1 other functions, 1 change	?StatGetClassTypeName@CTCSummonableCreature@@SI?AVCCharString@@XZ	tc_register.obj	
+004d4c75	own function equal	1 other functions, 1 change	?StatGetClassTypeName@CTCBulletTime@@SI?AVCCharString@@XZ	tc_register.obj	
+004d4ca5	own function equal	1 other functions, 1 change	?StatGetClassTypeName@CTCPhysicalShieldSpell@@SI?AVCCharString@@XZ	tc_register.obj	
+004d4cd8	own function equal	1 other functions, 1 change	?StatGetClassTypeName@CTCWillLightning@@SI?AVCCharString@@XZ	tc_register.obj	
+004d4d08	own function equal	1 other functions, 1 change	?StatGetClassTypeName@CTCWillEnflame@@SI?AVCCharString@@XZ	tc_register.obj	
+004d4d38	own function equal	1 other functions, 1 change	?StatGetClassTypeName@CTCForcePushPower@@SI?AVCCharString@@XZ	tc_register.obj	
+004d4d4b	own function equal	1 other functions, 1 change	?StatGetClassTypeName@CTCPreCalculatedNavigationRoute@@SI?AVCCharString@@XZ	tc_register.obj	
+004d4d5e	own function equal	1 other functions, 1 change	?StatGetClassTypeName@CTCCreatureGroupTag@@SI?AVCCharString@@XZ	tc_register.obj	
+004d4d8e	own function equal	1 other functions, 1 change	?StatGetClassTypeName@CTCGraphicAppearanceReplaceableMesh@NGraphicAppearance@@SI?AVCCharString@@XZ	tc_register.obj	
+004d4dc1	own function equal	1 other functions, 1 change	?StatGetClassTypeName@CTCBattleCharge@@SI?AVCCharString@@XZ	tc_register.obj	
+004d4df4	own function equal	1 other functions, 1 change	?StatGetClassTypeName@CTCAssassinRush@@SI?AVCCharString@@XZ	tc_register.obj	
+004d4e53	own function equal	1 other functions, 1 change	?StatGetClassTypeName@CTCSinglePersonOccupiable@@SI?AVCCharString@@XZ	tc_register.obj	
+004d4e99	own function equal	1 other functions, 1 change	?StatGetClassTypeName@CTCBoss@@SI?AVCCharString@@XZ	tc_register.obj	
+004d4ec9	own function equal	1 other functions, 1 change	?StatGetClassTypeName@CTCRockTrollShield@@SI?AVCCharString@@XZ	tc_register.obj	
+004d4edc	own function equal	1 other functions, 1 change	?StatGetClassTypeName@CTCCombatLeader@@SI?AVCCharString@@XZ	tc_register.obj	
+004d4f0b	own function equal	0 other functions, 0 change	?GetInterfaceType@CTCCombatLeader@@UBE?AW4ETCInterfaceType@@XZ	tc_register.obj	A
+004d4f3e	own function equal	1 other functions, 1 change	?StatGetClassTypeName@CTCFishingSpot@@SI?AVCCharString@@XZ	tc_register.obj	
+004d4f6e	own function equal	1 other functions, 1 change	?StatGetClassTypeName@CTCFishing@@SI?AVCCharString@@XZ	tc_register.obj	
+004d4f81	own function equal	1 other functions, 1 change	?StatGetClassTypeName@CTCStealableItemLocation@@SI?AVCCharString@@XZ	tc_register.obj	
+004d4fb6	own function equal	0 other functions, 0 change	?GetInterfaceType@CTCStealableItemLocation@@UBE?AW4ETCInterfaceType@@XZ	tc_register.obj	A
+004d4fcc	own function equal	0 other functions, 0 change	?IsComponentSerialisable@CTCStealableItemLocation@@UBE_NXZ	tc_register.obj	A
+004d4fea	own function equal	1 other functions, 1 change	?StatGetClassTypeName@CTCInterestingToVillagers@@SI?AVCCharString@@XZ	tc_register.obj	
+004d5043	own function equal	1 other functions, 1 change	?StatGetClassTypeName@CTCCarriedActionUseActivateQuest@@SI?AVCCharString@@XZ	tc_register.obj	
+004d508d	own function equal	1 other functions, 1 change	?StatGetClassTypeName@CTCWaterWader@@SI?AVCCharString@@XZ	tc_register.obj	
+004d50d3	own function equal	1 other functions, 1 change	?StatGetClassTypeName@CTCCrateStack@@SI?AVCCharString@@XZ	tc_register.obj	
+004d5103	own function equal	1 other functions, 1 change	?StatGetClassTypeName@CTCOverheadDisplay@@SI?AVCCharString@@XZ	tc_register.obj	
+004d515f	own function equal	1 other functions, 1 change	?StatGetClassTypeName@CTCTavernTable@@SI?AVCCharString@@XZ	tc_register.obj	
+004d518f	own function equal	1 other functions, 1 change	?StatGetClassTypeName@CTCTavernBar@@SI?AVCCharString@@XZ	tc_register.obj	
+004d51a2	own function equal	1 other functions, 1 change	?StatGetClassTypeName@CTCTavernTankard@@SI?AVCCharString@@XZ	tc_register.obj	
+004d51b5	own function equal	1 other functions, 1 change	?StatGetClassTypeName@CTCTavernJug@@SI?AVCCharString@@XZ	tc_register.obj	
+004d5232	own function equal	1 other functions, 1 change	?StatGetClassTypeName@CTCTavern@@SI?AVCCharString@@XZ	tc_register.obj	
+004d5262	own function equal	1 other functions, 1 change	?StatGetClassTypeName@CTCFollowed@@SI?AVCCharString@@XZ	tc_register.obj	
+004d5292	own function equal	1 other functions, 1 change	?StatGetClassTypeName@CTCTrespassable@@SI?AVCCharString@@XZ	tc_register.obj	
+004d52c2	own function equal	1 other functions, 1 change	?StatGetClassTypeName@CTCTrespasser@@SI?AVCCharString@@XZ	tc_register.obj	
+004d52d5	own function equal	1 other functions, 1 change	?StatGetClassTypeName@CTCGossip@@SI?AVCCharString@@XZ	tc_register.obj	
+004d531b	own function equal	1 other functions, 1 change	?StatGetClassTypeName@CTCDrunkenness@@SI?AVCCharString@@XZ	tc_register.obj	
+004d532e	own function equal	1 other functions, 1 change	?StatGetClassTypeName@CTCOnHeroPush@@SI?AVCCharString@@XZ	tc_register.obj	
+004d5359	own function equal	0 other functions, 0 change	?GetInterfaceType@CTCOnHeroPush@@UBE?AW4ETCInterfaceType@@XZ	tc_register.obj	A
+004d536f	own function equal	0 other functions, 0 change	?HasFrameUpdate@CTCOnHeroPush@@UBE_NXZ	tc_register.obj	A
+004d53a8	own function equal	1 other functions, 1 change	?StatGetClassTypeName@CTCShotDefinitionProjectile@NThingShot@@SI?AVCCharString@@XZ	tc_register.obj	
+004d53db	own function equal	1 other functions, 1 change	?StatGetClassTypeName@CTCShotDefinitionMultiArrow@NThingShot@@SI?AVCCharString@@XZ	tc_register.obj	
+004d53ee	own function equal	1 other functions, 1 change	?StatGetClassTypeName@CTCShotDefinitionSpreadShotProjectile@NThingShot@@SI?AVCCharString@@XZ	tc_register.obj	
+004d5401	own function equal	1 other functions, 1 change	?StatGetClassTypeName@CTCShotDefinitionNymphFun@NThingShot@@SI?AVCCharString@@XZ	tc_register.obj	
+004d5434	own function equal	1 other functions, 1 change	?StatGetClassTypeName@CTCShotDefinitionQueenHornetShot@NThingShot@@SI?AVCCharString@@XZ	tc_register.obj	
+004d5447	own function equal	1 other functions, 1 change	?StatGetClassTypeName@CTCShotDefinitionThrow@NThingShot@@SI?AVCCharString@@XZ	tc_register.obj	
+004d5482	own function equal	0 other functions, 0 change	?UpdateMovement@CTCShotDefinitionBase@NThingShot@@MAEXXZ	tc_register.obj	
+004d5483	own function equal	0 other functions, 0 change	?OnPassingTarget@CTCShotDefinitionBase@NThingShot@@MAEXXZ	tc_register.obj	A
+004d5484	own function equal	0 other functions, 0 change	?IsNegatedHit@CTCShotDefinitionBase@NThingShot@@MBE_NXZ	tc_register.obj	A
+004d5487	own function equal	0 other functions, 0 change	?IsCreateParticleEffectOnHit@CTCShotDefinitionBase@NThingShot@@MBE_NXZ	tc_register.obj	A
+004d549f	own function equal	1 other functions, 1 change	?StatGetClassTypeName@CTCShotDefinitionThrowPredictive@NThingShot@@SI?AVCCharString@@XZ	tc_register.obj	
+004d54da	own function equal	1 other functions, 1 change	?StatGetClassTypeName@CTCShotDefinitionProjectilePredictive@NThingShot@@SI?AVCCharString@@XZ	tc_register.obj	
+004d54ed	own function equal	1 other functions, 1 change	?StatGetClassTypeName@CTCShotDefinitionTearInGround@NThingShot@@SI?AVCCharString@@XZ	tc_register.obj	
+004d5518	own function equal	0 other functions, 0 change	?OnSubShotTrigger@CTCShotDefinitionBase@NThingShot@@MAEXXZ	tc_register.obj	
+004d5529	own function equal	1 other functions, 1 change	?StatGetClassTypeName@CTCShotDefinitionForcePushBall@NThingShot@@SI?AVCCharString@@XZ	tc_register.obj	
+004d553c	own function equal	1 other functions, 1 change	?StatGetClassTypeName@CTCShotDefinitionFireballSpell@NThingShot@@SI?AVCCharString@@XZ	tc_register.obj	
+004d554f	own function equal	1 other functions, 1 change	?StatGetClassTypeName@CTCShotDefinitionDrainLife@NThingShot@@SI?AVCCharString@@XZ	tc_register.obj	
+004d5562	own function equal	1 other functions, 1 change	?StatGetClassTypeName@CTCShotDefinitionDragonFireball@NThingShot@@SI?AVCCharString@@XZ	tc_register.obj	
+004d55bd	own function equal	1 other functions, 1 change	?StatGetClassTypeName@CTCInGameMenu@@SI?AVCCharString@@XZ	tc_in_game_menu.obj	
+004d561d	own function equal	1 other functions, 1 change	?StatGetClassTypeName@CTCDrainLife@@SI?AVCCharString@@XZ	tc_register.obj	
+004d564d	own function equal	1 other functions, 1 change	?StatGetClassTypeName@CTCHealLife@@SI?AVCCharString@@XZ	tc_register.obj	
+004d567d	own function equal	1 other functions, 1 change	?StatGetClassTypeName@CTCGhostSword@@SI?AVCCharString@@XZ	tc_register.obj	
+004d5743	own function equal	1 other functions, 1 change	?StatGetClassTypeName@CTCFireballSpell@@SI?AVCCharString@@XZ	tc_register.obj	
+004d5756	own function equal	1 other functions, 1 change	?StatGetClassTypeName@CTCGeneratesExperienceOnKilling@@SI?AVCCharString@@XZ	tc_register.obj	
+004d5781	own function equal	0 other functions, 0 change	?GetInterfaceType@CTCGeneratesExperienceOnKilling@@UBE?AW4ETCInterfaceType@@XZ	tc_register.obj	A
+004d57b4	own function equal	1 other functions, 1 change	?StatGetClassTypeName@CTCCreatureGeneratorCreator@@SI?AVCCharString@@XZ	tc_register.obj	
+004d57e7	own function equal	1 other functions, 1 change	?StatGetClassTypeName@CTCHeroReceiveItems@@SI?AVCCharString@@XZ	tc_register.obj	
+004d57fa	own function equal	1 other functions, 1 change	?StatGetClassTypeName@CTCActionUseActivateQuest@@SI?AVCCharString@@XZ	tc_register.obj	
+004d582a	own function equal	1 other functions, 1 change	?StatGetClassTypeName@CTCGold@@SI?AVCCharString@@XZ	tc_register.obj	
+004d5853	own function equal	1 other functions, 1 change	?StatGetClassTypeName@CTCTargetingSpirit@@SI?AVCCharString@@XZ	tc_register.obj	
+004d5883	own function equal	1 other functions, 1 change	?StatGetClassTypeName@CTCMultiArrow@@SI?AVCCharString@@XZ	tc_register.obj	
+004d58b3	own function equal	1 other functions, 1 change	?StatGetClassTypeName@CTCMultiStrike@@SI?AVCCharString@@XZ	tc_register.obj	
+004d58e3	own function equal	1 other functions, 1 change	?StatGetClassTypeName@CTCBurntEffect@@SI?AVCCharString@@XZ	tc_register.obj	
+004d5913	own function equal	1 other functions, 1 change	?StatGetClassTypeName@CTCElectrocutedEffect@@SI?AVCCharString@@XZ	tc_register.obj	
+004d5943	own function equal	1 other functions, 1 change	?StatGetClassTypeName@CTCCreatureTintEffect@@SI?AVCCharString@@XZ	tc_register.obj	
+004d5956	own function equal	1 other functions, 1 change	?StatGetClassTypeName@CTCCreatureHitNotification@@SI?AVCCharString@@XZ	tc_register.obj	
+004d59b5	own function equal	1 other functions, 1 change	?StatGetClassTypeName@CTCTavernGameShoveHaPenny@@SI?AVCCharString@@XZ	tc_register.obj	
+004d59fe	own function equal	1 other functions, 1 change	?StatGetClassTypeName@CTCTavernGameCoinGolf@@SI?AVCCharString@@XZ	tc_register.obj	
+004d5a31	own function equal	1 other functions, 1 change	?StatGetClassTypeName@CTCTavernGameCardSorting@@SI?AVCCharString@@XZ	tc_register.obj	
+004d5a64	own function equal	1 other functions, 1 change	?StatGetClassTypeName@CTCTavernGameCardPairs@@SI?AVCCharString@@XZ	tc_register.obj	
+004d5a97	own function equal	1 other functions, 1 change	?StatGetClassTypeName@CTCTavernGameSpotTheAddition@@SI?AVCCharString@@XZ	tc_register.obj	
+004d5aca	own function equal	1 other functions, 1 change	?StatGetClassTypeName@CTCTavernGameCardBlackjack@@SI?AVCCharString@@XZ	tc_register.obj	
+004d5add	own function equal	1 other functions, 1 change	?StatGetClassTypeName@CTCGamePlayer@@SI?AVCCharString@@XZ	tc_register.obj	
+004d5b19	own function equal	1 other functions, 1 change	?StatGetClassTypeName@CTCTavernGameMaster@@SI?AVCCharString@@XZ	tc_register.obj	
+004d5b48	own function equal	0 other functions, 0 change	?GetInterfaceType@CTCTavernGameMaster@@UBE?AW4ETCInterfaceType@@XZ	tc_register.obj	A
+004d5b5e	own function equal	1 other functions, 1 change	?StatGetClassTypeName@CTCParticleAttachmentTracker@@SI?AVCCharString@@XZ	tc_register.obj	
+004d5b8e	own function equal	1 other functions, 1 change	?StatGetClassTypeName@CTCCreatureFlyOnSpline@@SI?AVCCharString@@XZ	tc_register.obj	
+004d5bbe	own function equal	1 other functions, 1 change	?StatGetClassTypeName@CTCCreatureFlyInCircles@@SI?AVCCharString@@XZ	tc_register.obj	
+004d5bee	own function equal	1 other functions, 1 change	?StatGetClassTypeName@CTCWallMount@@SI?AVCCharString@@XZ	tc_register.obj	
+004d5c1e	own function equal	1 other functions, 1 change	?StatGetClassTypeName@CTCWallMountEffects@@SI?AVCCharString@@XZ	tc_register.obj	
+004d5c64	own function equal	1 other functions, 1 change	?StatGetClassTypeName@CTCFish@@SI?AVCCharString@@XZ	tc_register.obj	
+004d5caa	own function equal	1 other functions, 1 change	?StatGetClassTypeName@CTCTeleporter@@SI?AVCCharString@@XZ	tc_register.obj	
+004d5cd3	own function equal	1 other functions, 1 change	?StatGetClassTypeName@CTCActionUseWallMount@@SI?AVCCharString@@XZ	tc_register.obj	
+004d5ce6	own function equal	1 other functions, 1 change	?StatGetClassTypeName@CTCDExplosion@@SI?AVCCharString@@XZ	tc_register.obj	
+004d5cfd	own function equal	1 other functions, 1 change	?StatGetClassTypeName@CTCCarriedActionUseFishingRod@@SI?AVCCharString@@XZ	tc_register.obj	
+004d5d99	own function equal	1 other functions, 1 change	?StatGetClassTypeName@CTCResurrectionItem@@SI?AVCCharString@@XZ	tc_register.obj	
+004d5dc2	own function equal	1 other functions, 1 change	?StatGetClassTypeName@CTCKraken@@SI?AVCCharString@@XZ	tc_register.obj	
+004d5deb	own function equal	1 other functions, 1 change	?StatGetClassTypeName@CTCKrakenTentacle@@SI?AVCCharString@@XZ	tc_register.obj	
+004d5e31	own function equal	1 other functions, 1 change	?StatGetClassTypeName@CTCAICreatureWillPowerIndicator@@SI?AVCCharString@@XZ	tc_register.obj	
+004d5e61	own function equal	1 other functions, 1 change	?StatGetClassTypeName@CTCGraphicAppearanceMultipleStaticMeshes@NGraphicAppearance@@SI?AVCCharString@@XZ	tc_register.obj	
+004d5e91	own function equal	1 other functions, 1 change	?StatGetClassTypeName@CTCInfoDisplay@@SI?AVCCharString@@XZ	tc_register.obj	
+004d5ea4	own function equal	1 other functions, 1 change	?StatGetClassTypeName@CTCIdleScheduler@@SI?AVCCharString@@XZ	tc_register.obj	
+004d5eb7	own function equal	1 other functions, 1 change	?StatGetClassTypeName@CTCCarriedActionUseRead@@SI?AVCCharString@@XZ	tc_register.obj	
+004d5ee8	own function equal	1 other functions, 1 change	?StatGetClassTypeName@CTCAmbientBird@@SI?AVCCharString@@XZ	tc_register.obj	
+004d5f1c	own function equal	0 other functions, 0 change	?GetInterfaceType@CTCAmbientBird@@UBE?AW4ETCInterfaceType@@XZ	tc_register.obj	A
+004d5f32	own function equal	0 other functions, 0 change	?HasFrameUpdate@CTCAmbientBird@@UBE_NXZ	tc_register.obj	A
+004d5f52	own function equal	1 other functions, 1 change	?StatGetClassTypeName@CTCTextureDecal@@SI?AVCCharString@@XZ	tc_register.obj	
+004d5f82	own function equal	1 other functions, 1 change	?StatGetClassTypeName@CTCFishingRod@@SI?AVCCharString@@XZ	tc_register.obj	
+004d5fc8	own function equal	1 other functions, 1 change	?StatGetClassTypeName@CTCBoastUI@@SI?AVCCharString@@XZ	tc_register.obj	
+004d5fdb	own function equal	1 other functions, 1 change	?StatGetClassTypeName@CTCDPhysicalObstruction@@SI?AVCCharString@@XZ	tc_register.obj	
+004d5ff2	own function equal	1 other functions, 1 change	?StatGetClassTypeName@CTCDRumble@@SI?AVCCharString@@XZ	tc_register.obj	
+004d6026	own function equal	1 other functions, 1 change	?StatGetClassTypeName@CTCDiggingSpot@@SI?AVCCharString@@XZ	tc_register.obj	
+004d6056	own function equal	1 other functions, 1 change	?StatGetClassTypeName@CTCElectrocuteOnTouch@@SI?AVCCharString@@XZ	tc_register.obj	
+004d60bf	own function equal	1 other functions, 1 change	?StatGetClassTypeName@CTCFineDialogue@@SI?AVCCharString@@XZ	tc_register.obj	
+004d60d2	own function equal	1 other functions, 1 change	?StatGetClassTypeName@CTCSleep@@SI?AVCCharString@@XZ	tc_register.obj	
+004d610c	own function equal	0 other functions, 0 change	?GetInterfaceType@CTCSleep@@UBE?AW4ETCInterfaceType@@XZ	tc_register.obj	A
+004d6122	own function equal	1 other functions, 1 change	?StatGetClassTypeName@CTCSoundAtmosphereVillage@@SI?AVCCharString@@XZ	tc_register.obj	
+004d6152	own function equal	1 other functions, 1 change	?StatGetClassTypeName@CTCQuickAccessMenu@@SI?AVCCharString@@XZ	tc_register.obj	
+004d61a4	own function equal	1 other functions, 1 change	?StatGetClassTypeName@CTCAISummon@@SI?AVCCharString@@XZ	tc_register.obj	
+004d61b7	own function equal	1 other functions, 1 change	?StatGetClassTypeName@CTCWobble@@SI?AVCCharString@@XZ	tc_register.obj	
+004d6206	own function equal	0 other functions, 0 change	?HasFrameUpdate@CTCWobble@@UBE_NXZ	tc_register.obj	A
+004d6226	own function equal	1 other functions, 1 change	?StatGetClassTypeName@CTCCameraCollision@@SI?AVCCharString@@XZ	tc_register.obj	
+004d626c	own function equal	1 other functions, 1 change	?StatGetClassTypeName@CTCFadeOutAndIn@@SI?AVCCharString@@XZ	tc_register.obj	
+004d627f	own function equal	1 other functions, 1 change	?StatGetClassTypeName@CTCFlashOnHit@@SI?AVCCharString@@XZ	tc_register.obj	
+004d62b8	own function equal	0 other functions, 0 change	?GetInterfaceType@CTCFlashOnHit@@UBE?AW4ETCInterfaceType@@XZ	tc_register.obj	A
+004d62ce	own function equal	0 other functions, 0 change	?HasFrameUpdate@CTCFlashOnHit@@UBE_NXZ	tc_register.obj	A
+004d630d	own function equal	1 other functions, 1 change	?StatGetClassTypeName@CTCQuestCompletionUI@@SI?AVCCharString@@XZ	tc_register.obj	
+004d6353	own function equal	1 other functions, 1 change	?StatGetClassTypeName@CTCDeadShotInThingTracker@@SI?AVCCharString@@XZ	tc_register.obj	
+004d6366	own function equal	1 other functions, 1 change	?StatGetClassTypeName@CTCDestroyThingOnActionFinish@@SI?AVCCharString@@XZ	tc_register.obj	
+004d6391	own function equal	0 other functions, 0 change	?GetInterfaceType@CTCDestroyThingOnActionFinish@@UBE?AW4ETCInterfaceType@@XZ	tc_register.obj	A
+004d63a7	own function equal	1 other functions, 1 change	?StatGetClassTypeName@CTCDestroyThingOnSpecialAbilityFinish@@SI?AVCCharString@@XZ	tc_register.obj	
+004d63d2	own function equal	0 other functions, 0 change	?GetInterfaceType@CTCDestroyThingOnSpecialAbilityFinish@@UBE?AW4ETCInterfaceType@@XZ	tc_register.obj	A
+004d63e8	own function equal	1 other functions, 1 change	?StatGetClassTypeName@CTCObstacle@@SI?AVCCharString@@XZ	tc_register.obj	
+004d6417	own function equal	0 other functions, 0 change	?GetInterfaceType@CTCObstacle@@UBE?AW4ETCInterfaceType@@XZ	tc_register.obj	A
+004d647a	own function equal	1 other functions, 1 change	?StatGetClassTypeName@CTCWillResponse@@SI?AVCCharString@@XZ	tc_register.obj	
+004d64a3	own function equal	1 other functions, 1 change	?StatGetClassTypeName@CTCFlourishTarget@@SI?AVCCharString@@XZ	tc_register.obj	
+004d64d3	own function equal	1 other functions, 1 change	?StatGetClassTypeName@CTCCreditsUI@@SI?AVCCharString@@XZ	tc_register.obj	
+004d6519	own function equal	1 other functions, 1 change	?StatGetClassTypeName@CTCBetting@@SI?AVCCharString@@XZ	tc_register.obj	
+004d6549	own function equal	1 other functions, 1 change	?StatGetClassTypeName@CTCLifeTimer@@SI?AVCCharString@@XZ	tc_register.obj	
+004d655c	own function equal	1 other functions, 1 change	?StatGetClassTypeName@CTCFireRangedWeaponOnLeavingStateGroup@@SI?AVCCharString@@XZ	tc_register.obj	
+004d658b	own function equal	0 other functions, 0 change	?GetInterfaceType@CTCFireRangedWeaponOnLeavingStateGroup@@UBE?AW4ETCInterfaceType@@XZ	tc_register.obj	A
+004d65a1	own function equal	0 other functions, 0 change	?HasFrameUpdate@CTCFireRangedWeaponOnLeavingStateGroup@@UBE_NXZ	tc_register.obj	A
+004d65a4	own function equal	0 other functions, 0 change	?SetNotAbleToFire@CTCFireRangedWeaponOnLeavingStateGroup@@UAEXXZ	tc_register.obj	A
+004d65a9	own function equal	1 other functions, 1 change	?StatGetClassTypeName@CTCAvoidRegionExit@@SI?AVCCharString@@XZ	tc_register.obj	
+004d65dc	own function equal	1 other functions, 1 change	?StatGetClassTypeName@CTCOracleMinigame@@SI?AVCCharString@@XZ	tc_register.obj	
+004d6625	own function equal	1 other functions, 1 change	?StatGetClassTypeName@CTCFireheartMinigame@@SI?AVCCharString@@XZ	tc_register.obj	
+004d6674	own function equal	1 other functions, 1 change	?StatGetClassTypeName@CTCLightningNode@@SI?AVCCharString@@XZ	tc_register.obj	
+004d6687	own function equal	1 other functions, 1 change	?StatGetClassTypeName@CTCLightningOrb@@SI?AVCCharString@@XZ	tc_register.obj	
+004d66c3	own function equal	1 other functions, 1 change	?StatGetClassTypeName@CTCDExplosiveTrail@@SI?AVCCharString@@XZ	tc_register.obj	
+004d66f7	own function equal	1 other functions, 1 change	?StatGetClassTypeName@CTCHeroOnlineScoreboard@@SI?AVCCharString@@XZ	tc_register.obj	
+004d6727	own function equal	1 other functions, 1 change	?StatGetClassTypeName@CTCPhotojournalCapture@@SI?AVCCharString@@XZ	tc_register.obj	
+004d673a	own function equal	1 other functions, 1 change	?StatGetClassTypeName@CTCCarriedActionUseAbility@@SI?AVCCharString@@XZ	tc_register.obj	
+004d674d	own function equal	1 other functions, 1 change	?StatGetClassTypeName@CTCAbsorbHits@@SI?AVCCharString@@XZ	tc_register.obj	
+004d677c	own function equal	0 other functions, 0 change	?GetInterfaceType@CTCAbsorbHits@@UBE?AW4ETCInterfaceType@@XZ	tc_register.obj	A
+004d67e3	own function equal	0 other functions, 0 change	??0?$CIntelligentPointer@VCThingAICreature@@@@QAE@XZ	tc_register.obj	
+004d744a	own function equal	0 other functions, 0 change	?ReturnThis_004d744a@T@@QAEPAU1@H@Z	-	A
+004d8171	own function equal	0 other functions, 0 change	?IsComponentSerialisable@CTCDCameraPoint@@UBE_NXZ	tc_register.obj	A
+004d8174	own function equal	0 other functions, 0 change	?HasFrameUpdate@CTCDCameraPoint@@UBE_NXZ	tc_register.obj	A
+004d8b66	own function equal	0 other functions, 0 change	?GetInterfaceType@CTCTavernTankard@@UBE?AW4ETCInterfaceType@@XZ	tc_register.obj	A
+004d8c55	own function equal	0 other functions, 0 change	?GetInterfaceType@CTCGossip@@UBE?AW4ETCInterfaceType@@XZ	tc_register.obj	A
+004d900b	own function equal	0 other functions, 0 change	?GetInterfaceType@CTCGamePlayer@@UBE?AW4ETCInterfaceType@@XZ	definition_manager.obj	A
+004d96a1	own function equal	0 other functions, 0 change	?GetInterfaceType@CTCFlourishTarget@@UBE?AW4ETCInterfaceType@@XZ	tc_register.obj	A
+004d9799	own function equal	0 other functions, 0 change	?GetInterfaceType@CTCAvoidRegionExit@@UBE?AW4ETCInterfaceType@@XZ	tc_register.obj	A
+004d97af	own function equal	0 other functions, 0 change	?HasFrameUpdate@CTCAvoidRegionExit@@UBE_NXZ	tc_register.obj	A
+004d97ce	own function equal	0 other functions, 0 change	??1CAggregate_004d97ce@@QAE@XZ	-	
+004da936	own function equal	0 other functions, 0 change	?IsComponentSerialisable@CTCTargeted@@UBE_NXZ	tc_register.obj	A
+004da961	own function equal	0 other functions, 0 change	?IsUsableWhileThingPerformingAction@CTCActionUseBase@@UBE_NXZ	tc_register.obj	A
+004da964	own function equal	0 other functions, 0 change	?IsToActuallyUseActionUseAsIntendedGoddammitWeReallyHaveGotOurselvesInAMess@CTCActionUseBase@@UBE_NXZ	tc_register.obj	A
+004dac17	own function equal	0 other functions, 0 change	?IsComponentSerialisable@CTCActionUseBed@@UBE_NXZ	tc_register.obj	A
+004dac5e	own function equal	0 other functions, 0 change	?IsToActuallyUseActionUseAsIntendedGoddammitWeReallyHaveGotOurselvesInAMess@CTCActionUseKickChicken@@UBE_NXZ	tc_register.obj	A
+004dacaa	own function equal	0 other functions, 0 change	?IsUsableWhileThingPerformingAction@CTCCarriedActionUseLamp@@UBE_NXZ	tc_register.obj	A
+004dadca	own function equal	0 other functions, 0 change	?IsUsableWhileThingPerformingAction@CTCCarriedActionUseFood@@UBE_NXZ	tc_register.obj	A
+004dae1d	own function equal	0 other functions, 0 change	?IsUsableWhileThingPerformingAction@CTCCarriedActionUsePotion@@UBE_NXZ	tc_register.obj	A
+004daee6	own function equal	0 other functions, 0 change	?IsComponentSerialisable@CTCInventoryItem@@UBE_NXZ	tc_register.obj	A
+004daf2b	own function equal	0 other functions, 0 change	?IsComponentSerialisable@CTCVillageMember@@UBE_NXZ	tc_register.obj	A
+004db06c	own function equal	0 other functions, 0 change	?GetInterfaceType@CTCExpression@@UBE?AW4ETCInterfaceType@@XZ	tc_register.obj	A
+004db082	own function equal	0 other functions, 0 change	?IsComponentSerialisable@CTCExpression@@UBE_NXZ	tc_register.obj	A
+004db0e6	own function equal	0 other functions, 0 change	?GetInterfaceType@CTCInterestingToVillagers@@UBE?AW4ETCInterfaceType@@XZ	tc_register.obj	A
+004db19b	own function equal	0 other functions, 0 change	?GetStatToModifyOnHit@CTCShotDefinitionDrainLife@NThingShot@@UAE_NAAW4EHeroExperienceStatCategory@@@Z	tc_register.obj	A
+004db1a3	own function equal	0 other functions, 0 change	?IsCreateParticleEffectOnHit@CTCShotDefinitionDrainLife@NThingShot@@MBE_NXZ	tc_register.obj	A
+004db227	own function equal	0 other functions, 0 change	?GetInterfaceType@CTCDecapitation@@UBE?AW4ETCInterfaceType@@XZ	tc_register.obj	A
+004db2d1	own function equal	0 other functions, 0 change	?GetInterfaceType@CTCResurrectionItem@@UBE?AW4ETCInterfaceType@@XZ	tc_register.obj	A
+004db34d	own function equal	0 other functions, 0 change	?GetInterfaceType@CTCKrakenTentacle@@UBE?AW4ETCInterfaceType@@XZ	tc_register.obj	A
+004db363	own function equal	0 other functions, 0 change	?HasFrameUpdate@CTCKrakenTentacle@@UBE_NXZ	tc_register.obj	A
+004db396	own function equal	0 other functions, 0 change	?IsComponentSerialisable@CTCCarriedActionUseRead@@UBE_NXZ	tc_register.obj	A
+004db3b5	own function equal	0 other functions, 0 change	?GetInterfaceType@CTCDRumble@@UBE?AW4ETCInterfaceType@@XZ	tc_register.obj	A
+004db3d8	own function equal	0 other functions, 0 change	?HasFrameUpdate@CTCDRumble@@UBE_NXZ	tc_register.obj	A
+004db52a	own function equal	0 other functions, 0 change	?GetInterfaceType@CTCLightningOrb@@UBE?AW4ETCInterfaceType@@XZ	tc_register.obj	A
+004db55f	own function equal	0 other functions, 0 change	?GetInterfaceType@CTCHasName@@UBE?AW4ETCInterfaceType@@XZ	tc_register.obj	A
+004db70f	own function equal	0 other functions, 0 change	?Construct_004db70f@T@@QAEPAU1@H@Z	-	A
+004dc789	own function equal	0 other functions, 0 change	?IsComponentSerialisable@CTCStockItem@@UBE_NXZ	tc_register.obj	A
+004dc78c	own function equal	0 other functions, 0 change	?HasFrameUpdate@CTCStockItem@@UBE_NXZ	tc_register.obj	A
+004dce6f	own function equal	0 other functions, 0 change	?GetInterfaceType@CTCSoundAtmosphere@@UBE?AW4ETCInterfaceType@@XZ	tc_register.obj	
+004dce75	own function equal	0 other functions, 0 change	?HasFrameUpdate@CTCSoundAtmosphere@@UBE_NXZ	tc_register.obj	A
+004dd989	own function equal	0 other functions, 0 change	?Transfer@CVillageMemberDef@@UAEXAAVCPersistContext@@@Z	tc_register.obj	A
+004dda83	own function equal	0 other functions, 0 change	?GetPBestThingForMeleeAttack@CTCTargetingBase@@UBEPAVCThing@@XZ	definition_manager.obj	A
+004dda86	own function equal	0 other functions, 0 change	?GetPBestThingForProjectileTargetingLock@CTCTargetingBase@@UBEPAVCThing@@XZ	tc_register.obj	A
+004dda89	own function equal	0 other functions, 0 change	?GetPProjectileTargetedThing@CTCTargetingBase@@UBEPAVCThing@@XZ	tc_register.obj	A
+004dda8c	own function equal	0 other functions, 0 change	?GetPTargetLockedThing@CTCTargetingBase@@UBEPAVCThing@@XZ	tc_register.obj	A
+004dda8f	own function equal	0 other functions, 0 change	?IsTargetedThingInRange@CTCTargetingBase@@UBE_NK@Z	tc_register.obj	A
+004ddaac	own function equal	1 other functions, 1 change	?GetPTargetedThing@CTCTargetingBase@@UBEPAVCThing@@XZ	tc_register.obj	
+004ddae5	own function equal	1 other functions, 0 change	?GetPBestEnemyCreatureForAttack@CTCTargetingAI@@UBEPAVCThingCreatureBase@@XZ	tc_register.obj	A
+004ddb56	own function equal	0 other functions, 0 change	?Transfer@CBuyHouseDef@@UAEXAAVCPersistContext@@@Z	tc_register.obj	A
+004ddb66	own function equal	0 other functions, 0 change	?Transfer@CWifeDef@@UAEXAAVCPersistContext@@@Z	tc_register.obj	A
+004de33e	own function equal	0 other functions, 0 change	?Transfer@CEnemyDef@@UAEXAAVCPersistContext@@@Z	tc_register.obj	A
+004de647	own function equal	0 other functions, 0 change	?HasFrameUpdate@CTCActivationReceptorBase@@UBE_NXZ	tc_register.obj	A
+004de64a	own function equal	0 other functions, 0 change	?IsComponentSerialisable@CTCActivationReceptorBase@@UBE_NXZ	tc_register.obj	A
+004de65d	own function equal	0 other functions, 0 change	?SetSelfTriggeringIfTriggerPresent@CTCActivationReceptorCreatureGenerator@@UAE_NXZ	tc_register.obj	A
+004de678	own function equal	0 other functions, 0 change	?SetSelfTriggeringIfTriggerPresent@CTCActivationReceptorBase@@UAE_NXZ	tc_register.obj	A
+004de6b3	own function equal	0 other functions, 0 change	?SetSelfTriggeringIfTriggerPresent@CTCActivationReceptorRelay@@UAE_NXZ	tc_register.obj	A
+004de772	own function equal	0 other functions, 0 change	?Transfer@CBoastingPodiumDef@@UAEXAAVCPersistContext@@@Z	tc_register.obj	A
+004de868	own function equal	0 other functions, 0 change	?GetInterfaceType@CTCAnimatingObject@@UBE?AW4ETCInterfaceType@@XZ	tc_register.obj	A
+004de87e	own function equal	0 other functions, 0 change	?HasFrameUpdate@CTCAnimatingObject@@UBE_NXZ	tc_register.obj	A
+004de881	own function equal	0 other functions, 0 change	?Transfer@CExpressionSubDef@@UAEXAAVCPersistContext@@@Z	tc_register.obj	A
+004de8b2	own function equal	0 other functions, 0 change	?Transfer@COccupiableDef@@UAEXAAVCPersistContext@@@Z	tc_register.obj	A
+004dea03	own function equal	0 other functions, 0 change	?Transfer@CFireballSpellLevelDef@@UAEXAAVCPersistContext@@@Z	tc_register.obj	A
+004debc4	own function equal	0 other functions, 0 change	?Transfer@CGoldDef@@UAEXAAVCPersistContext@@@Z	tc_register.obj	A
+004debf7	own function equal	0 other functions, 0 change	?BulletTimeFrameUpdate@CTCTargetingBase@@UAEXXZ	tc_register.obj	A
+004debfc	own function equal	0 other functions, 0 change	?GetPBestEnemyCreatureForAttack@CTCTargetingBase@@UBEPAVCThingCreatureBase@@XZ	tc_register.obj	A
+004debff	own function equal	0 other functions, 0 change	?GetPBestCreatureForInteractionTypeWithinRangeLimit@CTCTargetingBase@@UBEPAVCThingCreatureBase@@W4ECreatureInteractionType@@MM@Z	tc_register.obj	
+004dec04	own function equal	0 other functions, 0 change	?GetPBestCreatureForInteractionType@CTCTargetingBase@@UBEPAVCThingCreatureBase@@W4ECreatureInteractionType@@@Z	tc_register.obj	A
+004dec19	own function equal	0 other functions, 0 change	?HasFrameUpdate@CTCTargetingSpirit@@UBE_NXZ	tc_register.obj	A
+004dec1c	own function equal	0 other functions, 0 change	?Transfer@CCoinGameObstacleDef@@UAEXAAVCPersistContext@@@Z	tc_register.obj	A
+004ded48	own function equal	0 other functions, 0 change	?GetSizeofClass@CTavernGameSpotTheAdditionDef@@UAEKXZ	tc_register.obj	A
+004ded96	own function equal	0 other functions, 0 change	?GetInterfaceType@CTCParticleAttachmentTracker@@UBE?AW4ETCInterfaceType@@XZ	definition_manager.obj	A
+004def76	own function equal	0 other functions, 0 change	?Transfer@CResurrectionItemDef@@UAEXAAVCPersistContext@@@Z	tc_register.obj	A
+004df037	own function equal	0 other functions, 0 change	?GetInterfaceType@CTCKraken@@UBE?AW4ETCInterfaceType@@XZ	tc_register.obj	A
+004df04d	own function equal	0 other functions, 0 change	?HasFrameUpdate@CTCKraken@@UBE_NXZ	tc_register.obj	A
+004df0f7	own function equal	0 other functions, 0 change	?Transfer@CAICreatureWillPowerIndicatorDef@@UAEXAAVCPersistContext@@@Z	tc_register.obj	A
+004df1a6	own function equal	0 other functions, 0 change	?GetInterfaceType@CTCDPhysicalObstruction@@UBE?AW4ETCInterfaceType@@XZ	tc_register.obj	A
+004df1c9	own function equal	0 other functions, 0 change	?HasFrameUpdate@CTCDPhysicalObstruction@@UBE_NXZ	tc_register.obj	A
+004df303	own function equal	0 other functions, 0 change	?GetInterfaceType@CTCAISummon@@UBE?AW4ETCInterfaceType@@XZ	tc_register.obj	A
+004df319	own function equal	0 other functions, 0 change	?HasFrameUpdate@CTCAISummon@@UBE_NXZ	tc_register.obj	A
+004df31c	own function equal	0 other functions, 0 change	?Transfer@CCameraCollisionDef@@UAEXAAVCPersistContext@@@Z	tc_register.obj	A
+004df3b4	own function equal	0 other functions, 0 change	?FindPosZAt@CObstacleNavigatorExternalInterface@@UBEMABVC3DVector@@_N@Z	tc_register.obj	A
+004df3bd	own function equal	0 other functions, 0 change	?FindPosZAtIncludingThemes@CObstacleNavigatorExternalInterface@@UBEMABVC3DVector@@_N@Z	tc_register.obj	A
+004df3c6	own function equal	0 other functions, 0 change	?IsMovementBlockedAt@CObstacleNavigatorExternalInterface@@UBE_NABVC3DVector@@0AA_N1@Z	tc_register.obj	A
+004df3cb	own function equal	0 other functions, 0 change	?GetTerrainDesirabilityAt@CObstacleNavigatorExternalInterface@@UBEMABVC3DVector@@@Z	tc_register.obj	A
+004df3dd	own function equal	0 other functions, 0 change	?GetThemeHeightAt@CObstacleNavigatorExternalInterface@@UBEMABVC3DVector@@@Z	tc_register.obj	A
+004df3e6	own function equal	0 other functions, 0 change	?GetNavigationLevelAt@CObstacleNavigatorExternalInterface@@UBEJABVC3DVector@@@Z	tc_register.obj	A
+004df477	own function equal	0 other functions, 0 change	?GetNavigatorObstacles@CObstacleNavigatorExternalInterface@@UBEABV?$vector@PBVCSteeringAgent@@V?$allocator@PBVCSteeringAgent@@@std@@@std@@XZ	tc_register.obj	A
+004df47b	own function equal	0 other functions, 0 change	?GetNavigatorObstacles@CObstacleNavigatorExternalInterface@@UAEAAV?$vector@PBVCSteeringAgent@@V?$allocator@PBVCSteeringAgent@@@std@@@std@@XZ	tc_register.obj	A
+004df482	own function equal	0 other functions, 0 change	?GetPThingToNotAvoid@CObstacleNavigatorExternalInterface@@UBEPBVCSteeringAgent@@XZ	tc_register.obj	A
+004df485	own function equal	0 other functions, 0 change	?GetProximityForDirectApproach@CObstacleNavigatorExternalInterface@@UBEMXZ	tc_register.obj	A
+004df48c	own function equal	1 other functions, 0 change	?GetConstantFPS@CObstacleNavigatorExternalInterface@@UBEJXZ	tc_register.obj	A
+004df492	own function equal	0 other functions, 0 change	?GetMinPathCost@CObstacleNavigatorExternalInterface@@UBEMXZ	tc_register.obj	A
+004df499	own function equal	0 other functions, 0 change	?GetMaxPathCost@CObstacleNavigatorExternalInterface@@UBEMXZ	tc_register.obj	A
+004df4a3	own function equal	0 other functions, 0 change	?GetForwardNavigationWidthExtension@CObstacleNavigatorExternalInterface@@UBEMXZ	tc_register.obj	A
+004dfbc6	own function equal	2 other functions, 0 change	??$_Destroy@PAVCTargetPoint@NPlayerTargeting@@@std@@YIXPAVCTargetPoint@NPlayerTargeting@@0@Z	-	A
+004dfeb3	own function equal	0 other functions, 0 change	?Copy@CCarryableDef@@UAEXPBVCDefClassBase@@@Z	tc_register.obj	A
+004dff9f	own function equal	0 other functions, 0 change	?GetSizeofClass@CVillageDef@@UAEKXZ	tc_register.obj	A
+004dffa5	own function equal	0 other functions, 0 change	?Copy@CVillageMemberDef@@UAEXPBVCDefClassBase@@@Z	tc_register.obj	A
+004dffbe	own function equal	0 other functions, 0 change	?Copy@CBedDef@@UAEXPBVCDefClassBase@@@Z	tc_register.obj	A
+004e0015	own function equal	0 other functions, 0 change	?Copy@CCreatureNavigationDef@@UAEXPBVCDefClassBase@@@Z	tc_register.obj	A
+004e01a7	own function equal	0 other functions, 0 change	?Copy@CBuyHouseDef@@UAEXPBVCDefClassBase@@@Z	tc_register.obj	A
+004e01d9	own function equal	0 other functions, 0 change	?Copy@CDoorDef@@UAEXPBVCDefClassBase@@@Z	tc_register.obj	A
+004e021d	own function equal	0 other functions, 0 change	?Copy@CKickableDef@@UAEXPBVCDefClassBase@@@Z	tc_register.obj	A
+004e02ed	own function equal	0 other functions, 0 change	?Copy@CSpotLightDef@@UAEXPBVCDefClassBase@@@Z	tc_register.obj	A
+004e046f	own function equal	0 other functions, 0 change	?Copy@CTrophyDef@@UAEXPBVCDefClassBase@@@Z	tc_register.obj	A
+004e0564	own function equal	0 other functions, 0 change	?Copy@CChestDef@@UAEXPBVCDefClassBase@@@Z	tc_register.obj	A
+004e05a8	own function equal	0 other functions, 0 change	?Copy@CExplodingObjectDef@@UAEXPBVCDefClassBase@@@Z	tc_register.obj	A
+004e064e	own function equal	0 other functions, 0 change	?Copy@CEnemyDef@@UAEXPBVCDefClassBase@@@Z	tc_register.obj	A
+004e0667	own function equal	0 other functions, 0 change	?Copy@COpinionOfHeroDef@@UAEXPBVCDefClassBase@@@Z	tc_register.obj	A
+004e0707	own function equal	0 other functions, 0 change	?Copy@CStockItemDef@@UAEXPBVCDefClassBase@@@Z	tc_register.obj	A
+004e074b	own function equal	0 other functions, 0 change	?Copy@CTimeAppearanceFadeDef@@UAEXPBVCDefClassBase@@@Z	tc_register.obj	A
+004e0a67	own function equal	0 other functions, 0 change	?Copy@CShipDef@@UAEXPBVCDefClassBase@@@Z	tc_register.obj	A
+004e0ad9	own function equal	0 other functions, 0 change	?HasFrameUpdate@CTCGatherPointBase@@UBE_NXZ	tc_register.obj	A
+004e0ae1	own function equal	0 other functions, 0 change	?IsComponentSerialisable@CTCGatherPointBase@@UBE_NXZ	tc_register.obj	A
+004e0ae4	own function equal	0 other functions, 0 change	?Init@CTCGatherPointBase@@MAEXXZ	tc_register.obj	A
+004e0ae5	own function equal	0 other functions, 0 change	?OnSerialiseLeaf@CTCGatherPointBase@@MAEXAAVCPersistContext@@@Z	tc_register.obj	A
+004e0c8e	own function equal	0 other functions, 0 change	?GetInterfaceType@CTCHaste@@UBE?AW4ETCInterfaceType@@XZ	tc_register.obj	A
+004e0ca4	own function equal	0 other functions, 0 change	?HasFrameUpdate@CTCHaste@@UBE_NXZ	tc_register.obj	A
+004e0ca7	own function equal	0 other functions, 0 change	?Copy@CExpressionSubDef@@UAEXPBVCDefClassBase@@@Z	tc_register.obj	A
+004e0d1a	own function equal	0 other functions, 0 change	?GetInterfaceType@CTCPreCalculatedNavigationRoute@@UBE?AW4ETCInterfaceType@@XZ	tc_register.obj	A
+004e0e0a	own function equal	0 other functions, 0 change	?Copy@CInterestingToVillagersDef@@UAEXPBVCDefClassBase@@@Z	tc_register.obj	A
+004e0eb7	own function equal	0 other functions, 0 change	?Copy@COverheadDisplayDef@@UAEXPBVCDefClassBase@@@Z	tc_register.obj	A
+004e0f34	own function equal	0 other functions, 0 change	?Copy@CFireballSpellLevelDef@@UAEXPBVCDefClassBase@@@Z	tc_register.obj	A
+004e0f4d	own function equal	0 other functions, 0 change	?Copy@CThingDrainLifeShotDef@@UAEXPBVCDefClassBase@@@Z	tc_register.obj	A
+004e0fed	own function equal	0 other functions, 0 change	?Copy@CGoldDef@@UAEXPBVCDefClassBase@@@Z	tc_register.obj	A
+004e1086	own function equal	0 other functions, 0 change	?GetSizeofClass@CTavernGameDef@@UAEKXZ	tc_register.obj	A
+004e10a8	own function changes	2 other functions, 1 change	?Copy@CCoinGameObstacleDef@@UAEXPBVCDefClassBase@@@Z	tc_register.obj	
+004e10c1	own function equal	0 other functions, 0 change	?Copy@CTavernGameCoinBaseDef@@UAEXPBVCDefClassBase@@@Z	tc_register.obj	A
+004e1127	own function equal	0 other functions, 0 change	?GetSizeofClass@CTavernGameShoveHaPennyDef@@UAEKXZ	tc_register.obj	A
+004e11bd	own function equal	0 other functions, 0 change	?GetSizeofClass@CTavernGameCardBaseDef@@UAEKXZ	tc_register.obj	A
+004e1287	own function equal	0 other functions, 0 change	?Copy@CWallMountEffectsDef@@UAEXPBVCDefClassBase@@@Z	tc_register.obj	A
+004e12b3	own function equal	0 other functions, 0 change	?Copy@CFishDef@@UAEXPBVCDefClassBase@@@Z	tc_register.obj	A
+004e1315	own function equal	0 other functions, 0 change	?Copy@CTeleporterDef@@UAEXPBVCDefClassBase@@@Z	tc_register.obj	A
+004e1362	own function equal	0 other functions, 0 change	?Copy@CHeroSpecialMovementDef@@UAEXPBVCDefClassBase@@@Z	definition_manager.obj	A
+004e148f	own function equal	0 other functions, 0 change	?Copy@CKrakenTentacleDef@@UAEXPBVCDefClassBase@@@Z	tc_register.obj	A
+004e14fd	own function equal	0 other functions, 0 change	?Copy@CAICreatureWillPowerIndicatorDef@@UAEXPBVCDefClassBase@@@Z	definition_manager.obj	A
+004e1566	own function equal	1 other functions, 0 change	?GetInterfaceType@CTCIdleScheduler@@UBE?AW4ETCInterfaceType@@XZ	tc_register.obj	A
+004e159b	own function equal	0 other functions, 0 change	?Copy@CFishingRodDef@@UAEXPBVCDefClassBase@@@Z	tc_register.obj	A
+004e187e	own function equal	0 other functions, 0 change	?Copy@CCameraCollisionDef@@UAEXPBVCDefClassBase@@@Z	tc_register.obj	A
+004e1897	own function equal	0 other functions, 0 change	?Copy@CTCVolumeContainmentTrackerDef@@UAEXPBVCDefClassBase@@@Z	tc_register.obj	A
+004e1913	own function equal	0 other functions, 0 change	?Copy@CBettingDef@@UAEXPBVCDefClassBase@@@Z	tc_register.obj	A
+004e19dd	own function equal	0 other functions, 0 change	?Copy@CFireheartMinigameDef@@UAEXPBVCDefClassBase@@@Z	tc_register.obj	A
+004e1a21	own function equal	0 other functions, 0 change	?Copy@CLightningOrbDef@@UAEXPBVCDefClassBase@@@Z	tc_register.obj	A
+004e1a59	own function equal	0 other functions, 0 change	?Copy@CHasNameDef@@UAEXPBVCDefClassBase@@@Z	tc_register.obj	A
+004e1e01	own function equal	0 other functions, 0 change	?Copy@CVillageDef@@UAEXPBVCDefClassBase@@@Z	tc_register.obj	A
+004e231a	own function equal	0 other functions, 0 change	?HasFrameUpdate@CTCTargetingPlayer@@UBE_NXZ	tc_register.obj	A
+004e238c	own function equal	0 other functions, 0 change	?Copy@CBuyableHouseDef@@UAEXPBVCDefClassBase@@@Z	tc_register.obj	A
+004e2442	own function equal	0 other functions, 0 change	?Copy@CCreatureGeneratorDef@@UAEXPBVCDefClassBase@@@Z	tc_register.obj	A
+004e249b	own function equal	0 other functions, 0 change	?Copy@CContainerRewardHeroDef@@UAEXPBVCDefClassBase@@@Z	tc_register.obj	
+004e26b6	own function equal	0 other functions, 0 change	?GetSizeofClass@CWeaponDef@@UAEKXZ	tc_register.obj	A
+004e28b6	own function equal	1 other functions, 1 change	?CSkeletalMorphDef_Copy@@YIXPAVCSkeletalMorphDef@@PAXPBD@Z	-	
+004e299b	own function equal	0 other functions, 0 change	?Copy@CParticleAttacherDef@@UAEXPBVCDefClassBase@@@Z	tc_register.obj	
+004e2c03	own function equal	0 other functions, 0 change	?Copy@CBossDef@@UAEXPBVCDefClassBase@@@Z	tc_register.obj	A
+004e2c4d	own function equal	0 other functions, 0 change	?Copy@CFishingDef@@UAEXPBVCDefClassBase@@@Z	tc_register.obj	A
+004e2cdf	own function equal	0 other functions, 0 change	?Copy@CTurncoatDef@@UAEXPBVCDefClassBase@@@Z	tc_register.obj	A
+004e2e08	own function equal	0 other functions, 0 change	?Copy@CTavernGameSpotTheAdditionDef@@UAEXPBVCDefClassBase@@@Z	tc_register.obj	A
+004e2eca	own function equal	0 other functions, 0 change	?Copy@CExplosionDef@@UAEXPBVCDefClassBase@@@Z	tc_register.obj	A
+004e3165	own function equal	0 other functions, 0 change	?HasFrameUpdate@CTCDExplosion@@UBE_NXZ	tc_register.obj	A
+004e3168	own function equal	0 other functions, 0 change	?Copy@CKrakenDef@@UAEXPBVCDefClassBase@@@Z	tc_register.obj	A
+004e3451	own function equal	0 other functions, 0 change	?GetInterfaceType@CTCDExplosiveTrail@@UBE?AW4ETCInterfaceType@@XZ	tc_register.obj	A
+004e3474	own function equal	0 other functions, 0 change	?HasFrameUpdate@CTCDExplosiveTrail@@UBE_NXZ	tc_register.obj	A
+004e39a2	own function equal	0 other functions, 0 change	?Transfer@CWaspQueenBattleDef@@UAEXAAVCPersistContext@@@Z	tc_register.obj	A
+004e3d12	own function equal	0 other functions, 0 change	?HasFrameUpdate@CTCEntityEvents@@UBE_NXZ	tc_register.obj	A
+004e4294	own function equal	0 other functions, 0 change	?Copy@CQuestCardDef@@UAEXPBVCDefClassBase@@@Z	tc_register.obj	A
+004e444b	own function equal	0 other functions, 0 change	?Copy@CClockDef@@UAEXPBVCDefClassBase@@@Z	tc_register.obj	
+004e45f2	own function equal	0 other functions, 0 change	?Copy@CThunderBattleDef@@UAEXPBVCDefClassBase@@@Z	tc_register.obj	A
+004e468b	own function changes	1 other functions, 0 change	?Copy@CWaspQueenBattleDef@@UAEXPBVCDefClassBase@@@Z	tc_register.obj	
+004e46c8	own function equal	0 other functions, 0 change	?Copy@CJackOfBladesBattleDef@@UAEXPBVCDefClassBase@@@Z	tc_register.obj	A
+004e4857	own function equal	0 other functions, 0 change	?Copy@CBalverineBattleDef@@UAEXPBVCDefClassBase@@@Z	tc_register.obj	A
+004e48d7	own function equal	0 other functions, 0 change	?IsComponentSerialisable@CTCSearchableContainer@@UBE_NXZ	tc_register.obj	A
+004e4939	own function equal	0 other functions, 0 change	?Copy@CWeaponDef@@UAEXPBVCDefClassBase@@@Z	tc_register.obj	A
+004e4d83	own function equal	0 other functions, 0 change	?Copy@CExperienceDef@@UAEXPBVCDefClassBase@@@Z	tc_register.obj	A
+004e54ad	own function changes	3 other functions, 2 change	?Copy@CHeroSuitDef@@UAEXPBVCDefClassBase@@@Z	tc_register.obj	
+004e55f1	own function equal	0 other functions, 0 change	?Transfer@CHeroSuitDef@@UAEXAAVCPersistContext@@@Z	tc_register.obj	A
+004e5834	own function equal	0 other functions, 0 change	?Copy@CFlammableDef@@UAEXPBVCDefClassBase@@@Z	tc_register.obj	A
+004e5c5b	own function equal	0 other functions, 0 change	?GetInterfaceType@CTCCreatureGroup@@UBE?AW4ETCInterfaceType@@XZ	tc_register.obj	A
+004e5c84	own function equal	0 other functions, 0 change	?Copy@CTrapDef@@UAEXPBVCDefClassBase@@@Z	tc_register.obj	A
+004e5f3b	own function equal	0 other functions, 0 change	?GetInterfaceType@CTCCreatureGroupTag@@UBE?AW4ETCInterfaceType@@XZ	tc_register.obj	A
+004e5f51	own function changes	4 other functions, 3 change	?Copy@CReplaceableMeshDef@@UAEXPBVCDefClassBase@@@Z	tc_register.obj	
+004e60ee	own function changes	2 other functions, 1 change	?Copy@CIdleSchedulerDef@@UAEXPBVCDefClassBase@@@Z	tc_register.obj	
+004e6248	own function equal	0 other functions, 0 change	?Transfer@CIdleSchedulerDef@@UAEXAAVCPersistContext@@@Z	tc_register.obj	A
+004e6cc1	own function equal	0 other functions, 0 change	?Copy@CAreaOfEffectAttackDef@@UAEXPBVCDefClassBase@@@Z	tc_register.obj	A
+004e6d71	own function equal	0 other functions, 0 change	?GetInterfaceType@CTCLightningNode@@UBE?AW4ETCInterfaceType@@XZ	tc_register.obj	A
+004e6d87	own function equal	0 other functions, 0 change	?HasFrameUpdate@CTCLightningNode@@UBE_NXZ	tc_register.obj	A
+004e6f06	own function equal	0 other functions, 0 change	?Copy@CHeroMorphDef@@UAEXPBVCDefClassBase@@@Z	tc_register.obj	A
+004e74d9	own function equal	0 other functions, 0 change	?HasFrameUpdate@CTCCarrying@@UBE_NXZ	tc_register.obj	A
+004e7559	own function equal	0 other functions, 0 change	?HasFrameUpdate@CTCBoastingPodium@@UBE_NXZ	tc_register.obj	A
+004e786c	own function equal	0 other functions, 0 change	?CNavigationLayer@@YIPAUCNavigationLayer_t@@PAU1@@Z	-	
+004e7d3b	own function equal	0 other functions, 0 change	?IsComponentSerialisable@CTCInventoryBase@NInventory@@UBE_NXZ	tc_register.obj	A
+004e7d3e	own function equal	0 other functions, 0 change	?OnItemSelectedInHand@CTCInventoryBase@NInventory@@UAEXAAVCThing@@AA_N@Z	tc_register.obj	A
+004e7d41	own function equal	0 other functions, 0 change	?ProcessButtonWhitePressed@CTCInventoryBase@NInventory@@UAEXXZ	tc_register.obj	A
+004e7d42	own function equal	0 other functions, 0 change	?ProcessButtonWhiteReleased@CTCInventoryBase@NInventory@@UAEXXZ	tc_register.obj	A
+004e7d43	own function equal	0 other functions, 0 change	?ProcessTradeAction@CTCInventoryBase@NInventory@@UAEXXZ	tc_register.obj	A
+004e7d44	own function equal	0 other functions, 0 change	?ProcessAugmentAction@CTCInventoryBase@NInventory@@UAEXXZ	tc_register.obj	A
+004e7d45	own function equal	0 other functions, 0 change	?ProcessQuestActivateAction@CTCInventoryBase@NInventory@@UAE_NXZ	tc_register.obj	A
+004e7d48	own function equal	0 other functions, 0 change	?IncrementQuestCardItemSelection@CTCInventoryBase@NInventory@@UAEXXZ	tc_register.obj	A
+004e7d49	own function equal	0 other functions, 0 change	?DecrementQuestCardItemSelection@CTCInventoryBase@NInventory@@UAEXXZ	tc_register.obj	A
+004e7d4a	own function equal	0 other functions, 0 change	?GetIsEnabled@CTCInventoryBase@NInventory@@UBE_NXZ	tc_register.obj	A
+004e7d62	own function equal	0 other functions, 0 change	?GetComponents@CTCInventoryBase@NInventory@@UAEAAV?$vector@PAVCComponent@NUISystem@@V?$allocator@PAVCComponent@NUISystem@@@std@@@std@@XZ	tc_register.obj	A
+004e7d7a	own function equal	0 other functions, 0 change	?OnChangeCategory@CTCInventoryClothing@@UAEXXZ	tc_register.obj	A
+004e7e36	own function equal	0 other functions, 0 change	?Transfer@CSkeletalMorphDef@@UAEXAAVCPersistContext@@@Z	tc_register.obj	A
+004e7fc2	own function equal	0 other functions, 0 change	?GetInterfaceType@CTCCreatureHitNotification@@UBE?AW4ETCInterfaceType@@XZ	tc_register.obj	A
+004e8987	own function equal	0 other functions, 0 change	?Transfer@CContainerRewardHeroDef@@UAEXAAVCPersistContext@@@Z	tc_register.obj	
+004e980e	own function equal	0 other functions, 0 change	?Copy@CShopDef@@UAEXPBVCDefClassBase@@@Z	tc_register.obj	A
+004e9caa	own function equal	0 other functions, 0 change	?Transfer@CParticleAttacherDef@@UAEXAAVCPersistContext@@@Z	tc_register.obj	
+004ea20e	own function equal	0 other functions, 0 change	?Transfer@CReplaceableMeshDef@@UAEXAAVCPersistContext@@@Z	tc_register.obj	A
+004ea2bb	own function equal	0 other functions, 0 change	??1?$CPersistTraits@VCReplaceableMeshes@NGraphicAppearance@@@@QAE@XZ	tc_register.obj	A
+004ea6d8	own function equal	0 other functions, 0 change	?Copy@CTavernGameDef@@UAEXPBVCDefClassBase@@@Z	tc_register.obj	A
+004eb6c8	own function equal	0 other functions, 0 change	?Copy@CMultiStaticMeshDef@@UAEXPBVCDefClassBase@@@Z	tc_register.obj	A
+004eb907	own function equal	0 other functions, 0 change	?Copy@CMultiStaticMeshEntryDef@@UAEXPBVCDefClassBase@@@Z	tc_register.obj	A
+004eba68	own function equal	0 other functions, 0 change	?GetSizeofClass@CHeroExperienceDef@@UAEKXZ	tc_register.obj	A
+004ebace	own function equal	0 other functions, 0 change	?CGuiVarTransferBool_TransferToGui@@YIXPAVCGuiVarTransferBool@@@Z	-	
+004ebc11	own function equal	0 other functions, 0 change	?Copy@CTavernGameCardBaseDef@@UAEXPBVCDefClassBase@@@Z	tc_register.obj	A
+004ebebc	own function changes	1 other functions, 0 change	?Copy@CCardPositionsDef@@UAEXPBVCDefClassBase@@@Z	tc_register.obj	
+004ebf22	own function equal	0 other functions, 0 change	?Transfer@CCardPositionsDef@@UAEXAAVCPersistContext@@@Z	tc_register.obj	A
+004ec153	own function equal	0 other functions, 0 change	?Transfer@CSoundAtmospheresDef@@UAEXAAVCPersistContext@@@Z	tc_register.obj	A
+004ec16f	own function equal	0 other functions, 0 change	?Copy@CObjectAugmentationsDef@@UAEXPBVCDefClassBase@@@Z	tc_register.obj	A
+004ed459	own function equal	0 other functions, 0 change	?Transfer@CAnimatingObjectDef@@UAEXAAVCPersistContext@@@Z	tc_register.obj	A
+004ede1b	own function equal	0 other functions, 0 change	?Transfer@CMultiStaticMeshDef@@UAEXAAVCPersistContext@@@Z	tc_register.obj	A
+0053c7d9	own function equal	6 other functions, 2 change	?pop_front@?$list@PAVCList@NUISystem@@V?$allocator@PAVCList@NUISystem@@@std@@@std@@QAEXXZ	ui_list.obj	
+0053c7ef	own function equal	4 other functions, 1 change	?erase@?$vector@_NV?$allocator@_N@std@@@std@@QAEPA_NPA_N@Z	-	
+0053ce32	own function equal	0 other functions, 0 change	?IsWrapping@CList@NUISystem@@UBE_NXZ	ui_list.obj	A
+0053ce41	own function equal	0 other functions, 0 change	?IsScrolling@CList@NUISystem@@UBE_NXZ	ui_list.obj	A
+0053ce7a	own function equal	0 other functions, 0 change	?SetRecomputeOffsets@CList@NUISystem@@MAEX_N@Z	ui_list.obj	A
+0056e60a	own function equal	0 other functions, 0 change	?ProcessButtonBHeld@CTCInventoryExperience@@UAEXXZ	tc_inventory_experience.obj	A
+0056e62d	own function equal	0 other functions, 0 change	?ProcessButtonYHeld@CTCInventoryExperience@@UAEXXZ	tc_inventory_experience.obj	A
+0056f497	own function equal	1 other functions, 1 change	?ProcessInventoryInputLeft@CTCInventoryExperience@@UAEXXZ	tc_inventory_experience.obj	
+0056f4a1	own function equal	1 other functions, 1 change	?ProcessInventoryInputRight@CTCInventoryExperience@@UAEXXZ	tc_inventory_experience.obj	
+0057462c	own function equal	0 other functions, 0 change	?Dtor@@YIXPAUS@@@Z	-	
+00576c39	own function equal	0 other functions, 0 change	?ProcessButtonBReleased@CTCInventoryExperience@@UAEXXZ	tc_inventory_experience.obj	A
+00578e1c	own function equal	0 other functions, 0 change	?GetOffsetPointer_00578e1c@T@@QAEPADXZ	-	A
+005797fa	own function equal	4 other functions, 3 change	??1SExpSpendUndo@@QAE@XZ	tc_inventory_experience.obj	
+00579cfb	own function equal	0 other functions, 0 change	??0SPairLongCSecond_00579c35@@QAE@ABU0@@Z	-	
+0057a233	own function equal	0 other functions, 0 change	?ConstructScreen@CTCInventoryBase@NInventory@@UAEPAVCComponent@NUISystem@@PAV34@@Z	tc_inventory_quests.obj	A
+0057a253	own function equal	0 other functions, 0 change	?OnItemSelected@CTCInventoryExperience@@UAEXJAA_N@Z	tc_inventory_experience.obj	
+0057a25d	own function equal	0 other functions, 0 change	?IsComponentSerialisable@CTCInventoryExperience@@UBE_NXZ	tc_inventory_experience.obj	A
+0057a4fc	own function equal	0 other functions, 0 change	?OnAdd@CEventBase@NEntityEvents@@UAEXABVCTCEntityEvents@@@Z	thing_creature_base.obj	A
+0057a4ff	own function equal	0 other functions, 0 change	?IsReadyToDie@CEventBase@NEntityEvents@@UBE_NXZ	thing_creature_base.obj	A
+0057a545	own function equal	1 other functions, 1 change	??1CCreatureAction_PlayIntoLoopOutOfAnimation@@UAE@XZ	creature_action.obj	
+0057a5a5	own function changes	0 other functions, 0 change	?Dtor@S@@QAEXXZ	-	
+0057a5b6	own function equal	0 other functions, 0 change	?M@C0057a5b6@@QAEXXZ	-	
+0057a67e	own function equal	1 other functions, 0 change	?GetMoralityMax@CTCHeroStats@@QBEJXZ	tc_hero_stats.obj	A
+0057a753	own function equal	2 other functions, 0 change	?OnHealthModified@CTCHeroStats@@QAEXXZ	tc_hero_stats.obj	A
+0057a89d	own function equal	1 other functions, 0 change	?GetMaxDrunkenness@CTCHeroStats@@QBEMXZ	tc_hero_stats.obj	A
+0057de14	own function equal	0 other functions, 0 change	?ApplyPenaltyForDeath@CTCHeroStats_Methods@@QAEXXZ	-	
+0057eebc	own function equal	0 other functions, 0 change	?ReturnArg_0057eebc@@YAPAXPAX@Z	-	
+0057f092	own function equal	0 other functions, 0 change	?GFToScreen@GFScreen@@QAEPAU1@PBUV4@@@Z	-	
+0057f17a	own function equal	0 other functions, 0 change	??0CClass_0057f17a@@QAE@ABUCAllocator@@@Z	-	
+0057f504	own function equal	0 other functions, 0 change	?StoreMemberReturnThis_0057f504@T@@QAEPAU1@HH@Z	-	A
+0057f616	own function equal	0 other functions, 0 change	??0CStringOwner_0057f616@@QAE@XZ	-	
+0057f6dd	own function equal	1 other functions, 0 change	?Size@?$CPersistContext_TransferableVector@J@@EAEJXZ	definition_manager.obj	A
+005814c3	own function equal	0 other functions, 0 change	?HasFrameUpdate@CTCHeroStats@@UBE_NXZ	tc_hero_stats.obj	A
+005814c6	own function equal	0 other functions, 0 change	?IsComponentSerialisable@CTCHeroStats@@UBE_NXZ	tc_hero_stats.obj	A
+00581995	own function changes	0 other functions, 0 change	?GetItemNameTableString@CTCInventory@@SIABVCCharString@@XZ	tc_inventory.obj	
+0058199b	own function changes	0 other functions, 0 change	?GetItemIconString@CTCInventory@@SIABVCCharString@@XZ	tc_inventory.obj	
+005819a1	own function changes	0 other functions, 0 change	?GetItemDescriptionString@CTCInventory@@SIABVCCharString@@XZ	tc_inventory.obj	
+005819a7	own function equal	0 other functions, 0 change	?UseQuickAccessExpressionInCutscene@CTCInventory@@QAEXJ@Z	tc_inventory.obj	A
+005819f2	own function equal	0 other functions, 0 change	?GetQuickAccessIndexFromButtonIndex@CTCInventory@@QBEJJ@Z	tc_inventory.obj	A
+00581a11	own function equal	0 other functions, 0 change	?GetScreenType@CTCInventory@@UBE?AW4EScreenType@NHeroInformationScreens@@XZ	tc_inventory.obj	A
+0058a724	own function equal	0 other functions, 0 change	?ConstructStyleCardsScreen@CTCInventory@@QAEXJJJPAVCComponent@NUISystem@@@Z	tc_inventory.obj	A
+00592424	own function equal	0 other functions, 0 change	?StoreMemberReturnThis_00592424@T@@QAEAAU1@H@Z	-	A
+00592d37	own function equal	0 other functions, 0 change	??0CStringOwner_00592d37@@QAE@XZ	-	
+00594be4	own function equal	0 other functions, 0 change	?IsComponentSerialisable@CTCInventory@@UBE_NXZ	tc_inventory.obj	A
+00594be7	own function equal	0 other functions, 0 change	?OnChangeCategory@CTCInventory@@UAEXXZ	tc_inventory.obj	A
+00594f28	own function equal	0 other functions, 0 change	?SuspendableProcess@@YIXPAUS@@@Z	-	
+00595a03	own function equal	0 other functions, 0 change	?CanStartAttractMode@CFrontEndManager@NUISystem@@QAE_NXZ	ui_frontend_manager.obj	A
+0059a959	own function equal	0 other functions, 0 change	?SetNode@FrontEndHistoryDequeIterator_0059a959@@QAEXPAPAPAX@Z	-	
+0059a978	own function equal	0 other functions, 0 change	_FrontEndHistoryDequeIterator_NodeSlot_0059a978	-	
+0059a985	own function equal	0 other functions, 0 change	_FrontEndHistoryDeque_EndIterator_0059a985	-	
+0059aa0d	own function equal	0 other functions, 0 change	_FrontEndHistoryDequeIterator_NodeSlot_0059aa0d	-	
+0059aa15	own function equal	0 other functions, 0 change	_FrontEndHistoryDeque_EndIterator_0059aa15	-	
+0059adfc	own function equal	0 other functions, 0 change	??0CStringOwner_0059adfc@@QAE@XZ	-	
+0059aee5	own function equal	1 other functions, 0 change	?pop_back@?$deque@PAVCComponent@NUISystem@@V?$allocator@PAVCComponent@NUISystem@@@std@@@std@@QAEXXZ	ui_frontend_manager.obj	
+0059b5c2	own function equal	0 other functions, 0 change	?ProcessEvent@CFrontEndManager@NUISystem@@UAEXW4EEvent@2@@Z	ui_frontend_manager.obj	
+0059b6bc	own function changes	0 other functions, 0 change	?GetSellItemIconString@CTCInventoryTrade@@SIABVCCharString@@XZ	tc_inventory_trade.obj	
+0059b6c2	own function changes	0 other functions, 0 change	?GetSellItemDescriptionString@CTCInventoryTrade@@SIABVCCharString@@XZ	tc_inventory_trade.obj	
+0059b6c8	own function changes	0 other functions, 0 change	?GetBuyItemIconString@CTCInventoryTrade@@SIABVCCharString@@XZ	tc_inventory_trade.obj	
+0059b6ce	own function changes	0 other functions, 0 change	?GetBuyItemDescriptionString@CTCInventoryTrade@@SIABVCCharString@@XZ	tc_inventory_trade.obj	
+0059b6d4	own function changes	0 other functions, 0 change	?GetWantedItemIconString@CTCInventoryTrade@@SIABVCCharString@@XZ	tc_inventory_trade.obj	
+0059b6da	own function changes	0 other functions, 0 change	?GetWantedItemDescriptionString@CTCInventoryTrade@@SIABVCCharString@@XZ	tc_inventory_trade.obj	
+0059b6ed	own function equal	0 other functions, 0 change	?GetIsEnabled@CTCInventoryTrade@@UBE_NXZ	tc_inventory_trade.obj	A
+0059b717	own function equal	0 other functions, 0 change	?GlobalUpdate@CTCInventoryTrade@@UAEX_N@Z	tc_inventory_trade.obj	A
+0059b777	own function equal	0 other functions, 0 change	?ProcessButtonAReleased@CTCInventoryTrade@@UAEXXZ	tc_inventory_trade.obj	
+0059b795	own function equal	0 other functions, 0 change	?ProcessInventoryInputDown@CTCInventoryTrade@@UAEXXZ	tc_inventory_trade.obj	A
+0059d9ad	own function equal	0 other functions, 0 change	?ResetInventoryTradeItems@CTCInventoryTrade@@QAEXXZ	tc_inventory_trade.obj	A
+005b1255	own function equal	0 other functions, 0 change	?GetOffsetPointer_005b1255@T@@QAEPADXZ	-	A
+005b12f4	own function equal	1 other functions, 1 change	??0?$pair@VCWideString@@J@std@@QAE@ABU01@@Z	-	
+005b1424	own function equal	0 other functions, 0 change	_OffsetPointer_005b1424	-	
+005b3065	own function equal	0 other functions, 0 change	?OnItemSelected@CTCInventoryTrade@@UAEXJAA_N@Z	tc_inventory_trade.obj	A
+005b306f	own function equal	0 other functions, 0 change	?OnChangeCategory@CTCInventoryTrade@@UAEXXZ	tc_inventory_trade.obj	A
+005b3073	own function equal	0 other functions, 0 change	?IsInventoryScreen@CTCInventoryTrade@@UBE_NXZ	tc_inventory_trade.obj	A
+005b34bb	own function changes	0 other functions, 0 change	?GetClothingIconString@CTCInventoryClothing@@SIABVCCharString@@XZ	tc_inventory_clothing.obj	
+005b34c1	own function changes	0 other functions, 0 change	?GetClothingDescriptionString@CTCInventoryClothing@@SIABVCCharString@@XZ	tc_inventory_clothing.obj	
+005b34c7	own function changes	0 other functions, 0 change	?GetClothingTitleString@CTCInventoryClothing@@SIABVCCharString@@XZ	tc_inventory_clothing.obj	
+005bb37d	own function equal	11 other functions, 7 change	??0?$pair@$$CBJVCEnginePrimitiveHandle@@@std@@QAE@ABU01@@Z	-	
+005bc0c6	own function equal	2 other functions, 0 change	??$_Destroy@PAVCEngineTextureMorph@@@std@@YIXPAVCEngineTextureMorph@@0@Z	-	A
+005bc216	own function equal	1 other functions, 0 change	??1CEnginePrimitive2DMorphedAnimatingMesh@@QAE@XZ	tc_inventory_clothing.obj	A
+005bc499	own function equal	1 other functions, 0 change	?RemoveItemFromInventory@CTCInventoryBase@NInventory@@IAEXAAVCThing@@@Z	tc_inventory_base.obj	
+005bc4b2	own function equal	0 other functions, 0 change	?GetSelectedCategoryIndex@CTCInventoryBase@NInventory@@QBEJXZ	tc_inventory_base.obj	A
+005bc4b6	own function equal	0 other functions, 0 change	?SetSelectedCategoryIndex@CTCInventoryBase@NInventory@@QAEXJ@Z	tc_inventory_base.obj	A
+005bc4c3	own function equal	0 other functions, 0 change	?OnChangeCategory@CTCInventoryBase@NInventory@@UAEXXZ	tc_inventory_base.obj	A
+005bc4c4	own function equal	0 other functions, 0 change	?GetBuildingThing@CTCInventoryBase@NInventory@@QBEPAVCThing@@XZ	tc_inventory_base.obj	A
+005bc4cb	own function equal	0 other functions, 0 change	?SetBuildingThing@CTCInventoryBase@NInventory@@QAEXPAVCThing@@@Z	tc_inventory_base.obj	A
+005bc4d8	own function equal	0 other functions, 0 change	?Draw@CTCInventoryBase@NInventory@@QAEXABVCEnginePrimitivePrepareInfo@@_N@Z	tc_inventory_base.obj	A
+005bc501	own function equal	0 other functions, 0 change	?CTCInventoryBase_GetCanItemBeQuickAssigned@@YI_NPBUCTCInventoryBase@@@Z	-	
+005bc586	own function equal	0 other functions, 0 change	?SetInventorySelectionState@CTCInventoryBase@NInventory@@UAEXW4EInventorySelectionState@12@@Z	tc_inventory_base.obj	A
+005bc589	own function equal	0 other functions, 0 change	?UpdateMenuScrollButtonsCategory@CTCInventoryBase@NInventory@@UAEXXZ	tc_inventory_base.obj	A
+005bc58a	own function equal	0 other functions, 0 change	?UpdateMenuScrollButtonsItem@CTCInventoryBase@NInventory@@UAEXXZ	tc_inventory_base.obj	A
+005bc58b	own function equal	0 other functions, 0 change	?M@C005bc58b@@QAEXXZ	-	
+005bc58c	own function equal	0 other functions, 0 change	?M@C005bc58c@@QAEXHHH@Z	-	
+005bc638	own function equal	0 other functions, 0 change	?ProcessInventoryInputLeft@CTCInventoryBase@NInventory@@UAEXXZ	tc_inventory_base.obj	A
+005bc65a	own function equal	0 other functions, 0 change	?ProcessButtonAPressed@CTCInventoryBase@NInventory@@UAEXXZ	tc_inventory_base.obj	A
+005bc65b	own function equal	0 other functions, 0 change	?ProcessButtonAHeld@CTCInventoryBase@NInventory@@UAEXXZ	tc_inventory_base.obj	A
+005bc66d	own function equal	0 other functions, 0 change	?ProcessButtonBPressed@CTCInventoryBase@NInventory@@UAEXXZ	tc_inventory_base.obj	A
+005bc66e	own function equal	0 other functions, 0 change	?ProcessButtonBHeld@CTCInventoryBase@NInventory@@UAEXXZ	tc_inventory_base.obj	A
+005bc68d	own function equal	0 other functions, 0 change	?ProcessButtonXPressed@CTCInventoryBase@NInventory@@UAEXXZ	tc_inventory_base.obj	A
+005bc68e	own function equal	0 other functions, 0 change	?ProcessButtonXHeld@CTCInventoryBase@NInventory@@UAEXXZ	tc_inventory_base.obj	A
+005bc68f	own function equal	0 other functions, 0 change	?ProcessButtonXReleased@CTCInventoryBase@NInventory@@UAEXXZ	tc_inventory_base.obj	A
+005bc691	own function equal	0 other functions, 0 change	?ProcessButtonYHeld@CTCInventoryBase@NInventory@@UAEXXZ	tc_inventory_base.obj	A
+005bc692	own function equal	0 other functions, 0 change	?ProcessButtonYReleased@CTCInventoryBase@NInventory@@UAEXXZ	tc_inventory_base.obj	A
+005bc693	own function equal	0 other functions, 0 change	?ProcessDPadUpReleased@CTCInventoryBase@NInventory@@UAEXXZ	tc_inventory_base.obj	A
+005bc69b	own function equal	0 other functions, 0 change	?ProcessDPadDownReleased@CTCInventoryBase@NInventory@@UAEXXZ	tc_inventory_base.obj	A
+005bc6a3	own function equal	0 other functions, 0 change	?ProcessDPadLeftReleased@CTCInventoryBase@NInventory@@UAEXXZ	tc_inventory_base.obj	A
+005bc6ab	own function equal	0 other functions, 0 change	?ProcessDPadRightReleased@CTCInventoryBase@NInventory@@UAEXXZ	tc_inventory_base.obj	A
+005bc6d6	own function equal	0 other functions, 0 change	?RenderUIBackdropQuad@CTCInventoryBase@NInventory@@QAEXM@Z	tc_inventory_base.obj	A
+005bc6ed	own function equal	0 other functions, 0 change	?CaptureBackBufferToTexture@CTCInventoryBase@NInventory@@QAEXXZ	tc_inventory_base.obj	A
+005bc6f9	own function equal	0 other functions, 0 change	?SetQuestPersistentFlag@CItem@@QAEX_N@Z	-	
+005bc746	own function equal	0 other functions, 0 change	?IsQuestPersistentFlagSet@CItem@NInventory@@QBE_NXZ	tc_inventory_base.obj	
+005bc988	own function equal	0 other functions, 0 change	?CCategory_GetHighlightedItem@@YIPAXPAUCCategory@@@Z	-	
+005bcf51	own function equal	0 other functions, 0 change	?Dest_val@@YIXPAUT@@@Z	-	
+005bd1ae	own function equal	2 other functions, 0 change	?GetCategoryThingAssociation@CCategory@NInventory@@QBEPAVCThing@@XZ	tc_inventory_base.obj	A
+005c05d5	own function equal	0 other functions, 0 change	??0?$CCountedPointer@VCPerItemData@NInventory@@@@QAE@ABV0@@Z	tc_inventory_quests.obj	A
+005c2de1	own function changes	0 other functions, 0 change	?GetWeaponDescriptionString@CTCInventoryWeapons@@SIABVCCharString@@XZ	tc_inventory_weapons.obj	
+005c2de7	own function changes	0 other functions, 0 change	?GetWeaponTitleString@CTCInventoryWeapons@@SIABVCCharString@@XZ	tc_inventory_weapons.obj	
+005c2ded	own function equal	1 other functions, 0 change	?IsMeleeWeaponDrawn@CTCInventoryWeapons@@QBE_NXZ	tc_inventory_weapons.obj	A
+005c2df5	own function equal	1 other functions, 0 change	?IsRangedWeaponDrawn@CTCInventoryWeapons@@QBE_NXZ	tc_inventory_weapons.obj	A
+005c2dfd	own function equal	0 other functions, 0 change	?GlobalUpdate@CTCInventoryWeapons@@UAEX_N@Z	tc_inventory_weapons.obj	A
+005c2e25	own function equal	0 other functions, 0 change	?ProcessButtonAHeld@CTCInventoryWeapons@@UAEXXZ	tc_inventory_weapons.obj	A
+005c2e5e	own function equal	0 other functions, 0 change	?ProcessButtonBHeld@CTCInventoryWeapons@@UAEXXZ	tc_inventory_weapons.obj	A
+005c2e63	own function equal	0 other functions, 0 change	?ProcessButtonBReleased@CTCInventoryWeapons@@UAEXXZ	tc_inventory_weapons.obj	A
+005cbdbd	own function equal	0 other functions, 0 change	@FableIsDead_5cbdbd@4	-	
+005cbdfa	own function equal	0 other functions, 0 change	??$?8VCThing@@@@YI_NPBVCBaseObject@@ABV?$CIntelligentPointer@VCThing@@@@@Z	edit_control_centre.obj	A
+005cc091	own function equal	3 other functions, 1 change	??1CCreatureAction_UnsheatheItemFromInventory@@UAE@XZ	creature_action_base.obj	
+005cc4f8	own function equal	0 other functions, 0 change	?OnChangeCategory@CTCInventoryWeapons@@UAEXXZ	tc_inventory_weapons.obj	A
+005cc5e8	own function equal	0 other functions, 0 change	?GetIntMember_005cc5e8@T@@QAEHXZ	-	A
+005d8794	own function equal	0 other functions, 0 change	?HasFrameUpdate@CTCInventoryStats@@UBE_NXZ	tc_inventory_stats.obj	A
+005d8797	own function equal	0 other functions, 0 change	?OnItemSelected@CTCInventoryStats@@UAEXJAA_N@Z	tc_inventory_stats.obj	A
+005d87a1	own function equal	0 other functions, 0 change	?OnChangeCategory@CTCInventoryStats@@UAEXXZ	tc_inventory_stats.obj	A
+005edcef	own function equal	0 other functions, 0 change	?M@C005edcef@@QAEXXZ	-	
+005ede93	own function equal	2 other functions, 0 change	?GetAbilityLevel@CTCInventoryAbilities@@QBEJW4EHeroAbility@@@Z	tc_inventory_abilities.obj	
+005edf1f	own function equal	0 other functions, 0 change	?CEngineLandscapeRenderer_OnRegistedZSortingPatchRelocation@@YIXPAVCEngineLandscapeRenderer@@PAXHH@Z	-	
+005edfd9	own function equal	1 other functions, 0 change	?GetAbilityPDef@CTCInventoryAbilities@@QBE?AV?$CDefPointer@$$CBVCHeroAbilityDef@@@@W4EHeroAbility@@@Z	tc_inventory_abilities.obj	
+005ee01a	own function equal	2 other functions, 0 change	?SetAbilityLevelTo@CTCInventoryAbilities@@QAEXW4EHeroAbility@@J@Z	tc_inventory_abilities.obj	A
+005ee136	own function equal	2 other functions, 0 change	?GetExperienceSpentOnAbility@CTCInventoryAbilities@@QBEJW4EHeroAbility@@@Z	tc_inventory_abilities.obj	A
+005eedcf	own function equal	0 other functions, 0 change	?AddLearnedExpression@FableAddLearned_005eedcf@@QAEXJ@Z	-	
+005f8578	own function equal	1 other functions, 0 change	??0?$pair@JV?$CDefPointer@$$CBVCHeroAbilityDef@@@@@std@@QAE@ABU01@@Z	tc_inventory_abilities.obj	A
+005fa39c	own function equal	0 other functions, 0 change	?OnItemSelected@CTCInventoryAbilities@@UAEXJAA_N@Z	tc_inventory_abilities.obj	A
+005fa39f	own function equal	0 other functions, 0 change	?IsComponentSerialisable@CTCInventoryAbilities@@UBE_NXZ	tc_inventory_abilities.obj	A
+005fa3a2	own function equal	0 other functions, 0 change	?HasFrameUpdate@CTCInventoryAbilities@@UBE_NXZ	tc_inventory_abilities.obj	A
+005fa47d	own function equal	0 other functions, 0 change	?Sort@?$CVectorMap@JW4EHeroAbility@@V?$CKeyPairCompareLess@JW4EHeroAbility@@@@@@QAEXXZ	tc_inventory_abilities.obj	A
+005fa496	own function equal	0 other functions, 0 change	?Sort@?$CVectorMap@JJV?$CKeyPairCompareLess@JJ@@@@QAEXXZ	tc_inventory_abilities.obj	A
+00643bef	own function equal	1 other functions, 1 change	?GFToScreen@NPlayerGui@@YI?AVC2DBoxF@@ABV2@@Z	player_gui_draw_modules.obj	
+00643d7c	own function equal	1 other functions, 1 change	?GetPlayer@CDrawBase@NPlayerGui@@QAEAAVCPlayer@@XZ	player_gui_draw_modules.obj	
+00643d84	own function equal	0 other functions, 0 change	?GetPlayer@CDrawBase@NPlayerGui@@QBEABVCPlayer@@XZ	player_gui_draw_modules.obj	A
+00643e9a	own function equal	0 other functions, 0 change	?GetTarget_00643e9a@CClass_00643e9a@@UAEPAVCBaseObject@@XZ	-	
+00643ea2	own function equal	0 other functions, 0 change	?ForceToBeNotCentered@CDrawMiniMap@NPlayerGui@@QAEXXZ	player_gui_draw_modules.obj	A
+00643eb1	own function equal	0 other functions, 0 change	?M@C00643eb1@@QAEXXZ	-	
+00643f79	own function equal	0 other functions, 0 change	?UpdateTimer@CDrawQuestInfo@NPlayerGui@@QAEXJM@Z	player_gui_draw_modules.obj	A
+00643ff6	own function equal	0 other functions, 0 change	?SetFine@CCrimeStatBar@NPlayerGui@@QAEXJ@Z	player_gui_draw_modules.obj	A
+00644644	own function equal	1 other functions, 1 change	?ClearEffects@CDrawHealth@NPlayerGui@@QAEXXZ	player_gui_draw_modules.obj	
+0064464c	own function equal	0 other functions, 0 change	?ClearEffects@CDrawStamina@NPlayerGui@@QAEXXZ	player_gui_draw_modules.obj	A
+0064528a	own function equal	0 other functions, 0 change	?ClearEffects@CDrawAbilityButtons@NPlayerGui@@QAEXXZ	player_gui_draw_modules.obj	A
+00645605	own function equal	0 other functions, 0 change	?ClearEffects@CDrawQuickAccessIcons@NPlayerGui@@QAEXXZ	player_gui_draw_modules.obj	A
+00645821	own function equal	0 other functions, 0 change	?ClearEffects@CDrawMeleeActionButtonEffects@NPlayerGui@@QAEXXZ	player_gui_draw_modules.obj	A
+00654893	own function equal	0 other functions, 0 change	??0?$CIntelligentPointer@VCParticleEmitter@NParticleEngine@@@@QAE@XZ	tcd_particle_emitter.obj	
+00654af5	own function equal	1 other functions, 0 change	??$IS_THING_ALIVE@PAVCThingObject@@@@YI_NABQAVCThingObject@@@Z	global_console.obj	A
+00654b36	own function equal	0 other functions, 0 change	??$?0VCQuestInfoElementBar@CDrawQuestInfo@NPlayerGui@@@?$CCountedPointer@VCQuestInfoElement@CDrawQuestInfo@NPlayerGui@@@@QAE@ABV?$CCountedPointer@VCQuestInfoElementBar@CDrawQuestInfo@NPlayerGui@@@@@Z	player_gui_draw_modules.obj	A
+00654b7b	own function equal	0 other functions, 0 change	??$?0VCQuestInfoElementTimer@CDrawQuestInfo@NPlayerGui@@@?$CCountedPointer@VCQuestInfoElement@CDrawQuestInfo@NPlayerGui@@@@QAE@ABV?$CCountedPointer@VCQuestInfoElementTimer@CDrawQuestInfo@NPlayerGui@@@@@Z	player_gui_draw_modules.obj	A
+00654c05	own function equal	0 other functions, 0 change	??$?0VCQuestInfoElementCounterList@CDrawQuestInfo@NPlayerGui@@@?$CCountedPointer@VCQuestInfoElement@CDrawQuestInfo@NPlayerGui@@@@QAE@ABV?$CCountedPointer@VCQuestInfoElementCounterList@CDrawQuestInfo@NPlayerGui@@@@@Z	player_gui_draw_modules.obj	A
+00654c4a	own function equal	0 other functions, 0 change	??$?0VCQuestInfoElementTick@CDrawQuestInfo@NPlayerGui@@@?$CCountedPointer@VCQuestInfoElement@CDrawQuestInfo@NPlayerGui@@@@QAE@ABV?$CCountedPointer@VCQuestInfoElementTick@CDrawQuestInfo@NPlayerGui@@@@@Z	player_gui_draw_modules.obj	A
+00654c8f	own function equal	0 other functions, 0 change	??$?0VCQuestInfoElementMiniGameBar@CDrawQuestInfo@NPlayerGui@@@?$CCountedPointer@VCQuestInfoElement@CDrawQuestInfo@NPlayerGui@@@@QAE@ABV?$CCountedPointer@VCQuestInfoElementMiniGameBar@CDrawQuestInfo@NPlayerGui@@@@@Z	player_gui_draw_modules.obj	A
+00654cb9	own function equal	0 other functions, 0 change	??$?8$$CBVCThingPhysical@@@@YI_NPBVCBaseObject@@ABV?$CIntelligentPointer@$$CBVCThingPhysical@@@@@Z	player_gui_draw_modules.obj	A
+00654d58	own function equal	0 other functions, 0 change	??0?$CIntelligentPointer@$$CBVCThing@@@@QAE@ABV0@@Z	thing_creature_base.obj	
+00654daf	own function equal	0 other functions, 0 change	??0?$CIntelligentPointer@VCParticleEmitter@NParticleEngine@@@@QAE@ABV0@@Z	player_gui_draw_modules.obj	
+00654dfd	own function equal	0 other functions, 0 change	??0?$CCountedPointer@VCUnprovenPointee_00654dfd@@@@QAE@ABV0@@Z	-	
+0065533c	own function equal	0 other functions, 0 change	??4?$CIntelligentPointer@VCParticleEmitter@NParticleEngine@@@@QAEAAV0@ABV0@@Z	tcd_particle_emitter.obj	A
+00655a2e	own function equal	3 other functions, 0 change	?pop_front@?$list@JV?$allocator@J@std@@@std@@QAEXXZ	tc_opinion_of_hero.obj	
+00655a86	own function equal	3 other functions, 0 change	?pop_front@?$list@VCStatUpdate@CMultiStatBar@NPlayerGui@@V?$allocator@VCStatUpdate@CMultiStatBar@NPlayerGui@@@std@@@std@@QAEXXZ	player_gui_draw_modules.obj	A
+00655aa4	own function equal	3 other functions, 0 change	?pop_front@?$list@VCAutoPickup@CAutoPickupBar@NPlayerGui@@V?$allocator@VCAutoPickup@CAutoPickupBar@NPlayerGui@@@std@@@std@@QAEXXZ	player_gui_draw_modules.obj	A
+00656795	own function equal	15 other functions, 5 change	??0CQuestInfoElement@CDrawQuestInfo@NPlayerGui@@QAE@M@Z	player_gui_draw_modules.obj	
+006585ee	own function equal	0 other functions, 0 change	?NotifyHasApologised@CTCVillage@@QAEXXZ	tc_village.obj	A
+00658603	own function equal	0 other functions, 0 change	?CreateDummyVillagersIfNecessary@CTCVillage@@QAEXXZ	tc_village.obj	A
+00658e73	own function equal	0 other functions, 0 change	?ResetCrier@CTCVillage@@QAEXXZ	tc_village.obj	A
+006590bf	own function equal	0 other functions, 0 change	?EndSecuritySweep@CTCVillage@@QAEXXZ	tc_village.obj	A
+0065bfbc	own function equal	0 other functions, 0 change	?fn_0065bfbc@@YIXPAUIF@@HH@Z	-	
+0065d258	own function equal	0 other functions, 0 change	?DeleteData@?$CCountedPointer@VCVillageTaskPatrol@@@@SIXPAX@Z	tc_village.obj	A
+0065d263	own function equal	0 other functions, 0 change	?DeleteData@?$CCountedPointer@VCVillageTaskPickCrops@@@@SIXPAX@Z	tc_village.obj	A
+0065d29b	own function equal	0 other functions, 0 change	?DeleteData@?$CCountedPointer@VCVillageTaskHorn@@@@SIXPAX@Z	tc_village.obj	A
+0065d2b1	own function equal	0 other functions, 0 change	?DeleteData@?$CCountedPointer@VCVillageTaskSecuritySweep@@@@SIXPAX@Z	tc_village.obj	A
+0065d55f	own function equal	1 other functions, 0 change	??$IS_THING_ALIVE@PAVCThingSoundEmitter@@@@YI_NABQAVCThingSoundEmitter@@@Z	-	
+0065d624	own function equal	1 other functions, 0 change	??$IS_THING_ALIVE@PAVCThingBuilding@@@@YI_NABQAVCThingBuilding@@@Z	tc_village.obj	A
+0065d639	own function equal	1 other functions, 0 change	??$IS_THING_DEAD@PAVCThingAICreature@@@@YI_NABQAVCThingAICreature@@@Z	tc_village.obj	A
+0065d655	own function equal	0 other functions, 0 change	??$?8VCThingBuilding@@@@YI_NABV?$CIntelligentPointer@VCThingBuilding@@@@0@Z	thing_ai_creature.obj	A
+0065d673	own function equal	0 other functions, 0 change	??$?8VCThingAICreature@@@@YI_NABV?$CIntelligentPointer@VCThingAICreature@@@@0@Z	tc_village.obj	A
+0065d691	own function equal	0 other functions, 0 change	??$?8VCThing@@@@YI_NABV?$CIntelligentPointer@VCThing@@@@0@Z	tc_village.obj	A
+0065d6b6	own function equal	0 other functions, 0 change	??$?8VCThingObject@@@@YI_NABV?$CIntelligentPointer@VCThingObject@@@@0@Z	tc_village.obj	A
+0065d6db	own function equal	0 other functions, 0 change	??$?8VCThingTrackNode@@@@YI_NABV?$CIntelligentPointer@VCThingTrackNode@@@@0@Z	tc_village.obj	A
+0065d795	own function equal	0 other functions, 0 change	??0?$CIntelligentPointer@VCThingObject@@@@QAE@ABV0@@Z	tc_village.obj	
+0065d7d6	own function equal	0 other functions, 0 change	??0?$CIntelligentPointer@VCThingBuilding@@@@QAE@ABV0@@Z	creature_action.obj	
+0065d806	own function equal	0 other functions, 0 change	??0?$CCountedPointer@VCUnprovenPointee_0065d806@@@@QAE@ABV0@@Z	-	
+0065d822	own function equal	0 other functions, 0 change	??0?$CCountedPointer@VCUnprovenPointee_0065d822@@@@QAE@ABV0@@Z	-	
+0065d83e	own function equal	0 other functions, 0 change	??0?$CIntelligentPointer@VCThingMarker@@@@QAE@ABV0@@Z	tc_village.obj	
+0065d87f	own function equal	0 other functions, 0 change	??0?$CCountedPointer@VCUnprovenPointee_0065d87f@@@@QAE@ABV0@@Z	-	
+0065d89b	own function equal	0 other functions, 0 change	??0?$CCountedPointer@VCVillageTaskHorn@@@@QAE@ABV0@@Z	tc_village.obj	A
+0065d8f6	own function equal	0 other functions, 0 change	??0?$CCountedPointer@VCVillageTaskCarryCrate@@@@QAE@ABV0@@Z	tc_village.obj	
+0065da52	own function equal	0 other functions, 0 change	??$?0VCVillageTaskTorch@@@?$CCountedPointer@VCVillageTaskBase@@@@QAE@ABV?$CCountedPointer@VCVillageTaskTorch@@@@@Z	tc_village.obj	A
+0065db2a	own function equal	0 other functions, 0 change	??$?0VCVillageTaskHorn@@@?$CCountedPointer@VCVillageTaskBase@@@@QAE@ABV?$CCountedPointer@VCVillageTaskHorn@@@@@Z	tc_village.obj	A
+0065db43	own function equal	0 other functions, 0 change	??$?0VCVillageTaskPatrol@@@?$CCountedPointer@VCVillageTaskBase@@@@QAE@ABV?$CCountedPointer@VCVillageTaskPatrol@@@@@Z	tc_village.obj	A
+0065db5c	own function equal	0 other functions, 0 change	??$?0VCVillageTaskPickCrops@@@?$CCountedPointer@VCVillageTaskBase@@@@QAE@ABV?$CCountedPointer@VCVillageTaskPickCrops@@@@@Z	tc_village.obj	A
+0065db75	own function equal	0 other functions, 0 change	??$?0VCVillageTaskSecuritySweep@@@?$CCountedPointer@VCVillageTaskBase@@@@QAE@ABV?$CCountedPointer@VCVillageTaskSecuritySweep@@@@@Z	tc_village.obj	A
+0065db8e	own function equal	0 other functions, 0 change	??$?0VCVillageTaskCarryCrate@@@?$CCountedPointer@VCVillageTaskBase@@@@QAE@ABV?$CCountedPointer@VCVillageTaskCarryCrate@@@@@Z	tc_village.obj	A
+0065e65f	own function equal	0 other functions, 0 change	??0?$CIntelligentPointer@VCThingTrackNode@@@@QAE@ABV0@@Z	tc_village.obj	
+0065ed3a	own function equal	0 other functions, 0 change	?GetTaskType@CVillageTaskTorch@@UBE?AW4EVillageTaskType@@XZ	tc_village.obj	A
+0065ed7a	own function equal	2 other functions, 1 change	?IsCreatureAssignedToTask@CVillageTaskTorch@@UBE_NABVCThing@@@Z	tc_village.obj	
+0065ed8e	own function equal	0 other functions, 0 change	?IsAnyCreatureAssignedToTask@CVillageTaskTorch@@UBE_NXZ	tc_village.obj	
+0065ed9d	own function equal	0 other functions, 0 change	?IsValid@CVillageTaskTorch@@UBE_NXZ	tc_village.obj	A
+0065edac	own function equal	0 other functions, 0 change	?IsTaskAvailable@CVillageTaskTorch@@UBE_NXZ	tc_village.obj	
+0065ee2d	own function equal	2 other functions, 1 change	?IsCreatureAssignedToTask@CVillageTaskHorn@@UBE_NABVCThing@@@Z	tc_village.obj	
+0065ee41	own function equal	0 other functions, 0 change	?IsValid@CVillageTaskHorn@@UBE_NXZ	tc_village.obj	A
+0065eedd	own function equal	2 other functions, 1 change	?IsCreatureAssignedToTask@CVillageTaskPatrol@@UBE_NABVCThing@@@Z	tc_village.obj	
+0065eef1	own function equal	0 other functions, 0 change	?IsTaskAvailable@CVillageTaskPatrol@@UBE_NXZ	tc_village.obj	
+0065ef72	own function equal	2 other functions, 1 change	?IsCreatureAssignedToTask@CVillageTaskPickCrops@@UBE_NABVCThing@@@Z	tc_village.obj	
+0065ef86	own function equal	0 other functions, 0 change	?IsTaskAvailable@CVillageTaskPickCrops@@UBE_NXZ	tc_village.obj	
+0065f0fa	own function equal	1 other functions, 0 change	??0CIsHornTaskWithThisHorn@@QAE@V?$CIntelligentPointer@VCThing@@@@@Z	tc_village.obj	
+0065f8ca	own function equal	4 other functions, 0 change	??$IS_THING_ALIVE@V?$CIntelligentPointer@VCThingBuilding@@@@@@YI_NABV?$CIntelligentPointer@VCThingBuilding@@@@@Z	thing_ai_creature.obj	A
+00661245	own function equal	0 other functions, 0 change	?HasFrameUpdate@CTCVillage@@UBE_NXZ	tc_village.obj	A
+00661248	own function equal	0 other functions, 0 change	?IsComponentSerialisable@CTCVillage@@UBE_NXZ	tc_village.obj	A
+0066e734	own function equal	0 other functions, 0 change	??0CBase@NHeroInformationScreens@@QAE@XZ	hero_information_screens_manager.obj	A
+0066e73d	own function equal	0 other functions, 0 change	?Close@CManager@NHeroInformationScreens@@QAEXXZ	hero_information_screens_manager.obj	A
+0066e799	own function equal	0 other functions, 0 change	?SelectScreenOfType@CManager@NHeroInformationScreens@@QAEXW4EScreenType@2@@Z	hero_information_screens_manager.obj	A
+0066e7a6	own function equal	0 other functions, 0 change	?Copy@CBase@NHeroInformationScreens@@QAEXABV12@@Z	hero_information_screens_manager.obj	A
+00787c07	own function equal	0 other functions, 0 change	?M@C00787c07@@QAEXXZ	-	
+00787c18	own function equal	0 other functions, 0 change	?IsCurrentTrapToCauseKnockdown@CTCTrapBase@@QBE_NXZ	tc_trap.obj	A
+00787c1b	own function equal	0 other functions, 0 change	?IsOpen@CTCTrapBase@@QBE_NXZ	tc_trap.obj	A
+00787c34	own function equal	0 other functions, 0 change	?ResetTrap@CTCProjectileTrap@@MAEXXZ	tc_trap.obj	A
+00787d94	own function equal	0 other functions, 0 change	?OnKill@CTCTrapBase@@UAEXXZ	tc_trap.obj	A
+00788198	own function changes	2 other functions, 2 change	?InitialiseContinuousPlay@CTCMeleeTrap@@AAEXXZ	tc_trap.obj	
+00788d68	own function equal	0 other functions, 0 change	??$?0V?$CIntelligentPointer@VCThing@@@@M@?$pair@V?$CIntelligentPointer@VCThing@@@@J@std@@QAE@ABU?$pair@V?$CIntelligentPointer@VCThing@@@@M@1@@Z	-	A
+007891ef	own function equal	0 other functions, 0 change	?HasFrameUpdate@CTCTrapBase@@UBE_NXZ	tc_trap.obj	A
+007bbb35	own function equal	0 other functions, 0 change	?UpdateMovement@CTCShotDefinitionNymphFun@NThingShot@@UAEXXZ	tc_shot_definition.obj	A
+008fd242	own function equal	0 other functions, 0 change	?GetName@CAIStateGroup_MinionWander@@SI?AVCCharString@@XZ	ai_brain_tables.obj	A
+008fd26f	own function equal	0 other functions, 0 change	?OnActivate@CAIStateGroupBase@@UAEXXZ	ai_brain_tables.obj	A
+008fd273	own function equal	0 other functions, 0 change	?AllowPriorityOverlap@CAIStateGroupBase@@UAE_NXZ	tc_register.obj	A
+008fd276	own function equal	0 other functions, 0 change	?IsStillValid@CAIStateGroupBase@@UBE_NXZ	ai_brain_tables.obj	A
+008fd279	own function equal	0 other functions, 0 change	?IsTimingCritical@CAIStateGroupBase@@UBE_NXZ	ai_brain_tables.obj	A
+008fd281	own function equal	0 other functions, 0 change	?OnReplace@CAIStateGroupBase@@MAEXXZ	ai_brain_tables.obj	A
+008fd282	own function equal	0 other functions, 0 change	?IsRunnable@CAIStateGroupBase@@MAE_NXZ	ai_brain_tables.obj	A
+008fd285	own function equal	0 other functions, 0 change	?InitStateGroup@CAIStateGroupBase@@MAEXABVCWorld@@AAVCThingAICreature@@@Z	ai_brain_tables.obj	A
+008fd2b7	own function equal	0 other functions, 0 change	?GetName@CAIStateGroup_GoToBed@@SI?AVCCharString@@XZ	ai_brain_tables.obj	A
+008fd2e5	own function equal	0 other functions, 0 change	?GetName@CAIStateGroup_MinionSleep@@SI?AVCCharString@@XZ	ai_brain_tables.obj	A
+008fd2f8	own function equal	0 other functions, 0 change	?GetName@CAIStateGroup_MinionWorkInInn@@SI?AVCCharString@@XZ	ai_brain_tables.obj	A
+008fd31d	own function equal	0 other functions, 0 change	?GetName@CAIStateGroup_MinionFindPersonalSpace@@SI?AVCCharString@@XZ	ai_brain_tables.obj	A
+008fd343	own function equal	0 other functions, 0 change	?GetName@CAIStateGroup_MinionReactToCriminal@@SI?AVCCharString@@XZ	ai_brain_tables.obj	A
+008fd356	own function equal	0 other functions, 0 change	?GetName@CAIStateGroup_MinionGuardReactToCriminal@@SI?AVCCharString@@XZ	ai_brain_tables.obj	A
+008fd369	own function equal	0 other functions, 0 change	?GetName@CAIStateGroup_MinionGuardReactToBribe@@SI?AVCCharString@@XZ	ai_brain_tables.obj	A
+008fd37c	own function equal	0 other functions, 0 change	?GetName@CAIStateGroup_MinionGuardFollowPlayer@@SI?AVCCharString@@XZ	ai_brain_tables.obj	A
+008fd3a1	own function equal	0 other functions, 0 change	?GetName@CAIStateGroup_MinionCuriosity@@SI?AVCCharString@@XZ	ai_brain_tables.obj	A
+008fd3b4	own function equal	0 other functions, 0 change	?GetName@CAIStateGroup_MinionGossip@@SI?AVCCharString@@XZ	ai_brain_tables.obj	A
+008fd3d9	own function equal	0 other functions, 0 change	?UseLineOfSight@CAIStateGroup_MinionGossip@@MAE_NXZ	ai_brain_tables.obj	A
+008fd3dc	own function equal	0 other functions, 0 change	?IsTimingCritical@CAIStateGroup_MinionGossip@@UBE_NXZ	ai_brain_tables.obj	A
+008fd3e5	own function equal	0 other functions, 0 change	?GetName@CAIStateGroup_BanditGossip@@SI?AVCCharString@@XZ	ai_brain_tables.obj	A
+008fd40a	own function equal	0 other functions, 0 change	?UseLineOfSight@CAIStateGroup_BanditGossip@@MAE_NXZ	ai_brain_tables.obj	A
+008fd40d	own function equal	0 other functions, 0 change	?GetName@CAIStateGroup_MinionMotherProtectFamily@@SI?AVCCharString@@XZ	ai_brain_tables.obj	A
+008fd433	own function equal	0 other functions, 0 change	?GetName@CAIStateGroup_MinionKidGroupTag@@SI?AVCCharString@@XZ	ai_brain_tables.obj	A
+008fd446	own function equal	0 other functions, 0 change	?GetName@CAIStateGroup_MinionKidCalledToMother@@SI?AVCCharString@@XZ	ai_brain_tables.obj	A
+008fd46b	own function equal	0 other functions, 0 change	?GetName@CAIStateGroup_PerformAction@@SI?AVCCharString@@XZ	ai_brain_tables.obj	A
+008fd483	own function equal	0 other functions, 0 change	?GetName@CAIStateGroup_MinionFaceHero@@SI?AVCCharString@@XZ	ai_brain_tables.obj	A
+008fd496	own function equal	0 other functions, 0 change	?GetName@CAIStateGroup_MinionPutOutFires@@SI?AVCCharString@@XZ	ai_brain_tables.obj	A
+008fd4a9	own function equal	0 other functions, 0 change	?GetName@CAIStateGroup_MinionWatchFires@@SI?AVCCharString@@XZ	ai_brain_tables.obj	A
+008fd4bc	own function equal	0 other functions, 0 change	?GetName@CAIStateGroup_MinionReactToCorpse@@SI?AVCCharString@@XZ	ai_brain_tables.obj	A
+008fd4d4	own function equal	0 other functions, 0 change	?GetName@CAIStateGroup_MinionReactToUnconsciousPerson@@SI?AVCCharString@@XZ	ai_brain_tables.obj	
+008fd4e7	own function equal	0 other functions, 0 change	?GetName@CAIStateGroup_MinionReactToEnemy@@SI?AVCCharString@@XZ	ai_brain_tables.obj	
+008fd4fa	own function equal	0 other functions, 0 change	?GetName@CAIStateGroup_MinionReactToAlert@@SI?AVCCharString@@XZ	ai_brain_tables.obj	A
+008fd51f	own function equal	0 other functions, 0 change	?GetName@CAIStateGroup_MinionHasInformation@@SI?AVCCharString@@XZ	ai_brain_tables.obj	A
+008fd557	own function equal	0 other functions, 0 change	?GetName@CAIStateGroup_MinionSitOnSeat@@SI?AVCCharString@@XZ	ai_brain_tables.obj	A
+008fd582	own function equal	0 other functions, 0 change	?GetName@CAIStateGroup_MinionSitAtWork@@SI?AVCCharString@@XZ	ai_brain_tables.obj	A
+008fd595	own function equal	0 other functions, 0 change	?GetName@CAIStateGroup_MinionSitAtInn@@SI?AVCCharString@@XZ	ai_brain_tables.obj	A
+008fd5a8	own function equal	0 other functions, 0 change	?GetName@CAIStateGroup_MinionSitAtSchool@@SI?AVCCharString@@XZ	ai_brain_tables.obj	
+008fd5bb	own function equal	0 other functions, 0 change	?GetName@CAIStateGroup_MinionListenToStory@@SI?AVCCharString@@XZ	ai_brain_tables.obj	A
+008fd5f3	own function equal	0 other functions, 0 change	?GetName@CAIStateGroup_MinionSitAtHome@@SI?AVCCharString@@XZ	ai_brain_tables.obj	A
+008fd606	own function equal	0 other functions, 0 change	?GetName@CAIStateGroup_SitRoundCampfire@@SI?AVCCharString@@XZ	ai_brain_tables.obj	A
+008fd619	own function equal	0 other functions, 0 change	?GetName@CAIStateGroup_MinionGuardHeardYellForHelp@@SI?AVCCharString@@XZ	ai_brain_tables.obj	A
+008fd63e	own function equal	0 other functions, 0 change	?GetName@CAIStateGroup_MinionGuardReactToPlayerWithWeapon@@SI?AVCCharString@@XZ	ai_brain_tables.obj	A
+008fd651	own function equal	0 other functions, 0 change	?GetName@CAIStateGroup_MinionGuardReactToBodyFoundMessage@@SI?AVCCharString@@XZ	ai_brain_tables.obj	A
+008fd676	own function equal	0 other functions, 0 change	?GetName@CAIStateGroup_BanditSitRoundCampfire@@SI?AVCCharString@@XZ	ai_brain_tables.obj	A
+008fd689	own function equal	0 other functions, 0 change	?GetName@CAIStateGroup_SeekEnemy@@SI?AVCCharString@@XZ	ai_brain_tables.obj	A
+008fd69c	own function equal	0 other functions, 0 change	?GetName@CAIStateGroup_SeekScriptTarget@@SI?AVCCharString@@XZ	ai_brain_tables.obj	A
+008fd6af	own function equal	0 other functions, 0 change	?GetName@CAIStateGroup_StealthSeekEnemy@@SI?AVCCharString@@XZ	ai_brain_tables.obj	A
+008fd6c2	own function equal	0 other functions, 0 change	?GetName@CAIStateGroup_NonVillageGuardPatrol@@SI?AVCCharString@@XZ	ai_brain_tables.obj	A
+008fd6d5	own function equal	0 other functions, 0 change	?GetName@CAIStateGroup_Guard@@SI?AVCCharString@@XZ	ai_brain_tables.obj	A
+008fd6fa	own function equal	0 other functions, 0 change	?GetName@CAIStateGroup_Wander@@SI?AVCCharString@@XZ	ai_brain_tables.obj	A
+008fd71f	own function equal	0 other functions, 0 change	?GetName@CAIStateGroup_ChickenWander@@SI?AVCCharString@@XZ	ai_brain_tables.obj	A
+008fd744	own function equal	0 other functions, 0 change	?GetName@CAIStateGroup_WanderAroundInitialPos@@SI?AVCCharString@@XZ	ai_brain_tables.obj	A
+008fd77c	own function equal	0 other functions, 0 change	?GetName@CAIStateGroup_CreatureFindCover@@SI?AVCCharString@@XZ	ai_brain_tables.obj	A
+008fd78f	own function equal	0 other functions, 0 change	?GetName@CAIStateGroup_ChickenPanic@@SI?AVCCharString@@XZ	ai_brain_tables.obj	A
+008fd7b4	own function equal	0 other functions, 0 change	?GetName@CAIStateGroup_ChickenBeg@@SI?AVCCharString@@XZ	ai_brain_tables.obj	A
+008fd7d9	own function equal	0 other functions, 0 change	?GetName@CAIStateGroup_ButterflyWander@@SI?AVCCharString@@XZ	ai_brain_tables.obj	
+008fd7f1	own function equal	0 other functions, 0 change	?GetName@CAIStateGroup_FireflyWander@@SI?AVCCharString@@XZ	ai_brain_tables.obj	
+008fd816	own function equal	0 other functions, 0 change	?GetName@CAIStateGroup_SmallBirdWander@@SI?AVCCharString@@XZ	ai_brain_tables.obj	
+008fd83b	own function equal	0 other functions, 0 change	?GetName@CAIStateGroup_BirdFlyToFood@@SI?AVCCharString@@XZ	ai_brain_tables.obj	
+008fd86d	own function equal	0 other functions, 0 change	?GetName@CAIStateGroup_BirdGroundWander@@SI?AVCCharString@@XZ	ai_brain_tables.obj	A
+008fd89f	own function equal	0 other functions, 0 change	?GetName@CAIStateGroup_BirdStartled@@SI?AVCCharString@@XZ	ai_brain_tables.obj	A
+008fd8c4	own function equal	0 other functions, 0 change	?GetName@CAIStateGroup_MeleeCombatNearby@@SI?AVCCharString@@XZ	ai_brain_tables.obj	A
+008fd8ea	own function equal	0 other functions, 0 change	?GetName@CAIStateGroup_MeleeCombatNearby2@@SI?AVCCharString@@XZ	ai_brain_tables.obj	A
+008fd8fd	own function equal	0 other functions, 0 change	?GetName@CAIStateGroup_MeleeCombatNearbyAttackWhenVeryClose@@SI?AVCCharString@@XZ	ai_brain_tables.obj	A
+008fd923	own function equal	0 other functions, 0 change	?GetName@CAIStateGroup_VillageTaskPatrol@@SI?AVCCharString@@XZ	ai_brain_tables.obj	A
+008fd93b	own function equal	0 other functions, 0 change	?GetName@CAIStateGroup_VillageTaskSecuritySweep@@SI?AVCCharString@@XZ	ai_brain_tables.obj	A
+008fd94e	own function equal	0 other functions, 0 change	?GetName@CAIStateGroup_VillageTaskPickCrops@@SI?AVCCharString@@XZ	ai_brain_tables.obj	A
+008fd966	own function equal	0 other functions, 0 change	?GetName@CAIStateGroup_VillageTaskHorn@@SI?AVCCharString@@XZ	ai_brain_tables.obj	A
+008fd979	own function equal	0 other functions, 0 change	?GetName@CAIStateGroup_KidWanderNearKids@@SI?AVCCharString@@XZ	ai_brain_tables.obj	A
+008fd99e	own function equal	0 other functions, 0 change	?AllowPriorityOverlap@CAIStateGroup_KidWanderNearKids@@UAE_NXZ	ai_brain_tables.obj	A
+008fd9a1	own function equal	0 other functions, 0 change	?GetName@CAIStateGroup_KidWatchHopscotch@@SI?AVCCharString@@XZ	ai_brain_tables.obj	A
+008fd9b4	own function equal	0 other functions, 0 change	?GetName@CAIStateGroup_KidPlayHopscotch@@SI?AVCCharString@@XZ	ai_brain_tables.obj	A
+008fd9c7	own function equal	0 other functions, 0 change	?GetName@CAIStateGroup_KidHurtSelfRunToMother@@SI?AVCCharString@@XZ	ai_brain_tables.obj	A
+008fd9ec	own function equal	0 other functions, 0 change	?GetName@CAIStateGroup_KidReactToBlockage@@SI?AVCCharString@@XZ	ai_brain_tables.obj	A
+008fd9ff	own function equal	0 other functions, 0 change	?GetName@CAIStateGroup_WorkAtSchool@@SI?AVCCharString@@XZ	ai_brain_tables.obj	A
+008fda4a	own function equal	0 other functions, 0 change	?GetName@CAIStateGroup_TellStory@@SI?AVCCharString@@XZ	ai_brain_tables.obj	A
+008fda7c	own function equal	0 other functions, 0 change	?GetName@CAIStateGroup_WorkInWarehouse@@SI?AVCCharString@@XZ	ai_brain_tables.obj	A
+008fda8f	own function equal	0 other functions, 0 change	?GetName@CAIStateGroup_WorkSawingWood@@SI?AVCCharString@@XZ	ai_brain_tables.obj	A
+008fdaa2	own function equal	0 other functions, 0 change	?GetName@CAIStateGroup_WorkHammerAnvil@@SI?AVCCharString@@XZ	ai_brain_tables.obj	A
+008fdab5	own function equal	0 other functions, 0 change	?GetName@CAIStateGroup_StayNearSchool@@SI?AVCCharString@@XZ	ai_brain_tables.obj	
+008fdada	own function equal	0 other functions, 0 change	?GetName@CAIStateGroup_ThrowLogsOnFire@@SI?AVCCharString@@XZ	ai_brain_tables.obj	A
+008fdaff	own function equal	0 other functions, 0 change	?GetName@CAIStateGroup_IdleAtHome@@SI?AVCCharString@@XZ	ai_brain_tables.obj	A
+008fdb24	own function equal	0 other functions, 0 change	?AllowPriorityOverlap@CAIStateGroup_IdleAtHome@@UAE_NXZ	ai_brain_tables.obj	A
+008fdb42	own function equal	0 other functions, 0 change	?GetName@CAIStateGroup_CleanHouse@@SI?AVCCharString@@XZ	ai_brain_tables.obj	A
+008fdb67	own function equal	0 other functions, 0 change	?AllowPriorityOverlap@CAIStateGroup_CleanHouse@@UAE_NXZ	ai_brain_tables.obj	A
+008fdb6a	own function equal	0 other functions, 0 change	?GetName@CAIStateGroup_CleanWork@@SI?AVCCharString@@XZ	ai_brain_tables.obj	
+008fdb8f	own function equal	0 other functions, 0 change	?GetName@CAIStateGroup_SitForMeal@@SI?AVCCharString@@XZ	ai_brain_tables.obj	A
+008fdba2	own function equal	0 other functions, 0 change	?GetName@CAIStateGroup_PrepareMeal@@SI?AVCCharString@@XZ	ai_brain_tables.obj	A
+008fdbcb	own function equal	0 other functions, 0 change	?GetName@CAIStateGroup_GazeOutside@@SI?AVCCharString@@XZ	ai_brain_tables.obj	A
+008fdbf4	own function equal	0 other functions, 0 change	?GetName@CAIStateGroup_GazeAtHome@@SI?AVCCharString@@XZ	ai_brain_tables.obj	A
+008fdc1d	own function equal	0 other functions, 0 change	?GetName@CAIStateGroup_GazeAtWork@@SI?AVCCharString@@XZ	ai_brain_tables.obj	A
+008fdc56	own function equal	0 other functions, 0 change	?GetName@CAIStateGroup_LightWorkCandle@@SI?AVCCharString@@XZ	ai_brain_tables.obj	A
+008fdc69	own function equal	0 other functions, 0 change	?GetName@CAIStateGroup_LookAtInterestingThings@@SI?AVCCharString@@XZ	ai_brain_tables.obj	A
+008fdc8e	own function equal	0 other functions, 0 change	?AllowPriorityOverlap@CAIStateGroup_LookAtInterestingThings@@UAE_NXZ	ai_brain_tables.obj	A
+008fdc91	own function equal	0 other functions, 0 change	?GetName@CAIStateGroup_WanderAroundShops@@SI?AVCCharString@@XZ	ai_brain_tables.obj	A
+008fdca4	own function equal	0 other functions, 0 change	?GetName@CAIStateGroup_StayNearFoodHall@@SI?AVCCharString@@XZ	ai_brain_tables.obj	A
+008fdcb7	own function equal	0 other functions, 0 change	?GetName@CAIStateGroup_GoToPub@@SI?AVCCharString@@XZ	ai_brain_tables.obj	A
+008fdcca	own function equal	5 other functions, 1 change	??1CAIStateGroup_GoToPub@@UAE@XZ	ai_brain_tables.obj	
+008fdcfd	own function equal	0 other functions, 0 change	?GetName@CAIStateGroup_SitInPub@@SI?AVCCharString@@XZ	ai_brain_tables.obj	A
+008fdd39	own function equal	0 other functions, 0 change	?GetName@CAIStateGroup_BuyFromSeller@@SI?AVCCharString@@XZ	ai_brain_tables.obj	A
+008fdd4c	own function equal	0 other functions, 0 change	?GetName@CAIStateGroup_SellToBuyer@@SI?AVCCharString@@XZ	ai_brain_tables.obj	A
+008fdd5f	own function equal	0 other functions, 0 change	?GetName@CAIStateGroup_HandyMan@@SI?AVCCharString@@XZ	ai_brain_tables.obj	A
+008fdd84	own function equal	0 other functions, 0 change	?GetName@CAIStateGroup_GameMaster@@SI?AVCCharString@@XZ	ai_brain_tables.obj	A
+008fdd97	own function equal	0 other functions, 0 change	?GetName@CAIStateGroup_RockTroll@@SI?AVCCharString@@XZ	ai_brain_tables.obj	A
+008fddbd	own function equal	0 other functions, 0 change	?GetName@CAIStateGroup_EarthTroll@@SI?AVCCharString@@XZ	ai_brain_tables.obj	A
+008fddf5	own function equal	0 other functions, 0 change	?GetName@CAIStateGroup_FollowPlayer@@SI?AVCCharString@@XZ	ai_brain_tables.obj	A
+008fde08	own function equal	0 other functions, 0 change	?GetName@CAIStateGroup_StandStill@@SI?AVCCharString@@XZ	ai_brain_tables.obj	A
+008fde2d	own function equal	0 other functions, 0 change	?GetName@CAIStateGroup_BalverineWander@@SI?AVCCharString@@XZ	ai_brain_tables.obj	A
+008fde52	own function equal	0 other functions, 0 change	?GetName@CAIStateGroup_BalverineCornered@@SI?AVCCharString@@XZ	ai_brain_tables.obj	A
+008fde65	own function equal	0 other functions, 0 change	?GetName@CAIStateGroup_BalverineJumpAtFleeingEnemy@@SI?AVCCharString@@XZ	ai_brain_tables.obj	A
+008fde78	own function equal	0 other functions, 0 change	?GetName@CAIStateGroup_NymphFloatAround@@SI?AVCCharString@@XZ	ai_brain_tables.obj	
+008fde8b	own function equal	0 other functions, 0 change	?GetName@CAIStateGroup_NymphAttack@@SI?AVCCharString@@XZ	ai_brain_tables.obj	A
+008fdec3	own function equal	0 other functions, 0 change	?GetName@CAIStateGroup_JackOfBladesStage1@@SI?AVCCharString@@XZ	ai_brain_tables.obj	A
+008fded6	own function equal	0 other functions, 0 change	?GetName@CAIStateGroup_JackOfBladesStage2@@SI?AVCCharString@@XZ	ai_brain_tables.obj	A
+008fdee9	own function equal	0 other functions, 0 change	?GetName@CAIStateGroup_JackOfBladesStage3@@SI?AVCCharString@@XZ	ai_brain_tables.obj	A
+008fdefc	own function equal	0 other functions, 0 change	?GetName@CAIStateGroup_MazeTeleport@@SI?AVCCharString@@XZ	ai_brain_tables.obj	A
+008fdf22	own function equal	0 other functions, 0 change	?GetName@CAIStateGroup_MazeRangedCombat@@SI?AVCCharString@@XZ	ai_brain_tables.obj	A
+008fdf35	own function equal	0 other functions, 0 change	?GetName@CAIStateGroup_MazeDefensiveMeleeCombat@@SI?AVCCharString@@XZ	ai_brain_tables.obj	A
+008fdf48	own function equal	0 other functions, 0 change	?GetName@CAIStateGroup_MazeShieldedChase@@SI?AVCCharString@@XZ	ai_brain_tables.obj	A
+008fdf5b	own function equal	0 other functions, 0 change	?GetName@CAIStateGroup_MazeTutorialBattle@@SI?AVCCharString@@XZ	ai_brain_tables.obj	A
+008fdf6e	own function equal	0 other functions, 0 change	?GetName@CAIStateGroup_MazeTutorialBattleTeleport@@SI?AVCCharString@@XZ	ai_brain_tables.obj	A
+008fdf81	own function equal	0 other functions, 0 change	?GetName@CAIStateGroup_MazeTutorialBattleRespondToLightning@@SI?AVCCharString@@XZ	ai_brain_tables.obj	A
+008fdf94	own function equal	0 other functions, 0 change	?GetName@CAIStateGroup_MazeTutorialBattleUseShield@@SI?AVCCharString@@XZ	ai_brain_tables.obj	A
+008fdfa7	own function equal	0 other functions, 0 change	?GetName@CAIStateGroup_Guildmaster@@SI?AVCCharString@@XZ	ai_brain_tables.obj	A
+008fdfba	own function equal	0 other functions, 0 change	?GetName@CAIStateGroup_BriarRose@@SI?AVCCharString@@XZ	ai_brain_tables.obj	A
+008fdfcd	own function equal	0 other functions, 0 change	?GetName@CAIStateGroup_BriarRoseWillUse@@SI?AVCCharString@@XZ	ai_brain_tables.obj	A
+008fdff3	own function equal	0 other functions, 0 change	?GetName@CAIStateGroup_MinionBehaviourSad@@SI?AVCCharString@@XZ	ai_brain_tables.obj	
+008fe019	own function equal	0 other functions, 0 change	?GetName@CAIStateGroup_MinionBehaviourPodiumEmoteNeutral@@SI?AVCCharString@@XZ	ai_brain_tables.obj	A
+008fe036	own function equal	0 other functions, 0 change	?GetName@CAIStateGroup_MinionReactToBurglary@@SI?AVCCharString@@XZ	ai_brain_tables.obj	
+008fe049	own function equal	0 other functions, 0 change	?GetName@CAIStateGroup_MinionReactToTrespassing@@SI?AVCCharString@@XZ	ai_brain_tables.obj	A
+008fe05c	own function equal	0 other functions, 0 change	?GetName@CAIStateGroup_MinionReactToNoise@@SI?AVCCharString@@XZ	ai_brain_tables.obj	A
+008fe081	own function equal	0 other functions, 0 change	?GetName@CAIStateGroup_MinionReactToCrime@@SI?AVCCharString@@XZ	ai_brain_tables.obj	A
+008fe0a7	own function equal	0 other functions, 0 change	?GetName@CAIStateGroup_MinionReactToCrimeFromSleep@@SI?AVCCharString@@XZ	ai_brain_tables.obj	A
+008fe0ba	own function equal	0 other functions, 0 change	?GetName@CAIStateGroup_MinionReactToApology@@SI?AVCCharString@@XZ	ai_brain_tables.obj	A
+008fe0ee	own function equal	0 other functions, 0 change	?Init@CAIStateGroup_EnemyCreatureBase@@MAEXXZ	ai_brain_tables.obj	A
+008fe0ef	own function equal	0 other functions, 0 change	?IsRunnableLeaf@CAIStateGroup_EnemyCreatureBase@@MAE_NXZ	tc_register.obj	A
+008fe0f2	own function equal	0 other functions, 0 change	?OnActivateLeaf@CAIStateGroup_EnemyCreatureBase@@MAEXXZ	ai_brain_tables.obj	A
+008fe0f3	own function equal	0 other functions, 0 change	?CleanupLeaf@CAIStateGroup_EnemyCreatureBase@@MAEXXZ	ai_brain_tables.obj	A
+008fe0f4	own function equal	0 other functions, 0 change	?GetCombatProximity@CAIStateGroup_EnemyCreatureBase@@MBEMXZ	tc_register.obj	A
+008fe0fb	own function equal	0 other functions, 0 change	?GetCombatMinDistance@CAIStateGroup_EnemyCreatureBase@@MBEMXZ	ai_brain_tables.obj	A
+008fe102	own function equal	0 other functions, 0 change	?IsRequireDirectAwarenessOfThing@CAIStateGroup_EnemyCreatureBase@@MBE_NXZ	ai_brain_tables.obj	A
+008fe127	own function equal	0 other functions, 0 change	?GetName@CAIStateGroup_HoverWanderAroundThing@@SI?AVCCharString@@XZ	ai_brain_tables.obj	A
+008fe13a	own function equal	0 other functions, 0 change	?GetName@CAIStateGroup_HoverWander@@SI?AVCCharString@@XZ	ai_brain_tables.obj	A
+008fe14d	own function equal	0 other functions, 0 change	?GetName@CAIStateGroup_HoverAttack@@SI?AVCCharString@@XZ	ai_brain_tables.obj	A
+008fe16b	own function equal	0 other functions, 0 change	?GetName@CAIStateGroup_HoverAttackUnlessTargetIsFleeing@@SI?AVCCharString@@XZ	ai_brain_tables.obj	A
+008fe17e	own function equal	0 other functions, 0 change	?GetName@CAIStateGroup_HoverAllAroundTest@@SI?AVCCharString@@XZ	ai_brain_tables.obj	A
+008fe1a3	own function equal	0 other functions, 0 change	?GetName@CAIStateGroup_HoverKeepInArea@@SI?AVCCharString@@XZ	ai_brain_tables.obj	A
+008fe1b6	own function equal	0 other functions, 0 change	?GetName@CAIStateGroup_HoverAttackArea@@SI?AVCCharString@@XZ	ai_brain_tables.obj	A
+008fe1c9	own function equal	0 other functions, 0 change	?GetName@CAIStateGroup_HoverHornetQueenTakeDamage@@SI?AVCCharString@@XZ	ai_brain_tables.obj	A
+008fe1dc	own function equal	0 other functions, 0 change	?GetName@CAIStateGroup_HoverHornetQueen@@SI?AVCCharString@@XZ	ai_brain_tables.obj	A
+008fe1ef	own function equal	0 other functions, 0 change	?GetName@CAIStateGroup_MinionLeaveRegion@@SI?AVCCharString@@XZ	ai_brain_tables.obj	A
+008fe214	own function equal	0 other functions, 0 change	?GetName@CAIStateGroup_MinionMotherConsoleChild@@SI?AVCCharString@@XZ	ai_brain_tables.obj	A
+008fe239	own function equal	0 other functions, 0 change	?GetName@CAIStateGroup_CreatureAdvanceInCover@@SI?AVCCharString@@XZ	ai_brain_tables.obj	A
+008fe24c	own function equal	0 other functions, 0 change	?GetName@CAIStateGroup_CreatureRangedCombat2@@SI?AVCCharString@@XZ	ai_brain_tables.obj	A
+008fe25f	own function equal	0 other functions, 0 change	?GetName@CAIStateGroup_CreatureRangedCombatUseWillShield@@SI?AVCCharString@@XZ	ai_brain_tables.obj	A
+008fe288	own function equal	0 other functions, 0 change	?GetName@CAIStateGroup_TestTestTest@@SI?AVCCharString@@XZ	ai_brain_tables.obj	A
+008fe2ad	own function equal	0 other functions, 0 change	?GetName@CAIStateGroup_CreatureTakeCover@@SI?AVCCharString@@XZ	ai_brain_tables.obj	A
+008fe2d3	own function equal	0 other functions, 0 change	?GetName@CAIStateGroup_CreatureRangedCombatFireAtSpecificTargets@@SI?AVCCharString@@XZ	ai_brain_tables.obj	A
+008fe2e6	own function equal	0 other functions, 0 change	?GetName@CAIStateGroup_ReactToDeadLeader@@SI?AVCCharString@@XZ	ai_brain_tables.obj	A
+008fe2f9	own function equal	0 other functions, 0 change	?GetName@CAIStateGroup_CreatureGoUnderground@@SI?AVCCharString@@XZ	ai_brain_tables.obj	
+008fe31e	own function equal	0 other functions, 0 change	?GetName@CAIStateGroup_CreatureIdleUnderground@@SI?AVCCharString@@XZ	ai_brain_tables.obj	
+008fe348	own function equal	0 other functions, 0 change	?GetName@CAIStateGroup_CreatureSeekEnemyUnderground@@SI?AVCCharString@@XZ	ai_brain_tables.obj	A
+008fe35b	own function equal	0 other functions, 0 change	?GetName@CAIStateGroup_BoastingCrowdMember@@SI?AVCCharString@@XZ	ai_brain_tables.obj	
+008fe36e	own function equal	0 other functions, 0 change	?GetName@CAIStateGroup_OpinionReactionRoot@@SI?AVCCharString@@XZ	ai_brain_tables.obj	A
+008fe381	own function equal	0 other functions, 0 change	?GetName@CAIStateGroup_DeedReactionRoot@@SI?AVCCharString@@XZ	ai_brain_tables.obj	A
+008fe3a7	own function equal	0 other functions, 0 change	?GetName@CAIStateGroup_DeedReactionRootFromSleep@@SI?AVCCharString@@XZ	ai_brain_tables.obj	A
+008fe3ba	own function equal	0 other functions, 0 change	?GetName@CAIStateGroup_BeetleToggleHover@@SI?AVCCharString@@XZ	ai_brain_tables.obj	A
+008fe3df	own function equal	0 other functions, 0 change	?GetName@CAIStateGroup_BanditKingCharge@@SI?AVCCharString@@XZ	ai_brain_tables.obj	A
+008fe3f2	own function equal	0 other functions, 0 change	?GetName@CAIStateGroup_BanditKingLunge@@SI?AVCCharString@@XZ	ai_brain_tables.obj	A
+008fe405	own function equal	0 other functions, 0 change	?GetName@CAIStateGroup_BanditKingThrowWeapons@@SI?AVCCharString@@XZ	ai_brain_tables.obj	A
+008fe418	own function equal	0 other functions, 0 change	?GetName@CAIStateGroup_IceTrollIcicleAttack@@SI?AVCCharString@@XZ	ai_brain_tables.obj	A
+008fe42b	own function equal	0 other functions, 0 change	?GetName@CAIStateGroup_IceTrollPoundGroundAttack@@SI?AVCCharString@@XZ	ai_brain_tables.obj	A
+008fe43e	own function equal	0 other functions, 0 change	?GetName@CAIStateGroup_IceTrollIcicleAssault@@SI?AVCCharString@@XZ	ai_brain_tables.obj	A
+008fe451	own function equal	0 other functions, 0 change	?GetName@CAIStateGroup_ScorpionKing@@SI?AVCCharString@@XZ	ai_brain_tables.obj	A
+008fe464	own function equal	0 other functions, 0 change	?GetName@CAIStateGroup_VersusRockTroll@@SI?AVCCharString@@XZ	ai_brain_tables.obj	A
+008fe48a	own function equal	0 other functions, 0 change	?GetName@CAIStateGroup_VersusScorpionKing@@SI?AVCCharString@@XZ	ai_brain_tables.obj	A
+008fe49d	own function equal	0 other functions, 0 change	?GetName@CAIStateGroup_MinionFollowThing@@SI?AVCCharString@@XZ	ai_brain_tables.obj	A
+008fe4d5	own function equal	0 other functions, 0 change	?GetName@CAIStateGroup_StealStealableItem@@SI?AVCCharString@@XZ	ai_brain_tables.obj	A
+008fe4e8	own function equal	0 other functions, 0 change	?GetName@CAIStateGroup_RecoverStealableItem@@SI?AVCCharString@@XZ	ai_brain_tables.obj	A
+008fe4fb	own function equal	0 other functions, 0 change	?GetName@CAIStateGroup_CarryCrateAndFollow@@SI?AVCCharString@@XZ	ai_brain_tables.obj	A
+008fe50e	own function equal	0 other functions, 0 change	?GetName@CAIStateGroup_TavernServer@@SI?AVCCharString@@XZ	ai_brain_tables.obj	A
+008fe521	own function equal	0 other functions, 0 change	?GetName@CAIStateGroup_TavernKeeper@@SI?AVCCharString@@XZ	ai_brain_tables.obj	A
+008fe534	own function equal	0 other functions, 0 change	?GetName@CAIStateGroup_SleepOnFloor@@SI?AVCCharString@@XZ	ai_brain_tables.obj	
+008fe547	own function equal	0 other functions, 0 change	?GetName@CAIStateGroup_WhisperRetreat@@SI?AVCCharString@@XZ	ai_brain_tables.obj	A
+008fe55a	own function equal	0 other functions, 0 change	?GetName@CAIStateGroup_WhisperPotionCombat@@SI?AVCCharString@@XZ	ai_brain_tables.obj	A
+008fe56d	own function equal	0 other functions, 0 change	?GetName@CAIStateGroup_Thunder@@SI?AVCCharString@@XZ	ai_brain_tables.obj	A
+008fe5a5	own function equal	0 other functions, 0 change	?GetName@CAIStateGroup_Drunk@@SI?AVCCharString@@XZ	ai_brain_tables.obj	A
+008fe5ca	own function equal	0 other functions, 0 change	?GetName@CAIStateGroup_EatAtHome@@SI?AVCCharString@@XZ	ai_brain_tables.obj	A
+008fe603	own function equal	0 other functions, 0 change	?GetName@CAIStateGroup_ServeFoodAtHome@@SI?AVCCharString@@XZ	ai_brain_tables.obj	A
+008fe649	own function equal	0 other functions, 0 change	?GetName@CAIStateGroup_ServeFoodAtTavern@@SI?AVCCharString@@XZ	ai_brain_tables.obj	A
+008fe66e	own function equal	0 other functions, 0 change	?SetPlaceForSelf@CAIStateGroup_ServeFoodAtTavern@@MAE_NXZ	ai_brain_tables.obj	A
+008fe671	own function equal	0 other functions, 0 change	?GetName@CAIStateGroup_ScreamerPursueTarget@@SI?AVCCharString@@XZ	ai_brain_tables.obj	A
+008fe684	own function equal	0 other functions, 0 change	?GetName@CAIStateGroup_KrakenAttack@@SI?AVCCharString@@XZ	ai_brain_tables.obj	A
+008fe6a9	own function equal	0 other functions, 0 change	?GetName@CAIStateGroup_KrakenTentacleIdle@@SI?AVCCharString@@XZ	ai_brain_tables.obj	A
+008fe6ce	own function equal	0 other functions, 0 change	?GetName@CAIStateGroup_KrakenTentacleRise@@SI?AVCCharString@@XZ	ai_brain_tables.obj	A
+008fe6f3	own function equal	0 other functions, 0 change	?GetName@CAIStateGroup_KrakenTentacleAttack@@SI?AVCCharString@@XZ	ai_brain_tables.obj	A
+008fe718	own function equal	0 other functions, 0 change	?GetName@CAIStateGroup_WifeGiveYouGift@@SI?AVCCharString@@XZ	ai_brain_tables.obj	A
+008fe73d	own function equal	0 other functions, 0 change	?GetName@CAIStateGroup_OpenAndCloseShop@@SI?AVCCharString@@XZ	ai_brain_tables.obj	A
+008fe778	own function equal	0 other functions, 0 change	?GetName@CAIStateGroup_ShopkeeperWatchPlayer@@SI?AVCCharString@@XZ	ai_brain_tables.obj	A
+008fe78b	own function equal	0 other functions, 0 change	?GetName@CAIStateGroup_SetupWares@@SI?AVCCharString@@XZ	ai_brain_tables.obj	A
+008fe7d5	own function equal	0 other functions, 0 change	?PutWeaponAway@CAIStateGroup_BanditPlayDice@@MAE_NXZ	ai_brain_tables.obj	A
+008fe7dd	own function equal	0 other functions, 0 change	?GetName@CAIStateGroup_BanditPlot@@SI?AVCCharString@@XZ	ai_brain_tables.obj	A
+008fe802	own function equal	0 other functions, 0 change	?PutWeaponAway@CAIStateGroup_BanditPlot@@MAE_NXZ	ai_brain_tables.obj	A
+008fe805	own function equal	0 other functions, 0 change	?GetName@CAIStateGroup_MinionGuardGreetPlayer@@SI?AVCCharString@@XZ	ai_brain_tables.obj	A
+008fe82a	own function equal	0 other functions, 0 change	?GetName@CAIStateGroup_MinionGuardBribed@@SI?AVCCharString@@XZ	ai_brain_tables.obj	A
+008fe84f	own function equal	0 other functions, 0 change	?GetName@CAIStateGroup_ApprenticeHero@@SI?AVCCharString@@XZ	ai_brain_tables.obj	A
+008fe87c	own function equal	0 other functions, 0 change	?IsTimingCritical@CAIStateGroup_ApprenticeHero@@MBE_NXZ	ai_brain_tables.obj	A
+008fe893	own function equal	0 other functions, 0 change	?GetName@CAIStateGroup_SkillPractice@@SI?AVCCharString@@XZ	ai_brain_tables.obj	A
+008fe8b8	own function equal	0 other functions, 0 change	?GetName@CAIStateGroup_OnHeroPush@@SI?AVCCharString@@XZ	ai_brain_tables.obj	A
+008fe8dd	own function equal	0 other functions, 0 change	?GetName@CAIStateGroup_AvoidRegionExit@@SI?AVCCharString@@XZ	ai_brain_tables.obj	A
+008fe902	own function equal	0 other functions, 0 change	?GetName@CAIStateGroup_SummonerLightningAttack@@SI?AVCCharString@@XZ	ai_brain_tables.obj	A
+008fe915	own function equal	0 other functions, 0 change	?GetName@CAIStateGroup_SummonerCharge@@SI?AVCCharString@@XZ	ai_brain_tables.obj	A
+008fe928	own function equal	0 other functions, 0 change	?GetName@CAIStateGroup_SummonerSummon@@SI?AVCCharString@@XZ	ai_brain_tables.obj	A
+008fe93b	own function equal	1 other functions, 1 change	??1CAIStateGroupInfo@@QAE@XZ	ai_brain_tables.obj	
+008fe971	own function equal	0 other functions, 0 change	??0?$CIntelligentPointer@VCThingDeadCreature@@@@QAE@XZ	ai_brain_tables.obj	
+008fe983	own function equal	0 other functions, 0 change	??0?$CIntelligentPointer@$$CBVCThingTrackNode@@@@QAE@XZ	ai_brain_tables.obj	
+008fe995	own function equal	0 other functions, 0 change	??0?$CIntelligentPointer@VCVillageTaskTorch@@@@QAE@XZ	ai_brain_tables.obj	
+008fe9a7	own function equal	0 other functions, 0 change	??0?$CIntelligentPointer@VCVillageTaskPatrol@@@@QAE@XZ	ai_brain_tables.obj	
+008fe9b9	own function equal	0 other functions, 0 change	??0?$CIntelligentPointer@VCVillageTaskSecuritySweep@@@@QAE@XZ	ai_brain_tables.obj	
+008fe9cb	own function equal	0 other functions, 0 change	??0?$CIntelligentPointer@VCVillageTaskPickCrops@@@@QAE@XZ	ai_brain_tables.obj	
+008fe9dd	own function equal	0 other functions, 0 change	??0?$CIntelligentPointer@VCVillageTaskHorn@@@@QAE@XZ	ai_brain_tables.obj	
+008fe9ef	own function equal	0 other functions, 0 change	??0?$CIntelligentPointer@VCVillageTaskCarryCrate@@@@QAE@XZ	ai_brain_tables.obj	
+008fea01	own function equal	0 other functions, 0 change	??0?$CIntelligentPointer@VCVillageTaskCrowd@@@@QAE@XZ	ai_brain_tables.obj	
+008fea13	own function equal	0 other functions, 0 change	??0?$CIntelligentPointer@$$CBVCMessageEvent@@@@QAE@XZ	ai_brain_tables.obj	
+008fec7d	own function equal	0 other functions, 0 change	?IsTimingCritical@CAIStateGroup_MinionReactToPlayerInteraction@@UBE_NXZ	ai_brain_tables.obj	A
+008ff071	own function equal	0 other functions, 0 change	?AllowPriorityOverlap@CAIStateGroup_MinionWatchFires@@UAE_NXZ	ai_brain_tables.obj	A
+008ff26b	own function equal	0 other functions, 0 change	?IsStateGroupStillValid@CAIStateGroup_MinionSitOnSeatBase@@MBE_NXZ	ai_brain_tables.obj	A
+008ff26e	own function equal	0 other functions, 0 change	?IsOwnerSubjectToRegulation@CAIStateGroup_MinionSitOnSeatBase@@MBE_NXZ	ai_brain_tables.obj	A
+008ff2cd	own function equal	0 other functions, 0 change	?IsOwnerSubjectToRegulation@CAIStateGroup_MinionSitAtInn@@MBE_NXZ	ai_brain_tables.obj	A
+008ff36c	own function equal	0 other functions, 0 change	?AllowPriorityOverlap@CAIStateGroup_MinionSitAtHome@@UAE_NXZ	ai_brain_tables.obj	A
+008ff3af	own function equal	0 other functions, 0 change	?AllowPriorityOverlap@CAIStateGroup_SitRoundCampfire@@UAE_NXZ	ai_brain_tables.obj	A
+0090002c	own function equal	0 other functions, 0 change	?IsWorkCandle@CAIStateGroup_LightHomeCandle@@MAE_NXZ	ai_brain_tables.obj	A
+0090005d	own function equal	0 other functions, 0 change	?IsWorkCandle@CAIStateGroup_LightWorkCandle@@MAE_NXZ	ai_brain_tables.obj	A
+009000ef	own function equal	0 other functions, 0 change	?AllowPriorityOverlap@CAIStateGroup_WanderAroundShops@@UAE_NXZ	ai_brain_tables.obj	A
+00900216	own function equal	0 other functions, 0 change	?IsStateGroupStillValid@CAIStateGroup_SitInPub@@MBE_NXZ	ai_brain_tables.obj	
+00900381	own function equal	0 other functions, 0 change	?IsTimingCritical@CAIStateGroup_TrollBase@@UBE_NXZ	ai_brain_tables.obj	A
+009006be	own function equal	0 other functions, 0 change	?IsTimingCritical@CAIStateGroup_JackDragon@@UBE_NXZ	ai_brain_tables.obj	A
+009007a8	own function equal	0 other functions, 0 change	?IsTimingCritical@CAIStateGroup_MazeDefensiveMeleeCombat@@UBE_NXZ	ai_brain_tables.obj	A
+009009cb	own function equal	0 other functions, 0 change	?InitLeaf@CAIStateGroupBehaviourBase@@MAEXXZ	ai_brain_tables.obj	A
+009009cc	own function equal	0 other functions, 0 change	?OnActivateLeaf@CAIStateGroupBehaviourBase@@MAEXXZ	ai_brain_tables.obj	A
+009009cd	own function equal	0 other functions, 0 change	?CleanupLeaf@CAIStateGroupBehaviourBase@@MAEXXZ	ai_brain_tables.obj	A
+00900c13	own function equal	0 other functions, 0 change	?IsCombatStateGroup@CAIStateGroup_HoverWander@@UBE_NXZ	ai_brain_tables.obj	A
+00900c16	own function equal	0 other functions, 0 change	?IsRunnable@CAIStateGroup_HoverWander@@UAE_NXZ	ai_brain_tables.obj	A
+00900c4d	own function equal	0 other functions, 0 change	?IsCombatStateGroup@CAIStateGroup_HoverAttack@@UBE_NXZ	ai_brain_tables.obj	A
+00900c88	own function equal	0 other functions, 0 change	?IsCombatStateGroup@CAIStateGroup_HoverAttackUnlessTargetIsFleeing@@UBE_NXZ	ai_brain_tables.obj	A
+00900d03	own function equal	0 other functions, 0 change	?IsCombatStateGroup@CAIStateGroup_HoverKeepInArea@@UBE_NXZ	ai_brain_tables.obj	A
+00900d3a	own function equal	0 other functions, 0 change	?IsCombatStateGroup@CAIStateGroup_HoverAttackArea@@UBE_NXZ	ai_brain_tables.obj	A
+00900d75	own function equal	0 other functions, 0 change	?IsCombatStateGroup@CAIStateGroup_HoverHornetQueenTakeDamage@@UBE_NXZ	ai_brain_tables.obj	A
+00901561	own function equal	0 other functions, 0 change	?IsTimingCritical@CAIStateGroup_StealStealableItem@@UBE_NXZ	ai_brain_tables.obj	A
+00901697	own function equal	0 other functions, 0 change	?IsTimingCritical@CAIStateGroup_CarryCrateAndFollow@@UBE_NXZ	ai_brain_tables.obj	A
+0090188b	own function equal	0 other functions, 0 change	?IsCombatStateGroup@CAIStateGroup_WhisperRetreat@@UBE_NXZ	ai_brain_tables.obj	A
+009018ec	own function equal	0 other functions, 0 change	?IsCombatStateGroup@CAIStateGroup_Thunder@@UBE_NXZ	ai_brain_tables.obj	A
+00901a2a	own function equal	0 other functions, 0 change	?SetPlaceForSelf@CAIStateGroup_ServeFoodAtHome@@MAE_NXZ	ai_brain_tables.obj	A
+009021da	own function equal	0 other functions, 0 change	?AllowPriorityOverlap@CAIStateGroup_MinionSitOutside@@UAE_NXZ	ai_brain_tables.obj	A
+00902ca7	own function equal	0 other functions, 0 change	?GetBuilding@CAIStateGroup_ServeFoodAtHome@@MAEPAVCThingBuilding@@XZ	ai_brain_tables.obj	A
+00902cdc	own function equal	0 other functions, 0 change	?GetBuilding@CAIStateGroup_ServeFoodAtTavern@@MAEPAVCThingBuilding@@XZ	ai_brain_tables.obj	A
+00902f92	own function equal	0 other functions, 0 change	?IsTimingCritical@CAIStateGroup_CreatureUseCoverBase@@UBE_NXZ	ai_brain_tables.obj	A
+00902f9a	own function equal	0 other functions, 0 change	?ProcessCoverThingList@CAIStateGroup_CreatureUseCoverBase@@MAEXAAV?$vector@PAVCThing@@V?$allocator@PAVCThing@@@std@@@std@@@Z	ai_brain_tables.obj	A
+00903043	own function equal	0 other functions, 0 change	?IsTimingCritical@CAIStateGroup_JackOfBladesBase@@UBE_NXZ	ai_brain_tables.obj	A
+00903046	own function equal	3 other functions, 1 change	??1CAIStateGroup_JackOfBladesBase@@UAE@XZ	ai_brain_tables.obj	
+0090313b	own function equal	0 other functions, 0 change	?IsTimingCritical@CAIStateGroup_HoverHornetQueen@@UBE_NXZ	ai_brain_tables.obj	A
+00903151	own function equal	0 other functions, 0 change	?IsCombatStateGroup@CAIStateGroup_CreatureAdvanceInCover@@UBE_NXZ	ai_brain_tables.obj	A
+00903158	own function equal	0 other functions, 0 change	?IsRequireDirectAwarenessOfThing@CAIStateGroup_CreatureAdvanceInCover@@MBE_NXZ	ai_brain_tables.obj	A
+0090316d	own function equal	0 other functions, 0 change	?IsCombatStateGroup@CAIStateGroup_CreatureTakeCover@@UBE_NXZ	ai_brain_tables.obj	A
+009031d7	own function equal	0 other functions, 0 change	?IsCombatStateGroup@CAIStateGroup_WhisperPotionCombat@@UBE_NXZ	ai_brain_tables.obj	A
+009031f3	own function equal	0 other functions, 0 change	?IsRequireDirectAwarenessOfThing@CAIStateGroup_CreatureFindCover@@UBE_NXZ	ai_brain_tables.obj	A
+00cbe09a	own function equal	2 other functions, 1 change	??0CWideScreenMagicPauseEntities@@QAE@AAVCGameScriptInterfaceBase@@@Z	dene_scripting_tools.obj	
+00cbe0b3	own function equal	1 other functions, 1 change	??1CWideScreenMagicPauseEntities@@QAE@XZ	dene_scripting_tools.obj	
+00cbfab8	own function equal	0 other functions, 0 change	?SetScriptActiveStatus@@YIXABVCCharString@@W4EScriptActiveStatus@@@Z	dene_scripting_tools.obj	A
+00cd1fb1	own function equal	1 other functions, 0 change	??A?$vector@VCScriptThing@@V?$allocator@VCScriptThing@@@std@@@std@@QAEAAVCScriptThing@@I@Z	dene_scripting_tools.obj	A
+00cd2395	own function equal	0 other functions, 0 change	??0?$pair@$$CBHVCCharString@@@std@@QAE@ABU01@@Z	-	A
+00cd27b4	own function equal	1 other functions, 1 change	@FableDestVal_00cd27b4@4	-	
+00cd2b78	own function equal	0 other functions, 0 change	??0CClass_00cd2b78@@QAE@ABUCAllocator@@@Z	-	
+00cd2d28	own function equal	0 other functions, 0 change	?Init@T@@QAEPAU1@H@Z	-	
+00cd2e2d	own function equal	0 other functions, 0 change	??0CStringOwner_00cd2e2d@@QAE@XZ	-	
