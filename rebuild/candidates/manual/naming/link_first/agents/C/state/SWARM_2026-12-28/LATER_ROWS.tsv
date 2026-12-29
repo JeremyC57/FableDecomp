@@ -106,3 +106,11 @@ fable_string.h:675	comment "declaration only, no row defines it" is out of date 
 00757870 00757930 0088ba40 00829d90 008326a0 008b7ed0 007ba8c0 00807b70 008275b0 00856e50	local classes with a shared header, as at HEAD (README of C_NTEXT_9): declarations behind switches, then the shared headers	C_NTEXT_9
 006a2ba0	uncalled constructor (37 bytes, tc_carrying.cpp) stands under the name of 004a9730; another function, name open: no fitting class in the PDBs	C_NIPT2_1 left it out 29 Dec
 0080e060 0080df90 0080e2f0 0080e2a0	take engine/CIsFirstElementEqualTo.h (C_NIPT2_1)	-
+0080e060 0080df90 0080e2f0 0080d750	write the class CIsFirstElementEqualTo of tcd_explosion.cpp themselves; it stands in engine/CIsFirstElementEqualTo.h now. Tried: all four compile with it and keep their lengths (291, 87, 182, 243 bytes)	C_NIPT2_1
+0080e2a0	the same class, written in the row (C_NTEXT_9 as well); take engine/CIsFirstElementEqualTo.h	C_NIPT2_1
+006a2ba0	has the name of the copy constructor of CIntelligentPointer<CThing>, whose only home is 0x004A9730 (19 callers); no caller, unit tc_carrying.cpp; no class of the PDBs whose first member or base is that pointer has such a constructor there (main, 29 Dec 15:1x). HEAD's text stays, the name is open	C_NIPT2_1
+0079c880	later	A 29 Dec: unused copy of 00655318 (constructor of CIntelligentPointer<CParticleEmitter>) differs from its home; let it go when a kit opens the row; same in 0079cf30 0079d020
+007a4140	later	A 29 Dec: README wording of C_NTEXT_9: the call of 007a3b60 stands at 007a4040 in 007a3fa0; 007a4140 reaches it through that copy. Look at the comment of the row when a kit opens it
+004321e0	keeps HEAD text: thin row of 004321f0 would show the copy of 00431ed0 (105 bytes, forced inline CParentDefClassBase::operator=); HEAD object calls its own wrong copy of 004321f0 (2031 v 2117); needs a form that gives both	C_NCURE_18
+005954ad	keeps HEAD text: ??_GCObserver 0052e2f0: Fable.exe calls ~set 0052e1e0, the copy ~_Rb_tree; with 00532d90	C_NCURE_18
+0042a168	later	A 29 Dec: 16 rows (list in C_NR407_1 DIFFCOPY_OK.txt) hold unused speed-mode copies of _List_base<long>::clear; cure when a kit opens one of them

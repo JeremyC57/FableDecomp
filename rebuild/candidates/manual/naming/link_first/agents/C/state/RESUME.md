@@ -1146,3 +1146,13 @@ Owner's words: "stop kit work until all preparation is done, then do kit work so
 - C_NR3P3_1 rebuilt sha 36f77e45 (binding cure), EXPECTED_ADD two lines ok; C_NIPT2_1 lists ok 14:05, agent a47950 also makes swarm/kitwork/AHEAD.md (lists ahead for lane 2).
 - 14:40 C_NTEXT_9 (113) ACCEPTED sha 52473ab2, gate by agent a0389bf4f522489c5; store afterwards.
 - 14:40 C_NTEXT_2 (93, B2) all texts + header CParticleConstraintDebugLine.h ACCEPTED, ready to build.
+- 14:50 C_NR3P3_1: comment reworded, gate once more (agent a3d59); then store.sh with FORCE_NEWDIFF_READ=1 SHIP_LOCALMODEL_OK=1. C_COMPDELETE_1 (18) accepted sha df9900d4, gate runs (workflow). A: static_callee in respell_batch fc669d3833. Watchers bbhlnut4b, bw19hfard (828).
+- 14:55 C_COMPDELETE_1 stored ce2f27ca28 + announced; waits for A (then landed.sh; C_NCURE_18 depends on it).
+- 15:2x C_NTEXT_9 (2f306a16cd) and C_NR3P3_1 (16f9947b61) stored + announced; wait for A with C_COMPDELETE_1. After each landing: landed.sh, marker (C_NHARD_2 waits for C_NR3P3_1, C_NCURE_18 for C_COMPDELETE_1, C_NIPT2_2 for C_NTEXT_9). announce.sh reads lane 1 wording; kitcheck.sh NOFETCH=1 for agents.
+- 15:03 C_COMPDELETE_1 LANDED 5d8fb26aa2, landed.sh runs. C_NR407_1 accepted, gate by agent ab884. Workflow builds C_NFAULT_1 (a4922) and C_NTEXT_10 (aa923); C_NIPT2_1 by a47950.
+- 15:04 real: C_COMPDELETE_1 LANDED 5d8fb26aa2, compared, claims done, census filled (landed.sh)
+- 15:06 C_COMPDELETE_1 landed, landed.sh done, marker set, folders deleted (delchk 0). C_NTEXT_9 queued e701163a7f. C_NIPT2_1 lists+texts accepted, builds. Watchers bgfltg1ud (nextres), b0621slpl (830). B2 told 15:12.
+- 15:23 real: C_NTEXT_9 LANDED e8f365da8d, compared, claims done, census filled (landed.sh)
+- 15:25 C_NTEXT_9 LANDED e8f365da8d (refill done, folders deleted). C_NR407_1 stored 11cc27805c + announced. C_NSOUND_2 (76) + C_NSOUND_3 (64) ACCEPTED (texts, 28 header diffs), claims written; draftread/ has them. Watchers biwbgw99b, b792dvehg (832).
+- 15:26 real: C_NR3P3_1 LANDED a032c31571, compared, claims done, census filled (landed.sh)
+- 15:27 C_NR3P3_1 LANDED a032c31571, refill done, marker, folders deleted. C_NFAULT_1 (6) accepted 7adbe9aa80, gate by a4922. C_NCURE_18: table line __real@3f666666 wrong (01253af0 right; 0125fedc = NUMBER_OF_SECONDS_TO_WAIT_FOR_PARTICLE_TO_CREATE), 006e11f0 joins; 005954ad + 004321e0 keep HEAD's text. a47950 later makes kitwork/REAL_LITERALS.tsv. Watchers b7gucc95l, b792dvehg.
