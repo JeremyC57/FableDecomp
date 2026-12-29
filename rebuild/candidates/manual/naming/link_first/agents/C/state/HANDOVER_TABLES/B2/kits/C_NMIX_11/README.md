@@ -1,6 +1,6 @@
 # C_NMIX_11: 48 rows get their real names; their local class models give way to the shared headers
 
-Account C kit, made on C's second machine. 48 rows, 48 tests, 3 shared headers, each with one new switch that is off by default. No own function changes a byte. Built with VC7.1 RTM (cl 13.10.3077) at 232616bbcf, gated at GATEDSHA.
+Account C kit, made on C's second machine. 48 rows, 48 tests, 3 shared headers, each with one new switch that is off by default. No own function changes a byte. Built with VC7.1 RTM (cl 13.10.3077) at 232616bbcf, gated at d11b1e0d51.
 
 **Used copies that differ from their home** (all 48 rows, trial objects)
 
