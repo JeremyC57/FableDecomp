@@ -1,6 +1,8 @@
-# C_GETSUBDEF_3 (lane 3), 28 December
-- C_GETSUBDEF_1 has landed; PIN and wt_cb3_t at 6abb1be221. BASE.tsv holds at that head (18 of 18 ok).
-- All checks on that head passed once (sh2/g3d, 6b clashes 0). Then local classes were replaced by shared headers in 8 rows (hn/gs3/var.py, adopt.py; sources before: hn/gs3/before), each EQUAL in a single compile. All checks again: `chkkit.sh C_GETSUBDEF_3 sh2/g3f nohdr`, end word sh2/g3f/done. The header diffs and off.out of sh2/g3d stay valid (0 readers differ).
-- `sd6b.out` reads an old tree (wt_gen) and shows clashes with 005cbc36 that are gone; only `sd6b_t.out` counts.
-- Tests: hn/tests7.py (old text hn/tests7.before_swarm.py) -> hn/mkt.py; 0041e6d3 by hn/own_0041e6d3/make.py (landed logic test + own-object test; mkt.py does not write it), its error control rt41.sh.
-- rt2 command: swarm/state/rt2_C_GETSUBDEF_3.sh OUT [rows]. Head pairs: sh2/hp_C_GETSUBDEF_3 (HEAD_PAIRS.tsv, HEAD_PAIRS_CONTROL.txt go into the kit's logs after the build).
+# C_GETSUBDEF_3 (lane 3), 29 December, 00:10: READY TO BUILD, nothing built
+- Base 6abb1be221 (PIN, holds C_GETSUBDEF_1). BASE.tsv: 18 of 18 equal at that head.
+- Input lanes/CB3/in/C_GETSUBDEF_3, README lanes/CB3/sh2/README_C_GETSUBDEF_3.md, header diffs swarm/hdr/C_GETSUBDEF_3 (text as in in/KIT/hdr since 20:42).
+- Checks on the final sources: sh2/g3f (all parts; done); header readers sh2/g3d/off.out; tests d1/pt_C_GETSUBDEF_3.log; error control sh2/g3e/rt2.out, sh2/g3f/rt2_1f30.out, hn/own_0041e6d3/rt41.out; used copies sh2/ut3_n.out and ut3_h.out; HEAD pairs sh2/hp_C_GETSUBDEF_3.
+- `sd6b.out` in these folders reads an old tree (wt_gen): its clashes with 005cbc36 are void, `sd6b_t.out` counts.
+- Tests: hn/tests7.py -> hn/mkt.py; 0041e6d3 only by hn/own_0041e6d3/make.py (landed logic test + own-object part).
+- Eight rows use shared headers in place of local classes now (sources before: hn/gs3/before; list and what stays: README section 3).
+- FINISH: ticket lane3; start sh2/afterg3.sh (written, never run) as in HOWTO step 7; read C_GETSUBDEF_3.pk5.txt; fill @BUILT@ in the README; put HEAD_PAIRS.tsv and HEAD_PAIRS_CONTROL.txt from sh2/hp_C_GETSUBDEF_3 into the kit's logs; close.sh; give the ticket back.
