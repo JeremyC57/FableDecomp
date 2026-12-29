@@ -850,12 +850,9 @@ row_object	must_stand_before	function	behaviour_of_the_copy	name_used
 00b38bb0	00b33b50	?_M_insert_overflow@?$vector@V?$CCountedPointer@VCEnginePrimitiveManager@@@@V?$allocator@V?$CCountedPointer@VCEnginePrimitiveManager@@@@@std@@@std@@IAEXPAV?$CCountedPointer@VCEnginePrimitiveManager@@@@ABV3@ABU__false_type@2@I_N@Z	same	True
 00b3ea70	00b3cb30	??0?$vector@VCTextureManagerPoolInfo@@V?$allocator@VCTextureManagerPoolInfo@@@std@@@std@@QAE@I@Z	same	False
 00b59730	00b3eca0	??_GCEngineComponent@@UAEPAXI@Z	same	False
-00b495c0	00b46660	?Alloc@?$CDynamicObjectHeap@$0M@$0BA@@@QAEPAXJ@Z	same	False
-00b49610	00b47bc0	?Alloc@?$CDynamicObjectHeap@$0EI@$0BA@@@QAEPAXJ@Z	same	False
-00b49610	00b47fd0	?Alloc@?$CDynamicObjectHeap@$0EI@$0BA@@@QAEPAXJ@Z	same	False
-00b496b0	00b48be0	??_G?$CDynamicObjectHeap@$0M@$0BA@@@UAEPAXI@Z	same	False
-00b496e0	00b48cb0	??_G?$CDynamicObjectHeap@$0EI@$0BA@@@UAEPAXI@Z	same	False
-00b49710	00b48d80	??_G?$CDynamicObjectHeap@$0DI@$0BA@@@UAEPAXI@Z	same	False
+00b48be0	00b46660	?Alloc@?$CDynamicObjectHeap@$0M@$0BA@@@QAEPAXJ@Z	same	False
+00b48cb0	00b47bc0	?Alloc@?$CDynamicObjectHeap@$0EI@$0BA@@@QAEPAXJ@Z	same	False
+00b48cb0	00b47fd0	?Alloc@?$CDynamicObjectHeap@$0EI@$0BA@@@QAEPAXJ@Z	same	False
 00b564c0	00b52250	??1CVertexBufferWin32@@UAE@XZ	differs	True
 00b7edf0	00b76bc0	?resize@?$vector@UCPreTransposedBoneMatrix@@V?$allocator@UCPreTransposedBoneMatrix@@@std@@@std@@QAEXIABUCPreTransposedBoneMatrix@@@Z	same	True
 00b7edf0	00b77370	?resize@?$vector@UCPreTransposedBoneMatrix@@V?$allocator@UCPreTransposedBoneMatrix@@@std@@@std@@QAEXIABUCPreTransposedBoneMatrix@@@Z	same	True

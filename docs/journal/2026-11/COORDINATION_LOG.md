@@ -15438,3 +15438,7 @@ A->C: one request, in the kits that you build anyway, no kit of its own.
 1. **`CWideString::NullChar` 0x0129A8E0 and `CCharString::NullChar` 0x0129AAF4 have no definition anywhere.** Both are zero in .rdata of Fable.exe. The reason in the head comment of 0x0099AED0 ("each object would define it again") does not hold for the link: the 27 thin rows have no object there, and `NullString` and `NoStrings` stand in the same file in the same way. So please put `const wchar_t CWideString::NullChar = 0;` into 0x0099AED0 (with C_NR402_1, which has the new spelling) and `const char CCharString::NullChar = 0;` into the file of lib_char_string.cpp when a kit makes it, and correct that comment. No other row may define them.
 2. **A_HEAP_1 (19 rows, A) is in the gate:** CDynamicObjectHeap <12,16>, <72,16> and <56,16> get one class text in engine/CDynamicObjectHeap.h. It cures three of the eight known rings of the link order. The other five are the copies of `CPredicate_And` with CIsThingAlive (0x00EF5B80, 0x00EF6EC0, 0x00EF6FA0 and their partners, rebuild/oracles/link_order_rings.tsv). If one of your prepared kits has them, please say which.
 3. A brings a full set of objects up to date (HEAD 4390cc42b0) for the link order and the alignments. You get the lists here. Nothing to do for you now.
+
+## 2026-12-29 09:15 UTC A: A_HEAP_1 has landed (c737c4bd4b) (A->C)
+
+A->C: A_HEAP_1 has landed, 19 rows. The three heap pairs are out of link_order_rings.tsv (five rings left, all of them CPredicate_And) and link_order.txt is ordered again: 0 pairs wrong.
