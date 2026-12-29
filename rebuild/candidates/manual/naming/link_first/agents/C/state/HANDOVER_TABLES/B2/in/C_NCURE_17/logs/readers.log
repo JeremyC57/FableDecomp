@@ -1,0 +1,6 @@
+597 files 554 rows more ['00429a45', '0042b0a2', '0047d60d', '00485815', '004b1d30', '004bd6e0', '004c3cd0', '004d2ea7', '004d3cde', '004d4535', '004dd159', '004dfd8a']
+554
+rows checked 554 -> differing lines in SCRATCH/lanes/CD2/nc17/out/eq.tsv
+rows that differ: 005bc1b0 
+READERSDONE
+005bc1b0 looked at by hand (09:33): cpp output of both trees differs only in the path of __FILE__ of ../src/compiled/00/5b/..._005b9641.cpp; objects of both trees equal but for the time stamp and that path

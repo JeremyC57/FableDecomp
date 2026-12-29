@@ -1,0 +1,3 @@
+00846100	CCreatureAction_WearGameObject	-	no header:	-
+00846410	CCreatureAction_Undress	-	no header:	-
+00859ef0	CThingFilter_IsValidCombatSpline	8	no header:	-
