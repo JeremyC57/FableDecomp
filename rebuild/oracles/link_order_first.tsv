@@ -118,7 +118,7 @@ row_object	must_stand_before	function	behaviour_of_the_copy	name_used
 00479ff3	00479ef4	?resize@?$vector@VCAppearanceModifierScalingDef@@V?$allocator@VCAppearanceModifierScalingDef@@@std@@@std@@QAEXIABVCAppearanceModifierScalingDef@@@Z	same	True
 0047a452	0047a2f5	?erase@?$vector@VCAbilityTrackDef@@V?$allocator@VCAbilityTrackDef@@@std@@@std@@QAEPAVCAbilityTrackDef@@PAV3@0@Z	same	True
 0047a407	0047a2f5	?resize@?$vector@VCAbilityTrackDef@@V?$allocator@VCAbilityTrackDef@@@std@@@std@@QAEXIABVCAbilityTrackDef@@@Z	same	True
-0099b4d0	0047a9f0	?UnassignString@CWideString@@IAEXXZ	same	True
+0099aed0	0047a9f0	?UnassignString@CWideString@@IAEXXZ	same	True
 0047bb90	0047a9f0	??0?$vector@VCHeroLogBookEntry@CHeroLogBook@@V?$allocator@VCHeroLogBookEntry@CHeroLogBook@@@std@@@std@@QAE@ABV01@@Z	same	True
 00485657	0047d60d	??$SetDynamicCast@$$CBVCDefClassBase@@@?$CDefPointer@$$CBVCCreatureDef@@@@QAEXABV?$CDefPointer@$$CBVCDefClassBase@@@@@Z	same	False
 00485dbc	0047e651	?_M_insert_overflow@?$vector@PAVCComponent@NUISystem@@V?$allocator@PAVCComponent@NUISystem@@@std@@@std@@IAEXPAPAVCComponent@NUISystem@@ABQAV34@ABU__true_type@2@I_N@Z	same	True
@@ -7409,9 +7409,6 @@ row_object	must_stand_before	function	behaviour_of_the_copy	name_used
 00479449	00684610	?push_back@?$list@VCOpinionTransientOffset@@V?$allocator@VCOpinionTransientOffset@@@std@@@std@@QAEXABVCOpinionTransientOffset@@@Z	same	True
 0047b3e0	0047c8c0	??E?$_Rb_tree_iterator@U?$pair@$$CBW4ECategory@CHeroLogBookEntry@CHeroLogBook@@V?$vector@VCHeroLogBookEntry@CHeroLogBook@@V?$allocator@VCHeroLogBookEntry@CHeroLogBook@@@std@@@std@@@std@@U?$_Nonconst_traits@U?$pair@$$CBW4ECategory@CHeroLogBookEntry@CHeroLogBook@@V?$vector@VCHeroLogBookEntry@CHeroLogBook@@V?$allocator@VCHeroLogBookEntry@CHeroLogBook@@@std@@@std@@@std@@@2@@std@@QAEAAU01@XZ	same	True
 0047b760	0047c8c0	??F?$_Rb_tree_iterator@U?$pair@$$CBW4ECategory@CHeroLogBookEntry@CHeroLogBook@@V?$vector@VCHeroLogBookEntry@CHeroLogBook@@V?$allocator@VCHeroLogBookEntry@CHeroLogBook@@@std@@@std@@@std@@U?$_Nonconst_traits@U?$pair@$$CBW4ECategory@CHeroLogBookEntry@CHeroLogBook@@V?$vector@VCHeroLogBookEntry@CHeroLogBook@@V?$allocator@VCHeroLogBookEntry@CHeroLogBook@@@std@@@std@@@std@@@2@@std@@QAEAAU01@XZ	same	True
-0099b510	0099be70	??1CWideString@@QAE@XZ	same	True
-0099b510	0099bf30	??1CWideString@@QAE@XZ	same	True
-0099b510	0099bff0	??1CWideString@@QAE@XZ	same	True
 0047ba00	0058f016	?find@?$_Rb_tree@JU?$pair@$$CBJJ@std@@U?$_Select1st@U?$pair@$$CBJJ@std@@@2@U?$less@J@2@V?$allocator@U?$pair@$$CBJJ@std@@@2@@std@@QAE?AU?$_Rb_tree_iterator@U?$pair@$$CBJJ@std@@U?$_Nonconst_traits@U?$pair@$$CBJJ@std@@@2@@2@ABJ@Z	same	False
 0047ba00	005907ab	?find@?$_Rb_tree@JU?$pair@$$CBJJ@std@@U?$_Select1st@U?$pair@$$CBJJ@std@@@2@U?$less@J@2@V?$allocator@U?$pair@$$CBJJ@std@@@2@@std@@QAE?AU?$_Rb_tree_iterator@U?$pair@$$CBJJ@std@@U?$_Nonconst_traits@U?$pair@$$CBJJ@std@@@2@@2@ABJ@Z	same	False
 0047ba00	00590f0b	?find@?$_Rb_tree@JU?$pair@$$CBJJ@std@@U?$_Select1st@U?$pair@$$CBJJ@std@@@2@U?$less@J@2@V?$allocator@U?$pair@$$CBJJ@std@@@2@@std@@QAE?AU?$_Rb_tree_iterator@U?$pair@$$CBJJ@std@@U?$_Nonconst_traits@U?$pair@$$CBJJ@std@@@2@@2@ABJ@Z	same	False
@@ -11166,7 +11163,7 @@ row_object	must_stand_before	function	behaviour_of_the_copy	name_used
 0098ffa0	00990d60	??$__distance@U?$_Rb_tree_iterator@U?$pair@$$CBKPAVCFileObject@CThreadedFileManager@@@std@@U?$_Nonconst_traits@U?$pair@$$CBKPAVCFileObject@CThreadedFileManager@@@std@@@2@@std@@@std@@YAHABU?$_Rb_tree_iterator@U?$pair@$$CBKPAVCFileObject@CThreadedFileManager@@@std@@U?$_Nonconst_traits@U?$pair@$$CBKPAVCFileObject@CThreadedFileManager@@@std@@@2@@0@0ABUinput_iterator_tag@0@@Z	same	True
 00991e00	00a42b80	?DeleteData@?$CCountedPointer@VCResourceBank@@@@SIXPAX@Z	differs	True
 0099a2f0	00a0afe0	??_GCInitBaseClass@@UAEPAXI@Z	same	False
-0099ca40	0099cc40	??0?$basic_string@GV?$char_traits@G@std@@V?$allocator@G@2@@std@@QAE@PBGIABV?$allocator@G@1@@Z	same	False
+0099ca40	0099aed0	??0?$basic_string@GV?$char_traits@G@std@@V?$allocator@G@2@@std@@QAE@PBGIABV?$allocator@G@1@@Z	same	False
 0099cb00	0099cc80	?append@?$basic_string@GV?$char_traits@G@std@@V?$allocator@G@2@@std@@QAEAAV12@IG@Z	same	True
 0099eaf0	0099ed10	?MakeOwnCopyOfData@CCharString@@IAEXXZ	same	True
 009a0ae0	009f2b20	??_GCMemoryAllocator@@IAEPAXI@Z	not decided	False
