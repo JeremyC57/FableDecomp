@@ -1,6 +1,6 @@
 # C_NSTL_1: 31 quest scripts use the shared vector, map and movie classes
 
-Account C kit (second builder machine). 31 changed rows, no header, no new row, no new compiler flag. Built with `respell_batch.py prep / build` at 53040946ed, gated at GATEDSHA.
+Account C kit (second builder machine). 31 changed rows, no header, no new row, no new compiler flag. Built with `respell_batch.py prep / build` at 53040946ed, gated at 5439169436.
 
 **On top: what needs reading**
 
@@ -10,6 +10,7 @@ Account C kit (second builder machine). 31 changed rows, no header, no new row, 
 - **0x00DF2D30 calls the flag at +0x50 of the quest by its real name now, `LighthouseStarted`.** HEAD has a made-up struct `CQuestScript_Retail` with `FireHeartTaken`. Ego_r.pdb has `LighthouseStarted` at +0x64 of `CQ_SummoningTheShipScript`, and the script classes are 0x14 bytes smaller in Fable.exe.
 - **Three more made-up names give way to those of the shared headers and the PDBs:** in 0x00E2A320 `OracleAwakened` is `MissionSucceeded` and `Cast` is `cs_chars` (Ego_r.pdb, `CQS_ScytheInfoScript`), and in 0x00E05360 `TRADER_COMMENT_1` is `TRADER_COMMENT_MULTIPLE` (engine/CQ_TraderEscortScript.h). 0x00E05360 and 0x00E2A320 write the script units' macro `for` in their own text; the shared switch for it comes with C_WCURE_16.
 - **Five rows get a new `inline_depth` region: 0x00D02B80, 0x00D37530, 0x00DC3FC0, 0x00E1B1F0 and 0x00E7E640,** each round one call in the helper `DestroyMembers` that ends the movie object. At HEAD this helper cast the pointer to the made-up class `CMovieImpPointer`, whose destructor was only declared. With the shared pointer VC7.1 sees the body of the destructor and expands it; Fable.exe calls 0x006E7AB0. Without the region all five functions differ. With the destructor only declared for the file all five are equal, but the copies of the destructor and the deleting destructor of the movie class differ from 0x006E7B80 and 0x006E7BD0. Each row has its `// Inline-budget:` line. All tries stand in `logs/tries.tsv`.
+- **0x00D02B80 and 0x00E7E640 hold a function `DestroyOne` in an unnamed namespace that nobody calls, as at HEAD.** It is an emission helper: a direct call of the movie object's destructor in the unit makes VC7.1 write the copies of 0x006E7B80 and 0x006E7BD0 with the bytes of Fable.exe.
 - **The loop form of the script units was tried in the four rows that have an endless loop and an `inline_depth` region or a helper for a destructor call:** `for (;; Game->NewScriptFrame())` under the macro `for`, with a second check behind the loop. 0x00E05360 took it and needs no `inline_depth` any more (HEAD has two regions). 0x00E2A320 took it and has two regions in place of three. 0x00D02B80 and 0x00D0F640 still differ with it and keep their text. The other four rows of the point above have no endless loop. 0x00D45060 has this loop at HEAD already and keeps its compiler flag.
 - **Clean portable C++.** No assembler, no `volatile`. 0x00D0F640 keeps its one region.
 
