@@ -7,7 +7,6 @@
 #define FABLE_RETAIL_CTCINVENTORYITEM_PDEF
 #define FABLE_RETAIL_CTCQUESTCOMPLETIONUI_DESCRIPTION
 #define FABLE_RETAIL_CTCINVENTORYITEM_ENGINEGRAPHIC
-#pragma optimize("s", on)
 #include "fable_string.h"
 #include "engine/CInventoryItemDef.h"
 #include "engine/CTCInventoryItem.h"
@@ -17,3 +16,6 @@ const CEngineGraphic& CTCInventoryItem::GetEngineGraphic() const
     CDefPointer<const CInventoryItemDef> def(PDef);
     return def->Graphic;
 }
+#ifdef _MSC_VER
+#pragma optimize("s", on)
+#endif

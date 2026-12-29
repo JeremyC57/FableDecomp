@@ -2,11 +2,13 @@ address	field	old	new
 00434ad0	name	CPlayerGui::ForceOpen	CDisplayEngine::PrepareForLoad
 0043f310	name	std::for_each	std::for_each<NPlayerGui::CDrawBase **,std::mem_fun_t<void,NPlayerGui::CDrawBase>>
 00478ebc	name	_global::UninitFillN_CElement72_004787f6_00478ebc	std::uninitialized_fill_n<CAbilityTrackLevelDef *,unsigned int,CAbilityTrackLevelDef>
+0048c740	name	_global::IsThingAlive_0048c740	IS_THING_ALIVE<CIntelligentPointer<CThingPlayerCreature> >
 004936ec	name	_unattributed::operator=	CSubtitleRenderer::CEmbeddedHighlight::operator=
 00496fd0	name	std::__unguarded_linear_insert	std::__unguarded_linear_insert<CWideString *,CWideString,NGameComponentHelpers::CCaseInsensitiveStringCompare>
 0049b990	name	CMap::DrawGetSeaLevel	CFrameRateSmoother::GetSmoothedTime
 0049ddd0	name	CWorld_Methods::ConvertWorldToStaticMapPath	CWorld::ConvertWorldToStaticMapPath
 0049dec0	name	CWorld_Methods::ConvertWorldToISMThingyPath	CWorld::ConvertWorldToISMThingyPath
+004a88f0	name	_global::IsThingAlive_ptr_004a88f0	IS_THING_ALIVE<CThingAICreature*>
 004ac2c0	name	CThingSearchTools::GetPBestThing	CThingSearchTools::GetPBestThing<CFilter_Bind2<std::binary_compose<std::logical_or<bool>,CThingFilter_HasTC,CThingFilter_HasTC>,CThingFilter_In2DRange>,CThingCompare_Nearest,CThing>
 004c2ad0	name	_Uninit_copy<std::_Vector_const_iterator<std::_Vector_val<unsigned_int,std::allocator<unsigned_int>_>_>,unsigned_int*,std::_Uninit_copy<std::_Vector_const_iterator<std::_Vector_val<unsigned_int,std::allocator<unsigned_int>_>_>,unsigned_int*,std::allocator<unsigned_int>_>	std::__uninitialized_copy<NGraphicAppearance::CMeshInfo *,NGraphicAppearance::CMeshInfo *>
 004d76b8	name	CCountedPointer<NBBBMaths::CLinearSpline>::Release	CCountedPointer<NBBBMaths::CLinearSpline>::~CCountedPointer<NBBBMaths::CLinearSpline>

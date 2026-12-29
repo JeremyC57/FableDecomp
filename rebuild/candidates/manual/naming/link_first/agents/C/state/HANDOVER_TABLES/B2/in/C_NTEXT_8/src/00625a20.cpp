@@ -39,4 +39,6 @@ CTCQuickAccessMenu::~CTCQuickAccessMenu()
     NUISystem::CManager::GetInstance()->ClearBastardChild();
 }
 
+#ifdef _MSC_VER
 #pragma optimize("s", on)                              // the template members that nothing calls here are size-optimised in Fable.exe
+#endif
