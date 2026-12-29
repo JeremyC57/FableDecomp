@@ -17,7 +17,6 @@ address	field	old	new
 00c2d900	Module	_global	CAudioFormat
 00c312c0	Module	_unattributed	CWaveEntryMap
 00c351b0	Module	CWeaponDrawState	CVirtualPlayer
-00c35510	Module	_unattributed	_global
 00c35770	Module	CSoundTemplateRecord	CSampleHeader
 00c0a6b0	CompilerFlags	-	/O2 /Oy /W3 /EHsc
 00c1b720	CompilerFlags	-	/O2 /Oy /W3 /EHsc

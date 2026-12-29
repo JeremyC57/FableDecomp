@@ -26,7 +26,6 @@ address	module	name	manifest_name_now	manifest_module_now
 00c2d910	CAudioFormat	GetLoopEnd	GetLoopEnd	CAudioFormat
 00c312c0	CWaveEntryMap	CreateEntry	CLandscapeLayerMesh_Constructor	_global
 00c351b0	CVirtualPlayer	Start	Initialize	CWeaponDrawState
-00c35510	_global	PKCThreadProc	ThreadManager_ValidateAndProcess	_global
 00c356f0	CSampleHeader	GetFormat	GetFormat	CSampleHeader
 00c35770	CSampleHeader	FillPlayParameters	FillPlayParameters	CSoundTemplateRecord
 00c4b300	PKCBufferedReader	PKCBufferedReader	PKCBufferedReader	PKCBufferedReader

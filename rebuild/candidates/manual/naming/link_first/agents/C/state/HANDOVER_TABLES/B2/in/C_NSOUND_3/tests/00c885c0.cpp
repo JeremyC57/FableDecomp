@@ -12,7 +12,7 @@ static char g_log[256]; static void Step(const char* s) { strcat(g_log, s); }
 static long W(const void* p, unsigned offset) { return *(const long*)((const char*)p + offset); }
 static float F(const void* p, unsigned offset) { return *(const float*)((const char*)p + offset); }
 // the stack below every call of the row's function is filled with 0x5A: a start value that it does not store is noticed
-static char g_dirt; static void Fill() { char b[4096]; memset(b, 0x5a, sizeof b); g_dirt = b[77]; } template <class P> static P Dirty(P p) { Fill(); return p; }
+static char g_dirt; static void FillStack() { char b[4096]; memset(b, 0x5a, sizeof b); g_dirt = b[77]; } static void (*Fill)() = FillStack; template <class P> static P Dirty(P p) { Fill(); return p; }
 // a callee that throws before the function has set its first exception state: the exception has to come through and nothing may be destroyed
 static int g_throw; static void Throw() { if (g_throw) { g_throw = 0; throw 1; } }
 #define THROWS(call) do { int caught = 0; g_log[0] = 0; g_throw = 1; try { call; } catch (int) { caught = 1; } CHECK(caught && !g_throw); ORDER(""); } while (0)

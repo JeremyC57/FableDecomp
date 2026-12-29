@@ -6,7 +6,7 @@
 //   0x00C209DD, 0x00C20B8B, 0x00C20D14, 0x00C20D54.
 // Callees: the manager's busy (+0x2E4, kept in ebx) / idle (+0x2B4) queues Remove (slot 8) / Add (slot 9),
 //   PKCHandleBasedMemoryPool::Unlock @ 0x00C283E0 on the manager's pool (+0x360).
-// Shape: the stamp is read twice (`m_lastUse = manager->m_useStamp; ++manager->m_useStamp;`: the store through this may
+// Shape: the stamp is read twice (`m_lastUse = ..UseStamp; ++..UseStamp;`: the store through this may
 //   alias the manager), and the users-left arm is the fall-through with its own epilogue.
 #define FABLE_RETAIL_EVENT_BUFFER_QUEUE_PASS33
 #include "libpk/CAudioFormat.h"

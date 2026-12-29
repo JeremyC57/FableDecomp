@@ -10,30 +10,7 @@
 //   List_RemoveIntNode_Variant2 labels are wrong).
 // Shape: unlike the twin, the rotations are NOT known to this function's compile (declared only), so `this` lives in edi and is
 //   copied to ecx before every call; ecx is then free for the uncle and edx holds the grandparent.
-// Layout: local model (no engine header; the container is not in the PDB type set).
-struct PKCTRRedblackMapNode {
-    PKCTRRedblackMapNode* Left;      // +0x00
-    PKCTRRedblackMapNode* Right;     // +0x04
-    PKCTRRedblackMapNode* Parent;    // +0x08
-    long                        Colour;    // +0x0c
-    unsigned long               Key;       // +0x10
-    void*                       Value;     // +0x14
-};
-
-enum { PKCTR_BLACK = 0, PKCTR_RED = 1 };
-
-class CMapNodeAllocator;
-
-class PKCTRRedblackMap {
-public:
-    CMapNodeAllocator*    PAllocator;                    // +0x00
-    PKCTRRedblackMapNode  Sentinel;                      // +0x04 (0x18 bytes)
-    PKCTRRedblackMapNode* Root;                          // +0x1c
-
-    void RotateLeft(PKCTRRedblackMapNode* x);            // 0x00C1B200
-    void RotateRight(PKCTRRedblackMapNode* x);           // 0x00C1B250
-    void InsertFixup(PKCTRRedblackMapNode* x);
-};
+#include "libpk/PKCTRRedblackMap.h"
 
 void PKCTRRedblackMap::InsertFixup(PKCTRRedblackMapNode* x)
 {

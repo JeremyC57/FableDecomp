@@ -15,6 +15,5 @@ caller	home	name used	name of the home	later kit
 00c1bd80	0139c974	?g_falloffExponent@@3MA	None	none yet
 00c271f0	012133c8	__ehhandler$?Play@CPhysicalPlayer@@QAEXPAUCSoundEventManager@@PAUSPlayDesc@@PAUCSoundEvent@@PAUSSamplePlaybackPosition@@MM@Z	None	none yet
 00c312c0	012140a3	__ehhandler$?CreateEntry@CWaveEntryMap@@QAEPAUSWaveEntry@@PBQAX@Z	None	none yet
-00c35510	012143dd	__ehhandler$?PKCThreadProc@@YGKPAX@Z	None	none yet
 00c4b300	01215e0e	__ehhandler$??0PKCBufferedReader@@QAE@PAXABUPKCBufferedReaderParams@@@Z	None	none yet
 00c88780	01216870	__ehhandler$??0COggVorbisStream@@QAE@PAXABUPKCBufferedReaderParams@@@Z	None	none yet

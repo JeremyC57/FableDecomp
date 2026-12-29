@@ -6,26 +6,7 @@
 // Shape: the textbook (Niemann) rotation: the sentinel address `lea edi,[ecx+4]` is formed once after the first
 //   store; a null parent (not the sentinel) means x was the root (`mov [ecx+1Ch],eax`).
 // Label correction: the catalog's `List_RemoveIntNode_Variant2` is wrong (this is a tree rotation).
-struct PKCTRRedblackMapNode {
-    PKCTRRedblackMapNode* Left;      // +0x00
-    PKCTRRedblackMapNode* Right;     // +0x04
-    PKCTRRedblackMapNode* Parent;    // +0x08
-    long                        Colour;    // +0x0c (0 black, 1 red)
-    unsigned long               Key;       // +0x10
-    void*                       Value;     // +0x14
-};
-
-class CMapNodeAllocator;
-
-class PKCTRRedblackMap {
-public:
-    CMapNodeAllocator*    PAllocator;                    // +0x00
-    PKCTRRedblackMapNode  Sentinel;                      // +0x04 (0x18 bytes)
-    PKCTRRedblackMapNode* Root;                          // +0x1c
-    PKCTRRedblackMapNode* LastFound;                     // +0x20 (the lookup cache)
-
-    void RotateRight(PKCTRRedblackMapNode* x);
-};
+#include "libpk/PKCTRRedblackMap.h"
 
 void PKCTRRedblackMap::RotateRight(PKCTRRedblackMapNode* x)
 {

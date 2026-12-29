@@ -70,11 +70,6 @@
 00c312c0 NOT CAUGHT at +d3 displacement: lea ecx, [esp + 0x1c]
 00c312c0 15 of 16 errors caught
 00c351b0 24 of 24 errors caught
-00c35510 NOT CAUGHT at +0 constant: push -1
-00c35510 12 of 13 errors caught
-00c355e0 NOT CAUGHT at +e0 displacement: lea ecx, [esp + 0x1c]
-00c355e0 NOT CAUGHT at +25 store gone: mov dword ptr [esp + 0x10], esi
-00c355e0 16 of 18 errors caught
 00c356f0 20 of 20 errors caught
 00c35770 22 of 22 errors caught
 00c35d50 7 of 7 errors caught

@@ -2,10 +2,10 @@ clash rc 0
    00c1b6d0 ??0CRequestQueue@@QAE@J@Z | pickany copy v strong home (HEAD had it: pickany) | 00c1ac40
    01212420 ??0CRequestQueue@@QAE@J@Z | pickany copy v strong home (HEAD had it: pickany) | 00c1ac40
    0057a2d0 ?ceil@@YAMM@Z | pickany copy v strong home (HEAD had it: pickany) | 00c271f0
-== C_NSOUND_3 66 objects, rc 0 missing 
-strong-definition pre-check: 66 row objects, 71 self hits compiled, 0 clashes, 3 HEAD debt, 0 with a declared definer (judged by the link), 0 identical copies of a NODUPLICATES home fixed next (STRONGDEF.txt)
-new-self check (S2_CST-2): 32 new selves (1 homes define no copy, 0 anonymous-namespace), 2024 candidate objects read (11 landed compiled, 0 not compilable), 6 define the self: 6 identical pick-any copies, 0 T3 pick-any debt, 0 pre-existing outside copies list
-no self line now and none in the kit (name unchanged): 00c091f0 00c0a6b0 00c11cb0 00c12720 00c12880 00c1a510 00c267e0 00c355e0 00c4b270 00c885c0 00c88870
+== C_NSOUND_3 64 objects, rc 0 missing 
+strong-definition pre-check: 64 row objects, 69 self hits compiled, 0 clashes, 3 HEAD debt, 0 with a declared definer (judged by the link), 0 identical copies of a NODUPLICATES home fixed next (STRONGDEF.txt)
+new-self check (S2_CST-2): 31 new selves (1 homes define no copy, 0 anonymous-namespace), 1899 candidate objects read (11 landed compiled, 0 not compilable), 6 define the self: 6 identical pick-any copies, 0 T3 pick-any debt, 0 pre-existing outside copies list
+no self line now and none in the kit (name unchanged): 00c091f0 00c0a6b0 00c11cb0 00c12720 00c12880 00c1a510 00c267e0 00c4b270 00c885c0 00c88870
 6B VERDICT C_NSOUND_3 PASS rc 0, 0 clashes, 0 lines
 
 SD6BDONE

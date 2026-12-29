@@ -110,9 +110,6 @@ owner	old	new	target
 00c351b0	?GetLoopEnd@CSampleInfo@@QBEKXZ	?GetLoopEnd@CAudioFormat@@QBEKXZ	00c2d910
 00c351b0	?GetLoopStart@CSampleInfo@@QBEKXZ	?GetLoopStart@CAudioFormat@@QBEKXZ	00c2d900
 00c351b0	?Initialize@CWeaponDrawState@@QAEXPBUCSampleSource@@PBUSPlayRequest@@M@Z	?Start@CVirtualPlayer@@QAEXPAUCSample@@PAUSSamplePlaybackPosition@@M@Z	00c351b0
-00c35510	?ProcessThreadManager@CThreadHost_00c35510@@QAEJPAUCThreadManager_00c35510@@@Z	?PKCThreadProc@@YGKPAX@Z	00c35510
-00c35510	__ehhandler$?ProcessThreadManager@CThreadHost_00c35510@@QAEJPAUCThreadManager_00c35510@@@Z	__ehhandler$?PKCThreadProc@@YGKPAX@Z	012143dd
-00c355e0	?ThreadProc_00c35510@@YGKPAX@Z	?PKCThreadProc@@YGKPAX@Z	00c35510
 00c356f0	?GetFormat@CSampleHeader@@QBEJPAUSAudioFormatDesc@@PAX@Z	?GetFormat@CSampleHeader@@QBEJPAUCAudioFormat@@K@Z	00c356f0
 00c35770	?FillPlayParameters@CSoundTemplateRecord@@QBEJAAUCSoundPlayParameters@@@Z	?FillPlayParameters@CSampleHeader@@QBEJAAUCSoundPlayParameters@@@Z	00c35770
 00c35d50	?SetTarget@CMarkedBufferOwner_00c43810@@QAE_NPAUCTarget_00c43e20@@@Z	?SetBuffer@CCodaSource@@QAE_NPAVCSalBuffer@@@Z	00c43e20
@@ -287,10 +284,6 @@ owner	old	new	target
 0121409b	??0CEntry_00c312c0@@QAE@PAX@Z	??0SWaveEntry@@QAE@PAX@Z	00c3b900
 0121409b	?CreateEntry@CAutoMapOwner_00c312c0@@QAEPAUCEntry_00c312c0@@PBQAX@Z	?CreateEntry@CWaveEntryMap@@QAEPAUSWaveEntry@@PBQAX@Z	00c312c0
 0121409b	__ehhandler$?CreateEntry@CAutoMapOwner_00c312c0@@QAEPAUCEntry_00c312c0@@PBQAX@Z	__ehhandler$?CreateEntry@CWaveEntryMap@@QAEPAUSWaveEntry@@PBQAX@Z	012140a3
-012143d5	?ProcessThreadManager@CThreadHost_00c35510@@QAEJPAUCThreadManager_00c35510@@@Z	?PKCThreadProc@@YGKPAX@Z	00c35510
-012143d5	__ehhandler$?ProcessThreadManager@CThreadHost_00c35510@@QAEJPAUCThreadManager_00c35510@@@Z	__ehhandler$?PKCThreadProc@@YGKPAX@Z	012143dd
-012143e7	?ThreadProc_00c35510@@YGKPAX@Z	?PKCThreadProc@@YGKPAX@Z	00c35510
-012143f2	?ThreadProc_00c35510@@YGKPAX@Z	?PKCThreadProc@@YGKPAX@Z	00c35510
 01215dd8	??0PKCBufferedReader@@QAE@PAXABUSStreamSegment@@@Z	??0PKCBufferedReader@@QAE@PAXABUPKCBufferedReaderParams@@@Z	00c4b300
 01215dd8	__ehhandler$??0PKCBufferedReader@@QAE@PAXABUSStreamSegment@@@Z	__ehhandler$??0PKCBufferedReader@@QAE@PAXABUPKCBufferedReaderParams@@@Z	01215e0e
 01215de3	??0PKCBufferedReader@@QAE@PAXABUSStreamSegment@@@Z	??0PKCBufferedReader@@QAE@PAXABUPKCBufferedReaderParams@@@Z	00c4b300

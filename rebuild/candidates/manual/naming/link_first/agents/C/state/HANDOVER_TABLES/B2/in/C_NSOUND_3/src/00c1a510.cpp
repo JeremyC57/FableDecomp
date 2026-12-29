@@ -14,10 +14,11 @@
 // Shape: the GetLastError argument of each trace chain is evaluated before the chain (right-to-left argument order);
 //   `*key = m_nextKey; ++m_nextKey;` re-reads the counter after the store through `key`.
 //   The record pointer itself is the map value: `Insert(key, (void* const*)&file)` with Insert's body in this file
-//   (`#pragma auto_inline(off)`; it only reads through the pointer) keeps `file` in edi and stores it to its home slot
+//   (it only reads through the pointer, and VC7.1 calls it) keeps `file` in edi and stores it to its home slot
 //   right after `new`, as retail. A separate `void* value = file;` copy gives retail's code with esi/edi swapped (c2
 //   priority: file 55 over this 51), and Insert declared only keeps `file` in memory (861v850).
 typedef unsigned short wchar16;
+#define FABLE_RETAIL_PKCMAILBOX_TEMPLATE
 #include "libpk/PKCProtectionInstance.h"
 extern "C" __declspec(dllimport) unsigned long __stdcall GetFileAttributesW(const wchar16* fileName);   // 0x0143FDBC
 extern "C" __declspec(dllimport) unsigned long __stdcall GetLastError();                               // 0x0143FD58
@@ -34,35 +35,11 @@ void* __cdecl operator new(unsigned int size);                                  
 #define FABLE_RETAIL_CSTRING_APPEND_POINTER
 #include "engine/CString.h"
 
-struct SOpenFile_00c1a370 {
-    void*         m_hFile;                 // +0x00 Win32 handle
-    unsigned long m_refCount;              // +0x04
-};
-struct PKCTRRedblackMapNode {
-    PKCTRRedblackMapNode* Left;      // +0x00
-    PKCTRRedblackMapNode* Right;     // +0x04
-    PKCTRRedblackMapNode* Parent;    // +0x08
-    long                        Colour;    // +0x0c (0 black, 1 red)
-    unsigned long               Key;       // +0x10
-    void*                       Value;     // +0x14
-};
-enum { PKCTR_BLACK = 0, PKCTR_RED = 1 };
-class CMapNodeAllocator {            // the node allocator (vtable 0x012B30EC: Free 0x00C1B320, Alloc 0x00C1B330)
-public:
-    virtual void Free(void* node);         // slot 0
-    virtual void* Allocate();                 // slot 1: a 0x18-byte node
-};
-class PKCTRRedblackMap {          // +0x20: the open-file map (0x24 bytes)
-public:
-    CMapNodeAllocator*    PAllocator;                    // +0x00
-    PKCTRRedblackMapNode  Sentinel;                      // +0x04 (0x18 bytes)
-    PKCTRRedblackMapNode* Root;                          // +0x1c
-    PKCTRRedblackMapNode* LastFound;                     // +0x20 (the lookup cache)
-    void InsertFixup(PKCTRRedblackMapNode* x);           // 0x00C1B470
-    long Insert(const unsigned long* key, void* const* value); // 0x00C1B720
-};
+#define FABLE_RETAIL_PKCDEFAULTFILEMANAGER_VIRTUALS
+#define FABLE_RETAIL_PKCDEFAULTFILEMANAGER_MEMBERS
+#include "libpk/PKCDefaultFileManager.h"
+
 // Insert 0x00C1B720 has its one body here; its row includes this file.
-#pragma auto_inline(off)
 long PKCTRRedblackMap::Insert(const unsigned long* key, void* const* value)
 {
     PKCTRRedblackMapNode* parent = 0;
@@ -97,17 +74,6 @@ long PKCTRRedblackMap::Insert(const unsigned long* key, void* const* value)
     LastFound = 0;
     return 0;
 }
-#pragma auto_inline(on)
-struct PKCDefaultFileManager {
-    void* m_vtable;                        // +0x00 (vtable 0x012B30E4)
-    PKCCriticalSection m_lock;             // +0x04 CRITICAL_SECTION
-    void* m_pNodeAllocator;                // +0x1c
-    PKCTRRedblackMap m_files;     // +0x20
-    unsigned char m_44[0x80 - 0x44];       // +0x44 request queue, mailbox +0x58, done semaphore +0x78
-    unsigned long m_nextKey;               // +0x80
-    bool OpenFile(const wchar16* fileName, unsigned long* key);
-};
-
 bool PKCDefaultFileManager::OpenFile(const wchar16* fileName, unsigned long* key)
 {
     PKCProtectionInstance lock(&m_lock);
@@ -128,7 +94,7 @@ bool PKCDefaultFileManager::OpenFile(const wchar16* fileName, unsigned long* key
             g_pfnAssertHook(s.m_pchData);
         return false;
     }
-    SOpenFile_00c1a370* file = new SOpenFile_00c1a370;
+    SOpenFile* file = new SOpenFile;
     if (!file) {
         {
             CString s;

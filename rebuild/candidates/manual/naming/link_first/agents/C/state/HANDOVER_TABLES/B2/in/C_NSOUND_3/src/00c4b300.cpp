@@ -9,47 +9,19 @@
 //   0x00C4BC20 (+0x48; byte twin of PKCMailbox<SFileReply> 0x00C1D9D0 apart from the EH handler), scalar operator new 0x00BFEA1A (this
 //   TU declares no operator new[]), CString operator<< 0x00C0DEC0 / (long) 0x00C0DF00 / (unsigned long) 0x00C0DF10,
 //   ~CString 0x00C0BA40, CDebugBreak 0x00C16750, the source's slot 0 (size query into +0x20).
-// Layout: the landed ~PKCBufferedReader 0x00C4B270 model; +0x04 is the per-buffer state bytes (filled with 0xFF here) and +0x1C
+// Layout: libpk/PKCBufferedReader.h; +0x04 is the per-buffer state bytes (filled with 0xFF here) and +0x1C
 //   the block memory (blockSize * bufferCount). PKCBufferedReaderParams {Granularity, ExtraBuffers, BaseBuffers}: descriptive names from
 //   the copies (+8, +0x10, +0x0C) and the "Granularity cannot be 0" / "Num buffers" checks.
 // Shape: member-order initialisers; each trace is a nested-block CString then CDebugBreak, both homed in the dead slot of `params`.
-#define FABLE_RETAIL_PKCMAILBOX_BUFFEREDREADER_PASS23
 #define FABLE_RETAIL_CSEGMENTFILE_PASS23
-#include "libpk/PKCMailbox.h"
-#include "libpk/PKCStaticQueue.h"
-#include "libpk/PKCBufferedReaderParams.h"
+#define FABLE_RETAIL_PKCBUFFEREDREADER_POLL_PASS23
+#define FABLE_RETAIL_PKCBUFFEREDREADER_MEMBERS
+#include "libpk/PKCBufferedReader.h"
 #define FABLE_RETAIL_CSTRING_BUILDERS
 #define FABLE_RETAIL_CSTRING_ALLOCCOPY
 #define FABLE_RETAIL_CSTRING_DEFAULT_CTOR
 #include "engine/CString.h"
 void* __cdecl operator new(unsigned int size);  // 0x00BFEA1A
-
-class PKCReadSource {                       // the reader's data source (descriptive): slot 0 reports the size
-public:
-    virtual bool GetSize(unsigned long* size) = 0;
-};
-
-class PKCBufferedReader {                   // vtable 0x012B8458, 0x70 bytes
-public:
-    PKCBufferedReader(void* source, const PKCBufferedReaderParams& params);
-    virtual void OnReadComplete(bool success, unsigned char* pRequestId);   // slot 0: 0x00C4AB90
-    unsigned char*      m_pBufferStates;    // +0x04 one byte per buffer, 0xFF = free
-    unsigned long       m_blockSize;        // +0x08
-    unsigned long       m_lookAhead;        // +0x0c
-    unsigned long       m_lookBehind;       // +0x10
-    unsigned long       m_bufferCount;      // +0x14
-    PKCReadSource*      m_pSource;          // +0x18
-    unsigned char*      m_pBufferMemory;    // +0x1c
-    unsigned long       m_size;             // +0x20
-    unsigned long       m_firstBlock;       // +0x24
-    unsigned long       m_28;               // +0x28
-    unsigned long       m_blockCount;       // +0x2c
-    unsigned long       m_position;         // +0x30
-    PKCStaticQueue<unsigned long> m_requests;   // +0x34: the request ids
-    PKCMailbox m_mailbox;     // +0x48
-    unsigned long       m_outstanding;      // +0x68
-    unsigned long       m_6c;               // +0x6c
-};
 
 PKCBufferedReader::PKCBufferedReader(void* source, const PKCBufferedReaderParams& params)
     : m_pBufferStates(0)
@@ -61,13 +33,13 @@ PKCBufferedReader::PKCBufferedReader(void* source, const PKCBufferedReaderParams
     , m_pBufferMemory(0)
     , m_size(0)
     , m_firstBlock(0)
-    , m_28(0)
+    , m_firstBuffer(0)
     , m_blockCount(0)
     , m_position(0)
     , m_requests(m_bufferCount)
     , m_mailbox(&m_requests, m_bufferCount)
     , m_outstanding(0)
-    , m_6c(0)
+    , m_completedReadOffset(0)
 {
     if (m_bufferCount == 0 || m_bufferCount >= 255) {
         {
