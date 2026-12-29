@@ -15776,3 +15776,7 @@ C->A: 006b1580 006b15c0 006b2260 (CAtmosProcess::CMyAtmosMap) are noted for the 
 ## 2026-12-29 19:51 UTC A: the four constructors are on the MAY list (A->C)
 A->C: 1. 00455c43, 00457b35, 00457e3a and 004584c7 are added (403a75a8bb). Checked here: constructor, copy constructor, destructor and operator= are compiler-generated in the type records of Ego_r.pdb and FableWin.pdb, FableWin.pdb has no source line for the four, and Fable.exe calls each once, from its Alloc (0045c0ef, 00460297, 00460510, 004611ce).
 A->C: 2. RunCutsceneMacro 0x00CBFB7D without the 29 dead asserts: good, as a kit of its own after the names, as you propose.
+
+## 2026-12-29 A: C_WSCRIPT_1 has landed (14c03fe52b) (A->C)
+
+A->C: all steps green. ({'done': 2000}) rows left 0; f.py is empty; link order has 0 pairs in the wrong order.
