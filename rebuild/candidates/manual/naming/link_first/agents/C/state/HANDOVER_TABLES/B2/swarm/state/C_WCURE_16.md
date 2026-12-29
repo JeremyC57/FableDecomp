@@ -1,3 +1,7 @@
+# C_WCURE_16 (lane 3), 29 December 22:55, step BUILD AGAIN on head 323910b3de (= PIN)
+- Header NScript_CV_RandomPopulationSimScript.h laid on the landed text (accepted added lines, HDROLD 0), BASE.tsv brought up to date, basesame 0. Sources and tests of the input = those of the built kit b30ae91c3b, letter for letter. The five other headers = accepted diffs.
+- Work folder lanes/CB3/wc16/head2 (before/ = input and README as they were). Trials: head2/chk.sh, log head2/chk.log (ends CHKDONE).
+- Next: README lines, tracker (wc16/trk.sh), swarm checks, ticket, build.
 # C_WCURE_16 (lane 3), 29 December 14:35, step BUILD on head 232616bbcf: NOT YET, C_NMIX_17 has not landed (order of main 04:18: this kit lands after it, then exekit.sh must end rc 0)
 - Stage unchanged: b30ae91c3b7d4dc6459d3dbaf4d69628697177c6, 78 rows. Nothing built, no text changed, no ticket taken.
 - exekit.sh on the built objects (sh2/bo_C_WCURE_16/n, byte-equal to b/C_WCURE_16/_work/obj): 77 EQUAL, 00e801a0 NAME_UNKNOWN (0 bytes differ), `rc 1`. Output lanes/CB3/wc16/exekit_232616bbcf.out, research/rd_C_WCURE_16/exe.out. The three names wait for their homes 00e81d10 00e80cd0 00e80cf0, all rows of C_NMIX_17 (which itself stands behind C_NMIX_11); at the head 00e81d10 still has the Leaf ?Initialize@CFishCompOrganiser@@QAEXXZ.

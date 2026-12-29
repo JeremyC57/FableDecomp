@@ -34,3 +34,9 @@
 - 22:17 second build: BUILT, 119 rows proven (117 + thin 0043e420 0051d1e0), 0 left. Pre-check stopped only for the four predicted moves 0059ac9f 00655516 0066124b 00661287 (answer (b)): taken out of EXPECTED_MOVES.tsv, 111 measured = 111 expected. pre2.sh runs (pre2.log, PRE2DONE).
 - 22:35 pre-check of the second build: PRECHECK_PASS, 6b 0 clashes, 7b OK, 119 tests PASS, 3d OK, 111 moves = 111. ONE STOP: "outside copies not 0": 004db4d7 and 007f3fb0 (not in the kit) hold ??1CCountedPointer<CLinearSpline> with 53 bytes, unreferenced, as at HEAD; the home 004d76b8 has 44. Cures tried: v92/oc (size mode at the end spoils used copies; explicit instantiation has no effect). QUESTION TO MAIN: DIFFCOPY_OK.txt with exactly these two lines + lane 4's preb.sh reading it, as for C_NCURE_6? Nothing changed until the answer. fin.sh runs meanwhile.
 - 22:45 main and C: YES to DIFFCOPY_OK.txt (two lines); lane 4 preb.sh reads it. Behaviour of the 53-byte copy = home in 16 cases (t8/v92/em). pre2.sh runs again (pre2.log).
+## BUILT, 22:54: stage cfa5c29c7ddf59d3c5814accd31a563d1aac7af3, base a1661731a1
+- Kit in codex_review/kits/C_NTEXT_8 (and lanes/CD2/b/C_NTEXT_8): 119 rows (117 changed + the unedited thin rows 0043e420 0051d1e0), 28 headers, 111 tracker moves.
+- pre2.log: PRECHECK_PASS, step 4 122/122, 6b 0 clashes and 2 outside copies = the 2 of DIFFCOPY_OK.txt, 7b OK, 119 tests PASS, 3d OK; used copies that differ 0; 27 rows strong -> pick-any, home_change rc 0. exekit.sh: exe.py 119 EQUAL, retail.sh 119 EQUAL, rc 0 (logs/exe.txt).
+- For main: put the joint engine/CTCVillage.h (swarm/cv/t8/joint.h) into the stage: newcommits.sh names only this file; the stage sha changes with it. The README keeps "gated at GATEDSHA" for the gate script.
+- Room: t8/t and t8/x have no include trees any more (refresh.sh t8 + remake.sh all make them again).
+- Ticket lane4 given back. No gate, no commit, no push.

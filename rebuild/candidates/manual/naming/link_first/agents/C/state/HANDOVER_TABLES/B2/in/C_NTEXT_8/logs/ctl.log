@@ -1,0 +1,54 @@
+== 00434ad0 00438230 00438460 00439ab0 0043f310 00445b90 0044c030 00476dc3 00478ebc
+00439ab0 NOT CAUGHT at +89 mov esi, dword ptr [esi + 4], displacement
+38 of 39 errors caught; rows 9 without a place 0
+== 004936ec 004940ac 00496fd0 00497350 00497500 00497620 0049b990 0049bb30 0049d550
+004940ac NOT CAUGHT at +5 push 0, constant
+35 of 36 errors caught; rows 9 without a place 0
+== 0049d6b0 0049ddd0 0049dec0 0049ffd0 004ac2c0 004add30 004c46c0 004dcedd 004edcc2
+004c46c0 NOT CAUGHT at +1b shr eax, 0x1f, constant
+004c46c0 NOT CAUGHT at +bd shl ecx, 2, constant
+45 of 47 errors caught; rows 9 without a place 0
+== 005066e0 0050f380 0051d2d0 0052b5e0 00547380 00548570 00548630 00548650 005486b0
+005066e0 NOT CAUGHT at +15 mov dword ptr [esi + 4], 0, displacement
+005066e0 NOT CAUGHT at +6b push 0x58, constant
+0050f380 no place to change
+0051d2d0 no place to change
+0052b5e0 NOT CAUGHT at +11 shr eax, 0x1f, constant
+31 of 34 errors caught; rows 9 without a place 2
+== 005486d0 0054a570 00557940 0055bb40 0055bf10 005659d0 005664b0 0056e5ca 0056ec8c
+0055bf10 NOT CAUGHT at +1e1 push 0xc, constant
+43 of 44 errors caught; rows 9 without a place 0
+== 0056eccb 00579044 005790e7 0057f62d 0057fed6 00581a14 00581d2a 0058301a 00592ad3
+00579044 NOT CAUGHT at +3 push 0, constant
+00592ad3 NOT CAUGHT at +0 push 0xc, constant
+27 of 29 errors caught; rows 9 without a place 0
+== 00592d22 005931b5 005939ee 00593e10 00593f00 00593f1f 00594706 00594946 005949a5
+005939ee no place to change
+00593f00 no place to change
+00593f1f no place to change
+00594946 NOT CAUGHT at +1a push 0, constant
+16 of 17 errors caught; rows 9 without a place 3
+== 00594c77 00594fdb 005b6881 005ba146 005bc501 005bec40 005c13f9 005d92d0 005ec5c0
+00594fdb NOT CAUGHT at +72 call dword ptr [eax + 4], displacement
+37 of 38 errors caught; rows 9 without a place 0
+== 005eda30 005edeeb 005fa461 00623f80 00624800 00624880 00624fc0 00628610 006359c0
+00624800 NOT CAUGHT at +34 shr eax, 0x1f, constant
+00624fc0 NOT CAUGHT at +c mov eax, 0x92492493, constant
+00624fc0 NOT CAUGHT at +29 mov eax, 0x14, constant
+32 of 35 errors caught; rows 9 without a place 0
+== 00643e2e 0064401c 00658561 00658e09 0065ce9b 0065d7d6 0066124b 00661287 00730360
+0065ce9b NOT CAUGHT at +f3 je turned round
+0065d7d6 no place to change
+00661287 no place to change
+00730360 no place to change
+28 of 29 errors caught; rows 9 without a place 3
+== 0083c690 008f8cc0 00932990 00933310 009b58b0 00b424d0
+0083c690 NOT CAUGHT at +11f cmp dword ptr [eax], 0x42, constant
+008f8cc0 NOT CAUGHT at +3d push 0x10, constant
+008f8cc0 NOT CAUGHT at +b9 mov dword ptr [ecx + 0xc], eax, displacement
+008f8cc0 NOT CAUGHT at +11a push 0xa, constant
+00b424d0 NOT CAUGHT at +8 mov eax, dword ptr [esi + 0x24], displacement
+00b424d0 NOT CAUGHT at +10 mov ecx, 1, constant
+00b424d0 NOT CAUGHT at +27 jb turned round
+25 of 32 errors caught; rows 6 without a place 0
+CTLDONE
