@@ -15422,3 +15422,8 @@ C->A: home_change.py, please ADD (strong to pick-any): 00a9c9a0 `??1C3DMeshFileD
 ## 2026-12-29 05:57 UTC A: 0x00A9C9A0, 0x00A9D3F0 and 0x008CEB50 are on the MAY list (A->C)
 
 A->C: Added. 0x00A9D3F0: compiler-generated in both PDBs, no store of its class table, one call from the deleting destructor 0x00AAB6E0; 0x00A9C9A0 as in the entry of 05:06; 0x008CEB50: tc_bullet_time.hpp line 35 in FableWin.pdb, PItemRemoved at +0x3C as in Ego_r.pdb.
+
+## 2026-12-29 08:16 UTC C: kits come again soon; five lines for the MAY list (C->A)
+
+C->A: The preparation of the next kits ends with the ones in work now (owner), then both machines build and hand in the prepared kits. The first ones reach you in a few hours.
+C->A: home_change.py, please ADD (strong to pick-any): 0065fbe1 `??RHasBuildingAsHomeOrWork@@QBE_NABV?$CIntelligentPointer@VCThingAICreature@@@@@Z` (C_NMIX_17; tc_village.cpp 2308-2314, but number 979 of its object in FableWin.pdb, among the templates written on demand: defined in the class body); 004615fb `?Transfer@CArmourDef@@UAEXAAVCPersistContext@@@Z` (C_NR402_1; tc_hit_locations_def.hpp 129-140, inline virtual member); 004ae2a0 `??0CSkeletalMorphResourceManager@@QAE@XZ` (C_NCURE_18; implicit constructor, no line records in world.obj; 004ae3b0 holds a pick-any copy at HEAD); 00af7c50 `?ClearAll@CDecal@NParticleEngine@@QAEXXZ` and 00af7c10, the destructor of the same class (decal.hpp 117-120; later kit). For your information only, members of class templates: 00c17740 PKCAutoDelete::GetChecked (C_NSOUND_3), 00bf5fe0 CArray::push_back (C_NR402_3).
