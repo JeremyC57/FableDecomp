@@ -1,0 +1,2 @@
+Section alignment of the own function in the built object against HEAD's object
+rows with another alignment than HEAD 0

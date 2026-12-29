@@ -1,0 +1,8 @@
+body with a call to 00515ad0 at 0051a1b0
+0051a1b0 called or jumped to from [] as data word 0
+00515ad0 called or jumped to from ['00506740', '0051a1b8'] as data word 0
+004855a3 {'h/00628610.obj': None, 'h/00625a20.obj': 47, 'n.b4/00628610.obj': 47, 'n/00628610.obj': 39, 'n/00625a20.obj': 39} before the cure as in HEAD unit: True
+00485aa7 {'h/00628610.obj': None, 'h/00625a20.obj': 58, 'n.b4/00628610.obj': 58, 'n/00628610.obj': 30, 'n/00625a20.obj': 30} before the cure as in HEAD unit: True
+00485d25 {'h/00628610.obj': None, 'h/00625a20.obj': 41, 'n.b4/00628610.obj': 41, 'n/00628610.obj': 11, 'n/00625a20.obj': 11} before the cure as in HEAD unit: True
+??0?$CArray@VCMapInfo@@@@QAE@I@Z HEAD None kit 19 same False
+??0?$vector@VCPlayerPositionInfo@CWorldM HEAD 114 kit 105 same False

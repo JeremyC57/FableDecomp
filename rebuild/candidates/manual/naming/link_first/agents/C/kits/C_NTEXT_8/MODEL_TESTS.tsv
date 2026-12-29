@@ -1,0 +1,10 @@
+address	test	why
+00449b40	CEngine_GetEditorAnimation_00449b40_test.cpp	only symbol names differ from HEAD's object; the test is a model that neither links nor includes the source
+0045c5ab	CSoundThemeDef_Alloc_0045c5ab_test.cpp	only symbol names differ from HEAD's object; the test is a model that neither links nor includes the source
+0045f7a9	CSpecialAbilitiesMultiStrikeDef_Alloc_0045f7a9_test.cpp	only symbol names differ from HEAD's object; the test is a model that neither links nor includes the source
+004c2ad0	std_uninitializedcopy_004c2ad0_test.cpp	only symbol names differ from HEAD's object; the test is a model that neither links nor includes the source
+004d76b8	DestvalstdallocatorCCountedPointerQuadricOptimiserInternalsCOptimisedPrimitiveCC_COptimisedPrimitive_004d76b8_test.cpp	only symbol names differ from HEAD's object; the test is a model that neither links nor includes the source
+0051cdf0	CWorldMap_vectordeletingdestructor_0051cdf0_test.cpp	one callee of the constructor text in this file gets its name; the graded thunk is unchanged; the test is a model that neither links nor includes the source
+00580b2f	stdRbtree_equalrange_00580b2f_test.cpp	only symbol names differ from HEAD's object; the test is a model that neither links nor includes the source
+005bc58c	E2_E2_005bc58c_test.cpp	only symbol names differ from HEAD's object; the test is a model that neither links nor includes the source
+005c14c4	CPerItemData_CPerItemData_005c14c4_test.cpp	only symbol names differ from HEAD's object; the test is a model that neither links nor includes the source
