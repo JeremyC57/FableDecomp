@@ -8,7 +8,8 @@ that has a shared header: the packer refuses them (grade 3; my first count had t
 **Why this is faster.** Kits until now: 26 to 40 rows, preparation median 178 minutes (tests, header moves, cured copies), and stops because of table lines and name pairs. Here: only names change, the object stays
 HEAD's object; tests stay (75 of 77 sample tests need no edit); the tables come from a script; an address, its home and all its callers are in one kit; names that would join copies with other bytes are kind G in kits 15 and 16.
 
-**The other machine:** the folder `pack/` holds all it needs; `export S=.. W=..; bash setup.sh` makes the working files (10 seconds), again after every new head. Its rows that moved on go to the write lists by themselves.
+**The other machine:** the folder `pack/` holds all it needs; `export S=.. W=..; bash setup.sh` makes the working files (10 seconds), again after every new head. Its rows that moved on go to the write lists by themselves, and `recheck.py` reads every address against the NAMES of the head: done addresses go out, a proven name of the head stays, line "changed since the plan: n", list in `changed.tsv`.
+**Second addresses of double names (kind N):** kit `late` until `choice.tsv` has a descriptive name for them (proposals: second_names.tsv). No new `_<address>` name anywhere.
 **Order of answers:** ANSWERS.md goes before this plan where they differ.
 
 ## One kit, step by step (N = $S/swarm/names1, K = kit)
@@ -58,4 +59,4 @@ The time per written row is measured on 28 rows, the build, gate and landing tim
 Table lines from the measured head: step 5. Pairs: all callers and the home of an address are in one kit (union of rows, checked: no row in two kits but C_ONE_17). Copies with other bytes: 75 addresses, 146 rows, kind G; proposal per address: the caller
 declares the name without a body, so no copy comes into its object; else it takes the home's present name until the copy kits. Second names left behind: 11 addresses, C_ONE_17. Rows that C_NCURE_14, C_NGDEL_1 and C_NCURE_18 take (5, `taken.tsv`) are out of C_ONE; 3 addresses are done with them, marked `taken` in ADDR.tsv. Alignment: aligncheck.py in step 4 (77 sample rows: 0 wrong).
 
-PACK READY (29 December, 18:05): `pack/` for B2, kits 02 04 06 08 10 12 14 16; setup.sh tested in an empty folder with and without the census.
+PACK READY (29 December, 18:20): `pack/` for B2, kits 02 04 06 08 10 12 14 16; setup.sh tested in an empty folder with and without the census; it reads the names of the head since 18:20.
