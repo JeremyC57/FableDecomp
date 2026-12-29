@@ -1,0 +1,2 @@
+address	from	to	rule
+0047ce40	NODUPLICATES	ANY	inline: expanded in place in fill_n 0x0040E3A0 (Fable.exe); the body stands in stlport/fable_containers.h
