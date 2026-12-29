@@ -30,3 +30,4 @@
 - 20:28: on a1661731a1 (C_NR402_3 landed): all 28 header diffs have the same added lines as accepted, 117 EQUAL after remake.sh all; ticket lane4 held; r15.sh, rdall.sh run, then build1.sh.
 - 20:57: r15.sh and the full reader proof on a1661731a1 good (117 EQUAL, 0 CLASH, 36,949 readers). QUESTION TO MAIN: origin/FullDecomp-C is at a7fd3c414d, not in the checkout: may the build start? Ticket lane4 held, build1.sh not started.
 - 20:57: main: BUILD NOW on a1661731a1. build1.sh runs (build1.log, end word BUILD1DONE).
+- 21:18 first build STOPPED (BUILD_FAILED): the thin rows 0043e420 0051d1e0 are reached by changed headers and stood in no MODEL list, so the builder tool tried only the whole-object proof. leafeq.py passes both (4 and 30 bytes); they stand in t8/unwind.txt now (goes to MODEL.tsv, HOWTO_D4 trap 2). No text changed. Second build runs (build1.log).

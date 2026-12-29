@@ -1,0 +1,133 @@
+NAMES_HERE ?GFUpdateFontTextureCache@?A0xf2d0f268@@YIXXZ	009a23e0
+NAMES_HERE ?GFontTextureCache@?A0xf2d0f268@@3VCTexture@@A	013c5a80
+NAMES_HERE ?GFontTextureCacheUpdateFlag@?A0xf2d0f268@@3_NA	013c5a70
+NAMES_HERE ?g_StreamingFontCacheBufferData2@?A0xf2d0f268@@3U?$StreamingFontCacheBufferData_static@$0EA@$0EA@@1@A	013c7ac8
+NAMES_HERE ?g_StreamingFontCacheBufferData@?A0xf2d0f268@@3U?$StreamingFontCacheBufferData_static@$0CA@$0CA@@1@A	013c5a98
+NAMES_HERE ?glyphTextureCacheGlyphAdjustment@?A0xf2d0f268@@3PAVCStreamingGlyphAdjustment@@A	013bda40
+EQUAL 004ab8f0 own  36 bytes 2 relocations ??$IS_THING_ALIVE@V?$CIntelligentPointer@VCThingAICreature@@@@@@YI_NABV?$CIntell
+EQUAL 00542140 own  495 bytes 20 relocations ?SetValue@CIconText@NUISystem@@UAEXK@Z
+EQUAL 0065ac83 own  180 bytes 7 relocations ?HomeUsersAreAsleep@CTCVillage@@AAE_NPAVCThingBuilding@@@Z
+EQUAL 0065ad37 own  893 bytes 29 relocations ?UpdateCurfew@CTCVillage@@AAEXXZ
+EQUAL 0065b598 own  325 bytes 27 relocations ??1CTCVillage@@UAE@XZ
+EQUAL 0065c36e own  236 bytes 15 relocations ?SetVillageLimbo@CTCVillage@@QAEX_N@Z
+EQUAL 0065fbe1 own  74 bytes 5 relocations ??RHasBuildingAsHomeOrWork@@QBE_NABV?$CIntelligentPointer@VCThingAICreature@@@@@
+EQUAL 0066126b thin 28 bytes 2 relocations ??_GCTCVillage@@UAEPAXI@Z
+EQUAL 006c1ed0 own  240 bytes 11 relocations ??$copy_if@U?$_List_iterator@V?$CIntelligentPointer@VCThingAICreature@@@@U?$_Con
+EQUAL 007ed2c0 own  350 bytes 15 relocations ?OnActionUse@CTCCarriedActionUseGiveBeer@@UAEXAAVCThing@@@Z
+EQUAL 0095f9a0 own  416 bytes 14 relocations ??0CIsOpinionSourceWithReaction@@QAE@PAVCAIStateGroup_OpinionReactionRoot@@@Z
+EQUAL 009a25d0 own  3722 bytes 73 relocations ?Render@CStreamingFontBank@@UBEXABVCWideString@@ABVC3DVector@@MABVCRGBColour@@KP
+EQUAL 00c40c70 own  37 bytes 1 relocations ?SetHFReference@CCodaEnvironment@@QAEXI@Z
+EQUAL 00c40cc0 own  36 bytes 1 relocations ?SetRolloff@CCodaEnvironment@@QAEXM@Z
+EQUAL 00c40cf0 own  25 bytes 1 relocations ?SetAirAbsorptionHF@CCodaEnvironment@@QAEXH@Z
+EQUAL 00c52e40 own  1048 bytes 74 relocations ?Initialize@CSalCpuInfo@@CAXXZ
+EQUAL 00c59960 own  89 bytes 6 relocations ?PanToGains@CSalBaseVoice@@KAXMAAM0@Z
+EQUAL 00c6b260 thin 315 bytes 5 relocations _salFrameFloatToInt
+EQUAL 00c6b3a0 own  237 bytes 4 relocations _salFrameIntToFloat
+EQUAL 00c6b490 own  307 bytes 5 relocations _salFrameFloatToIntInplace
+EQUAL 00c6b5d0 own  219 bytes 4 relocations _salFrameIntToFloatInplace
+EQUAL 00c74360 own  138 bytes 12 relocations ?CreateProcessor@CReverbDspProcessor@@AAE_NXZ
+EQUAL 00c74420 thin 37 bytes 4 relocations ??0CReverbDspProcessor@@QAE@XZ
+EQUAL 00c74450 thin 39 bytes 5 relocations ??1CReverbDspProcessor@@UAE@XZ
+EQUAL 00c74480 thin 63 bytes 6 relocations ??_GCReverbDspProcessor@@UAEPAXI@Z
+EQUAL 00c888a0 own  3 bytes 0 relocations ?GetLength@CNullAudioStream@@UAEJXZ
+EQUAL 00c888b0 own  6 bytes 0 relocations ?Seek@CNullAudioStream@@UAEJK_N@Z
+EQUAL 00c888c0 own  6 bytes 0 relocations ?Read@CNullAudioStream@@UAEJPAUSAudioBuffer@@K@Z
+EQUAL 00c888d0 own  4 bytes 0 relocations ?GetRate@CNullAudioStream@@UAEJXZ
+EQUAL 00c888e0 own  4 bytes 0 relocations ?GetState@CNullAudioStream@@UAEJXZ
+EQUAL 00c888f0 own  11 bytes 1 relocations ??0CNullAudioStream@@QAE@PAXABUPKCBufferedReaderParams@@@Z
+EQUAL 00c88900 thin 30 bytes 2 relocations ??_GCNullAudioStream@@UAEPAXI@Z
+EQUAL 00cb7ee0 own  117 bytes 4 relocations ?LoadEntityScript@CScriptBase@@IAEX_KAAVCActiveEntityScriptBase@@@Z
+EQUAL 00cb80f0 own  25 bytes 2 relocations ?Clear@CRuntimeScriptedEntityPersist@NScript@@QAEXXZ
+EQUAL 00cb8230 own  189 bytes 7 relocations ?AddEntityScriptBinding@CScriptBase@@QAEXPAVCEntityScriptBindingBase@@@Z
+EQUAL 00cb8440 own  582 bytes 43 relocations ?LoadFromGameStateScript@CRuntimeScriptedEntityPersist@NScript@@QAEXABVCCharStri
+EQUAL 00cb94d0 own  94 bytes 1 relocations ??$__copy_backward@PAU?$pair@_KVCPersistInfo@CRuntimeScriptedEntityPersist@NScri
+EQUAL 00cb97b0 own  104 bytes 0 relocations ?LowerBound@?$CVectorMap@_KVCPersistInfo@CRuntimeScriptedEntityPersist@NScript@@
+EQUAL 00cbac70 own  295 bytes 7 relocations ??$__push_heap@PAU?$pair@VCCharString@@V?$CCountedPointer@VCEntityScriptBindingB
+EQUAL 00cbada0 own  139 bytes 1 relocations ??$__copy_backward@PAU?$pair@_KV?$CCountedPointer@VCActiveEntityScriptBase@@@@@s
+EQUAL 00cbb4d0 own  304 bytes 8 relocations ??$__adjust_heap@PAU?$pair@VCCharString@@V?$CCountedPointer@VCEntityScriptBindin
+EQUAL 00cbbad0 own  153 bytes 5 relocations ??$__pop_heap@PAU?$pair@VCCharString@@V?$CCountedPointer@VCEntityScriptBindingBa
+EQUAL 00cbc580 own  130 bytes 2 relocations ??$sort_heap@PAU?$pair@VCCharString@@V?$CCountedPointer@VCEntityScriptBindingBas
+EQUAL 00cbc660 own  86 bytes 3 relocations ?DeallocateMemory@?$CVectorMap@_KVCPersistInfo@CRuntimeScriptedEntityPersist@NSc
+EQUAL 00cbd310 own  91 bytes 2 relocations ?push_back@?$vector@U?$pair@VCCharString@@V?$CCountedPointer@VCEntityScriptBindi
+EQUAL 00cbd670 own  129 bytes 4 relocations ?Insert@?$CVectorMap@VCCharString@@V?$CCountedPointer@VCEntityScriptBindingBase@
+EQUAL 00cd2eb6 own  21 bytes 1 relocations ??$__copy_ptrs@PAVCScriptGameResourceObjectScriptedThingBase@@PAV1@@std@@YIPAVCS
+EQUAL 00cd3119 own  21 bytes 1 relocations ??$__copy_backward_ptrs@PAVCScriptGameResourceObjectScriptedThingBase@@PAV1@@std
+EQUAL 00d68f00 own  230 bytes 13 relocations ??0CQ_HangingTreeEvilScript@NScript@@QAE@PAVCScriptDataBase@@AAVCGameScriptInter
+EQUAL 00d69450 own  33 bytes 2 relocations ?OnPersist@CQ_HangingTreeEvilScript@NScript@@UAEXAAVCPersistContext@@@Z
+EQUAL 00d6ed40 own  30 bytes 2 relocations ??_GCQ_HangingTreeEvilScript@NScript@@UAEPAXI@Z
+EQUAL 00d6ed60 own  446 bytes 20 relocations ??1CQ_HangingTreeEvilScript@NScript@@UAE@XZ
+EQUAL 00d80c30 own  135 bytes 7 relocations ??0CQ_HeroSoulsBriarScript@NScript@@QAE@PAVCScriptDataBase@@AAVCGameScriptInterf
+EQUAL 00d80e10 own  33 bytes 2 relocations ?OnPersist@CQ_HeroSoulsBriarScript@NScript@@UAEXAAVCPersistContext@@@Z
+EQUAL 00d83350 own  165 bytes 8 relocations ??1CQ_HeroSoulsBriarScript@NScript@@UAE@XZ
+EQUAL 00e80cd0 own  23 bytes 0 relocations ?AbortActiveConversation@CFishCompOrganiser@CV_FishingCompetitionScript@NScript@
+EQUAL 00e80cf0 own  100 bytes 1 relocations ?SpeakConversationLine@CFishCompOrganiser@CV_FishingCompetitionScript@NScript@@A
+EQUAL 00e81d10 own  412 bytes 20 relocations ?Initialize@CFishCompOrganiser@CV_FishingCompetitionScript@NScript@@AAEXXZ
+EQUAL 01224c20 own  15 bytes 2 relocations _$E1
+EQUAL 012167d0 thin 11 bytes 1 relocations ?CreateProcessor@CReverbDspProcessor@@AAE_NXZ
+EQUAL 00404a90 own  147 bytes 19 relocations ?ResetToDefaultSettings@CIME@NUISystem@@SIXXZ
+EQUAL 00405350 own  765 bytes 84 relocations ?LoadIMESettings@CIME@NUISystem@@SIXAAVCPersistContext@@@Z
+EXE C_NMIX_17 rows 62 equal to Fable.exe 62 other bytes 0 other target 0
+004ab8f0	EQUAL	36 bytes in 1 sections, all targets proven
+00542140	EQUAL	495 bytes in 1 sections, all targets proven
+0065ac83	EQUAL	180 bytes in 1 sections, all targets proven
+0065ad37	EQUAL	893 bytes in 1 sections, all targets proven
+0065b598	EQUAL	325 bytes in 1 sections, all targets proven
+0065c36e	EQUAL	236 bytes in 1 sections, all targets proven
+0065fbe1	EQUAL	74 bytes in 1 sections, all targets proven
+0066126b	EQUAL	28 bytes in 1 sections, all targets proven
+006c1ed0	EQUAL	240 bytes in 1 sections, all targets proven
+007ed2c0	EQUAL	354 bytes in 2 sections, all targets proven
+0095f9a0	EQUAL	416 bytes in 1 sections, all targets proven
+009a25d0	EQUAL	3746 bytes in 7 sections, all targets proven
+00c40c70	EQUAL	37 bytes in 1 sections, all targets proven
+00c40cc0	EQUAL	36 bytes in 1 sections, all targets proven
+00c40cf0	EQUAL	25 bytes in 1 sections, all targets proven
+00c52e40	EQUAL	1134 bytes in 11 sections, all targets proven
+00c59960	EQUAL	93 bytes in 2 sections, all targets proven
+00c6b260	EQUAL	315 bytes in 1 sections, all targets proven
+00c6b3a0	EQUAL	237 bytes in 1 sections, all targets proven
+00c6b490	EQUAL	307 bytes in 1 sections, all targets proven
+00c6b5d0	EQUAL	219 bytes in 1 sections, all targets proven
+00c74360	EQUAL	195 bytes in 3 sections, all targets proven
+00c74420	EQUAL	37 bytes in 1 sections, all targets proven
+00c74450	EQUAL	39 bytes in 1 sections, all targets proven
+00c74480	EQUAL	63 bytes in 1 sections, all targets proven
+00c888a0	EQUAL	3 bytes in 1 sections, all targets proven
+00c888b0	EQUAL	6 bytes in 1 sections, all targets proven
+00c888c0	EQUAL	6 bytes in 1 sections, all targets proven
+00c888d0	EQUAL	4 bytes in 1 sections, all targets proven
+00c888e0	EQUAL	4 bytes in 1 sections, all targets proven
+00c888f0	EQUAL	11 bytes in 1 sections, all targets proven
+00c88900	EQUAL	30 bytes in 1 sections, all targets proven
+00cb7ee0	EQUAL	117 bytes in 1 sections, all targets proven
+00cb80f0	EQUAL	25 bytes in 1 sections, all targets proven
+00cb8230	EQUAL	189 bytes in 1 sections, all targets proven
+00cb8440	EQUAL	629 bytes in 4 sections, all targets proven
+00cb94d0	EQUAL	94 bytes in 1 sections, all targets proven
+00cb97b0	EQUAL	104 bytes in 1 sections, all targets proven
+00cbac70	EQUAL	295 bytes in 1 sections, all targets proven
+00cbada0	EQUAL	139 bytes in 1 sections, all targets proven
+00cbb4d0	EQUAL	304 bytes in 1 sections, all targets proven
+00cbbad0	EQUAL	153 bytes in 1 sections, all targets proven
+00cbc580	EQUAL	130 bytes in 1 sections, all targets proven
+00cbc660	EQUAL	86 bytes in 1 sections, all targets proven
+00cbd310	EQUAL	91 bytes in 1 sections, all targets proven
+00cbd670	EQUAL	129 bytes in 1 sections, all targets proven
+00cd2eb6	EQUAL	21 bytes in 1 sections, all targets proven
+00cd3119	EQUAL	21 bytes in 1 sections, all targets proven
+00d68f00	EQUAL	230 bytes in 1 sections, all targets proven
+00d69450	EQUAL	55 bytes in 2 sections, all targets proven
+00d6ed40	EQUAL	30 bytes in 1 sections, all targets proven
+00d6ed60	EQUAL	446 bytes in 1 sections, all targets proven
+00d80c30	EQUAL	135 bytes in 1 sections, all targets proven
+00d80e10	EQUAL	47 bytes in 2 sections, all targets proven
+00d83350	EQUAL	165 bytes in 1 sections, all targets proven
+00e80cd0	EQUAL	23 bytes in 1 sections, all targets proven
+00e80cf0	EQUAL	100 bytes in 1 sections, all targets proven
+00e81d10	EQUAL	412 bytes in 1 sections, all targets proven
+01224c20	EQUAL	15 bytes in 1 sections, all targets proven
+012167d0	EQUAL	unwind block of ?CreateProcessor@CReverbDspProcessor@@AAE_NXZ, 21 bytes, reached from its function at 00c74360
+00404a90	EQUAL	147 bytes in 1 sections, all targets proven
+00405350	EQUAL	1062 bytes in 20 sections, all targets proven
+RETAIL rows 62 {'EQUAL': 62}
+rc 0 stage 7f9fc25ea25b763cb562680cd5e5480c6e3e6ff9
