@@ -1053,3 +1053,10 @@ Owner's words: "stop kit work until all preparation is done, then do kit work so
 - 07:42 C_NIPT2_1 (63) finished (read, copy research/draftread/C_NIPT2_1; 00970190 joined, C_NIPT2_3 drops it + 0096f770). C_NHARD_2 seven header diffs accepted. B2 C_NTEXT_7 (38) read: only 00862780 and 00ac3e00 local classes to try with added declarations; 0041e6d3 rest -> LATER_ROWS. Rule: a missing declaration is added behind a switch, never a reason to keep a local class. Finished here: 5 (C_STRPARSER_1 C_CPPFORM_1 C_NFAULT_1 C_NCURE_8 C_NIPT2_1). jr.py: 25 results handled. tmp1/readtexts.sh SRCDIR OUT = new lines against HEAD.
 - 07:48 B2 C_GETSUBDEF_4 = joint kit of 20 rows, prepared now over the prepared texts of the other kits, LANDS LAST (after C_NCURE_6 C_NCURE_8 C_NCURE_17 C_NENGINE_1 C_NENGINE_2 C_NHARD_17 C_NR402_1).
 - 07:50 C_NHEAD_5 (68): texts read, answered in yes/ (six points; +4 rows 0094a0e0 0094a190 0094a200 0094a2b0). jr.py: 26 results handled. CLAIMS TO WRITE at next commit: 00718390 007183e0 00730a00 009f0de0 00d0c410 0094a0e0 0094a190 0094a200 0094a2b0 (C, naming, claimed, C_NHEAD_5).
+- 07:53 B2 C_WSCRIPT_1 (93) read, accepted; open: 0042e98f 0056f177 00584b86 0093cab0 (declarations), 0045dc78 005796fe (shared tree with /d2inlS20).
+- 07:55 B2 C_NMIX_11 (48) finished. B2 finished: 2 (+C_NHEAD_3, C_NTEXT_8, C_NTEXT_7, C_WSCRIPT_1 with small open points).
+- 08:05 B2 count: 7 prepared, 7 checked, 1 finished (C_NMIX_11; my 'two' was wrong), 4 with last points. New control rule (remove stores).
+- 08:05 C_NCURE_14 header diffs up to 08:01 accepted.
+- 08:15 B2 C_NTEXT_7 (38) finished (B2 finished: C_NMIX_11, C_NTEXT_7).
+- 08:16 OWNER: "have workflows finish what they currently have then start workflow working on the kits that have been prepared" -> 23 kits from C_NCURE_19 on are LATER (first line of RULES.md, yes/); kits in work finish; then delete HOLD + lines + tickets and start kit-work workflow with the prepared kits. B2 told the same.
+- 08:16 C_NR402_1 (51) finished; C_NR402_3 (55) accepted but six rows with local classes get one try with declarations (cure agent resumed).
