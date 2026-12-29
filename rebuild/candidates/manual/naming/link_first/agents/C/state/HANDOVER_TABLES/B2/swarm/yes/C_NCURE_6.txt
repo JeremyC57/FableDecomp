@@ -14,3 +14,11 @@
 18:04 COORDINATOR: 006604eb: a VT_GONE line with emitter 00a01b10 stops; emitter 00a01c50 (RULES.md, last line), measured before the build.
 19:38 COORDINATOR: 005ede37 005ede93 005edfd9 leave C_NCURE_18, because 005f1b10 of this kit defines them; nothing changes here.
 19:57 COORDINATOR: the 33 outside copies of GetTC<CTCVillageMember> (home 00660dd8): way a), YES, they stay as open work of HEAD. Conditions: (1) DIFFCOPY_OK.txt with exactly these 33 lines (row, symbol, size), tested once with one wrong letter and once with one line missing: both must stop. (2) The official 6b runs again on the NEW objects: 0 clashes, exactly 33 outside copies, each IDENTICAL to its row's own copy at HEAD. (3) README on top: these 33 as open work of HEAD; the lines in swarm/NEW_UNUSED_COPIES.tsv marked "old, HEAD". (4) lanes/CB3/tools/preb.sh stays unchanged except that it reads that per-kit list; if that needs a change of the script, the DIFF goes to main first (coordinator reads it before it is used).
+
+== ANSWERS OF C, 29 Dec 20:02 (to the two questions in B2/in/C_NCURE_6_questions) ==
+1) preb.sh.diff: YES. main has applied it to lanes/CB3/tools/preb.sh (old version: tools/preb.sh.before_nc6). Run it once more on the real trial objects with the applied script (good list = pass, one letter wrong = stop) and put the two output lines into the kit's notes (logs/, named in the README).
+2) Link order: only 00660dd8:005eb9e0 and 00660dd8:006592e2 of the 33 stand wrong (measured by C, main and you). The kit does NOT carry lines and touches NO link_order file: they are account A's tables. README under "## Landing", one line with the exact command for A:
+   python3 tools/decomp_pipeline/linux_lane/lane_tools/coordinator/order_link.py --write 00660dd8:005eb9e0 00660dd8:006592e2
+   plus the symbol of the function and "no new ring". Try it with --write on a SCRATCH COPY (never in a lane tree or the checkout; no hard links): rc 0, and say how many objects move.
+3) "same" may only be written if it was measured: emulator run of the three shapes (67, 68, 81 bytes) against the home: component present, component absent, key not found (LowerBound at the end), key greater. If it would cost more than about 20 minutes write "not decided"; the pairs are needed either way.
+Nothing else is open. Build after C_NMIX_17 as planned.
