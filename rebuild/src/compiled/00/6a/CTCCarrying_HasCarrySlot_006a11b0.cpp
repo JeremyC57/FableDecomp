@@ -1,10 +1,11 @@
-// CTCCarrying::HasCarrySlot(long slot) -- is there an entry for the slot in the CarrySlots map?
+// public: bool __thiscall CTCCarrying::HasCarrySlot(long) const
+// Leaf: ?HasCarrySlot@CTCCarrying@@QBE_NJ@Z
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x006A11B0, oracle length 51 bytes.
 // Callees: CVectorMap<long,CIntelligentPointer<CThing>>::LowerBound(const long&) @ 0x006A2A10 (manifest).
 // Identity: the manifest label "C3DMeshStats::HasDummyObject" is propagated and rejected. The neighbours
 // (0x006A1120 CTCCarrying::GetCarriedThing(long), 0x006A1330 CTCCarrying::IsSlotPrimarySlot(long)) and the PDB
 // layout (struct_layouts_egor.tsv: CTCCarrying +0xC CarrySlots = CVectorMap<long,CIntelligentPointer<CThing>>)
-// fix the class; the signed `jge` is the long key compare. The leaf is descriptive (the PDB has no function names).
+// fix the class; the signed `jge` is the long key compare.
 //
 // Retail bytes:  push esi ; push edi ; mov edi,ecx ; lea eax,[esp+0Ch] ; lea esi,[edi+0Ch] ; push eax ; mov ecx,esi ; call LowerBound ;
 //                mov esi,[esi+4] ; cmp eax,esi ; je E ; mov ecx,[esp+0Ch] ; cmp ecx,[eax] ; jge K ; E: mov eax,esi ; K: mov ecx,[edi+10h] ;
@@ -12,38 +13,18 @@
 // Shape: the map's Find() is inlined -- lower bound, then "not found" when the bound is end() or the key
 // sorts before the element's key -- and the result is compared with end() (re-read from the map, the
 // retail vector's `last` pointer at +4) to give the bool.
-struct CIntelligentPointer { void* m_vtable; void* m_pThing; };
-
-struct SCarrySlotEntry {                   // pair<long, CIntelligentPointer<CThing>>
-    long                first;
-    CIntelligentPointer second;
-};
-
-struct CCarrySlotMap {                     // retail CVectorMap<long,CIntelligentPointer<CThing>>: sorted vector + compare + dirty
-    SCarrySlotEntry* m_pFirst;
-    SCarrySlotEntry* m_pLast;
-    SCarrySlotEntry* m_pEnd;
-    bool             m_compare;
-    bool             m_dirty;
-    SCarrySlotEntry* LowerBound(const long& key);   // 0x006A2A10
-    SCarrySlotEntry* End() { return m_pLast; }
-    SCarrySlotEntry* Find(const long& key)
-    {
-        SCarrySlotEntry* it = LowerBound(key);
-        if (it == End() || key < it->first)
-            it = End();
-        return it;
-    }
-};
-
+// Name: ?HasCarrySlot@CTCCarrying@@QBE_NJ@Z in Ego_r.pdb, FableWin.pdb and Ego_d.pdb. The class is modelled here: engine/CTCCarrying.h does not declare this function.
+class CThing;
+#define FABLE_RETAIL_CINTELLIGENTPOINTER
+#include "engine/CIntelligentPointer.h"
+#include "engine/CVectorMap.h"
 class CTCCarrying { public:
     virtual void v00();
-    unsigned char _pad_0x04[0x0c - 0x04];  // +0x4 .. +0xC: CTCBase state
-    CCarrySlotMap CarrySlots;              // +0xC
-    bool HasCarrySlot(long slot);
+    unsigned char _pad_0x04[0x0c - 0x04];
+    CVectorMap<long, CIntelligentPointer<CThing>, CKeyPairCompareLess<long, CIntelligentPointer<CThing> > > CarrySlots;   // +0x0C
+    bool HasCarrySlot(long slot) const;
 };
-
-bool CTCCarrying::HasCarrySlot(long slot)
+bool CTCCarrying::HasCarrySlot(long slot) const
 {
-    return CarrySlots.Find(slot) != CarrySlots.End();
+    return CarrySlots.Find(slot) != CarrySlots.end();
 }

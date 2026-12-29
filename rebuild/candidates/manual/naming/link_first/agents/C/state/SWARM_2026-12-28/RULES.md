@@ -50,3 +50,18 @@ State facts with the log they stand in. What was not run is called not run. Ques
 - "No engine header for this class" in a head comment: check it in rebuild/include/engine. README table of local classes: class, row, result of the try.
 - Comments that name a class or helper which the kit removed are wrong: grep the old names in all sources of the kit at the end.
 - Tests of a renamed row carry the new class and function name.
+## Cure before the lane is free (main, 28 Dec 22:28)
+- The step CURE mends the checker's faults, tries the changed rows, runs tests, controls and the chain; it needs no ticket and touches no build tree and no build queue.
+- While it works, $S/swarm/state/KIT.CURING exists (one line: who, since when). An agent for the step FINISH that finds it waits (look every 3 minutes) until it is gone, reads the end of state/KIT.md, and then does only what is left: a short look at the cures, build, the steps after it.
+- Ticket: hold it for the build and the steps that use the lane's tree only, not while you cure.
+- A comparison of header readers (equiv_check.py, hdrpre.py, hdreqd.py) is heavy: only one on this machine at a time. Run it as `flock $S/swarm/reader.lock nice -n 19 ...` (four ran at once at 22:35, load 22).
+- "GO STOP census/cache has a gap": a kit has landed and main has not filled the census yet. Tell main at once (one line); main fills it (2 minutes). Do not wait silently.
+- A log counts only when it is newer than the last changed text of the kit (compare the times): chain.out, lmod, outclash, newdef, ctl.out. chain.sh writes chain.out only when its turn has come; until then the OLD one stands there.
+- Before you stop a process: read its parent chain and its arguments (`ps -o pid,ppid,args`), and stop only what your own command started. At 23:16 a finish step killed another kit's check; that run had to be thrown away.
+
+## Measured against Fable.exe (owner, 28 Dec: "ensure we are comparing our code to retail, not code we wrote")
+- The proof for a row is Fable.exe: all bytes and the target of every relocation. "EQUAL to HEAD's object" is only an extra and never the proof.
+- Both lanes, before `ready_to_build` and again on the built objects: `python3 $S/swarm/tool/exe.py KIT SRC OBJ ROWS [NAMES.tsv ..]` (its first lines say how). The last line must read `rows N equal to Fable.exe N other bytes 0 other target 0`; it goes into the README with the count.
+- `NAME` lines (same bytes, a target whose address stands in no table) are read one by one: a global that the kit names anew gets a line `symbol address` in the kit's list, with the reason (PDB) in the README. (C_NR408_1: GResetThingUIDs = 013b8636.)
+- Lane 1's own trial compares with HEAD's object (obj_old): exe.py is run in addition for every kit of lane 1.
+- main runs research/exekit.sh on the gate's objects; store.sh refuses a kit without it.

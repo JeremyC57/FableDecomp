@@ -1,0 +1,4 @@
+# leaf ?InitThingManager@CWorld@@IAE_NXZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??D?$scoped_ptr@VCNavigatorManager@@@@QBEAAVCNavigatorManager@@XZ
+NOADDR	NOADDR	-	-	pickany	29	-	n	n	?reset@?$scoped_ptr@VCThingManager@@@@QAEXPAVCThingManager@@@Z
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	?get@?$scoped_ptr@VCThingManager@@@@QBEPAVCThingManager@@XZ

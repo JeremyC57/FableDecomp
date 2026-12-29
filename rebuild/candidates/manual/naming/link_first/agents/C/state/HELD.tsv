@@ -270,3 +270,4 @@ order	kit	rows	stage	gated_at	gate	folder	needs
 269	C_PERSISTCTX_2	7	a5b62460c0	c0f9831067	KIT_C_PERSISTCTX_2_GATES_PASS	agents/C/kits/C_PERSISTCTX_2	nothing
 270	C_GETSUBDEF_1	53	3e24ce360b	40abde9465	KIT_C_GETSUBDEF_1_GATES_PASS	agents/C/kits/C_GETSUBDEF_1	nothing
 271	C_NR401_1	35	fca500a83a	5c9aae84c1	KIT_C_NR401_1_GATES_PASS	agents/C/kits/C_NR401_1	nothing
+272	C_NR407_2	28	38c3ea3ddb	6ca02e1645	KIT_C_NR407_2_GATES_PASS	agents/C/kits/C_NR407_2	nothing

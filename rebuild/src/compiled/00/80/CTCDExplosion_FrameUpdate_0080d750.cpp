@@ -23,6 +23,7 @@ class CBaseObjectPointer;
 #define FABLE_RETAIL_CINTELLIGENTPOINTER
 #define FABLE_RETAIL_CINTELLIGENTPOINTER_COPY
 #include "engine/CIntelligentPointer.h"
+#include "stlport/fable_containers.h"
 
 typedef std::pair<CIntelligentPointer<CThing>, long> SEmitter;   // 12 bytes
 namespace {
@@ -35,15 +36,7 @@ namespace std {
 template <class _ForwardIter, class _Predicate>
 _ForwardIter __fastcall remove_if(_ForwardIter first, _ForwardIter last, _Predicate pred);   // 0x0080E2F0
 }
-struct CEmitterVector {                         // STLport vector (12 bytes)
-    SEmitter* _M_start;
-    SEmitter* _M_finish;
-    SEmitter* _M_end_of_storage;
-    SEmitter* begin() const { return _M_start; }
-    SEmitter* end() const { return _M_finish; }
-    bool empty() const { return _M_start == _M_finish; }
-    SEmitter* erase(SEmitter* first, SEmitter* last);   // 0x0080E4E0
-};
+template <> SEmitter* std::vector<SEmitter>::erase(SEmitter* first, SEmitter* last);   // 0x0080E4E0
 struct CRingVector {                            // STLport vector (12 bytes)
     void* _M_start;
     void* _M_finish;
@@ -73,7 +66,7 @@ class CTCDExplosion : public CTCDriverBase  { public:
     const CExplosionDef* PExplosionDef;         // +0x38 CDefPointer<CExplosionDef const>
     bool  CreatedEmitter;                       // +0x3c
     bool  NeedToTriggerExplosion;               // +0x3d
-    CEmitterVector Emitters;                    // +0x40
+    std::vector<SEmitter> Emitters;                    // +0x40
     private:
     void UpdateDynamicExplosion();              // 0x0080D300 (Ego_r.pdb ?UpdateDynamicExplosion@CTCDExplosion@@AAEXXZ, private; WN2B wfn2: was public)
     public:

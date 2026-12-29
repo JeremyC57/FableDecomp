@@ -1,0 +1,4 @@
+# leaf ?GetThingInCarrySlot@CTCCarrying@@QBEPAVCThing@@J@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	4	-	n	n	?End@CCarrySlotMap@@QBEPBUSCarrySlotEntry@@XZ
+NOADDR	NOADDR	-	-	pickany	34	-	n	n	?Find@CCarrySlotMap@@QBEPBUSCarrySlotEntry@@ABJ@Z
+NEQ	NEQ	00a01b50	b	pickany	5	54	n	n	?GetPItem@?$CIntelligentPointer@VCThing@@@@QBEPAVCThing@@XZ

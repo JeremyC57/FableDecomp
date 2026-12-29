@@ -1,0 +1,8 @@
+??$checked_delete@VCThingManager@@@boost@@YAXPAVCThingManager@@@Z
+??0?$scoped_ptr@VCThingManager@@@boost@@QAE@PAVCThingManager@@@Z
+??1?$scoped_ptr@VCThingManager@@@boost@@QAE@XZ
+??D?$scoped_ptr@VCNavigatorManager@@@boost@@QBEAAVCNavigatorManager@@XZ
+?GetWorldSeed@CMainGameComponent@@QBEPAKXZ
+?get@?$scoped_ptr@VCThingManager@@@boost@@QBEPAVCThingManager@@XZ
+?reset@?$scoped_ptr@VCThingManager@@@boost@@QAEXPAVCThingManager@@@Z
+?swap@?$scoped_ptr@VCThingManager@@@boost@@QAEXAAV12@@Z

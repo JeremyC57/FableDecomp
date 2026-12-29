@@ -1,0 +1,48 @@
+orphan check: 42 symbols leave the tables; 0 of them are still a landed row's live self (Leaf line, naming_status reader; 13627 live self addresses added)
+orphan check: 42 symbols lose their last address
+orphan check: 43509 landed candidate objects
+orphan check: 1 names no text rule can read, candidates from the symbol cache only: _ForwardTarget_004c7d50
+orphan check: preprocessor cache 46971 hits, 219 preprocessed, 25 hits repeated in full, 0 differ
+orphan check: symbol cache 43459 hits (3681 of them thin rows read from their unit), 50 compiled ($S/orphan_cache)
+  ??$_Push_heap@U?$pair@HV?$CCountedPointer@UCFaction@FableHeap_00825270@@@FableHeap_00825270@@@FableHeap_00825270@@UCKeyPairCompareLess@2@@FableHeap_00825270@@YIXPAU?$pair@HV?$CCountedPointer@UCFaction@FableHeap_00825270@@@FableHeap_00825270@@@0@HHU10@UCKeyPairCompareLess@0@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??$_Push_heap@U?$pair@HV?$CCountedPointer@UCNavConnectorNode@FableHeap_00825b80@@@FableHeap_00825b80@@@FableHeap_00825b80@@UCKeyPairCompareLess@2@@FableHeap_00825b80@@YIXPAU?$pair@HV?$CCountedPointer@UCNavConnectorNode@FableHeap_00825b80@@@FableHeap_00825b80@@@0@HHU10@UCKeyPairCompareLess@0@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??$__introsort_loop@UElement@N004d2330@@UCompare@2@@std@@YIXPAUElement@N004d2330@@0PAHHUCompare@2@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??$__partial_sort@UElement@N004d2330@@UCompare@2@@std@@YIXPAUElement@N004d2330@@00PAHUCompare@2@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??$__unguarded_partition@UElement@N004d2330@@UCompare@2@@std@@YIPAUElement@N004d2330@@PAU12@0U12@UCompare@2@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??$iter_swap@PAU?$pair@JVCRegisteredMusicEntry@CMusicManager@@@std@@PAU12@@std@@YIXPAU?$pair@JVCRegisteredMusicEntry@CMusicManager@@@0@0@Z: 0 landed objects define or reference it, 0 not cleared
+  ??1CRetailTree_erase008834f0@@QAE@XZ: 0 landed objects define or reference it, 0 not cleared
+  ??1CThingPointerVector@@QAE@XZ: 0 landed objects define or reference it, 0 not cleared
+  ??4?$pair@HV?$CCountedPointer@UCNavConnectorNode@FableHeap_00825b80@@@FableHeap_00825b80@@@FableHeap_00825b80@@QAEAAU01@ABU01@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?DrawGetEditDrawInfo@CThing@@QAE_NPAUCEditContext@@PAUSEditDrawInfo@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Erase@CRetailTree_erase008834f0@@QAEXPAUnode@1@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?FinalInsertionSort_SElement12_00827350@@YIXPAUSElement12@@0USCompare@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?FindIfCookingPotForMeal@@YI?AUSThingListIterator@@U1@0UCIsCookingPotForMeal@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?ForEachSeat_00943990@@YI?AUCAddFreeSeat@@UCSeatListIterator@@0U1@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Forward_CForwarder_00655e40@CForwarder_00655e40@@QAEPAXPAX0@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Forward_CForwarder_00788fe6@CForwarder_00788fe6@@QAEPAXPAX0@Z: 0 landed objects define or reference it, 0 not cleared
+  ?GetRandomFreeSeatInBuilding@CAIStateGroup_UsesSeat@@QAEPAVCThing@@PAV2@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?GetRotatedPosition@CProng@@QAE?AVC3DVector@@M@Z: 0 landed objects define or reference it, 0 not cleared
+  ?GuiTarget_Set@@YIXPAUGuiTarget@@H_N@Z: 0 landed objects define or reference it, 0 not cleared
+  ?HasCarrySlot@CTCCarrying@@QAE_NJ@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Helper@CForwarder_00655e40@@QAEPAXPAXABUSScalarTag@@J@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Helper@CForwarder_00788fe6@@QAEPAXPAXABUSScalarTag@@J@Z: 0 landed objects define or reference it, 0 not cleared
+  ?InsertionSort_004d1530@@YIXPAUSPair@@0USCompare@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?InsertionSort_008270e0@@YIXPAUSElement12@@0USCompare@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?LinearInsert_004d1000@@YIXPAUSPair@@0U1@USCompare@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?LowerBound@CCarrySlotMap@@QAEPAUSCarrySlotEntry@@ABJ@Z: 0 landed objects define or reference it, 0 not cleared
+  ?LowerBound@CCarrySlotMap@@QBEPBUSCarrySlotEntry@@ABJ@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Sort@CVectorMap_T_00827830@@QAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?UnguardedInsertionSortAux_00825b40@@YIXPAUSElement12@@00USCompare@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?_Push_heap@N004cfeb0@@YIXPAUSFloatKeyedRecord28@1@HHU21@USKeyLess@1@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?__adjust_heap@@YIXPAUSKeyedRecord24@@JJU1@UCKeyPairCompareLess@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?__adjust_heap@std@@YIXPAUSCameraTagEntry@1@HHU21@UCKeyPairCompareLess@1@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?__copy_backward@@YIPAUSFloatKeyedRecord@@PAU1@00ABUSRandomAccessIteratorTag@@PAJ@Z: 0 landed objects define or reference it, 0 not cleared
+  ?__linear_insert@@YIXPAUSFloatKeyedRecord@@0U1@USFloatKeyLess@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?__pop_heap@@YIXPAUSKeyedRecord24@@00U1@UCKeyPairCompareLess@@PAJ@Z: 0 landed objects define or reference it, 0 not cleared
+  ?__push_heap@std@@YIXPAUSCameraTagEntry@1@HHU21@UCKeyPairCompareLess@1@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?__unguarded_insertion_sort_aux@std@@YIXPAUSCameraTagEntry@1@00UCKeyPairCompareLess@1@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?__unguarded_linear_insert@@YIXPAUSFloatKeyedRecord@@U1@USFloatKeyLess@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?__unguarded_partition@std@@YIPAU?$pair@JV?$CIntelligentPointer@VCThing@@@@@@PAU2@0U2@UCKeyPairCompareLess@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?erase@CEmitterVector@@QAEPAU?$pair@V?$CIntelligentPointer@VCThing@@@@J@std@@PAU23@0@Z: 0 landed objects define or reference it, 0 not cleared
+  ?iter_swap@std@@YIXPAU?$pair@JV?$CIntelligentPointer@VCThing@@@@@@0@Z: 0 landed objects define or reference it, 0 not cleared
+  _ForwardTarget_004c7d50: 0 landed objects define or reference it, 0 not cleared

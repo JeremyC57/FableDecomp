@@ -1,0 +1,9 @@
+# leaf ?InitThingManager@CWorld@@IAE_NXZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	7	-	n	n	?GetWorldSeed@CMainGameComponent@@QBEPAKXZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??D?$scoped_ptr@VCNavigatorManager@@@boost@@QBEAAVCNavigatorManager@@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	?get@?$scoped_ptr@VCThingManager@@@boost@@QBEPAVCThingManager@@XZ
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	??0?$scoped_ptr@VCThingManager@@@boost@@QAE@PAVCThingManager@@@Z
+NOADDR	NOADDR	-	-	pickany	17	-	n	n	?swap@?$scoped_ptr@VCThingManager@@@boost@@QAEXAAV12@@Z
+NOADDR	NOADDR	-	-	pickany	15	-	n	n	??$checked_delete@VCThingManager@@@boost@@YAXPAVCThingManager@@@Z
+NOADDR	NOADDR	-	-	pickany	13	-	n	n	??1?$scoped_ptr@VCThingManager@@@boost@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	29	-	n	n	?reset@?$scoped_ptr@VCThingManager@@@boost@@QAEXPAVCThingManager@@@Z

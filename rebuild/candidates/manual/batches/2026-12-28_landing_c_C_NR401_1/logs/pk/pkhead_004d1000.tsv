@@ -1,0 +1,5 @@
+# leaf ?__linear_insert@@YIXPAUSFloatKeyedRecord@@0U1@USFloatKeyLess@@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	55	-	n	n	??0SFloatKeyedRecord@@QAE@ABU0@@Z
+NOADDR	NOADDR	-	-	pickany	32	-	n	n	??RSFloatKeyLess@@QBE_NABUSFloatKeyedRecord@@0@Z
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0SRandomAccessIteratorTag@@QAE@XZ
+NOADDR	NOADDR	-	-	static	20	-	n	n	?copy_backward@@YAPAUSFloatKeyedRecord@@PAU1@00@Z

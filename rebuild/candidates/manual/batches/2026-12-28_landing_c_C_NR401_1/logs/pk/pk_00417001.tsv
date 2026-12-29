@@ -1,0 +1,6 @@
+# leaf ?Render@CMainGameComponent@@MAEXXZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	4	-	n	n	?GetBulletTimeManager@CWorld@@QBEPAVCBulletTimeManager@@XZ
+NOADDR	NOADDR	-	-	pickany	6	-	n	n	?GetConstantFPS@CMainGameComponent@@SIJXZ
+NOADDR	NOADDR	-	-	pickany	25	-	n	n	?GetServerFrameInterpolate@CMainGameComponent@@QAENN@Z
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??C?$scoped_ptr@VCWorld@@@@QBEPAVCWorld@@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??C?$scoped_ptr@VCDisplayEngine@@@@QBEPAVCDisplayEngine@@XZ

@@ -1,38 +1,36 @@
+// Behaviour test for 0x004D0460, std::__unguarded_insertion_sort_aux for the camera tags of a subtitled message (records of a float key and six words). It links the row's object.
+// Behind a smallest record every arrangement of five keys is sorted; equal keys keep their order and the record behind the end stays.
 #include <cstdio>
-struct CCameraTag { long CameraPositionPerson, CameraPosition, CameraFocusPerson, CameraFocusPosition, CameraZoomType, CameraView; };
-struct SEntry {
-    float first; CCameraTag second;
-    SEntry() : first(0.0f) { second.CameraPositionPerson = second.CameraPosition = second.CameraFocusPerson = 0; second.CameraFocusPosition = second.CameraZoomType = second.CameraView = 0; }
-    SEntry(const SEntry& o) : first(o.first), second(o.second) { }
-};
-struct CLess { bool operator()(const SEntry& a, const SEntry& b) const { return a.first < b.first; } };
-static void UnguardedLinearInsert(SEntry* last, SEntry val, CLess comp)
-{
-    SEntry* next = last;
-    --next;
-    while (comp(val, *next)) { *last = *next; last = next; --next; }
-    *last = val;
+#include <cstring>
+
+class CSubtitledMessage { public: class CCameraTag { public: long Part[6]; }; };
+template <class K, class V> class CKeyPairCompareLess { };
+namespace std {
+template <class A, class B> struct pair { A first; B second; };
+template <class I, class T, class C> void __fastcall __unguarded_insertion_sort_aux(I first, I last, T* type, C less);
 }
-static void UnguardedInsertionSortAux(SEntry* first, SEntry* last, SEntry*, CLess comp)
-{
-    for (SEntry* i = first; i != last; ++i)
-        UnguardedLinearInsert(i, SEntry(*i), comp);
-}
+typedef CSubtitledMessage::CCameraTag Tag;
+typedef std::pair<float, Tag> Entry;
+typedef CKeyPairCompareLess<float, Tag> Less;
+
+static Entry Make(float key, long mark) { Entry e; e.first = key; for (int i = 0; i < 6; ++i) e.second.Part[i] = mark * 16 + i; return e; }
+static bool Same(const Entry* a, const Entry* b, int n) { return std::memcmp(a, b, n * sizeof(Entry)) == 0; }
+
+#define CHECK(x) if (!(x)) { std::printf("004d0460_TEST FAIL line %d\n", __LINE__); return 1; }
+// the next of all arrangements of n keys out of 0 .. 3
+static bool Next(int* key, int n) { for (int i = 0; i < n; ++i) { if (++key[i] < 4) return true; key[i] = 0; } return false; }
+
 int main()
 {
-    SEntry a[7];
-    float keys[7] = { -100.0f, 5.0f, 2.0f, 9.0f, 2.0f, -1.0f, 7.0f };
-    for (int i = 0; i < 7; ++i) { a[i].first = keys[i]; a[i].second.CameraView = i; a[i].second.CameraZoomType = 10 * i; }
-    UnguardedInsertionSortAux(a + 1, a + 7, 0, CLess());
-    float want[7] = { -100.0f, -1.0f, 2.0f, 2.0f, 5.0f, 7.0f, 9.0f };
-    long view[7] = { 0, 5, 2, 4, 1, 6, 3 };                  // stable for equal keys (2.0 at 2 then 4)
-    bool ok = true;
-    for (int i = 0; i < 7; ++i)
-        if (a[i].first != want[i] || a[i].second.CameraView != view[i] || a[i].second.CameraZoomType != 10 * view[i]) ok = false;
-    SEntry b[2]; b[0].first = 1.0f; b[1].first = 3.0f;
-    UnguardedInsertionSortAux(b + 2, b + 2, 0, CLess());    // empty range: no work
-    if (b[0].first != 1.0f || b[1].first != 3.0f) ok = false;
-    if (!ok) { std::printf("004d0460_TEST FAIL\n"); return 1; }
+    int key[5] = { 0 };
+    do for (int n = 0; n <= 5; ++n) {
+        Entry e[7], want[7];
+        e[0] = Make(-1.0f, 99); for (int i = 0; i < 5; ++i) e[1 + i] = Make(key[i] * 0.5f, i + 1); e[6] = Make(0.25f, 50);
+        std::memcpy(want, e, sizeof e);
+        for (int i = 1; i <= n; ++i) { Entry v = want[i]; int at = i; while (v.first < want[at - 1].first) { want[at] = want[at - 1]; --at; } want[at] = v; }
+        std::__unguarded_insertion_sort_aux<Entry*, Entry, Less>(e + 1, e + 1 + n, 0, Less());
+        CHECK(Same(e, want, 7))
+    } while (Next(key, 5));
     std::printf("004d0460_TEST PASS\n");
     return 0;
 }

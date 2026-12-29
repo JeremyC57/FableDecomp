@@ -1,0 +1,6 @@
+??0?$_List_iterator@V?$CIntelligentPointer@VCThing@@@@U?$_Const_traits@V?$CIntelligentPointer@VCThing@@@@@std@@@std@@QAE@PAUSThingListNode@@@Z
+??0CIsFreeCookingPot@@QAE@XZ
+?Get@?$CIntelligentPointer@VCThingBuilding@@@@QBEPAVCThingBuilding@@XZ
+?GetHomeBuilding@CThingAICreature@@QBEPAVCThingBuilding@@XZ
+?begin@CThingList@@QBE?AU?$_List_iterator@V?$CIntelligentPointer@VCThing@@@@U?$_Const_traits@V?$CIntelligentPointer@VCThing@@@@@std@@@std@@XZ
+?end@CThingList@@QBE?AU?$_List_iterator@V?$CIntelligentPointer@VCThing@@@@U?$_Const_traits@V?$CIntelligentPointer@VCThing@@@@@std@@@std@@XZ

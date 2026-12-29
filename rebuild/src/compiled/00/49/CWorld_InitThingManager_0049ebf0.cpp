@@ -9,15 +9,15 @@
 // CWorld (engine/CWorld.h offsets agree here): Component +0x08, PlayerManager +0x0C, DefinitionManager +0x10,
 // PNavigationManager +0x48, PThingManager (scoped_ptr) +0x50; CMainGameComponent WorldSeed +0x1613C (PDB = retail).
 // Shape: scoped_ptr::reset -- old pointer read, new one stored, then `delete old` (null test + virtual delete).
+#define FABLE_RETAIL_CTHING_SETCURRENTTHINGMANAGER
+#include "engine/CThing.h"
 class CGameDefinitionManager;
 class CPlayerManager;
 class CNavigatorManager;
 class CWorld;
 
-class CMainGameComponent { public:
-    unsigned char _pad[0x1613c];
-    unsigned long WorldSeed;                  // +0x1613C
-};
+#define FABLE_RETAIL_CMAINGAMECOMPONENT_SAMPLEBANK_WORLDSEED
+#include "engine/CMainGameComponent.h"
 
 class CThingManager { public:
     CThingManager(const CMainGameComponent& component, const CGameDefinitionManager& definitions, CWorld& world,
@@ -27,34 +27,17 @@ class CThingManager { public:
     unsigned char _body[0xe4];                // 0xE8 bytes in all
 };
 
-void __fastcall SetCurrentThingManager(CThingManager* manager);   // 0x004C74F0
-
-template <class T> struct scoped_ptr {
-    T* ptr;
-    void reset(T* p) { T* old = ptr; ptr = p; delete old; }
-    T* get() const { return ptr; }
-    T& operator*() const { return *ptr; }
-};
-
-class CWorld { public:
-    void*                   __vftable;            // +0x00
-    unsigned char           _base_0x04[0x4];      // +0x04
-    CMainGameComponent*     Component;            // +0x08
-    CPlayerManager*         PlayerManager;        // +0x0C
-    CGameDefinitionManager* DefinitionManager;    // +0x10
-    unsigned char           _pad14[0x34];
-    scoped_ptr<CNavigatorManager> PNavigationManager;   // +0x48
-    unsigned char           _pad4c[0x4];
-    scoped_ptr<CThingManager> PThingManager;      // +0x50
-    protected:
-    bool InitThingManager();
-    public:
-};
+#define FABLE_RETAIL_SCOPED_PTR
+#define FABLE_RETAIL_SCOPED_PTR_RESET
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_CWORLD
+#define FABLE_RETAIL_CWORLD_TYPED_MEMBERS
+#include "engine/CWorld.h"
 
 bool CWorld::InitThingManager()
 {
     PThingManager.reset(new CThingManager(*Component, *DefinitionManager, *this, *PlayerManager, *PNavigationManager,
-                                          &Component->WorldSeed, 0x100000, 0x1000, 0x800));
-    SetCurrentThingManager(PThingManager.get());
+                                          Component->GetWorldSeed(), 0x100000, 0x1000, 0x800));
+    CThing::SetCurrentThingManager(*PThingManager.get());
     return true;
 }

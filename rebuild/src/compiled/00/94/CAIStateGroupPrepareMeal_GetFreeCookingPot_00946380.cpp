@@ -17,24 +17,40 @@
 // no user constructor gives the `mov byte ptr [esp+4],0` before the dword push); the key, the predicate and
 // the returned iterator all share the single `push ecx` frame slot. A hit returns the element's GetPItem, a
 // miss (end() re-read from the list head) or no home returns null.
-class CTCBase;
-
-// A thing's component table: the presence bitset at +0x20 (tested inline, bit N of dword N/32) and the sorted
-// {type, component} vector map at +0x44 searched with LowerBound @ 0x0040F020 -- the landed out-parameter
-// GetInterface template (0x007504E0 / 0x00930DC0 shape): the component lands in eax, and a miss leaves the
-// caller's out pointer unwritten (the frame slot that also holds the key).
+namespace std { template <class T0, class T1> struct _List_iterator; }
+namespace std { template <class T0> struct _Const_traits; }
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_CCLASS
+#define FABLE_RETAIL_DEF_CLASS_BASE
+#define FABLE_RETAIL_CTCBASE
+#define FABLE_RETAIL_CTHING
 #define FABLE_RETAIL_CTHING_GETTC_EXPANDED
+#define FABLE_RETAIL_CINTELLIGENTPOINTER
+#define FABLE_RETAIL_CTHINGPHYSICAL
+#define FABLE_RETAIL_CTHINGGAMEOBJECT
+#define FABLE_RETAIL_CTHINGCREATUREBASE
+#define FABLE_RETAIL_CTHINGAICREATURE
+#define FABLE_RETAIL_CTHINGAICREATURE_HOMEBUILDING
+#define FABLE_RETAIL_CAISTATEGROUPBASE
+#define FABLE_RETAIL_CAISTATEGROUPBASE_MEMBERS
+#define FABLE_RETAIL_CAISTATEGROUPBASE_GETCREATURE
+#define FABLE_RETAIL_CAIBRAIN_GETCREATURE
+#define FABLE_RETAIL_CAISTATEGROUP_PREPAREMEAL
+#define FABLE_RETAIL_CAISTATEGROUP_PREPAREMEAL_GETFREECOOKINGPOT
+#include "fable_string.h"
 #include "engine/CThing.h"
 #include "engine/CVectorMap.h"
-typedef CVectorMap<ETCInterfaceType, CTCBase*, CKeyPairCompareLess<ETCInterfaceType, CTCBase*> > CInterfaceMap;
-
-class CBaseObject;
-class CBaseObjectPointer;
-#define FABLE_RETAIL_CINTELLIGENTPOINTER
+#include "engine/CTCBase.h"
+#include "engine/CThingCreatureBase.h"
+#include "engine/CThingAICreature.h"
 #include "engine/CIntelligentPointer.h"
+#include "engine/CThingBuilding.h"
+#include "engine/CAIStateGroupBase.h"
+#include "engine/CAIBrain.h"
+#include "engine/CAIStateGroup_PrepareMeal.h"
+typedef CVectorMap<ETCInterfaceType, CTCBase*, CKeyPairCompareLess<ETCInterfaceType, CTCBase*> > CInterfaceMap;
+inline CThingBuilding* CThingAICreature::GetHomeBuilding() const { return HomeBuilding.Get(); }
 
-
-// IS_THING_ALIVE(ptr): the pointer is set and the thing's dead bit (+0x91 bit 0) is clear (inlined).
 inline bool IS_THING_ALIVE(const CIntelligentPointer<CThing>& p)
 {
     if (p.Get() != 0) {
@@ -53,11 +69,15 @@ struct SThingListNode {
     CIntelligentPointer<CThing> value;              // +0x08
 };
 
-struct SThingListIterator {                     // 4-byte iterator class: returned through a hidden pointer
+// Scaffolding: the row's container model, spelled as the instance that Fable.exe calls.
+namespace std {
+template <> struct _List_iterator<CIntelligentPointer<CThing>, std::_Const_traits<CIntelligentPointer<CThing> > > {                     // 4-byte iterator class: returned through a hidden pointer
     SThingListNode* node;
-    SThingListIterator() {}
-    SThingListIterator(SThingListNode* n) : node(n) {}
+    _List_iterator() {}
+    _List_iterator(SThingListNode* n) : node(n) {}
 };
+}
+typedef std::_List_iterator<CIntelligentPointer<CThing>, std::_Const_traits<CIntelligentPointer<CThing> > > SThingListIterator;
 
 struct CThingList {
     unsigned char allocator;                    // +0x00 (empty allocator, padded)
@@ -72,38 +92,19 @@ struct CTCBuildingContents {                    // interface type 0x21 component
     CThingList Things;                          // +0x08
 };
 
-class CThingAICreature : public CThing { public:
-    unsigned char _pad2[0x168 - sizeof(CThing)];
-    CIntelligentPointer<CThing> PHome;              // +0x168 CIntelligentPointer<CThingBuilding>
-    CThing* GetPHome() const { return PHome.Get(); }   // inline accessor: `lea ecx,[eax+168h]`
+class CIsFreeCookingPot { public:                   // empty predicate with a user constructor (no zero store)
+    CIsFreeCookingPot() {}
 };
 
-struct CIsCookingPotForMeal {                   // empty predicate with a user constructor (no zero store)
-    CIsCookingPotForMeal() {}
-};
-
-SThingListIterator __fastcall FindIfCookingPotForMeal(SThingListIterator first, SThingListIterator last,
-                                                      CIsCookingPotForMeal pred);   // 0x009465E0
-
-#define FABLE_RETAIL_CCHARSTRING
-#define FABLE_RETAIL_CAISTATEGROUPBASE
-#define FABLE_RETAIL_CAISTATEGROUPBASE_MEMBERS
-#define FABLE_RETAIL_CAISTATEGROUPBASE_GETCREATURE
-#define FABLE_RETAIL_CAIBRAIN_GETCREATURE
-#define FABLE_RETAIL_CAISTATEGROUP_PREPAREMEAL
-#define FABLE_RETAIL_CAISTATEGROUP_PREPAREMEAL_GETFREECOOKINGPOT
-#include "fable_string.h"
-#include "engine/CAIStateGroupBase.h"
-#include "engine/CAIBrain.h"
-#include "engine/CAIStateGroup_PrepareMeal.h"
+namespace std { template <class T0, class T1> T0 __fastcall find_if(T0, T0, T1); }   // 0x009465E0
 
 CThing* CAIStateGroup_PrepareMeal::GetFreeCookingPot() const
 {
-    CThing* home = GetCreature().GetPHome();
+    CThing* home = GetCreature().GetHomeBuilding();
     CTCBuildingContents* contents;
     if (home != 0 && home->GetTC(TCI_THING_OWNER, &contents)) {
-        SThingListIterator it = FindIfCookingPotForMeal(contents->Things.begin(), contents->Things.end(),
-                                                        CIsCookingPotForMeal());
+        SThingListIterator it = std::find_if<std::_List_iterator<CIntelligentPointer<CThing>, std::_Const_traits<CIntelligentPointer<CThing> > >, CIsFreeCookingPot >(contents->Things.begin(), contents->Things.end(),
+                                                        CIsFreeCookingPot());
         if (it.node != contents->Things.end().node)
             return it.node->value.Get();
     }

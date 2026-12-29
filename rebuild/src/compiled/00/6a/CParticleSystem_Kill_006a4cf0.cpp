@@ -9,7 +9,6 @@
 #define FABLE_RETAIL_CINTELLIGENTPOINTER
 #include "fable_string.h"
 #include "engine/CThingPhysical.h"
-extern "C" void ForwardTarget_004c7d50();
 
 void CThingPhysical::OnDie()
-{ ForwardTarget_004c7d50(); }
+{ CThing::OnDie(); }

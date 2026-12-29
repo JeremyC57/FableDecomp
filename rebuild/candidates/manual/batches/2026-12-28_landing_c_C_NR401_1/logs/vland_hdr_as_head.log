@@ -1,0 +1,70 @@
+addr       parity           behav  name
+00417001   WARN SHARED_HEADER_AVAILABLE CSystemManager (engine/CSystemManager.h)
+00417001   WARN SHARED_HEADER_AVAILABLE CBulletTimeManager (engine/CBulletTimeManager.h)
+00417001   WARN SHARED_HEADER_AVAILABLE CWorld (engine/CWorld.h)
+00417001   WARN SHARED_HEADER_AVAILABLE CNetworkClient (engine/CNetworkClient.h)
+00417001   WARN SHARED_HEADER_AVAILABLE CMainGameComponent (engine/CMainGameComponent.h)
+00417001   RELOCATION_MATCH PASS   Render
+004a2e90   WARN SHARED_HEADER_AVAILABLE CQuestManager (engine/CQuestManager.h)
+004a2e90   WARN SHARED_HEADER_AVAILABLE CThingManager (engine/CThingManager.h)
+004a2e90   RELOCATION_MATCH PASS   Uninitialise
+006a11b0   WARN SHARED_HEADER_AVAILABLE CTCCarrying (engine/CTCCarrying.h)
+006a11b0   RELOCATION_MATCH PASS   HasCarrySlot
+006a2d40   RELOCATION_MATCH PASS   swap
+0080d750   WARN SHARED_HEADER_AVAILABLE CExplosionDef (engine/CExplosionDef.h)
+0080d750   WARN SHARED_HEADER_AVAILABLE CTCDExplosion (engine/CTCDExplosion.h)
+0080d750   RELOCATION_MATCH PASS   FrameUpdate
+009432c0   WARN SHARED_HEADER_AVAILABLE CThing (engine/CThing.h)
+009432c0   WARN SHARED_HEADER_AVAILABLE CThingCreatureBase (engine/CThingCreatureBase.h)
+009432c0   WARN SHARED_HEADER_AVAILABLE CTCVillage (engine/CTCVillage.h)
+009432c0   WARN SHARED_HEADER_AVAILABLE CTCVillageMember (engine/CTCVillageMember.h)
+009432c0   WARN SHARED_HEADER_AVAILABLE CWorld (engine/CWorld.h)
+009432c0   WARN SHARED_HEADER_AVAILABLE CAIBrain (engine/CAIBrain.h)
+009432c0   WARN SHARED_HEADER_AVAILABLE CAIStateGroupBase (engine/CAIStateGroupBase.h)
+009432c0   WARN SHARED_HEADER_AVAILABLE CAIStateGroup_WorkAtSchool (engine/CAIStateGroup_WorkAtSchool.h)
+009432c0   WARN RELOC_NAME: ?CrouchAndTalk@CAIStateGroup_WorkAtSchool@@IAE_NM@Z -> 009428a0 labelled 'CAIStateGroup_WorkAtSchool::Teach'
+009432c0   WARN RELOC_NAME: ?SitAndTalk@CAIStateGroup_WorkAtSchool@@QAE_NM@Z -> 00942820 labelled 'CAIStateGroup_WorkAtSchool::CrouchAndTalk'
+009432c0   RELOCATION_MATCH PASS   Update
+
+WINS: 6
+  00417001 RELOCATION_MATCH CMainGameComponent::?Render@CMainGameComponent@@MAEXXZ
+  004a2e90 RELOCATION_MATCH CWorld::?Uninitialise@CWorld@@UAEXXZ
+  006a11b0 RELOCATION_MATCH CTCCarrying::?HasCarrySlot@CTCCarrying@@QBE_NJ@Z
+  006a2d40 RELOCATION_MATCH std::??$swap@U?$pair@JV?$CIntelligentPointer@VCThing@@@@@std@@@std@@YIXAAU?$pair@JV?$CIntelligentPointer@VCThing@@@@@0@0@Z
+  0080d750 RELOCATION_MATCH CTCDExplosion::?FrameUpdate@CTCDExplosion@@UAEXXZ
+  009432c0 RELOCATION_MATCH CAIStateGroup_WorkAtSchool::?Update@CAIStateGroup_WorkAtSchool@@MAEXXZ
+addr       parity           behav  name
+0049e080   WARN SHARED_HEADER_AVAILABLE CCamera (engine/CCamera.h)
+0049e080   WARN SHARED_HEADER_AVAILABLE CThingManager (engine/CThingManager.h)
+0049e080   WARN SHARED_HEADER_AVAILABLE CWorld (engine/CWorld.h)
+0049e080   RELOCATION_MATCH PASS   RenderUpdate
+004c74b0   RELOCATION_MATCH PASS   DrawGetEditDrawInfo
+006a11f0   RELOCATION_MATCH PASS   GetThingInCarrySlot
+006be870   RELOCATION_MATCH PASS   swap
+00810c20   RELOCATION_MATCH PASS   insert
+00946380   WARN RELOC_NAME: ??$find_if@U?$_List_iterator@V?$CIntelligentPointer@VCThing@@@@U?$_Const_traits@V?$CIntelligentPointer@VCThing@@@@@std@@@std@@VCIsFreeCookingPot@@@std@@YI?AU?$_List_iterator@V?$CIntelligentPointer@VCThing@@@@U?$_Const_traits@V?$CIntelligentPointer@VCThing@@@@@std@@@0@U10@0VCIsFreeCookingPot@@@Z -> 009465e0 labelled '_Find_if<std::_List_unchecked_iterator<std::_List_val<CCountedPointer<CVillageTaskTorch>,std::_Find_if<std::_List_unchecked_iterator<std::_List_val<CCountedPointer<CVillageTaskTorch>,std::allocator<CCountedPointer<CVillageTaskTorch>_>_>_>,CIsThingInvolvedWithTask>'
+00946380   RELOCATION_MATCH PASS   GetFreeCookingPot
+
+WINS: 6
+  0049e080 RELOCATION_MATCH CWorld::?RenderUpdate@CWorld@@QAEXPBVCInterpolationInfo@@@Z
+  004c74b0 RELOCATION_MATCH CThing::?DrawGetEditDrawInfo@CThing@@UBE_NMPAVCEditEngineDrawInfo@@@Z
+  006a11f0 RELOCATION_MATCH CTCCarrying::?GetThingInCarrySlot@CTCCarrying@@QBEPAVCThing@@J@Z
+  006be870 RELOCATION_MATCH std::??$swap@U?$pair@JVCRegisteredMusicEntry@CMusicManager@@@std@@@std@@YIXAAU?$pair@JVCRegisteredMusicEntry@CMusicManager@@@0@0@Z
+  00810c20 RELOCATION_MATCH std::list::?insert@?$list@U?$pair@V?$CIntelligentPointer@VCThing@@@@J@std@@V?$allocator@U?$pair@V?$CIntelligentPointer@VCThing@@@@J@std@@@2@@std@@QAE?AU?$_List_iterator@U?$pair@V?$CIntelligentPointer@VCThing@@@@J@std@@U?$_Nonconst_traits@U?$pair@V?$CIntelligentPointer@VCThing@@@@J@std@@@2@@2@U32@ABU?$pair@V?$CIntelligentPointer@VCThing@@@@J@2@@Z
+  00946380 RELOCATION_MATCH CAIStateGroup_PrepareMeal::?GetFreeCookingPot@CAIStateGroup_PrepareMeal@@ABEPAVCThing@@XZ
+addr       parity           behav  name
+0049ebf0   WARN SHARED_HEADER_AVAILABLE CThingManager (engine/CThingManager.h)
+0049ebf0   RELOCATION_MATCH PASS   InitThingManager
+004e4045   WARN SHARED_HEADER_AVAILABLE CTCBase (engine/CTCBase.h)
+004e4045   WARN SHARED_HEADER_AVAILABLE CDefPointer (engine/CDefPointer.h)
+004e4045   RELOCATION_MATCH PASS   ~CTCDExplosiveTrail
+006a1230   RELOCATION_MATCH PASS   IsCarrySlotFree
+006bed50   RELOCATION_MATCH PASS   __unguarded_partition
+009431e0   RELOCATION_MATCH PASS   GetRandomOccupiedSeatInBuilding
+
+WINS: 5
+  0049ebf0 RELOCATION_MATCH CWorld::?InitThingManager@CWorld@@IAE_NXZ
+  004e4045 RELOCATION_MATCH CTCDExplosiveTrail::??1CTCDExplosiveTrail@@UAE@XZ
+  006a1230 RELOCATION_MATCH CTCCarrying::?IsCarrySlotFree@CTCCarrying@@QBE_NJ@Z
+  006bed50 RELOCATION_MATCH std::??$__unguarded_partition@PAU?$pair@JVCRegisteredMusicEntry@CMusicManager@@@std@@U12@V?$CKeyPairCompareLess@JVCRegisteredMusicEntry@CMusicManager@@@@@std@@YIPAU?$pair@JVCRegisteredMusicEntry@CMusicManager@@@0@PAU10@0U10@V?$CKeyPairCompareLess@JVCRegisteredMusicEntry@CMusicManager@@@@@Z
+  009431e0 RELOCATION_MATCH CAIStateGroup_WorkAtSchool::?GetRandomOccupiedSeatInBuilding@CAIStateGroup_WorkAtSchool@@IBEPAVCThingObject@@AAVCThingBuilding@@@Z

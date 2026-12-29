@@ -45607,7 +45607,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00827830'
-        Module = 'CVectorMap<T_00827830>'
+        Module = 'CVectorMap'
         Source = '00/82/CVectorMap_T_00827830_Sort_00827830.cpp'
         TestSource = '00/82/CVectorMap_T_00827830_Sort_00827830_test.cpp'
         PassPattern = '00827830_TEST PASS'
@@ -152541,7 +152541,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00884660'
-        Module = 'CRetailTree_erase008834f0'
+        Module = 'std::map'
         Source = '00/88/CRetailTreeerase008834f0_CRetailTreeerase008834f0_00884660.cpp'
         TestSource = '00/88/CRetailTreeerase008834f0_CRetailTreeerase008834f0_00884660_test.cpp'
         PassPattern = '00884660_TEST PASS'
@@ -171388,7 +171388,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00827350'
-        Module = '_global'
+        Module = 'std'
         Source = '00/82/global_FinalInsertionSortSElement1200827350_00827350.cpp'
         TestSource = '00/82/global_FinalInsertionSortSElement1200827350_00827350_test.cpp'
         PassPattern = '00827350_TEST PASS'
@@ -176403,14 +176403,14 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00655e40'
-        Module = '_unattributed'
+        Module = 'std'
         Source = '00/65/unattributed_ForwardCForwarder00655e40_00655e40.cpp'
         TestSource = '00/65/unattributed_ForwardCForwarder00655e40_00655e40_test.cpp'
         PassPattern = '00655e40_TEST PASS'
     }
     [pscustomobject]@{
         Address = '00788fe6'
-        Module = '_unattributed'
+        Module = 'std'
         Source = '00/78/unattributed_ForwardCForwarder00788fe6_00788fe6.cpp'
         TestSource = '00/78/unattributed_ForwardCForwarder00788fe6_00788fe6_test.cpp'
         PassPattern = '00788fe6_TEST PASS'
@@ -217173,7 +217173,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '006e7fd0'
-        Module = 'CProng'
+        Module = 'CDefendingCombatantInfo::CProng'
         Source = '00/6e/CProng_GetRotatedPosition_006e7fd0.cpp'
         TestSource = '00/6e/CProng_GetRotatedPosition_006e7fd0_test.cpp'
         PassPattern = '006e7fd0_TEST PASS'
@@ -228125,7 +228125,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '004d1000'
-        Module = '_global'
+        Module = 'std'
         Source = '00/4d/global_linearinsert_004d1000.cpp'
         TestSource = '00/4d/global_linearinsert_004d1000_test.cpp'
         PassPattern = '004d1000_TEST PASS'
@@ -236760,7 +236760,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '009431e0'
-        Module = 'CAIStateGroup_UsesSeat'
+        Module = 'CAIStateGroup_WorkAtSchool'
         Source = '00/94/CAIStateGroupUsesSeat_GetRandomFreeSeatInBuilding_009431e0.cpp'
         TestSource = '00/94/CAIStateGroupUsesSeat_GetRandomFreeSeatInBuilding_009431e0_test.cpp'
         PassPattern = '009431e0_TEST PASS'
@@ -276870,7 +276870,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00825270'
-        Module = '_global'
+        Module = 'std'
         Source = '00/82/std_Pushheap_00825270.cpp'
         TestSource = '00/82/std_Pushheap_00825270_test.cpp'
         CompilerFlags = '/O2 /Oy /W3 /Gr'
@@ -276878,7 +276878,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00825b80'
-        Module = '_global'
+        Module = 'std'
         Source = '00/82/std_Adjustheap_00825b80.cpp'
         TestSource = '00/82/std_Adjustheap_00825b80_test.cpp'
         CompilerFlags = '/O2 /Oy /W3 /Gr'
@@ -282813,7 +282813,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '004cfd40'
-        Module = '_global'
+        Module = 'std'
         Source = '00/4c/global_unguardedlinearinsert_004cfd40.cpp'
         TestSource = '00/4c/global_unguardedlinearinsert_004cfd40_test.cpp'
         PassPattern = '004cfd40_TEST PASS'
@@ -285665,7 +285665,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '004d1530'
-        Module = '_global'
+        Module = 'std'
         Source = '00/4d/global_InsertionSort004d1530_004d1530.cpp'
         TestSource = '00/4d/global_InsertionSort004d1530_004d1530_test.cpp'
         PassPattern = '004d1530_TEST PASS'
@@ -285988,7 +285988,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '004cfeb0'
-        Module = '_global'
+        Module = 'std'
         Source = '00/4c/global_Pushheap_004cfeb0.cpp'
         TestSource = '00/4c/global_Pushheap_004cfeb0_test.cpp'
         PassPattern = '004cfeb0_TEST PASS'
@@ -286559,7 +286559,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '004d0b50'
-        Module = '_global'
+        Module = 'std'
         Source = '00/4d/global_popheap_004d0b50.cpp'
         TestSource = '00/4d/global_popheap_004d0b50_test.cpp'
         PassPattern = '004d0b50_TEST PASS'
@@ -293067,6 +293067,7 @@ $catalog = @(
         Module = 'std'
         Source = '00/6a/std_iterswap_006a2d40.cpp'
         TestSource = '00/6a/std_iterswap_006a2d40_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /Gr'
         PassPattern = '006a2d40_TEST PASS'
     }
     [pscustomobject]@{
@@ -293095,6 +293096,7 @@ $catalog = @(
         Module = 'std'
         Source = '00/6a/std_unguardedpartition_006a3440.cpp'
         TestSource = '00/6a/std_unguardedpartition_006a3440_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /Gr'
         PassPattern = '006a3440_TEST PASS'
     }
     [pscustomobject]@{
@@ -293684,6 +293686,7 @@ $catalog = @(
         Module = 'std'
         Source = '00/6b/std_iterswap_006be870.cpp'
         TestSource = '00/6b/std_iterswap_006be870_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /Gr'
         PassPattern = '006be870_TEST PASS'
     }
     [pscustomobject]@{
@@ -293698,6 +293701,7 @@ $catalog = @(
         Module = 'std'
         Source = '00/6b/std_unguardedpartition_006bed50.cpp'
         TestSource = '00/6b/std_unguardedpartition_006bed50_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /Gr'
         PassPattern = '006bed50_TEST PASS'
     }
     [pscustomobject]@{

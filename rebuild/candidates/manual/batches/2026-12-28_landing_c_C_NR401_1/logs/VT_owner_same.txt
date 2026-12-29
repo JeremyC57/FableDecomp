@@ -1,0 +1,1 @@
+009432c0 (owner) same verdict as its HEAD object

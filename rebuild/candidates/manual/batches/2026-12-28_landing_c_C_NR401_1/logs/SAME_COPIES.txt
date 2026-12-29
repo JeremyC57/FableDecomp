@@ -1,0 +1,7 @@
+SAME	0x004CFD40 new self (pickany) v 0x004D0460 (pickany): ??$__unguarded_linear_insert@PAU?$pair@MVCCameraTag@CSubtitledMessage@@@std@@U12@V?$CKeyPairCompareLess@MVCCam [comdat_cmp IDENTICAL]
+SAME	0x006A2D40 new self (pickany) v 0x006A3440 (pickany): ??$swap@U?$pair@JV?$CIntelligentPointer@VCThing@@@@@std@@@std@@YIXAAU?$pair@JV?$CIntelligentPointer@VCThing@@@ [comdat_cmp IDENTICAL]
+SAME	0x006BE870 new self (pickany) v 0x006BED50 (pickany): ??$swap@U?$pair@JVCRegisteredMusicEntry@CMusicManager@@@std@@@std@@YIXAAU?$pair@JVCRegisteredMusicEntry@CMusic [comdat_cmp IDENTICAL]
+SAME	0x00827830 new self (pickany) v 0x00821850 (pickany): ?Sort@?$CVectorMap@JV?$CCountedPointer@VCContainmentVolume@@@@V?$CKeyPairCompareLess@JV?$CCountedPointer@VCCon [comdat_cmp IDENTICAL]
+SAME	0x00884660 new self (pickany) v 0x00881C90 (pickany): ??1?$map@PAVCThing@@VCThingGraphicByPassFlagState@CScreenFilterEntry@CScreenEffectPriorityStack@NScreenEffect@ [comdat_cmp IDENTICAL]
+SAME	0x00884660 new self (pickany) v 0x00884B60 (pickany): ??1?$map@PAVCThing@@VCThingGraphicByPassFlagState@CScreenFilterEntry@CScreenEffectPriorityStack@NScreenEffect@ [comdat_cmp IDENTICAL]
+SAME	0x00884660 new self (pickany) v 0x00884BC0 (pickany): ??1?$map@PAVCThing@@VCThingGraphicByPassFlagState@CScreenFilterEntry@CScreenEffectPriorityStack@NScreenEffect@ [comdat_cmp IDENTICAL]

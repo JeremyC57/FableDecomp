@@ -1,0 +1,5 @@
+??C?$scoped_ptr@VCDisplayEngine@@@@QBEPAVCDisplayEngine@@XZ
+??C?$scoped_ptr@VCWorld@@@@QBEPAVCWorld@@XZ
+?GetBulletTimeManager@CWorld@@QBEPAVCBulletTimeManager@@XZ
+?GetConstantFPS@CMainGameComponent@@SIJXZ
+?GetServerFrameInterpolate@CMainGameComponent@@QAENN@Z

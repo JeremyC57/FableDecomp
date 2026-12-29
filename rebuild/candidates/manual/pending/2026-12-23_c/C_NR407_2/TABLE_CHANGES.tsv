@@ -1,0 +1,44 @@
+action	symbol	target	witness	note
+delete	??0CCreatureAction_PlayAnimation@@QAE@PAVCThing@@ABVCCharString@@MABVCSoundPair@@_N33JJ@Z	00843a80	0056a980	respell_batch C_NR407_2: every binder of this spelling is respelt (0056a980)
+rewitness	??1CIntelligentPointer@@QAE@XZ	00a01c10	006e1e60	respell_batch C_NR407_2: the witness is respelt; 1 binders remain
+rewitness	??1CTCBase@@QAE@XZ	00686830	007e7ed0	respell_batch C_NR407_2: the witness is respelt; 1 binders remain
+delete	?CTCBuyableHouse_dtor@@YIXPAVCTCBuyableHouse@@@Z	006c1be0	006c1bc0	respell_batch C_NR407_2: every binder of this spelling is respelt (006c1bc0)
+delete	?CTCKrakenTentacle_Destruct@@YIXPAX@Z	004dcd2b	004dcd0f	respell_batch C_NR407_2: every binder of this spelling is respelt (004dcd0f)
+delete	?Dtor@CTCAnimationBase@@QAEXXZ	00686830	0070b680	respell_batch C_NR407_2: every binder of this spelling is respelt (0070b680)
+delete	?Dtor@CTCBandit@@QAEXXZ	00686830	0076d980	respell_batch C_NR407_2: every binder of this spelling is respelt (0076d980)
+delete	?Dtor@CTCBoastingArea@@QAEXXZ	00686830	00782b20	respell_batch C_NR407_2: every binder of this spelling is respelt (00782b20)
+delete	?Dtor@CTCCameraPointDefinitionBase@@QAEXXZ	00686830	0075c950	respell_batch C_NR407_2: every binder of this spelling is respelt (0075c950)
+delete	?Dtor@CTCDriverBase@@QAEXXZ	00686830	00771250	respell_batch C_NR407_2: every binder of this spelling is respelt (00771250)
+delete	?Dtor@CTCGold@@QAEXXZ	00686830	007cbea0	respell_batch C_NR407_2: every binder of this spelling is respelt (007cbea0)
+delete	?Dtor@CTCJackPillar@@QAEXXZ	00686830	00731a00	respell_batch C_NR407_2: every binder of this spelling is respelt (00731a00)
+delete	?Dtor@CTCTrespassable@@QAEXXZ	00686830	007bad80	respell_batch C_NR407_2: every binder of this spelling is respelt (007bad80)
+delete	?OnHeroBoast@CTCBoastingCrowdControl@@QAEXPBUCBoast@@@Z	00783c50	0056a980	respell_batch C_NR407_2: every binder of this spelling is respelt (0056a980)
+delete	?Transfer@CPersistContext@@QAEXAAU?$CRetailMap@W4EOpinion@@M@@@Z	0045f2ea	0045f178	respell_batch C_NR407_2: every binder of this spelling is respelt (0045f178)
+delete	?Transfer@CPersistContext@@QAEXAAU?$CRetailMap@W4EOpinionReactionType@@_N@@@Z	0045dee9	0045f178	respell_batch C_NR407_2: every binder of this spelling is respelt (0045f178)
+delete	?Transfer@CPersistContext@@QAEXAAVCReactionEnabledMap@@@Z	0045dee9	0045de67	respell_batch C_NR407_2: every binder of this spelling is respelt (0045de67)
+delete	?_Rebalance_for_erase@@YAPAU_Rb_tree_node_base@@PAU1@AAPAU1@11@Z	0042a34e	0056a980	respell_batch C_NR407_2: every binder of this spelling is respelt (0056a980)
+delete	?_Rebalance_for_erase@_Rb_global@@SAPAU_Rb_tree_node_base@@PAU2@AAPAU2@11@Z	0042a34e	00783240	respell_batch C_NR407_2: every binder of this spelling is respelt (00783240,0079e580)
+delete	?erase@CReactionEnabledMap@@QAEXVCReactionIterator@@@Z	0045deba	0045de67	respell_batch C_NR407_2: every binder of this spelling is respelt (0045de67)
+delete	?find@CHeroCrowdMap@@QAEPAU_Rb_tree_node_base@@AB_K@Z	00782e90	00783240	respell_batch C_NR407_2: every binder of this spelling is respelt (00783240)
+delete	?find@CHeroCrowdMap@@QBEPAUCHeroCrowdNode@@AB_K@Z	00782e90	00783730	respell_batch C_NR407_2: every binder of this spelling is respelt (00783730)
+delete	?find@CThingSet@@QAE?AUiterator@1@ABQAVCThing@@@Z	0079f210	0079e580	respell_batch C_NR407_2: every binder of this spelling is respelt (0079e580)
+delete	?find_0079f210@CRetailTree_longkey@@QAE?AUiterator@1@ABJ@Z	0079f210	0079dd80	respell_batch C_NR407_2: every binder of this spelling is respelt (0079dd80)
+delete	?insert_unique@CThingSet@@QAE?AU?$pair@Uiterator@CThingSet@@_N@@ABQAVCThing@@@Z	0079f330	0079e580	respell_batch C_NR407_2: every binder of this spelling is respelt (0079e580)
+add	??$TransferMap@_NW4EOpinionReactionType@@@CPersistContext@@QAEXAAV?$map@W4EOpinionReactionType@@_NU?$less@W4EOpinionReactionType@@@std@@V?$allocator@U?$pair@$$CBW4EOpinionReactionType@@_N@std@@@3@@std@@@Z	0045dee9	0045de67	respell_batch C_NR407_2: the PDB spelling, bound by 0045de67
+add	?erase@?$_Rb_tree@W4EOpinionReactionType@@U?$pair@$$CBW4EOpinionReactionType@@_N@std@@U?$_Select1st@U?$pair@$$CBW4EOpinionReactionType@@_N@std@@@3@U?$less@W4EOpinionReactionType@@@3@V?$allocator@U?$pair@$$CBW4EOpinionReactionType@@_N@std@@@3@@std@@QAEXU?$_Rb_tree_iterator@U?$pair@$$CBW4EOpinionReactionType@@_N@std@@U?$_Nonconst_traits@U?$pair@$$CBW4EOpinionReactionType@@_N@std@@@2@@2@@Z	0045deba	0045de67	respell_batch C_NR407_2: the PDB spelling, bound by 0045de67
+add	?Transfer@COpinionSourceDef@@UAEXAAVCPersistContext@@@Z	0045f178	0045f178	respell_batch C_NR407_2: the PDB spelling, bound by 0045f178
+add	??$TransferMap@MW4EOpinion@@@CPersistContext@@QAEXAAV?$map@W4EOpinion@@MU?$less@W4EOpinion@@@std@@V?$allocator@U?$pair@$$CBW4EOpinion@@M@std@@@3@@std@@@Z	0045f2ea	0045f178	respell_batch C_NR407_2: the PDB spelling, bound by 0045f178
+add	??_GCTCKrakenTentacle@@UAEPAXI@Z	004dcd0f	004dcd0f	respell_batch C_NR407_2: the PDB spelling, bound by 004dcd0f
+add	??1CTCKrakenTentacle@@UAE@XZ	004dcd2b	004dcd0f	respell_batch C_NR407_2: the PDB spelling, bound by 004dcd0f
+add	??_GCTCBuyableHouse@@UAEPAXI@Z	006c1bc0	006c1bc0	respell_batch C_NR407_2: the PDB spelling, bound by 006c1bc0
+add	??1CTCBuyableHouse@@UAE@XZ	006c1be0	006c1bc0	respell_batch C_NR407_2: the PDB spelling, bound by 006c1bc0
+add	??_GCTCAnimationBase@@UAEPAXI@Z	0070b680	0070b680	respell_batch C_NR407_2: the PDB spelling, bound by 0070b680
+add	??_GCTCJackPillar@@UAEPAXI@Z	00731a00	00731a00	respell_batch C_NR407_2: the PDB spelling, bound by 00731a00
+add	??_GCTCCameraPointDefinitionBase@@UAEPAXI@Z	0075c950	0075c950	respell_batch C_NR407_2: the PDB spelling, bound by 0075c950
+add	??_GCTCBandit@@UAEPAXI@Z	0076d980	0076d980	respell_batch C_NR407_2: the PDB spelling, bound by 0076d980
+add	??_GCTCDriverBase@@UAEPAXI@Z	00771250	00771250	respell_batch C_NR407_2: the PDB spelling, bound by 00771250
+add	??_GCTCBoastingArea@@UAEPAXI@Z	00782b20	00782b20	respell_batch C_NR407_2: the PDB spelling, bound by 00782b20
+add	??$find@PAVCThing@@@?$_Rb_tree@PAVCThing@@PAV1@U?$_Identity@PAVCThing@@@std@@U?$less@PAVCThing@@@3@V?$allocator@PAVCThing@@@3@@std@@QBE?AU?$_Rb_tree_iterator@PAVCThing@@U?$_Const_traits@PAVCThing@@@std@@@1@ABQAVCThing@@@Z	0079f210	0079dd80	respell_batch C_NR407_2: the PDB spelling, bound by 0079dd80
+add	?insert_unique@?$_Rb_tree@PAVCThing@@PAV1@U?$_Identity@PAVCThing@@@std@@U?$less@PAVCThing@@@3@V?$allocator@PAVCThing@@@3@@std@@QAE?AU?$pair@U?$_Rb_tree_iterator@PAVCThing@@U?$_Nonconst_traits@PAVCThing@@@std@@@std@@_N@2@ABQAVCThing@@@Z	0079f330	0079e580	respell_batch C_NR407_2: the PDB spelling, bound by 0079e580
+add	??_GCTCTrespassable@@UAEPAXI@Z	007bad80	007bad80	respell_batch C_NR407_2: the PDB spelling, bound by 007bad80
+add	??_GCTCGold@@UAEPAXI@Z	007cbea0	007cbea0	respell_batch C_NR407_2: the PDB spelling, bound by 007cbea0

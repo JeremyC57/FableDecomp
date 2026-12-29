@@ -1,0 +1,12 @@
+??$checked_delete@VCAIGameCameraBase@@@boost@@YAXPAVCAIGameCameraBase@@@Z
+??$checked_delete@VCThingManager@@@boost@@YAXPAVCThingManager@@@Z
+??0?$scoped_ptr@VCAIGameCameraBase@@@boost@@QAE@PAVCAIGameCameraBase@@@Z
+??0?$scoped_ptr@VCThingManager@@@boost@@QAE@PAVCThingManager@@@Z
+??1?$scoped_ptr@VCAIGameCameraBase@@@boost@@QAE@XZ
+??1?$scoped_ptr@VCThingManager@@@boost@@QAE@XZ
+??C?$scoped_ptr@VCWorldMap@@@boost@@QBEPAVCWorldMap@@XZ
+?get@?$scoped_ptr@VCThingManager@@@boost@@QBEPAVCThingManager@@XZ
+?reset@?$scoped_ptr@VCAIGameCameraBase@@@boost@@QAEXPAVCAIGameCameraBase@@@Z
+?reset@?$scoped_ptr@VCThingManager@@@boost@@QAEXPAVCThingManager@@@Z
+?swap@?$scoped_ptr@VCAIGameCameraBase@@@boost@@QAEXAAV12@@Z
+?swap@?$scoped_ptr@VCThingManager@@@boost@@QAEXAAV12@@Z

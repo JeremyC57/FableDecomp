@@ -1,55 +1,40 @@
-// behaviour test for 0x004cfeb0 _Push_heap (SFloatKeyedRecord28, `<` on m_key)
+// Behaviour test for 0x004CFEB0, std::__push_heap for the camera tags of a subtitled message (records of a float key and six words). It links the row's object.
+// For every heap of seven records, every hole and every top above it the value rises as long as its parent is smaller; the result is compared record by record.
 #include <cstdio>
 #include <cstring>
-struct SFloatKeyedRecord28 {
-    float m_key;
-    int m_words[6];
-};
-struct SKeyLess {
-    char m_tag;
-    bool operator()(const SFloatKeyedRecord28& a, const SFloatKeyedRecord28& b) const { return a.m_key < b.m_key; }
-};
-static void _Push_heap(SFloatKeyedRecord28* first, int hole, int top, SFloatKeyedRecord28 value, SKeyLess comp)
-{
-    int parent = (hole - 1) / 2;
-    while (hole > top && comp(first[parent], value)) {
-        first[hole] = first[parent];
-        hole = parent;
-        parent = (hole - 1) / 2;
-    }
-    first[hole] = value;
+
+class CSubtitledMessage { public: class CCameraTag { public: long Part[6]; }; };
+template <class K, class V> class CKeyPairCompareLess { };
+namespace std {
+template <class A, class B> struct pair { A first; B second; };
+template <class I, class D, class T, class C> void __fastcall __push_heap(I first, D hole, D top, T value, C less);
 }
-static int check(SFloatKeyedRecord28* h, int n)
-{
-    SKeyLess c;
-    for (int i = 1; i < n; ++i)
-        if (c(h[(i - 1) / 2], h[i])) return 0;   // heap property: no parent orders before its child
-    return 1;
-}
+typedef CSubtitledMessage::CCameraTag Tag;
+typedef std::pair<float, Tag> Entry;
+typedef CKeyPairCompareLess<float, Tag> Less;
+
+static Entry Make(float key, long mark) { Entry e; e.first = key; for (int i = 0; i < 6; ++i) e.second.Part[i] = mark * 16 + i; return e; }
+static bool Same(const Entry* a, const Entry* b, int n) { return std::memcmp(a, b, n * sizeof(Entry)) == 0; }
+
+#define CHECK(x) if (!(x)) { std::printf("004cfeb0_TEST FAIL line %d\n", __LINE__); return 1; }
+// the next of all arrangements of n keys out of 0 .. 3
+static bool Next(int* key, int n) { for (int i = 0; i < n; ++i) { if (++key[i] < 4) return true; key[i] = 0; } return false; }
+
 int main()
 {
-    static const int keys[8] = { 5, 3, 9, 1, 7, 2, 8, 4 };
-    SFloatKeyedRecord28 heap[8];
-    std::memset(heap, 0, sizeof(heap));
-    SKeyLess c;
-    c.m_tag = 0;
-    for (int i = 0; i < 8; ++i) {
-        SFloatKeyedRecord28 v;
-        std::memset(&v, 0, sizeof(v));
-        v.m_key = (float)keys[i];
-        v.m_words[0] = i + 1;   // payload marker travels with the key
-        _Push_heap(heap, i, 0, v, c);
-        if (!check(heap, i + 1)) { std::printf("004cfeb0_TEST FAIL\n"); return 1; }
-    }
-    // the top is the greatest key under `<`, the smallest under `>`
-    if (heap[0].m_key != (float)(9)) { std::printf("004cfeb0_TEST FAIL\n"); return 1; }
-    if (heap[0].m_words[0] != 3) { std::printf("004cfeb0_TEST FAIL\n"); return 1; }
-    // a push with top == hole stores in place
-    SFloatKeyedRecord28 w;
-    std::memset(&w, 0, sizeof(w));
-    w.m_key = (float)100;
-    _Push_heap(heap, 7, 7, w, c);
-    if (heap[7].m_key != (float)100) { std::printf("004cfeb0_TEST FAIL\n"); return 1; }
+    int key[3] = { 0 };
+    do {
+        for (int hole = 0; hole < 7; ++hole) for (int top = 0; top <= hole; ++top) {
+            Entry e[8], want[8];
+            int k[8] = { key[0] + 2, key[0], key[1], key[2], 1, 2, 0, 3 };
+            for (int i = 0; i < 8; ++i) e[i] = Make(k[i] * 0.25f, i + 1);
+            std::memcpy(want, e, sizeof e);
+            Entry value = Make(key[2] * 0.25f + 0.25f, 77);
+            int h = hole; while (h > top && want[(h - 1) / 2].first < value.first) { want[h] = want[(h - 1) / 2]; h = (h - 1) / 2; } want[h] = value;
+            std::__push_heap<Entry*, int, Entry, Less>(e, hole, top, value, Less());
+            CHECK(Same(e, want, 8))
+        }
+    } while (Next(key, 3));
     std::printf("004cfeb0_TEST PASS\n");
     return 0;
 }

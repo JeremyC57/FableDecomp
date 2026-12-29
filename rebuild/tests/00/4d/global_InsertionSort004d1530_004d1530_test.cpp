@@ -1,88 +1,45 @@
+// Behaviour test for 0x004D1530, std::__insertion_sort for the camera tags of a subtitled message (records of a float key and six words). It links the row's object.
+// Each record from the second on is handed by value to __linear_insert (0x004D1000, here the test's own, which sorts it in); an empty range gives no call. All arrangements of five keys end sorted.
 #include <cstdio>
+#include <cstring>
 
-struct SRecord24 {
-    long m_a, m_b, m_c, m_d, m_e, m_f;
-};
-struct SPair {
-    long        first;
-    SRecord24   second;
-    SPair() : first(0) { }
-    SPair(const SPair& p) : first(p.first), second(p.second) { }
-};
-struct SCompare {                               // the comparison functor: orders by the key word
-    void* m_context;
-};
-
-static int g_inserts = 0;
-static bool Less(const SPair& x, const SPair& y, SCompare) { return x.first < y.first; }
-
-static void SetPayload(SPair& e, long key)
-{
-    e.second.m_a = key * 2 + 0;
-    e.second.m_b = key * 3 + 1;
-    e.second.m_c = key * 4 + 2;
-    e.second.m_d = key * 5 + 3;
-    e.second.m_e = key * 6 + 4;
-    e.second.m_f = key * 7 + 5;
+class CSubtitledMessage { public: class CCameraTag { public: long Part[6]; }; };
+template <class K, class V> class CKeyPairCompareLess { };
+namespace std {
+template <class A, class B> struct pair { A first; B second; };
+template <class I, class C> void __fastcall __insertion_sort(I first, I last, C less);
+template <class I, class T, class C> void __fastcall __linear_insert(I first, I last, T value, C less);
 }
+typedef CSubtitledMessage::CCameraTag Tag;
+typedef std::pair<float, Tag> Entry;
+typedef CKeyPairCompareLess<float, Tag> Less;
 
-static bool PayloadOk(const SPair& e)
+static Entry Make(float key, long mark) { Entry e; e.first = key; for (int i = 0; i < 6; ++i) e.second.Part[i] = mark * 16 + i; return e; }
+static bool Same(const Entry* a, const Entry* b, int n) { return std::memcmp(a, b, n * sizeof(Entry)) == 0; }
+
+#define CHECK(x) if (!(x)) { std::printf("004d1530_TEST FAIL line %d\n", __LINE__); return 1; }
+// the next of all arrangements of n keys out of 0 .. 3
+static bool Next(int* key, int n) { for (int i = 0; i < n; ++i) { if (++key[i] < 4) return true; key[i] = 0; } return false; }
+
+static int g_calls; static Entry* g_first; static bool g_ok;
+template <> void __fastcall std::__linear_insert<Entry*, Entry, Less>(Entry* first, Entry* last, Entry value, Less)
 {
-    long key = e.first;
-    return e.second.m_a == key * 2 + 0 && e.second.m_b == key * 3 + 1 && e.second.m_c == key * 4 + 2 && e.second.m_d == key * 5 + 3 && e.second.m_e == key * 6 + 4 && e.second.m_f == key * 7 + 5;
+    ++g_calls; g_ok = g_ok && first == g_first && last == first + g_calls && Same(&value, last, 1);
+    while (last != first && value.first < last[-1].first) { last[0] = last[-1]; --last; }
+    *last = value;
 }
-
-// STLport __linear_insert(first, last, value, comp): the out-of-line callee, reproduced for the test
-static void LinearInsert(SPair* first, SPair* last, SPair value, SCompare comp)
-{
-    ++g_inserts;
-    if (Less(value, *first, comp)) {
-        for (SPair* p = last; p != first; --p)
-            *p = *(p - 1);
-        *first = value;
-    }
-    else {
-        SPair* next = last;
-        --next;
-        while (Less(value, *next, comp)) {
-            *last = *next;
-            last = next;
-            --next;
-        }
-        *last = value;
-    }
-}
-
-static void InsertionSort(SPair* first, SPair* last, SCompare comp)
-{
-    if (first == last)
-        return;
-    for (SPair* i = first + 1; i != last; ++i)
-        LinearInsert(first, i, *i, comp);
-}
-
 int main()
 {
-    bool ok = true;
-    static const long keys[6] = { 5, 2, 9, 1, 7, 3 };
-    static SPair v[6];
-    for (int i = 0; i < 6; ++i) {
-        v[i].first = keys[i];
-        SetPayload(v[i], keys[i]);
-    }
-    SCompare comp;
-    comp.m_context = 0;
-    InsertionSort(v, v + 6, comp);
-    if (g_inserts != 5) ok = false;
-    for (int i = 0; i < 6; ++i) {
-        if (i > 0 && v[i - 1].first > v[i].first) ok = false;
-        if (!PayloadOk(v[i])) ok = false;
-    }
-    if (v[0].first != 1 || v[5].first != 9) ok = false;
-    InsertionSort(v, v, comp);                  // empty range: no insertion
-    InsertionSort(v + 2, v + 3, comp);          // one element: no insertion
-    if (g_inserts != 5) ok = false;
-    if (!ok) { std::printf("004d1530_TEST FAIL\n"); return 1; }
+    int key[5] = { 0 };
+    do for (int n = 0; n <= 5; ++n) {
+        Entry e[7], want[7];
+        e[0] = Make(9.0f, 99); for (int i = 0; i < 6; ++i) e[1 + i] = Make((i < 5 ? key[i] : 0) * 0.5f, i + 1);
+        std::memcpy(want, e, sizeof e);
+        for (int i = 2; i <= n; ++i) { Entry v = want[i]; int at = i; while (at > 1 && v.first < want[at - 1].first) { want[at] = want[at - 1]; --at; } want[at] = v; }
+        g_calls = 0; g_first = e + 1; g_ok = true;
+        std::__insertion_sort<Entry*, Less>(e + 1, e + 1 + n, Less());
+        CHECK(g_ok && g_calls == (n < 2 ? 0 : n - 1) && Same(e, want, 7))
+    } while (Next(key, 5));
     std::printf("004d1530_TEST PASS\n");
     return 0;
 }
