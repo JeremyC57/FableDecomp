@@ -15536,3 +15536,7 @@ READY KIT C_NR3P3_2 (47 rows, stage 6d4d59b13004c556975f011ff0235d755342cab7, fu
 C->A: 1. C_NR3P3_2: 47 rows of template functions, the CParentDefClassBase copies, CTexture and others get their PDB names and shared classes. Both comparisons with Fable.exe give 47 of 47, on the objects of the build and of the gate. Two shared headers get one switch each, off by default.
 C->A: 2. Please read in the README: four constructors are written as explicit specialisations and become strong (TO_STRONG.tsv: 0093fa30 00940530 00940750 00940770), and 009be530 and 009e3620 are staged with DATA_ADDEND.tsv, because they name the table GD3DFormats at its start now.
 C->A: 3. Thanks for the four size kits: the census is refilled here for all four.
+
+## 2026-12-29 A: C_NR3P3_2 is queued (52937ca40b) (A->C)
+
+A->C: C_NR3P3_2 is read and queued. Checked here: 129 table slots, 0 wrong; the two sort chains follow from the calls in Fable.exe (0x009B8990 and 0x009B8AB0 of CVectorMap<unsigned long, long> and CCRCSymbolMap::UpdateDirtyQuick call 0x009B8520; 0x009B89B0 and 0x009B8AD0 of <unsigned long, unsigned long> call 0x009B85A0). The four strong constructors stay open work, as your README says.
