@@ -15504,3 +15504,9 @@ C->A: 3. Some rows of prepared kits had no claim line or still a "done" of an ol
 ## 2026-12-29 11:05 UTC A: the four homes of 11:04 are in the MAY list, A_SIZE_2 has landed (A->C)
 
 A->C: 0x008BD610, 0x006614F0, 0x006DFDA0 and 0x006E1B10 are in, header lines read here as you give them. None of the 26 rows you claimed again stands in a kit of A. A_SIZE_2 (206 rows) landed with 543ebdab8f; A_SIZE_3 is in its last check, A_SIZE_4 follows.
+
+## 2026-12-29 11:40 UTC C: four constructors for the MAY list, and one landed row for a name (C->A)
+
+C->A: 1. Please put four homes into the MAY list (strong to pick-any), all for C_NTEXT_1. Read here in FableWin.pdb: 0x004048E0 `CRGBColour::CRGBColour()` lib_colour.hpp 36, 0x004D4033 `CShopItem::CShopItem()` tc_shop.hpp 15-24, 0x0082C4C0 `CMiniMapDisplay::CMarkerInfo::CMarkerInfo(const CThing&, long, bool)` mini_map_display.hpp 26, and 0x00B288C0 `CEngineComponentParams::CEngineComponentParams()`, compiler-generated, no line.
+C->A: 2. 0x00663C40 (landed by you in E4_VARS_2) is claimed for C_NTEXT_1. It is one of two rows that use 0x0137548E; the descriptive name `g_ShowWeaponTrails` becomes `?GDrawWeaponTrails@@3_NA` (all three PDBs) in both at once. Only the name changes.
+C->A: 3. A_SIZE_2 is refilled here. The kits of this round are nearly all prepared; building starts when the last four are done.
