@@ -65,3 +65,7 @@ libpk/PKCHandleBasedMemoryPool.h	1,048 readers: give them FABLE_RETAIL_PKC_POOL_
 00d0c2c0 00d0c360 00d0c370 00d0ee40	OnPersist private + Alloc of CBanditForger; text and test of 00d0c2c0 in lanes/CB1/v12/nh5/extra	C_NHEAD_5
 006b1580 006b15c0	class is CAtmosProcess::CMyAtmosMap (type information in Fable.exe); table of 006b1960 already names them so	C_WSCRIPT_1
 00668a80 00665860	landed as CAnimSet::IsFinished; the 23 bytes (empty list or Finished bit) are what CAnimateThing::IsMainAnimFinished does in FableWin.exe, CAnimSet::IsFinished there reads only the bit; prove, then rename with the caller	C_NTEXT_7
+IAudioStream::GetState -> GetChannels	38 rows and more (list: README and logs/audio_rows.tsv of C_NHEAD_3)	C_NHEAD_3
+00c364a0 00c361f0	m_44 -> m_distanceRange (switch FABLE_RETAIL_CRESOURCEWORLD_DISTANCE_RANGE)	C_NHEAD_3
+00477428 0043e060	named vector<void*> copy constructor and fill_n<unsigned long*>; 00678760 calls them for vector<float>: find all callers, one address = one name	C_NCURE_18
+00412970 005bbdcc 005bbc4e 005bb4e6 005f891f 005f9495 006698d0 0066e5a0	homes with stand-in or short template names; the callers of C_NCURE_18 have the full names (calltgt.pre)	C_NCURE_18

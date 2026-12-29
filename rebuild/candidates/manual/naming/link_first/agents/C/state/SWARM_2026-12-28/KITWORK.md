@@ -1,0 +1,19 @@
+# Kit work: how a prepared kit is built, checked and gated (main, 29 Dec; read after RULES.md and the HOWTO of your lane)
+Owner's order of 08:15: the prepared kits are built now. You hold your lane alone; nobody else builds or gates in it. Every check stays as it is.
+
+## BUILD step
+1. State: swarm/state/KIT.md, swarm/yes/KIT.txt, `# KITWORK` note in your prompt. Is the head of wt_coord (origin/FullDecomp-C there) newer than the base of the drafts? Then compare the files the kit replaces, its headers and the
+   shared tables at both commits. If one of them changed: bring the drafts to the new head and run the chain / pretrial again. If none changed: say so with the commits and go on.
+2. Build as the HOWTO of the lane says (lowload.sh first, never under 2 GB free, never above load 16). Honest stops are cured and the build repeated. A stop at a list that main has not approved word for word: state waits_for_main.
+   No row, name, text or header changes beyond what main has read, unless a stop forces it; then list each change.
+3. After the build: the steps of the HOWTO up to the stage sha, README with the numbers of the logs.
+4. `bash $S/research/exekit.sh KIT LV` (lane 1: LV = $S/lanes/CB1/s56_KIT/lv, lane 2: LV = $S/lanes/CB2/run_KIT/lv): the BUILT objects against Fable.exe. The last line of research/rd_KIT/exe.out must be `rc 0 stage <sha>`.
+5. Compare every .cpp and header of the stage with the texts main has read (research/draftread/KIT/src and swarm/hdr/KIT). Report every file that differs, with the diff in $S/swarm/kitwork/KIT.textdiff.
+6. Append to swarm/BUILT.tsv: kit, lane, sha, rows, head, time, result of the pre-check, `text same` or `text differs: n files`.
+
+## GATE step (starts at once when 4 is rc 0, 5 is `text same` or differs only in comment lines, and the pre-check stopped at nothing, or only at places approved in the note / the .ok files). Else: state waits_for_main, no gate.
+7. The FULL gate of the lane, as in the HOWTO (lane 1: gatet.sh through lowload.sh, then basecommit.sh, passed.sh, research/selreadme.py; lane 2: headcmp.sh, hdrnew.py, gate.sh, gated.sh, hashes.sh). A stop: keep the folder, find the cause, cure it honestly
+   (then build, sha and exekit again) or answer waits_for_main. Never start a gate again before the cause is known.
+8. exekit.sh once more if any file changed since step 4. Append to $S/swarm/READY.tsv: kit, lane, sha, rows, time, end line of the gate log, path of the log. You do not store, commit, push or write to the coordination log; main does.
+9. Never change a gate tool, a check or a list so that a stop goes away.
+10. BUILD step, before the build: `bash $S/swarm/tool/pairs.sh` (lane 1) or calltgt (lane 2) must show no pair that fitted at HEAD and does not fit now, but those that main has accepted (RULES.md, last point).
