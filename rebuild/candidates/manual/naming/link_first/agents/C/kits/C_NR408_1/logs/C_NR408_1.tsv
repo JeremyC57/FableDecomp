@@ -1,0 +1,27 @@
+address	family	kind	side	route	target_spelling	owner_rows	flags
+00450747	CB2	self	self	hand_port	?_M_erase@?$_Rb_tree@JU?$pair@$$CBJVCBlendedParticleEffectSet@@@std@@U?$_Select1st@U?$pair@$$CBJVCBlendedParticleEffectSet@@@std@@@2@U?$less@J@2@V?$allocator@U?$pair@$$CBJVCBlendedParticleEffectSet@@@std@@@2@@std@@AAEXPAU?$_Rb_tree_node@U?$pair@$$CBJVCBlendedParticleEffectSet@@@std@@@2@@Z	00450747	
+0045d500	CB2	self	self	hand_port	?Copy@CCameraManagerDef@@UAEXPBVCDefClassBase@@@Z	0045d500	
+004caa00	CB2	self	self	hand_port	?ConstructFromLevelScript@CThing@@UAE_NPBD@Z	004caa00	
+004dbee7	CB2	self	self	hand_port	??_G?$CCountedPointer@VCLightningBranch@CTCLightningNode@@@@QAEPAXI@Z	004dbee7	
+004ea40b	CB2	self	self	hand_port	?erase@?$vector@VCEngineGraphic@@V?$allocator@VCEngineGraphic@@@std@@@std@@QAEPAVCEngineGraphic@@PAV3@0@Z	004ea40b	
+004f963d	CB2	self	self	hand_port	?_M_clear@?$vector@VCAttackHistoryCombo@@V?$allocator@VCAttackHistoryCombo@@@std@@@std@@IAEXXZ	004f963d	
+00821a80	CB2	self	self	hand_port	?LoadFromFile@CMap@@QAEXAAVCAFile@@PAVCASuspendableProcess@@@Z	00821a80	
+008c5b70	CB2	self	self	hand_port	?HasFrameUpdate@CCreatureAction_WaspQueenDie@@UBE_NXZ	008c5b70	
+008f5c50	CB2	self	self	hand_port	?ModifyHeroStats@CHitThing@NHeroStatModifierEvent@@UBEXAAVCTCHeroStats@@@Z	008f5c50	
+00945d40	CB2	self	self	hand_port	??0?$CIntelligentPointer@$$CBVCThingBuilding@@@@QAE@PBVCThingBuilding@@@Z	00945d40	
+0098b390	CB2	self	self	hand_port	?SetPixelShaderConstant@CShaderRenderManager@@QAEXABVCCharString@@ABVC4DVector@@@Z	0098b390	
+009d81e0	CB2	self	self	hand_port	?DisableVTuneCollection@@YIXXZ	009d81e0	
+00a25d20	CB2	self	self	hand_port	?BuildMesh@CMeshData@CPhysicsMeshInfo@@QAEXXZ	00a25d20	
+00a9d750	CB2	self	self	hand_port	?ApplyBoneMorphScaling@C3DAnimationManager@@ABEXPBVC3DVector@@PAVCMatrix4x4@@K_N@Z	00a9d750	
+00aafff0	CB2	self	self	hand_port	??_GC3DAnimFileSequenceChunk@@UAEPAXI@Z	00aafff0	
+00adb960	CB2	self	self	hand_port	?reserve@?$vector@VCBlockInfo@CVertexGroupBlockOptimiser@@V?$allocator@VCBlockInfo@CVertexGroupBlockOptimiser@@@std@@@std@@QAEXI@Z	00adb960	
+00ae4ea0	CB2	self	self	hand_port	??$__uninitialized_copy@PAVCUnprovenRecord_00ae6c70@@PAV1@@std@@YIPAVCUnprovenRecord_00ae6c70@@PAV1@00ABU__false_type@0@@Z	00ae4ea0	
+00ae8540	CB2	self	self	hand_port	?resize@?$vector@VC3DGroup2@@V?$allocator@VC3DGroup2@@@std@@@std@@QAEXI@Z	00ae8540	
+00af5380	CB2	self	self	hand_port	?AllocateDecal@CParticleSystem@NParticleEngine@@QAEPAVCDecal@2@XZ	00af5380	
+00af7ca0	CB2	self	self	hand_port	?Delete@CDecal@NParticleEngine@@UAEXXZ	00af7ca0	
+00b28e40	CB2	self	self	hand_port	??$GetDef@VCEngineVideoOptionsDef@@@CDefinitionManager@@QBE_NABVCCharString@@PAV?$CDefPointer@$$CBVCEngineVideoOptionsDef@@@@@Z	00b28e40	
+00b2ea90	CB2	self	self	hand_port	?clear@?$_List_base@V?$CCountedPointer@VCCompositeSurfaceCache@@@@V?$allocator@V?$CCountedPointer@VCCompositeSurfaceCache@@@@@std@@@std@@QAEXXZ	00b2ea90	
+00b2ebb0	CB2	self	self	hand_port	??1?$_List_base@V?$CCountedPointer@VCCompositeSurfaceCache@@@@V?$allocator@V?$CCountedPointer@VCCompositeSurfaceCache@@@@@std@@@std@@QAE@XZ	00b2ebb0	
+00b2ec50	CB2	self	self	hand_port	??1?$list@V?$CCountedPointer@VCCompositeSurfaceCache@@@@V?$allocator@V?$CCountedPointer@VCCompositeSurfaceCache@@@@@std@@@std@@QAE@XZ	00b2ec50	
+00bbce10	CB2	self	self	hand_port	?ClearChildPrimitive@CEngineInternalPrimitiveParticleGroup@@UAEXK@Z	00bbce10	
+00be26c0	CB2	self	self	hand_port	??0CLocalDetailObjectCollectionType@@QAE@ABV0@@Z	00be26c0	

@@ -284,3 +284,4 @@ order	kit	rows	stage	gated_at	gate	folder	needs
 283	C_WSCRIPT_2	90	2c2be53a1f	be03216f90	KIT_C_WSCRIPT_2_GATES_PASS	agents/C/kits/C_WSCRIPT_2	nothing
 284	C_NSTL_1	31	63143ff52d	5439169436	KIT_C_NSTL_1_GATES_PASS	agents/C/kits/C_NSTL_1	nothing
 285	C_NR3P3_2	47	6d4d59b130	0eaef50d18	KIT_C_NR3P3_2_GATES_PASS	agents/C/kits/C_NR3P3_2	nothing
+286	C_NR408_1	26	454baf3cc7	0eaef50d18	KIT_C_NR408_1_GATES_PASS	agents/C/kits/C_NR408_1	nothing
