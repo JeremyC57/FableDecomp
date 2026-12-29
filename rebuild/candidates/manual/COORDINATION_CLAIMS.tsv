@@ -6463,3 +6463,4 @@ date	account	item	kind	status	note
 2026-12-29	C	00b4abb0,0122ad60,00bf5ea0	naming	claimed	C_NR402_3: rows that join (one text with 00b4ac10; CArray push_back with 00bf5fe0)
 2026-12-29	C	004585a1	naming	claimed	C_NR402_1: includes the file of 00458573, text unchanged
 2026-12-29	C	0x005ede37 0x005ede93 0x005edfd9 0x005ee3b3 0x005f3f7b	naming	claimed	C_NCURE_18: thin rows of tc_inventory_abilities.cpp (one file text with 0x005EEFF2)
+2026-12-29	A	0x00b480e0 0x00b48be0 0x00b48c70 0x00b48cb0 0x00b48d40 0x00b48d80 0x00b48e10 0x00b48f20 0x00b48f90 0x00b49010 0x00b495a0 0x00b495c0 0x00b495f0 0x00b49610 0x00b49640 0x00b49660 0x00b496b0 0x00b496e0 0x00b49710 engine/CDynamicObjectHeap.h	naming	claimed	A_HEAP_1: one class text for the object heaps of the light manager (three of the known rings of the link order)
