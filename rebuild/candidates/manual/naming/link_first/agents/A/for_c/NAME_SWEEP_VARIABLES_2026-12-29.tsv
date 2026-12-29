@@ -1,0 +1,368 @@
+group	address	ours	pdb_name	other_pdb_records	weight_Ego_r	weight_FableWin	second_candidate	initial_value	read_in_functions	remark
+A	01230118	?g_metaLayerBase@@3PAJA	local:LAYER_BASE		20	1	0	same	0041e1cd	
+A	0129dcac	?g_QuadTreeLevelSizes@@3QBMB	local:LEVEL_SIZE		90	8	0	same	00a75b30 00a763b0 00a76640	
+A	01375452	?g_AllowDither@@3_NA	?GDitheringOn@@3_NA		20	5	0	same	00416c8a	
+A	013758cc	?MenuPoolSize@CManager@NUISystem@@2KA	?InMenuAnimationPoolSize@CManager@NUISystem@@1JA		19	2	0	same	0041d122	
+A	0137d76c	?GTeleportOpenedFromMap@@3_NA	?GUnpauseAfterClosingHeroInformationScreen@@3_NA		45	4	0	same	0041e6d3 005fbfa0 0062b3f0	
+A	0138448c	?g_defaultFramesToDeactivate@@3KA	?WORLD_FRAMES_AFTER_ACTIVATION_TO_DEACTIVATE@?A0xd768b425@@3KA		20	2	0	same	007f7710	
+A	0138ce34	?g_WanderAroundShopsChance@@3KA	?PERCENTAGE_CHANCE_OF_AUTOPLACING_IN_A_SHOP@?A0x42aa98a9@@3IA		20	2	0	same	009473e0	
+A	0139a6b8	?QuadIndices@?1??CaptureBackBuffer@CEngineScreenEffectGlowRenderer@@AAEXXZ@4PAGA	local:ids		54	14	0	same	00b5fab0	
+A	0139ab5c	?QuadIndices@?1??ApplyOutline@CEngineScreenEffectOutlineGlow@@AAEXXZ@4PAGA	local:ids		48	2	0	same	00b89c30	
+A	0139b488	?g_boxTriangleIndices@@3PAGA	local:indices		17	6	0	same	00bb8090	
+A	0139bac8	?indices@?BF@??RenderLine@CEnginePrimitiveManagerLines@@QAEXABVCEngineInternalPrimitiveLine@@@Z@4PAGA	local:indices		15	6	0	same	00bc8a60	
+A	013ac928	?g_QuadIndices@@3PAGA	local:indices		20	4	0	same	00f39a50	
+A	013b7c88	?g_MicroThreadStackBottom@@3PAEA	local:GPStackTop		19	3	0	bss/init	00403480	
+A	013b7c8c	?g_hConfigDetection@@3PAUHINSTANCE__@@A	?GConfigHandle@@3PAUHINSTANCE__@@A		71	15	0	bss/init	004017b0 00401b20	
+A	013b837c	?PGraphicBankManager@@3PAVCGraphicBankManager@@A	?GPGraphicBankManager@@3PAVCGraphicBankManager@@A		40	4	0	bss	00416c8a 0042ddb3	
+A	013b838c	?PFontManager@@3PAVCFontManager@@A	?GPFontManager@@3PAVCFontManager@@A		240	29	0	bss	004168dc 0042ddb3 0042ebb6	
+A	013b83c8	?g_CutsceneSoundFrame@@3JA	?TimeCodeFrame@@3JA		705	85	0	bss	00cbfb7d	
+A	013b85f0	?g_ProgressDebugDisplay@@3_NA	?GDisplayDebugProgress@@3_NA		32	10	0	bss	00499aa0 004a2f10	
+A	013b85f5	?g_SaveEventPackages@@3_NA	?GLoadInputs@@3_NA		12	0	0	bss	004189c2	read by hand: FableWin.exe 0x018A4EA7
+A	013b85f6	?g_LoadEventPackages@@3_NA	?GSaveInputs@@3_NA		12	0	0	bss	004189c2	read by hand: FableWin.exe 0x018A4E8D
+A	013b8617	?g_bUseCompiledDefs@@3_NA	?GUseCompiledDefs@@3_NA		20	3	0	bss	00402510	
+A	013b8628	?g_PresentationInterval@@3_NA	?GPresentImmidiate@@3_NA		10	0	0	bss	00402510	read by hand: FableWin.exe 0x018A4EBF
+A	013b86ac	?BRequireUnpause@?3??Update@CMainGameComponent@@MAEXXZ@4_NA	local:BRequireUnpause		68	3	0	bss	00418289	
+A	013b8714	?OpenMenuCount@CManager@NUISystem@@2JA	?OpenMenuCounter@CManager@NUISystem@@1JA		47	2	0	bss	0041d122 0041d165	
+A	013b87a8	?g_pPCYesNoDialog@@3PAVCYesNo@NUISystem@@A	local:pyes_no		156	16	0	bss	0047d0d5 0047d296 0047dc69	
+A	013b89b8	?g_ProgressDebugDisplaySaved@@3_NA	?GOldDisplayDebugProgress@@3_NA		16	5	0	bss	004a2f10	
+A	013b89c8	?g_AutoSaveProgressEndTime@@3NA	?GDisplaySavingGameStateEndTime@@3NA		48	18	0	bss	00498490 00499aa0 0049e8c0	
+A	013b89d0	?g_SavingQuestScreenState@@3_NA	?GDoNotCallStopAutoSaveProgress@@3_NA		19	3	0	bss	004a05c0	
+A	013b89d1	?g_SavingHeroState@@3_NA	?GDoNotCallStartAutoSaveProgress@@3_NA		20	4	0	bss	004a05c0	
+A	013b89e8	?crashMarkerChecked@?1??UpdateFrame@CWorld@@IAEXXZ@4_NA	local:crash_marker_test_complete		20	3	0	bss	004a5a40	
+A	013b89f0	?startTime@?1??UpdateFrame@CWorld@@IAEXXZ@4NA	local:first_update_time		15	10	0	bss	004a5a40	
+A	013b8a18	?g_pCurrentPrimitivePrepareInfo@@3PBVCEnginePrimitivePrepareInfo@@B	?PEngineInfo@NGraphicAppearance@@3PBVCEnginePrimitivePrepareInfo@@B		65	9	0	bss	004bcfe0 004bd620 004bd690	
+A	013b8ab4	?PlayingMovie@CMovie@NUISystem@@2PAV12@A	?GPOwner@CMovie@NUISystem@@1PAV12@A		79	1	0	bss	00547c90 00547e40 005483c0	
+A	013b8ab8	?PEngine@CMovie@NUISystem@@2PAVCIEngine@@A	?GPEngine@CMovie@NUISystem@@1PAVCIEngine@@A		52	1	0	bss	00547b90 00547c90 005482d0	
+A	013b8abc	?g_pVideoSys@@3PAVCVideoSys@@A	?GPPlayer@CMovie@NUISystem@@1PAVCVideoSys@@A		185	38	0	bss	00547c90 00547e40 00547f60	
+A	013b8afc	?g_UndoStat@@3W4EHeroTrainableStatType@@A	?StatToUndo@@3W4EHeroTrainableStatType@@A		31	3	0	bss	005701da 00576ed1	
+A	013b8b08	?g_UndoAbility@@3W4EHeroAbility@@A	?AbilToUndo@@3W4EHeroAbility@@A		31	3	0	bss	00570009 00576c4f	
+A	013ba86c	?next_frame_update@?1??UpdateTorchTasks@CTCVillage@@AAEXXZ@4JA	local:next_frame_update		34	2	0	bss	00659625	
+A	013ba874	?g_CreatureContinuousSoundVoice@@3JA	?VoiceNumber@?A0xeff05290@@3JA		60	4	0	bss	00665f90	
+A	013bae7c	_s_SpreadShotAngle	local:ang		22	7	0	bss	007bbe34	
+A	013baff0	?s_hit_animation_priority@?1??HLCStrawDummy@NHitLocationCodelets@@YIXAAVCThing@@ABVCHitParameters@@@Z@4JA	local:priority		40	5	0	bss	008f5d40	
+A	013bb718	?g_storyGestureIndex@@3JA	local:anim		41	2	0	bss	00942920	
+A	013bc9ec	_g_ThreadedFilePhysicalSortKey	local:dummy_sort_key		36	3	0	bss	0098e1e0	
+A	013bd700	?Buffer@?L@??ErrorDialogProc@@YGHPAUHWND__@@IIJ@Z@4PADA	local:Buffer		72	16	0	bss	0099d8c0	
+A	013ca898	?PGlobalStackPointer@MicroThread@@3PAEA	local:PGlobalStackPointer		47	32	0	bss	009d8650 009d87f0	
+A	013caa70	?g_allocatorLock@@3PAEA	local:CriticalSection		225	4	0	bss	009f2000 009f2010 009f20b0	
+A	013caab0	?g_GraphicsMemoryBytes@@3KA	?ExternallyAllocatedMemory@@3KA		29	1	0	bss	009f2870 00a67770 00a67f60	
+A	013ce770	?szTemp@?1??WordWrap_FindNextLineA@@YIPBDPBDIPAPBD@Z@4PA_WA	local:szTemp		35	8	0	bss	00a10560	
+A	013d283c	?g_NumMicrothreads@@3JA	?NoActiveProcesses@CASuspendableProcess@@1JA		78	52	0	bss	00a44620 00a44740	
+A	013d2cf0	?Initialised@CSystemFont@@2_NA	?FontInitialised@CSystemFont@@0_NA		20	1	0	bss	00a6c170	
+A	013d2db0	?MatrixBufferPool@@3VCSimpleMemoryPool@@A	local:MatrixBufferPool		25	7	0	bss	00ae04e0	
+A	013d2dcc	?VectorBufferPool@@3VCSimpleMemoryPool@@A	local:VectorBufferPool		25	7	0	bss	00ae0540	
+A	013d2de8	?GroupVectorBufferPool@@3VCSimpleMemoryPool@@A	local:GroupVectorBufferPool		25	7	0	bss	00ae05a0	
+A	014377f0	?empty_scene@?1???0CEnginePrimitiveRenderer2D@@QAE@XZ@4V?$CArray@PAVCEngineScene@@@@A	local:empty_scene		81	10	0	bss	00b4ac10	
+B	0122de30	?g_refreshRateOptions@@3QBJB	local:REFRESH_RATES		134	0	0	same	00406890 004093e0 00409b70	
+B	01256188	_MAX_ABILITY_LEVEL	local:MAXIMUM_ASSUMED_LEVEL_FOR_SPECIAL_ABILITIES		20	0	0	same	005edea3	
+B	0129d6b0	?g_DeclarationStatic@@3QBU_D3DVERTEXELEMENT9@@B	?NormTex1@CVertexShaderDeclarations@@0QBU_D3DVERTEXELEMENT9@@B		20	0	0	zero	00b3cb30	
+B	0129d6d0	?g_DeclarationPosColTex1@@3QBU_D3DVERTEXELEMENT9@@B	?ColTex1@CVertexShaderDeclarations@@0QBU_D3DVERTEXELEMENT9@@B		80	0	0	zero	00b3cb30	
+B	0129d708	?g_Declaration2D@@3QBU_D3DVERTEXELEMENT9@@B	?PosRHWColSpecTex1@CVertexShaderDeclarations@@0QBU_D3DVERTEXELEMENT9@@B		40	0	0	zero	009d9a30 00b3cb30	
+B	0129d748	?g_DeclarationVertexPos@@3QBU_D3DVERTEXELEMENT9@@B	?Pos@CVertexShaderDeclarations@@0QBU_D3DVERTEXELEMENT9@@B		20	0	0	zero	00b3cb30	
+B	0129d788	?g_DeclarationDebugging@@3QBU_D3DVERTEXELEMENT9@@B	?NormColTex1@CVertexShaderDeclarations@@0QBU_D3DVERTEXELEMENT9@@B		20	0	0	zero	00b3cb30	
+B	0129d8c0	?g_DeclarationRepeatedMesh@@3QBU_D3DVERTEXELEMENT9@@B	?MatrixIndexedNormTex1@CVertexShaderDeclarations@@0QBU_D3DVERTEXELEMENT9@@B		40	0	0	zero	00b3cb30	
+B	0129d8e8	?g_DeclarationZSprite@@3QBU_D3DVERTEXELEMENT9@@B	?ZSprite@CVertexShaderDeclarations@@0QBU_D3DVERTEXELEMENT9@@B		20	0	0	zero	00b3cb30	
+B	0129d900	?g_DeclarationWeather@@3QBU_D3DVERTEXELEMENT9@@B	?Weather@CVertexShaderDeclarations@@0QBU_D3DVERTEXELEMENT9@@B		20	0	0	zero	00b3cb30	
+B	0129d940	?g_DeclarationSpriteGroup@@3QBU_D3DVERTEXELEMENT9@@B	?SpriteGroup@CVertexShaderDeclarations@@0QBU_D3DVERTEXELEMENT9@@B		20	0	0	zero	00b3cb30	
+B	0129d958	?g_DeclarationLandscapeBackground@@3QBU_D3DVERTEXELEMENT9@@B	?LandscapeBackground@CVertexShaderDeclarations@@0QBU_D3DVERTEXELEMENT9@@B		20	0	0	zero	00b3cb30	
+B	0129d980	?g_DeclarationLandscapeForeground@@3QBU_D3DVERTEXELEMENT9@@B	?LandscapeForeground@CVertexShaderDeclarations@@0QBU_D3DVERTEXELEMENT9@@B		20	0	0	zero	00b3cb30	
+B	0129d9a8	?g_DeclarationWaterForeground@@3QBU_D3DVERTEXELEMENT9@@B	?WaterForeground@CVertexShaderDeclarations@@0QBU_D3DVERTEXELEMENT9@@B		20	0	0	zero	00b3cb30	
+B	0129d9e8	?g_DeclarationWaterBackground@@3QBU_D3DVERTEXELEMENT9@@B	?WaterBackground@CVertexShaderDeclarations@@0QBU_D3DVERTEXELEMENT9@@B		20	0	0	zero	00b3cb30	
+B	0129da18	?g_DeclarationSeaBackground@@3QBU_D3DVERTEXELEMENT9@@B	?SeaBackground@CVertexShaderDeclarations@@0QBU_D3DVERTEXELEMENT9@@B		20	0	0	zero	00b3cb30	
+B	0129da28	?g_DeclarationText@@3QBU_D3DVERTEXELEMENT9@@B	?Text@CVertexShaderDeclarations@@0QBU_D3DVERTEXELEMENT9@@B		20	0	0	zero	00b3cb30	
+B	01374f54	?g_EULAFileName@@3PBDB	?EULA_FILE_NAME@EULA@@3PBDB		20	0	0	text same	00401fe0	
+B	01374f58	?g_WarrantyFileName@@3PBDB	?WARRANTY_FILE_NAME@EULA@@3PBDB		20	0	0	text same	00401fe0	
+B	01375453	?g_AllowCompressedTextures@@3_NA	?GUseCompressedTextures@@3_NA		20	0	0	same	00416c8a	
+B	0137548c	?g_bRuntimeSaveBinary@@3_NA	?GUseBinarySaveGames@@3_NA		18	0	0	byte same	005239c0	
+B	01378d08	?g_BulletTimeStrikeSeconds@@3JA	?BULLET_TIME_DELAY_AFTER_COMBAT_ACTION_SECONDS@?A0xa78a7a8a@@3JA		17	1	0	same	004c5ea0	
+B	0137cc74	?g_inventoryItemRotationAxis@@3VC3DVector@@A	local:SCREEN_UP_VECTOR		18	0	0	zero	00591e8c	
+B	0137cdfc	?g_InventoryAnimXAxis@@3VC3DVector@@A	local:INVENTORY_SCREEN_X_VECTOR		22	0	0	same	005bcd2d 005bd699	
+B	0137ce08	?g_InventoryAnimZAxis@@3VC3DVector@@A	local:INVENTORY_SCREEN_Z_VECTOR		16	0	0	zero	005bcd2d 005bd699	
+B	0137d390	?g_BetRepeatSlowPeriod@@3JA	?BET_CHANGE_REPEAT_DELAY_1@?A0xeb0e0068@@3JA		15	4	0	same	005eb810	
+B	0137d394	?g_BetRepeatFastPeriod@@3JA	?BET_CHANGE_REPEAT_DELAY_2@?A0xeb0e0068@@3JA		15	4	0	same	005eb810	
+B	0137d70c	_TEST_QUEST_GREEN	local:GREEN		20	0	0	same	0061ad60	
+B	0137dce8	?font_size@?1??Draw@CDrawBettingHUD@NPlayerGui@@QAEXABVCEnginePrimitivePrepareInfo@@@Z@4MA	local:font_size		51	0	0	same	00649952	
+B	0137ea20	?g_CoopSpiritAttractionDelay@@3MA	?NO_SECONDS_NO_MOVEMENT_RETURN_TO_MASTER@?A0x27f61be3@@3MA		17	0	0	same	006701a0	
+B	0137edb8	?g_NextMessageID@@3KA	?NextMessageID@CMessageEventManager@@0KA		27	0	0	same	00687540 00687730	
+B	0137ee74	?FreeCameraHeightStep@@3MA	?FreeCamYFactor@CInputProcessControlFreeCamera@@0MA		19	0	0	same	0068cb90	
+B	01381044	?g_EmoteTextHeight@@3MA	local:extra_height		16	0	0	same	0071ab20	
+B	013824ac	?g_CreatureGeneratorNavCheckEnabled@@3_NA	?DoNavChecks@@3_NA		20	0	0	same	0074b770	
+B	0138c3c4	?GossipGreetingsNear@@3PAPBDA	?close_greetings@?A0x1a9a2971@@3PAPBDA		20	0	0	text same	0090d030	
+B	0138c3cc	?GossipGreetingsFar@@3PAPBDA	?far_greetings@?A0x1a9a2971@@3PAPBDA		20	0	0	text same	0090d030	
+B	0138c3dc	?GossipTalkAnimsRare@@3PAPBDA	?mild_gestures@?A0x1a9a2971@@3PAPBDA		20	0	0	text same	0090d030	
+B	0138c3e0	?GossipTalkAnims@@3PAPBDA	?strong_gestures@?A0x1a9a2971@@3PAPBDA		20	0	0	text same	0090d030	
+B	0138c500	?HeightProbeOffset@@3VC3DVector@@B	local:ADDITIONAL_HEIGHT_TO_CHECK_Z_FROM		21	0	0	zero	00912840 00912ba0	
+B	0138cb9c	?g_BribedWhistleFirstMax@@3JA	?MAX_FRAMES_TILL_START@?A0x1ce1b51a@@3JA		20	0	0	same	00929b10	
+B	0138ce2c	?g_wanderShopsBuyDelay@@3MA	?TIME_BETWEEN_SHOPPING@?A0x42aa98a9@@3MA		16	2	0	same	00946dd0	
+B	0138cec4	?time_to_next_ask_for_beer@?9??Drink@CAIStateGroup_GoToPub@@IAE_NXZ@4JA	local:time_to_next_ask_for_beer		18	0	0	same	00948880	
+B	0138e190	?g_defBlockCache@@3USDefBlockCache@@A	?DecompressionCache@CDefinitionManager@@1VCDecompressionCache@1@A		20	0	0	zero	009ad5f0	
+B	01396314	?gDataBankReadPriority@@3W4EThreadedFilePriority@@A	?TextLoadingPriority@@3JA		34	0	0	same	009c80f0 009c8340	
+B	013966f0	?g_bVibrationEnabled@@3_NA	?RumbleGloballyActive@CJoystick@@1_NA		18	0	0	same	00407370	
+B	01397130	?ADDITIONAL_HEIGHT_TO_CHECK_Z_FROM@?A0xb3b48a3b@@3VC3DVector@@A	local:ADDITIONAL_HEIGHT_TO_CHECK_Z_FROM		42	0	0	zero	00a18fc0 00a19430 00a198c0	
+B	01397c60	?GlyphA@@3USGlyph@@B	local:CapA		20	0	0	same	00a6c170	
+B	01397c84	?GlyphB@@3USGlyph@@B	local:CapB		20	0	0	same	00a6c170	
+B	01397ca8	?GlyphC@@3USGlyph@@B	local:CapC		20	0	0	same	00a6c170	
+B	01397ccc	?GlyphD@@3USGlyph@@B	local:CapD		20	0	0	same	00a6c170	
+B	01397cf0	?GlyphE@@3USGlyph@@B	local:CapE		20	0	0	same	00a6c170	
+B	01397d14	?GlyphF@@3USGlyph@@B	local:CapF		20	0	0	same	00a6c170	
+B	01397d38	?GlyphG@@3USGlyph@@B	local:CapG		20	0	0	same	00a6c170	
+B	01397d5c	?GlyphH@@3USGlyph@@B	local:CapH		20	0	0	same	00a6c170	
+B	01397d80	?GlyphI@@3USGlyph@@B	local:CapI		20	0	0	same	00a6c170	
+B	01397da4	?GlyphJ@@3USGlyph@@B	local:CapJ		20	0	0	same	00a6c170	
+B	01397dc8	?GlyphK@@3USGlyph@@B	local:CapK		20	0	0	same	00a6c170	
+B	01397dec	?GlyphL@@3USGlyph@@B	local:CapL		20	0	0	same	00a6c170	
+B	01397e10	?GlyphM@@3USGlyph@@B	local:CapM		20	0	0	same	00a6c170	
+B	01397e34	?GlyphN@@3USGlyph@@B	local:CapN		20	0	0	same	00a6c170	
+B	01397e58	?GlyphO@@3USGlyph@@B	local:CapO		20	0	0	same	00a6c170	
+B	01397e7c	?GlyphP@@3USGlyph@@B	local:CapP		20	0	0	same	00a6c170	
+B	01397ea0	?GlyphQ@@3USGlyph@@B	local:CapQ		20	0	0	same	00a6c170	
+B	01397ec4	?GlyphR@@3USGlyph@@B	local:CapR		20	0	0	same	00a6c170	
+B	01397ee8	?GlyphS@@3USGlyph@@B	local:CapS		20	0	0	same	00a6c170	
+B	01397f0c	?GlyphT@@3USGlyph@@B	local:CapT		20	0	0	same	00a6c170	
+B	01397f30	?GlyphU@@3USGlyph@@B	local:CapU		20	0	0	same	00a6c170	
+B	01397f54	?GlyphV@@3USGlyph@@B	local:CapV		20	0	0	same	00a6c170	
+B	01397f78	?GlyphW@@3USGlyph@@B	local:CapW		20	0	0	same	00a6c170	
+B	01397f9c	?GlyphX@@3USGlyph@@B	local:CapX		20	0	0	same	00a6c170	
+B	01397fc0	?GlyphY@@3USGlyph@@B	local:CapY		20	0	0	same	00a6c170	
+B	01397fe4	?GlyphZ@@3USGlyph@@B	local:CapZ		20	0	0	same	00a6c170	
+B	01398008	?Glyph1@@3USGlyph@@B	local:Num1		20	0	0	same	00a6c170	
+B	0139802c	?Glyph2@@3USGlyph@@B	local:Num2		20	0	0	same	00a6c170	
+B	01398050	?Glyph3@@3USGlyph@@B	local:Num3		20	0	0	same	00a6c170	
+B	01398074	?Glyph4@@3USGlyph@@B	local:Num4		20	0	0	same	00a6c170	
+B	01398098	?Glyph5@@3USGlyph@@B	local:Num5		20	0	0	same	00a6c170	
+B	013980bc	?Glyph6@@3USGlyph@@B	local:Num6		20	0	0	same	00a6c170	
+B	013980e0	?Glyph7@@3USGlyph@@B	local:Num7		20	0	0	same	00a6c170	
+B	01398104	?Glyph8@@3USGlyph@@B	local:Num8		20	0	0	same	00a6c170	
+B	01398128	?Glyph9@@3USGlyph@@B	local:Num9		20	0	0	same	00a6c170	
+B	0139814c	?Glyph0@@3USGlyph@@B	local:Num0		20	0	0	same	00a6c170	
+B	01398170	?GlyphApostrophe@@3USGlyph@@B	local:Apostrophe		20	0	0	same	00a6c170	
+B	01398194	?GlyphUnderscore@@3USGlyph@@B	local:UnderScore		20	0	0	zero	00a6c170	
+B	013981b8	?GlyphSlash@@3USGlyph@@B	local:FSlash		20	0	0	zero	00a6c170	
+B	013981dc	?GlyphBackslash@@3USGlyph@@B	local:BSlash		20	0	0	same	00a6c170	
+B	01398200	?GlyphFullStop@@3USGlyph@@B	local:Dot		20	0	0	zero	00a6c170	
+B	01398224	?GlyphComma@@3USGlyph@@B	local:Comma		20	0	0	zero	00a6c170	
+B	01398248	?GlyphColon@@3USGlyph@@B	local:Colon		20	0	0	zero	00a6c170	
+B	0139826c	?GlyphSemicolon@@3USGlyph@@B	local:SemiColon		20	0	0	zero	00a6c170	
+B	01398290	?GlyphOpenBracket@@3USGlyph@@B	local:LBracket		20	0	0	same	00a6c170	
+B	013982b4	?GlyphCloseBracket@@3USGlyph@@B	local:RBracket		20	0	0	same	00a6c170	
+B	013982d8	?GlyphOpenSquare@@3USGlyph@@B	local:LSqBracket		20	0	0	same	00a6c170	
+B	013982fc	?GlyphCloseSquare@@3USGlyph@@B	local:RSqBracket		20	0	0	same	00a6c170	
+B	01398320	?GlyphMinus@@3USGlyph@@B	local:Dash		20	0	0	zero	00a6c170	
+B	01398344	?GlyphPlus@@3USGlyph@@B	local:Plus		20	0	0	same	00a6c170	
+B	01398368	?GlyphQuote@@3USGlyph@@B	local:Quote		20	0	0	same	00a6c170	
+B	0139838c	?GlyphEquals@@3USGlyph@@B	local:Equals		20	0	0	zero	00a6c170	
+B	013983b0	?GlyphLess@@3USGlyph@@B	local:LessThan		20	0	0	same	00a6c170	
+B	013983d4	?GlyphGreater@@3USGlyph@@B	local:GreaterThan		20	0	0	same	00a6c170	
+B	013983f8	?GlyphExclamation@@3USGlyph@@B	local:Exclamation		20	0	0	same	00a6c170	
+B	0139841c	?GlyphQuestion@@3USGlyph@@B	local:QuestionMark		20	0	0	same	00a6c170	
+B	01398440	?GlyphBar@@3USGlyph@@B	local:VerticalLine		20	0	0	same	00a6c170	
+B	01398464	?GlyphAmpersand@@3USGlyph@@B	local:Ampersand		20	0	0	same	00a6c170	
+B	01398488	?GlyphStar@@3USGlyph@@B	local:Asterisk		20	0	0	same	00a6c170	
+B	013984ac	?GlyphPercent@@3USGlyph@@B	local:Percentage		20	0	0	same	00a6c170	
+B	0139954c	?g_ParticleReadPriority@@3W4EThreadedFilePriority@@A	?ParticleLoadingPriority@@3JA		16	0	0	same	00af1360	
+B	0139a4e0	?QuadIndices@?1??ApplyColourFilter@CEngineScreenEffectColourFilter@@AAEXXZ@4PAGA	local:ids		11	4	0	same	00b5a3f0	
+B	0139a4ec	?QuadIndices@?1??RenderColorFilteredQuad@CEngineScreenEffectColourFilter@@QAEXMMABVC4DVector@@MMPAVCTexture@@@Z@4PAGA	local:ids		11	4	0	same	00b5af80	
+B	0139a538	?QuadIndices@?1??CaptureBackBuffer@CEngineScreenEffectRadialBlurRenderer@@AAEXXZ@4PAGA	local:ids		30	0	0	same	00b5ca70	
+B	013b7c84	?g_MicroThreadStackTop@@3PAEA	local:GPMicrothreadStackTop		19	0	0	bss/init	00403480	
+B	013b8642	?g_bUseLegacyFrontend@@3_NA	?GShowDevFrontEnd@@3_NA		17	0	0	bss	0042e204	
+B	013b8644	?g_bLoadDefaultProfile@@3_NA	?GSkipProfileSelection@@3_NA		20	0	0	bss	00496070	
+B	013b864b	?g_bEnableMapOptimisations@@3_NA	?GEnableStaticMapGlobalOptimizations@@3_NA		20	0	0	bss	004138d0	
+B	013b86c0	?g_TextLanguage@@3JA	?GDebugPlaySpeechForNarratorStartIndex@@3KA		13	5	0	bss	008a0cb0	
+B	013b8718	?PoolSizeBeforeMenus@CManager@NUISystem@@2KA	?OldAnimationPoolSize@CManager@NUISystem@@1JA		24	0	0	bss	0041d122 0041d165	
+B	013b87a4	?g_pPCMousePointer@@3PAVCComponent@NUISystem@@A	local:pmouse		74	0	0	bss	0047d0d5 0047d296 0047dc69	
+B	013b87b0	?g_KeyToNumber@@3PAJA	?KeyToNumberMap@@3PAKA		47	0	0	bss	004963a0	
+B	013b89c0	?g_bSaveLoadFailed@@3_NA	?GSaveGameLaunchFailed@@3_NA		20	0	0	bss	00416953	
+B	013b89d2	_GAutoSaveQuestStartOnScreenFade	local:GAutoSaveQuestStartOnScreenFade		42	0	0	bss	004a3740	
+B	013b89d3	?g_bProgressDisplaySuppressed@@3_NA	?GDisplaySaveGameLaunchFailed@@3_NA		33	0	0	bss	00499aa0 004a5a40	
+B	013b8ae0	?g_bScoreboardInitialised@@3_NA	local:added_console_stuff		15	2	0	bss	00562ec0	
+B	013b8b00	?g_pUndoMousePointer@@3PAVCComponent@NUISystem@@A	local:pmouse		105	0	0	bss	0056e866 0056e974 00570009	
+B	013b8c64	?g_testQuestIndex@@3JA	?SelectedItem@CQuestCardItem@@0JA		25	0	0	bss	0061a1a0 0061a1d0 0061a6a0	
+B	013b8c68	?g_testQuestCount@@3JA	?MaxItems@CQuestCardItem@@0JA		16	0	0	bss	0061a1a0 0061a1d0 0061a6a0	
+B	013ba850	?count@?4??DebugDraw@CThingMapManager@NThingMap@@QBEXABVC2DCoordI@@J@Z@4JA	local:count		20	0	0	bss	00637c80	
+B	013badb0	?s_loaded@?1??GetDoorTypeSymbolMap@?A0xe24fd242@@YIABVCSymbolMap@@XZ@4_NA	?SymbolMapValid@?A0xe24fd242@@3_NA		18	0	0	bss	0077f510	
+B	013baf0c	?DECAPITATION_DUMMY_OBJECT_NAME@?A0x5fe63be8@@3VCCharString@@A	local:DECAPITATION_DUMMY_OBJECT_NAME		23	0	0	bss	007ef710	
+B	013baf1c	?GDefaultIdlePeriod@@3KA	?IDLE_STATE_WEIGHT_RANDOM_VARIATION@?A0xb12fd408@@3JA		20	0	0	bss	00801920	
+B	013bb68d	?s_DebugSkipPhase@?1??Update@CAIStateGroup_KrakenAttack@@MAEXXZ@4_NA	local:triggerKraken		15	0	0	bss	00924c70	
+B	013bb6c4	?HEED_STRING@?A0x5ea20693@@3VCCharString@@A	local:HEED_STRING		20	0	0	bss	00932b50	
+B	013bb6c8	?IGNORE_STRING@?A0xb78b8e95@@3VCCharString@@A	local:IGNORE_STRING		20	0	0	bss	00932b50	
+B	013bb6cc	?RUN_AWAY_STRING@?A0xa7b4badf@@3VCCharString@@A	local:RUN_AWAY_STRING		20	0	0	bss	00932b50	
+B	013bb6d0	?SEEN_MINOR_CRIME_STRING@?A0x97f5e601@@3VCCharString@@A	local:SEEN_MINOR_CRIME_STRING		20	0	0	bss	00932b50	
+B	013bb6d4	?SEEN_MODERATE_CRIME_STRING@?A0x87cad24b@@3VCCharString@@A	local:SEEN_MODERATE_CRIME_STRING		20	0	0	bss	00932b50	
+B	013bb6d8	?SEEN_SERIOUS_CRIME_STRING@?A0xf7775fbd@@3VCCharString@@A	local:SEEN_SERIOUS_CRIME_STRING		20	0	0	bss	00932b50	
+B	013bc864	?HardDiskErrorCallback@CThreadedFileManager@@0P6IXPBD@ZA	?m_harddiskErrorCallback@CThreadedFileManager@@0P6IXPBD@ZA		54	0	0	bss	00402510 0098e320 0098ecd0	
+B	013bd1c8	?g_ExceptionTitle@@3PADA	?Text_Exception@@3PADA		13	3	0	bss	0099e260	
+B	013bd6f8	?g_HyperlinkHovered@@3HA	?MouseOver@@3HA		40	0	0	bss	0099d660	
+B	013ca308	?g_FontQuadIndices@@3PAGA	local:indices		34	0	0	bss	009a25d0	
+B	013ca608	?g_SystemInitialiseCount@@3EA	?NoInstances@CSystemManager@@0EA		18	0	0	bss	009a6610	
+B	013ca7d4	?SymbolHeaderDir@NBankFileManager@@3VCWideString@@A	local:SymbolHeaderDir		11	4	0	bss	009a76a0 009a76c0	
+B	013ca7e0	?XMVCodeSection@CXMVPlayer@@2KA	?SectionHandles@CXMVPlayer@@0PAKA		52	0	0	bss	009bcf70 009bcfc0 009bd020	
+B	013ca7e4	?XMVCodeLoadCount@CXMVPlayer@@2JA	?GlobalXMVPlayerRefCount@CXMVPlayer@@0JA		22	0	0	bss	009bcf70 009bcfc0	
+B	013ca7e8	?PlayerRegistered@CXMVPlayer@@2_NA	?Registered@CXMVPlayer@@0_NA		20	0	0	bss	009bd020	
+B	013ca800	?g_virtualPixelScaleX@@3NA	?VIRTUAL_PIXEL_WIDTH@@3NA		8	10	2	bss	009be980	
+B	013ca821	?g_BankCreationAborted@@3_NA	?AbortFlag@CBankFile@@0_NC		31	0	0	bss	009cec60	
+B	013caa94	?DestroyWhenEmpty@CMemoryAllocator@@1_NA	?DeallocateManager@CMemoryAllocator@@1_NA		84	0	0	bss	009a1660 00a02190 00bd9ce0	
+B	013caaa4	?g_pRegionStart@@3PAEA	?Begin@FixedSizeVirtual@@3KA		18	0	0	bss	009f2390 009f2a40	
+B	013caaa8	?g_pRegionEnd@@3PAEA	?End@FixedSizeVirtual@@3KA		24	0	0	bss	009f2390 009f2920 009f2a40	
+B	013d28e0	?g_VolumeTextureMemoryBytes@@3KA	?TotalMemory@CVolumeTexture@@2KA		24	0	0	bss	00a67f60 00a682e0	
+B	013d28e4	?DefaultUncompressedPFormat@@3VCPixelFormat@@A	local:DefaultUncompressedPFormat		20	0	0	bss	00a68690	
+B	013d28f0	?Glyphs@CSystemFont@@2PAPBUSGlyph@@A	?Characters@CSystemFont@@0PAVCSystemFontCharacter@@A		20	0	0	bss	00a6c170	
+B	013d2cf4	?BlankGlyph@CSystemFont@@2USGlyph@@A	local:Space		20	0	0	bss	00a6c170	
+B	013d7e50	?LOCAL_HEAP_CParticle@@3V?$CDynamicObjectHeap@$0JM@$0IDE@@@A	?LOCAL_HEAP_CParticle@@3V?$CDynamicObjectHeap@$0KE@$0HMO@@@A	?LOCAL_HEAP_CParticle@@3V?$CDynamicObjectHeap@$0KM@$0HHB@@@A	14	3	0	bss	00af8650 00af86c0	
+B	01427e20	?LOCAL_HEAP_CDecal@@3V?$CDynamicObjectHeap@$0HE@$0CBB@@@A	?LOCAL_HEAP_CDecal@@3V?$CDynamicObjectHeap@$0HM@$0BOP@@@A	?LOCAL_HEAP_CDecal@@3V?$CDynamicObjectHeap@$0IE@$0BNB@@@A	14	3	0	bss	00af8ad0 00af8b00	
+B	01436e4c	?g_pEngineBillboardGenerator@@3PAVCEngineBillboardGenerator@@A	?GPBillboardGenerator@NEngineInternal@@3PAVCEngineBillboardGenerator@@A		21	0	0	bss	00b26360 00baa870	
+B	0143cd00	?_GetCandidateList@@3P6IKPAUHIMC__@@KPAPAUtagCANDIDATELIST@@@ZA	local:_GetCandidateList		18	0	0	bss	00cb5180	
+B	0143e8fc	?GlobalConsolePlayCutscene@@3_NA	?GlobalConsoleCutsceneKickOff@@3_NA		17	0	0	bss	00f01480	
+B	0143e968	?g_HeadlessRendering@@3DA	?SharingEnabled@CGPUScratchBufferTextureManager@@0_NA		20	0	0	bss	00f37390	
+check	01264b00	?g_OpinionAttitudeGraph@@3PAHA	?AttitudeGraph@COpinionReactionManager@@0QBW4EOpinionAttitudeType@@B		3	0	0	zero	00890960	
+check	0126d7cc	_MAX_APOLOGY_SECONDS	local:TIME_FOR_APOLOGY_IN_SECONDS		11	0	0	same	007b29b0	
+check	01298860	_MAX_JUMP_OUT_DISTANCE	local:MAX_JUMP_OUT_DISTANCE		13	0	0	same	0097a1b0	
+check	0129b94c	_s_CornerOrderNormal	?FlipTable@CRenderManager2D@@0QAY03$$CBKA		1	0	0	zero	009dd210	
+check	0129d200	?pad@?1??md5_finish@@9@8@4QBEB	local:pad		0	2	0	same	00a3e010	
+check	0129d920	?g_DeclarationDecalGroup@@3QBU_D3DVERTEXELEMENT9@@B	?DecalGroup@CVertexShaderDeclarations@@0QBU_D3DVERTEXELEMENT9@@B		1	0	0	zero	00b3cb30	
+check	0129dccc	_NAV_QUAD_TREE_FILE_END_MARKER	local:END_QUAD_TREE_SYMBOL		3	0	0	same	00a78b20	
+check	01301cf4	_MAX_SECTION_SCORE	local:MAX_SECTION_SCORE		8	0	2	same	00f3d830	
+check	01375088	?g_MaxRefreshRate@@3JA	local:REFRESH_RATES		0	1	0	OTHER	00406890	
+check	01375404	?QuickAccessNumberOffset@@3VC2DVector@@A	?GDummyFloat2@@3MA		8	0	0	OTHER	00652fa4	
+check	01375600	?g_LastMemLogTime@@3NA	local:last_logtime		2	0	0	zero	00415e85	
+check	01375714	?g_LoadTickInterval@@3KA	?NoThingsToLoadPerSuspend@NGlobalConsole@@3JA		9	0	0	same	00520d00 00521240	
+check	0137573c	?g_trackingDisabled@@3EA	?UseBodyReorientation@NGlobalConsole@@3_NA		7	0	0	byte same	00863750	
+check	01375754	?g_bParticlesEnabled@@3_NA	?EnableParticles@NGlobalConsole@@3_NA		9	0	0	same	00402510	
+check	01378880	_GExtraFramesToWaitBeforeProgressRender	local:GExtraFramesToWaitBeforeProgressRender		2	0	0	same	004a3740	
+check	01378d00	?g_DefaultBulletTimeSlowdown@@3JA	?BULLET_TIME_MULTIPLIER_DEFAULT@?A0xa78a7a8a@@3JA		2	0	0	same	004c5fa0	
+check	0137c8e8	?g_TrainableStatTable@@3PAUSTrainableEntry@@A	?StatTypeMap@CTCInventoryExperience@@0PAUStatTypeInfo@1@A		3	0	0	zero	0056e632	
+check	0137c960	?g_TrainableAbilityTable@@3PAUSTrainableEntry@@A	?AbilityTypeMap@CTCInventoryExperience@@0PAUAbilityTypeInfo@1@A		3	0	0	zero	0056e674	
+check	0137cbd8	?g_DrunkennessSoberRate@@3MA	local:pints_per_hour		1	0	0	same	0057cb7e	
+check	0137ccdc	?g_TradeTypeCategories@@3PAUCTradeTypeCategory@@A	?TradeTypeLookup@CTCInventoryTrade@@0PAUTradeTypeMap@1@A		11	0	0	same	0059b6f4	
+check	0137cf74	?DEFAULT_ORIENTATION@?A0x825ce476@@3VCRightHandedSet@@B	local:DEFAULT_ORIENTATION		3	1	0	zero	005d8ef0	
+check	0137cfbc	?UPSIDE_DOWN_ORIENTATION@?A0x825ce476@@3VCRightHandedSet@@B	local:UPSIDE_DOWN_ORIENTATION		5	0	0	zero	005d8ef0	
+check	0137cfd4		local:UPSIDE_DOWN_RIGHT_FORTY_FIVE_DEGREES_ORIENTATION		5	0	0	zero	005d8ef0	
+check	0137cfec		local:UPSIDE_DOWN_LEFT_FORTY_FIVE_DEGREES_ORIENTATION		5	0	0	zero	005d8ef0	
+check	0137d004	?BACKWARDS_ORIENTATION@?A0x825ce476@@3VCRightHandedSet@@B	local:BACKWARDS_ORIENTATION		5	0	0	zero	005d8ef0	
+check	0137d38c	?g_BetRepeatDelayFrames@@3JA	?BET_CHANGE_FIRST_DELAY@?A0xeb0e0068@@3JA		2	0	0	same	005eb810	
+check	0137ee70	?FreeCameraStepDistance@@3MA	?FreeCamZFactor@CInputProcessControlFreeCamera@@0MA		9	0	0	same	0068cb90	
+check	0137f940	?g_HeroCreationState@@3JA	?RenderEnabled@CThingPlayerCreature@@0JA		14	0	0	same	006a9ef0	
+check	01382680	?g_HeadTurnSpeedTargetAcquired@@3USLookAnglePair@@A	?HEAD_ANGULAR_VELOCITY_MAX_XY_FAST@?A0x247890bc@@3MA		4	0	0	same	00752120	
+check	01382688	?g_HeadTurnSpeedNoTarget@@3USLookAnglePair@@A	?HEAD_ANGULAR_VELOCITY_MAX_XY_SLOW@?A0x247890bc@@3MA		4	0	0	same	00752120	
+check	01383a5c	?g_ItemUp@@3VC3DVector@@A	local:SCREEN_UP_VECTOR		11	0	0	zero	007cacb0	
+check	01384050	?g_bettingStartDelaySeconds@@3JA	?TIME_DELAY@?A0x02ebff64@@3JA		13	0	0	same	007e4e30	
+check	013844f4	?g_FramesPerSecondF@@3MA	local:ticksPerTarget		2	1	0	same	0080fad0	
+check	013847bc	?g_RegionSearchID@@3JA	?CurrentSearchID@CRegionConnectionNode@@0JA		5	0	0	same	00828360	
+check	01385ae4	?g_BodyReorientSlopePeriod@@3JA	?CHECK_FOR_NEW_ANGLE_YZ_FRAMES@?A0x433451c9@@3JA		10	4	0	same	00863e10	
+check	01385d20	?g_PotentialFieldSampleStep@@3MA	?DeltaCoord@CTools@NCameraModes@@0MA		2	0	0	same	00876ca0	
+check	0138c408	?GossipInteractions@@3PAPBDA	?INTERACTIONS@?A0x1a9a2971@@3PAY02PBDA		2	0	0	zero	0090d030	
+check	0138c690	?MIN_DIST_FROM_SELLER@@3MA	local:MIN_DIST_FROM_SELLER		0	6	0	same	00919ae0	
+check	0138cb98	?g_BribedWhistleFirstMin@@3JA	?MAX_FRAMES_TILL_START@?A0x1ce1b51a@@3JA		0	2	0	OTHER	00929b10	
+check	0138cba4	?g_BribedWhistleRepeatMax@@3JA	?MAX_FRAMES_TILL_REPEAT@?A0x1ce1b51a@@3JA		5	1	0	same	00929b10	
+check	0138ce28	?g_ShopBrowseSeconds@@3MA	?MAXIMUM_VIEWING_TIME@?A0x42aa98a9@@3MA		1	0	0	same	009474f0	
+check	0138d2d8	?g_HornetDiveBombRange@@3MA	?MAX_DIVE_BOMB_RADIUS@?A0x111618a0@@3MA		1	2	0	same	0095ab50	
+check	0138e0b5	?g_FontQuadIndicesDirty@@3_NA	local:init_indices		2	0	0	same	009a25d0	
+check	0138e188	?g_bSaveBinaryDefinitions@@3_NA	?CreateCompiledDefs@CDefinitionManager@@1_NA		3	0	0	same	00402510	
+check	0139652c	?BIGGEST_RHW_VERTEX_VALUE@@3MB	local:BIGGEST_RHW_VERTEX_VALUE		9	0	0	same	009ddc60	
+check	01396680	?g_CyclesPerSecond@@3NA	local:GFastSubFrameTimerCyclesPerSecond		6	0	0	zero	009e1c70 009e24b0	
+check	01396858	?g_nextCodeSectionHandle@@3KA	local:dummy_handle		10	1	0	same	009f05a0	
+check	01399510	?g_MaxDrawDistance@@3MA	local:MAX_SPAWN_DISTANCE		2	1	0	same	00aeaa60	
+check	013999c4	_SplineRandomSeed	?OffsetSeed@CSplineRandomOffsetData@CPSCSplineBase@NParticleEngine@@0KA		0	3	0	same	00b206b0	
+check	01399d44	?ZBUFFER_PARTITION_MAIN_SCENE_START@@3MB	?GPDisplayManager@NEngineInternal@@3PAVCDisplayManager@@A		0	1	0	bss/init	00b31160	01436e1c
+check	0139a544	?QuadIndices@?1??ApplyRadialBlur@CEngineScreenEffectRadialBlurRenderer@@AAEXXZ@4PAGA	local:ids		9	0	0	same	00b5e0f0	
+check	0139a6b4	?NoBlurPasses@?1??CaptureBackBuffer@CEngineScreenEffectGlowRenderer@@AAEXXZ@4JC	local:numiter		6	0	0	same	00b5fab0	
+check	0139a6c4	?ids@?3??ApplyGlow@CEngineScreenEffectGlowRenderer@@AAEXXZ@4PAGA	local:ids		8	4	0	same	00b60f70	
+check	0139aafc	?QuadIndices@?1??ApplyDisplacement@CEngineScreenEffectDisplacementRenderer@@AAEXXZ@4PAGA	local:ids		11	3	0	same	00b87870	
+check	0139ab54	?BlurOffsetU@?1??ApplyOutline@CEngineScreenEffectOutlineGlow@@AAEXXZ@4MC	local:dy		9	0	0	same	00b89c30	
+check	0139ab58	?BlurOffsetV@?1??ApplyOutline@CEngineScreenEffectOutlineGlow@@AAEXXZ@4MC	local:dx		3	0	0	same	00b89c30	
+check	0139b7ac	?g_particleMeshBlendOpEnabled@@3JA	local:a4		4	0	0	same	00bc25f0	
+check	013ac834	?g_ScriptRandomSeed@@3KA	?ScriptSeed@@3KA		11	2	0	same	00cbe693	
+check	013ac854	?need_wee_frequency@?1??Main@CNOVI_BarrelMan@CQ_NewOakValeIntroScript@NScript@@EAEXXZ@4JA	?need_wee_frequency@?JE@??Main@CNOVI_BarrelMan@CQ_NewOakValeIntroScript@NScript@@EAEXXZ@4JA		5	0	0	same	00db5330	
+check	013ac860	?freq@?BBK@??Main@CNOVI_Bully@CQ_NewOakValeIntroScript@NScript@@EAEXXZ@4JA	?freq@?BHO@??Main@CNOVI_Bully@CQ_NewOakValeIntroScript@NScript@@EAEXXZ@4JA		5	0	0	same	00dbb310	
+check	013ac864	?g_fadeAlphaStep@@3MB	?diff@?1??FadeEntityOut@CBenTestScriptsScript@NScript@@QAEXABVCScriptThing@@_N@Z@4MA		4	0	0	same	00efe9f0	
+check	013ac868	?g_fadeStartAlpha@@3MB	?start@?1??FadeEntityOut@CBenTestScriptsScript@NScript@@QAEXABVCScriptThing@@_N@Z@4MA		3	1	0	same	00efe9f0	
+check	013b85f1	?g_bLogMemoryUse@@3_NA	?GLogMemoryUse@@3_NA		1	0	0	bss	00415e85	
+check	013b8605	?g_bStartMainGame@@3_NA	?GSkipFrontend@@3_NA		6	4	0	bss	004138d0	
+check	013b86a4	?g_immediatePresent@@3_NA	?UseOldInterpolationTiming@CMainGameComponent@@1_NA		2	0	0	bss	004166e2	
+check	013b86a8	?g_MemLogIndex@@3JA	local:filenum		12	2	0	bss	00415e85	
+check	013b86c4	?g_miniMapFlag@@3EA	?DrawMiniMap@NGlobalConsole@@3_NA		3	2	0	bss	0082a310	
+check	013b8780	?g_frontendActive@@3EA	?GGenerateMiniMaps@@3_NA		6	0	0	bss	0064dfde	
+check	013b8784	_GNumberOfTimesDrawPreparePrimitivesForEngineHasBeenCalledBeforeUseProfileGammaShouldBeApplied	local:GNumberOfTimesDrawPreparePrimitivesForEngineHasBeenCalledBeforeUseProfileGammaShouldBeApplied		7	2	0	bss	00439070	
+check	013b8b50	?ITEM_DESCRIPTION_STRING@?A0x0aef6d1a@@3VCCharString@@A	local:ITEM_DESCRIPTION_STRING		2	1	0	bss	005819a1	
+check	013b8b54	?ITEM_NAME_TABLE_STRING@?A0x9cd466f2@@3VCCharString@@A	local:ITEM_NAME_TABLE_STRING		2	1	0	bss	00581995	
+check	013b8b58	?ITEM_ICON_STRING@?A0x4089f8b2@@3VCCharString@@A	local:ITEM_ICON_STRING		2	1	0	bss	0058199b	
+check	013b8b84	?WANTED_ITEM_DESC_STRING@?A0xa9183dfe@@3VCCharString@@A	local:WANTED_ITEM_DESC_STRING		2	1	0	bss	0059b6da	
+check	013b8b88	?SELL_ITEM_ICON_STRING@?A0xefedba0a@@3VCCharString@@A	local:SELL_ITEM_ICON_STRING		2	1	0	bss	0059b6bc	
+check	013b8b8c	?BUY_ITEM_ICON_STRING@?A0x683b9697@@3VCCharString@@A	local:BUY_ITEM_ICON_STRING		2	1	0	bss	0059b6c8	
+check	013b8b90	?WANTED_ITEM_ICON_STRING@?A0x7bcc3459@@3VCCharString@@A	local:WANTED_ITEM_ICON_STRING		2	1	0	bss	0059b6d4	
+check	013b8b98	?CLOTHING_TITLE_STRING@?A0xd57d04fa@@3VCCharString@@A	local:CLOTHING_TITLE_STRING		2	1	0	bss	005b34c7	
+check	013b8b9c	?CLOTHING_DESC_STRING@?A0xa1bfea91@@3VCCharString@@A	local:CLOTHING_DESC_STRING		2	1	0	bss	005b34c1	
+check	013b8ba0	?CLOTHING_ICON_STRING@?A0xffd70446@@3VCCharString@@A	local:CLOTHING_ICON_STRING		2	1	0	bss	005b34bb	
+check	013b8bcc		local:FORTY_FIVE_DEGREES_ORIENTATION		5	0	0	bss	005d8ef0	
+check	013b8be4		local:UPSIDE_DOWN_FORTY_FIVE_DEGREES_ORIENTATION		5	0	0	bss	005d8ef0	
+check	013b8c48	?no_text_entry@?1??GetText@CTCTavernGame@@QAE?AVCWideString@@K@Z@4V3@A	local:no_text_entry		2	2	0	bss	005e9e70	
+check	013b8c58	?no_text_entry@?1??GetTextWithNarrator@CTCTavernGame@@QAE?AVCWideString@@K@Z@4V3@A	local:no_text_entry		2	0	0	bss	005eb3a0	
+check	013ba860	?VALUE_DISPLAY_DURATION@NPlayerGui@@3MA	local:VALUE_DISPLAY_DURATION		11	2	0	bss	006472b2 0064ed4f	
+check	013ba864	?colour@?4??Draw@CDrawNPCName@NPlayerGui@@QAEXABVCEnginePrimitivePrepareInfo@@@Z@4VCRGBColour@@A	local:colour		3	0	0	bss	006572a0	
+check	013ba8b0	?g_targetLockAllowPulsesOnly@@3_NA	?ALLOW_TARGET_CHANGES_IN_PULSES_ONLY@?A0xb8235247@@3_NA		8	0	0	bss	00688c90	
+check	013ba8d4	?g_PreloadScriptedCameras@@3_NA	?CutSceneCameraPreloading@CGameCameraManager@@0_NA		4	0	0	bss	0069ae80	
+check	013ba8d5	?g_CameraManagerDebugFlag@@3_NA	?CameraDebugTrace@CGameCameraManager@@0_NA		4	0	0	bss	0069ae80	
+check	013ba8dc	?seed@?1??UpdateWind@CEnvironment@@AAEXXZ@4KA	local:seed		1	2	0	bss	006b3030	
+check	013ba8e0	?last_flash_update_time@?3??LightingFlash@CEnvironment@@AAEXXZ@4NA	local:last_time		6	4	0	bss	006b3b80	
+check	013ba900	?interpolated_theme@?4??RenderUpdate@CEnvironment@@QAEXM@Z@4VCBlendedEnvironmentTheme@NEnvironmentInternal@@A	local:interpolated_theme		5	4	0	bss	006b42f0	
+check	013bad74	?g_physicsReachedTime@@3MA	?GLastDeltaTime@@3MA		1	0	0	bss	0075ad50	
+check	013bad78	?g_physicsStepTime@@3MA	?GDeltaTimeGap@@3MA		5	0	0	bss	0075ad50	
+check	013bad7c	?g_cameraPointsEnabled@@3_NA	?UseGameCameraPoints@CTCCameraPointDefinitionBase@@1_NA		0	1	0	bss	0075c0e0	
+check	013badac	?QUEST_CARD_POS_MARKER_NAME_PREFIX@?A0x35841e64@@3VCCharString@@A	local:QUEST_CARD_POS_MARKER_NAME_PREFIX		9	0	0	bss	0077dc40	
+check	013bae00	?STrapCycle@?A0xf91fa7da@@3VCCharString@@A	local:STrapCycle		8	2	0	bss	00788198	
+check	013bae74	?s_MaxFrames@?1??FrameUpdate@CTCOnHeroPush@@UAEXXZ@4JA	local:max_frame		7	1	0	bss	007bba70	
+check	013bae84	?no_text_entry@?1??GetText@CTCBetting@@QAE?AVCWideString@@K@Z@4V3@A	local:no_text_entry		2	2	0	bss	007e4d70	
+check	013bae8c	?no_text_entry@?1??GetTextWithNarrator@CTCOracleMinigame@@QAE?AVCWideString@@K@Z@4V3@A	local:no_text_entry		2	0	0	bss	007e5ff0	
+check	013baea4	?no_text_entry@?1??GetText@CTCFireheartMinigame@@QAE?AVCWideString@@K@Z@4V3@A	local:no_text_entry		2	2	0	bss	007e7580	
+check	013baf10	?g_LastBeamExplosionFrame@@3JA	local:lastExplodeTick		3	0	0	bss	007fbe50	
+check	013baf18	?g_ActionSpeedMultiplierOverride@@3MA	?ConsoleOverrideMultiplier@CTCHaste@@0MA		0	12	0	bss	007fffb0	
+check	013baf9c	?CGSIAddQuestCard_CurrentValue@@3JA	local:last_frame_quest_added		7	2	0	bss	008913f0	
+check	013baffd	?g_LSocketActivityDetected@@3_NA	?SocketActivity@LSocket@LHNetworkLib@@0_NA		0	2	0	bss	008f8540	
+check	013bb68e	?s_DebugRegistered@?1??Update@CAIStateGroup_KrakenAttack@@MAEXXZ@4_NA	?PClass@?$CTBaseSingleton@VCConsole@@@@0V?$CCountedPointer@VCConsole@@@@A		1	0	0	bss	00924c70	013caa40
+check	013bb6f0	?GET_UP_FROM_FLOOR_ANIM_NAME@?A0x4ae0ba66@@3VCCharString@@A	local:GET_UP_FROM_FLOOR_ANIM_NAME		9	0	0	bss	009397e0	
+check	013bb6f8	_RANGE_TIME_TO_SIT	local:RANGE_TIME_TO_SIT		9	0	0	bss	009392a0	
+check	013bb70c	_MIN_TIME_TO_LEAVE_BETWEEN_SITTINGS	local:MIN_TIME_TO_LEAVE_BETWEEN_SITTINGS		8	0	0	bss	0093afc0	
+check	013bc3a4	_TIME_TO_LEAVE_SHOUT_MESSAGE	local:TIME_TO_LEAVE_SHOUT_MESSAGE		12	0	0	bss	0096eb40	
+check	013bc868	?DirtyDiscError@CThreadedFileManager@@0_NA	?m_bDirtyDiscError@CThreadedFileManager@@0_NA		14	0	0	bss	0098e320	
+check	013bce38	?g_StartTickCount@@3KA	_gamestarttime		3	0	0	bss	0099e260	
+check	013bd0c8	?g_ExceptionText@@3PADA	?Text_GatheringExceptionData@@3PADA		9	3	0	bss	0099e260	
+check	013bd2c8	?g_EulaFileName@@3PADA	_Text_EULA		11	3	0	bss	0099e260	
+check	013bd2e8	?g_InvalidStringsDllText@@3PADA	_Text_Switches		11	3	0	bss	0099e260	
+check	013c5a70	?GFontTextureCacheUpdateFlag@?A0xfe46a155@@3_NA	?GFontTextureCacheUpdateMask@?A0xfe46a155@@3PAEA		11	0	9	bss	009a2000	013bd808
+check	013ca618	?GSystemManager@@3VCSystemManager@@A	local:GSystemManager		2	1	0	bss	009a4ec0	
+check	013ca808	?g_virtualPixelScaleY@@3NA	?VIRTUAL_PIXEL_HEIGHT@@3NA		9	5	0	bss	009be980 009ead60	
+check	013ca89c	?g_stackSize@MicroThread@@3KA	?ThreadStackSize@MicroThread@@3HA		6	0	0	bss	009d86b0	
+check	013ca8a4	?g_pStackEnd@MicroThread@@3PAEA	local:PScriptStackTopWithChecksum		6	0	0	bss	009d86b0	
+check	013caa08	_g_PerformanceFrequency	local:frequency		13	1	0	bss	009e1bc0	
+check	013caa10	_g_TimerInitialised	local:done_test		4	0	0	bss	009e1bc0	
+check	013caa18	?g_LastRecalibrateCycleCount@@3_KA	local:last_cycle_count		3	1	0	bss	009e24b0	
+check	013caa20	?g_LastRecalibrateTime@@3NA	local:last_time		1	3	0	bss	009e24b0	
+check	013caa54	?desc@?4??GetSectionDesc@CCodeSectionManager@@AAEAAUCSectionDesc@2@K@Z@4U32@A	local:desc		13	0	0	bss	009f0240	
+check	013caa88	?g_physicalMemoryInUseAtStart@@3KA	?MemoryUseBeforeAllocator@CMemoryAllocator@@1KA		2	6	0	bss	009f2870	
+check	013cb4f8	?g_ProfileManager@@3PAVCProfileManager@@A	?DefaultManager@CProfileManager@@0PAV1@A		10	0	0	bss	009f9160	
+check	013d28dc	?g_VolumeMemoryBytes@@3KA	?TotalMemory@CVolume@@2KA		1	0	0	bss	00a67770	
+check	013d2d3c	?ONE_OVER_MAX_NODE_SIZE@?1??GetNodeAt@CNavQuadTree@@QBEPBVCANavQuadTreeNode@@ABVC2DVector@@J@Z@4MB	local:ONE_OVER_MAX_NODE_SIZE		14	0	0	bss	00a770b0	
+check	013d2d64	?g_MinGoalDistance@@3MA	local:LENGTH_OF_STRING_THAT_LEADS_NAVIGATOR		0	1	0	bss	00a87580	
+check	013d2d90	?g_BlendAnimationsKeyframes@@3_KA	?AnimBlendClocks@C3DAnimationManager@@2_JA		0	2	0	bss	00a9eb90	
+check	013d2e08	?GParticleGraphicBank@@3PBVCGraphicDataBank@@B	?PGraphicDataBank@NParticleEngine@@3PBVCGraphicDataBank@@B		4	1	1	bss	00aeaa80 00aeaaa0	
+check	0143781c	?sky_pos@?1??GetEnvironmentMap@CEngineSkyRenderer@@QAEXPAVCTexture@@ABVCEngineComponentRenderParams@@@Z@4VC3DVector@@A	local:sun_origin		2	0	0	bss	00b665e0	
+check	014378c8	?SubPrimitiveRendererScratchTable@@3PAKA	?radix_better@@3PAMA		4	0	0	bss	00b84470	
+check	0143b95c	?GNoBoneTransformationsCalculated@@3KA	?BoneTransformCount@CEngineInternalPrimitiveAnimatedMesh@@2KA		10	0	0	bss	00bd2d90	
+check	0143cd20	?g_dwIMELevelSaved@@3KA	local:g_hklCurrent		2	2	0	bss	00cb48a0	
+check	0143ce04	?_ImmGetCompositionString@@3P6GJPAUHIMC__@@KPAXK@ZA	local:_ImmGetCompositionString		9	0	0	bss	00cb5180	
+check	0143e510	?g_hwndMain@@3PAUHWND__@@A	local:g_hwndMain		3	3	0	bss	00cb5180	
+check	0143e890	?g_bImeEnabled@@3_NA	local:g_bImeEnabled		1	1	0	bss	00cb28e0	
+check	0143e89c	?g_bDisableImeCompletely@@3KA	local:g_hklCurrent		1	1	1	bss	00cb48a0	
+check	0143e8f0	?g_pGameScriptInterfaceInstance@@3PAVCGameScriptInterface@@A	?PGame@CPredicateBase@NScript@@1PBVCGameScriptInterfaceBase@@B		7	0	0	bss	006e7740	
+check	0143e8f4	?g_bSkipCutsceneWithActionButton@@3_NA	?AToSkip@@3_NA		5	0	0	bss	00cbeb7e	
+conflict	0137cdf0	?g_InventoryAnimYAxis@@3VC3DVector@@A	local:INVENTORY_SCREEN_Y_VECTOR	local:INVENTORY_SCREEN_X_VECTOR	16	2	0	zero	005bcd2d	FableWin says local:INVENTORY_SCREEN_X_VECTOR
+conflict	0137d710	_TEST_QUEST_YELLOW	local:YELLOW	local:RED	20	6	0	same	0061ad60	FableWin says local:RED
+conflict	0137d714	_TEST_QUEST_RED	local:RED	local:YELLOW	20	6	0	same	0061ad60	FableWin says local:YELLOW
+conflict	0138ccf0	?g_storyGestures@@3PAPBDA	?ACTING_ANIMATIONS@?A0x85296b9b@@3PAPBDA	local:anim	20	3	0	text same	00942920	FableWin says local:anim
+conflict	013b8394	?PSoundManager@@3PAVCASoundManager@@A	?PMainGameComponent@CMainGameComponent@@1PAV1@A	?GPDisplayManager@@3PAVCDisplayManager@@A	4	10	1	bss	00407370	FableWin says ?GPDisplayManager@@3PAVCDisplayManager@@A
+conflict	013b8616	?g_bRuntimeLevelFiles@@3_NA	?GUseRetailBanks@@3_NA	?GOnlyBuildStaticMaps@@3_NA	38	8	0	bss	004138d0 0042ec7c 0049ddd0	FableWin says ?GOnlyBuildStaticMaps@@3_NA
+conflict	013b8684	?g_Language@@3KA	?Language@NLocalisation@@3KA	local:GOverriddenLanguage	200	1	0	bss	00415070	FableWin says local:GOverriddenLanguage
+conflict	013b8ac0	?MovieTexture@CMovie@NUISystem@@2PAVCTexture@@A	?GPTexture@CMovie@NUISystem@@1PAVCTexture@@A	?GPPlayer@CMovie@NUISystem@@1PAVCVideoSys@@A	50	2	0	bss	00547b90 00547c90 005483c0	FableWin says ?GPPlayer@CMovie@NUISystem@@1PAVCVideoSys@@A
+conflict	013b8c84	?flash@?BC@??DrawActiveTestQuests@CTCInventoryQuests@@QAEXABVCEnginePrimitivePrepareInfo@@@Z@4_NA	local:colour_phase	local:WHITE	40	2	0	bss	0061ad60	FableWin says local:WHITE
+conflict	013ba8b1	_g_f	?PClass@?$CTBaseSingleton@VCConsole@@@@0V?$CCountedPointer@VCConsole@@@@A	?AddedConsoleVars@CInputProcessControlFreeCamera@@0_NA	1	3	0	bss	0068cb70	FableWin says ?AddedConsoleVars@CInputProcessControlFreeCamera@@0_NA
+conflict	013caa00	_g_HasPerformanceCounter	?GPLibDebugManager@@3PAVCDebugManager@@A	local:use_performance_counter	4	1	0	bss	009e1bc0	FableWin says ?GPLibDebugManager@@3PAVCDebugManager@@A
+conflict	013d2e0c		?PMeshDataBank@NParticleEngine@@3PBVCMeshDataBank@@B	?GPLibDebugManager@@3PAVCDebugManager@@A	4	1	1	bss	00aeaa90 00aeaab0	FableWin says ?GPLibDebugManager@@3PAVCDebugManager@@A

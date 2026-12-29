@@ -1,0 +1,3 @@
+OUTSIDE	0x00B870A0 selection 1 -> 2 (pickany) v 0x009F37E0 (pickany): ??1CSurface@@UAE@XZ [comdat_cmp DIFFERENT from the home; IDENTICAL to 0x009F37E0's own copy at HEAD: pre-existing, listed; unreferenced]
+OUTSIDE	0x00B870A0 selection 1 -> 2 (pickany) v 0x009F3DA0 (pickany): ??1CSurface@@UAE@XZ [comdat_cmp DIFFERENT from the home; IDENTICAL to 0x009F3DA0's own copy at HEAD: pre-existing, listed; unreferenced]
+OUTSIDE	0x00B870A0 selection 1 -> 2 (pickany) v 0x009F4590 (pickany): ??1CSurface@@UAE@XZ [comdat_cmp DIFFERENT from the home; IDENTICAL to 0x009F4590's own copy at HEAD: pre-existing, listed; unreferenced]

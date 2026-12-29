@@ -1,0 +1,7 @@
+old	new
+?g_renderStateDefault_01396dd0@@3KA	?D3DTextureUVModeTable@CRenderStateManager@@0PAKA
+?g_renderStateDefault_01396e34@@3KA	?D3DStencilFuncModeTable@CRenderStateManager@@0PAKA
+?g_renderStateDefault_01396f3c@@3KA	?D3DStencilOperationModeTable@CRenderStateManager@@0PAKA
+?g_renderStateDefault_01396fb8@@3KA	?D3DPolyCullModeTable@CRenderStateManager@@0PAKA
+?g_renderStateValue_01396dcc@@3KA	?D3DTextureUVModeTable@CRenderStateManager@@0PAKA
+?g_renderStateValue_01396dd0@@3KA	?D3DTextureUVModeTable@CRenderStateManager@@0PAKA
