@@ -1,0 +1,4 @@
+address	field	old	new
+00b50c60	Module	CShaderBankStateBlock	CEngineWeatherRenderer
+00b9de90	Module	CEngineInternalPrimitiveStaticMesh_Methods	CEngineInternalPrimitiveStaticMesh
+00bf5ea0	Module	std::vector<CWaterPatchMesh*>	CArray
