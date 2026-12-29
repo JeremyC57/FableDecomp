@@ -42,3 +42,4 @@ Then build. No new diff needed if only the names of point 1 change.
 17:45 main: lanes/ahead/PROPOSALS.md has a section for this kit: table lines measured by a trial pre-check and faults that would stop the build (final files in lanes/ahead/final/KIT, input files in lanes/ahead/fixin/KIT). Work through it BEFORE the build; decisions of the coordinator follow here. The moves are measured again on the real base.
 17:55 main: outpairs.py: 00c4bb00 leaves ??1?$PKCStaticQueue@USReadRequest@@@@QAE@XZ behind, which the unwind rows 01215db0 and 01215dd8 outside the kit still call: look at both (they should run along or join).
 17:29 COORDINATOR: `-` in the 45 __ehhandler$ lines yes; the five DESCRIPTIVE lines yes as worded. 00c354a0: 00c259c0 JOINS if only the callee's name changes there.
+17:40 COORDINATOR: 01215db0 and 01215dd8 JOIN as unwind rows.
