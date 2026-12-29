@@ -1,0 +1,52 @@
+action	symbol	target	witness	note
+delete	??0CVtable_012bedcc@@QAE@XZ	00c70120	00c55270	respell_batch C_NMIX_1: every binder of this spelling is respelt (00c55270,00c70120,01216180,0121618b,01216196,012161a1,012161ac,012161b7,012161c2,012161cd)
+delete	??0CVtable_012bede0@@QAE@XZ	00c70b00	00c55270	respell_batch C_NMIX_1: every binder of this spelling is respelt (00c55270,00c70b00,01216180,0121618b,01216196,012161a1,012161ac,012161b7,012161c2,012161cd)
+delete	??1CVtable_012bedcc@@UAE@XZ	00c701d0	00c70a30	respell_batch C_NMIX_1: every binder of this spelling is respelt (00c701d0,00c70a30)
+delete	??1CVtable_012bede0@@UAE@XZ	00c70bb0	00c71400	respell_batch C_NMIX_1: every binder of this spelling is respelt (00c70bb0,00c71400)
+delete	??_7CVtable_012bedcc@@6B@	012bedcc	00c701d0	respell_batch C_NMIX_1: every binder of this spelling is respelt (00c70120,00c701d0)
+delete	??_7CVtable_012bede0@@6B@	012bede0	00c70bb0	respell_batch C_NMIX_1: every binder of this spelling is respelt (00c70b00,00c70bb0)
+delete	?CopyBlock_00c70040@CPreTransposedBoneMatrix@@SAXPAU1@PBVCMatrix3x4@@@Z	00c70040	00c70040	respell_batch C_NMIX_1: every binder of this spelling is respelt (00c70040)
+delete	?CopyBlock_00c70a60@CPreTransposedBoneMatrix@@SAXPAU1@PBVCMatrix3x4@@@Z	00c70a60	00c70a60	respell_batch C_NMIX_1: every binder of this spelling is respelt (00c70a60)
+delete	?CopyHistory128MMX@@YAXPAFPBF@Z	00c70040	00c70480	respell_batch C_NMIX_1: every binder of this spelling is respelt (00c70480)
+delete	?CopyHistory128SSE@@YAXPAFPBF@Z	00c70a60	00c70e50	respell_batch C_NMIX_1: every binder of this spelling is respelt (00c70e50)
+delete	?MixFilteredVoice@@YAXPBFKPBUSFilteredVoice@@PAJ2@Z	00c70d60	00c70e50	respell_batch C_NMIX_1: every binder of this spelling is respelt (00c70d60,00c70e50)
+delete	?MixFilteredVoiceFadeIn@@YAXPBFPBUSFilteredVoice@@PAJ2@Z	00c70c10	00c70e50	respell_batch C_NMIX_1: every binder of this spelling is respelt (00c70c10,00c70e50)
+delete	?MixFilteredVoiceFadeOut@@YAXPBFPBUSFilteredVoice@@PAJ2@Z	00c70cb0	00c70e50	respell_batch C_NMIX_1: every binder of this spelling is respelt (00c70cb0,00c70e50)
+delete	?MixVoice@@YAXPBFKPBUSResampleVoice@@PAJ2@Z	00c70390	00c70480	respell_batch C_NMIX_1: every binder of this spelling is respelt (00c70390,00c70480)
+delete	?MixVoiceFadeIn@@YAXPBFPBUSResampleVoice@@PAJ2@Z	00c70240	00c70480	respell_batch C_NMIX_1: every binder of this spelling is respelt (00c70240,00c70480)
+delete	?MixVoiceFadeOut@@YAXPBFPBUSResampleVoice@@PAJ2@Z	00c702e0	00c70480	respell_batch C_NMIX_1: every binder of this spelling is respelt (00c702e0,00c70480)
+delete	?SetupVoice@CVtable_012bedcc@@QAEXPAUSResampleVoice@@MPBUSUnprovenImpulse52@@@Z	00c705b0	00c70750	respell_batch C_NMIX_1: every binder of this spelling is respelt (00c705b0,00c70750)
+delete	?SetupVoice@CVtable_012bede0@@QAEXPAUSFilteredVoice@@MPBUSUnprovenImpulse52@@@Z	00c70f80	00c71120	respell_batch C_NMIX_1: every binder of this spelling is respelt (00c70f80,00c71120)
+delete	?UpdateVoices@CVtable_012bedcc@@QAEX_N@Z	00c70750	00c70840	respell_batch C_NMIX_1: every binder of this spelling is respelt (00c70750,00c70840,00c708a0)
+delete	?UpdateVoices@CVtable_012bede0@@QAEX_N@Z	00c71120	00c71210	respell_batch C_NMIX_1: every binder of this spelling is respelt (00c71120,00c71210,00c71270)
+delete	?g_pAudioMaster@@3PAUCAudioMaster@@A	0143bc2c	00c54f30	respell_batch C_NMIX_1: every binder of this spelling is respelt (00c54f30,00c6cc60,00c6cf40,00c6d150,00c6d630,00c6dea0,00c6e410,00c6eef0,00c6f3e0,00c6f990,00c6fe10,00c70240,00c702e0,00c70390,00c70c10,00c70cb0,00c70d60,00c72e00)
+delete	?g_pAudioMaster@@3PAVCAudioMaster@@A	0143bc2c	00c708a0	respell_batch C_NMIX_1: every binder of this spelling is respelt (00c705b0,00c708a0,00c70f80,00c71270)
+delete	?g_pCodaSystem@@3PAUCCodaSystem@@A	0143bc2c	00c5b0f0	respell_batch C_NMIX_1: every binder of this spelling is respelt (00c5b0f0,00c5c360)
+add	??0CSalRenderHrtfSSE2@@QAE@XZ	00c70b00	00c55270	respell_batch C_NMIX_1: the PDB spelling, bound by 00c55270
+add	??0CSalRenderHrtfMMX@@QAE@XZ	00c70120	00c55270	respell_batch C_NMIX_1: the PDB spelling, bound by 00c55270
+add	?mmxMemcpy128@@YAXPAXPBX@Z	00c70040	00c70040	respell_batch C_NMIX_1: the PDB spelling, bound by 00c70040
+add	??_7CSalRenderHrtfMMX@@6B@	012bedcc	00c70120	respell_batch C_NMIX_1: the PDB spelling, bound by 00c70120
+add	??1CSalRenderHrtfMMX@@UAE@XZ	00c701d0	00c701d0	respell_batch C_NMIX_1: the PDB spelling, bound by 00c701d0
+add	?ClearFilterHistory@CSalRenderHrtfMMX@@UAEXXZ	00c701e0	00c701e0	respell_batch C_NMIX_1: the PDB spelling, bound by 00c701e0
+add	?HrtfFadeIn@CSalRenderHrtfMMX@@CAXPBFPBUFilterHrtfMMX@@PAH2@Z	00c70240	00c70240	respell_batch C_NMIX_1: the PDB spelling, bound by 00c70240
+add	?HrtfFadeOut@CSalRenderHrtfMMX@@CAXPBFPBUFilterHrtfMMX@@PAH2@Z	00c702e0	00c702e0	respell_batch C_NMIX_1: the PDB spelling, bound by 00c702e0
+add	?Hrtf@CSalRenderHrtfMMX@@CAXPBFIPBUFilterHrtfMMX@@PAH2@Z	00c70390	00c70390	respell_batch C_NMIX_1: the PDB spelling, bound by 00c70390
+add	?Process@CSalRenderHrtfMMX@@UAEXPBFAAY03PAH@Z	00c70480	00c70480	respell_batch C_NMIX_1: the PDB spelling, bound by 00c70480
+add	?Params3DInit@CSalRenderHrtfMMX@@AAEXPAUFilterHrtfMMX@@MPBUFirFilter@@@Z	00c705b0	00c705b0	respell_batch C_NMIX_1: the PDB spelling, bound by 00c705b0
+add	?UpdateFilters@CSalRenderHrtfMMX@@AAEX_N@Z	00c70750	00c70750	respell_batch C_NMIX_1: the PDB spelling, bound by 00c70750
+add	?SetGain@CSalRenderHrtfMMX@@UAEXMPBM_N@Z	00c70840	00c70840	respell_batch C_NMIX_1: the PDB spelling, bound by 00c70840
+add	?SetPosition@CSalRenderHrtfMMX@@UAEXMMMMPBM_N1@Z	00c708a0	00c708a0	respell_batch C_NMIX_1: the PDB spelling, bound by 00c708a0
+add	??_GCSalRenderHrtfMMX@@UAEPAXI@Z	00c70a30	00c70a30	respell_batch C_NMIX_1: the PDB spelling, bound by 00c70a30
+add	?sse2Memcpy128@@YAXPAXPBX@Z	00c70a60	00c70a60	respell_batch C_NMIX_1: the PDB spelling, bound by 00c70a60
+add	??_7CSalRenderHrtfSSE2@@6B@	012bede0	00c70b00	respell_batch C_NMIX_1: the PDB spelling, bound by 00c70b00
+add	??1CSalRenderHrtfSSE2@@UAE@XZ	00c70bb0	00c70bb0	respell_batch C_NMIX_1: the PDB spelling, bound by 00c70bb0
+add	?ClearFilterHistory@CSalRenderHrtfSSE2@@UAEXXZ	00c70bc0	00c70bc0	respell_batch C_NMIX_1: the PDB spelling, bound by 00c70bc0
+add	?HrtfFadeIn@CSalRenderHrtfSSE2@@CAXPBFPBUFilterHrtfSSE2@@PAH2@Z	00c70c10	00c70c10	respell_batch C_NMIX_1: the PDB spelling, bound by 00c70c10
+add	?HrtfFadeOut@CSalRenderHrtfSSE2@@CAXPBFPBUFilterHrtfSSE2@@PAH2@Z	00c70cb0	00c70cb0	respell_batch C_NMIX_1: the PDB spelling, bound by 00c70cb0
+add	?Hrtf@CSalRenderHrtfSSE2@@CAXPBFIPBUFilterHrtfSSE2@@PAH2@Z	00c70d60	00c70d60	respell_batch C_NMIX_1: the PDB spelling, bound by 00c70d60
+add	?Process@CSalRenderHrtfSSE2@@UAEXPBFAAY03PAH@Z	00c70e50	00c70e50	respell_batch C_NMIX_1: the PDB spelling, bound by 00c70e50
+add	?Params3DInit@CSalRenderHrtfSSE2@@AAEXPAUFilterHrtfSSE2@@MPBUFirFilter@@@Z	00c70f80	00c70f80	respell_batch C_NMIX_1: the PDB spelling, bound by 00c70f80
+add	?UpdateFilters@CSalRenderHrtfSSE2@@AAEX_N@Z	00c71120	00c71120	respell_batch C_NMIX_1: the PDB spelling, bound by 00c71120
+add	?SetGain@CSalRenderHrtfSSE2@@UAEXMPBM_N@Z	00c71210	00c71210	respell_batch C_NMIX_1: the PDB spelling, bound by 00c71210
+add	?SetPosition@CSalRenderHrtfSSE2@@UAEXMMMMPBM_N1@Z	00c71270	00c71270	respell_batch C_NMIX_1: the PDB spelling, bound by 00c71270
+add	??_GCSalRenderHrtfSSE2@@UAEPAXI@Z	00c71400	00c71400	respell_batch C_NMIX_1: the PDB spelling, bound by 00c71400
