@@ -1,0 +1,8 @@
+orphan check: 4 symbols to census (--symbols)
+orphan check: 3668 landed candidate objects
+orphan check: preprocessor cache 4059 hits, 3 preprocessed, 25 hits repeated in full, 0 differ
+orphan check: symbol cache 3667 hits (394 of them thin rows read from their unit), 1 compiled ($S/orphan_cache)
+  ?Get@CScriptDefinitionManager@@SIAAV1@XZ: 1 landed objects define or reference it, 1 not cleared
+  ?Init@CScriptInfoManager@@QAEXXZ: 1 landed objects define or reference it, 1 not cleared
+  ?RegisterDefs@CScriptInfoManager@@IAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?SetGlobalScriptDef@@YIXXZ: 1 landed objects define or reference it, 1 not cleared

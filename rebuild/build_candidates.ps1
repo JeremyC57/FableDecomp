@@ -77011,7 +77011,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00cd3ef0'
-        Module = '_global'
+        Module = 'CScriptDefinitionManager'
         Source = '00/cd/global_GFGetPreMainMemoryUsed_00cd3ef0.cpp'
         TestSource = '00/cd/global_GFGetPreMainMemoryUsed_00cd3ef0_test.cpp'
         PassPattern = 'PASS_00cd3ef0'

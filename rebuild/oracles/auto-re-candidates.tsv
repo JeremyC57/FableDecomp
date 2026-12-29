@@ -10906,7 +10906,7 @@ address	name	length	bytes
 00c763c0	CReverbFns::operator new	5	e99b5ffcff
 00c763d0	CReverbFns::operator delete	5	e99b5ffcff
 00ca7a10	_global::TailJmp__CEngineLandscapePatch_00cb1890_00ca7a10	5	e97b9e0000
-00cd3ef0	_global::GetGlobal_0143e920_00cd3ef0	6	a120e94301c3
+00cd3ef0	CScriptDefinitionManager::Get	6	a120e94301c3
 00415bd0	CSurface::GetWidth	18	83ec088d042450e8b4d35d008b0083c408c3
 00415bf0	CSurface::GetHeight	19	83ec088d042450e894d35d008b400483c408c3
 00419352	CNetworkClient::~CNetworkClient	19	568bf18d4e08e8b31058008bce5ee9ab105800

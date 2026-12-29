@@ -49201,7 +49201,7 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 00cd3e7b	push_back	vector<CScreenFilterSThingByPass>	unknown	undefined	0		0	yes	accepted									
 00cd3ec0	~CScriptDefinitionManager	CScriptDefinitionManager	__thiscall	void	1	CInputProcessManager *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\cd\CInputProcessManager_CInputProcessManager_00cd3ec0.cpp
 00cd3ee0	NullFunction	_global	unknown	undefined	0		0	unmeasured	accepted						PASS	PASS	MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\cd\NullFunction_NullFunction_00cd3ee0.cpp
-00cd3ef0	GetGlobal_0143e920_00cd3ef0	_global	__fastcall	long	0		1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\cd\global_GFGetPreMainMemoryUsed_00cd3ef0.cpp
+00cd3ef0	Get	CScriptDefinitionManager	__fastcall	long	0		1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\cd\global_GFGetPreMainMemoryUsed_00cd3ef0.cpp
 00cd3f00	CScriptDefinitionManager	CScriptDefinitionManager	__thiscall	undefined	1	CScriptDefinitionManager *	0	yes	accepted									
 00cd3f40	Set	CScriptDefinitionManager	__fastcall	void *	1	uint	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\cd\global_operatornewvariant_00cd3f40.cpp
 00cd3f50	InitAndCompile	CScriptDefinitionManager	unknown	undefined	0		0	yes	accepted									

@@ -27549,7 +27549,6 @@ _z_inflateInit_	00c02310	00a3a840
 ?g_nextCodeSectionHandle@@3KA	01396858	009f05a0
 ??$sort@PAU?$pair@VCCharString@@VCScriptInfo@@@std@@V?$CKeyPairCompareLess@VCCharString@@VCScriptInfo@@@@@std@@YIXPAU?$pair@VCCharString@@VCScriptInfo@@@0@0V?$CKeyPairCompareLess@VCCharString@@VCScriptInfo@@@@@Z	00cb7780	00cb5d80
 ??0CScriptDefinitionManager@@QAE@XZ	00cd3f00	00cb5d80
-?GFGetPDefinitionManager@@YAPAVCDefinitionManager@@XZ	00cd3ef0	00cb5d80
 ?Set@CScriptDefinitionManager@@SIXPAV1@@Z	00cd3f40	00cb5d80
 ?RegisterDefs@CScriptInfoManager@@IAEXXZ	00f2a0f0	00cb5d80
 ?RegisterScripts@CScriptInfoManager@@IAEXXZ	00cd52d0	00cb5d80
@@ -36930,7 +36929,6 @@ _POINT_CALL_FRIEND_DISTANCE	013bc3ac	009866c0
 ?g_nLargeLightningEffect@CLightningBeam@CTCWillLightning@@2JA	013bae14	007a1380
 ?g_nLightningEffect@CLightningBeam@CTCWillLightning@@2JA	013bae10	007a1380
 ?g_pConsole@@3UCCountedPointer_CConsole@@A	013caa40	00687fd0
-?g_pScriptRunner@@3PAVCSuspendableProcessMicrothread@@A	013d2838	00cbfb7d
 ?g_three@@3MA	0122ded4	0092b800
 ?g_value_0125aab8@@3MA	0125aab8	00661cc0
 ?g_value_0129f198@@3MA	0129f198	00aeaa30
@@ -36938,7 +36936,6 @@ _POINT_CALL_FRIEND_DISTANCE	013bc3ac	009866c0
 ?g_value_01399514@@3MA	01399514	00aeaa50
 ?g_value_013d2e0c@@3PAXA	013d2e0c	00aeaa90
 ?g_value_0143bb38@@3PAXA	0143bb38	00c1beb0
-?g_value_0143e920@@3HA	0143e920	00cd3ef0
 ?guivar_bool_helper_006bf6a0@@YIXPAX0_N@Z	006bf6a0	006bf700
 ?h1@@YIXPAUCJoystickDX@@@Z	009e41b0	00ab78d0
 ?h1@@YIXPAUS@@@Z	00af56e0	00af5890

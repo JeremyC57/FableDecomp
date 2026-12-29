@@ -24606,7 +24606,7 @@ address	symbol	status	leaf_given
 00cd3dcd	?_M_insert_overflow@?$vector@UCScreenFilterSThingByPass@@V?$allocator@UCScreenFilterSThingByPass@@@std@@@std@@IAEXPAUCScreenFilterSThingByPass@@ABU3@ABU__false_type@2@I_N@Z	RELOCATION_MATCH	?_M_insert_overflow@?$vector@UCScreenFilterSThingByPass@@
 00cd3e7b	?push_back@?$vector@UCScreenFilterSThingByPass@@V?$allocator@UCScreenFilterSThingByPass@@@std@@@std@@QAEXABUCScreenFilterSThingByPass@@@Z	RELOCATION_MATCH	?push_back@?$vector@UCScreenFilterSThingByPass@@V?$allocator@UCScreenFilterSThingByPass@@@std@@@std@@QAEXABUCScreenFilterSThingByPass@@@Z
 00cd3ee0	?ErrorCallback@CScriptDefinitionManager@@KIXABVCCharString@@@Z	MATCH	?ErrorCallback@CScriptDefinitionManager@@KIXABVCCharString@@@Z
-00cd3ef0	_GetGlobal	RELOCATION_MATCH	_GetGlobal
+00cd3ef0	?Get@CScriptDefinitionManager@@SIAAV1@XZ	RELOCATION_MATCH	?Get@CScriptDefinitionManager@@SIAAV1@XZ
 00cd3f00	??0CScriptDefinitionManager@@QAE@XZ	RELOCATION_MATCH	??0CScriptDefinitionManager@@QAE@XZ
 00cd3f40	?Set@CScriptDefinitionManager@@SIXPAV1@@Z	RELOCATION_MATCH	?Set@CScriptDefinitionManager@@SIXPAV1@@Z
 00cd42e0	?DeleteData@?$CCountedPointer@VCScriptDefinitionManager@@@@SIXPAX@Z	MATCH	?DeleteData@?$CCountedPointer@VCScriptDefinitionManager@@@@SIXPAX@Z
@@ -25301,7 +25301,7 @@ address	symbol	status	leaf_given
 00ec15d0	?CreateActiveEntityScript@?$CEntityScriptBinding@VCV_PicnicAreaAfterWaspBossScript@NScript@@@@MAE?AV?$CCountedPointer@VCActiveEntityScriptBase@@@@ABVCScriptThing@@_K@Z	RELOCATION_MATCH	?CreateActiveEntityScript@?$CEntityScriptBinding@VCV_PicnicAreaAfterWaspBossScript@NScript@@@@MAE?AV?$CCountedPointer@VCActiveEntityScriptBase@@@@ABVCScriptThing@@_K@Z
 00ec1750	??_G?$CActiveEntityScript@VCV_PicnicAreaAfterWaspBossScript@NScript@@@@UAEPAXI@Z	RELOCATION_MATCH	??_G?$CActiveEntityScript@VCV_PicnicAreaAfterWaspBossScript@NScript@@@@UAEPAXI@Z
 00ec1910	?Main@CV_RandomPopulationSimScript@NScript@@UAEXXZ	RELOCATION_MATCH	Main
-00ec2240	?ProcessAlbionPopulationSim@CV_RandomPopulationSimScript@NScript@@QAEXXZ	RELOCATION_MATCH	ProcessAlbionPopulationSim
+00ec2240	?ProcessAlbionPopulationSim@CV_RandomPopulationSimScript@NScript@@QAEXXZ	RELOCATION_MATCH	?ProcessAlbionPopulationSim@CV_RandomPopulationSimScript@NScript@@QAEXXZ
 00ec2860	?CreateActiveEntityScript@?$CEntityScriptBinding@VCV_RandomPopulationSimScript@NScript@@@@MAE?AV?$CCountedPointer@VCActiveEntityScriptBase@@@@ABVCScriptThing@@_K@Z	RELOCATION_MATCH	?CreateActiveEntityScript@?$CEntityScriptBinding@VCV_RandomPopulationSimScript@NScript@@@@MAE?AV?$CCountedPointer@VCActiveEntityScriptBase@@@@ABVCScriptThing@@_K@Z
 00ec29c0	??_G?$CActiveEntityScript@VCV_RandomPopulationSimScript@NScript@@@@UAEPAXI@Z	RELOCATION_MATCH	??_G?$CActiveEntityScript@VCV_RandomPopulationSimScript@NScript@@@@UAEPAXI@Z
 00ec3130	?ChooseRandomVillagerFromDefs@CV_RandomPopulationSimScript@NScript@@QAE?AVCCharString@@XZ	RELOCATION_MATCH	ChooseRandomVillagerFromDefs
@@ -36241,3 +36241,6 @@ address	symbol	status	leaf_given
 007df770	?FrameUpdate@CTCWallMountEffects@@UAEXXZ	RELOCATION_MATCH	?FrameUpdate@CTCWallMountEffects@@UAEXXZ
 0080f240	?MakeSummonedCreaturesImmuneToTrap@CTCNymph@@SIXPAVCTCTrapBase@@@Z	RELOCATION_MATCH	?MakeSummonedCreaturesImmuneToTrap@CTCNymph@@SIXPAVCTCTrapBase@@@Z
 00a6bcd0	?_M_fill_insert@?$vector@V?$CIVCountedPointer@VCManagedTextureData@@@@V?$allocator@V?$CIVCountedPointer@VCManagedTextureData@@@@@std@@@std@@QAEXPAV?$CIVCountedPointer@VCManagedTextureData@@@@IABV3@@Z	RELOCATION_MATCH	?_M_fill_insert@?$vector@V?$CIVCountedPointer@VCManagedTextureData@@@@V?$allocator@V?$CIVCountedPointer@VCManagedTextureData@@@@@std@@@std@@QAEXPAV?$CIVCountedPointer@VCManagedTextureData@@@@IABV3@@Z
+00cb5d80	?Init@CScriptInfoManager@@QAEXXZ	RELOCATION_MATCH	?Init@CScriptInfoManager@@QAEXXZ
+00cbf647	?SetGlobalScriptDef@@YIXXZ	RELOCATION_MATCH	?SetGlobalScriptDef@@YIXXZ
+00f2a0f0	?RegisterDefs@CScriptInfoManager@@IAEXXZ	RELOCATION_MATCH	?RegisterDefs@CScriptInfoManager@@IAEXXZ

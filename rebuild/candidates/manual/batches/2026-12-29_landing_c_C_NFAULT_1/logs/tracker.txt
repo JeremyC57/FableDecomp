@@ -1,0 +1,8 @@
+moves 5 expected 5
+
+MOVE	00cd3ef0	split_fixable	->	agree_pdb	1	?Get@CScriptDefinitionManager@@SIAAV1@XZ
+MOVE	01224cd0	standin	->	agree_std	1	_$E1
+MOVE	0122aeb0	standin	->	agree_std	1	_$E2
+MOVE	013d2838	split_fixable	->	agree_pdb	1	
+MOVE	0143e920	split_fixable	->	agree_pdb	1	
+addresses that gain a spelling outside EXPECTED_MOVES: 0

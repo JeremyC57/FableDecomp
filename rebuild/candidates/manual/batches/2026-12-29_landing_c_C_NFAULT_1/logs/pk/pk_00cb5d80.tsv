@@ -1,0 +1,5 @@
+# leaf ?Init@CScriptInfoManager@@QAEXXZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	?begin@?$vector@U?$pair@VCCharString@@VCScriptInfo@@@std@@V?$allocator@U?$pair@VCCharString@@VCScriptInfo@@@std@@@2@@std@@QAEPAU?$pair@VCCharString@@VCScriptInfo@@@2@XZ
+NOADDR	NOADDR	-	-	pickany	4	-	n	n	?end@?$vector@U?$pair@VCCharString@@VCScriptInfo@@@std@@V?$allocator@U?$pair@VCCharString@@VCScriptInfo@@@std@@@2@@std@@QAEPAU?$pair@VCCharString@@VCScriptInfo@@@2@XZ
+EQ	EQ	00cb77e0	c	pickany	25	25	n	n	?Sort@?$CVectorMap@VCCharString@@VCScriptInfo@@V?$CKeyPairCompareLess@VCCharString@@VCScriptInfo@@@@@@QAEXXZ
+EQ	EQ	00cb7800	c	pickany	32	32	n	n	?Update@?$CVectorMap@VCCharString@@VCScriptInfo@@V?$CKeyPairCompareLess@VCCharString@@VCScriptInfo@@@@@@QAEXXZ

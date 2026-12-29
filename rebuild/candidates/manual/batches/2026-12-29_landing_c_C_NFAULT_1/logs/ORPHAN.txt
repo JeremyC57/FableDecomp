@@ -1,0 +1,10 @@
+orphan check: 4 symbols leave the tables; 0 of them are still a landed row's live self (Leaf line, naming_status reader; 13598 live self addresses added)
+orphan check: 4 symbols lose their last address
+orphan check: 1 landed candidate objects
+orphan check: 1 names no text rule can read, candidates from the symbol cache only: _GetGlobal
+orphan check: preprocessor cache 1 hits, 0 preprocessed, 1 hits repeated in full, 0 differ
+orphan check: symbol cache 1 hits (0 of them thin rows read from their unit), 0 compiled ($S/orphan_cache)
+  ?GFGetPDefinitionManager@@YAPAVCDefinitionManager@@XZ: 0 landed objects define or reference it, 0 not cleared
+  ?g_pScriptRunner@@3PAVCSuspendableProcessMicrothread@@A: 0 landed objects define or reference it, 0 not cleared
+  ?g_value_0143e920@@3HA: 0 landed objects define or reference it, 0 not cleared
+  _GetGlobal: 0 landed objects define or reference it, 0 not cleared

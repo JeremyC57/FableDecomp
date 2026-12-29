@@ -1,0 +1,4 @@
+?Get@CScriptDefinitionManager@@SIAAV1@XZ
+?Init@CScriptInfoManager@@QAEXXZ
+?RegisterDefs@CScriptInfoManager@@IAEXXZ
+?SetGlobalScriptDef@@YIXXZ

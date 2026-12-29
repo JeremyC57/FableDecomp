@@ -5,7 +5,7 @@
 //   ~ 0x0099EAE0, operator+ 0x0099F570 (__fastcall, hidden result in ecx), Compare 0x00411570 and
 //   CDefinitionManager::GetDef<T> 0x00CDE280 (both DEFINED here under auto_inline(off): with their bodies in the TU VC7.1
 //   knows neither leaks or writes the locals, so it keeps the region's PData and the def pointer in esi across the
-//   following calls as retail does; declared extern they are reloaded after every call), GFGetPDefinitionManager
+//   following calls as retail does; declared extern they are reloaded after every call), CScriptDefinitionManager::Get
 //   0x00CD3EF0, GetPDefFromInstantiationName 0x009ADA40, SetCurrentPopulationRegionFromRegionName 0x00EC2520 (the
 //   manifest's CScriptBase_ProcessAlbionPopulationSim_Filter), IsActiveThreadTerminating 0x00CB7940; Game slots 7
 //   NewScriptFrame, 22 MsgOnRegionLoaded, 284 IsQuestActive. The def is CRegionScriptDef (RandomBanditMax, RandomVillagerMax, RandomGuardMax).
@@ -44,35 +44,13 @@ CCharString __fastcall operator+(const CCharString& a, const CCharString& b);   
 #include "engine/CDefPointer.h"
 #include "engine/CRegionScriptDef.h"
 #include "engine/CDefinitionManager.h"
-CDefinitionManager* GFGetPDefinitionManager();              // 0x00CD3EF0
-// CGameScriptInterface is the retail game-script interface from the shared headers (FABLE_RETAIL_NSCRIPT opt-in:
-//   CGameScriptInterface : CGameScriptInterfaceBase : CBaseClassNonCopyable : CBaseClass, vtable 0x01260F0C, 918 slots).
+#include "engine/CScriptDefinitionManager.h"
+// The script class is the shared one: CV_RandomPopulationSimScript : CLevelScriptBase<CQ_SunnyvaleMasterData> : CScriptBase; Game (+0x40) is the
+//   CGameScriptInterfaceBase of the shared headers (vtable slots 7, 22, 284).
 #define FABLE_RETAIL_NSCRIPT
-#include "engine/CGameScriptInterface.h"
-// CScriptBase: the retail NScript model from the shared headers (FABLE_RETAIL_NSCRIPT: CScriptBase :
-//   CBaseClassNonCopyable : CBaseClass, vtable 0x012C1648, 5 slots, 0x40).
-#include "engine/CScriptBase.h"
-struct CPopulationSim {
-    long MaxPopulation;
-};
-namespace NScript {
-class CV_RandomPopulationSimScript : public CScriptBase {
-public:
-    CGameScriptInterface* Game;                             // +0x40
-    void*                 PMasterData;                      // +0x44
-    float CurrentPopulationScale[4];                        // +0x48
-    bool  HighDetailSimulationActive;                       // +0x58
-    long  CurrentPopulationRegion;                          // +0x5c
-    long  CreaturesAlive[3];                                // +0x60
-    unsigned long BanditCreatureGeneratorIndex;             // +0x6c
-    unsigned long VillagerCreatureGeneratorIndex;           // +0x70
-    unsigned long GuardCreatureGeneratorIndex;              // +0x74
-    CPopulationSim PopulationSim[3];                        // +0x78
-    void SetCurrentPopulationRegionFromRegionName(CCharString& region);   // 0x00EC2520
-    void ProcessAlbionPopulationSim();
-};
-} // namespace NScript
-using NScript::CV_RandomPopulationSimScript;
+#define FABLE_RETAIL_RANDOMPOPULATIONSIMSCRIPT_REGIONSIM
+#include "engine/CGameScriptInterfaceBase.h"
+#include "engine/NScript_CV_RandomPopulationSimScript.h"
 
 void NScript::CV_RandomPopulationSimScript::ProcessAlbionPopulationSim()
 {
@@ -94,7 +72,7 @@ void NScript::CV_RandomPopulationSimScript::ProcessAlbionPopulationSim()
             HighDetailSimulationActive = false;
             CDefPointer<const CRegionScriptDef> def;
             CCharString defName = CCharString("REGION_") + CCharString(region).GetAsUpperCase();
-            if (!bountyHuntRegion && GFGetPDefinitionManager()->GetDef(defName, &def)) {
+            if (!bountyHuntRegion && CScriptDefinitionManager::Get().GetDef(defName, &def)) {
                 if (IsActiveThreadTerminating())
                     return;
                 SetCurrentPopulationRegionFromRegionName(region);
