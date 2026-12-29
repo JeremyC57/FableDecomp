@@ -1,0 +1,14 @@
+--- a/rebuild/include/engine/C3DClothPrimitive.h
++++ b/rebuild/include/engine/C3DClothPrimitive.h
+@@ -22,6 +22,11 @@
+     C3DClothPrimitive(const class C3DMeshFileClothChunk& chunk);                    // 0x00AC3E00
+     ~C3DClothPrimitive();
+ #endif
++#ifdef FABLE_RETAIL_C3DCLOTHPRIMITIVE_CTOR_FROM_CHUNK
++    // Opt-in (row 0x00AC3E00): Ego_r.pdb, FableWin.pdb and Ego_d.pdb, public. The constructor alone, for use with
++    // FABLE_RETAIL_C3DCLOTHPRIMITIVE_VIRTUAL_DTOR (the destructor is virtual in all three). Declaration only: no layout change.
++    C3DClothPrimitive(const class C3DMeshFileClothChunk& chunk);        // 0x00AC3E00
++#endif
+ #ifdef FABLE_RETAIL_C3DCLOTHPRIMITIVE_GETPARTICLEPROGRAM_GET
+     // Opt-in (agentC8, rows 0x00BB30A0 / 0x00BB3E80): FableWin.pdb's debug ?GetParticleProgram@C3DClothPrimitive@@QBEPAVCParticleProgram@@XZ
+     // is 10 instructions / 22 bytes = a call of the smart pointer's Get() (?Get@?$CCountedPointer@VCParticleProgram@@@@QBEPAVCParticleProgram@@XZ,

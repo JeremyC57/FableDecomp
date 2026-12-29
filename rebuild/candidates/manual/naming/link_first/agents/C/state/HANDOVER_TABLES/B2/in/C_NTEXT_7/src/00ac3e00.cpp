@@ -27,22 +27,15 @@ namespace N3DMeshAllocators { extern CMovableResourceMemoryPool* ClothMemoryPool
 #include "engine/C3DMeshFileClothChunk.h"
 #include "engine/C3DGroup2.h"
 
-class CParticleProgram { public:
-    CParticleProgram();                                            // 0x00AE3550
-    bool ReadFromFile(CDataInputStream& in, CMovableResourceMemoryPool& pool);   // 0x00AE3C30
-    void ReserveGroups(unsigned long count);                       // 0x00AE3330
-    void AddGroup(const C3DGroup2& group);                         // 0x00AE37D0
-    unsigned char _body[0x140];
-};
+#define FABLE_RETAIL_CPARTICLEPROGRAM
+#define FABLE_RETAIL_CPARTICLEPROGRAM_READ_PASS24            // declares ReadFromFile 0x00AE3C30
+#define FABLE_RETAIL_CPARTICLEPROGRAM_ADDGROUP
+#include "engine/CParticleProgram.h"
 
-class C3DClothPrimitive : public CBaseClassNonCopyable {
-public:
-    CCountedPointer<CParticleProgram> ParticleProgram;   // +0x04
-    unsigned long PrimitiveIndex;                        // +0x0c
-    unsigned long MaterialIndex;                         // +0x10
-    C3DClothPrimitive(const C3DMeshFileClothChunk& chunk);
-    virtual ~C3DClothPrimitive();                        // 0x00AC3B80; written in both PDBs (compgen=0)
-};
+#define FABLE_RETAIL_C3DPRIMITIVE2_LOADBINARY_PASS27         // the base CBaseClassNonCopyable
+#define FABLE_RETAIL_C3DCLOTHPRIMITIVE_VIRTUAL_DTOR
+#define FABLE_RETAIL_C3DCLOTHPRIMITIVE_CTOR_FROM_CHUNK
+#include "engine/C3DClothPrimitive.h"
 
 C3DClothPrimitive::C3DClothPrimitive(const C3DMeshFileClothChunk& chunk)
 {

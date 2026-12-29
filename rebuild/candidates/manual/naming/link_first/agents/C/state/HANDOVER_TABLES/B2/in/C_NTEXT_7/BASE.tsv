@@ -1,6 +1,10 @@
+/rebuild/include/engine/C3DClothPrimitive.h	c636134a43b91020b8d1cf55631f52909b9c10dd
 /rebuild/include/engine/C3DMeshFileClothChunk.h	49a0ee0b5cfefd0e18c2fd99510b62e9d3034d9f
+/rebuild/include/engine/CAnimateThing.h	cb57333754dde513635aa87cfba0d637ec4e32f9
 /rebuild/include/engine/CMainGameComponent.h	267a753c2480942bfac9e5ab244a2e71ce30cad5
 /rebuild/include/engine/CNetworkClient.h	21037aa6439d513eb4002e67a57469488a53eb1b
+/rebuild/include/engine/CParticleProgram.h	1d03eadeef8deb0b51734e18df07b8d95ce3b757
+/rebuild/include/engine/CTCCombat.h	46cda144fa0cc1e04f7cb5edd2a26c424dccce01
 /rebuild/include/engine/CTCHeroStats.h	4f59932a3af154312373398cfb018ec0b8c96e77
 /rebuild/include/engine/CTCInventoryAbilities.h	694902ca1fd340cb129e7aa9e82ef5df95b5475b
 /rebuild/include/engine/CTCInventoryClothing.h	01e913accea3191593733c009215ed144c494ea6

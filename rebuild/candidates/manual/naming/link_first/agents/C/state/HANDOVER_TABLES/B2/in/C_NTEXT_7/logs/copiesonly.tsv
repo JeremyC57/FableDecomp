@@ -23,7 +23,7 @@
 0081bad0	TEST_NEEDED	pass	2: 32 lines differ, first: "class CTextureMorphEntry { public:" -> "template void __fastcall std::__make_heap(std::pair<EHeroMorphType, CTextureMorphEntry>*, std::pair<EHeroMorphType, CTextureMorphEntry>*, CKeyPairC..." || 4: linker directives (.drectve) differ (+2 more)
 0081c670	TEST_NEEDED	pass	2: 31 lines differ, first: "class CTextureMorphEntry { public:" -> "template void __fastcall std::sort_heap(std::pair<EHeroMorphType, CTextureMorphEntry>*, std::pair<EHeroMorphType, CTextureMorphEntry>*, CKeyPairCom..." || 4: linker directives (.drectve) differ (+6 more)
 0081d450	TEST_NEEDED	pass	2: 34 lines differ, first: "class CTextureMorphEntry { public:" -> "template void __fastcall std::__partial_sort(std::pair<EHeroMorphType, CTextureMorphEntry>*, std::pair<EHeroMorphType, CTextureMorphEntry>*, std::p..." || 4: linker directives (.drectve) differ (+4 more)
-00862780	TEST_NEEDED	pass	2: 144 lines differ, first: "template <class T> class CBasicString { public:" -> "class CTCCombat { public:" || 4: copy ?__stl_throw_out_of_range@std@@YAXPBD@Z (new) has no home (+11 more)
+00862780	TEST_NEEDED	pass	2: 161 lines differ, first: "template <class T> class CBasicString { public:" -> "namespace NCreatureMode { class CModeStrafe; }" || 4: copy ?__stl_throw_out_of_range@std@@YAXPBD@Z (new) has no home (+17 more)
 008977f0	TEST_NEEDED	pass	2: 96 lines differ, first: "struct CTCBase_Retail;" -> "void CGameScriptInterface::ApplyHeroPenaltyForDeath() const" || 4: copy ?__stl_throw_out_of_range@std@@YAXPBD@Z (new) has no home (+10 more)
 0089aff0	NAME_ONLY	pass	2 names changed || unused copy, no home for either name, nothing refers to it: ??$GetTC@VCTCInterface30@@@CThing@@QAE_NW4ETCInterfaceType@@PAPAVCTCInterface30@@@Z -> ??$GetTC@VCTCCombat@@@CThing@@QAE_NW4ETCInterfaceType@@PAPAVCTCCombat@@@Z
 0098e1b0	NAME_ONLY	pass	1 names changed
@@ -33,6 +33,6 @@
 00a0a940	TEST_NEEDED	pass	2: 31 lines differ, first: "struct _D3DCAPS9;" -> "void CRenderManagerCore::Init(IDirect3DDevice9* device)" || 4: copy ?GetBackBuffer@CDisplayManager@@QAEAAVCSurface@@XZ (new) has no home (+1 more)
 00aa7ea0	TEST_NEEDED	pass	2: 65 lines differ, first: "class CDataOutputStream { public:" -> "unsigned long CChunkedFileSuperChunk::CountSubChunksOfType(const char* type) const" || 4: copy ?GetChunkType@CChunkedFileChunk@@QBEPBDXZ (new) has no home (+6 more)
 00abfcd0	NAME_ONLY	pass	2 names changed
-00ac3e00	TEST_NEEDED	pass	2: 28 lines differ, first: "extern "C" void __cdecl free(void* block);" -> "class CMovableResourceMemoryPool;" || 4: copy ??0__false_type@std@@QAE@XZ (new) has no home (+14 more)
+00ac3e00	TEST_NEEDED	pass	2: 43 lines differ, first: "extern "C" void __cdecl free(void* block);" -> "class CMovableResourceMemoryPool;" || 4: copy ??0__false_type@std@@QAE@XZ (new) has no home (+14 more)
 00b5a160	TEST_NEEDED	pass	2: 27 lines differ, first: "class C2DCoordI { public:" -> "namespace NEngineInternal { extern CDisplayManager* GPDisplayManager; }" || 4: copy ?PeekBackBufferResolution@CDisplayManager@@QBEABVC2DExtentsI@@XZ (new) has no home (+1 more)
 00b8fad0	TEST_NEEDED	pass	2: 25 lines differ, first: "extern "C" void __cdecl free(void* block);" -> "void CEnginePrimitiveTypeInfo::RegisterPrimitiveManager(CEnginePrimitiveManager* manager)" || 4: copy ??0__true_type@std@@QAE@XZ (new) has no home (+20 more)

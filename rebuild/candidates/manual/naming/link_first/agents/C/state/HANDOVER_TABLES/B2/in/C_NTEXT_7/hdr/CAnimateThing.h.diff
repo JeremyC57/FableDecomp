@@ -1,0 +1,17 @@
+--- a/rebuild/include/engine/CAnimateThing.h
++++ b/rebuild/include/engine/CAnimateThing.h
+@@ -93,6 +93,14 @@
+  // clears CurrentAnim.CombinationAnims (+0x58), then DelayedAnim.CombinationAnims (+0x64). Declaration only.
+  void ClearCombinationAnims();                                         // 0x0070D510
+ #endif
++#ifdef FABLE_RETAIL_CANIMATETHING_RESETTRANSISTIONANIMATIONMODES
++ // Opt-in (row 0x00862780): Ego_r.pdb, FableWin.pdb and Ego_d.pdb, public. Declaration only: no layout change.
++ void ResetTransistionAnimationModes(EAnimUpdateMode from, EAnimUpdateMode to);   // 0x0070C0A0
++#endif
++#ifdef FABLE_RETAIL_CANIMATETHING_ISMAINANIMLOOPING
++ // Opt-in (row 0x00862780): FableWin.pdb and Ego_d.pdb, public, expanded in Fable.exe. Needs FABLE_RETAIL_CANIMSET_ISLOOPING. No layout change.
++ bool IsMainAnimLooping() const { return CurrentAnim.MainAnimSet.IsLooping(); }
++#endif
+ #ifdef FABLE_RETAIL_CANIMATETHING_SETASFINISHED
+  // Retail opt-in (agentNF11, row 0x00835E30): Ego_r.pdb / FableWin.pdb ?SetAsFinished@CAnimateThing@@QAEXXZ, out of line at 0x0070BE80
+  // (landed with that leaf). Declaration only.

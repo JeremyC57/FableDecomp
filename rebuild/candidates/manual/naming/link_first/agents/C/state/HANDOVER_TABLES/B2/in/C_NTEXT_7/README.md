@@ -1,6 +1,6 @@
 # C_NTEXT_7: retail's names for 38 rows and their callees, shared classes in place of local ones
 
-Account C kit, made on C's second machine. 38 rows, 37 new tests and one extended test, one new shared header, seven shared headers with small declaration switches that are off by default, one new compiler flag. No own function changes a byte. Built with VC7.1 RTM (cl 13.10.3077) at BASESHA, gated at GATEDSHA.
+Account C kit, made on C's second machine. 38 rows, 37 new tests and one extended test, one new shared header, eleven shared headers with small declaration switches that are off by default, one new compiler flag. No own function changes a byte. Built with VC7.1 RTM (cl 13.10.3077) at BASESHA, gated at GATEDSHA.
 
 **On top: what needs reading**
 
@@ -13,7 +13,7 @@ Account C kit, made on C's second machine. 38 rows, 37 new tests and one extende
 - **16 catalog edits:** the flag above and 15 modules that said `_global` or another class than the function's own; 13 manifest names (MANIFEST_RELABEL.tsv).
 - **37 addresses move in the name tracker** (EXPECTED_MOVES.tsv): 29 to `agree_pdb`, 7 to `agree_descriptive` (the seven names above), 1 to `agree_std`. 30 of them are rows of the kit, seven are callees whose last wrong caller stands here: 0x005B43A2, 0x0071FF00, 0x00734210, 0x0073A760, 0x0073A7D0, 0x009E3940 and 0x009E3970.
 
-The three tests of the owner, in one line each: *matches retail:* own functions have the bytes of Fable.exe, relocation targets included (logs/retail.tsv). *Behaves as retail:* 38 tests link the rows' own objects. *Clean portable C++:* 36 rows lose local classes, 35 of the 38 have none left, no new asm, no volatile, no new pragma but the size and speed modes that the homes of the copies have.
+The three tests of the owner, in one line each: *matches retail:* own functions have the bytes of Fable.exe, relocation targets included (logs/retail.tsv). *Behaves as retail:* 38 tests link the rows' own objects. *Clean portable C++:* 36 rows lose local classes, 37 of the 38 have none left, no new asm, no volatile, no new pragma but the size and speed modes that the homes of the copies have.
 
 **Pairs of HEAD that the check before the build let through: one name in one row** (0x0041E6D3: `CCountedPointer<NUISystem::CComponent>::DeleteData`, pick-any copy, strong home 0x00428B10). One early check of this builder's own build line (clash_t.py) lets through only pairs that HEAD has with the same name, home, row and selections (the user's answer of 2026-12-28 for it: "Let old ones through"); the full gate is unchanged and knows no such list. logs/HEAD_PAIRS.tsv, control with a pair that HEAD does not have in logs/HEAD_PAIRS_CONTROL.txt. Step 6b on the trial objects: 0 clashes, 1 line of HEAD's debt.
 
@@ -77,7 +77,7 @@ How the twelve of 0x0041E6D3 were cured: the headers of the iterators and of CPi
 
 ## 2. Shared headers
 
-Seven headers, each with one switch that is off by default; declarations only, but for three one-line getters. Nothing moves in any class. With the switches off no reader changes its preprocessed text: 2,889 rows see CNetworkClient.h, 2,881 CMainGameComponent.h, 225 CTCHeroStats.h, 131 CTCInventoryAbilities.h, 44 CTCInventoryClothing.h, 13 CThreadedFileManager.h, 5 C3DMeshFileClothChunk.h; none differs.
+Eleven headers with small switches that are off by default: one switch each, CAnimateThing.h two. Declarations only, but for four one-line getters. Nothing moves in any class. With the switches off no reader changes its preprocessed text: 2,889 rows see CNetworkClient.h, 2,881 CMainGameComponent.h, 225 CTCHeroStats.h, 131 CTCInventoryAbilities.h, 44 CTCInventoryClothing.h, 129 CTCCombat.h, 111 CAnimateThing.h, 32 CParticleProgram.h, 14 C3DClothPrimitive.h, 13 CThreadedFileManager.h, 5 C3DMeshFileClothChunk.h; none differs (logs/readers.txt).
 
 | Header | Switch | What it declares |
 |---|---|---|
@@ -89,18 +89,26 @@ Seven headers, each with one switch that is off by default; declarations only, b
 | CTCInventoryClothing.h | FABLE_RETAIL_CTCINVENTORYCLOTHING_ADDCLOTHINGTOTHING | `AddClothingToThing`, `AddClothingToMannequin` |
 | CProfileManager.h (new) | none | the class with `Update`; members not laid out |
 | C3DMeshFileClothChunk.h | FABLE_RETAIL_C3DMESHFILECLOTHCHUNK_CONTENTS | the const finders of the groups; `GetMaterialIndex`, `GetCompiledCodeSize`, `PeekCompiledCode`, expanded in Fable.exe |
+| CTCCombat.h | FABLE_RETAIL_CTCCOMBAT_ISUSINGUNARMEDCOMBATIDLE | `IsUsingUnarmedCombatIdle` |
+| CAnimateThing.h | FABLE_RETAIL_CANIMATETHING_RESETTRANSISTIONANIMATIONMODES | `ResetTransistionAnimationModes` |
+| CAnimateThing.h | FABLE_RETAIL_CANIMATETHING_ISMAINANIMLOOPING | `IsMainAnimLooping`, expanded in Fable.exe |
+| CParticleProgram.h | FABLE_RETAIL_CPARTICLEPROGRAM_ADDGROUP | `ReserveGroups`, `AddGroup` |
+| C3DClothPrimitive.h | FABLE_RETAIL_C3DCLOTHPRIMITIVE_CTOR_FROM_CHUNK | the constructor from a C3DMeshFileClothChunk, for use with the virtual destructor of the switch .._VIRTUAL_DTOR |
 
-All names stand in Ego_r.pdb and FableWin.pdb, but the three getters: FableWin.pdb and Ego_d.pdb.
+All names stand in Ego_r.pdb and FableWin.pdb, but the four getters: FableWin.pdb and Ego_d.pdb. The names of the last four headers, and the virtual destructor of C3DClothPrimitive, were searched in the raw files: all three PDBs have them, but `IsMainAnimLooping`. C_NHARD_2 edits CTCCombat.h and C_NHEAD_3 CParticleProgram.h too, with other switches at other places.
 
 ## 3. Local classes
 
-What stays, and what was tried:
+Only 0x0041E6D3 has local classes left: 29 of HEAD's 37 (counted by localdefs.py), see below.
 
-| Row | Class | Why |
+The last two rows with a few local classes have the shared ones now, each with the declarations that were added to the header:
+
+| Row | Class | With the shared class |
 |---|---|---|
-| 0x00862780 | CTCCombat, CAnimateThing | engine/CTCCombat.h does not declare `IsUsingUnarmedCombatIdle` and engine/CAnimateThing.h not `ResetTransistionAnimationModes`, under any switch. HEAD's other 13 local classes are gone |
-| 0x00AC3E00 | CParticleProgram, C3DClothPrimitive | engine/CParticleProgram.h does not declare `ReserveGroups` and `AddGroup`, under any switch; engine/C3DClothPrimitive.h declares this constructor only together with a destructor that is not virtual |
-| 0x0041E6D3 | 29 of HEAD's 37 classes | see below |
+| 0x00862780 | CTCCombat, CAnimateThing | 798 bytes, equal to Fable.exe |
+| 0x00AC3E00 | CParticleProgram, C3DClothPrimitive | 441 bytes, equal to Fable.exe |
+
+0x00862780 no longer reads flag bits by hand: it calls `IsMainAnimFinished`, `GetMainAnimType` and `IsMainAnimLooping`, the three members that FableWin.exe calls at these places. `IsMainAnimFinished` there calls `CAnimSet::IsFinished`, which only reads the bit; here it reads the bit itself (the existing switch FABLE_RETAIL_CANIMSET_STRAFE_FINISHED_INLINE). With the call the row has the same bytes, but it keeps an unused copy of `CAnimSet::IsFinished` with 8 bytes, and the row that has this name, 0x00668A80, has 23. Those 23 bytes test for an empty list first, as `CAnimateThing::IsMainAnimFinished` does in FableWin.exe: the name of 0x00668A80 may be wrong. It is not a row of this kit; open question.
 
 0x0041E6D3: each class was tried once, one at a time, with its shared header and the switches that declare the members used here. Eight classes and three enums come from the headers now: CWeaponDef, CTCInventoryWeapons, CTCInventoryStats, CTCQuickAccessMenu, CTCGamePlayer, CPlayerGuiDef, CTCWeapon, CWorld, EWeaponClass, EHeroAbility, EHeroTrainableStatType. The 29 others are open work:
 

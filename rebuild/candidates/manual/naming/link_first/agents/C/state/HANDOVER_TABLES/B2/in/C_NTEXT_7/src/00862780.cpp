@@ -20,8 +20,8 @@
 //   CAnimInit(7 args) constructor 0x005B33F4 and CAnimInit::Init 0x0070C050.
 // Data: "ST_IDLE_MELEE" 0x01276DE0, "ST_IDLE_SUBTLE" 0x01276DBC, "STANDARD_WAVE_INFO" 0x01276DCC, "ST_IDLE" 0x0127138C,
 //   "" 0x0122D70E, 9.0f 0x0125EF98.
-// Layout: all classes come from their shared headers but CTCCombat (engine/CTCCombat.h does not declare IsUsingUnarmedCombatIdle) and
-//   CAnimateThing (engine/CAnimateThing.h does not declare ResetTransistionAnimationModes): here only what the row uses.
+// Layout: all classes come from their shared headers. The tests of the main animation are the inline members that FableWin.exe calls here:
+//   CAnimateThing::IsMainAnimFinished (no animation, or the Finished bit +0x51 & 2), GetMainAnimType (+0x50), IsMainAnimLooping (+0x51 & 1).
 // Shape: `!(d2 < 9.0f)` is `test ah,5 ; jnp`; the distance sums dy*dy first; the reset flag is set before the name store;
 //   ST_IDLE is a named CCharString assigned through operator=(const CCharString&); the special idle goes through the
 //   out-of-line CAnimInit constructor as a temporary argument, the pose idle reads its flags into a local and then builds a
@@ -52,6 +52,17 @@
 #define FABLE_RETAIL_CMAINGAMECOMPONENT
 #define FABLE_RETAIL_CMAINGAMECOMPONENT_PLAYERMANAGER
 #define FABLE_RETAIL_CMAINGAMECOMPONENT_GETPLAYERMANAGER
+#define FABLE_RETAIL_CTCBASE
+#define FABLE_RETAIL_CCOMBATABILITYDATA
+#define FABLE_RETAIL_CTCCOMBAT
+#define FABLE_RETAIL_CTCCOMBAT_ISUSINGUNARMEDCOMBATIDLE
+#define FABLE_RETAIL_CANIMSET_TYPE
+#define FABLE_RETAIL_CANIMSET_ISLOOPING
+#define FABLE_RETAIL_CMODESTRAFE_ANIMUPDATE_PASS32            // FableWin.pdb's inline IsMainAnimFinished: no animation, or the Finished bit
+#define FABLE_RETAIL_CANIMSET_STRAFE_FINISHED_INLINE
+#define FABLE_RETAIL_CANIMATETHING_UPDATEANIMATION
+#define FABLE_RETAIL_CANIMATETHING_RESETTRANSISTIONANIMATIONMODES
+#define FABLE_RETAIL_CANIMATETHING_ISMAINANIMLOOPING
 #include "fable_string.h"
 #include "stlport/fable_containers.h"
 #include "engine/C3DVector.h"
@@ -59,6 +70,7 @@
 #include "engine/CThing.h"
 #include "engine/CThingCreatureBase.h"
 #include "engine/CThingAICreature.h"
+namespace NCreatureMode { class CModeStrafe; }                // a friend in engine/CAnimSet.h
 #include "engine/CAnimationEntry.h"
 #include "engine/CAnimInit.h"
 #include "engine/CPlayer.h"
@@ -67,19 +79,8 @@
 #include "engine/CTCCreatureModeManager.h"
 #include "engine/CModeStandBase.h"
 #include "engine/CMainGameComponent.h"
-class CTCCombat { public:
-    bool IsUsingUnarmedCombatIdle() const;              // 0x00733100
-};
-class CAnimateThing { public:
-    long          UpdateMode;              // +0x00
-    void*         AnimsBegin;              // +0x04
-    void*         AnimsEnd;                // +0x08
-    unsigned char _pad0c[0x44];
-    unsigned char CurrentAnimType;         // +0x50
-    unsigned char CurrentAnimFlags;        // +0x51
-    void ResetTransistionAnimationModes(EAnimUpdateMode from, EAnimUpdateMode to);   // 0x0070C0A0
-    void SetMainAnim(const CAnimInit& init, long blendIn, long transition);         // 0x0070D580
-};
+#include "engine/CTCCombat.h"
+#include "engine/CAnimateThing.h"
 void CModeStandBase::UpdateIdleAnim(CAnimateThing& anim)
 {
     CThingAICreature* creature = static_cast<CThingAICreature*>(&ParentThing);
@@ -120,8 +121,7 @@ void CModeStandBase::UpdateIdleAnim(CAnimateThing& anim)
         if (resetIdleCounter)
             IdleCounter = 0;
         if (subtle && specialName != ""
-            && (anim.AnimsBegin == anim.AnimsEnd || (anim.CurrentAnimFlags & 2) || anim.CurrentAnimType != 0x19
-                || (anim.CurrentAnimFlags & 1) || ForceAddNewAnims)) {
+            && (anim.IsMainAnimFinished() || anim.GetMainAnimType() != 0x19 || anim.IsMainAnimLooping() || ForceAddNewAnims)) {
             const CAnimationEntry* entry = creature->GetRandomLoadedAnimFromName(specialName, false);
             if (entry) {
                 CThing* thing = &ParentThing;
@@ -129,8 +129,7 @@ void CModeStandBase::UpdateIdleAnim(CAnimateThing& anim)
                                  entry->GetTimeToBlendIn(*thing), entry->GetDelayTime());
             }
         } else if (poseName != ""
-                   && (poseName != PoseAnimName || anim.AnimsBegin == anim.AnimsEnd || (anim.CurrentAnimFlags & 3)
-                       || ForceAddNewAnims)) {
+                   && (poseName != PoseAnimName || anim.IsMainAnimFinished() || anim.IsMainAnimLooping() || ForceAddNewAnims)) {
             const CAnimationEntry* entry = creature->GetRandomLoadedAnimFromName(poseName, false);
             if (entry) {
                 CThing* thing = &ParentThing;
