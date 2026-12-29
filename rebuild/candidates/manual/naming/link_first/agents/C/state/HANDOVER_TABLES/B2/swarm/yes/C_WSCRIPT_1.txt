@@ -8,3 +8,4 @@
 02:49 main: C_ONEFILE_2 (fable_string.h) and C_GETSUBDEF_3 have LANDED; the lanes move to 33f173f585ee6bb0d2cd7829fb55449643fa11e2 as soon as the running builds end. If fable_string.h is in your kit or your rows read it: compile again on the new head.
 
 29 Dec 04:06 main: NO BUILD now (RULES.md, top). Finish preparation, tests and controls, write state/C_WSCRIPT_1.md, answer.
+04:50 main: two questions (00541120, 00794d90: clean text on shared headers against one new unused differing copy each) are with the coordinator; until its answer the kit keeps the texts it has.

@@ -1,3 +1,5 @@
 rebuild/include/engine/CTCHeroAttachableAppearanceModifiers.h	C_NR402_1	C_NTEXT_7	switches _REMOVEALL and _EDIT, same text in both
 rebuild/include/engine/CTCInventoryClothing.h	C_NR402_1	C_NTEXT_7	switch _ADDCLOTHINGTOTHING, same text in both
 rebuild/include/engine/CTCInventoryAbilities.h	C_NTEXT_7	C_NHEAD_4	switch _ASSIGNABILITYSWAPPINGPC of C_NTEXT_7, 5 lines, off by default
+rebuild/include/engine/CLandscapeBackgroundTreeNode.h	C_NHEAD_3	C_NHEAD_1	switch _TREE_NODE_NEW of C_NHEAD_3 (class operator new and delete), 6 lines, off by default; C_NHEAD_1 lays its edit on top
+rebuild/src/compiled/00/c3/CSoundLoop00c37840_Update_00c37840.cpp and its test	C_NHEAD_3	C_NMIX_21	C_NHEAD_3 makes the row a member of the shared CSoundResource and gives it a test on its own object; C_NMIX_21 lays SetLoopCount and CSoundPosition on that text (lanes/CB3/in/C_NHEAD_3/src and tests/00c37840.cpp)

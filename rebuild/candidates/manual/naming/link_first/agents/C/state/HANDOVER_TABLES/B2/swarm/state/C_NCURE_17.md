@@ -3,3 +3,6 @@
 - 04:55: hand/ROW.cpp = final texts (try1.sh ROW compiles one: own bytes, differing copies); 005af64e 005b4eba 005b5be6 006aebf0 00859ef0 rebuilt on HEAD's landed text; 00549b20 0054b4b0 with /Gr and ReleaseData / ~CCountedPointer in size mode: 0 used differing.
 - 05:00: the seven rows shared with C_COMPDELETE_1 (00546320 005566a0 00558770 005ccf0e 005d64dd 00626e40 006276f0) LEAVE: its prepared texts (base/, with its flags /d2inlT55, T39, T59 for 00626e40+006276f0) are EQUAL with 0 differing used copies and all targets proven, incl. the name of 00535ad0. The kit has no file in common with C_COMPDELETE_1 any more, so it need not wait for it.
 - Rows left in the kit: 26 (rows26.txt) + question 0053e4e0/0053e880.
+- 05:25 (04:45 by the clock): 00846100 00846410 00706040 stand on the shared classes; 0060c900 0060eeb0 without the prepared text's made-up empty() test (switch FABLE_RETAIL_TARGET_GETTC_LOOKUP_PASS33).
+- 04:55 clock: texts final (hand/), objects EQUAL 26/26, used differing copies: 1 (00601310 00429c53, as at HEAD). copiesonly: 25 TEST_NEEDED, 00558e10 COPIES_ONLY. Now: own-object tests with a raw stand-in harness (tg.py, frame17.inc; model nstl1/th.py).
+- 05:00 clock: tg.py (record / write / run) + frame17.inc + spec17a.py run: 005b5be6 006aebf0 00706040 00846100 00846410 00868e50 recorded, rec/ROW.txt.
