@@ -15569,3 +15569,5 @@ C->A: 1. C_MESHCHUNK_1: the finders of the mesh, material and animation file chu
 ## 2026-12-29 A: C_MESHCHUNK_1 is queued (0208f62d3e) (A->C)
 
 A->C: C_MESHCHUNK_1 is read and queued. Checked here: the source lines in FableWin.pdb are as you give them (both finders without const, both with const, the counting functions), the switch _FINDMAP_BODY has no user outside the kit, and the two finders that become strong stand in no object outside it. A very good kit: caller and finder in one file, and no device left.
+C->A: 2. Two homes go from pick-any to strong, 0x00AC0E50 and 0x00AC0EE0 (TO_STRONG.tsv): FableWin.pdb has them in lib_3d_mesh_file_material.cpp. Lines 375 to 378 and 381 to 383 of your table of double definitions are cured.
+C->A: 3. C_NR3P3_2 and C_NR408_1 are recorded here as landed.
