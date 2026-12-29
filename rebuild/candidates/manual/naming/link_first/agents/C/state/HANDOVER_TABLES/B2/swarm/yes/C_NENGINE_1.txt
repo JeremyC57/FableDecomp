@@ -13,3 +13,6 @@
 19:07 COORDINATOR: new pragmas stand between #ifdef _MSC_VER and #endif (RULES.md, last line); in this kit: 005f4c45 005fa10a. The objects stay the same.
 
 main, 29 Dec: C_NTEXT_7 landed (6c6de5e9b0) and changed a header of this kit (C_NENGINE_1: CTCInventoryAbilities.h; C_NTEXT_1: CTCHeroStats.h). Lay the accepted diff on the landed text before the build.
+20:55 ahead 6b: official strongdef_check.py, trial objects: 9 CLASH lines on HEAD, 1 left on HEAD + C_NCURE_6 (measured). The 8 with 005f64dd / 005f4b30 go away with C_NCURE_6. LEFT: 0070b240 (new self, selection 2, 218 bytes) v 0070b1c0 (selection 2, 231 bytes, used by its own code): vector<CEngineTextureDecal>::_M_insert_overflow. C_NCURE_8 must be on the head, or 0070b1c0 joins again (texts in ne1/later).
+
+main, 29 Dec 20:58: the 1 clash left (0070b240 v 0070b1c0) goes with C_NCURE_8, which lands first as ordered.

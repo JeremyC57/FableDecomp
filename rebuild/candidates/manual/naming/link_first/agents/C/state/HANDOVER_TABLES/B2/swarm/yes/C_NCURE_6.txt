@@ -22,3 +22,5 @@
    plus the symbol of the function and "no new ring". Try it with --write on a SCRATCH COPY (never in a lane tree or the checkout; no hard links): rc 0, and say how many objects move.
 3) "same" may only be written if it was measured: emulator run of the three shapes (67, 68, 81 bytes) against the home: component present, component absent, key not found (LowerBound at the end), key greater. If it would cost more than about 20 minutes write "not decided"; the pairs are needed either way.
 Nothing else is open. Build after C_NMIX_17 as planned.
+
+main, 29 Dec 20:58: official 6b reader on the trial objects: 0. The five pairs of sd6b.py (homes 005e9760 00618be0 00627400 006604eb) are read by the official step only if the built kit has a SELF_SYMBOLS.tsv line for one of these homes: look at that file after the build and say so in the hand-back.

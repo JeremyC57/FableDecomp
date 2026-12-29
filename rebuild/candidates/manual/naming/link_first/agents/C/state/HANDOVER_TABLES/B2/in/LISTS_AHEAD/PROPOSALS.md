@@ -719,3 +719,39 @@ Deleting destructors whose home has another name at HEAD:
 | none (leaves C_NTEXT_8 with VT_GONE; row 004db4d7) | 004dcec1 | ?CTCLightningOrb_ScalarDeletingDestructor@@YIPAXPAXHI@Z | not looked up | for a later kit |
 
 Both joinable cases stand the same way at HEAD and give a HOME_NAME line only, no stop of the gate. Non-virtual `??_G..QAEPAXI` copies without any home (pairs, vectors, records) have no address to compare; not judged. Limit: kit names were laid over HEAD's tables; the gate's own run after the build decides.
+
+## Gate step 6b, checked ahead (20:55, tree of HEAD d505ab0245)
+
+kit/strongdef_check.py unchanged, in an own tree of HEAD with the kit's texts and headers laid in, on the trial objects and with HEAD's objects of the rows. "On" = the same with the texts, objects and names of the kits it waits for laid in below.
+
+| kit | CLASH lines on HEAD | with the kits before it |
+|---|---|---|
+| C_NMIX_17 | 0 (62 objects, those of 20:31) | |
+| C_NTEXT_8 | 0 | |
+| C_NCURE_6 | 0, see note | |
+| C_NTEXT_2 | 0 | |
+| C_NENGINE_1 | 9 | 1 on C_NCURE_6 |
+| C_NTEXT_1 | 3 | 2 on C_NTEXT_2 + C_NCURE_6 |
+| C_NMIX_24 | 2 | 0 on C_NCURE_6 + C_NENGINE_1 |
+| C_WCURE_16 | 0 | |
+| C_NSOUND_2 | 0 | C_NTEXT_10 not laid in (no input here) |
+| C_NSOUND_3 | not measurable alone: cl does not end on 00c17640 with its headers without C_NSOUND_2's | 0 on C_NSOUND_2 |
+
+All clashes: both sides pick-any (selection 2), bytes differ, the landed copy is used by code of its own object. No strong side anywhere.
+
+| kit | home (bytes) | landed row (bytes) | name | cure |
+|---|---|---|---|---|
+| C_NENGINE_1 | 005f847f (71) | 005f64dd (74) | __copy, CDefPointer<CHeroAbilityDef const> | C_NCURE_6 first |
+| C_NENGINE_1 | 005f9f37 (35) | 005f4b30, 005f64dd (30) | vector<same>::_M_clear | C_NCURE_6 first |
+| C_NENGINE_1 | 005f9f5a (177) | 005f64dd (178) | vector<same>::operator= | C_NCURE_6 first |
+| C_NENGINE_1 | 005fa10a (176) | 005f4b30, 005f64dd (178) | vector<same>::_M_insert_overflow | C_NCURE_6 first |
+| C_NENGINE_1 | 005fa3a5 (56) | 005f4b30, 005f64dd (55) | vector<same>::push_back | C_NCURE_6 first |
+| C_NENGINE_1 | 0070b240 (218) | 0070b1c0 (231) | vector<CEngineTextureDecal>::_M_insert_overflow | OPEN: C_NCURE_8 first, or 0070b1c0 joins (texts in ne1/later), or 0070b240 leaves |
+| C_NTEXT_1 | 0048bc40 (36) | 00659800 (25) | CThing::IsIncludedInThingScans | C_NCURE_6 first |
+| C_NTEXT_1 | 0040e1e0 (39) | 0047f58b, 00597228 (39, other bytes and targets) | CPersistContext::GetDefaultVal<CCharString> | OPEN: new texts of the two rows first (C_NCURE_8, _2, _18 by the coordinator's order; which one holds them not found here), else 0040e1e0 leaves |
+| C_NMIX_24 | 0065f317 (33) | 0065b854 (43) | list<CIntelligentPointer<CThingBuilding>>::_M_create_node | C_NENGINE_1 first |
+| C_NMIX_24 | 0065fcca (37) | 0065b854 (38) | list<same>::insert | C_NENGINE_1 first |
+
+Note on C_NCURE_6: the lane's sd6b.py printed five pairs (005e9760/005e5f30, 00618be0/006096e0, 00627400/00627be0 00628000, 006604eb/006c1e70), because it gives every row a self line. The kit builder writes one only for a row with a HAND line of its own name or a line at HEAD (looked at in the built kits C_NTEXT_7, C_NHEAD_3, C_WSCRIPT_1, C_NCURE_17, C_NSTL_1). Without these lines the official step does not read the five pairs: that is no cure, the copies still differ as before. If the built kit's SELF_SYMBOLS.tsv has a line for one of 005e9760 00618be0 00627400 006604eb, the pair stops.
+
+Limits: catalog flags of HEAD for outside rows; a change of a kit text after this time is not covered.
