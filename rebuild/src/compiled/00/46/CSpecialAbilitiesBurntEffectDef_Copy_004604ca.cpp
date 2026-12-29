@@ -5,6 +5,8 @@
 // Callee: CSpecialAbilitiesBurntEffectDef::operator=(const CSpecialAbilitiesBurntEffectDef&) 0x004604CF, ??4CSpecialAbilitiesBurntEffectDef@@QAEAAV0@ABV0@@Z (PDB name set + the landed operator= row's own definition at the jmp target).
 // NF337 (2026-11-24): moved from the flattened __fastcall stand-in and its made-up `_Copy_impl` callee onto the PDB member; operator= is
 //   declared out of line here, so the body is the one-instruction tail call retail has.
+// Size mode: 0x004604CA is no multiple of 16, so the file was compiled for size (VC7.1 puts a function compiled for speed on a multiple of 16).
+#pragma optimize("s", on)
 #include "rebuild_abi.h"
 
 class CDefClassBase;

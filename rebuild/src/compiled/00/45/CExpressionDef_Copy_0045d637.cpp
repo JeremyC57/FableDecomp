@@ -7,6 +7,8 @@
 // Respell (NF425): was the stand-in self _CExpressionDef_Copy; now the real virtual member, so the RTTI-placed name is defined.
 // Header: the class's own header engine/CExpressionDef.h with the prelude of 00/4d/CTCExpression_GetClassTypeName_004db072.cpp (the
 //   header declares Copy and operator=).
+// Size mode: 0x0045D637 is no multiple of 16, so the file was compiled for size (VC7.1 puts a function compiled for speed on a multiple of 16).
+#pragma optimize("s", on)
 #define FABLE_RETAIL_CCHARSTRING
 #include "fable_string.h"
 #define FABLE_RETAIL_CTCBASE

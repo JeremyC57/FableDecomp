@@ -5,6 +5,8 @@
 // Callee: CSpecialAbilitiesDrunkennessDef::operator=(const CSpecialAbilitiesDrunkennessDef&) 0x00460589, ??4CSpecialAbilitiesDrunkennessDef@@QAEAAV0@ABV0@@Z (Ego_r.pdb + FableWin.pdb; the operator= row respells onto it from the made-up CBase_00431ed0_Derived_00460589 in this unit).
 // NF337 (2026-11-24): moved from the flattened __fastcall stand-in and its made-up `_Copy_impl` callee onto the PDB member; operator= is
 //   declared out of line here, so the body is the one-instruction tail call retail has.
+// Size mode: 0x00460584 is no multiple of 16, so the file was compiled for size (VC7.1 puts a function compiled for speed on a multiple of 16).
+#pragma optimize("s", on)
 #include "rebuild_abi.h"
 
 class CDefClassBase;

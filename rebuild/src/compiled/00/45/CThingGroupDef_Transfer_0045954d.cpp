@@ -1,4 +1,6 @@
 // Leaf: ?Transfer@CThingGroupDef@@UAEXAAVCPersistContext@@@Z
+// Size mode: 0x0045954D is no multiple of 16, so the file was compiled for size (VC7.1 puts a function compiled for speed on a multiple of 16).
+#pragma optimize("s", on)
 class CThingGroupDef { public: virtual void Transfer(class CPersistContext&); };
 void CThingGroupDef::Transfer(class CPersistContext&)
 {}

@@ -11,6 +11,8 @@
 // Naming (wfr3 C06 u8): the out-of-line call @ 0x0052E5D0 is the default constructor ??0CUIState@NUISystem@@QAE@XZ (Ego_r.pdb; the
 //   target's own self and its caller 0x0060C900), building a NUISystem::CUIState (engine/NUISystem_CUIState.h) at +0x0; was the stand-in
 //   member Initialise() of a 4-byte body. The call is the member's construction, so the bytes are unchanged.
+// Size mode: 0x004294D1 is no multiple of 16, so the file was compiled for size (VC7.1 puts a function compiled for speed on a multiple of 16).
+#pragma optimize("s", on)
 #include "engine/NUISystem_CUIState.h"
 struct CAllocator { };
 

@@ -5,6 +5,8 @@
 // Callee: CAbilityButtonGuiDef::operator=(const CAbilityButtonGuiDef&) 0x0046F43E, ??4CAbilityButtonGuiDef@@QAEAAV0@ABV0@@Z (Ego_r.pdb + FableWin.pdb; the landed operator= row 0x0046F43E defines it, which in this unit stops defining this Copy).
 // NF337 (2026-11-24): moved from the flattened __fastcall stand-in and its made-up `_Copy_impl` callee onto the PDB member; operator= is
 //   declared out of line here, so the body is the one-instruction tail call retail has.
+// Size mode: 0x0046F49F is no multiple of 16, so the file was compiled for size (VC7.1 puts a function compiled for speed on a multiple of 16).
+#pragma optimize("s", on)
 #define FABLE_RETAIL_DEF_CLASS_BASE
 #define FABLE_RETAIL_CABILITYBUTTONGUIDEF_COPY_DECLS
 #include "rebuild_abi.h"

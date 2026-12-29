@@ -7,6 +7,8 @@
 //   declared out of line here, so the body is the one-instruction tail call retail has.
 // HP13 (2026-11-29, RHP12-2): the class from engine/CCombatSequenceDef.h (FABLE_RETAIL_CCOMBATSEQUENCEDEF: Copy slot 19, operator=
 //   declared out of line); was a row-local declarations-only model.
+// Size mode: 0x00461D4B is no multiple of 16, so the file was compiled for size (VC7.1 puts a function compiled for speed on a multiple of 16).
+#pragma optimize("s", on)
 #define FABLE_RETAIL_DEF_CLASS_BASE
 #define FABLE_RETAIL_CCOMBATSEQUENCEDEF
 #include "engine/CCombatSequenceDef.h"

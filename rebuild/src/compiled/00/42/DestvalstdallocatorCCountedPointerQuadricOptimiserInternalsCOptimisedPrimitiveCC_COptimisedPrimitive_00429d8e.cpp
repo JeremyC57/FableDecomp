@@ -9,6 +9,8 @@
 //   CComponent (0x00429C53 / 0x004291DE) and CAction (0x00429B72 / 0x00429160), engine/CCountedPointer.h.
 // Model: engine/CCountedPointer.h opt-in FABLE_RETAIL_CCOUNTEDPOINTER_RELEASEDATA_DECL_ONLY (~CCountedPointer() { ReleaseData(); },
 //   ReleaseData out of line in its own row 0x00429288).
+// Size mode: 0x00429D8E is no multiple of 16, so the file was compiled for size (VC7.1 puts a function compiled for speed on a multiple of 16).
+#pragma optimize("s", on)
 #define FABLE_RETAIL_CCOUNTEDPOINTER_RELEASEDATA_DECL_ONLY
 #include "engine/CCountedPointer.h"
 namespace NUISystem { class CList; }                  // template argument only (the destructor never names T)

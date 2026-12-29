@@ -10,6 +10,8 @@
 // Callees: 0x004855A3 ?clear@?$_List_base@PAVCList@NUISystem@@V?$allocator@PAVCList@NUISystem@@@std@@@std@@QAEXXZ (STLport 4.6
 //   _list.c, declared only: FABLE_RETAIL_STLP_LIST_CLEAR_OUTOFLINE).
 // Headers: engine/NUISystem_CList.h opt-in FABLE_RETAIL_CLIST_CLEARPREVIOUSSELECTED (declares the static member).
+// Size mode: 0x0048573D is no multiple of 16, so the file was compiled for size (VC7.1 puts a function compiled for speed on a multiple of 16).
+#pragma optimize("s", on)
 #define FABLE_RETAIL_DEF_CLASS_BASE
 #define FABLE_RETAIL_CCHARSTRING
 #define FABLE_RETAIL_CDEFSTRINGTABLE

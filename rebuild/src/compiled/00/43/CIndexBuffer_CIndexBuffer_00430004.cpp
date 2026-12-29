@@ -7,6 +7,8 @@
 //   Was the stand-in spelling ?Init@T@@QAEPAU1@H@Z.
 // Model: the caller 0x00E7FD50's own declarations (its directives, forward declarations and type definitions, no function bodies) and one
 //   explicit instantiation of the member (FZ2 template-instance generator, LF22 kit tool; generated at 6a7ea7844d).
+// Size mode: 0x00430004 is no multiple of 16, so the file was compiled for size (VC7.1 puts a function compiled for speed on a multiple of 16).
+#pragma optimize("s", on)
 #define FABLE_RETAIL_STLP_FALSE_TAG_POD
 #define FABLE_RETAIL_STLP_VECTOR_OVERFLOW_DECL_ONLY
 #define FABLE_RETAIL_CLEVELSCRIPTBASE_ORIGINAL_MEMBERS

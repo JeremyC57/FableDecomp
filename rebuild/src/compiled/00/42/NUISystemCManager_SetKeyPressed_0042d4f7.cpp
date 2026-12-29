@@ -5,6 +5,8 @@
 // Corrected interface: actual CObservable has eleven original virtuals and a nonvirtual destructor; CManager adds its virtual destructor at slot11 before SetKeyPressed12. Manager vtable01230134/base01230044 and original PDB signatures prove this.
 // Identity: Own CManager vtable01230134 slot12 and original PDB SetKeyPressed(wchar_t), member KeyPressed+192. RTTI proves CObservable direct base, original lists4 and maps12 explain donor drift.
 // Layout: original class keys, actual bases and typed STLport containers/counting handles. CManager header renamed to restore actual inheritance/types; enum value spellings unspecified. Bank owner declaration is a prefix through UsingRetailBanks only. Unused virtual slots explicitly descriptive.
+// Size mode: 0x0042D4F7 is no multiple of 16, so the file was compiled for size (VC7.1 puts a function compiled for speed on a multiple of 16).
+#pragma optimize("s", on)
 #include "fable_compiler.h"
 #define CManager CManager_HeaderLayout
 #include "engine/CManager.h"

@@ -1,6 +1,8 @@
 // Leaf: ?Transfer@CCreatureAbilityDef@@UAEXAAVCPersistContext@@@Z
 // PLAN5 agent A (2026-12-17, P4A_TR1; coordinator ruling on the Transfer<>() unit): the CPersistContext calls bind the one-argument template
 //   spelling ??$Transfer@T@CPersistContext@@QAEXAAT@Z of their targets (was: ?Xfer_00459363@CPersistContext@@QAEXPAX@Z).
+// Size mode: 0x00459353 is no multiple of 16, so the file was compiled for size (VC7.1 puts a function compiled for speed on a multiple of 16).
+#pragma optimize("s", on)
 enum ECreatureAbility { };   // PLAN5 P4A_TR1: the Transfer<T> argument type
 class CPersistContext {
 public:

@@ -11,6 +11,8 @@
 // Callee: std::sort<pair<unsigned long,CDefString>*, CKeyPairCompareLess<unsigned long,CDefString> > @ 0x004711B3 (STLport,
 //   __fastcall: first in ecx, last in edx, the empty comparator by value on the stack, `ret 4`).
 // Shape: `xor eax,eax ; mov al,[esi+0Ch] ; push eax` is the by-value copy of the one-byte empty comparator.
+// Size mode: 0x0047119A is no multiple of 16, so the file was compiled for size (VC7.1 puts a function compiled for speed on a multiple of 16).
+#pragma optimize("s", on)
 class CDefString {                                          // Ego_r.pdb, 4 bytes (a class: mangled V)
 public:
     long TablePos;                                          // +0x0 def-string table index

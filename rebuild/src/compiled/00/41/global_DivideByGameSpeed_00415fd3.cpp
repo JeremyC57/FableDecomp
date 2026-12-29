@@ -8,6 +8,8 @@
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x00415FD3, length 13 bytes, `ret 4`.
 // Data: ?ConstantFPS@CMainGameComponent@@1JA 0x01375550 (protected static long), read through the inline GetConstantFPS().
 // Port: the local CMainGameComponent model replaced by engine/CMainGameComponent.h (add-only opt-in _CONVERTWFTOSECONDS declares the static).
+// Size mode: 0x00415FD3 is no multiple of 16, so the file was compiled for size (VC7.1 puts a function compiled for speed on a multiple of 16).
+#pragma optimize("s", on)
 #define FABLE_RETAIL_CMAINGAMECOMPONENT_CONVERTWFTOSECONDS
 #include "engine/CMainGameComponent.h"
 

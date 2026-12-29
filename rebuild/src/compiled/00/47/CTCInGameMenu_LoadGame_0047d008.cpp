@@ -7,6 +7,8 @@
 //   _global::SetMember_dword0x64_0047d008); the PDB long parameter gives the same bytes as the stand-in's int.
 // Layout: the shared engine/CTCInGameMenu.h (generated flat branch; LoadGameIndex +0x64 asserted there) with the add-only
 //   declaration opt-in FABLE_RETAIL_CTCINGAMEMENU_LOADGAME.
+// Size mode: 0x0047D008 is no multiple of 16, so the file was compiled for size (VC7.1 puts a function compiled for speed on a multiple of 16).
+#pragma optimize("s", on)
 #define FABLE_RETAIL_CTCINGAMEMENU_LOADGAME
 #include "engine/CTCInGameMenu.h"
 

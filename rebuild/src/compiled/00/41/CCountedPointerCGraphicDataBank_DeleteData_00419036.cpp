@@ -6,6 +6,8 @@
 //   Ego_d.pdb ?DeleteData@?$CCountedPointer@VCGraphicDataBank@@@@SIXPAX@Z; both landed binders (0x004194D1, 0x009F83D0) bind that spelling here.
 // Shape: engine/CCountedPointer.h DeleteData (`delete static_cast<T*>(data)`) on a polymorphic T (virtual ~CGraphicDataBank, slot 0); the explicit
 //   instantiation emits the COMDAT.
+// Size mode: 0x00419036 is no multiple of 16, so the file was compiled for size (VC7.1 puts a function compiled for speed on a multiple of 16).
+#pragma optimize("s", on)
 #define FABLE_RETAIL_STATICBLOCKS_TEXTURE_HELPERS
 #define FABLE_RETAIL_CRESOURCELIST
 #include "engine/CGraphicDataBank.h"

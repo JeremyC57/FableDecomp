@@ -5,6 +5,8 @@
 // Names: Ego_r.pdb (S_GPROC32 in startup_definition_manager.obj; the public name is an ICF-folded sibling's), FableWin.pdb (startup_definition_manager.obj), Ego_d.pdb (carved S_GPROC32, startup_definition_manager.obj): ?DeleteData@?$CCountedPointer@VCStartupDefinitionManager@@@@SIXPAX@Z.
 // Shape: engine/CCountedPointer.h DeleteData (`delete static_cast<T*>(data)`); the explicit instantiation emits the COMDAT, as the landed
 //   CCountedPointer<CGraphicDataBank>::DeleteData 0x00419036 / CCountedPointer<const CFontBank>::DeleteData 0x0042F864.
+// Size mode: 0x00433CB5 is no multiple of 16, so the file was compiled for size (VC7.1 puts a function compiled for speed on a multiple of 16).
+#pragma optimize("s", on)
 #define FABLE_RETAIL_CCHARSTRING
 #define FABLE_RETAIL_DEF_CLASS_BASE
 #define FABLE_RETAIL_CRESOURCE
