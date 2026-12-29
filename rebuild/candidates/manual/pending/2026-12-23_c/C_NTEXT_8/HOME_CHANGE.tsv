@@ -1,0 +1,2 @@
+address	from	to	rule
+004936ec	NODUPLICATES	ANY	compiler-generated assignment operator: the class records of Ego_r.pdb and FableWin.pdb mark it so; vector<CEmbeddedHighlight>::erase 0x004940AC is made with it in the same object
