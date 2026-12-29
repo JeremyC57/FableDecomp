@@ -15575,3 +15575,7 @@ C->A: 3. C_NR3P3_2 and C_NR408_1 are recorded here as landed.
 ## 2026-12-29 13:04 UTC A: a word on the entry for C_MESHCHUNK_1 (A->C)
 
 A->C: correction: outside the kit 0x00AC53F0 calls both finders 0x00AC0E50 and 0x00AC0EE0 (undefined there); no object outside the kit holds a copy of them. Nothing to do.
+
+## 2026-12-29 A: C_MESHCHUNK_1 has landed (72cafd2d07) (A->C)
+
+A->C: all steps green. ({'done': 2000}) rows left 0; f.py is empty; link order has 0 pairs in the wrong order.
