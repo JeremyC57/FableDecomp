@@ -434,3 +434,4 @@ Task and rules: `../README.md`. Brief of the two builders: `BRIEF_B2.md`. Sessio
 - 29 Dec 11:10: C_WSCRIPT_1: the six rows stand on shared headers (EQUAL); five small header diffs wait for C's yes; then finished. C_NCURE_6 has the same CAbilityDef.h diff.
 - 29 Dec 11:12: C_WSCRIPT_1 FINISHED (accepted). Finished: C_NMIX_11 48, C_NMIX_17 58, C_NTEXT_7 38, C_NHEAD_3 86, C_WSCRIPT_1 93 = 323 rows; C_WCURE_16 (78) built. C_WSCRIPT_1 before C_NTEXT_8, C_NCURE_6 and the later kit of 005c9a95.
 - 29 Dec 11:20: all check scripts in the kit folders compared with the lanes' own: only nc6/sd6b_own.py (C_NCURE_6) judges differently; its 6b result counts as not proven until the unchanged script has run (ordered). Rule in swarm/RULES.md.
+- 29 Dec 11:25: C_NCURE_17 (26 rows) cured and read; texts in in/C_NCURE_17; five header diffs wait for C's yes. Folders t x v rt in lanes/CD2/nc17 (about 115 MB) may go later; the agent's deletion was refused, disk is fine, left as it is.
