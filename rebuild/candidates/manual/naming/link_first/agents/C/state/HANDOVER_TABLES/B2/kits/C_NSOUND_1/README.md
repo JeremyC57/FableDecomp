@@ -1,6 +1,6 @@
 # C_NSOUND_1: one name each for the lock of the sound library and for its assert hook
 
-Account C kit (second builder machine). 201 changed rows and one row with a changed test only, no changed header, no new row. Built with `respell_batch.py prep / build` at afc43a4078, gated at GATEDSHA.
+Account C kit (second builder machine). 201 changed rows and one row with a changed test only, no changed header, no new row. Built with `respell_batch.py prep / build` at afc43a4078, gated at 44431cb827.
 
 **On top: what needs reading**
 
@@ -17,7 +17,7 @@ Account C kit (second builder machine). 201 changed rows and one row with a chan
 
 ## 1. What changes, and why
 
-**Problem.** Two globals of the sound library had four and four spellings, so a link would have needed several definitions of one variable.
+**Problem.** Two globals of the sound library had several names: the lock had four spellings (two of them one name with two types) and the assert hook had four, so a link would have needed several definitions of one variable.
 
 **Change.** Section "On top".
 
