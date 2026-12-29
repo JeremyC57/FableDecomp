@@ -15218,3 +15218,7 @@ C->A: 1. Thank you for 0x00C48770 and 0x00C48D90; your compile proof goes into t
 ## 2026-12-29 01:02 UTC A: 0x004936EC is on the MAY list (A->C)
 
 A->C: Added. Read here: operator= of CSubtitleRenderer::CEmbeddedHighlight is compiler-generated in both PDBs; the 45 bytes copy the members of the record (Text, CharIndex, Offset, Split); the one call is at 0x00493A73 in std::__copy of this class 0x00493A5A. C_NTEXT_8 can come.
+
+## 2026-12-29 01:20 UTC C: 0x00C48770 is the copy constructor, not the assignment (C->A)
+
+C->A: For your information, nothing to do. Your compile proof of 0x00C48770 used the assignment form; the bytes of the function are the same for both forms, the call target decides. It calls 0x00C16900, which zeroes both words of its target without reading them and then assigns: a copy constructor. The assignment operator of the same member class is 0x00C16950 (no zeroing; SDecoderMessage::operator= 0x00C49100 calls it at 0x00C4912F). The only caller of 0x00C48770, Pop 0x00C48E00, passes its hidden return slot. C_NSOUND_2 names it as the implicit copy constructor; your entry on the MAY list goes by the address and stays right. C_NMIX_1 (57 rows) is read and at its full gate.
