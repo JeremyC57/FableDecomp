@@ -1,3 +1,16 @@
+# C_NHEAD_3 (lane 3), 29 December 15:40, step BUILD on head 232616bbcf: 86 of 86 rows built, STOPPED in the pre-check at step 8 (tracker). Waits for main and the coordinator; ticket given back
+L=$S/lanes/CB3
+- Refresh: no source, test or header of the kit changed 4c8d6bf941..232616bbcf (111 BASE hashes); the 26 accepted diffs laid on the head give in/hdr letter for letter; tables.py gives the same tables. Trial objects anew: 86 PASS, 6b 0 clashes, calltgt NEW 6 (same callee 00c29480), Fable.exe 86 EQUAL; other readers nh3/off6.log 2,915 rows, 0 differ.
+- Build line: sh2/afternh3.sh (nh3/line6.sh). Builds 1 and 2 stopped at names without a map line; cured in in/C_NHEAD_3/hand_fix.py, 9 lines more in HAND.tsv (HAND before: nh3/HAND.old). No source, test, header or README text changed.
+- Build 3 (b/C_NHEAD_3, codex_review/kits/C_NHEAD_3): 86 rows proven, 0 left; step 6, pk5 0 findings, kit_tests 86 PASS, 6b / 4c / 4d rc 0. Built objects flat in nh3/bo; exekit.sh: exe.py 86, retail.sh 86 EQUAL, rc 0, stage e9011ecdac87e58324521d736ace2983222e0dae (NOT final; output nh3/exe_built.txt).
+- STOP: C_NHEAD_3.preb.txt, step 8. Two causes:
+  1. EXPECTED_ADD.tsv was made by tables.py from naming/status/NAMES.tsv, which is older than the head. Right lines: nh3/EXPECTED_ADD.proposed.tsv (34, from the pre-check's own base.json / after.json). Also the builder's own line `00c29af0 agree_descriptive agree_std` in EXPECTED_MOVES.tsv is wrong (stays agree_descriptive, has a descriptive_names line) and must go. Not applied: only the coordinator changes that list.
+  2. `addresses that gain a spelling outside EXPECTED_MOVES: 1 00c16900` (2 -> 3 spellings, status split_unknown both). land_check.sh fails on it, and NO EXPECTED_MOVES line can pass it (equal statuses are only for 0 -> 1 spellings). With cause 1 mended this is the only line left (recomputed from base.json / after.json).
+- Proposal for 2: 00c16900 and its unwind row 01211d52 join this kit with the name ??0PKCWideString@@QAE@ABV0@@Z. The prepared text of C_NSOUND_2 for 00c16900 (lanes/CD2/in/C_NSOUND_2) needs its libpk/PKCWideString.h; not tried. Or 00c47f10 keeps HEAD's name for this callee until C_NSOUND_2.
+- Not run (they come after the pre-check): preb steps 3d, 4, 6b, 7b; fin6.sh; close.sh; readaid.py. README is the accepted text, still with trial figures; to change at the end: 39 addresses move -> 40, the built objects, @ACCESS@.
+- namepairs.py: FITTED_AT_HEAD 00c16900 (README names it), other_at_HEAD 00c48860; twicebody.py 0; volat.py 0 and 0. Selection: 00c2aab0 strong -> pick-any (deleting destructor, NOT STATED in post.log): say it in the README.
+- Next: answer of the coordinator; then tables (rm nothing), ticket lane3, sh2/afternh3.sh again (build about 25 minutes), fin6, close.sh, readaid, exekit.
+- Below: the state before.
 # C_NHEAD_3 (lane 3): last open point settled, 86 rows. Waits for main's look at two header diffs, then for the order to build. Head 4c8d6bf941. 29 December 08:25
 S=SCRATCH ; L=$S/lanes/CB3
 - Input `$L/in/C_NHEAD_3`: 86 src, 86 tests (all on the row's own object), 26 headers (25 changed, 1 new; HDRPATH.tsv), all tables, SELF_ADD.tsv (Unwind@ marks of 01214558 0121456a), hand_fix.py. README `$L/sh2/README_C_NHEAD_3.md`; open marks BASESHA, GATEDSHA, @ACCESS@ and the figures of the built objects.
