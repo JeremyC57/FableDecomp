@@ -1,0 +1,40 @@
+[step 0] 01:55:58 +1s
+[step 0b] 01:56:13 +16s
+[step 0e] 01:56:16 +19s
+header snapshot: 56 staged sources / tests (0 new); HDR_AS_HEAD 0 rows
+[step 1] 01:56:18 +21s
+include_gate: 56 changed path(s), 27 includer line(s) (0 not carried, 0 flags_differ); 27 src/compiled include(s) checked in 57 file(s)
+placeholder_gate: 57 staged files, 0 new placeholder identifiers
+[step 1e] 01:56:23 +26s
+header policy: 56 staged sources / tests, 0 gained warnings, 83 notes (HDR_GATE.txt)
+[step 1b] 01:56:24 +27s
+catalog edits 26
+oracle edits 0
+rows: 0; owners: 28
+[step 2] 01:56:24 +27s
+catalog 0 manifest 0 oracle 0
+bounds added 0
+manifest gaps added 0 of 0
+flags bad 0
+manifest bad []
+[step 2b] 01:56:26 +29s
+strict headers: 28 rows, 0 in HDR_AS_HEAD.txt, 0 the strict regrade refuses
+strict leaf: 28 owners, 0 the regrade refuses
+[step 3] 01:56:27 +30s
+table lines 4 to apply; 0 adds already in the table
+{'delete': 1, 'add': 2, 'rewitness': 1} misses 0
+multi-target before 19 after 19 new []
+self_symbols lines added 12 replaced (in-place rows) 16
+descriptive lines added/replaced 0 (already present 0 )
+self_symbols symbols at 2+ addresses: HEAD 763, now 763; widened or new 0
+respelt selves 12; descriptive lines left on an old spelling 0
+names with several addresses: 19 (HEAD 19)
+[step 3b] 01:56:28 +31s
+# residual binders: 0
+[step 8] 01:56:29 +32s
+moves 1 expected 0
+UNEXPECTED 0122a550 ('agree_std', 'standin')
+MOVE	0122a550	agree_std	->	standin	1	_$E2
+addresses that gain a spelling outside EXPECTED_MOVES: 0
+[step stop] 01:56:39 +42s
+CHAIN_STOP tracker

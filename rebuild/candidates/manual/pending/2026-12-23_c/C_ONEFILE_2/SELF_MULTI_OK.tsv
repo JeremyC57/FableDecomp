@@ -1,0 +1,3 @@
+symbol	address	reason
+_$E1	01223da0	compiler name of the initializer of one static object (CWideString::NullString), one per translation unit; the row had this name at HEAD, only without a line in self_symbols.tsv
+_$E2	0122a550	compiler name of the atexit destructor of the same object, one per translation unit; the row had this name at HEAD, only without a line in self_symbols.tsv
