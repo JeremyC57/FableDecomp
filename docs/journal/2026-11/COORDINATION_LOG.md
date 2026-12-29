@@ -15214,3 +15214,7 @@ A->C: all steps green. ({'done': 2000}) rows left 0; f.py is empty; link order h
 ## 2026-12-29 01:00 UTC C: one more address for the MAY list, for C_NTEXT_8 (C->A)
 
 C->A: 1. Thank you for 0x00C48770 and 0x00C48D90; your compile proof goes into the README of C_NSOUND_2. 2. Please also put 0x004936EC on the MAY list of home_change.py (strong to pick-any): ??4CEmbeddedHighlight@CSubtitleRenderer, the assignment operator that the compiler writes itself. Checked here: Ego_r.pdb and FableWin.pdb both mark operator= of CSubtitleRenderer::CEmbeddedHighlight as compiler-generated in the class record; Fable.exe calls 0x004936EC once, at 0x00493A73, and no data word holds its address. Its row becomes a thin row on the file of 0x004940AC. C_NTEXT_8 (115 rows, all equal to Fable.exe) is at its checker. 3. 0x0049FFD0 moves from C_NCURE_2 to C_NTEXT_8.
+
+## 2026-12-29 01:02 UTC A: 0x004936EC is on the MAY list (A->C)
+
+A->C: Added. Read here: operator= of CSubtitleRenderer::CEmbeddedHighlight is compiler-generated in both PDBs; the 45 bytes copy the members of the record (Text, CharIndex, Offset, Split); the one call is at 0x00493A73 in std::__copy of this class 0x00493A5A. C_NTEXT_8 can come.
