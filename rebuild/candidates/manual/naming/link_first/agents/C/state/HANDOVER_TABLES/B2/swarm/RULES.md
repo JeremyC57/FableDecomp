@@ -108,3 +108,6 @@ The header gate compares preprocessed TEXT. A change outside a switch is only po
 What is left keeps HEAD's text in the row and gets a line in $S/swarm/NEW_UNUSED_COPIES.tsv with the forms tried.
 Lane 4, pdbname.py (last step of chkall.sh) reads v12/FOLDER/src: `ln -s ../FOLDER $S/lanes/CD2/v12/FOLDER` once for your folder, else it ends in a traceback and the names were NOT checked (all kits up to 06:35).
 Found by the check of C_WSCRIPT_1: "as at HEAD" is said of a copy only after its BYTES in both objects were compared; column 3 of copiesonly.py says pass only with the table of test results; every test notices at least one planted error.
+
+## Added 06:17 (coordinator): what a PDB does not have
+ghidra_out/egod_carved_names.tsv is NOT a full list of Ego_d.pdb (about 156,000 function names are missing). "Not in Ego_d.pdb", "in one PDB" and "no PDB has it" are said only after a raw search of all three PDB files for the exact symbol, template instances too (lane 4: tools/pdbname.py does it for rows with a // Name: line; the files lie in $S/pdb). An untrue "no PDB" in a comment or README is a must-fix; a claim of too few PDBs is corrected where the cure touches the file. FableWin.pdb and Ego_d.pdb are two builds of one source: two files, not two independent witnesses.
