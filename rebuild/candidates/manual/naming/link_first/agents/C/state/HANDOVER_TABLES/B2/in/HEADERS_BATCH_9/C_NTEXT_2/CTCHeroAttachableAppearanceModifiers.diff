@@ -1,0 +1,27 @@
+--- a/rebuild/include/engine/CTCHeroAttachableAppearanceModifiers.h
++++ b/rebuild/include/engine/CTCHeroAttachableAppearanceModifiers.h
+@@ -66,8 +66,13 @@
+ #endif
+ public:
+ #ifdef FABLE_RETAIL_HERO_MODIFIER_GRAPHICS_PASS29
++#ifndef FABLE_RETAIL_CTCHEROATTACHABLEAPPEARANCEMODIFIERS_CMODIFIERENTRY_VISIBLE   // opt-in (rows 0x00706D10 to 0x00709660): the explicit instantiations name the class
+ private:
++#endif
+     class CModifierEntry;
++#ifdef FABLE_RETAIL_CTCHEROATTACHABLEAPPEARANCEMODIFIERS_CMODIFIERENTRY_VISIBLE
++private:
++#endif
+     class CModifierGraphic {
+     public:
+         CModifierGraphic(long bank_index, float render_sizex, CDefPointer<const CTextureReplacementDef> ptexture_replacement)
+@@ -96,6 +101,10 @@
+     // at 0x00706950. Declaration only: no layout change.
+     void AddAppearanceModifierWithReplace(long modifierDefIndex);   // 0x00706950
+ #endif
++#ifdef FABLE_RETAIL_CTCHEROATTACHABLEAPPEARANCEMODIFIERS_ISNAKED
++    // Opt-in (row 0x0089B330): ?IsNaked@CTCHeroAttachableAppearanceModifiers@@QBE_NXZ in all three PDBs. Declaration only.
++    bool IsNaked() const;
++#endif
+ #ifdef FABLE_RETAIL_CTCHEROATTACHABLEAPPEARANCEMODIFIERS_HIDDENMATERIALS
+     // Opt-in (row 0x004BD6E0 CTCGraphicAppearance::SetPrimitive): Ego_r.pdb
+     // ?GetHiddenMaterialNames@CTCHeroAttachableAppearanceModifiers@@QBE_NAAV?$set@VCCharString@@U?$less@VCCharString@@@std@@V?$allocator@VCCharString@@@3@@std@@@Z

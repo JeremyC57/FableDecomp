@@ -1,0 +1,25 @@
+--- a/rebuild/include/engine/CCombatManager.h
++++ b/rebuild/include/engine/CCombatManager.h
+@@ -139,6 +139,22 @@
+  void DeregisterAttackedCombatant(CThingCreatureBase& attacked);    // 0x006ED8C0
+ public:
+ #endif
++#ifdef FABLE_RETAIL_CCOMBATMANAGER_REGISTERATTACKINGCOMBATANT
++ // Opt-in (row 0x006EDA80): Ego_r.pdb + FableWin.pdb, private, ?RegisterAttackingCombatant@CCombatManager@@AAEXAAVCThingCreatureBase@@0_N@Z.
++ // Declaration only: no layout change.
++private:
++ void RegisterAttackingCombatant(CThingCreatureBase& attacker, CThingCreatureBase& attacked, bool using_combat_wheel);   // 0x006EDA80
++public:
++#endif
++#ifdef FABLE_RETAIL_CCOMBATMANAGER_HASSEQUENCEAGAINSTATTACKED
++ // Opt-in (row 0x006EB9F0): no PDB has a name for this function; the name is descriptive. Declarations only: no layout change.
++ bool HasSequenceAgainstAttacked(const CThingCreatureBase& creature);   // 0x006EB9F0
++#ifndef FABLE_RETAIL_COMBAT_SEQUENCE_SELECTION_PASS27
++private:
++ long GetBestSequenceIndexAttackerOnDefender(const CCombatantInfo& attacker_info,const CCombatantInfo& defender_info) const;   // 0x006EAE20
++public:
++#endif
++#endif
+ #ifdef FABLE_RETAIL_CCOMBATMANAGER_FILLCOMBATSEQUENCELIST
+  // Opt-in (row 0x006EC4F0): Ego_r.pdb (0x00715AE0) + FableWin.pdb (0x0241AFE0) private const
+  // ?FillCombatSequenceList@CCombatManager@@ABEXAAVCThingCreatureBase@@0AAV?$vector@V?$CCountedPointer@VCCombatSequenceBase@@@@..@std@@@Z.
