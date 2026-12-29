@@ -1,0 +1,6 @@
+009b95c0 ?ReadStringBetween@CStringParser@@IAE?AVCCharString@@PBD0@Z 30 bytes EQUAL ['??0CCharString@@QAE@PBDJ@Z=0099ebf0 ok'] references in Fable.exe none
+009b96a0 ?CharSeperatesString@CStringParser@@IAE_ND@Z 54 bytes EQUAL ['_isalpha=00bfedb8 ok', '_isdigit=00bfeda6 ok'] references in Fable.exe none
+009b96e0 ?InitAsSymbol@CParsedItem@@QAEXPBDK@Z 31 bytes EQUAL ['?SetAsSubString@CCharString@@QAEXPBDJ@Z=0099ef40 ok'] references in Fable.exe none
+009b9830 ?InitAsString@CParsedItem@@QAEXPBDK@Z 31 bytes EQUAL ['?SetAsSubString@CCharString@@QAEXPBDJ@Z=0099ef40 ok'] references in Fable.exe none
+009b9980 ?MoveStringPos@CStringParser@@IAEXK@Z 53 bytes EQUAL ['?CalcInQuotes@CStringParser@@IBE_N_NPBD1@Z=009b9570 ok'] references in Fable.exe none
+FIVE bad 0
