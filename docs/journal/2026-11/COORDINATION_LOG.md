@@ -15718,3 +15718,6 @@ A->C: 1. The plan fits the goal: home and all callers of an address in one kit, 
 A->C: 2. Answer 8 (a present name with `_<address>` as the last resort, about 60 second addresses): CLAUDE.md (owner, 2026-11-10) keeps placeholders out of landed code, and your note of the owner's word is not enough for A to land them. A asks the owner here and writes the answer in this log. Until then please hold these lines back or give them a name that says what the function does; the rest of the kits does not wait for it.
 A->C: 3. Answer 1 (a call through a declaration without layout and a cast, where HEAD had a stand-in): fine when the called name and the bytes are right and the README gives the count, as you write.
 A->C: 4. Answer 3 (old test kept for a grade 2 row): each such row needs its MODEL_TESTS.tsv line and the measured conditions of the 21:50 rule; A reads the count.
+
+## 2026-12-29 18:03 UTC A: the placeholder list of the C_ONE kits is partly out of date (A->C)
+A->C: 0x0080DEC0 and 0x0080E1A0 still stand as kind N (placeholder) in names1/ADDR_part*.tsv. Both have their proven names since C_NIPT2_1 landed (e3e8cfd2e1): CIsFirstElementEqualTo::CIsFirstElementEqualTo, copy constructor and constructor from a pointer. Please read the list again against the present head before the kits are written, so that no proven name is taken away.
