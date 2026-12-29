@@ -8,3 +8,9 @@ rebuild/include/engine/CTCHeroAttachableAppearanceModifiers.h	C_NR402_1	C_NTEXT_
 rebuild/include/engine/CTCInventoryClothing.h	C_NR402_1	C_NTEXT_7	switch _ADDCLOTHINGTOTHING stands in both, word for word
 rebuild/src/compiled/00/7d/*007df770.cpp	C_NR407_1	C_WSCRIPT_5	two new define lines in C_NR407_1; C_WSCRIPT_5 goes on top
 rebuild/include/libpk/PKCStaticQueue.h	C_NTEXT_10	C_NSOUND_2	C_NTEXT_10 adds the bodies at the end of the file behind FABLE_RETAIL_PKCSTATICQUEUE_BODIES (GetCount, IsFull, OldestIndex) and FABLE_RETAIL_PKCSTATICQUEUE_PUSH_POP (Push, Pop); C_NSOUND_2 (and C_NMIX_21 for SFileRequest) uses these switches and writes no body of its own; diff in swarm/hdr/C_NTEXT_10
+rebuild/include/engine/CTCTalk.h	C_NTEXT_9	C_NHEAD_5	switch FABLE_RETAIL_CTCTALK_GETATTITUDE_DECL stands in both, word for word (same diff); the later kit drops it
+CTCHeroAttachableAppearanceModifiers.h	C_NR402_1	C_NTEXT_7	same switches, wording of C_NTEXT_7; second one drops its hunks
+CTCInventoryClothing.h	C_NR402_1	C_NTEXT_7	same switches, wording of C_NTEXT_7; second one drops its hunks
+rebuild/include/engine/CTCInventoryClothing.h	C_NR402_1	C_NTEXT_7	C_NR402_1 also adds switches _SUIT and _RESETMANNEQUIN (before _SELECT); places apart from _ADDCLOTHINGTOTHING
+00c37840	C_NHEAD_3	C_NMIX_21	C_NHEAD_3 first
+00bd8b30	C_NR407_5	C_NMIX_23	C_NR407_5 changes only the CArray part (real engine/CArray.h, binding goes) and lands first; C_NMIX_23 on top

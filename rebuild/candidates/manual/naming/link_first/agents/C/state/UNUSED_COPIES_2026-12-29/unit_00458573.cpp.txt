@@ -1,0 +1,46 @@
+// CArmourDef's persistence as one source file, as in retail: constructor -> class table -> Transfer (written in the class) -> TransferMap -> GFSerialiseMapBinaryOut / In.
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_CDEFSTRING
+#define FABLE_RETAIL_CDEFSTRINGTABLE
+#define FABLE_RETAIL_DEF_CLASS_BASE
+#define FABLE_RETAIL_STLP_VECTOR
+#define FABLE_RETAIL_STLP_VECTOR_DTOR_OUTOFLINE
+#define FABLE_RETAIL_STLP_MAP
+#define FABLE_RETAIL_STLP_TREE_DTOR_DECL_ONLY
+#define FABLE_RETAIL_CARMOURDEF_COPY_DECLS
+#define FABLE_RETAIL_CARMOURDEF_DEF_OVERRIDES
+#define FABLE_RETAIL_CARMOURDEF_DTOR_DECL
+#define FABLE_RETAIL_CPERSISTCONTEXT
+#define FABLE_RETAIL_CPERSISTCONTEXT_TRANSFERMAP_BINARY_BODY
+#define FABLE_RETAIL_CDATAINPUTSTREAM
+#define FABLE_RETAIL_CMEMORYDATAINPUTSTREAM
+#define FABLE_RETAIL_CDATAOUTPUTSTREAM
+#define FABLE_RETAIL_CPERSISTTRAITS_FLOAT_CLASS
+#define FABLE_RETAIL_GFSERIALISEMAPBINARYOUT
+#define FABLE_RETAIL_STLP_TREE_CLEAR_OUTOFLINE
+#include "fable_string.h"
+#include "engine/CMemoryDataInputStream.h"
+#include "engine/CDataOutputStream.h"
+#include "stlport/fable_map.h"
+#include "engine/EDamageAttribute.h"
+#include "engine/EObjectAugmentationType.h"
+#include "engine/CPersistContext.h"
+#include "engine/CPersistTraits.h"
+#include "engine/CArmourDef.h"
+#pragma optimize("s", on)
+
+inline void CArmourDef::Transfer(CPersistContext& context)
+{
+    context.TransferMap(AugmentationResponse);
+    context.TransferMap(DamageTypeResponse);
+    context.TransferMap(ArmourThresholds);
+    context.Transfer(AllHitsKnockdown);
+    context.Transfer(AllHitsNegated);
+    context.Transfer(AllHitsCauseRecoil);
+    context.Transfer(DamageMaterial);
+    context.Transfer(BlockMaterial);
+}
+
+CArmourDef::CArmourDef()
+{
+}

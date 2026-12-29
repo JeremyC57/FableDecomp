@@ -51,3 +51,6 @@ C_FILLINSERT_1 openwork	- 0x00BCD8F0 is `std::fill` for CArray<C3DVector> (its c
 007d21b0 007d1aa0	constructor CTCTavernGameCoinBase has no row (no caller; a new row: ask the owner about the bytes column); 007d1aa0 thin row of 007d09c0	C_NGDEL_1
 00749a50 00749810	??_GCTCNoiseDef 30 v. 34 bytes in the unit of 00749810	C_NGDEL_1
 00ec2240	the script loop is written while(!IsActiveThreadTerminating()): try the form of the script-loop rule	C_NFAULT_1
+00429cfb	operator++ of the map<ulong,CUIState> iterator: rename after C_WSCRIPT_1 (005331a0), C_NCURE_17 (0060c900 0060eeb0 0061b610 0061e6d0 00622a00) and C_NCURE_18 (005ff190) have landed; prepared text in r/C_NR402_1/dropped	C_NR402_1
+PKCHandleBasedMemoryPool.h	C_NHEAD_3 brings FABLE_RETAIL_PKC_POOL_ENGINE_TWIN (nested CHeader, int Allocate, private access); the 473 other readers move later in one step, then the switch goes	C_NHEAD_3
+CEngineWaterRenderer.h	AddForegroundWaterPatchToRenderList(CWaterPatchMesh * const, ..) for all readers, then the switch of C_NR402_3 goes	C_NR402_3
