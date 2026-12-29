@@ -432,3 +432,4 @@ Task and rules: `../README.md`. Brief of the two builders: `BRIEF_B2.md`. Sessio
 - 29 Dec 11:02: C_NCURE_6 (77 rows) prepared, 13 header diffs to C (in/HEADERS_BATCH_8); check next; C_NENGINE_1 waits for it. 005c9a95 left it (later kit after C_WSCRIPT_1).
 - 29 Dec 11:06: C accepted the 13 header diffs, flags and open points of C_NCURE_6. LATER kit of our own: 005c9a95 + thin rows 005c47d5 005c4f42 005c5f11 005c8176, after C_WSCRIPT_1; finished text (3,065 bytes EQUAL) and test in lanes/CB3/nc6/later (copy in in/LATER_005c9a95).
 - 29 Dec 11:10: C_WSCRIPT_1: the six rows stand on shared headers (EQUAL); five small header diffs wait for C's yes; then finished. C_NCURE_6 has the same CAbilityDef.h diff.
+- 29 Dec 11:12: C_WSCRIPT_1 FINISHED (accepted). Finished: C_NMIX_11 48, C_NMIX_17 58, C_NTEXT_7 38, C_NHEAD_3 86, C_WSCRIPT_1 93 = 323 rows; C_WCURE_16 (78) built. C_WSCRIPT_1 before C_NTEXT_8, C_NCURE_6 and the later kit of 005c9a95.
