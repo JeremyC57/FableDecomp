@@ -879,7 +879,6 @@ __imp__QueryPerformanceCounter@4	0143fe00	0062f790
 ?GetSpiritScoreText@PlayerManagerMethods@@QBE_NJAAVCWideString@@@Z	0044a2a0	00644424
 ?erase@CRetailDamageList@NPlayerGui@@QAE?AUiterator@12@U312@@Z	00655125	00644ce2
 ?UpdateCounter@CDrawQuestInfo@NPlayerGui@@QAEXJJJ@Z	00644e3c	00644efd
-?detach_helper@@YIXPAUSub@@@Z	00655a2e	006463f0
 ?ClearPrimitivesIfNecessary@CDrawBase@NPlayerGui@@UAEXXZ	00644627	00646567
 ?clear@?$_List_base@VCEnginePrimitive2DText@@V?$allocator@VCEnginePrimitive2DText@@@std@@@std@@QAEXXZ	00440770	00646567
 ?DisplayQuestInfo@CDrawQuestInfo@NPlayerGui@@QAEX_N@Z	00643f13	00647319
@@ -1056,7 +1055,6 @@ _JR_Helper@8	00687d50	006a40b0
 ?IsZTargetable@CTCTargeted@@QBE_NXZ	007ea290	006a84f0
 ?IsRelatedTo@CTCFamilyMember@@QBE_NABVCThing@@@Z	00778ab0	006a8880
 ?IsOccupied@CTCSinglePersonOccupiable@@QBE_NXZ	0087c3f0	006a8a30
-?GetObject@CTCEpicSpellTarget@@QBEPAUCTypedObject@@XZ	0073a6e0	006a8d30
 ??_7CInputProcessControlSpirit@@6B@	0125d110	006a9140
 ?_M_erase@CAccelerationComponentMap@@QAEXPAUSRbNode@@@Z	00527910	006aa100
 ?Update@CTCScriptedControl@@QAEXXZ	00713910	006ad970
@@ -1135,7 +1133,6 @@ _JR_Helper@8	00687d50	006a40b0
 ??4CVectorParamVector@NParticleEngine@@QAEAAU01@ABU01@@Z	006e2000	006e2570
 ??_7CParticleUpdateParameters@NParticleEngine@@6B@	0125ffdc	00af4e10
 ??_7CTCTalk@@6B@	0125ffec	006e27e0
-?GetCurrentMode@CModeComponent@@QAEPAUCMode@@XZ	0073a6e0	006e3180
 ??_7CScriptGameResourceObjectBase@@6B@	0126008c	006e70a0
 ??_7CGameScriptInterfaceBase@@6B@	0126009c	006e7150
 ?FreezePlayerControls@CPlayerManager@@QAEXJ@Z	00449a30	006e73b0
@@ -1332,8 +1329,6 @@ __CIfmod	00bfeb28	006f99b0
 ??_7CTCExplodingObject@@6B@	01269674	00750cd0
 ??_7CTCWound@@6B@	012698b4	00757640
 ?GFROR13@@YIJK@Z	00497890	00757f90
-?FinalInsertionSort_007593c0@@YIXPAUSElement44@@0USCompare@@@Z	007593c0	007597c0
-?IntrosortLoop_00759660@@YIXPAUSElement44@@00JUSCompare@@@Z	00759660	007597c0
 ?ValidateOrientationAndFlip@C2DBoxI@@QAEXXZ	00a3a150	00759870
 ??_7CTCPhysicsRigidBody@@6B@	0126996c	0075aa80
 ??_7CTCCameraPointDefinitionBase@@6B@	01269b04	0075c180
@@ -1533,8 +1528,6 @@ _MAX_APOLOGY_SECONDS	0126d7cc	007b29b0
 ?Deactivate@CTCActivationReceptorBase@@UAEXXZ	007f7700	007ffcd0
 ?g_ActionSpeedMultiplierOverride@@3MA	013baf18	007fffb0
 ?__adjust_heap@@YIXPAUCIntelligentPointerThing@@JJU1@UCDoNotUseBinaryPredicate@@@Z	00807520	008081b0
-??0CElement28_00806ae0@@QAE@ABU0@@Z	00806ae0	00809970
-?InsertGrow@CRetailVector_CElement28_00806ae0@@QAEXPAUCElement28_00806ae0@@ABU2@ABUSScalarTag@@K_N@Z	008092d0	00809970
 ?InsertionSort_00809f30@@YIXPAUSElement8@@0USCompare@@@Z	00809f30	0080b4f0
 ?IntrosortLoop_0080af70@@YIXPAUSElement8@@00JUSCompare@@@Z	0080af70	0080b4f0
 ?UnguardedInsertionSortAux_00807320@@YIXPAUSElement8@@00USCompare@@@Z	00807320	0080b4f0
@@ -1774,7 +1767,6 @@ __CxxThrowException@8	00bfeb84	0081e960
 ?g_IsGossipForPlayerSize@@3HA	013bae3c	00893050
 ?AddBoast@CQuestManager@@QAEXABVCCharString@@0JJJ_NJ@Z	004b1720	00893060
 ?Find@CMgr@@QAEPAXPAH@Z	004ab8b0	008942c0
-?Activate@CTCTrap_Retail@@QAEXXZ	00787c07	00895130
 ?GetPControlledCreature@CPlayer@@QBEPAVCThingPlayerCreature@@XZ	00487dc0	008953a0
 ??RCOpenDoor@@QBEXPAVCThing@@@Z	008ad530	00895db0
 ?GetPControlledCreature@CPlayer@@QBEPAVCThingPlayerCreature@@XZ	00487dc0	00896d20
@@ -2298,7 +2290,6 @@ __imp__DeleteCriticalSection@4	0143fde4	00a3b380
 ??_7CCreatureAction_GetItemOutOfPocket@@6B@	01292bc4	00945410
 ?g_wanderShopsBuyDelay@@3MA	0138ce2c	00946dd0
 ??_7CCreatureAction_PickUpTankard@@6B@	01292d6c	00947b70
-?FreeBarPoint@CTCBarPoints@@QAEXJ@Z	007ba4f0	00949320
 ?GetPayPoint@CAIStateGroup_GoToPub@@IAE_NXZ	009492a0	0094aac0
 ?PayMoney@CAIStateGroup_GoToPub@@IAE_NXZ	0094a840	0094aac0
 ?InitStateGroup@CAIStateGroup_GoToPub@@MAEXABVCWorld@@AAVCThingAICreature@@@Z	00947db0	0094c7e0
@@ -2454,7 +2445,6 @@ __imp__GetSystemTime@4	0143fe18	009cc0b0
 ?resize@?$CSmallVector@VCCharString@@$07@@QAEXJABVCCharString@@@Z	009d2660	009cc840
 ??4CBankSymbolTree@@QAEAAU0@ABU0@@Z	009d3420	009ccc00
 ?Erase@CBankSymbolTree@@QAEXPAUNode@1@@Z	00579435	009ccc00
-?ToLower@CCharStringLowerView@@QBE?AVCCharString@@XZ	0099ed10	009ccdf0
 ?Clear@CFilenameVector@@QAEXXZ	009d2110	009cd3c0
 __imp__DeleteFileW@4	0143fe34	009cea70
 ?UpdateBlockOrder@CBankFile_Retail@@QAEXXZ	009d0630	009d0ef0
@@ -3748,8 +3738,6 @@ _wcscmp	00bfe94c	004fdab0
 ?IsWallMountTargeted@CTCCarriedActionUseFish@@IBE_NABVCThing@@@Z	007edb80	007edbe0
 ?OnInitialActivate@CTCSoundAtmosphere@@UAEXXZ	007f53a0	007f50b0
 ?IsForSale@CTCBuyableHouse@@QBE_NXZ	006bf960	0082acd0
-?FindIfCookingPot@@YI?AUSThingListIterator@@U1@0UCIsCookingPot@@@Z	00945fd0	00945a90
-?FindIfFreeChair@@YI?AUSThingListIterator@@U1@0UCIsFreeChairInBuilding@@@Z	00946020	00945b10
 ??0CShaderResource@@QAE@XZ	00a5d870	0098b860
 ??_7CSpecialAbilitiesBerserkDef@@6B@	012341fc	004572ce
 ??_7CSpecialAbilitiesLightningSpellDef@@6B@	0123460c	00457b8b
@@ -4215,7 +4203,6 @@ __imp__ReadFile@20	0143fed0	0099a960
 ?SetSkill@CTCHeroMorph@@QAEXM@Z	0071bf40	006d83b0
 ?SetStrength@CTCHeroMorph@@QAEXM@Z	0071be20	006d83b0
 ??$GetDef@VCSpecialAbilitiesFireballSpellDef@@@CDefinitionManager@@QBE_NJPAV?$CDefPointer@$$CBVCSpecialAbilitiesFireballSpellDef@@@@@Z	005f8a57	007c87f0
-?OnActionUse@CTCTavernBar@@QAEXJ@Z	007ba4f0	007ba8c0
 ?Update@CParticleSystem@NParticleEngine@@QAEXPAUCParticleUpdateParameters@@@Z	00af59a0	00aee9f0
 ?GetText@CTCBetting@@QAE?AVCWideString@@K@Z	007e4d70	007e50c0
 ?GetTurnBetween@CAnimationEntry@@QBEXMMPAM@Z	005dc000	00753930
@@ -4236,8 +4223,6 @@ __imp__ReadFile@20	0143fed0	0099a960
 ?GetSamplesPerBlock@CAudioFormat@@QAEKXZ	00c2d790	00c2d800
 ??0CColourVector@@QAE@K@Z	005179c0	004ff570
 ?GetWorldMapNumber@CMap@@QBEJXZ	0081e690	004ff570
-?SortEntries@@YIXPAUCEntryPair@CWoundMorphs@@0UCCompare@2@@Z	007597c0	00757990
-?resize@CEntryVector@CWoundMorphs@@QAEXKABUCEntryPair@2@@Z	007595f0	00757990
 ?SkipPastNextItemIfIs@CStringParser@@QAE_NABVCCharString@@@Z	009b9e00	00816150
 ?GetPControlledCreature@CPlayer@@QBEPAVCThingPlayerCreature@@XZ	00487dc0	00522880
 ??0CLongSet@@QAE@XZ	005157f0	005191e0
@@ -4714,7 +4699,6 @@ _s_BlockCornerOffsets	01385818	0063aee0
 ?resize@?$CSmallVector@VCEvent@NAnimationEvents@@$0CA@@@QAEXJABVCEvent@NAnimationEvents@@@Z	006fade0	006faec0
 ?ConvertToThisVersion@?$CReplaceSerialise@VCFileFormatBrush@@VCOldFileFormatBrush@@@@SIXPAX@Z	00825d40	00826a00
 ?ConvertToThisVersion@?$CReplaceSerialise@VCFileFormatHeightMapCell@@VCOldFileFormatHeightMapCell6@@@@SIXPAX@Z	008273d0	008275b0
-?GetMaxSize@COldFileFormatHeightMapCell6@@SIJJJ@Z	00826560	008275b0
 ?g_EULAFileName@@3PBDB	01374f54	00401fe0
 ?g_WarrantyFileName@@3PBDB	01374f58	00401fe0
 __imp__LoadLibraryW@4	0143fe38	00401fe0
@@ -5079,12 +5063,10 @@ __imp__OutputDebugStringW@4	0143fe14	005472a0
 ??$fill@PAV?$CIntelligentPointer@VCParticleEmitter@NParticleEngine@@@@V1@@std@@YIXPAV?$CIntelligentPointer@VCParticleEmitter@NParticleEngine@@@@0ABV1@@Z	006556d3	006568f2
 ?_M_insert_overflow@?$vector@V?$CIntelligentPointer@VCParticleEmitter@NParticleEngine@@@@@std@@QAEXPAV?$CIntelligentPointer@VCParticleEmitter@NParticleEngine@@@@ABV3@ABU__false_type@2@I_N@Z	006566c3	006568f2
 ??0?$pair@VCCharString@@J@std@@QAE@ABU01@@Z	0050b7b0	006569da
-?_M_reserve_map_at_back@?$deque@U?$pair@VCCharString@@J@std@@@std@@IAEXI@Z	0065676f	006569da
 ??$__copy_backward@PAVC2DCoordI@@PAV1@H@std@@YIPAVC2DCoordI@@PAV1@00ABUrandom_access_iterator_tag@0@PAH@Z	00654ef4	00656a40
 ??$__uninitialized_copy@PAVC2DCoordI@@PAV1@@std@@YIPAVC2DCoordI@@PAV1@00ABU__false_type@0@@Z	00612830	00656a40
 ??$__uninitialized_fill_n@PAVC2DCoordI@@IV1@@std@@YIPAVC2DCoordI@@PAV1@IABV1@ABU__false_type@0@@Z	00612860	00656a40
 ??$fill@PAVC2DCoordI@@V1@@std@@YIXPAVC2DCoordI@@0ABV1@@Z	00654e67	00656a40
-?_M_push_back_aux_v@?$deque@U?$pair@VCCharString@@J@std@@@std@@IAEXABU?$pair@VCCharString@@J@2@@Z	006569da	00656e0c
 ??0CNearestBuildingWithProperty@@QAE@ABVC3DVector@@W4ESimBuildingProperty@@@Z	0065846c	00658e38
 ??$?0VCVillageTaskTorch@@@?$CCountedPointer@VCVillageTaskBase@@@@QAE@ABV?$CCountedPointer@VCVillageTaskTorch@@@@@Z	0065da52	0065ea75
 ??1?$CCountedPointer@VCVillageTaskBase@@@@QAE@XZ	0065da6b	0065ea75
@@ -5150,7 +5132,6 @@ __imp__OutputDebugStringW@4	0143fe14	005472a0
 ??_7CTCFollowed@@6B@	0125f644	006d4e10
 ??$__find_if@PBJV?$binder2nd@U?$greater@J@std@@@std@@@std@@YIPBJPBJ0V?$binder2nd@U?$greater@J@std@@@0@ABUrandom_access_iterator_tag@0@@Z	006dadd0	006d7430
 ?_M_fill_insert@?$list@U?$pair@W4EDamageAttribute@@J@std@@V?$allocator@U?$pair@W4EDamageAttribute@@J@std@@@2@@std@@QAEXU?$_List_iterator@U?$pair@W4EDamageAttribute@@J@std@@@2@IABU?$pair@W4EDamageAttribute@@J@2@@Z	006db340	006db9d0
-??$iter_swap@PAVCProng@CDefendingCombatantInfo@@PAV12@@std@@YIXPAVCProng@CDefendingCombatantInfo@@0@Z	006f15e0	006f2b30
 ??$__uninitialized_copy@PAU?$pair@VC3DVector@@_N@std@@PAU12@@std@@YIPAU?$pair@VC3DVector@@_N@0@PAU10@00ABU__false_type@0@@Z	006efec0	006f3260
 ??$__uninitialized_fill_n@PAU?$pair@VC3DVector@@_N@std@@IU12@@std@@YIPAU?$pair@VC3DVector@@_N@0@PAU10@IABU10@ABU__false_type@0@@Z	006eff00	006f3260
 ??0?$vector@VCProng@CDefendingCombatantInfo@@V?$allocator@VCProng@CDefendingCombatantInfo@@@std@@@std@@QAE@ABV01@@Z	006f20a0	006f40a0
@@ -8891,7 +8872,6 @@ __imp__MultiByteToWideChar@24	0143fe74	00a10800
 ??0CActionTalkBase@NTCScriptedControl@@IAE@AAVCThing@@_N11@Z	00717950	00717bc0
 ?GetMessageFromTextIndex@CSubtitledMessage@@SI?AV1@KPBD@Z	004cea60	00717c50
 ??4CSubtitledMessage@@QAEAAV0@ABV0@@Z	00719e80	00719f00
-?IsOverlappingCells@CThingMapManager@@QAE_NPAVCTCMapwho@@ABVC3DVector@@@Z	00637f40	0071a6d0
 ?DrawEmoteTypeIcon@CTCEmoteIcon@@AAEXABVCEnginePrimitivePrepareInfo@@@Z	0071ad20	0071ae90
 ?DrawEmoteTypeText@CTCEmoteIcon@@ABEXABVCEnginePrimitivePrepareInfo@@@Z	0071ab20	0071ae90
 ?Create@CTCDParticleEmitter@@SIPAVCThing@@JJMABVC3DVector@@_N@Z	006e11f0	0071c7c0
@@ -8937,15 +8917,11 @@ __imp__MultiByteToWideChar@24	0143fe74	00a10800
 ?__partial_sort@std@@YIXPAU?$pair@KVCRegisteredModeInfo@CTCCreatureModeManager@@@1@000V?$CKeyPairCompareLess@KVCRegisteredModeInfo@CTCCreatureModeManager@@@@@Z	00743470	00743ec0
 ?__unguarded_partition@std@@YIPAU?$pair@KVCRegisteredModeInfo@CTCCreatureModeManager@@@1@PAU21@0U21@V?$CKeyPairCompareLess@KVCRegisteredModeInfo@CTCCreatureModeManager@@@@@Z	0073de50	00743ec0
 ??0CModeHoverBase@NCreatureMode@@QAE@AAVCThing@@@Z	008eac40	00744040
-?Do_744730@@YIXPAVCTCPerceiveThing@@@Z	00744730	007449e0
 ?OnSerialise@CTCContainer@@MAEXAAVCPersistContext@@_N@Z	008ed2b0	0074e240
 ?GetAnimation@CTCAnimationComplex@@QAEPAVCAnimateThing@@XZ	0070b460	008e0d20
 ?GetMeshBank@CAnimateThing@@QAEPAVCMeshDataBank@@XZ	0070c0d0	00753930
 ?AddDecal@CTCTextureDecal@@QAEJJAAVCCompositeBlendDesc@@@Z	0070a490	00757440
 ?ChangeDecal@CTCTextureDecal@@QAEXJAAVCCompositeBlendDesc@@@Z	0070a3e0	00757440
-?LowerBound@?$CVectorMap@W4EBodyLocation@@VCEntry@CWoundMorphs@@V?$CKeyPairCompareLess@W4EBodyLocation@@VCEntry@CWoundMorphs@@@@@@QBEPAU?$pair@W4EBodyLocation@@VCEntry@CWoundMorphs@@@std@@ABW4EBodyLocation@@@Z	00758470	00757870
-?UpperBound@?$CVectorMap@W4EBodyLocation@@VCEntry@CWoundMorphs@@V?$CKeyPairCompareLess@W4EBodyLocation@@VCEntry@CWoundMorphs@@@@@@QBEPAU?$pair@W4EBodyLocation@@VCEntry@CWoundMorphs@@@std@@ABW4EBodyLocation@@@Z	00758570	00757870
-?sort@@YIXPAU?$pair@W4EBodyLocation@@VCEntry@CWoundMorphs@@@std@@0V?$CKeyPairCompareLess@W4EBodyLocation@@VCEntry@CWoundMorphs@@@@@Z	007597c0	00757870
 ??0CTCBase@@QAE@AAVCThing@@@Z	00686800	0075c180
 ??0CTCCameraPointDefinitionBase@@QAE@AAVCThing@@@Z	0075c180	0075cc60
 ?IsPointInside@CThingBuilding@@QBE_NABVC3DVector@@@Z	0082d000	0075d9a0
@@ -8987,7 +8963,6 @@ __imp__MultiByteToWideChar@24	0143fe74	00a10800
 ?SetSummonCreatureGlobalDefNum@CTCSummonSpell@@QAEXJABVC3DVector@@0@Z	0079b650	0079c290
 ?GetTargets@CTCWillLightning@@QAE_NPAU?$CRetailList@V?$CCountedPointer@UCLightningBeam@@@@@@JPAVCThing@@PAUCThingPtrList@@MMM_N@Z	007a0d90	007a16f0
 ??$__push_heap@PAPAVCThing@@HPAV1@VCThingCompare_NearestToPos@@@std@@YIXPAPAVCThing@@HHPAV1@VCThingCompare_NearestToPos@@@Z	007a30b0	007a34a0
-?__adjust_heap@@YIXPAPAVCThing@@HHPAV1@VCThingCompare_NearestToPos@@@Z	007a34a0	007a3b60
 ??$__adjust_heap@PAPAVCThing@@HPAV1@VCThingCompare_NearestToPos@@@std@@YIXPAPAVCThing@@HHPAV1@VCThingCompare_NearestToPos@@@Z	007a34a0	007a3fa0
 ??$__make_heap@PAPAVCThing@@VCThingCompare_NearestToPos@@PAV1@H@std@@YIXPAPAVCThing@@0VCThingCompare_NearestToPos@@0PAH@Z	007a37b0	007a3fa0
 ??$sort_heap@PAPAVCThing@@VCThingCompare_NearestToPos@@@std@@YIXPAPAVCThing@@0VCThingCompare_NearestToPos@@@Z	007a3b60	007a3fa0
@@ -9054,8 +9029,6 @@ __imp__MultiByteToWideChar@24	0143fe74	00a10800
 ?GetShopTC@CTCStockItem@@QBEPAVCTCShop@@XZ	007f4fc0	00809270
 ??$swap@VCTargetPoint@NPlayerTargeting@@@std@@YIXAAVCTargetPoint@NPlayerTargeting@@0@Z	008073d0	0080a1b0
 ??RCThingCompare_BestForTargeting2@@QBE_NABVCTargetPoint@NPlayerTargeting@@0@Z	008098b0	0080aa60
-?__copy_backward@@YIPAVCTargetPoint@NPlayerTargeting@@PAV12@00ABUrandom_access_iterator_tag@@PAJ@Z	008076d0	0080aa60
-?__unguarded_linear_insert@@YIXPAVCTargetPoint@NPlayerTargeting@@V12@VCThingCompare_BestForTargeting2@@@Z	0080a340	0080aa60
 ??$__push_heap@PAVCTargetPoint@NPlayerTargeting@@HV12@VCThingCompare_BestForTargeting2@@@std@@YIXPAVCTargetPoint@NPlayerTargeting@@HHV12@VCThingCompare_BestForTargeting2@@@Z	0080a480	0080ad90
 ??$__linear_insert@PAVCTargetPoint@NPlayerTargeting@@V12@VCThingCompare_BestForTargeting2@@@std@@YIXPAVCTargetPoint@NPlayerTargeting@@0V12@VCThingCompare_BestForTargeting2@@@Z	0080aa60	0080b050
 ??$__insertion_sort@PAVCTargetPoint@NPlayerTargeting@@VCThingCompare_BestForTargeting2@@@std@@YIXPAVCTargetPoint@NPlayerTargeting@@0VCThingCompare_BestForTargeting2@@@Z	0080b050	0080b5a0
@@ -9082,7 +9055,6 @@ __imp__MultiByteToWideChar@24	0143fe74	00a10800
 ?GetGameArea@CScriptedMapBrush@@QBEABVC2DBoxI@@XZ	0082e280	00820b80
 ??0CScriptedMapBrush@@QAE@ABV0@@Z	00827040	00820f80
 ??0CScriptedMapBrush@@QAE@ABVCScriptedMapBrushInit@@@Z	0082e600	00820f80
-?ForceReset@CAIBrain@@QAE_NPAVCBrainOutput@@@Z	0088ba40	008326a0
 ?UpdateAI@CThingAICreature@@IAE_N_NABVCBrainOutput@@AAVC3DVector@@@Z	006d5d30	008326a0
 ?UpdateBrain@CThingAICreature@@QAE_NJPAVCBrainOutput@@@Z	006d5a90	008326a0
 ?ConstructFromParams@CThingSoundEmitter@@IAE_NABVC3DVector@@PBVCThing@@_N@Z	00836910	008369f0
@@ -9143,7 +9115,6 @@ __imp__MultiByteToWideChar@24	0143fe74	00a10800
 ?Blend@CBlendedEnvironmentTheme@NEnvironmentInternal@@QBEXAAV12@ABV12@M@Z	00887b70	00888260
 ??4CBrainOutput@@QAEAAV0@ABV0@@Z	0088c840	0088ba40
 ?GetUpdateZone@CAIBrain@@QAEPAVCBrainUpdateZone@@J@Z	0088b910	0088bac0
-?ForceReset@CAIBrain_0088bb60@@QAE_NPAVCBrainOutput@@@Z	0088ba40	0088bb60
 ?FindNextStateGroupToUse@CAIBrain@@QAEPAVCAIStateGroupBase@@J@Z	0088b870	0088bcb0
 ?GetUpdateZone@CAIBrain@@QBEPBVCBrainUpdateZone@@J@Z	0088b910	0088bcb0
 ?RadialBlurSetCenterWorldPos@CEnvironmentSpellEffectInterpolator@@QAEXPAXABVC3DVector@@@Z	006b8310	008901a0
@@ -9170,7 +9141,6 @@ __imp__MultiByteToWideChar@24	0143fe74	00a10800
 ??F?$_Rb_tree_iterator@U?$pair@$$CBKVTSpeechGroupInfo@CombatDialogueManager@@@std@@U?$_Nonconst_traits@U?$pair@$$CBKVTSpeechGroupInfo@CombatDialogueManager@@@std@@@2@@std@@QAEAAU01@XZ	008aed60	008afd00
 ?_M_insert@?$_Rb_tree@KU?$pair@$$CBKVTSpeechGroupInfo@CombatDialogueManager@@@std@@U?$_Select1st@U?$pair@$$CBKVTSpeechGroupInfo@CombatDialogueManager@@@std@@@2@U?$less@K@2@V?$allocator@U?$pair@$$CBKVTSpeechGroupInfo@CombatDialogueManager@@@std@@@2@@std@@AAE?AU?$_Rb_tree_iterator@U?$pair@$$CBKVTSpeechGroupInfo@CombatDialogueManager@@@std@@U?$_Nonconst_traits@U?$pair@$$CBKVTSpeechGroupInfo@CombatDialogueManager@@@std@@@2@@2@PAU_Rb_tree_node_base@2@0ABU?$pair@$$CBKVTSpeechGroupInfo@CombatDialogueManager@@@2@0@Z	008af120	008afd00
 ?SummonCreatures@CTCAISummon@@QAEJPBVC3DVector@@@Z	007fe040	008b7a20
-?ShouldPlayUnsheatheWeaponAction@@YI_NPAVCThing@@W4EUnsheatheWeaponType@@PA_N2@Z	008b7cf0	008b7ed0
 ?SetPTarget@CTCWillEnflame@@QAEXPAVCThing@@_N@Z	007a4350	008ba220
 ?ReclaimUndeadFollower@CTCSpecialAbilities@@QAEXAAVCThingGameObject@@@Z	0072b3b0	008baa00
 ?GetReleaseAnimName@CTCFireballSpell@@QBE?AVCCharString@@XZ	007c86f0	008bab70
@@ -9197,7 +9167,6 @@ __imp__MultiByteToWideChar@24	0143fe74	00a10800
 ?GetGroundSizeZAt@CTCPhysicsBase@@IBEMABVC3DVector@@@Z	00880200	008e5480
 ?ChangeMesh@CTCDegradableBase@@AAEXABVCEngineGraphic@@@Z	008ec9c0	008ecac0
 ?GetDegradableInfoForHealthPercentage@CTCDegradableBase@@AAEPBVCDegradableInfo@@M@Z	008ec940	008ecac0
-?__copy@@YIPAVCoin@@PAV1@00ABUrandom_access_iterator_tag@@PAH@Z	008f02e0	008ef950
 ?KillThing@CTCTavernGame@@QAEXPAVCThing@@@Z	005e9a60	008f20f0
 ?CreateObstruction@@YIPAVCThing@@PBVC3DVector@@0M@Z	007fd4b0	008f5220
 ?CreateThing@@YIPAVCThing@@JPBVC3DVector@@0@Z	0080c500	008f5220
@@ -9283,7 +9252,6 @@ __imp__MultiByteToWideChar@24	0143fe74	00a10800
 ?IsCandleInNeedOfChanging@CAIStateGroup_LightHomeCandle@@QAE_NPAVCThing@@@Z	00946730	00946b50
 ?PlayAnims@CAIStateGroup_GoToPub@@QAE_NABVCCharString@@00M@Z	00948ef0	0094a0e0
 ?PlayAnims@CAIStateGroup_GoToPub@@QAE_NABVCCharString@@00J@Z	00948d40	0094a190
-?WalkToPoint@CAIStateGroup_GoToPub@@QAE_NPAVC3DVector@@PAVCRightHandedSet@@@Z	0094a6d0	0094aac0
 ??$find_if@U?$_List_iterator@V?$CIntelligentPointer@VCThing@@@@U?$_Const_traits@V?$CIntelligentPointer@VCThing@@@@@std@@@std@@VCIsBenchWithOnePerson@@@std@@YI?AU?$_List_iterator@V?$CIntelligentPointer@VCThing@@@@U?$_Const_traits@V?$CIntelligentPointer@VCThing@@@@@std@@@0@U10@0VCIsBenchWithOnePerson@@@Z	0094ba90	0094b840
 ?AutoPlaceNear@CCreaturePlacementMethods@@QAE_NABVC3DVector@@M@Z	00665df0	0094c850
 ?GetSeat@CTCTavernTable@@QAE_NAAVCThing@@AAVC3DVector@@AAVCRightHandedSet@@AAJ3PBVCCharString@@@Z	007b8840	0094cb40
@@ -9298,8 +9266,6 @@ __imp__MultiByteToWideChar@24	0143fe74	00a10800
 ??RCMessageEventFilter_IsOriginatedByThing@@QBE_NABVCMessageEvent@@@Z	006af200	00959040
 ??RCMessageEventFilter_IsOriginatorAlive@@QBE_NABVCMessageEvent@@@Z	006af2d0	00959040
 ?GetPos@CThing@@QBEABVC3DVector@@XZ	004c73d0	0095a2c0
-?GetEvent@CTCEntityEvents@@QAE_NPAPBVCEventHitBy@NEntityEvents@@ABV?$CFilter_Bind2@VCIsHitEventHitByMelee@NEntityEvents@@VCIsEventCreatedAfter@2@@@@Z	0095c720	0095a7d0
-?GetEvent@CTCEntityEvents@@QAE_NPAPBVCEventHitBy@NEntityEvents@@ABV?$CFilter_Bind2@UCIsHitEventHitByRanged@NEntityEvents@@VCIsEventCreatedAfter@2@@@@Z	0095c680	0095a7d0
 ?GetPControlledCreature@CPlayer@@QBEPAVCThingPlayerCreature@@XZ	00487dc0	0095aa60
 ?PeekWorld@CAIStateGroupBase@@IBEABVCWorld@@XZ	008fcfa0	0095e350
 ??RCMessageEventFilter_IsMyDeadLeader@@QBE_NABVCMessageEvent@@@Z	006af3f0	0095e6d0
@@ -11061,7 +11027,6 @@ _kOctaveScale	0125a4dc	00c6bdc0
 ?ReleaseData@?$CCountedPointer@VCQuestInfoElementTick@CDrawQuestInfo@NPlayerGui@@@@QAEXXZ	00654c1e	0064fadf
 ?_M_initialize_map@?$_Deque_base@U?$pair@VCCharString@@J@std@@V?$allocator@U?$pair@VCCharString@@J@std@@@2@@std@@QAEXI@Z	00655516	00655c55
 ?insert@?$list@JV?$allocator@J@std@@@std@@QAE?AU?$_List_iterator@JU?$_Nonconst_traits@J@std@@@2@U32@ABJ@Z	0042ab33	00655ece
-?_M_reallocate_map@?$deque@U?$pair@VCCharString@@J@std@@V?$allocator@U?$pair@VCCharString@@J@std@@@2@@std@@QAEXI_N@Z	00656082	0065676f
 ?IsTimeBetween@CTCVillage@@QBE_NABV?$vector@JV?$allocator@J@std@@@std@@J@Z	00658620	00658b6b
 ??_7CVillageTaskTorch@@6B@	0125a8ac	0065ed08
 ??_7CVillageTaskHorn@@6B@	0125a8d8	0065edba
@@ -11093,7 +11058,6 @@ _kOctaveScale	0125a4dc	00c6bdc0
 ??0CActionEventAddObject@NCreatureAction@@QAE@JAAVCThingCreatureBase@@AAVCGameCameraManager@@@Z	00695690	00695670
 ??$__uninitialized_copy@PAV?$CDefPointer@$$CBVCCameraModeDef@@@@PAV1@@std@@YIPAV?$CDefPointer@$$CBVCCameraModeDef@@@@PAV1@00ABU__false_type@0@@Z	0069bfc0	0069dbb0
 ??0CWitnessesSearchingDeed@@QAE@ABV0@@Z	006c5460	006c91e0
-?_M_erase@?$_Rb_tree@_KU?$pair@$$CB_KPAVCThingCreatureBase@@@std@@U?$_Select1st@U?$pair@$$CB_KPAVCThingCreatureBase@@@std@@@2@U?$less@_K@2@V?$allocator@U?$pair@$$CB_KPAVCThingCreatureBase@@@std@@@2@@std@@QAEXPAU?$_Rb_tree_node@U?$pair@$$CB_KPAVCThingCreatureBase@@@std@@@2@@Z	006efc70	006f1bf0
 ??$__copy@PAU?$pair@KV?$CSmallVector@VCEvent@NAnimationEvents@@$0CA@@@@std@@PAU12@H@std@@YIPAU?$pair@KV?$CSmallVector@VCEvent@NAnimationEvents@@$0CA@@@@0@PAU10@00ABUrandom_access_iterator_tag@0@PAH@Z	006fbc50	006fcf90
 ??$__destroy_aux@PAU?$pair@KV?$CSmallVector@VCEvent@NAnimationEvents@@$0CA@@@@std@@@std@@YIXPAU?$pair@KV?$CSmallVector@VCEvent@NAnimationEvents@@$0CA@@@@0@0ABU__false_type@0@@Z	006fb8a0	006fcf90
 ?_M_fill_insert@?$vector@U?$pair@KV?$CSmallVector@VCEvent@NAnimationEvents@@$0CA@@@@std@@V?$allocator@U?$pair@KV?$CSmallVector@VCEvent@NAnimationEvents@@$0CA@@@@std@@@2@@std@@QAEXPAU?$pair@KV?$CSmallVector@VCEvent@NAnimationEvents@@$0CA@@@@2@IABU32@@Z	006fc7a0	006fcf90
@@ -11224,8 +11188,6 @@ _kOctaveScale	0125a4dc	00c6bdc0
 ?SetDieInSeconds@CTCShotDefinitionBase@NThingShot@@IAEXM@Z	007bed90	007bbe24
 ??1CTCTavernGame@@UAE@XZ	005eda50	007d1aa0
 ?SetAtmosDefIndex@CTCAtmosPlayer@@QAEXJ@Z	007e3610	007e3690
-?g_TargetingFlag_013baf20@@3_NA	013baf20	00802370
-?g_TargetingFlag_013baf21@@3_NA	013baf21	00802370
 ??$__linear_insert@PAV?$CIntelligentPointer@VCThing@@@@V1@UCDoNotUseBinaryPredicate@?A0x861af7bc@@@std@@YIXPAV?$CIntelligentPointer@VCThing@@@@0V1@UCDoNotUseBinaryPredicate@?A0x861af7bc@@@Z	00809650	00809f30
 ??$__adjust_heap@PAUTHitLocationIntersectionElement@?A0x7ea22800@@HU12@UTHitLocationIntersectionElementPred@2@@std@@YIXPAUTHitLocationIntersectionElement@?A0x7ea22800@@HHU12@UTHitLocationIntersectionElementPred@2@@Z	008175d0	008178e0
 ?WorldUpdate@CThing@@UAE_NXZ	004c8050	00838570
@@ -15604,7 +15566,6 @@ _New_c35b10@8	00c35b10	00c275e0
 ?IsPosNavLineOfSightTo@CTCCreatureNavigation@@QBE_NABVC3DVector@@@Z	006cba20	008b76b0
 ?GetSightRadius@CTCPerceiveThing@@QBEMXZ	007448f0	009207a0
 ?HasMode_00811340@CTCCreatureModeManager@@QBE_NJ@Z	00811340	00938960
-?HasEvent@CTCEntityEvents@@QBE_NABVCIsEventOfTypeCreatedAfter@NEntityEvents@@@Z	00956650	00954c60
 ??_7CDF_SummonsCreatures@CV_DemonDoorsScript@NScript@@6B@	012e8e80	00e702c0
 ??_7?$CEntityScriptBinding@VCQ_TraderEscortScript@NScript@@@@6B@	012df40c	00e00db0
 ?Alloc@CBanditCronies@CQ_TraderEscortScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	00e03730	00e00db0
@@ -18287,7 +18248,6 @@ __imp__GetCursorPos@4	014403a8	00ab5030
 ?SetText@CSubtitleRenderer@@QAEXABVCFontBank@@ABVCCharString@@KM_N2@Z	00492ed1	00849700
 ?IsBlocking@CTCCombat@@QBE_NXZ	007331e0	0085bd70
 ??_7CDisplacementMonochromeEffectColourEntry@CScreenEffectPriorityStack@NScreenEffect@@6B@	01277ff8	00881780
-??9CCharStringMethods@@QBE_NPBD@Z	0099e960	00897630
 ?GetAnimateThingFlags@CAnimationEntry@@QBEKXZ	005dc390	008d6cb0
 ?SetInternalAlpha@CAnimSet@@QAEXJM_N@Z	0070c280	008d70a0
 ?GetCombatAnimationSet@CThingCreatureBase@@QBEABVCAnimationSet@@XZ	00663260	008e7040
@@ -22988,7 +22948,6 @@ _CODA_SourceQueueBuffer@16	00c35a10	00c49470
 ?GetPhiForPosition@CProjectileWeapon@NCameraModes@@ABEMABVC3DVector@@@Z	00879680	008798c0
 ?GetGame@CTCGamePlayer@@QBEPAVCTCTavernGame@@XZ	005edc90	0087c070
 ?GetCamera@CTCTavernGameCoinGolf@@QAEXAAVC3DVector@@0@Z	007d3560	0087c150
-?AIAction_CombatPerformActionAndWait@CAIStateGroupBase@@QAEJPAVCCombatActionBase@@_N@Z	0097da40	009624d0
 ?SetStockState@CTCShop@@QAEXJ@Z	00773c00	00927df0
 ?RemoveStockItemsFromShop@CTCShop@@QAEXXZ	00773e10	00927ea0
 ?StockDisplay@CTCShop@@QAEXXZ	00774c60	00927ea0
@@ -23029,7 +22988,6 @@ _CODA_SourceQueueBuffer@16	00c35a10	00c49470
 ?DrawSquare@NCameraModes@@YIXABVCEnginePrimitivePrepareInfo@@ABVC3DVector@@1M@Z	00875fb0	007617a0
 ??RCThingFilter_IsHuman@@QBE_NABVCThingCreatureBase@@@Z	006a7b90	007d4ce0
 ?OnShowTrophyInitialise@CTCTrophy@@QAEXAAVCThing@@@Z	006de8b0	00845350
-?GetDeedEffectsDef@CTCHeroOpinionDeedLog@@QAE?AV?$CDefPointer@VCOpinionDeedEffectsDef@@@@J@Z	006c5630	0095fed0
 ?_M_fill_insert@?$vector@PAVCBankFileEntryUpdateData@@V?$allocator@PAVCBankFileEntryUpdateData@@@std@@@std@@QAEXPAPAVCBankFileEntryUpdateData@@IABQAV3@@Z	009d3300	009d3df0
 __imp__FileTimeToLocalFileTime@8	0143fe5c	00a0d980
 __imp__GetDateFormatW@24	0143fdc4	00a0d980
@@ -25824,9 +25782,7 @@ _MAX_NODE_SIZE	01230894	00a770b0
 ??$__linear_insert@PAU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@U12@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@@std@@YIXPAU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@0@0U10@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@@Z	004cd0c0	004cd330
 ??ACScoreMap@@QAEAAMABW4EOnlineScoreboardActivity@@@Z	005692b0	0055f480
 ??$__adjust_heap@PAU?$pair@W4EAnimComponent@@V?$CIVCountedPointer@VCAnimComponentBase@@@@@std@@HU12@V?$CKeyPairCompareLess@W4EAnimComponent@@V?$CIVCountedPointer@VCAnimComponentBase@@@@@@@std@@YIXPAU?$pair@W4EAnimComponent@@V?$CIVCountedPointer@VCAnimComponentBase@@@@@0@HHU10@V?$CKeyPairCompareLess@W4EAnimComponent@@V?$CIVCountedPointer@VCAnimComponentBase@@@@@@@Z	005e1210	005e1b60
-?ClearGameMaps@CThingMapManager@NThingMap@@QAEXXZ	006380c0	00638540
 ?InitLayerInfo@NThingMap@@YIXXZ	006379d0	00638540
-?resize@CGameMapCellVector@NThingMap@@QAEXI@Z	00639810	00638540
 ?PlaySoundEvent@CThingSoundEmitter@@QAEKAAVCASoundBank@@ABVCCharString@@_NAAVCSoundInit@@2@Z	00836840	0066a920
 ?_M_insert_overflow@?$vector@U?$pair@JV?$CIntelligentPointer@VCThing@@@@@std@@V?$allocator@U?$pair@JV?$CIntelligentPointer@VCThing@@@@@std@@@2@@std@@IAEXPAU?$pair@JV?$CIntelligentPointer@VCThing@@@@@2@ABU32@ABU__false_type@2@I_N@Z	006a3a70	006a3cd0
 ?Save@CThing@@UAEXAAVCCharString@@@Z	004c9120	006a4ba0
@@ -25895,7 +25851,6 @@ _kRadiansPerHz	012bed78	00c6c000
 ??_7CCreatureAction_GiveMoneyToThing@@6B@	0127139c	007ed450
 ??OCDateAndTime@@QBE_NABV0@@Z	009e9be0	00829d90
 ?CreateRegionMinimapTGAFile@CRegionMinimap@@QAEXABVCWorldMap@@ABVCWideString@@@Z	0066dc50	00829d90
-?GetTexture@CRegionMinimap@@QBEPAVCTexture@@XZ	0066caf0	00829d90
 ?InitialiseTexture@CRegionMinimap@@QAEXXZ	0066cb00	00829d90
 ?IsValid@CRegionMinimap@@QBE_NXZ	0066c610	00829d90
 ?LoadRegionMinimapTGAFile@CRegionMinimap@@QAEXABVCWideString@@@Z	0066ca80	00829d90
@@ -26114,7 +26069,6 @@ _D3DXCreateTextureFromFileExW@56	00bfefd4	009fa340
 ?MoveTowardsEnemy@CAIStateGroup_StealthSeekEnemy@@AAEXPBVCTCPerceiveThing@@@Z	0093c7b0	0093c830
 ?SetWhatsThatAnimation@CAIStateGroup_StealthSeekEnemy@@AAEXPBVCTCPerceiveThing@@@Z	0093c6d0	0093c830
 ?SetWhatsThatSound@CAIStateGroup_StealthSeekEnemy@@AAEXXZ	0093c600	0093c830
-??0CCombatAction_StabThing@@QAE@PAVCThingCreatureBase@@PAVCThing@@@Z	0094e5f0	009624d0
 ?IsStillRunnable@CAIStateGroup_IceTrollPoundGroundAttack@@ABE_NXZ	00961c50	009624d0
 ??0CCreatureAction_SummonerSheatheWeapon@@QAE@AAVCThingCreatureBase@@@Z	008cbf00	0096fcd0
 ??1CCreatureAction_SummonerLightningOrbInto@@UAE@XZ	00719c30	0096fcd0
@@ -26614,7 +26568,6 @@ __imp__setsockopt@20	01440534	008f8cc0
 ?IsSeatTaken@CTCSeatTable@@QAE_NJ@Z	007b8570	0096cfc0
 ?ReplaceTankard@CTCTavernTankard@@QAEXXZ	00947c30	0096cfc0
 ?SetOccupant@CTCSeatTable@@QAEXJPAVCThing@@@Z	007b85f0	0096cfc0
-?Reset@CTCTrap@@QAEXXZ	00787c07	0097b780
 ?GetNoFramesBeforePlayingCombinationIdleAnims@CModeBase@CTCCreatureModeManager@@IAEJW4EMode@NCreatureMode@@@Z	0073a6f0	008d6580
 ?SetLightingChannel@CTCGraphicAppearance@NGraphicAppearance@@QAEXABVCEnginePrimitiveThemeChannelDesc@@_N1@Z	004bfb40	004bfb40
 ?erase@CMeshEffectMap@CTCGraphicAppearance@NGraphicAppearance@@QAEXUiterator@123@@Z	004c4c70	004bfe20
@@ -26856,7 +26809,6 @@ _time	00bfed22	008405f0
 ?GetFloat@CParsedItem@@QBEMXZ	009b98a0	00a641a0
 ?GetInteger@CParsedItem@@QBEJXZ	009b9890	00a641a0
 ?DatabaseSerialise@CParticleEmitter@NParticleEngine@@QAEXAAVCPersistContext@@ABVCEmitterDatabaseSerialiseInfo@2@@Z	00aef1f0	00ae8810
-?GetRelativePathName@@YI?AVCCharString@@ABV1@0@Z	00998570	00ae8810
 ?SaveToFile@CCharString@@QAEXABV1@@Z	0099e5f0	00ae8810
 ?DepopulateLevel@CQ_OakValeBanditRaidScript@NScript@@QAEXXZ	00dc0830	00dc0300
 ?AcquireWorkSpot@CAIStateGroup_HandyMan@@AAE_NXZ	0091b010	0091b170
@@ -27554,7 +27506,6 @@ _ScaleGlobalIntToInt64_0066fab0_Scale	0137ea24	0066fab0
 ?erase@?$vector@U?$pair@_KVCPersistInfo@CRuntimeScriptedEntityPersist@NScript@@@std@@V?$allocator@U?$pair@_KVCPersistInfo@CRuntimeScriptedEntityPersist@NScript@@@std@@@2@@std@@QAEPAU?$pair@_KVCPersistInfo@CRuntimeScriptedEntityPersist@NScript@@@2@PAU32@0@Z	00cbbda0	00cb8440
 ??_7CV_ArcheryCompetitionScript@NScript@@6B@	012e2ee4	00e32350
 ??0CCreatureAction_BanditKingAttack@@QAE@AAVCThingCreatureBase@@0ABVCCharString@@_N2@Z	008c9410	00961790
-?HasMode@CTCCreatureModeManager@@QAE_NJ@Z	0073a8a0	009624d0
 ?SetTextureTransformCount@CShaderRenderManager@@QAEXJ@Z	00988630	00b24850
 ?SetUVCompressionVertexShaderConstant@CShaderRenderManager@@QAEXMMMM@Z	00988730	00b24850
 ?SetupDefaultFogStates@CEngineLightingManager@@QAEXXZ	00b47630	00b24850
@@ -30192,7 +30143,6 @@ _UPSIDE_DOWN_FORTY_FIVE_DEGREES_ORIENTATION	013b8be4	0121acd0
 ??F?$_Rb_tree_iterator@U?$pair@$$CBJVCDefString@@@std@@U?$_Nonconst_traits@U?$pair@$$CBJVCDefString@@@std@@@2@@std@@QAEAAU01@XZ	006d9cd0	006db450
 ?_M_insert@?$_Rb_tree@JU?$pair@$$CBJVCDefString@@@std@@U?$_Select1st@U?$pair@$$CBJVCDefString@@@std@@@2@U?$less@J@2@V?$allocator@U?$pair@$$CBJVCDefString@@@std@@@2@@std@@AAE?AU?$_Rb_tree_iterator@U?$pair@$$CBJVCDefString@@@std@@U?$_Nonconst_traits@U?$pair@$$CBJVCDefString@@@std@@@2@@2@PAU_Rb_tree_node_base@2@0ABU?$pair@$$CBJVCDefString@@@2@0@Z	006dafa0	006db450
 ?clear@list_T_0072d510@std@@QAEXXZ	0072d4d0	0072d510
-?GetCurrentMode@CTCCreatureModeManager@@QBEAAVCModeBase@NCreatureMode@@XZ	0073a6e0	0080e400
 ??1CTCUnholyPower@@UAE@XZ	00794ac0	00798310
 ?CTCBattleCharge_dtor@@YIXPAVCTCBattleCharge@@@Z	007a73f0	007a9800
 ??0CCreatureAction_Drink@@QAE@ABV0@@Z	0084bfa0	0084bf70
@@ -36611,7 +36561,6 @@ _POINT_CALL_FRIEND_DISTANCE	013bc3ac	009866c0
 ?CTCWallMountEffects_dtor@@YIXPAVCTCWallMountEffects@@@Z	007dfaf0	007dfad0
 ?CTCWife_dtor@@YIXPAVCTCWife@@@Z	006cf1d0	006d4730
 ?CThingMapManager_dtor@@YIXPAUCThingMapManager@@@Z	0051a0a0	0051a080
-?CThreadedFileManager_dtor@@YIXPAVCThreadedFileManager@@@Z	0098e690	00991330
 ?CVideoSys_dtor@@YIXPAUCVideoSys@@@Z	00a3bc20	00547b70
 ??1CWorldMap@@UAE@XZ	00506940	0051d1e0
 ?CancelMove@CTCBattleCharge@@QAEXXZ	007a7d10	0072b420
@@ -36809,7 +36758,6 @@ _POINT_CALL_FRIEND_DISTANCE	013bc3ac	009866c0
 ?Transfer@CPersistContext@@QAEXAAVCHeroAbilityStatPackage@@@Z	00463ca6	00463bff
 ?Transfer@PKSerialiseCParser@@QAE_NPAXK@Z	00c31b30	00c31b50
 ?TransferBinaryIn@CDefString@@QAEXAAUCMemoryDataInputStreamReader@@@Z	0044fc00	00465852
-?TransferBinaryOut@?$CPersistTraits@V?$CIntelligentPointer@VCThing@@@@@@QAEXPAVCDataOutputStream@@ABV?$CIntelligentPointer@VCThing@@@@@Z	006c52d0	006c9a10
 ?TransferBinaryOut@?$CPersistTraits@V?$list@PAVCReactionMatch@@V?$allocator@PAVCReactionMatch@@@std@@@std@@@@QAEXAAVCDataOutputStream@@ABV?$list@PAVCReactionMatch@@V?$allocator@PAVCReactionMatch@@@std@@@std@@@Z	00678250	0067bfb0
 ?TransferBinaryOut@?$CPersistTraits@VCFaction@@@@QAEXAAVCDataOutputStream@@ABVCFaction@@@Z	006ba030	006babd0
 ?TreeNext_004292c0@@YAPAUSNode@@PAU1@@Z	004292c0	004618c9
@@ -46111,7 +46059,6 @@ _CODA_SourceStop@12	00c35c30	00c27a20
 ?GetEmitterTemplate@CParticleEmitterInfo@NParticleEngine@@QAE_NAAV?$CCountedPointer@VCParticleEmitter@NParticleEngine@@@@_N@Z	00af1480	00ae89e0
 ?SetCurrentInterpolateInfo@CEngineInternalPrimitiveBase@@SIXABVCEngineInterpolationInfo@@@Z	00b31d10	00b31d10
 ??1?$vector@U?$pair@VCCharString@@VCRegisteredTCInfo@CTCBase@@@std@@V?$allocator@U?$pair@VCCharString@@VCRegisteredTCInfo@CTCBase@@@std@@@2@@std@@QAE@XZ	00687180	01229270
-??1CThreadedFileManager@@QAE@XZ	0098e690	0122a4d0
 ??1CBankFileManager@@UAE@XZ	009a7b70	0122a6a0
 ??1CDefStringTable@@QAE@XZ	009d4e90	0122a780
 ?SThingNullName@?A0xc737012d@@3VCCharString@@A	013bafcc	008cff60
@@ -48777,3 +48724,52 @@ __real@45942000	01257088	005faba0
 ?AddTextLine@CComponentContainer@NUISystem@@UAEXABVCWideString@@VCRGBColour@@KJ@Z	00546320	00546320
 ?Initialise@CRedefinerList@NUISystem@@UAEXXZ	005566a0	005566a0
 ?Initialise@CKeyRedefiner@NUISystem@@UAEXXZ	00558770	00558770
+?IsToBePlacedInMapwho@CThingMapManager@NThingMap@@QBE_NABVCTCMapwho@@ABVC3DVector@@@Z	00637f40	00637f40
+?Clear@CThingMapManager@NThingMap@@IAEXXZ	006380c0	006380c0
+?resize@?$vector@VCThingMapInfo@CThingMapManager@NThingMap@@V?$allocator@VCThingMapInfo@CThingMapManager@NThingMap@@@std@@@std@@QAEXI@Z	00639810	00638540
+??0?$CIntelligentPointer@VCParticleEmitter@NParticleEngine@@@@QAE@XZ	00654893	00654893
+?_M_reallocate_map@?$deque@U?$pair@VCCharString@@J@std@@V?$allocator@U?$pair@VCCharString@@J@std@@@2@@std@@IAEXI_N@Z	00656082	00656082
+?_M_reserve_map_at_back@?$deque@U?$pair@VCCharString@@J@std@@V?$allocator@U?$pair@VCCharString@@J@std@@@2@@std@@IAEXI@Z	0065676f	0065676f
+?_M_push_back_aux_v@?$deque@U?$pair@VCCharString@@J@std@@V?$allocator@U?$pair@VCCharString@@J@std@@@2@@std@@IAEXABU?$pair@VCCharString@@J@2@@Z	006569da	006569da
+?push_back@?$deque@U?$pair@VCCharString@@J@std@@V?$allocator@U?$pair@VCCharString@@J@std@@@2@@std@@QAEXABU?$pair@VCCharString@@J@2@@Z	00656e0c	00656e0c
+??0?$CIntelligentPointer@VCThingMarker@@@@QAE@ABV0@@Z	0065d83e	0065d83e
+?GetRegionMinimapTexture@CRegionMinimap@@QAEPAVCTexture@@XZ	0066caf0	0066caf0
+??0?$CIntelligentPointer@VCThingMarker@@@@QAE@XZ	006b2500	006b2500
+?TransferBinaryOut@?$CPersistTraits@V?$CIntelligentPointer@VCThing@@@@@@QAEXAAVCDataOutputStream@@AAV?$CIntelligentPointer@VCThing@@@@@Z	006c52d0	006c52d0
+?LowerBound@?$CVectorMap@W4EBodyLocation@@VCEntry@CWoundMorphs@@V?$CKeyPairCompareLess@W4EBodyLocation@@VCEntry@CWoundMorphs@@@@@@QBEPBU?$pair@W4EBodyLocation@@VCEntry@CWoundMorphs@@@std@@ABW4EBodyLocation@@@Z	00758470	00757870
+?UpperBound@?$CVectorMap@W4EBodyLocation@@VCEntry@CWoundMorphs@@V?$CKeyPairCompareLess@W4EBodyLocation@@VCEntry@CWoundMorphs@@@@@@QBEPBU?$pair@W4EBodyLocation@@VCEntry@CWoundMorphs@@@std@@ABW4EBodyLocation@@@Z	00758570	00757870
+??$__final_insertion_sort@PAU?$pair@W4EBodyLocation@@VCEntry@CWoundMorphs@@@std@@V?$CKeyPairCompareLess@W4EBodyLocation@@VCEntry@CWoundMorphs@@@@@std@@YIXPAU?$pair@W4EBodyLocation@@VCEntry@CWoundMorphs@@@0@0V?$CKeyPairCompareLess@W4EBodyLocation@@VCEntry@CWoundMorphs@@@@@Z	007593c0	007597c0
+?ManualActivate@CTCTrapBase@@QAEXXZ	00787c07	00787c07
+??RCThingFilter_IsAffectedByObstructions@?A0x173e77ef@@QBE_NABVCThing@@@Z	007fda20	007fda20
+??$__copy_backward@PAVCTargetPoint@NPlayerTargeting@@PAV12@H@std@@YIPAVCTargetPoint@NPlayerTargeting@@PAV12@00ABUrandom_access_iterator_tag@0@PAH@Z	008076d0	008076d0
+?push_back@?$vector@VCTargetPoint@NPlayerTargeting@@V?$allocator@VCTargetPoint@NPlayerTargeting@@@std@@@std@@QAEXABVCTargetPoint@NPlayerTargeting@@@Z	00809970	00809970
+??$find_if@PAU?$pair@V?$CIntelligentPointer@VCThing@@@@J@std@@VCIsFirstElementEqualTo@?A0xee23666a@@@std@@YIPAU?$pair@V?$CIntelligentPointer@VCThing@@@@J@0@PAU10@0VCIsFirstElementEqualTo@?A0xee23666a@@@Z	0080e2a0	0080e2a0
+??RCThingFilter_IsThrownByExplosion@?A0xadee8dee@@QBE_NABVCThing@@@Z	0080e400	0080e400
+?GetMaxSize@?$CReplaceSerialise@VCOldFileFormatHeightMapCell6@@VCOldFileFormatHeightMapCell5@@@@SIJJJ@Z	00826560	008275b0
+?ForceReset@CAIBrain@@QAE_NAAVCBrainOutput@@@Z	0088ba40	008326a0
+?SetTrapAsActive@CGameScriptInterface@@UBEXABVCScriptThing@@_N@Z	00895130	00895130
+?GetPreviouslyWieldedRangedWeaponName@CGameScriptInterface@@UBE_NAAVCCharString@@@Z	00897630	00897630
+??0?$CIntelligentPointer@VCThingDeadCreature@@@@QAE@XZ	008fe971	008fe971
+??0?$CIntelligentPointer@VCVillageTaskTorch@@@@QAE@XZ	008fe995	008fe995
+??0?$CIntelligentPointer@VCVillageTaskPatrol@@@@QAE@XZ	008fe9a7	008fe9a7
+??0?$CIntelligentPointer@VCVillageTaskCarryCrate@@@@QAE@XZ	008fe9ef	008fe9ef
+??0?$CIntelligentPointer@VCVillageTaskCrowd@@@@QAE@XZ	008fea01	008fea01
+??0?$CIntelligentPointer@$$CBVCMessageEvent@@@@QAE@XZ	008fea13	008fea13
+??0?$CIntelligentPointer@$$CBVCMessageEvent@@@@QAE@PBVCMessageEvent@@@Z	0090ed40	0090ed40
+??0?$CIntelligentPointer@VCThingDeadCreature@@@@QAE@PAVCThingDeadCreature@@@Z	00936750	00936750
+??0?$CIntelligentPointer@VCVillageTaskTorch@@@@QAE@PAVCVillageTaskTorch@@@Z	0093e7e0	0093e7e0
+??0?$CIntelligentPointer@VCVillageTaskPatrol@@@@QAE@PAVCVillageTaskPatrol@@@Z	0093ed30	0093ed30
+??1CAIFilter_ShouldStillBeWorkingInWarehouse@@QAE@XZ	009439d0	009439d0
+??0?$CIntelligentPointer@VCVillageTaskCarryCrate@@@@QAE@PAVCVillageTaskCarryCrate@@@Z	00943a10	00943a10
+??0?$CIntelligentPointer@VCVillageTaskCarryCrate@@@@QAE@ABV0@@Z	00943a30	00943a30
+??$find_if@U?$_List_iterator@V?$CIntelligentPointer@VCThing@@@@U?$_Const_traits@V?$CIntelligentPointer@VCThing@@@@@std@@@std@@VCIsCookingPot@?A0x9f870b53@@@std@@YI?AU?$_List_iterator@V?$CIntelligentPointer@VCThing@@@@U?$_Const_traits@V?$CIntelligentPointer@VCThing@@@@@std@@@0@U10@0VCIsCookingPot@?A0x9f870b53@@@Z	00945fd0	00945a90
+??$find_if@U?$_List_iterator@V?$CIntelligentPointer@VCThing@@@@U?$_Const_traits@V?$CIntelligentPointer@VCThing@@@@@std@@@std@@VCIsSeatWithSpaceOwnedBy@?A0x22e742d7@@@std@@YI?AU?$_List_iterator@V?$CIntelligentPointer@VCThing@@@@U?$_Const_traits@V?$CIntelligentPointer@VCThing@@@@@std@@@0@U10@0VCIsSeatWithSpaceOwnedBy@?A0x22e742d7@@@Z	00946020	00945b10
+?WalkToPoint@CAIStateGroup_GoToPub@@IAE_NABVC3DVector@@ABVCRightHandedSet@@@Z	0094a6d0	0094a6d0
+??$HasEvent@VCIsEventOfTypeCreatedAfter@NEntityEvents@@@CTCEntityEvents@@QBE_NABVCIsEventOfTypeCreatedAfter@NEntityEvents@@@Z	00956650	00954c60
+??$GetEvent@$$CBVCEventHitBy@NEntityEvents@@V?$CFilter_Bind2@VCIsHitEventHitByShot@NEntityEvents@@VCIsEventCreatedAfter@2@@@@CTCEntityEvents@@QBE_NPAPBVCEventHitBy@NEntityEvents@@ABV?$CFilter_Bind2@VCIsHitEventHitByShot@NEntityEvents@@VCIsEventCreatedAfter@2@@@@Z	0095c680	0095a7d0
+??$GetEvent@$$CBVCEventHitBy@NEntityEvents@@V?$CFilter_Bind2@VCIsHitEventHitByMelee@NEntityEvents@@VCIsEventCreatedAfter@2@@@@CTCEntityEvents@@QBE_NPAPBVCEventHitBy@NEntityEvents@@ABV?$CFilter_Bind2@VCIsHitEventHitByMelee@NEntityEvents@@VCIsEventCreatedAfter@2@@@@Z	0095c720	0095a7d0
+?IsStillValid@CAIStateGroup_DeedReactionRoot@@UBE_NXZ	0095fed0	0095fed0
+?Cleanup@CAIStateGroup_ScorpionKing@@UAEXXZ	0097b780	0097b780
+??_GCThreadedFileManager@@UAEPAXI@Z	00991330	00991330
+??1CThreadedFileManager@@UAE@XZ	0098e690	00991330
+?GetRelativeFilePath@CAFile@@SI?AVCCharString@@ABV2@0@Z	00998570	00ae8810

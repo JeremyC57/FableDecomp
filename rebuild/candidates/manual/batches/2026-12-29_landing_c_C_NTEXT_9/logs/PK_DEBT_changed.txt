@@ -1,0 +1,2 @@
+0064f6dc no-home debt copy changed: ??0C2DVector@@QAE@MM@Z
+006f1bf0 no-home debt copy changed: ??E?$_Rb_tree_iterator@U?$pair@$$CB_KPAVCThingCreatureBase@@@std@@U?$_Nonconst_traits@U?$pair@$$CB_KPAVCThingCreatureBase@@@std@@@2@@std@@QAE?AU01@H@Z

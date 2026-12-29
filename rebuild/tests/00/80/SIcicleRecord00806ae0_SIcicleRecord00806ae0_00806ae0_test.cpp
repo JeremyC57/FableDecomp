@@ -1,13 +1,29 @@
-#include <cstdio>
-#include <cstdlib>
-#include <cstring>
-static char g_seq[64] = "";
-struct CBaseIntelligentPointer { virtual void v00() { } void* m_pItem; CBaseIntelligentPointer() { m_pItem = 0; std::strcat(g_seq, "b"); } void* GetPItem() const { return m_pItem; } void SetPItem(void* item) { m_pItem = item; std::strcat(g_seq, "s"); } };
-struct CIntelligentPointerA : CBaseIntelligentPointer { virtual void v00() { } CIntelligentPointerA() { } CIntelligentPointerA(const CIntelligentPointerA& o) : CBaseIntelligentPointer() { SetPItem(o.GetPItem()); } };
-struct CIntelligentPointerB : CBaseIntelligentPointer { virtual void v00() { } CIntelligentPointerB() { } CIntelligentPointerB(const CIntelligentPointerB& o) : CBaseIntelligentPointer() { SetPItem(o.GetPItem()); } };
-struct SIcicleRecord { CIntelligentPointerA m_pointer0; long m_8, m_c, m_10, m_14, m_18; SIcicleRecord() { } SIcicleRecord(const SIcicleRecord& o) : m_pointer0(o.m_pointer0), m_8(o.m_8), m_c(o.m_c), m_10(o.m_10), m_14(o.m_14), m_18(o.m_18) { } };
+// Links the row object: the copy constructor of NPlayerTargeting::CTargetPoint: a new pointer to the same thing, the other five words copied.
+#include <stdio.h>
+#include <string.h>
+#include <new>
+class CBaseObject;
+class CThing;
+class CBaseIntelligentPointer { public: CBaseIntelligentPointer(); virtual ~CBaseIntelligentPointer(); CBaseObject* GetPItem() const; void SetPItem(CBaseObject* item); CBaseObject* Item; };
+template<class T> class CIntelligentPointer : public CBaseIntelligentPointer { public: virtual ~CIntelligentPointer() {} };
+static int g_made, g_destroyed, g_get, g_set; static const void* g_gone[16]; static CBaseObject* g_goneItem; static unsigned long g_baseTable;
+CBaseIntelligentPointer::CBaseIntelligentPointer() { ++g_made; Item = 0; g_baseTable = *(unsigned long*)this; }
+CBaseIntelligentPointer::~CBaseIntelligentPointer() { g_goneItem = Item; if (g_destroyed < 16) g_gone[g_destroyed] = this; ++g_destroyed; }
+CBaseObject* CBaseIntelligentPointer::GetPItem() const { ++g_get; return Item; }
+void CBaseIntelligentPointer::SetPItem(CBaseObject* item) { ++g_set; Item = item; }
 
-int main() {
-    SIcicleRecord src; std::memset(&src, 0, sizeof src); int a, b; src.m_pointer0.m_pItem = &a; src.m_8 = 8; src.m_c = 12; src.m_10 = 16; src.m_14 = 20; src.m_18 = 24; (void)b; g_seq[0] = 0; SIcicleRecord dst(src); if (std::strcmp(g_seq, "bs") || dst.m_pointer0.m_pItem != &a || dst.m_8 != 8 || dst.m_c != 12 || dst.m_10 != 16 || dst.m_14 != 20 || dst.m_18 != 24) { std::printf("00806ae0_TEST FAIL\n"); return 1; }
-    std::printf("00806ae0_TEST PASS\n"); return 0;
+namespace NPlayerTargeting { class CTargetPoint { public: CTargetPoint(const CTargetPoint& other); unsigned long words[7]; }; }
+#define CHECK(x) if (!(x)) { printf("00806ae0_TEST FAIL line %d\n", __LINE__); return 1; }
+int main()
+{
+    unsigned long source[7] = { 0x11111111, 0x01230000, 2, 0x3f800000, 0x40000000, 0x40400000, 9 }, place[9], before[7];
+    memset(place, 0xCD, sizeof place); memcpy(before, source, sizeof before);
+    { CIntelligentPointer<CThing> pointer; g_made = g_destroyed = 0; }
+    g_destroyed = g_get = g_set = 0;
+    void* made = new (place) NPlayerTargeting::CTargetPoint(*(const NPlayerTargeting::CTargetPoint*)source);
+    CHECK(made == place && g_made == 1 && g_get == 1 && g_set == 1 && g_destroyed == 0)
+    CHECK(place[0] != g_baseTable && place[0] != 0x11111111 && place[0] != 0xCDCDCDCD && memcmp(place + 1, source + 1, 24) == 0)
+    CHECK(place[7] == 0xCDCDCDCD && place[8] == 0xCDCDCDCD && memcmp(source, before, sizeof before) == 0)
+    printf("00806ae0_TEST PASS\n");
+    return 0;
 }

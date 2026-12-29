@@ -4,7 +4,7 @@
 // Plan phase 3 (2026-11-04), C3DVector wave: the local C3DVector stand-in replaced by the shared engine/C3DVector.h (PDB C3DVector TPI 0x2783: public X/Y/Z at 0/4/8, size 12).
 // Callees: LowerBound @ 0x0040F020, CTCScriptedControl::IsActionListEmpty() const @ 0x007122C0, _ftol @ 0x00BFEA70,
 // CAIBrain::IsReadyToRunStateGroupWithHigherScriptPriorityThan(long, long) @ 0x0088BAC0, CTCScriptedControl::InterruptControl
-// @ 0x00713850, CBrainOutput::CBrainOutput @ 0x00835620, CAIBrain::ForceReset(CBrainOutput*) @ 0x0088BA40,
+// @ 0x00713850, CBrainOutput::CBrainOutput @ 0x00835620, CAIBrain::ForceReset(CBrainOutput&) @ 0x0088BA40,
 // CThingAICreature::UpdateAI @ 0x006D5D30, CThingAICreature::UpdateBrain @ 0x006D5A90, the movement component's slot 33 (+0x84),
 // CTCScriptedControl::Update @ 0x00713910, CTCLook::TrackNearestInterestingThing @ 0x00753840, ~CBrainOutput @ 0x006D60C0,
 // ~CBaseIntelligentPointer @ 0x00A01C10, operator delete @ 0x00BFE9BC.
@@ -14,59 +14,17 @@
 // called out of line on the scripted exit and inlined on the brain path (the inline-once band).
 // wfn2 WN2C (2026-12-01): UpdateAI respelled to its PDB declaration (protected, const CBrainOutput&, C3DVector&: the
 //   engine/CThingAICreature.h line under FABLE_RETAIL_AI_CREATURE_UPDATE_PASS29, NF544-1); the call sites pass the same addresses.
-// Layout: CBrainOutput from the landed 0x00835620 / 0x006D60C0 / 0x0093DDE0 models; retail CThing interface bitset +0x20,
+// Layout: CBrainOutput is the shared class of engine/campfire_types.h; retail CThing interface bitset +0x20,
 // CVectorMap +0x44; CThingAICreature movement component +0x60, Brain +0x1a8, flag byte +0x1c8 (descriptive).
 #include "fable_compiler.h"
 class CThing;
-class CBaseObject;
-class CBaseObjectPointer;
-#define FABLE_RETAIL_CINTELLIGENTPOINTER
-#include "engine/CIntelligentPointer.h"
-class CCreatureActionBase;
-struct SCountBlock {
-    long m_references;                          // +0x00
-    void (__fastcall* m_pfnDestroy)(CCreatureActionBase*);   // +0x04
-    CCreatureActionBase* m_pObject;             // +0x08
-};
-struct CCountedPointer_CCreatureActionBase {
-    CCreatureActionBase* m_pObject;             // +0x00
-    SCountBlock*         m_pCount;              // +0x04
-    FABLE_FORCEINLINE ~CCountedPointer_CCreatureActionBase()
-    {
-        if (m_pCount) {
-            --m_pCount->m_references;
-            if (m_pCount->m_references == 0) {
-                m_pCount->m_pfnDestroy(m_pCount->m_pObject);
-                delete m_pCount;
-            }
-        }
-        m_pObject = 0;
-        m_pCount = 0;
-    }
-};
-#include "engine/C3DVector.h"
-class CNavigationInput { public:
-    C3DVector Destination;                      // +0x00
-    float Proximity;                            // +0x0c
-    long MovementType;                          // +0x10
-    float Speed;                                // +0x14
-};
-class CBrainOutput { public:
-    unsigned long                       Types;            // +0x00
-    long                                LookFlags;        // +0x04
-    CNavigationInput                    NavigationInput;  // +0x08
-    CCountedPointer_CCreatureActionBase PAction;          // +0x20
-    C3DVector                           MoveToPos;        // +0x28
-    C3DVector                           LookAtPos;        // +0x34
-    CBaseIntelligentPointer             LookAtThing;      // +0x40
-    CBrainOutput();                             // 0x00835620
-    ~CBrainOutput();                            // 0x006D60C0 (body below, this TU)
-};
-inline CBrainOutput::~CBrainOutput()
-{
-}
-
 class CTCBase;
+#define FABLE_RETAIL_CTCBASE
+#define FABLE_RETAIL_CTHING
+#define FABLE_RETAIL_CINTELLIGENTPOINTER
+#define FABLE_RETAIL_CBRAINOUTPUT_ONLY
+#define FABLE_RETAIL_CBRAINOUTPUT_ACTION_CALLED_PASS24
+#include "engine/campfire_types.h"
 enum ETCInterfaceType { };                                   // CTCBase interface type (values unused here)
 namespace std { template <class T1, class T2> struct pair { T1 first; T2 second; }; }   // STLport 4.6 <utility>
 template <class K, class V> class CKeyPairCompareLess;
@@ -93,7 +51,7 @@ public:
 };
 class CAIBrain { public:
     bool IsReadyToRunStateGroupWithHigherScriptPriorityThan(long priority, long zone);   // 0x0088BAC0
-    bool ForceReset(CBrainOutput* output);      // 0x0088BA40
+    bool ForceReset(CBrainOutput& output);      // 0x0088BA40
 };
 struct CMovement {
     virtual void v00(); virtual void v01(); virtual void v02(); virtual void v03(); virtual void v04(); virtual void v05();
@@ -153,7 +111,7 @@ void CThingAICreature::UpdateMovement(float dt)
         }
         C3DVector destination;
         CBrainOutput output;
-        if (GetBrain()->ForceReset(&output) && UpdateAI(true, output, destination))
+        if (GetBrain()->ForceReset(output) && UpdateAI(true, output, destination))
             Movement->Move(&destination);
         control->Update();
         CTCLook* look;

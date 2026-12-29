@@ -46,6 +46,10 @@ class CTCStockItem : public CTCBase {
 public:
     static ETCInterfaceType __fastcall StatGetInterfaceType() { return TCI_STOCK_ITEM; }
     bool IsForSale() const { return ForSale; }
+#ifdef FABLE_RETAIL_CTCSTOCKITEM_SETPRICE_DECL
+    // Ego_r.pdb / FableWin.pdb ?SetPrice@CTCStockItem@@QAEXJ@Z (public). Declaration only.
+    void SetPrice(long price);                                           // 0x008ABBF0
+#endif
 #ifdef FABLE_RETAIL_CTCSTOCKITEM_GETSELLERSBANTER
     // Opt-in (ED2, 2026-12-23, row 0x007F4F40): Ego_r.pdb ?GetSellersBanter@CTCStockItem@@QAEKXZ. Declaration only.
     unsigned long GetSellersBanter();                                    // 0x007F4F40

@@ -1,43 +1,17 @@
+// Links the row object: CThingAICreature::GetWanderWithInformation gives bit 3 of the byte at +0x1C8.
 #include <stdio.h>
-
-struct CTCPhysicsStandard
+#include <string.h>
+class CThingAICreature { public: bool GetWanderWithInformation() const; };
+#define CHECK(x) if (!(x)) { printf("008300e0_TEST FAIL line %d\n", __LINE__); return 1; }
+int main()
 {
-    char pad[0x1c8];
-    unsigned char flags1c8;
-};
-
-bool __fastcall CTCPhysicsStandard_CanCollideWithLandscape(CTCPhysicsStandard* self, void* /*edx*/)
-{
-    unsigned char v = self->flags1c8;
-    v = v >> 3;
-    v = v & 1;
-    return v;
-}
-
-int main(void)
-{
-    CTCPhysicsStandard obj;
-    for (int i = 0; i < (int)sizeof(obj); i++)
-        ((char*)&obj)[i] = 0;
-
-    obj.flags1c8 = 0x00;
-    bool r0 = CTCPhysicsStandard_CanCollideWithLandscape(&obj, 0);
-
-    obj.flags1c8 = 0x08;
-    bool r1 = CTCPhysicsStandard_CanCollideWithLandscape(&obj, 0);
-
-    obj.flags1c8 = 0xF7;
-    bool r2 = CTCPhysicsStandard_CanCollideWithLandscape(&obj, 0);
-
-    obj.flags1c8 = 0xFF;
-    bool r3 = CTCPhysicsStandard_CanCollideWithLandscape(&obj, 0);
-
-    if (r0 == false && r1 == true && r2 == false && r3 == true)
-    {
-        printf("CANCOLLIDE_OK\n");
-        return 0;
+    static unsigned char thing[0x200];
+    for (int byte = 0; byte < 256; ++byte) {
+        memset(thing, ~byte, sizeof thing);
+        thing[0x1c8] = (unsigned char)byte;
+        bool answer = ((const CThingAICreature*)thing)->GetWanderWithInformation();
+        CHECK(*(unsigned char*)&answer == ((byte & 8) ? 1 : 0) && thing[0x1c8] == byte)
     }
-
-    printf("CANCOLLIDE_FAIL %d %d %d %d\n", (int)r0, (int)r1, (int)r2, (int)r3);
-    return 1;
+    printf("CANCOLLIDE_OK\n");
+    return 0;
 }

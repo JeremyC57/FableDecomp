@@ -12,35 +12,18 @@
 //   implicit derived destructor (base destructor only). The reset arm is the explicit GetPItem/SetPItem copy and the
 //   text-load arm calls the out-of-line operator= 0x004A9760; that arm ends in `return` (not `break`), which keeps the
 //   shrink-wrapped ebx saved across the traits destructor (`pop ebx` after it, as retail).
-class CBaseObject;
-class CDataOutputStream;
-class CMemoryDataInputStream;
-
 #define FABLE_RETAIL_CINTELLIGENTPOINTER
 #define FABLE_RETAIL_CINTELLIGENTPOINTER_ASSIGN_OUTOFLINE
-#include "engine/CIntelligentPointer.h"
-#include "engine/CPersistContext_TransferableComponent.h"   // vtable 0x0125E9D0
+#define FABLE_RETAIL_CPERSISTCONTEXT
+#define FABLE_RETAIL_CPERSISTTRAITS_CINTELLIGENTPOINTER_CTHING_BINARY
+#define FABLE_RETAIL_CPERSISTTRAITS_CINTELLIGENTPOINTER_CTHING_BINARYOUT_DECL
+#define FABLE_RETAIL_CDATAOUTPUTSTREAM
 class CThing;
-
-template <class T> struct CPersistTraits {
-    T DefaultVal;
-    void TransferBinaryOut(CDataOutputStream* stream, const T& value);      // 0x006C52D0 for this T
-    void TransferBinaryIn(CMemoryDataInputStream& stream, T& value);        // 0x006C8780 for this T
-};
-
-class CPersistContext { public:
-    unsigned char           _pad00[0x14];
-    bool                    UseDefaults;          // +0x14
-    unsigned char           _pad15[3];
-    long                    Mode;                 // +0x18
-    unsigned char           _pad1c[8];
-    CMemoryDataInputStream* PLoadStream;          // +0x24
-    CDataOutputStream*      PSaveStream;          // +0x28
-    protected: void CheckCRC(const char* name); public:              // 0x00404500
-    protected: void TransferObjectSaveText(const char* name, CPersistContext_TransferableComponentGenericType& item); public:   // 0x009BAD60
-    protected: void TransferObjectLoadText(const char* name, CPersistContext_TransferableComponentGenericType& item); public:   // 0x009BBA40
-    template <class T> void Transfer(const char* name, T& value, const T& defaultValue);
-};
+#include "engine/CIntelligentPointer.h"
+#include "engine/CDataOutputStream.h"
+#include "engine/CPersistContext.h"
+#include "engine/CPersistTraits.h"
+#include "engine/CPersistContext_TransferableComponent.h"
 
 template <class T>
 void CPersistContext::Transfer(const char* name, T& value, const T& defaultValue)
@@ -48,23 +31,23 @@ void CPersistContext::Transfer(const char* name, T& value, const T& defaultValue
     CheckCRC(name);
     CPersistTraits<T> traits;
     switch (Mode) {
-    case 4: {
+    case MODE_CLEAR: {
         CBaseObject* item = defaultValue.GetPItem();
         value.SetPItem(item);
         break;
     }
-    case 3:
-        traits.TransferBinaryOut(PSaveStream, value);
+    case MODE_SAVE_BINARY:
+        traits.TransferBinaryOut(*PSaveStream, value);
         break;
-    case 2:
+    case MODE_LOAD_BINARY:
         traits.TransferBinaryIn(*PLoadStream, value);
         break;
-    case 1: {
+    case MODE_SAVE_TEXT: {
         CPersistContext_TransferableComponent<T> item(value);
         TransferObjectSaveText(name, item);
         break;
     }
-    case 0: {
+    case MODE_LOAD_TEXT: {
         if (UseDefaults)
             value = defaultValue;
         CPersistContext_TransferableComponent<T> item(value);

@@ -1,0 +1,7 @@
+# leaf ?_M_push_back_aux_v@?$deque@U?$pair@VCCharString@@J@std@@V?$allocator@U?$pair@VCCharString@@J@std@@@2@@std@@IAEXABU?$pair@VCCharString@@J@2@@Z  source_a=yes  
+EQ	EQ	00405c10	b,c	pickany	5	5	n	n	??2@YAPAXIPAX@Z
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	??1?$pair@VCCharString@@J@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	4	-	n	n	?buffer_size@?$_Deque_base@U?$pair@VCCharString@@J@std@@V?$allocator@U?$pair@VCCharString@@J@std@@@2@@std@@SAIXZ
+NOADDR	NOADDR	-	-	pickany	23	-	n	n	?_M_set_node@?$_Deque_iterator_base@U?$pair@VCCharString@@J@std@@@std@@QAEXPAPAU?$pair@VCCharString@@J@2@@Z
+NOADDR	NOADDR	-	-	pickany	25	-	n	n	?allocate@?$allocator@U?$pair@VCCharString@@J@std@@@std@@QAEPAU?$pair@VCCharString@@J@2@IPBX@Z
+NOADDR	NOADDR	-	-	pickany	18	-	n	n	??$_Construct@U?$pair@VCCharString@@J@std@@U12@@std@@YAXPAU?$pair@VCCharString@@J@0@ABU10@@Z

@@ -1,34 +1,41 @@
+// Links the row object: std::__introsort_loop over things by their distance to a position: the median split until 16 are left, the heap for a depth of 0 with sort_heap supplied here.
 #include <stdio.h>
 #include <string.h>
-#ifndef _MSC_VER
-#define __fastcall
-#define NOINLINE __attribute__((noinline))
-#else
-#define NOINLINE __declspec(noinline)
-#endif
-class C3DVector { public: float X,Y,Z; C3DVector(float x=0,float y=0,float z=0):X(x),Y(y),Z(z) {} C3DVector(const C3DVector& p):X(p.X),Y(p.Y),Z(p.Z) {} C3DVector operator-(const C3DVector& p) const { return C3DVector(X-p.X,Y-p.Y,Z-p.Z); } float GetLengthSquared() const { return X*X+Y*Y+Z*Z; } };
-class CThing { public: const C3DVector& GetPosition() const; }; class CThingObject:public CThing {};
-class CThingCompare_NearestToPos { public: C3DVector Pos; template<class T> NOINLINE bool operator()(T* a,T* b) const { if(!a) return false; if(!b) return true; C3DVector da=a->GetPosition()-Pos; C3DVector db=b->GetPosition()-Pos; return da.GetLengthSquared()<db.GetLengthSquared(); } };
-typedef CThing* Element;
+class C3DVector { public: float X, Y, Z; };
+class CThing { public: C3DVector Pos; int id; const C3DVector& GetPos() const; };
+static int g_wrong, g_heaps, g_heapLen; const C3DVector& CThing::GetPos() const { return Pos; }
+static float Far(const CThing* t) { return t ? (t->Pos.X - 1) * (t->Pos.X - 1) + (t->Pos.Y - 2) * (t->Pos.Y - 2) + (t->Pos.Z - 3) * (t->Pos.Z - 3) : 1e9f; }
+class CThingCompare_NearestToPos { public: C3DVector Pos; CThingCompare_NearestToPos() { } CThingCompare_NearestToPos(const CThingCompare_NearestToPos& o) : Pos(o.Pos) { } };
 namespace std {
-template<class Iter,class Distance,class T,class Compare> NOINLINE void __fastcall __push_heap(Iter first,Distance hole,Distance top,T value,Compare comp) { Distance parent=(hole-1)/2; while(hole>top && comp(*(first+parent),value)) { *(first+hole)=*(first+parent); hole=parent; parent=(hole-1)/2; } *(first+hole)=value; }
-template<class Iter,class Distance,class T,class Compare> NOINLINE void __fastcall __adjust_heap(Iter first,Distance hole,Distance length,T value,Compare comp) { Distance top=hole; Distance secondChild=2*hole+2; while(secondChild<length) { if(comp(*(first+secondChild),*(first+secondChild-1))) --secondChild; *(first+hole)=*(first+secondChild); hole=secondChild; secondChild=2*(secondChild+1); } if(secondChild==length) { *(first+hole)=*(first+secondChild-1); hole=secondChild-1; } __push_heap(first,hole,top,value,comp); }
-template<class Iter,class Compare,class T,class Distance> void __fastcall __make_heap(Iter first,Iter last,Compare comp,T*,Distance*) { if(last-first<2) return; Distance length=last-first; Distance parent=(length-2)/2; while(true) { __adjust_heap(first,parent,length,T(*(first+parent)),comp); if(parent==0) return; --parent; } }
-template<class Iter,class T,class Compare> inline void __fastcall __unguarded_linear_insert(Iter last,T value,Compare comp) { Iter next=last; --next; while(comp(value,*next)) { *last=*next; last=next; --next; } *last=value; }
-template<class Iter,class T,class Compare> void __fastcall __unguarded_insertion_sort_aux(Iter first,Iter last,T*,Compare comp) { for(Iter i=first;i!=last;++i) __unguarded_linear_insert(i,T(*i),comp); }
-template<class T> inline T* copy_backward(T* first,T* last,T* result) { long bytes=(const char*)last-(const char*)first; if(bytes>0) memmove((char*)result-bytes,first,bytes); return result-(last-first); }
-template<class Iter,class Compare> void __fastcall __insertion_sort(Iter first,Iter last,Compare comp) { if(first==last) return; for(Iter i=first+1;i!=last;++i) { Element value=*i; if(comp(value,*first)) { copy_backward(first,i,i+1); *first=value; } else __unguarded_linear_insert(i,value,comp); } }
-template<class Iter,class Compare> void __fastcall __final_insertion_sort(Iter first,Iter last,Compare comp) { if(last-first>16) { __insertion_sort(first,first+16,comp); __unguarded_insertion_sort_aux(first+16,last,(Element*)0,comp); } else __insertion_sort(first,last,comp); }
-template<class T,class Compare> NOINLINE const T& __fastcall __median(const T& a,const T& b,const T& c,Compare comp) { if(comp(a,b)) { if(comp(b,c)) return b; else if(comp(a,c)) return c; else return a; } else if(comp(a,c)) return a; else if(comp(b,c)) return c; else return b; }
-template<class Iter,class T,class Compare> NOINLINE Iter __fastcall __unguarded_partition(Iter first,Iter last,T pivot,Compare comp) { while(true) { while(comp(*first,pivot)) ++first; --last; while(comp(pivot,*last)) --last; if(!(first<last)) return first; T value=*first; *first=*last; *last=value; ++first; } }
-template<class Iter,class Compare> NOINLINE void __fastcall sort_heap(Iter first,Iter last,Compare comp) { while(last-first>1) { --last; Element value=*last; *last=*first; __adjust_heap(first,0,int(last-first),value,comp); } }
-template<class Iter,class T,class Compare> NOINLINE void __fastcall __partial_sort(Iter first,Iter middle,Iter last,T*,Compare comp) { __make_heap(first,middle,comp,(T*)0,(int*)0); for(Iter i=middle;i<last;++i) if(comp(*i,*first)) { T value=*i; *i=*first; __adjust_heap(first,0,int(middle-first),value,comp); } sort_heap(first,middle,comp); }
-template<class Iter,class T,class Size,class Compare> void __fastcall __introsort_loop(Iter first,Iter last,T*,Size depth,Compare comp) { while(last-first>16) { if(depth==0) { __partial_sort(first,last,last,(T*)0,comp); return; } --depth; Iter cut=__unguarded_partition(first,last,T(__median(*first,*(first+(last-first)/2),*(last-1),comp)),comp); __introsort_loop(cut,last,(T*)0,depth,comp); last=cut; } }
+template<class I, class T, class N, class C> void __fastcall __introsort_loop(I first, I last, T* tag, N depth, C comp);
+template<class I, class C> void __fastcall sort_heap(I first, I last, C comp)
+{
+    int n = last - first; ++g_heaps; g_heapLen += n; if (comp.Pos.X != 1 || comp.Pos.Y != 2 || comp.Pos.Z != 3) ++g_wrong;
+    for (int i = 1; i < n; ++i) if (Far(first[(i - 1) / 2]) < Far(first[i])) ++g_wrong;     // a heap: the farthest thing first
+    for (int a = 0; a < n; ++a) for (int b = a + 1; b < n; ++b) if (Far(first[b]) < Far(first[a])) { CThing* t = first[a]; first[a] = first[b]; first[b] = t; }
 }
-
-template void __fastcall std::__introsort_loop<Element*,Element,int,CThingCompare_NearestToPos>(Element*,Element*,Element*,int,CThingCompare_NearestToPos);
-class TestThing:public CThing { public: C3DVector Position; TestThing(float x):Position(x,0,0) {} };
-static int positionCalls; const C3DVector& CThing::GetPosition() const { ++positionCalls; return static_cast<const TestThing*>(this)->Position; }
-int main() { CThingCompare_NearestToPos comp; comp.Pos=C3DVector(0,0,0); TestThing a(3),b(2),c(1); Element values[24]; for(int i=0;i<24;++i) values[i]=0;
-std::__introsort_loop(values,values+4,(Element*)0,2,comp); for(int k=0;k<24;++k) values[k]=0; std::__introsort_loop(values,values+24,(Element*)0,2,comp); std::__introsort_loop(values,values+24,(Element*)0,0,comp); for(int q=0;q<24;++q) if(values[q]) goto fail;
-std::__introsort_loop(values,values,(Element*)0,1,comp); puts("007a4140_TEST PASS"); return 0; fail: puts("007a4140_TEST FAIL"); return 1; }
+template void __fastcall sort_heap<CThing**, CThingCompare_NearestToPos>(CThing**, CThing**, CThingCompare_NearestToPos);
+}
+#define CHECK(x) if (!(x)) { printf("007a4140_TEST FAIL line %d\n", __LINE__); return 1; }
+int main()
+{
+    static CThing things[64]; CThing* list[66]; CThingCompare_NearestToPos comp; comp.Pos.X = 1; comp.Pos.Y = 2; comp.Pos.Z = 3; int n, order, depth, i, j;
+    for (n = 0; n <= 64; n += n < 18 ? 1 : 9) for (order = 0; order < 4; ++order) for (depth = 0; depth <= 12; depth += depth < 2 ? 1 : 10) {
+        g_heaps = g_heapLen = 0; list[0] = list[n + 1] = (CThing*)1; bool seen[64]; memset(seen, 0, sizeof seen);
+        for (i = 0; i < n; ++i) {
+            int k = order == 0 ? i : order == 1 ? n - i : order == 2 ? (i * 37 + 11) % 64 : i % 5;
+            things[i].Pos.X = 1.0f + (i % 3 == 0 ? k : 0); things[i].Pos.Y = 2.0f - (i % 3 == 1 ? k : 0); things[i].Pos.Z = 3.0f + (i % 3 == 2 ? k : 0); things[i].id = i; list[i + 1] = &things[i];
+        }
+        if (order == 2 && n > 20) { list[5] = 0; seen[4] = true; }                          // no thing: behind all others
+        std::__introsort_loop(list + 1, list + 1 + n, (CThing**)0, depth, comp);
+        CHECK(list[0] == (CThing*)1 && list[n + 1] == (CThing*)1)
+        for (i = 0; i < n; ++i) { CThing* t = list[i + 1]; if (t) { CHECK(!seen[t->id]) seen[t->id] = true; } for (j = i + 16; j < n; ++j) CHECK(Far(t) <= Far(list[j + 1])) }
+        for (i = 0; i < n; ++i) CHECK(seen[i])
+        if (n <= 16) { CHECK(g_heaps == 0) for (i = 0; i < n; ++i) CHECK(list[i + 1] == &things[i]) }
+        else if (depth == 0) { CHECK(g_heaps == 1 && g_heapLen == n) for (i = 1; i < n; ++i) CHECK(Far(list[i]) <= Far(list[i + 1])) }
+        else if (depth == 12) CHECK(g_heaps == 0)
+    }
+    CHECK(g_wrong == 0)
+    printf("007a4140_TEST PASS\n");
+    return 0;
+}

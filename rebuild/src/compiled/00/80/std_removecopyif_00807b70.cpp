@@ -1,6 +1,6 @@
 // std::remove_copy_if(NPlayerTargeting::CTargetPoint* first, NPlayerTargeting::CTargetPoint* last, NPlayerTargeting::CTargetPoint* result, CTargetPointIsNotEnemyOfThing pred) -- copy the target points whose thing is null, flagged dead or an enemy of pred.Thing to result; returns the new end
 // Flags: /Gr
-// Leaf: ??$remove_copy_if@PAUCTargetPoint@NPlayerTargeting@N00807b70@@PAU123@UCTargetPointIsNotEnemyOfThing@3@@N00807b70@@YIPAUCTargetPoint@NPlayerTargeting@0@PAU120@00UCTargetPointIsNotEnemyOfThing@0@@Z
+// Leaf: ??$remove_copy_if@PAVCTargetPoint@NPlayerTargeting@@PAV12@VCTargetPointIsNotEnemyOfThing@?A0x@@@std@@YIPAVCTargetPoint@NPlayerTargeting@@PAV12@00VCTargetPointIsNotEnemyOfThing@?A0x@@@Z
 // Link-first (strong-copy rows, 2026-12-22): 0x0076D2F0 is the static CTCEnemy::AreThingsEnemies (Ego_r.pdb, FableWin.pdb; engine/CTCEnemy.h), where
 //   the row declared one in its own namespace. CThing and CIntelligentPointer come from the shared headers.
 // Plan phase 4 (2026-11-05), C3DVector wave: the local C3DVector stand-in replaced by the shared engine/C3DVector.h (PDB C3DVector TPI 0x2783: public X/Y/Z at 0/4/8, size 12).
@@ -27,20 +27,12 @@
 #define FABLE_RETAIL_CTCENEMY_ARETHINGSENEMIES
 #include "fable_string.h"
 #include "engine/CThing.h"
-#include "engine/CIntelligentPointer.h"
 #include "engine/CTCEnemy.h"
-#include "engine/C3DVector.h"
-namespace N00807b70 {
-namespace NPlayerTargeting {
-struct CTargetPoint {                                     // 0x1c bytes
-    CIntelligentPointer<CThing> PThing;                   // +0x00
-    long Index;                                           // +0x08
-    C3DVector TargetingPosition;                          // +0x0C
-    long FrameRejected;                                   // +0x18
-};
-}
+#include "engine/NPlayerTargeting.h"
 using NPlayerTargeting::CTargetPoint;
-struct CTargetPointIsNotEnemyOfThing {                    // _anon_58ED6966::CTargetPointIsNotEnemyOfThing
+namespace {
+class CTargetPointIsNotEnemyOfThing {
+public:
     CThing* Thing;                                        // +0x0
     bool operator()(const CTargetPoint& tp) const
     {
@@ -48,6 +40,8 @@ struct CTargetPointIsNotEnemyOfThing {                    // _anon_58ED6966::CTa
             && !CTCEnemy::AreThingsEnemies(*Thing, *tp.PThing.Get());
     }
 };
+}
+namespace std {
 template <class _InputIter, class _OutputIter, class _Predicate>
 _OutputIter __fastcall remove_copy_if(_InputIter __first, _InputIter __last, _OutputIter __result, _Predicate __pred)
 {
@@ -58,5 +52,5 @@ _OutputIter __fastcall remove_copy_if(_InputIter __first, _InputIter __last, _Ou
         }
     return __result;
 }
-template CTargetPoint* __fastcall remove_copy_if<CTargetPoint*, CTargetPoint*, CTargetPointIsNotEnemyOfThing>(CTargetPoint*, CTargetPoint*, CTargetPoint*, CTargetPointIsNotEnemyOfThing);
+template CTargetPoint* __fastcall remove_copy_if(CTargetPoint*, CTargetPoint*, CTargetPoint*, CTargetPointIsNotEnemyOfThing);
 }

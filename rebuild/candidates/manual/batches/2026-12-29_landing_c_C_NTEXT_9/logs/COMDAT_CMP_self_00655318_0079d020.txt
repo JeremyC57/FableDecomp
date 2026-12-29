@@ -1,0 +1,9 @@
+selection	2	2	same
+size	31	32	DIFF
+value	0	0	same
+bytes	dc1b7f597519d014c520d43f8479a090ad0ab3a8	55fa00cd66976d1cd81934d7b20162eba87aa161	DIFF
+relocs	3	3	DIFF
+  reloc	+4	type 20	??0CBaseIntelligentPointer@@QAE@XZ
+  reloc	+10	type 6	??_7?$CIntelligentPointer@VCParticleEmitter@NParticleEngine@@@@6B@
+  reloc	+15	type 20	?SetPItem@CBaseIntelligentPointer@@QAEXPAVCBaseObject@@@Z
+DIFFERENT

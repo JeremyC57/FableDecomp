@@ -1,55 +1,38 @@
-// Behaviour test for 0x0088BA40 CAIBrain::ForceReset
-#include <cstdio>
-class CBrainOutput { public: int value; };
-class CAIStateGroupBase { public:
-    long ScriptAIPriority; bool Terminated; bool Enabled; bool runnable; int cleaned, activated, started;
-    CAIStateGroupBase(long p, bool e) : ScriptAIPriority(p), Terminated(false), Enabled(e), runnable(true), cleaned(0), activated(0), started(0) {}
-    void Terminate() { Terminated = true; }
-    void CleanupMain() { ++cleaned; }
-    bool IsEnabledAndRunnable() { return Enabled && runnable; }
-    void Activate() { ++activated; }
-    void OnStart() { ++started; }
-};
-struct CStateGroupEntry { long Key; CAIStateGroupBase* Group; };
-class CBrainUpdateZone { public: unsigned long UpdatePeriod; };
-class CAIBrain { public:
-    unsigned long frame; unsigned long long offset; CBrainUpdateZone* zones;
-    CStateGroupEntry* StateGroupBegin; CStateGroupEntry* StateGroupEnd;
-    CAIStateGroupBase* PActiveStateGroup; CAIStateGroupBase* PPendingStateGroup;
-    CBrainOutput Output; bool OutputValid; bool UpdatingStateGroup; CBrainUpdateZone* PCurrentUpdateZone; bool OnKillCalled;
-    int updates; int updatesUntilIdle; bool outputOnCleanup;
-    CAIBrain() : frame(0), offset(0), zones(0), StateGroupBegin(0), StateGroupEnd(0), PActiveStateGroup(0), PPendingStateGroup(0),
-        OutputValid(false), UpdatingStateGroup(false), PCurrentUpdateZone(0), OnKillCalled(false), updates(0), updatesUntilIdle(0), outputOnCleanup(false)
-    { Output.value = 0; }
-    void UpdateStateGroup() { ++updates; if (--updatesUntilIdle <= 0) UpdatingStateGroup = false; }
-    CBrainUpdateZone* GetUpdateZone(long zone) { return zone < 0 ? 0 : &zones[zone]; }
-    bool ForceReset(CBrainOutput* output)
-    {
-        bool copied = false;
-        if (PActiveStateGroup) {
-            if (!PActiveStateGroup->Terminated) PActiveStateGroup->Terminate();
-            while (UpdatingStateGroup) UpdateStateGroup();
-            OutputValid = false;
-            PActiveStateGroup->CleanupMain();
-            if (outputOnCleanup) OutputValid = true;     // the cleanup produced an output
-            if (OutputValid) { copied = OutputValid; *output = Output; }
-        }
-        PPendingStateGroup = 0;
-        PActiveStateGroup = 0;
-        return copied;
-    }
-};
+// Links the row object: CAIBrain::ForceReset(CBrainOutput&): ends the active state group, waits for its update, cleans it up and hands on the output that the clean-up left.
+#include <stdio.h>
+#include <string.h>
+class CBrainOutput { public: unsigned long words[18]; CBrainOutput& operator=(const CBrainOutput& other); };
+class CAIStateGroupBase { public: void Terminate(); void CleanupMain(); };
+static unsigned long g_brain[48], g_group[8], g_next[8];
+static char g_log[32]; static int g_n, g_left; static bool g_gives; static const void *g_from, *g_to; static CAIStateGroupBase* g_who;
+static unsigned char& Byte(int offset) { return ((unsigned char*)g_brain)[offset]; }
+static void Log(char c) { g_log[g_n++] = c; g_log[g_n] = 0; }
+CBrainOutput& CBrainOutput::operator=(const CBrainOutput& other) { Log('='); g_to = this; g_from = &other; memcpy(words, other.words, sizeof words); return *this; }
+void CAIStateGroupBase::Terminate() { Log('T'); g_who = this; ((unsigned char*)this)[0x10] = 1; }
+void CAIStateGroupBase::CleanupMain() { Log(Byte(0x8c) ? '!' : 'C'); g_who = this; if (g_gives) Byte(0x8c) = 1; }      // '!': the old output was still marked valid
+struct Table { virtual void s0() { Log('0'); } virtual void Update() { Log('U'); if (--g_left == 0) Byte(0x8d) = 0; } virtual void s2() { Log('2'); } };
+class CAIBrain { public: bool ForceReset(CBrainOutput& output); };
+static void Init(bool active, bool terminated, int updates, bool gives)
+{
+    static Table table; memset(g_brain, 0, sizeof g_brain); memset(g_group, 0, sizeof g_group); g_brain[0] = *(unsigned long*)&table;
+    for (int i = 0; i < 18; ++i) g_brain[17 + i] = 1000 + i;
+    g_brain[14] = active ? (unsigned long)g_group : 0; g_brain[15] = 77; g_brain[16] = (unsigned long)g_next; ((unsigned char*)g_group)[0x10] = terminated;
+    Byte(0x8c) = 1; Byte(0x8d) = updates != 0; g_left = updates; g_gives = gives; g_n = 0; g_log[0] = 0; g_who = 0;
+}
+#define CHECK(x) if (!(x)) { printf("0088ba40_TEST FAIL line %d\n", __LINE__); return 1; }
 int main()
 {
-    CAIStateGroupBase g(5, true), p(1, true);
-    CAIBrain b; b.PActiveStateGroup = &g; b.PPendingStateGroup = &p; b.UpdatingStateGroup = true; b.updatesUntilIdle = 2;
-    b.Output.value = 77; b.outputOnCleanup = true;
-    CBrainOutput out; out.value = 0;
-    bool r = b.ForceReset(&out);
-    bool ok = r && out.value == 77 && g.Terminated && g.cleaned == 1 && b.updates == 2 && b.PActiveStateGroup == 0 && b.PPendingStateGroup == 0;
-    CAIBrain c; c.PPendingStateGroup = &p; out.value = 1;
-    ok = ok && !c.ForceReset(&out) && out.value == 1 && c.PPendingStateGroup == 0;
-    if (!ok) { std::printf("0088ba40_TEST FAIL\n"); return 1; }
-    std::printf("0088ba40_TEST PASS\n");
+    CAIBrain* brain = (CAIBrain*)g_brain; CBrainOutput out; int i;
+    CHECK(sizeof(CBrainOutput) == 0x48)
+    memset(&out, 0, sizeof out); Init(true, false, 3, true);
+    CHECK(brain->ForceReset(out) && !strcmp(g_log, "TUUUC=") && g_who == (CAIStateGroupBase*)g_group && g_to == &out && g_from == g_brain + 17)
+    for (i = 0; i < 18; ++i) CHECK(out.words[i] == 1000u + i)
+    CHECK(g_brain[14] == 0 && g_brain[15] == 77 && g_brain[16] == 0 && Byte(0x8c) == 1 && Byte(0x8d) == 0)
+    memset(&out, 0, sizeof out); Init(true, true, 0, false);                       // already ended, no output from the clean-up
+    CHECK(!brain->ForceReset(out) && !strcmp(g_log, "C") && out.words[0] == 0 && g_brain[14] == 0 && g_brain[15] == 77 && g_brain[16] == 0 && Byte(0x8c) == 0)
+    Init(true, true, 1, true); CHECK(brain->ForceReset(out) && !strcmp(g_log, "UC="))
+    Init(false, false, 2, true);                                                   // no active group: only the waiting one is dropped
+    CHECK(!brain->ForceReset(out) && g_n == 0 && g_left == 2 && g_brain[14] == 0 && g_brain[16] == 0 && Byte(0x8c) == 1 && Byte(0x8d) == 1)
+    printf("0088ba40_TEST PASS\n");
     return 0;
 }

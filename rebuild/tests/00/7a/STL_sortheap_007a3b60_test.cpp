@@ -1,126 +1,41 @@
-#include <cstdio>
-#ifndef _MSC_VER
-#define __fastcall
-#endif
-
-// Model: things with positions, the nearest-to-position comparator and STLport's push / adjust heap; the heap is built
-// by repeated pushes, then sort_heap must leave the things nearest first.
-class C3DVector { public:
-    float X, Y, Z;
-    C3DVector() : X(0), Y(0), Z(0) { }
-    C3DVector(float x, float y, float z) : X(x), Y(y), Z(z) { }
-    C3DVector(const C3DVector& o) : X(o.X), Y(o.Y), Z(o.Z) { }
-};
-
-class CThing {
-public:
-    C3DVector Pos;
-    int       Id;
-};
-
-class CThingCompare_NearestToPos { public:
-    C3DVector Pos;
-    bool operator()(CThing* a, CThing* b) const
-    {
-        if (!a)
-            return false;
-        if (!b)
-            return true;
-        float ax = a->Pos.X - Pos.X, ay = a->Pos.Y - Pos.Y, az = a->Pos.Z - Pos.Z;
-        float bx = b->Pos.X - Pos.X, by = b->Pos.Y - Pos.Y, bz = b->Pos.Z - Pos.Z;
-        return ax * ax + ay * ay + az * az < bx * bx + by * by + bz * bz;
+// Links the row object: std::sort_heap over things by their distance to a position: the heap step is supplied here, the loop is the row's.
+#include <stdio.h>
+#include <string.h>
+class CThing { public: float X, Y, Z; int id; };
+class CThingCompare_NearestToPos { public: float X, Y, Z; bool operator()(const CThing* a, const CThing* b) const { return Far(a) < Far(b); }
+    float Far(const CThing* t) const { return (t->X - X) * (t->X - X) + (t->Y - Y) * (t->Y - Y) + (t->Z - Z) * (t->Z - Z); } };
+static int g_steps, g_wrong; static CThing** g_first; static int g_len;
+namespace std {
+template<class I, class C> void __fastcall sort_heap(I first, I last, C comp);
+template<class I, class N, class T, class C> void __fastcall __adjust_heap(I first, N hole, N len, T value, C comp)
+{
+    ++g_steps; if (first != g_first || hole != 0 || len != --g_len || comp.X != 1.0f || comp.Y != 2.0f || comp.Z != 3.0f) ++g_wrong;
+    for (;;) {
+        N child = 2 * hole + 1;
+        if (child >= len) break;
+        if (child + 1 < len && comp(first[child], first[child + 1])) ++child;
+        if (!comp(value, first[child])) break;
+        first[hole] = first[child]; hole = child;
     }
-};
-
-static int g_adjustCalls = 0;
-
-void __fastcall __push_heap(CThing** first, int holeIndex, int topIndex, CThing* val, CThingCompare_NearestToPos comp)
-{
-    int parent = (holeIndex - 1) / 2;
-    while (holeIndex > topIndex && comp(*(first + parent), val)) {
-        *(first + holeIndex) = *(first + parent);
-        holeIndex = parent;
-        parent = (holeIndex - 1) / 2;
-    }
-    *(first + holeIndex) = val;
+    first[hole] = value;
 }
-
-void __fastcall __adjust_heap(CThing** first, int holeIndex, int len, CThing* val, CThingCompare_NearestToPos comp)
-{
-    ++g_adjustCalls;
-    int topIndex = holeIndex;
-    int secondChild = 2 * holeIndex + 2;
-    while (secondChild < len) {
-        if (comp(*(first + secondChild), *(first + (secondChild - 1))))
-            secondChild--;
-        *(first + holeIndex) = *(first + secondChild);
-        holeIndex = secondChild;
-        secondChild = 2 * (secondChild + 1);
-    }
-    if (secondChild == len) {
-        *(first + holeIndex) = *(first + (secondChild - 1));
-        holeIndex = secondChild - 1;
-    }
-    __push_heap(first, holeIndex, topIndex, val, comp);
+template void __fastcall __adjust_heap<CThing**, int, CThing*, CThingCompare_NearestToPos>(CThing**, int, int, CThing*, CThingCompare_NearestToPos);
 }
-
-template <class _RandomAccessIterator, class _Tp, class _Compare, class _Distance>
-inline void __pop_heap(_RandomAccessIterator __first, _RandomAccessIterator __last, _RandomAccessIterator __result,
-                       _Tp __val, _Compare __comp, _Distance*)
-{
-    *__result = *__first;
-    __adjust_heap(__first, _Distance(0), _Distance(__last - __first), __val, __comp);
-}
-
-template <class _RandomAccessIterator, class _Tp, class _Compare>
-inline void __pop_heap_aux(_RandomAccessIterator __first, _RandomAccessIterator __last, _Tp*, _Compare __comp)
-{
-    __pop_heap(__first, __last - 1, __last - 1, _Tp(*(__last - 1)), __comp, (int*)0);
-}
-
-template <class _RandomAccessIterator, class _Compare>
-inline void pop_heap(_RandomAccessIterator __first, _RandomAccessIterator __last, _Compare __comp)
-{
-    __pop_heap_aux(__first, __last, (CThing**)0, __comp);
-}
-
-void __fastcall sort_heap(CThing** first, CThing** last, CThingCompare_NearestToPos comp)
-{
-    while (last - first > 1)
-        pop_heap(first, last--, comp);
-}
-
+#define CHECK(x) if (!(x)) { printf("007a3b60_TEST FAIL line %d\n", __LINE__); return 1; }
 int main()
 {
-    const int count = 7;
-    static const float xs[count] = { 5.0f, -1.0f, 9.0f, 3.0f, -7.0f, 0.5f, 2.0f };
-    CThing things[count];
-    CThing* heap[count];
-    CThingCompare_NearestToPos comp;
-    comp.Pos = C3DVector(0.0f, 0.0f, 0.0f);
-    for (int i = 0; i < count; ++i) {
-        things[i].Pos = C3DVector(xs[i], 1.0f, 0.0f);
-        things[i].Id = i;
-        heap[i] = &things[i];
-        __push_heap(heap, i, 0, heap[i], comp);
-    }
-
-    sort_heap(heap, heap + count, comp);
-
-    static const int expected[count] = { 5, 1, 6, 3, 0, 4, 2 };   // |x| 0.5, 1, 2, 3, 5, 7, 9
-    bool ok = g_adjustCalls == count - 1;
-    for (int i = 0; i < count; ++i)
-        ok = ok && heap[i]->Id == expected[i];
-
-    CThing* one[1] = { &things[0] };                     // a single element is left alone
-    g_adjustCalls = 0;
-    sort_heap(one, one + 1, comp);
-    ok = ok && g_adjustCalls == 0 && one[0] == &things[0];
-
-    if (!ok) {
-        std::printf("007a3b60_TEST FAIL\n");
-        return 1;
-    }
-    std::printf("007a3b60_TEST PASS\n");
+    CThing things[7]; CThing* heap[7]; int i;
+    static const float far_[7] = { 9, 7, 5, 3, 2, 4, 1 };                       // a heap: the farthest thing first
+    for (i = 0; i < 7; ++i) { things[i].X = 1.0f + far_[i]; things[i].Y = 2.0f; things[i].Z = 3.0f; things[i].id = i; heap[i] = &things[i]; }
+    CThingCompare_NearestToPos comp; comp.X = 1.0f; comp.Y = 2.0f; comp.Z = 3.0f;
+    g_first = heap; g_len = 7;
+    std::sort_heap(heap, heap + 7, comp);
+    static const int order[7] = { 6, 4, 3, 5, 2, 1, 0 };
+    for (i = 0; i < 7; ++i) CHECK(heap[i]->id == order[i])
+    CHECK(g_steps == 6 && g_wrong == 0 && g_len == 1)
+    heap[0] = &things[0]; heap[1] = &things[1]; g_len = 2; std::sort_heap(heap, heap + 2, comp); CHECK(heap[0] == &things[1] && heap[1] == &things[0] && g_steps == 7) heap[0] = &things[6];
+    std::sort_heap(heap, heap + 1, comp); std::sort_heap(heap, heap, comp);     // nothing to sort
+    CHECK(g_steps == 7 && heap[0] == &things[6])
+    printf("007a3b60_TEST PASS\n");
     return 0;
 }

@@ -8,29 +8,10 @@
 // Layout (Ego_r = retail): Morphs = CVectorMap {first +0, last +4, end_of_storage +8, Compare +0xC, Dirty +0xD}.
 // Shape: the mutable re-sort passes the 1-byte comparator by value and clears Dirty after the call; the range test is
 // `index >= 0` (signed) then `index < size()` (size_t, so `jae`), size() being the signed /0x2C pointer distance.
-enum EBodyLocation { BODY_LOCATION_NONE = 0 };
-
-namespace std {
-template <class A, class B> struct pair {
-    A first;
-    B second;
-};
-}
-
-template <class K, class V> class CKeyPairCompareLess { public:
-    bool operator()(const std::pair<K, V>& a, const std::pair<K, V>& b) const { return a.first < b.first; }
-};
-
-template <class K, class V, class C> class CVectorMap {
-public:
-    typedef std::pair<K, V> value_type;
-    value_type* First;                                       // +0x00
-    value_type* Last;                                        // +0x04
-    value_type* EndOfStorage;                                // +0x08
-    C           Compare;                                     // +0x0C
-    bool        Dirty;                                       // +0x0D
-    unsigned int size() const { return Last - First; }
-};
+#define FABLE_RETAIL_STLP_SORT_FASTCALL
+#define FABLE_RETAIL_CVECTORMAP_INSERT
+#include "engine/CVectorMap.h"
+enum EBodyLocation { BODY_LOCATION_NULL = 0 };
 
 class CWoundMorphs { public:
     class CEntry { public:                                          // 40 bytes
@@ -45,22 +26,14 @@ class CWoundMorphs { public:
         long          TotalDuration;
         float         PermanentScarStrength;
     };
-    typedef CKeyPairCompareLess<EBodyLocation, CEntry> TCompare;
-    typedef CVectorMap<EBodyLocation, CEntry, TCompare> TMap;
-    mutable TMap Morphs;                                     // +0x00
+    mutable CVectorMap<EBodyLocation, CEntry> Morphs;                                    // +0x00
     const CEntry* GetPWoundWithIndex(long index) const;
 };
 
-typedef std::pair<EBodyLocation, CWoundMorphs::CEntry> TWoundPair;
-void __fastcall sort(TWoundPair* first, TWoundPair* last, CWoundMorphs::TCompare comp);   // 0x007597C0
-
 const CWoundMorphs::CEntry* CWoundMorphs::GetPWoundWithIndex(long index) const
 {
-    if (Morphs.Dirty) {
-        sort(Morphs.First, Morphs.Last, Morphs.Compare);
-        Morphs.Dirty = false;
-    }
+    Morphs.Update();
     if (index >= 0 && index < Morphs.size())
-        return &Morphs.First[index].second;
+        return &Morphs[index].second;
     return 0;
 }

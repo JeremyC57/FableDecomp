@@ -38,6 +38,15 @@ protected:
     bool GetSeat(CThing* table = 0, const CCharString* seat_name = 0);      // 0x009482A0
     void FreeSeat();                                                        // 0x009486D0
     bool GetBar();                                                          // 0x009490D0
+#ifdef FABLE_RETAIL_CAISTATEGROUP_GOTOPUB_BARPOINT_DECLS
+    // Ego_r.pdb / FableWin.pdb ?WalkToPoint@CAIStateGroup_GoToPub@@IAE_NABVC3DVector@@ABVCRightHandedSet@@@Z and
+    // ?FreeBarPoint@CAIStateGroup_GoToPub@@IAEXXZ, ?GetPayPoint@CAIStateGroup_GoToPub@@IAE_NXZ, ?PayMoney@CAIStateGroup_GoToPub@@IAE_NXZ
+    // (protected). Declarations only.
+    bool WalkToPoint(const C3DVector& pos, const CRightHandedSet& rh_set);  // 0x0094A6D0
+    void FreeBarPoint();                                                    // 0x00949320
+    bool GetPayPoint();                                                     // 0x009492A0
+    bool PayMoney();                                                        // 0x0094A840
+#endif
 #ifdef FABLE_RETAIL_CAISTATEGROUP_GOTOPUB_UPDATE_PASS24
     bool ChooseAction(bool during_pub_time);
     bool Drink();

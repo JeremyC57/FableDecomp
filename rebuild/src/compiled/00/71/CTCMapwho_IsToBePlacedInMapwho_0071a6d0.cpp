@@ -1,49 +1,26 @@
-// CTCMapwho::IsToBePlacedInMapwho(const C3DVector& pos) -- a thing belongs in the mapwho when its position is inside the world map, or when the thing-map manager says its footprint overlaps map cells
-// Plan phase 3 (2026-11-04), C3DVector wave: the local C3DVector stand-in replaced by the shared engine/C3DVector.h (PDB C3DVector TPI 0x2783: public X/Y/Z at 0/4/8, size 12). Member accesses x/y/z respelled to the PDB X/Y/Z.
-// Retail: Fable.exe (TLC, VC7.1) function @ 0x0071A6D0, length 61 bytes.
-// Callees: the CTCBase world-map accessor @ 0x00686D20 (`[g_pMainGameComponent]+0x28`, `this` unused, called twice),
-// CWorldMap::IsPosInMap(const C3DVector&) @ 0x004FC600, CThingMapManager::IsOverlappingCells(CTCMapwho*, const C3DVector&)
-// @ 0x00637F40 (the manager at world map +0x10).
-// Layout: engine/CTCMapwho.h (PDB, 0x54 bytes); the methods sit on a layout-only extension because the generated header
-// declares no member functions. Shape: the position argument is pushed before the accessor call (arguments first, then the
-// object expression); the manager is taken into a local BEFORE the second call's argument pushes (a chained call pushes
-// first); `if (!f()) return false; return true;` gives retail's `test al,al ; setne al`.
-#define CTCMapwho CTCMapwhoLayout
+// CTCMapwho::IsToBePlacedInMapwho(const C3DVector& pos) const -- a thing belongs in the mapwho when its position is inside the world map, or when its place touches a thing map
+// Leaf: ?IsToBePlacedInMapwho@CTCMapwho@@QBE_NABVC3DVector@@@Z
+// Retail: Fable.exe (TLC, VC7.1) function @ 0x0071A6D0, length 61 bytes. Name: Ego_r.pdb and FableWin.pdb.
+// Callees: CTCBase::PeekWorldMap 0x00686D20 (called twice), CWorldMap::IsPosInMap 0x004FC600, NThingMap::CThingMapManager::IsToBePlacedInMapwho 0x00637F40 (the
+//   manager at world map +0x10).
+// Shape: the manager is taken into a local before the arguments of the second call are pushed; `if (!f()) return false; return true;` gives `test al,al ; setne al`.
+#define FABLE_RETAIL_CTCBASE
+#include "engine/CTCBase.h"
+#define FABLE_RETAIL_SCOPED_PTR
+#define FABLE_RETAIL_CWORLDMAP
+#define FABLE_RETAIL_CWORLDMAP_THINGMAPMANAGER
+#include "engine/CWorldMap.h"
+#define FABLE_RETAIL_CTHINGMAPMANAGER
+#include "engine/CThingMapManager.h"
+#define FABLE_RETAIL_CTCMAPWHO
 #include "engine/CTCMapwho.h"
-#undef CTCMapwho
-class CWorldMap;
 
-class CTCBase
-{
-protected:
-    const CWorldMap& PeekWorldMap() const;   // 0x00686D20
-};
-class CTCMapwho : public CTCBase, public CTCMapwhoLayout
-{
-};
-
-#include "engine/C3DVector.h"
-
-struct CThingMapManager {
-    bool IsOverlappingCells(CTCMapwho* mapwho, const C3DVector& pos);   // 0x00637F40
-};
-
-class CWorldMap { public:
-    unsigned char     _pad_0x00[0x10];
-    CThingMapManager* m_pThingMapManager;                               // +0x10
-    bool IsPosInMap(const C3DVector& pos) const;                              // 0x004FC600
-};
-
-struct CTCMapwhoMethods : CTCMapwho {
-    bool IsToBePlacedInMapwho(const C3DVector& pos);
-};
-
-bool CTCMapwhoMethods::IsToBePlacedInMapwho(const C3DVector& pos)
+bool CTCMapwho::IsToBePlacedInMapwho(const C3DVector& pos) const
 {
     if (PeekWorldMap().IsPosInMap(pos))
         return true;
-    CThingMapManager* manager = PeekWorldMap().m_pThingMapManager;
-    if (!manager->IsOverlappingCells(this, pos))
+    const NThingMap::CThingMapManager& manager = PeekWorldMap().GetThingMapManager();
+    if (!manager.IsToBePlacedInMapwho(*this, pos))
         return false;
     return true;
 }

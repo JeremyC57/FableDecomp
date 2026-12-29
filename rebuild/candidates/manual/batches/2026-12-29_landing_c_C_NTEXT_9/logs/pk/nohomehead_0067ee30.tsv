@@ -1,0 +1,5 @@
+??0random_access_iterator_tag@@QAE@XZ
+??RCIsHealth1GTHealth2@CDegradableDef@@QBE_NABVCDegradableInfo@@0@Z
+?__copy_backward@@YAPAVCDegradableInfo@@PAV1@00ABUrandom_access_iterator_tag@@PAH@Z
+?__linear_insert@@YAXPAVCDegradableInfo@@0V1@VCIsHealth1GTHealth2@CDegradableDef@@@Z
+?copy_backward@@YAPAVCDegradableInfo@@PAV1@00@Z

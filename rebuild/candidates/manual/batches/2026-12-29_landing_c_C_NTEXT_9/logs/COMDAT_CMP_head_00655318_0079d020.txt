@@ -1,0 +1,9 @@
+selection	2	2	same
+size	32	32	same
+value	0	0	same
+bytes	55fa00cd66976d1cd81934d7b20162eba87aa161	55fa00cd66976d1cd81934d7b20162eba87aa161	same
+relocs	3	3	same
+  reloc	+4	type 20	??0CBaseIntelligentPointer@@QAE@XZ
+  reloc	+11	type 6	??_7?$CIntelligentPointer@VCParticleEmitter@NParticleEngine@@@@6B@
+  reloc	+16	type 20	?SetPItem@CBaseIntelligentPointer@@QAEXPAVCBaseObject@@@Z
+IDENTICAL

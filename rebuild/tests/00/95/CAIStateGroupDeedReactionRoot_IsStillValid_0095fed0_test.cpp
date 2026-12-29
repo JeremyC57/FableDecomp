@@ -1,152 +1,70 @@
-// 0095fed0 behaviour test: CAIStateGroup_DeedReactionRoot::IsStillValid (control flow + counted-pointer release of the final.cpp body)
-#include "fable_compiler.h"
-#ifndef _MSC_VER
-#define __forceinline inline
-#endif
+// Links the row object: CAIStateGroup_DeedReactionRoot::IsStillValid: the thing must live, be the source of a virtual deed, and no pending deed of a more urgent reaction may wait.
 #include <stdio.h>
+#include <string.h>
+class CBaseObject;
+class CBaseIntelligentPointer { public: CBaseObject* GetPItem() const; void* table; CBaseObject* Item; };
+CBaseObject* CBaseIntelligentPointer::GetPItem() const { return Item; }
 
-class CTCHeroOpinionDeedLog;
-class CTCCreatureOpinionOfHero;
-static CTCHeroOpinionDeedLog* g_reactions;
-static CTCCreatureOpinionOfHero* g_opinion;
+struct Component { unsigned long words[8]; };
+struct Entry { long kind; void* component; };
+struct Thing {                                            // flags of the components at +0x20, their sorted map at +0x44
+    unsigned long words[128]; Entry entries[8];
+    void Init(long kind, void* component, void* other)
+    {
+        memset(this, 0, sizeof *this);
+        entries[0].kind = kind - 1; entries[0].component = other; entries[1].kind = kind; entries[1].component = component; entries[2].kind = kind + 1; entries[2].component = other;
+        words[17] = (unsigned long)entries; words[18] = (unsigned long)(entries + 3); words[19] = (unsigned long)(entries + 4);
+        words[8 + (kind >> 5)] |= 1UL << (kind & 31); ((unsigned char*)words)[0x91] = 0xFE;           // alive: bit 0 is clear
+    }
+    void Drop(long kind) { words[8 + (kind >> 5)] = ~(1UL << (kind & 31)); }    // every component of the word but this one
+    void Past(void* component) { entries[1].kind += 2; entries[2].kind += 2; entries[3].kind = 0; entries[3].component = component; }     // no entry of the kind: the end of the map is read
+    void Kill() { ((unsigned char*)words)[0x91] |= 1; }
+};
 
-class CThing { public:
-    unsigned char m_flags91;
-    bool hasReactions;
-    template<class T> FABLE_FORCEINLINE bool GetInterface(T** ppOut, long interfaceType)
-    {
-        if (interfaceType == 0x51 && hasReactions) { *ppOut = (T*)g_reactions; return true; }
-        if (interfaceType == 0x4f) { *ppOut = (T*)g_opinion; return true; }
-        return false;
-    }
-    template<class T> FABLE_FORCEINLINE bool GetInterface(T** ppOut, long interfaceType) const
-    {
-        if (interfaceType == 0x51 && hasReactions) { *ppOut = (T*)g_reactions; return true; }
-        return false;
-    }
-};
-struct CBaseIntelligentPointer {
-    CThing* m_pItem;
-    CThing* GetPItem() const { return m_pItem; }
-    const CThing* GetPItemConst() const { return GetPItem(); }
-};
-inline bool IS_THING_ALIVE(const CBaseIntelligentPointer& p)
+class CWorld; class COpinionDeed; class COpinionDeedEffectsDef; enum EOpinionDeedType { OPINION_DEED_NONE };
+template<class T> class CDefPointer { public: T* Object; CDefPointer(T* object) : Object(object) {} CDefPointer(const CDefPointer& other) : Object(other.Object) {} ~CDefPointer() {} };
+class CAIStateGroupBase { protected: const CWorld& PeekWorld() const; };
+class CAIStateGroup_DeedReactionRoot { public: virtual bool IsStillValid() const; };
+class CTCHeroOpinionDeedLog { public: CDefPointer<const COpinionDeedEffectsDef> PeekPDeedEffectsDef(EOpinionDeedType type) const; };
+class CTCCreatureOpinionOfHero { public: const COpinionDeed* GetHeadPendingDeed(); };
+struct Def { virtual void Other() {} virtual void Free() { ++freed; } long count; long words[18]; long priority; long freed; };
+static Def g_defs[4]; static unsigned long g_world[40], g_group[12]; static long g_deed[2]; static bool g_pending; static int g_asked, g_bad; static const void *g_log, *g_opinion;
+const CWorld& CAIStateGroupBase::PeekWorld() const { if ((void*)this != g_group) ++g_bad; return *(const CWorld*)g_world; }
+CDefPointer<const COpinionDeedEffectsDef> CTCHeroOpinionDeedLog::PeekPDeedEffectsDef(EOpinionDeedType type) const
 {
-    CThing* item = p.GetPItem();
-    return item != 0 && !(item->m_flags91 & 1);
+    if (this != g_log) ++g_bad; ++g_asked; if (type == 3) return CDefPointer<const COpinionDeedEffectsDef>((const COpinionDeedEffectsDef*)&g_defs[3]);
+    ++g_defs[type].count; return CDefPointer<const COpinionDeedEffectsDef>((const COpinionDeedEffectsDef*)&g_defs[type]);
 }
-class CPlayer { public:
-    CBaseIntelligentPointer CharacterThing;
-    const CBaseIntelligentPointer& GetCharacterThing() const { return CharacterThing; }
-};
-class CWorld { public: CPlayer* PMainPlayer; };
-
-static int g_deletes, g_liveObjects;
-struct CIVCountedObject {
-    long IVRefCount;
-    void Delete() { ++g_deletes; --g_liveObjects; }
-    long Release() { return --IVRefCount; }
-};
-template<class T> class CDefPointer { public:
-    T* m_pObject;
-    CDefPointer(T* o) : m_pObject(o) { }
-    CDefPointer(const CDefPointer& o) : m_pObject(o.m_pObject) { if (m_pObject) ++m_pObject->IVRefCount; }
-    ~CDefPointer() { if (m_pObject) { T* p = m_pObject; if (p->Release() == 0) p->Delete(); m_pObject = 0; } }
-    T* operator->() const { return m_pObject; }
-};
-class COpinionDeedEffectsDef : public CIVCountedObject { public: long Priority; };
-
-static COpinionDeedEffectsDef g_infos[4];
-static int g_infoCalls;
-class CTCHeroOpinionDeedLog { public:
-    long priorities[8];
-    CDefPointer<COpinionDeedEffectsDef> GetDeedEffectsDef(long type) const
-    {
-        COpinionDeedEffectsDef* info = &g_infos[g_infoCalls++];
-        info->IVRefCount = 1; info->Priority = priorities[type]; ++g_liveObjects;
-        return CDefPointer<COpinionDeedEffectsDef>(info);
-    }
-};
-class COpinionDeed { public: long Type; };
-class CTCCreatureOpinionOfHero { public:
-    COpinionDeed* head;
-    COpinionDeed* GetHeadPendingDeed() { return head; }
-};
-class CAIBrain { public: CThing* Creature; };
-static CWorld g_world;
-class CAIStateGroupBase { public:
-    CAIBrain* PBrain;
-    CWorld* GetPThingWorld() const { return &g_world; }
-};
-struct CAIStateGroup_DeedReactionRoot : CAIStateGroupBase {
-    CBaseIntelligentPointer Reactee;
-    long DeedType;
-    bool OnlyReactToHero;
-    bool IsStillValid() const;
-};
-
-bool CAIStateGroup_DeedReactionRoot::IsStillValid() const
-{
-    CThing* hero = GetPThingWorld()->PMainPlayer->GetCharacterThing().GetPItem();
-    if (IS_THING_ALIVE(Reactee) && (!OnlyReactToHero || hero == Reactee.GetPItem() || hero == 0)) {
-        CTCHeroOpinionDeedLog* reactions;
-        if (Reactee.GetPItemConst()->GetInterface(&reactions, 0x51)) {
-            CTCCreatureOpinionOfHero* opinion;
-            PBrain->Creature->GetInterface(&opinion, 0x4f);
-            COpinionDeed* deed = opinion->GetHeadPendingDeed();
-            if (deed && deed->Type != DeedType && reactions->GetDeedEffectsDef(deed->Type)->Priority < reactions->GetDeedEffectsDef(DeedType)->Priority)
-                return false;
-        }
-        return true;
-    }
-    return false;
-}
-
-static int g_fail;
-static void Check(const char* name, bool cond) { if (!cond) { printf("FAIL %s\n", name); g_fail = 1; } }
-
+const COpinionDeed* CTCCreatureOpinionOfHero::GetHeadPendingDeed() { if (this != g_opinion) ++g_bad; return g_pending ? (const COpinionDeed*)g_deed : 0; }
+#define CHECK(x) if (!(x)) { printf("0095fed0_TEST FAIL line %d\n", __LINE__); return 1; }
 int main()
 {
-    CTCHeroOpinionDeedLog reactions;
-    for (int i = 0; i < 8; ++i) reactions.priorities[i] = i * 10;
-    g_reactions = &reactions;
-    CTCCreatureOpinionOfHero opinion; opinion.head = 0; g_opinion = &opinion;
-    CThing creature; creature.m_flags91 = 0; creature.hasReactions = false;
-    CThing heroThing; heroThing.m_flags91 = 0; heroThing.hasReactions = true;
-    CThing other; other.m_flags91 = 0; other.hasReactions = true;
-    CPlayer player; player.CharacterThing.m_pItem = &heroThing;
-    g_world.PMainPlayer = &player;
-    CAIBrain brain; brain.Creature = &creature;
-    CAIStateGroup_DeedReactionRoot g; g.PBrain = &brain; g.DeedType = 3; g.OnlyReactToHero = false;
-    COpinionDeed deed;
-
-#define RESET() (g_infoCalls = 0, g_deletes = 0, g_liveObjects = 0)
-    RESET(); g.Reactee.m_pItem = 0;
-    Check("no reactee", !g.IsStillValid() && g_infoCalls == 0);
-    RESET(); g.Reactee.m_pItem = &other; other.m_flags91 = 1;
-    Check("dead reactee", !g.IsStillValid());
-    other.m_flags91 = 0;
-    RESET(); opinion.head = 0;
-    Check("alive, no pending deed", g.IsStillValid() && g_infoCalls == 0);
-    RESET(); g.OnlyReactToHero = true; g.Reactee.m_pItem = &other;
-    Check("hero-only, reactee not hero", !g.IsStillValid());
-    RESET(); g.Reactee.m_pItem = &heroThing;
-    Check("hero-only, reactee is hero", g.IsStillValid());
-    RESET(); player.CharacterThing.m_pItem = 0; g.Reactee.m_pItem = &other;
-    Check("hero-only, no hero", g.IsStillValid());
-    player.CharacterThing.m_pItem = &heroThing; g.OnlyReactToHero = false;
-    RESET(); other.hasReactions = false; deed.Type = 7; opinion.head = &deed;
-    Check("no reactions interface", g.IsStillValid() && g_infoCalls == 0);
-    other.hasReactions = true;
-    RESET(); deed.Type = 3;
-    Check("same deed type", g.IsStillValid() && g_infoCalls == 0);
-    RESET(); deed.Type = 1;   // pending priority 10 < reacted 30 -> invalid
-    Check("lower-priority pending deed", !g.IsStillValid() && g_infoCalls == 2 && g_deletes == 2 && g_liveObjects == 0);
-    RESET(); deed.Type = 7;   // pending priority 70 >= reacted 30 -> still valid
-    Check("higher-priority pending deed", g.IsStillValid() && g_infoCalls == 2 && g_deletes == 2 && g_liveObjects == 0);
-    RESET(); reactions.priorities[5] = 30; deed.Type = 5;   // equal -> still valid
-    Check("equal priority", g.IsStillValid() && g_deletes == 2);
-    if (g_fail) return 1;
+    Component log, opinion, other; static Thing hero, creature, second; static unsigned long manager[0x800 / 4]; unsigned long brain[8];
+    CHECK((char*)&g_defs[0].priority - (char*)&g_defs[0] == 0x50)
+    hero.Init(0x51, &log, &other); creature.Init(0x4f, &opinion, &other); second.Init(0x51, &log, &other); g_log = &log; g_opinion = &opinion;
+    memset(brain, 0, sizeof brain); brain[6] = (unsigned long)&creature; g_group[1] = (unsigned long)brain; g_group[6] = (unsigned long)&hero; g_group[7] = 1;
+    g_world[0x74 / 4] = (unsigned long)manager; manager[0x718 / 4] = (unsigned long)&hero;
+    const CAIStateGroup_DeedReactionRoot* self = (const CAIStateGroup_DeedReactionRoot*)g_group;
+#define VALID self->CAIStateGroup_DeedReactionRoot::IsStillValid()
+    g_defs[1].priority = 5; g_defs[2].priority = 4; g_defs[3].priority = 9; for (int i = 0; i < 4; ++i) g_defs[i].count = 1;
+    CHECK(VALID && g_asked == 0)                                                // no deed waits
+    g_pending = true; g_deed[0] = 1; CHECK(VALID && g_asked == 0)               // the same deed
+    g_deed[0] = 2; CHECK(!VALID && g_asked == 2)                                // a more urgent one: a lower number
+    g_defs[2].priority = 5; CHECK(VALID && g_asked == 4)
+    g_defs[2].priority = 6; CHECK(VALID && g_asked == 6)
+    CHECK(g_defs[1].count == 1 && g_defs[2].count == 1 && g_defs[1].freed == 0 && g_defs[2].freed == 0)
+    g_deed[0] = 3; CHECK(VALID && g_asked == 8 && g_defs[3].count == 0 && g_defs[3].freed == 1)     // the last holder gives the def back
+    g_defs[2].priority = 4; g_defs[3].count = 1; g_group[7] = 3; g_deed[0] = 2; g_defs[3].priority = 1; CHECK(VALID && g_defs[3].freed == 2 && g_defs[2].count == 1)
+    g_group[7] = 1;
+    ((unsigned char*)g_group)[0x24] = 1; CHECK(!VALID)                          // a virtual deed of the source: goes on to the waiting deed
+    g_pending = false; CHECK(VALID)
+    manager[0x718 / 4] = (unsigned long)&second; CHECK(!VALID)                  // another source
+    manager[0x718 / 4] = 0; CHECK(VALID)
+    manager[0x718 / 4] = (unsigned long)&second; ((unsigned char*)g_group)[0x24] = 0; CHECK(VALID)
+    g_pending = true; CHECK(!VALID) hero.Drop(0x51); CHECK(VALID)               // no log: nothing to compare
+    hero.Init(0x51, &log, &other); hero.Past(&log); creature.Past(&opinion); CHECK(!VALID)      // no entry of the kind: the end of the map is read
+    hero.Kill(); CHECK(!VALID)
+    g_group[6] = 0; CHECK(!VALID && g_bad == 0)
     printf("0095fed0_TEST PASS\n");
     return 0;
 }

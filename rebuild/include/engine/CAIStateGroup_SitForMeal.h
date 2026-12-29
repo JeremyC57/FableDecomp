@@ -10,6 +10,12 @@ class CAIStateGroup_SitForMeal : public CAIStateGroup_UsesSeat {
 private:
     bool GetFoodFromCookingPot();
     bool IsMealTime() const;
+#ifdef FABLE_RETAIL_CAISTATEGROUP_SITFORMEAL_GETPCOOKINGPOT_DECLS
+    // Ego_r.pdb / FableWin.pdb ?GetPCookingPot@CAIStateGroup_SitForMeal@@ABEPAVCThing@@XZ and
+    // ?GetPFreeChair@CAIStateGroup_SitForMeal@@ABEPAVCThingObject@@XZ (private). Declarations only.
+    CThing* GetPCookingPot() const;                                       // 0x00945A90
+    class CThingObject* GetPFreeChair() const;                            // 0x00945B10
+#endif
     CIntelligentPointer<CThing> PPot;
     long ActionPointIndex;
     bool HoldingBowl;

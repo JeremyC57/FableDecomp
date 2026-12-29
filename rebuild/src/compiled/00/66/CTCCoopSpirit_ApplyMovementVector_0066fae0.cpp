@@ -1,21 +1,19 @@
-struct C3DVector_0066fae0
-{
-    unsigned long x;
-    unsigned long y;
-    unsigned long z;
-};
+// CTCCoopSpirit::ApplyMovementVector(const C3DVector&) -- keeps the movement of this frame (MovementVector, +0x18).
+// Leaf: ?ApplyMovementVector@CTCCoopSpirit@@QAEXABVC3DVector@@@Z
+// Retail: Fable.exe (TLC, VC7.1) @ 0x0066FAE0. Name: Ego_r.pdb and FableWin.pdb.
+#define FABLE_RETAIL_DEF_CLASS_BASE
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_CINTELLIGENTPOINTER
+#define FABLE_RETAIL_CTHING
+#define FABLE_RETAIL_CTCBASE
+#define FABLE_RETAIL_CTCCOOPSPIRIT_INTERFACE
+#define FABLE_RETAIL_CTCCOOPSPIRIT_SCORE_MOVEMENT_DECL
+#include "fable_compiler.h"
+#include "fable_string.h"
+#include "engine/CThing.h"
+#include "engine/CTCCoopSpirit.h"
 
-struct CTCCoopSpirit_0066fae0
+void CTCCoopSpirit::ApplyMovementVector(const C3DVector& vector)
 {
-    unsigned char prefix[0x18];
-    C3DVector_0066fae0 movement;
-};
-
-extern "C" void __fastcall
-CTCCoopSpirit_ApplyMovementVector_0066fae0(
-    CTCCoopSpirit_0066fae0* self,
-    void*,
-    const C3DVector_0066fae0* movement)
-{
-    self->movement = *movement;
+    MovementVector = vector;
 }

@@ -62,10 +62,22 @@ template <class T, class TOld> void CReplaceSerialise<T, TOld>::ReadFromFile(CAF
     delete[] buffer;
 }
 #pragma pack(push, 1)
-class COldFileFormatHeightMapCell6 {
+class COldFileFormatHeightMapCell5;
+class COldFileFormatHeightMapCell6;
+template <> long __fastcall CReplaceSerialise<COldFileFormatHeightMapCell6, COldFileFormatHeightMapCell5>::GetMaxSize(long version, long size);   // 0x00826560
+class COldFileFormatHeightMapCell6 : public CReplaceSerialise<COldFileFormatHeightMapCell6, COldFileFormatHeightMapCell5> {
 public:
     enum { VERSION = 6 };
-    static long __fastcall GetMaxSize(long version, long size);                 // 0x00826560 (CReplaceSerialise<Cell6,Cell5>)
+    float Height;                                                               // +0x05
+    unsigned char TextureBlendAlpha;                                            // +0x09
+    unsigned char EngineTheme[3];                                               // +0x0A
+    unsigned char EngineBlend[2];                                               // +0x0D
+    unsigned char Passable;                                                     // +0x0F
+    unsigned char CameraPassable;                                               // +0x10
+    signed char SoundLayerPaletteIndex;                                         // +0x11
+    signed char MinimapZone;                                                    // +0x12
+    bool ShorePoint;                                                            // +0x13
+    bool NavPreferred;                                                          // +0x14
 };
 class CFileFormatHeightMapCell : public CReplaceSerialise<CFileFormatHeightMapCell, COldFileFormatHeightMapCell6> {
 public:

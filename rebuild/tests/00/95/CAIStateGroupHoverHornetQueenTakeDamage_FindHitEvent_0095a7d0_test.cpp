@@ -1,155 +1,53 @@
-// Behaviour test for 0095a7d0: body copied from src/0095a7d0.cpp (CAIStateGroup_HoverHornetQueenTakeDamage::FindHitEvent), callees stubbed.
-#include "fable_compiler.h"
-#include <cstdio>
-#include <cstring>
-static int fails = 0;
-#define CHECK(c) do { if (!(c)) { ++fails; printf("FAIL %d: %s\n", __LINE__, #c); } } while (0)
-class CTCBase;
-class CThing;
-class CWorld;
-class CThingAICreature;
-struct CInterfaceMap {
-    struct SEntry { long type; CTCBase* component; };
-    SEntry* first;
-    SEntry* last;
-    SEntry* LowerBound(const long* type) const;
-};
-CInterfaceMap::SEntry* CInterfaceMap::LowerBound(const long* type) const
-{
-    SEntry* it = first;
-    int len = int(last - first);
-    while (len > 0) {
-        int half = len / 2;
-        SEntry* middle = it + half;
-        if (middle->type < *type) {
-            it = middle + 1;
-            len = len - half - 1;
-        } else
-            len = half;
-    }
-    return it;
-}
-class CThing { public:
-    unsigned char _pad0[0x20];
-    unsigned long m_presentBits[9];
-    CInterfaceMap m_interfaces;
-    unsigned char _pad1[0x45];
-    unsigned char m_flags91;
-    unsigned long HasTC(long interfaceType) const
+// Links the row object: CAIStateGroup_HoverHornetQueenTakeDamage::FindHitEvent asks the event component (kind 0x42) first for a shot, then for a melee hit, both from two frames after the last hit.
+#include <stdio.h>
+#include <string.h>
+struct Component { unsigned long words[8]; };
+struct Entry { long kind; void* component; };
+struct Thing {                                            // flags of the components at +0x20, their sorted map at +0x44
+    unsigned long words[128]; Entry entries[4];
+    void Init(long kind, void* component, void* other)
     {
-        return m_presentBits[interfaceType >> 5] & (1UL << (interfaceType & 31));
+        memset(this, 0, sizeof *this);
+        entries[0].kind = kind - 1; entries[0].component = other; entries[1].kind = kind; entries[1].component = component; entries[2].kind = kind + 1; entries[2].component = other;
+        words[17] = (unsigned long)entries; words[18] = (unsigned long)(entries + 3); words[19] = (unsigned long)(entries + 4);
+        words[8 + (kind >> 5)] |= 1UL << (kind & 31); ((unsigned char*)words)[0x91] = 0xFE;           // alive: bit 0 is clear
     }
-    template<class T> FABLE_FORCEINLINE bool GetInterface(T** ppOut, long interfaceType)
-    {
-        if (m_presentBits[interfaceType >> 5] & (1UL << (interfaceType & 31))) {
-            long type = interfaceType;
-            CInterfaceMap* map = &m_interfaces;
-            CInterfaceMap::SEntry* it = map->LowerBound(&type);
-            if (it == map->last || interfaceType < it->type)
-                it = map->last;
-            *ppOut = (T*)it->component;
-            return true;
-        }
-        return false;
-    }
+    void Drop(long kind) { words[8 + (kind >> 5)] = ~(1UL << (kind & 31)); }    // every component of the word but this one
+    void Past(void* component) { entries[1].kind += 2; entries[2].kind += 2; entries[3].kind = 0; entries[3].component = component; }     // no entry of the kind: the end of the map is read
+    void Kill() { ((unsigned char*)words)[0x91] |= 1; }
 };
-struct CBaseIntelligentPointer {
-    virtual void v00() {}
-    CThing* m_pItem;
-    CThing* GetPItem() const { return m_pItem; }
-};
-class CAIBrain { public: unsigned char _pad[0x18]; CThing* PCreature; };
-static CWorld* g_world = 0; static int g_getPWorld = 0;
-class CAIStateGroupBase { public:
-    virtual ~CAIStateGroupBase() {}
-    virtual void v01() {} virtual void v02() {} virtual void v03() {} virtual void v04() {} virtual void v05() {}
-    virtual void v06() {} virtual void v07() {} virtual void v08() {}
-    virtual void Cleanup() {}
-    virtual void OnReplace() {}
-    virtual bool IsRunnable() { return false; }
-    virtual void Update() {}
-    virtual void v13() {}
-    virtual long GetTimeToInitiate() { return 0; }
-    virtual void v15() {} virtual void v16() {} virtual void v17() {}
-    CAIBrain* PBrain;
-    long ScriptAIPriority;
-    void* Name_PStringData;
-    unsigned char Terminated;
-    unsigned char Priority;
-    unsigned char Enabled;
-    unsigned char _pad_0x13;
-    CWorld* GetPWorld() { ++g_getPWorld; return g_world; }
-};
-template<class A, class B> class CFilter_Bind2 { public:
-    const A* m_pFirst;
-    const B* m_pSecond;
-    CFilter_Bind2(const A& a, const B& b) : m_pFirst(&a), m_pSecond(&b) { }
-};
-template<class A, class B> inline CFilter_Bind2<A, B> operator&&(const A& a, const B& b) { return CFilter_Bind2<A, B>(a, b); }
-static void MakeThing(CThing& t, CInterfaceMap::SEntry* entries, long type, CTCBase* component)
-{
-    memset(&t, 0, sizeof(t));
-    entries[0].type = type; entries[0].component = component; entries[1].type = 0x100;
-    t.m_interfaces.first = entries; t.m_interfaces.last = entries + 2;
-    t.m_presentBits[type >> 5] |= 1UL << (type & 31);
-}
-namespace NEntityEvents {
-    class CEventHitBy;
-    struct CIsHitEventHitByRanged { CIsHitEventHitByRanged() { } };
-    class CIsHitEventHitByMelee { public: CIsHitEventHitByMelee() { } };
-    class CIsEventCreatedAfter { public:
-        long m_frame;
-        CIsEventCreatedAfter(long frame) : m_frame(frame) { }
-    };
-}
+
+template<class A, class B> class CFilter_Bind2 { public: const A* F1; const B* F2; };
+namespace NEntityEvents { class CEventHitBy; class CIsHitEventHitByShot {}; class CIsHitEventHitByMelee {}; class CIsEventCreatedAfter { public: long Frame; }; }
 using namespace NEntityEvents;
-typedef CFilter_Bind2<CIsHitEventHitByRanged, CIsEventCreatedAfter> CRangedHitFilter;
-typedef CFilter_Bind2<CIsHitEventHitByMelee, CIsEventCreatedAfter> CMeleeHitFilter;
-static bool g_ranged = false, g_melee = false; static int g_rangedCalls = 0, g_meleeCalls = 0; static long g_rangedFrame = 0, g_meleeFrame = 0;
-class CTCEntityEvents { public:
-    bool GetEvent(const CEventHitBy** ppEvent, const CRangedHitFilter& filter) { ++g_rangedCalls; g_rangedFrame = filter.m_pSecond->m_frame; return g_ranged; }
-    bool GetEvent(const CEventHitBy** ppEvent, const CMeleeHitFilter& filter) { ++g_meleeCalls; g_meleeFrame = filter.m_pSecond->m_frame; return g_melee; }
-};
-struct CAIStateGroup_HoverHornetQueenTakeDamage : CAIStateGroupBase {
-    unsigned char _pad14[8];
-    bool LashOut;
-    bool bIsRangeAttack;
-    unsigned char _pad1e[2];
-    long RangeAttackCount;
-    long FrameOfLastHit;
-    bool FindHitEvent();
-};
-bool CAIStateGroup_HoverHornetQueenTakeDamage::FindHitEvent()
+static int g_shots, g_melees, g_bad; static bool g_shot, g_melee; static long g_frame; static const void* g_events;
+static void Count(const CIsHitEventHitByShot*) { ++g_shots; }
+static void Count(const CIsHitEventHitByMelee*) { ++g_melees; }
+static bool Answer(const CIsHitEventHitByShot*) { return g_shot; }
+static bool Answer(const CIsHitEventHitByMelee*) { return g_melee; }
+class CTCEntityEvents { public: template<class E, class F> bool GetEvent(E** event, const F& filter) const; };
+template<class E, class F> bool CTCEntityEvents::GetEvent(E** event, const F& filter) const
 {
-    bIsRangeAttack = false;
-    CTCEntityEvents* events;
-    if (PBrain->PCreature->GetInterface(&events, 0x42)) {
-        const CEventHitBy* hit;
-        if (events->GetEvent(&hit, CIsHitEventHitByRanged() && CIsEventCreatedAfter(FrameOfLastHit + 2)))
-            return bIsRangeAttack = true;
-        if (events->GetEvent(&hit, CIsHitEventHitByMelee() && CIsEventCreatedAfter(FrameOfLastHit + 2)))
-            return true;
-    }
-    return false;
+    Count(filter.F1); g_frame = filter.F2->Frame; g_events = this; if (!event || !filter.F1) ++g_bad;
+    *event = 0; return Answer(filter.F1);
 }
-static void Reset() { g_rangedCalls = g_meleeCalls = 0; g_rangedFrame = g_meleeFrame = 0; }
+template bool CTCEntityEvents::GetEvent(const CEventHitBy**, const CFilter_Bind2<CIsHitEventHitByShot, CIsEventCreatedAfter>&) const;
+template bool CTCEntityEvents::GetEvent(const CEventHitBy**, const CFilter_Bind2<CIsHitEventHitByMelee, CIsEventCreatedAfter>&) const;
+class CAIStateGroup_HoverHornetQueenTakeDamage { public: bool FindHitEvent(); };
+#define CHECK(x) if (!(x)) { printf("0095a7d0_TEST FAIL line %d\n", __LINE__); return 1; }
 int main()
 {
-    static CThing creature; static CInterfaceMap::SEntry entries[2]; static CTCEntityEvents events; static CAIBrain brain;
-    MakeThing(creature, entries, 0x42, (CTCBase*)&events); brain.PCreature = &creature;
-    CAIStateGroup_HoverHornetQueenTakeDamage sg; sg.PBrain = &brain; sg.FrameOfLastHit = 100;
-    // 1: ranged hit found
-    Reset(); sg.bIsRangeAttack = false; g_ranged = true; g_melee = true;
-    CHECK(sg.FindHitEvent()); CHECK(sg.bIsRangeAttack); CHECK(g_rangedCalls == 1 && g_meleeCalls == 0); CHECK(g_rangedFrame == 102);
-    // 2: melee hit only
-    Reset(); sg.bIsRangeAttack = true; g_ranged = false;
-    CHECK(sg.FindHitEvent()); CHECK(!sg.bIsRangeAttack); CHECK(g_rangedCalls == 1 && g_meleeCalls == 1); CHECK(g_meleeFrame == 102);
-    // 3: no hit
-    Reset(); sg.bIsRangeAttack = true; g_melee = false;
-    CHECK(!sg.FindHitEvent()); CHECK(!sg.bIsRangeAttack); CHECK(g_rangedCalls == 1 && g_meleeCalls == 1);
-    // 4: no events component
-    Reset(); sg.bIsRangeAttack = true; creature.m_presentBits[0x42 >> 5] = 0; g_ranged = g_melee = true;
-    CHECK(!sg.FindHitEvent()); CHECK(!sg.bIsRangeAttack); CHECK(g_rangedCalls == 0 && g_meleeCalls == 0);
-    if (fails == 0) printf("0095a7d0_TEST PASS\n"); else printf("0095a7d0_TEST FAIL\n");
-    return fails;
+    Component events, other; static Thing thing; thing.Init(0x42, &events, &other);
+    unsigned long brain[8], group[12]; memset(brain, 0, sizeof brain); memset(group, 0, sizeof group);
+    brain[6] = (unsigned long)&thing; group[1] = (unsigned long)brain; group[9] = 500; ((unsigned char*)group)[0x1c] = 9; ((unsigned char*)group)[0x1d] = 9; ((unsigned char*)group)[0x1e] = 9;
+    unsigned char& range = ((unsigned char*)group)[0x1d];
+    CAIStateGroup_HoverHornetQueenTakeDamage* self = (CAIStateGroup_HoverHornetQueenTakeDamage*)group;
+    CHECK(!self->FindHitEvent() && range == 0 && g_shots == 1 && g_melees == 1 && g_frame == 502 && g_events == &events)
+    g_shot = true; group[9] = 600; CHECK(self->FindHitEvent() && range == 1 && g_shots == 2 && g_melees == 1 && g_frame == 602)
+    g_shot = false; g_melee = true; group[9] = 700; CHECK(self->FindHitEvent() && range == 0 && g_shots == 3 && g_melees == 2 && g_frame == 702)
+    thing.Past(&other); CHECK(self->FindHitEvent() && g_events == &other && g_shots == 4 && g_melees == 3)
+    thing.Drop(0x42); range = 1; CHECK(!self->FindHitEvent() && range == 0 && g_shots == 4 && g_melees == 3)
+    CHECK(g_bad == 0 && ((unsigned char*)group)[0x1c] == 9 && ((unsigned char*)group)[0x1e] == 9)
+    printf("0095a7d0_TEST PASS\n");
+    return 0;
 }

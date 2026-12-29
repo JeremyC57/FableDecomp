@@ -1,0 +1,4 @@
+# leaf ?ForceResetWithOutput@CAIBrain_0088bb60@@QAEXXZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	53	-	n	n	??1CCountedPointer_CCreatureActionBase@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	??1CIntelligentPointer@@UAE@XZ
+EQ	EQ	006d60c0	b,c	pickany	57	57	n	n	??1CBrainOutput@@QAE@XZ

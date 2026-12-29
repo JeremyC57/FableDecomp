@@ -1,43 +1,65 @@
-// CAIStateGroup_BalverineCornered::GetLandPos(CThing*) -- land beyond the target by 1.2 times the combined radii, at terrain height.
-// Plan phase 4 (2026-11-05), C3DVector wave: the local C3DVector stand-in replaced by the shared engine/C3DVector.h (PDB C3DVector TPI 0x2783: public X/Y/Z at 0/4/8, size 12).
+// CAIStateGroup_BalverineCornered::GetLandPos(const CThing&) const -- land beyond the target by 1.2 times the combined radii, at terrain height.
+// Leaf: ?GetLandPos@CAIStateGroup_BalverineCornered@@ABE?AVC3DVector@@ABVCThing@@@Z
 // Grade: RELOCATION_MATCH -- corrected no-argument world-map getter and subsequent position-taking height-query signatures reproduce all 223 bytes.
-#include "engine/CAIStateGroup_BalverineCornered.h"
-#define CAIStateGroupBase CAIStateGroupBaseLayout   // engine/CAIStateGroupBase.h flattens the vptr
-#include "engine/CAIStateGroupBase.h"
-#undef CAIStateGroupBase
-class CWorld;
-class CAIStateGroupBase : public CAIStateGroupBaseLayout { public:
-protected:
-    CWorld& GetWorld() const;   // 0x008FCFC0 (Ego_r.pdb ?GetWorld@CAIStateGroupBase@@IBEAAVCWorld@@XZ)
-};
-#include "engine/CAIBrain.h"
-#include "engine/CTCPhysicsBase.h"
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_BASE_OBJECT
+#define FABLE_RETAIL_CCLASS
+#define FABLE_RETAIL_CTCBASE
+#define FABLE_RETAIL_CTHING
+#define FABLE_RETAIL_CTHINGPHYSICAL
+#define FABLE_RETAIL_CTHINGGAMEOBJECT
+#define FABLE_RETAIL_CTHINGCREATUREBASE
+#define FABLE_RETAIL_CTHINGAICREATURE
+#define FABLE_RETAIL_CINTELLIGENTPOINTER
+#define FABLE_RETAIL_CINTELLIGENTPOINTER_COMPARE_NULL_INT
+#define FABLE_RETAIL_CINTELLIGENTPOINTER_DEREFERENCE
+#define FABLE_RETAIL_CAISTATEGROUPBASE
+#define FABLE_RETAIL_CAISTATEGROUPBASE_MEMBERS
+#define FABLE_RETAIL_CAISTATEGROUPBASE_SPEECH
+#define FABLE_RETAIL_CAISTATEGROUPBASE_GETCREATURE
+#define FABLE_RETAIL_CAISTATEGROUPBASE_COMBATPERFORMACTION
+#define FABLE_RETAIL_CAIBRAIN_GETCREATURE
+#define FABLE_RETAIL_IS_THING_ALIVE
+#define FABLE_RETAIL_C3DVECTOR
+#define FABLE_RETAIL_C3DVECTOR_PACKED
+#define FABLE_RETAIL_CTCPHYSICSBASE
+#define FABLE_RETAIL_CTCPHYSICSBASE_RADIUS_ACCESS
+#define FABLE_RETAIL_CCREATUREACTIONBASE
+#define FABLE_RETAIL_CCREATUREACTIONBASE_FULL_MEMBERS
+#define FABLE_RETAIL_DEF_CLASS_BASE
+#define FABLE_RETAIL_CINTELLIGENTPOINTER_CONVERT_MUTABLE
+#define FABLE_RETAIL_CAISTATEGROUPBASE_AIACTIONS
+#define FABLE_RETAIL_CAISTATEGROUP_BALVERINECORNERED
+#define FABLE_RETAIL_CWORLD
+#define FABLE_RETAIL_CWORLDMAP
+#define FABLE_RETAIL_CWORLDMAP_HEIGHTZ
+#define FABLE_RETAIL_CWORLDMAP_CYLINDER_QUERY
+#include "fable_string.h"
+#include "engine/fable_ai_action_enums.h"
 #include "engine/C3DVector.h"
-class CThing { public:
-    const C3DVector& GetPos() const; // 004C73D0
-};
-struct CGeometryThing : public CThing {
- unsigned char _beforePhysics[0x60]; CTCPhysicsBase* PhysicsTC;
-};
-class CWorldMap { public: public:
-    float GetHeightZBelowPos(const C3DVector&) const;   // 0x0063E480
-}; // 0063E480; position argument is pushed before the preceding no-argument virtual getter.
-struct CWorldHeightView {
- virtual void v00(); virtual void v01(); virtual void v02(); virtual void v03();
- virtual void v04(); virtual void v05(); virtual void v06(); virtual void v07();
- virtual void v08(); virtual void v09(); virtual void v10(); virtual void v11();
- virtual void v12(); virtual CWorldMap& PeekWorldMap() const; // slot13, CWorld RTTI vtable012390f0 ->004AE8C0, no stack arguments
-};
-struct CBalverineLandMethods : CAIStateGroupBase {
- C3DVector GetLandPos(CGeometryThing*);
-};
-C3DVector CBalverineLandMethods::GetLandPos(CGeometryThing* target) {
- float radius=(((CGeometryThing*)PBrain->Creature)->PhysicsTC->Radius+target->PhysicsTC->Radius)*1.2f;
- C3DVector targetPos=target->GetPos();
- const C3DVector& mine=((CGeometryThing*)PBrain->Creature)->GetPos();
- C3DVector direction(targetPos.X-mine.X,targetPos.Y-mine.Y,0.0f);
- direction.AccurateNormalise();
- C3DVector result=targetPos+direction*radius;
- result.Z=((CWorldHeightView*)&GetWorld())->PeekWorldMap().GetHeightZBelowPos(result);
- return result;
+#include "engine/CThing.h"
+#include "engine/CThingCreatureBase.h"
+#include "engine/CThingAICreature.h"
+#include "engine/CIntelligentPointer.h"
+#include "engine/CCountedPointer.h"
+#include "stlport/fable_containers.h"
+#include "engine/CAIStateGroupBase.h"
+#include "engine/CAIBrain.h"
+#include "engine/CCreatureActionBase.h"
+#include "engine/CTCPhysicsBase.h"
+#include "engine/ThingAlive.h"
+#include "engine/CWorld.h"
+#include "engine/CWorldMap.h"
+#include "engine/CAIStateGroup_BalverineCornered.h"
+
+C3DVector CAIStateGroup_BalverineCornered::GetLandPos(const CThing& target) const
+{
+    float radius = (GetCreature().GetPhysicsTC()->Radius + target.GetPhysicsTC()->Radius) * 1.2f;
+    C3DVector targetPos = target.GetPos();
+    const C3DVector& mine = GetCreature().GetPos();
+    C3DVector direction(targetPos.X - mine.X, targetPos.Y - mine.Y, 0.0f);
+    direction.AccurateNormalise();
+    C3DVector result = targetPos + direction * radius;
+    result.Z = GetWorld().PeekWorldMap().GetHeightZBelowPos(result);
+    return result;
 }

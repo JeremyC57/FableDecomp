@@ -1,0 +1,204 @@
+addr       parity           behav  name
+00637f40   RELOCATION_MATCH PASS   IsToBePlacedInMapwho
+006463f0   RELOCATION_MATCH PASS   OracleSymbolPopFront
+00654daf   RELOCATION_MATCH PASS   CIntelligentPointer
+0065e21e   RELOCATION_MATCH PASS   CIntelligentPointer
+00697710   RELOCATION_MATCH PASS   GetNoControlMovementTime
+006a8d30   RELOCATION_MATCH PASS   operator()
+006e3180   RELOCATION_MATCH PASS   GetAttitude
+00722e80   RELOCATION_MATCH PASS   _Destroy
+00757870   WARN SHARED_HEADER_AVAILABLE CVectorMap (engine/CVectorMap.h)
+00757870   WARN SHARED_HEADER_AVAILABLE CWoundMorphs (engine/CWoundMorphs.h)
+00757870   RELOCATION_MATCH PASS   GetPRandomWoundForLocation
+00758470   MATCH            PASS   LowerBound
+00788388   RELOCATION_MATCH PASS   ManualTrigger
+007a4140   RELOCATION_MATCH PASS   __introsort_loop<CThing **, CThing *, int, CThingCompare_NearestToPos>
+007fda20   RELOCATION_MATCH PASS   operator()
+0080aa60   RELOCATION_MATCH PASS   __linear_insert
+00829d90   WARN SHARED_HEADER_AVAILABLE CDateAndTime (engine/CDateAndTime.h)
+00829d90   WARN SHARED_HEADER_AVAILABLE CAFile (engine/CAFile.h)
+00829d90   WARN SHARED_HEADER_AVAILABLE CRegionMinimap (engine/CRegionMinimap.h)
+00829d90   WARN SHARED_HEADER_AVAILABLE CMiniMapDisplay (engine/CMiniMapDisplay.h)
+00829d90   RELOCATION_MATCH PASS   InitialiseMiniMapFileLoading_Region
+00856e50   WARN RELOC_NAME: ??$for_each@U?$_List_iterator@V?$CCountedPointer@VCStrikeEvent@CCombatActionBase@@@@U?$_Nonconst_traits@V?$CCountedPointer@VCStrikeEvent@CCombatActionBase@@@@@std@@@std@@VCGetActiveStrikeEventThatIsFirstToFinish@?A0xedb26b64@@@std@@YI?AVCGetActiveStrikeEventThatIsFirstToFinish@?A0xedb26b64@@U?$_List_iterator@V?$CCountedPointer@VCStrikeEvent@CCombatActionBase@@@@U?$_Nonconst_traits@V?$CCountedPointer@VCStrikeEvent@CCombatActionBase@@@@@std@@@0@0V12@@Z -> 0085a9c0 labelled 'std::for_each<std::_List_iterator<CCountedPointer<CCombatActionBase::CStrikeEvent>, std::_Nonconst_traits<CCountedPointer<CCombatActionBase::CStrikeEvent>>>, `anonymous namespace'::CGetActiveStrikeEventThatIsFirstToFinish>'
+00856e50   RELOCATION_MATCH PASS   GetPActiveStrikeEvent
+00895130   RELOCATION_MATCH PASS   SetTrapAsActive
+008b7ed0   WARN SHARED_HEADER_AVAILABLE CTCCombat (engine/CTCCombat.h)
+008b7ed0   RELOCATION_MATCH PASS   Initialise
+008fe995   RELOCATION_MATCH PASS   CIntelligentPointer
+008fea01   RELOCATION_MATCH PASS   CIntelligentPointer
+009263f0   RELOCATION_MATCH PASS   __median
+0093ed30   RELOCATION_MATCH PASS   CIntelligentPointer
+00943a30   RELOCATION_MATCH PASS   CIntelligentPointer
+00945e70   RELOCATION_MATCH PASS   operator()
+0094aac0   RELOCATION_MATCH PASS   PayAtBar
+0095a7d0   RELOCATION_MATCH PASS   FindHitEvent
+0095fed0   RELOCATION_MATCH PASS   IsStillValid
+0097b780   RELOCATION_MATCH PASS   Cleanup
+00ae8810   RELOCATION_MATCH PASS   Save
+
+WINS: 29
+  00637f40 RELOCATION_MATCH NThingMap::CThingMapManager::?IsToBePlacedInMapwho@CThingMapManager@NThingMap@@QBE_NABVCTCMapwho@@ABVC3DVector@@@Z
+  006463f0 RELOCATION_MATCH NPlayerGui::CDrawQuestInfo::?OracleSymbolPopFront@CDrawQuestInfo@NPlayerGui@@QAEXXZ
+  00654daf RELOCATION_MATCH CIntelligentPointer<NParticleEngine::CParticleEmitter>::??0?$CIntelligentPointer@VCParticleEmitter@NParticleEngine@@@@QAE@ABV0@@Z
+  0065e21e RELOCATION_MATCH CIntelligentPointer<CThingMarker>::??0?$CIntelligentPointer@VCThingMarker@@@@QAE@PAVCThingMarker@@@Z
+  00697710 RELOCATION_MATCH CGameCameraManager::?GetNoControlMovementTime@CGameCameraManager@@QBEMXZ
+  006a8d30 RELOCATION_MATCH CThingFilter_CanBeHitByEpicSpell::??RCThingFilter_CanBeHitByEpicSpell@@QBE_NABVCThing@@@Z
+  006e3180 RELOCATION_MATCH CTCTalk::?GetAttitude@CTCTalk@@QBE?AW4EConversationAttitude@@XZ
+  00722e80 RELOCATION_MATCH std::??$_Destroy@PAVCGenerationPos@CTCSmokeGenerator@@@std@@YIXPAVCGenerationPos@CTCSmokeGenerator@@0@Z
+  00757870 RELOCATION_MATCH CWoundMorphs::?GetPRandomWoundForLocation@CWoundMorphs@@QBEPBVCEntry@1@W4EBodyLocation@@AAKAAJ@Z
+  00758470 MATCH CVectorMap::?LowerBound@?$CVectorMap@W4EBodyLocation@@VCEntry@CWoundMorphs@@V?$CKeyPairCompareLess@W4EBodyLocation@@VCEntry@CWoundMorphs@@@@@@QBEPBU?$pair@W4EBodyLocation@@VCEntry@CWoundMorphs@@@std@@ABW4EBodyLocation@@@Z
+  00788388 RELOCATION_MATCH CTCTrapBase::?ManualTrigger@CTCTrapBase@@QAEXXZ
+  007a4140 RELOCATION_MATCH std::??$__introsort_loop@PAPAVCThing@@PAV1@HVCThingCompare_NearestToPos@@@std@@YIXPAPAVCThing@@00HVCThingCompare_NearestToPos@@@Z
+  007fda20 RELOCATION_MATCH CThingFilter_IsAffectedByObstructions::??RCThingFilter_IsAffectedByObstructions@?A0x173e77ef@@QBE_NABVCThing@@@Z
+  0080aa60 RELOCATION_MATCH std::??$__linear_insert@PAVCTargetPoint@NPlayerTargeting@@V12@VCThingCompare_BestForTargeting2@@@std@@YIXPAVCTargetPoint@NPlayerTargeting@@0V12@VCThingCompare_BestForTargeting2@@@Z
+  00829d90 RELOCATION_MATCH CMiniMapDisplay::?InitialiseMiniMapFileLoading_Region@CMiniMapDisplay@@QAEXABVCRegion@@ABVCCharString@@_N@Z
+  00856e50 RELOCATION_MATCH CCombatActionBase::?GetPActiveStrikeEvent@CCombatActionBase@@IAEPAVCStrikeEvent@1@XZ
+  00895130 RELOCATION_MATCH CGameScriptInterface::?SetTrapAsActive@CGameScriptInterface@@UBEXABVCScriptThing@@_N@Z
+  008b7ed0 RELOCATION_MATCH CCreatureAction_UnsheatheWeapons::?Initialise@CCreatureAction_UnsheatheWeapons@@UAEXXZ
+  008fe995 RELOCATION_MATCH CIntelligentPointer<CVillageTaskTorch>::??0?$CIntelligentPointer@VCVillageTaskTorch@@@@QAE@XZ
+  008fea01 RELOCATION_MATCH CIntelligentPointer<CVillageTaskCrowd>::??0?$CIntelligentPointer@VCVillageTaskCrowd@@@@QAE@XZ
+  009263f0 RELOCATION_MATCH std::??$__median@V?$CIntelligentPointer@$$CBVCThing@@@@P6I_NV1@0@Z@std@@YIABV?$CIntelligentPointer@$$CBVCThing@@@@ABV1@00P6I_NV1@1@Z@Z
+  0093ed30 RELOCATION_MATCH CIntelligentPointer<CVillageTaskPatrol>::??0?$CIntelligentPointer@VCVillageTaskPatrol@@@@QAE@PAVCVillageTaskPatrol@@@Z
+  00943a30 RELOCATION_MATCH CIntelligentPointer<CVillageTaskCarryCrate>::??0?$CIntelligentPointer@VCVillageTaskCarryCrate@@@@QAE@ABV0@@Z
+  00945e70 RELOCATION_MATCH CIsSeatWithSpaceOwnedBy::??RCIsSeatWithSpaceOwnedBy@?A0x4bf27ef4@@QBE_NABV?$CIntelligentPointer@VCThing@@@@@Z
+  0094aac0 RELOCATION_MATCH CAIStateGroup_GoToPub::?PayAtBar@CAIStateGroup_GoToPub@@IAE_NXZ
+  0095a7d0 RELOCATION_MATCH CAIStateGroup_HoverHornetQueenTakeDamage::?FindHitEvent@CAIStateGroup_HoverHornetQueenTakeDamage@@QAE_NXZ
+  0095fed0 RELOCATION_MATCH CAIStateGroup_DeedReactionRoot::?IsStillValid@CAIStateGroup_DeedReactionRoot@@UBE_NXZ
+  0097b780 RELOCATION_MATCH CAIStateGroup_ScorpionKing::?Cleanup@CAIStateGroup_ScorpionKing@@UAEXXZ
+  00ae8810 RELOCATION_MATCH NParticleEngine::CParticleEmitterDatabase::?Save@CParticleEmitterDatabase@NParticleEngine@@IAEXAAVCAFile@@ABVCEmitterDatabaseSerialiseInfo@2@@Z
+addr       parity           behav  name
+006380c0   RELOCATION_MATCH PASS   Clear
+0064f6dc   RELOCATION_MATCH PASS   DrawOracleSymbols
+00655318   RELOCATION_MATCH PASS   CIntelligentPointer
+0067ee30   RELOCATION_MATCH PASS   __insertion_sort
+006a06e0   RELOCATION_MATCH PASS   CTCParamsPhysicsBase
+006b2500   RELOCATION_MATCH PASS   CIntelligentPointer
+006f2b30   RELOCATION_MATCH PASS   __partition
+0072f0e0   MATCH            PASS   SetRespawnable
+00757930   WARN SHARED_HEADER_AVAILABLE CWoundMorphs (engine/CWoundMorphs.h)
+00757930   RELOCATION_MATCH PASS   GetPWoundWithIndex
+00758570   MATCH            PASS   UpperBound
+0078be60   RELOCATION_MATCH PASS   SetAnimationTime
+007ba4f0   RELOCATION_MATCH PASS   FreeSlot
+00806ae0   RELOCATION_MATCH PASS   CTargetPoint
+0080e2a0   RELOCATION_MATCH PASS   find_if
+008300e0   MATCH            PASS   GetWanderWithInformation
+0088ba40   WARN SHARED_HEADER_AVAILABLE CAIStateGroupBase (engine/CAIStateGroupBase.h)
+0088ba40   WARN SHARED_HEADER_AVAILABLE CBrainUpdateZone (engine/CBrainUpdateZone.h)
+0088ba40   WARN SHARED_HEADER_AVAILABLE CMainGameComponent (engine/CMainGameComponent.h)
+0088ba40   WARN SHARED_HEADER_AVAILABLE CAIBrain (engine/CAIBrain.h)
+0088ba40   RELOCATION_MATCH PASS   ForceReset
+00897630   RELOCATION_MATCH PASS   GetPreviouslyWieldedRangedWeaponName
+008ef950   RELOCATION_MATCH PASS   ClearBoard
+008fe9a7   RELOCATION_MATCH PASS   CIntelligentPointer
+008fea13   RELOCATION_MATCH PASS   CIntelligentPointer
+00936750   RELOCATION_MATCH PASS   CIntelligentPointer
+009439d0   RELOCATION_MATCH PASS   ~CAIFilter_ShouldStillBeWorkingInWarehouse
+00945a90   RELOCATION_MATCH PASS   GetPCookingPot
+00949320   RELOCATION_MATCH PASS   FreeBarPoint
+0094f090   RELOCATION_MATCH PASS   GetLandPos
+0095c680   RELOCATION_MATCH PASS   GetEvent
+009624d0   RELOCATION_MATCH PASS   Update
+00991330   WARN STANDIN_LEAF ??_GCThreadedFileManager@@UAEPAXI@Z (catalog CThreadedFileManager::`scalar_deleting_destructor'; names another function)
+00991330   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+01223d20   WARN RELOC_NAME: _$E2 -> 0122a4d0 labelled 'CThreadedFile::`dynamic atexit destructor for 'Manager'''
+01223d20   RELOCATION_MATCH PASS   `dynamic initializer for 'Manager''
+
+WINS: 29
+  006380c0 RELOCATION_MATCH NThingMap::CThingMapManager::?Clear@CThingMapManager@NThingMap@@IAEXXZ
+  0064f6dc RELOCATION_MATCH NPlayerGui::CDrawQuestInfo::?DrawOracleSymbols@CDrawQuestInfo@NPlayerGui@@QAEXABVCEnginePrimitivePrepareInfo@@@Z
+  00655318 RELOCATION_MATCH CIntelligentPointer<NParticleEngine::CParticleEmitter>::??0?$CIntelligentPointer@VCParticleEmitter@NParticleEngine@@@@QAE@PAVCParticleEmitter@NParticleEngine@@@Z
+  0067ee30 RELOCATION_MATCH std::??$__insertion_sort@PAVCDegradableInfo@@VCIsHealth1GTHealth2@CDegradableDef@@@std@@YIXPAVCDegradableInfo@@0VCIsHealth1GTHealth2@CDegradableDef@@@Z
+  006a06e0 RELOCATION_MATCH CTCParamsPhysicsBase::??0CTCParamsPhysicsBase@@QAE@ABVC3DVector@@ABVCRightHandedSet@@@Z
+  006b2500 RELOCATION_MATCH CIntelligentPointer<CThingMarker>::??0?$CIntelligentPointer@VCThingMarker@@@@QAE@XZ
+  006f2b30 RELOCATION_MATCH std::??$__partition@PAVCProng@CDefendingCombatantInfo@@VCIsProngUsable@?A0xff009c84@@@std@@YIPAVCProng@CDefendingCombatantInfo@@PAV12@0VCIsProngUsable@?A0xff009c84@@ABUbidirectional_iterator_tag@0@@Z
+  0072f0e0 MATCH CTCDummyVillager::?SetRespawnable@CTCDummyVillager@@QAEX_N@Z
+  00757930 RELOCATION_MATCH CWoundMorphs::?GetPWoundWithIndex@CWoundMorphs@@QBEPBVCEntry@1@J@Z
+  00758570 MATCH CVectorMap::?UpperBound@?$CVectorMap@W4EBodyLocation@@VCEntry@CWoundMorphs@@V?$CKeyPairCompareLess@W4EBodyLocation@@VCEntry@CWoundMorphs@@@@@@QBEPBU?$pair@W4EBodyLocation@@VCEntry@CWoundMorphs@@@std@@ABW4EBodyLocation@@@Z
+  0078be60 RELOCATION_MATCH CTCBerserk::?SetAnimationTime@CTCBerserk@@QAEXM@Z
+  007ba4f0 RELOCATION_MATCH CTCTavernBar::?FreeSlot@CTCTavernBar@@QAEXJ@Z
+  00806ae0 RELOCATION_MATCH NPlayerTargeting::CTargetPoint::??0CTargetPoint@NPlayerTargeting@@QAE@ABV01@@Z
+  0080e2a0 RELOCATION_MATCH std::??$find_if@PAU?$pair@V?$CIntelligentPointer@VCThing@@@@J@std@@VCIsFirstElementEqualTo@?A0xee23666a@@@std@@YIPAU?$pair@V?$CIntelligentPointer@VCThing@@@@J@0@PAU10@0VCIsFirstElementEqualTo@?A0xee23666a@@@Z
+  008300e0 MATCH CThingAICreature::?GetWanderWithInformation@CThingAICreature@@QBE_NXZ
+  0088ba40 RELOCATION_MATCH CAIBrain::?ForceReset@CAIBrain@@QAE_NAAVCBrainOutput@@@Z
+  00897630 RELOCATION_MATCH CGameScriptInterface::?GetPreviouslyWieldedRangedWeaponName@CGameScriptInterface@@UBE_NAAVCCharString@@@Z
+  008ef950 RELOCATION_MATCH CTCTavernGameCoinBase::?ClearBoard@CTCTavernGameCoinBase@@QAEXXZ
+  008fe9a7 RELOCATION_MATCH CIntelligentPointer<CVillageTaskPatrol>::??0?$CIntelligentPointer@VCVillageTaskPatrol@@@@QAE@XZ
+  008fea13 RELOCATION_MATCH CIntelligentPointer<const CMessageEvent>::??0?$CIntelligentPointer@$$CBVCMessageEvent@@@@QAE@XZ
+  00936750 RELOCATION_MATCH CIntelligentPointer<CThingDeadCreature>::??0?$CIntelligentPointer@VCThingDeadCreature@@@@QAE@PAVCThingDeadCreature@@@Z
+  009439d0 RELOCATION_MATCH CAIFilter_ShouldStillBeWorkingInWarehouse::??1CAIFilter_ShouldStillBeWorkingInWarehouse@@QAE@XZ
+  00945a90 RELOCATION_MATCH CAIStateGroup_SitForMeal::?GetPCookingPot@CAIStateGroup_SitForMeal@@ABEPAVCThing@@XZ
+  00949320 RELOCATION_MATCH CAIStateGroup_GoToPub::?FreeBarPoint@CAIStateGroup_GoToPub@@IAEXXZ
+  0094f090 RELOCATION_MATCH CAIStateGroup_BalverineCornered::?GetLandPos@CAIStateGroup_BalverineCornered@@ABE?AVC3DVector@@ABVCThing@@@Z
+  0095c680 RELOCATION_MATCH CTCEntityEvents::??$GetEvent@$$CBVCEventHitBy@NEntityEvents@@V?$CFilter_Bind2@VCIsHitEventHitByShot@NEntityEvents@@VCIsEventCreatedAfter@2@@@@CTCEntityEvents@@QBE_NPAPBVCEventHitBy@NEntityEvents@@ABV?$CFilter_Bind2@VCIsHitEventHitByShot@NEntityEvents@@VCIsEventCreatedAfter@2@@@@Z
+  009624d0 RELOCATION_MATCH CAIStateGroup_IceTrollPoundGroundAttack::?Update@CAIStateGroup_IceTrollPoundGroundAttack@@MAEXXZ
+  00991330 RELOCATION_MATCH CThreadedFileManager::??_GCThreadedFileManager@@UAEPAXI@Z
+  01223d20 RELOCATION_MATCH CThreadedFile::_$E1
+addr       parity           behav  name
+00638540   RELOCATION_MATCH PASS   Init
+00654893   RELOCATION_MATCH PASS   CIntelligentPointer
+0065d83e   RELOCATION_MATCH PASS   CIntelligentPointer
+006925e0   MATCH            PASS   GetPercentageComplete
+006a4b80   RELOCATION_MATCH PASS   SetScale
+006c9a10   RELOCATION_MATCH PASS   Transfer<CIntelligentPointer<CThing>>
+0071a6d0   RELOCATION_MATCH PASS   IsToBePlacedInMapwho
+00751610   RELOCATION_MATCH PASS   CGetBestTurningAnim
+00757990   RELOCATION_MATCH PASS   TransferBinaryIn
+00784b20   RELOCATION_MATCH PASS   OnNoBoastsRemain
+007a3b60   RELOCATION_MATCH PASS   sort_heap
+007ba8c0   WARN SHARED_HEADER_AVAILABLE CTCTavernBar (engine/CTCTavernBar.h)
+007ba8c0   RELOCATION_MATCH PASS   HasEmptyJugSlot
+008076d0   RELOCATION_MATCH PASS   __copy_backward
+0080e400   RELOCATION_MATCH PASS   operator()
+008326a0   WARN SHARED_HEADER_AVAILABLE CTCScriptedControl (engine/CTCScriptedControl.h)
+008326a0   WARN SHARED_HEADER_AVAILABLE CTCLook (engine/CTCLook.h)
+008326a0   WARN SHARED_HEADER_AVAILABLE CAIBrain (engine/CAIBrain.h)
+008326a0   WARN SHARED_HEADER_AVAILABLE CThing (engine/CThing.h)
+008326a0   WARN SHARED_HEADER_AVAILABLE CThingAICreature (engine/CThingAICreature.h)
+008326a0   RELOCATION_MATCH PASS   UpdateMovement
+0088bb60   RELOCATION_MATCH PASS   ForceReset
+008abbf0   MATCH            PASS   SetPrice
+008fe971   RELOCATION_MATCH PASS   CIntelligentPointer
+008fe9ef   RELOCATION_MATCH PASS   CIntelligentPointer
+0090ed40   RELOCATION_MATCH PASS   CIntelligentPointer
+0093e7e0   RELOCATION_MATCH PASS   CIntelligentPointer
+00943a10   RELOCATION_MATCH PASS   CIntelligentPointer
+00945b10   RELOCATION_MATCH PASS   GetPFreeChair
+0094a6d0   RELOCATION_MATCH PASS   WalkToPoint
+00954c60   RELOCATION_MATCH PASS   FindHitEvent
+0095c720   RELOCATION_MATCH PASS   GetEvent
+0096d2d0   RELOCATION_MATCH PASS   IsStaffed
+009ccdf0   RELOCATION_MATCH PASS   FindIndexByFilename
+0122a4d0   RELOCATION_MATCH PASS   `dynamic atexit destructor for 'Manager''
+
+WINS: 29
+  00638540 RELOCATION_MATCH NThingMap::CThingMapManager::?Init@CThingMapManager@NThingMap@@QAEXPAVCWorld@@J@Z
+  00654893 RELOCATION_MATCH CIntelligentPointer<NParticleEngine::CParticleEmitter>::??0?$CIntelligentPointer@VCParticleEmitter@NParticleEngine@@@@QAE@XZ
+  0065d83e RELOCATION_MATCH CIntelligentPointer<CThingMarker>::??0?$CIntelligentPointer@VCThingMarker@@@@QAE@ABV0@@Z
+  006925e0 MATCH CCreatureActionBase::?GetPercentageComplete@CCreatureActionBase@@QBEMXZ
+  006a4b80 RELOCATION_MATCH CThingPhysical::?SetScale@CThingPhysical@@QAEXM@Z
+  006c9a10 RELOCATION_MATCH CPersistContext::??$Transfer@V?$CIntelligentPointer@VCThing@@@@@CPersistContext@@QAEXPBDAAV?$CIntelligentPointer@VCThing@@@@ABV1@@Z
+  0071a6d0 RELOCATION_MATCH CTCMapwho::?IsToBePlacedInMapwho@CTCMapwho@@QBE_NABVC3DVector@@@Z
+  00751610 RELOCATION_MATCH CGetBestTurningAnim::??0CGetBestTurningAnim@?A0x13d3aedf@@QAE@ABVC3DVector@@0@Z
+  00757990 RELOCATION_MATCH CWoundMorphs::?TransferBinaryIn@CWoundMorphs@@QAEXAAVCMemoryDataInputStream@@@Z
+  00784b20 RELOCATION_MATCH CTCCreatureGroupBoastingCrowd::?OnNoBoastsRemain@CTCCreatureGroupBoastingCrowd@@QAEXXZ
+  007a3b60 RELOCATION_MATCH std::??$sort_heap@PAPAVCThing@@VCThingCompare_NearestToPos@@@std@@YIXPAPAVCThing@@0VCThingCompare_NearestToPos@@@Z
+  007ba8c0 RELOCATION_MATCH CTCTavernBar::?HasEmptyJugSlot@CTCTavernBar@@QAE_NAAVCThing@@@Z
+  008076d0 RELOCATION_MATCH std::??$__copy_backward@PAVCTargetPoint@NPlayerTargeting@@PAV12@H@std@@YIPAVCTargetPoint@NPlayerTargeting@@PAV12@00ABUrandom_access_iterator_tag@0@PAH@Z
+  0080e400 RELOCATION_MATCH CThingFilter_IsThrownByExplosion::??RCThingFilter_IsThrownByExplosion@?A0xadee8dee@@QBE_NABVCThing@@@Z
+  008326a0 RELOCATION_MATCH CThingAICreature::?UpdateMovement@CThingAICreature@@IAEXM@Z
+  0088bb60 RELOCATION_MATCH CAIBrain::?ForceReset@CAIBrain@@QAEXXZ
+  008abbf0 MATCH CTCStockItem::?SetPrice@CTCStockItem@@QAEXJ@Z
+  008fe971 RELOCATION_MATCH CIntelligentPointer<CThingDeadCreature>::??0?$CIntelligentPointer@VCThingDeadCreature@@@@QAE@XZ
+  008fe9ef RELOCATION_MATCH CIntelligentPointer<CVillageTaskCarryCrate>::??0?$CIntelligentPointer@VCVillageTaskCarryCrate@@@@QAE@XZ
+  0090ed40 RELOCATION_MATCH CIntelligentPointer<const CMessageEvent>::??0?$CIntelligentPointer@$$CBVCMessageEvent@@@@QAE@PBVCMessageEvent@@@Z
+  0093e7e0 RELOCATION_MATCH CIntelligentPointer<CVillageTaskTorch>::??0?$CIntelligentPointer@VCVillageTaskTorch@@@@QAE@PAVCVillageTaskTorch@@@Z
+  00943a10 RELOCATION_MATCH CIntelligentPointer<CVillageTaskCarryCrate>::??0?$CIntelligentPointer@VCVillageTaskCarryCrate@@@@QAE@PAVCVillageTaskCarryCrate@@@Z
+  00945b10 RELOCATION_MATCH CAIStateGroup_SitForMeal::?GetPFreeChair@CAIStateGroup_SitForMeal@@ABEPAVCThingObject@@XZ
+  0094a6d0 RELOCATION_MATCH CAIStateGroup_GoToPub::?WalkToPoint@CAIStateGroup_GoToPub@@IAE_NABVC3DVector@@ABVCRightHandedSet@@@Z
+  00954c60 RELOCATION_MATCH CAIStateGroup_MazeTutorialBattleRespondToLightning::?FindHitEvent@CAIStateGroup_MazeTutorialBattleRespondToLightning@@IAE_NXZ
+  0095c720 RELOCATION_MATCH CTCEntityEvents::??$GetEvent@$$CBVCEventHitBy@NEntityEvents@@V?$CFilter_Bind2@VCIsHitEventHitByMelee@NEntityEvents@@VCIsEventCreatedAfter@2@@@@CTCEntityEvents@@QBE_NPAPBVCEventHitBy@NEntityEvents@@ABV?$CFilter_Bind2@VCIsHitEventHitByMelee@NEntityEvents@@VCIsEventCreatedAfter@2@@@@Z
+  0096d2d0 RELOCATION_MATCH CAIStateGroup_EatAtTavern::?IsStaffed@CAIStateGroup_EatAtTavern@@IBE_NXZ
+  009ccdf0 RELOCATION_MATCH CBankFile::?FindIndexByFilename@CBankFile@@QBEKABVCCharString@@J@Z
+  0122a4d0 RELOCATION_MATCH CThreadedFile::_$E2

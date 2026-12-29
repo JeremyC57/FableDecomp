@@ -1,0 +1,6 @@
+??0C2DCoordI@@QAE@XZ
+??0CMapCellPosInfo@NThingMap@@QAE@XZ
+??0CMapCellPosInfoGroup@NThingMap@@QAE@XZ
+?GetParentThing@CTCBase@@QBEABVCThing@@XZ
+?GetPhysicsTC@CThing@@QBEPBVCTCPhysicsBase@@XZ
+?GetRadius@CTCPhysicsBase@@QBEMXZ

@@ -1,23 +1,17 @@
-// 009263f0 _Med3<CIntelligentPointer<const CThing>>
+// std::__median<CIntelligentPointer<const CThing>, bool (__fastcall*)(CIntelligentPointer<const CThing>, CIntelligentPointer<const CThing>)> -- STLport
+//   4.6: the middle one of three pointers under the comparator, which takes them by value.
+// Leaf: ??$__median@V?$CIntelligentPointer@$$CBVCThing@@@@P6I_NV1@0@Z@std@@YIABV?$CIntelligentPointer@$$CBVCThing@@@@ABV1@00P6I_NV1@1@Z@Z
+// Retail: Fable.exe (TLC, VC7.1) @ 0x009263F0. Name: STLport's own (the PDBs do not list the instance).
+// Callees: the members of CBaseIntelligentPointer: constructor 0x00A01B10, GetPItem 0x00A01B50, SetPItem 0x00A01B90, destructor 0x00A01C10.
+// Form: explicit instantiation of the shared stlport/fable_containers.h template, the element from engine/CIntelligentPointer.h.
 // Flags: /O2 /Oy /Gr
-// Leaf: _Med3
-// Layout: PDB32592 confirms virtual base destructor; retail stride 8, vfptr +0, link +4; CBaseIntelligentPointer callees A01B10/A01B50/A01B90/A01C10.
+#define FABLE_RETAIL_CINTELLIGENTPOINTER
+#define FABLE_RETAIL_CINTELLIGENTPOINTER_COPY
+#define FABLE_RETAIL_STLP_INTROSORT_LOOP
+#define FABLE_RETAIL_SOUND_ATMOS_MEDIAN_OUTOFLINE
+#include "engine/CIntelligentPointer.h"
+#include "stlport/fable_containers.h"
 class CThing;
-class CBaseObject;
-struct PointerLink {CBaseObject* item;int refs;};
-class CBaseIntelligentPointer {public:
- PointerLink* link;
- CBaseIntelligentPointer();virtual ~CBaseIntelligentPointer();
- CBaseObject* GetPItem()const;void SetPItem(CBaseObject*);
-};
-template<class T>class CIntelligentPointer:public CBaseIntelligentPointer {public:
- T* GetPItem()const{return (T*)CBaseIntelligentPointer::GetPItem();}
- void SetPItem(T*p){CBaseIntelligentPointer::SetPItem((CBaseObject*)p);}
- CIntelligentPointer(){}
- CIntelligentPointer(const CIntelligentPointer&p){SetPItem(p.GetPItem());}
- CIntelligentPointer& operator=(const CIntelligentPointer&p){SetPItem(p.GetPItem());return *this;}
-};
-typedef CIntelligentPointer<const CThing> ThingPointer;
-typedef bool (__fastcall *ThingCompare)(ThingPointer,ThingPointer);
-template<class T,class Compare> const T& __fastcall _Med3(const T&a,const T&b,const T&c,Compare comp){if(comp(a,b)){if(comp(b,c))return b;else if(comp(a,c))return c;else return a;}else if(comp(a,c))return a;else if(comp(b,c))return c;else return b;}
-template const ThingPointer& __fastcall _Med3(const ThingPointer&,const ThingPointer&,const ThingPointer&,ThingCompare);
+typedef CIntelligentPointer<const CThing> TThingPointer;
+typedef bool (__fastcall* TThingCompare)(TThingPointer, TThingPointer);
+template const TThingPointer& __fastcall std::__median(const TThingPointer&, const TThingPointer&, const TThingPointer&, TThingCompare);

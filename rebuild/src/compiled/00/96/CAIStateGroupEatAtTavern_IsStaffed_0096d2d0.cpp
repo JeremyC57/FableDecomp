@@ -1,117 +1,71 @@
 // CAIStateGroup_EatAtTavern::IsStaffed() -- find a live village resident whose WorkBuilding is this tavern.
+// Leaf: ?IsStaffed@CAIStateGroup_EatAtTavern@@IBE_NXZ
 // Retail 0x0096D2D0, 175 bytes. GetBuilding virtual slot 14; LowerBound 0x004365B0;
 // GFGetPVillageInterface 0x007EE540 and intelligent pointer GetPItem 0x00A01B50.
-// Retail WorkBuilding is +0x170 (donor +0x198); shared engine headers retain the donor layout.
-#include "fable_compiler.h"
+// Retail WorkBuilding is +0x170 (Ego_r.pdb: +0x198), read through engine/CThingAICreature.h GetWorkBuilding().
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_CCLASS
+#define FABLE_RETAIL_CDEFSTRINGTABLE
+#define FABLE_RETAIL_DEF_CLASS_BASE
+#define FABLE_RETAIL_CAISTATEGROUPBASE
+#define FABLE_RETAIL_CAISTATEGROUPBASE_MEMBERS
+#define FABLE_RETAIL_CAISTATEGROUPBASE_GETCREATURE
+#define FABLE_RETAIL_CAIBRAIN_GETCREATURE
+#define FABLE_RETAIL_CAIBRAIN_CREATURE_REFERENCE
+#define FABLE_RETAIL_CINTELLIGENTPOINTER
+#define FABLE_RETAIL_CINTELLIGENTPOINTER_COMPARE_NULL_INT
+#define FABLE_RETAIL_CTCBASE
+#define FABLE_RETAIL_CTHING
+#define FABLE_RETAIL_CTHING_GETTC_EXPANDED
+#define FABLE_RETAIL_CTHINGPHYSICAL
+#define FABLE_RETAIL_CTHINGGAMEOBJECT
+#define FABLE_RETAIL_CTHINGCREATUREBASE
+#define FABLE_RETAIL_CTHINGCREATUREBASE_ANIMATION
+#define FABLE_RETAIL_CTHINGAICREATURE
+#define FABLE_RETAIL_CTHINGAICREATURE_HOMEBUILDING
+#define FABLE_RETAIL_CTHINGAICREATURE_SAVE
+#define FABLE_RETAIL_CTHINGAICREATURE_WORKBUILDING
+#define FABLE_RETAIL_CCREATUREACTIONBASE
+#define FABLE_RETAIL_IS_THING_ALIVE
+#define FABLE_RETAIL_CTCVILLAGE
+#define FABLE_RETAIL_CTCVILLAGE_PEEKVILLAGEPEOPLE
+#define FABLE_RETAIL_STLP_LIST
+#define FABLE_RETAIL_CTHINGAICREATURE_BUILDING_GETTERS_PASS26
+#include "fable_string.h"
+#include "stlport/fable_containers.h"
+#include "engine/fable_ai_action_enums.h"
+#include "engine/C3DVector.h"
+#include "engine/CRightHandedSet.h"
+#include "engine/CCountedPointer.h"
+#include "engine/CIntelligentPointer.h"
+#include "engine/CThing.h"
+#include "engine/CThingCreatureBase.h"
+#include "engine/CThingAICreature.h"
+#include "engine/CThingObject.h"
+#include "engine/CThingBuilding.h"
 #include "engine/CAIStateGroupBase.h"
 #include "engine/CAIBrain.h"
-#include "engine/CThingAICreature.h"
+#include "engine/ThingAlive.h"
 #include "engine/CTCVillage.h"
-class CTCVillage;
-class CTCVillageMember {
-public:
-    CTCVillage* GetPVillage() const;   // 0x007EE540
-};
-struct CTCVillager;
-class CTCBase;
-enum ETCInterfaceType { };                                   // CTCBase interface type (values unused here)
-namespace std { template <class T1, class T2> struct pair { T1 first; T2 second; }; }   // STLport 4.6 <utility>
-template <class K, class V> class CKeyPairCompareLess;
-template <class K, class V, class TCompare> class CVectorMap;
-template <> class CVectorMap<ETCInterfaceType, CTCBase*, CKeyPairCompareLess<ETCInterfaceType, CTCBase*> > { public:
-    typedef std::pair<ETCInterfaceType, CTCBase*> Entry;
-    Entry* First;
-    Entry* Last;
-    const Entry* LowerBound(const ETCInterfaceType& key) const; // 0x004365B0
-};
-typedef CVectorMap<ETCInterfaceType, CTCBase*, CKeyPairCompareLess<ETCInterfaceType, CTCBase*> > CRetailInterfaceMap;
-// Retail CThing prefix: PDB UsingComponents name, compact component map; Dead is +0x91 vs donor +0xa1.
-struct CRetailThingView {
-    unsigned char _prefix[0x20];
-    unsigned long UsingComponents[9];
-    CRetailInterfaceMap Components;
-    unsigned char _beforeDead[0x91-0x4c];
-    unsigned char Dead:1;
-    template<class T> FABLE_FORCEINLINE bool GetInterface(T** out, long type) {
-        if (UsingComponents[type >> 5] & (1UL << (type & 31))) {
-            ETCInterfaceType key = (ETCInterfaceType)(type);
-            CRetailInterfaceMap* map = &Components;
-            const CRetailInterfaceMap::Entry* it = map->LowerBound(key);
-            if (it == map->Last || type < it->first) it = map->Last;
-            *out = (T*)((void*)it->second);
-            return true;
-        }
-        return false;
-    }
-};
-class CBaseObject;
-class CBaseObjectPointer;
-class CBaseIntelligentPointer {                       // vtable 0x0129C95C (Ego_r: vptr + PData, 8 bytes)
-public:
-    CBaseIntelligentPointer();                           // 0x00A01B10
-    virtual ~CBaseIntelligentPointer();                  // 0x00A01C10
-    CBaseObject* GetPItem() const;                       // 0x00A01B50
-    void SetPItem(CBaseObject* item);                    // 0x00A01B90
-private:
-    CBaseObjectPointer* PData;                           // +0x04
-};
-class CThingAICreature;
-template <class T> class CIntelligentPointer : public CBaseIntelligentPointer {
-public:
-    T* GetPItem() const { return (T*)CBaseIntelligentPointer::GetPItem(); }
-    void SetPItem(T* item) { CBaseIntelligentPointer::SetPItem((CBaseObject*)item); }
-};
-struct CVillagePersonNode {
-    CVillagePersonNode* Next;
-    CVillagePersonNode* Previous;
-    CIntelligentPointer<CThingAICreature> Value;
-};
-// The engine village header retains donor 12-byte lists (+0x34 VillagePeople).
-// Retail lists are one head pointer, so VillagePeople is +0x2c; no header is redefined.
-struct CVillagePeopleList { CVillagePersonNode* Head; };
-struct CRetailVillagePeopleView {
-    unsigned char _beforePeople[0x2c];
-    CVillagePeopleList VillagePeople;
-};
-inline CRetailThingView* ThingView(CThingAICreature* p) { return (CRetailThingView*)p; }
+#include "engine/CTCVillageMember.h"
 
+class CAIStateGroup_EatAtTavern : public CAIStateGroupBase {
+protected:
+    virtual CThingBuilding* GetBuilding() const;                         // slot 14 0x0096D260
+    bool IsStaffed() const;
+};
 
-class CThingBuilding;
-struct IStateGroupBuildingView {
-    virtual void Slot00();
-    virtual void Slot01();
-    virtual void Slot02();
-    virtual void Slot03();
-    virtual void Slot04();
-    virtual void Slot05();
-    virtual void Slot06();
-    virtual void Slot07();
-    virtual void Slot08();
-    virtual void Slot09();
-    virtual void Slot10();
-    virtual void Slot11();
-    virtual void Slot12();
-    virtual void Slot13();
-    virtual CThingBuilding* GetBuilding();
-};
-struct CRetailWorkerView {
-    unsigned char _beforeWorkBuilding[0x170];
-    CIntelligentPointer<CThingAICreature> WorkBuilding;
-    FABLE_FORCEINLINE CIntelligentPointer<CThingAICreature>& GetWorkBuilding() { return WorkBuilding; }
-};
-bool __fastcall IsStaffed(CAIStateGroupBase* self, void*)
+bool CAIStateGroup_EatAtTavern::IsStaffed() const
 {
-    CThingBuilding* building = ((IStateGroupBuildingView*)self)->GetBuilding();
-    CTCVillager* villager;
-    if (ThingView(self->PBrain->Creature)->GetInterface(&villager, 0x23)) {
-        CTCVillage* owner = ((CTCVillageMember*)(villager))->GetPVillage();
-        if (owner) {
-            CRetailVillagePeopleView* village = (CRetailVillagePeopleView*)owner;
-            for (CVillagePersonNode* person = village->VillagePeople.Head->Next;
-                 person != village->VillagePeople.Head; person = person->Next) {
-                CIntelligentPointer<CThingAICreature>* p = &person->Value;
-                if (p->GetPItem() && !ThingView(p->GetPItem())->Dead &&
-                    (void*)((CRetailWorkerView*)p->GetPItem())->GetWorkBuilding().GetPItem() == building) return true;
+    CThingBuilding* building = GetBuilding();
+    const CTCVillageMember* villager;
+    if (GetCreature().PeekTC(TCI_VILLAGE_MEMBER, &villager)) {
+        const CTCVillage* village = villager->GetPVillage();
+        if (village) {
+            const std::list<CIntelligentPointer<CThingAICreature> >& people = village->PeekVillagePeople();
+            for (std::list<CIntelligentPointer<CThingAICreature> >::const_iterator it = people.begin(); it != people.end(); ++it) {
+                if (IS_THING_ALIVE(*it) && (*it)->GetWorkBuilding() == building)
+                    return true;
             }
         }
     }

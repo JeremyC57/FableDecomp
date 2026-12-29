@@ -42,6 +42,12 @@ public:
     // (stores Master +0x24). Declaration only.
     void SetMasterPlayer(const CPlayer& player);                            // 0x0066FA50
 #endif
+#ifdef FABLE_RETAIL_CTCCOOPSPIRIT_SCORE_MOVEMENT_DECL
+    // Ego_r.pdb / FableWin.pdb: public, out of line in retail. Declarations only.
+    void ApplyMovementVector(const C3DVector& vector);                      // 0x0066FAE0
+    void AddExperience(long amount);                                        // 0x0066FB00
+    long GetScore() const;                                                  // 0x0066FB20
+#endif
 private:
     virtual void OnCreate();
     void SetAppearanceParticle(const CCharString&);

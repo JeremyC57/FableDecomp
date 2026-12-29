@@ -1,0 +1,6 @@
+??$__copy_backward@PAVCDegradableInfo@@PAV1@H@std@@YAPAVCDegradableInfo@@PAV1@00ABUrandom_access_iterator_tag@0@PAH@Z
+??$__linear_insert@PAVCDegradableInfo@@V1@VCIsHealth1GTHealth2@CDegradableDef@@@std@@YAXPAVCDegradableInfo@@0V1@VCIsHealth1GTHealth2@CDegradableDef@@@Z
+??$copy_backward@PAVCDegradableInfo@@PAV1@@std@@YAPAVCDegradableInfo@@PAV1@00@Z
+??0bidirectional_iterator_tag@std@@QAE@XZ
+??0forward_iterator_tag@std@@QAE@XZ
+??0random_access_iterator_tag@std@@QAE@XZ

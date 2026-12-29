@@ -1,55 +1,33 @@
-#include <cstdio>
-
-class CThreadedFileManager { public:
-    void* vftable;
-    int destroyed;
+// Links the row object: the scalar deleting destructor of CThreadedFileManager, reached through slot 0 of an object that the constructor of the same object file made.
+#include <stdio.h>
+#include <string.h>
+#include <new>
+extern "C" unsigned long __cdecl _beginthread(void (__cdecl* start)(void*), unsigned int, void* argument);
+static int g_threads, g_dtor, g_delete; static const void *g_dtorThis, *g_deleted;
+extern "C" unsigned long __cdecl _beginthread(void (__cdecl*)(void*), unsigned int, void*) { ++g_threads; return 1; }
+class __declspec(novtable) CBaseClassNonCopyable { protected: CBaseClassNonCopyable(); public: virtual ~CBaseClassNonCopyable(); };
+CBaseClassNonCopyable::CBaseClassNonCopyable() {}
+CBaseClassNonCopyable::~CBaseClassNonCopyable() {}
+class __declspec(novtable) CThreadedFileManager : public CBaseClassNonCopyable {
+public:
+    CThreadedFileManager();
+    virtual ~CThreadedFileManager();
+private:
+    static void __cdecl BeginThread(void*);
 };
-
-static int g_freed = 0;
-static CThreadedFileManager* g_last_dtor = 0;
-
-void __fastcall CThreadedFileManager_dtor(CThreadedFileManager* manager)
-{
-    g_last_dtor = manager;
-    manager->destroyed = 1;
-}
-
-void operator delete(void* p)
-{
-    g_freed = 1;
-    (void)p;
-}
-
-void* __fastcall CThreadedFileManager_scalar_deleting_destructor(CThreadedFileManager* manager, int edx_unused, unsigned int flags)
-{
-    CThreadedFileManager_dtor(manager);
-    if (flags & 1)
-        operator delete(manager);
-    return manager;
-}
-
+CThreadedFileManager::~CThreadedFileManager() { ++g_dtor; g_dtorThis = this; }
+void __cdecl CThreadedFileManager::BeginThread(void*) {}
+void operator delete(void* pointer) { ++g_delete; g_deleted = pointer; }
+class CCaller { public: void* Call(unsigned int flags) { return (this->*(*(TSlot**)this)[0])(flags); } typedef void* (CCaller::*TSlot)(unsigned int); };
+#define CHECK(x) if (!(x)) { printf("00991330_TEST FAIL line %d\n", __LINE__); return 1; }
 int main()
 {
-    CThreadedFileManager a;
-    a.destroyed = 0;
-    g_freed = 0;
-    g_last_dtor = 0;
-    void* r = CThreadedFileManager_scalar_deleting_destructor(&a, 0, 0);
-    if (r != &a || a.destroyed != 1 || g_freed != 0 || g_last_dtor != &a) {
-        std::printf("FAIL no-free path\n");
-        return 1;
-    }
-
-    CThreadedFileManager b;
-    b.destroyed = 0;
-    g_freed = 0;
-    g_last_dtor = 0;
-    void* r2 = CThreadedFileManager_scalar_deleting_destructor(&b, 0, 1);
-    if (r2 != &b || b.destroyed != 1 || g_freed != 1 || g_last_dtor != &b) {
-        std::printf("FAIL free path\n");
-        return 1;
-    }
-
-    std::printf("CLandscapeBackgroundPatch_00991330_TEST PASS\n");
+    static double storage[0x40];
+    CThreadedFileManager* manager = new (storage) CThreadedFileManager;
+    CHECK(g_threads == 1 && g_dtor == 0)
+    CHECK(((CCaller*)manager)->Call(0) == manager && g_dtor == 1 && g_dtorThis == manager && g_delete == 0)
+    CHECK(((CCaller*)manager)->Call(1) == manager && g_dtor == 2 && g_delete == 1 && g_deleted == manager)
+    CHECK(((CCaller*)manager)->Call(6) == manager && g_dtor == 3 && g_delete == 1)
+    printf("CLandscapeBackgroundPatch_00991330_TEST PASS\n");
     return 0;
 }

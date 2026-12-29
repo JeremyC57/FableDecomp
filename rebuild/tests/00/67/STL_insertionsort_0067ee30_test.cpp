@@ -1,80 +1,36 @@
-// Behaviour test for 0x0067EE30 std::__insertion_sort over CDegradableInfo with CDegradableDef::CIsHealth1GTHealth2 (health descending; __linear_insert / copy_backward inlined).
-#include <cstdio>
-
-struct random_access_iterator_tag { random_access_iterator_tag() { } };
-class CEngineGraphic { public: long m_words[4]; };
-class CDegradableInfo { public:
-    float          HealthPercentage;
-    CEngineGraphic EngineGraphic;
-    long           SmashParticleEmitter;
-    bool           BlocksNavigation;
-};
-struct CIsHealth1GTHealth2 {
-    bool operator()(const CDegradableInfo& a, const CDegradableInfo& b) const { return a.HealthPercentage > b.HealthPercentage; }
-};
-
-static int g_unguarded = 0;
-static void __unguarded_linear_insert(CDegradableInfo* last, CDegradableInfo value, CIsHealth1GTHealth2 comp)
+// Links the row object: std::__insertion_sort of 28-byte stages by falling health: a new first is moved in here, the others go to __unguarded_linear_insert, recorded here.
+#include <stdio.h>
+#include <string.h>
+class CDegradableInfo { public: float health; long graphic[4]; long emitter; bool blocks; };
+class CDegradableDef { public: class CIsHealth1GTHealth2 {}; };
+static int g_calls, g_wrong; static CDegradableInfo* g_first;
+namespace std { template<class I, class C> void __fastcall __insertion_sort(I first, I last, C comp); }
+void __fastcall __unguarded_linear_insert(CDegradableInfo* last, CDegradableInfo value, CDegradableDef::CIsHealth1GTHealth2)
 {
-    ++g_unguarded;
-    CDegradableInfo* next = last;
-    --next;
-    while (comp(value, *next)) {
-        *last = *next;
-        last = next;
-        --next;
-    }
+    ++g_calls;
+    if (memcmp(&value, last, sizeof value) != 0 || value.health > g_first->health) ++g_wrong;
+    CDegradableInfo* next = last; --next;
+    while (value.health > next->health) { *last = *next; last = next; --next; }
     *last = value;
 }
-static CDegradableInfo* __copy_backward(CDegradableInfo* first, CDegradableInfo* last, CDegradableInfo* result, const random_access_iterator_tag&, int*)
+static void Fill(CDegradableInfo* a, const float* h, int n)
 {
-    for (int n = last - first; n > 0; --n)
-        *--result = *--last;
-    return result;
+    memset(a, 0, n * sizeof *a);
+    for (int i = 0; i < n; ++i) { a[i].health = h[i]; for (int k = 0; k < 4; ++k) a[i].graphic[k] = 100 * i + k; a[i].emitter = 1000 + i; a[i].blocks = (i & 1) != 0; }
 }
-static CDegradableInfo* copy_backward(CDegradableInfo* first, CDegradableInfo* last, CDegradableInfo* result)
-{
-    return __copy_backward(first, last, result, random_access_iterator_tag(), (int*)0);
-}
-static void __linear_insert(CDegradableInfo* first, CDegradableInfo* last, CDegradableInfo value, CIsHealth1GTHealth2 comp)
-{
-    if (comp(value, *first)) {
-        copy_backward(first, last, last + 1);
-        *first = value;
-    }
-    else
-        __unguarded_linear_insert(last, value, comp);
-}
-static void __insertion_sort(CDegradableInfo* first, CDegradableInfo* last, CIsHealth1GTHealth2 comp)
-{
-    if (first == last)
-        return;
-    for (CDegradableInfo* i = first + 1; i != last; ++i)
-        __linear_insert(first, i, *i, comp);
-}
-
+#define CHECK(x) if (!(x)) { printf("0067ee30_TEST FAIL line %d\n", __LINE__); return 1; }
 int main()
 {
-    float health[6] = { 0.25f, 0.75f, 0.5f, 1.0f, 0.1f, 0.5f };
-    CDegradableInfo a[6];
-    for (int k = 0; k < 6; ++k) {
-        a[k].HealthPercentage = health[k];
-        for (int w = 0; w < 4; ++w) a[k].EngineGraphic.m_words[w] = k * 10 + w;
-        a[k].SmashParticleEmitter = 100 + k;
-        a[k].BlocksNavigation = (k & 1) != 0;
-    }
-    CIsHealth1GTHealth2 comp;
-    __insertion_sort(a, a + 6, comp);
-    // descending by health, stable: 1.0(3) 0.75(1) 0.5(2) 0.5(5) 0.25(0) 0.1(4)
-    long order[6] = { 3, 1, 2, 5, 0, 4 };
-    for (int j = 0; j < 6; ++j) {
-        long k = order[j];
-        if (a[j].HealthPercentage != health[k] || a[j].SmashParticleEmitter != 100 + k || a[j].EngineGraphic.m_words[3] != k * 10 + 3
-            || a[j].BlocksNavigation != ((k & 1) != 0)) { std::printf("0067ee30_TEST FAIL\n"); return 1; }
-    }
-    // 0.75 and 1.0 go to the front through copy_backward; 0.5, 0.1, 0.5 take the unguarded path
-    if (g_unguarded != 3) { std::printf("0067ee30_TEST FAIL\n"); return 1; }
-    __insertion_sort(a, a, comp);   // empty range is a no-op
-    std::printf("0067ee30_TEST PASS\n");
+    static const float h[6] = { 0.5f, 0.25f, 0.75f, 0.5f, 1.0f, 0.1f };
+    static const int want[6] = { 4, 2, 0, 3, 1, 5 };                           // equal healths keep their order
+    CDegradableInfo a[6], b[6]; CDegradableDef::CIsHealth1GTHealth2 comp;
+    CHECK(sizeof a[0] == 28)
+    Fill(a, h, 6); Fill(b, h, 6); g_first = a;
+    std::__insertion_sort(a, a, comp);
+    CHECK(memcmp(a, b, sizeof a) == 0 && g_calls == 0)
+    std::__insertion_sort(a, a + 6, comp);
+    for (int i = 0; i < 6; ++i) CHECK(memcmp(&a[i], &b[want[i]], sizeof a[0]) == 0)
+    CHECK(g_calls == 3 && g_wrong == 0)                                        // 0.25, the second 0.5 and 0.1; 0.75 and 1.0 are new firsts
+    printf("0067ee30_TEST PASS\n");
     return 0;
 }

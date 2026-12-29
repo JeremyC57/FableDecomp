@@ -1,33 +1,56 @@
-#include <cstdio>
-// Behaviour test for 0080aa60: STLport __linear_insert on target points -- when val sorts before *first, the range
-// [first,last) shifts up one and val lands at first; otherwise the unguarded linear insert walks back from last.
-class CThing { public: int id; };
-struct Ptr { CThing* item; };
-struct TP { Ptr PThing; long Index; float X, Y, Z; long FrameRejected; };
-struct Comp { int calls; bool operator()(const TP& a, const TP& b) { ++calls; return a.Index < b.Index; } };
-TP* CopyBackward(TP* first, TP* last, TP* result) { for (long n = last - first; n > 0; --n) *--result = *--last; return result; }
-void UnguardedLinearInsert(TP* last, TP val, Comp comp)
+// Links the row object: std::__linear_insert over target points: before the first one the run moves up, else the unguarded insert goes on.
+#include <stdio.h>
+#include <string.h>
+class CBaseObject;
+class CThing;
+class CBaseIntelligentPointer { public: CBaseIntelligentPointer(); virtual ~CBaseIntelligentPointer(); CBaseObject* GetPItem() const; void SetPItem(CBaseObject* item); CBaseObject* Item; };
+template<class T> class CIntelligentPointer : public CBaseIntelligentPointer { public: virtual ~CIntelligentPointer() {} };
+static int g_made, g_destroyed, g_get, g_set; static const void* g_gone[16]; static CBaseObject* g_goneItem; static unsigned long g_baseTable;
+CBaseIntelligentPointer::CBaseIntelligentPointer() { ++g_made; Item = 0; g_baseTable = *(unsigned long*)this; }
+CBaseIntelligentPointer::~CBaseIntelligentPointer() { g_goneItem = Item; if (g_destroyed < 16) g_gone[g_destroyed] = this; ++g_destroyed; }
+CBaseObject* CBaseIntelligentPointer::GetPItem() const { ++g_get; return Item; }
+void CBaseIntelligentPointer::SetPItem(CBaseObject* item) { ++g_set; Item = item; }
+
+namespace NPlayerTargeting { class CTargetPoint { public: unsigned long words[7]; }; }
+using NPlayerTargeting::CTargetPoint;
+
+class CThingCompare_BestForTargeting2 { public: CThingCompare_BestForTargeting2() {} CThingCompare_BestForTargeting2(const CThingCompare_BestForTargeting2& other);
+    bool operator()(const CTargetPoint& a, const CTargetPoint& b) const; unsigned long words[13]; };
+static int g_copies, g_compares, g_inserts, g_wrong; static bool g_before; static CTargetPoint *g_first, *g_last;
+CThingCompare_BestForTargeting2::CThingCompare_BestForTargeting2(const CThingCompare_BestForTargeting2& other) { ++g_copies; memcpy(words, other.words, sizeof words); }
+bool CThingCompare_BestForTargeting2::operator()(const CTargetPoint& a, const CTargetPoint& b) const
 {
-    TP* next = last; --next;
-    while (comp(val, *next)) { *last = *next; last = next; --next; }
-    *last = val;
+    ++g_compares;
+    if (&b != g_first || a.words[1] != 501 || a.words[6] != 506 || words[0] != 70 || words[12] != 82) ++g_wrong;
+    return g_before;
 }
-void LinearInsert(TP* first, TP* last, TP val, Comp comp)
+namespace std {
+template<class I, class T, class C> void __fastcall __linear_insert(I first, I last, T value, C comp);
+template<class I, class T, class C> void __fastcall __unguarded_linear_insert(I last, T value, C comp)
 {
-    if (comp(val, *first)) { CopyBackward(first, last, last + 1); *first = val; }
-    else UnguardedLinearInsert(last, val, comp);
+    ++g_inserts;
+    if (value.words[0] == g_baseTable || last != g_last || comp.words[0] != 70 || comp.words[12] != 82) ++g_wrong;
+    for (int k = 1; k < 7; ++k) if (value.words[k] != (unsigned long)(500 + k)) ++g_wrong;
 }
-static TP Make(long i) { TP t; t.PThing.item = 0; t.Index = i; t.X = (float)i; t.Y = 0; t.Z = 0; t.FrameRejected = 0; return t; }
+template void __fastcall __unguarded_linear_insert<CTargetPoint*, CTargetPoint, CThingCompare_BestForTargeting2>(CTargetPoint*, CTargetPoint, CThingCompare_BestForTargeting2);
+}
+#define CHECK(x) if (!(x)) { printf("0080aa60_TEST FAIL line %d\n", __LINE__); return 1; }
 int main()
 {
-    TP v[5]; v[0] = Make(2); v[1] = Make(4); v[2] = Make(6); v[3] = Make(1); v[4] = Make(0);
-    Comp c; c.calls = 0;
-    LinearInsert(v, v + 3, v[3], c);      // 1 goes to the front
-    int ok = (v[0].Index == 1 && v[1].Index == 2 && v[2].Index == 4 && v[3].Index == 6 && v[0].X == 1.0f);
-    TP w[4]; w[0] = Make(1); w[1] = Make(3); w[2] = Make(5); w[3] = Make(4);
-    LinearInsert(w, w + 3, w[3], c);      // 4 goes between 3 and 5
-    ok = ok && w[0].Index == 1 && w[1].Index == 3 && w[2].Index == 4 && w[3].Index == 5;
-    if (!ok) { std::printf("0080aa60_TEST FAIL\n"); return 1; }
-    std::printf("0080aa60_TEST PASS\n");
+    { CIntelligentPointer<CThing> pointer; }
+    CTargetPoint list[5], value; CThingCompare_BestForTargeting2 comp; int i, k;
+    for (i = 0; i < 5; ++i) for (k = 0; k < 7; ++k) list[i].words[k] = 100 * i + k;
+    for (k = 0; k < 7; ++k) value.words[k] = 500 + k;
+    for (k = 0; k < 13; ++k) comp.words[k] = 70 + k;
+    g_first = list; g_last = list + 3; g_made = g_destroyed = g_copies = 0;
+    std::__linear_insert(list, list + 3, value, comp);
+    CHECK(g_compares == 1 && g_inserts == 1 && g_wrong == 0 && g_made == 1 && g_destroyed == 1 && g_goneItem == (CBaseObject*)501 && g_copies == 2)
+    for (i = 0; i < 5; ++i) for (k = 0; k < 7; ++k) CHECK(list[i].words[k] == (unsigned long)(100 * i + k))
+    g_before = true; g_goneItem = 0; g_made = g_destroyed = g_copies = 0;
+    std::__linear_insert(list, list + 3, value, comp);
+    CHECK(g_compares == 2 && g_inserts == 1 && g_wrong == 0 && g_made == 0 && g_destroyed == 1 && g_goneItem == (CBaseObject*)501 && g_copies == 1)
+    for (i = 0; i < 5; ++i) for (k = 0; k < 7; ++k)
+        CHECK(list[i].words[k] == (unsigned long)(k == 0 || i == 4 ? 100 * i + k : i == 0 ? 500 + k : 100 * (i - 1) + k))
+    printf("0080aa60_TEST PASS\n");
     return 0;
 }

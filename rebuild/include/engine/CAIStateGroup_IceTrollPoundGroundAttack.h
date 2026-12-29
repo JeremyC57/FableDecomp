@@ -32,6 +32,11 @@ protected:
     virtual void Cleanup();                                               // slot 9 0x00961F40 ?Cleanup@CAIStateGroup_IceTrollPoundGroundAttack@@MAEXXZ
     virtual bool IsRunnable();                                            // slot 11 0x00961E80 ?IsRunnable@CAIStateGroup_IceTrollPoundGroundAttack@@MAE_NXZ
     virtual void Update();                                                // slot 12 0x009624D0 ?Update@CAIStateGroup_IceTrollPoundGroundAttack@@MAEXXZ
+#ifdef FABLE_RETAIL_CAISTATEGROUP_ICETROLLPOUNDGROUNDATTACK_ISSTILLRUNNABLE_DECL
+private:
+    // Ego_r.pdb / FableWin.pdb ?IsStillRunnable@CAIStateGroup_IceTrollPoundGroundAttack@@ABE_NXZ (private). Declaration only.
+    bool IsStillRunnable() const;                                         // 0x00961C50
+#endif
 public:
 #ifdef FABLE_RETAIL_CAISTATEGROUP_ICETROLLPOUNDGROUNDATTACK_IMPLICIT_CTOR
     CIntelligentPointer<CThing> PTarget;

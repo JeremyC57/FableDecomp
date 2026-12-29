@@ -197,6 +197,10 @@ public:
 #else
 #pragma pack(push, 1)
 struct CRegionMinimap {
+#ifdef FABLE_RETAIL_CREGIONMINIMAP_GETREGIONMINIMAPTEXTURE_DECL
+    // Ego_r.pdb / FableWin.pdb ?GetRegionMinimapTexture@CRegionMinimap@@QAEPAVCTexture@@XZ, out of line in retail. Declaration only.
+    class CTexture* GetRegionMinimapTexture();                          // 0x0066CAF0
+#endif
 #ifdef FABLE_RETAIL_CREGIONMINIMAP_SETEXTENTS_DECL
     // Opt-in (ED4, rows 0x0066C630, 0x0066CB00 and 0x0066CC40): Ego_r.pdb / FableWin.pdb member functions; declarations only.
     void SetRegionMapExtents(const class CMap& map);                                                    // 0x0066C630

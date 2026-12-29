@@ -1,0 +1,7 @@
+# leaf ?UpdateMovement@CThingAICreature@@IAEXM@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	53	-	n	n	??1CCountedPointer_CCreatureActionBase@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0C3DVector@@QAE@XZ
+EQ	EQ	006d60c0	a,b,c	pickany	57	57	y	y	??1CBrainOutput@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	7	-	n	n	?GetBrain@CThingAICreature@@QBEPAVCAIBrain@@XZ
+NOADDR	NOADDR	-	-	pickany	86	-	n	n	??$GetInterface@VCTCScriptedControl@@@CThing@@QAE_NPAPAVCTCScriptedControl@@J@Z
+NOADDR	NOADDR	-	-	pickany	86	-	n	n	??$GetInterface@VCTCLook@@@CThing@@QAE_NPAPAVCTCLook@@J@Z

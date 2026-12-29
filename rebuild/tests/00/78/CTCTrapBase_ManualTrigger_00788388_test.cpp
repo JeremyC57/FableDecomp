@@ -1,8 +1,25 @@
-#include <cstdio>
-struct MT { char pad38[0x38]; char f38; char pad58[0x58-0x39]; char f58; void tgt(); };
-static int gT; void MT::tgt(){ gT=1; }
-void __fastcall fn_00788388(MT* self){ if(self->f58==0) return; if(self->f38!=0) return; self->tgt(); }
-int main(){ MT m; gT=0; m.f58=1; m.f38=0; fn_00788388(&m); if(gT!=1){ printf("00788388_TEST FAIL\n"); return 1; }
- gT=0; m.f58=0; fn_00788388(&m); if(gT!=0){ printf("00788388_TEST FAIL\n"); return 1; }
- gT=0; m.f58=1; m.f38=1; fn_00788388(&m); if(gT!=0){ printf("00788388_TEST FAIL\n"); return 1; }
- printf("00788388_TEST PASS\n"); return 0; }
+// Links the row object: CTCTrapBase::ManualTrigger triggers when the trap is active (+0x58) and its fade (+0x38) is not.
+#include <stdio.h>
+#include <string.h>
+class CTCTrapBase { public: void ManualTrigger(); protected: void Trigger(); };
+static int g_calls; static const void* g_this;
+void CTCTrapBase::Trigger() { ++g_calls; g_this = this; }
+#define CHECK(x) if (!(x)) { printf("00788388_TEST FAIL line %d\n", __LINE__); return 1; }
+int main()
+{
+    unsigned char trap[0x60];
+    memset(trap, 1, sizeof trap); trap[0x38] = 0;
+    ((CTCTrapBase*)trap)->ManualTrigger();
+    CHECK(g_calls == 1 && g_this == trap)
+    trap[0x38] = 1;
+    ((CTCTrapBase*)trap)->ManualTrigger();
+    CHECK(g_calls == 1)
+    trap[0x38] = 0; trap[0x58] = 0;
+    ((CTCTrapBase*)trap)->ManualTrigger();
+    CHECK(g_calls == 1)
+    memset(trap, 0, sizeof trap); trap[0x58] = 1;
+    ((CTCTrapBase*)trap)->ManualTrigger();
+    CHECK(g_calls == 2)
+    printf("00788388_TEST PASS\n");
+    return 0;
+}

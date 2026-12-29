@@ -1,42 +1,32 @@
-// Behaviour test for CTCTalk::GetAttitude @ 0x006E3180: 10 when interface 49 is present and its mode type is 0x56, else Attitude.
-#include <cstdio>
-struct CMode { long type; long GetModeType() { return type; } };
-struct CModeComponent { CMode* mode; CMode* GetCurrentMode() { return mode; } };
-struct SEntry { long type; void* component; };
-class CThing { public:
-    unsigned long bits[9]; SEntry entries[3]; SEntry* first; SEntry* last;
-    SEntry* LowerBound(const long* t) { SEntry* p = first; while (p != last && p->type < *t) ++p; return p; }
-    template<class T> bool GetInterface(T** out, long type)
-    {
-        if (bits[type >> 5] & (1UL << (type & 31))) {
-            long key = type; SEntry* it = LowerBound(&key);
-            if (it == last || type < it->type) it = last;
-            *out = (T*)it->component; return true;
-        }
-        return false;
-    }
-};
-class CTCTalk { public:
-    CThing* ParentThing; long Attitude;
-    long GetAttitude()
-    {
-        CModeComponent* modes;
-        if (ParentThing->GetInterface(&modes, 0x31)) { if (modes->GetCurrentMode()->GetModeType() == 0x56) return 10; }
-        return Attitude;
-    }
-};
+// Links the row object: CTCTalk::GetAttitude: 10 while the current mode of the parent thing is 0x56, else the word at +0x18.
+#include <stdio.h>
+#include <string.h>
+class CThing;
+class CTCCreatureModeManager { public: class CModeBase; CModeBase& GetCurrentMode() const; };
+static int g_asked, g_wrong; static long g_type;
+struct Mode { virtual long a() { ++g_wrong; return 0; } virtual long Type() const { return g_type; } virtual long b() { ++g_wrong; return 0; } };
+static Mode g_mode; static unsigned long g_manager = 0x01234560;
+CTCCreatureModeManager::CModeBase& CTCCreatureModeManager::GetCurrentMode() const { ++g_asked; if (this != (const void*)g_manager) ++g_wrong; return *(CModeBase*)&g_mode; }
+static unsigned long g_thing[40], g_list[8] = { 0x10, 0x0BAD0000, 0x31, 0x01234560, 0x32, 0x0BAD0004, 0, 0x01234570 };
+static void Fill() { g_thing[17] = (unsigned long)g_list; g_thing[18] = (unsigned long)(g_list + 6); }
+
+enum EConversationAttitude { NONE };
+class CTCTalk { public: EConversationAttitude GetAttitude() const; };
+#define CHECK(x) if (!(x)) { printf("006e3180_TEST FAIL line %d\n", __LINE__); return 1; }
 int main()
 {
-    CThing th; for (int i = 0; i < 9; ++i) th.bits[i] = 0;
-    CMode m; m.type = 0x56; CModeComponent mc; mc.mode = &m;
-    th.entries[0].type = 4; th.entries[0].component = 0; th.entries[1].type = 0x31; th.entries[1].component = &mc;
-    th.first = th.entries; th.last = th.entries + 2;
-    CTCTalk t; t.ParentThing = &th; t.Attitude = 3;
-    if (t.GetAttitude() != 3) { std::printf("006e3180_TEST FAIL\n"); return 1; }
-    th.bits[1] = 0x20000;
-    if (t.GetAttitude() != 10) { std::printf("006e3180_TEST FAIL\n"); return 1; }
-    m.type = 0x55;
-    if (t.GetAttitude() != 3) { std::printf("006e3180_TEST FAIL\n"); return 1; }
-    std::printf("006e3180_TEST PASS\n");
+    unsigned long talk[8];
+    for (int i = 0; i < 8; ++i) talk[i] = 20 + i;
+    talk[1] = (unsigned long)g_thing;
+    const CTCTalk* component = (const CTCTalk*)talk;
+    Fill(); memset(&g_thing[8], 0xff, 36); g_thing[9] &= ~0x20000;             // every component but 0x31
+    g_type = 0x56;
+    CHECK(component->GetAttitude() == 26 && g_asked == 0)
+    memset(&g_thing[8], 0, 36); g_thing[9] = 0x20000;                          // 0x31 only
+    CHECK(component->GetAttitude() == 10 && g_asked == 1)
+    g_type = 0x55; CHECK(component->GetAttitude() == 26)
+    g_type = 0x57; CHECK(component->GetAttitude() == 26 && g_asked == 3 && g_wrong == 0)
+    g_type = 0x56; g_list[2] = 0x33; g_list[4] = 0x34; g_manager = 0x01234570; CHECK(component->GetAttitude() == 10 && g_asked == 4 && g_wrong == 0)      // no entry of the kind: the end of the map is read
+    printf("006e3180_TEST PASS\n");
     return 0;
 }

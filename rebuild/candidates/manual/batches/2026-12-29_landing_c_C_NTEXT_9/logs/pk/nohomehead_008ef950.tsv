@@ -1,0 +1,8 @@
+??0random_access_iterator_tag@@QAE@XZ
+?Get@?$CIntelligentPointer@VCThing@@@@QBEPAVCThing@@XZ
+?IsDead@CThing@@QBE_NXZ
+?_Destroy@CCoinVector@@SAXPAVCoin@@0@Z
+?begin@CCoinVector@@QAEPAVCoin@@XZ
+?clear@CCoinVector@@QAEXXZ
+?end@CCoinVector@@QAEPAVCoin@@XZ
+?erase@CCoinVector@@QAEPAVCoin@@PAV2@0@Z

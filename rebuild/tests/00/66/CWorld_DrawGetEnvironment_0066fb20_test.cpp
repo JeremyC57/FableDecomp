@@ -1,40 +1,15 @@
+// Links the row object: CTCCoopSpirit::GetScore gives the long at +0x10.
 #include <stdio.h>
-
-class CIDrawEnvironment
-{ public:
-    unsigned long marker;
-};
-
-struct CWorld_0066fb20
-{
-    unsigned char prefix[0x10];
-    CIDrawEnvironment* draw_environment;
-};
-
-extern "C" CIDrawEnvironment* __fastcall
-CWorld_DrawGetEnvironment_0066fb20(CWorld_0066fb20* self);
-
+#include <string.h>
+class CTCCoopSpirit { public: long GetScore() const; };
+#define CHECK(x) if (!(x)) { printf("0066fb20_TEST FAIL line %d\n", __LINE__); return 1; }
 int main()
 {
-    CWorld_0066fb20 world;
-    CIDrawEnvironment environment;
-
-    environment.marker = 0x12345678;
-    world.draw_environment = &environment;
-
-    if (CWorld_DrawGetEnvironment_0066fb20(&world) != &environment)
-    {
-        puts("FAIL: getter must return the exact environment pointer");
-        return 1;
-    }
-
-    world.draw_environment = 0;
-    if (CWorld_DrawGetEnvironment_0066fb20(&world) != 0)
-    {
-        puts("FAIL: getter must preserve a null environment pointer");
-        return 1;
-    }
-
-    puts("PASS CWorld::DrawGetEnvironment 0x0066FB20");
+    unsigned long spirit[8];
+    for (int i = 0; i < 8; ++i) spirit[i] = 0x100 + i;
+    CHECK(((const CTCCoopSpirit*)spirit)->GetScore() == 0x104)
+    spirit[4] = 0xffffff85;
+    CHECK(((const CTCCoopSpirit*)spirit)->GetScore() == -123)
+    printf("PASS CWorld::DrawGetEnvironment 0x0066FB20\n");
     return 0;
 }

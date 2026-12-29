@@ -1,45 +1,23 @@
-// CTCTavernBar::FreeBarPoint(long) -- hand a bar point index back to the parent thing's interface-0x2E component
-// Leaf: FreeBarPoint
-// Plan phase 2 (2026-11-04), CVectorMap wave: the local CVectorMap / CKeyPairCompareLess / CArray / STLport stand-ins replaced by the shared engine/CVectorMap.h (Ego_r: CVectorMap<K,V,CompareType> derives CArray<pair<K,V> >, Compare +0x0C, Dirty +0x0D); map ends read through the inherited end().
-// Retail: Fable.exe (TLC, VC7.1) function @ 0x007BA4F0, length 88 bytes (+ int3 padding).
-// Callees: CVectorMap<ETCInterfaceType, CTCBase*>::LowerBound @ 0x0040F020 (the inlined interface lookup,
-// type 0x2E = bit 14 of the bitset dword at +0x24, tested with `mov ecx,[eax+24h] ; test ch,40h`), then
-// the component's 0x007FEF40 (it appends the long to the vector at its +0x0c: `if (last != end) *last++ =
-// v; else insert` -- the manifest's "CTCCameraPointScriptedSpline::EditCyclePreviousKeyCamera" label is
-// propagated).
-// Identity: the manifest label "CTCActionUseAcceptBoast::OnActionUse" is propagated over the byte-identical
-// GetInterface shape. This copy sits directly before CTCTavernBar::OnInitialActivate (0x007BA550); it is
-// the interface-0xB9 component's method the landed CAIStateGroup_GoToPub::FreeBarPoint (0x00949320) calls
-// with its bar-point index (also CTCTavernBar::HasEmptyJugSlot 0x007BA8C0 and two
-// CAIStateGroup_TavernKeeper::FreeBarPoint copies); byte-identical to CTCTavernTable::FreePoint 0x007B9090.
-//
-// Shape: the component pointer is an UNINITIALISED local filled by the inlined GetInterface (the landed
-// 0x00949320 template): hit path -> the lookup result in eax; miss path -> retail reads the never-written
-// local, which VC7.1 homed in the argument's own stack slot (`mov eax,[esp+8]` beside the argument load).
-// The frame is one `push ecx` (the key temporary). No engine header models the component table, so the
-// thing is local.
-class CTCBase;
-
+// CTCTavernBar::FreeSlot(long) -- hands the action point back to the named action points of the bar
+// Leaf: ?FreeSlot@CTCTavernBar@@QAEXJ@Z
+// Retail: Fable.exe (TLC, VC7.1) function @ 0x007BA4F0. Name: Ego_r.pdb and FableWin.pdb.
+// Callees: CVectorMap<ETCInterfaceType, CTCBase*>::LowerBound (the lookup of the component), CTCUserActionPointBase::SetActionPointAsFree 0x007FEF40.
+// Shape: the pointer to the component is not set when the bar has none.
+#define FABLE_RETAIL_CTCBASE
+#define FABLE_RETAIL_CTHING
 #define FABLE_RETAIL_CTHING_GETTC_EXPANDED
+#define FABLE_RETAIL_CINTELLIGENTPOINTER
+#define FABLE_RETAIL_CTCNAMEDUSERACTIONPOINTS
+#define FABLE_RETAIL_CTCUSERACTIONPOINTBASE_SETFREE
+#define FABLE_RETAIL_CTCTAVERNBAR_FREESLOT_DECL
 #include "engine/CThing.h"
 #include "engine/CVectorMap.h"
-typedef CVectorMap<ETCInterfaceType, CTCBase*, CKeyPairCompareLess<ETCInterfaceType, CTCBase*> > CInterfaceMap;
+#include "engine/CTCNamedUserActionPoints.h"
+#include "engine/CTCTavernBar.h"
 
-class CTCUserActionPointBase { public:
-    void SetActionPointAsFree(long a0);   // 0x007FEF40 (Ego_r.pdb ?SetActionPointAsFree@CTCUserActionPointBase@@QAEXJ@Z)
-};
-struct CTCFreePointList {                       // interface type 0x2E component
-};
-
-class CTCTavernBar { public:
-    virtual void v00();
-    CThing* ParentThing;                        // +0x04 (CTCBase)
-    void FreeBarPoint(long index);
-};
-
-void CTCTavernBar::FreeBarPoint(long index)
+void CTCTavernBar::FreeSlot(long index)
 {
-    CTCFreePointList* points;
-    ParentThing->GetTC(TCI_NAMED_USER_ACTION_POINTS, &points);
-    ((CTCUserActionPointBase*)points)->SetActionPointAsFree(index);
+    CTCNamedUserActionPoints* points;
+    GetParentThing().GetTC(TCI_NAMED_USER_ACTION_POINTS, &points);
+    points->SetActionPointAsFree(index);
 }

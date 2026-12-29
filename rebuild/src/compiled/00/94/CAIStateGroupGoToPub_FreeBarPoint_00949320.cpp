@@ -4,58 +4,61 @@
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x00949320, length 93 bytes.
 // Callees: CBaseIntelligentPointer::GetPItem @ 0x00A01B50 (the bar pointer at +0x1c), CVectorMap::LowerBound @
 // 0x0040F020 (the inlined interface lookup, type 0xB9 = bit 25 of the bitset dword at +0x34), then the bar
-// component's FreeBarPoint(long) @ 0x007BA4F0 (manifest "CTCActionUseAcceptBoast::OnActionUse" is propagated
-// -- it is the interface-0xB9 component's method taking the point index), and the index at +0x74 is reset to -1.
+// component's CTCTavernBar::FreeSlot(long) @ 0x007BA4F0, which takes the point index; the index at +0x74 is reset to -1.
 //
 // Shape: the component pointer is an UNINITIALISED local filled by the inlined GetInterface: on the hit path it
 // is the lookup result in eax, on the miss path retail reads the never-written slot (`mov eax,[esp+4]`, shared
 // with the key temporary of the hit path -- nested-scope locals share one frame slot). The frame is one
-// `push ecx`. No engine header exists for CAIStateGroup_GoToPub; the layout is local.
-class CTCBase;
-
-// A thing's component table: the presence bitset at +0x20 (tested inline, bit N of dword N/32) and the sorted
-// {type, component} vector map at +0x44 searched with LowerBound @ 0x0040F020 -- the same shape the landed
-// GetInterface_0x.. bodies (0x007BEA08 ...) use, here inlined into the caller through GetTC<T>().
-#define FABLE_RETAIL_CTHING_GETTC_EXPANDED
-#include "engine/CThing.h"
-#include "engine/CVectorMap.h"
-typedef CVectorMap<ETCInterfaceType, CTCBase*, CKeyPairCompareLess<ETCInterfaceType, CTCBase*> > CInterfaceMap;
-
-struct CTCBarPoints {                           // interface type 0xB9 component
-    void FreeBarPoint(long pointIndex);         // 0x007BA4F0
-};
-
-class CBaseObject;
-class CBaseObjectPointer;
+// `push ecx`. The class comes from engine/CAIStateGroup_GoToPub.h.
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_CCLASS
+#define FABLE_RETAIL_CDEFSTRINGTABLE
+#define FABLE_RETAIL_DEF_CLASS_BASE
+#define FABLE_RETAIL_CAISTATEGROUPBASE
+#define FABLE_RETAIL_CAISTATEGROUPBASE_MEMBERS
+#define FABLE_RETAIL_CAISTATEGROUPBASE_GETCREATURE
+#define FABLE_RETAIL_CAISTATEGROUPBASE_MEALACTIONS
+#define FABLE_RETAIL_CAISTATEGROUPBASE_PERFORMACTION
+#define FABLE_RETAIL_CAISTATEGROUP_GOTOPUB
+#define FABLE_RETAIL_CAIBRAIN_GETCREATURE
+#define FABLE_RETAIL_CAIBRAIN_CREATURE_REFERENCE
 #define FABLE_RETAIL_CINTELLIGENTPOINTER
+#define FABLE_RETAIL_CINTELLIGENTPOINTER_COMPARE_NULL_INT
+#define FABLE_RETAIL_CTCBASE
+#define FABLE_RETAIL_CTHING
+#define FABLE_RETAIL_CTHING_GETTC_EXPANDED
+#define FABLE_RETAIL_CTHINGPHYSICAL
+#define FABLE_RETAIL_CTHINGGAMEOBJECT
+#define FABLE_RETAIL_CTHINGCREATUREBASE
+#define FABLE_RETAIL_CTHINGCREATUREBASE_ANIMATION
+#define FABLE_RETAIL_CTHINGAICREATURE
+#define FABLE_RETAIL_CCREATUREACTIONBASE
+#define FABLE_RETAIL_IS_THING_ALIVE
+#define FABLE_RETAIL_CAISTATEGROUP_GOTOPUB_BARPOINT_DECLS
+#define FABLE_RETAIL_CTCTAVERNBAR_FREESLOT_DECL
+#define FABLE_RETAIL_STLP_VECTOR
+#include "fable_string.h"
+#include "stlport/fable_containers.h"
+#include "engine/fable_ai_action_enums.h"
+#include "engine/C3DVector.h"
+#include "engine/CRightHandedSet.h"
+#include "engine/CCountedPointer.h"
 #include "engine/CIntelligentPointer.h"
-
-
-class CAIStateGroupBase { public:
-    virtual void v00();
-    void* PBrain;                               // +0x04
-    long ScriptAIPriority;                      // +0x08
-    void* Name_PStringData;                     // +0x0c
-    unsigned char Terminated;                   // +0x10
-    unsigned char Priority;                     // +0x11
-    unsigned char Enabled;                      // +0x12
-    unsigned char _pad_0x13;
-};
-
-struct CAIStateGroup_GoToPub : CAIStateGroupBase {
-    unsigned char _pad14[8];                    // +0x14 CIntelligentPointer (the pub building)
-    CIntelligentPointer<CThing> m_pBar;             // +0x1c CIntelligentPointer<CThing> (the bar object)
-    unsigned char _pad24[0x50];                 // +0x24
-    long m_barPointIndex;                       // +0x74 (-1 = none)
-    protected:
-    void FreeBarPoint();
-    public:
-};
+#include "engine/CThing.h"
+#include "engine/CThingCreatureBase.h"
+#include "engine/CThingAICreature.h"
+#include "engine/CThingObject.h"
+#include "engine/CThingBuilding.h"
+#include "engine/CAIStateGroupBase.h"
+#include "engine/CAIStateGroup_GoToPub.h"
+#include "engine/CAIBrain.h"
+#include "engine/ThingAlive.h"
+#include "engine/CTCTavernBar.h"
 
 void CAIStateGroup_GoToPub::FreeBarPoint()
 {
-    CTCBarPoints* pBarPoints;
-    m_pBar.Get()->GetTC(TCI_TAVERN_BAR, &pBarPoints);
-    pBarPoints->FreeBarPoint(m_barPointIndex);
-    m_barPointIndex = -1;
+    CTCTavernBar* pBarPoints;
+    PBar.Get()->GetTC(TCI_TAVERN_BAR, &pBarPoints);
+    pBarPoints->FreeSlot(BarActionPointIndex);
+    BarActionPointIndex = -1;
 }

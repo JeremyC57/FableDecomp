@@ -20,9 +20,13 @@ public:
     virtual ETCInterfaceType GetInterfaceType() const;
     virtual CCharString GetClassTypeName() const;
     virtual void OnInitialActivate();
+#ifdef FABLE_RETAIL_CTCTAVERNBAR_FREESLOT_DECL
+    // Ego_r.pdb / FableWin.pdb ?FreeSlot@CTCTavernBar@@QAEXJ@Z (public). Declaration only.
+    void FreeSlot(long index);                                              // 0x007BA4F0
+#endif
 private:
     std::vector<CIntelligentPointer<CThingObject> > Jugs;
     CIntelligentPointer<CThingAICreature> Barman;
 };
-FABLE_STATIC_ASSERT(sizeof(CTCTavernBar)==0x20);
+FABLE_STATIC_ASSERT_AT(27, sizeof(CTCTavernBar)==0x20);
 #endif

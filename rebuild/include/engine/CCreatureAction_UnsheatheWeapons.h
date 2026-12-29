@@ -45,6 +45,11 @@ public:
 #endif
 public:
     CCreatureAction_UnsheatheWeapons(CThingCreatureBase& creature);     // 0x008B8590
+#ifdef FABLE_RETAIL_CCREATUREACTION_UNSHEATHEWEAPONS_SHOULDPLAY_DECL
+    // Ego_r.pdb / FableWin.pdb ?ShouldPlayUnsheatheWeaponAction@CCreatureAction_UnsheatheWeapons@@SI_NABVCThingCreatureBase@@W4EUnsheatheWeaponType@@AA_N2@Z
+    // (public static). Declaration only.
+    static bool FABLE_FASTCALL ShouldPlayUnsheatheWeaponAction(const CThingCreatureBase& creature, EUnsheatheWeaponType type, bool& can_unsheathe, bool& sheathe);   // 0x008B7CF0
+#endif
 protected:
     EUnsheatheWeaponType WeaponType;                                     // +0x114
 };

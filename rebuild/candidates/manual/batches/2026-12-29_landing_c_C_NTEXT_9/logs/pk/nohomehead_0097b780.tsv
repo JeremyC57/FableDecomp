@@ -1,0 +1,8 @@
+??ACIntelligentPointerVector@@QAEAAV?$CIntelligentPointer@VCThing@@@@K@Z
+?FindEntry@CThing@@QAEPAU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@J@Z
+?HasTC@CThing@@QBEKJ@Z
+?IS_THING_ALIVE@@YA_NABVCBaseIntelligentPointer@@@Z
+?begin@?$vector@U?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@V?$allocator@U?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@@2@@std@@QAEPAU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@2@XZ
+?begin@CIntelligentPointerVector@@QAEPAV?$CIntelligentPointer@VCThing@@@@XZ
+?end@?$vector@U?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@V?$allocator@U?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@@2@@std@@QAEPAU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@2@XZ
+?size@CIntelligentPointerVector@@QBEKXZ

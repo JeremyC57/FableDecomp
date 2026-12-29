@@ -677,12 +677,17 @@ template<> class CPersistTraits<CIntelligentPointer<CThing> > {
 public:
     CIntelligentPointer<CThing> DefaultVal;
     void TransferBinaryIn(CMemoryDataInputStream&,CIntelligentPointer<CThing>&);
+#ifdef FABLE_RETAIL_CPERSISTTRAITS_CINTELLIGENTPOINTER_CTHING_BINARYOUT_DECL
+    // Opt-in (row 0x006C9A10): the writer stays a call there. Declaration only.
+    void TransferBinaryOut(CDataOutputStream& stream,CIntelligentPointer<CThing>& value);          // 0x006C52D0
+#else
     void TransferBinaryOut(CDataOutputStream& stream,CIntelligentPointer<CThing>& value) {
         unsigned __int64 uid=0;
         if (value.Get()!=0)
             uid=value.Get()->GetUniqueID();
         stream.WriteUHUGE(uid);
     }
+#endif
 };
 #endif
 #ifdef FABLE_RETAIL_CPERSISTTRAITS_CCRIMEWAITINGFORBRIBE_BINARYIN

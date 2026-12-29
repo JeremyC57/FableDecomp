@@ -29,6 +29,11 @@ public: CTCEntityEvents(CThing&);
 #endif
  static ETCInterfaceType FABLE_FASTCALL StatGetInterfaceType(){return TCI_ENTITY_EVENTS;}
  template<class E,class F> bool GetEvent(E**,const F&)const;
+#ifdef FABLE_RETAIL_CTCENTITYEVENTS_HASEVENT_DECL
+ // Nested opt-in (rows 0x00956650, 0x00954C60): Ego_r.pdb / FableWin.pdb
+ // ??$HasEvent@VCIsEventOfTypeCreatedAfter@NEntityEvents@@@CTCEntityEvents@@QBE_NABV..@@Z (public member template). Declaration only.
+ template<class F> bool HasEvent(const F&)const;
+#endif
 #ifdef FABLE_RETAIL_CTCENTITYEVENTS_HASEVENTOFTYPE
  // Nested opt-in (rows 0x0092C5A0 CAIStateGroup_MinionSleep::IsStillValid, 0x008643A0 NCreatureAI::Talk): Ego_r.pdb 0x00807420 + FableWin.pdb 0x025A8290
  // ?HasEventOfType@CTCEntityEvents@@QBE_NW4EEventType@NEntityEvents@@@Z (retail 0x00811340, out of line). Declaration only.
