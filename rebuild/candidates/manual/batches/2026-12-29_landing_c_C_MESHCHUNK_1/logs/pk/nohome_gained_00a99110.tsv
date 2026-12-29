@@ -1,0 +1,6 @@
+??1?$CCountedPointer@$$CBVC3DAnimFileSequenceChunk@@@@QAE@XZ
+??C?$CCountedPointer@$$CBVC3DAnimFileObjectChunk@@@@QBEPBVC3DAnimFileObjectChunk@@XZ
+??C?$CCountedPointer@$$CBVC3DAnimFileSequenceChunk@@@@QBEPBVC3DAnimFileSequenceChunk@@XZ
+?GetMatrixCount@C3DAnimFileSequenceChunk@@QBEKXZ
+?GetSamplesPerSecond@C3DAnimFileSequenceChunk@@QBEMXZ
+?size@?$vector@VCMatrix3x4@@V?$allocator@VCMatrix3x4@@@std@@@std@@QBEIXZ

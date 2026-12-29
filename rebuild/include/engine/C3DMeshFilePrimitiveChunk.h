@@ -41,7 +41,11 @@ private:
     CArray<long> MaterialIndices;
 #ifdef FABLE_RETAIL_C3DPRIMITIVE2_LOADER
 public:
+#ifdef FABLE_RETAIL_C3DMESHFILEPRIMITIVECHUNK_STATICCHUNKTYPE
+    static const char* FABLE_FASTCALL GetStaticChunkType() { return "PRIM"; }   // lib_3d_mesh_file_submesh.hpp line 243 (FableWin.pdb); literal 0x0129DEE4
+#else
     static const char* FABLE_FASTCALL GetStaticChunkType();
+#endif
 #ifndef FABLE_RETAIL_C3DMESHFILEPRIMITIVECHUNK_ACCESSORS     // (that opt-in declares these two)
     long GetMaterialIndex(unsigned long index) const { return MaterialIndices[index]; }   // FableWin ?GetMaterialIndex@C3DMeshFilePrimitiveChunk@@QBEJK@Z
     CCountedPointer<const C3DMeshFileVerticesChunk> PeekVertices() const;              // 0x00ABAFE0

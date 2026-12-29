@@ -1,0 +1,19 @@
+addr       parity           behav  name
+00aba360   MATCH            PASS   GetCount
+00ac0ee0   RELOCATION_MATCH PASS   FindNextMap
+
+WINS: 2
+  00aba360 MATCH C3DMeshFileVerticesChunk::?GetCount@C3DMeshFileVerticesChunk@@QBEKXZ
+  00ac0ee0 RELOCATION_MATCH C3DMeshFileMaterialChunk::?FindNextMap@C3DMeshFileMaterialChunk@@QBE?AV?$CCountedPointer@$$CBVC3DMeshFileMapChunk@@@@ABV2@@Z
+addr       parity           behav  name
+00aba370   MATCH            PASS   GetCount
+00ac1160   RELOCATION_MATCH PASS   GetMap
+
+WINS: 2
+  00aba370 MATCH C3DMeshFileTrianglesChunk::?GetCount@C3DMeshFileTrianglesChunk@@QBEKXZ
+  00ac1160 RELOCATION_MATCH C3DMeshFileMaterialChunk::?GetMap@C3DMeshFileMaterialChunk@@QBE?AV?$CCountedPointer@$$CBVC3DMeshFileMapChunk@@@@W4EMaterialMapType@@@Z
+addr       parity           behav  name
+00ac0e50   RELOCATION_MATCH PASS   FindFirstMap
+
+WINS: 1
+  00ac0e50 RELOCATION_MATCH C3DMeshFileMaterialChunk::?FindFirstMap@C3DMeshFileMaterialChunk@@QBE?AV?$CCountedPointer@$$CBVC3DMeshFileMapChunk@@@@XZ

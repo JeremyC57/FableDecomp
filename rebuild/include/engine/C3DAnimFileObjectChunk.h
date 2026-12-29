@@ -19,6 +19,10 @@ C3DAnimFileObjectChunk();
 virtual const CCharString GetChunkDescription() const;
 virtual const CCharString GetChunkInfo() const;
 CCountedPointer<C3DAnimFileBoneMaskChunk const > PeekBoneMask() const;
+#ifdef FABLE_RETAIL_C3DANIMFILEOBJECTCHUNK_FINDFIRST
+CCountedPointer<C3DAnimFileSequenceChunk const > FindFirstSequence() const;   // 0x00AB03D0
+static const char* FABLE_FASTCALL GetStaticChunkType() { return "AOBJ"; }   // literal 0x0129DFC4
+#endif
 virtual void ReadFromFile(CDataInputStream&,unsigned long,CChunkedFileLoader&);
 virtual void WriteToFile(CDataOutputStream&,CChunkedFileSaver&) const;
 virtual CChunkedFileChunk* CreateNewInstance() const;

@@ -22,7 +22,7 @@ public:
     virtual CChunkedFileChunk* CreateNewInstance() const;
 #endif
     void AddVertex(const C3DVertex2& vertex);                    // 0x00ABCEB0
-#ifdef FABLE_RETAIL_QUADRIC_COPY_TO_PASS30
+#if defined(FABLE_RETAIL_QUADRIC_COPY_TO_PASS30) || defined(FABLE_RETAIL_C3DMESHFILEVERTICESCHUNK_STATICCHUNKTYPE)
     static const char* FABLE_FASTCALL GetStaticChunkType() { return "VERT"; } // FableWin 033DA070.
 #endif
 #ifdef FABLE_RETAIL_C3DPRIMITIVE2_LOADER

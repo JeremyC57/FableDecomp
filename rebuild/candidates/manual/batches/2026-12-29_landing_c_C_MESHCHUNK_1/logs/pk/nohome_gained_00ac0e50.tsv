@@ -1,0 +1,14 @@
+??$?0$$CBVC3DMeshFileMapChunk@@@?$CCountedPointer@$$CBVCChunkedFileChunk@@@@QAE@ABV?$CCountedPointer@$$CBVC3DMeshFileMapChunk@@@@@Z
+??$?0VC3DMeshFileMapChunk@@@?$CCountedPointer@$$CBVC3DMeshFileMapChunk@@@@QAE@ABV?$CCountedPointer@VC3DMeshFileMapChunk@@@@@Z
+??$SetStaticCast@VCChunkedFileChunk@@@?$CCountedPointer@VC3DMeshFileMapChunk@@@@QAEXABV?$CCountedPointer@VCChunkedFileChunk@@@@@Z
+??0?$CCountedPointer@VC3DMeshFileMapChunk@@@@QAE@ABV0@@Z
+??0?$CCountedPointer@VC3DMeshFileMapChunk@@@@QAE@XZ
+??1?$CCountedPointer@$$CBVCChunkedFileChunk@@@@QAE@XZ
+??1?$CCountedPointer@VC3DMeshFileMapChunk@@@@QAE@XZ
+??4?$CCountedPointer@$$CBVC3DMeshFileMapChunk@@@@QAEAAV0@ABV0@@Z
+??4?$CCountedPointer@VC3DMeshFileMapChunk@@@@QAEAAV0@ABV0@@Z
+??C?$CCountedPointer@$$CBVC3DMeshFileMapChunk@@@@QBEPBVC3DMeshFileMapChunk@@XZ
+??C?$CCountedPointer@VC3DMeshFileMapChunk@@@@QBEPAVC3DMeshFileMapChunk@@XZ
+?GetType@C3DMeshFileMapChunk@@QBE?AW4EMaterialMapType@@XZ
+?ReleaseData@?$CCountedPointer@VC3DMeshFileMapChunk@@@@QAEXXZ
+?ShareData@?$CCountedPointer@VC3DMeshFileMapChunk@@@@QAEXPAVC3DMeshFileMapChunk@@PAVCCPPointerInfo@@@Z

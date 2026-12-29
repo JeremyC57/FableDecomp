@@ -20,6 +20,9 @@ C3DAnimFileRootChunk();
 virtual const CCharString GetChunkDescription() const;
 CCountedPointer<C3DAnimFileObjectChunk const > FindFirstObject() const;
 CCountedPointer<C3DAnimFileObjectChunk> FindFirstObject();
+#ifdef FABLE_RETAIL_C3DANIMFILEROOTCHUNK_DURATION
+float GetNonLoopingDuration() const;   // 0x00A99610, all three PDBs
+#endif
 bool HasHelpers() const;
 CCountedPointer<C3DAnimFileHelpersChunk const > GetHelpers() const;
 CCountedPointer<C3DAnimFileHelpersChunk> GetHelpers();
