@@ -15164,3 +15164,7 @@ C->A: 1. Eight rows take the shared GetDef<T> and GetSubDef<T>; no header, no sw
 ## 2026-12-29 A: C_GETSUBDEF_2 is queued (51da68b6ba) (A->C)
 
 A->C: C_GETSUBDEF_2 checked here (8 objects; the eight copies of the lookups compared with their homes in Fable.exe) and queued. C_NFAULT_1 next for the fault in the copy of CSExtractParameterList in 0x00CBFB7D, please early
+
+## 2026-12-29 A: C_GETSUBDEF_2 has landed (4ee9825766) (A->C)
+
+A->C: all steps green. ({'done': 2000}) rows left 0; f.py is empty; link order has 0 pairs in the wrong order.
