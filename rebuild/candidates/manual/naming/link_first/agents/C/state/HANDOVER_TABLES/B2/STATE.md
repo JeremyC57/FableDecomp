@@ -534,3 +534,4 @@ Task and rules: `../README.md`. Brief of the two builders: `BRIEF_B2.md`. Sessio
 - 29 Dec 20:14: the official step 6b reader runs ahead over all kits not built yet (warning of C: pairs of HEAD stop at the gate too); table goes to C.
 - 29 Dec 20:18: C_WSCRIPT_1 stored (99379c2683), announced to A. go/C_NCURE_6 is down: cures now, builds after the line HEAD MOVED (C_WSCRIPT_1 landed, lane 3 free after C_NMIX_17).
 - 29 Dec 20:27: C_NTEXT_7 KIT_C_NTEXT_7_GATES_PASS at a078710bf1, sha dc768b7914, in kits/C_NTEXT_7; C stores it, A lands it. Five of the 15 kits are through the gate.
+- 29 Dec 20:34: C_NCURE_6 cured (77 rows, 12 headers on the head), NOT built: question to C on 33 unused copies of GetTC<CTCVillageMember> outside the kit whose home 00660dd8 gets its real name (preb.sh wants 0). It builds by a NEW agent after the answer, C_WSCRIPT_1 landed and lane 3 free (nc6/fin1.sh, sh2/afternc6.sh).
