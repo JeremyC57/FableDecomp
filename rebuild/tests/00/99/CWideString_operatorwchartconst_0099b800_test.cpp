@@ -1,143 +1,74 @@
-#include <stdio.h>
-#include <stdlib.h>
-#include <string.h>
+// Behaviour test for 0x0099B800, CWideString::operator=(const wchar_t*). It links the row's object.
+// The string gives up its block and gets a copy of the text; a null or an empty text gives no block. Another owner of the old block keeps it.
+#include <cstdio>
+#include <cstdlib>
+#include <cstring>
 
-class CWideStringData
-{ public:
-    wchar_t* text;
-    unsigned int unknown04;
-    unsigned int unknown08;
-    int owners;
-};
+#pragma comment(linker, "/alternatename:@Assign@12=??4CWideString@@QAEABV0@PBG@Z")
+#pragma comment(linker, "/alternatename:?reserve@?$basic_string@GV?$char_traits@G@std@@V?$allocator@G@2@@std@@QAEXI@Z=@Reserve@12")
+#pragma comment(linker, "/alternatename:?NoStrings@CWideString@@1JA=_g_strings")
+#pragma comment(linker, "/alternatename:?NullChar@CWideString@@1GB=_g_nullChar")
+#pragma comment(linker, "/alternatename:??0CCharString@@QAE@PBDJ@Z=_Unexpected")
 
-class CWideString
-{ public:
-    CWideStringData* storage_;
-};
+extern "C" void Unexpected() { std::printf("FAIL unexpected call\n"); std::exit(2); }
+#include "stlport/fable_string.h"
 
-static int g_allocationCalls = 0;
-static const wchar_t* g_observedText = 0;
-static long g_observedLength = 0;
-static CWideStringData g_newStorage;
+struct Data { wchar_t* Start; wchar_t* Finish; wchar_t* End; long NoRefs; };      // the text block of a string: an STLport string and the number of its owners
+struct String { Data* PStringData; };
+struct Text { int Length; const wchar_t* Letters; };                               // what a string holds; Length -1: no block at all
+extern "C" { long g_strings; }                                                     // CWideString::NoStrings
+extern "C" const wchar_t g_nullChar = 0;                                               // CWideString::NullChar 0x0129A8E0, the text of a string without a block
 
-/* Stand-in for CWideString::AllocStringData(text, length). */
-CWideStringData* __fastcall CWideString_AllocStringData(
-    CWideString* self, void* /*edx*/, const wchar_t* text, long length)
+// Every block and every letter buffer is noted. Nothing is given back, so a second free or a free of the wrong thing shows.
+static Data* g_blocks[64]; static int g_blockCount, g_deleted[64], g_newFails, g_bad;
+static const void* g_buffers[128]; static int g_bufferCount, g_freed[128];
+static wchar_t g_pool[8192]; static int g_poolUsed;
+static int Buffer(const void* p) { for (int i = 0; i < g_bufferCount; ++i) if (g_buffers[i] == p) return i; g_buffers[g_bufferCount] = p; g_freed[g_bufferCount] = 0; return g_bufferCount++; }
+void* operator new(size_t size) { static Data blocks[64]; if (g_newFails) return 0; if (size != sizeof(Data) || g_blockCount == 64) { g_bad = 1; return 0; } g_deleted[g_blockCount] = 0; g_blocks[g_blockCount] = &blocks[g_blockCount]; std::memset(g_blocks[g_blockCount], 0xCD, size); return g_blocks[g_blockCount++]; }
+void operator delete(void* p) { for (int i = 0; i < g_blockCount; ++i) if (g_blocks[i] == p) { ++g_deleted[i]; return; } g_bad = 1; }
+extern "C" void __cdecl free(void* p) { if (p && g_bufferCount) ++g_freed[Buffer(p)]; }
+static void SetText(Data* data, const wchar_t* first, int length, int room)
 {
-    (void)self;
-    ++g_allocationCalls;
-    g_observedText = text;
-    g_observedLength = length;
-    return &g_newStorage;
+    wchar_t* start = g_pool + g_poolUsed; g_poolUsed += room + 1; Buffer(start);
+    for (int i = 0; i < length; ++i) start[i] = first[i];
+    start[length] = 0; data->Start = start; data->Finish = start + length; data->End = start + room + 1;
 }
+// stands for 0x0099C670: the letters from first to last become the text
+template<> template<> void std::basic_string<wchar_t>::_M_range_initialize(const wchar_t* first, const wchar_t* last, const std::forward_iterator_tag&) { SetText(reinterpret_cast<Data*>(this), first, last - first, last - first); }
+extern "C" void __fastcall Reserve(Data* data, int, unsigned int count) { wchar_t* old = data->Start; SetText(data, old, data->Finish - old, count); free(old); }             // stands for 0x0099C990
 
-/* Faithful re-expression of retail 0x0099b800:
-   CWideString::operator=(const wchar_t*) */
-CWideString* __fastcall CWideString_AssignWCharPtr(
-    CWideString* self, void* /*edx*/, const wchar_t* text)
+static void Start() { g_blockCount = g_bufferCount = g_poolUsed = g_newFails = g_bad = 0; g_strings = 100; }
+static void Set(String& s, const Text& text, int room) { if (text.Length < 0) { s.PStringData = 0; return; } Data* data = static_cast<Data*>(operator new(sizeof(Data))); SetText(data, text.Letters, text.Length, text.Length + room); data->NoRefs = 1; s.PStringData = data; }
+static void Share(String& s, const String& other) { s = other; if (s.PStringData) ++s.PStringData->NoRefs; }
+static bool Holds(const String& s, const Text& text)
 {
-    CWideStringData* storage = self->storage_;
-    if (storage != 0)
-    {
-        if (--storage->owners <= 0)
-        {
-            storage = self->storage_;
-            if (storage != 0)
-            {
-                if (storage->text != 0)
-                    free(storage->text);
-                delete storage;
-            }
-        }
-        self->storage_ = 0;
+    const Data* data = s.PStringData; if (text.Length < 0 || !data) return text.Length < 0 && !data;
+    if (data->Finish - data->Start != text.Length || data->End <= data->Finish || *data->Finish) return false;
+    return std::memcmp(data->Start, text.Letters, text.Length * sizeof(wchar_t)) == 0;
+}
+// `strings` are all strings there are: the owners of every block are counted right, a block without an owner was deleted once with its letters, and nothing else was given back.
+static bool Sound(String* const* strings, int count, int living)
+{
+    int i, j; for (i = 0; i < g_blockCount; ++i) Buffer(g_blocks[i]->Start);
+    for (i = 0; i < count; ++i) { bool known = !strings[i]->PStringData; for (j = 0; j < g_blockCount; ++j) known |= g_blocks[j] == strings[i]->PStringData; if (!known) return false; }
+    for (j = 0; j < g_bufferCount; ++j) { int used = 0; for (i = 0; i < g_blockCount; ++i) used += !g_deleted[i] && g_blocks[i]->Start == g_buffers[j]; if (used > 1 || g_freed[j] != 1 - used) return false; }
+    for (i = 0; i < g_blockCount; ++i) {
+        int owners = 0; for (j = 0; j < count; ++j) owners += strings[j]->PStringData == g_blocks[i];
+        if (g_deleted[i] != (owners == 0) || (owners && g_blocks[i]->NoRefs != owners)) return false;
     }
-
-    if (text != 0 && *text != L'\0')
-        self->storage_ = CWideString_AllocStringData(self, 0, text, -1);
-
-    return self;
+    return !g_bad && g_strings == 100 + living;
 }
+static const Text g_texts[5] = { { -1, 0 }, { 0, L"" }, { 1, L"x" }, { 3, L"abc" }, { 9, L"\x263A longer1" } };
+#define CHECK(x) if (!(x)) { std::printf("0099b800_TEST FAIL line %d\n", __LINE__); return 1; }
+extern "C" const String* __fastcall Assign(String* self, int, const wchar_t* text);
 
 int main()
 {
-    /* Case 1: null storage, assign non-empty text -> allocates new storage. */
-    {
-        memset(&g_newStorage, 0, sizeof(g_newStorage));
-        CWideString value;
-        value.storage_ = 0;
-        g_allocationCalls = 0;
-
-        CWideString* result = CWideString_AssignWCharPtr(&value, 0, L"names.bin");
-
-        if (result != &value)
-            return 1;
-        if (value.storage_ != &g_newStorage || g_allocationCalls != 1)
-            return 2;
-        if (
-            g_observedText == 0 ||
-            wcscmp(g_observedText, L"names.bin") != 0 ||
-            g_observedLength != -1)
-        {
-            return 3;
-        }
+    for (int i = 0; i < 5; ++i) for (int j = 0; j < 5; ++j) for (int shared = 0; shared < 2; ++shared) {
+        String s, o; String* all[2] = { &s, &o }; Start(); Set(s, g_texts[i], 0); if (shared) Share(o, s); else o.PStringData = 0;
+        const Text& want = g_texts[g_texts[j].Length > 0 ? j : 0];
+        CHECK(Assign(&s, 0, g_texts[j].Letters) == &s && Holds(s, want) && (!shared || Holds(o, g_texts[i])) && Sound(all, 2, 0));
     }
-
-    /* Case 2: existing storage with owners > 1, assign empty text ->
-       decrement owners, detach, no allocation, no free. */
-    {
-        CWideStringData* shared = new CWideStringData;
-        shared->text = 0;
-        shared->owners = 2;
-
-        CWideString value;
-        value.storage_ = shared;
-        g_allocationCalls = 0;
-
-        CWideString_AssignWCharPtr(&value, 0, L"");
-
-        if (value.storage_ != 0)
-            return 4;
-        if (shared->owners != 1)
-            return 5;
-        if (g_allocationCalls != 0)
-            return 6;
-
-        delete shared;
-    }
-
-    /* Case 3: existing storage with owners == 1 (drops to 0), assign
-       non-empty text -> frees old buffer + storage, then allocates new. */
-    {
-        wchar_t* oldBuffer = (wchar_t*)malloc(sizeof(wchar_t) * 4);
-        wcscpy(oldBuffer, L"old");
-        CWideStringData* owned = new CWideStringData;
-        owned->text = oldBuffer;
-        owned->owners = 1;
-
-        CWideString value;
-        value.storage_ = owned;
-        g_allocationCalls = 0;
-
-        CWideString_AssignWCharPtr(&value, 0, L"new-text");
-
-        if (value.storage_ != &g_newStorage || g_allocationCalls != 1)
-            return 8;
-        if (g_observedLength != -1 || wcscmp(g_observedText, L"new-text") != 0)
-            return 9;
-    }
-
-    /* Case 4: null storage, assign null text -> no-op, storage stays null. */
-    {
-        CWideString value;
-        value.storage_ = 0;
-        g_allocationCalls = 0;
-
-        CWideString_AssignWCharPtr(&value, 0, 0);
-
-        if (value.storage_ != 0 || g_allocationCalls != 0)
-            return 10;
-    }
-
-    puts("FABLETLC_WIDE_ASSIGN_LITERAL_BEHAVIOR PASS");
+    std::printf("FABLETLC_WIDE_ASSIGN_LITERAL_BEHAVIOR PASS\n");
     return 0;
 }

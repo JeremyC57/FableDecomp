@@ -1,0 +1,6 @@
+??0CTemporaryNarrowBuffer@@QAE@J@Z
+??1CTemporaryNarrowBuffer@@QAE@XZ
+?GetLength@CWideStringData@@QBEJXZ
+?PeekStringData@CWideStringData@@QAEPBGXZ
+?c_str@?$basic_string@GV?$char_traits@G@std@@V?$allocator@G@2@@std@@QBEPBGXZ
+?size@?$basic_string@GV?$char_traits@G@std@@V?$allocator@G@2@@std@@QBEIXZ

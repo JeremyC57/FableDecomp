@@ -1,0 +1,21 @@
+orphan check: 12 symbols to census (--symbols)
+orphan check: operator ??BCWideString@@QBEPBGXZ: 40445 class-token rows, 4128 define, reference or spell it (symbol cache, else preprocessed text)
+orphan check: operator ??H@YI?AVCWideString@@ABV0@G@Z: 40445 class-token rows, 2405 define, reference or spell it (symbol cache, else preprocessed text)
+orphan check: operator ??MCWideString@@QBE_NABV0@@Z: 40445 class-token rows, 210 define, reference or spell it (symbol cache, else preprocessed text)
+orphan check: 40560 landed candidate objects
+orphan check: 1499 rows added by the symbol cache (it lists a definition the text rules do not show, or an older text had one)
+orphan check: 2 names no text rule can read, candidates from the symbol cache only: _$E1 _$E2
+orphan check: preprocessor cache 146784 hits, 14374 preprocessed, 25 hits repeated in full, 0 differ
+orphan check: symbol cache 40552 hits (3580 of them thin rows read from their unit), 8 compiled ($S/orphan_cache)
+  ??0CWideString@@QAE@XZ: 478 landed objects define or reference it, 478 not cleared
+  ??0CWideStringData@@QAE@PBGJ@Z: 0 landed objects define or reference it, 0 not cleared
+  ??BCWideString@@QBEPBGXZ: 49 landed objects define or reference it, 49 not cleared
+  ??H@YI?AVCWideString@@ABV0@G@Z: 2 landed objects define or reference it, 2 not cleared
+  ??MCWideString@@QBE_NABV0@@Z: 22 landed objects define or reference it, 22 not cleared
+  ?Contains@CWideString@@QBE_NABV1@@Z: 8 landed objects define or reference it, 8 not cleared
+  ?GetAsCharArray@CWideString@@QBEPBGXZ: 79 landed objects define or reference it, 79 not cleared
+  ?GetLength@CWideString@@QBEJXZ: 70 landed objects define or reference it, 70 not cleared
+  ?ToCharString@CWideString@@QBE?AVCCharString@@XZ: 140 landed objects define or reference it, 140 not cleared
+  ?UnassignString@CWideString@@IAEXXZ: 5 landed objects define or reference it, 5 not cleared
+  _$E1: 890 landed objects define or reference it, 890 not cleared
+  _$E2: 811 landed objects define or reference it, 811 not cleared

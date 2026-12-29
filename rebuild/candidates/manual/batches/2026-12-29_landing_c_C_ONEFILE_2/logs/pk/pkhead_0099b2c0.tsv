@@ -1,0 +1,9 @@
+# leaf ?ToCharString@CWideString@@QBE?AVCCharString@@XZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	56	-	n	n	??0CTemporaryNarrowBuffer@@QAE@J@Z
+NOADDR	NOADDR	-	-	pickany	14	-	n	n	??1CTemporaryNarrowBuffer@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	8	-	n	n	?size@?$basic_string@GV?$char_traits@G@std@@V?$allocator@G@2@@std@@QBEIXZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	?c_str@?$basic_string@GV?$char_traits@G@std@@V?$allocator@G@2@@std@@QBEPBGXZ
+NOADDR	NOADDR	-	-	pickany	8	-	n	n	?GetLength@CWideStringData@@QBEJXZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	?PeekStringData@CWideStringData@@QAEPBGXZ
+EQ	EQ	0099af10	b,c	pickany	15	15	n	n	?GetAsCharArray@CWideString@@QBEPBGXZ
+EQ	EQ	0099b220	b,c	pickany	17	17	n	n	?GetLength@CWideString@@QBEJXZ

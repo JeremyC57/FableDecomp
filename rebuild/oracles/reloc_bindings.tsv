@@ -2390,7 +2390,6 @@ __imp__GlobalFree@4	0143fdf8	0098eb20
 __imp__SetFilePointer@16	0143fde8	0099a560
 __imp__FlushFileBuffers@4	0143fda8	0099a920
 __TI2?AVCBBBFileException@@	01369380	0099aa90
-?g_FableEmptyWideString_0129A8E0@@3PAGA	0129a8e0	0099af10
 ?g_emptyWideString@@3PAGA	0129a8e0	0099b070
 _wcschr	00bfed8e	0099b070
 ?UnassignString@CWideString@@IAEXXZ	0099b4d0	0099be70
@@ -18938,7 +18937,7 @@ _g_emptyWideStringData	0129a8e0	0099bdb0
 ??_7CCS_OakValeRevisitedScript@NScript@@6B@	012f53c0	00ee8100
 ?g_fadeAlphaStep@@3MB	013ac864	00efe9f0
 ?g_fadeStartAlpha@@3MB	013ac868	00efe9f0
-?NullString@CWideString@@2V1@A	013bca24	0122a550
+?NullString@CWideString@@2V1@A	013bca24	01223da0
 ?GetMeshExtent@CTools@NCameraModes@@QBEMABVCThing@@@Z	00875f00	00876ca0
 ?GetFastTrack@CTCSleep@@QAE_NXZ	0092c3b0	0092e130
 ?IsRunnable@CAIStateGroup_GoToBed@@UAE_NXZ	0092d6f0	0092e130
@@ -48788,3 +48787,5 @@ __real@45942000	01257088	005faba0
 ??1CCreatureAction_ShowToSheatheTrophy@@UAE@XZ	006dd6c0	006dd6c0
 ??_GCActiveDialogueInfo@NSpeechGainManager@@QAEPAXI@Z	006e44e0	006e44e0
 ??_G?$pair@V?$CIntelligentPointer@$$CBVCThing@@@@VCDangerStatus@NStealth@@@std@@QAEPAXI@Z	00748370	00748370
+?NullChar@CWideString@@1GB	0129a8e0	0099af00
+??0CWideStringData@@QAE@PBGJ@Z	0099cc40	0099cc40

@@ -1,0 +1,12 @@
+??$__uninitialized_fill_n@PAGIG@std@@YIPAGPAGIABGABU__true_type@0@@Z
+??$fill_n@PAGIG@std@@YIPAGPAGIABG@Z
+??$max@I@std@@YIABIABI0@Z
+??0__true_type@std@@QAE@XZ
+?Append@CWideStringData@@QAEXG@Z
+?_M_construct_null@?$basic_string@GV?$char_traits@G@std@@V?$allocator@G@2@@std@@AAEXPAG@Z
+?assign@?$__char_traits_base@GG@std@@SIXAAGABG@Z
+?capacity@?$basic_string@GV?$char_traits@G@std@@V?$allocator@G@2@@std@@QBEIXZ
+?end@?$basic_string@GV?$char_traits@G@std@@V?$allocator@G@2@@std@@QAEPAGXZ
+?max_size@?$_String_base@GV?$allocator@G@std@@@std@@QBEIXZ
+?max_size@?$basic_string@GV?$char_traits@G@std@@V?$allocator@G@2@@std@@QBEIXZ
+?size@?$basic_string@GV?$char_traits@G@std@@V?$allocator@G@2@@std@@QBEIXZ

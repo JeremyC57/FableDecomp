@@ -1,0 +1,68 @@
+addr       parity           behav  name
+0099aed0   RELOCATION_MATCH PASS   CWideString
+0099af20   RELOCATION_MATCH PASS   Contains
+0099b240   MATCH            PASS   GetByteLength
+0099b4d0   RELOCATION_MATCH PASS   UnassignString
+0099b6b0   RELOCATION_MATCH PASS   CWideString
+0099b800   RELOCATION_MATCH PASS   operator=
+0099b940   RELOCATION_MATCH PASS   operator+=
+0099bf30   RELOCATION_MATCH PASS   operator+
+0099c1e0   RELOCATION_MATCH PASS   Replace
+0122a550   RELOCATION_MATCH PASS   DestroyNullString
+
+WINS: 10
+  0099aed0 RELOCATION_MATCH CWideString::??0CWideString@@QAE@XZ
+  0099af20 RELOCATION_MATCH CWideString::?Contains@CWideString@@QBE_NABV1@@Z
+  0099b240 MATCH CWideString::?GetByteLength@CWideString@@QBEJXZ
+  0099b4d0 RELOCATION_MATCH CWideString::?UnassignString@CWideString@@IAEXXZ
+  0099b6b0 RELOCATION_MATCH CWideString::??0CWideString@@QAE@PBG@Z
+  0099b800 RELOCATION_MATCH CWideString::??4CWideString@@QAEABV0@PBG@Z
+  0099b940 RELOCATION_MATCH CWideString::??YCWideString@@QAEABV0@PBG@Z
+  0099bf30 RELOCATION_MATCH _global::??H@YI?AVCWideString@@ABV0@PBG@Z
+  0099c1e0 RELOCATION_MATCH CWideString::?Replace@CWideString@@QAEXABV1@0@Z
+  0122a550 RELOCATION_MATCH CWideString::_$E2
+addr       parity           behav  name
+0099af00   WARN STANDIN_LEAF ??BCWideString@@QBEPBGXZ (catalog CWideString::operator unsigned short const *; names another function)
+0099af00   RELOCATION_MATCH PASS   operator unsigned short const *
+0099af70   WARN STANDIN_LEAF ??MCWideString@@QBE_NABV0@@Z (catalog CWideString::operator<(CWideString const &) const; names another function)
+0099af70   RELOCATION_MATCH PASS   operator<(CWideString const &) const
+0099b2c0   RELOCATION_MATCH PASS   ToCharString
+0099b510   RELOCATION_MATCH PASS   ~CWideString
+0099b720   RELOCATION_MATCH PASS   CWideString
+0099b860   RELOCATION_MATCH PASS   operator=
+0099b9a0   RELOCATION_MATCH PASS   operator+=
+0099bff0   RELOCATION_MATCH PASS   operator+
+0099cc40   RELOCATION_MATCH PASS   CWideStringData
+
+WINS: 9
+  0099af00 RELOCATION_MATCH CWideString::??BCWideString@@QBEPBGXZ
+  0099af70 RELOCATION_MATCH CWideString::??MCWideString@@QBE_NABV0@@Z
+  0099b2c0 RELOCATION_MATCH CWideString::?ToCharString@CWideString@@QBE?AVCCharString@@XZ
+  0099b510 RELOCATION_MATCH CWideString::??1CWideString@@QAE@XZ
+  0099b720 RELOCATION_MATCH CWideString::??0CWideString@@QAE@ABV0@@Z
+  0099b860 RELOCATION_MATCH CWideString::??4CWideString@@QAEABV0@G@Z
+  0099b9a0 RELOCATION_MATCH CWideString::??YCWideString@@QAEABV0@G@Z
+  0099bff0 RELOCATION_MATCH _global::??H@YI?AVCWideString@@PBGABV0@@Z
+  0099cc40 RELOCATION_MATCH CWideStringData::??0CWideStringData@@QAE@PBGJ@Z
+addr       parity           behav  name
+0099af10   RELOCATION_MATCH PASS   GetAsCharArray
+0099b220   MATCH            PASS   GetLength
+0099b3c0   RELOCATION_MATCH PASS   AllocStringData
+0099b560   RELOCATION_MATCH PASS   MakeOwnCopyOfData
+0099b7d0   RELOCATION_MATCH PASS   operator=
+0099b8d0   RELOCATION_MATCH PASS   operator+=
+0099be70   RELOCATION_MATCH PASS   operator+
+0099c120   RELOCATION_MATCH PASS   operator+
+01223da0   WARN RELOC_NAME: _$E2 -> 0122a550 labelled 'CWideString::DestroyNullString'
+01223da0   RELOCATION_MATCH PASS   NullString
+
+WINS: 9
+  0099af10 RELOCATION_MATCH CWideString::?GetAsCharArray@CWideString@@QBEPBGXZ
+  0099b220 MATCH CWideString::?GetLength@CWideString@@QBEJXZ
+  0099b3c0 RELOCATION_MATCH CWideString::?AllocStringData@CWideString@@IAEPAVCWideStringData@@PBGJ@Z
+  0099b560 RELOCATION_MATCH CWideString::?MakeOwnCopyOfData@CWideString@@IAEXXZ
+  0099b7d0 RELOCATION_MATCH CWideString::??4CWideString@@QAEABV0@ABV0@@Z
+  0099b8d0 RELOCATION_MATCH CWideString::??YCWideString@@QAEABV0@ABV0@@Z
+  0099be70 RELOCATION_MATCH _global::??H@YI?AVCWideString@@ABV0@0@Z
+  0099c120 RELOCATION_MATCH global::??H@YI?AVCWideString@@ABV0@G@Z
+  01223da0 RELOCATION_MATCH _static_init::_$E1
