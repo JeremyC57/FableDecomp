@@ -10,7 +10,6 @@
 //   Its callee _M_insert 0x004313E9 is the same instance. STLport 4.6.2 source, descriptive-by-library. Was the stand-in
 //   `CRetailTree_ulongkey_ins004313e9::insert`; now an explicit instantiation over stlport/fable_map.h (FABLE_RETAIL_STLP_MAP body;
 //   FABLE_RETAIL_PASS22_LIP_SYNC_SAMPLE_READ: out-of-line _M_decrement), the landed 0x0042CEE3 pattern.
-#pragma optimize("y", off)
 #pragma optimize("s", on)
 #define FABLE_RETAIL_STLP_MAP
 #define FABLE_RETAIL_PASS22_LIP_SYNC_SAMPLE_READ

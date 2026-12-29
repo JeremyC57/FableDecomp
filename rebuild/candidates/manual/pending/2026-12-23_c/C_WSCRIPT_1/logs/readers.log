@@ -1,0 +1,5 @@
+3363 files 3058 rows more ['00401620', '00402510', '004069e0', '00406ae0', '00406c20', '00407030', '004083e0', '004084b0', '00408500', '00408550', '004085a0', '004085f0']
+3058
+rows checked 3058 -> differing lines in ws1/out/eq.tsv
+rows that differ: 004b02f0 004b2280 004fb310 005bc1b0 0093b640 0094fdf0 00951fb0 
+READERSDONE

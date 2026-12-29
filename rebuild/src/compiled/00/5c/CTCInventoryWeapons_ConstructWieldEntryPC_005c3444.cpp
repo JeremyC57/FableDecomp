@@ -41,6 +41,7 @@
 #define FABLE_RETAIL_CTCINVENTORYITEM_DETAILS
 #define FABLE_RETAIL_CMANAGER
 #define FABLE_RETAIL_CENGINEPERSISTENTPRIMITIVEBASE
+#define FABLE_RETAIL_CACTION_ORIGINAL_DTOR_DECL_PASS26   // 0x0053FD00 as in Fable.exe
 #include "engine/ETCInterfaceType.h"
 #include "engine/CThing.h"
 #include "engine/CTCInventoryWeapons.h"

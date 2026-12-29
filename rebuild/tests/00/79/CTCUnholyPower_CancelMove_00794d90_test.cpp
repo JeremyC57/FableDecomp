@@ -1,129 +1,61 @@
-#include <cstdio>
-
-// Model: a hand-built STLport red-black tree of three creatures; CancelMove must hand each creature (in key order) to
-// ResetCreatureHitState as a by-value copy, leave no extra live pointer copies behind, then call FinishMove once.
-class CThingCreatureBase { public: int Id; };
-
-static int g_liveCopies = 0;
-
-struct CBaseIntelligentPointer {
-    CThingCreatureBase* m_pItem;
-    CBaseIntelligentPointer() : m_pItem(0) { ++g_liveCopies; }
-    ~CBaseIntelligentPointer() { --g_liveCopies; }
-    CThingCreatureBase* GetPItem() const { return m_pItem; }
-    void SetPItem(CThingCreatureBase* item) { m_pItem = item; }
-};
-template <class T> class CIntelligentPointer : public CBaseIntelligentPointer { public:
-    CIntelligentPointer() : CBaseIntelligentPointer() { }
-    CIntelligentPointer(const CIntelligentPointer& other) : CBaseIntelligentPointer() { SetPItem(other.GetPItem()); }
-};
-
-struct _Rb_tree_node_base {
-    unsigned char       _M_color;
-    _Rb_tree_node_base* _M_parent;
-    _Rb_tree_node_base* _M_left;
-    _Rb_tree_node_base* _M_right;
-};
-struct _Rb_global {
-    static _Rb_tree_node_base* _M_increment(_Rb_tree_node_base* _M_node)
-    {
-        if (_M_node->_M_right != 0) {
-            _M_node = _M_node->_M_right;
-            while (_M_node->_M_left != 0)
-                _M_node = _M_node->_M_left;
-        }
-        else {
-            _Rb_tree_node_base* __y = _M_node->_M_parent;
-            while (_M_node == __y->_M_right) {
-                _M_node = __y;
-                __y = __y->_M_parent;
-            }
-            if (_M_node->_M_right != __y)
-                _M_node = __y;
-        }
-        return _M_node;
-    }
-};
-struct PerCreatureInfo {
-    CIntelligentPointer<CThingCreatureBase> ActualCreature;
-    long FramesToGetHit;
-};
-struct _Node : _Rb_tree_node_base {
-    CThingCreatureBase* Key;
-    PerCreatureInfo     Info;
-};
-struct CCreatureInfoMap {
-    struct iterator {
-        _Rb_tree_node_base* _M_node;
-        iterator(_Rb_tree_node_base* n) : _M_node(n) { }
-        _Node& operator*() const { return *static_cast<_Node*>(_M_node); }
-        bool operator!=(const iterator& o) const { return _M_node != o._M_node; }
-        iterator& operator++() { _M_node = _Rb_global::_M_increment(_M_node); return *this; }
-    };
-    _Rb_tree_node_base* _M_header;
-    iterator begin() { return iterator(_M_header->_M_left); }
-    iterator end() { return iterator(_M_header); }
-};
-
-class CTCUnholyPower {
-public:
-    CCreatureInfoMap LastFrameCreaturesHit;
-    int Seen[8];
-    int NumSeen;
-    int Finished;
-    void ResetCreatureHitState(CIntelligentPointer<CThingCreatureBase> creature) { Seen[NumSeen++] = creature.GetPItem()->Id; }
-    void FinishMove() { ++Finished; }
-    void CancelMove();
-};
-
-void CTCUnholyPower::CancelMove()
+// Behaviour test of 0x00794D90, run on the object of the row: every creature that was hit gets its state back, in the order of the map, handed over in a pointer of its own; then the move is finished
+#define ROW "00794d90"
+#include <stdio.h>
+#include <string.h>
+#include <stdlib.h>
+static int g_bad, g_live;
+#define CHECK(c) do { if (!(c)) { ++g_bad; printf("%s line %d: %s\n", ROW, __LINE__, #c); } } while (0)
+// The calls are written down with Did and read back in their order with WAS; END says that none is left.
+struct SCall { char What; long A[4]; }; static SCall g_calls[256]; static int g_did, g_read;
+static void Did(char what, long a = 0, long b = 0, long c = 0, long d = 0) { SCall x; x.What = what; x.A[0] = a; x.A[1] = b; x.A[2] = c; x.A[3] = d; if (g_did < 256) g_calls[g_did++] = x; }
+static void Was(int line, char what, long a = 0, long b = 0, long c = 0, long d = 0)
 {
-    CCreatureInfoMap::iterator end = LastFrameCreaturesHit.end();
-    for (CCreatureInfoMap::iterator it = LastFrameCreaturesHit.begin(); it != end; ++it) {
-        CIntelligentPointer<CThingCreatureBase> creature = (*it).Info.ActualCreature;
-        ResetCreatureHitState(creature);
-    }
-    FinishMove();
+    SCall x = { 0 }; if (g_read < g_did) x = g_calls[g_read]; ++g_read;
+    if (x.What != what || x.A[0] != a || x.A[1] != b || x.A[2] != c || x.A[3] != d) { ++g_bad; printf("%s line %d: call %c %lx %lx %lx %lx, not %c %lx %lx %lx %lx\n", ROW, line, x.What ? x.What : '-', x.A[0], x.A[1], x.A[2], x.A[3], what, a, b, c, d); }
 }
+#define END do { CHECK(g_read == g_did); g_read = g_did = 0; } while (0)
+#define WAS Was(__LINE__,
+static long& W(void* p, unsigned offset) { return *(long*)((char*)p + offset); }
+static float& F(void* p, unsigned offset) { return *(float*)((char*)p + offset); }
+inline void* __cdecl operator new(unsigned int, void* where) { return where; }
+int __cdecl main();
 
+struct N { unsigned char Color; unsigned char Pad[3]; N* Parent; N* Left; N* Right; long Key; long Value[11]; };
+static N h, a, b, c, d, e, f, g;                      // the header and the nodes 10 20 30 40 50 60; g is spare
+static long g_tree[2];                                // the header pointer and the number of nodes
+static void Link(N* n, N* parent, N* left, N* right, long key) { memset(n, 0, sizeof *n); n->Color = 1; n->Parent = parent; n->Left = left; n->Right = right; n->Key = key; }
+static void Build(long bias)
+{
+    Link(&h, &d, &a, &f, 0x55555555); h.Color = 0; Link(&d, &h, &b, &f, 40 + bias); Link(&b, &d, &a, &c, 20 + bias); Link(&a, &b, 0, 0, 10 + bias);
+    Link(&c, &b, 0, 0, 30 + bias); Link(&f, &d, &e, 0, 60 + bias); Link(&e, &f, 0, 0, 50 + bias); Link(&g, 0, 0, 0, 0); g_tree[0] = (long)&h; g_tree[1] = 6;
+}
+static void Empty() { Link(&h, 0, &h, &h, 0x55555555); h.Color = 0; g_tree[0] = (long)&h; g_tree[1] = 0; }
+class CTCUnholyPower;
+class CBaseIntelligentPointer;
+class CBaseObject;
+class CThingCreatureBase;
+template <class> class CIntelligentPointer;
+class CBaseIntelligentPointer { public: virtual ~CBaseIntelligentPointer(); public: CBaseObject * GetPItem() const; public: void SetPItem(CBaseObject * a0); public: CBaseIntelligentPointer();  public: long Item; friend int __cdecl ::main(); };
+template<> class CIntelligentPointer<CThingCreatureBase> : public CBaseIntelligentPointer {  friend int __cdecl ::main(); };
+class CTCUnholyPower { public: void CancelMove(); public: void FinishMove(); private: void ResetCreatureHitState(CIntelligentPointer<CThingCreatureBase> a0);  friend int __cdecl ::main(); };
+CBaseIntelligentPointer::~CBaseIntelligentPointer() { Did('x', Item); --g_live; }
+CBaseObject * CBaseIntelligentPointer::GetPItem() const { Did('G', Item); return (CBaseObject*)Item; }
+void CBaseIntelligentPointer::SetPItem(CBaseObject * a0) { Did('s', (long)a0); Item = (long)a0; }
+CBaseIntelligentPointer::CBaseIntelligentPointer() { Item = 0; Did('c'); ++g_live; }
+void __cdecl operator delete(void * a0) { Did('d', (long)a0); }
+void CTCUnholyPower::FinishMove() { Did('F', (long)this); }
+void CTCUnholyPower::ResetCreatureHitState(CIntelligentPointer<CThingCreatureBase> a0) { Did('R', (long)this, a0.Item); CHECK(*(long*)&a0 != 0); }
 int main()
 {
-    CThingCreatureBase c[3];
-    _Node header, n[3];
-    for (int i = 0; i < 3; ++i) {
-        c[i].Id = 10 * (i + 1);
-        n[i].Key = &c[i];
-        n[i].Info.ActualCreature.SetPItem(&c[i]);
-        n[i]._M_left = n[i]._M_right = 0;
+    static long raw[0x20]; int k, n; W(raw, 0x78) = (long)&h; N* order[7] = { &a, &g, &b, &c, &d, &e, &f }; N* one[1] = { &d }; N* two[2] = { &d, &f }; N* four[4] = { &d, &c, &e, &f };
+    for (k = 0; k < 5; ++k) {
+        int count = 7; N** list = order; if (k == 1) { Empty(); count = 0; } else Build(0); Link(&g, &a, 0, 0, 12); if (k != 1) a.Right = &g;
+        if (k == 2) { Link(&h, &d, &d, &d, 0); h.Color = 0; Link(&d, &h, 0, 0, 40); count = 1; list = one; } if (k == 3) { Link(&h, &d, &d, &f, 0); h.Color = 0; Link(&d, &h, 0, &f, 40); Link(&f, &d, 0, 0, 60); count = 2; list = two; }
+        if (k == 4) { Link(&h, &d, &d, &f, 0); h.Color = 0; Link(&d, &h, 0, &f, 40); Link(&f, &d, &e, 0, 60); Link(&e, &f, &c, 0, 50); Link(&c, &e, 0, 0, 45); count = 4; list = four; }   // two steps to the left below the right side
+        for (n = 0; n < count; ++n) list[n]->Value[1] = 0x100 + n; ((CTCUnholyPower*)raw)->CancelMove();
+        for (n = 0; n < count; ++n) { long i = 0x100 + n; WAS 'c'); WAS 'G', i); WAS 's', i); WAS 'c'); WAS 'G', i); WAS 's', i); WAS 'R', (long)raw, i); WAS 'x', i); WAS 'x', i); } WAS 'F', (long)raw); END; CHECK(g_live == 0);
     }
-    // root n[1] with children n[0] (left) and n[2] (right); header: parent = root, left = leftmost, right = rightmost
-    header._M_parent = &n[1];
-    header._M_left = &n[0];
-    header._M_right = &n[2];
-    n[1]._M_parent = &header;
-    n[1]._M_left = &n[0];
-    n[1]._M_right = &n[2];
-    n[0]._M_parent = &n[1];
-    n[2]._M_parent = &n[1];
-    CTCUnholyPower power;
-    power.LastFrameCreaturesHit._M_header = &header;
-    power.NumSeen = 0;
-    power.Finished = 0;
-    int before = g_liveCopies;
-    power.CancelMove();
-    bool ok = power.NumSeen == 3 && power.Seen[0] == 10 && power.Seen[1] == 20 && power.Seen[2] == 30
-              && power.Finished == 1 && g_liveCopies == before;
-    // an empty map: only FinishMove
-    _Node empty;
-    empty._M_parent = 0;
-    empty._M_left = empty._M_right = &empty;
-    power.LastFrameCreaturesHit._M_header = &empty;
-    power.CancelMove();
-    ok = ok && power.NumSeen == 3 && power.Finished == 2;
-    if (!ok) {
-        std::printf("00794d90_TEST FAIL\n");
-        return 1;
-    }
-    std::printf("00794d90_TEST PASS\n");
+    if (g_bad) { printf("00794d90 FAIL\n"); return 1; }
+    printf("00794d90_TEST PASS\n");
     return 0;
 }

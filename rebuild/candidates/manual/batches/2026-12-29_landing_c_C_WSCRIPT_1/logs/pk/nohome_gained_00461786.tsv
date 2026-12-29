@@ -1,0 +1,6 @@
+??0?$_Rb_tree_iterator@U?$pair@$$CBW4EObjectAugmentationType@@M@std@@U?$_Nonconst_traits@U?$pair@$$CBW4EObjectAugmentationType@@M@std@@@2@@std@@QAE@ABU01@@Z
+??0?$_Rb_tree_iterator@U?$pair@$$CBW4EObjectAugmentationType@@M@std@@U?$_Nonconst_traits@U?$pair@$$CBW4EObjectAugmentationType@@M@std@@@2@@std@@QAE@PAU?$_Rb_tree_node@U?$pair@$$CBW4EObjectAugmentationType@@M@std@@@1@@Z
+??0?$pair@U?$_Rb_tree_iterator@U?$pair@$$CBW4EObjectAugmentationType@@M@std@@U?$_Nonconst_traits@U?$pair@$$CBW4EObjectAugmentationType@@M@std@@@2@@std@@_N@std@@QAE@ABU?$_Rb_tree_iterator@U?$pair@$$CBW4EObjectAugmentationType@@M@std@@U?$_Nonconst_traits@U?$pair@$$CBW4EObjectAugmentationType@@M@std@@@2@@1@AB_N@Z
+??R?$_Select1st@U?$pair@$$CBW4EObjectAugmentationType@@M@std@@@std@@QBEABW4EObjectAugmentationType@@ABU?$pair@$$CBW4EObjectAugmentationType@@M@1@@Z
+??R?$less@W4EObjectAugmentationType@@@std@@QBE_NABW4EObjectAugmentationType@@0@Z
+?begin@?$_Rb_tree@W4EObjectAugmentationType@@U?$pair@$$CBW4EObjectAugmentationType@@M@std@@U?$_Select1st@U?$pair@$$CBW4EObjectAugmentationType@@M@std@@@3@U?$less@W4EObjectAugmentationType@@@3@V?$allocator@U?$pair@$$CBW4EObjectAugmentationType@@M@std@@@3@@std@@QAE?AU?$_Rb_tree_iterator@U?$pair@$$CBW4EObjectAugmentationType@@M@std@@U?$_Nonconst_traits@U?$pair@$$CBW4EObjectAugmentationType@@M@std@@@2@@2@XZ

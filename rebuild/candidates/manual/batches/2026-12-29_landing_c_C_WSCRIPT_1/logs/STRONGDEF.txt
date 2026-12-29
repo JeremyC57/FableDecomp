@@ -1,0 +1,2 @@
+SAME	0x00493FF8 selection 1 -> 2 (pickany) v 0x00493959 (pickany): ??$__uninitialized_copy@PAVCEmbeddedGraphic@CSubtitleRenderer@@PAV12@@std@@YIPAVCEmbeddedGraphic@CSubtitleRend [comdat_cmp IDENTICAL]
+SAME	0x00493FF8 selection 1 -> 2 (pickany) v 0x00493984 (pickany): ??$__uninitialized_fill_n@PAVCEmbeddedGraphic@CSubtitleRenderer@@IV12@@std@@YIPAVCEmbeddedGraphic@CSubtitleRen [comdat_cmp IDENTICAL]

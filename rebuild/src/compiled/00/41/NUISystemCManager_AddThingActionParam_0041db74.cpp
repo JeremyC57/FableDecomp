@@ -11,3 +11,7 @@ void CManager::AddThingActionParam(long param)
     ThingActionParams.push_back(param);
 }
 }
+
+#ifdef _MSC_VER
+#pragma optimize("s", on)   // mode at the end of the file = mode of the template copies: size
+#endif

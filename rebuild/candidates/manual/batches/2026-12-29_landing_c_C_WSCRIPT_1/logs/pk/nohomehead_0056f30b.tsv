@@ -1,0 +1,17 @@
+??0?$_Rb_tree_iterator@U?$pair@$$CBVCCharString@@K@std@@U?$_Nonconst_traits@U?$pair@$$CBVCCharString@@K@std@@@2@@std@@QAE@PAU?$_Rb_tree_node@U?$pair@$$CBVCCharString@@K@std@@@1@@Z
+??0C3DVector@@QAE@MMM@Z
+??1?$CDefPointer@VCUIMiscThingsDef@NUISystem@@@@QAE@XZ
+??C?$CDefPointer@VCUIMiscThingsDef@NUISystem@@@@QBEPAVCUIMiscThingsDef@NUISystem@@XZ
+??C?$_Rb_tree_iterator@U?$pair@$$CBVCCharString@@K@std@@U?$_Nonconst_traits@U?$pair@$$CBVCCharString@@K@std@@@2@@std@@QBEPAU?$pair@$$CBVCCharString@@K@1@XZ
+??D?$_Rb_tree_iterator@U?$pair@$$CBVCCharString@@K@std@@U?$_Nonconst_traits@U?$pair@$$CBVCCharString@@K@std@@@2@@std@@QBEAAU?$pair@$$CBVCCharString@@K@1@XZ
+?Get3DEngine@CDisplayEngine@@QAEAAVCIEngine@@XZ
+?Get@?$CDefPointer@VCUIMiscThingsDef@NUISystem@@@@QBEPAVCUIMiscThingsDef@NUISystem@@XZ
+?Get@CMainGameComponent@@SIPAV1@XZ
+?GetConstantFPS@CMainGameComponent@@SIJXZ
+?GetDisplayEngine@CMainGameComponent@@QAEAAVCDisplayEngine@@XZ
+?GetMessageEventManager@CWorld@@QAEAAVCMessageEventManager@@XZ
+?Release@?$CDefPointer@VCUIMiscThingsDef@NUISystem@@@@QAEXXZ
+?begin@?$_Rb_tree@VCCharString@@U?$pair@$$CBVCCharString@@K@std@@U?$_Select1st@U?$pair@$$CBVCCharString@@K@std@@@3@U?$less@VCCharString@@@3@V?$allocator@U?$pair@$$CBVCCharString@@K@std@@@3@@std@@QAE?AU?$_Rb_tree_iterator@U?$pair@$$CBVCCharString@@K@std@@U?$_Nonconst_traits@U?$pair@$$CBVCCharString@@K@std@@@2@@2@XZ
+?begin@?$map@VCCharString@@KU?$less@VCCharString@@@std@@V?$allocator@U?$pair@$$CBVCCharString@@K@std@@@3@@std@@QAE?AU?$_Rb_tree_iterator@U?$pair@$$CBVCCharString@@K@std@@U?$_Nonconst_traits@U?$pair@$$CBVCCharString@@K@std@@@2@@2@XZ
+?end@?$_Rb_tree@VCCharString@@U?$pair@$$CBVCCharString@@K@std@@U?$_Select1st@U?$pair@$$CBVCCharString@@K@std@@@3@U?$less@VCCharString@@@3@V?$allocator@U?$pair@$$CBVCCharString@@K@std@@@3@@std@@QAE?AU?$_Rb_tree_iterator@U?$pair@$$CBVCCharString@@K@std@@U?$_Nonconst_traits@U?$pair@$$CBVCCharString@@K@std@@@2@@2@XZ
+?end@?$map@VCCharString@@KU?$less@VCCharString@@@std@@V?$allocator@U?$pair@$$CBVCCharString@@K@std@@@3@@std@@QAE?AU?$_Rb_tree_iterator@U?$pair@$$CBVCCharString@@K@std@@U?$_Nonconst_traits@U?$pair@$$CBVCCharString@@K@std@@@2@@2@XZ

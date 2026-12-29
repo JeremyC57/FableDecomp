@@ -1,161 +1,88 @@
-#include <cstdio>
-class CCharString {
-public:
-    void* PStringData;
-    ~CCharString();                                      // 0x0099EAE0
-};
-namespace NLocalisation {
-CCharString __fastcall GetTextBankName();                // 0x00415260
-}
-class CCPPointerInfo;
-template <class T> class CCountedPointer {
-public:
-    T*              Object;
-    CCPPointerInfo* Info;
-    CCountedPointer(const CCountedPointer& other);       // 0x0041BA30 (CGraphicDataBank) / 0x00428905 (CMeshDataBank)
-    void Reset(T* object);                               // 0x00403E40 for NGameText::CDataBank
-    T* operator->() const { return Object; }
-};
-class CGraphicDataBank;
-class CMeshDataBank;
-class CInputManager;
-class CDefinitionManager;
-CDefinitionManager* GetDefinitionManager();              // 0x0043368D
-void __fastcall SetCurrentGraphicBank(CGraphicDataBank* bank);   // 0x00AEAA80
-namespace NGameText {
-class CDataBank {
-public:
-    CDataBank();                                         // 0x009C85A0
-    virtual ~CDataBank();
-    virtual bool OpenReadOnly(const CCharString& name, unsigned long flags);   // slot 1 (+4)
-    unsigned char _pad004[0x214 - 4];
-};
-}
-class C2DExtentsI {
-public:
-    long X;
-    long Y;
-    C2DExtentsI(long x, long y) : X(x), Y(y) {}
-};
-enum ESurfaceMultisampleType { SURFACE_MULTISAMPLE_NONE = 0 };
-class CDisplayManager {
-public:
-    enum ECreateDeviceSuccess { CREATE_DEVICE_0 };
-    ECreateDeviceSuccess SetDisplayMode(const C2DExtentsI& size, unsigned long bitDepth, ESurfaceMultisampleType multisample,
-                                        unsigned long refreshRate);   // 0x009BFF40
-};
-extern CDisplayManager* g_pDisplayManager;               // 0x013B8390
-extern bool g_bFrontEndFlag_01375448;                    // 0x01375448 (name not recovered)
-class CNewFrontendGameComponent;
-namespace NUISystem {
-class CManager {
-public:
-    static void __fastcall Clear();                      // 0x0042FB40
-};
-class CFrontEndManager {
-public:
-    unsigned char               _pad00[0x1c];
-    CNewFrontendGameComponent*  PGameComponent;          // +0x1c
-    unsigned char               _pad20[0xc0 - 0x20];
-    bool                        m_bQuitFromGame;         // +0xc0
-    static CFrontEndManager* __fastcall GetInstance_00595582();   // 0x00595582
-    void Init(CCountedPointer<CGraphicDataBank> graphics, CCountedPointer<CMeshDataBank> meshes, CInputManager* input,
-              CDefinitionManager* defs);                 // 0x005958F5
-    void BuildComponents(bool flag);                     // 0x00598A1C
-};
-}
-class CNewFrontendGameComponent {
-public:
-    virtual ~CNewFrontendGameComponent();
-    unsigned char                         _pad004[0x40 - 4];
-    CCountedPointer<CGraphicDataBank>     m_pFrontEndGraphicBank;   // +0x40
-    CCountedPointer<CMeshDataBank>        m_pMeshBank;              // +0x48
-    unsigned char                         _pad050[0x60 - 0x50];
-    CCountedPointer<NGameText::CDataBank> m_pTextBank;              // +0x60
-    CInputManager*                        m_pInputManager;          // +0x68
-    unsigned char                         _pad06c[0xb4 - 0x6c];
-    NUISystem::CFrontEndManager*          m_pFrontEndManager;       // +0xb4
-    unsigned char                         _pad0b8[0x144 - 0xb8];
-    bool                                  WindowsMediaPlayerInstalled;   // +0x144
-    bool InitialiseGraphics();                           // 0x0042DDB3
-    void InitialiseSounds();                             // 0x0042E17C
-    void InitialiseInput();                              // 0x0042DEC5
-    void Init2();
-};
-void CNewFrontendGameComponent::Init2()
-{
-    m_pFrontEndManager = NUISystem::CFrontEndManager::GetInstance_00595582();
-    m_pFrontEndManager->PGameComponent = this;
-    m_pFrontEndManager->m_bQuitFromGame = !g_bFrontEndFlag_01375448;
-    InitialiseGraphics();
-    InitialiseSounds();
-    InitialiseInput();
-    SetCurrentGraphicBank(m_pFrontEndGraphicBank.Object);
-    m_pTextBank.Reset(new NGameText::CDataBank);
-    m_pTextBank->OpenReadOnly(NLocalisation::GetTextBankName(), 0x100);
-    NUISystem::CManager::Clear();
-    m_pFrontEndManager->Init(m_pFrontEndGraphicBank, m_pMeshBank, m_pInputManager, GetDefinitionManager());
-    m_pFrontEndManager->BuildComponents(!WindowsMediaPlayerInstalled);
-    g_pDisplayManager->SetDisplayMode(C2DExtentsI(1024, 768), 16, SURFACE_MULTISAMPLE_NONE, 60);
-}
-
+// Behaviour test of 0x0042E98F, run on the object of the row: the manager of the front end is told of the game and of the way it was left, graphics, sounds and input are set up, the text bank is opened, the manager gets the banks, the input and the definitions, the screen gets 1024 x 768 in 16 bits
+#define ROW "0042e98f"
 #include <stdio.h>
 #include <string.h>
-static int g_log[32]; static int g_n;
-static void L(int x) { if (g_n < 32) g_log[g_n++] = x; }
-static int g_tag;
-CCharString::~CCharString() { L(90); }
-CCharString __fastcall NLocalisation::GetTextBankName() { CCharString r; r.PStringData = &g_tag; return r; }
-static const void* g_copied[4]; static int g_ncopy;
-template <class T> CCountedPointer<T>::CCountedPointer(const CCountedPointer& o) : Object(o.Object), Info(o.Info) { g_copied[g_ncopy++] = o.Object; }
-static void* g_resetTo;
-template <class T> void CCountedPointer<T>::Reset(T* p) { L(7); g_resetTo = p; Object = p; }
-static CDefinitionManager* g_defs = (CDefinitionManager*)0x5150;
-CDefinitionManager* GetDefinitionManager() { L(9); return g_defs; }
-static CGraphicDataBank* g_current;
-void __fastcall SetCurrentGraphicBank(CGraphicDataBank* b) { L(6); g_current = b; }
-NGameText::CDataBank::CDataBank() {}
-NGameText::CDataBank::~CDataBank() {}
-static const void* g_openName; static unsigned long g_openFlags;
-bool NGameText::CDataBank::OpenReadOnly(const CCharString& n, unsigned long f) { L(8); g_openName = n.PStringData; g_openFlags = f; return true; }
-static long g_dx, g_dy; static unsigned long g_bpp, g_rate; static int g_ms = -1;
-CDisplayManager::ECreateDeviceSuccess CDisplayManager::SetDisplayMode(const C2DExtentsI& s, unsigned long b, ESurfaceMultisampleType m, unsigned long r)
-{ L(12); g_dx = s.X; g_dy = s.Y; g_bpp = b; g_ms = m; g_rate = r; return CREATE_DEVICE_0; }
-static CDisplayManager g_dm;
-CDisplayManager* g_pDisplayManager = &g_dm;
+#include <stdlib.h>
+static int g_bad, g_live;
+#define CHECK(c) do { if (!(c)) { ++g_bad; printf("%s line %d: %s\n", ROW, __LINE__, #c); } } while (0)
+// The calls are written down with Did and read back in their order with WAS; END says that none is left.
+struct SCall { char What; long A[4]; }; static SCall g_calls[256]; static int g_did, g_read;
+static void Did(char what, long a = 0, long b = 0, long c = 0, long d = 0) { SCall x; x.What = what; x.A[0] = a; x.A[1] = b; x.A[2] = c; x.A[3] = d; if (g_did < 256) g_calls[g_did++] = x; }
+static void Was(int line, char what, long a = 0, long b = 0, long c = 0, long d = 0)
+{
+    SCall x = { 0 }; if (g_read < g_did) x = g_calls[g_read]; ++g_read;
+    if (x.What != what || x.A[0] != a || x.A[1] != b || x.A[2] != c || x.A[3] != d) { ++g_bad; printf("%s line %d: call %c %lx %lx %lx %lx, not %c %lx %lx %lx %lx\n", ROW, line, x.What ? x.What : '-', x.A[0], x.A[1], x.A[2], x.A[3], what, a, b, c, d); }
+}
+#define END do { CHECK(g_read == g_did); g_read = g_did = 0; } while (0)
+#define WAS Was(__LINE__,
+static long& W(void* p, unsigned offset) { return *(long*)((char*)p + offset); }
+static float& F(void* p, unsigned offset) { return *(float*)((char*)p + offset); }
+inline void* __cdecl operator new(unsigned int, void* where) { return where; }
+int __cdecl main();
+static void __cdecl None() { printf("%s: an entry of the table that is not expected\n", ROW); fflush(stdout); exit(1); }
+static long g_ret[0x100];                                                                        // the answer of an entry
+template <int S> static long __fastcall V0(void* self, int) { Did('v', (long)self, S); return g_ret[S]; }
+template <int S> static long __fastcall V1(void* self, int, long a) { Did('v', (long)self, S, a); return g_ret[S]; }
+template <int S> static long __fastcall V2(void* self, int, long a, long b) { Did('v', (long)self, S, a, b); return g_ret[S]; }
+template <int S> static long __fastcall V4(void* self, int, long a, long b, long c, long d) { Did('v', (long)self, S, a, b); Did('+', c, d); return g_ret[S]; }
+template <int S> static long __fastcall V5(void* self, int, long a, long b, long c, long d, long e) { Did('v', (long)self, S, a, b); Did('+', c, d, e); return g_ret[S]; }
+typedef long (__fastcall* P0)(void*, int); typedef long (__fastcall* P1)(void*, int, long); typedef long (__fastcall* P2)(void*, int, long, long); typedef long (__fastcall* P4)(void*, int, long, long, long, long); typedef long (__fastcall* P5)(void*, int, long, long, long, long, long);
+#define SLOT(table, n, kind) { P##kind entry = V##kind<n>; table[n] = (void*)entry; }
+static void Clear(void** table, int count) { for (int i = 0; i < count; ++i) table[i] = (void*)None; }
+static long g_manager, g_bank, g_name; static void* g_table;
+class CNewFrontendGameComponent;
+class CGraphicDataBank;
+template <class> class CCountedPointer;
+class CMeshDataBank;
+class CDisplayManager;
+class C2DExtentsI;
+enum ESurfaceMultisampleType { };
+namespace NUISystem { class CFrontEndManager; }
+class CInputManager;
+class CDefinitionManager;
+class CStartupDefinitionManager;
+namespace NUISystem { class CManager; }
+class CCharString;
+namespace NGameText { class CDataBank; }
+template<> class CCountedPointer<CGraphicDataBank> { public: void ReleaseData();  public: void* Data; long* Info; friend int __cdecl ::main(); };
+template<> class CCountedPointer<CMeshDataBank> { public: void ReleaseData();  public: void* Data; long* Info; friend int __cdecl ::main(); };
+class CCharString { public: ~CCharString();  public: long Watched; explicit CCharString(long* where) : Watched(1) { *where = (long)this; } friend int __cdecl ::main(); };
+class CNewFrontendGameComponent { private: void Init2(); private: void InitialiseInput(); private: void InitialiseSounds(); private: bool InitialiseGraphics();  friend int __cdecl ::main(); };
+class CDisplayManager { public: enum ECreateDeviceSuccess { }; public: CDisplayManager::ECreateDeviceSuccess SetDisplayMode(C2DExtentsI const & a0, unsigned long a1, ESurfaceMultisampleType a2, unsigned long a3);  friend int __cdecl ::main(); };
+namespace NUISystem { class CFrontEndManager { public: void BuildComponents(bool a0); public: void Init(CCountedPointer<CGraphicDataBank> a0, CCountedPointer<CMeshDataBank> a1, CInputManager * a2, CDefinitionManager * a3); public: static NUISystem::CFrontEndManager * __fastcall GetInstance();  friend int __cdecl ::main(); }; }
+class CStartupDefinitionManager { public: static CStartupDefinitionManager & __fastcall Get();  friend int __cdecl ::main(); };
+namespace NUISystem { class CManager { public: static void __fastcall Clear();  friend int __cdecl ::main(); }; }
+namespace NGameText { class CDataBank { public: CDataBank();  friend int __cdecl ::main(); }; }
+template<> class CCountedPointer<NGameText::CDataBank> { public: void Reset(NGameText::CDataBank * a0);  friend int __cdecl ::main(); };
+void CCountedPointer<CGraphicDataBank>::ReleaseData() { }
+void CCountedPointer<CMeshDataBank>::ReleaseData() { }
+CDisplayManager::ECreateDeviceSuccess CDisplayManager::SetDisplayMode(C2DExtentsI const & a0, unsigned long a1, ESurfaceMultisampleType a2, unsigned long a3) { const long* p = (const long*)&a0; Did('S', (long)this, p[0], p[1], a1); Did('S', a2, a3); return (ECreateDeviceSuccess)0; }
+CDisplayManager * GPDisplayManager;
+void NUISystem::CFrontEndManager::BuildComponents(bool a0) { Did('B', (long)this, a0); }
+void NUISystem::CFrontEndManager::Init(CCountedPointer<CGraphicDataBank> a0, CCountedPointer<CMeshDataBank> a1, CInputManager * a2, CDefinitionManager * a3) { Did('I', (long)this, (long)a2, (long)a3); Did('J', (long)a0.Data, (long)a0.Info, (long)a1.Data, (long)a1.Info); }
+CStartupDefinitionManager & __fastcall CStartupDefinitionManager::Get() { Did('D'); return *(CStartupDefinitionManager*)0x990; }
+void __fastcall NUISystem::CManager::Clear() { Did('C'); }
+CCharString::~CCharString() { if (Watched) Did('~', (long)this); }
+namespace NLocalisation { CCharString __fastcall GetTextBankName() { Did('N'); return CCharString(&g_name); } }
+void CCountedPointer<NGameText::CDataBank>::Reset(NGameText::CDataBank * a0) { Did('r', (long)this, (long)a0); *(void**)this = a0; }
+NGameText::CDataBank::CDataBank() { g_bank = (long)this; *(void**)this = g_table; Did('t', (long)this); }
+void * __cdecl operator new(unsigned int a0) { Did('n', a0); return malloc(a0); }
+namespace NParticleEngine { void __fastcall SetGraphicBank(CGraphicDataBank const & a0) { Did('b', (long)&a0); } }
+void CNewFrontendGameComponent::InitialiseInput() { Did('i', (long)this); }
+void CNewFrontendGameComponent::InitialiseSounds() { Did('s', (long)this); }
+bool CNewFrontendGameComponent::InitialiseGraphics() { Did('g', (long)this); return true; }
 bool g_bFrontEndFlag_01375448;
-void __fastcall NUISystem::CManager::Clear() { L(10); }
-static NUISystem::CFrontEndManager g_fem;
-NUISystem::CFrontEndManager* __fastcall NUISystem::CFrontEndManager::GetInstance_00595582() { L(1); return &g_fem; }
-static CInputManager* g_initInput; static CDefinitionManager* g_initDefs; static void* g_initG; static void* g_initM;
-void NUISystem::CFrontEndManager::Init(CCountedPointer<CGraphicDataBank> g, CCountedPointer<CMeshDataBank> m, CInputManager* i, CDefinitionManager* d)
-{ L(11); g_initG = g.Object; g_initM = m.Object; g_initInput = i; g_initDefs = d; }
-static int g_build = -1;
-void NUISystem::CFrontEndManager::BuildComponents(bool f) { L(13); g_build = f ? 1 : 0; }
-CNewFrontendGameComponent::~CNewFrontendGameComponent() {}
-bool CNewFrontendGameComponent::InitialiseGraphics() { L(2); return true; }
-void CNewFrontendGameComponent::InitialiseSounds() { L(3); }
-void CNewFrontendGameComponent::InitialiseInput() { L(4); }
+NUISystem::CFrontEndManager * __fastcall NUISystem::CFrontEndManager::GetInstance() { Did('M'); return (NUISystem::CFrontEndManager*)g_manager; }
 int main()
 {
-    static double raw[(sizeof(CNewFrontendGameComponent) + 7) / 8];
-    CNewFrontendGameComponent& c = *(CNewFrontendGameComponent*)raw;   // no default ctor (CCountedPointer has only a copy ctor)
-    c.m_pFrontEndGraphicBank.Object = (CGraphicDataBank*)0x1111; c.m_pMeshBank.Object = (CMeshDataBank*)0x2222;
-    c.m_pInputManager = (CInputManager*)0x3333; c.WindowsMediaPlayerInstalled = false; g_bFrontEndFlag_01375448 = true;
-    g_fem.m_bQuitFromGame = true;
-    c.Init2();
-    // the helper's own local CCharString may also log 90 (no NRVO in the test stub); compare without the 90s, then
-    // require the temporary's destruction (90) right after OpenReadOnly (8)
-    static const int want[] = { 1, 2, 3, 4, 6, 7, 8, 10, 9, 11, 13, 12 };
-    int f[32]; int nf = 0; bool dtorAfterOpen = false;
-    for (int i = 0; i < g_n; ++i) { if (g_log[i] == 90) { if (i > 0 && g_log[i - 1] == 8) dtorAfterOpen = true; } else f[nf++] = g_log[i]; }
-    bool ok = nf == 12 && memcmp(f, want, sizeof(want)) == 0 && dtorAfterOpen;
-    ok = ok && c.m_pFrontEndManager == &g_fem && g_fem.PGameComponent == &c && g_fem.m_bQuitFromGame == false
-        && g_current == (CGraphicDataBank*)0x1111 && g_resetTo != 0 && c.m_pTextBank.Object == g_resetTo
-        && g_openName == &g_tag && g_openFlags == 0x100 && g_initG == (void*)0x1111 && g_initM == (void*)0x2222
-        && g_initInput == (CInputManager*)0x3333 && g_initDefs == g_defs && g_build == 1
-        && g_dx == 1024 && g_dy == 768 && g_bpp == 16 && g_ms == 0 && g_rate == 60;
-    if (!ok) { for (int i = 0; i < g_n; ++i) printf("%d ", g_log[i]); printf("q=%d cur=%p reset=%p obj=%p open=%p f=%lu G=%p M=%p I=%p D=%p b=%d dx=%ld %ld %lu %d %lu\n", g_fem.m_bQuitFromGame, g_current, g_resetTo, c.m_pTextBank.Object, g_openName, g_openFlags, g_initG, g_initM, g_initInput, g_initDefs, g_build, g_dx, g_dy, g_bpp, g_ms, g_rate); }
-    printf(ok ? "0042e98f_TEST PASS\n" : "0042e98f_TEST FAIL\n");
-    return ok ? 0 : 1;
+    static long raw[0x60], manager[0x40]; static void* table[4]; Clear(table, 4); SLOT(table, 1, 2); static void* other[2]; int k, i; g_manager = (long)manager; g_table = table; GPDisplayManager = (CDisplayManager*)0x830;
+    for (k = 0; k < 4; ++k) {
+        long left[3] = { 5, 0, 0 }, right[3] = { 7, 0, 0 }; for (i = 0; i < 0x60; ++i) raw[i] = 0x55555555; for (i = 0; i < 0x40; ++i) manager[i] = 0x55555555; W(raw, 0x40) = 0x400; W(raw, 0x44) = k & 1 ? (long)left : 0; W(raw, 0x48) = 0x480; W(raw, 0x4c) = k & 1 ? (long)right : 0; W(raw, 0x68) = 0x680; W(raw, 0x144) = k & 2 ? 0x55555501 : 0x55555500; g_bFrontEndFlag_01375448 = k == 1 || k == 2;
+        ((CNewFrontendGameComponent*)raw)->Init2(); WAS 'M'); WAS 'g', (long)raw); WAS 's', (long)raw); WAS 'i', (long)raw); WAS 'b', 0x400); WAS 'n', 0x214); WAS 't', g_bank); WAS 'r', (long)raw + 0x60, g_bank); WAS 'N'); WAS 'v', g_bank, 1, g_name, 0x100); WAS '~', g_name); WAS 'C'); WAS 'D');
+        WAS 'I', (long)manager, 0x680, 0x990); WAS 'J', 0x400, W(raw, 0x44), 0x480, W(raw, 0x4c)); WAS 'B', (long)manager, !(k & 2)); WAS 'S', 0x830, 1024, 768, 16); WAS 'S', 0, 60); END;
+        CHECK(left[0] == 5 + (k & 1) && right[0] == 7 + (k & 1)); CHECK(W(raw, 0xb4) == (long)manager && manager[7] == (long)raw && manager[0x30] == (0x55555500 | !(k == 1 || k == 2)) && manager[6] == 0x55555555 && manager[8] == 0x55555555); CHECK(W(raw, 0x60) == g_bank && W(raw, 0x5c) == 0x55555555);
+    }
+    if (g_bad) { printf("0042e98f FAIL\n"); return 1; }
+    printf("0042e98f_TEST PASS\n");
+    return 0;
 }

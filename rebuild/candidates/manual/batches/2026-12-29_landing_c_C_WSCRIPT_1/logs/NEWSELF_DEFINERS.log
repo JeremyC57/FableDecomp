@@ -1,0 +1,6 @@
+orphan check: 2 symbols to census (--symbols)
+orphan check: 37833 landed candidate objects
+orphan check: preprocessor cache 41239 hits, 217 preprocessed, 25 hits repeated in full, 0 differ
+orphan check: symbol cache 37765 hits (3623 of them thin rows read from their unit), 68 compiled ($S/orphan_cache)
+  ??$__uninitialized_copy@PAVCEmbeddedGraphic@CSubtitleRenderer@@PAV12@@std@@YIPAVCEmbeddedGraphic@CSubtitleRenderer@@PAV12@00ABU__false_type@0@@Z: 1 landed objects define or reference it, 1 not cleared
+  ??$__uninitialized_fill_n@PAVCEmbeddedGraphic@CSubtitleRenderer@@IV12@@std@@YIPAVCEmbeddedGraphic@CSubtitleRenderer@@PAV12@IABV12@ABU__false_type@0@@Z: 1 landed objects define or reference it, 1 not cleared

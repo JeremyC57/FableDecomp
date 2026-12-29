@@ -1,0 +1,93 @@
+0041db64	TEST_NEEDED	pass	4: copy ??0?$_List_iterator@PAVCActionParam@NUISystem@@U?$_Nonconst_traits@PAVCActionParam@NUISystem@@@std@@@std@@QAE@PAU_List_node_base@1@@Z has no home (+2 more)
+0041db74	TEST_NEEDED	pass	4: copy ??0?$_List_iterator@JU?$_Nonconst_traits@J@std@@@std@@QAE@PAU_List_node_base@1@@Z has no home (+2 more)
+00429f43	COPIES_ONLY	pass	own function and 0 changed copies equal Fable.exe, 13 copies gone; flags: as in the catalog
+0042b4c3	TEST_NEEDED	pass	4: copy ??0?$_List_iterator@PAVCComponent@NUISystem@@U?$_Nonconst_traits@PAVCComponent@NUISystem@@@std@@@std@@QAE@ABU01@@Z has no home (+2 more)
+0042b646	TEST_NEEDED	pass	4: copy ??0?$_List_iterator@PAVCActionParam@NUISystem@@U?$_Nonconst_traits@PAVCActionParam@NUISystem@@@std@@@std@@QAE@PAU_List_node_base@1@@Z has no home (+2 more)
+0042b687	TEST_NEEDED	pass	4: copy ??0?$_List_iterator@JU?$_Nonconst_traits@J@std@@@std@@QAE@PAU_List_node_base@1@@Z has no home (+2 more)
+0042b6b8	TEST_NEEDED	pass	4: copy ??0?$_List_iterator@PAVCComponent@NUISystem@@U?$_Nonconst_traits@PAVCComponent@NUISystem@@@std@@@std@@QAE@PAU_List_node_base@1@@Z has no home (+2 more)
+0042ba13	TEST_NEEDED	pass	4: copy ??R?$less@PAVCComponent@NUISystem@@@std@@QBE_NABQAVCComponent@NUISystem@@0@Z has no home (+5 more)
+0042bb21	TEST_NEEDED	pass	4: copy ??R?$less@W4EUsedKeys@CManager@NUISystem@@@std@@QBE_NABW4EUsedKeys@CManager@NUISystem@@0@Z has no home (+4 more)
+0042bc2f	TEST_NEEDED	pass	4: copy ??R?$less@J@std@@QBE_NABJ0@Z has no home (+5 more)
+0042bead	TEST_NEEDED	pass	4: copy ??0?$_List_iterator@PAVCComponent@NUISystem@@U?$_Nonconst_traits@PAVCComponent@NUISystem@@@std@@@std@@QAE@PAU_List_node_base@1@@Z has no home (+2 more)
+0042c082	TEST_NEEDED	pass	2: 173 lines differ, first: "namespace NUISystem {" -> "namespace NUISystem { class CComponent; }" || 4: copy ?_M_rightmost@?$_Rb_tree@PAVCComponent@NUISystem@@U?$pair@QAVCComponent@NUISystem@@J@std@@U?$_Select1st@U?$pair@QAVCComponent@NUISystem@@J@std@@@4@... (new) has no home (+11 more)
+0042c1c1	TEST_NEEDED	pass	2: 244 lines differ, first: "extern "C" void* __cdecl malloc(unsigned int size);" -> "namespace std {" || 4: copy ?_M_rightmost@?$_Rb_tree@W4EUsedKeys@CManager@NUISystem@@U?$pair@$$CBW4EUsedKeys@CManager@NUISystem@@J@std@@U?$_Select1st@U?$pair@$$CBW4EUsedKeys@C... (new) has no home (+11 more)
+0042c300	TEST_NEEDED	pass	2: 244 lines differ, first: "extern "C" void* __cdecl malloc(unsigned int size);" -> "namespace std {" || 4: copy ?_M_rightmost@?$_Rb_tree@JU?$pair@$$CBJW4EEngine2DLayer@@@std@@U?$_Select1st@U?$pair@$$CBJW4EEngine2DLayer@@@std@@@2@U?$less@J@2@V?$allocator@U?$pa... (new) has no home (+11 more)
+0042cb08	TEST_NEEDED	pass	4: copy ??R?$less@K@std@@QBE_NABK0@Z has no home (+4 more)
+0042cee3	TEST_NEEDED	pass	4: copy ??R?$less@K@std@@QBE_NABK0@Z has no home (+5 more)
+0042d2c6	TEST_NEEDED	pass	4: copy ??R?$less@K@std@@QBE_NABK0@Z has no home (+5 more)
+0042d5b1	TEST_NEEDED	pass	4: copy ??R?$less@K@std@@QBE_NABK0@Z has no home (+10 more)
+0042e98f	TEST_NEEDED	pass	2: 71 lines differ, first: "#define CFrontEndManager CFrontEndManagerDonor" -> "namespace NLocalisation {" || 4: copy ??0C2DExtentsI@@QAE@JJ@Z has no home (+2 more)
+00431363	TEST_NEEDED	pass	4: copy ??R?$less@K@std@@QBE_NABK0@Z has no home (+5 more)
+0045ca09	TEST_NEEDED	pass	4: copy ??R?$less@K@std@@QBE_NABK0@Z has no home (+5 more)
+0045dc78	TEST_NEEDED	pass	2: 432 lines differ, first: "extern "C" void* __cdecl malloc(unsigned int __size);" -> "namespace std {" || 3: CompilerFlags "" -> "/O2 /Oy /W3 /d2inlS20" || 4: copy ?_S_parent@?$_Rb_tree@W4ETargetingType@@U?$pair@$$CBW4ETargetingType@@M@std@@U?$_Select1st@U?$pair@$$CBW4ETargetingType@@M@std@@@3@U?$less@W4ETarge... (new) has no home (+10 more)
+0045e074	TEST_NEEDED	pass	4: copy ??R?$less@W4EOpinionReactionType@@@std@@QBE_NABW4EOpinionReactionType@@0@Z has no home (+5 more)
+0045e42e	TEST_NEEDED	pass	4: copy ??R?$less@W4EOpinionDeedType@@@std@@QBE_NABW4EOpinionDeedType@@0@Z has no home (+5 more)
+0045ed88	TEST_NEEDED	pass	4: copy ??R?$less@W4EOpinionAttitudeType@@@std@@QBE_NABW4EOpinionAttitudeType@@0@Z has no home (+5 more)
+0045f477	TEST_NEEDED	pass	4: copy ??R?$less@W4EOpinion@@@std@@QBE_NABW4EOpinion@@0@Z has no home (+5 more)
+00461786	TEST_NEEDED	pass	4: copy ??R?$less@W4EObjectAugmentationType@@@std@@QBE_NABW4EObjectAugmentationType@@0@Z has no home (+4 more)
+004619ba	TEST_NEEDED	pass	4: copy ??R?$less@W4EDamageAttribute@@@std@@QBE_NABW4EDamageAttribute@@0@Z has no home (+5 more)
+00461c63	TEST_NEEDED	pass	4: copy ?allocate@?$allocator@U?$_Rb_tree_node@W4EWeaponClass@@@std@@@std@@QAEPAU?$_Rb_tree_node@W4EWeaponClass@@@2@IPBX@Z has no home (+2 more)
+00463e2e	TEST_NEEDED	pass	4: copy ??R?$less@W4EHeroTrainableStatType@@@std@@QBE_NABW4EHeroTrainableStatType@@0@Z has no home (+5 more)
+00465d36	TEST_NEEDED	pass	4: copy ??R?$less@W4EWeaponClass@@@std@@QBE_NABW4EWeaponClass@@0@Z has no home (+5 more)
+004695b3	TEST_NEEDED	pass	2: 7 lines differ, first: "class CBlendedParticleEffectSet {" -> "namespace std {" || 4: copy ??R?$less@J@std@@QBE_NABJ0@Z has no home (+4 more)
+0046fb43	TEST_NEEDED	pass	4: copy ??R?$less@W4ECombatCreatureType@@@std@@QBE_NABW4ECombatCreatureType@@0@Z has no home (+5 more)
+0047297f	TEST_NEEDED	pass	4: copy ??R?$less@J@std@@QBE_NABJ0@Z has no home (+5 more)
+00476024	TEST_NEEDED	pass	4: copy ?Read@CDataInputStream@@QAEXPAXJ@Z has no home (+1 more)
+00477cd2	TEST_NEEDED	pass	4: copy ?Read@CDataInputStream@@QAEXPAXJ@Z has no home (+1 more)
+00478ae5	TEST_NEEDED	pass	4: copy ?Read@CDataInputStream@@QAEXPAXJ@Z has no home (+1 more)
+00493ff8	TEST_NEEDED	pass	2: 89 lines differ, first: "extern "C" void* __cdecl malloc(size_t size);" -> "typedef CSubtitleRenderer::CEmbeddedGraphic TEntry;" || 4: copy ??0C2DVector@@QAE@ABV0@@Z (new) has no home (+10 more)
+004941f2	TEST_NEEDED	pass	2: 95 lines differ, first: "inline void* operator new(unsigned int, void* __p) { return __p; }" -> "typedef CSubtitleRenderer::CEmbeddedHighlight TEntry;" || 4: copy ??0__false_type@std@@QAE@XZ (new) has no home (+2 more)
+004e1d20	COPIES_ONLY	pass	own function and 4 changed copies equal Fable.exe, 0 copies gone; flags: as in the catalog
+004e3526	TEST_NEEDED	pass	2: 68 lines differ, first: "extern "C" void* __cdecl malloc(unsigned int bytes);" -> "typedef std::pair<CCharString, CTCBase::CRegisteredTCInfo> TEntry;" || 4: copy ?_M_set@?$vector@U?$pair@VCCharString@@VCRegisteredTCInfo@CTCBase@@@std@@V?$allocator@U?$pair@VCCharString@@VCRegisteredTCInfo@CTCBase@@@std@@@2@@s... (new) has no home (+4 more)
+004e539f	TEST_NEEDED	pass	4: copy ??R?$less@J@std@@QBE_NABJ0@Z has no home (+5 more)
+004e5726	TEST_NEEDED	pass	4: copy ??R?$less@W4EClothingSuitPart@@@std@@QBE_NABW4EClothingSuitPart@@0@Z has no home (+5 more)
+004e5b21	TEST_NEEDED	pass	2: 4 lines differ, first: "template<class T> class CCompareDefString {" -> "namespace std {" || 4: copy ??R?$CCompareDefString@J@@QBE_NABVCDefString@@0@Z has no home (+5 more)
+004e63e0	TEST_NEEDED	pass	4: copy ??R?$less@W4EIdleStateGroup@@@std@@QBE_NABW4EIdleStateGroup@@0@Z has no home (+5 more)
+004e6918	TEST_NEEDED	pass	4: copy ??R?$less@W4EQuakeStrength@@@std@@QBE_NABW4EQuakeStrength@@0@Z has no home (+5 more)
+004e6bb3	TEST_NEEDED	pass	4: copy ??R?$less@W4EQuakeLength@@@std@@QBE_NABW4EQuakeLength@@0@Z has no home (+5 more)
+004e7bb5	TEST_NEEDED	pass	4: copy ??R?$less@W4EQuestCardPrerequisite@@@std@@QBE_NABW4EQuestCardPrerequisite@@0@Z has no home (+5 more)
+004e9213	TEST_NEEDED	pass	4: copy ??R?$less@W4EObjectAugmentationType@@@std@@QBE_NABW4EObjectAugmentationType@@0@Z has no home (+4 more)
+004e9442	TEST_NEEDED	pass	4: copy ??R?$less@W4EObjectAugmentationType@@@std@@QBE_NABW4EObjectAugmentationType@@0@Z has no home (+4 more)
+004ec717	TEST_NEEDED	pass	4: copy ??R?$less@W4EObjectAugmentationType@@@std@@QBE_NABW4EObjectAugmentationType@@0@Z has no home (+4 more)
+004ec9d3	TEST_NEEDED	pass	4: copy ??R?$less@W4EObjectAugmentationType@@@std@@QBE_NABW4EObjectAugmentationType@@0@Z has no home (+4 more)
+004ece60	TEST_NEEDED	pass	4: copy ??R?$less@W4EOpinionAttitudeType@@@std@@QBE_NABW4EOpinionAttitudeType@@0@Z has no home (+5 more)
+00531e90	TEST_NEEDED	pass	4: copy ??1?$allocator@U?$_List_node@PAVCComponent@NUISystem@@@std@@@std@@QAE@XZ has no home (+3 more)
+005331a0	TEST_NEEDED	pass	2: 125 lines differ, first: "void __cdecl operator delete(void* block);" -> "template <> CCountedPointer<NUISystem::CAction>::CCountedPointer(NUISystem::CAction* data);" || 4: copy ??0C2DVector@@QAE@ABV0@@Z (new) has no home (+31 more)
+0053b321	TEST_NEEDED	pass	4: copy ??A?$vector@PAVCComponent@NUISystem@@V?$allocator@PAVCComponent@NUISystem@@@std@@@std@@QAEAAPAVCComponent@NUISystem@@I@Z has no home (+7 more)
+0053c7d9	TEST_NEEDED	pass	4: copy ?deallocate@?$allocator@U?$_List_node@PAVCList@NUISystem@@@std@@@std@@QAEXPAU?$_List_node@PAVCList@NUISystem@@@2@I@Z has no home (+3 more)
+0053cd69	TEST_NEEDED	pass	2: 91 lines differ, first: "class C2DVector { public: float X; float Y; };" -> "typedef std::map<unsigned long, NUISystem::CUIState> _Elem;" || 4: copy ??0forward_iterator_tag@std@@QAE@XZ (new) has no home (+5 more)
+00541120	TEST_NEEDED	pass	2: 38 lines differ, first: "#define CComponent CComponentDonor" -> "namespace NUISystem {" || 4: copy ??0__true_type@std@@QAE@XZ (new) has no home (+10 more)
+0054e980	TEST_NEEDED	pass	4: copy ??C?$CIVCountedPointer@VCEnginePersistentPrimitiveBase@@@@QBEPAVCEnginePersistentPrimitiveBase@@XZ has no home (+9 more)
+0056f177	TEST_NEEDED	pass	2: 187 lines differ, first: "class CCharString { public:" -> "NUISystem::CComponent* CTCInventoryExperience::GetExperienceStatPic(EHeroTrainableStatType stat)" || 4: copy ?GetGraphicsBank@CManager@NUISystem@@QAE?AV?$CCountedPointer@VCGraphicDataBank@@@@XZ (new) has no home
+0056f30b	TEST_NEEDED	pass	2: 7 lines differ, first: "enum EMessageEventType { };" -> "void CTCInventoryExperience::CloseInventory()" || 4: copy ??0C3DVector@@QAE@MMM@Z has no home (+5 more)
+005726a0	TEST_NEEDED	pass	4: copy ??0__false_type@std@@QAE@XZ has no home (+24 more)
+005796fe	TEST_NEEDED	pass	2: 366 lines differ, first: "extern "C" void* __cdecl malloc(unsigned int __size);" -> "namespace NUISystem { class CComponent; }" || 3: CompilerFlags "" -> "/O2 /Oy /W3 /d2inlS20" || 4: copy ?_S_parent@?$_Rb_tree@W4EHeroTrainableStatType@@U?$pair@$$CBW4EHeroTrainableStatType@@PAVCComponent@NUISystem@@@std@@U?$_Select1st@U?$pair@$$CBW4EH... (new) has no home (+10 more)
+005798a3	TEST_NEEDED	pass	2: 50 lines differ, first: "class CTCInventoryExperience {" -> "template CTCInventoryExperience::ExperienceSpendInfo* std::vector<CTCInventoryExperience::ExperienceSpendInfo>::erase(CTCInventoryExperience::Exper..." || 4: copy ??0forward_iterator_tag@std@@QAE@XZ (new) has no home (+3 more)
+00579958	TEST_NEEDED	pass	2: 354 lines differ, first: "extern "C" void* __cdecl malloc(unsigned int __size);" -> "namespace NUISystem { class CComponent; }" || 4: copy ?_S_left@?$_Rb_tree@W4EHeroTrainableStatType@@U?$pair@$$CBW4EHeroTrainableStatType@@PAVCComponent@NUISystem@@@std@@U?$_Select1st@U?$pair@$$CBW4EHer... (new) has no home (+8 more)
+0057a124	TEST_NEEDED	pass	4: copy ??R?$less@W4EHeroTrainableStatType@@@std@@QBE_NABW4EHeroTrainableStatType@@0@Z has no home (+4 more)
+0057a1aa	TEST_NEEDED	pass	4: copy ??R?$less@W4EHeroAbility@@@std@@QBE_NABW4EHeroAbility@@0@Z has no home (+4 more)
+0057fd32	TEST_NEEDED	pass	2: 53 lines differ, first: "namespace std {" -> "typedef std::pair<const CRegion*, C3DVector> TElem;" || 4: copy ??0forward_iterator_tag@std@@QAE@XZ (new) has no home (+2 more)
+0058034c	TEST_NEEDED	pass	2: 47 lines differ, first: "class CHeroMarriageInfo {" -> "template CHeroMarriageInfo* std::vector<CHeroMarriageInfo >::erase(CHeroMarriageInfo* __first, CHeroMarriageInfo* __last);" || 4: copy ??0forward_iterator_tag@std@@QAE@XZ (new) has no home (+3 more)
+00582ace	COPIES_ONLY	pass	own function and 0 changed copies equal Fable.exe, 13 copies gone; flags: as in the catalog
+0058315b	COPIES_ONLY	pass	own function and 0 changed copies equal Fable.exe, 13 copies gone; flags: as in the catalog
+00584b86	TEST_NEEDED	pass	2: 5 lines differ, first: "class CAbilityDef : public CSubDefClassBase {" -> "void CTCInventory::AssignThingPC(long thingIndex, unsigned long slot, CComponent* container)"
+0059cb90	COPIES_ONLY	pass	own function and 0 changed copies equal Fable.exe, 13 copies gone; flags: as in the catalog
+005b6a66	COPIES_ONLY	pass	own function and 0 changed copies equal Fable.exe, 3 copies gone; flags: as in the catalog
+005b70b8	COPIES_ONLY	pass	own function and 0 changed copies equal Fable.exe, 3 copies gone; flags: as in the catalog
+005c323a	COPIES_ONLY	pass	own function and 0 changed copies equal Fable.exe, 13 copies gone; flags: as in the catalog
+005c3444	COPIES_ONLY	pass	own function and 0 changed copies equal Fable.exe, 13 copies gone; flags: as in the catalog
+005c47d5	TEST_NEEDED	pass	4: copy ?GetDefGlobalIndex@CThing@@QBEKXZ has no home (+4 more)
+005c5f11	COPIES_ONLY	pass	own function and 0 changed copies equal Fable.exe, 13 copies gone; flags: as in the catalog
+005f0dc5	COPIES_ONLY	pass	own function and 3 changed copies equal Fable.exe, 13 copies gone; flags: as in the catalog
+006b1960	TEST_NEEDED	pass	2: 30 lines differ, first: "class CCharString { public:" -> "class CDefPointeeBase { public:" || 4: copy ??0?$CDefPointer@$$CBVCSoundDef@@@@QAE@XZ has no home
+00794d90	TEST_NEEDED	pass	2: 84 lines differ, first: "class CBaseObject;" -> "void CTCUnholyPower::CancelMove()" || 4: copy ?GetPointer@?$CIntelligentPointer@VCThingCreatureBase@@@@ABEPAVCThingCreatureBase@@XZ (new) has no home (+6 more)
+00864ff0	TEST_NEEDED	pass	4: copy ?begin@?$vector@VCFlash@NCreatureHitNotification@@V?$allocator@VCFlash@NCreatureHitNotification@@@std@@@std@@QBEPBVCFlash@NCreatureHitNotification@... has no home (+8 more)
+009106e0	TEST_NEEDED	pass	2: 6 lines differ, first: "class CAIStateGroup_UsesSeat { public:" -> "void CAIStateGroup_UsesSeat::SetSeat(CThingObject* seat)" || 4: copy ?SetPointer@?$CIntelligentPointer@VCThingObject@@@@AAEXPBVCThingObject@@@Z has no home
+0093ca60	TEST_NEEDED	pass	2: 36 lines differ, first: "class CThingTrackNode;" -> "void CAIStateGroup_NonVillageGuardPatrol::Cleanup()" || 4: copy ?SetPointer@?$CIntelligentPointer@$$CBVCThingTrackNode@@@@AAEXPBVCThingTrackNode@@@Z (new) has no home
+0093cab0	TEST_NEEDED	pass	2: 36 lines differ, first: "#define CAIStateGroupBase CAIStateGroupBaseLayout" -> "void CAIStateGroup_NonVillageGuardPatrol::FindNextGuardPatrolPosition()" || 4: copy ?PeekNextNode@CThingTrackNode@@QBEPBV1@XZ (new) has no home (+2 more)
+0093cb20	TEST_NEEDED	pass	2: 46 lines differ, first: "#define CAIStateGroupBase CAIStateGroupBaseLayout" -> "void CAIStateGroup_NonVillageGuardPatrol::Update()" || 4: copy ?PeekNextNode@CThingTrackNode@@QBEPBV1@XZ (new) has no home (+2 more)
+0093e870	COPIES_ONLY	pass	own function and 1 changed copies equal Fable.exe, 0 copies gone; flags: as in the catalog
+0093edb0	COPIES_ONLY	pass	own function and 1 changed copies equal Fable.exe, 0 copies gone; flags: as in the catalog
+009407e0	COPIES_ONLY	pass	own function and 1 changed copies equal Fable.exe, 0 copies gone; flags: as in the catalog
+00940960	TEST_NEEDED	pass	4: copy ?Get@?$CIntelligentPointer@VCThing@@@@QBEPAVCThing@@XZ has no home (+8 more)
+00943aa0	COPIES_ONLY	pass	own function and 1 changed copies equal Fable.exe, 0 copies gone; flags: as in the catalog

@@ -1,58 +1,50 @@
-// behaviour test for 0x0053CD69 vector<std::map<unsigned long, NUISystem::CUIState> >::erase(first, last): the tail is assigned down onto first in order, every vacated slot past the new finish is destroyed once through its destructor, finish moves back by last - first, first is returned; an empty range only self-assigns the tail and erase(begin, end) empties the vector
-#include <cstdio>
-#include <cstdlib>
-#include <new>
-static int gDestroyed = 0;
-static int gAssigned = 0;
-class Elem {                                   // stands for std::map<unsigned long, NUISystem::CUIState> (non-trivial assignment and destructor)
-public:
-    explicit Elem(int v) : Id(v) { }
-    ~Elem() { ++gDestroyed; Id = -1; }
-    Elem& operator=(const Elem& other) { Id = other.Id; ++gAssigned; return *this; }
-    int Id;
-};
-struct Vec { Elem* s; Elem* f; Elem* e; };
-static Elem* Copy(Elem* first, Elem* last, Elem* result)
+// Behaviour test of 0x0053CD69, run on the object of the row: the elements behind the range move down, the ones left over at the end are ended, the place comes back
+#define ROW "0053cd69"
+#include <stdio.h>
+#include <string.h>
+#include <stdlib.h>
+static int g_bad, g_live;
+#define CHECK(c) do { if (!(c)) { ++g_bad; printf("%s line %d: %s\n", ROW, __LINE__, #c); } } while (0)
+// The calls are written down with Did and read back in their order with WAS; END says that none is left.
+struct SCall { char What; long A[4]; }; static SCall g_calls[256]; static int g_did, g_read;
+static void Did(char what, long a = 0, long b = 0, long c = 0, long d = 0) { SCall x; x.What = what; x.A[0] = a; x.A[1] = b; x.A[2] = c; x.A[3] = d; if (g_did < 256) g_calls[g_did++] = x; }
+static void Was(int line, char what, long a = 0, long b = 0, long c = 0, long d = 0)
 {
-    for (int n = (int)(last - first); n > 0; --n) { *result = *first; ++first; ++result; }
-    return result;
+    SCall x = { 0 }; if (g_read < g_did) x = g_calls[g_read]; ++g_read;
+    if (x.What != what || x.A[0] != a || x.A[1] != b || x.A[2] != c || x.A[3] != d) { ++g_bad; printf("%s line %d: call %c %lx %lx %lx %lx, not %c %lx %lx %lx %lx\n", ROW, line, x.What ? x.What : '-', x.A[0], x.A[1], x.A[2], x.A[3], what, a, b, c, d); }
 }
-static Elem* Erase(Vec& v, Elem* first, Elem* last)
-{
-    Elem* i = Copy(last, v.f, first);
-    for (Elem* p = i; p != v.f; ++p) p->~Elem();
-    v.f = i;
-    return first;
-}
-static Elem* Make(Vec& v, int n)
-{
-    Elem* p = (Elem*)std::malloc(sizeof(Elem) * 8);
-    for (int k = 0; k < n; ++k) new (p + k) Elem(k * 10);
-    v.s = p; v.f = p + n; v.e = p + 8;
-    return p;
-}
+#define END do { CHECK(g_read == g_did); g_read = g_did = 0; } while (0)
+#define WAS Was(__LINE__,
+static long& W(void* p, unsigned offset) { return *(long*)((char*)p + offset); }
+static float& F(void* p, unsigned offset) { return *(float*)((char*)p + offset); }
+inline void* __cdecl operator new(unsigned int, void* where) { return where; }
+int __cdecl main();
+namespace NUISystem { class CUIState; }
+namespace std { template <class> struct less; }
+namespace std { template <class, class> struct pair; }
+namespace std { template <class> class allocator; }
+namespace std { template <class, class, class, class> class map; }
+namespace std { template <class> class allocator; template <class T, class A = allocator<T> > class vector; }
+namespace std { template <class> struct _Select1st; }
+namespace std { template <class, class, class, class, class> class _Rb_tree; }
+namespace NUISystem { class CUIState { public: long v; }; }
+namespace std { template<> struct less<unsigned long> { }; }
+namespace std { template<> struct pair<unsigned long const, NUISystem::CUIState> { }; }
+namespace std { template<> class vector<std::map<unsigned long, NUISystem::CUIState, std::less<unsigned long>, std::allocator<std::pair<unsigned long const, NUISystem::CUIState> > >, std::allocator<std::map<unsigned long, NUISystem::CUIState, std::less<unsigned long>, std::allocator<std::pair<unsigned long const, NUISystem::CUIState> > > > > { public: std::map<unsigned long, NUISystem::CUIState, std::less<unsigned long>, std::allocator<std::pair<unsigned long const, NUISystem::CUIState> > > * erase(std::map<unsigned long, NUISystem::CUIState, std::less<unsigned long>, std::allocator<std::pair<unsigned long const, NUISystem::CUIState> > > * a0, std::map<unsigned long, NUISystem::CUIState, std::less<unsigned long>, std::allocator<std::pair<unsigned long const, NUISystem::CUIState> > > * a1);  friend int __cdecl ::main(); }; }
+namespace std { template<> struct _Select1st<std::pair<unsigned long const, NUISystem::CUIState> > { }; }
+namespace std { template<> class _Rb_tree<unsigned long, std::pair<unsigned long const, NUISystem::CUIState>, std::_Select1st<std::pair<unsigned long const, NUISystem::CUIState> >, std::less<unsigned long>, std::allocator<std::pair<unsigned long const, NUISystem::CUIState> > > { public: std::_Rb_tree<unsigned long, std::pair<unsigned long const, NUISystem::CUIState>, std::_Select1st<std::pair<unsigned long const, NUISystem::CUIState> >, std::less<unsigned long>, std::allocator<std::pair<unsigned long const, NUISystem::CUIState> > > & operator=(std::_Rb_tree<unsigned long, std::pair<unsigned long const, NUISystem::CUIState>, std::_Select1st<std::pair<unsigned long const, NUISystem::CUIState> >, std::less<unsigned long>, std::allocator<std::pair<unsigned long const, NUISystem::CUIState> > > const & a0); public: ~_Rb_tree();  friend int __cdecl ::main(); }; }
+std::_Rb_tree<unsigned long, std::pair<unsigned long const, NUISystem::CUIState>, std::_Select1st<std::pair<unsigned long const, NUISystem::CUIState> >, std::less<unsigned long>, std::allocator<std::pair<unsigned long const, NUISystem::CUIState> > > & std::_Rb_tree<unsigned long, std::pair<unsigned long const, NUISystem::CUIState>, std::_Select1st<std::pair<unsigned long const, NUISystem::CUIState> >, std::less<unsigned long>, std::allocator<std::pair<unsigned long const, NUISystem::CUIState> > >::operator=(std::_Rb_tree<unsigned long, std::pair<unsigned long const, NUISystem::CUIState>, std::_Select1st<std::pair<unsigned long const, NUISystem::CUIState> >, std::less<unsigned long>, std::allocator<std::pair<unsigned long const, NUISystem::CUIState> > > const & a0) { Did('=', (long)this, (long)&a0); memcpy(this, &a0, 12); return *this; }
+std::_Rb_tree<unsigned long, std::pair<unsigned long const, NUISystem::CUIState>, std::_Select1st<std::pair<unsigned long const, NUISystem::CUIState> >, std::less<unsigned long>, std::allocator<std::pair<unsigned long const, NUISystem::CUIState> > >::~_Rb_tree() { Did('x', (long)this); }
+void __cdecl operator delete(void * a0) { }
 int main()
 {
-    int fails = 0;
-    Vec v;
-    Elem* p = Make(v, 6);
-    Elem* r = Erase(v, p + 1, p + 3);                  // drop ids 10, 20
-    if (r != p + 1) fails |= 1;
-    if (v.f != p + 4 || v.s != p || v.e != p + 8) fails |= 2;
-    if (p[0].Id != 0 || p[1].Id != 30 || p[2].Id != 40 || p[3].Id != 50) fails |= 4;
-    if (gAssigned != 3 || gDestroyed != 2) fails |= 8;
-    if (p[4].Id != -1 || p[5].Id != -1) fails |= 16;   // the two vacated slots were destroyed
-    gAssigned = 0; gDestroyed = 0;
-    r = Erase(v, p + 2, p + 2);                        // empty range: no early-out, the tail self-assigns
-    if (r != p + 2 || v.f != p + 4 || gAssigned != 2 || gDestroyed != 0 || p[2].Id != 40 || p[3].Id != 50) fails |= 32;
-    gAssigned = 0; gDestroyed = 0;
-    r = Erase(v, p + 3, v.f);                          // erase the last element: no copy, one destroy
-    if (r != p + 3 || v.f != p + 3 || gAssigned != 0 || gDestroyed != 1) fails |= 64;
-    gAssigned = 0; gDestroyed = 0;
-    r = Erase(v, v.s, v.f);                            // clear()
-    if (r != p || v.f != p || gAssigned != 0 || gDestroyed != 3) fails |= 128;
-    std::free(p);
-    if (fails) { std::printf("0053cd69_TEST FAIL %d\n", fails); return 1; }
-    std::printf("0053cd69_TEST PASS\n");
+    typedef std::map<unsigned long, NUISystem::CUIState, std::less<unsigned long>, std::allocator<std::pair<unsigned long const, NUISystem::CUIState> > > E; typedef std::vector<E> V; long m[6][3]; int first, last, i, k;
+    for (first = 0; first <= 5; ++first) for (last = first; last <= 5; ++last) {
+        for (i = 0; i < 6; ++i) for (k = 0; k < 3; ++k) m[i][k] = 0x01010101 * (i * 16 + k + 1); long v[3] = { (long)m[0], (long)m[5], (long)(m + 6) }; int gone = last - first;
+        CHECK((void*)((V*)v)->erase((E*)m[first], (E*)m[last]) == m[first]); for (i = first; i + gone < 5; ++i) { WAS '=', (long)m[i], (long)m[i + gone]); } for (i = 5 - gone; i < 5; ++i) { WAS 'x', (long)m[i]); } END;
+        CHECK(v[0] == (long)m[0] && v[1] == (long)m[5 - gone] && v[2] == (long)(m + 6)); for (i = 0; i < 5 - gone; ++i) for (k = 0; k < 3; ++k) CHECK(m[i][k] == 0x01010101 * ((i < first ? i : i + gone) * 16 + k + 1));
+    }
+    if (g_bad) { printf("0053cd69 FAIL\n"); return 1; }
+    printf("0053cd69_TEST PASS\n");
     return 0;
 }

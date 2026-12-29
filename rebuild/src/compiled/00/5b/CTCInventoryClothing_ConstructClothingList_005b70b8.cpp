@@ -50,6 +50,7 @@
 #define FABLE_RETAIL_CACTIONPARAMSLONG
 #define FABLE_RETAIL_STLP_LIST
 #define FABLE_RETAIL_CCLICKABLE_SHARED_ACTION
+#define FABLE_RETAIL_CACTION_ORIGINAL_DTOR_DECL_PASS26   // 0x0053FD00 as in Fable.exe
 #include "engine/CTCInventoryClothing.h"
 #include "engine/NUISystem_CManager.h"
 #include "engine/NUISystem_CList.h"

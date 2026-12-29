@@ -1,10 +1,9 @@
 // std::map<unsigned long, NUISystem::CUIState>::operator[](const unsigned long& k) -- STLport map subscript: lower_bound, insert a default
 // CUIState when the key is missing, return the mapped value
 // Leaf: ??A?$map@KVCUIState@NUISystem@@U?$less@K@std@@V?$allocator@U?$pair@$$CBKVCUIState@NUISystem@@@std@@@4@@std@@QAEAAVCUIState@NUISystem@@ABK@Z
-#pragma optimize("y", off)
 #pragma optimize("s", on)
-// Retail: Fable.exe (TLC, VC7.1) function @ 0x0042D5B1, 83 bytes. Pragmas: frame pointer kept in a
-// size-optimised TU (`optimize("y",off)` + `("s",on)`, the tree-TU settings).
+// Retail: Fable.exe (TLC, VC7.1) function @ 0x0042D5B1, 83 bytes. A size-optimised TU
+// (`optimize("s",on)`, the tree-TU setting), which keeps the frame pointer.
 // Callees: 0x0042AD6C _Rb_tree::_M_lower_bound (node pointer in eax), 0x0052E5D0 CUIState::CUIState(),
 // 0x0042AA96 pair<CComponent* const, CUIState>::pair(const key&, const CUIState&), 0x0042D4D3
 // _Rb_tree::insert_unique(iterator hint, const value_type&) (iterator by hidden pointer).

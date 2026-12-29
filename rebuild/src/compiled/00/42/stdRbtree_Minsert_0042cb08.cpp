@@ -7,7 +7,6 @@
 // 0x0042D2C6. STLport 4.6.2 _tree.c (private member), descriptive-by-library. Was the placeholder
 // `CRetailTree_ulongkey_buy0042bdf0::Insert`; now an explicit instantiation of stlport/fable_map.h
 // FABLE_RETAIL_STLP_MAP_ORIGINAL_INSERT_BODY.
-#pragma optimize("y", off)
 #pragma optimize("s", on)
 #include "engine/NUISystem_CUIState.h"
 #define FABLE_RETAIL_STLP_MAP_ORIGINAL_INSERT_BODY

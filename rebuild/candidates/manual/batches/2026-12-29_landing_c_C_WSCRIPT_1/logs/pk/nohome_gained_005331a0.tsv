@@ -1,0 +1,17 @@
+??0C2DVector@@QAE@ABV0@@Z
+??0CRGBColour@@QAE@ABV0@@Z
+??1?$CDefPointer@$$CBVCUIDef@NUISystem@@@@QAE@XZ
+??A?$vector@VCUIStateDef@NUISystem@@V?$allocator@VCUIStateDef@NUISystem@@@std@@@std@@QBEABVCUIStateDef@NUISystem@@I@Z
+??C?$CDefPointer@$$CBVCUIDef@NUISystem@@@@QBEPBVCUIDef@NUISystem@@XZ
+?Get@?$CDefPointer@$$CBVCUIDef@NUISystem@@@@QBEPBVCUIDef@NUISystem@@XZ
+?Initialise@CRGBColour@@QAEXEEEE@Z
+?Release@?$CDefPointer@$$CBVCUIDef@NUISystem@@@@QAEXXZ
+?begin@?$vector@JV?$allocator@J@std@@@std@@QBEPBJXZ
+?begin@?$vector@VCUIStateDef@NUISystem@@V?$allocator@VCUIStateDef@NUISystem@@@std@@@std@@QBEPBVCUIStateDef@NUISystem@@XZ
+??$_Construct@U?$pair@$$CBKVCUIState@NUISystem@@@std@@U12@@std@@YAXPAU?$pair@$$CBKVCUIState@NUISystem@@@0@ABU10@@Z
+??0?$_Rb_tree_iterator@U?$pair@$$CBKVCUIState@NUISystem@@@std@@U?$_Nonconst_traits@U?$pair@$$CBKVCUIState@NUISystem@@@std@@@2@@std@@QAE@ABU01@@Z
+??0?$pair@U?$_Rb_tree_iterator@U?$pair@$$CBKVCUIState@NUISystem@@@std@@U?$_Nonconst_traits@U?$pair@$$CBKVCUIState@NUISystem@@@std@@@2@@std@@_N@std@@QAE@ABU?$_Rb_tree_iterator@U?$pair@$$CBKVCUIState@NUISystem@@@std@@U?$_Nonconst_traits@U?$pair@$$CBKVCUIState@NUISystem@@@std@@@2@@1@AB_N@Z
+??F?$_Rb_tree_iterator@U?$pair@$$CBKVCUIState@NUISystem@@@std@@U?$_Nonconst_traits@U?$pair@$$CBKVCUIState@NUISystem@@@std@@@2@@std@@QAEAAU01@XZ
+??R?$less@K@std@@QBE_NABK0@Z
+?allocate@?$allocator@U?$_Rb_tree_node@U?$pair@$$CBKVCUIState@NUISystem@@@std@@@std@@@std@@QAEPAU?$_Rb_tree_node@U?$pair@$$CBKVCUIState@NUISystem@@@std@@@2@IPBX@Z
+?size@?$vector@VCUIStateDef@NUISystem@@V?$allocator@VCUIStateDef@NUISystem@@@std@@@std@@QBEIXZ

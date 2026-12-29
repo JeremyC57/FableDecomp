@@ -1,0 +1,10 @@
+006b1960	CDefPointeeBase	-	engine/CDefPointeeBase.h:11	-
+006b1960	CDefPointer	-	engine/CDefPointer.h:50	NOT(#ifndef FABLE_RETAIL_DEF_CLASS_BASE) && #ifdef FABLE_RETAIL_CDEFPOINTER_ORIGINAL_COMPLETE_MEMBERS_PASS22
+006b1960	CDefPointer	-	engine/CDefPointer.h:72	NOT(#ifndef FABLE_RETAIL_DEF_CLASS_BASE) && NOT(#ifdef FABLE_RETAIL_CDEFPOINTER_ORIGINAL_COMPLETE_MEMBERS_PASS22)
+006b1960	CSoundDef	156	engine/CSoundDef.h:41	-
+006b1960	CSoundDef	156	engine/_quarantine/CSoundDef.h:13	-
+006b1960	CDefinitionManager	240	engine/CDefinitionManager.h:34	#ifdef FABLE_RETAIL_CDEFINITIONMANAGER
+006b1960	CDefinitionManager	240	engine/CDefinitionManager.h:1033	NOT(#ifdef FABLE_RETAIL_CDEFINITIONMANAGER)
+006b1960	CGameDefinitionManager	-	engine/CGameDefinitionManager.h:26	-
+006b1960	CGameDefinitionManager	-	engine/_quarantine/CGameDefinitionManager.h:12	-
+files 93, local definitions {'with a header': 5}

@@ -1,0 +1,15 @@
+# leaf ?DeleteData@?$CCountedPointer@VCAction@NUISystem@@@@SIXPAX@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	1	-	n	n	??1?$allocator@U?$_List_node@PAVCActionParam@NUISystem@@@std@@@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	20	-	n	n	?deallocate@?$allocator@U?$_List_node@PAVCActionParam@NUISystem@@@std@@@std@@QAEXPAU?$_List_node@PAVCActionParam@NUISystem@@@2@I@Z
+NOADDR	NOADDR	-	-	pickany	1	-	n	n	??1?$allocator@U?$_List_node@J@std@@@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	20	-	n	n	?deallocate@?$allocator@U?$_List_node@J@std@@@std@@QAEXPAU?$_List_node@J@2@I@Z
+NOADDR	NOADDR	-	-	pickany	1	-	n	n	??1?$_STLP_alloc_proxy@PAU?$_List_node@PAVCActionParam@NUISystem@@@std@@U12@V?$allocator@U?$_List_node@PAVCActionParam@NUISystem@@@std@@@2@@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	1	-	n	n	??1?$_STLP_alloc_proxy@PAU?$_List_node@J@std@@U12@V?$allocator@U?$_List_node@J@std@@@2@@std@@QAE@XZ
+EQ	EQ	0042a141	a2,b	pickany	39	39	n	y	?clear@?$_List_base@PAVCActionParam@NUISystem@@V?$allocator@PAVCActionParam@NUISystem@@@std@@@std@@QAEXXZ
+EQ	EQ	0042a168	a2,b,c	pickany	39	39	n	y	?clear@?$_List_base@JV?$allocator@J@std@@@std@@QAEXXZ
+EQ	EQ	0042ab1c	b	pickany	23	23	n	y	??1?$_List_base@PAVCActionParam@NUISystem@@V?$allocator@PAVCActionParam@NUISystem@@@std@@@std@@QAE@XZ
+EQ	EQ	0042ab73	b	pickany	23	23	n	y	??1?$_List_base@JV?$allocator@J@std@@@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	??1?$list@PAVCActionParam@NUISystem@@V?$allocator@PAVCActionParam@NUISystem@@@std@@@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	??1?$list@JV?$allocator@J@std@@@std@@QAE@XZ
+NEQ	NEQ	0053fd00	a,a2,b,c	pickany	20	162	y	y	??1CAction@NUISystem@@QAE@XZ
+EQ	EQ	00428d39	b,c	pickany	28	28	n	n	??_GCAction@NUISystem@@QAEPAXI@Z
