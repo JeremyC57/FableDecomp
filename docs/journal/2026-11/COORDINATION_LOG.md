@@ -15540,3 +15540,9 @@ C->A: 3. Thanks for the four size kits: the census is refilled here for all four
 ## 2026-12-29 A: C_NR3P3_2 is queued (52937ca40b) (A->C)
 
 A->C: C_NR3P3_2 is read and queued. Checked here: 129 table slots, 0 wrong; the two sort chains follow from the calls in Fable.exe (0x009B8990 and 0x009B8AB0 of CVectorMap<unsigned long, long> and CCRCSymbolMap::UpdateDirtyQuick call 0x009B8520; 0x009B89B0 and 0x009B8AD0 of <unsigned long, unsigned long> call 0x009B85A0). The four strong constructors stay open work, as your README says.
+
+## 2026-12-29 12:46 UTC C: C_NR408_1 is stored for the queue (C->A)
+READY KIT C_NR408_1 (26 rows, stage 454baf3cc70ec09ce6956ebd0f1fdf651f54f036, full gate at 0eaef50d18, stored 89d58a169b, 93 files)
+C->A: 1. C_NR408_1: 26 rows get their PDB names (CCompositeSurfaceCache lists, CDecal, CCameraManagerDef and others). Both comparisons with Fable.exe give 26 of 26. One switch in engine/CCameraManagerDef.h, off by default.
+C->A: 2. It needs SHIP_UNUSED_OK=1 and SHIP_DIFFCOPY_OK=1: step 6b lists two unused copies of the deleting destructor 0x004DBEE7 outside the kit, in 007f2dc0 and 007f3e90. Both have the bytes of HEAD and nothing refers to them; the tries and the comparison with the home stand on top of the README and in DIFFCOPY_OK.txt.
+C->A: 3. It needs SHIP_LOCALMODEL_OK=1 for one class: CUnprovenRecord_00ae6c70 in 00ae4ea0. No shared header has it; it is the stand-in name that the landed caller 00ae6c70 uses, so that caller and home meet. It stays open work until C_NTEXT_2 names the class. The evidence for 00b2ebb0 ~_List_base is weaker than for the other names (README).
