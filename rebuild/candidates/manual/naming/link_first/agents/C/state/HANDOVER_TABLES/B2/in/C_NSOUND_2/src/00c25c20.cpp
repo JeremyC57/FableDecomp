@@ -12,26 +12,11 @@
 // The chunk label "CGuiControlListBoxPane::Close" is propagated (0x00C2xxxx module).
 void __cdecl operator delete(void* block);         // 0x00BFE9BC
 
-struct PKCThreadManager {                    // the owned object (landed destructor @ 0x00C354A0)
-    unsigned char _body[0xc];
-    ~PKCThreadManager();                     // 0x00C354A0
-};
-
-struct PKCTimerManager {                           // +0 of the host, 0x14 bytes
-    unsigned char _body[0x14];
-    void InitiateShutdown();                       // 0x00C25A50 ?InitiateShutdown@PKCTimerManager@@QAEXXZ (its defining row)
-};
-
-class CTimerHost {                                 // 0x18 bytes (ctor 0x00C25B10)
-public:
-    PKCTimerManager         m_timers;              // +0x00
-    PKCThreadManager*       m_pThread;             // +0x14
-    ~CTimerHost();
-};
+#include "libpk/PKCTimerManager.h"
 
 CTimerHost::~CTimerHost()
 {
-    m_timers.InitiateShutdown();
+    m_timer.InitiateShutdown();
     PKCThreadManager* thread = m_pThread;   // the pointer held in edi across the destroy chain
     if (thread) {
         thread->~PKCThreadManager();

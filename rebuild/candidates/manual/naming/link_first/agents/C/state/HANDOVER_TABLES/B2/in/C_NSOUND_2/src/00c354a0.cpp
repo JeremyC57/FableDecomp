@@ -10,18 +10,11 @@
 extern "C" __declspec(dllimport) void __stdcall Sleep(unsigned long milliseconds); // IAT 0x0143FE1C = KERNEL32.dll!Sleep
 extern "C" __declspec(dllimport) int __stdcall CloseHandle(void* handle);          // IAT 0x0143FE30 = KERNEL32.dll!CloseHandle
 
-#include "libpk/PKCSemaphore.h"
-
-struct PKCThreadManager {                  // 12 bytes, the object of the constructor 0x00C355E0
-    void* m_pOwner;                        // +0
-    void* m_hThread;                       // +4
-    PKCSemaphore m_event;                  // +8
-    ~PKCThreadManager();
-};
+#include "libpk/PKCThreadManager.h"
 
 PKCThreadManager::~PKCThreadManager()
 {
-    m_event.Wait();
+    m_done.Wait();
     Sleep(0x14);
     CloseHandle(m_hThread);
     m_hThread = 0;

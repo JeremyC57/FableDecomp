@@ -7,9 +7,7 @@
 // No class table is stored, so the worker is a member and not a base. EH state 0 covers the body. The manifest label is propagated.
 #include "libpk/CASyncDecoder.h"
 
-class PKCThreadManager { public:
-    ~PKCThreadManager();                             // 0x00C354A0
-};
+#include "libpk/PKCThreadManager.h"
 
 CASyncDecoder::~CASyncDecoder()
 {

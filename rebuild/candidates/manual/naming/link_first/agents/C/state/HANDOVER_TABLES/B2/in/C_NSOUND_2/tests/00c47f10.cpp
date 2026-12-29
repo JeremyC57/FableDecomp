@@ -18,9 +18,9 @@ class PKCFileManager; class C16BitSamplePtr { public: short* d; long n; C16BitSa
 class CCodaFrame { public: unsigned long channels, samples, valid; short* GetData(); };
 class CPKDecompressedStream { public: long body[5]; CPKDecompressedStream(PKCFileManager*, const unsigned short*, const PKCBufferedReaderParams&); ~CPKDecompressedStream(); long Seek(long, float, long); long GetPosition(); long Read(C16BitSamplePtr*, unsigned long); long GetLength(); long GetUserData(); long GetRate(); long GetChannels(); };
 struct CDecoderCloseReplyMailbox { long ProcessMessage(void* m); }; struct CDecoderSeekReplyMailbox { long ProcessMessage(void* m); }; struct CDecoderReadReplyMailbox { long ProcessMessage(void* m); }; struct CDecoderOpenReplyMailbox { long ProcessMessage(void* m); }; struct CDecoderExitReplyMailbox { long ProcessMessage(void* m); };
-static long g_box[2]; static long g_reply[4]; static long g_pos, g_read, g_ch = 2, g_rate = 44100, g_length = 4, g_seek[3], g_open[5], g_dst[2], g_want; static long g_mem[5];
+static long g_box[5]; static long g_reply[4]; static long g_pos, g_read, g_ch = 2, g_rate = 44100, g_length = 4, g_seek[3], g_open[5], g_dst[2], g_want; static long g_mem[5];
 long CDecoderCloseReplyMailbox::ProcessMessage(void*) { CHECK(this == (void*)g_box); Step("C"); return 0; } long CDecoderExitReplyMailbox::ProcessMessage(void*) { CHECK(this == (void*)(g_box + 1)); Step("E"); return 0; }
-long CDecoderSeekReplyMailbox::ProcessMessage(void* m) { CHECK(this == (void*)g_box); memcpy(g_reply, m, 12); Step("S"); return 0; } long CDecoderReadReplyMailbox::ProcessMessage(void* m) { CHECK(this == (void*)g_box); memcpy(g_reply, m, 12); Step("R"); return 0; } long CDecoderOpenReplyMailbox::ProcessMessage(void* m) { CHECK(this == (void*)g_box); memcpy(g_reply, m, 16); Step("O"); return 0; }
+long CDecoderSeekReplyMailbox::ProcessMessage(void* m) { CHECK(this == (void*)(g_box + 2)); memcpy(g_reply, m, 12); Step("S"); return 0; } long CDecoderReadReplyMailbox::ProcessMessage(void* m) { CHECK(this == (void*)(g_box + 3)); memcpy(g_reply, m, 12); Step("R"); return 0; } long CDecoderOpenReplyMailbox::ProcessMessage(void* m) { CHECK(this == (void*)(g_box + 4)); memcpy(g_reply, m, 16); Step("O"); return 0; }
 void* __cdecl operator new(unsigned int size) { CHECK(size == 0x14); return g_mem; } void __cdecl operator delete(void* p) { if (p) { CHECK(p == g_mem); Step("d"); } }
 CPKDecompressedStream::CPKDecompressedStream(PKCFileManager* o, const unsigned short* n, const PKCBufferedReaderParams& s) { g_open[0] = (long)o; g_open[1] = (long)n; memcpy(g_open + 2, &s, 12); Step("+"); } CPKDecompressedStream::~CPKDecompressedStream() { CHECK(this == (void*)g_mem); Step("-"); }
 long CPKDecompressedStream::Seek(long a, float b, long c) { g_seek[0] = a; g_seek[1] = *(long*)&b; g_seek[2] = c; Step("k"); return 0; } long CPKDecompressedStream::GetPosition() { return g_pos; } long CPKDecompressedStream::GetUserData() { return 99; } long CPKDecompressedStream::GetLength() { return g_length; } long CPKDecompressedStream::GetRate() { return g_rate; } long CPKDecompressedStream::GetChannels() { return g_ch; }
@@ -31,7 +31,7 @@ SOpenArgs& SDecoderMessage::OpenArgs() { return m_open; } CDecoderCloseReplyMail
 static CCodaFrame g_frame; static int g_step; static long g_who[14];
 template<> SDecoderMessage PKCMailbox<SDecoderMessage>::Receive()
 {
-    Throw(); CHECK((long*)this == g_who + 6); static const long type[12] = { 3, 1, 3, 3, 4, 4, 2, 1, 2, 6, 0, 5 }; int k = g_step++;
+    Throw(); CHECK((long*)this == g_who + 6); static const long type[14] = { 3, 1, 3, 3, 4, 4, 2, 1, 1, 1, 2, 6, 0, 5 }; int k = g_step++;
     switch (k) {   // what the message before has done
     case 0: break;
     case 1: ORDER("S"); CHECK(!(g_reply[0] & 0xff)); break;
@@ -41,17 +41,19 @@ template<> SDecoderMessage PKCMailbox<SDecoderMessage>::Receive()
     case 5: ORDER("r~R"); CHECK(g_reply[0] == (long)&g_frame && g_reply[1] == 67 && g_reply[2] == 99 && g_frame.valid == 7 && g_dst[0] == 0x4444 && g_dst[1] == 2 && g_want == 16); g_pos = -1; break;
     case 6: ORDER("R"); CHECK(g_reply[1] == 0 && g_frame.valid == 0); break;
     case 7: ORDER("-dC"); g_ch = 0; break;
-    case 8: ORDER("+-dO"); CHECK(!(g_reply[0] & 0xff)); break;
-    case 9: ORDER("C"); break;
-    case 10: case 11: ORDER(""); break;   // the types 6 and 0 do nothing
+    case 8: ORDER("+-dO"); CHECK(!(g_reply[0] & 0xff)); g_ch = 1; g_rate = 0; break;
+    case 9: ORDER("+-dO"); CHECK(!(g_reply[0] & 0xff)); g_rate = 1; g_length = -1; break;
+    case 10: ORDER("+-dO"); CHECK(!(g_reply[0] & 0xff)); break;
+    case 11: ORDER("C"); break;
+    case 12: case 13: ORDER(""); break;   // the types 6 and 0 do nothing
     default: CHECK(!"asked again after the exit message"); break;
     }
-    SDecoderMessage m(k < 12 ? type[k] : 5); m.m_open.m_opener = (PKCFileManager*)31; m.m_open.m_segment = PKCBufferedReaderParams(32, 33, 34); m.m_open.m_reply = (CDecoderOpenReplyMailbox*)g_box; m.m_closeReply = (CDecoderCloseReplyMailbox*)g_box;
-    m.m_seek.m_mode = 41; m.m_seek.m_amount = 4.5f; m.m_seek.m_userData = 43; m.m_seek.m_reply = (CDecoderSeekReplyMailbox*)g_box; m.m_read.m_frame = &g_frame; m.m_read.m_reply = (CDecoderReadReplyMailbox*)g_box; m.m_exitReply = (CDecoderExitReplyMailbox*)(g_box + 1); return m;
+    SDecoderMessage m(k < 14 ? type[k] : 5); m.m_open.m_opener = (PKCFileManager*)31; m.m_open.m_segment = PKCBufferedReaderParams(32, 33, 34); m.m_open.m_reply = (CDecoderOpenReplyMailbox*)(g_box + 4); m.m_closeReply = (CDecoderCloseReplyMailbox*)g_box;
+    m.m_seek.m_mode = 41; m.m_seek.m_amount = 4.5f; m.m_seek.m_userData = 43; m.m_seek.m_reply = (CDecoderSeekReplyMailbox*)(g_box + 2); m.m_read.m_frame = &g_frame; m.m_read.m_reply = (CDecoderReadReplyMailbox*)(g_box + 3); m.m_exitReply = (CDecoderExitReplyMailbox*)(g_box + 1); return m;
 }
 int main()
 {
-    ((CASyncDecoderWorker*)g_who)->CASyncDecoderWorker::Run(); ORDER("E"); CHECK(g_step == 12); THROWS(((CASyncDecoderWorker*)g_who)->CASyncDecoderWorker::Run()); CHECK(g_step == 12);
+    ((CASyncDecoderWorker*)g_who)->CASyncDecoderWorker::Run(); ORDER("E"); CHECK(g_step == 14); THROWS(((CASyncDecoderWorker*)g_who)->CASyncDecoderWorker::Run()); CHECK(g_step == 14);
     if (g_bad) { printf("00c47f10_TEST FAIL\n"); return 1; }
     printf("00c47f10_TEST PASS\n");
     return 0;

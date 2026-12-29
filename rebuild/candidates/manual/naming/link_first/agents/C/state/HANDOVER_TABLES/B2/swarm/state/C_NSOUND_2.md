@@ -1,3 +1,12 @@
+# C_NSOUND_2 (lane 4, folder lanes/CD2/n2): FINAL AGAIN 29 December 15:25, PREPARED, NOT BUILT. Lands directly after C_NHEAD_3; C_NTEXT_10 has to be on the head too
+Base 4c8d6bf941 plus the two headers of kits that land first. 76 rows, 12 headers (new: PKCStaticQueue.h of C_NTEXT_10 with two switches, PKCThreadManager.h, PKCTimerManager.h), 94 rows run along, 170 in all.
+## Changed since 12:40 (the texts before: n2/b1240)
+- edit6.py: the three answers of the decoder thread once in libpk/CASyncDecoder.h behind FABLE_RETAIL_CASYNCDECODER_REPLIES: src 00c47f10 00c38a40 00c38ac0.
+- edit7.py: PKCThreadManager. 00c355e0 and 00c35510 (with 012143d5 012143e7 012143f2) from C_NSOUND_3, 00c25b10 and 00c11d00 (with 01213262 0121326d and 0121162e 01211639 01211647 01211652 0121165d 01211668) join; src 00c48640 00c48290 00c25c20 00c354a0 on the new headers. Texts keep/ptm/src, tests keep/ptm/tests, made by keep/ptm/gentp.py.
+- tests: 00c355e0 00c35510 00c25b10 00c11d00 new, 00c48640 and 00c47f10 changed. README: the novtable measurement, the thread, the answers, figures. hdr diffs: CASyncDecoder.h changed, PKCThreadManager.h and PKCTimerManager.h new.
+## Results on the final texts (n2/r9.log, r10.log, r11.log, k1.log, k7.log)
+76 of 76 and 94 of 94 EQUAL (copiesonly.py --retail); 76 tests PASS, none links without its object; 56 landed tests of unwind rows PASS; 6b PASS, 0 clashes; class tables PASS, 10 rows; 0 gained copies, 0 wrong access; FullDecomp-B with the two foreign headers: 76 of 76 the same; controls 282 of 293, and 135 of 139 over every place of the eleven changed rows (00c11d00: r11.log, last text of its test). volat 0 and 0, twicebody 0, namepairs only 00c628a0 (C_NHEAD_3). k1.log has the line of 00c11d00 corrected after r11.log, noted in the file.
+# Older text, 12:40
 # C_NSOUND_2 (lane 4, folder lanes/CD2/n2): PREPARED, NOT BUILT. Lands directly after C_NHEAD_3; C_NTEXT_10 has to be on the head too
 Base 4c8d6bf941 (commit.txt) plus two headers of kits that land first, laid into t/ and x/ by remake.sh: libpk/PKCStaticQueue.h (C_NTEXT_10) and libpk/CPKDecompressedStream.h (C_NHEAD_3). 72 rows, 10 headers (the tenth is C_NTEXT_10's PKCStaticQueue.h with two more switches), 83 rows run along (joined.txt), 155 in all. No ticket, no process, no built kit.
 ## Changed since 57bc23204b

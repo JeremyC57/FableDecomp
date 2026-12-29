@@ -1,0 +1,7 @@
+00c11d00 NOT CAUGHT at +1df mov dword ptr [esi + 0x7c4], ebx, displacement
+00c354a0 NOT CAUGHT at +0 push -1, constant
+00c48290 NOT CAUGHT at +0 push -1, constant
+00c47f10 NOT CAUGHT at +113 or ebp, 0xffffffff, constant
+00c47f10 NOT CAUGHT at +2f9 lea ecx, [ecx], displacement
+134 of 139 errors caught; rows 11 without a place 0
+K7DONE

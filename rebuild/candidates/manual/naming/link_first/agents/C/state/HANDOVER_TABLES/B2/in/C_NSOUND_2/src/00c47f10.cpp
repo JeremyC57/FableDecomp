@@ -1,4 +1,4 @@
-// CASyncDecoderWorker::Run() -- the asynchronous decoder thread's request loop: take each 0x40-byte request from the +0x18 mailbox and serve it by type -- (2) close: delete the decoded stream and acknowledge; (3) seek: seek the stream, answer {ok, position, user data} (not ok without a stream or on a negative position); (4) read: read the frame's samples into it through a 16-bit sample cursor, store the count read (0 on error) and answer {frame, position, user data}; (1) open: create the decompressed stream from the request's opener, name and segment, answer {ok, channels, rate, unit size} (deleting the stream when any is invalid); (5) exit: note the reply queue -- until an exit arrives, then acknowledge it
+// CASyncDecoderWorker::Run() -- the asynchronous decoder thread's request loop: take each 0x40-byte request from the +0x18 mailbox and serve it by type -- (2) close: delete the decoded stream and acknowledge; (3) seek: seek the stream, answer {ok, position, loop count} (not ok without a stream or on a negative position); (4) read: read the frame's samples into it through a 16-bit sample cursor, store the count read (0 on error) and answer {frame, position, loop count}; (1) open: create the decompressed stream from the request's opener, name and segment, answer {ok, channels, rate, length} (deleting the stream when any is invalid); (5) exit: note the reply queue -- until an exit arrives, then acknowledge it
 // Leaf: ?Run@CASyncDecoderWorker@@UAEXXZ
 // Naming (R1, 2026-12-24): the self was ?Run@CASyncDecoder@@UAEXXZ.
 // Flags: /EHsc
@@ -30,7 +30,8 @@ void* __cdecl operator new(unsigned int size);              // 0x00BFEA1A
 void __cdecl operator delete(void* block);                  // 0x00BFE9BC
 
 #define FABLE_RETAIL_PKCWIDESTRING_TEXT_OPERATORS
-#include "libpk/CASyncDecoder.h"               // the message, its arguments and the class
+#define FABLE_RETAIL_CASYNCDECODER_REPLIES
+#include "libpk/CASyncDecoder.h"               // the message, its arguments, the answers and the class
 #include "libpk/CPKDecompressedStream.h"       // the stream and C16BitSamplePtr
 
 #define FABLE_RETAIL_CCODAFRAMESTREAMER_PASS23
@@ -43,9 +44,6 @@ struct CDecoderOpenReplyMailbox { long ProcessMessage(void* message); };   // 0x
 struct CDecoderExitReplyMailbox { long ProcessMessage(void* message); };                          // 0x00C48C80
 
 struct SCloseReply { long m_result; };
-struct SSeekReply { bool m_ok; long m_position; long m_userData; };
-struct SReadReply { class CCodaFrame* m_frame; long m_position; long m_userData; };
-struct SOpenReply { bool m_ok; long m_channels; long m_rate; long m_length; };
 struct SExitReply { long m_result; };
 
 void CASyncDecoderWorker::Run()
@@ -72,7 +70,7 @@ void CASyncDecoderWorker::Run()
                 if (position >= 0) {
                     reply.m_ok = true;
                     reply.m_position = position;
-                    reply.m_userData = stream->GetUserData();
+                    reply.m_loopCount = stream->GetUserData();
                     goto send;
                 }
             }
@@ -95,7 +93,7 @@ void CASyncDecoderWorker::Run()
             SReadReply reply;
             reply.m_position = position < 0 ? 0 : position;
             reply.m_frame = args.m_frame;
-            reply.m_userData = stream->GetUserData();
+            reply.m_loopCount = stream->GetUserData();
             args.m_reply->ProcessMessage(&reply);
             break;
         }

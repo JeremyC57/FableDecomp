@@ -1,3 +1,12 @@
+# C_NSOUND_3 (lane 4, folder lanes/CD2/n3): LAST PASS DONE 29 December 15:25 on the final C_NSOUND_2. NOT BUILT, waits for landing
+64 rows (00c355e0 and 00c35510 went to C_NSOUND_2), 16 headers (one new), 228 joined (n3/joined.txt), 292 in all. The texts before this pass: n3/old_pass1.
+## This pass
+w/hdr3.py (run by mkhdr3.py) the three shared descriptions, w/src.py (run by edit3.py) the row texts. PKCBufferedReader.h FABLE_RETAIL_PKCBUFFEREDREADER_MEMBERS; new PKCTRRedblackMap.h; PKCDefaultFileManager.h FABLE_RETAIL_PKCDEFAULTFILEMANAGER_MEMBERS. src 00c1a510 00c1ac40 00c1b200 00c1b250 00c1b470 00c4b270 00c4b300; 00c16c10 and 00c1a510 without noinline / auto_inline; 00c26480 one comment. In 61 tests only the line that fills the stack changed (non-const function pointer).
+rl2.py adds the rows of C_NSOUND_2 whose text there reads a header changed without a switch (00c11d00 00c46f40). oldw.py: CHelper is taken out of its list of old words, six landed tests use that word for a class of their own. chkt.sh is chk.sh with the frozen tree in place of wt_cd2, which is on another head.
+## Results (n3/last3.log, chk6b.log, k1.log)
+64 of 64 EQUAL; exe.py and retail.sh 292 of 292; 61 tests PASS, none links without its object; 231 joined and landed tests PASS; 6b PASS, 0 clashes; class tables PASS, 9 rows; 0 gained copies; controls 891 of 921, 30 with a reason; volat 0 and 0, twicebody 0, namepairs 0; no class stays local that a shared header has. Not run: headtry on a newer head, the build steps below.
+Again: remake.sh, last3.sh (readers, objects, tables, tests, controls), chkt.sh, why.py, rdm.py.
+# Older text, 10:40
 # C_NSOUND_3 (lane 4, folder lanes/CD2/n3): CURED, NOT BUILT (no build: order of the owner). WAITS FOR LANDING, and for main's word on eight header diffs. State 29 December, 10:40
 Base HEAD4 4c8d6bf941 plus the texts of C_NSOUND_2 as they stand since 09:06 (n2/hdr, n2/src). Must land before: C_NHEAD_3, C_NTEXT_10, C_NSOUND_2. Does not depend on C_NMIX_21 (no common row or header). Lands before C_NR407_6 (01211506), C_NSOUND_4, C_NHEAD_1.
 66 rows, 14 shared headers (all exist already), 223 landed rows join (n3/joined.txt), 289 in all. No ticket held, no built kit, no process.

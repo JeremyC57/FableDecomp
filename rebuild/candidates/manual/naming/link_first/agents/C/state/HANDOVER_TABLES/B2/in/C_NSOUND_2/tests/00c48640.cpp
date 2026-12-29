@@ -15,11 +15,13 @@ static char g_log[256]; static void Step(const char* s) { strcat(g_log, s); }
 static long W(const void* p, unsigned offset) { return *(const long*)((const char*)p + offset); }
 static float F(const void* p, unsigned offset) { return *(const float*)((const char*)p + offset); }
 // a callee that throws before the function has set its first exception state: the exception has to come through and nothing may be destroyed
+// the stack below every call of the row's function is filled with 0x5A: a start value that it does not store is noticed
+static char g_dirt; static void FillStack() { char b[4096]; memset(b, 0x5a, sizeof b); g_dirt = b[77]; } static void (*g_fill)() = FillStack;
 static int g_throw; static void Throw() { if (g_throw) { g_throw = 0; throw 1; } }
 #define THROWS(call) do { int caught = 0; g_log[0] = 0; g_throw = 1; try { call; } catch (int) { caught = 1; } CHECK(caught && !g_throw); ORDER(""); } while (0)
 #include <new>
-struct SThreadParams_00c355e0 { long a, b; }; struct CWorkerThread_00c355e0 { CWorkerThread_00c355e0(void* owner, const SThreadParams_00c355e0* p); };
-static void* g_owner; static long g_p[2]; static int g_fail; static long g_mem[3]; static unsigned g_size; CWorkerThread_00c355e0::CWorkerThread_00c355e0(void* owner, const SThreadParams_00c355e0* p) { CHECK(this == (void*)g_mem); g_owner = owner; g_p[0] = p->a; g_p[1] = p->b; Step("t"); }
+struct PKCThreadParams { unsigned long a; long b; }; class PKCThreadManager { public: PKCThreadManager(void* owner, const PKCThreadParams* p); };
+static void* g_owner; static long g_p[2]; static int g_fail; static long g_mem[3]; static unsigned g_size; PKCThreadManager::PKCThreadManager(void* owner, const PKCThreadParams* p) { CHECK(this == (void*)g_mem); g_owner = owner; g_p[0] = p->a; g_p[1] = p->b; Step("t"); }
 void* __cdecl operator new(unsigned int size) { g_size = size; Step("n"); return g_fail ? 0 : g_mem; } void __cdecl operator delete(void*) { }
 static char g_empty[1]; char* _afxPchNil = g_empty; static char g_line[400]; static int g_hooks, g_breaks, g_freed;
 class CString { public: char* m_pchData; CString() : m_pchData(_afxPchNil) { } ~CString(); CString& __fastcall operator<<(const char* text); CString& __fastcall operator<<(long value); CString& __fastcall operator<<(unsigned long value); };
@@ -41,8 +43,8 @@ static const void* g_w; CASyncDecoderWorker::CASyncDecoderWorker() : m_queue(1),
 static int g_runs; void CASyncDecoderWorker::Run() { ++g_runs; }
 int main()
 {
-    long raw[16]; memset(raw, 0x55, sizeof raw); void* p = new (raw) CASyncDecoder; ORDER("wnt"); CHECK(p == raw && g_w == raw && raw[14] == (long)g_mem && g_size == 12 && g_owner == raw && g_p[0] == 0x3000 && g_p[1] == 0 && !g_breaks); CHECK(raw[0] == 0x55555555); CHECK(raw[15] == 0x55555555);   // the word behind the object
-    g_fail = 1; new (raw) CASyncDecoder; ORDER("wn"); CHECK(raw[14] == 0 && g_hooks == 1 && g_breaks == 1); CHECK(!strcmp(g_line, ".\\CASyncDecoder.cpp(193) : EMEM\n")); THROWS(new (raw) CASyncDecoder);
+    long raw[16]; memset(raw, 0x55, sizeof raw); g_fill(); void* p = new (raw) CASyncDecoder; ORDER("wnt"); CHECK(p == raw && g_w == raw && raw[14] == (long)g_mem && g_size == 12 && g_owner == raw && g_p[0] == 0x3000 && g_p[1] == 0 && !g_breaks); CHECK(raw[0] == 0x55555555); CHECK(raw[15] == 0x55555555);   // the word behind the object
+    g_fail = 1; g_fill(); new (raw) CASyncDecoder; ORDER("wn"); CHECK(raw[14] == 0 && g_hooks == 1 && g_breaks == 1); CHECK(!strcmp(g_line, ".\\CASyncDecoder.cpp(193) : EMEM\n")); THROWS(new (raw) CASyncDecoder);
     if (g_bad) { printf("00c48640_TEST FAIL\n"); return 1; }
     printf("00c48640_TEST PASS\n");
     return 0;

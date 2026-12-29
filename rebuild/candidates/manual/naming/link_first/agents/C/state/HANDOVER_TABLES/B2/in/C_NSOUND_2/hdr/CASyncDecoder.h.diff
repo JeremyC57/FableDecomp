@@ -66,7 +66,7 @@
  #endif
  };
  struct SSeekArgs { long m_mode; float m_amount; long m_userData; CDecoderSeekReplyMailbox* m_reply; };
-@@ -56,27 +58,41 @@
+@@ -56,27 +58,47 @@
  #ifdef FABLE_RETAIL_SDECODERMESSAGE_DTOR_DECL
      ~SDecoderMessage();                                      // 0x00C48740
  #endif
@@ -94,6 +94,12 @@
 -    unsigned char m_queue[0x14];                             // +0x04, PKCStaticQueue<SDecoderMessage>
 -    CDecoderRequestMailbox m_requests;                       // +0x18
 -    void* m_pThread;                                         // +0x38
++#ifdef FABLE_RETAIL_CASYNCDECODER_REPLIES
++// Opt-in for rows 0x00C47F10 (the decoder thread writes them) and 0x00C38A40 / 0x00C38AC0 (the instance reads them): the answers, each through its request's m_reply.
++struct SOpenReply { bool m_ok; long m_channels; long m_rate; long m_length; };   // 0x10 bytes; the length in frames
++struct SSeekReply { bool m_ok; long m_position; long m_loopCount; };             // 0x0C bytes; the position in frames, the loops that are left
++struct SReadReply { CCodaFrame* m_frame; long m_position; long m_loopCount; };   // 0x0C bytes; the same two words after the read
++#endif
 +class CASyncDecoderWorker {                                  // 0x38 bytes, class table 0x012B8034 with one slot: everything but the thread
 +public:
 +    CASyncDecoderWorker();                                   // 0x00C485E0

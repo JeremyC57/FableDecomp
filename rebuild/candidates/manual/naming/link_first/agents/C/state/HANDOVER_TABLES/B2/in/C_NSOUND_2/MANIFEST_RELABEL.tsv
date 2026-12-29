@@ -9,9 +9,12 @@ address	module	name	manifest_name_now	manifest_module_now
 00c16950	PKCWideString	operator=	operator=	CIntelligentPointer<CThingCreatureBase>
 00c169d0	PKCAutoDeleteArray<unsigned short>	Resize	CDefStringWide_ReserveCapacity	_global
 00c16b10	PKCAutoDeleteArray<unsigned short>	operator[]	CDefString_GetBuffer	_global
+00c25b10	CTimerHost	CTimerHost	CTimerHost	CTimerHost
 00c2d260	CInstanceManager	UseInstance	UseInstance	CInstanceManager
 00c2d2f0	CInstanceManager	CInstanceManager	CInstanceManager	CInstanceManager
 00c354a0	PKCThreadManager	~PKCThreadManager	~CInputObject_00c48290	CInputObject_00c48290
+00c35510	_global	PKCThreadProc	ThreadManager_ValidateAndProcess	_global
+00c355e0	PKCThreadManager	PKCThreadManager	CWorkerThread_00c355e0	CWorkerThread_00c355e0
 00c38510	CSoundAtmosChannel	GetGain	GetValue	CRampedParamOwner_00c38510
 00c38830	CInstance	IsFinished	operator()	CAnimFilterNoGroup
 00c38840	CInstance	IsIdle	operator()	CAnimFilterNoGroup

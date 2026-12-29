@@ -10,6 +10,8 @@ address	field	old	new
 00c169d0	name	_global::CDefStringWide_ReserveCapacity	PKCAutoDeleteArray<unsigned short>::Resize
 00c16b10	name	_global::CDefString_GetBuffer	PKCAutoDeleteArray<unsigned short>::operator[]
 00c354a0	name	CInputObject_00c48290::~CInputObject_00c48290	PKCThreadManager::~PKCThreadManager
+00c35510	name	_global::ThreadManager_ValidateAndProcess	_global::PKCThreadProc
+00c355e0	name	CWorkerThread_00c355e0::CWorkerThread_00c355e0	PKCThreadManager::PKCThreadManager
 00c38510	name	CRampedParamOwner_00c38510::GetValue	CSoundAtmosChannel::GetGain
 00c38830	name	CAnimFilterNoGroup::operator()	CInstance::IsFinished
 00c38840	name	CAnimFilterNoGroup::operator()	CInstance::IsIdle

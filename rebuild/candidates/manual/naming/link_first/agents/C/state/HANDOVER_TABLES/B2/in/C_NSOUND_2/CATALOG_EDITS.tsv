@@ -10,6 +10,7 @@ address	field	old	new
 00c169d0	Module	PKCAutoDeleteArray	PKCAutoDeleteArray<unsigned short>
 00c16b10	Module	PKCAutoDeleteArray	PKCAutoDeleteArray<unsigned short>
 00c354a0	Module	_unattributed	PKCThreadManager
+00c35510	Module	_unattributed	_global
 00c38510	Module	CRampedParamOwner_00c38510	CSoundAtmosChannel
 00c38830	Module	CAnimFilterNoGroup	CInstance
 00c38840	Module	CAnimFilterNoGroup	CInstance

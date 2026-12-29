@@ -3,8 +3,11 @@ caller	home	name used	name of the home	later kit
 00c16900	01211d5a	__ehhandler$??0PKCWideString@@QAE@ABV0@@Z	None	none yet
 00c169d0	01211d08	__ehhandler$?Resize@?$PKCAutoDeleteArray@G@@QAEXK@Z	None	none yet
 00c16b10	01211d28	__ehhandler$??A?$PKCAutoDeleteArray@G@@QAEAAGK@Z	None	none yet
+00c25b10	01213275	__ehhandler$??0CTimerHost@@QAE@MJPAUPKCTimerTarget@@PBUPKCThreadParams@@@Z	None	none yet
 00c2d2f0	01213ae7	__ehhandler$??0CInstanceManager@@QAE@PAVPKCFileManager@@ABUPKCBufferedReaderParams@@KKKM@Z	None	none yet
 00c354a0	012143cb	__ehhandler$??1PKCThreadManager@@QAE@XZ	None	none yet
+00c35510	012143dd	__ehhandler$?PKCThreadProc@@YGKPAX@Z	None	none yet
+00c355e0	012143fa	__ehhandler$??0PKCThreadManager@@QAE@PAXPBUPKCThreadParams@@@Z	None	none yet
 00c47f10	00c628a0	?GetLength@CPKDecompressedStream@@QAEJXZ	?ForwardToMemberVirtualIfSet_00c628a0@CAIBrain@@QAEHXZ	none yet
 00c47f10	01215939	__ehhandler$?Run@CASyncDecoderWorker@@UAEXXZ	None	none yet
 00c48220	01215956	__ehhandler$??1CASyncDecoderWorker@@QAE@XZ	None	none yet
