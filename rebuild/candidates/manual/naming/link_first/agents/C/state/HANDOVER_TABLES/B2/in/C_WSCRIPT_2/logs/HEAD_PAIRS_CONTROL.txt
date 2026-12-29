@@ -1,0 +1,28 @@
+== 1. the kit
+HEAD pairs let through: 1 (1 names, 1 rows)
+the line lets the kit through
+exit 0
+artificial: the copy of ?_M_create_node@?$_Rb_tree@JU?$pair@$$CBJVCCharString@@@std@@U?$_Select1st@U?$pair@$$CBJVCCharString@@@std@@@2@U?$less@J@2@V?$allocator@U?$pair@$$CBJVCCharString@@@std@@@2@@std@@IAEPAU?$_Rb_tree_node@U?$pair@$$CBJVCCharString@@@std@@@2@ABU?$pair@$$CBJVCCharString@@@2@@Z is strong in one object
+== 2. the same kit with one artificial new pair
+NEW PAIR, not at HEAD: ?_M_create_node@?$_Rb_tree@JU?$pair@$$CBJVCCharString@@@std@@U?$_Select1st@U?$pair@$$CBJVCCharString@@@std@@@2 | home 00466255, pickany | row 00472a05, copy strong
+HEADPAIRS STOP 1 pairs that HEAD does not have
+STOP clash: 0 pairs expected, or only pairs that HEAD has
+exit 1
+== 3. the comparison alone, one line of the new output changed
+-- another row
+NEW PAIR, not at HEAD: ?IsAbilityAvailable@CTCInventoryAbilities@@QBE_NW4EHeroAbility@@@Z | home 005edf08, strong | row 0042b98b, copy pickany
+HEADPAIRS STOP 1 pairs that HEAD does not have
+-- another selection of the copy
+NEW PAIR, not at HEAD: ?IsAbilityAvailable@CTCInventoryAbilities@@QBE_NW4EHeroAbility@@@Z | home 005edf08, strong | row 005f6bd6, copy strong
+HEADPAIRS STOP 1 pairs that HEAD does not have
+-- another selection of the home
+NEW PAIR, not at HEAD: ?IsAbilityAvailable@CTCInventoryAbilities@@QBE_NW4EHeroAbility@@@Z | home 005edf08, pickany | row 005f6bd6, copy pickany
+HEADPAIRS STOP 1 pairs that HEAD does not have
+-- another home
+NEW PAIR, not at HEAD: ?IsAbilityAvailable@CTCInventoryAbilities@@QBE_NW4EHeroAbility@@@Z | home 00400000, strong | row 005f6bd6, copy pickany
+HEADPAIRS STOP 1 pairs that HEAD does not have
+-- another name
+NEW PAIR, not at HEAD: ?XIsAbilityAvailable@CTCInventoryAbilities@@QBE_NW4EHeroAbility@@@Z | home 005edf08, strong | row 005f6bd6, copy pickany
+HEADPAIRS STOP 1 pairs that HEAD does not have
+-- a line that is not understood
+HEADPAIRS STOP the check on the new objects line not understood: text that is not understood

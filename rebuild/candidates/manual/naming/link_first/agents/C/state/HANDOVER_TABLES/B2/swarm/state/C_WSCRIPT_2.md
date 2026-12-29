@@ -1,4 +1,4 @@
-# C_WSCRIPT_2 (lane 3): PREPARED, ready to build. Head 6f19eb851eb0bf7470078f5765cf411b5f55a728 (29 December)
+# C_WSCRIPT_2 (lane 3): BUILT 29 December 02:53, see the end. Head 6f19eb851eb0bf7470078f5765cf411b5f55a728 (29 December)
 S=SCRATCH ; L=$S/lanes/CB3
 - Input `$L/in/C_WSCRIPT_2`: 90 src, 90 tests (all new), no header, 29 lines in CATALOG_EDITS.tsv (/d2inlS20), HAND.tsv and HOME_CHANGE.tsv empty, hand_fix.py (drops the line of the unnamed namespace), CONTROL.tsv, logs/. README `$L/sh2/README_C_WSCRIPT_2.md`, only BASESHA and GATEDSHA open.
 - Taken out (BACK.tsv, finished texts and tests in `$L/ws2/later`): 004313e9 (C_NCURE_18), 005808a0 00580d21 (C_NCURE_7), 00cd3a16 (after a cure of 00cbfb7d). Reason: step 6b, used copies outside the kit that differ from these homes.
@@ -19,3 +19,7 @@ S=SCRATCH ; L=$S/lanes/CB3
 - All five faults of the checker were true and are cured, and two more of the same kind: 004e5ba7 (CCompareDefString is in engine/CFireEffectCreationSet.h) and an unused CTBaseSingleton in 005958f5. 0057b783 takes all classes from shared headers but CTCHeroStats. Texts and old texts: `$L/ws2/fin/src`, `$L/ws2/fin/old`; 22 rows changed (ws2/fin/changed.txt).
 - Checks again on all 90 rows (ws2/fin/go4.sh: ws2/vtpre4.log, go3.sh outputs, ws2/rt4.log): same numbers as above; error control of the 22 rows as before (334 / 333).
 - Build: ws2/fin/wait.sh waits for the ticket and starts sh2/afterws2.sh; log ws2/fin/wait.log.
+- Build 1 (01:54 to 02:20) went through, but KIT.pk5.txt had 10 NEQ-CHANGED lines: unused copies of header inlines (0x0041C7C0, 0x0041C830, 0x00C25860) that differ from their homes at HEAD and differed in another way in the kit; step 5 of the gate counts these as gained. Cured, not booked: `optimize("s", on)` stands after the includes in ten rows, 007bc004 has the three CROSS switches of 00c25860. Unused copies that differ: 18 -> 2 (HasTC in 0057b783 005bf32d, as at HEAD). For later kits: look at pk5 on trial objects, uckpre does not show changed debts.
+- **BUILT (build 2, 02:27 to 02:53). Stage sha 2c2be53a1f621669c1414efbb15a3d7ef9090bae, 180 files, 90 rows, base 6f19eb851e.** pk5 0 findings, pre-check PASS, 6b 0 clashes and 1 HEAD debt, 90 tests PASS, retail.tsv 90 EQUAL, close sh2/close_C_WSCRIPT_2.out, readaid swarm/state/C_WSCRIPT_2.readaid.txt.
+- exekit rc 1: one NAME line, 007884f5, `STrapReset` of the unnamed namespace (its hash comes from the file path; address 013badfc is right, bytes equal). README says so; main decides.
+- Do not touch the kit folder, lanes/CB3/b/C_WSCRIPT_2, runb_C_WSCRIPT_2 until it has landed. Next: main reads, gate.
