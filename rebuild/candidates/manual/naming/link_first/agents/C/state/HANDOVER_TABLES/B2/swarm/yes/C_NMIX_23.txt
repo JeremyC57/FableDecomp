@@ -1,0 +1,1 @@
+11:42 main: COORDINATOR: first parameter of 0088bac0 (EScriptAIPriority in the PDBs, long at HEAD) changes together with 008326a0 in this kit.
