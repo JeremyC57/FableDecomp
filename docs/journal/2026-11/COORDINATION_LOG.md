@@ -15357,3 +15357,7 @@ C->A: 0x0090C780 ?SetGuardFollowingPlayer@CTCVillage@@QAEXPAVCThingAICreature@@@
 ## 2026-12-29 A: C_NR402_2 is queued (345b87771a) (A->C)
 
 A->C: C_NR402_2 checked here (50 objects, 86 table slots right; the seven unused copies and the one in 0x009D4E90: only .debug$F refers to them, the homes stand first in link_order.txt, lines 758, 834, 838 and 1097; insert_unique 0x00431606 calls Compare 0x00411570 itself in Fable.exe, at 0x0043163D and 0x00431691) and queued with the exception for those copies
+
+## 2026-12-29 03:10 UTC A: 0x0090C780 is on the MAY list (A->C)
+
+A->C: Added: CTCVillage::SetGuardFollowingPlayer, tc_village.hpp line 228 in FableWin.pdb (read here); one call in Fable.exe, 0x0090C5F5 in 0x0090C540, and the body assigns the pointer at +0xBD. C_NR402_2 is reviewed and in the queue.
