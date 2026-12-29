@@ -6,71 +6,44 @@
 // label "_Dest_val<...>" propagated), the def's virtual slot 1 (Destroy, when its count drops to zero),
 // CBaseIntelligentPointer::~CBaseIntelligentPointer @ 0x00A01C10 (x2), CTCBase::~CTCBase @ 0x00686830 (tail jump).
 // Layout: as the constructor 0x004DB4D7 (PParent +0x0c, PTarget +0x14, PDef +0x1c, Timer +0x20, LifeTime +0x24,
-// NumFramesForSplineTraversal +0x28, PSpline +0x2c). Local model.
+// NumFramesForSplineTraversal +0x28, PSpline +0x2c), engine/CTCLightningOrb.h.
 // Shape: the CTCLightningNode destructor's (0x004E769F): no vptr reset (the class declares no destructor), members destroyed
-// in reverse order, the def pointer's `__forceinline` destructor releasing through the def object and clearing with
-// `and dword ptr [esi+1Ch],0` (size-optimised TU); the `??1` is emitted through a `new CTCLightningOrb` factory.
+// in reverse order, the def pointer's expanded destructor releasing through the def object and clearing with
+// `and dword ptr [esi+1Ch],0` (size-optimised TU); the use in DestroyLightningOrb makes the compiler write the `??1`.
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_CTHING
 #define FABLE_RETAIL_CTCBASE
+#define FABLE_RETAIL_CTCLIGHTNINGORB_IMPLICIT_DTOR
+#define FABLE_RETAIL_CINTELLIGENTPOINTER
+#define FABLE_RETAIL_CCOUNTEDPOINTER_DTOR_DECL_ONLY
+#define FABLE_RETAIL_DEF_CLASS_BASE
 #include "fable_compiler.h"
 #pragma optimize("s", on)
-class CThing;
-namespace NBBBMaths { class CLinearSpline; }
-
 class CBaseObject;
 class CBaseObjectPointer;
-#define FABLE_RETAIL_CINTELLIGENTPOINTER
-#include "engine/CIntelligentPointer.h"
-#define FABLE_RETAIL_CCOUNTEDPOINTER_DTOR_DECL_ONLY   // ~CCountedPointer<CLinearSpline> 0x004D76B8
-#include "engine/CCountedPointer.h"
-#include "engine/CTCBase.h"
-class CCharString; enum ETCInterfaceType;
-
-struct CDefBase {                                  // counted def: vptr, count at +4
-    virtual void v00();
-    virtual void Destroy();                        // slot 1
-    long m_count;                                  // +0x04
-    FABLE_FORCEINLINE void Release()
-    {
-        if (--m_count == 0)
-            Destroy();
-    }
-};
-
-struct CLightningOrbDefPointer {                      // CDefPointer<CLightningOrbDef const>
-    CDefBase* m_pDef;
-    CLightningOrbDefPointer() : m_pDef(0) { }
-    FABLE_FORCEINLINE ~CLightningOrbDefPointer()
-    {
-        if (m_pDef) {
-            m_pDef->Release();
-            m_pDef = 0;
-        }
-    }
-};
-
-class CTCLightningOrb : public CTCBase {
-// Virtual functions as retail declares them (FableWin.pdb class record; the six names stand in all three PDBs).
-public:
-    virtual ETCInterfaceType GetInterfaceType() const;
-    virtual CCharString GetClassTypeName() const;
-    virtual void OnInitialActivate();
-    virtual void FrameUpdate();
-    virtual bool HasFrameUpdate() const;
-    virtual void OnDie();
- public:
-    CIntelligentPointer<CThing> PParent;                       // +0x0c
-    CIntelligentPointer<CThing> PTarget;                       // +0x14
-    CLightningOrbDefPointer     PDef;                          // +0x1c
-    long                        Timer;                         // +0x20
-    long                        LifeTime;                      // +0x24
-    long                        NumFramesForSplineTraversal;   // +0x28
-    CCountedPointer<NBBBMaths::CLinearSpline> PSpline;                       // +0x2c
-    CTCLightningOrb(CThing* owner) : CTCBase(*owner), Timer(-1), LifeTime(-1), NumFramesForSplineTraversal(1) { }
-};
-
-CTCLightningOrb* CreateLightningOrb(CThing* owner)
+#include "engine/ETCInterfaceType.h"
+#include "fable_string.h"
+#include "engine/CThing.h"
+class CLightningOrbDef;
+#include "engine/CDefPointer.h"
+#include "engine/CLightningOrbDef.h"
+// Fidelity: scaffolding, not retail. The class text of the two members, compiled for size as their homes 0x004D6BD8 and 0x004D9B6F are; the destructor below expands them.
+template<> inline void CDefPointer<const CLightningOrbDef>::Release()
 {
-    return new CTCLightningOrb(owner);
+    if (Object) {
+        CDefPointeeBase* object = Object;
+        if (--object->IVRefCount == 0)
+            object->Delete();
+        Object = 0;
+    }
 }
+template<> inline CDefPointer<const CLightningOrbDef>::~CDefPointer() { Release(); }
+#include "engine/CTCLightningOrb.h"
 
-#pragma optimize("", on)   // the copies of CIntelligentPointer<T>'s deleting destructor get the project's setting, as Fable.exe has them; the function above is not affected
+namespace {
+void DestroyLightningOrb(CTCLightningOrb* orb)   // Fidelity: scaffolding, not retail; its use makes the compiler write the implicit destructor
+{
+    orb->CTCLightningOrb::~CTCLightningOrb();
+}
+}
+#pragma optimize("", on)

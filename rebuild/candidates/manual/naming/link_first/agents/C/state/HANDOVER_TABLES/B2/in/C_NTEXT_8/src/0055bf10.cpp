@@ -1,6 +1,7 @@
 // Leaf: ?UpdateHovering@CHoverable@NUISystem@@MAEXXZ
 // NUISystem::CHoverable::UpdateHovering() -- per-frame hover tracking: read the mouse box from the front end, and when this component becomes hovered (and no other component claims the mouse) unhover every lower-priority hovered component, mark this one hovered and append it to the global hover list; unhover it when the mouse leaves
 // Retail: Fable.exe (TLC, VC7.1) @ 0x0055BF10, 594 bytes.
+#define FABLE_RETAIL_CHOVERABLE_ISANYALREADYHOVERED_DECL
 #define FABLE_RETAIL_STLP_LIST
 #define FABLE_RETAIL_CMANAGER_GETMOUSECURSOR
 #define FABLE_RETAIL_CMANAGER_GETRESTORING
@@ -9,24 +10,9 @@
 #include "engine/C2DVector.h"
 #include "engine/C2DBoxI.h"
 #include "engine/NUISystem_CManager.h"
-#include "engine/NUISystem_CChangingStateComponent.h"
+#include "engine/NUISystem_CClickable.h"
 
 namespace NUISystem {
-// engine/NUISystem_CClickable.h declares the class without GIsAnyAlreadyHovered 0x0055BB40; the rest is as there.
-class CHoverable : public CChangingStateComponent {
-public:
-    virtual ~CHoverable();
-    virtual void RemoveFromHoveredList();              // slot 133 (+0x214)
-protected:
-    virtual bool IsHovered(C2DBoxI& mouse) const;      // slot 142 (+0x238)
-    virtual void OnHovered();                          // slot 143 (+0x23C)
-    virtual void OnUnhovered();                        // slot 144 (+0x240)
-    virtual void UpdateHovering();                     // slot 145 (+0x244)
-    static bool __fastcall GIsAnyAlreadyHovered(C2DBoxI& mouse, CComponent* component);   // 0x0055BB40
-    long StateBeforeHovered;                           // +0x15C
-    bool WasHovered;                                   // +0x160
-    static std::list<CHoverable*> GAlreadyHovered;     // 0x013B8AD4
-};
 
 void CHoverable::UpdateHovering()
 {

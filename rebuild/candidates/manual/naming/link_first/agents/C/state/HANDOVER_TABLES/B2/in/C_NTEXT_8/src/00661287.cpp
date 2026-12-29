@@ -15,39 +15,19 @@
 // makes the by-value result go through the hidden pointer (an aggregate would come back in eax); the hidden result
 // pointer is parked in esi and returned in eax.
 // EBP frame kept as in the rest of this module (optimize("y", off)).
+#define FABLE_RETAIL_STLP_BACK_INSERTER
+#include "rebuild_abi.h"
+#include "stlport/fable_containers.h"
+#include "stlport/fable_map.h"
 #pragma optimize("y", off)
 #pragma optimize("s", on)
-
+typedef std::set<long>::iterator CSetIterator;
+typedef std::back_insert_iterator<std::vector<long> > CVectorInserter;
 namespace std {
-
-struct __false_type { __false_type() { } };
-
-struct _Rb_tree_node_base;
-template <class T> struct _Const_traits { };            // the iterator of a set is its const_iterator (STLport 4.6 stl/_set.h)
-template <class T, class Traits> struct _Rb_tree_iterator {           // one node pointer
-    _Rb_tree_node_base* _M_node;
-    _Rb_tree_iterator() { }
-    _Rb_tree_iterator(_Rb_tree_node_base* x) : _M_node(x) { }
-};
-
-template <class T> class allocator;
-template <class T, class A = allocator<T> > class vector { public:
-    T* _M_start;
-    T* _M_finish;
-    T* _M_end_of_storage;
-};
-
-template <class C> class back_insert_iterator { public:
-    C* container;
-    explicit back_insert_iterator(C& x) : container(&x) { }
-};
-
-template <class I, class O> O __fastcall __copy_aux(I first, I last, O result, const __false_type& tag);   // 0x0066124B
-
-template <class I, class O> O __fastcall copy(I first, I last, O result)
+template <class I, class O> O FABLE_FASTCALL __copy_aux(I first, I last, O result, const __false_type&);   // 0x0066124B
+template <class I, class O> O FABLE_FASTCALL copy(I first, I last, O result)
 {
     return __copy_aux(first, last, result, __false_type());
 }
-
 }
-template std::back_insert_iterator<std::vector<long> > __fastcall std::copy(std::_Rb_tree_iterator<long, std::_Const_traits<long> >, std::_Rb_tree_iterator<long, std::_Const_traits<long> >, std::back_insert_iterator<std::vector<long> >);
+template CVectorInserter FABLE_FASTCALL std::copy(CSetIterator, CSetIterator, CVectorInserter);

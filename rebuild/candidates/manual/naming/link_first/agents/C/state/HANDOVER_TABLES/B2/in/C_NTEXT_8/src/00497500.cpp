@@ -12,13 +12,8 @@
 // Label correction: catalogued as `CWideString_PartitionWithMedian`; the body is STLport `__linear_insert`.
 #include <string.h>                                 // _wcsicmp @ 0x00F3FB84 (CRT)
 
-class CWideString { public:
-    void* PStringData;
-    CWideString(const CWideString& other);              // 0x0099B720
-    ~CWideString();                                     // 0x0099B510
-    const CWideString& operator=(const CWideString& other);   // 0x0099B7D0
-    const wchar_t* GetAsCharArray() const;                    // 0x0099AF10
-};
+#define FABLE_RETAIL_CWIDESTRING
+#include "fable_string.h"
 
 namespace NGameComponentHelpers {
 class CCaseInsensitiveStringCompare { public:

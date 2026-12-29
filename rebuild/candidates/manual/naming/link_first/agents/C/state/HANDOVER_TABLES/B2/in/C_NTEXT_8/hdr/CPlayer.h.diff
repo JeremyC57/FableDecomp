@@ -1,6 +1,19 @@
 --- a/rebuild/include/engine/CPlayer.h
 +++ b/rebuild/include/engine/CPlayer.h
-@@ -680,6 +680,11 @@
+@@ -270,6 +270,12 @@
+     void SpecialAbilityUnfreezeControls();                       // 0x00487150
+     void SpecialAbilityFreezeControls();                         // 0x00487170
+ #endif
++#ifdef FABLE_RETAIL_CPLAYER_INITMODES_DECL
++    // Opt-in (row 0x00636E50): ?InitModes@CPlayer@@AAEXXZ (private), in all three PDBs. Declaration only.
++private:
++    void InitModes();                                            // 0x00636E50
++public:
++#endif
+ #ifdef FABLE_RETAIL_CPLAYER_SETUPCONTROLSBASEDONAGGRESSIVEMODE
+     // NF79 opt-in (row 0x00487DE0): Ego_r.pdb ?SetUpControlsBasedOnAggressiveMode@CPlayer@@AAEXXZ (private; callers SetAggressiveMode
+     // 0x00487EB0 / ToggleAggressiveMode 0x00487E90). Declaration only.
+@@ -680,6 +686,11 @@
      bool                                                         KeepAbilitiesDuringCutscenes; // +0x224
      unsigned char                                                _pad_0x225[0x3]; // +0x225
      long                                                         JoystickDeviceNumber; // +0x228

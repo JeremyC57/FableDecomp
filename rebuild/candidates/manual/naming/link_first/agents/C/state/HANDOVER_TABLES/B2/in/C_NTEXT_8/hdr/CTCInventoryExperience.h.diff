@@ -1,0 +1,15 @@
+--- a/rebuild/include/engine/CTCInventoryExperience.h
++++ b/rebuild/include/engine/CTCInventoryExperience.h
+@@ -341,6 +341,12 @@
+     void ResetStatIndicatorValues();  // 0x0056E5AB
+ public:
+ #endif // FABLE_RETAIL_CTCINVENTORYEXPERIENCE_VSLOTS3
++#ifdef FABLE_RETAIL_CTCINVENTORYEXPERIENCE_STATINDICATOR_DECL
++    // Opt-in (rows 0x0056E5CA, 0x0056EC8C, 0x0056ECCB): ?IncrementStatIndicator@ and ?DecrementStatIndicator@CTCInventoryExperience@@QAEXXZ, in all three PDBs. Declarations only.
++public:
++    void IncrementStatIndicator();                                         // 0x0056E5CA
++    void DecrementStatIndicator();                                         // 0x0056E5DE
++#endif
+ #ifdef FABLE_RETAIL_CTCINVENTORYEXPERIENCE_HISCREEN
+ // agentFAM13 (2026-11-12): the NHeroInformationScreens::CBase overrides this declaration lacks (the secondary vtable at +0x130,
+ // slots 0 GetScreenName / 1 GetPlayerMode / 2 GetScreenType / 3 IsInventoryScreen, engine/NHeroInformationScreens_CBase.h);

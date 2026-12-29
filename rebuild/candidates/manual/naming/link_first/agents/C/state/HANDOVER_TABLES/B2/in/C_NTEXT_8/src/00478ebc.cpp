@@ -6,25 +6,12 @@
 #define FABLE_RETAIL_DEF_CLASS_BASE
 #define FABLE_RETAIL_CABILITYTRACKLEVELDEF_VIRTUALS
 #define FABLE_RETAIL_CABILITYTRACKLEVELDEF_COPY_CTOR_DECL
+#define FABLE_RETAIL_STLP_UNINIT_FILL_N_FORCEINLINE
+#define FABLE_RETAIL_STLP_UNINITIALIZED_FILL_N_NOINLINE
+#define FABLE_RETAIL_QUICK_MENU_PAIR_CONSTRUCT_PASS27
 #include "fable_compiler.h"
+#include "rebuild_abi.h"
+#include "stlport/fable_containers.h"
 #include "engine/CAbilityTrackLevelDef.h"
 #pragma optimize("s", on)
-inline void* __cdecl operator new(unsigned int, void* p) { return p; }
-namespace std {
-struct __false_type { __false_type() { } };
-template <class _T1, class _T2> FABLE_FORCEINLINE void _Construct(_T1* __p, const _T2& __val) { new (__p) _T1(__val); }
-template <class _ForwardIter, class _Size, class _Tp>
-FABLE_FORCEINLINE _ForwardIter __uninitialized_fill_n(_ForwardIter __first, _Size __n, const _Tp& __x, const __false_type&)
-{
-    _ForwardIter __cur = __first;
-    for (; __n > 0; --__n, ++__cur)
-        _Construct(&*__cur, __x);
-    return __cur;
-}
-template <class _ForwardIter, class _Size, class _Tp>
-_ForwardIter __fastcall uninitialized_fill_n(_ForwardIter __first, _Size __n, const _Tp& __x)
-{
-    return __uninitialized_fill_n(__first, __n, __x, __false_type());
-}
-template CAbilityTrackLevelDef* __fastcall uninitialized_fill_n<CAbilityTrackLevelDef*, unsigned int, CAbilityTrackLevelDef>(CAbilityTrackLevelDef*, unsigned int, const CAbilityTrackLevelDef&);
-}
+template CAbilityTrackLevelDef* FABLE_FASTCALL std::uninitialized_fill_n<CAbilityTrackLevelDef*, unsigned int, CAbilityTrackLevelDef>(CAbilityTrackLevelDef*, unsigned int, const CAbilityTrackLevelDef&);

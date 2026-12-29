@@ -16,25 +16,8 @@
 // `first + parent*28 + 8`. Layout from the landed CTestQuest sources (PDB names).
 #define FABLE_RETAIL_CCHARSTRING
 #define FABLE_RETAIL_CTESTQUEST_NAMECOMPARE
+#define FABLE_RETAIL_STLP_HEAP                  // __adjust_heap declared only
+#define FABLE_RETAIL_STLP_MAKE_HEAP_BODY
+#include "stlport/fable_containers.h"
 #include "engine/CTestQuest.h"
-
-namespace std {
-template <class _RandomAccessIter, class _Distance, class _Tp, class _Compare>
-void __fastcall __adjust_heap(_RandomAccessIter __first, _Distance __holeIndex, _Distance __len, _Tp __value, _Compare __comp);   // 0x006243D0
-
-template <class _RandomAccessIter, class _Compare, class _Tp, class _Distance>
-void __fastcall __make_heap(_RandomAccessIter __first, _RandomAccessIter __last, _Compare __comp, _Tp*, _Distance*)
-{
-    if (__last - __first < 2)
-        return;
-    _Distance __len = __last - __first;
-    _Distance __parent = (__len - 2) / 2;
-    for (;;) {
-        __adjust_heap(__first, __parent, __len, _Tp(*(__first + __parent)), __comp);
-        if (__parent == 0)
-            return;
-        __parent--;
-    }
-}
-template void __fastcall __make_heap(CTestQuest*, CTestQuest*, CTestQuestNameCompare, CTestQuest*, int*);
-}
+template void FABLE_FASTCALL std::__make_heap(CTestQuest*, CTestQuest*, CTestQuestNameCompare, CTestQuest*, int*);

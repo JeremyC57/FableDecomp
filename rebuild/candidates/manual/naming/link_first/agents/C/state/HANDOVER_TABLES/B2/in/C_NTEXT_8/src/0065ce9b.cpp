@@ -13,99 +13,35 @@
 //   vector at [ebp-c], which needs a pair with a user constructor (else it comes back in edx:eax). The loop caches
 //   crimes.end() in [ebp-4]; the literal default 0 is homed in the dead `context` slot [ebp+8], the bool default false
 //   in the dead `fullSave` byte [ebp+0f]. The vector dtor is the STLport `if (_M_start) free(_M_start)`.
-#include "engine/CWorld.h"
+#define FABLE_RETAIL_STLP_BACK_INSERTER
+#define FABLE_RETAIL_STLP_SET
+#define FABLE_RETAIL_STLP_VECTOR
+#define FABLE_RETAIL_BASE_OBJECT
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_DEF_CLASS_BASE
+#define FABLE_RETAIL_CTCBASE
+#define FABLE_RETAIL_CTHING
+#define FABLE_RETAIL_CINTELLIGENTPOINTER
+#define FABLE_RETAIL_CTCVILLAGE
+#define FABLE_RETAIL_CTCVILLAGE_MIRROREDCRIMES
+#define FABLE_RETAIL_CTCVILLAGE_ONSERIALISE_DECL
+#include "fable_compiler.h"
+#include "fable_string.h"
+#include "engine/ETCInterfaceType.h"
+#include "engine/CThing.h"
+#include "engine/CTCBase.h"
+#include "engine/CDefPointer.h"
+#include "rebuild_abi.h"
+#include "stlport/fable_containers.h"
+#include "stlport/fable_map.h"
 #include "engine/CPersistContext.h"
+#include "engine/CWorld.h"
+#include "engine/CTCVillage.h"
 #pragma optimize("y", off)
 #pragma optimize("s", on)
-extern "C" void __cdecl free(void* p);                 // 0x00BFEA14
 
-
-namespace std {
-struct __false_type { __false_type() { } };
-template <class _Tp> class allocator {
-public:
-    allocator() { }
-    void deallocate(_Tp* __p, unsigned int) { if (__p) free(__p); }
-};
-template <class _Value, class _Tp, class _MaybeReboundAlloc>
-class _STLP_alloc_proxy : public _MaybeReboundAlloc {
-public:
-    _Value _M_data;
-    _STLP_alloc_proxy(const _MaybeReboundAlloc& __a, _Value __p) : _MaybeReboundAlloc(__a), _M_data(__p) { }
-};
-template <class _Tp, class _Alloc> class _Vector_base {
-public:
-    _Vector_base(const _Alloc& __a) : _M_start(0), _M_finish(0), _M_end_of_storage(__a, 0) { }
-    ~_Vector_base() { if (_M_start != 0) _M_end_of_storage.deallocate(_M_start, _M_end_of_storage._M_data - _M_start); }
-    _Tp* _M_start;
-    _Tp* _M_finish;
-    _STLP_alloc_proxy<_Tp*, _Tp, _Alloc> _M_end_of_storage;
-};
-template <class _Tp, class _Alloc = allocator<_Tp> >
-class vector : public _Vector_base<_Tp, _Alloc> {
-public:
-    typedef _Tp* iterator;
-    typedef _Alloc allocator_type;
-    explicit vector(const allocator_type& __a = allocator_type()) : _Vector_base<_Tp, _Alloc>(__a) { }
-    iterator begin() { return this->_M_start; }
-    iterator end() { return this->_M_finish; }
-    void reserve(unsigned int __n);                    // 0x00660684
-};
-
-struct _Rb_tree_node_base {
-    bool                _M_color;
-    _Rb_tree_node_base* _M_parent;
-    _Rb_tree_node_base* _M_left;
-    _Rb_tree_node_base* _M_right;
-};
-template <class T> struct _Const_traits { };
-template <class T, class Traits> struct _Rb_tree_iterator {
-    _Rb_tree_node_base* _M_node;
-    _Rb_tree_iterator() { }
-    _Rb_tree_iterator(_Rb_tree_node_base* x) : _M_node(x) { }
-};
-template <class _T1, class _T2> struct pair { _T1 first; _T2 second; pair(const _T1& a, const _T2& b) : first(a), second(b) { } };
-template <class _Tp> struct less { };
-template <class _Key, class _Compare = less<_Key>, class _Alloc = allocator<_Key> >
-class set {
-public:
-    typedef _Rb_tree_iterator<_Key, _Const_traits<_Key> > iterator;
-    _Rb_tree_node_base* _M_header;
-    unsigned int _M_node_count;
-    _Compare _M_key_compare;
-    iterator begin() const { return iterator(_M_header->_M_left); }
-    iterator end() const { return iterator(_M_header); }
-    unsigned int size() const { return _M_node_count; }
-    pair<iterator, bool> insert(const _Key& __x);      // 0x00514230
-};
-template <class C> class back_insert_iterator { public:
-    C* container;
-    explicit back_insert_iterator(C& x) : container(&x) { }
-};
-template <class C> inline back_insert_iterator<C> back_inserter(C& x) { return back_insert_iterator<C>(x); }
-template <class I, class O> O __fastcall copy(I first, I last, O result);   // 0x00661287
-}
-
-class CTCVillage {
-public:
-    unsigned char  _pad04[0x64 - 0x04];                // vptr at +0x00
-    std::set<long> PlayersCrimes;                      // +0x64
-    unsigned char  _pad70[0x7a - 0x70];
-    bool           HasBeenInitiallyPopulated;          // +0x7a
-    unsigned char  _pad7b;
-    bool           IsEnemyBecauseOfCrime;              // +0x7c
-    unsigned char  _pad7d[3];
-    long           FramePlayerLastSeenByGuard;         // +0x80
-    unsigned char  _pad84[0xa0 - 0x84];
-    long           AmountOfFineAlreadyPaid;            // +0xa0
-    unsigned char  _padA4[0xb2 - 0xa4];
-    bool           Limbo;                              // +0xb2
-    bool           LastLimbo;                          // +0xb3
-    unsigned char  _padB4[0xe4 - 0xb4];
-    bool           CurrentIsHeroCriminal;              // +0xe4
-    virtual void OnSerialise(CPersistContext& context, bool fullSave);   // vtable 0x0125A9AC slot 1 (slot 0 modelled away)
-};
-
+namespace std { template <> void vector<long>::reserve(size_t n); }   // 0x00660684
+namespace std { template <> pair<set<long>::iterator, bool> set<long>::insert(const long& value); }   // 0x00514230
 void CTCVillage::OnSerialise(CPersistContext& context, bool fullSave)
 {
     context.Transfer("HasBeenInitiallyPopulated", HasBeenInitiallyPopulated);
@@ -129,7 +65,7 @@ void CTCVillage::OnSerialise(CPersistContext& context, bool fullSave)
         context.Transfer("AmountOfFineAlreadyPaid", AmountOfFineAlreadyPaid);
     context.Transfer("Limbo", Limbo);
     if (!context.IsSaving())
-        LastLimbo = Limbo;
+        LaggyLimbo = Limbo;
     context.Transfer("IsEnemyBecauseOfCrime", IsEnemyBecauseOfCrime);
     context.Transfer("CurrentIsHeroCriminal", CurrentIsHeroCriminal, false);
 }

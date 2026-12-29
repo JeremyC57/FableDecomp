@@ -9,6 +9,8 @@
 // Layout: engine/CPlayerGui.h (retail offsets under FABLE_RETAIL_CPLAYERGUI_MEMBERS), the block of its unit (PeekGuiDef 0x00438570).
 // Shape: the Drawing reset is a loop over [begin, end) with end cached and the false byte hoisted into dl; the
 // second pass is `for_each(begin, end, mem_fun(&CDrawBase::ClearPrimitivesIfNecessary))` with end read first.
+#define FABLE_RETAIL_NPLAYERGUI_CLEAREFFECTS_DECL
+#define FABLE_RETAIL_NPLAYERGUI_CDRAWHEALTH_PASS28
 #define FABLE_RETAIL_CENGINEPRIMITIVE2DSPRITE_ENUM_CTORS
 #define FABLE_RETAIL_NPLAYERGUI_CDRAWBASE_VSLOTS
 #define FABLE_RETAIL_NPLAYERGUI_CDRAWBASE_SETASDRAWING
@@ -24,15 +26,12 @@
 #include "engine/NPlayerGui_CCrimeStatBar.h"
 #include "engine/CEnginePrimitive2DSprite.h"
 #include "engine/NPlayerGui_CDrawAbilityButtons.h"
+enum EXboxControllerButton;
+#include "engine/NPlayerGui_CDrawHealth.h"
+#include "engine/NPlayerGui_CDrawStamina.h"
+#include "engine/NPlayerGui_CDrawQuickAccessIcons.h"
+#include "engine/NPlayerGui_CDrawMeleeActionButtonEffects.h"
 #include "stlport/fable_algorithm.h"
-
-// engine/NPlayerGui_CDrawHealth.h has ClearEffects only with a body; Fable.exe calls it. The headers of the other three declare none.
-namespace NPlayerGui {
-class CDrawHealth { public: void ClearEffects(); };                // 0x00644644
-class CDrawStamina { public: void ClearEffects(); };               // 0x0064464C
-class CDrawQuickAccessIcons { public: void ClearEffects(); };      // 0x00645605
-class CDrawMeleeActionButtonEffects { public: void ClearEffects(); };   // 0x00645821
-}
 
 void CPlayerGui::ClearGui()
 {

@@ -8,24 +8,24 @@
 // Shape: a size TU (`#pragma optimize("s", on)`: every member copied through eax). `other` loaded into edi and pushed before `this` is parked in esi, the vector copy constructor called first,
 // then one `mov eax,[edi+N] ; mov [esi+N],eax` pair per member (the bool through al; the float copied as a dword: the
 // memberwise copy constructor of a POD-tailed record copies its float through an integer register), `mov eax,esi`; `ret 4`.
+#define FABLE_RETAIL_CTCINVENTORYBASE_PERITEMDATA
+#define FABLE_RETAIL_CTCINVENTORYBASE_PERITEMDATA_COPY_DECL
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_CWIDESTRING
+#define FABLE_RETAIL_CTCBASE
+#define FABLE_RETAIL_CTCINVENTORYBASE
+#define FABLE_RETAIL_DEF_CLASS_BASE
+#define FABLE_RETAIL_CTCINVENTORYBASE_ORIGINAL_COMPLETE_METHODS_PASS22
 #pragma optimize("s", on)
 
 #define FABLE_RETAIL_STLP_VECTOR_COPY_DECL_ONLY      // vector<long> copy constructor 0x00514160
 #include "stlport/fable_containers.h"
+#include "engine/ETCInterfaceType.h"
+#include "engine/CDefPointer.h"
+#include "engine/CCountedPointer.h"
+namespace NUISystem { class CComponent; class CList; }
+#include "engine/NInventory_CTCInventoryBase.h"
 
-namespace NInventory {
-class CPerItemData {
-public:
-    std::vector<long> Augmentations;               // +0x00
-    long        NumberOfKills;                     // +0x0c
-    long        TimeWielded;                       // +0x10
-    long        BestTrophyWitnessesAheadToDate;    // +0x14
-    bool        QuestPersistent;                   // +0x18
-    long        QuestPersistentRefCount;           // +0x1c
-    float       BestFishWeight;                    // +0x20
-    CPerItemData(const CPerItemData& other);
-};
-}
 
 NInventory::CPerItemData::CPerItemData(const CPerItemData& other)
     : Augmentations(other.Augmentations)

@@ -24,7 +24,7 @@ address	field	old	new
 00579044	name	_unattributed::Forward_CForwarder_00579044	std::__copy_ptrs<CTCInventoryExperience::ExperienceSpendInfo *,CTCInventoryExperience::ExperienceSpendInfo *>
 005790e7	name	_unattributed::Forward_CForwarder_005790e7	std::__copy_backward_ptrs<CTCInventoryExperience::ExperienceSpendInfo *,CTCInventoryExperience::ExperienceSpendInfo *>
 0057f62d	name	_unattributed::Forward_CForwarder_0057f62d	std::__copy_ptrs<std::pair<CRegion const *,C3DVector> *,std::pair<CRegion const *,C3DVector> *>
-0057fed6	name	UInt_RBTreeFindLess	std::_Rb_tree<unsigned long,std::pair<unsigned long const,long>,std::_Select1st<std::pair<unsigned long const,long>>,std::less<unsigned long>,std::allocator<std::pair<unsigned long const,long>>>::_M_upper_bound
+0057fed6	name	UInt_RBTreeFindLess	std::_Rb_tree<void *,std::pair<void *const,float>,std::_Select1st<std::pair<void *const,float>>,std::less<void *>,std::allocator<std::pair<void *const,float>>>::_M_upper_bound
 00592ad3	name	CRetailList_node0xc_dword::Buynode	std::list<NUISystem::CEditBox *,std::allocator<NUISystem::CEditBox *>>::_M_create_node
 00592d22	name	_unattributed::Forward_CForwarder_00592d22	std::__copy_ptrs<std::pair<long,long> *,std::pair<long,long> *>
 005931b5	name	DoublyLinkedList_Insert	std::list<NUISystem::CEditBox *,std::allocator<NUISystem::CEditBox *>>::insert
@@ -40,7 +40,7 @@ address	field	old	new
 005bec40	name	CItem::CItem	NInventory::CItem::CItem
 005c13f9	name	_unattributed::Forward_CForwarder_005c13f9	std::__copy_ptrs<NInventory::CItem *,NInventory::CItem *>
 005c14c4	name	CPerItemData::CPerItemData	NInventory::CPerItemData::CPerItemData
-005f9e36	name	CVectorMap<long,long>::Add	CVectorMap_005f9e36::Add
+005f9e36	name	CVectorMap<long,long>::Add	CVectorMap<long,EHeroAbility,CKeyPairCompareLess<long,EHeroAbility>>::Insert
 00623f80	name	_global::__push_heap	std::__push_heap<CTestQuest *,int,CTestQuest,CTestQuestNameCompare>
 00624800	name	_global::__pop_heap	std::__pop_heap<CTestQuest *,CTestQuest,CTestQuestNameCompare,int>
 00624880	name	_global::__make_heap	std::__make_heap<CTestQuest *,CTestQuestNameCompare,CTestQuest,int>

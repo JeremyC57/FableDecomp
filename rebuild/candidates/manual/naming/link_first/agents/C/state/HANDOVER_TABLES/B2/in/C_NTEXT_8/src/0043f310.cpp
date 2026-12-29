@@ -6,20 +6,10 @@
 // SGI/STLport `for_each` (`for (; first != last; ++first) f(*first); return f;`), compiled /Gr in retail so it is `__fastcall` here: the functor is returned through the hidden pointer (ecx), a pointer `first` rides in edx, the rest on the stack.
 // Shape: `mov ecx,[esi] ; call edi` is mem_fun_t::operator() with a 4-byte (single-inheritance) member pointer kept in edi; the empty range
 // copies the functor from its argument slot in a second epilogue.
+#define FABLE_RETAIL_STLP_MEM_FUN_PTR
+#define FABLE_RETAIL_STLP_FOR_EACH_BODY
+#include "rebuild_abi.h"
+#include "stlport/fable_containers.h"
+#include "stlport/fable_algorithm.h"
 #include "engine/NPlayerGui_CDrawBase.h"
-namespace std {
-template <class Result, class T> class mem_fun_t {
-    Result (T::*m_pf)();
-public:
-    explicit mem_fun_t(Result (T::*pf)()) : m_pf(pf) {}
-    Result operator()(T* p) const { return (p->*m_pf)(); }
-};
-template <class InputIter, class Function>
-Function __fastcall for_each(InputIter first, InputIter last, Function f)
-{
-    for ( ; first != last; ++first)
-        f(*first);
-    return f;
-}
-}
-template std::mem_fun_t<void, NPlayerGui::CDrawBase> __fastcall std::for_each(NPlayerGui::CDrawBase**, NPlayerGui::CDrawBase**, std::mem_fun_t<void, NPlayerGui::CDrawBase>);
+template std::mem_fun_t<void, NPlayerGui::CDrawBase> FABLE_FASTCALL std::for_each(NPlayerGui::CDrawBase**, NPlayerGui::CDrawBase**, std::mem_fun_t<void, NPlayerGui::CDrawBase>);

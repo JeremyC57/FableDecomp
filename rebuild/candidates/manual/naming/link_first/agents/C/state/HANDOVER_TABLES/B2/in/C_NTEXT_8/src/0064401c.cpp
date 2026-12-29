@@ -10,6 +10,8 @@
 // CWorld: RegionLoadStatus +0x104, MiniMapEnabled +0xdd, MiniMapActiveBeforeDisabled +0xde (engine/CWorld.h).
 // Shape: NPlayerGui module (`#pragma optimize("s", on)`); the by-value CRGBColour argument (user copy constructor) is built in its argument slot (stores R, G,
 // B, A); the world pointer is named inside the third `&&` term; the fade close is the inline Close() (Opening = false, Closing = true).
+#define FABLE_RETAIL_NPLAYERGUI_CDRAWMINIMAP_TYPED_PASS26
+#define FABLE_RETAIL_NPLAYERGUI_CDRAWMINIMAP_SETASACTIVE_DECL
 #pragma optimize("s", on)
 #define FABLE_RETAIL_CCHARSTRING
 #define FABLE_RETAIL_CWORLD
@@ -31,21 +33,8 @@
 #include "engine/CDisplayEngine.h"
 #include "engine/CEnginePrimitivePrepareInfo.h"
 #include "engine/NPlayerGui_CDrawBase.h"
+#include "engine/CDrawMiniMap.h"
 
-namespace NPlayerGui {
-// engine/CDrawMiniMap.h does not declare SetAsActive 0x00643E2E.
-class CDrawMiniMap : public CDrawBase { public:
-    unsigned char       _pad1[0xe8 - 0x28];
-    bool                Enabled;                   // +0xe8
-    bool                Active;                    // +0xe9
-    bool                OldActive;                 // +0xea
-    bool                RegionChange;              // +0xeb
-    unsigned char       _pad2[0x100 - 0xec];
-    CFadeInFadeOutBase  FadeInOut;                 // +0x100
-    void SetAsActive(bool active);                 // 0x00643E2E
-    void Update(const CEnginePrimitivePrepareInfo& info);
-};
-}
 
 void NPlayerGui::CDrawMiniMap::Update(const CEnginePrimitivePrepareInfo& info)
 {

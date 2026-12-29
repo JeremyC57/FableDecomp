@@ -21,3 +21,4 @@ Lane on the head with both kits; remake.sh; r9.sh (everything without a build tr
 - Readers 1,652: 58 read another text, all are rows of the kit or join; in 19 names change, no code (readers.log, rdcmp.log).
 - Against FullDecomp-B cbead5f477 plus the two headers of the other kits: 72 of 72 the same objects (headtry.log).
 - namepairs.py: 00c47f10 / 00c628a0 alone (open point 1). twicebody.py: 0.
+- 12:42 main read the final texts of the queue rows, 00c47f10, the three new header diffs and the README; pushed for the coordinator.

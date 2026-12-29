@@ -11,18 +11,13 @@
 // Label correction: catalogued as `Heapify_CWideString`; the body is STLport `__make_heap`.
 #include <string.h>                                 // _wcsicmp @ 0x00F3FB84 (CRT)
 
-class CWideString { public:
-    void* PStringData;
-    CWideString(const CWideString& other);              // 0x0099B720
-    ~CWideString();                                     // 0x0099B510
-    const CWideString& operator=(const CWideString& other);   // 0x0099B7D0
-    operator const wchar_t*() const;                    // 0x0099AF10
-};
+#define FABLE_RETAIL_CWIDESTRING
+#include "fable_string.h"
 
 namespace NGameComponentHelpers {
 class CCaseInsensitiveStringCompare { public:
     char m_tag;
-    bool operator()(const CWideString& a, const CWideString& b) const { return _wcsicmp(a, b) < 0; }
+    bool operator()(const CWideString& a, const CWideString& b) const { return _wcsicmp(a.GetAsCharArray(), b.GetAsCharArray()) < 0; }
 };
 }
 

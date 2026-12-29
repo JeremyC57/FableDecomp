@@ -1,0 +1,13 @@
+--- a/rebuild/include/engine/NPlayerGui_CDrawMeleeActionButtonEffects.h
++++ b/rebuild/include/engine/NPlayerGui_CDrawMeleeActionButtonEffects.h
+@@ -28,6 +28,10 @@
+ #ifdef FABLE_RETAIL_PLAYER_GUI_UNIT   // kit C_PGUI_1, row 0x0043A080: public in Ego_r.pdb and FableWin.pdb; declaration only
+     void Update();                                                       // 0x0064BE45
+ #endif
++#ifdef FABLE_RETAIL_NPLAYERGUI_CLEAREFFECTS_DECL
++    // Opt-in (row 0x00438230 CPlayerGui::ClearGui): ?ClearEffects@CDrawMeleeActionButtonEffects@NPlayerGui@@QAEXXZ, in all three PDBs. Declaration only.
++    void ClearEffects();                                                 // 0x00645821
++#endif
+     void SetFlourishEffect(long effect) { FlourishEffect = effect; }
+ #ifdef FABLE_RETAIL_NPLAYERGUI_CDRAWMELEEACTIONBUTTONEFFECTS_HP24
+     // HP24 opt-in: the ctor, Ego_r.pdb / FableWin.pdb ??0CDrawMeleeActionButtonEffects@NPlayerGui@@QAE@AAVCPlayerGui@@AAV?$vector@PAVCDrawBase@

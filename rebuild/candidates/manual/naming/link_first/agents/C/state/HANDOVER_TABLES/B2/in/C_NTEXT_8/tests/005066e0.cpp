@@ -24,17 +24,20 @@ class CWorldMap;
 class CMainGameComponent;
 class CWorld;
 class C2DBoxI;
-class CBaseIntelligentPointer;
-class CMapInfo;
+class CCharString;
+namespace std { template <class, class> struct pair; }
+namespace std { template <class> struct _Select1st; }
+namespace std { template <class> struct less; }
 namespace std { template <class> class allocator; }
-namespace std { template <class> class allocator; template <class T, class A = allocator<T> > class vector; }
+namespace std { template <class, class, class, class, class> class _Rb_tree; }
+class CBaseIntelligentPointer;
 class CRegion;
+namespace std { template <class> class allocator; template <class T, class A = allocator<T> > class vector; }
+class CMapInfo;
 class C3DVector;
 class CDrawMapInfo;
 class CAFile;
 template <class> class CCountedPointer;
-class CCharString;
-namespace std { template <class> struct less; }
 namespace std { template <class, class, class> class set; }
 class C2DCoordI;
 class CMap;
@@ -43,26 +46,30 @@ namespace NThingMap { class CThingMapManager; }
 class CBaseClassNonCopyable;
 class CWorldMap { public: CWorldMap(CMainGameComponent const & a0, CWorld & a1, C2DBoxI const & a2, unsigned long a3); public: virtual long DrawGetFrame() const; public: virtual bool DrawFindLastUnblockedThemePositionAndReportCollision(C3DVector const & a0, C3DVector const & a1, C3DVector & a2) const; public: virtual bool DrawFindLastUnblockedGroundPositionAndReportCollision(C3DVector const & a0, C3DVector const & a1, C3DVector & a2) const; public: virtual long DrawGetMyPlayerMapNumber() const; public: virtual C3DVector DrawConvertWorldMapCoordsToLocalCoords(long a0, C3DVector const & a1) const; public: virtual float DrawGetSizeZAt(C3DVector const & a0, float a1) const; public: virtual bool DrawIsPosInMap(C3DVector const & a0) const; public: virtual long DrawGetGranularity() const; public: virtual C2DBoxI DrawGetDimensions() const; public: virtual CDrawMapInfo DrawGetMapInfo(long a0) const; public: virtual long DrawGetNoMaps() const; protected: virtual long AllocateNewMap(); protected: virtual void LoadScriptBrushesFromFile(long a0, CCountedPointer<CAFile> a1); public: virtual void HeightAreaChanged(C2DBoxI const * a0); public: virtual void Update(); public: virtual std::set<CCharString, std::less<CCharString>, std::allocator<CCharString> > GetLoadableSections() const; public: virtual bool IsPosChangeable(C2DCoordI const & a0) const; public: virtual bool IsMapChangeable(long a0) const; public: virtual C2DCoordI GetMapPos(long a0) const; public: virtual void PostRegionLoad(long a0); public: virtual void GetAllLoadedMapsInArea(C2DBoxI const & a0, std::vector<unsigned long, std::allocator<unsigned long> > & a1) const; public: virtual void GetAllMapsInArea(C2DBoxI const & a0, std::vector<unsigned long, std::allocator<unsigned long> > & a1) const; public: virtual CMap const & PeekMap(long a0) const; public: virtual CMap & GetMap(long a0); public: virtual long GetMapNumberAt(C2DCoordI const & a0) const; public: virtual long GetMapNumberAt(C3DVector const & a0) const; public: virtual CMap const & PeekMapAt(C2DCoordI const & a0) const; public: virtual CMap & GetMapAt(C2DCoordI const & a0); public: virtual C2DBoxI const & GetDimensions() const; public: virtual long GetGranularity() const; public: virtual bool IsMapUsed(long a0) const; public: virtual bool IsMapLoaded(long a0) const; public: virtual void ForceUnload(long a0); public: virtual void ForceLoad(long a0); public: virtual void PostLoadTopology(long a0); public: virtual void LoadTopologyFromFile(long a0, CCountedPointer<CAFile> a1, CASuspendableProcess & a2); public: virtual void RemoveLevel(long a0); public: virtual void SaveToFile(CAFile & a0); public: virtual void LoadFromFile(CAFile & a0, long a1); public: virtual void DeleteAllRegions(); public: virtual void DeleteAllLevels(); public: virtual ~CWorldMap();  friend int __cdecl ::main(); };
 class C2DBoxI { public: long v; };
+class CCharString { public: ~CCharString();  friend int __cdecl ::main(); };
+namespace std { template<> struct less<CCharString> { }; }
+namespace std { template<> class _Rb_tree<CCharString, std::pair<CCharString const, long>, std::_Select1st<std::pair<CCharString const, long> >, std::less<CCharString>, std::allocator<std::pair<CCharString const, long> > > { public: ~_Rb_tree();  friend int __cdecl ::main(); }; }
 class CBaseIntelligentPointer { public: virtual ~CBaseIntelligentPointer(); public: CBaseIntelligentPointer();  friend int __cdecl ::main(); };
-namespace std { template<> class vector<CMapInfo, std::allocator<CMapInfo> > { public: vector(unsigned int a0);  friend int __cdecl ::main(); }; }
-namespace std { template<> class vector<unsigned short, std::allocator<unsigned short> > { public: void _M_fill_insert(unsigned short * a0, unsigned int a1, unsigned short const & a2);  friend int __cdecl ::main(); }; }
 class CRegion { public: CRegion(CRegion const & a0); public: ~CRegion(); public: CRegion();  friend int __cdecl ::main(); };
+namespace std { template<> class vector<unsigned short, std::allocator<unsigned short> > { public: void _M_fill_insert(unsigned short * a0, unsigned int a1, unsigned short const & a2);  friend int __cdecl ::main(); }; }
+namespace std { template<> class vector<CMapInfo, std::allocator<CMapInfo> > { public: vector(unsigned int a0);  friend int __cdecl ::main(); }; }
 class C3DVector { public: long v; };
 class CDrawMapInfo { public: long v; };
 template<> class CCountedPointer<CAFile> { };
-namespace std { template<> struct less<CCharString> { }; }
 namespace std { template<> class set<CCharString, std::less<CCharString>, std::allocator<CCharString> > { }; }
 class C2DCoordI { public: long v; };
 namespace NThingMap { class CThingMapManager { public: CThingMapManager();  friend int __cdecl ::main(); }; }
 class CBaseClassNonCopyable { protected: CBaseClassNonCopyable();  friend int __cdecl ::main(); };
 void __cdecl operator delete(void * a0) { }
+std::_Rb_tree<CCharString, std::pair<CCharString const, long>, std::_Select1st<std::pair<CCharString const, long> >, std::less<CCharString>, std::allocator<std::pair<CCharString const, long> > >::~_Rb_tree() { }
 CBaseIntelligentPointer::~CBaseIntelligentPointer() { }
-std::vector<CMapInfo, std::allocator<CMapInfo> >::vector(unsigned int a0) { Did('M', (long)this, a0); }
 CBaseIntelligentPointer::CBaseIntelligentPointer() { Did('i', (long)this); }
-void std::vector<unsigned short, std::allocator<unsigned short> >::_M_fill_insert(unsigned short * a0, unsigned int a1, unsigned short const & a2) { Did('f', (long)this, (long)a0, a1, a2); }
 CRegion::CRegion(CRegion const & a0) { Did('C', (long)this, (long)&a0 - (long)g_region); }
 CRegion::~CRegion() { Did('~', (long)this - (long)g_region); }
+CCharString::~CCharString() { }
 CRegion::CRegion() { g_region = this; Did('R'); }
+void std::vector<unsigned short, std::allocator<unsigned short> >::_M_fill_insert(unsigned short * a0, unsigned int a1, unsigned short const & a2) { Did('f', (long)this, (long)a0, a1, a2); }
+std::vector<CMapInfo, std::allocator<CMapInfo> >::vector(unsigned int a0) { Did('M', (long)this, a0); }
 long CWorldMap::DrawGetFrame() const { return (long)0; }
 bool CWorldMap::DrawFindLastUnblockedThemePositionAndReportCollision(C3DVector const & a0, C3DVector const & a1, C3DVector & a2) const { return (bool)0; }
 bool CWorldMap::DrawFindLastUnblockedGroundPositionAndReportCollision(C3DVector const & a0, C3DVector const & a1, C3DVector & a2) const { return (bool)0; }

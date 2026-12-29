@@ -1,0 +1,37 @@
+== fill 11:33
+116 rows 28 headers 143 pairs 74 own names
+open:
+
+CATALOG_EDITS 36
+gained 0
+009b58b0 standin -> agree_descriptive new descriptive line of the kit
+00a0e310 agree_std -> agree_descriptive new descriptive line of the kit
+in advance, written 82 of 82 derived; same state at HEAD:
+83 ../in/C_NTEXT_8/EXPECTED_ADD.tsv
+== copiesonly 11:33
+     26 NAME_ONLY	pass
+     90 TEST_NEEDED	pass
+    116 EQUAL
+RETAIL rows 116 {'EQUAL': 116}
+== chkall 11:34
+== gained
+GAINED 00515ad0 ??0?$CArray@VCMapInfo@@@@QAE@I@Z 005066e0
+rows 116 gained copies 1
+== access
+ACCESS names 1494 wrong 0
+== access_def
+objects 116 of 116 missing none | names with another letter 0
+== pdbname
+== 6b 11:46
+clash rc 0
+6B VERDICT C_NTEXT_8 PASS rc 0, 0 clashes, 0 lines
+== vt6 11:50
+VT6 C_NTEXT_8 PASS, 12 rows with tables
+pairs 0 fitted at HEAD 0
+templates in two or more rows 0
+005939ee no place to change
+00593f00 no place to change
+00593f1f no place to change
+12 of 12 errors caught; rows 5 without a place 3
+== base now 4c8d6bf9419e4d7250b7866455a03f9bd7a739ad kit 4c8d6bf9419e4d7250b7866455a03f9bd7a739ad 11:59
+R14DONE

@@ -12,7 +12,7 @@ address	field	old	new
 00579044	Module	_unattributed	std
 005790e7	Module	_unattributed	std
 0057f62d	Module	_unattributed	std
-0057fed6	Module	std::_Rb_tree<unsigned long, pair<const unsigned long, V>, ...>	std::_Rb_tree<unsigned long,std::pair<unsigned long const,long>,std::_Select1st<std::pair<unsigned long const,long>>,std::less<unsigned long>,std::allocator<std::pair<unsigned long const,long>>>
+0057fed6	Module	std::_Rb_tree<unsigned long, pair<const unsigned long, V>, ...>	std::_Rb_tree<void *,std::pair<void *const,float>,std::_Select1st<std::pair<void *const,float>>,std::less<void *>,std::allocator<std::pair<void *const,float>>>
 00592ad3	Module	CRetailList_node0xc_dword	std::list<NUISystem::CEditBox *,std::allocator<NUISystem::CEditBox *>>
 00592d22	Module	_unattributed	std
 005931b5	Module	_global	std::list<NUISystem::CEditBox *,std::allocator<NUISystem::CEditBox *>>
@@ -27,7 +27,7 @@ address	field	old	new
 005bec40	Module	CItem	NInventory::CItem
 005c13f9	Module	_unattributed	std
 005c14c4	Module	CPerItemData	NInventory::CPerItemData
-005f9e36	Module	CVectorMap<long,long>	CVectorMap_005f9e36
+005f9e36	Module	CVectorMap<long,long>	CVectorMap<long,EHeroAbility,CKeyPairCompareLess<long,EHeroAbility>>
 00623f80	Module	_global	std
 00624800	Module	_global	std
 00624880	Module	_global	std

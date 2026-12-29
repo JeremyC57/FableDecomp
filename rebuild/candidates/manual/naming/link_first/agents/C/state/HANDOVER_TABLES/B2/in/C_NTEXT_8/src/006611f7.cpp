@@ -12,63 +12,14 @@
 // address is node+0x10, the inserter's container pointer stays in ebx and is stored through the hidden pointer; the
 // back_insert_iterator has a user constructor, so it is returned in memory.
 // Opt: size TU (`optimize("s", on)`; `jmp` to the loop test).
+#define FABLE_RETAIL_STLP_BACK_INSERTER
+#define FABLE_RETAIL_STLP_VECTOR_PUSHBACK_OUTOFLINE
+#define FABLE_RETAIL_STLP_COPY_INPUT_NOINLINE
+#include "rebuild_abi.h"
+#include "stlport/fable_containers.h"
+#include "stlport/fable_map.h"
 #pragma optimize("s", on)
-
-namespace std {
-struct input_iterator_tag { };
-
-struct _Rb_tree_node_base {
-    bool                _M_color;                 // +0x00
-    _Rb_tree_node_base* _M_parent;                // +0x04
-    _Rb_tree_node_base* _M_left;                  // +0x08
-    _Rb_tree_node_base* _M_right;                 // +0x0c
-};
-template <class _Value> struct _Rb_tree_node : public _Rb_tree_node_base {
-    _Value _M_value_field;                        // +0x10
-};
-template <class _Dummy> struct _Rb_global {
-    static _Rb_tree_node_base* __cdecl _M_increment(_Rb_tree_node_base* __x);   // 0x004292C0
-};
-typedef _Rb_global<bool> _Rb_global_inst;
-
-template <class _Value> struct _Const_traits { };  // the iterator of a set is its const_iterator (STLport 4.6 stl/_set.h)
-template <class _Value, class _Traits> struct _Rb_tree_iterator {
-    _Rb_tree_node_base* _M_node;
-    _Rb_tree_iterator(_Rb_tree_node_base* __x) : _M_node(__x) { }
-    _Rb_tree_iterator(const _Rb_tree_iterator& __it) : _M_node(__it._M_node) { }
-    const _Value& operator*() const { return ((_Rb_tree_node<_Value>*)_M_node)->_M_value_field; }
-    _Rb_tree_iterator& operator++() { _M_node = _Rb_global_inst::_M_increment(_M_node); return *this; }
-    bool operator!=(const _Rb_tree_iterator& __y) const { return _M_node != __y._M_node; }
-};
-
-template <class _Tp> class allocator;
-template <class _Tp, class _Alloc = allocator<_Tp> > class vector {
-public:
-    typedef _Tp value_type;
-    _Tp* _M_start;                                // +0x00
-    _Tp* _M_finish;                               // +0x04
-    _Tp* _M_end_of_storage;                       // +0x08
-    void push_back(const _Tp& __x);               // 0x00485FF3
-};
-
-template <class _Container> class back_insert_iterator {
-protected:
-    _Container* container;
-public:
-    explicit back_insert_iterator(_Container& __x) : container(&__x) { }
-    back_insert_iterator& operator=(const typename _Container::value_type& __value) { container->push_back(__value); return *this; }
-    back_insert_iterator& operator*() { return *this; }
-    back_insert_iterator& operator++() { return *this; }
-};
-
-template <class _InputIter, class _OutputIter, class _Distance>
-_OutputIter __fastcall __copy(_InputIter __first, _InputIter __last, _OutputIter __result, const input_iterator_tag&, _Distance*)
-{
-    for (; __first != __last; ++__result, ++__first)
-        *__result = *__first;
-    return __result;
-}
-
-template back_insert_iterator<vector<long> > __fastcall __copy(_Rb_tree_iterator<long, _Const_traits<long> >, _Rb_tree_iterator<long, _Const_traits<long> >,
-    back_insert_iterator<vector<long> >, const input_iterator_tag&, int*);
-}
+namespace std { template <> _Rb_tree_node_base* __cdecl _Rb_global<bool>::_M_increment(_Rb_tree_node_base* node); }   // 0x004292C0
+typedef std::set<long>::iterator CSetIterator;
+typedef std::back_insert_iterator<std::vector<long> > CVectorInserter;
+template CVectorInserter FABLE_FASTCALL std::__copy(CSetIterator, CSetIterator, CVectorInserter, const std::input_iterator_tag&, ptrdiff_t*);

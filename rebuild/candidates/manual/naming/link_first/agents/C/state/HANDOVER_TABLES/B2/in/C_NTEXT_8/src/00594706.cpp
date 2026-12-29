@@ -12,36 +12,13 @@
 // Shape: len in edi (the `< 2` test reuses it), parent in esi, `first + parent` strength-reduced into ebp. Size TU:
 // `#pragma optimize("s", on)`, frameless (ebp is a register).
 #pragma optimize("s", on)
-
 #define FABLE_RETAIL_DEF_CLASS_BASE
+#define FABLE_RETAIL_STLP_HEAP                  // __adjust_heap declared only
+#define FABLE_RETAIL_STLP_MAKE_HEAP_BODY
 #include "stlport/fable_containers.h"
 #include "engine/CDefPointer.h"
 #include "engine/CContextSensitivePriorityCompare.h"
 
 class CContextSensitiveItemDef;
 typedef std::pair<long, CDefPointer<const CContextSensitiveItemDef> > CPriorityDefPair;
-
-namespace std {
-template <class _RandomAccessIter, class _Distance, class _Tp, class _Compare>
-void __fastcall __adjust_heap(_RandomAccessIter __first, _Distance __holeIndex, _Distance __len, _Tp __value, _Compare __comp);   // 0x00593E3E
-
-template <class _RandomAccessIterator, class _Compare, class _Tp, class _Distance>
-void __fastcall __make_heap(_RandomAccessIterator __first, _RandomAccessIterator __last, _Compare __comp, _Tp*,
-                            _Distance*)
-{
-    if (__last - __first < 2)
-        return;
-    _Distance __len = __last - __first;
-    _Distance __parent = (__len - 2) / 2;
-
-    for (;;) {
-        __adjust_heap(__first, __parent, __len, _Tp(*(__first + __parent)), __comp);
-        if (__parent == 0)
-            return;
-        __parent--;
-    }
-}
-
-template void __fastcall __make_heap(CPriorityDefPair*, CPriorityDefPair*, CContextSensitivePriorityCompare,
-                                     CPriorityDefPair*, int*);
-}
+template void FABLE_FASTCALL std::__make_heap(CPriorityDefPair*, CPriorityDefPair*, CContextSensitivePriorityCompare, CPriorityDefPair*, int*);

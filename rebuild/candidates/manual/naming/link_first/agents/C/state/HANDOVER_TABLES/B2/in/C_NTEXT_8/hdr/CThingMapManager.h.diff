@@ -1,0 +1,14 @@
+--- a/rebuild/include/engine/CThingMapManager.h
++++ b/rebuild/include/engine/CThingMapManager.h
+@@ -69,6 +69,11 @@
+ class CThingMapManager {
+ #endif
+ public:
++#if defined(FABLE_RETAIL_CTHINGMAPMANAGER_CTOR_DTOR) && defined(FABLE_RETAIL_CTHINGMAPMANAGER_PLACE_PASS27)
++    // Opt-in (rows 0x005191E0, 0x0051A080): all three PDBs, public. Declarations only: no layout change.
++    CThingMapManager();                                                  // 0x005191E0
++    virtual ~CThingMapManager();                                         // 0x0051A0A0
++#endif
+ #ifdef FABLE_RETAIL_CTHINGMAPMANAGER_DEBUGDRAW
+  // Retail opt-in (Codex pass18): both PDBs and original donor022222a0 caller.
+  CThingMap* GetThingMapAt(const C2DCoordI&) const;

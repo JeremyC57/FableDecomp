@@ -11,78 +11,9 @@
 //   lower_bound(__x), upper_bound(__x)); }` with `lower_bound(k) = iterator(_M_lower_bound(k))` and the upper twin; the pair
 //   has a user constructor, so it is returned through the hidden pointer.
 // Shape: a size-optimised TU (the tree's functions sit back to back at odd addresses): `optimize("s", on)`.
+#define FABLE_RETAIL_STLP_TREE_BOUNDS_OUTOFLINE
+#include "stlport/fable_map.h"
 #pragma optimize("s", on)
-
-namespace std {
-template <class _Tp> class allocator {
-public:
-    allocator() { }
-};
-template <class _Value, class _Tp, class _MaybeReboundAlloc>
-class _STLP_alloc_proxy : public _MaybeReboundAlloc {
-public:
-    _Value _M_data;
-};
-template <class _T1, class _T2> struct pair {
-    _T1 first;
-    _T2 second;
-    pair(const _T1& __a, const _T2& __b) : first(__a), second(__b) { }
-};
-template <class _Tp> struct less { };
-template <class _Pair> struct _Select1st { };
-template <class _Tp> struct _Identity { };
-template <class _Tp> struct _Nonconst_traits { };
-
-struct _Rb_tree_node_base {
-    typedef _Rb_tree_node_base* _Base_ptr;
-    bool      _M_color;
-    _Base_ptr _M_parent;
-    _Base_ptr _M_left;
-    _Base_ptr _M_right;
-};
-template <class _Value> struct _Rb_tree_node : public _Rb_tree_node_base {
-    _Value _M_value_field;
-};
-struct _Rb_tree_base_iterator {
-    typedef _Rb_tree_node_base* _Base_ptr;
-    _Base_ptr _M_node;
-};
-template <class _Value, class _Traits> struct _Rb_tree_iterator : public _Rb_tree_base_iterator {
-    typedef _Rb_tree_iterator<_Value, _Traits> _Self;
-    _Rb_tree_iterator() { _M_node = 0; }
-    _Rb_tree_iterator(_Base_ptr __x) { _M_node = __x; }
-    _Rb_tree_iterator(const _Self& __it) { _M_node = __it._M_node; }
-};
-template <class _Tp, class _Alloc> class _Rb_tree_base {
-public:
-    typedef _Rb_tree_node<_Tp> _Node;
-    _STLP_alloc_proxy<_Node*, _Node, allocator<_Node> > _M_header;
-};
-template <class _Key, class _Value, class _KeyOfValue, class _Compare, class _Alloc = allocator<_Value> >
-class _Rb_tree : public _Rb_tree_base<_Value, _Alloc> {
-    template <class, class, class, class, class> friend class _Rb_tree;   // equal_range calls the node search of another instance, 0x0057FED6
-    std::_Rb_tree_node<std::pair<unsigned long const,long> >* _M_upper_bound(unsigned long const&) const;   // private in STLport 4.6 _tree.h
-public:
-    typedef _Key key_type;
-    typedef _Rb_tree_iterator<_Value, _Nonconst_traits<_Value> > iterator;
-    unsigned int _M_node_count;
-    _Compare _M_key_compare;
-    private:
-    typedef _Rb_tree_node<_Value>* _Link_type;   // STLport-4.6.2 _tree.h (P4B_R7FIX)
-    _Link_type _M_lower_bound(const key_type& __k) const;   // 0x0057FEB1 (own COMDAT)
-    public:
-    private:
-    public:
-    iterator lower_bound(const key_type& __x) { return iterator(_M_lower_bound(__x)); }
-    iterator upper_bound(const key_type& __x) { return iterator(((std::_Rb_tree_node<std::pair<void* const,float> >*)((std::_Rb_tree<unsigned long,std::pair<unsigned long const,long>,std::_Select1st<std::pair<unsigned long const,long> >,std::less<unsigned long>,std::allocator<std::pair<unsigned long const,long> > >*)this)->_M_upper_bound((unsigned long const&)__x))); }
-    pair<iterator, iterator> equal_range(const key_type& __x)
-    {
-        return pair<iterator, iterator>(lower_bound(__x), upper_bound(__x));
-    }
-};
-typedef void* _TreeKey;
-typedef pair<void* const, float> _TreeValue;
-template pair<_Rb_tree<_TreeKey, _TreeValue, _Select1st<_TreeValue>, less<_TreeKey> >::iterator,
-              _Rb_tree<_TreeKey, _TreeValue, _Select1st<_TreeValue>, less<_TreeKey> >::iterator>
-    _Rb_tree<_TreeKey, _TreeValue, _Select1st<_TreeValue>, less<_TreeKey> >::equal_range(const _TreeKey&);
-}
+typedef std::pair<void* const, float> CTreeValue;
+typedef std::_Rb_tree<void*, CTreeValue, std::_Select1st<CTreeValue>, std::less<void*>, std::allocator<CTreeValue> > CTree;
+template std::pair<CTree::iterator, CTree::iterator> CTree::equal_range(void* const&);

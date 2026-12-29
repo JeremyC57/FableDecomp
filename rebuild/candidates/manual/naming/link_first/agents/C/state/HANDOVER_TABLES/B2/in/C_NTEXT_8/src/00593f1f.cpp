@@ -3,24 +3,10 @@
 // Retail: Fable.exe (TLC, VC7.1) @ 0x00593F1F, 26 bytes, thiscall, `ret 4`; size-optimised unit that keeps the frame pointer.
 // Callee: list<std::pair<NUISystem::CComponent*, NUISystem::CComponent*>>::insert(iterator, const value_type&) 0x00593B1A (landed).
 // Form: as row 0x00493D16 (the same template function), shared headers.
-#define FABLE_RETAIL_STLP_LIST
-#define FABLE_RETAIL_STLP_LIST_PUSHBACK_NOINLINE
 #include "stlport/fable_containers.h"
 namespace NUISystem { class CComponent; }
+typedef std::pair<NUISystem::CComponent*, NUISystem::CComponent*> CComponentPair;
 #pragma optimize("s", on)
 #pragma optimize("y", off)
-namespace std {
-typedef std::pair<NUISystem::CComponent*, NUISystem::CComponent*> TItem;
-template<> list<TItem>::iterator list<TItem>::insert(iterator position, const TItem& value);
-template<> inline void list<TItem>::push_back(const TItem& value)
-{
-    insert(end(), value);
-}
-}
-
-// Fidelity: scaffolding, not retail: taking the address makes the compiler emit the inline function.
-namespace {
-typedef std::list<std::TItem> TList;
-typedef void (TList::*PushBack)(const std::TItem&);
-PushBack PushAddress() { return &TList::push_back; }
-}
+namespace std { template <> list<CComponentPair >::iterator list<CComponentPair >::insert(iterator position, CComponentPair const& value); }   // declared only
+template void std::list<CComponentPair >::push_back(CComponentPair const&);

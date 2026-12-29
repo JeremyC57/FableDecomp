@@ -62,6 +62,7 @@ address	from	to
 005d92d0	split_fixable	agree_pdb
 005eda30	agree_unverified	agree_pdb
 005edeeb	split_fixable	agree_pdb
+005f9e36	standin	agree_pdb
 005fa461	agree_unverified	agree_pdb
 00623f80	split_unknown	agree_descriptive
 00624800	split_unknown	agree_descriptive

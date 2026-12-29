@@ -18,44 +18,24 @@
 #define FABLE_RETAIL_CENGINEPERSISTENTPRIMITIVEBASE
 #define FABLE_RETAIL_CENGINEPRIMITIVEHANDLE
 #define FABLE_RETAIL_CTCTAVERNGAME
-#define FABLE_RETAIL_CTCTAVERNGAME_DRAW_PASS27
+#define FABLE_RETAIL_CTCTAVERNGAME_VECTORS
+#define FABLE_RETAIL_CTCTAVERNGAME_CLEARBOX_DECL
 #define FABLE_RETAIL_CIVCOUNTEDPOINTER
 #define FABLE_RETAIL_CENGINEPRIMITIVEHANDLE_CLEAR_FORCEINLINE
+#define FABLE_RETAIL_STLP_COPY_NOINLINE
+#define FABLE_RETAIL_CIVCOUNTEDPOINTER_ASSIGN
+#define FABLE_RETAIL_CENGINEPRIMITIVEHANDLE_ASSIGN_FORCEINLINE
+#define FABLE_RETAIL_CIVCOUNTEDPOINTER_ASSIGN_FORCEINLINE
+#define FABLE_RETAIL_CENGINEINTERNALPRIMITIVEBASE_ATTACHED
 #include "fable_string.h"
 #include "stlport/fable_containers.h"
 #include "engine/CEnginePrimitiveHandle.h"
+namespace NUISystem { class CComponent; }
 #include "engine/CTCTavernGame.h"
-
-namespace std {
-template <> CEnginePrimitiveHandle* FABLE_FASTCALL __copy(CEnginePrimitiveHandle* first, CEnginePrimitiveHandle* last, CEnginePrimitiveHandle* result,
-                                                          const random_access_iterator_tag&, int*);   // 0x00440260
-}
-
-struct CHandleVector {                          // vector<CEnginePrimitiveHandle> (12 bytes): the erase of the shared header would leave a copy beside its home 0x00440D70
-    CEnginePrimitiveHandle* _M_start;
-    CEnginePrimitiveHandle* _M_finish;
-    CEnginePrimitiveHandle* _M_end_of_storage;
-    CEnginePrimitiveHandle* begin() { return _M_start; }
-    CEnginePrimitiveHandle* end() { return _M_finish; }
-    static void _Destroy(CEnginePrimitiveHandle* first, CEnginePrimitiveHandle* last)
-    {
-        for (; first != last; ++first)
-            first->~CEnginePrimitiveHandle();
-    }
-    CEnginePrimitiveHandle* erase(CEnginePrimitiveHandle* first, CEnginePrimitiveHandle* last)
-    {
-        CEnginePrimitiveHandle* i = std::__copy(last, _M_finish, first, std::random_access_iterator_tag(), (int*)0);
-        _Destroy(i, _M_finish);
-        _M_finish = i;
-        return first;
-    }
-    void clear() { erase(begin(), end()); }
-};
 
 void CTCTavernGame::ClearBox()
 {
-    CHandleVector& handles = reinterpret_cast<CHandleVector&>(BoxHandles);
-    for (CEnginePrimitiveHandle* h = handles.begin(); h != handles.end(); ++h)
+    for (CEnginePrimitiveHandle* h = BoxHandles.begin(); h != BoxHandles.end(); ++h)
         h->Clear();
-    handles.clear();
+    BoxHandles.clear();
 }

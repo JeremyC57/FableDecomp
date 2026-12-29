@@ -1,0 +1,13 @@
+--- a/rebuild/include/engine/CDrawMiniMap.h
++++ b/rebuild/include/engine/CDrawMiniMap.h
+@@ -165,6 +165,10 @@
+     virtual void ClearPrimitives();                                                    // 0x00644660 (slot 1)
+ #endif
+     void Update(const CEnginePrimitivePrepareInfo& interpolation);                     // 0x0064401C
++#ifdef FABLE_RETAIL_NPLAYERGUI_CDRAWMINIMAP_SETASACTIVE_DECL
++    // Opt-in (rows 0x00643E2E, 0x0064401C, 0x00438460): ?SetAsActive@CDrawMiniMap@NPlayerGui@@QAEX_N@Z, in all three PDBs. Declaration only.
++    void SetAsActive(bool active);                                       // 0x00643E2E
++#endif
+     void Draw(const CEnginePrimitivePrepareInfo& interpolation, bool drawing_hud);     // 0x00648820
+ #ifdef FABLE_RETAIL_NPLAYERGUI_CDRAWMINIMAP_FORCETOBENOTCENTERED
+     // Opt-in (CX1, row 0x00643EA2): Ego_r.pdb 0x00686D8C / FableWin.pdb ?ForceToBeNotCentered@CDrawMiniMap@NPlayerGui@@QAEXXZ (out of line,

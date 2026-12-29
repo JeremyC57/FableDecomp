@@ -8,11 +8,12 @@
 //   operator+=(const wchar_t*) 0x0099B940 / GetLength 0x0099B220, CSystemRegistry(const CWideString&, long) 0x0099CF10 /
 //   GetString 0x0099D000 / dtor 0x0099CF70. Globals: the front-end component 0x013B871C (text bank +0x60), the registry key path
 //   0x013BCA30 and value name 0x013BCA34 (CWideString globals). Literals: L"\n\n" 0x01249F28, L"" 0x0122D70C.
-// Layout: `this` is unused. All classes but CSystemRegistry come from their shared headers.
+// Layout: `this` is unused. All classes come from their shared headers.
 // Shape: the group's entry list is reached through a reference into a counted temporary (released, and nulled, before the
 //   loop); the per-entry counted temporary is released after the text is appended; the two parts are written out in full;
 //   the counted-pointer release needs __forceinline in this size TU; `entries.begin()[i]` is pushed in place
 //   (`push [eax+edi*4]`); the registry default is an implicit L"" conversion; a non-static member gives `ret 4`.
+#define FABLE_RETAIL_CSYSTEMREGISTRY_GETSTRING_DECL
 #define FABLE_RETAIL_CBANKFILE_FINDINDEXBYSYMBOLCRC
 #define FABLE_RETAIL_CIVCOUNTEDPOINTER_DTOR_DIRECT_CLEAR
 #define FABLE_RETAIL_CCOUNTEDPOINTER_RELEASEDATA
@@ -30,20 +31,10 @@
 #include "engine/CNewFrontendGameComponent.h"
 #include "fable_compiler.h"
 #include "stlport/fable_map.h"
-#include "engine/CFrontEndManager.h"#pragma optimize("y", off)
+#include "engine/CFrontEndManager.h"
+#include "engine/CSystemRegistry.h"
+#pragma optimize("y", off)
 #pragma optimize("s", on)
-
-// engine/CSystemRegistry.h declares neither GetString nor the two key names.
-class CSystemRegistry {
-public:
-    CSystemRegistry(const CWideString& subKey, long rootSelection);   // 0x0099CF10
-    ~CSystemRegistry();                                    // 0x0099CF70
-    CWideString GetString(const CWideString& valueName, const CWideString& defaultValue) const;   // 0x0099D000
-private:
-    void* m_vfptr_or_root;
-    void* m_key;
-public: static CWideString const PID_KEY_NAME;
-    static CWideString const GAME_LOCAL_MACHINE_REG_KEY; };
 
 CWideString NUISystem::CFrontEndManager::GenerateAboutMessage() const
 {
@@ -57,8 +48,8 @@ CWideString NUISystem::CFrontEndManager::GenerateAboutMessage() const
             message += L"\n\n";
         }
     }
-    CSystemRegistry registry(const_cast<CWideString&>(CSystemRegistry::GAME_LOCAL_MACHINE_REG_KEY), 1);
-    CWideString value = registry.GetString(const_cast<CWideString&>(CSystemRegistry::PID_KEY_NAME), L"");
+    CSystemRegistry registry(CSystemRegistry::GAME_LOCAL_MACHINE_REG_KEY, 1);
+    CWideString value = registry.GetString(CSystemRegistry::PID_KEY_NAME, L"");
     if (value.GetLength()) {
         message += value;
         message += L"\n\n";

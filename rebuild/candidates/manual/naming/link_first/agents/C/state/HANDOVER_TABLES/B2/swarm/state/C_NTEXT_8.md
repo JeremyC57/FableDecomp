@@ -13,3 +13,4 @@
 - HOME_CHANGE.tsv: one line, 004936ec, on the MAY list. 27 rows turn strong -> pick-any (selch.py), all others template members or deleting destructors.
 - Left for the build: build1.sh (takes lanes/HEAD4 itself), expect.py against the measured moves, pre-check, fin.sh; README tokens BASESHA GATEDSHA HDRNEW PREBASE STEPS TESTLINE STEP6 NONAMELINE NEQOLD.
 - The pdbname step of chkall.sh ends in a traceback as before (it looks for a folder v12/t8).
+- 12:42 main read the 51 texts changed since 07:20, the 23 new header hunks and the README: 00636e50 says PLAYER_MODE_NULL (engine/EPlayerMode.h), object the same (cure/, src/, in/ renewed).

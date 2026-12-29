@@ -10,31 +10,13 @@
 // CWideString::~CWideString @ 0x0099B510 (the by-value parameter, destroyed on both paths).
 // Shape: the landed 0x00A70FF0 template with a 4-byte class element: the else branch pushes the comparator and rebuilds the value in
 // the argument area with the copy constructor.
-class CWideString { public:
-    void* PStringData;
-    CWideString(const CWideString& other);              // 0x0099B720
-    ~CWideString();                                     // 0x0099B510
-    const CWideString& operator=(const CWideString& other);   // 0x0099B7D0
-    bool operator<(const CWideString& other) const;     // 0x0099AF70
-};
-namespace std {
-template <class _Tp> struct less {
-    bool operator()(const _Tp& __x, const _Tp& __y) const { return __x < __y; }
-};
-template <class _BidirectionalIter1, class _BidirectionalIter2>
-_BidirectionalIter2 __fastcall copy_backward(_BidirectionalIter1 __first, _BidirectionalIter1 __last, _BidirectionalIter2 __result);   // 0x00497460
-template <class _RandomAccessIter, class _Tp, class _Compare>
-void __fastcall __unguarded_linear_insert(_RandomAccessIter __last, _Tp __val, _Compare __comp);   // 0x009B1870
-
-template <class _RandomAccessIter, class _Tp, class _Compare>
-void __fastcall __linear_insert(_RandomAccessIter __first, _RandomAccessIter __last, _Tp __val, _Compare __comp)
-{
-    if (__comp(__val, *__first)) {
-        copy_backward(__first, __last, __last + 1);
-        *__first = __val;
-    }
-    else
-        __unguarded_linear_insert(__last, __val, __comp);
-}
-template void __fastcall __linear_insert(CWideString*, CWideString*, CWideString, less<CWideString>);
-}
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_CWIDESTRING
+#define FABLE_RETAIL_CWIDESTRING_RELATIONAL_PASS32
+#define FABLE_RETAIL_STLP_SORT_INTERNALS
+#define FABLE_RETAIL_STLP_SORT_COPY_BACKWARD_NOINLINE
+#include "rebuild_abi.h"
+#include "fable_string.h"
+#include "stlport/fable_containers.h"
+namespace std { template <> CWideString* FABLE_FASTCALL copy_backward(CWideString* first, CWideString* last, CWideString* result); }   // 0x00497460
+template void FABLE_FASTCALL std::__linear_insert(CWideString*, CWideString*, CWideString, std::less<CWideString>);

@@ -13,6 +13,12 @@
 // CTCInventoryExperience 0x005E45D8 (64 bytes) / 0x005E4618 (62 bytes) against retail 0x0056EC8C (63) / 0x0056ECCB (61)) and retail keeps that order with Up in slot 38 in every inventory
 // vtable; each override tail-jumps to the base handler of its own slot. The earlier Up/Down names of this pair were swapped.
 // Retail offsets (the PDB header is 0x44..0x50 bytes wider ahead of these: 16-byte containers).
+#define FABLE_RETAIL_CTCINVENTORYEXPERIENCE
+#define FABLE_RETAIL_VT_CTCINVENTORYEXPERIENCE
+#define FABLE_RETAIL_CTCINVENTORYEXPERIENCE_MENULIST
+#define FABLE_RETAIL_CTCINVENTORYEXPERIENCE_SPENDINFO
+#define FABLE_RETAIL_CTCINVENTORYEXPERIENCE_STATINDICATOR_DECL
+#define FABLE_RETAIL_CENGINEPERSISTENTPRIMITIVEBASE
 #define FABLE_RETAIL_CCHARSTRING
 #define FABLE_RETAIL_CWIDESTRING
 #define FABLE_RETAIL_CTCBASE
@@ -25,21 +31,8 @@
 #include "engine/CDefPointer.h"
 namespace NUISystem { class CComponent; class CList; }
 #include "engine/NInventory_CTCInventoryBase.h"
+#include "engine/CTCInventoryExperience.h"
 #pragma optimize("s", on)
-
-// engine/CTCInventoryExperience.h does not declare DecrementStatIndicator 0x0056E5DE; its base comes from the shared header.
-class CTCInventoryExperience : public NInventory::CTCInventoryBase {   // RTTI .?AVCTCInventoryExperience@@, vtable 0x0124F11C
-public:
-    unsigned char _pad_base[0x1BC - sizeof(NInventory::CTCInventoryBase)];
-    long statIndicatorPos;                      // +0x1BC
-    long statIndicatorMax;                      // +0x1C0
-    unsigned char _pad_1c4[0x44];
-    std::vector<long> MenuDisplayListExperienceItem;  // +0x208
-    void DecrementStatIndicator();              // 0x0056E5DE
-    virtual void ProcessInventoryInputUp();     // slot 38 (0x0056EC8C)
-    virtual void ProcessInventoryInputDown();   // slot 39 (0x0056ECCB)
-};
-FABLE_STATIC_ASSERT(offsetof(CTCInventoryExperience, MenuDisplayListExperienceItem) == 0x208);
 
 void CTCInventoryExperience::ProcessInventoryInputUp()
 {

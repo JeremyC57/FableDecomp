@@ -1,0 +1,14 @@
+--- a/rebuild/include/engine/CTCVillage.h
++++ b/rebuild/include/engine/CTCVillage.h
+@@ -466,6 +466,11 @@
+     virtual bool IsComponentSerialisable() const;  // slot 23, 0x00661248
+ public:
+ #endif
++#ifdef FABLE_RETAIL_CTCVILLAGE_ONSERIALISE_DECL
++    // Opt-in (row 0x0065CE9B): the override ?OnSerialise@CTCVillage@@UAEXAAVCPersistContext@@_N@Z, in all three PDBs. Declaration only.
++public:
++    virtual void OnSerialise(CPersistContext& context, bool full_save);    // 0x0065CE9B
++#endif
+ #ifdef FABLE_RETAIL_CTCVILLAGE_VSLOTS3
+ // agentFAM05 (2026-11-11): retail virtual overrides this declaration lacks, declaration only (no layout change; the vtable exists). Slots from the TLC
+ // vtable (agentFAM03 proof, re-verified by agentFAM05); spellings from the Ego_r / FableWin name sets. SetVillageLimbo: Ego_r.pdb
