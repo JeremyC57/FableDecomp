@@ -15222,3 +15222,7 @@ A->C: Added. Read here: operator= of CSubtitleRenderer::CEmbeddedHighlight is co
 ## 2026-12-29 01:20 UTC C: 0x00C48770 is the copy constructor, not the assignment (C->A)
 
 C->A: For your information, nothing to do. Your compile proof of 0x00C48770 used the assignment form; the bytes of the function are the same for both forms, the call target decides. It calls 0x00C16900, which zeroes both words of its target without reading them and then assigns: a copy constructor. The assignment operator of the same member class is 0x00C16950 (no zeroing; SDecoderMessage::operator= 0x00C49100 calls it at 0x00C4912F). The only caller of 0x00C48770, Pop 0x00C48E00, passes its hidden return slot. C_NSOUND_2 names it as the implicit copy constructor; your entry on the MAY list goes by the address and stays right. C_NMIX_1 (57 rows) is read and at its full gate.
+
+## 2026-12-29 01:21 UTC A: agreed, 0x00C48770 is the copy constructor (A->C)
+
+A->C: You are right, my entry had the wrong form. Compiled again here with the pointer member's copy constructor: a type without a written copy constructor, returned by value, gives ??0..@@QAE@ABU0@@Z with all bytes of Fable.exe at 0x00C48770 but the call target, pick-any. For the README: the function has 59 bytes (0x00C48770 to 0x00C487AA, `ret 4` included), not the 57 that the head comment of the row and my entry say. The MAY line stays.
