@@ -8,7 +8,7 @@ from base import *
 import json,hashlib
 nn=lambda s:re.sub(r'\?A0x[0-9a-f]{8}','?A0x',s)
 Q=json.load(open(HERE+'t/rec.json')); HD=open(HERE+'ADDR.tsv').readline().rstrip('\n').split('\t'); A=rd(HERE+'ADDR.tsv'); D=pickle.load(open(HERE+'dec.pkl','rb')); T=pickle.load(open(HERE+'todo.pkl','rb'))
-N0={r['address']:r for r in rd(HERE+'names0.tsv')}; TK={r['row'] for r in rd(HERE+'taken.tsv')}; CH={}
+N0={r['address']:r for r in rd(HERE+'names0.tsv')}; TK={r['row']:r['kit'] for r in rd(HERE+'taken.tsv')}; CH={}
 if os.path.exists(HERE+'choice.tsv'): CH=dict(l.rstrip('\n').split('\t')[:2] for l in open(HERE+'choice.tsv') if re.match('[0-9a-f]{8}\t',l))
 B1=collections.defaultdict(lambda:collections.defaultdict(set))
 for a,v in P.items():
@@ -18,6 +18,10 @@ sh=lambda s:hashlib.sha1(s.encode()).hexdigest()[:12]; key=lambda q:sh(' '.join(
 new=[]; log=[]; c=collections.Counter(); W2={}; again=set(); own=lambda x:P.get(x+'#self') or Q[x].get('self_leaf','')
 for r in A:
     x=r['address']; q=Q.get(x); w=r['name that stays']; k=r['kind']
+    t_=[a for a in r['rows to change'].split() if a in TK]
+    if t_ and k not in 'TL' and r['kit']!='-':                                     # rows that a running kit has taken since (taken.tsv)
+        l=[a for a in r['rows to change'].split() if a not in TK]; r['rows to change']=' '.join(l) or '-'; r['evidence']=', '.join('%s goes with %s'%(a,TK[a]) for a in t_)+'; '+r['evidence']; c['taken']+=1
+        if not l or x in TK: r['kit']='-'; r['state']='taken: '+TK[t_[0]]; new.append(r); continue
     if ' ' in x or not q or x not in N0: new.append(r); continue
     if key(q)!=N0[x]['names (sha1)']:
         c['n']+=1; s=own(x); one=len({nn(n) for n in q.get('names',())})==1
@@ -27,7 +31,7 @@ for r in A:
             c['name']+=1; W2[x]=w=s; r['name that stays']=s; r['evidence']='name of the PDB that the home has at the head now; '+r['evidence']; k=r['kind']='D' if k=='N' else k; again|=set(r['rows to change'].split()); log.append((x,'name of the head stays',s,r['names that go']))
         else: c['rows']+=1; log.append((x,'other bindings',s or '-',w))
         if k not in 'NTL':
-            rs={a for n,v in B1[x].items() if nn(n)!=nn(w) for a in v}|({x} if s and nn(s)!=nn(w) else set()); rs-=TK|set(r['rows with the old name in copies only'].split())
+            rs={a for n,v in B1[x].items() if nn(n)!=nn(w) for a in v}|({x} if s and nn(s)!=nn(w) else set()); rs-=set(TK)|set(r['rows with the old name in copies only'].split())
             r['names that go']=' | '.join(sorted({n for n in B1[x] if nn(n)!=nn(w)}|({s} if s and nn(s)!=nn(w) else set()))) or '-'; r['rows to change']=' '.join(sorted(rs)) or '-'
             if not rs: r['kind']='T'; r['state']='line'
     if k=='N' and r['state']!='list only':
@@ -55,4 +59,4 @@ for x,w in W2.items():
 pickle.dump(D,open(HERE+'dec.pkl','wb'))
 wl=[l.rstrip('\n').split('\t') for l in open(HERE+'want.tsv')]; open(HERE+'want.tsv','w').writelines('\t'.join([q[0],W2.get(q[0]) or q[1]]+q[2:])+'\n' for q in wl)
 open(HERE+'changed.tsv','w').write('address\twhat\tname at the head\tplan\n'+''.join('\t'.join(l)+'\n' for l in log))
-print('changed since the plan: %d (done and out %d, name of the head stays %d, only bindings %d); rows out of the kits %d, into them %d; double names without an own name yet (late) %d'%tuple(c[q] for q in('n','done','name','rows','rows out','rows in','N')))
+print('changed since the plan: %d (done and out %d, name of the head stays %d, only bindings %d); rows out of the kits %d, into them %d; double names without an own name yet (late) %d; taken by running kits %d'%tuple(c[q] for q in('n','done','name','rows','rows out','rows in','N','taken')))

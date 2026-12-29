@@ -119,3 +119,4 @@ fable_string.h:675	comment "declaration only, no row defines it" is out of date 
 00b806e0	later	one text for 00b806e0 00b812f0 00b814b0 00b81640 (strong copies of CalculateFadeOut, old name g_pEngineSimulationManager); three claims to write
 004dcec1	-	deleting destructor of CTCLightningOrb still named ?CTCLightningOrb_ScalarDeletingDestructor@@YIPAXPAXHI@Z (one name, stand-in): thin row of the constructor, as 004e7683 in C_NCURE_18 (B2, 29 Dec 18:04)
 005bbc4e	-	trial text swarm/kitwork/C_NCURE_18.newspell/005bbc4e.trial.cpp: own 69 bytes EQUAL without flag, copy of _M_create_node 32 bytes (home 005baf06 34); /d2inlS15 17 20 25 40 100 break the own bytes; -> C_ONE_16 (B2)
+005bbc4e	-	DONE otherwise: joins C_NCURE_18 (main text, /d2inlS20 + noinline on map::insert(hint) in the file); the older line above is void
