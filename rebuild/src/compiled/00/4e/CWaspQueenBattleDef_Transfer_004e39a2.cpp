@@ -5,6 +5,8 @@
 //   stand-in ?Transfer@S@@QAEXPAVCPersistContext@@@Z, shared with 0x004DE772 CBoastingPodiumDef::Transfer).
 // Callee: CPersistContext::Transfer<long> @ 0x00431102 (??$Transfer@J@CPersistContext@@QAEXAAJ@Z) on NumFramesPauseBetweenAttacks (+0x3C, Ego_r.pdb).
 // Model: the new shared engine/CWaspQueenBattleDef.h over engine/CParentDefClassBase.h; engine/CPersistContext.h.
+// Size mode: 0x004E39A2 is no multiple of 16, so the file was compiled for size (VC7.1 puts a function compiled for speed on a multiple of 16).
+#pragma optimize("s", on)
 #define FABLE_RETAIL_DEF_CLASS_BASE
 #include "engine/CPersistContext.h"
 #include "engine/CWaspQueenBattleDef.h"

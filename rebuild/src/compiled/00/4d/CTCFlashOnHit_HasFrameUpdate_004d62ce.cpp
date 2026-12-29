@@ -3,6 +3,8 @@
 // Retail: Fable.exe (TLC, VC7.1) @ 0x004D62CE, thiscall, `ret`.
 // Identity: slot 8 of CTCFlashOnHit's vtable 0x0123E034 (defined here: the slot holds this body in 1 vtable(s), all of CTCFlashOnHit or derived); the Xbox 360 Test PDB virtual order (third source) aligned on 16 TLC-named slots of that vtable puts HasFrameUpdate(void) at this slot; Ego_r/FableWin name set: ?HasFrameUpdate@CTCFlashOnHit@@UBE_NXZ; `ret` matches the signature.
 // Header: engine/CTCFlashOnHit.h (opt-ins as in the landed row CThingCreatureBase_OnHit_00667d30.cpp).
+// Size mode: 0x004D62CE is no multiple of 16, so the file was compiled for size (VC7.1 puts a function compiled for speed on a multiple of 16).
+#pragma optimize("s", on)
 #define FABLE_RETAIL_CTCFLASHONHIT_VSLOTS
 #define FABLE_RETAIL_CCHARSTRING
 #define FABLE_RETAIL_CCLASS

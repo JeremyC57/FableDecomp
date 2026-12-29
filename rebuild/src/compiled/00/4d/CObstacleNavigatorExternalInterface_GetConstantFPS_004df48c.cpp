@@ -8,6 +8,8 @@
 //   name sets; the slot's virtual in engine/CObstacleNavigatorExternalInterface.h, which models the complete table at 0x01241D04). Was the
 //   free stand-in _CObstacleNavigatorExternalInterface_GetConstantFPS (extern "C", no `this`); a thiscall body that does not read ecx is
 //   the same bytes.
+// Size mode: 0x004DF48C is no multiple of 16, so the file was compiled for size (VC7.1 puts a function compiled for speed on a multiple of 16).
+#pragma optimize("s", on)
 #include "engine/CMainGameComponent.h"
 #include "engine/CObstacleNavigatorExternalInterface.h"
 long CObstacleNavigatorExternalInterface::GetConstantFPS() const { return CMainGameComponent::GetConstantFPS(); }

@@ -4,5 +4,7 @@
 //   <stem>_<address>; the stem (ReturnThis) says what the body does. descriptive_names.tsv basis generated:link-only; later evidence replaces it.
 //   The class token T is a pre-existing stand-in, kept because renaming it would move other symbols.
 // Returns `this` unchanged. __fastcall this=ecx.
+// Size mode: 0x004D744A is no multiple of 16, so the file was compiled for size (VC7.1 puts a function compiled for speed on a multiple of 16).
+#pragma optimize("s", on)
 struct T { T* ReturnThis_004d744a(int a0); };
 T* T::ReturnThis_004d744a(int a0) { return this; }

@@ -1,3 +1,5 @@
+// Size mode: 0x004DDB66 is no multiple of 16, so the file was compiled for size (VC7.1 puts a function compiled for speed on a multiple of 16).
+#pragma optimize("s", on)
 class CPersistContext { public: template <class T> void Transfer(T& value); };
 // Leaf: ?Transfer@CWifeDef@@UAEXAAVCPersistContext@@@Z
 // Header port (HP7, 2026-11-29; item 2, gen_port.py): the row's local model `S` replaced by the shared header

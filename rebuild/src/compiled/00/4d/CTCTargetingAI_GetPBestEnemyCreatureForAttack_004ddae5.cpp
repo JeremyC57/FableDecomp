@@ -8,6 +8,8 @@
 //   between them; Ego_r.pdb + FableWin.pdb ?GetPBestEnemyCreatureForAttack@CTCTargetingAI@@UBEPAVCThingCreatureBase@@XZ (public
 //   virtual const), Ego_r.pdb member PBestEnemyCreatureForAttack +0x38. Class from engine/CTCTargetingAI.h
 //   (FABLE_RETAIL_CTCTARGETINGAI_ATTACK), with the include set of the landed 0x007F67C0.
+// Size mode: 0x004DDAE5 is no multiple of 16, so the file was compiled for size (VC7.1 puts a function compiled for speed on a multiple of 16).
+#pragma optimize("s", on)
 #include "fable_compiler.h"
 #define FABLE_RETAIL_DEF_CLASS_BASE
 #define FABLE_RETAIL_BASE_OBJECT

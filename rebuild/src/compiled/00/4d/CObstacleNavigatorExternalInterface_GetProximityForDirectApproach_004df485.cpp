@@ -6,6 +6,8 @@
 //   ret
 // Reads a global float and returns it (float return via ST(0)).
 
+// Size mode: 0x004DF485 is no multiple of 16, so the file was compiled for size (VC7.1 puts a function compiled for speed on a multiple of 16).
+#pragma optimize("s", on)
 class CObstacleNavigatorExternalInterface { public: virtual float GetProximityForDirectApproach() const; };
 float CObstacleNavigatorExternalInterface::GetProximityForDirectApproach() const
 {

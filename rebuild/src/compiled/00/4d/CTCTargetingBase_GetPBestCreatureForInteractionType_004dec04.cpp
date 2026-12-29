@@ -3,6 +3,8 @@
 // Retail: Fable.exe (TLC, VC7.1) @ 0x004DEC04, thiscall, `ret 4`.
 // Identity: slot 32 of CTCTargetingBase's vtable 0x01271E74 (defined here: the slot holds this body in 3 vtable(s), all of CTCTargetingBase or derived); the Xbox 360 Test PDB virtual order (third source) aligned on 17 TLC-named slots of that vtable puts GetPBestCreatureForInteractionType(ECreatureInteractionType) at this slot; Ego_r/FableWin name set: ?GetPBestCreatureForInteractionType@CTCTargetingBase@@UBEPAVCThingCreatureBase@@W4ECreatureInteractionType@@@Z; `ret` matches the signature.
 // Header: engine/CTCTargetingBase.h (opt-ins as in the landed row CTCSpecialAbilities_SetupDrainLifeSpell_0072b260.cpp).
+// Size mode: 0x004DEC04 is no multiple of 16, so the file was compiled for size (VC7.1 puts a function compiled for speed on a multiple of 16).
+#pragma optimize("s", on)
 #define FABLE_RETAIL_CCHARSTRING
 #define FABLE_RETAIL_CCLASS
 #define FABLE_RETAIL_DEF_CLASS_BASE

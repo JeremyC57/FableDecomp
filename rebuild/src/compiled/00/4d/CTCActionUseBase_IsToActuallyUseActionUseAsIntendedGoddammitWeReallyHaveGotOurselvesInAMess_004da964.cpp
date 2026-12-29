@@ -3,6 +3,8 @@
 // Retail: Fable.exe (TLC, VC7.1) @ 0x004DA964, thiscall, `ret`.
 // Identity: slot 31 of CTCCarriedActionUseBase's vtable 0x0123F894 (defined here: the slot holds this body in 39 vtable(s), all of CTCActionUseBase or derived); the Xbox 360 Test PDB virtual order (third source) aligned on 13 TLC-named slots of that vtable puts IsToActuallyUseActionUseAsIntendedGoddammitWeReallyHaveGotOurselvesInAMess(void) at this slot; Ego_r/FableWin name set: ?IsToActuallyUseActionUseAsIntendedGoddammitWeReallyHaveGotOurselvesInAMess@CTCActionUseBase@@UBE_NXZ; `ret` matches the signature.
 // Header: engine/CTCActionUseBase.h (opt-ins as in the landed row CTCActionUseBase_OnCreate_007eac10.cpp).
+// Size mode: 0x004DA964 is no multiple of 16, so the file was compiled for size (VC7.1 puts a function compiled for speed on a multiple of 16).
+#pragma optimize("s", on)
 #define FABLE_RETAIL_CTCACTIONUSEBASE_VSLOTS
 #define FABLE_RETAIL_BASE_OBJECT
 #define FABLE_RETAIL_CTCBASE

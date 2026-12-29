@@ -1,0 +1,3 @@
+stand-in 004e074b -> 004e0750 ??4CTimeAppearanceFadeDef@@QAEAAV0@ABV0@@Z | home self ??4CBase_00431f10_Derived_004e0750@@QAEAAU0@ABU0@@Z
+stand-in 004e45f2 -> 004e45f7 ??4CThunderBattleDef@@QAEAAV0@ABV0@@Z | home self ??4CBase_00431ed0_Derived_004e45f7@@QAEAAU0@ABU0@@Z
+CALLTARGETS A_SIZE_2: 79 references, 0 BAD, 0 BAD VALUE, 2 stand-in, 0 names without home or binding, 0 rows not read, 0 reviewed, 0 funclet rows left out
