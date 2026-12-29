@@ -17,16 +17,16 @@ equiv rc 0
 rows checked 111 -> differing lines in EQUIV.tsv
 rows that differ: 0
 == CMainGameComponent.h
-engine/CMainGameComponent.h: seen by 2881 rows (399 of them through another row's source) and 28 other headers
-2881
+engine/CMainGameComponent.h: seen by 2883 rows (399 of them through another row's source) and 28 other headers
+2883
 equiv rc 0
-rows checked 2881 -> differing lines in EQUIV.tsv
+rows checked 2883 -> differing lines in EQUIV.tsv
 rows that differ: 0
 == CNetworkClient.h
-engine/CNetworkClient.h: seen by 2889 rows (401 of them through another row's source) and 29 other headers
-2889
+engine/CNetworkClient.h: seen by 2891 rows (401 of them through another row's source) and 29 other headers
+2891
 equiv rc 0
-rows checked 2889 -> differing lines in EQUIV.tsv
+rows checked 2891 -> differing lines in EQUIV.tsv
 rows that differ: 0
 == CParticleProgram.h
 engine/CParticleProgram.h: seen by 32 rows (0 of them through another row's source) and 0 other headers
@@ -41,10 +41,10 @@ equiv rc 0
 rows checked 129 -> differing lines in EQUIV.tsv
 rows that differ: 0
 == CTCHeroStats.h
-engine/CTCHeroStats.h: seen by 225 rows (16 of them through another row's source) and 0 other headers
-225
+engine/CTCHeroStats.h: seen by 226 rows (16 of them through another row's source) and 0 other headers
+226
 equiv rc 0
-rows checked 225 -> differing lines in EQUIV.tsv
+rows checked 226 -> differing lines in EQUIV.tsv
 rows that differ: 0
 == CTCInventoryAbilities.h
 engine/CTCInventoryAbilities.h: seen by 131 rows (23 of them through another row's source) and 0 other headers
@@ -64,4 +64,3 @@ engine/CThreadedFileManager.h: seen by 13 rows (1 of them through another row's 
 equiv rc 0
 rows checked 13 -> differing lines in EQUIV.tsv
 rows that differ: 0
-OFFDONE

@@ -1,6 +1,6 @@
 # C_NTEXT_7: retail's names for 38 rows and their callees, shared classes in place of local ones
 
-Account C kit, made on C's second machine. 38 rows, 37 new tests and one extended test, one new shared header, eleven shared headers with small declaration switches that are off by default, one new compiler flag. No own function changes a byte. Built with VC7.1 RTM (cl 13.10.3077) at BASESHA, gated at GATEDSHA.
+Account C kit, made on C's second machine. 38 rows, 37 new tests and one extended test, one new shared header, eleven shared headers with small declaration switches that are off by default, one new compiler flag. No own function changes a byte. Built with VC7.1 RTM (cl 13.10.3077) at 232616bbcf, gated at GATEDSHA.
 
 **On top: what needs reading**
 
@@ -9,9 +9,13 @@ Account C kit, made on C's second machine. 38 rows, 37 new tests and one extende
 - **0x0098E1B0 is `CThreadedFileManager::ProcessDirtyDiscError`.** Its caller 0x004189C2 called it `GFFrameHook`, a made-up name. Now caller and row have the name of both PDBs.
 - **0x00862780 called slot 77 of the creature `AreWeaponsUnsheathed`; it is `IsPlayerCharacter`.** The landed rows 0x00835940 (CThingAICreature) and 0x0052ABE0 (CThingPlayerCreature) stand in that slot and have that name, which all three PDBs have for both classes. The call is virtual, so no symbol shows it. Two more corrections there: the player's getter is `GetPPlayerCharacter` (FableWin.pdb and Ego_d.pdb; FableWin.exe calls it at this place), not the made-up `GetPCharacterThing`; and bit 10h of +0x6C is the type bit of CThingAICreature, not "has information to give".
 - **0x006637D0 gets the flag /d2inlS20** (CATALOG_EDITS.tsv). HEAD had five classes in the row (C3DVector and CRightHandedSet with `__forceinline` members, CThing, CTCDParticleEmitter and a class of table slots). With the shared classes VC7.1 calls `CThing::GetTCDriver` and `CRightHandedSet::Set` and makes 430 bytes; Fable.exe has both expanded, and with the flag the function has its 444 bytes, all equal.
+- **New inline controls stand in one row, 0x0041E6D3; no header gets one.** `forceinline` (FABLE_FORCEINLINE, once): on the speed specialization `~CCountedPointer<CTexture>`, because Fable.exe expands it at the end of `UI_ACTION_TYPE_LOAD_PHOTO` (0x00426788 calls 0x0041BB30); as a plain inline VC7.1 calls the destructor there. `optimize`, five more `#pragma optimize("s", on)` lines (8 at HEAD, 13 now): each returns to the size mode of this unit behind a part that is read in speed mode, or behind a header that ends its own blocks with `optimize("", on)`. The parts are fable_containers.h (iterator operators 0x0041C7A0, 0x0041C7B0, 0x0041C7C0), fable_ui_size_copies.h, CVectorMap.h, CPixelFormat.h (0x0041C850) and the members of `CCountedPointer<CTexture>` (0x0041BB30, 0x0041BC90, 0x0041BD80, 0x0041C030). They are there only for the copies; the row's own function has the same bytes as at HEAD.
 - **Seven names stand in none of the three PDBs** (searched in the raw files): the STLport 4.6 heap and sort functions on Lionhead types (0x005140A0, 0x00819B10, 0x0081AA50, 0x0081B730, 0x0081B910, 0x0081BAD0, 0x0081D450). The PDBs hold other versions of the library. They have a line each in DESCRIPTIVE.tsv. The two `sort_heap` (0x007214A0, 0x0081C670) stand in FableWin.pdb and Ego_d.pdb, not in Ego_r.pdb.
 - **16 catalog edits:** the flag above and 15 modules that said `_global` or another class than the function's own; 13 manifest names (MANIFEST_RELABEL.tsv).
-- **37 addresses move in the name tracker** (EXPECTED_MOVES.tsv): 29 to `agree_pdb`, 7 to `agree_descriptive` (the seven names above), 1 to `agree_std`. 30 of them are rows of the kit, seven are callees whose last wrong caller stands here: 0x005B43A2, 0x0071FF00, 0x00734210, 0x0073A760, 0x0073A7D0, 0x009E3940 and 0x009E3970.
+- **Seven strong functions become pick-any, because they are template functions now:** 0x00819B10, 0x0081AA50, 0x0081B730, 0x0081B910, 0x0081BAD0, 0x0081C670 and 0x0081D450. Their old rows were plain functions with made-up names. home_change.py calls each change "template" and ends with 0; HOME_CHANGE.tsv needs no line for them.
+- **38 addresses move in the name tracker** (EXPECTED_MOVES.tsv): 30 to `agree_pdb`, 7 to `agree_descriptive` (the seven names above), 1 to `agree_std`. 31 of them are rows of the kit, seven are callees whose last wrong caller stands here: 0x005B43A2, 0x0071FF00, 0x00734210, 0x0073A760, 0x0073A7D0, 0x009E3940 and 0x009E3970.
+
+**On the built objects:** 38 of 38 own functions equal to Fable.exe in two comparisons, all bytes and all targets (logs/exe.txt); 38 tests pass; used copies that differ 0, unused 2 as at HEAD. One start address is not aligned as its object asks: 0x0057DE14 (4 mod 16, object 16), and HEAD's object asks the same.
 
 The three tests of the owner, in one line each: *matches retail:* own functions have the bytes of Fable.exe, relocation targets included (logs/retail.tsv). *Behaves as retail:* 38 tests link the rows' own objects. *Clean portable C++:* 36 rows lose local classes, 37 of the 38 have none left, no new asm, no volatile, no new pragma but the size and speed modes that the homes of the copies have.
 
@@ -71,13 +75,13 @@ How the twelve of 0x0041E6D3 were cured: the headers of the iterators and of CPi
 | 0x00B5A160 | `CEngineScreenEffectColourFilter::UpdateUVs()` | `?UpdateUVs@CEngineScreenEffectColourFilter_UpdateUVs@@QAEXXZ` |
 | 0x00B8FAD0 | `CEnginePrimitiveTypeInfo::RegisterPrimitiveManager(CEnginePrimitiveManager* manager)` | `?RegisterPrimitiveManager@CEnginePrimitiveTypeInfo_Methods@@QAEXPAVCEnginePrimitiveMana...` |
 
-"Before" is the spelling of the row's object at HEAD. Names: Ego_r.pdb and FableWin.pdb unless said above. 0x006637D0 stands in an unnamed namespace, whose hash depends on the file path; the row's leaf is the part before the hash.
+"Before" is the spelling of the row's object at HEAD. Names: Ego_r.pdb and FableWin.pdb unless said above. 0x006637D0 stands in an unnamed namespace, whose hash depends on the file path; the row's leaf has the hash of the built object. All three PDBs have the name with this signature, with a hash of their own.
 
 0x0041E6D3 changes one word in its classes: the first parameter of `AssignAbilitySwappingPC` is a `long`, as in both PDBs (0x005F4519), not an `EHeroAbility`. The rest of its change is the cure of the copies and eight local classes that come from shared headers now.
 
 ## 2. Shared headers
 
-Eleven headers with small switches that are off by default: one switch each, CAnimateThing.h two. Declarations only, but for four one-line getters. Nothing moves in any class. With the switches off no reader changes its preprocessed text: 2,889 rows see CNetworkClient.h, 2,881 CMainGameComponent.h, 225 CTCHeroStats.h, 131 CTCInventoryAbilities.h, 44 CTCInventoryClothing.h, 129 CTCCombat.h, 111 CAnimateThing.h, 32 CParticleProgram.h, 14 C3DClothPrimitive.h, 13 CThreadedFileManager.h, 5 C3DMeshFileClothChunk.h; none differs (logs/readers.txt).
+Eleven headers with small switches that are off by default: one switch each, CAnimateThing.h two. Declarations only, but for four one-line getters. Nothing moves in any class. With the switches off no reader changes its preprocessed text: 2,891 rows see CNetworkClient.h, 2,883 CMainGameComponent.h, 226 CTCHeroStats.h, 131 CTCInventoryAbilities.h, 44 CTCInventoryClothing.h, 129 CTCCombat.h, 111 CAnimateThing.h, 32 CParticleProgram.h, 14 C3DClothPrimitive.h, 13 CThreadedFileManager.h, 5 C3DMeshFileClothChunk.h; none differs (logs/readers.txt).
 
 | Header | Switch | What it declares |
 |---|---|---|
@@ -134,3 +138,21 @@ Error control (logs/ctl.log): one byte is changed in the object, and the test mu
 - 0x00AC3E00 (8): `free` of a null pointer; the alignment and size of the stack frame; the size asked of `new`; four places in the release of the temporary group, whose count cannot reach zero there because the assignment before it holds one more.
 
 The empty functions (0x004AE9C0, 0x00749D60, 0x007C3000, 0x0098E1B0, 0x009AC9E0, 0x009F8C10) have nothing that can be changed; their tests call them a million times and look at the object and the stack.
+
+## Used copies that call a name without a home (NONAME, `usedcopies.py`)
+
+None in the rows of this kit.
+
+## Copies that differ from their landed function at HEAD already
+
+The kit changes none of these 2 copies. They come from classes in the rows that this kit does not touch; what they do differently was not run. 0 of them are used: a class table or a function of the same object refers to them, so they remain open work (last column). Nothing refers to the other 2.
+
+| Copy | Landed function | Rows | Used (open work) in |
+|---|---|---|---|
+| `??_GCTexture@@QAEPAXI@Z` | 0x0041BB00 | 1: 0x0041E6D3 | none |
+| `?HasTC@CThing@@QBE_NW4ETCInterfaceType@@@Z` | 0x004118C0 | 1: 0x0041E6D3 | none |
+
+## Landing
+
+- Queue subject: `land: 38 functions and the calls to them carry retail's names, on the shared classes (C_NTEXT_7)`
+- CParticleProgram.h is edited by C_NHEAD_3 too, CTCCombat.h by C_NHARD_2, CTCInventoryClothing.h by C_NR402_1: the kit that lands second lays its hunk on the other's text and makes its BASE line new.

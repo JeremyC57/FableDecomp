@@ -1,0 +1,79 @@
+EQUAL 004189c2 own  440 bytes 38 relocations ?Run@CMainGameComponent@@UAE_NPAPAVCGameComponent@@@Z
+EQUAL 0041e6d3 own  35651 bytes 1706 relocations ?Action@CManager@NUISystem@@UAEXAAV?$CCountedPointer@VCAction@NUISystem@@@@@Z
+EQUAL 004ae9c0 own  1 bytes 0 relocations ?WaitForSync@CNetworkClient@@QAEXXZ
+EQUAL 005140a0 own  97 bytes 1 relocations ??$__push_heap@PAPAVCThingBuilding@@HPAV1@VCIsHouseLargerThan@@@std@@YIXPAPAVCTh
+EQUAL 0057de14 own  67 bytes 4 relocations ?ApplyPenaltyForDeath@CTCHeroStats@@QAEXXZ
+EQUAL 005b4ea8 own  18 bytes 1 relocations ?AddClothingToMannequin@CTCInventoryClothing@@QAEXJ@Z
+EQUAL 005f4519 own  156 bytes 4 relocations ?AssignAbilitySwappingPC@CTCInventoryAbilities@@QAEXJKJPAVCComponent@NUISystem@@
+EQUAL 006637d0 own  444 bytes 14 relocations ?CreateWeaponHitTargetEffect@?A0x9aa601b7@@YIXPBVCThing@@ABVC3DVector@@1_N22@Z
+EQUAL 006d6340 own  26 bytes 0 relocations ?ApplyPenaltyForDeath@CTCHeroExperience@@QAEXXZ
+EQUAL 007214a0 own  334 bytes 1 relocations ??$sort_heap@PAU?$pair@JVCTextureLayer@CTCHeroMorph@@@std@@V?$CKeyPairCompareLes
+EQUAL 00730610 own  23 bytes 0 relocations ?IsLockableByOwner@CTCDoor@@QBE_NXZ
+EQUAL 00731be0 own  16 bytes 0 relocations ?SetAngle@CTCSpotLight@@QAEXM@Z
+EQUAL 00749d60 own  1 bytes 0 relocations ?StatRegisterClass@CTCCreatureGenerator@@SIXXZ
+EQUAL 00749dc0 own  3 bytes 0 relocations ?AreAllCreaturesAlive@CTCCreatureGenerator@@QBE_NXZ
+EQUAL 0077b070 own  10 bytes 0 relocations ?SetPTCReceptor@CTCActivationTrigger@@QAEXPAVCTCActivationReceptorBase@@@Z
+EQUAL 007bed70 own  4 bytes 0 relocations ?IsKnockDown@CTCShotDefinitionBase@NThingShot@@QBE_NXZ
+EQUAL 007bed80 own  4 bytes 0 relocations ?IsDecapitate@CTCShotDefinitionBase@NThingShot@@QBE_NXZ
+EQUAL 007c3000 own  1 bytes 0 relocations ?CancelMove@CTCDrainLife@@QAEXXZ
+EQUAL 00819b10 own  145 bytes 0 relocations ??$__push_heap@PAU?$pair@W4EHeroMorphType@@VCTextureMorphEntry@@@std@@HU12@V?$CK
+EQUAL 0081aa50 own  208 bytes 1 relocations ??$__adjust_heap@PAU?$pair@W4EHeroMorphType@@VCTextureMorphEntry@@@std@@HU12@V?$
+EQUAL 0081b730 own  179 bytes 0 relocations ??$__unguarded_partition@PAU?$pair@W4EHeroMorphType@@VCTextureMorphEntry@@@std@@
+EQUAL 0081b910 own  127 bytes 1 relocations ??$__pop_heap@PAU?$pair@W4EHeroMorphType@@VCTextureMorphEntry@@@std@@U12@V?$CKey
+EQUAL 0081bad0 own  123 bytes 1 relocations ??$__make_heap@PAU?$pair@W4EHeroMorphType@@VCTextureMorphEntry@@@std@@V?$CKeyPai
+EQUAL 0081c670 own  139 bytes 1 relocations ??$sort_heap@PAU?$pair@W4EHeroMorphType@@VCTextureMorphEntry@@@std@@V?$CKeyPairC
+EQUAL 0081d450 own  120 bytes 3 relocations ??$__partial_sort@PAU?$pair@W4EHeroMorphType@@VCTextureMorphEntry@@@std@@U12@V?$
+EQUAL 00862780 own  798 bytes 47 relocations ?UpdateIdleAnim@CModeStandBase@@AAEXAAVCAnimateThing@@@Z
+EQUAL 008977f0 own  141 bytes 6 relocations ?ApplyHeroPenaltyForDeath@CGameScriptInterface@@UBEXXZ
+EQUAL 0089aff0 own  90 bytes 2 relocations ?EntitySetCombatAbility@CGameScriptInterface@@UBEXABVCScriptThing@@M@Z
+EQUAL 0098e1b0 own  1 bytes 0 relocations ?ProcessDirtyDiscError@CThreadedFileManager@@SIXXZ
+EQUAL 009ac9e0 own  3 bytes 0 relocations ?ScrambleDefs@CDefinitionManager@@QAEX_N@Z
+EQUAL 009f8c10 own  1 bytes 0 relocations ?Update@CProfileManager@@QAEXXZ
+EQUAL 009fd2b0 own  212 bytes 7 relocations ?GetTextureType@CGraphicDataBank@@ABE?AW4ETextureType@1@ABVCGraphicHeader@1@_N@Z
+EQUAL 00a0a940 own  130 bytes 3 relocations ?Init@CRenderManagerCore@@QAEXPAUIDirect3DDevice9@@@Z
+EQUAL 00aa7ea0 own  147 bytes 1 relocations ?CountSubChunksOfType@CChunkedFileSuperChunk@@QBEKPBD@Z
+EQUAL 00abfcd0 own  19 bytes 2 relocations ?HasExtendedProperties@C3DMeshFileMaterialChunk@@QBE_NXZ
+EQUAL 00ac3e00 own  441 bytes 20 relocations ??0C3DClothPrimitive@@QAE@ABVC3DMeshFileClothChunk@@@Z
+EQUAL 00b5a160 own  108 bytes 5 relocations ?UpdateUVs@CEngineScreenEffectColourFilter@@AAEXXZ
+EQUAL 00b8fad0 own  112 bytes 1 relocations ?RegisterPrimitiveManager@CEnginePrimitiveTypeInfo@@QAEXPAVCEnginePrimitiveManag
+EXE C_NTEXT_7 rows 38 equal to Fable.exe 38 other bytes 0 other target 0
+004189c2	EQUAL	444 bytes in 2 sections, all targets proven
+0041e6d3	EQUAL	36898 bytes in 54 sections, all targets proven
+004ae9c0	EQUAL	1 bytes in 1 sections, all targets proven
+005140a0	EQUAL	97 bytes in 1 sections, all targets proven
+0057de14	EQUAL	67 bytes in 1 sections, all targets proven
+005b4ea8	EQUAL	18 bytes in 1 sections, all targets proven
+005f4519	EQUAL	156 bytes in 1 sections, all targets proven
+006637d0	EQUAL	539 bytes in 5 sections, all targets proven
+006d6340	EQUAL	26 bytes in 1 sections, all targets proven
+007214a0	EQUAL	334 bytes in 1 sections, all targets proven
+00730610	EQUAL	23 bytes in 1 sections, all targets proven
+00731be0	EQUAL	16 bytes in 1 sections, all targets proven
+00749d60	EQUAL	1 bytes in 1 sections, all targets proven
+00749dc0	EQUAL	3 bytes in 1 sections, all targets proven
+0077b070	EQUAL	10 bytes in 1 sections, all targets proven
+007bed70	EQUAL	4 bytes in 1 sections, all targets proven
+007bed80	EQUAL	4 bytes in 1 sections, all targets proven
+007c3000	EQUAL	1 bytes in 1 sections, all targets proven
+00819b10	EQUAL	145 bytes in 1 sections, all targets proven
+0081aa50	EQUAL	208 bytes in 1 sections, all targets proven
+0081b730	EQUAL	179 bytes in 1 sections, all targets proven
+0081b910	EQUAL	127 bytes in 1 sections, all targets proven
+0081bad0	EQUAL	123 bytes in 1 sections, all targets proven
+0081c670	EQUAL	139 bytes in 1 sections, all targets proven
+0081d450	EQUAL	120 bytes in 1 sections, all targets proven
+00862780	EQUAL	859 bytes in 7 sections, all targets proven
+008977f0	EQUAL	141 bytes in 1 sections, all targets proven
+0089aff0	EQUAL	90 bytes in 1 sections, all targets proven
+0098e1b0	EQUAL	1 bytes in 1 sections, all targets proven
+009ac9e0	EQUAL	3 bytes in 1 sections, all targets proven
+009f8c10	EQUAL	1 bytes in 1 sections, all targets proven
+009fd2b0	EQUAL	212 bytes in 1 sections, all targets proven
+00a0a940	EQUAL	130 bytes in 1 sections, all targets proven
+00aa7ea0	EQUAL	147 bytes in 1 sections, all targets proven
+00abfcd0	EQUAL	24 bytes in 2 sections, all targets proven
+00ac3e00	EQUAL	446 bytes in 2 sections, all targets proven
+00b5a160	EQUAL	116 bytes in 3 sections, all targets proven
+00b8fad0	EQUAL	112 bytes in 1 sections, all targets proven
+RETAIL rows 38 {'EQUAL': 38}
+rc 0 stage 7c008cf1b78b12153377733185042f7d2cccfca0

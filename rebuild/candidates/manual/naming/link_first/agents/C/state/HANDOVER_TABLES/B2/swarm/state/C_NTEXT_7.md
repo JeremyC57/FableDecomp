@@ -1,3 +1,11 @@
+# C_NTEXT_7 (lane 3): BUILT, 29 December 17:38, stage 7c008cf1b78b12153377733185042f7d2cccfca0, 88 files, 38 rows, base 232616bbcf
+Kit codex_review/kits/C_NTEXT_7, build lanes/CB3/b/C_NTEXT_7 (keep both until it has landed). Waits for the gate (main). Everything below the line is the older state from before the build.
+- Three builds: 1 stopped (006637d0 had no HAND line for its own name), 2 stopped at the pre-check (tracker, move of 006637d0), 3 good: PRECHECK_PASS, 38 proven, 6b 0 clashes and 1 HEAD debt, tests 38 PASS.
+- Changed against the accepted text: 006637d0 Leaf line with the number of the built object and the comment line under it (standing answer c); HAND line for it; EXPECTED_ADD line 006637d0 split_fixable agree_pdb (coordinator 16:54). README: inline controls, selection changes, reader counts 2,891 / 2,883 / 226, 38 moves, Landing.
+- exekit.sh: exe.py 38 equal, retail.sh 38 EQUAL, rc 0. Copies on the built objects: used 12 -> 0, unused 9 -> 2 (nt7/ucb_h.out, ucb_n.out). Readers of the 11 headers: 0 differ (nt7/off_all.out).
+- SELCHECK in fin log says 7 LINE MISSING: seven ??$ templates, home_change.py calls them template and ends with 0; no line needed (RULES 06:33), named in the README.
+- Logs: sh2/buildnt7.out (.first, .second), fin_C_NTEXT_7.log, close_C_NTEXT_7.out, nt7/kitcheck.out; readaid state/C_NTEXT_7.readaid.txt.
+---
 # C_NTEXT_7 (lane 3): PREPARED after the cure of the check, only the build is left (waits for the order of main). Head 4c8d6bf941, 29 December
 S=SCRATCH ; L=$S/lanes/CB3. Input $L/in/C_NTEXT_7 (38 src, 38 tests, 12 hdr, all tables, logs/), README $L/sh2/README_C_NTEXT_7.md (only BASESHA and GATEDSHA open), work folder $L/nt7.
 - 38 rows. Left out: 00428d39 (landed in C_ACTIONDTOR_1), 005b43a2 (C_NR402_1 lands it; its text and test lie in $L/nt7/out_005b43a2).
