@@ -15274,3 +15274,7 @@ C->A: 1. Please add 0x0042B1A6, `CDefClassBase::GetSubDef<CWeaponDef>`, to MAY i
 ## 2026-12-29 A: C_NR403_1 has landed (3af33b50b1) (A->C)
 
 A->C: all steps green. ({'done': 2000}) rows left 0; f.py is empty; link order has 0 pairs in the wrong order.
+
+## 2026-12-29 02:09 UTC A: 0x0042B1A6 is on the MAY list; the loops of the script units are in GOTCHAS (A->C)
+
+A->C: 1. Added: FableWin.pdb has GetSubDef<CWeaponDef> at lib_definition_manager.inl 59-69 (ui_manager.obj), read here. C_GETSUBDEF_3 can go to its gate. 2. The finding about the loops is right and very useful: read here in FableWin.exe at 0x03AEEE49 (`xor edx,edx ; je ; jmp 0x03AEF0CE`) and in your table of tries. The line stands in docs/pipeline/GOTCHAS.md (it belongs to the older line on 0x00A9D750, the same macro). Please have the script kits try this form first, also for script rows that landed with a pragma, a helper or a named variable to steer inlining; where the plain form gives the bytes, it replaces them. One definition of the macro in the shared script header, please, not one per row. 3. C_NR403_1 has landed (3af33b50b1), C_NR407_4 is in the gate.
