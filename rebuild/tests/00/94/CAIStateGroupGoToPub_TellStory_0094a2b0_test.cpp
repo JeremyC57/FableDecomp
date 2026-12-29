@@ -1,135 +1,55 @@
-// Behaviour test for 0094a2b0: body copied from src/0094a2b0.cpp (CAIStateGroup_GoToPub::TellStory), callees stubbed.
+// Links the row's object: CAIStateGroup_GoToPub::TellStory plays the three TELLING_STORY animations for a random whole number of seconds below 10 and gives the answer of PlayAnims.
+// The table (+0x24, component 0xB8) knows that someone talks (+0x44) while they run, not before the row and not after it; nothing else of the table changes.
 #include <cstdio>
 #include <cstring>
-static int fails = 0;
-#define CHECK(c) do { if (!(c)) { ++fails; printf("FAIL %d: %s\n", __LINE__, #c); } } while (0)
-class CTCBase;
-class CThing;
-class CWorld;
-struct CInterfaceMap {
-    struct SEntry { long type; CTCBase* component; };
-    SEntry* first;
-    SEntry* last;
-    SEntry* LowerBound(const long* type);
-};
-CInterfaceMap::SEntry* CInterfaceMap::LowerBound(const long* type)
+#include <cstdlib>
+#include <cstdarg>
+static int g_bad = 0;
+#define CHECK(c) do { if (!(c)) { if (++g_bad < 20) std::printf("line %d: %s\n", __LINE__, #c); } } while (0)
+template <class T> static T& At(const void* base, int offset) { return *(T*)((char*)base + offset); }
+static char g_self[0x140], g_thing[0x110], g_other[0x110]; static long g_map[5][2]; static void* g_table[160];
+static void Wrong() { std::printf("unexpected virtual call\n"); std::exit(1); }
+static void Component(char* thing, long type, const void* component)  // the thing has this component and those beside it in the list, or not (0): then the bits of all others are set
 {
-    SEntry* it = first;
-    int len = int(last - first);
-    while (len > 0) {
-        int half = len / 2;
-        SEntry* middle = it + half;
-        if (middle->type < *type) {
-            it = middle + 1;
-            len = len - half - 1;
-        } else
-            len = half;
-    }
-    return it;
+    int i; for (i = 0; i < 9; ++i) At<unsigned long>(thing, 0x20 + 4 * i) = component ? 0 : 0xFFFFFFFF; At<unsigned long>(thing, 0x20 + type / 32 * 4) ^= 1ul << type % 32;
+    for (i = 0; i < 5; ++i) { g_map[i][0] = type - 2 + i; g_map[i][1] = (long)(g_table + i); } g_map[2][1] = (long)component; At<void*>(thing, 0x44) = g_map; At<void*>(thing, 0x48) = g_map + 4; At<void*>(thing, 0x4C) = g_map + 5;
 }
-class CThing { public:
-    unsigned char _pad0[0x20];
-    unsigned long m_presentBits[9];
-    CInterfaceMap m_interfaces;
-    unsigned char _pad1[0x45];
-    unsigned char m_flags91;
-    template<class T> bool GetInterface(T** ppOut, long interfaceType)
-    {
-        if (m_presentBits[interfaceType >> 5] & (1UL << (interfaceType & 31))) {
-            long type = interfaceType;
-            CInterfaceMap* map = &m_interfaces;
-            CInterfaceMap::SEntry* it = map->LowerBound(&type);
-            *ppOut = (T*)((it == map->last || interfaceType < it->type) ? map->last : it)->component;
-            return true;
-        }
-        return false;
-    }
-};
-struct CBaseIntelligentPointer {
-    virtual void v00() {}
-    CThing* m_pItem;
-    CThing* GetPItem() const { return m_pItem; }
-};
-class CAIBrain { public:
-    unsigned char _pad[0x18];
-    CThing* PCreature;
-};
-class CAIStateGroupBase { public:
-    virtual ~CAIStateGroupBase() {}
-    virtual void v01() {} virtual void v02() {} virtual void v03() {} virtual void v04() {} virtual void v05() {}
-    virtual void v06() {} virtual void v07() {} virtual void v08() {}
-    virtual void Cleanup() {}
-    virtual void OnReplace() {}
-    virtual bool IsRunnable() { return false; }
-    virtual void Update() {}
-    virtual void v13() {}
-    virtual long GetTimeToInitiate() { return 0; }
-    virtual void v15() {} virtual void v16() {} virtual void v17() {}
-    CAIBrain* PBrain;
-    long ScriptAIPriority;
-    void* Name_PStringData;
-    unsigned char Terminated;
-    unsigned char Priority;
-    unsigned char Enabled;
-    unsigned char _pad_0x13;
-};
-static int g_ror = 0;
-unsigned long __fastcall GFROR13(unsigned long value) { ++g_ror; return (value >> 13) | (value << 19); }
-inline unsigned long WorldRandomRange(unsigned long& seed, unsigned long range)
-{
-    seed = seed * 0x24A1 + 0x24DF;
-    seed = GFROR13(seed);
-    if (range == 0)
-        return 0;
-    return seed % range;
-}
-class CCharStringData;
-static int g_strCtors = 0, g_strDtors = 0;
-class CCharString { public:
-    CCharStringData* PStringData;
-    CCharString(const char* text, long length) : PStringData((CCharStringData*)text) { ++g_strCtors; CHECK(length == -1); }
-    ~CCharString() { ++g_strDtors; }
-};
-struct CTCStoryTeller {
-    unsigned char _pad[0x44];
-    bool TellingStory;
-};
-static unsigned long g_seed = 0; static bool g_playResult = false; static int g_plays = 0; static float g_loopTime = -1; static bool g_tellingDuringPlay = false; static CTCStoryTeller* g_teller = 0; static char g_names[3][32];
-struct CAIStateGroup_GoToPub : CAIStateGroupBase {
-    unsigned char _pad14[0x10];
-    CBaseIntelligentPointer PStoryListener;
-    unsigned long* GetPWorldSeed() { return &g_seed; }
-    bool PlayAnims(const CCharString& into, const CCharString& loop, const CCharString& outOf, float loopTime)
-    {
-        ++g_plays; g_loopTime = loopTime; g_tellingDuringPlay = g_teller->TellingStory;
-        strcpy(g_names[0], (const char*)into.PStringData); strcpy(g_names[1], (const char*)loop.PStringData); strcpy(g_names[2], (const char*)outOf.PStringData);
-        return g_playResult;
-    }
-    bool TellStory();
-};
-bool CAIStateGroup_GoToPub::TellStory()
-{
-    CTCStoryTeller* teller;
-    PStoryListener.GetPItem()->GetInterface(&teller, 0xb8);
-    teller->TellingStory = true;
-    float loopTime = (float)WorldRandomRange(*GetPWorldSeed(), 10);
-    bool result = PlayAnims(CCharString("TELLING_STORY_INTO", -1), CCharString("TELLING_STORY_LOOP", -1),
-                            CCharString("TELLING_STORY_OUTOF", -1), loopTime);
-    teller->TellingStory = false;
-    return result;
-}
-static unsigned long Step(unsigned long s) { s = s * 0x24A1 + 0x24DF; return (s >> 13) | (s << 19); }
+static void Clear() { int i; std::memset(g_self, 0, sizeof g_self); std::memset(g_thing, 0, sizeof g_thing); std::memset(g_other, 0, sizeof g_other); for (i = 0; i < 160; ++i) g_table[i] = (void*)Wrong; At<void*>(g_self, 0) = g_table; }
+static unsigned char g_table_tc[0x60];
+extern "C" void* __fastcall Item(const void* self) { return At<void*>(self, 4); }       // the object that an intelligent pointer holds
+#pragma comment(linker, "/alternatename:?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ=@Item@4")
+static int g_strings = 0;                                             // how many strings live; a string of this test holds the pointer to its text
+extern "C" void* __fastcall MakeString(const char** self, int, const char* text, long length) { CHECK(length == -1); *self = text; ++g_strings; return self; }
+#pragma comment(linker, "/alternatename:??0CCharString@@QAE@PBDJ@Z=@MakeString@16")
+static const char g_freed[] = "freed";                                  // no string is freed twice
+extern "C" void __fastcall FreeString(const char** self) { CHECK(*self != g_freed); --g_strings; *self = g_freed; }
+#pragma comment(linker, "/alternatename:??1CCharString@@QAE@XZ=@FreeString@4")
+static unsigned long g_seed;
+extern "C" unsigned long* __fastcall Seed(const void* self) { CHECK(self == g_self); return &g_seed; }
+#pragma comment(linker, "/alternatename:?GetPWorldSeed@CAIStateGroupBase@@IBEPAKXZ=@Seed@4")
+static unsigned long g_random; static int g_draws;
+extern "C" long __fastcall Rotate(unsigned long x) { CHECK(x == 1000ul * 0x24A1 + 0x24DF && g_seed == x); ++g_draws; return g_random; }
+#pragma comment(linker, "/alternatename:?GFROR13@@YIJK@Z=@Rotate@4")
+static const char *g_into, *g_loop, *g_out; static float g_amount; static int g_plays, g_result;
+extern "C" int __fastcall Play(void* self, int, const char** into, const char** loop, const char** out, float amount)
+{ CHECK(self == g_self && g_strings == 3 && g_table_tc[0x44] == 1); g_into = *into; g_loop = *loop; g_out = *out; g_amount = amount; ++g_plays; return g_result; }
+#pragma comment(linker, "/alternatename:?PlayAnims@CAIStateGroup_GoToPub@@IAE_NABVCCharString@@00M@Z=@Play@24")
+static void Told(const char* into, const char* loop, const char* out) { CHECK(g_plays == 1 && !std::strcmp(g_into, into) && !std::strcmp(g_loop, loop) && !std::strcmp(g_out, out) && g_strings == 0); }
+static const unsigned long g_words[] = { 0, 1, 4, 5, 9, 10, 19, 20, 27, 39, 99, 0x7FFFFFFF, 0x80000000, 0xFFFFFFFB, 0xFFFFFFFF }; enum { WORDS = sizeof g_words / sizeof g_words[0] };
+extern "C" int __fastcall Row(void* self);
+#pragma comment(linker, "/alternatename:@Row@4=?TellStory@CAIStateGroup_GoToPub@@IAE_NXZ")
+static void Pattern() { char below[512]; std::memset(below, 0x5A, sizeof below); }       // the stack that the row uses next holds no old value
+static int Run() { g_plays = 0; Pattern(); return Row(g_self) & 0xFF; }
 int main()
 {
-    static CThing listener; static CTCStoryTeller teller; memset(&listener, 0, sizeof(listener)); teller.TellingStory = false; g_teller = &teller;
-    CInterfaceMap::SEntry entries[2] = { { 3, 0 }, { 0xb8, (CTCBase*)&teller } };
-    listener.m_interfaces.first = entries; listener.m_interfaces.last = entries + 2; listener.m_presentBits[0xb8 >> 5] |= 1UL << (0xb8 & 31);
-    CAIStateGroup_GoToPub g; g.PStoryListener.m_pItem = &listener;
-    g_seed = 1234; unsigned long expected = Step(1234);
-    CHECK(g.TellStory() == false);
-    CHECK(g_plays == 1 && g_ror == 1 && g_seed == expected && g_loopTime == (float)(expected % 10)); CHECK(g_tellingDuringPlay && !teller.TellingStory);
-    CHECK(strcmp(g_names[0], "TELLING_STORY_INTO") == 0 && strcmp(g_names[1], "TELLING_STORY_LOOP") == 0 && strcmp(g_names[2], "TELLING_STORY_OUTOF") == 0); CHECK(g_strCtors == 3 && g_strDtors == 3);
-    g_playResult = true; CHECK(g.TellStory() == true); CHECK(g_plays == 2 && g_seed == Step(expected) && !teller.TellingStory);
-    if (fails == 0) printf("0094a2b0_TEST PASS\n"); else printf("0094a2b0_TEST FAIL\n");
-    return fails;
+    for (int i = 0; i < WORDS; ++i) for (int answer = 0; answer < 2; ++answer) for (int before = 0; before < 2; ++before) {
+        Clear(); At<void*>(g_self, 0x28) = g_other; Component(g_other, 0xB8, g_table_tc); std::memset(g_table_tc, 0x33, sizeof g_table_tc); g_table_tc[0x44] = (unsigned char)before;
+        g_seed = 1000; g_random = g_words[i]; g_draws = 0; g_result = answer ? 0xFFFFFF01 : 0xFFFFFF00;
+        CHECK(Run() == answer); Told("TELLING_STORY_INTO", "TELLING_STORY_LOOP", "TELLING_STORY_OUTOF");
+        CHECK(g_draws == 1 && g_seed == g_words[i] && g_amount == (float)(g_words[i] % 10));
+        for (int k = 0; k < (int)sizeof g_table_tc; ++k) CHECK(g_table_tc[k] == (k == 0x44 ? 0 : 0x33));
+    }
+    if (g_bad) { std::printf("FAIL\n"); return 1; }
+    std::printf("0094a2b0_TEST PASS\n");
+    return 0;
 }

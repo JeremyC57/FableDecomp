@@ -1,5 +1,5 @@
 // CTCDoor::PlaySoundW(const CCharString& soundName) -- play the named sound of the door's CEntitySoundDef through the owner's sound player (interface 0x10)
-// Leaf: ?PlaySoundW@CTCDoor_Methods@@QAEXABVCCharString@@@Z
+// Leaf: ?PlaySoundW@CTCDoor@@IAEXABVCCharString@@@Z
 // Plan phase 2 (2026-11-04), CVectorMap wave (stand-in map): the local CInterfaceMap stand-in (and its same-TU LowerBound body) replaced by the shared engine/CVectorMap.h (Ego_r: CVectorMap<ETCInterfaceType,CTCBase*,CKeyPairCompareLess<..> > derives CArray<pair<K,V> >, Compare +0x0C, Dirty +0x0D; the same-TU noinline LowerBound is the header's); entries read as pair first/second, the map end through end(). Spellings unified: 0040f020: ?LowerBound@CInterfaceMap@@QAEPAUSEntry@1@PBJ@Z -> ?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@@@QAEPAU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@ABW4ETCInterfaceType@@@Z
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x00730A00, length 210 bytes (+ int3 padding). __fastcall, `ret 4`.
 //         Ego_r.pdb: `?PlaySoundW@CTCDoor@@IAEXABVCCharString@@@Z` (protected).
@@ -34,6 +34,7 @@
 #define FABLE_RETAIL_CTCSOUNDPLAYER
 #define FABLE_RETAIL_CTCSOUNDPLAYER_PLAYATTACHEDSAMPLE
 #define FABLE_RETAIL_CTCDOOR
+#define FABLE_RETAIL_CTCDOOR_PLAYSOUND
 #define FABLE_RETAIL_CSOUNDINIT_INLINE_CTOR_TYPE_LAST
 #include "fable_string.h"
 #include "engine/CThing.h"
@@ -44,11 +45,7 @@
 #include "engine/CSoundInit.h"
 #include "engine/CTCDoor.h"
 
-struct CTCDoor_Methods : CTCDoor {
-    void PlaySoundW(const CCharString& soundName);
-};
-
-void CTCDoor_Methods::PlaySoundW(const CCharString& soundName)
+void CTCDoor::PlaySoundW(const CCharString& soundName)
 {
     CTCSoundPlayer* player;
     if (GetParentThing().GetTC(&player)) {

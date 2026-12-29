@@ -1,0 +1,12 @@
+??$_Construct@VCCameraTag@CSubtitledMessage@@V12@@std@@YAXPAVCCameraTag@CSubtitledMessage@@ABV12@@Z
+??$_Destroy@PAVCCameraTag@CSubtitledMessage@@@std@@YAXPAVCCameraTag@CSubtitledMessage@@0@Z
+??$_Destroy@VCCameraTag@CSubtitledMessage@@@std@@YAXPAVCCameraTag@CSubtitledMessage@@@Z
+??$max@I@std@@YAABIABI0@Z
+??0CCameraTag@CSubtitledMessage@@QAE@W4EConversationProtagonist@@W4EConversationCameraPosition@@0W4EConversationCameraFocus@@W4EConversationCameraZoomType@@W4EConversationCameraView@@@Z
+??0__false_type@std@@QAE@XZ
+?_M_clear@?$vector@VCCameraTag@CSubtitledMessage@@@std@@QAEXXZ
+?_M_set@?$vector@VCCameraTag@CSubtitledMessage@@@std@@QAEXPAVCCameraTag@CSubtitledMessage@@00@Z
+?allocate@?$allocator@VCCameraTag@CSubtitledMessage@@@std@@QAEPAVCCameraTag@CSubtitledMessage@@I@Z
+?deallocate@?$allocator@VCCameraTag@CSubtitledMessage@@@std@@QAEXPAVCCameraTag@CSubtitledMessage@@I@Z
+?push_back@?$vector@VCCameraTag@CSubtitledMessage@@@std@@QAEXABVCCameraTag@CSubtitledMessage@@@Z
+?size@?$vector@VCCameraTag@CSubtitledMessage@@@std@@QBEIXZ

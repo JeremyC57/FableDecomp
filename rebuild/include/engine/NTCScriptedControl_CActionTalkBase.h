@@ -5,6 +5,9 @@
 #include "engine/CArray.h"
 #include "engine/C3DVector.h"
 #include "engine/CSubtitledMessage.h"
+#ifdef FABLE_RETAIL_CACTIONTALKBASE_SPEECH_CAMERA
+class CGameCameraManager;
+#endif
 namespace NTCScriptedControl {
 class CScriptConversation;
 class CActionTalkBase : public CTCScriptedControl::CActionBase {
@@ -50,6 +53,20 @@ protected:
 #ifdef FABLE_RETAIL_VT_CTCSCRIPTEDCONTROL_ACTIONBASE
 private:
     static void FABLE_FASTCALL InitialiseDefaultCameraTags();                           // 0x007167E0
+protected:
+#endif
+#ifdef FABLE_RETAIL_CACTIONTALKBASE_SPEECH_CAMERA
+    // Opt-in (rows 0x00712E40, 0x00716B30, 0x00716DE0), off by default. Functions: Ego_r.pdb and FableWin.pdb; the two statics: Ego_r.pdb, FableWin.pdb and Ego_d.pdb.
+    // GetNarrator and GetCameraManager have no copy in Fable.exe (expanded in 0x00716B30). No layout change.
+    const CCharString& GetNarrator() const { return Messages[CurrentMessageIndex].GetNarrator(); }
+    long GetNextCameraTagIndex(long current_index);                      // 0x00712E40
+private:
+    CGameCameraManager& GetCameraManager() const;
+    bool IsCameraToBeSetupDueToMovedSetupPositions(const CSubtitledMessage::CCameraTag& tag) const;   // 0x00713010
+    void SetUpCamera(const CSubtitledMessage::CCameraTag& tag);          // 0x00715A70
+    void SetUpTextAndSpeech();                                           // 0x00716B30
+    static unsigned __int64 LastParentUID;                               // 0x013BAD08
+    static unsigned __int64 LastTargetUID;                               // 0x013BAD10
 protected:
 #endif
     CScriptThing PTargetThing;

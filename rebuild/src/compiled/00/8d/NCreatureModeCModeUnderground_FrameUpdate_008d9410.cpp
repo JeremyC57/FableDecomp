@@ -1,98 +1,50 @@
 // NCreatureMode::CModeUnderground::FrameUpdate() -- vtable slot 3: the base frame update, then an underground creature whose linked thing (component 0x111) is gone or dead kills itself
 // Leaf: ?FrameUpdate@CModeUnderground@NCreatureMode@@UAEXXZ
-// Plan phase 3 (2026-11-04), CVectorMap wave: the local CVectorMap / CKeyPairCompareLess / CArray / STLport stand-ins replaced by the shared engine/CVectorMap.h (Ego_r: CVectorMap<K,V,CompareType> derives CArray<pair<K,V> >, Compare +0x0C, Dirty +0x0D); map ends read through the inherited end(). Also: re-padded by-value maps +8.
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x008D9410, 109 bytes (+3 int3 padding).
-// Name: slot 3 of the vtable 0x01267E38 (rtti-vtables.tsv); it opens with the landed CModeBase::FrameUpdate 0x0073AC50
-// (CTCCreatureModeManager::CModeBase), so the slot is FrameUpdate; slot 5 is the landed OnActivate 0x008D66E0.
-// Callees: CTCCreatureModeManager::CModeBase::FrameUpdate @ 0x0073AC50, CVectorMap<ETCInterfaceType, CTCBase*>::LowerBound
-// (const) @ 0x004365B0 (the inlined const component lookup, type 0x111 = bit 17 of the bitset word +0x40),
-// CBaseIntelligentPointer::GetPItem @ 0x00A01B50 (twice), CThing::Kill(bool) @ 0x004C9B80.
-// Layout: CModeBase {vptr, creature +4}; the thing's interface bitset +0x20 and map +0x44, Dead = bit 0 of +0x91 (as the
-// landed CThingDeadCreature::WorldUpdate 0x00836260); the 0x111 component holds a CIntelligentPointer<CThing> at +0x0C
-// (its class is not recovered: descriptive name).
-// Shape: the out-parameter `GetConstInterface(&link, 0x111)` template as the condition (it leaves the component in
-// eax and forms `lea esi,[eax+0Ch]`; the value-returning HasTC + GetConstTC pair gives `mov esi,[eax+4] ; add esi,0Ch`),
-// the pointer's address kept in esi for both GetPItem calls (`!p || dead`), the creature re-read from +4 for the Kill.
-// Plain `ret`.
-#include "fable_compiler.h"
-class CTCBase;
-
-enum ETCInterfaceType { };                                   // CTCBase interface type (values unused here)
-#include "engine/CVectorMap.h"
-typedef CVectorMap<ETCInterfaceType, CTCBase*, CKeyPairCompareLess<ETCInterfaceType, CTCBase*> > CInterfaceMap;
-
-class CThing {
-public:
-    void* __vftable;
-    unsigned char _pad04[0x20 - 0x04];
-    unsigned long m_presentBits[9];        // +0x20
-    CInterfaceMap m_interfaces;            // +0x44
-    unsigned char _pad54[0x3d];
-    unsigned char Dead : 1;                // +0x91 bit 0
-    void Kill(bool immediately);           // 0x004C9B80
-    FABLE_FORCEINLINE bool HasTC(long type) const
-    {
-        if (m_presentBits[type >> 5] & (1UL << (type & 31)))
-            return true;
-        return false;
-    }
-    template<class T> FABLE_FORCEINLINE bool GetConstInterface(const T** ppOut, long interfaceType) const
-    {
-        if (m_presentBits[interfaceType >> 5] & (1UL << (interfaceType & 31))) {
-            ETCInterfaceType type = (ETCInterfaceType)(interfaceType);
-            const CInterfaceMap* map = &m_interfaces;
-            const CInterfaceMap::value_type* it = map->LowerBound(type);
-            if (it == map->end() || interfaceType < it->first)
-                it = map->end();
-            *ppOut = (const T*)it->second;
-            return true;
-        }
-        return false;
-    }
-};
-
-class CBaseObject;
-class CBaseObjectPointer;
-class CBaseIntelligentPointer {                       // vtable 0x0129C95C (Ego_r: vptr + PData, 8 bytes)
-public:
-    CBaseIntelligentPointer();                           // 0x00A01B10
-    virtual ~CBaseIntelligentPointer();                  // 0x00A01C10
-    CBaseObject* GetPItem() const;                       // 0x00A01B50
-    void SetPItem(CBaseObject* item);                    // 0x00A01B90
-private:
-    CBaseObjectPointer* PData;                           // +0x04
-};
-template <class T> class CIntelligentPointer : public CBaseIntelligentPointer {
-public:
-    T* GetPItem() const { return (T*)CBaseIntelligentPointer::GetPItem(); }
-    void SetPItem(T* item) { CBaseIntelligentPointer::SetPItem((CBaseObject*)item); }
-};
-
-struct CTCLinkedThing {                    // interface type 0x111
-    unsigned char           _pad00[0x0c];
-    CIntelligentPointer<CThing> PLinkedThing;  // +0x0c
-};
+// Name: FableWin.pdb ?FrameUpdate@CModeUnderground@NCreatureMode@@UAEXXZ.
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_CDEFSTRINGTABLE
+#define FABLE_RETAIL_CCLASS
+#define FABLE_RETAIL_BASE_OBJECT
+#define FABLE_RETAIL_DEF_CLASS_BASE
+#define FABLE_RETAIL_CTCBASE
+#define FABLE_RETAIL_CTHING
+#define FABLE_RETAIL_CTHING_GETTC_EXPANDED
+#define FABLE_RETAIL_CTHINGPHYSICAL
+#define FABLE_RETAIL_CTHINGGAMEOBJECT
+#define FABLE_RETAIL_CTHINGCREATUREBASE
+#define FABLE_RETAIL_CINTELLIGENTPOINTER
+#define FABLE_RETAIL_CCREATUREACTIONBASE
+#define FABLE_RETAIL_CMODEBASE_VIRTUALS
+#define FABLE_RETAIL_CMODEBASE_PARENTTHING
+#define FABLE_RETAIL_CTCCREATUREMODEMANAGER
+#define FABLE_RETAIL_CMODESTANDBASE
+#define FABLE_RETAIL_C3DVECTOR
+#include "fable_string.h"
+#include "engine/C3DVector.h"
+#include "engine/CThing.h"
+#include "engine/CTCGeneratedCreature.h"
+#include "engine/CTCCreatureModeManager.h"
+#include "engine/CModeStandBase.h"
+#include "engine/CAnimFilterOfGroup.h"
 
 namespace NCreatureMode {
-
-struct CModeBase {                         // CTCCreatureModeManager::CModeBase
-    virtual ~CModeBase();
-    CThing* m_pThing;                      // +0x04
-    void FrameUpdate();                    // 0x0073AC50
+// No shared header has this class. Ego_r.pdb: CModeUnderground : CModeStandBase, Filter +0x68, OldTargetingFlags +0x74.
+class CModeUnderground : public CModeStandBase {
+public:
+    virtual void FrameUpdate();                   // slot 3, 0x008D9410
+private:
+    CAnimFilterOfGroup Filter;                    // +0x68
+    unsigned long OldTargetingFlags;              // +0x74
 };
-
-struct CModeUnderground : CModeBase {
-    virtual void FrameUpdate();
-};
-
-void CModeUnderground::FrameUpdate()
-{
-    CModeBase::FrameUpdate();
-    const CTCLinkedThing* link;
-    if (m_pThing->GetConstInterface(&link, 0x111)) {
-        if (!link->PLinkedThing.GetPItem() || link->PLinkedThing.GetPItem()->Dead)
-            m_pThing->Kill(false);
-    }
 }
 
-} // namespace NCreatureMode
+void NCreatureMode::CModeUnderground::FrameUpdate()
+{
+    CModeBase::FrameUpdate();
+    const CTCGeneratedCreature* generated;
+    if (ParentThing.PeekTC(TCI_GENERATED_CREATURE, &generated)) {
+        if (!generated->PGenerator.Get() || generated->PGenerator.Get()->IsDead())
+            ParentThing.Kill(false);
+    }
+}

@@ -1,67 +1,65 @@
 // NCreatureMode::CModeScorpionKingExhausted::FrameUpdate() -- base update; count the recovery frames down, and once they are spent recover when the animation list is empty or its current animation may be replaced
-// Leaf: ?FrameUpdate@CModeScorpionKingExhausted
-// Plan phase 3 (2026-11-04), CVectorMap wave: the local CVectorMap / CKeyPairCompareLess / CArray / STLport stand-ins replaced by the shared engine/CVectorMap.h (Ego_r: CVectorMap<K,V,CompareType> derives CArray<pair<K,V> >, Compare +0x0C, Dirty +0x0D); map ends read through the inherited end().
+// Leaf: ?FrameUpdate@CModeScorpionKingExhausted@NCreatureMode@@UAEXXZ
 // Retail: Fable.exe (TLC, VC7.1) @ 0x008E10E0, 110 bytes (+ int3 padding), `ret`; vtable 0x012858A0 slot 3.
-// Callees: CModeBase::FrameUpdate @ 0x0073AC50 (qualified), CVectorMap::LowerBound @ 0x0040F020 (inlined HasTC + GetTC, type
-//   0x5a = bit 26 of the +0x28 dword = CTCAnimationComplex), CTCAnimationComplex::GetAnimation @ 0x0070B460,
-//   CModeScorpionKingExhausted::Recover @ 0x008DF640 (landed).
-// Name: FableWin.pdb `?FrameUpdate@CModeScorpionKingExhausted@NCreatureMode@@UAEXXZ` (slot 3).
-// Layout: retail CModeScorpionKingExhausted (the landed Recover / ctor 0x008D82B0): RecoveryCount +0x68 (Ego_r.pdb +0x68).
-// Shape: `T* p = 0; if (HasTC(k)) p = GetTC<T>(k);` (the `xor ecx,ecx` preload); a non-zero count is decremented and the
-//   function returns (if/else), so the recover test sits in the else arm with its own epilogue.
-// Name fix (NF93, round 8, q11261 / q11262): Recover is private in Ego_r.pdb (?Recover@CModeScorpionKingExhausted@NCreatureMode@@AAEXXZ);
-//   the local declaration is wrapped in `private:` so the call binds the PDB spelling of the ported 0x008DF640.
-class CTCBase;
-
+// Name: FableWin.pdb ?FrameUpdate@CModeScorpionKingExhausted@NCreatureMode@@UAEXXZ.
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_CDEFSTRINGTABLE
+#define FABLE_RETAIL_CCLASS
+#define FABLE_RETAIL_BASE_OBJECT
+#define FABLE_RETAIL_DEF_CLASS_BASE
+#define FABLE_RETAIL_CTCBASE
 #define FABLE_RETAIL_CTHING
+#define FABLE_RETAIL_CTHING_GETTC_EXPANDED
+#define FABLE_RETAIL_CTHINGPHYSICAL
+#define FABLE_RETAIL_CTHINGGAMEOBJECT
+#define FABLE_RETAIL_CTHINGCREATUREBASE
+#define FABLE_RETAIL_CINTELLIGENTPOINTER
+#define FABLE_RETAIL_CCREATUREACTIONBASE
+#define FABLE_RETAIL_CMODEBASE_VIRTUALS
+#define FABLE_RETAIL_CMODEBASE_PARENTTHING
+#define FABLE_RETAIL_CTCCREATUREMODEMANAGER
+#define FABLE_RETAIL_CMODESTANDBASE
+#define FABLE_RETAIL_C3DVECTOR
+#define FABLE_RETAIL_LOOK_HEAD_ANIM
+#define FABLE_RETAIL_CANIMATETHING_MAINANIM
+#define FABLE_RETAIL_CANIMSET_TYPE
+#define FABLE_RETAIL_CANIMATETHING_UPDATEANIMATION
+#define FABLE_RETAIL_CMODESTRAFE_ANIMUPDATE_PASS32
+#define FABLE_RETAIL_CANIMSET_STRAFE_FINISHED_INLINE
+#include "fable_string.h"
+#include "engine/C3DVector.h"
 #include "engine/CThing.h"
-#include "engine/CVectorMap.h"
-typedef CVectorMap<ETCInterfaceType, CTCBase*, CKeyPairCompareLess<ETCInterfaceType, CTCBase*> > CInterfaceMap;
+#include "engine/CTCCreatureModeManager.h"
+namespace NCreatureMode { class CModeStrafe; }
+#include "engine/CAnimateThing.h"
+#include "engine/CTCAnimationComplex.h"
+#include "engine/CTCCreatureModeManager.h"
+#include "engine/CModeStandBase.h"
+#include "engine/CAnimFilterOfGroup.h"
 
-class CAnimateThing { public:
-    long          UpdateMode;              // +0x00
-    void*         AnimsBegin;              // +0x04
-    void*         AnimsEnd;                // +0x08
-    unsigned char _pad0c[0x44];
-    unsigned char CurrentAnimType;         // +0x50
-    unsigned char CurrentAnimFlags;        // +0x51
-};
-class CTCAnimationComplex { public:               // interface type 0x5a
-    CAnimateThing& GetAnimation();         // 0x0070B460
-};
-
-struct CModeBase {                         // CTCCreatureModeManager::CModeBase, retail 0x1c
-    virtual void v00();
-    CThing*       ParentThing;             // +0x04
-    unsigned char _body[0x14];
-    void FrameUpdate();                    // 0x0073AC50
-};
-struct CModeStandBase : CModeBase {        // retail sizeof 0x68
-    unsigned char _stand[0x4c];
-};
-
+class CThingCreatureBase;
 namespace NCreatureMode {
-struct CModeScorpionKingExhausted : CModeStandBase {   // vtable 0x012858A0
-    long          RecoveryCount;           // +0x68
-    unsigned char Filter[0x0c];            // +0x6c CAnimFilterOfGroup
-    void*         PCreature;               // +0x78
-    bool          bRecovering;             // +0x7c
-private:
-    void Recover();                        // 0x008DF640 Ego_r.pdb ?Recover@CModeScorpionKingExhausted@NCreatureMode@@AAEXXZ (private)
+// No shared header has this class. Members: Ego_r.pdb, sizeof 0x80 as in retail.
+class CModeScorpionKingExhausted : public CModeStandBase {
 public:
-    virtual void FrameUpdate();
+    virtual void FrameUpdate();                   // slot 3, 0x008E10E0
+private:
+    void Recover();                               // 0x008DF640
+    long RecoveryCount;                           // +0x68
+    CAnimFilterOfGroup Filter;                    // +0x6c
+    CThingCreatureBase* PCreature;                // +0x78
+    bool bRecovering;                             // +0x7c
 };
 }
 
 void NCreatureMode::CModeScorpionKingExhausted::FrameUpdate()
 {
     CModeBase::FrameUpdate();
-    CTCAnimationComplex* tc = 0;
-    if (ParentThing->HasTC(TCI_ANIMATION))
-        tc = ((CTCAnimationComplex*)&ParentThing->GetTC(TCI_ANIMATION));
-    CAnimateThing& animate = tc->GetAnimation();
+    CTCAnimationComplex* ptc_animation = 0;
+    ParentThing.GetTC(TCI_ANIMATION, &ptc_animation);
+    CAnimateThing& animation = ptc_animation->GetAnimation();
     if (RecoveryCount)
         --RecoveryCount;
-    else if (animate.AnimsBegin == animate.AnimsEnd || (animate.CurrentAnimFlags & 2))
+    else if (animation.IsMainAnimFinished())
         Recover();
 }

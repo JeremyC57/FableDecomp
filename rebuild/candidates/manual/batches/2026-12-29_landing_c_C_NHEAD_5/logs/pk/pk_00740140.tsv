@@ -1,0 +1,3 @@
+# leaf ??_GCModeBlock@NCreatureMode@@UAEPAXI@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	32	-	n	n	??0CModeBlock@NCreatureMode@@QAE@AAVCThing@@@Z
+EQ	EQ	007427b0	b,c	strong	51	51	n	n	?Alloc@CModeBlock@NCreatureMode@@SIPAVCModeBase@CTCCreatureModeManager@@AAVCThing@@@Z

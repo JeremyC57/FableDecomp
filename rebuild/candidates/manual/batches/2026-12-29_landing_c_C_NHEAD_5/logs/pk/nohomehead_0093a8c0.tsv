@@ -1,0 +1,7 @@
+??$GetInterface@VCTCDrunkenness@@@CThingCreatureBase@@QAE_NPAPAVCTCDrunkenness@@J@Z
+??1CCreatureAction_PlayIntoLoopOutOfAnimation@@QAE@XZ
+?DrankFrames@CTCDrunkenness@@QAEXJ@Z
+?GetDrunkenness@CTCDrunkenness@@QAEMXZ
+?SetDrunkenness@CTCDrunkenness@@QAEXM@Z
+?begin@?$vector@U?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@V?$allocator@U?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@@2@@std@@QAEPAU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@2@XZ
+?end@?$vector@U?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@V?$allocator@U?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@@2@@std@@QAEPAU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@2@XZ

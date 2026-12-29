@@ -1,22 +1,21 @@
-#include "engine/CTCTargeted.h"
-#include <stdio.h>
-class CDefPointeeBase { public: char pad[0x28]; unsigned int defFlags; };
-void __fastcall CTCTargeted_ReturnToDefaultTargetingFlags(CTCTargeted* targeted)
+// Links the row's object: CTCTargeted::ReturnToDefaultTargetingFlags. The flags (+0x0C) become those of the definition (+0x14, its +0x28), without a definition 0.
+#include <cstdio>
+#include <cstring>
+#include <cstdlib>
+#include <cstdarg>
+static int g_bad = 0;
+#define CHECK(c) do { if (!(c)) { if (++g_bad < 20) std::printf("line %d: %s\n", __LINE__, #c); } } while (0)
+template <class T> static T& At(const void* base, int offset) { return *(T*)((char*)base + offset); }
+extern "C" void __fastcall Row(void* self);
+#pragma comment(linker, "/alternatename:@Row@4=?ReturnToDefaultTargetingFlags@CTCTargeted@@QAEXXZ")
+int main()
 {
-  CDefPointeeBase* s = targeted->PTargetingDef_Object;
-  if (s)
-    targeted->TargetingFlags = s->defFlags;
-  else
-    targeted->TargetingFlags = 0;
-}
-int main(){
-  CDefPointeeBase s; s.defFlags = 0x1234;
-  CTCTargeted a; a.TargetingFlags = 0x999; a.PTargetingDef_Object = &s;
-  CTCTargeted_ReturnToDefaultTargetingFlags(&a);
-  if (a.TargetingFlags != 0x1234) { printf("FAIL1\n"); return 1; }
-  CTCTargeted b; b.TargetingFlags = 0x999; b.PTargetingDef_Object = 0;
-  CTCTargeted_ReturnToDefaultTargetingFlags(&b);
-  if (b.TargetingFlags != 0) { printf("FAIL2\n"); return 1; }
-  printf("OK_007ea2b0\n");
-  return 0;
+    static unsigned long self[16], def[16]; int i;
+    for (i = 0; i < 16; ++i) { self[i] = 0x100 + i; def[i] = 0x200 + i; }
+    self[5] = (unsigned long)def; Row(self); CHECK(self[3] == 0x20A);
+    self[5] = 0; Row(self); CHECK(self[3] == 0);
+    for (i = 0; i < 16; ++i) { CHECK(i == 3 || i == 5 || self[i] == 0x100u + i); CHECK(def[i] == 0x200u + i); }
+    if (g_bad) { std::printf("FAIL\n"); return 1; }
+    std::printf("OK_007ea2b0\n");
+    return 0;
 }

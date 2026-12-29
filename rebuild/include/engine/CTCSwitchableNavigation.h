@@ -17,6 +17,10 @@ public:
  virtual CCharString GetClassTypeName()const;                        // slot 22 0x004D485F
 #endif
  void SetAsBlockingNavigation(bool);
+#ifdef FABLE_RETAIL_CTCSWITCHABLENAVIGATION_WOULDBLOCKPOS
+ // Opt-in (row 0x0082DB00), off by default: Ego_r.pdb ?WouldBlockPos@CTCSwitchableNavigation@@QAE_NABVC3DVector@@@Z. Declaration only.
+ bool WouldBlockPos(const class C3DVector& pos);                      // 0x00787620
+#endif
 private:long MapIndex;
 };
 FABLE_STATIC_ASSERT_AT(11, sizeof(CTCSwitchableNavigation)==16);

@@ -1,0 +1,3 @@
+# leaf ??$IsContaining@VCIsContainingPartOfSphere@@@CContainmentVolume_Methods@@QBE_NABVCIsContainingPartOfSphere@@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	30	-	n	n	?GetSignedDistance@CPlane@@QBEMABVC3DVector@@@Z
+NOADDR	NOADDR	-	-	pickany	50	-	n	n	??RCIsContainingPartOfSphere@@QBE_NABVCPlane@@@Z

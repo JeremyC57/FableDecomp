@@ -1,96 +1,50 @@
+// Links the row's object: CAIStateGroup_GoToPub::SlumpDrunk plays the three SLUMPED_DRUNK_AT_TABLE animations for a random whole number of seconds below 10 and gives the answer of PlayAnims; the seed of the world makes one step.
 #include <cstdio>
-// ---- test model: a thing's interface bitset + sorted {type, component} table, intelligent pointers ----
-class CThing;
-struct CInterfaceMap {
-    struct SEntry { long type; void* component; };
-    SEntry* first;
-    SEntry* last;
-    SEntry* LowerBound(const long* type)
-    {
-        SEntry* it = first;
-        while (it != last && it->type < *type) ++it;
-        return it;
-    }
-};
-class CThing { public:
-    unsigned long m_presentBits[9];
-    CInterfaceMap m_interfaces;
-    unsigned char m_flags91;
-    CInterfaceMap::SEntry m_table[8];
-    int m_count;
-    void Init() { for (int i = 0; i < 9; ++i) m_presentBits[i] = 0; m_flags91 = 0; m_count = 0; Sync(); }
-    void Sync() { m_interfaces.first = m_table; m_interfaces.last = m_table + m_count; }
-    void Add(long type, void* comp)       // keep the table sorted
-    {
-        int i = m_count;
-        while (i > 0 && m_table[i - 1].type > type) { m_table[i] = m_table[i - 1]; --i; }
-        m_table[i].type = type; m_table[i].component = comp; ++m_count;
-        m_presentBits[type >> 5] |= 1UL << (type & 31);
-        Sync();
-    }
-    template<class T> bool GetInterface(T** ppOut, long interfaceType)
-    {
-        if (m_presentBits[interfaceType >> 5] & (1UL << (interfaceType & 31))) {
-            long type = interfaceType;
-            CInterfaceMap* map = &m_interfaces;
-            CInterfaceMap::SEntry* it = map->LowerBound(&type);
-            if (it == map->last || interfaceType < it->type)
-                it = map->last;
-            *ppOut = (T*)it->component;
-            return true;
-        }
-        return false;
-    }
-};
-struct CBaseIntelligentPointer {
-    CThing* m_pItem;
-    CThing* GetPItem() const { return m_pItem; }
-    void SetPItem(CThing* p) { m_pItem = p; }
-};
-inline bool IS_THING_ALIVE(const CBaseIntelligentPointer& p)
-{
-    if (p.GetPItem() != 0) {
-        if (!(p.GetPItem()->m_flags91 & 1))
-            return true;
-    }
-    return false;
-}
-class CAIBrain { public: CThing* PCreature; };
-
 #include <cstring>
-static unsigned int GFROR13(unsigned int v) { return (v >> 13) | (v << 19); }
-inline unsigned int WorldRandomRange(unsigned int& seed, unsigned int range)
+#include <cstdlib>
+#include <cstdarg>
+static int g_bad = 0;
+#define CHECK(c) do { if (!(c)) { if (++g_bad < 20) std::printf("line %d: %s\n", __LINE__, #c); } } while (0)
+template <class T> static T& At(const void* base, int offset) { return *(T*)((char*)base + offset); }
+static char g_self[0x140], g_thing[0x110], g_other[0x110]; static long g_map[5][2]; static void* g_table[160];
+static void Wrong() { std::printf("unexpected virtual call\n"); std::exit(1); }
+static void Component(char* thing, long type, const void* component)  // the thing has this component and those beside it in the list, or not (0): then the bits of all others are set
 {
-    seed = seed * 0x24A1 + 0x24DF;
-    seed = GFROR13(seed);
-    if (range == 0)
-        return 0;
-    return seed % range;
+    int i; for (i = 0; i < 9; ++i) At<unsigned long>(thing, 0x20 + 4 * i) = component ? 0 : 0xFFFFFFFF; At<unsigned long>(thing, 0x20 + type / 32 * 4) ^= 1ul << type % 32;
+    for (i = 0; i < 5; ++i) { g_map[i][0] = type - 2 + i; g_map[i][1] = (long)(g_table + i); } g_map[2][1] = (long)component; At<void*>(thing, 0x44) = g_map; At<void*>(thing, 0x48) = g_map + 4; At<void*>(thing, 0x4C) = g_map + 5;
 }
-class CCharString { public: const char* text; CCharString(const char* t, long) : text(t) { } };
-
-static const char* g_into; static const char* g_loop; static const char* g_out; static float g_time;
-struct CAIStateGroup_GoToPub {
-    unsigned int m_seed;
-    unsigned int* GetPWorldSeed() { return &m_seed; }
-    bool PlayAnims(const CCharString& a, const CCharString& b, const CCharString& c, float t)
-    { g_into = a.text; g_loop = b.text; g_out = c.text; g_time = t; return t >= 0.0f; }
-    bool FallAsleepAtTable()
-    {
-        float loopTime = (float)WorldRandomRange(*GetPWorldSeed(), 10);
-        return PlayAnims(CCharString("SLUMPED_DRUNK_AT_TABLE_INTO", -1), CCharString("SLUMPED_DRUNK_AT_TABLE_LOOP", -1),
-                         CCharString("SLUMPED_DRUNK_AT_TABLE_OUTOF", -1), loopTime);
-    }
-};
-
+static void Clear() { int i; std::memset(g_self, 0, sizeof g_self); std::memset(g_thing, 0, sizeof g_thing); std::memset(g_other, 0, sizeof g_other); for (i = 0; i < 160; ++i) g_table[i] = (void*)Wrong; At<void*>(g_self, 0) = g_table; }
+static int g_strings = 0;                                             // how many strings live; a string of this test holds the pointer to its text
+extern "C" void* __fastcall MakeString(const char** self, int, const char* text, long length) { CHECK(length == -1); *self = text; ++g_strings; return self; }
+#pragma comment(linker, "/alternatename:??0CCharString@@QAE@PBDJ@Z=@MakeString@16")
+static const char g_freed[] = "freed";                                  // no string is freed twice
+extern "C" void __fastcall FreeString(const char** self) { CHECK(*self != g_freed); --g_strings; *self = g_freed; }
+#pragma comment(linker, "/alternatename:??1CCharString@@QAE@XZ=@FreeString@4")
+static unsigned long g_seed;
+extern "C" unsigned long* __fastcall Seed(const void* self) { CHECK(self == g_self); return &g_seed; }
+#pragma comment(linker, "/alternatename:?GetPWorldSeed@CAIStateGroupBase@@IBEPAKXZ=@Seed@4")
+static unsigned long g_random; static int g_draws;
+extern "C" long __fastcall Rotate(unsigned long x) { CHECK(x == 1000ul * 0x24A1 + 0x24DF && g_seed == x); ++g_draws; return g_random; }
+#pragma comment(linker, "/alternatename:?GFROR13@@YIJK@Z=@Rotate@4")
+static const char *g_into, *g_loop, *g_out; static float g_amount; static int g_plays, g_result;
+extern "C" int __fastcall Play(void* self, int, const char** into, const char** loop, const char** out, float amount)
+{ CHECK(self == g_self && g_strings == 3); g_into = *into; g_loop = *loop; g_out = *out; g_amount = amount; ++g_plays; return g_result; }
+#pragma comment(linker, "/alternatename:?PlayAnims@CAIStateGroup_GoToPub@@IAE_NABVCCharString@@00M@Z=@Play@24")
+static void Told(const char* into, const char* loop, const char* out) { CHECK(g_plays == 1 && !std::strcmp(g_into, into) && !std::strcmp(g_loop, loop) && !std::strcmp(g_out, out) && g_strings == 0); }
+static const unsigned long g_words[] = { 0, 1, 4, 5, 9, 10, 19, 20, 27, 39, 99, 0x7FFFFFFF, 0x80000000, 0xFFFFFFFB, 0xFFFFFFFF }; enum { WORDS = sizeof g_words / sizeof g_words[0] };
+extern "C" int __fastcall Row(void* self);
+#pragma comment(linker, "/alternatename:@Row@4=?SlumpDrunk@CAIStateGroup_GoToPub@@IAE_NXZ")
+static void Pattern() { char below[512]; std::memset(below, 0x5A, sizeof below); }       // the stack that the row uses next holds no old value
+static int Run() { g_plays = 0; Pattern(); return Row(g_self) & 0xFF; }
 int main()
 {
-    CAIStateGroup_GoToPub g; g.m_seed = 12345;
-    unsigned int expect = GFROR13(12345u * 0x24A1 + 0x24DF);
-    bool r = g.FallAsleepAtTable();
-    if (!r || g.m_seed != expect || g_time != (float)(expect % 10) || std::strcmp(g_into, "SLUMPED_DRUNK_AT_TABLE_INTO") != 0
-        || std::strcmp(g_loop, "SLUMPED_DRUNK_AT_TABLE_LOOP") != 0 || std::strcmp(g_out, "SLUMPED_DRUNK_AT_TABLE_OUTOF") != 0) { std::printf("0094a200_TEST FAIL\n"); return 1; }
-    for (int i = 0; i < 50; ++i) { g.FallAsleepAtTable(); if (g_time < 0.0f || g_time >= 10.0f) { std::printf("0094a200_TEST FAIL\n"); return 1; } }
+    Clear();
+    for (int i = 0; i < WORDS; ++i) for (int answer = 0; answer < 2; ++answer) {
+        g_seed = 1000; g_random = g_words[i]; g_draws = 0; g_result = answer ? 0xFFFFFF01 : 0xFFFFFF00;
+        CHECK(Run() == answer); Told("SLUMPED_DRUNK_AT_TABLE_INTO", "SLUMPED_DRUNK_AT_TABLE_LOOP", "SLUMPED_DRUNK_AT_TABLE_OUTOF");
+        CHECK(g_draws == 1 && g_seed == g_words[i] && g_amount == (float)(g_words[i] % 10));
+    }
+    if (g_bad) { std::printf("FAIL\n"); return 1; }
     std::printf("0094a200_TEST PASS\n");
     return 0;
 }

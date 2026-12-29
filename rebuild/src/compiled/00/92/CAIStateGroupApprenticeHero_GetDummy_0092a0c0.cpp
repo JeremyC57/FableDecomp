@@ -1,86 +1,54 @@
-// Leaf: ?GetDummy@CAIStateGroupApprenticeHeroMethods@@QAE_NXZ
 // CAIStateGroup_ApprenticeHero::GetDummy() -- starting from a random dummy type, pick the first free type whose dummy can be found
+// Leaf: ?GetDummy@CAIStateGroup_ApprenticeHero@@IAE_NXZ
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x0092A0C0, length 346 bytes.
-// Callees: GetPWorldSeed @ 0x008FCFD0, GFROR13 @ 0x00497890, the vector-map lower_bound inlined (interface 0xAA, bit 10 of
-//          +0x34; the lookup's result is unused), IsDummyTypeLegal (static, inlined: the three "in use" bytes @ 0x013BAE18..1A),
+// Callees: CAIStateGroupBase::GetPWorldSeed @ 0x008FCFD0, GFROR13 @ 0x00497890 (GFRandom expanded), the CVectorMap LowerBound expanded
+//          (component TCI_AI_SCRATCHPAD, 0xAA; its result is not used), IsDummyTypeLegal expanded (the three "in use" bytes @ 0x013BAE18..1A),
 //          CCharString(const char*, long) @ 0x0099EBF0 ("MeleePractice" @ 0x01291A18, "SkillTarget" @ 0x01291A28, "WillDummy"
-//          @ 0x01291A34, "" @ 0x0122D70E), the dummy finder @ 0x00929FC0 (manifest "CAIStateGroupBase_SelectRandomElement"),
-//          ~CCharString @ 0x0099EAE0.
-// Shape: the start type is the unsigned world-seed random `% 3`, the candidate `(start + i) % 3` is signed; an inner
-//          search loop breaks on a legal type, `if (i == 3)` gives up, the dummy name comes from an inline helper returning
-//          CCharString by value from a switch (the four ctor calls tail-merge into one with `push -1` hoisted), and a
-//          miss bumps i inside the string's block before looping back into the search.
-// Layout: engine/CAIStateGroup_ApprenticeHero.h (PDummy +0x18, Action +0x1C) behind engine/CAIStateGroupBase.h.
-// NF131 (2026-11-20, q5141): the stand-in class now derives from the retail class (engine/CAIStateGroup_ApprenticeHero.h
-//   FABLE_RETAIL_CAISTATEGROUP_APPRENTICEHERO on the retail engine/CAIStateGroupBase.h), so its GetPWorldSeed stand-in declaration goes and the
-//   call binds ?GetPWorldSeed@CAIStateGroupBase@@IBEPAKXZ 0x008FCFD0 (Ego_r 0x00847E20 + FableWin 0x0288DA10); PBrain is the base member, and the
-//   local CCharString model gives way to fable_string.h (FABLE_RETAIL_CCHARSTRING). The row's own stand-in leaf is unchanged: the PDB
-//   ?GetDummy@CAIStateGroup_ApprenticeHero@@IAE_NXZ (Ego_r 0x0094D2B0 + FableWin 0x02C69610) also needs its three landed callers
-//   (0x0092A8A0 QAE, 0x0092B360 SkillPractice stand-in, 0x0092B3E0) moved (NAME_FIXES).
-#include "fable_compiler.h"
+//          @ 0x01291A34, "" @ 0x0122D70E), GetObjectWithScriptName @ 0x00929FC0, ~CCharString @ 0x0099EAE0.
+// Names: Ego_r.pdb and FableWin.pdb (GetDummy, GetDummyName, IsDummyTypeLegal: all protected).
+// Shape: the start type is GFRandom(3), unsigned; the candidate `(start + i) % 3` is signed; an inner search loop breaks on a legal type,
+//          `if (i == 3)` gives up; GetDummyName returns the string by value from a switch (the four constructor calls share one call);
+//          a miss counts i up inside the string's block before the search goes on.
+// Unit: this file holds 0x00929F70 IsDummyTypeLegal, 0x0092A0C0 GetDummy and 0x0092A220 MoveToAppropriateDummy; the compiler expands the first in the other two.
+#define FABLE_RETAIL_CVECTORMAP_INLINE_LOWERBOUND
 #define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_DEF_CLASS_BASE
+#define FABLE_RETAIL_CTCBASE
+#define FABLE_RETAIL_CTHING
+#define FABLE_RETAIL_CTHINGPHYSICAL
+#define FABLE_RETAIL_CTHINGGAMEOBJECT
+#define FABLE_RETAIL_CTHINGCREATUREBASE
+#define FABLE_RETAIL_CTHINGAICREATURE
+#define FABLE_RETAIL_CINTELLIGENTPOINTER
+#define FABLE_RETAIL_C3DVECTOR
+#define FABLE_RETAIL_CTCAISCRATCHPAD_SCRIPT_FLAGS
 #define FABLE_RETAIL_CAISTATEGROUPBASE
 #define FABLE_RETAIL_CAISTATEGROUPBASE_MEMBERS
+#define FABLE_RETAIL_CAISTATEGROUPBASE_GETCREATURE
+#define FABLE_RETAIL_CAISTATEGROUPBASE_AIACTIONS
+#define FABLE_RETAIL_CAISTATEGROUPBASE_MOVETOPOSPROXIMITY
+#define FABLE_RETAIL_CAIBRAIN_GETCREATURE
+#define FABLE_RETAIL_CAIBRAIN_CREATURE_REFERENCE
 #define FABLE_RETAIL_CAISTATEGROUP_APPRENTICEHERO
+#define FABLE_RETAIL_CAISTATEGROUP_APPRENTICEHERO_SCRIPTNAME
+#define FABLE_RETAIL_CAISTATEGROUP_APPRENTICEHERO_DUMMY
+#include "fable_string.h"
+#include "stlport/fable_containers.h"
+#include "engine/fable_ai_action_enums.h"
+#include "engine/C3DVector.h"
+#include "engine/CRightHandedSet.h"
+#include "engine/CThing.h"
+#include "engine/CThingAICreature.h"
+#include "engine/CTCAIScratchpad.h"
+#include "engine/CAIStateGroupBase.h"
+#include "engine/CAIBrain.h"
 #include "engine/CAIStateGroup_ApprenticeHero.h"
+#include "engine/GFRandom.h"
+#include "engine/GFFloatRandom.h"
 
-class CTCBase;
-struct CInterfaceMap {
-    struct SEntry { long type; CTCBase* component; };
-    SEntry* first;
-    SEntry* last;
-    SEntry* LowerBound(const long* type)        // STLport lower_bound (inlined in this TU)
-    {
-        SEntry* it = first;
-        int len = int(last - first);
-        while (len > 0) {
-            int half = len / 2;
-            SEntry* middle = it + half;
-            if (middle->type < *type) {
-                it = middle + 1;
-                len = len - half - 1;
-            } else
-                len = half;
-        }
-        return it;
-    }
-};
-class CThing { public:
-    unsigned char _pad0[0x20];
-    unsigned long m_presentBits[9];             // +0x20
-    CInterfaceMap m_interfaces;                 // +0x44
-    template<class T> FABLE_FORCEINLINE bool GetInterface(T** ppOut, long interfaceType)
-    {
-        if (m_presentBits[interfaceType >> 5] & (1UL << (interfaceType & 31))) {
-            long type = interfaceType;
-            CInterfaceMap* map = &m_interfaces;
-            CInterfaceMap::SEntry* it = map->LowerBound(&type);
-            *ppOut = (T*)((it == map->last || interfaceType < it->type) ? map->last : it)->component;
-            return true;
-        }
-        return false;
-    }
-};
-struct CTCInformation;                          // interface 0xaa
-
-
-class CAIBrain { public:
-    unsigned char _pad[0x18];
-    CThing* PCreature;                          // +0x18
-};
-long __fastcall GFROR13(unsigned long);   // 0x00497890
-
-#define FABLE_RETAIL_DEF_CLASS_BASE
-#define FABLE_RETAIL_CTCAISCRATCHPAD_SCRIPT_FLAGS
-#include "engine/ETCInterfaceType.h"
-#include "engine/CTCAIScratchpad.h"   // CTCAIScratchpad script flags (Ego_d.pdb static members)
-// PlayerUsingMeleeDummies: was extern bool g_dummyTypeInUse0;                  // 0x013BAE18
-// PlayerUsingRangedDummies: was extern bool g_dummyTypeInUse1;                  // 0x013BAE19
-// PlayerUsingWillDummies: was extern bool g_dummyTypeInUse2;                  // 0x013BAE1A
-
-inline CCharString GetDummyName(long type)
+inline CCharString CAIStateGroup_ApprenticeHero::GetDummyName(long dummy_type)
 {
-    switch (type) {
+    switch (dummy_type) {
     case 0: return CCharString("MeleePractice");
     case 1: return CCharString("SkillTarget");
     case 2: return CCharString("WillDummy");
@@ -88,50 +56,84 @@ inline CCharString GetDummyName(long type)
     return CCharString("");
 }
 
-struct CAIStateGroupApprenticeHeroMethods : CAIStateGroup_ApprenticeHero {
-    CAIBrain* Brain() const { return PBrain; }
-    unsigned long Random(unsigned long range)
-    {
-        unsigned long* seed = GetPWorldSeed();
-        unsigned long next = *seed * 0x24A1U + 0x24DFU;
-        *seed = next;
-        unsigned long rotated = GFROR13(next);
-        *seed = rotated;
-        return rotated % range;
-    }
-    static bool IsDummyTypeLegal(long dummyType)
-    {
-        switch (dummyType) {
-        case 0: return !CTCAIScratchpad::PlayerUsingMeleeDummies;
-        case 1: return !CTCAIScratchpad::PlayerUsingRangedDummies;
-        case 2: return !CTCAIScratchpad::PlayerUsingWillDummies;
-        }
-        return false;
-    }
-    CThingGameObject* FindDummy(const CCharString& name);   // 0x00929FC0
-    bool GetDummy();
-};
-
-bool CAIStateGroupApprenticeHeroMethods::GetDummy()
+// 0x00929F70
+bool CAIStateGroup_ApprenticeHero::IsDummyTypeLegal(long dummy_type)
 {
-    long start = Random(3);
+    switch (dummy_type) {
+    case 0: return !CTCAIScratchpad::PlayerUsingMeleeDummies;
+    case 1: return !CTCAIScratchpad::PlayerUsingRangedDummies;
+    case 2: return !CTCAIScratchpad::PlayerUsingWillDummies;
+    }
+    return false;
+}
+
+// 0x0092A0C0
+bool CAIStateGroup_ApprenticeHero::GetDummy()
+{
+    long start = GFRandom(3, GetPWorldSeed());
     PDummy = 0;
     long i = 0;
     while (i < 3) {
         for (; i < 3; ++i) {
             Action = (start + i) % 3;
-            CTCInformation* information;
-            Brain()->PCreature->GetInterface(&information, 0xaa);
+            CTCAIScratchpad* ptc_scratchpad;
+            GetCreature().GetTC(&ptc_scratchpad);
             if (IsDummyTypeLegal(Action))
                 break;
         }
         if (i == 3)
             break;
         CCharString name = GetDummyName(Action);
-        PDummy = FindDummy(name);
+        PDummy = GetObjectWithScriptName(name);
         if (PDummy)
             return true;
         ++i;
     }
     return false;
+}
+
+// 0x0092A220
+bool CAIStateGroup_ApprenticeHero::MoveToAppropriateDummy()
+{
+    C3DVector position;
+    float proximity;
+    switch (Action) {
+    case 0:
+        position = PDummy->GetPos();
+        proximity = GFFloatRandom(0.5f, GetPWorldSeed()) + 1.0f;
+        break;
+    case 1: {
+        CThingGameObject* target;
+        {
+            CCharString name("RangedPractice");
+            target = GetObjectWithScriptName(name);
+        }
+        if (!target)
+            return false;
+        position = target->GetPos();
+        proximity = 0.0f;
+        break;
+    }
+    case 2:
+        position = PDummy->GetPos();
+        proximity = GFFloatRandom(1.0f, GetPWorldSeed()) + 2.0f;
+        break;
+    default:
+        return false;
+    }
+    long result;
+    do {
+        bool reached;
+        result = AIAction_MoveToPosProximity(ACTION_REPEAT_CALLBACK, position, proximity, reached, AI_MOVEMENT_WALKING, true, false, true, 0, true, 0.0f);
+        if (IsStopping()) {
+            Terminate();
+            return false;
+        }
+        long action = Action;
+        CTCAIScratchpad* ptc_scratchpad;
+        GetCreature().GetTC(&ptc_scratchpad);
+        if (!IsDummyTypeLegal(action))
+            return false;
+    } while (result == 4);
+    return result == 2;
 }

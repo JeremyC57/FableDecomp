@@ -1,0 +1,79 @@
+orphan check: 72 symbols leave the tables; 0 of them are still a landed row's live self (Leaf line, naming_status reader; 13574 live self addresses added)
+orphan check: 72 symbols lose their last address
+orphan check: operator ??F?$_Rb_tree_iterator@U?$pair@$$CBKUCSectionDesc@@@std@@U?$_Nonconst_traits@U?$pair@$$CBKUCSectionDesc@@@std@@@2@@std@@QAEAAU01@XZ: 19257 class-token rows, 1975 define, reference or spell it (symbol cache, else preprocessed text)
+orphan check: 39371 landed candidate objects
+orphan check: 3 names no text rule can read, candidates from the symbol cache only: _CModeExplosiveForcePushed_FrameUpdate _ForwardTarget_0073ac50 _g_LookAtTurnSpeed
+orphan check: preprocessor cache 56504 hits, 5467 preprocessed, 25 hits repeated in full, 0 differ
+orphan check: symbol cache 39311 hits (3890 of them thin rows read from their unit), 60 compiled ($S/orphan_cache)
+  ??$IsContaining@VCIsContainingPartOfSphere@@@CContainmentVolume_Methods@@QBE_NABVCIsContainingPartOfSphere@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??$IsContaining@VCIsContainingSphere@@@CContainmentVolume_Methods@@QBE_NABVCIsContainingSphere@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??$__uninitialized_copy@PAVCCameraTag@CSubtitledMessage@@PAV12@@std@@YIPAVCCameraTag@CSubtitledMessage@@PAV12@00ABU__false_type@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??$__uninitialized_fill_n@PAVCCameraTag@CSubtitledMessage@@IV12@@std@@YIPAVCCameraTag@CSubtitledMessage@@PAV12@IABV12@ABU__false_type@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??1CCreatureAction_PlayAnimation@@QAE@XZ: 0 landed objects define or reference it, 0 not cleared
+  ??1CCreatureAction_PlayAnimationBase@@QAE@XZ: 0 landed objects define or reference it, 0 not cleared
+  ??F?$_Rb_tree_iterator@U?$pair@$$CBKUCSectionDesc@@@std@@U?$_Nonconst_traits@U?$pair@$$CBKUCSectionDesc@@@std@@@2@@std@@QAEAAU01@XZ: 0 landed objects define or reference it, 0 not cleared
+  ?CModeBlock_dtor@@YIXPAUCModeBlock@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CModeBlock_scalar_deleting_destructor@@YIPAXPAUCModeBlock@@HI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CModeCrouch_CompositeScalarDeletingDestructor@@YIPAXPAXHI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CModeCrouch_Destruct@@YIXPAX@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CModeExplosiveForcePushed_CompositeScalarDeletingDestructor@@YIPAXPAXHI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CModeExplosiveForcePushed_Destruct@@YIXPAX@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Close@CTCDoor_Methods@@QAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?ComputeGlowColor@CEngineScreenEffectGlowRenderer@@QAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?ComputeGlowColor@CEngineScreenEffectGlowRenderer_Methods@@QAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?ConversationCameraSide@CActionTalkBase@NTCScriptedControl@@1JA: 0 landed objects define or reference it, 0 not cleared
+  ?CurrentCameraTagIndex@CActionTalkBase@NTCScriptedControl@@1JA: 0 landed objects define or reference it, 0 not cleared
+  ?DefaultCameraTags@CActionTalkBase@NTCScriptedControl@@2V?$vector@VCCameraTag@CSubtitledMessage@@@std@@A: 0 landed objects define or reference it, 0 not cleared
+  ?DestroyItem@CAIStateGroupBase@@QAEXABVCCharString@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?DestroyItem@CAIStateGroupBaseI@@QAEXABVCCharString@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?DestroyItem@CAIStateGroupBase_Methods@@QAEXABVCCharString@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?DestroyItem@CAIStateGroup_ApprenticeHero@@QAEXABVCCharString@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?DestroyItem@CAIStateGroup_BanditSitRoundCampfire@@QAEXABVCCharString@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?DestructFirstMember_00739dd0@@YIXPAX@Z: 0 landed objects define or reference it, 0 not cleared
+  ?DestructSecondMember@@YIXPAX@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Dtor@CModeNull@@QAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?FindDummy@CAIStateGroupApprenticeHeroMethods@@QAEPAVCThingGameObject@@ABVCCharString@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?FinishRender@CEngineScreenEffectGlowRenderer@@QAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?FrameUpdate@CModeBase@@QAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?FrameUpdate@CModeBase@@UAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?FrameUpdate@CModeBase@NCreatureMode@@QAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?FrameUpdate@CModeBase@NCreatureMode@@UAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?Free@C@@QAE_NXZ: 0 landed objects define or reference it, 0 not cleared
+  ?GetAnimation@CTCAnimationComplex@@QAEPAVCAnimateThing@@XZ: 0 landed objects define or reference it, 0 not cleared
+  ?GetDummy@CAIStateGroupApprenticeHeroMethods@@QAE_NXZ: 0 landed objects define or reference it, 0 not cleared
+  ?GetDummy@CAIStateGroup_ApprenticeHero@@QAE_NXZ: 0 landed objects define or reference it, 0 not cleared
+  ?GetDummy@CAIStateGroup_SkillPractice@@QAE_NXZ: 0 landed objects define or reference it, 0 not cleared
+  ?GetPCurrentAnim@CTCAnim@@QAEPAUCAnimInstance@@XZ: 0 landed objects define or reference it, 0 not cleared
+  ?IsClosed@CTCDoor@@QAE_NXZ: 0 landed objects define or reference it, 0 not cleared
+  ?IsClosed@CTCDoor_Methods@@QBE_NXZ: 0 landed objects define or reference it, 0 not cleared
+  ?IsContaining@CContainmentVolume_Methods@@QBE_NABVCIsContainingPartOfSphere@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?IsContaining@CContainmentVolume_Methods@@QBE_NABVCIsContainingSphere@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?IsContainingSphere@CContainmentVolume_Methods@@QBE_NABVC3DVector@@M@Z: 0 landed objects define or reference it, 0 not cleared
+  ?IsDummyTypeLegal@CAIStateGroup_ApprenticeHero@@QAE_NJ@Z: 0 landed objects define or reference it, 0 not cleared
+  ?IsDummyTypeLegal@CAIStateGroup_ApprenticeHero@@SG_NJ@Z: 0 landed objects define or reference it, 0 not cleared
+  ?IsDummyTypeLegal@CAIStateGroup_SkillPractice@@QAE_NJ@Z: 0 landed objects define or reference it, 0 not cleared
+  ?ListenerUniqueID@CActionTalkBase@NTCScriptedControl@@1_KA: 0 landed objects define or reference it, 0 not cleared
+  ?M@S@@QAEHXZ: 0 landed objects define or reference it, 0 not cleared
+  ?MoveToAppropriateDummy@CAIStateGroup_ApprenticeHero@@QAE_NXZ: 0 landed objects define or reference it, 0 not cleared
+  ?MoveToAppropriateDummy@CAIStateGroup_SkillPractice@@QAE_NXZ: 0 landed objects define or reference it, 0 not cleared
+  ?Open@CTCDoor_Methods@@QAEX_N@Z: 0 landed objects define or reference it, 0 not cleared
+  ?PlayAnims@CAIStateGroup_GoToPub@@QAE_NABVCCharString@@00J@Z: 0 landed objects define or reference it, 0 not cleared
+  ?PlayAnims@CAIStateGroup_GoToPub@@QAE_NABVCCharString@@00M@Z: 0 landed objects define or reference it, 0 not cleared
+  ?PlaySoundW@CTCDoor_Methods@@QAEXABVCCharString@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?ReleaseGlowTextures@CEngineScreenEffectGlowRenderer_Retail@@QAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?SaveBinary@CContainmentVolume_Methods@@QBEXAAVCDataOutputStream@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?ScalarDeletingDestructor@CModeNull@@QAEPAXI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?ShowGlowTexture@CEngineScreenEffectGlowRenderer_Methods@@QAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?SpeakerUniqueID@CActionTalkBase@NTCScriptedControl@@1_KA: 0 landed objects define or reference it, 0 not cleared
+  ?_M_create_node@?$_Rb_tree@KU?$pair@$$CBKUCSectionDesc@@@std@@U?$_Select1st@U?$pair@$$CBKUCSectionDesc@@@std@@@2@U?$less@K@2@@std@@IAEPAU?$_Rb_tree_node@U?$pair@$$CBKUCSectionDesc@@@std@@@2@ABU?$pair@$$CBKUCSectionDesc@@@2@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?_M_insert@?$_Rb_tree@KU?$pair@$$CBKUCSectionDesc@@@std@@U?$_Select1st@U?$pair@$$CBKUCSectionDesc@@@std@@@2@U?$less@K@2@V?$allocator@U?$pair@$$CBKUCSectionDesc@@@std@@@2@@std@@AAE?AU?$_Rb_tree_iterator@U?$pair@$$CBKUCSectionDesc@@@std@@U?$_Nonconst_traits@U?$pair@$$CBKUCSectionDesc@@@std@@@2@@2@PAU_Rb_tree_node_base@2@0ABU?$pair@$$CBKUCSectionDesc@@@2@0@Z: 0 landed objects define or reference it, 0 not cleared
+  ?_M_insert_overflow@?$vector@VCCameraTag@CSubtitledMessage@@@std@@QAEXPAVCCameraTag@CSubtitledMessage@@ABV34@ABU__false_type@2@I_N@Z: 0 landed objects define or reference it, 0 not cleared
+  ?_M_insert_overflow@?$vector@VCCameraTag@CSubtitledMessage@@@std@@QAEXPAVCCameraTag@CSubtitledMessage@@ABV34@ABU__false_type@@I_N@Z: 0 landed objects define or reference it, 0 not cleared
+  ?g_ConversationCameraSide@@3JA: 0 landed objects define or reference it, 0 not cleared
+  ?g_LookAtTurnSpeed@@3MA: 0 landed objects define or reference it, 0 not cleared
+  ?g_UseConversationCameraTags@@3_NA: 0 landed objects define or reference it, 0 not cleared
+  ?g_movieSeqCameraFixed@@3EA: 0 landed objects define or reference it, 0 not cleared
+  ?insert_unique@?$_Rb_tree@KU?$pair@$$CBKUCSectionDesc@@@std@@U?$_Select1st@U?$pair@$$CBKUCSectionDesc@@@std@@@2@U?$less@K@2@V?$allocator@U?$pair@$$CBKUCSectionDesc@@@std@@@2@@std@@QAE?AU?$pair@U?$_Rb_tree_iterator@U?$pair@$$CBKUCSectionDesc@@@std@@U?$_Nonconst_traits@U?$pair@$$CBKUCSectionDesc@@@std@@@2@@std@@_N@2@ABU?$pair@$$CBKUCSectionDesc@@@2@@Z: 0 landed objects define or reference it, 0 not cleared
+  _CModeExplosiveForcePushed_FrameUpdate: 0 landed objects define or reference it, 0 not cleared
+  _ForwardTarget_0073ac50: 0 landed objects define or reference it, 0 not cleared
+  _g_LookAtTurnSpeed: 0 landed objects define or reference it, 0 not cleared

@@ -29,6 +29,11 @@ public:
 #endif
 private:
  CThingObject* GetPNearCampfire()const;
+#ifdef FABLE_RETAIL_CAISTATEGROUP_BANDITSITROUNDCAMPFIRE_EATDRINK
+ // Opt-in (rows 0x0093A5C0, 0x0093A8C0): Ego_r.pdb and FableWin.pdb, private. Declarations only.
+ bool Eat();                                                             // 0x0093A5C0
+ bool Drink();                                                           // 0x0093A8C0
+#endif
  CIntelligentPointer<CThingObject> PCampfire;
  long SeatPosIndex;bool GotSeatPos;bool Sitting;
  unsigned long FrameToNextSitOnSeat,FrameToNextCheckIsRunnable;

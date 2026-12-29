@@ -1,0 +1,11 @@
+selection	2	2	same
+size	238	238	same
+value	0	0	same
+bytes	e316289f994f8cd2db4df6e0f0fb7e330e59b2bb	e316289f994f8cd2db4df6e0f0fb7e330e59b2bb	same
+relocs	5	5	same
+  reloc	+41	type 20	_malloc
+  reloc	+5b	type 20	??$__uninitialized_copy@PAVCCameraTag@CSubtitledMessage@@PAV12@@std@@YIPAVCCameraTag@CSubtitledMessage@@PAV12@00ABU__false_type@0@@Z
+  reloc	+a6	type 20	??$__uninitialized_fill_n@PAVCCameraTag@CSubtitledMessage@@IV12@@std@@YIPAVCCameraTag@CSubtitledMessage@@PAV12@IABV12@ABU__false_type@0@@Z
+  reloc	+c2	type 20	??$__uninitialized_copy@PAVCCameraTag@CSubtitledMessage@@PAV12@@std@@YIPAVCCameraTag@CSubtitledMessage@@PAV12@00ABU__false_type@0@@Z
+  reloc	+d0	type 20	_free
+IDENTICAL

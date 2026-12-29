@@ -1,6 +1,6 @@
 #include "fable_compiler.h"
 #include <cstdio>
-class CContainmentVolume { public: void* __vftable; void* ContainmentPlanes; unsigned long Size; void* MemoryPool; };
+class CContainmentVolumeData { public: void* __vftable; void* ContainmentPlanes; unsigned long Size; void* MemoryPool; };
 class C3DVector { public: float X; float Y; float Z; };
 class CPlane { public:
     C3DVector Normal;
@@ -15,11 +15,11 @@ class CIsContainingPartOfSphere { public:
     float     Radius;
     FABLE_FORCEINLINE bool operator()(const CPlane& plane) const { return plane.GetSignedDistance(Point) > Radius; }
 };
-struct CContainmentVolume_Methods : CContainmentVolume {
+struct CContainmentVolume : CContainmentVolumeData {
     template<class TTest> bool IsContaining(const TTest& test) const;
 };
 template<class TTest>
-bool CContainmentVolume_Methods::IsContaining(const TTest& test) const
+bool CContainmentVolume::IsContaining(const TTest& test) const
 {
     bool contained = true;
     unsigned long i = 0;
@@ -39,7 +39,7 @@ static CPlane g_cube[6] = {
 };
 int main()
 {
-    CContainmentVolume_Methods v; v.ContainmentPlanes = g_cube; v.Size = 6;
+    CContainmentVolume v; v.ContainmentPlanes = g_cube; v.Size = 6;
     CIsContainingPartOfSphere whole = { { 0.4f, 0.0f, 0.0f }, 0.5f }, crossing = { { 0.6f, 0.0f, 0.0f }, 0.5f }, outside = { { 2.0f, 0.0f, 0.0f }, 0.5f };
     if (!v.IsContaining(whole) || v.IsContaining(crossing) || v.IsContaining(outside)) { std::printf("00a757f0_TEST FAIL\n"); return 1; }
     std::printf("00a757f0_TEST PASS\n");

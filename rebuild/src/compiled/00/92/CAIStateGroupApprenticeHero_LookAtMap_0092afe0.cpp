@@ -66,7 +66,7 @@
 #include "engine/CAIBrain.h"
 #include "engine/CAIStateGroup_ApprenticeHero.h"
 
-extern float g_LookAtTurnSpeed;                    // 0x0138CBA8 (0.01f)
+extern float LookFov;                    // 0x0138CBA8 (0.01f)
 
 bool CAIStateGroup_ApprenticeHero::LookAtMap()
 {
@@ -82,7 +82,7 @@ bool CAIStateGroup_ApprenticeHero::LookAtMap()
     lastMapRadius = radius;
     if (AIAction_MoveToPosProximity(ACTION_REPEAT_UNTIL_FINISHED, centre, radius, reached, AI_MOVEMENT_WALKING, true, false, true, 0, true, 0.0f) != 2)
         return false;
-    if (AIAction_LookAtThing(ACTION_REPEAT_UNTIL_FINISHED, CIntelligentPointer<const CThing>(map), 0xb, g_LookAtTurnSpeed) != 2)
+    if (AIAction_LookAtThing(ACTION_REPEAT_UNTIL_FINISHED, CIntelligentPointer<const CThing>(map), 0xb, LookFov) != 2)
         return false;
     if (AIAction_PerformActionAndWait(CCreatureAction_PlayCombatAnimation(GetCreature(), "ST_TRAINEE_LOOK_AT_MAP_TABLE", true), false) != 2)
         return false;

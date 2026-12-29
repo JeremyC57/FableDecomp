@@ -1,98 +1,62 @@
-// CAIStateGroup_ApprenticeHero::PracticeSkills() -- practise on a training dummy: without a dummy just idle (true); otherwise pick the practice animations for the dummy type (0 strike, 1 bow load/release, 2 spells) and give the creature the practice sword or bow in its hand slot, walk to the dummy and repeat 5..14 times: look at the dummy, play the practice (bow: aim then fire; else one or two combat animations), and for strike/spell dummies sometimes wander off and walk back; any failure ends the practice (false); the sword/bow is destroyed again afterwards
-// Grade: RELOCATION_MATCH -- the landed SkillPractice twin with const char* arguments for the carried-object calls (temporaries built before the pushes)
-// Retail: Fable.exe (TLC, VC7.1) @ 0x0092A8A0, 1088 bytes, plain ret.
-// Twin: the landed CAIStateGroup_SkillPractice::PracticeSkills 0x0092B3E0 (same callees and step shape); this one gives
-//   and destroys carried objects (CreateItem 0x008FD0A0 / DestroyItem 0x008FD1B0) instead of unsheathing, and looks with the shared
-//   g_LookAtTurnSpeed 0x0138CBA8. Literals "OBJECT_IRON_LONGSWORD" 0x01291A50, "OBJECT_YEW_LONGBOW" 0x01291AF0,
-//   "CARRY_SLOT_RIGHT_HAND" 0x01265440, "CARRY_SLOT_LEFT_HAND" 0x01265428.
-// Name fix (agentNF23): SetPItem takes the PDB CBaseObject* (Ego_r.pdb / FableWin.pdb ?SetPItem@CBaseIntelligentPointer@@QAEXPAVCBaseObject@@@Z, 0x00A01B90); the argument is cast to CBaseObject* as CIntelligentPointer<T>::SetPointer does.
+// CAIStateGroup_ApprenticeHero::PracticeSkills() -- practise on a training dummy: without a dummy just idle (true); otherwise pick the animations for the dummy type (0 strike, 1 bow, 2 spells), take the practice sword or bow in the hand, walk to the dummy and repeat 5..14 times: look at it, play the animations, now and then wander; the item is destroyed at the end
 // Leaf: ?PracticeSkills@CAIStateGroup_ApprenticeHero@@MAE_NXZ
-// Name fix (PLAN3 S2_E2W, RTTI vtable slot + Ego_r.pdb / FableWin.pdb): the member is virtual in retail (its vftable slot, RTTI class CAIStateGroup_ApprenticeHero);
-//   the local model declares it protected virtual (the base model already has its vptr, so nothing moves).
-#include "fable_compiler.h"
+// Retail: Fable.exe (TLC, VC7.1) @ 0x0092A8A0, 1082 bytes, plain ret; slot 14 of the class table 0x0128AEC4.
+// Callees: GetDummy 0x0092A0C0, MoveToAppropriateDummy 0x0092A220, IsDummyTypeLegal 0x00929F70; of CAIStateGroupBase: GetPWorldSeed 0x008FCFD0,
+//   CreateItem 0x008FD0A0, DestroyItem 0x008FD1B0, AIAction_DoNothing 0x0097E200, AIAction_LookAtThing 0x0097D6F0, AIAction_PerformActionAndWait
+//   0x0097DB70, AIAction_MinionWander 0x0097F870; GFROR13 0x00497890 (GFRandom expanded twice); the action constructors 0x00718710, 0x008D5110, 0x008B7FF0.
+// Data: LookFov 0x0138CBA8; "OBJECT_IRON_LONGSWORD" 0x01291A50, "OBJECT_YEW_LONGBOW" 0x01291AF0, "CARRY_SLOT_RIGHT_HAND" 0x01265440,
+//   "CARRY_SLOT_LEFT_HAND" 0x01265428, "ST_TRAINEE_STRIKE_DUMMY" 0x01291AD8, "ST_TRAINEE_FIRE_BOW_LOAD" 0x01291B20, "ST_TRAINEE_FIRE_BOW_RELEASE"
+//   0x01291B04, "ST_TRAINEE_SPELLS" 0x01291B3C.
+// Shape: as 0x0092B3E0: each practice step is `failed = name != "" && AIAction_PerformActionAndWait(...) != 2;`, the failure exits go to one `success = false`.
 #define FABLE_RETAIL_CCHARSTRING
 #define FABLE_RETAIL_BASE_OBJECT
-#define FABLE_RETAIL_CTHING
+#define FABLE_RETAIL_DEF_CLASS_BASE
 #define FABLE_RETAIL_CTCBASE
-#define FABLE_RETAIL_CTHING_GETTC_EXPANDED
+#define FABLE_RETAIL_CTHING
 #define FABLE_RETAIL_CTHINGPHYSICAL
 #define FABLE_RETAIL_CTHINGGAMEOBJECT
 #define FABLE_RETAIL_CTHINGCREATUREBASE
+#define FABLE_RETAIL_CTHINGAICREATURE
 #define FABLE_RETAIL_CCOUNTEDPOINTER
 #define FABLE_RETAIL_CDEFPOINTER
 #define FABLE_RETAIL_CINTELLIGENTPOINTER
+#define FABLE_RETAIL_CINTELLIGENTPOINTER_FORCEINLINE_CTOR
+#define FABLE_RETAIL_C3DVECTOR
 #define FABLE_RETAIL_CCREATUREACTIONBASE
 #define FABLE_RETAIL_CCREATUREACTIONBASE_FULL_MEMBERS
+#define FABLE_RETAIL_CCOMBATACTIONBASE
+#define FABLE_RETAIL_CCREATUREACTION_PLAYCOMBATANIMATION
+#define FABLE_RETAIL_CCREATUREACTION_FIREMISSILEWEAPON
+#define FABLE_RETAIL_CAISTATEGROUPBASE
+#define FABLE_RETAIL_CAISTATEGROUPBASE_MEMBERS
+#define FABLE_RETAIL_CAISTATEGROUPBASE_GETCREATURE
+#define FABLE_RETAIL_CAISTATEGROUPBASE_AIACTIONS
+#define FABLE_RETAIL_CAISTATEGROUPBASE_MINIONWANDER
+#define FABLE_RETAIL_CAISTATEGROUPBASE_PERFORMACTION
+#define FABLE_RETAIL_CAIBRAIN_GETCREATURE
+#define FABLE_RETAIL_CAIBRAIN_CREATURE_REFERENCE
+#define FABLE_RETAIL_CAISTATEGROUP_APPRENTICEHERO
+#define FABLE_RETAIL_CAISTATEGROUP_APPRENTICEHERO_DUMMY
+#define FABLE_RETAIL_APPRENTICE_PRACTICE_PASS29
 #include "fable_string.h"
-#include "engine/EMovementType.h"   // NF313: the PDB parameter enum of AIAction_MinionWander
-class CThing;
-class CBaseObject;
-#include "engine/CIntelligentPointer.h"
-class CThingCreatureBase;
-class CCombatManager { public:
-    void CreatureUnsheathWeapon(CThingCreatureBase* creature, long mode);   // 0x006EBDD0
-};
 #include "stlport/fable_containers.h"
-#include "engine/CThingCreatureBase.h"
+#include "engine/fable_ai_action_enums.h"
+#include "engine/C3DVector.h"
+#include "engine/CRightHandedSet.h"
+#include "engine/CThing.h"
+#include "engine/CThingAICreature.h"
+#include "engine/CIntelligentPointer.h"
+#include "engine/CDefPointer.h"
 #include "engine/CCreatureActionBase.h"
-#include "engine/CCreatureAction_ReloadMissileWeapon.h"   // ctor 0x00718710, sizeof 0xb0
-class CCreatureAction_FireMissileWeapon : public CCreatureActionBase { public:   // retail sizeof 0xc8
-    unsigned char _fire[0xc8 - 0xa8];
-    CCreatureAction_FireMissileWeapon(CThingCreatureBase& creature, const CThing* target);   // 0x008D5110
-    ~CCreatureAction_FireMissileWeapon();       // 0x0078ADF0
-    virtual void PerformAction();
-    virtual CCreatureActionBase* Clone() const;
-};
-class CCombatActionBase : public CCreatureActionBase { public:    // retail sizeof 0x114
-    unsigned char _combat[0x114 - 0xa8];
-    virtual ~CCombatActionBase();                       // 0x0062E900
-    virtual void PerformAction();
-    virtual CCreatureActionBase* Clone() const;
-};
-class CCreatureAction_PlayCombatAnimation : public CCombatActionBase { public:   // retail sizeof 0x118
-    long Loop;                                  // +0x114
-    CCreatureAction_PlayCombatAnimation(CThingCreatureBase& creature, const CCharString& animation, bool loop);   // 0x008B7FF0
-};
-extern float g_LookAtTurnSpeed;            // 0x0138CBA8
-long __fastcall GFROR13(unsigned long value);   // 0x00497890
-class CAIBrain { public:
-    unsigned char _pad[0x18];
-    CThingCreatureBase* PCreature;              // +0x18
-};
-#include "engine/EAIAction.h"
-class CThingBuilding;                          // NF313: the PDB parameter class of AIAction_MinionWander
-class CAIStateGroupBase { public:
-    virtual ~CAIStateGroupBase();
-    CAIBrain* PBrain;                           // +0x04
-    unsigned char _pad08[0x0c];
-    CThingCreatureBase* GetCreature() const { return PBrain->PCreature; }
-    protected:
-    unsigned long* GetPWorldSeed() const;             // 0x008FCFD0
-    public:
-    protected: EAIActionReturn AIAction_DoNothing(); public:                  // 0x0097E200
-    protected: EAIActionReturn AIAction_LookAtThing(EAIActionRepeat repeat, CIntelligentPointer<const CThing> thing, long frames, float speed);   // 0x0097D6F0
-    EAIActionReturn AIAction_PerformActionAndWait(const CCreatureActionBase& action, bool wait); public:   // 0x0097DB70
-    protected: void CreateItem(const CCharString& definitionName, const CCharString& itemName); public:   // 0x008FD0A0 (Ego_r.pdb / FableWin.pdb, IAE)
-    protected: EAIActionReturn AIAction_MinionWander(EMovementType movementType, CThingBuilding* building); public:   // 0x0097F870 (NF313: IAE, both PDBs)
-    FABLE_FORCEINLINE unsigned long Random()
-    {
-        unsigned long* seed = GetPWorldSeed();
-        *seed = *seed * 0x24A1U + 0x24DFU;
-        return *seed = GFROR13(*seed);
-    }
-};
-struct CAIStateGroup_ApprenticeHero : CAIStateGroupBase {
-    long FrameToCheckForDummy;                  // +0x14
-    CThing* PDummy;                             // +0x18
-    long DummyType;                             // +0x1c (0 strike, 1 bow, 2 spells)
-    bool GetDummy();                            // 0x0092A0C0
-    bool MoveToAppropriateDummy();              // 0x0092A220
-    bool IsDummyTypeLegal(long type);           // 0x00929F70
-protected:
-    virtual bool PracticeSkills();
-public:
-    void DestroyItem(const CCharString& slot);  // 0x008FD1B0
-};
+#include "engine/CCreatureAction_ReloadMissileWeapon.h"
+#include "engine/CCreatureAction_FireMissileWeapon.h"
+#include "engine/CCreatureAction_PlayCombatAnimation.h"
+#include "engine/CAIStateGroupBase.h"
+#include "engine/CAIBrain.h"
+#include "engine/CAIStateGroup_ApprenticeHero.h"
+#include "engine/GFRandom.h"
+
+extern float LookFov;    // 0x0138CBA8
 
 bool CAIStateGroup_ApprenticeHero::PracticeSkills()
 {
@@ -104,7 +68,7 @@ bool CAIStateGroup_ApprenticeHero::PracticeSkills()
     }
     CCharString firstAnim("");
     CCharString secondAnim("");
-    switch (DummyType) {
+    switch (Action) {
     case 0:
         firstAnim = "ST_TRAINEE_STRIKE_DUMMY";
         CreateItem("OBJECT_IRON_LONGSWORD", "CARRY_SLOT_RIGHT_HAND");
@@ -118,47 +82,43 @@ bool CAIStateGroup_ApprenticeHero::PracticeSkills()
         firstAnim = "ST_TRAINEE_SPELLS";
         break;
     }
-    unsigned long* seed = GetPWorldSeed();
-    *seed = *seed * 0x24A1U + 0x24DFU;
-    *seed = GFROR13(*seed);
-    long count = *seed % 10;
-    repetitions = count + 5;
+    repetitions = GFRandom(10, GetPWorldSeed()) + 5;
     bool success = true;
-    if (!MoveToAppropriateDummy() || !IsDummyTypeLegal(DummyType))
+    if (!MoveToAppropriateDummy() || !IsDummyTypeLegal(Action))
         goto failed;
     for (long i = 0; i < repetitions; ++i) {
-        if (AIAction_LookAtThing(ACTION_REPEAT_UNTIL_FINISHED, CIntelligentPointer<const CThing>(PDummy), 1, g_LookAtTurnSpeed) != 2)
+        if (AIAction_LookAtThing(ACTION_REPEAT_UNTIL_FINISHED, CIntelligentPointer<const CThing>(PDummy), 1, LookFov) != 2)
             goto failed;
         bool stepFailed;
-        if (DummyType == 1) {
+        if (Action == 1) {
             stepFailed = firstAnim != ""
-                && AIAction_PerformActionAndWait(CCreatureAction_ReloadMissileWeapon(*GetCreature()), false) != 2;
+                && AIAction_PerformActionAndWait(CCreatureAction_ReloadMissileWeapon(GetCreature()), false) != 2;
             if (stepFailed)
                 goto failed;
             stepFailed = secondAnim != ""
-                && AIAction_PerformActionAndWait(CCreatureAction_FireMissileWeapon(*GetCreature(), PDummy), false) != 2;
+                && AIAction_PerformActionAndWait(CCreatureAction_FireMissileWeapon(GetCreature(), PDummy), false) != 2;
         } else {
             stepFailed = firstAnim != ""
-                && AIAction_PerformActionAndWait(CCreatureAction_PlayCombatAnimation(*GetCreature(), firstAnim, true), false) != 2;
+                && AIAction_PerformActionAndWait(CCreatureAction_PlayCombatAnimation(GetCreature(), firstAnim, true), false) != 2;
             if (stepFailed)
                 goto failed;
             stepFailed = secondAnim != ""
-                && AIAction_PerformActionAndWait(CCreatureAction_PlayCombatAnimation(*GetCreature(), secondAnim, true), false) != 2;
+                && AIAction_PerformActionAndWait(CCreatureAction_PlayCombatAnimation(GetCreature(), secondAnim, true), false) != 2;
         }
         if (stepFailed)
             goto failed;
-        if ((DummyType == 0 || DummyType == 2) && (Random() & 3) == 0) {
+        if ((Action == 0 || Action == 2) && GFRandom(4, GetPWorldSeed()) == 0) {
             if (AIAction_MinionWander(AI_MOVEMENT_WALKING, 0) != 2 || !MoveToAppropriateDummy())
                 goto failed;
         }
-        if (!IsDummyTypeLegal(DummyType))
+        if (!IsDummyTypeLegal(Action))
             goto failed;
     }
     goto done;
 failed:
     success = false;
 done:
-    switch (DummyType) {
+    switch (Action) {
     case 0:
         DestroyItem("CARRY_SLOT_RIGHT_HAND");
         break;

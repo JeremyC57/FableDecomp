@@ -18638,7 +18638,7 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 00719540	operator=	std::vector<std::pair<float, CSubtitledMessage::CCameraTag>, std::allocator<std::pair<float, CSubtitledMessage::CCameraTag>>>	__thiscall	std::vector<std::pair<float, CSubtitledMessage::CCameraTag>, std::allocator<std::pair<float, CSubtitledMessage::CCameraTag>>> &	1	std::vector<std::pair<float, CSubtitledMessage::CCameraTag>, std::allocator<std::pair<float, CSubtitledMessage::CCameraTag>>> const &	1	yes	accepted									
 00719690	list	std::list<T_0x8_00719690>	unknown	undefined	0		0	yes	review-medium									
 007196b0	~_List_base	std::_List_base<CCountedPointer<CTCScriptedControl::CActionBase>,std::allocator<CCountedPointer<CTCScriptedControl::CActionBase> > >	__thiscall	void	1	CActiveFile *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\71\CActiveFile_OnReadFinished_007196b0.cpp
-007196d0	_M_insert_overflow	std::vector<CCameraTag>	unknown	undefined	0		0	yes	accepted									
+007196d0	_M_insert_overflow	std::vector	unknown	undefined	0		0	yes	accepted									
 007197c0	GetAllThingsInRoughArea<CThingCreatureBase, std::vector<CThingCreatureBase*>, CThingFilter_None>	CThingSearchTools	__thiscall	bool	5	CThingSearchTools *,C2DBoxI *,CThingFilter_IsPotentialCustomer *,CThingCompare_Nearest *,CThingCreatureBase * *	1	yes	accepted									
 00719a40	GetInterfaceType	CTCScriptedControl	unknown	undefined	0		0			discovered	gapscan			rtti-vtables.tsv				
 00719a50	GetClassTypeName	CTCScriptedControl	__thiscall	CCharString	1	CActionDoCreatureAction *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\71\CActionDoCreatureAction_GetActionName_00719a50.cpp
@@ -23704,7 +23704,7 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 007fda80	_For_each<CThingCreatureBase**,CKeepOutOffSmearedOutLine>	std	__fastcall	CApplyAdditionalImpulseIfInCombatAndTooClose	3	CThingCreatureBase * *,CThingCreatureBase * *,CApplyAdditionalImpulseIfInCombatAndTooClose	1	yes	accepted									
 007fdb10	GetAllThingsInRoughArea<CFilter_Bind3<IsNotList,IsWithinArea,IsAffectedByObstructions>>	CThingSearchTools	__thiscall	void	4	CThingSearchTools *,C2DBoxI *,CThingFilter_None *,vector<CIntelligentPointer<CThing_const_>,std::allocator<CIntelligentPointer<CThing_const_>_>_> *	1	yes	accepted									
 007fde00	IsTimeToSummon	CTCAISummon	__thiscall	bool	1	CTCAISummon *	1	yes	accepted									
-007fde60	GetMember_dword0xc_deref0x38_007fde60	_global	__thiscall	ulong	1	CPixelShader *	1	yes	accepted						PASS	PASS	MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\7f\CountReferences_CountReferences_007fde60.cpp
+007fde60	GetNumberMySummonLimit	CTCAISummon	__thiscall	ulong	1	CPixelShader *	1	yes	accepted						PASS	PASS	MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\7f\CountReferences_CountReferences_007fde60.cpp
 007fde70	OnInitialActivate	CTCAISummon	__thiscall	void	1	CTCAISummon *	1	yes	accepted									
 007fdeb0	GetAllSummonedCreatures	CTCAISummon	__fastcall	list<CIntelligentPointer<CThing>,std::allocator<CIntelligentPointer<CThing>_>_> *	0		1	yes	accepted									
 007fdef0	FrameUpdate	CTCAISummon	__thiscall	void	1	CTCAISummon *	1	yes	accepted									
@@ -32101,7 +32101,7 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 00949ab0	IsRunnable	CAIStateGroup_GoToPub	__thiscall	bool	1	CAIStateGroup_GoToPub *	1	yes	accepted									
 0094a0e0	FallAsleep	CAIStateGroup_GoToPub	__thiscall	bool	1	CAIStateGroup_GoToPub *	1	yes	accepted									
 0094a190	Listen	CAIStateGroup_GoToPub	__thiscall	bool	1	CAIStateGroup_GoToPub *	1	yes	accepted									
-0094a200	FallAsleepAtTable	CAIStateGroup_GoToPub	__thiscall	bool	1	CAIStateGroup_GoToPub *	1	yes	accepted									
+0094a200	SlumpDrunk	CAIStateGroup_GoToPub	__thiscall	bool	1	CAIStateGroup_GoToPub *	1	yes	accepted									
 0094a2b0	TellStory	CAIStateGroup_GoToPub	__thiscall	bool	1	CAIStateGroup_GoToPub *	1	yes	accepted									
 0094a3b0	ChooseAction	CAIStateGroup_GoToPub	__thiscall	bool	2	CAIStateGroup_GoToPub *,bool	1	yes	accepted									
 0094a6d0	WalkToPoint	CAIStateGroup_GoToPub	__thiscall	bool	3	CAIStateGroup_GoToPub *,C3DVector *,CRightHandedSet *	1	yes	accepted									
@@ -35201,12 +35201,12 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 009f0ce0	_Rb_tree_base	std::_Rb_tree_base<node0x24_009f0ce0>	unknown	undefined	0		0	yes	review-low									
 009f0d40	_M_erase	std::_Rb_tree<unsigned long, std::pair<unsigned long const, CCodeSectionManager::CSectionDesc>, std::_Select1st<std::pair<unsigned long const, CCodeSectionManager::CSectionDesc>>, std::less<unsigned long>, std::allocator<std::pair<unsigned long const, CCodeSectionManager::CSectionDesc>>>	__thiscall	void	2	LTextTreeWalkThrough *,LTextBinNode *	1	yes	accepted									
 009f0d90	find	std::_Rb_tree<unsigned long, std::pair<unsigned long const, CCodeSectionManager::CSectionDesc>, std::_Select1st<std::pair<unsigned long const, CCodeSectionManager::CSectionDesc>>, std::less<unsigned long>, std::allocator<std::pair<unsigned long const, CCodeSectionManager::CSectionDesc>>>	unknown	undefined	0		0	yes	accepted									
-009f0de0	_M_create_node	std::_Rb_tree<unsigned long, std::pair<unsigned long const, CSectionDesc>, std::_Select1st<std::pair<unsigned long const, CSectionDesc>>, std::less<unsigned long>>	unknown	undefined	0		0	yes	accepted									
+009f0de0	_M_create_node	std::_Rb_tree	unknown	undefined	0		0	yes	accepted									
 009f0e30	Erase_CRetailTree_009f0e30	_unattributed	unknown	undefined	0		0	yes	accepted									
 009f0e80	RBTree_RemoveNode	_global	unknown	undefined	0		0	yes	accepted									
 009f0ef0	_Rb_tree	std::_Rb_tree<CUnprovenKey_009f0ef0,CUnprovenValue_009f0ef0,CUnprovenKeyOfValue_009f0ef0,std::less<CUnprovenKey_009f0ef0>,std::allocator<CUnprovenValue_009f0ef0> >	unknown	undefined	0		0	yes	accepted									
 009f0f30	RbTree_Clear_009f0f30	_global	__thiscall	void	1	CTCCarryable *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\9f\CTCCarryable_OnKill_009f0f30.cpp
-009f0fa0	_M_insert	std::_Rb_tree<unsigned long, std::pair<unsigned long const, CSectionDesc>, std::_Select1st<std::pair<unsigned long const, CSectionDesc>>, std::less<unsigned long>>	unknown	undefined	0		0	yes	accepted									
+009f0fa0	_M_insert	std::_Rb_tree	unknown	undefined	0		0	yes	accepted									
 009f1040	insert_unique	std::_Rb_tree	unknown	undefined	0		0	yes	accepted									
 009f1130	~CRetailTree_erase009f0d40	CRetailTree_erase009f0d40	unknown	undefined	0		0	yes	accepted									
 009f1180	insert_unique	std::_Rb_tree	unknown	undefined	0		0	yes	accepted									
@@ -38036,8 +38036,8 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 00a755a0	RelocateData	CContainmentVolume	__thiscall	void	5	CContainmentVolume *,long,void *,void *,long	1	yes	accepted						PASS	PASS	MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\a7\CContainmentVolume_RelocateData_00a755a0.cpp
 00a755c0	Initialise	CContainmentVolume	__thiscall	bool	4	CContainmentVolume *,CPlane *,ulong,CMovableResourceMemoryPool *	1	yes	accepted									
 00a75730	IsContaining<class_CIsContainingPoint>	CContainmentVolume	__thiscall	bool	2	CContainmentVolume *,CIsContainingPoint *	1	yes	accepted									
-00a75790	IsContaining<CIsContainingSphere>	CContainmentVolume	__thiscall	bool	2	CContainmentVolume *,CIsContainingSphere *	1	yes	accepted									
-00a757f0	IsContaining<CIsContainingPartOfSphere>	CContainmentVolume	__thiscall	bool	2	CContainmentVolume *,CIsContainingPartOfSphere *	1	yes	accepted									
+00a75790	IsContaining	CContainmentVolume	__thiscall	bool	2	CContainmentVolume *,CIsContainingSphere *	1	yes	accepted									
+00a757f0	IsContaining	CContainmentVolume	__thiscall	bool	2	CContainmentVolume *,CIsContainingPartOfSphere *	1	yes	accepted									
 00a758e0	`scalar_deleting_destructor'	CContainmentVolume	__thiscall	void *	2	CLandscapeBackgroundPatch *,uint	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\a7\CLandscapeBackgroundPatch_vectordeletingdestructor_00a758e0.cpp
 00a759e0	copy	std	unknown	undefined	0		0	yes	accepted									
 00a75a70	GetRegionID	CNavNavigableLeafNode	__thiscall	long	1	CNavNavigableLeafNode *	1	yes	accepted									
@@ -41736,12 +41736,12 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 00b5eb00	`scalar deleting destructor'	CEngineScreenEffectRadialBlurRenderer	__thiscall	void *	2	CLandscapeBackgroundPatch *,uint	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\b5\CLandscapeBackgroundPatch_vectordeletingdestructor_00b5eb00.cpp
 00b5ebf0	SetConfiguration	CEngineScreenEffectGlowRenderer	unknown	undefined	0		0			discovered	gapscan							
 00b5ec60	OnReleaseDefaultPoolResources	CEngineScreenEffectGlowRenderer	__thiscall	void	1	CEngineScreenEffectGlowRenderer *	1	yes	accepted						PASS	PASS	MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\b5\CEngineScreenEffectGlowRenderer_OnReleaseDefaultPoolResources_00b5ec60.cpp
-00b5ec90	ReleaseGlowTextures	CEngineScreenEffectGlowRenderer	__thiscall	void	3	CCombatAbilityData *,CDataOutputStream *,CCombatAbilityData *	1	yes	accepted									
+00b5ec90	FinishWithDynamicTextures	CEngineScreenEffectGlowRenderer	__thiscall	void	3	CCombatAbilityData *,CDataOutputStream *,CCombatAbilityData *	1	yes	accepted									
 00b5ece0	InitialiseTextures	CEngineScreenEffectGlowRenderer	__thiscall	bool	1	CEngineScreenEffectGlowRenderer *	1	yes	accepted									
 00b5ee00	SetEffectQuality	CEngineScreenEffectGlowRenderer	__thiscall	bool	2	CEngineScreenEffectGlowRenderer *,CEngineVideoOptionsDef const &	1	yes	accepted									
 00b5ee80	~CEngineScreenEffectGlowRenderer	CEngineScreenEffectGlowRenderer	__thiscall	void	1	CEngineScreenEffectGlowRenderer *	1	yes	accepted									
 00b5f090	CEngineScreenEffectGlowRenderer	CEngineScreenEffectGlowRenderer	__thiscall	undefined	2	CEnginePrimitiveManagerDecal *,CArray<CEngineScene*> *	0	yes	accepted									
-00b5f8c0	ComputeGlowColor	CEngineScreenEffectGlowRenderer	unknown	undefined	0		0	yes	accepted									
+00b5f8c0	SetValuesFromEnvironmentTheme	CEngineScreenEffectGlowRenderer	unknown	undefined	0		0	yes	accepted									
 00b5fab0	CaptureBackBuffer	CEngineScreenEffectGlowRenderer	__thiscall	void	1	CEngineScreenEffectGlowRenderer *	1	yes	accepted									
 00b60f70	ApplyGlow	CEngineScreenEffectGlowRenderer	__thiscall	void	1	CEngineScreenEffectGlowRenderer *	1	yes	accepted									
 00b61690	ShowGlowTexture	CEngineScreenEffectGlowRenderer	__thiscall	void	1	CEngineScreenEffectGlowRenderer *	1	yes	accepted									

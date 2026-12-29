@@ -1,264 +1,82 @@
-// Behaviour test for 0x0082DB00 (copy of the model + stand-in callee bodies).
-#include "fable_compiler.h"
+// Links the row's object: CThingBuilding::LockAllDoors. Every living door of the building (component 0x21) that its owner can lock is closed or opened by ScriptTriggerOpen; a jammed door stays as it is while the hero
+// is near it or in the building, and a door that shall close at once stays open while the player stands in its way.
 #include <cstdio>
 #include <cstring>
 #include <cstdlib>
-#include <new>
-#ifndef _MSC_VER
-#define __fastcall
-#define __cdecl
-#define __fastcall
-#define __forceinline inline
-#define __declspec(x)
-#endif
-// CThingBuilding::LockAllDoors(bool lock, bool checkBlocking) -- walks the building's door list and opens or closes
-// (locks) every live door thing whose door component is lockable by its owner; a door the main player is standing near is
-// left alone (unless the player is inside this building), and a closing door that would block the player stays open
-// Retail: Fable.exe (TLC, VC7.1) @ 0x0082DB00, `ret 8`.
-// Layout: CThing presence bits +0x20, Components +0x44, Dead +0x91 bit 0; door-list component keeps its list at +0x0C;
-//         CTCDoor +0x0C owner-lock word (descriptive).
-class CTCBase;
-struct CInterfaceMap {
-    struct SEntry { long type; CTCBase* component; };
-    SEntry* first;
-    SEntry* last;
-    SEntry* LowerBound(const long* type);            // 0x0040F020
-    SEntry* LowerBound(const long* type) const;      // 0x004365B0
-};
-#pragma auto_inline(off)
-__declspec(noinline) CInterfaceMap::SEntry* CInterfaceMap::LowerBound(const long* type) const
+#include <cstdarg>
+static int g_bad = 0;
+#define CHECK(c) do { if (!(c)) { if (++g_bad < 20) std::printf("line %d: %s\n", __LINE__, #c); } } while (0)
+template <class T> static T& At(const void* base, int offset) { return *(T*)((char*)base + offset); }
+static char g_log[8192];                                             // what the row called, in order
+static void Log(const char* format, ...) { va_list v; va_start(v, format); std::vsprintf(g_log + std::strlen(g_log), format, v); va_end(v); std::strcat(g_log, " "); }
+#define EXPECT(text) do { if (std::strcmp(g_log, text)) { if (++g_bad < 20) std::printf("line %d: ran      %s\n   expected %s\n", __LINE__, g_log, text); } g_log[0] = 0; } while (0)
+extern "C" void __fastcall Row(void* self, int, bool lock, bool immediately);
+#pragma comment(linker, "/alternatename:@Row@16=?LockAllDoors@CThingBuilding@@QAEX_N0@Z")
+static char g_self[0x140], g_thing[0x110], g_other[0x110]; static void* g_table[160];
+static void Wrong() { std::printf("unexpected virtual call\n"); std::exit(1); }
+static void Component(char* thing, long type, const void* component, int slot = 0)  // the thing has this component and those beside it in the list, or not (0): then the bits of all others are set
 {
-    SEntry* it = first;
-    long count = last - first;
-    while (count > 0) {
-        long half = count / 2;
-        if (it[half].type < *type) {
-            it += half + 1;
-            count -= half + 1;
-        } else
-            count = half;
-    }
-    return it;
+    static long maps[4][5][2]; long (*g_map)[2] = maps[slot]; int i; for (i = 0; i < 9; ++i) At<unsigned long>(thing, 0x20 + 4 * i) = component ? 0 : 0xFFFFFFFF; At<unsigned long>(thing, 0x20 + type / 32 * 4) ^= 1ul << type % 32;
+    for (i = 0; i < 5; ++i) { g_map[i][0] = type - 2 + i; g_map[i][1] = (long)(g_table + i); } g_map[2][1] = (long)component; At<void*>(thing, 0x44) = g_map; At<void*>(thing, 0x48) = g_map + 4; At<void*>(thing, 0x4C) = g_map + 5;
 }
-__declspec(noinline) CInterfaceMap::SEntry* CInterfaceMap::LowerBound(const long* type)
+static void Clear() { int i; std::memset(g_self, 0, sizeof g_self); std::memset(g_thing, 0, sizeof g_thing); std::memset(g_other, 0, sizeof g_other); for (i = 0; i < 160; ++i) g_table[i] = (void*)Wrong; At<void*>(g_self, 0) = g_table; }
+extern "C" void* __fastcall Item(const void* self) { return At<void*>(self, 4); }       // the object that an intelligent pointer holds
+#pragma comment(linker, "/alternatename:?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ=@Item@4")
+extern "C" const float* __fastcall Pos(const void* self) { return &At<float>(self, 0xE0); }       // the places of the things of this test stand at +0xE0
+#pragma comment(linker, "/alternatename:?GetPos@CThing@@QBEABVC3DVector@@XZ=@Pos@4")
+static void Place(char* thing, float x, float y, float z) { At<float>(thing, 0xE0) = x; At<float>(thing, 0xE4) = y; At<float>(thing, 0xE8) = z; }
+static bool Near(const float* p, float x, float y, float z) { double a = p[0] - x, b = p[1] - y, c = p[2] - z; bool near_by = a * a + b * b + c * c < 1e-6; if (!near_by) std::printf("(%g %g %g)\n", p[0], p[1], p[2]); return near_by; }
+struct Node { Node *next, *prev; void* table; void* item; };
+static Node g_end, g_nodes[3]; static char g_owner[0x20], g_tracker[0x20], g_navigation[4], g_players[4], g_player[4], g_hero[0x110], g_dead[0x110]; static long g_door[4];
+static int g_situation; static bool g_noHero; static long g_doorMap[7][2];
+extern "C" { float Radius = 25.0f; }
+#pragma comment(linker, "/alternatename:?G_DoorPlayerRadiusSq@@3MB=_Radius")
+extern "C" bool __fastcall Lockable(const void* self) { CHECK(self == g_door); return !(g_situation & 1); }
+#pragma comment(linker, "/alternatename:?IsLockableByOwner@CTCDoor@@QBE_NXZ=@Lockable@4")
+extern "C" bool __fastcall Closed(const void* self) { CHECK(self == g_door); return (g_situation & 2) != 0; }
+#pragma comment(linker, "/alternatename:?IsClosed@CTCDoor@@QBE_NXZ=@Closed@4")
+extern "C" void __fastcall Open(void* self, int, bool open) { CHECK(self == g_door); Log(open ? "open" : "close"); }
+#pragma comment(linker, "/alternatename:?ScriptTriggerOpen@CTCDoor@@QAEX_N@Z=@Open@12")
+extern "C" bool __fastcall Blocks(void* self, int, const float* pos) { CHECK(self == g_navigation && pos == &At<float>(g_hero, 0xE0)); return (g_situation & 4) != 0; }
+#pragma comment(linker, "/alternatename:?WouldBlockPos@CTCSwitchableNavigation@@QAE_NABVC3DVector@@@Z=@Blocks@12")
+extern "C" void* __fastcall Players(void* self) { CHECK(self == g_self); return g_players; }
+#pragma comment(linker, "/alternatename:?GetPlayerManager@CThing@@IAEAAVCPlayerManager@@XZ=@Players@4")
+extern "C" void* __fastcall PeekPlayers(const void* self) { CHECK(self == g_self); return g_players; }
+#pragma comment(linker, "/alternatename:?PeekPlayerManager@CThing@@IBEABVCPlayerManager@@XZ=@PeekPlayers@4")
+extern "C" void* __fastcall Main(void* self) { CHECK(self == g_players); return g_player; }
+#pragma comment(linker, "/alternatename:?GetMainPlayer@CPlayerManager@@QAEAAVCPlayer@@XZ=@Main@4")
+extern "C" void* __fastcall PeekMain(const void* self) { CHECK(self == g_players); return g_player; }
+#pragma comment(linker, "/alternatename:?GetMainPlayer@CPlayerManager@@QBEABVCPlayer@@XZ=@PeekMain@4")
+extern "C" void* __fastcall Hero(const void* self) { CHECK(self == g_player); return g_hero; }
+#pragma comment(linker, "/alternatename:?GetPControlledCreature@CPlayer@@QBEPAVCThingPlayerCreature@@XZ=@Hero@4")
+extern "C" void* __fastcall PeekHero(const void* self) { CHECK(self == g_player); return g_noHero ? 0 : g_hero; }
+#pragma comment(linker, "/alternatename:?PeekPControlledCreature@CPlayer@@QBEPBVCThingPlayerCreature@@XZ=@PeekHero@4")
+static void Set(int situation, float distance, void* inside, bool jammed)    // situation: 1 not lockable, 2 closed, 4 in the way
 {
-    SEntry* it = first;
-    long count = last - first;
-    while (count > 0) {
-        long half = count / 2;
-        if (it[half].type < *type) {
-            it += half + 1;
-            count -= half + 1;
-        } else
-            count = half;
-    }
-    return it;
+    int i; Clear(); g_situation = situation; g_noHero = false; std::memset(g_hero, 0, sizeof g_hero); std::memset(g_dead, 0, sizeof g_dead); g_dead[0x91] = 1; At<char>(g_hero, 0x91) = ~1; At<char>(g_other, 0x91) = ~1;
+    Component(g_self, 0x21, g_owner); At<void*>(g_owner, 0xC) = &g_end;
+    for (i = 0; i < 3; ++i) { g_nodes[i].next = i < 2 ? &g_nodes[i + 1] : &g_end; g_nodes[i].prev = i ? &g_nodes[i - 1] : &g_end; } g_end.next = &g_nodes[0]; g_end.prev = &g_nodes[2]; g_nodes[0].item = 0; g_nodes[1].item = g_dead; g_nodes[2].item = g_other;
+    At<unsigned long>(g_other, 0x24) = 0x40; At<unsigned long>(g_other, 0x2C) = 0x2000000;            // the door has the components 0x26 and 0x79
+    for (i = 0; i < 6; ++i) { static const long types[6] = { 0x25, 0x26, 0x27, 0x78, 0x79, 0x7A }; g_doorMap[i][0] = types[i]; g_doorMap[i][1] = (long)(i == 1 ? (char*)g_door : i == 4 ? g_navigation : (char*)g_table); } At<void*>(g_other, 0x44) = g_doorMap; At<void*>(g_other, 0x48) = g_doorMap + 6; At<void*>(g_other, 0x4C) = g_doorMap + 6;
+    g_door[3] = jammed ? 5 : 0; Component(g_hero, 0x75, g_tracker, 1); At<void*>(g_tracker, 0x10) = inside; Place(g_other, 1, 2, 3); Place(g_hero, 1 + distance, 2, 3);
 }
-#pragma auto_inline(on)
-class CThing;
-struct CIntelligentPointer {
-    unsigned char _pad00[8];
-    CThing* GetPItem() const;                        // 0x00A01B50
-};
-struct SDoorNode {
-    SDoorNode*          _M_next;
-    SDoorNode*          _M_prev;
-    CIntelligentPointer _M_data;                     // +0x08
-};
-class CTCDoor { public:                                     // interface type 0x26
-    unsigned char _pad00[0x0c];
-    long          OwnerLock;                         // +0x0c (descriptive)
-    bool IsLockableByOwner();                        // 0x00730610
-    bool IsClosed();                                 // 0x0082CF40
-    void ScriptTriggerOpen(bool open);               // 0x007305D0
-};
-struct CTCDoorList {                                 // interface type 0x21
-    unsigned char _pad00[0x0c];
-    SDoorNode*    Doors;                             // +0x0c
-};
-struct CTCCurrentBuilding {                          // interface type 0x75 (descriptive)
-    unsigned char _pad00[0x0c];
-    CIntelligentPointer Building;                    // +0x0c
-};
-class C3DVector { public: float X, Y, Z; };
-class CTCSwitchableNavigation { public:                     // interface type 0x79
-    bool WouldBlockPos(const C3DVector& pos);        // 0x00787620
-};
-class CPlayer;
-class CThingCreatureBase;
-class CPlayerManager { public:
-    const CPlayer* GetMainPlayer() const;            // 0x00449960
-    CPlayer* GetMainPlayer();                        // 0x00449970
-};
-class CPlayer { public:
-    const CThingCreatureBase* GetCharacter() const;  // 0x00487DD0
-    CThingCreatureBase* GetCharacter();              // 0x00487DC0
-};
-class CThing { public:
-    unsigned char _pad00[0x20];
-    unsigned long m_presentBits[9];                  // +0x20
-    CInterfaceMap m_interfaces;                      // +0x44
-    unsigned char _pad4c[0x91 - 0x4c];
-    unsigned char Dead : 1;                          // +0x91 bit 0
-    const CPlayerManager* GetPlayerManager() const;  // 0x004C79F0
-    CPlayerManager* GetPlayerManager();              // 0x004C7A00
-    const C3DVector& GetPosition() const;            // 0x004C73D0
-    template<class T> FABLE_FORCEINLINE bool GetInterface(T** out, long wanted)
-    {
-        if (m_presentBits[wanted >> 5] & (1UL << (wanted & 31))) {
-            long type = wanted;
-            CInterfaceMap* map = &m_interfaces;
-            CInterfaceMap::SEntry* it = map->LowerBound(&type);
-            if (it == map->last || wanted < it->type)
-                it = map->last;
-            *out = (T*)it->component;
-            return true;
-        }
-        return false;
-    }
-    template<class T> FABLE_FORCEINLINE bool GetInterface(const T** out, long wanted) const
-    {
-        if (m_presentBits[wanted >> 5] & (1UL << (wanted & 31))) {
-            long type = wanted;
-            const CInterfaceMap* map = &m_interfaces;
-            CInterfaceMap::SEntry* it = map->LowerBound(&type);
-            if (it == map->last || wanted < it->type)
-                it = map->last;
-            *out = (const T*)it->component;
-            return true;
-        }
-        return false;
-    }
-};
-class CThingCreatureBase : public CThing { public:};
-extern const float G_DoorPlayerRadiusSq;             // 0x0125D108
-class CThingBuilding : public CThing { public:
-    void LockAllDoors(bool lock, bool checkBlocking);
-};
-void CThingBuilding::LockAllDoors(bool lock, bool checkBlocking)
-{
-    CTCDoorList* doors;
-    if (GetInterface(&doors, 0x21)) {
-        for (SDoorNode* node = doors->Doors->_M_next; node != doors->Doors; node = node->_M_next) {
-            const CIntelligentPointer& door = node->_M_data;
-            CTCDoor* tc;
-            if (door.GetPItem() && !door.GetPItem()->Dead && door.GetPItem() && !door.GetPItem()->Dead
-                && door.GetPItem()->GetInterface(&tc, 0x26)) {
-                if (!tc->IsLockableByOwner())
-                    continue;
-                const CThingCreatureBase* hero = GetPlayerManager()->GetMainPlayer()->GetCharacter();
-                if (hero && !hero->Dead && lock && tc->OwnerLock) {
-                    const C3DVector& a = door.GetPItem()->GetPosition();
-                    const C3DVector& b = hero->GetPosition();
-                    float dx = b.X - a.X;
-                    float dy = b.Y - a.Y;
-                    float dz = b.Z - a.Z;
-                    if (dz * dz + dy * dy + dx * dx < G_DoorPlayerRadiusSq)
-                        continue;
-                    const CTCCurrentBuilding* current;
-                    if (hero->GetInterface(&current, 0x75) && current->Building.GetPItem() == this)
-                        continue;
-                    tc->OwnerLock = 0;
-                }
-                if (!tc->IsClosed() && lock && checkBlocking) {
-                    CThingCreatureBase* player = GetPlayerManager()->GetMainPlayer()->GetCharacter();
-                    CTCSwitchableNavigation* nav;
-                    if (door.GetPItem()->GetInterface(&nav, 0x79) && nav->WouldBlockPos(player->GetPosition()))
-                        continue;
-                }
-                tc->ScriptTriggerOpen(!lock);
-            }
-        }
-    }
-}
-
-CThing* CIntelligentPointer::GetPItem() const { return *(CThing* const*)_pad00; }
-static int g_lockable = 1, g_closed = 0, g_block = 0;
-static int g_opens = 0; static int g_lastOpen = -1; static CTCDoor* g_lastDoor = 0;
-bool CTCDoor::IsLockableByOwner() { return g_lockable != 0; }
-bool CTCDoor::IsClosed() { return g_closed != 0; }
-void CTCDoor::ScriptTriggerOpen(bool open) { ++g_opens; g_lastOpen = open ? 1 : 0; g_lastDoor = this; }
-static const C3DVector* g_blockPos = 0;
-bool CTCSwitchableNavigation::WouldBlockPos(const C3DVector& pos) { g_blockPos = &pos; return g_block != 0; }
-static CThingCreatureBase g_hero; static CThingCreatureBase* g_heroPtr = &g_hero;
-static CPlayer g_player; static CPlayerManager g_pm;
-const CPlayerManager* CThing::GetPlayerManager() const { return &g_pm; }
-CPlayerManager* CThing::GetPlayerManager() { return &g_pm; }
-const CPlayer* CPlayerManager::GetMainPlayer() const { return &g_player; }
-CPlayer* CPlayerManager::GetMainPlayer() { return &g_player; }
-const CThingCreatureBase* CPlayer::GetCharacter() const { return g_heroPtr; }
-CThingCreatureBase* CPlayer::GetCharacter() { return g_heroPtr; }
-static C3DVector g_heroPos = { 0.0f, 0.0f, 0.0f }; static C3DVector g_doorPos = { 10.0f, 0.0f, 0.0f };
-const C3DVector& CThing::GetPosition() const { return this == &g_hero ? g_heroPos : g_doorPos; }
-const float G_DoorPlayerRadiusSq = 25.0f;
-static void SetBit(CThing* t, long k) { t->m_presentBits[k >> 5] |= 1UL << (k & 31); }
-static void SetPtr(CIntelligentPointer& p, CThing* t) { *(CThing**)p._pad00 = t; }
-
+#define RUN(lock, now, expected, jam) Row(g_self, 0, lock, now); EXPECT(expected); CHECK(g_door[3] == (jam))
 int main()
 {
-    static CThingBuilding b; static CThing doorThing; static CTCDoor tc; static CTCDoorList list;
-    static CTCSwitchableNavigation nav; static CTCCurrentBuilding cur;
-    std::memset(&b, 0, sizeof(b)); std::memset(&doorThing, 0, sizeof(doorThing)); std::memset(&tc, 0, sizeof(tc));
-    std::memset(&g_hero, 0, sizeof(g_hero)); std::memset(&cur, 0, sizeof(cur));
-    SDoorNode head; SDoorNode n1;
-    head._M_next = &n1; head._M_prev = &n1; n1._M_next = &head; n1._M_prev = &head;
-    std::memset(&n1._M_data, 0, sizeof(n1._M_data)); SetPtr(n1._M_data, &doorThing);
-    list.Doors = &head;
-    CInterfaceMap::SEntry be[1]; be[0].type = 0x21; be[0].component = (CTCBase*)&list;
-    b.m_interfaces.first = be; b.m_interfaces.last = be + 1;
-    CInterfaceMap::SEntry de[2]; de[0].type = 0x26; de[0].component = (CTCBase*)&tc;
-    de[1].type = 0x79; de[1].component = (CTCBase*)&nav;
-    doorThing.m_interfaces.first = de; doorThing.m_interfaces.last = de + 2;
-    CInterfaceMap::SEntry he[1]; he[0].type = 0x75; he[0].component = (CTCBase*)&cur;
-    g_hero.m_interfaces.first = he; g_hero.m_interfaces.last = he + 1;
-    // no door-list interface -> nothing
-    b.LockAllDoors(true, true);
-    if (g_opens != 0) { std::printf("0082db00_TEST FAIL\n"); return 1; }
-    SetBit(&b, 0x21);
-    // door without door component -> skipped
-    b.LockAllDoors(false, false);
-    if (g_opens != 0) { std::printf("0082db00_TEST FAIL\n"); return 1; }
-    SetBit(&doorThing, 0x26);
-    // unlock: opens
-    b.LockAllDoors(false, true);
-    if (g_opens != 1 || g_lastOpen != 1 || g_lastDoor != &tc) { std::printf("0082db00_TEST FAIL\n"); return 1; }
-    // dead door -> skipped
-    doorThing.Dead = 1; b.LockAllDoors(true, false); if (g_opens != 1) { std::printf("0082db00_TEST FAIL\n"); return 1; } doorThing.Dead = 0;
-    // not lockable -> skipped
-    g_lockable = 0; b.LockAllDoors(true, false); if (g_opens != 1) { std::printf("0082db00_TEST FAIL\n"); return 1; } g_lockable = 1;
-    // lock, owner lock set, hero far away -> clears owner lock and closes
-    tc.OwnerLock = 7;
-    b.LockAllDoors(true, false);
-    if (g_opens != 2 || g_lastOpen != 0 || tc.OwnerLock != 0) { std::printf("0082db00_TEST FAIL\n"); return 1; }
-    // hero near -> skipped entirely
-    tc.OwnerLock = 7; g_heroPos.X = 8.0f;
-    b.LockAllDoors(true, false);
-    if (g_opens != 2 || tc.OwnerLock != 7) { std::printf("0082db00_TEST FAIL\n"); return 1; }
-    g_heroPos.X = 0.0f;
-    // hero far but inside this building -> skipped
-    SetBit(&g_hero, 0x75); SetPtr(cur.Building, &b);
-    b.LockAllDoors(true, false);
-    if (g_opens != 2 || tc.OwnerLock != 7) { std::printf("0082db00_TEST FAIL\n"); return 1; }
-    // hero inside another building -> cleared and closed
-    SetPtr(cur.Building, &doorThing);
-    b.LockAllDoors(true, false);
-    if (g_opens != 3 || tc.OwnerLock != 0) { std::printf("0082db00_TEST FAIL\n"); return 1; }
-    // dead hero -> owner lock untouched, still closes
-    tc.OwnerLock = 7; g_hero.Dead = 1;
-    b.LockAllDoors(true, false);
-    if (g_opens != 4 || tc.OwnerLock != 7) { std::printf("0082db00_TEST FAIL\n"); return 1; }
-    g_hero.Dead = 0; tc.OwnerLock = 0;
-    // blocking check: no nav interface -> closes
-    b.LockAllDoors(true, true);
-    if (g_opens != 5 || g_blockPos != 0) { std::printf("0082db00_TEST FAIL\n"); return 1; }
-    SetBit(&doorThing, 0x79);
-    g_block = 1; b.LockAllDoors(true, true);
-    if (g_opens != 5 || g_blockPos != &g_heroPos) { std::printf("0082db00_TEST FAIL\n"); return 1; }
-    g_block = 0; b.LockAllDoors(true, true);
-    if (g_opens != 6) { std::printf("0082db00_TEST FAIL\n"); return 1; }
-    // already closed -> no blocking test
-    g_closed = 1; g_block = 1; b.LockAllDoors(true, true);
-    if (g_opens != 7 || g_lastOpen != 0) { std::printf("0082db00_TEST FAIL\n"); return 1; }
+    int now;
+    for (now = 0; now < 2; ++now) {
+        Set(0, 100, 0, false); RUN(false, now, "open ", 0); Set(0, 100, 0, true); RUN(false, now, "open ", 5); Set(4, 0, g_self, true); RUN(false, now, "open ", 5);
+        Set(0, 100, 0, false); RUN(true, now, "close ", 0); Set(2, 100, 0, false); RUN(true, now, "close ", 0); Set(6, 100, 0, false); RUN(true, now, "close ", 0);
+        Set(1, 100, 0, false); RUN(true, now, "", 0); Set(1, 100, 0, false); RUN(false, now, "", 0);
+        Set(4, 100, 0, false); RUN(true, now, now ? "" : "close ", 0); At<unsigned long>(g_other, 0x2C) = ~0x2000000ul; RUN(true, now, "close ", 0);
+        Set(0, 4.9f, 0, true); RUN(true, now, "", 5); Set(0, -4.9f, 0, true); RUN(true, now, "", 5); Set(0, 5.0f, 0, true); RUN(true, now, "close ", 0); Set(0, 4.9f, 0, false); RUN(true, now, "close ", 0);
+        Set(0, 0, 0, true); Place(g_hero, 1, 6.9f, 3); RUN(true, now, "", 5); Place(g_hero, 1, 2, 7.9f); RUN(true, now, "", 5); Place(g_hero, 4, 5, 6); RUN(true, now, "close ", 0);
+        Set(0, 100, g_self, true); RUN(true, now, "", 5); Component(g_hero, 0x75, 0, 1); RUN(true, now, "close ", 0); Set(0, 100, g_other, true); RUN(true, now, "close ", 0);
+        Set(0, 0, g_self, true); g_noHero = true; RUN(true, now, "close ", 5); Set(0, 0, g_self, true); At<char>(g_hero, 0x91) = 1; RUN(true, now, "close ", 5);
+        Set(0, 100, 0, false); At<unsigned long>(g_other, 0x24) = ~0x40ul; RUN(true, now, "", 0); Set(0, 100, 0, false); g_nodes[1].item = g_other; RUN(true, now, "close close ", 0);
+        Set(0, 100, 0, false); g_end.next = &g_end; RUN(true, now, "", 0); Set(0, 100, 0, false); Component(g_self, 0x21, 0); RUN(true, now, "", 0);
+    }
+    if (g_bad) { std::printf("FAIL\n"); return 1; }
     std::printf("0082db00_TEST PASS\n");
     return 0;
 }

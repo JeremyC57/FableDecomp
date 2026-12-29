@@ -40,6 +40,10 @@ public:
  // FABLE_RETAIL_CCHARSTRING_GETCRC_INLINE (GetCRC). No layout change.
  void SetCurrentGroupName(const CCharString& name) { Group = name; GroupCRC = name.GetCRC(); }
 #endif
+#ifdef FABLE_RETAIL_CANIMFILTEROFGROUP_SETCURRENTGROUPNAME_DECL
+ // Opt-in (rows 0x008D75D0, 0x008D9350): the same function where retail calls its copy 0x0073DFF0. Declaration only.
+ void SetCurrentGroupName(const CCharString& name);
+#endif
 #ifdef FABLE_RETAIL_DRAGONBASE_DONOR_PROTECTED_PASS29
 private:
 #endif

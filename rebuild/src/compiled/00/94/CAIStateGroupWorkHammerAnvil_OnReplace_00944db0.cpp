@@ -1,102 +1,60 @@
 // CAIStateGroup_WorkHammerAnvil::OnReplace() -- give back the anvil's action point (when it was taken and the anvil
-// Leaf: ?OnReplace@CAIStateGroup_WorkHammerAnvil@@MAEXXZ
-// Plan phase 3 (2026-11-04), CVectorMap wave: the local CVectorMap / CKeyPairCompareLess / CArray / STLport stand-ins replaced by the shared engine/CVectorMap.h (Ego_r: CVectorMap<K,V,CompareType> derives CArray<pair<K,V> >, Compare +0x0C, Dirty +0x0D); map ends read through the inherited end(). Also: re-padded by-value maps +8.
 // is alive), stop the creature's current action, drop whatever is in both carry slots and make it pushable again.
-// Retail: Fable.exe (TLC, VC7.1) function @ 0x00944DB0, length 201 bytes (+ int3 padding).
-// Callees: CBaseIntelligentPointer::GetPItem @ 0x00A01B50 (PAnvil +0x15, three times), CVectorMap::LowerBound
-// @ 0x0040F020 (inlined out-parameter GetInterface, user action point 0x2D = bit 13 of +0x24),
-// CTCUserActionPointBase::SetActionPointAsFree(long) @ 0x007FEF40 (manifest "EditCyclePreviousKeyCamera" propagated; landed
-// name), CThingCreatureBase::FinishCurrentAction @ 0x00662650, CCharString(const char*, long) @ 0x0099EBF0 /
-// ~CCharString @ 0x0099EAE0, CAIStateGroupBase::DestroyItem(const CCharString&) @ 0x008FD1B0 (twice),
-// SetPushableByHero(bool) @ 0x0097E330. Literals 0x01265440 "CARRY_SLOT_RIGHT_HAND", 0x01265428 "CARRY_SLOT_LEFT_HAND".
-// Shape: pack(1) layout from the PDB (TookActionPoint +0x14 then the unaligned PAnvil +0x15, ActionPointIndex
-// +0x44); inline IS_THING_ALIVE; the slot names are implicit conversion temporaries (re-addressed with `lea`).
-// Local model (the engine header's layout is padding apart from these names).
-// ---- shared AI state-group model (same shapes as the landed CAIStateGroup_* sources) ----
-// GetInterface: the inline out-parameter lookup picks the entry with the end/hit ternary (`*out = (it == last || k <
-//   it->type ? last : it)->component`), which loads the component straight into the register retail uses.
-class CTCBase;
-
+// Leaf: ?OnReplace@CAIStateGroup_WorkHammerAnvil@@MAEXXZ
+// Retail: Fable.exe (TLC, VC7.1) function @ 0x00944DB0, length 206 bytes (+ int3 padding).
+// Data: "CARRY_SLOT_RIGHT_HAND" 0x01265440, "CARRY_SLOT_LEFT_HAND" 0x01265428.
 #define FABLE_RETAIL_CCHARSTRING
-#define FABLE_RETAIL_CTHING_GETTC_EXPANDED
-#include "engine/CThing.h"
-#include "engine/CVectorMap.h"
-typedef CVectorMap<ETCInterfaceType, CTCBase*, CKeyPairCompareLess<ETCInterfaceType, CTCBase*> > CInterfaceMap;
-
-class CBaseObject;
-class CBaseObjectPointer;
+#define FABLE_RETAIL_CCLASS
+#define FABLE_RETAIL_DEF_CLASS_BASE
+#define FABLE_RETAIL_CTCBASE
+#define FABLE_RETAIL_CTHING
+#define FABLE_RETAIL_CTHINGPHYSICAL
+#define FABLE_RETAIL_CTHINGGAMEOBJECT
+#define FABLE_RETAIL_CTHINGCREATUREBASE
+#define FABLE_RETAIL_CTHINGAICREATURE
 #define FABLE_RETAIL_CINTELLIGENTPOINTER
-#include "engine/CIntelligentPointer.h"
-
-
-class CAIBrain { public:
-    unsigned char _pad[0x18];
-    CThing* PCreature;                          // +0x18
-};
-
-// Naming (NF443 gen, 2026-11-25): callee-only rebind of this row's calls to their PDB spellings (T1 tracker; the target
-//   self rows' Leaf / PDB name sets), through a bodiless declaration or the row's own model (no layout; rulings r2/r3, NF438 q1 friend):
-//   0x0097E330 ?SetPushableByHero@CAIStateGroupBase@@IAEX_N@Z (was ?SetPushableByHero@CAIStateGroupBaseI@@QAEX_N@Z)
-struct CAIStateGroup_WorkHammerAnvil;
-class CAIStateGroupBase { public:
-    virtual ~CAIStateGroupBase();
-    CAIBrain* PBrain;                           // +0x04
-    long ScriptAIPriority;                      // +0x08
-    void* Name_PStringData;                     // +0x0c
-    unsigned char Terminated;                   // +0x10
-    unsigned char Priority;                     // +0x11
-    unsigned char Enabled;                      // +0x12
-    unsigned char _pad_0x13;
- protected: void SetPushableByHero(bool); public: friend struct ::CAIStateGroup_WorkHammerAnvil; };
-
-inline bool IS_THING_ALIVE(const CIntelligentPointer<CThing>& p)
-{
-    if (p.Get() != 0) {
-        if (!p.Get()->IsDead())
-            return true;
-    }
-    return false;
-}
-
-struct CTCUserActionPointBase {
-public:
-    void SetActionPointAsFree(long a0);   // 0x007FEF40 (Ego_r.pdb ?SetActionPointAsFree@CTCUserActionPointBase@@QAEXJ@Z)
-public:                 // interface 0x2D
-};
-
-class CThingCreatureBase { public:
-    void FinishCurrentAction();                 // 0x00662650
-};
-
-struct CAIStateGroupBaseI : CAIStateGroupBase {
-    void DestroyItem(const CCharString& slot);  // 0x008FD1B0
-};
-
-#pragma pack(push, 1)
-struct CAIStateGroup_WorkHammerAnvil : CAIStateGroupBaseI {
-    bool TookActionPoint;                       // +0x14
-    CIntelligentPointer<CThing> PAnvil;             // +0x15 CIntelligentPointer<CThingObject>
-    float ActionPointPos_X;                     // +0x1d
-    float ActionPointPos_Y;                     // +0x21
-    float ActionPointPos_Z;                     // +0x25
-    unsigned char ActionPointRHSet[0x1b];       // +0x29 CRightHandedSet
-    long ActionPointIndex;                      // +0x44
-    long NextFrameHammer;                       // +0x48
-    protected:
-    virtual void OnReplace();
-    public:
-};
-#pragma pack(pop)
+#define FABLE_RETAIL_C3DVECTOR
+#define FABLE_RETAIL_CAISTATEGROUPBASE
+#define FABLE_RETAIL_CAISTATEGROUPBASE_MEMBERS
+#define FABLE_RETAIL_CAISTATEGROUPBASE_GETCREATURE
+#define FABLE_RETAIL_CAIBRAIN_GETCREATURE
+#define FABLE_RETAIL_CINTELLIGENTPOINTER_COMPARE_NULL_INT
+#define FABLE_RETAIL_CTHINGCREATUREBASE_FINISHACTION
+#define FABLE_RETAIL_CTHINGCREATUREBASE_ACTIONQUERY
+#define FABLE_RETAIL_APPRENTICE_PRACTICE_PASS29
+#define FABLE_RETAIL_CAISTATEGROUPBASE_SETPUSHABLEBYHERO
+#define FABLE_RETAIL_CTHING_GETTC_EXPANDED
+#define FABLE_RETAIL_IS_THING_ALIVE
+#define FABLE_RETAIL_CTCUSERACTIONPOINTBASE
+#define FABLE_RETAIL_SIT_ROUND_CAMPFIRE_PASS27
+#define FABLE_RETAIL_CCREATUREACTIONBASE
+#define FABLE_RETAIL_CAISTATEGROUP_WORKHAMMERANVIL_CLASS
+#define FABLE_RETAIL_CAISTATEGROUP_WORKHAMMERANVIL_ALLOC_DECLS
+#define FABLE_RETAIL_CAISTATEGROUP_WORKHAMMERANVIL_OVERRIDES
+#define FABLE_RETAIL_C3DVECTOR_PACKED
+#include "fable_string.h"
+#include "stlport/fable_containers.h"
+#include "engine/fable_ai_action_enums.h"
+#include "engine/C3DVector.h"
+#include "engine/CThing.h"
+#include "engine/CThingAICreature.h"
+#include "engine/CThingObject.h"
+#include "engine/CTCUserActionPointBase.h"
+#include "engine/CCreatureActionBase.h"
+#include "engine/CAIStateGroupBase.h"
+#include "engine/CAIBrain.h"
+#include "engine/CAIStateGroup_WorkHammerAnvil.h"
+#include "engine/ThingAlive.h"
 
 void CAIStateGroup_WorkHammerAnvil::OnReplace()
 {
     if (IS_THING_ALIVE(PAnvil) && TookActionPoint) {
-        CTCUserActionPointBase* point;
-        if (PAnvil.Get()->GetTC(TCI_SINGLE_USER_ACTION_POINTS, &point))
-            ((CTCUserActionPointBase*)point)->SetActionPointAsFree(ActionPointIndex);
+        CTCSingleUserActionPoints* ptc_action_points;
+        if (PAnvil.Get()->GetTC(&ptc_action_points))
+            ptc_action_points->SetActionPointAsFree(ActionPointIndex);
     }
-    ((CThingCreatureBase*)PBrain->PCreature)->FinishCurrentAction();
+    GetCreature().FinishCurrentAction();
     DestroyItem("CARRY_SLOT_RIGHT_HAND");
     DestroyItem("CARRY_SLOT_LEFT_HAND");
-    reinterpret_cast<CAIStateGroupBase*>(this)->SetPushableByHero(true);
+    SetPushableByHero(true);
 }

@@ -1,0 +1,46 @@
+orphan check: 42 symbols to census (--symbols)
+orphan check: 38751 landed candidate objects
+orphan check: preprocessor cache 42370 hits, 0 preprocessed, 25 hits repeated in full, 0 differ
+orphan check: symbol cache 38751 hits (3619 of them thin rows read from their unit), 0 compiled ($S/orphan_cache)
+  ??$IsContaining@VCIsContainingPartOfSphere@@@CContainmentVolume@@ABE_NABVCIsContainingPartOfSphere@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??$IsContaining@VCIsContainingSphere@@@CContainmentVolume@@ABE_NABVCIsContainingSphere@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??$__uninitialized_copy@PAVCCameraTag@CSubtitledMessage@@PAV12@@std@@YIPAVCCameraTag@CSubtitledMessage@@PAV12@00ABU__false_type@0@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??$__uninitialized_fill_n@PAVCCameraTag@CSubtitledMessage@@IV12@@std@@YIPAVCCameraTag@CSubtitledMessage@@PAV12@IABV12@ABU__false_type@0@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??_GCModeBlock@NCreatureMode@@UAEPAXI@Z: 1 landed objects define or reference it, 1 not cleared
+  ??_GCModeCrouch@NCreatureMode@@UAEPAXI@Z: 1 landed objects define or reference it, 1 not cleared
+  ??_GCModeExplosiveForcePushed@NCreatureMode@@UAEPAXI@Z: 0 landed objects define or reference it, 0 not cleared
+  ??_GCModeNull@NCreatureMode@@UAEPAXI@Z: 1 landed objects define or reference it, 1 not cleared
+  ?Close@CTCDoor@@IAEXXZ: 2 landed objects define or reference it, 2 not cleared
+  ?DestroyItem@CAIStateGroupBase@@IAEXABVCCharString@@@Z: 3 landed objects define or reference it, 3 not cleared
+  ?FallAsleep@CAIStateGroup_GoToPub@@IAE_NXZ: 1 landed objects define or reference it, 1 not cleared
+  ?FinishWithDynamicTextures@CEngineScreenEffectGlowRenderer@@AAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?FrameUpdate@CModeExplosiveForcePushed@NCreatureMode@@UAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?FrameUpdate@CModeUnderground@NCreatureMode@@UAEXXZ: 2 landed objects define or reference it, 2 not cleared
+  ?FrameUpdate@CModeWading@NCreatureMode@@UAEXXZ: 2 landed objects define or reference it, 2 not cleared
+  ?GetDummy@CAIStateGroup_ApprenticeHero@@IAE_NXZ: 0 landed objects define or reference it, 0 not cleared
+  ?GetNextCameraTagIndex@CActionTalkBase@NTCScriptedControl@@IAEJJ@Z: 0 landed objects define or reference it, 0 not cleared
+  ?GetNumberMySummonLimit@CTCAISummon@@QBEJXZ: 1 landed objects define or reference it, 1 not cleared
+  ?GetNumberOfActionPointsInUse@CTCUserActionPointBase@@QBEJXZ: 3 landed objects define or reference it, 3 not cleared
+  ?GoToLibrary@CAIStateGroup_ApprenticeHero@@IAE_NXZ: 1 landed objects define or reference it, 1 not cleared
+  ?InitialiseDefaultCameraTags@CActionTalkBase@NTCScriptedControl@@CIXXZ: 2 landed objects define or reference it, 2 not cleared
+  ?IsActionPointFree@CTCUserActionPointBase@@QBE_NXZ: 30 landed objects define or reference it, 30 not cleared
+  ?IsClosed@CTCDoor@@QBE_NXZ: 0 landed objects define or reference it, 0 not cleared
+  ?IsContainingSphere@CContainmentVolume@@QBE_NABVC3DVector@@M@Z: 0 landed objects define or reference it, 0 not cleared
+  ?IsDummyTypeLegal@CAIStateGroup_ApprenticeHero@@IAE_NJ@Z: 0 landed objects define or reference it, 0 not cleared
+  ?LookAtLeaderBoard@CAIStateGroup_ApprenticeHero@@IAE_NXZ: 1 landed objects define or reference it, 1 not cleared
+  ?LookAtMap@CAIStateGroup_ApprenticeHero@@IAE_NXZ: 1 landed objects define or reference it, 1 not cleared
+  ?MoveToAppropriateDummy@CAIStateGroup_ApprenticeHero@@IAE_NXZ: 0 landed objects define or reference it, 0 not cleared
+  ?Open@CTCDoor@@IAEX_N@Z: 3 landed objects define or reference it, 3 not cleared
+  ?PlayAnims@CAIStateGroup_GoToPub@@IAE_NABVCCharString@@00J@Z: 0 landed objects define or reference it, 0 not cleared
+  ?PlayAnims@CAIStateGroup_GoToPub@@IAE_NABVCCharString@@00M@Z: 0 landed objects define or reference it, 0 not cleared
+  ?PlaySoundW@CTCDoor@@IAEXABVCCharString@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?ReturnToDefaultTargetingFlags@CTCTargeted@@QAEXXZ: 1 landed objects define or reference it, 1 not cleared
+  ?SaveBinary@CContainmentVolume@@QAEXAAVCDataOutputStream@@@Z: 1 landed objects define or reference it, 1 not cleared
+  ?SetValuesFromEnvironmentTheme@CEngineScreenEffectGlowRenderer@@AAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?ShowGlowTexture@CEngineScreenEffectGlowRenderer@@AAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?SlumpDrunk@CAIStateGroup_GoToPub@@IAE_NXZ: 0 landed objects define or reference it, 0 not cleared
+  ?WaitForAnimLoop@CAIStateGroup_JackDragon@@AAEXM@Z: 5 landed objects define or reference it, 5 not cleared
+  ?_M_create_node@?$_Rb_tree@KU?$pair@$$CBKUCSectionDesc@CCodeSectionManager@@@std@@U?$_Select1st@U?$pair@$$CBKUCSectionDesc@CCodeSectionManager@@@std@@@2@U?$less@K@2@V?$allocator@U?$pair@$$CBKUCSectionDesc@CCodeSectionManager@@@std@@@2@@std@@IAEPAU?$_Rb_tree_node@U?$pair@$$CBKUCSectionDesc@CCodeSectionManager@@@std@@@2@ABU?$pair@$$CBKUCSectionDesc@CCodeSectionManager@@@2@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?_M_insert@?$_Rb_tree@KU?$pair@$$CBKUCSectionDesc@CCodeSectionManager@@@std@@U?$_Select1st@U?$pair@$$CBKUCSectionDesc@CCodeSectionManager@@@std@@@2@U?$less@K@2@V?$allocator@U?$pair@$$CBKUCSectionDesc@CCodeSectionManager@@@std@@@2@@std@@AAE?AU?$_Rb_tree_iterator@U?$pair@$$CBKUCSectionDesc@CCodeSectionManager@@@std@@U?$_Nonconst_traits@U?$pair@$$CBKUCSectionDesc@CCodeSectionManager@@@std@@@2@@2@PAU_Rb_tree_node_base@2@0ABU?$pair@$$CBKUCSectionDesc@CCodeSectionManager@@@2@0@Z: 1 landed objects define or reference it, 1 not cleared
+  ?_M_insert_overflow@?$vector@VCCameraTag@CSubtitledMessage@@V?$allocator@VCCameraTag@CSubtitledMessage@@@std@@@std@@IAEXPAVCCameraTag@CSubtitledMessage@@ABV34@ABU__false_type@2@I_N@Z: 0 landed objects define or reference it, 0 not cleared
+  ?insert_unique@?$_Rb_tree@KU?$pair@$$CBKUCSectionDesc@CCodeSectionManager@@@std@@U?$_Select1st@U?$pair@$$CBKUCSectionDesc@CCodeSectionManager@@@std@@@2@U?$less@K@2@V?$allocator@U?$pair@$$CBKUCSectionDesc@CCodeSectionManager@@@std@@@2@@std@@QAE?AU?$pair@U?$_Rb_tree_iterator@U?$pair@$$CBKUCSectionDesc@CCodeSectionManager@@@std@@U?$_Nonconst_traits@U?$pair@$$CBKUCSectionDesc@CCodeSectionManager@@@std@@@2@@std@@_N@2@ABU?$pair@$$CBKUCSectionDesc@CCodeSectionManager@@@2@@Z: 1 landed objects define or reference it, 1 not cleared

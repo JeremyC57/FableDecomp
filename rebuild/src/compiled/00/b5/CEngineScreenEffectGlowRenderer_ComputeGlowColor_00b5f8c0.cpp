@@ -1,12 +1,13 @@
-// CEngineScreenEffectGlowRenderer::ComputeGlowColor() -- read the current environment theme's glow settings, quantise its threshold and intensity colours to bytes and derive the per-channel threshold/intensity scalars and the motion-blur factor
-// Leaf: ComputeGlowColor
-// Retail: Fable.exe (TLC, VC7.1) function @ 0x00B5F8C0, length 496 bytes, plain `ret`.
+// CEngineScreenEffectGlowRenderer::SetValuesFromEnvironmentTheme() -- read the current environment theme's glow settings, quantise its threshold and intensity colours to bytes and derive the per-channel threshold/intensity scalars and the motion-blur factor
+// Leaf: ?SetValuesFromEnvironmentTheme@CEngineScreenEffectGlowRenderer@@AAEXXZ
+// Retail: Fable.exe (TLC, VC7.1) function @ 0x00B5F8C0, length 495 bytes, plain `ret`.
 // Callees: virtual slot 1 of the environment provider at +0x198 of the engine state @ 0x01436E8C (current environment),
 //   virtual slot 1 of that (the theme, whose glow settings pointer sits at +0x54); __ftol2 for the six byte quantisations.
 // Layout: glow settings: threshold colour floats R,G,B at +0x100, intensity colour floats at +0x110, threshold blend +0x178,
 //   intensity scale +0x17c, motion blur +0x180 (offsets read from the retail body); `this` is engine/CEngineScreenEffectGlowRenderer.h.
 // Shape: the colours are CRGBColour locals (B,G,R,A bytes) built from `(unsigned char)(x * 255.0f)`; a negative blend flips
 //   the threshold to `1 - c * |blend| / 255`, otherwise `c * blend / 255 + 1`.
+#define FABLE_RETAIL_CENGINESCREENEFFECTGLOWRENDERER_SETVALUESFROMENVIRONMENTTHEME_DECL
 #include "engine/CEngineScreenEffectGlowRenderer.h"
 
 
@@ -26,11 +27,8 @@
 #include "engine/CIDrawEnvironment.h"
 namespace NEngineInternal { extern CEngineWorldMap* GPEngineWorldMap; }   // 0x01436E8C
 
-struct CEngineScreenEffectGlowRenderer_Methods : CEngineScreenEffectGlowRenderer {
-    void ComputeGlowColor();
-};
 
-void CEngineScreenEffectGlowRenderer_Methods::ComputeGlowColor()
+void CEngineScreenEffectGlowRenderer::SetValuesFromEnvironmentTheme()
 {
     const CIDrawEnvironmentParams& theme = NEngineInternal::GPEngineWorldMap->PeekGameWorld()->DrawGetEnvironment()->PeekInterpolatedParams();
     const CIDrawEnvironmentParams::CThemeChannel* settings = &theme.ThemeChannels[0];

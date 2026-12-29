@@ -51,6 +51,7 @@
 #include "engine/TRetVoid.h"
 
 
+#define FABLE_RETAIL_BANDIT_FORGER_ONPERSIST_PRIVATE
 #define FABLE_RETAIL_CQ_BANDITCAMPBOSSBATTLESCRIPT_FORGER
 #define FABLE_RETAIL_BANDIT_FORGER_INLINE_PASS31
 #include "engine/fable_script_def_global.h"

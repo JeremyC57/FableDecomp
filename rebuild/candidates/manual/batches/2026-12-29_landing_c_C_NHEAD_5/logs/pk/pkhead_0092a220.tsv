@@ -1,0 +1,6 @@
+# leaf ?MoveToAppropriateDummy@CAIStateGroupApprenticeHeroMethods@@QAE_NXZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0C3DVector@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	25	-	n	n	??0C3DVector@@QAE@ABV0@@Z
+EQ	EQ	0040f020	b	pickany	60	60	n	n	?LowerBound@CInterfaceMap@@QAEPAUSEntry@1@PBJ@Z
+NOADDR	NOADDR	-	-	pickany	60	-	n	n	?IsDummyTypeLegal@CAIStateGroupApprenticeHeroMethods@@SA_NJ@Z
+NOADDR	NOADDR	-	-	pickany	86	-	n	n	??$GetInterface@UCTCInformation@@@CThing@@QAE_NPAPAUCTCInformation@@J@Z

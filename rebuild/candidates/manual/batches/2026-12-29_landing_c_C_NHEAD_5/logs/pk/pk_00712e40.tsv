@@ -1,0 +1,4 @@
+# leaf ?GetNextCameraTagIndex@CActionTalkBase@NTCScriptedControl@@IAEJJ@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	25	-	n	n	?size@?$vector@VCCameraTag@CSubtitledMessage@@V?$allocator@VCCameraTag@CSubtitledMessage@@@std@@@std@@QBEIXZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	?begin@?$vector@VCCameraTag@CSubtitledMessage@@V?$allocator@VCCameraTag@CSubtitledMessage@@@std@@@std@@QAEPAVCCameraTag@CSubtitledMessage@@XZ
+NOADDR	NOADDR	-	-	pickany	15	-	n	n	??A?$vector@VCCameraTag@CSubtitledMessage@@V?$allocator@VCCameraTag@CSubtitledMessage@@@std@@@std@@QAEAAVCCameraTag@CSubtitledMessage@@I@Z

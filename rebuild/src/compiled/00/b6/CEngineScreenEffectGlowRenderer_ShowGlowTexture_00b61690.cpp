@@ -5,8 +5,8 @@
 //   ?Enable/DisableVertexShaders@CShaderRenderManager@@QAEXXZ (0x00987FE0 / 0x009880E0), ?ApplyPixelShader@CShaderRenderManager@@QAEXABVCPixelShader@@@Z
 //   (0x00988140) and ?SingletonInstance@CShaderRenderManager@@0V1@A (0x013BC470, through the inline Get()).
 // NF127 (2026-11-20): the row-local CShaderRenderManager declarations respelled in place to ?ApplyVertexShader@CShaderRenderManager@@QAEXABVCVertexShader@@_N@Z (0x00988020; Ego_r.pdb 0x00AE4680 + FableWin.pdb 0x03031510: const CVertexShader&, bool).
-// Leaf: ShowGlowTexture
-// Retail: Fable.exe (TLC, VC7.1) function @ 0x00B61690, length 800 bytes (body 0x31b + int3 padding), plain `ret`.
+// Leaf: ?ShowGlowTexture@CEngineScreenEffectGlowRenderer@@AAEXXZ
+// Retail: Fable.exe (TLC, VC7.1) function @ 0x00B61690, length 795 bytes (+ int3 padding), plain `ret`.
 // Callees: CShaderRenderManager::EnableVertexShaders @ 0x00987FE0 / DisableVertexShaders @ 0x009880E0 / EnablePixelShaders
 //   @ 0x00988110 / DisablePixelShaders @ 0x00988190 on the static shader manager object @ 0x013BC470 (VertexShadersEnabled
 //   +0x390, PixelShadersEnabled +0x391), ApplyVertexShader @ 0x00988020, ApplyPixelShader @ 0x00988140, the inlined
@@ -18,6 +18,7 @@
 //   order swaps the core/value registers at the third state's join (retail re-reads the core for the mask); the capture block opens with `m_captured[m_capturedCount++]` (landed 0x00B63010 form).
 // Layout: engine/CEngineScreenEffectGlowRenderer.h (GlowTexture256 +0x10, GlowTexture64 +0x14, GlowTexture16 +0x1c,
 //   VertexShaderShowDebug +0x6c, PixelShaderShowDebug +0x74, ShowDebug +0x218, GlowToBackBufferVerts +0x220).
+#define FABLE_RETAIL_CENGINESCREENEFFECTGLOWRENDERER_SHOWGLOWTEXTURE_DECL
 #include "fable_compiler.h"
 // NF45 (round 7): the render core is NEngineInternal::GPRenderManager 0x01436E18 (Ego_r.pdb / FableWin.pdb
 //   ?GPRenderManager@NEngineInternal@@3PAVCRenderManager@@A, engine/CRenderManager.h; CRenderManagerCore / CRenderStateManager at
@@ -42,11 +43,8 @@ namespace NEngineInternal { extern CShaderRenderManager* GPShaderRenderManager; 
 
 extern const unsigned short g_QuadIndices_0139a6d0[6]; // 0x0139A6D0
 
-struct CEngineScreenEffectGlowRenderer_Methods : CEngineScreenEffectGlowRenderer {
-    void ShowGlowTexture();
-};
 
-void CEngineScreenEffectGlowRenderer_Methods::ShowGlowTexture()
+void CEngineScreenEffectGlowRenderer::ShowGlowTexture()
 {
     CRenderStateScopedCaptureBlock capture;
     CScopedShadersEnable shaders(true, true);

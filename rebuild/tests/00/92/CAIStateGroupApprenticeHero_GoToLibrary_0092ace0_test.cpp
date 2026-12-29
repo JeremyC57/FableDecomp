@@ -40,7 +40,7 @@ static bool g_haveMarker = true;
 static int g_moveResult = 2, g_lookResult = 2, g_animResult = 2;
 static C3DVector g_movePos, g_lookPos; static long g_lookFlags = 0; static float g_lookSpeed = 0.0f;
 static bool g_animOk = false; static int g_calls = 0;
-static float g_LookAtTurnSpeed = 0.01f;
+static float LookFov = 0.01f;
 struct CAIStateGroup_ApprenticeHero {
     CThingGameObject* GetObjectWithScriptName(const CCharString& n) { ++g_calls; return (g_haveMarker && std::strcmp(n.s, "LibraryMarker") == 0) ? &g_library : 0; }
     CThingCreatureBase* GetCreature() const { return &g_creature; }
@@ -74,7 +74,7 @@ bool CAIStateGroup_ApprenticeHero::GoToLibrary()
         direction /= direction.GetMagnitude2D();
         const C3DVector& position = library->GetPos();
         C3DVector target = direction + position;
-        if (AIAction_LookAtPos(ACTION_REPEAT_UNTIL_FINISHED, target, 0xb, g_LookAtTurnSpeed) != AI_ACTION_FINISHED)
+        if (AIAction_LookAtPos(ACTION_REPEAT_UNTIL_FINISHED, target, 0xb, LookFov) != AI_ACTION_FINISHED)
             return false;
         bool failed = AIAction_PerformActionAndWait(CCreatureAction_PlayCombatAnimation(GetCreature(), "ST_TRAINEE_PERUSE_LIBRARY", true),
             false) != AI_ACTION_FINISHED;

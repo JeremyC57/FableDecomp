@@ -1,0 +1,12 @@
+??$_Construct@VCCameraTag@CSubtitledMessage@@V12@@std@@YIXPAVCCameraTag@CSubtitledMessage@@ABV12@@Z
+??$_Destroy@PAVCCameraTag@CSubtitledMessage@@@std@@YIXPAVCCameraTag@CSubtitledMessage@@0@Z
+??$_Destroy@VCCameraTag@CSubtitledMessage@@@std@@YIXPAVCCameraTag@CSubtitledMessage@@@Z
+??$__destroy@PAVCCameraTag@CSubtitledMessage@@V12@@std@@YIXPAVCCameraTag@CSubtitledMessage@@00@Z
+??$__destroy_aux@PAVCCameraTag@CSubtitledMessage@@@std@@YIXPAVCCameraTag@CSubtitledMessage@@0ABU__false_type@0@@Z
+??$max@I@std@@YIABIABI0@Z
+??0__false_type@std@@QAE@XZ
+?_M_clear@?$vector@VCCameraTag@CSubtitledMessage@@V?$allocator@VCCameraTag@CSubtitledMessage@@@std@@@std@@IAEXXZ
+?_M_set@?$vector@VCCameraTag@CSubtitledMessage@@V?$allocator@VCCameraTag@CSubtitledMessage@@@std@@@std@@IAEXPAVCCameraTag@CSubtitledMessage@@00@Z
+?allocate@?$allocator@VCCameraTag@CSubtitledMessage@@@std@@QAEPAVCCameraTag@CSubtitledMessage@@IPBX@Z
+?deallocate@?$allocator@VCCameraTag@CSubtitledMessage@@@std@@QAEXPAVCCameraTag@CSubtitledMessage@@I@Z
+?size@?$vector@VCCameraTag@CSubtitledMessage@@V?$allocator@VCCameraTag@CSubtitledMessage@@@std@@@std@@QBEIXZ

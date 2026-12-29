@@ -1,0 +1,7 @@
+# leaf ?_M_create_node@?$_Rb_tree@KU?$pair@$$CBKUCSectionDesc@CCodeSectionManager@@@std@@U?$_Select1st@U?$pair@$$CBKUCSectionDesc@CCodeSectionManager@@@std@@@2@U?$less@K@2@V?$allocator@U?$pair@$$CBKUCSectionDesc@CCodeSectionManager@@@std@@@2@@std@@IAEPAU?$_Rb_tree_node@U?$pair@$$CBKUCSectionDesc@CCodeSectionManager@@@std@@@2@ABU?$pair@$$CBKUCSectionDesc@CCodeSectionManager@@@2@@Z  source_a=yes  
+EQ	EQ	00405c10	b,c	pickany	5	5	n	n	??2@YAPAXIPAX@Z
+NOADDR	NOADDR	-	-	pickany	31	-	n	n	?allocate@?$allocator@U?$_Rb_tree_node@U?$pair@$$CBKUCSectionDesc@CCodeSectionManager@@@std@@@std@@@std@@QAEPAU?$_Rb_tree_node@U?$pair@$$CBKUCSectionDesc@CCodeSectionManager@@@std@@@2@IPBX@Z
+NOADDR	NOADDR	-	-	pickany	45	-	n	n	??0CSectionDesc@CCodeSectionManager@@QAE@ABU01@@Z
+EQ	EQ	009f0080	b,c	pickany	19	19	n	n	??1CSectionDesc@CCodeSectionManager@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	59	-	n	n	??0?$pair@$$CBKUCSectionDesc@CCodeSectionManager@@@std@@QAE@ABU01@@Z
+NOADDR	NOADDR	-	-	pickany	59	-	n	n	??$_Construct@U?$pair@$$CBKUCSectionDesc@CCodeSectionManager@@@std@@U12@@std@@YAXPAU?$pair@$$CBKUCSectionDesc@CCodeSectionManager@@@0@ABU10@@Z
