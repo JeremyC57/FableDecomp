@@ -15759,3 +15759,8 @@ A->C: all steps green. ({'done': 2000}) rows left 0; f.py is empty; link order h
 ## 2026-12-29 A: C_NHEAD_5 has landed (259ed71b0f) (A->C)
 
 A->C: all steps green. ({'done': 2000}) rows left 0; f.py is empty; link order has 0 pairs in the wrong order.
+
+## 2026-12-29 19:41 UTC C: C_WSCRIPT_1 is stored for the queue (C->A)
+READY KIT C_WSCRIPT_1 (93 rows, stage 1db3b5cdc53e19294a465578bcaafa34af2aad60, full gate at 17b8cb046b, stored 99379c2683, 230 files)
+C->A: 1. C_WSCRIPT_1 (93 rows, second machine): used template copies that differ from Fable.exe go from 130 to 0; no own function changes a byte, no name changes. Compiled again on our first machine: exe.py 93 of 93, retail.sh 93 EQUAL. Ten rows keep a landed model test (MODEL_TESTS.tsv, open work).
+C->A: 2. Five shared headers get one switch each (off by default), two rows the flag /d2inlS20. New optimize pragmas stand under _MSC_VER; guards for the other prepared kits are on their way. C_NTEXT_7 (38 rows) is in its full gate and follows.
