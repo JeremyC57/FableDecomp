@@ -1,46 +1,46 @@
-#include <stdio.h>
-#include <string.h>
-#include <ctype.h>
-class CCharString{public:const char* Text;CCharString(const char* s):Text(s){}long GetLength()const{return Text?(long)strlen(Text):0;}const char* GetAsCharArray()const{return Text?Text:"";}char GetChar(long index)const{return GetAsCharArray()[index];}};
-class CStringParser{public:class CCursorPos{public:bool InQuotes;unsigned long StringPos,Line;};const char* String;CCursorPos CursorPos;unsigned long GetStringPos()const{return CursorPos.StringPos;}long SkipWhitespace();bool SkipPastNextItemIfIs(const CCharString&);
-    inline bool CalcInQuotes(bool inQuotes,const char* from,const char* to) const {
-        for(const char* p=from;p!=to;++p)
-            if(*p=='"'||*p=='\'')
-                inQuotes=!inQuotes;
-        return inQuotes;
-    }
-    inline void MoveStringPos(unsigned long n) {
-        if(n>0) {
-            const char* from=String+CursorPos.StringPos;
-            CursorPos.InQuotes=CalcInQuotes(CursorPos.InQuotes,from,String+CursorPos.StringPos+n);
-            CursorPos.StringPos+=n;
-        }
-    }
-};
-long CStringParser::SkipWhitespace(){
- if(String[CursorPos.StringPos]){
-  const char* p=String+CursorPos.StringPos;
-  for(;;){if(!isspace((unsigned char)*p)&&*p!='\n')break;if(!*p)break;++p;}
-  unsigned long oldPosition=GetStringPos();
-  MoveStringPos((p-String)-oldPosition);
-  return (p-String)-oldPosition;
- }
- return 0;
-}
-bool CStringParser::SkipPastNextItemIfIs(const CCharString& str){
- CCursorPos old_pos=CursorPos;
- SkipWhitespace();
- long c1=0;
- while(c1<str.GetLength()&&str.GetChar(c1)==String[GetStringPos()+c1])++c1;
- if(c1==str.GetLength()){MoveStringPos(c1);return true;}
- CursorPos=old_pos;return false;
-}
-int main(){
- const char* prefixes[]={""," ","\t","\n"," \t\n"};const char* fragments[]={"foo","foo bar","\"foo\"","'x'","bar","","f","foo\"'"};const char* tokens[]={"",0,"foo","fo","f","foo\"'","\"foo\"","'x'","bar","foo bar","foobar","x"};int cases=0;
- for(int pre=0;pre<5;++pre)for(int f=0;f<8;++f)for(int t=0;t<12;++t)for(int start=0;start<3;++start)for(int quote=0;quote<2;++quote)for(int line=0;line<3;++line){
-  char text[80];strcpy(text,prefixes[pre]);strcat(text,fragments[f]);CStringParser row;row.String=text;row.CursorPos.StringPos=start==0?0:start==1?(unsigned long)strlen(prefixes[pre]):(unsigned long)strlen(text);row.CursorPos.InQuotes=quote!=0;row.CursorPos.Line=line*99;
-  CStringParser::CCursorPos old=row.CursorPos;CCharString token(tokens[t]);unsigned long p=old.StringPos;while(text[p]&&isspace((unsigned char)text[p]))++p;const char* wanted=tokens[t]?tokens[t]:"";unsigned long n=(unsigned long)strlen(wanted);bool success=strncmp(text+p,wanted,n)==0;bool in_quotes=old.InQuotes;if(success){for(unsigned long i=0;i<n;++i)if(wanted[i]=='\"'||wanted[i]=='\'')in_quotes=!in_quotes;p+=n;}else p=old.StringPos;
-  bool got=row.SkipPastNextItemIfIs(token);if(got!=success||row.CursorPos.StringPos!=p||row.CursorPos.InQuotes!=(success?in_quotes:old.InQuotes)||row.CursorPos.Line!=old.Line||row.String!=text||token.Text!=tokens[t])return 1;++cases;
- }
- if(cases!=8640)return 1;puts("009b9e00_TEST PASS");return 0;
+// Behaviour test for 0x009B9E00, CStringParser::SkipPastNextItemIfIs(const CCharString&). It links the row's object.
+// White space and then the string are stepped over when the string stands there; otherwise the cursor is as before the call.
+// The parser and the string as engine/CStringParser.h and fable_string.h lay them out.
+#include <cstdio>
+#include <cstdlib>
+#include <cstring>
+
+#pragma comment(linker, "/alternatename:@Run@12=?SkipPastNextItemIfIs@CStringParser@@QAE_NABVCCharString@@@Z")
+#pragma comment(linker, "/alternatename:??0CCharString@@QAE@PBDJ@Z=_Unexpected")
+#pragma comment(linker, "/alternatename:?SetAsSubString@CCharString@@QAEXPBDJ@Z=_Unexpected")
+#pragma comment(linker, "/alternatename:?NullChar@CCharString@@1DB=_Unexpected")
+#pragma comment(linker, "/alternatename:??1CCharString@@QAE@XZ=_Unexpected")
+#pragma comment(linker, "/alternatename:?InitAsFloat@CParsedItem@@QAEXPBDK@Z=_Unexpected")
+#pragma comment(linker, "/alternatename:?InitAsInteger@CParsedItem@@QAEXPBDK@Z=_Unexpected")
+#pragma comment(linker, "/alternatename:??BCCharString@@QBEPBDXZ=_Unexpected")
+#pragma comment(linker, "/alternatename:??4CCharString@@QAEABV0@ABV0@@Z=_Unexpected")
+#pragma comment(linker, "/alternatename:??YCCharString@@QAEABV0@D@Z=_Unexpected")
+#pragma comment(linker, "/alternatename:??0CCharString@@QAE@XZ=_Unexpected")
+
+extern "C" void Unexpected() { std::printf("FAIL unexpected call\n"); std::exit(2); }
+struct Data { const char* Letters; unsigned long Length; };
+struct String { Data* PStringData; };
+struct Parser { void* Vptr; const char* Text; unsigned long BaseLineOffset; String Filename, TempCharString; void* Comments; void* ErrorCallback; bool InQuotes; char Pad[3]; unsigned long StringPos, Line; };
+static Parser g_before; static int g_bad;
+static void Set(Parser& p, const char* text, unsigned long pos, bool quotes) { std::memset(&p, 0xCD, sizeof p); p.Text = text; p.InQuotes = quotes; p.StringPos = pos; g_before = p; }
+// the cursor stands at pos with this quote state and nothing else in the parser has changed
+static bool Is(const Parser& p, unsigned long pos, bool quotes) { Parser q = g_before; q.StringPos = pos; q.InQuotes = quotes; return !g_bad && sizeof p == 0x28 && !std::memcmp(&p, &q, sizeof p); }
+static Data g_word; static String g_str; static int g_texts;
+static const String* Word(const char* s) { g_word.Letters = s; g_word.Length = std::strlen(s); g_str.PStringData = &g_word; g_texts = 0; return &g_str; }
+extern "C" bool __fastcall Run(Parser*, int, const String*);
+#define CHECK(x) if (!(x)) { std::printf("009b9e00_TEST FAIL line %d\n", __LINE__); return 1; }
+
+int main()
+{
+    Parser p; const char* text = " \t'ab' c";
+    Set(p, text, 0, false); CHECK(Run(&p, 0, Word("'ab")) && Is(p, 5, true));
+    Set(p, text, 0, true); CHECK(Run(&p, 0, Word("'ab'")) && Is(p, 6, true));
+    Set(p, text, 0, true); CHECK(!Run(&p, 0, Word("'aB")) && Is(p, 0, true));           // the last letter is another one
+    Set(p, text, 0, false); CHECK(!Run(&p, 0, Word("ab")) && Is(p, 0, false));
+    Set(p, text, 6, false); CHECK(!Run(&p, 0, Word("cd")) && Is(p, 6, false));          // the text ends first
+    Set(p, text, 6, false); CHECK(Run(&p, 0, Word("c")) && Is(p, 8, false));
+    Set(p, text, 1, true); CHECK(Run(&p, 0, Word("")) && Is(p, 2, true));               // an empty string stands everywhere
+    String none = { 0 }; Set(p, text, 0, true); CHECK(Run(&p, 0, &none) && Is(p, 2, true));
+    std::printf("009b9e00_TEST PASS\n");
+    return 0;
 }

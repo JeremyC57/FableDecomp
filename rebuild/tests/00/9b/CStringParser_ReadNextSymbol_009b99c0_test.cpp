@@ -1,35 +1,49 @@
-#include "fable_compiler.h"
-#include <stdio.h>
-#include <stdlib.h>
-#include <string.h>
-// 009b99c0 CStringParser::ReadNextSymbol
-// Leaf: ?ReadNextSymbol@CStringParser@@IAE_NAAVCParsedItem@@@Z
-// Flags:
-#define CStringParser CStringParserFields
-#include "engine/CStringParser.h"
-#undef CStringParser
-#ifndef _MSC_VER
-#define __forceinline inline
-#define __declspec(x)
-#endif
-class CCharStringData;
-class CCharString {public:CCharStringData*PStringData;void SetAsSubString(const char*,long);};
-enum EParsedItemType {};
-// Layout: Type+0, unaccessed anonymous numeric storage+4, String+8; full size12 from PDB.
-class CParsedItem {public:EParsedItemType Type;unsigned int:32;CCharString String;FABLE_FORCEINLINE void InitAsSymbol(const char*text,unsigned long length){String.SetAsSubString(text,length);Type=(EParsedItemType)1;}};
-// Layout: header CursorPos storage contains bool InQuotes+0, ulong StringPos+4, ulong Line+8.
-class CStringParser:public CStringParserFields {
-protected:
- __declspec(noinline) bool CalcInQuotes(bool state,const char*first,const char*last)const{for(;first!=last;++first)if(*first=='"'||*first=='\'')state=!state;return state;}
- FABLE_FORCEINLINE void MoveStringPos(unsigned long count){if(count){unsigned long pos=*reinterpret_cast<unsigned long*>(CursorPos+4);bool state=*reinterpret_cast<bool*>(CursorPos);*reinterpret_cast<bool*>(CursorPos)=CalcInQuotes(state,(const char*)String+pos,(const char*)String+pos+count);*reinterpret_cast<unsigned long*>(CursorPos+4)=pos+count;}}
- bool ReadNextSymbol(CParsedItem&);
-};
-bool CStringParser::ReadNextSymbol(CParsedItem&item){if(((const char*)String)[*reinterpret_cast<unsigned long*>(CursorPos+4)]){const char*text=(const char*)String+*reinterpret_cast<unsigned long*>(CursorPos+4);item.InitAsSymbol(text,1);MoveStringPos(1);return true;}return false;}
+// Behaviour test for 0x009B99C0, CStringParser::ReadNextSymbol(CParsedItem&). It links the row's object.
+// The one letter at the cursor becomes a symbol item (type 1) and the cursor goes one on; a quote turns the quote state over.
+// At the end of the text the answer is false and neither the item nor the cursor changes.
+// The parser and the string as engine/CStringParser.h and fable_string.h lay them out.
+#include <cstdio>
+#include <cstdlib>
+#include <cstring>
 
-static void check(bool p){if(!p)abort();}
-class TestParser:public CStringParser {public:using CStringParser::ReadNextSymbol;};
-// Contract mock records the string operation; allocation/storage are outside this row.
-static unsigned calls;static CCharString*receiver;static const char*requested;static unsigned char captured;
-void CCharString::SetAsSubString(const char*text,long length){check(length==1);receiver=this;requested=text;captured=(unsigned char)*text;++calls;}
-static unsigned checked;
-int main(){check(sizeof(TestParser)==40&&sizeof(CParsedItem)==12);for(unsigned code=0;code<256;++code)for(unsigned prefix=0;prefix<4;++prefix)for(unsigned quoted=0;quoted<2;++quoted){char text[8];for(unsigned i=0;i<8;++i)text[i]='z';text[prefix]=(char)code;text[prefix+1]=0;char original[8];memcpy(original,text,8);TestParser parser;memset(&parser,0,sizeof parser);parser.String=text;parser.BaseLineOffset=13;parser.CursorPos[0]=(unsigned char)quoted;*reinterpret_cast<unsigned long*>(parser.CursorPos+4)=prefix;*reinterpret_cast<unsigned long*>(parser.CursorPos+8)=37;unsigned char expected[40];memcpy(expected,&parser,40);CParsedItem item;memset(&item,0,sizeof item);unsigned char beforeItem[12];memcpy(beforeItem,&item,12);calls=0;receiver=0;requested=0;captured=0;bool result=parser.ReadNextSymbol(item);if(code){check(result&&calls==1&&receiver==&item.String&&requested==text+prefix&&captured==code);*reinterpret_cast<unsigned long*>(expected+0x20)=prefix+1;expected[0x1c]=(unsigned char)(quoted^((code=='"'||code=='\'')?1:0));unsigned int itemType=0;memcpy(&itemType,&item,4);check(itemType==1);check(memcmp((unsigned char*)&item+4,beforeItem+4,8)==0);}else{check(!result&&calls==0&&memcmp(&item,beforeItem,12)==0);}check(memcmp(&parser,expected,40)==0&&memcmp(text,original,8)==0);++checked;}check(checked==2048);puts("009b99c0_TEST PASS");return 0;}
+#pragma comment(linker, "/alternatename:@Run@12=?ReadNextSymbol@CStringParser@@IAE_NAAVCParsedItem@@@Z")
+#pragma comment(linker, "/alternatename:?SetAsSubString@CCharString@@QAEXPBDJ@Z=@SetAsSubString@16")
+#pragma comment(linker, "/alternatename:??0CCharString@@QAE@PBDJ@Z=_Unexpected")
+#pragma comment(linker, "/alternatename:?NullChar@CCharString@@1DB=_Unexpected")
+#pragma comment(linker, "/alternatename:??1CCharString@@QAE@XZ=_Unexpected")
+#pragma comment(linker, "/alternatename:?InitAsFloat@CParsedItem@@QAEXPBDK@Z=_Unexpected")
+#pragma comment(linker, "/alternatename:?InitAsInteger@CParsedItem@@QAEXPBDK@Z=_Unexpected")
+#pragma comment(linker, "/alternatename:??BCCharString@@QBEPBDXZ=_Unexpected")
+#pragma comment(linker, "/alternatename:??4CCharString@@QAEABV0@ABV0@@Z=_Unexpected")
+#pragma comment(linker, "/alternatename:??YCCharString@@QAEABV0@D@Z=_Unexpected")
+#pragma comment(linker, "/alternatename:??0CCharString@@QAE@XZ=_Unexpected")
+
+extern "C" void Unexpected() { std::printf("FAIL unexpected call\n"); std::exit(2); }
+struct Data { const char* Letters; unsigned long Length; };
+struct String { Data* PStringData; };
+struct Parser { void* Vptr; const char* Text; unsigned long BaseLineOffset; String Filename, TempCharString; void* Comments; void* ErrorCallback; bool InQuotes; char Pad[3]; unsigned long StringPos, Line; };
+static Parser g_before; static int g_bad;
+static void Set(Parser& p, const char* text, unsigned long pos, bool quotes) { std::memset(&p, 0xCD, sizeof p); p.Text = text; p.InQuotes = quotes; p.StringPos = pos; g_before = p; }
+// the cursor stands at pos with this quote state and nothing else in the parser has changed
+static bool Is(const Parser& p, unsigned long pos, bool quotes) { Parser q = g_before; q.StringPos = pos; q.InQuotes = quotes; return !g_bad && sizeof p == 0x28 && !std::memcmp(&p, &q, sizeof p); }
+// A parsed item: its type at +0, its string at +8.
+struct Item { int Type; int Other; String Text; };
+static Item g_item; static int g_sets; static char g_set[64];
+static void Fresh() { std::memset(&g_item, 0xCD, sizeof g_item); g_sets = 0; g_set[0] = 0; }
+static bool Untouched() { for (int i = 0; i < int(sizeof g_item); ++i) if (reinterpret_cast<unsigned char*>(&g_item)[i] != 0xCD) return false; return g_sets == 0; }
+static bool IsItem(int type, const char* text) { return g_item.Type == type && g_item.Other == int(0xCDCDCDCD) && g_item.Text.PStringData == reinterpret_cast<Data*>(0xCDCDCDCD) && g_sets == 1 && !std::strcmp(g_set, text); }
+extern "C" void __fastcall SetAsSubString(String* s, int, const char* text, long length) { if (s != &g_item.Text || length < 0 || length > 63) { g_bad = 1; return; } ++g_sets; std::memcpy(g_set, text, length); g_set[length] = 0; }
+extern "C" bool __fastcall Run(Parser*, int, Item*);
+#define CHECK(x) if (!(x)) { std::printf("009b99c0_TEST FAIL line %d\n", __LINE__); return 1; }
+
+int main()
+{
+    Parser p; const char* text = "a+\"b";
+    Fresh(); Set(p, text, 1, false); CHECK(Run(&p, 0, &g_item) && Is(p, 2, false) && IsItem(1, "+"));
+    Fresh(); g_before = p; CHECK(Run(&p, 0, &g_item) && Is(p, 3, true) && IsItem(1, "\""));
+    Fresh(); Set(p, text, 2, true); CHECK(Run(&p, 0, &g_item) && Is(p, 3, false) && IsItem(1, "\""));
+    Fresh(); g_before = p; CHECK(Run(&p, 0, &g_item) && Is(p, 4, false) && IsItem(1, "b"));
+    Fresh(); g_before = p; CHECK(!Run(&p, 0, &g_item) && Is(p, 4, false) && Untouched());
+    std::printf("009b99c0_TEST PASS\n");
+    return 0;
+}

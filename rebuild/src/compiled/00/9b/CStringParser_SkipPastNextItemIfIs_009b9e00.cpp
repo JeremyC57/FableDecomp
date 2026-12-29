@@ -1,17 +1,4 @@
-// CStringParser::SkipPastNextItemIfIs(const CCharString&) -- consume a matching next token, restoring cursor on failure
+// CStringParser::SkipPastNextItemIfIs(str) -- skip white space and step past str when it stands there; else the old cursor and false
 // Leaf: ?SkipPastNextItemIfIs@CStringParser@@QAE_NABVCCharString@@@Z
-// Retail: 0x009B9E00,219 bytes,thiscall
-#define FABLE_RETAIL_CSTRINGPARSER
-#define FABLE_RETAIL_CSTRINGPARSER_TOKEN_MOVE
-#define FABLE_RETAIL_CSTRINGPARSER_MOVESTRINGPOS
-#define FABLE_RETAIL_CCHARSTRING_GETCHAR
-#define FABLE_RETAIL_CCHARSTRING
-#include "engine/CStringParser.h"
-bool CStringParser::SkipPastNextItemIfIs(const CCharString& str){
- CCursorPos old_pos=CursorPos;
- SkipWhitespace();
- long c1=0;
- while(c1<str.GetLength()&&str.GetChar(c1)==String[GetStringPos()+c1])++c1;
- if(c1==str.GetLength()){MoveStringPos(c1);return true;}
- CursorPos=old_pos;return false;
-}
+// Retail: Fable.exe @ 0x009B9E00; lib_string_parser.cpp lines 470 to 494 (FableWin.pdb).
+#include "../src/compiled/00/9b/CStringParser_CalcInQuotes_009b9570.cpp"

@@ -1,0 +1,5 @@
+# leaf ?SkipWhitespace@CStringParser@@QAEJXZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	7	-	n	n	?PeekString@CStringParser@@QAEPBDXZ
+NOADDR	NOADDR	-	-	pickany	4	-	n	n	?GetStringPos@CStringParser@@QBEKXZ
+EQ	EQ	009b9570	b,c	pickany	43	43	n	n	?CalcInQuotes@CStringParser@@IBE_N_NPBD1@Z
+NOADDR	NOADDR	-	-	pickany	76	-	n	n	?MoveStringPos@CStringParser@@IAEXK@Z

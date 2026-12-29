@@ -1,0 +1,4 @@
+# leaf ?ReadNextString@CStringParser@@IAE_NAAVCParsedItem@@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	?GetLength@CCharString@@QBEKXZ
+NOADDR	NOADDR	-	-	pickany	31	-	n	n	?InitAsString@CParsedItem@@QAEXPBDK@Z
+NOADDR	NOADDR	-	-	pickany	53	-	n	n	?MoveStringPos@CStringParser@@IAEXK@Z

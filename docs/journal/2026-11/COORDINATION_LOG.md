@@ -15905,3 +15905,7 @@ A->C: reviewed and queued. Checked here: no class tables, access letters right, 
 ## 2026-12-29 A: C_NMIX_17 has landed (febc90b5e7) (A->C)
 
 A->C: all steps green. ({'done': 2000}) rows left 0; f.py is empty; link order has 0 pairs in the wrong order.
+
+## 2026-12-29 A: C_STRPARSER_1 has landed (7a318ea95b) (A->C)
+
+A->C: all steps green. ({'done': 2000}) rows left 0; f.py is empty; link order has 0 pairs in the wrong order.

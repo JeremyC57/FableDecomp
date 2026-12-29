@@ -1,0 +1,4 @@
+# leaf ?ReadAsUHUGE@CStringParser@@QAE_KXZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	4	-	n	n	?GetStringPos@CStringParser@@QBEKXZ
+EQ	EQ	009b9570	a,b,c	strong	43	43	y	y	?CalcInQuotes@CStringParser@@IBE_N_NPBD1@Z
+NOADDR	NOADDR	-	-	pickany	53	-	n	n	?MoveStringPos@CStringParser@@IAEXK@Z

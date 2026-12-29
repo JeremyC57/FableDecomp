@@ -1,0 +1,41 @@
+addr       parity           behav  name
+009b9570   MATCH            PASS   CalcInQuotes
+009b9e00   RELOCATION_MATCH PASS   SkipPastNextItemIfIs
+009b9a20   RELOCATION_MATCH PASS   SkipUntilString
+009b9c60   RELOCATION_MATCH PASS   SkipWhitespace
+009b9fc0   RELOCATION_MATCH PASS   ReadNextString
+009ba5b0   RELOCATION_MATCH PASS   ReadAsUHUGE
+
+WINS: 6
+  009b9570 MATCH CStringParser::?CalcInQuotes@CStringParser@@IBE_N_NPBD1@Z
+  009b9e00 RELOCATION_MATCH CStringParser::?SkipPastNextItemIfIs@CStringParser@@QAE_NABVCCharString@@@Z
+  009b9a20 RELOCATION_MATCH CStringParser::?SkipUntilString@CStringParser@@QAE_NABVCCharString@@@Z
+  009b9c60 RELOCATION_MATCH CStringParser::?SkipWhitespace@CStringParser@@QAEJXZ
+  009b9fc0 RELOCATION_MATCH CStringParser::?ReadNextString@CStringParser@@IAE_NAAVCParsedItem@@@Z
+  009ba5b0 RELOCATION_MATCH CStringParser::?ReadAsUHUGE@CStringParser@@QAE_KXZ
+addr       parity           behav  name
+009b9ba0   RELOCATION_MATCH PASS   SkipPastString
+009b9940   MATCH            PASS   SetStringPos
+009b9aa0   RELOCATION_MATCH PASS   SkipUntilWholeString
+009b9ce0   RELOCATION_MATCH PASS   SkipUntilWhitespace
+009ba1d0   RELOCATION_MATCH PASS   ReadNextItemAsQuotedString
+
+WINS: 5
+  009b9ba0 RELOCATION_MATCH CStringParser::?SkipPastString@CStringParser@@QAE_NABVCCharString@@@Z
+  009b9940 MATCH CStringParser::?SetStringPos@CStringParser@@QAEXK@Z
+  009b9aa0 RELOCATION_MATCH CStringParser::?SkipUntilWholeString@CStringParser@@QAE_NABVCCharString@@@Z
+  009b9ce0 RELOCATION_MATCH CStringParser::?SkipUntilWhitespace@CStringParser@@QAEJXZ
+  009ba1d0 RELOCATION_MATCH CStringParser::?ReadNextItemAsQuotedString@CStringParser@@QAE_NAAVCCharString@@@Z
+addr       parity           behav  name
+009b9d70   MATCH            PASS   SkipPastNewline
+009b99c0   RELOCATION_MATCH PASS   ReadNextSymbol
+009b9c00   RELOCATION_MATCH PASS   SkipPastWholeString
+009b9ee0   RELOCATION_MATCH PASS   ReadNextNumber
+009ba390   RELOCATION_MATCH PASS   ReadLineAsString
+
+WINS: 5
+  009b9d70 MATCH CStringParser::?SkipPastNewline@CStringParser@@QAEJXZ
+  009b99c0 RELOCATION_MATCH CStringParser::?ReadNextSymbol@CStringParser@@IAE_NAAVCParsedItem@@@Z
+  009b9c00 RELOCATION_MATCH CStringParser::?SkipPastWholeString@CStringParser@@QAE_NABVCCharString@@@Z
+  009b9ee0 RELOCATION_MATCH CStringParser::?ReadNextNumber@CStringParser@@IAE_NAAVCParsedItem@@@Z
+  009ba390 RELOCATION_MATCH CStringParser::?ReadLineAsString@CStringParser@@QAE?AVCCharString@@XZ

@@ -1,0 +1,8 @@
+?ReadAsUHUGE@CStringParser@@QAE_KXZ
+?ReadNextSymbol@CStringParser@@IAE_NAAVCParsedItem@@@Z
+?SkipPastNewline@CStringParser@@QAEJXZ
+?SkipPastNextItemIfIs@CStringParser@@QAE_NABVCCharString@@@Z
+?SkipPastString@CStringParser@@QAE_NABVCCharString@@@Z
+?SkipPastWholeString@CStringParser@@QAE_NABVCCharString@@@Z
+?SkipUntilWhitespace@CStringParser@@QAEJXZ
+?SkipWhitespace@CStringParser@@QAEJXZ

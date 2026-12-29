@@ -1,0 +1,5 @@
+?AtEnd@CStringParser@@QAE_NXZ
+?GetChar@CCharString@@QBEDJ@Z
+?GetLength@?$CBasicString@D@@QBEKXZ
+?GetStringPos@CStringParser@@QBEKXZ
+?PeekData@?$CBasicString@D@@QBEPBDXZ

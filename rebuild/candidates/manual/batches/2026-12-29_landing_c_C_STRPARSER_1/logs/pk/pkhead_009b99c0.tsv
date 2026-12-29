@@ -1,0 +1,4 @@
+# leaf ?ReadNextSymbol@CStringParser@@IAE_NAAVCParsedItem@@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	31	-	n	n	?InitAsSymbol@CParsedItem@@QAEXPBDK@Z
+EQ	EQ	009b9570	a,b,c	pickany	43	43	y	y	?CalcInQuotes@CStringParser@@IBE_N_NPBD1@Z
+NOADDR	NOADDR	-	-	pickany	53	-	n	n	?MoveStringPos@CStringParser@@IAEXK@Z

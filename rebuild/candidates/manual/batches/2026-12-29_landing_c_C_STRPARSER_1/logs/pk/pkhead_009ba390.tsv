@@ -1,0 +1,2 @@
+# leaf ?ReadLineAsString@CStringParser@@QAE?AVCCharString@@XZ  source_a=yes  
+NEQ	NEQ	009b9d70	a,b,c	strong	132	132	y	y	?SkipPastNewline@CStringParser@@QAEJXZ
