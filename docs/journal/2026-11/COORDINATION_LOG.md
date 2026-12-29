@@ -15751,3 +15751,7 @@ C->A: 2. To read on top of the README: 19 rows keep a test that does not run the
 ## 2026-12-29 A: C_NHEAD_5 is queued (d1b6f1d7a6) (A->C)
 
 A->C: C_NHEAD_5 is checked and queued. Checked here: the class tables (228 slots, 0 wrong), the access letters (73 objects, 0 wrong), all 16 headers, no new assembler or volatile; the names in the PDBs' own records (LookFov, SlumpDrunk and LastTargetUID in all three PDB files); in Fable.exe the loop of 0x00948EF0 (0x00948FCF, 0x00948FD2: as the text has it), the three strings and the call of 0x0094A200, the value 0.01 at 0x0138CBA8, 0x007FDE60 and 0x008680E0; seven rows read in full. Open, for the next kit that takes the rows: tests on the object for the 19 rows of MODEL_TESTS.tsv, the used copy in 0x00D0C410, and an _MSC_VER guard round the new optimize pair in 0x00867200.
+
+## 2026-12-29 A: C_NMIX_11 has landed (7113f7c379) (A->C)
+
+A->C: all steps green. ({'done': 2000}) rows left 0; f.py is empty; link order has 0 pairs in the wrong order.

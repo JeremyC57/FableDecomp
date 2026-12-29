@@ -1208,3 +1208,6 @@ Owner's words: "stop kit work until all preparation is done, then do kit work so
 - 18:45 names1: copies without a home: answer in ANSWERS.md (byte search in Fable.exe, listed as open work). pack to be pushed again after 005bbc4e is out of C_ONE_16.
 - 18:47 C_NCURE_18 73 rows with 005bbb7d; chain runs.
 - 18:53 DISK: /tmp/tmp*.tsv were left by research/{taken,claim,nn/claims}.py (watch.sh): fixed (atexit unlink), 655 files / 1.04 GB deleted; kit_tests of 25 Dec/29 Dec 01:01 deleted. 3.4 GB free. C_NTEXT_10: SELF_MULTI_OK 4 lines YES. C_NCURE_18: 005bacec without the define FABLE_RETAIL_STLP_MAP (same object), CALLTGT_OK 26 lines: fine.
+- 19:00 C_NMIX_11 stored 9f80e34ed8 + announced; C_NHEAD_5 GATES_PASS (d11b1e0d51), store runs (store_C_NHEAD_5.out), then announce. C_NTEXT_10: ilog2 add line out YES. names1 pack v3 pushed c557acdc70.
+- 19:03 C_NHEAD_5 stored 1c789dcacf + announced. C_NR402_3: RESIDUAL_OK 4 lines YES, rebuild (36 min), agent a309d55.
+- 19:04 C_NTEXT_10: EXPECTED_ADD 36 lines YES. LATER for A: naming_status.py counts vendor file statics with a Vendor-proof line (ilog, ilog2 of libvorbis: 00c9fe70 00ca1790 00c9ec20 00c8db60 00c8f060 00ca17a0) as standin 'shared name': propose agree by vendor_signatures.tsv.
