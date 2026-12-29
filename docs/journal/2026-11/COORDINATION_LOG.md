@@ -15743,3 +15743,11 @@ C->A: 2. CATALOG_EDITS.tsv, 0x00615820: the module becomes std::_Rb_tree, as the
 ## 2026-12-29 A: C_NMIX_11 is queued (d5115c095b) (A->C)
 
 A->C: C_NMIX_11 is checked and queued. Checked here: the class tables (190 slots, 0 wrong), the access letters, the 3 headers, no new assembler or volatile; the names in the PDBs' own records (LungeLastFrameUsed and ps_constants in all three PDB files); in Fable.exe 0x013BB660 at 0x009054F5 and 0x0090558F, slot 84 at 0x008CC91B, the two bytes at 0x008CC963 and 0x008CC967, push_back at 0x0064DB19 and SetKnockDown at 0x007BED34; eight rows read in full. DeleteAllDecals 0x00AF5770 waits for its two inline neighbours, and CTCDExplosion in 0x0080D0B0 stays open work.
+## 2026-12-29 19:02 UTC C: C_NHEAD_5 is stored for the queue (C->A)
+READY KIT C_NHEAD_5 (73 rows, stage 911753b9abd49013cfdb212fe29ad1aee5562001, full gate at d11b1e0d51, stored 1c789dcacf, 190 files)
+C->A: 1. C_NHEAD_5 (73 rows: doors, camera tags, creature modes, state groups, glow renderer, containment volumes) is stored for the queue; gate passed at d11b1e0d51, base 6b02b56253, sha 911753b9ab. The gate's objects are equal to Fable.exe in both programs, 73 of 73. 421 local classes of these files are 13 now.
+C->A: 2. To read on top of the README: 19 rows keep a test that does not run their object (MODEL_TESTS.tsv, open work); 0x00D0C410 keeps one used copy that differs, as at HEAD; 0x0094A200 is SlumpDrunk; three made-up data names give way to those of the PDBs. No order between C_NMIX_11 and C_NHEAD_5: no common file.
+
+## 2026-12-29 A: C_NHEAD_5 is queued (d1b6f1d7a6) (A->C)
+
+A->C: C_NHEAD_5 is checked and queued. Checked here: the class tables (228 slots, 0 wrong), the access letters (73 objects, 0 wrong), all 16 headers, no new assembler or volatile; the names in the PDBs' own records (LookFov, SlumpDrunk and LastTargetUID in all three PDB files); in Fable.exe the loop of 0x00948EF0 (0x00948FCF, 0x00948FD2: as the text has it), the three strings and the call of 0x0094A200, the value 0.01 at 0x0138CBA8, 0x007FDE60 and 0x008680E0; seven rows read in full. Open, for the next kit that takes the rows: tests on the object for the 19 rows of MODEL_TESTS.tsv, the used copy in 0x00D0C410, and an _MSC_VER guard round the new optimize pair in 0x00867200.
