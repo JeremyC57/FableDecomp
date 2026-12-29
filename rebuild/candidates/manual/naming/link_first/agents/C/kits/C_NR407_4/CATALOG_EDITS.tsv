@@ -1,0 +1,8 @@
+address	field	old	new
+0043e0a0	Module	_gapscan	CMiniMapDisplay::CMarkerInfo
+0043f700	Module	_global	CMiniMapDisplay::CMarkerInfo
+004cb450	Module	_global	std::pair<CIntelligentPointer<CThing>,CTCBase*>
+006a2900	Module	_global	NScreenEffect::CScreenEffectPriorityStack::CThingGraphicArgPasser
+006dd6c0	Module	_unattributed	CCreatureAction_ShowToSheatheTrophy
+006e44e0	Module	_global	NSpeechGainManager::CActiveDialogueInfo
+00748370	Module	_global	std::pair<CIntelligentPointer<const CThing>,NStealth::CDangerStatus>

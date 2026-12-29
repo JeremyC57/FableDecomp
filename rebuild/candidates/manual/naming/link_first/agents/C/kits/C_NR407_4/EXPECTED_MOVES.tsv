@@ -1,0 +1,10 @@
+address	from	to
+0043e0a0	generated_linkonly	agree_pdb
+0043f700	generated_linkonly	agree_descriptive
+004cb450	generated_linkonly	agree_descriptive
+00686830	split_fixable	agree_pdb
+006a2900	generated_linkonly	agree_pdb
+006dd6c0	standin	agree_pdb
+006e44e0	generated_linkonly	agree_descriptive
+00748370	generated_linkonly	agree_pdb
+00a01c10	split_fixable	agree_pdb

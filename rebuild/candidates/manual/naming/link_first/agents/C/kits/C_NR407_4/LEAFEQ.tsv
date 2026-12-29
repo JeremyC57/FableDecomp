@@ -1,0 +1,10 @@
+address	head_leaf	new_leaf	map_old	map_new
+0043e0a0	_ForwardCall_0043e0a0	??1CMarkerInfo@CMiniMapDisplay@@QAE@XZ	_ForwardTarget_00a01c10	??1CBaseIntelligentPointer@@UAE@XZ
+0043f700	?ScalarDeletingDestructor_0043f700@T@@QAEPAXI@Z	??_GCMarkerInfo@CMiniMapDisplay@@QAEPAXI@Z	?Dtor_00a01c10@T@@QAEXXZ	??1CBaseIntelligentPointer@@UAE@XZ
+004cb450	?ScalarDeletingDestructor_004cb450@T@@QAEPAXI@Z	??_G?$pair@V?$CIntelligentPointer@VCThing@@@@PAVCTCBase@@@std@@QAEPAXI@Z	?Dtor_00a01c10@T@@QAEXXZ	??1CBaseIntelligentPointer@@UAE@XZ
+006a2900	?ScalarDeletingDestructor_006a2900@T@@QAEPAXI@Z	??_GCThingGraphicArgPasser@CScreenEffectPriorityStack@NScreenEffect@@QAEPAXI@Z	?Dtor_00a01c10@T@@QAEXXZ	??1CBaseIntelligentPointer@@UAE@XZ
+006dd6c0	??1CAggregate_006dd6c0@@QAE@XZ	??1CCreatureAction_ShowToSheatheTrophy@@UAE@XZ	??1CMember_00a01c10@@QAE@XZ	??1CBaseIntelligentPointer@@UAE@XZ
+006e1e60	??1CTCDParticleEmitter@@UAE@XZ	??1CTCDParticleEmitter@@UAE@XZ	??1CIntelligentPointer@@QAE@XZ	??1CBaseIntelligentPointer@@UAE@XZ
+006e44e0	?ScalarDeletingDestructor_006e44e0@T@@QAEPAXI@Z	??_GCActiveDialogueInfo@NSpeechGainManager@@QAEPAXI@Z	?Dtor_00a01c10@T@@QAEXXZ	??1CBaseIntelligentPointer@@UAE@XZ
+00748370	?ScalarDeletingDestructor_00748370@T@@QAEPAXI@Z	??_G?$pair@V?$CIntelligentPointer@$$CBVCThing@@@@VCDangerStatus@NStealth@@@std@@QAEPAXI@Z	?Dtor_00a01c10@T@@QAEXXZ	??1CBaseIntelligentPointer@@UAE@XZ
+007e7ed0	??1CTCFireheartMinigame@@UAE@XZ	??1CTCFireheartMinigame@@UAE@XZ	??1CTCBase@@QAE@XZ	??1CTCBase@@UAE@XZ

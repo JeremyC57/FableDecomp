@@ -1,0 +1,10 @@
+address	leaf
+0043e0a0	??1CMarkerInfo@CMiniMapDisplay@@QAE@XZ
+0043f700	??_GCMarkerInfo@CMiniMapDisplay@@QAEPAXI@Z
+004cb450	??_G?$pair@V?$CIntelligentPointer@VCThing@@@@PAVCTCBase@@@std@@QAEPAXI@Z
+006a2900	??_GCThingGraphicArgPasser@CScreenEffectPriorityStack@NScreenEffect@@QAEPAXI@Z
+006dd6c0	??1CCreatureAction_ShowToSheatheTrophy@@UAE@XZ
+006e1e60	??1CTCDParticleEmitter@@UAE@XZ
+006e44e0	??_GCActiveDialogueInfo@NSpeechGainManager@@QAEPAXI@Z
+00748370	??_G?$pair@V?$CIntelligentPointer@$$CBVCThing@@@@VCDangerStatus@NStealth@@@std@@QAEPAXI@Z
+007e7ed0	??1CTCFireheartMinigame@@UAE@XZ

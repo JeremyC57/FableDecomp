@@ -1,0 +1,54 @@
+[step 0] 01:33:54 +1s
+[step 0b] 01:34:03 +10s
+[step 0e] 01:34:03 +10s
+header snapshot: 18 staged sources / tests (0 new); HDR_AS_HEAD 3 rows
+[step 1] 01:34:04 +11s
+include_gate: 18 changed path(s), 0 includer line(s) (0 not carried, 0 flags_differ); 0 src/compiled include(s) checked in 18 file(s)
+placeholder_gate: 18 staged files, 0 new placeholder identifiers
+[step 1e] 01:34:06 +13s
+header policy: 18 staged sources / tests, 0 gained warnings, 11 notes (HDR_GATE.txt)
+[step 1b] 01:34:06 +13s
+catalog edits 7
+oracle edits 6
+rows: 0; owners: 9
+[step 2] 01:34:07 +14s
+catalog 0 manifest 0 oracle 0
+bounds added 0
+relabel 6 rows
+manifest gaps added 0 of 0
+flags bad 0
+manifest bad []
+[step 2b] 01:34:08 +15s
+strict headers: 9 rows, 3 in HDR_AS_HEAD.txt, 0 the strict regrade refuses
+strict leaf: 9 owners, 0 the regrade refuses
+[step 3] 01:34:10 +17s
+table lines 18 to apply; 0 adds already in the table
+{'delete': 11, 'add': 7} misses 0
+multi-target before 19 after 19 new []
+self_symbols lines added 0 replaced (in-place rows) 9
+descriptive lines added/replaced 6 (already present 0 )
+self_symbols symbols at 2+ addresses: HEAD 763, now 763; widened or new 0
+respelt selves 7; descriptive lines left on an old spelling 0
+names with several addresses: 19 (HEAD 19)
+[step 3b] 01:34:11 +18s
+# residual binders: 0
+[step 8] 01:34:14 +21s
+moves 9 expected 9
+addresses that gain a spelling outside EXPECTED_MOVES: 0
+[step end] 01:34:23 +30s
+KIT_C_NR407_4_PRECHECK_PASS (steps 1 to 4 only; the result of the whole pre-check is the last line)
+== steps 3d, 5, 4c, 4d, 6b, 6 and 7b
+steps 1 to 4: KIT_C_NR407_4_PRECHECK_PASS
+3d:   _ForwardTarget_00a01c10: 0 landed objects define or reference it, 0 not cleared
+step 5 ahead: rows 9, stops 0
+4c: CALLTARGETS C_NR407_4: 25 references, 0 BAD, 0 BAD VALUE, 0 stand-in, 0 names without home or binding, 0 rows not read, 0 reviewed, 0 funclet rows left out
+4d: ROWDATA C_NR407_4: 9 rows read, 0 things compared, 0 rows differ, 0 not read, 0 without an object, 0 library rows left out
+sdfill C_NR407_4 2198847431 275
+new-self definers (N4_TOOLS3): 34 landed objects outside the kit define 7 of the 8 new selves (orphan cache census)
+strong-definition pre-check: 9 row objects, 4 self hits compiled, 0 clashes, 0 HEAD debt, 0 with a declared definer (judged by the link), 0 identical copies of a NODUPLICATES home fixed next (STRONGDEF.txt)
+selection-change check (tools02g): 1 symbols an owner now emits pick-any instead of NODUPLICATES, read with the new selves
+new-self check (S2_CST-2): 8 new selves (0 homes define no copy, 0 anonymous-namespace), 179 candidate objects read (115 landed compiled, 0 not compilable), 42 define the self: 42 identical pick-any copies, 0 T3 pick-any debt, 0 pre-existing outside copies lis
+6: 9 rows pass, 0 stop
+owner link: 9 new owner objects + 0 definers: rc=0 LNK2005/LNK1169 lines=0; HEAD owner objects: rc=0 LNK2005/LNK1169 lines=0; LNK2005 symbols or definers gained 0
+7b:  OK
+PRE6 OK C_NR407_4 01:37:50
