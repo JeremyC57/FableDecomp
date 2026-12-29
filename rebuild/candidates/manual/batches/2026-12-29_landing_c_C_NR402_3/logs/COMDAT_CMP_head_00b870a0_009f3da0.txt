@@ -1,0 +1,7 @@
+selection	2	2	same
+size	38	38	same
+value	0	0	same
+bytes	d4a93661de8654e9c7ae29284ec0dfab1869bf23	d4a93661de8654e9c7ae29284ec0dfab1869bf23	same
+relocs	1	1	same
+  reloc	+a	type 6	??_7CSurface@@6B@
+IDENTICAL

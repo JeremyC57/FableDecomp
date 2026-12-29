@@ -118,7 +118,7 @@ namespace NEngineInternal { extern CEnginePrimitiveRenderer* GPPrimitiveRenderer
 namespace NEngineInternal { extern CEngineCamera* GPCamera; }                                             // 0x01436EA0
 namespace NEngineInternal { extern CEngineLocalDetailGenerator* GPLocalDetailGenerator; }                       // 0x01436E88
 namespace NEngineInternal { extern CEngineOcclusionManager* GPOcclusionManager; }                               // 0x01436E5C
-extern CEngineBillboardGenerator* g_pEngineBillboardGenerator;                     // 0x01436E4C
+namespace NEngineInternal { extern CEngineBillboardGenerator* GPBillboardGenerator; }   // 0x01436E4C
 static const double TWO_PI = 6.2831854820251465;
 
 inline IDirect3DDevice9* CShaderRenderManager::GetD3DDevice()
@@ -170,7 +170,7 @@ void CEnginePrimitiveManagerRepeatedZSprites::RenderFromSortList(CEngineInternal
         if (NEngineInternal::GPLocalDetailGenerator->PeekZSpriteGenerationEnabled()) {
             NEngineInternal::GPLightingManager->SetEnableFadedShadowFactor(true);
             NEngineInternal::GPLightingManager->UpdateGlobalLightingStates();
-            g_pEngineBillboardGenerator->RenderBillboard(mesh.Get(), &BillboardTexture, primitive.MinDistance, primitive.MaxScale, primitive.AlphaRef);
+            NEngineInternal::GPBillboardGenerator->RenderBillboard(mesh.Get(), &BillboardTexture, primitive.MinDistance, primitive.MaxScale, primitive.AlphaRef);
         }
         CurrentRenderedMesh = primitive.Mesh;
     }

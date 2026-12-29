@@ -15,6 +15,11 @@ public:
     // Opt-in (row 0x00B81E00): ??0CEnginePrimitiveSimulationInfo@@QAE@XZ (Ego_r.pdb, FableWin.pdb). The destructor is compiler-made in both PDBs.
     CEnginePrimitiveSimulationInfo();                                    // 0x00B81E00
 #endif
+#ifdef FABLE_RETAIL_CENGINEPRIMITIVESIMULATIONINFO_ADDSIMULATION
+    // Opt-in (rows 0x00B82330, 0x00B9DE90, 0x00BCFCB0, 0x00BCFDE0): ?AddSimulation@CEnginePrimitiveSimulationInfo@@QAEXKABV?$CCountedPointer@VCEngineSimulationBase@@@@@Z
+    // (Ego_r.pdb). Declaration only.
+    void AddSimulation(unsigned long index, const CCountedPointer<CEngineSimulationBase>& simulation);   // 0x00B82330
+#endif
 #ifdef FABLE_RETAIL_CENGINEPRIMITIVESIMULATIONINFO_FINDSIMULATION
     // Opt-in (kit C_NHEAD_3, row 0x00BD7110): ?FindSimulation@CEnginePrimitiveSimulationInfo@@QAEPAVCEngineSimulationBase@@K@Z (both PDBs). Declaration only.
     CEngineSimulationBase* FindSimulation(unsigned long index);          // 0x00B812C0

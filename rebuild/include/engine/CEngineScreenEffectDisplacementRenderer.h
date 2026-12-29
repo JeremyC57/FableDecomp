@@ -65,6 +65,10 @@ public:
 #ifdef FABLE_RETAIL_PASS31_DISPLACEMENT_TYPED_VIEWPORT
     void FinishDisplacementRendering();
 #endif
+#ifdef FABLE_RETAIL_CENGINESCREENEFFECTDISPLACEMENTRENDERER_BEGINDISPLACEMENTRENDERING
+    // Opt-in (row 0x00B87680): ?BeginDisplacementRendering@CEngineScreenEffectDisplacementRenderer@@QAE_NXZ (Ego_r.pdb / FableWin.pdb). Declaration only.
+    bool BeginDisplacementRendering();                       // 0x00B87680
+#endif
     virtual unsigned long PeekSceneFilterFlags() const;
 #ifdef FABLE_RETAIL_CENGINESCREENEFFECTDISPLACEMENTRENDERER_SETEFFECTQUALITY
     // NF57 opt-in (row 0x00B86B00): Ego_r.pdb 0x00A2D680 / FableWin.pdb ?SetEffectQuality@CEngineScreenEffectDisplacementRenderer@@UAE_NABVCEngineVideoOptionsDef@@@Z;

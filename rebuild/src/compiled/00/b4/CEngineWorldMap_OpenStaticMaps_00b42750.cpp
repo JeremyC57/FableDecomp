@@ -62,7 +62,7 @@ void __fastcall DisplayProgress(const CCharString& text, float progress, bool a,
 #include "engine/CEngineMap.h"
 #include "engine/CEngineWaterRenderer.h"
 #include "engine/CEngineWorldMap.h"
-extern CEngineWaterRenderer* g_pEngineWaterRenderer;   // 0x01436E54
+class CEngineWaterRenderer; namespace NEngineInternal { extern CEngineWaterRenderer* GPWaterRenderer; }   // 0x01436E54
 extern CCharString SeaStaticMapBankFileName;                  // 0x01436EC4
 extern CCharString CommonStaticMapHeaderEntryName;             // 0x01436ECC
 
@@ -84,7 +84,7 @@ void CEngineWorldMap::OpenStaticMaps(CEngineMap::STATIC_MAP_OPEN_STATE state)
         StaticMapFile.SetLoadingMemoryPool(NEngineInternal::GPResourceManager->GetLoadingMemoryPool());
         if (!opened)
             return;
-        g_pEngineWaterRenderer->OpenStaticMapForUse(&StaticMapFile, SeaStaticMapBankFileName);
+        NEngineInternal::GPWaterRenderer->OpenStaticMapForUse(&StaticMapFile, SeaStaticMapBankFileName);
         long entry = StaticMapFile.FindIndexBySymbol(CommonStaticMapHeaderEntryName);
         if (entry > 0)
             OpenStaticMapsUsingCommonRetailHeader(entry);

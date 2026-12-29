@@ -1,0 +1,8 @@
+# leaf ?GetWindVector@CEngineClothSimulationMeshBase@@UBE?AVC3DVector@@XZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0C3DVector@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	25	-	n	n	??0C3DVector@@QAE@MMM@Z
+NOADDR	NOADDR	-	-	pickany	25	-	n	n	??0C3DVector@@QAE@ABV0@@Z
+NOADDR	NOADDR	-	-	pickany	24	-	n	n	?GetTranslation@CMatrix3x4@@QBE?AVC3DVector@@XZ
+EQ	EQ	00b80ad0	a,a2,b,c	strong	105	105	y	y	?ConvertVectorToLocal@CEngineClothSimulationMeshBase@@IBE?AVC3DVector@@ABV2@@Z
+EQ	EQ	00b80f90	b,c	strong	69	69	n	n	?GetGravityVector@CEngineClothSimulationMeshBase@@UBE?AVC3DVector@@XZ
+NOADDR	NOADDR	-	-	static	29	-	n	n	?ScaleInto@@YAXABVC3DVector@@AAV1@M@Z

@@ -24,6 +24,11 @@ public:
     virtual bool LoadNewScene(const CEngineComponentLoadNewSceneParams& params);            // slot 3, 0x00B599C0
 #endif
     virtual unsigned long PeekSceneFilterFlags() const;
+#ifdef FABLE_RETAIL_CENGINELOCALDETAILGENERATOR_UPDATELOADINGDISTANCE
+    // Opt-in (row 0x00B24690): ?UpdateLoadingDistanceVideoOptions@CEngineLocalDetailGenerator@@QAEXABVCEngineVideoOptionsDef@@@Z (all three
+    // PDBs), out of line in retail. Declaration only: no layout change.
+    void UpdateLoadingDistanceVideoOptions(const class CEngineVideoOptionsDef& def);        // 0x00B59870
+#endif
 #ifdef FABLE_RETAIL_CENGINELOCALDETAILGENERATOR_MODIFYFADEDISTANCE
     // Opt-in (kit C_NHEAD_3, row 0x00BDDA80): ?ModifyFadeDistanceForVideoOptions@CEngineLocalDetailGenerator@@QAEMKM@Z (both PDBs). Declaration only.
     float ModifyFadeDistanceForVideoOptions(unsigned long primitive_type_mask, float fade_distance);   // 0x00B597E0

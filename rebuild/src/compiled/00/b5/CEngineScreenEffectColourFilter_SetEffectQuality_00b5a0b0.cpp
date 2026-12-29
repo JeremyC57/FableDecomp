@@ -1,17 +1,19 @@
-// Leaf: ?CEngineScreenEffectColourFilter_SetEffectQuality@@YIXPAVCEngineScreenEffectColourFilter@@HPAVCEngineVideoOptionsDef@@@Z
-#include "engine/CEngineScreenEffectColourFilter.h"  // retyped onto the PDB layout; byte parity re-verified
-class CEngineVideoOptionsDef { public:
-    char pad[0x72];
-    unsigned char EnableGlow;   // +0x72
-};
+// CEngineScreenEffectColourFilter::SetEffectQuality(const CEngineVideoOptionsDef&) -- render the colour filter only when the definition enables it and the display supports it
+// Leaf: ?SetEffectQuality@CEngineScreenEffectColourFilter@@QAEXABVCEngineVideoOptionsDef@@@Z
+// Retail: Fable.exe (TLC, VC7.1) function @ 0x00B5A0B0 (`ret 4`). Reads EnableColourFilter +0x72 of the definition and EffectSupported +0x44;
+// stores RenderEnabled +0x08 of the base CEngineComponent.
+#define FABLE_RETAIL_DEF_CLASS_BASE
+#define FABLE_RETAIL_CENGINEVIDEOOPTIONSDEF_PASS22_FIELDS
+#include "engine/CEngineVideoOptionsDef.h"
+#define FABLE_RETAIL_CENGINECOMPONENT_PROTECTED
+#define FABLE_RETAIL_CENGINESCREENEFFECTCOLOURFILTER
+#define FABLE_RETAIL_CENGINESCREENEFFECTCOLOURFILTER_MEMBERS
+#include "engine/CEngineScreenEffectColourFilter.h"
 
-
-// __fastcall modeled: self in ecx, one stack arg (def). __fastcall with a
-// dummy edx placeholder pushes the real arg onto the stack -> ret 4.
-void __fastcall CEngineScreenEffectColourFilter_SetEffectQuality(CEngineScreenEffectColourFilter* self, int /*edx*/, CEngineVideoOptionsDef* def)
+void CEngineScreenEffectColourFilter::SetEffectQuality(const CEngineVideoOptionsDef& def)
 {
-    if (def->EnableGlow && self->EffectSupported)
-        self->enabled = 1;
+    if (def.EnableColourFilter && EffectSupported)
+        RenderEnabled = true;
     else
-        self->enabled = 0;
+        RenderEnabled = false;
 }

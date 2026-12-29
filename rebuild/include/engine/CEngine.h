@@ -218,6 +218,20 @@ private:
     // 0x00B29930 .. 0x00B2A980): publish the component through its global pointer and append it to EngineComponents.
     template <class T> void AddEngineComponent(T* component, T*& global_pointer, unsigned char flag);
     CEngineLayerRenderer& AddRenderLayer(CEngineLayerRenderer* layer);   // 0x00B262C0 ?AddRenderLayer@CEngine@@AAEAAVCEngineLayerRenderer@@PAV2@@Z
+#ifdef FABLE_RETAIL_CENGINE_SMARTRESTORECOMPONENTVIDEOMEMORY
+    // Opt-in (rows 0x00B24500, 0x00B24690, 0x00B25D00): ?SmartRestoreComponentVideoMemory@CEngine@@AAE?AW4ESmartRestoreComponentVideoMemoryResult@1@XZ
+    // (PDB, private). Enum and enumerators: type records of Ego_r.pdb and FableWin.pdb.
+    enum ESmartRestoreComponentVideoMemoryResult {
+        SMART_RESTORE_COMPONENT_VIDEO_MEMORY_SUCCESS = 0,
+        SMART_RESTORE_COMPONENT_VIDEO_MEMORY_REDUCED_DETAIL = 1,
+        SMART_RESTORE_COMPONENT_VIDEO_MEMORY_FAILED = 2
+    };
+    ESmartRestoreComponentVideoMemoryResult SmartRestoreComponentVideoMemory();   // 0x00B24500
+#ifdef FABLE_RETAIL_CENGINE_GETNEXTLOWERQUALITYSETTING
+    // Nested opt-in (row 0x00B24500): ?GetNextLowerQualitySetting@CEngine@@AAE?AW4EEngineVideoOptionQuality@@W42@@Z (PDB, private; no copy in Fable.exe). Declaration only.
+    EEngineVideoOptionQuality GetNextLowerQualitySetting(EEngineVideoOptionQuality quality);
+#endif
+#endif
 #ifdef FABLE_RETAIL_CENGINE_TYPED_MEMBERS
 public:
     // Ego_r.pdb CEngine::CPreloadStats (32 bytes: LastFullPreloadTime +0, LastFullPreloadTimedOut +8, LastFastPreloadTime +0x10,

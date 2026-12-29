@@ -1,0 +1,5 @@
+00bdd2f0.obj ??_7CEngineLandscapeMap@@6B@ retail 012a7d6c slots 4 OK notes 0
+  0 OK 00bdd640 ??_ECEngineLandscapeMap@@UAEPAXI@Z ??_G bytes EQ (30)
+00bdd2f0.obj ??_7CMovableResource@@6B@ retail 0129b860 slots 4 OK notes 0
+  0 OK 009d5110 ??_ECMovableResource@@UAEPAXI@Z ??_G bytes EQ (31)
+GATE2 OK

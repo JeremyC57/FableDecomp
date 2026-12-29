@@ -1,0 +1,7 @@
+??0C3DVector@@QAE@MMM@Z
+??DC3DVector@@QBEMABV0@@Z
+??GC3DVector@@QBE?AV0@ABV0@@Z
+?GetDesc@CEngineCamera@@QBEABUCEngineCameraDesc@@XZ
+?GetFrustrumPlane@CEngineCamera@@QBEABVCPlane@@J@Z
+?GetLookVector@CEngineCamera@@QBEABVC3DVector@@XZ
+?GetMagnitudeSquared@C3DVector@@QBEMXZ

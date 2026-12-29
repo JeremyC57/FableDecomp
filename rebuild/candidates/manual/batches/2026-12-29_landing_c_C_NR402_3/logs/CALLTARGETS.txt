@@ -1,0 +1,5 @@
+stand-in 00b26360 -> 00b5a1d0 ??0CEngineScreenEffectColourFilter@@QAE@ABVCEngineInit@@@Z | home self ??0CEngineScreenEffectColourFilter@@QAE@ABUCEngineScreenEffectCaps@@@Z
+stand-in 00b38cc0 -> 00b38d10 ??_ECEnginePrimitiveRenderer@@UAEPAXI@Z | home self ??_GCEnginePrimitiveRenderer@@UAEPAXI@Z
+no binding 00b4ac10 +5c _$E22 retail 0122ad60 self -
+stand-in 00b4ac10 -> 004012bc _atexit | home self _atexit_impl
+CALLTARGETS C_NR402_3: 1430 references, 0 BAD, 0 BAD VALUE, 3 stand-in, 1 names without home or binding, 0 rows not read, 0 reviewed, 1 funclet rows left out

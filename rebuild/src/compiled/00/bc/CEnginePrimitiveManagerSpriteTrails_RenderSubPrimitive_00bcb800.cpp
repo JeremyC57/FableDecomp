@@ -1,261 +1,72 @@
 // Leaf: ?RenderSubPrimitive@CEnginePrimitiveManagerSpriteTrails@@UAEXAAVCEngineSubPrimitiveBase@@W4ERenderPassType@@@Z
-// NF557 (2026-11-30, NF554-1 slot-named row): the manager onto engine/CEnginePrimitiveManagerSpriteTrails.h (declaration line 14, virtual,
-//   slot 5; VertexShaderZSortedUnlit +0x0C, RenderSpriteTrail) with ERenderPassType from engine/CEngineRenderEnums.h; Ego_r.pdb / FableWin.pdb
-//   ?RenderSubPrimitive@CEnginePrimitiveManagerSpriteTrails@@UAEXAAVCEngineSubPrimitiveBase@@W4ERenderPassType@@@Z. Second check (NF542-2):
-//   Ego_r's twin 0x00A81180 makes the same 17 calls in the same order (EnableVertexShaders, DisablePixelShaders, ApplyVertexShader, the
-//   state-block vcall, CGraphicInfo::GetFrame, the texture vcall, ResetWorldTransform, RenderSpriteTrail, CGraphicFrameData::Uninitialise,
-//   ..., RestoreCaptureBlock), `ret 8`. The other classes keep HEAD's row-local models (unchanged). Was the row-local
-//   ?RenderSubPrimitive@CEnginePrimitiveManagerSpriteTrails@@UAEXAAVCEngineSubPrimitiveBase@@J@Z (a virtual on a row-local class).
 // Flags: 
 // CEnginePrimitiveManagerSpriteTrails::RenderSubPrimitive(CEngineSubPrimitiveBase& subPrimitive, ERenderPassType pass) -- draw one sprite trail: inside a render-state capture block with vertex shaders on and pixel shaders off, apply the trail vertex shader and the global state block, set the fixed tracked states, then when the trail's graphic frame is available bind its texture to stage 0, set the texture-stage states, reset the world transform and render the trail
-// Layout: local models -- render core / capture block / shader-enable saver as the matched ShowGlowTexture 0x00B61690; the
-//   counted CGraphicFrame and its frame-data release as the landed CGraphicFrame::operator= 0x0041C0E0; the D3D9 device's
-//   SetTexture (slot 65) through the core's stage-0 texture cache (+0x3D00, device +0x3CF0, active texture count +0x3CB8).
-#include "fable_compiler.h"
-// NF52 (round 7): the made-up global g_ShaderRenderManager (0x013BC470, a CShaderEnableState stand-in) and the made-up CShaderEnableSaver are
-//   the private static ?SingletonInstance@CShaderRenderManager@@0V1@A and Ego_r/FableWin CScopedShadersEnable (shared
-//   engine/CScopedShadersEnable.h, FABLE_RETAIL_CSCOPEDSHADERSENABLE_FORCEINLINE: Get().SetVertexShadersEnable / SetPixelShadersEnable
-//   on VertexShadersEnabled +0x390 / PixelShadersEnabled +0x391); the local CShaderRenderManager and IDirect3DDevice9 models are replaced
-//   by engine/CShaderRenderManager.h (ApplyVertexShader 0x00988020 takes const CVertexShader&: the member at +0x0C is an
-//   engine/CVertexShader.h CVertexShader, FABLE_RETAIL_CVERTEXSHADER; ResetWorldTransform 0x00988290) and engine/IDirect3DDevice9.h.
+// PDB: Ego_r.pdb / FableWin.pdb; Ego_r's twin 0x00A81180 makes the same 17 calls in the same order (EnableVertexShaders, DisablePixelShaders,
+//   ApplyVertexShader, the state-block vcall, CGraphicInfo::GetFrame, the texture vcall, ResetWorldTransform, RenderSpriteTrail,
+//   CGraphicFrameData::Uninitialise, ..., RestoreCaptureBlock), `ret 8`; slot 5 of the class.
 #define FABLE_RETAIL_CSCOPEDSHADERSENABLE_FORCEINLINE
 #define FABLE_RETAIL_CVERTEXSHADER
+#define FABLE_RETAIL_DEF_CLASS_BASE
+#define FABLE_RETAIL_CENGINEPERSISTENTPRIMITIVEBASE
+#define FABLE_RETAIL_CENGINEINTERNALPRIMITIVEBASE_ATTACHED
+#define FABLE_RETAIL_CIVCOUNTEDPOINTER
+#define FABLE_RETAIL_CENGINEPRIMITIVEMANAGER_SUBPRIMITIVE
+#define FABLE_RETAIL_CENGINESUBPRIMITIVEBASE_PARENTBASE
+#define FABLE_RETAIL_CENGINERESOURCEMANAGER
+#define FABLE_RETAIL_STATICBLOCKS_TEXTURE_HELPERS
+#define FABLE_RETAIL_CRESOURCELIST
+#define FABLE_RETAIL_CGRAPHICDATABANK_PEEKGRAPHIC
+#define FABLE_RETAIL_CGRAPHICINFO_GETFRAME
+#define FABLE_RETAIL_CGRAPHICFRAME
+#define FABLE_RETAIL_CGRAPHICFRAME_CTOR
+#define FABLE_RETAIL_CGRAPHICFRAME_GETTEXTURE
+#define FABLE_RETAIL_CGRAPHICFRAME_DTOR_FORCEINLINE
+#define FABLE_RETAIL_CRENDERMANAGERCORE
+#define FABLE_RETAIL_CRENDERMANAGERCORE_FORCEINLINE_HELPERS
+#define FABLE_RETAIL_CTEXTURE
+#define FABLE_RETAIL_CENGINECOMPONENT
+#define FABLE_RETAIL_CENGINESTATEBLOCKS
+#define FABLE_RETAIL_C3DVECTOR
+#define FABLE_RETAIL_CARRAY
+#define FABLE_RETAIL_CMATRIX3X4
+#define FABLE_RETAIL_CENGINESKYRENDERER_MOON_PASS30   // engine/CGraphicInfo.h: the inline CGraphicDataBank::GetGraphicFrameMipmap
+#include "fable_compiler.h"
+#include "engine/CEngineRenderEnums.h"
+#include "engine/CEngineInternalPrimitiveSpriteTrail.h"
+#include "engine/CEnginePrimitiveManagerSpriteTrails.h"
+#include "engine/CEngineSubPrimitiveBase.h"
+#include "engine/CEngineResourceManager.h"
+#include "engine/CGraphicInfo.h"
+#include "engine/CGraphicFrame.h"
+#include "engine/CRenderManager.h"
+#include "engine/CRenderStateCaptureBlock.h"
 #include "engine/CShaderRenderManager.h"
 #include "engine/CScopedShadersEnable.h"
-#include "engine/CVertexShader.h"
-void __cdecl operator delete(void* block);         // 0x00BFE9BC
-struct IDirect3DBaseTexture9;
-struct IDirect3DBaseTexture9;
-struct CTrackedRenderState {                       // 0x14 bytes
-    long          m_stateId;                       // +0x00
-    unsigned long m_value;                         // +0x04 requested value
-    unsigned long m_captureMask;                   // +0x08
-    long          m_appliedValue;                  // +0x0C
-    bool          m_queued;                        // +0x10
-    FABLE_FORCEINLINE void Set(unsigned long value);
-};
-struct SCapturedRenderState {
-    CTrackedRenderState* m_pState;                 // +0x00
-    unsigned long        m_priorValue;             // +0x04
-};
-struct CRenderManagerCoreView {                    // the render manager core @ 0x01436E18 / 0x013CB508
-    unsigned char        _pad0000[0x8];
-    SCapturedRenderState m_captured[0x400];        // +0x0008
-    CTrackedRenderState* m_dirty[0x200];           // +0x2008
-    long                 m_capturedCount;          // +0x2808
-    long                 m_dirtyCount;             // +0x280C
-    long                 m_unknown2810;            // +0x2810
-    unsigned long        m_captureMask;            // +0x2814
-    unsigned char        _pad2818[0x2854 - 0x2818];
-    CTrackedRenderState  m_state2854;              // +0x2854
-    unsigned char        _pad2868[0x2890 - 0x2868];
-    CTrackedRenderState  m_state2890;              // +0x2890
-    unsigned char        _pad28a4[0x2944 - 0x28a4];
-    CTrackedRenderState  m_state2944;              // +0x2944
-    unsigned char        _pad2958[0x2ee4 - 0x2958];
-    CTrackedRenderState  m_state2ee4;              // +0x2EE4
-    unsigned char        _pad2ef8[0x2f84 - 0x2ef8];
-    CTrackedRenderState  m_state2f84;              // +0x2F84
-    unsigned char        _pad2f98[0x3a24 - 0x2f98];
-    unsigned char        m_captureBlockMarker[4];  // +0x3A24
-    unsigned char        _pad3a28[0x3cb8 - 0x3a28];
-    long                 m_activeTextureCount;     // +0x3CB8
-    unsigned char        _pad3cbc[0x3cf0 - 0x3cbc];
-    IDirect3DDevice9*    m_pDevice;                // +0x3CF0
-    unsigned char        _pad3cf4[0x3d00 - 0x3cf4];
-    IDirect3DBaseTexture9* m_currentTexture[8];    // +0x3D00
-    FABLE_FORCEINLINE void SetTexture(unsigned long stage, IDirect3DBaseTexture9* texture);
-
-    FABLE_FORCEINLINE void ChangeState(CTrackedRenderState& state, unsigned long value)
-    {
-        if ((m_captureMask & state.m_captureMask) == 0) {
-            state.m_captureMask |= m_captureMask;
-            m_captured[m_capturedCount].m_pState = &state;
-            m_captured[m_capturedCount].m_priorValue = state.m_value;
-            ++m_capturedCount;
-        }
-        state.m_value = value;
-        if (!state.m_queued) {
-            state.m_queued = true;
-            m_dirty[m_dirtyCount] = &state;
-            ++m_dirtyCount;
-        }
-    }
-    FABLE_FORCEINLINE void OpenCaptureBlock()
-    {
-        m_captured[m_capturedCount++].m_pState = (CTrackedRenderState*)m_captureBlockMarker;
-        m_captureMask <<= 1;
-    }
-    void RestoreCaptureBlock();                    // 0x00A05840
-};
-extern CRenderManagerCoreView* g_pRenderStateManager;  // 0x013CB508
-extern CRenderManagerCoreView* g_pRenderManagerCore;   // 0x01436E18
-FABLE_FORCEINLINE void CRenderManagerCoreView::SetTexture(unsigned long stage, IDirect3DBaseTexture9* texture)
-{
-    if (g_pRenderManagerCore->m_currentTexture[stage] != texture) {
-        g_pRenderManagerCore->m_currentTexture[stage] = texture;
-        m_pDevice->SetTexture(stage, texture);
-    }
-}
-
-FABLE_FORCEINLINE void CTrackedRenderState::Set(unsigned long value)
-{
-    if (m_value != value)
-        g_pRenderManagerCore->ChangeState(*this, value);
-}
-
-extern unsigned long g_renderStateDefault_01396fb8;    // 0x01396FB8
-extern unsigned long g_renderStateDefault_01396dd0;    // 0x01396DD0
-
-static FABLE_FORCEINLINE void SetState(unsigned long value, CTrackedRenderState& state, CRenderManagerCoreView* core)
-{
-    if (state.m_value != value)
-        core->ChangeState(state, value);
-}
-static FABLE_FORCEINLINE void SetStateConst(CTrackedRenderState& state, unsigned long value, CRenderManagerCoreView* core)
-{
-    if (state.m_value != value) {
-        unsigned long mask = core->m_captureMask;
-        if ((state.m_captureMask & mask) == 0) {
-            state.m_captureMask |= mask;
-            core->m_captured[core->m_capturedCount].m_pState = &state;
-            core->m_captured[core->m_capturedCount].m_priorValue = state.m_value;
-            ++core->m_capturedCount;
-        }
-        state.m_value = value;
-        if (!state.m_queued) {
-            state.m_queued = true;
-            core->m_dirty[core->m_dirtyCount] = &state;
-            ++core->m_dirtyCount;
-        }
-    }
-}
-
-
-struct CRenderStateCaptureBlock {
-    FABLE_FORCEINLINE CRenderStateCaptureBlock() { g_pRenderStateManager->OpenCaptureBlock(); }
-    FABLE_FORCEINLINE ~CRenderStateCaptureBlock() { g_pRenderStateManager->RestoreCaptureBlock(); }
-};
-class CVertexShader;
-namespace NEngineInternal { extern CShaderRenderManager* GPShaderRenderManager; }   // 0x01436E14
-
-#define FABLE_RETAIL_CENGINESTATEBLOCKS
 #include "engine/CEngineStateBlocks.h"
-namespace NEngineInternal { extern CEngineStateBlocks* GPEngineStateBlocks; } // 0x01436E90
 
-struct SCountBlock {
-    long  m_references;
-    void (__fastcall* m_pfnDestroy)(void* object);
-    void* m_pObject;
-};
-class CTexture { public:
-    IDirect3DBaseTexture9* m_pD3DTexture;          // +0x00
-};
-struct CCountedPointer_CTexture {
-    CTexture*    m_pObject;
-    SCountBlock* m_pCount;
-    FABLE_FORCEINLINE ~CCountedPointer_CTexture()
-    {
-        if (m_pCount) {
-            --m_pCount->m_references;
-            if (m_pCount->m_references == 0) {
-                m_pCount->m_pfnDestroy(m_pCount->m_pObject);
-                operator delete(m_pCount);
-            }
-        }
-        m_pObject = 0;
-        m_pCount = 0;
-    }
-};
-class CGraphicFrameData { public:
-    unsigned long            ReferenceCount;       // +0x00
-    void*                    Data;                 // +0x04
-    CCountedPointer_CTexture PTexture;             // +0x08
-    unsigned char            _pad10[0xa];
-    unsigned char            m_flags;              // +0x1a
-    void Uninitialise();                           // 0x009FCBA0
-    FABLE_FORCEINLINE ~CGraphicFrameData()
-    {
-        if (m_flags & 0x10)
-            Uninitialise();
-    }
-};
-class CGraphicFrame { public:
-    CGraphicFrameData* FrameData;
-    CGraphicFrame() : FrameData(0) { }
-    FABLE_FORCEINLINE ~CGraphicFrame()
-    {
-        CGraphicFrameData* data = FrameData;
-        if (data) {
-            --data->ReferenceCount;
-            if (data->ReferenceCount == 0) {
-                data->~CGraphicFrameData();
-                operator delete(data);
-            }
-            FrameData = 0;
-        }
-    }
-};
-class CGraphicInfo { public:                              // 0x2c bytes
-    unsigned char _pad[0x2c];
-    bool GetFrame(CGraphicFrame& frame, unsigned long frameIndex, unsigned long a, unsigned long b) const;   // 0x009FF8D0
-};
-template <class T> struct CRetailVector {
-    T* m_pFirst;
-    T* m_pLast;
-    T* m_pEnd;
-    T* begin() { return m_pFirst; }
-    T* end() { return m_pLast; }
-    unsigned long size() { return end() - begin(); }
-    T& operator[](unsigned long n) { return *(begin() + n); }
-};
-struct CGraphicBank {
-    unsigned char               _pad[0x1e0];
-    CRetailVector<CGraphicInfo> m_records;         // +0x1e0
-    FABLE_FORCEINLINE CGraphicInfo* Get(unsigned long index) { return index < m_records.size() ? &m_records[index] : 0; }
-    FABLE_FORCEINLINE bool GetFrame(CGraphicFrame* frame, unsigned long bankIndex, unsigned long frameIndex)
-    {
-        return Get(bankIndex)->GetFrame(*frame, frameIndex, 0, 0);
-    }
-};
-struct CEngineGlobal_01436e98 {
-    unsigned char _pad[0x954];
-    CGraphicBank* m_pGraphicBank;                  // +0x954
-};
-extern CEngineGlobal_01436e98* g_pEngine_01436e98;   // 0x01436E98
-
-class CEngineInternalPrimitiveSpriteTrail { public:
-    unsigned char _pad00[0x4c];
-    unsigned long BankIndex;                       // +0x4c
-    unsigned long FrameIndex;                      // +0x50
-};
-class CEngineSubPrimitiveBase { public:
-    unsigned char _pad00[0xc];
-    CEngineInternalPrimitiveSpriteTrail* m_pPrimitive;   // +0x0c
-};
-#include "engine/CEngineRenderEnums.h"
-#include "engine/CEnginePrimitiveManagerSpriteTrails.h"   // VertexShaderZSortedUnlit +0x0C, RenderSpriteTrail 0x00BCA950
+namespace NEngineInternal {
+extern CShaderRenderManager* GPShaderRenderManager;     // 0x01436E14
+extern CRenderManager* GPRenderManager;                 // 0x01436E18
+extern CEngineStateBlocks* GPEngineStateBlocks;         // 0x01436E90
+extern CEngineResourceManager* GPResourceManager;       // 0x01436E98
+}
 
 void CEnginePrimitiveManagerSpriteTrails::RenderSubPrimitive(CEngineSubPrimitiveBase& subPrimitive, ERenderPassType pass)
 {
-    CEngineInternalPrimitiveSpriteTrail* trail = subPrimitive.m_pPrimitive;
-    CRenderStateCaptureBlock capture;
+    CEngineInternalPrimitiveSpriteTrail* trail = static_cast<CEngineInternalPrimitiveSpriteTrail*>(subPrimitive.GetParentBase());
+    CRenderStateScopedCaptureBlock capture;
     CScopedShadersEnable shaders(true, false);
     NEngineInternal::GPShaderRenderManager->ApplyVertexShader(VertexShaderZSortedUnlit, false);
     NEngineInternal::GPEngineStateBlocks->AddSmoothAlphaMode.Apply();
-    SetStateConst(g_pRenderManagerCore->m_state2854, 0, g_pRenderManagerCore);
-    SetStateConst(g_pRenderManagerCore->m_state2890, g_renderStateDefault_01396fb8, g_pRenderManagerCore);
+    NEngineInternal::GPRenderManager->SetZBufferWriteEnable(false);
+    NEngineInternal::GPRenderManager->SetPolyCullMode(POLY_CULL_NONE);
     CGraphicFrame frame;
-    if (g_pEngine_01436e98->m_pGraphicBank->GetFrame(&frame, trail->BankIndex, trail->FrameIndex)) {
-        CTexture* texture = frame.FrameData->PTexture.m_pObject;
-        CRenderManagerCoreView* core = g_pRenderManagerCore;
-        core->SetTexture(0, texture ? texture->m_pD3DTexture : 0);
-        if (core->m_activeTextureCount < 1)
-            core->m_activeTextureCount = 1;
-        SetStateConst(g_pRenderManagerCore->m_state2ee4, g_renderStateDefault_01396dd0, g_pRenderManagerCore);
-        SetStateConst(g_pRenderManagerCore->m_state2f84, g_renderStateDefault_01396dd0, g_pRenderManagerCore);
+    if (NEngineInternal::GPResourceManager->PeekGraphicBank((EGraphicBankNo)0)->GetGraphicFrameMipmap(frame, trail->GraphicIndex, trail->GraphicFrame, 0, 0)) {
+        NEngineInternal::GPRenderManager->AttachTextureToStage(0, frame.GetTexture());
+        NEngineInternal::GPRenderManager->SetTextureUVModeU(0, TEXTURE_UV_CLAMP);
+        NEngineInternal::GPRenderManager->SetTextureUVModeV(0, TEXTURE_UV_CLAMP);
         NEngineInternal::GPShaderRenderManager->ResetWorldTransform();
-        SetStateConst(g_pRenderManagerCore->m_state2944, 0, g_pRenderManagerCore);
+        NEngineInternal::GPRenderManager->SetFogEnable(false);
         RenderSpriteTrail(*trail, true);
     }
 }

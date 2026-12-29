@@ -1,0 +1,5 @@
+LEAFEQ_DATA_ADDEND +0x34 ?g_renderStateDefault_01396f3c@@3KA 0x01396F3C+0 == ?D3DStencilOperationModeTable@CRenderStateManager@@0PAKA 0x01396F38+4 = 0x01396F3C
+LEAFEQ_DATA_ADDEND +0xa2 ?g_renderStateDefault_01396f3c@@3KA 0x01396F3C+0 == ?D3DStencilOperationModeTable@CRenderStateManager@@0PAKA 0x01396F38+4 = 0x01396F3C
+LEAFEQ_DATA_ADDEND +0x10e ?g_renderStateDefault_01396f3c@@3KA 0x01396F3C+0 == ?D3DStencilOperationModeTable@CRenderStateManager@@0PAKA 0x01396F38+4 = 0x01396F3C
+LEAFEQ_DATA_ADDEND +0x17a ?g_renderStateDefault_01396e34@@3KA 0x01396E34+0 == ?D3DStencilFuncModeTable@CRenderStateManager@@0PAKA 0x01396E18+28 = 0x01396E34
+LEAFEQ PASS (1407 bytes, 38 relocations, map 3 lines)

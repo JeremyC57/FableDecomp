@@ -134,6 +134,20 @@ public:
     unsigned long FullUpdateOnlyStepsPending;                // +0x106c
     unsigned long AlwaysUpdateStepsPending;                  // +0x1070
     unsigned long PausedStepsPending;                        // +0x1074
+#ifdef FABLE_RETAIL_CENGINESIMULATIONMANAGER_ADDSIMULATIONINFO
+    // Opt-in (rows 0x00B9DE90, 0x00BCFCB0, 0x00BCFDE0): the PDB spelling of 0x00B817D0. Needs CIVCountedPointer and CEnginePrimitiveSimulationInfo.
+    void AddSimulationInfo(const CIVCountedPointer<CEnginePrimitiveSimulationInfo>& info, bool paused, bool full_update_only);   // 0x00B817D0
+#endif
+#ifdef FABLE_RETAIL_CENGINESIMULATIONMANAGER_GETWINDVECTORNOISE
+    // Opt-in (row 0x00B80AD0): ?GetWindVectorNoise@CEngineSimulationManager@@QBE?AVC3DVector@@ABV2@@Z (both PDBs). Declaration only.
+    class C3DVector GetWindVectorNoise(const class C3DVector& position) const;   // 0x00B80B70
+#endif
+#ifdef FABLE_RETAIL_CENGINESIMULATIONMANAGER_GETMAXIMUM
+    // Opt-in (rows 0x00B806C0, 0x00B806D0): ?GetMaximumIterations@CEngineSimulationManager@@QBEKXZ and
+    // ?GetMaximumDistanceError@CEngineSimulationManager@@QBEMXZ (PDB); both are expanded in Fable.exe.
+    unsigned long GetMaximumIterations() const { return MaxIterations; }
+    float GetMaximumDistanceError() const { return MaxDistanceError; }
+#endif
 };
 #pragma pack(pop)
 

@@ -1,30 +1,41 @@
-#include <stdio.h>
-struct Src {
-    char pad0[0x71];
-    unsigned char b71;
-    char pad72[2];
-    int  d74;
-};
-struct CShaderBankStateBlock {
-    char pad0[8];
-    unsigned char b8;
-    char pad9[0x12f8 - 9];
-    int  d12f8;
-};
-void __fastcall CShaderBankStateBlock_Set(CShaderBankStateBlock* self, int, void* srcv)
+// Behaviour test for 0x00B50C60 CEngineWeatherRenderer::SetEffectQuality(const CEngineVideoOptionsDef&), linked with the object of the row.
+// the renderer is switched on or off (+8) and gets the greatest share of weather particles (+0x12F8).
+// The row's function and its callees are bound by their decorated names; the callees stand here and write down their calls.
+#include <cstdio>
+#include <cstdlib>
+#include <cstring>
+#include <cstdarg>
+#include <new>
+
+static int g_bad = 0; static char g_log[8192]; static int g_logLength = 0;
+#define CHECK(c) do { if (!(c)) { ++g_bad; std::printf("line %d: %s\n", __LINE__, #c); } } while (0)
+static void ClearLog() { g_logLength = 0; g_log[0] = 0; }
+static void Log(const char* format, ...)
 {
-    Src* src = (Src*)srcv;
-    self->b8    = src->b71;
-    self->d12f8 = src->d74;
+    va_list list; va_start(list, format);
+    if (g_logLength < 7900) g_logLength += vsprintf(g_log + g_logLength, format, list);
+    va_end(list);
 }
-int main(){
-    Src s; s.b71 = 0xAB; s.d74 = 0x11223344;
-    CShaderBankStateBlock blk; blk.b8 = 0; blk.d12f8 = 0;
-    CShaderBankStateBlock_Set(&blk, 0, &s);
-    int ok = (blk.b8 == 0xAB) && (blk.d12f8 == 0x11223344);
-    Src s2; s2.b71 = 0; s2.d74 = 0;
-    CShaderBankStateBlock_Set(&blk, 0, &s2);
-    ok = ok && (blk.b8 == 0) && (blk.d12f8 == 0);
-    if(ok) printf("OK_00b50c60\n"); else printf("FAIL\n");
-    return ok?0:1;
+static void CheckLog(const char* expected, int line)
+{
+    if (std::strcmp(g_log, expected) != 0) { ++g_bad; std::printf("line %d: calls\n  are  %s\n  want %s\n", line, g_log, expected); }
+    ClearLog();
+}
+#define CHECKLOG(s) CheckLog(s, __LINE__)
+template <class T> static T& At(void* block, int offset) { return *(T*)((char*)block + offset); }
+
+#pragma comment(linker, "/alternatename:@SetEffectQuality@12=?SetEffectQuality@CEngineWeatherRenderer@@QAEXABVCEngineVideoOptionsDef@@@Z")
+extern "C" void __fastcall SetEffectQuality(void* self, void*, const void* definition);
+int main()
+{
+    static unsigned char self[0x1300], definition[0x80];
+    std::memset(self, 0x33, sizeof self); std::memset(definition, 0x44, sizeof definition); definition[0x71] = 1; At<float>(definition, 0x74) = 0.75f;
+    SetEffectQuality(self, 0, definition);
+    CHECK(self[8] == 1 && At<float>(self, 0x12F8) == 0.75f && self[7] == 0x33 && self[9] == 0x33 && self[0x12F7] == 0x33 && self[0x12FC] == 0x33);
+    definition[0x71] = 0; At<float>(definition, 0x74) = 0.0f;
+    SetEffectQuality(self, 0, definition);
+    CHECK(self[8] == 0 && At<float>(self, 0x12F8) == 0.0f);
+    if (g_bad) { std::printf("00b50c60 FAIL\n"); return 1; }
+    std::printf("OK_00b50c60\n");
+    return 0;
 }

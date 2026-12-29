@@ -34,6 +34,13 @@ public:
     CVertexBufferWin32* GetBridgeVertexBuffer(unsigned long index) { return BridgeVertexBuffers[index]; }
     void SetBridgeVertexBuffer(unsigned long index, CVertexBufferWin32* buffer) { BridgeVertexBuffers[index] = buffer; }
 #endif
+#ifdef FABLE_RETAIL_CTESSELATIONDATA_POLYCOUNT_ACCESSORS
+    // Opt-in (row 0x00BFD290): ?SetIndexBuffer@CTesselationData@@QAEXPAVCIndexBuffer@@@Z, ?GetBridgePolyCount@..@QAEJK@Z and
+    // ?SetBridgePolyCount@..@QAEXKJ@Z (FableWin.pdb and Ego_d.pdb), inline in retail. No layout change.
+    void SetIndexBuffer(CIndexBuffer* buffer) { IndexBuffer = buffer; }
+    long GetBridgePolyCount(unsigned long index) { return BridgePolyCount[index]; }
+    void SetBridgePolyCount(unsigned long index, long count) { BridgePolyCount[index] = count; }
+#endif
 #ifdef FABLE_RETAIL_CTESSELATIONDATA_GETEDGESTRIP
     // Opt-in (PLAN5 agent A, P4A_C7I; row 0x00BE3910): FableWin.pdb ?GetEdgeStrip@CTesselationData@@QAEPAVCPatchTesselationEdgeStrip@@K@Z
     CPatchTesselationEdgeStrip* GetEdgeStrip(unsigned long index) { return EdgeStrips[index]; }

@@ -1,0 +1,7 @@
+selection	2	2	same
+size	88	88	same
+value	0	0	same
+bytes	c08b6e5268bc14ada4d816a1e22a3b8cbfd9d430	c08b6e5268bc14ada4d816a1e22a3b8cbfd9d430	same
+relocs	1	1	same
+  reloc	+51	type 20	?_M_insert_overflow@?$vector@U?$pair@VC3DBoundingBox@@PAVCWaterPatchMesh@@@std@@V?$allocator@U?$pair@VC3DBoundingBox@@PAVCWaterPatchMesh@@@std@@@2@@std@@IAEXPAU?$pair@VC3DBoundingBox@@PAVCWaterPatchMesh@@@2@ABU32@ABU__false_type@2@I_N@Z
+IDENTICAL

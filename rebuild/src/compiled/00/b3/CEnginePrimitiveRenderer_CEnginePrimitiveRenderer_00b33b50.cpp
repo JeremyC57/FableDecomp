@@ -8,7 +8,7 @@
 //   manager (the converting copy temporary, released after the call); AddPrimitiveManager's landed body defined above the row (VC7.1 then keeps
 //   each temporary's Info in edi across the call, 0x00B3411E); GetMeshBank twice (one load, CSE). FITTED: none.
 //   Globals: NEngineInternal::GPPrimitiveRendererSharedData 0x01436E78 (coordinator / lessons C19 spelling), NEngineInternal::GPPrimitiveTypeInfo
-//   0x01436E84 and g_pEngineDef_01436e20 0x01436E20 (landed bindings; no PDB name found).
+//   0x01436E84 and NEngineInternal::GPEngineDef 0x01436E20.
 #define FABLE_RETAIL_CSHADERBASE_PROTECTED
 #define FABLE_RETAIL_STATICBLOCKS_TEXTURE_HELPERS
 #define FABLE_RETAIL_CENGINEPRIMITIVERENDERER
@@ -75,6 +75,12 @@
 #include "engine/CEnginePrimitiveManagerParticleSpriteTrailGroup.h"
 #include "engine/CEnginePrimitiveManagerParticleGroup.h"
 #include "engine/CEnginePrimitiveManagerParticleDecalGroup.h"
+#include "engine/CEnginePrimitiveManagerWeaponTrails.h"
+#include "engine/CEnginePrimitiveManagerLines.h"
+#include "engine/CEnginePrimitiveGroupManager.h"
+#include "engine/CEnginePrimitiveChangerManager.h"
+#include "engine/CEnginePrimitiveManagerDecal.h"
+#include "engine/CEnginePrimitiveManagerWeatherMask.h"
 #include "engine/CEngineClothRenderer.h"
 #include "engine/CEngineResourceManager.h"
 #include "engine/CShaderResource.h"
@@ -86,82 +92,17 @@
 #include "engine/CEngineDef.h"
 #include "engine/CEnginePrimitiveTypeInfo.h"
 
-// Classes without an engine header (local models, as the landed siblings do): RTTI bases from ghidra_out/rtti_bases.tsv, `new` sizes
-// from the ctor, Ego_r.pdb / FableWin.pdb ctor and override names.
-class CEngineScene : public CBaseClassNonCopyable {      // sizeof 0x5C
-public:
-    CEngineScene(float map_size, unsigned long max_map_levels, float max_primitive_cell_size_ratio, float max_average_primitives_per_cell,
-                 const CCharString& name);               // 0x00B94A80 ??0CEngineScene@@QAE@MKMMABVCCharString@@@Z
-private:
-    unsigned char Unmodeled_0x04[0x5c - 0x04];
-};
+#define FABLE_RETAIL_CENGINESCENE_CTOR
+#include "engine/CEngineScene.h"
+#define FABLE_RETAIL_PROJECT_TEXT_PASS27
+#define FABLE_RETAIL_CENGINEPRIMITIVEMANAGERTEXT_CTOR
+#include "engine/CEnginePrimitiveManagerText.h"
+
+// Local model: CEnginePrimitiveManagerAnimatedMeshes has no engine header. RTTI bases from ghidra_out/rtti_bases.tsv, `new` sizes from the ctor,
+// Ego_r.pdb / FableWin.pdb ctor and override names.
 class CEnginePrimitiveManagerAnimatedMeshes : public CEnginePrimitiveManagerAnimatedMeshesBase {   // sizeof 0x690
 public:
     CEnginePrimitiveManagerAnimatedMeshes(CArray<CEngineScene*>& scenes);   // 0x00BD1EF0
-};
-class CEnginePrimitiveManagerWeaponTrails : public CEnginePrimitiveManager {   // sizeof 0x30
-public:
-    CEnginePrimitiveManagerWeaponTrails(CArray<CEngineScene*>& scenes);   // 0x00BCC5F0
-    virtual ~CEnginePrimitiveManagerWeaponTrails();
-    virtual CEngineInternalPrimitiveBase* CreateInternalPrimitive(EEnginePrimitiveType type);
-    virtual void GetSupportedTypes(CEnginePrimitiveTypeList& types) const;
-    virtual ERendered RenderPrimitive(CEngineInternalPrimitiveBase& prim, EEngineRenderLayer layer, CEngineSubPrimitiveChain& chain);
-private:
-    unsigned char Unmodeled_0xc[0x30 - 0xc];
-};
-class CEnginePrimitiveManagerLines : public CEnginePrimitiveManager {   // sizeof 0x14
-public:
-    CEnginePrimitiveManagerLines(CArray<CEngineScene*>& scenes);   // 0x00BC7E90
-    virtual ~CEnginePrimitiveManagerLines();
-    virtual CEngineInternalPrimitiveBase* CreateInternalPrimitive(EEnginePrimitiveType type);
-    virtual void GetSupportedTypes(CEnginePrimitiveTypeList& types) const;
-    virtual ERendered RenderPrimitive(CEngineInternalPrimitiveBase& prim, EEngineRenderLayer layer, CEngineSubPrimitiveChain& chain);
-private:
-    unsigned char Unmodeled_0xc[0x14 - 0xc];
-};
-class CEnginePrimitiveManagerText : public CEnginePrimitiveManager {   // sizeof 0x2c
-public:
-    CEnginePrimitiveManagerText(CArray<CEngineScene*>& scenes);   // 0x00BC6B50
-    virtual ~CEnginePrimitiveManagerText();
-    virtual CEngineInternalPrimitiveBase* CreateInternalPrimitive(EEnginePrimitiveType type);
-    virtual void GetSupportedTypes(CEnginePrimitiveTypeList& types) const;
-    virtual ERendered RenderPrimitive(CEngineInternalPrimitiveBase& prim, EEngineRenderLayer layer, CEngineSubPrimitiveChain& chain);
-private:
-    unsigned char Unmodeled_0xc[0x2c - 0xc];
-};
-class CEnginePrimitiveGroupManager : public CEnginePrimitiveManagerOcclusionBase {   // sizeof 0x20
-public:
-    CEnginePrimitiveGroupManager(CArray<CEngineScene*>& scenes);   // 0x00BC61F0
-    virtual ~CEnginePrimitiveGroupManager();
-    virtual CEngineInternalPrimitiveBase* CreateInternalPrimitive(EEnginePrimitiveType type);
-    virtual void GetSupportedTypes(CEnginePrimitiveTypeList& types) const;
-    virtual ERendered RenderPrimitive(CEngineInternalPrimitiveBase& prim, EEngineRenderLayer layer, CEngineSubPrimitiveChain& chain);
-};
-class CEnginePrimitiveChangerManager : public CEnginePrimitiveManager {   // sizeof 0xc
-public:
-    CEnginePrimitiveChangerManager(CArray<CEngineScene*>& scenes);   // 0x00BC5570
-    virtual ~CEnginePrimitiveChangerManager();
-    virtual CEngineInternalPrimitiveBase* CreateInternalPrimitive(EEnginePrimitiveType type);
-    virtual void GetSupportedTypes(CEnginePrimitiveTypeList& types) const;
-    virtual ERendered RenderPrimitive(CEngineInternalPrimitiveBase& prim, EEngineRenderLayer layer, CEngineSubPrimitiveChain& chain);
-};
-class CEnginePrimitiveManagerDecal : public CEnginePrimitiveManager {   // sizeof 0x124
-public:
-    CEnginePrimitiveManagerDecal(CArray<CEngineScene*>& scenes);   // 0x00BBA480
-    virtual ~CEnginePrimitiveManagerDecal();
-    virtual CEngineInternalPrimitiveBase* CreateInternalPrimitive(EEnginePrimitiveType type);
-    virtual void GetSupportedTypes(CEnginePrimitiveTypeList& types) const;
-    virtual ERendered RenderPrimitive(CEngineInternalPrimitiveBase& prim, EEngineRenderLayer layer, CEngineSubPrimitiveChain& chain);
-private:
-    unsigned char Unmodeled_0xc[0x124 - 0xc];
-};
-class CEnginePrimitiveManagerWeatherMask : public CEnginePrimitiveManager {   // sizeof 0xc
-public:
-    CEnginePrimitiveManagerWeatherMask(CArray<CEngineScene*>& scenes);   // 0x00BB6A30
-    virtual ~CEnginePrimitiveManagerWeatherMask();
-    virtual CEngineInternalPrimitiveBase* CreateInternalPrimitive(EEnginePrimitiveType type);
-    virtual void GetSupportedTypes(CEnginePrimitiveTypeList& types) const;
-    virtual ERendered RenderPrimitive(CEngineInternalPrimitiveBase& prim, EEngineRenderLayer layer, CEngineSubPrimitiveChain& chain);
 };
 
 namespace NEngineInternal {
@@ -169,10 +110,10 @@ extern CShaderRenderManager* GPShaderRenderManager;                     // 0x014
 extern CDisplayManager* GPDisplayManager;                               // 0x01436E1C
 extern CEngineSubPrimitiveRenderer* GPSubPrimitiveRenderer;             // 0x01436E74
 extern CEnginePrimitiveRendererSharedData* GPPrimitiveRendererSharedData;   // 0x01436E78
-extern CEnginePrimitiveTypeInfo* GPPrimitiveTypeInfo;                   // 0x01436E84 (landed binding)
+extern CEnginePrimitiveTypeInfo* GPPrimitiveTypeInfo;                   // 0x01436E84
 extern CEngineResourceManager* GPResourceManager;                       // 0x01436E98
 }
-extern const CEngineDef* g_pEngineDef_01436e20;                         // 0x01436E20 (no PDB name found; landed binding)
+class CEngineDef; namespace NEngineInternal { extern const CEngineDef* GPEngineDef; }                         // 0x01436E20
 
 // Same-TU callee defined above the row (retail 0x00B33AE0, the landed body's text on the shared headers): VC7.1 sees it does not
 // write through its argument, so each AddPrimitiveManager temporary's Info stays in a register across the call (0x00B3411E).
@@ -312,8 +253,8 @@ CEnginePrimitiveRenderer::CEnginePrimitiveRenderer()
     RepeatedMeshDrawDistanceFactor = 1.0f;
     ZSpriteDrawDistanceFactor = 1.0f;
     MinimumZSpriteAsMeshDistance = 0.0f;
-    LODErrorTolerance = g_pEngineDef_01436e20->LODErrorTolerance;
-    CharacterLODErrorTolerance = g_pEngineDef_01436e20->CharacterLODErrorTolerance;
+    LODErrorTolerance = NEngineInternal::GPEngineDef->LODErrorTolerance;
+    CharacterLODErrorTolerance = NEngineInternal::GPEngineDef->CharacterLODErrorTolerance;
     MipmapQuality = 1.0f;
     MipmapSizeMultiplier = 0.0f;
     PreloadMipmapTolerance = 0;

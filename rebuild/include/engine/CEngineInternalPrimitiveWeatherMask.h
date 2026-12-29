@@ -11,6 +11,10 @@ class CEngineInternalPrimitiveWeatherMask : public CEngineInternalPrimitiveBase 
 public:
     CEngineInternalPrimitiveWeatherMask() : CEngineInternalPrimitiveBase(0x1f, 0x200000) { }          // expanded in 0x00BB6A50
     virtual void Update(const CEnginePrimitive&, unsigned long);   // slot 5 0x00BB6980
+#ifdef FABLE_RETAIL_CENGINEINTERNALPRIMITIVEWEATHERMASK_FRIEND
+    // Opt-in (row 0x00BB6B50): the manager's RenderSubPrimitive reads the members in place; no PDB has a reader for them. No layout change.
+    friend class CEnginePrimitiveManagerWeatherMask;
+#endif
 private:
     C3DBoundingSphere         BSphere;                     // +0x48
     C3DBoundingBox            BBox;                        // +0x58
@@ -18,5 +22,5 @@ private:
     float                     Scale;                       // +0xa0
     unsigned long             Flags;                       // +0xa4
 };
-FABLE_STATIC_ASSERT(sizeof(CEngineInternalPrimitiveWeatherMask) == 0xa8);
+FABLE_STATIC_ASSERT_AT(21, sizeof(CEngineInternalPrimitiveWeatherMask) == 0xa8);
 #endif // FABLE_ENGINE_CENGINEINTERNALPRIMITIVEWEATHERMASK_H

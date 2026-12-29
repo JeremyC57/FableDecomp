@@ -92,7 +92,12 @@ public:
 public:
     void LoadNonPatchData(CMemoryDataInputStream &, CMemoryDataInputStream &);
 public:
+#ifdef FABLE_RETAIL_CENGINEWATERRENDERER_ADDFOREGROUNDWATERPATCH
+    // Opt-in (row 0x00BF44A0): the parameter as in FableWin.pdb, ?AddForegroundWaterPatchToRenderList@CEngineWaterRenderer@@QAEXQAVCWaterPatchMesh@@AAVC3DBoundingBox@@@Z.
+    void AddForegroundWaterPatchToRenderList(CWaterPatchMesh * const, C3DBoundingBox &);
+#else
     void AddForegroundWaterPatchToRenderList(CWaterPatchMesh *, C3DBoundingBox &);
+#endif
 public:
     void AddMidgroundSeaPatchToRenderList(CEngineWaterBackgroundSubPatch *, bool);
 public:

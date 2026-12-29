@@ -1,59 +1,54 @@
-// Behaviour test for CEngine::RenderColorFilteredQuad @ 0x00B25C00
+// Behaviour test for 0x00B25C00 CEngine::RenderColorFilteredQuad(float, float, const C4DVector&, float, float, CTexture*), linked with the object of the row.
+// the quad is drawn by the colour filter inside a capture block of the render states, with constant layout 3; the old
+// layout comes back behind it.
+// The row's function and its callees are bound by their decorated names; the callees stand here and write down their calls.
 #include <cstdio>
-class CTexture { public: int id; };
-class C4DVector { public: float X, Y, Z, W; };
-struct CStateInfo { int dummy; };
-struct CStateStackElement { CStateInfo* State; unsigned int Value; };
-static int g_log[16]; static int g_logCount = 0;
-class CRenderStateManager { public:
-    CStateStackElement StateStack[16];
-    long StateStackSize;
-    unsigned int CurrentBookmarkMask;
-    CStateInfo BookmarkDummyState;
-    void CreateCaptureBlock() { long& size = StateStackSize; StateStack[size].State = &BookmarkDummyState; ++size; CurrentBookmarkMask <<= 1; }
-    void RestoreCaptureBlock() { --StateStackSize; CurrentBookmarkMask >>= 1; g_log[g_logCount++] = 9; }
-};
-static CRenderStateManager g_manager;
-CRenderStateManager* g_pRenderStateManager = &g_manager;
-class CShaderRenderManager { public:
-    long m_vertexShaderConstantLayout;
-    void SetVertexShaderConstantLayout(long layout) { m_vertexShaderConstantLayout = layout; g_log[g_logCount++] = (int)layout; }
-};
-CShaderRenderManager g_ShaderRenderManager;
-class CEngineScreenEffectColourFilter { public:
-    float m_x; const C4DVector* m_colour; CTexture* m_texture; long m_layoutSeen;
-    void RenderColorFilteredQuad(float x, float, const C4DVector& colour, float, float, CTexture* texture)
-    { m_x = x; m_colour = &colour; m_texture = texture; m_layoutSeen = g_ShaderRenderManager.m_vertexShaderConstantLayout; g_log[g_logCount++] = 7; }
-};
-static CEngineScreenEffectColourFilter g_filter;
-CEngineScreenEffectColourFilter* g_pScreenEffectColourFilter = &g_filter;
-class CEngine { public:
-    int m_defaults;
-    void SetDefaultRenderStates() { ++m_defaults; g_log[g_logCount++] = 1; }
-    void RenderColorFilteredQuad(float x, float y, const C4DVector& colour, float width, float height, CTexture* texture)
-    {
-        g_pRenderStateManager->CreateCaptureBlock();
-        SetDefaultRenderStates();
-        long layout = g_ShaderRenderManager.m_vertexShaderConstantLayout;
-        g_ShaderRenderManager.SetVertexShaderConstantLayout(3);
-        g_pScreenEffectColourFilter->RenderColorFilteredQuad(x, y, colour, width, height, texture);
-        g_ShaderRenderManager.SetVertexShaderConstantLayout(layout);
-        g_pRenderStateManager->RestoreCaptureBlock();
-    }
-};
+#include <cstdlib>
+#include <cstring>
+#include <cstdarg>
+#include <new>
+
+static int g_bad = 0; static char g_log[8192]; static int g_logLength = 0;
+#define CHECK(c) do { if (!(c)) { ++g_bad; std::printf("line %d: %s\n", __LINE__, #c); } } while (0)
+static void ClearLog() { g_logLength = 0; g_log[0] = 0; }
+static void Log(const char* format, ...)
+{
+    va_list list; va_start(list, format);
+    if (g_logLength < 7900) g_logLength += vsprintf(g_log + g_logLength, format, list);
+    va_end(list);
+}
+static void CheckLog(const char* expected, int line)
+{
+    if (std::strcmp(g_log, expected) != 0) { ++g_bad; std::printf("line %d: calls\n  are  %s\n  want %s\n", line, g_log, expected); }
+    ClearLog();
+}
+#define CHECKLOG(s) CheckLog(s, __LINE__)
+template <class T> static T& At(void* block, int offset) { return *(T*)((char*)block + offset); }
+
+#pragma comment(linker, "/alternatename:@RenderColorFilteredQuad@32=?RenderColorFilteredQuad@CEngine@@UAEXMMABVC4DVector@@MMPAVCTexture@@@Z")
+#pragma comment(linker, "/alternatename:?RestoreCaptureBlock@CRenderStateManager@@QAEXXZ=@RestoreCaptureBlock@4")
+#pragma comment(linker, "/alternatename:?SetVertexShaderConstantLayout@CShaderRenderManager@@QAEXJ@Z=@SetVertexShaderConstantLayout@12")
+#pragma comment(linker, "/alternatename:?SetDefaultRenderStates@CEngine@@AAEXXZ=@SetDefaultRenderStates@4")
+#pragma comment(linker, "/alternatename:?RenderColorFilteredQuad@CEngineScreenEffectColourFilter@@QAEXMMABVC4DVector@@MMPAVCTexture@@@Z=@FilterRenderQuad@32")
+#pragma comment(linker, "/alternatename:?SingletonInstance@CShaderRenderManager@@0V1@A=_g_shaders")
+#pragma comment(linker, "/alternatename:?StateManager@CRenderStateCaptureBlock@@0PAVCRenderStateManager@@A=_g_states")
+#pragma comment(linker, "/alternatename:?GPScreenEffectColourFilter@NEngineInternal@@3PAVCEngineScreenEffectColourFilter@@A=_g_filter")
+extern "C" void __fastcall RenderColorFilteredQuad(void* self, void*, float x, float y, const void* colour, float width, float height, void* texture);
+static char g_manager[0x3A40]; extern "C" { char g_shaders[0x2000]; void* g_states = g_manager; void* g_filter = (void*)6; }
+extern "C" void __fastcall RestoreCaptureBlock(void* self) { CHECK(self == g_manager); Log("restore%d:%d ", At<long>(g_manager, 0x2808), At<long>(g_manager, 0x2814)); }
+extern "C" void __fastcall SetVertexShaderConstantLayout(void* self, void*, long layout) { CHECK(self == g_shaders); Log("layout%d ", layout); At<long>(g_shaders, 8) = layout; }
+extern "C" void __fastcall SetDefaultRenderStates(void* self) { Log("defaults%d:%d ", self, At<long>(g_manager, 0x2808)); }
+extern "C" void __fastcall FilterRenderQuad(void* self, void*, float x, float y, const void* colour, float width, float height, void* texture)
+{
+    Log("quad%d:%d:%d:%d:%d:%d:%d ", self, (int)(2 * x), (int)(2 * y), colour, (int)(2 * width), (int)(2 * height), texture);
+}
 int main()
 {
-    g_manager.StateStackSize = 2; g_manager.CurrentBookmarkMask = 1;
-    g_ShaderRenderManager.m_vertexShaderConstantLayout = 5;
-    CEngine e; e.m_defaults = 0;
-    C4DVector c = { 1, 0, 0, 1 }; CTexture t = { 4 };
-    e.RenderColorFilteredQuad(2.5f, 3.5f, c, 10, 20, &t);
-    if (g_manager.StateStack[2].State != &g_manager.BookmarkDummyState || g_manager.StateStackSize != 2 || g_manager.CurrentBookmarkMask != 1 ||
-        g_filter.m_x != 2.5f || g_filter.m_colour != &c || g_filter.m_texture != &t || g_filter.m_layoutSeen != 3 ||
-        g_ShaderRenderManager.m_vertexShaderConstantLayout != 5 || g_logCount != 5 || g_log[0] != 1 || g_log[1] != 3 || g_log[2] != 7 ||
-        g_log[3] != 5 || g_log[4] != 9) {
-        std::printf("00b25c00_TEST FAIL\n"); return 1;
-    }
+    std::memset(g_manager, 0x11, sizeof g_manager); At<long>(g_manager, 0x2808) = 2; At<long>(g_manager, 0x2814) = 5; At<long>(g_shaders, 8) = 9;
+    RenderColorFilteredQuad((void*)4, 0, 1.5f, 2.5f, (void*)77, 3.5f, 4.5f, (void*)88);
+    CHECKLOG("defaults4:3 layout3 quad6:3:5:77:7:9:88 layout9 restore3:10 ");
+    CHECK(At<void*>(g_manager, 8 + 2 * 8) == g_manager + 0x3A24 && At<long>(g_manager, 8 + 2 * 8 + 4) == 0x11111111 && At<long>(g_manager, 8 + 8) == 0x11111111 && At<long>(g_manager, 0x280C) == 0x11111111);
+    if (g_bad) { std::printf("00b25c00 FAIL\n"); return 1; }
     std::printf("00b25c00_TEST PASS\n");
     return 0;
 }

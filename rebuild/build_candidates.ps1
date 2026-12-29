@@ -42778,7 +42778,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00b50c60'
-        Module = 'CShaderBankStateBlock'
+        Module = 'CEngineWeatherRenderer'
         Source = '00/b5/CShaderBankStateBlock_Set_00b50c60.cpp'
         TestSource = '00/b5/CShaderBankStateBlock_Set_00b50c60_test.cpp'
         PassPattern = 'OK_00b50c60'
@@ -166992,7 +166992,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00bf5ea0'
-        Module = 'std::vector<CWaterPatchMesh*>'
+        Module = 'CArray'
         Source = '00/bf/global_PushBackdword00bf5ea0_00bf5ea0.cpp'
         TestSource = '00/bf/global_PushBackdword00bf5ea0_00bf5ea0_test.cpp'
         PassPattern = '00bf5ea0_TEST PASS'
@@ -240502,7 +240502,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00b9de90'
-        Module = 'CEngineInternalPrimitiveStaticMesh_Methods'
+        Module = 'CEngineInternalPrimitiveStaticMesh'
         Source = '00/b9/CEngineInternalPrimitiveStaticMeshMethods_InitialiseSimulation_00b9de90.cpp'
         TestSource = '00/b9/CEngineInternalPrimitiveStaticMeshMethods_InitialiseSimulation_00b9de90_test.cpp'
         PassPattern = '00b9de90_TEST PASS'

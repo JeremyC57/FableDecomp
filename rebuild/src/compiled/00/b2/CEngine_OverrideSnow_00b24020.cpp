@@ -7,21 +7,17 @@
 //   ?OverrideSnow@CEngine@@UAEXM@Z (the virtual CIEngine method, `this` never read).
 // Callee: CEngineWeatherRenderer::OverrideSnow @ 0x00B50F40, Ego_r + FableWin ?OverrideSnow@CEngineWeatherRenderer@@QAEXM@Z;
 //   its `ret 4h` pops the same 1 stack argument, so VC7.1 passes them through untouched and tail-jumps.
-// Global: the engine component pointer 0x01436E44 (CEngineWeatherRenderer*) under its landed spelling g_pEngineWeatherRenderer; it has no PDB data symbol
-//   (CEngine::AddEngineComponent<T>(T*, T*&, unsigned char) publishes each component into its own global).
-// Shape: a virtual member of a local CEngine model: the shared engine/CEngine.h carries the vptr as a data member, so it cannot
-//   declare the CIEngine virtual (same model as the landed siblings 0x00B239C0 / 0x00B23CB0 / 0x00B25D20).
+// Global: ?GPWeatherRenderer@NEngineInternal@@3PAVCEngineWeatherRenderer@@A 0x01436E44 (Ego_d.pdb).
+#define FABLE_RETAIL_CENGINE
+#define FABLE_RETAIL_CENGINE_OVERRIDES
+#include "engine/CEngineInterpolationInfo.h"
+#include "engine/CEngine.h"
+#define FABLE_RETAIL_CENGINEWEATHERRENDERER_OVERRIDEWEATHER
+#include "engine/CEngineWeatherRenderer.h"
 
-class CEngineWeatherRenderer { public:
-    void OverrideSnow(float amount);   // 0x00B50F40
-};
-extern CEngineWeatherRenderer* g_pEngineWeatherRenderer;   // 0x01436E44
-
-class CEngine { public:                      // vtable 0x012A0F3C, slot 81
-    virtual void OverrideSnow(float amount);
-};
+namespace NEngineInternal { extern CEngineWeatherRenderer* GPWeatherRenderer; }   // 0x01436E44
 
 void CEngine::OverrideSnow(float amount)
 {
-    g_pEngineWeatherRenderer->OverrideSnow(amount);
+    NEngineInternal::GPWeatherRenderer->OverrideSnow(amount);
 }

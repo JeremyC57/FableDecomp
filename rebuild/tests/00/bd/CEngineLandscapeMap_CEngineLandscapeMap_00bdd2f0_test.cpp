@@ -1,191 +1,72 @@
-#include <stdio.h>
-#include <string.h>
+// Behaviour test for 0x00BDD2F0 CEngineLandscapeMap::CEngineLandscapeMap(const CEngineMap*, long), linked with the object of the row.
+// the palette stands over the first graphic bank, the grid counts patches of 16 units, all else is empty.
+// The row's function and its callees are bound by their decorated names; the callees stand here and write down their calls.
+#include <cstdio>
+#include <cstdlib>
+#include <cstring>
+#include <cstdarg>
 #include <new>
-// CEngineLandscapeMap::CEngineLandscapeMap(CEngineMap* map, long creationFlags) -- landscape map over an engine map: the texture palette over the engine's graphic bank, the patch grid size from the map's dimensions in 16-unit patches, everything else cleared (the map-file entry is explicitly released empty)
-// Leaf: ??0CEngineLandscapeMap
-// Retail: Fable.exe (TLC, VC7.1) function @ 0x00BDD2F0, length 169 bytes (ret 8). Vtable 0x012A7D6C (RTTI CEngineLandscapeMap).
-// Callees: CEngineTexturePalette::CEngineTexturePalette(CGraphicDataBank*, bool, unsigned long) 0x00BF90A0 (landed), the
-// count block's destroy function (through its +4 pointer) and operator delete 0x00BFE9BC for the inline counted-pointer release.
-// Globals: the engine 0x01436E98 (graphic bank +0x954), the render settings 0x01436E20 (+0x78).
-// Layout (retail = PDB; the palette is the 0x18-byte retail CEngineTexturePalette): PatchTree +4, Patches +8,
-// PatchGridWidth +0xC, PatchGridHeight +0x10, Map +0x14, MapFileEntry +0x18 (object, count block +0x1C), FileBlockManager +0x20,
-// MapFileHeader +0x24 (PatchesFilePointer +0x2C, PatchTreeFileBlockPos +0x30, PatchTreeFileBlockSize +0x34),
-// LoadingPatches +0x38, TexturePalette +0x40, CreationFlags +0x58, MemoryFreeingLocked +0x5C, IsDynamic +0x5D,
-// PatchTreeBaseLoading +0x5E.
-// Shape: one zero register (ebx) for every clear; the width is an unsigned shift of the map's field, the height a signed divide
-// (`cdq ; and edx,0Fh ; add ; sar`) of the Y of a local {width, height} pair (the aggregate hides the zero-extension's range
-// from VC7.1, so it cannot fold the divide to `shr`); the counted-pointer clear re-reads the block after the decrement and stores the count word before
-// the object word.
-class CGraphicDataBank;
-class CLandscapeBackgroundTreeNode;
-class CEngineLandscapePatch;
-class CEngineStaticMapFileBlockManager;
 
-class CEngineMap { public:
-    unsigned char  _pad0[0x5c];
-    unsigned short Width;                       // +0x5c
-    unsigned short Height;                      // +0x5e
-};
-
-struct CVector2i { long X, Y; CVector2i() { } CVector2i(long x, long y) : X(x), Y(y) { } };
-static inline long MapUnitsToPatches(long units) { return units / 16; }
-
-struct CEngineGlobal_01436e98 {
-    unsigned char     _pad0[0x954];
-    CGraphicDataBank* GraphicBank;              // +0x954
-};
-extern CEngineGlobal_01436e98* g_pEngine_01436e98;   // 0x01436E98
-struct SRenderSettings_01436e20 {
-    unsigned char _pad0[0x78];
-    unsigned long TexturePaletteDefault;        // +0x78
-};
-extern SRenderSettings_01436e20* g_pRenderSettings_01436e20;   // 0x01436E20
-
-struct SCountBlock {
-    long  m_references;                         // +0
-    void (__fastcall* m_pfnDestroy)(void*);     // +4
-    void* m_pObject;                            // +8
-};
-struct CCountedPointer {
-    void*        m_pObject;                     // +0
-    SCountBlock* m_pCount;                      // +4
-    CCountedPointer() : m_pObject(0), m_pCount(0) { }
-    void Clear()
-    {
-        if (m_pCount) {
-            --m_pCount->m_references;
-            if (m_pCount->m_references == 0) {
-                m_pCount->m_pfnDestroy(m_pCount->m_pObject);
-                delete m_pCount;
-            }
-        }
-        m_pCount = 0;
-        m_pObject = 0;
-    }
-};
-
-struct CMapFileHeader {
-    long TexturePaletteFilePointer;             // +0x00
-    long TexturePaletteSize;                    // +0x04
-    long PatchesFilePointer;                    // +0x08
-    long PatchTreeFileBlockPos;                 // +0x0c
-    long PatchTreeFileBlockSize;                // +0x10
-};
-
-class CEngineTexturePalette {                   // retail 0x18 bytes
-public:
-    unsigned char _body[0x18];
-    CEngineTexturePalette(CGraphicDataBank* bank, bool retailVersion, unsigned long defaultIndex);   // 0x00BF90A0
-};
-
-class CEngineLandscapeMap {
-public:
-    virtual ~CEngineLandscapeMap();
-    CLandscapeBackgroundTreeNode*     PatchTree;           // +0x04
-    CEngineLandscapePatch*            Patches;             // +0x08
-    long                              PatchGridWidth;      // +0x0c
-    long                              PatchGridHeight;     // +0x10
-    CEngineMap*                       Map;                 // +0x14
-    CCountedPointer                   MapFileEntry;        // +0x18
-    CEngineStaticMapFileBlockManager* FileBlockManager;    // +0x20
-    CMapFileHeader                    MapFileHeader;       // +0x24
-    CCountedPointer                   LoadingPatches;      // +0x38
-    CEngineTexturePalette             TexturePalette;      // +0x40
-    long                              CreationFlags;       // +0x58
-    bool                              MemoryFreeingLocked; // +0x5c
-    bool                              IsDynamic;           // +0x5d
-    bool                              PatchTreeBaseLoading;// +0x5e
-    CEngineLandscapeMap(CEngineMap* map, long creationFlags);
-};
-
-CEngineLandscapeMap::CEngineLandscapeMap(CEngineMap* map, long creationFlags)
-    : TexturePalette(g_pEngine_01436e98->GraphicBank, false, g_pRenderSettings_01436e20->TexturePaletteDefault),
-      CreationFlags(creationFlags)
+static int g_bad = 0; static char g_log[8192]; static int g_logLength = 0;
+#define CHECK(c) do { if (!(c)) { ++g_bad; std::printf("line %d: %s\n", __LINE__, #c); } } while (0)
+static void ClearLog() { g_logLength = 0; g_log[0] = 0; }
+static void Log(const char* format, ...)
 {
-    Map = map;
-    CVector2i size(map->Width, map->Height);
-    PatchGridWidth = map->Width >> 4;
-    PatchGridHeight = MapUnitsToPatches(size.Y);
-    Patches = 0;
-    PatchTree = 0;
-    PatchTreeBaseLoading = false;
-    FileBlockManager = 0;
-    MapFileHeader.PatchesFilePointer = 0;
-    MapFileHeader.PatchTreeFileBlockPos = 0;
-    MapFileHeader.PatchTreeFileBlockSize = 0;
-    MapFileEntry.Clear();
-    IsDynamic = false;
-    MemoryFreeingLocked = false;
+    va_list list; va_start(list, format);
+    if (g_logLength < 7900) g_logLength += vsprintf(g_log + g_logLength, format, list);
+    va_end(list);
 }
-
-// ---- test stubs ----
-static int g_fail = 0, g_paletteCalls = 0, g_destroyCalls = 0;
-static CGraphicDataBank* g_paletteBank = 0;
-static bool g_paletteRetail = true;
-static unsigned long g_paletteDefault = 0;
-static void* g_destroyed = 0;
-static SCountBlock* g_inject = 0;   // the palette constructor (an opaque call) hands the map-file entry a live block
-static void check(int ok, const char* what) { if (!ok) { printf("FAIL %s\n", what); g_fail = 1; } }
-
-static CEngineGlobal_01436e98 s_engine;
-static SRenderSettings_01436e20 s_render;
-CEngineGlobal_01436e98* g_pEngine_01436e98 = &s_engine;
-SRenderSettings_01436e20* g_pRenderSettings_01436e20 = &s_render;
-CEngineTexturePalette::CEngineTexturePalette(CGraphicDataBank* bank, bool retailVersion, unsigned long defaultIndex)
+static void CheckLog(const char* expected, int line)
 {
-    ++g_paletteCalls; g_paletteBank = bank; g_paletteRetail = retailVersion; g_paletteDefault = defaultIndex;
-    if (g_inject) {
-        CEngineLandscapeMap* owner = (CEngineLandscapeMap*)((unsigned char*)this - 0x40);
-        owner->MapFileEntry.m_pObject = g_inject->m_pObject;
-        owner->MapFileEntry.m_pCount = g_inject;
-    }
+    if (std::strcmp(g_log, expected) != 0) { ++g_bad; std::printf("line %d: calls\n  are  %s\n  want %s\n", line, g_log, expected); }
+    ClearLog();
 }
-CEngineLandscapeMap::~CEngineLandscapeMap() { }
-static void __fastcall DestroyThing(void* p) { ++g_destroyCalls; g_destroyed = p; }
+#define CHECKLOG(s) CheckLog(s, __LINE__)
+template <class T> static T& At(void* block, int offset) { return *(T*)((char*)block + offset); }
 
-static void Run(unsigned short width, unsigned short height, long expectW, long expectH, long refs, int expectDestroy)
+#pragma comment(linker, "/alternatename:@Construct@16=??0CEngineLandscapeMap@@QAE@PBVCEngineMap@@J@Z")
+#pragma comment(linker, "/alternatename:??0CEngineTexturePalette@@QAE@PBVCGraphicDataBank@@_NK@Z=@ConstructPalette@20")
+#pragma comment(linker, "/alternatename:?GPResourceManager@NEngineInternal@@3PAVCEngineResourceManager@@A=_g_resources")
+#pragma comment(linker, "/alternatename:?GPEngineDef@NEngineInternal@@3PBVCEngineDef@@B=_g_definition")
+extern "C" void __cdecl Unused() { std::printf("a call that does not belong here\n"); std::exit(1); }
+#pragma comment(linker, "/alternatename:?Verify@CMovableResource@@UBEKXZ=_Unused")
+#pragma comment(linker, "/alternatename:?CanRelocateData@CMovableResource@@UBE_NJ@Z=_Unused")
+#pragma comment(linker, "/alternatename:??1CCharString@@QAE@XZ=_Unused")
+#pragma comment(linker, "/alternatename:?CanRelocateData@CEngineLandscapeMap@@EBE_NJ@Z=_Unused")
+#pragma comment(linker, "/alternatename:?RelocateData@CEngineLandscapeMap@@EAEXJPAX0J@Z=_Unused")
+#pragma comment(linker, "/alternatename:??1CEngineLandscapeMap@@UAE@XZ=_Unused")
+struct CInfo { long RefCount; void (__fastcall *DeleteFunc)(void* data); void* Data; };
+static int g_deleted[2]; static void* g_lastDeleted; static void* g_lastFreed;
+void __cdecl operator delete(void* block) { ++g_deleted[1]; g_lastFreed = block; std::free(block); }
+static void __fastcall DeleteData(void* data) { ++g_deleted[0]; g_lastDeleted = data; }
+static CInfo* NewInfo(long references, void* data) { CInfo* info = (CInfo*)std::malloc(sizeof(CInfo)); info->RefCount = references; info->DeleteFunc = DeleteData; info->Data = data; return info; }
+extern "C" void* __fastcall Construct(void* self, void*, const void* map, long flags);
+static char g_resourceData[0x960], g_definitionData[0x80], g_self[0x64]; static CInfo* g_info; extern "C" { void *g_resources = g_resourceData, *g_definition = g_definitionData; }
+extern "C" void* __fastcall ConstructPalette(void* self, void*, const void* bank, bool retail, unsigned long texture)
 {
-    static unsigned char buf[sizeof(CEngineLandscapeMap)];
-    memset(buf, 0xAB, sizeof(buf));
-    CEngineLandscapeMap* pre = (CEngineLandscapeMap*)buf;
-    SCountBlock* block = new SCountBlock;   // freed by the constructor on its last reference
-    block->m_references = refs; block->m_pfnDestroy = DestroyThing; block->m_pObject = (void*)0x1234;
-    (void)pre;
-    g_inject = block;
-    CEngineMap map; memset(&map, 0, sizeof(map));
-    map.Width = width; map.Height = height;
-    g_destroyCalls = 0; g_destroyed = 0;
-    CEngineLandscapeMap* m = new (buf) CEngineLandscapeMap(&map, 0x55);
-    char what[96];
-    _snprintf(what, sizeof(what), "grid %u x %u -> %ld x %ld", width, height, m->PatchGridWidth, m->PatchGridHeight);
-    check(m->PatchGridWidth == expectW && m->PatchGridHeight == expectH, what);
-    check(m->Map == &map && m->CreationFlags == 0x55, "map / flags");
-    check(m->Patches == 0 && m->PatchTree == 0 && m->FileBlockManager == 0, "pointers cleared");
-    check(m->MapFileHeader.PatchesFilePointer == 0 && m->MapFileHeader.PatchTreeFileBlockPos == 0
-          && m->MapFileHeader.PatchTreeFileBlockSize == 0, "header cleared");
-    check(m->MapFileEntry.m_pObject == 0 && m->MapFileEntry.m_pCount == 0, "entry cleared");
-    check(!m->IsDynamic && !m->MemoryFreeingLocked && !m->PatchTreeBaseLoading, "flags cleared");
-    check(g_destroyCalls == expectDestroy, "destroy count");
-    if (expectDestroy) check(g_destroyed == (void*)0x1234, "destroyed object");
-    else { check(block->m_references == refs - 1, "refs decremented"); delete block; }
+    CHECK(self == g_self + 0x40 && At<long>(g_self, 0x18) == 0 && At<long>(g_self, 0x1C) == 0 && At<long>(g_self, 0x38) == 0 && At<long>(g_self, 0x3C) == 0);
+    Log("palette%d:%d:%d ", bank, retail, texture); At<CInfo*>(g_self, 0x1C) = g_info; At<long>(g_self, 0x18) = 77; return self;     // g_info: a file entry that the constructor has to let go
 }
-
+static void Run(unsigned short width, unsigned short height, long flags)
+{
+    static char map[0x80]; std::memset(map, 0x77, sizeof map); At<unsigned short>(map, 0x5C) = width; At<unsigned short>(map, 0x5E) = height;
+    std::memset(g_self, 0xCC, sizeof g_self); g_deleted[0] = g_deleted[1] = 0;
+    CHECK(Construct(g_self, 0, map, flags) == g_self);
+    CHECKLOG("palette31:0:32 ");
+    CHECK(At<void*>(g_self, 0x14) == map && At<long>(g_self, 0x58) == flags && At<long>(g_self, 0xC) == width / 16 && At<long>(g_self, 0x10) == height / 16);
+    CHECK(At<long>(g_self, 4) == 0 && At<long>(g_self, 8) == 0 && At<long>(g_self, 0x18) == 0 && At<long>(g_self, 0x1C) == 0 && At<long>(g_self, 0x20) == 0);
+    CHECK(At<long>(g_self, 0x2C) == 0 && At<long>(g_self, 0x30) == 0 && At<long>(g_self, 0x34) == 0 && At<long>(g_self, 0x38) == 0 && At<long>(g_self, 0x3C) == 0);
+    CHECK(At<long>(g_self, 0x24) == (long)0xCCCCCCCC && At<long>(g_self, 0x28) == (long)0xCCCCCCCC && At<long>(g_self, 0x54) == (long)0xCCCCCCCC && At<long>(g_self, 0x5C) == (long)0xCC000000 && At<long>(g_self, 0x60) == (long)0xCCCCCCCC);
+    CHECK(At<void*>(g_self, 0) != 0 && At<long>(g_self, 0) != (long)0xCCCCCCCC);
+}
 int main()
 {
-    s_engine.GraphicBank = (CGraphicDataBank*)0x7777;
-    s_render.TexturePaletteDefault = 9;
-    Run(0x400, 0x200, 0x40, 0x20, 1, 1);     // last reference: destroyed and freed
-    Run(0x41f, 0xffff, 0x41, 0xfff, 3, 0);   // shared: only decremented; rounding down
-    g_inject = 0;
-    {   // no block at all: the release is skipped
-        CEngineMap map; memset(&map, 0, sizeof(map)); map.Width = 16; map.Height = 15;
-        static unsigned char buf2[sizeof(CEngineLandscapeMap)];
-        g_destroyCalls = 0;
-        CEngineLandscapeMap* m = new (buf2) CEngineLandscapeMap(&map, 0);
-        check(m->PatchGridWidth == 1 && m->PatchGridHeight == 0 && g_destroyCalls == 0 && m->MapFileEntry.m_pCount == 0, "no block");
-    }
-    check(g_paletteCalls == 3 && g_paletteBank == (CGraphicDataBank*)0x7777 && !g_paletteRetail && g_paletteDefault == 9, "palette args");
-    if (g_fail) return 1;
-    puts("00bdd2f0_TEST PASS");
+    At<long>(g_resourceData, 0x954) = 31; At<long>(g_resourceData, 0x950) = 30; At<long>(g_resourceData, 0x958) = 33; At<long>(g_definitionData, 0x78) = 32; At<long>(g_definitionData, 0x7C) = 34;
+    Run(256, 512, 3); Run(0xFFFF, 0x8001, 0x12345678); Run(15, 31, 0); CHECK(g_deleted[0] == 0 && g_deleted[1] == 0);
+    CInfo* info = g_info = NewInfo(2, (void*)81);
+    Run(16, 16, 1); CHECK(info->RefCount == 1 && g_deleted[0] == 0 && g_deleted[1] == 0);
+    Run(16, 16, 1); CHECK(g_deleted[0] == 1 && g_lastDeleted == (void*)81 && g_deleted[1] == 1 && g_lastFreed == info);
+    if (g_bad) { std::printf("00bdd2f0 FAIL\n"); return 1; }
+    std::printf("00bdd2f0_TEST PASS\n");
     return 0;
 }

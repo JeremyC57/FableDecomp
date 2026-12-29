@@ -1,0 +1,4 @@
+LEAFEQ_DATA_ADDEND +0xf6 ?g_renderStateDefault_01396fb8@@3KA 0x01396FB8+0 == ?D3DPolyCullModeTable@CRenderStateManager@@0PAKA 0x01396FB0+8 = 0x01396FB8
+LEAFEQ_DATA_ADDEND +0x20e ?g_renderStateDefault_01396dd0@@3KA 0x01396DD0+0 == ?D3DTextureUVModeTable@CRenderStateManager@@0PAKA 0x01396DC8+8 = 0x01396DD0
+LEAFEQ_DATA_ADDEND +0x279 ?g_renderStateDefault_01396dd0@@3KA 0x01396DD0+0 == ?D3DTextureUVModeTable@CRenderStateManager@@0PAKA 0x01396DC8+8 = 0x01396DD0
+LEAFEQ PASS (1022 bytes, 38 relocations, map 5 lines)
