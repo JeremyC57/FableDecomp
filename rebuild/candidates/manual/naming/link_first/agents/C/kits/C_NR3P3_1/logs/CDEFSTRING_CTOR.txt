@@ -1,0 +1,13 @@
+??0CDefString@@QAE@ABVCCharString@@@Z in the built objects of 0x0086BB60 and 0x00870750 and in the landed objects of 0x004670F5 0x005DB4C0 0x005DB530 0x009ADAE0 0x009ADC90 0x009AE7C0, against Fable.exe 0x005DF530; then a search for calls, jumps and address words to 0x005DF530 (a line for each one found)
+Fable.exe 005df530: 19 bytes, call at +0x9 to 009d5060
+int3 before and after: True
+EQUAL 0086bb60.obj bytes 19 other bytes 0 selection 2 call ?SetString@CDefString@@QAEXABVCCharString@@@Z in Fable.exe 009d5060 home of the name ['009d5060']
+EQUAL 00870750.obj bytes 19 other bytes 0 selection 2 call ?SetString@CDefString@@QAEXABVCCharString@@@Z in Fable.exe 009d5060 home of the name ['009d5060']
+NOT EQUAL 004670f5.obj bytes 21 selection 2 relocations [('0xa', '?SetString@CDefString@@QAEXABVCCharString@@@Z')]
+EQUAL 005db4c0.obj bytes 19 other bytes 0 selection 2 call ?SetString@CDefString@@QAEXABVCCharString@@@Z in Fable.exe 009d5060 home of the name ['009d5060']
+EQUAL 005db530.obj bytes 19 other bytes 0 selection 2 call ?SetString@CDefString@@QAEXABVCCharString@@@Z in Fable.exe 009d5060 home of the name ['009d5060']
+EQUAL 009adae0.obj bytes 19 other bytes 0 selection 2 call ?SetString@CDefString@@QAEXABVCCharString@@@Z in Fable.exe 009d5060 home of the name ['009d5060']
+EQUAL 009adc90.obj bytes 19 other bytes 0 selection 2 call ?SetString@CDefString@@QAEXABVCCharString@@@Z in Fable.exe 009d5060 home of the name ['009d5060']
+EQUAL 009ae7c0.obj bytes 19 other bytes 0 selection 2 call ?SetString@CDefString@@QAEXABVCCharString@@@Z in Fable.exe 009d5060 home of the name ['009d5060']
+objects not equal, calls and jumps: 1
+0x004670F5 (not in the kit) is compiled for size with an EBP frame: 21 bytes, not equal to 0x009D5060 either.
