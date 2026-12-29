@@ -20,3 +20,4 @@ If only the present text gives the bytes: hand in the table of the tries, it is 
 04:18 main: C_WCURE_16 ACCEPTED by C at b30ae91c3b. It lands after C_NMIX_17 (homes of 00e81d10 00e80cd0 00e80cf0); then exekit.sh must end rc 0. No gate now.
 15:36 COORDINATOR: README, part above '## 1': every new inline control with row address and device word in one line (RULES.md, last section; tool/inlpre.py shows what is missing: this kit has some).
 15:46 COORDINATOR: lands after C_NFAULT_1 of the other machine (stored 9728a5add3), which adds the switch FABLE_RETAIL_RANDOMPOPULATIONSIMSCRIPT_REGIONSIM (two declarations) to engine/NScript_CV_RandomPopulationSimScript.h: lay this kit's hunk (the CREATURE switch) on the landed text of C_NFAULT_1; the edits do not touch each other. So: new build (header, README lines on inline controls), new sha.
+15:54 COORDINATOR: C_NFAULT_1 has landed (707dbcc440); C_NMIX_17 is still to come.
