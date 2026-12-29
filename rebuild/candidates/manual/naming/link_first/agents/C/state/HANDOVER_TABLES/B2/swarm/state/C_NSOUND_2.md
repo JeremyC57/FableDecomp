@@ -15,4 +15,9 @@ Against the texts of 06:01: src 00c4bb00 00c4be80 (new rows) 00c47f10 00c48db0 0
 ## Build steps
 Lane on the head with both kits; remake.sh; r9.sh (everything without a build tree but the controls, end word R9DONE); fill.sh; expect_adv.py; fill.sh; rdm.py. Then ticket lane4, run.sh, expect.py, pre2.sh, fin.sh, copiesonly --retail over the 155 rows into logs/retail.tsv, swarm/tool/exekit.sh into logs/exe.txt, readaid, BUILT.tsv, README tokens.
 ## Results on 4c8d6bf941
-RESULTS
+- r16.log, r9_part2.log: 72 of 72 rows and 83 of 83 joined rows EQUAL to Fable.exe, every call target (copiesonly.py --retail); 72 tests PASS; none links without its object; 45 landed tests of unwind rows PASS; the builder's proof of 61 unwind rows: 26 equal as whole objects, the others PASS with the kit's HOME_CHANGE.tsv (ehtry.log, trial objects).
+- 6b PASS, 0 clashes (kitchk.log); class tables PASS, 9 rows (vt6b.sh: with the four slot names that C_NTEXT_10 gives 012b8364); 0 gained copies, 0 wrong access (chkall.log).
+- Controls: 259 of 270 (k1.log), 00c4be80 stores 4 of 4 (k3.log), 00c47f10 again 10 of 12 (k5.log); reasons in the README.
+- Readers 1,652: 58 read another text, all are rows of the kit or join; in 19 names change, no code (readers.log, rdcmp.log).
+- Against FullDecomp-B cbead5f477 plus the two headers of the other kits: 72 of 72 the same objects (headtry.log).
+- namepairs.py: 00c47f10 / 00c628a0 alone (open point 1). twicebody.py: 0.
