@@ -1,0 +1,17 @@
+step4 regrade 62 / 62
+CALLTARGETS C_NR402_3: 1430 references, 0 BAD, 0 BAD VALUE, 10 stand-in, 1 names without home or binding, 0 rows not read, 0 reviewed, 1 funclet rows left out
+ROWDATA C_NR402_3: 54 rows read, 151 things compared, 0 rows differ, 0 not read, 0 without an object, 0 library rows left out
+ownhead C_NR402_3 54 objects
+step5 C_NR402_3 46 rows done
+new-self definers (N4_TOOLS3): 57 landed objects outside the kit define 5 of the 23 new selves (orphan cache census)
+strong-definition pre-check: 46 row objects, 181 self hits compiled, 0 clashes, 6 HEAD debt, 0 with a declared definer (judged by the link), 0 identical copies of a NODUPLICATES home fixed next (STRONGDEF.txt)
+selection-change check (tools02g): 1 symbols an owner now emits pick-any instead of NODUPLICATES, read with the new selves
+new-self check (S2_CST-2): 23 new selves (1 homes define no copy, 0 anonymous-namespace), 1054 candidate objects read (68 landed compiled, 0 not compilable), 56 define the self: 53 identical pick-any copies, 0 T3 pick-any debt, 3 pre-existing outside copies listed (OUTSIDE_COPIES.txt)
+ 
+strongdef exit 0
+SELECTION_CHANGE 00bf5fe0 NODUPLICATES -> ANY NOT STATED (template) ?push_back@?$CArray@U?$pair@VC3DBoundingBox@@PAVCWaterPatchMesh@@@std@@@@QAEXABU?$pair@VC3DBoundingBox@@PAVCWaterPatchMesh@@@std@@@Z
+SELECTION_CHANGE summary: 46 rows measured, 45 unchanged, 1 changed, 0 not measured
+ 
+step6 C_NR402_3: 16 objects with class tables, exit 0
+usedcopies:
+usedcopies exit 0

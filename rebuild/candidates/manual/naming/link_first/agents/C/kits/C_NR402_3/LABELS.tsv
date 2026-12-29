@@ -1,0 +1,12 @@
+address	name	evidence
+00b50c60	CEngineWeatherRenderer::SetEffectQuality	Ego_r.pdb and FableWin.pdb have ?SetEffectQuality@CEngineWeatherRenderer@@QAEXABVCEngineVideoOptionsDef@@@Z
+00b5a0b0	CEngineScreenEffectColourFilter::SetEffectQuality	Ego_r.pdb and FableWin.pdb have ?SetEffectQuality@CEngineScreenEffectColourFilter@@QAEXABVCEngineVideoOptionsDef@@@Z
+00b82330	CEnginePrimitiveSimulationInfo::AddSimulation	Ego_r.pdb and FableWin.pdb have ?AddSimulation@CEnginePrimitiveSimulationInfo@@QAEXKABV?$CCountedPointer@VCEngineSimulationBase@@@@@Z
+00b87680	CEngineScreenEffectDisplacementRenderer::BeginDisplacementRendering	Ego_r.pdb and FableWin.pdb have ?BeginDisplacementRendering@CEngineScreenEffectDisplacementRenderer@@QAE_NXZ
+00b89140	CEngineScreenEffectOutlineGlow::FinishOutlineRendering	Ego_r.pdb and FableWin.pdb have ?FinishOutlineRendering@CEngineScreenEffectOutlineGlow@@QAEXXZ
+00b89a20	CEngineScreenEffectOutlineGlow::BeginOutlineRendering	Ego_r.pdb and FableWin.pdb have ?BeginOutlineRendering@CEngineScreenEffectOutlineGlow@@QAEXXZ
+00b9de90	CEngineInternalPrimitiveStaticMesh::InitialiseSimulation	Ego_r.pdb and FableWin.pdb have ?InitialiseSimulation@CEngineInternalPrimitiveStaticMesh@@QAEXPBVC3DMeshInfo@@ABVC3DMesh2@@@Z
+00bf5ea0	CArray::push_back	FableWin.pdb and Ego_d.pdb have ?push_back@?$CArray@PAVCWaterPatchMesh@@@@QAEXABQAVCWaterPatchMesh@@@Z
+00bf5fe0	CArray::push_back	Ego_r.pdb and FableWin.pdb have ?push_back@?$CArray@U?$pair@VC3DBoundingBox@@PAVCWaterPatchMesh@@@std@@@@QAEXABU?$pair@VC3DBoundingBox@@PAVCWaterPatchMesh@@@std@@@Z
+00bfd290	CEngineWaterBackgroundSubPatch::TesselatePatch	Ego_r.pdb and FableWin.pdb have ?TesselatePatch@CEngineWaterBackgroundSubPatch@@QAE_NAAVCTesselationData@@@Z
+0122ad60	E22	number that the compiler gives this function in the file of 0x00B4AC10 (atexit destructor of the static empty_scene); Fable.exe holds no name for it, and no PDB does
