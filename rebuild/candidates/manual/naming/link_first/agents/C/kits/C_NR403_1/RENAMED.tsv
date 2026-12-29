@@ -1,0 +1,15 @@
+old_symbol	target
+?CTextureReplacementDef_Copy@CTextureReplacementDef@@QAEXPBV1@@Z	00456244
+?Copy@?$CSmallVector@VCEntry@CThingComponentSet@@$07@@QAEXABV1@@Z	00463ae0
+?Allocate@?$CSmallVector@VCEntry@CThingComponentSet@@$07@@QAEXK@Z	00463b30
+?_M_insert_overflow@?$vector@VCEntry@CTextureReplacementDef@@@std@@QAEXPAVCEntry@CTextureReplacementDef@@ABV34@ABU__false_type@2@I_N@Z	00469fc8
+?SetCanItemBeUsed@CTCInventoryBase_Retail@@QAEXJ@Z	005bc4df
+?DrawInventoryText@CTCInventoryBase_Retail@@QAEXVC2DVector@@PAVCFontBank@@PAVCWideString@@W4ETextLayout@@PAVCRGBColour@@_N@Z	005bce49
+??$GetAllThings@VCThingCreatureBase@@U?$CResultList@PAVCThingCreatureBase@@@@V?$CFilter_Bind2@VCThingFilter_HasTC@@VCThingFilter_InMap@@@@@CThingSearchToolsMethods@@QAEXABV?$CFilter_Bind2@VCThingFilter_HasTC@@VCThingFilter_InMap@@@@AAU?$CResultList@PAVCThingCreatureBase@@@@@Z	00617bb0
+?IsPerformingASneakingIncompatibleAction@CThingCreatureBase@@QAEJXZ	00662620
+?AssignTarget_00669230@CClass_00669230@@QAEXPAVCBaseObject@@@Z	00669230
+?SetLocked@CTCScriptedControl@@QAEXPAVCBaseObject@@J@Z	00712c20
+??0CGroupMemberData@@QAE@PAVCBaseObject@@_NKK@Z	00812890
+?GetRegion@CNavSwitchableLeafNode@@QAE_NPAPAVCNavRegion@@@Z	009f4980
+?CTexture_GenerateMipmaps@@YIXPAVCTexture@@HKK@Z	009f9e60
+?CHandleBasedMemoryPool_Lock@@YIXPAVCHandleBasedMemoryPool@@HJ@Z	00a026f0
