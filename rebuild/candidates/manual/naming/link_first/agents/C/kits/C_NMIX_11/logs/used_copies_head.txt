@@ -1,0 +1,67 @@
+EQUAL 004564b5 ??0CDefString@@QAE@XZ unused
+EQUAL 004564b5 ??0CSoundMap@@QAE@XZ unused
+004564b5	0045d2d1	28	bytes	USED by ??_7CRegionDef@@6B@	DIFF at 3 CALL ??1CParentDefClassBase@@UAE@XZ not 822e2327 CALL ??3@YAXPAX@Z not 248ac9e5	??_GCRegionDef@@UAEPAXI@Z
+004585e0	0045887f	28	bytes	USED by ??_7CHitLocationDef@@6B@	DIFF at 3 CALL ??1CParentDefClassBase@@UAE@XZ not 292dc4d5 CALL ??3@YAXPAX@Z not 248a7f93	??_GCHitLocationDef@@UAEPAXI@Z
+EQUAL 00491ad2 ??2@YAPAXIPAX@Z unused
+EQUAL 00491ad2 ?compare@?$__char_traits_base@GG@std@@SAHPBG0I@Z USED
+EQUAL 00491ad2 ??0CEmbeddedHighlight@CSubtitleRenderer@@QAE@ABV01@@Z USED
+EQUAL 00491ad2 ?allocate@?$allocator@VCEmbeddedHighlight@CSubtitleRenderer@ USED
+EQUAL 00491ad2 ??$?8GV?$char_traits@G@std@@V?$allocator@G@1@@std@@YA_NABV?$ USED
+EQUAL 00491ad2 ?GetLength@CCharString@@QBEJXZ unused
+EQUAL 00491ad2 ?GetAsCharArray@CCharString@@QBEPBDXZ unused
+EQUAL 00491ad2 ??$__uninitialized_copy@PAVCEmbeddedHighlight@CSubtitleRende USED
+EQUAL 00491ad2 ??$__uninitialized_fill_n@PAVCEmbeddedHighlight@CSubtitleRen USED
+EQUAL 00491ad2 ??1?$vector@VCEmbeddedHighlight@CSubtitleRenderer@@V?$alloca USED
+EQUAL 00491ad2 ?_M_clear@?$vector@VCEmbeddedHighlight@CSubtitleRenderer@@V? USED
+EQUAL 00491ad2 ?_M_insert_overflow@?$vector@VCEmbeddedHighlight@CSubtitleRe USED
+EQUAL 00491ad2 ?push_back@?$vector@VCEmbeddedHighlight@CSubtitleRenderer@@V USED
+EQUAL 004d975c ??0?$CIntelligentPointer@VCThing@@@@QAE@XZ unused
+004d975c	004a9710	28	bytes	USED by ??_7?$CIntelligentPointer@VCThing@@@@6B@	DIFF at e	??_G?$CIntelligentPointer@VCThing@@@@UAEPAXI@Z
+EQUAL 004d975c ??_GCTCAvoidRegionExit@@UAEPAXI@Z USED
+EQUAL 00563920 ??2@YAPAXIPAX@Z unused
+EQUAL 00563920 ??0_List_iterator_base@std@@QAE@PAU_List_node_base@1@@Z unused
+EQUAL 00563920 ?_M_incr@_List_iterator_base@std@@QAEXXZ unused
+EQUAL 00563920 ??9_List_iterator_base@std@@QBE_NABU01@@Z unused
+EQUAL 00563920 ??9_Rb_tree_base_iterator@std@@QBE_NABU01@@Z unused
+EQUAL 00563920 ??0?$pair@MVCWideString@@@std@@QAE@ABU01@@Z USED
+00563920	00429160	53	bytes	unused	DIFF at 9 CALL ??3@YAXPAX@Z not 59430edb	?ReleaseData@?$CCountedPointer@VCAction@NUISystem@@@@QAEXXZ
+EQUAL 00563920 ?ReleaseData@?$CCountedPointer@VCTexture@@@@QAEXXZ unused
+00563920	0042913a	67	bytes	unused	DIFF at 1 CALL ??3@YAXPAX@Z not 04891d57	?ShareData@?$CCountedPointer@VCTexture@@@@QAEXPAVCTexture@@PAVCCPPointerInfo@@@Z
+00563920	004291de	53	bytes	unused	DIFF at 9 CALL ??3@YAXPAX@Z not 59430f58	?ReleaseData@?$CCountedPointer@VCComponent@NUISystem@@@@QAEXXZ
+00563920	00429b72	53	bytes	USED by ?DisplayScoreboardGUI@CTCHeroOnlineScoreboard@@AAEXXZ	DIFF at 0 CALL ??3@YAXPAX@Z not 749c5c1a	??1?$CCountedPointer@VCAction@NUISystem@@@@QAE@XZ
+EQUAL 00563920 ??1?$CCountedPointer@VCTexture@@@@QAE@XZ USED
+00563920	00429a62	72	bytes	USED by ?DisplayScoreboardGUI@CTCHeroOnlineScoreboard@@AAEXXZ	DIFF at 4 CALL ??3@YAXPAX@Z not 09cd9a98	??4?$CCountedPointer@VCTexture@@@@QAEAAV0@ABV0@@Z
+00563920	00429c53	53	bytes	USED by ?DisplayScoreboardGUI@CTCHeroOnlineScoreboard@@AAEXXZ	DIFF at 0 CALL ??3@YAXPAX@Z not 0038045e	??1?$CCountedPointer@VCComponent@NUISystem@@@@QAE@XZ
+00563920	00429fbe	28	bytes	unused	DIFF at 7	?_M_create_node@?$list@PAVCActionParam@NUISystem@@V?$allocator@PAVCActionParam@NUISystem@@@std@@@std@@IAEPAU?$_List_node@PAVCActionParam@NUI
+EQUAL 00563920 ??$?8GV?$char_traits@G@std@@V?$allocator@G@1@@std@@YA_NABV?$ unused
+EQUAL 00563920 ?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$ USED
+00563920	0042aadc	53	bytes	unused	DIFF at 0 CALL _malloc not f51c92ef	?insert@?$list@PAVCActionParam@NUISystem@@V?$allocator@PAVCActionParam@NUISystem@@@std@@@std@@QAE?AU?$_List_iterator@PAVCActionParam@NUISyst
+00563920	00567240	94	bytes	USED by ??$find@U?$_List_iterator@VCClanMember@CTCHeroOnlineScoreboa, ?DisplayScoreboardGUI@CTCHeroOnlineScoreboard@@AAEXXZ	DIFF at 5 CALL ?compare@?$__char_traits_base@GG@std@@SAHPBG0I@Z not 0d1af683	??$__find@U?$_List_iterator@VCClanMember@CTCHeroOnlineScoreboard@@U?$_Nonconst_traits@VCClanMember@CTCHeroOnlineScoreboard@@@std@@@std@@VCWi
+EQUAL 00563920 ?test@?$bitset@$0BBC@@std@@QBE_NI@Z unused
+00563920	0042b646	45	bytes	USED by ?DisplayScoreboardGUI@CTCHeroOnlineScoreboard@@AAEXXZ	DIFF at 0 CALL _malloc not 8b93c7db	?push_back@?$list@PAVCActionParam@NUISystem@@V?$allocator@PAVCActionParam@NUISystem@@@std@@@std@@QAEXABQAVCActionParam@NUISystem@@@Z
+EQUAL 00563920 ?find@?$_Rb_tree@W4EOnlineScoreboardActivity@CTCHeroOnlineSc USED
+EQUAL 00563920 ??$find@U?$_List_iterator@VCClanMember@CTCHeroOnlineScoreboa USED
+EQUAL 00563920 ?HasTC@CThing@@QBE_NW4ETCInterfaceType@@@Z unused
+EQUAL 00563920 ?_M_erase@?$_Rb_tree@JU?$pair@$$CBJV?$CCountedPointer@VCText USED
+EQUAL 00563920 ?clear@?$_Rb_tree@JU?$pair@$$CBJV?$CCountedPointer@VCTexture unused
+EQUAL 00563920 ?clear@?$map@JV?$CCountedPointer@VCTexture@@@@U?$less@J@std@ unused
+EQUAL 0065602f ??2@YAPAXIPAX@Z unused
+006594bb	00410de0	51	bytes	USED by ?HasTC@CThing@@QBE_NJ@Z, ?UpdateCrowds@CTCVillage@@AAEXXZ	DIFF at 0	?test@CBitset@@QBE_NK@Z
+EQUAL 006594bb ?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$ USED
+EQUAL 006594bb ?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$ USED
+EQUAL 006594bb ?Release@?$CDefPointer@VCDefClassBase@@@@QAEXXZ unused
+EQUAL 006594bb ??1?$CDefPointer@VCDefClassBase@@@@QAE@XZ unused
+EQUAL 006594bb ??$GetSubDef@VCEntitySoundDef@@@CDefClassBase@@QBE_NPAV?$CDe USED
+006b7760	006b81a0	30	bytes	USED by ??_7CGameMap@@6B@	DIFF at 3 CALL ??1CBaseClassNonCopyable@@MAE@XZ not 2640d9ae CALL ??3@YAXPAX@Z not 54d3e09d	??_GCGameMap@@UAEPAXI@Z
+EQUAL 00789515 ??2@YAPAXIPAX@Z unused
+EQUAL 0080d0b0 ??0?$CIntelligentPointer@VCThing@@@@QAE@ABV0@@Z unused
+EQUAL 0080d0b0 ??_G?$CIntelligentPointer@VCThing@@@@UAEPAXI@Z USED
+EQUAL 0080d0b0 ??0?$CIntelligentPointer@VCThing@@@@QAE@PAVCThing@@@Z unused
+EQUAL 008168b0 ??_H@YGXPAXIHP6EPAX0@Z@Z unused
+EQUAL 008169b0 ??_H@YGXPAXIHP6EPAX0@Z@Z unused
+008cc8e0	00a01b50	5	bytes	unused	DIFF at 0 CALL ?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObje not 4f2c0ce0	?GetPItem@?$CIntelligentPointer@VCThing@@@@QBEPAVCThing@@XZ
+008cc8e0	008cd0d0	29	bytes	USED by ?Initialise@CCreatureAction_BalverineLungeAttack@@UAEXXZ	DIFF at 1	??$GetSubDef@UCLungeDef@@@CDefClassBase@@QAE_NAAV?$CDefPointer@UCLungeDef@@@@@Z
+00905550	008cd0d0	29	bytes	USED by ?CanLungeThisFrame@NBalverineCombat@@YI_NABVCThingCreatureBa	DIFF at 1	??$GetSubDef@VCBalverineBattleDef@@@CDefClassBase@@QAE_NAAV?$CDefPointer@VCBalverineBattleDef@@@@@Z
+EQUAL 00989bf0 ??0C4DVector@@QAE@XZ USED
+EQUAL 00989bf0 ??_H@YGXPAXIHP6EPAX0@Z@Z USED
+READ ALL 48

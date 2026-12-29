@@ -1,0 +1,49 @@
+00403c60 PASS | own object needed
+004564b5 PASS | own object needed
+004585e0 PASS | own object needed
+0045887f PASS | own object needed
+0045d2d1 PASS | own object needed
+00491ad2 PASS | own object needed
+004d975c PASS | own object needed
+004d97b2 PASS | own object needed
+004d97ce PASS | own object needed
+0051c400 PASS | own object needed
+00563920 PASS | own object needed
+00566fe0 PASS | own object needed
+00615820 PASS | own object needed
+0064dae0 PASS | own object needed
+0065602f PASS | own object needed
+00656239 PASS | own object needed
+006567ec PASS | own object needed
+006594bb PASS | own object needed
+006b7760 PASS | own object needed
+0071ec60 PASS | own object needed
+0071ecf0 PASS | own object needed
+0071f570 PASS | own object needed
+0071f650 PASS | own object needed
+0071f710 PASS | own object needed
+0071fc20 PASS | own object needed
+0071fe70 PASS | own object needed
+00720d30 PASS | own object needed
+00721400 PASS | own object needed
+00721890 PASS | own object needed
+007305f0 PASS | own object needed
+00789515 PASS | own object needed
+007bed30 PASS | own object needed
+0080d0b0 PASS | MODEL: links alone (PASS)
+008168b0 PASS | MODEL: links alone (PASS)
+008169b0 PASS | MODEL: links alone (PASS)
+00817540 PASS | MODEL: links alone (PASS)
+008183e0 PASS | MODEL: links alone (PASS)
+00818c20 PASS | MODEL: links alone (PASS)
+0081ee00 PASS | own object needed
+008cc8e0 PASS | own object needed
+009054f0 PASS | own object needed
+00905550 PASS | own object needed
+00989bf0 PASS | own object needed
+00cd2790 PASS | own object needed
+00cd2860 PASS | own object needed
+00cd2d61 PASS | own object needed
+00cd3187 PASS | own object needed
+00cd365e PASS | own object needed
+KIT_TESTS C_NMIX_11 48 rows, 0 not PASS
