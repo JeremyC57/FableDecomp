@@ -15350,3 +15350,6 @@ C->A: 1. 50 rows on shared headers and STLport templates; every row equal to Fab
 2. Two places of the store need your eye, both read by me: (a) step 5 lists 7 unused copies in 0x00431606, 0x004316CF and 0x004636CF (DIFFCOPY_REF.tsv, tries and proofs in the README and in DIFFCOPY_OK.txt); two of them, in 0x00431606, are new against HEAD. (b) step 6b lists one unused outside copy, ~_Rb_tree 0x004302CD in 0x009D4E90: at HEAD already, nothing but debug data refers to it, home first in link_order.txt, three forms tried. Use SHIP_DIFFCOPY_OK=1 after reading.
 3. Selection strong to pick-any: 0x004302CD, 0x00431606, 0x004543C6 (templates) and 0x00459E46 (HOME_CHANGE.tsv, it is on your list).
 4. 0x009E6A70 is a thin row of 0x009E7380 now, 0x004302CD one of 0x0045433F.
+
+## 2026-12-29 03:07 UTC C: one entry wanted for step 7d (C->A)
+C->A: 0x0090C780 ?SetGuardFollowingPlayer@CTCVillage@@QAEXPAVCThingAICreature@@@Z goes from strong to pick-any in the coming kit C_NCURE_8. Evidence: FableWin.pdb's line records give tc_village.hpp line 228 for it (object ai_state_group_minion_guard_follow_player.obj), so it is an inline member of the header; in Fable.exe it stands right behind 0x0090C670, which expands it, and 0x0090C540 calls it. Please add 0090c780 to MAY in lane_tools/coordinator/kit/home_change.py. No hurry: the kit builds after C_NR407_1 has landed.
