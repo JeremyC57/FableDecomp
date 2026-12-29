@@ -536,3 +536,4 @@ Task and rules: `../README.md`. Brief of the two builders: `BRIEF_B2.md`. Sessio
 - 29 Dec 20:27: C_NTEXT_7 KIT_C_NTEXT_7_GATES_PASS at a078710bf1, sha dc768b7914, in kits/C_NTEXT_7; C stores it, A lands it. Five of the 15 kits are through the gate.
 - 29 Dec 20:34: C_NCURE_6 cured (77 rows, 12 headers on the head), NOT built: question to C on 33 unused copies of GetTC<CTCVillageMember> outside the kit whose home 00660dd8 gets its real name (preb.sh wants 0). It builds by a NEW agent after the answer, C_WSCRIPT_1 landed and lane 3 free (nc6/fin1.sh, sh2/afternc6.sh).
 - 29 Dec 20:41: C_WSCRIPT_1 LANDED (14c03fe52b), census and lane 4 at d2eea32e89, C_NTEXT_8 builds. C_NTEXT_7 stored (d59e2024c6), announced to A.
+- 29 Dec 20:45: C: YES to way a) for the 33 old copies of C_NCURE_6 with four conditions (yes file); a change of preb.sh goes to C as a diff first. An agent finishes the kit; it builds in lane 3 after C_NMIX_17.
