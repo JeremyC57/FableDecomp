@@ -1,0 +1,12 @@
+address	name that stays	names that go	rows	after	evidence
+009b4a20	?push_back@?$CArray@G@@QAEXABG@Z	?push_back@?$vector@GV?$allocator@G@std@@@std@@QAEXABG@Z	009af7a0 00b6edf0 00be3970 00be42d0 00be4660 00be4fe0 00f3bdd0 00f3c990	C_NMIX_24	PDB name (coordinator, 29 Dec; PROPOSALS.md)
+00773c00	?SetStockState@CTCShop@@QAEXW4ESTOCK_STATE@1@@Z	?SetStockState@CTCShop@@QAEXJ@Z	007751a0	C_NMIX_24	PDB name (coordinator)
+0070d030	?Update@CAnimSet@@AAEXABVCAnimateThingUpdate@@@Z	?Update@CAnimSet@@QAEXABUCAnimSetUpdateInfo@@@Z	0070d390	C_NTEXT_2	decided 28 Dec
+006b6180	??4CThemeChannel@CIDrawEnvironmentParams@@QAEAAU01@ABU01@@Z	??4CThemeChannel@@QAEAAU0@ABU0@@Z	006b6560	C_NTEXT_2	decided 28 Dec
+005ba146	??$__uninitialized_copy@PAW4EClothingSuitPart@@PAW41@@std@@YIPAW4EClothingSuitPart@@PAW41@00ABU__false_type@0@	?__uninitialized_copy@@YIPAUSValue04@@PBU1@0PAU1@ABU__false_type@@@Z	005bb4e6	C_NTEXT_8	decided 28 Dec
+00515ad0	??0?$vector@VCMapInfo@@V?$allocator@VCMapInfo@@@std@@@std@@QAE@I@Z	-	0051cdf0	C_NTEXT_8	decided 28 Dec
+005bb346	??0?$vector@VCCompositeBlendDesc@@V?$allocator@VCCompositeBlendDesc@@@std@@@std@@QAE@ABV01@@Z	-	0077b860	C_NENGINE_1	decided 28 Dec
+00c16950	??4PKCWideString@@QAEAAV0@ABV0@@Z	-	(eight rows: read them from the census when C_NSOUND_2 has landed)	C_NSOUND_2	decided 28 Dec
+00c2a460	(name of the home when C_NSOUND_3 has landed)	-	00c37840	C_NSOUND_3	coordinator
+0065d5a0	(as C_NENGINE_1 leaves it)	-	-	C_NENGINE_1	only if that kit leaves it
+006e54d0	(as C_NENGINE_1 leaves it)	-	-	C_NENGINE_1	only if that kit leaves it

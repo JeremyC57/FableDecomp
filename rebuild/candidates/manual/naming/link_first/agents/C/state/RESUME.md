@@ -1188,3 +1188,9 @@ Owner's words: "stop kit work until all preparation is done, then do kit work so
 - 17:28 real: C_NHEAD_3 LANDED f3a70b9285, compared, claims done, census filled (landed.sh)
 - 17:29 real: C_NIPT2_1 LANDED e3e8cfd2e1, compared, claims done, census filled (landed.sh)
 - 17:29 B2's LISTS_AHEAD answered (joins 00594f78 0094c900 maybe 006b6560 00c259c0; name-only callers join without asking). TO CLAIM: 00594f78 0094c900 004e7683 (C_NCURE_18; out of C_NGDEL_1).
+- 17:30 run_/w_C_NIPT2_1 deleted (landed e3e8cfd2e1, delchk 0). Claims 0094c900 00594f78 pushed 300c647459. An agent runs swarm/kitwork/ahead/vt6.sh over lane 2's kits (g0 ahead).
+- 17:40 C_NTEXT_7 sha 7c008cf1 READ, texts fine; is rebuilt on a newer head (CParticleProgram.h, CTCInventoryClothing.h): then compare only these + numbers, exesrc.sh, accept.
+- 17:45 C_NCURE_18 (70 rows, + 004e7683 thin, claimed since 28 Dec) YES, GO behind C_NTEXT_10. Agent a47950 prepares C_NGDEL_1 (+0072dd10 OnItemSelected) and C_NCURE_2 (VT_GONE CBaseIntelligentPointer table) in swarm/kitwork/KIT.vt6/.
+- 17:53 lane 1 drafts: vt1.sh 0 stops, g1.py: only C_NCURE_14 (3 homes join; a47950 prepares). KITWORK.md rule written.
+- 17:56 names1 ANSWERS.md written; agent a622760 packs names1/pack for B2, then prepares C_ONE_01 (no build before my word). Deleted lanes/CB1/out/{C_NFAULT_1,C_NR407_1,C_NTEXT_9,C_ONEFILE_2,C_ONEFILE_3} (landed, delchk 0).
+- 17:59 vt6 cures of C_NGDEL_1, C_NCURE_2, C_NCURE_14 READ, YES; a47950 installs them into the drafts.

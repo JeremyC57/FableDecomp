@@ -1,0 +1,677 @@
+row	grade	note	header switch
+00406cc0	1	-	-
+00408820	1	-	-
+0040d870	1	-	-
+00413120	3	new local class with a shared header: CGame	-
+00416c8a	1	-	-
+0041799b	1	-	-
+004179ee	3	new local class with a shared header: CDisplayEngine CRenderManager CWorld	-
+00434dd0	3	new local class with a shared header: CDisplayEngine	-
+00435530	2	no home for ??1?$CTBaseSingleton@VCEngineManager@@@@UAE@XZ ?end@?$vector@PAVCThingMap@NThingMap@@V?$allocator@PAVCThingMap@NThingMap@@@std@@@std@@QBEPBQAVCThingMap@NThingMap@@XZ	-
+0043f510	2	no home for ?buffer_size@?$_Deque_base@VCSetTextInfo@CSubtitleRenderer@@V?$allocator@VCSetTextInfo@CSubtitleRenderer@@@std@@@std@@SAIXZ ?deallocate@?$allocator@VCSetTextInfo@CSubtitleRenderer@@@std@@Q	-
+0043f560	2	no home for ?buffer_size@?$_Deque_base@U?$pair@VCCharString@@J@std@@V?$allocator@U?$pair@VCCharString@@J@std@@@2@@std@@SAIXZ ?deallocate@?$allocator@U?$pair@VCCharString@@J@std@@@std@@QAEXPAU?$pair@VC	-
+00446b40	1	-	-
+00446b90	1	-	-
+00447390	1	-	-
+0044a2a0	1	-	-
+0045228f	2	no home for ?TransferBinaryOut@CDefString@@QBEXAAVCDataOutputStream@@@Z ?EmitTransfer@?A0xf1259a8f@@YAXAAVCPersistContext@@AAVCDefString@@@Z	-
+0045cd9b	2	no home for ??0__false_type@std@@QAE@XZ ?allocate@?$allocator@UCEntry@CAppearanceModifierGraphics@@@std@@QAEPAUCEntry@CAppearanceModifierGraphics@@IPBX@Z	-
+0045cde2	3	new local class with a shared header: CAppearanceModifierGraphics	-
+00463f3c	1	-	-
+0046c2a4	1	-	-
+0046ca94	1	-	-
+0047c030	2	no home for ?size@?$vector@VCQuestObjectiveDesc@CHeroLogBook@@V?$allocator@VCQuestObjectiveDesc@CHeroLogBook@@@std@@@std@@QBEIXZ ?_M_set@?$vector@VCQuestObjectiveDesc@CHeroLogBook@@V?$allocator@VCQues	-
+00485348	1	-	-
+0049369b	3	new local class with a shared header: CSubtitleRenderer	-
+00493bf4	1	-	-
+0049d820	3	new local class with a shared header: CWorld	-
+0049d840	3	new local class with a shared header: CWorld	-
+004d49dd	1	-	-
+004fde80	2	no home for ?IsValidPosition@CDataInputStream@@SA_N_J@Z ?Read@CDataInputStream@@QAEXPAXJ@Z	-
+005355c0	3	new local class with a shared header: CParticleEmitterList	-
+00540d70	1	-	-
+00557af0	1	-	-
+00557bd0	1	-	-
+005580b0	1	-	-
+00567a40	2	no home for ??0forward_iterator_tag@std@@QAE@XZ ??0bidirectional_iterator_tag@std@@QAE@XZ ??0?$_List_iterator@VCClanMember@CTCHeroOnlineScoreboard@@U?$_Nonconst_traits@VCClanMember@CTCHeroOnlineScoreb	-
+0056e866	1	-	-
+0056e974	1	-	-
+00576c4f	2	no home for ??0C2DVector@@QAE@MM@Z ??0?$_Rb_tree_iterator@U?$pair@$$CBW4EHeroAbility@@USExpSpendUndo@@@std@@U?$_Nonconst_traits@U?$pair@$$CBW4EHeroAbility@@USExpSpendUndo@@@std@@@2@@std@@QAE@ABU01@@Z 	-
+005959ab	2	no home for ??1?$deque@PAVCComponent@NUISystem@@V?$allocator@PAVCComponent@NUISystem@@@std@@@std@@QAE@XZ ?empty@?$deque@PAVCComponent@NUISystem@@V?$allocator@PAVCComponent@NUISystem@@@std@@@std@@QBE_N	-
+005bacec	2	no home for ?_M_root@?$_Rb_tree@W4EClothingSuitPart@@U?$pair@$$CBW4EClothingSuitPart@@_N@std@@U?$_Select1st@U?$pair@$$CBW4EClothingSuitPart@@_N@std@@@3@U?$less@W4EClothingSuitPart@@@3@V?$allocator@U?$	-
+005bc6f9	1	-	-
+005bcae3	2	no home for ?empty@?$vector@VCCategory@NInventory@@V?$allocator@VCCategory@NInventory@@@std@@@std@@QBE_NXZ ??A?$vector@VCCategory@NInventory@@V?$allocator@VCCategory@NInventory@@@std@@@std@@QBEABVCCat	-
+005dbda0	1	-	-
+005e3d50	1	-	-
+005ea950	1	-	-
+005ec7c0	3	new local class with a shared header: CArray	-
+005f80a1	2	no home for ?allocate@?$allocator@U?$_List_node@VCWideString@@@std@@@std@@QAEPAU?$_List_node@VCWideString@@@2@IPBX@Z	-
+005f8c1f	2	no home for ?allocate@?$allocator@U?$_Rb_tree_node@U?$pair@$$CBW4EUISpellCategory@CTCInventoryAbilities@@PAVCComponent@NUISystem@@@std@@@std@@@std@@QAEPAU?$_Rb_tree_node@U?$pair@$$CBW4EUISpellCategory	-
+005f9f14	2	no home for ??0__false_type@std@@QAE@XZ ??1?$allocator@V?$CDefPointer@$$CBVCHeroAbilityDef@@@@@std@@QAE@XZ ?deallocate@?$allocator@V?$CDefPointer@$$CBVCHeroAbilityDef@@@@@std@@QAEXPAV?$CDefPointer@$$C	-
+0062e2b0	3	new local class with a shared header: CCombatActionBase	-
+00633d80	1	-	-
+00633f10	1	-	-
+00633ff0	1	-	-
+00640050	1	-	-
+0064a3ed	2	no home for ??1?$CCountedPointer@VCQuestInfoElement@CDrawQuestInfo@NPlayerGui@@@@QAE@XZ	-
+0064b6da	1	-	-
+00655495	2	no home for ?allocate@?$allocator@U?$_List_node@VCStatUpdate@CMultiStatBar@NPlayerGui@@@std@@@std@@QAEPAU?$_List_node@VCStatUpdate@CMultiStatBar@NPlayerGui@@@2@IPBX@Z	-
+006554bd	1	-	-
+00655a52	1	-	-
+00655ad8	3	new local class with a shared header: CThing	-
+00655b84	2	no home for ??0?$_List_iterator@VCStatUpdate@CMultiStatBar@NPlayerGui@@U?$_Nonconst_traits@VCStatUpdate@CMultiStatBar@NPlayerGui@@@std@@@std@@QAE@PAU_List_node_base@1@@Z ?allocate@?$allocator@U?$_List	-
+00655bc4	3	new local class with a shared header: CAutoPickupBar	-
+00655eea	2	no home for ??1?$CCountedPointer@VCQuestInfoElement@CDrawQuestInfo@NPlayerGui@@@@QAE@XZ	-
+00659085	2	no home for ?deallocate@?$allocator@U?$_List_node@V?$CCountedPointer@VCVillageTaskSecuritySweep@@@@@std@@@std@@QAEXPAU?$_List_node@V?$CCountedPointer@VCVillageTaskSecuritySweep@@@@@2@I@Z ??1?$CCounted	-
+0065d806	1	-	-
+0065d822	1	-	-
+0065d8d0	1	-	-
+0065f39b	2	no home for ?allocate@?$allocator@U?$_List_node@V?$CCountedPointer@VCVillageTaskPatrol@@@@@std@@@std@@QAEPAU?$_List_node@V?$CCountedPointer@VCVillageTaskPatrol@@@@@2@IPBX@Z	-
+0065f3bc	2	no home for ?allocate@?$allocator@U?$_List_node@V?$CCountedPointer@VCVillageTaskPickCrops@@@@@std@@@std@@QAEPAU?$_List_node@V?$CCountedPointer@VCVillageTaskPickCrops@@@@@2@IPBX@Z	-
+0065f3dd	2	no home for ?allocate@?$allocator@U?$_List_node@V?$CCountedPointer@VCVillageTaskSecuritySweep@@@@@std@@@std@@QAEPAU?$_List_node@V?$CCountedPointer@VCVillageTaskSecuritySweep@@@@@2@IPBX@Z	-
+0065fcef	2	no home for ??0?$_List_iterator@V?$CIntelligentPointer@VCThingObject@@@@U?$_Nonconst_traits@V?$CIntelligentPointer@VCThingObject@@@@@std@@@std@@QAE@PAU_List_node_base@1@@Z ?allocate@?$allocator@U?$_Li	-
+0065fd5e	2	no home for ??0?$_List_iterator@V?$CCountedPointer@VCVillageTaskPatrol@@@@U?$_Nonconst_traits@V?$CCountedPointer@VCVillageTaskPatrol@@@@@std@@@std@@QAE@PAU_List_node_base@1@@Z ?allocate@?$allocator@U?	-
+0065fd83	2	no home for ??0?$_List_iterator@V?$CCountedPointer@VCVillageTaskPickCrops@@@@U?$_Nonconst_traits@V?$CCountedPointer@VCVillageTaskPickCrops@@@@@std@@@std@@QAE@PAU_List_node_base@1@@Z ?allocate@?$alloca	-
+0065fda8	2	no home for ??0?$_List_iterator@V?$CCountedPointer@VCVillageTaskSecuritySweep@@@@U?$_Nonconst_traits@V?$CCountedPointer@VCVillageTaskSecuritySweep@@@@@std@@@std@@QAE@PAU_List_node_base@1@@Z ?allocate@	-
+0065fefc	1	-	-
+00660505	2	no home for ??0?$_List_iterator@V?$CIntelligentPointer@VCThingObject@@@@U?$_Nonconst_traits@V?$CIntelligentPointer@VCThingObject@@@@@std@@@std@@QAE@PAU_List_node_base@1@@Z ?allocate@?$allocator@U?$_Li	-
+00660553	2	no home for ??0?$_List_iterator@V?$CCountedPointer@VCVillageTaskPatrol@@@@U?$_Nonconst_traits@V?$CCountedPointer@VCVillageTaskPatrol@@@@@std@@@std@@QAE@PAU_List_node_base@1@@Z ?allocate@?$allocator@U?	-
+0066056d	2	no home for ??0?$_List_iterator@V?$CCountedPointer@VCVillageTaskPickCrops@@@@U?$_Nonconst_traits@V?$CCountedPointer@VCVillageTaskPickCrops@@@@@std@@@std@@QAE@PAU_List_node_base@1@@Z ?allocate@?$alloca	-
+006605bb	2	no home for ??0?$_List_iterator@V?$CIntelligentPointer@VCThingMarker@@@@U?$_Nonconst_traits@V?$CIntelligentPointer@VCThingMarker@@@@@std@@@std@@QAE@PAU_List_node_base@1@@Z ?allocate@?$allocator@U?$_Li	-
+00660fc9	2	no home for ??0?$_List_iterator@V?$CIntelligentPointer@VCThingTrackNode@@@@U?$_Nonconst_traits@V?$CIntelligentPointer@VCThingTrackNode@@@@@std@@@std@@QAE@PAU_List_node_base@1@@Z ?allocate@?$allocator@	-
+006622d0	1	-	-
+006643c0	2	no home for ??0?$_List_iterator@V?$CCountedPointer@VCCreatureActionBase@@@@U?$_Nonconst_traits@V?$CCountedPointer@VCCreatureActionBase@@@@@std@@@std@@QAE@PAU_List_node_base@1@@Z ?begin@?$list@V?$CCoun	-
+00664c60	3	new local class with a shared header: CTCEntityEvents	-
+0066a920	1	-	-
+0066a9e0	1	-	-
+0066ace0	1	-	-
+0066b080	1	-	-
+0066b120	1	-	-
+0066b370	1	-	-
+0066e5a0	1	-	-
+0066e941	1	-	-
+0066e985	2	no home for ??0__true_type@std@@QAE@XZ ?begin@?$vector@PBVCBase@NHeroInformationScreens@@V?$allocator@PBVCBase@NHeroInformationScreens@@@std@@@std@@QAEPAPBVCBase@NHeroInformationScreens@@XZ ?size@?$ve	-
+0066ece6	1	-	-
+0066fab0	1	-	-
+00673c60	2	no home for ??0?$pair@KVCTextureMorph@CRandomAppearanceMorph@@@std@@QAE@ABU01@@Z ??$_Construct@U?$pair@KVCTextureMorph@CRandomAppearanceMorph@@@std@@U12@@std@@YAXPAU?$pair@KVCTextureMorph@CRandomAppea	-
+00673cf0	2	no home for ??0?$pair@W4EExpressionType@@VCEntry@CExpressionSet@@@std@@QAE@ABU01@@Z ??$_Construct@U?$pair@W4EExpressionType@@VCEntry@CExpressionSet@@@std@@U12@@std@@YAXPAU?$pair@W4EExpressionType@@VCE	-
+00674ce0	2	no home for ??0__false_type@std@@QAE@XZ ?size@?$vector@U?$pair@KVCTextureMorph@CRandomAppearanceMorph@@@std@@V?$allocator@U?$pair@KVCTextureMorph@CRandomAppearanceMorph@@@std@@@2@@std@@QBEIXZ ??1?$all	-
+00675850	2	no home for ??0__false_type@std@@QAE@XZ ??1?$allocator@VCBodyPartMesh@CRandomAppearanceMorph@@@std@@QAE@XZ ?deallocate@?$allocator@VCBodyPartMesh@CRandomAppearanceMorph@@@std@@QAEXPAVCBodyPartMesh@CRa	-
+006758b0	2	no home for ??1?$allocator@VCBodyPartMesh@CRandomAppearanceMorph@@@std@@QAE@XZ ?deallocate@?$allocator@VCBodyPartMesh@CRandomAppearanceMorph@@@std@@QAEXPAVCBodyPartMesh@CRandomAppearanceMorph@@I@Z ??1	-
+00675be0	3	new local class with a shared header: CRandomAppearanceMorph	-
+00687d50	1	-	-
+00688a20	3	new local class with a shared header: CInputProcessGameBase	-
+00688c40	3	new local class with a shared header: CInputProcessGameBase	-
+0068e330	1	-	-
+0068ff50	1	-	-
+00698b20	1	-	-
+006a2dc0	2	no home for ??R?$CKeyPairCompareLess@JV?$CIntelligentPointer@VCThing@@@@@@QBE_NABU?$pair@JV?$CIntelligentPointer@VCThing@@@@@std@@0@Z ??1?$pair@JV?$CIntelligentPointer@VCThing@@@@@std@@QAE@XZ ??4?$pai	-
+006a2eb0	1	-	-
+006a3d30	2	no home for ??$__unguarded_insertion_sort@PAU?$pair@JV?$CIntelligentPointer@VCThing@@@@@std@@V?$CKeyPairCompareLess@JV?$CIntelligentPointer@VCThing@@@@@@@std@@YAXPAU?$pair@JV?$CIntelligentPointer@VCTh	-
+006a3f20	1	-	-
+006a3f80	1	-	-
+006b3950	3	new local class with a shared header: CEnvironmentThemePriorityStackEntry	-
+006b7bb0	2	no home for ??$_Construct@VCGameMapCell@@V1@@std@@YAXPAVCGameMapCell@@ABV1@@Z	-
+006b8300	3	new local class with a shared header: CEnvironmentSpellEffectInterpolator	-
+006b8310	1	-	-
+006b8390	3	new local class with a shared header: CEnvironmentSpellEffectInterpolator	-
+006b84e0	3	new local class with a shared header: CEnvironmentSpellEffectInterface	-
+006b8550	3	new local class with a shared header: CEnvironmentSpellEffectInterface	-
+006b8730	3	new local class with a shared header: C3DVector	-
+006b94e0	1	-	-
+006baf40	1	-	-
+006bb1e0	2	-	-
+006bb790	2	-	-
+006bd870	3	new local class with a shared header: CMusicManager	-
+006bd8a0	3	new local class with a shared header: CVectorMap	-
+006be9d0	1	-	-
+006beaa0	1	-	-
+006bebf0	1	-	-
+006bf0e0	1	-	-
+006bf2c0	2	no home for ??1CRegisteredMusicEntry@CMusicManager@@QAE@XZ ??0CRegisteredMusicEntry@CMusicManager@@QAE@ABV01@@Z ??1?$pair@JVCRegisteredMusicEntry@CMusicManager@@@std@@QAE@XZ ??0?$pair@JVCRegisteredMus	-
+006bf410	1	-	-
+006bf480	2	no home for ??$__unguarded_insertion_sort@PAU?$pair@JVCRegisteredMusicEntry@CMusicManager@@@std@@V?$CKeyPairCompareLess@JVCRegisteredMusicEntry@CMusicManager@@@@@std@@YAXPAU?$pair@JVCRegisteredMusicEn	-
+006bf6a0	1	-	-
+006ca8b0	1	-	-
+006cade0	2	no home for ??0__false_type@std@@QAE@XZ ??0forward_iterator_tag@std@@QAE@XZ ??0bidirectional_iterator_tag@std@@QAE@XZ ??$_Construct@VCCompositeBlendDesc@@V1@@std@@YIXPAVCCompositeBlendDesc@@ABV1@@Z ?c	-
+006e3580	1	-	-
+006e8790	3	new local class with a shared header: CDefendingCombatantInfo	-
+006f1360	2	no home for ?_M_root@?$_Rb_tree@VCCharString@@U?$pair@$$CBVCCharString@@P6IPAVCCombatSequenceBase@@AAVCThingCreatureBase@@0@Z@std@@U?$_Select1st@U?$pair@$$CBVCCharString@@P6IPAVCCombatSequenceBase@@AA	-
+006f1410	2	no home for ?ReleaseData@?$CCountedPointer@VCCombatSequenceBase@@@@QAEXXZ ??4?$CCountedPointer@VCCombatSequenceBase@@@@QAEAAV0@ABV0@@Z	-
+006f2110	2	no home for ?_M_leftmost@?$_Rb_tree@VCCharString@@U?$pair@$$CBVCCharString@@P6IPAVCCombatSequenceBase@@AAVCThingCreatureBase@@0@Z@std@@U?$_Select1st@U?$pair@$$CBVCCharString@@P6IPAVCCombatSequenceBase	-
+006f9430	3	new local class with a shared header: CSmallVector	-
+006f9560	3	new local class with a shared header: CSmallVector	-
+006fcb30	1	-	-
+006fce50	2	no home for ??$__unguarded_insertion_sort@PAU?$pair@KV?$CSmallVector@VCEvent@NAnimationEvents@@$0CA@@@@std@@V?$CKeyPairCompareLess@KV?$CSmallVector@VCEvent@NAnimationEvents@@$0CA@@@@@@std@@YAXPAU?$pai	-
+006fd380	1	-	-
+00706ec0	1	-	-
+00708a30	3	new local class with a shared header: CEnginePrimitiveAnimatingMesh	-
+0070aaf0	1	-	-
+0070c0d0	1	-	-
+007173d0	1	-	-
+0071fac0	2	no home for ?_M_root@?$_Rb_tree@VCCharString@@U?$pair@$$CBVCCharString@@U?$pair@JVCDateAndTime@@@std@@@std@@U?$_Select1st@U?$pair@$$CBVCCharString@@U?$pair@JVCDateAndTime@@@std@@@std@@@3@U?$less@VCCha	-
+007204b0	2	no home for ?_M_root@?$_Rb_tree@VCCharString@@U?$pair@$$CBVCCharString@@U?$pair@JVCDateAndTime@@@std@@@std@@U?$_Select1st@U?$pair@$$CBVCCharString@@U?$pair@JVCDateAndTime@@@std@@@std@@@3@U?$less@VCCha	-
+00720960	2	no home for ?_M_rightmost@?$_Rb_tree@VCCharString@@U?$pair@$$CBVCCharString@@U?$pair@JVCDateAndTime@@@std@@@std@@U?$_Select1st@U?$pair@$$CBVCCharString@@U?$pair@JVCDateAndTime@@@std@@@std@@@3@U?$less@	-
+00722130	2	no home for ??0__false_type@std@@QAE@XZ ??1?$allocator@VCEngineTextureMorph@@@std@@QAE@XZ ?deallocate@?$allocator@VCEngineTextureMorph@@@std@@QAEXPAVCEngineTextureMorph@@I@Z ??1?$allocator@VCComposite	-
+0072d510	3	new local class with a shared header: CTCSpecialAbilities	-
+0072d910	3	new local class with a shared header: CTCSpecialAbilities	-
+0072ee30	1	-	-
+00733910	3	new local class with a shared header: CAnimationEntry	-
+0073aba0	2	no home for ??0CIsType@CModeBase@CTCCreatureModeManager@@QAE@K@Z ?empty@?$list@V?$CCountedPointer@VCModeBase@CTCCreatureModeManager@@@@V?$allocator@V?$CCountedPointer@VCModeBase@CTCCreatureModeManager	-
+00747820	1	-	-
+00749420	2	no home for ?_M_set@?$vector@U?$pair@V?$CIntelligentPointer@$$CBVCThing@@@@VCDangerStatus@NStealth@@@std@@V?$allocator@U?$pair@V?$CIntelligentPointer@$$CBVCThing@@@@VCDangerStatus@NStealth@@@std@@@2@@	-
+00753930	1	-	-
+00756540	1	-	-
+007588a0	2	no home for ??0?$pair@W4EBodyLocation@@VCEntry@CWoundMorphs@@@std@@QAE@ABU01@@Z ??R?$CKeyPairCompareLess@W4EBodyLocation@@VCEntry@CWoundMorphs@@@@QBE_NABU?$pair@W4EBodyLocation@@VCEntry@CWoundMorphs@@	-
+00758b70	1	-	-
+0075f4e0	1	-	-
+00762010	1	-	-
+00765d40	3	new local class with a shared header: CTCObjectAugmentations	-
+00769e20	1	-	-
+0076e4d0	1	-	-
+007713c0	2	no home for ?AddRef@CIVCountedPointeeBase@@QBEXXZ ??0?$CDefPointer@$$CBVCOpinionSourceDef@@@@QAE@W4ENullDef@@@Z ?Get@?$CDefPointer@$$CBVCOpinionSourceDef@@@@QBEPBVCOpinionSourceDef@@XZ ?Get@?$CDefPoin	-
+007719c0	2	no home for ?AddRef@CIVCountedPointeeBase@@QBEXXZ ?Get@?$CDefPointer@$$CBVCDefClassBase@@@@QBEPBVCDefClassBase@@XZ ?Release@?$CDefPointer@$$CBVCDefClassBase@@@@QAEXXZ ?InternalGetObject@?$CDefPointer@	-
+00771de0	1	-	-
+007735d0	1	-	-
+00773790	1	-	-
+00777080	1	-	-
+007770c0	2	no home for ??0C3DVector@@QAE@ABV0@@Z ??0GoodsPlace@CTCShop@@QAE@ABU01@@Z ??$_Construct@UGoodsPlace@CTCShop@@U12@@std@@YAXPAUGoodsPlace@CTCShop@@ABU12@@Z	-
+00783090	1	-	-
+00783110	1	-	-
+00786e40	3	new local class with a shared header: CTCSkeletalMorph	-
+00787120	2	no home for ??0__false_type@std@@QAE@XZ ??1CSkeletalMorph@CTCSkeletalMorph@@QAE@XZ ??_GCSkeletalMorph@CTCSkeletalMorph@@QAEPAXI@Z ??$_Destroy@VCSkeletalMorph@CTCSkeletalMorph@@@std@@YAXPAVCSkeletalMor	-
+00787c23	3	new local class with a shared header: CTCTrapBase	-
+00789900	1	-	-
+0078a2c0	1	-	-
+0078ab20	3	new local class with a shared header: CCreatureAction_HeroLoadRangedWeapon	-
+0078be50	3	new local class with a shared header: CTCBerserk	-
+0078be70	3	new local class with a shared header: CTCBerserk	-
+0078bec0	3	new local class with a shared header: CTCBerserk	-
+0078e4a0	3	new local class with a shared header: CTCDivineWrath	-
+0078ebf0	1	-	-
+0078f6e0	3	new local class with a shared header: CTCSpecialAbilities	-
+007923c0	1	-	-
+00793a80	3	new local class with a shared header: CTCUnholyPower	-
+007940f0	1	-	-
+00794c10	3	new local class with a shared header: CTCSpecialAbilities	-
+0079c660	3	new local class with a shared header: CTCBulletTime	-
+0079ce80	1	-	-
+0079d020	2	no home for ?GetParentThing@CTCBase@@QAEAAVCThing@@XZ ?GetBulletTimeManager@CWorld@@QAEAAVCBulletTimeManager@@XZ ?GetEnvironment@CWorld@@QAEAAVCEnvironment@@XZ ?GetSpellEffectInterpolator@CEnvironment	-
+0079de00	1	-	-
+0079f680	3	new local class with a shared header: CTCSpecialAbilities CTCWillLightning	-
+007a0400	1	-	-
+007a0490	1	-	-
+007a09b0	1	-	-
+007a16f0	2	no home for ?AddRef@CIVCountedPointeeBase@@QBEXXZ ??0__true_type@std@@QAE@XZ ?__copy_trivial@std@@YAPAXPBX0PAX@Z ?IsDead@CThing@@QBE_NXZ ?GetTypeFlags@CThing@@QBEKXZ ??0C2DCoordI@@QAE@JJ@Z ??0C3DVecto	-
+007a3910	2	no home for ?deallocate@?$allocator@U?$_List_node@V?$CCountedPointer@VCLightningBeam@CTCWillLightning@@@@@std@@@std@@QAEXPAU?$_List_node@V?$CCountedPointer@VCLightningBeam@CTCWillLightning@@@@@2@I@Z ?	-
+007ab8a0	2	-	-
+007ad270	1	-	-
+007adb50	2	no home for ??1?$allocator@U?$_Rb_tree_node@U?$pair@$$CBVCCharString@@_N@std@@@std@@@std@@QAE@XZ ?deallocate@?$allocator@U?$_Rb_tree_node@U?$pair@$$CBVCCharString@@_N@std@@@std@@@std@@QAEXPAU?$_Rb_tre	-
+007b2db0	1	-	-
+007b3b80	1	-	-
+007b4420	1	-	-
+007b4b00	1	-	-
+007b7a70	1	-	-
+007b7c30	1	-	-
+007b7c80	1	-	-
+007b7cd0	1	-	-
+007b7e70	2	no home for ??1?$allocator@U?$_List_node@U?$pair@JM@std@@@std@@@std@@QAE@XZ ?deallocate@?$allocator@U?$_List_node@U?$pair@JM@std@@@std@@@std@@QAEXPAU?$_List_node@U?$pair@JM@std@@@2@I@Z ??1?$_STLP_allo	-
+007c4e80	1	-	-
+007c4f20	1	-	-
+007c5010	1	-	-
+007c5080	2	no home for ?end@?$list@V?$CIntelligentPointer@VCThingCreatureBase@@@@V?$allocator@V?$CIntelligentPointer@VCThingCreatureBase@@@@@std@@@std@@QAE?AU?$_List_iterator@V?$CIntelligentPointer@VCThingCreatu	-
+007c5440	3	new local class with a shared header: CTCGhostSword	-
+007c7720	2	no home for ?AddRef@CIVCountedPointeeBase@@QBEXXZ ?Get@?$CDefPointer@$$CBVCDefClassBase@@@@QBEPBVCDefClassBase@@XZ ?Release@?$CDefPointer@$$CBVCDefClassBase@@@@QAEXXZ ?InternalGetObject@?$CDefPointer@	-
+007c7810	3	new local class with a shared header: CTCTurncoat	-
+007c8660	3	new local class with a shared header: CTCSpecialAbilities	-
+007cca80	3	new local class with a shared header: CTCMultiStrike	-
+007d22f0	1	-	-
+007d78a0	1	-	-
+007e0700	3	new local class with a shared header: CTCHeroSpecialMovement	-
+007e51d0	1	-	-
+007e60f0	1	-	-
+007e7880	1	-	-
+007ea280	1	-	-
+007ea2d0	1	-	-
+007eeb20	1	-	-
+007f4e10	1	-	-
+007f76e0	1	-	-
+007fa290	1	-	-
+007fa980	1	-	-
+00800500	1	-	-
+008023a0	1	-	-
+0080a480	1	-	-
+0080b9f0	2	no home for ??0C3DVector@@QAE@ABV0@@Z ??0CVectorCompare_BestForTargeting@@QAE@ABV0@@Z ??1?$CIntelligentPointer@VCThing@@@@UAE@XZ ??1CTargetPoint@NPlayerTargeting@@QAE@XZ ??4CTargetPoint@NPlayerTargeti	-
+0080c3c0	2	no home for ?Get@?$CDefPointer@$$CBVCThingBaseDef@@@@QBEPBVCThingBaseDef@@XZ ?Get@?$CDefPointer@$$CBVCExplosionDef@@@@QBEPBVCExplosionDef@@XZ ??C?$CDefPointer@$$CBVCThingBaseDef@@@@QBEPBVCThingBaseDef	-
+00810f30	3	new local class with a shared header: CHitParameters	-
+00810f50	2	no home for ?IsBlocked@CHitParameters@@QBE_NXZ ??C?$CCountedPointer@VCHitParameters@@@@QBEPAVCHitParameters@@XZ	-
+00810f90	1	-	-
+00812840	1	-	-
+00813c50	3	new local class with a shared header: CThingCreatureBase	-
+00819320	1	-	-
+00819db0	2	no home for ?begin@?$vector@U?$pair@W4EHeroMorphType@@VCTextureMorphEntry@@@std@@V?$allocator@U?$pair@W4EHeroMorphType@@VCTextureMorphEntry@@@std@@@2@@std@@QBEPBU?$pair@W4EHeroMorphType@@VCTextureMorp	-
+0081a940	1	-	-
+0081ae50	2	no home for ??0__false_type@std@@QAE@XZ ??0forward_iterator_tag@std@@QAE@XZ ??0bidirectional_iterator_tag@std@@QAE@XZ ??0CEntry@CSkeletalMorphs@@QAE@XZ ?begin@?$vector@VCEntry@CSkeletalMorphs@@V?$allo	-
+0081b800	1	-	-
+0081c4f0	2	no home for ??0forward_iterator_tag@std@@QAE@XZ ??0bidirectional_iterator_tag@std@@QAE@XZ ??0?$pair@W4EHeroMorphType@@VCEntry@CParticleMorphs@@@std@@QAE@ABU01@@Z ??R?$CKeyPairCompareLess@W4EHeroMorphT	-
+0081d580	2	-	-
+0081e4f0	3	new local class with a shared header: CFileFormatBrush	-
+0081ed90	1	-	-
+00828160	1	-	-
+00828dc0	2	no home for ??R?$CKeyPairCompareLess@JV?$CCountedPointer@VCRegionConnectionNode@@@@@@QBE_NABU?$pair@JV?$CCountedPointer@VCRegionConnectionNode@@@@@std@@0@Z ??0?$CCountedPointer@VCRegionConnectionNode@	-
+0082b750	1	-	-
+0082dd90	3	new local class with a shared header: CThingBuilding	-
+0082de20	3	new local class with a shared header: CThingBuilding	-
+008300f0	3	new local class with a shared header: CThingAICreature	-
+00836260	2	-	-
+00836810	1	-	-
+00836840	1	-	-
+00838ec0	1	-	-
+0083b120	2	no home for ??0?$_Rb_tree_iterator@U?$pair@$$CBW4EDamageAttribute@@VCHeroStatIncreaseData@@@std@@U?$_Const_traits@U?$pair@$$CBW4EDamageAttribute@@VCHeroStatIncreaseData@@@std@@@2@@std@@QAE@PAU?$_Rb_tr	-
+00857520	1	-	-
+00857cb0	3	new local class with a shared header: CTCBerserk	-
+008597a0	1	-	-
+00863030	2	no home for ?begin@?$vector@U?$pair@KVCAnimationEntry@@@std@@V?$allocator@U?$pair@KVCAnimationEntry@@@std@@@2@@std@@QBEPBU?$pair@KVCAnimationEntry@@@2@XZ ?end@?$vector@U?$pair@KVCAnimationEntry@@@std@	-
+00863260	3	new local class with a shared header: CThingBodyReorienter	-
+00863750	3	new local class with a shared header: CThingBodyReorienter	-
+0086a7f0	1	-	-
+0086a9d0	1	-	-
+0086b070	2	no home for ??R?$CKeyPairCompareLess@JVCSkeletalMorph@CRandomAppearanceMorph@@@@QBE_NABU?$pair@JVCSkeletalMorph@CRandomAppearanceMorph@@@std@@0@Z ??0?$pair@JVCSkeletalMorph@CRandomAppearanceMorph@@@st	-
+0086b210	1	-	-
+0086bde0	3	new local class with a shared header: CRandomAppearanceMorph	-
+0086c950	2	no home for ??0?$pair@JVCSkeletalMorph@CRandomAppearanceMorph@@@std@@QAE@ABU01@@Z ??$__pop_heap@PAU?$pair@JVCSkeletalMorph@CRandomAppearanceMorph@@@std@@U12@V?$CKeyPairCompareLess@JVCSkeletalMorph@CRa	-
+0086cff0	3	new local class with a shared header: CRandomAppearanceMorph	-
+0086d0c0	2	no home for ??$__pop_heap@PAU?$pair@KVCTextureMorph@CRandomAppearanceMorph@@@std@@U12@V?$CKeyPairCompareLess@KVCTextureMorph@CRandomAppearanceMorph@@@@H@std@@YIXPAU?$pair@KVCTextureMorph@CRandomAppear	-
+0086d980	1	-	-
+0086d9d0	1	-	-
+0086da30	3	new local class with a shared header: CRandomAppearanceMorph	-
+0086deb0	1	-	-
+0086f100	1	-	-
+00870980	1	-	-
+008709c0	1	-	-
+008709f0	3	new local class with a shared header: CDefString CSmallVector CThingComponentSet	-
+00877160	1	-	-
+00878b00	1	-	-
+00881820	1	-	-
+00881860	1	-	-
+00885ed0	3	new local class with a shared header: CEnvironmentThemePriorityStackEntry	-
+00886400	1	-	-
+0088c7c0	1	-	-
+0088c9d0	1	-	-
+0088cc20	2	no home for ??0__false_type@std@@QAE@XZ ?size@?$vector@U?$pair@JPAVCAIStateGroupBase@@@std@@V?$allocator@U?$pair@JPAVCAIStateGroupBase@@@std@@@2@@std@@QBEIXZ ?_M_set@?$vector@U?$pair@JPAVCAIStateGroup	-
+0088ce60	1	-	-
+0088f620	1	-	-
+00891170	1	-	-
+008a09b0	1	-	-
+008a0a20	1	-	-
+008a80f0	3	new local class with a shared header: CTCFollowed	-
+008ac180	2	no home for ??1?$CCountedPointer@VCScriptThing@@@@QAE@XZ ??0CBaseClass@@QAE@ABV0@@Z ?DestroyThing@?A0x09e9abb9@@YAXPAVCScriptThing@@@Z ??$_Construct@VCScriptThing@@V1@@std@@YAXPAVCScriptThing@@ABV1@@Z	-
+008ac5a0	2	no home for ??1?$allocator@VCScriptThing@@@std@@QAE@XZ ?deallocate@?$allocator@VCScriptThing@@@std@@QAEXPAVCScriptThing@@I@Z ??0?$allocator@VCScriptThing@@@std@@QAE@ABV01@@Z ??1?$_STLP_alloc_proxy@PAV	-
+008aca50	2	no home for ??0__false_type@std@@QAE@XZ ?deallocate@?$allocator@VCScriptThing@@@std@@QAEXPAVCScriptThing@@I@Z ??$_Destroy@VCScriptThing@@@std@@YAXPAVCScriptThing@@@Z ??$__destroy_aux@PAVCScriptThing@@	-
+008aee60	2	no home for ?AddRef@CIVCountedPointeeBase@@QBEXXZ ?Get@?$CDefPointer@$$CBVCDefClassBase@@@@QBEPBVCDefClassBase@@XZ ?Release@?$CDefPointer@$$CBVCDefClassBase@@@@QAEXXZ ?InternalGetObject@?$CDefPointer@	-
+008b0640	3	new local class with a shared header: CCombatSequenceBase	-
+008c52b0	1	-	-
+008d15b0	1	-	-
+008d66e0	1	-	-
+008d6920	1	-	-
+008d6a50	1	-	-
+008d6cb0	1	-	-
+008d6e80	1	-	-
+008d6f20	1	-	-
+008da990	1	-	-
+008dae10	1	-	-
+008dd6e0	1	-	-
+008e7e10	1	-	-
+008ee890	2	no home for ?_M_root@?$_Rb_tree@JU?$pair@$$CBJVCBlendedParticleEffectSet@@@std@@U?$_Select1st@U?$pair@$$CBJVCBlendedParticleEffectSet@@@std@@@2@U?$less@J@2@V?$allocator@U?$pair@$$CBJVCBlendedParticleE	-
+008ef200	1	-	-
+008f2ae0	1	-	-
+008fa7e0	1	-	-
+008faa80	1	-	-
+0090ac50	1	-	-
+00913690	2	no home for ?buffer_size@?$_Deque_base@VCBezierCurve@@V?$allocator@VCBezierCurve@@@std@@@std@@SAIXZ ?deallocate@?$allocator@VCBezierCurve@@@std@@QAEXPAVCBezierCurve@@I@Z	-
+00913a80	1	-	-
+00916ef0	2	no home for ??0__true_type@std@@QAE@XZ ?__copy_trivial@std@@YAPAXPBX0PAX@Z ??$_Construct@PBVCCharString@@PBV1@@std@@YAXPAPBVCCharString@@ABQBV1@@Z ?size@?$vector@PBVCCharString@@V?$allocator@PBVCCharS	-
+00919a10	1	-	-
+0091a390	1	-	-
+0091e700	3	new local class with a shared header: CTCEntityEvents	-
+009267a0	2	-	-
+00927b60	2	no home for ??$__lg@H@std@@YAHH@Z ??$__unguarded_insertion_sort@PAV?$CIntelligentPointer@$$CBVCThing@@@@P6I_NV1@0@Z@std@@YAXPAV?$CIntelligentPointer@$$CBVCThing@@@@0P6I_NV1@1@Z@Z ??$__final_insertion_	-
+00929b10	1	-	-
+00938960	3	new local class with a shared header: CTCEntityEvents	-
+00939d00	1	-	-
+00939d70	1	-	-
+0093dfc0	1	-	-
+00940bd0	3	new local class with a shared header: CAIStateGroupBase	-
+00953bc0	2	no home for ??0__false_type@std@@QAE@XZ ?size@?$vector@VC3DVector@@V?$allocator@VC3DVector@@@std@@@std@@QBEIXZ ??1?$allocator@VC3DVector@@@std@@QAE@XZ ??1?$_STLP_alloc_proxy@PAVC3DVector@@V1@V?$alloca	-
+00963810	3	new local class with a shared header: CAIStateGroup_VersusScorpionKing CTCEntityEvents	-
+00968230	3	new local class with a shared header: CAIStateGroup_TavernKeeper	-
+0096eb40	1	-	-
+0097d360	2	no home for ?GetMessageEventManager@CWorld@@QBEABVCMessageEventManager@@XZ ??0CMessageEventFilter_IsOfType@@QAE@W4EMessageEventType@@@Z ??0?$CFilter_Bind2@VCMessageEventFilter_IsOfType@@VCMessageEvent	-
+0097f5b0	1	-	-
+009825f0	1	-	-
+00984a20	1	-	-
+00984b40	3	new local class with a shared header: CAIStateGroup_OpinionReactionRoot	-
+00988350	1	-	-
+009887b0	1	-	-
+009899b0	1	-	-
+0098b230	2	no home for ??0__true_type@std@@QAE@XZ ?__copy_trivial@std@@YAPAXPBX0PAX@Z ??A?$CArray@PBVCVertexShaderConstantLayout@@@@QAEAAPBVCVertexShaderConstantLayout@@I@Z ?size@?$vector@PBVCVertexShaderConstan	-
+0098b280	3	new local class with a shared header: CShaderRenderManager	-
+0098b2c0	2	no home for ??0C4DVector@@QAE@MMMM@Z ??A?$CArray@VC4DVector@@@@QAEAAVC4DVector@@I@Z ?begin@?$vector@VC4DVector@@V?$allocator@VC4DVector@@@std@@@std@@QAEPAVC4DVector@@XZ ?size@?$vector@VC4DVector@@V?$a	-
+0098ba10	1	-	-
+0098d870	2	no home for ??0__true_type@std@@QAE@XZ ?__copy_trivial@std@@YAPAXPBX0PAX@Z ?begin@?$vector@PBVCVertexShaderConstantLayout@@V?$allocator@PBVCVertexShaderConstantLayout@@@std@@@std@@QAEPAPBVCVertexShade	-
+0098eb20	1	-	-
+0098f370	1	-	-
+009902d0	2	no home for ?_M_root@?$_Rb_tree@KU?$pair@$$CBKPAVCFileObject@CThreadedFileManager@@@std@@U?$_Select1st@U?$pair@$$CBKPAVCFileObject@CThreadedFileManager@@@std@@@2@U?$less@K@2@V?$allocator@U?$pair@$$CBK	-
+00991e10	1	-	-
+00993f60	3	new local class with a shared header: CDataOutputStream	-
+009942d0	1	-	-
+009950f0	2	no home for ?Read@CDataInputStream@@QAEXPAXJ@Z ??$ReadType@M@CDataInputStream@@QAEMXZ ?ReadFloat@CDataInputStream@@QAEMXZ	-
+00995770	2	no home for ?Read@CDataInputStream@@QAEXPAXJ@Z ??$ReadType@J@CDataInputStream@@QAEJXZ ??$ReadType@G@CDataInputStream@@QAEGXZ ??$ReadType@E@CDataInputStream@@QAEEXZ	-
+00995eb0	3	new local class with a shared header: CMemoryDataOutputStream	-
+009964e0	2	no home for ?Read@CDataInputStream@@QAEXPAXJ@Z	-
+0099ed10	1	-	-
+009abdb0	2	no home for ?_M_rightmost@?$_Rb_tree@VCCharString@@U?$pair@$$CBVCCharString@@V1@@std@@U?$_Select1st@U?$pair@$$CBVCCharString@@V1@@std@@@3@U?$less@VCCharString@@@3@V?$allocator@U?$pair@$$CBVCCharString	-
+009ae150	1	-	-
+009b1ff0	2	no home for ?begin@?$vector@U?$pair@KK@std@@V?$allocator@U?$pair@KK@std@@@2@@std@@QBEPBU?$pair@KK@2@XZ ?end@?$vector@U?$pair@KK@std@@V?$allocator@U?$pair@KK@std@@@2@@std@@QBEPBU?$pair@KK@2@XZ	-
+009b5160	2	no home for ?AddRef@CIVCountedPointeeBase@@QBEXXZ ?_M_leftmost@?$_Rb_tree@KU?$pair@$$CBKV?$CDefPointer@VCDefClassBase@@@@@std@@U?$_Select1st@U?$pair@$$CBKV?$CDefPointer@VCDefClassBase@@@@@std@@@2@U?$l	-
+009b77b0	3	new local class with a shared header: CDefinitionManager	-
+009b8ca0	1	-	-
+009baa70	3	new local class with a shared header: CPersistContext	-
+009bd910	1	-	-
+009c7150	3	new local class with a shared header: CFileInstaller	-
+009c7850	1	-	-
+009c8470	3	new local class with a shared header: CBankFileAsyncData	-
+009c8700	1	-	-
+009ca4c0	1	-	-
+009caeb0	2	no home for ??0__true_type@std@@QAE@XZ ?__copy_trivial@std@@YAPAXPBX0PAX@Z ?begin@?$vector@PAVCDataBankEntry@NGameText@@V?$allocator@PAVCDataBankEntry@NGameText@@@std@@@std@@QAEPAPAVCDataBankEntry@NGa	-
+009cb7d0	1	-	-
+009cbf60	1	-	-
+009cc350	3	new local class with a shared header: CBankFile	-
+009cc450	3	new local class with a shared header: CBankFile	-
+009d0630	3	new local class with a shared header: CBankFile	-
+009d0ef0	3	new local class with a shared header: CBankFile	-
+009d0fc0	3	new local class with a shared header: CBankFile	-
+009d1260	1	-	-
+009d3750	3	new local class with a shared header: CBankFile	-
+009d3e80	2	no home for ??0__true_type@std@@QAE@XZ ?deallocate@?$allocator@U?$_Rb_tree_node@U?$pair@$$CBVCCharString@@V?$CArray@K@@@std@@@std@@@std@@QAEXPAU?$_Rb_tree_node@U?$pair@$$CBVCCharString@@V?$CArray@K@@@	-
+009d4ab0	1	-	-
+009d4f90	1	-	-
+009d5240	1	-	-
+009d52d0	3	new local class with a shared header: CBankFileAsync	-
+009d5630	2	no home for ??C?$CCountedPointer@VCThreadedFile@@@@QBEPAVCThreadedFile@@XZ	-
+009d5970	1	-	-
+009d5b60	1	-	-
+009d6100	1	-	-
+009d86b0	1	-	-
+009d87f0	1	-	-
+009e1c70	1	-	-
+009e24b0	1	-	-
+009e3580	2	no home for ??0__true_type@std@@QAE@XZ ?__copy_trivial@std@@YAPAXPBX0PAX@Z ?begin@?$vector@PAVCVertexBufferWin32@@V?$allocator@PAVCVertexBufferWin32@@@std@@@std@@QAEPAPAVCVertexBufferWin32@@XZ ?end@?$	-
+009e4470	2	no home for ??0?$_List_iterator@VCMaintainedEvent@@U?$_Nonconst_traits@VCMaintainedEvent@@@std@@@std@@QAE@ABU01@@Z ??E?$_List_iterator@VCMaintainedEvent@@U?$_Nonconst_traits@VCMaintainedEvent@@@std@@@	-
+009e7ab0	1	-	-
+009e93c0	1	-	-
+009e9730	1	-	-
+009ee7b0	2	no home for ?deallocate@?$allocator@U?$_List_node@VCConsoleCommandLine@@@std@@@std@@QAEXPAU?$_List_node@VCConsoleCommandLine@@@2@I@Z	-
+009f3220	3	new local class with a shared header: C2DExtentsI CSurface	-
+009f8920	1	-	-
+009fd1e0	3	new local class with a shared header: CGraphicDataBank	-
+00a00460	1	-	-
+00a03af0	1	-	-
+00a0a650	1	-	-
+00a34df0	1	-	-
+00a5d800	2	no home for ??0__false_type@std@@QAE@XZ ??1?$allocator@VCDataElement@CVertexStreamFormat@@@std@@QAE@XZ ??1?$_STLP_alloc_proxy@PAVCDataElement@CVertexStreamFormat@@V12@V?$allocator@VCDataElement@CVerte	-
+00a5e7f0	2	no home for ??0__false_type@std@@QAE@XZ ??1?$allocator@VCDataElement@CVertexStreamFormat@@@std@@QAE@XZ ?deallocate@?$allocator@VCDataElement@CVertexStreamFormat@@@std@@QAEXPAVCDataElement@CVertexStrea	-
+00a5e900	2	no home for ??0__false_type@std@@QAE@XZ ??1?$allocator@VCDataElement@CVertexStreamFormat@@@std@@QAE@XZ ??1?$_STLP_alloc_proxy@PAVCDataElement@CVertexStreamFormat@@V12@V?$allocator@VCDataElement@CVerte	-
+00a5eb70	2	no home for ??0__false_type@std@@QAE@XZ ??1?$allocator@VCDataElement@CVertexStreamFormat@@@std@@QAE@XZ ??1?$_STLP_alloc_proxy@PAVCDataElement@CVertexStreamFormat@@V12@V?$allocator@VCDataElement@CVerte	-
+00a669e0	2	no home for ??0?$_List_iterator@VCMaintainedEvent@@U?$_Nonconst_traits@VCMaintainedEvent@@@std@@@std@@QAE@ABU01@@Z ??E?$_List_iterator@VCMaintainedEvent@@U?$_Nonconst_traits@VCMaintainedEvent@@@std@@@	-
+00a69ed0	3	new local class with a shared header: CResource	-
+00a82000	1	-	-
+00a82ac0	1	-	-
+00a86ea0	2	no home for ??0__true_type@std@@QAE@XZ ?__copy_trivial@std@@YAPAXPBX0PAX@Z ?size@?$vector@JV?$allocator@J@std@@@std@@QBEIXZ ?begin@?$vector@JV?$allocator@J@std@@@std@@QAEPAJXZ ?end@?$vector@JV?$alloca	-
+00a90fc0	2	no home for ??0__false_type@std@@QAE@XZ ??A?$CArray@VCStreamInfo@CVertexShaderInput@@@@QBEABVCStreamInfo@CVertexShaderInput@@I@Z ??1?$allocator@VCDataElement@CVertexStreamFormat@@@std@@QAE@XZ ??1?$_ST	-
+00a91180	2	no home for ??0__false_type@std@@QAE@XZ ??A?$CArray@VCStreamInfo@CVertexShaderInput@@@@QBEABVCStreamInfo@CVertexShaderInput@@I@Z ??1?$allocator@VCDataElement@CVertexStreamFormat@@@std@@QAE@XZ ??1?$_ST	-
+00a91390	2	no home for ??0__false_type@std@@QAE@XZ ??A?$CArray@VCStreamInfo@CVertexShaderInput@@@@QBEABVCStreamInfo@CVertexShaderInput@@I@Z ??1?$allocator@VCDataElement@CVertexStreamFormat@@@std@@QAE@XZ ??1?$_ST	-
+00a92740	2	no home for ??0__false_type@std@@QAE@XZ ??A?$CArray@VCStreamInfo@CVertexShaderInput@@@@QBEABVCStreamInfo@CVertexShaderInput@@I@Z ??1?$allocator@VCDataElement@CVertexStreamFormat@@@std@@QAE@XZ ??1?$_ST	-
+00a98640	1	-	-
+00a986d0	1	-	-
+00a98760	2	no home for ??1?$allocator@VCDataElement@CVertexStreamFormat@@@std@@QAE@XZ ??1?$_STLP_alloc_proxy@PAVCDataElement@CVertexStreamFormat@@V12@V?$allocator@VCDataElement@CVertexStreamFormat@@@std@@@std@@Q	-
+00a987b0	2	no home for ??1?$allocator@VCDataElement@CVertexStreamFormat@@@std@@QAE@XZ ??1?$_STLP_alloc_proxy@PAVCDataElement@CVertexStreamFormat@@V12@V?$allocator@VCDataElement@CVertexStreamFormat@@@std@@@std@@Q	-
+00aa0fa0	2	-	-
+00aa2110	2	-	-
+00aa48d0	1	-	-
+00aa8f40	1	-	-
+00ab4540	2	no home for ??0__false_type@std@@QAE@XZ ??1?$allocator@VCDataElement@CVertexStreamFormat@@@std@@QAE@XZ ?deallocate@?$allocator@VCDataElement@CVertexStreamFormat@@@std@@QAEXPAVCDataElement@CVertexStrea	-
+00ab78d0	3	new local class with a shared header: CJoystick	-
+00abcf10	1	-	-
+00ac44c0	1	-	-
+00ad84d0	1	-	-
+00af4e10	2	-	-
+00af6ed0	1	-	-
+00b094b0	1	-	-
+00b20b10	3	new local class with a shared header: CPSCSplineBase	-
+00b2ec80	2	no home for ??0__false_type@std@@QAE@XZ ??0CGraphicFrame@@QAE@XZ ??0?$allocator@VCGraphicFrame@@@std@@QAE@XZ ??1?$allocator@VCGraphicFrame@@@std@@QAE@XZ ??1?$_STLP_alloc_proxy@PAVCGraphicFrame@@V1@V?$	-
+00b2f8e0	1	-	-
+00b3b5d0	1	-	-
+00b3b6d0	2	no home for ??1?$CCountedPointer@VCShaderResource@@@@QAE@XZ ??C?$CCountedPointer@VCShaderResource@@@@QBEPAVCShaderResource@@XZ ?ReleaseData@?$CCountedPointer@VCShaderResource@@@@QAEXXZ ?ShareData@?$CC	-
+00b3cb30	1	-	-
+00b6d420	1	-	-
+00b93eb0	1	-	-
+00bc9d60	1	-	-
+00bd8a10	3	new local class with a shared header: CArray	-
+00bdc150	3	new local class with a shared header: CLandscapeBackgroundTreeNode	-
+00bdcbb0	1	-	-
+00be9140	1	-	-
+00be9150	1	-	-
+00bec8d0	2	no home for ?begin@?$vector@EV?$allocator@E@std@@@std@@QAEPAEXZ ??0?$_Rb_tree_iterator@VCCharString@@U?$_Const_traits@VCCharString@@@std@@@std@@QAE@PAU?$_Rb_tree_node@VCCharString@@@1@@Z ?_M_root@?$_R	-
+00bedb60	2	no home for ??0CBaseClass@@QAE@ABV0@@Z ??1CCompositeSurfaceInfo@@UAE@XZ ??$_Construct@U?$pair@JVCCompositeSurfaceInfo@@@std@@U12@@std@@YAXPAU?$pair@JVCCompositeSurfaceInfo@@@0@ABU10@@Z	-
+00bee7b0	1	-	-
+00bee990	2	no home for ??0CBaseClass@@QAE@ABV0@@Z ??0?$CCountedPointer@VCCompositeSurfaceCache@@@@QAE@ABV0@@Z ??4CBaseClass@@QAEAAV0@ABV0@@Z ?ReleaseData@?$CCountedPointer@VCCompositeSurfaceCache@@@@QAEXXZ ??1CC	-
+00beeb80	1	-	-
+00bf67f0	3	new local class with a shared header: CLandscapeBackgroundTreeNode	-
+00bf6cd0	1	-	-
+00c0b180	1	-	-
+00c0ddb0	1	-	-
+00c0de00	1	-	-
+00c13840	2	-	-
+00c14080	1	-	-
+00c16670	1	-	-
+00c16680	1	-	-
+00c16690	1	-	-
+00c19610	1	-	-
+00c1c030	1	-	-
+00c1c230	1	-	-
+00c1e640	1	-	-
+00c20c50	1	-	-
+00c20c80	1	-	-
+00c20e50	1	-	-
+00c20eb0	1	-	-
+00c21e20	3	new local class with a shared header: CSoundEventSet	-
+00c25cb0	1	-	-
+00c26280	3	new local class with a shared header: CStreamBuffer	-
+00c2a210	3	new local class with a shared header: CSemaphore	-
+00c2a340	1	-	-
+00c2d0f0	1	-	-
+00c30840	3	new local class with a shared header: CLoadLog CString	-
+00c31970	3	new local class with a shared header: PKSerialiseCParser	-
+00c334f0	3	new local class with a shared header: CCodaObject	-
+00c35ca0	1	-	-
+00c35d50	2	no home for ?GetSize@CCodaBufferQueue@@QBEIXZ ?IsCreated@CCodaBufferQueue@@QBE_NXZ ?GetBuffer@CCodaSource@@QBEPAVCSalBuffer@@XZ ?Queue@CCodaSource@@QAEAAVCCodaBufferQueue@@XZ	-
+00c37970	3	new local class with a shared header: CAmbientSource	-
+00c38550	2	-	-
+00c3a970	2	no home for ??0CRampedParam@@QAE@XZ	-
+00c3baa0	1	-	-
+00c3d090	3	new local class with a shared header: CCodaContext	-
+00c3e760	3	new local class with a shared header: CSalPlatform	-
+00c3e890	3	new local class with a shared header: CSalPlatform	-
+00c40e20	1	-	-
+00c40f50	1	-	-
+00c41e40	3	new local class with a shared header: CCoda3DSource	-
+00c438f0	3	new local class with a shared header: CCodaSource	-
+00c44880	3	new local class with a shared header: CCoda2DSource	-
+00c44ab0	3	new local class with a shared header: CAudioParamBlock	-
+00c46f20	1	-	-
+00c48290	1	-	-
+00c49650	2	-	-
+00c49820	1	-	-
+00c4bfa0	1	-	-
+00c4bfc0	1	-	-
+00c4c030	1	-	-
+00c4c2c0	1	-	-
+00c4c2d0	1	-	-
+00c56ec0	2	-	-
+00c59890	3	new local class with a shared header: CSalBaseVoice CSalSwBaseVoice	-
+00c59c60	3	new local class with a shared header: CSalBaseVoice CSalSwBaseVoice	-
+00c59d80	3	new local class with a shared header: CSalBaseVoice	-
+00c59de0	3	new local class with a shared header: CSalBaseVoice	-
+00c5a5b0	1	-	-
+00c5a700	3	new local class with a shared header: CSalBaseVoice CSalSwBaseVoice	-
+00c5ab50	3	new local class with a shared header: CSalSwBaseVoice	-
+00c5b300	1	-	-
+00c5db30	1	-	-
+00c5dd70	2	-	-
+00c61be0	1	-	-
+00c62150	3	new local class with a shared header: CAmbientSource	-
+00c62320	3	new local class with a shared header: CAmbientTrigger	-
+00c6bdc0	2	-	-
+00c73820	1	-	-
+00c77780	3	new local class with a shared header: CFloatReverbParameterTranslator	-
+00c8db10	1	-	-
+00c8db20	1	-	-
+00c9cb60	1	-	-
+00ca6080	1	-	-
+00ca8090	3	new local class with a shared header: CBasePin	-
+00ca9b70	1	-	-
+00caa3c0	1	-	-
+00cb5180	1	-	-
+00cb62f0	1	-	-
+00cb6b00	1	-	-
+00cb6ea0	2	no home for ??1CScriptInfo@@QAE@XZ	-
+00cb6f10	2	no home for ??4CScriptInfo@@QAEAAV0@ABV0@@Z ??4?$pair@VCCharString@@VCScriptInfo@@@std@@QAEAAU01@ABU01@@Z ??$__pop_heap_aux@PAU?$pair@VCCharString@@VCScriptInfo@@@std@@U12@V?$CKeyPairCompareLess@VCCha	-
+00cb72a0	1	-	-
+00cb7b00	2	-	-
+00cb7b60	2	-	-
+00cb7d60	3	new local class with a shared header: CScriptBase	-
+00cb8960	2	no home for ??0__false_type@std@@QAE@XZ ?end@?$vector@U?$pair@_KV?$CCountedPointer@VCActiveEntityScriptBase@@@@@std@@V?$allocator@U?$pair@_KV?$CCountedPointer@VCActiveEntityScriptBase@@@@@std@@@2@@std	-
+00cb93e0	1	-	-
+00cb9fa0	1	-	-
+00cba190	2	no home for ?begin@?$vector@U?$pair@VCCharString@@V?$CCountedPointer@VCEntityScriptBindingBase@@@@@std@@V?$allocator@U?$pair@VCCharString@@V?$CCountedPointer@VCEntityScriptBindingBase@@@@@std@@@2@@std	-
+00cba1f0	2	no home for ?begin@?$vector@U?$pair@VCCharString@@V?$CCountedPointer@VCEntityScriptBindingBase@@@@@std@@V?$allocator@U?$pair@VCCharString@@V?$CCountedPointer@VCEntityScriptBindingBase@@@@@std@@@2@@std	-
+00cbbe50	3	new local class with a shared header: CRuntimeScriptedEntityPersist	-
+00cbc2b0	3	new local class with a shared header: CRuntimeScriptedEntityPersist	-
+00cbdef0	2	no home for ??$__lg@H@std@@YAHH@Z ??$__unguarded_insertion_sort@PAU?$pair@_KV?$CCountedPointer@VCActiveEntityScriptBase@@@@@std@@V?$CKeyPairCompareLess@_KV?$CCountedPointer@VCActiveEntityScriptBase@@@	-
+00cbdfd0	1	-	-
+00cd237a	1	-	-
+00cd283c	2	no home for ??0?$allocator@U?$_Rb_tree_node@U?$pair@$$CBVCCharString@@W4EScriptActiveStatus@@@std@@@std@@@std@@QAE@XZ ??1?$allocator@U?$_Rb_tree_node@U?$pair@$$CBVCCharString@@W4EScriptActiveStatus@@@	-
+00cd2b1c	1	-	-
+00cd2c3a	2	no home for ?allocate@?$allocator@U?$_Rb_tree_node@U?$pair@$$CBVCCharString@@W4EScriptActiveStatus@@@std@@@std@@@std@@QAEPAU?$_Rb_tree_node@U?$pair@$$CBVCCharString@@W4EScriptActiveStatus@@@std@@@2@IP	-
+00cd2d28	2	no home for ??1?$allocator@UCScreenFilterSThingByPass@@@std@@QAE@XZ ?deallocate@?$allocator@UCScreenFilterSThingByPass@@@std@@QAEXPAUCScreenFilterSThingByPass@@I@Z ??0?$allocator@UCScreenFilterSThingB	-
+00cd2d37	2	no home for ?_M_empty_initialize@?$_Rb_tree@VCCharString@@U?$pair@$$CBVCCharString@@W4EScriptActiveStatus@@@std@@U?$_Select1st@U?$pair@$$CBVCCharString@@W4EScriptActiveStatus@@@std@@@3@U?$less@VCCharS	-
+00cd3604	3	new local class with a shared header: CScriptGameResourceObjectScriptedThingBase	-
+00cd3640	2	no home for ??0?$allocator@U?$pair@$$CBVCCharString@@W4EScriptActiveStatus@@@std@@@std@@QAE@XZ ??1?$allocator@U?$pair@$$CBVCCharString@@W4EScriptActiveStatus@@@std@@@std@@QAE@XZ ?_M_empty_initialize@?	-
+00cdb530	1	-	-
+00cdb730	1	-	-
+00cdb790	2	no home for ??0__false_type@std@@QAE@XZ ??$_Destroy@VCConversation@@@std@@YAXPAVCConversation@@@Z ??$__destroy_aux@PAVCConversation@@@std@@YAXPAVCConversation@@0ABU__false_type@0@@Z ??$__destroy@PAVCC	-
+00cdb7c0	2	no home for ??0__false_type@std@@QAE@XZ ??$_Destroy@VCFireHeartPatternDef@@@std@@YAXPAVCFireHeartPatternDef@@@Z ??$__destroy_aux@PAVCFireHeartPatternDef@@@std@@YAXPAVCFireHeartPatternDef@@0ABU__false_	-
+00cdb7f0	2	no home for ??0__false_type@std@@QAE@XZ ??$_Destroy@VCArenaRoundDef@@@std@@YAXPAVCArenaRoundDef@@@Z ??$__destroy_aux@PAVCArenaRoundDef@@@std@@YAXPAVCArenaRoundDef@@0ABU__false_type@0@@Z ??$__destroy@P	-
+00cfd6c0	1	-	-
+00cff9a0	2	no home for ?clear@?$map@VCCharString@@VCScriptGameResourceObjectScriptedThingBase@@U?$less@VCCharString@@@std@@V?$allocator@U?$pair@$$CBVCCharString@@VCScriptGameResourceObjectScriptedThingBase@@@std	-
+00d15170	3	new local class with a shared header: CQ_BountyHuntScript	-
+00d18c50	3	new local class with a shared header: CQ_BountyHuntScript	-
+00d1e310	1	-	-
+00d34e80	2	no home for ??0__false_type@std@@QAE@XZ ?deallocate@?$allocator@VCFireHeartPatternDef@@@std@@QAEXPAVCFireHeartPatternDef@@I@Z ??$_Destroy@VCFireHeartPatternDef@@@std@@YAXPAVCFireHeartPatternDef@@@Z ??	-
+00d6aea0	2	no home for ??1CScriptGameResourceObjectBase@@UAE@XZ ??0?$CCountedPointer@VCScriptGameResourceObjectScriptedThingBase@@@@QAE@XZ ??1?$CCountedPointer@VCScriptGameResourceObjectScriptedThingBase@@@@QAE@	-
+00d6b240	2	no home for ??1CScriptGameResourceObjectBase@@UAE@XZ ??C?$CCountedPointer@VCScriptThing@@@@QBEPAVCScriptThing@@XZ ?IsNull@?$CCountedPointer@VCScriptThing@@@@QBE_NXZ ??0?$CCountedPointer@VCScriptGameRe	-
+00d701c0	2	no home for ??1CScriptGameResourceObjectBase@@UAE@XZ ??1?$CCountedPointer@VCScriptThing@@@@QAE@XZ ??0?$CCountedPointer@VCScriptGameResourceObjectScriptedThingBase@@@@QAE@XZ ??1?$CCountedPointer@VCScri	-
+00d7f880	2	no home for ??1CScriptGameResourceObjectBase@@UAE@XZ ??C?$CCountedPointer@VCScriptThing@@@@QBEPAVCScriptThing@@XZ ?IsNull@?$CCountedPointer@VCScriptThing@@@@QBE_NXZ ??0?$CCountedPointer@VCScriptGameRe	-
+00d87cb0	1	-	-
+00d9c2b0	2	no home for ??1?$CCountedPointer@VCScriptThing@@@@QAE@XZ	-
+00d9e9e0	3	new local class with a shared header: CGameScriptInterfaceBase	-
+00d9ecf0	3	new local class with a shared header: CQ_MinionCampScript	-
+00d9f6c0	1	-	-
+00da0c40	1	-	-
+00da0d90	1	-	-
+00da0e40	1	-	-
+00dc0830	1	-	-
+00dc8c80	1	-	-
+00df2090	3	new local class with a shared header: CQ_SummoningTheShipScript	-
+00dfde30	1	-	-
+00e02e50	1	-	-
+00e0ad40	1	-	-
+00e1cfd0	1	-	-
+00e1e040	1	-	-
+00e32fe0	1	-	-
+00e38eb0	1	-	-
+00e4a060	2	no home for ??1?$CCountedPointer@VCScriptThing@@@@QAE@XZ ?MakePredicate@?A0xccc3df2c@@YAPAXABVCScriptThing@@@Z ??0CEntityScriptBase@@QAE@ABV0@@Z ?UseScriptedThingHandle@?A0xccc3df2c@@YAXXZ ??0CRelucta	-
+00e54c10	2	no home for ??0__false_type@std@@QAE@XZ ?deallocate@?$allocator@VCConversation@@@std@@QAEXPAVCConversation@@I@Z ??$_Destroy@VCConversation@@@std@@YAXPAVCConversation@@@Z ??$__destroy_aux@PAVCConversat	-
+00e57530	1	-	-
+00e6af20	1	-	-
+00e75ba0	1	-	-
+00e76040	3	new local class with a shared header: CV_ExposeMayorScript	-
+00e7f410	1	-	-
+00e7f7f0	1	-	-
+00e7fb80	1	-	-
+00e9a270	1	-	-
+00ead800	1	-	-
+00ec46b0	2	no home for ??1?$CCountedPointer@VCScriptThing@@@@QAE@XZ ?MakePredicate@?A0x255a0378@@YAPAXABVCScriptThing@@@Z ??0CEntityScriptBase@@QAE@ABV0@@Z ?UseScriptedThingHandle@?A0x255a0378@@YAXXZ ??0CRTFE_Sp	-
+00ed41d0	1	-	-
+00ed43d0	1	-	-
+00ed99d0	1	-	-
+00ef3000	2	no home for ??0CCPPointerInfo@@QAE@KP6IXPAX@Z0@Z ??1?$CCountedPointer@VCScriptThing@@@@QAE@XZ ?MakePredicate@?A0x082726d2@@YAPAXABVCScriptThing@@@Z ??0CEntityScriptBase@@QAE@AAVCGameScriptInterfaceBas	-
+00efe9f0	1	-	-
+00f00ae0	2	no home for ??1?$CCountedPointer@VCScriptThing@@@@QAE@XZ	-
+00f079d0	3	new local class with a shared header: CQ_AmbushTradersScript	-
+00f25980	1	-	-
+00f25f90	1	-	-
+00f26920	1	-	-
+00f26c30	1	-	-
+00f27d10	2	no home for ??0__false_type@std@@QAE@XZ ?deallocate@?$allocator@VCHeroSoulsWaveDef@@@std@@QAEXPAVCHeroSoulsWaveDef@@I@Z ??$_Destroy@VCHeroSoulsWaveDef@@@std@@YAXPAVCHeroSoulsWaveDef@@@Z ??$__destroy_a	-
+00f2d1c0	2	no home for ??0__false_type@std@@QAE@XZ ?deallocate@?$allocator@VCFeatDef@@@std@@QAEXPAVCFeatDef@@I@Z ??$_Destroy@VCFeatDef@@@std@@YAXPAVCFeatDef@@@Z ??$__destroy_aux@PAVCFeatDef@@@std@@YAXPAVCFeatDef	-
+00f359f0	1	-	-
+00f35a00	1	-	-
+00f37d30	1	-	-
+00f3afc0	1	-	-
+0121a7ca	2	-	-
+0121ab3f	2	-	-
+0121ab5a	2	-	-
+0121ab77	2	-	-
+0121abb1	2	-	-
+0121abce	2	-	-
+0121abeb	2	-	-
+0121ac30	2	-	-
+0121ac70	2	-	-
+0121aca0	2	-	-
+0121acd0	2	-	-
+0121ad20	2	-	-
+0121ad50	2	-	-
+0121ad80	2	-	-
+0121adc0	2	-	-
+0121adf0	2	-	-
+0121e0c0	2	-	-
+0121e0e0	2	-	-
+0121e100	2	-	-
+0121e120	2	-	-
+0121e3d0	2	-	-
+0121ed00	2	-	-
+0121ed20	2	-	-
+0121ed60	2	-	-
+0121f220	2	-	-
+0121f4b0	1	-	-
+0121f4d0	1	-	-
+0121f530	2	-	-
+0121f550	2	-	-
+0121f630	2	-	-
+0121f810	2	-	-
+0121f830	2	-	-
+01221bf0	2	-	-
+01221c00	2	-	-
+01221c10	2	-	-
+01221cc0	2	-	-
+01221cf0	2	-	-
+01223c80	2	-	-
+01224170	2	-	-
+01224680	2	-	-
+012246a0	2	-	-
+012246c0	2	-	-
+01224c30	1	-	-
+01224c40	1	-	-
+01228ed8	2	-	-
