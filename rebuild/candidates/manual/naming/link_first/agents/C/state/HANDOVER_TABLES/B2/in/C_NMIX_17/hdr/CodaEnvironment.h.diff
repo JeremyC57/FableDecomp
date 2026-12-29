@@ -1,0 +1,15 @@
+--- a/rebuild/include/engine/CodaEnvironment.h
++++ b/rebuild/include/engine/CodaEnvironment.h
+@@ -84,6 +84,12 @@
+ public:
+ #endif
+  const CENVIRONMENT& GetParams()const{return m_Params;}
++#ifdef FABLE_RETAIL_CCODAENVIRONMENT_SETTERS
++ // Retail opt-in (rows 0x00C40C70, 0x00C40CC0, 0x00C40CF0; default off): SDK 2.10 CodaEnvironment.obj. Declarations only.
++ void SetHFReference(unsigned int frequency);
++ void SetRolloff(float rolloff);
++ void SetAirAbsorptionHF(int absorption);
++#endif
+  unsigned int GetCommit()const{return m_ffCommit;}
+ private:
+  CENVIRONMENT m_Params;

@@ -1,0 +1,21 @@
+--- a/rebuild/include/engine/CStreamingFontBank.h
++++ b/rebuild/include/engine/CStreamingFontBank.h
+@@ -65,6 +65,18 @@
+     static class C2DVector AlphaMaskUVMul;
+     static class C2DVector AlphaMaskUVAdd;
+ #endif
++#ifdef FABLE_RETAIL_CSTREAMINGFONTBANK_FONTVERTEX
++    // Opt-in (row 0x009A25D0 Render; needs engine/D3DXVECTOR4.h first): the two vertices of the quads. Members: Ego_r.pdb, 28 and 36 bytes. Constructors:
++    // FableWin.pdb ??0CFontVertex@CStreamingFontBank@@QAE@ABUD3DXVECTOR4@@KMM@Z and ??0CFontVertexMask@CStreamingFontBank@@QAE@ABUD3DXVECTOR4@@KMMMM@Z.
++    struct CFontVertex {
++        D3DXVECTOR4 Position; unsigned long Colour; float TU, TV;
++        CFontVertex(const D3DXVECTOR4& position, unsigned long colour, float tu, float tv) : Position(position), Colour(colour), TU(tu), TV(tv) { }
++    };
++    struct CFontVertexMask {
++        D3DXVECTOR4 Position; unsigned long Colour; float TU, TV, MaskU, MaskV;
++        CFontVertexMask(const D3DXVECTOR4& position, unsigned long colour, float tu, float tv, float mask_u, float mask_v) : Position(position), Colour(colour), TU(tu), TV(tv), MaskU(mask_u), MaskV(mask_v) { }
++    };
++#endif
+ protected:
+ #ifdef FABLE_RETAIL_CENGINEPRIMITIVEMANAGERTEXT_RENDER
+     static bool UseFixedFunction;

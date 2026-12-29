@@ -1,0 +1,5 @@
+006c1ed0 004d6931 ??_G?$CIntelligentPointer@VCThingAICreature@@@@UAEPAXI@Z 30 bytes SAME BYTES AND TARGETS AS HEAD
+0065b598 004ac8a0 ??1?$set@JU?$less@J@std@@V?$allocator@J@2@@std@@QAE@XZ 5 bytes SAME BYTES AND TARGETS AS HEAD
+00e81d10 0049b760 ?resize@?$vector@VCCharString@@V?$allocator@VCCharString@@@std@@@std@@QAEXI@Z 40 bytes SAME BYTES AND TARGETS AS HEAD
+0065ad37 0050c060 ?Release@?$CDefPointer@$$CBVCSimBuildingDef@@@@QAEXXZ 24 bytes SAME BYTES AND TARGETS AS HEAD
+0065ad37 0050f890 ??1?$CDefPointer@$$CBVCSimBuildingDef@@@@QAE@XZ 24 bytes SAME BYTES AND TARGETS AS HEAD
