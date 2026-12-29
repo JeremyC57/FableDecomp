@@ -23,7 +23,7 @@
 +#ifdef FABLE_RETAIL_CINSTANCEMANAGER_INSTANCES       // opt-in, declarations only: how the manager picks and starts an instance
 +    void UseInstance(unsigned int index, const SThemeRequest* request);   // 0x00C2D260
 +    CInstance* GetCurrentInstance();                                      // 0x00C2D2B0
-+    int GetCurrentInfo(long* info174, long* info178, long* position);     // 0x00C2D420
++    int GetCurrentInfo(long* position, long* loopCount, long* length);    // 0x00C2D420
 +    void Update();                                                        // 0x00C2D490
 +    CInstance* FindQuietestInstance();                                    // 0x00C2D520
 +#endif

@@ -44,6 +44,19 @@
      void ApplyGainToFrame(CCodaFrame& frame, unsigned long sampleRate);   // 0x00C3A7D0
  };
  struct SStreamFormat { unsigned long m_channels; long m_rate; };
+@@ -68,9 +72,9 @@
+     CASyncDecoder m_registry;                   // +0xFC
+     CInterpolatedFloat m_138;                            // +0x138
+     CFrameStreamer* m_pFrameStreamer;                    // +0x16C
+-    long m_position;                                     // +0x170, of the last start message
+-    long m_param1;                                       // +0x174, the two words of the last format or frame message
+-    long m_param2;                                       // +0x178
++    long m_length;                                       // +0x170, of the stream in frames, from the answer to the open request; -1 without a stream
++    long m_position;                                     // +0x174, in frames, from the last answer to a seek or a read request
++    long m_loopCount;                                    // +0x178, the loops that are left, from the same answer
+     float m_scale;                                       // +0x17C
+     CInstance();
+     ~CInstance();                                        // 0x00C38B20
 @@ -79,6 +83,15 @@
      bool Query(bool* stop, SStreamFormat* format);   // 0x00C38A40
      CCodaFrame* Current();                               // 0x00C38AC0, the frame of the next message
@@ -51,11 +64,11 @@
 +#ifdef FABLE_RETAIL_CINSTANCE_PLAYBACK                   // opt-in, declarations only: what CInstanceManager asks of an instance
 +    bool IsFinished() const;                             // 0x00C38830
 +    bool IsIdle() const;                                 // 0x00C38840
-+    long GetInfo178() const;                             // 0x00C38870
-+    long GetInfo174() const;                             // 0x00C38880
-+    long GetPosition() const;                            // 0x00C38890
++    long GetLoopCount() const;                           // 0x00C38870
++    long GetPosition() const;                            // 0x00C38880
++    long GetLength() const;                              // 0x00C38890
 +    void Start();                                        // 0x00C38A20
-+    void Setup(PKCFileManager* files, const unsigned short* name, long mode, float amount, long userData, const PKCBufferedReaderParams& segment, float gain, float time);   // 0x00C38CD0
++    void Setup(PKCFileManager* files, const unsigned short* name, long mode, float amount, long loopCount, const PKCBufferedReaderParams& segment, float gain, float time);   // 0x00C38CD0
 +#endif
      void Final();                                        // 0x00C38B10
      void Update(unsigned long frames, unsigned long samples, unsigned long prime);   // 0x00C38D60
