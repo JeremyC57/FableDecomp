@@ -9,3 +9,4 @@
 - Tests: hn/tests7.py -> hn/mkt.py; 0041e6d3 only by hn/own_0041e6d3/make.py.
 - Open for later, both HEAD's text: no shared header has NSoundDefines::EGainBits (006b1f30) or EPhysicsInteractionType (008c89d0); CRegionDef in 006b1f30 needs a switch for the type of ReverbEnvironmentType.
 - FINISH: ticket lane3; start sh2/afterg3.sh (written, never run) as in HOWTO step 7; read C_GETSUBDEF_3.pk5.txt; fill @BUILT@ in the README; put HEAD_PAIRS.tsv and HEAD_PAIRS_CONTROL.txt from sh2/hp_C_GETSUBDEF_3 into the kit's logs; close.sh; give the ticket back.
+- FINISH 01:35: ticket lane3 taken, base 6f19eb851e, all checks again in sh2/g3j (good), in/KIT/EXPECTED_ADD.tsv (5 moves, measured by C_GETSUBDEF_3.fin/trk.sh), build by sh2/afterg3.sh running (sh2/buildg3.out).
