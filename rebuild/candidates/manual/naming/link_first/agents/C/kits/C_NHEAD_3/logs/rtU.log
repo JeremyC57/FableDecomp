@@ -1,0 +1,26 @@
+00c47f10 PASS | without the object NO EXE
+    unwind +0: lea ecx, [ebp - 0x50] -> FAIL exit 1
+    unwind +8: lea ecx, [ebp - 0x78] -> FAIL exit 1
+    unwind +10: lea ecx, [ebp - 0x94] -> FAIL exit 1
+    unwind +1b: mov eax, dword ptr [ebp - 0xa8] -> FAIL exit 1
+01215910 PASS | without the object NO EXE
+    unwind +0: lea ecx, [ebp - 0x50] -> FAIL exit 1
+    unwind +8: lea ecx, [ebp - 0x78] -> FAIL exit 1
+    unwind +10: lea ecx, [ebp - 0x94] -> FAIL exit 1
+    unwind +1b: mov eax, dword ptr [ebp - 0xa8] -> FAIL exit 1
+01215918 PASS | without the object NO EXE
+    unwind +0: lea ecx, [ebp - 0x50] -> FAIL exit 1
+    unwind +8: lea ecx, [ebp - 0x78] -> FAIL exit 1
+    unwind +10: lea ecx, [ebp - 0x94] -> FAIL exit 1
+    unwind +1b: mov eax, dword ptr [ebp - 0xa8] -> FAIL exit 1
+01215920 PASS | without the object NO EXE
+    unwind +0: lea ecx, [ebp - 0x50] -> FAIL exit 1
+    unwind +8: lea ecx, [ebp - 0x78] -> FAIL exit 1
+    unwind +10: lea ecx, [ebp - 0x94] -> FAIL exit 1
+    unwind +1b: mov eax, dword ptr [ebp - 0xa8] -> FAIL exit 1
+0121592b PASS | without the object NO EXE
+    unwind +0: lea ecx, [ebp - 0x50] -> FAIL exit 1
+    unwind +8: lea ecx, [ebp - 0x78] -> FAIL exit 1
+    unwind +10: lea ecx, [ebp - 0x94] -> FAIL exit 1
+    unwind +1b: mov eax, dword ptr [ebp - 0xa8] -> FAIL exit 1
+bad 0

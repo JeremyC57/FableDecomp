@@ -1,0 +1,294 @@
+00985f40	CAIBrain	176	engine/CAIBrain.h:43	-
+00985f40	CBaseIntelligentPointerCtor	-	no header:	-
+00985f40	CIntelligentPointerThing	-	no header:	-
+00b599c0	CLocalDetailCacheMap	120	engine/CLocalDetailCacheMap.h:46	-
+00b599c0	CLocalDetailCacheMap	120	candidates/local_detail_cache_compiled.h:36	#ifndef FABLETLC_LOCAL_DETAIL_CACHE_COMPILED_H
+00b599c0	CEngineMap	164	engine/CEngineMap.h:21	-
+00b599c0	CEngineMap	164	candidates/landscape_background_lod_compiled.h:15	#ifndef FABLETLC_LANDSCAPE_BACKGROUND_LOD_COMPILED_H
+00b599c0	CEngineLocalDetailGenerator	180	engine/CEngineLocalDetailGenerator.h:17	-
+00b599c0	CEngineLocalDetailGenerator	180	engine/_quarantine/CEngineLocalDetailGenerator.h:15	-
+00b59a30	CEngineCamera	552	engine/CEngineCamera.h:13	#if defined(FABLE_RETAIL_CENGINECAMERA_POSITION)
+00b59a30	CEngineCamera	552	engine/CEngineCamera.h:269	NOT(#if defined(FABLE_RETAIL_CENGINECAMERA_POSITION)) && #ifdef FABLE_RETAIL_CENGINECAMERA
+00b59a30	CEngineCamera	552	engine/CEngineCamera.h:353	NOT(#if defined(FABLE_RETAIL_CENGINECAMERA_POSITION)) && NOT(#ifdef FABLE_RETAIL_CENGINECAMERA)
+00b59a30	CLocalDetailCacheMap	120	engine/CLocalDetailCacheMap.h:46	-
+00b59a30	CLocalDetailCacheMap	120	candidates/local_detail_cache_compiled.h:36	#ifndef FABLETLC_LOCAL_DETAIL_CACHE_COMPILED_H
+00b59a30	CEngineMap	164	engine/CEngineMap.h:21	-
+00b59a30	CEngineMap	164	candidates/landscape_background_lod_compiled.h:15	#ifndef FABLETLC_LANDSCAPE_BACKGROUND_LOD_COMPILED_H
+00b59a30	CEngineComponentParams	128	engine/CEngineComponentRenderParams.h:11	-
+00b59a30	CEngineLocalDetailGenerator	180	engine/CEngineLocalDetailGenerator.h:17	-
+00b59a30	CEngineLocalDetailGenerator	180	engine/_quarantine/CEngineLocalDetailGenerator.h:15	-
+00b812f0	C4DVector	16	engine/C4DVector.h:15	-
+00b812f0	CMatrix3x4	48	engine/CMatrix3x4.h:30	-
+00b812f0	CParticleSimulation	128	engine/CParticleSimulation.h:29	-
+00b812f0	CParticleProgram	368	engine/CParticleProgram.h:52	#ifdef FABLE_RETAIL_CPARTICLEPROGRAM
+00b812f0	CParticleProgram	368	engine/CParticleProgram.h:219	NOT(#ifdef FABLE_RETAIL_CPARTICLEPROGRAM)
+00b812f0	C3DClothPrimitive	20	engine/C3DClothPrimitive.h:13	#ifdef FABLE_RETAIL_C3DPRIMITIVE2_LOADBINARY_PASS27
+00b812f0	C3DClothPrimitive	20	engine/C3DClothPrimitive.h:15	NOT(#ifdef FABLE_RETAIL_C3DPRIMITIVE2_LOADBINARY_PASS27)
+00b812f0	C3DBoundingSphere	16	engine/C3DBoundingSphere.h:9	-
+00b812f0	C3DPrimitive2	172	engine/C3DPrimitive2.h:142	#ifdef FABLE_RETAIL_C3DPRIMITIVE2_HIERARCHY
+00b812f0	C3DPrimitive2	172	engine/C3DPrimitive2.h:144	NOT(#ifdef FABLE_RETAIL_C3DPRIMITIVE2_HIERARCHY)
+00b812f0	C3DMeshInfo	96	engine/C3DMeshInfo.h:31	#ifdef FABLE_RETAIL_CMESHDATABANKENTRY
+00b812f0	C3DMeshInfo	96	engine/C3DMeshInfo.h:196	NOT(#ifdef FABLE_RETAIL_CMESHDATABANKENTRY)
+00b812f0	CEngineInternalPrimitiveBase	72	engine/CEngineInternalPrimitiveBase.h:38	#if defined(FABLE_RETAIL_CENGINEINTERNALPRIMITIVEBASE_ATTACHED)
+00b812f0	CEngineInternalPrimitiveBase	72	engine/CEngineInternalPrimitiveBase.h:217	NOT(#if defined(FABLE_RETAIL_CENGINEINTERNALPRIMITIVEBASE_ATTACHED)) #elif defined(FABLE_RETAIL_CENGINEINTERNALPRIMITIVEBASE_CLASS)
+00b812f0	CEngineInternalPrimitiveBase	72	engine/CEngineInternalPrimitiveBase.h:299	NOT(NOT(#if defined(FABLE_RETAIL_CENGINEINTERNALPRIMITIVEBASE_ATTACHED)) #elif defined(FABLE_RETAIL_CENGINEINTERNALPRIMITIVEBASE_CLASS))
+00b812f0	CEngineInternalPrimitiveMeshBase	112	engine/CEngineInternalPrimitiveMeshBase.h:40	-
+00b812f0	CEngineInternalPrimitiveMeshBase	112	engine/_quarantine/CEngineInternalPrimitiveMeshBase.h:15	-
+00b812f0	CEngineInternalPrimitiveStaticMesh	172	engine/CEngineInternalPrimitiveStaticMesh.h:30	#ifdef FABLE_RETAIL_CENGINEINTERNALPRIMITIVESTATICMESH
+00b812f0	CEngineInternalPrimitiveStaticMesh	172	engine/CEngineInternalPrimitiveStaticMesh.h:125	NOT(#ifdef FABLE_RETAIL_CENGINEINTERNALPRIMITIVESTATICMESH)
+00b812f0	CEngineSubPrimitiveBase	24	engine/CEngineSubPrimitiveBase.h:8	-
+00b812f0	CEngineSubPrimitiveMeshBase	36	engine/CEngineSubPrimitiveRepeatedStaticMesh.h:15	-
+00b812f0	CEngineSubPrimitiveStaticMesh	-	engine/CEngineSubPrimitiveStaticMesh.h:7	#ifdef FABLE_RETAIL_PASS22_STATIC_MESH_RENDER
+00b812f0	CEngineSubPrimitiveStaticMesh	-	engine/CEngineSubPrimitiveStaticMesh.h:24	NOT(#ifdef FABLE_RETAIL_PASS22_STATIC_MESH_RENDER)
+00b812f0	ERenderPassType	-	engine/CEngineRenderEnums.h:18	-
+00b812f0	CEngineClothRenderer	264	engine/CEngineClothRenderer.h:28	#ifdef FABLE_RETAIL_CENGINECLOTHRENDERER_MEMBERS
+00b812f0	CEngineClothRenderer	264	engine/CEngineClothRenderer.h:90	NOT(#ifdef FABLE_RETAIL_CENGINECLOTHRENDERER_MEMBERS)
+00b812f0	CEnginePrimitiveRenderer	856	engine/CEnginePrimitiveRenderer.h:88	#ifdef FABLE_RETAIL_CENGINEPRIMITIVERENDERER
+00b812f0	CEnginePrimitiveRenderer	856	engine/CEnginePrimitiveRenderer.h:343	NOT(#ifdef FABLE_RETAIL_CENGINEPRIMITIVERENDERER)
+00b812f0	CEngineInterpolationInfoSet	12	engine/CEngineInterpolationInfo.h:15	#ifdef FABLE_RETAIL_CENGINEINTERPOLATIONINFO_NESTED_SET
+00b812f0	CEngineInterpolationInfoSet	12	engine/CEngineInterpolationInfo.h:40	NOT(#ifdef FABLE_RETAIL_CENGINEINTERPOLATIONINFO_NESTED_SET)
+00b812f0	CEngineInterpolationInfo	112	engine/CEngineInterpolationInfo.h:13	#ifdef FABLE_RETAIL_CENGINEINTERPOLATIONINFO_NESTED_SET
+00b812f0	CEngineInterpolationInfo	112	engine/CEngineInterpolationInfo.h:53	NOT(#ifdef FABLE_RETAIL_CENGINEINTERPOLATIONINFO_NESTED_SET)
+00b812f0	CEngineSimulationManager	4240	engine/CEngineSimulationManager.h:34	#ifdef FABLE_RETAIL_CENGINESIMULATIONMANAGER
+00b812f0	CEngineSimulationManager	4240	engine/CEngineSimulationManager.h:102	NOT(#ifdef FABLE_RETAIL_CENGINESIMULATIONMANAGER)
+00b812f0	CEngineSimulationBase	12	engine/CEngineSimulationBase.h:10	-
+00b812f0	CEngineClothSimulationMeshBase	184	engine/CEngineClothSimulationMeshBase.h:20	-
+00b812f0	CEngineClothSimulationStaticMesh	-	engine/CEngineClothSimulationStaticMesh.h:12	#ifdef FABLE_RETAIL_VT_CENGINECLOTHSIMULATIONSTATICMESH
+00bd7110	C3DAnimationBlendState	8	engine/C3DAnimationBlendState.h:53	-
+00bd7110	C3DClothPrimitive	20	engine/C3DClothPrimitive.h:13	#ifdef FABLE_RETAIL_C3DPRIMITIVE2_LOADBINARY_PASS27
+00bd7110	C3DClothPrimitive	20	engine/C3DClothPrimitive.h:15	NOT(#ifdef FABLE_RETAIL_C3DPRIMITIVE2_LOADBINARY_PASS27)
+00bd7110	C3DClothPrimitivePointer	-	no header:	-
+00bd7110	C3DPrimitive2	172	engine/C3DPrimitive2.h:142	#ifdef FABLE_RETAIL_C3DPRIMITIVE2_HIERARCHY
+00bd7110	C3DPrimitive2	172	engine/C3DPrimitive2.h:144	NOT(#ifdef FABLE_RETAIL_C3DPRIMITIVE2_HIERARCHY)
+00bd7110	CEngineSimulationBase	12	engine/CEngineSimulationBase.h:10	-
+00bd7110	CEnginePrimitiveSimulationInfo	24	engine/CEnginePrimitiveSimulationInfo.h:12	-
+00bd7110	CEngineInternalPrimitiveAnimatedMesh	300	engine/CEngineInternalPrimitiveAnimatedMesh.h:85	-
+00bd7110	CEngineInternalPrimitiveAnimatedMesh	300	engine/_quarantine/CEngineInternalPrimitiveAnimatedMesh.h:13	-
+00bd7110	CEngineSubPrimitiveBase	24	engine/CEngineSubPrimitiveBase.h:8	-
+00bd7110	CEngineSubPrimitiveAnimatedMesh	-	engine/CEngineSubPrimitiveAnimatedMesh.h:8	#ifdef FABLE_RETAIL_PASS22_ANIMATED_MESH_RENDER
+00bd7110	ERenderPassType	-	engine/CEngineRenderEnums.h:18	-
+00bd7110	CEnginePrimitiveManagerAnimatedMeshesBase	1680	engine/CEnginePrimitiveManagerAnimatedMeshesBase.h:22	-
+00bdd930	CObjectCacheGroupCollection	60	engine/CLocalDetailCacheMap.h:267	#ifdef FABLE_RETAIL_CLOCALDETAILCACHEMAP_QUADTREE && #ifdef FABLE_RETAIL_CLOCALDETAILCACHEMAP_CALCBOUNDINGSPHERE
+00bdd930	CObjectCacheGroupCollection	60	engine/CLocalDetailCacheMap.h:283	#ifdef FABLE_RETAIL_CLOCALDETAILCACHEMAP_LOADSTATICCONTENTS
+00bdd930	CObjectCacheGroupOwner_00bdd930	-	no header:	-
+00bdda80	C3DVector	12	engine/C3DVector.h:211	-
+00bdda80	C3DBoundingSphere	16	engine/C3DBoundingSphere.h:9	-
+00bdda80	CEngineCamera	552	engine/CEngineCamera.h:13	#if defined(FABLE_RETAIL_CENGINECAMERA_POSITION)
+00bdda80	CEngineCamera	552	engine/CEngineCamera.h:269	NOT(#if defined(FABLE_RETAIL_CENGINECAMERA_POSITION)) && #ifdef FABLE_RETAIL_CENGINECAMERA
+00bdda80	CEngineCamera	552	engine/CEngineCamera.h:353	NOT(#if defined(FABLE_RETAIL_CENGINECAMERA_POSITION)) && NOT(#ifdef FABLE_RETAIL_CENGINECAMERA)
+00bdda80	CEngineLocalDetailGenerator	180	engine/CEngineLocalDetailGenerator.h:17	-
+00bdda80	CEngineLocalDetailGenerator	180	engine/_quarantine/CEngineLocalDetailGenerator.h:15	-
+00bdda80	CLocalDetailCacheMap	120	engine/CLocalDetailCacheMap.h:46	-
+00bdda80	CLocalDetailCacheMap	120	candidates/local_detail_cache_compiled.h:36	#ifndef FABLETLC_LOCAL_DETAIL_CACHE_COMPILED_H
+00bdda80	CObjectCacheGroupCollection	60	engine/CLocalDetailCacheMap.h:267	#ifdef FABLE_RETAIL_CLOCALDETAILCACHEMAP_QUADTREE && #ifdef FABLE_RETAIL_CLOCALDETAILCACHEMAP_CALCBOUNDINGSPHERE
+00bdda80	CObjectCacheGroupCollection	60	engine/CLocalDetailCacheMap.h:283	#ifdef FABLE_RETAIL_CLOCALDETAILCACHEMAP_LOADSTATICCONTENTS
+00bdda80	CQuadTreeElement	76	engine/CLocalDetailCacheMap.h:108	#ifdef FABLE_RETAIL_CLOCALDETAILCACHEMAP_SUBOBJECTS
+00bdda80	CQuadTreeElement	76	engine/CLocalDetailCacheMap.h:232	#ifdef FABLE_RETAIL_CLOCALDETAILCACHEMAP_QUADTREE && #ifndef FABLE_RETAIL_CLOCALDETAILCACHEMAP_SUBOBJECTS
+00bdda80	CQuadTreeElement	76	candidates/local_detail_cache_compiled.h:23	#ifndef FABLETLC_LOCAL_DETAIL_CACHE_COMPILED_H
+00bddd70	CQuadTreeElementCalls	-	no header:	-
+00bddd70	CLocalDetailCacheMap_Methods	-	no header:	-
+00bf6f80	CEngineLandscapeMapInfo	-	no header:	-
+00bf6f80	CEngineLandscapeMap	120	engine/CEngineLandscapeMap.h:97	-
+00bf6f80	CEngineLandscapeMap	120	engine/_quarantine/CEngineLandscapeMap.h:29	-
+00bf6f80	CEngineLandscapeMap	120	candidates/landscape_map_open_compiled.h:36	#ifndef FABLETLC_LANDSCAPE_MAP_OPEN_COMPILED_H
+00bf6f80	CEngineLandscapeMap	120	candidates/landscape_map_update_foreground_compiled.h:129	#ifndef FABLETLC_LANDSCAPE_MAP_UPDATE_FOREGROUND_COMPILED_H
+00bf6f80	CEngineLandscapeMap	120	candidates/landscape_renderer_release_compiled.h:7	#ifndef FABLETLC_LANDSCAPE_RENDERER_RELEASE_COMPILED_H
+00bf6f80	CEngineLandscapeMap	120	candidates/landscape_patch_load_foreground_compiled.h:96	#ifndef FABLETLC_LANDSCAPE_PATCH_LOAD_FOREGROUND_COMPILED_H
+00bf6f80	C3DBoundingBox	24	engine/C3DBoundingBox.h:9	-
+00bf6f80	CLODLoadInfo	16	engine/CLandscapeBackgroundTreeNode.h:54	#ifdef FABLE_RETAIL_LANDSCAPE_BACKGROUND_TREE_NODE_PASS22
+00bf6f80	CLandscapeBackgroundPatch	284	engine/CLandscapeBackgroundPatch.h:32	#ifdef FABLE_RETAIL_LANDSCAPE_BACKGROUND_PATCH
+00bf6f80	CLandscapeBackgroundPatch	284	engine/CLandscapeBackgroundPatch.h:141	NOT(#ifdef FABLE_RETAIL_LANDSCAPE_BACKGROUND_PATCH)
+00bf6f80	CLandscapeBackgroundPatch	284	candidates/landscape_background_patch_compressed.h:75	#ifndef FABLETLC_LANDSCAPE_BACKGROUND_PATCH_COMPRESSED_H
+00bf6f80	CLandscapeBackgroundPatch	284	candidates/landscape_background_patch_render_compiled.h:44	#ifndef FABLETLC_LANDSCAPE_BACKGROUND_PATCH_RENDER_COMPILED_H
+00bf6f80	CLandscapeBackgroundPatch	284	candidates/landscape_background_patch_load_compiled.h:106	#ifndef FABLETLC_LANDSCAPE_BACKGROUND_PATCH_LOAD_COMPILED_H
+00bf6f80	CLandscapeBackgroundTreeNode	240	engine/CLandscapeBackgroundTreeNode.h:45	#ifdef FABLE_RETAIL_LANDSCAPE_BACKGROUND_TREE_NODE_PASS22
+00bf6f80	CLandscapeBackgroundTreeNode	240	engine/CLandscapeBackgroundTreeNode.h:190	NOT(#ifdef FABLE_RETAIL_LANDSCAPE_BACKGROUND_TREE_NODE_PASS22)
+00bf6f80	CLandscapeBackgroundTreeNode	240	candidates/background_tree_node_compiled.h:40	#ifndef FABLETLC_BACKGROUND_TREE_NODE_COMPILED_H
+00bf6f80	CLandscapeBackgroundTreeNode	240	candidates/background_tree_static_lod_compiled.h:42	#ifndef FABLETLC_BACKGROUND_TREE_STATIC_LOD_COMPILED_H
+00bf6f80	CLandscapeBackgroundTreeNode	240	candidates/landscape_background_lod_compiled.h:131	#ifndef FABLETLC_LANDSCAPE_BACKGROUND_LOD_COMPILED_H && NOT(#ifdef FABLE_RETAIL_LANDSCAPE_BACKGROUND_LOD_ENGINE_CLASSES)
+00bf6f80	CLandscapeBackgroundTreeNode	240	candidates/landscape_background_patch_load_compiled.h:61	#ifndef FABLETLC_LANDSCAPE_BACKGROUND_PATCH_LOAD_COMPILED_H
+00c16900	CIntelligentPointer_00c16900	-	no header:	-
+00c1bda0	CDistanceFalloff_00c1bda0	-	no header:	-
+00c22100	CSoundEventSet	-	libpk/CSoundEventSet.h:208	#ifdef FABLE_RETAIL_CSOUNDEVENTSET_AGGREGATE && #ifdef FABLE_RETAIL_LIBPK_EVENT_LISTS_PASS33
+00c22100	CSoundEventSet	-	libpk/CSoundEventSet.h:258	#ifdef FABLE_RETAIL_CSOUNDEVENTSET_AGGREGATE && NOT(#ifdef FABLE_RETAIL_LIBPK_EVENT_LISTS_PASS33)
+00c22100	CSoundEventSet	-	libpk/CSoundEventSet.h:275	NOT(#ifdef FABLE_RETAIL_CSOUNDEVENTSET_AGGREGATE)
+00c22100	CSoundEventSet	-	libpk/LHAudioEventPosition.h:28	-
+00c28050	SFreeArea_00c28050	-	no header:	-
+00c28050	PKCHandleBasedMemoryPool	-	libpk/PKCHandleBasedMemoryPool.h:121	-
+00c28080	SFreeArea_00c28080	-	no header:	-
+00c28080	PKCHandleBasedMemoryPool	-	libpk/PKCHandleBasedMemoryPool.h:121	-
+00c28120	CHeader	32	engine/CHandleBasedMemoryPool.h:19	#if defined(FABLE_RETAIL_CHANDLEBASEDMEMORYPOOL_DEFRAG)
+00c28120	CHeader	32	libpk/PKCHandleBasedMemoryPool.h:22	-
+00c28120	CHeader	32	libpk/PKCHandleBasedMemoryPool.h:127	#if defined(FABLE_RETAIL_LIBPK_HANDLEINFO_DINKUMWARE) || defined(FABLE_RETAIL_HANDLE_POOL_LIFETIME_PASS33)
+00c28120	PKCHandleBasedMemoryPool	-	libpk/PKCHandleBasedMemoryPool.h:121	-
+00c28580	CHeader	32	engine/CHandleBasedMemoryPool.h:19	#if defined(FABLE_RETAIL_CHANDLEBASEDMEMORYPOOL_DEFRAG)
+00c28580	CHeader	32	libpk/PKCHandleBasedMemoryPool.h:22	-
+00c28580	CHeader	32	libpk/PKCHandleBasedMemoryPool.h:127	#if defined(FABLE_RETAIL_LIBPK_HANDLEINFO_DINKUMWARE) || defined(FABLE_RETAIL_HANDLE_POOL_LIFETIME_PASS33)
+00c28580	allocator	-	stlport/fable_containers.h:828	-
+00c28580	allocator	-	stl/_alloc.h:337	#ifndef _STLP_INTERNAL_ALLOC_H
+00c28580	allocator	-	libpk/DinkumwareVector.h:7	-
+00c28580	allocator	-	libpk/PKCHandleBasedMemoryPool.h:43	NOT(#ifdef FABLE_RETAIL_LIBPK_HANDLEINFO_DINKUMWARE)
+00c28580	_Ptrit	-	libpk/PKCHandleBasedMemoryPool.h:45	NOT(#ifdef FABLE_RETAIL_LIBPK_HANDLEINFO_DINKUMWARE)
+00c28580	PKCHandleBasedMemoryPool	-	libpk/PKCHandleBasedMemoryPool.h:121	-
+00c28610	CHandleSlot	-	no header:	-
+00c28610	CHandleBasedMemoryPool_Retail	-	no header:	-
+00c28690	CHeader	32	engine/CHandleBasedMemoryPool.h:19	#if defined(FABLE_RETAIL_CHANDLEBASEDMEMORYPOOL_DEFRAG)
+00c28690	CHeader	32	libpk/PKCHandleBasedMemoryPool.h:22	-
+00c28690	CHeader	32	libpk/PKCHandleBasedMemoryPool.h:127	#if defined(FABLE_RETAIL_LIBPK_HANDLEINFO_DINKUMWARE) || defined(FABLE_RETAIL_HANDLE_POOL_LIFETIME_PASS33)
+00c28690	allocator	-	stlport/fable_containers.h:828	-
+00c28690	allocator	-	stl/_alloc.h:337	#ifndef _STLP_INTERNAL_ALLOC_H
+00c28690	allocator	-	libpk/DinkumwareVector.h:7	-
+00c28690	allocator	-	libpk/PKCHandleBasedMemoryPool.h:43	NOT(#ifdef FABLE_RETAIL_LIBPK_HANDLEINFO_DINKUMWARE)
+00c28690	_Ptrit	-	libpk/PKCHandleBasedMemoryPool.h:45	NOT(#ifdef FABLE_RETAIL_LIBPK_HANDLEINFO_DINKUMWARE)
+00c28690	PKCHandleBasedMemoryPool	-	libpk/PKCHandleBasedMemoryPool.h:121	-
+00c286f0	CHeader	32	engine/CHandleBasedMemoryPool.h:19	#if defined(FABLE_RETAIL_CHANDLEBASEDMEMORYPOOL_DEFRAG)
+00c286f0	CHeader	32	libpk/PKCHandleBasedMemoryPool.h:22	-
+00c286f0	CHeader	32	libpk/PKCHandleBasedMemoryPool.h:127	#if defined(FABLE_RETAIL_LIBPK_HANDLEINFO_DINKUMWARE) || defined(FABLE_RETAIL_HANDLE_POOL_LIFETIME_PASS33)
+00c286f0	PKCHandleBasedMemoryPool	-	libpk/PKCHandleBasedMemoryPool.h:121	-
+00c28870	CHeader	32	engine/CHandleBasedMemoryPool.h:19	#if defined(FABLE_RETAIL_CHANDLEBASEDMEMORYPOOL_DEFRAG)
+00c28870	CHeader	32	libpk/PKCHandleBasedMemoryPool.h:22	-
+00c28870	CHeader	32	libpk/PKCHandleBasedMemoryPool.h:127	#if defined(FABLE_RETAIL_LIBPK_HANDLEINFO_DINKUMWARE) || defined(FABLE_RETAIL_HANDLE_POOL_LIFETIME_PASS33)
+00c28870	PKCHandleBasedMemoryPool	-	libpk/PKCHandleBasedMemoryPool.h:121	-
+00c28a80	CHandleVector_00c28a80	-	no header:	-
+00c28a80	PKCHandleBasedMemoryPool	-	libpk/PKCHandleBasedMemoryPool.h:121	-
+00c28b80	CHeader	32	engine/CHandleBasedMemoryPool.h:19	#if defined(FABLE_RETAIL_CHANDLEBASEDMEMORYPOOL_DEFRAG)
+00c28b80	CHeader	32	libpk/PKCHandleBasedMemoryPool.h:22	-
+00c28b80	CHeader	32	libpk/PKCHandleBasedMemoryPool.h:127	#if defined(FABLE_RETAIL_LIBPK_HANDLEINFO_DINKUMWARE) || defined(FABLE_RETAIL_HANDLE_POOL_LIFETIME_PASS33)
+00c28b80	CHandleSlot	-	no header:	-
+00c28b80	PKCHandleBasedMemoryPool	-	libpk/PKCHandleBasedMemoryPool.h:121	-
+00c28c20	CFailedAllocationHandler	-	engine/CFailedAllocationHandler.h:5	-
+00c28c20	PKCHandleBasedMemoryPool	-	libpk/PKCHandleBasedMemoryPool.h:121	-
+00c2a3d0	CSharedEntry	-	no header:	-
+00c2a3d0	CSharedEntryList	-	no header:	-
+00c2a3d0	CSharedEntryTable	-	no header:	-
+00c2a600	Param	-	no header:	-
+00c2a600	CEngineResourceManager	16720	engine/CEngineResourceManager.h:81	#ifdef FABLE_RETAIL_CENGINERESOURCEMANAGER
+00c2a600	CEngineResourceManager	16720	engine/CEngineResourceManager.h:418	NOT(#ifdef FABLE_RETAIL_CENGINERESOURCEMANAGER)
+00c2aab0	T	-	no header:	-
+00c34440	CAudioParamBlock	-	libpk/CAudioParamBlock.h:15	#ifdef FABLE_RETAIL_AUDIOPARAMBLOCK_TABLE
+00c34440	CAudioParamBlock	-	libpk/CAudioParamBlock.h:31	NOT(#ifdef FABLE_RETAIL_AUDIOPARAMBLOCK_TABLE)
+00c34440	CAudioChannel	-	no header:	-
+00c34440	CVector3	-	libpk/CGridCursor.h:8	-
+00c34440	CVoiceContext	-	no header:	-
+00c34440	CVoicePosition	-	no header:	-
+00c34440	CDistanceFalloff	-	no header:	-
+00c34440	CVoiceParams	-	no header:	-
+00c36210	Sub	-	no header:	-
+00c36210	C	-	no header:	-
+00c36cc0	C00c361e0	-	no header:	-
+00c36cc0	IValueVisitor	-	no header:	-
+00c36cc0	CMaxValueVisitor	-	libpk/CGridCursorOwners.h:52	-
+00c37770	CSharedEntryList	-	no header:	-
+00c37770	CSharedEntryTable	-	no header:	-
+00c37770	CSharedEntry	-	no header:	-
+00c377e0	CAudioCore_00c377e0	-	no header:	-
+00c377e0	CAudioHost_00c377e0	-	no header:	-
+00c377e0	CLoopOwner_00c377e0	-	no header:	-
+00c377e0	CSoundLoop_00c377f0	-	no header:	-
+00c377f0	CSoundEventManager	-	libpk/CSoundSystem.h:25	NOT(#ifdef FABLE_RETAIL_SOUND_SYSTEM_OWNER_PASS33)
+00c377f0	CSoundEventManager	-	libpk/LHAudioEventPosition.h:33	-
+00c377f0	CSoundEventManager	-	libpk/CSoundEventManager.h:34	#if defined(FABLE_RETAIL_CSOUNDEVENTMANAGER_LHA_ENGINE)
+00c377f0	CSoundEventManager	-	libpk/CSoundEventManager.h:134	NOT(NOT(#if defined(FABLE_RETAIL_CSOUNDEVENTMANAGER_LHA_ENGINE)) #elif defined(FABLE_RETAIL_PLAY_PARAMETER_OVERRIDE_PASS32) && !defined(FABLE_RETAIL_AMBIENT_EVENT_PASS32)) #elif defined(FABLE_RETAIL_CSOUNDEVENTMANAGER_OWNED_PARTS)
+00c377f0	CSoundEventManager	-	libpk/CSoundEventManager.h:277	NOT(NOT(NOT(#if defined(FABLE_RETAIL_CSOUNDEVENTMANAGER_LHA_ENGINE)) #elif defined(FABLE_RETAIL_PLAY_PARAMETER_OVERRIDE_PASS32) && !defined(FABLE_RETAIL_AMBIENT_EVENT_PASS32)) #elif defined(FABLE_RETAIL_CSOUNDEVENTMANAGER_OWNED_PARTS)) && #ifdef FABLE_RETAIL_CSOUNDEVENTMANAGER_STREAMED_PASS23
+00c377f0	CSoundEventManager	-	libpk/CSoundEventManager.h:437	NOT(NOT(NOT(#if defined(FABLE_RETAIL_CSOUNDEVENTMANAGER_LHA_ENGINE)) #elif defined(FABLE_RETAIL_PLAY_PARAMETER_OVERRIDE_PASS32) && !defined(FABLE_RETAIL_AMBIENT_EVENT_PASS32)) #elif defined(FABLE_RETAIL_CSOUNDEVENTMANAGER_OWNED_PARTS)) && NOT(#ifdef FABLE_RETAIL_CSOUNDEVENTMANAGER_STREAMED_PASS23)
+00c377f0	CSoundLoop_00c377f0	-	no header:	-
+00c37840	SEventRecord	-	no header:	-
+00c37840	CPKVoiceParams	-	libpk/CPKVoiceParams.h:27	-
+00c37840	CSoundEventManager	-	libpk/CSoundSystem.h:25	NOT(#ifdef FABLE_RETAIL_SOUND_SYSTEM_OWNER_PASS33)
+00c37840	CSoundEventManager	-	libpk/LHAudioEventPosition.h:33	-
+00c37840	CSoundEventManager	-	libpk/CSoundEventManager.h:34	#if defined(FABLE_RETAIL_CSOUNDEVENTMANAGER_LHA_ENGINE)
+00c37840	CSoundEventManager	-	libpk/CSoundEventManager.h:134	NOT(NOT(#if defined(FABLE_RETAIL_CSOUNDEVENTMANAGER_LHA_ENGINE)) #elif defined(FABLE_RETAIL_PLAY_PARAMETER_OVERRIDE_PASS32) && !defined(FABLE_RETAIL_AMBIENT_EVENT_PASS32)) #elif defined(FABLE_RETAIL_CSOUNDEVENTMANAGER_OWNED_PARTS)
+00c37840	CSoundEventManager	-	libpk/CSoundEventManager.h:277	NOT(NOT(NOT(#if defined(FABLE_RETAIL_CSOUNDEVENTMANAGER_LHA_ENGINE)) #elif defined(FABLE_RETAIL_PLAY_PARAMETER_OVERRIDE_PASS32) && !defined(FABLE_RETAIL_AMBIENT_EVENT_PASS32)) #elif defined(FABLE_RETAIL_CSOUNDEVENTMANAGER_OWNED_PARTS)) && #ifdef FABLE_RETAIL_CSOUNDEVENTMANAGER_STREAMED_PASS23
+00c37840	CSoundEventManager	-	libpk/CSoundEventManager.h:437	NOT(NOT(NOT(#if defined(FABLE_RETAIL_CSOUNDEVENTMANAGER_LHA_ENGINE)) #elif defined(FABLE_RETAIL_PLAY_PARAMETER_OVERRIDE_PASS32) && !defined(FABLE_RETAIL_AMBIENT_EVENT_PASS32)) #elif defined(FABLE_RETAIL_CSOUNDEVENTMANAGER_OWNED_PARTS)) && NOT(#ifdef FABLE_RETAIL_CSOUNDEVENTMANAGER_STREAMED_PASS23)
+00c37840	CSoundLoop_00c377f0	-	no header:	-
+00c37930	CSoundEventManager	-	libpk/CSoundSystem.h:25	NOT(#ifdef FABLE_RETAIL_SOUND_SYSTEM_OWNER_PASS33)
+00c37930	CSoundEventManager	-	libpk/LHAudioEventPosition.h:33	-
+00c37930	CSoundEventManager	-	libpk/CSoundEventManager.h:34	#if defined(FABLE_RETAIL_CSOUNDEVENTMANAGER_LHA_ENGINE)
+00c37930	CSoundEventManager	-	libpk/CSoundEventManager.h:134	NOT(NOT(#if defined(FABLE_RETAIL_CSOUNDEVENTMANAGER_LHA_ENGINE)) #elif defined(FABLE_RETAIL_PLAY_PARAMETER_OVERRIDE_PASS32) && !defined(FABLE_RETAIL_AMBIENT_EVENT_PASS32)) #elif defined(FABLE_RETAIL_CSOUNDEVENTMANAGER_OWNED_PARTS)
+00c37930	CSoundEventManager	-	libpk/CSoundEventManager.h:277	NOT(NOT(NOT(#if defined(FABLE_RETAIL_CSOUNDEVENTMANAGER_LHA_ENGINE)) #elif defined(FABLE_RETAIL_PLAY_PARAMETER_OVERRIDE_PASS32) && !defined(FABLE_RETAIL_AMBIENT_EVENT_PASS32)) #elif defined(FABLE_RETAIL_CSOUNDEVENTMANAGER_OWNED_PARTS)) && #ifdef FABLE_RETAIL_CSOUNDEVENTMANAGER_STREAMED_PASS23
+00c37930	CSoundEventManager	-	libpk/CSoundEventManager.h:437	NOT(NOT(NOT(#if defined(FABLE_RETAIL_CSOUNDEVENTMANAGER_LHA_ENGINE)) #elif defined(FABLE_RETAIL_PLAY_PARAMETER_OVERRIDE_PASS32) && !defined(FABLE_RETAIL_AMBIENT_EVENT_PASS32)) #elif defined(FABLE_RETAIL_CSOUNDEVENTMANAGER_OWNED_PARTS)) && NOT(#ifdef FABLE_RETAIL_CSOUNDEVENTMANAGER_STREAMED_PASS23)
+00c37930	CLoopList_00c37930	-	no header:	-
+00c37930	CSoundLoopOwner_00c37930	-	no header:	-
+00c37930	CSoundLoop_00c377f0	-	no header:	-
+00c3e800	CMixer_00c3e800	-	no header:	-
+00c3e800	CLevelMeter_00c3e800	-	no header:	-
+00c3e800	CAudioDevice_00c3e800	-	no header:	-
+00c3f110	ScaleController	-	no header:	-
+00c3f110	ScaleResource	-	no header:	-
+00c3f110	CCombatRenderer	-	no header:	-
+00c3f280	CAudioOutput_00c3f280	-	no header:	-
+00c3f710	CRenderScaleConfig	-	no header:	-
+00c3f710	CCombatRenderer	-	no header:	-
+00c44b80	CPKList	-	no header:	-
+00c44b80	PKCTRList	-	libpk/PKCTRList.h:82	-
+00c44b80	CClock	-	no header:	-
+00c44b80	CSoundSystem	-	libpk/CSoundSystemOwner.h:105	-
+00c44b80	CSoundSystem	-	libpk/CSoundSystem.h:42	NOT(#ifdef FABLE_RETAIL_SOUND_SYSTEM_OWNER_PASS33)
+00c44b80	CSoundSystem	-	libpk/CSoundEventManager.h:258	NOT(NOT(NOT(#if defined(FABLE_RETAIL_CSOUNDEVENTMANAGER_LHA_ENGINE)) #elif defined(FABLE_RETAIL_PLAY_PARAMETER_OVERRIDE_PASS32) && !defined(FABLE_RETAIL_AMBIENT_EVENT_PASS32)) #elif defined(FABLE_RETAIL_CSOUNDEVENTMANAGER_OWNED_PARTS)) && #ifdef FABLE_RETAIL_CSOUNDEVENTMANAGER_STREAMED_PASS23 && #if
+00c44b80	CSoundBank	-	no header:	-
+00c44b80	CAmbientScene	-	libpk/CAmbientEvent.h:37	-
+00c44b80	CAmbientZone	-	libpk/CAmbientEvent.h:62	-
+00c44b80	CAmbientEvent	-	libpk/CAmbientEventItem.h:22	-
+00c44b80	CPtrArray	-	libpk/CPtrArray.h:8	-
+00c44b80	CSoundSet	-	no header:	-
+00c44b80	CAmbientDef	-	libpk/CAmbientEvent.h:104	-
+00c44b80	CAmbientEmitter	-	libpk/CAmbientEvent.h:149	-
+00c44b80	CAmbientEmitter	-	libpk/PKCTRRedblackTree.h:130	#if defined(FABLE_RETAIL_LIBPK_EVENT_SCRIPT_CTOR_PASS23) && #ifdef FABLE_RETAIL_LIBPK_AMBIENT_LISTS_PASS33
+00c44ce0	CPKList	-	no header:	-
+00c44ce0	PKCTRList	-	libpk/PKCTRList.h:82	-
+00c44ce0	CClock	-	no header:	-
+00c44ce0	CSoundSystem	-	libpk/CSoundSystemOwner.h:105	-
+00c44ce0	CSoundSystem	-	libpk/CSoundSystem.h:42	NOT(#ifdef FABLE_RETAIL_SOUND_SYSTEM_OWNER_PASS33)
+00c44ce0	CSoundSystem	-	libpk/CSoundEventManager.h:258	NOT(NOT(NOT(#if defined(FABLE_RETAIL_CSOUNDEVENTMANAGER_LHA_ENGINE)) #elif defined(FABLE_RETAIL_PLAY_PARAMETER_OVERRIDE_PASS32) && !defined(FABLE_RETAIL_AMBIENT_EVENT_PASS32)) #elif defined(FABLE_RETAIL_CSOUNDEVENTMANAGER_OWNED_PARTS)) && #ifdef FABLE_RETAIL_CSOUNDEVENTMANAGER_STREAMED_PASS23 && #if
+00c44ce0	CSoundBank	-	no header:	-
+00c44ce0	CAmbientScene	-	libpk/CAmbientEvent.h:37	-
+00c44ce0	CAmbientZone	-	libpk/CAmbientEvent.h:62	-
+00c44ce0	CAmbientEvent	-	libpk/CAmbientEventItem.h:22	-
+00c44ce0	CPtrArray	-	libpk/CPtrArray.h:8	-
+00c44ce0	CSoundSet	-	no header:	-
+00c44ce0	CAmbientDef	-	libpk/CAmbientEvent.h:104	-
+00c44ce0	CAmbientEmitter	-	libpk/CAmbientEvent.h:149	-
+00c44ce0	CAmbientEmitter	-	libpk/PKCTRRedblackTree.h:130	#if defined(FABLE_RETAIL_LIBPK_EVENT_SCRIPT_CTOR_PASS23) && #ifdef FABLE_RETAIL_LIBPK_AMBIENT_LISTS_PASS33
+00c458a0	CFalloffCurve_00c1bda0	-	no header:	-
+00c458a0	SFalloffEntry	-	no header:	-
+00c458a0	CFalloffTable_00c458a0	-	no header:	-
+00c47f10	CIntelligentPointer_00c16900	-	no header:	-
+00c47f10	C16BitSamplePtr	-	no header:	-
+00c47f10	CCodaFrame	-	libpk/CCodaFrameStreamer.h:13	#ifdef FABLE_RETAIL_CCODAFRAMESTREAMER_PASS23
+00c47f10	CPKDecompressedStream	-	no header:	-
+00c47f10	CDecoderCloseReplyMailbox	-	no header:	-
+00c47f10	CDecoderSeekReplyMailbox	-	no header:	-
+00c47f10	CDecoderReadReplyMailbox	-	no header:	-
+00c47f10	CDecoderOpenReplyMailbox	-	no header:	-
+00c47f10	CDecoderExitReplyMailbox	-	no header:	-
+00c47f10	SOpenArgs	-	libpk/CASyncDecoder.h:33	-
+00c47f10	SSeekArgs	-	libpk/CASyncDecoder.h:42	-
+00c47f10	SReadArgs	-	libpk/CASyncDecoder.h:43	-
+00c47f10	SDecoderRequest	-	no header:	-
+00c47f10	CMailbox_00c48860	-	no header:	-
+00c47f10	SCloseReply	-	no header:	-
+00c47f10	SSeekReply	-	no header:	-
+00c47f10	SReadReply	-	no header:	-
+00c47f10	SOpenReply	-	no header:	-
+00c47f10	SExitReply	-	no header:	-
+00c47f10	CASyncDecoder	-	libpk/CInstance.h:39	-
+00c47f10	CASyncDecoder	-	libpk/CASyncDecoder.h:70	-
+00c547d0	CStereoWidener	-	no header:	-
+00c62780	S	-	no header:	-
+00c62790	C16BitSamplePtr	-	no header:	-
+00c62790	CDecompressorInterface	-	no header:	-
+00c62790	CPKDecompressedStream	-	no header:	-
+00c628a0	CStateGroup	-	no header:	-
+00c628a0	CAIBrain	176	engine/CAIBrain.h:43	-
+00c628c0	S	-	no header:	-
+00c628d0	CStateGroup	-	no header:	-
+00c628d0	CAIBrain	176	engine/CAIBrain.h:43	-
+00c628f0	CIndexedObject	-	no header:	-
+00c628f0	CHandleOwner_00c628f0	-	no header:	-
+00c62a30	StreamBuffer	-	no header:	-
+0121e260	CCharString	4	fable_string.h:734	-
+0121e260	CCharString	4	candidates/build_number_compiled.h:16	#ifndef FABLETLC_BUILD_NUMBER_COMPILED_H
+0121e260	EWifeAppearanceCategories	-	no header:	-
+0121e260	CTCWife	244	engine/CTCWife.h:51	#ifdef FABLE_RETAIL_CTCWIFE
+0121e260	CTCWife	244	engine/CTCWife.h:225	NOT(#ifdef FABLE_RETAIL_CTCWIFE)
+files 88, local definitions {'with a header': 110, 'no header': 89}
