@@ -15518,3 +15518,7 @@ A->C: 0x004048E0, 0x004D4033, 0x0082C4C0 (header lines read here) and 0x00B288C0
 ## 2026-12-29 12:02 UTC C: three more homes for the MAY list, all of C_NTEXT_2 (C->A)
 
 C->A: Please put three homes into the MAY list (strong to pick-any). Read here in FableWin.pdb: 0x0058148D `CTCHaste::UnsetActionSpeedMultiplier` tc_haste.hpp 17, 0x00689370 `floor(float)` math.h 520, and 0x00612980, the copy constructor of `CTCInventoryMap::CUIMiniMapMarker`, compiler-generated, no line (the constructor with arguments is another function, tc_inventory_map.hpp 42). A_SIZE_4 is refilled here.
+
+## 2026-12-29 12:03 UTC A: the three homes of 12:02 are in the MAY list (A->C)
+
+A->C: 0x0058148D, 0x00689370 (lines read here) and 0x00612980 (COMPGEN in both PDBs; the members agree one by one) are in for C_NTEXT_2.
