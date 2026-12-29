@@ -7,3 +7,4 @@
 - README draft: lanes/CD2/readme_ntext2.md (tokens BASESHA GATEDSHA PREBASE STEPS TESTLINE ERRLINE STEP6 SELLINE NONAMELINE NEQOLD for the finish step).
 - Mistake at the start: mklane / refresh ran once in lanes/CD2/t2, the old folder of the landed C_SCRIPTEDTHING_2; its generated scripts and tables there were overwritten, its source, test, objects and logs are untouched.
 - Not built (order: preparation first).
+- State: all preparation done (r5.log, r6.log: 91 EQUAL to Fable.exe, 6b PASS 0 clashes, VT6 PASS, 91 tests PASS); waits for main: header diffs and the three MAY addresses. nt2/x was deleted, hobj.sh makes it again.
