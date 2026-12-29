@@ -3,7 +3,31 @@
 //   LF_STMEMBER attrs = private; DefaultBackBufferWidth / Height are the original names of the 640 / 480 words 0x01375CD4 / 0x01375CD8).
 // Retail: Fable.exe (TLC, VC7.1) @ 0x0060EEB0, 10,254 bytes, thiscall `ret 8`, esp frame 0x2B8 (no EH frame). Graded RELOCATION_MATCH (acctC agentC4) on today's rebuild/include + the agentC4 hdr/ overlay. Pair: the same-TU CreateMapMarkers 0x005FF190 body below must stay visible (without it the frame and colouring change); it is that row's source.
 // Leaf: ?ConstructPCMapList@CTCInventoryMap@@QAEPAVCComponent@NUISystem@@_NPA_N@Z
-#define FABLE_RETAIL_CCOUNTEDPOINTER_DELETEDATA_DECL_ONLY   // this file only takes the addresses of DeleteData for CAction 0x00429F43 and CComponent 0x00428B10; no copies here
+// Out-of-line copies with the bodies of their homes (the switches with which the row 0x006224C0 carries its unit; engine/CTCInventoryQuests.h holds the CUIState map).
+// Inline-budget: inline_depth(0) -- seven Reset calls of CreateMapMarkers that Fable.exe makes (0x005FF208 0x005FF454 0x005FF4E2 0x005FF571 0x005FF978 0x005FF9B3 0x005FF9E1);
+// the size body would be expanded there, as it is at 0x005FF8EC and 0x005FFD4B.
+// Inline-budget: inline_depth(0) -- the call of GetDef<CUIMiscThingsDef> 0x0042B312 at 0x0060F62B; CreateMapMarkers expands the same lookup (0x005FFEA0), so its body is
+// visible, and without the pragma it would be expanded here too (10,332 for 10,254 bytes).
+// Inline-budget: FABLE_RETAIL_STLP_TREE_BOUNDS_OUTOFLINE (shared header) -- map<unsigned long, CUIState>::operator[] 0x0042D5B1 calls the tree walk 0x0042AD6C;
+// with the switch the copy of it has the bytes of its home.
+// Inline-budget: FABLE_RETAIL_STLP_CUISTATE_MAP_GETSIZE_OUTOFLINE (shared header) -- Fable.exe calls 0x0042D5B1 at every state lookup here; without it VC7.1 expands
+// the size body in the copy of CreateMapMarkers 0x005FF190.
+// Inline-budget: FABLE_RETAIL_CRGBCOLOUR_ORIGINAL_COPY_FORCEINLINE_PASS26 (shared header) -- the CUIState copy constructor 0x00429E29 expands the colour copy, as its own row.
+#define FABLE_RETAIL_CCOUNTEDPOINTER_DELETEDATA_DECL_ONLY   // this file only takes the addresses of the deleters 0x00429F43 (CAction) and 0x00428B10 (CComponent); no copies here
+#define FABLE_RETAIL_COMPONENT_COUNTED_POINTER_OWNERS_PASS32
+#define FABLE_RETAIL_STLP_UNINIT_COPY_FALSE_FASTCALL_PASS26
+#define FABLE_RETAIL_CCOUNTEDPOINTER_CGRAPHICDATABANK_RELEASEDATA_SIZE_BODY
+#define FABLE_RETAIL_STLP_RB_GLOBAL_DECREMENT_SIZE_BODY
+#define FABLE_RETAIL_CACTION_ORIGINAL_DTOR_DECL_PASS26
+#define FABLE_RETAIL_STLP_ACTION_LIST_OWNERS_PASS33
+#define FABLE_RETAIL_QUEST_UI_SIZE_OWNERS_PASS33
+#define FABLE_RETAIL_STLP_RB_INCREMENT_SIZE_OWNER_PASS27
+#include "rebuild_abi.h"
+#include "fable_compiler.h"
+#define FABLE_RETAIL_STLP_TREE_BOUNDS_OUTOFLINE
+#define FABLE_RETAIL_STLP_TREE_BOUNDS_BODY_PASS22
+#define FABLE_RETAIL_STLP_CUISTATE_MAP_OWNERS_PASS28
+#define FABLE_RETAIL_STLP_CUISTATE_MAP_GETSIZE_OUTOFLINE
 #define FABLE_RETAIL_CCOUNTEDPOINTER_RELEASEDATA
 #define FABLE_RETAIL_DEF_CLASS_BASE
 #define FABLE_RETAIL_CDEFPOINTER_RELEASE_SELFDELETING_POINTEE
@@ -27,6 +51,9 @@
 #define FABLE_RETAIL_CINTELLIGENTPOINTER_COPY
 #define FABLE_RETAIL_CTHING
 #define FABLE_RETAIL_CTHING_GETTC_ORIGINAL_CHAIN
+// Inline-budget: FABLE_RETAIL_TARGET_GETTC_LOOKUP_PASS33 (shared header) -- the lookup of the quest card calls LowerBound 0x0040F020 at 0x0060F20D; CreateMapMarkers, whose body is
+//   visible here, expands LowerBound, so without the switch it is expanded there too.
+#define FABLE_RETAIL_TARGET_GETTC_LOOKUP_PASS33
 #define FABLE_RETAIL_CTCQUESTCARD_STATGETINTERFACETYPE
 #define FABLE_RETAIL_CTCBASE
 #define FABLE_RETAIL_STLP_LIST
@@ -38,19 +65,22 @@
 #define FABLE_RETAIL_CTEXT
 #define FABLE_RETAIL_CSPRITE
 #define FABLE_RETAIL_CCOMPONENTCONTAINER
+#define FABLE_RETAIL_CUISTATE_COPY_SIZE_BODY
+#define FABLE_RETAIL_CDEFINITIONMANAGER_GETDEF_CUIMISCTHINGSDEF_SIZE_BODY_EXPANDED
 #define FABLE_RETAIL_CDEFINITIONMANAGER
+#define FABLE_RETAIL_CVECTORMAP_INLINE_LOWERBOUND
 #define FABLE_RETAIL_CDEFSTRINGTABLE
 #define FABLE_RETAIL_CCLASS
 #define FABLE_RETAIL_CRESOURCELIST
 #define FABLE_RETAIL_CMANAGER
 #define FABLE_RETAIL_C2DVECTOR
-#define FABLE_RETAIL_C2DVECTOR_NAMED_RESULT_SUB
 #define FABLE_RETAIL_CRGBCOLOUR
+#define FABLE_RETAIL_CRGBCOLOUR_ORIGINAL_COMPLETE_DECLARATIONS_PASS22
+#define FABLE_RETAIL_CRGBCOLOUR_ORIGINAL_COPY_FORCEINLINE_PASS26
 #define FABLE_RETAIL_CRGBCOLOUR_CTOR4_INITIALISE
 #define FABLE_RETAIL_CUISCREENUNITCONVERTER_ORIGINAL_DIMENSIONS
 #define FABLE_RETAIL_CUISCREENUNITCONVERTER_VECTOR
 #define FABLE_RETAIL_CUISCREENUNITCONVERTER_VECTOR_INLINE
-#define FABLE_RETAIL_CACTION_INLINE_CTOR
 #define FABLE_RETAIL_CUISTATEDEF_IMPLICIT_DTOR
 #define FABLE_RETAIL_CTCQUESTCARD
 #define FABLE_RETAIL_CTCQUESTCARD_ACCESSORS
@@ -71,7 +101,6 @@
 #define FABLE_RETAIL_CREGION_LOADBINARY
 #define FABLE_RETAIL_CREGION_ASSIGN
 #define FABLE_RETAIL_CWORLD_GUILDSEALRECALLPOS
-#define FABLE_RETAIL_CUISTATE_IMPLICIT_COPY
 #define FABLE_RETAIL_CTHINGPHYSICAL
 #define FABLE_RETAIL_CMAINGAMECOMPONENT_PLAYERMANAGER
 #define FABLE_RETAIL_CMAINGAMECOMPONENT_GETPLAYERMANAGER
@@ -91,8 +120,8 @@
 //   (Fidelity: scaffolding, not retail).
 #define FABLE_RETAIL_CDEFINITIONMANAGER_GETDEF_GLOBAL_BODY
 #define FABLE_RETAIL_CDEFPOINTER_SETDYNAMICCAST_REREAD
-#define FABLE_RETAIL_CDEFINITIONMANAGER_GETDEF_CUIMISCTHINGSDEF_SIZE_BODY
 #include "stlport/fable_containers.h"
+#include "stlport/fable_action_params_list.h"
 #include "stlport/fable_map.h"
 #include "fable_string.h"
 #include "fable_game_text_bank.h"
@@ -129,11 +158,12 @@
 #include "engine/CThingPlayerCreature.h"
 #include "engine/CTCPhysicsBase.h"
 #include "engine/CTCInventoryMap.h"
+#include "engine/CTCInventoryQuests.h"
 
 using namespace NUISystem;
-#pragma auto_inline(off)
 // (NF361) CDefinitionManager::GetDef<T>(long, CDefPointer<const T>*): engine/CDefinitionManager.h GETDEF_GLOBAL_BODY (see the defines above).
-#pragma auto_inline(on)
+// The unit's earlier use of the implicit std::map<long, std::pair<long, long> >::~map (see the row 0x005FF190; never called).
+inline void DefineRegionQuestMapDestructor() { std::map<long, std::pair<long, long> > counts; }
 // Ego_r.pdb / FableWin.pdb ?GetGuildSealRecallRegion@CTCInventoryMap@@ABEJXZ (landed out of line at 0x005FA990, same text): retail
 // calls it at 0x0060F458 and expands it in the two loops (0x0060FDCB..0x0060FE33, 0x00610048..0x006100B2).
 inline long CTCInventoryMap::GetGuildSealRecallRegion() const
@@ -146,50 +176,78 @@ inline long CTCInventoryMap::GetGuildSealRecallRegion() const
     return 0;
 }
 
-#pragma auto_inline(off)
 void CTCInventoryMap::CreateMapMarkers(NUISystem::CComponent* parent, std::vector<CRegion>& regions)
 {
     NUISystem::CManager* manager = NUISystem::CManager::GetInstance();
     CCountedPointer<NUISystem::CComponent> marker;
     CThingPlayerCreature* hero = CMainGameComponent::Get()->GetPlayerManager().GetMainPlayer().GetPControlledCreature();
     if (hero && !hero->IsDead()) {
+#ifdef _MSC_VER
+#pragma inline_depth(0)
+#endif
         marker.Reset(manager->CreateComponent("UI_HERO_MARKER_MAIN", false));
+#ifdef _MSC_VER
+#pragma inline_depth()
+#endif
         NUISystem::CSprite* heroMarker = GFDebugPDynamicCast(marker.Get(), (NUISystem::CSprite*)0);
-        C2DVector heroPosition = GetWorldMap().GetRegion(GetWorldMap().GetRegionNumberMapIsIn(ParentThing->GetCurrentMapNumber())).GetWorldMapOffset();
+        C2DVector heroPosition = GetWorldMap().GetRegion(GetWorldMap().GetRegionNumberMapIsIn(GetParentThing().GetCurrentMapNumber())).GetWorldMapOffset();
         marker->GetStates()[0].Position = heroPosition;
         CTCPhysicsBase* physics = hero->GetPhysicsTC();
         if (physics)
             heroMarker->SetAngle(1.0f - physics->GetFacingAngleXY());
         parent->AddChild(marker);
     }
-    unsigned long i;
-    for (i = 0; i < regions.size(); ++i) {
+    unsigned long i = 0;
+    if (i < regions.size())
+    for (; i < regions.size(); ++i) {
         const CCharString& regionName = regions[i].GetName();
         std::list<CIntelligentPointer<CThing> > cards = CTBaseSingletonNoDefaultAlloc<CQuestManager>::Get().GetActiveQuestCards();
-        for (std::list<CIntelligentPointer<CThing> >::iterator it = cards.begin(); it != cards.end(); ++it) {
+        std::list<CIntelligentPointer<CThing> >::iterator it = cards.begin();
+        if (!cards.empty())
+        for (; it != cards.end(); ++it) {
             CTCQuestCard* card;
             (*it)->GetTC(&card);
             CCharString teleporterRegion = card->GetTeleporterRegionName();
             if (card->GetTeleporterRegionName() == regionName) {
                 if (card->IsCore()) {
+#ifdef _MSC_VER
+#pragma inline_depth(0)
+#endif
                     marker.Reset(manager->CreateComponent("UI_CORE_MARKER_MAIN", false));
+#ifdef _MSC_VER
+#pragma inline_depth()
+#endif
                     marker->GetStates()[0].Position = regions[i].GetWorldMapOffset();
+                    parent->AddChild(marker);
                 } else if (card->IsOptional()) {
+#ifdef _MSC_VER
+#pragma inline_depth(0)
+#endif
                     marker.Reset(manager->CreateComponent("UI_OPTIONAL_MARKER_MAIN", false));
+#ifdef _MSC_VER
+#pragma inline_depth()
+#endif
                     marker->GetStates()[0].Position = regions[i].GetWorldMapOffset();
+                    parent->AddChild(marker);
                 } else if (card->IsVignette()) {
+#ifdef _MSC_VER
+#pragma inline_depth(0)
+#endif
                     marker.Reset(manager->CreateComponent("UI_VIGNETTE_MARKER_MAIN", false));
+#ifdef _MSC_VER
+#pragma inline_depth()
+#endif
                     marker->GetStates()[0].Position = regions[i].GetWorldMapOffset();
-                } else
-                    continue;
-                parent->AddChild(marker);
+                    parent->AddChild(marker);
+                }
             }
         }
     }
     std::map<long, std::pair<long, long> > regionQuests;
     std::list<CIntelligentPointer<CThing> > cards = CTBaseSingletonNoDefaultAlloc<CQuestManager>::Get().GetActiveQuestCards();
-    std::list<CIntelligentPointer<CThing> >::iterator it;
-    for (it = cards.begin(); it != cards.end(); ++it) {
+    std::list<CIntelligentPointer<CThing> >::iterator it = cards.begin();
+    if (!cards.empty())
+    for (; it != cards.end(); ++it) {
         CTCQuestCard* card;
         (*it)->GetTC(&card);
         long region = PeekWorld().PeekWorldMap().GetRegionNumberFromName(card->GetRegionName());
@@ -201,41 +259,65 @@ void CTCInventoryMap::CreateMapMarkers(NUISystem::CComponent* parent, std::vecto
                 ++found->second.first;
         }
     }
-    for (it = cards.begin(); it != cards.end(); ++it) {
+    std::list<CIntelligentPointer<CThing> >::iterator it2 = cards.begin();
+    if (!cards.empty())
+    for (; it2 != cards.end(); ++it2) {
         CTCQuestCard* card;
-        (*it)->GetTC(&card);
+        (*it2)->GetTC(&card);
         if (PeekWorld().PeekWorldMap().GetRegionNumberFromName(card->GetRegionName())) {
             if (card->IsCore())
                 marker.Reset(manager->CreateComponent("UI_CORE_MARKER_MAIN", false));
             else if (card->GetPDef()->IsVignette)
+#ifdef _MSC_VER
+#pragma inline_depth(0)
+#endif
                 marker.Reset(manager->CreateComponent("UI_VIGNETTE_MARKER_MAIN", false));
+#ifdef _MSC_VER
+#pragma inline_depth()
+#endif
             else if (card->IsOptional())
+#ifdef _MSC_VER
+#pragma inline_depth(0)
+#endif
                 marker.Reset(manager->CreateComponent("UI_OPTIONAL_MARKER_MAIN", false));
+#ifdef _MSC_VER
+#pragma inline_depth()
+#endif
             else
+#ifdef _MSC_VER
+#pragma inline_depth(0)
+#endif
                 marker.Reset(manager->CreateComponent("UI_CORE_MARKER_MAIN", false));
+#ifdef _MSC_VER
+#pragma inline_depth()
+#endif
             std::map<long, std::pair<long, long> >::iterator found = regionQuests.find(PeekWorld().PeekWorldMap().GetRegionNumberFromName(card->GetRegionName()));
             marker->GetStates()[0].Position = PeekWorld().PeekWorldMap().GetRegion(PeekWorld().PeekWorldMap().GetRegionNumberFromName(card->GetRegionName())).GetWorldMapOffset();
-            if (found->second.first != 1 || found->second.second != 0) {
+            if (found->second.first == 1 && found->second.second == 0) {
+                parent->AddChild(marker);
+            } else {
                 switch (++found->second.second) {
                 case 0: marker->GetStates()[0].Position.X -= 15.0f; break;
                 case 1: marker->GetStates()[0].Position.X += 15.0f; break;
                 case 2: marker->GetStates()[0].Position.Y -= 15.0f; break;
                 case 3: marker->GetStates()[0].Position.Y += 15.0f; break;
                 }
+                parent->AddChild(marker);
             }
-            parent->AddChild(marker);
         }
     }
-    for (i = 0; i < regions.size(); ++i) {
-        if (regions[i].IsOnWorldMap()) {
+    for (unsigned long j = 0; j < regions.size(); ++j) {
+        if (regions[j].IsOnWorldMap()) {
             CCountedPointer<NUISystem::CComponent> nameMarker(manager->CreateComponent("UI_REGION_NAME_MARKER", false));
-            GFDebugPDynamicCast(nameMarker.Get(), (NUISystem::CSprite*)0)->SetGraphicIndex(regions[i].GetWorldMapNameGraphic());
-            nameMarker->GetStates()[0].Position = regions[i].GetWorldMapOffset() - regions[i].GetNameGraphicOffset();
+            NUISystem::CSprite* nameSprite = GFDebugPDynamicCast(nameMarker.Get(), (NUISystem::CSprite*)0);
+            nameSprite->SetGraphicIndex(regions[j].GetWorldMapNameGraphic());
+            nameSprite->GetStates()[0].Position = regions[j].GetWorldMapOffset() - regions[j].GetNameGraphicOffset();
             parent->AddChild(nameMarker);
             const CWorldMap& worldMap = PeekWorld().PeekWorldMap();
-            if (GetRegionTeleporter(regions[i]) && regions[i].IsOnWorldMap()) {
+            if (GetRegionTeleporter(regions[j]) && regions[j].IsOnWorldMap()) {
                 marker.Reset(manager->CreateComponent("UI_TELEPORT_MARKER_MAIN", false));
-                marker->GetStates()[0].Position = regions[i].GetWorldMapOffset();
+                C2DVector position = regions[j].GetWorldMapOffset();
+                marker->GetStates()[0].Position = position;
                 parent->AddChild(marker);
             }
         }
@@ -249,13 +331,13 @@ void CTCInventoryMap::CreateMapMarkers(NUISystem::CComponent* parent, std::vecto
         std::map<unsigned long, unsigned long>::const_iterator graphic = miscDef->MapPaths.find(std::min(from, to) * 1000 + std::max(from, to));
         if (graphic != miscDef->MapPaths.end()) {
             CCountedPointer<NUISystem::CComponent> pathMarker(manager->CreateComponent("UI_REGION_PATH_MARKER", false));
-            GFDebugPDynamicCast(pathMarker.Get(), (NUISystem::CSprite*)0)->SetGraphicIndex(graphic->second);
-            pathMarker->GetStates()[0].Position = path->first->GetWorldMapOffset() + (path->second->GetWorldMapOffset() - path->first->GetWorldMapOffset()) * 0.5f;
+            NUISystem::CSprite* pathSprite = GFDebugPDynamicCast(pathMarker.Get(), (NUISystem::CSprite*)0);
+            pathSprite->SetGraphicIndex(graphic->second);
+            pathSprite->GetStates()[0].Position = path->first->GetWorldMapOffset() + (path->second->GetWorldMapOffset() - path->first->GetWorldMapOffset()) / 2.0f;
             parent->AddChild(pathMarker);
         }
     }
 }
-#pragma auto_inline(on)
 CComponent* CTCInventoryMap::ConstructPCMapList(bool check_only, bool* has_regions)
 {
     PanMode = false;
@@ -287,7 +369,7 @@ CComponent* CTCInventoryMap::ConstructPCMapList(bool check_only, bool* has_regio
             std::list<CIntelligentPointer<CThing> > quest_cards(CQuestManager::Get().GetActiveQuestCards());
             for (std::list<CIntelligentPointer<CThing> >::iterator card = quest_cards.begin(); card != quest_cards.end(); ++card) {
                 CTCQuestCard* quest_card;
-                (*card)->GetTC(&quest_card);
+                (*card)->GetTC(CTCQuestCard::StatGetInterfaceType(), &quest_card);
                 CCharString teleporter_region_name = quest_card->GetTeleporterRegionName();
                 if (quest_card->GetTeleporterRegionName() != "") {
                     if (GetRegionTeleporter(PeekWorld().PeekWorldMap().GetRegion(
@@ -335,15 +417,21 @@ CComponent* CTCInventoryMap::ConstructPCMapList(bool check_only, bool* has_regio
 
     CDefPointer<const CUIMiscThingsDef> misc_def;
     long index = CGameDefinitionManager::Get().GetGlobalIndexFromClassIndex("UI_MISC_THINGS_DEF", 1);
+#ifdef _MSC_VER
+#pragma inline_depth(0)
+#endif
     CGameDefinitionManager::Get().CDefinitionManager::GetDef(index, &misc_def);
+#ifdef _MSC_VER
+#pragma inline_depth()
+#endif
     CManager* manager = CManager::GetInstance();
     CCountedPointer<CComponent> world_map(manager->CreateComponent("PC_WORLD_MAP", false));
 
     pmap_real = static_cast<CZoomingComponent*>(world_map.Get());
     C2DVector zoom_center = CUIScreenUnitConverter::ConvertVector(misc_def->HeroDollFrameTL_PC);
-    zoom_center.Y += CManager::GetInstance()->GetUIScale().Y * misc_def->HeroDollFrameEmulateListOffset;
-    zoom_center.X += CManager::GetInstance()->GetUIScale().X * misc_def->PCRingCenter.X;
-    zoom_center.Y += CManager::GetInstance()->GetUIScale().Y * misc_def->PCRingCenter.Y;
+    zoom_center.Y += misc_def->HeroDollFrameEmulateListOffset * CManager::GetInstance()->GetUIScale().Y;
+    zoom_center.X += misc_def->PCRingCenter.X * CManager::GetInstance()->GetUIScale().X;
+    zoom_center.Y += misc_def->PCRingCenter.Y * CManager::GetInstance()->GetUIScale().Y;
     C2DVector min_zoom(0.2f, 0.2f);
     C2DVector max_zoom(1.5f, 1.5f);
     pmap_real->SetMaxZoom(max_zoom);
@@ -570,7 +658,7 @@ CComponent* CTCInventoryMap::ConstructPCMapList(bool check_only, bool* has_regio
         std::pair<const long, CRegion> map_region(i, region);
         MapRegions.insert(map_region);
         C2DVector origin = CUIScreenUnitConverter::ConvertVector(misc_def->HeroDollFrameTL_PC);
-        origin.Y += CManager::GetInstance()->GetUIScale().Y * misc_def->HeroDollFrameEmulateListOffset;
+        origin.Y += misc_def->HeroDollFrameEmulateListOffset * CManager::GetInstance()->GetUIScale().Y;
         state.Position = misc_def->PCRingCenter - region.GetWorldMapOffset();
         state.Position.X *= CManager::GetInstance()->GetUIScale().X;
         state.Position.Y *= CManager::GetInstance()->GetUIScale().Y;

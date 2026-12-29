@@ -1,0 +1,11 @@
+??$_Destroy@J@std@@YAXPAJ@Z
+??$__stl_alloc_rebind@U?$_List_node@J@std@@U12@@?$allocator@U?$_List_node@J@std@@@std@@QAEAAV01@AAV01@PBU?$_List_node@J@1@@Z
+??$__stl_alloc_rebind@U?$_Rb_tree_node@U?$pair@$$CBV?$CDefPointer@$$CBVCArmourDef@@@@M@std@@@std@@U12@@?$allocator@U?$_Rb_tree_node@U?$pair@$$CBV?$CDefPointer@$$CBVCArmourDef@@@@M@std@@@std@@@std@@QAEAAV01@AAV01@PBU?$_Rb_tree_node@U?$pair@$$CBV?$CDefPointer@$$CBVCArmourDef@@@@M@std@@@1@@Z
+?StatGetTypeName@CAppearanceModifierDef@@SI?AVCCharString@@XZ
+?allocate@?$_STLP_alloc_proxy@PAU?$_List_node@J@std@@U12@V?$allocator@U?$_List_node@J@std@@@2@@std@@QAEPAU?$_List_node@J@2@I@Z
+?allocate@?$_STLP_alloc_proxy@PAU?$_Rb_tree_node@U?$pair@$$CBV?$CDefPointer@$$CBVCArmourDef@@@@M@std@@@std@@U12@V?$allocator@U?$_Rb_tree_node@U?$pair@$$CBV?$CDefPointer@$$CBVCArmourDef@@@@M@std@@@std@@@2@@std@@QAEPAU?$_Rb_tree_node@U?$pair@$$CBV?$CDefPointer@$$CBVCArmourDef@@@@M@std@@@2@I@Z
+?deallocate@?$_STLP_alloc_proxy@PAU?$_List_node@J@std@@U12@V?$allocator@U?$_List_node@J@std@@@2@@std@@QAEXPAU?$_List_node@J@2@I@Z
+?deallocate@?$_STLP_alloc_proxy@PAU?$_Rb_tree_node@U?$pair@$$CBV?$CDefPointer@$$CBVCArmourDef@@@@M@std@@@std@@U12@V?$allocator@U?$_Rb_tree_node@U?$pair@$$CBV?$CDefPointer@$$CBVCArmourDef@@@@M@std@@@std@@@2@@std@@QAEXPAU?$_Rb_tree_node@U?$pair@$$CBV?$CDefPointer@$$CBVCArmourDef@@@@M@std@@@2@I@Z
+??0?$list@JV?$allocator@J@std@@@std@@QAE@ABV?$allocator@J@1@@Z
+??1?$list@JV?$allocator@J@std@@@std@@QAE@XZ
+?allocate@?$allocator@U?$_List_node@J@std@@@std@@QAEPAU?$_List_node@J@2@IPBX@Z

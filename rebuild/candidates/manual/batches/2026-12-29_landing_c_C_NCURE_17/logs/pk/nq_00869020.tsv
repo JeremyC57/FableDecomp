@@ -1,0 +1,4 @@
+004292c0	?_M_increment@?$_Rb_global@_N@std@@SAPAU_Rb_tree_node_base@2@PAU32@@Z
+004d6c38	?Release@?$CDefPointer@$$CBVCArmourDef@@@@QAEXXZ
+004d9bd4	??1?$CDefPointer@$$CBVCArmourDef@@@@QAE@XZ
+005ba9be	??$_M_find@W4EDamageAttribute@@@?$_Rb_tree@W4EDamageAttribute@@U?$pair@$$CBW4EDamageAttribute@@M@std@@U?$_Select1st@U?$pair@$$CBW4EDamageAttribute@@M@std@@@3@U?$less@W4EDamageAttribute@@@3@V?$allocator@U?$pair@$$CBW4EDamageAttribute@@M@std@@@3@@std@@ABEPAU?$_Rb_tree_node@U?$pair@$$CBW4EDamageAttribute@@M@std@@@1@ABW4EDamageAttribute@@@Z

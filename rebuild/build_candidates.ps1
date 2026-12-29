@@ -277651,6 +277651,7 @@ $catalog = @(
         Module = 'NUISystem::CTextSlider'
         Source = '00/54/NUISystemCTextSlider_GetDataFromDef_00549b20.cpp'
         TestSource = '00/54/NUISystemCTextSlider_GetDataFromDef_00549b20_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /Gr'
         PassPattern = '00549b20_TEST PASS'
     }
     [pscustomobject]@{
@@ -370778,6 +370779,7 @@ $catalog = @(
         Module = 'NUISystem::CSlider'
         Source = '00/54/NUISystemCSlider_GetDataFromDef_0054b4b0.cpp'
         TestSource = '00/54/NUISystemCSlider_GetDataFromDef_0054b4b0_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /Gr'
         PassPattern = '0054b4b0_TEST PASS'
     }
     [pscustomobject]@{

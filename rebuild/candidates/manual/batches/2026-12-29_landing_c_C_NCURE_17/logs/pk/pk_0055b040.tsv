@@ -1,0 +1,22 @@
+# leaf ?GetDataFromDef@CClickable@NUISystem@@QAEXXZ  source_a=yes  
+EQ	EQ	00405c10	b,c	pickany	5	5	n	n	??2@YAPAXIPAX@Z
+EQ	EQ	0041c780	b	pickany	11	11	n	n	??0_List_iterator_base@std@@QAE@PAU_List_node_base@1@@Z
+NOADDR	NOADDR	-	-	pickany	18	-	n	n	??0CActionParam@NUISystem@@QAE@W4EActionParamType@1@@Z
+NOADDR	NOADDR	-	-	pickany	7	-	n	n	??1CActionParam@NUISystem@@UAE@XZ
+EQ	EQ	0041c88f	c	pickany	29	29	n	y	??_GCActionParam@NUISystem@@UAEPAXI@Z
+EQ	EQ	0054dae0	b,c	pickany	35	35	n	n	??0CActionParamString@NUISystem@@QAE@AAVCWideString@@@Z
+EQ	EQ	0054db10	c	pickany	45	45	n	y	??_GCActionParamString@NUISystem@@UAEPAXI@Z
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??C?$CCountedPointer@VCAction@NUISystem@@@@QBEPAVCAction@NUISystem@@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	?Get@?$CDefPointer@$$CBVCUIDef@NUISystem@@@@QBEPBVCUIDef@NUISystem@@XZ
+NOADDR	NOADDR	-	-	pickany	24	-	n	n	?Release@?$CDefPointer@$$CBVCUIDef@NUISystem@@@@QAEXXZ
+EQ	EQ	00429160	a2,b	pickany	44	44	n	n	?ReleaseData@?$CCountedPointer@VCAction@NUISystem@@@@QAEXXZ
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	??0?$_List_iterator@PAVCActionParam@NUISystem@@U?$_Nonconst_traits@PAVCActionParam@NUISystem@@@std@@@std@@QAE@PAU_List_node_base@1@@Z
+NOADDR	NOADDR	-	-	pickany	28	-	n	n	?allocate@?$allocator@U?$_List_node@PAVCActionParam@NUISystem@@@std@@@std@@QAEPAU?$_List_node@PAVCActionParam@NUISystem@@@2@IPBX@Z
+NOADDR	NOADDR	-	-	pickany	24	-	n	n	??1?$CDefPointer@$$CBVCUIDef@NUISystem@@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??C?$CDefPointer@$$CBVCUIDef@NUISystem@@@@QBEPBVCUIDef@NUISystem@@XZ
+EQ	EQ	00429b72	b	pickany	5	5	n	n	??1?$CCountedPointer@VCAction@NUISystem@@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	?end@?$list@PAVCActionParam@NUISystem@@V?$allocator@PAVCActionParam@NUISystem@@@std@@@std@@QAE?AU?$_List_iterator@PAVCActionParam@NUISystem@@U?$_Nonconst_traits@PAVCActionParam@NUISystem@@@std@@@2@XZ
+EQ	EQ	00429fbe	a2,b	pickany	26	26	n	n	?_M_create_node@?$list@PAVCActionParam@NUISystem@@V?$allocator@PAVCActionParam@NUISystem@@@std@@@std@@IAEPAU?$_List_node@PAVCActionParam@NUISystem@@@2@ABQAVCActionParam@NUISystem@@@Z
+EQ	EQ	0042aadc	a2,b	pickany	37	37	n	n	?insert@?$list@PAVCActionParam@NUISystem@@V?$allocator@PAVCActionParam@NUISystem@@@std@@@std@@QAE?AU?$_List_iterator@PAVCActionParam@NUISystem@@U?$_Nonconst_traits@PAVCActionParam@NUISystem@@@std@@@2@U32@ABQAVCActionParam@NUISystem@@@Z
+EQ	EQ	0042b646	b	pickany	26	26	n	n	?push_back@?$list@PAVCActionParam@NUISystem@@V?$allocator@PAVCActionParam@NUISystem@@@std@@@std@@QAEXABQAVCActionParam@NUISystem@@@Z
+EQ	EQ	0053fdb0	b	pickany	44	44	n	n	?AddParam@CAction@NUISystem@@QAEXPAVCActionParam@2@@Z

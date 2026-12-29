@@ -9,6 +9,9 @@
 //   engine/CThingAICreature.h (IsImmuneToAttack, +0x1C8 bit 6), engine/CThingPhysical.h (GetHealth +0xB4) and
 //   engine/NThingShot_CTCShotDefinitionBase.h (IsAbleToBeDeflected 0x007BED60 through PeekTC, TCI_SHOT_DEFINITION 119).
 //   `GetTypeFlags() & 2` is the thing-type bit retail tests (`test byte ptr [esi+6Ch],2`) before reading CThingPhysical::Health.
+#define FABLE_RETAIL_CDEFPOINTER_CAPPEARANCEMODIFIERDEF_SETDYNAMICCAST_SIZE_BODY   // 0x00592E9E
+#define FABLE_RETAIL_CDEFPOINTER_CDEFCLASSBASE_RELEASE_SIZE_BODY   // 0x00485033, 0x0048550C
+#define FABLE_RETAIL_CAPPEARANCEMODIFIERDEF_STATGETTYPENAME
 #define FABLE_RETAIL_DEF_CLASS_BASE
 #define FABLE_RETAIL_CDEFINITIONMANAGER_GETDEF_GLOBAL_BODY
 #define FABLE_RETAIL_CDEFINITIONMANAGER_GETDEF_CTHINGOBJECTDEF_SIZE_BODY   // NF349: GetDef<CThingObjectDef> pick-any copy = size-mode owner 0x0042B040 (scaffolding, not retail)
@@ -46,8 +49,11 @@
 #define FABLE_RETAIL_CRESOURCELIST
 #define FABLE_RETAIL_CTCHEROATTACHABLEAPPEARANCEMODIFIERS_LIST
 #define FABLE_RETAIL_STLP_LIST
+#define FABLE_RETAIL_STLP_ACTION_LIST_OWNERS_PASS33   // list<long>: 0x0042AB58, 0x0042AB73 and clear are size code
+#define FABLE_RETAIL_STLP_ALLOC_PROXY_REBIND   // the switch above needs it
 #include "stlport/fable_map.h"
 #include "fable_compiler.h"
+#include "stlport/fable_action_params_list.h"
 #include "engine/CDefPointer.h"
 #include "engine/CArmourDef.h"
 #include "engine/CCompareDefPointer.h"
@@ -63,29 +69,33 @@
 #include "engine/CThingObjectDef.h"
 #include "engine/CAppearanceModifierDef.h"
 #include "engine/CTCHeroAttachableAppearanceModifiers.h"
-
-// The armour helpers are this TU's anonymous-namespace functions (Ego_r.pdb ?...@?A0x23f4dc30@@YI...; retail 0x008686E0..0x00868E50, all
-// called only from here). Two bodies are visible, as they are in the retail TU, and kept out of line as retail calls them: the
-// texts of the landed rows 0x00868E50 (GetArmourWeightsFromThing, with its GetDef / GetSubDef<CAppearanceModifierDef> helpers)
-// and 0x00868A80 (GetArmourResponseAugmentationDamageMultiplier). Seeing them, VC7.1 knows the weight total and the augmentation
-// buff are written only through their references and CHitParameters is not touched: the map header and `it->second = 0` stores
-// sink below the argument pushes (0x00869065 / 0x0086922A) and Augmentations' end stays in edi across the buff loop (0x00869256).
+// The definition lookup 0x0057FF92 with the text and the settings of its own row; a strong definition there, as at HEAD here.
+#ifdef _MSC_VER
+#pragma optimize("y", off)
+#pragma optimize("s", on)
+#endif
 template<> bool CDefClassBase::GetSubDef<CAppearanceModifierDef>(CDefPointer<const CAppearanceModifierDef>* out) const
 {
-    const CSubDefInfo* info;
-    {
-        CCharString name("CAppearanceModifierDef");
-        info=GetPSubDefInfo(name);
-    }
-    if(info) {
-        CDefPointer<const CDefClassBase> def=PDefManager->GetPDefFromGlobalIndex(info->DefIndex);
+    const CSubDefInfo* info = GetPSubDefInfo(CAppearanceModifierDef::StatGetTypeName());
+    if (info) {
+        CDefPointer<const CDefClassBase> def = PDefManager->GetPDefFromGlobalIndex(info->DefIndex);
         out->SetDynamicCast(def);
         return true;
     }
     return false;
 }
+#ifdef _MSC_VER
+#pragma optimize("", on)
+#endif
+
+// The armour helpers are this TU's anonymous-namespace functions (Ego_r.pdb ?...@?A0x23f4dc30@@YI...; retail 0x008686E0..0x00868E50, all
+// called only from here). Two bodies are visible, as they are in the retail TU; VC7.1 calls them, as retail does: the
+// texts of the landed rows 0x00868E50 (GetArmourWeightsFromThing)
+// and 0x00868A80 (GetArmourResponseAugmentationDamageMultiplier). Seeing them, VC7.1 knows the weight total and the augmentation
+// buff are written only through their references and CHitParameters is not touched: the map header and `it->second = 0` stores
+// sink below the argument pushes (0x00869065 / 0x0086922A) and Augmentations' end stays in edi across the buff loop (0x00869256).
 namespace {
-__declspec(noinline) void FABLE_FASTCALL GetArmourWeightsFromThing(const CThing& thing,
+void FABLE_FASTCALL GetArmourWeightsFromThing(const CThing& thing,
     std::multimap<CDefPointer<const CArmourDef>,float,CCompareDefPointer<const CArmourDef,float> >& armour_weights,
     float& total_armour_weight)                                                                               // 0x00868E50
 {
@@ -116,7 +126,7 @@ float FABLE_FASTCALL GetArmourThresholdValueFromArmourWeights(EDamageAttribute a
 bool FABLE_FASTCALL GetArmourResponseDamageAttributeDamageMultiplier(EDamageAttribute attribute,
     const std::multimap<CDefPointer<const CArmourDef>,float,CCompareDefPointer<const CArmourDef,float> >& armour_weights,
     float total_armour_weight, float& multiplier);                                                            // 0x008687A0
-__declspec(noinline) bool FABLE_FASTCALL GetArmourResponseAugmentationDamageMultiplier(EObjectAugmentationType augmentation,
+bool FABLE_FASTCALL GetArmourResponseAugmentationDamageMultiplier(EObjectAugmentationType augmentation,
     const std::multimap<CDefPointer<const CArmourDef>,float,CCompareDefPointer<const CArmourDef,float> >& armour_weights,
     float total_armour_weight, float& multiplier)                                                             // 0x00868A80
 {

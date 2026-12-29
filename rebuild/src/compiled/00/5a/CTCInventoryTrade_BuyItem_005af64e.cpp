@@ -7,7 +7,7 @@
 // the other affordable, not-yet-owned specials; the descriptions, action lists, gold readout and (for a normal shop) the buy / sell
 // entry amounts refresh, and the UI steps back.
 // Leaf: ?BuyItem@CTCInventoryTrade@@QAEXPAVCComponent@NUISystem@@J@Z
-// Retail: Fable.exe (TLC, VC7.1) @ 0x005AF64E, 2992 bytes, `ret 8`. Frame-pointer size TU: optimize("y",off) + ("s",on), as the
+// Retail: Fable.exe (TLC, VC7.1) @ 0x005AF64E, 2992 bytes, `ret 8`. Frame-pointer size TU: optimize("s",on), no y pragma (it only framed the template copies), as the
 //   landed / matched rows of the same object (ConstructActualSpecialInventoryPC 0x005A8C66, SellItemPC 0x005B01FE).
 // Callees: CTCInventoryStats::GetXString 0x005CC772, map<CComponent*,pair<long,long> >::operator[] 0x005B322B (ItemsToBuy),
 //   IsSpecialCase 0x0059C983, CCharString(const char*,long) 0x0099EBF0 / () 0x0099E4B0 / copy 0x0099EC30 / = 0x0099EFB0 / ~ 0x0099EAE0,
@@ -49,8 +49,6 @@
 #define FABLE_RETAIL_CDEFINITIONMANAGER_GETDEF_GLOBAL_BODY
 #define FABLE_RETAIL_CDEFPOINTER_SETDYNAMICCAST_REREAD
 #define FABLE_RETAIL_CCOUNTEDPOINTER_RELEASEDATA
-#pragma optimize("y", off)
-#pragma optimize("s", on)
 #define FABLE_RETAIL_CCHARSTRING
 #define FABLE_RETAIL_CWIDESTRING
 #define FABLE_RETAIL_CTCBASE
@@ -59,7 +57,13 @@
 #define FABLE_RETAIL_CTCINVENTORYBASE_BUILDINGTHING
 #define FABLE_RETAIL_CTCINVENTORYBASE_VTABLE
 #define FABLE_RETAIL_CTCINVENTORYTRADE
+#define FABLE_RETAIL_CLOTHING_TREE_ITERATOR_SPEED_PASS33   // the iterator comparison 0x0041C830 is speed code
+#define FABLE_RETAIL_TRADE_COMPONENT_QUERY_PASS33   // GetTC tests UsingComponents itself, no copy of HasTC 0x004118C0
 #define FABLE_RETAIL_CTHING
+#define FABLE_RETAIL_CTHINGPHYSICAL
+#define FABLE_RETAIL_CTHINGCREATUREBASE
+#define FABLE_RETAIL_CTHINGPLAYERCREATURE
+#define FABLE_RETAIL_CINTELLIGENTPOINTER   // without it (the creature classes with an opaque pointer) VC7.1 changes the order of two loads at 0x005B0186
 #define FABLE_RETAIL_CTHING_GETTC_EXPANDED
 #define FABLE_RETAIL_STLP_BITSET_TEST_DECL
 #define FABLE_RETAIL_STLP_LIST
@@ -93,7 +97,17 @@
 #define FABLE_RETAIL_CDEFCLASSBASE_GETSUBDEF_CHEROTITLEDEF_SIZE_BODY
 #define FABLE_RETAIL_CHAIRCARDDEF
 #define FABLE_RETAIL_CCOUNTEDPOINTER_CALLED_CTOR
+#define FABLE_RETAIL_CVECTORMAP_LOWERBOUND_SPEED_OWNER   // 0x0040F020 is speed code in Fable.exe
+#define FABLE_RETAIL_CVECTORMAP_CONST_LOWERBOUND_SPEED_OWNER_PASS27   // 0x004365B0 likewise
+#define FABLE_RETAIL_STLP_TREE_BOUNDS_OUTOFLINE
+// Inline-budget: FABLE_RETAIL_STLP_TREE_BOUNDS_OUTOFLINE (shared header) -- the map copies (operator[], find, erase) call _M_lower_bound / _M_upper_bound as their homes do; without it they expand the walk
+#define FABLE_RETAIL_STLP_TREE_BOUNDS_BODY_PASS22
+#include "rebuild_abi.h"
 #include "engine/ETCInterfaceType.h"
+#include "engine/CVectorMap.h"
+#ifdef _MSC_VER
+#pragma optimize("s", on)   // below CVectorMap.h: its speed-built LowerBound block ends with optimize("", on)
+#endif
 #include "engine/CThing.h"
 #include "engine/CTCInventoryTrade.h"
 #include "engine/CTCShop.h"
@@ -109,6 +123,7 @@
 #include "engine/CMainGameComponent.h"
 #include "engine/CPlayerManager.h"
 #include "engine/CPlayer.h"
+#include "engine/CThingPlayerCreature.h"
 #include "engine/NGameText_CDataBank.h"
 #include "engine/NUISystem_CManager.h"
 #include "engine/NUISystem_CComponent.h"
@@ -120,10 +135,6 @@
 #include "engine/CCountedPointer.h"
 using namespace NUISystem;
 using NGameText::CDataBank;
-
-// The controlled creature is only GetTC'd here (as the landed NPlayerGui rows model it; engine/CThingPlayerCreature.h needs the
-// whole creature tree).
-class CThingPlayerCreature : public CThing { };
 
 CWideString FABLE_FASTCALL GFIntToWideString(long value);                 // 0x00405F00
 
@@ -143,11 +154,9 @@ namespace { extern CCharString CATEGORY_CHILD_SELL_LIST_STRING; }               
 // GetMenuBranchFromDefIndex 0x0059B79A. Not inlined under /Os; only the row is graded.
 // GetDef<CThingBaseDef> comes without its _SIZE_BODY switch: the file ends in size mode, so the copy equals 0x0042AF3C as it is, and with that switch 4 bytes
 // of this function differ.
-// GetSubDef<CHeroTitleDef> 0x005B1E5A: the shared size body; its block ends with optimize("", on), so the row's two settings follow again.
+// GetSubDef<CHeroTitleDef> 0x005B1E5A: the shared size body; its block ends with optimize("", on), so the row's setting follows again.
 #include "engine/CDefClassBase_GetSubDef.h"
-#pragma optimize("y", off)
 #pragma optimize("s", on)
-#pragma auto_inline(off)
 CComponent* CTCInventoryTrade::GetMenuBranchFromDefIndex(long defIndex, CComponent* menu, EItem_Menu_Type& type)
 {
     CComponent* branch;
@@ -181,7 +190,6 @@ CComponent* CTCInventoryTrade::GetMenuBranchFromDefIndex(long defIndex, CCompone
     else                           { branch = menu->FindChild("UI_TRADING_MENU_OTHERS_ENTRY");   type = MENU_TYPE_ITEMS; }
     return branch;
 }
-#pragma auto_inline(on)
 
 void CTCInventoryTrade::BuyItem(CComponent* entry, long count)
 {

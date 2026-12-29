@@ -1,480 +1,363 @@
-// Behaviour test for 00869020: final.cpp copied verbatim (malloc/free renamed to fable_malloc/fable_free wrappers so the
-// test can include <cstdlib>), the extern callees stubbed below so calls and arguments are observable.
-// CHitParameters::SetAsModifiedByArmour(const CThing&, CDefPointer<const CArmourDef>&)
-#include "fable_compiler.h"
-#include <cstdio>
-#include <cstdlib>
-#include <cstring>
-#ifndef _MSC_VER
-#define __forceinline inline
-#define __declspec(x)
-#define __fastcall
-#define __cdecl
+// Behaviour test of 0x00869020, which includes the source of the row (it works with an unnamed namespace, whose symbols change with the path): a hit is changed by what the struck one wears: damage by kind, buffs, thresholds of blocked shots, and the life that is left
+// Every call that leaves the function goes to a stand-in, which writes its name and arguments into a log; writes into watched objects stand in the log too. Every text and every
+// piece of memory has to be given back once, and the reference counts of the definitions have to be the old ones at the end.
+// Every case runs twice: with other holders of the definitions, and without, so that the last release ends them ("ends def5" in the log).
+#define ROW "00869020"
+#include "00869020.cpp"
+#include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
+#include <stdarg.h>
+typedef unsigned long D;
+static int g_fails;
+#define CHECK(c) do { if (!(c)) { ++g_fails; printf("%s line %d: %s after %s\n", ROW, __LINE__, #c, g_log + (g_len > 300 ? g_len - 300 : 0)); } } while (0)
+
+// The log: one word per call that leaves the function, with its arguments; what was written into a watched object since the last call stands before it.
+static char g_log[60000]; static int g_len;
+static void Put(const char* form, ...) { char b[600]; va_list a; va_start(a, form); int n = _vsnprintf(b, sizeof b - 1, form, a); va_end(a); b[sizeof b - 1] = 0; if (n < 0) n = (int)strlen(b); if (g_len + n < (int)sizeof g_log) { memcpy(g_log + g_len, b, n + 1); g_len += n; } }
+
+// Watched objects. A counted one has its reference count at +4: that is not logged, it has to be the old one at the end.
+struct Object { char name[72]; char* at; int size; char* old; bool counted; long held; bool gone; D from; };
+static Object g_objects[800]; static int g_count; static char g_space[1800000]; static int g_used;
+// The holders of a counted object beside the function: four more and the one that the test itself stands for, or (g_last) none more, so that the function's own handle is the last one and the object is ended.
+static bool g_last;
+static Object* Find(D p) { for (int i = g_count; i--; ) if (p >= (D)g_objects[i].at && p < (D)g_objects[i].at + g_objects[i].size) return &g_objects[i]; return 0; }
+static Object* Named(const char* name) { for (int i = 0; i < g_count; ++i) if (!g_objects[i].gone && !strcmp(g_objects[i].name, name)) return &g_objects[i]; return 0; }
+static Object* Make(const char* name, int size, void** table = 0, bool counted = false)
+{
+    Object* o = &g_objects[g_count++]; CHECK(g_count < 800 && g_used + 2 * size < (int)sizeof g_space); strncpy(o->name, name, 71); o->name[71] = 0; o->size = size; o->at = g_space + g_used; o->old = o->at + size; g_used += 2 * size;
+    memset(o->at, 0, 2 * size); if (table) *(void***)o->at = table; o->counted = counted; o->gone = false; o->from = 0; o->held = !counted ? 0 : g_last ? 1 : 5; if (counted) *(long*)(o->at + 4) = o->held; return o;
+}
+// The child of that name of one component; another component has another child of the same name ("NAME#2").
+static Object* ChildOf(D parent, char* name) { int n = (int)strlen(name), k = 1; for (int i = 0; i < g_count; ++i) { Object* o = &g_objects[i]; if (o->gone || strncmp(o->name, name, n) || (o->name[n] && o->name[n] != '#')) continue; if (!o->from || o->from == parent) return o; ++k; } if (k > 1) sprintf(name + (n < 66 ? n : 66), "#%d", k); return 0; }
+static void Known(Object* o) { memcpy(o->old, o->at, o->size); }
+
+// Memory: never given out twice, so nothing freed is read; everything has to be given back once.
+static char g_heap[400000]; static unsigned g_top; struct Piece { char* at; unsigned size; bool live; }; static Piece g_pieces[3000]; static int g_piece; static bool g_inside;
+static void* Take(unsigned size) { Piece& p = g_pieces[g_piece++]; p.at = g_heap + g_top; p.size = size; p.live = true; g_top += (size + 15) & ~15u; CHECK(g_top < sizeof g_heap && g_piece < 3000); memset(p.at, 0x5a, size); return p.at; }
+static Piece* Part(D a) { for (int i = g_piece; i--; ) if (a >= (D)g_pieces[i].at && a < (D)g_pieces[i].at + g_pieces[i].size) return &g_pieces[i]; return 0; }
+static void Give(void* a) { if (!a) return; Piece* p = Part((D)a); if (!p || p->at != a || !p->live) { CHECK(!"gives back what is not there"); return; } p->live = false; }
+extern "C" void* __cdecl malloc(unsigned size) { static char own[100000]; static unsigned at; if (g_inside) return Take(size); void* p = own + at; at += (size + 15) & ~15u; return at < sizeof own ? p : 0; }
+extern "C" void __cdecl free(void* p) { if (g_inside) Give(p); }
+void* __cdecl operator new(unsigned size) { return Take(size); }
+void __cdecl operator delete(void* p) { Give(p); }
+
+// Texts: a string object holds the address of a plain text of the test; made and ended once.
+static const void* g_live[600]; static int g_lives;
+static const char* Keep(const char* a) { static char pool[200000]; static int at; for (int i = 0; i < at; i += (int)strlen(pool + i) + 1) if (!strcmp(pool + i, a)) return pool + i; char* p = pool + at; strcpy(p, a); at += (int)strlen(p) + 1; CHECK(at < 199000); return p; }
+static D Word(const char* text) { return (D)Keep(text); }
+static int Lives(const void* p) { for (int i = 0; i < g_lives; ++i) if (g_live[i] == p) return i; return -1; }
+static void NewText(D s, const char* text) { CHECK(Lives((void*)s) < 0); *(D*)s = Word(text); g_live[g_lives++] = (void*)s; }
+static void EndText(D s) { int i = Lives((void*)s); if (i < 0) { CHECK(!"ends a text that is not there"); return; } g_live[i] = g_live[--g_lives]; }
+static const char* Text(D s) { const char* t = *(const char**)s; return t ? t : ""; }
+
+// The log of a case without other holders: the first log with "ends NAME" at every place of "PLACE NAME|..".
+static const char* Ended(const char* log, const char* ends) { static char all[60000]; char* w = all; const char* r = log; while (*ends) { char* e; const char* at = log + strtol(ends, &e, 10); memcpy(w, r, at - r); w += at - r; r = at; strcpy(w, "ends"); w += 4; while (*e != '|') *w++ = *e++; *w++ = ' '; ends = e + 1; } strcpy(w, r); return all; }
+
+// Every node of a ring has to point back at the one before it.
+static void RingIsWhole(D* h) { D* n = h; do { D* m = (D*)n[0]; CHECK(m[1] == (D)n); n = m; } while (n != h); }
+// What the outside answers: "Name=1,0,2" gives the answers in turn, the last one stays.
+static const char* g_answers; static int g_asked[60];
+static double Answer(const char* name, double usual)
+{
+    const char* p = g_answers; int n = (int)strlen(name), k = 0;
+    for (; p && *p; ++k) {
+        const char* e = strchr(p, ';');
+        if (!strncmp(p, name, n) && p[n] == '=') { p += n; for (int i = g_asked[k]++; ; --i) { ++p; const char* c = strpbrk(p, ",;"); if (i <= 0 || !c || *c == ';') return atof(p); p = c; } }
+        p = e ? e + 1 : 0;
+    }
+    return usual;
+}
+
+// One value of memory as text: an object of the test by name, a piece of memory with what it holds, a number, or a float.
+static void Value(D v, int depth);
+static void Inside(char* at, int size, int depth) { Put("<"); for (int i = 0; i + 4 <= size; i += 4) { D v = *(D*)(at + i); if (i) Put(" "); if (v == 0x5a5a5a5a) Put("?"); else if (depth <= 0) Put("."); else Value(v, depth - 1); } Put(">"); }
+static void Value(D v, int depth)
+{
+    Object* o = Find(v); if (o) { Put(v == (D)o->at ? "%s" : "%s+%lx", o->name, v - (D)o->at); return; }
+    Piece* p = Part(v); if (p) { if (!p->live) Put("gone"); else if (depth > 0) Inside(p->at, (int)p->size, depth); else Put("mem"); return; }
+    if (v < 0x10000 || v > 0xffff0000) { Put("%ld", (long)v); return; }
+    if (v >= 0x400000 && v < 0x2000000) { Put("static"); return; }
+    if ((v & 0x7f800000) >= 0x30000000 && (v & 0x7f800000) <= 0x50000000) { Put("%gf", *(float*)&v); return; }
+    Put("%08lx", v);
+}
+static void Look()
+{
+    for (int i = 0; i < g_count; ++i) { Object* o = &g_objects[i]; if (!memcmp(o->at, o->old, o->size)) continue; for (int k = 0; k + 4 <= o->size; k += 4) if (memcmp(o->at + k, o->old + k, 4)) { if (o->counted && k == 4) continue;
+#ifdef OWN_NAMES
+        if ((o->size == 0x400 && (k == 0x24 || k == 0x28) && strcmp(o->name, "this")) || !strcmp(o->name, "states")) continue;   // told at the end
 #endif
-static int fails = 0;
-#define CHECK(c) do { if (!(c)) { ++fails; printf("FAIL %d: %s\n", __LINE__, #c); } } while (0)
-static int g_mallocs = 0, g_frees = 0;
-extern "C" void* __cdecl fable_malloc(unsigned int size) { ++g_mallocs; return malloc(size); }
-extern "C" void __cdecl fable_free(void* block) { ++g_frees; free(block); }
-// ---- source (verbatim, allocator names aside) ----
-// CHitParameters::SetAsModifiedByArmour(const CThing& thing, CDefPointer<const CArmourDef>& armour) -- collect the thing's armour defs (or the given armour at weight 1 when it has none), raise the recoil / negate / knock-down flags the armour asks for, then run every damage attribute through the armour tree (a ranged hit above the shot build-up time negates the hit), buff it by the hit's augmentations, scale it by the effective damage multiplier and, for absorbing things, clamp the total to the armour absorb value; no damage left and no guaranteed hit negates the hit
-// Leaf: SetAsModifiedByArmour
-// Retail: Fable.exe (TLC, VC7.1) @ 0x00869020, 955 bytes, `ret 8`.
-// Shape notes (what the lane needs to reproduce retail's register/schedule choices):
-//  * same-TU `__declspec(noinline)` stand-ins under `#pragma auto_inline(off)` for three callees whose retail bodies sat
-//    in the same TU: the multimap _M_insert (0x00869CA0; only READS the pair, so the converted pair's key stays in esi
-//    through the insert and both CDefPointer releases), GetArmourDefsForThing (0x00868E50; writes the multiplier by
-//    reference without letting its address escape, which lets the `it->second = 0` store and the map-ctor stores sink
-//    below the argument pushes as retail's do) and AccumulateMeleeBuffFromTree (0x00868A80; writes only its float&, so
-//    the augmentation loop's `Augmentations._M_finish` re-read is hoisted into edi after the entry test's eax load).
-//    They are not inlined and are not part of the graded leaf.
-//  * the augmentation loop runs on its own `float current = damage;` copy declared inside `if (numAugmentations > 0)`
-//    (retail's `fstp st(0) ; fld [esp+0x18]` reload at the loop entry) and tests `aug != Augmentations._M_finish`.
-//  * the absorb scale loop stores through a reference bound first (`float& entry = ...; entry = entry * scale;`) so the
-//    Increment load stays below the fmul/fstp pair.
-extern "C" void* __cdecl fable_malloc(unsigned int size);      // 0x00BFEA0E malloc
-extern "C" void __cdecl fable_free(void* block);               // 0x00BFEA14 free
+        Put("{%s+%x=", o->name, k); Value(*(D*)(o->at + k), 0); Put("} "); *(D*)(o->old + k) = *(D*)(o->at + k); } }
+}
+static bool Stack(D p) { char here; return p > (D)&here - 0x100 && p < (D)&here + 0x8000; }
 
-struct CRbNode {
-    unsigned char _M_color;
-    CRbNode* _M_parent;
-    CRbNode* _M_left;
-    CRbNode* _M_right;
-};
+struct Sig { const char* name; bool member; const char* args; char back; const char* cls; };
+static void* t_Def[24];
 
-class CArmourDef {
-public:
-    virtual void v00();
-    virtual void DeleteThis();
-    long          RefCount;                                    // +0x04
-    unsigned char _pad08[0x60 - 0x08];
-    bool          CausesKnockDown;                             // +0x60 (descriptive)
-    bool          NegatesHit;                                  // +0x61 (descriptive)
-    bool          CausesRecoil;                                // +0x62 (descriptive)
-};
-
-struct CArmourDefPointer {                                     // CDefPointer<const CArmourDef>
-    CArmourDef* Ptr;
-    FABLE_FORCEINLINE CArmourDefPointer(const CArmourDefPointer& other) : Ptr(other.Ptr) { if (Ptr) ++Ptr->RefCount; }
-    FABLE_FORCEINLINE ~CArmourDefPointer() { if (Ptr) { if (--Ptr->RefCount == 0) Ptr->DeleteThis(); } }
-    CArmourDef* operator->() const { return Ptr; }
-};
-
-struct CArmourPairTemp {                                       // pair<CDefPointer<const CArmourDef>, float>
-    CArmourDefPointer first;
-    float second;
-    CArmourPairTemp(const CArmourDefPointer& a, const float& b) : first(a), second(b) { }
-};
-struct CArmourPair {                                           // pair<const CDefPointer<const CArmourDef>, float>
-    const CArmourDefPointer first;
-    float second;
-    CArmourPair(const CArmourPairTemp& p) : first(p.first), second(p.second) { }
-};
-inline CArmourPairTemp MakeArmourPair(const CArmourDefPointer& a, const float& b) { return CArmourPairTemp(a, b); }
-
-struct CArmourNode : CRbNode { CArmourPair _M_value_field; };
-
-struct CArmourIterator {
-    CRbNode* _M_node;
-    CArmourIterator() { }
-    CArmourIterator(CRbNode* x) : _M_node(x) { }
-    CArmourIterator(const CArmourIterator& other) : _M_node(other._M_node) { }
-};
-
-struct CArmourMap {                                            // multimap<CDefPointer<const CArmourDef>, float> (STLport, 12 bytes)
-    CRbNode* _M_header;
-    unsigned long _M_node_count;
-    unsigned long _M_key_compare;
-    CArmourMap() : _M_header(0)
-    {
-        _M_header = (CRbNode*)fable_malloc(sizeof(CArmourNode));
-        _M_node_count = 0;
-        _M_header->_M_color = 0;
-        _M_header->_M_parent = 0;
-        _M_header->_M_left = _M_header;
-        _M_header->_M_right = _M_header;
-    }
-    ~CArmourMap()
-    {
-        clear();
-        if (_M_header)
-            fable_free(_M_header);
-    }
-    void _M_erase(CRbNode* x);                                 // 0x00869BB0
-    CArmourIterator _M_insert(CRbNode* x, CRbNode* y, const CArmourPair& v, CRbNode* w);   // 0x00869CA0
-    bool empty() const { return _M_node_count == 0; }
-    void clear()
-    {
-        if (_M_node_count != 0) {
-            _M_erase(_M_header->_M_parent);
-            _M_header->_M_left = _M_header;
-            _M_header->_M_parent = 0;
-            _M_header->_M_right = _M_header;
-            _M_node_count = 0;
-        }
-    }
-    CArmourIterator insert(const CArmourPair& v)
-    {
-        CRbNode* y = _M_header;
-        CRbNode* x = _M_header->_M_parent;
-        while (x != 0) {
-            y = x;
-            x = v.first.Ptr < ((CArmourNode*)x)->_M_value_field.first.Ptr ? x->_M_left : x->_M_right;
-        }
-        return _M_insert(x, y, v, 0);
-    }
-};
-
-typedef long EDamageAttribute;
-typedef long EObjectAugmentationType;
-
-struct CDamageNode : CRbNode { EDamageAttribute first; float second; };
-
-FABLE_FORCEINLINE CRbNode* Increment(CRbNode* node)
+static void** Table(const char* cls, const char* name) { (void)cls; (void)name;    return 0; }
+#define DEFTABLE t_Def
+static void Special(const Sig& s, D self, D hidden, D* a);
+static void Fill(Object* o, const char* name, const char* words, D* a);   // the row's own contents of a new object
+static void Side(const char* name, D self, D* a);                         // what a call writes back
+static float g_float;
+static D Do(const Sig& s, D self, D second, D* stack)
 {
-    if (node->_M_right != 0) {
-        node = node->_M_right;
-        while (node->_M_left != 0)
-            node = node->_M_left;
-    } else {
-        CRbNode* y = node->_M_parent;
-        while (node == y->_M_right) {
-            node = y;
-            y = y->_M_parent;
-        }
-        if (node->_M_right != y)
-            node = y;
+    int g_len0 = g_len; D regs[2]; regs[0] = self; regs[1] = second; int used = 0, wide = 0; D hidden = 0, a[14]; Look(); g_len0 = g_len; bool big = strchr("SW23LXDOZ", s.back) != 0;
+    if (s.member) { if (big) hidden = *stack++; Object* o = Find(self); if (o && strcmp(o->name, "this")) Put(self == (D)o->at ? "%s." : "%s+%lx.", o->name, self - (D)o->at); else if (o && self != (D)o->at) Put("this+%lx.", self - (D)o->at); else if (!o && self && !Stack(self) && !Part(self) && (self < 0x400000 || self >= 0x2000000)) Put("a wrong object %08lx.", self);
+#ifdef OWN_NAMES
+        g_shift = 0; Whose(s.name, self, o != 0);
+#endif
     }
-    return node;
+    else if (big) hidden = regs[used++];
+    int start = g_len0; Put("%s(", s.name); int first = g_len; char words[72]; words[0] = 0;
+    for (int i = 0; s.args[i]; ++i) {
+        char c = s.args[i]; if (i) Put(",");
+        if (!s.member && used < 2 && !strchr("fvwGqh4d", c)) a[i] = regs[used++]; else { a[i] = strchr("vwq4d", c) ? (D)stack : c == 'G' ? (D)stack : *stack; if (c == 't') a[i] = (D)stack; stack += c == 'v' || c == 'G' || c == 'd' ? 2 : c == 'w' ? 3 : c == 'q' || c == '4' ? 4 : 1; }
+        switch (c) {
+        case 's': case 'z': { const char* t = c == 's' ? Text(a[i]) : (const char*)a[i]; Put("'%s'", t); if (!words[0]) strncpy(words, t, 70); break; }
+        case 'd': { D* v = (D*)a[i]; Put("%ld", (long)v[0]); D* h = (D*)v[1]; RingIsWhole(h); for (D* n = (D*)h[0]; n != h; ) { D* k = n; n = (D*)n[0]; Give(k); } Give(h); break; }   // a deletion and its list of parents, by value: the called function ends it
+        case 'R': Put("%s", Text(a[i] + 0x18)); break;
+        case 'u': { char t[80]; int k = 0; for (const unsigned short* w = (const unsigned short*)a[i]; *w && k < 79; ++w) t[k++] = *w == '\n' ? '/' : (char)*w; t[k] = 0; Put("L'%s'", t); break; }
+        case 't': Put("'%s'", Text(a[i])); if (!words[0]) strncpy(words, Text(a[i]), 70); EndText(a[i]); break;
+        case 'f': Put("%g", *(float*)&a[i]); break;
+        case 'b': Put("%d", (int)(a[i] & 0xff)); break;
+        case 'h': Put("#%08lx", a[i]); break;
+        case '2': case 'v': { float* v = (float*)a[i]; Put("%g %g", v[0], v[1]); break; }
+        case '3': case 'w': { float* v = (float*)a[i]; Put("%g %g %g", v[0], v[1], v[2]); break; }
+        case '4': case 'q': { float* v = (float*)a[i]; Put("%g %g %g %g", v[0], v[1], v[2], v[3]); break; }
+        case 'g': case 'G': { D* v = (D*)a[i]; Value(v[0], 7); if (v[1]) Put("*%ld", *(long*)v[1]); break; }
+        case 'r': Put("%ld", *(long*)a[i]); break;
+        case 'p': if (!a[i]) Put("0"); else if (Stack(a[i])) Put("out"); else Value(a[i], 7); break;
+        default: Put("%ld", (long)a[i]);
+        }
+    }
+    (void)wide; int last = g_len; Put(") ");
+#ifdef OWN_NAMES
+    bool quiet = Quiet(s.name);
+#else
+    bool quiet = false;
+#endif
+    Side(s.name, self, a); D r = hidden; char full[72]; int n = last - first; if (n > 50) n = 50; memcpy(full, g_log + first, n); full[n] = 0; if (quiet) { g_len = start; g_log[g_len] = 0; }
+    switch (s.back) {
+    case 'v': return 0;
+    case 'b': return Answer(s.name, 1) != 0;
+    case 'i': return (D)(long)Answer(s.name, 7);
+    case 'f': g_float = (float)Answer(s.name, 1.5); return 0;
+    case 'T': return self;
+    case 'S': {
+        char b[80];
+#ifdef OWN_NAMES
+        Object* o = s.member ? Find(self) : 0; _snprintf(b, 79, "%.30s%s%.20s%s%.24s%s", o ? o->name : "", o ? "." : "", s.name, words[0] || full[0] ? "(" : "", words[0] ? words : full, words[0] || full[0] ? ")" : ""); b[79] = 0;
+#else
+        sprintf(b, words[0] ? "%s'%s'" : "%s", s.name, words);
+#endif
+        if (!strcmp(s.name, "GetTextBySymbol")) strcpy(b, words);
+        NewText(r, b); break; }
+    case '2': case '3': { static float f; f = (float)Answer(s.name, 10); 
+#ifdef OWN_NAMES
+        f += g_shift;
+#endif
+        for (int i = 0; i < s.back - '0'; ++i) ((float*)r)[i] = f + i; break; }
+    case 'D': { if (!s.args[0]) { Special(s, self, hidden, a); break; } char b[72]; long k = (long)a[0]; if (Answer("nodef", -1) == k || !k || !Answer(s.name, 1)) { *(D*)r = 0; break; } sprintf(b, "def%ld", k); Object* o = Named(b); if (!o) { int first = g_count; o = Make(b, 0x240, DEFTABLE, true); if (g_last) *(long*)(o->at + 4) = o->held = 0;   // nobody else holds what a lookup gives
+        Fill(o, b, words, a); while (first < g_count) Known(&g_objects[first++]); } ++*(long*)(o->at + 4); *(D*)r = (D)o->at; break; }
+    case 'p': {
+        if (!Answer(s.name, 1)) return 0;
+#ifdef OWN_NAMES
+        if (!strcmp(s.name, "GetStates")) return self + 0x24;
+        if (!strcmp(s.name, "GetChildren")) return self + 0xb0;
+        if (words[0] && !Answer(words, 1)) return 0;
+#endif
+        char b[72]; if (words[0]) strncpy(b, words, 70); else {
+#ifdef OWN_NAMES
+            Object* w = s.member && !full[0] ? Find(self) : 0; if (w && strcmp(w->name, "this")) _snprintf(b, 71, "%.40s.%.28s", w->name, s.name); else
+#endif
+            _snprintf(b, 71, full[0] ? "%s(%s)" : "%s", s.name, full); } b[70] = 0; bool child = !strcmp(s.name, "FindChild"); Object* o = child ? ChildOf(self, b) : Named(b);
+        if (o && !strncmp(s.name, "Create", 6)) { int k = 2; char c[72]; do _snprintf(c, 71, "%.60s#%d", b, k++); while (Named(c)); strcpy(b, c); o = 0; }
+        if (!o) { int first = g_count; o = Make(b, 0x400, Table(s.cls, b)); if (child) o->from = self; Fill(o, s.name, words, a); while (first < g_count) Known(&g_objects[first++]); }
+        return (D)o->at; }
+    default: Special(s, self, hidden, a);
+    }
+    return r;
+}
+#define SIG(n, m, a, b, c) static const Sig s = { n, m, a, b, c }
+#define CALL0(id, sig) extern "C" D __fastcall id(D x, D y) { sig; return Do(s, x, y, 0); }
+#define CALL(n, id, sig) extern "C" D __fastcall id(D x, D y, A##n z) { sig; return Do(s, x, y, z.v); }
+#define FCALL0(id, sig) extern "C" float __fastcall id(D x, D y) { sig; Do(s, x, y, 0); return g_float; }
+#define FCALL(n, id, sig) extern "C" float __fastcall id(D x, D y, A##n z) { sig; Do(s, x, y, z.v); return g_float; }
+struct A1 { D v[1]; }; struct A2 { D v[2]; };
+#define FIELD(base, offset, type) (*(type*)((char*)(base) + (offset)))
+// The components of a thing: the presence bit at +0x20 and the sorted map of (kind, component) at +0x44.
+// Beside every kind stand its two neighbours, whose component is a wrong one, so that a lookup of a wrong kind is seen.
+static void Enter(D* m, long kind, D component, bool real)
+{
+    D* e = (D*)m[0]; while (e < (D*)m[1] && (long)e[0] < kind) e += 2;
+    if (e < (D*)m[1] && (long)e[0] == kind) { if (real) e[1] = component; return; }
+    CHECK(m[1] < m[2]); for (D* k = (D*)m[1]; k > e; k -= 2) { k[0] = k[-2]; k[1] = k[-1]; } e[0] = kind; e[1] = component; m[1] += 8;
+}
+static D g_pairs[64][64], g_pairsWere[64][64];   // the function only reads them
+static void Component(Object* thing, long kind, D component)
+{
+    static int at; D* m = (D*)(thing->at + 0x44); if (!m[0]) { m[0] = m[1] = (D)g_pairs[at++ & 63]; m[2] = m[0] + sizeof g_pairs[0]; }
+    Object* wrong = Named("a wrong component"); if (!wrong) wrong = Make("a wrong component", 0x40);
+    ((D*)(thing->at + 0x20))[kind >> 5] |= 1 << (kind & 31); Enter(m, kind, component, true); Enter(m, kind - 1, (D)wrong->at, false); Enter(m, kind + 1, (D)wrong->at, false); memcpy((char*)g_pairsWere + (m[0] - (D)g_pairs), (void*)m[0], sizeof g_pairs[0]);
+}
+// std::list<long>: a head word that holds the address of a ring of nodes { next, previous, value }.
+static void Append(D list, long value) { D* end = *(D**)list; D* n = (D*)malloc(12); n[0] = (D)end; n[1] = end[1]; n[2] = value; ((D*)end[1])[0] = (D)n; end[1] = (D)n; }
+static void NewList(D list, const char* values) { D* end = (D*)malloc(12); end[0] = end[1] = (D)end; *(D**)list = end; for (; values && *values; values = strchr(values, ' ') ? strchr(values, ' ') + 1 : 0) Append(list, atol(values)); }
+extern "C" void __fastcall DropList(D self, D) { D* end = *(D**)self; RingIsWhole(end); for (D* n = (D*)end[0]; n != end; ) { D* k = n; n = (D*)n[0]; Give(k); } Give(end); }
+// A map (head word, count) over nodes { colour, parent, left, right, key, value } in ascending order.
+static void NewMap(D at, int n, const long* keys, const float* values) { D* h = (D*)Make("head", 0x18)->at; D* last = h; h[2] = h[3] = (D)h; for (int i = 0; i < n; ++i) { char b[16]; sprintf(b, "node%ld", keys[i]); D* e = (D*)Make(b, 0x18)->at; e[1] = (D)last; last[i ? 3 : 1] = (D)e; if (!i) h[2] = (D)e; h[3] = (D)e; e[4] = keys[i]; *(float*)&e[5] = values[i]; last = e; if (!i) ; } *(D**)at = h; ((D*)at)[1] = n; }
+extern "C" void __cdecl Rebalance(D node, D* root) { *(char*)node = 1; }
+extern "C" void __fastcall Trap(D self, D) { Object* o = Find(self); printf("%s: a table place that has no stand-in, on %s, after %s\n", ROW, o ? o->name : "?", g_log); exit(3); }
+extern "C" int Unused[1024]; int Unused[1024];
+extern "C" D __fastcall MakeText(D self, D, A2 a) { CHECK((long)a.v[1] == -1); NewText(self, (const char*)a.v[0]); return self; }
+extern "C" D __fastcall CopyText(D self, D, A1 a) { NewText(self, Text(a.v[0])); return self; }
+extern "C" void __fastcall DropText(D self, D) { EndText(self); }
+extern "C" D __fastcall BitTest(D self, D, A1 a) { return ((D*)self)[a.v[0] >> 5] >> (a.v[0] & 31) & 1; }
+extern "C" D __fastcall Item(D self, D) { return *(D*)(self + 4); }
+extern "C" D __fastcall Differs(D self, D, A1 a) { return strcmp(Text(self), (const char*)a.v[0]) != 0; }
+extern "C" D __fastcall Equals(D self, D, A1 a) { return strcmp(Text(self), (const char*)a.v[0]) == 0; }
+extern "C" D __fastcall EqualTexts(D self, D, A1 a) { return strcmp(Text(self), Text(a.v[0])) == 0; }
+extern "C" D __fastcall AssignText(D self, D, A1 a) { *(D*)self = *(D*)a.v[0]; return self; }
+// CDefClassBase, slot 14 GetPSubDefInfo: the index of the part of that name; "part:NAME=0" says that there is none.
+extern "C" D __fastcall SubDef(D self, D, A1 a) { static long info[64]; static int at; Look(); Object* o = Find(self); CHECK(o != 0); Put("%s.Part('%s') ", o ? o->name : "?", Text(a.v[0])); char b[80]; sprintf(b, "part:%.60s", Text(a.v[0])); long k = (long)Answer(b, 100 + (o ? atol(o->name + 3) : 0)); if (!k) return 0; info[at &= 63] = k; return (D)&info[at++]; }
+extern "C" void __fastcall EndDef(D self, D) { Object* o = Find(self); Look(); CHECK(o && o->counted && !o->gone && !o->held && *(long*)(o->at + 4) == 0); if (!o) return; Put("ends %s ", o->name); o->gone = true; memset(o->at + 4, 0xdd, o->size - 4); Known(o); }
+// The function starts on a stack full of 0x5A, in the second run of 0xC1 (as a float a number of usual size, as an address none that the program has), so that a start value that it does not write is seen.
+static char* g_below;
+static D Fresh(D self) { char below[0x8000]; g_below = below; memset(below, g_last ? 0xc1 : 0x5a, sizeof below); return self; }
+
+CALL(2, GetPDefFromGlobalIndex, SIG("GetPDefFromGlobalIndex", true, "i", 'D', ""))
+CALL(2, GetAppearanceModifierList, SIG("GetAppearanceModifierList", true, "pi", 'v', ""))
+CALL0(PeekDefinitionManager, SIG("PeekDefinitionManager", true, "", 'p', "CGameDefinitionManager"))
+CALL(2, GetPDefFromGlobalIndex_2, SIG("GetPDefFromGlobalIndex", true, "i", 'D', ""))
+CALL0(IsAbleToBeDeflected, SIG("IsAbleToBeDeflected", true, "", 'b', ""))
+static void Show(D* h, D* n) { if (!n) return; Show(h, (D*)n[2]); Put("("); Value(n[4], 0); Put(" %g)", *(float*)&n[5]); Show(h, (D*)n[3]); }
+static void Weights(const std::multimap<CDefPointer<const CArmourDef>, float, CCompareDefPointer<const CArmourDef, float> >& all) { D* m = (D*)&all; Show((D*)m[0], *(D**)(m[0] + 4)); }
+namespace {
+float FABLE_FASTCALL GetToughnessDamageReductionFactorForThing(const CThing& thing) { Look(); Put("toughness of "); Value((D)&thing, 0); Put(" "); return (float)Answer("toughness", 0.5); }
+float FABLE_FASTCALL GetArmourThresholdValueFromArmourWeights(EDamageAttribute kind, const std::multimap<CDefPointer<const CArmourDef>, float, CCompareDefPointer<const CArmourDef, float> >& all, float total) { Look(); Put("threshold(%ld,", (long)kind); Weights(all); Put(",%g) ", total); return (float)Answer("threshold", 1); }
+bool FABLE_FASTCALL GetArmourResponseDamageAttributeDamageMultiplier(EDamageAttribute kind, const std::multimap<CDefPointer<const CArmourDef>, float, CCompareDefPointer<const CArmourDef, float> >& all, float total, float& value) { Look(); Put("response(%ld,", (long)kind); Weights(all); Put(",%g,%g) ", total, value); if (!Answer("response", 1)) return false; value *= (float)Answer("factor", 0.5); return true; }
 }
 
-struct CDamageMap {                                            // map<EDamageAttribute, float> (STLport, 12 bytes)
-    CRbNode* _M_header;
-    unsigned long _M_node_count;
-    unsigned long _M_key_compare;
-    CRbNode* end() const { return _M_header; }
-    CRbNode* find(const EDamageAttribute& k) const
-    {
-        CRbNode* y = _M_header;
-        CRbNode* x = _M_header->_M_parent;
-        while (x != 0) {
-            if (!(((CDamageNode*)x)->first < k)) {
-                y = x;
-                x = x->_M_left;
-            } else
-                x = x->_M_right;
-        }
-        if (y == _M_header || k < ((CDamageNode*)y)->first)
-            y = _M_header;
-        return y;
-    }
+static void Special(const Sig& s, D self, D hidden, D* a) { (void)self; (void)hidden; (void)a;  printf("no answer for %s\n", s.name); exit(4); }
+static void Fill(Object* o, const char* name, const char* words, D* a) { (void)o; (void)name; (void)words; (void)a; long k = atol(o->name + 3); if (k > 100) { FIELD(o->at, 0x5c, long) = k == 121 ? 8 : 6; FIELD(o->at, 0x60, float) = k == 121 ? 0.25f : 1.5f; } if (k == 6 || k == 8) { static const long kind[] = { 1, 2 }; static const float part[] = { 0.5f, 6 }; NewMap((D)o->at + 0x3c, 2, kind, part); } }
+static void Side(const char* name, D self, D* a) { (void)name; (void)self; (void)a; if (!strcmp(name, "GetAppearanceModifierList") && Answer("worn", 1)) { Append(a[0], 21); Append(a[0], 23); } }
+extern "C" D __fastcall Subject(D self, D edx, A2 a) { ((CHitParameters*)self)->SetAsModifiedByArmour(*(const CThing*)a.v[0], *(CDefPointer<const CArmourDef>*)a.v[1]); return 0; }
+#pragma comment(linker, "/alternatename:?GetPDefFromGlobalIndex@CDefinitionManager@@IAE?AV?$CDefPointer@VCDefClassBase@@@@J@Z=@GetPDefFromGlobalIndex@16")
+#pragma comment(linker, "/alternatename:??1CCharString@@QAE@XZ=@DropText@8")
+#pragma comment(linker, "/alternatename:??0CCharString@@QAE@PBDJ@Z=@MakeText@16")
+#pragma comment(linker, "/alternatename:?GetAppearanceModifierList@CTCHeroAttachableAppearanceModifiers@@QBEXAAV?$list@JV?$allocator@J@std@@@std@@W4EHeroAttachableAppearanceModifierType@@@Z=@GetAppearanceModifierList@16")
+#pragma comment(linker, "/alternatename:?PeekDefinitionManager@CThing@@QBEABVCGameDefinitionManager@@XZ=@PeekDefinitionManager@8")
+#pragma comment(linker, "/alternatename:?GetPDefFromGlobalIndex@CDefinitionManager@@QBE?AV?$CDefPointer@$$CBVCDefClassBase@@@@J@Z=@GetPDefFromGlobalIndex_2@16")
+#pragma comment(linker, "/alternatename:?IsAbleToBeDeflected@CTCShotDefinitionBase@NThingShot@@QBE_NXZ=@IsAbleToBeDeflected@8")
+#pragma comment(linker, "/alternatename:?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ=@Item@8")
+#pragma comment(linker, "/alternatename:?_Rebalance@?$_Rb_global@_N@std@@SAXPAU_Rb_tree_node_base@2@AAPAU32@@Z=_Rebalance")
+#pragma comment(linker, "/alternatename:?GetArmourResponseDamageAttributeDamageMultiplier@?A0x634f8742@@YI_NW4EDamageAttribute@@ABV?$multimap@V?$CDefPointer@$$CBVCArmourDef@@@@MV?$CCompareDefPointer@$$CBVCArmourDef@@M@@V?$allocator@U?$pair@$$CBV?$CDefPointer@$$CBVCArmourDef@@@@M@std@@@std@@@std@@MAAM@Z=_Unused")
+#pragma comment(linker, "/alternatename:?GetArmourThresholdValueFromArmourWeights@?A0x634f8742@@YIMW4EDamageAttribute@@ABV?$multimap@V?$CDefPointer@$$CBVCArmourDef@@@@MV?$CCompareDefPointer@$$CBVCArmourDef@@M@@V?$allocator@U?$pair@$$CBV?$CDefPointer@$$CBVCArmourDef@@@@M@std@@@std@@@std@@M@Z=_Unused")
+#pragma comment(linker, "/alternatename:?GetToughnessDamageReductionFactorForThing@?A0x634f8742@@YIMABVCThing@@@Z=_Unused")
+#pragma comment(linker, "/alternatename:_abort=_Unused")
+#pragma comment(linker, "/alternatename:_puts=_Unused")
+struct Case { const char* answers; int set; const char* log; const char* ends; };   // the log with other holders of the definitions; and what is ended without them: the place in that log and the name
+static const Case g_cases[] = {
+    { "", 0, "thing.PeekDefinitionManager() modifiers.GetAppearanceModifierList(out,2) PeekDefinitionManager.GetPDefFromGlobalIndex(21) def21.Part('CAppearanceModifierDef') "
+     "GetPDefFromGlobalIndex(121) PeekDefinitionManager.GetPDefFromGlobalIndex(8) PeekDefinitionManager.GetPDefFromGlobalIndex(23) def23.Part('CAppearanceModifierDef') "
+     "GetPDefFromGlobalIndex(123) PeekDefinitionManager.GetPDefFromGlobalIndex(6) toughness of thing {node0+14=0} response(0,(def8 0.25)(def6 1.5),1.75,10) {node0+14=2.5f} "
+     "{node1+14=0} response(1,(def8 0.25)(def6 1.5),1.75,20) {node1+14=5f} {node2+14=0} response(2,(def8 0.25)(def6 1.5),1.75,30) {node2+14=7.5f} ", "235 def121|235 def21|397 def123|397 def23|627 def6|627 def8|" }, // two pieces are worn: the damage of three kinds is halved twice
+    { "buffs=2;factor=1", 0, "thing.PeekDefinitionManager() modifiers.GetAppearanceModifierList(out,2) PeekDefinitionManager.GetPDefFromGlobalIndex(21) def21.Part('CAppearanceModifierDef') "
+     "GetPDefFromGlobalIndex(121) PeekDefinitionManager.GetPDefFromGlobalIndex(8) PeekDefinitionManager.GetPDefFromGlobalIndex(23) def23.Part('CAppearanceModifierDef') "
+     "GetPDefFromGlobalIndex(123) PeekDefinitionManager.GetPDefFromGlobalIndex(6) toughness of thing {node0+14=0} response(0,(def8 0.25)(def6 1.5),1.75,10) {node0+14=15f} "
+     "{node1+14=0} response(1,(def8 0.25)(def6 1.5),1.75,20) {node1+14=30f} {node2+14=0} response(2,(def8 0.25)(def6 1.5),1.75,30) {node2+14=45f} ", "235 def121|235 def21|397 def123|397 def23|626 def6|626 def8|" }, // two buffs on every kind
+    { "buffs=2;buff=1", 1, "thing.PeekDefinitionManager() toughness of thing {node0+14=0} response(0,(own armour 1),1,10) {node0+14=1.25f} {node1+14=0} response(1,(own armour 1),1,20) "
+     "{node1+14=2.5f} {node2+14=0} response(2,(own armour 1),1,30) {node2+14=3.75f} ", "" }, // nothing worn: the own armour counts, with its own response to one buff
+    { "knock=1;negate=1;recoil=1", 1, "thing.PeekDefinitionManager() {this+18=00010000} {this+24=static} {this+28=1} toughness of thing {node0+14=0} response(0,(own armour 1),1,10) {node0+14=2.5f} "
+     "{node1+14=0} response(1,(own armour 1),1,20) {node1+14=5f} {node2+14=0} response(2,(own armour 1),1,30) {node2+14=7.5f} ", "" }, // an armour that throws down, stops and shakes
+    { "creature=1;immune=1", 1, "thing.PeekDefinitionManager() {this+24=static} toughness of thing {node0+14=0} response(0,(own armour 1),1,10) {node0+14=2.5f} {node1+14=0} response(1,(own armour "
+     "1),1,20) {node1+14=5f} {node2+14=0} response(2,(own armour 1),1,30) {node2+14=7.5f} ", "" }, // a creature that nothing hurts
+    { "creature=1", 1, "thing.PeekDefinitionManager() toughness of thing {node0+14=0} response(0,(own armour 1),1,10) {node0+14=2.5f} {node1+14=0} response(1,(own armour 1),1,20) {node1+14=5f} "
+     "{node2+14=0} response(2,(own armour 1),1,30) {node2+14=7.5f} ", "" }, // a creature that can be hurt
+    { "kinds=8;weapon=1", 0, "thing.PeekDefinitionManager() modifiers.GetAppearanceModifierList(out,2) PeekDefinitionManager.GetPDefFromGlobalIndex(21) def21.Part('CAppearanceModifierDef') "
+     "GetPDefFromGlobalIndex(121) PeekDefinitionManager.GetPDefFromGlobalIndex(8) PeekDefinitionManager.GetPDefFromGlobalIndex(23) def23.Part('CAppearanceModifierDef') "
+     "GetPDefFromGlobalIndex(123) PeekDefinitionManager.GetPDefFromGlobalIndex(6) toughness of thing shot.IsAbleToBeDeflected() threshold(0,(def8 0.25)(def6 1.5),1.75) "
+     "{this+24=static} {node0+14=0} response(0,(def8 0.25)(def6 1.5),1.75,10) {node0+14=2.5f} shot.IsAbleToBeDeflected() threshold(1,(def8 0.25)(def6 1.5),1.75) {node1+14=0} "
+     "response(1,(def8 0.25)(def6 1.5),1.75,20) {node1+14=5f} shot.IsAbleToBeDeflected() threshold(2,(def8 0.25)(def6 1.5),1.75) {node2+14=0} response(2,(def8 0.25)(def6 "
+     "1.5),1.75,30) {node2+14=7.5f} shot.IsAbleToBeDeflected() threshold(3,(def8 0.25)(def6 1.5),1.75) {node3+14=0} response(3,(def8 0.25)(def6 1.5),1.75,40) {node3+14=10f} "
+     "shot.IsAbleToBeDeflected() threshold(4,(def8 0.25)(def6 1.5),1.75) {node4+14=0} response(4,(def8 0.25)(def6 1.5),1.75,50) {node4+14=12.5f} shot.IsAbleToBeDeflected() "
+     "threshold(5,(def8 0.25)(def6 1.5),1.75) {node5+14=0} response(5,(def8 0.25)(def6 1.5),1.75,60) {node5+14=15f} shot.IsAbleToBeDeflected() threshold(6,(def8 0.25)(def6 "
+     "1.5),1.75) {node6+14=0} response(6,(def8 0.25)(def6 1.5),1.75,70) {node6+14=17.5f} shot.IsAbleToBeDeflected() threshold(7,(def8 0.25)(def6 1.5),1.75) {node7+14=0} "
+     "response(7,(def8 0.25)(def6 1.5),1.75,80) {node7+14=20f} ", "235 def121|235 def21|397 def123|397 def23|1534 def6|1534 def8|" }, // a shot that can be turned away
+    { "kinds=8;weapon=1;threshold=0.5", 0, "thing.PeekDefinitionManager() modifiers.GetAppearanceModifierList(out,2) PeekDefinitionManager.GetPDefFromGlobalIndex(21) def21.Part('CAppearanceModifierDef') "
+     "GetPDefFromGlobalIndex(121) PeekDefinitionManager.GetPDefFromGlobalIndex(8) PeekDefinitionManager.GetPDefFromGlobalIndex(23) def23.Part('CAppearanceModifierDef') "
+     "GetPDefFromGlobalIndex(123) PeekDefinitionManager.GetPDefFromGlobalIndex(6) toughness of thing shot.IsAbleToBeDeflected() threshold(0,(def8 0.25)(def6 1.5),1.75) "
+     "{node0+14=0} response(0,(def8 0.25)(def6 1.5),1.75,10) {node0+14=2.5f} shot.IsAbleToBeDeflected() threshold(1,(def8 0.25)(def6 1.5),1.75) {node1+14=0} response(1,(def8 "
+     "0.25)(def6 1.5),1.75,20) {node1+14=5f} shot.IsAbleToBeDeflected() threshold(2,(def8 0.25)(def6 1.5),1.75) {node2+14=0} response(2,(def8 0.25)(def6 1.5),1.75,30) "
+     "{node2+14=7.5f} shot.IsAbleToBeDeflected() threshold(3,(def8 0.25)(def6 1.5),1.75) {node3+14=0} response(3,(def8 0.25)(def6 1.5),1.75,40) {node3+14=10f} "
+     "shot.IsAbleToBeDeflected() threshold(4,(def8 0.25)(def6 1.5),1.75) {node4+14=0} response(4,(def8 0.25)(def6 1.5),1.75,50) {node4+14=12.5f} shot.IsAbleToBeDeflected() "
+     "threshold(5,(def8 0.25)(def6 1.5),1.75) {node5+14=0} response(5,(def8 0.25)(def6 1.5),1.75,60) {node5+14=15f} shot.IsAbleToBeDeflected() threshold(6,(def8 0.25)(def6 "
+     "1.5),1.75) {node6+14=0} response(6,(def8 0.25)(def6 1.5),1.75,70) {node6+14=17.5f} shot.IsAbleToBeDeflected() threshold(7,(def8 0.25)(def6 1.5),1.75) {node7+14=0} "
+     "response(7,(def8 0.25)(def6 1.5),1.75,80) {node7+14=20f} ", "235 def121|235 def21|397 def123|397 def23|1517 def6|1517 def8|" }, // the shot is strong enough
+    { "kinds=8;weapon=1;IsAbleToBeDeflected=0", 0, "thing.PeekDefinitionManager() modifiers.GetAppearanceModifierList(out,2) PeekDefinitionManager.GetPDefFromGlobalIndex(21) def21.Part('CAppearanceModifierDef') "
+     "GetPDefFromGlobalIndex(121) PeekDefinitionManager.GetPDefFromGlobalIndex(8) PeekDefinitionManager.GetPDefFromGlobalIndex(23) def23.Part('CAppearanceModifierDef') "
+     "GetPDefFromGlobalIndex(123) PeekDefinitionManager.GetPDefFromGlobalIndex(6) toughness of thing shot.IsAbleToBeDeflected() {node0+14=0} response(0,(def8 0.25)(def6 "
+     "1.5),1.75,10) {node0+14=2.5f} shot.IsAbleToBeDeflected() {node1+14=0} response(1,(def8 0.25)(def6 1.5),1.75,20) {node1+14=5f} shot.IsAbleToBeDeflected() {node2+14=0} "
+     "response(2,(def8 0.25)(def6 1.5),1.75,30) {node2+14=7.5f} shot.IsAbleToBeDeflected() {node3+14=0} response(3,(def8 0.25)(def6 1.5),1.75,40) {node3+14=10f} "
+     "shot.IsAbleToBeDeflected() {node4+14=0} response(4,(def8 0.25)(def6 1.5),1.75,50) {node4+14=12.5f} shot.IsAbleToBeDeflected() {node5+14=0} response(5,(def8 0.25)(def6 "
+     "1.5),1.75,60) {node5+14=15f} shot.IsAbleToBeDeflected() {node6+14=0} response(6,(def8 0.25)(def6 1.5),1.75,70) {node6+14=17.5f} shot.IsAbleToBeDeflected() {node7+14=0} "
+     "response(7,(def8 0.25)(def6 1.5),1.75,80) {node7+14=20f} ", "235 def121|235 def21|397 def123|397 def23|1197 def6|1197 def8|" }, // a shot that cannot be turned away
+    { "life=5", 0, "thing.PeekDefinitionManager() modifiers.GetAppearanceModifierList(out,2) PeekDefinitionManager.GetPDefFromGlobalIndex(21) def21.Part('CAppearanceModifierDef') "
+     "GetPDefFromGlobalIndex(121) PeekDefinitionManager.GetPDefFromGlobalIndex(8) PeekDefinitionManager.GetPDefFromGlobalIndex(23) def23.Part('CAppearanceModifierDef') "
+     "GetPDefFromGlobalIndex(123) PeekDefinitionManager.GetPDefFromGlobalIndex(6) toughness of thing {node0+14=0} response(0,(def8 0.25)(def6 1.5),1.75,10) {node0+14=2.5f} "
+     "{node1+14=0} response(1,(def8 0.25)(def6 1.5),1.75,20) {node1+14=5f} {node2+14=0} response(2,(def8 0.25)(def6 1.5),1.75,30) {node0+14=0.833333f} {node1+14=1.66667f} "
+     "{node2+14=2.5f} ", "235 def121|235 def21|397 def123|397 def23|668 def6|668 def8|" }, // more damage than life
+    { "life=5;physical=0", 0, "thing.PeekDefinitionManager() modifiers.GetAppearanceModifierList(out,2) PeekDefinitionManager.GetPDefFromGlobalIndex(21) def21.Part('CAppearanceModifierDef') "
+     "GetPDefFromGlobalIndex(121) PeekDefinitionManager.GetPDefFromGlobalIndex(8) PeekDefinitionManager.GetPDefFromGlobalIndex(23) def23.Part('CAppearanceModifierDef') "
+     "GetPDefFromGlobalIndex(123) PeekDefinitionManager.GetPDefFromGlobalIndex(6) toughness of thing {node0+14=0} response(0,(def8 0.25)(def6 1.5),1.75,10) {node0+14=2.5f} "
+     "{node1+14=0} response(1,(def8 0.25)(def6 1.5),1.75,20) {node1+14=5f} {node2+14=0} response(2,(def8 0.25)(def6 1.5),1.75,30) {node2+14=7.5f} ", "235 def121|235 def21|397 def123|397 def23|627 def6|627 def8|" }, // a thing without life
+    { "response=0", 0, "thing.PeekDefinitionManager() modifiers.GetAppearanceModifierList(out,2) PeekDefinitionManager.GetPDefFromGlobalIndex(21) def21.Part('CAppearanceModifierDef') "
+     "GetPDefFromGlobalIndex(121) PeekDefinitionManager.GetPDefFromGlobalIndex(8) PeekDefinitionManager.GetPDefFromGlobalIndex(23) def23.Part('CAppearanceModifierDef') "
+     "GetPDefFromGlobalIndex(123) PeekDefinitionManager.GetPDefFromGlobalIndex(6) toughness of thing {node0+14=0} response(0,(def8 0.25)(def6 1.5),1.75,10) {node1+14=0} "
+     "response(1,(def8 0.25)(def6 1.5),1.75,20) {node2+14=0} response(2,(def8 0.25)(def6 1.5),1.75,30) {this+24=static} ", "235 def121|235 def21|397 def123|397 def23|598 def6|598 def8|" }, // no kind gets through
+    { "response=0;sure=1", 0, "thing.PeekDefinitionManager() modifiers.GetAppearanceModifierList(out,2) PeekDefinitionManager.GetPDefFromGlobalIndex(21) def21.Part('CAppearanceModifierDef') "
+     "GetPDefFromGlobalIndex(121) PeekDefinitionManager.GetPDefFromGlobalIndex(8) PeekDefinitionManager.GetPDefFromGlobalIndex(23) def23.Part('CAppearanceModifierDef') "
+     "GetPDefFromGlobalIndex(123) PeekDefinitionManager.GetPDefFromGlobalIndex(6) toughness of thing {node0+14=0} response(0,(def8 0.25)(def6 1.5),1.75,10) {node1+14=0} "
+     "response(1,(def8 0.25)(def6 1.5),1.75,20) {node2+14=0} response(2,(def8 0.25)(def6 1.5),1.75,30) ", "235 def121|235 def21|397 def123|397 def23|581 def6|581 def8|" }, // no kind gets through, but the hit is sure
+    { "worn=0", 0, "thing.PeekDefinitionManager() modifiers.GetAppearanceModifierList(out,2) toughness of thing {node0+14=0} response(0,(own armour 1),1,10) {node0+14=2.5f} {node1+14=0} "
+     "response(1,(own armour 1),1,20) {node1+14=5f} {node2+14=0} response(2,(own armour 1),1,30) {node2+14=7.5f} ", "" }, // the component is there, but nothing is worn
+    { "kinds=8;weapon=1;weapon gone=1", 0, "thing.PeekDefinitionManager() modifiers.GetAppearanceModifierList(out,2) PeekDefinitionManager.GetPDefFromGlobalIndex(21) def21.Part('CAppearanceModifierDef') "
+     "GetPDefFromGlobalIndex(121) PeekDefinitionManager.GetPDefFromGlobalIndex(8) PeekDefinitionManager.GetPDefFromGlobalIndex(23) def23.Part('CAppearanceModifierDef') "
+     "GetPDefFromGlobalIndex(123) PeekDefinitionManager.GetPDefFromGlobalIndex(6) toughness of thing {node0+14=0} response(0,(def8 0.25)(def6 1.5),1.75,10) {node0+14=2.5f} "
+     "{node1+14=0} response(1,(def8 0.25)(def6 1.5),1.75,20) {node1+14=5f} {node2+14=0} response(2,(def8 0.25)(def6 1.5),1.75,30) {node2+14=7.5f} {node3+14=0} response(3,(def8 "
+     "0.25)(def6 1.5),1.75,40) {node3+14=10f} {node4+14=0} response(4,(def8 0.25)(def6 1.5),1.75,50) {node4+14=12.5f} {node5+14=0} response(5,(def8 0.25)(def6 1.5),1.75,60) "
+     "{node5+14=15f} {node6+14=0} response(6,(def8 0.25)(def6 1.5),1.75,70) {node6+14=17.5f} {node7+14=0} response(7,(def8 0.25)(def6 1.5),1.75,80) {node7+14=20f} ", "235 def121|235 def21|397 def123|397 def23|981 def6|981 def8|" }, // the weapon is no more
+    { "creature=1;factor=0", 0, "thing.PeekDefinitionManager() modifiers.GetAppearanceModifierList(out,2) PeekDefinitionManager.GetPDefFromGlobalIndex(21) def21.Part('CAppearanceModifierDef') "
+     "GetPDefFromGlobalIndex(121) PeekDefinitionManager.GetPDefFromGlobalIndex(8) PeekDefinitionManager.GetPDefFromGlobalIndex(23) def23.Part('CAppearanceModifierDef') "
+     "GetPDefFromGlobalIndex(123) PeekDefinitionManager.GetPDefFromGlobalIndex(6) toughness of thing {node0+14=0} response(0,(def8 0.25)(def6 1.5),1.75,10) {node1+14=0} "
+     "response(1,(def8 0.25)(def6 1.5),1.75,20) {node2+14=0} response(2,(def8 0.25)(def6 1.5),1.75,30) {this+24=static} ", "235 def121|235 def21|397 def123|397 def23|598 def6|598 def8|" }, // what is worn takes all the damage from a creature
 };
-
-struct CAugmentationArray {                                    // vector<EObjectAugmentationType> (12 bytes retail)
-    EObjectAugmentationType* _M_start;
-    EObjectAugmentationType* _M_finish;
-    EObjectAugmentationType* _M_end_of_storage;
-};
-
-class CTCBase;
-struct CInterfaceMap {
-    struct SEntry { long type; CTCBase* component; };
-    SEntry* first;
-    SEntry* last;
-    const SEntry* LowerBound(const long* type) const;          // 0x004365B0
-};
-class CTCWeapon { public:                                             // interface 0x77 (descriptive)
-    bool IsRanged() const;                                     // 0x007BED60 (descriptive)
-};
-class CThing {
-public:
-    unsigned char _pad00[0x10];
-    unsigned char ThingType;                                   // +0x10 (descriptive)
-    unsigned char _pad11[0x20 - 0x11];
-    unsigned long m_presentBits[9];                            // +0x20
-    CInterfaceMap m_interfaces;                                // +0x44
-    unsigned char _pad4c[0x6c - 0x4c];
-    unsigned char Flags6c;                                     // +0x6c (descriptive)
-    unsigned char _pad6d[0x91 - 0x6d];
-    unsigned char Dead : 1;                                    // +0x91 bit 0
-    unsigned char _pad92[0xb4 - 0x92];
-    float         ArmourAbsorb;                                // +0xb4 (descriptive)
-    unsigned char _padb8[0x1c8 - 0xb8];
-    unsigned char Flags1c8;                                    // +0x1c8 (descriptive)
-    FABLE_FORCEINLINE bool IsRangedWeapon() const
-    {
-        if (m_presentBits[3] & 0x800000) {
-            long type = 0x77;
-            const CInterfaceMap* map = &m_interfaces;
-            const CInterfaceMap::SEntry* it = map->LowerBound(&type);
-            return ((CTCWeapon*)(it == map->last || 0x77 < it->type ? map->last : it)->component)->IsRanged();
-        }
-        return false;
-    }
-};
-inline bool IsAlive(const CThing* thing) { return thing && !thing->Dead; }
-
-struct CBaseIntelligentPointer {
-    void* Ptr;
-    long  Index;
-    CThing* GetPItem() const;                                  // 0x00A01B50
-    CThing* operator->() const { return GetPItem(); }
-};
-
-void __fastcall GetArmourDefsForThing(const CThing& thing, CArmourMap& armours, float& multiplier);   // 0x00868E50
-float __fastcall CalculateEffectiveDamageMultiplier(const CThing& thing);                             // 0x00868B40
-float __fastcall CalculateDamageFromArmourTree(EDamageAttribute attribute, const CArmourMap& armours, float multiplier);   // 0x008686E0
-bool __fastcall AccumulateDamageModifierFromTree(EDamageAttribute attribute, const CArmourMap& armours, float multiplier, float& damage);   // 0x008687A0
-void __fastcall AccumulateMeleeBuffFromTree(EObjectAugmentationType type, const CArmourMap& armours, float multiplier, float& damage);    // 0x00868A80
-
-// Layout: retail CHitParameters keeps the PDB bool/float offsets up to +0x2c, then 12-byte STLport containers:
-// DamageMap +0x30, Augmentations +0x3c, PHitLocation +0x48, PHitMaterialDef +0x4c, PThingHitting +0x50, PWeapon +0x58.
-class CHitParameters {
-public:
-    unsigned char _pad00[0x1a];
-    bool          KnockDown;                                   // +0x1a
-    unsigned char _pad1b[0x25 - 0x1b];
-    bool          GuaranteeHit;                                // +0x25
-    bool          Blocked;                                     // +0x26
-    bool          HitNegated;                                  // +0x27
-    bool          CauseRecoil;                                 // +0x28
-    float         ShotBuildupTime;                             // +0x2c
-    CDamageMap    DamageMap;                                   // +0x30
-    CAugmentationArray Augmentations;                          // +0x3c
-    void*         PHitLocation;                                // +0x48
-    void*         PHitMaterialDef;                             // +0x4c
-    CBaseIntelligentPointer PThingHitting;                     // +0x50
-    CBaseIntelligentPointer PWeapon;                           // +0x58
-    void SetAsModifiedByArmour(const CThing& thing, CArmourDefPointer& armour);
-};
-
-// Same-TU read-mostly stand-ins for the __fastcall armour helpers (retail bodies are elsewhere; not inlined, not part of the leaf).
-#pragma auto_inline(off)
-__declspec(noinline) void __fastcall GetArmourDefsForThing(const CThing& thing, CArmourMap& armours, float& multiplier)
+static void Run(const Case& c)
 {
-    multiplier = thing.ArmourAbsorb;
-    if (thing.Flags6c & 1)
-        armours.clear();
+    g_len = 0; g_log[0] = 0; g_lives = 0; g_count = 0; g_used = 0; g_top = 0; g_piece = 0; g_answers = c.answers; memset(g_asked, 0, sizeof g_asked); int set = c.set; (void)set;
+    D self = (D)Make("this", 0x400)->at; (void)self; 
+    Object* thing = Make("thing", 0x240); FIELD(thing->at, 0x10, char) = (char)Answer("creature", 0); FIELD(thing->at, 0x1c8, char) = (char)(Answer("immune", 0) ? 0x40 : 0); FIELD(thing->at, 0x6c, long) = (long)Answer("physical", 2); FIELD(thing->at, 0xb4, float) = (float)Answer("life", 1000); if (!(set & 1)) Component(thing, 0x5e, (D)Make("modifiers", 0x80)->at);
+    Object* own = Make("own armour", 0x100, t_Def, true); FIELD(own->at, 0x60, char) = (char)Answer("knock", 0); FIELD(own->at, 0x61, char) = (char)Answer("negate", 0); FIELD(own->at, 0x62, char) = (char)Answer("recoil", 0); static D armour; armour = (D)own->at; NewMap((D)own->at + 0x3c, 0, 0, 0); { static const long kind[] = { 2 }; static const float part[] = { 0.5f }; if (Answer("buff", 0)) NewMap((D)own->at + 0x3c, 1, kind, part); }
+    static const long kinds[] = { 0, 1, 2, 3, 4, 5, 6, 7 }; static const float hurts[] = { 10, 20, 30, 40, 50, 60, 70, 80 }; NewMap(self + 0x30, (int)Answer("kinds", 3), kinds, hurts); FIELD(self, 0x2c, float) = 0.75f; FIELD(self, 0x25, char) = (char)Answer("sure", 0);
+    static long buffs[2]; buffs[0] = 2; buffs[1] = 1; FIELD(self, 0x3c, D) = (D)buffs; FIELD(self, 0x40, D) = FIELD(self, 0x44, D) = (D)(buffs + (int)Answer("buffs", 0));
+    if (Answer("weapon", 0)) { Object* w = Make("weapon", 0x100); FIELD(w->at, 0x91, char) = (char)Answer("weapon gone", 0); Component(w, 119, (D)Make("shot", 0x10)->at); FIELD(self, 0x5c, D) = (D)w->at; }
+    for (int k = 0; k < g_count; ++k) Known(&g_objects[k]);
+    g_inside = true; { A2 a = { { (D)thing->at, (D)&armour } }; Subject(Fresh(self), 0, a); } g_inside = false; Look(); 
+    CHECK(g_lives == 0); CHECK(!memcmp(g_pairs, g_pairsWere, sizeof g_pairs)); for (int i = 0; i < g_piece; ++i) if (g_pieces[i].live) { ++g_fails; printf("%s: %u bytes are left over after %s\n", ROW, g_pieces[i].size, g_log); break; }
+    for (int i = 0; i < g_count; ++i) if (g_objects[i].counted && !g_objects[i].gone && *(long*)(g_objects[i].at + 4) != g_objects[i].held) { ++g_fails; printf("%s: count of %s is %ld after %s\n", ROW, g_objects[i].name, *(long*)(g_objects[i].at + 4), g_log); }
 }
-__declspec(noinline) void __fastcall AccumulateMeleeBuffFromTree(EObjectAugmentationType type, const CArmourMap& armours, float multiplier, float& damage)
-{
-    if (type > 0)
-        damage += multiplier * (float)armours._M_node_count;
-}
-#pragma auto_inline(on)
-
-// Same-TU stand-in for the LTCG _M_insert (0x00869CA0): it only READS `v`, so VC7.1 keeps the converted pair's key in
-// a register across the call instead of re-reading the pair's frame slot for the releases. Not inlined, not part of the leaf.
-#pragma auto_inline(off)
-__declspec(noinline) CArmourIterator CArmourMap::_M_insert(CRbNode* x, CRbNode* y, const CArmourPair& v, CRbNode* w)
-{
-    CArmourNode* z = (CArmourNode*)fable_malloc(sizeof(CArmourNode));
-    CArmourDef* def = v.first.Ptr;
-    ((CArmourDefPointer*)&z->_M_value_field.first)->Ptr = def;
-    if (def)
-        ++def->RefCount;
-    z->_M_value_field.second = v.second;
-    if (y == _M_header || x != 0 || def < ((CArmourNode*)y)->_M_value_field.first.Ptr) {
-        y->_M_left = z;
-        if (y == _M_header) {
-            _M_header->_M_parent = z;
-            _M_header->_M_right = z;
-        } else if (y == _M_header->_M_left)
-            _M_header->_M_left = z;
-    } else {
-        y->_M_right = z;
-        if (y == _M_header->_M_right)
-            _M_header->_M_right = z;
-    }
-    z->_M_parent = y;
-    z->_M_left = 0;
-    z->_M_right = 0;
-    z->_M_color = 0;
-    ++_M_node_count;
-    return CArmourIterator(z);
-}
-#pragma auto_inline(on)
-
-void CHitParameters::SetAsModifiedByArmour(const CThing& thing, CArmourDefPointer& armour)
-{
-    CArmourMap armours;
-    float multiplier = 0.0f;
-    GetArmourDefsForThing(thing, armours, multiplier);
-    if (armours.empty()) {
-        armours.insert(MakeArmourPair(armour, 1.0f));
-        multiplier = 1.0f;
-    }
-    if (armour->CausesRecoil)
-        CauseRecoil = true;
-    if (armour->NegatesHit)
-        HitNegated = true;
-    if (armour->CausesKnockDown)
-        KnockDown = true;
-    if (thing.ThingType == 1 && (thing.Flags1c8 & 0x40))
-        HitNegated = true;
-
-    float damageMultiplier = CalculateEffectiveDamageMultiplier(thing);
-    long numAugmentations = Augmentations._M_finish - Augmentations._M_start;
-    bool anyDamage = false;
-    float total = 0.0f;
-    for (CRbNode* it = DamageMap._M_header->_M_left; it != DamageMap._M_header; it = Increment(it)) {
-        float damage = ((CDamageNode*)it)->second;
-        CRbNode* end = DamageMap._M_header;
-        EDamageAttribute attribute = ((CDamageNode*)it)->first;
-        if (DamageMap.find(4) != end && IsAlive(PWeapon.GetPItem()) && PWeapon->IsRangedWeapon()) {
-            if (CalculateDamageFromArmourTree(attribute, armours, multiplier) > ShotBuildupTime)
-                HitNegated = true;
-        }
-        ((CDamageNode*)it)->second = 0.0f;
-        if (AccumulateDamageModifierFromTree(attribute, armours, multiplier, damage)) {
-            float value = damage;
-            if (numAugmentations > 0) {
-                float current = damage;
-                EObjectAugmentationType* aug = Augmentations._M_start;
-                for (; aug != Augmentations._M_finish; ++aug)
-                {
-                    float buff = current;
-                    AccumulateMeleeBuffFromTree(*aug, armours, multiplier, buff);
-                    current = buff;
-                }
-                value = current;
-            }
-            if (value > 0.0001f)
-                anyDamage = true;
-            ((CDamageNode*)it)->second = value * damageMultiplier;
-            total += ((CDamageNode*)it)->second;
-        }
-    }
-    if ((thing.Flags6c & 2) && total > 0.0001f) {
-        float scale = thing.ArmourAbsorb / total;
-        if (scale < 1.0f) {
-            for (CRbNode* it = DamageMap._M_header->_M_left; it != DamageMap._M_header; it = Increment(it)) {
-                float& entry = ((CDamageNode*)it)->second;
-                entry = entry * scale;
-            }
-        }
-    }
-    if (!anyDamage && !GuaranteeHit)
-        HitNegated = true;
-}
-
-// ---- stubs ----
-static int g_deleted = 0;
-void CArmourDef::v00() { }
-void CArmourDef::DeleteThis() { ++g_deleted; }
-static float g_effMult = 1.0f, g_treeDamage = 0.0f, g_modScale = 1.0f; static bool g_modOk = true, g_ranged = false;
-static int g_modCalls = 0; static float g_modMultiplier = -1.0f; static long g_modAttrs[8]; static unsigned long g_modNodes = 99;
-float __fastcall CalculateEffectiveDamageMultiplier(const CThing&) { return g_effMult; }
-float __fastcall CalculateDamageFromArmourTree(EDamageAttribute, const CArmourMap&, float) { return g_treeDamage; }
-bool __fastcall AccumulateDamageModifierFromTree(EDamageAttribute attribute, const CArmourMap& armours, float multiplier, float& damage)
-{
-    if (g_modCalls < 8) g_modAttrs[g_modCalls] = attribute;
-    ++g_modCalls; g_modMultiplier = multiplier; g_modNodes = armours._M_node_count;
-    damage = damage * g_modScale;
-    return g_modOk;
-}
-static void ReleaseDef(CArmourDef* def) { if (def && --def->RefCount == 0) def->DeleteThis(); }
-void CArmourMap::_M_erase(CRbNode* x)
-{
-    while (x) { _M_erase(x->_M_right); CRbNode* left = x->_M_left; ReleaseDef(((CArmourNode*)x)->_M_value_field.first.Ptr); fable_free(x); x = left; }
-}
-const CInterfaceMap::SEntry* CInterfaceMap::LowerBound(const long* type) const
-{
-    const SEntry* it = first; while (it != last && it->type < *type) ++it; return it;
-}
-bool CTCWeapon::IsRanged() const { return g_ranged; }
-CThing* CBaseIntelligentPointer::GetPItem() const { return (CThing*)Ptr; }
-
-// ---- a hand-built map<EDamageAttribute, float>: header + up to three nodes linked as a right-leaning chain ----
-struct DamageTree {
-    CRbNode header; CDamageNode node[3]; int count;
-    void Build(const long* keys, const float* values, int n)
-    {
-        count = n; memset(&header, 0, sizeof(header)); memset(node, 0, sizeof(node));
-        header._M_left = &header; header._M_right = &header;
-        for (int i = 0; i < n; ++i) {
-            node[i].first = keys[i]; node[i].second = values[i];
-            node[i]._M_parent = i ? (CRbNode*)&node[i - 1] : &header;
-            if (i) node[i - 1]._M_right = &node[i];
-        }
-        if (n) { header._M_parent = &node[0]; header._M_left = &node[0]; header._M_right = &node[n - 1]; }
-    }
-};
-static float Near(float a, float b) { float d = a - b; return (d < 0 ? -d : d) < 1e-4f; }
-
-struct Fixture {
-    CThing thing; CHitParameters hit; DamageTree tree; CArmourDef def; CArmourDefPointer armour; CThing weapon; CTCWeapon tc;
-    CInterfaceMap::SEntry entry; EObjectAugmentationType augs[3];
-    Fixture() : armour(MakeArmourPointer())
-    {
-        memset(&thing, 0, sizeof(thing)); memset(&hit, 0, sizeof(hit)); memset(&def, 0, sizeof(def)); memset(&weapon, 0, sizeof(weapon));
-        def.RefCount = 1; armour.Ptr = &def;
-        tree.Build(0, 0, 0); hit.DamageMap._M_header = &tree.header; hit.DamageMap._M_node_count = 0;
-        hit.Augmentations._M_start = augs; hit.Augmentations._M_finish = augs; hit.Augmentations._M_end_of_storage = augs + 3;
-        hit.PWeapon.Ptr = 0; hit.ShotBuildupTime = 2.0f;
-        entry.type = 0x77; entry.component = (CTCBase*)&tc;
-        weapon.m_interfaces.first = &entry; weapon.m_interfaces.last = &entry + 1;
-        g_effMult = 1.0f; g_treeDamage = 0.0f; g_modScale = 1.0f; g_modOk = true; g_ranged = false; g_modCalls = 0; g_modMultiplier = -1.0f; g_modNodes = 99; g_deleted = 0;
-    }
-    static CArmourDefPointer MakeArmourPointer() { CArmourDefPointer* p = (CArmourDefPointer*)calloc(1, sizeof(CArmourDefPointer)); return *p; }
-    void Damage(long k0, float v0, long k1, float v1) { long keys[2] = { k0, k1 }; float values[2] = { v0, v1 }; tree.Build(keys, values, 2); hit.DamageMap._M_node_count = 2; }
-    void Damage3(long k0, float v0, long k1, float v1, long k2, float v2) { long keys[3] = { k0, k1, k2 }; float values[3] = { v0, v1, v2 }; tree.Build(keys, values, 3); hit.DamageMap._M_node_count = 3; }
-    void Run() { hit.SetAsModifiedByArmour(thing, armour); }
-    ~Fixture() { armour.Ptr = 0; }
-};
-
 int main()
 {
-    {   // plain hit: two attributes, modifier halves, effective multiplier doubles -> values unchanged, total 15, hit stands
-        Fixture f; f.Damage(1, 10.0f, 2, 5.0f); g_modScale = 0.5f; g_effMult = 2.0f;
-        int mallocs = g_mallocs, frees = g_frees;
-        f.Run();
-        CHECK(g_modCalls == 2 && g_modAttrs[0] == 1 && g_modAttrs[1] == 2);
-        CHECK(g_modMultiplier == 1.0f && g_modNodes == 1);                 // the thing had no armour: the given armour at weight 1
-        CHECK(Near(f.tree.node[0].second, 10.0f) && Near(f.tree.node[1].second, 5.0f));
-        CHECK(!f.hit.HitNegated && !f.hit.CauseRecoil && !f.hit.KnockDown);
-        CHECK(f.def.RefCount == 1 && g_deleted == 0);                      // temporaries and the erased node all released
-        CHECK(g_mallocs - mallocs == 2 && g_frees - frees == 2);           // header + one node, both freed by the map dtor
+    int i; for (i = 0; i < 24; ++i) t_Def[i] = (void*)Trap; t_Def[0] = t_Def[1] = (void*)EndDef; t_Def[14] = (void*)SubDef;
+
+    for (i = 0; i < 2 * (int)(sizeof g_cases / sizeof *g_cases); ++i) {
+        const Case& c = g_cases[i / 2]; g_last = i % 2 != 0; Run(c);
+        const char* log = g_last ? Ended(c.log, c.ends) : c.log;
+        if (strcmp(g_log, log)) { ++g_fails; printf("case %d%s ran\n%s\nexpected\n%s\n", i / 2, g_last ? ", last holder," : "", g_log, log); }
     }
-    {   // armour flags propagate
-        Fixture f; f.Damage(1, 1.0f, 2, 1.0f); f.def.CausesRecoil = true; f.def.NegatesHit = true; f.def.CausesKnockDown = true;
-        f.Run(); CHECK(f.hit.CauseRecoil && f.hit.HitNegated && f.hit.KnockDown);
-    }
-    {   // creature (type 1) with flag 0x40 negates
-        Fixture f; f.Damage(1, 1.0f, 2, 1.0f); f.thing.ThingType = 1; f.thing.Flags1c8 = 0x40; f.Run(); CHECK(f.hit.HitNegated);
-        Fixture g; g.Damage(1, 1.0f, 2, 1.0f); g.thing.ThingType = 2; g.thing.Flags1c8 = 0x40; g.Run(); CHECK(!g.hit.HitNegated);
-    }
-    {   // ranged weapon with attribute 4 present: tree damage above the shot build-up time negates
-        Fixture f; f.Damage3(1, 1.0f, 2, 1.0f, 4, 1.0f); f.hit.PWeapon.Ptr = &f.weapon; f.weapon.m_presentBits[3] = 0x800000; g_ranged = true; g_treeDamage = 3.0f;
-        f.Run(); CHECK(f.hit.HitNegated);
-        Fixture g; g.Damage3(1, 1.0f, 2, 1.0f, 4, 1.0f); g.hit.PWeapon.Ptr = &g.weapon; g.weapon.m_presentBits[3] = 0x800000; g_ranged = true; g_treeDamage = 1.0f;
-        g.Run(); CHECK(!g.hit.HitNegated);
-        Fixture h; h.Damage3(1, 1.0f, 2, 1.0f, 4, 1.0f); h.hit.PWeapon.Ptr = &h.weapon; h.weapon.m_presentBits[3] = 0x800000; h.weapon.Dead = 1; g_ranged = true; g_treeDamage = 3.0f;
-        h.Run(); CHECK(!h.hit.HitNegated);                                  // dead weapon thing: no ranged check
-        Fixture i; i.Damage(1, 1.0f, 2, 1.0f); i.hit.PWeapon.Ptr = &i.weapon; i.weapon.m_presentBits[3] = 0x800000; g_ranged = true; g_treeDamage = 3.0f;
-        i.Run(); CHECK(!i.hit.HitNegated);                                  // no attribute 4: no ranged check
-    }
-    {   // augmentations buff each attribute (stand-in: +multiplier*nodes per positive augmentation type)
-        Fixture f; f.Damage(1, 2.0f, 2, 3.0f); f.augs[0] = 1; f.augs[1] = 0; f.augs[2] = 5; f.hit.Augmentations._M_finish = f.augs + 3;
-        f.Run(); CHECK(Near(f.tree.node[0].second, 4.0f) && Near(f.tree.node[1].second, 5.0f));
-    }
-    {   // modifier rejects every attribute: damage zeroed, no damage left -> negated unless guaranteed
-        Fixture f; f.Damage(1, 2.0f, 2, 3.0f); g_modOk = false; f.Run();
-        CHECK(f.tree.node[0].second == 0.0f && f.tree.node[1].second == 0.0f && f.hit.HitNegated);
-        Fixture g; g.Damage(1, 2.0f, 2, 3.0f); g_modOk = false; g.hit.GuaranteeHit = true; g.Run(); CHECK(!g.hit.HitNegated);
-    }
-    {   // absorbing thing (flag 2): total 15 clamped to absorb 3 -> every entry scaled by 0.2; absorb above the total leaves it
-        Fixture f; f.Damage(1, 10.0f, 2, 5.0f); f.thing.Flags6c = 2; f.thing.ArmourAbsorb = 3.0f; f.Run();
-        CHECK(Near(f.tree.node[0].second, 2.0f) && Near(f.tree.node[1].second, 1.0f) && !f.hit.HitNegated);
-        Fixture g; g.Damage(1, 10.0f, 2, 5.0f); g.thing.Flags6c = 2; g.thing.ArmourAbsorb = 30.0f; g.Run();
-        CHECK(Near(g.tree.node[0].second, 10.0f) && Near(g.tree.node[1].second, 5.0f));
-        Fixture h; h.Damage(1, 10.0f, 2, 5.0f); h.thing.Flags6c = 0; h.thing.ArmourAbsorb = 3.0f; h.Run();
-        CHECK(Near(h.tree.node[0].second, 10.0f));
-    }
-    {   // empty damage map: nothing to modify -> negated (no guaranteed hit)
-        Fixture f; f.Run(); CHECK(g_modCalls == 0 && f.hit.HitNegated);
-    }
-    if (fails) { printf("00869020_TEST FAIL (%d)\n", fails); return 1; }
+
+    if (g_fails) { printf("00869020 FAIL\n"); return 1; }
     printf("00869020_TEST PASS\n");
     return 0;
 }

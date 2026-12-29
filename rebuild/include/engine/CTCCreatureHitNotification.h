@@ -28,11 +28,15 @@ public:
     void DrawHitNotification(const class CEnginePrimitivePrepareInfo& info) const;
 #endif
     void SetHitNotification(const CThing& attacker);
+#ifdef FABLE_RETAIL_CTCCREATUREHITNOTIFICATION_STATGETINTERFACETYPE
+    // Opt-in (row 0x00859EF0, the key of CThing::GetTC): ?StatGetInterfaceType@CTCCreatureHitNotification@@SI?AW4ETCInterfaceType@@XZ. No layout change.
+    static ETCInterfaceType FABLE_FASTCALL StatGetInterfaceType() { return TCI_CREATURE_HIT_NOTIFICATION; }
+#endif
 private:
     std::vector<NCreatureHitNotification::CFlash> Flashes;
 };
-FABLE_STATIC_ASSERT(sizeof(NCreatureHitNotification::CFlash)==8);
-FABLE_STATIC_ASSERT(sizeof(CTCCreatureHitNotification)==24);
+FABLE_STATIC_ASSERT_AT(34, sizeof(NCreatureHitNotification::CFlash)==8);
+FABLE_STATIC_ASSERT_AT(35, sizeof(CTCCreatureHitNotification)==24);
 #endif
 #endif
 #endif

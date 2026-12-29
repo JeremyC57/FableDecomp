@@ -1,0 +1,13 @@
+??0?$CDefPointer@$$CBVCRegionDef@@@@QAE@ABV0@@Z
+??0?$CDefPointer@$$CBVCThingBaseDef@@@@QAE@ABV0@@Z
+??1?$CDefPointer@$$CBVCRegionDef@@@@QAE@XZ
+??1?$CDefPointer@$$CBVCThingBaseDef@@@@QAE@XZ
+??C?$CDefPointer@$$CBVCRegionDef@@@@QBEPBVCRegionDef@@XZ
+??C?$CDefPointer@$$CBVCThingBaseDef@@@@QBEPBVCThingBaseDef@@XZ
+?Get@?$CDefPointer@$$CBVCRegionDef@@@@QBEPBVCRegionDef@@XZ
+?Get@?$CDefPointer@$$CBVCThingBaseDef@@@@QBEPBVCThingBaseDef@@XZ
+?GetPBaseDef@CThing@@QBE?AV?$CDefPointer@$$CBVCThingBaseDef@@@@XZ
+?IsNull@?$CDefPointer@$$CBVCRegionDef@@@@QBE_NXZ
+?IsNull@?$CDefPointer@$$CBVCThingBaseDef@@@@QBE_NXZ
+?Release@?$CDefPointer@$$CBVCRegionDef@@@@QAEXXZ
+?Release@?$CDefPointer@$$CBVCThingBaseDef@@@@QAEXXZ

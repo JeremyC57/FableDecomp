@@ -19,7 +19,7 @@
 //   CCharString(const char*, long) 0x0099EBF0 / ~CCharString 0x0099EAE0, ~CWideString 0x0099B510; CComponent / CList / CText /
 //   CViewport virtuals FindChild 3, AddChild 59, AddActionOnSelected 67, AddActionOnInactive 70, SetName 83, MakeUnavailable 92,
 //   AddPositionChild 124, AddFakeChild 142, SetValue 144, AddScrollingChildAndSetOffsets 152, InitialiseOffsets 156.
-#define FABLE_RETAIL_CCOUNTEDPOINTER_DELETEDATA_DECL_ONLY   // this file only takes the addresses of DeleteData for CAction 0x00429F43 and CComponent 0x00428B10; no copies here
+// Inline-budget: FABLE_RETAIL_STLP_LIST_CLEAR_OUTOFLINE (shared header) -- ~_List_base 0x0042AB1C / 0x0042AB73 call clear() 0x0042A141 / 0x0042A168.
 #define FABLE_RETAIL_CCOUNTEDPOINTER_RELEASEDATA
 #define FABLE_RETAIL_CCOUNTEDPOINTER
 #define FABLE_RETAIL_STLP_MALLOC_ALLOC_ALLOCATE
@@ -35,6 +35,7 @@
 #define FABLE_RETAIL_CTCINVENTORYMAP_QUESTREVIEW
 #define FABLE_RETAIL_CTCINVENTORYMAP_QUESTSSCREENPC
 #define FABLE_RETAIL_STLP_LIST
+#define FABLE_RETAIL_STLP_LIST_BASE_DTOR_DECL_ONLY   // no copy of ~_List_base 0x0042AB1C / 0x0042AB73 here
 #define FABLE_RETAIL_CMANAGER
 #define FABLE_RETAIL_CACTIONPARAMULONG
 #define FABLE_RETAIL_CACTIONPARAMULONG_INLINE_DTOR   // DEF52: the class's inline dtor (both PDBs: user-declared public virtual); this TU's ??_G copy expands it
@@ -42,6 +43,10 @@
 #define FABLE_RETAIL_CMAINGAMECOMPONENT
 #define FABLE_RETAIL_CMAINGAMECOMPONENT_TEXTBANK
 #define FABLE_RETAIL_CCOUNTEDPOINTER_RESET_CAMERA_DECL
+#define FABLE_RETAIL_CACTIONPARAM_SIZE_OWNER
+#define FABLE_RETAIL_CACTIONPARAMULONG_SIZE_OWNER
+#define FABLE_RETAIL_CCOUNTEDPOINTER_DELETEDATA_DECL_ONLY
+#define FABLE_RETAIL_STLP_LIST_CLEAR_OUTOFLINE
 #include "engine/CTCInventoryMap.h"
 #include "engine/CCountedPointer.h"
 #include "engine/CMainGameComponent.h"

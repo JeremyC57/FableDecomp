@@ -1,559 +1,320 @@
-// Behaviour test for 0x00549B20 NUISystem::CTextSlider::Initialize: the source model is copied verbatim (filler virtual slots
-// given empty bodies, malloc / placement new from the C++ library) and every callee is a recording stub.
-#include <cstdio>
-#include <cstring>
-#ifndef _MSC_VER
-#define __forceinline inline
-#define __fastcall
-#define __cdecl
-#define __declspec(x)
+// Behaviour test of 0x00549B20, run on the object of the row: the slider of texts reads its definition: the actions on selection, its own action, the arrows with their events, and the accept action
+// Every call that leaves the function goes to a stand-in, which writes its name and arguments into a log; writes into watched objects stand in the log too. Every text and every
+// piece of memory has to be given back once, and the reference counts of the definitions have to be the old ones at the end.
+// Every case runs twice: with other holders of the definitions, and without, so that the last release ends them ("ends def5" in the log).
+#define ROW "00549b20"
+#include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
+#include <stdarg.h>
+typedef unsigned long D;
+static int g_fails;
+#define CHECK(c) do { if (!(c)) { ++g_fails; printf("%s line %d: %s after %s\n", ROW, __LINE__, #c, g_log + (g_len > 300 ? g_len - 300 : 0)); } } while (0)
+
+// The log: one word per call that leaves the function, with its arguments; what was written into a watched object since the last call stands before it.
+static char g_log[60000]; static int g_len;
+static void Put(const char* form, ...) { char b[600]; va_list a; va_start(a, form); int n = _vsnprintf(b, sizeof b - 1, form, a); va_end(a); b[sizeof b - 1] = 0; if (n < 0) n = (int)strlen(b); if (g_len + n < (int)sizeof g_log) { memcpy(g_log + g_len, b, n + 1); g_len += n; } }
+
+// Watched objects. A counted one has its reference count at +4: that is not logged, it has to be the old one at the end.
+struct Object { char name[72]; char* at; int size; char* old; bool counted; long held; bool gone; D from; };
+static Object g_objects[800]; static int g_count; static char g_space[1800000]; static int g_used;
+// The holders of a counted object beside the function: four more and the one that the test itself stands for, or (g_last) none more, so that the function's own handle is the last one and the object is ended.
+static bool g_last;
+static Object* Find(D p) { for (int i = g_count; i--; ) if (p >= (D)g_objects[i].at && p < (D)g_objects[i].at + g_objects[i].size) return &g_objects[i]; return 0; }
+static Object* Named(const char* name) { for (int i = 0; i < g_count; ++i) if (!g_objects[i].gone && !strcmp(g_objects[i].name, name)) return &g_objects[i]; return 0; }
+static Object* Make(const char* name, int size, void** table = 0, bool counted = false)
+{
+    Object* o = &g_objects[g_count++]; CHECK(g_count < 800 && g_used + 2 * size < (int)sizeof g_space); strncpy(o->name, name, 71); o->name[71] = 0; o->size = size; o->at = g_space + g_used; o->old = o->at + size; g_used += 2 * size;
+    memset(o->at, 0, 2 * size); if (table) *(void***)o->at = table; o->counted = counted; o->gone = false; o->from = 0; o->held = !counted ? 0 : g_last ? 1 : 5; if (counted) *(long*)(o->at + 4) = o->held; return o;
+}
+// The child of that name of one component; another component has another child of the same name ("NAME#2").
+static Object* ChildOf(D parent, char* name) { int n = (int)strlen(name), k = 1; for (int i = 0; i < g_count; ++i) { Object* o = &g_objects[i]; if (o->gone || strncmp(o->name, name, n) || (o->name[n] && o->name[n] != '#')) continue; if (!o->from || o->from == parent) return o; ++k; } if (k > 1) sprintf(name + (n < 66 ? n : 66), "#%d", k); return 0; }
+static void Known(Object* o) { memcpy(o->old, o->at, o->size); }
+
+// Memory: never given out twice, so nothing freed is read; everything has to be given back once.
+static char g_heap[400000]; static unsigned g_top; struct Piece { char* at; unsigned size; bool live; }; static Piece g_pieces[3000]; static int g_piece; static bool g_inside;
+static void* Take(unsigned size) { Piece& p = g_pieces[g_piece++]; p.at = g_heap + g_top; p.size = size; p.live = true; g_top += (size + 15) & ~15u; CHECK(g_top < sizeof g_heap && g_piece < 3000); memset(p.at, 0x5a, size); return p.at; }
+static Piece* Part(D a) { for (int i = g_piece; i--; ) if (a >= (D)g_pieces[i].at && a < (D)g_pieces[i].at + g_pieces[i].size) return &g_pieces[i]; return 0; }
+static void Give(void* a) { if (!a) return; Piece* p = Part((D)a); if (!p || p->at != a || !p->live) { CHECK(!"gives back what is not there"); return; } p->live = false; }
+extern "C" void* __cdecl malloc(unsigned size) { static char own[100000]; static unsigned at; if (g_inside) return Take(size); void* p = own + at; at += (size + 15) & ~15u; return at < sizeof own ? p : 0; }
+extern "C" void __cdecl free(void* p) { if (g_inside) Give(p); }
+void* __cdecl operator new(unsigned size) { return Take(size); }
+void __cdecl operator delete(void* p) { Give(p); }
+
+// Texts: a string object holds the address of a plain text of the test; made and ended once.
+static const void* g_live[600]; static int g_lives;
+static const char* Keep(const char* a) { static char pool[200000]; static int at; for (int i = 0; i < at; i += (int)strlen(pool + i) + 1) if (!strcmp(pool + i, a)) return pool + i; char* p = pool + at; strcpy(p, a); at += (int)strlen(p) + 1; CHECK(at < 199000); return p; }
+static D Word(const char* text) { return (D)Keep(text); }
+static int Lives(const void* p) { for (int i = 0; i < g_lives; ++i) if (g_live[i] == p) return i; return -1; }
+static void NewText(D s, const char* text) { CHECK(Lives((void*)s) < 0); *(D*)s = Word(text); g_live[g_lives++] = (void*)s; }
+static void EndText(D s) { int i = Lives((void*)s); if (i < 0) { CHECK(!"ends a text that is not there"); return; } g_live[i] = g_live[--g_lives]; }
+static const char* Text(D s) { const char* t = *(const char**)s; return t ? t : ""; }
+
+// The log of a case without other holders: the first log with "ends NAME" at every place of "PLACE NAME|..".
+static const char* Ended(const char* log, const char* ends) { static char all[60000]; char* w = all; const char* r = log; while (*ends) { char* e; const char* at = log + strtol(ends, &e, 10); memcpy(w, r, at - r); w += at - r; r = at; strcpy(w, "ends"); w += 4; while (*e != '|') *w++ = *e++; *w++ = ' '; ends = e + 1; } strcpy(w, r); return all; }
+
+// Every node of a ring has to point back at the one before it.
+static void RingIsWhole(D* h) { D* n = h; do { D* m = (D*)n[0]; CHECK(m[1] == (D)n); n = m; } while (n != h); }
+// What the outside answers: "Name=1,0,2" gives the answers in turn, the last one stays.
+static const char* g_answers; static int g_asked[60];
+static double Answer(const char* name, double usual)
+{
+    const char* p = g_answers; int n = (int)strlen(name), k = 0;
+    for (; p && *p; ++k) {
+        const char* e = strchr(p, ';');
+        if (!strncmp(p, name, n) && p[n] == '=') { p += n; for (int i = g_asked[k]++; ; --i) { ++p; const char* c = strpbrk(p, ",;"); if (i <= 0 || !c || *c == ';') return atof(p); p = c; } }
+        p = e ? e + 1 : 0;
+    }
+    return usual;
+}
+
+// One value of memory as text: an object of the test by name, a piece of memory with what it holds, a number, or a float.
+static void Value(D v, int depth);
+static void Inside(char* at, int size, int depth) { Put("<"); for (int i = 0; i + 4 <= size; i += 4) { D v = *(D*)(at + i); if (i) Put(" "); if (v == 0x5a5a5a5a) Put("?"); else if (depth <= 0) Put("."); else Value(v, depth - 1); } Put(">"); }
+static void Value(D v, int depth)
+{
+    Object* o = Find(v); if (o) { Put(v == (D)o->at ? "%s" : "%s+%lx", o->name, v - (D)o->at); return; }
+    Piece* p = Part(v); if (p) { if (!p->live) Put("gone"); else if (depth > 0) Inside(p->at, (int)p->size, depth); else Put("mem"); return; }
+    if (v < 0x10000 || v > 0xffff0000) { Put("%ld", (long)v); return; }
+    if (v >= 0x400000 && v < 0x2000000) { Put("static"); return; }
+    if ((v & 0x7f800000) >= 0x30000000 && (v & 0x7f800000) <= 0x50000000) { Put("%gf", *(float*)&v); return; }
+    Put("%08lx", v);
+}
+static void Look()
+{
+    for (int i = 0; i < g_count; ++i) { Object* o = &g_objects[i]; if (!memcmp(o->at, o->old, o->size)) continue; for (int k = 0; k + 4 <= o->size; k += 4) if (memcmp(o->at + k, o->old + k, 4)) { if (o->counted && k == 4) continue;
+#ifdef OWN_NAMES
+        if ((o->size == 0x400 && (k == 0x24 || k == 0x28) && strcmp(o->name, "this")) || !strcmp(o->name, "states")) continue;   // told at the end
 #endif
-// NUISystem::CTextSlider::Initialize() -- read the slider def: input delay and default action, clear the selection state; install the def's selected action, queue its default action, create the right and left arrow components with their scroll actions (type 0x123, long parameter 0x15 / 0x14) targeted at the slider; finally install the change-selection action (0x57), record the last child index and refresh
-// Leaf: ?Initialize@CTextSlider@NUISystem
-// Retail: Fable.exe (TLC, VC7.1) @ 0x00549B20, 1079 bytes (+ int3 padding), plain `ret`; NUISystem::CTextSlider vtable
-//   0x01248A8C. Label: the catalogue's "CTextSlider::Initialize" (the def-driven initialisation; Initialise 0x00549230 is the
-//   landed draggable-base one).
-// Callees: component slots 108 GetDef (+0x1b0), 67 AddSelectedAction (+0x10c), 80 AddAction (+0x140), 143 (+0x23c, the
-//   slider's 0x00548790, descriptive RefreshSelection); operator new 0x00BFEA1A, CAction::CAction 0x0042BE50 and
-//   CCountedPointer<CAction>(CAction*) 0x0042AA29 (out of line for the first four actions, inline for the last: VC7.1's own
-//   inlining decision on the plain inline constructors), the CAction deleter 0x00429F43, operator delete 0x00BFE9BC, malloc
-//   0x00BFEA0E (list heads and nodes), vector<CCountedPointer<CAction> >::_M_insert_overflow 0x0054A2A0, CFrontEndManager::
-//   GetInstance 0x0041E5F2, CManager::CreateComponent 0x0041D21B, CAction::SetTarget 0x0053FDE0 (descriptive; manifest
-//   "list::push_back"); CActionParamLong vtable 0x012366F4 (type 3).
-// Layout: the landed CTextSlider ctor 0x00549F60 / RevertValue 0x005491A0 model: SelectedChild +0x15c .. Move +0x168, Actions
-//   +0x16c, InputDelay +0x184, PDefAction +0x188, PLeftArrow +0x18c, PRightArrow +0x190, OriginalSelectedChild +0x194,
-//   MaxChild +0x19c; the children vector +0xb0 and the action target +0x18 as the landed CScrollableList::Initialise
-//   0x00555EB0. Def fields (+0xc4 default action, +0xcc selected action, +0x184 input delay, +0x18c / +0x190 arrow defs) are
-//   descriptive.
-// Shape: the CScrollableList::Initialise model (action counted pointer whose inline dtor clears both words); the action
-//   parameter is appended through the real STLport list push_back -> insert(end()) -> _M_create_node chain (the landed
-//   CTextSlider::Initialise form; the flattened append shrink-wraps the ebp push); the default action goes through the inline
-//   STLport vector push_back with a same-TU noinline _M_insert_overflow body that only reads the value (then the count block
-//   stays in edi across the call and the empty __true_type tag is not stored).
-#include <cstdlib>
-#include <new>
-namespace NUISystem {
+        Put("{%s+%x=", o->name, k); Value(*(D*)(o->at + k), 0); Put("} "); *(D*)(o->old + k) = *(D*)(o->at + k); } }
+}
+static bool Stack(D p) { char here; return p > (D)&here - 0x100 && p < (D)&here + 0x8000; }
 
-struct C2DVector {
-    float X, Y;
-    C2DVector() {}
-    C2DVector(float x, float y) : X(x), Y(y) {}
-    C2DVector(const C2DVector& other) : X(other.X), Y(other.Y) {}
-};
-
-void __fastcall DestroyAction(void* object);            // 0x00429F43: the per-type deleter stored in the count block
-struct SCountBlock {
-    long m_references;                     // +0
-    void (__fastcall* m_pfnDestroy)(void*);// +4
-    void* m_pObject;                       // +8
-    SCountBlock() { }
-    SCountBlock(void* object) : m_references(1), m_pfnDestroy(DestroyAction), m_pObject(object) { }
-};
-template<class T> struct CCountedPointer {
-    T*           m_pObject;                // +0
-    SCountBlock* m_pCount;                 // +4
-    CCountedPointer(T* object);            // 0x00429C15 (T = NUISystem::CComponent)
-    ~CCountedPointer()
-    {
-        if (m_pCount) {
-            --m_pCount->m_references;
-            if (m_pCount->m_references == 0) {
-                m_pCount->m_pfnDestroy(m_pCount->m_pObject);
-                operator delete(m_pCount);
-            }
+struct Sig { const char* name; bool member; const char* args; char back; const char* cls; };
+static void* t_Def[24];
+static void* t_CTextSlider[144];
+static void* t_CComponent[134];
+static void** Table(const char* cls, const char* name) { (void)cls; (void)name;   if (!strcmp(cls, "CComponent")) return t_CComponent; return 0; }
+#define DEFTABLE t_Def
+static void Special(const Sig& s, D self, D hidden, D* a);
+static void Fill(Object* o, const char* name, const char* words, D* a);   // the row's own contents of a new object
+static void Side(const char* name, D self, D* a);                         // what a call writes back
+static void Action(D* a);
+static void Held(D v);
+static float g_float;
+static D Do(const Sig& s, D self, D second, D* stack)
+{
+    int g_len0 = g_len; D regs[2]; regs[0] = self; regs[1] = second; int used = 0, wide = 0; D hidden = 0, a[14]; Look(); g_len0 = g_len; bool big = strchr("SW23LXDOZ", s.back) != 0;
+    if (s.member) { if (big) hidden = *stack++; Object* o = Find(self); if (o && strcmp(o->name, "this")) Put(self == (D)o->at ? "%s." : "%s+%lx.", o->name, self - (D)o->at); else if (o && self != (D)o->at) Put("this+%lx.", self - (D)o->at); else if (!o && self && !Stack(self) && !Part(self) && (self < 0x400000 || self >= 0x2000000)) Put("a wrong object %08lx.", self);
+#ifdef OWN_NAMES
+        g_shift = 0; Whose(s.name, self, o != 0);
+#endif
+    }
+    else if (big) hidden = regs[used++];
+    int start = g_len0; Put("%s(", s.name); int first = g_len; char words[72]; words[0] = 0;
+    for (int i = 0; s.args[i]; ++i) {
+        char c = s.args[i]; if (i) Put(",");
+        if (!s.member && used < 2 && !strchr("fvwGqh4d", c)) a[i] = regs[used++]; else { a[i] = strchr("vwq4d", c) ? (D)stack : c == 'G' ? (D)stack : *stack; if (c == 't') a[i] = (D)stack; stack += c == 'v' || c == 'G' || c == 'd' ? 2 : c == 'w' ? 3 : c == 'q' || c == '4' ? 4 : 1; }
+        switch (c) {
+        case 's': case 'z': { const char* t = c == 's' ? Text(a[i]) : (const char*)a[i]; Put("'%s'", t); if (!words[0]) strncpy(words, t, 70); break; }
+        case 'd': { D* v = (D*)a[i]; Put("%ld", (long)v[0]); D* h = (D*)v[1]; RingIsWhole(h); for (D* n = (D*)h[0]; n != h; ) { D* k = n; n = (D*)n[0]; Give(k); } Give(h); break; }   // a deletion and its list of parents, by value: the called function ends it
+        case 'R': Put("%s", Text(a[i] + 0x18)); break;
+        case 'u': { char t[80]; int k = 0; for (const unsigned short* w = (const unsigned short*)a[i]; *w && k < 79; ++w) t[k++] = *w == '\n' ? '/' : (char)*w; t[k] = 0; Put("L'%s'", t); break; }
+        case 't': Put("'%s'", Text(a[i])); if (!words[0]) strncpy(words, Text(a[i]), 70); EndText(a[i]); break;
+        case 'f': Put("%g", *(float*)&a[i]); break;
+        case 'b': Put("%d", (int)(a[i] & 0xff)); break;
+        case 'h': Put("#%08lx", a[i]); break;
+        case '2': case 'v': { float* v = (float*)a[i]; Put("%g %g", v[0], v[1]); break; }
+        case '3': case 'w': { float* v = (float*)a[i]; Put("%g %g %g", v[0], v[1], v[2]); break; }
+        case '4': case 'q': { float* v = (float*)a[i]; Put("%g %g %g %g", v[0], v[1], v[2], v[3]); break; }
+        case 'g': case 'G': { D* v = (D*)a[i]; Held(v[0]); if (v[1]) Put("*%ld", *(long*)v[1]); break; }
+        case 'r': Put("%ld", *(long*)a[i]); break;
+        case 'p': if (!a[i]) Put("0"); else if (Stack(a[i])) Put("out"); else Value(a[i], 7); break;
+        default: Put("%ld", (long)a[i]);
         }
     }
-    T* operator->() const { return m_pObject; }
-};
-
-class CActionParam { public:
-    long Type;                                          // +0x04
-    CActionParam(long type) : Type(type) {}
-    virtual void v00() {}
-};
-struct CActionParamLong : CActionParam {                // vtable 0x012366F4
-    long Value;                                         // +0x08
-    CActionParamLong(long value) : CActionParam(3), Value(value) {}
-    virtual void v00() {}
-};
-struct CActionTarget { void* _vf; };
-struct CActionPointer;
-template <class T> struct CRetailListNode {
-    CRetailListNode* _M_next;
-    CRetailListNode* _M_prev;
-    T _M_data;
-};
-template <class T> struct CRetailListIterator {      // STLport _List_iterator
-    CRetailListNode<T>* _M_node;
-    CRetailListIterator(CRetailListNode<T>* node) : _M_node(node) { }
-    CRetailListIterator(const CRetailListIterator& other) : _M_node(other._M_node) { }
-};
-template <class T> struct CRetailList {              // STLport list: the header-node pointer
-    CRetailListNode<T>* _M_node;
-    CRetailList() : _M_node(0)
-    {
-        CRetailListNode<T>* node = (CRetailListNode<T>*)malloc(sizeof(CRetailListNode<T>));
-        node->_M_next = node;
-        node->_M_prev = node;
-        _M_node = node;
+    (void)wide; int last = g_len; Put(") ");
+#ifdef OWN_NAMES
+    bool quiet = Quiet(s.name);
+#else
+    bool quiet = false;
+#endif
+    Side(s.name, self, a); D r = hidden; char full[72]; int n = last - first; if (n > 50) n = 50; memcpy(full, g_log + first, n); full[n] = 0; if (quiet) { g_len = start; g_log[g_len] = 0; }
+    switch (s.back) {
+    case 'v': return 0;
+    case 'b': return Answer(s.name, 1) != 0;
+    case 'i': return (D)(long)Answer(s.name, 7);
+    case 'f': g_float = (float)Answer(s.name, 1.5); return 0;
+    case 'T': return self;
+    case 'S': {
+        char b[80];
+#ifdef OWN_NAMES
+        Object* o = s.member ? Find(self) : 0; _snprintf(b, 79, "%.30s%s%.20s%s%.24s%s", o ? o->name : "", o ? "." : "", s.name, words[0] || full[0] ? "(" : "", words[0] ? words : full, words[0] || full[0] ? ")" : ""); b[79] = 0;
+#else
+        sprintf(b, words[0] ? "%s'%s'" : "%s", s.name, words);
+#endif
+        if (!strcmp(s.name, "GetTextBySymbol")) strcpy(b, words);
+        NewText(r, b); break; }
+    case '2': case '3': { static float f; f = (float)Answer(s.name, 10); 
+#ifdef OWN_NAMES
+        f += g_shift;
+#endif
+        for (int i = 0; i < s.back - '0'; ++i) ((float*)r)[i] = f + i; break; }
+    case 'D': { if (!s.args[0]) { Special(s, self, hidden, a); break; } char b[72]; long k = (long)a[0]; if (Answer("nodef", -1) == k || !k || !Answer(s.name, 1)) { *(D*)r = 0; break; } sprintf(b, "def%ld", k); Object* o = Named(b); if (!o) { int first = g_count; o = Make(b, 0x240, DEFTABLE, true); if (g_last) *(long*)(o->at + 4) = o->held = 0;   // nobody else holds what a lookup gives
+        Fill(o, b, words, a); while (first < g_count) Known(&g_objects[first++]); } ++*(long*)(o->at + 4); *(D*)r = (D)o->at; break; }
+    case 'p': {
+        if (!Answer(s.name, 1)) return 0;
+#ifdef OWN_NAMES
+        if (!strcmp(s.name, "GetStates")) return self + 0x24;
+        if (!strcmp(s.name, "GetChildren")) return self + 0xb0;
+        if (words[0] && !Answer(words, 1)) return 0;
+#endif
+        char b[72]; if (words[0]) strncpy(b, words, 70); else {
+#ifdef OWN_NAMES
+            Object* w = s.member && !full[0] ? Find(self) : 0; if (w && strcmp(w->name, "this")) _snprintf(b, 71, "%.40s.%.28s", w->name, s.name); else
+#endif
+            _snprintf(b, 71, full[0] ? "%s(%s)" : "%s", s.name, full); } b[70] = 0; bool child = !strcmp(s.name, "FindChild"); Object* o = child ? ChildOf(self, b) : Named(b);
+        if (o && !strncmp(s.name, "Create", 6)) { int k = 2; char c[72]; do _snprintf(c, 71, "%.60s#%d", b, k++); while (Named(c)); strcpy(b, c); o = 0; }
+        if (!o) { int first = g_count; o = Make(b, 0x400, Table(s.cls, b)); if (child) o->from = self; Fill(o, s.name, words, a); while (first < g_count) Known(&g_objects[first++]); }
+        return (D)o->at; }
+    default: Special(s, self, hidden, a);
     }
-    CRetailListIterator<T> end() { return CRetailListIterator<T>(_M_node); }
-    CRetailListNode<T>* _M_create_node(const T& x)
-    {
-        CRetailListNode<T>* p = (CRetailListNode<T>*)malloc(sizeof(CRetailListNode<T>));
-        new (&p->_M_data) T(x);
-        return p;
-    }
-    CRetailListIterator<T> insert(CRetailListIterator<T> position, const T& x)
-    {
-        CRetailListNode<T>* tmp = _M_create_node(x);
-        CRetailListNode<T>* n = position._M_node;
-        CRetailListNode<T>* prev = n->_M_prev;
-        tmp->_M_next = n;
-        tmp->_M_prev = prev;
-        prev->_M_next = tmp;
-        n->_M_prev = tmp;
-        return tmp;
-    }
-    void push_back(const T& x) { insert(end(), x); }
-};
-class CAction { public:                                        // retail 0x10 bytes
-    long                       ActionType;              // +0x00
-    CRetailList<CActionParam*> UIActionParams;          // +0x04
-    CRetailList<long>          ThingActionParams;       // +0x08
-    bool                       Valid;                   // +0x0C
-    CAction() : ActionType(0), Valid(true) { }          // out of line at 0x0042BE50
-    void AddUIActionParam(CActionParam* param) { UIActionParams.push_back(param); }
-    void SetTarget(CActionTarget* target, const CActionPointer& self);   // 0x0053FDE0
-};
-struct CActionPointer {
-    CAction*     m_pObject;
-    SCountBlock* m_pCount;
-    CActionPointer(CAction* object) : m_pObject(object) // out of line at 0x0042AA29
-    {
-        if (object)
-            m_pCount = new SCountBlock(m_pObject);
-        else
-            m_pCount = 0;
-    }
-    CActionPointer(const CActionPointer& other) : m_pObject(other.m_pObject), m_pCount(other.m_pCount)
-    {
-        if (m_pCount)
-            ++m_pCount->m_references;
-    }
-    ~CActionPointer()
-    {
-        if (m_pCount) {
-            --m_pCount->m_references;
-            if (m_pCount->m_references == 0) {
-                m_pCount->m_pfnDestroy(m_pCount->m_pObject);
-                operator delete(m_pCount);
-            }
-        }
-        m_pObject = 0;
-        m_pCount = 0;
-    }
-    CAction* operator->() const { return m_pObject; }
-};
-struct CRefCounted {
-    long m_count;
-    void DecRef() { --m_count; }
-    long GetRefCount() const { return m_count; }
-};
-struct CDefVirtual {
-    virtual void v00() {}                    // slot 0 (the deleting dtor)
-    virtual void Destroy();                // slot 1 (+4)
-};
-struct CTextSliderDef : CDefVirtual, CRefCounted {
-    unsigned char _def08[0xc4 - 0x08];
-    long          DefaultAction;           // +0xc4 (EActionType)
-    unsigned char _defc8[0xcc - 0xc8];
-    long          SelectedAction;          // +0xcc (EActionType)
-    unsigned char _defd0[0x184 - 0xd0];
-    float         InputDelay;              // +0x184
-    unsigned char _def188[0x18c - 0x188];
-    long          LeftArrowDef;            // +0x18c
-    long          RightArrowDef;           // +0x190
-    void ReleaseTemporary()
-    {
-        DecRef();
-        if (GetRefCount() == 0)
-            Destroy();
-    }
-};
-struct CDefPointer {
-    CTextSliderDef* m_p;
-    ~CDefPointer()
-    {
-        if (m_p)
-            m_p->ReleaseTemporary();
-    }
-    CTextSliderDef* operator->() const { return m_p; }
-};
-
-class CAction;
-struct CActionPointer;
-class CComponent { public:
-    virtual void v00() {}
-    virtual void v01() {}
-    virtual void v02() {}
-    virtual void v03() {}
-    virtual void v04() {}
-    virtual void v05() {}
-    virtual void v06() {}
-    virtual void v07() {}
-    virtual void v08() {}
-    virtual void v09() {}
-    virtual void v10() {}
-    virtual void v11() {}
-    virtual void v12() {}
-    virtual void v13() {}
-    virtual void v14() {}
-    virtual void v15() {}
-    virtual C2DVector GetPosition() const;                      // slot 16 (+0x40)
-    virtual void v17() {}
-    virtual void v18() {}
-    virtual void v19() {}
-    virtual void v20() {}
-    virtual void v21() {}
-    virtual void v22() {}
-    virtual void v23() {}
-    virtual void v24() {}
-    virtual void v25() {}
-    virtual void v26() {}
-    virtual void v27() {}
-    virtual void v28() {}
-    virtual void v29() {}
-    virtual void v30() {}
-    virtual void v31() {}
-    virtual void v32() {}
-    virtual void v33() {}
-    virtual void v34() {}
-    virtual void v35() {}
-    virtual void v36() {}
-    virtual void v37() {}
-    virtual void v38() {}
-    virtual void v39() {}
-    virtual void v40() {}
-    virtual void v41() {}
-    virtual void v42() {}
-    virtual void Initialise();                                  // slot 43 (+0xAC)
-    virtual void v44() {}
-    virtual void v45() {}
-    virtual void v46() {}
-    virtual void v47() {}
-    virtual void v48() {}
-    virtual void v49() {}
-    virtual void v50() {}
-    virtual void SetParent(CComponent* parent);                 // slot 51 (+0xCC) descriptive
-    virtual CComponent* GetParent();                            // slot 52 (+0xD0) descriptive
-    virtual void v53() {}
-    virtual void v54() {}
-    virtual void v55() {}
-    virtual void v56() {}
-    virtual void v57() {}
-    virtual void v58() {}
-    virtual void AddChild(const CCountedPointer<CComponent>& child);   // slot 59 (+0xEC)
-    virtual void v60() {}
-    virtual void v61() {}
-    virtual void v62() {}
-    virtual void v63() {}
-    virtual void v64() {}
-    virtual void v65() {}
-    virtual void v66() {}
-    virtual void AddSelectedAction(const CActionPointer& action);   // slot 67 (+0x10c)
-    virtual void v68() {}
-    virtual void v69() {}
-    virtual void v70() {}
-    virtual void v71() {}
-    virtual void v72() {}
-    virtual void v73() {}
-    virtual void v74() {}
-    virtual void v75() {}
-    virtual void v76() {}
-    virtual void v77() {}
-    virtual void v78() {}
-    virtual void v79() {}
-    virtual void AddAction(const CActionPointer& action);       // slot 80 (+0x140)
-    virtual void v81() {}
-    virtual void v82() {}
-    virtual void v83() {}
-    virtual void v84() {}
-    virtual void v85() {}
-    virtual void v86() {}
-    virtual void v87() {}
-    virtual void v88() {}
-    virtual void v89() {}
-    virtual void v90() {}
-    virtual void v91() {}
-    virtual void v92() {}
-    virtual void v93() {}
-    virtual void v94() {}
-    virtual void v95() {}
-    virtual void v96() {}
-    virtual void v97() {}
-    virtual void v98() {}
-    virtual void v99() {}
-    virtual void v100() {}
-    virtual void v101() {}
-    virtual void v102() {}
-    virtual void v103() {}
-    virtual void v104() {}
-    virtual void v105() {}
-    virtual void v106() {}
-    virtual void v107() {}
-    virtual CDefPointer GetDef();                               // slot 108 (+0x1B0)
-    virtual void v109() {}
-    virtual void v110() {}
-    virtual void v111() {}
-    virtual void v112() {}
-    virtual void v113() {}
-    virtual void v114() {}
-    virtual void v115() {}
-    virtual void v116() {}
-    virtual void v117() {}
-    virtual void v118() {}
-    virtual void v119() {}
-    virtual void v120() {}
-    virtual void v121() {}
-    virtual void v122() {}
-    virtual void v123() {}
-    virtual void v124() {}
-    virtual void v125() {}
-    virtual void v126() {}
-    virtual void v127() {}
-    virtual void v128() {}
-    virtual void v129() {}
-    virtual void v130() {}
-    virtual void v131() {}
-    virtual void v132() {}
-    virtual void v133() {}
-    virtual void v134() {}
-    virtual void v135() {}
-    virtual void v136() {}
-    virtual void v137() {}
-    virtual void v138() {}
-    virtual void v139() {}
-    virtual void v140() {}
-    virtual void v141() {}
-    virtual void v142() {}
-    virtual void RefreshSelection();                            // slot 143 (+0x23c, descriptive)
-};
-
-
-template <class T> struct CRetailVector {              // STLport vector (12 bytes)
-    T* _M_start;
-    T* _M_finish;
-    T* _M_end_of_storage;
-    unsigned int size() const { return (unsigned int)(_M_finish - _M_start); }
-};
-struct __true_type { __true_type() { } };
-struct CActionVector : CRetailVector<CActionPointer> {
-    void _M_insert_overflow(CActionPointer* position, const CActionPointer& x, const __true_type&, unsigned int count, bool atEnd);   // 0x0054A2A0
-    void push_back(const CActionPointer& x)
-    {
-        if (_M_finish != _M_end_of_storage) {
-            new (_M_finish) CActionPointer(x);
-            ++_M_finish;
-        } else
-            _M_insert_overflow(_M_finish, x, __true_type(), 1, true);
-    }
-};
-void* GrowVectorStorage_549b20(void* vector, unsigned int count);
-#pragma auto_inline(off)
-// Same-TU body of the vector growth template (_M_insert_overflow is instantiated in this TU at 0x0054A2A0): it reads the
-// value through its const reference into the new storage and never touches the empty tag.
-__declspec(noinline) void CActionVector::_M_insert_overflow(CActionPointer* position, const CActionPointer& x, const __true_type&, unsigned int count, bool atEnd)
+    return r;
+}
+#define SIG(n, m, a, b, c) static const Sig s = { n, m, a, b, c }
+#define CALL0(id, sig) extern "C" D __fastcall id(D x, D y) { sig; return Do(s, x, y, 0); }
+#define CALL(n, id, sig) extern "C" D __fastcall id(D x, D y, A##n z) { sig; return Do(s, x, y, z.v); }
+#define FCALL0(id, sig) extern "C" float __fastcall id(D x, D y) { sig; Do(s, x, y, 0); return g_float; }
+#define FCALL(n, id, sig) extern "C" float __fastcall id(D x, D y, A##n z) { sig; Do(s, x, y, z.v); return g_float; }
+struct A1 { D v[1]; }; struct A2 { D v[2]; };
+#define FIELD(base, offset, type) (*(type*)((char*)(base) + (offset)))
+// The components of a thing: the presence bit at +0x20 and the sorted map of (kind, component) at +0x44.
+// Beside every kind stand its two neighbours, whose component is a wrong one, so that a lookup of a wrong kind is seen.
+static void Enter(D* m, long kind, D component, bool real)
 {
-    CActionPointer* p = (CActionPointer*)GrowVectorStorage_549b20(this, count);
-    if (p)
-        new (p) CActionPointer(x);
+    D* e = (D*)m[0]; while (e < (D*)m[1] && (long)e[0] < kind) e += 2;
+    if (e < (D*)m[1] && (long)e[0] == kind) { if (real) e[1] = component; return; }
+    CHECK(m[1] < m[2]); for (D* k = (D*)m[1]; k > e; k -= 2) { k[0] = k[-2]; k[1] = k[-1]; } e[0] = kind; e[1] = component; m[1] += 8;
 }
-#pragma auto_inline(on)
-
-class CManager { public:
-    CComponent* CreateComponent(long definition);       // 0x0041D21B
-    static CManager* __fastcall GetInstance();                      // 0x0041E5F2 ?GetInstance@CManager@NUISystem@@SIPAV12@XZ
-};
-
-class CTextSlider : public CComponent { public:
-    unsigned char _pad004[0x14];
-    CActionTarget ActionTarget;                         // +0x18
-    unsigned char _pad01c[0xb0 - 0x1c];
-    CRetailVector<CActionPointer> Children;             // +0xb0 (counted component pointers, 8 bytes each)
-    unsigned char _padbc[0x15c - 0xbc];
-    unsigned long SelectedChild;                        // +0x15c
-    unsigned long PreviouslySelectedChild;              // +0x160
-    unsigned long StartSelectedChild;                   // +0x164
-    bool Move;                                          // +0x168
-    CActionVector Actions;                              // +0x16c
-    void* PActionsOnBack;                               // +0x178
-    void* PActionsOnSelect;                             // +0x17c
-    float LastInputTime;                                // +0x180
-    float InputDelay;                                   // +0x184
-    long PDefAction;                                    // +0x188 EActionType
-    CComponent* PLeftArrow;                             // +0x18c
-    CComponent* PRightArrow;                            // +0x190
-    unsigned long OriginalSelectedChild;                // +0x194
-    CComponent* PAcceptButton;                          // +0x198
-    unsigned long MaxChild;                             // +0x19c
-    void Initialize();
-};
-
-void CTextSlider::Initialize()
+static D g_pairs[64][64], g_pairsWere[64][64];   // the function only reads them
+static void Component(Object* thing, long kind, D component)
 {
-    CDefPointer def = GetDef();
-    InputDelay = def->InputDelay;
-    PDefAction = def->DefaultAction;
-    StartSelectedChild = 0;
-    PreviouslySelectedChild = 0;
-    SelectedChild = 0;
-    OriginalSelectedChild = 0;
-    Move = false;
-    if (def->SelectedAction) {
-        CActionPointer action(new CAction);
-        action->ActionType = def->SelectedAction;
-        AddSelectedAction(action);
-    }
-    if (def->DefaultAction) {
-        CActionPointer action(new CAction);
-        action->ActionType = def->DefaultAction;
-        Actions.push_back(action);
-    }
-    if (def->RightArrowDef) {
-        PRightArrow = CManager::GetInstance()->CreateComponent(def->RightArrowDef);
-        CActionPointer action(new CAction);
-        action->ActionType = 0x123;
-        action->AddUIActionParam(new CActionParamLong(0x15));
-        action->SetTarget(&ActionTarget, action);
-        PRightArrow->AddAction(action);
-    }
-    if (def->LeftArrowDef) {
-        PLeftArrow = CManager::GetInstance()->CreateComponent(def->LeftArrowDef);
-        CActionPointer action(new CAction);
-        action->ActionType = 0x123;
-        action->AddUIActionParam(new CActionParamLong(0x14));
-        action->SetTarget(&ActionTarget, action);
-        PLeftArrow->AddAction(action);
-    }
-    CActionPointer action(new CAction);
-    action->ActionType = 0x57;
-    AddSelectedAction(action);
-    MaxChild = Children.size() - 1;
-    RefreshSelection();
+    static int at; D* m = (D*)(thing->at + 0x44); if (!m[0]) { m[0] = m[1] = (D)g_pairs[at++ & 63]; m[2] = m[0] + sizeof g_pairs[0]; }
+    Object* wrong = Named("a wrong component"); if (!wrong) wrong = Make("a wrong component", 0x40);
+    ((D*)(thing->at + 0x20))[kind >> 5] |= 1 << (kind & 31); Enter(m, kind, component, true); Enter(m, kind - 1, (D)wrong->at, false); Enter(m, kind + 1, (D)wrong->at, false); memcpy((char*)g_pairsWere + (m[0] - (D)g_pairs), (void*)m[0], sizeof g_pairs[0]);
 }
+// std::list<long>: a head word that holds the address of a ring of nodes { next, previous, value }.
+static void Append(D list, long value) { D* end = *(D**)list; D* n = (D*)malloc(12); n[0] = (D)end; n[1] = end[1]; n[2] = value; ((D*)end[1])[0] = (D)n; end[1] = (D)n; }
+static void NewList(D list, const char* values) { D* end = (D*)malloc(12); end[0] = end[1] = (D)end; *(D**)list = end; for (; values && *values; values = strchr(values, ' ') ? strchr(values, ' ') + 1 : 0) Append(list, atol(values)); }
+extern "C" void __fastcall DropList(D self, D) { D* end = *(D**)self; RingIsWhole(end); for (D* n = (D*)end[0]; n != end; ) { D* k = n; n = (D*)n[0]; Give(k); } Give(end); }
+// A map (head word, count) over nodes { colour, parent, left, right, key, value } in ascending order.
+static void NewMap(D at, int n, const long* keys, const float* values) { D* h = (D*)Make("head", 0x18)->at; D* last = h; h[2] = h[3] = (D)h; for (int i = 0; i < n; ++i) { char b[16]; sprintf(b, "node%ld", keys[i]); D* e = (D*)Make(b, 0x18)->at; e[1] = (D)last; last[i ? 3 : 1] = (D)e; if (!i) h[2] = (D)e; h[3] = (D)e; e[4] = keys[i]; *(float*)&e[5] = values[i]; last = e; if (!i) ; } *(D**)at = h; ((D*)at)[1] = n; }
+extern "C" void __cdecl Rebalance(D node, D* root) { *(char*)node = 1; }
+extern "C" void __fastcall Trap(D self, D) { Object* o = Find(self); printf("%s: a table place that has no stand-in, on %s, after %s\n", ROW, o ? o->name : "?", g_log); exit(3); }
+extern "C" int Unused[1024]; int Unused[1024];
+extern "C" D __fastcall MakeText(D self, D, A2 a) { CHECK((long)a.v[1] == -1); NewText(self, (const char*)a.v[0]); return self; }
+extern "C" D __fastcall CopyText(D self, D, A1 a) { NewText(self, Text(a.v[0])); return self; }
+extern "C" void __fastcall DropText(D self, D) { EndText(self); }
+extern "C" D __fastcall BitTest(D self, D, A1 a) { return ((D*)self)[a.v[0] >> 5] >> (a.v[0] & 31) & 1; }
+extern "C" D __fastcall Item(D self, D) { return *(D*)(self + 4); }
+extern "C" D __fastcall Differs(D self, D, A1 a) { return strcmp(Text(self), (const char*)a.v[0]) != 0; }
+extern "C" D __fastcall Equals(D self, D, A1 a) { return strcmp(Text(self), (const char*)a.v[0]) == 0; }
+extern "C" D __fastcall EqualTexts(D self, D, A1 a) { return strcmp(Text(self), Text(a.v[0])) == 0; }
+extern "C" D __fastcall AssignText(D self, D, A1 a) { *(D*)self = *(D*)a.v[0]; return self; }
+// CDefClassBase, slot 14 GetPSubDefInfo: the index of the part of that name; "part:NAME=0" says that there is none.
+extern "C" D __fastcall SubDef(D self, D, A1 a) { static long info[64]; static int at; Look(); Object* o = Find(self); CHECK(o != 0); Put("%s.Part('%s') ", o ? o->name : "?", Text(a.v[0])); char b[80]; sprintf(b, "part:%.60s", Text(a.v[0])); long k = (long)Answer(b, 100 + (o ? atol(o->name + 3) : 0)); if (!k) return 0; info[at &= 63] = k; return (D)&info[at++]; }
+extern "C" void __fastcall EndDef(D self, D) { Object* o = Find(self); Look(); CHECK(o && o->counted && !o->gone && !o->held && *(long*)(o->at + 4) == 0); if (!o) return; Put("ends %s ", o->name); o->gone = true; memset(o->at + 4, 0xdd, o->size - 4); Known(o); }
+// The function starts on a stack full of 0x5A, in the second run of 0xC1 (as a float a number of usual size, as an address none that the program has), so that a start value that it does not write is seen.
+static char* g_below;
+static D Fresh(D self) { char below[0x8000]; g_below = below; memset(below, g_last ? 0xc1 : 0x5a, sizeof below); return self; }
 
+CALL0(GetInstance, SIG("GetInstance", false, "", 'p', "CManager"))
+CALL(1, CreateComponent, SIG("CreateComponent", true, "i", 'p', "CComponent"))
+CALL(1, Update, SIG("Update", true, "f", 'v', ""))
+CALL(1, AddActionOnSelected, SIG("AddActionOnSelected", true, "g", 'v', ""))
+CALL(1, AddActionOnLeftUnclicked, SIG("AddActionOnLeftUnclicked", true, "g", 'v', ""))
+CALL(1, LoadAndReturnDef, SIG("LoadAndReturnDef", true, "", 'D', ""))
+CALL0(GetValueFromProfile, SIG("GetValueFromProfile", true, "", 'v', ""))
+CALL(1, Update_2, SIG("Update", true, "f", 'v', ""))
+CALL(1, AddActionOnSelected_2, SIG("AddActionOnSelected", true, "g", 'v', ""))
+extern "C" void* t_CActionParamSLONG[1];
+#pragma comment(linker, "/alternatename:_t_CActionParamSLONG=??_7CActionParamSLONG@NUISystem@@6B@")
+// Every kind of parameter has one class of its own.
+static void IsParam(D* p) { static D tables[16]; int known = 0; if (p[0] == (D)t_CActionParamSLONG) known = 1; CHECK(known && p[1] < 16); D& t = tables[p[1] & 15]; if (!t) t = p[0]; CHECK(t == p[0]); }
+static void Held(D v);
+// What an action holds: its kind and the two rings of parameters. The parameters have kinds and values of their own.
+static void EndRing(D* h, bool values) { for (D* n = (D*)h[0]; n != h; ) { D* k = n; n = (D*)n[0]; if (values) { Piece* p = Part(k[2]); if (p && p->live) { p->live = false; if (((long*)k[2])[1] == 4) EndText(k[2] + 8); } } Give(k); } Give(h); }
+static void Action(D* a) { RingIsWhole((D*)a[1]); RingIsWhole((D*)a[2]); Put("[%ld:", (long)a[0]); for (D* n = (D*)*(D*)a[1]; n != (D*)a[1]; n = (D*)n[0]) { D* p = (D*)n[2]; Put(" %ld", (long)p[1]); IsParam(p); if (p[1] == 4) Put("='%s'", Text((D)&p[2])); else { Put("="); Value(p[2], 0); } } Put(" valid %d]", *(char*)&a[3]); }
+extern "C" void __fastcall EndAction(D* a, D) { Look(); Put("end"); Action(a); Put(" "); EndRing((D*)a[1], true); EndRing((D*)a[2], false); Give(a); }
+static void EndActions(D* v) { D* at = (D*)v[0]; for (; at < (D*)v[1]; at += 2) { Put("kept*%ld", *(long*)at[1]); Action((D*)at[0]); Put(" "); if (--*(long*)at[1] == 0) { EndAction((D*)at[0], 0); Give((void*)at[1]); } } Give((void*)v[0]); v[0] = v[1] = v[2] = 0; }
+extern "C" void __fastcall AddTarget(D self, D, A2 a) { D* c = (D*)a.v[1]; Look(); Action((D*)c[0]); Put("*%ld.AddParam(", *(long*)c[1]); Value(a.v[0], 0); Put(",%s) ", c[0] == self ? "itself" : "?"); }
+static void Held(D v) { if (v) Action((D*)v); else Put("0"); }
+
+static void Special(const Sig& s, D self, D hidden, D* a) { (void)self; (void)hidden; (void)a; if (!strcmp(s.name, "LoadAndReturnDef")) { Object* d = Named("def1"); if (!d) { d = Make("def1", 0x200, t_Def, true); if (g_last) FIELD(d->at, 4, long) = d->held = 0; Fill(d, "def1", "", a); Known(d); } ++*(long*)(d->at + 4); *(D*)hidden = (D)d->at; return; } printf("no answer for %s\n", s.name); exit(4); }
+static void Fill(Object* o, const char* name, const char* words, D* a) { (void)o; (void)name; (void)words; (void)a; if (o->counted) { FIELD(o->at, 0x184, float) = 0.5f; FIELD(o->at, 0xc4, long) = (long)Answer("action", 12); FIELD(o->at, 0xcc, long) = (long)Answer("selected", 13); FIELD(o->at, 0x18c, long) = (long)Answer("left", 14); FIELD(o->at, 0x190, long) = (long)Answer("right", 15);
+        FIELD(o->at, 0xe0, long) = (long)Answer("lclick", 65); FIELD(o->at, 0xe4, long) = (long)Answer("lup", 65); FIELD(o->at, 0xe8, long) = (long)Answer("lheld", 65); FIELD(o->at, 0xec, long) = (long)Answer("rclick", 65); FIELD(o->at, 0x1d8, D) = Word("movie.bik");
+        FIELD(o->at, 0x164, float) = 100; FIELD(o->at, 0x168, float) = 20; FIELD(o->at, 0x16c, float) = 1.5f; FIELD(o->at, 0x170, float) = 2.5f; FIELD(o->at, 0x174, float) = (float)Answer("max", 9); FIELD(o->at, 0x178, float) = 10; FIELD(o->at, 0x17c, float) = 0.25f; FIELD(o->at, 0x180, float) = 0.75f; } }
+static void Side(const char* name, D self, D* a) { (void)name; (void)self; (void)a;  }
+extern "C" D __fastcall Subject(D self, D edx);
+#pragma comment(linker, "/alternatename:@Subject@8=?GetDataFromDef@CTextSlider@NUISystem@@QAEXXZ")
+#pragma comment(linker, "/alternatename:?GetInstance@CManager@NUISystem@@SIPAV12@XZ=@GetInstance@8")
+#pragma comment(linker, "/alternatename:?CreateComponent@CManager@NUISystem@@QAEPAVCComponent@2@J@Z=@CreateComponent@12")
+#pragma comment(linker, "/alternatename:?AddParam@CAction@NUISystem@@QAEXPAVCActionParam@2@AAV?$CCountedPointer@VCAction@NUISystem@@@@@Z=@AddTarget@16")
+#pragma comment(linker, "/alternatename:?DeleteData@?$CCountedPointer@VCAction@NUISystem@@@@SIXPAX@Z=@EndAction@8")
+#pragma comment(linker, "/alternatename:??_GCActionParam@NUISystem@@UAEPAXI@Z=_Unused")
+#pragma comment(linker, "/alternatename:??_GCActionParamSLONG@NUISystem@@UAEPAXI@Z=_Unused")
+#pragma comment(linker, "/alternatename:??1?$_List_base@PAVCActionParam@NUISystem@@V?$allocator@PAVCActionParam@NUISystem@@@std@@@std@@QAE@XZ=_Unused")
+#pragma comment(linker, "/alternatename:??1?$_List_base@JV?$allocator@J@std@@@std@@QAE@XZ=@DropList@8")
+struct Case { const char* answers; int set; const char* log; const char* ends; };   // the log with other holders of the definitions; and what is ended without them: the place in that log and the name
+static const Case g_cases[] = {
+    { "", 0, "LoadAndReturnDef() {this+15c=0} {this+160=0} {this+164=0} {this+168=0} {this+184=0.5f} {this+188=12} {this+194=0} AddActionOnSelected([13: valid 1]*1) end[13: valid 1] "
+     "{this+16c=mem} {this+170=static} {this+174=static} GetInstance() GetInstance.CreateComponent(15) {this+190=CreateComponent(15)} [291: 3=21 valid "
+     "1]*1.AddParam(this+18,itself) CreateComponent(15).AddActionOnLeftUnclicked([291: 3=21 valid 1]*1) end[291: 3=21 valid 1] GetInstance() GetInstance.CreateComponent(14) "
+     "{this+18c=CreateComponent(14)} [291: 3=20 valid 1]*1.AddParam(this+18,itself) CreateComponent(14).AddActionOnLeftUnclicked([291: 3=20 valid 1]*1) end[291: 3=20 valid 1] "
+     "AddActionOnSelected([87: valid 1]*1) {this+19c=2} GetValueFromProfile() end[87: valid 1] kept*1[12: valid 1] end[12: valid 1] ", "738 def1|" }, // everything there
+    { "", 3, "LoadAndReturnDef() {this+15c=0} {this+160=0} {this+164=0} {this+168=0} {this+184=0.5f} {this+188=12} {this+194=0} AddActionOnSelected([13: valid 1]*1) end[13: valid 1] "
+     "{this+170=mem} GetInstance() GetInstance.CreateComponent(15) {this+190=CreateComponent(15)} [291: 3=21 valid 1]*1.AddParam(this+18,itself) "
+     "CreateComponent(15).AddActionOnLeftUnclicked([291: 3=21 valid 1]*1) end[291: 3=21 valid 1] GetInstance() GetInstance.CreateComponent(14) {this+18c=CreateComponent(14)} "
+     "[291: 3=20 valid 1]*1.AddParam(this+18,itself) CreateComponent(14).AddActionOnLeftUnclicked([291: 3=20 valid 1]*1) end[291: 3=20 valid 1] AddActionOnSelected([87: valid "
+     "1]*1) {this+19c=-1} GetValueFromProfile() end[87: valid 1] kept*1[12: valid 1] end[12: valid 1] ", "703 def1|" }, // room in the list of actions, no children
+    { "action=0;selected=0;left=0;right=0", 0, "LoadAndReturnDef() {this+15c=0} {this+160=0} {this+164=0} {this+168=0} {this+184=0.5f} {this+194=0} AddActionOnSelected([87: valid 1]*1) {this+19c=2} "
+     "GetValueFromProfile() end[87: valid 1] ", "189 def1|" }, // nothing but the accept action
+    { "selected=0;right=0", 0, "LoadAndReturnDef() {this+15c=0} {this+160=0} {this+164=0} {this+168=0} {this+16c=mem} {this+170=static} {this+174=static} {this+184=0.5f} {this+188=12} {this+194=0} "
+     "GetInstance() GetInstance.CreateComponent(14) {this+18c=CreateComponent(14)} [291: 3=20 valid 1]*1.AddParam(this+18,itself) "
+     "CreateComponent(14).AddActionOnLeftUnclicked([291: 3=20 valid 1]*1) end[291: 3=20 valid 1] AddActionOnSelected([87: valid 1]*1) {this+19c=2} GetValueFromProfile() "
+     "end[87: valid 1] kept*1[12: valid 1] end[12: valid 1] ", "469 def1|" }, // no action on selection, the left arrow alone
+};
+static void Run(const Case& c)
+{
+    g_len = 0; g_log[0] = 0; g_lives = 0; g_count = 0; g_used = 0; g_top = 0; g_piece = 0; g_answers = c.answers; memset(g_asked, 0, sizeof g_asked); int set = c.set; (void)set;
+    D self = (D)Make("this", 0x400)->at; (void)self; 
+    FIELD(self, 0, D) = (D)t_CTextSlider; static D kids[8]; FIELD(self, 0xb0, D) = (D)kids; FIELD(self, 0xb4, D) = FIELD(self, 0xb8, D) = (D)(kids + (set & 1 ? 0 : 6)); for (int i = 0x15c; i < 0x16c; i += 4) FIELD(self, i, D) = 5; FIELD(self, 0x194, D) = 5; if (set & 2) { D* v = (D*)operator new(64); FIELD(self, 0x16c, D) = FIELD(self, 0x170, D) = (D)v; FIELD(self, 0x174, D) = (D)(v + 16); }
+    for (int k = 0; k < g_count; ++k) Known(&g_objects[k]);
+    g_inside = true; Subject(Fresh(self), 0); g_inside = false; Look(); EndActions((D*)(self + 0x16c));
+    CHECK(g_lives == 0); CHECK(!memcmp(g_pairs, g_pairsWere, sizeof g_pairs)); for (int i = 0; i < g_piece; ++i) if (g_pieces[i].live) { ++g_fails; printf("%s: %u bytes are left over after %s\n", ROW, g_pieces[i].size, g_log); break; }
+    for (int i = 0; i < g_count; ++i) if (g_objects[i].counted && !g_objects[i].gone && *(long*)(g_objects[i].at + 4) != g_objects[i].held) { ++g_fails; printf("%s: count of %s is %ld after %s\n", ROW, g_objects[i].name, *(long*)(g_objects[i].at + 4), g_log); }
 }
-
-using namespace NUISystem;
-static int g_fail = 0;
-#define CHECK(c) do { if (!(c)) { std::printf("check failed line %d: %s\n", __LINE__, #c); g_fail = 1; } } while (0)
-
-void CDefVirtual::Destroy() { }
-C2DVector CComponent::GetPosition() const { return C2DVector(0.0f, 0.0f); }
-void CComponent::Initialise() { }
-void CComponent::SetParent(CComponent*) { }
-CComponent* CComponent::GetParent() { return 0; }
-void CComponent::AddChild(const CCountedPointer<CComponent>&) { }
-void CComponent::AddAction(const CActionPointer&) { }
-void CComponent::AddSelectedAction(const CActionPointer&) { }
-CDefPointer CComponent::GetDef() { CDefPointer p; p.m_p = 0; return p; }
-void CComponent::RefreshSelection() { }
-static int g_destroyed = 0;
-void __fastcall NUISystem::DestroyAction(void* object) { ++g_destroyed; (void)object; }
-static CActionTarget* g_targetArg[4]; static CAction* g_targetSelf[4]; static int g_targets = 0;
-void CAction::SetTarget(CActionTarget* target, const CActionPointer& self) { g_targetArg[g_targets] = target; g_targetSelf[g_targets++] = self.m_pObject; }
-static unsigned char g_grown[64];
-static int g_grows = 0;
-void* NUISystem::GrowVectorStorage_549b20(void* vector, unsigned int count) { ++g_grows; (void)vector; (void)count; return g_grown; }
-
-struct CTestDef : CTextSliderDef {
-    int Destroyed;
-    void v00() { }
-    void Destroy() { ++Destroyed; }
-};
-static CTestDef g_def;
-static CTextSliderDef* g_defSlot = &g_def;              // the bits of a CDefPointer that is never destroyed
-struct CTestArrow : CComponent {
-    long Def;
-    long ActionType[2]; long ParamType[2]; long ParamValue[2]; int Actions;
-    void AddAction(const CActionPointer& action)
-    {
-        CAction* a = action.m_pObject;
-        ActionType[Actions] = a->ActionType;
-        CRetailListNode<CActionParam*>* first = a->UIActionParams._M_node->_M_next;
-        if (first == a->UIActionParams._M_node || first->_M_next != a->UIActionParams._M_node) { ParamType[Actions] = -1; ++Actions; return; }
-        ParamType[Actions] = first->_M_data->Type;
-        ParamValue[Actions] = ((CActionParamLong*)first->_M_data)->Value;
-        ++Actions;
-    }
-};
-static CTestArrow g_arrows[2];
-static long g_created[2]; static int g_createCount = 0;
-static CManager g_manager;
-CManager* __fastcall CManager::GetInstance() { return &g_manager; }
-CComponent* CManager::CreateComponent(long definition) { g_created[g_createCount] = definition; g_arrows[g_createCount].Def = definition; return &g_arrows[g_createCount++]; }
-
-struct CTestSlider : CTextSlider {
-    long Selected[4]; int SelectedCount; int Refreshes;
-    CDefPointer GetDef() { ++g_def.m_count; return *reinterpret_cast<CDefPointer*>(&g_defSlot); }   // copied from a never-destroyed slot
-    void AddSelectedAction(const CActionPointer& action) { Selected[SelectedCount++] = action->ActionType; }
-    void RefreshSelection() { ++Refreshes; }
-};
-static unsigned char g_children[5 * sizeof(CActionPointer)];
-static unsigned char g_actionStorage[4 * sizeof(CActionPointer)];
-
 int main()
 {
-    std::memset(&g_def, 0, sizeof g_def);
-    new (&g_def) CTestDef();
-    g_def.m_count = 1;
-    g_def.DefaultAction = 0x41;
-    g_def.SelectedAction = 0x42;
-    g_def.InputDelay = 0.25f;
-    g_def.LeftArrowDef = 0x700;
-    g_def.RightArrowDef = 0x701;
-    for (int i = 0; i < 2; ++i) { new (&g_arrows[i]) CTestArrow(); g_arrows[i].Actions = 0; }
+    int i; for (i = 0; i < 24; ++i) t_Def[i] = (void*)Trap; t_Def[0] = t_Def[1] = (void*)EndDef; t_Def[14] = (void*)SubDef;
+    for (i = 0; i < 144; ++i) t_CTextSlider[i] = (void*)Trap;
+    for (i = 0; i < 134; ++i) t_CComponent[i] = (void*)Trap;
+    t_CTextSlider[1] = (void*)Update;
+    t_CTextSlider[67] = (void*)AddActionOnSelected;
+    t_CTextSlider[80] = (void*)AddActionOnLeftUnclicked;
+    t_CTextSlider[108] = (void*)LoadAndReturnDef;
+    t_CTextSlider[143] = (void*)GetValueFromProfile;
+    t_CComponent[1] = (void*)Update_2;
+    t_CComponent[67] = (void*)AddActionOnSelected_2;
+    t_CComponent[80] = (void*)AddActionOnLeftUnclicked;
+    t_CComponent[108] = (void*)LoadAndReturnDef;
+    for (i = 0; i < 2 * (int)(sizeof g_cases / sizeof *g_cases); ++i) {
+        const Case& c = g_cases[i / 2]; g_last = i % 2 != 0; Run(c);
+        const char* log = g_last ? Ended(c.log, c.ends) : c.log;
+        if (strcmp(g_log, log)) { ++g_fails; printf("case %d%s ran\n%s\nexpected\n%s\n", i / 2, g_last ? ", last holder," : "", g_log, log); }
+    }
 
-    // pass 1: room in the action vector, both arrows, five children
-    CTestSlider* slider = new CTestSlider();
-    slider->SelectedCount = 0; slider->Refreshes = 0;
-    slider->SelectedChild = 3; slider->PreviouslySelectedChild = 4; slider->StartSelectedChild = 5; slider->OriginalSelectedChild = 6; slider->Move = true;
-    slider->Children._M_start = (CActionPointer*)g_children;
-    slider->Children._M_finish = (CActionPointer*)(g_children + sizeof g_children);
-    slider->Actions._M_start = slider->Actions._M_finish = (CActionPointer*)g_actionStorage;
-    slider->Actions._M_end_of_storage = (CActionPointer*)(g_actionStorage + sizeof g_actionStorage);
-    slider->Initialize();
-    CHECK(slider->InputDelay == 0.25f && slider->PDefAction == 0x41);
-    CHECK(slider->SelectedChild == 0 && slider->PreviouslySelectedChild == 0 && slider->StartSelectedChild == 0 && slider->OriginalSelectedChild == 0 && !slider->Move);
-    CHECK(slider->SelectedCount == 2 && slider->Selected[0] == 0x42 && slider->Selected[1] == 0x57);
-    CHECK(slider->Actions.size() == 1 && slider->Actions._M_start->m_pObject->ActionType == 0x41 && slider->Actions._M_start->m_pCount->m_references == 1);
-    CHECK(g_grows == 0);
-    CHECK(g_createCount == 2 && g_created[0] == 0x701 && g_created[1] == 0x700);
-    CHECK(slider->PRightArrow == &g_arrows[0] && slider->PLeftArrow == &g_arrows[1]);
-    CHECK(g_arrows[0].Actions == 1 && g_arrows[0].ActionType[0] == 0x123 && g_arrows[0].ParamType[0] == 3 && g_arrows[0].ParamValue[0] == 0x15);
-    CHECK(g_arrows[1].Actions == 1 && g_arrows[1].ActionType[0] == 0x123 && g_arrows[1].ParamType[0] == 3 && g_arrows[1].ParamValue[0] == 0x14);
-    CHECK(g_targets == 2 && g_targetArg[0] == &slider->ActionTarget && g_targetArg[1] == &slider->ActionTarget && g_targetSelf[0] != g_targetSelf[1]);
-    CHECK(slider->MaxChild == 4 && slider->Refreshes == 1);
-    CHECK(g_destroyed == 4);
-    CHECK(g_def.m_count == 1 && g_def.Destroyed == 0);
-
-    // pass 2: no selected action, no arrows, a full action vector (the overflow path), the def's last reference
-    g_def.SelectedAction = 0; g_def.LeftArrowDef = 0; g_def.RightArrowDef = 0; g_def.m_count = 0;
-    g_destroyed = 0; g_targets = 0; g_createCount = 0;
-    CTestSlider* full = new CTestSlider();
-    full->SelectedCount = 0; full->Refreshes = 0;
-    full->Children._M_start = full->Children._M_finish = (CActionPointer*)g_children;
-    full->Actions._M_start = full->Actions._M_finish = full->Actions._M_end_of_storage = (CActionPointer*)g_actionStorage;
-    full->Initialize();
-    CHECK(g_grows == 1 && ((CActionPointer*)g_grown)->m_pObject->ActionType == 0x41 && ((CActionPointer*)g_grown)->m_pCount->m_references == 1);
-    CHECK(full->SelectedCount == 1 && full->Selected[0] == 0x57);
-    CHECK(g_createCount == 0 && g_targets == 0);
-    CHECK(full->MaxChild == (unsigned long)(unsigned int)-1 && full->Refreshes == 1);
-    CHECK(g_destroyed == 1);
-    CHECK(g_def.Destroyed == 1);
-
-    if (g_fail) { std::printf("00549b20_TEST FAIL\n"); return 1; }
-    std::printf("00549b20_TEST PASS\n");
+    if (g_fails) { printf("00549b20 FAIL\n"); return 1; }
+    printf("00549b20_TEST PASS\n");
     return 0;
 }

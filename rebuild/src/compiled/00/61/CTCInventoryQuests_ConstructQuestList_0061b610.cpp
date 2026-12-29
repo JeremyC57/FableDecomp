@@ -8,7 +8,28 @@
 //  - GetWorld / GetTextBank through the smart pointers (FableWin 10 instructions: one more call than the member word read)
 //  - CRGBColour(r,g,b,a) through Initialise (FableWin 18 instructions) and CDefPointer::Release through the pointee Release
 //  - the boast section sits inside the QUEST_SCREEN_TYPE_CURRENT arm (retail 0x0061C87B jumps over it to 0x0061CE38)
-#define FABLE_RETAIL_CCOUNTEDPOINTER_DELETEDATA_DECL_ONLY   // this file only takes the addresses of DeleteData for CAction 0x00429F43 and CComponent 0x00428B10; no copies here
+// Out-of-line copies with the bodies of their homes: the same switches as the row 0x006224C0, which carries the twin 0x0061E6D0 in its unit.
+// Inline-budget: inline_depth(0) -- four adopting CCountedPointer<CComponent> constructors (0x0061D8D9 0x0061DC5F 0x0061DD67 0x0061E4B6) and two pairs of
+// CAction / CCountedPointer<CAction> constructors (0x0061D792 0x0061D923) that Fable.exe calls; the size-mode inline bodies would be expanded there.
+// Inline-budget: FABLE_RETAIL_STLP_COPY_TRIVIAL_OUTOFLINE + _EXPANDED_RANGE (shared header) -- the POD copy is expanded in vector growth and erase, called elsewhere; without
+// the pair a used copy has other bytes than its home.
+#define FABLE_RETAIL_CCOUNTEDPOINTER_DELETEDATA_DECL_ONLY   // this file only takes the addresses of the deleters 0x00429F43 (CAction) and 0x00428B10 (CComponent); no copies here
+#define FABLE_RETAIL_COMPONENT_COUNTED_POINTER_OWNERS_PASS32
+#define FABLE_RETAIL_CINTELLIGENTPOINTER_COPY_ORIGINAL_CHAIN
+#define FABLE_RETAIL_STLP_UNINIT_COPY_FALSE_FASTCALL_PASS26
+#define FABLE_RETAIL_GROUP_REMAP_PASS29
+#define FABLE_RETAIL_CREGION_EXTERNAL_COPY_PASS33
+#define FABLE_RETAIL_CCOUNTEDPOINTER_CGRAPHICDATABANK_RELEASEDATA_SIZE_BODY
+#define FABLE_RETAIL_STLP_RB_GLOBAL_DECREMENT_SIZE_BODY
+#define FABLE_RETAIL_CACTION_ORIGINAL_DTOR_DECL_PASS26
+#define FABLE_RETAIL_CGRAPHICDATABANK_POINTER_DTOR_PASS33
+#define FABLE_RETAIL_STLP_ACTION_LIST_OWNERS_PASS33
+#define FABLE_RETAIL_QUEST_UI_SIZE_OWNERS_PASS33
+#define FABLE_RETAIL_STLP_RB_INCREMENT_SIZE_OWNER_PASS27
+#define FABLE_RETAIL_STLP_COPY_TRIVIAL_EXPANDED_RANGE
+#define FABLE_RETAIL_STLP_COPY_TRIVIAL_OUTOFLINE
+#include "rebuild_abi.h"
+#include "fable_compiler.h"
 #define FABLE_RETAIL_CCOUNTEDPOINTER_RELEASEDATA
 #define FABLE_RETAIL_CTCINVENTORYQUESTS_MEMBERS
 #define FABLE_RETAIL_CTCINVENTORYQUESTS_QUESTLIST
@@ -59,7 +80,6 @@
 #define FABLE_RETAIL_CUISCREENUNITCONVERTER_INLINE
 #define FABLE_RETAIL_CUISCREENUNITCONVERTER_VECTOR
 #define FABLE_RETAIL_CUISCREENUNITCONVERTER_VECTOR_INLINE
-#define FABLE_RETAIL_CACTION_INLINE_CTOR
 #define FABLE_RETAIL_CUISTATEDEF_IMPLICIT_DTOR
 #define FABLE_RETAIL_CTCHEROSTATS
 #define FABLE_RETAIL_CTCHEROSTATS_SERIALISE
@@ -76,6 +96,8 @@
 #define FABLE_RETAIL_CBANKFILE_FINDINDEX
 #define FABLE_RETAIL_CGRAPHICDATABANK_BANKFILE
 #define FABLE_RETAIL_STLP_LIST_CONSTRUCT_HELPER
+#define FABLE_RETAIL_CDELETION
+#define FABLE_RETAIL_CDELETION_SIZE_BODIES
 #define FABLE_RETAIL_STLP_ALLOC_PROXY_REBIND
 // Pick-any (NF361): CDefinitionManager::GetDef<T>(long, CDefPointer<const T>*) takes the engine/CDefinitionManager.h body
 //   (GETDEF_GLOBAL_BODY with the retail re-reading SetDynamicCast) in place of the former same-TU template, and the NF349 size-body
@@ -85,6 +107,8 @@
 #define FABLE_RETAIL_CDEFPOINTER_SETDYNAMICCAST_REREAD
 #define FABLE_RETAIL_CDEFINITIONMANAGER_GETDEF_CUIMISCTHINGSDEF_SIZE_BODY
 #include "stlport/fable_containers.h"
+#include "stlport/fable_action_params_list.h"
+#include "stlport/fable_component_list_size.h"
 #include "stlport/fable_map.h"
 #include "fable_string.h"
 #include "fable_game_text_bank.h"
@@ -124,9 +148,7 @@
 
 using namespace NUISystem;
 
-#pragma auto_inline(off)
 // (NF361) CDefinitionManager::GetDef<T>(long, CDefPointer<const T>*): engine/CDefinitionManager.h GETDEF_GLOBAL_BODY (see the defines above).
-#pragma auto_inline(on)
 // Same-TU body of the protected static CBasicString<char>::Compare (out of line at 0x00411570, landed as global 0x00411570): retail
 // expands it inside the inlined CCharString::operator== of the boast loop (0x0061FB4A..0x0061FB7A).
 template<class T> long __fastcall CBasicString<T>::Compare(const T* a, const T* b)
@@ -383,30 +405,60 @@ void CTCInventoryQuests::ConstructQuestList(const std::vector<CThing*>& quests, 
                     long num_entries = (num_boasts != 0) + 1;
                     sub_list_as_list->InitialiseOffsets(num_entries);
                     sub_list_as_list->AddScrollingChildAndSetOffsets(take_entry);
+#ifdef _MSC_VER
+#pragma inline_depth(0)
+#endif
                     CCountedPointer<CAction> delete_action(new CAction);
+#ifdef _MSC_VER
+#pragma inline_depth()
+#endif
                     delete_action->ActionType = UI_ACTION_TYPE_DELETE;
                     delete_action->UIActionParams.push_back(entry.Get());
                     take_entry->AddAction(delete_action);
                     if (quest_card->GetPDef()->NumBoasts != 0) {
                         CWideString take_boast_text = text_bank.GetTextBySymbol("TEXT_GUI_MENU_TAKE_QUEST_BOAST");
+#ifdef _MSC_VER
+#pragma inline_depth(0)
+#endif
                         CCountedPointer<CComponent> take_boast_entry(manager->CreateMenuEntryComponent(take_boast_text, 0.0f, 1.0f,
                                                                      "UI_WEAPON_MENU_ENTRY_ACTION_TEMPLATE_NEW", 0.0f, "", 0.0f, "PC_BUTTON_BASTARD"));
+#ifdef _MSC_VER
+#pragma inline_depth()
+#endif
                         sub_list_as_list->AddScrollingChildAndSetOffsets(take_boast_entry);
                         take_boast_entry->AddAction(take_boast_action);
+#ifdef _MSC_VER
+#pragma inline_depth(0)
+#endif
                         CCountedPointer<CAction> teleport_action(new CAction);
+#ifdef _MSC_VER
+#pragma inline_depth()
+#endif
                         teleport_action->ActionType = UI_ACTION_TYPE_TELEPORT_TO_BOAST;
                         take_boast_entry->AddAction(teleport_action);
                     }
                 }
             } else if (type == QUEST_SCREEN_TYPE_CURRENT) {
                 CWideString zoom_text = text_bank.GetTextBySymbol("TEXT_GUI_MENU_ZOOMED_REGION");
+#ifdef _MSC_VER
+#pragma inline_depth(0)
+#endif
                 CCountedPointer<CComponent> zoom_entry(manager->CreateMenuEntryComponent(zoom_text, 0.0f, 1.0f, "UI_WEAPON_MENU_ENTRY_TEMPLATE_NEW",
                                                                                      0.0f, "", 0.0f, "PC_BUTTON_BASTARD"));
+#ifdef _MSC_VER
+#pragma inline_depth()
+#endif
                 sub_list_as_list->AddScrollingChild(zoom_entry);
             } else if (type == QUEST_SCREEN_TYPE_OTHER) {
                 CWideString zoom_text = text_bank.GetTextBySymbol("TEXT_GUI_MENU_ZOOMED_REGION");
+#ifdef _MSC_VER
+#pragma inline_depth(0)
+#endif
                 CCountedPointer<CComponent> zoom_entry(manager->CreateMenuEntryComponent(zoom_text, 0.0f, 1.0f, "UI_WEAPON_MENU_ENTRY_TEMPLATE_NEW",
                                                                                      0.0f, "", 0.0f, "PC_BUTTON_BASTARD"));
+#ifdef _MSC_VER
+#pragma inline_depth()
+#endif
                 sub_list_as_list->AddScrollingChild(zoom_entry);
             }
 
@@ -446,7 +498,13 @@ void CTCInventoryQuests::ConstructQuestList(const std::vector<CThing*>& quests, 
         }
         inventory_map->CreateMapMarkers(world_map.Get(), display_regions);
     }
+#ifdef _MSC_VER
+#pragma inline_depth(0)
+#endif
     CCountedPointer<CComponent> map_viewport(manager->CreateComponent("UI_MAP_VIEWPORT", false));
+#ifdef _MSC_VER
+#pragma inline_depth()
+#endif
     map_viewport->AddChild(world_map);
     list->AddNonScrollingChild(map_viewport);
 }
