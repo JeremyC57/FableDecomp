@@ -1,1 +1,2 @@
 12:51 COORDINATOR: 0050ee40 is the constructor CFileLargeThemePalette (it returns this), not CLayer::SetAllPolys; look at the call names in the rows of this kit among 0050f090 005102f0 00506bb0 008239d0.
+12:52 COORDINATOR: the four callers 0050f090 005102f0 00506bb0 008239d0 of 0050ee40 JOIN this kit, all or none; the coordinator claims them when the kit is prepared.
