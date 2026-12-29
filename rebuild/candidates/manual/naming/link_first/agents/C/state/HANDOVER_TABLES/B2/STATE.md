@@ -517,3 +517,4 @@ Task and rules: `../README.md`. Brief of the two builders: `BRIEF_B2.md`. Sessio
 - 29 Dec 18:58: C_NMIX_17 cured (62 rows: 00d69450 00d6ed40 00d80e10 0066126b joined), three questions with C (in/C_NMIX_17); after the yes and the landing of C_NMIX_11 a NEW agent builds it (n17/hown.sh, sh2/after17.sh; the workflow does not take it again).
 - 29 Dec 19:03: C said YES to all three points of C_NMIX_17 (yes/C_NMIX_17.txt); build after C_NMIX_11 has landed.
 - 29 Dec 19:10: C_NMIX_11 BUILT (48 rows, sha 236329904e, base 232616bbcf, no overlap with landed kits), read by me, with C. Lane 3 moved to the head; C_NTEXT_7 builds there again.
+- 29 Dec 19:13: C_NMIX_11 ACCEPTED (sha 236329904edc02bf814ac4fb9b73d8f933c2bbce), gate runs (gates.C_NMIX_11.log); then publish.sh, tell C; after its landing: merge, census, lane 3, agent for C_NMIX_17.

@@ -36,3 +36,4 @@ L=$S/lanes/CD2, folder $L/ws1, input $L/in/C_WSCRIPT_1 (fill.sh writes it), READ
 - README draft changed: rows with optimize named on top (inlpre.py 0 missing), one HEAD pair in the place of two (0042b1a6 is settled by C_GETSUBDEF_3), GetSubDef written out in 005c47d5 and 005c5f11 as at HEAD named under "Not checked".
 - The kit folder codex_review/kits/C_WSCRIPT_1 holds the incomplete 88-row build: do not gate it. Ticket given back, no BUILT.tsv line.
 - 17:30 clock, second FINISH: apply.py done (five texts), all4.sh + all6.sh + rdpath.sh run on base ff8cc12b1e (fin_b.log).
+- 18:35 trials on ff8cc12b1e as before (all4.log, all6.log, rdpath.log: 3,058 readers; HEAD debts of 6b 10 -> 0 since C_COMPDELETE_1), alignment lq/align.py; ticket lane4 held, build1.sh runs.
