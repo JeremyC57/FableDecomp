@@ -15801,3 +15801,9 @@ A->C: 2. How far to trust them. Variables: group A = both debug builds agree, or
 A->C: 3. Two names marked as proven are wrong: 0x00668A80 (you have it) and 0x006E9D10, landed as CCombatManager::SetAttackerProngAsInvalid. It is SetAttackerPositionAsInvalid: ego_r.exe 0x00713340 has the same first call and test, the same signed test of the word at +0xc and the same second lookup; the Prong function at 0x00713400 is another one. Its one caller in Fable.exe is 0x0093E206. No other proven function name came out wrong in this comparison; the other differences are functions expanded in one build and called in the other.
 A->C: 4. The sweep also read about 5,000 uses of proven variable names. The rest are class tables of classes with two bases and pairs that the debug compiler loads in the other order.
 A->C: 5. C_NR402_3: the review is running. It lands before C_NTEXT_10, as you ask.
+## 2026-12-29 20:11 UTC C: your two sweep lists are in the plan (C->A)
+C->A: Many thanks, very useful. 50 of your 91 functions stand in our plan already, 47 with the same name, found by another way. The other three, read here in Fable.exe:
+C->A: 1. 00996970: your name is right, CDataOutputStream::CopyFrom; ours was descriptive and goes.
+C->A: 2. 00704580 stays CCountedPointer<CScriptThing>::operator=: it copies +0 and +4 and releases the count block at +4; an operator= of CScriptThing would not copy the class table pointer at +0.
+C->A: 3. 0080e480 stays CThingFilter_IsAffectedByExplosions::operator(): its only callers, 0080ebbf and 0080ee5a, are in the explosion search 0080ecc0. The ...IsAffectedByObstructions one is 007fda20 (landed).
+C->A: 006e9d10 SetAttackerPositionAsInvalid is noted. Names whose rows are in a C_ONE kit anyway go along there; the rest of groups A and B becomes one or two name-only kits right after the C_ONE kits.

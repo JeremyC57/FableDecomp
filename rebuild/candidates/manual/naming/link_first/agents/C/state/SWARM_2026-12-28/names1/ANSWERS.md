@@ -39,3 +39,20 @@ Such rows stand in MODEL_TESTS.tsv ("own function unchanged, classes replaced; n
 
 ## main, 29 Dec 19:45: one more case for C_ONE_17 (asked by account A)
 006b1580 006b15c0: homes write ?GetBlockValue@CMyAtmosMap@@.. / ?GetBlockHeight@CMyAtmosMap@@..; the type information of Fable.exe and the class table in 006b1960 say CAtmosProcess::CMyAtmosMap. Respell both homes, their callers and 006b2260 (it writes its own CMyAtmosMap). The tracker does not list them (the second name stands only in a class table), so they are missing in ADDR.tsv: look for further names of this kind (class table slot name differs from the home's own name) with one scan over the objects, and add what it finds to second_names.tsv.
+
+## 29 Dec 20:10 main: two leads of account A (log, C_NTEXT_7 queued), checked here
+- 0x013B85F6 = ?GSaveInputs@@3_NA / 0x013B85F5 = ?GLoadInputs@@3_NA / 0x013B8628 = ?GPresentImmidiate@@3_NA (all three PDBs; FableWin CMainGameComponent::Run reads them in the same order as Fable.exe 0x004189C2: 4189f5, 418a0b, 418a21).
+  HEAD's names g_LoadEventPackages, g_SaveEventPackages, g_PresentationInterval are made up: row 004189c2, its lines in self/reloc_bindings, data_vas (A), descriptive_names (three lines out). A sends a list with more variables of this kind.
+- 0x00668A80 = ?IsMainAnimFinished@CAnimateThing@@QBE_NXZ (FableWin, Ego_d), not ?IsFinished@CAnimSet@@QBE_NXZ; caller 00665860. Class: it reads +4/+8 (list empty) and +0x51 bit 1.
+Both go into the C_ONE kits (C_ONE_03 or the first free one), rows 004189c2 and 00665860 (+ the row of 00668a80 if it exists).
+
+## 29 Dec 20:11 main: account A's two sweep lists (names1/from_a/NAME_SWEEP_VARIABLES, NAME_SWEEP_FUNCTIONS)
+50 of the 91 functions stand in ADDR.tsv, 47 with the same name as ours: independent confirmation. The three that differ, read by main:
+- 00704580: OURS stays (CCountedPointer<CScriptThing>::operator=: it copies +0 data and +4 count block and releases the old one; an operator= of CScriptThing would not copy its class table at +0).
+- 0080e480: OURS stays (IsAffectedByExplosions: its two callers 0080ebbf 0080ee5a are in the explosion search 0080ecc0; ...Obstructions is 007fda20).
+- 00996970: A's name is right: ?CopyFrom@CDataOutputStream@@QAEXAAVCDataInputStream@@K@Z (all of FableWin 0x03083640: input.CopyTo(this, size)); our line "no PDB name fits" was wrong. ADDR.tsv, C_ONE_10, rows 00996970 009d4ab0; no descriptive line.
+Also wrong at HEAD: 006e9d10 = ?SetAttackerPositionAsInvalid@CCombatManager@@QAEXAAVCThingCreatureBase@@@Z (caller 0093e206).
+How the rest is used (order: two-name addresses first, owner 29 Dec):
+1. An address of the lists whose reader rows or own row are in a C_ONE kit anyway goes along in that kit (functions 41 left, variables of groups A and B: 33 fully inside our kit rows), after one use was read in Fable.exe.
+2. The other function names and the variables of A and B (about 214 in all, about 170 rows) become ONE or TWO name-only kits at the end of the C_ONE kits, before the clean-up kits. 'local:NAME' is a static: spelling after the kind of static (file static ?NAME@@3.., function static ?NAME@?n??Func..), never as an extern of another row.
+3. Groups check and conflict: only leads, not before that.
