@@ -96,3 +96,6 @@ A script that starts under a lock (trial.sh, trial4.lock, lk.sh) never takes the
 
 ## Added 06:00: what cannot be cured (coordinator)
 A NEW unused copy that still differs after the forms of 05:06 is not decided by you or by main: one line in $S/swarm/NEW_UNUSED_COPIES.tsv (kit, row, symbol, home, bytes in the copy, bytes of the home, forms tried) with >>. The owner is asked once for all kits. Copies that stand at HEAD with the same bytes stay and are named in the README.
+
+## Added 06:25 (coordinator): shared headers, text outside switches
+The header gate compares preprocessed TEXT. A change outside a switch is only possible when EVERY reader whose text changes is a row of the kit; "the objects are the same" is not enough. Else: one switch, off by default, with today's text letter for letter in the other branch, and a LATER_ROWS line in the README for the step that moves the other readers. Callers of a member whose decorated name changes (type, access) are rows of the kit; give the count.
