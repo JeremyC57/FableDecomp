@@ -1,0 +1,35 @@
+EQUAL 0041e6d3 own  35651 bytes 1706 relocations ?Action@CManager@NUISystem@@UAEXAAV?$CCountedPointer@VCAction@NUISystem@@@@@Z
+EQUAL 0042b1a6 own  162 bytes 4 relocations ??$GetSubDef@VCWeaponDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCWeaponDef@
+EQUAL 005c3180 own  186 bytes 5 relocations ?GetActiveProjectileWeaponDamage@CTCInventoryWeapons@@QBEMXZ
+EQUAL 005c770c own  519 bytes 31 relocations ?ConstructWeaponDescriptionWeight@CTCInventoryWeapons@@QBEXAAVCWideString@@JM@Z
+EQUAL 006b1a20 own  769 bytes 51 relocations ?UpdateDayNightAtmosSounds@CAtmosProcess@@AAEXXZ
+EQUAL 006b1d30 own  507 bytes 31 relocations ?SetAtmosSoundsAsMuted@CAtmosProcess@@QAEX_NM@Z
+EQUAL 006b1f30 own  811 bytes 29 relocations ?UpdateInsideBuildings@CAtmosProcess@@AAEXXZ
+EQUAL 006ea5f0 own  383 bytes 10 relocations ?IsTargetOverriddenByAttemptedFacingDirection@CCombatManager@@QBE_NABVCThingCrea
+EQUAL 007f53b0 own  424 bytes 23 relocations ?FrameUpdate@CTCSoundAtmosphere@@UAEXXZ
+EQUAL 007f98e0 own  114 bytes 4 relocations ?OnInitialActivate@CTCTargetingSpirit@@UAEXXZ
+EQUAL 008954a0 own  274 bytes 10 relocations ?EntityFollowThing@CGameScriptInterface@@UBEXABVCScriptThing@@0M_N@Z
+EQUAL 008c0900 own  513 bytes 32 relocations ?PerformAction@CCreatureAction_BriarRoseShotFarOutof@@UAEXXZ
+EQUAL 008c4fd0 own  722 bytes 37 relocations ?CreateBabies@CCreatureAction_ScorpionSummon@@AAEXXZ
+EQUAL 008c89d0 own  595 bytes 25 relocations ?PerformAction@CCreatureAction_BanditKingThrowWeapons@@UAEXXZ
+EQUAL 008f3020 own  212 bytes 8 relocations ?PerformAction@CCreatureAction_DragonFlight@@UAEXXZ
+EQUAL 008f3100 own  513 bytes 32 relocations ?PerformAction@CCreatureAction_DragonLandFireball@@UAEXXZ
+EXE C_GETSUBDEF_3 rows 16 equal to Fable.exe 16 other bytes 0 other target 0
+0041e6d3	EQUAL	36898 bytes in 54 sections, all targets proven
+0042b1a6	EQUAL	173 bytes in 2 sections, all targets proven
+005c3180	EQUAL	186 bytes in 1 sections, all targets proven
+005c770c	EQUAL	606 bytes in 5 sections, all targets proven
+006b1a20	EQUAL	791 bytes in 4 sections, all targets proven
+006b1d30	EQUAL	529 bytes in 4 sections, all targets proven
+006b1f30	EQUAL	823 bytes in 2 sections, all targets proven
+006ea5f0	EQUAL	391 bytes in 2 sections, all targets proven
+007f53b0	EQUAL	444 bytes in 4 sections, all targets proven
+007f98e0	EQUAL	114 bytes in 1 sections, all targets proven
+008954a0	EQUAL	292 bytes in 2 sections, all targets proven
+008c0900	EQUAL	530 bytes in 3 sections, all targets proven
+008c4fd0	EQUAL	769 bytes in 4 sections, all targets proven
+008c89d0	EQUAL	638 bytes in 3 sections, all targets proven
+008f3020	EQUAL	212 bytes in 1 sections, all targets proven
+008f3100	EQUAL	533 bytes in 3 sections, all targets proven
+RETAIL rows 16 {'EQUAL': 16}
+rc 0 stage d86974175207435beddcc50742ca39681695383c
