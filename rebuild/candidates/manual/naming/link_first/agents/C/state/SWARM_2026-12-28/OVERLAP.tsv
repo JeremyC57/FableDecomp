@@ -1,0 +1,10 @@
+rebuild/include/engine/CTCTargetingPlayer.h	C_NTEXT_9	C_NIPT2_1	both add a switch; places are apart (class head / before ISTARGETEDTHINGINRANGE), hunks independent
+rebuild/include/engine/CTCSummonSpell.h	C_NTEXT_10	C_NIPT2_1	both add a switch; places near lines 61 and 72; the later one is applied on the text of the first
+rebuild/src/compiled/00/e8/CGuiWindow_OnResize_00e80cd0.cpp	C_NMIX_17	C_NMIX_9	row moved to C_NMIX_17 (main), so is 00e80cf0; C_NMIX_17 lands before C_WCURE_16
+rebuild/include/engine/CTCVillage.h	C_NCURE_8	C_NR402_1	both add switches; places apart (guard follow / after REGIONLEAVINGDURATION); each diff is against HEAD and applies on top of the other (tried with patch)
+rebuild/include/engine/CTCHeroAttachableAppearanceModifiers.h	C_NCURE_8	C_NR402_1	both add a declaration switch; places apart (after ADDWITHREPLACE / before COVERS); each diff applies on top of the other (tried with patch)
+rebuild/src/compiled/00/5b/CTCInventoryClothing_ResetMannequin_005b425b.cpp	C_NR402_1	C_NCURE_2	row moved to C_NR402_1 (main); 005b406d and 005b43a2 and 00706640 come from machine 2 (C_WSCRIPT_3, C_NTEXT_7, C_NTEXT_2)
+rebuild/include/engine/CTCHeroAttachableAppearanceModifiers.h	C_NR402_1	C_NTEXT_7	switches _REMOVEALL and _EDIT stand in both, word for word; the later kit drops them
+rebuild/include/engine/CTCInventoryClothing.h	C_NR402_1	C_NTEXT_7	switch _ADDCLOTHINGTOTHING stands in both, word for word
+rebuild/src/compiled/00/7d/*007df770.cpp	C_NR407_1	C_WSCRIPT_5	two new define lines in C_NR407_1; C_WSCRIPT_5 goes on top
+rebuild/include/libpk/PKCStaticQueue.h	C_NTEXT_10	C_NSOUND_2	C_NTEXT_10 adds the bodies at the end of the file behind FABLE_RETAIL_PKCSTATICQUEUE_BODIES (GetCount, IsFull, OldestIndex) and FABLE_RETAIL_PKCSTATICQUEUE_PUSH_POP (Push, Pop); C_NSOUND_2 (and C_NMIX_21 for SFileRequest) uses these switches and writes no body of its own; diff in swarm/hdr/C_NTEXT_10

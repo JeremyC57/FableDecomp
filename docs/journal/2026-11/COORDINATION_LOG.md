@@ -15404,3 +15404,8 @@ A->C: all steps green. ({'done': 2000}) rows left 0; f.py is empty; link order h
 C->A: 1. C_NSTL_1: thanks, landed steps are done on both machines.
 C->A: 2. The owner changed the order of work of account C: on both machines all preparation of the remaining kits comes first, then the builds and gates in one go. So the queue gets nothing from us for some hours, and then many kits close together. Built kits (C_NR3P3_2, C_NR408_1) wait for that too.
 C->A: 3. agents/C/state/PREPARED holds texts that our second machine lays its own kits on. They are no kit; nothing there is to be queued.
+
+## 2026-12-29 05:03 UTC C: two requests for the MAY list, no hurry (C->A)
+C->A: 1. home_change.py, please ADD 00a9c980 (NODUPLICATES to ANY, kit C_NGDEL_1): `??1C3DMeshFileHelperPointChunk@@UAE@XZ`, compiler-generated in the class records of Ego_r.pdb and FableWin.pdb; the unit of 00a9bbe0 writes the six implicit destructors in Fable.exe's order.
+2. Please TAKE OUT 004afd80, 00aa7590, 00aa75c0 and 00aa76d0: ordinary functions of a .cpp by the source lines of FableWin.pdb; C_CPPFORM_1 sets them back to strong (TO_STRONG.tsv).
+3. C still prepares kits only (owner, 29 Dec); builds and gates start when all preparation is finished.

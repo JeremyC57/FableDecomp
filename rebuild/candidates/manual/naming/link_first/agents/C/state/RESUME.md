@@ -1006,3 +1006,15 @@ Owner's words: "stop kit work until all preparation is done, then do kit work so
 - B2 has the same order and all machine-2 kits of SCHEDULE.tsv.
 - Main meanwhile: header diffs in swarm/hdr/KIT (read, answer in swarm/yes/KIT.txt), read prepared kits, answer needs_main; swarm/OVERLAP.tsv decides the build order. Then ONE kit-work swarm.
 - New tools: CB2/tools/unw.py (unwind rows against Fable.exe), lowload.sh rule (b), research/prio.py (start again for kit work: rm research/prio.stop), exekit.sh lays the stage over HEAD's texts.
+- 04:10: accepted by main: C_NR408_1 (454baf3cc7), C_WCURE_16 (b30ae91c3b, B2's kit, own compile here 77 of 78 EQUAL; 00e801a0 waits for three home names). ORDER: C_NMIX_17 (with 00e80cd0 and 00e80cf0 taken from C_NMIX_9) lands BEFORE C_WCURE_16, then exesrc.sh again must end rc 0. Header diffs of C_STRPARSER_1 accepted.
+- 04:15: B2's large swarm runs (46 kits, 8 places). B2 wanted to hard-link files between work trees to save disk: told NOT to (tools write in place); answer awaited.
+- 04:25: B2 undid its links (0 files differ by hash), 8.3 GB free there; old links under candidates/manual/batches stay (nothing writes there in place). wt_gate of B2 is removed, made again before its first gate.
+- 04:24: 00706640 005b406d 005b425b 005b43a2 moved into C_NR402_1 (one name for RemoveAllAppearanceModifiers); headers of C_CPPFORM_1 and C_NR402_1 accepted.
+- 04:28: C_NR407_1 prepared, waits (agent ended). Still running single agents: C_NR3P3_1, C_NTEXT_10.
+- 04:28: main READ the drafts of C_NR407_1 (26 texts and README), no fault; copy in research/draftread/C_NR407_1: after the build only diff the stage against it.
+- 04:34: C_NR3P3_1 (46) prepared, prekit.ok in place, texts read by main (research/draftread). Agent ended. Queue line: GO C_NR3P3_1 lanes/CB2/r/C_ONEFILE_1/rdir
+- 04:36: C_COMPDELETE_1 (18) cured, texts read by main (research/draftread), no fault. Its chain has to run once more on the build head (fable_string.h and six headers moved). It changes only NUISystem_CManager.h, NOT fable_map.h (earlier note wrong; tell B2 for C_NHEAD_4).
+
+### 29 Dec 04:50 (main)
+- C_MESHCHUNK_1: 17 texts read, no fault (draftread copy). Yes file of C_NR407_5 written.
+- C_NTEXT_10: 118 texts read. prekit.ok (15) and new selfdef.ok (16 lines, tools/selfdefok.sh called by go.sh; backup of go.sh in tmp1/tools_before_0445) in place, tested with wrong texts. Agent a5763942563bd31af cures: Resize in ONE definition (engine/CEdgeStipVertexArray.h), PKCStaticQueue members in libpk/PKCStaticQueue.h. After it: read the two header diffs.
