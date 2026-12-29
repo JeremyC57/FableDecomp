@@ -6,6 +6,8 @@
 // Identity (namepass 2026-10-26): static init call 0x12202cc registers this GetName with Alloc 0x90243a (pushed before it); Alloc 0x90243a -> ctor 0x8ffbee stores (last) the vtable of CAIStateGroup_KidPlayHopscotch at this+0; literal "SG_KID_PLAY_HOPSCOTCH"; PDB name set ?GetName@CAIStateGroup_KidPlayHopscotch@@SI?AVCCharString@@XZ and ?Alloc@CAIStateGroup_KidPlayHopscotch@@SIPAVCAIStateGroupBase@@XZ.
 // Callee: CCharString(const char*, long) 0x0099EBF0 = PDB ??0CCharString@@QAE@PBDJ@Z (was the invented
 //   FableCharStringResult_008fd9b4::build).
+// Size mode: 0x008FD9B4 is no multiple of 16, so the file was compiled for size (VC7.1 puts a function compiled for speed on a multiple of 16).
+#pragma optimize("s", on)
 class CCharString
 {
 public:

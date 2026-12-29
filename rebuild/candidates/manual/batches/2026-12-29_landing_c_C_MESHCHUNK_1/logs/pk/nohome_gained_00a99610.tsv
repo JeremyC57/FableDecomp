@@ -1,0 +1,7 @@
+??$SetStaticCast@VCChunkedFileChunk@@@?$CCountedPointer@$$CBVC3DAnimFileObjectChunk@@@@QAEXABV?$CCountedPointer@VCChunkedFileChunk@@@@@Z
+??0?$CCountedPointer@$$CBVC3DAnimFileObjectChunk@@@@QAE@XZ
+?GetMatrixCount@C3DAnimFileSequenceChunk@@QBEKXZ
+?GetSamplesPerSecond@C3DAnimFileSequenceChunk@@QBEMXZ
+?GetStaticChunkType@C3DAnimFileObjectChunk@@SIPBDXZ
+?ReleaseData@?$CCountedPointer@$$CBVC3DAnimFileObjectChunk@@@@QAEXXZ
+?ShareData@?$CCountedPointer@$$CBVC3DAnimFileObjectChunk@@@@QAEXPBVC3DAnimFileObjectChunk@@PAVCCPPointerInfo@@@Z

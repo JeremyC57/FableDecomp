@@ -7,6 +7,8 @@
 //   too (0x00415162 -> next 0x00415167), the size of this tail jump; no CEngine::PeekDefinitionManager exists in either
 //   PDB; the jump target is CGameDefinitionManager::Get (Ego_r ?Get@CGameDefinitionManager@@SIAAV1@XZ, 0x0044C6B0); the
 //   landed caller 0x00859040 already binds this exact PDB symbol here.
+// Size mode: 0x00415FBC is no multiple of 16, so the file was compiled for size (VC7.1 puts a function compiled for speed on a multiple of 16).
+#pragma optimize("s", on)
 class CGameDefinitionManager {
 public:
     static CGameDefinitionManager& __fastcall Get();   // 0x0044C6B0

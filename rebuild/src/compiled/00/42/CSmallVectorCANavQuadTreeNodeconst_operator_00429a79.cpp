@@ -7,6 +7,8 @@
 // Model: the caller 0x0041E6D3's own declarations (its directives, forward declarations and type definitions, no function bodies) and one
 //   explicit instantiation of the member (FZ2 template-instance generator, tinst3; generated at 61ffd082fe).
 // Cleanup: carries the caller's row-local model (owner decision EXTRA_RULES b8b2bf130d: allowed, listed in LOCAL_MODEL_CLEANUP.tsv).
+// Size mode: 0x00429A79 is no multiple of 16, so the file was compiled for size (VC7.1 puts a function compiled for speed on a multiple of 16).
+#pragma optimize("s", on)
 #define FABLE_RETAIL_CCOUNTEDPOINTER_RELEASEDATA
 #define FABLE_RETAIL_CCHARSTRING
 #define FABLE_RETAIL_CWIDESTRING

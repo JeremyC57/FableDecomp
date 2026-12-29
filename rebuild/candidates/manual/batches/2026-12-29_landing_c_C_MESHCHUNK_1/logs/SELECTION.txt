@@ -1,0 +1,3 @@
+SELECTION_CHANGE 00ac0e50 ANY -> NODUPLICATES stated in TO_STRONG.tsv (written in lib_3d_mesh_file_material.cpp, lines 307-311 in FableWin.pdb (srclines.py), between the finders for a chunk that is not const and its own FindNextMap; no other landed object holds a copy) ?FindFirstMap@C3DMeshFileMaterialChunk@@QBE?AV?$CCountedPointer@$$CBVC3DMeshFileMapChunk@@@@XZ
+SELECTION_CHANGE 00ac0ee0 ANY -> NODUPLICATES stated in TO_STRONG.tsv (written in lib_3d_mesh_file_material.cpp, lines 317-321 in FableWin.pdb (srclines.py), behind FindFirstMap() const; no other landed object holds a copy) ?FindNextMap@C3DMeshFileMaterialChunk@@QBE?AV?$CCountedPointer@$$CBVC3DMeshFileMapChunk@@@@ABV2@@Z
+SELECTION_CHANGE summary: 17 rows measured, 15 unchanged, 2 changed, 0 not measured

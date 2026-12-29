@@ -7,6 +7,8 @@
 //   ancestor operator= ??4CDefClassBase (0x00431F10): a derived class's assignment.
 // Respell (NF425): was the stand-in self _CFishingRodDef_Copy; now the real virtual member, so the RTTI-placed name is defined.
 // Header: no engine header defines CFishingRodDef; a local class over its RTTI direct base CSubDefClassBase engine/CSubDefClassBase.h.
+// Size mode: 0x004E159B is no multiple of 16, so the file was compiled for size (VC7.1 puts a function compiled for speed on a multiple of 16).
+#pragma optimize("s", on)
 #define FABLE_RETAIL_DEF_CLASS_BASE
 #include "rebuild_abi.h"
 #include "engine/CSubDefClassBase.h"

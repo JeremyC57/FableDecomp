@@ -2,6 +2,8 @@
 // Leaf: ?ConstructStyleCardsScreen@CTCInventory@@QAEXJJJPAVCComponent@NUISystem@@@Z
 // Retail: Fable.exe (TLC, VC7.1) @ 0x0058A724.
 // Name: Ego_r.pdb 0x005FE702 (5 bytes) + FableWin.pdb 0x02124B73. The landed caller 0x0041E6D3 binds it.
+// Size mode: 0x0058A724 is no multiple of 16, so the file was compiled for size (VC7.1 puts a function compiled for speed on a multiple of 16).
+#pragma optimize("s", on)
 #define FABLE_RETAIL_CCHARSTRING
 #define FABLE_RETAIL_CWIDESTRING
 #define FABLE_RETAIL_CTCBASE

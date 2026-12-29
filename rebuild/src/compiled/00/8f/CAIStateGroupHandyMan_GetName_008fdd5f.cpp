@@ -6,6 +6,8 @@
 // Identity (namepass 2026-10-26): static init call 0x1220754 registers this GetName with Alloc 0x9002ef (pushed before it); Alloc 0x9002ef stores the vtable of CAIStateGroup_HandyMan into the new object; literal "SG_HANDY_MAN"; PDB name set ?GetName@CAIStateGroup_HandyMan@@SI?AVCCharString@@XZ and ?Alloc@CAIStateGroup_HandyMan@@SIPAVCAIStateGroupBase@@XZ.
 // Callee: CCharString(const char*, long) 0x0099EBF0 = PDB ??0CCharString@@QAE@PBDJ@Z (was the invented
 //   FableCharStringResult_008fdd5f::build).
+// Size mode: 0x008FDD5F is no multiple of 16, so the file was compiled for size (VC7.1 puts a function compiled for speed on a multiple of 16).
+#pragma optimize("s", on)
 #define CAIStateGroup_HandyMan CAIStateGroup_HandyManLayout
 #include "engine/CAIStateGroup_HandyMan.h"
 #undef CAIStateGroup_HandyMan

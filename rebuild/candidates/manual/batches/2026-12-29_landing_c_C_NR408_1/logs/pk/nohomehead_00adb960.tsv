@@ -1,0 +1,12 @@
+??$_Construct@VCBlockInfo@CVertexGroupBlockOptimiser@@V12@@std@@YAXPAVCBlockInfo@CVertexGroupBlockOptimiser@@ABV12@@Z
+??$_Destroy@PAVCBlockInfo@CVertexGroupBlockOptimiser@@@std@@YAXPAVCBlockInfo@CVertexGroupBlockOptimiser@@0@Z
+??$_Destroy@VCBlockInfo@CVertexGroupBlockOptimiser@@@std@@YAXPAVCBlockInfo@CVertexGroupBlockOptimiser@@@Z
+??$_M_allocate_and_copy@PBVCBlockInfo@CVertexGroupBlockOptimiser@@@?$vector@VCBlockInfo@CVertexGroupBlockOptimiser@@V?$allocator@VCBlockInfo@CVertexGroupBlockOptimiser@@@std@@@std@@IAEPAVCBlockInfo@CVertexGroupBlockOptimiser@@IPBV23@0@Z
+??$__destroy_aux@PAVCBlockInfo@CVertexGroupBlockOptimiser@@@std@@YAXPAVCBlockInfo@CVertexGroupBlockOptimiser@@0ABU__false_type@0@@Z
+??0__false_type@std@@QAE@XZ
+?_M_clear@?$vector@VCBlockInfo@CVertexGroupBlockOptimiser@@V?$allocator@VCBlockInfo@CVertexGroupBlockOptimiser@@@std@@@std@@IAEXXZ
+?_M_set@?$vector@VCBlockInfo@CVertexGroupBlockOptimiser@@V?$allocator@VCBlockInfo@CVertexGroupBlockOptimiser@@@std@@@std@@IAEXPAVCBlockInfo@CVertexGroupBlockOptimiser@@00@Z
+?allocate@?$allocator@VCBlockInfo@CVertexGroupBlockOptimiser@@@std@@QAEPAVCBlockInfo@CVertexGroupBlockOptimiser@@I@Z
+?capacity@?$vector@VCBlockInfo@CVertexGroupBlockOptimiser@@V?$allocator@VCBlockInfo@CVertexGroupBlockOptimiser@@@std@@@std@@QBEIXZ
+?deallocate@?$allocator@VCBlockInfo@CVertexGroupBlockOptimiser@@@std@@QAEXPAVCBlockInfo@CVertexGroupBlockOptimiser@@I@Z
+?size@?$vector@VCBlockInfo@CVertexGroupBlockOptimiser@@V?$allocator@VCBlockInfo@CVertexGroupBlockOptimiser@@@std@@@std@@QBEIXZ

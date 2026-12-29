@@ -1,0 +1,17 @@
+old_symbol	target
+??4?$vector@VCDialogueLayerDef@NSpeechGainManager@@@std@@IAEAAU01@ABU01@@Z	00466281
+?_M_allocate_and_copy@?$vector@VCDialogueLayerDef@NSpeechGainManager@@U?$allocator@VCDialogueLayerDef@NSpeechGainManager@@@std@@@std@@QAEPAVCDialogueLayerDef@NSpeechGainManager@@IPBV34@0@Z	0046656f
+?PushBack_CElement60_0082cac0_0082cea0@CRetailVector_CElement60_0082cac0@@QAEXABUCElement60_0082cac0@@@Z	0082cea0
+??$__unguarded_linear_insert@PAU?$pair@KK@std@@U12@V?$CKeyPairCompareLess@KK@@@std@@YIXPAU?$pair@KK@0@U10@V?$CKeyPairCompareLess@KK@@@Z	009b1aa0
+??$__unguarded_linear_insert@PAU?$pair@KJ@std@@U12@V?$CKeyPairCompareLess@KJ@@@std@@YIXPAU?$pair@KJ@0@U10@V?$CKeyPairCompareLess@KJ@@@Z	009b1b00
+??$__linear_insert@PAU?$pair@KJ@std@@U12@V?$CKeyPairCompareLess@KJ@@@std@@YIXPAU?$pair@KJ@0@0U10@V?$CKeyPairCompareLess@KJ@@@Z	009b46b0
+?InsertionSort_SElement8_009b56f0@@YIXPAUSElement8@@0USCompare@@@Z	009b56f0
+??$__linear_insert@PAU?$pair@KK@std@@U12@V?$CKeyPairCompareLess@KK@@@std@@YIXPAU?$pair@KK@0@0U10@V?$CKeyPairCompareLess@KK@@@Z	009b5920
+?InsertionSort_SElement8_009b69a0@@YIXPAUSElement8@@0USCompare@@@Z	009b69a0
+?Sort_SElement8_009b8520@@YIXPAUSElement8@@0USCompare@@@Z	009b8520
+?Sort_SElement8_009b85a0@@YIXPAUSElement8@@0USCompare@@@Z	009b85a0
+?Copy_DataBankTextEntry_009ca660@@YIPAVCDataBankTextEntry@NGameText@@PBV12@0PAV12@ABUrandom_access_iterator_tag@@PAH@Z	009ca660
+?GetColourDepth@CPixelFormatByteLengthView@@QBEIXZ	009e3820
+??0?$vector@VCInputEvent@@@std@@QAE@ABV01@@Z	009f66a0
+?CalcByteLength@CTexturePreallocatedView@@QAEXXZ	009f9ee0
+?InitialiseFromPreallocatedTexture@CTexturePreallocatedView@@QAE_NPAUFableLifecycleTexture@@@Z	009fa230

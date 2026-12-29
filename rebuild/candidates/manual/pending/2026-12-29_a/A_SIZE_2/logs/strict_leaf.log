@@ -1,0 +1,335 @@
+004d3a1f   MATCH            PASS   HasFrameUpdate
+004d3a29   MATCH            PASS   SetLeafDataInWindow
+004d3a32   MATCH            PASS   UpdateActiveCameraPosition
+004d3f2b   MATCH            PASS   CreateAdditionalTCs
+004d5483   MATCH            PASS   OnPassingTarget
+004d5781   MATCH            PASS   GetInterfaceType
+004d62ce   MATCH            PASS   HasFrameUpdate
+004d658b   MATCH            PASS   GetInterfaceType
+004d744a   MATCH            PASS   sub_004d744a
+004da964   MATCH            PASS   IsToActuallyUseActionUseAsIntendedGoddammitWeReallyHaveGotOurselvesInAMess
+004db19b   MATCH            PASS   GetStatToModifyOnHit
+004db70f   MATCH            PASS   sub_004db70f
+004dce75   MATCH            PASS   HasFrameUpdate
+004dda89   MATCH            PASS   GetPProjectileTargetedThing
+004ddae5   RELOCATION_MATCH PASS   GetPBestEnemyCreatureForAttack
+004de65d   MATCH            PASS   SetSelfTriggeringIfTriggerPresent
+004de772   RELOCATION_MATCH PASS   Transfer
+004debfc   MATCH            PASS   GetPBestEnemyCreatureForAttack
+004df04d   MATCH            PASS   HasFrameUpdate
+004df47b   MATCH            PASS   GetNavigatorObstacles
+004dff9f   MATCH            PASS   GetSizeofClass
+004e064e   RELOCATION_MATCH PASS   Copy
+004e0ae4   MATCH            PASS   Init
+004e0ca7   RELOCATION_MATCH PASS   Copy
+004e0fed   RELOCATION_MATCH PASS   Copy
+004e11bd   MATCH            PASS   GetSizeofClass
+004e159b   MATCH            PASS   Copy
+004e231a   MATCH            PASS   HasFrameUpdate
+004e3168   MATCH            PASS   Copy
+004e45f2   MATCH            PASS   Copy
+004d3a22   MATCH            PASS   IsHeroTheSubject
+004d3a2c   MATCH            PASS   GetLeafDataFromWindow
+004d3a9f   MATCH            PASS   GetCameraPointType
+004d45f7   MATCH            PASS   HasFrameUpdate
+004d5484   MATCH            PASS   IsNegatedHit
+004d5f1c   MATCH            PASS   GetInterfaceType
+004d6391   MATCH            PASS   GetInterfaceType
+004d65a1   MATCH            PASS   HasFrameUpdate
+004da936   MATCH            PASS   IsComponentSerialisable
+004daee6   MATCH            PASS   IsComponentSerialisable
+004db1a3   MATCH            PASS   IsCreateParticleEffectOnHit
+004dc789   MATCH            PASS   IsComponentSerialisable
+004dda83   MATCH            PASS   GetPBestThingForMeleeAttack
+004dda8c   MATCH            PASS   GetPTargetLockedThing
+004de647   MATCH            PASS   HasFrameUpdate
+004de678   MATCH            PASS   SetSelfTriggeringIfTriggerPresent
+004de87e   MATCH            PASS   HasFrameUpdate
+004dec04   MATCH            PASS   GetPBestCreatureForInteractionType
+004df1c9   MATCH            PASS   HasFrameUpdate
+004df48c   RELOCATION_MATCH PASS   GetConstantFPS
+004dffa5   RELOCATION_MATCH PASS   Copy
+004e0ad9   MATCH            PASS   HasFrameUpdate
+004e0ae5   MATCH            PASS   OnSerialiseLeaf
+004e0e0a   RELOCATION_MATCH PASS   Copy
+004e1086   MATCH            PASS   GetSizeofClass
+004e14fd   RELOCATION_MATCH PASS   Copy
+004e187e   RELOCATION_MATCH PASS   Copy
+004e26b6   MATCH            PASS   GetSizeofClass
+004e39a2   RELOCATION_MATCH PASS   Transfer
+004d3a26   MATCH            PASS   IsComponentSerialisable
+004d3a2f   MATCH            PASS   OnSerialseLeaf
+004d3f28   MATCH            PASS   IsDriver
+004d49fd   MATCH            PASS   GetInterfaceType
+004d5487   MATCH            PASS   IsCreateParticleEffectOnHit
+004d5f32   MATCH            PASS   HasFrameUpdate
+004d63d2   MATCH            PASS   GetInterfaceType
+004d65a4   MATCH            PASS   SetNotAbleToFire
+004da961   MATCH            PASS   IsUsableWhileThingPerformingAction
+004daf2b   MATCH            PASS   IsComponentSerialisable
+004db2d1   MATCH            PASS   GetInterfaceType
+004dc78c   MATCH            PASS   HasFrameUpdate
+004dda86   MATCH            PASS   GetPBestThingForProjectileTargetingLock
+004dda8f   MATCH            PASS   IsTargetedThingInRange
+004de64a   MATCH            PASS   IsComponentSerialisable
+004de6b3   MATCH            PASS   SetSelfTriggeringIfTriggerPresent
+004debf7   MATCH            PASS   BulletTimeFrameUpdate
+004ded48   MATCH            PASS   GetSizeofClass
+004df477   MATCH            PASS   GetNavigatorObstacles
+004df4a3   RELOCATION_MATCH PASS   GetForwardNavigationWidthExtension
+004e01a7   RELOCATION_MATCH PASS   Copy
+004e0ae1   MATCH            PASS   IsComponentSerialisable
+004e0ca4   MATCH            PASS   HasFrameUpdate
+004e0f34   RELOCATION_MATCH PASS   Copy
+004e1127   MATCH            PASS   GetSizeofClass
+004e1566   MATCH            PASS   GetInterfaceType
+004e1e01   MATCH            PASS   Copy
+004e3165   MATCH            PASS   HasFrameUpdate
+004e3d12   MATCH            PASS   HasFrameUpdate
+004d4278   WARN SHARED_HEADER_AVAILABLE CTCDInternalMarker (engine/CTCDInternalMarker.h)
+004d4278   MATCH            PASS   GetInterfaceType
+004d43f4   WARN SHARED_HEADER_AVAILABLE CTCActivationTrigger (engine/CTCActivationTrigger.h)
+004d43f4   MATCH            PASS   OnHitByShot
+004d4fb6   WARN SHARED_HEADER_AVAILABLE CTCStealableItemLocation (engine/CTCStealableItemLocation.h)
+004d4fb6   MATCH            PASS   GetInterfaceType
+004d536f   WARN SHARED_HEADER_AVAILABLE CTCOnHeroPush (engine/CTCOnHeroPush.h)
+004d536f   MATCH            PASS   HasFrameUpdate
+004d6206   WARN SHARED_HEADER_AVAILABLE CTCWobble (engine/CTCWobble.h)
+004d6206   MATCH            PASS   HasFrameUpdate
+004d677c   WARN SHARED_HEADER_AVAILABLE CTCAbsorbHits (engine/CTCAbsorbHits.h)
+004d677c   MATCH            PASS   GetInterfaceType
+004d8b66   WARN SHARED_HEADER_AVAILABLE CTCTavernTankard (engine/CTCTavernTankard.h)
+004d8b66   MATCH            PASS   GetInterfaceType
+004d96a1   WARN SHARED_HEADER_AVAILABLE CTCFlourishTarget (engine/CTCFlourishTarget.h)
+004d96a1   MATCH            PASS   GetInterfaceType
+004dac17   WARN SHARED_HEADER_AVAILABLE CTCActionUseBed (engine/CTCActionUseBed.h)
+004dac17   MATCH            PASS   IsComponentSerialisable
+004dadca   WARN SHARED_HEADER_AVAILABLE CTCCarriedActionUseFood (engine/CTCCarriedActionUseFood.h)
+004dadca   MATCH            PASS   vfunc_30
+004db082   WARN SHARED_HEADER_AVAILABLE CTCExpression (engine/CTCExpression.h)
+004db082   MATCH            PASS   IsComponentSerialisable
+004db34d   WARN SHARED_HEADER_AVAILABLE CTCKrakenTentacle (engine/CTCKrakenTentacle.h)
+004db34d   MATCH            PASS   GetInterfaceType
+004db3b5   WARN SHARED_HEADER_AVAILABLE CTCDRumble (engine/CTCDRumble.h)
+004db3b5   MATCH            PASS   GetInterfaceType
+004db55f   WARN SHARED_HEADER_AVAILABLE CTCHasName (engine/CTCHasName.h)
+004db55f   MATCH            PASS   GetInterfaceType
+004ddb66   WARN SHARED_HEADER_AVAILABLE CPersistContext (engine/CPersistContext.h)
+004ddb66   RELOCATION_MATCH PASS   Transfer
+004de881   WARN SHARED_HEADER_AVAILABLE CPersistContext (engine/CPersistContext.h)
+004de881   RELOCATION_MATCH PASS   Transfer
+004debc4   WARN SHARED_HEADER_AVAILABLE CPersistContext (engine/CPersistContext.h)
+004debc4   RELOCATION_MATCH PASS   Transfer
+004ded96   WARN SHARED_HEADER_AVAILABLE CTCParticleAttachmentTracker (engine/CTCParticleAttachmentTracker.h)
+004ded96   MATCH            PASS   GetInterfaceType
+004df0f7   WARN SHARED_HEADER_AVAILABLE CPersistContext (engine/CPersistContext.h)
+004df0f7   RELOCATION_MATCH PASS   Transfer
+004df319   WARN SHARED_HEADER_AVAILABLE CTCAISummon (engine/CTCAISummon.h)
+004df319   MATCH            PASS   HasFrameUpdate
+004df3bd   WARN SHARED_HEADER_AVAILABLE CObstacleNavigatorExternalInterface (engine/CObstacleNavigatorExternalInterface.h)
+004df3bd   RELOCATION_MATCH PASS   FindPosZAtIncludingThemes
+004df3dd   WARN SHARED_HEADER_AVAILABLE CObstacleNavigatorExternalInterface (engine/CObstacleNavigatorExternalInterface.h)
+004df3dd   RELOCATION_MATCH PASS   GetThemeHeightAt
+004df485   WARN SHARED_HEADER_AVAILABLE CObstacleNavigatorExternalInterface (engine/CObstacleNavigatorExternalInterface.h)
+004df485   RELOCATION_MATCH PASS   GetProximityForDirectApproach
+004dfeb3   WARN SHARED_HEADER_AVAILABLE CCarryableDef (engine/CCarryableDef.h)
+004dfeb3   MATCH            PASS   Copy
+004e01d9   WARN SHARED_HEADER_AVAILABLE CDefClassBase (engine/CDefClassBase.h)
+004e01d9   WARN SHARED_HEADER_AVAILABLE CDoorDef (engine/CDoorDef.h)
+004e01d9   MATCH            PASS   Copy
+004e046f   WARN SHARED_HEADER_AVAILABLE CTrophyDef (engine/CTrophyDef.h)
+004e046f   MATCH            PASS   Copy
+004e0667   WARN SHARED_HEADER_AVAILABLE COpinionOfHeroDef (engine/COpinionOfHeroDef.h)
+004e0667   MATCH            PASS   Copy
+004e0a67   WARN SHARED_HEADER_AVAILABLE CDefClassBase (engine/CDefClassBase.h)
+004e0a67   WARN SHARED_HEADER_AVAILABLE CShipDef (engine/CShipDef.h)
+004e0a67   MATCH            PASS   Copy
+004e0eb7   WARN SHARED_HEADER_AVAILABLE CDefClassBase (engine/CDefClassBase.h)
+004e0eb7   WARN SHARED_HEADER_AVAILABLE COverheadDisplayDef (engine/COverheadDisplayDef.h)
+004e0eb7   MATCH            PASS   Copy
+004e1287   WARN SHARED_HEADER_AVAILABLE CDefClassBase (engine/CDefClassBase.h)
+004e1287   MATCH            PASS   Copy
+004e1362   WARN SHARED_HEADER_AVAILABLE CHeroSpecialMovementDef (engine/CHeroSpecialMovementDef.h)
+004e1362   MATCH            PASS   Copy
+004e1913   WARN SHARED_HEADER_AVAILABLE CBettingDef (engine/CBettingDef.h)
+004e1913   MATCH            PASS   Copy
+004e1a59   WARN SHARED_HEADER_AVAILABLE CDefClassBase (engine/CDefClassBase.h)
+004e1a59   WARN SHARED_HEADER_AVAILABLE CHasNameDef (engine/CHasNameDef.h)
+004e1a59   MATCH            PASS   Copy
+004e2c03   WARN SHARED_HEADER_AVAILABLE CBossDef (engine/CBossDef.h)
+004e2c03   MATCH            PASS   Copy
+004e2e08   WARN SHARED_HEADER_AVAILABLE CTavernGameSpotTheAdditionDef (engine/CTavernGameSpotTheAdditionDef.h)
+004e2e08   MATCH            PASS   Copy
+004e3474   WARN SHARED_HEADER_AVAILABLE CTCDExplosiveTrail (engine/CTCDExplosiveTrail.h)
+004e3474   MATCH            PASS   HasFrameUpdate
+004e4857   WARN SHARED_HEADER_AVAILABLE CDefClassBase (engine/CDefClassBase.h)
+004e4857   WARN SHARED_HEADER_AVAILABLE CBalverineBattleDef (engine/CBalverineBattleDef.h)
+004e4857   MATCH            PASS   Copy
+004e4d83   WARN SHARED_HEADER_AVAILABLE CExperienceDef (engine/CExperienceDef.h)
+004e4d83   MATCH            PASS   Copy
+004e5c5b   WARN SHARED_HEADER_AVAILABLE CTCCreatureGroup (engine/CTCCreatureGroup.h)
+004e5c5b   MATCH            PASS   GetInterfaceType
+004e6248   WARN SHARED_HEADER_AVAILABLE CPersistContext (engine/CPersistContext.h)
+004e6248   RELOCATION_MATCH PASS   Transfer
+004d42ef   WARN SHARED_HEADER_AVAILABLE CTCDRegionEntrance (engine/CTCDRegionEntrance.h)
+004d42ef   MATCH            PASS   IsComponentSerialisable
+004d43f5   WARN SHARED_HEADER_AVAILABLE CTCActivationTrigger (engine/CTCActivationTrigger.h)
+004d43f5   MATCH            PASS   IsComponentSerialisable
+004d4fcc   WARN SHARED_HEADER_AVAILABLE CTCStealableItemLocation (engine/CTCStealableItemLocation.h)
+004d4fcc   MATCH            PASS   IsComponentSerialisable
+004d5b48   WARN SHARED_HEADER_AVAILABLE CTCTavernGameMaster (engine/CTCTavernGameMaster.h)
+004d5b48   MATCH            PASS   GetInterfaceType
+004d62b8   WARN SHARED_HEADER_AVAILABLE CTCFlashOnHit (engine/CTCFlashOnHit.h)
+004d62b8   MATCH            PASS   GetInterfaceType
+004d8171   WARN SHARED_HEADER_AVAILABLE CTCDCameraPoint (engine/CTCDCameraPoint.h)
+004d8171   MATCH            PASS   IsComponentSerialisable
+004d8c55   WARN SHARED_HEADER_AVAILABLE CTCGossip (engine/CTCGossip.h)
+004d8c55   MATCH            PASS   GetInterfaceType
+004d9799   WARN SHARED_HEADER_AVAILABLE CTCAvoidRegionExit (engine/CTCAvoidRegionExit.h)
+004d9799   MATCH            PASS   GetInterfaceType
+004dac5e   WARN SHARED_HEADER_AVAILABLE CTCActionUseKickChicken (engine/CTCActionUseKickChicken.h)
+004dac5e   MATCH            PASS   vfunc_31
+004dae1d   WARN SHARED_HEADER_AVAILABLE CTCCarriedActionUsePotion (engine/CTCCarriedActionUsePotion.h)
+004dae1d   MATCH            PASS   vfunc_30
+004db0e6   WARN SHARED_HEADER_AVAILABLE CTCInterestingToVillagers (engine/CTCInterestingToVillagers.h)
+004db0e6   MATCH            PASS   GetInterfaceType
+004db363   WARN SHARED_HEADER_AVAILABLE CTCKrakenTentacle (engine/CTCKrakenTentacle.h)
+004db363   MATCH            PASS   HasFrameUpdate
+004db3d8   WARN SHARED_HEADER_AVAILABLE CTCDRumble (engine/CTCDRumble.h)
+004db3d8   MATCH            PASS   HasFrameUpdate
+004dd989   WARN SHARED_HEADER_AVAILABLE CPersistContext (engine/CPersistContext.h)
+004dd989   RELOCATION_MATCH PASS   Transfer
+004de33e   WARN SHARED_HEADER_AVAILABLE CPersistContext (engine/CPersistContext.h)
+004de33e   RELOCATION_MATCH PASS   Transfer
+004de8b2   WARN SHARED_HEADER_AVAILABLE CPersistContext (engine/CPersistContext.h)
+004de8b2   RELOCATION_MATCH PASS   Transfer
+004dec19   WARN SHARED_HEADER_AVAILABLE CTCTargetingSpirit (engine/CTCTargetingSpirit.h)
+004dec19   MATCH            PASS   HasFrameUpdate
+004def76   WARN SHARED_HEADER_AVAILABLE CPersistContext (engine/CPersistContext.h)
+004def76   RELOCATION_MATCH PASS   Transfer
+004df1a6   WARN SHARED_HEADER_AVAILABLE CTCDPhysicalObstruction (engine/CTCDPhysicalObstruction.h)
+004df1a6   MATCH            PASS   GetInterfaceType
+004df31c   WARN SHARED_HEADER_AVAILABLE CPersistContext (engine/CPersistContext.h)
+004df31c   RELOCATION_MATCH PASS   Transfer
+004df3c6   WARN SHARED_HEADER_AVAILABLE CObstacleNavigatorExternalInterface (engine/CObstacleNavigatorExternalInterface.h)
+004df3c6   MATCH            PASS   IsMovementBlockedAt
+004df3e6   WARN SHARED_HEADER_AVAILABLE CObstacleNavigatorExternalInterface (engine/CObstacleNavigatorExternalInterface.h)
+004df3e6   MATCH            PASS   GetNavigationLevelAt
+004df492   WARN SHARED_HEADER_AVAILABLE CObstacleNavigatorExternalInterface (engine/CObstacleNavigatorExternalInterface.h)
+004df492   RELOCATION_MATCH PASS   GetMinPathCost
+004dffbe   WARN SHARED_HEADER_AVAILABLE CBedDef (engine/CBedDef.h)
+004dffbe   MATCH            PASS   Copy
+004e021d   WARN SHARED_HEADER_AVAILABLE CKickableDef (engine/CKickableDef.h)
+004e021d   MATCH            PASS   Copy
+004e0564   WARN SHARED_HEADER_AVAILABLE CChestDef (engine/CChestDef.h)
+004e0564   MATCH            PASS   Copy
+004e0707   WARN SHARED_HEADER_AVAILABLE CDefClassBase (engine/CDefClassBase.h)
+004e0707   WARN SHARED_HEADER_AVAILABLE CStockItemDef (engine/CStockItemDef.h)
+004e0707   MATCH            PASS   Copy
+004e0c8e   WARN SHARED_HEADER_AVAILABLE CTCHaste (engine/CTCHaste.h)
+004e0c8e   MATCH            PASS   GetInterfaceType
+004e0f4d   WARN SHARED_HEADER_AVAILABLE CThingDrainLifeShotDef (engine/CThingDrainLifeShotDef.h)
+004e0f4d   MATCH            PASS   Copy
+004e12b3   WARN SHARED_HEADER_AVAILABLE CFishDef (engine/CFishDef.h)
+004e12b3   MATCH            PASS   Copy
+004e148f   WARN SHARED_HEADER_AVAILABLE CKrakenTentacleDef (engine/CKrakenTentacleDef.h)
+004e148f   MATCH            PASS   Copy
+004e19dd   WARN SHARED_HEADER_AVAILABLE CFireheartMinigameDef (engine/CFireheartMinigameDef.h)
+004e19dd   MATCH            PASS   Copy
+004e238c   WARN SHARED_HEADER_AVAILABLE CBuyableHouseDef (engine/CBuyableHouseDef.h)
+004e238c   MATCH            PASS   Copy
+004e2c4d   WARN SHARED_HEADER_AVAILABLE CFishingDef (engine/CFishingDef.h)
+004e2c4d   MATCH            PASS   Copy
+004e2eca   WARN SHARED_HEADER_AVAILABLE CExplosionDef (engine/CExplosionDef.h)
+004e2eca   MATCH            PASS   Copy
+004e4294   WARN SHARED_HEADER_AVAILABLE CQuestCardDef (engine/CQuestCardDef.h)
+004e4294   MATCH            PASS   Copy
+004e48d7   WARN SHARED_HEADER_AVAILABLE CTCSearchableContainer (engine/CTCSearchableContainer.h)
+004e48d7   MATCH            PASS   IsComponentSerialisable
+004e55f1   WARN SHARED_HEADER_AVAILABLE CPersistContext (engine/CPersistContext.h)
+004e55f1   WARN SHARED_HEADER_AVAILABLE CHeroSuitDef (engine/CHeroSuitDef.h)
+004e55f1   RELOCATION_MATCH PASS   Transfer
+004e5c84   WARN SHARED_HEADER_AVAILABLE CTrapDef (engine/CTrapDef.h)
+004e5c84   MATCH            PASS   Copy
+004d43f3   WARN SHARED_HEADER_AVAILABLE CTCActivationTrigger (engine/CTCActivationTrigger.h)
+004d43f3   MATCH            PASS   OnHitByMelee
+004d4f0b   WARN SHARED_HEADER_AVAILABLE CTCCombatLeader (engine/CTCCombatLeader.h)
+004d4f0b   MATCH            PASS   GetInterfaceType
+004d5359   WARN SHARED_HEADER_AVAILABLE CTCOnHeroPush (engine/CTCOnHeroPush.h)
+004d5359   MATCH            PASS   GetInterfaceType
+004d610c   WARN SHARED_HEADER_AVAILABLE CTCSleep (engine/CTCSleep.h)
+004d610c   MATCH            PASS   GetInterfaceType
+004d6417   WARN SHARED_HEADER_AVAILABLE CTCObstacle (engine/CTCObstacle.h)
+004d6417   MATCH            PASS   GetInterfaceType
+004d8174   WARN SHARED_HEADER_AVAILABLE CTCDCameraPoint (engine/CTCDCameraPoint.h)
+004d8174   MATCH            PASS   HasFrameUpdate
+004d900b   WARN SHARED_HEADER_AVAILABLE CTCGamePlayer (engine/CTCGamePlayer.h)
+004d900b   MATCH            PASS   GetInterfaceType
+004d97af   WARN SHARED_HEADER_AVAILABLE CTCAvoidRegionExit (engine/CTCAvoidRegionExit.h)
+004d97af   MATCH            PASS   HasFrameUpdate
+004dacaa   WARN SHARED_HEADER_AVAILABLE CTCCarriedActionUseLamp (engine/CTCCarriedActionUseLamp.h)
+004dacaa   MATCH            PASS   vfunc_30
+004db06c   WARN SHARED_HEADER_AVAILABLE CTCExpression (engine/CTCExpression.h)
+004db06c   MATCH            PASS   GetInterfaceType
+004db227   WARN SHARED_HEADER_AVAILABLE CTCDecapitation (engine/CTCDecapitation.h)
+004db227   MATCH            PASS   GetInterfaceType
+004db396   WARN SHARED_HEADER_AVAILABLE CTCCarriedActionUseRead (engine/CTCCarriedActionUseRead.h)
+004db396   MATCH            PASS   IsComponentSerialisable
+004db52a   WARN SHARED_HEADER_AVAILABLE CTCLightningOrb (engine/CTCLightningOrb.h)
+004db52a   MATCH            PASS   GetInterfaceType
+004ddb56   WARN SHARED_HEADER_AVAILABLE CPersistContext (engine/CPersistContext.h)
+004ddb56   RELOCATION_MATCH PASS   Transfer
+004de868   WARN SHARED_HEADER_AVAILABLE CTCAnimatingObject (engine/CTCAnimatingObject.h)
+004de868   MATCH            PASS   GetInterfaceType
+004dea03   WARN SHARED_HEADER_AVAILABLE CPersistContext (engine/CPersistContext.h)
+004dea03   RELOCATION_MATCH PASS   Transfer
+004dec1c   WARN SHARED_HEADER_AVAILABLE CPersistContext (engine/CPersistContext.h)
+004dec1c   RELOCATION_MATCH PASS   Transfer
+004df037   WARN SHARED_HEADER_AVAILABLE CTCKraken (engine/CTCKraken.h)
+004df037   MATCH            PASS   GetInterfaceType
+004df303   WARN SHARED_HEADER_AVAILABLE CTCAISummon (engine/CTCAISummon.h)
+004df303   MATCH            PASS   GetInterfaceType
+004df3b4   WARN SHARED_HEADER_AVAILABLE CObstacleNavigatorExternalInterface (engine/CObstacleNavigatorExternalInterface.h)
+004df3b4   RELOCATION_MATCH PASS   FindPosZAt
+004df3cb   WARN SHARED_HEADER_AVAILABLE CObstacleNavigatorExternalInterface (engine/CObstacleNavigatorExternalInterface.h)
+004df3cb   RELOCATION_MATCH PASS   GetTerrainDesirabilityAt
+004df482   WARN SHARED_HEADER_AVAILABLE CObstacleNavigatorExternalInterface (engine/CObstacleNavigatorExternalInterface.h)
+004df482   MATCH            PASS   GetPThingToNotAvoid
+004df499   WARN SHARED_HEADER_AVAILABLE CObstacleNavigatorExternalInterface (engine/CObstacleNavigatorExternalInterface.h)
+004df499   RELOCATION_MATCH PASS   GetMaxPathCost
+004e0015   WARN SHARED_HEADER_AVAILABLE CCreatureNavigationDef (engine/CCreatureNavigationDef.h)
+004e0015   MATCH            PASS   Copy
+004e02ed   WARN SHARED_HEADER_AVAILABLE CDefClassBase (engine/CDefClassBase.h)
+004e02ed   WARN SHARED_HEADER_AVAILABLE CSpotLightDef (engine/CSpotLightDef.h)
+004e02ed   MATCH            PASS   Copy
+004e05a8   WARN SHARED_HEADER_AVAILABLE CExplodingObjectDef (engine/CExplodingObjectDef.h)
+004e05a8   MATCH            PASS   Copy
+004e074b   WARN SHARED_HEADER_AVAILABLE CTimeAppearanceFadeDef (engine/CTimeAppearanceFadeDef.h)
+004e074b   MATCH            PASS   Copy
+004e0d1a   WARN SHARED_HEADER_AVAILABLE CTCPreCalculatedNavigationRoute (engine/CTCPreCalculatedNavigationRoute.h)
+004e0d1a   MATCH            PASS   GetInterfaceType
+004e10c1   WARN SHARED_HEADER_AVAILABLE CDefClassBase (engine/CDefClassBase.h)
+004e10c1   WARN SHARED_HEADER_AVAILABLE CTavernGameCoinBaseDef (engine/CTavernGameCoinBaseDef.h)
+004e10c1   MATCH            PASS   Copy
+004e1315   WARN SHARED_HEADER_AVAILABLE CDefClassBase (engine/CDefClassBase.h)
+004e1315   WARN SHARED_HEADER_AVAILABLE CTeleporterDef (engine/CTeleporterDef.h)
+004e1315   MATCH            PASS   Copy
+004e1897   WARN SHARED_HEADER_AVAILABLE CTCVolumeContainmentTrackerDef (engine/CTCVolumeContainmentTrackerDef.h)
+004e1897   MATCH            PASS   Copy
+004e1a21   WARN SHARED_HEADER_AVAILABLE CLightningOrbDef (engine/CLightningOrbDef.h)
+004e1a21   MATCH            PASS   Copy
+004e2442   WARN SHARED_HEADER_AVAILABLE CCreatureGeneratorDef (engine/CCreatureGeneratorDef.h)
+004e2442   MATCH            PASS   Copy
+004e2cdf   WARN SHARED_HEADER_AVAILABLE CTurncoatDef (engine/CTurncoatDef.h)
+004e2cdf   MATCH            PASS   Copy
+004e3451   WARN SHARED_HEADER_AVAILABLE CTCDExplosiveTrail (engine/CTCDExplosiveTrail.h)
+004e3451   MATCH            PASS   GetInterfaceType
+004e46c8   WARN SHARED_HEADER_AVAILABLE CJackOfBladesBattleDef (engine/CJackOfBladesBattleDef.h)
+004e46c8   MATCH            PASS   Copy
+004e4939   WARN SHARED_HEADER_AVAILABLE CWeaponDef (engine/CWeaponDef.h)
+004e4939   MATCH            PASS   Copy
+004e5834   WARN SHARED_HEADER_AVAILABLE CFlammableDef (engine/CFlammableDef.h)
+004e5834   MATCH            PASS   Copy
+004e5f3b   WARN SHARED_HEADER_AVAILABLE CTCCreatureGroupTag (engine/CTCCreatureGroupTag.h)
+004e5f3b   MATCH            PASS   GetInterfaceType
+strict leaf + headers: 206 / 206 MATCH or RELOCATION_MATCH with PASS

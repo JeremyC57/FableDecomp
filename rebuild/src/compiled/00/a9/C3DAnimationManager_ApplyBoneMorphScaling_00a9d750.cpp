@@ -12,6 +12,7 @@
 //   Each loop is written `if (false) {} else for (...)`. FableWin 0x03382ED0 opens every for loop with `xor reg,reg ; je` (the VC6
 //   for-scope idiom, `#define for if (0) {} else for`), and Ego_d gives each loop its own c_bone scope. With plain `for` the c2 record
 //   ids leave one x87 operand pair swapped: E13 of the inline AlignedPreScale at 0x00A9D927.
+#define FABLE_RETAIL_CMATRIX4X4_SIMD_ORIGINAL_FLAG
 #include "fable_compiler.h"
 #define FABLE_RETAIL_CMATRIX4X4
 #define FABLE_RETAIL_C3DANIMATIONMANAGER_MESHTRANSFORMS

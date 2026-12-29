@@ -10,6 +10,8 @@
 // NF337 (2026-11-24): moved from the flattened __fastcall stand-in (bare name `Copy`, made-up callee SubContainer::Copy) onto the PDB member.
 //   No engine/CMultiStaticMeshDef.h (only _quarantine/): the class is a local model on the shared CSubDefClassBase; the vector is the shared
 //   STLport model (stlport/fable_containers.h, FABLE_RETAIL_STLP_VECTOR_ASSIGN: operator= declared out of line, its one definition is 0x004EB6E7).
+// Size mode: 0x004EB6C8 is no multiple of 16, so the file was compiled for size (VC7.1 puts a function compiled for speed on a multiple of 16).
+#pragma optimize("s", on)
 #define FABLE_RETAIL_DEF_CLASS_BASE
 #define FABLE_RETAIL_STLP_VECTOR_ASSIGN
 #include "rebuild_abi.h"

@@ -1,0 +1,10 @@
+# leaf ?resize@?$vector@VC3DGroup2@@V?$allocator@VC3DGroup2@@@std@@@std@@QAEXI@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	18	-	n	n	?deallocate@?$allocator@VC3DVertexBlend2@@@std@@QAEXPAVC3DVertexBlend2@@I@Z
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	?begin@?$vector@VC3DGroup2@@V?$allocator@VC3DGroup2@@@std@@@std@@QAEPAVC3DGroup2@@XZ
+NOADDR	NOADDR	-	-	pickany	4	-	n	n	?end@?$vector@VC3DGroup2@@V?$allocator@VC3DGroup2@@@std@@@std@@QAEPAVC3DGroup2@@XZ
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	?size@?$vector@VC3DGroup2@@V?$allocator@VC3DGroup2@@@std@@@std@@QBEIXZ
+NOADDR	NOADDR	-	-	pickany	14	-	n	n	??1?$_Vector_base@VC3DVertexBlend2@@V?$allocator@VC3DVertexBlend2@@@std@@@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	68	-	n	n	?resize@?$vector@VC3DGroup2@@V?$allocator@VC3DGroup2@@@std@@@std@@QAEXIABVC3DGroup2@@@Z
+NOADDR	NOADDR	-	-	pickany	14	-	n	n	??1?$vector@VC3DVertexBlend2@@V?$allocator@VC3DVertexBlend2@@@std@@@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	14	-	n	n	??1?$CArray@VC3DVertexBlend2@@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	15	-	n	n	??1C3DGroup2@@QAE@XZ

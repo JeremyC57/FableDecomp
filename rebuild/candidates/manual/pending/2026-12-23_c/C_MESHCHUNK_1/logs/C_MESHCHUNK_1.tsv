@@ -1,0 +1,18 @@
+address	family	kind	side	route	target_spelling	owner_rows	flags
+00a99110	CB2	self	self	hand_port	?FindFirstObject@C3DAnimFileRootChunk@@QBE?AV?$CCountedPointer@$$CBVC3DAnimFileObjectChunk@@@@XZ	00a99110	
+00a99610	CB2	self	self	hand_port	?GetNonLoopingDuration@C3DAnimFileRootChunk@@QBEMXZ	00a99610	
+00aba360	CB2	self	self	hand_port	?GetCount@C3DMeshFileVerticesChunk@@QBEKXZ	00aba360	
+00aba370	CB2	self	self	hand_port	?GetCount@C3DMeshFileTrianglesChunk@@QBEKXZ	00aba370	
+00aba980	CB2	self	self	hand_port	?FindFirstPrimitive@C3DMeshFileSubMeshChunk@@QBE?AV?$CCountedPointer@$$CBVC3DMeshFilePrimitiveChunk@@@@XZ	00aba980	
+00abaa10	CB2	self	self	hand_port	?FindNextPrimitive@C3DMeshFileSubMeshChunk@@QBE?AV?$CCountedPointer@$$CBVC3DMeshFilePrimitiveChunk@@@@ABV2@@Z	00abaa10	
+00abafe0	CB2	self	self	hand_port	?PeekVertices@C3DMeshFilePrimitiveChunk@@QBE?AV?$CCountedPointer@$$CBVC3DMeshFileVerticesChunk@@@@XZ	00abafe0	
+00abb300	CB2	self	self	hand_port	?FindFirstTriangles@C3DMeshFilePrimitiveChunk@@QBE?AV?$CCountedPointer@$$CBVC3DMeshFileTrianglesChunk@@@@XZ	00abb300	
+00abb390	CB2	self	self	hand_port	?FindNextTriangles@C3DMeshFilePrimitiveChunk@@QBE?AV?$CCountedPointer@$$CBVC3DMeshFileTrianglesChunk@@@@ABV2@@Z	00abb390	
+00abc080	CB2	self	self	hand_port	?CountVertices@C3DMeshFileSubMeshChunk@@QBEKXZ	00abc080	
+00abc1b0	CB2	self	self	hand_port	?CountTriangles@C3DMeshFileSubMeshChunk@@QBEKXZ	00abc1b0	
+00ac0ce0	CB2	self	self	hand_port	?FindFirstMap@C3DMeshFileMaterialChunk@@QAE?AV?$CCountedPointer@VC3DMeshFileMapChunk@@@@XZ	00ac0ce0	
+00ac0d70	CB2	self	self	hand_port	?FindNextMap@C3DMeshFileMaterialChunk@@QAE?AV?$CCountedPointer@VC3DMeshFileMapChunk@@@@ABV?$CCountedPointer@$$CBVC3DMeshFileMapChunk@@@@@Z	00ac0d70	
+00ac0e50	CB2	self	self	hand_port	?FindFirstMap@C3DMeshFileMaterialChunk@@QBE?AV?$CCountedPointer@$$CBVC3DMeshFileMapChunk@@@@XZ	00ac0e50	
+00ac0ee0	CB2	self	self	hand_port	?FindNextMap@C3DMeshFileMaterialChunk@@QBE?AV?$CCountedPointer@$$CBVC3DMeshFileMapChunk@@@@ABV2@@Z	00ac0ee0	
+00ac1020	CB2	self	self	hand_port	?GetMap@C3DMeshFileMaterialChunk@@QAE?AV?$CCountedPointer@VC3DMeshFileMapChunk@@@@W4EMaterialMapType@@@Z	00ac1020	
+00ac1160	CB2	self	self	hand_port	?GetMap@C3DMeshFileMaterialChunk@@QBE?AV?$CCountedPointer@$$CBVC3DMeshFileMapChunk@@@@W4EMaterialMapType@@@Z	00ac1160	

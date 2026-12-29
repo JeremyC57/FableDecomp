@@ -9,6 +9,8 @@
 //   CAIStateGroup_GoToPub::IsRunnable 0x00949AB0 (PPub); all three landed callers bind this spelling.
 // Name fix (agentNF55, 2026-11-17): re-authored as the explicit instance of engine/ThingAlive.h's IS_THING_ALIVE<T> over the shared
 //   engine/CIntelligentPointer.h / engine/CThingBuilding.h; it was the stand-in ?IsThingAlive_0065f8ca@@YI_NAAV?$CIntelligentPointer@VCThing@@@@@Z.
+// Size mode: 0x0065F8CA is no multiple of 16, so the file was compiled for size (VC7.1 puts a function compiled for speed on a multiple of 16).
+#pragma optimize("s", on)
 #define FABLE_RETAIL_CCHARSTRING
 #define FABLE_RETAIL_DEF_CLASS_BASE
 #define FABLE_RETAIL_CTCBASE

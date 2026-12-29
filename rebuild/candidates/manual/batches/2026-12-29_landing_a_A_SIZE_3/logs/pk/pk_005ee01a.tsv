@@ -1,0 +1,3 @@
+# leaf ?SetAbilityLevelTo@CTCInventoryAbilities@@QAEXW4EHeroAbility@@J@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	?begin@?$vector@U?$pair@JV?$CDefPointer@$$CBVCHeroAbilityDef@@@@@std@@V?$allocator@U?$pair@JV?$CDefPointer@$$CBVCHeroAbilityDef@@@@@std@@@2@@std@@QAEPAU?$pair@JV?$CDefPointer@$$CBVCHeroAbilityDef@@@@@2@XZ
+NOADDR	NOADDR	-	-	pickany	12	-	n	n	??A?$vector@U?$pair@JV?$CDefPointer@$$CBVCHeroAbilityDef@@@@@std@@V?$allocator@U?$pair@JV?$CDefPointer@$$CBVCHeroAbilityDef@@@@@std@@@2@@std@@QAEAAU?$pair@JV?$CDefPointer@$$CBVCHeroAbilityDef@@@@@1@I@Z

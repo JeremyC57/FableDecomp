@@ -10,6 +10,8 @@
 //   InitEventPackageLoading), the byte +0x44 is CMainGameComponent::FirstWorldFrameUpdate (Ego_r.pdb layout; engine/CMainGameComponent.h),
 //   and the landed caller 0x00418289 (CMainGameComponent::Update) binds this spelling. Moved off the stand-in T::AddToInterface (catalog
 //   CEditInputProcessCopyPaste::AddToInterface, a propagated label) onto engine/CMainGameComponent.h (FABLE_RETAIL_CMAINGAMECOMPONENT_UPDATE).
+// Size mode: 0x00416047 is no multiple of 16, so the file was compiled for size (VC7.1 puts a function compiled for speed on a multiple of 16).
+#pragma optimize("s", on)
 #define FABLE_RETAIL_CMEMORYALLOCATOR_VARIABLESIZE
 #define FABLE_RETAIL_CMEMORYALLOCATOR_NEWFRAME
 #define FABLE_RETAIL_SCOPED_PTR

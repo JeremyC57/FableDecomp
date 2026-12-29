@@ -1,0 +1,5 @@
+# leaf ?CalcByteLength@CTexture@@AAEXXZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	19	-	n	n	??0CPixelFormat@@QAE@W4_D3DFORMAT@@@Z
+EQ	EQ	009f9df0	b,c	pickany	9	9	n	n	?GetNoLevels@CTexture@@QBEJXZ
+EQ	EQ	009f9d80	b,c	pickany	44	44	n	n	?GetPixelFormat@CTexture@@QBE?AVCPixelFormat@@XZ
+EQ	EQ	009f9e80	b,c	pickany	82	82	n	n	?GetLevelByteLength@CTexture@@QBEJJ@Z

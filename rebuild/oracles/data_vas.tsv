@@ -2294,8 +2294,7 @@ va	section	kind	evidence
 0x0129BA20	.rdata	vftable	RTTI .?AVCVertexBufferWin32@@
 0x0129BA38	.rdata	vftable	RTTI .?AVCFontManager@@
 0x0129BA3C	.rdata	bound	?DELTA_NOTIONAL_ZERO@@3MB (witness 0040ed10)
-0x0129BA40	.rdata	bound	?g_PixelFormatTable@@3PAUCPixelFormatInfo@@A (witness 009c02d0)
-0x0129BA48	.rdata	bound	?g_bitDepthTable@@3PAHA (witness 009be530)
+0x0129BA48	.rdata	bound	?g_pixFmtTable@@3PAUPixFmtEntry@@A (witness 009e3800)
 0x0129C0E0	.rdata	vftable	RTTI .?AVCMaintainedEvent@@
 0x0129C0EC	.rdata	vftable	RTTI .?AVCJoystick@@
 0x0129C158	.rdata	vftable	RTTI .?AVCSymbolMap@@
@@ -5123,7 +5122,7 @@ va	section	kind	evidence
 0x013B862C	.data	bound	?g_ScreenshotCount@@3JA (witness 00435530)
 0x013B8630	.data	bound	?GForceRenderFramesPerSec@@3JA (witness 00418289)
 0x013B8634	.data	bound	?GStartVTuneDisabled@@3_NA (witness 00402510)
-0x013B8636	.data	bound	?g_bResetUIDsOnLoad@@3_NA (witness 004caa00)
+0x013B8636	.data	bound	?GResetThingUIDs@@3_NA (witness 004caa00)
 0x013B8637	.data	bound	?g_displaySwitch_13b8637@@3EA (witness 0082d810)
 0x013B8638	.data	bound	?g_displayMode_13b8638@@3JA (witness 0082d810)
 0x013B863C	.data	bound	?g_displaySwitch_13b863c@@3EA (witness 0082d810)

@@ -63,7 +63,6 @@ typedef std::map<CCharString, GossipStrings> GossipMap;
 GossipMap CTCAIScratchpad::Gossip;
 GossipMap CTCAIScratchpad::GossipVillages;
 GossipMap CTCAIScratchpad::GossipFactions;
-bool CCharString::operator<(const CCharString&) const { abort(); return false; }
 namespace std {
 template<> GossipStrings& map<CCharString,GossipStrings>::operator[](const CCharString&)
 {

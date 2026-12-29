@@ -7,6 +7,8 @@
 //   header exists for CAttackPatternDef, so the row keeps its own (pre-existing) model of the class, now with the Ego_r.pdb
 //   member AttackPattern (vector<long>, Ego_r +0x40 = retail +0x3C after the 4-byte-shorter retail def base) and the PDB's
 //   virtual override ?Transfer@CAttackPatternDef@@UAEXAAVCPersistContext@@@Z (Ego_r / FableWin).
+// Size mode: 0x0046C284 is no multiple of 16, so the file was compiled for size (VC7.1 puts a function compiled for speed on a multiple of 16).
+#pragma optimize("s", on)
 #define FABLE_RETAIL_DEF_CLASS_BASE
 #include "engine/CParentDefClassBase.h"
 #include "stlport/fable_containers.h"

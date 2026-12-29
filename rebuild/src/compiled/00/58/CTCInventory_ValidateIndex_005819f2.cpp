@@ -17,6 +17,8 @@
 // NF94 (q11291): the +0xC object is CPlayer::PlayerInterface (engine/CPlayer.h) and 0x00445950 is Ego_r.pdb + FableWin.pdb
 //   ?GetNumberOfQuickAccessItemButtons@CGamePlayerInterface@@QBEJXZ (engine/CGamePlayerInterface.h QUICKACCESSBUTTONS); the row-local
 //   CItemList::GetCount / CPlayer models are replaced by the shared headers.
+// Size mode: 0x005819F2 is no multiple of 16, so the file was compiled for size (VC7.1 puts a function compiled for speed on a multiple of 16).
+#pragma optimize("s", on)
 #define FABLE_RETAIL_CGAMEPLAYERINTERFACE
 #define FABLE_RETAIL_CGAMEPLAYERINTERFACE_QUICKACCESSBUTTONS
 #include "engine/CGamePlayerInterface.h"

@@ -9,6 +9,8 @@
 //   RTTI-placed name is defined.
 // Header: engine header engine/CActionUseDef.h does not declare Copy / operator= in any landed prelude tried (header debt); a local
 //   class over its RTTI direct base CSubDefClassBase engine/CSubDefClassBase.h.
+// Size mode: 0x00453899 is no multiple of 16, so the file was compiled for size (VC7.1 puts a function compiled for speed on a multiple of 16).
+#pragma optimize("s", on)
 #define FABLE_RETAIL_DEF_CLASS_BASE
 #include "rebuild_abi.h"
 #include "engine/CSubDefClassBase.h"

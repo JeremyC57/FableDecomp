@@ -7,6 +7,8 @@
 // Shared headers (DEF60 2026-12-08, run idle; was a row-local CTCIdleScheduler and an empty ETCInterfaceType with the value as a cast):
 //   engine/CTCIdleScheduler.h declares the virtual and the inline StatGetInterfaceType() (TCI_IDLE_SCHEDULER, engine/ETCInterfaceType.h = 211);
 //   the body returns it as the landed 0x004DA959 CTCActionUseBase::GetInterfaceType does.
+// Size mode: 0x004E1566 is no multiple of 16, so the file was compiled for size (VC7.1 puts a function compiled for speed on a multiple of 16).
+#pragma optimize("s", on)
 #define FABLE_RETAIL_CTCBASE
 #define FABLE_RETAIL_DEF_CLASS_BASE
 #include "engine/ETCInterfaceType.h"

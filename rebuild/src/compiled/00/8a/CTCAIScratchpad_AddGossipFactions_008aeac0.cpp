@@ -1,5 +1,11 @@
 // Leaf: ?AddGossipFactions@CTCAIScratchpad@@SIXVCCharString@@@Z
 #define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_CCHARSTRING_LESS_INLINE            // the map's _M_find (0x008AC200) has CCharString::operator< expanded and calls 0x00429950
+#define FABLE_RETAIL_CBASICSTRING_LESS_BODY
+// Inline-budget: FABLE_RETAIL_CCHARSTRING_FORCEINLINE_LESS -- one site, std::less<CCharString>::operator() (size code, 0x0042AAB3, 41 bytes with
+//   the comparison expanded); without it this unit writes a 16-byte copy that calls CCharString::operator<.
+#define FABLE_RETAIL_STLP_LESS_CCHARSTRING_SIZE_BODY
+#define FABLE_RETAIL_CCHARSTRING_FORCEINLINE_LESS
 #define FABLE_RETAIL_STLP_VECTOR_C
 #define FABLE_RETAIL_STLP_VECTOR_CLEAR_DECL
 #define FABLE_RETAIL_STLP_VECTOR_ALLOCATE_COPY_DECL
@@ -23,12 +29,19 @@
 #include "engine/CTCAIScratchpad.h"
 
 
+// The destroy range 0x00414E00 is speed code in Fable.exe, operator= below is size code: this body stands above the size pragma.
+namespace std {
+template<> inline void __fastcall _Destroy(CCharString* first, CCharString* last)
+{
+    for (; first != last; ++first)
+        _Destroy(first);
+}
+}
 #pragma optimize("y", off)
 #pragma optimize("s", on)
 
 namespace std {
 
-template<> inline void __fastcall _Destroy(CCharString* first, CCharString* last) { for (; first != last; ++first) _Destroy(first); }
 
 template<class I, class O>
 FABLE_FORCEINLINE O copy(I first, I last, O out)

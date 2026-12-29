@@ -6,6 +6,8 @@
 // Identity (namepass 2026-10-26): static init call 0x122081c registers this GetName with Alloc 0x90265a (pushed before it); Alloc 0x90265a -> ctor 0x9004e0 stores (last) the vtable of CAIStateGroup_BalverineCornered at this+0; literal "SG_BALVERINE_CORNERED"; PDB name set ?GetName@CAIStateGroup_BalverineCornered@@SI?AVCCharString@@XZ and ?Alloc@CAIStateGroup_BalverineCornered@@SIPAVCAIStateGroupBase@@XZ.
 // Callee: CCharString(const char*, long) 0x0099EBF0 = PDB ??0CCharString@@QAE@PBDJ@Z (was the invented
 //   FableCharStringResult_008fde52::build).
+// Size mode: 0x008FDE52 is no multiple of 16, so the file was compiled for size (VC7.1 puts a function compiled for speed on a multiple of 16).
+#pragma optimize("s", on)
 #define CAIStateGroup_BalverineCornered CAIStateGroup_BalverineCorneredLayout
 #include "engine/CAIStateGroup_BalverineCornered.h"
 #undef CAIStateGroup_BalverineCornered

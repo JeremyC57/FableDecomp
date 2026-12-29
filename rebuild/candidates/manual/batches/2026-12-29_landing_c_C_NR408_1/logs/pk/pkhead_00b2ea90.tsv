@@ -1,0 +1,5 @@
+# leaf ?clear@?$_List_base@V?$CCountedPointer@VCCompositeSurfaceCache@@@@V?$allocator@V?$CCountedPointer@VCCompositeSurfaceCache@@@@@std@@@std@@QAEXXZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	18	-	n	n	?deallocate@?$allocator@U?$_List_node@V?$CCountedPointer@VCCompositeSurfaceCache@@@@@std@@@std@@QAEXPAU?$_List_node@V?$CCountedPointer@VCCompositeSurfaceCache@@@@@2@I@Z
+EQ	EQ	00b2e870	b,c	pickany	53	53	n	n	??1?$CCountedPointer@VCCompositeSurfaceCache@@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	73	-	n	n	??_G?$CCountedPointer@VCCompositeSurfaceCache@@@@QAEPAXI@Z
+NOADDR	NOADDR	-	-	pickany	55	-	n	n	??$_Destroy@V?$CCountedPointer@VCCompositeSurfaceCache@@@@@std@@YAXPAV?$CCountedPointer@VCCompositeSurfaceCache@@@@@Z

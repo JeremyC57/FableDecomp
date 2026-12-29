@@ -6,6 +6,8 @@
 // Identity (namepass 2026-10-26): static init call 0x1220a24 registers this GetName with Alloc 0x902620 (pushed before it); Alloc 0x902620 stores the vtable of CAIStateGroup_EarthTroll into the new object; literal "SG_EARTH_TROLL"; PDB name set ?GetName@CAIStateGroup_EarthTroll@@SI?AVCCharString@@XZ and ?Alloc@CAIStateGroup_EarthTroll@@SIPAVCAIStateGroupBase@@XZ.
 // Callee: CCharString(const char*, long) 0x0099EBF0 = PDB ??0CCharString@@QAE@PBDJ@Z (was the invented
 //   FableCharStringResult_008fddbd::build).
+// Size mode: 0x008FDDBD is no multiple of 16, so the file was compiled for size (VC7.1 puts a function compiled for speed on a multiple of 16).
+#pragma optimize("s", on)
 #define CAIStateGroup_EarthTroll CAIStateGroup_EarthTrollLayout
 #include "engine/CAIStateGroup_EarthTroll.h"
 #undef CAIStateGroup_EarthTroll

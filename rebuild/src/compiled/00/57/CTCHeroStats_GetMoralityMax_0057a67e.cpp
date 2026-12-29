@@ -7,6 +7,8 @@
 // Name fix (agentNF8 2026-11-11): was the free `long __fastcall CTCHeroStats__GetMoralityMax(CTCHeroStats*)` with an invented
 // `CTCHeroStats_GetHelper` callee and raw offsets; now the PDB member on the shared headers, binding
 // ?GetDefinitionManager@CTCBase@@IBEABVCGameDefinitionManager@@XZ. See RENAMES.tsv.
+// Size mode: 0x0057A67E is no multiple of 16, so the file was compiled for size (VC7.1 puts a function compiled for speed on a multiple of 16).
+#pragma optimize("s", on)
 #define FABLE_RETAIL_CTCBASE
 #define FABLE_RETAIL_CTCHEROSTATS
 #define FABLE_RETAIL_CGAMEDEFINITIONMANAGER_PEEKHEROSTATSDEF

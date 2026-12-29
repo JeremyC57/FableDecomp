@@ -1,0 +1,17 @@
+orphan check: 13 symbols to census (--symbols)
+orphan check: 123 landed candidate objects
+orphan check: preprocessor cache 94 hits, 53 preprocessed, 25 hits repeated in full, 0 differ
+orphan check: symbol cache 123 hits (24 of them thin rows read from their unit), 0 compiled ($S/orphan_cache)
+  ?FindFirstMap@C3DMeshFileMaterialChunk@@QAE?AV?$CCountedPointer@VC3DMeshFileMapChunk@@@@XZ: 0 landed objects define or reference it, 0 not cleared
+  ?FindFirstMap@C3DMeshFileMaterialChunk@@QBE?AV?$CCountedPointer@$$CBVC3DMeshFileMapChunk@@@@XZ: 2 landed objects define or reference it, 2 not cleared
+  ?FindFirstObject@C3DAnimFileRootChunk@@QBE?AV?$CCountedPointer@$$CBVC3DAnimFileObjectChunk@@@@XZ: 1 landed objects define or reference it, 1 not cleared
+  ?FindFirstPrimitive@C3DMeshFileSubMeshChunk@@QBE?AV?$CCountedPointer@$$CBVC3DMeshFilePrimitiveChunk@@@@XZ: 1 landed objects define or reference it, 1 not cleared
+  ?FindFirstTriangles@C3DMeshFilePrimitiveChunk@@QBE?AV?$CCountedPointer@$$CBVC3DMeshFileTrianglesChunk@@@@XZ: 1 landed objects define or reference it, 1 not cleared
+  ?FindNextMap@C3DMeshFileMaterialChunk@@QAE?AV?$CCountedPointer@VC3DMeshFileMapChunk@@@@ABV?$CCountedPointer@$$CBVC3DMeshFileMapChunk@@@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?FindNextMap@C3DMeshFileMaterialChunk@@QBE?AV?$CCountedPointer@$$CBVC3DMeshFileMapChunk@@@@ABV2@@Z: 2 landed objects define or reference it, 2 not cleared
+  ?FindNextPrimitive@C3DMeshFileSubMeshChunk@@QBE?AV?$CCountedPointer@$$CBVC3DMeshFilePrimitiveChunk@@@@ABV2@@Z: 1 landed objects define or reference it, 1 not cleared
+  ?FindNextTriangles@C3DMeshFilePrimitiveChunk@@QBE?AV?$CCountedPointer@$$CBVC3DMeshFileTrianglesChunk@@@@ABV2@@Z: 1 landed objects define or reference it, 1 not cleared
+  ?GetCount@C3DMeshFileTrianglesChunk@@QBEKXZ: 4 landed objects define or reference it, 4 not cleared
+  ?GetCount@C3DMeshFileVerticesChunk@@QBEKXZ: 3 landed objects define or reference it, 3 not cleared
+  ?GetMap@C3DMeshFileMaterialChunk@@QAE?AV?$CCountedPointer@VC3DMeshFileMapChunk@@@@W4EMaterialMapType@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?PeekVertices@C3DMeshFilePrimitiveChunk@@QBE?AV?$CCountedPointer@$$CBVC3DMeshFileVerticesChunk@@@@XZ: 3 landed objects define or reference it, 3 not cleared

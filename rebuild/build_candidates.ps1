@@ -247351,7 +247351,7 @@ $catalog = @(
         Module = 'std::vector<CCharString>'
         Source = '00/43/stdvectorCCharString_operator_00432ee9.cpp'
         TestSource = '00/43/stdvectorCCharString_operator_00432ee9_test.cpp'
-        CompilerFlags = '/O2 /Oy /W3 /Gr'
+        CompilerFlags = '/O2 /Oy /W3'
         PassPattern = '00432ee9_TEST PASS'
     }
     [pscustomobject]@{
@@ -276667,7 +276667,7 @@ $catalog = @(
         Module = 'std::vector<NSpeechGainManager::CDialogueLayerDef>'
         Source = '00/46/STLvectorNSpeechGainManagerCDialogueLayerDef_operator_00466281.cpp'
         TestSource = '00/46/STLvectorNSpeechGainManagerCDialogueLayerDef_operator_00466281_test.cpp'
-        CompilerFlags = '/O2 /Oy /W3 /O1 /Oy-'
+        CompilerFlags = '/O2 /Oy /W3'
         PassPattern = '00466281_TEST PASS'
     }
     [pscustomobject]@{

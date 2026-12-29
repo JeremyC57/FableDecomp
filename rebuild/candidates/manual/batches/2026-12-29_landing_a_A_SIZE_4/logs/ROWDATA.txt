@@ -1,0 +1,1 @@
+ROWDATA A_SIZE_4: 207 rows read, 150 things compared, 0 rows differ, 0 not read, 0 without an object, 0 library rows left out

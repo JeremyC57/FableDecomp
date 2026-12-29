@@ -12,6 +12,8 @@
 // Callee: std::sort<pair<unsigned long,CSoundPair>*, CKeyPairCompareLess<unsigned long,CSoundPair> > @ 0x00470CF1 (STLport,
 //   __fastcall: first in ecx, last in edx, the empty comparator by value on the stack, `ret 4`).
 // Shape: `xor eax,eax ; mov al,[esi+0Ch] ; push eax` is the by-value copy of the one-byte empty comparator.
+// Size mode: 0x00470CD8 is no multiple of 16, so the file was compiled for size (VC7.1 puts a function compiled for speed on a multiple of 16).
+#pragma optimize("s", on)
 class CSoundPair {                                          // Ego_r.pdb, 8 bytes (a class: mangled V)
 public:
     long FirstSound;                                        // +0x0

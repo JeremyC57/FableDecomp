@@ -8,6 +8,8 @@
 //   C0066e73d::M (catalog label _global::SetMemberConst_0066e73d, propagated across byte-identical setters).
 // Header: engine/NHeroInformationScreens_CManager.h with _LAYOUT + _REGIONLOAD (Close declared; Open at +0x34, the member name descriptive:
 //   neither PDB gives the layout).
+// Size mode: 0x0066E73D is no multiple of 16, so the file was compiled for size (VC7.1 puts a function compiled for speed on a multiple of 16).
+#pragma optimize("s", on)
 #define FABLE_RETAIL_NHEROINFORMATIONSCREENS_CMANAGER
 #define FABLE_RETAIL_NHEROINFORMATIONSCREENS_CMANAGER_LAYOUT
 #define FABLE_RETAIL_NHEROINFORMATIONSCREENS_CMANAGER_REGIONLOAD

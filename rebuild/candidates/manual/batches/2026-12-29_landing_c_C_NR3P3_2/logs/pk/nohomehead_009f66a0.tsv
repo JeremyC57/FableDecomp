@@ -1,0 +1,10 @@
+??$_Construct@VCInputEvent@@V1@@std@@YAXPAVCInputEvent@@ABV1@@Z
+??$__uninitialized_copy@PBVCInputEvent@@PAV1@@std@@YAPAVCInputEvent@@PBV1@0PAV1@ABU__false_type@0@@Z
+??0?$_STLP_alloc_proxy@VCInputEvent@@@std@@QAE@ABV?$allocator@VCInputEvent@@@1@PAVCInputEvent@@@Z
+??0?$_Vector_base@VCInputEvent@@@std@@QAE@IABV?$allocator@VCInputEvent@@@1@@Z
+??0?$allocator@VCInputEvent@@@std@@QAE@ABV01@@Z
+??0?$allocator@VCInputEvent@@@std@@QAE@XZ
+??0__false_type@std@@QAE@XZ
+?allocate@?$allocator@VCInputEvent@@@std@@QAEPAVCInputEvent@@I@Z
+?get_allocator@?$vector@VCInputEvent@@@std@@QBE?AV?$allocator@VCInputEvent@@@2@XZ
+?size@?$vector@VCInputEvent@@@std@@QBEIXZ

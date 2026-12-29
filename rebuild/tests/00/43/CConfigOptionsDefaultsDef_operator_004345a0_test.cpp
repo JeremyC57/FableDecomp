@@ -1,147 +1,67 @@
-// Behaviour test for CConfigOptionsDefaultsDef::operator= (0x004345A0): the inlined CDefClassBase chain
-// (root operator= spy, manager/index words, the three flag bits, instantiation name, sub-def vector map
-// spy) and the fourteen config words; checks *this returns and the bit fields are copied bit by bit.
-#include "fable_compiler.h"
-#include <cstdio>
-#ifndef _MSC_VER
-#define __forceinline inline
-#endif
+// Behaviour test for 0x004345A0 CConfigOptionsDefaultsDef::operator=(const CConfigOptionsDefaultsDef&), linked with the row object. Two images of the object are filled with different bytes and
+// assigned: every byte of the target is compared, so a member that is left out, crossed or written too wide shows. The operator= of CResource 0x00431F60 and of
+// the vector of SubDefInfoMap 0x00431F90 are stubs that record their two sides and copy nothing.
+#include <stdio.h>
+#include <string.h>
 
-static int g_order[4];
-static int g_calls = 0;
+class CDefClassBase { public: class CSubDefInfo; };
+class CCharString;
+namespace std {
+template <class A, class B> struct pair;
+template <class T> class allocator;
+template <class T, class A = allocator<T> > class vector { public: vector& operator=(const vector& other); };
+}
+class CResource { public: CResource& operator=(const CResource& other); };
+class CConfigOptionsDefaultsDef { public: CConfigOptionsDefaultsDef& operator=(const CConfigOptionsDefaultsDef& other); unsigned char Bytes[0x74]; };
 
-#pragma pack(push, 1)
-struct CDefRootBase {
-    virtual void v00() {}
-    unsigned long m_words[6];
-    CDefRootBase& operator=(const CDefRootBase& other)
-    { for (int i = 0; i < 6; ++i) m_words[i] = other.m_words[i]; g_order[g_calls++] = 1; return *this; }
-};
-class CDefinitionManager;
-class CDefClassBase : public CDefRootBase { public:
-    CDefinitionManager* PDefManager;
-    unsigned long GlobalIndex;
-    unsigned char Setup : 1;
-    unsigned char Template : 1;
-    unsigned char DefaultValsApplied : 1;
-    FABLE_FORCEINLINE CDefClassBase& operator=(const CDefClassBase& other)
-    {
-        CDefRootBase::operator=(other);
-        PDefManager = other.PDefManager;
-        GlobalIndex = other.GlobalIndex;
-        Setup = other.Setup;
-        Template = other.Template;
-        DefaultValsApplied = other.DefaultValsApplied;
-        return *this;
-    }
-};
-#pragma pack(pop)
-
-template<class T> struct CRetailVector {
-    T* m_first; T* m_last; T* m_end;
-    CRetailVector& operator=(const CRetailVector& o)
-    { m_first = o.m_first; m_last = o.m_last; m_end = o.m_end; g_order[g_calls++] = 2; return *this; }
-};
-struct CKeyPairCompareLess {};
-template<class K, class V> class CVectorMap { public:
-    CRetailVector<V>    m_vector;
-    CKeyPairCompareLess m_compare;
-    bool                m_sorted;
-    FABLE_FORCEINLINE CVectorMap& operator=(const CVectorMap& other)
-    {
-        m_vector = other.m_vector;
-        m_compare = other.m_compare;
-        m_sorted = other.m_sorted;
-        return *this;
-    }
-};
-class CDefString { public: long TablePos; };
-struct CSubDefInfo { long m_key; };
-
-#pragma pack(push, 1)
-class CParentDefClassBase : public CDefClassBase { public:
-    CDefString                             InstantiationName;
-    CVectorMap<unsigned long, CSubDefInfo> SubDefInfoMap;
-    FABLE_FORCEINLINE CParentDefClassBase& operator=(const CParentDefClassBase& other)
-    {
-        CDefClassBase::operator=(other);
-        InstantiationName = other.InstantiationName;
-        SubDefInfoMap = other.SubDefInfoMap;
-        return *this;
-    }
-};
-#pragma pack(pop)
-
-class CConfigOptionsDefaultsDef : public CParentDefClassBase { public:
-    unsigned long Antialiasing;
-    long  ResolutionWidth;
-    long  ResolutionHeight;
-    long  BitDepth;
-    long  MinResolutionWidth;
-    long  MinResolutionHeight;
-    float TextureDetail;
-    float MaxTextureDetail;
-    float ShadowDetail;
-    float MaxShadowDetail;
-    float MeshDetail;
-    float MaxMeshDetail;
-    float EffectsDetail;
-    float MaxEffectsDetail;
-    CConfigOptionsDefaultsDef& operator=(const CConfigOptionsDefaultsDef& other);
-};
-
-CConfigOptionsDefaultsDef& CConfigOptionsDefaultsDef::operator=(const CConfigOptionsDefaultsDef& other)
+enum { SIZE = 0x74 };
+static unsigned char g_to[SIZE + 8], g_from[SIZE + 8], g_was[SIZE + 8];
+static int g_order = 0, g_base = 0, g_map = 0, g_words = 0, g_wrong = 0;
+CResource& CResource::operator=(const CResource& other)
 {
-    CParentDefClassBase::operator=(other);
-    Antialiasing = other.Antialiasing;
-    ResolutionWidth = other.ResolutionWidth;
-    ResolutionHeight = other.ResolutionHeight;
-    BitDepth = other.BitDepth;
-    MinResolutionWidth = other.MinResolutionWidth;
-    MinResolutionHeight = other.MinResolutionHeight;
-    TextureDetail = other.TextureDetail;
-    MaxTextureDetail = other.MaxTextureDetail;
-    ShadowDetail = other.ShadowDetail;
-    MaxShadowDetail = other.MaxShadowDetail;
-    MeshDetail = other.MeshDetail;
-    MaxMeshDetail = other.MaxMeshDetail;
-    EffectsDetail = other.EffectsDetail;
-    MaxEffectsDetail = other.MaxEffectsDetail;
+    g_base = ++g_order; if ((void*)this != g_to || (const void*)&other != g_from) ++g_wrong;
     return *this;
+}
+namespace std {
+template <class T, class A> vector<T, A>& vector<T, A>::operator=(const vector& other)
+{
+    int at = (unsigned char*)this - g_to;
+    if ((const unsigned char*)&other - g_from != at) ++g_wrong;
+    ++g_order; if (at == 0x29) g_map = g_order; else if (at == 0x3c) g_words = g_order; else ++g_wrong;
+    return *this;
+}
+template class vector<pair<unsigned long, CDefClassBase::CSubDefInfo>, allocator<pair<unsigned long, CDefClassBase::CSubDefInfo> > >;
+}
+
+static bool Copied(int at)
+{
+    if (at >= 0x1c && at < 0x24) return true;                       // PDefManager, GlobalIndex
+    if (at >= 0x25 && at < 0x29) return true;                       // InstantiationName
+    if (at == 0x36) return true;                                    // the flag of SubDefInfoMap
+    return at >= 0x3c;                                              // the defaults
+}
+
+static int Assign(unsigned int seed)
+{
+    int i, bad = 0;
+    for (i = 0; i < SIZE + 8; ++i) { seed = seed * 1103515245u + 12345u; g_was[i] = g_to[i] = (unsigned char)(seed >> 16); g_from[i] = (unsigned char)((seed >> 16) ^ 0xFF ^ ((seed >> 24) & 0x5A)); }
+    g_order = g_base = g_map = g_words = g_wrong = 0;
+    CConfigOptionsDefaultsDef& back = (*(CConfigOptionsDefaultsDef*)g_to = *(const CConfigOptionsDefaultsDef*)g_from);
+    if ((void*)&back != g_to) bad |= 1;
+    if (g_wrong || g_order != 2 || g_base != 1 || g_map != 2 || g_words != 0) bad |= 2;
+    for (i = 0; i < SIZE + 8; ++i) {
+        unsigned char want = i < SIZE && Copied(i) ? g_from[i] : g_was[i];
+        if (i == 0x24) want = (unsigned char)((g_was[i] & ~7) | (g_from[i] & 7));       // Setup, Template and DefaultValsApplied; the other five bits stay
+        if (g_to[i] != want) { if (!bad) printf("byte +0x%x\n", i); bad |= 4; }
+    }
+    return bad;
 }
 
 int main()
 {
-    static CSubDefInfo sub[2];
-    CConfigOptionsDefaultsDef a, b;
-    int i;
-    for (i = 0; i < 6; ++i) { a.m_words[i] = 0; b.m_words[i] = 0x10 + i; }
-    a.PDefManager = 0; b.PDefManager = (CDefinitionManager*)&b;
-    a.GlobalIndex = 0; b.GlobalIndex = 42;
-    a.Setup = 0; a.Template = 1; a.DefaultValsApplied = 0;
-    b.Setup = 1; b.Template = 0; b.DefaultValsApplied = 1;
-    a.InstantiationName.TablePos = 0; b.InstantiationName.TablePos = -5;
-    a.SubDefInfoMap.m_vector.m_first = a.SubDefInfoMap.m_vector.m_last = a.SubDefInfoMap.m_vector.m_end = 0;
-    a.SubDefInfoMap.m_sorted = false;
-    b.SubDefInfoMap.m_vector.m_first = sub; b.SubDefInfoMap.m_vector.m_last = sub + 2; b.SubDefInfoMap.m_vector.m_end = sub + 2;
-    b.SubDefInfoMap.m_sorted = true;
-    a.Antialiasing = 0; b.Antialiasing = 4;
-    long* la[] = { &a.ResolutionWidth, &a.ResolutionHeight, &a.BitDepth, &a.MinResolutionWidth, &a.MinResolutionHeight };
-    long* lb[] = { &b.ResolutionWidth, &b.ResolutionHeight, &b.BitDepth, &b.MinResolutionWidth, &b.MinResolutionHeight };
-    for (i = 0; i < 5; ++i) { *la[i] = 0; *lb[i] = 640 + i; }
-    float* fa[] = { &a.TextureDetail, &a.MaxTextureDetail, &a.ShadowDetail, &a.MaxShadowDetail, &a.MeshDetail, &a.MaxMeshDetail, &a.EffectsDetail, &a.MaxEffectsDetail };
-    float* fb[] = { &b.TextureDetail, &b.MaxTextureDetail, &b.ShadowDetail, &b.MaxShadowDetail, &b.MeshDetail, &b.MaxMeshDetail, &b.EffectsDetail, &b.MaxEffectsDetail };
-    for (i = 0; i < 8; ++i) { *fa[i] = 0.0f; *fb[i] = 0.125f * (float)(i + 1); }
-    CConfigOptionsDefaultsDef& r = (a = b);
-    bool ok = (&r == &a) && g_calls == 2 && g_order[0] == 1 && g_order[1] == 2;
-    for (i = 0; i < 6; ++i) if (a.m_words[i] != (unsigned long)(0x10 + i)) ok = false;
-    if (a.PDefManager != (CDefinitionManager*)&b || a.GlobalIndex != 42 || a.Setup != 1 || a.Template != 0 || a.DefaultValsApplied != 1
-        || a.InstantiationName.TablePos != -5 || a.SubDefInfoMap.m_vector.m_first != sub || a.SubDefInfoMap.m_vector.m_end != sub + 2
-        || !a.SubDefInfoMap.m_sorted || a.Antialiasing != 4)
-        ok = false;
-    for (i = 0; i < 5; ++i) if (*la[i] != 640 + i) ok = false;
-    for (i = 0; i < 8; ++i) if (*fa[i] != 0.125f * (float)(i + 1)) ok = false;
-    if (!ok) { std::printf("004345a0_TEST FAIL\n"); return 1; }
-    std::printf("004345a0_TEST PASS\n");
+    int bad = 0; unsigned int i;
+    for (i = 1; i <= 40; ++i) bad |= Assign(i * 7919u);
+    if (bad) { printf("004345a0_TEST FAIL %d\n", bad); return 1; }
+    printf("004345a0_TEST PASS\n");
     return 0;
 }

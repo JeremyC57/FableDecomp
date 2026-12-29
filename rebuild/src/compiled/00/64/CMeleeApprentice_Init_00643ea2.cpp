@@ -5,6 +5,8 @@
 // Name (CX1, link-first group 1): Ego_r.pdb 0x00686D8C + FableWin.pdb 0x020E0BB0 ?ForceToBeNotCentered@CDrawMiniMap@NPlayerGui@@QAEXXZ; the
 //   retail run GetRingAlpha 0x00643E52, UpdateMarkers 0x00643E9A, this row, CDrawAutoPickups::Update 0x00643EB1, CDrawQuestInfo::DrawBox
 //   0x00643EB2 is the Ego_r run 0x00686D3C, 0x00686D84, 0x00686D8C, 0x00686D96, 0x00686D97. Defines of the same-class row 0x00643DE5.
+// Size mode: 0x00643EA2 is no multiple of 16, so the file was compiled for size (VC7.1 puts a function compiled for speed on a multiple of 16).
+#pragma optimize("s", on)
 #define FABLE_RETAIL_DEF_CLASS_BASE
 #define FABLE_RETAIL_CENGINEPERSISTENTPRIMITIVEBASE
 #define FABLE_RETAIL_NPLAYERGUI_CDRAWBASE_VSLOTS

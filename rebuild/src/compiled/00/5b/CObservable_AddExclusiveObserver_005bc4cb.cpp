@@ -6,6 +6,8 @@
 //   member), the member GetBuildingThing 0x005BC4C4 reads. Its caller 0x00773B20 passes the shop thing through the trade inventory.
 //   Now the member on the shared engine/NInventory_CTCInventoryBase.h (FABLE_RETAIL_CTCINVENTORYBASE_SETBUILDINGTHING, declaration only).
 //   Was a free __fastcall stand-in over a row-local pad struct with a propagated CObservable label, a spelling another row also defined.
+// Size mode: 0x005BC4CB is no multiple of 16, so the file was compiled for size (VC7.1 puts a function compiled for speed on a multiple of 16).
+#pragma optimize("s", on)
 #define FABLE_RETAIL_CCHARSTRING
 #define FABLE_RETAIL_CWIDESTRING
 #define FABLE_RETAIL_CTCBASE

@@ -1,16 +1,24 @@
-#pragma optimize("s",on)
-// Leaf: ?ScalarDeletingDestructor_004dbee7@T@@QAEPAXI@Z
-// Name: ScalarDeletingDestructor_004dbee7 is a generated link-only stand-in (owner 2026-12-21, EXTRA_RULES "generated link-only stand-in names"): there was
-//   insufficient naming evidence for this address (no PDB name set, symbol map, RTTI, string or SDK name), so it takes
-//   <stem>_<address>; the stem (ScalarDeletingDestructor) says what the body does. descriptive_names.tsv basis generated:link-only:dtor-shape; later evidence replaces it.
-//   Deleting destructor; no reference found by gtable.py; class not determinable.
-//   The class token T is a pre-existing stand-in, kept because renaming it would move other symbols.
-// vector deleting destructor whose deallocator is the engine free helper (0x00bfe9bc),
-// cleaned with `pop ecx` (size peephole). __fastcall this=ecx, flags=stack (ret 4).
-struct T { void Dtor_004d799a(); void* ScalarDeletingDestructor_004dbee7(unsigned flags); };
-void operator delete(void*);
-void* T::ScalarDeletingDestructor_004dbee7(unsigned flags) {
-    this->Dtor_004d799a();
-    if (flags & 1) operator delete(this);
-    return this;
+// CCountedPointer<CTCLightningNode::CLightningBranch>::`scalar deleting destructor'(unsigned int flags) -- runs the destructor (inline: it calls ReleaseData 0x004D799A), frees `this` with operator delete 0x00BFE9BC when bit 0 of the flags is set, returns `this`
+// Leaf: ??_G?$CCountedPointer@VCLightningBranch@CTCLightningNode@@@@QAEPAXI@Z
+// Retail: Fable.exe (TLC, VC7.1) @ 0x004DBEE7.
+// Name: one PDB name set (FableWin.pdb); the class is the one of the shared header.
+#pragma optimize("s", on)
+void operator delete(void* p);
+#define FABLE_RETAIL_CCOUNTEDPOINTER_RELEASEDATA_DECL_ONLY
+#define FABLE_RETAIL_CCOUNTEDPOINTER_RELEASEDATA
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_CCLASS
+#define FABLE_RETAIL_DEF_CLASS_BASE
+#define FABLE_RETAIL_CTCBASE
+#define FABLE_RETAIL_CTHING
+#define FABLE_RETAIL_CINTELLIGENTPOINTER
+#define FABLE_RETAIL_CTCLIGHTNINGNODE_FRAMEUPDATE
+#define FABLE_RETAIL_CTCLIGHTNINGNODE_BRANCH_DTOR_DECL
+#include "engine/CCountedPointer.h"
+#include "engine/CThing.h"
+#include "engine/CTCLightningNode.h"
+typedef CCountedPointer<CTCLightningNode::CLightningBranch> PLightningBranch;
+// Fidelity: scaffolding, not retail; never called, its `delete` makes the compiler write the deleting destructor.
+namespace {
+void DeleteOne_004dbee7(PLightningBranch* p) { delete p; }
 }

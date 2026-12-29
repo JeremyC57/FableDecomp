@@ -1,0 +1,10 @@
+??0?$CArray@V?$CArray@J@@@@QAE@XZ
+??0?$CArray@VCEnginePrimitiveHandle@@@@QAE@XZ
+??0C3DVector@@QAE@XZ
+??0CDecal@NParticleEngine@@QAE@XZ
+??0CRightHandedSet@@QAE@XZ
+??0iterator@?$CRetailList@PAVCDecal@NParticleEngine@@@NParticleEngine@@QAE@PAU?$SListNode@PAVCDecal@NParticleEngine@@@2@@Z
+?_M_create_node@?$CRetailList@PAVCDecal@NParticleEngine@@@NParticleEngine@@QAEPAU?$SListNode@PAVCDecal@NParticleEngine@@@2@ABQAVCDecal@2@@Z
+?end@?$CRetailList@PAVCDecal@NParticleEngine@@@NParticleEngine@@QAE?AUiterator@12@XZ
+?insert@?$CRetailList@PAVCDecal@NParticleEngine@@@NParticleEngine@@QAEXUiterator@12@ABQAVCDecal@2@@Z
+?push_back@?$CRetailList@PAVCDecal@NParticleEngine@@@NParticleEngine@@QAEXABQAVCDecal@2@@Z

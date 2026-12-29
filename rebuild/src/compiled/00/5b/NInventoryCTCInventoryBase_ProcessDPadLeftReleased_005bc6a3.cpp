@@ -8,6 +8,8 @@
 // Pressed in slots 50-53, Held 54-57, Released 58-61 (A, B, X, Y) and the D-pad releases in 62-65 (Ego_r.pdb names all of
 // them ?<name>@CTCInventoryBase@NInventory@@UAEXXZ).
 // Local model: no engine header for CTCInventoryBase; only the slots matter.
+// Size mode: 0x005BC6A3 is no multiple of 16, so the file was compiled for size (VC7.1 puts a function compiled for speed on a multiple of 16).
+#pragma optimize("s", on)
 namespace NInventory {
 
 class CTCInventoryBase {

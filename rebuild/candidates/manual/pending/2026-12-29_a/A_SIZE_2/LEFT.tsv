@@ -1,0 +1,6 @@
+owner	target	X	P	reason
+004db19b	004db19b	-	?GetStatToModifyOnHit@CTCShotDefinitionDrainLife@NThingShot@@UAE_NAAW4EHeroExperienceStatCategory@@@Z	owner source has no census cache entry at HEAD (run the census for it first)
+004db1a3	004db1a3	-	?IsCreateParticleEffectOnHit@CTCShotDefinitionDrainLife@NThingShot@@MBE_NXZ	owner source has no census cache entry at HEAD (run the census for it first)
+004e55f1	004e55f1	-	?Transfer@CHeroSuitDef@@UAEXAAVCPersistContext@@@Z	owner source has no census cache entry at HEAD (run the census for it first)
+004e6248	004e6248	-	?Transfer@CIdleSchedulerDef@@UAEXAAVCPersistContext@@@Z	owner source has no census cache entry at HEAD (run the census for it first)
+004dfbc6	-	-	-	the source // Flags: line differs from the catalog CompilerFlags (/Os v ): hand

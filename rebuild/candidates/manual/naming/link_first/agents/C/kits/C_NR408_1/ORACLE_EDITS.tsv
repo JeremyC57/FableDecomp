@@ -1,0 +1,3 @@
+address	field	old	new
+004dbee7	name	_global::ScalarDeletingDtor_004dbee7	CCountedPointer<CTCLightningNode::CLightningBranch>::`scalar deleting destructor'
+00b2ec50	name	std::list<T_00b2ec50>::~list	std::list<CCountedPointer<CCompositeSurfaceCache>>::~list<CCountedPointer<CCompositeSurfaceCache>>

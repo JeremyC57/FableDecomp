@@ -1,0 +1,24 @@
+orphan check: 20 symbols to census (--symbols)
+orphan check: 47567 landed candidate objects
+orphan check: preprocessor cache 52064 hits, 100 preprocessed, 25 hits repeated in full, 0 differ
+orphan check: symbol cache 47537 hits (4597 of them thin rows read from their unit), 30 compiled ($S/orphan_cache)
+  ??$GetDef@VCEngineVideoOptionsDef@@@CDefinitionManager@@QBE_NABVCCharString@@PAV?$CDefPointer@$$CBVCEngineVideoOptionsDef@@@@@Z: 1 landed objects define or reference it, 1 not cleared
+  ??$__uninitialized_copy@PAVCUnprovenRecord_00ae6c70@@PAV1@@std@@YIPAVCUnprovenRecord_00ae6c70@@PAV1@00ABU__false_type@0@@Z: 1 landed objects define or reference it, 1 not cleared
+  ??1?$_List_base@V?$CCountedPointer@VCCompositeSurfaceCache@@@@V?$allocator@V?$CCountedPointer@VCCompositeSurfaceCache@@@@@std@@@std@@QAE@XZ: 3 landed objects define or reference it, 3 not cleared
+  ??1?$list@V?$CCountedPointer@VCCompositeSurfaceCache@@@@V?$allocator@V?$CCountedPointer@VCCompositeSurfaceCache@@@@@std@@@std@@QAE@XZ: 3 landed objects define or reference it, 3 not cleared
+  ??_G?$CCountedPointer@VCLightningBranch@CTCLightningNode@@@@QAEPAXI@Z: 3 landed objects define or reference it, 3 not cleared
+  ??_GC3DAnimFileSequenceChunk@@UAEPAXI@Z: 2 landed objects define or reference it, 2 not cleared
+  ?AllocateDecal@CParticleSystem@NParticleEngine@@QAEPAVCDecal@2@XZ: 1 landed objects define or reference it, 1 not cleared
+  ?ApplyBoneMorphScaling@C3DAnimationManager@@ABEXPBVC3DVector@@PAVCMatrix4x4@@K_N@Z: 2 landed objects define or reference it, 2 not cleared
+  ?BuildMesh@CMeshData@CPhysicsMeshInfo@@QAEXXZ: 2 landed objects define or reference it, 2 not cleared
+  ?ConstructFromLevelScript@CThing@@UAE_NPBD@Z: 11 landed objects define or reference it, 11 not cleared
+  ?Copy@CCameraManagerDef@@UAEXPBVCDefClassBase@@@Z: 1 landed objects define or reference it, 1 not cleared
+  ?Delete@CDecal@NParticleEngine@@UAEXXZ: 2 landed objects define or reference it, 2 not cleared
+  ?DisableVTuneCollection@@YIXXZ: 2 landed objects define or reference it, 2 not cleared
+  ?HasFrameUpdate@CCreatureAction_WaspQueenDie@@UBE_NXZ: 5 landed objects define or reference it, 5 not cleared
+  ?ModifyHeroStats@CHitThing@NHeroStatModifierEvent@@UBEXAAVCTCHeroStats@@@Z: 1 landed objects define or reference it, 1 not cleared
+  ?_M_clear@?$vector@VCAttackHistoryCombo@@V?$allocator@VCAttackHistoryCombo@@@std@@@std@@IAEXXZ: 2 landed objects define or reference it, 2 not cleared
+  ?_M_erase@?$_Rb_tree@JU?$pair@$$CBJVCBlendedParticleEffectSet@@@std@@U?$_Select1st@U?$pair@$$CBJVCBlendedParticleEffectSet@@@std@@@2@U?$less@J@2@V?$allocator@U?$pair@$$CBJVCBlendedParticleEffectSet@@@std@@@2@@std@@AAEXPAU?$_Rb_tree_node@U?$pair@$$CBJVCBlendedParticleEffectSet@@@std@@@2@@Z: 4 landed objects define or reference it, 4 not cleared
+  ?clear@?$_List_base@V?$CCountedPointer@VCCompositeSurfaceCache@@@@V?$allocator@V?$CCountedPointer@VCCompositeSurfaceCache@@@@@std@@@std@@QAEXXZ: 3 landed objects define or reference it, 3 not cleared
+  ?erase@?$vector@VCEngineGraphic@@V?$allocator@VCEngineGraphic@@@std@@@std@@QAEPAVCEngineGraphic@@PAV3@0@Z: 1 landed objects define or reference it, 1 not cleared
+  ?resize@?$vector@VC3DGroup2@@V?$allocator@VC3DGroup2@@@std@@@std@@QAEXI@Z: 1 landed objects define or reference it, 1 not cleared

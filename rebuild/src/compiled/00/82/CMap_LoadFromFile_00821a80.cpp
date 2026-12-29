@@ -39,7 +39,7 @@
 //    one store of size_x after the join); `++` on initialised locals stores size_x after each definition.
 //  - FITTED: the game map bounds and cell are read through GameMap-> each time (retail reloads SizeX / SizeY); the sound index
 //    bound is `>` size() (0x008220D8 / 0x00822412 `jbe`), as retail has it.
-//  - Descriptive names (found in no PDB / string / FSE source): g_bResetThingUIDsOnMapLoad 0x013B8636;
+//  - Names: GResetThingUIDs 0x013B8636 stands in all three PDBs;
 //    NGlobalConsole::NoMapCellsToLoadPerSuspend 0x01375718 is the Ego_d PUB32 name (one PDB, PLAN5 C12 pin); T of GetDef 0x0042B144 is written CDefClassBase and the sound def type CSoundThemeDef (FableWin's by-name
 //    instantiation), neither changes a byte here.
 // Same-TU donor block: rebuild/src/compiled/00/82/CMap_LoadBrushesFromFile_00821010.cpp (defines + /GS); additions marked (2055).
@@ -84,7 +84,7 @@
 #include "engine/CGlobalDef.h"
 extern "C" int __cdecl _stricmp(const char* a, const char* b);   // 0x00BFEBA8 (MSVCR71 import)
 class CEngineThemeDef;                                  // ??$GetDef@VCEngineThemeDef@@@CDefinitionManager@@QBE_NJPAV?$CDefPointer@$$CBVCEngineThemeDef@@@@@Z 0x0063F3A0
-extern bool g_bResetThingUIDsOnMapLoad;                 // 0x013B8636 (descriptive; no PDB data symbol)
+extern bool GResetThingUIDs;                 // 0x013B8636 (all three PDBs)
 namespace NGlobalConsole { extern long NoMapCellsToLoadPerSuspend; }   // 0x01375718 (Ego_d; .data 0x800)
 
 
@@ -137,7 +137,7 @@ void CMap::LoadFromFile(CAFile& file, CASuspendableProcess* psuspendable_process
         const unsigned long version = header->VersionNumber;
         if (version < 1)
             InitialisePassabilityFromThemes = true;
-        if (g_bResetThingUIDsOnMapLoad)
+        if (GResetThingUIDs)
             ThingUIDCount = 1;
         if (_stricmp(file_palette.GetThemePaletteEntry(0).ThemePaletteEntryName, "UNINITIALISED") == 0) {
             long no_themes = DefinitionManager.GetNoInstantiatedDefsOfType("ENGINE_THEME");

@@ -6,6 +6,8 @@
 // Identity (namepass 2026-10-26): static init call 0x1221654 registers this GetName with Alloc 0x901cd3 (pushed before it); Alloc 0x901cd3 stores the vtable of CAIStateGroup_BanditPlot into the new object; literal "SG_BANDIT_PLOT"; PDB name set ?GetName@CAIStateGroup_BanditPlot@@SI?AVCCharString@@XZ and ?Alloc@CAIStateGroup_BanditPlot@@SIPAVCAIStateGroupBase@@XZ.
 // Callee: CCharString(const char*, long) 0x0099EBF0 = PDB ??0CCharString@@QAE@PBDJ@Z (was the invented
 //   FableCharStringResult_008fe7dd::build).
+// Size mode: 0x008FE7DD is no multiple of 16, so the file was compiled for size (VC7.1 puts a function compiled for speed on a multiple of 16).
+#pragma optimize("s", on)
 #define CAIStateGroup_BanditPlot CAIStateGroup_BanditPlotLayout
 #include "engine/CAIStateGroup_BanditPlot.h"
 #undef CAIStateGroup_BanditPlot

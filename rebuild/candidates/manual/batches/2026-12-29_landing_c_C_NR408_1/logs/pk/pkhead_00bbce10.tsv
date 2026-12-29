@@ -1,0 +1,7 @@
+# leaf ?ClearChildPrimitive@CEngineInternalPrimitiveParticleGroup@@UAEXK@Z  source_a=yes  
+EQ	EQ	00405c10	b,c	pickany	5	5	n	n	??2@YAPAXIPAX@Z
+NOADDR	NOADDR	-	-	pickany	38	-	n	n	?erase@CHandleList@@QAEXPAUSHandleListNode@@@Z
+NOADDR	NOADDR	-	-	pickany	45	-	n	n	?push_back@CIdList@@QAEXABJ@Z
+NOADDR	NOADDR	-	-	pickany	6	-	n	n	??0CPrimitiveIterator@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	?GetCount@CIteratorArray@@QBEKXZ
+NOADDR	NOADDR	-	-	pickany	12	-	n	n	??ACIteratorArray@@QAEAAUCPrimitiveIterator@@K@Z

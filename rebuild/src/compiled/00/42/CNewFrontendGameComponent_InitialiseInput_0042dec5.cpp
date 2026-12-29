@@ -5,6 +5,8 @@
 // (0x013CA618); its CCountedPointer<CInputManager> PInputManager sits at +0x58 (Ego_r.pdb), and the raw pointer is
 // stored in CNewFrontendGameComponent::m_pInputManager (+0x68). The call clobbers ecx, hence `this` in esi.
 // No engine headers exist for either class: local models sized to the PDB offsets.
+// Size mode: 0x0042DEC5 is no multiple of 16, so the file was compiled for size (VC7.1 puts a function compiled for speed on a multiple of 16).
+#pragma optimize("s", on)
 class CInputManager;
 #include "engine/CCountedPointer.h"
 class CSystemManager { public:

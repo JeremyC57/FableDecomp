@@ -12,6 +12,8 @@
 //       last in edx, the empty comparator by value on the stack, `ret 4`; body = __lg loop, __introsort_loop, __final_insertion_sort).
 // Shape: `xor eax,eax ; mov al,[esi+0Ch] ; push eax` is the by-value copy of the one-byte empty comparator.
 // Update 0x5FA4AF/0x5FA4BB (`if (Dirty) Sort();`, tail jmp) follow in the same order (FableWin.pdb ?Update@ for both maps).
+// Size mode: 0x005FA496 is no multiple of 16, so the file was compiled for size (VC7.1 puts a function compiled for speed on a multiple of 16).
+#pragma optimize("s", on)
 namespace std {
 template <class _T1, class _T2> struct pair {
     _T1 first;

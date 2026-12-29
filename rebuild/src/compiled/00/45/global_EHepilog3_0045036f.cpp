@@ -6,6 +6,8 @@
 //   the row-local model is retired.
 // Store the SECOND stack argument at this+0 and return `this`; the first is
 // unused. __fastcall this=ecx (ret 8).
+// Size mode: 0x0045036F is no multiple of 16, so the file was compiled for size (VC7.1 puts a function compiled for speed on a multiple of 16).
+#pragma optimize("s", on)
 #include "stlport/fable_containers.h"
 
 // Explicit instantiation of the shared-header template: emits the pick-any COMDAT retail 0x0045036F is.

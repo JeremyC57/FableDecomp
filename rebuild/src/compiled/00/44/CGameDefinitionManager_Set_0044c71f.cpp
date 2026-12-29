@@ -5,6 +5,8 @@
 //   ?PClass@CGameDefinitionManager@@1V?$CCountedPointer@VCGameDefinitionManager@@@@A (0x013B879C); the callee is the out-of-line
 //   CCountedPointer<CGameDefinitionManager>::Reset specialization 0x00450142 (header comment, retail 0x0044C725).
 //   CMainGameComponent::Shutdown 0x004175E5 calls this as CGameDefinitionManager::Set(0).
+// Size mode: 0x0044C71F is no multiple of 16, so the file was compiled for size (VC7.1 puts a function compiled for speed on a multiple of 16).
+#pragma optimize("s", on)
 #define FABLE_RETAIL_CDEFINITIONMANAGER
 #define FABLE_RETAIL_CRESOURCELIST
 #define FABLE_RETAIL_CRESOURCE

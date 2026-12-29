@@ -7,6 +7,8 @@
 // Layout: the landed CDrawMeleeActionButtonEffects rows 0x00646580 / 0x0064BE45 (Effects +0x28); CDrawBase is the shared engine/NPlayerGui_CDrawBase.h (0x28 bytes). The class has no shared header (only forward
 //   declarations in engine/CPlayerGui.h), so it is modelled here in the landed sibling 0x00645605 shape (NF177 NOTES).
 // Callees: NPlayerGui::CDrawBase::ClearEffects 0x006445BA (static __fastcall, the vector in ecx).
+// Size mode: 0x00645821 is no multiple of 16, so the file was compiled for size (VC7.1 puts a function compiled for speed on a multiple of 16).
+#pragma optimize("s", on)
 #define FABLE_RETAIL_NPLAYERGUI_CDRAWBASE_CLEAREFFECTS
 #include "engine/NPlayerGui_CDrawBase.h"
 namespace NPlayerGui {

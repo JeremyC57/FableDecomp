@@ -6,6 +6,8 @@
 // Non-const sibling of the landed CCountedPointer<const CFontBank>::DeleteData 0x0042F864 (same header model, virtual ~CFontBank slot 0).
 // Shape: engine/CCountedPointer.h DeleteData (`delete static_cast<T*>(data)`); the explicit instantiation emits the COMDAT, as the landed
 //   CCountedPointer<CGraphicDataBank>::DeleteData 0x00419036 / CCountedPointer<const CFontBank>::DeleteData 0x0042F864.
+// Size mode: 0x00419028 is no multiple of 16, so the file was compiled for size (VC7.1 puts a function compiled for speed on a multiple of 16).
+#pragma optimize("s", on)
 #define FABLE_RETAIL_CFONTBANK
 #include "engine/CFontBank.h"
 

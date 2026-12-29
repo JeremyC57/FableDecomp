@@ -1,0 +1,22 @@
+# leaf ?SaveEventPackage@CInputManager@@IAEXXZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	18	-	n	n	??0C2DVector@@QAE@MM@Z
+NOADDR	NOADDR	-	-	pickany	19	-	n	n	??0C2DVector@@QAE@ABV0@@Z
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0__false_type@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??C?$scoped_ptr@VCMouse@@@boost@@QBEPAVCMouse@@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	?get@?$scoped_ptr@VCMouse@@@boost@@QBEPAVCMouse@@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??C?$CCountedPointer@VCJoystick@@@@QBEPAVCJoystick@@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	?Get@?$CCountedPointer@VCJoystick@@@@QBEPAVCJoystick@@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	?begin@?$vector@V?$CCountedPointer@VCJoystick@@@@V?$allocator@V?$CCountedPointer@VCJoystick@@@@@std@@@std@@QAEPAV?$CCountedPointer@VCJoystick@@@@XZ
+NOADDR	NOADDR	-	-	pickany	1	-	n	n	??1?$allocator@VCInputEvent@@@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	18	-	n	n	?deallocate@?$allocator@VCInputEvent@@@std@@QAEXPAVCInputEvent@@I@Z
+EQ	EQ	009f61c0	c	pickany	30	30	n	n	??_GCInputEvent@@QAEPAXI@Z
+NOADDR	NOADDR	-	-	pickany	12	-	n	n	??A?$vector@V?$CCountedPointer@VCJoystick@@@@V?$allocator@V?$CCountedPointer@VCJoystick@@@@@std@@@std@@QAEAAV?$CCountedPointer@VCJoystick@@@@I@Z
+NOADDR	NOADDR	-	-	pickany	1	-	n	n	??1?$_STLP_alloc_proxy@PAVCInputEvent@@V1@V?$allocator@VCInputEvent@@@std@@@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	??$_Destroy@VCInputEvent@@@std@@YIXPAVCInputEvent@@@Z
+NOADDR	NOADDR	-	-	pickany	14	-	n	n	??1?$_Vector_base@VCInputEvent@@V?$allocator@VCInputEvent@@@std@@@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	35	-	n	n	??$__destroy_aux@PAVCInputEvent@@@std@@YIXPAVCInputEvent@@0ABU__false_type@0@@Z
+NOADDR	NOADDR	-	-	pickany	35	-	n	n	??$__destroy@PAVCInputEvent@@V1@@std@@YIXPAVCInputEvent@@00@Z
+EQ	EQ	009f6720	b	pickany	33	33	n	n	??$_Destroy@PAVCInputEvent@@@std@@YIXPAVCInputEvent@@0@Z
+EQ	EQ	009f6a70	c	pickany	49	49	n	n	??1?$vector@VCInputEvent@@V?$allocator@VCInputEvent@@@std@@@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	85	-	n	n	??0CInputEventPackage@@QAE@ABV?$vector@VCInputEvent@@V?$allocator@VCInputEvent@@@std@@@std@@JABVCChecksum@@ABVC2DVector@@2@Z
+EQ	EQ	009f6a70	b	pickany	49	49	n	n	??1CInputEventPackage@@QAE@XZ

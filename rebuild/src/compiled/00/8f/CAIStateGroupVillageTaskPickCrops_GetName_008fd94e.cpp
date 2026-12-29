@@ -5,6 +5,8 @@
 //   by value (hidden result in ecx).
 // Name fix (agentNF36 2026-11-16): was the stand-in free function GetActionName / CAIStateGroupNameTag. FableWin.pdb name set holds
 //   ?GetName@CAIStateGroup_VillageTaskPickCrops@@SI?AVCCharString@@XZ; the StateGroupInfo initializer 0x0121F86F (landed) already binds it; literal "SG_VILLAGE_TASK_PICK_CROPS" at 0x01289748.
+// Size mode: 0x008FD94E is no multiple of 16, so the file was compiled for size (VC7.1 puts a function compiled for speed on a multiple of 16).
+#pragma optimize("s", on)
 #define FABLE_RETAIL_CAISTATEGROUP_GETNAME_ALLOC
 #include "engine/CAIStateGroup_VillageTaskPickCrops.h"                // declares static GetName()
 

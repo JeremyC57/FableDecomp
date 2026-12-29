@@ -1,0 +1,70 @@
+addr       parity           behav  name
+00432c70   RELOCATION_MATCH PASS   operator=
+004345a0   WARN SHARED_HEADER_AVAILABLE CConfigOptionsDefaultsDef (engine/CConfigOptionsDefaultsDef.h)
+004345a0   RELOCATION_MATCH PASS   operator=
+004e4299   WARN SHARED_HEADER_AVAILABLE CQuestCardDef (engine/CQuestCardDef.h)
+004e4299   RELOCATION_MATCH PASS   operator=
+008bd550   RELOCATION_MATCH PASS   CIntelligentPointer
+008fe9dd   RELOCATION_MATCH PASS   CIntelligentPointer
+00940530   RELOCATION_MATCH PASS   CIntelligentPointer
+009c02d0   RELOCATION_MATCH PASS   EnumerateDisplayModes
+009ca660   MATCH            PASS   Copy_DataBankTextEntry_009ca660
+009fa280   RELOCATION_MATCH PASS   Initialise
+
+WINS: 9
+  00432c70 RELOCATION_MATCH NUISystem::CUIIconsDef::??4CUIIconsDef@NUISystem@@QAEAAV01@ABV01@@Z
+  004345a0 RELOCATION_MATCH CConfigOptionsDefaultsDef::??4CConfigOptionsDefaultsDef@@QAEAAV0@ABV0@@Z
+  004e4299 RELOCATION_MATCH CQuestCardDef::??4CQuestCardDef@@QAEAAV0@ABV0@@Z
+  008bd550 RELOCATION_MATCH CIntelligentPointer<CThingGameObject>::??0?$CIntelligentPointer@VCThingGameObject@@@@QAE@PAVCThingGameObject@@@Z
+  008fe9dd RELOCATION_MATCH CIntelligentPointer<CVillageTaskHorn>::??0?$CIntelligentPointer@VCVillageTaskHorn@@@@QAE@XZ
+  00940530 RELOCATION_MATCH CIntelligentPointer<CVillageTaskPickCrops>::??0?$CIntelligentPointer@VCVillageTaskPickCrops@@@@QAE@PAVCVillageTaskPickCrops@@@Z
+  009c02d0 RELOCATION_MATCH CDisplayManager::?EnumerateDisplayModes@CDisplayManager@@QAEXAAV?$CArray@VCDisplayModeDesc@@@@VC2DExtentsI@@1@Z
+  009ca660 MATCH _global::??$__copy@PAVCDataBankTextEntry@NGameText@@PAV12@H@std@@YIPAVCDataBankTextEntry@NGameText@@PAV12@00ABUrandom_access_iterator_tag@0@PAH@Z
+  009fa280 RELOCATION_MATCH CTexture::?Initialise@CTexture@@QAE_NABVC2DExtentsI@@JABVCPixelFormat@@KW4ESurfacePool@@_N3@Z
+addr       parity           behav  name
+00432e60   WARN SHARED_HEADER_AVAILABLE CFrontEndDef (engine/CFrontEndDef.h)
+00432e60   RELOCATION_MATCH PASS   operator=
+0045c2e8   WARN SHARED_HEADER_AVAILABLE CCombatTypeDef (engine/CCombatTypeDef.h)
+0045c2e8   WARN STANDIN_LEAF ??4CCombatTypeDef@@QAEAAV0@ABV0@@Z (catalog CCombatTypeDef::Copy; names another function)
+0045c2e8   RELOCATION_MATCH PASS   Copy
+006313a0   WARN STANDIN_LEAF ??4?$CVectorMap@KVCSubDefInfo@CDefClassBase@@V?$CKeyPairCompareLess@KVCSubDefInfo@CDefClassBase@@@@@@QAEAAV0@ABV0@@Z (catalog CTavernTableDef::operator=; names another function)
+006313a0   RELOCATION_MATCH PASS   operator=
+008fe9b9   RELOCATION_MATCH PASS   CIntelligentPointer
+00918170   RELOCATION_MATCH PASS   CIntelligentPointer
+00940750   RELOCATION_MATCH PASS   CIntelligentPointer
+009c05c0   RELOCATION_MATCH PASS   EnumerateAntiAliasingModes
+009f53c0   RELOCATION_MATCH PASS   SaveEventPackage
+00e54c50   RELOCATION_MATCH PASS   operator=
+
+WINS: 9
+  00432e60 RELOCATION_MATCH CFrontEndDef::??4CFrontEndDef@@QAEAAV0@ABV0@@Z
+  0045c2e8 RELOCATION_MATCH CCombatTypeDef::??4CCombatTypeDef@@QAEAAV0@ABV0@@Z
+  006313a0 RELOCATION_MATCH CTavernTableDef::??4?$CVectorMap@KVCSubDefInfo@CDefClassBase@@V?$CKeyPairCompareLess@KVCSubDefInfo@CDefClassBase@@@@@@QAEAAV0@ABV0@@Z
+  008fe9b9 RELOCATION_MATCH CIntelligentPointer<CVillageTaskSecuritySweep>::??0?$CIntelligentPointer@VCVillageTaskSecuritySweep@@@@QAE@XZ
+  00918170 RELOCATION_MATCH CIntelligentPointer<CThingGameObject>::??0?$CIntelligentPointer@VCThingGameObject@@@@QAE@XZ
+  00940750 RELOCATION_MATCH CIntelligentPointer<CVillageTaskHorn>::??0?$CIntelligentPointer@VCVillageTaskHorn@@@@QAE@PAVCVillageTaskHorn@@@Z
+  009c05c0 RELOCATION_MATCH CDisplayManager::?EnumerateAntiAliasingModes@CDisplayManager@@QAEXAAV?$CArray@W4ESurfaceMultisampleType@@@@@Z
+  009f53c0 RELOCATION_MATCH CInputManager::?SaveEventPackage@CInputManager@@IAEXXZ
+  00e54c50 RELOCATION_MATCH CConversation::??4CConversation@@QAEAAV0@ABV0@@Z
+addr       parity           behav  name
+00434450   WARN SHARED_HEADER_AVAILABLE CEngineVideoOptionsDef (engine/CEngineVideoOptionsDef.h)
+00434450   RELOCATION_MATCH PASS   operator=
+00465eb3   RELOCATION_MATCH PASS   operator=
+0067c980   RELOCATION_MATCH PASS   Copy
+008fe9cb   RELOCATION_MATCH PASS   CIntelligentPointer
+0093fa30   RELOCATION_MATCH PASS   CIntelligentPointer
+00940770   RELOCATION_MATCH PASS   CIntelligentPointer
+009c8660   WARN RELOC_NAME: ??$__copy@PAVCDataBankGroupEntry@NGameText@@PAV12@H@std@@YIPAVCDataBankGroupEntry@NGameText@@PAV12@00ABUrandom_access_iterator_tag@0@PAH@Z -> 009ca6c0 labelled '_global::_Move<CDefPointer<CMeleeCombatAbilityDef_const_>*,CDefPointer<class_CMeleeCombatAbilityDef_const_>*>'
+009c8660   WARN RELOC_NAME: ??$__destroy_aux@PAVCDataBankGroupEntry@NGameText@@@std@@YIXPAVCDataBankGroupEntry@NGameText@@0ABU__false_type@0@@Z -> 009cac00 labelled '_global::Destroy_009cac00'
+009c8660   RELOCATION_MATCH PASS   CloseTextAndGroups
+009f66a0   RELOCATION_MATCH PASS   vector
+
+WINS: 8
+  00434450 RELOCATION_MATCH CEngineVideoOptionsDef::??4CEngineVideoOptionsDef@@QAEAAV0@ABV0@@Z
+  00465eb3 RELOCATION_MATCH CGlobalDef::??4CGlobalDef@@QAEAAV0@ABV0@@Z
+  0067c980 RELOCATION_MATCH CBlurredAttitudesDef::?Copy@CBlurredAttitudesDef@@UAEXPBVCDefClassBase@@@Z
+  008fe9cb RELOCATION_MATCH CIntelligentPointer<CVillageTaskPickCrops>::??0?$CIntelligentPointer@VCVillageTaskPickCrops@@@@QAE@XZ
+  0093fa30 RELOCATION_MATCH CIntelligentPointer<CVillageTaskSecuritySweep>::??0?$CIntelligentPointer@VCVillageTaskSecuritySweep@@@@QAE@PAVCVillageTaskSecuritySweep@@@Z
+  00940770 RELOCATION_MATCH CIntelligentPointer<CVillageTaskHorn>::??0?$CIntelligentPointer@VCVillageTaskHorn@@@@QAE@ABV0@@Z
+  009c8660 RELOCATION_MATCH NGameText::CDataBank::?CloseTextAndGroups@CDataBank@NGameText@@IAEXXZ
+  009f66a0 RELOCATION_MATCH std::vector<CInputEvent>::??0?$vector@VCInputEvent@@V?$allocator@VCInputEvent@@@std@@@std@@QAE@ABV01@@Z

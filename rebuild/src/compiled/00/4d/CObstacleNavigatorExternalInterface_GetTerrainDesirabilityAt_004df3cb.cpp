@@ -10,6 +10,8 @@
 
 
 // Naming (N3 S1_LV1): the RTTI slot self ?GetTerrainDesirabilityAt@CObstacleNavigatorExternalInterface@@UBEMABVC3DVector@@@Z (Ego_r + FableWin): virtual const.
+// Size mode: 0x004DF3CB is no multiple of 16, so the file was compiled for size (VC7.1 puts a function compiled for speed on a multiple of 16).
+#pragma optimize("s", on)
 class C3DVector;
 class CObstacleNavigatorExternalInterface { public:
     virtual float GetTerrainDesirabilityAt(const C3DVector& pos) const;

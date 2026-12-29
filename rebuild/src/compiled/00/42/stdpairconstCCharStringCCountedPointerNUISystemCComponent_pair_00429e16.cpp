@@ -8,8 +8,10 @@
 // Callees: CCountedPointer<NUISystem::CComponent>::ReleaseData 0x004291DE (the inline destructor's call; the destructor COMDAT is the
 //   5-byte jmp 0x00429C53), CCharString::~CCharString 0x0099EAE0.
 // Model: STLport 4.6 pair (struct, first/second); the empty user destructor stands for the implicit one, which an explicit
-//   instantiation does not emit. engine/CCountedPointer.h opt-in FABLE_RETAIL_CCOUNTEDPOINTER_RELEASEDATA_DECL_ONLY: this speed TU would
+//   instantiation does not emit. engine/CCountedPointer.h opt-in FABLE_RETAIL_CCOUNTEDPOINTER_RELEASEDATA_DECL_ONLY: a file compiled for speed would
 //   otherwise expand the 44-byte release (as the earlier FABLE_RETAIL_CCOUNTEDPOINTER_DTOR_DECL_ONLY did for the destructor).
+// Size mode: 0x00429E16 is no multiple of 16, so the file was compiled for size (VC7.1 puts a function compiled for speed on a multiple of 16).
+#pragma optimize("s", on)
 class CCharString { public:                        // one word: CCharStringData*
     void* PStringData;
     ~CCharString();                                 // 0x0099EAE0

@@ -5,6 +5,8 @@
 //   The class token T is a pre-existing stand-in, kept because renaming it would move other symbols.
 // Store the SECOND stack argument at this+0 and return `this`; the first is
 // unused. __fastcall this=ecx (ret 8).
+// Size mode: 0x0057F504 is no multiple of 16, so the file was compiled for size (VC7.1 puts a function compiled for speed on a multiple of 16).
+#pragma optimize("s", on)
 struct T {
     int field;
     T* StoreMemberReturnThis_0057f504(int unused, int value);

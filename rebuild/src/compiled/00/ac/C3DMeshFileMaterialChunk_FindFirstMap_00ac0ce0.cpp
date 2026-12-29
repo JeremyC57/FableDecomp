@@ -1,42 +1,72 @@
-// C3DMeshFileMaterialChunk::FindFirstMap() -- the first sub-chunk of type "MMAP" (C3DMeshFileMapChunk) as a counted pointer: FindFirstSubChunkOfType's by-value result static-cast into a fresh pointer, returned by value
+// C3DMeshFileMaterialChunk::FindFirstMap() -- the first "MMAP" child as a counted pointer, null when there is none
 // Leaf: ?FindFirstMap@C3DMeshFileMaterialChunk@@QAE?AV?$CCountedPointer@VC3DMeshFileMapChunk@@@@XZ
-// Plan phase 5 (2026-11-05), CCountedPointer wave: the local CCountedPointer / count-block stand-ins replaced by the shared engine/CCountedPointer.h (Ego_r.pdb: CCountedPointer<T> Data +0x0 / Info +0x4; CCPPointerInfo RefCount +0x0 / DeleteFunc +0x4 / Data +0x8).
-// Retail: Fable.exe (TLC, VC7.1) function @ 0x00AC0CE0, 144 bytes, thiscall `ret 4` (hidden result); `this` stays in ecx for the call.
-// Identity: the pushed literal "MMAP" @ 0x0129EDD4 is C3DMeshFileMapChunk's chunk type (its constructor passes it); the material TU (C3DMeshFileMaterialChunk::GetMap 0x00AC1020 calls both pairs) places the non-const getter of that sub-chunk in C3DMeshFileMaterialChunk, and the callee is the non-const (QAE) FindFirstSubChunkOfType. The PDB name sets hold the mangled name above.
-//   Family F004 (57 byte-identical bodies): the manifest label (C3DMeshFileSubMeshChunk::FindFirstBone) is propagated.
-// Callees: CChunkedFileSuperChunk::FindFirstSubChunkOfType(const char*) @ 0x00AA80E0 (QAE, non-const; the Ego_r order QBE FindFirst, QBE FindNext,
-//   QAE FindFirst, QAE FindNext matches retail 0x00AA7F40 / 0x00AA7FF0 / 0x00AA80E0 / 0x00AA8190), the count block's DeleteFunc
-//   (`call [Info+4]`, Data in ecx), operator delete @ 0x00BFE9BC.
-// Layout: CCountedPointer<T> {Data +0, Info +4}; count block {RefCount +0, DeleteFunc +4, Data +8}.
-// Shape: `chunk; chunk.SetStaticCast(FindFirstSubChunkOfType(C3DMeshFileMapChunk::GetStaticChunkType())); return chunk;` (the landed C3DMeshFile::GetRoot 0x00AD1E80 shape):
-//   the by-value temporary from the lookup, ShareData's `Info != info` test against the empty local (`xor`ed register pair), its add-ref, the temporary's
-//   release, the copy into the hidden result (no NRVO in VC7.1) and the local's release (the add-ref and release fold into
-//   `inc ; mov ; dec`). The counted pointer's destructor zeroes both words after the release (as the out-of-line
-//   0x00CE1000 does); VC7.1 drops those stores as dead.
-void __cdecl operator delete(void* p);                  // 0x00BFE9BC
-#include "engine/CCountedPointer.h"
-class CChunkedFileChunk {
-public:
-    virtual ~CChunkedFileChunk();
-};
-class CChunkedFileSuperChunk : public CChunkedFileChunk {
-public:
-    const CCountedPointer<CChunkedFileChunk> FindFirstSubChunkOfType(const char* type) const;    // 0x00AA7F40
-    const CCountedPointer<CChunkedFileChunk> FindNextSubChunkOfType(const CCountedPointer<const CChunkedFileChunk>& previous) const;   // 0x00AA7FF0
-    CCountedPointer<CChunkedFileChunk> FindFirstSubChunkOfType(const char* type);                // 0x00AA80E0
-    CCountedPointer<CChunkedFileChunk> FindNextSubChunkOfType(const CCountedPointer<const CChunkedFileChunk>& previous);   // 0x00AA8190
-};
-class C3DMeshFileMapChunk : public CChunkedFileChunk {             // its own base does not enter this function
-public:
-    static const char* __fastcall GetStaticChunkType() { return "MMAP"; }   // literal @ 0x0129EDD4
-};
-class C3DMeshFileMaterialChunk : public CChunkedFileSuperChunk {
-public:
-    CCountedPointer<C3DMeshFileMapChunk> FindFirstMap();
-};
+// Retail: Fable.exe @ 0x00AC0CE0; lib_3d_mesh_file_material.cpp lines 287 to 291 (FableWin.pdb).
+// This file holds 6 functions of lib_3d_mesh_file_material.cpp in the order of their source lines:
+//   0x00AC1020 lines 243 to 254 C3DMeshFileMaterialChunk::GetMap(type)
+//   0x00AC1160 lines 260 to 271 C3DMeshFileMaterialChunk::GetMap(type) const
+//   0x00AC0CE0 lines 287 to 291 C3DMeshFileMaterialChunk::FindFirstMap()
+//   0x00AC0D70 lines 297 to 301 C3DMeshFileMaterialChunk::FindNextMap(previous)
+//   0x00AC0E50 lines 307 to 311 C3DMeshFileMaterialChunk::FindFirstMap() const
+//   0x00AC0EE0 lines 317 to 321 C3DMeshFileMaterialChunk::FindNextMap(previous) const
+// The four finders stand below both GetMap functions, which call them.
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_CCHUNKEDFILECHUNK
+#define FABLE_RETAIL_CCHUNKEDFILESUPERCHUNK
+#define FABLE_RETAIL_CCHUNKEDFILESUPERCHUNK_FINDNEXT_CONST
+#define FABLE_RETAIL_CCHUNKEDFILESUPERCHUNK_FINDNEXTSUBCHUNKOFTYPE
+#define FABLE_RETAIL_C3DMESHFILEMATERIALCHUNK
+#define FABLE_RETAIL_C3DMESHFILEMATERIALCHUNK_METHODS
+#define FABLE_RETAIL_C3DMESHFILEMATERIALCHUNK_GETMAP
+#define FABLE_RETAIL_C3DMESHFILEMATERIALCHUNK_FINDMAP
+#define FABLE_RETAIL_C3DMESHFILEMAPCHUNK_METHODS
+#define FABLE_RETAIL_C3DMESHFILEMAPCHUNK_STATICCHUNKTYPE
+#include "engine/C3DMeshFileMapChunk.h"
+#include "engine/C3DMeshFileMaterialChunk.h"
+
+CCountedPointer<C3DMeshFileMapChunk> C3DMeshFileMaterialChunk::GetMap(EMaterialMapType type)
+{
+    CCountedPointer<C3DMeshFileMapChunk> map = FindFirstMap();
+    while (map.Data && map->GetType() != type)
+        map = FindNextMap(map);
+    if (map.Data)
+        return map;
+    return CCountedPointer<C3DMeshFileMapChunk>();
+}
+
+CCountedPointer<const C3DMeshFileMapChunk> C3DMeshFileMaterialChunk::GetMap(EMaterialMapType type) const
+{
+    CCountedPointer<const C3DMeshFileMapChunk> map = FindFirstMap();
+    while (map.Data && map->GetType() != type)
+        map = FindNextMap(map);
+    if (map.Data)
+        return map;
+    return CCountedPointer<const C3DMeshFileMapChunk>();
+}
+
 CCountedPointer<C3DMeshFileMapChunk> C3DMeshFileMaterialChunk::FindFirstMap()
 {
     CCountedPointer<C3DMeshFileMapChunk> chunk;
     chunk.SetStaticCast(FindFirstSubChunkOfType(C3DMeshFileMapChunk::GetStaticChunkType()));
+    return chunk;
+}
+
+CCountedPointer<C3DMeshFileMapChunk> C3DMeshFileMaterialChunk::FindNextMap(const CCountedPointer<const C3DMeshFileMapChunk>& previous)
+{
+    CCountedPointer<C3DMeshFileMapChunk> chunk;
+    chunk.SetStaticCast(FindNextSubChunkOfType(previous));
+    return chunk;
+}
+
+CCountedPointer<const C3DMeshFileMapChunk> C3DMeshFileMaterialChunk::FindFirstMap() const
+{
+    CCountedPointer<const C3DMeshFileMapChunk> chunk;
+    chunk.SetStaticCast(FindFirstSubChunkOfType(C3DMeshFileMapChunk::GetStaticChunkType()));
+    return chunk;
+}
+
+CCountedPointer<const C3DMeshFileMapChunk> C3DMeshFileMaterialChunk::FindNextMap(const CCountedPointer<const C3DMeshFileMapChunk>& previous) const
+{
+    CCountedPointer<const C3DMeshFileMapChunk> chunk;
+    chunk.SetStaticCast(FindNextSubChunkOfType(previous));
     return chunk;
 }

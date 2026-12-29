@@ -39,6 +39,12 @@ public:
     virtual void Copy(const CDefClassBase*);
     virtual unsigned long GetSizeofClass();
 #endif
+#ifdef FABLE_RETAIL_CCAMERAMANAGERDEF_ASSIGN_DECL
+    // Opt-in (row 0x0045D500 CCameraManagerDef::Copy): operator= has its own function in Fable.exe, 0x0045D505, and Copy jumps to it. Declaration only.
+public:
+    virtual void Copy(const CDefClassBase*);
+    CCameraManagerDef& operator=(const CCameraManagerDef&);
+#endif
 };
 
 FABLE_STATIC_ASSERT_AT(22, offsetof(CCameraManagerDef, BaseHeightToKeepAboveFlatLandscape) == 0x60);

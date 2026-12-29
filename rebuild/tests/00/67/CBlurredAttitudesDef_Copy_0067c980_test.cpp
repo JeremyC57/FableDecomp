@@ -1,30 +1,37 @@
+// Behaviour test for 0x0067C980 CBlurredAttitudesDef::Copy(const CDefClassBase*), linked with the row object.
+// The row is called through its linker name on raw storage; what it calls is a function of the test.
 #include <stdio.h>
-#include <stddef.h>
-static int g_baseOp, g_vecOp, g_tailOp;
-#pragma pack(push, 1)
-struct CBase_00431f10 { unsigned char _body[0x25]; CBase_00431f10& operator=(const CBase_00431f10& o) { ++g_baseOp; _body[0] = o._body[0]; return *this; } };
-struct CRetailVector_long { long* first; long* last; long* end; CRetailVector_long& operator=(const CRetailVector_long& o) { ++g_vecOp; first = o.first; last = o.last; end = o.end; return *this; } };
-struct SAttitudeBlock {
-    CRetailVector_long m_attitudes; unsigned char m_pad0c; unsigned char m_flag;
-    SAttitudeBlock& operator=(const SAttitudeBlock& other) { m_attitudes = other.m_attitudes; m_flag = other.m_flag; return *this; }
-};
-struct CSubObject_00471e44 { unsigned char _body[0x0c]; CSubObject_00471e44& operator=(const CSubObject_00471e44& o) { ++g_tailOp; _body[0] = o._body[0]; return *this; } };
-class CBlurredAttitudesDef : public CBase_00431f10 { public:
-    long m_id; SAttitudeBlock m_block; unsigned char m_pad37[5]; CSubObject_00471e44 m_tail;
-    void Copy(const class CDefClassBase* source);
-    CBlurredAttitudesDef& operator=(const CBlurredAttitudesDef& other) { CBase_00431f10::operator=(other); m_id = other.m_id; m_block = other.m_block; m_tail = other.m_tail; return *this; }
-};
-#pragma pack(pop)
-class CDefClassBase { public: };
-void CBlurredAttitudesDef::Copy(const CDefClassBase* source) { *this = *reinterpret_cast<const CBlurredAttitudesDef*>(source); }
+#include <string.h>
+
+struct CEvent { char What; const void* Self; const void* Other; };
+static CEvent g_events[8];
+static int g_count = 0;
+static void Log(char what, const void* self, const void* other) { CEvent e = { what, self, other }; if (g_count < 8) g_events[g_count] = e; ++g_count; }
+extern "C" void* __fastcall AssignBase(void* self, void*, const void* other) { Log('B', self, other); return self; }           // CDefClassBase::operator= 0x00431F10
+extern "C" void* __fastcall AssignMap(void* self, void*, const void* other) { Log('M', self, other); return self; }            // the pair vector's operator= 0x00431F90
+extern "C" void* __fastcall AssignAttitudes(void* self, void*, const void* other) { Log('A', self, other); return self; }      // std::vector<EOpinionAttitudeType>::operator= 0x00471E44
+extern "C" void __fastcall Row(void* self, void*, const void* other);
+#pragma comment(linker, "/alternatename:@Row@12=?Copy@CBlurredAttitudesDef@@UAEXPBVCDefClassBase@@@Z")
+#pragma comment(linker, "/alternatename:??4?$vector@U?$pair@KVCSubDefInfo@CDefClassBase@@@std@@V?$allocator@U?$pair@KVCSubDefInfo@CDefClassBase@@@std@@@2@@std@@QAEAAV01@ABV01@@Z=@AssignMap@12")
+#pragma comment(linker, "/alternatename:??4?$vector@W4EOpinionAttitudeType@@V?$allocator@W4EOpinionAttitudeType@@@std@@@std@@QAEAAV01@ABV01@@Z=@AssignAttitudes@12")
+#pragma comment(linker, "/alternatename:??4CDefClassBase@@QAEAAV0@ABV0@@Z=@AssignBase@12")
+
+#define CHECK(x) if (!(x)) { printf("0067c980_TEST FAIL: %s\n", #x); return 1; }
+
 int main()
 {
-    CBlurredAttitudesDef a, b; long arr[2];
-    b._body[0] = 9; b.m_id = 1234; b.m_block.m_attitudes.first = arr; b.m_block.m_attitudes.last = arr + 2; b.m_block.m_attitudes.end = arr + 2; b.m_block.m_pad0c = 0x55; b.m_block.m_flag = 1; b.m_tail._body[0] = 7;
-    a._body[0] = 0; a.m_id = 0; a.m_block.m_attitudes.first = 0; a.m_block.m_pad0c = 0x11; a.m_block.m_flag = 0; a.m_tail._body[0] = 0;
-    a.Copy(reinterpret_cast<const CDefClassBase*>(&b));
-    bool ok = g_baseOp == 1 && g_vecOp == 1 && g_tailOp == 1 && a.m_id == 1234 && a.m_block.m_attitudes.last == arr + 2 && a.m_block.m_flag == 1 && a.m_block.m_pad0c == 0x11 && a.m_tail._body[0] == 7
-        && offsetof(CBlurredAttitudesDef, m_id) == 0x25 && offsetof(CBlurredAttitudesDef, m_block) == 0x29 && offsetof(CBlurredAttitudesDef, m_tail) == 0x3c;
-    if (!ok) { printf("0067c980_TEST FAIL\n"); return 1; }
-    printf("0067c980_TEST PASS\n"); return 0;
+    static unsigned char to[0x48], from[0x48];
+    int i;
+    for (i = 0; i < 0x48; ++i) { to[i] = (unsigned char)(0x80 + i); from[i] = (unsigned char)(1 + i); }
+    Row(to, 0, from);
+    CHECK(g_count == 3);
+    CHECK(g_events[0].What == 'B' && g_events[0].Self == to && g_events[0].Other == from);
+    CHECK(g_events[1].What == 'M' && g_events[1].Self == to + 0x29 && g_events[1].Other == from + 0x29);
+    CHECK(g_events[2].What == 'A' && g_events[2].Self == to + 0x3c && g_events[2].Other == from + 0x3c);
+    for (i = 0; i < 0x48; ++i) {                                              // InstantiationName and the Dirty byte of the map; the rest belongs to the three calls or is not copied
+        bool own = (i >= 0x25 && i < 0x29) || i == 0x36;
+        CHECK(to[i] == (unsigned char)(own ? 1 + i : 0x80 + i) && from[i] == (unsigned char)(1 + i));
+    }
+    printf("0067c980_TEST PASS\n");
+    return 0;
 }

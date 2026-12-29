@@ -1,0 +1,5 @@
+SAME	0x0046656F new self (pickany) v 0x00466281 (pickany): ??$_M_allocate_and_copy@PBVCDialogueLayerDef@NSpeechGainManager@@@?$vector@VCDialogueLayerDef@NSpeechGainManag [comdat_cmp IDENTICAL]
+SAME	0x009B1AA0 new self (pickany) v 0x009B2D40 (pickany): ??$__unguarded_linear_insert@PAU?$pair@KJ@std@@U12@V?$CKeyPairCompareLess@KJ@@@std@@YIXPAU?$pair@KJ@0@U10@V?$C [comdat_cmp IDENTICAL]
+SAME	0x009B1AA0 new self (pickany) v 0x009B5920 (pickany): ??$__unguarded_linear_insert@PAU?$pair@KJ@std@@U12@V?$CKeyPairCompareLess@KJ@@@std@@YIXPAU?$pair@KJ@0@U10@V?$C [comdat_cmp IDENTICAL]
+SAME	0x009B1B00 new self (pickany) v 0x009B2DB0 (pickany): ??$__unguarded_linear_insert@PAU?$pair@KK@std@@U12@V?$CKeyPairCompareLess@KK@@@std@@YIXPAU?$pair@KK@0@U10@V?$C [comdat_cmp IDENTICAL]
+SAME	0x009B1B00 new self (pickany) v 0x009B46B0 (pickany): ??$__unguarded_linear_insert@PAU?$pair@KK@std@@U12@V?$CKeyPairCompareLess@KK@@@std@@YIXPAU?$pair@KK@0@U10@V?$C [comdat_cmp IDENTICAL]

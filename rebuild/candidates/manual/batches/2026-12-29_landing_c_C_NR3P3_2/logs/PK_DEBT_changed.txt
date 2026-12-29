@@ -1,0 +1,2 @@
+009c02d0 no-home debt copy changed: ?push_back@?$vector@VCDisplayModeDesc@@V?$allocator@VCDisplayModeDesc@@@std@@@std@@QAEXABVCDisplayModeDesc@@@Z
+009c05c0 no-home debt copy changed: ?push_back@?$vector@W4ESurfaceMultisampleType@@V?$allocator@W4ESurfaceMultisampleType@@@std@@@std@@QAEXABW4ESurfaceMultisampleType@@@Z

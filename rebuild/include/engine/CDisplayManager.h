@@ -198,6 +198,9 @@ public:
 #ifdef FABLE_RETAIL_CDISPLAYMANAGER_ENUMERATE_MODES_PASS26
  void EnumerateDisplayModes(CArray<CDisplayModeDesc>& modes, C2DExtentsI min_size, C2DExtentsI max_size);
 #endif
+#ifdef FABLE_RETAIL_CDISPLAYMANAGER_TEXTURE_BIT_DEPTH
+ bool IsTextureBitDepthSupported(unsigned long bit_depth); // 0x009BE530 (public)
+#endif
  void AddDeviceResetCallback(CDeviceResetCallback* callback);          // 0x009C0190 ?AddDeviceResetCallback@CDisplayManager@@QAEXPAVCDeviceResetCallback@@@Z (CEngine::Initialise)
  unsigned long GetVertexShaderVersion() const;                         // 0x009BEDE0 ?GetVertexShaderVersion@CDisplayManager@@QBEKXZ (Ego_r 0x00B23A60, FableWin)
  // FableWin.pdb ?GetRenderManager@CDisplayManager@@QAEAAVCRenderManager@@XZ (debug only: inline in release; 0x006286F0 reads

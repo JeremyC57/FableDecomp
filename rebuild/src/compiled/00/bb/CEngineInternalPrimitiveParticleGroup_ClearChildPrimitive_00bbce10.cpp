@@ -11,16 +11,14 @@
 // word is copied uninitialised from the frame); each PrimitiveIDToIterator[id] use re-forms the scaled index (no entry reference); the
 // unsigned id binds remove()/push_back()'s `const long&` through a converted temporary (homed in the dead argument slot,
 // `mov [esp+1Ch],edi`), so push_back stores the id straight from edi; the list insert reads the sentinel's prev once (STLport __prev).
-extern "C" void* __cdecl malloc(unsigned int size);   // 0x00BFEA0E
-extern "C" void __cdecl free(void* block);            // 0x00BFEA14
+#define FABLE_RETAIL_STLP_LIST
+#define FABLE_RETAIL_STLP_LIST_REMOVE_DECL            // list<long>::remove 0x0084ACE0 is called out of line
+#define FABLE_RETAIL_DEF_CLASS_BASE
+#define FABLE_RETAIL_CENGINEPERSISTENTPRIMITIVEBASE
+#define FABLE_RETAIL_CENGINEPRIMITIVEHANDLE_DTOR_DECL_ONLY
+#include "stlport/fable_containers.h"
+#include "engine/CEnginePrimitiveHandle.h"
 
-inline void* operator new(unsigned int, void* where) { return where; }
-
-class CEnginePrimitiveHandle {                     // 8 bytes: vptr + counted Data
-public:
-    virtual ~CEnginePrimitiveHandle();
-    void* Data;
-};
 
 struct SListNodeBase {
     SListNodeBase* m_pNext;
@@ -44,26 +42,6 @@ struct CHandleList {                               // STLport list<CEnginePrimit
     }
 };
 
-struct SIdListNode : SListNodeBase {
-    long m_value;                                  // +0x08
-};
-
-struct CIdList {                                   // STLport list<long> (Ego_r.pdb FreePrimitiveIDs), 4 bytes
-    SIdListNode* m_pNode;
-    void remove(const long& value);                // 0x0084ACE0
-    void push_back(const long& value)
-    {
-        SListNodeBase* pos = m_pNode;
-        SIdListNode* node = (SIdListNode*)malloc(sizeof(SIdListNode));
-        new (&node->m_value) long(value);
-        SListNodeBase* prev = pos->m_pPrev;
-        node->m_pNext = pos;
-        node->m_pPrev = prev;
-        prev->m_pNext = node;
-        pos->m_pPrev = node;
-    }
-};
-
 struct CPrimitiveIterator {                        // 8 bytes: in-use flag and the list node
     unsigned char    m_used;
     SHandleListNode* m_pNode;
@@ -84,7 +62,7 @@ public:
     unsigned char  _pad04[0x44];
     CHandleList    Primitives;                     // +0x48
     CIteratorArray PrimitiveIDToIterator;          // +0x4c
-    CIdList        FreePrimitiveIDs;               // +0x58
+    std::list<long> FreePrimitiveIDs;              // +0x58 (Ego_r.pdb)
     virtual void ClearChildPrimitive(unsigned long id);
 };
 
@@ -99,3 +77,6 @@ void CEngineInternalPrimitiveParticleGroup::ClearChildPrimitive(unsigned long id
         }
     }
 }
+// The unused list<long> members of this object (push_back 0x0042B687, insert 0x0042AB33, _M_create_node 0x00429FE3) have size-optimised functions of
+// their own in retail; a template member takes the optimize state at the end of the file.
+#pragma optimize("s", on)

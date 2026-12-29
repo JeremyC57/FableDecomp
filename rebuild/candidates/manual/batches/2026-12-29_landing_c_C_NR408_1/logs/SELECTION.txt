@@ -1,0 +1,7 @@
+SELECTION_CHANGE 00450747 NODUPLICATES -> ANY NOT STATED (template) ?_M_erase@?$_Rb_tree@JU?$pair@$$CBJVCBlendedParticleEffectSet@@@std@@U?$_Select1st@U?$pair@$$CBJVCBlendedParticleEffectSet@@@std@@@2@U?$less@J@2@V?$allocator@U?$pair@$$CBJVCBlendedParticleEffectSet@@@std@@@2@@std@@AAEXPAU?$_Rb_tree_node@U?$pair@$$CBJVCBlendedParticleEffectSet@@@std@@@2@@Z
+SELECTION_CHANGE 004dbee7 NODUPLICATES -> ANY NOT STATED (deleting destructor) ??_G?$CCountedPointer@VCLightningBranch@CTCLightningNode@@@@QAEPAXI@Z
+SELECTION_CHANGE 00aafff0 NODUPLICATES -> ANY NOT STATED (deleting destructor) ??_GC3DAnimFileSequenceChunk@@UAEPAXI@Z
+SELECTION_CHANGE 00b28e40 NODUPLICATES -> ANY NOT STATED (template) ??$GetDef@VCEngineVideoOptionsDef@@@CDefinitionManager@@QBE_NABVCCharString@@PAV?$CDefPointer@$$CBVCEngineVideoOptionsDef@@@@@Z
+SELECTION_CHANGE 00b2ebb0 NODUPLICATES -> ANY NOT STATED (template) ??1?$_List_base@V?$CCountedPointer@VCCompositeSurfaceCache@@@@V?$allocator@V?$CCountedPointer@VCCompositeSurfaceCache@@@@@std@@@std@@QAE@XZ
+SELECTION_CHANGE 00b2ec50 NODUPLICATES -> ANY NOT STATED (template) ??1?$list@V?$CCountedPointer@VCCompositeSurfaceCache@@@@V?$allocator@V?$CCountedPointer@VCCompositeSurfaceCache@@@@@std@@@std@@QAE@XZ
+SELECTION_CHANGE summary: 26 rows measured, 20 unchanged, 6 changed, 0 not measured

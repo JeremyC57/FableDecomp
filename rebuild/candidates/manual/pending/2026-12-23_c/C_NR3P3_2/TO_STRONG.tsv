@@ -1,0 +1,5 @@
+address	reason
+00940750	the constructor is an explicit specialisation: the deleting destructor that the class table brings along has the size setting of its home, and only a specialisation keeps the constructor in the speed setting of its unit
+00940530	the constructor is an explicit specialisation: the deleting destructor that the class table brings along has the size setting of its home, and only a specialisation keeps the constructor in the speed setting of its unit
+0093fa30	the constructor is an explicit specialisation: the deleting destructor that the class table brings along has the size setting of its home, and only a specialisation keeps the constructor in the speed setting of its unit
+00940770	the constructor is an explicit specialisation: the deleting destructor that the class table brings along has the size setting of its home, and only a specialisation keeps the constructor in the speed setting of its unit

@@ -7,6 +7,8 @@
 // Callees: std::map<CCharString, EScriptActiveStatus>::operator[] 0x00CD39B1 (`mov ecx, offset ScriptActiveStatuses`).
 // Naming wave 16: landed as the free __fastcall fn_00cbfab8(void*, int) calling Glob::h on an immediate address (catalog
 //   CRegion::SetMiniMapRegionExitTextOffsetX); respelled on the PDB function and data symbol (name-only: bytes unchanged).
+// Size mode: 0x00CBFAB8 is no multiple of 16, so the file was compiled for size (VC7.1 puts a function compiled for speed on a multiple of 16).
+#pragma optimize("s", on)
 class CCharString;
 enum EScriptActiveStatus { };
 namespace std {

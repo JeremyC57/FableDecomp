@@ -6,6 +6,8 @@
 // Identity (namepass 2026-10-26): static init call 0x122004c registers this GetName with Alloc 0x902db9 (pushed before it); Alloc 0x902db9 stores the vtable of CAIStateGroup_MeleeCombatNearby into the new object; literal "SG_MELEE_COMBAT_NEARBY"; PDB name set ?GetName@CAIStateGroup_MeleeCombatNearby@@SI?AVCCharString@@XZ and ?Alloc@CAIStateGroup_MeleeCombatNearby@@SIPAVCAIStateGroupBase@@XZ.
 // Callee: CCharString(const char*, long) 0x0099EBF0 = PDB ??0CCharString@@QAE@PBDJ@Z (was the invented
 //   FableCharStringResult_008fd8c4::build).
+// Size mode: 0x008FD8C4 is no multiple of 16, so the file was compiled for size (VC7.1 puts a function compiled for speed on a multiple of 16).
+#pragma optimize("s", on)
 #define CAIStateGroup_MeleeCombatNearby CAIStateGroup_MeleeCombatNearbyLayout
 #include "engine/CAIStateGroup_MeleeCombatNearby.h"
 #undef CAIStateGroup_MeleeCombatNearby

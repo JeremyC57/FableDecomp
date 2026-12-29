@@ -1,0 +1,5 @@
+# leaf ??4CFrontEndDef@@QAEAAV0@ABV0@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	19	-	n	n	??4CDefPointeeBase@@QAEAAV0@ABV0@@Z
+NOADDR	NOADDR	-	-	pickany	27	-	n	n	??4?$CVectorMap@KUCSubDefInfo@@@@QAEAAV0@ABV0@@Z
+EQ	EQ	00431f10	b	pickany	77	77	n	n	??4CDefClassBase@@QAEAAV0@ABV0@@Z
+NEQ	NEQ	00431ed0	b,c	pickany	105	49	n	n	??4CParentDefClassBase@@QAEAAV0@ABV0@@Z

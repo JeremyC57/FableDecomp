@@ -10,6 +10,8 @@
 //   Both calls pass the same pointers as before. Base and member from the PDB / RTTI: rtti_bases.tsv .?AVCSimVoicesDef@@ direct base
 //   CParentDefClassBase@0; Ego_r.pdb CSimVoicesDef (92 bytes) member `CSimVoice Entry` at PDB +64 = retail +0x3c (the retail parent is
 //   0x39 bytes, packed; Ego_r's 0x3D carries a Dinkumware vector).
+// Size mode: 0x0046311F is no multiple of 16, so the file was compiled for size (VC7.1 puts a function compiled for speed on a multiple of 16).
+#pragma optimize("s", on)
 #define FABLE_RETAIL_DEF_CLASS_BASE
 #include "rebuild_abi.h"
 #include "engine/CParentDefClassBase.h"

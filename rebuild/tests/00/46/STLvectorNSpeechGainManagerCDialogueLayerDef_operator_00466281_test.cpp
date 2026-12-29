@@ -1,55 +1,92 @@
-// 00466281 std::vector<NSpeechGainManager::CDialogueLayerDef>::operator=
-// Flags: /O2 /Oy /W3 /O1 /Oy-
-// Leaf: ??4?$vector@UCDialogueLayerDef@NSpeechGainManager@@@std@@QAEAAU01@ABU01@@Z
-#include "fable_compiler.h"
-#include <stdlib.h>
-#include <new>
-namespace NSpeechGainManager {
-// Layout: vtable slot0 is a genuine virtual destructor; opaque payload follows vptr. Retail copy assignment and ctor operate on 64-byte CDialogueLayerDef; no engine header exists.
-class CDialogueLayerDef { public:unsigned data[15];CDialogueLayerDef();CDialogueLayerDef(const CDialogueLayerDef&);virtual ~CDialogueLayerDef();CDialogueLayerDef&operator=(const CDialogueLayerDef&);};
-}
-namespace std {
-struct __false_type{__false_type(){}};
-template<class Tag> __declspec(noinline) void __fastcall _Destroy(NSpeechGainManager::CDialogueLayerDef*a,NSpeechGainManager::CDialogueLayerDef*b,const Tag&){while(a!=b){a->~CDialogueLayerDef();++a;}}
-template<class T>FABLE_FORCEINLINE T*_Copy(T*first,T*last,T*out){for(int n=last-first;n>0;--n,++first,++out)*out=*first;return out;}
-template<class T>FABLE_FORCEINLINE void _Construct(T*p,const T&v){if(p)new(p)T(v);}
-template<class T>FABLE_FORCEINLINE void _UninitializedCopy(T*out,T*first,T*last){while(first!=last){_Construct(out,*first++);++out;}}
-template<class T>struct vector{T*_M_start,*_M_finish,*_M_end_of_storage;
- T*_M_allocate_and_copy(unsigned,T*,T*);void _M_clear();vector&operator=(const vector&);
-};
-template<class T>vector<T>&vector<T>::operator=(const vector&rhs){
- if(&rhs!=this){unsigned count=rhs._M_finish-rhs._M_start;
-  if(count>unsigned(_M_end_of_storage-_M_start)){T*fresh=_M_allocate_and_copy(count,rhs._M_start,rhs._M_finish);_M_clear();_M_start=fresh;_M_end_of_storage=fresh+count;}
-  else if(unsigned(_M_finish-_M_start)>=count){_Destroy(_Copy(rhs._M_start,rhs._M_finish,_M_start),_M_finish,__false_type());}
-  else{_Copy(rhs._M_start,rhs._M_start+(_M_finish-_M_start),_M_start);_UninitializedCopy(_M_finish,rhs._M_start+(_M_finish-_M_start),rhs._M_finish);}
-  _M_finish=_M_start+count;
- }return *this;
-}
-
-template struct vector<NSpeechGainManager::CDialogueLayerDef>;
-}
-
+// Behaviour test for 0x00466281 std::vector<NSpeechGainManager::CDialogueLayerDef>::operator=(const std::vector<CDialogueLayerDef>&), linked with the row object.
+// The row is called through its linker name on raw storage; what it calls is a function of the test.
+#include <malloc.h>
 #include <stdio.h>
-#include <assert.h>
+#include <stdlib.h>
 #include <string.h>
-static int Alive,Copies,Assigns,Destroyed;
-namespace NSpeechGainManager {
-CDialogueLayerDef::CDialogueLayerDef(){memset(data,0,sizeof(data));++Alive;}
-CDialogueLayerDef::~CDialogueLayerDef(){assert(Alive>0);--Alive;++Destroyed;}
-CDialogueLayerDef::CDialogueLayerDef(const CDialogueLayerDef&v){memcpy(data,v.data,sizeof(data));++Alive;++Copies;}
-CDialogueLayerDef&CDialogueLayerDef::operator=(const CDialogueLayerDef&v){memcpy(data,v.data,sizeof(data));++Assigns;return *this;}
+
+// CDialogueLayerDef: 16 longs, class table first, the six floats at +0x28. The base part is copied by functions of the test, the floats by the object of the row.
+struct SDef { const void* Table; long Base[9]; long Gain[6]; };
+struct CEvent { char What; const void* Self; const void* Other; };
+static CEvent g_events[32];
+static int g_count = 0;
+static void Log(char what, const void* self, const void* other) { CEvent e = { what, self, other }; if (g_count < 32) g_events[g_count] = e; ++g_count; }
+static bool Is(int i, char what, const void* self, const void* other) { return i < g_count && g_events[i].What == what && g_events[i].Self == self && g_events[i].Other == other; }
+extern "C" void* __fastcall CopyBase(SDef* self, void*, const SDef* other) { memcpy(self->Base, other->Base, sizeof self->Base); Log('C', self, other); return self; }
+extern "C" void __cdecl Other() { printf("00466281_TEST FAIL: a function was called that the row does not call\n"); exit(1); }   // what only the class tables name
+extern "C" const long Table[];                                                      // ??_7CDialogueLayerDef
+static void Fill(SDef* def, int n) { for (int i = 0; i < n; ++i) { def[i].Table = Table; for (int k = 0; k < 15; ++k) def[i].Base[k] = 0x3F800000 + 100 * i + k; } }
+static bool Same(const SDef* a, const SDef* b, int n) { for (int i = 0; i < n; ++i) if (a[i].Table != Table || memcmp(a[i].Base, b[i].Base, 60) != 0) return false; return true; }
+extern "C" void* __fastcall AssignBase(SDef* self, void*, const SDef* other) { memcpy(self->Base, other->Base, sizeof self->Base); Log('A', self, other); return self; }
+extern "C" void __fastcall Unresource(void* self) { Log('D', self, 0); }                   // the end of every destructor
+extern "C" void __cdecl free(void* block) { Log('F', block, 0); }                         // writes down only
+extern "C" long __fastcall Row(void* self, void*, const void* other);
+#pragma comment(linker, "/alternatename:_Table=??_7CDialogueLayerDef@NSpeechGainManager@@6B@")
+#pragma comment(linker, "/alternatename:@Row@12=??4?$vector@VCDialogueLayerDef@NSpeechGainManager@@V?$allocator@VCDialogueLayerDef@NSpeechGainManager@@@std@@@std@@QAEAAV01@ABV01@@Z")
+#pragma comment(linker, "/alternatename:??0CDefClassBase@@QAE@ABV0@@Z=@CopyBase@12")
+#pragma comment(linker, "/alternatename:??4CDefClassBase@@QAEAAV0@ABV0@@Z=@AssignBase@12")
+#pragma comment(linker, "/alternatename:??1CResource@@UAE@XZ=@Unresource@4")
+#pragma comment(linker, "/alternatename:?ResetDebugMemoryInUse@CResource@@UAEXXZ=_Other")
+#pragma comment(linker, "/alternatename:?GetDebugMemoryInUse@CResource@@UBEKXZ=_Other")
+#pragma comment(linker, "/alternatename:?OnResourceLoadAborted@CResource@@UAEXXZ=_Other")
+#pragma comment(linker, "/alternatename:?CanAbortResourceLoad@CResource@@UBE_NJ@Z=_Other")
+#pragma comment(linker, "/alternatename:?OnResourceLoaded@CResource@@UAEXXZ=_Other")
+#pragma comment(linker, "/alternatename:?IsResourceLoaded@CResource@@UBE_NXZ=_Other")
+#pragma comment(linker, "/alternatename:?GetUnloadableMemory@CResource@@UBEKXZ=_Other")
+#pragma comment(linker, "/alternatename:?UnloadResource@CResource@@UAE_NXZ=_Other")
+#pragma comment(linker, "/alternatename:?Delete@CIVCountedPointeeBase@@UBEXXZ=_Other")
+#pragma comment(linker, "/alternatename:?GetPSubDefInfoMap@CDefClassBase@@UAEPAV?$CVectorMap@KVCSubDefInfo@CDefClassBase@@V?$CKeyPairCompareLess@KVCSubDefInfo@CDefClassBase@@@@@@XZ=_Other")
+#pragma comment(linker, "/alternatename:?Validate@CDefClassBase@@UBEXABVCValidateDefinitionInitBase@@ABVCCharString@@@Z=_Other")
+#pragma comment(linker, "/alternatename:?InternalLoadBinary@CDefClassBase@@UAEXAAVCDataInputStream@@@Z=_Other")
+#pragma comment(linker, "/alternatename:?InternalSaveBinary@CDefClassBase@@UAEXAAVCDataOutputStream@@@Z=_Other")
+#pragma comment(linker, "/alternatename:?PostTransfer@CDefClassBase@@UAEXXZ=_Other")
+#pragma comment(linker, "/alternatename:?IsParentDef@CDefClassBase@@UBE_NXZ=_Other")
+#pragma comment(linker, "/alternatename:?GetPSubDefInfo@CDefClassBase@@UAEPAVCSubDefInfo@1@ABVCCharString@@@Z=_Other")
+#pragma comment(linker, "/alternatename:?GetPSubDefInfo@CDefClassBase@@UBEPBVCSubDefInfo@1@ABVCCharString@@@Z=_Other")
+#pragma comment(linker, "/alternatename:?RemoveSubDef@CDefClassBase@@UAEXABVCCharString@@@Z=_Other")
+#pragma comment(linker, "/alternatename:?AddSubDef@CDefClassBase@@UAEXABVCCharString@@JJ@Z=_Other")
+#pragma comment(linker, "/alternatename:?SetInstantiationName@CDefClassBase@@UAEXVCDefString@@@Z=_Other")
+#pragma comment(linker, "/alternatename:?GetInstantiationName@CDefClassBase@@UBE?AVCDefString@@XZ=_Other")
+#pragma comment(linker, "/alternatename:?UnloadResource@CDefClassBase@@UAE_NXZ=_Other")
+#pragma comment(linker, "/alternatename:?GetSizeofClass@CDialogueLayerDef@NSpeechGainManager@@UAEKXZ=_Other")
+#pragma comment(linker, "/alternatename:?Copy@CDialogueLayerDef@NSpeechGainManager@@UAEXPBVCDefClassBase@@@Z=_Other")
+#pragma comment(linker, "/alternatename:?Transfer@CDialogueLayerDef@NSpeechGainManager@@UAEXAAVCPersistContext@@@Z=_Other")
+
+#define CHECK(x) if (!(x)) { printf("00466281_TEST FAIL: %s\n", #x); return 1; }
+
+int main()
+{
+    static SDef from[5];
+    SDef* a[3] = { 0, 0, 0 }; SDef* b[3] = { from, from + 3, from + 5 };
+    int i;
+    Fill(from, 5); g_count = 0;                                                   // the runtime frees something before main
+    CHECK(Row(a, 0, b) == (long)a);                                               // empty <- 3: a new block
+    CHECK(g_count == 3 && Is(0, 'C', a[0], from) && Is(1, 'C', a[0] + 1, from + 1) && Is(2, 'C', a[0] + 2, from + 2));
+    CHECK(a[1] == a[0] + 3 && a[2] == a[0] + 3 && _msize(a[0]) == 3 * 0x40 && Same(a[0], from, 3));
+    SDef* block = a[0];
+    g_count = 0; CHECK(Row(a, 0, a) == (long)a && g_count == 0 && a[0] == block && a[1] == block + 3);     // itself
+
+    for (i = 0; i < 5; ++i) from[i].Gain[2] += 0x1000;
+    b[1] = from + 1; g_count = 0;
+    CHECK(Row(a, 0, b) == (long)a);                                               // 3 <- 1: one assigned, two destroyed
+    CHECK(g_count == 3 && Is(0, 'A', block, from) && Is(1, 'D', block + 1, 0) && Is(2, 'D', block + 2, 0));
+    CHECK(a[0] == block && a[1] == block + 1 && a[2] == block + 3 && Same(block, from, 1));
+
+    for (i = 0; i < 5; ++i) from[i].Gain[5] += 0x2000;
+    b[1] = from + 3; g_count = 0;
+    CHECK(Row(a, 0, b) == (long)a);                                               // 1 <- 3, the block is large enough: one assigned, two built
+    CHECK(g_count == 3 && Is(0, 'A', block, from) && Is(1, 'C', block + 1, from + 1) && Is(2, 'C', block + 2, from + 2));
+    CHECK(a[0] == block && a[1] == block + 3 && a[2] == block + 3 && Same(block, from, 3));
+
+    b[1] = from + 5; g_count = 0;
+    CHECK(Row(a, 0, b) == (long)a);                                               // 3 <- 5: five copied into a new block, then the old three destroyed and freed
+    CHECK(g_count == 9 && a[0] != block && a[1] == a[0] + 5 && a[2] == a[0] + 5 && Same(a[0], from, 5));
+    for (i = 0; i < 5; ++i) CHECK(Is(i, 'C', a[0] + i, from + i));
+    for (i = 0; i < 3; ++i) CHECK(Is(5 + i, 'D', block + i, 0));
+    CHECK(Is(8, 'F', block, 0));
+
+    b[1] = from; g_count = 0; block = a[0];
+    CHECK(Row(a, 0, b) == (long)a && g_count == 5 && a[0] == block && a[1] == block && a[2] == block + 5);     // 5 <- 0: all destroyed, the block stays
+    printf("00466281_TEST PASS\n");
+    return 0;
 }
-namespace std {
-template<>NSpeechGainManager::CDialogueLayerDef*vector<NSpeechGainManager::CDialogueLayerDef>::_M_allocate_and_copy(unsigned n,NSpeechGainManager::CDialogueLayerDef*a,NSpeechGainManager::CDialogueLayerDef*b){NSpeechGainManager::CDialogueLayerDef*p=(NSpeechGainManager::CDialogueLayerDef*)malloc(n*sizeof(NSpeechGainManager::CDialogueLayerDef));NSpeechGainManager::CDialogueLayerDef*q=p;while(a!=b){new(q)NSpeechGainManager::CDialogueLayerDef(*a);++q;++a;}return p;}
-template<>void vector<NSpeechGainManager::CDialogueLayerDef>::_M_clear(){for(NSpeechGainManager::CDialogueLayerDef*p=_M_start;p!=_M_finish;++p)p->~CDialogueLayerDef();free(_M_start);}
-}
-int main(){
- {NSpeechGainManager::CDialogueLayerDef data[5];for(unsigned i=0;i<5;++i)for(unsigned j=0;j<15;++j)data[i].data[j]=100*i+j;
- std::vector<NSpeechGainManager::CDialogueLayerDef>a,b;memset(&a,0,sizeof(a));b._M_start=data;b._M_finish=data+3;b._M_end_of_storage=data+5;
- a=b;assert(Alive==8&&Copies==3&&Assigns==0&&Destroyed==0);assert(a._M_finish-a._M_start==3&&a._M_end_of_storage-a._M_start==3&&memcmp(a._M_start,data,3*sizeof(NSpeechGainManager::CDialogueLayerDef))==0);
- a=a;assert(Copies==3&&Assigns==0&&Destroyed==0);
- b._M_finish=data+1;a=b;assert(Alive==6&&Assigns==1&&Destroyed==2&&a._M_finish-a._M_start==1);
- b._M_finish=data+3;a=b;assert(Alive==8&&Copies==5&&Assigns==2&&Destroyed==2&&a._M_finish-a._M_start==3);assert(memcmp(a._M_start,data,3*sizeof(NSpeechGainManager::CDialogueLayerDef))==0);
- b._M_finish=data+5;a=b;assert(Alive==10&&Copies==10&&Destroyed==5&&a._M_finish-a._M_start==5&&a._M_end_of_storage-a._M_start==5);assert(memcmp(a._M_start,data,5*sizeof(NSpeechGainManager::CDialogueLayerDef))==0);
- b._M_finish=data;a=b;assert(Alive==5&&Destroyed==10&&a._M_finish==a._M_start);a._M_clear();
- }assert(Alive==0&&Destroyed==15);puts("00466281_TEST PASS");}

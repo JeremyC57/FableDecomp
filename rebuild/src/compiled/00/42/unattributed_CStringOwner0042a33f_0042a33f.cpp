@@ -11,6 +11,8 @@
 // Naming (wfr3 C06 u8): the member's default constructor @ 0x0052E5D0 is ??0CUIState@NUISystem@@QAE@XZ (Ego_r.pdb; the target's own
 //   self and its caller 0x0060C900): the member is a NUISystem::CUIState (engine/NUISystem_CUIState.h); was the stand-in
 //   CMember_0052e5d0Member (whose comment called it a string constructor). Same bytes.
+// Size mode: 0x0042A33F is no multiple of 16, so the file was compiled for size (VC7.1 puts a function compiled for speed on a multiple of 16).
+#pragma optimize("s", on)
 #include "engine/NUISystem_CUIState.h"
 
 struct CStringOwner_0042a33f {

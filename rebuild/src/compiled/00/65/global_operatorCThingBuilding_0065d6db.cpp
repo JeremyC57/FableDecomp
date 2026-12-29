@@ -8,6 +8,8 @@
 //   current sha). Symbol map: OPEN.
 // Shape: engine/CIntelligentPointer.h's CIntelligentPointer<T> == CIntelligentPointer<T> (the FableWin02179d3e body, under its existing opt-in
 //   FABLE_RETAIL_CTCTARGETINGPLAYER_UPDATE_LIST; this unit uses only that operator), explicitly instantiated.
+// Size mode: 0x0065D6DB is no multiple of 16, so the file was compiled for size (VC7.1 puts a function compiled for speed on a multiple of 16).
+#pragma optimize("s", on)
 #include "rebuild_abi.h"
 class CThingTrackNode;
 #define FABLE_RETAIL_CINTELLIGENTPOINTER

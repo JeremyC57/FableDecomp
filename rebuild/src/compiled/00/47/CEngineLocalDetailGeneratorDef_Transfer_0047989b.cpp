@@ -4,6 +4,8 @@
 //   (CEngineLocalDetailGeneratorDef) slot 18 = this address (rtti-vtables-full.tsv, the only vftable holding it); the landed CEngineLocalDetailGeneratorDef vftable emitter
 //   0x00455c8a binds that spelling at its slot 18. Local model: `virtual` with the leading pad shrunk by the vfptr so +0x3c is kept
 //   (R1 / R488-1); pointer -> reference of the same type (R489-3: the body only forwards ctx). The callee keeps its HEAD spelling (debt).
+// Size mode: 0x0047989B is no multiple of 16, so the file was compiled for size (VC7.1 puts a function compiled for speed on a multiple of 16).
+#pragma optimize("s", on)
 namespace std { template <class T1> class allocator; }
 namespace std { template <class T1, class T2> class vector; }
 class CEngineLocalDetailLayerDef;

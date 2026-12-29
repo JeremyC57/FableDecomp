@@ -4,6 +4,8 @@
 //   the retail RTTI vftable placement (ghidra_out/labels_rtti_port.tsv) names this PDB member at this address. Bytes unchanged.
 // the retail byte offset (natural alignment would shift an odd one).
 // Preamble: the define / include block of the landed precedent CAIStateGroupBanditGossip_Update_0090e5d0.cpp.
+// Size mode: 0x008FD3DC is no multiple of 16, so the file was compiled for size (VC7.1 puts a function compiled for speed on a multiple of 16).
+#pragma optimize("s", on)
 #define FABLE_RETAIL_CTCBASE
 #define FABLE_RETAIL_CTHING
 #define FABLE_RETAIL_CTHING_GETTC_EXPANDED

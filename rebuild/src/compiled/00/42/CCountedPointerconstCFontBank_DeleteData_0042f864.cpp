@@ -7,6 +7,8 @@
 //   binder 0x0042FC13 binds that spelling here.
 // Shape: engine/CCountedPointer.h DeleteData (`delete static_cast<T*>(data)`) on a polymorphic T (virtual ~CFontBank, slot 0); the explicit
 //   instantiation emits the COMDAT.
+// Size mode: 0x0042F864 is no multiple of 16, so the file was compiled for size (VC7.1 puts a function compiled for speed on a multiple of 16).
+#pragma optimize("s", on)
 #define FABLE_RETAIL_CFONTBANK
 #include "engine/CFontBank.h"
 

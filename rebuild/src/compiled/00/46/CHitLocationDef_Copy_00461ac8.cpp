@@ -7,6 +7,8 @@
 // Respell (NF425): was the stand-in self _CHitLocationDef_Copy; now the real virtual member, so the RTTI-placed name is defined.
 // Header: the class's own header engine/CHitLocationDef.h with the prelude of 00/44/CGameDefinitionManager_InitAndCompile_0044c72b.cpp
 //   (the header declares Copy and operator=).
+// Size mode: 0x00461AC8 is no multiple of 16, so the file was compiled for size (VC7.1 puts a function compiled for speed on a multiple of 16).
+#pragma optimize("s", on)
 #define FABLE_RETAIL_CCHARSTRING
 #define FABLE_RETAIL_CDEFSTRINGTABLE
 #define FABLE_RETAIL_DEF_CLASS_BASE

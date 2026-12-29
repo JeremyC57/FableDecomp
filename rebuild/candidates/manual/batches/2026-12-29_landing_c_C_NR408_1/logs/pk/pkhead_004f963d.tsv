@@ -1,0 +1,4 @@
+# leaf ?_M_clear@?$vector@VCAttackHistoryCombo@@@std@@QAEXXZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0__false_type@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	20	-	n	n	?deallocate@?$allocator@VCAttackHistoryCombo@@@std@@QAEXPAVCAttackHistoryCombo@@I@Z
+NOADDR	NOADDR	-	-	pickany	21	-	n	n	??$_Destroy@PAVCAttackHistoryCombo@@@std@@YAXPAVCAttackHistoryCombo@@0@Z

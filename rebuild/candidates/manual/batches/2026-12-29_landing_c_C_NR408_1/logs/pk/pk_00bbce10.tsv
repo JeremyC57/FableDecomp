@@ -1,0 +1,13 @@
+# leaf ?ClearChildPrimitive@CEngineInternalPrimitiveParticleGroup@@UAEXK@Z  source_a=yes  
+EQ	EQ	00405c10	b,c	pickany	5	5	n	n	??2@YAPAXIPAX@Z
+EQ	EQ	0041c780	b	pickany	11	11	n	n	??0_List_iterator_base@std@@QAE@PAU_List_node_base@1@@Z
+NOADDR	NOADDR	-	-	pickany	38	-	n	n	?erase@CHandleList@@QAEXPAUSHandleListNode@@@Z
+NOADDR	NOADDR	-	-	pickany	6	-	n	n	??0CPrimitiveIterator@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	?GetCount@CIteratorArray@@QBEKXZ
+NOADDR	NOADDR	-	-	pickany	12	-	n	n	??ACIteratorArray@@QAEAAUCPrimitiveIterator@@K@Z
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	??0?$_List_iterator@JU?$_Nonconst_traits@J@std@@@std@@QAE@PAU_List_node_base@1@@Z
+NOADDR	NOADDR	-	-	pickany	28	-	n	n	?allocate@?$allocator@U?$_List_node@J@std@@@std@@QAEPAU?$_List_node@J@2@IPBX@Z
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	?end@?$list@JV?$allocator@J@std@@@std@@QAE?AU?$_List_iterator@JU?$_Nonconst_traits@J@std@@@2@XZ
+EQ	EQ	00429fe3	a2,b,c	pickany	26	26	n	n	?_M_create_node@?$list@JV?$allocator@J@std@@@std@@IAEPAU?$_List_node@J@2@ABJ@Z
+EQ	EQ	0042ab33	a2,b,c	pickany	37	37	n	n	?insert@?$list@JV?$allocator@J@std@@@std@@QAE?AU?$_List_iterator@JU?$_Nonconst_traits@J@std@@@2@U32@ABJ@Z
+EQ	EQ	0042b687	b	pickany	26	26	n	n	?push_back@?$list@JV?$allocator@J@std@@@std@@QAEXABJ@Z

@@ -1,24 +1,27 @@
-#include "rebuild_abi.h"
+// Behaviour test for 0x0045D500 CCameraManagerDef::Copy(const CDefClassBase*), linked with the row object: it assigns the other definition to this one,
+// once, through CCameraManagerDef::operator= 0x0045D505 (a stub here that records both sides).
 #include <cstdio>
 
-class CCameraManagerDef;
-
-extern void __fastcall CCameraManagerDef_Copy(CCameraManagerDef* thisptr, void* other);
-
-// Provide the forwarded impl so the test links; records the call.
-static int g_called = 0;
-void __fastcall CCameraManagerDef_Copy_impl(CCameraManagerDef* thisptr, void* other)
+class CDefClassBase;
+class CCameraManagerDef {
+public:
+    virtual void Copy(const CDefClassBase* other);                  // the row
+    CCameraManagerDef& operator=(const CCameraManagerDef& other);
+};
+static const void* g_this = 0; static const void* g_other = 0; static int g_called = 0;
+CCameraManagerDef& CCameraManagerDef::operator=(const CCameraManagerDef& other)
 {
-    (void)thisptr; (void)other;
-    g_called = 1;
+    g_this = this; g_other = &other; ++g_called;
+    return *this;
 }
 
 int main()
 {
-    CCameraManagerDef_Copy((CCameraManagerDef*)0x1000, (void*)0x2000);
-    if (g_called == 1)
+    static unsigned char a[0x74], b[0x74];
+    ((CCameraManagerDef*)a)->CCameraManagerDef::Copy((const CDefClassBase*)b);
+    if (g_called == 1 && g_this == a && g_other == b)
         printf("OK_0045d500\n");
     else
         printf("FAIL_0045d500\n");
-    return 0;
+    return g_called == 1 && g_this == a && g_other == b ? 0 : 1;
 }

@@ -4,6 +4,8 @@
 // Was landed as _global::CCountedPointer_CopyCtor_00654c8f (stand-in name).
 // T = NPlayerGui::CDrawQuestInfo::CQuestInfoElement, proven by: AddMiniGameBar 0x0064FC23 binds this converting ctor for its CCountedPointer<CQuestInfoElementMiniGameBar>; it follows ReleaseData<CQuestInfoElementMiniGameBar> 0x00654C63; FableWin.pdb has this exact member-template symbol.
 // Member: the in-class copy constructor of engine/CCountedPointer.h (member template), emitted out of line as its own COMDAT.
+// Size mode: 0x00654C8F is no multiple of 16, so the file was compiled for size (VC7.1 puts a function compiled for speed on a multiple of 16).
+#pragma optimize("s", on)
 #include "engine/CCountedPointer.h"
 #define FABLE_RETAIL_CQUESTMANAGER
 #define FABLE_RETAIL_DEF_CLASS_BASE

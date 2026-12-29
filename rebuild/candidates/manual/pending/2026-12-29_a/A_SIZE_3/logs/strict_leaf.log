@@ -1,0 +1,281 @@
+004e6f06   MATCH            PASS   Copy
+004e7d3e   MATCH            PASS   OnItemSelectedInHand
+004e7d43   MATCH            PASS   ProcessTradeAction
+004e7d48   MATCH            PASS   IncrementQuestCardItemSelection
+004e7d62   MATCH            PASS   GetComponents
+004ea2bb   RELOCATION_MATCH PASS   ~CPersistTraits
+004ebf22   RELOCATION_MATCH PASS   Transfer
+0053ce7a   MATCH            PASS   SetRecomputeOffsets
+00576c39   RELOCATION_MATCH PASS   ProcessButtonBReleased
+0057a25d   MATCH            PASS   IsComponentSerialisable
+0057a67e   RELOCATION_MATCH PASS   GetMoralityMax
+0057f504   MATCH            PASS   sub_0057f504
+005814c6   MATCH            PASS   IsComponentSerialisable
+0058a724   RELOCATION_MATCH PASS   ConstructStyleCardsScreen
+00594be7   MATCH            PASS   OnChangeCategory
+0059b717   RELOCATION_MATCH PASS   GlobalUpdate
+005b3065   MATCH            PASS   OnItemSelected
+005bc0c6   RELOCATION_MATCH PASS   _Destroy<CEngineTextureMorph *>
+005bc4b6   MATCH            PASS   SetSelectedCategoryIndex
+005bc4cb   MATCH            PASS   SetBuildingThing
+005bc589   MATCH            PASS   UpdateMenuScrollButtonsCategory
+005bc65a   MATCH            PASS   ProcessButtonAPressed
+005bc66e   MATCH            PASS   ProcessButtonBHeld
+005bc68f   MATCH            PASS   ProcessButtonXReleased
+005bc693   MATCH            PASS   ProcessDPadUpReleased
+005bc6ab   MATCH            PASS   ProcessDPadRightReleased
+005bd1ae   RELOCATION_MATCH PASS   GetCategoryThingAssociation
+005c2df5   RELOCATION_MATCH PASS   IsRangedWeaponDrawn
+005c2e5e   RELOCATION_MATCH PASS   vfunc_55
+005cc4f8   MATCH            PASS   OnChangeCategory
+005d8797   MATCH            PASS   OnItemSelected
+005ee136   MATCH            PASS   GetExperienceSpentOnAbility
+005fa3a2   MATCH            PASS   HasFrameUpdate
+0064528a   RELOCATION_MATCH PASS   ClearEffects
+00654b7b   WARN STANDIN_LEAF ??$?0VCQuestInfoElementTimer@CDrawQuestInfo@NPlayerGui@@@?$CCountedPointer@VCQuestInfoElement@CDrawQuestInfo@NPlayerGui@@@@QAE@ABV?$CCountedPointer@VCQuestInfoElementTimer@CDrawQuestInfo@NPlayerGui@@@@@Z (catalog CCountedPointer<NPlayerGui::CDrawQuestInfo::CQuestInfoElement>::CCountedPointer<NPlayerGui::CDrawQuestInfo::CQuestInfoElementTimer>; names another function)
+00654b7b   MATCH            PASS   CQuestInfoElementTimer>
+00654c8f   WARN STANDIN_LEAF ??$?0VCQuestInfoElementMiniGameBar@CDrawQuestInfo@NPlayerGui@@@?$CCountedPointer@VCQuestInfoElement@CDrawQuestInfo@NPlayerGui@@@@QAE@ABV?$CCountedPointer@VCQuestInfoElementMiniGameBar@CDrawQuestInfo@NPlayerGui@@@@@Z (catalog CCountedPointer<NPlayerGui::CDrawQuestInfo::CQuestInfoElement>::CCountedPointer<NPlayerGui::CDrawQuestInfo::CQuestInfoElementMiniGameBar>; names another function)
+00654c8f   MATCH            PASS   CQuestInfoElementMiniGameBar>
+00655a86   WARN RELOC_NAME: ?erase@?$list@VCStatUpdate@CMultiStatBar@NPlayerGui@@V?$allocator@VCStatUpdate@CMultiStatBar@NPlayerGui@@@std@@@std@@QAE?AU?$_List_iterator@VCStatUpdate@CMultiStatBar@NPlayerGui@@U?$_Nonconst_traits@VCStatUpdate@CMultiStatBar@NPlayerGui@@@std@@@2@U32@@Z -> 006553d0 labelled 'std_list_node_unlink_and_free'
+00655a86   RELOCATION_MATCH PASS   pop_front
+00658603   MATCH            PASS   CreateDummyVillagersIfNecessary
+0065d263   MATCH            PASS   DeleteData
+0065d624   MATCH            PASS   IS_THING_ALIVE<CThingBuilding*>
+0065d673   RELOCATION_MATCH PASS   operator==<CThingBuilding>
+0065d6db   RELOCATION_MATCH PASS   operator==<CThingBuilding>
+0065db2a   WARN STANDIN_LEAF ??$?0VCVillageTaskHorn@@@?$CCountedPointer@VCVillageTaskBase@@@@QAE@ABV?$CCountedPointer@VCVillageTaskHorn@@@@@Z (catalog CCountedPointer<CVillageTaskBase>::CCountedPointer<CVillageTaskHorn>; names another function)
+0065db2a   MATCH            PASS   CCountedPointer<CVillageTaskHorn>
+0065db75   WARN STANDIN_LEAF ??$?0VCVillageTaskSecuritySweep@@@?$CCountedPointer@VCVillageTaskBase@@@@QAE@ABV?$CCountedPointer@VCVillageTaskSecuritySweep@@@@@Z (catalog CCountedPointer<CVillageTaskBase>::CCountedPointer<CVillageTaskSecuritySweep>; names another function)
+0065db75   MATCH            PASS   CCountedPointer<CVillageTaskSecuritySweep>
+0065ed9d   RELOCATION_MATCH PASS   IsValid
+00661245   MATCH            PASS   HasFrameUpdate
+0066e73d   MATCH            PASS   Close
+00787c18   MATCH            PASS   IsCurrentTrapToCauseKnockdown
+007bbb35   MATCH            PASS   UpdateMovement
+008fd276   MATCH            PASS   IsStillValid
+008fd282   MATCH            PASS   IsRunnable
+008fd3d9   MATCH            PASS   UseLineOfSight
+008fd46b   RELOCATION_MATCH PASS   GetName
+004e74d9   MATCH            PASS   HasFrameUpdate
+004e7d41   MATCH            PASS   ProcessButtonWhitePressed
+004e7d44   MATCH            PASS   ProcessAugmentAction
+004e7d49   MATCH            PASS   DecrementQuestCardItemSelection
+004e7d7a   MATCH            PASS   OnChangeCategory
+004eba68   MATCH            PASS   GetSizeofClass
+0053ce32   MATCH            PASS   IsWrapping
+0056e60a   RELOCATION_MATCH PASS   vfunc_55
+00578e1c   MATCH            PASS   sub_00578e1c
+0057a4fc   MATCH            PASS   OnAdd
+0057a753   RELOCATION_MATCH PASS   OnHealthModified
+0057f6dd   MATCH            PASS   Size
+005819a7   MATCH            PASS   UseQuickAccessExpressionInCutscene
+00592424   MATCH            PASS   sub_00592424
+00595a03   MATCH            PASS   CanStartAttractMode
+0059d9ad   RELOCATION_MATCH PASS   ResetInventoryTradeItems
+005b306f   MATCH            PASS   OnChangeCategory
+005bc216   RELOCATION_MATCH PASS   ~CEnginePrimitive2DMorphedAnimatingMesh
+005bc4c3   MATCH            PASS   OnChangeCategory
+005bc4d8   MATCH            PASS   Draw
+005bc58a   MATCH            PASS   UpdateMenuScrollButtonsItem
+005bc65b   MATCH            PASS   ProcessButtonAHeld
+005bc68d   MATCH            PASS   ProcessButtonXPressed
+005bc691   MATCH            PASS   ProcessButtonYHeld
+005bc69b   MATCH            PASS   ProcessDPadDownReleased
+005bc6d6   RELOCATION_MATCH PASS   RenderUIBackdropQuad
+005c05d5   MATCH            PASS   CCountedPointer
+005c2dfd   RELOCATION_MATCH PASS   GlobalUpdate
+005c2e63   RELOCATION_MATCH PASS   ProcessButtonBReleased
+005cc5e8   MATCH            PASS   sub_005cc5e8
+005d87a1   MATCH            PASS   OnChangeCategory
+005fa39c   MATCH            PASS   OnItemSelected
+00643ea2   MATCH            PASS   ForceToBeNotCentered
+00654af5   MATCH            PASS   IS_THING_ALIVE<CThingObject*>
+00654c05   WARN STANDIN_LEAF ??$?0VCQuestInfoElementCounterList@CDrawQuestInfo@NPlayerGui@@@?$CCountedPointer@VCQuestInfoElement@CDrawQuestInfo@NPlayerGui@@@@QAE@ABV?$CCountedPointer@VCQuestInfoElementCounterList@CDrawQuestInfo@NPlayerGui@@@@@Z (catalog CCountedPointer<NPlayerGui::CDrawQuestInfo::CQuestInfoElement>::CCountedPointer<NPlayerGui::CDrawQuestInfo::CQuestInfoElementCounterList>; names another function)
+00654c05   MATCH            PASS   CQuestInfoElementCounterList>
+00654cb9   RELOCATION_MATCH PASS   operator==<CThingPhysical const>
+00655aa4   WARN RELOC_NAME: ?erase@?$list@VCAutoPickup@CAutoPickupBar@NPlayerGui@@V?$allocator@VCAutoPickup@CAutoPickupBar@NPlayerGui@@@std@@@std@@QAE?AU?$_List_iterator@VCAutoPickup@CAutoPickupBar@NPlayerGui@@U?$_Nonconst_traits@VCAutoPickup@CAutoPickupBar@NPlayerGui@@@std@@@2@U32@@Z -> 006553fd labelled 'std_list_node_unlink_and_free'
+00655aa4   RELOCATION_MATCH PASS   pop_front
+006590bf   RELOCATION_MATCH PASS   EndSecuritySweep
+0065d29b   MATCH            PASS   DeleteData
+0065d639   MATCH            PASS   IS_THING_DEAD<CThingAICreature*>
+0065d691   RELOCATION_MATCH PASS   operator==<CThingBuilding>
+0065d89b   MATCH            PASS   CCountedPointer
+0065db43   WARN STANDIN_LEAF ??$?0VCVillageTaskPatrol@@@?$CCountedPointer@VCVillageTaskBase@@@@QAE@ABV?$CCountedPointer@VCVillageTaskPatrol@@@@@Z (catalog CCountedPointer<CVillageTaskBase>::CCountedPointer<CVillageTaskPatrol>; names another function)
+0065db43   MATCH            PASS   CCountedPointer<CVillageTaskPatrol>
+0065db8e   WARN STANDIN_LEAF ??$?0VCVillageTaskCarryCrate@@@?$CCountedPointer@VCVillageTaskBase@@@@QAE@ABV?$CCountedPointer@VCVillageTaskCarryCrate@@@@@Z (catalog CCountedPointer<CVillageTaskBase>::CCountedPointer<CVillageTaskCarryCrate>; names another function)
+0065db8e   MATCH            PASS   CCountedPointer<CVillageTaskCarryCrate>
+0065ee41   RELOCATION_MATCH PASS   IsValid
+00661248   MATCH            PASS   IsComponentSerialisable
+0066e799   MATCH            PASS   SelectScreenOfType
+00787c1b   RELOCATION_MATCH PASS   IsOpen
+008fd26f   MATCH            PASS   OnActivate
+008fd279   MATCH            PASS   IsTimingCritical
+008fd285   MATCH            PASS   InitStateGroup
+008fd3dc   MATCH            PASS   IsTimingCritical
+008fd4fa   RELOCATION_MATCH PASS   GetName
+004e7d3b   MATCH            PASS   IsComponentSerialisable
+004e7d42   MATCH            PASS   ProcessButtonWhiteReleased
+004e7d45   MATCH            PASS   ProcessQuestActivateAction
+004e7d4a   MATCH            PASS   GetIsEnabled
+004e980e   MATCH            PASS   Copy
+004ebc11   MATCH            PASS   Copy
+0053ce41   MATCH            PASS   IsScrolling
+0056e62d   RELOCATION_MATCH PASS   vfunc_57
+0057a233   MATCH            PASS   ConstructScreen
+0057a4ff   MATCH            PASS   IsReadyToDie
+0057a89d   RELOCATION_MATCH PASS   GetMaxDrunkenness
+005814c3   MATCH            PASS   HasFrameUpdate
+00581a11   MATCH            PASS   GetScreenType
+00594be4   MATCH            PASS   IsComponentSerialisable
+0059b6ed   MATCH            PASS   GetIsEnabled
+005b1255   MATCH            PASS   sub_005b1255
+005b3073   MATCH            PASS   IsInventoryScreen
+005bc4b2   MATCH            PASS   GetSelectedCategoryIndex
+005bc4c4   MATCH            PASS   GetBuildingThing
+005bc586   MATCH            PASS   SetInventorySelectionState
+005bc638   MATCH            PASS   ProcessInventoryInputLeft
+005bc66d   MATCH            PASS   ProcessButtonBPressed
+005bc68e   MATCH            PASS   ProcessButtonXHeld
+005bc692   MATCH            PASS   ProcessButtonYReleased
+005bc6a3   MATCH            PASS   ProcessDPadLeftReleased
+005bc6ed   RELOCATION_MATCH PASS   CaptureBackBufferToTexture
+005c2ded   RELOCATION_MATCH PASS   IsMeleeWeaponDrawn
+005c2e25   RELOCATION_MATCH PASS   ProcessButtonAHeld
+005cbdfa   RELOCATION_MATCH PASS   operator==<CThing>
+005d8794   MATCH            PASS   HasFrameUpdate
+005ee01a   MATCH            PASS   SetAbilityLevelTo
+005fa39f   MATCH            PASS   IsComponentSerialisable
+00643f79   MATCH            PASS   UpdateTimer
+00654b36   WARN STANDIN_LEAF ??$?0VCQuestInfoElementBar@CDrawQuestInfo@NPlayerGui@@@?$CCountedPointer@VCQuestInfoElement@CDrawQuestInfo@NPlayerGui@@@@QAE@ABV?$CCountedPointer@VCQuestInfoElementBar@CDrawQuestInfo@NPlayerGui@@@@@Z (catalog CCountedPointer<NPlayerGui::CDrawQuestInfo::CQuestInfoElement>::CCountedPointer<NPlayerGui::CDrawQuestInfo::CQuestInfoElementBar>; names another function)
+00654b36   MATCH            PASS   CQuestInfoElementBar>
+00654c4a   WARN STANDIN_LEAF ??$?0VCQuestInfoElementTick@CDrawQuestInfo@NPlayerGui@@@?$CCountedPointer@VCQuestInfoElement@CDrawQuestInfo@NPlayerGui@@@@QAE@ABV?$CCountedPointer@VCQuestInfoElementTick@CDrawQuestInfo@NPlayerGui@@@@@Z (catalog CCountedPointer<NPlayerGui::CDrawQuestInfo::CQuestInfoElement>::CCountedPointer<NPlayerGui::CDrawQuestInfo::CQuestInfoElementTick>; names another function)
+00654c4a   MATCH            PASS   CQuestInfoElementTick>
+0065533c   RELOCATION_MATCH PASS   operator=
+006585ee   RELOCATION_MATCH PASS   NotifyHasApologised
+0065d258   MATCH            PASS   DeleteData
+0065d2b1   MATCH            PASS   DeleteData
+0065d655   RELOCATION_MATCH PASS   operator==<CThingBuilding>
+0065d6b6   RELOCATION_MATCH PASS   operator==<CThingBuilding>
+0065da52   WARN STANDIN_LEAF ??$?0VCVillageTaskTorch@@@?$CCountedPointer@VCVillageTaskBase@@@@QAE@ABV?$CCountedPointer@VCVillageTaskTorch@@@@@Z (catalog CCountedPointer<CVillageTaskBase>::CCountedPointer<CVillageTaskTorch>; names another function)
+0065da52   MATCH            PASS   CCountedPointer<CVillageTaskTorch>
+0065db5c   WARN STANDIN_LEAF ??$?0VCVillageTaskPickCrops@@@?$CCountedPointer@VCVillageTaskBase@@@@QAE@ABV?$CCountedPointer@VCVillageTaskPickCrops@@@@@Z (catalog CCountedPointer<CVillageTaskBase>::CCountedPointer<CVillageTaskPickCrops>; names another function)
+0065db5c   MATCH            PASS   CCountedPointer<CVillageTaskPickCrops>
+0065ed3a   MATCH            PASS   GetTaskType
+0065f8ca   RELOCATION_MATCH PASS   IS_THING_ALIVE<CIntelligentPointer<CThingBuilding> >
+0066e734   RELOCATION_MATCH PASS   CBase
+0066e7a6   MATCH            PASS   Copy
+007891ef   MATCH            PASS   HasFrameUpdate
+008fd273   MATCH            PASS   AllowPriorityOverlap
+008fd281   MATCH            PASS   OnReplace
+008fd3a1   RELOCATION_MATCH PASS   GetName
+008fd40a   MATCH            PASS   UseLineOfSight
+004e6cc1   WARN SHARED_HEADER_AVAILABLE CAreaOfEffectAttackDef (engine/CAreaOfEffectAttackDef.h)
+004e6cc1   MATCH            PASS   Copy
+004e7559   WARN SHARED_HEADER_AVAILABLE CTCBoastingPodium (engine/CTCBoastingPodium.h)
+004e7559   MATCH            PASS   HasFrameUpdate
+004ea20e   WARN SHARED_HEADER_AVAILABLE CPersistContext (engine/CPersistContext.h)
+004ea20e   WARN SHARED_HEADER_AVAILABLE CReplaceableMeshDef (engine/CReplaceableMeshDef.h)
+004ea20e   RELOCATION_MATCH PASS   Transfer
+004eb907   WARN SHARED_HEADER_AVAILABLE CMultiStaticMeshEntryDef (engine/CMultiStaticMeshEntryDef.h)
+004eb907   RELOCATION_MATCH PASS   Copy
+004ed459   WARN SHARED_HEADER_AVAILABLE CVectorMap (engine/CVectorMap.h)
+004ed459   WARN SHARED_HEADER_AVAILABLE CAnimationSet (engine/CAnimationSet.h)
+004ed459   WARN SHARED_HEADER_AVAILABLE CPersistContext (engine/CPersistContext.h)
+004ed459   WARN SHARED_HEADER_AVAILABLE CAnimatingObjectDef (engine/CAnimatingObjectDef.h)
+004ed459   RELOCATION_MATCH PASS   Transfer
+0059b795   WARN SHARED_HEADER_AVAILABLE CTCInventoryTrade (engine/CTCInventoryTrade.h)
+0059b795   RELOCATION_MATCH PASS   ProcessInventoryInputDown
+005fa496   WARN SHARED_HEADER_AVAILABLE CVectorMap (engine/CVectorMap.h)
+005fa496   RELOCATION_MATCH PASS   Sort
+0064464c   WARN SHARED_HEADER_AVAILABLE CDrawStamina (engine/NPlayerGui_CDrawStamina.h)
+0064464c   RELOCATION_MATCH PASS   ClearEffects
+00658e73   WARN SHARED_HEADER_AVAILABLE CTCVillage (engine/CTCVillage.h)
+00658e73   RELOCATION_MATCH PASS   ResetCrier
+00788d68   WARN SHARED_HEADER_AVAILABLE CIntelligentPointer (engine/CIntelligentPointer.h)
+00788d68   WARN STANDIN_LEAF ??$?0V?$CIntelligentPointer@VCThing@@@@M@?$pair@V?$CIntelligentPointer@VCThing@@@@J@std@@QAE@ABU?$pair@V?$CIntelligentPointer@VCThing@@@@M@1@@Z (catalog std::pair<CIntelligentPointer<CThing>, long>::pair; names another function)
+00788d68   RELOCATION_MATCH PASS   pair
+008fd2e5   WARN SHARED_HEADER_AVAILABLE CAIStateGroup_MinionSleep (engine/CAIStateGroup_MinionSleep.h)
+008fd2e5   RELOCATION_MATCH PASS   GetName
+008fd343   WARN SHARED_HEADER_AVAILABLE CAIStateGroup_MinionReactToCriminal (engine/CAIStateGroup_MinionReactToCriminal.h)
+008fd343   RELOCATION_MATCH PASS   GetName
+008fd37c   WARN SHARED_HEADER_AVAILABLE CAIStateGroup_MinionGuardFollowPlayer (engine/CAIStateGroup_MinionGuardFollowPlayer.h)
+008fd37c   RELOCATION_MATCH PASS   GetName
+008fd40d   WARN SHARED_HEADER_AVAILABLE CAIStateGroup_MinionMotherProtectFamily (engine/CAIStateGroup_MinionMotherProtectFamily.h)
+008fd40d   RELOCATION_MATCH PASS   GetName
+008fd483   WARN SHARED_HEADER_AVAILABLE CAIStateGroup_MinionFaceHero (engine/CAIStateGroup_MinionFaceHero.h)
+008fd483   RELOCATION_MATCH PASS   GetName
+008fd4bc   WARN SHARED_HEADER_AVAILABLE CAIStateGroup_MinionReactToCorpse (engine/CAIStateGroup_MinionReactToCorpse.h)
+008fd4bc   RELOCATION_MATCH PASS   GetName
+008fd582   WARN SHARED_HEADER_AVAILABLE CAIStateGroup_MinionSitAtWork (engine/CAIStateGroup_MinionSitAtWork.h)
+008fd582   RELOCATION_MATCH PASS   GetName
+004e6d71   WARN SHARED_HEADER_AVAILABLE CTCLightningNode (engine/CTCLightningNode.h)
+004e6d71   MATCH            PASS   GetInterfaceType
+004e7e36   WARN SHARED_HEADER_AVAILABLE CPersistContext (engine/CPersistContext.h)
+004e7e36   WARN SHARED_HEADER_AVAILABLE CSkeletalMorphDef (engine/CSkeletalMorphDef.h)
+004e7e36   RELOCATION_MATCH PASS   Transfer
+004ea6d8   WARN SHARED_HEADER_AVAILABLE CTavernGameDef (engine/CTavernGameDef.h)
+004ea6d8   MATCH            PASS   Copy
+004ec153   WARN SHARED_HEADER_AVAILABLE CSoundAtmospheresDef (engine/CSoundAtmospheresDef.h)
+004ec153   RELOCATION_MATCH PASS   Transfer
+004ede1b   WARN SHARED_HEADER_AVAILABLE CPersistContext (engine/CPersistContext.h)
+004ede1b   WARN SHARED_HEADER_AVAILABLE CMultiStaticMeshDef (engine/CMultiStaticMeshDef.h)
+004ede1b   RELOCATION_MATCH PASS   Transfer
+005f8578   WARN SHARED_HEADER_AVAILABLE CDefPointeeBase (engine/CDefPointeeBase.h)
+005f8578   WARN SHARED_HEADER_AVAILABLE CHeroAbilityDef (engine/CHeroAbilityDef.h)
+005f8578   WARN SHARED_HEADER_AVAILABLE CDefPointer (engine/CDefPointer.h)
+005f8578   MATCH            PASS   pair
+00643d84   WARN SHARED_HEADER_AVAILABLE CDrawBase (engine/NPlayerGui_CDrawBase.h)
+00643d84   RELOCATION_MATCH PASS   GetPlayer
+00645605   WARN SHARED_HEADER_AVAILABLE CDrawQuickAccessIcons (engine/NPlayerGui_CDrawQuickAccessIcons.h)
+00645605   RELOCATION_MATCH PASS   ClearEffects
+00787c34   WARN SHARED_HEADER_AVAILABLE CTCProjectileTrap (engine/CTCProjectileTrap.h)
+00787c34   MATCH            PASS   ResetTrap
+008fd242   WARN SHARED_HEADER_AVAILABLE CAIStateGroup_MinionWander (engine/CAIStateGroup_MinionWander.h)
+008fd242   RELOCATION_MATCH PASS   GetName
+008fd2f8   WARN SHARED_HEADER_AVAILABLE CAIStateGroup_MinionWorkInInn (engine/CAIStateGroup_MinionWorkInInn.h)
+008fd2f8   RELOCATION_MATCH PASS   GetName
+008fd356   WARN SHARED_HEADER_AVAILABLE CAIStateGroup_MinionGuardReactToCriminal (engine/CAIStateGroup_MinionGuardReactToCriminal.h)
+008fd356   RELOCATION_MATCH PASS   GetName
+008fd3b4   WARN SHARED_HEADER_AVAILABLE CAIStateGroup_MinionGossip (engine/CAIStateGroup_MinionGossip.h)
+008fd3b4   RELOCATION_MATCH PASS   GetName
+008fd433   WARN SHARED_HEADER_AVAILABLE CAIStateGroup_MinionKidGroupTag (engine/CAIStateGroup_MinionKidGroupTag.h)
+008fd433   RELOCATION_MATCH PASS   GetName
+008fd496   WARN SHARED_HEADER_AVAILABLE CAIStateGroup_MinionPutOutFires (engine/CAIStateGroup_MinionPutOutFires.h)
+008fd496   RELOCATION_MATCH PASS   GetName
+008fd51f   WARN SHARED_HEADER_AVAILABLE CAIStateGroup_MinionHasInformation (engine/CAIStateGroup_MinionHasInformation.h)
+008fd51f   RELOCATION_MATCH PASS   GetName
+004e6d87   WARN SHARED_HEADER_AVAILABLE CTCLightningNode (engine/CTCLightningNode.h)
+004e6d87   MATCH            PASS   HasFrameUpdate
+004e7fc2   WARN SHARED_HEADER_AVAILABLE CTCCreatureHitNotification (engine/CTCCreatureHitNotification.h)
+004e7fc2   MATCH            PASS   GetInterfaceType
+004eb6c8   WARN SHARED_HEADER_AVAILABLE CMultiStaticMeshDef (engine/CMultiStaticMeshDef.h)
+004eb6c8   RELOCATION_MATCH PASS   Copy
+004ec16f   WARN SHARED_HEADER_AVAILABLE CObjectAugmentationsDef (engine/CObjectAugmentationsDef.h)
+004ec16f   MATCH            PASS   Copy
+005819f2   WARN SHARED_HEADER_AVAILABLE CTCBase (engine/CTCBase.h)
+005819f2   WARN SHARED_HEADER_AVAILABLE CTCInventory (engine/CTCInventory.h)
+005819f2   RELOCATION_MATCH PASS   GetQuickAccessIndexFromButtonIndex
+005fa47d   WARN SHARED_HEADER_AVAILABLE CVectorMap (engine/CVectorMap.h)
+005fa47d   RELOCATION_MATCH PASS   Sort
+00643ff6   WARN SHARED_HEADER_AVAILABLE CCrimeStatBar (engine/NPlayerGui_CCrimeStatBar.h)
+00643ff6   MATCH            PASS   SetFine
+00645821   WARN SHARED_HEADER_AVAILABLE CDrawMeleeActionButtonEffects (engine/NPlayerGui_CDrawMeleeActionButtonEffects.h)
+00645821   RELOCATION_MATCH PASS   ClearEffects
+00787d94   WARN SHARED_HEADER_AVAILABLE CTCBase (engine/CTCBase.h)
+00787d94   WARN SHARED_HEADER_AVAILABLE CTCTrapBase (engine/CTCTrapBase.h)
+00787d94   RELOCATION_MATCH PASS   OnKill
+008fd2b7   WARN SHARED_HEADER_AVAILABLE CAIStateGroup_GoToBed (engine/CAIStateGroup_GoToBed.h)
+008fd2b7   RELOCATION_MATCH PASS   GetName
+008fd31d   WARN SHARED_HEADER_AVAILABLE CAIStateGroup_MinionFindPersonalSpace (engine/CAIStateGroup_MinionFindPersonalSpace.h)
+008fd31d   RELOCATION_MATCH PASS   GetName
+008fd369   WARN SHARED_HEADER_AVAILABLE CAIStateGroup_MinionGuardReactToBribe (engine/CAIStateGroup_MinionGuardReactToBribe.h)
+008fd369   RELOCATION_MATCH PASS   GetName
+008fd3e5   WARN SHARED_HEADER_AVAILABLE CAIStateGroup_BanditGossip (engine/CAIStateGroup_BanditGossip.h)
+008fd3e5   RELOCATION_MATCH PASS   GetName
+008fd446   WARN SHARED_HEADER_AVAILABLE CAIStateGroup_MinionKidCalledToMother (engine/CAIStateGroup_MinionKidCalledToMother.h)
+008fd446   RELOCATION_MATCH PASS   GetName
+008fd4a9   WARN SHARED_HEADER_AVAILABLE CAIStateGroup_MinionWatchFires (engine/CAIStateGroup_MinionWatchFires.h)
+008fd4a9   RELOCATION_MATCH PASS   GetName
+008fd557   WARN SHARED_HEADER_AVAILABLE CAIStateGroup_MinionSitOnSeat (engine/CAIStateGroup_MinionSitOnSeat.h)
+008fd557   RELOCATION_MATCH PASS   GetName
+strict leaf + headers: 207 / 207 MATCH or RELOCATION_MATCH with PASS

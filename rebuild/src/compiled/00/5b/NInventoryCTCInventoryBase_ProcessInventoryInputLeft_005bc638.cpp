@@ -11,6 +11,8 @@
 // Shape: a one-case switch (retail `dec eax ; jne`); an `== 1` test compiles to `cmp [ecx+0x1c],1`.
 // Layout: retail CTCInventoryBase (no engine header): InventorySelectionState +0x1c (Ego_r.pdb +0x20, PDB minus 4 as for
 // Categories +0x20 in landed 0x005BCE3C).
+// Size mode: 0x005BC638 is no multiple of 16, so the file was compiled for size (VC7.1 puts a function compiled for speed on a multiple of 16).
+#pragma optimize("s", on)
 namespace NInventory {
 
 class CTCInventoryBase {

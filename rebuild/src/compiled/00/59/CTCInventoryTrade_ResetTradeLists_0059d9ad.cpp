@@ -8,6 +8,8 @@
 //   ?RemoveAllItemsFromCategory@CTCInventoryTrade@@QAEXW4EInventoryCategoryIdentifier@NInventory@@@Z with the PDB enumerators
 //   INVENTORY_CATEGORY_IDENTIFIER_TRADE_SELL (12) / _TRADE_BUY (11). Was the CMemoryAllocator::ClearPerformanceStats / Clear(int) stand-in
 //   (catalog CTCInventoryTrade::ResetTradeList).
+// Size mode: 0x0059D9AD is no multiple of 16, so the file was compiled for size (VC7.1 puts a function compiled for speed on a multiple of 16).
+#pragma optimize("s", on)
 #define FABLE_RETAIL_CCHARSTRING
 #define FABLE_RETAIL_CWIDESTRING
 #define FABLE_RETAIL_CTCBASE

@@ -1,3 +1,5 @@
+// Size mode: 0x004EA2BB is no multiple of 16, so the file was compiled for size (VC7.1 puts a function compiled for speed on a multiple of 16).
+#pragma optimize("s", on)
 extern "C" void __cdecl free(void* block);   // 0x00BFEA14 (MSVCR71)
 // Leaf: ??1?$CPersistTraits@VCReplaceableMeshes@NGraphicAppearance@@@@QAE@XZ
 // Naming (PLAN5 P4A_MIX16): FableWin.pdb ??1?$CPersistTraits@VCReplaceableMeshes@NGraphicAppearance@@@@QAE@XZ, the traits object's destructor

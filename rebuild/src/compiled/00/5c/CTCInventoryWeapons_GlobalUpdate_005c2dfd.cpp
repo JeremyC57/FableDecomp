@@ -4,6 +4,8 @@
 // (rebuild/manifest/rtti-vtables.tsv); the base body 0x005BDD39 is slot 26 of the CTCInventoryBase vtables.
 // Names (PLAN6 producer P3): Ego_r.pdb / FableWin.pdb ?GlobalUpdate@CTCInventoryWeapons@@UAEX_N@Z; the callee binds the base member's PDB spelling. Was a free extern "C"
 //   forwarder to the placeholder ForwardTarget_005bdd39.
+// Size mode: 0x005C2DFD is no multiple of 16, so the file was compiled for size (VC7.1 puts a function compiled for speed on a multiple of 16).
+#pragma optimize("s", on)
 #define FABLE_RETAIL_DEF_CLASS_BASE
 #define FABLE_RETAIL_CINTELLIGENTPOINTER
 #define FABLE_RETAIL_CTCBASE

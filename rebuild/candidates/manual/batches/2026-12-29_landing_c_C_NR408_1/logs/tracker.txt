@@ -1,0 +1,28 @@
+moves 25 expected 25
+
+MOVE	00450747	split_unknown	->	agree_descriptive	1	?_M_erase@?$_Rb_tree@JU?$pair@$$CBJVCBlendedParticleEffectSet@@@std@@U?$_Select1st@U?$pair@$$CBJVCBlendedParticleEffectSet@@@std@@@2@U?$less@J@2@V?$allocator@U?$pair@$$CBJVCBlendedParticleEffectSet@@@std@@@2@@std@@AAEXPAU?$_Rb_tree_node@U?$pair@$$CBJVCBlendedParticleEffectSet@@@std@@@2@@Z
+MOVE	0045d500	rtti_identified	->	agree_pdb	1	?Copy@CCameraManagerDef@@UAEXPBVCDefClassBase@@@Z
+MOVE	0045d505	split_fixable	->	agree_pdb	1	??4CCameraManagerDef@@QAEAAV0@ABV0@@Z
+MOVE	004d799a	split_fixable	->	agree_pdb	1	?ReleaseData@?$CCountedPointer@VCLightningBranch@CTCLightningNode@@@@QAEXXZ
+MOVE	004dbee7	generated_linkonly	->	agree_pdb	1	??_G?$CCountedPointer@VCLightningBranch@CTCLightningNode@@@@QAEPAXI@Z
+MOVE	004ea40b	split_unknown	->	agree_descriptive	1	?erase@?$vector@VCEngineGraphic@@V?$allocator@VCEngineGraphic@@@std@@@std@@QAEPAVCEngineGraphic@@PAV3@0@Z
+MOVE	004f963d	split_unknown	->	agree_descriptive	1	?_M_clear@?$vector@VCAttackHistoryCombo@@V?$allocator@VCAttackHistoryCombo@@@std@@@std@@IAEXXZ
+MOVE	0084ace0	split_fixable	->	agree_pdb	1	?remove@?$list@JV?$allocator@J@std@@@std@@QAEXABJ@Z
+MOVE	008f5c50	agree_unverified	->	agree_pdb	1	?ModifyHeroStats@CHitThing@NHeroStatModifierEvent@@UBEXAAVCTCHeroStats@@@Z
+MOVE	0098d820	split_unknown	->	agree_std	1	?push_back@?$vector@VC4DVector@@V?$allocator@VC4DVector@@@std@@@std@@QAEXABVC4DVector@@@Z
+MOVE	0098db20	split_fixable	->	agree_pdb	1	?push_back@?$CIndexedArray@VCCharString@@@@QAEXABVCCharString@@@Z
+MOVE	009d81e0	split_unknown	->	agree_descriptive	1	?DisableVTuneCollection@@YIXXZ
+MOVE	00a25d20	split_fixable	->	agree_pdb	1	?BuildMesh@CMeshData@CPhysicsMeshInfo@@QAEXXZ
+MOVE	00a55420	split_fixable	->	agree_pdb	1	??1C3DAnimFileSequenceChunk@@UAE@XZ
+MOVE	00aafff0	rtti_identified	->	agree_pdb	1	??_GC3DAnimFileSequenceChunk@@UAEPAXI@Z
+MOVE	00ae4ea0	split_unknown	->	standin	1	??$__uninitialized_copy@PAVCUnprovenRecord_00ae6c70@@PAV1@@std@@YIPAVCUnprovenRecord_00ae6c70@@PAV1@00ABU__false_type@0@@Z
+MOVE	00ae82c0	split_unknown	->	agree_std	1	?_M_fill_insert@?$vector@VC3DGroup2@@V?$allocator@VC3DGroup2@@@std@@@std@@QAEXPAVC3DGroup2@@IABV3@@Z
+MOVE	00af7c10	split_fixable	->	agree_pdb	1	??1CDecal@NParticleEngine@@QAE@XZ
+MOVE	00af7ca0	agree_unverified	->	agree_pdb	1	?Delete@CDecal@NParticleEngine@@UAEXXZ
+MOVE	00af8ad0	split_fixable	->	agree_pdb	1	??3CDecal@NParticleEngine@@SIXPAX@Z
+MOVE	00b28e40	split_unknown	->	agree_descriptive	1	??$GetDef@VCEngineVideoOptionsDef@@@CDefinitionManager@@QBE_NABVCCharString@@PAV?$CDefPointer@$$CBVCEngineVideoOptionsDef@@@@@Z
+MOVE	00b2ea90	split_unknown	->	agree_std	1	?clear@?$_List_base@V?$CCountedPointer@VCCompositeSurfaceCache@@@@V?$allocator@V?$CCountedPointer@VCCompositeSurfaceCache@@@@@std@@@std@@QAEXXZ
+MOVE	00b2ebb0	standin	->	agree_descriptive	1	??1?$_List_base@V?$CCountedPointer@VCCompositeSurfaceCache@@@@V?$allocator@V?$CCountedPointer@VCCompositeSurfaceCache@@@@@std@@@std@@QAE@XZ
+MOVE	00b2ec50	standin	->	agree_pdb	1	??1?$list@V?$CCountedPointer@VCCompositeSurfaceCache@@@@V?$allocator@V?$CCountedPointer@VCCompositeSurfaceCache@@@@@std@@@std@@QAE@XZ
+MOVE	013b8636	split_unknown	->	agree_pdb	1	
+addresses that gain a spelling outside EXPECTED_MOVES: 0

@@ -21,6 +21,8 @@
 // row's; where they speak of local models, stand-ins or helper declarations they describe the pre-port body (the shared headers below supply those now).
 // Flags: /O2 /Oy /W3
 // Leaf: ?CaptureBackBufferToTexture@CTCInventoryBase@NInventory@@QAEXXZ
+// Size mode: 0x005BC6ED is no multiple of 16, so the file was compiled for size (VC7.1 puts a function compiled for speed on a multiple of 16).
+#pragma optimize("s", on)
 #define FABLE_RETAIL_CTCBASE
 #define FABLE_RETAIL_CTCINVENTORYBASE
 #define FABLE_RETAIL_CTCINVENTORYBASE_CAPTUREBACKBUFFER

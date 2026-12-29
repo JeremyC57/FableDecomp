@@ -1,36 +1,30 @@
-#include <cstdio>
-struct CDefClassBase_Retail {
-    virtual void v00() { }
-    unsigned char _body[0x24];
-    CDefClassBase_Retail& operator=(const CDefClassBase_Retail& other) { _body[0] = other._body[0]; return *this; }
-};
-static int g_vectorAssigns = 0;
-struct CRetailVector_CCharString {
-    void* first; void* last; void* end;
-    CRetailVector_CCharString& operator=(const CRetailVector_CCharString& other) { first = other.first; last = other.last; end = other.end; ++g_vectorAssigns; return *this; }
-};
-class CConversation : public CDefClassBase_Retail { public:
-    long Lines; CRetailVector_CCharString Speaker; CRetailVector_CCharString Dialogue; CRetailVector_CCharString Animation; CRetailVector_CCharString AnimLoop;
-    virtual void v00() { }
-    CConversation& operator=(const CConversation& other);
-};
-CConversation& CConversation::operator=(const CConversation& other)
-{
-    CDefClassBase_Retail::operator=(other);
-    Lines = other.Lines;
-    Speaker = other.Speaker;
-    Dialogue = other.Dialogue;
-    Animation = other.Animation;
-    AnimLoop = other.AnimLoop;
-    return *this;
-}
+// Behaviour test for 0x00E54C50 CConversation::operator=(const CConversation&), linked with the row object.
+// The row is called through its linker name on raw storage; what it calls is a function of the test.
+#include <stdio.h>
+
+struct CEvent { char What; const void* Self; const void* Other; };
+static CEvent g_events[8];
+static int g_count = 0;
+static void Log(char what, const void* self, const void* other) { CEvent e = { what, self, other }; if (g_count < 8) g_events[g_count] = e; ++g_count; }
+extern "C" void* __fastcall AssignBase(void* self, void*, const void* other) { Log('B', self, other); return self; }        // CDefClassBase::operator= 0x00431F10
+extern "C" void* __fastcall AssignStrings(void* self, void*, const void* other) { Log('S', self, other); return self; }     // std::vector<CCharString>::operator= 0x00432EE9
+extern "C" long __fastcall Row(void* self, void*, const void* other);
+#pragma comment(linker, "/alternatename:@Row@12=??4CConversation@@QAEAAV0@ABV0@@Z")
+#pragma comment(linker, "/alternatename:??4?$vector@VCCharString@@V?$allocator@VCCharString@@@std@@@std@@QAEAAV01@ABV01@@Z=@AssignStrings@12")
+#pragma comment(linker, "/alternatename:??4CDefClassBase@@QAEAAV0@ABV0@@Z=@AssignBase@12")
+
+#define CHECK(x) if (!(x)) { printf("00e54c50_TEST FAIL: %s\n", #x); return 1; }
+
 int main()
 {
-    int a, b;
-    CConversation c; c._body[0] = 9; c.Lines = 4; c.Speaker.first = &a; c.Dialogue.end = &b; c.Animation.first = 0; c.AnimLoop.last = 0;
-    CConversation d; d._body[0] = 0; d.Lines = 0; d.Speaker.first = 0; d.Dialogue.end = 0;
-    CConversation& r = (d = c);
-    if (&r != &d || d._body[0] != 9 || d.Lines != 4 || d.Speaker.first != &a || d.Dialogue.end != &b || g_vectorAssigns != 4) { std::printf("00e54c50_TEST FAIL\n"); return 1; }
-    std::printf("00e54c50_TEST PASS\n");
+    static long to[24], from[24];
+    int i;
+    for (i = 0; i < 24; ++i) { to[i] = 0x11110000 + i; from[i] = 0x22220000 + i; }
+    CHECK(Row(to, 0, from) == (long)to);
+    CHECK(g_count == 5 && g_events[0].What == 'B' && g_events[0].Self == to && g_events[0].Other == from);
+    static const int at[4] = { 0x2c / 4, 0x38 / 4, 0x44 / 4, 0x50 / 4 };      // Speaker, Dialogue, Animation, AnimLoop
+    for (i = 0; i < 4; ++i) CHECK(g_events[1 + i].What == 'S' && g_events[1 + i].Self == to + at[i] && g_events[1 + i].Other == from + at[i]);
+    for (i = 0; i < 24; ++i) CHECK(to[i] == (i == 0x28 / 4 ? 0x22220000 : 0x11110000) + i && from[i] == 0x22220000 + i);   // Lines only; no class table is written
+    printf("00e54c50_TEST PASS\n");
     return 0;
 }

@@ -3,6 +3,8 @@
 // Identity: slot 75 of NInventory::CTCInventoryBase's own vtable 0x01253DBC (the body sits at that slot in 9 vtables, all CTCInventoryBase
 //   or derived); engine/NInventory_CTCInventoryBase.h FABLE_RETAIL_CTCINVENTORYBASE_VTABLE lists the class's virtuals in retail slot order
 //   and names slot 75 GetIsEnabled; the Xbox 360 Test PDB order aligned on the TLC-named slots agrees; Ego_r/FableWin name set: ?GetIsEnabled@CTCInventoryBase@NInventory@@UBE_NXZ.
+// Size mode: 0x004E7D4A is no multiple of 16, so the file was compiled for size (VC7.1 puts a function compiled for speed on a multiple of 16).
+#pragma optimize("s", on)
 #define FABLE_RETAIL_CCHARSTRING
 #define FABLE_RETAIL_CWIDESTRING
 #define FABLE_RETAIL_CTCBASE

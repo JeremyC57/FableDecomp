@@ -1,0 +1,43 @@
+addr       parity           behav  name
+00a99110   RELOCATION_MATCH PASS   FindFirstObject
+00abaa10   RELOCATION_MATCH PASS   FindNextPrimitive
+00abb390   RELOCATION_MATCH PASS   FindNextTriangles
+00ac0ce0   RELOCATION_MATCH PASS   FindFirstMap
+00aba360   MATCH            PASS   GetCount
+00ac0ee0   RELOCATION_MATCH PASS   FindNextMap
+
+WINS: 6
+  00a99110 RELOCATION_MATCH C3DAnimFileRootChunk::?FindFirstObject@C3DAnimFileRootChunk@@QBE?AV?$CCountedPointer@$$CBVC3DAnimFileObjectChunk@@@@XZ
+  00abaa10 RELOCATION_MATCH C3DMeshFileSubMeshChunk::?FindNextPrimitive@C3DMeshFileSubMeshChunk@@QBE?AV?$CCountedPointer@$$CBVC3DMeshFilePrimitiveChunk@@@@ABV2@@Z
+  00abb390 RELOCATION_MATCH C3DMeshFilePrimitiveChunk::?FindNextTriangles@C3DMeshFilePrimitiveChunk@@QBE?AV?$CCountedPointer@$$CBVC3DMeshFileTrianglesChunk@@@@ABV2@@Z
+  00ac0ce0 RELOCATION_MATCH C3DMeshFileMaterialChunk::?FindFirstMap@C3DMeshFileMaterialChunk@@QAE?AV?$CCountedPointer@VC3DMeshFileMapChunk@@@@XZ
+  00aba360 MATCH C3DMeshFileVerticesChunk::?GetCount@C3DMeshFileVerticesChunk@@QBEKXZ
+  00ac0ee0 RELOCATION_MATCH C3DMeshFileMaterialChunk::?FindNextMap@C3DMeshFileMaterialChunk@@QBE?AV?$CCountedPointer@$$CBVC3DMeshFileMapChunk@@@@ABV2@@Z
+addr       parity           behav  name
+00a99610   RELOCATION_MATCH PASS   GetNonLoopingDuration
+00abafe0   RELOCATION_MATCH PASS   PeekVertices
+00abc080   RELOCATION_MATCH PASS   CountVertices
+00ac0d70   RELOCATION_MATCH PASS   FindNextMap
+00aba370   MATCH            PASS   GetCount
+00ac1160   RELOCATION_MATCH PASS   GetMap
+
+WINS: 6
+  00a99610 RELOCATION_MATCH C3DAnimFileRootChunk::?GetNonLoopingDuration@C3DAnimFileRootChunk@@QBEMXZ
+  00abafe0 RELOCATION_MATCH C3DMeshFilePrimitiveChunk::?PeekVertices@C3DMeshFilePrimitiveChunk@@QBE?AV?$CCountedPointer@$$CBVC3DMeshFileVerticesChunk@@@@XZ
+  00abc080 RELOCATION_MATCH C3DMeshFileSubMeshChunk::?CountVertices@C3DMeshFileSubMeshChunk@@QBEKXZ
+  00ac0d70 RELOCATION_MATCH C3DMeshFileMaterialChunk::?FindNextMap@C3DMeshFileMaterialChunk@@QAE?AV?$CCountedPointer@VC3DMeshFileMapChunk@@@@ABV?$CCountedPointer@$$CBVC3DMeshFileMapChunk@@@@@Z
+  00aba370 MATCH C3DMeshFileTrianglesChunk::?GetCount@C3DMeshFileTrianglesChunk@@QBEKXZ
+  00ac1160 RELOCATION_MATCH C3DMeshFileMaterialChunk::?GetMap@C3DMeshFileMaterialChunk@@QBE?AV?$CCountedPointer@$$CBVC3DMeshFileMapChunk@@@@W4EMaterialMapType@@@Z
+addr       parity           behav  name
+00aba980   RELOCATION_MATCH PASS   FindFirstPrimitive
+00abb300   RELOCATION_MATCH PASS   FindFirstTriangles
+00abc1b0   RELOCATION_MATCH PASS   CountTriangles
+00ac1020   RELOCATION_MATCH PASS   GetMap
+00ac0e50   RELOCATION_MATCH PASS   FindFirstMap
+
+WINS: 5
+  00aba980 RELOCATION_MATCH C3DMeshFileSubMeshChunk::?FindFirstPrimitive@C3DMeshFileSubMeshChunk@@QBE?AV?$CCountedPointer@$$CBVC3DMeshFilePrimitiveChunk@@@@XZ
+  00abb300 RELOCATION_MATCH C3DMeshFilePrimitiveChunk::?FindFirstTriangles@C3DMeshFilePrimitiveChunk@@QBE?AV?$CCountedPointer@$$CBVC3DMeshFileTrianglesChunk@@@@XZ
+  00abc1b0 RELOCATION_MATCH C3DMeshFileSubMeshChunk::?CountTriangles@C3DMeshFileSubMeshChunk@@QBEKXZ
+  00ac1020 RELOCATION_MATCH C3DMeshFileMaterialChunk::?GetMap@C3DMeshFileMaterialChunk@@QAE?AV?$CCountedPointer@VC3DMeshFileMapChunk@@@@W4EMaterialMapType@@@Z
+  00ac0e50 RELOCATION_MATCH C3DMeshFileMaterialChunk::?FindFirstMap@C3DMeshFileMaterialChunk@@QBE?AV?$CCountedPointer@$$CBVC3DMeshFileMapChunk@@@@XZ

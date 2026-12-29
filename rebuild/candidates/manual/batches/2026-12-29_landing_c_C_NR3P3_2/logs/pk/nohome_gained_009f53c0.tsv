@@ -1,0 +1,16 @@
+??$_Destroy@VCInputEvent@@@std@@YIXPAVCInputEvent@@@Z
+??$__destroy@PAVCInputEvent@@V1@@std@@YIXPAVCInputEvent@@00@Z
+??$__destroy_aux@PAVCInputEvent@@@std@@YIXPAVCInputEvent@@0ABU__false_type@0@@Z
+??0C2DVector@@QAE@ABV0@@Z
+??0CInputEventPackage@@QAE@ABV?$vector@VCInputEvent@@V?$allocator@VCInputEvent@@@std@@@std@@JABVCChecksum@@ABVC2DVector@@2@Z
+??0__false_type@std@@QAE@XZ
+??1?$_STLP_alloc_proxy@PAVCInputEvent@@V1@V?$allocator@VCInputEvent@@@std@@@std@@QAE@XZ
+??1?$_Vector_base@VCInputEvent@@V?$allocator@VCInputEvent@@@std@@@std@@QAE@XZ
+??1?$allocator@VCInputEvent@@@std@@QAE@XZ
+??A?$vector@V?$CCountedPointer@VCJoystick@@@@V?$allocator@V?$CCountedPointer@VCJoystick@@@@@std@@@std@@QAEAAV?$CCountedPointer@VCJoystick@@@@I@Z
+??C?$CCountedPointer@VCJoystick@@@@QBEPAVCJoystick@@XZ
+??C?$scoped_ptr@VCMouse@@@boost@@QBEPAVCMouse@@XZ
+?Get@?$CCountedPointer@VCJoystick@@@@QBEPAVCJoystick@@XZ
+?begin@?$vector@V?$CCountedPointer@VCJoystick@@@@V?$allocator@V?$CCountedPointer@VCJoystick@@@@@std@@@std@@QAEPAV?$CCountedPointer@VCJoystick@@@@XZ
+?deallocate@?$allocator@VCInputEvent@@@std@@QAEXPAVCInputEvent@@I@Z
+?get@?$scoped_ptr@VCMouse@@@boost@@QBEPAVCMouse@@XZ

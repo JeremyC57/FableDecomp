@@ -6,6 +6,8 @@
 // Identity (namepass 2026-10-26): static init call 0x12216f4 registers this GetName with Alloc 0x901d93 (pushed before it); Alloc 0x901d93 -> ctor 0x8fe862 stores (last) the vtable of CAIStateGroup_ApprenticeHero at this+0; literal "SG_APPRENTICE_HERO"; PDB name set ?GetName@CAIStateGroup_ApprenticeHero@@SI?AVCCharString@@XZ and ?Alloc@CAIStateGroup_ApprenticeHero@@SIPAVCAIStateGroupBase@@XZ.
 // Callee: CCharString(const char*, long) 0x0099EBF0 = PDB ??0CCharString@@QAE@PBDJ@Z (was the invented
 //   FableCharStringResult_008fe84f::build).
+// Size mode: 0x008FE84F is no multiple of 16, so the file was compiled for size (VC7.1 puts a function compiled for speed on a multiple of 16).
+#pragma optimize("s", on)
 #define CAIStateGroup_ApprenticeHero CAIStateGroup_ApprenticeHeroLayout
 #include "engine/CAIStateGroup_ApprenticeHero.h"
 #undef CAIStateGroup_ApprenticeHero

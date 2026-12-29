@@ -1,11 +1,8 @@
-// std::__uninitialized_copy(CUnprovenRecord12_00ae4ea0* first, CUnprovenRecord12_00ae4ea0* last, CUnprovenRecord12_00ae4ea0* result, const __false_type&) -- copy-construct [first, last) into raw storage at result, return the end
-// Leaf: ??$__uninitialized_copy@PAVCUnprovenRecord12_00ae4ea0@@PAV1@@std@@YIPAVCUnprovenRecord12_00ae4ea0@@PAV1@00ABU__false_type@0@@Z
+// CUnprovenRecord_00ae6c70 * std::__uninitialized_copy<CUnprovenRecord_00ae6c70 *, CUnprovenRecord_00ae6c70 *>(CUnprovenRecord_00ae6c70 *, CUnprovenRecord_00ae6c70 *, CUnprovenRecord_00ae6c70 *, std::__false_type const &)
+// Leaf: ??$__uninitialized_copy@PAVCUnprovenRecord_00ae6c70@@PAV1@@std@@YIPAVCUnprovenRecord_00ae6c70@@PAV1@00ABU__false_type@0@@Z
 // Retail: Fable.exe (TLC, VC7.1) @ 0x00ae4ea0, 56 bytes, /Gr `__fastcall` (first ecx, last edx, result and the tag on the stack), `ret 8`.
-// Identity (descriptive): its only callers are the grow insert 0x00AE6C70 (head and tail copies) of a 12-byte-element vector in the particle-engine TU, whose push_back 0x00AE7290 has no direct caller; the element type is unproven.
-// Body: STLport 4.6 `for (; first != last; ++first, ++cur) _Construct(&*cur, *first); return cur;` -- the element's implicit copy
-//   constructor is a three-dword block copy (ebx through esi/edi), the placement new null-tests the destination.
-// Shape (family L079).
-class CUnprovenRecord12_00ae4ea0 {                       // descriptive: a 12-byte record of three dwords, implicit copy
+// Name: the STLport 4.6 form of this body; the name of the element type is descriptive, the one of its caller 0x00AE6C70.
+class CUnprovenRecord_00ae6c70 {                       // descriptive: a 12-byte record of three dwords, implicit copy
 public:
     unsigned long Word0, Word1, Word2;                    // +0x00
 };
@@ -21,5 +18,5 @@ _ForwardIter __fastcall __uninitialized_copy(_InputIter __first, _InputIter __la
         _Construct(&*__cur, *__first);
     return __cur;
 }
-template CUnprovenRecord12_00ae4ea0* __fastcall __uninitialized_copy(CUnprovenRecord12_00ae4ea0*, CUnprovenRecord12_00ae4ea0*, CUnprovenRecord12_00ae4ea0*, const __false_type&);
+template CUnprovenRecord_00ae6c70* __fastcall __uninitialized_copy(CUnprovenRecord_00ae6c70*, CUnprovenRecord_00ae6c70*, CUnprovenRecord_00ae6c70*, const __false_type&);
 }   // namespace std

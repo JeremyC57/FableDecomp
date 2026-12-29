@@ -6,6 +6,8 @@
 //   `this+0x3c`; now engine/CCardPositionsDef.h (Ego_r.pdb member Offset, std::vector<C2DVector> at retail +0x3C) and
 //   engine/CPersistContext.h, binding ??$TransferVector@VC2DVector@@@CPersistContext@@.. at 0x00475D99 (that row's own name).
 //   The PDB spelling of the override is the virtual ?Transfer@CCardPositionsDef@@UAEXAAVCPersistContext@@@Z (Ego_r / FableWin).
+// Size mode: 0x004EBF22 is no multiple of 16, so the file was compiled for size (VC7.1 puts a function compiled for speed on a multiple of 16).
+#pragma optimize("s", on)
 #define FABLE_RETAIL_DEF_CLASS_BASE
 #include "engine/CCardPositionsDef.h"
 #include "engine/CPersistContext.h"

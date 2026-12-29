@@ -1,149 +1,53 @@
-// behaviour test for 0x00AC0D70 C3DMeshFileMaterialChunk::FindNextMap(const CCountedPointer<const C3DMeshFileMapChunk>& previous): returns the next "MMAP" sub-chunk after `previous` (skipping another type), add-refs it while held, releases everything after, and a null pointer after the last one
+// Behaviour test for 0x00AC0D70, C3DMeshFileMaterialChunk::FindNextMap(previous). It links the row's object.
+// The next child of the type of `previous` is returned, with one reference more, and null after the last one.
+// `previous` keeps its reference, and no reference is left over.
+// The counted pointer and its block as engine/CCountedPointer.h has them.
 #include <cstdio>
+#include <cstdlib>
 #include <cstring>
-#if defined(_MSC_VER)
-#define FASTCALL __fastcall
-#else
-#define FASTCALL
-#endif
-class CCPPointerInfo {
-public:
-    long RefCount;
-    void (FASTCALL* DeleteFunc)(void* data);
-    void* Data;
-};
-template <class T> class CCountedPointer {
-public:
-    T* Data;
-    CCPPointerInfo* Info;
-    CCountedPointer() : Data(0), Info(0) {}
-    CCountedPointer(const CCountedPointer& other) : Data(other.Data), Info(other.Info) { if (Info) ++Info->RefCount; }
-    template <class U> CCountedPointer(const CCountedPointer<U>& other) : Data(other.Data), Info(other.Info) { if (Info) ++Info->RefCount; }
-    ~CCountedPointer() { ReleaseData(); Data = 0; Info = 0; }
-    void ReleaseData()
-    {
-        if (Info) {
-            if (--Info->RefCount == 0) { Info->DeleteFunc(Info->Data); delete Info; }
-        }
-    }
-    void ShareData(T* data, CCPPointerInfo* info)
-    {
-        if (Info != info) {
-            ReleaseData();
-            Data = data; Info = info;
-            if (info) ++info->RefCount;
-        }
-    }
-    template <class U> void SetStaticCast(const CCountedPointer<U>& other) { ShareData(static_cast<T*>(other.Data), other.Info); }
-};
-static int gLiveChunks = 0;
-class CChunkedFileChunk {
-public:
-    char ChunkType[5];
-    CChunkedFileChunk(const char* type) { std::strncpy(ChunkType, type, 4); ChunkType[4] = 0; ++gLiveChunks; }
-    virtual ~CChunkedFileChunk() { --gLiveChunks; }
-};
-static void FASTCALL DeleteChunk(void* p) { delete (CChunkedFileChunk*)p; }
-class CChunkedFileSuperChunk : public CChunkedFileChunk {
-public:
-    CCountedPointer<CChunkedFileChunk> Sub[4];
-    int NoSub;
-    CChunkedFileSuperChunk() : CChunkedFileChunk("SUPR"), NoSub(0) {}
-    void Add(CChunkedFileChunk* c)
-    {
-        CCPPointerInfo* info = new CCPPointerInfo;
-        info->RefCount = 0; info->DeleteFunc = &DeleteChunk; info->Data = c;
-        Sub[NoSub++].ShareData(c, info);
-    }
-    int Find(const char* type, int from) const
-    {
-        for (int i = from; i < NoSub; ++i)
-            if (std::strcmp(Sub[i].Data->ChunkType, type) == 0) return i;
-        return -1;
-    }
-    int IndexOf(const CChunkedFileChunk* c) const
-    {
-        for (int i = 0; i < NoSub; ++i) if (Sub[i].Data == c) return i;
-        return NoSub;
-    }
-    const CCountedPointer<CChunkedFileChunk> FindFirstSubChunkOfType(const char* type) const
-    {
-        int i = Find(type, 0);
-        return i < 0 ? CCountedPointer<CChunkedFileChunk>() : Sub[i];
-    }
-    CCountedPointer<CChunkedFileChunk> FindFirstSubChunkOfType(const char* type)
-    {
-        int i = Find(type, 0);
-        return i < 0 ? CCountedPointer<CChunkedFileChunk>() : Sub[i];
-    }
-    const CCountedPointer<CChunkedFileChunk> FindNextSubChunkOfType(const CCountedPointer<const CChunkedFileChunk>& previous) const
-    {
-        int i = Find(previous.Data->ChunkType, IndexOf(previous.Data) + 1);
-        return i < 0 ? CCountedPointer<CChunkedFileChunk>() : Sub[i];
-    }
-    CCountedPointer<CChunkedFileChunk> FindNextSubChunkOfType(const CCountedPointer<const CChunkedFileChunk>& previous)
-    {
-        int i = Find(previous.Data->ChunkType, IndexOf(previous.Data) + 1);
-        return i < 0 ? CCountedPointer<CChunkedFileChunk>() : Sub[i];
-    }
-};
-class C3DMeshFileMapChunk : public CChunkedFileChunk {
-public:
-    C3DMeshFileMapChunk() : CChunkedFileChunk("MMAP") {}
-    static const char* FASTCALL GetStaticChunkType() { return "MMAP"; }
-};
-class COtherChunk : public CChunkedFileChunk {
-public:
-    COtherChunk() : CChunkedFileChunk("ZZZZ") {}
-};
-class C3DMeshFileMaterialChunk : public CChunkedFileSuperChunk {
-public:
-    CCountedPointer<C3DMeshFileMapChunk> FindNextMap(const CCountedPointer<const C3DMeshFileMapChunk>& previous);
-};
-CCountedPointer<C3DMeshFileMapChunk> C3DMeshFileMaterialChunk::FindNextMap(const CCountedPointer<const C3DMeshFileMapChunk>& previous)
+
+#pragma comment(linker, "/alternatename:@Run@16=?FindNextMap@C3DMeshFileMaterialChunk@@QAE?AV?$CCountedPointer@VC3DMeshFileMapChunk@@@@ABV?$CCountedPointer@$$CBVC3DMeshFileMapChunk@@@@@Z")
+#pragma comment(linker, "/alternatename:?FindNextSubChunkOfType@CChunkedFileSuperChunk@@QAE?AV?$CCountedPointer@VCChunkedFileChunk@@@@ABV?$CCountedPointer@$$CBVCChunkedFileChunk@@@@@Z=@Next@16")
+#pragma comment(linker, "/alternatename:?FindFirstSubChunkOfType@CChunkedFileSuperChunk@@QAE?AV?$CCountedPointer@VCChunkedFileChunk@@@@PBD@Z=_Unexpected")
+#pragma comment(linker, "/alternatename:?FindFirstSubChunkOfType@CChunkedFileSuperChunk@@QBE?BV?$CCountedPointer@VCChunkedFileChunk@@@@PBD@Z=_Unexpected")
+#pragma comment(linker, "/alternatename:?FindNextSubChunkOfType@CChunkedFileSuperChunk@@QBE?BV?$CCountedPointer@VCChunkedFileChunk@@@@ABV?$CCountedPointer@$$CBVCChunkedFileChunk@@@@@Z=_Unexpected")
+
+extern "C" void Unexpected() { std::printf("FAIL unexpected call\n"); std::exit(2); }
+struct Block { long Count; void (__fastcall* Delete)(void*); void* Data; };
+struct Chunk;
+struct Pointer { Chunk* Data; Block* Info; };
+struct Chunk { char Raw[0x50]; const char* Type; Chunk* Child[6]; int Children; Chunk* Parent; Block* Info; bool Alive; int Deaths; };
+static Block* g_freed[64]; static int g_frees, g_bad, g_firsts, g_nexts, g_held;     // g_held 1: the tree keeps one reference to every chunk; 0: only the pointers hold them
+static void __fastcall Die(void* p) { Chunk* c = static_cast<Chunk*>(p); if (!c->Alive) g_bad = 1; c->Alive = false; ++c->Deaths; }
+void operator delete(void* p) { if (!p) return; for (int i = 0; i < g_frees; ++i) if (g_freed[i] == p) g_bad = 1; if (g_frees < 64) g_freed[g_frees++] = static_cast<Block*>(p); else g_bad = 1; }
+static void Make(Chunk* c, const char* type, Chunk* parent)
 {
-    CCountedPointer<C3DMeshFileMapChunk> chunk;
-    chunk.SetStaticCast(FindNextSubChunkOfType(previous));
-    return chunk;
+    static Block blocks[256]; static int used; if (used == 256) { std::printf("FAIL no block\n"); std::exit(2); }
+    std::memset(c, 0, sizeof *c); c->Type = type; c->Parent = parent; c->Alive = true; c->Info = &blocks[used++]; c->Info->Count = g_held; c->Info->Delete = &Die; c->Info->Data = c;
+    if (parent) parent->Child[parent->Children++] = c;
 }
-static int Check()
+static Pointer* Hand(Pointer* to, Chunk* c) { to->Data = c; to->Info = c ? c->Info : 0; if (c) { if (!c->Alive) g_bad = 1; ++c->Info->Count; } return to; }
+static bool Back(Chunk* c) { return g_held ? c->Alive && c->Info->Count == 1 : !c->Alive && c->Deaths == 1 && c->Info->Count == 0; }   // every reference that was handed out is given back, once
+extern "C" Pointer* __fastcall Next(Chunk* parent, int, Pointer* to, const Pointer* previous)
 {
-    {
-        C3DMeshFileMaterialChunk owner;
-        C3DMeshFileMapChunk* first = new C3DMeshFileMapChunk;
-        C3DMeshFileMapChunk* second = new C3DMeshFileMapChunk;
-        owner.Add(new COtherChunk);
-        owner.Add(first);
-        owner.Add(new COtherChunk);
-        owner.Add(second);
-        C3DMeshFileMaterialChunk& ref = owner;
-        CCountedPointer<const C3DMeshFileMapChunk> prev;
-        prev.SetStaticCast(owner.Sub[1]);
-        {
-            CCountedPointer<C3DMeshFileMapChunk> c = ref.FindNextMap(prev);
-            if (c.Data != second || c.Info != owner.Sub[3].Info || c.Info->RefCount != 2 || prev.Info->RefCount != 2) return 1;
-        }
-        {
-            CCountedPointer<const C3DMeshFileMapChunk> last;
-            last.SetStaticCast(owner.Sub[3]);
-            CCountedPointer<C3DMeshFileMapChunk> c = ref.FindNextMap(last);
-            if (c.Data != 0 || c.Info != 0) return 2;
-        }
-        prev.ReleaseData(); prev.Data = 0; prev.Info = 0;
-        if (owner.Sub[1].Info->RefCount != 1 || owner.Sub[3].Info->RefCount != 1) return 9;
-    }
-    if (gLiveChunks != 0) return 10;
-    {
-        C3DMeshFileMaterialChunk empty;
-        empty.Add(new COtherChunk);
-        if (empty.NoSub != 1) return 11;
-    }
-    return 0;
+    ++g_nexts; if (!previous->Data || !previous->Data->Alive || previous->Info != previous->Data->Info || previous->Info->Count < 1) { g_bad = 1; return Hand(to, 0); }
+    int i = 0; while (i < parent->Children && parent->Child[i] != previous->Data) ++i;
+    for (++i; i < parent->Children; ++i) if (!std::strcmp(parent->Child[i]->Type, previous->Data->Type)) return Hand(to, parent->Child[i]);
+    return Hand(to, 0);
 }
+extern "C" Pointer* __fastcall Run(Chunk* parent, int, Pointer* to, const Pointer* previous);
+#define CHECK(x) if (!(x)) { std::printf("00ac0d70_TEST FAIL line %d\n", __LINE__); return 1; }
+
 int main()
 {
-    int r = Check();
-    if (r != 0) { std::printf("00ac0d70_TEST FAIL\n"); return 1; }
+    for (g_held = 0; g_held < 2; ++g_held) {
+        Chunk parent, c[5]; Pointer got, last, previous; Make(&parent, "ROOT", 0); Make(&c[0], "MMAP", &parent); Make(&c[1], "MMAP", &parent); Make(&c[2], "NONE", &parent); Make(&c[3], "MMAP", &parent); Make(&c[4], "NONE", &parent);
+        Hand(&previous, &c[1]); std::memset(&got, 0xCD, sizeof got); g_nexts = 0; CHECK(Run(&parent, 0, &got, &previous) == &got);
+        CHECK(got.Data == &c[3] && got.Info == c[3].Info && got.Info->Count == 1 + g_held && g_nexts == 1);
+        CHECK(previous.Data == &c[1] && previous.Info == c[1].Info && previous.Info->Count == 1 + g_held);
+        std::memset(&last, 0xCD, sizeof last); CHECK(Run(&parent, 0, &last, &got) == &last && !last.Data && !last.Info);
+        CHECK(!g_bad && !g_frees && c[1].Alive && c[3].Alive && got.Info->Count == 1 + g_held && c[0].Info->Count == g_held);
+    }
     std::printf("00ac0d70_TEST PASS\n");
     return 0;
 }

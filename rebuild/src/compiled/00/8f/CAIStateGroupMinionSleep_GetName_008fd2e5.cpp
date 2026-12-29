@@ -6,6 +6,8 @@
 // Identity (namepass 2026-10-26): static init call 0x121f8a4 registers this GetName with Alloc 0x901f0d (pushed before it); Alloc 0x901f0d stores the vtable of CAIStateGroup_MinionSleep into the new object; literal "SG_MINION_SLEEP"; PDB name set ?GetName@CAIStateGroup_MinionSleep@@SI?AVCCharString@@XZ and ?Alloc@CAIStateGroup_MinionSleep@@SIPAVCAIStateGroupBase@@XZ.
 // Callee: CCharString(const char*, long) 0x0099EBF0 = PDB ??0CCharString@@QAE@PBDJ@Z (was the invented
 //   FableCharStringResult_008fd2e5::build).
+// Size mode: 0x008FD2E5 is no multiple of 16, so the file was compiled for size (VC7.1 puts a function compiled for speed on a multiple of 16).
+#pragma optimize("s", on)
 #define CAIStateGroup_MinionSleep CAIStateGroup_MinionSleepLayout
 #include "engine/CAIStateGroup_MinionSleep.h"
 #undef CAIStateGroup_MinionSleep

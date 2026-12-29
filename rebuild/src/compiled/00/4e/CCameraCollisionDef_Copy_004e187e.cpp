@@ -1,5 +1,7 @@
 // Leaf: ?Copy@CCameraCollisionDef@@UAEXPBVCDefClassBase@@@Z
 // CCameraCollisionDef::Copy(CDefClassBase const*)
+// Size mode: 0x004E187E is no multiple of 16, so the file was compiled for size (VC7.1 puts a function compiled for speed on a multiple of 16).
+#pragma optimize("s", on)
 #define FABLE_RETAIL_CCAMERACOLLISIONDEF_VIRTUAL_MODEL
 #define FABLE_RETAIL_DEF_CLASS_BASE
 #include "engine/CCameraCollisionDef.h"  // retyped onto the PDB layout; byte parity re-verified

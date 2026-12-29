@@ -6,6 +6,8 @@
 //   `dynamic atexit destructor for 'CStartupDefinitionManager::PClass'`, Anniversary Test PDB publics), bound through the shared
 //   engine/CStartupDefinitionManager.h (overlay opt-in PCLASS) in place of the stand-in `int g_value_013b8760` and the local class.
 //   Get returns *PClass (CCountedPointer::operator*, Data at +0).
+// Size mode: 0x0043368D is no multiple of 16, so the file was compiled for size (VC7.1 puts a function compiled for speed on a multiple of 16).
+#pragma optimize("s", on)
 #define FABLE_RETAIL_CCHARSTRING
 #define FABLE_RETAIL_DEF_CLASS_BASE
 #define FABLE_RETAIL_CRESOURCELIST

@@ -7,6 +7,8 @@
 //   ?GetRightStickForce@CManager@NUISystem@@UAEAAVC2DVector@@XZ (public virtual). SetRightStickForce 0x0042D592 (slot 38) stores the
 //   same member.
 // Was: NUISystem::CManager::vfunc_39 (rebuild/src/compiled/00/42/gapscan_sub0042d5aa_0042d5aa.cpp, placeholder ?GetAddr@T@@QAEPAUSub@@XZ).
+// Size mode: 0x0042D5AA is no multiple of 16, so the file was compiled for size (VC7.1 puts a function compiled for speed on a multiple of 16).
+#pragma optimize("s", on)
 #include "engine/NUISystem_CManager.h"
 namespace NUISystem {
 C2DVector& CManager::GetRightStickForce()

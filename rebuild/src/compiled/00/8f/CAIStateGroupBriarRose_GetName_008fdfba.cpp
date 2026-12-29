@@ -6,6 +6,8 @@
 // Identity (namepass 2026-10-26): static init call 0x1220cf4 registers this GetName with Alloc 0x9027e3 (pushed before it); Alloc 0x9027e3 -> ctor 0x9008c1 stores (last) the vtable of CAIStateGroup_BriarRose at this+0; literal "SG_BRIAR_ROSE"; PDB name set ?GetName@CAIStateGroup_BriarRose@@SI?AVCCharString@@XZ and ?Alloc@CAIStateGroup_BriarRose@@SIPAVCAIStateGroupBase@@XZ.
 // Callee: CCharString(const char*, long) 0x0099EBF0 = PDB ??0CCharString@@QAE@PBDJ@Z (was the invented
 //   FableCharStringResult_008fdfba::build).
+// Size mode: 0x008FDFBA is no multiple of 16, so the file was compiled for size (VC7.1 puts a function compiled for speed on a multiple of 16).
+#pragma optimize("s", on)
 #define CAIStateGroup_BriarRose CAIStateGroup_BriarRoseLayout
 #include "engine/CAIStateGroup_BriarRose.h"
 #undef CAIStateGroup_BriarRose
