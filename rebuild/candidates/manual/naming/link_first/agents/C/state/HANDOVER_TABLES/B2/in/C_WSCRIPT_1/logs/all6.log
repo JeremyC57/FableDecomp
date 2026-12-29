@@ -1,57 +1,41 @@
-== remake 06:24
-C_WSCRIPT_1 -> SCRATCH/lanes/CD2/ws1/st.orig/: {'files': 93}; needs before it: -
-leaf 0056f177
-leaf 006b1960
-leaf 0093cb20
-00541120 0054e980 006b1960 00794d90 changed 4
-0
-REFRESHED ws1 4c8d6bf941
-93
-93
-REMAKEDONE
-== fill 06:40
-82 tests; without one: 
-93 rows 0 headers 0 pairs 0 own names
+== objects 08:13
+0042e98f size 256 EQUAL ?Init2@CNewFrontendGameComponent@@AAEXXZ 
+0045dc78 size 136 EQUAL ?_M_insert@?$_Rb_tree@W4ETargetingType@@U?$pair@$$CBW4ETargetingType@@M@std@@U?$_Select1st@U?$pair@$$CBW4ETarg 
+0056f177 size 248 EQUAL ?GetExperienceStatPic@CTCInventoryExperience@@QAEPAVCComponent@NUISystem@@W4EHeroTrainableStatType@@@Z 
+005796fe size 136 EQUAL ?_M_insert@?$_Rb_tree@W4EHeroTrainableStatType@@U?$pair@$$CBW4EHeroTrainableStatType@@PAVCComponent@NUISystem@ 
+00584b86 size 854 EQUAL ?AssignThingPC@CTCInventory@@QAEXJKPAVCComponent@NUISystem@@@Z 
+0093cab0 size 104 EQUAL ?FindNextGuardPatrolPosition@CAIStateGroup_NonVillageGuardPatrol@@AAEXXZ 
+== fill 08:26
+93 rows 5 headers 0 pairs 0 own names
 open:
 
 CATALOG_EDITS 0
-== retail 06:41
+== retail 08:26
 RETAIL rows 93 {'EQUAL': 93}
-== tests 06:41
-00476024 OBJ PASS
-00477cd2 OBJ PASS
-00478ae5 OBJ PASS
-00493ff8 TCC_FAIL Z:\tmp\claude-0\s\974823894990\scratchpad\lanes\CD2\ws1\rt\00493ff8.test.cpp(39) : error C3861: '_msize': identifier not found, even with argument-dependent lookup
-004941f2 TCC_FAIL Z:\tmp\claude-0\s\974823894990\scratchpad\lanes\CD2\ws1\rt\004941f2.test.cpp(41) : error C3861: '_msize': identifier not found, even with argument-dependent lookup
-004e3526 TCC_FAIL Z:\tmp\claude-0\s\974823894990\scratchpad\lanes\CD2\ws1\rt\004e3526.test.cpp(43) : error C3861: '_msize': identifier not found, even with argument-dependent lookup
-0053c7d9 OBJ PASS
-00541120 OBJ PASS
-0054e980 OBJ PASS
-00794d90 OBJ PASS
-006b1960 OBJ PASS
-== controls 06:44
-00493ff8 BASE DOES NOT PASS 00493ff8 TCC_FAIL Z:\tmp\claude-0\s\974823894990\scratchpad\lanes\CD2\ws1\rt\00493ff8.test.cpp(39) : error C3861: '_msize': identifier not found, even with argument-dependent lookup
-
-004941f2 BASE DOES NOT PASS 004941f2 TCC_FAIL Z:\tmp\claude-0\s\974823894990\scratchpad\lanes\CD2\ws1\rt\004941f2.test.cpp(41) : error C3861: '_msize': identifier not found, even with argument-dependent lookup
-
-004e3526 BASE DOES NOT PASS 004e3526 TCC_FAIL Z:\tmp\claude-0\s\974823894990\scratchpad\lanes\CD2\ws1\rt\004e3526.test.cpp(43) : error C3861: '_msize': identifier not found, even with argument-dependent lookup
-
-00794d90 NOT CAUGHT at +9d lea ecx, [ecx], displacement
-55 of 56 errors caught; rows 10 without a place 0
-0053c7d9 NOT CAUGHT at +a lea eax, [esp + 4], displacement
-3 of 4 errors caught; rows 1 without a place 0
-== oldtests 06:51
-      1  
-      1 OBJ PASS
-     92 SELF PASS
-== copiesonly 07:21
-     12 COPIES_ONLY	pass
-     81 TEST_NEEDED	pass
-== 6b 07:21
+== tests 08:26
+0042e98f OBJ PASS
+0045dc78 OBJ PASS
+0056f177 OBJ PASS
+005796fe OBJ PASS
+00584b86 OBJ PASS
+0093cab0 OBJ PASS
+== controls 08:31
+8 of 8 errors caught; rows 1 without a place 0
+8 of 8 errors caught; rows 1 without a place 0
+8 of 8 errors caught; rows 1 without a place 0
+8 of 8 errors caught; rows 1 without a place 0
+8 of 8 errors caught; rows 1 without a place 0
+4 of 4 errors caught; rows 1 without a place 0
+40 of 40 errors caught; rows 1 without a place 0
+536 524 83
+== copiesonly 09:50
+     11 COPIES_ONLY	pass
+     82 TEST_NEEDED	pass
+== 6b 09:50
 clash rc 0
 strong-definition pre-check: 93 row objects, 439 self hits compiled, 0 clashes, 10 HEAD debt, 0 with a declared definer (judged by the link), 0 identical copies of a NODUPLICATES home fixed next (STRONGDEF.txt)
 6B VERDICT C_WSCRIPT_1 PASS rc 0, 0 clashes, 0 lines
-== chkall 07:26
+== chkall 10:17
 == gained
 rows 93 gained copies 0
 == access
@@ -100,13 +84,15 @@ ws1 009407e0 claims ['FableWin'] exact ['Ego_d', 'FableWin'] other access [] ??$
 ws1 00940960.cpp no Leaf or Name
 ws1 00943aa0 claims ['FableWin'] exact ['Ego_d', 'FableWin'] other access [] ??$?0VCVillageTaskCarryCrate@@@?$CIntelligentPointer@VCVillageTaskBase@@@@QAE@AAV?$CIntelligentPointer@VCVilla | FableWin.pdb has seven instances of this constructor for CVillageTaskB
 CHKALLDONE
-== try 07:37
-C_WSCRIPT_1: 93 rows compiled in 36 s
-  own bytes equal 93; not judged (as today) 0; DIFFERENT or own name gone 0 (with nothing left to do: 0); no object 0 (with nothing left to do: 0)
-  rows with wrong used copies 0, more than today: -
-  rows with names that do not fit 0; of them with nothing left to do (an edit is missing): -
-== hg 07:42
+== hg 10:40
 gained 0
-== vt6 07:42
+== vt6 10:40
 VT6 C_WSCRIPT_1 PASS, 23 rows with tables
-ALL4DONE
+== readers 10:43
+3313 files 3008 rows more ['00401620', '00402510', '004069e0', '00406ae0', '00406c20', '00407030', '004083e0', '004084b0', '00408500', '00408550', '004085a0', '004085f0']
+3008
+rows checked 3008 -> differing lines in SCRATCH/lanes/CD2/ws1/out/eq.tsv
+rows that differ: 004fb310 005bc1b0 0093b640 0094fdf0 00951fb0 
+READERSDONE
+== base 4c8d6bf9419e4d7250b7866455a03f9bd7a739ad kit 4c8d6bf9419e4d7250b7866455a03f9bd7a739ad 11:00
+ALL6DONE

@@ -17,9 +17,8 @@
 //   handles' addresses from escaping: their dead `Object = 0` stores vanish and `this` shares its spill slot with the ability handle
 //   (frame 0x34, as retail). The swap action's slot parameter is pushed in both arms; the spell arm's tail then cross-jumps into the
 //   thing arm (retail's block order), where one shared push after the if/else lays the arms out consecutively.
-// Header: overlay FABLE_RETAIL_CTCINVENTORY_ASSIGNTHINGPC (hdr/engine/CTCInventory.h: the two declarations). CAbilityDef has no shared
-//   header (only _quarantine/): a local class on the shared CSubDefClassBase with the Ego_r.pdb member Ability at +0x28 and the inline
-//   StatGetTypeName of the landed 0x005936C2.
+// Header: overlay FABLE_RETAIL_CTCINVENTORY_ASSIGNTHINGPC (hdr/engine/CTCInventory.h: the two declarations). CAbilityDef comes
+//   from engine/CAbilityDef.h (Ability +0x28) with its inline StatGetTypeName (FABLE_RETAIL_CABILITYDEF_STATGETTYPENAME).
 // Locals: previous, manager, old, deletion, icon, sprite, action, isSpell, def, ability, swap are descriptive names.
 // DEF50 (R48-3 category B): the CActionParam inline-dtor opt-ins, so this TU's pick-any ??_GCActionParam* copies expand the
 // inline dtor as retail's 0x0041C88F / 0x0041C8C5 / 0x0047CE87 / 0x0047CEBD do. Row code unchanged.
@@ -76,19 +75,14 @@
 #include "engine/CWorld.h"
 #include "engine/CGameDefinitionManager.h"
 #include "engine/CThingObjectDef.h"
-#include "engine/EHeroAbility.h"
+#define FABLE_RETAIL_CDEFSTRINGTABLE
+#define FABLE_RETAIL_CABILITYDEF_STATGETTYPENAME
+#include "engine/CAbilityDef.h"
 
 using NUISystem::CComponent;
 using NUISystem::CAction;
 using NUISystem::CActionParamSLONG;
 using NUISystem::CActionParamULONG;
-
-// CAbilityDef stays local, engine/CAbilityDef.h has no StatGetTypeName: RTTI .?AVCAbilityDef@@ : CSubDefClassBase (sizeof 0x25), Ego_r.pdb member Ability +0x28.
-class CAbilityDef : public CSubDefClassBase {
-public:
-    static CCharString FABLE_FASTCALL StatGetTypeName() { return CCharString("CAbilityDef", -1); }   // ?StatGetTypeName@CAbilityDef@@SI?AVCCharString@@XZ (inline)
-    EHeroAbility Ability;                                            // +0x28
-};
 
 // No optimize("y", off): size mode gives this function its frame pointer by itself, and the TU's pick-any copies
 // (the CActionParam ??_G, list<CActionParam*> insert / _M_create_node, ...) build frame-pointer-omitted as retail's.

@@ -21,6 +21,7 @@
 #define FABLE_RETAIL_CTCINVENTORYBASE
 #define FABLE_RETAIL_EHEROTRAINABLESTATTYPE
 #define FABLE_RETAIL_CTCINVENTORYEXPERIENCE
+#define FABLE_RETAIL_CTCINVENTORYEXPERIENCE_STATPIC
 #define FABLE_RETAIL_CMANAGER
 #define FABLE_RETAIL_CCOUNTEDPOINTER_RELEASEDATA_DECL_ONLY
 #define FABLE_RETAIL_CBANKFILE_FINDINDEX
@@ -31,10 +32,7 @@
 #include "engine/CGraphicDataBank.h"
 #include "engine/NUISystem_CSprite.h"
 #include "engine/EHeroTrainableStatType.h"
-
-class CTCInventoryExperience { public:    // local: engine/CTCInventoryExperience.h does not declare this member
-    NUISystem::CComponent* GetExperienceStatPic(EHeroTrainableStatType stat);
-};
+#include "engine/CTCInventoryExperience.h"
 
 NUISystem::CComponent* CTCInventoryExperience::GetExperienceStatPic(EHeroTrainableStatType stat)
 {

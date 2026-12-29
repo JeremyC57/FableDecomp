@@ -12,7 +12,7 @@
 //   the two identical tails into one block and keeps the merged block's this-before-argument order (`lea ecx,[esp+8]` before
 //   `push edi`, `mov ecx,esi` before `push eax`) and the member address in esi / the successor in edi. A single assignment
 //   after an early-return null test pushes before forming ecx and swaps esi/edi (the parked 2026-10-15 form).
-// Layout: engine/CAIStateGroupBase.h, engine/CIntelligentPointer.h and engine/CThingTrackNode.h; the successor is NextNode at +0xD0
+// Layout: engine/CAIStateGroup_NonVillageGuardPatrol.h (CurrentGuardpostThing +0x14), engine/CIntelligentPointer.h and engine/CThingTrackNode.h; the successor is NextNode at +0xD0
 //   (the retail offset; Ego_r's class is longer), read through the inline PeekNextNode().
 #define FABLE_RETAIL_CCHARSTRING
 #define FABLE_RETAIL_CCLASS
@@ -30,6 +30,8 @@
 #define FABLE_RETAIL_CTHINGTRACKNODE
 #define FABLE_RETAIL_CTHINGTRACKNODE_PEEK_START
 #define FABLE_RETAIL_CTHINGTRACKNODE_PEEK_NEXT
+#define FABLE_RETAIL_CAISTATEGROUP_NONVILLAGEGUARDPATROL
+#define FABLE_RETAIL_CAISTATEGROUP_NONVILLAGEGUARDPATROL_FINDNEXT
 #include "fable_compiler.h"
 #include "fable_string.h"
 #include "engine/C3DVector.h"
@@ -37,11 +39,7 @@
 #include "engine/CAIStateGroupBase.h"
 #include "engine/CIntelligentPointer.h"
 #include "engine/CThingTrackNode.h"
-
-class CAIStateGroup_NonVillageGuardPatrol : public CAIStateGroupBase {   // local: engine/CAIStateGroup_NonVillageGuardPatrol.h does not declare FindNextGuardPatrolPosition
-    CIntelligentPointer<const CThingTrackNode> CurrentGuardpostThing;   // +0x14
-    void FindNextGuardPatrolPosition();
-};
+#include "engine/CAIStateGroup_NonVillageGuardPatrol.h"
 
 void CAIStateGroup_NonVillageGuardPatrol::FindNextGuardPatrolPosition()
 {
