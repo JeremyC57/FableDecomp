@@ -301,3 +301,4 @@ order	kit	rows	stage	gated_at	gate	folder	needs
 300	C_NR402_3	54	c252c46968	31d0010989	KIT_C_NR402_3_GATES_PASS	agents/C/kits/C_NR402_3	nothing
 301	C_NTEXT_10	120	7e58a0b7ce	a7fd3c414d	KIT_C_NTEXT_10_GATES_PASS	agents/C/kits/C_NTEXT_10	nothing
 302	C_NCURE_8	91	da1ef7a8e6	f1ee0f84e0	KIT_C_NCURE_8_GATES_PASS	agents/C/kits/C_NCURE_8	nothing
+303	C_NMIX_17	62	db090a4216	dbec5e8269	KIT_C_NMIX_17_GATES_PASS	agents/C/kits/C_NMIX_17	nothing

@@ -1,0 +1,8 @@
+0065ad37	0050c060	24	bytes	unused	DIFF at 8	?Release@?$CDefPointer@$$CBVCSimBuildingDef@@@@QAEXXZ
+0065ad37	0050f890	24	bytes	unused	DIFF at 8	??1?$CDefPointer@$$CBVCSimBuildingDef@@@@QAE@XZ
+0065ad37	NONAME	0065f8b2	CALL ??$__advance@U?$_List_iterator@V?$CIntelligentPointer@VCThingBuilding@@@@U?$_Nonconst_traits@V?$CIntelligentPointer@VCThingBuilding@@@@@std@	Fable.exe calls 0065e8b8 ??$__advance@U?$_List_iterator@V?$CIntelligentPointer@VCThingBuilding@@@@@std@@H@std@@YAXAAU?$_List_iterator@V?$CIntelli	defined here	??$advance@U?$_List_iterator@V?$CIntelligentPointer@VCThingBuilding@@@@U?$_Nonconst_traits@V?$CIntelligentPointer@VCThingBuilding@@@@@std@@@
+0065b598	004ac8a0	5	bytes	unused	DIFF at 0 CALL ??1?$_Rb_tree@JJU?$_Identity@J@std@@U?$less@J@2@V? not 46d6ba30	??1?$set@JU?$less@J@std@@V?$allocator@J@2@@std@@QAE@XZ
+006c1ed0	004d6931	30	bytes	USED by ??_7?$CIntelligentPointer@VCThingAICreature@@@@6B@	DIFF at e	??_G?$CIntelligentPointer@VCThingAICreature@@@@UAEPAXI@Z
+00c888f0 NOHOME 30 bytes USED by ??_7CNullAudioStream@@6B@ ??_GCNullAudioStream@@UAEPAXI@Z
+00c88900 NOHOME 30 bytes USED by ??_7CNullAudioStream@@6B@ ??_GCNullAudioStream@@UAEPAXI@Z
+00e81d10	0049b760	40	bytes	unused	DIFF at 1 CALL ??0CCharString@@QAE@XZ not 2d8b9f79 CALL ?resize@?$vector@VCCharString@@V?$allocator@VCChar not dfd4cb9e CALL ??1CCharString@@QAE@XZ no	?resize@?$vector@VCCharString@@V?$allocator@VCCharString@@@std@@@std@@QAEXI@Z

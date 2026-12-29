@@ -1,0 +1,65 @@
+00404a90 len 147 EQ sel NODUPLICATES -> NODUPLICATES  
+00405350 len 765 EQ sel NODUPLICATES -> NODUPLICATES  f ??_C@_0N@KHHNPEEP@SymbolHeight?$AA@ -> 0122de20 known []| 2a ??_C@_0BD@HPPIEKIB@SymbolTranslucence?$AA@ -> 0122de0c known []| 45 ??_C@_0BA@EOFOBAEH@SymbolPlacement?$AA@ -> 0122ddfc known []| 60 ??_C@_0BB@CCGEDLJI@CompTranslucence?$AA@ -> 0122dde8 known []| 7b ??_C@_0L@HELPIDAD@CaretWidth?$AA@ -> 0122dddc known []| 96 ??_C@_0N@EKHCDIJI@CaretYMargin?$AA@ -> 0122ddcc known []| a9 ??_C@_0M@OECNCIPC@SymbolColor?$AA@ -> 0122ddc0 known []| d4 ??_C@_0P@BCEIGGFN@SymbolColorOff?$AA@ -> 0122ddb0 known []| 102 ??_C@_0BA@ENKGFONK@SymbolColorText?$AA@ -> 0122dda0 known []| 130 ??_C@_0O@EEAEAICF@CandColorBase?$AA@ -> 0122dd90 known []| 15b ??_C@_0BA@KOLCBML@CandColorBorder?$AA@ -> 0122dd80 known []| 189 ??_C@_0O@HLEKDBKB@CandColorText?$AA@ -> 0122dd70 known []| 1b4 ??_C@_0P@OGBHAHDB@CandColorInput?$AA@ -> 0122dd60 known []| 1e2 ??_C@_0BE@ICPKKBLK@CandColorTargetConv?$AA@ -> 0122dd4c known []| 210 ??_C@_0BD@LJPKAFKG@CandColorConverted?$AA@ -> 0122dd38 known []| 23e ??_C@_0BH@CKFNDBDL@CandColorTargetNotConv?$AA@ -> 0122dd20 known []| 26c ??_C@_0BC@PINJDAE@CandColorInputErr?$AA@ -> 0122dd0c known []| 29a ??_C@_0O@HLEKDBKB@CandColorText?$AA@ -> 0122dd70 known []| 2cd ??_C@_0BA@ODGOHBLM@CancelOnOKClick?$AA@ -> 0122dcfc known []| 2e8 ??_C@_09MNJLHJMK@EnableIME?$AA@ -> 0122dcf0 known []
+004ab8f0 len 36 EQ sel NODUPLICATES -> ANY  
+00542140 len 495 EQ sel NODUPLICATES -> NODUPLICATES  
+0065ac83 len 180 EQ sel NODUPLICATES -> NODUPLICATES  
+0065b598 len 325 EQ sel NODUPLICATES -> NODUPLICATES  
+0065c36e len 236 EQ sel NODUPLICATES -> NODUPLICATES  
+0065fbe1 len 74 EQ sel NODUPLICATES -> ANY  
+007ed2c0 len 350 EQ sel NODUPLICATES -> NODUPLICATES  106 __real@41200000 -> 01237f0c known []
+0095f9a0 len 416 EQ sel NODUPLICATES -> NODUPLICATES  
+009a25d0 len 3722 EQ sel NODUPLICATES -> NODUPLICATES  81 ?GFUpdateFontTextureCache@?A0x07e69781@@YIXXZ -> 009a23e0 known []| ac __real@3f000000 -> 0122f59c known []| 173 ?GFontTextureCache@?A0x07e69781@@3VCTexture@@A -> 013c5a80 known []| 502 __real@3f000000 -> 0122f59c known []| 510 __real@3f800000 -> 0122ded8 known []| 521 __real@3f000000 -> 0122f59c known []| 527 __real@3f800000 -> 0122ded8 known []| 59e __real@3f000000 -> 0122f59c known []| 5e4 __real@4f800000 -> 0122dcb4 known []| 621 ?glyphTextureCacheGlyphAdjustment@?A0x07e69781@@3PAVCStreamingGlyphAdjustment@@A -> 013bda40 known []| 644 __real@3c23d70a -> 01230a5c known []| 663 __real@4f800000 -> 0122dcb4 known []| 678 __real@3f000000 -> 0122f59c known []| 680 __real@3f000000 -> 0122f59c known []| 6c9 __real@4f800000 -> 0122dcb4 known []| 6db __real@4f800000 -> 0122dcb4 known []| 6f3 __real@4f800000 -> 0122dcb4 known []| 703 __real@4f800000 -> 0122dcb4 known []| 764 __real@3f000000 -> 0122f59c known []| 78d __real@3f000000 -> 0122f59c known []| 7c7 __real@4f800000 -> 0122dcb4 known []| 7dc __real@3f000000 -> 0122f59c known []| 7e4 __real@3f000000 -> 0122f59c known []| 80c __real@3a800000 -> 0129ab28 known []| 81a __real@3b000000 -> 0129ab2c known []| 849 __real@3f800000 -> 0122ded8 known []| 8a2 __real@3f800000 -> 0122ded8 known []| 8f9 __real@3f800000 -> 0122ded8 known []| 93a __real@3f800000 -> 0122ded8 known []
+00c40c70 len 37 EQ sel NODUPLICATES -> NODUPLICATES  
+00c40cc0 len 36 EQ sel NODUPLICATES -> NODUPLICATES  
+00c40cf0 len 25 EQ sel NODUPLICATES -> NODUPLICATES  
+00c52e40 len 1048 EQ sel NODUPLICATES -> NODUPLICATES  12 ??_C@_09EEKGDCPH@?$DMunknown?$DO?$AA@ -> 012b8830 known []| ab ??_C@_0N@BDDFKIGD@GenuineIntel?$AA@ -> 012b89ac known []| cb ??_C@_0N@FFJGBINN@AuthenticAMD?$AA@ -> 012b899c known []| e7 ??_C@_0N@KBCLIFKD@CyrixInstead?$AA@ -> 012b898c known []| 105 ??_C@_0N@DHAFJCOO@CentaurHauls?$AA@ -> 012b897c known []| 2d5 $L733 -> 00c53248 known []| 2e2 ??_C@_05CDGBNGHP@Intel?$AA@ -> 012b8974 known []| 2f6 ??_C@_03BBEEILCJ@AMD?$AA@ -> 012b8970 known []| 311 ??_C@_03LDNNKNE@Via?$AA@ -> 012b896c known []| 31d ??_C@_05FCOFMPGG@Cyrix?$AA@ -> 012b8964 known []| 335 ??_C@_03LDNNKNE@Via?$AA@ -> 012b896c known []| 341 ??_C@_03JBODIKBI@IDT?$AA@ -> 012b8960 known []| 408 $L669 -> 00c53119 known []| 40c $L671 -> 00c5312d known []| 410 $L673 -> 00c53141 known []| 414 $L678 -> 00c5316b known []
+00c59960 len 89 EQ sel NODUPLICATES -> NODUPLICATES  18 __real@3f800000 -> 0122ded8 known []| 40 __real@3f800000 -> 0122ded8 known []
+00c6b260 len 315 EQ sel NODUPLICATES -> NODUPLICATES thin 
+00c6b3a0 len 237 EQ sel NODUPLICATES -> NODUPLICATES  
+00c6b490 len 307 EQ sel NODUPLICATES -> NODUPLICATES  
+00c6b5d0 len 219 EQ sel NODUPLICATES -> NODUPLICATES  
+00c74360 len 138 EQ sel NODUPLICATES -> NODUPLICATES  
+00c74420 len 37 EQ sel NODUPLICATES -> NODUPLICATES thin 
+00c74450 len 39 EQ sel NODUPLICATES -> NODUPLICATES thin 
+00c74480 len 63 EQ sel ANY -> ANY thin 
+00c888a0 len 3 EQ sel NODUPLICATES -> NODUPLICATES  
+00c888b0 len 6 EQ sel NODUPLICATES -> NODUPLICATES  
+00c888c0 len 6 EQ sel NODUPLICATES -> NODUPLICATES  
+00c888d0 len 4 EQ sel NODUPLICATES -> NODUPLICATES  
+00c888e0 len 4 EQ sel NODUPLICATES -> NODUPLICATES  
+00c888f0 len 11 EQ sel NODUPLICATES -> NODUPLICATES  
+00c88900 len 30 EQ sel NODUPLICATES -> ANY thin 
+00cb7ee0 len 117 EQ sel NODUPLICATES -> NODUPLICATES  
+00cb80f0 len 25 EQ sel NODUPLICATES -> NODUPLICATES  
+00cb8230 len 189 EQ sel NODUPLICATES -> NODUPLICATES  
+00cb8440 len 582 EQ sel NODUPLICATES -> NODUPLICATES  21 ??_C@_00CNPNBAHC@?$AA@ -> 0122d70e known []| 4b ??_C@_0BI@MDHPKHKB@START_NEW_ENTITY_SCRIPT?$AA@ -> 012c1674 known []| 80 ??_C@_0BI@MDHPKHKB@START_NEW_ENTITY_SCRIPT?$AA@ -> 012c1674 known []| df ??_C@_0BG@NFCOJCK@END_NEW_ENTITY_SCRIPT?$AA@ -> 012c165c known []| 19d ??_C@_0BG@NFCOJCK@END_NEW_ENTITY_SCRIPT?$AA@ -> 012c165c known []| 1d1 ??_C@_0BI@MDHPKHKB@START_NEW_ENTITY_SCRIPT?$AA@ -> 012c1674 known []
+00cb94d0 len 94 EQ sel NODUPLICATES -> ANY  
+00cb97b0 len 104 EQ sel ANY -> ANY  
+00cbac70 len 295 EQ sel ANY -> ANY  
+00cbada0 len 139 EQ sel NODUPLICATES -> ANY  
+00cbb4d0 len 304 EQ sel ANY -> ANY  
+00cbbad0 len 153 EQ sel NODUPLICATES -> ANY  
+00cbc580 len 130 EQ sel NODUPLICATES -> ANY  
+00cbc660 len 86 EQ sel ANY -> ANY  
+00cbd310 len 91 EQ sel NODUPLICATES -> ANY  
+00cbd670 len 129 EQ sel NODUPLICATES -> ANY  
+00cd2eb6 len 21 EQ sel NODUPLICATES -> ANY  
+00cd3119 len 21 EQ sel NODUPLICATES -> ANY  
+00d68f00 len 230 EQ sel NODUPLICATES -> NODUPLICATES  
+00d80c30 len 135 EQ sel NODUPLICATES -> NODUPLICATES  
+00e81d10 len 412 EQ sel NODUPLICATES -> NODUPLICATES  
+012167d0 len 138 DIFF at 0 sel NODUPLICATES -> NODUPLICATES thin 3 __ehhandler$?CreateProcessor@CReverbDspProcessor@@AAE_NXZ -> fbf7e850 known ['012167db']| 9 __except_list -> 08b8c359 known ['00000000']| 11 __except_list -> ff9e834f known ['00000000']| 17 ?m_bHasSSE@CSalCpuInfo@@0_NA -> cccccccc known ['0143bc7c']| 22 ??2CReverbFns@@SAPAXI@Z -> dd7a51e6 known ['00c763c0']| 3b ??0CReverbFnsSSE@@QAE@XZ -> cdee34db known ['00c88a30']| 42 ??2CReverbFns@@SAPAXI@Z -> dd5a5206 known ['00c763c0']| 4f ??_7CReverbFns@@6B@ -> 458b146a known ['012bf02c']| 5a ?m_pDSP@CReverbDspProcessor@@1PAVCReverbFns@@A -> c3ff9e86 known ['0143ccdc']| 69 __except_list -> cccccccc known ['00000000']| 7b ?m_iDSP_ResourceCount@CReverbDspProcessor@@1HA -> e904c183 known ['0143cce0']| 82 __except_list -> 0e84b8ff known ['00000000']
+01224c20 NO LEAF _$E1
+00e80cd0 len 23 EQ sel NODUPLICATES -> NODUPLICATES  
+00e80cf0 len 100 EQ sel NODUPLICATES -> NODUPLICATES  
+0065ad37 len 893 EQ sel NODUPLICATES -> NODUPLICATES  
+006c1ed0 len 240 EQ sel ANY -> ANY  
+00d6ed60 len 446 EQ sel ANY -> ANY  
+00d83350 len 165 EQ sel ANY -> ANY  
+own functions equal 56 ; strong functions defined by two files of the kit: {}
+strong functions besides the own one:
+   ['0065fbe1'] ?Address@?A0xf02b7979@@YAP8HasBuildingAsHomeOrWork@@BE_NABV?$CIntelligentPointer@VCThingAICreature@@@@@ZXZ []
+   ['00c74360'] ??0CReverbDspProcessor@@QAE@XZ ['00c74420']
+   ['00c74360'] ??1CReverbDspProcessor@@UAE@XZ ['00c74450']
+   ['00d6ed60'] ?DestroyDirectly@?A0xd13f32a2@@YAXPAVCQ_HangingTreeEvilScript@NScript@@@Z []
+   ['00d83350'] ?DestroyDirectly@?A0x106c0006@@YAXPAVCQ_HeroSoulsBriarScript@NScript@@@Z []

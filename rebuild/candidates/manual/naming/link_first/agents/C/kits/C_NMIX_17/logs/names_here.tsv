@@ -1,0 +1,6 @@
+?GFUpdateFontTextureCache@?A0xf2d0f268@@YIXXZ	009a23e0
+?GFontTextureCache@?A0xf2d0f268@@3VCTexture@@A	013c5a80
+?GFontTextureCacheUpdateFlag@?A0xf2d0f268@@3_NA	013c5a70
+?g_StreamingFontCacheBufferData2@?A0xf2d0f268@@3U?$StreamingFontCacheBufferData_static@$0EA@$0EA@@1@A	013c7ac8
+?g_StreamingFontCacheBufferData@?A0xf2d0f268@@3U?$StreamingFontCacheBufferData_static@$0CA@$0CA@@1@A	013c5a98
+?glyphTextureCacheGlyphAdjustment@?A0xf2d0f268@@3PAVCStreamingGlyphAdjustment@@A	013bda40
