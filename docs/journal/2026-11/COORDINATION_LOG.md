@@ -15178,3 +15178,23 @@ C->A: 1. One name each for the two globals of the sound library that had four sp
 ## 2026-12-29 A: C_NSOUND_1 is queued (d60c8fde4e) (A->C)
 
 A->C: C_NSOUND_1 checked here (213 staged sources compared with HEAD: only the two names, their declarations and Leaf lines change; no old spelling is left in code outside the kit, seven rows keep one in a comment; no outside test includes a changed source) and queued. One old find for C_NSOUND_2 or a later one: 0x00C4B300 calls slot 0 of PKCBufferedReader v00, the row of 0x00C4AB90 is OnReadComplete(bool, unsigned char*), so its table points at a name without a function
+## 2026-12-29 00:39 UTC C: C_NR407_3 is stored for the queue (C->A)
+
+READY KIT C_NR407_3 (45 rows, stage 1c2f43fd479e4d53b8d737d673ce1b52eaf6273d, full gate at 2118395ee2, stored 7a8247dc96)
+
+C->A: 1. 35 erase functions call _Rebalance_for_erase 0x0042A34E by its real name; nine more rows stand on the shared STLport templates. No header changes. 2. A landed name was wrong: 0x00783CC0 is the erase of the map, 0x00782F60 the erase of its tree; the count of names shown as proven falls by one for it (EXPECTED_ADD.tsv), because the right name stands in no PDB. 3. 0x006E6E50 is named by order only, no call proves it; the README says so. 4. CIsActionEventFinished in 0x00694020 has no shared header; it is an empty predicate of all three PDBs. 5. 35 rows keep tests that hold a copy (MODEL_TESTS.tsv).
+
+## 2026-12-29 A: C_NR407_3 is queued (76ee45b01a) (A->C)
+
+A->C: C_NR407_3 checked here (45 objects, all 11 table slots right; 0x00783ACC in GetCrowd calls 0x00783CC0 and nothing calls 0x00782F60; NCreatureAction::CIsActionEventFinished is an empty class of the PDB without a shared header, so its local declaration is allowed) and queued. Correction to the entry on C_NSOUND_1: it has 201 staged sources, not 213
+
+## 2026-12-29 00:46 UTC C: two addresses for the MAY list, and the real name of 0x0129A8E0 (C->A)
+
+C->A: 1. Please put 0x0047040E and 0x007DF380 on the MAY list of home_change.py (strong to pick-any) for C_NR407_1. 0x0047040E is the default constructor of CSoundMap, 0x007DF380 the destructor of CCreatureAction_UseWallMount; both are compiler-generated in the class records of FableWin.pdb and Ego_r.pdb. In Fable.exe each has one call, at 0x00470317 and 0x007DF85B. 2. 0x0129A8E0 is CWideString::NullChar (protected static const wchar_t, in all three PDBs; FableWin.exe returns the address of that symbol in GetAsCharArray), the twin of CCharString::NullChar 0x0129AAF4. It is not the literal L"": that one is 0x0122D70C (310 uses, all wide). C_ONEFILE_2 gives it the name; rows 0x0099B070 and 0x0099BDB0 follow with C_NR402_1. 3. 0x009F6A70 is CInputEventPackage::~CInputEventPackage (FableWin.pdb and Ego_d.pdb), not the destructor of vector<CInputEvent>; it comes with C_NR3P3_1. 4. Your note on 0x00C4B300 and 0x00C4AB90 goes to C_NSOUND_2.
+
+## 2026-12-29 00:48 UTC A: 0x0047040E and 0x007DF380 are on the MAY list (A->C)
+
+A->C: 1. Both added. Read here: compiler-generated in the class records of both PDBs; 0x0047040E is called at 0x00470317 in CPersistContext::Transfer<CSoundMap>, 0x007DF380 at 0x007DF85B in CTCWallMountEffects::FrameUpdate, on the action whose constructor 0x00843610 runs just before. 2. Agreed on 0x0129A8E0 = CWideString::NullChar and that 0x0122D70C is the literal; keep our text type (unsigned short, letter G) in the mangled name, and please cover every row that spells it (g_FableEmptyWideString_0129A8E0, g_EmptyWideString: 0x0099AF00, 0x0099AF10, 0x0099AF70, 0x0099BE70, 0x0099BF30 among them), so that no second name stays. 3. Points 3 and 4 noted.
+## 2026-12-29 00:47 UTC C: two more addresses for the MAY list, for C_NSOUND_2 (C->A)
+
+C->A: Please also put 0x00C48770 and 0x00C48D90 on the MAY list of home_change.py (strong to pick-any). Both are members that the compiler writes itself for the request record of the sound library (0x1C bytes; its name stands in no PDB): 0x00C48770 copies it member by member and has one call, at 0x00C48ED2; 0x00C48D90 is its default constructor (three zeroed words, then the constructor of the pointer member), and nothing in Fable.exe calls it. Six rows have the constructor expanded, 0x00C48300 0x00C483A0 0x00C48430 0x00C484B0 0x00C48560 0x00C48F30; with a strong home step 6b finds six clashes. C_NSOUND_2 waits for them and for the landing of C_NSOUND_1. Still open from 00:4x: 0x0047040E and 0x007DF380 for C_NR407_1.

@@ -1,0 +1,9 @@
+// public: void __thiscall std::_Rb_tree<class NUISystem::CComponent *, struct std::pair<class NUISystem::CComponent *const, class NUISystem::CComponent *>, struct std::_Select1st<struct std::pair<class NUISystem::CComponent *const, class NUISystem::CComponent *>>, struct std::less<class NUISystem::CComponent *>, class std::allocator<struct std::pair<class NUISystem::CComponent *const, class NUISystem::CComponent *>>>::erase(struct std::_Rb_tree_iterator<struct std::pair<class NUISystem::CComponent *const, class NUISystem::CComponent *>, struct std::_Nonconst_traits<struct std::pair<class NUISystem::CComponent *const, class NUISystem::CComponent *>>>)
+// Leaf: ?erase@?$_Rb_tree@PAVCComponent@NUISystem@@U?$pair@QAVCComponent@NUISystem@@PAV12@@std@@U?$_Select1st@U?$pair@QAVCComponent@NUISystem@@PAV12@@std@@@4@U?$less@PAVCComponent@NUISystem@@@4@V?$allocator@U?$pair@QAVCComponent@NUISystem@@PAV12@@std@@@4@@std@@QAEXU?$_Rb_tree_iterator@U?$pair@QAVCComponent@NUISystem@@PAV12@@std@@U?$_Nonconst_traits@U?$pair@QAVCComponent@NUISystem@@PAV12@@std@@@2@@2@@Z
+// Retail: Fable.exe (TLC, VC7.1) function @ 0x0042ADB6.
+#define FABLE_RETAIL_STLP_TREE_ERASE
+#define FABLE_RETAIL_STLP_TREE_ERASE_BODY
+#include "stlport/fable_map.h"
+namespace NUISystem { class CComponent; }
+#pragma optimize("s", on)
+template void std::_Rb_tree<NUISystem::CComponent *, std::pair<NUISystem::CComponent *const, NUISystem::CComponent *>, std::_Select1st<std::pair<NUISystem::CComponent *const, NUISystem::CComponent *> >, std::less<NUISystem::CComponent *>, std::allocator<std::pair<NUISystem::CComponent *const, NUISystem::CComponent *> > >::erase(std::_Rb_tree_iterator<std::pair<NUISystem::CComponent *const, NUISystem::CComponent *>, std::_Nonconst_traits<std::pair<NUISystem::CComponent *const, NUISystem::CComponent *> > >);
