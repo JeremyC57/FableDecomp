@@ -1,0 +1,4 @@
+# leaf ??$__copy@PAV?$CCountedPointer@VCActionEventBase@NCreatureAction@@@@PAV1@H@std@@YIPAV?$CCountedPointer@VCActionEventBase@NCreatureAction@@@@PAV1@00ABUrandom_access_iterator_tag@0@PAH@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	53	-	n	n	?ReleaseData@?$CCountedPointer@VCActionEventBase@NCreatureAction@@@@QAEXXZ
+EQ	EQ	00695350	c	pickany	67	67	n	n	?ShareData@?$CCountedPointer@VCActionEventBase@NCreatureAction@@@@QAEXPAVCActionEventBase@NCreatureAction@@PAVCCPPointerInfo@@@Z
+NOADDR	NOADDR	-	-	pickany	72	-	n	n	??4?$CCountedPointer@VCActionEventBase@NCreatureAction@@@@QAEAAV0@ABV0@@Z

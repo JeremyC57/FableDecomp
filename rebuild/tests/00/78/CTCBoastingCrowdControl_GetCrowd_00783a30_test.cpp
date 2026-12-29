@@ -1,86 +1,141 @@
-#include <cstdio>
-#include <cstdlib>
-#include <cstring>
-#include <map>
-#include <string>
-#ifdef _MSC_VER
-typedef unsigned __int64 TestUID;
-#else
-typedef unsigned long TestUID;
-#endif
-static void check(bool value){if(!value)std::abort();}
-static std::string trace;
-class C3DVector{ public:float X,Y,Z;};
-class CThing;class CTCCreatureGroupBoastingCrowd;
-class CTCBase{ public:virtual ~CTCBase(){}};
-class CCharString{ public:std::string text;CCharString(const char* s):text(s){}};
-class CThing{ public:
- TestUID uid;bool dead,hasTC;C3DVector pos;CTCCreatureGroupBoastingCrowd* tc;
- CThing():uid(0),dead(false),hasTC(true),tc(0){pos.X=pos.Y=pos.Z=0;}
- TestUID GetUniqueID()const{return uid;}
- bool IsDead()const{return dead;}
- const C3DVector& GetPos()const{return pos;}
- bool GetTC(CTCCreatureGroupBoastingCrowd** out){trace+='G';if(hasTC){*out=tc;return true;}return false;}
- CTCBase* AddTC(const CCharString&,bool,const void*);
+// Behaviour test for 0x00783A30 CTCBoastingCrowdControl::GetCrowd, linked with the row's object (the test only declares the function and defines what it calls):
+// a live crowd of the hero is handed back with its component; a dead or lost one is taken out of HeroCrowdThings; when asked for, a new crowd is made at the
+// podium, gets the component and the hero, and goes into the map under the hero's identifier.
+#include <stdio.h>
+#include <string.h>
+class C3DVector; class CBaseObject; class CTCBase; class CTCParamsBase; class CThing; class CTCCreatureGroupBoastingCrowd;
+template <class T> class CIntelligentPointer { long Data[2]; };           // only its size counts here
+namespace std {
+struct _Rb_tree_node_base { long _M_color; _Rb_tree_node_base* _M_parent; _Rb_tree_node_base* _M_left; _Rb_tree_node_base* _M_right; };
+template <class _Dummy> struct _Rb_global {
+    static _Rb_tree_node_base* __cdecl _Rebalance_for_erase(_Rb_tree_node_base* z, _Rb_tree_node_base*& root, _Rb_tree_node_base*& leftmost, _Rb_tree_node_base*& rightmost);
 };
-class CTCCreatureGroupBoastingCrowd:public CTCBase{ public:CThing* hero;int sets;CTCCreatureGroupBoastingCrowd():hero(0),sets(0){}void SetHero(CThing& h){trace+='H';hero=&h;++sets;}};
-CTCBase* CThing::AddTC(const CCharString& name,bool b,const void* p){check(name.text=="CTCCreatureGroupBoastingCrowd"&&!b&&!p);trace+='A';return tc;}
-template<class T>class CIntelligentPointer{ public:T* ptr;CIntelligentPointer(T* p=0):ptr(p){}T* Get()const{return ptr;}};
-template<class T>bool IS_THING_ALIVE(T* p){return p!=0&&!p->IsDead();}
-template<class A,class B>B GFDebugPDynamicCast(A p,B){return static_cast<B>(p);}
-class CGameDefinitionManager{ public:long index;long GetDefGlobalIndexFromName(const CCharString& name)const{check(name.text=="INTERNAL_MARKER_LIGHT");trace+='D';return index;}};
-class CWorld{ public:CGameDefinitionManager def;const CGameDefinitionManager& PeekDefinitionManager()const{return def;}};
-static CThing* madeThing;static C3DVector expectedPos;static long expectedIndex;
-class CTCDInternalMarker{ public:static CThing* Create(long d,const C3DVector& pos){check(d==expectedIndex&&pos.X==expectedPos.X&&pos.Y==expectedPos.Y&&pos.Z==expectedPos.Z);trace+='C';return madeThing;}};
-class CTCBoastingCrowdControl{ public:
- std::map<TestUID,CIntelligentPointer<CThing> > HeroCrowdThings;
- CThing* parent;CWorld* world;
- CThing& GetParentThing(){return *parent;}
- const CWorld& PeekWorld()const{return *world;}
- bool GetCrowd(CThing&,CThing**,CTCCreatureGroupBoastingCrowd**,bool);
+template <class T> struct less;
+template <class T> class allocator;
+template <class A, class B> struct pair { A first; B second; pair() { } };
+template <class P> struct _Select1st;
+template <class T> struct _Nonconst_traits;
+template <class V, class Traits> struct _Rb_tree_iterator { _Rb_tree_node_base* _M_node; };
+template <class K, class V, class KeyOfValue, class Compare, class Alloc> class _Rb_tree {
+public:
+    pair<_Rb_tree_iterator<V, _Nonconst_traits<V> >, bool> insert_unique(const V& v);
 };
-bool CTCBoastingCrowdControl::GetCrowd(CThing& hero_creature,CThing** ppcrowd_thing,CTCCreatureGroupBoastingCrowd** pptc_crowd,bool create_as_needed)
-{
- std::map<TestUID,CIntelligentPointer<CThing> >::iterator crowd_it=HeroCrowdThings.find(hero_creature.GetUniqueID());
- if(crowd_it!=HeroCrowdThings.end()) {
-  *ppcrowd_thing=crowd_it->second.Get();
-  if(IS_THING_ALIVE(*ppcrowd_thing)) {
-   (*ppcrowd_thing)->GetTC(pptc_crowd);
-   return true;
-  }
-  HeroCrowdThings.erase(crowd_it);
- }
- if(create_as_needed) {
-  long def_num=PeekWorld().PeekDefinitionManager().GetDefGlobalIndexFromName("INTERNAL_MARKER_LIGHT");
-  *ppcrowd_thing=CTCDInternalMarker::Create(def_num,GetParentThing().GetPos());
-  *pptc_crowd=GFDebugPDynamicCast((*ppcrowd_thing)->AddTC("CTCCreatureGroupBoastingCrowd",false,0),(CTCCreatureGroupBoastingCrowd*)0);
-  (*pptc_crowd)->SetHero(hero_creature);
-  HeroCrowdThings.insert(std::make_pair(hero_creature.GetUniqueID(),*ppcrowd_thing));
-  return true;
- }
- return false;
 }
+typedef unsigned __int64 TUID;
+typedef std::pair<const TUID, CIntelligentPointer<CThing> > TValue;
+typedef std::_Rb_tree<TUID, TValue, std::_Select1st<TValue>, std::less<TUID>, std::allocator<TValue> > TTree;
+typedef std::pair<std::_Rb_tree_iterator<TValue, std::_Nonconst_traits<TValue> >, bool> TInserted;
 
-int main(){
- int cases=0;
- for(int id=0;id<8;++id)for(int state=0;state<5;++state)for(int create=0;create<2;++create)for(int idx=0;idx<5;++idx)for(int origin=0;origin<4;++origin){
-  CThing hero,otherHero,parent,oldThing,createdThing,sentinel;CTCCreatureGroupBoastingCrowd oldTC,newTC,sentinelTC;
-  hero.uid=(TestUID(id+1)<<32)|TestUID(id*17+5);otherHero.uid=hero.uid+1;
-  oldThing.tc=&oldTC;createdThing.tc=&newTC;oldThing.dead=state==3;oldThing.hasTC=state!=4;
-  parent.pos.X=origin*0.5f;parent.pos.Y=-origin*0.25f;parent.pos.Z=origin*2.0f;
-  CWorld world;world.def.index=idx*13-17;expectedIndex=world.def.index;expectedPos=parent.pos;madeThing=&createdThing;
-  CTCBoastingCrowdControl control;control.parent=&parent;control.world=&world;
-  control.HeroCrowdThings.insert(std::make_pair(otherHero.uid,CIntelligentPointer<CThing>(&sentinel)));
-  if(state!=0)control.HeroCrowdThings.insert(std::make_pair(hero.uid,CIntelligentPointer<CThing>(state==1?0:&oldThing)));
-  CThing* crowd=&sentinel;CTCCreatureGroupBoastingCrowd* component=&sentinelTC;trace="";
-  bool result=control.GetCrowd(hero,&crowd,&component,create!=0);
-  const bool alive=state==2||state==4;
-  check(result==(alive||create!=0));
-  check(control.HeroCrowdThings.find(otherHero.uid)->second.Get()==&sentinel);
-  if(alive){check(trace=="G"&&crowd==&oldThing&&component==(state==4?&sentinelTC:&oldTC));check(control.HeroCrowdThings.size()==2&&newTC.sets==0);}
-  else if(create){check(trace=="DCAH"&&crowd==&createdThing&&component==&newTC&&newTC.hero==&hero&&newTC.sets==1);check(control.HeroCrowdThings.size()==2&&control.HeroCrowdThings.find(hero.uid)->second.Get()==&createdThing);trace="";CThing* again=0;CTCCreatureGroupBoastingCrowd* againTC=0;check(control.GetCrowd(hero,&again,&againTC,true)&&again==&createdThing&&againTC==&newTC&&trace=="G"&&newTC.sets==1);}
-  else{check(trace.empty()&&component==&sentinelTC);check(crowd==(state==0?&sentinel:state==1?0:&oldThing));check(control.HeroCrowdThings.size()==1&&control.HeroCrowdThings.find(hero.uid)==control.HeroCrowdThings.end());}
-  ++cases;
- }
- check(cases==1600);std::puts("00783a30_TEST PASS");return 0;
+static char g_log[64]; static int g_n = 0;                              // the calls in their order
+static void Log(char what) { if (g_n < 63) { g_log[g_n++] = what; g_log[g_n] = 0; } }
+
+class CCharString { public: const char* Text; CCharString(const char* text, long length); ~CCharString(); };
+CCharString::CCharString(const char* text, long length) : Text(length == -1 ? text : "wrong length") { Log('S'); }
+CCharString::~CCharString() { Log('s'); }
+class CWorld { public: long Data[8]; };                                 // the definition manager's pointer stands at +0x10
+static CWorld g_world; static const void* g_worldOf = 0;
+class CTCBase { protected: const CWorld& PeekWorld() const; };
+const CWorld& CTCBase::PeekWorld() const { Log('W'); g_worldOf = this; return g_world; }
+static const void* g_defManager = 0; static char g_defName[64];
+class CDefinitionManager { public: long GetDefGlobalIndexFromName(const CCharString& name) const; };
+long CDefinitionManager::GetDefGlobalIndexFromName(const CCharString& name) const { Log('I'); g_defManager = this; strcpy(g_defName, name.Text); return 4711; }
+class CThing { public: const C3DVector& GetPos() const; CTCBase* AddTC(const CCharString& name, bool flag, const CTCParamsBase* params); };
+static long g_pos[3]; static const void* g_posOf = 0;
+const C3DVector& CThing::GetPos() const { Log('O'); g_posOf = this; return *(const C3DVector*)g_pos; }
+static long g_newThing[0x40]; static long g_newTC[4]; static long g_createDef = 0; static const void* g_createPos = 0;
+class CTCDInternalMarker { public: static CThing* __fastcall Create(long def, const C3DVector& pos); };
+CThing* __fastcall CTCDInternalMarker::Create(long def, const C3DVector& pos) { Log('C'); g_createDef = def; g_createPos = &pos; return (CThing*)g_newThing; }
+static const void* g_addOf = 0; static char g_addName[64]; static bool g_addArgs = false;
+CTCBase* CThing::AddTC(const CCharString& name, bool flag, const CTCParamsBase* params) { Log('A'); g_addOf = this; strcpy(g_addName, name.Text); g_addArgs = !flag && params == 0; return (CTCBase*)g_newTC; }
+static const void* g_heroOf = 0; static const void* g_hero = 0;
+class CTCCreatureGroupBoastingCrowd { public: void SetHero(CThing& hero); };
+void CTCCreatureGroupBoastingCrowd::SetHero(CThing& hero) { Log('H'); g_heroOf = this; g_hero = &hero; }
+
+static CBaseObject* g_item = 0; static const void* g_itemOf = 0; static const void* g_setOf = 0; static const void* g_set = 0; static const void* g_dtorOf = 0;
+class __declspec(novtable) CBaseIntelligentPointer {
+public:
+    CBaseIntelligentPointer(); virtual ~CBaseIntelligentPointer();
+    CBaseObject* GetPItem() const; void SetPItem(CBaseObject* item);
+};
+CBaseIntelligentPointer::CBaseIntelligentPointer() { Log('B'); }
+CBaseIntelligentPointer::~CBaseIntelligentPointer() { Log('D'); g_dtorOf = this; }
+CBaseObject* CBaseIntelligentPointer::GetPItem() const { Log('G'); g_itemOf = this; return g_item; }
+void CBaseIntelligentPointer::SetPItem(CBaseObject* item) { Log('P'); g_setOf = this; g_set = item; }
+
+static const void* g_insertInto = 0; static const void* g_insertValue = 0; static TUID g_insertKey = 0;
+template <> TInserted TTree::insert_unique(const TValue& v) { Log('U'); g_insertInto = this; g_insertValue = &v; g_insertKey = *(const TUID*)&v; TInserted r; r.first._M_node = 0; r.second = true; return r; }
+static const void* g_erased = 0; static std::_Rb_tree_node_base* g_unlinked = 0;
+template <> std::_Rb_tree_node_base* std::_Rb_global<bool>::_Rebalance_for_erase(std::_Rb_tree_node_base* z, std::_Rb_tree_node_base*&, std::_Rb_tree_node_base*&, std::_Rb_tree_node_base*&)
+{ Log('R'); g_erased = z; return g_unlinked = z; }
+static bool g_watch = false; static const void* g_freed = 0;
+extern "C" void __cdecl free(void* p) { if (g_watch) { Log('F'); g_freed = p; } }   // nothing is released
+
+struct SNode { std::_Rb_tree_node_base Base; TUID Key; void* Value[2]; };           // key +0x10, pointer +0x18
+struct STree { std::_Rb_tree_node_base* Header; unsigned long Count; long Compare; };
+struct Test;
+class CTCBoastingCrowdControl {
+    friend struct Test;
+    long VTable; void* ParentThing; long Base[1]; bool Active; STree HeroCrowdThings; bool CrowdSizesSuppressed;   // +0, +4, +8, +0x0C, +0x10, +0x1C
+    bool GetCrowd(CThing& hero, CThing** thing, CTCCreatureGroupBoastingCrowd** component, bool create);
+};
+static int Fail(int line) { printf("FAIL line %d log %s\n", line, g_log); return 1; }
+struct Entry { long Type; void* Component; };
+struct Test {
+    static SNode header, n[3]; static CTCBoastingCrowdControl control; static long hero[0x40], parent[4], thing[0x40], old[4], other[4]; static CThing* outThing; static CTCCreatureGroupBoastingCrowd* outTC;
+    static void Start(TUID uid)                                         // three crowds; n[0] is the root
+    {
+        static const TUID key[3] = { ((TUID)2 << 32) + 3, ((TUID)1 << 32) + 9, ((TUID)2 << 32) + 9 };
+        memset(&header, 0, sizeof header); memset(n, 0, sizeof n); memset(&control, 0, sizeof control); memset(thing, 0, sizeof thing);
+        for (int i = 0; i < 3; ++i) { n[i].Key = key[i]; n[i].Base._M_parent = i ? &n[0].Base : &header.Base; }
+        n[0].Base._M_left = &n[1].Base; n[0].Base._M_right = &n[2].Base;
+        header.Base._M_parent = &n[0].Base; header.Base._M_left = &n[1].Base; header.Base._M_right = &n[2].Base;
+        control.ParentThing = parent; control.HeroCrowdThings.Header = &header.Base; control.HeroCrowdThings.Count = 3;
+        *(TUID*)((char*)hero + 0x18) = uid; g_world.Data[4] = (long)&g_world.Data[6];
+        outThing = (CThing*)other; outTC = (CTCCreatureGroupBoastingCrowd*)other; g_n = 0; g_log[0] = 0; g_item = 0;
+        g_worldOf = g_defManager = g_posOf = g_createPos = g_addOf = g_heroOf = g_hero = g_itemOf = g_setOf = g_set = g_dtorOf = g_insertInto = g_insertValue = g_erased = g_freed = 0;
+        g_defName[0] = g_addName[0] = 0; g_createDef = 0; g_insertKey = 0; g_addArgs = false;
+    }
+    static bool Call(bool create) { g_watch = true; bool r = control.GetCrowd(*(CThing*)hero, &outThing, &outTC, create); g_watch = false; return r; }
+    static bool Made(TUID uid)                                          // what a new crowd needs, whatever stood in the map before
+    {
+        return g_worldOf == &control && g_defManager == &g_world.Data[6] && strcmp(g_defName, "INTERNAL_MARKER_LIGHT") == 0 && g_posOf == parent && g_createDef == 4711 && g_createPos == g_pos
+            && g_addOf == g_newThing && strcmp(g_addName, "CTCCreatureGroupBoastingCrowd") == 0 && g_addArgs && g_heroOf == g_newTC && g_hero == hero
+            && outThing == (CThing*)g_newThing && outTC == (CTCCreatureGroupBoastingCrowd*)g_newTC
+            && g_insertInto == &control.HeroCrowdThings && g_insertKey == uid && g_set == g_newThing && g_setOf == (const char*)g_insertValue + 8;
+    }
+    static int Run()
+    {
+        const TUID last = ((TUID)2 << 32) + 9, none = ((TUID)2 << 32) + 4;
+        Start(none);                                                    // no crowd, none wanted
+        if (Call(false) || g_n != 0) return Fail(__LINE__);
+        if (outThing != (CThing*)other || outTC != (CTCCreatureGroupBoastingCrowd*)other || control.HeroCrowdThings.Count != 3) return Fail(__LINE__);
+        Start(none);                                                    // no crowd, one is made
+        if (!Call(true) || strcmp(g_log, "SWIsOCSAsHBPUD") != 0) return Fail(__LINE__);
+        if (!Made(none) || control.HeroCrowdThings.Count != 3) return Fail(__LINE__);
+
+        Entry types[3] = { { 0x10, other }, { 0x74, old }, { 0x90, other } };
+        Start(last);                                                    // a live crowd with the component
+        g_item = (CBaseObject*)thing; ((unsigned char*)thing)[0x91] = 0xFE; thing[0x2C / 4] = 1 << 20; thing[0x44 / 4] = (long)types; thing[0x48 / 4] = (long)(types + 3);
+        if (!Call(true) || strcmp(g_log, "G") != 0 || g_itemOf != (char*)&n[2] + 0x18) return Fail(__LINE__);
+        if (outThing != (CThing*)thing || outTC != (CTCCreatureGroupBoastingCrowd*)old) return Fail(__LINE__);
+        thing[0x2C / 4] = ~(1 << 20); outTC = (CTCCreatureGroupBoastingCrowd*)other; g_n = 0;                     // a live crowd without it
+        if (!Call(true) || strcmp(g_log, "G") != 0 || outTC != (CTCCreatureGroupBoastingCrowd*)other) return Fail(__LINE__);
+
+        Start(last);                                                    // the thing is lost: the entry goes, nothing is made
+        if (Call(false) || strcmp(g_log, "GRDF") != 0) return Fail(__LINE__);
+        if (g_erased != &n[2] || g_dtorOf != (char*)&n[2] + 0x18 || g_freed != &n[2] || control.HeroCrowdThings.Count != 2) return Fail(__LINE__);
+        if (outThing != 0 || outTC != (CTCCreatureGroupBoastingCrowd*)other) return Fail(__LINE__);
+        Start(((TUID)1 << 32) + 9);                                     // a dead one: the entry goes, a new crowd is made
+        g_item = (CBaseObject*)thing; ((unsigned char*)thing)[0x91] = 1;
+        if (!Call(true) || strcmp(g_log, "GRDFSWIsOCSAsHBPUD") != 0 || g_erased != &n[1] || g_freed != &n[1]) return Fail(__LINE__);
+        if (!Made(((TUID)1 << 32) + 9) || control.HeroCrowdThings.Count != 2) return Fail(__LINE__);
+        return 0;
+    }
+};
+SNode Test::header, Test::n[3]; CTCBoastingCrowdControl Test::control; long Test::hero[0x40], Test::parent[4], Test::thing[0x40], Test::old[4], Test::other[4]; CThing* Test::outThing; CTCCreatureGroupBoastingCrowd* Test::outTC;
+int main()
+{
+    if (Test::Run()) return 1;
+    puts("00783a30_TEST PASS");
+    return 0;
 }

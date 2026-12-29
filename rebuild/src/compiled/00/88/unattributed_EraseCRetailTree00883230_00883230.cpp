@@ -1,43 +1,36 @@
-// CRetailTree_00883230::Erase(SNode*) -- unlink through the __cdecl helper @ 0x0042A34E (node, &head->parent, &head->left, &head->right), destroy the CValue_00a01c10 value at +0x14, free the node, return the decremented size
-// Retail: Fable.exe (TLC, VC7.1) function @ 0x00883230, oracle length 66 bytes.
-// Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane (Wine + DDK
-//        13.10.4035 cl.exe); generated for a repeated body shape, see the batch README.
-//
-// Retail bytes:  push esi ; mov esi,ecx ; mov eax,[esi] ; push edi ; lea ecx,[eax+0Ch] ; push ecx ; lea edx,[eax+8] ; push edx ; add eax,4 ; push eax ; mov eax,[where] ; push eax ; call Unlink ; mov edi,eax ; add esp,10h ; lea ecx,[edi+0x14] ; call CValue_00a01c10::~CValue_00a01c10 ; test edi,edi ; je F ; push edi ; call free ; add esp,4 ; F: mov eax,[esi+4] ; dec eax ; mov [esi+4],eax ; pop edi ; pop esi ; ret 4
-// Dinkumware-style tree erase: the __cdecl unlink helper @ 0x0042A34E takes the node and the
-// addresses of the head's parent/left/right links (formed in place with `add eax,4` for the
-// last) and returns the unlinked node, whose CValue_00a01c10 value at +0x14 is destroyed
-// (@ 0x00A01C10) before the node is freed through the null-tested deallocate (free @
-// 0x00BFEA14); the size is decremented and returned (`mov/dec/mov` form). The manifest label
-// is propagated; the tree is named descriptively. One of 13 bodies of this shape.
-extern "C" void __cdecl free(void* block);
-
-struct CValue_00a01c10 {
-    void* m_data;
-    ~CValue_00a01c10();                             // 0x00A01C10
-};
-
-struct CRetailTree_00883230 {
-    struct SNode {
-        SNode* left;                       // +0
-        SNode* parent;                     // +4
-        SNode* left2;                      // +8  (head->left)
-        SNode* right;                      // +0xC (head->right)
-        unsigned char _pad[0x4];
-        CValue_00a01c10 value;                      // +0x14
-    };
-    SNode* head;                           // +0
-    unsigned long size;                    // +4
-    unsigned long Erase_CRetailTree_00883230(SNode* where);
-};
-
-extern "C" CRetailTree_00883230::SNode* __cdecl Unlink_0042a34e(CRetailTree_00883230::SNode* where, CRetailTree_00883230::SNode** root, CRetailTree_00883230::SNode** leftmost, CRetailTree_00883230::SNode** rightmost);   // 0x0042A34E
-
-unsigned long CRetailTree_00883230::Erase_CRetailTree_00883230(SNode* where)
-{
-    SNode* victim = Unlink_0042a34e(where, &head->parent, &head->left2, &head->right);
-    victim->value.~CValue_00a01c10();
-    if (victim)
-        free(victim);
-    return --size;
-}
+// std::_Rb_tree<CThing*, pair<CThing* const, CThingGraphicByPassFlagState>, ..>::erase(iterator position) -- STLport 4.6 erase of one node: unlink and rebalance, destroy the value, free the node, --count
+// Leaf: ?erase@?$_Rb_tree@PAVCThing@@U?$pair@QAVCThing@@VCThingGraphicByPassFlagState@CScreenFilterEntry@CScreenEffectPriorityStack@NScreenEffect@@@std@@U?$_Select1st@U?$pair@QAVCThing@@VCThingGraphicByPassFlagState@CScreenFilterEntry@CScreenEffectPriorityStack@NScreenEffect@@@std@@@3@U?$less@PAVCThing@@@3@V?$allocator@U?$pair@QAVCThing@@VCThingGraphicByPassFlagState@CScreenFilterEntry@CScreenEffectPriorityStack@NScreenEffect@@@std@@@3@@std@@QAEXU?$_Rb_tree_iterator@U?$pair@QAVCThing@@VCThingGraphicByPassFlagState@CScreenFilterEntry@CScreenEffectPriorityStack@NScreenEffect@@@std@@U?$_Nonconst_traits@U?$pair@QAVCThing@@VCThingGraphicByPassFlagState@CScreenFilterEntry@CScreenEffectPriorityStack@NScreenEffect@@@std@@@2@@2@@Z
+// Retail: Fable.exe (TLC, VC7.1) function @ 0x00883230, 66 bytes, thiscall, `ret 4` (the iterator by value). No code of Fable.exe calls it.
+// Identity (best evidence): it stands among the members of this tree (operator++ and -- 0x008827C0 / 0x00882E00, _M_create_node 0x008840D0, _M_insert 0x008843F0), the map
+//   NScreenEffect::CScreenEffectPriorityStack::CScreenFilterEntry::reset of Ego_r.pdb: a 4-byte key and a value that starts with a CIntelligentPointer<CThing> (+0x14).
+//   Was the stand-in ?Erase_CRetailTree_00883230@CRetailTree_00883230@@QAEKPAUSNode@1@@Z.
+// Callees: _Rb_global<bool>::_Rebalance_for_erase 0x0042A34E (cdecl), CBaseIntelligentPointer::~CBaseIntelligentPointer 0x00A01C10 (the value's thing), free 0x00BFEA14.
+// The body is stlport/fable_map.h's; the explicit instantiation emits it as its own COMDAT.
+#define FABLE_RETAIL_BASE_OBJECT
+#define FABLE_RETAIL_CCLASS
+#define FABLE_RETAIL_DEF_CLASS_BASE
+#define FABLE_RETAIL_CTCBASE
+#define FABLE_RETAIL_CTHING
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_C3DVECTOR
+#define FABLE_RETAIL_CINTELLIGENTPOINTER
+#define FABLE_RETAIL_CINTELLIGENTPOINTER_ASSIGN
+#define FABLE_RETAIL_CTCGRAPHICAPPEARANCE_MOVEMENT
+#define FABLE_RETAIL_CTCGRAPHICAPPEARANCE_BYPASSCOLORFILTER
+#define FABLE_RETAIL_CSCREENEFFECTPRIORITYSTACK_FULL
+#define FABLE_RETAIL_CSCREENEFFECTPRIORITYSTACK_SCREENFILTERENTRY
+#define FABLE_RETAIL_STLP_LIST
+#define FABLE_RETAIL_STLP_MAP
+#define FABLE_RETAIL_STLP_TREE_ERASE
+#define FABLE_RETAIL_STLP_TREE_ERASE_BODY
+#define FABLE_RETAIL_STLP_SET
+#include "fable_string.h"
+#include "engine/CIntelligentPointer.h"
+#include "stlport/fable_containers.h"
+#include "stlport/fable_map.h"
+#include "engine/CThing.h"
+#include "engine/NGraphicAppearance_CTCGraphicAppearance.h"
+#include "engine/NScreenEffect_CScreenEffectPriorityStack.h"
+typedef NScreenEffect::CScreenEffectPriorityStack::CScreenFilterEntry::CThingGraphicByPassFlagState CByPassState;
+typedef std::pair<CThing* const, CByPassState> CByPassValue;
+template void std::_Rb_tree<CThing*, CByPassValue, std::_Select1st<CByPassValue>, std::less<CThing*>, std::allocator<CByPassValue> >::erase(iterator);

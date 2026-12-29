@@ -1,0 +1,7 @@
+# leaf ?erase@?$_Rb_tree@_KU?$pair@$$CB_KVCGroupMemberData@@@std@@U?$_Select1st@U?$pair@$$CB_KVCGroupMemberData@@@std@@@2@U?$less@_K@2@V?$allocator@U?$pair@$$CB_KVCGroupMemberData@@@std@@@2@@std@@QAEXU?$_Rb_tree_iterator@U?$pair@$$CB_KVCGroupMemberData@@@std@@U?$_Nonconst_traits@U?$pair@$$CB_KVCGroupMemberData@@@std@@@2@@2@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	??1?$CIntelligentPointer@$$CBVCThingAICreature@@@@UAE@XZ
+NOADDR	NOADDR	-	-	pickany	18	-	n	n	?deallocate@?$allocator@U?$_Rb_tree_node@U?$pair@$$CB_KVCGroupMemberData@@@std@@@std@@@std@@QAEXPAU?$_Rb_tree_node@U?$pair@$$CB_KVCGroupMemberData@@@std@@@2@I@Z
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	??1CGroupMemberData@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	8	-	n	n	??1?$pair@$$CB_KVCGroupMemberData@@@std@@QAE@XZ
+EQ	EQ	004dbe39	b,c	pickany	31	31	n	n	??_G?$pair@$$CB_KVCGroupMemberData@@@std@@QAEPAXI@Z
+NOADDR	NOADDR	-	-	pickany	8	-	n	n	??$_Destroy@U?$pair@$$CB_KVCGroupMemberData@@@std@@@std@@YIXPAU?$pair@$$CB_KVCGroupMemberData@@@0@@Z
