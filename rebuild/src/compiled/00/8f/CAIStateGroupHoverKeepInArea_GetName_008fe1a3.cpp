@@ -6,6 +6,8 @@
 // Identity (namepass 2026-10-26): static init call 0x122095c registers this GetName with Alloc 0x9029c6 (pushed before it); Alloc 0x9029c6 stores the vtable of CAIStateGroup_HoverKeepInArea into the new object; literal "SG_HOVER_KEEP_IN_AREA"; PDB name set ?GetName@CAIStateGroup_HoverKeepInArea@@SI?AVCCharString@@XZ and ?Alloc@CAIStateGroup_HoverKeepInArea@@SIPAVCAIStateGroupBase@@XZ.
 // Callee: CCharString(const char*, long) 0x0099EBF0 = PDB ??0CCharString@@QAE@PBDJ@Z (was the invented
 //   FableCharStringResult_008fe1a3::build).
+// Size mode: 0x008FE1A3 is no multiple of 16, so the file was compiled for size (VC7.1 puts a function compiled for speed on a multiple of 16).
+#pragma optimize("s", on)
 #define CAIStateGroup_HoverKeepInArea CAIStateGroup_HoverKeepInAreaLayout
 #include "engine/CAIStateGroup_HoverKeepInArea.h"
 #undef CAIStateGroup_HoverKeepInArea

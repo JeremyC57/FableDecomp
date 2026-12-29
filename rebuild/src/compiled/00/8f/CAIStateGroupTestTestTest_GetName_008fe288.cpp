@@ -6,6 +6,8 @@
 // Identity (namepass 2026-10-26): static init call 0x1220e34 registers this GetName with Alloc 0x900eac (pushed before it); Alloc 0x900eac stores the vtable of CAIStateGroup_TestTestTest into the new object; literal "SG_CREATURE_TEST_TEST_TEST"; PDB name set ?GetName@CAIStateGroup_TestTestTest@@SI?AVCCharString@@XZ and ?Alloc@CAIStateGroup_TestTestTest@@SIPAVCAIStateGroupBase@@XZ.
 // Callee: CCharString(const char*, long) 0x0099EBF0 = PDB ??0CCharString@@QAE@PBDJ@Z (was the invented
 //   FableCharStringResult_008fe288::build).
+// Size mode: 0x008FE288 is no multiple of 16, so the file was compiled for size (VC7.1 puts a function compiled for speed on a multiple of 16).
+#pragma optimize("s", on)
 #define CAIStateGroup_TestTestTest CAIStateGroup_TestTestTestLayout
 #include "engine/CAIStateGroup_TestTestTest.h"
 #undef CAIStateGroup_TestTestTest

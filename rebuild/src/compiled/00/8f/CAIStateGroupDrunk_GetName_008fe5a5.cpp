@@ -6,6 +6,8 @@
 // Identity (namepass 2026-10-26): static init call 0x12213fc registers this GetName with Alloc 0x90196a (pushed before it); Alloc 0x90196a stores the vtable of CAIStateGroup_Drunk into the new object; literal "SG_DRUNK"; PDB name set ?GetName@CAIStateGroup_Drunk@@SI?AVCCharString@@XZ and ?Alloc@CAIStateGroup_Drunk@@SIPAVCAIStateGroupBase@@XZ.
 // Callee: CCharString(const char*, long) 0x0099EBF0 = PDB ??0CCharString@@QAE@PBDJ@Z (was the invented
 //   FableCharStringResult_008fe5a5::build).
+// Size mode: 0x008FE5A5 is no multiple of 16, so the file was compiled for size (VC7.1 puts a function compiled for speed on a multiple of 16).
+#pragma optimize("s", on)
 #define CAIStateGroup_Drunk CAIStateGroup_DrunkLayout
 #include "engine/CAIStateGroup_Drunk.h"
 #undef CAIStateGroup_Drunk

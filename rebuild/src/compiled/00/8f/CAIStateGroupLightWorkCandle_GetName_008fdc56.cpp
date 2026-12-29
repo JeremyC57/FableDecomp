@@ -6,6 +6,8 @@
 // Identity (namepass 2026-10-26): static init call 0x1220664 registers this GetName with Alloc 0x902532 (pushed before it); Alloc 0x902532 stores the vtable of CAIStateGroup_LightWorkCandle into the new object; literal "SG_WORK_CANDLE"; PDB name set ?GetName@CAIStateGroup_LightWorkCandle@@SI?AVCCharString@@XZ and ?Alloc@CAIStateGroup_LightWorkCandle@@SIPAVCAIStateGroupBase@@XZ.
 // Callee: CCharString(const char*, long) 0x0099EBF0 = PDB ??0CCharString@@QAE@PBDJ@Z (was the invented
 //   FableCharStringResult_008fdc56::build).
+// Size mode: 0x008FDC56 is no multiple of 16, so the file was compiled for size (VC7.1 puts a function compiled for speed on a multiple of 16).
+#pragma optimize("s", on)
 #define CAIStateGroup_LightWorkCandle CAIStateGroup_LightWorkCandleLayout
 #include "engine/CAIStateGroup_LightWorkCandle.h"
 #undef CAIStateGroup_LightWorkCandle

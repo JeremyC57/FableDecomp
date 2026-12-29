@@ -6,6 +6,8 @@
 // Identity (namepass 2026-10-26): static init call 0x12208e4 registers this GetName with Alloc 0x902e5f (pushed before it); Alloc 0x902e5f -> ctor 0x902907 stores (last) the vtable of CAIStateGroup_HoverWanderAroundThing at this+0; literal "SG_HOVER_WANDER_AROUND_THING"; PDB name set ?GetName@CAIStateGroup_HoverWanderAroundThing@@SI?AVCCharString@@XZ and ?Alloc@CAIStateGroup_HoverWanderAroundThing@@SIPAVCAIStateGroupBase@@XZ.
 // Callee: CCharString(const char*, long) 0x0099EBF0 = PDB ??0CCharString@@QAE@PBDJ@Z (was the invented
 //   FableCharStringResult_008fe127::build).
+// Size mode: 0x008FE127 is no multiple of 16, so the file was compiled for size (VC7.1 puts a function compiled for speed on a multiple of 16).
+#pragma optimize("s", on)
 #define CAIStateGroup_HoverWanderAroundThing CAIStateGroup_HoverWanderAroundThingLayout
 #include "engine/CAIStateGroup_HoverWanderAroundThing.h"
 #undef CAIStateGroup_HoverWanderAroundThing

@@ -6,6 +6,8 @@
 // Identity (namepass 2026-10-26): static init call 0x1220484 registers this GetName with Alloc 0x8ffef4 (pushed before it); Alloc 0x8ffef4 stores the vtable of CAIStateGroup_CleanHouse into the new object; literal "SG_CLEAN_HOUSE"; PDB name set ?GetName@CAIStateGroup_CleanHouse@@SI?AVCCharString@@XZ and ?Alloc@CAIStateGroup_CleanHouse@@SIPAVCAIStateGroupBase@@XZ.
 // Callee: CCharString(const char*, long) 0x0099EBF0 = PDB ??0CCharString@@QAE@PBDJ@Z (was the invented
 //   FableCharStringResult_008fdb42::build).
+// Size mode: 0x008FDB42 is no multiple of 16, so the file was compiled for size (VC7.1 puts a function compiled for speed on a multiple of 16).
+#pragma optimize("s", on)
 #define CAIStateGroup_CleanHouse CAIStateGroup_CleanHouseLayout
 #include "engine/CAIStateGroup_CleanHouse.h"
 #undef CAIStateGroup_CleanHouse

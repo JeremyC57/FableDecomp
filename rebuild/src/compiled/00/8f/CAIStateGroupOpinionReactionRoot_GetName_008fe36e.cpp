@@ -6,6 +6,8 @@
 // Identity (namepass 2026-10-26): static init call 0x1221104 registers this GetName with Alloc 0x901139 (pushed before it); Alloc 0x901139 -> ctor 0x90110e stores (last) the vtable of CAIStateGroup_OpinionReactionRoot at this+0; literal "SG_OPINION_REACTION_ROOT"; PDB name set ?GetName@CAIStateGroup_OpinionReactionRoot@@SI?AVCCharString@@XZ and ?Alloc@CAIStateGroup_OpinionReactionRoot@@SIPAVCAIStateGroupBase@@XZ.
 // Callee: CCharString(const char*, long) 0x0099EBF0 = PDB ??0CCharString@@QAE@PBDJ@Z (was the invented
 //   FableCharStringResult_008fe36e::build).
+// Size mode: 0x008FE36E is no multiple of 16, so the file was compiled for size (VC7.1 puts a function compiled for speed on a multiple of 16).
+#pragma optimize("s", on)
 #define CAIStateGroup_OpinionReactionRoot CAIStateGroup_OpinionReactionRootLayout
 #include "engine/CAIStateGroup_OpinionReactionRoot.h"
 #undef CAIStateGroup_OpinionReactionRoot

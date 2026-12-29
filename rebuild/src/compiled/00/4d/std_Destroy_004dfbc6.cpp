@@ -1,6 +1,5 @@
 // std::_Destroy(NPlayerTargeting::CTargetPoint* first, NPlayerTargeting::CTargetPoint* last) -- STLport range destroy: dispatch on the element type's destructor trait to the out-of-line __destroy_aux loop
 // Leaf: ??$_Destroy@PAVCTargetPoint@NPlayerTargeting@@@std@@YIXPAVCTargetPoint@NPlayerTargeting@@0@Z
-// Flags: /Os
 // Retail: Fable.exe (TLC, VC7.1) @ 0x004DFBC6, 13 bytes (size-optimised TU, unaligned start), __fastcall (first ecx, last edx passed
 //   straight on), plain `ret`: push ecx ; lea eax,[esp+3] ; push eax ; call 0x004DBE58 ; pop ecx ; ret.
 // Identity (agentNF57 name fix; was the descriptive free function CComponent_GetCurrentState over NUISystem_GetState, a propagated
@@ -13,6 +12,8 @@
 // Shape: as the twin 0x005BC0C6 (std::_Destroy<CEngineTextureMorph*>): the header's STLport range _Destroy explicitly instantiated,
 //   __fastcall (FABLE_RETAIL_STLP_PASS22_FLARE_ABI), __destroy_aux the out-of-line declaration only (FABLE_RETAIL_STLP_DESTROY_AUX_FASTCALL_DECL).
 //   The element type is only named (the range wrapper never touches an element), so the class is forward-declared.
+// Size mode: 0x004DFBC6 is no multiple of 16, so the file was compiled for size (VC7.1 puts a function compiled for speed on a multiple of 16).
+#pragma optimize("s", on)
 #include "fable_compiler.h"
 #define FABLE_RETAIL_STLP_DESTROY_AUX_FASTCALL_DECL
 #define FABLE_RETAIL_STLP_PASS22_FLARE_ABI

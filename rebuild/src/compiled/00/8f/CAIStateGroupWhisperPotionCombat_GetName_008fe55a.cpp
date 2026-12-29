@@ -6,6 +6,8 @@
 // Identity (namepass 2026-10-26): static init call 0x1221384 registers this GetName with Alloc 0x903479 (pushed before it); Alloc 0x903479 -> ctor 0x9031ba stores (last) the vtable of CAIStateGroup_WhisperPotionCombat at this+0; literal "SG_WHISPER_POTION_COMBAT"; PDB name set ?GetName@CAIStateGroup_WhisperPotionCombat@@SI?AVCCharString@@XZ and ?Alloc@CAIStateGroup_WhisperPotionCombat@@SIPAVCAIStateGroupBase@@XZ.
 // Callee: CCharString(const char*, long) 0x0099EBF0 = PDB ??0CCharString@@QAE@PBDJ@Z (was the invented
 //   FableCharStringResult_008fe55a::build).
+// Size mode: 0x008FE55A is no multiple of 16, so the file was compiled for size (VC7.1 puts a function compiled for speed on a multiple of 16).
+#pragma optimize("s", on)
 #define CAIStateGroup_WhisperPotionCombat CAIStateGroup_WhisperPotionCombatLayout
 #include "engine/CAIStateGroup_WhisperPotionCombat.h"
 #undef CAIStateGroup_WhisperPotionCombat
