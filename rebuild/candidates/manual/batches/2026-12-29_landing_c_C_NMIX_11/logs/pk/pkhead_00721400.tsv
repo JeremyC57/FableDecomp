@@ -1,0 +1,5 @@
+# leaf ?__partial_sort@@YIXPAUSMorphWeight@@000VCIsSkeletalMorphLowerPriorityThan@@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	25	-	n	n	??0SMorphWeight@@QAE@ABU0@@Z
+NOADDR	NOADDR	-	-	pickany	24	-	n	n	??RCIsSkeletalMorphLowerPriorityThan@@QBE_NABUSMorphWeight@@0@Z
+NOADDR	NOADDR	-	-	pickany	23	-	n	n	?make_heap@@YAXPAUSMorphWeight@@0VCIsSkeletalMorphLowerPriorityThan@@@Z
+NOADDR	NOADDR	-	-	pickany	89	-	n	n	?__pop_heap@@YAXPAUSMorphWeight@@00U1@VCIsSkeletalMorphLowerPriorityThan@@PAH@Z

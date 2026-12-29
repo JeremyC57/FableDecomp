@@ -1,0 +1,64 @@
+addr       parity           behav  name
+004564b5   RELOCATION_MATCH PASS   CRegionDef
+004d97ce   RELOCATION_MATCH PASS   ~CTCAvoidRegionExit
+006b7760   RELOCATION_MATCH PASS   CGameMap
+0071f570   MATCH            PASS   __unguarded_insertion_sort_aux
+0071fc20   MATCH            PASS   __unguarded_partition
+00721400   RELOCATION_MATCH PASS   __partial_sort
+008169b0   RELOCATION_MATCH PASS   GetPCombatFirstHitLocationIntersectionWithTriangle
+008cc8e0   RELOCATION_MATCH PASS   Initialise
+0045887f   RELOCATION_MATCH PASS   `scalar deleting destructor'
+
+WINS: 9
+  004564b5 RELOCATION_MATCH CRegionDef::??0CRegionDef@@QAE@XZ
+  004d97ce RELOCATION_MATCH CTCAvoidRegionExit::??1CTCAvoidRegionExit@@UAE@XZ
+  006b7760 RELOCATION_MATCH CGameMap::??0CGameMap@@AAE@AAVCWorld@@AAVCMap@@ABVCGameMapInit@@@Z
+  0071f570 MATCH std::??$__unguarded_insertion_sort_aux@PAU?$pair@VCEntry@CSkeletalMorphs@@M@std@@U12@VCIsSkeletalMorphLowerPriorityThan@@@std@@YIXPAU?$pair@VCEntry@CSkeletalMorphs@@M@0@00VCIsSkeletalMorphLowerPriorityThan@@@Z
+  0071fc20 MATCH std::??$__unguarded_partition@PAU?$pair@VCEntry@CSkeletalMorphs@@M@std@@U12@VCIsSkeletalMorphLowerPriorityThan@@@std@@YIPAU?$pair@VCEntry@CSkeletalMorphs@@M@0@PAU10@0U10@VCIsSkeletalMorphLowerPriorityThan@@@Z
+  00721400 RELOCATION_MATCH std::??$__partial_sort@PAU?$pair@VCEntry@CSkeletalMorphs@@M@std@@U12@VCIsSkeletalMorphLowerPriorityThan@@@std@@YIXPAU?$pair@VCEntry@CSkeletalMorphs@@M@0@000VCIsSkeletalMorphLowerPriorityThan@@@Z
+  008169b0 RELOCATION_MATCH CTCHitLocations::?GetPCombatFirstHitLocationIntersectionWithTriangle@CTCHitLocations@@QAEPAVCHitLocation@NHitLocations@@ABV?$vector@VC3DVector@@V?$allocator@VC3DVector@@@std@@@std@@AAVC3DVector@@1M@Z
+  008cc8e0 RELOCATION_MATCH CCreatureAction_BalverineLungeAttack::?Initialise@CCreatureAction_BalverineLungeAttack@@UAEXXZ
+  0045887f RELOCATION_MATCH CHitLocationDef::??_GCHitLocationDef@@UAEPAXI@Z
+addr       parity           behav  name
+004585e0   RELOCATION_MATCH PASS   CHitLocationDef
+0064dae0   RELOCATION_MATCH PASS   AddChangeText
+0071ec60   MATCH            PASS   __unguarded_linear_insert
+0071f650   RELOCATION_MATCH PASS   __adjust_heap
+0071fe70   RELOCATION_MATCH PASS   __make_heap
+0080d0b0   WARN SHARED_HEADER_AVAILABLE CTCDExplosion (engine/CTCDExplosion.h)
+0080d0b0   RELOCATION_MATCH PASS   CreateStaticExplosion
+00817540   MATCH            PASS   __unguarded_insertion_sort_aux
+009054f0   RELOCATION_MATCH PASS   SetLungedThisFrame
+0045d2d1   RELOCATION_MATCH PASS   `scalar deleting destructor'
+
+WINS: 9
+  004585e0 RELOCATION_MATCH CHitLocationDef::??0CHitLocationDef@@QAE@XZ
+  0064dae0 RELOCATION_MATCH NPlayerGui::CStatBar::?AddChangeText@CStatBar@NPlayerGui@@QAEXABVCRGBColour@@ABVCWideString@@J_N@Z
+  0071ec60 MATCH std::??$__unguarded_linear_insert@PAU?$pair@VCEntry@CSkeletalMorphs@@M@std@@U12@VCIsSkeletalMorphLowerPriorityThan@@@std@@YIXPAU?$pair@VCEntry@CSkeletalMorphs@@M@0@U10@VCIsSkeletalMorphLowerPriorityThan@@@Z
+  0071f650 RELOCATION_MATCH std::??$__adjust_heap@PAU?$pair@VCEntry@CSkeletalMorphs@@M@std@@HU12@VCIsSkeletalMorphLowerPriorityThan@@@std@@YIXPAU?$pair@VCEntry@CSkeletalMorphs@@M@0@HHU10@VCIsSkeletalMorphLowerPriorityThan@@@Z
+  0071fe70 RELOCATION_MATCH std::??$__make_heap@PAU?$pair@VCEntry@CSkeletalMorphs@@M@std@@VCIsSkeletalMorphLowerPriorityThan@@U12@H@std@@YIXPAU?$pair@VCEntry@CSkeletalMorphs@@M@0@0VCIsSkeletalMorphLowerPriorityThan@@0PAH@Z
+  0080d0b0 RELOCATION_MATCH CTCDExplosion::?CreateStaticExplosion@CTCDExplosion@@AAEXXZ
+  00817540 MATCH std::??$__unguarded_insertion_sort_aux@PAUTHitLocationIntersectionElement@?A0x3d0aad3c@@U12@UTHitLocationIntersectionElementPred@2@@std@@YIXPAUTHitLocationIntersectionElement@?A0x3d0aad3c@@00UTHitLocationIntersectionElementPred@2@@Z
+  009054f0 RELOCATION_MATCH NBalverineCombat::?SetLungedThisFrame@NBalverineCombat@@YIXXZ
+  0045d2d1 RELOCATION_MATCH CRegionDef::??_GCRegionDef@@UAEPAXI@Z
+addr       parity           behav  name
+004d975c   RELOCATION_MATCH PASS   CTCAvoidRegionExit
+006594bb   RELOCATION_MATCH PASS   UpdateCrowds
+0071ecf0   MATCH            PASS   __push_heap
+0071f710   MATCH            PASS   __push_heap
+00720d30   RELOCATION_MATCH PASS   sort_heap
+008168b0   RELOCATION_MATCH PASS   GetPCombatFirstHitLocationIntersectionWithFiniteLine
+0081ee00   RELOCATION_MATCH PASS   InitGameMap
+00905550   RELOCATION_MATCH PASS   CanLungeThisFrame
+004d97b2   RELOCATION_MATCH PASS   `scalar deleting destructor'
+
+WINS: 9
+  004d975c RELOCATION_MATCH CTCAvoidRegionExit::??0CTCAvoidRegionExit@@QAE@AAVCThing@@@Z
+  006594bb RELOCATION_MATCH CTCVillage::?UpdateCrowds@CTCVillage@@AAEXXZ
+  0071ecf0 MATCH std::??$__push_heap@PAU?$pair@VCEntry@CSkeletalMorphs@@M@std@@HU12@VCIsSkeletalMorphLowerPriorityThan@@@std@@YIXPAU?$pair@VCEntry@CSkeletalMorphs@@M@0@HHU10@VCIsSkeletalMorphLowerPriorityThan@@@Z
+  0071f710 MATCH std::??$__push_heap@PAU?$pair@JVCTextureLayer@CTCHeroMorph@@@std@@HU12@V?$CKeyPairCompareLess@JVCTextureLayer@CTCHeroMorph@@@@@std@@YIXPAU?$pair@JVCTextureLayer@CTCHeroMorph@@@0@HHU10@V?$CKeyPairCompareLess@JVCTextureLayer@CTCHeroMorph@@@@@Z
+  00720d30 RELOCATION_MATCH std::??$sort_heap@PAU?$pair@VCEntry@CSkeletalMorphs@@M@std@@VCIsSkeletalMorphLowerPriorityThan@@@std@@YIXPAU?$pair@VCEntry@CSkeletalMorphs@@M@0@0VCIsSkeletalMorphLowerPriorityThan@@@Z
+  008168b0 RELOCATION_MATCH CTCHitLocations::?GetPCombatFirstHitLocationIntersectionWithFiniteLine@CTCHitLocations@@QAEPAVCHitLocation@NHitLocations@@ABVC3DVector@@0AAV4@1M@Z
+  0081ee00 RELOCATION_MATCH CMap::?InitGameMap@CMap@@IAEXXZ
+  00905550 RELOCATION_MATCH NBalverineCombat::?CanLungeThisFrame@NBalverineCombat@@YI_NABVCThingCreatureBase@@@Z
+  004d97b2 RELOCATION_MATCH CTCAvoidRegionExit::??_GCTCAvoidRegionExit@@UAEPAXI@Z

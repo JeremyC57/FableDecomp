@@ -1,0 +1,5 @@
+# leaf ??$__unguarded_partition@PAU?$pair@VCEntry@CSkeletalMorphs@@M@std@@U12@VCIsSkeletalMorphLowerPriorityThan@@@std@@YIPAU?$pair@VCEntry@CSkeletalMorphs@@M@0@PAU10@0U10@VCIsSkeletalMorphLowerPriorityThan@@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	24	-	n	n	??RCIsSkeletalMorphLowerPriorityThan@@QBE_NABU?$pair@VCEntry@CSkeletalMorphs@@M@std@@0@Z
+NOADDR	NOADDR	-	-	pickany	25	-	n	n	??0?$pair@VCEntry@CSkeletalMorphs@@M@std@@QAE@ABU01@@Z
+NOADDR	NOADDR	-	-	pickany	63	-	n	n	??$swap@U?$pair@VCEntry@CSkeletalMorphs@@M@std@@@std@@YAXAAU?$pair@VCEntry@CSkeletalMorphs@@M@0@0@Z
+NOADDR	NOADDR	-	-	pickany	63	-	n	n	??$iter_swap@PAU?$pair@VCEntry@CSkeletalMorphs@@M@std@@PAU12@@std@@YAXPAU?$pair@VCEntry@CSkeletalMorphs@@M@0@0@Z

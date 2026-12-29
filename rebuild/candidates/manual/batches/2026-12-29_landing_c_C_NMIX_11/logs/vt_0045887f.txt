@@ -1,0 +1,3 @@
+0045887f.obj ??_7CHitLocationDef@@6B@ retail 01234b54 slots 25 OK notes 0
+  0 OK 0045887f ??_ECHitLocationDef@@UAEPAXI@Z ??_G bytes EQ (38)
+GATE2 OK

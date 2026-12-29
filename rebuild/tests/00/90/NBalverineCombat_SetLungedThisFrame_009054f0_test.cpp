@@ -1,19 +1,19 @@
-// Behaviour test for 0x009054F0 NBalverineCombat::SetLungedThisFrame(): stores the current world frame as the last lunge frame.
-#include <cstdio>
-
-static long g_frame = 0;
-static long g_lastLungeFrame = -1;
-static long GetFrame() { return g_frame; }
-static void SetLungedThisFrame() { g_lastLungeFrame = GetFrame(); }
-
+// Behaviour test for 0x009054F0: NBalverineCombat::SetLungedThisFrame()
+// The frame of the world is remembered, each time anew.
+#include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
+static int g_fails;
+#define CHECK(c) do { if (!(c)) { ++g_fails; printf("line %d: %s\n", __LINE__, #c); } } while (0)
+static long g_frame; extern "C" long __fastcall GetFrame() { return g_frame; }
+extern "C" { long g_last = 5; }
+#pragma comment(linker, "/alternatename:?GetFrame@CWorld@@SIJXZ=@GetFrame@0")
+#pragma comment(linker, "/alternatename:?LungeLastFrameUsed@NBalverineCombat@@3JA=_g_last")
+extern "C" void __fastcall Function();
+#pragma comment(linker, "/alternatename:@Function@0=?SetLungedThisFrame@NBalverineCombat@@YIXXZ")
 int main()
 {
-    g_frame = 1234;
-    SetLungedThisFrame();
-    if (g_lastLungeFrame != 1234) { std::printf("009054f0_TEST FAIL\n"); return 1; }
-    g_frame = 1240;
-    SetLungedThisFrame();
-    if (g_lastLungeFrame != 1240) { std::printf("009054f0_TEST FAIL\n"); return 1; }
-    std::printf("009054f0_TEST PASS\n");
-    return 0;
+    CHECK(g_last == 5); g_frame = 1234; Function(); CHECK(g_last == 1234); g_frame = 77; Function(); CHECK(g_last == 77);
+    printf(g_fails ? "009054f0_TEST FAIL\n" : "009054f0_TEST PASS\n");
+    return g_fails ? 1 : 0;
 }

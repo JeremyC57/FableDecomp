@@ -14,6 +14,14 @@ public:
     virtual void OnKill();                      // 0x007E9410
     virtual void OnSetInLimbo(bool in_limbo);   // 0x007E9360
 #endif
+#ifdef FABLE_RETAIL_CTCAVOIDREGIONEXIT_CLASS_TABLE
+    // Opt-in (row 0x004D975C, the constructor, which writes the class table 0x0123EFAC): the constructor and the other overrides of FableWin.pdb's class record.
+    // Declarations only; no layout change.
+    virtual ETCInterfaceType GetInterfaceType() const;
+    virtual CCharString GetClassTypeName() const;
+    virtual bool HasFrameUpdate() const;
+    CTCAvoidRegionExit(CThing& thing);          // 0x004D975C
+#endif
     void UpdateMarkers();
     void UpdateBestDist();
 private:

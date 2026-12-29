@@ -1,35 +1,21 @@
-// behaviour test for 0x0071f710 __push_heap<pair<EHeroMorphType,CTextureMorphEntry>, CKeyPairCompareLess>
-#include <cstdio>
-class CCompositeBlendDesc { public: unsigned int TextureIndex; int BlendType; unsigned char Diffuse[4]; unsigned char Specular[4]; };
-class CTextureMorphEntry { public: int TextureLayer; CCompositeBlendDesc Blend; };
-struct TEntry { int first; CTextureMorphEntry second; };
-struct TCompare { char m_tag; bool operator()(const TEntry& a, const TEntry& b) const { return a.first < b.first; } };
-typedef TEntry E;
-typedef TCompare C;
-static void _Push_heap(E* first, long hole, long top, E value, C comp)
-{
-    long parent = (hole - 1) / 2;
-    while (hole > top && comp(first[parent], value)) {
-        first[hole] = first[parent];
-        hole = parent;
-        parent = (hole - 1) / 2;
-    }
-    first[hole] = value;
-}
-
+// Behaviour test for 0x0071F710: std::__push_heap of the texture layers of the hero
+// A 24-byte pair climbs from its hole to the top that is given, past parents with a smaller key; the keys are signed.
+#include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
+static int g_fails;
+#define CHECK(c) do { if (!(c)) { ++g_fails; printf("line %d: %s\n", __LINE__, #c); } } while (0)
+static unsigned long g_seed; static int Rnd(int n) { g_seed = g_seed * 1103515245 + 12345; return (int)((g_seed >> 16) & 0x7fff) % n; }
+struct Layer { long Key; long Rest[5]; };
+static Layer Make(int key, int n) { Layer e; e.Key = key; for (int i = 0; i < 5; ++i) e.Rest[i] = 10 * n + i; return e; }
+extern "C" void __fastcall Function(Layer* first, int hole, int top, Layer value, long comp);
+#pragma comment(linker, "/alternatename:@Function@40=??$__push_heap@PAU?$pair@JVCTextureLayer@CTCHeroMorph@@@std@@HU12@V?$CKeyPairCompareLess@JVCTextureLayer@CTCHeroMorph@@@@@std@@YIXPAU?$pair@JVCTextureLayer@CTCHeroMorph@@@0@HHU10@V?$CKeyPairCompareLess@JVCTextureLayer@CTCHeroMorph@@@@@Z")
 int main()
 {
-    static const int keys[7] = { 4, -3, 11, 0, 7, -8, 5 };
-    E heap[7];
-    C c;
-    for (int i = 0; i < 7; ++i) {
-        E v;
-        v.first = keys[i]; v.second.TextureLayer = i; v.second.Blend.TextureIndex = 10u * i; v.second.Blend.BlendType = -i; for (int b = 0; b < 4; ++b) { v.second.Blend.Diffuse[b] = (unsigned char)(i + b); v.second.Blend.Specular[b] = (unsigned char)(2 * i + b); }
-        _Push_heap(heap, i, 0, v, c);
-        for (int k = 1; k <= i; ++k)
-            if (c(heap[(k - 1) / 2], heap[k])) { std::printf("0071f710_TEST FAIL\n"); return 1; }
+    for (int k = 0; k < 300; ++k) {
+        Layer a[20], want[20]; int i; for (i = 0; i < 20; ++i) a[i] = Make(Rnd(9) - 4, i); memcpy(want, a, sizeof a); int hole = Rnd(20), top = k & 1 ? 0 : Rnd(hole + 1), h = hole; Layer v = Make(Rnd(11) - 5, 77);
+        while (h > top && want[(h - 1) / 2].Key < v.Key) { want[h] = want[(h - 1) / 2]; h = (h - 1) / 2; } want[h] = v; Function(a, hole, top, v, 1); CHECK(!memcmp(a, want, sizeof a));
     }
-    if (!(heap[0].first == 11 && heap[0].second.TextureLayer == 2 && heap[0].second.Blend.TextureIndex == 20u && heap[0].second.Blend.BlendType == -2 && heap[0].second.Blend.Diffuse[3] == 5 && heap[0].second.Blend.Specular[1] == 5)) { std::printf("0071f710_TEST FAIL\n"); return 1; }
-    std::printf("0071f710_TEST PASS\n");
-    return 0;
+    printf(g_fails ? "0071f710_TEST FAIL\n" : "0071f710_TEST PASS\n");
+    return g_fails ? 1 : 0;
 }

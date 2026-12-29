@@ -1,160 +1,24 @@
+// Behaviour test for 0x00989BF0: CShaderRenderManager::UpdatePixelShaderConstants()
+// Without a shader only the flag is cleared; else the constants that the shader names are gathered in its order and go to the device from register 0, unless there are none.
 #include <stdio.h>
+#include <stdlib.h>
 #include <string.h>
-
-#include "rebuild_abi.h"
-#include "engine/C4DVector.h"
-
-struct FablePixelShaderDevice;
-typedef long (__stdcall *FableSetPixelConstantsCall)(
-    FablePixelShaderDevice* device,
-    fable_i32 startRegister,
-    const void* data,
-    fable_u32 vectorCount);
-
-struct FablePixelShaderDevice
+static int g_fails;
+#define CHECK(c) do { if (!(c)) { ++g_fails; printf("line %d: %s\n", __LINE__, #c); } } while (0)
+template<class T> static T& At(void* object, int offset) { return *(T*)((char*)object + offset); }
+static char g_self[0x400]; static void* g_device[1]; static void* g_table[120]; static float g_values[20][4]; static long g_index[8]; static char g_shader[0x20]; static int g_calls;
+static long __stdcall SetConstants(void* device, unsigned int first, const float* data, unsigned int count)
 {
-    void** vtable;
-};
-
-
-struct CPixelShaderConstantDataView
-{
-    fable_u8 unknown00[0x0C];
-    fable_u32 constantCount0C;
-    const fable_u32* constantIndices10;
-};
-
-struct CShaderRenderManagerUpdatePixelConstantsView
-{
-    fable_u8 unknown000[0x1D4];
-    FablePixelShaderDevice* displayDevice1D4;
-    fable_u8 unknown1D8[0x0C];
-    CPixelShaderConstantDataView* pixelShaderData1E4;
-    fable_u8 unknown1E8[0x1E4];
-    const C4DVector* pixelConstants3CC;
-    fable_u8 unknown3D0[8];
-    fable_u32 shaderStateMask3D8;
-
-    void UpdatePixelShaderConstants();
-};
-
-static fable_i32 g_Calls;
-static FablePixelShaderDevice* g_Device;
-static fable_i32 g_StartRegister;
-static const C4DVector* g_Constants;
-static fable_u32 g_ConstantCount;
-static C4DVector g_Observed[8];
-
-static long __stdcall ObservePixelConstants(
-    FablePixelShaderDevice* device,
-    fable_i32 startRegister,
-    const void* data,
-    fable_u32 vectorCount)
-{
-    ++g_Calls;
-    g_Device = device;
-    g_StartRegister = startRegister;
-    g_Constants =
-        static_cast<const C4DVector*>(data);
-    g_ConstantCount = vectorCount;
-    for (fable_u32 index = 0; index < vectorCount; ++index)
-    {
-        g_Observed[index] = g_Constants[index];
-    }
-    return 0;
+    ++g_calls; CHECK(device == g_device && first == 0 && count == At<unsigned int>(g_shader, 0x0C)); for (unsigned int i = 0; i < count; ++i) for (int j = 0; j < 4; ++j) CHECK(data[4 * i + j] == g_index[i] * 10.0f + j); return 0;
 }
-
-static bool Equal(
-    const C4DVector& left,
-    const C4DVector& right)
-{
-    return left.X == right.X &&
-        left.Y == right.Y &&
-        left.Z == right.Z &&
-        left.W == right.W;
-}
-
+static void __stdcall Wrong(void*) { printf("unexpected call\n"); exit(1); }
+extern "C" void __fastcall Function(void* self);
+#pragma comment(linker, "/alternatename:@Function@4=?UpdatePixelShaderConstants@CShaderRenderManager@@AAEXXZ")
 int main()
 {
-    void* vtable[0x6E] = {0};
-    vtable[0x6D] =
-        reinterpret_cast<void*>(&ObservePixelConstants);
-    FablePixelShaderDevice device = {vtable};
-
-    C4DVector source[8];
-    for (fable_u32 index = 0; index < 8; ++index)
-    {
-        source[index].X = index * 10 + 1;
-        source[index].Y = index * 10 + 2;
-        source[index].Z = index * 10 + 3;
-        source[index].W = index * 10 + 4;
-    }
-    const fable_u32 indices[3] = {2, 0, 5};
-    CPixelShaderConstantDataView shaderData = {};
-    shaderData.constantCount0C = 3;
-    shaderData.constantIndices10 = indices;
-    CShaderRenderManagerUpdatePixelConstantsView manager;
-    memset(&manager, 0, sizeof(manager));
-    manager.displayDevice1D4 = &device;
-    manager.pixelShaderData1E4 = &shaderData;
-    manager.pixelConstants3CC = source;
-    manager.shaderStateMask3D8 = 0xFFFFFFFF;
-
-    manager.UpdatePixelShaderConstants();
-    if (g_Calls != 1 ||
-        g_Device != &device ||
-        g_StartRegister != 0 ||
-        g_ConstantCount != 3 ||
-        !Equal(g_Observed[0], source[2]) ||
-        !Equal(g_Observed[1], source[0]) ||
-        !Equal(g_Observed[2], source[5]) ||
-        manager.shaderStateMask3D8 != 0xFFFFFFFD)
-    {
-        printf(
-            "FABLETLC_UPDATE_PIXEL_SHADER_CONSTANTS_BEHAVIOR "
-            "FAIL code=1\n");
-        return 1;
-    }
-
-    const C4DVector* firstBuffer =
-        g_Constants;
-    source[2].X = 999;
-    manager.shaderStateMask3D8 = 2;
-    manager.UpdatePixelShaderConstants();
-    if (g_Calls != 2 ||
-        g_Constants != firstBuffer ||
-        g_Observed[0].X != 999 ||
-        manager.shaderStateMask3D8 != 0)
-    {
-        printf(
-            "FABLETLC_UPDATE_PIXEL_SHADER_CONSTANTS_BEHAVIOR "
-            "FAIL code=2\n");
-        return 2;
-    }
-
-    shaderData.constantCount0C = 0;
-    manager.shaderStateMask3D8 = 2;
-    manager.UpdatePixelShaderConstants();
-    if (g_Calls != 2 || manager.shaderStateMask3D8 != 0)
-    {
-        printf(
-            "FABLETLC_UPDATE_PIXEL_SHADER_CONSTANTS_BEHAVIOR "
-            "FAIL code=3\n");
-        return 3;
-    }
-
-    manager.pixelShaderData1E4 = 0;
-    manager.shaderStateMask3D8 = 2;
-    manager.UpdatePixelShaderConstants();
-    if (g_Calls != 2 || manager.shaderStateMask3D8 != 0)
-    {
-        printf(
-            "FABLETLC_UPDATE_PIXEL_SHADER_CONSTANTS_BEHAVIOR "
-            "FAIL code=4\n");
-        return 4;
-    }
-
-    printf(
-        "FABLETLC_UPDATE_PIXEL_SHADER_CONSTANTS_BEHAVIOR PASS\n");
-    return 0;
+    int i, j; for (i = 0; i < 120; ++i) g_table[i] = (void*)Wrong; g_table[109] = (void*)SetConstants; g_device[0] = g_table; for (i = 0; i < 20; ++i) for (j = 0; j < 4; ++j) g_values[i][j] = i * 10.0f + j;
+    At<void*>(g_self, 0x1D4) = g_device; At<void*>(g_self, 0x3CC) = g_values; At<void*>(g_shader, 0x10) = g_index; At<long>(g_self, 0x3D8) = -1; Function(g_self); CHECK(g_calls == 0 && At<long>(g_self, 0x3D8) == ~2); At<void*>(g_self, 0x1E4) = g_shader;
+    for (int n = 0; n <= 8; ++n) { At<long>(g_shader, 0x0C) = n; for (i = 0; i < 8; ++i) g_index[i] = (7 * i + 3 * n) % 20; At<long>(g_self, 0x3D8) = 6 + n * 16; g_calls = 0; Function(g_self); CHECK(g_calls == (n > 0)); CHECK(At<long>(g_self, 0x3D8) == 4 + n * 16); }
+    printf(g_fails ? "00989bf0_TEST FAIL\n" : "FABLETLC_UPDATE_PIXEL_SHADER_CONSTANTS_BEHAVIOR PASS\n");
+    return g_fails ? 1 : 0;
 }

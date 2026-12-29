@@ -1,0 +1,7 @@
+# leaf ??_GCTCAvoidRegionExit@@UAEPAXI@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	??1?$CIntelligentPointer@VCThing@@@@UAE@XZ
+EQ_AMBIG	EQ	004b6830	b,c	pickany	18	18	n	n	??0?$CIntelligentPointer@VCThing@@@@QAE@XZ
+EQ_AMBIG	EQ	006c4ce0	b,c	pickany	18	18	n	n	??0?$CIntelligentPointer@VCThing@@@@QAE@XZ
+EQ	EQ	004a9710	c	pickany	30	30	n	n	??_G?$CIntelligentPointer@VCThing@@@@UAEPAXI@Z
+EQ	EQ	004d975c	b	strong	61	61	n	n	??0CTCAvoidRegionExit@@QAE@AAVCThing@@@Z
+EQ	EQ	004d97ce	a,b,c	pickany	27	27	y	y	??1CTCAvoidRegionExit@@UAE@XZ

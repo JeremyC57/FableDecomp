@@ -1,86 +1,21 @@
-#include <cstdio>
-
-struct SRecord12 {
-    long m_a, m_b, m_c;
-    SRecord12() : m_a(0), m_b(0), m_c(0) { }
-    SRecord12(const SRecord12& o) : m_a(o.m_a), m_b(o.m_b), m_c(o.m_c) { }
-};
-struct SPair {
-    long      first;
-    long      second;
-    SRecord12 record;
-    long      m_14, m_18, m_1c;
-    SPair() : first(0), second(0), m_14(0), m_18(0), m_1c(0) { }
-};
-struct SCompare {                               // the comparison functor: orders by the key word
-    void* m_context;
-};
-
-static int g_inserts = 0;
-static bool Less(const SPair& x, const SPair& y, SCompare) { return x.first < y.first; }
-
-static void SetPayload(SPair& e, long key)
-{
-    e.second = key + 1; e.record.m_a = key * 2; e.record.m_b = key * 3; e.record.m_c = -key; e.m_14 = 4 * key; e.m_18 = 5 * key; e.m_1c = 6 * key;
-}
-
-static bool PayloadOk(const SPair& e)
-{
-    long key = e.first;
-    return e.second == key + 1 && e.record.m_a == key * 2 && e.record.m_b == key * 3 && e.record.m_c == -key && e.m_14 == 4 * key && e.m_18 == 5 * key && e.m_1c == 6 * key;
-}
-
-// STLport __linear_insert(first, last, value, comp): the out-of-line callee, reproduced for the test
-static void LinearInsert(SPair* first, SPair* last, SPair value, SCompare comp)
-{
-    ++g_inserts;
-    if (Less(value, *first, comp)) {
-        for (SPair* p = last; p != first; --p)
-            *p = *(p - 1);
-        *first = value;
-    }
-    else {
-        SPair* next = last;
-        --next;
-        while (Less(value, *next, comp)) {
-            *last = *next;
-            last = next;
-            --next;
-        }
-        *last = value;
-    }
-}
-
-static void InsertionSort(SPair* first, SPair* last, SCompare comp)
-{
-    if (first == last)
-        return;
-    for (SPair* i = first + 1; i != last; ++i)
-        LinearInsert(first, i, *i, comp);
-}
-
+// Behaviour test for 0x008183E0: std::__insertion_sort of the hit-location records
+// Every record from the second to the last goes to __linear_insert once, in order, with the first place and its own copy of the value; an empty range does nothing.
+// The source of the row is compiled here: names of its unnamed namespace hold the path of the file, so no other object can bind them.
+#include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
+#include "008183e0.cpp"
+static int g_fails;
+#define CHECK(c) do { if (!(c)) { ++g_fails; printf("line %d: %s\n", __LINE__, #c); } } while (0)
+typedef THitLocationIntersectionElement E;
+static unsigned long g_seed; static int Rnd(int n) { g_seed = g_seed * 1103515245 + 12345; return (int)((g_seed >> 16) & 0x7fff) % n; }
+static E Make(long key, int n) { E e; e.key = key; e.hit_location = (NHitLocations::CHitLocation*)(100 + n); e.intersection_pos = C3DVector(n + 0.5f, n + 1.5f, n + 2.5f); e.outward_normal = C3DVector(-1.0f * n, n * 2.0f, n * 3.0f); return e; }
+static int g_calls; static E g_seen[20]; static const E* g_place[20]; static bool g_front;
+namespace std { template<class I, class T, class C> void __fastcall __linear_insert(I first, I last, T value, C comp) { g_front = g_front && (const void*)first == (const void*)g_place[19]; g_place[g_calls] = last; g_seen[g_calls++] = value; } }
 int main()
 {
-    bool ok = true;
-    static const long keys[6] = { 5, 2, 9, 1, 7, 3 };
-    static SPair v[6];
-    for (int i = 0; i < 6; ++i) {
-        v[i].first = keys[i];
-        SetPayload(v[i], keys[i]);
-    }
-    SCompare comp;
-    comp.m_context = 0;
-    InsertionSort(v, v + 6, comp);
-    if (g_inserts != 5) ok = false;
-    for (int i = 0; i < 6; ++i) {
-        if (i > 0 && v[i - 1].first > v[i].first) ok = false;
-        if (!PayloadOk(v[i])) ok = false;
-    }
-    if (v[0].first != 1 || v[5].first != 9) ok = false;
-    InsertionSort(v, v, comp);                  // empty range: no insertion
-    InsertionSort(v + 2, v + 3, comp);          // one element: no insertion
-    if (g_inserts != 5) ok = false;
-    if (!ok) { std::printf("008183e0_TEST FAIL\n"); return 1; }
-    std::printf("008183e0_TEST PASS\n");
-    return 0;
+    E a[8]; int i, n; for (i = 0; i < 8; ++i) a[i] = Make(9 - i, i); g_place[19] = a;
+    for (n = 0; n < 8; ++n) { g_calls = 0; g_front = true; std::__insertion_sort(a, a + n, THitLocationIntersectionElementPred()); CHECK(g_calls == (n ? n - 1 : 0) && g_front); for (i = 1; i < n; ++i) CHECK(g_place[i - 1] == a + i && !memcmp(&g_seen[i - 1], a + i, sizeof(E))); }
+    printf(g_fails ? "008183e0_TEST FAIL\n" : "008183e0_TEST PASS\n");
+    return g_fails ? 1 : 0;
 }

@@ -39,6 +39,9 @@
 // Shapes: `size() > 0` on the score vector is retail's `sar ecx,3 ; test ecx,ecx ; jbe`; the outer list find assigned to a named
 //   iterator compares the result slot with a reloaded end() (`mov eax,[edi+40h] ; cmp [esp+0C4h],eax`); the best record is one
 //   pair<float, CWideString> copy-constructed from element 0 and re-assigned in the inner loop (fld / fstp + CWideString::operator=).
+#define FABLE_RETAIL_STLP_TREE_FIND_MEMBER_TEMPLATE
+#define FABLE_RETAIL_CWIDESTRINGDATA_EQ_DIRECT             // the operand order of __find 0x00567240
+#define FABLE_RETAIL_STLP_CHAR_TRAITS_COMPARE_INLINE   // the visible body of compare 0x00403C60, as in Fable.exe: __find 0x00567240 keeps the searched block pointer in a register
 #define FABLE_RETAIL_CCHARSTRING
 #define FABLE_RETAIL_CWIDESTRING
 #define FABLE_RETAIL_CTCBASE
@@ -70,6 +73,13 @@
 #include "engine/CThing.h"
 #include "engine/CTCBase.h"
 #include "engine/CCountedPointer.h"
+class CTexture;
+namespace NUISystem { class CComponent; class CAction; class CActionParam; }
+// Called in Fable.exe and owned there by size units: declared, no copy here.
+template<> CCountedPointer<NUISystem::CComponent>::~CCountedPointer();      // 0x00429C53
+template<> CCountedPointer<NUISystem::CAction>::~CCountedPointer();         // 0x00429B72
+template<> CCountedPointer<CTexture>& CCountedPointer<CTexture>::operator=(const CCountedPointer<CTexture>& other);    // 0x00429A62, SIZE code: called, no copy here
+namespace std { template<> void list<NUISystem::CActionParam*>::push_back(NUISystem::CActionParam* const& x); }      // 0x0042B646, SIZE code: called, no copy here
 #include "stlport/fable_map.h"
 #include "engine/CRGBColour.h"
 #include "engine/NUISystem_CComponent.h"

@@ -1,33 +1,24 @@
-// behaviour test for 0x0071ECF0 _Push_heap<pair<CSkeletalMorphs::CEntry,float>, CIsSkeletalMorphLowerPriorityThan>
-#include <cstdio>
-struct CSkeletalMorphsEntry { int MorphName; short Priority; bool SupressesLowerMorphs; };
-struct SMorphWeight { CSkeletalMorphsEntry first; float second; };
-class CIsSkeletalMorphLowerPriorityThan { public:
-    char m_tag;
-    bool operator()(const SMorphWeight& a, const SMorphWeight& b) const { return a.first.Priority < b.first.Priority; }
-};
-static void _Push_heap(SMorphWeight* first, long hole, long top, SMorphWeight value, CIsSkeletalMorphLowerPriorityThan comp)
-{
-    long parent = (hole - 1) / 2;
-    while (hole > top && comp(first[parent], value)) {
-        first[hole] = first[parent];
-        hole = parent;
-        parent = (hole - 1) / 2;
-    }
-    first[hole] = value;
-}
+// Behaviour test for 0x0071ECF0: std::__push_heap of the skeletal morphs
+// A value climbs from its hole to the top that is given, past parents that are smaller, and stays below an equal one.
+#include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
+static int g_fails;
+#define CHECK(c) do { if (!(c)) { ++g_fails; printf("line %d: %s\n", __LINE__, #c); } } while (0)
+static unsigned long g_seed; static int Rnd(int n) { g_seed = g_seed * 1103515245 + 12345; return (int)((g_seed >> 16) & 0x7fff) % n; }
+struct Entry { long Name; short Priority; short Flags; float Weight; };                                  // 12 bytes, ordered by the signed word at +4
+static Entry Make(int priority, int name) { Entry e; e.Name = name; e.Priority = (short)priority; e.Flags = (short)(name & 1); e.Weight = name * 0.5f; return e; }
+static bool Same(const Entry* a, const Entry* b, int n) { return memcmp(a, b, n * sizeof(Entry)) == 0; }
+static void Put(Entry* a, int n, int spread) { for (int i = 0; i < n; ++i) a[i] = Make(Rnd(spread) - spread / 2, 100 + i); }
+
+extern "C" void __fastcall Function(Entry* first, int hole, int top, Entry value, long comp);
+#pragma comment(linker, "/alternatename:@Function@28=??$__push_heap@PAU?$pair@VCEntry@CSkeletalMorphs@@M@std@@HU12@VCIsSkeletalMorphLowerPriorityThan@@@std@@YIXPAU?$pair@VCEntry@CSkeletalMorphs@@M@0@HHU10@VCIsSkeletalMorphLowerPriorityThan@@@Z")
 int main()
 {
-    static const short pri[7] = { 3, -2, 7, 0, 5, 9, 1 };
-    SMorphWeight heap[7];
-    CIsSkeletalMorphLowerPriorityThan c; c.m_tag = 0;
-    for (int i = 0; i < 7; ++i) {
-        SMorphWeight v; v.first.MorphName = 100 + i; v.first.Priority = pri[i]; v.first.SupressesLowerMorphs = (i & 1) != 0; v.second = 0.5f * i;
-        _Push_heap(heap, i, 0, v, c);
-        for (int k = 1; k <= i; ++k)
-            if (c(heap[(k - 1) / 2], heap[k])) { std::printf("0071ecf0_TEST FAIL\n"); return 1; }
+    for (int k = 0; k < 400; ++k) {
+        Entry a[20], want[20]; Put(a, 20, 9); memcpy(want, a, sizeof a); int hole = Rnd(20), top = k & 1 ? 0 : Rnd(hole + 1), h = hole; Entry v = Make(Rnd(11) - 5, 77);
+        while (h > top && want[(h - 1) / 2].Priority < v.Priority) { want[h] = want[(h - 1) / 2]; h = (h - 1) / 2; } want[h] = v; Function(a, hole, top, v, 1); CHECK(Same(a, want, 20));
     }
-    if (heap[0].first.Priority != 9 || heap[0].first.MorphName != 105 || heap[0].second != 2.5f || !heap[0].first.SupressesLowerMorphs) { std::printf("0071ecf0_TEST FAIL\n"); return 1; }
-    std::printf("0071ecf0_TEST PASS\n");
-    return 0;
+    printf(g_fails ? "0071ecf0_TEST FAIL\n" : "0071ecf0_TEST PASS\n");
+    return g_fails ? 1 : 0;
 }

@@ -377,6 +377,10 @@ private:
     // Ego_r/FableWin original private const member template; six retail instances 00660ae2..00660d49.
     template<class T> void RemoveThingFromTask(CIntelligentPointer<CVillageTaskBase> task, const CThing& thing, std::list<CCountedPointer<T> >& task_list) const;
 #endif
+#ifdef FABLE_RETAIL_CTCVILLAGE_UPDATECROWDS
+    // Opt-in (row 0x006594BB): Ego_r.pdb / FableWin.pdb ?UpdateCrowds@CTCVillage@@AAEXXZ. Declaration only.
+    void UpdateCrowds();                                     // 0x006594BB
+#endif
     void CalculateSecuritySweepTasks();                      // 0x00659800 ?CalculateSecuritySweepTasks@CTCVillage@@AAEXXZ
 public:
     long             TorchTasksUpdateFrame;                  // +0x0c

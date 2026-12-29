@@ -1,15 +1,5 @@
-#pragma optimize("s", on)
-// Layout: CParentDefClassBase is the retail def chain from the shared headers (FABLE_RETAIL_DEF_CLASS_BASE opt-in:
-//   vtable 0x01230CBC, 0x39 bytes packed; ctor 0x00430370, ~CParentDefClassBase 0x00430300, copy 0x0046EE98,
-//   operator= 0x00431ED0).
-#define FABLE_RETAIL_DEF_CLASS_BASE
-#include "engine/CParentDefClassBase.h"
-extern void __fastcall DestructMember_0045645d(void* member);
-void* __fastcall CRegionDef_CompositeScalarDeletingDestructor(void* def, int, unsigned int flags)
-{
-    DestructMember_0045645d(static_cast<unsigned char*>(def) + 80);
-    ((CParentDefClassBase*)(def))->CParentDefClassBase::~CParentDefClassBase();
-    if (flags & 1)
-        operator delete(def);
-    return def;
-}
+// CRegionDef::`scalar deleting destructor'(unsigned int)
+// Leaf: ??_GCRegionDef@@UAEPAXI@Z
+// Retail: Fable.exe (TLC, VC7.1) @ 0x0045D2D1.
+// Unit: thin row of 0x004564B5: that file writes the class table and with it this function.
+#include "../src/compiled/00/45/CRegionDef_CRegionDef_004564b5.cpp"

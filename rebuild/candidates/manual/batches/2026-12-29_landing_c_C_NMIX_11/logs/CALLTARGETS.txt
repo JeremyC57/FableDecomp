@@ -1,0 +1,19 @@
+stand-in 00491ad2 -> 0099bdb0 ?GetSubString@CWideString@@QBE?AV1@KK@Z | home self ?SetSubstring@CWideString@@QAEPAV1@PAV1@KK@Z
+stand-in 00491ad2 -> 0099bdb0 ?GetSubString@CWideString@@QBE?AV1@KK@Z | home self ?SetSubstring@CWideString@@QAEPAV1@PAV1@KK@Z
+stand-in 00491ad2 -> 0099bdb0 ?GetSubString@CWideString@@QBE?AV1@KK@Z | home self ?SetSubstring@CWideString@@QAEPAV1@PAV1@KK@Z
+stand-in 00491ad2 -> 0099bdb0 ?GetSubString@CWideString@@QBE?AV1@KK@Z | home self ?SetSubstring@CWideString@@QAEPAV1@PAV1@KK@Z
+stand-in 00491ad2 -> 0099bdb0 ?GetSubString@CWideString@@QBE?AV1@KK@Z | home self ?SetSubstring@CWideString@@QAEPAV1@PAV1@KK@Z
+stand-in 00491ad2 -> 0099bdb0 ?GetSubString@CWideString@@QBE?AV1@KK@Z | home self ?SetSubstring@CWideString@@QAEPAV1@PAV1@KK@Z
+stand-in 00491ad2 -> 0099bdb0 ?GetSubString@CWideString@@QBE?AV1@KK@Z | home self ?SetSubstring@CWideString@@QAEPAV1@PAV1@KK@Z
+stand-in 00491ad2 -> 0099bdb0 ?GetSubString@CWideString@@QBE?AV1@KK@Z | home self ?SetSubstring@CWideString@@QAEPAV1@PAV1@KK@Z
+stand-in 00491ad2 -> 0099bdb0 ?GetSubString@CWideString@@QBE?AV1@KK@Z | home self ?SetSubstring@CWideString@@QAEPAV1@PAV1@KK@Z
+stand-in 00491ad2 -> 0099bdb0 ?GetSubString@CWideString@@QBE?AV1@KK@Z | home self ?SetSubstring@CWideString@@QAEPAV1@PAV1@KK@Z
+stand-in 00491ad2 -> 0099bdb0 ?GetSubString@CWideString@@QBE?AV1@KK@Z | home self ?SetSubstring@CWideString@@QAEPAV1@PAV1@KK@Z
+stand-in 00491ad2 -> 0099bdb0 ?GetSubString@CWideString@@QBE?AV1@KK@Z | home self ?SetSubstring@CWideString@@QAEPAV1@PAV1@KK@Z
+stand-in 00491ad2 -> 00a0ccd0 ?ReadAsStringUntilCharacter@CWStringParser@@QAE?AVCWideString@@G@Z | home self ?ReadAsStringUntilCharacter@CWStringParser@@QAE?AVCWideString@@_W@Z
+stand-in 00491ad2 -> 00a0ccd0 ?ReadAsStringUntilCharacter@CWStringParser@@QAE?AVCWideString@@G@Z | home self ?ReadAsStringUntilCharacter@CWStringParser@@QAE?AVCWideString@@_W@Z
+stand-in 00491ad2 -> 0099bdb0 ?GetSubString@CWideString@@QBE?AV1@KK@Z | home self ?SetSubstring@CWideString@@QAEPAV1@PAV1@KK@Z
+stand-in 00491ad2 -> 00a0ccd0 ?ReadAsStringUntilCharacter@CWStringParser@@QAE?AVCWideString@@G@Z | home self ?ReadAsStringUntilCharacter@CWStringParser@@QAE?AVCWideString@@_W@Z
+stand-in 00563920 -> 00567a40 ??$find@U?$_List_iterator@VCClanMember@CTCHeroOnlineScoreboard@@U?$_No | home self ?FindInListRange@@YI?AUSListIterator@@U1@0ABQAVCWideString@@@Z
+stand-in 00563920 -> 00567240 ??$__find@U?$_List_iterator@VCClanMember@CTCHeroOnlineScoreboard@@U?$_ | home self ??$__find@U?$_List_iterator@VCWideString@@@std@@VCWideString@@@std@@YI
+CALLTARGETS C_NMIX_11: 451 references, 0 BAD, 0 BAD VALUE, 18 stand-in, 0 names without home or binding, 0 rows not read, 0 reviewed, 0 funclet rows left out

@@ -1,0 +1,8 @@
+??0THitLocationIntersectionElement@?A0x123709bb@@QAE@XZ
+??C?$CCountedPointer@VCPhysicalPrimitiveBase@NHitLocations@@@@QBEPAVCPhysicalPrimitiveBase@NHitLocations@@XZ
+??C?$CDefPointer@$$CBVCHitLocationDef@@@@QBEPBVCHitLocationDef@@XZ
+?Get@?$CDefPointer@$$CBVCHitLocationDef@@@@QBEPBVCHitLocationDef@@XZ
+?GetFirstIntersectionWithFiniteLine@CHitLocation@NHitLocations@@QBE_NABVC3DVector@@0AAV3@1M@Z
+?IsEnabled@CHitLocation@NHitLocations@@QBE_NXZ
+?begin@?$vector@U?$pair@VCHitLocation@NHitLocations@@J@std@@V?$allocator@U?$pair@VCHitLocation@NHitLocations@@J@std@@@2@@std@@QAEPAU?$pair@VCHitLocation@NHitLocations@@J@2@XZ
+?end@?$vector@U?$pair@VCHitLocation@NHitLocations@@J@std@@V?$allocator@U?$pair@VCHitLocation@NHitLocations@@J@std@@@2@@std@@QAEPAU?$pair@VCHitLocation@NHitLocations@@J@2@XZ

@@ -1,0 +1,7 @@
+??$make_pair@V?$CIntelligentPointer@VCThing@@@@J@std@@YA?AU?$pair@V?$CIntelligentPointer@VCThing@@@@J@0@ABV?$CIntelligentPointer@VCThing@@@@ABJ@Z
+??1?$pair@V?$CIntelligentPointer@VCThing@@@@J@std@@QAE@XZ
+??DC3DVector@@QBE?BV0@M@Z
+??GC3DVector@@QBE?BV0@ABV0@@Z
+??HC3DVector@@QBE?BV0@ABV0@@Z
+?GetAccurateMagnitude@C3DVector@@QBEMXZ
+?IsNonZero@C3DVector@@QBE_NXZ

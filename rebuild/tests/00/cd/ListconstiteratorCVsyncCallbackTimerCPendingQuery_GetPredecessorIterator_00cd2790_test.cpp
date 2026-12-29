@@ -1,39 +1,17 @@
+// Behaviour test for 0x00CD2790: map<CCharString, CScriptGameResourceObjectScriptedThingBase>::begin()
+// The leftmost node of the header, for two different headers.
 #include <stdio.h>
-struct _List_node_CPendingQuery;
-
-struct _List_const_iterator_CPendingQuery {
-    _List_node_CPendingQuery* _Ptr;
-    _List_const_iterator_CPendingQuery GetPredecessorIterator() const;
-};
-
-struct _List_node_CPendingQuery {
-    _List_node_CPendingQuery* _Next;
-    void* _Value0;
-    _List_node_CPendingQuery* _Prev;
-};
-
-_List_const_iterator_CPendingQuery
-_List_const_iterator_CPendingQuery::GetPredecessorIterator() const {
-    _List_const_iterator_CPendingQuery result;
-    result._Ptr = _Ptr->_Prev;
-    return result;
-}
-
-int main() {
-    _List_node_CPendingQuery first;
-    _List_node_CPendingQuery second;
-    first._Next = &second;
-    first._Value0 = 0;
-    first._Prev = 0;
-    second._Next = 0;
-    second._Value0 = 0;
-    second._Prev = &first;
-
-    _List_const_iterator_CPendingQuery it;
-    it._Ptr = &second;
-    _List_const_iterator_CPendingQuery prev = it.GetPredecessorIterator();
-    if (prev._Ptr != &first) return 1;
-    if (it._Ptr != &second) return 2;   /* must not self-decrement */
-    printf("PREDECESSOR_ITERATOR PASS\n");
-    return 0;
+#include <stdlib.h>
+#include <string.h>
+static int g_fails;
+#define CHECK(c) do { if (!(c)) { ++g_fails; printf("line %d: %s\n", __LINE__, #c); } } while (0)
+template<class T> static T& At(void* object, int offset) { return *(T*)((char*)object + offset); }
+static char g_self[0x100]; static char* const self = g_self;
+extern "C" void** __fastcall Function(void* self, void* edx, void** result);
+#pragma comment(linker, "/alternatename:@Function@12=?begin@?$map@VCCharString@@VCScriptGameResourceObjectScriptedThingBase@@U?$less@VCCharString@@@std@@V?$allocator@U?$pair@$$CBVCCharString@@VCScriptGameResourceObjectScriptedThingBase@@@std@@@4@@std@@QAE?AU?$_Rb_tree_iterator@U?$pair@$$CBVCCharString@@VCScriptGameResourceObjectScriptedThingBase@@@std@@U?$_Nonconst_traits@U?$pair@$$CBVCCharString@@VCScriptGameResourceObjectScriptedThingBase@@@std@@@2@@2@XZ")
+int main()
+{
+    static void* head[2][6]; for (int i = 0; i < 2; ++i) { for (int j = 0; j < 6; ++j) head[i][j] = &head[i][5 - j]; At<void*>(g_self, 0) = head[i]; void* r = 0; CHECK(Function(g_self, 0, &r) == &r); CHECK(r == head[i][2]); }
+    printf(g_fails ? "00cd2790_TEST FAIL\n" : "PREDECESSOR_ITERATOR PASS\n");
+    return g_fails ? 1 : 0;
 }

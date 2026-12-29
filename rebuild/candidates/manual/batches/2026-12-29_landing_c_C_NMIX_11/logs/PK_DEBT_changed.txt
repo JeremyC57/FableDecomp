@@ -1,0 +1,4 @@
+004585e0 no-home debt copy changed: ??0CPhysicalPrimitiveInit@@QAE@XZ
+006594bb no-home debt copy changed: ??$?0VCDefClassBase@@@?$CDefPointer@$$CBVCDefClassBase@@@@QAE@ABV?$CDefPointer@VCDefClassBase@@@@@Z
+006594bb no-home debt copy changed: ??$SetDynamicCast@$$CBVCDefClassBase@@@?$CDefPointer@$$CBVCEntitySoundDef@@@@QAEXABV?$CDefPointer@$$CBVCDefClassBase@@@@@Z
+006594bb no-home debt copy changed: ?Assign@?$CDefPointer@$$CBVCEntitySoundDef@@@@AAEXPAVCDefPointeeBase@@@Z

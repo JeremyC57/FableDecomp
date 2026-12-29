@@ -1,0 +1,5 @@
+includer	0045887f	rebuild/src/compiled/00/45/CHitLocationDef_scalardeletingdestructor_0045887f.cpp	../src/compiled/00/45/CHitLocationDef_CHitLocationDef_004585e0.cpp	rebuild/src/compiled/00/45/CHitLocationDef_CHitLocationDef_004585e0.cpp	carried
+includer	0045d2d1	rebuild/src/compiled/00/45/CRegionDef_scalardeletingdestructor_0045d2d1.cpp	../src/compiled/00/45/CRegionDef_CRegionDef_004564b5.cpp	rebuild/src/compiled/00/45/CRegionDef_CRegionDef_004564b5.cpp	carried
+includer	004d97b2	rebuild/src/compiled/00/4d/CTCAvoidRegionExit_scalardeletingdestructor_004d97b2.cpp	../src/compiled/00/4d/CTCAvoidRegionExit_CTCAvoidRegionExit_004d975c.cpp	rebuild/src/compiled/00/4d/CTCAvoidRegionExit_CTCAvoidRegionExit_004d975c.cpp	carried
+includer	004d97ce	rebuild/src/compiled/00/4d/unattributed_CAggregate004d97ce_004d97ce.cpp	../src/compiled/00/4d/CTCAvoidRegionExit_CTCAvoidRegionExit_004d975c.cpp	rebuild/src/compiled/00/4d/CTCAvoidRegionExit_CTCAvoidRegionExit_004d975c.cpp	carried
+include_gate: 96 changed path(s), 4 includer line(s) (0 not carried, 0 flags_differ); 4 src/compiled include(s) checked in 99 file(s)

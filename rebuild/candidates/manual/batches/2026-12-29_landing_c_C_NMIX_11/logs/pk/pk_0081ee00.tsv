@@ -1,0 +1,6 @@
+# leaf ?InitGameMap@CMap@@IAEXXZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	??0?$scoped_ptr@VCGameMap@@@boost@@QAE@PAVCGameMap@@@Z
+NOADDR	NOADDR	-	-	pickany	17	-	n	n	?swap@?$scoped_ptr@VCGameMap@@@boost@@QAEXAAV12@@Z
+NOADDR	NOADDR	-	-	pickany	15	-	n	n	??$checked_delete@VCGameMap@@@boost@@YAXPAVCGameMap@@@Z
+NOADDR	NOADDR	-	-	pickany	13	-	n	n	??1?$scoped_ptr@VCGameMap@@@boost@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	29	-	n	n	?reset@?$scoped_ptr@VCGameMap@@@boost@@QAEXPAVCGameMap@@@Z

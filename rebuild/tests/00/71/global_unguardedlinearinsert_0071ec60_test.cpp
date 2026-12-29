@@ -1,50 +1,24 @@
-// Behaviour test for 0x0071EC60 __unguarded_linear_insert over pair<CSkeletalMorphs::CEntry,float>.
-#include <cstdio>
-class CDefString { public: long TablePos; };
-struct CSkeletalMorphsEntry { CDefString MorphName; short Priority; bool SupressesLowerMorphs; };
-struct SMorphWeight {
-    CSkeletalMorphsEntry first;
-    float second;
-    SMorphWeight() { }
-    SMorphWeight(const SMorphWeight& other) : first(other.first), second(other.second) { }
-};
-class CIsSkeletalMorphLowerPriorityThan { public:
-    char m_tag;
-    bool operator()(const SMorphWeight& a, const SMorphWeight& b) const { return a.first.Priority < b.first.Priority; }
-};
-static void unguarded_linear_insert(SMorphWeight* last, SMorphWeight val, CIsSkeletalMorphLowerPriorityThan comp)
-{
-    SMorphWeight* next = last;
-    --next;
-    while (comp(val, *next)) {
-        *last = *next;
-        last = next;
-        --next;
-    }
-    *last = val;
-}
+// Behaviour test for 0x0071EC60: std::__unguarded_linear_insert of the skeletal morphs
+// A value of each priority is put behind the entries that are not greater; nothing outside the moved part changes.
+#include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
+static int g_fails;
+#define CHECK(c) do { if (!(c)) { ++g_fails; printf("line %d: %s\n", __LINE__, #c); } } while (0)
+static unsigned long g_seed; static int Rnd(int n) { g_seed = g_seed * 1103515245 + 12345; return (int)((g_seed >> 16) & 0x7fff) % n; }
+struct Entry { long Name; short Priority; short Flags; float Weight; };                                  // 12 bytes, ordered by the signed word at +4
+static Entry Make(int priority, int name) { Entry e; e.Name = name; e.Priority = (short)priority; e.Flags = (short)(name & 1); e.Weight = name * 0.5f; return e; }
+static bool Same(const Entry* a, const Entry* b, int n) { return memcmp(a, b, n * sizeof(Entry)) == 0; }
+static void Put(Entry* a, int n, int spread) { for (int i = 0; i < n; ++i) a[i] = Make(Rnd(spread) - spread / 2, 100 + i); }
+
+extern "C" void __fastcall Function(Entry* last, int unused, Entry value, long comp);
+#pragma comment(linker, "/alternatename:@Function@24=??$__unguarded_linear_insert@PAU?$pair@VCEntry@CSkeletalMorphs@@M@std@@U12@VCIsSkeletalMorphLowerPriorityThan@@@std@@YIXPAU?$pair@VCEntry@CSkeletalMorphs@@M@0@U10@VCIsSkeletalMorphLowerPriorityThan@@@Z")
 int main()
 {
-    SMorphWeight a[5];
-    short pr[5] = { 1, 3, 5, 7, 4 };
-    for (int i = 0; i < 5; ++i) {
-        a[i].first.MorphName.TablePos = 100 + i;
-        a[i].first.Priority = pr[i];
-        a[i].first.SupressesLowerMorphs = (i & 1) != 0;
-        a[i].second = (float)i;
+    for (int at = 1; at < 9; ++at) for (int p = -7; p <= 9; ++p) {
+        Entry a[12], want[12]; int i; for (i = 0; i < 12; ++i) a[i] = Make(2 * i - 8, 100 + i); memcpy(want, a, sizeof a); Entry v = Make(p, 77);
+        for (i = at; want[i - 1].Priority > p; --i) want[i] = want[i - 1]; want[i] = v; Function(a + at, 0, v, 1); CHECK(Same(a, want, 12));
     }
-    CIsSkeletalMorphLowerPriorityThan comp;
-    comp.m_tag = 0;
-    SMorphWeight v(a[4]);
-    unguarded_linear_insert(a + 4, v, comp);
-    short want[5] = { 1, 3, 4, 5, 7 };
-    long names[5] = { 100, 101, 104, 102, 103 };
-    for (int i = 0; i < 5; ++i)
-        if (a[i].first.Priority != want[i] || a[i].first.MorphName.TablePos != names[i]) {
-            std::printf("0071ec60_TEST FAIL\n");
-            return 1;
-        }
-    if (a[2].second != 4.0f) { std::printf("0071ec60_TEST FAIL\n"); return 1; }
-    std::printf("0071ec60_TEST PASS\n");
-    return 0;
+    printf(g_fails ? "0071ec60_TEST FAIL\n" : "0071ec60_TEST PASS\n");
+    return g_fails ? 1 : 0;
 }
