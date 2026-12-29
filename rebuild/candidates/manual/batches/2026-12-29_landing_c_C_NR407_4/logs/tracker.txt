@@ -1,0 +1,12 @@
+moves 9 expected 9
+
+MOVE	0043e0a0	generated_linkonly	->	agree_pdb	1	??1CMarkerInfo@CMiniMapDisplay@@QAE@XZ
+MOVE	0043f700	generated_linkonly	->	agree_descriptive	1	??_GCMarkerInfo@CMiniMapDisplay@@QAEPAXI@Z
+MOVE	004cb450	generated_linkonly	->	agree_descriptive	1	??_G?$pair@V?$CIntelligentPointer@VCThing@@@@PAVCTCBase@@@std@@QAEPAXI@Z
+MOVE	00686830	split_fixable	->	agree_pdb	1	??1CTCBase@@UAE@XZ
+MOVE	006a2900	generated_linkonly	->	agree_pdb	1	??_GCThingGraphicArgPasser@CScreenEffectPriorityStack@NScreenEffect@@QAEPAXI@Z
+MOVE	006dd6c0	standin	->	agree_pdb	1	??1CCreatureAction_ShowToSheatheTrophy@@UAE@XZ
+MOVE	006e44e0	generated_linkonly	->	agree_descriptive	1	??_GCActiveDialogueInfo@NSpeechGainManager@@QAEPAXI@Z
+MOVE	00748370	generated_linkonly	->	agree_pdb	1	??_G?$pair@V?$CIntelligentPointer@$$CBVCThing@@@@VCDangerStatus@NStealth@@@std@@QAEPAXI@Z
+MOVE	00a01c10	split_fixable	->	agree_pdb	1	??1CBaseIntelligentPointer@@UAE@XZ
+addresses that gain a spelling outside EXPECTED_MOVES: 0

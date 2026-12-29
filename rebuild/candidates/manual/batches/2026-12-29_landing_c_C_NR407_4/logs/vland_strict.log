@@ -1,0 +1,21 @@
+addr       parity           behav  name
+0043e0a0   RELOCATION_MATCH PASS   ~CMarkerInfo
+006a2900   RELOCATION_MATCH PASS   `scalar deleting destructor'
+
+WINS: 2
+  0043e0a0 RELOCATION_MATCH CMiniMapDisplay::CMarkerInfo::??1CMarkerInfo@CMiniMapDisplay@@QAE@XZ
+  006a2900 RELOCATION_MATCH NScreenEffect::CScreenEffectPriorityStack::CThingGraphicArgPasser::??_GCThingGraphicArgPasser@CScreenEffectPriorityStack@NScreenEffect@@QAEPAXI@Z
+addr       parity           behav  name
+0043f700   RELOCATION_MATCH PASS   `scalar deleting destructor'
+006e44e0   RELOCATION_MATCH PASS   `scalar deleting destructor'
+
+WINS: 2
+  0043f700 RELOCATION_MATCH CMiniMapDisplay::CMarkerInfo::??_GCMarkerInfo@CMiniMapDisplay@@QAEPAXI@Z
+  006e44e0 RELOCATION_MATCH NSpeechGainManager::CActiveDialogueInfo::??_GCActiveDialogueInfo@NSpeechGainManager@@QAEPAXI@Z
+addr       parity           behav  name
+004cb450   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00748370   RELOCATION_MATCH PASS   `scalar deleting destructor'
+
+WINS: 2
+  004cb450 RELOCATION_MATCH std::pair<CIntelligentPointer<CThing>,CTCBase*>::??_G?$pair@V?$CIntelligentPointer@VCThing@@@@PAVCTCBase@@@std@@QAEPAXI@Z
+  00748370 RELOCATION_MATCH std::pair<CIntelligentPointer<const CThing>,NStealth::CDangerStatus>::??_G?$pair@V?$CIntelligentPointer@$$CBVCThing@@@@VCDangerStatus@NStealth@@@std@@QAEPAXI@Z

@@ -70219,7 +70219,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '0043f700'
-        Module = '_global'
+        Module = 'CMiniMapDisplay::CMarkerInfo'
         Source = '00/43/CLandscapeBackgroundPatch_vectordeletingdestructor_0043f700.cpp'
         TestSource = '00/43/CLandscapeBackgroundPatch_vectordeletingdestructor_0043f700_test.cpp'
         PassPattern = 'PASS_0043f700'
@@ -79591,7 +79591,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '004cb450'
-        Module = '_global'
+        Module = 'std::pair<CIntelligentPointer<CThing>,CTCBase*>'
         Source = '00/4c/CLandscapeBackgroundPatch_vectordeletingdestructor_004cb450.cpp'
         TestSource = '00/4c/CLandscapeBackgroundPatch_vectordeletingdestructor_004cb450_test.cpp'
         PassPattern = 'PASS_004cb450'
@@ -79904,7 +79904,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '006a2900'
-        Module = '_global'
+        Module = 'NScreenEffect::CScreenEffectPriorityStack::CThingGraphicArgPasser'
         Source = '00/6a/CLandscapeBackgroundPatch_vectordeletingdestructor_006a2900.cpp'
         TestSource = '00/6a/CLandscapeBackgroundPatch_vectordeletingdestructor_006a2900_test.cpp'
         PassPattern = 'PASS_006a2900'
@@ -79988,7 +79988,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '006e44e0'
-        Module = '_global'
+        Module = 'NSpeechGainManager::CActiveDialogueInfo'
         Source = '00/6e/CLandscapeBackgroundPatch_vectordeletingdestructor_006e44e0.cpp'
         TestSource = '00/6e/CLandscapeBackgroundPatch_vectordeletingdestructor_006e44e0_test.cpp'
         PassPattern = 'PASS_006e44e0'
@@ -80149,7 +80149,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00748370'
-        Module = '_global'
+        Module = 'std::pair<CIntelligentPointer<const CThing>,NStealth::CDangerStatus>'
         Source = '00/74/CLandscapeBackgroundPatch_vectordeletingdestructor_00748370.cpp'
         TestSource = '00/74/CLandscapeBackgroundPatch_vectordeletingdestructor_00748370_test.cpp'
         PassPattern = 'PASS_00748370'
@@ -95835,7 +95835,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '0043e0a0'
-        Module = '_gapscan'
+        Module = 'CMiniMapDisplay::CMarkerInfo'
         Source = '00/43/gapscan_sub0043e0a0_0043e0a0.cpp'
         TestSource = '00/43/gapscan_sub0043e0a0_0043e0a0_test.cpp'
         PassPattern = 'PASS_0043e0a0'
@@ -166323,7 +166323,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '006dd6c0'
-        Module = '_unattributed'
+        Module = 'CCreatureAction_ShowToSheatheTrophy'
         Source = '00/6d/unattributed_CAggregate006dd6c0_006dd6c0.cpp'
         TestSource = '00/6d/unattributed_CAggregate006dd6c0_006dd6c0_test.cpp'
         PassPattern = '006dd6c0_TEST PASS'

@@ -1,0 +1,9 @@
+SELECTION_CHANGE 0043e0a0 NODUPLICATES -> ANY stated in HOME_CHANGE.tsv ??1CMarkerInfo@CMiniMapDisplay@@QAE@XZ
+SELECTION_CHANGE 0043f700 NODUPLICATES -> ANY NOT STATED (deleting destructor) ??_GCMarkerInfo@CMiniMapDisplay@@QAEPAXI@Z
+SELECTION_CHANGE 004cb450 NODUPLICATES -> ANY NOT STATED (deleting destructor) ??_G?$pair@V?$CIntelligentPointer@VCThing@@@@PAVCTCBase@@@std@@QAEPAXI@Z
+SELECTION_CHANGE 006a2900 NODUPLICATES -> ANY NOT STATED (deleting destructor) ??_GCThingGraphicArgPasser@CScreenEffectPriorityStack@NScreenEffect@@QAEPAXI@Z
+SELECTION_CHANGE 006dd6c0 NODUPLICATES -> ANY stated in HOME_CHANGE.tsv ??1CCreatureAction_ShowToSheatheTrophy@@UAE@XZ
+SELECTION_CHANGE 006e44e0 NODUPLICATES -> ANY NOT STATED (deleting destructor) ??_GCActiveDialogueInfo@NSpeechGainManager@@QAEPAXI@Z
+SELECTION_CHANGE 00748370 NODUPLICATES -> ANY NOT STATED (deleting destructor) ??_G?$pair@V?$CIntelligentPointer@$$CBVCThing@@@@VCDangerStatus@NStealth@@@std@@QAEPAXI@Z
+SELECTION_CHANGE 007e7ed0 NODUPLICATES -> ANY stated in HOME_CHANGE.tsv ??1CTCFireheartMinigame@@UAE@XZ
+SELECTION_CHANGE summary: 9 rows measured, 1 unchanged, 8 changed, 0 not measured

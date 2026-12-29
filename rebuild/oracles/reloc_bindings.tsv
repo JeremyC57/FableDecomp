@@ -472,7 +472,6 @@ _EraseTreeNode	0042a34e	0045deba
 ??_7CTCObstacle@@6B@	0123e28c	004d95eb
 ??_7CTCFlourishTarget@@6B@	0123ef34	004d966f
 ??_7CTCAvoidRegionExit@@6B@	0123efac	004d975c
-??1CMember_00a01c10@@QAE@XZ	00a01c10	006dd6c0
 ??0CFireheartMinigameDef@@QAE@XZ	004d6638	004d982f
 ??_7CTCTargeted@@6B@	0123f024	004da8f7
 ??_7CTCActionUseBase@@6B@	0123f09c	004da939
@@ -530,7 +529,6 @@ _EraseTreeNode	0042a34e	0045deba
 ??_7CTCShotDefinitionProjectile@NThingShot@@6B@	01240ccc	004dc991
 ??1CTCShotDefinitionBase@NThingShot@@UAE@XZ	007bf2b0	004dc9d2
 ??_7CTCShotDefinitionForcePushBall@NThingShot@@6B@	01240fac	004dcab9
-??1CIntelligentPointer@@QAE@XZ	00a01c10	006e1e60
 ??_7CTCSoundAtmosphereVillage@@6B@	0124111c	004dce57
 ??1CSplinePointer@@QAE@XZ	004d76b8	004dcedd
 ??1CTCBase@@UAE@XZ	00686830	004dcedd
@@ -25110,7 +25108,6 @@ __imp__GetAsyncKeyState@4	014402cc	00687fd0
 ?GetPGroupEntry@CDataBank@NGameText@@QBE?AV?$CIVCountedPointer@$$CBVCGroupEntry@NGameText@@@@K_N@Z	009c8890	0047eee4
 ?ToFileTime@CDateAndTime@@QBE?AU_FILETIME@@XZ	009e9d40	0047eee4
 ?VerifySignatureCached@CTCInGameMenu@@QAE_NABVCWideString@@@Z	0047ed0a	0047eee4
-??1CTCBase@@QAE@XZ	00686830	007e7ed0
 ??0CGroupEntry@NGameText@@QAE@AAV?$CCountedPointer@VCBankFileAsyncData@@@@PBVCDataBankGroupEntry@1@@Z	009c8060	009c80f0
 ?AddResource@CResourceBank@@QAEXAAVCResource@@@Z	009fc380	009c80f0
 ?BeginReadDataAutoAlloc@CBankFileAsyncEntry@@QAE?AV?$CCountedPointer@VCBankFileAsyncData@@@@KKW4EThreadedFilePriority@@@Z	009d6100	009c80f0
@@ -36761,7 +36758,6 @@ _POINT_CALL_FRIEND_DISTANCE	013bc3ac	009866c0
 ?Dtor@CText@@QAEXXZ	0054f6e0	00550030
 ?Dtor@CVertexShaderInput@@QAEXXZ	00a5eb70	00ab4690
 ?Dtor_004d799a@T@@QAEXXZ	004d799a	004dbee7
-?Dtor_00a01c10@T@@QAEXXZ	00a01c10	0043f700
 ?Dtor_00c0a9a0@T@@QAEXXZ	00c0a9a0	00c09830
 ?Dtor_00c354a0@T@@QAEXXZ	00c354a0	00c259c0
 ?Dtor_00c37930@T@@QAEXXZ	00c37930	00c2aab0
@@ -37159,7 +37155,6 @@ _ForwardTarget_0051d0a0	0051d0a0	0051d2d0
 _ForwardTarget_00615420	00615420	00616870
 _ForwardTarget_007280c0	007280c0	007283f0
 _ForwardTarget_0073ac50	0073ac50	008d6770
-_ForwardTarget_00a01c10	00a01c10	0043e0a0
 _ForwardTarget_00c167e0	00c167e0	00c168a0
 _ForwardTarget_00c16800	00c16800	00c16890
 ?ClearEmitterCells@CAmbientZone@@QAEXXZ	00c36390	00c36480
@@ -39350,7 +39345,6 @@ __real@40c90fdb	0128f608	00b4ac10
 ?Reset_0041bcd0@CIVCP@@QAEXPAUObj@@@Z	0041bcd0	0041bcd0
 ?Increment_004293db@T@@QAEPAU1@XZ	004293db	004293db
 ?SetDynamicCast_0042a6c3@CIVCP@@QAEXPBU1@@Z	0042a6c3	0042a6c3
-_ForwardCall_0043e0a0	0043e0a0	0043e0a0
 ?ReturnZeroChar_004853d8@T@@QAEDXZ	004853d8	004853d8
 ?GetIntMember_004a7ee0@T@@QAEHXZ	004a7ee0	004a7ee0
 ?Construct_004c3530@@YIPAPAXPAPAXPAX1@Z	004c3530	004c3530
@@ -40286,7 +40280,6 @@ _ForwardCall_00c168a0	00c168a0	00c168a0
 ?ScalarDeletingDestructor_00436a20@Slot@@QAEPAXI@Z	00436a20	00436a20
 ?ScalarDeletingDestructor_0043dd10@@YIPAXPAXHI@Z	0043dd10	0043dd10
 ?ScalarDeletingDestructor_0043e3b0@T@@QAEPAXI@Z	0043e3b0	0043e3b0
-?ScalarDeletingDestructor_0043f700@T@@QAEPAXI@Z	0043f700	0043f700
 ?ScalarDeletingDestructor_00440340@Slot@@QAEPAXI@Z	00440340	00440340
 ?ScalarDeletingDestructor_00448080@Slot@@QAEPAXI@Z	00448080	00448080
 @ScalarDeletingDestructor_0047b300@12	0047b300	0047b300
@@ -40295,7 +40288,6 @@ _ForwardCall_00c168a0	00c168a0	00c168a0
 @ScalarDeletingDestructor_004ae300@12	004ae300	004ae300
 ?ScalarDeletingDestructor_004b7600@@YIPAXPAXHI@Z	004b7600	004b7600
 ?ScalarDeletingDestructor_004b8350@Slot@@QAEPAXI@Z	004b8350	004b8350
-?ScalarDeletingDestructor_004cb450@T@@QAEPAXI@Z	004cb450	004cb450
 @ScalarDeletingDestructor_004cf3a0@12	004cf3a0	004cf3a0
 ?ScalarDeletingDestructor_004d7952@@YIPAXPAXHI@Z	004d7952	004d7952
 ?ScalarDeletingDestructor_004da54e@@YIPAXPAXHI@Z	004da54e	004da54e
@@ -40318,11 +40310,9 @@ _ForwardCall_00c168a0	00c168a0	00c168a0
 ?ScalarDeletingDestructor_00668ef0@Slot@@QAEPAXI@Z	00668ef0	00668ef0
 ?ScalarDeletingDestructor_0067fd60@Slot@@QAEPAXI@Z	0067fd60	0067fd60
 ?ScalarDeletingDestructor_00695ee0@Slot@@QAEPAXI@Z	00695ee0	00695ee0
-?ScalarDeletingDestructor_006a2900@T@@QAEPAXI@Z	006a2900	006a2900
 ?ScalarDeletingDestructor_006c28f0@Slot@@QAEPAXI@Z	006c28f0	006c28f0
 ?ScalarDeletingDestructor_006c3130@T@@QAEPAXI@Z	006c3130	006c3130
 @ScalarDeletingDestructor_006e1cc0@12	006e1cc0	006e1cc0
-?ScalarDeletingDestructor_006e44e0@T@@QAEPAXI@Z	006e44e0	006e44e0
 ?ScalarDeletingDestructor_006e4a80@T@@QAEPAXI@Z	006e4a80	006e4a80
 ?ScalarDeletingDestructor_006ef050@T@@QAEPAXI@Z	006ef050	006ef050
 ?ScalarDeletingDestructor_006f05f0@Slot@@QAEPAXI@Z	006f05f0	006f05f0
@@ -40333,7 +40323,6 @@ _ForwardCall_00c168a0	00c168a0	00c168a0
 ?ScalarDeletingDestructor_0073d5e0@Slot@@QAEPAXI@Z	0073d5e0	0073d5e0
 ?ScalarDeletingDestructor_0073d770@@YIPAXPAXHI@Z	0073d770	0073d770
 ?ScalarDeletingDestructor_0073dda0@Slot@@QAEPAXI@Z	0073dda0	0073dda0
-?ScalarDeletingDestructor_00748370@T@@QAEPAXI@Z	00748370	00748370
 ?ScalarDeletingDestructor_00755830@T@@QAEPAXI@Z	00755830	00755830
 ?ScalarDeletingDestructor_007645c0@Slot@@QAEPAXI@Z	007645c0	007645c0
 ?ScalarDeletingDestructor_007647a0@Slot@@QAEPAXI@Z	007647a0	007647a0
@@ -48792,3 +48781,10 @@ __real@45942000	01257088	005faba0
 ?ConfiscateItemsOfTypeFromHero@CGameScriptInterface@@UBEXABVCCharString@@@Z	00898840	00898840
 ?ConfiscateAllItemsOfType@CTCInventoryBase@NInventory@@QAEXJ@Z	005bfac6	00898840
 ?Cleanup@CAIStateGroup_MinionFaceHero@@UAEXXZ	00935530	00935530
+??1CMarkerInfo@CMiniMapDisplay@@QAE@XZ	0043e0a0	0043e0a0
+??_GCMarkerInfo@CMiniMapDisplay@@QAEPAXI@Z	0043f700	0043f700
+??_G?$pair@V?$CIntelligentPointer@VCThing@@@@PAVCTCBase@@@std@@QAEPAXI@Z	004cb450	004cb450
+??_GCThingGraphicArgPasser@CScreenEffectPriorityStack@NScreenEffect@@QAEPAXI@Z	006a2900	006a2900
+??1CCreatureAction_ShowToSheatheTrophy@@UAE@XZ	006dd6c0	006dd6c0
+??_GCActiveDialogueInfo@NSpeechGainManager@@QAEPAXI@Z	006e44e0	006e44e0
+??_G?$pair@V?$CIntelligentPointer@$$CBVCThing@@@@VCDangerStatus@NStealth@@@std@@QAEPAXI@Z	00748370	00748370

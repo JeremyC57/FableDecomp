@@ -1,0 +1,12 @@
+orphan check: 8 symbols to census (--symbols)
+orphan check: 43281 landed candidate objects
+orphan check: preprocessor cache 46957 hits, 17 preprocessed, 25 hits repeated in full, 0 differ
+orphan check: symbol cache 43271 hits (3693 of them thin rows read from their unit), 10 compiled ($S/orphan_cache)
+  ??1CCreatureAction_ShowToSheatheTrophy@@UAE@XZ: 3 landed objects define or reference it, 3 not cleared
+  ??1CMarkerInfo@CMiniMapDisplay@@QAE@XZ: 10 landed objects define or reference it, 10 not cleared
+  ??1CTCFireheartMinigame@@UAE@XZ: 2 landed objects define or reference it, 2 not cleared
+  ??_G?$pair@V?$CIntelligentPointer@$$CBVCThing@@@@VCDangerStatus@NStealth@@@std@@QAEPAXI@Z: 3 landed objects define or reference it, 3 not cleared
+  ??_G?$pair@V?$CIntelligentPointer@VCThing@@@@PAVCTCBase@@@std@@QAEPAXI@Z: 6 landed objects define or reference it, 6 not cleared
+  ??_GCActiveDialogueInfo@NSpeechGainManager@@QAEPAXI@Z: 2 landed objects define or reference it, 2 not cleared
+  ??_GCMarkerInfo@CMiniMapDisplay@@QAEPAXI@Z: 7 landed objects define or reference it, 7 not cleared
+  ??_GCThingGraphicArgPasser@CScreenEffectPriorityStack@NScreenEffect@@QAEPAXI@Z: 10 landed objects define or reference it, 10 not cleared

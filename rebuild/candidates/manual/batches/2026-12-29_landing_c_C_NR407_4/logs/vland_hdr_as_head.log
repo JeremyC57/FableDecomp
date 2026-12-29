@@ -1,0 +1,16 @@
+addr       parity           behav  name
+006dd6c0   RELOCATION_MATCH PASS   ~CCreatureAction_ShowToSheatheTrophy
+
+WINS: 1
+  006dd6c0 RELOCATION_MATCH CCreatureAction_ShowToSheatheTrophy::??1CCreatureAction_ShowToSheatheTrophy@@UAE@XZ
+addr       parity           behav  name
+006e1e60   WARN SHARED_HEADER_AVAILABLE CTCDParticleEmitter (engine/CTCDParticleEmitter.h)
+006e1e60   RELOCATION_MATCH PASS   ~CTCDParticleEmitter
+
+WINS: 1
+  006e1e60 RELOCATION_MATCH CTCDParticleEmitter::??1CTCDParticleEmitter@@UAE@XZ
+addr       parity           behav  name
+007e7ed0   RELOCATION_MATCH PASS   ~CTCFireheartMinigame
+
+WINS: 1
+  007e7ed0 RELOCATION_MATCH CTCFireheartMinigame::??1CTCFireheartMinigame@@UAE@XZ

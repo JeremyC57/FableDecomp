@@ -1,0 +1,4 @@
+# leaf ??_GCMarkerInfo@CMiniMapDisplay@@QAEPAXI@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	??1?$CIntelligentPointer@$$CBVCThing@@@@UAE@XZ
+EQ	EQ	0043e0a0	b,c	pickany	5	5	n	n	??1CMarkerInfo@CMiniMapDisplay@@QAE@XZ
+NOADDR	NOADDR	-	-	strong	9	-	n	n	?EmitCMarkerInfoDeletingDestructor@?A0xb22b51fd@@YAXPAVCMarkerInfo@CMiniMapDisplay@@@Z

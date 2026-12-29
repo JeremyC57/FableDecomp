@@ -1,0 +1,6 @@
+# leaf ??1CTCDParticleEmitter@@UAE@XZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	??1CTCDriverBase@@UAE@XZ
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	??1?$CIntelligentPointer@VCParticleEmitter@NParticleEngine@@@@UAE@XZ
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	??1?$CIntelligentPointer@VCThing@@@@UAE@XZ
+NOADDR	NOADDR	-	-	pickany	53	-	n	n	??1?$CCountedPointer@VCParticleCreationParameters@CTCDParticleEmitter@@@@QAE@XZ
+NOADDR	NOADDR	-	-	strong	9	-	n	n	?EmitCTCDParticleEmitterDestructor@?A0xf4a38b83@@YAXPAVCTCDParticleEmitter@@@Z

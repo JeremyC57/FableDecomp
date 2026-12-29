@@ -1,0 +1,4 @@
+# leaf ??1CCreatureAction_ShowToSheatheTrophy@@UAE@XZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	??1?$CIntelligentPointer@VCThing@@@@UAE@XZ
+EQ	EQ	006dd690	c	pickany	33	33	n	n	??1CCreatureAction_ShowTrophy@@UAE@XZ
+NOADDR	NOADDR	-	-	strong	35	-	n	n	?EmitCCreatureAction_ShowToSheatheTrophyDestructor@?A0x047ecc2e@@YAXPAVCCreatureAction_ShowToSheatheTrophy@@@Z
