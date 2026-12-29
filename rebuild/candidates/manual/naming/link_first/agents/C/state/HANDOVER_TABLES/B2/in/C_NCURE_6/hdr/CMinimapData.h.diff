@@ -1,0 +1,20 @@
+--- a/rebuild/include/engine/CMinimapData.h
++++ b/rebuild/include/engine/CMinimapData.h
+@@ -18,6 +18,10 @@
+         MinimapTheme_Water, MinimapTheme_Foliage, MinimapTheme_Building,
+         MinimapTheme_MaxThemes
+     };
++#ifdef FABLE_RETAIL_CMINIMAPDATA_CTOR_DECL
++    // Opt-in (row 0x00642A30): ??0CMinimapData@@QAE@XZ, public. Declaration only: no layout change.
++    CMinimapData();                                                     // 0x00642A30
++#endif
+ #ifdef FABLE_RETAIL_CMINIMAPDATA_DTOR_DECL
+     // NE2 opt-in (rows 0x0043E390 / 0x00642A60): Ego_r.pdb / FableWin.pdb ??1CMinimapData@@QAE@XZ, out of line in retail at 0x00642A60 (called by
+     // the ??_G 0x0043E390 and vector<CMinimapData>::_M_insert_overflow 0x0082CD80). Declaration only, no layout change.
+@@ -46,5 +50,5 @@
+     unsigned long MaxMinimapThemeColours;
+     std::vector<CRGBColour> ColourMinimapTheme;
+ };
+-FABLE_STATIC_ASSERT(sizeof(CMinimapData) == 0x3c);
++FABLE_STATIC_ASSERT_AT(49, sizeof(CMinimapData) == 0x3c);
+ #endif

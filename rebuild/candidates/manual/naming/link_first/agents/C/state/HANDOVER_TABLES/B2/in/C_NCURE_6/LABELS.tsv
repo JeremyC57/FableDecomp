@@ -1,0 +1,9 @@
+address	name	evidence
+005c1121	std::fill	pdb:Ego_d,FableWin
+0063fd40	CThingSearchTools::GetAllThingsInRoughArea	pdb:Ego_r,Ego_d,FableWin
+0064a639	NPlayerGui::CDrawGuildSeal::Draw	pdb:Ego_r,Ego_d,FableWin
+00656677	CThing::PeekTC<CTCBattleCharge const>	pdb:Ego_d,FableWin
+00660dd8	CThing::GetTC<CTCVillageMember>	pdb:Ego_d,FableWin
+0066a1e0	CThingSearchTools::ForEachInRoughArea	pdb:Ego_r,Ego_d,FableWin
+0079a610	CTCSummonSpell::GetResetCreatureManaCost	pdb:Ego_r,Ego_d,FableWin
+007e2780	CTCFineDialogue::Reset	pdb:Ego_r,Ego_d,FableWin

@@ -1,0 +1,13 @@
+row	class	header	reason
+0065a8ee	CThing	engine/CThing.h	with the CThing family of the shared headers the function keeps its 385 bytes, but 15 of them differ (esi and edi change places); 15 forms measured, the classes taken together because each one names the next
+0065a8ee	CBaseIntelligentPointer	engine/CIntelligentPointer.h	with the CThing family of the shared headers the function keeps its 385 bytes, but 15 of them differ (esi and edi change places); 15 forms measured, the classes taken together because each one names the next
+0065a8ee	CIntelligentPointer	engine/CIntelligentPointer.h	with the CThing family of the shared headers the function keeps its 385 bytes, but 15 of them differ (esi and edi change places); 15 forms measured, the classes taken together because each one names the next
+0065a8ee	CThingBuilding	engine/CThingBuilding.h	with the CThing family of the shared headers the function keeps its 385 bytes, but 15 of them differ (esi and edi change places); 15 forms measured, the classes taken together because each one names the next
+0065a8ee	CThingCreatureBase	engine/CThingCreatureBase.h	with the CThing family of the shared headers the function keeps its 385 bytes, but 15 of them differ (esi and edi change places); 15 forms measured, the classes taken together because each one names the next
+0065a8ee	CThingAICreature	engine/CThingAICreature.h	with the CThing family of the shared headers the function keeps its 385 bytes, but 15 of them differ (esi and edi change places); 15 forms measured, the classes taken together because each one names the next
+0065a8ee	CTCVillageMember	engine/CTCVillageMember.h	with the CThing family of the shared headers the function keeps its 385 bytes, but 15 of them differ (esi and edi change places); 15 forms measured, the classes taken together because each one names the next
+0065a8ee	CTCBase	engine/CTCBase.h	with the CThing family of the shared headers the function keeps its 385 bytes, but 15 of them differ (esi and edi change places); 15 forms measured, the classes taken together because each one names the next
+0065a8ee	CTCVillage	engine/CTCVillage.h	with the CThing family of the shared headers the function keeps its 385 bytes, but 15 of them differ (esi and edi change places); 15 forms measured, the classes taken together because each one names the next
+0066a1e0	CThingFindHeightZBelowAt	-	no shared header has the class (localdefs.py); functor of an unnamed namespace
+008099b0	CToIntelligentPointer	-	no shared header has the class (localdefs.py); functor of an unnamed namespace
+008bc1a0	CCreatureAction_CastWillRaiseDeadSpell	-	no shared header has the class (localdefs.py)

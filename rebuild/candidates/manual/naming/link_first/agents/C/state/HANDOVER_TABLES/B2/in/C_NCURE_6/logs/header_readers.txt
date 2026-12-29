@@ -1,0 +1,52 @@
+== CAbilityDef.h
+engine/CAbilityDef.h: seen by 4 rows (2 of them through another row's source) and 0 other headers
+rows checked 4
+rows that differ: 0
+== CMinimapData.h
+engine/CMinimapData.h: seen by 15 rows (0 of them through another row's source) and 0 other headers
+rows checked 15
+rows that differ: 0
+== CTCDExplosion.h
+engine/CTCDExplosion.h: seen by 36 rows (13 of them through another row's source) and 0 other headers
+rows checked 36
+rows that differ: 0
+== CTCFineDialogue.h
+engine/CTCFineDialogue.h: seen by 3 rows (2 of them through another row's source) and 0 other headers
+rows checked 3
+rows that differ: 0
+== CTCHeroAttachableAppearanceModifiers.h
+engine/CTCHeroAttachableAppearanceModifiers.h: seen by 42 rows (8 of them through another row's source) and 0 other headers
+rows checked 42
+rows that differ: 0
+== CTCInventoryAbilities.h
+engine/CTCInventoryAbilities.h: seen by 131 rows (23 of them through another row's source) and 0 other headers
+rows checked 131
+rows that differ: 0
+== CTCRandomAppearanceMorph.h
+engine/CTCRandomAppearanceMorph.h: seen by 8 rows (1 of them through another row's source) and 0 other headers
+rows checked 8
+rows that differ: 0
+== CTCSpecialAbilities.h
+engine/CTCSpecialAbilities.h: seen by 110 rows (16 of them through another row's source) and 0 other headers
+rows checked 110
+rows that differ: 0
+== CTCTavernGame.h
+engine/CTCTavernGame.h: seen by 144 rows (11 of them through another row's source) and 9 other headers
+rows checked 144
+rows that differ: 0
+== CTCVillage.h
+engine/CTCVillage.h: seen by 216 rows (24 of them through another row's source) and 0 other headers
+rows checked 216
+rows that differ: 0
+== CThingAICreature.h
+engine/CThingAICreature.h: seen by 1177 rows (244 of them through another row's source) and 15 other headers
+rows checked 1177
+rows that differ: 0
+== CThingBodyReorienter.h
+engine/CThingBodyReorienter.h: seen by 3665 rows (619 of them through another row's source) and 24 other headers
+rows checked 3665
+rows that differ: 0
+== NPlayerGui_CDrawQuestInfo.h
+engine/NPlayerGui_CDrawQuestInfo.h: seen by 115 rows (12 of them through another row's source) and 0 other headers
+rows checked 115
+rows that differ: 0

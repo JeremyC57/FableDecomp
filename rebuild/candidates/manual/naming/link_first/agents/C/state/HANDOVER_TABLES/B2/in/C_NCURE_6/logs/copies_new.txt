@@ -1,0 +1,39 @@
+005a30a1	0047ba00	20	bytes	unused	DIFF at 0 CALL ??$_M_find@J@?$_Rb_tree@JU?$pair@$$CBJJ@std@@U?$_S not 579e7a8e	?find@?$_Rb_tree@JU?$pair@$$CBJJ@std@@U?$_Select1st@U?$pair@$$CBJJ@std@@@2@U?$less@J@2@V?$allocator@U?$pair@$$CBJJ@std@@@2@@std@@QAE?AU?$_Rb
+005b690b	0041c7a0	7	bytes	unused	DIFF at 3	?_M_incr@_List_iterator_base@std@@QAEXXZ
+005b690b	0041c7c0	18	bytes	unused	DIFF at 6	??9_List_iterator_base@std@@QBE_NABU01@@Z
+005cacb9	0041c830	18	bytes	unused	DIFF at 6	??9_Rb_tree_base_iterator@std@@QBE_NABU01@@Z
+005c552c	004118c0	8	bytes	unused	DIFF at 0 CALL ?test@?$bitset@$0BBC@@std@@QBE_NI@Z not 00422b05	?HasTC@CThing@@QBE_NW4ETCInterfaceType@@@Z
+005eb590	00485033	27	bytes	unused	DIFF at 8	?Release@?$CDefPointer@VCDefClassBase@@@@QAEXXZ
+005eb590	0048550c	27	bytes	unused	DIFF at 8	??1?$CDefPointer@VCDefClassBase@@@@QAE@XZ
+005e1a40	0042aab3	43	bytes	unused	DIFF at f CALL ??M?$CBasicString@D@@QBE_NABV0@@Z not 0905aada	??R?$less@VCCharString@@@std@@QBE_NABVCCharString@@0@Z
+005f1b10	0041c830	18	bytes	unused	DIFF at 6	??9_Rb_tree_base_iterator@std@@QBE_NABU01@@Z
+00607330	004291de	53	bytes	unused	DIFF at 9 CALL ??3@YAXPAX@Z not 59430f58	?ReleaseData@?$CCountedPointer@VCComponent@NUISystem@@@@QAEXXZ
+00607330	00485033	27	bytes	unused	DIFF at 8	?Release@?$CDefPointer@VCDefClassBase@@@@QAEXXZ
+00607330	00429230	53	bytes	unused	DIFF at 9 CALL ??3@YAXPAX@Z not 59430faa	?ReleaseData@?$CCountedPointer@VCMesh@NUISystem@@@@QAEXXZ
+00607330	0042925c	53	bytes	unused	DIFF at 9 CALL ??3@YAXPAX@Z not 59430fd6	?ReleaseData@?$CCountedPointer@VCText@NUISystem@@@@QAEXXZ
+00607330	0042943a	67	bytes	unused	DIFF at 1 CALL ??3@YAXPAX@Z not 106710f1	?ShareData@?$CCountedPointer@VCMesh@NUISystem@@@@QAEXPAVCMesh@NUISystem@@PAVCCPPointerInfo@@@Z
+00607330	00429460	67	bytes	unused	DIFF at 1 CALL ??3@YAXPAX@Z not 10671117	?ShareData@?$CCountedPointer@VCText@NUISystem@@@@QAEXPAVCText@NUISystem@@PAVCCPPointerInfo@@@Z
+00607330	00429c15	78	bytes	unused	DIFF at c	??0?$CCountedPointer@VCComponent@NUISystem@@@@QAE@PAVCComponent@NUISystem@@@Z
+00607330	00429c53	53	bytes	unused	DIFF at 0 CALL ??3@YAXPAX@Z not 0038045e	??1?$CCountedPointer@VCComponent@NUISystem@@@@QAE@XZ
+00607330	00429c6f	103	bytes	unused	DIFF at 3 CALL ??3@YAXPAX@Z not 014363a0 CALL ??2@YAPAXI@Z not 000385ad	?Reset@?$CCountedPointer@VCComponent@NUISystem@@@@QAEXPAVCComponent@NUISystem@@@Z
+00607330	0048550c	27	bytes	unused	DIFF at 8	??1?$CDefPointer@VCDefClassBase@@@@QAE@XZ
+00607330	0042a18f	47	bytes	unused	DIFF at b CALL _free not 759bd8e4	?clear@?$_List_base@PAVCComponent@NUISystem@@V?$allocator@PAVCComponent@NUISystem@@@std@@@std@@QAEXXZ
+00607330	0042a2b9	70	bytes	unused	DIFF at 4 CALL ??3@YAXPAX@Z not 0505a2ea	??$SetStaticCast@VCComponent@NUISystem@@@?$CCountedPointer@VCMesh@NUISystem@@@@QAEXABV?$CCountedPointer@VCComponent@NUISystem@@@@@Z
+00607330	0042a2ca	70	bytes	unused	DIFF at 4 CALL ??3@YAXPAX@Z not c4cdaf49	??$SetStaticCast@VCComponent@NUISystem@@@?$CCountedPointer@VCText@NUISystem@@@@QAEXABV?$CCountedPointer@VCComponent@NUISystem@@@@@Z
+00607330	0042b945	32	bytes	unused	DIFF at 0 CALL ??$_M_insert_dispatch@U?$_List_iterator@PAVCCompon not 0d051761	??$insert@U?$_List_iterator@PAVCComponent@NUISystem@@U?$_Const_traits@PAVCComponent@NUISystem@@@std@@@std@@@?$list@PAVCComponent@NUISystem@@
+00607330	0042abaf	32	bytes	unused	DIFF at 3 CALL _malloc not 894334bf	??0?$_List_base@PAVCComponent@NUISystem@@V?$allocator@PAVCComponent@NUISystem@@@std@@@std@@QAE@ABV?$allocator@PAVCComponent@NUISystem@@@1@@Z
+00607330	0042abca	62	bytes	USED by ??1?$list@PAVCComponent@NUISystem@@V?$allocator@PAVCComponen, ??1CDeletion@NUISystem@@QAE@XZ, ?ConstructLogbookList@CTCInventoryMap@@QAEPAVCComponent@NUIS	DIFF at 1 CALL _free not f1ce02a7 CALL _free not 89493702	??1?$_List_base@PAVCComponent@NUISystem@@V?$allocator@PAVCComponent@NUISystem@@@std@@@std@@QAE@XZ
+00607330	0042b040	116	bytes	unused	DIFF at 0 CALL ?GetPDefFromGlobalIndex@CDefinitionManager@@QBE?AV not 29ce98a3	??$GetDef@VCThingObjectDef@@@CDefinitionManager@@QBE_NJPAV?$CDefPointer@$$CBVCThingObjectDef@@@@@Z
+00607330	0042bf06	63	bytes	unused	DIFF at 0 CALL _malloc not 45cebf16 CALL ??$_M_insert_dispatch@U?$_List_iterator@PAVCCompon not 514204cb	??0?$list@PAVCComponent@NUISystem@@V?$allocator@PAVCComponent@NUISystem@@@std@@@std@@QAE@ABV01@@Z
+00607330	0042bed4	32	bytes	unused	DIFF at 0 CALL _malloc not 0042abaf	??0CDeletion@NUISystem@@QAE@XZ
+00607330	0042cd84	73	bytes	unused	DIFF at 0 CALL _malloc not 00478fff CALL ??$_M_insert_dispatch@U?$_List_iterator@PAVCCompon not 7541cdd1	??0CDeletion@NUISystem@@QAE@ABV01@@Z
+00607330	00485ff3	50	bytes	unused	DIFF at 0 CALL ?_M_insert_overflow@?$vector@JV?$allocator@J@std@@ not c2a6601d	?push_back@?$vector@JV?$allocator@J@std@@@std@@QAEXABJ@Z
+00600b60	00429c53	53	bytes	unused	DIFF at 0 CALL ??3@YAXPAX@Z not 0038045e	??1?$CCountedPointer@VCComponent@NUISystem@@@@QAE@XZ
+0063fd40	0063ef50	95	bytes	unused	DIFF at 2f	??RCThingFilter_OverlappingCircle@@QBE_NABVCThing@@@Z
+0063fd40	0063f2c0	118	bytes	unused	DIFF at 33	??$?RVCThing@@@?$CFilter_Bind2@VCThingFilter_OverlappingCircle@@VCThingFilterBase@CWorldMap@@@@QBE_NABVCThing@@@Z
+0065cb6b	0041c820	19	bytes	unused	DIFF at 0	??8_Rb_tree_base_iterator@std@@QBE_NABU01@@Z
+0066a1e0	0063ef50	95	bytes	unused	DIFF at 2f	??RCThingFilter_OverlappingCircle@@QBE_NABVCThing@@@Z
+0066a1e0	00669040	183	bytes	unused	DIFF at 80	??$?RVCThingPhysical@@@?$CFilter_Bind3@VCThingFilter_SolidToThing@@VCThingFilter_PhysicsFlagsSolidToThing@@VCThingFilter_OverlappingCircle@@
+006c1e70	006604eb	73	bytes	unused	DIFF at 0 CALL _malloc not 8a2a9048 CALL ??0CBaseIntelligentPointer@@QAE@XZ not 7665f195 CALL ?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObje not f	?push_back@?$list@V?$CIntelligentPointer@VCThingAICreature@@@@V?$allocator@V?$CIntelligentPointer@VCThingAICreature@@@@@std@@@std@@QAEXABV?$
+008dd7e0	00485033	27	bytes	unused	DIFF at 8	?Release@?$CDefPointer@VCDefClassBase@@@@QAEXXZ
+008dd7e0	0048550c	27	bytes	unused	DIFF at 8	??1?$CDefPointer@VCDefClassBase@@@@QAE@XZ
