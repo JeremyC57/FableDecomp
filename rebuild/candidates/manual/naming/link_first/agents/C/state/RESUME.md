@@ -1015,6 +1015,22 @@ Owner's words: "stop kit work until all preparation is done, then do kit work so
 - 04:34: C_NR3P3_1 (46) prepared, prekit.ok in place, texts read by main (research/draftread). Agent ended. Queue line: GO C_NR3P3_1 lanes/CB2/r/C_ONEFILE_1/rdir
 - 04:36: C_COMPDELETE_1 (18) cured, texts read by main (research/draftread), no fault. Its chain has to run once more on the build head (fable_string.h and six headers moved). It changes only NUISystem_CManager.h, NOT fable_map.h (earlier note wrong; tell B2 for C_NHEAD_4).
 
-### 29 Dec 04:50 (main)
+### 29 Dec 04:38 (main)
 - C_MESHCHUNK_1: 17 texts read, no fault (draftread copy). Yes file of C_NR407_5 written.
 - C_NTEXT_10: 118 texts read. prekit.ok (15) and new selfdef.ok (16 lines, tools/selfdefok.sh called by go.sh; backup of go.sh in tmp1/tools_before_0445) in place, tested with wrong texts. Agent a5763942563bd31af cures: Resize in ONE definition (engine/CEdgeStipVertexArray.h), PKCStaticQueue members in libpk/PKCStaticQueue.h. After it: read the two header diffs.
+
+### 29 Dec 05:15 (main)
+- Swarm: 6 kits prepared (STRPARSER_1 CPPFORM_1 NGDEL_1 NCURE_8 NFAULT_1 + second-round), checkers found faults in 4, cures run. Answers of 05:1x in swarm/yes of NTEXT_10 (ready to build), NR407_5, NIPT2_1, NFAULT_1 (LOCAL_KEPT refused: add the two declarations to the header), NGDEL_1, NCURE_8, CPPFORM_1. Asked A: MAY 00a9c980; off MAY 004afd80 00aa7590 00aa75c0 00aa76d0.
+- B2: C_WSCRIPT_1 prepared (93); 00794d90 on shared headers with mode "t" at the end (no wrong copy), 00541120 cure or HEAD. 1 of 46 at 05:01.
+- When their Cure step has ended, main reads the texts of: STRPARSER_1, CPPFORM_1, NGDEL_1, NCURE_8, NFAULT_1.
+- Rough pace: prepare ~50 min, check ~15, cure ~25 per kit, 8 at once: about 8 to 10 hours from 04:04 (guess).
+
+### 29 Dec 06:10 (main)
+- READY TO BUILD, texts read by main: C_STRPARSER_1 (16), C_CPPFORM_1 (24), C_NGDEL_1 (69, wants home_change.py with 00a9c9a0 00a9d3f0), C_NTEXT_10, C_MESHCHUNK_1, C_NR407_1, C_NR3P3_1, C_COMPDELETE_1; B2: C_NTEXT_8 (cured; 4 unused copies being checked).
+- Answers in swarm/yes (05:5x-06:0x): NR402_1 NR402_3 NR407_5 NIPT2_1 NGDEL_1 NCURE_18 NCURE_8 NFAULT_1. Asked A for MAY: 00a9c9a0 00a9d3f0 008ceb50. Claims pushed (61d25ee08e).
+- OWNER ASKED (closing message ~06:10): may NEW unused differing library copies stay when all cures fail? List: here C_NR402_1 004618c9 (??E 17 v 62, home 006da040); C_NR407_5 00b21a00 (??0CArray<C3DVector> 19 bytes, home 006f0810); B2 list B2/in/NEW_UNUSED_COPIES.tsv. Until an answer: NO (row keeps HEAD's text). C_NR402_1 and C_NR407_5 prepare both ways.
+- If B2 falls behind: take kits of its tail into the lane here.
+- C_NFAULT_1 (6) read, ready to build (05:59).
+- 06:1x OWNER on new unused copies: "I am unsure, please consult extra high effort agent. remember match retail bytes and behavior and clean portable c++". NOT an approval. Agent (xhigh) started, writes $S/research/consult_unused/REPORT.md. Then: tell the owner its findings + ask for the decision. Until then: not allowed.
+- 06:15 B2 batch 1 (C_NTEXT_7) and 2 (C_NHEAD_3) read+answered; pool header must go behind a switch.
+- 06:14 Expert agent's answer (REPORT.md): do NOT grant; both cases curable. Verified by main (compile + bytes). Orders in yes files of C_NR402_1 / C_NR407_5, rule in RULES.md, B2 told. OWNER still to be asked: may the two new functions 0075f6a0 00b15bb0 (CArray<C3DVector> copy ctor / operator=) have the bytes column from OUR object, like the 14? To claim: 00458573 004615fb 00461660 00461695 00461894 00bd8b30.
