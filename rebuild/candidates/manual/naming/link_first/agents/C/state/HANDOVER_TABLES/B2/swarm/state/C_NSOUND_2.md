@@ -1,17 +1,13 @@
-# C_NSOUND_2 (lane 4, folder lanes/CD2/n2): state
-Not built, ready but for the landing of C_NSOUND_1 (5 shared rows), which has to stand in the base. Objects, tests, controls, chkall, vt6, lists and 6b are on the base 09f1451f84 (HEAD4 since 00:09; it holds C_WHDR_ENG, not C_NSOUND_1); readers.log, rdcmp.log, headtry.log and hc/go.log are older (22:50, base afc43a4078). 6b trial 0 clashes (n2/kitchk.log), ticket given back.
-58 rows (order: 55 + 00c48960 before; 00c168b0 and 00c44a90 new, callers of renamed homes that no kit had), 58 tests, 7 headers.
-## Changed against the former builder
-- Headers: not one byte changed against the text found in n2/hdr; diffs against 5b37244441 in swarm/hdr/C_NSOUND_2.
-- n2/edit2.py: 13 rows use shared classes in place of their own (CFader.h, engine/CString.h, CASyncDecoder.h, CCodaFrameStreamer.h); 00c2d5e0 calls 00c2d260 UseInstance; comments that named removed classes; the two new rows.
-- 13 tests printed a pass word the catalog does not wait for: the runner said FAIL, and their error controls counted every error as caught. gent.py takes the word from build_candidates.ps1 now; controls run again.
-- 00c48770 and 00c48d90 turn from strong to pick-any (both written by the compiler; a strong 00c48d90 gives six clashes in 6b, and with a constructor only declared the six users lose their bytes). Lines in n2/keep/HOME_CHANGE.lines, fill.sh adds them. QUESTION to main / A: entry of both in the MAY list of home_change.py; without it gate step 7d stops.
-- The test of 00c47ea0 made the destructor itself and linked without the row's object: it declares the class now.
+# C_NSOUND_2 (lane 4, folder lanes/CD2/n2): state 29 December, 02:40
+Cured after the check, NOT built. Waits for the word of the coordinator on the header diffs in swarm/hdr/C_NSOUND_2 (before/ = the texts accepted before). Base of the last full round 2e271a9715; 6b, class tables, readers, unwind tests and the object comparison on 53040946ed (HEAD4). No ticket held.
+65 rows (58 + 00c354a0 00c25c20 00c2d490 00c2d2f0 00c16050 00c4b300 00c4b270), 65 own-object tests, 9 headers (new against before: CInstanceManager.h, CSoundAtmos.h). No MODEL_TESTS.
+## Hand work
+edit1.py, edit2.py (former), edit3.py (cures), hdr/ (headers, edited directly), gent.py (tests; gent_edit.py and newtests.py are its history), names6.py. remake.sh makes everything again from st.orig and patches run7.sh (pass word of 00c38a20).
 ## Results (n2/)
-run1.log 58 EQUAL, 58 PASS; noobj.log: no test links without the row's object; k1.log 209 errors, 184 caught, 25 named in the README; chkall.log 0 gained copies, 0 wrong access letters, only unused differing copies as at HEAD (00c48e00, 00c48f80); vt6.log PASS, 4 rows (vt6b.sh: with the new table's binding); readers.log 1,573 readers, 89 rows outside read another text (r89.txt), rdcmp.log: names only; headtry.log 58 of 58 the same on FullDecomp-B (before the change of 00c48d90); pin_asserts 0; lists.log; hc/go.log = one try of each local class with its header.
-README: readme_nsound2.md (draft with tokens) -> rdm.py -> readme_nsound2_v.md; left for the build: BASESHA GATEDSHA PREBASE STEPS STEP6 TESTLINE NONAMELINE NEQOLD.
-## Next, after C_NSOUND_1 has landed and main has moved lane 4
-1. `flock -s lanes/head4.lock bash n2/remake.sh` (asserts stop when a text of the base has changed under edit1.py / edit2.py), then `bash n2/runall.sh` (then `bash n2/fill.sh` and `bash n2/vt6b.sh` once more, vt6 needs the lists of the new objects), `bash n2/post.sh`.
-2. Ticket lane4, then `bash n2/run.sh` (6b, tables and the build; stops by itself if the base lacks C_NSOUND_1 or C_WHDR_ENG). keep/build1.sh is the build line at HEAD4.
-3. HOWTO step 14: n2/expect.py, n2/pre2.sh, n2/fin.sh. Then look: did the 31 unwind rows and the 89 readers join (README says so)?
-C_NSOUND_3: its edits must start from these texts of 00c2d5e0; its edit of the UseInstance call is done here.
+run1.log 65 EQUAL, 65 PASS; out/retail.tsv 65 EQUAL against Fable.exe; noobj.log no test links without its object; k1.log 236 of 247 errors caught, the 11 others with reason in the README (rdm.py stops when one has none); chkall.log 0 gained, 0 access faults; vt6.log PASS 7 rows; lists.log home_change rc 0, no old name used outside; trial.log / kitchk.log 6b PASS, 0 clashes, 1 HEAD debt (00c2d2b0 in 00c2d420); unwt.log 45 unwind rows PASS; readers.log 1,573, rdcmp.log 87 outside readers read another text, 16 differ in names only; headtry.log 65 of 65 same on FullDecomp-B; hc/go.log tries of three local classes with their header.
+## Next (build)
+1. `cat lanes/HEAD4`; if moved: `flock -s lanes/head4.lock bash n2/remake.sh`, then n2/allnow.sh (everything again).
+2. Ticket lane4, `bash n2/run.sh` (lists, 6b, vt6, build line), n2/expect.py, n2/pre2.sh, n2/fin.sh (HOWTO 13 to 15), copiesonly --retail on the built objects, swarm/tool/exekit.sh. Give logs/retail.tsv to the kit's logs (README names it).
+3. CATALOG_EDITS.tsv holds a PassPattern line (00c38a20), the first of its kind: kit_tests.py and catalog_edits.py take it by their text; not run in a build yet.
+4. README readme_nsound2.md -> rdm.py -> readme_nsound2_v.md; open tokens BASESHA GATEDSHA PREBASE STEPS STEP6 TESTLINE NONAMELINE NEQOLD. After the build look: did the 45 unwind rows and the 87 readers join?
+BACK.tsv: C_NMIX_21 leaves 00c354a0 out; C_NSOUND_3 finds slot 0 done.

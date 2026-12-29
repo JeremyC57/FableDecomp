@@ -1,0 +1,123 @@
+--- a/libpk/CASyncDecoder.h
++++ b/libpk/CASyncDecoder.h
+@@ -2,6 +2,25 @@
+ // (".\\CASyncDecoder.cpp", 0x00C48640); libpk has no PDB or RTTI, so member and method names are descriptive. Declarations only.
+ #ifndef FABLE_LIBPK_CASYNCDECODER_H
+ #define FABLE_LIBPK_CASYNCDECODER_H
++#include "fable_compiler.h"
++#ifndef FABLE_RETAIL_PKCBUFFEREDREADERPARAMS_DEFAULT_CTOR
++#ifdef FABLE_LIBPK_PKCBUFFEREDREADERPARAMS_H
++#error libpk/CASyncDecoder.h needs FABLE_RETAIL_PKCBUFFEREDREADERPARAMS_DEFAULT_CTOR before the first include of libpk/PKCBufferedReaderParams.h
++#endif
++#define FABLE_RETAIL_PKCBUFFEREDREADERPARAMS_DEFAULT_CTOR
++#endif
++#include "libpk/PKCBufferedReaderParams.h"
++#ifndef FABLE_RETAIL_PKCWIDESTRING_LIFETIME
++#define FABLE_RETAIL_PKCWIDESTRING_LIFETIME
++#endif
++#ifndef FABLE_RETAIL_PKCAUTODELETEARRAY_CTOR_DECL
++#define FABLE_RETAIL_PKCAUTODELETEARRAY_CTOR_DECL
++#endif
++#include "libpk/PKCWideString.h"
++#ifndef FABLE_RETAIL_PKCMAILBOX_TEMPLATE
++#define FABLE_RETAIL_PKCMAILBOX_TEMPLATE
++#endif
++#include "libpk/PKCMailbox.h"
+ class PKCFileManager;
+ class CCodaFrame;
+ struct CDecoderOpenReplyMailbox;
+@@ -10,33 +29,16 @@
+ struct CDecoderReadReplyMailbox;
+ struct CDecoderExitReplyMailbox;
+ 
+-template <class T> class PKCAutoDeleteArray {
+-public:
+-    PKCAutoDeleteArray();                                    // 0x00C167B0 for unsigned short
+-    ~PKCAutoDeleteArray();                                   // 0x00C167C0 for unsigned short
+-    T* Data;                                                 // +0x00
+-    unsigned long Count;                                     // +0x04
+-};
+-class PKCWideString : public PKCAutoDeleteArray<unsigned short> {
+-public:
+-    PKCWideString() { }
+-    PKCWideString(const PKCWideString& other);               // 0x00C16900
+-    ~PKCWideString();                                        // 0x00C167C0
+-    PKCWideString& operator=(const PKCWideString& other);
+-    PKCWideString& operator=(const unsigned short* text);    // 0x00C16970
+-    operator unsigned short*();                              // 0x00C168A0
+-};
+-struct SBufferedReaderSegment {                              // three words; the type of the reader's parameters
+-    unsigned long m_0, m_4, m_8;
+-    SBufferedReaderSegment() : m_0(0), m_4(0), m_8(0) { }
+-};
+-struct SOpenArgs {                                           // 0x00C48D90 is its constructor
++struct SOpenArgs {
+     PKCFileManager* m_opener;                                // +0x00
+-    SBufferedReaderSegment m_segment;                        // +0x04
++    PKCBufferedReaderParams m_segment;                       // +0x04
+     PKCWideString m_name;                                    // +0x10
+     CDecoderOpenReplyMailbox* m_reply;                       // +0x18
+-#ifdef FABLE_RETAIL_SOPENARGS_CTOR_DECL
++    // Written by the compiler, as in Fable.exe: the constructor 0x00C48D90, the copy constructor 0x00C48770 and the destructor 0x00C47EA0.
++#ifdef FABLE_RETAIL_SOPENARGS_COPY_DECL
++    // Opt-in for row 0x00C48E00, PKCStaticQueue<SDecoderMessage>::Pop, declarations only: Fable.exe calls the copy constructor there; without them VC7.1 expands it (322 bytes, not 288).
+     SOpenArgs();
++    SOpenArgs(const SOpenArgs& other);
+ #endif
+ };
+ struct SSeekArgs { long m_mode; float m_amount; long m_userData; CDecoderSeekReplyMailbox* m_reply; };
+@@ -56,27 +58,41 @@
+ #ifdef FABLE_RETAIL_SDECODERMESSAGE_DTOR_DECL
+     ~SDecoderMessage();                                      // 0x00C48740
+ #endif
++#ifdef FABLE_RETAIL_SDECODERMESSAGE_COPY_EXPANDED
++    // Inline-budget: opt-in for row 0x00C48E00, PKCStaticQueue<SDecoderMessage>::Pop: member by member, expanded there (288 bytes, equal; 228 with plain inline).
++    FABLE_FORCEINLINE SDecoderMessage(const SDecoderMessage& other)
++        : m_type(other.m_type), m_open(other.m_open), m_closeReply(other.m_closeReply), m_seek(other.m_seek), m_read(other.m_read), m_exitReply(other.m_exitReply) { }
++#endif
++#ifdef FABLE_RETAIL_SDECODERMESSAGE_ASSIGN_DECL
++    SDecoderMessage& operator=(const SDecoderMessage& other);   // 0x00C49100
++#endif
+     SOpenArgs& OpenArgs();                                   // 0x00C47EB0
+     CDecoderCloseReplyMailbox*& CloseReply();                // 0x00C47EC0
+     SSeekArgs& SeekArgs();                                   // 0x00C47ED0
+     SReadArgs& ReadArgs();                                   // 0x00C47EE0
+     CDecoderExitReplyMailbox*& ExitReply();                  // 0x00C47EF0
+ };
+-struct CDecoderRequestMailbox {
+-    unsigned char m_body[0x20];
+-    long ProcessMessage(void* message);                      // 0x00C48960
+-    SDecoderMessage Take();                                  // 0x00C48860
+-};
+-class CASyncDecoder { public:
+-    virtual void Run();                                      // 0x00C47F10
+-    unsigned char m_queue[0x14];                             // +0x04, PKCStaticQueue<SDecoderMessage>
+-    CDecoderRequestMailbox m_requests;                       // +0x18
+-    void* m_pThread;                                         // +0x38
++class CASyncDecoderWorker {                                  // 0x38 bytes, class table 0x012B8034 with one slot: everything but the thread
++public:
++    CASyncDecoderWorker();                                   // 0x00C485E0
++    ~CASyncDecoderWorker();                                  // 0x00C48220
++    virtual void Run();                                      // slot 0: 0x00C47F10
++    PKCStaticQueue<SDecoderMessage> m_queue;                 // +0x04
++    PKCMailbox<SDecoderMessage> m_requests;                  // +0x18
++};
++class PKCThreadManager;                                      // libpk's thread, destructor 0x00C354A0
++// 0x3C bytes. The worker is a member, not a base: neither the constructor nor the destructor stores a class table of CASyncDecoder.
++class CASyncDecoder {
++public:
++    CASyncDecoder();                                         // 0x00C48640
++    ~CASyncDecoder();                                        // 0x00C48290
+     void PostRequest(SDecoderMessage* message);              // 0x00C47F00
+-    void RequestOpen(PKCFileManager* opener, const unsigned short* name, const SBufferedReaderSegment* segment, CDecoderOpenReplyMailbox* reply);  // 0x00C484B0
++    void RequestOpen(PKCFileManager* opener, const unsigned short* name, const PKCBufferedReaderParams& segment, CDecoderOpenReplyMailbox* reply);  // 0x00C484B0
+     void RequestClose(CDecoderCloseReplyMailbox* reply);     // 0x00C48560
+-    void RequestSeek(long mode, float amount, long userData, CDecoderSeekReplyMailbox* reply);                   // 0x00C48300
+-    void RequestRead(CCodaFrame* frame, CDecoderReadReplyMailbox* reply);                   // 0x00C483A0
++    void RequestSeek(long mode, float amount, long userData, CDecoderSeekReplyMailbox* reply);   // 0x00C48300
++    void RequestRead(CCodaFrame* frame, CDecoderReadReplyMailbox* reply);   // 0x00C483A0
+     void RequestExit(CDecoderExitReplyMailbox* reply);       // 0x00C48430
++    CASyncDecoderWorker m_worker;                            // +0x00
++    void* m_pThread;                                         // +0x38, a PKCThreadManager
+ };
+ #endif

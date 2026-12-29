@@ -1,0 +1,33 @@
+--- a/libpk/CInstanceManager.h
++++ b/libpk/CInstanceManager.h
+@@ -9,7 +9,6 @@
+ #include "libpk/PKCWideString.h"
+ #include "libpk/CInstance.h"
+ class PKCFileManager;
+-struct SBufferedReaderSegment { unsigned long m_0, m_4, m_8; };
+ struct SThemeRequest {                               // 0x1C bytes
+     float         FadeIn;                            // +0x00
+     PKCWideString FileName;                          // +0x04
+@@ -20,13 +19,20 @@
+     SThemeRequest();                                 // 0x00C2D1A0; the implicit destructor is 0x00C162A0
+ };
+ struct CInstanceManager {                            // 0x340 bytes
+-    CInstanceManager(PKCFileManager* files, const SBufferedReaderSegment& segment, unsigned long frames, unsigned long frameSamples,
++    CInstanceManager(PKCFileManager* files, const PKCBufferedReaderParams& segment, unsigned long frames, unsigned long frameSamples,
+                      unsigned long primeFrames, float gain);              // 0x00C2D2F0
+     ~CInstanceManager();                                                  // 0x00C2D3B0
+     void SetScale(float scale);                                           // 0x00C2D1E0
+     void FadeOutAll(float time);                                          // 0x00C2D210
+     void Assign(float fadeTime, const SThemeRequest* request);            // 0x00C2D5E0
+-    SBufferedReaderSegment m_segment;                // +0x000
++#ifdef FABLE_RETAIL_CINSTANCEMANAGER_INSTANCES       // opt-in, declarations only: how the manager picks and starts an instance
++    void UseInstance(unsigned int index, const SThemeRequest* request);   // 0x00C2D260
++    CInstance* GetCurrentInstance();                                      // 0x00C2D2B0
++    int GetCurrentInfo(long* info174, long* info178, long* position);     // 0x00C2D420
++    void Update();                                                        // 0x00C2D490
++    CInstance* FindQuietestInstance();                                    // 0x00C2D520
++#endif
++    PKCBufferedReaderParams m_segment;               // +0x000
+     unsigned long          m_frames;                 // +0x00C
+     unsigned long          m_frameSamples;           // +0x010
+     unsigned long          m_primeFrames;            // +0x014
