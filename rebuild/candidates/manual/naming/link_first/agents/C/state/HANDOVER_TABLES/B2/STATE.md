@@ -497,3 +497,4 @@ Task and rules: `../README.md`. Brief of the two builders: `BRIEF_B2.md`. Sessio
 - 29 Dec 16:43: C_NHEAD_3 ACCEPTED (sha c557f5ab90b9fbf33d35adc3843f388d99ad5b35), its full gate runs (gates.C_NHEAD_3.log); then publish.sh and tell C.
 - 29 Dec 16:46: every README needs "- Queue subject: `land: ..`" near its end (store.sh of C): missing in C_NTEXT_7 and C_NTEXT_1, ordered in their yes files; look at it before a built kit goes to C.
 - 29 Dec 16:55: C_NCURE_17 stored and announced to A. C: standing answer (e) for measured EXPECTED_ADD lines to agree_pdb (RULES.md). C_NTEXT_7: line of 006637d0 allowed. C has a first plan for the remaining names: 2,021 addresses, kits C_ONE_nn of 110 to 150 rows; our share follows.
+- 29 Dec 16:58: C_NHEAD_3 KIT_C_NHEAD_3_GATES_PASS at bf7ddb14c0, sha c557f5ab90, in kits/C_NHEAD_3; C stores it, A lands it. Two of the 15 kits are through.
