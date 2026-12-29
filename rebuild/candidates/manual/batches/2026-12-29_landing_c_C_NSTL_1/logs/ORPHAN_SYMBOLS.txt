@@ -1,0 +1,9 @@
+??1?$vector@VCScriptThing@@@@QAE@XZ	008ac970
+??1CCutsceneCastMap@@QAE@XZ	00cdbfb0
+??1CMovieImpPointer@@QAE@XZ	006e7ab0
+??1CResourcePImp@@QAE@XZ	006e7ab0
+??ACCutsceneCastMap@@QAEAAVCScriptGameResourceObjectScriptedThingBase@@ABVCCharString@@@Z	00cd3d2e
+?AreAllThingsInVectorDead@@YI_NABUCScriptThingVector@@@Z	00cbed00
+?Destroy@?$vector@VCScriptThing@@V?$allocator@VCScriptThing@@@std@@@std@@QAEXXZ	008ac970
+?Erase@CCutsceneCastMap@@QAEXPAUnode@1@@Z	00cd344a
+?_M_erase@CCutsceneCastMap@@QAEXPAU_Rb_tree_node_base@@@Z	00cd344a

@@ -14,7 +14,7 @@
 // Callees: CCharString 0x0099EBF0 / 0x0099EAE0 / operator!=(const char*) 0x0099E960, IsActiveThreadTerminating 0x00CB7940,
 //   ~vector<CScriptThing> 0x008AC970 (some exits; others expanded with free 0x00BFEA14), ~CScriptThing 0x004AA840 (some exits;
 //   others expanded with operator delete 0x00BFE9BC), scripted-thing ctor / IsValid / Release / dtor / operator= 0x007E72A0 /
-//   0x00CD23B9 / 0x00CD2770 / 0x007E74D0 / 0x008ABD10, mymap ctor / operator[] 0x00CDBF70 / 0x00CD3D2E, its ~_Rb_tree 0x00CDBFB0 (ICF-folded; labelled ~map / ~CCutsceneCastMap),
+//   0x00CD23B9 / 0x00CD2770 / 0x007E74D0 / 0x008ABD10, mymap ctor / operator[] 0x00CDBF70 / 0x00CD3D2E, its ~map 0x00CDBFB0,
 //   movie ctor / dtor 0x006E7B60 / 0x006E7B80, RunCutsceneMacro 0x00CBFB7D (__fastcall); CScriptThing slots GetDefName (2),
 //   MsgIsHitBy (21), MsgIsHitBySpecialAbilityFrom (41), MsgIsHitByAnySpecialAbilityFrom (42), MsgHitFriendWithMeleeWeapon (47),
 //   MsgHitFriendWithRangedWeapon (49), MsgHitFriendWithBareHands (51), SetFriendsWithEverythingFlag (67).
@@ -33,6 +33,8 @@
 #define FABLE_RETAIL_BASE_OBJECT
 #define FABLE_RETAIL_CLEVELSCRIPTBASE
 #define FABLE_RETAIL_STLP_MAP
+#define FABLE_RETAIL_STLP_TREE_DTOR_DECL_ONLY
+#define FABLE_RETAIL_STLP_MAP_DTOR_DECL_ONLY
 #define FABLE_RETAIL_CQ_GUILDTRAININGSCRIPT_MAIN
 #define FABLE_RETAIL_CSCRIPTGAMERESOURCEOBJECTSCRIPTEDTHINGBASE_OUTOFLINE_CTOR
 #define FABLE_RETAIL_CSCRIPTGAMERESOURCEOBJECTSCRIPTEDTHINGBASE_OUTOFLINE_DTOR
@@ -43,6 +45,10 @@
 //   (NEQ to retail 0x00CD3D2E: retail's is size-compiled, 118 bytes); the leaf is unchanged and calls the external symbol, which the
 //   landed owner row 0x00CD3D2E defines under the same four-argument STLport spelling (NF350 respell).
 #define FABLE_RETAIL_STLP_MAP_INDEX_DECL_ONLY
+// _M_erase 0x00CD344A stays declared only, as operator[]: its home and ~pair 0x00CD27B4 below it are size-optimized code of the owner rows (NF178b).
+#define FABLE_RETAIL_STLP_TREE_MERASE_DECL_ONLY
+#define FABLE_RETAIL_CSCRIPTGAMERESOURCEOBJECTSCRIPTEDTHINGBASE_OUTOFLINE_ASSIGN   // 0x008ABD10 as in Fable.exe
+// Inline-budget: FABLE_RETAIL_CSCRIPTGAMERESOURCEOBJECTSCRIPTEDTHINGBASE_OUTOFLINE_ASSIGN (shared header) -- operator= 0x008ABD10 is declared only and called, as in Fable.exe; the object holds no copy of it
 #include "engine/EHeroAbility.h"
 #include "fable_string.h"
 #include "engine/CCountedPointer.h"

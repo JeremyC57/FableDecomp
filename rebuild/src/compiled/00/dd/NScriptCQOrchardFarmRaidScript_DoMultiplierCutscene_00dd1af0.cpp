@@ -7,116 +7,50 @@
 //   72 GetThingWithScriptName, 118 DisplayTutorial, 370, 371 FixMovieSequenceCamera, 379.
 // Layout (retail = Ego_r PDB -0x18): HeroTeam +0x78, ShownCombatMultiplierTutorial +0x89.
 // Shape: one RunCutsceneMacro call per branch (VC7.1 tail-merges them into one string ctor + call); every exit unpauses
-//   explicitly. The handle and map destructors are out of line everywhere, and the movie's implicit one is inline except
-//   on the seven returns wrapped in `#pragma inline_depth(0)`. Relocation targets checked (probe/rpair.py).
-// NScript (sweep 3): the script classes live in namespace NScript (Ego_r/FableWin name sets, e.g.
-//   ?IsHeroDressedAsLady@CV_BordelloScript@NScript@@QAE_NXZ; every CV_/CQ_ script class is spelled ...@NScript@@ and
-//   class-keyed); this row's class is now declared there (struct->class; already NScript). Same bytes.
-#include "fable_compiler.h"
-class CCharString { public:
-    void* PStringData;
-    CCharString(const char* text, long length = -1);    // 0x0099EBF0
-    ~CCharString();                                     // 0x0099EAE0
-};
-void operator delete(void* p);                          // 0x00BFE9BC (MSVCR71)
-extern "C" void* __cdecl malloc(unsigned int size);     // 0x00BFEA0E
-extern "C" void __cdecl free(void* block);              // 0x00BFEA14
-
-#include "engine/CCountedPointer.h"
-
-
-#include "engine/CBaseClass.h"                         // CBaseClass() 0x0099A2D0, ~CBaseClass 0x0099A2E0
-struct CScriptThingImp;
-// CScriptThing: the retail model from engine/CScriptThing.h (: CBaseClass, vtable 0x01238C8C, 79 slots, 0xc).
+//   explicitly. The handle and map destructors are out of line everywhere; the movie's implicit one is inline at the end and
+//   called on the seven early returns. Relocation targets checked (probe/rpair.py).
+#define FABLE_RETAIL_CCHARSTRING
 #define FABLE_RETAIL_NSCRIPT
-#include "engine/CScriptThing.h"
-
 #define FABLE_RETAIL_BASE_OBJECT
-#include "engine/CBaseObject.h"                       // : CBaseClass, vtable 0x0129A7D8 (~ slot 0, Validate slot 1)
-
-class CScriptGameResourceObjectBase : public CBaseObject { public:    // vtable 0x0126008C
-    virtual FABLE_FORCEINLINE ~CScriptGameResourceObjectBase() {}
-};
-
-struct CScriptThingImp;
-#include "engine/fable_slot_types.h"
-class CScriptGameResourceObjectScriptedThingBase : public CScriptGameResourceObjectBase { public:   // 16 bytes, vtable 0x0127094C
-    CCountedPointer<CScriptThingImp> PImp;              // +0x08
-    CScriptGameResourceObjectScriptedThingBase() {}
-    // implicit destructor (no vptr store of its own); out of line 0x007E74D0
-public:
-#define FABLE_SLOT_FIRST 1
-#define FABLE_SLOT_LAST 29
-#include "engine/CScriptGameResourceObjectScriptedThingBaseSlots.h"
-};
-
-struct CMovieImpPointer {
-    void* Data;
-    void* Info;
-    CMovieImpPointer() : Data(0), Info(0) {}
-    ~CMovieImpPointer();                                // 0x006E7AB0
-};
-
-class CScriptGameResourceObjectMovieBase : public CScriptGameResourceObjectBase { public:   // 16 bytes, vtable 0x01260EF4
-    CMovieImpPointer PImp;                              // +0x08
-    CScriptGameResourceObjectMovieBase() {}
-    // implicit destructor
-};
-
-
-// Cast map: the shared STLport 4.6 map (stlport/fable_map.h, retail branch), Ego_r.pdb spelling map<CCharString, CScriptGameResourceObjectScriptedThingBase>:
-//   ctor expanded here (as the old local model), ~map 0x00CDBFB0 and operator[] 0x00CD3D2E declared only (as 0x00D29880).
+#define FABLE_RETAIL_CCOUNTEDPOINTER_RELEASEDATA                // the copy of ReleaseData here equals 0x007E70E0
+#define FABLE_RETAIL_GRAVEYARD_SKELETON_MOVIE_CLEANUP_PASS31   // ~CCountedPointer<MovieBase> declared only: 0x006E7AB0, called out of line
 #define FABLE_RETAIL_STLP_MAP
-// The tree destructor, clear 0x00CD3699 and _M_erase 0x00CD344A are other rows' COMDATs: declaration only here (NF178b).
 #define FABLE_RETAIL_STLP_TREE_MERASE_DECL_ONLY
 #define FABLE_RETAIL_STLP_TREE_DTOR_DECL_ONLY
 #define FABLE_RETAIL_STLP_MAP_DTOR_DECL_ONLY
 #define FABLE_RETAIL_STLP_MAP_INDEX_DECL_ONLY
-#include "stlport/fable_map.h"
-void __fastcall RunCutsceneMacro(const CCharString& name, std::map<CCharString, CScriptGameResourceObjectScriptedThingBase>& cast, std::map<CCharString, bool>* flags,
-                                 std::map<CCharString, CCharString>* args, bool a5, bool a6);   // 0x00CBFB7D
-
-enum EScriptAIPriority { SCRIPT_AI_PRIORITY_NONE };
-enum ETutorialCategory { TUTORIAL_CATEGORY_COMBAT_MULTIPLIER = 9 };
-bool __fastcall IsDistanceBetweenThingsUnder(const CScriptThing& a, const CScriptThing& b, float distance);   // 0x00CBE2FF
-
-// CGameScriptInterface is the retail game-script interface from the shared headers (FABLE_RETAIL_NSCRIPT opt-in:
-//   CGameScriptInterface : CGameScriptInterfaceBase : CBaseClassNonCopyable : CBaseClass, vtable 0x01260F0C, 918 slots).
-#define FABLE_RETAIL_NSCRIPT
+#define FABLE_RETAIL_PHASE1_GUARD_PASS29                       // EScriptAIPriority.h: the five enumerators
+#define FABLE_RETAIL_TUTORIAL_CATEGORIES_PASS26
+#include "engine/EScriptAIPriority.h"
+#undef FABLE_RETAIL_PHASE1_GUARD_PASS29
+#include "fable_string.h"
+#include "engine/CCountedPointer.h"
+#include "engine/C3DVector.h"
+#include "engine/CScriptThing.h"
+#include "engine/CScriptGameResourceObjectScriptedThingBase.h"
+#include "engine/CScriptGameResourceObjectMovieBase.h"
+#include "engine/fable_script_cutscene.h"
 #include "engine/CGameScriptInterface.h"
-
-namespace NScript {
-}   // namespace NScript (CScriptBase is global in retail)
-// CScriptBase: the retail NScript model from the shared headers (FABLE_RETAIL_NSCRIPT: CScriptBase :
-//   CBaseClassNonCopyable : CBaseClass, vtable 0x012C1648, 5 slots, 0x40).
 #include "engine/CScriptBase.h"
-namespace NScript {
+#include "engine/fable_script_distance.h"
+#include "engine/ETutorialCategory.h"
+#include "engine/CQ_OrchardFarmRaidScript.h"
 
-class CQ_OrchardFarmRaidScript : public CScriptBase {
-public:
-    CGameScriptInterface* GSI;                          // +0x40
-    unsigned char         _pad44[0x34];
-    long                  HeroTeam;                     // +0x78 (retail = PDB - 0x18)
-    unsigned char         _pad7c[0xd];
-    bool                  ShownCombatMultiplierTutorial;   // +0x89
-    void DoMultiplierCutscene();
-};
-
-void CQ_OrchardFarmRaidScript::DoMultiplierCutscene()
+void NScript::CQ_OrchardFarmRaidScript::DoMultiplierCutscene()
 {
     CScriptGameResourceObjectScriptedThingBase hero;
-    GSI->StartScriptingEntity(GSI->GetHero(), hero, (EScriptAIPriority)4);
+    Game->StartScriptingEntity(Game->GetHero(), hero, SCRIPT_AI_PRIORITY_HIGHEST);
     std::map<CCharString, CScriptGameResourceObjectScriptedThingBase> cast;
     cast["HERO"] = hero;
     CScriptGameResourceObjectMovieBase movie;
     {
         CCharString sequence("");
-        GSI->StartMovieSequence(sequence, movie);
+        Game->StartMovieSequence(sequence, movie);
     }
-    CGameScriptInterface* game = GSI;
+    CGameScriptInterfaceBase* game = Game;
     game->PauseAllNonScriptedEntities(true);
-    GSI->FixMovieSequenceCamera(true);
-    if (GSI->IsRegionLoaded("GreatwoodLake") && HeroTeam == 0) {
+    Game->FixMovieSequenceCamera(true);
+    if (Game->IsRegionLoaded("GreatwoodLake") && HeroTeam == 0) {
         if (IsActiveThreadTerminating()) {
             game->PauseAllNonScriptedEntities(false);
             return;
@@ -127,7 +61,7 @@ void CQ_OrchardFarmRaidScript::DoMultiplierCutscene()
             game->PauseAllNonScriptedEntities(false);
             return;
         }
-        if (IsDistanceBetweenThingsUnder(GSI->GetThingWithScriptName("MK_OFI_GWL"), GSI->GetHero(), 20.0f)) {
+        if (IsDistanceBetweenThingsUnder(Game->GetThingWithScriptName("MK_OFI_GWL"), Game->GetHero(), 20.0f)) {
             if (IsActiveThreadTerminating()) {
                 game->PauseAllNonScriptedEntities(false);
                 return;
@@ -165,19 +99,19 @@ void CQ_OrchardFarmRaidScript::DoMultiplierCutscene()
             }
         }
     }
-    GSI->FixMovieSequenceCamera(false);
+    Game->FixMovieSequenceCamera(false);
     if (ShownCombatMultiplierTutorial == false) {
         if (IsActiveThreadTerminating()) {
             game->PauseAllNonScriptedEntities(false);
             return;
         }
-        if (GSI->DisplayTutorial(TUTORIAL_CATEGORY_COMBAT_MULTIPLIER)) {
+        if (Game->DisplayTutorial(TUTORIAL_CATEGORY_COMBAT_MULTIPLIER)) {
             if (IsActiveThreadTerminating()) {
                 game->PauseAllNonScriptedEntities(false);
                 return;
             }
-            while (!GSI->MsgIsTutorialClickedPast()) {
-                GSI->NewScriptFrame();
+            while (!Game->MsgIsTutorialClickedPast()) {
+                Game->NewScriptFrame();
                 if (IsActiveThreadTerminating()) {
                     game->PauseAllNonScriptedEntities(false);
                     return;
@@ -191,5 +125,4 @@ void CQ_OrchardFarmRaidScript::DoMultiplierCutscene()
         ShownCombatMultiplierTutorial = true;
     }
     game->PauseAllNonScriptedEntities(false);
-}
 }

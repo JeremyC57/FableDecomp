@@ -3912,7 +3912,6 @@ __CIacos	00bfeba2	0084cdf0
 ?UpperBound@CControlMap@@QBEPBUSControlEntry@@ABW4EGameAction@@@Z	00447ce0	00445cb0
 ?GetFollowers@CTCFollowed_Retail@@QAEXAAUCThingVector@@@Z	006d5850	008a80f0
 ?reserve@?$vector@VCScriptThing@@V?$allocator@VCScriptThing@@@std@@@std@@QAEXI@Z	008acd30	008a8570
-??1CMovieImpPointer@@QAE@XZ	006e7ab0	00df2d30
 ??_7CScriptGameResourceObjectMovieBase@@6B@	01260ef4	00df2d30
 ?UpdateErrorMessage@CManager@NUISystem@@QAEXM@Z	0041ce9d	0041d03c
 ?GetMainPlayerJoystickDeviceNumber@CGameJoystickManager@@QBEJXZ	0049bb40	00487aa0
@@ -4298,7 +4297,6 @@ __imp__ReadFile@20	0143fed0	0099a960
 ??1CRootPointer@@QAE@XZ	00a9a350	00aa79c0
 ?IsPerformingScriptTask@CScriptGameResourceObjectScriptedThingBase@@UBE_NXZ	007e7450	00cdfb00
 ?Destroy@CScriptGameResourceObjectScriptedThingBase@@QAEXXZ	007e74d0	00dc8c80
-?Erase@CCutsceneCastMap@@QAEXPAUnode@1@@Z	00cd344a	00f01480
 ?GlobalConsolePlayCutscene@@3_NA	0143e8fc	00f01480
 __imp__waveOutOpen@24	014404b8	00c5d7f0
 __imp__waveOutPrepareHeader@12	01440484	00c5d7f0
@@ -4425,7 +4423,6 @@ __imp__waveOutPrepareHeader@12	01440484	00c5d7f0
 ?PhaseOne@CQ_WizardBattleScript@NScript@@QAEXXZ	00e1cfd0	00e1c0f0
 ?PhaseTwo@CQ_WizardBattleScript@NScript@@QAEXXZ	00e1c580	00e1c0f0
 ?WatchForLeaving@CQ_WizardBattleScript@NScript@@QAEXXZ	00e1c4d0	00e1c0f0
-?_M_erase@CCutsceneCastMap@@QAEXPAU_Rb_tree_node_base@@@Z	00cd344a	00e1cd40
 ?DeclareGossipCategories@CV_ExposeMayorScript@NScript@@QAEXXZ	00e76040	00e75ba0
 ?DoMission@CV_ExposeMayorScript@NScript@@QAEXXZ	00e7a410	00e75ba0
 ?PreventConflictWithTCE@CV_ExposeMayorScript@NScript@@QAEXXZ	00e75ef0	00e75ba0
@@ -9707,7 +9704,6 @@ __imp__MultiByteToWideChar@24	0143fe74	00a10800
 ?AreAllThingsInVectorDead@@YI_NABV?$vector@VCScriptThing@@V?$allocator@VCScriptThing@@@std@@@std@@@Z	00cbed00	00d91740
 ?FindFurthestSpawnPoint@CQ_MinionCampScript@NScript@@QAE_NABU?$list@VCScriptThing@@@@AAPBVCScriptThing@@AAM@Z	00da0d90	00da0c40
 ?GetRandomSpawnPoint@CQ_MinionCampScript@NScript@@QAEXABU?$list@VCScriptThing@@@@AAVCScriptThing@@@Z	00da0e40	00da0c40
-??1?$vector@VCScriptThing@@@@QAE@XZ	008ac970	00e05360
 ?IsDistanceFromThingToPositionUnder@@YI_NABVCScriptThing@@ABVC3DVector@@M@Z	00cbe4b7	00dbff80
 ??_7?$CEntityScriptBinding@VCQ_SummoningTheShipScript@NScript@@@@6B@	012de194	00df13a0
 ?Alloc@CFireHeart@CQ_SummoningTheShipScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	00df2e90	00df13a0
@@ -9730,7 +9726,6 @@ __imp__MultiByteToWideChar@24	0143fe74	00a10800
 ?Alloc@CTraderToEscort@CQR_EscortTraderScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	00e1e7a0	00e1e110
 ?StopFollowingThing@CScriptGameResourceObjectScriptedThingBase@@UAEXABVCScriptThing@@@Z	007e7330	00e1ee30
 ??4CScriptGameResourceObjectScriptedThingBase@@QAEAAV0@ABV0@@Z	008abd10	00e292c0
-??ACCutsceneCastMap@@QAEAAVCScriptGameResourceObjectScriptedThingBase@@ABVCCharString@@@Z	00cd3d2e	00e12f20
 ?AskForBook@CBS_Teacher@@QAE_NJVCCharString@@@Z	00e55ce0	00e57530
 ??8CScriptThing@@QBE_NABV0@@Z	008aae20	00e6b400
 ??_7?$CEntityScriptBinding@VCV_ExposeMayorScript@NScript@@@@6B@	012e97dc	00e75ba0
@@ -18906,7 +18901,6 @@ _g_emptyWideStringData	0129a8e0	0099bdb0
 ?Speak@CScriptGameResourceObjectScriptedThingBase@@UAEXABVCScriptThing@@PBDW4ETextGroupSelectionMethod@@_N33@Z	007e7390	00d02b80
 ??_7CQ_MinionClifftopChaseScript@NScript@@6B@	012d7158	00da30b0
 ??_7CQ_WizardBattleScript@NScript@@6B@	012e0f54	00e1a800
-??1CResourcePImp@@QAE@XZ	006e7ab0	00e2a320
 ?PlayCutscene@CQS_ScytheInfoScript@NScript@@QAEXVCCharString@@_N@Z	00e2a900	00e2a320
 ??_7CV_BordelloScript@NScript@@6B@	012e38b0	00e398f0
 ??_7CV_BookCollectingScript@NScript@@6B@	012e5efc	00e54310
@@ -21258,7 +21252,6 @@ _UseCardBaseInput	01383c3f	007d6870
 ?InitialiseVariables@CQ_ArenaScript@NScript@@QAEXXZ	00f25840	00f0fb70
 ?PlayWave@CQ_ArenaScript@NScript@@QAEXXZ	00f1eed0	00f0fb70
 ?WatchForTermination@CQ_ArenaScript@NScript@@QAEXXZ	00f14300	00f0fb70
-??1?$_Rb_tree@VCCharString@@U?$pair@$$CBVCCharString@@VCScriptGameResourceObjectScriptedThingBase@@@std@@U?$_Select1st@U?$pair@$$CBVCCharString@@VCScriptGameResourceObjectScriptedThingBase@@@std@@@3@U?$less@VCCharString@@@3@V?$allocator@U?$pair@$$CBVCCharString@@VCScriptGameResourceObjectScriptedThingBase@@@std@@@3@@std@@QAE@XZ	00cdbfb0	00d45060
 ??$find@W4ECategory@CHeroLogBookEntry@CHeroLogBook@@@?$_Rb_tree@W4ECategory@CHeroLogBookEntry@CHeroLogBook@@U?$pair@$$CBW4ECategory@CHeroLogBookEntry@CHeroLogBook@@PAVCComponent@NUISystem@@@std@@U?$_Select1st@U?$pair@$$CBW4ECategory@CHeroLogBookEntry@CHeroLogBook@@PAVCComponent@NUISystem@@@std@@@5@U?$less@W4ECategory@CHeroLogBookEntry@CHeroLogBook@@@5@V?$allocator@U?$pair@$$CBW4ECategory@CHeroLogBookEntry@CHeroLogBook@@PAVCComponent@NUISystem@@@std@@@5@@std@@QAE?AU?$_Rb_tree_iterator@U?$pair@$$CBW4ECategory@CHeroLogBookEntry@CHeroLogBook@@PAVCComponent@NUISystem@@@std@@U?$_Nonconst_traits@U?$pair@$$CBW4ECategory@CHeroLogBookEntry@CHeroLogBook@@PAVCComponent@NUISystem@@@std@@@2@@1@ABW4ECategory@CHeroLogBookEntry@CHeroLogBook@@@Z	00615820	006096e0
 ?GetMenuEntryFromCategoryPC@CTCInventoryMap@@IAEPAVCComponent@NUISystem@@W4ECategory@CHeroLogBookEntry@CHeroLogBook@@PAV23@@Z	005fac20	006096e0
 ??_7?$CSpawnedFunc1@VCV_BeardyBaldyScript@NScript@@VCScriptThing@@@@6B@	012e5e70	00e50fd0
@@ -28005,8 +27998,7 @@ __imp__GetCurrentDirectoryA@8	0143fd78	0099e260
 ?gIME@@3VCIME@NUISystem@@A	013b7cd8	012288b0
 ??1?$_List_base@PAVLSocket@LHNetworkLib@@V?$allocator@PAVLSocket@LHNetworkLib@@@std@@@std@@QAE@XZ	008f9f50	0122a200
 ?ImpSetEntityAsAllyOfThing@CGameScriptInterface@@ABEXABVCScriptThing@@0_N@Z	0089c100	008a7ec0
-??1CScriptThingVector@@QAE@XZ	008ac970	00d1cac0
-?AreAllThingsInVectorDead@@YI_NABUCScriptThingVector@@@Z	00cbed00	00def3b0
+??1CScriptThingVector@@QAE@XZ	008ac970	0089a6e0
 ?IsDistanceFromThingToPositionOver@@YI_NABVCScriptThing@@ABVC3DVector@@M@Z	00cbe45c	00d701c0
 ?ClearCommands@CScriptGameResourceObjectScriptedThingBase@@UAEXXZ	007e7360	00d71b30
 ?GetBestPatrolTaskForThing@CTCVillage@@QAEPAVCVillageTaskPatrol@@ABVCThing@@@Z	00658e90	0093f3c0
@@ -35928,7 +35920,6 @@ _POINT_CALL_FRIEND_DISTANCE	013bc3ac	009866c0
 ??1CAIStateGroup_HoverHornetQueen@@UAE@XZ	00903383	00903367
 ??1CChunkedFile@@UAE@XZ	00aa7df0	00a9a730
 ??1CCreatureAction_PlayAnimation@@QAE@XZ	00693ef0	00948d40
-??1CCutsceneCastMap@@QAE@XZ	00cdbfb0	00e12f20
 ??1CDisplayEngine@@UAE@XZ	004354c0	00437070
 ??1CDisplayManager@@UAE@XZ	009c01c0	009c30b0
 ??1CEngineInit@@QAE@XZ	0042f7c1	0042e204
@@ -36689,7 +36680,6 @@ _POINT_CALL_FRIEND_DISTANCE	013bc3ac	009866c0
 ?DeleteData@?$CCountedPointer@VCParticleEmitterDatabase@NParticleEngine@@@@SIXPAX@Z	00aecca0	00aeccc0
 ?DeleteData@?$CCountedPointer@VCRandomAppearanceMorph@@@@SIXPAX@Z	00676720	00676840
 ?DeleteOcclusionGroup@CEngineSceneGridCell@@AAEXW4EEngineOcclusionLayer@@_N@Z	00b92450	00b92950
-?Destroy@?$vector@VCScriptThing@@V?$allocator@VCScriptThing@@@std@@@std@@QAEXXZ	008ac970	00d19af0
 ?Detach_00451b4b@CTCCarryable@@QAEXI@Z	00451b4b	009f9a50
 ?Detach_004ae490@CTCCarryable@@QAEXI@Z	004ae490	004ae550
 ?Detach_00569a80@CTCCarryable@@QAEXI@Z	00569a80	00569df0

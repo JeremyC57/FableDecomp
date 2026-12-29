@@ -6,149 +6,64 @@
 // Retail: Fable.exe (TLC, VC7.1) @ 0x00E2A320, 1503 bytes (+ int3 padding), plain `ret`; entity-script vtable slot 1 (Main).
 // Literals "HUD_ORB_QUEST_CORE" 0x01258AB0, "MK_OW_SCYTHE3" 0x012C7D28, "" 0x0122D70E, "SCYTHE" 0x012CC544,
 //   "CS_ORACLE_AWAKENS" 0x012E2414, "SCRIPT_NAME_HERO" 0x0125D1C8, "TEXT_QST_B03_SCYTHE_ON_HIT_RETURNED" 0x012E23F0.
-// Callees: CScriptThing copy 0x004ABE90 / dtor 0x004AA840, ~CIsThingAlive 0x00E241B0, RegisterFilter 0x00F35B10,
-//   IsActiveThreadTerminating 0x00F35B30, CBaseIntelligentPointer 0x0099A380 / 0x0099A430, handle IsValid 0x00CD23B9 /
+// Callees: CScriptThing copy 0x004ABE90 / dtor 0x004AA840, ~CIsThingAlive 0x00E241B0, SetPredicate 0x00F35B10,
+//   IsActiveThreadTerminating 0x00F35B30, CBaseObject 0x0099A380 / 0x0099A430, handle IsValid 0x00CD23B9 /
 //   Release 0x00CD2770 / GetScriptThing 0x007E7490 / Speak 0x007E7390 / IsPerformingScriptTask 0x007E7450 / operator=
 //   0x008ABD10 / dtor 0x007E74D0, movie handle dtor 0x006E7B80 (counted-pointer member dtor 0x006E7AB0), CTimer dtor 0x00CD4470,
 //   cast map operator[] 0x00CD3D2E, CQS_ScytheInfoScript::PlayCutscene 0x00E2A900, IsDistanceBetweenThingsUnder 0x00CBE2FF;
-//   GameCalls slots 7, 8, 70, 72, 87-90 timers (through pDSTGame 0x0143E8F8), 108, 264, 350, 352, 370, 379, 475, 599.
+//   CGameScriptInterface slots 7, 8, 70, 72, 87-90 timers (through pDSTGame 0x0143E8F8), 108, 264, 350, 352, 370, 379, 475, 599.
 // Layout: CEntityScriptBase {vptr, Game +4, Me +8}, ParentClass +0x14 (CQS_ScytheInfoScript: oracle-awakened flag +0x48,
 //   cutscene cast map +0x58).
 // Shape: the CEndScythe (0x00D79D50) handle model; __forceinline CTimer ctor/dtor/accessors keep the timer index in ebp (home
-//   slot) across the loop, inline_depth(0) in the hit block keeps the movie and CTimer destructors out of line there as retail does,
-//   and the main loop is `for (;;) { if (IsActiveThreadTerminating()) return; ... }` so the loop exit keeps its own ~CTimer copy.
+//   slot) across the loop, inline_depth(0) at the two returns of the hit block keeps the movie and CTimer destructors out of line there as retail does,
+//   and the main loop is `for (;; Game->NewScriptFrame())` under the `for` macro, with a second check behind it; no region is needed at the end of the hit block.
 // Naming wave 35: identity reg 00e29bcc "ScytheNearOracle" in 00e29b20; Alloc 00e2a020; vtable 012e23b8 slot 1; PDB ?Main@CScytheNearOracle@CQS_ScytheInfoScript@NScript@@; refs=1; Anniversary RTTI agrees (confirmed); was under-qualified CScytheNearOracle::Main (wave3/labels_alloc.tsv); PDB ?Main@CScytheNearOracle@CQS_ScytheInfoScript@NScript@@EAEXXZ in Ego_r.pdb / FableWin.pdb.
 //   Was `?Main@CScytheNearOracle@@QAEXXZ`; this source now defines the PDB member (outer stand-in CQS_ScytheInfoScript moved into NScript); same bytes.
-#include "fable_compiler.h"
-namespace NScript { class CPredicateBase; }
-class CCharString { public:
-    void* PStringData;
-    CCharString(const char* text, long length = -1);   // 0x0099EBF0
-    ~CCharString();                                    // 0x0099EAE0
-};
-void operator delete(void* p);                          // 0x00BFE9BC (MSVCR71)
-class C3DVector;
-struct CScriptThingImpl;
-struct CBase {                                          // vtable 0x01231710
-    CBase() { }
-    virtual ~CBase();                                   // 0x0099A2E0
-};
-class CScriptThing : public CBase { public:
-    virtual void s001() const; virtual void s002() const; virtual void s003() const; virtual void s004() const; virtual void s005() const; virtual void s006() const; virtual void s007() const; virtual void s008() const; virtual void s009() const; virtual void s010() const;
-    virtual void s011() const; virtual void s012() const; virtual void s013() const; virtual void s014() const; virtual void s015() const; virtual void s016() const; virtual void s017() const; virtual void s018() const; virtual void s019() const; virtual void s020() const;
-    virtual bool MsgIsHitBy(const CCharString& name) const;   // slot 21 (+0x54)
-    virtual void s022() const; virtual void s023() const; virtual void s024() const; virtual void s025() const; virtual void s026() const; virtual void s027() const; virtual void s028() const; virtual void s029() const; virtual void s030() const; virtual void s031() const;
-    virtual void s032() const; virtual void s033() const; virtual void s034() const; virtual void s035() const; virtual void s036() const; virtual void s037() const; virtual void s038() const; virtual void s039() const; virtual void s040() const;
-    virtual bool MsgIsHitBySpecialAbilityFrom(long ability, const CCharString& name) const;   // slot 41 (+0xa4)
-    virtual bool MsgIsHitByAnySpecialAbilityFrom(const CCharString& name) const;   // slot 42 (+0xa8)
-    void* PImpData;                                     // +0x04
-    void* PImpInfo;                                     // +0x08
-    CScriptThing(const CScriptThing& other);            // 0x004ABE90
-    virtual ~CScriptThing();                                    // 0x004AA840
-};
+// Model: the local classes are replaced by the shared headers; the members are MissionSucceeded +0x48 and cs_chars +0x58 (Ego_r.pdb). ~CCountedPointer<MovieBase> 0x006E7AB0 is declared only: Fable.exe calls it here.
+// Inline-budget: FABLE_FORCEINLINE on the four CTimer members -- the timer index stays in ebp as in Fable.exe (with the header's plain inline bodies 1437 v 1503 bytes); #pragma inline_depth(0) at the two returns of the hit block (without either of them Main differs).
+#define FABLE_RETAIL_CCHARSTRING
 #define FABLE_RETAIL_NSCRIPT
-#include "engine/CPredicateBase.h"
-#undef FABLE_RETAIL_NSCRIPT
-namespace NScript {
-class CIsThingAlive : public NScript::CPredicateBase { public:                                  // vtable 0x012C32F0
-    CScriptThing m_thing;                               // +0x04
-    CIsThingAlive(const CScriptThing& thing) : m_thing(thing) { }
-    virtual bool operator()() const;
-    virtual CPredicateBase* Clone() const;
-    virtual ~CIsThingAlive();                                   // 0x00E241B0
-};
-}
-using NScript::CIsThingAlive;
-enum EScriptAIPriority { SCRIPT_AI_PRIORITY_NONE };
-enum ETextGroupSelectionMethod { TEXT_GROUP_SELECTION_RANDOM };
 #define FABLE_RETAIL_BASE_OBJECT
-#include "engine/CBaseObject.h"                       // : CBaseClass, vtable 0x0129A7D8 (~ slot 0, Validate slot 1)
-class CScriptGameResourceObjectBase : public CBaseObject { public:   // vtable 0x0126008C
-    CScriptGameResourceObjectBase() { }
-    FABLE_FORCEINLINE ~CScriptGameResourceObjectBase() { }
-};
-struct CResourcePImp {                                  // the handles' counted implementation pointer
-    void* Data;
-    void* Info;
-    CResourcePImp() : Data(0), Info(0) { }
-    ~CResourcePImp();                                   // 0x006E7AB0
-};
-#include "engine/fable_slot_types.h"
-class CScriptGameResourceObjectScriptedThingBase : public CScriptGameResourceObjectBase { public:   // vtable 0x0127094C, 0x10 bytes
-    void* PImpData;                                     // +0x08
-    void* PImpInfo;                                     // +0x0c
-    CScriptGameResourceObjectScriptedThingBase() { PImpData = 0; PImpInfo = 0; }
-    ~CScriptGameResourceObjectScriptedThingBase();      // 0x007E74D0
-    CScriptGameResourceObjectScriptedThingBase& operator=(const CScriptGameResourceObjectScriptedThingBase& other);   // 0x008ABD10
-    bool IsValid() const;                                 // 0x00CD23B9
-    void Release();                                     // 0x00CD2770
-#define FABLE_SLOT_FIRST 1
-#define FABLE_SLOT_LAST 29
-#include "engine/CScriptGameResourceObjectScriptedThingBaseSlots.h"
-
-public:
-};
-class CScriptGameResourceObjectMovieBase : public CScriptGameResourceObjectBase { public:   // vtable 0x01260EF4, 0x10 bytes
-    CResourcePImp PImp;                                 // +0x08
-    CScriptGameResourceObjectMovieBase() { }
-    // implicit destructor; out-of-line copy 0x006E7B80
-};
-// CGameScriptInterface is the retail game-script interface from the shared headers (FABLE_RETAIL_NSCRIPT opt-in:
-//   CGameScriptInterface : CGameScriptInterfaceBase : CBaseClassNonCopyable : CBaseClass, vtable 0x01260F0C, 918 slots).
-#define FABLE_RETAIL_NSCRIPT
-#include "engine/CGameScriptInterface.h"
-extern CGameScriptInterfaceBase* pDSTGame;   // 0x0143E8F8 ?pDSTGame@@3PAVCGameScriptInterfaceBase@@A (ESTABLISHED_SPELLINGS: the SetDSTGame writer)
-// CTimer: the retail model from engine/CTimer.h (Ego_r.pdb CTimer {long TimerIndex}, 0x4; the setter is the retail
-//   operator=(long), Ego_r 0x00CCE720). Bodies the row expands inline follow the include.
+#define FABLE_RETAIL_CCOUNTEDPOINTER_RELEASEDATA
+#define FABLE_RETAIL_SCYTHE_INFO_CUTSCENE_MEMBER_PASS32
+// The cast map is the retail STLport 4.6 map<CCharString, CScriptGameResourceObjectScriptedThingBase> (Ego_r.pdb cs_chars; 12 bytes) from the shared header.
+// Fidelity: scaffolding, not retail (declared only): FABLE_RETAIL_STLP_TREE_MERASE_DECL_ONLY and _MAP_INDEX_DECL_ONLY leave the cast map's _M_erase and operator[] declared but not
+//   defined, so this file refers to the owner rows 0x00CD344A and 0x00CD3D2E instead of writing its own pick-any copies (NF354; brief NF352: every such use is marked).
+#define FABLE_RETAIL_STLP_MAP
+#define FABLE_RETAIL_STLP_MAP_INDEX_DECL_ONLY
+#define FABLE_RETAIL_STLP_TREE_MERASE_DECL_ONLY
+#define FABLE_RETAIL_PHASE1_GUARD_PASS29                       // EScriptAIPriority.h: the five enumerators
+#include "engine/EScriptAIPriority.h"
+#undef FABLE_RETAIL_PHASE1_GUARD_PASS29
+#include "fable_string.h"
+#include "engine/CCountedPointer.h"
+#include "engine/C3DVector.h"
+#include "engine/CScriptThing.h"
+#include "engine/CIsThingAlive.h"
+#include "engine/CGameScriptInterfaceBase.h"
+#include "engine/CEntityScriptBase.h"
+#include "engine/CScriptGameResourceObjectScriptedThingBase.h"
 #include "engine/CTimer.h"
+extern CGameScriptInterfaceBase* pDSTGame;   // 0x0143E8F8
 FABLE_FORCEINLINE CTimer::CTimer() { TimerIndex = pDSTGame->RegisterTimer(); }
 FABLE_FORCEINLINE CTimer::~CTimer() { pDSTGame->DeregisterTimer(TimerIndex); }
 FABLE_FORCEINLINE CTimer& CTimer::operator=(long time) { pDSTGame->SetTimer(TimerIndex, time); return *this; }
 FABLE_FORCEINLINE long CTimer::GetTime() const { return pDSTGame->GetTimer(TimerIndex); }
-bool __fastcall IsDistanceBetweenThingsUnder(const CScriptThing& a, const CScriptThing& b, float distance);   // 0x00CBE2FF
-// The cast map is the retail STLport 4.6 map<CCharString, CScriptGameResourceObjectScriptedThingBase> (Ego_r.pdb cs_chars; 12 bytes)
-//   from the shared header; its operator[] is the out-of-line COMDAT 0x00CD3D2E, declared only here (NF354: was the stand-in
-//   struct CCutsceneCastMap, same bytes).
-// Fidelity: scaffolding, not retail: FABLE_RETAIL_STLP_MAP_INDEX_DECL_ONLY declares operator[] without its body so the TU emits no
-//   copy of it; the reference resolves to the landed owner 0x00CD3D2E (NF354; brief NF352 coordinator ruling: every MAP_INDEX_DECL_ONLY use is marked).
-#define FABLE_RETAIL_STLP_MAP
-#define FABLE_RETAIL_STLP_MAP_INDEX_DECL_ONLY
-#include "stlport/fable_map.h"
-namespace NScript {
-class CQS_ScytheInfoScript {
-public:
-    unsigned char _pad00[0x48];
-    bool OracleAwakened;                                // +0x48
-    unsigned char _pad49[0x58 - 0x49];
-    std::map<CCharString, CScriptGameResourceObjectScriptedThingBase> Cast;   // +0x58
-    void PlayCutscene(CCharString name, bool a);        // 0x00E2A900
-public:
-    class CScytheNearOracle;         // the entity class below (naming wave 35)
-};
-}
-using NScript::CQS_ScytheInfoScript;
-class CEntityScriptBase { public:
-    virtual void e00();
-    CGameScriptInterface* Game;                         // +0x04
-    CScriptThing          Me;                           // +0x08
-    bool IsActiveThreadTerminating() const;             // 0x00F35B30
-public:
-    void SetPredicate(const NScript::CPredicateBase&);   // 0x00F35B10
-};
-namespace NScript {
-class CQS_ScytheInfoScript::CScytheNearOracle : public CEntityScriptBase {
-public:
-    CQS_ScytheInfoScript* ParentClass;                  // +0x14
-    void*                 PMasterData;                  // +0x18
-private:
-    virtual void Main();                          // PDB ?Main@CScytheNearOracle@CQS_ScytheInfoScript@NScript@@EAEXXZ
-};
-}
+#define FABLE_RETAIL_SCYTHE_INFO_PASS30       // the full class; behind engine/CTimer.h, whose plain inline timer bodies it would switch on
+#include "engine/CQS_ScytheInfoScript.h"
+#include "engine/fable_script_distance.h"
+class CScriptGameResourceObjectMovieBase;
+template <> CCountedPointer<CScriptGameResourceObjectMovieBase>::~CCountedPointer();   // 0x006E7AB0
+#include "engine/CScriptGameResourceObjectMovieBase.h"
+#include "engine/ETextGroupSelectionMethod.h"
+#include "engine/EHeroAbility.h"
+inline NScript::CIsThingAlive::CIsThingAlive(const CScriptThing& thing) : Thing(thing) { }
 
+#define for if (0) {} else for   // the script units of FableWin.exe are built with it
 void NScript::CQS_ScytheInfoScript::CScytheNearOracle::Main()
 {
     {
-        CIsThingAlive filter(Me);
+        NScript::CIsThingAlive filter(Me);
         SetPredicate(filter);
     }
     Game->NewScriptFrame();
@@ -157,7 +72,7 @@ void NScript::CQS_ScytheInfoScript::CScytheNearOracle::Main()
     CScriptGameResourceObjectScriptedThingBase face;
     if (face.IsValid())
         face.Release();
-    while (!Game->StartScriptingEntity(Me, face, (EScriptAIPriority)4)) {
+    while (!Game->StartScriptingEntity(Me, face, SCRIPT_AI_PRIORITY_HIGHEST)) {
         Game->NewScriptFrame();
         if (IsActiveThreadTerminating())
             return;
@@ -167,7 +82,7 @@ void NScript::CQS_ScytheInfoScript::CScytheNearOracle::Main()
     Game->MiniMapAddMarker(Me, "HUD_ORB_QUEST_CORE");
     Game->EntitySetFacingAngleTowardsThing(Me, Game->GetThingWithScriptName("MK_OW_SCYTHE3"), false);
     CTimer timer;
-    for (;;) {
+    for (;; Game->NewScriptFrame()) {
         if (IsActiveThreadTerminating())
             return;
         if (IsDistanceBetweenThingsUnder(Me, Game->GetHero(), 20.0f) && timer.GetTime() == 0) {
@@ -181,24 +96,24 @@ void NScript::CQS_ScytheInfoScript::CScytheNearOracle::Main()
                 return;
             CScriptGameResourceObjectMovieBase movie;
             Game->StartMovieSequence("", movie);
-            CGameScriptInterface* game = Game;
+            CGameScriptInterfaceBase* game = Game;
             game->PauseAllNonScriptedEntities(true);
             Game->MiniMapRemoveMarker(Me);
-            ParentClass->Cast["SCYTHE"] = face;
-            ParentClass->PlayCutscene("CS_ORACLE_AWAKENS", false);
-            ParentClass->OracleAwakened = true;
+            ParentClass.cs_chars["SCYTHE"] = face;
+            ParentClass.PlayCutscene("CS_ORACLE_AWAKENS", false);
+            ParentClass.MissionSucceeded = true;
             Game->RemoveThing(Me, false, true);
             game->PauseAllNonScriptedEntities(false);
         }
-        if (Me.MsgIsHitBy("SCRIPT_NAME_HERO") || (Me.MsgIsHitByAnySpecialAbilityFrom("SCRIPT_NAME_HERO") && !Me.MsgIsHitBySpecialAbilityFrom(14, "SCRIPT_NAME_HERO"))) {
+        if (Me.MsgIsHitBy("SCRIPT_NAME_HERO") || (Me.MsgIsHitByAnySpecialAbilityFrom("SCRIPT_NAME_HERO") && !Me.MsgIsHitBySpecialAbilityFrom(HERO_ABILITY_HEAL_LIFE_SPELL, "SCRIPT_NAME_HERO"))) {
             if (IsActiveThreadTerminating())
                 return;
             CScriptGameResourceObjectMovieBase movie;
             Game->StartMovieSequence("", movie);
-            CGameScriptInterface* game = Game;
+            CGameScriptInterfaceBase* game = Game;
             game->PauseAllNonScriptedEntities(true);
             if (Game->GetHealth(face.GetScriptThing()) > 0.0f) {
-                face.Speak(Game->GetHero(), "TEXT_QST_B03_SCYTHE_ON_HIT_RETURNED", (ETextGroupSelectionMethod)2, false, true, false);
+                face.Speak(Game->GetHero(), "TEXT_QST_B03_SCYTHE_ON_HIT_RETURNED", GROUP_SELECT_RANDOM_NO_REPEAT, false, true, false);
                 while (face.IsPerformingScriptTask()) {
                     Game->NewScriptFrame();
                     if (IsActiveThreadTerminating()) {
@@ -218,9 +133,9 @@ void NScript::CQS_ScytheInfoScript::CScytheNearOracle::Main()
             Game->EntitySetThingAsAllyOfThing(Me, Game->GetHero());
             Game->EntitySetThingAsAllyOfThing(Game->GetHero(), Me);
             game->PauseAllNonScriptedEntities(false);
-#pragma inline_depth(0)
         }
-#pragma inline_depth()
-        Game->NewScriptFrame();
     }
+    if (IsActiveThreadTerminating())
+        return;
 }
+#undef for

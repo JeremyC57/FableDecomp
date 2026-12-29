@@ -3,93 +3,34 @@
 // Retail: Fable.exe (TLC, VC7.1) @ 0x00d1c9e0, 214 bytes, thiscall, plain `ret`.
 // Identity (proven): its only reference is the functor store at 0x00D1B958 (thread "WatchForLeaderGruntsKilled"), the spawned-function registration of that thread name; Ego_r.pdb ?WatchForLeaderGruntsKilled@CQ_BountyHuntScript@NScript@@QAEXXZ; the flag it sets is Ego_r.pdb CQ_BountyHuntScript::AllLeaderGruntsKilled (PDB +0x73, retail +0x5f with the script base 0x14 smaller).
 // Callees: CScriptBase::IsActiveThreadTerminating 0x00CB7940, CCharString(const char*, long) 0x0099EBF0 / ~CCharString
-//   0x0099EAE0, AreAllThingsInVectorDead (__fastcall) 0x00CBED00, vector<CScriptThing>::~vector 0x008AC970 (the out-of-line
-//   copy at the normal end), CScriptThing's virtual destructor (slot 0) and free 0x00BFEA14 in the inlined copy; through the
-//   game script interface (+0x40): GetAllThingsWithScriptName (slot 75, +0x12c), NewScriptFrame (slot 7, +0x1c).
+//   0x0099EAE0, AreAllThingsInVectorDead (__fastcall) 0x00CBED00, std::vector<CScriptThing>::~vector 0x008AC970 (called at the
+//   normal end), CScriptThing's virtual destructor (slot 0) and free 0x00BFEA14 where the vector's destructor is expanded; through
+//   the game script interface (Game +0x40): GetAllThingsWithScriptName (slot 75, +0x12c), NewScriptFrame (slot 7, +0x1c).
 //   Literal "BH_GangGruntSpawn" 0x012CA46C.
-// Shape (family L140 = the landed WatchForAcolyteExit 0x00EDD060's model): retail expands the local vector's destructor at
-//   the wait loop's terminating return and calls the out-of-line copy at the normal end; the lane calls the out-of-line
-//   copy at every site, so the destruction is written per exit (a __forceinline copy of the STLport ~vector body at the
-//   return, the out-of-line ~vector at the end, written in both arms of the final terminating test so VC7.1 tail-merges
-//   the call and hoists its `lea ecx` above the branch), as in the landed twin.
-#include "fable_compiler.h"
-class CCharString {
-public:
-    void* PStringData;
-    CCharString(const char* text, long length = -1);   // 0x0099EBF0
-    ~CCharString();                                    // 0x0099EAE0
-};
-extern "C" void free(void* p);                         // 0x00BFEA14 (MSVCR71)
-
-class CCPPointerInfo;
-
-#include "engine/CBaseClass.h"                         // CBaseClass() 0x0099A2D0, ~CBaseClass 0x0099A2E0
-
+// Shape: the vector is a plain local of the shared std::vector. The compiler itself expands ~vector at the return inside the wait loop
+//   and calls 0x008AC970 at the end; no inline control is needed.
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_NSCRIPT
+#define FABLE_RETAIL_CQ_BOUNTYHUNTSCRIPT_GANGLEADER
+#include "fable_string.h"
+#include "stlport/fable_containers.h"
 #include "engine/CCountedPointer.h"
-// CScriptThing: the retail model from engine/CScriptThing.h (: CBaseClass, vtable 0x01238C8C, 79 slots, 0xc).
-#define FABLE_RETAIL_NSCRIPT
 #include "engine/CScriptThing.h"
+#include "engine/CGameScriptInterfaceBase.h"
+#include "engine/CQ_BountyHuntScript.h"
 
-template <class T> inline void _Destroy(T* first, T* last)
-{
-    for (; first != last; ++first)
-        first->~T();
-}
-
-namespace std {
-template <class T> class allocator;
-template <class T, class A = allocator<T> > class vector {
-public:                     // STLport vector (retail 12 bytes), malloc_alloc storage
-    T* _M_start;
-    T* _M_finish;
-    T* _M_end_of_storage;
-    vector() : _M_start(0), _M_finish(0), _M_end_of_storage(0) { }
-    void Destroy();                                    // ~vector, out of line: 0x008AC970
-    FABLE_FORCEINLINE void DestroyInline()                 // the same body, expanded once (VC's inline-once band)
-    {
-        _Destroy(_M_start, _M_finish);
-        if (_M_start)
-            free(_M_start);
-    }
-};
-}
-using std::vector;
-bool __fastcall AreAllThingsInVectorDead(const vector<CScriptThing>& things);   // 0x00CBED00
-
-// CGameScriptInterface is the retail game-script interface from the shared headers (FABLE_RETAIL_NSCRIPT opt-in:
-//   CGameScriptInterface : CGameScriptInterfaceBase : CBaseClassNonCopyable : CBaseClass, vtable 0x01260F0C, 918 slots).
-#define FABLE_RETAIL_NSCRIPT
-#include "engine/CGameScriptInterface.h"
-
-// CScriptBase: the retail NScript model from the shared headers (FABLE_RETAIL_NSCRIPT: CScriptBase :
-//   CBaseClassNonCopyable : CBaseClass, vtable 0x012C1648, 5 slots, 0x40).
-#include "engine/CScriptBase.h"
-
-namespace NScript {
-class CQ_BountyHuntScript : public CScriptBase {
-public:
-    CGameScriptInterface* m_pInterface;              // +0x40
-    unsigned char         _pad44[0x5f - 0x44];
-    bool                  AllLeaderGruntsKilled;              // +0x5f
-    void WatchForLeaderGruntsKilled();
-};
-} // namespace NScript
+bool FABLE_FASTCALL AreAllThingsInVectorDead(const std::vector<CScriptThing>& things);   // 0x00CBED00
 
 void NScript::CQ_BountyHuntScript::WatchForLeaderGruntsKilled()
 {
-    vector<CScriptThing> things;
-    m_pInterface->GetAllThingsWithScriptName("BH_GangGruntSpawn", things);
+    std::vector<CScriptThing> things;
+    Game->GetAllThingsWithScriptName("BH_GangGruntSpawn", things);
     while (!AreAllThingsInVectorDead(things)) {
-        m_pInterface->NewScriptFrame();
-        if (IsActiveThreadTerminating()) {
-            things.DestroyInline();
+        Game->NewScriptFrame();
+        if (IsActiveThreadTerminating())
             return;
-        }
     }
-    if (IsActiveThreadTerminating()) {
-        things.Destroy();
+    if (IsActiveThreadTerminating())
         return;
-    }
     AllLeaderGruntsKilled = true;
-    things.Destroy();
 }

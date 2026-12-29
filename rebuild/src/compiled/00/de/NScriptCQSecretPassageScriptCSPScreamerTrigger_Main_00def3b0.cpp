@@ -16,97 +16,36 @@
 // inline GetPos); the loop counter starts at 0 and doubles as the zero source of the two default constructions.
 // Naming wave 35: identity reg 00decd7c "SP_ScreamerTrigger" in 00decad0; Alloc 00ded1a0; vtable 012ddd44 slot 1; PDB ?Main@CSP_ScreamerTrigger@CQ_SecretPassageScript@NScript@@; refs=1; Anniversary RTTI agrees (confirmed); was under-qualified CSP_ScreamerTrigger::Main (wave3/labels_alloc.tsv); PDB ?Main@CSP_ScreamerTrigger@CQ_SecretPassageScript@NScript@@EAEXXZ in Ego_r.pdb / FableWin.pdb.
 //   Was `?Main@CSP_ScreamerTrigger@@QAEXXZ`; this source now defines the PDB member (vptr placeholder dropped (own, base CEntityScriptBase made polymorphic)); same bytes.
-namespace NScript { class CPredicateBase; }
-#include "engine/C3DVector.h"
-class CCharString { public:
-    void* PStringData;
-    CCharString(const char* text, long length = -1);   // 0x0099EBF0
-    ~CCharString();                                    // 0x0099EAE0
-};
-long __fastcall GFCharStringToInt(const CCharString& text);   // 0x0099E7F0
-void operator delete(void* p);                      // 0x00BFE9BC (MSVCR71)
-struct CScriptThingImp {
-    virtual void i0(); virtual void i1(); virtual void i2(); virtual void i3(); virtual void i4(); virtual void i5();
-    virtual const C3DVector& GetPosition() const;   // slot 6 (+0x18)
-};
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_NSCRIPT
+#define FABLE_RETAIL_STLP_VECTOR_DTOR_OUTOFLINE           // ~vector<CScriptThing> 0x008AC970 is called
+#define FABLE_RETAIL_CSCRIPTTHING_IMPLICIT_ASSIGNMENT
+#include "fable_string.h"
+#include "stlport/fable_containers.h"
 #include "engine/CCountedPointer.h"
-#include "engine/CBaseClass.h"                         // CBaseClass() 0x0099A2D0, ~CBaseClass 0x0099A2E0 (slot 0), implicit copy
-#include "engine/fable_slot_types.h"
-class CScriptThing : public CBaseClass { public:                  // vtable 0x01238C8C
+#include "engine/C3DVector.h"
+#include "engine/CScriptThing.h"
+#include "engine/CGameScriptInterfaceBase.h"
+#include "engine/CEntityScriptBase.h"
+#include "engine/fable_script_distance.h"
+#include "engine/NScript_CQ_SecretPassageScript.h"
+
+long FABLE_FASTCALL GFCharStringToInt(const CCharString& text);                             // 0x0099E7F0
+bool FABLE_FASTCALL AreAllThingsInVectorDead(const std::vector<CScriptThing>& things);      // 0x00CBED00
+
+// Retail expands both here.
+inline CScriptThing::CScriptThing() { }
+inline const C3DVector& CScriptThing::GetPos() const { const CScriptThing* imp = PImp.Data; if (imp == 0) return NullCoord; return imp->GetPos(); }
+
+class NScript::CQ_SecretPassageScript::CSP_ScreamerTrigger : public CEntityScriptBase {
+public:
+    virtual CScriptBase* GetParentScript() const;
 protected:
-    static C3DVector NullCoord;                        // 0x0143E8E0 ?NullCoord@CScriptThing@@1VC3DVector@@A (Ego_r.pdb; engine/CScriptThing.h)
-public:
-    CCountedPointer<CScriptThingImp> PImp;
-    CScriptThing() { }
-    ~CScriptThing();                                // 0x004AA840
-    CScriptThing& operator=(const CScriptThing& other) { PImp = other.PImp; return *this; }
-    
-#define FABLE_SLOT_FIRST 1
-#define FABLE_SLOT_LAST 5
-#include "engine/CScriptThingSlots.h"
-    // NF326 one-definition respell: the body in the shape of the self row 0x004AA980 (retail's out-of-line copy), so this TU's pick-any COMDAT equals it.
-    virtual const C3DVector& GetPos() const { CScriptThingImp* imp = PImp.Data; if (imp == 0) return NullCoord; return imp->GetPosition(); }   // slot 6
-#define FABLE_SLOT_FIRST 7
-#define FABLE_SLOT_LAST 78
-#include "engine/CScriptThingSlots.h"
-};
-struct CScriptThingVector {                         // STLport vector<CScriptThing>, 12 bytes
-    CScriptThing* _M_start;
-    CScriptThing* _M_finish;
-    CScriptThing* _M_end_of_storage;
-    CScriptThingVector() : _M_start(0), _M_finish(0), _M_end_of_storage(0) { }
-    ~CScriptThingVector();                          // 0x008AC970
-};
-bool __fastcall IsDistanceBetweenThingsUnder(const CScriptThing& a, const CScriptThing& b, float distance);   // 0x00CBE2FF
-bool __fastcall AreAllThingsInVectorDead(const CScriptThingVector& things);   // 0x00CBED00
-#define VPAD1(a) virtual void a() const;
-#define VPAD2(a) VPAD1(a##0) VPAD1(a##1)
-#define VPAD4(a) VPAD2(a##0) VPAD2(a##1)
-#define VPAD8(a) VPAD4(a##0) VPAD4(a##1)
-#define VPAD16(a) VPAD8(a##0) VPAD8(a##1)
-#define VPAD32(a) VPAD16(a##0) VPAD16(a##1)
-#define VPAD64(a) VPAD32(a##0) VPAD32(a##1)
-#define VPAD128(a) VPAD64(a##0) VPAD64(a##1)
-#define VPAD256(a) VPAD128(a##0) VPAD128(a##1)
-class CGameScriptInterface { public:
-    VPAD4(pa) VPAD2(pb) VPAD1(pc)                                                    // slots 0..6
-    virtual void NewScriptFrame() const;                                             // slot 7 (+0x1c)
-    VPAD32(qa) VPAD16(qb) VPAD8(qc) VPAD4(qd) VPAD2(qe)                              // slots 8..69
-    virtual CScriptThing& GetHero();                                                 // slot 70 (+0x118)
-    VPAD2(ra) VPAD1(rb)                                                              // slots 71..73
-    virtual CScriptThing GetRandomThingWithScriptName(const CCharString& name) const;   // slot 74 (+0x128)
-    virtual long GetAllThingsWithScriptName(const CCharString& name, CScriptThingVector& things) const;   // slot 75 (+0x12c)
-    VPAD16(sa)                                                                       // slots 76..91
-    virtual CScriptThing CreateCreatureNearby(const CCharString& def, const C3DVector& pos, float radius, const CCharString& scriptName, bool a) const;   // slot 92 (+0x170)
-    VPAD256(ta) VPAD64(tb) VPAD32(tc) VPAD4(td) VPAD2(te)                           // slots 93..450
-    virtual void GiveThingBestEnemyTarget(const CScriptThing& thing, const CScriptThing& target) const;   // slot 451 (+0x70c)
-};
-class CEntityScriptBase
-{
-    virtual ~CEntityScriptBase();   // retail slot 0 (the stand-in is polymorphic, as retail: the vptr moves here)
-
-public:
-    bool IsActiveThreadTerminating() const;   // 0x00F35B30
-};
-
-namespace NScript {
-class CQ_SecretPassageScript {    // the PDB owner script; only its nested entity class is modelled here
-public:
-    class CSP_ScreamerTrigger;
-};
-}
-using NScript::CQ_SecretPassageScript;
-namespace NScript {
-class CQ_SecretPassageScript::CSP_ScreamerTrigger : public CEntityScriptBase {
-public:
-        CGameScriptInterface* Game;                     // +0x04
-    CScriptThing Me;                                // +0x08
-    void* ParentClass;                              // +0x14 CQ_SecretPassageScript*
-    void* PMasterData;                              // +0x18
+    CQ_SecretPassageScript& ParentClass;                // +0x14
+    CQ_SunnyvaleMasterData* PMasterData;                // +0x18
 private:
-    virtual void Main();                          // PDB ?Main@CSP_ScreamerTrigger@CQ_SecretPassageScript@NScript@@EAEXXZ
+    virtual void Main();                                // PDB ?Main@CSP_ScreamerTrigger@CQ_SecretPassageScript@NScript@@EAEXXZ
 };
-}
 
 void NScript::CQ_SecretPassageScript::CSP_ScreamerTrigger::Main()
 {
@@ -119,7 +58,7 @@ void NScript::CQ_SecretPassageScript::CSP_ScreamerTrigger::Main()
         return;
     long count = GFCharStringToInt(Me.GetDataString());
     CScriptThing spawnPoint;
-    CScriptThingVector enemies;
+    std::vector<CScriptThing> enemies;
     for (long i = 0; i < count; ++i) {
         if (IsActiveThreadTerminating())
             return;

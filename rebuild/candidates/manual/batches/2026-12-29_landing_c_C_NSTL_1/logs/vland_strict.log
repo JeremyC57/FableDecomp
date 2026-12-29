@@ -1,0 +1,10 @@
+addr       parity           behav  name
+00d0f640   RELOCATION_MATCH PASS   CheckForSecondAreaMassacre
+
+WINS: 1
+  00d0f640 RELOCATION_MATCH NScript::CQ_BanditCampBossBattleScript::?CheckForSecondAreaMassacre@CQ_BanditCampBossBattleScript@NScript@@QAEXXZ
+addr       parity           behav  name
+00d45060   RELOCATION_MATCH PASS   CheckFriendlyAttacks
+
+WINS: 1
+  00d45060 RELOCATION_MATCH NScript::CQ_GuildTrainingScript::?CheckFriendlyAttacks@CQ_GuildTrainingScript@NScript@@QAEXXZ
