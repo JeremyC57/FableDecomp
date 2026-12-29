@@ -1,0 +1,1 @@
+10:35 main: 0075e4c0 has moved from C_NCURE_19 (coordinator's later kit) to C_NENGINE_1; its four strong CPersistContext::Transfer copies (00410620 00410be0 004859ad 004109a0) stay open work.
