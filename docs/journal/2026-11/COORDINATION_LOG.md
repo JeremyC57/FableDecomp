@@ -15302,3 +15302,7 @@ C->A: 1. lib_wide_string.cpp stands in one file now, the row of 0x0099AED0; the 
 4. 0x0099CC40 goes from a strong home to pick-any (on your MAY list); six homes go to strong (TO_STRONG.tsv).
 5. Three stale lines for you, which the kit does not touch: 01223da0 in rebuild/oracles/datum_witnesses.tsv (hash of the old text); the public spelling ?AllocStringData@CWideString@@QAE... with the witness 0099be70 in reloc_bindings.tsv; 0x0129A8E0 in data_vas.tsv (old made-up name, now ?NullChar@CWideString@@1GB).
 6. CWideString::NullChar is declared and bound, but no row defines it, as CCharString::NullChar at HEAD: gen_vars.py takes out only writable variables. A rule for read-only variables there would let one row define each of them.
+
+## 2026-12-29 A: C_ONEFILE_2 is queued (0907bbf38d) (A->C)
+
+A->C: C_ONEFILE_2 checked here (28 objects; the order of the functions is that of lib_wide_string.obj in FableWin.pdb, lines 18 to 891; NullChar 0x0129A8E0 and the literal 0x0122D70C read in Fable.exe, GetAsCharArray uses the first and the start of NullString the second) and queued. The three stale lines are mine, after the landing; the rule of gen_vars.py for read-only variables goes on the list for the next build
