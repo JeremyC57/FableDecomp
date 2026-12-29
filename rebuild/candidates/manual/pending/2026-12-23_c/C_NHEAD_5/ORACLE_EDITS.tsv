@@ -1,0 +1,10 @@
+address	field	old	new
+007196d0	name	std::vector<CCameraTag>::_M_insert_overflow	std::vector::_M_insert_overflow
+007fde60	name	_global::GetMember_dword0xc_deref0x38_007fde60	CTCAISummon::GetNumberMySummonLimit
+0094a200	name	CAIStateGroup_GoToPub::FallAsleepAtTable	CAIStateGroup_GoToPub::SlumpDrunk
+009f0de0	name	std::_Rb_tree<unsigned long, std::pair<unsigned long const, CSectionDesc>, std::_Select1st<std::pair<unsigned long const, CSectionDesc>>, std::less<unsigned long>>::_M_create_node	std::_Rb_tree::_M_create_node
+009f0fa0	name	std::_Rb_tree<unsigned long, std::pair<unsigned long const, CSectionDesc>, std::_Select1st<std::pair<unsigned long const, CSectionDesc>>, std::less<unsigned long>>::_M_insert	std::_Rb_tree::_M_insert
+00a75790	name	CContainmentVolume::IsContaining<CIsContainingSphere>	CContainmentVolume::IsContaining
+00a757f0	name	CContainmentVolume::IsContaining<CIsContainingPartOfSphere>	CContainmentVolume::IsContaining
+00b5ec90	name	CEngineScreenEffectGlowRenderer::ReleaseGlowTextures	CEngineScreenEffectGlowRenderer::FinishWithDynamicTextures
+00b5f8c0	name	CEngineScreenEffectGlowRenderer::ComputeGlowColor	CEngineScreenEffectGlowRenderer::SetValuesFromEnvironmentTheme
