@@ -1,0 +1,40 @@
+00dc3fc0 PASS; 8 of 8 errors caught, places 96
+00dd1af0 PASS; 8 of 8 errors caught, places 86
+00def3b0 NOT CAUGHT at +187 push 0x40a00000, constant True
+00def3b0 PASS; 7 of 8 errors caught, places 52
+00df0750 PASS; 8 of 8 errors caught, places 45
+00df0b70 PASS; 8 of 8 errors caught, places 105
+00df2d30 PASS; 8 of 8 errors caught, places 33
+00e05360 PASS; 8 of 8 errors caught, places 46
+00e12f20 PASS; 8 of 8 errors caught, places 75
+00e1b1f0 PASS; 8 of 8 errors caught, places 110
+00e1cd40 NOT CAUGHT at +225 mov dword ptr [eax + 8], eax, displacement True
+00e1cd40 PASS; 7 of 8 errors caught, places 49
+SUM 78 of 80
+00e2a320 PASS; 8 of 8 errors caught, places 136
+00e2fc50 PASS; 8 of 8 errors caught, places 16
+00e7e640 PASS; 8 of 8 errors caught, places 136
+00e9aeb0 PASS; 8 of 8 errors caught, places 68
+00ee1e40 PASS; 8 of 8 errors caught, places 160
+00ee76f0 NOT CAUGHT at +77 call dword ptr [eax + 4], displacement True
+00ee76f0 PASS; 7 of 8 errors caught, places 56
+00f01480 NOT CAUGHT at +259 call dword ptr [eax + 4], displacement True
+00f01480 PASS; 7 of 8 errors caught, places 62
+00f02210 NOT CAUGHT at +1de jne turned round True
+00f02210 PASS; 7 of 8 errors caught, places 40
+00f0bb10 NOT CAUGHT at +5fe call dword ptr [eax + 4], displacement True
+00f0bb10 PASS; 7 of 8 errors caught, places 135
+SUM 68 of 72
+00d02b80 PASS; 8 of 8 errors caught, places 139
+00d19af0 PASS; 8 of 8 errors caught, places 16
+00d1c9e0 PASS; 8 of 8 errors caught, places 16
+00d1cac0 PASS; 8 of 8 errors caught, places 16
+00d37530 PASS; 8 of 8 errors caught, places 174
+00d496f0 PASS; 8 of 8 errors caught, places 58
+00d49a20 PASS; 8 of 8 errors caught, places 58
+00d50c60 NOT CAUGHT at +289 mov ecx, dword ptr [eax + 8], displacement True
+00d50c60 PASS; 7 of 8 errors caught, places 160
+00d55e90 NOT CAUGHT at +cd test bl, 2, constant True
+00d55e90 PASS; 7 of 8 errors caught, places 149
+00dbf2d0 PASS; 8 of 8 errors caught, places 155
+SUM 78 of 80

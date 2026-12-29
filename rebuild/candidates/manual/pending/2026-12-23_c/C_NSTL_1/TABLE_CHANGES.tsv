@@ -1,0 +1,12 @@
+action	symbol	target	witness	note
+delete	??1?$_Rb_tree@VCCharString@@U?$pair@$$CBVCCharString@@VCScriptGameResourceObjectScriptedThingBase@@@std@@U?$_Select1st@U?$pair@$$CBVCCharString@@VCScriptGameResourceObjectScriptedThingBase@@@std@@@3@U?$less@VCCharString@@@3@V?$allocator@U?$pair@$$CBVCCharString@@VCScriptGameResourceObjectScriptedThingBase@@@std@@@3@@std@@QAE@XZ	00cdbfb0	00d45060	respell_batch C_NSTL_1: every binder of this spelling is respelt (00d0f640,00d45060)
+delete	??1?$vector@VCScriptThing@@@@QAE@XZ	008ac970	00e05360	respell_batch C_NSTL_1: every binder of this spelling is respelt (00e05360,00ee1e40)
+delete	??1CCutsceneCastMap@@QAE@XZ	00cdbfb0	00e12f20	respell_batch C_NSTL_1: every binder of this spelling is respelt (00e12f20,00e1cd40)
+delete	??1CMovieImpPointer@@QAE@XZ	006e7ab0	00df2d30	respell_batch C_NSTL_1: every binder of this spelling is respelt (00d02b80,00d37530,00d496f0,00d49a20,00d55e90,00dbf2d0,00dc3fc0,00dd1af0,00df0750,00df0b70,00df2d30,00e12f20,00e1b1f0,00e1cd40,00e7e640,00e9aeb0,00ee76f0,00f01480,00f02210,00f0bb10)
+delete	??1CResourcePImp@@QAE@XZ	006e7ab0	00e2a320	respell_batch C_NSTL_1: every binder of this spelling is respelt (00d50c60,00e2a320,00ee1e40)
+rewitness	??1CScriptThingVector@@QAE@XZ	008ac970	0089a6e0	respell_batch: 0x0089A6E0 still defines this spelling (gate step 3d census, N4_TOOLS1); the line stays
+delete	??ACCutsceneCastMap@@QAEAAVCScriptGameResourceObjectScriptedThingBase@@ABVCCharString@@@Z	00cd3d2e	00e12f20	respell_batch C_NSTL_1: every binder of this spelling is respelt (00e12f20,00e1cd40,00f01480,00f02210,00f0bb10)
+delete	?AreAllThingsInVectorDead@@YI_NABUCScriptThingVector@@@Z	00cbed00	00def3b0	respell_batch C_NSTL_1: every binder of this spelling is respelt (00def3b0)
+delete	?Destroy@?$vector@VCScriptThing@@V?$allocator@VCScriptThing@@@std@@@std@@QAEXXZ	008ac970	00d19af0	respell_batch C_NSTL_1: every binder of this spelling is respelt (00d19af0,00d1c9e0,00e2fc50)
+delete	?Erase@CCutsceneCastMap@@QAEXPAUnode@1@@Z	00cd344a	00f01480	respell_batch C_NSTL_1: every binder of this spelling is respelt (00e12f20,00f01480,00f02210,00f0bb10)
+delete	?_M_erase@CCutsceneCastMap@@QAEXPAU_Rb_tree_node_base@@@Z	00cd344a	00e1cd40	respell_batch C_NSTL_1: every binder of this spelling is respelt (00e1cd40)
