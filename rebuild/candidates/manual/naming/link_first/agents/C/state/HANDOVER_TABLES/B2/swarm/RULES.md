@@ -93,3 +93,6 @@ C_COMPDELETE_1 changes only engine/NUISystem_CManager.h, NOT fable_map.h (the ol
 ## Added 05:06 (coordinator): a new unused copy that differs
 The owner's "Allow unused copies" covers only copies that stand at HEAD. A NEW one is cured: first the mode at the end of the file (`optimize("t", on)` or no pragma there), then the switches that the home's own row sets (the switch must act on the copy only), only then a question to main. Every planted error that a test does not notice has its reason in the controls file (why the place cannot matter), else the test gets a better input.
 A script that starts under a lock (trial.sh, trial4.lock, lk.sh) never takes the same lock again inside, and lk.sh is called with a command, never sourced: it would wait for itself and stop the whole lane (happened 05:31).
+
+## Added 06:00: what cannot be cured (coordinator)
+A NEW unused copy that still differs after the forms of 05:06 is not decided by you or by main: one line in $S/swarm/NEW_UNUSED_COPIES.tsv (kit, row, symbol, home, bytes in the copy, bytes of the home, forms tried) with >>. The owner is asked once for all kits. Copies that stand at HEAD with the same bytes stay and are named in the README.
