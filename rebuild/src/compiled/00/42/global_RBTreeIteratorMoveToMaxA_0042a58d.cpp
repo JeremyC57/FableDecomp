@@ -1,3 +1,5 @@
-#pragma optimize("s",on)
-extern void* __cdecl RBTree__GetMaxNode(void* node);
-void** __fastcall RBTreeIterator_MoveToMax_A(void** iterator){*iterator=RBTree__GetMaxNode(*iterator);return iterator;}
+// Leaf: ?RBTreeIterator_MoveToMax_A@@YIPAPAXPAPAX@Z
+#define FABLE_RETAIL_STLP_TREE_NODES_ONLY_PASS32
+#include "stlport/fable_map.h"
+#pragma optimize("s", on)
+void** __fastcall RBTreeIterator_MoveToMax_A(void** iterator){*iterator=std::_Rb_global<bool>::_M_decrement((std::_Rb_tree_node_base*)*iterator);return iterator;}

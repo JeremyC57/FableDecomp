@@ -1,0 +1,1 @@
+HOME_CHANGE 00459e46 NODUPLICATES -> ANY, as measured (destructor written by the compiler (type records of Ego_r.pdb and FableWin.pdb: ~CPlayerGuiDef compgen), implicit form, no store of its own class table; called from its deleting destructor 0x00459E2A)

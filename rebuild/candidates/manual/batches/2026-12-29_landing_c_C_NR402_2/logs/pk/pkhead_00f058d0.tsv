@@ -1,0 +1,4 @@
+# leaf ?WatchForRegionChange@CQ_AmbushTradersScript@NScript@@QAEXXZ  source_a=yes  
+EQ	EQ	00411570	a	strong	40	40	y	y	?Compare@@YIJPBD0@Z
+NOADDR	NOADDR	-	-	pickany	19	-	n	n	??8CBasicStringChar@@QBE_NPBD@Z
+NOADDR	NOADDR	-	-	pickany	53	-	n	n	??8CCharString@@QBE_NPBD@Z

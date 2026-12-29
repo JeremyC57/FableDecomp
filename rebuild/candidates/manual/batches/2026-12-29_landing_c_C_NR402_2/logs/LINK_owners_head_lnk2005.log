@@ -1,0 +1,5 @@
+004af610.obj : error LNK2005: "long __fastcall Compare(char const *,char const *)" (?Compare@@YIJPBD0@Z) already defined in 004636cf.obj
+009e6a70.obj : error LNK2005: "long __fastcall Compare(char const *,char const *)" (?Compare@@YIJPBD0@Z) already defined in 004636cf.obj
+00dcdf60.obj : error LNK2005: "long __fastcall Compare(char const *,char const *)" (?Compare@@YIJPBD0@Z) already defined in 004636cf.obj
+00e3ac70.obj : error LNK2005: "long __fastcall Compare(char const *,char const *)" (?Compare@@YIJPBD0@Z) already defined in 004636cf.obj
+00f058d0.obj : error LNK2005: "long __fastcall Compare(char const *,char const *)" (?Compare@@YIJPBD0@Z) already defined in 004636cf.obj

@@ -1,0 +1,4 @@
+# leaf ?Init@CBordelloLady@CV_BordelloScript@NScript@@EAEXXZ  source_a=yes  
+EQ	EQ	00411570	a	strong	40	40	y	y	?Compare@@YIJPBD0@Z
+NEQ	NEQ	004115a0	b	pickany	20	88	n	n	??8?$CBasicString@D@@QBE_NPBD@Z
+NOADDR	NOADDR	-	-	pickany	54	-	n	n	??8CCharString@@QBE_NPBD@Z

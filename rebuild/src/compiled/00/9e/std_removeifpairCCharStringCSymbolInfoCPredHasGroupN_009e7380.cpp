@@ -9,98 +9,30 @@
 // CSymbolInfo::GroupName (+4) differs from the predicate's name. Ego_r.pdb names this instantiation
 // ??$remove_if@...@VCPred_HasGroupName@@@std@@ (with Dinkumware iterators; retail's STLport vector iterator is a raw
 // pointer). CPred_HasGroupName (Ego_r.pdb): Name CCharString +0, ctor from CCharString, operator()(const pair&).
-// Leaf: ??$remove_if@PAU?$pair@VCCharString@@VCSymbolInfo@CSymbolMap@@@std@@VCPred_HasGroupName@@@std@@
-class CCharString {
-public:
-    CCharString(const CCharString& other);              // 0x0099EC30
-    ~CCharString();                                     // 0x0099EAE0
-    void* PStringData;
-};
+// Leaf: ??$remove_if@PAU?$pair@VCCharString@@VCSymbolInfo@CSymbolMap@@@std@@VCPred_HasGroupName@@@std@@YIPAU?$pair@VCCharString@@VCSymbolInfo@CSymbolMap@@@0@PAU10@0VCPred_HasGroupName@@@Z
+// Unit: this file also gives std::__find_if<.., CPred_HasGroupName> 0x009E6A70, whose row includes it. The compiler sees that body here, so it knows that the empty
+//   tag is never read, and passes the place of the predicate argument for it, as Fable.exe does.
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_CBASICSTRING_COMPARE_BODY
+#define FABLE_RETAIL_CSYMBOLMAP
+#define FABLE_RETAIL_STLP_FIND_IF_INPUT
+#define FABLE_RETAIL_STLP_FIND_IF_RANDOM_ACCESS
+#define FABLE_RETAIL_STLP_FIND_IF_RANDOM_ACCESS_BODY
+#define FABLE_RETAIL_WHISPER_JUMP_FILTERS_PASS30   // std::remove_if
+#include "fable_string.h"
+#include "stlport/fable_containers.h"
+namespace std { template <class I, class O, class P> O FABLE_FASTCALL remove_copy_if(I, I, O, P); }   // 0x009E6990
+#include "stlport/fable_algorithm.h"
+#include "engine/CSymbolMap.h"
 
-class CSymbolMap {
+typedef std::pair<CCharString, CSymbolMap::CSymbolInfo> TSymbolEntry;
+class CPred_HasGroupName {                              // Ego_r.pdb
 public:
-    class CSymbolInfo {
-    public:
-        CCharString GroupName;                          // +0x00
-        CCharString EntryName;                          // +0x04
-        long        Val;                                // +0x08
-    };
-};
-
-namespace std {
-    template <class _T1, class _T2> struct pair { _T1 first; _T2 second; };
-    struct input_iterator_tag { input_iterator_tag() { } };
-    struct forward_iterator_tag : public input_iterator_tag { forward_iterator_tag() { } };
-    struct bidirectional_iterator_tag : public forward_iterator_tag { bidirectional_iterator_tag() { } };
-    struct random_access_iterator_tag : public bidirectional_iterator_tag { random_access_iterator_tag() { } };
-}
-
-class CPred_HasGroupName {
-public:
-    bool operator()(const std::pair<CCharString, CSymbolMap::CSymbolInfo>& entry);
     CCharString Name;                                   // +0x00
+    bool operator()(const TSymbolEntry& entry) { return entry.second.GroupName == Name; }
 };
 
-namespace std {
-    // Same-TU stand-in body of the out-of-line random-access __find_if (0x009E6A70; STLport 4.6 _algobase.c, unrolled
-    // by four): with the body visible VC7.1 sees that the tag reference is never read and passes the address of the
-    // live predicate argument slot for it, as retail does (declaration-only gives the tag its own frame byte).
-    // Not graded here (the Leaf selects remove_if).
-#pragma auto_inline(off)
-    template <class _RandomAccessIter, class _Predicate>
-    __declspec(noinline) _RandomAccessIter __fastcall __find_if(_RandomAccessIter __first, _RandomAccessIter __last,
-                                                                _Predicate __pred, const random_access_iterator_tag&)
-    {
-        int __trip_count = (int)(__last - __first) >> 2;
-        for ( ; __trip_count > 0 ; --__trip_count) {
-            if (__pred(*__first)) return __first;
-            ++__first;
-            if (__pred(*__first)) return __first;
-            ++__first;
-            if (__pred(*__first)) return __first;
-            ++__first;
-            if (__pred(*__first)) return __first;
-            ++__first;
-        }
-        switch (__last - __first) {
-        case 3:
-            if (__pred(*__first)) return __first;
-            ++__first;
-        case 2:
-            if (__pred(*__first)) return __first;
-            ++__first;
-        case 1:
-            if (__pred(*__first)) return __first;
-        case 0:
-        default:
-            return __last;
-        }
-    }
-#pragma auto_inline(on)
-
-    template <class _InputIter, class _OutputIter, class _Predicate>
-    _OutputIter __fastcall remove_copy_if(_InputIter __first, _InputIter __last, _OutputIter __result,
-                                          _Predicate __pred);                                         // 0x009E6990
-
-    template <class _Tp>
-    inline _Tp* __fastcall find_if(_Tp* __first, _Tp* __last, CPred_HasGroupName __pred)
-    {
-        return __find_if(__first, __last, __pred, random_access_iterator_tag());
-    }
-
-    template <class _ForwardIter, class _Predicate>
-    _ForwardIter __fastcall remove_if(_ForwardIter __first, _ForwardIter __last, _Predicate __pred)
-    {
-        __first = find_if(__first, __last, __pred);
-        if (__first == __last)
-            return __first;
-        else {
-            _ForwardIter __next = __first;
-            return remove_copy_if(++__next, __last, __first, __pred);
-        }
-    }
-
-    template pair<CCharString, CSymbolMap::CSymbolInfo>* __fastcall
-    remove_if<pair<CCharString, CSymbolMap::CSymbolInfo>*, CPred_HasGroupName>(
-        pair<CCharString, CSymbolMap::CSymbolInfo>*, pair<CCharString, CSymbolMap::CSymbolInfo>*, CPred_HasGroupName);
-}
+template TSymbolEntry* __fastcall std::__find_if<TSymbolEntry*, CPred_HasGroupName>(TSymbolEntry*, TSymbolEntry*,
+                                                                                  CPred_HasGroupName,
+                                                                                  const std::random_access_iterator_tag&);
+template TSymbolEntry* __fastcall std::remove_if<TSymbolEntry*, CPred_HasGroupName>(TSymbolEntry*, TSymbolEntry*, CPred_HasGroupName);

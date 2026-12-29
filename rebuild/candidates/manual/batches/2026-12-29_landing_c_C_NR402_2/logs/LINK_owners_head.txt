@@ -1,0 +1,7 @@
+rc=145 LNK2005/LNK1169 lines=6
+004af610.obj : error LNK2005: "long __fastcall Compare(char const *,char const *)" (?Compare@@YIJPBD0@Z) already defined in 004636cf.obj
+009e6a70.obj : error LNK2005: "long __fastcall Compare(char const *,char const *)" (?Compare@@YIJPBD0@Z) already defined in 004636cf.obj
+00dcdf60.obj : error LNK2005: "long __fastcall Compare(char const *,char const *)" (?Compare@@YIJPBD0@Z) already defined in 004636cf.obj
+00e3ac70.obj : error LNK2005: "long __fastcall Compare(char const *,char const *)" (?Compare@@YIJPBD0@Z) already defined in 004636cf.obj
+00f058d0.obj : error LNK2005: "long __fastcall Compare(char const *,char const *)" (?Compare@@YIJPBD0@Z) already defined in 004636cf.obj
+Z:\tmp\claude-0\s\849410746575\scratchpad\land_c_C_NR402_2\lnk_oh\lnk.dll : fatal error LNK1169: one or more multiply defined symbols found

@@ -7,64 +7,17 @@
 //   (WalkingDownstairs +0x1c, PartiedAlready +0x1d, HaveTalked +0x1e, GoldRequired +0x20, NoLongerWorking +0x24, Name +0x28).
 //   Catalog label "CScriptGameResourceObjectScriptedThingBase_HandlePoliticianDialogue" is wrong.
 // Callees: CScriptThing slot 3 GetDataString (Me +8), CCharString::operator= 0x0099EFB0, CCharString(const char*, long)
-//   0x0099EBF0 / ~CCharString 0x0099EAE0, Compare 0x00411570 (__fastcall; same-TU stand-in of the landed body, called by the
+//   0x0099EBF0 / ~CCharString 0x0099EAE0, CBasicString<char>::Compare 0x00411570 (__fastcall; called by the
 //   inline CCharString == const char*); interface slots 360 SetThingHasInformation, 517 EntitySetAsKillable, 526
 //   EntitySetAsToAddToComboMultiplierWhenHit, 611 EntitySetOpinionReactionMask. Literals: "OPINION_REACTION_MASK_DONT_SCREAM"
 //   0x012E3A74, "" 0x0122D70E, the five names 0x012E3AE4..0x012E3B08.
 // Layout: parent CV_BordelloScript BecomeNunnery +0x4d (Ego_r +0x61; quest-script base 0x14 smaller in retail).
-// Stand-in: Compare is a same-TU noinline stand-in for the real retail callee 0x00411570 (landed), as in the landed
-//   CV_AmbushScamScript::WatchForExpressions 0x00E32080 model.
 #include <string.h>
-#pragma auto_inline(off)
-long __fastcall Compare(const char* a, const char* b)  // 0x00411570 (same-TU stand-in of the landed body)
-{
-    for (;;) {
-        char ca = *a;
-        if (ca == 0 && *b == 0)
-            return 0;
-        char cb = *b;
-        if (ca < cb)
-            return -1;
-        if (ca > cb)
-            return 1;
-        ++a;
-        ++b;
-    }
-}
-#pragma auto_inline(on)
-
-#pragma pack(push, 1)
-template <class T> class CBasicString {                 // 13 bytes
-public:
-    T*            PData;                                // +0x00
-    unsigned long StringLength;                         // +0x04
-    unsigned long DataLength : 31;                      // +0x08
-    bool          UseFastExtend : 1;                    // +0x0c
-    bool operator==(const T* text) const { return Compare(PData, text) ? false : true; }
-};
-class CCharStringData {                                 // 17 bytes
-public:
-    CBasicString<char> Data;                            // +0x00
-    long               NoRefs;                          // +0x0d
-};
-#pragma pack(pop)
-class CCharString {
-public:
-    CCharStringData* PStringData;
-    CCharString(const char* text, long length = -1);    // 0x0099EBF0
-    ~CCharString();                                     // 0x0099EAE0
-    const CCharString& operator=(const CCharString& other);   // 0x0099EFB0 (Ego_r ??4CCharString@@QAEABV0@ABV0@@Z)
-    bool operator==(const char* text) const
-    {
-        if (PStringData == 0) {
-            if (strcmp(text, "") == 0)
-                return true;
-            return false;
-        }
-        return PStringData->Data == text;
-    }
-};
-class CCPPointerInfo;
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_CBASICSTRING_COMPARE_BODY
+#define FABLE_RETAIL_CBASICSTRING_TEXT_EQ_COMPARE_ZERO
+#define FABLE_RETAIL_BEARDY_ORIGINAL_TEXT_COMPARISON_PASS27
+#include "fable_string.h"
 #include "engine/CCountedPointer.h"
 // CScriptThing: the retail model from engine/CScriptThing.h (: CBaseClass, vtable 0x01238C8C, 79 slots, 0xc).
 #define FABLE_RETAIL_NSCRIPT
@@ -78,34 +31,8 @@ class CPersistContext;
 // CEntityScriptBase: the retail model from engine/CEntityScriptBase.h (vtable 0x012C3224, 7 slots, 0x14: Game +0x04, Me +0x08).
 #include "engine/CEntityScriptBase.h"
 
+#include "engine/CV_BordelloScript.h"
 namespace NScript {
-class CQ_SunnyvaleMasterData;
-class CV_BordelloScript {                               // retail = Ego_r.pdb - 0x14 (CScriptBase is 0x40 in retail)
-public:
-    unsigned char _base[0x48];
-    bool HeroPartying;                                  // +0x48
-    bool HeroTricking;                                  // +0x49
-    bool MagicianSleeping;                              // +0x4a
-    bool CutscenePlaying;                               // +0x4b
-    bool PlayerOwned;                                   // +0x4c
-    bool BecomeNunnery;                                 // +0x4d
-    class CBordelloLady;
-};
-class CV_BordelloScript::CBordelloLady : public CEntityScriptBase {
-public:
-    CV_BordelloScript*      ParentClass;                // +0x14
-    CQ_SunnyvaleMasterData* PMasterData;                // +0x18
-    bool                    WalkingDownstairs;          // +0x1c
-    bool                    PartiedAlready;             // +0x1d
-    bool                    HaveTalked;                 // +0x1e
-    long                    GoldRequired;               // +0x20
-    bool                    NoLongerWorking;            // +0x24
-    CCharString             Name;                       // +0x28
-
-private:
-    virtual void Init();
-};
-
 void CV_BordelloScript::CBordelloLady::Init()
 {
     WalkingDownstairs = false;
@@ -113,7 +40,7 @@ void CV_BordelloScript::CBordelloLady::Init()
     PartiedAlready = false;
     NoLongerWorking = false;
     Name = Me.GetDataString();
-    if (!ParentClass->BecomeNunnery)
+    if (!ParentClass.BecomeNunnery)
         Game->SetThingHasInformation(Me, true, false, false);
     Game->EntitySetAsKillable(Me, false, false);
     Game->EntitySetAsToAddToComboMultiplierWhenHit(Me, false);

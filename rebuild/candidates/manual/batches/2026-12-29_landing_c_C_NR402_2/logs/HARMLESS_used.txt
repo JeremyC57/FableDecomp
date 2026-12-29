@@ -1,0 +1,7 @@
+00431606 harmless copy (EXTRA_RULES 2026-12-23): ??MCCharString@@QBE_NABV0@@Z @ 0042a990
+00431606 harmless copy (EXTRA_RULES 2026-12-23): ??R?$less@VCCharString@@@std@@QBE_NABVCCharString@@0@Z @ 0042aab3
+00431606 harmless copy (EXTRA_RULES 2026-12-23): ??M?$CBasicString@D@@QBE_NABV0@@Z @ 00429950
+004316cf harmless copy (EXTRA_RULES 2026-12-23): ??MCCharString@@QBE_NABV0@@Z @ 0042a990
+004316cf harmless copy (EXTRA_RULES 2026-12-23): ??R?$less@VCCharString@@@std@@QBE_NABVCCharString@@0@Z @ 0042aab3
+004636cf harmless copy (EXTRA_RULES 2026-12-23): ??MCCharString@@QBE_NABV0@@Z @ 0042a990
+004636cf harmless copy (EXTRA_RULES 2026-12-23): ??R?$less@VCCharString@@@std@@QBE_NABVCCharString@@0@Z @ 0042aab3

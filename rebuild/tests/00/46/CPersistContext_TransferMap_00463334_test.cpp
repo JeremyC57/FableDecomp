@@ -1,251 +1,112 @@
-#include "fable_compiler.h"
+// Behaviour test for 0x00463334 CPersistContext::TransferMultiMap<long, CCharString>, linked with the row's own object: saving as text (mode 1), the two binary ways
+// (mode 2 in, mode 3 out), clearing (mode 4) and loading as text (every other mode) with each of its three errors. The calls are written down in their order.
+#pragma comment(linker, "/alternatename:@Row@20=??$TransferMultiMap@JVCCharString@@@CPersistContext@@QAEXPBDAAV?$multimap@VCCharString@@JU?$less@VCCharString@@@std@@V?$allocator@U?$pair@$$CBVCCharString@@J@std@@@3@@std@@ABJ@Z")
+#pragma comment(linker, "/alternatename:??0CCharString@@QAE@XZ=@StringNew@8")
+#pragma comment(linker, "/alternatename:??0CCharString@@QAE@PBDJ@Z=@StringText@16")
+#pragma comment(linker, "/alternatename:??0CCharString@@QAE@ABV0@@Z=@StringCopy@12")
+#pragma comment(linker, "/alternatename:??1CCharString@@QAE@XZ=@StringEnd@8")
+#pragma comment(linker, "/alternatename:??YCCharString@@QAEABV0@PBD@Z=@Append@12")
+#pragma comment(linker, "/alternatename:?insert_equal@?$_Rb_tree@VCCharString@@U?$pair@$$CBVCCharString@@J@std@@U?$_Select1st@U?$pair@$$CBVCCharString@@J@std@@@3@U?$less@VCCharString@@@3@V?$allocator@U?$pair@$$CBVCCharString@@J@std@@@3@@std@@QAE?AU?$_Rb_tree_iterator@U?$pair@$$CBVCCharString@@J@std@@U?$_Nonconst_traits@U?$pair@$$CBVCCharString@@J@std@@@2@@2@ABU?$pair@$$CBVCCharString@@J@2@@Z=@InsertEqual@16")
+#pragma comment(linker, "/alternatename:?clear@?$_Rb_tree@VCCharString@@U?$pair@$$CBVCCharString@@J@std@@U?$_Select1st@U?$pair@$$CBVCCharString@@J@std@@@3@U?$less@VCCharString@@@3@V?$allocator@U?$pair@$$CBVCCharString@@J@std@@@3@@std@@QAEXXZ=@Clear@8")
+#pragma comment(linker, "/alternatename:?_M_find@?$_Rb_tree@VCCharString@@U?$pair@$$CBVCCharString@@J@std@@U?$_Select1st@U?$pair@$$CBVCCharString@@J@std@@@3@U?$less@VCCharString@@@3@V?$allocator@U?$pair@$$CBVCCharString@@J@std@@@3@@std@@ABEPAU?$_Rb_tree_node@U?$pair@$$CBVCCharString@@J@std@@@2@ABVCCharString@@@Z=@MFind@12")
+#pragma comment(linker, "/alternatename:?TransferOut@CPersistTraitsSLONG@@SIXAAVCPersistContext@@AAVCCharString@@ABJ@Z=@LongOut@12")
+#pragma comment(linker, "/alternatename:?TransferIn@CPersistTraitsSLONG@@SIXAAVCPersistContext@@AAVCStringParser@@AAJ@Z=@LongIn@12")
+#pragma comment(linker, "/alternatename:?TransferOut@?$CPersistTraits@VCCharString@@@@QAEXAAVCPersistContext@@AAVCCharString@@ABV3@@Z=@KeyOut@20")
+#pragma comment(linker, "/alternatename:?TransferIn@?$CPersistTraits@VCCharString@@@@QAEXAAVCPersistContext@@AAVCStringParser@@AAVCCharString@@@Z=@KeyIn@20")
+#pragma comment(linker, "/alternatename:?GFSerialiseMultiMapBinaryIn@@YIXAAVCMemoryDataInputStream@@AAV?$multimap@VCCharString@@JU?$less@VCCharString@@@std@@V?$allocator@U?$pair@$$CBVCCharString@@J@std@@@3@@std@@@Z=@BinaryIn@8")
+#pragma comment(linker, "/alternatename:?GFSerialiseMultiMapBinaryOut@@YIXAAVCDataOutputStream@@ABV?$multimap@VCCharString@@JU?$less@VCCharString@@@std@@V?$allocator@U?$pair@$$CBVCCharString@@J@std@@@3@@std@@@Z=@BinaryOut@8")
+#pragma comment(linker, "/alternatename:??0CStringParser@@QAE@ABV0@@Z=@ParserCopy@12")
+#pragma comment(linker, "/alternatename:??1CStringParser@@UAE@XZ=@ParserEnd@8")
+#pragma comment(linker, "/alternatename:?SkipPastWholeString@CStringParser@@QAE_NABVCCharString@@@Z=@Skip@12")
+#pragma comment(linker, "/alternatename:?ReadAsSymbol@CStringParser@@QAE?AVCCharString@@XZ=@ReadAsSymbol@12")
+#pragma comment(linker, "/alternatename:?PersistError@CPersistContext@@QBEXABVCStringParser@@ABVCCharString@@@Z=@PersistError@16")
+#pragma comment(linker, "/alternatename:?CleanOutLine@CPersistContext@@IAEXJJ@Z=@CleanOutLine@16")
+#pragma comment(linker, "/alternatename:?SetAsFoundItem@CPersistContext@@QAEXXZ=@Found@8")
+#pragma comment(linker, "/alternatename:?CheckCRC@CPersistContext@@IAEXPBD@Z=@CheckCRC@12")
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
-#include <new>
-#ifndef _MSC_VER
-#define __fastcall
-#define __cdecl
-#define __forceinline inline
-#endif
-#include <string.h>
-#pragma intrinsic(strcmp)
+struct SNode; 
 #pragma pack(push, 1)
-struct CBasicStringChar {
-    char*         PData;
-    unsigned long StringLength;
-    unsigned long DataLength : 31;
-    bool          UseFastExtend : 1;
-};
-class CCharStringData { public:
-    CBasicStringChar Data;
-    long             NoRefs;
-};
+struct SText { const char* Chars; unsigned long Length; unsigned long Room; unsigned char Fast; long Refs; };   // CCharStringData, 17 bytes
 #pragma pack(pop)
-long __fastcall Compare_00411570(const char* a, const char* b);   // 0x00411570
-class CCharString {
-public:
-    CCharStringData* PStringData;
-    CCharString();                                     // 0x0099E4B0
-    CCharString(const char* text, long length = -1);   // 0x0099EBF0
-    CCharString(const CCharString& other);             // 0x0099EC30
-    ~CCharString();                                    // 0x0099EAE0
-    const CCharString& operator+=(const char* text);         // 0x0099F100
-    FABLE_FORCEINLINE bool operator==(const char* text) const
-    {
-        if (PStringData == 0) {
-            if (strcmp(text, "") == 0)
-                return true;
-            return false;
-        }
-        return Compare_00411570(PStringData->Data.PData, text) == 0;
-    }
+struct SPair { SText* Key; long Value; };                                   // pair<const CCharString, long>
+struct SNode { bool Black; SNode* Parent; SNode* Left; SNode* Right; SPair Item; };   // colour +0, parent +4, left +8, right +0x0c, value +0x10
+struct STree { SNode* Header; unsigned long Count; long Less; };
+static int g_line = 0;
+#define NEED(x) if (!(x)) { if (!g_line) g_line = __LINE__; }
+extern "C" void __cdecl Unexpected() { printf("FAIL a call that is not expected\n"); exit(1); }
+static void Text(SText& t, const char* chars) { t.Chars = chars; t.Length = (unsigned long)strlen(chars); t.Refs = 1; }
+static void Put(SNode& n, bool black, SNode* parent, SNode* left, SNode* right) { n.Black = black; n.Parent = parent; n.Left = left; n.Right = right; }
+static int Done(const char* pass) { if (g_line) { printf("FAIL line %d\n", g_line); return 1; } printf("%s\n", pass); return 0; }
+static char g_log[4000]; static int g_live = 0;                             // the order of the calls, and the strings that are alive
+static void Log(const char* what) { if (strlen(g_log) + strlen(what) < sizeof(g_log) - 2) strcat(g_log, what); }
+static SText g_pool[400]; static int g_used = 0;
+static SText* Make(const char* chars) { SText* t = &g_pool[g_used < 399 ? g_used++ : 399]; Text(*t, chars); return t; }
+extern "C" SText** __fastcall StringNew(SText** self, int) { ++g_live; *self = 0; return self; }                                  // 0x0099E4B0
+extern "C" SText** __fastcall StringText(SText** self, int, const char* chars, long length) { NEED(length == -1); ++g_live; *self = Make(chars); return self; }   // 0x0099EBF0
+extern "C" SText** __fastcall StringCopy(SText** self, int, SText* const* other) { ++g_live; *self = *other; return self; }       // 0x0099EC30
+extern "C" SText** __fastcall StringAssign(SText** self, int, SText* const* other) { *self = *other; return self; }               // 0x0099EFB0
+extern "C" void __fastcall StringEnd(SText** self, int) { --g_live; *self = 0; }                                                 // 0x0099EAE0
+static const char* Chars(SText* t) { return t ? t->Chars : "(none)"; }
+static void Expect(const char* log, int line) { if (strcmp(g_log, log) != 0 && !g_line) { printf("log %s\nnot %s\n", g_log, log); g_line = line; } if (g_live != 0 && !g_line) { printf("live %d\n", g_live); g_line = line; } g_log[0] = 0; g_live = 0; }
+struct SParser { void* Slots; char* String; unsigned long BaseLineOffset; SText* Filename; SText* Temp; void* Comments; void* ErrorCallback; bool InQuotes; long StringPos; long Line; };   // 0x28 bytes
+struct SContext {                                                           // CPersistContext, 0x2c bytes
+    void* PDefinitionManager; void* PSymbolMap; SParser* Parser; void* ErrorCallback; SText** StringToClean; bool UseDefaults, UseCRCCheck, SingleTransfer, Finished;
+    long Mode; bool Binary; SText** StringToSaveTo; void* LoadStream; void* SaveStream;
 };
-struct CBase { virtual ~CBase(); };                    // 0x0099A2E0
-struct CStringParserCommentList { void* head; };
-struct CCursorPos {
-    bool InQuotes;                                     // +0x00
-    long StringPos;                                    // +0x04
-    long Line;                                         // +0x08
-};
-class CStringParser : public CBase { public:                         // retail 0x28 bytes
-    char*                    String;                   // +0x04
-    unsigned long            BaseLineOffset;           // +0x08
-    CCharString              Filename;                 // +0x0c
-    CCharString              TempCharString;           // +0x10
-    CStringParserCommentList Comments;                 // +0x14
-    void (*ErrorCallback)(CCharString*);               // +0x18
-    CCursorPos               CursorPos;                // +0x1c
-    CStringParser(const CStringParser& other);         // 0x0046381B
-    ~CStringParser();                                  // 0x004047A0
-    bool SkipToItem(const CCharString& name);          // 0x009B9C00
-    CCharString ReadAsSymbol();                        // 0x009BA790
-};
-class CPersistContext;
-template <class T> struct CPersistTraits {
-    T DefaultVal;
-    void TransferIn(CPersistContext* context, CStringParser* parser, T* value);   // 0x0040E510 for CCharString
-    void TransferOut(CPersistContext* context, CCharString* out, T* value);       // 0x0040E630 for CCharString
-};
-void __fastcall TransferInLong_009e2590(CPersistContext* context, CStringParser* parser, long* value);   // 0x009E2590
-void __fastcall TransferOutLong_009e2560(CPersistContext* context, CCharString* out, long* value);       // 0x009E2560
-
-struct SMapNode {                                      // STLport _Rb_tree_node<pair<const CCharString, long> >
-    long        _M_color;                              // +0x00
-    SMapNode*   _M_parent;                             // +0x04
-    SMapNode*   _M_left;                               // +0x08 (in the header: leftmost)
-    SMapNode*   _M_right;                              // +0x0c
-    CCharString first;                                 // +0x10
-    long        second;                                // +0x14
-};
-SMapNode* __cdecl _M_increment(SMapNode* node);        // 0x004292C0
-struct CStringLongPair {
-    CCharString first;
-    long        second;
-    CStringLongPair(const CCharString& key, const long& value) : first(key), second(value) { }
-};
-struct CStringLongIterator {                           // STLport _Rb_tree_iterator (non-POD: returned through a hidden pointer)
-    SMapNode* _M_node;
-    CStringLongIterator() { }
-};
-struct CStringLongMap {                                // STLport map<CCharString, long>
-    SMapNode* _M_header;                               // +0x00
-    SMapNode* find(const CCharString& key);            // 0x0042B467
-    CStringLongIterator insert(const CStringLongPair& value);       // 0x004636CF (the find-or-insert walk; iterator result)
-    void clear();                                      // 0x0043027A
-};
-class CMemoryDataInputStream;
-class CDataOutputStream;
-void __fastcall TransferMapOut_0046367a(CDataOutputStream* stream, CStringLongMap& map);      // 0x0046367A
-void __fastcall TransferMapIn_00463732(CMemoryDataInputStream* stream, CStringLongMap& map);   // 0x00463732
-
-class CDefinitionManager;
-class CSymbolMap;
-class CPersistContext { public:
-    CDefinitionManager*     PDefinitionManager;           // +0x00
-    CSymbolMap*             PSymbolMap;                   // +0x04
-    CStringParser*          PParser;                      // +0x08
-    void (__cdecl*          ErrorCallback)(CCharString*); // +0x0c
-    CCharString*            PStringToClean;               // +0x10
-    bool                    UseDefaults;                  // +0x14
-    bool                    UseCRCCheck;                  // +0x15
-    bool                    SingleTransfer;               // +0x16
-    bool                    Finished;                     // +0x17
-    long                    Mode;                         // +0x18
-    bool                    Binary;                       // +0x1c
-    CCharString*            PStringToSaveTo;              // +0x20
-    CMemoryDataInputStream* PLoadStream;                  // +0x24
-    CDataOutputStream*      PSaveStream;                  // +0x28
-    protected: void CheckCRC(const char* name); public:                      // 0x00404500
-    void Error(const CStringParser& parser, const CCharString& message);   // 0x009BAA90
-    void EntryTransferred();                              // 0x009BAB40
-    void CleanText(long start, long end);                 // 0x009BB0D0
-    void TransferMap(const char* name, CStringLongMap& map, const long& defaultValue);
-};
-
-void CPersistContext::TransferMap(const char* name, CStringLongMap& map, const long& defaultValue)
+static SContext g_context; static STree g_tree; static SParser g_parser; static SText* g_save; static char g_loadStream, g_saveStream; static char g_buf[300];
+static const char* const* g_symbols; static int g_items, g_finishAfter; static SText* g_key; static SParser* g_local;
+extern "C" SText** __fastcall Append(SText** self, int, const char* chars) { NEED(self == &g_save); Log(chars); return self; }
+extern "C" void __fastcall CheckCRC(SContext* c, int, const char* name) { NEED(c == &g_context); Log("CRC "); Log(name); Log(";"); }
+extern "C" void __fastcall KeyOut(SText** traits, int, SContext* c, SText** out, SText* const* value) { NEED(c == &g_context && out == &g_save && *traits == 0); Log("key "); Log(Chars(*value)); }
+extern "C" void __fastcall LongOut(SContext* c, SText** out, const long* value) { NEED(c == &g_context && out == &g_save); sprintf(g_buf, "long %ld", *value); Log(g_buf); }
+extern "C" void __fastcall BinaryIn(void* stream, STree* tree) { NEED(stream == &g_loadStream && tree == &g_tree); Log("in"); }
+extern "C" void __fastcall BinaryOut(void* stream, STree* tree) { NEED(stream == &g_saveStream && tree == &g_tree); Log("out"); }
+extern "C" void __fastcall Clear(STree* tree, int) { NEED(tree == &g_tree); Log("clear"); }
+extern "C" SParser* __fastcall ParserCopy(SParser* self, int, const SParser* other) { NEED(other == &g_parser); g_local = self; *self = *other; Log("parser "); return self; }
+extern "C" void __fastcall ParserEnd(SParser* self, int) { NEED(self == g_local); Log("end"); }
+extern "C" bool __fastcall Skip(SParser* self, int, SText* const* name)
 {
-    CheckCRC(name);
-    CPersistTraits<CCharString> keyTraits;
-    switch (Mode) {
-    case 1:
-        for (SMapNode* it = map._M_header->_M_left; it != map._M_header; it = _M_increment(it)) {
-            *PStringToSaveTo += name;
-            *PStringToSaveTo += "[";
-            keyTraits.TransferOut(this, PStringToSaveTo, &it->first);
-            *PStringToSaveTo += "] ";
-            long value = it->second;
-            TransferOutLong_009e2560(this, PStringToSaveTo, &value);
-            *PStringToSaveTo += ";\r\n";
-        }
-        return;
-    case 2:
-        TransferMapIn_00463732(PLoadStream, map);
-        return;
-    case 3:
-        TransferMapOut_0046367a(PSaveStream, map);
-        return;
-    case 4:
-        map.clear();
-        return;
-    default: {
-        CStringParser parser(*PParser);
-        long nameLength = strlen(name);
-        while (!Finished && parser.SkipToItem(name)) {
-            long start = parser.CursorPos.StringPos - nameLength;
-            if (parser.ReadAsSymbol() == "[") {
-                CPersistTraits<CCharString> traits;
-                CCharString key;
-                traits.TransferIn(this, &parser, &key);
-                if (parser.ReadAsSymbol() == "]") {
-                    map.find(key);
-                    long value;
-                    TransferInLong_009e2590(this, &parser, &value);
-                    map.insert(CStringLongPair(key, value));
-                    EntryTransferred();
-                    if (parser.ReadAsSymbol() == ";")
-                        CleanText(start, parser.CursorPos.StringPos);
-                    else
-                        Error(parser, "Unable to find terminating semicolon.");
-                } else
-                    Error(parser, "Unable to find terminating bracket.");
-            } else
-                Error(parser, "Unable to find opening bracket.");
-        }
-        return;
-    }
-    }
+    NEED(self == g_local && strcmp(Chars(*name), "Sounds") == 0);
+    if (g_items-- <= 0) { Log("none "); return false; }
+    self->StringPos += 100; Log("item "); return true;
 }
-
-static int g_live = 0, g_fail = 0;
-#define CHECK(c) do { if (!(c)) { printf("check failed line %d\n", __LINE__); ++g_fail; } } while (0)
-static CCharStringData* MakeData(const char* t) {
-    CCharStringData* d = (CCharStringData*)malloc(sizeof(CCharStringData));
-    size_t n = strlen(t); d->Data.PData = (char*)malloc(n + 1); memcpy(d->Data.PData, t, n + 1);
-    d->Data.StringLength = (unsigned long)n; d->Data.DataLength = (unsigned long)n; d->Data.UseFastExtend = false; d->NoRefs = 1; ++g_live; return d;
-}
-static void FreeData(CCharStringData* d) { if (d) { free(d->Data.PData); free(d); --g_live; } }
-static const char* Text(const CCharString& c) { return c.PStringData ? c.PStringData->Data.PData : ""; }
-long __fastcall Compare_00411570(const char* a, const char* b) { return strcmp(a, b); }
-CCharString::CCharString() : PStringData(0) { }
-CCharString::CCharString(const char* text, long) : PStringData(MakeData(text)) { }
-CCharString::CCharString(const CCharString& other) : PStringData(other.PStringData ? MakeData(other.PStringData->Data.PData) : 0) { }
-CCharString::~CCharString() { FreeData(PStringData); PStringData = 0; }
-const CCharString& CCharString::operator+=(const char* text) {
-    const char* old = Text(*this); char* buf = (char*)malloc(strlen(old) + strlen(text) + 1);
-    strcpy(buf, old); strcat(buf, text); FreeData(PStringData); PStringData = MakeData(buf); free(buf); return *this;
-}
-CBase::~CBase() { }
-static const char* g_tokens[8]; static int g_tok = 0, g_skips = 0, g_skipLimit = 0;
-CStringParser::CStringParser(const CStringParser& o) : CBase(o), String(o.String), BaseLineOffset(o.BaseLineOffset), Filename(o.Filename),
-    TempCharString(o.TempCharString), Comments(o.Comments), ErrorCallback(o.ErrorCallback), CursorPos(o.CursorPos) { }
-CStringParser::~CStringParser() { }
-bool CStringParser::SkipToItem(const CCharString& name) { CHECK(strcmp(Text(name), "Name") == 0); if (g_skips++ >= g_skipLimit) return false; CursorPos.StringPos = 20; return true; }
-CCharString CStringParser::ReadAsSymbol() { CursorPos.StringPos += 2; return CCharString(g_tokens[g_tok++]); }
-template <class T> void CPersistTraits<T>::TransferIn(CPersistContext*, CStringParser*, T* value) { value->~T(); new (value) T("Key1"); }
-template <class T> void CPersistTraits<T>::TransferOut(CPersistContext*, CCharString* out, T* value) { *out += Text(*value); }
-void __fastcall TransferInLong_009e2590(CPersistContext*, CStringParser*, long* value) { *value = 42; }
-void __fastcall TransferOutLong_009e2560(CPersistContext*, CCharString* out, long* value) { char b[32]; sprintf(b, "%ld", *value); *out += b; }
-SMapNode* __cdecl _M_increment(SMapNode* node) { return node->_M_right; }
-static int g_find = 0, g_erase = 0, g_insert = 0, g_clear = 0, g_in = 0, g_out = 0; static char g_insKey[32]; static long g_insVal = 0; static void* g_stream = 0;
-SMapNode* CStringLongMap::find(const CCharString& key) { CHECK(strcmp(Text(key), "Key1") == 0); ++g_find; return _M_header; }
-
-CStringLongIterator CStringLongMap::insert(const CStringLongPair& value) { ++g_insert; strcpy(g_insKey, Text(value.first)); g_insVal = value.second; CStringLongIterator r; r._M_node = _M_header; return r; }
-void CStringLongMap::clear() { ++g_clear; }
-void __fastcall TransferMapOut_0046367a(CDataOutputStream* stream, CStringLongMap&) { ++g_out; g_stream = stream; }
-void __fastcall TransferMapIn_00463732(CMemoryDataInputStream* stream, CStringLongMap&) { ++g_in; g_stream = stream; }
-static int g_crc = 0, g_err = 0, g_entries = 0; static long g_cleanStart = -1, g_cleanEnd = -1;
-void CPersistContext::CheckCRC(const char* name) { CHECK(strcmp(name, "Name") == 0); ++g_crc; }
-void CPersistContext::Error(const CStringParser&, const CCharString&) { ++g_err; }
-void CPersistContext::EntryTransferred() { ++g_entries; }
-void CPersistContext::CleanText(long start, long end) { g_cleanStart = start; g_cleanEnd = end; }
-
+extern "C" SText** __fastcall ReadAsSymbol(SParser* self, int, SText** result) { NEED(self == g_local && *g_symbols); self->StringPos += 1; ++g_live; *result = Make(*g_symbols++); return result; }
+extern "C" void __fastcall KeyIn(SText** traits, int, SContext* c, SParser* parser, SText** key) { NEED(c == &g_context && parser == g_local && *key == 0); g_key = *key = Make("Door"); Log("key "); }
+extern "C" void __fastcall LongIn(SContext* c, SParser* parser, long* value) { NEED(c == &g_context && parser == g_local); *value = 42; parser->StringPos += 5; Log("long "); }
+extern "C" SNode* __fastcall MFind(const STree* tree, int, SText* const* key) { NEED(tree == &g_tree && *key == g_key); return g_tree.Header; }
+extern "C" SNode** __fastcall InsertEqual(STree* tree, int, SNode** result, const SPair* v) { NEED(tree == &g_tree); sprintf(g_buf, "insert %s %ld ", Chars(v->Key), v->Value); Log(g_buf); *result = 0; return result; }
+extern "C" void __fastcall Found(SContext* c, int) { NEED(c == &g_context); Log("found "); if (--g_finishAfter == 0) c->Finished = true; }
+extern "C" void __fastcall CleanOutLine(SContext* c, int, long start, long end) { NEED(c == &g_context); sprintf(g_buf, "clean %ld %ld ", start, end); Log(g_buf); }
+extern "C" void __fastcall PersistError(const SContext* c, int, const SParser* parser, SText* const* message) { NEED(c == &g_context && parser == g_local); Log(Chars(*message)); Log(" "); }
+extern "C" void __fastcall Row(SContext* context, int, const char* name, STree* map, const long* defaultValue);
+static const long g_default = 9;
+static void Try(long mode) { g_context.Mode = mode; g_context.Finished = false; Row(&g_context, 0, "Sounds", &g_tree, &g_default); }
+static void Load(const char* const* symbols, int items, int finishAfter, const char* log, int line) { g_symbols = symbols; g_items = items; g_finishAfter = finishAfter; Try(0); Expect(log, line); NEED(*g_symbols == 0 && g_parser.StringPos == 1000); }
 int main()
 {
-    CPersistContext c; memset(&c, 0, sizeof(c));
-    CCharString saved; c.PStringToSaveTo = &saved;
-    c.PLoadStream = (CMemoryDataInputStream*)0x1111; c.PSaveStream = (CDataOutputStream*)0x2222;
-    SMapNode header, n1, n2; header._M_left = &n1; n1._M_right = &n2; n2._M_right = &header;
-    new (&n1.first) CCharString("A"); n1.second = 1; new (&n2.first) CCharString("B"); n2.second = 2;
-    CStringLongMap map; map._M_header = &header; long def = 0;
-    int live0 = g_live;
-    c.Mode = 1; c.TransferMap("Name", map, def);
-    CHECK(strcmp(Text(saved), "Name[A] 1;\r\nName[B] 2;\r\n") == 0); CHECK(g_live == live0 + 1);
-    c.Mode = 2; c.TransferMap("Name", map, def); CHECK(g_in == 1 && g_out == 0 && g_stream == (void*)0x1111);
-    c.Mode = 3; c.TransferMap("Name", map, def); CHECK(g_in == 1 && g_out == 1 && g_stream == (void*)0x2222);
-    c.Mode = 4; c.TransferMap("Name", map, def); CHECK(g_clear == 1);
-    static char raw[sizeof(CStringParser)]; memset(raw, 0, sizeof(raw));
-    CStringParser* proto = (CStringParser*)raw; c.PParser = proto;
-    g_tokens[0] = "["; g_tokens[1] = "]"; g_tokens[2] = ";"; g_tok = 0; g_skips = 0; g_skipLimit = 1;
-    c.Mode = 0; c.Finished = false; c.TransferMap("Name", map, def);
-    CHECK(g_insert == 1 && strcmp(g_insKey, "Key1") == 0 && g_insVal == 42);
-    CHECK(g_find == 1); CHECK(g_entries == 1 && g_err == 0);
-    CHECK(g_cleanStart == 20 - 4 && g_cleanEnd == 26);
-    g_tokens[0] = "("; g_tok = 0; g_skips = 0; g_skipLimit = 1; c.TransferMap("Name", map, def);
-    CHECK(g_err == 1 && g_insert == 1);
-    c.Finished = true; g_tok = 0; g_skips = 0; c.TransferMap("Name", map, def); CHECK(g_tok == 0);
-    CHECK(g_live == live0 + 1 && g_crc == 7);
-    if (g_fail) { printf("00463334_TEST FAIL\n"); return 1; }
-    printf("00463334_TEST PASS\n");
-    return 0;
+    g_context.Parser = &g_parser; g_context.StringToSaveTo = &g_save; g_context.LoadStream = &g_loadStream; g_context.SaveStream = &g_saveStream; g_parser.StringPos = 1000;
+    static SNode h, n[3]; SText t[3]; Text(t[0], "a"); Text(t[1], "b"); Text(t[2], "b");
+    for (int i = 0; i < 3; ++i) { n[i].Item.Key = &t[i]; n[i].Item.Value = i * 7 - 1; }
+    Put(n[1], true, &h, &n[0], &n[2]); Put(n[0], false, &n[1], 0, 0); Put(n[2], false, &n[1], 0, 0); Put(h, false, &n[1], &n[0], &n[2]);
+    g_tree.Header = &h; g_tree.Count = 3;
+    Try(1); Expect("CRC Sounds;Sounds[key a] long -1;\r\nSounds[key b] long 6;\r\nSounds[key b] long 13;\r\n", __LINE__);
+    Put(h, false, 0, &h, &h); Try(1); Expect("CRC Sounds;", __LINE__);      // nothing to save
+    Try(2); Expect("CRC Sounds;in", __LINE__);
+    Try(3); Expect("CRC Sounds;out", __LINE__);
+    Try(4); Expect("CRC Sounds;clear", __LINE__);
+    static const char* const none[] = { 0 };
+    Load(none, 0, 0, "CRC Sounds;parser none end", __LINE__);
+    static const char* const two[] = { "[", "]", ";", "[", "]", ";", 0 };
+    Load(two, 2, 0, "CRC Sounds;parser item key long insert Door 42 found clean 1094 1108 item key long insert Door 42 found clean 1202 1216 none end", __LINE__);
+    static const char* const one[] = { "[", "]", ";", 0 };
+    Load(one, 2, 1, "CRC Sounds;parser item key long insert Door 42 found clean 1094 1108 end", __LINE__);   // finished: the second one is not asked for
+    static const char* const noOpen[] = { "x", "[", "]", ";", 0 };
+    Load(noOpen, 2, 0, "CRC Sounds;parser item Unable to find opening bracket. item key long insert Door 42 found clean 1195 1209 none end", __LINE__);
+    static const char* const noClose[] = { "[", ")", 0 };
+    Load(noClose, 1, 0, "CRC Sounds;parser item key Unable to find terminating bracket. none end", __LINE__);
+    static const char* const noEnd[] = { "[", "]", "", 0 };
+    Load(noEnd, 1, 0, "CRC Sounds;parser item key long insert Door 42 found Unable to find terminating semicolon. none end", __LINE__);
+    return Done("00463334_TEST PASS");
 }
