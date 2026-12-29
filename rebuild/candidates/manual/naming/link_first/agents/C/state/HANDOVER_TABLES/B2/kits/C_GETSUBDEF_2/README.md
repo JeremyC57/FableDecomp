@@ -1,6 +1,6 @@
 # C_GETSUBDEF_2: eight rows use the shared body of the definition lookups they call
 
-Account C kit, made on C's second machine. Eight rows, 8 new tests, no shared header is changed, no new switch, no flag. No own function changes a byte. Built with VC7.1 RTM (cl 13.10.3077) at 6abb1be221, gated at GATEDSHA. Independent of C_GETSUBDEF_1.
+Account C kit, made on C's second machine. Eight rows, 8 new tests, no shared header is changed, no new switch, no flag. No own function changes a byte. Built with VC7.1 RTM (cl 13.10.3077) at 6abb1be221, gated at b42aaca43a. Independent of C_GETSUBDEF_1.
 
 **Used copies that differ from their home** (uc_count.py, all eight rows)
 
