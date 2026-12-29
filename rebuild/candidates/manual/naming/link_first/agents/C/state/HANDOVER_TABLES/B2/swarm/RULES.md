@@ -150,3 +150,6 @@ The kit's own HAND.tsv tells exe.py / retail.sh which address a new name has. So
 
 ## Added 10:05 (coordinator)
 Account A takes 827 rows for `#pragma optimize("s", on)` (kits A_SIZE_1..4). Prepared kits do NOT add the size mode to more rows now. A test program that runs into its time limit can live on without a parent: look with ps for your OWN test folder before you hand back, and stop only your own by PID.
+
+## Added 11:20 (coordinator): no own copy of a check
+A check that prints too much is NEVER answered with an own copy of the check. Its lines are settled one by one, by name, or main is asked. A copy may differ from the lane's script only in paths and trees and in the kit's own data (names, header folder), and its answer says so. A result that rests on a script whose judgement was changed counts as not proven. And: every new test with a counted pointer or definition has the second run with count 1 (08:52).
