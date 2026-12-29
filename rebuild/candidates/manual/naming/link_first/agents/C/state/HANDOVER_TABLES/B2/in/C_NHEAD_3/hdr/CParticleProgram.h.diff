@@ -1,0 +1,14 @@
+--- a/rebuild/include/engine/CParticleProgram.h
++++ b/rebuild/include/engine/CParticleProgram.h
+@@ -61,6 +61,11 @@
+     CParticleProgram();
+     virtual ~CParticleProgram();
+     virtual void RelocateData(long,void*,void*,long);
++#ifdef FABLE_RETAIL_CPARTICLEPROGRAM_PREPAREFORRENDERING
++    // Opt-in (kit C_NHEAD_3, row 0x00B812F0): ?PrepareForRendering@CParticleProgram@@QAEXPAVC4DVector@@AAVCParticleSimulation@@MM@Z (both PDBs).
++    // Declaration only, no layout change.
++    void PrepareForRendering(C4DVector* vertices, CParticleSimulation& simulation, float simulation_interpolate, float initial_blend);   // 0x00AE1600
++#endif
+     const CParticleSimulation& PeekInitialSimulation() const { return InitialSimulation; }
+     CParticleSimulation& GetInitialSimulation() { return InitialSimulation; }
+ #ifdef FABLE_RETAIL_CPARTICLEPROGRAM_GETUSEDBONES_PUBLIC

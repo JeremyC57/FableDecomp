@@ -4,3 +4,7 @@ now:    RETAIL rows 19 {'EQUAL': 19}
 one byte of the EH code changed in a copy of the object:
 00c1da30 __ehhandler$?Receive@?$PKCMailbox@USFileReply@@@@QA | before: EQUAL | now: DIFFERS	$L571: byte 10 is b9, Fable.exe has b8 at 01212500
 00c3bf30 __ehhandler$?ReadRemote@CAudioFile@@QAE_NKKPAXKPAUI | before: EQUAL | now: DIFFERS	$L620: byte 20 is b9, Fable.exe has b8 at 01214eb0
+
+29 December 07:05: --self (the kit brings Unwind@ marks) and the parent name of an unwind row
+C_NHEAD_3, 81 rows: before 79 EQUAL and 2 DIFFERS (01214558 0121456a, no mark in the tree), with --self SELF_ADD.tsv 81 EQUAL; C_NMIX_17 58 of 58 EQUAL as before
+control: the parents of the two rows exchanged: before EQUAL (only the bytes were looked at), now DIFFERS: parent .. has home 00c37000, the block is reached from 00c36fb0

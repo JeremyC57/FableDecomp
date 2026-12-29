@@ -1,0 +1,14 @@
+--- a/rebuild/include/engine/CEngineClothRenderer.h
++++ b/rebuild/include/engine/CEngineClothRenderer.h
+@@ -79,6 +79,11 @@
+         unsigned long render_flags, bool b, bool c, unsigned long fvf, ERenderPassType pass, CEngineInternalPrimitiveMeshBase& primitive);
+     void ApplyTriVertexShader(unsigned long light_count, bool force, unsigned long render_flags);
+ #endif
++#ifdef FABLE_RETAIL_CENGINECLOTHRENDERER_GETPOSITIONBUFFER
++public:
++    // Opt-in (kit C_NHEAD_3, row 0x00B812F0): ?GetPositionBuffer@CEngineClothRenderer@@QAEPAVC4DVector@@K@Z (both PDBs). Declaration only.
++    C4DVector* GetPositionBuffer(unsigned long count);                  // 0x00BB1E30
++#endif
+ private:
+     C4DVector* GetNormalBuffer(unsigned long count);                    // 0x00BB1E90
+     void CalculateVertexNormals(const CParticleSimulation& simulation, const CParticleProgram& program);   // 0x00BB1F50

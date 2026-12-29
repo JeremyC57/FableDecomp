@@ -1,0 +1,13 @@
+--- a/rebuild/include/engine/CEngineInternalPrimitiveBase.h
++++ b/rebuild/include/engine/CEngineInternalPrimitiveBase.h
+@@ -114,6 +114,10 @@
+ public:
+ #endif
+  float GetCurrentInterpolate()const{return CurrentInterpolationInfo.InterpolationSetList[InterpolationSet].WFInterpolate;}
++#ifdef FABLE_RETAIL_CENGINEINTERNALPRIMITIVEBASE_BULLETTIMEINTERPOLATE
++ // Opt-in (kit C_NHEAD_3, row 0x00BD7110): FableWin.pdb ?GetCurrentBulletTimeInterpolate@CEngineInternalPrimitiveBase@@QBEMXZ, inline (0x00BD714A reads 0x0143B918 in place).
++ float GetCurrentBulletTimeInterpolate()const{return CurrentInterpolationInfo.BulletTimeCurrent.WFInterpolate;}
++#endif
+ #endif
+  void SetEnable(bool enable){Enable=enable;}
+ #ifdef FABLE_RETAIL_CENGINEINTERNALPRIMITIVEBASE_SCENE_ADDPRIMITIVE

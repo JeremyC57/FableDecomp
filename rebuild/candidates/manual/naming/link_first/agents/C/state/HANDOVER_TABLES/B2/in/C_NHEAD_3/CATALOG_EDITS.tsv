@@ -1,0 +1,38 @@
+address	field	old	new
+00bdd930	Module	CObjectCacheGroupOwner_00bdd930	CLocalDetailCacheMap::CObjectCacheGroupCollection
+00c1bda0	Module	CDistanceFalloff_00c1bda0	CFloatPair
+00c27ef0	Compiler	-	rtm-vs2003
+00c27ef0	CompilerFlags	-	/O2 /Oy /W3 /EHsc /Gr /MD
+00c28050	Compiler	-	rtm-vs2003
+00c28050	CompilerFlags	-	/O2 /Oy /W3 /EHsc /Gr /MD
+00c28080	Compiler	-	rtm-vs2003
+00c28080	CompilerFlags	-	/O2 /Oy /W3 /EHsc /Gr /MD
+00c282e0	Module	CLandscapeFreeAreaList_00c282e0	PKCHandleBasedMemoryPool
+00c286f0	Compiler	-	rtm-vs2003
+00c286f0	CompilerFlags	-	/O2 /Oy /W3 /EHsc /Gr /MD
+00c28a80	Compiler	-	rtm-vs2003
+00c28a80	CompilerFlags	-	/O2 /Oy /W3 /EHsc /Gr /MD
+00c2a3d0	Module	CSharedEntryTable	CResourceRegistry
+00c2a600	Module	CEngineResourceManager	CResourceRegistry
+00c2aab0	Module	_global	CSoundResource
+00c34440	Module	CVoiceParams	CQuadHolder
+00c36210	Module	_global	CResourceWorld
+00c36cb0	Module	_unattributed	CGridFractionVisitor
+00c37770	Module	CSharedEntry	CSoundResource
+00c377e0	Module	CSoundLoop_00c377f0	CSoundResource
+00c377f0	Module	CSoundLoop_00c377f0	CSoundResource
+00c37840	Module	CSoundLoop_00c37840	CSoundResource
+00c37930	Module	CSoundLoop_00c377f0	CSoundResource
+00c3e800	Module	CAudioDevice_00c3e800	CSalPlatform
+00c3f110	Module	_global	CSalPlatform
+00c3f280	Module	CAudioOutput_00c3f280	CSalPlatform
+00c3f710	Module	CCombatRenderer	CSalPlatform
+00c458a0	Module	CFalloffTable_00c458a0	CAmbientCube
+00c547d0	Module	CStereoWidener	CSalXTC
+00c62780	Module	CEditWorld	CPKDecompressedStream
+00c628a0	Module	CAIBrain	CPKDecompressedStream
+00c628c0	Module	CEditWorld	CPKDecompressedStream
+00c628d0	Module	CAIBrain	CPKDecompressedStream
+00c628f0	Module	_unattributed	CPKDecompressedStream
+00c62a30	Module	_global	C16BitSamplePtr
+01229480	Module	_global	CTCWife
