@@ -42,10 +42,28 @@ def fn(p,name):
         if q==name and s>0:
             h=20+40*(s-1); sz,ptr,rp=struct.unpack_from('<III',b,h+16); nr=struct.unpack_from('<H',b,h+32)[0]; in_s=sorted(x[1] for x in N.values() if x[2]==s and x[1]>v and not x[0].startswith('$')); e=in_s[0] if in_s else sz
             return b[ptr+v:ptr+e],[(struct.unpack_from('<I',b,rp+10*j)[0]-v,N[struct.unpack_from('<I',b,rp+10*j+4)[0]],struct.unpack_from('<H',b,rp+10*j+8)[0]) for j in range(nr) if v<=struct.unpack_from('<I',b,rp+10*j)[0]<e],v
+UNW=set()
+for l in open(O+'self_symbols.tsv',errors='replace'):
+    if '\tUnwind@' in l: UNW.add(l[:8])
+def unwind(p,a):   # 2026-12-29: an unwind row (cleanup code of a function): the block in the object ends at `__ehhandler$name`; in Fable.exe the block ends at the same helper, the first one behind the row. Compared: from the row's address to the helper, bytes and targets.
+    b=open(p,'rb').read(); sp,ny=struct.unpack_from('<II',b,8); st=sp+18*ny; i=0; N={}; A0=int(a,16); w=rd(A0,0x600) or b''
+    e=next((j for j in range(len(w)-10) if w[j]==0xb8 and w[j+5]==0xe9 and (A0+j+10+struct.unpack_from('<i',w,j+6)[0])&0xffffffff==0xbfeb34),None)
+    if e is None: return None
+    while i<ny:
+        o=sp+18*i; q=b[o:o+8]; q=b[st+struct.unpack('<I',q[4:])[0]:].split(b'\0',1)[0] if q[:4]==b'\0\0\0\0' else q.rstrip(b'\0'); N[i]=(q.decode('latin-1'),struct.unpack_from('<I',b,o+8)[0],struct.unpack_from('<h',b,o+12)[0]); i+=1+b[o+17]
+    par=set(x[0] for x in (l.split('\t')[1:2] for l in open(O+'self_symbols.tsv',errors='replace') if l.startswith(a)))|{m[1] for m in re.finditer(r'(?m)^// Leaf:\s*(\?\S+@@\S+)',src(a))}
+    for q,v,s in N.values():
+        if q.startswith('__ehhandler$') and q[12:] in par and s>0 and v-e>=0:
+            h=20+40*(s-1); ptr,rp=struct.unpack_from('<II',b,h+20); nr=struct.unpack_from('<H',b,h+32)[0]; v0=v-e
+            return b[ptr+v0:ptr+v],[(struct.unpack_from('<I',b,rp+10*j)[0]-v0,N[struct.unpack_from('<I',b,rp+10*j+4)[0]],struct.unpack_from('<H',b,rp+10*j+8)[0]) for j in range(nr) if v0<=struct.unpack_from('<I',b,rp+10*j)[0]<v],v0
+for a in rows:   # the kit's own names, from the // Leaf: line of its texts
+    m=re.search(r'(?m)^// Leaf:\s*(\?\S+@@\S+)',src(a))
+    if m: A[m[1]].add(a)
 ok=bad=nam=0
 for a in rows:
     t=src(a); m=re.search(r'(?m)^// Leaf:\s*(\?\S+@@\S+|_\$E\d+)',t); n=H.get(a) or own.get(a) or (m and m[1]); thin='thin' if re.search(r'(?m)^#include "\.\./src/compiled/',t) else 'own '
-    f=fn(OBJ+'/%s.obj'%a,n) if n else None
+    f=unwind(OBJ+'/%s.obj'%a,a) if a in UNW else fn(OBJ+'/%s.obj'%a,n) if n else None
+    if a in UNW: m=None
     if not f and m: n=m[1]; f=fn(OBJ+'/%s.obj'%a,n)
     if not f: print('BAD',a,thin,'NOT IN THE OBJECT',str(n)[:110]); bad+=1; continue
     x,rel,v=f; y=bytearray(rd(int(a,16),len(x))); x0=bytearray(x); note=[]
@@ -55,6 +73,9 @@ for a in rows:
             if val!=(int(a,16)+sv-v+ad)&0xffffffff: note.append('%x label'%o)
             continue
         tgt=(int(a,16)+o+4+val-ad if ty==0x14 else val-ad)&0xffffffff
+        if q.startswith('__ehhandler$') and '%08x'%tgt not in A.get(q,()):   # 2026-12-29: the function's own exception helper: `mov eax, its table; jmp __CxxFrameHandler 00bfeb34`; the table's content is compared by retail.sh
+            h=rd(tgt,10) or b''; mg=struct.unpack_from('<I',h,1)[0] if len(h)==10 else 0; m0=rd(mg,4) or b''
+            if q[12:]==n and len(h)==10 and h[0]==0xb8 and h[5]==0xe9 and (tgt+10+struct.unpack_from('<i',h,6)[0])&0xffffffff==0xbfeb34 and m0==b'\x20\x05\x93\x19': continue
         if '%08x'%tgt not in A.get(q,()) and not q.startswith(('__real@','??_C@')): note.append('%x %s is %08x here'%(o,q[:60],tgt))
     df=[i for i in range(len(x0)) if x0[i]!=y[i]]
     if df or note: print('BAD' if df else 'NAME',a,thin,len(x),'bytes, differing',len(df),[hex(i) for i in df[:4]],' | '.join(note)[:300])

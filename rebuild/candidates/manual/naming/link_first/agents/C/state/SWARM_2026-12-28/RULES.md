@@ -65,3 +65,4 @@ State facts with the log they stand in. What was not run is called not run. Ques
 - `NAME` lines (same bytes, a target whose address stands in no table) are read one by one: a global that the kit names anew gets a line `symbol address` in the kit's list, with the reason (PDB) in the README. (C_NR408_1: GResetThingUIDs = 013b8636.)
 - Lane 1's own trial compares with HEAD's object (obj_old): exe.py is run in addition for every kit of lane 1.
 - main runs research/exekit.sh on the gate's objects; store.sh refuses a kit without it.
+- `bash $S/swarm/tool/retail.sh KIT SRC OBJ ROWS [NAMES.tsv ..]` (absolute paths) goes further: exception tables, strings and unwind blocks too. Both must say every row EQUAL. co.sh calls a row NAME_ONLY only when it also equals Fable.exe.
