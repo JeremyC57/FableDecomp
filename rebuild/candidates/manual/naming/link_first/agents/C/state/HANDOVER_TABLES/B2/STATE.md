@@ -524,3 +524,4 @@ Task and rules: `../README.md`. Brief of the two builders: `BRIEF_B2.md`. Sessio
 - 29 Dec 19:18: C_NMIX_11 LANDED (7113f7c379). Census at 6e91997fcd; lane 3 moves when C_NTEXT_7 gives the ticket back, then C_NMIX_17 builds. Next at A: C_NHEAD_5.
 - 29 Dec 19:30: C_WSCRIPT_1 BUILT (93 rows, sha 1db3b5cdc5, base ff8cc12b1e, no overlap with C_NMIX_11), read by me, with C (in/C_WSCRIPT_1). Lane 4 free: C_NTEXT_8 cures (go file). Build folders of landed kits deleted for room.
 - 29 Dec 19:36: C_NTEXT_8 cured (117 rows, 0051cdf0 joined), two texts with C; its workflow agent waits for the line HEAD MOVED in go/C_NTEXT_8: write it after C_WSCRIPT_1 has landed AND lane 4 has moved.
+- 29 Dec 19:40: C_NHEAD_5 LANDED (259ed71b0f), merged; census at 936db5b71e; none of our 12 open kits has a file in common with it. Lane 3 moves to the head after C_NTEXT_7, so C_NMIX_17 begins there.
