@@ -6,3 +6,4 @@
 - 10:15: all 94 rows EQUAL as single compiles (cure/); next: hobj.sh, copiesonly, chkall, tests, tables
 - 11:00: copiesonly co0.tsv: 21 NAME_ONLY, 73 need own-object tests; tests written by gent.py + gent1..4.py (stubs gens.py), run with trun.sh LOG ROW..
 - 11:40: r5.sh runs all checks (log r5.log); tests t1/t3 wait for the lock; tables by fill.sh + names6.py; header diffs by mkhdr.sh in swarm/hdr/C_NTEXT_2
+- 12:30: 86 own tests written (own.lst), all passed singly; tc.sh runs all tests (logs/tall.log) and the controls (ctl2.py, ctl.log)

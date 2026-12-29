@@ -5,3 +5,4 @@
 06:33 main: HOME_CHANGE.tsv would STOP the build: home_change.py takes only addresses of its MAY list, and templates / members of class templates / ??_G need no line. The ten lines 004ab8f0 00c88900 00cb94d0 00cbada0 00cbbad0 00cbc580 00cbd310 00cbd670 00cd2eb6 00cd3119 go out (name them in the README instead); only 0065fbe1 stays.
 08:19: account A has put 0065fbe1 on the MAY list (merged from FullDecomp-C).
 08:23 COORDINATOR: 58 rows ACCEPTED with both CTCVillage.h switches (stay there) and HasBuildingAsHomeOrWork.h; README line of 00c59960 corrected (float&). PREPARED AND FINISHED. 0065fbe1 on the MAY list. Order C_NMIX_11, C_NMIX_17, C_WCURE_16 (exekit.sh, gate); C_NTEXT_7 and C_NHEAD_3 in between.
+08:56 COORDINATOR: 0095f9a0 -> 006aeb60 accepted; C_NTEXT_2 is built soon after this kit.

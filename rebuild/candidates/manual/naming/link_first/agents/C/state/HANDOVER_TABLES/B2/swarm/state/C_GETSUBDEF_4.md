@@ -3,3 +3,4 @@
 - Next: tests with 0x5A fill, wide control (gs4/rt3.py), in/C_GETSUBDEF_4 to 20 rows, chkkit, joint 6b, README.
 - 08:55 clock: in/C_GETSUBDEF_4 holds 20 rows (old five: gs4/in5). Tests: gs4/fill.py (five + 005b43a2), gs4/better.py (12 tests of C_NCURE_17, made from its tests: run it again when they change), gs4/tests2.py + mkt2.py (new: 00706b50 005e4430). NEVER run gs4/mkt.py now (it would write the old tests; gs4/chkkit20.sh leaves it out).
 - Control gs4/rt3.sh OUT ROWS (OBJS=folder; ONLYRUN=1 = tests only); logs gs4/r_*.out. All checks: gs4/chkkit20.sh C_GETSUBDEF_4 sh2/gs4b.
+- 09:00 clock: 5b4eba's ten new cases come from gs4/model4eba.py (a second writing of the function in Python; gives all eight old logs too). Final controls: gs4/r_1.out r_2.out (run 08:57). Left: chkkit20 (sh2/gs4b), exe.py + retail.sh, README.
