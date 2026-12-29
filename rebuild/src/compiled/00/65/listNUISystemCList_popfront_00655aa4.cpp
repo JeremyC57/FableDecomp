@@ -2,6 +2,8 @@
 // Leaf: ?pop_front@?$list@VCAutoPickup@CAutoPickupBar@NPlayerGui@@V?$allocator@VCAutoPickup@CAutoPickupBar@NPlayerGui@@@std@@@std@@QAEXXZ
 // Retail: Fable.exe (TLC, VC7.1) @ 0x00655AA4.
 // Identity: the erase callee is landed for list<CAutoPickup>.
+// Size mode: 0x00655AA4 is no multiple of 16, so the file was compiled for size (VC7.1 puts a function compiled for speed on a multiple of 16).
+#pragma optimize("s", on)
 #define FABLE_RETAIL_CCHARSTRING
 #define FABLE_RETAIL_CWIDESTRING
 #define FABLE_RETAIL_NPLAYERGUI_CMULTISTATBAR_PASS23

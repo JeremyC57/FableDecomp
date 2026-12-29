@@ -8,6 +8,8 @@
 //   IsCreatureAssignedToTask, propagated). Name: FableWin.pdb (one PDB) ??$?8VCThing@@@@YI_NPBVCBaseObject@@ABV?$CIntelligentPointer@VCThing@@@@@Z,
 //   the `==` twin of the landed operator!=<CThing> 0x005CBDD2 (FableWin ??$?9VCThing@@@@YI_NPBVCBaseObject@@...) right before it, and the
 //   same body as the landed operator==<CThingPlayerCreature> 0x00933250 (engine/CIntelligentPointer.h _EQUAL_RAW_ITEM_FIRST_BODY).
+// Size mode: 0x005CBDFA is no multiple of 16, so the file was compiled for size (VC7.1 puts a function compiled for speed on a multiple of 16).
+#pragma optimize("s", on)
 #include "rebuild_abi.h"
 class CBaseObject;
 class CThing;

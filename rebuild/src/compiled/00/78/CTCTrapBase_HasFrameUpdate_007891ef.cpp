@@ -3,6 +3,8 @@
 // Retail: Fable.exe (TLC, VC7.1) @ 0x007891EF, thiscall, `ret`.
 // Identity: slot 8 of CTCProjectileTrap's vtable 0x0126B90C (defined here: the slot holds this body in 3 vtable(s), all of CTCTrapBase or derived); the Xbox 360 Test PDB virtual order (third source) aligned on 14 TLC-named slots of that vtable puts HasFrameUpdate(void) at this slot; Ego_r/FableWin name set: ?HasFrameUpdate@CTCTrapBase@@UBE_NXZ; `ret` matches the signature.
 // Header: engine/CTCTrapBase.h (opt-ins as in the landed row CTCWeaponTrail_UpdateWeaponTrails_0076efa0.cpp).
+// Size mode: 0x007891EF is no multiple of 16, so the file was compiled for size (VC7.1 puts a function compiled for speed on a multiple of 16).
+#pragma optimize("s", on)
 #define FABLE_RETAIL_CENGINEPERSISTENTPRIMITIVEBASE
 #define FABLE_RETAIL_CTCGRAPHICAPPEARANCE_FOCAL
 #define FABLE_RETAIL_CTCWEAPONTRAIL_UPDATE

@@ -5,6 +5,8 @@
 //   0x005BC4CB, this row, (GetCanItemBeUsed 0x005BC4DB,) SetCanItemBeUsed 0x005BC4DF is the Ego_r run 0x0061F34A .. 0x0061F367 (two empty
 //   sound members between them in Ego_r have no retail body). The one caller, CTCInventoryQuests::DrawPreparePrimitivesForRendering
 //   0x0061B3C0, passes its prepare info and the information-screen flag.
+// Size mode: 0x005BC4D8 is no multiple of 16, so the file was compiled for size (VC7.1 puts a function compiled for speed on a multiple of 16).
+#pragma optimize("s", on)
 #define FABLE_RETAIL_CCHARSTRING
 #define FABLE_RETAIL_CWIDESTRING
 #define FABLE_RETAIL_CTCBASE

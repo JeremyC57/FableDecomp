@@ -6,6 +6,8 @@
 //   CObservable_AddExclusiveObserver_00643ff6.cpp, Leaf AddExclusiveObserver; the manifest's NUISystem::CObservable label is propagated).
 // Layout: as the landed UpdateCrime's model: Ego_r.pdb CCrimeStatBar CurrentFine at retail +0x68 (PDB +0x78; the retail CStatBase
 //   is 0x10 shorter), the CStatBar / CStatBase bases flattened to padding here.
+// Size mode: 0x00643FF6 is no multiple of 16, so the file was compiled for size (VC7.1 puts a function compiled for speed on a multiple of 16).
+#pragma optimize("s", on)
 namespace NPlayerGui {
 class CCrimeStatBar { public:
     unsigned char _pad00[0x68];                         // +0x00 CStatBar : CStatBase

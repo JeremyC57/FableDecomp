@@ -8,6 +8,8 @@
 // GetIsHeroEnemyOfGuards (0x00658604, which reads +0xd4).
 // Callees: CTCBase::GetWorld() const @ 0x00686A70 (result unused: the static frame read goes through the world reference),
 // CWorld::GetFrame() @ 0x0049D870 (static __fastcall).
+// Size mode: 0x006585EE is no multiple of 16, so the file was compiled for size (VC7.1 puts a function compiled for speed on a multiple of 16).
+#pragma optimize("s", on)
 #define FABLE_RETAIL_DEF_CLASS_BASE
 #define FABLE_RETAIL_CCOUNTEDPOINTER
 #define FABLE_RETAIL_CINTELLIGENTPOINTER

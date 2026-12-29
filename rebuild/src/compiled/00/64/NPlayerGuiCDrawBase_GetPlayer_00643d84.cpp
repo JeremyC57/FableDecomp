@@ -7,6 +7,8 @@
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x00643D84, 8 bytes: `mov ecx,[ecx+8] ; jmp 0x00449970` (CPlayerManager::GetMainPlayer, the
 //   non-const one -- PlayerManager is a CPlayerManager* member, so the const member calls through a pointer to non-const).
 // Layout: Ego_r.pdb NPlayerGui::CDrawBase (vptr, PlayerGui +0x04, PlayerManager +0x08, ...), as the landed c702 rows 0x00657200 / 0x00657D90.
+// Size mode: 0x00643D84 is no multiple of 16, so the file was compiled for size (VC7.1 puts a function compiled for speed on a multiple of 16).
+#pragma optimize("s", on)
 #include "engine/CPlayerManager.h"                       // GetMainPlayer() 0x00449970 / const 0x00449960
 class CPlayerGui;
 class CWorld;

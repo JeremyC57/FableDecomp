@@ -1,0 +1,167 @@
+addr       parity           behav  name
+004e6cc1   WARN SHARED_HEADER_AVAILABLE CAreaOfEffectAttackDef (engine/CAreaOfEffectAttackDef.h)
+004e6cc1   MATCH            PASS   Copy
+004e7559   WARN SHARED_HEADER_AVAILABLE CTCBoastingPodium (engine/CTCBoastingPodium.h)
+004e7559   MATCH            PASS   HasFrameUpdate
+004ea20e   WARN SHARED_HEADER_AVAILABLE CPersistContext (engine/CPersistContext.h)
+004ea20e   WARN SHARED_HEADER_AVAILABLE CReplaceableMeshDef (engine/CReplaceableMeshDef.h)
+004ea20e   RELOCATION_MATCH PASS   Transfer
+004eb907   WARN SHARED_HEADER_AVAILABLE CMultiStaticMeshEntryDef (engine/CMultiStaticMeshEntryDef.h)
+004eb907   RELOCATION_MATCH PASS   Copy
+004ed459   WARN SHARED_HEADER_AVAILABLE CVectorMap (engine/CVectorMap.h)
+004ed459   WARN SHARED_HEADER_AVAILABLE CAnimationSet (engine/CAnimationSet.h)
+004ed459   WARN SHARED_HEADER_AVAILABLE CPersistContext (engine/CPersistContext.h)
+004ed459   WARN SHARED_HEADER_AVAILABLE CAnimatingObjectDef (engine/CAnimatingObjectDef.h)
+004ed459   RELOCATION_MATCH PASS   Transfer
+0059b795   WARN SHARED_HEADER_AVAILABLE CTCInventoryTrade (engine/CTCInventoryTrade.h)
+0059b795   RELOCATION_MATCH PASS   ProcessInventoryInputDown
+005fa496   WARN SHARED_HEADER_AVAILABLE CVectorMap (engine/CVectorMap.h)
+005fa496   RELOCATION_MATCH PASS   Sort
+0064464c   WARN SHARED_HEADER_AVAILABLE CDrawStamina (engine/NPlayerGui_CDrawStamina.h)
+0064464c   RELOCATION_MATCH PASS   ClearEffects
+00658e73   WARN SHARED_HEADER_AVAILABLE CTCVillage (engine/CTCVillage.h)
+00658e73   RELOCATION_MATCH PASS   ResetCrier
+00788d68   WARN SHARED_HEADER_AVAILABLE CIntelligentPointer (engine/CIntelligentPointer.h)
+00788d68   WARN STANDIN_LEAF ??$?0V?$CIntelligentPointer@VCThing@@@@M@?$pair@V?$CIntelligentPointer@VCThing@@@@J@std@@QAE@ABU?$pair@V?$CIntelligentPointer@VCThing@@@@M@1@@Z (catalog std::pair<CIntelligentPointer<CThing>, long>::pair; names another function)
+00788d68   RELOCATION_MATCH PASS   pair
+008fd2e5   WARN SHARED_HEADER_AVAILABLE CAIStateGroup_MinionSleep (engine/CAIStateGroup_MinionSleep.h)
+008fd2e5   RELOCATION_MATCH PASS   GetName
+008fd343   WARN SHARED_HEADER_AVAILABLE CAIStateGroup_MinionReactToCriminal (engine/CAIStateGroup_MinionReactToCriminal.h)
+008fd343   RELOCATION_MATCH PASS   GetName
+008fd37c   WARN SHARED_HEADER_AVAILABLE CAIStateGroup_MinionGuardFollowPlayer (engine/CAIStateGroup_MinionGuardFollowPlayer.h)
+008fd37c   RELOCATION_MATCH PASS   GetName
+008fd40d   WARN SHARED_HEADER_AVAILABLE CAIStateGroup_MinionMotherProtectFamily (engine/CAIStateGroup_MinionMotherProtectFamily.h)
+008fd40d   RELOCATION_MATCH PASS   GetName
+008fd483   WARN SHARED_HEADER_AVAILABLE CAIStateGroup_MinionFaceHero (engine/CAIStateGroup_MinionFaceHero.h)
+008fd483   RELOCATION_MATCH PASS   GetName
+008fd4bc   WARN SHARED_HEADER_AVAILABLE CAIStateGroup_MinionReactToCorpse (engine/CAIStateGroup_MinionReactToCorpse.h)
+008fd4bc   RELOCATION_MATCH PASS   GetName
+008fd582   WARN SHARED_HEADER_AVAILABLE CAIStateGroup_MinionSitAtWork (engine/CAIStateGroup_MinionSitAtWork.h)
+008fd582   RELOCATION_MATCH PASS   GetName
+
+WINS: 17
+  004e6cc1 MATCH CAreaOfEffectAttackDef::?Copy@CAreaOfEffectAttackDef@@UAEXPBVCDefClassBase@@@Z
+  004e7559 MATCH CTCBoastingPodium::?HasFrameUpdate@CTCBoastingPodium@@UBE_NXZ
+  004ea20e RELOCATION_MATCH CReplaceableMeshDef::?Transfer@CReplaceableMeshDef@@UAEXAAVCPersistContext@@@Z
+  004eb907 RELOCATION_MATCH CMultiStaticMeshEntryDef::?Copy@CMultiStaticMeshEntryDef@@UAEXPBVCDefClassBase@@@Z
+  004ed459 RELOCATION_MATCH CAnimatingObjectDef::?Transfer@CAnimatingObjectDef@@UAEXAAVCPersistContext@@@Z
+  0059b795 RELOCATION_MATCH CTCInventoryTrade::?ProcessInventoryInputDown@CTCInventoryTrade@@UAEXXZ
+  005fa496 RELOCATION_MATCH CVectorMap<long,long,CKeyPairCompareLess<long,long> >::?Sort@?$CVectorMap@JJV?$CKeyPairCompareLess@JJ@@@@QAEXXZ
+  0064464c RELOCATION_MATCH NPlayerGui::CDrawStamina::?ClearEffects@CDrawStamina@NPlayerGui@@QAEXXZ
+  00658e73 RELOCATION_MATCH CTCVillage::?ResetCrier@CTCVillage@@QAEXXZ
+  00788d68 RELOCATION_MATCH std::pair<CIntelligentPointer<CThing>, long>::??$?0V?$CIntelligentPointer@VCThing@@@@M@?$pair@V?$CIntelligentPointer@VCThing@@@@J@std@@QAE@ABU?$pair@V?$CIntelligentPointer@VCThing@@@@M@1@@Z
+  008fd2e5 RELOCATION_MATCH CAIStateGroup_MinionSleep::?GetName@CAIStateGroup_MinionSleep@@SI?AVCCharString@@XZ
+  008fd343 RELOCATION_MATCH CAIStateGroup_MinionReactToCriminal::?GetName@CAIStateGroup_MinionReactToCriminal@@SI?AVCCharString@@XZ
+  008fd37c RELOCATION_MATCH CAIStateGroup_MinionGuardFollowPlayer::?GetName@CAIStateGroup_MinionGuardFollowPlayer@@SI?AVCCharString@@XZ
+  008fd40d RELOCATION_MATCH CAIStateGroup_MinionMotherProtectFamily::?GetName@CAIStateGroup_MinionMotherProtectFamily@@SI?AVCCharString@@XZ
+  008fd483 RELOCATION_MATCH CAIStateGroup_MinionFaceHero::?GetName@CAIStateGroup_MinionFaceHero@@SI?AVCCharString@@XZ
+  008fd4bc RELOCATION_MATCH CAIStateGroup_MinionReactToCorpse::?GetName@CAIStateGroup_MinionReactToCorpse@@SI?AVCCharString@@XZ
+  008fd582 RELOCATION_MATCH CAIStateGroup_MinionSitAtWork::?GetName@CAIStateGroup_MinionSitAtWork@@SI?AVCCharString@@XZ
+addr       parity           behav  name
+004e6d71   WARN SHARED_HEADER_AVAILABLE CTCLightningNode (engine/CTCLightningNode.h)
+004e6d71   MATCH            PASS   GetInterfaceType
+004e7e36   WARN SHARED_HEADER_AVAILABLE CPersistContext (engine/CPersistContext.h)
+004e7e36   WARN SHARED_HEADER_AVAILABLE CSkeletalMorphDef (engine/CSkeletalMorphDef.h)
+004e7e36   RELOCATION_MATCH PASS   Transfer
+004ea6d8   WARN SHARED_HEADER_AVAILABLE CTavernGameDef (engine/CTavernGameDef.h)
+004ea6d8   MATCH            PASS   Copy
+004ec153   WARN SHARED_HEADER_AVAILABLE CSoundAtmospheresDef (engine/CSoundAtmospheresDef.h)
+004ec153   RELOCATION_MATCH PASS   Transfer
+004ede1b   WARN SHARED_HEADER_AVAILABLE CPersistContext (engine/CPersistContext.h)
+004ede1b   WARN SHARED_HEADER_AVAILABLE CMultiStaticMeshDef (engine/CMultiStaticMeshDef.h)
+004ede1b   RELOCATION_MATCH PASS   Transfer
+005f8578   WARN SHARED_HEADER_AVAILABLE CDefPointeeBase (engine/CDefPointeeBase.h)
+005f8578   WARN SHARED_HEADER_AVAILABLE CHeroAbilityDef (engine/CHeroAbilityDef.h)
+005f8578   WARN SHARED_HEADER_AVAILABLE CDefPointer (engine/CDefPointer.h)
+005f8578   MATCH            PASS   pair
+00643d84   WARN SHARED_HEADER_AVAILABLE CDrawBase (engine/NPlayerGui_CDrawBase.h)
+00643d84   RELOCATION_MATCH PASS   GetPlayer
+00645605   WARN SHARED_HEADER_AVAILABLE CDrawQuickAccessIcons (engine/NPlayerGui_CDrawQuickAccessIcons.h)
+00645605   RELOCATION_MATCH PASS   ClearEffects
+00787c34   WARN SHARED_HEADER_AVAILABLE CTCProjectileTrap (engine/CTCProjectileTrap.h)
+00787c34   MATCH            PASS   ResetTrap
+008fd242   WARN SHARED_HEADER_AVAILABLE CAIStateGroup_MinionWander (engine/CAIStateGroup_MinionWander.h)
+008fd242   RELOCATION_MATCH PASS   GetName
+008fd2f8   WARN SHARED_HEADER_AVAILABLE CAIStateGroup_MinionWorkInInn (engine/CAIStateGroup_MinionWorkInInn.h)
+008fd2f8   RELOCATION_MATCH PASS   GetName
+008fd356   WARN SHARED_HEADER_AVAILABLE CAIStateGroup_MinionGuardReactToCriminal (engine/CAIStateGroup_MinionGuardReactToCriminal.h)
+008fd356   RELOCATION_MATCH PASS   GetName
+008fd3b4   WARN SHARED_HEADER_AVAILABLE CAIStateGroup_MinionGossip (engine/CAIStateGroup_MinionGossip.h)
+008fd3b4   RELOCATION_MATCH PASS   GetName
+008fd433   WARN SHARED_HEADER_AVAILABLE CAIStateGroup_MinionKidGroupTag (engine/CAIStateGroup_MinionKidGroupTag.h)
+008fd433   RELOCATION_MATCH PASS   GetName
+008fd496   WARN SHARED_HEADER_AVAILABLE CAIStateGroup_MinionPutOutFires (engine/CAIStateGroup_MinionPutOutFires.h)
+008fd496   RELOCATION_MATCH PASS   GetName
+008fd51f   WARN SHARED_HEADER_AVAILABLE CAIStateGroup_MinionHasInformation (engine/CAIStateGroup_MinionHasInformation.h)
+008fd51f   RELOCATION_MATCH PASS   GetName
+
+WINS: 16
+  004e6d71 MATCH CTCLightningNode::?GetInterfaceType@CTCLightningNode@@UBE?AW4ETCInterfaceType@@XZ
+  004e7e36 RELOCATION_MATCH CSkeletalMorphDef::?Transfer@CSkeletalMorphDef@@UAEXAAVCPersistContext@@@Z
+  004ea6d8 MATCH CTavernGameDef::?Copy@CTavernGameDef@@UAEXPBVCDefClassBase@@@Z
+  004ec153 RELOCATION_MATCH CSoundAtmospheresDef::?Transfer@CSoundAtmospheresDef@@UAEXAAVCPersistContext@@@Z
+  004ede1b RELOCATION_MATCH CMultiStaticMeshDef::?Transfer@CMultiStaticMeshDef@@UAEXAAVCPersistContext@@@Z
+  005f8578 MATCH std::pair<long,CDefPointer<const CHeroAbilityDef> >::??0?$pair@JV?$CDefPointer@$$CBVCHeroAbilityDef@@@@@std@@QAE@ABU01@@Z
+  00643d84 RELOCATION_MATCH NPlayerGui::CDrawBase::?GetPlayer@CDrawBase@NPlayerGui@@QBEABVCPlayer@@XZ
+  00645605 RELOCATION_MATCH NPlayerGui::CDrawQuickAccessIcons::?ClearEffects@CDrawQuickAccessIcons@NPlayerGui@@QAEXXZ
+  00787c34 MATCH CTCProjectileTrap::?ResetTrap@CTCProjectileTrap@@MAEXXZ
+  008fd242 RELOCATION_MATCH CAIStateGroup_MinionWander::?GetName@CAIStateGroup_MinionWander@@SI?AVCCharString@@XZ
+  008fd2f8 RELOCATION_MATCH CAIStateGroup_MinionWorkInInn::?GetName@CAIStateGroup_MinionWorkInInn@@SI?AVCCharString@@XZ
+  008fd356 RELOCATION_MATCH CAIStateGroup_MinionGuardReactToCriminal::?GetName@CAIStateGroup_MinionGuardReactToCriminal@@SI?AVCCharString@@XZ
+  008fd3b4 RELOCATION_MATCH CAIStateGroup_MinionGossip::?GetName@CAIStateGroup_MinionGossip@@SI?AVCCharString@@XZ
+  008fd433 RELOCATION_MATCH CAIStateGroup_MinionKidGroupTag::?GetName@CAIStateGroup_MinionKidGroupTag@@SI?AVCCharString@@XZ
+  008fd496 RELOCATION_MATCH CAIStateGroup_MinionPutOutFires::?GetName@CAIStateGroup_MinionPutOutFires@@SI?AVCCharString@@XZ
+  008fd51f RELOCATION_MATCH CAIStateGroup_MinionHasInformation::?GetName@CAIStateGroup_MinionHasInformation@@SI?AVCCharString@@XZ
+addr       parity           behav  name
+004e6d87   WARN SHARED_HEADER_AVAILABLE CTCLightningNode (engine/CTCLightningNode.h)
+004e6d87   MATCH            PASS   HasFrameUpdate
+004e7fc2   WARN SHARED_HEADER_AVAILABLE CTCCreatureHitNotification (engine/CTCCreatureHitNotification.h)
+004e7fc2   MATCH            PASS   GetInterfaceType
+004eb6c8   WARN SHARED_HEADER_AVAILABLE CMultiStaticMeshDef (engine/CMultiStaticMeshDef.h)
+004eb6c8   RELOCATION_MATCH PASS   Copy
+004ec16f   WARN SHARED_HEADER_AVAILABLE CObjectAugmentationsDef (engine/CObjectAugmentationsDef.h)
+004ec16f   MATCH            PASS   Copy
+005819f2   WARN SHARED_HEADER_AVAILABLE CTCBase (engine/CTCBase.h)
+005819f2   WARN SHARED_HEADER_AVAILABLE CTCInventory (engine/CTCInventory.h)
+005819f2   RELOCATION_MATCH PASS   GetQuickAccessIndexFromButtonIndex
+005fa47d   WARN SHARED_HEADER_AVAILABLE CVectorMap (engine/CVectorMap.h)
+005fa47d   RELOCATION_MATCH PASS   Sort
+00643ff6   WARN SHARED_HEADER_AVAILABLE CCrimeStatBar (engine/NPlayerGui_CCrimeStatBar.h)
+00643ff6   MATCH            PASS   SetFine
+00645821   WARN SHARED_HEADER_AVAILABLE CDrawMeleeActionButtonEffects (engine/NPlayerGui_CDrawMeleeActionButtonEffects.h)
+00645821   RELOCATION_MATCH PASS   ClearEffects
+00787d94   WARN SHARED_HEADER_AVAILABLE CTCBase (engine/CTCBase.h)
+00787d94   WARN SHARED_HEADER_AVAILABLE CTCTrapBase (engine/CTCTrapBase.h)
+00787d94   RELOCATION_MATCH PASS   OnKill
+008fd2b7   WARN SHARED_HEADER_AVAILABLE CAIStateGroup_GoToBed (engine/CAIStateGroup_GoToBed.h)
+008fd2b7   RELOCATION_MATCH PASS   GetName
+008fd31d   WARN SHARED_HEADER_AVAILABLE CAIStateGroup_MinionFindPersonalSpace (engine/CAIStateGroup_MinionFindPersonalSpace.h)
+008fd31d   RELOCATION_MATCH PASS   GetName
+008fd369   WARN SHARED_HEADER_AVAILABLE CAIStateGroup_MinionGuardReactToBribe (engine/CAIStateGroup_MinionGuardReactToBribe.h)
+008fd369   RELOCATION_MATCH PASS   GetName
+008fd3e5   WARN SHARED_HEADER_AVAILABLE CAIStateGroup_BanditGossip (engine/CAIStateGroup_BanditGossip.h)
+008fd3e5   RELOCATION_MATCH PASS   GetName
+008fd446   WARN SHARED_HEADER_AVAILABLE CAIStateGroup_MinionKidCalledToMother (engine/CAIStateGroup_MinionKidCalledToMother.h)
+008fd446   RELOCATION_MATCH PASS   GetName
+008fd4a9   WARN SHARED_HEADER_AVAILABLE CAIStateGroup_MinionWatchFires (engine/CAIStateGroup_MinionWatchFires.h)
+008fd4a9   RELOCATION_MATCH PASS   GetName
+008fd557   WARN SHARED_HEADER_AVAILABLE CAIStateGroup_MinionSitOnSeat (engine/CAIStateGroup_MinionSitOnSeat.h)
+008fd557   RELOCATION_MATCH PASS   GetName
+
+WINS: 16
+  004e6d87 MATCH CTCLightningNode::?HasFrameUpdate@CTCLightningNode@@UBE_NXZ
+  004e7fc2 MATCH CTCCreatureHitNotification::?GetInterfaceType@CTCCreatureHitNotification@@UBE?AW4ETCInterfaceType@@XZ
+  004eb6c8 RELOCATION_MATCH CMultiStaticMeshDef::?Copy@CMultiStaticMeshDef@@UAEXPBVCDefClassBase@@@Z
+  004ec16f MATCH CObjectAugmentationsDef::?Copy@CObjectAugmentationsDef@@UAEXPBVCDefClassBase@@@Z
+  005819f2 RELOCATION_MATCH CTCInventory::?GetQuickAccessIndexFromButtonIndex@CTCInventory@@QBEJJ@Z
+  005fa47d RELOCATION_MATCH CVectorMap<long,EHeroAbility,CKeyPairCompareLess<long,EHeroAbility> >::?Sort@?$CVectorMap@JW4EHeroAbility@@V?$CKeyPairCompareLess@JW4EHeroAbility@@@@@@QAEXXZ
+  00643ff6 MATCH NPlayerGui::CCrimeStatBar::?SetFine@CCrimeStatBar@NPlayerGui@@QAEXJ@Z
+  00645821 RELOCATION_MATCH NPlayerGui::CDrawMeleeActionButtonEffects::?ClearEffects@CDrawMeleeActionButtonEffects@NPlayerGui@@QAEXXZ
+  00787d94 RELOCATION_MATCH CTCTrapBase::?OnKill@CTCTrapBase@@UAEXXZ
+  008fd2b7 RELOCATION_MATCH CAIStateGroup_GoToBed::?GetName@CAIStateGroup_GoToBed@@SI?AVCCharString@@XZ
+  008fd31d RELOCATION_MATCH CAIStateGroup_MinionFindPersonalSpace::?GetName@CAIStateGroup_MinionFindPersonalSpace@@SI?AVCCharString@@XZ
+  008fd369 RELOCATION_MATCH CAIStateGroup_MinionGuardReactToBribe::?GetName@CAIStateGroup_MinionGuardReactToBribe@@SI?AVCCharString@@XZ
+  008fd3e5 RELOCATION_MATCH CAIStateGroup_BanditGossip::?GetName@CAIStateGroup_BanditGossip@@SI?AVCCharString@@XZ
+  008fd446 RELOCATION_MATCH CAIStateGroup_MinionKidCalledToMother::?GetName@CAIStateGroup_MinionKidCalledToMother@@SI?AVCCharString@@XZ
+  008fd4a9 RELOCATION_MATCH CAIStateGroup_MinionWatchFires::?GetName@CAIStateGroup_MinionWatchFires@@SI?AVCCharString@@XZ
+  008fd557 RELOCATION_MATCH CAIStateGroup_MinionSitOnSeat::?GetName@CAIStateGroup_MinionSitOnSeat@@SI?AVCCharString@@XZ

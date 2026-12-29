@@ -4,6 +4,8 @@
 //   that base's four virtuals in this order: GetScreenName, GetPlayerMode, GetScreenType, IsInventoryScreen; the Xbox 360 Test PDB agrees);
 //   Ego_r/FableWin name set: ?IsInventoryScreen@CTCInventoryTrade@@UBE_NXZ; the body returns the value the enum names for this screen.
 // Header: prelude as in the landed row CTCInventoryTrade_OnChangeCategory_005b306f.cpp.
+// Size mode: 0x005B3073 is no multiple of 16, so the file was compiled for size (VC7.1 puts a function compiled for speed on a multiple of 16).
+#pragma optimize("s", on)
 #define FABLE_RETAIL_CTCINVENTORYTRADE_HISCREEN
 #define FABLE_RETAIL_CTCINVENTORYTRADE_VSLOTS
 #define FABLE_RETAIL_CCHARSTRING

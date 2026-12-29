@@ -10,6 +10,8 @@
 //   ??0CBase@@QAE@XZ); a namespace move is more than a name / access / qualifier respell (R522-7), so the row now takes the shared
 //   engine/NHeroInformationScreens_CBase.h with its existing FABLE_RETAIL_NHEROINFORMATIONSCREENS_CBASE_ORIGINAL_MEMBERS_PASS22 class
 //   (Ego_r.pdb members: CBase(), ~CBase(), Copy, the three pure virtuals, IsInventoryScreen). No header change.
+// Size mode: 0x0066E734 is no multiple of 16, so the file was compiled for size (VC7.1 puts a function compiled for speed on a multiple of 16).
+#pragma optimize("s", on)
 #define FABLE_RETAIL_NHEROINFORMATIONSCREENS_CBASE_ORIGINAL_MEMBERS_PASS22
 #include "engine/NHeroInformationScreens_CBase.h"
 

@@ -6,6 +6,8 @@
 //   (public const) and the landed binder NPlayerGui::CDrawAbilityButtons::UpdateWeaponAbilities 0x0064B1AC (the paired call at retail
 //   0x0064B293 binds this spelling); was the stand-in forwarder ?Run@T@@QAEXXZ (catalog _global::Forward_IsThingCarryingMeleeWeapon_via0x4_005c2ded).
 //   On engine/CTCInventoryWeapons.h (the binder's PASS27 opt-in) + engine/CTCCarrying.h; the parent accessor is CTCBase::GetParentThing.
+// Size mode: 0x005C2DED is no multiple of 16, so the file was compiled for size (VC7.1 puts a function compiled for speed on a multiple of 16).
+#pragma optimize("s", on)
 #define FABLE_RETAIL_DEF_CLASS_BASE
 #define FABLE_RETAIL_CINTELLIGENTPOINTER
 #define FABLE_RETAIL_CTCBASE

@@ -5,6 +5,8 @@
 //   (public const) + the body: element `ability` of ExperienceSpentOnAbilities (std::vector<long>, Ego_r +0x148, the engine/CTCInventoryAbilities.h
 //   retail layout). The catalog label GetAbilityLevel belongs to 0x005EDE93 (the +0x160 Abilities vector, same 16-byte shape). Sole landed
 //   caller: 0x005724CD InitialiseExperienceSpendValues (the ability spend values), respelled in the same hand-back. Was the stand-in S::GetAbilityLevel.
+// Size mode: 0x005EE136 is no multiple of 16, so the file was compiled for size (VC7.1 puts a function compiled for speed on a multiple of 16).
+#pragma optimize("s", on)
 #define FABLE_RETAIL_CTCBASE
 #define FABLE_RETAIL_DEF_CLASS_BASE
 #define FABLE_RETAIL_CTCINVENTORYABILITIES

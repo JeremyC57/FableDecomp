@@ -9,6 +9,8 @@
 //   CClass_00645605::GetTarget_00645605 (module _unattributed); the class model below is local (no shared header for
 //   CDrawQuickAccessIcons) on the shared engine/NPlayerGui_CDrawBase.h.
 // Callees: NPlayerGui::CDrawBase::ClearEffects 0x006445BA (jmp).
+// Size mode: 0x00645605 is no multiple of 16, so the file was compiled for size (VC7.1 puts a function compiled for speed on a multiple of 16).
+#pragma optimize("s", on)
 #define FABLE_RETAIL_NPLAYERGUI_CDRAWBASE_CLEAREFFECTS
 #include "engine/NPlayerGui_CDrawBase.h"
 namespace NPlayerGui {

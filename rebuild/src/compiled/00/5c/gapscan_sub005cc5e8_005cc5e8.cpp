@@ -5,6 +5,8 @@
 //   The class token T is a pre-existing stand-in, kept because renaming it would move other symbols.
 // Member getter at this+0xd4. __fastcall this=ecx. pack(1) keeps the field at
 // the retail byte offset (natural alignment would shift an odd one).
+// Size mode: 0x005CC5E8 is no multiple of 16, so the file was compiled for size (VC7.1 puts a function compiled for speed on a multiple of 16).
+#pragma optimize("s", on)
 #pragma pack(push,1)
 struct T {
     char pad[0xd4];

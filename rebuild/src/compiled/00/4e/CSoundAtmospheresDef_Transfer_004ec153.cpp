@@ -6,6 +6,8 @@
 //   engine/CSubDefClassBase.h. No shared header exists for CSoundAtmospheresDef, so the row keeps its own model of the class, with the
 //   Ego_r.pdb members (SoundAtmospheres +0x28; the retail offsets are the Ego_r ones) and the virtual override
 //   ?Transfer@CSoundAtmospheresDef@@UAEXAAVCPersistContext@@@Z (Ego_r.pdb / FableWin.pdb).
+// Size mode: 0x004EC153 is no multiple of 16, so the file was compiled for size (VC7.1 puts a function compiled for speed on a multiple of 16).
+#pragma optimize("s", on)
 #define FABLE_RETAIL_DEF_CLASS_BASE
 #include "engine/CSubDefClassBase.h"
 #include "stlport/fable_containers.h"

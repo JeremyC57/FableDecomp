@@ -1,0 +1,3 @@
+# leaf ?OnHealthModified@CTCHeroStats@@QAEXXZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	6	-	n	n	?GetConstantFPS@CMainGameComponent@@SIJXZ
+NOADDR	NOADDR	-	-	pickany	7	-	n	n	?PeekHeroStatsDef@CGameDefinitionManager@@QBEABVCHeroStatsDef@@XZ

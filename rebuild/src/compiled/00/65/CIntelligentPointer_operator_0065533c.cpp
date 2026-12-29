@@ -11,6 +11,8 @@
 //   order), emitted out of line by explicit instantiation.
 // NF113 (PRIORITY q5007): was the untemplated stand-in CIntelligentPointer::operator=(CIntelligentPointer*) (??4CIntelligentPointer@@QAEPAV0@PAV0@@Z)
 //   over local CBaseIntelligentPointer / CIntelligentPointer models.
+// Size mode: 0x0065533C is no multiple of 16, so the file was compiled for size (VC7.1 puts a function compiled for speed on a multiple of 16).
+#pragma optimize("s", on)
 #define FABLE_RETAIL_CINTELLIGENTPOINTER
 #define FABLE_RETAIL_CINTELLIGENTPOINTER_ASSIGN
 #define FABLE_RETAIL_CINTELLIGENTPOINTER_ASSIGN_DIRECT

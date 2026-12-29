@@ -6,6 +6,8 @@
 //   callers are CTCInventoryTrade members (NF85's 0x005A731F port binds this spelling). The old row's free function DrawGetEnvironment and
 //   the catalog label GetMember_dword0xb8_005bc4c4 were placeholders.
 // NF87: re-authored as the member on the shared header (was a free function over an offset cast).
+// Size mode: 0x005BC4C4 is no multiple of 16, so the file was compiled for size (VC7.1 puts a function compiled for speed on a multiple of 16).
+#pragma optimize("s", on)
 #define FABLE_RETAIL_CCHARSTRING
 #define FABLE_RETAIL_CWIDESTRING
 #define FABLE_RETAIL_CTCBASE

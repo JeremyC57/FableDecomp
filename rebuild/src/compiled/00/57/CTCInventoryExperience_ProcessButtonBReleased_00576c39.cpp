@@ -9,6 +9,8 @@
 //   struct, binding the made-up @Helper_00576c0b@4 / @Tail_005bc66f@4. Names: Ego_r.pdb + FableWin.pdb
 //   ?ProcessButtonBReleased@CTCInventoryExperience@@UAEXXZ, ?ProcessExperienceActionAssign@CTCInventoryExperience@@QAEXXZ,
 //   ?ProcessButtonBReleased@CTCInventoryBase@NInventory@@UAEXXZ.
+// Size mode: 0x00576C39 is no multiple of 16, so the file was compiled for size (VC7.1 puts a function compiled for speed on a multiple of 16).
+#pragma optimize("s", on)
 #define FABLE_RETAIL_CTCBASE
 #define FABLE_RETAIL_CTCINVENTORYBASE
 #define FABLE_RETAIL_CTCINVENTORYBASE_VTABLE

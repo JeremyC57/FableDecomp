@@ -11,6 +11,8 @@
 // CMainGameComponent::ConstantFPS 0x01375550 (protected static, through the inline GetConstantFPS).
 // Name fix (agentNF8 2026-11-11): was the free `void __fastcall CTCHeroExperience_AddSuccessfulBlockParry(CTCHeroExperience*)` with
 // an invented `GetBigObj` callee; now the PDB member on the shared headers. See RENAMES.tsv.
+// Size mode: 0x0057A753 is no multiple of 16, so the file was compiled for size (VC7.1 puts a function compiled for speed on a multiple of 16).
+#pragma optimize("s", on)
 #define FABLE_RETAIL_CTCBASE
 #define FABLE_RETAIL_CCHARSTRING
 #define FABLE_RETAIL_CTCHEROSTATS

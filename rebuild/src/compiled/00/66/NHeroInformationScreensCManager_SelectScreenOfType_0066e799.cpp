@@ -9,6 +9,8 @@
 //   byte-identical setter (retail has no identical-code folding: one address, one name).
 // Layout: the header's LAYOUT opt-in (CurrentScreenIndex +0x28, descriptive member name; neither PDB gives the layout).
 // NF79 (round 7, q10959): re-authored on the shared header; was a free __fastcall stand-in over a local struct.
+// Size mode: 0x0066E799 is no multiple of 16, so the file was compiled for size (VC7.1 puts a function compiled for speed on a multiple of 16).
+#pragma optimize("s", on)
 #define FABLE_RETAIL_NHEROINFORMATIONSCREENS_CMANAGER
 #define FABLE_RETAIL_NHEROINFORMATIONSCREENS_CMANAGER_LAYOUT
 #include "engine/NHeroInformationScreens_CManager.h"

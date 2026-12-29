@@ -7,6 +7,8 @@
 //   CTCVillage::IsTimeToGoToTavern 0x0065AA6F calls it by this name. Was the made-up extern "C" FableIsAlive_65d624(Wrap*) (leaf
 //   @FableIsAlive_65d624@4) on local CThingBuilding / Wrap stand-ins; now the explicit instantiation of the engine/ThingAlive.h template
 //   (the landed IS_THING_ALIVE<CIntelligentPointer<CThingObject> > 0x0078B2A0 spelling) on engine/CThingBuilding.h.
+// Size mode: 0x0065D624 is no multiple of 16, so the file was compiled for size (VC7.1 puts a function compiled for speed on a multiple of 16).
+#pragma optimize("s", on)
 #define FABLE_RETAIL_CCHARSTRING
 #define FABLE_RETAIL_DEF_CLASS_BASE
 #define FABLE_RETAIL_CTCBASE

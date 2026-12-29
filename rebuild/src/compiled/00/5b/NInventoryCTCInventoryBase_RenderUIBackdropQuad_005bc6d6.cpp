@@ -12,6 +12,8 @@
 // copied into a new slot) and `ret 4`: a thiscall member whose `this` is unused.
 // Retry 10b: the alpha widened into a DOUBLE local and narrowed back at the call gives retail's FPU re-push; passing the float straight
 // through is a plain `mov eax ; push eax`.
+// Size mode: 0x005BC6D6 is no multiple of 16, so the file was compiled for size (VC7.1 puts a function compiled for speed on a multiple of 16).
+#pragma optimize("s", on)
 #define FABLE_RETAIL_CTCBASE
 #define FABLE_RETAIL_CTCINVENTORYBASE
 #define FABLE_RETAIL_CTCINVENTORYBASE_ORIGINAL_COMPLETE_METHODS_PASS22

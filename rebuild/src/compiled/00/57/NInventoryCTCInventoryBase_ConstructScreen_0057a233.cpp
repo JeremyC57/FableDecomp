@@ -7,6 +7,8 @@
 // Respell (agent DEF44, 2026-12-07): from the made-up ?ConstructScreen@CTCInventoryBase@@QAEHH@Z (a local non-virtual int stand-in, global
 //   scope) onto engine/NInventory_CTCInventoryBase.h's complete-method model (the 0x005BDCB4 macro set), so the ~CTCInventoryBase 0x005C00A0 vftable's slot 77 binds
 //   this self (vtgate2 / vtmi).
+// Size mode: 0x0057A233 is no multiple of 16, so the file was compiled for size (VC7.1 puts a function compiled for speed on a multiple of 16).
+#pragma optimize("s", on)
 #define FABLE_RETAIL_DEF_CLASS_BASE
 #define FABLE_RETAIL_CINTELLIGENTPOINTER
 #define FABLE_RETAIL_CTCBASE

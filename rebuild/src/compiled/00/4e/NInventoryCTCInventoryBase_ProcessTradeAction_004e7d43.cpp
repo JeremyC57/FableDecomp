@@ -5,6 +5,8 @@
 // Port (agent DEF38, 2026-12-07, R37-1): onto engine/NInventory_CTCInventoryBase.h (FABLE_RETAIL_CTCINVENTORYBASE_VTABLE declares the
 //   slot); was a row-local struct with the non-virtual stand-in ?ProcessTradeAction@CTCInventoryBase@@QAEXXZ.
 //   Name: FableWin.pdb (one PDB) ?ProcessTradeAction@CTCInventoryBase@NInventory@@UAEXXZ.
+// Size mode: 0x004E7D43 is no multiple of 16, so the file was compiled for size (VC7.1 puts a function compiled for speed on a multiple of 16).
+#pragma optimize("s", on)
 #define FABLE_RETAIL_CTCBASE
 #define FABLE_RETAIL_CTCINVENTORYBASE
 #define FABLE_RETAIL_CTCINVENTORYBASE_VTABLE

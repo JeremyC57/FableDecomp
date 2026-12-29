@@ -5,6 +5,8 @@
 // (NInventory::CTCInventoryBase::ProcessInventoryInputDown 0x005BDDB8); FableWin.pdb has ?ProcessInventoryInputUp@CTCInventoryTrade@@UAEXXZ and
 // ...Down (this one at 0x02314DE2), Up first as in retail. Retail kept the qualified base call as a tail jump.
 // Local model: no engine header for CTCInventoryTrade / CTCInventoryBase; only the slots matter.
+// Size mode: 0x0059B795 is no multiple of 16, so the file was compiled for size (VC7.1 puts a function compiled for speed on a multiple of 16).
+#pragma optimize("s", on)
 namespace NInventory {
 
 class CTCInventoryBase {

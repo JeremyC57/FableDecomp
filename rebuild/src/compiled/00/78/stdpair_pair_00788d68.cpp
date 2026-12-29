@@ -9,6 +9,8 @@
 //   on a global-namespace pair.
 // Shape: the STL member-template converting constructor `first(p.first), second(p.second)`: the source address in
 // edi for both members, the float converted through __ftol2 into +8 (CIntelligentPointer is 8 bytes: vptr + item).
+// Size mode: 0x00788D68 is no multiple of 16, so the file was compiled for size (VC7.1 puts a function compiled for speed on a multiple of 16).
+#pragma optimize("s", on)
 class CThing;
 
 template<class T> class CIntelligentPointer { public:

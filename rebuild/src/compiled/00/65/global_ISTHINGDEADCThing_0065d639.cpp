@@ -6,6 +6,8 @@
 //   Was the stand-in spelling ?IS_THING_DEAD@@YI_NPAPAVCThing@@@Z.
 // Model: the caller 0x0065B349's own declarations (its directives, forward declarations and type definitions, no function bodies) and one
 //   explicit instantiation of the member (FZ2 template-instance generator, tinst3; generated at 61ffd082fe).
+// Size mode: 0x0065D639 is no multiple of 16, so the file was compiled for size (VC7.1 puts a function compiled for speed on a multiple of 16).
+#pragma optimize("s", on)
 #include "fable_compiler.h"
 #define FABLE_RETAIL_CVECTORMAP_FORCEINLINE_FIND
 #define FABLE_RETAIL_CCHARSTRING

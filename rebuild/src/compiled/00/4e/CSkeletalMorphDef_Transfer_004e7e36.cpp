@@ -1,4 +1,6 @@
 // Leaf: ?Transfer@CSkeletalMorphDef@@UAEXAAVCPersistContext@@@Z
+// Size mode: 0x004E7E36 is no multiple of 16, so the file was compiled for size (VC7.1 puts a function compiled for speed on a multiple of 16).
+#pragma optimize("s", on)
 namespace std { template <class T1> class allocator; }
 namespace std { template <class T1, class T2> class vector; }
 class CDefString;

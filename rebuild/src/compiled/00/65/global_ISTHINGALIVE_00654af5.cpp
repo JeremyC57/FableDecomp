@@ -3,6 +3,8 @@
 // Retail: Fable.exe (TLC, VC7.1) @ 0x00654AF5 (__fastcall, the reference in ecx).
 // Port (NF40, round 4): was the extern "C" FableIsAlive_654af5 stand-in over a local CThingBuilding view; now the explicit
 //   instantiation of engine/ThingAlive.h's IS_THING_ALIVE<T> (FABLE_RETAIL_IS_THING_ALIVE) over engine/CThingObject.h (CThing::IsDead).
+// Size mode: 0x00654AF5 is no multiple of 16, so the file was compiled for size (VC7.1 puts a function compiled for speed on a multiple of 16).
+#pragma optimize("s", on)
 #define FABLE_RETAIL_CCHARSTRING
 #define FABLE_RETAIL_CCLASS
 #define FABLE_RETAIL_DEF_CLASS_BASE

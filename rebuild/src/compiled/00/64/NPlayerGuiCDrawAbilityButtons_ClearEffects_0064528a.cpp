@@ -6,6 +6,8 @@
 //   ?GetTarget_0064528a@CClass_0064528a@@UAEPAVCBaseObject@@XZ (NF177, q11775).
 // Layout: engine/NPlayerGui_CDrawAbilityButtons.h (FABLE_RETAIL_NPLAYERGUI_CDRAWABILITYBUTTONS_PASS23, sizeof 84): Effects +0x48.
 // Callees: NPlayerGui::CDrawBase::ClearEffects 0x006445BA (static __fastcall, the vector in ecx).
+// Size mode: 0x0064528A is no multiple of 16, so the file was compiled for size (VC7.1 puts a function compiled for speed on a multiple of 16).
+#pragma optimize("s", on)
 #define FABLE_RETAIL_DEF_CLASS_BASE
 #define FABLE_RETAIL_CENGINEPERSISTENTPRIMITIVEBASE
 #define FABLE_RETAIL_CENGINEPRIMITIVEHANDLE

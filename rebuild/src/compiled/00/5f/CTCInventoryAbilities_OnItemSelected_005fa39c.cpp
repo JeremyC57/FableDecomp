@@ -4,6 +4,8 @@
 // Port (agent DEF38, 2026-12-07, R37-1): onto engine/CTCInventoryAbilities.h (FABLE_RETAIL_CTCINVENTORYABILITIES_CTOR_VSLOTS declares the
 //   override), with the opt-in set of the landed ctor 0x005F3BCF; was a row-local class with the non-virtual stand-in
 //   OnItemSelected(int, int). Name: FableWin.pdb (one PDB) ?OnItemSelected@CTCInventoryAbilities@@UAEXJAA_N@Z.
+// Size mode: 0x005FA39C is no multiple of 16, so the file was compiled for size (VC7.1 puts a function compiled for speed on a multiple of 16).
+#pragma optimize("s", on)
 #define FABLE_RETAIL_DEF_CLASS_BASE
 #define FABLE_RETAIL_STLP_MAP
 #define FABLE_RETAIL_STLP_MAP_DTOR_DECL_ONLY
