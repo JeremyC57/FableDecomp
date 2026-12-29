@@ -456,3 +456,4 @@ Task and rules: `../README.md`. Brief of the two builders: `BRIEF_B2.md`. Sessio
 - 29 Dec 12:04: A put 0058148d 00689370 00612980 on the MAY list (C_NTEXT_2 keeps all 91 rows). A_SIZE_3 is queued at A; C tells us when it has landed, then the census is refilled.
 - 29 Dec 12:09: C_NMIX_24 checked: 70 EQUAL (59 compiled again by the checker), ten points (two landed callers of SetStockState, tests without stack fill, too few stores in the controls, README numbers); 00927df0 and 00927ea0 are to join (claim asked); cure runs next.
 - 29 Dec 12:10: A_SIZE_3 has landed (3601155fa8): all four size kits are in, A's queue is empty. The heads of both lanes stay at 4c8d6bf941 until the preparation has ended (agents work on them); then: move heads, refill the census for all four.
+- 29 Dec 12:17: C_NTEXT_2 checked: 91 EQUAL (all 91 compiled again by the checker), six points (one PDB name, control text, PDB log, three small ones); cure runs next.
