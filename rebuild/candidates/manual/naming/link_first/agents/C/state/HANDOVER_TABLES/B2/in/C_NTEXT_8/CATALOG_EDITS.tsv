@@ -1,0 +1,37 @@
+address	field	old	new
+00434ad0	Module	CPlayerGui	CDisplayEngine
+00449b40	Module	CEngine	CPlayerManager
+00478ebc	Module	_global	std
+004936ec	Module	_unattributed	CSubtitleRenderer::CEmbeddedHighlight
+0049b990	Module	_global	CFrameRateSmoother
+0051d2d0	Module	_gapscan	std::vector<CRegion,std::allocator<CRegion>>
+005486b0	Module	CEditControlCentre	CUserProfileManager
+005486d0	Module	CEditControlCentre	CUserProfileManager
+00557940	Module	CTCKraken	NUISystem::CKeyRedefiner
+005659d0	Module	_global	std
+00579044	Module	_unattributed	std
+005790e7	Module	_unattributed	std
+0057f62d	Module	_unattributed	std
+0057fed6	Module	std::_Rb_tree<unsigned long, pair<const unsigned long, V>, ...>	std::_Rb_tree<unsigned long,std::pair<unsigned long const,long>,std::_Select1st<std::pair<unsigned long const,long>>,std::less<unsigned long>,std::allocator<std::pair<unsigned long const,long>>>
+00592ad3	Module	CRetailList_node0xc_dword	std::list<NUISystem::CEditBox *,std::allocator<NUISystem::CEditBox *>>
+00592d22	Module	_unattributed	std
+005931b5	Module	_global	std::list<NUISystem::CEditBox *,std::allocator<NUISystem::CEditBox *>>
+005939ee	Module	_global	std::list<NUISystem::CEditBox *,std::allocator<NUISystem::CEditBox *>>
+00593f00	Module	_global	std::list<std::pair<CCharString,CCharString>,std::allocator<std::pair<CCharString,CCharString>>>
+00593f1f	Module	_global	std::list<std::pair<NUISystem::CComponent *,NUISystem::CComponent *>,std::allocator<std::pair<NUISystem::CComponent *,NUISystem::CComponent *>>>
+005949a5	Module	_global	std
+00594fdb	Module	CFrontEndManager	NUISystem::CFrontEndManager
+0059ac9f	Module	std::_Deque_base<NUISystem::CComponent*>	std::_Deque_base<NUISystem::CComponent *,std::allocator<NUISystem::CComponent *>>
+005bc501	Module	_global	NInventory::CTCInventoryBase
+005bc58c	Module	_global	NInventory::CTCInventoryBase
+005bec40	Module	CItem	NInventory::CItem
+005c13f9	Module	_unattributed	std
+005c14c4	Module	CPerItemData	NInventory::CPerItemData
+005f9e36	Module	CVectorMap<long,long>	CVectorMap_005f9e36
+00623f80	Module	_global	std
+00624800	Module	_global	std
+00624880	Module	_global	std
+00643e2e	Module	CDrawMiniMap	NPlayerGui::CDrawMiniMap
+00655516	Module	std::_Deque_base<std::pair<CCharString, long>>	std::_Deque_base<std::pair<CCharString,long>,std::allocator<std::pair<CCharString,long>>>
+009b58b0	Module	_global	std
+00a0e310	Module	std::_Deque_base	std::_Deque_base<C2DVector,std::allocator<C2DVector>>

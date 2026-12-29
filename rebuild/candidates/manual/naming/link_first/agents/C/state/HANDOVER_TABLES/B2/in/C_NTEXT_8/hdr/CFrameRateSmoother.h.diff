@@ -1,0 +1,13 @@
+--- a/rebuild/include/engine/CFrameRateSmoother.h
++++ b/rebuild/include/engine/CFrameRateSmoother.h
+@@ -19,6 +19,10 @@
+ #ifndef FABLE_RETAIL_CFRAMERATESMOOTHER_IMPLICIT_DTOR
+     virtual ~CFrameRateSmoother();
+ #endif
++#ifdef FABLE_RETAIL_CFRAMERATESMOOTHER_GETSMOOTHEDTIME_DECL
++    // Opt-in (row 0x0049B990): Ego_r.pdb / FableWin.pdb ?GetSmoothedTime@CFrameRateSmoother@@QBENXZ. Declaration only.
++    double GetSmoothedTime() const;                          // 0x0049B990
++#endif
+ #ifdef FABLE_RETAIL_CMAINGAMECOMPONENT_INIT_PASS30
+     bool Init(long, long);  // FableWin and Ego_r, native 0049BA70.
+ #endif

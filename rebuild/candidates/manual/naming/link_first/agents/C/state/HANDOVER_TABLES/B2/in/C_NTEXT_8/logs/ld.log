@@ -1,0 +1,10 @@
+kit stl 113 classes in 24 rows
+kit engine 35 classes in 21 rows
+kit other 7 classes in 7 rows
+HEAD stl 144 classes in 36 rows
+HEAD engine 198 classes in 71 rows
+HEAD other 27 classes in 23 rows
+stl in the kit, not in HEAD's text of the row: [('00478ebc', '__false_type'), ('0057f62d', '__false_type'), ('0057f62d', 'random_access_iterator_tag'), ('0057fed6', '_Rb_tree_base'), ('0057fed6', '_STLP_alloc_proxy'), ('00592d22', '__false_type'), ('00592d22', 'random_access_iterator_tag'), ('005c13f9', '__false_type'), ('005c13f9', 'random_access_iterator_tag'), ('0065ce9b', '_Const_traits'), ('006611f7', '_Const_traits'), ('0066124b', '_Const_traits'), ('00661287', '_Const_traits'), ('009b58b0', 'less')]
+rows 0043f310 00478ebc 004940ac 004c2ad0 004edcc2 005066e0 0057f62d 0057fed6 00580b2f 00592d22 0059ac9f 0059aef9 005c13f9 005d86b2 00655516 00655c55 0065ce9b 006611f7 0066124b 00661287 009b58b0 00a0e0a0 00a0e310 00d34fd0
+Counter({'__false_type': 12, '_STLP_alloc_proxy': 11, 'allocator': 11, 'random_access_iterator_tag': 6, '_Deque_iterator': 6, '_Rb_tree_node_base': 5, 'less': 5, 'pair': 5, '_Rb_tree_iterator': 5, '_Rb_tree_node': 4, '_Nonconst_traits': 4, '_Deque_base': 4, '_Const_traits': 4, 'back_insert_iterator': 4, '_Vector_base': 3, '_Rb_tree': 3, '_Rb_tree_base': 3, '_Select1st': 3, '_Deque_iterator_base': 3, 'vector': 2, 'input_iterator_tag': 2, 'mem_fun_t': 1, '__true_type': 1, 'map': 1, '_Identity': 1, '_Rb_tree_base_iterator': 1, '_List_iterator': 1, 'set': 1, '_Rb_global': 1})
+other [(('004940ac', 'CWideString'), ['candidates/build_number_compiled.h:9', 'fable_string.h:471']), (('00497350', 'CWideString'), ['candidates/build_number_compiled.h:9', 'fable_string.h:471']), (('00497500', 'CWideString'), ['candidates/build_number_compiled.h:9', 'fable_string.h:471']), (('00497620', 'CWideString'), ['candidates/build_number_compiled.h:9', 'fable_string.h:471']), (('005066e0', 'scoped_ptr'), ['boost/scoped_ptr.h:24', 'boost/scoped_ptr.h:67']), (('00655c55', 'CCharString'), ['candidates/build_number_compiled.h:16', 'fable_string.h:734']), (('009b58b0', 'CWideString'), ['candidates/build_number_compiled.h:9', 'fable_string.h:471'])]

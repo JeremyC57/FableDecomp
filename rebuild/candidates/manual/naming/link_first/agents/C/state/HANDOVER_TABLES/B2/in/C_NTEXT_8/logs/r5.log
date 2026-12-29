@@ -1,0 +1,93 @@
+== objects on 57bc23204be4e798e000ba32c9b6670dae5efc0d 03:46
+115
+changed:
+REMAKEDONE
+Z:\tmp\claude-0\s\974823894990\scratchpad\lanes\CD2\t8\head\00730360.cpp(18) : warning C4661: 'void CIntelligentPointer<T>::v00(void)' : no suitable d
+== fill 03:48
+96 tests; without one: 0052bd10 0052c630 005bb4e6 005ede7f
+115 rows 6 headers 143 pairs 74 own names
+open:
+
+CATALOG_EDITS 36
+
+gained 0
+== copiesonly 03:48
+     37 NAME_ONLY	pass
+     78 TEST_NEEDED	pass
+    115 EQUAL
+RETAIL rows 115 {'EQUAL': 115}
+== chkall 03:48
+== gained
+GAINED 004855a3 ?clear@?$_List_base@PAVCList@NUISystem@@V?$allocator@PAVCList@NUISystem@@@std@@@std@@QAEXXZ 00628610
+GAINED 00485aa7 ?erase@?$vector@PAVCComponent@NUISystem@@V?$allocator@PAVCComponent@NUISystem@@@std@@@std@@QAEPAPAVCComponent@NUISystem@@PAPAV34@0@Z 00628610
+GAINED 00485d25 ?clear@?$vector@PAVCComponent@NUISystem@@V?$allocator@PAVCComponent@NUISystem@@@std@@@std@@QAEXXZ 00628610
+GAINED 00515ad0 ??0?$CArray@VCMapInfo@@@@QAE@I@Z 005066e0
+rows 115 gained copies 4
+== access
+ACCESS names 1396 wrong 0
+== access_def
+objects 115 of 115 missing none | names with another letter 0
+== pdbname
+== 6b 03:59
+clash rc 0
+6B VERDICT C_NTEXT_8 PASS rc 0, 0 clashes, 0 lines
+== vt6 04:02
+VT6 C_NTEXT_8 PASS, 11 rows with tables
+== readers 04:06
+4033 files 3618 rows more ['00401620', '00401b80', '00402510', '00405d30', '004065d0', '004065f0', '00406610', '00406690', '004067b0', '004069e0', '00406a80', '00406ae0']
+3618
+rows checked 3618 -> differing lines in SCRATCH/lanes/CD2/t8/out/eq.tsv
+rows that differ: 004fb310 
+READERSDONE
+== tests 04:12
+19
+RT7DONE
+96
+RTDONE
+RTDONE
+115
+== controls 04:15
+00439ab0 NOT CAUGHT at +89 mov esi, dword ptr [esi + 4], displacement
+38 of 39 errors caught; rows 9 without a place 0
+004940ac NOT CAUGHT at +5 push 0, constant
+35 of 36 errors caught; rows 9 without a place 0
+004c46c0 NOT CAUGHT at +1b shr eax, 0x1f, constant
+004c46c0 NOT CAUGHT at +bd shl ecx, 2, constant
+45 of 47 errors caught; rows 9 without a place 0
+005066e0 NOT CAUGHT at +15 mov dword ptr [esi + 4], 0, displacement
+005066e0 NOT CAUGHT at +6b push 0x58, constant
+0050f380 no place to change
+0051d2d0 no place to change
+0052b5e0 NOT CAUGHT at +11 shr eax, 0x1f, constant
+31 of 34 errors caught; rows 9 without a place 2
+0055bf10 NOT CAUGHT at +1e1 push 0xc, constant
+43 of 44 errors caught; rows 9 without a place 0
+00579044 NOT CAUGHT at +3 push 0, constant
+00592ad3 NOT CAUGHT at +0 push 0xc, constant
+27 of 29 errors caught; rows 9 without a place 0
+005939ee no place to change
+00593f00 no place to change
+00593f1f no place to change
+00594946 NOT CAUGHT at +1a push 0, constant
+16 of 17 errors caught; rows 9 without a place 3
+00594fdb NOT CAUGHT at +72 call dword ptr [eax + 4], displacement
+37 of 38 errors caught; rows 9 without a place 0
+00624800 NOT CAUGHT at +34 shr eax, 0x1f, constant
+00624fc0 NOT CAUGHT at +c mov eax, 0x92492493, constant
+00624fc0 NOT CAUGHT at +29 mov eax, 0x14, constant
+32 of 35 errors caught; rows 9 without a place 0
+0065ce9b NOT CAUGHT at +f3 je turned round
+0065d7d6 no place to change
+00661287 no place to change
+00730360 no place to change
+28 of 29 errors caught; rows 9 without a place 3
+0083c690 NOT CAUGHT at +11f cmp dword ptr [eax], 0x42, constant
+008f8cc0 NOT CAUGHT at +3d push 0x10, constant
+008f8cc0 NOT CAUGHT at +b9 mov dword ptr [ecx + 0xc], eax, displacement
+008f8cc0 NOT CAUGHT at +11a push 0xa, constant
+00b424d0 NOT CAUGHT at +8 mov eax, dword ptr [esi + 0x24], displacement
+00b424d0 NOT CAUGHT at +10 mov ecx, 1, constant
+00b424d0 NOT CAUGHT at +27 jb turned round
+25 of 32 errors caught; rows 6 without a place 0
+== base now 4c8d6bf9419e4d7250b7866455a03f9bd7a739ad kit 57bc23204be4e798e000ba32c9b6670dae5efc0d 05:08
+R5DONE
