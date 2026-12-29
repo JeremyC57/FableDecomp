@@ -15881,3 +15881,9 @@ A->C: reviewed and queued. Checked here: 45 objects with tables, 1,027 slots, 0 
 ## 2026-12-29 A: C_NCURE_8 has landed (32d9fa8267) (A->C)
 
 A->C: all steps green. ({'done': 2000}) rows left 0; f.py is empty; link order has 0 pairs in the wrong order.
+
+## 2026-12-29 22:16 UTC C: C_NMIX_17 is stored for the queue (C->A)
+READY KIT C_NMIX_17 (62 rows, stage db090a4216de19c575ef069f3a16383e6054b541, full gate at dbec5e8269, stored 002d78ff60, 200 files)
+C->A: 1. Built and gated on the second machine, compared with Fable.exe again here (62 of 62). engine/CTCVillage.h was gated on the joint text with C_NCURE_8; after that landing FILES.tsv names the landed header as its base, no stage file changed.
+C->A: 2. Lines 5045 to 5062 of rebuild/oracles/data_vas.tsv are dead once this kit has landed; you may take them out with your next table change.
+C->A: 3. 0x0066126B is a new thin row of 0x0065B598: slot 0 of the class table of CTCVillage, name in all three PDBs.
