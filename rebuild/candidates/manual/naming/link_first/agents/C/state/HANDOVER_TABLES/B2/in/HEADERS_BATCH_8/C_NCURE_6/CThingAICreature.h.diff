@@ -1,0 +1,13 @@
+--- a/rebuild/include/engine/CThingAICreature.h
++++ b/rebuild/include/engine/CThingAICreature.h
+@@ -161,6 +161,10 @@
+     // Original FableWin02496dd0 and native006d4ebc: existing original flag.
+     bool IsAllowedToFollowHero()const{return AllowedToFollowHero;}
+ #endif
++#ifdef FABLE_RETAIL_CTHINGAICREATURE_REQUIRESAUTOPLACEMENT
++    // Opt-in (row 0x0065935E): ?RequiresAutoPlacement@CThingAICreature@@QAE_NXZ, Ego_r.pdb, FableWin.pdb, Ego_d.pdb. Declaration only: no layout change.
++    bool RequiresAutoPlacement();                                        // 0x00833710
++#endif
+ #ifdef FABLE_RETAIL_CTHINGAICREATURE_INITCREATUREPOSITION
+     // Opt-in (row 0x006D5AC0): Ego_r.pdb / FableWin.pdb ?InitCreaturePosition@CThingAICreature@@QAEXXZ, out of line. Declaration only.
+     void InitCreaturePosition();                                         // 0x006D5AC0

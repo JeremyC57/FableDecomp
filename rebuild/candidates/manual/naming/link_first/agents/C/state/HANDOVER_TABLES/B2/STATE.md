@@ -429,3 +429,4 @@ Task and rules: `../README.md`. Brief of the two builders: `BRIEF_B2.md`. Sessio
 - 29 Dec 10:55: C_NSOUND_3 cured (66 changed + 223 joined, 289 EQUAL), read; texts in in/C_NSOUND_3; 5 new and 3 changed header diffs to C. Last pass when C_NSOUND_2 is final (yes/C_NSOUND_3.txt: one class with two sets of member names in 00c4b270 / 00c4b300).
 - 29 Dec 10:58: C_NSOUND_3 ACCEPTED by C with all header diffs; one last pass after C_NSOUND_2 is final: one shared description for PKCBufferedReader, PKCDefaultFileManager, PKCTRRedblackMap (yes/C_NSOUND_3.txt).
 - 29 Dec 10:54: C_NENGINE_1 checked: 106 EQUAL compiled again by the checker, nine small points (steering variables, comments, README, five tests that cover less than HEAD's); cure runs next.
+- 29 Dec 11:02: C_NCURE_6 (77 rows) prepared, 13 header diffs to C (in/HEADERS_BATCH_8); check next; C_NENGINE_1 waits for it. 005c9a95 left it (later kit after C_WSCRIPT_1).

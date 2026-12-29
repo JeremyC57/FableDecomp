@@ -1,0 +1,16 @@
+--- a/rebuild/include/engine/CAbilityDef.h
++++ b/rebuild/include/engine/CAbilityDef.h
+@@ -13,7 +13,12 @@
+     virtual void Transfer(CPersistContext&);                  // slot 18 0x00452DF1
+     virtual void Copy(const CDefClassBase*);                  // slot 19 0x004540D3
+     virtual unsigned long GetSizeofClass();                   // slot 20 0x0044C627
++#ifdef FABLE_RETAIL_CABILITYDEF_STATGETTYPENAME
++    // Opt-in (row 0x00584B86, the key of CDefClassBase::GetSubDef<CAbilityDef>): FableWin.pdb and Ego_d.pdb ?StatGetTypeName@CAbilityDef@@SI?AVCCharString@@XZ
++    // (public static), inline in retail: FableWin.pdb has it on line 13 of ability_def.hpp.
++    static CCharString FABLE_FASTCALL StatGetTypeName() { return CCharString("CAbilityDef", -1); }
++#endif
+     EHeroAbility Ability;                                     // +0x28
+ };
+-FABLE_STATIC_ASSERT(sizeof(CAbilityDef) == 0x2c);
++FABLE_STATIC_ASSERT_AT(18, sizeof(CAbilityDef) == 0x2c);
+ #endif

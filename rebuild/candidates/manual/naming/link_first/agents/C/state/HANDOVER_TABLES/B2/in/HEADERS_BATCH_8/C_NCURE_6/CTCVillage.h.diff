@@ -1,0 +1,23 @@
+--- a/rebuild/include/engine/CTCVillage.h
++++ b/rebuild/include/engine/CTCVillage.h
+@@ -171,6 +171,20 @@
+     // 0x006D09A9 -> 0x0065935E with ecx = the village TC (GetTC on each CThingVillage). Declaration only.
+     void OnHeroSlept();                                      // 0x0065935E
+ #endif
++#ifdef FABLE_RETAIL_CTCVILLAGE_TOGGLETORCHTYPES
++    // Opt-in (row 0x00659295): ?InitialiseToggleTorchTypes@CTCVillage@@AAEXAAVCThingObject@@@Z, private. Declaration only: no layout change.
++private:
++    void InitialiseToggleTorchTypes(CThingObject& object);   // 0x00659295
++public:
++#endif
++#if defined(FABLE_RETAIL_CTCVILLAGE_ONKILL) && !defined(FABLE_RETAIL_CTCVILLAGE_DTOR_CLASS)
++    // Opt-in (row 0x0065B0B4): ?OnKill@CTCVillage@@UAEXXZ, class table slot 14; FABLE_RETAIL_CTCVILLAGE_DTOR_CLASS has it too. Declaration only: no layout change.
++    virtual void OnKill();                                   // 0x0065B0B4
++#endif
++#ifdef FABLE_RETAIL_CTCVILLAGE_RESETCRIER
++    // Opt-in (row 0x0065935E): ?ResetCrier@CTCVillage@@QAEXXZ. Declaration only: no layout change.
++    void ResetCrier();                                       // 0x00658E73
++#endif
+ #ifdef FABLE_RETAIL_CTCVILLAGE_FINEDIALOGUE
+     // Retail opt-in (wf17, row 0x007E2A60 CTCFineDialogue::GlobalUpdate): Ego_r.pdb ?IsHeroMurderer@CTCVillage@@QAE_NXZ (0x0065A1FD),
+     // ?ClearCrimes@CTCVillage@@QAEXXZ (0x0065C2D0) and ?EndSecuritySweep@CTCVillage@@QAEXXZ (0x006590BF, body `jmp 0x006590A0`: the

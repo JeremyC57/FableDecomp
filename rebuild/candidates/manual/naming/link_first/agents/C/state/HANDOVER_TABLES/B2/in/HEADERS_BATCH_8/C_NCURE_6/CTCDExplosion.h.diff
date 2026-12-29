@@ -1,0 +1,14 @@
+--- a/rebuild/include/engine/CTCDExplosion.h
++++ b/rebuild/include/engine/CTCDExplosion.h
+@@ -80,6 +80,11 @@
+ public:
+     static ETCInterfaceType __fastcall StatGetInterfaceType() { return TCI_EXPLOSION; }
+     CDefPointer<const CExplosionDef> GetPExplosionDef() const { return PExplosionDef; }
++#ifdef FABLE_RETAIL_CTCDEXPLOSION_SETSPECIFICTHINGS
++    // Opt-in (row 0x0080CC40): ?SetSpecificThingsToHit@CTCDExplosion@@QAEXABV?$vector@PAVCThing@@V?$allocator@PAVCThing@@@std@@@std@@@Z, public.
++    // Declaration only: no layout change.
++    void SetSpecificThingsToHit(const std::vector<CThing*>& things);     // 0x0080CC40
++#endif
+ #ifdef FABLE_RETAIL_CTCDEXPLOSION_CONSTRUCT
+ private:
+     void Construct(const C3DVector& position);                           // 0x0080C250; private in both PDBs
