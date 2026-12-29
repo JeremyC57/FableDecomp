@@ -62,6 +62,7 @@
 00c44b80	EQUAL	59 bytes in 1 sections, all targets proven
 00c44ce0	EQUAL	71 bytes in 1 sections, all targets proven
 00c458a0	EQUAL	40 bytes in 1 sections, all targets proven
+00c47f10	EQUAL	895 bytes in 3 sections, all targets proven
 00c547d0	EQUAL	680 bytes in 1 sections, all targets proven
 00c62780	EQUAL	15 bytes in 1 sections, all targets proven
 00c62790	EQUAL	318 bytes in 3 sections, all targets proven
@@ -74,8 +75,12 @@
 012134d1	EQUAL	unwind block of ?PartialDefragment@PKCHandleBasedMemoryPool@@QAEHJ@Z, 18 bytes, reached from its function at 00c28870
 012134e3	EQUAL	unwind block of ??0PKCHandleBasedMemoryPool@@QAE@XZ, 21 bytes, reached from its function at 00c28ae0
 01213540	EQUAL	unwind block of ?AcquireSound@CResourceRegistry@@QAEPAUCSoundResource@@I@Z, 21 bytes, reached from its function at 00c2a3d0
-01214558	DIFFERS	?PostFraction@CGridCursor@@QAEXPAUCVector3@@@Z: byte 0 is 6a, Fable.exe has 8d at 01214558
-0121456a	DIFFERS	?GetMaxRadius@CGridCursor@@QAEMXZ: byte 0 is 6a, Fable.exe has 8d at 0121456a
+01214558	EQUAL	unwind block of ?PostFraction@CGridCursor@@QAEXPAUCVector3@@@Z, 18 bytes, reached from its function at 00c36fb0
+0121456a	EQUAL	unwind block of ?GetMaxRadius@CGridCursor@@QAEMXZ, 18 bytes, reached from its function at 00c37000
+01215910	EQUAL	unwind block of ?Run@CASyncDecoder@@UAEXXZ, 51 bytes, reached from its function at 00c47f10
+01215918	EQUAL	unwind block of ?Run@CASyncDecoder@@UAEXXZ, 51 bytes, reached from its function at 00c47f10
+01215920	EQUAL	unwind block of ?Run@CASyncDecoder@@UAEXXZ, 51 bytes, reached from its function at 00c47f10
+0121592b	EQUAL	unwind block of ?Run@CASyncDecoder@@UAEXXZ, 51 bytes, reached from its function at 00c47f10
 01216430	EQUAL	unwind block of ?Read@CPKDecompressedStream@@QAEJPAVC16BitSamplePtr@@K@Z, 18 bytes, reached from its function at 00c62790
 0121e260	EQUAL	957 bytes in 17 sections, all targets proven
 01229480	EQUAL	32 bytes in 1 sections, all targets proven

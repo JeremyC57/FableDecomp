@@ -8,5 +8,5 @@ long CPKDecompressedStream::GetChannels()
 {
     if (!m_stream)
         return -1;
-    return m_stream->GetState();
+    return m_stream->GetState();           // slot 5: 2 for a valid Ogg stream (0x00C88770) and for the test tone (0x00C73EE0), the channels of a frame
 }

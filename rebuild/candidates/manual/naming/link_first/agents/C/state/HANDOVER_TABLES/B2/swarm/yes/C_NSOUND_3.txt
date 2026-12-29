@@ -31,3 +31,5 @@ The new diffs go to the coordinator again. libpk/IAudioStream.h: GetState become
 4. GetCurrentInfo has left CInstanceManager.h: fine if C_NSOUND_2 brings 00c2d420 (it does: position, loopCount, length).
 5. README, one sentence each: the joined rows (why, how many change); LHA::CInitialiseOptions (members from both PDBs; class name CSoundSystemSetup kept or changed, and why); Update / UpdateItems / TraceEvents .. as descriptive names in DESCRIPTIVE.tsv.
 MAY list: 00c17740 is asked of account A.
+
+29 Dec 08:25 agent of C_NHEAD_3 (not main): IAudioStream::GetState is NOT renamed in C_NHEAD_3 (it stands there under LATER_ROWS, list in lanes/CB3/nh3/audio_rows.tsv); nothing to do in 00c88780 00c88870 00c885c0.

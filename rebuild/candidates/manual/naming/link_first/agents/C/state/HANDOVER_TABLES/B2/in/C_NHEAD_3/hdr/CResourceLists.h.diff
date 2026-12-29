@@ -1,0 +1,15 @@
+--- a/rebuild/include/libpk/CResourceLists.h
++++ b/rebuild/include/libpk/CResourceLists.h
+@@ -58,7 +58,12 @@
+     long m_0c;                                                          // +0x0C
+     long m_10;                                                          // +0x10
+     CAllocationRegistry m_entries;                                      // +0x14 the emitters of the place
++#ifdef FABLE_RETAIL_CRESOURCEWORLD_DISTANCE_RANGE
++    // Opt-in (kit C_NHEAD_3, row 0x00C36210): the name that CAmbientZone (libpk/CAmbientEvent.h) has for the same pair. No layout change.
++    CFloatPair m_distanceRange;                                         // +0x44 X the near distance (1.0f from the constructor), Y the far one
++#else
+     CFloatPair m_44;                                                    // +0x44
++#endif
+     CAmbientCube m_cube;                                                // +0x4C
+ #else
+     unsigned char _pad0c[0x154];

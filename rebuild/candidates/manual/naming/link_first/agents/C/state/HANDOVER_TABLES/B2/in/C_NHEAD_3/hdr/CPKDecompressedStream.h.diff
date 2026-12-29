@@ -29,7 +29,7 @@
 +    long Seek(long mode, float amount, long userData);                   // 0x00C626A0
 +    long GetPosition();                                                  // 0x00C62780
 +    long Read(C16BitSamplePtr* destination, unsigned long frames);       // 0x00C62790
-+    long GetUnitSize();                                                  // 0x00C628A0
++    long GetLength();                                                    // 0x00C628A0 in frames
 +    long GetUserData();                                                  // 0x00C628C0
 +    long GetRate();                                                      // 0x00C628D0
 +    long GetChannels();                                                  // 0x00C628F0

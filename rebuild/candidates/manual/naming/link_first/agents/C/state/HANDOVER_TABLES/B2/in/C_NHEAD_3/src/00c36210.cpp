@@ -6,9 +6,10 @@
 #define FABLE_RETAIL_AMBIENT_CUBE_APPLYFALLOFF
 #define FABLE_RETAIL_CRESOURCEWORLD_LIFETIME
 #define FABLE_RETAIL_CRESOURCEWORLD_SETORIGIN
+#define FABLE_RETAIL_CRESOURCEWORLD_DISTANCE_RANGE
 #include "libpk/CResourceLists.h"
 
 void CResourceWorld::ApplyFalloff()
 {
-    m_cube.ApplyFalloff(m_44);
+    m_cube.ApplyFalloff(m_distanceRange);
 }

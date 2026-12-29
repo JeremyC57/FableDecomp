@@ -1,4 +1,4 @@
-// Behaviour test for 0x00C628A0: CPKDecompressedStream::GetUnitSize()
+// Behaviour test for 0x00C628A0: CPKDecompressedStream::GetLength()
 // Without a decoder -1; with one its slot 1, unchanged.
 #include <stdio.h>
 #include <stdlib.h>
@@ -9,7 +9,7 @@ static char g_log[2048]; static void Log(const char* what) { strcat(g_log, what)
 #define EXPECT(s) do { if (strcmp(g_log, s)) { ++g_fails; printf("line %d: ran      %s\n   expected %s\n", __LINE__, g_log, s); } g_log[0] = 0; } while (0)
 template<class T> static T& At(void* object, int offset) { return *(T*)((char*)object + offset); }
 extern "C" long __fastcall Function(void* self);
-#pragma comment(linker, "/alternatename:@Function@4=?GetUnitSize@CPKDecompressedStream@@QAEJXZ")
+#pragma comment(linker, "/alternatename:@Function@4=?GetLength@CPKDecompressedStream@@QAEJXZ")
 static void __cdecl Wrong() { printf("a slot that nobody asks for\n"); exit(1); }
 static void* g_table[40]; static void* TableWith(int slot, void* function) { for (int i = 0; i < 40; ++i) if (!g_table[i]) g_table[i] = (void*)Wrong; g_table[slot] = function; return g_table; }
 static char g_stream[0x14]; static void* g_decoder;

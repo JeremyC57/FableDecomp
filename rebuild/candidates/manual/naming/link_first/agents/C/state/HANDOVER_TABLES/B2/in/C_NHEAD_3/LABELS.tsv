@@ -41,7 +41,7 @@ address	name	evidence
 00c547d0	CSalXTC::Process	one-source:gamecoda-sdk
 00c62780	CPKDecompressedStream::GetPosition	style
 00c62790	CPKDecompressedStream::Read	style
-00c628a0	CPKDecompressedStream::GetUnitSize	style
+00c628a0	CPKDecompressedStream::GetLength	style
 00c628c0	CPKDecompressedStream::GetUserData	style
 00c628d0	CPKDecompressedStream::GetRate	style
 00c628f0	CPKDecompressedStream::GetChannels	style

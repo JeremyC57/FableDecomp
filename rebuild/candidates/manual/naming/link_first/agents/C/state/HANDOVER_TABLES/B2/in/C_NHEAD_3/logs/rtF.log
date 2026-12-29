@@ -1,0 +1,18 @@
+00b599c0 PASS | without the object NO EXE
+    errors 14 noticed 13 ['field at +3d lea ecx, [ecx]']
+00b59a30 PASS | without the object NO EXE
+    errors 10 noticed 10 
+00bdc180 PASS | without the object NO EXE
+    errors 15 noticed 15 
+00bf6f80 PASS | without the object NO EXE
+    errors 6 noticed 6 
+bad 0
+00c36210 PASS | without the object NO EXE
+    errors 2 noticed 2 
+00c62790 PASS | without the object NO EXE
+    errors 13 noticed 13 
+00c628a0 PASS | without the object NO EXE
+    errors 4 noticed 4 
+00c628f0 PASS | without the object NO EXE
+    errors 4 noticed 4 
+bad 0

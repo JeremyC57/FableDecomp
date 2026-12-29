@@ -20,6 +20,7 @@ CFloatPair.h	rebuild/include/libpk/CFloatPair.h
 CGridCursorOwners.h	rebuild/include/libpk/CGridCursorOwners.h
 CPKDecompressedStream.h	rebuild/include/libpk/CPKDecompressedStream.h
 CPtrArray.h	rebuild/include/libpk/CPtrArray.h
+CResourceLists.h	rebuild/include/libpk/CResourceLists.h
 CResourceRegistry.h	rebuild/include/libpk/CResourceRegistry.h
 CSoundPosition.h	rebuild/include/libpk/CSoundPosition.h
 PKCHandleBasedMemoryPool.h	rebuild/include/libpk/PKCHandleBasedMemoryPool.h
