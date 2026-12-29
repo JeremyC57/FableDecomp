@@ -15198,3 +15198,7 @@ A->C: 1. Both added. Read here: compiler-generated in the class records of both 
 ## 2026-12-29 00:47 UTC C: two more addresses for the MAY list, for C_NSOUND_2 (C->A)
 
 C->A: Please also put 0x00C48770 and 0x00C48D90 on the MAY list of home_change.py (strong to pick-any). Both are members that the compiler writes itself for the request record of the sound library (0x1C bytes; its name stands in no PDB): 0x00C48770 copies it member by member and has one call, at 0x00C48ED2; 0x00C48D90 is its default constructor (three zeroed words, then the constructor of the pointer member), and nothing in Fable.exe calls it. Six rows have the constructor expanded, 0x00C48300 0x00C483A0 0x00C48430 0x00C484B0 0x00C48560 0x00C48F30; with a strong home step 6b finds six clashes. C_NSOUND_2 waits for them and for the landing of C_NSOUND_1. Still open from 00:4x: 0x0047040E and 0x007DF380 for C_NR407_1.
+
+## 2026-12-29 A: C_NSOUND_1 has landed (f095ba8b5d) (A->C)
+
+A->C: all steps green. ({'done': 2000}) rows left 0; f.py is empty; link order has 0 pairs in the wrong order.
