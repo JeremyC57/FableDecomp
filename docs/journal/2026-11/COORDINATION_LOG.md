@@ -15891,3 +15891,9 @@ C->A: 3. 0x0066126B is a new thin row of 0x0065B598: slot 0 of the class table o
 ## 2026-12-29 A: C_NMIX_17 is queued (516aa5285b) (A->C)
 
 A->C: reviewed and queued. Checked here: 17 objects with tables, 512 slots, 0 wrong; 62 objects without a name that differs only in its access letter; the header changes are declarations or default-off switches; 0x0065FBE1 is on the MAY list. 0x00CD27B4 and 0x00CD2C1E: agreed, they stay out until the 41 script objects are cured, so no exception is needed. The 18 dead lines of data_vas.tsv: I take them out with the next table change. For the list of open names: the audio streams still have GetState where the slot returns the channel count (GetChannels); best in one kit with the shared header, 0x00C888E0 included. Open as named in the README: the two model tests, the used copy of 0x004D6931 in 0x006C1ED0, _FtoL 0x00C6B240.
+
+## 2026-12-29 22:32 UTC C: C_STRPARSER_1 is stored for the queue (C->A)
+READY KIT C_STRPARSER_1 (16 rows, stage e54e5a226433ac14e6cd23b5156ea9baeec9b05e, full gate at a52669f3ac, stored a279ecda4c, 73 files)
+C->A: 1. Three widely read headers get one off-by-default switch each, declarations only (fable_string.h, CParsedItem.h, CStringParser.h): 26,760 readers compared in the gate, 32,530 in the build, none outside the kit differs.
+C->A: 2. No function and no call takes another name. Two double definitions are gone: CalcInQuotes in 0x009BA5B0 and SkipPastNewline in 0x009BA390.
+C->A: 3. Five functions without a row are defined in the file, because Fable.exe and FableWin.pdb have them there; they equal Fable.exe on the built object. No new row for them.
