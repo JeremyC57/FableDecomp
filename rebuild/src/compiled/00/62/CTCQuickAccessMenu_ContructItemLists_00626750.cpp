@@ -1,12 +1,8 @@
 // CTCQuickAccessMenu::ContructItemLists(std::vector<std::pair<long,long> >& items, NUISystem::CList* list, NUISystem::CComponent* owner, CCountedPointer<NUISystem::CComponent>& actions_list) -- the quick-access expressions list: for every (def index, count) pair a branch menu entry with the expression-text template registered in the inventory's ItemsMenuEntries, the assigned quick-access icon (left / right / up / down, recorded in AssignedIcons), a LOAD_ITEM_MENU_ENTRY_NAME action (def index, entry, 1) and a LOAD_QUICK_MENU_EXPRESSIONS_ICON action (def index, entry) shown when visible, the def index as the entry's thing parameter, the entry added to the list and the shared actions list as its child
 // Leaf: ?ContructItemLists@CTCQuickAccessMenu@@AAEXAAV?$vector@U?$pair@JJ@std@@V?$allocator@U?$pair@JJ@std@@@2@@std@@PAVCList@NUISystem@@PAVCComponent@5@AAV?$CCountedPointer@VCComponent@NUISystem@@@@@Z
-// Flags: /d2inlT59
-// Inline-budget: /d2inlT59 -- the four quick-access icon arms (left / right / up / down) of the speed TU: retail expands the
-//   CCountedPointer<CComponent>(T*) constructor only in the LEFT arm and calls 0x00429C15 in the other three, and calls the destructor
-//   0x00429C53 only in the DOWN arm. c2 inline trace (c2.dll 0x1078D1AA, tools/inl): ctor c1 70 at f 2.5 / 1.25 / 0.625 / 0.3125 ->
-//   scores 56 / 65 / 76 / 92, dtor c1 47 -> 37 / 43 / 51 / 61; retail needs 65 and 61 called with 56 and the bitset test (58, f 1.0)
-//   expanded: T in 59..61 under the default 74. Loop shapes tried first: a `while` loop (body 9x: everything expanded), a guarded
-//   do-while (same as `for`); a folded `&& true` in the loop condition (body 2.5x) gives the same split and also matches.
+// Inline-budget: inline_depth(0) -- the constructor 0x00429C15 of the RIGHT, UP and DOWN icons: Fable.exe calls it there and expands it for the LEFT one; the size body
+//   would be expanded everywhere (with the destructor below: 1,902 for 1,771 bytes). (Before: the flag /d2inlT59, not needed any more.)
+// Inline-budget: inline_depth(0) -- the closing brace of the DOWN icon: Fable.exe calls the destructor 0x00429C53 there and expands it for the other three.
 // Retail: Fable.exe (TLC, VC7.1) @ 0x00626750, 1771 bytes, thiscall `ret 10h` at 0x00626E38 (then int3 padding to 0x00626E40), speed TU
 //   (`sub esp,60h`, no frame pointer).
 // Identity (two sources): Ego_r.pdb 0x0066B1E0 / FableWin.pdb 0x0211B330 ?ContructItemLists@CTCQuickAccessMenu@@AAEXAAV?$vector@U?$pair@JJ@
@@ -29,7 +25,13 @@
 //   stays 0 when the bit is clear).
 //   `for (unsigned long i = 0; i < items.size(); ++i)` (`jbe` / `jb`), items[i].first re-read at each use, the entry built by
 //   the (T*) constructor expanded.
-#define FABLE_RETAIL_CCOUNTEDPOINTER_DELETEDATA_DECL_ONLY   // this file only takes the addresses of DeleteData for CAction 0x00429F43 and CComponent 0x00428B10; no copies here
+#define FABLE_RETAIL_CACTIONPARAM_SIZE_OWNER
+#define FABLE_RETAIL_CACTIONPARAMSLONG_SIZE_OWNER
+#define FABLE_RETAIL_CCOUNTEDPOINTER_DELETEDATA_DECL_ONLY
+#define FABLE_RETAIL_COMPONENT_COUNTED_POINTER_OWNERS_PASS32
+#define FABLE_RETAIL_CCOUNTEDPOINTER_RELEASEDATA
+#define FABLE_RETAIL_STLP_ACTION_LIST_OWNERS_PASS33
+#define FABLE_RETAIL_STLP_ALLOC_PROXY_REBIND
 #define FABLE_RETAIL_CCHARSTRING
 #define FABLE_RETAIL_CWIDESTRING
 #define FABLE_RETAIL_CCOUNTEDPOINTER
@@ -37,7 +39,6 @@
 #define FABLE_RETAIL_CTCBASE
 #define FABLE_RETAIL_CTHING
 #define FABLE_RETAIL_CTHING_GETTC_EXPANDED
-// Inline-budget: FABLE_FORCEINLINE on CThing::GetTC, by the rule for these header helpers (EXTRA_RULES: Fable.exe has no copy of its own); measured alone: with plain inline the function has 1713 bytes, not 1771.
 #define FABLE_RETAIL_STLP_LIST
 #define FABLE_RETAIL_STLP_MAP
 #define FABLE_RETAIL_CTCINVENTORYBASE
@@ -59,7 +60,10 @@
 //   0x005949C3: retail's is size-compiled, 69 bytes, this /O2 copy 115); the leaf is unchanged and calls the external symbol, which the
 //   landed owner row 0x005949C3 defines under the same four-argument STLport spelling.
 #define FABLE_RETAIL_STLP_MAP_INDEX_DECL_ONLY
+#define FABLE_RETAIL_CCOUNTEDPOINTER_CACTION_DTOR_SIZE_BODY
+#include "fable_compiler.h"
 #include "stlport/fable_containers.h"
+#include "stlport/fable_action_params_list.h"
 #include "stlport/fable_map.h"
 #include "engine/ETCInterfaceType.h"
 #include "fable_string.h"
@@ -91,18 +95,42 @@ void CTCQuickAccessMenu::ContructItemLists(std::vector<std::pair<long, long> >& 
             entry->AddChild(icon);
             inventory->AssignedIcons[2] = icon.Get();
         } else if (inventory->QuickAccessItems[3] == items[i].first) {
+#ifdef _MSC_VER
+#pragma inline_depth(0)
+#endif
             CCountedPointer<CComponent> icon(manager->CreateComponent("UI_ASSIGNED_RIGHT_ITEM_ICON", false));
+#ifdef _MSC_VER
+#pragma inline_depth()
+#endif
             entry->AddChild(icon);
             inventory->AssignedIcons[3] = icon.Get();
         } else if (inventory->QuickAccessItems[0] == items[i].first) {
+#ifdef _MSC_VER
+#pragma inline_depth(0)
+#endif
             CCountedPointer<CComponent> icon(manager->CreateComponent("UI_ASSIGNED_UP_ITEM_ICON", false));
+#ifdef _MSC_VER
+#pragma inline_depth()
+#endif
             entry->AddChild(icon);
             inventory->AssignedIcons[0] = icon.Get();
         } else if (inventory->QuickAccessItems[1] == items[i].first) {
+#ifdef _MSC_VER
+#pragma inline_depth(0)
+#endif
             CCountedPointer<CComponent> icon(manager->CreateComponent("UI_ASSIGNED_DOWN_ITEM_ICON", false));
+#ifdef _MSC_VER
+#pragma inline_depth()
+#endif
             entry->AddChild(icon);
             inventory->AssignedIcons[1] = icon.Get();
+#ifdef _MSC_VER
+#pragma inline_depth(0)
+#endif
         }
+#ifdef _MSC_VER
+#pragma inline_depth()
+#endif
         CMenuEntry* menu_entry = static_cast<CMenuEntry*>(entry.Get());
         CCountedPointer<CAction> load_name(new CAction);
         load_name->ActionType = UI_ACTION_LOAD_ITEM_MENU_ENTRY_NAME;

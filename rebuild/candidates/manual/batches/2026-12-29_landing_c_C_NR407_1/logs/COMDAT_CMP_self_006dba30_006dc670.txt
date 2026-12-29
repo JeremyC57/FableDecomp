@@ -1,0 +1,7 @@
+selection	2	2	same
+size	25	25	same
+value	0	0	same
+bytes	75d1c0b8700631f29babd0dd9a8e2dd83cf0ccf0	75d1c0b8700631f29babd0dd9a8e2dd83cf0ccf0	same
+relocs	1	1	same
+  reloc	+c	type 20	??0?$vector@U?$pair@W4EAttackHistoryType@@W4EDamageAttribute@@@std@@V?$allocator@U?$pair@W4EAttackHistoryType@@W4EDamageAttribute@@@std@@@2@@std@@QAE@ABV01@@Z
+IDENTICAL

@@ -1,0 +1,7 @@
+selection	2	2	same
+size	19	19	same
+value	0	0	same
+bytes	3713c160258ed118b678842bd307deed29b7521d	3713c160258ed118b678842bd307deed29b7521d	same
+relocs	1	1	same
+  reloc	+b	type 20	??$__find@PBW4EVillageTaskType@@W41@@std@@YIPBW4EVillageTaskType@@PBW41@0ABW41@ABUrandom_access_iterator_tag@0@@Z
+IDENTICAL

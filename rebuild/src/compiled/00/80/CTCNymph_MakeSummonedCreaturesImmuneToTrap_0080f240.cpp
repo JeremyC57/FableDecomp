@@ -6,56 +6,35 @@
 //   list<CIntelligentPointer<CThing> >&), CBaseIntelligentPointer::GetPItem 0x00A01B50, CTCTrapBase::SetThingAsImmune(
 //   CThing&) 0x0078839A.
 // Shape: STLport list walk (the 4-byte list holds the sentinel node pointer; node: next +0, prev +4, value +8) -- the end
-//   node is re-read from the list every pass (`cmp esi,[edi]`), the item passed by reference through `*GetPItem()`.
-class CBaseObject;
-class CThing;
-class CBaseIntelligentPointer {
-public:
-    virtual void v00();
-    CBaseObject* GetPItem() const;                           // 0x00A01B50
-    CBaseObject* PData;                                      // +0x04
-};
-template <class T> class CIntelligentPointer : public CBaseIntelligentPointer {
-public:
-    T* GetPItem() const { return (T*)CBaseIntelligentPointer::GetPItem(); }
-};
-namespace std {
-template <class T> struct _List_node {
-    _List_node<T>* _M_next;                                  // +0x00
-    _List_node<T>* _M_prev;                                  // +0x04
-    T _M_data;                                               // +0x08
-};
-template <class T> struct _List_iterator {
-    _List_node<T>* _M_node;
-    _List_iterator(_List_node<T>* n) : _M_node(n) { }
-    T& operator*() const { return _M_node->_M_data; }
-    T* operator->() const { return &_M_node->_M_data; }
-    _List_iterator<T>& operator++() { _M_node = _M_node->_M_next; return *this; }
-    bool operator!=(const _List_iterator<T>& o) const { return _M_node != o._M_node; }
-};
-template <class T> class list {
-public:
-    typedef _List_iterator<T> iterator;
-    _List_node<T>* _M_node;                                  // +0x00 sentinel (retail lists are 4 bytes)
-    iterator begin() { return iterator(_M_node->_M_next); }
-    iterator end() { return iterator(_M_node); }
-};
-}
-class CTCAISummon {
-public:
-    static std::list<CIntelligentPointer<CThing> >& __fastcall GetAllSummonedCreatures();   // 0x007FDEB0
-};
-class CTCTrapBase {
-public:
-    void SetThingAsImmune(CThing& thing);                    // 0x0078839A
-};
-class CTCNymph {
-public:
-    static void __fastcall MakeSummonedCreaturesImmuneToTrap(CTCTrapBase* trap);
-};
+//   node is re-read from the list every pass (`cmp esi,[edi]`), the item passed by reference through `**it`.
+// Classes: the shared headers.
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_CTHING
+#define FABLE_RETAIL_CTCBASE
+#define FABLE_RETAIL_CINTELLIGENTPOINTER
+#define FABLE_RETAIL_CINTELLIGENTPOINTER_DEREFERENCE
+#define FABLE_RETAIL_DEF_CLASS_BASE
+#define FABLE_RETAIL_C3DVECTOR
+#define FABLE_RETAIL_CTHINGPHYSICAL
+#define FABLE_RETAIL_CTHINGGAMEOBJECT
+#define FABLE_RETAIL_CTHINGCREATUREBASE
+#define FABLE_RETAIL_CTCTRAPBASE
+#define FABLE_RETAIL_CTCNYMPH_SUMMONED_IMMUNE_TO_TRAP
+#define FABLE_RETAIL_NYMPH_ATTACK_PASS27
+#define FABLE_RETAIL_STLP_LIST
+#define FABLE_RETAIL_CSUMMONDEF_VIRTUAL_MODEL
+#define FABLE_RETAIL_CTCAISUMMON_GETALLSUMMONEDCREATURES_DECL
+#include "fable_string.h"
+#include "engine/CThing.h"
+#include "engine/CThingCreatureBase.h"
+#include "engine/CNymphDef.h"
+#include "engine/CTCAISummon.h"
+#include "engine/CTCNymph.h"
+#include "engine/CTCTrapBase.h"
+#include "stlport/fable_containers.h"
 void __fastcall CTCNymph::MakeSummonedCreaturesImmuneToTrap(CTCTrapBase* trap)
 {
     std::list<CIntelligentPointer<CThing> >& creatures = CTCAISummon::GetAllSummonedCreatures();
     for (std::list<CIntelligentPointer<CThing> >::iterator it = creatures.begin(); it != creatures.end(); ++it)
-        trap->SetThingAsImmune(*it->GetPItem());
+        trap->SetThingAsImmune(**it);
 }

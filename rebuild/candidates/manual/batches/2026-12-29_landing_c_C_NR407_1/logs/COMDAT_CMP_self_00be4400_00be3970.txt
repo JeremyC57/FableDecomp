@@ -1,0 +1,7 @@
+selection	2	2	same
+size	16	16	same
+value	0	0	same
+bytes	7f8bd9f1497ead5cacb29072267750b56d652c3f	7f8bd9f1497ead5cacb29072267750b56d652c3f	same
+relocs	1	1	same
+  reloc	+8	type 20	?push_back@?$vector@VCTVertexLandscapeBackground@@V?$allocator@VCTVertexLandscapeBackground@@@std@@@std@@QAEXABVCTVertexLandscapeBackground@@@Z
+IDENTICAL

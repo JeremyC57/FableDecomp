@@ -1,0 +1,10 @@
+# leaf ??1?$list@VCGraphicDataBankInfo@CGraphicBankManager@@V?$allocator@VCGraphicDataBankInfo@CGraphicBankManager@@@std@@@std@@QAE@XZ  source_a=yes  
+EQ	EQ	00419108	a2,b	pickany	44	44	n	n	?ReleaseData@?$CCountedPointer@VCGraphicDataBank@@@@QAEXXZ
+EQ	EQ	004194b5	b	pickany	5	5	n	n	??1?$CCountedPointer@VCGraphicDataBank@@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	1	-	n	n	??1?$allocator@U?$_List_node@VCGraphicDataBankInfo@CGraphicBankManager@@@std@@@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	18	-	n	n	?deallocate@?$allocator@U?$_List_node@VCGraphicDataBankInfo@CGraphicBankManager@@@std@@@std@@QAEXPAU?$_List_node@VCGraphicDataBankInfo@CGraphicBankManager@@@2@I@Z
+EQ	EQ	009f81c0	c	pickany	61	61	n	n	??1CGraphicDataBankInfo@CGraphicBankManager@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	1	-	n	n	??1?$_STLP_alloc_proxy@PAU?$_List_node@VCGraphicDataBankInfo@CGraphicBankManager@@@std@@U12@V?$allocator@U?$_List_node@VCGraphicDataBankInfo@CGraphicBankManager@@@std@@@2@@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	82	-	n	n	??_GCGraphicDataBankInfo@CGraphicBankManager@@QAEPAXI@Z
+EQ	EQ	009f89b0	a,a2,b,c	pickany	97	97	y	y	?clear@?$_List_base@VCGraphicDataBankInfo@CGraphicBankManager@@V?$allocator@VCGraphicDataBankInfo@CGraphicBankManager@@@std@@@std@@QAEXXZ
+EQ	EQ	009f8a90	b,c	pickany	25	25	n	n	??1?$_List_base@VCGraphicDataBankInfo@CGraphicBankManager@@V?$allocator@VCGraphicDataBankInfo@CGraphicBankManager@@@std@@@std@@QAE@XZ

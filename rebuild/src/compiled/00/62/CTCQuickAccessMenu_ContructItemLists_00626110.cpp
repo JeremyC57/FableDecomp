@@ -29,7 +29,8 @@
 //   stays 0 when the bit is clear).
 //   The map walk caches end() (retail [esp+44h]; the items parameter slot is reused for the def index) and
 //   expands _Rb_global::_M_increment; the entry is default-constructed and Reset (called) in either template arm.
-#define FABLE_RETAIL_CCOUNTEDPOINTER_DELETEDATA_DECL_ONLY   // this file only takes the addresses of DeleteData for CAction 0x00429F43 and CComponent 0x00428B10; no copies here
+// Inline-budget: auto_inline(off) -- round Reset 0x00429C6F, map insert 0x00594821, _M_lower_bound 0x00593375 and operator[] 0x005949C3 (each is called in Fable.exe);
+//   inline_depth(0) -- round the declarations of the second and third icon (constructor 0x00429C15 called; the first is expanded, the fourth is called without the pragma) and the end of the fourth icon's block (destructor 0x00429C53 called).
 #define FABLE_RETAIL_CCHARSTRING
 #define FABLE_RETAIL_CWIDESTRING
 #define FABLE_RETAIL_CCOUNTEDPOINTER
@@ -37,7 +38,6 @@
 #define FABLE_RETAIL_CTCBASE
 #define FABLE_RETAIL_CTHING
 #define FABLE_RETAIL_CTHING_GETTC_EXPANDED
-// Inline-budget: FABLE_FORCEINLINE on CThing::GetTC, by the rule for these header helpers (EXTRA_RULES: Fable.exe has no copy of its own); measured alone: with plain inline the function has 1545 bytes, not 1596.
 #define FABLE_RETAIL_STLP_LIST
 #define FABLE_RETAIL_STLP_MAP
 #define FABLE_RETAIL_CTCINVENTORYBASE
@@ -52,17 +52,36 @@
 #define FABLE_RETAIL_CMENUENTRY_ACTIONLISTS
 #define FABLE_RETAIL_CACTIONPARAMSLONG
 #define FABLE_RETAIL_CACTIONPARAMSLONG_INLINE_DTOR_PASS27   // DEF52: the class's inline dtor (both PDBs: user-declared public virtual); this TU's ??_G copy expands it
-#define FABLE_RETAIL_CACTION_INLINE_CTOR
 #define FABLE_RETAIL_CINTELLIGENTPOINTER
-// Pick-any (NF352): engine/CCountedPointer.h size-body opt-ins (Fidelity: scaffolding, not retail): the out-of-line
-//   CCountedPointer<NUISystem::CComponent>::Reset copy takes owner 0x00429C6F's optimize("s", on) body, and the ReleaseData copy it calls owner 0x004291DE's.
-#define FABLE_RETAIL_CCOUNTEDPOINTER_CCOMPONENT_RELEASEDATA_SIZE_BODY
-#define FABLE_RETAIL_CCOUNTEDPOINTER_CCOMPONENT_RESET_SIZE_BODY
+#define FABLE_RETAIL_COMPONENT_COUNTED_POINTER_OWNERS_PASS32
+#define FABLE_RETAIL_STLP_RB_INCREMENT_SIZE_OWNER_PASS27   // 0x004292C0 as in Fable.exe
+#define FABLE_RETAIL_STLP_TREE_BOUNDS_OUTOFLINE
+#define FABLE_RETAIL_STLP_ACTION_LIST_OWNERS_PASS33          // list<CActionParam*> and list<long>: SIZE code in Fable.exe
+#define FABLE_RETAIL_STLP_ALLOC_PROXY_REBIND
+#define FABLE_RETAIL_CACTIONPARAM_SIZE_OWNER                // 0x0041C88F
+#define FABLE_RETAIL_CCOUNTEDPOINTER_DELETEDATA_DECL_ONLY   // 0x00429F43, 0x00428B10
+#include "fable_compiler.h"
 #include "stlport/fable_containers.h"
+#include "stlport/fable_action_params_list.h"
 #include "stlport/fable_map.h"
 #include "engine/ETCInterfaceType.h"
 #include "fable_string.h"
 #include "engine/CCountedPointer.h"
+#ifdef _MSC_VER
+#pragma optimize("s", on)
+#pragma auto_inline(off)
+#endif
+template<> inline void CCountedPointer<NUISystem::CComponent>::Reset(NUISystem::CComponent* data)   // 0x00429C6F, calls ReleaseData 0x004291DE
+{
+    ReleaseData();
+    Data = data;
+    if (data)
+        Info = new CCPPointerInfo(1, DeleteData, (void*)Data);
+}
+#ifdef _MSC_VER
+#pragma auto_inline(on)
+#pragma optimize("", on)
+#endif
 #include "engine/CThing.h"
 #include "engine/CTCInventory.h"
 #include "engine/CTCInventoryItem.h"
@@ -71,9 +90,76 @@
 #include "engine/NUISystem_CMenuEntry.h"
 #include "engine/NUISystem_CAction.h"
 #include "engine/NUISystem_EActionType.h"
+#ifdef _MSC_VER
+#pragma optimize("s", on)       // the deleting destructor 0x0047CEBD is SIZE code; it takes the mode in force at the class
+#endif
 #include "engine/NUISystem_CActionParamSLONG.h"
+#ifdef _MSC_VER
+#pragma optimize("", on)
+#endif
 #include "engine/CTCQuickAccessMenu.h"
 
+// map<long, CComponent*>::operator[] 0x005949C3 and insert(position, value) 0x00594821 are SIZE code in Fable.exe; texts of stlport/fable_map.h.
+#ifdef _MSC_VER
+#pragma optimize("s", on)
+#pragma auto_inline(off)
+#endif
+namespace std {
+typedef map<long, NUISystem::CComponent*> CItemMenuEntryMap;
+typedef _Rb_tree<long, pair<const long, NUISystem::CComponent*>, _Select1st<pair<const long, NUISystem::CComponent*> >, less<long>, allocator<pair<const long, NUISystem::CComponent*> > > CItemMenuEntryTree;
+template<> inline CItemMenuEntryTree::_Link_type CItemMenuEntryTree::_M_lower_bound(const long& key) const   // 0x00593375
+{
+    _Link_type y = this->_M_header._M_data, x = _M_root();
+    while (x != 0) {
+        if (!_M_key_compare(_S_key(x), key)) { y = x; x = _S_left(x); }
+        else x = _S_right(x);
+    }
+    return y;
+}
+template<> inline CItemMenuEntryMap::iterator CItemMenuEntryMap::insert(iterator position, const value_type& value) { return _M_t.insert_unique(position, value); }
+#ifdef _MSC_VER
+#pragma optimize("y", off)
+#endif
+template<> inline NUISystem::CComponent*& CItemMenuEntryMap::operator[](const long& k)
+{
+    iterator i = lower_bound(k);
+    if (i == end() || key_comp()(k, (*i).first))
+        i = insert(i, value_type(k, (NUISystem::CComponent*)0));
+    return (*i).second;
+}
+}
+#ifdef _MSC_VER
+#pragma auto_inline(on)
+#endif
+// CAction's constructor 0x0042BE50 and the members of CCountedPointer<CAction> are SIZE code too.
+inline NUISystem::CAction::CAction() : ActionType(UI_ACTION_TYPE_NONE), Valid(true) { }
+#ifdef _MSC_VER
+#pragma optimize("", on)
+#pragma optimize("s", on)
+#endif
+template<> inline void CCountedPointer<NUISystem::CAction>::ReleaseData()        // 0x00429160
+{
+    if (Info) {
+        --Info->RefCount;
+        if (Info->RefCount == 0) {
+            Info->DeleteFunc(Info->Data);
+            delete Info;
+        }
+    }
+    Data = 0;
+    Info = 0;
+}
+template<> inline CCountedPointer<NUISystem::CAction>::CCountedPointer(NUISystem::CAction* data) : Data(data)   // 0x0042AA29
+{
+    if (data)
+        Info = new CCPPointerInfo(1, DeleteData, (void*)Data);
+    else
+        Info = 0;
+}
+template<> inline CCountedPointer<NUISystem::CAction>::~CCountedPointer() { ReleaseData(); }   // 0x00429B72
+#ifdef _MSC_VER
+#pragma optimize("", on)
+#endif
 void CTCQuickAccessMenu::ContructItemLists(std::map<long, long>& items, NUISystem::CList* list, NUISystem::CComponent* owner,
                                            CCountedPointer<NUISystem::CComponent>& actions_list)
 {
@@ -97,18 +183,36 @@ void CTCQuickAccessMenu::ContructItemLists(std::map<long, long>& items, NUISyste
             entry->AddChild(icon);
             inventory->AssignedIcons[2] = icon.Get();
         } else if (inventory->QuickAccessItems[3] == def_index) {
+#ifdef _MSC_VER
+#pragma inline_depth(0)
+#endif
             CCountedPointer<CComponent> icon(manager->CreateComponent("UI_ASSIGNED_RIGHT_ITEM_ICON", false));
+#ifdef _MSC_VER
+#pragma inline_depth()
+#endif
             entry->AddChild(icon);
             inventory->AssignedIcons[3] = icon.Get();
         } else if (inventory->QuickAccessItems[0] == def_index) {
+#ifdef _MSC_VER
+#pragma inline_depth(0)
+#endif
             CCountedPointer<CComponent> icon(manager->CreateComponent("UI_ASSIGNED_UP_ITEM_ICON", false));
+#ifdef _MSC_VER
+#pragma inline_depth()
+#endif
             entry->AddChild(icon);
             inventory->AssignedIcons[0] = icon.Get();
         } else if (inventory->QuickAccessItems[1] == def_index) {
             CCountedPointer<CComponent> icon(manager->CreateComponent("UI_ASSIGNED_DOWN_ITEM_ICON", false));
             entry->AddChild(icon);
             inventory->AssignedIcons[1] = icon.Get();
+#ifdef _MSC_VER
+#pragma inline_depth(0)
+#endif
         }
+#ifdef _MSC_VER
+#pragma inline_depth()
+#endif
         CMenuEntry* menu_entry = static_cast<CMenuEntry*>(entry.Get());
         CCountedPointer<CAction> load_name(new CAction);
         load_name->ActionType = UI_ACTION_LOAD_ITEM_MENU_ENTRY_NAME;

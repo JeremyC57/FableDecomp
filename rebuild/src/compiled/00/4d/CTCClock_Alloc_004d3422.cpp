@@ -1,24 +1,18 @@
-// Leaf: ?CTCClock_Alloc@@YIPAVCTCClock@@J@Z
-#pragma optimize("s",on)
-// CTCClock::Alloc(CThing&) -- factory: new CTCClock(owner)
-// Retail: Fable.exe (TLC, VC7.1) function @ 0x004D3422, oracle length 29 bytes.
-// Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane (Wine + DDK
-//        13.10.4035 cl.exe); generated for a repeated body shape, see the batch README.
-//
-// Retail bytes:  push esi ; push 0x14 ; mov esi,ecx ; call operator new ; test eax,eax ; pop ecx ; je N ; push esi ; mov ecx,eax ; call CTCClock::CTCClock ; pop esi ; ret ; N: xor eax,eax ; pop esi ; ret
-// A __fastcall factory: allocates sizeof(CTCClock) = 0x14 bytes (operator new @ 0x00BFEA1A,
-// landed-trusted), null-checks the block and runs the constructor @ 0x00732780 on it with the
-// argument, returning the new object (or null). One of 338 bodies of this shape; the class
-// is taken from the constructor's manifest label. sizeof is modelled by an opaque body.
+// CTCClock::Alloc(CThing& thing) -- the registry factory: a new CTCClock for `thing` (operator new(0x14) 0x00BFEA1A, null-checked, then
+//   the constructor 0x00732780), returned as its CTCBase
+// Leaf: ?Alloc@CTCClock@@SIPAVCTCBase@@AAVCThing@@@Z
+// Retail: Fable.exe (TLC, VC7.1) function @ 0x004D3422, 29 bytes, __fastcall.
+// Name: Ego_r.pdb and FableWin.pdb (public static __fastcall); the constructor is ??0CTCClock@@QAE@AAVCThing@@@Z in both.
+// Class: engine/CTCClock.h. CTCBase is the first base, so the conversion of the result needs no adjustment.
+#pragma optimize("s", on)
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_CTCBASE
+#define FABLE_RETAIL_DEF_CLASS_BASE
+#define FABLE_RETAIL_VT_CTCCLOCK
+#define FABLE_RETAIL_CTCCLOCK_ALLOC_DECL
+#include "engine/CTCClock.h"
 
-class CThing;
-class CTCClock { public:
-    unsigned char _body[0x14];       // sizeof(CTCClock) = 0x14
-    // Naming (N3 S1_SIG4): Ego_r + FableWin ??0CTCClock@@QAE@AAVCThing@@@Z (the registered constructor).
-    CTCClock(CThing& owner);                   // 0x00732780
-};
-
-CTCClock* __fastcall CTCClock_Alloc(long owner)
+CTCBase* FABLE_FASTCALL CTCClock::Alloc(CThing& thing)
 {
-    return new CTCClock(*(CThing*)owner);
+    return new CTCClock(thing);
 }

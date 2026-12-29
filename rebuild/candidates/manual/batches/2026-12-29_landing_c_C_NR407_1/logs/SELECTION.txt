@@ -1,0 +1,14 @@
+SELECTION_CHANGE 0042a168 NODUPLICATES -> ANY NOT STATED (template) ?clear@?$_List_base@JV?$allocator@J@std@@@std@@QAEXXZ
+SELECTION_CHANGE 00440550 NODUPLICATES -> ANY NOT STATED (template) ?erase@?$vector@MV?$allocator@M@std@@@std@@QAEPAMPAM0@Z
+SELECTION_CHANGE 0047040e NODUPLICATES -> ANY stated in HOME_CHANGE.tsv ??0CSoundMap@@QAE@XZ
+SELECTION_CHANGE 004706f6 NODUPLICATES -> ANY NOT STATED (template) ?resize@?$vector@U?$pair@KVCSoundPair@@@std@@V?$allocator@U?$pair@KVCSoundPair@@@std@@@2@@std@@QAEXIABU?$pair@KVCSoundPair@@@2@@Z
+SELECTION_CHANGE 0053cb02 NODUPLICATES -> ANY NOT STATED (template) ??$insert@U?$_List_iterator@U?$pair@JJ@std@@U?$_Const_traits@U?$pair@JJ@std@@@2@@std@@@?$list@U?$pair@JJ@std@@V?$allocator@U?$pair@JJ@std@@@2@@std@@QAEXU?$_List_iterator@U?$pair@JJ@std@@U?$_Nonconst_traits@U?$pair@JJ@std@@@2@@1@U?$_List_iterator@U?$pair@JJ@std@@U?$_Const_traits@U?$pair@JJ@std@@@2@@1@1@Z
+SELECTION_CHANGE 0065e5a4 NODUPLICATES -> ANY NOT STATED (template) ??$find@PBW4EVillageTaskType@@W41@@std@@YIPBW4EVillageTaskType@@PBW41@0ABW41@@Z
+SELECTION_CHANGE 006b6e40 NODUPLICATES -> ANY NOT STATED (template) ??$__uninitialized_fill_n@PAVCEnvironmentThemePriorityStack@NEnvironmentInternal@@IV12@@std@@YIPAVCEnvironmentThemePriorityStack@NEnvironmentInternal@@PAV12@IABV12@ABU__false_type@0@@Z
+SELECTION_CHANGE 006dba30 NODUPLICATES -> ANY NOT STATED (template) ??$_Construct@VCAttackHistoryCombo@@V1@@std@@YIXPAVCAttackHistoryCombo@@ABV1@@Z
+SELECTION_CHANGE 007df380 NODUPLICATES -> ANY stated in HOME_CHANGE.tsv ??1CCreatureAction_UseWallMount@@UAE@XZ
+SELECTION_CHANGE 009f8a90 NODUPLICATES -> ANY NOT STATED (template) ??1?$_List_base@VCGraphicDataBankInfo@CGraphicBankManager@@V?$allocator@VCGraphicDataBankInfo@CGraphicBankManager@@@std@@@std@@QAE@XZ
+SELECTION_CHANGE 009f8ad0 NODUPLICATES -> ANY NOT STATED (template) ??1?$list@VCGraphicDataBankInfo@CGraphicBankManager@@V?$allocator@VCGraphicDataBankInfo@CGraphicBankManager@@@std@@@std@@QAE@XZ
+SELECTION_CHANGE 009f8af0 NODUPLICATES -> ANY NOT STATED (deleting destructor) ??_GCGraphicBankManager@@UAEPAXI@Z
+SELECTION_CHANGE 00be4400 NODUPLICATES -> ANY NOT STATED (template) ?push_back@?$CArray@VCTVertexLandscapeBackground@@@@QAEXXZ
+SELECTION_CHANGE summary: 26 rows measured, 13 unchanged, 13 changed, 0 not measured

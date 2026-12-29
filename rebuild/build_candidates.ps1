@@ -30817,7 +30817,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '0047040e'
-        Module = 'CNavigationLayer'
+        Module = 'CSoundMap'
         Source = '00/47/CNavigationLayer_CNavigationLayer_0047040e.cpp'
         TestSource = '00/47/CNavigationLayer_CNavigationLayer_0047040e_test.cpp'
         PassPattern = 'OK_0x0047040e'
@@ -38595,7 +38595,7 @@ $catalog = @(
         Module = 'std'
         Source = '00/65/std_Umove_0065e5a4.cpp'
         TestSource = '00/65/std_Umove_0065e5a4_test.cpp'
-        PassPattern = 'UMOVE_0065e5a4_OK'
+        PassPattern = '0065e5a4_TEST PASS'
     }
     [pscustomobject]@{
         Address = '00661e80'
@@ -45456,10 +45456,10 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '006dba30'
-        Module = '_Cons_val<std::allocator<std::pair<CWideString_const_,float>_>,std::pair<CWideString_const_,float>,std'
+        Module = 'std'
         Source = '00/6d/ConsvalstdallocatorstdpairCWideStringconstfloatstdpairCWideStringconstfloatstd_pairCWideStringfloat_006dba30.cpp'
         TestSource = '00/6d/ConsvalstdallocatorstdpairCWideStringconstfloatstdpairCWideStringconstfloatstd_pairCWideStringfloat_006dba30_test.cpp'
-        PassPattern = 'CONSVAL_OK'
+        PassPattern = '006dba30_TEST PASS'
     }
     [pscustomobject]@{
         Address = '006fb1a0'
@@ -46388,14 +46388,14 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '009f8a90'
-        Module = 'std'
+        Module = 'std::_List_base'
         Source = '00/9f/std_list_T_009f8a90_dtor_009f8a90.cpp'
         TestSource = '00/9f/std_list_T_009f8a90_dtor_009f8a90_test.cpp'
         PassPattern = '009f8a90_TEST PASS'
     }
     [pscustomobject]@{
         Address = '009f8ad0'
-        Module = 'std'
+        Module = 'std::list'
         Source = '00/9f/std_list_T_009f8ad0_dtor_009f8ad0.cpp'
         TestSource = '00/9f/std_list_T_009f8ad0_dtor_009f8ad0_test.cpp'
         PassPattern = '009f8ad0_TEST PASS'
@@ -53887,7 +53887,7 @@ $catalog = @(
         Module = 'CGraphicBankManager'
         Source = '00/9f/CGraphicBankManager_scalardeletingdestructor_009f8af0.cpp'
         TestSource = '00/9f/CGraphicBankManager_scalardeletingdestructor_009f8af0_test.cpp'
-        PassPattern = 'CLandscapeBackgroundPatch_009f8af0_TEST PASS'
+        PassPattern = '009f8af0_TEST PASS'
     }
     [pscustomobject]@{
         Address = '00a01800'
@@ -74512,7 +74512,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '0042a168'
-        Module = '_global'
+        Module = 'std::_List_base'
         Source = '00/42/CGuiControlTreePane_SortTreeRecursively_0042a168.cpp'
         TestSource = '00/42/CGuiControlTreePane_SortTreeRecursively_0042a168_test.cpp'
         PassPattern = 'PASS_0042a168'
@@ -124089,10 +124089,10 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00440550'
-        Module = 'std::vector<float>'
+        Module = 'std::vector'
         Source = '00/44/global_BufferMoveData_00440550.cpp'
         TestSource = '00/44/global_BufferMoveData_00440550_test.cpp'
-        PassPattern = 'BUFFER_MOVE_DATA_PASS'
+        PassPattern = '00440550_TEST PASS'
     }
     [pscustomobject]@{
         Address = '0042cd61'
@@ -128745,7 +128745,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00be4400'
-        Module = '_unattributed'
+        Module = 'CArray'
         Source = '00/be/unattributed_DiscardStructResult_00be4400.cpp'
         TestSource = '00/be/unattributed_DiscardStructResult_00be4400_test.cpp'
         PassPattern = '00be4400_TEST PASS'
@@ -165922,7 +165922,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '006b6e40'
-        Module = '_global'
+        Module = 'std'
         Source = '00/6b/global_UninitFillNCElement12006b6840006b6e40_006b6e40.cpp'
         TestSource = '00/6b/global_UninitFillNCElement12006b6840006b6e40_006b6e40_test.cpp'
         PassPattern = '006b6e40_TEST PASS'
@@ -169256,7 +169256,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '004e45f7'
-        Module = '_unattributed'
+        Module = 'CThunderBattleDef'
         Source = '00/4e/unattributed_operator_004e45f7.cpp'
         TestSource = '00/4e/unattributed_operator_004e45f7_test.cpp'
         PassPattern = '004e45f7_TEST PASS'
@@ -172712,7 +172712,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '004706f6'
-        Module = 'CRetailVector_elem12'
+        Module = 'std::vector'
         Source = '00/47/CRetailVectorelem12_resize_004706f6.cpp'
         TestSource = '00/47/CRetailVectorelem12_resize_004706f6_test.cpp'
         PassPattern = '004706f6_TEST PASS'
@@ -201230,7 +201230,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '0053cb02'
-        Module = 'CRetailList_0053cb02'
+        Module = 'std::list'
         Source = '00/53/CRetailList0053cb02_Insert_0053cb02.cpp'
         TestSource = '00/53/CRetailList0053cb02_Insert_0053cb02_test.cpp'
         PassPattern = '0053cb02_TEST PASS'
@@ -275016,7 +275016,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '0045cfde'
-        Module = 'Vector<Record12_0045cfde>'
+        Module = 'std::vector'
         Source = '00/45/VectorRecord120045cfde_Assign_0045cfde.cpp'
         TestSource = '00/45/VectorRecord120045cfde_Assign_0045cfde_test.cpp'
         CompilerFlags = '/O2 /Oy /W3 /O1 /Oy-'
@@ -288694,7 +288694,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '0045d125'
-        Module = 'std::vector<std::pair<unsigned long, CSoundPair> >'
+        Module = 'std::vector'
         Source = '00/45/stdvectorstdpairunsignedlongCSoundPair_Mallocateandcopy_0045d125.cpp'
         TestSource = '00/45/stdvectorstdpairunsignedlongCSoundPair_Mallocateandcopy_0045d125_test.cpp'
         PassPattern = '0045d125_TEST PASS'
@@ -397183,7 +397183,7 @@ $catalog = @(
         Module = 'CTCQuickAccessMenu'
         Source = '00/62/CTCQuickAccessMenu_ContructItemLists_00626750.cpp'
         TestSource = '00/62/CTCQuickAccessMenu_ContructItemLists_00626750_test.cpp'
-        CompilerFlags = '/O2 /Oy /W3 /d2inlT59'
+        CompilerFlags = '/O2 /Oy /W3'
         PassPattern = '00626750_TEST PASS'
     }
     [pscustomobject]@{

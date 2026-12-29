@@ -1,0 +1,24 @@
+orphan check: 20 symbols to census (--symbols)
+orphan check: 49363 landed candidate objects
+orphan check: preprocessor cache 54031 hits, 18 preprocessed, 25 hits repeated in full, 0 differ
+orphan check: symbol cache 49345 hits (4686 of them thin rows read from their unit), 18 compiled ($S/orphan_cache)
+  ??$_Construct@VCAttackHistoryCombo@@V1@@std@@YIXPAVCAttackHistoryCombo@@ABV1@@Z: 3 landed objects define or reference it, 3 not cleared
+  ??$_M_allocate_and_copy@PBU?$pair@KVCSoundPair@@@std@@@?$vector@U?$pair@KVCSoundPair@@@std@@V?$allocator@U?$pair@KVCSoundPair@@@std@@@2@@std@@IAEPAU?$pair@KVCSoundPair@@@1@IPBU21@0@Z: 0 landed objects define or reference it, 0 not cleared
+  ??$__uninitialized_fill_n@PAVCEnvironmentThemePriorityStack@NEnvironmentInternal@@IV12@@std@@YIPAVCEnvironmentThemePriorityStack@NEnvironmentInternal@@PAV12@IABV12@ABU__false_type@0@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??$find@PBW4EVillageTaskType@@W41@@std@@YIPBW4EVillageTaskType@@PBW41@0ABW41@@Z: 1 landed objects define or reference it, 1 not cleared
+  ??$insert@U?$_List_iterator@U?$pair@JJ@std@@U?$_Const_traits@U?$pair@JJ@std@@@2@@std@@@?$list@U?$pair@JJ@std@@V?$allocator@U?$pair@JJ@std@@@2@@std@@QAEXU?$_List_iterator@U?$pair@JJ@std@@U?$_Nonconst_traits@U?$pair@JJ@std@@@2@@1@U?$_List_iterator@U?$pair@JJ@std@@U?$_Const_traits@U?$pair@JJ@std@@@2@@1@1@Z: 2 landed objects define or reference it, 2 not cleared
+  ??0CSoundMap@@QAE@XZ: 6 landed objects define or reference it, 6 not cleared
+  ??1?$_List_base@VCGraphicDataBankInfo@CGraphicBankManager@@V?$allocator@VCGraphicDataBankInfo@CGraphicBankManager@@@std@@@std@@QAE@XZ: 0 landed objects define or reference it, 0 not cleared
+  ??1?$list@VCGraphicDataBankInfo@CGraphicBankManager@@V?$allocator@VCGraphicDataBankInfo@CGraphicBankManager@@@std@@@std@@QAE@XZ: 0 landed objects define or reference it, 0 not cleared
+  ??1CCreatureAction_UseWallMount@@UAE@XZ: 4 landed objects define or reference it, 4 not cleared
+  ??4?$vector@U?$pair@KVCSoundPair@@@std@@V?$allocator@U?$pair@KVCSoundPair@@@std@@@2@@std@@QAEAAV01@ABV01@@Z: 1 landed objects define or reference it, 1 not cleared
+  ??4CThunderBattleDef@@QAEAAV0@ABV0@@Z: 1 landed objects define or reference it, 1 not cleared
+  ??_GCGraphicBankManager@@UAEPAXI@Z: 1 landed objects define or reference it, 1 not cleared
+  ?Alloc@CTCClock@@SIPAVCTCBase@@AAVCThing@@@Z: 1 landed objects define or reference it, 1 not cleared
+  ?FrameUpdate@CTCWallMountEffects@@UAEXXZ: 2 landed objects define or reference it, 2 not cleared
+  ?MakeSummonedCreaturesImmuneToTrap@CTCNymph@@SIXPAVCTCTrapBase@@@Z: 1 landed objects define or reference it, 1 not cleared
+  ?_M_fill_insert@?$vector@V?$CIVCountedPointer@VCManagedTextureData@@@@V?$allocator@V?$CIVCountedPointer@VCManagedTextureData@@@@@std@@@std@@QAEXPAV?$CIVCountedPointer@VCManagedTextureData@@@@IABV3@@Z: 12 landed objects define or reference it, 12 not cleared
+  ?clear@?$_List_base@JV?$allocator@J@std@@@std@@QAEXXZ: 76 landed objects define or reference it, 76 not cleared
+  ?erase@?$vector@MV?$allocator@M@std@@@std@@QAEPAMPAM0@Z: 13 landed objects define or reference it, 13 not cleared
+  ?push_back@?$CArray@VCTVertexLandscapeBackground@@@@QAEXXZ: 1 landed objects define or reference it, 1 not cleared
+  ?resize@?$vector@U?$pair@KVCSoundPair@@@std@@V?$allocator@U?$pair@KVCSoundPair@@@std@@@2@@std@@QAEXIABU?$pair@KVCSoundPair@@@2@@Z: 1 landed objects define or reference it, 1 not cleared

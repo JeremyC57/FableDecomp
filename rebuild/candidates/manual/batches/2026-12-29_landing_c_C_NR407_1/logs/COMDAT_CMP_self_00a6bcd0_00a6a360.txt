@@ -1,0 +1,12 @@
+selection	2	2	same
+size	276	276	same
+value	0	0	same
+bytes	110438831991353098937a4ff98c77e802eb04d7	110438831991353098937a4ff98c77e802eb04d7	same
+relocs	6	6	same
+  reloc	+5f	type 20	??$__uninitialized_copy@PAV?$CIVCountedPointer@VCManagedTextureData@@@@PAV1@@std@@YIPAV?$CIVCountedPointer@VCManagedTextureData@@@@PAV1@00ABU__false_type@0@@Z
+  reloc	+7a	type 20	??$__copy_backward@PAV?$CIVCountedPointer@VCManagedTextureData@@@@PAV1@H@std@@YIPAV?$CIVCountedPointer@VCManagedTextureData@@@@PAV1@00ABUrandom_access_iterator_tag@0@PAH@Z
+  reloc	+98	type 20	??$uninitialized_fill_n@PAV?$CIVCountedPointer@VCManagedTextureData@@@@IV1@@std@@YIPAV?$CIVCountedPointer@VCManagedTextureData@@@@PAV1@IABV1@@Z
+  reloc	+bc	type 20	??$__uninitialized_copy@PAV?$CIVCountedPointer@VCManagedTextureData@@@@PAV1@@std@@YIPAV?$CIVCountedPointer@VCManagedTextureData@@@@PAV1@00ABU__false_type@0@@Z
+  reloc	+d9	type 20	??$fill@PAV?$CIVCountedPointer@VCManagedTextureData@@@@V1@@std@@YIXPAV?$CIVCountedPointer@VCManagedTextureData@@@@0ABV1@@Z
+  reloc	+10b	type 20	?_M_insert_overflow@?$vector@V?$CIVCountedPointer@VCManagedTextureData@@@@V?$allocator@V?$CIVCountedPointer@VCManagedTextureData@@@@@std@@@std@@IAEXPAV?$CIVCountedPointer@VCManagedTextureData@@@@ABV3@ABU__false_type@2@I_N@Z
+IDENTICAL

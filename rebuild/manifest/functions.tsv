@@ -849,7 +849,7 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 0042a008	_M_create_node	std::list<NUISystem::CComponent *, std::allocator<NUISystem::CComponent *>>	unknown	undefined	0		0	yes	accepted	PASS	wave3			D:\Documents\FableTLC\lift\reports\wave3\code\00\42\0x0042A008_global_Std_List_AllocateNode.cpp				
 0042a0ce	RbTreeIterator_PostIncrement_0042a0ce	_global	__thiscall	void	3	CRegion *,CCharString *,float	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\42\CRegion_SetMiniMapRegionExitTextOffsetX_0042a0ce.cpp
 0042a141	clear	std::_List_base<NUISystem::CActionParam*>	__thiscall	void	2	CGuiControlTreePane *,list<CGuiControlTreeNode,std::allocator<CGuiControlTreeNode>_> *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\42\CGuiControlTreePane_SortTreeRecursively_0042a141.cpp
-0042a168	StdList_Clear_0042a168	_global	__thiscall	void	2	CGuiControlTreePane *,list<CGuiControlTreeNode,std::allocator<CGuiControlTreeNode>_> *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\42\CGuiControlTreePane_SortTreeRecursively_0042a168.cpp
+0042a168	clear	std::_List_base	__thiscall	void	2	CGuiControlTreePane *,list<CGuiControlTreeNode,std::allocator<CGuiControlTreeNode>_> *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\42\CGuiControlTreePane_SortTreeRecursively_0042a168.cpp
 0042a18f	clear	std::_List_base<NUISystem::CComponent*>	__thiscall	void	2	CGuiControlTreePane *,list<CGuiControlTreeNode,std::allocator<CGuiControlTreeNode>_> *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\42\CGuiControlTreePane_SortTreeRecursively_0042a18f.cpp
 0042a1b6	_M_erase	std::_Rb_tree<unsigned long, std::pair<unsigned long const, NUISystem::CUIState>, std::_Select1st<std::pair<unsigned long const, NUISystem::CUIState>>, std::less<unsigned long>, std::allocator<std::pair<unsigned long const, NUISystem::CUIState>>>	__thiscall	void	2	LTextTreeWalkThrough *,LTextBinNode *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\42\LTextTreeWalkThrough_BuildTreeArray_0042a1b6.cpp
 0042a1e3	clear	std::_List_base<NUISystem::CObserver*>	__thiscall	void	2	CGuiControlTreePane *,list<CGuiControlTreeNode,std::allocator<CGuiControlTreeNode>_> *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\42\CGuiControlTreePane_SortTreeRecursively_0042a1e3.cpp
@@ -1599,7 +1599,7 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 00440340	ScalarDeletingDtor_00440340	_global	__fastcall	void	2	allocator<CCountedPointer<QuadricOptimiserInternals::COptimisedPrimitive>_> *,CCountedPointer<QuadricOptimiserInternals::COptimisedPrimitive> *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\44\DestvalstdallocatorCCountedPointerQuadricOptimiserInternalsCOptimisedPrimitiveCC_COptimisedPrimitive_00440340.cpp
 00440390	__copy_backward<CEnginePrimitiveHandle*, CEnginePrimitiveHandle*, int>	std	__fastcall	CEnginePrimitiveHandle *	4	CEnginePrimitiveHandle *,CEnginePrimitiveHandle *,CEnginePrimitiveHandle *,_Nonscalar_ptr_iterator_tag	1	yes	accepted									
 004404b0	_Destroy<CSubtitleRenderer::CSetTextInfo>	std	__fastcall	void	2	allocator<CMacro> *,CMacro *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\44\Destvalstd_allocatorCMacroCMacro_004404b0.cpp
-00440550	erase	std::vector<float>	unknown	undefined	0		0	yes	accepted	PASS	wave3			D:\Documents\FableTLC\lift\reports\wave3\code\00\44\0x00440550_global_Buffer_MoveData.cpp	PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\44\global_BufferMoveData_00440550.cpp
+00440550	erase	std::vector	unknown	undefined	0		0	yes	accepted	PASS	wave3			D:\Documents\FableTLC\lift\reports\wave3\code\00\44\0x00440550_global_Buffer_MoveData.cpp	PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\44\global_BufferMoveData_00440550.cpp
 00440590	erase	std::vector<long, std::allocator<long>>	unknown	undefined	0		0	yes	accepted	PASS	wave3			D:\Documents\FableTLC\lift\reports\wave3\code\00\44\0x00440590_global_Buffer_Relocate.cpp	PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\44\global_BufferRelocate_00440590.cpp
 004405d0	~_List_base	std::_List_base	__thiscall	void	1	CActiveFile *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\44\CActiveFile_OnReadFinished_004405d0.cpp
 004405f0	insert	std::list<CUnprovenValue_004405f0, std::allocator<CUnprovenValue_004405f0>>	unknown	undefined	0		0			discovered	gapscan							
@@ -2839,8 +2839,8 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 0045ce43	Copy	CRegionDef	__thiscall	void	2	CRegionDef *,CDefClassBase const *	1	yes	accepted						PASS	PASS	MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\45\CRegionDef_Copy_0045ce43.cpp
 0045ce48	operator=	CRegionDef	unknown	undefined	0		0	yes	accepted									
 0045cfad	operator=	CSoundMap	__thiscall	undefined	2	CSoundMap *,CSoundMap *	0	yes	accepted									
-0045cfde	operator=	std::vector<std::pair<unsigned long,CSoundPair> >	unknown	undefined	0		0	yes	accepted	PASS	wave3			D:\Documents\FableTLC\lift\reports\wave3\code\00\45\0x0045CFDE_global_CActiveFile_AssignUndefinedVector12.cpp				
-0045d125	_M_allocate_and_copy	std::vector<std::pair<unsigned long, CSoundPair> >	unknown	undefined	0		0	yes	accepted	PASS	wave3			D:\Documents\FableTLC\lift\reports\wave3\code\00\45\0x0045D125_global_CActiveFile_AssignVector12.cpp				
+0045cfde	operator=	std::vector	unknown	undefined	0		0	yes	accepted	PASS	wave3			D:\Documents\FableTLC\lift\reports\wave3\code\00\45\0x0045CFDE_global_CActiveFile_AssignUndefinedVector12.cpp				
+0045d125	_M_allocate_and_copy	std::vector	unknown	undefined	0		0	yes	accepted	PASS	wave3			D:\Documents\FableTLC\lift\reports\wave3\code\00\45\0x0045D125_global_CActiveFile_AssignVector12.cpp				
 0045d175	FreeMember0_0045d175	_global	__thiscall	void	1	CActiveFile *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\45\CActiveFile_OnReadFinished_0045d175.cpp
 0045d183	operator=	std::vector<std::pair<unsigned long, CDefString>, std::allocator<std::pair<unsigned long, CDefString>>>	unknown	undefined	0		0	yes	accepted	PASS	wave3			D:\Documents\FableTLC\lift\reports\wave3\code\00\45\0x0045D183_global_CActiveFile_AssignUndefinedVector8.cpp				
 0045d264	_M_allocate_and_copy<std::pair<unsigned long, CDefString> const *>	std::vector<std::pair<unsigned long, CDefString>, std::allocator<std::pair<unsigned long, CDefString>>>	unknown	undefined	0		0	yes	accepted	PASS	wave3			D:\Documents\FableTLC\lift\reports\wave3\code\00\45\0x0045D264_global_CActiveFile_AssignVector8.cpp				
@@ -3441,9 +3441,9 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 004702c8	Transfer	CEntitySoundDef	__thiscall	void	4	deque<NUISystem::CComponent*,std::allocator<NUISystem::CComponent*>_> *,_Deque_const_iterator<NUISystem::CComponent*,std::allocator<NUISystem::CComponent*>_>,_Deque_const_iterator<NUISystem::CComponent*,std::allocator<NUISystem::CComponent*>_>,_Deque_const_iterator<NUISystem::CComponent*,std::allocator<NUISystem::CComponent*>_>	1	yes	accepted									
 00470301	Transfer<CSoundMap>	CPersistContext	unknown	undefined	0		0	yes	accepted									
 0047034b	TransferBinaryOut	CSoundMap	__thiscall	void	2	CSoundMap *,CDataOutputStream *	1	yes	accepted									
-0047040e	CNavigationLayer	CNavQuadTree::CNavigationLayer	__thiscall	undefined	1	CNavigationLayer *	0	yes	accepted						PASS	PASS	MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\47\CNavigationLayer_CNavigationLayer_0047040e.cpp
+0047040e	CSoundMap	CSoundMap	__thiscall	undefined	1	CNavigationLayer *	0	yes	accepted						PASS	PASS	MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\47\CNavigationLayer_CNavigationLayer_0047040e.cpp
 0047042a	TransferBinaryIn	CSoundMap	__thiscall	void	2	CSoundMap *,CMemoryDataInputStream *	1	yes	accepted									
-004706f6	resize	CRetailVector_elem12	__thiscall	void	2	CArray<std::pair<unsigned_long,CSoundPair>_> *,pair<unsigned_long,CSoundPair> *	1	yes	accepted									
+004706f6	resize	std::vector	__thiscall	void	2	CArray<std::pair<unsigned_long,CSoundPair>_> *,pair<unsigned_long,CSoundPair> *	1	yes	accepted									
 0047073f	vector_copy_12byte_norealloc	std::std	unknown	undefined	0		0	yes	accepted									
 00470778	_M_fill_insert	std::vector<std::pair<unsigned long, CSoundPair>, std::allocator<std::pair<unsigned long, CSoundPair>>>	unknown	undefined	0		0	yes	accepted									
 004708ef	uninitialized_fill_n	std	__fastcall	void	3	ulong *,uint,ulong *	1	yes	accepted									
@@ -7713,7 +7713,7 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 004e457e	Copy	CMazeBattleDef	__thiscall	void	2	CMazeBattleDef *,CDefClassBase const *	1	yes	accepted						PASS	PASS	MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\4e\CMazeBattleDef_Copy_004e457e.cpp
 004e4583	operator=	CMazeBattleDef	unknown	undefined	0		0	yes	accepted									
 004e45f2	Copy	CThunderBattleDef	__thiscall	void	2	CThunderBattleDef *,CDefClassBase const *	1	yes	accepted						PASS	PASS	MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\4e\CThunderBattleDef_Copy_004e45f2.cpp
-004e45f7	operator=	_unattributed	unknown	undefined	0		0	yes	accepted									
+004e45f7	operator=	CThunderBattleDef	unknown	undefined	0		0	yes	accepted									
 004e4624	Alloc	CThunderBattleDef	unknown	undefined	0		0			discovered	gapscan							
 004e4648	Copy	CWhisperBattleDef	__thiscall	void	2	CWhisperBattleDef *,CDefClassBase const *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\4e\CWhisperBattleDef_Copy_004e4648.cpp
 004e468b	Copy	CWaspQueenBattleDef	__thiscall	void	2	CWaspQueenBattleDef *,CDefClassBase const *	1	yes	accepted									
@@ -9391,7 +9391,7 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 0053ca7b	std_list_node_insert	_global	unknown	undefined	0		0	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\53\global_stdlistnodeinsert_0053ca7b.cpp
 0053caa0	_M_insert_dispatch	std::list<std::pair<long, long>, std::allocator<std::pair<long, long> > >	__thiscall	void	5	list<CClass*,std::allocator<CClass*>_> *,_List_const_iterator<std::_List_val<CClass*,std::allocator<CClass*>_>_>,_List_const_iterator<std::_List_val<CClass*,std::allocator<CClass*>_>_>,_List_const_iterator<std::_List_val<CClass*,std::allocator<CClass*>_>_>,forward_iterator_tag	1	yes	accepted									
 0053cae8	StdList_InsertNode	_global	__thiscall	void	2	void *,unsigned long	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\53\global_ListPushFrontWrapper0053cae8_0053cae8.cpp
-0053cb02	Insert	CRetailList_0053cb02	__thiscall	bool	4	CEngineSceneGrid *,C3DBoundingBox *,ulong,ulong	1	yes	accepted									
+0053cb02	insert	std::list	__thiscall	bool	4	CEngineSceneGrid *,C3DBoundingBox *,ulong,ulong	1	yes	accepted									
 0053cb20	list	std::list<std::pair<long, long>, std::allocator<std::pair<long, long>>>	unknown	undefined	0		0	yes	accepted									
 0053cb4f	push_back	std::vector<bool>	unknown	undefined	0		0	yes	accepted									
 0053cb7f	`scalar deleting destructor'	std::map<unsigned long, NUISystem::CUIState, std::less<unsigned long>, std::allocator<std::pair<unsigned long const, NUISystem::CUIState>>>	__thiscall	void *	2	CLandscapeBackgroundPatch *,uint	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\53\CLandscapeBackgroundPatch_vectordeletingdestructor_0053cb7f.cpp
@@ -14346,7 +14346,7 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 0065e503	clear	std::_List_base<CIntelligentPointer<CThingObject>, std::allocator<CIntelligentPointer<CThingObject> > >	__thiscall	void	2	CGuiControlTreePane *,list<CGuiControlTreeNode,std::allocator<CGuiControlTreeNode>_> *	1	yes	accepted									
 0065e535	clear	std::_List_base<CIntelligentPointer<CThingTrackNode>, std::allocator<CIntelligentPointer<CThingTrackNode> > >	__thiscall	void	2	CGuiControlTreePane *,list<CGuiControlTreeNode,std::allocator<CGuiControlTreeNode>_> *	1	yes	accepted									
 0065e567	clear	std::_List_base<CIntelligentPointer<CThingMarker>, std::allocator<CIntelligentPointer<CThingMarker> > >	__thiscall	void	2	CGuiControlTreePane *,list<CGuiControlTreeNode,std::allocator<CGuiControlTreeNode>_> *	1	yes	accepted									
-0065e5a4	find<enum EVillageTaskType const*,enum EVillageTaskType>	std	__thiscall	EWeaponClass *	4	vector<EWeaponClass,std::allocator<EWeaponClass>_> *,EWeaponClass *,EWeaponClass *,EWeaponClass *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\65\std_Umove_0065e5a4.cpp
+0065e5a4	find	std	__thiscall	EWeaponClass *	4	vector<EWeaponClass,std::allocator<EWeaponClass>_> *,EWeaponClass *,EWeaponClass *,EWeaponClass *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\65\std_Umove_0065e5a4.cpp
 0065e5b7	CIVCountedPointer_Attach_0065e5b7	_global	__thiscall	bool	2	CEngineInternalPrimitiveMeshBase *,CIVCountedPointer<CEngineMeshEffect> *	1	yes	accepted						PASS	PASS	MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\65\CEngineInternalPrimitiveMeshBase_GetMeshEffect_0065e5b7.cpp
 0065e65f	CIntelligentPointer	CIntelligentPointer<CThingTrackNode>	__thiscall	undefined	2	CIntelligentPointer<CThing_const_> *,CIntelligentPointer<class_CThing_const_> *	0	yes	accepted									
 0065e689	CIVCountedPointer_Attach_0065e689	_global	__thiscall	bool	2	CEngineInternalPrimitiveMeshBase *,CIVCountedPointer<CEngineMeshEffect> *	1	yes	accepted						PASS	PASS	MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\65\CEngineInternalPrimitiveMeshBase_GetMeshEffect_0065e689.cpp
@@ -16588,7 +16588,7 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 006b6b30	_M_fill_insert	std::vector	unknown	undefined	0		0	yes	accepted									
 006b6d90	resize	std::vector	__thiscall	void	3	vector<CTCInventoryMap::CUIMiniMapMarker,std::allocator<CTCInventoryMap::CUIMiniMapMarker>_> *,uint,CUIMiniMapMarker	1	yes	accepted									
 006b6e10	__uninitialized_copy<NEnvironmentInternal::CEnvironmentThemePriorityStack*,NEnvironmentInternal::CEnvironmentThemePriorityStack*>	std	__fastcall	CFeatDef *	5	CFeatDef *,CFeatDef *,CFeatDef *,allocator<CFeatDef> *,_Nonscalar_ptr_iterator_tag	1	yes	accepted									
-006b6e40	UninitFillN_CElement12_006b6840_006b6e40	_global	unknown	undefined	0		0			discovered	gapscan							
+006b6e40	__uninitialized_fill_n	std	unknown	undefined	0		0			discovered	gapscan							
 006b6e70	`scalar deleting destructor'	NEnvironmentInternal::CEnvironmentThemePriorityStack	__thiscall	void *	2	CLandscapeBackgroundPatch *,uint	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\6b\CLandscapeBackgroundPatch_vectordeletingdestructor_006b6e70.cpp
 006b6f10	`scalar deleting destructor'	NEnvironmentInternal::CEnvironmentThemeSetDay	__thiscall	void *	2	CLandscapeBackgroundLoadTask *,uint	1	yes	accepted									
 006b6f50	__destroy_aux over a range of CEnvironmentThemePriorityStack	std	__fastcall	uint *	5	_Vector_const_iterator<std::_Vector_val<unsigned_int,std::allocator<unsigned_int>_>_>,_Vector_const_iterator<std::_Vector_val<unsigned_int,std::allocator<unsigned_int>_>_>,uint *,allocator<unsigned_int> *,_Nonscalar_ptr_iterator_tag	1	yes	accepted									
@@ -17343,7 +17343,7 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 006db7e0	~CTCHeroExperience	CTCHeroExperience	__thiscall	void	1	CEnginePrimitiveAnimatingMesh *	1	yes	accepted									
 006db8c0	_M_insert_overflow	std::vector	unknown	undefined	0		0	yes	accepted									
 006db9d0	resize	std::list<pair<EDamageAttribute,long> >	unknown	undefined	0		0	yes	accepted									
-006dba30	_Cons_val<std::allocator<std::pair<CWideString_const_,float>_>,std::pair<CWideString_const_,float>,std::pair<CWideString,float>_>	std	__fastcall	void	3	allocator<std::pair<CWideString_const_,float>_> *,pair<CWideString_const_,float> *,pair<CWideString,float> *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\6d\ConsvalstdallocatorstdpairCWideStringconstfloatstdpairCWideStringconstfloatstd_pairCWideStringfloat_006dba30.cpp
+006dba30	_Construct	std	__fastcall	void	3	allocator<std::pair<CWideString_const_,float>_> *,pair<CWideString_const_,float> *,pair<CWideString,float> *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\6d\ConsvalstdallocatorstdpairCWideStringconstfloatstdpairCWideStringconstfloatstd_pairCWideStringfloat_006dba30.cpp
 006dba50	GFSerialiseMapBinaryIn<CDefString,long,std::less<long>>	_global	__thiscall	void	3	CPersistTraits<std::list<COpinionTransientOffset,std::allocator<COpinionTransientOffset>_>_> *,CMemoryDataInputStream *,list<COpinionTransientOffset,std::allocator<COpinionTransientOffset>_> *	1	yes	accepted									
 006dbc00	SLongAndTree_006dbc00	SLongAndTree_006dbc00	unknown	undefined	0		0	yes	review-medium									
 006dbc50	SLongAndTree_006dbc50	SLongAndTree_006dbc50	unknown	undefined	0		0	yes	review-medium									
@@ -35420,9 +35420,9 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 009f8920	erase	std::list	__thiscall	_List_iterator<std::_List_val<CGraphicBankManager::CGraphicDataBankInfo,std::allocator<CGraphicBankManager::CGraphicDataBankInfo>_>_>	2	list<CGraphicBankManager::CGraphicDataBankInfo,std::allocator<CGraphicBankManager::CGraphicDataBankInfo>_> *,_List_const_iterator<std::_List_val<CGraphicBankManager::CGraphicDataBankInfo,std::allocator<CGraphicBankManager::CGraphicDataBankInfo>_>_>	1	yes	accepted									
 009f89b0	clear	std::_List_base	__thiscall	void	2	list<CCountedPointer<NEntityEvents::CEventBase>,std::allocator<CCountedPointer<NEntityEvents::CEventBase>_>_> *,CConvFilterToCP<NEntityEvents::CIsEventOfType>	1	yes	accepted									
 009f8a20	Sizeof	CGraphicDataBankList	unknown	undefined	0		0	yes	accepted									
-009f8a90	~list	std::list<T_009f8a90>	__thiscall	void	1	CActiveFile *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\9f\CActiveFile_OnReadFinished_009f8a90.cpp
+009f8a90	~_List_base	std::_List_base	__thiscall	void	1	CActiveFile *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\9f\CActiveFile_OnReadFinished_009f8a90.cpp
 009f8ab0	list	std::list<T_0x38_009f8ab0>	unknown	undefined	0		0	yes	accepted									
-009f8ad0	~list	std::list<T_009f8ad0>	__thiscall	void	1	CActiveFile *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\9f\CActiveFile_OnReadFinished_009f8ad0.cpp
+009f8ad0	~list	std::list	__thiscall	void	1	CActiveFile *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\9f\CActiveFile_OnReadFinished_009f8ad0.cpp
 009f8af0	`scalar_deleting_destructor'	CGraphicBankManager	__thiscall	void *	2	CLandscapeBackgroundPatch *,uint	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\9f\CLandscapeBackgroundPatch_vectordeletingdestructor_009f8af0.cpp
 009f8b10	CRoughFrameCounter	CRoughFrameCounter	__thiscall	undefined	1	CBaseIntelligentPointer *	0	yes	accepted						PASS	PASS	MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\9f\CBaseIntelligentPointer_CBaseIntelligentPointer_009f8b10.cpp
 009f8ba0	NewFrame	CRoughFrameCounter	__thiscall	void	1	CRoughFrameCounter *	1	yes	accepted									
@@ -43149,7 +43149,7 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 00be3970	?TesselateEdge@CLandscapePatchTesselator@@EAEXPAVCPatchTesselationEdgeStrip@@JJ_N1W4LANDSCAPE_EDGE_STRIP_SIDE@@PAG@Z	CLandscapePatchTesselator	__thiscall	void	8	CLandscapePatchTesselator *,CPatchTesselationEdgeStrip *,long,long,bool,bool,LANDSCAPE_EDGE_STRIP_SIDE,ushort *	1	yes	accepted									
 00be42d0	AddPoly	CLandscapeTesselatorBase	unknown	undefined	0		0			discovered	boundary							
 00be4380	push_back	std::vector<CTVertexLandscapeBackground,std::allocator<CTVertexLandscapeBackground> >	__thiscall	void	1	CScriptModuleFullTransition *	1	yes	accepted									
-00be4400	AddLearnedExpression	_global	__thiscall	void	2	CTCInventoryAbilities *,long	1	yes	accepted									
+00be4400	push_back	CArray	__thiscall	void	2	CTCInventoryAbilities *,long	1	yes	accepted									
 00be4660	TesselateEdge	CWaterPatchTesselatorBase<CTVertexWaterBackground>	unknown	undefined	0		0			discovered	gapscan			rtti-vtables.tsv				
 00be4f90	push_back	CArray<CTVertexWaterBackground>	unknown	undefined	0		0	yes	accepted									
 00be4fe0	TesselateEdge	CWaterPatchTesselatorBase<CTVertexSeaBackground>	__thiscall	void	8	CWaterPatchTesselatorBase<CTVertexSeaBackground> *,CPatchTesselationEdgeStrip *,long,long,bool,bool,LANDSCAPE_EDGE_STRIP_SIDE,ushort *	1	yes	accepted									
