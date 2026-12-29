@@ -5,31 +5,13 @@
 // Retail: Fable.exe (TLC, VC7.1) @ 0x00BED690, 250 bytes, __fastcall (a ecx, b edx), plain `ret`.
 // Identity (probable): the element is the CVectorMap<long, CCompositeSurfaceInfo> entry of the landed sort TU (vptr
 //   0x012A8154 = RTTI .?AVCCompositeSurfaceInfo@@ stored into the temporary; the 16-byte pair layout of landed
-//   __adjust_heap 0x00BEDD70); the body is STLport 4.6 _algobase.h swap verbatim. Catalog "swap<CCompositeSurfaceInfo>"
+//   __adjust_heap 0x00BEDD70); the body is STLport 4.6 _algobase.h swap verbatim; iter_swap of the same
+//   element is 0x00BEDD10, a jump to this address. Catalog "swap<CCompositeSurfaceInfo>"
 //   names the second member, not the swapped type.
 // Callees: operator delete 0x00BFE9BC (count blocks), ~CBaseClass 0x0099A2E0 (the temporary's base).
-#include <new>
-
-// CBaseClass: the polymorphic engine root (out-of-line virtual destructor 0x0099A2E0, vtable 0x01231710).
-#include "engine/CBaseClass.h"                         // CBaseClass() 0x0099A2D0, ~CBaseClass 0x0099A2E0
-
-#include "engine/CCountedPointer.h"
-
-
-class CCompositeSurfaceCache;
-// Ego_r.pdb CCompositeSurfaceInfo (vtable 0x012A8154, 12 bytes): implicit copy, assignment and (virtual) destructor.
-class CCompositeSurfaceInfo : public CBaseClass {
-public:
-    CCountedPointer<CCompositeSurfaceCache> Cache;  // +0x04
-};
-
-namespace std {
-template <class T1, class T2> struct pair {
-    T1 first;                                       // +0x00
-    T2 second;                                      // +0x04
-};
-}   // namespace std
-
+#define FABLE_RETAIL_PASS22_STATIC_MESH_RENDER
+#include "stlport/fable_containers.h"
+#include "engine/CCompositeSurfaceInfo.h"
 typedef std::pair<long, CCompositeSurfaceInfo> CSurfaceEntry;   // 0x10 bytes
 
 namespace std {

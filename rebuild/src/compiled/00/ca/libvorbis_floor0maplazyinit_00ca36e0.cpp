@@ -5,7 +5,7 @@
 // Retail: Fable.exe (TLC, VC7.1) @ 0x00CA36E0, 361 bytes. libpk's statically linked Xiph libvorbis ("Xiph.Org libVorbis I
 //   20030909"), lib/floor0.c static floor0_map_lazy_init. Private register convention (no /GL): vb in eax, look in edi,
 //   infoX on the stack, `ret 4`; the only caller is floor0_inverse2 0x00CA39C0 (`push ebx ; mov eax,esi ; call`).
-//   The static body is defined here with a same-TU caller (floor0_inverse2, its real 2003 body) so VC7.1 gives it that
+//   The static body is defined here with a same-TU caller (the 2003 body of floor0_inverse2, whose row is 0x00CA39C0) so VC7.1 gives it that
 //   convention itself. Land the leaf only.
 // Identity (proven): the CVS-2003 floor0.c body verbatim against the binary: look->linearmap (+8)[vb->W (+0x1C)] null test,
 //   vb->vd (+0x40)->vi (+4)->codec_setup (+0x1C)->blocksizes[W] / 2, the toBARK macro constants 1.85e-8f (0x012BF310),
@@ -21,26 +21,11 @@ extern "C" void* __cdecl memset(void* dst, int value, unsigned int size);
 #define _ogg_malloc malloc
 #define toBARK(n)   (13.1f*atan(.00074f*(n))+2.24f*atan((n)*(n)*1.85e-8f)+1e-4f*(n))
 
-typedef __int64 ogg_int64_t;                       // ogg/os_types.h (_WIN32)
+#define FABLE_RETAIL_LIBPK_DECODER_FACTORY_PASS23
+#include <stddef.h>
+#include "libpk/OggVorbisNativeTypes.h"
 typedef void vorbis_info_floor;
 typedef void vorbis_look_floor;
-typedef struct { long endbyte; int endbit; unsigned char* buffer; unsigned char* ptr; long storage; } oggpack_buffer;
-typedef struct vorbis_info {
-    int version; int channels; long rate;
-    long bitrate_upper; long bitrate_nominal; long bitrate_lower; long bitrate_window;
-    void* codec_setup;                 // +0x1c
-} vorbis_info;
-typedef struct vorbis_dsp_state { int analysisp; vorbis_info* vi; } vorbis_dsp_state;
-typedef struct vorbis_block {
-    float** pcm;                       // +0x00
-    oggpack_buffer opb;                // +0x04
-    long lW; long W; long nW;          // +0x18
-    int pcmend; int mode;              // +0x24
-    int eofflag;                       // +0x2c
-    ogg_int64_t granulepos;            // +0x30
-    ogg_int64_t sequence;              // +0x38
-    vorbis_dsp_state* vd;              // +0x40
-} vorbis_block;
 typedef struct codec_setup_info { long blocksizes[2]; } codec_setup_info;
 
 typedef struct {
@@ -108,7 +93,8 @@ static __declspec(noinline) void floor0_map_lazy_init(vorbis_block      *vb,
   }
 }
 
-int floor0_inverse2(vorbis_block *vb,vorbis_look_floor *i,
+/* Same-TU caller with the text of floor0_inverse2. Not graded. */
+int vorbis_floor0_map_lazy_init_caller(vorbis_block *vb,vorbis_look_floor *i,
                     void *memo,float *out){
   vorbis_look_floor0 *look=(vorbis_look_floor0 *)i;
   vorbis_info_floor0 *info=look->vi;

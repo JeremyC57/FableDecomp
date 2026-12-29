@@ -1,0 +1,6 @@
+# leaf ?resize@?$vector@UCSubPatchSorterEntry@@V?$allocator@UCSubPatchSorterEntry@@@std@@@std@@QAEXI@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	?begin@?$vector@UCSubPatchSorterEntry@@V?$allocator@UCSubPatchSorterEntry@@@std@@@std@@QAEPAUCSubPatchSorterEntry@@XZ
+NOADDR	NOADDR	-	-	pickany	4	-	n	n	?end@?$vector@UCSubPatchSorterEntry@@V?$allocator@UCSubPatchSorterEntry@@@std@@@std@@QAEPAUCSubPatchSorterEntry@@XZ
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	?size@?$vector@UCSubPatchSorterEntry@@V?$allocator@UCSubPatchSorterEntry@@@std@@@std@@QBEIXZ
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	?insert@?$vector@UCSubPatchSorterEntry@@V?$allocator@UCSubPatchSorterEntry@@@std@@@std@@QAEXPAUCSubPatchSorterEntry@@IABU3@@Z
+NOADDR	NOADDR	-	-	pickany	66	-	n	n	?resize@?$vector@UCSubPatchSorterEntry@@V?$allocator@UCSubPatchSorterEntry@@@std@@@std@@QAEXIABUCSubPatchSorterEntry@@@Z

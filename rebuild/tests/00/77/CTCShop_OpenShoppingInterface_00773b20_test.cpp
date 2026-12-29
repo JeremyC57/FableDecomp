@@ -1,125 +1,39 @@
-// Behaviour test for CTCShop::OpenShoppingInterface (0x00773B20): an alive hero owning interface 0x17 gets the shop thing set
-// on that component; the game event 0x1a carries the main player's number and the 4-byte payload 0xc either way.
+// Behaviour test for 0x00773B20 CTCShop::OpenShoppingInterface: a living hero with component 0x17 gets the thing of the shop; event 0x1a with the number of the main player and the word 0xc goes out in every case, linked with the row object.
 #include <cstdio>
 #include <cstring>
-class CThing;
-class CTCBase;
-struct CInterfaceMap {
-    struct SEntry { long type; CTCBase* component; };
-    SEntry* first;
-    SEntry* last;
-    SEntry* LowerBound(const long* type) { SEntry* p = first; while (p != last && p->type < *type) ++p; return p; }
-};
-class CThing { public:
-    unsigned long m_presentBits[9];
-    CInterfaceMap m_interfaces;
-    unsigned char m_flags91;
-    bool GetInterface(long type, CTCBase** out)
-    {
-        if (m_presentBits[type >> 5] & (1UL << (type & 31))) {
-            long key = type;
-            CInterfaceMap* map = &m_interfaces;
-            CInterfaceMap::SEntry* it = map->LowerBound(&key);
-            if (it == map->last || type < it->type)
-                it = map->last;
-            *out = it->component;
-            return true;
-        }
-        return false;
-    }
-};
-struct CTCShoppingComponent {
-    CThing* Shop;
-    void SetCurrentShop(CThing* shop) { Shop = shop; }
-};
-class CPlayer { public:
-    CThing* Hero;
-    CThing* GetHeroThing() { return Hero; }
-};
-class CPlayerManager { public:
-    CPlayer* Main; long Number;
-    CPlayer* GetMainPlayer() const { return Main; }
-    long GetMainPlayerNumber() { return Number; }
-};
-struct CGameSubsystem {
-    unsigned char _pad00[0x1c];
-    CPlayerManager* PlayerManager;
-};
-struct CMemoryBuffer {
-    void Copy(unsigned long length, const void* data);
-};
-class CGameEvent : public CMemoryBuffer { public:
-    long          Type;
-    signed char   Player;
-    unsigned char Data[32];
-    unsigned char EndPos;
-    bool          Valid;
-    bool          Replacement;
-    CGameEvent(long type) : Type(type), Player(-1), EndPos(0), Valid(true), Replacement(false) { }
-    void AddULONG(unsigned long value) { Copy(4, &value); }
-};
-void CMemoryBuffer::Copy(unsigned long length, const void* data)
-{
-    CGameEvent* e = static_cast<CGameEvent*>(this);
-    std::memcpy(e->Data + e->EndPos, data, length);
-    e->EndPos = (unsigned char)(e->EndPos + length);
-}
-class CMainGameComponent { public:
-    int Count; long Type; signed char Player; unsigned long Payload; unsigned char End; bool Valid;
-    void AddGameEvent(const CGameEvent& event)
-    {
-        ++Count; Type = event.Type; Player = event.Player; End = event.EndPos; Valid = event.Valid;
-        std::memcpy(&Payload, event.Data, 4);
-    }
-};
-CMainGameComponent* g_pMainGameComponent;
-class CTCShop { public:
-    virtual void v00() { }
-    CThing* ParentThing;
-    CPlayerManager* Players; CGameSubsystem* Subsystem;
-    CPlayerManager* GetPlayerManager() const { return Players; }
-    CGameSubsystem* GetGameSubsystem() { return Subsystem; }
-    void OpenShoppingInterface();
-};
-
-void CTCShop::OpenShoppingInterface()
-{
-    CThing* hero = GetGameSubsystem()->PlayerManager->GetMainPlayer()->GetHeroThing();
-    CTCShoppingComponent* shopping;
-    if (hero && !(hero->m_flags91 & 1) && hero->GetInterface(0x17, (CTCBase**)&shopping))
-        shopping->SetCurrentShop(ParentThing);
-    CGameEvent event(0x1a);
-    event.AddULONG(0xc);
-    event.Player = (signed char)GetPlayerManager()->GetMainPlayerNumber();
-    g_pMainGameComponent->AddGameEvent(event);
-}
+class CThing; class CThingPlayerCreature; class CPlayer; class CPlayerManager; class CMainGameComponent;
+struct SThing { char Pad0[0x20]; unsigned long Bits[9]; void* MapFirst; void* MapLast; char Pad4C[0x91 - 0x4c]; unsigned char Flags; char Pad92[2]; };
+struct SEvent { long Type; signed char Player; unsigned char Data[32]; unsigned char EndPos; bool Valid; bool Replacement; };
+struct SMain { char Pad0[0x1c]; void* Manager; };
+struct SMapEntry { long Type; void* Component; };
+class CTCBase { public: void* Table; CThing* ParentThing; protected: const CMainGameComponent& PeekComponent() const; const CPlayerManager& PeekPlayerManager() const; };
+class CTCShop : public CTCBase { public: void OpenShoppingInterface(); };     // the row
+class CPlayer { public: CThingPlayerCreature* GetPControlledCreature() const; };
+class CPlayerManager { public: const CPlayer& GetMainPlayer() const; long GetMainPlayerNumber() const; };
+class CGameEvent { public: void AddData(long size, const void* data); };
+class CMainGameComponent { public: void AddGameEvent(const CGameEvent& event); protected: static CMainGameComponent* PMainGameComponent; public: static void Set(CMainGameComponent* p) { PMainGameComponent = p; } };
+namespace NInventory { class CTCInventoryBase { public: void SetBuildingThing(CThing* thing); }; }
+CMainGameComponent* CMainGameComponent::PMainGameComponent;
+static SMain g_main; static SThing g_hero; static void* g_player; static char g_manager, g_component, g_game; static long g_number; static CThing* g_shop; static int g_sets = 0, g_events = 0; static SEvent g_last; static bool g_right = true;
+const CMainGameComponent& CTCBase::PeekComponent() const { return (const CMainGameComponent&)g_main; }                                         // stub: 0x00686D60
+const CPlayerManager& CTCBase::PeekPlayerManager() const { return (const CPlayerManager&)g_manager; }                                          // stub: 0x00686D50
+const CPlayer& CPlayerManager::GetMainPlayer() const { g_right &= (const void*)this == &g_manager; return (const CPlayer&)g_player; }          // stub: 0x00449960
+long CPlayerManager::GetMainPlayerNumber() const { g_right &= (const void*)this == &g_manager; return g_number; }                              // stub: 0x00449700
+CThingPlayerCreature* CPlayer::GetPControlledCreature() const { return *(CThingPlayerCreature* const*)this; }                                  // stub: 0x00487DC0
+void NInventory::CTCInventoryBase::SetBuildingThing(CThing* thing) { g_right &= (void*)this == &g_component; ++g_sets; g_shop = thing; }       // stub: 0x005BC4CB
+void CGameEvent::AddData(long size, const void* data) { SEvent* e = (SEvent*)this; memcpy(e->Data + e->EndPos, data, size); e->EndPos = (unsigned char)(e->EndPos + size); }   // stub: 0x009F1760
+void CMainGameComponent::AddGameEvent(const CGameEvent& event) { g_right &= (void*)this == &g_game; ++g_events; g_last = (const SEvent&)event; }                               // stub: 0x0041649C
+static bool Event(int n) { unsigned long word; memcpy(&word, g_last.Data, 4); return g_events == n && g_last.Type == 0x1a && g_last.Player == g_number && word == 0xc && g_last.EndPos == 4 && g_last.Valid && !g_last.Replacement; }
 
 int main()
 {
-    int bad = 0;
-    CTCShoppingComponent comp; comp.Shop = 0;
-    CInterfaceMap::SEntry e[2] = { { 0x10, 0 }, { 0x17, (CTCBase*)&comp } };
-    CThing hero; std::memset(hero.m_presentBits, 0, sizeof(hero.m_presentBits));
-    hero.m_presentBits[0] = 1UL << 0x17; hero.m_interfaces.first = e; hero.m_interfaces.last = e + 2; hero.m_flags91 = 0;
-    CPlayer player; player.Hero = &hero;
-    CPlayerManager pm; pm.Main = &player; pm.Number = 1;
-    CGameSubsystem sub; sub.PlayerManager = &pm;
-    CMainGameComponent mgc; mgc.Count = 0; g_pMainGameComponent = &mgc;
-    CThing shopThing;
-    CTCShop shop; shop.ParentThing = &shopThing; shop.Players = &pm; shop.Subsystem = &sub;
-    shop.OpenShoppingInterface();
-    if (comp.Shop != &shopThing) bad |= 1;
-    if (mgc.Count != 1 || mgc.Type != 0x1a || mgc.Player != 1 || mgc.Payload != 0xc || mgc.End != 4 || !mgc.Valid) bad |= 2;
-    comp.Shop = 0; hero.m_flags91 = 1; pm.Number = 0;
-    shop.OpenShoppingInterface();                    // dead hero: no shop set, event still sent
-    if (comp.Shop || mgc.Count != 2 || mgc.Player != 0) bad |= 4;
-    hero.m_flags91 = 0; hero.m_presentBits[0] = 0;
-    shop.OpenShoppingInterface();                    // no shopping interface
-    if (comp.Shop || mgc.Count != 3) bad |= 8;
-    player.Hero = 0;
-    shop.OpenShoppingInterface();
-    if (comp.Shop || mgc.Count != 4) bad |= 16;
-    if (bad) { std::printf("00773b20_TEST FAIL\n"); return 1; }
-    std::printf("00773b20_TEST PASS\n");
-    return 0;
+    SMapEntry map[3] = { { 0x10, 0 }, { 0x17, &g_component }, { 0x20, 0 } }; char thing; CTCShop shop; shop.Table = 0; shop.ParentThing = (CThing*)&thing;
+    g_main.Manager = &g_manager; CMainGameComponent::Set((CMainGameComponent*)&g_game); g_player = &g_hero; g_number = 1;
+    g_hero.Bits[0] = 1UL << 0x17; g_hero.MapFirst = map; g_hero.MapLast = map + 3;
+    shop.OpenShoppingInterface(); bool ok = g_sets == 1 && g_shop == (CThing*)&thing && Event(1);
+    g_number = 3; g_hero.Flags = 1; shop.OpenShoppingInterface(); ok &= g_sets == 1 && Event(2);          // dead
+    g_hero.Flags = 0; g_hero.Bits[0] = ~(1UL << 0x17); shop.OpenShoppingInterface(); ok &= g_sets == 1 && Event(3);   // no such component
+    g_player = 0; shop.OpenShoppingInterface(); ok &= g_sets == 1 && Event(4) && g_right;                 // no hero
+    std::printf(ok ? "00773b20_TEST PASS\n" : "00773b20_TEST FAIL\n");
+    return ok ? 0 : 1;
 }

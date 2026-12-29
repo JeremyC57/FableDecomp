@@ -1,31 +1,25 @@
-// behaviour test for 0x00B161A0 COrbitState::Initialise
+// Behaviour test for 0x00B161A0 NParticleEngine::CPSCOrbit::COrbitState::Initialise(settings, seed), linked with the row object.
 #include <cstdio>
-class C3DVector { public: float X, Y, Z; void Zero() { X = Y = Z = 0.0f; } };
-struct COrbitSettings { float RotateSpeed, RotateStart, RotateSpeedRandom, RotateStartRandom; };
-static float g_rand[2] = { 1.5f, 0.5f }; static int g_n = 0;
-float GFFloatRandom(float range, unsigned int* seed) { ++*seed; return g_rand[g_n++] * range / 2.0f; }
-struct COrbitState {
-    float NextAngle, RotateSpeedRandomValue; C3DVector FromPosition, ToPosition, NextPosition;
-    void Initialise(const COrbitSettings& settings, unsigned int* seed)
-    {
-        NextAngle = settings.RotateStart;
-        NextAngle += (GFFloatRandom(2.0f, seed) - 1.0f) * settings.RotateStartRandom;
-        RotateSpeedRandomValue = (GFFloatRandom(2.0f, seed) - 1.0f) * settings.RotateSpeedRandom;
-        ToPosition.Zero();
-        NextPosition.Zero();
-        NextAngle -= (settings.RotateSpeed + RotateSpeedRandomValue) * 2.0f;
-    }
-};
+#include <cstring>
+class C3DVector { public: float X, Y, Z; };
+namespace NParticleEngine { class CPSCOrbit { public:
+    class COrbitSettings { public: long Type; bool Enabled; float Radius, Expand; bool CycleFlag;
+        float CycleTime, SqueezeScale, SqueezeAngle, RotateSpeed, RotateStart, RotateSpeedRandom, RotateStartRandom; };
+    class COrbitState { public: float NextAngle, RotateSpeedRandomValue; C3DVector FromPosition, ToPosition, NextPosition, FromTangent, ToTangent;
+        void Initialise(const COrbitSettings& settings, unsigned long* seed); };                                     // the row
+}; }
+static bool g_ok = true;
+float __fastcall GFFloatRandom(float range, unsigned long* seed) { g_ok &= range == 2.0f; return ++*seed == 1 ? 1.5f : 0.5f; }   // stub
+
 int main()
 {
-    COrbitSettings s = { 3.0f, 10.0f, 2.0f, 4.0f };
-    COrbitState o; o.ToPosition.X = o.NextPosition.Z = 9.0f; o.FromPosition.X = 7.0f;
-    unsigned int seed = 0;
+    NParticleEngine::CPSCOrbit::COrbitSettings s; NParticleEngine::CPSCOrbit::COrbitState o; unsigned long seed = 0; int i;
+    memset(&s, 0x41, sizeof(s)); s.RotateSpeed = 3.0f; s.RotateStart = 10.0f; s.RotateSpeedRandom = 2.0f; s.RotateStartRandom = 4.0f;
+    float* f = (float*)&o; for (i = 0; i < 17; ++i) f[i] = 7.0f;
     o.Initialise(s, &seed);
-    // angle = 10 + 0.5*4 = 12; rsrv = -0.5*2 = -1; angle -= (3 - 1) * 2 -> 8
-    if (seed != 2 || o.RotateSpeedRandomValue != -1.0f || o.NextAngle != 8.0f || o.ToPosition.X != 0.0f
-        || o.NextPosition.Z != 0.0f || o.FromPosition.X != 7.0f)
-    { std::printf("00b161a0_TEST FAIL\n"); return 1; }
-    std::printf("00b161a0_TEST PASS\n");
-    return 0;
+    // the start 10 + 0.5 * 4 = 12, the random part of the speed -0.5 * 2 = -1, then two steps back: 12 - (3 - 1) * 2 = 8
+    bool ok = g_ok && seed == 2 && o.RotateSpeedRandomValue == -1.0f && o.NextAngle == 8.0f;
+    for (i = 2; i < 17; ++i) ok &= f[i] == (i >= 5 && i < 11 ? 0.0f : 7.0f);
+    std::printf(ok ? "00b161a0_TEST PASS\n" : "00b161a0_TEST FAIL\n");
+    return ok ? 0 : 1;
 }

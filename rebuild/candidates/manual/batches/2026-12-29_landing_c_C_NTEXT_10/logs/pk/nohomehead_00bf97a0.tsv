@@ -1,0 +1,7 @@
+??0CPaletteEntry@CEngineTexturePalette@@QAE@XZ
+??1CPaletteEntry@CEngineTexturePalette@@QAE@XZ
+?begin@?$vector@UCPaletteEntry@CEngineTexturePalette@@@std@@QAEPAUCPaletteEntry@CEngineTexturePalette@@XZ
+?end@?$vector@UCPaletteEntry@CEngineTexturePalette@@@std@@QAEPAUCPaletteEntry@CEngineTexturePalette@@XZ
+?insert@?$vector@UCPaletteEntry@CEngineTexturePalette@@@std@@QAEXPAUCPaletteEntry@CEngineTexturePalette@@IABU34@@Z
+?resize@?$vector@UCPaletteEntry@CEngineTexturePalette@@@std@@QAEXIABUCPaletteEntry@CEngineTexturePalette@@@Z
+?size@?$vector@UCPaletteEntry@CEngineTexturePalette@@@std@@QBEIXZ

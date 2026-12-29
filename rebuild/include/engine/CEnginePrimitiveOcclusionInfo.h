@@ -13,6 +13,10 @@ private:
 #else
 class CEnginePrimitiveOcclusionInfo:public CIVCountedPointeeBase {public:CEnginePrimitiveOcclusionInfo();virtual ~CEnginePrimitiveOcclusionInfo();private:
 #endif
+#ifdef FABLE_RETAIL_CENGINEPRIMITIVEOCCLUSIONINFO_MANAGER_FRIEND
+// Opt-in (row 0x00B2FAC0): FableWin.pdb (debug build, nothing inlined) has no accessor for InvisibleFrames, and 0x00B2FAC0 reads +8 directly.
+friend class CEnginePrimitiveOcclusionManager;
+#endif
 long InvisibleFrames;CArray<unsigned long> OcclusionTestHandles;bool Seen;unsigned long TestFrame;};
 FABLE_STATIC_ASSERT_AT(6, sizeof(CEnginePrimitiveOcclusionInfo)==0x20);
 #endif

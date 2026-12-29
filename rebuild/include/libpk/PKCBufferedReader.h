@@ -53,6 +53,10 @@ public:
  // descriptive name, the landed row's method name (was on the address-named class CBufferOwner_00c4b010). Declaration only.
  void ReturnAllBuffers();
  #endif
+ #ifdef FABLE_RETAIL_PKCBUFFEREDREADER_READBLOCK
+ // Opt-in (row 0x00C3A9E0): the landed row 0x00C4B890. Descriptive name (libpk has no PDB). Declaration only.
+ bool ReadBlock(void* buffer, unsigned long size);
+ #endif
  void Refill();
  bool PollReadCompletion();
 };

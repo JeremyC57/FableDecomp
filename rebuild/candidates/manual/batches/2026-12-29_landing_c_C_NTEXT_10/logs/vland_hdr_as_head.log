@@ -1,0 +1,117 @@
+addr       parity           behav  name
+0072ab40   RELOCATION_MATCH PASS   OnSerialise
+009a64b0   RELOCATION_MATCH PASS   InitWindow
+00a37be0   RELOCATION_MATCH PASS   fill
+00a5c510   MATCH            PASS   fill_n
+00a6cbc0   RELOCATION_MATCH PASS   HasContainmentVolume
+00aab850   RELOCATION_MATCH PASS   CActiveSound
+00ab78d0   RELOCATION_MATCH PASS   Update
+00af22c0   WARN RELOC_NAME: ?PeekEmitterInverseTransform@CParticleSystem@NParticleEngine@@ABEABVCMatrix3x4@@XZ -> 00af3da0 labelled 'CVertexBufferWin32::DoSizeof'
+00af22c0   RELOCATION_MATCH PASS   GetInverseSystemTransform
+00b161a0   RELOCATION_MATCH PASS   Initialise
+00b81450   RELOCATION_MATCH PASS   ClearStaticParticleSims
+00bedfe0   RELOCATION_MATCH PASS   __unguarded_partition
+00bfc140   RELOCATION_MATCH PASS   Resize
+00c27af0   RELOCATION_MATCH PASS   CCodaPlayback
+00c4bf80   WARN STANDIN_LEAF ?OldestIndex@?$PKCStaticQueue@K@@QAEHXZ (catalog CAIStateGroup_HoverHornetQueen::GetNextCirclePoint; names another function)
+00c4bf80   MATCH            PASS   GetNextCirclePoint
+00c8e120   RELOCATION_MATCH PASS   _vorbis_unpack_info
+00c8ea70   RELOCATION_MATCH PASS   vorbis_commentheader_out
+
+WINS: 16
+  0072ab40 RELOCATION_MATCH CTCSpecialAbilities::?OnSerialise@CTCSpecialAbilities@@UAEXAAVCPersistContext@@_N@Z
+  009a64b0 RELOCATION_MATCH CSystemManager::?InitWindow@CSystemManager@@AAE_NJJ@Z
+  00a37be0 RELOCATION_MATCH std::??$fill@PAVCClassTypeInfo@@V1@@std@@YIXPAVCClassTypeInfo@@0ABV1@@Z
+  00a5c510 MATCH std::??$fill_n@PAVC4DVector@@KV1@@std@@YIPAVC4DVector@@PAV1@KABV1@@Z
+  00a6cbc0 RELOCATION_MATCH CPhysicsMesh::?HasContainmentVolume@CPhysicsMesh@@QBE_NABVCCharString@@@Z
+  00aab850 RELOCATION_MATCH CSoundEmitterLH::CActiveSound::??0CActiveSound@CSoundEmitterLH@@QAE@JAAVCASoundBank@@JM_N1@Z
+  00ab78d0 RELOCATION_MATCH CJoystickDX::?Update@CJoystickDX@@UAEXXZ
+  00af22c0 RELOCATION_MATCH NParticleEngine::CParticleSystem::?GetInverseSystemTransform@CParticleSystem@NParticleEngine@@QBEXAAVCMatrix3x4@@@Z
+  00b161a0 RELOCATION_MATCH COrbitState::?Initialise@COrbitState@CPSCOrbit@NParticleEngine@@QAEXABVCOrbitSettings@23@PAK@Z
+  00b81450 RELOCATION_MATCH CEngineClothSimulationMeshBase::?ClearStaticParticleSims@CEngineClothSimulationMeshBase@@SIXXZ
+  00bedfe0 RELOCATION_MATCH std::??$__unguarded_partition@PAU?$pair@JVCCompositeSurfaceInfo@@@std@@U12@V?$CKeyPairCompareLess@JVCCompositeSurfaceInfo@@@@@std@@YIPAU?$pair@JVCCompositeSurfaceInfo@@@0@PAU10@0U10@V?$CKeyPairCompareLess@JVCCompositeSurfaceInfo@@@@@Z
+  00bfc140 RELOCATION_MATCH CEdgeStipVertexArray<CPatchTesselationEdgeStrip::CWaterFanBaseVertex>::?Resize@?$CEdgeStipVertexArray@UCWaterFanBaseVertex@CPatchTesselationEdgeStrip@@@@QAE_NJPAVCMovableResource@@@Z
+  00c27af0 RELOCATION_MATCH CCodaPlayback::??0CCodaPlayback@@QAE@XZ
+  00c4bf80 MATCH CAIStateGroup_HoverHornetQueen::?OldestIndex@?$PKCStaticQueue@K@@QAEHXZ
+  00c8e120 RELOCATION_MATCH _global::@_vorbis_unpack_info@8
+  00c8ea70 RELOCATION_MATCH libvorbis::@vorbis_commentheader_out@8
+addr       parity           behav  name
+00773b20   RELOCATION_MATCH PASS   OpenShoppingInterface
+009be800   MATCH            PASS   IsSupportingCompressedTextures
+00a55670   RELOCATION_MATCH PASS   resize
+00a6ca20   RELOCATION_MATCH PASS   IsInContainmentVolume
+00a6fc40   RELOCATION_MATCH PASS   LowerBound
+00ab6b10   RELOCATION_MATCH PASS   EnumAndInit
+00ad8770   WARN STANDIN_LEAF ??_GCOptimisedPrimitive@QuadricOptimiserInternals@@QAEPAXI@Z (catalog QuadricOptimiserInternals::COptimisedPrimitive::`scalar_deleting_destructor'; names another function)
+00ad8770   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+00af5870   RELOCATION_MATCH PASS   Kill
+00b16d50   RELOCATION_MATCH PASS   StartUpdate
+00bed690   RELOCATION_MATCH PASS   pair<long, CCompositeSurfaceInfo>>
+00bf38f0   WARN SHARED_HEADER_AVAILABLE CLandscapeLayerMesh (engine/CLandscapeLayerMesh.h)
+00bf38f0   RELOCATION_MATCH PASS   Clear
+00c0a860   WARN STANDIN_LEAF ?SetLoopCount@CEventPlayOptions@LHA@@QAEXH@Z (catalog CAnimateThing::SetAsFinished; names another function)
+00c0a860   MATCH            PASS   SetAsFinished
+00c4bb20   WARN STANDIN_LEAF ?Push@?$PKCStaticQueue@K@@UAEJPBK@Z (catalog PKCStaticQueue<CUnprovenStaticQueueWord_00C4BB20>::Put; names another function)
+00c4bb20   RELOCATION_MATCH PASS   Put
+00c8db80   RELOCATION_MATCH PASS   _v_writestring
+00c8e200   RELOCATION_MATCH PASS   _vorbis_unpack_comment
+01215e50   RELOCATION_MATCH PASS   Unwind@01215e50
+
+WINS: 16
+  00773b20 RELOCATION_MATCH CTCShop::?OpenShoppingInterface@CTCShop@@QAEXXZ
+  009be800 MATCH CDisplayManager::?IsSupportingCompressedTextures@CDisplayManager@@QAE_NXZ
+  00a55670 RELOCATION_MATCH std::vector::?resize@?$vector@VC3DVectorWord@C3DAnimationSequenceData@@V?$allocator@VC3DVectorWord@C3DAnimationSequenceData@@@std@@@std@@QAEXIABVC3DVectorWord@C3DAnimationSequenceData@@@Z
+  00a6ca20 RELOCATION_MATCH CPhysicsMesh::?IsInContainmentVolume@CPhysicsMesh@@QBE_NABVCCharString@@ABVC3DVector@@M@Z
+  00a6fc40 RELOCATION_MATCH CVectorMap<CCharString,C3DMeshVolume,CKeyPairCompareLess<CCharString,C3DMeshVolume> >::?LowerBound@?$CVectorMap@VCCharString@@VC3DMeshVolume@@V?$CKeyPairCompareLess@VCCharString@@VC3DMeshVolume@@@@@@QBEPBU?$pair@VCCharString@@VC3DMeshVolume@@@std@@ABVCCharString@@@Z
+  00ab6b10 RELOCATION_MATCH CJoystickDX::?EnumAndInit@CJoystickDX@@KGHPBUDIDEVICEINSTANCEW@@PAX@Z
+  00ad8770 RELOCATION_MATCH QuadricOptimiserInternals::COptimisedPrimitive::??_GCOptimisedPrimitive@QuadricOptimiserInternals@@QAEPAXI@Z
+  00af5870 RELOCATION_MATCH CParticleSystem::?Kill@CParticleSystem@NParticleEngine@@QAEXXZ
+  00b16d50 RELOCATION_MATCH NParticleEngine::CPSCOrbit::?StartUpdate@CPSCOrbit@NParticleEngine@@UAEXABV?$CParticleUpdateParameters@KK@2@@Z
+  00bed690 RELOCATION_MATCH std::??$swap@U?$pair@JVCCompositeSurfaceInfo@@@std@@@std@@YIXAAU?$pair@JVCCompositeSurfaceInfo@@@0@0@Z
+  00bf38f0 RELOCATION_MATCH CEngineLandscapePatch::?Clear@CEngineLandscapePatch@@QAEXXZ
+  00c0a860 MATCH CAnimateThing::?SetLoopCount@CEventPlayOptions@LHA@@QAEXH@Z
+  00c4bb20 RELOCATION_MATCH PKCStaticQueue<CUnprovenStaticQueueWord_00C4BB20>::?Push@?$PKCStaticQueue@K@@UAEJPBK@Z
+  00c8db80 RELOCATION_MATCH libvorbis::@_v_writestring@12
+  00c8e200 RELOCATION_MATCH _global::@_vorbis_unpack_comment@8
+  01215e50 RELOCATION_MATCH _global::Unwind@01215e50
+addr       parity           behav  name
+009a60d0   RELOCATION_MATCH PASS   Uninitialise
+009f1730   WARN STANDIN_LEAF ?GetPackage@CGameEventPackageSet@@QBEPBVCGameEventPackage@@K@Z (catalog CMouse::GetEventFromStore; names another function)
+009f1730   MATCH            PASS   GetEventFromStore
+00a5c300   RELOCATION_MATCH PASS   GFClear4DVectors
+00a6ca80   RELOCATION_MATCH PASS   PeekRoughProportionOfSphereContained
+00a6fcb0   RELOCATION_MATCH PASS   UpperBound
+00ab6de0   RELOCATION_MATCH PASS   SetExclusiveMode
+00ae8b50   RELOCATION_MATCH PASS   DeleteEmitterTemplate
+00b05b10   WARN RELOC_NAME: ?PeekEmitterEndTransform@CParticleSystem@NParticleEngine@@ABEABVCMatrix3x4@@XZ -> 00af3d90 labelled 'CVertexBufferWin32::DoSizeof'
+00b05b10   RELOCATION_MATCH PASS   GetSystemEndTransform
+00b201d0   WARN RELOC_NAME: ?PeekEmitterInverseTransform@CParticleSystem@NParticleEngine@@ABEABVCMatrix3x4@@XZ -> 00af3da0 labelled 'CVertexBufferWin32::DoSizeof'
+00b201d0   RELOCATION_MATCH PASS   GetInverseSystemTransformWithTranslate
+00bedbb0   RELOCATION_MATCH PASS   pair<long,CCompositeSurfaceInfo> >
+00bf9290   RELOCATION_MATCH PASS   Load
+00c0a880   WARN STANDIN_LEAF ?SetInterruptable@CEventPlayOptions@LHA@@QAEX_N@Z (catalog CAnimateThing::SetAsFinished; names another function)
+00c0a880   MATCH            PASS   SetAsFinished
+00c4beb0   WARN RELOC_NAME: ?OldestIndex@?$PKCStaticQueue@K@@QAEHXZ -> 00c4bf80 labelled 'CAIStateGroup_HoverHornetQueen::GetNextCirclePoint'
+00c4beb0   WARN STANDIN_LEAF ?Pop@?$PKCStaticQueue@K@@UAEKXZ (catalog PKCStaticQueue<CUnprovenStaticQueueWord_00C4BB20>::Take; names another function)
+00c4beb0   RELOCATION_MATCH PASS   Take
+00c8dbb0   RELOCATION_MATCH PASS   _v_readstring
+00c8e790   RELOCATION_MATCH PASS   _vorbis_pack_comment
+01215ef0   RELOCATION_MATCH PASS   Unwind@01215ef0
+
+WINS: 16
+  009a60d0 RELOCATION_MATCH CSystemManager::?Uninitialise@CSystemManager@@QAEXXZ
+  009f1730 MATCH CMouse::?GetPackage@CGameEventPackageSet@@QBEPBVCGameEventPackage@@K@Z
+  00a5c300 RELOCATION_MATCH NVectorMath::?GFClear4DVectors@NVectorMath@@YAXPAVC4DVector@@KABV2@@Z
+  00a6ca80 RELOCATION_MATCH CPhysicsMesh::?PeekRoughProportionOfSphereContained@CPhysicsMesh@@QBEMABVCCharString@@ABVC3DVector@@M@Z
+  00a6fcb0 RELOCATION_MATCH CVectorMap<CCharString,C3DMeshVolume,CKeyPairCompareLess<CCharString,C3DMeshVolume> >::?UpperBound@?$CVectorMap@VCCharString@@VC3DMeshVolume@@V?$CKeyPairCompareLess@VCCharString@@VC3DMeshVolume@@@@@@QBEPBU?$pair@VCCharString@@VC3DMeshVolume@@@std@@ABVCCharString@@@Z
+  00ab6de0 RELOCATION_MATCH CJoystickDX::?SetExclusiveMode@CJoystickDX@@UAE_N_N@Z
+  00ae8b50 RELOCATION_MATCH NParticleEngine::CParticleEmitterDatabase::?DeleteEmitterTemplate@CParticleEmitterDatabase@NParticleEngine@@QAEXJ@Z
+  00b05b10 RELOCATION_MATCH NParticleEngine::CParticleSystem::?GetSystemEndTransform@CParticleSystem@NParticleEngine@@QBEXAAVCMatrix3x4@@@Z
+  00b201d0 RELOCATION_MATCH NParticleEngine::CParticleSystem::?GetInverseSystemTransformWithTranslate@CParticleSystem@NParticleEngine@@QBEXAAVCMatrix3x4@@@Z
+  00bedbb0 RELOCATION_MATCH std::??$__uninitialized_fill_n@PAU?$pair@JVCCompositeSurfaceInfo@@@std@@IU12@@std@@YIPAU?$pair@JVCCompositeSurfaceInfo@@@0@PAU10@IABU10@ABU__false_type@0@@Z
+  00bf9290 RELOCATION_MATCH CEngineTexturePalette::?Load@CEngineTexturePalette@@QAEXAAVCDataInputStream@@@Z
+  00c0a880 MATCH CAnimateThing::?SetInterruptable@CEventPlayOptions@LHA@@QAEX_N@Z
+  00c4beb0 RELOCATION_MATCH PKCStaticQueue<CUnprovenStaticQueueWord_00C4BB20>::?Pop@?$PKCStaticQueue@K@@UAEKXZ
+  00c8dbb0 RELOCATION_MATCH _global::@_v_readstring@12
+  00c8e790 RELOCATION_MATCH libvorbis::@_vorbis_pack_comment@8
+  01215ef0 RELOCATION_MATCH _global::Unwind@01215ef0

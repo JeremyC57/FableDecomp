@@ -1,5 +1,6 @@
 // libvorbis::vorbis_dBquant(const float* x) -- libvorbis floor1.c: quantise a dB value to the 10-bit floor-1 scale (x*7.3142857+1023.5, clamped to 0..1023)
-// Leaf: _vorbis_dBquant
+// Leaf: @vorbis_dBquant@4
+// Flags: /Gr
 // Retail: Fable.exe (TLC, VC7.1) @ 0x00CA1E50, 43 bytes. libvorbis lib/floor1.c `static int vorbis_dBquant(const float *x)`;
 //   x arrives in eax (VC7.1 private convention), `_ftol2` 0x00BFEA70 converts; constants 7.3142857f @ 0x012BF35C,
 //   1023.5f @ 0x012BF358. Callers 0x00CA2124 / 0x00CA24CA / 0x00CA2596 (floor1.c fit_line / floor1_fit).

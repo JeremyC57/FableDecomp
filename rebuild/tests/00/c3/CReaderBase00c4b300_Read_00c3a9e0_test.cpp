@@ -1,4 +1,4 @@
-// Behaviour test for 0x00C3A9E0 CReaderBase_00c4b300::Read
+// Behaviour test for 0x00C3A9E0 CBufferedRangeReader::Read
 #include <cstdio>
 #include <cstring>
 struct CReader {

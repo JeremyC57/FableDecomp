@@ -7,59 +7,26 @@
 // Identity: FableWin.pdb `?ClearStaticParticleSims@CEngineClothSimulationMeshBase@@SIXXZ` (public static __fastcall) and
 //   the static member `CEngineClothSimulationMeshBase::StaticParticleSims` (a dynamic initializer / atexit pair) at
 //   0x014378B8; the manifest label matches.
-// Shape: `for (i = 0; i < StaticParticleSims.size(); ++i) if (!sim->IsRenderDataBusy())
+// Shape: `for (i = 0; i < StaticParticleSims.size(); ++i) if (!IsRenderDataBusy(*StaticParticleSims[i]))
 //   { StaticParticleSims.erase(StaticParticleSims.begin() + i); --i; }` -- the size is re-read every pass, the start is
 //   re-read after the virtual call. The busy test is a bool-returning inline (`RenderData.Get() != 0 &&
 //   RenderData->IsBusy()`, descriptive name): written inline in the loop condition VC7.1 keeps the element pointer in
 //   edx and the vtable in eax (85v85 register-only diff); through the bool helper it uses ecx / edx as retail does.
 //   CParticleSimulation keeps a vptr at +0 and RenderData (CCountedPointer<CParticleSimulationRenderData>, Data +4 /
-//   Info +8) next. The generated engine headers are flattened data-only
-//   records, so the polymorphic render data and the STLport containers are modelled locally.
-#include "engine/CCountedPointer.h"
+//   Info +8) next. All classes and the pool come from the shared headers; only the busy test is a function of this file.
+#define FABLE_RETAIL_STLP_VECTOR_ERASE_OUTOFLINE
+#define FABLE_RETAIL_CPARTICLESIMULATIONRENDERDATA_VIRTUAL_MODEL
+#include "engine/CParticleSimulationRenderData.h"
+#include "engine/CEngineClothSimulationMeshBase.h"
+#include "engine/CParticleSimulation.h"
 
-
-class CParticleSimulationRenderData {                   // vtable 0x012A56B0
-public:
-    virtual ~CParticleSimulationRenderData();           // slot 0
-    virtual bool IsBusy() const;                        // slot 1
-};
-
-class CParticleSimulation {                             // vtable: deleting destructor at slot 0
-public:
-    virtual ~CParticleSimulation();
-    CCountedPointer<CParticleSimulationRenderData> RenderData;   // +0x04
-    bool IsRenderDataBusy() const { return RenderData.Get() != 0 && RenderData->IsBusy(); }
-};
-
-namespace std {
-template <class _Tp> class vector {                     // STLport 12-byte vector
-public:
-    typedef _Tp* iterator;
-    _Tp* _M_start;                                      // +0x00
-    _Tp* _M_finish;                                     // +0x04
-    _Tp* _M_end_of_storage;                             // +0x08
-    iterator begin() { return _M_start; }
-    unsigned int size() const { return unsigned int(_M_finish - _M_start); }
-    _Tp& operator[](unsigned int __n) { return *(begin() + __n); }
-    iterator erase(iterator __position);                // 0x00B835D0
-};
-}
-
-template <class T> class CArray : public std::vector<T> {
-};
-
-class CEngineClothSimulationMeshBase {
-public:
-protected:
-    static CArray<CCountedPointer<CParticleSimulation> > StaticParticleSims;   // 0x014378B8
-public:
-    static void __fastcall ClearStaticParticleSims();
-};
+// the busy test, a bool helper as retail's registers show; its name and place are descriptive
+static inline bool IsRenderDataBusy(const CParticleSimulation& sim) { return sim.RenderData.Get() != 0 && sim.RenderData->IsBusy(); }
 
 void __fastcall CEngineClothSimulationMeshBase::ClearStaticParticleSims()
 {
     for (unsigned long i = 0; i < StaticParticleSims.size(); ++i) {
-        if (!StaticParticleSims[i]->IsRenderDataBusy()) {
+        if (!IsRenderDataBusy(*StaticParticleSims[i])) {
             StaticParticleSims.erase(StaticParticleSims.begin() + i);
             --i;
         }

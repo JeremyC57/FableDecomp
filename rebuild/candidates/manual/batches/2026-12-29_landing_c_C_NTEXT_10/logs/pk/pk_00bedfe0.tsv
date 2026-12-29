@@ -1,0 +1,6 @@
+# leaf ??$__unguarded_partition@PAU?$pair@JVCCompositeSurfaceInfo@@@std@@U12@V?$CKeyPairCompareLess@JVCCompositeSurfaceInfo@@@@@std@@YIPAU?$pair@JVCCompositeSurfaceInfo@@@0@PAU10@0U10@V?$CKeyPairCompareLess@JVCCompositeSurfaceInfo@@@@@Z  source_a=yes  
+EQ	EQ	00b2e870	b,c	pickany	53	53	n	n	??1?$CCountedPointer@VCCompositeSurfaceCache@@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	24	-	n	n	??R?$CKeyPairCompareLess@JVCCompositeSurfaceInfo@@@@QBE_NABU?$pair@JVCCompositeSurfaceInfo@@@std@@0@Z
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	??$iter_swap@PAU?$pair@JVCCompositeSurfaceInfo@@@std@@PAU12@@std@@YIXPAU?$pair@JVCCompositeSurfaceInfo@@@0@0@Z
+NOADDR	NOADDR	-	-	pickany	60	-	n	n	??1CCompositeSurfaceInfo@@UAE@XZ
+NOADDR	NOADDR	-	-	pickany	61	-	n	n	??1?$pair@JVCCompositeSurfaceInfo@@@std@@QAE@XZ

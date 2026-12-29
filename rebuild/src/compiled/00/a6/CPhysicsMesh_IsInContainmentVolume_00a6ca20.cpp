@@ -16,58 +16,24 @@
 //   (C3DMeshVolume: Name +0, CCountedPointer<CContainmentVolume> ConvexVolume +4).
 // Shape: one key walked as `last = UpperBound(name); for (it = LowerBound(name); it != last; ++it)` (UpperBound is
 //   called first, the map address kept in esi for both calls); a hit returns true straight from the loop.
-class CCharString {
-public:
-    void* PData;                                        // +0x00
-};
-
-#include "engine/C3DVector.h"
-
-class CContainmentVolume;
-
-#include "engine/CCountedPointer.h"
-
-class C3DMeshVolume {                                   // 12 bytes
-public:
-    CCharString                         Name;           // +0x00
-    CCountedPointer<CContainmentVolume> ConvexVolume;   // +0x04
-    bool IsContainingPartOfSphere(const C3DVector& position, float radius) const;   // 0x00A2E730
-};
-
-namespace std {
-template <class _T1, class _T2> class pair {
-public:
-    _T1 first;
-    _T2 second;
-};
-}
-
-template <class K, class V> class CKeyPairCompareLess {
-public:
-    bool operator()(const std::pair<K, V>& a, const std::pair<K, V>& b) const;
-};
-
-template <class K, class V, class C> class CVectorMap {   // retail 16 bytes: STLport vector + Compare + Dirty
-public:
-    typedef std::pair<K, V> value_type;
-    typedef const value_type* const_iterator;
-    value_type* _M_start;                               // +0x00
-    value_type* _M_finish;                              // +0x04
-    value_type* _M_end_of_storage;                      // +0x08
-    C           Compare;                                // +0x0C
-    bool        Dirty;                                  // +0x0D
-    const_iterator LowerBound(const K& key) const;      // 0x00A6FC40
-    const_iterator UpperBound(const K& key) const;      // 0x00A6FCB0
-};
+#define FABLE_RETAIL_DEF_CLASS_BASE
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_C3DVECTOR
+#define FABLE_RETAIL_CCOUNTEDPOINTER
+#define FABLE_RETAIL_CSYMBOLMAP
+#define FABLE_RETAIL_CSYMBOLMAP_SLONGMAP
+#define FABLE_RETAIL_CPHYSICSMESH_NAVIGATION
+#define FABLE_RETAIL_C3DHELPERPOINT_LAYOUT_PASS27
+#define FABLE_RETAIL_PHYSICS_MESH_FILE_MAPS_PASS29
+#define FABLE_RETAIL_CPHYSICSMESH_CONTAINMENTVOLUME
+#define FABLE_RETAIL_C3DMESHVOLUME_SPHERETESTS
+#define FABLE_RETAIL_CVECTORMAP_UPPERBOUND
+#define FABLE_RETAIL_CARRAY
+#define FABLE_RETAIL_STLP_VECTOR
+#include "engine/CPhysicsMesh.h"
 
 typedef CVectorMap<CCharString, C3DMeshVolume, CKeyPairCompareLess<CCharString, C3DMeshVolume> > TVolumeMap;
-
-class CPhysicsMesh {
-public:
-    unsigned char _pad00[0x64];
-    TVolumeMap    ContainmentVolumes;                   // +0x64
-    bool IsInContainmentVolume(const CCharString& name, const C3DVector& position, float radius) const;
-};
+extern template TVolumeMap::const_iterator TVolumeMap::LowerBound(const CCharString&) const;   // 0x00A6FC40, only called here
 
 bool CPhysicsMesh::IsInContainmentVolume(const CCharString& name, const C3DVector& position, float radius) const
 {

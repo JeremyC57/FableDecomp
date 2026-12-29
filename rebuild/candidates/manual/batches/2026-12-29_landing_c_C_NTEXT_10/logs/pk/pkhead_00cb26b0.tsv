@@ -1,0 +1,4 @@
+# leaf ?SendControlKeys@@YIXII@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	38	-	n	n	?SendKeyMsg@@YAJPAUHWND__@@II@Z
+NOADDR	NOADDR	-	-	static	215	-	n	n	?CancelCompString@@YGXPAUHWND__@@_NH@Z
+NOADDR	NOADDR	-	-	strong	18	-	n	n	?ImeUi_CancelCompString_caller@@YAXPAUHWND__@@_N@Z

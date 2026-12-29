@@ -1,7 +1,8 @@
 // CancelCompString(HWND hwnd, bool bUseBackSpace, int iNewStrLen) -- DXUT ImeUi.cpp (level 3): move the caret to the end of the composition, backspace over it (down to iNewStrLen in overwrite mode) and move the caret back left
-// Shape (retry1): parked as an "LTCG custom convention" gap; ImeUi.cpp's file statics (FableWin.pdb local procs) are written as `static __declspec(noinline)` with a same-TU caller, and VC7.1 /O2 picks retail's private register convention itself. SendControlKeys' body sits in the TU so each call passes num in EAX and vk in EDI; CancelCompString itself is a static __stdcall (ret 0Ch).
-// Leaf: ?CancelCompString@@YGXPAUHWND__@@_NH@Z
-// Retail: Fable.exe (TLC, VC7.1) function @ 0x00CB2710, 213 bytes (+ int3 padding). File-static in ImeUi.cpp
+// Shape (retry1): parked as an "LTCG custom convention" gap; ImeUi.cpp's file statics (FableWin.pdb local procs) are written as `static __declspec(noinline)` with a same-TU caller, and VC7.1 /O2 picks retail's private register convention itself. SendControlKeys' body sits in the TU so each call passes num in EAX and vk in EDI; CancelCompString itself takes its arguments on the stack (ret 0Ch).
+// Leaf: ?CancelCompString@@YIXPAUHWND__@@_NH@Z
+// Flags: /Gr
+// Retail: Fable.exe (TLC, VC7.1) function @ 0x00CB2710, 215 bytes (+ int3 padding). File-static in ImeUi.cpp
 // (FableWin.pdb "CancelCompString"); callers 0x00CB4AFD / 0x00CB4B4E / 0x00CB4CC8. The manifest label
 // "ImeUi_ProcessComposition" is descriptive.
 // Callees: kernel32 lstrlenW (IAT 0x0143FE48; GetCharCount was lstrlen in this SDK drop), SendControlKeys
@@ -41,7 +42,7 @@ static __declspec(noinline) void __fastcall SendControlKeys(unsigned int vk, uns
     SendKeyMsg_UP(g_hwndCurr, vk);
 }
 
-static __declspec(noinline) void __stdcall CancelCompString(HWND hwnd, bool bUseBackSpace, int iNewStrLen)
+static __declspec(noinline) void CancelCompString(HWND hwnd, bool bUseBackSpace, int iNewStrLen)
 {
     if (g_dwIMELevel != 3)
         return;

@@ -1,31 +1,29 @@
 // libvorbis::floor0_inverse2(vorbis_block* vb, vorbis_look_floor* i, void* memo, float* out) -- libvorbis floor0.c: render a decoded floor-0 LSP set into the spectral envelope (or zero it when the packet had none)
 // Vendor-proof: libvorbis-1.0.1(lib/floor0.c) @floor0_inverse2@16 -- 114 bytes verified against Fable.exe 0x00CA39C0
 // Leaf: @floor0_inverse2@16
+// Flags: /Gr
 // Retail: Fable.exe (TLC, VC7.1) @ 0x00CA39C0, 114 bytes. libvorbis I 20030909 lib/floor0.c, slot 6 (inverse2) of
 //   floor0_exportbundle 0x013AC244; LTCG-API `__fastcall` (vb ecx, i edx, memo/out on the stack, `ret 8`).
 // Callees: floor0_map_lazy_init 0x00CA36E0 (floor0.c static: vb in eax, look in edi, info pushed, `ret 4`),
 //   vorbis_lsp_to_curve 0x00CA4570 (`__fastcall`), the memset intrinsic (`rep stosd` + `rep stosb`).
 // Shape (retry1): parked as "register allocation follows the LTCG callee convention"; with the real floor0.c static body
-//   in the TU inside `extern "C" { static __declspec(noinline) __stdcall }` VC7.1 gives floor0_map_lazy_init retail's
+//   in the TU inside `extern "C" { static __declspec(noinline) }` VC7.1 gives floor0_map_lazy_init retail's
 //   private convention (vb eax, look edi, callee-pop info) and the caller matches. The static's body is the libvorbis
 //   source (toBARK via the atan intrinsic, floor IAT 0x01440100, malloc IAT 0x01440158).
 // Label: manifest "Geometry_TransformAndScale" is a descriptive placeholder; the real name is floor0.c's floor0_inverse2.
-#include <string.h>
-#include <math.h>
+extern "C" __declspec(dllimport) double __cdecl floor(double x);           // IAT 0x01440100
+extern "C" double __cdecl atan(double x);
+extern "C" void* __cdecl memset(void* dst, int value, unsigned int size);
+#pragma intrinsic(atan, memset)
 extern "C" __declspec(dllimport) void* __cdecl malloc(unsigned int size);   // IAT 0x01440158
 #define _ogg_malloc malloc
 #define toBARK(n) (13.1f*atan(.00074f*(n))+2.24f*atan((n)*(n)*1.85e-8f)+1e-4f*(n))
+#define FABLE_RETAIL_LIBPK_DECODER_FACTORY_PASS23
+#include <stddef.h>
+#include "libpk/OggVorbisNativeTypes.h"
 typedef void vorbis_look_floor;
 typedef void vorbis_info_floor;
 typedef struct { long blocksizes[2]; } codec_setup_info;
-typedef struct { int version; int channels; long rate; long bitrate_upper; long bitrate_nominal; long bitrate_lower;
-                 long bitrate_window; void* codec_setup; } vorbis_info;
-typedef struct { int analysisp; vorbis_info* vi; } vorbis_dsp_state;
-typedef struct { long endbyte; int endbit; unsigned char* buffer; unsigned char* ptr; long storage; } oggpack_buffer;
-typedef struct {
-    float** pcm; oggpack_buffer opb; long lW; long W; long nW; int pcmend; int mode; int eofflag;
-    __int64 granulepos; __int64 sequence; vorbis_dsp_state* vd;
-} vorbis_block;
 typedef struct {
     int order; long rate; long barkmap; int ampbits; int ampdB;
     int numbooks; int books[16]; float lessthan; float greaterthan;
@@ -38,7 +36,7 @@ extern "C" {
 void __fastcall vorbis_lsp_to_curve(float* curve, int* map, int n, int ln, float* lsp, int m,
                                     float amp, float ampoffset);   // 0x00CA4570
 
-static __declspec(noinline) void __stdcall floor0_map_lazy_init(vorbis_block* vb, vorbis_info_floor* infoX,
+static __declspec(noinline) void floor0_map_lazy_init(vorbis_block* vb, vorbis_info_floor* infoX,
                                                                 vorbis_look_floor0* look)   // 0x00CA36E0
 {
     if (!look->linearmap[vb->W]) {

@@ -1,5 +1,5 @@
-// Row00c5d1f0::ScaleAccumulate16Ramp(const short* src,unsigned long count,long* dst,short initial,short step) -- Mix aligned eight-sample blocks into a signed accumulation buffer (gain ramp: per-lane initial + i*step, +8*step per block, saturating).
-// Leaf: ScaleAccumulate16Ramp
+// SalMixerSSE2::sse2MixFade(const short* src,unsigned long count,long* dst,short initial,short step) -- Mix aligned eight-sample blocks into a signed accumulation buffer (gain ramp: per-lane initial + i*step, +8*step per block, saturating).
+// Leaf: ?sse2MixFade@SalMixerSSE2@@YAXPBFKPAJFF@Z
 // Flags: /GS
 // Retail-asm: 0x00C5D294 `pmulhw xmm0,xmm7` -- retail runs this aligned hand-written SSE2 loop (movdqa/pmulhw/paddsw/punpcklwd/psrad/paddd, `align 16` loop head) as inline asm; intrinsics allocate other xmm registers (verified sibling 0x00C6D370).
 // Helper (2026-11-05 asm migration): the retail inline-asm block is the shared libpk/MixKernelsSIMD.h (byte-matching path + FABLE_PORTABLE twin); the row has
@@ -13,8 +13,8 @@
 #ifndef _MSC_VER
 #define __cdecl
 #endif
-namespace Row00c5d1f0{
-static __declspec(noinline) void __cdecl ScaleAccumulate16Ramp(const short* src,unsigned long count,long* dst,short initial,short step){
+namespace SalMixerSSE2{
+static __declspec(noinline) void __cdecl sse2MixFade(const short* src,unsigned long count,long* dst,short initial,short step){
 #ifdef _MSC_VER
 __declspec(align(16)) short gains[8];__declspec(align(16)) short increments[8];
 gains[0]=(short)(initial+0*step);
@@ -41,6 +41,6 @@ for(unsigned long block=0;block<count;++block){for(int lane=0;lane<8;++lane){int
 }
 // Same-TU caller (stand-in for 0x00C5D470: four stack arguments, `ret 10h`, the block count fixed at 16). Not graded.
 void __stdcall MixBlock16(const short* src,long* dst,short initial,short step){
-ScaleAccumulate16Ramp(src,16,dst,initial,step);
+sse2MixFade(src,16,dst,initial,step);
 }
 }

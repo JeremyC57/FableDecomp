@@ -28,6 +28,10 @@ public:
         CCharString   Name;                               // +0x1C
         CSoundAtmosLH* PAtmos;                             // +0x20
         CActiveSound(long sampleID, CSoundAtmosLH* atmos, float startTime);   // 0x00AAB910
+#ifdef FABLE_RETAIL_CSOUNDEMITTERLH_ACTIVESOUND_BANK_CTOR
+        // Opt-in (row 0x00AAB850): the constructor for a sample of a bank; it stores the table 0x0129E67C. No source has its name or parameters (descriptive). Declaration only.
+        CActiveSound(long sampleID, CASoundBank& bank, long sample, float startTime, bool started, bool stopping);   // 0x00AAB850
+#endif
     };
     CSoundManagerLH*                           PManager;      // +0x04
     C3DVector                                  Position;      // +0x08

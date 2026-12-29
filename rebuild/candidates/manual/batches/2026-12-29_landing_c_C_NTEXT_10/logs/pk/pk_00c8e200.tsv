@@ -1,0 +1,3 @@
+# leaf @_vorbis_unpack_comment@8  source_a=yes  
+EQ	EQ	00c8dbb0	a	static	37	37	y	y	@_v_readstring@12
+NOADDR	NOADDR	-	-	strong	17	-	n	n	__vorbis_unpack_comment_caller

@@ -1,0 +1,7 @@
+stand-in 00ab6e40 -> 009e4470 ?ProcessMaintainedEvents@CJoystick@@IAEXPBVCInputEvent@@@Z | home self ?ProcessMaintainedEvents@JoystickNative@@QAEXPBVCInputEvent@@@Z
+stand-in 00ae9f40 -> 00ae9970 ??$swap@U?$pair@JV?$CCountedPointer@VCParticleEmitter@NParticleEngine@ | home self ??$iter_swap@PAU?$pair@JV?$CCountedPointer@VCParticleEmitter@NParticle
+stand-in 00ca4160 -> 00bfea30 __alloca_probe | home self __chkstk
+stand-in 00ca4160 -> 00bfea30 __alloca_probe | home self __chkstk
+stand-in 00ca4160 -> 00bfea30 __alloca_probe | home self __chkstk
+stand-in 00ca4160 -> 00bfea30 __alloca_probe | home self __chkstk
+CALLTARGETS C_NTEXT_10: 588 references, 0 BAD, 0 BAD VALUE, 6 stand-in, 0 names without home or binding, 0 rows not read, 0 reviewed, 5 funclet rows left out

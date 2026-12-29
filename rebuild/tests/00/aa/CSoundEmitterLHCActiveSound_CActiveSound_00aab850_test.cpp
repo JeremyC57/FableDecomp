@@ -1,45 +1,22 @@
-// Behaviour test for CSoundEmitterLH::CActiveSound::CActiveSound(a, b, c, d, e, f) @ 0x00AAB850: the four
-// words land in m_pA / m_pB / m_18 / m_pD, the flags in m_e / m_f, the count and trailing word start at 0
-// and the name is empty.
+// Behaviour test for 0x00AAB850 the constructor of CSoundEmitterLH::CActiveSound, linked with the row object.
 #include <cstdio>
-
-static const char g_empty[1] = { 0 };
-
-struct CBase {
-    virtual ~CBase() {}
-    CBase() {}
-};
-
-class CCharString { public:
-    const char* m_pData;
-    CCharString() : m_pData(g_empty) {}
-};
-
-struct CSoundEmitterLH {
-    struct CActiveSound : CBase {
-        long        m_references;
-        void*       m_pA;
-        void*       m_pB;
-        void*       m_pD;
-        bool        m_e;
-        bool        m_f;
-        void*       m_18;
-        CCharString m_name;
-        long        m_20;
-        CActiveSound(void* a, void* b, void* c, void* d, bool e, bool f)
-            : CBase(), m_references(0), m_pA(a), m_pB(b), m_pD(d), m_e(e), m_f(f), m_18(c), m_name(), m_20(0) {}
-    };
-};
+#include <cstring>
+#include <new>
+class CBaseClassNonCopyable { protected: CBaseClassNonCopyable(); virtual ~CBaseClassNonCopyable(); };
+static int g_base = 0; CBaseClassNonCopyable::CBaseClassNonCopyable() { ++g_base; } CBaseClassNonCopyable::~CBaseClassNonCopyable() { }   // stubs
+class CCharString { public: void* P; CCharString(); ~CCharString(); };
+CCharString::CCharString() : P((void*)0x1234) { } CCharString::~CCharString() { }
+class CASoundBank;
+class CSoundEmitterLH { public: class CActiveSound { public: void* Table; long Word[8]; CActiveSound(long sampleID, CASoundBank& bank, long sample, float startTime, bool is3D, bool headRelative); }; };   // the row
 
 int main()
 {
-    int a, b, c, d;
-    CSoundEmitterLH::CActiveSound s(&a, &b, &c, &d, true, false);
-    bool ok = s.m_pA == &a && s.m_pB == &b && s.m_18 == &c && s.m_pD == &d && s.m_e && !s.m_f
-           && s.m_references == 0 && s.m_20 == 0 && s.m_name.m_pData == g_empty;
-    CSoundEmitterLH::CActiveSound t(0, 0, 0, 0, false, true);
-    if (t.m_e || !t.m_f || t.m_18 != 0) ok = false;
-    if (!ok) { std::printf("00aab850_TEST FAIL\n"); return 1; }
-    std::printf("00aab850_TEST PASS\n");
-    return 0;
+    static unsigned char raw[48]; int bank; const long* q = (const long*)raw; memset(raw, 0xaa, sizeof(raw));
+    new (raw) CSoundEmitterLH::CActiveSound(11, *(CASoundBank*)&bank, 33, 1.5f, true, false);
+    bool ok = g_base == 1 && q[0] != 0 && q[0] != (long)0xaaaaaaaa && q[1] == 0 && q[2] == 11 && q[3] == (long)&bank && *(const float*)&q[4] == 1.5f && raw[0x14] == 1 && raw[0x15] == 0
+        && raw[0x16] == 0xaa && q[6] == 33 && q[7] == 0x1234 && q[8] == 0 && raw[0x24] == 0xaa;
+    new (raw) CSoundEmitterLH::CActiveSound(-1, *(CASoundBank*)&bank, 0, 0.0f, false, true);
+    ok &= q[2] == -1 && raw[0x14] == 0 && raw[0x15] == 1 && q[6] == 0;
+    std::printf(ok ? "00aab850_TEST PASS\n" : "00aab850_TEST FAIL\n");
+    return ok ? 0 : 1;
 }

@@ -1,6 +1,7 @@
 // 00ca2280 fit_line
-// Leaf: _fit_line@16
-// Flags:
+// Leaf: @fit_line@16
+// Flags: /Gr
+// Retail: Fable.exe (TLC, VC7.1) @ 0x00CA2280, 500 bytes, `ret 10h`; libvorbis 1.0.1 lib/floor1.c `static void fit_line(...)`, called by floor1_fit 0x00CA26C0.
 // Original libvorbis floor1.c; BSD-style terms in reference COPYING.
 #ifndef _MSC_VER
 #define __stdcall
@@ -20,7 +21,8 @@ typedef struct lsfit_acc{
   long xya; 
   long an;
 } lsfit_acc;
-extern "C" void __stdcall fit_line(lsfit_acc *a,int fits,int *y0,int *y1){
+extern "C" {
+static void fit_line(lsfit_acc *a,int fits,int *y0,int *y1){
   long x=0,y=0,x2=0,y2=0,xy=0,an=0,i;
   long x0=a[0].x0;
   long x1=a[fits-1].x1;
@@ -74,4 +76,8 @@ extern "C" void __stdcall fit_line(lsfit_acc *a,int fits,int *y0,int *y1){
     *y0=0;
     *y1=0;
   }
+}
+
+/* Same-TU caller (the fit_line calls of floor1.c floor1_fit), present so that the static is emitted. Not graded. */
+void __cdecl fit_line_caller(lsfit_acc *a,int fits,int *y0,int *y1){ fit_line(a,fits,y0,y1); }
 }

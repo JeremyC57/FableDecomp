@@ -1,20 +1,46 @@
+// Retail: Fable.exe (TLC, VC7.1) function @ 0x00AF22C0.
 // NParticleEngine::CParticleSystem::GetInverseSystemTransform(CMatrix3x4& out) const -- copy the emitter transform and scale its three basis rows.
 // Leaf: ?GetInverseSystemTransform@CParticleSystem@NParticleEngine@@QBEXAAVCMatrix3x4@@@Z
-// Plan phase 4 (2026-11-05), C3DVector wave (rows with a second value class, from their landed source): the local C3DVector stand-in replaced by the shared engine/C3DVector.h (PDB C3DVector TPI 0x2783: public X/Y/Z at 0/4/8, size 12).
-// Plan phase 3 (2026-11-04), CArray wave: the local CArray (an empty public std::vector<T>) and its STLport stand-ins replaced by the shared engine/CArray.h (Lionhead's array: a public STLport 4.6 vector<T>, 12 bytes, no fields of its own). STLport algorithm / construct helpers and placement new come from the header's model (<new>).
-// Identity: probable helper name only; target owner/API proven; target exact original NParticleEngine::CParticleSystem PDB void(CMatrix3x4&)const API; own Scale+96/100/104 and matrix48 copy; helper00AF3DA0 own body returns PParentEmitter+4 then InverseTransform+0xE0; helper spelling reused existing binding, not present in PDB name sets.
-// Layout: no active particle-system header; quarantined shared header retained unchanged as layout evidence only; callable CParticleSystem and CParticleUpdateParameters restore actual RTTI CBaseClass inheritance. Original typed CVectorMap/CArray/STLport vector/list members, all eight original bool flags, C3DVector Scale, and CCharString Name replace flattened storage. UpdateParameters includes its own CBaseClass vptr; PC sizeof0x70 verified. EPSCType zero enumerator is descriptive and unused. Incomplete component/update-description value types occur only behind genuine vector storage pointers; no invented element layout. Named Scale agrees with original donor member and own retail offsets. CMatrix3x4/C3DVector have no shared headers; original four three-float rows. Final translation row remains copied and unscaled.
-#define CParticleSystem CParticleSystem_HeaderFields
-#include "engine/_quarantine/CParticleSystem.h"
-#undef CParticleSystem
-#include "engine/CBaseClass.h"                         // CBaseClass() 0x0099A2D0, ~CBaseClass 0x0099A2E0
-#include "engine/C3DVector.h"
-class CMatrix3x4{public:C3DVector Rows[4];};class CIEngine;class CCharStringData;class CCharString{public:CCharStringData* PStringData;};
-#include "engine/CArray.h"
-template<class K,class V>class CKeyPairCompareLess{};template<class K,class V,class CompareType=CKeyPairCompareLess<K,V> >class CVectorMap{public:CArray<std::pair<K,V> > Data;CompareType Compare;bool Dirty;};
-namespace NParticleEngine{class CParticleEmitter;class CComponentInstance;class CParticle;class CDecal;enum EPSCType{PSC_UNNAMED=0};template<class K,class V>class CParticleUpdateParamDesc;template<class K,class V>class CParticleUpdateParameters:public CBaseClass{public:template<class T>class CParticleUpdateCCompareVector{};template<class T>class CParticleUpdateCCompareParamDesc{};CVectorMap<K,C3DVector,CParticleUpdateCCompareVector<K> > VectorParams;CVectorMap<K,CParticleUpdateParamDesc<K,V>,CParticleUpdateCCompareParamDesc<K> > UpdateParams;};
-class CParticleSystem:public CBaseClass{public:CParticleEmitter* PParentEmitter;CIEngine* PEngine;CVectorMap<EPSCType,CComponentInstance> Components;std::list<CParticle*> Particles;std::list<CDecal*> Decals;CParticleUpdateParameters<unsigned long,unsigned long> UpdateParameters;long NoActiveParticles,NoActiveDecals;bool Initialised:1;bool Enabled:1;bool Dead:1;bool NormalisedTimeEnabled:1;bool UseAllAttractors:1;bool Visible:1;bool StayWithEmitter:1;bool ScaleParticles:1;float GlobalAlpha,FadeAlpha,NormalisedTime;C3DVector Scale;CCharString Name;const CMatrix3x4* GetInverseSystemTransform()const;void GetInverseSystemTransform(CMatrix3x4&)const;};
-#ifdef _MSC_VER
-typedef char ParticleSystemSize[(sizeof(CParticleSystem)==0x70)?1:-1];
-#endif
-void CParticleSystem::GetInverseSystemTransform(CMatrix3x4& out)const{out=*GetInverseSystemTransform();out.Rows[0].X*=Scale.X;out.Rows[0].Y*=Scale.Y;out.Rows[0].Z*=Scale.Z;out.Rows[1].X*=Scale.X;out.Rows[1].Y*=Scale.Y;out.Rows[1].Z*=Scale.Z;out.Rows[2].X*=Scale.X;out.Rows[2].Y*=Scale.Y;out.Rows[2].Z*=Scale.Z;}}
+// Identity: CParticleSystem::GetInverseSystemTransform(CMatrix3x4&) const (Ego_r.pdb, FableWin.pdb). The callee 0x00AF3DA0 PeekEmitterInverseTransform (private const,
+//   both PDBs) returns the InverseTransform +0xE0 of PParentEmitter +4.
+// Layout: engine/CParticleSystem.h (Scale +0x60). The translation row is copied and not scaled.
+#define FABLE_RETAIL_CENGINEPERSISTENTPRIMITIVEBASE
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_CMATRIX3X4
+#define FABLE_RETAIL_CMATRIX3X4_TRANSFORMVECTOR
+#define FABLE_RETAIL_C3DVECTOR
+#define FABLE_RETAIL_CPARTICLEEMITTER
+#define FABLE_RETAIL_DEF_CLASS_BASE
+#define FABLE_RETAIL_BASE_OBJECT
+#define FABLE_RETAIL_CARRAY
+#define FABLE_RETAIL_STLP_VECTOR
+#define FABLE_RETAIL_STLP_LIST
+#define FABLE_RETAIL_CIVCOUNTEDPOINTER
+#define FABLE_RETAIL_CIVCOUNTEDPOINTER_RELEASE_INNER
+#define FABLE_RETAIL_CIVCOUNTEDPOINTER_ASSIGN
+#define FABLE_RETAIL_CENGINEPRIMITIVEHANDLE
+#define FABLE_RETAIL_CENGINEINTERNALPRIMITIVEBASE_ATTACHED
+#define FABLE_RETAIL_CIENGINE
+#define FABLE_RETAIL_CDECAL
+#define FABLE_RETAIL_CPARTICLESYSTEM
+#define FABLE_RETAIL_CPARTICLESYSTEM_UPDATE
+#define FABLE_RETAIL_CENGINEPRIMITIVEHANDLE_DTOR_DECL_ONLY
+#define FABLE_RETAIL_CPARTICLESYSTEM_PEEKEMITTERTRANSFORM
+#define FABLE_RETAIL_CPARTICLESYSTEM_PEEKEMITTERTRANSFORM_SIBLINGS
+#include "engine/CParticleSystem.h"
+
+namespace NParticleEngine {
+void CParticleSystem::GetInverseSystemTransform(CMatrix3x4& result) const
+{
+    result = PeekEmitterInverseTransform();
+    result.E11 *= Scale.X;
+    result.E12 *= Scale.Y;
+    result.E13 *= Scale.Z;
+    result.E21 *= Scale.X;
+    result.E22 *= Scale.Y;
+    result.E23 *= Scale.Z;
+    result.E31 *= Scale.X;
+    result.E32 *= Scale.Y;
+    result.E33 *= Scale.Z;
+}
+}

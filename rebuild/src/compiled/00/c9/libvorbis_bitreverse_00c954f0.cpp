@@ -1,5 +1,7 @@
 // libvorbis::bitreverse(ogg_uint32_t x) -- reverse the 32 bits of a codeword
-// Leaf: _bitreverse
+// Leaf: @bitreverse@4
+// Flags: /Gr
+// Convention: the libvorbis files of retail are /Gr objects (every function of them that has its own code is @name@N); a static keeps that name while VC7.1 passes its arguments in registers of its own choice.
 // Retail: Fable.exe (TLC, VC7.1) @ 0x00C954F0, 99 bytes: libvorbis I 20030909 lib/sharedbook.c `static ogg_uint32_t bitreverse(ogg_uint32_t x)`
 //   (byte-identical static copies in sharedbook.c 0x00C954F0 and codebook.c 0x00C962B0), x arriving in eax.
 // Shape (retry1, chunk 586 lever): parked as an "LTCG register argument" gap; inside `extern "C" { static __declspec(noinline) }`

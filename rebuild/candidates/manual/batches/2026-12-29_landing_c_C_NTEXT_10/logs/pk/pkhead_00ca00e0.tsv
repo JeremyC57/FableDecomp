@@ -1,0 +1,4 @@
+# leaf @res0_look@8  source_a=yes  
+EQ	ADDR_CONFLICT(NEQ)	00c9ec20	b,c	strong	14	24	y	y	@ilog@4
+EQ	EQ	00c9fe70	a,b,c	strong	14	14	y	y	@ilog@4
+EQ	ADDR_CONFLICT(EQ)	00ca1790	b,c	strong	14	14	y	y	@ilog@4

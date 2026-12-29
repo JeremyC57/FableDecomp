@@ -121,7 +121,7 @@ public:
 protected:
     void UpdateAcquired()                                    // 0x00AB6D60
     {
-        if (GFGetSystemManager()->IsApplicationActive() && GFGetSystemManager()->HasInputFocus())
+        if (GFGetSystemManager()->IsApplicationActive() && GFGetSystemManager()->IsApplicationInputFocus())
             SetHasInputFocus(true);
         else
             SetHasInputFocus(false);

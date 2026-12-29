@@ -1,30 +1,13 @@
+// Behaviour test for 0x00C0A860 LHA::CEventPlayOptions::SetLoopCount(int): stores the count and marks it as given, linked with the row object.
 #include <cstdio>
-
-class CAnimateThing { public:
-    unsigned char b[0x50];
-};
-
-void __fastcall CAnimateThing_SetAsFinished(CAnimateThing *self, int /*edx*/, void *value)
-{
-    *((unsigned char *)self + 0x26) |= 0x20;
-    *(void **)((char *)self + 0x48) = value;
-}
+namespace LHA { class CEventPlayOptions { public: void SetLoopCount(int loopCount); void SetInterruptable(bool interruptable); }; }   // SetLoopCount is the row
 
 int main()
 {
-    CAnimateThing t;
-    for (int i = 0; i < 0x50; ++i) t.b[i] = 0;
-    t.b[0x26] = 0x01; // pre-existing bits must be preserved
-
-    int marker = 12345;
-    CAnimateThing_SetAsFinished(&t, 0, &marker);
-
-    bool ok = true;
-    if (t.b[0x26] != (0x01 | 0x20)) ok = false;           // OR set bit 0x20, kept 0x01
-    void *stored = *(void **)(&t.b[0x48]);
-    if (stored != (void *)&marker) ok = false;            // value stored at +0x48
-
-    if (ok) printf("PARITY_OK\n");
-    else    printf("PARITY_FAIL b26=%02x stored=%p want=%p\n", t.b[0x26], stored, (void*)&marker);
-    return 0;
+    unsigned char w[0x60], was[0x60]; int i; for (i = 0; i < 0x60; ++i) was[i] = w[i] = (unsigned char)(i + 1); was[0x26] = w[0x26] = 0x05;
+    LHA::CEventPlayOptions* options = (LHA::CEventPlayOptions*)w; bool ok = true;
+    options->SetLoopCount(-7); ok &= *(int*)(w + 0x48) == -7 && w[0x26] == 0x25;
+    for (i = 0; i < 0x60; ++i) if (i != 0x26 && (i < 0x48 || i > 0x4b)) ok &= w[i] == was[i];
+    std::printf(ok ? "PARITY_OK\n" : "00c0a860_TEST FAIL\n");
+    return ok ? 0 : 1;
 }

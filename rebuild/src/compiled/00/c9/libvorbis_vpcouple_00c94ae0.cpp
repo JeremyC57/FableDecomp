@@ -14,7 +14,7 @@
 //   of psy.c (after _vp_noise_normalize 0x00C94810; sharedbook.c's _ilog follows at 0x00C94EE0). Catalog label
 //   "Audio_ProcessWeightedCoefficients" is propagated junk.
 // Shape: the psy.c statics it calls are same-TU bodies under `auto_inline(off)` + noinline (unitnorm, couple_lossless,
-//   precomputed_couple_point as `__stdcall` for its callee-pop `ret 0Ch`), so VC7.1 picks retail's private conventions
+//   precomputed_couple_point), so VC7.1 picks retail's private conventions
 //   (precomputed_couple_point: floorA in esi, floorB in edi) and knows unitnorm leaves ecx alone. Tables are psy.c's statics.
 // Structures: engine/Vorbis.h plus psy.h's vorbis_info_psy (not in the shared header).
 // Original libvorbis psy.c / scales.h; BSD-style terms in reference COPYING.
@@ -167,7 +167,7 @@ static float hypot_lookup[32]={
   -0.159093, -0.175146, -0.192286, -0.210490, 
   -0.229718, -0.249913, -0.271001, -0.292893};
 
-static __declspec(noinline) void __stdcall precomputed_couple_point(float premag,
+static __declspec(noinline) void precomputed_couple_point(float premag,
 				     int floorA,int floorB,
 				     float *mag, float *ang){
   

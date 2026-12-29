@@ -1,0 +1,26 @@
+# leaf ??0CEngineSubPrimitiveRenderer@@QAE@XZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0__false_type@std@@QAE@XZ
+EQ	EQ	00b84290	b,c	pickany	23	23	n	n	?SetMaxSortDistance@CEngineSubPrimitiveRenderer@@QAEXM@Z
+NOADDR	NOADDR	-	-	pickany	14	-	n	n	?GetList@CEngineSubPrimitiveRenderer@@AAEAAVCSubPrimitiveList@1@W4ESubPrimitiveType@@@Z
+EQ	EQ	004038c0	b,c	pickany	48	48	n	n	??_H@YGXPAXIHP6EPAX0@Z@Z
+EQ	EQ	00401400	b	pickany	49	49	n	n	??_I@YGXPAXIHP6EX0@Z@Z
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0?$allocator@VCSortElement@CEngineSubPrimitiveRenderer@@@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	1	-	n	n	??1?$allocator@VCSortElement@CEngineSubPrimitiveRenderer@@@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	1	-	n	n	??1?$_STLP_alloc_proxy@PAVCSortElement@CEngineSubPrimitiveRenderer@@V12@V?$allocator@VCSortElement@CEngineSubPrimitiveRenderer@@@std@@@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	18	-	n	n	?deallocate@?$allocator@VCSortElement@CEngineSubPrimitiveRenderer@@@std@@QAEXPAVCSortElement@CEngineSubPrimitiveRenderer@@I@Z
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	??0?$allocator@VCSortElement@CEngineSubPrimitiveRenderer@@@std@@QAE@ABV01@@Z
+NOADDR	NOADDR	-	-	pickany	1	-	n	n	??$_Destroy@VCSortElement@CEngineSubPrimitiveRenderer@@@std@@YAXPAVCSortElement@CEngineSubPrimitiveRenderer@@@Z
+NOADDR	NOADDR	-	-	pickany	14	-	n	n	??1?$_Vector_base@VCSortElement@CEngineSubPrimitiveRenderer@@V?$allocator@VCSortElement@CEngineSubPrimitiveRenderer@@@std@@@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	??0?$_STLP_alloc_proxy@PAVCSortElement@CEngineSubPrimitiveRenderer@@V12@V?$allocator@VCSortElement@CEngineSubPrimitiveRenderer@@@std@@@std@@QAE@ABV?$allocator@VCSortElement@CEngineSubPrimitiveRenderer@@@1@PAVCSortElement@CEngineSubPrimitiveRenderer@@@Z
+NOADDR	NOADDR	-	-	pickany	1	-	n	n	??$__destroy_aux@PAVCSortElement@CEngineSubPrimitiveRenderer@@@std@@YAXPAVCSortElement@CEngineSubPrimitiveRenderer@@0ABU__false_type@0@@Z
+NOADDR	NOADDR	-	-	pickany	15	-	n	n	??0?$_Vector_base@VCSortElement@CEngineSubPrimitiveRenderer@@V?$allocator@VCSortElement@CEngineSubPrimitiveRenderer@@@std@@@std@@QAE@ABV?$allocator@VCSortElement@CEngineSubPrimitiveRenderer@@@1@@Z
+NOADDR	NOADDR	-	-	pickany	1	-	n	n	??$__destroy@PAVCSortElement@CEngineSubPrimitiveRenderer@@V12@@std@@YAXPAVCSortElement@CEngineSubPrimitiveRenderer@@00@Z
+NOADDR	NOADDR	-	-	pickany	15	-	n	n	??0?$vector@VCSortElement@CEngineSubPrimitiveRenderer@@V?$allocator@VCSortElement@CEngineSubPrimitiveRenderer@@@std@@@std@@QAE@ABV?$allocator@VCSortElement@CEngineSubPrimitiveRenderer@@@1@@Z
+NOADDR	NOADDR	-	-	pickany	1	-	n	n	??$_Destroy@PAVCSortElement@CEngineSubPrimitiveRenderer@@@std@@YAXPAVCSortElement@CEngineSubPrimitiveRenderer@@0@Z
+NOADDR	NOADDR	-	-	pickany	14	-	n	n	??1?$vector@VCSortElement@CEngineSubPrimitiveRenderer@@V?$allocator@VCSortElement@CEngineSubPrimitiveRenderer@@@std@@@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	14	-	n	n	??1?$CArray@VCSortElement@CEngineSubPrimitiveRenderer@@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	14	-	n	n	??1CSubPrimitiveList@CEngineSubPrimitiveRenderer@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	13	-	n	n	??0?$CArray@VCSortElement@CEngineSubPrimitiveRenderer@@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	33	-	n	n	??0CSubPrimitiveList@CEngineSubPrimitiveRenderer@@QAE@XZ
+EQ	EQ	00b866a0	b,c	pickany	30	30	n	y	??_GCEngineSubPrimitiveRenderer@@UAEPAXI@Z
+EQ	EQ	00b86510	b,c	pickany	8	8	n	y	??_ECEngineSubPrimitiveRenderer@@W3AEPAXI@Z

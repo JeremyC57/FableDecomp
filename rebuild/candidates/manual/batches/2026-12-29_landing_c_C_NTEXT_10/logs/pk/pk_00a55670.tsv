@@ -1,0 +1,15 @@
+# leaf ?resize@?$vector@VC3DVectorWord@C3DAnimationSequenceData@@V?$allocator@VC3DVectorWord@C3DAnimationSequenceData@@@std@@@std@@QAEXIABVC3DVectorWord@C3DAnimationSequenceData@@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0__false_type@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0forward_iterator_tag@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0bidirectional_iterator_tag@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	?begin@?$vector@VC3DVectorWord@C3DAnimationSequenceData@@V?$allocator@VC3DVectorWord@C3DAnimationSequenceData@@@std@@@std@@QAEPAVC3DVectorWord@C3DAnimationSequenceData@@XZ
+NOADDR	NOADDR	-	-	pickany	4	-	n	n	?end@?$vector@VC3DVectorWord@C3DAnimationSequenceData@@V?$allocator@VC3DVectorWord@C3DAnimationSequenceData@@@std@@@std@@QAEPAVC3DVectorWord@C3DAnimationSequenceData@@XZ
+NOADDR	NOADDR	-	-	pickany	22	-	n	n	?size@?$vector@VC3DVectorWord@C3DAnimationSequenceData@@V?$allocator@VC3DVectorWord@C3DAnimationSequenceData@@@std@@@std@@QBEIXZ
+EQ	EQ	00a52120	a,b	pickany	70	70	y	y	??$__copy@PAVC3DVectorWord@C3DAnimationSequenceData@@PAV12@H@std@@YIPAVC3DVectorWord@C3DAnimationSequenceData@@PAV12@00ABUrandom_access_iterator_tag@0@PAH@Z
+NOADDR	NOADDR	-	-	pickany	1	-	n	n	??$_Destroy@VC3DVectorWord@C3DAnimationSequenceData@@@std@@YAXPAVC3DVectorWord@C3DAnimationSequenceData@@@Z
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0random_access_iterator_tag@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	28	-	n	n	??$__copy_ptrs@PAVC3DVectorWord@C3DAnimationSequenceData@@PAV12@@std@@YAPAVC3DVectorWord@C3DAnimationSequenceData@@PAV12@00ABU__false_type@0@@Z
+NOADDR	NOADDR	-	-	pickany	1	-	n	n	??$__destroy_aux@PAVC3DVectorWord@C3DAnimationSequenceData@@@std@@YAXPAVC3DVectorWord@C3DAnimationSequenceData@@0ABU__false_type@0@@Z
+NOADDR	NOADDR	-	-	pickany	1	-	n	n	??$__destroy@PAVC3DVectorWord@C3DAnimationSequenceData@@V12@@std@@YAXPAVC3DVectorWord@C3DAnimationSequenceData@@00@Z
+NOADDR	NOADDR	-	-	pickany	1	-	n	n	??$_Destroy@PAVC3DVectorWord@C3DAnimationSequenceData@@@std@@YAXPAVC3DVectorWord@C3DAnimationSequenceData@@0@Z
+NOADDR	NOADDR	-	-	pickany	38	-	n	n	?erase@?$vector@VC3DVectorWord@C3DAnimationSequenceData@@V?$allocator@VC3DVectorWord@C3DAnimationSequenceData@@@std@@@std@@QAEPAVC3DVectorWord@C3DAnimationSequenceData@@PAV34@0@Z

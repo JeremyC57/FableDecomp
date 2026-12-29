@@ -20,6 +20,10 @@ public:long GetEmitterTemplateHandleFromName(const CCharString&)const;
  // QBEPBVCParticleEmitter@2@J_N@Z; in FableWin.pdb it follows the other overload and precedes CreateEmitterTemplate, as in Fable.exe. Declaration only.
  const CParticleEmitter* GetEmitterTemplate(long handle,bool start) const;   // 0x00AE8A80
 #endif
+#ifdef FABLE_RETAIL_CPARTICLEEMITTERDATABASE_DELETEEMITTERTEMPLATE
+ // Opt-in (row 0x00AE8B50): ?DeleteEmitterTemplate@CParticleEmitterDatabase@NParticleEngine@@QAEXJ@Z in Ego_r.pdb. Declaration only.
+ void DeleteEmitterTemplate(long handle);                         // 0x00AE8B50
+#endif
 #ifdef FABLE_RETAIL_CPARTICLEEMITTERDATABASE_DTOR_DECL
  // NFB7 opt-in (row 0x00AECB80): Ego_r.pdb 0x00AB08C0 / FableWin.pdb 0x02EF8EB0 ??1CParticleEmitterDatabase@NParticleEngine@@QAE@XZ, out of line
  // in retail (callers: ??_G 0x00AECC10 and CCountedPointer<CParticleEmitterDatabase>::DeleteData 0x00AECCA0). Declaration only.

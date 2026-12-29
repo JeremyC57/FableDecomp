@@ -1,62 +1,22 @@
+// Behaviour test for 0x009BE800 CDisplayManager::IsSupportingCompressedTextures(): asks Direct3D for DXT1 textures in the current mode, linked with the row object.
 #include <cstdio>
-
-typedef int (__stdcall *PFN)(int obj, int f60, int f5c, int f1c4, int z, int three, int fourcc);
-
-class CDisplayManager { public:
-    char pad0[0x54];
-    void*** D3D;
-    char pad1[0x5c-0x58];
-    int f5c;
-    int f60;
-    char pad2[0x1c4-0x64];
-    int f1c4;
-};
-
-char __fastcall CDisplayManager_IsSupportingCompressedTextures(CDisplayManager* manager)
+class CDisplayManager { public: bool IsSupportingCompressedTextures(); };     // the row
+static long g_ret = 0; static void* g_seen[7];
+static long __stdcall CheckDeviceFormat(void* d3d, void* adapter, void* type, void* format, void* usage, void* resource, void* wanted)
 {
-    void*** o = manager->D3D;
-    return ((PFN)(*o)[10])((int)o, manager->f60, manager->f5c, manager->f1c4, 0, 3, 0x31545844) >= 0;
-}
-
-static int g_ret;
-static int g_seen[7];
-
-static int __stdcall stub(int obj, int f60, int f5c, int f1c4, int z, int three, int fourcc)
-{
-    g_seen[0]=obj; g_seen[1]=f60; g_seen[2]=f5c; g_seen[3]=f1c4;
-    g_seen[4]=z; g_seen[5]=three; g_seen[6]=fourcc;
+    void* seen[7] = { d3d, adapter, type, format, usage, resource, wanted }; for (int i = 0; i < 7; ++i) g_seen[i] = seen[i];
     return g_ret;
 }
 
 int main()
 {
-    static void* vtbl[16];
-    vtbl[10] = (void*)&stub;
-    void** vtp = vtbl;
-
-    CDisplayManager dm;
-    dm.D3D = &vtp;   /* *(*obj54) == vtbl */
-    dm.f5c  = 0xAAAA;
-    dm.f60  = 0xBBBB;
-    dm.f1c4 = 0xCCCC;
-
-    g_ret = 0;
-    if (!CDisplayManager_IsSupportingCompressedTextures(&dm)) { std::printf("FAIL: 0 should be true\n"); return 1; }
-
-    g_ret = -1;
-    if (CDisplayManager_IsSupportingCompressedTextures(&dm)) { std::printf("FAIL: -1 should be false\n"); return 1; }
-
-    g_ret = 7;
-    if (!CDisplayManager_IsSupportingCompressedTextures(&dm)) { std::printf("FAIL: 7 should be true\n"); return 1; }
-
-    if (g_seen[0] != (int)dm.D3D) { std::printf("FAIL: arg0 obj\n"); return 1; }
-    if (g_seen[1] != 0xBBBB) { std::printf("FAIL: arg1 f60\n"); return 1; }
-    if (g_seen[2] != 0xAAAA) { std::printf("FAIL: arg2 f5c\n"); return 1; }
-    if (g_seen[3] != 0xCCCC) { std::printf("FAIL: arg3 f1c4\n"); return 1; }
-    if (g_seen[4] != 0) { std::printf("FAIL: arg4\n"); return 1; }
-    if (g_seen[5] != 3) { std::printf("FAIL: arg5\n"); return 1; }
-    if (g_seen[6] != 0x31545844) { std::printf("FAIL: arg6 fourcc\n"); return 1; }
-
-    std::printf("CDisplayManager_009be800_TEST PASS\n");
-    return 0;
+    static void* table[16]; table[10] = (void*)&CheckDeviceFormat; void* d3d[1] = { table }; static void* words[0x80];
+    words[0x54 / 4] = d3d; words[0x5c / 4] = (void*)11; words[0x60 / 4] = (void*)22; words[0x1c4 / 4] = (void*)33;
+    CDisplayManager* manager = (CDisplayManager*)words;
+    bool ok = manager->IsSupportingCompressedTextures();
+    ok &= g_seen[0] == d3d && g_seen[1] == (void*)22 && g_seen[2] == (void*)11 && g_seen[3] == (void*)33 && g_seen[4] == 0 && g_seen[5] == (void*)3 && g_seen[6] == (void*)0x31545844;
+    g_ret = 7; ok &= manager->IsSupportingCompressedTextures();
+    g_ret = -1; ok &= !manager->IsSupportingCompressedTextures();
+    std::printf(ok ? "CDisplayManager_009be800_TEST PASS\n" : "009be800_TEST FAIL\n");
+    return ok ? 0 : 1;
 }

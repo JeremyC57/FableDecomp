@@ -168,12 +168,18 @@ protected:
     // ??0CInstantiatedDefInfo@CDefinitionManager@@QAE@XZ (FableWin 0x0305D840; declared only, its body is not reconstructed). Public
     // symbols carry no parameter names: class_name / instantiation_name / class_index / pdef are descriptive.
     // Needs FABLE_RETAIL_CCHARSTRING, FABLE_RETAIL_CDEFSTRINGTABLE, FABLE_RETAIL_CSYMBOLMAP, FABLE_RETAIL_CDEFPOINTER_POINTER_CTOR_ADOPT.
+#ifdef FABLE_RETAIL_CDEFINITIONMANAGER_CDEFCLASSINFO_NAMED
+public:                                                                  // opt-in (row 0x009B7870): a row that instantiates an STLport function for the record has to name it
+#endif
     class CDefClassInfo {
     public:
         CCharString Name;                                                // +0x00
         CDefClassInit::TAllocFunc AllocFunc;                             // +0x04 (__fastcall: FableWin ??0CDefClassInit@@QAE@ABVCCharString@@P6IPAVCDefClassBase@@XZ@Z)
         CArray<unsigned long> GlobalIndices;                             // +0x08
     };
+#ifdef FABLE_RETAIL_CDEFINITIONMANAGER_CDEFCLASSINFO_NAMED
+protected:
+#endif
     class CInstantiatedDefInfo {
     public:
 #ifdef FABLE_RETAIL_CDEFINITIONMANAGER_LOADBINARY_PASS29

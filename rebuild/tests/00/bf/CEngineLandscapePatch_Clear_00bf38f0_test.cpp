@@ -1,118 +1,35 @@
-// Behaviour test for 00bf38f0: src/00bf38f0.cpp copied verbatim; the owners, the memory manager and the counted
-// resource stubbed so every clear step (chain ClearBlock, the two deletes, FreeVirtual, Discard, the state resets)
-// is observable.
+// Behaviour test for 0x00BF38F0 CEngineLandscapePatch::Clear(), linked with the row object.
 #include <cstdio>
 #include <cstring>
-static int fails = 0;
-#define CHECK(c) do { if (!(c)) { ++fails; printf("FAIL %d: %s\n", __LINE__, #c); } } while (0)
-// ---- source (verbatim) ----
-// CEngineLandscapePatch::Clear() -- drops the patch's texture-owner chain blocks, deletes its child object, frees its vertex block through the landscape memory manager, releases its counted resource and deletes its second owned object
-// Retry 10b: the +0x14 object is deleted through a by-reference helper (`SafeDeleteRef(m_pResource)` = `delete p; p = 0;` on a T*&) inside the `if`: the reference keeps delete's own null test (`mov ecx,eax ; test ecx,ecx`) that a direct `delete m_pResource` folds; a reference local does the same.
-// Retail: Fable.exe (TLC, VC7.1) function @ 0x00BF38F0, length 132 bytes (144 with padding).
-// Callees: CTextureOwner::ClearBlock @ 0x00BFDD40 (landed; manifest "CLandscapeBackgroundPatch::ClearTextures"),
-// the owned objects' virtual scalar deleting destructors (vtable slot 0, `push 1`),
-// CEngineLandscapeMemoryManager::FreeVirtual @ 0x00BD9B90 (the manager at engine 0x01436EA8 -> +0x6B0),
-// the counted-resource member's DiscardAsyncData-shaped release @ 0x009D68A0 on +0x40 (`lea ecx,[esi+40h]`).
-// Shape: a 3-bit state field in the byte at +0x3C (bit 1 = "textures attached"): when set, the chain of
-// texture owners hung at +8 (linked through their +0x3C word) is cleared and the state reset; the state is
-// reset again after the owner at +8 is deleted. `delete` on a known non-null member drops VC's own null
-// test; the second owned pointer (+0x14) is deleted through the reference helper, which keeps it (`mov ecx,eax ;
-// test ecx,ecx`). The patch has no PDB header; it is modelled locally (the landed destructor @ 0x00BF3A40
-// shows the CMovableResource vptr at +0 and the counted pointer at +0x40).
-class CEngineLandscapeMemoryManager { public:
-    void FreeVirtual(void* block);                 // 0x00BD9B90
-};
-struct SEngine_01436ea8 {
-    unsigned char                  _pad[0x6b0];
-    CEngineLandscapeMemoryManager* m_pLandscapeMemory;   // +0x6b0
-};
-extern SEngine_01436ea8* g_pEngine_01436ea8;      // 0x01436EA8
-
-struct CTextureOwner {                             // the chain element (0x40+ bytes)
-    virtual ~CTextureOwner();                      // vtable slot 0
-    unsigned char  _pad04[0x38];
-    CTextureOwner* m_pNext;                        // +0x3C
-    void ClearBlock();                             // 0x00BFDD40
-};
-
-struct CCountedResourcePointer {
-    void* m_pObject;                               // +0x00
-    void* m_pBlock;                                // +0x04
-    void Discard();                                // 0x009D68A0
-};
-
-struct COwnedResource {
-    virtual ~COwnedResource();                     // vtable slot 0
-};
-
-template <class T> inline void SafeDeleteRef(T*& p) { delete p; p = 0; }
-class CEngineLandscapePatch { public:
-    virtual ~CEngineLandscapePatch();              // +0x00 vptr (CMovableResource)
-    unsigned char           _pad04[0x4];
-    CTextureOwner*          m_pTextureOwners;      // +0x08
-    void*                   m_pVertexBlock;        // +0x0C
-    unsigned char           _pad10[0x4];
-    COwnedResource*         m_pResource;           // +0x14
-    unsigned char           _pad18[0x24];
-    unsigned char           m_state : 3;           // +0x3C
-    CCountedResourcePointer m_counted;             // +0x40
-    void Clear();
-};
-
-void CEngineLandscapePatch::Clear()
+static char g_log[64]; static unsigned char g_patch[0x48]; static long g_renderer[0x6c0 / 4], g_manager; static unsigned short g_ids;
+static void Log(const char* what, char name) { char t[8]; std::sprintf(t, "%s%c ", what, name); std::strcat(g_log, t); }
+struct SOwned { virtual void* Delete(unsigned flags) { Log(flags == 1 ? "D" : "?", Name); return this; } char Name; };   // slot 0: the scalar deleting destructor
+struct SMesh : SOwned { long Rest[13]; SMesh* Next; };                        // Next +0x3C
+class CLandscapeLayerMesh { public: void DeleteForegroundVertexBuffer(); };
+void CLandscapeLayerMesh::DeleteForegroundVertexBuffer() { Log("V", ((SMesh*)this)->Name); }                                                // stubs: 0x00BFDD40,
+class CEngineLandscapeMemoryManager { public: void FreeVirtual(void* data); };
+void CEngineLandscapeMemoryManager::FreeVirtual(void* data) { Log("F", this == (void*)&g_manager && data == &g_ids ? '+' : '?'); }          // 0x00BD9B90,
+template <class T> class CCountedPointer;
+class CBankFileAsyncData { public: static void __fastcall DiscardAsyncData(CCountedPointer<CBankFileAsyncData>& data); };
+void __fastcall CBankFileAsyncData::DiscardAsyncData(CCountedPointer<CBankFileAsyncData>& data) { Log("A", (void*)&data == g_patch + 0x40 ? '+' : '?'); }   // 0x009D68A0
+class CEngineLandscapeRenderer; namespace NEngineInternal { CEngineLandscapeRenderer* GPLandscapeRenderer = (CEngineLandscapeRenderer*)g_renderer; }
+class CEngineLandscapePatch { public: void Clear(); };                        // the row
+static bool Run(SMesh* mesh, bool ids, SOwned* water, unsigned char flags, const char* log, unsigned char after)
 {
-    if (m_state & 2) {
-        for (CTextureOwner* owner = m_pTextureOwners; owner; owner = owner->m_pNext)
-            owner->ClearBlock();
-        m_state = 0;
-    }
-    if (m_pTextureOwners) {
-        delete m_pTextureOwners;
-        m_pTextureOwners = 0;
-        m_state = 0;
-    }
-    if (m_pVertexBlock) {
-        g_pEngine_01436ea8->m_pLandscapeMemory->FreeVirtual(m_pVertexBlock);
-        m_pVertexBlock = 0;
-    }
-    m_counted.Discard();
-    if (m_pResource)
-        SafeDeleteRef(m_pResource);
+    unsigned char want[0x48]; std::memset(g_patch, 0x55, sizeof g_patch); *(void**)(g_patch + 8) = mesh; *(void**)(g_patch + 0xc) = ids ? &g_ids : 0; *(void**)(g_patch + 0x14) = water; g_patch[0x3c] = flags;
+    std::memcpy(want, g_patch, sizeof want); *(long*)(want + 8) = *(long*)(want + 0xc) = *(long*)(want + 0x14) = 0; want[0x3c] = after; g_log[0] = 0;
+    ((CEngineLandscapePatch*)g_patch)->Clear();
+    return std::strcmp(g_log, log) == 0 && std::memcmp(g_patch, want, sizeof want) == 0;
 }
-// ---- end source ----
-static int g_cleared = 0, g_ownerDtors = 0, g_resourceDtors = 0, g_freed = 0, g_discards = 0; static void* g_freedBlock = 0;
-void CEngineLandscapeMemoryManager::FreeVirtual(void* block) { ++g_freed; g_freedBlock = block; }
-static CEngineLandscapeMemoryManager g_mem;
-static SEngine_01436ea8 g_engine;
-SEngine_01436ea8* g_pEngine_01436ea8 = &g_engine;
-CTextureOwner::~CTextureOwner() { ++g_ownerDtors; }
-void CTextureOwner::ClearBlock() { ++g_cleared; }
-void CCountedResourcePointer::Discard() { ++g_discards; m_pObject = 0; }
-COwnedResource::~COwnedResource() { ++g_resourceDtors; }
-CEngineLandscapePatch::~CEngineLandscapePatch() {}
+
 int main()
 {
-    g_engine.m_pLandscapeMemory = &g_mem;
-    static unsigned char raw[sizeof(CEngineLandscapePatch)];
-    CEngineLandscapePatch* p = (CEngineLandscapePatch*)raw;
-    CHECK((char*)&p->m_pResource - (char*)p == 0x14 && (char*)&p->m_counted - (char*)p == 0x40);
-    memset(raw, 0, sizeof(raw));
-    CTextureOwner* b = new CTextureOwner; b->m_pNext = 0;
-    CTextureOwner* a = new CTextureOwner; a->m_pNext = b;
-    char block[4];
-    p->m_pTextureOwners = a; p->m_pVertexBlock = block; p->m_pResource = new COwnedResource; p->m_state = 3;
-    p->Clear();
-    CHECK(g_cleared == 2 && g_ownerDtors == 1 && p->m_pTextureOwners == 0 && p->m_state == 0);
-    CHECK(g_freed == 1 && g_freedBlock == block && p->m_pVertexBlock == 0);
-    CHECK(g_discards == 1 && g_resourceDtors == 1 && p->m_pResource == 0);
-    // empty patch: only the counted resource is discarded
-    p->Clear();
-    CHECK(g_cleared == 2 && g_ownerDtors == 1 && g_freed == 1 && g_discards == 2 && g_resourceDtors == 1);
-    // state bit 1 clear: the chain is not walked, the owner still deleted, the state reset
-    p->m_pTextureOwners = new CTextureOwner; p->m_pTextureOwners->m_pNext = 0; p->m_state = 5;
-    p->Clear();
-    CHECK(g_cleared == 2 && g_ownerDtors == 2 && p->m_state == 0);
-    delete b;
-    if (fails == 0) printf("00bf38f0_TEST PASS\n"); else printf("00bf38f0_TEST FAIL\n");
-    return fails;
+    SMesh a, b, c; a.Name = 'a'; b.Name = 'b'; c.Name = 'c'; a.Next = &b; b.Next = &c; c.Next = 0; SOwned water; water.Name = 'w'; g_renderer[0x6b0 / 4] = (long)&g_manager;
+    bool ok = (char*)&a.Next - (char*)&a == 0x3c;
+    ok &= Run(&a, true, &water, 0xff, "Va Vb Vc Da F+ A+ Dw ", 0xf8);
+    ok &= Run(&b, false, 0, 0xfd, "Db A+ ", 0xf8);                            // the bit for the vertex buffers is clear: they are left alone
+    ok &= Run(0, true, 0, 0xff, "F+ A+ ", 0xf8);
+    ok &= Run(0, false, &water, 0xfd, "A+ Dw ", 0xfd);                        // nothing to delete: the bits stay
+    std::printf(ok ? "00bf38f0_TEST PASS\n" : "00bf38f0_TEST FAIL\n");
+    return ok ? 0 : 1;
 }

@@ -64368,6 +64368,7 @@ $catalog = @(
         Module = 'vector<EWeaponClass'
         Source = '00/a9/vectorEWeaponClass_UmoveEWeaponClass_00a98620.cpp'
         TestSource = '00/a9/vectorEWeaponClass_UmoveEWeaponClass_00a98620_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /Gr'
         PassPattern = 'UMOVE_OK'
     }
     [pscustomobject]@{
@@ -184562,6 +184563,7 @@ $catalog = @(
         Module = 'libvorbis'
         Source = '00/c9/libvorbis_ilog_00c9fe70.cpp'
         TestSource = '00/c9/libvorbis_ilog_00c9fe70_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /Gr'
         PassPattern = '00c9fe70_TEST PASS'
     }
     [pscustomobject]@{
@@ -184569,6 +184571,7 @@ $catalog = @(
         Module = 'libvorbis'
         Source = '00/ca/libvorbis_ilog_00ca1790.cpp'
         TestSource = '00/ca/libvorbis_ilog_00ca1790_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /Gr'
         PassPattern = '00ca1790_TEST PASS'
     }
     [pscustomobject]@{
@@ -207743,6 +207746,7 @@ $catalog = @(
         Module = '_global'
         Source = '00/cb/global_InitCompStringData_00cb27f0.cpp'
         TestSource = '00/cb/global_InitCompStringData_00cb27f0_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /Gr'
         PassPattern = '00cb27f0_TEST PASS'
     }
     [pscustomobject]@{
@@ -308911,7 +308915,7 @@ $catalog = @(
         Module = 'libvorbis'
         Source = '00/c8/libvorbis_vorbiscommentheaderout_00c8ea70.cpp'
         TestSource = '00/c8/libvorbis_vorbiscommentheaderout_00c8ea70_test.cpp'
-        CompilerFlags = '/O2 /Oy /W3 /GS'
+        CompilerFlags = '/O2 /Oy /W3 /Gr /GS'
         PassPattern = '00c8ea70_TEST PASS'
     }
     [pscustomobject]@{
@@ -342860,6 +342864,7 @@ $catalog = @(
         Module = 'libvorbis'
         Source = '00/c8/libvorbis_ilog2_00c8db60.cpp'
         TestSource = '00/c8/libvorbis_ilog2_00c8db60_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /Gr'
         PassPattern = '00c8db60_TEST PASS'
     }
     [pscustomobject]@{
@@ -342874,6 +342879,7 @@ $catalog = @(
         Module = 'libvorbis'
         Source = '00/c9/libvorbis_ilog2_00c9ec20.cpp'
         TestSource = '00/c9/libvorbis_ilog2_00c9ec20_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /Gr'
         PassPattern = '00c9ec20_TEST PASS'
     }
     [pscustomobject]@{
@@ -364758,6 +364764,7 @@ $catalog = @(
         Module = '_global'
         Source = '00/ca/global_fitline_00ca2280.cpp'
         TestSource = '00/ca/global_fitline_00ca2280_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /Gr'
         PassPattern = '00ca2280_TEST PASS'
     }
     [pscustomobject]@{
@@ -369670,6 +369677,7 @@ $catalog = @(
         Module = 'libvorbis'
         Source = '00/c8/libvorbis_vwritestring_00c8db80.cpp'
         TestSource = '00/c8/libvorbis_vwritestring_00c8db80_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /Gr'
         PassPattern = '00c8db80_TEST PASS'
     }
     [pscustomobject]@{
@@ -369677,6 +369685,7 @@ $catalog = @(
         Module = '_global'
         Source = '00/c8/global_vreadstring_00c8dbb0.cpp'
         TestSource = '00/c8/global_vreadstring_00c8dbb0_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /Gr'
         PassPattern = '00c8dbb0_TEST PASS'
     }
     [pscustomobject]@{
@@ -369705,6 +369714,7 @@ $catalog = @(
         Module = '_global'
         Source = '00/c8/global_vorbisunpackinfo_00c8e120.cpp'
         TestSource = '00/c8/global_vorbisunpackinfo_00c8e120_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /Gr'
         PassPattern = '00c8e120_TEST PASS'
     }
     [pscustomobject]@{
@@ -369712,6 +369722,7 @@ $catalog = @(
         Module = '_global'
         Source = '00/c8/global_vorbisunpackcomment_00c8e200.cpp'
         TestSource = '00/c8/global_vorbisunpackcomment_00c8e200_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /Gr'
         PassPattern = '00c8e200_TEST PASS'
     }
     [pscustomobject]@{
@@ -369719,6 +369730,7 @@ $catalog = @(
         Module = 'libvorbis'
         Source = '00/c8/libvorbis_vorbispackinfo_00c8e6e0.cpp'
         TestSource = '00/c8/libvorbis_vorbispackinfo_00c8e6e0_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /Gr'
         PassPattern = '00c8e6e0_TEST PASS'
     }
     [pscustomobject]@{
@@ -369726,7 +369738,7 @@ $catalog = @(
         Module = 'libvorbis'
         Source = '00/c8/libvorbis_vorbispackcomment_00c8e790.cpp'
         TestSource = '00/c8/libvorbis_vorbispackcomment_00c8e790_test.cpp'
-        CompilerFlags = '/O2 /Oy /W3 /GS'
+        CompilerFlags = '/O2 /Oy /W3 /Gr /GS'
         PassPattern = '00c8e790_TEST PASS'
     }
     [pscustomobject]@{
@@ -369777,6 +369789,7 @@ $catalog = @(
         Module = 'libvorbis'
         Source = '00/c9/libvorbis_mincurve_00c918c0.cpp'
         TestSource = '00/c9/libvorbis_mincurve_00c918c0_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /Gr'
         PassPattern = '00c918c0_TEST PASS'
     }
     [pscustomobject]@{
@@ -369784,6 +369797,7 @@ $catalog = @(
         Module = 'libvorbis'
         Source = '00/c9/libvorbis_maxcurve_00c91980.cpp'
         TestSource = '00/c9/libvorbis_maxcurve_00c91980_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /Gr'
         PassPattern = '00c91980_TEST PASS'
     }
     [pscustomobject]@{
@@ -369805,6 +369819,7 @@ $catalog = @(
         Module = 'libvorbis'
         Source = '00/c9/libvorbis_precomputedcouplepoint_00c942b0.cpp'
         TestSource = '00/c9/libvorbis_precomputedcouplepoint_00c942b0_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /Gr'
         PassPattern = '00c942b0_TEST PASS'
     }
     [pscustomobject]@{
@@ -369812,6 +369827,7 @@ $catalog = @(
         Module = 'libvorbis'
         Source = '00/c9/libvorbis_bitreverse_00c954f0.cpp'
         TestSource = '00/c9/libvorbis_bitreverse_00c954f0_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /Gr'
         PassPattern = '00c954f0_TEST PASS'
     }
     [pscustomobject]@{
@@ -369901,6 +369917,7 @@ $catalog = @(
         Module = 'libvorbis'
         Source = '00/ca/libvorbis_renderpoint_00ca1e00.cpp'
         TestSource = '00/ca/libvorbis_renderpoint_00ca1e00_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /Gr'
         PassPattern = '00ca1e00_TEST PASS'
     }
     [pscustomobject]@{
@@ -369908,6 +369925,7 @@ $catalog = @(
         Module = 'libvorbis'
         Source = '00/ca/libvorbis_vorbisdBquant_00ca1e50.cpp'
         TestSource = '00/ca/libvorbis_vorbisdBquant_00ca1e50_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /Gr'
         PassPattern = '00ca1e50_TEST PASS'
     }
     [pscustomobject]@{
@@ -369915,6 +369933,7 @@ $catalog = @(
         Module = 'libvorbis'
         Source = '00/ca/libvorbis_renderline0_00ca2010.cpp'
         TestSource = '00/ca/libvorbis_renderline0_00ca2010_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /Gr'
         PassPattern = '00ca2010_TEST PASS'
     }
     [pscustomobject]@{
@@ -369922,6 +369941,7 @@ $catalog = @(
         Module = 'libvorbis'
         Source = '00/ca/libvorbis_postY_00ca26a0.cpp'
         TestSource = '00/ca/libvorbis_postY_00ca26a0_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /Gr'
         PassPattern = '00ca26a0_TEST PASS'
     }
     [pscustomobject]@{
@@ -369929,6 +369949,7 @@ $catalog = @(
         Module = 'libvorbis'
         Source = '00/ca/libvorbis_floor0inverse2_00ca39c0.cpp'
         TestSource = '00/ca/libvorbis_floor0inverse2_00ca39c0_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /Gr'
         PassPattern = '00ca39c0_TEST PASS'
     }
     [pscustomobject]@{
@@ -369936,6 +369957,7 @@ $catalog = @(
         Module = 'libvorbis'
         Source = '00/ca/libvorbis_cheby_00ca3a40.cpp'
         TestSource = '00/ca/libvorbis_cheby_00ca3a40_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /Gr'
         PassPattern = '00ca3a40_TEST PASS'
     }
     [pscustomobject]@{
@@ -369958,6 +369980,7 @@ $catalog = @(
         Module = '_global'
         Source = '00/cb/global_SendControlKeys_00cb26b0.cpp'
         TestSource = '00/cb/global_SendControlKeys_00cb26b0_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /Gr'
         PassPattern = '00cb26b0_TEST PASS'
     }
     [pscustomobject]@{
@@ -369965,6 +369988,7 @@ $catalog = @(
         Module = '_global'
         Source = '00/cb/global_CancelCompString_00cb2710.cpp'
         TestSource = '00/cb/global_CancelCompString_00cb2710_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /Gr'
         PassPattern = '00cb2710_TEST PASS'
     }
     [pscustomobject]@{
@@ -369972,6 +369996,7 @@ $catalog = @(
         Module = '_global'
         Source = '00/cb/global_DrawCaret_00cb2820.cpp'
         TestSource = '00/cb/global_DrawCaret_00cb2820_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /Gr'
         PassPattern = '00cb2820_TEST PASS'
     }
     [pscustomobject]@{
@@ -369979,6 +370004,7 @@ $catalog = @(
         Module = '_global'
         Source = '00/cb/global_SetSupportLevel_00cb2d90.cpp'
         TestSource = '00/cb/global_SetSupportLevel_00cb2d90_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /Gr'
         PassPattern = '00cb2d90_TEST PASS'
     }
     [pscustomobject]@{
@@ -373994,6 +374020,7 @@ $catalog = @(
         Module = 'libvorbis'
         Source = '00/ca/libvorbis_accumulatefit_00ca20a0.cpp'
         TestSource = '00/ca/libvorbis_accumulatefit_00ca20a0_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /Gr'
         PassPattern = '00ca20a0_TEST PASS'
     }
     [pscustomobject]@{
@@ -375097,6 +375124,7 @@ $catalog = @(
         Module = 'libvorbis'
         Source = '00/ca/libvorbis_inspecterror_00ca2480.cpp'
         TestSource = '00/ca/libvorbis_inspecterror_00ca2480_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /Gr'
         PassPattern = '00ca2480_TEST PASS'
     }
     [pscustomobject]@{
@@ -377198,6 +377226,7 @@ $catalog = @(
         Module = '_global'
         Source = '00/ca/global_00ca26c0_00ca26c0.cpp'
         TestSource = '00/ca/global_00ca26c0_00ca26c0_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /Gr'
         PassPattern = '00ca26c0_TEST PASS'
     }
     [pscustomobject]@{

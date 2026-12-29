@@ -1,0 +1,3 @@
+# leaf ?EnumAndInit@CJoystickDX@@KGHPBUDIDEVICEINSTANCEW@@PAX@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	7	-	n	n	?GetApplicationWinHandle@CSystemManager@@QBEPAUHWND__@@XZ
+NOADDR	NOADDR	-	-	pickany	7	-	n	n	?GetDInput@CInputManagerDX@@QAEPAUIDirectInput8W@@XZ

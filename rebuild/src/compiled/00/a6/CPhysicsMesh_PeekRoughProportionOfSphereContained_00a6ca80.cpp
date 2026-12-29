@@ -15,58 +15,24 @@
 //   with the float total in the frame word the prologue's `push ecx` reserves (zeroed before the first call); the
 //   clamp is two early returns `if (total < 0) return 0; if (total > 1) return 1; return total;` (`test ah,5 ; jp`
 //   for the ordered <, `test ah,41h ; jne` for >).
-class CCharString {
-public:
-    void* PData;                                        // +0x00
-};
-
-#include "engine/C3DVector.h"
-
-class CContainmentVolume;
-
-#include "engine/CCountedPointer.h"
-
-class C3DMeshVolume {                                   // 12 bytes
-public:
-    CCharString                         Name;           // +0x00
-    CCountedPointer<CContainmentVolume> ConvexVolume;   // +0x04
-    float PeekRoughProportionOfSphereContained(const C3DVector& position, float radius) const;   // 0x00A2E700
-};
-
-namespace std {
-template <class _T1, class _T2> class pair {
-public:
-    _T1 first;
-    _T2 second;
-};
-}
-
-template <class K, class V> class CKeyPairCompareLess {
-public:
-    bool operator()(const std::pair<K, V>& a, const std::pair<K, V>& b) const;
-};
-
-template <class K, class V, class C> class CVectorMap {   // retail 16 bytes: STLport vector + Compare + Dirty
-public:
-    typedef std::pair<K, V> value_type;
-    typedef const value_type* const_iterator;
-    value_type* _M_start;                               // +0x00
-    value_type* _M_finish;                              // +0x04
-    value_type* _M_end_of_storage;                      // +0x08
-    C           Compare;                                // +0x0C
-    bool        Dirty;                                  // +0x0D
-    const_iterator LowerBound(const K& key) const;      // 0x00A6FC40
-    const_iterator UpperBound(const K& key) const;      // 0x00A6FCB0
-};
+#define FABLE_RETAIL_DEF_CLASS_BASE
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_C3DVECTOR
+#define FABLE_RETAIL_CCOUNTEDPOINTER
+#define FABLE_RETAIL_CSYMBOLMAP
+#define FABLE_RETAIL_CSYMBOLMAP_SLONGMAP
+#define FABLE_RETAIL_CPHYSICSMESH_NAVIGATION
+#define FABLE_RETAIL_C3DHELPERPOINT_LAYOUT_PASS27
+#define FABLE_RETAIL_PHYSICS_MESH_FILE_MAPS_PASS29
+#define FABLE_RETAIL_CPHYSICSMESH_CONTAINMENTVOLUME
+#define FABLE_RETAIL_C3DMESHVOLUME_SPHERETESTS
+#define FABLE_RETAIL_CVECTORMAP_UPPERBOUND
+#define FABLE_RETAIL_CARRAY
+#define FABLE_RETAIL_STLP_VECTOR
+#include "engine/CPhysicsMesh.h"
 
 typedef CVectorMap<CCharString, C3DMeshVolume, CKeyPairCompareLess<CCharString, C3DMeshVolume> > TVolumeMap;
-
-class CPhysicsMesh {
-public:
-    unsigned char _pad00[0x64];
-    TVolumeMap    ContainmentVolumes;                   // +0x64
-    float PeekRoughProportionOfSphereContained(const CCharString& name, const C3DVector& position, float radius) const;
-};
+extern template TVolumeMap::const_iterator TVolumeMap::LowerBound(const CCharString&) const;   // 0x00A6FC40, only called here
 
 float CPhysicsMesh::PeekRoughProportionOfSphereContained(const CCharString& name, const C3DVector& position, float radius) const
 {

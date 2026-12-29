@@ -1,0 +1,172 @@
+addr       parity           behav  name
+009a6b90   RELOCATION_MATCH PASS   DeleteData
+00a4b200   MATCH            PASS   TerminateProcess
+00a73ce0   MATCH            PASS   HasNavigationLineListInfo
+00ab6e40   RELOCATION_MATCH PASS   UpdateEvents
+00af3d90   WARN STANDIN_LEAF ?PeekEmitterEndTransform@CParticleSystem@NParticleEngine@@ABEABVCMatrix3x4@@XZ (catalog CVertexBufferWin32::DoSizeof; names another function)
+00af3d90   MATCH            PASS   DoSizeof
+00b2fac0   RELOCATION_MATCH PASS   GetOccludedFrames
+00b84470   RELOCATION_MATCH PASS   CEngineSubPrimitiveRenderer
+00bfbf40   RELOCATION_MATCH PASS   Resize
+00c09830   WARN STANDIN_LEAF ??_GCAudioParamBlock@@QAEPAXI@Z (catalog CVtable012b1e84::`scalar deleting destructor'; names another function)
+00c09830   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00c1afc0   MATCH            PASS   sub_00c1afc0
+00c3a9e0   WARN STANDIN_LEAF ?Read@CBufferedRangeReader@@QAEJPAXJ@Z (catalog CReaderBase_00c4b300::Read; names another function)
+00c3a9e0   RELOCATION_MATCH PASS   Read
+00c5d1f0   WARN STANDIN_LEAF ?sse2MixFade@SalMixerSSE2@@YAXPBFKPAJFF@Z (catalog ScaleAccumulate16Ramp; names another function)
+00c5d1f0   RELOCATION_MATCH PASS   ScaleAccumulate16Ramp
+00c8db60   MATCH            PASS   ilog2
+00c8e6e0   RELOCATION_MATCH PASS   _vorbis_pack_info
+00c91980   MATCH            PASS   max_curve
+00c954f0   MATCH            PASS   bitreverse
+00c9ed80   RELOCATION_MATCH PASS   mapping0_unpack
+00ca00e0   RELOCATION_MATCH PASS   res0_look
+00ca1e50   RELOCATION_MATCH PASS   vorbis_dBquant
+00ca2280   RELOCATION_MATCH PASS   fit_line
+00ca26c0   RELOCATION_MATCH PASS   floor1_fit
+00ca3a40   RELOCATION_MATCH PASS   cheby
+00cb2710   RELOCATION_MATCH PASS   CancelCompString
+00cb2d90   RELOCATION_MATCH PASS   SetSupportLevel
+012248b0   RELOCATION_MATCH PASS   sub_012248b0
+
+WINS: 25
+  009a6b90 RELOCATION_MATCH _unattributed::?DeleteData@?$CCountedPointer@VCDebugManager@@@@SIXPAX@Z
+  00a4b200 MATCH CASuspendableProcess::?TerminateProcess@CASuspendableProcess@@QAEXXZ
+  00a73ce0 MATCH _global::?HasNavigationLineListInfo@CPhysicsMesh@@QBE_NXZ
+  00ab6e40 RELOCATION_MATCH CJoystickDX::?UpdateEvents@CJoystickDX@@IAE_NXZ
+  00af3d90 MATCH DoSizeof::?PeekEmitterEndTransform@CParticleSystem@NParticleEngine@@ABEABVCMatrix3x4@@XZ
+  00b2fac0 RELOCATION_MATCH _global::?GetOccludedFrames@CEnginePrimitiveOcclusionManager@@QAEJAAVCEnginePrimitiveOcclusionInfo@@@Z
+  00b84470 RELOCATION_MATCH CEngineSubPrimitiveRenderer::??0CEngineSubPrimitiveRenderer@@QAE@XZ
+  00bfbf40 RELOCATION_MATCH CEdgeStipVertexArray<CFanBaseVertex>::?Resize@?$CEdgeStipVertexArray@UCFanBaseVertex@CPatchTesselationEdgeStrip@@@@QAE_NJPAVCMovableResource@@@Z
+  00c09830 RELOCATION_MATCH CVtable012b1e84::??_GCAudioParamBlock@@QAEPAXI@Z
+  00c1afc0 MATCH _gapscan::?IsFull@?$PKCStaticQueue@USFileRequest@@@@UAEJXZ
+  00c3a9e0 RELOCATION_MATCH CReaderBase_00c4b300::?Read@CBufferedRangeReader@@QAEJPAXJ@Z
+  00c5d1f0 RELOCATION_MATCH Row00c5d1f0::?sse2MixFade@SalMixerSSE2@@YAXPBFKPAJFF@Z
+  00c8db60 MATCH libvorbis::@ilog2@4
+  00c8e6e0 RELOCATION_MATCH libvorbis::@_vorbis_pack_info@8
+  00c91980 MATCH libvorbis::@max_curve@8
+  00c954f0 MATCH libvorbis::@bitreverse@4
+  00c9ed80 RELOCATION_MATCH _global::@mapping0_unpack@8
+  00ca00e0 RELOCATION_MATCH _global::@res0_look@8
+  00ca1e50 RELOCATION_MATCH libvorbis::@vorbis_dBquant@4
+  00ca2280 RELOCATION_MATCH _global::@fit_line@16
+  00ca26c0 RELOCATION_MATCH _global::@floor1_fit@16
+  00ca3a40 RELOCATION_MATCH libvorbis::@cheby@8
+  00cb2710 RELOCATION_MATCH _global::?CancelCompString@@YIXPAUHWND__@@_NH@Z
+  00cb2d90 RELOCATION_MATCH _global::?SetSupportLevel@@YIXK@Z
+  012248b0 RELOCATION_MATCH StaticInitialization::_$E1
+addr       parity           behav  name
+009a6ee0   RELOCATION_MATCH PASS   Reset
+00a54130   WARN STANDIN_LEAF ??1?$_List_base@V?$CIntelligentPointer@VC3DAnimation2@@@@V?$allocator@V?$CIntelligentPointer@VC3DAnimation2@@@@@std@@@std@@QAE@XZ (catalog std::list<T_00a54130>::~list; names another function)
+00a54130   RELOCATION_MATCH PASS   ~list
+00a76240   MATCH            PASS   operator=
+00ad5b50   RELOCATION_MATCH PASS   __insertion_sort
+00af3da0   WARN STANDIN_LEAF ?PeekEmitterInverseTransform@CParticleSystem@NParticleEngine@@ABEABVCMatrix3x4@@XZ (catalog CVertexBufferWin32::DoSizeof; names another function)
+00af3da0   MATCH            PASS   DoSizeof
+00b6c0d0   MATCH            PASS   erase
+00bf97a0   WARN RELOC_NAME: ?erase@?$vector@UCPaletteEntry@CEngineTexturePalette@@V?$allocator@UCPaletteEntry@CEngineTexturePalette@@@std@@@std@@QAEPAUCPaletteEntry@CEngineTexturePalette@@PAU34@0@Z -> 00bf9420 labelled 'CParticleMorphs::CParticleMorphs::CopyAndConstruct'
+00bf97a0   RELOCATION_MATCH PASS   resize
+00bfc040   RELOCATION_MATCH PASS   Resize
+00c0b900   RELOCATION_MATCH PASS   OperatorDelete_thunk_00c0b900
+00c36c70   RELOCATION_MATCH PASS   Lookup
+00c4bc00   MATCH            PASS   sub_00c4bc00
+00c5d530   WARN RELOC_NAME: ?sse2MixFade@SalMixerSSE2@@YAXPBFKPAJFF@Z -> 00c5d1f0 labelled 'ScaleAccumulate16Ramp'
+00c5d530   RELOCATION_MATCH PASS   MixFrameFade
+00c8e2e0   RELOCATION_MATCH PASS   _vorbis_unpack_books
+00c8ea70   RELOCATION_MATCH PASS   vorbis_commentheader_out
+00c942b0   RELOCATION_MATCH PASS   precomputed_couple_point
+00c9ec20   WARN STANDIN_LEAF @ilog@4 (catalog libvorbis::ilog2; names another function)
+00c9ec20   MATCH            PASS   ilog2
+00c9fe70   MATCH            PASS   ilog
+00ca1790   MATCH            PASS   ilog
+00ca2010   MATCH            PASS   render_line0
+00ca2480   RELOCATION_MATCH PASS   inspect_error
+00ca36e0   RELOCATION_MATCH PASS   floor0_map_lazy_init
+00ca4160   WARN RELOC_NAME: __alloca_probe -> 00bfea30 labelled '__chkstk'
+00ca4160   RELOCATION_MATCH PASS   vorbis_lpc_to_lsp
+00cb27f0   RELOCATION_MATCH PASS   InitCompStringData
+01224600   RELOCATION_MATCH PASS   sub_01224600
+01215e50   RELOCATION_MATCH PASS   Unwind@01215e50
+
+WINS: 25
+  009a6ee0 RELOCATION_MATCH CCountedPointer_009a6b90::?Reset@?$CCountedPointer@VCDebugManager@@@@QAEXPAVCDebugManager@@@Z
+  00a54130 RELOCATION_MATCH std::??1?$_List_base@V?$CIntelligentPointer@VC3DAnimation2@@@@V?$allocator@V?$CIntelligentPointer@VC3DAnimation2@@@@@std@@@std@@QAE@XZ
+  00a76240 MATCH CNavBlockedQuadTreeNode::??4CNavBlockedQuadTreeNode@@QAEABV0@ABV0@@Z
+  00ad5b50 RELOCATION_MATCH std::??$__insertion_sort@PAVCGroup@COptimisedVertex@QuadricOptimiserInternals@@P6I_NABV123@0@Z@std@@YIXPAVCGroup@COptimisedVertex@QuadricOptimiserInternals@@0P6I_NABV123@1@Z@Z
+  00af3da0 MATCH DoSizeof::?PeekEmitterInverseTransform@CParticleSystem@NParticleEngine@@ABEABVCMatrix3x4@@XZ
+  00b6c0d0 MATCH CRetailVector_pod8::?erase@?$vector@UCSubPatchSorterEntry@CEngineLandscapeRenderer@@V?$allocator@UCSubPatchSorterEntry@CEngineLandscapeRenderer@@@std@@@std@@QAEPAUCSubPatchSorterEntry@CEngineLandscapeRenderer@@PAU34@0@Z
+  00bf97a0 RELOCATION_MATCH std::vector::?resize@?$vector@UCPaletteEntry@CEngineTexturePalette@@V?$allocator@UCPaletteEntry@CEngineTexturePalette@@@std@@@std@@QAEXI@Z
+  00bfc040 RELOCATION_MATCH CEdgeStipVertexArray<CWaterVertex>::?Resize@?$CEdgeStipVertexArray@UCWaterVertex@CPatchTesselationEdgeStrip@@@@QAE_NJPAVCMovableResource@@@Z
+  00c0b900 RELOCATION_MATCH _global::?FreeData@CString@@SIXPAUCStringData@@@Z
+  00c36c70 RELOCATION_MATCH CAmbientScene::?Lookup@CAmbientScene@@QAEPAUCSequenceItem@@K@Z
+  00c4bc00 MATCH _gapscan::?GetCount@?$PKCStaticQueue@K@@UAEKXZ
+  00c5d530 RELOCATION_MATCH CSalMixerLimiterSSE2::?MixFrameFade@CSalMixerLimiterSSE2@@UAEXPBFPAHGF@Z
+  00c8e2e0 RELOCATION_MATCH libvorbis::@_vorbis_unpack_books@8
+  00c8ea70 RELOCATION_MATCH libvorbis::@vorbis_commentheader_out@8
+  00c942b0 RELOCATION_MATCH libvorbis::@precomputed_couple_point@20
+  00c9ec20 MATCH libvorbis::@ilog@4
+  00c9fe70 MATCH libvorbis::@ilog@4
+  00ca1790 MATCH libvorbis::@ilog@4
+  00ca2010 MATCH libvorbis::@render_line0@20
+  00ca2480 RELOCATION_MATCH libvorbis::@inspect_error@28
+  00ca36e0 RELOCATION_MATCH libvorbis::@floor0_map_lazy_init@12
+  00ca4160 RELOCATION_MATCH _global::@vorbis_lpc_to_lsp@12
+  00cb27f0 RELOCATION_MATCH _global::?InitCompStringData@@YIXXZ
+  01224600 RELOCATION_MATCH StaticInitialization::_$E1
+  01215e50 RELOCATION_MATCH _global::Unwind@01215e50
+addr       parity           behav  name
+009b7870   RELOCATION_MATCH PASS   __copy_backward
+00a544c0   RELOCATION_MATCH PASS   ~list<CIntelligentPointer<C3DAnimation2>>
+00a98620   WARN STANDIN_LEAF ?resize@?$vector@V?$CCountedPointer@VC3DGroup2@@@@V?$allocator@V?$CCountedPointer@VC3DGroup2@@@@@std@@@std@@QAEXI@Z (catalog std::vector<EWeaponClass,std::allocator<EWeaponClass>_>::_Umove<EWeaponClass*>; names another function)
+00a98620   RELOCATION_MATCH PASS   _Umove<EWeaponClass*>
+00ae9f40   RELOCATION_MATCH PASS   CParticleEmitter>>>
+00af5890   RELOCATION_MATCH PASS   Clear
+00b6cc90   RELOCATION_MATCH PASS   resize
+00bfbe40   RELOCATION_MATCH PASS   Resize
+00c04f90   MATCH            PASS   set_data_type
+00c1afb0   MATCH            PASS   sub_00c1afb0
+00c3a7d0   WARN STANDIN_LEAF ?ApplyGainToFrame@CInterpolatedFloat@@QAEXAAVCCodaFrame@@K@Z (catalog CRampedParam::ApplyGainToFrame; names another function)
+00c3a7d0   RELOCATION_MATCH PASS   ApplyGainToFrame
+00c4bc10   MATCH            PASS   sub_00c4bc10
+00c6ac90   WARN STANDIN_LEAF ?MixSourceMonoFade@CSalBaseReverb@@QAEXPBFGF@Z (catalog CSoundMixer::MixBlockRamped; names another function)
+00c6ac90   RELOCATION_MATCH PASS   MixBlockRamped
+00c8e580   RELOCATION_MATCH PASS   vorbis_synthesis_headerin
+00c918c0   MATCH            PASS   min_curve
+00c94ae0   RELOCATION_MATCH PASS   _vp_couple
+00c9ec40   RELOCATION_MATCH PASS   mapping0_pack
+00c9fea0   RELOCATION_MATCH PASS   res0_pack
+00ca1e00   MATCH            PASS   render_point
+00ca20a0   RELOCATION_MATCH PASS   accumulate_fit
+00ca26a0   MATCH            PASS   post_Y
+00ca39c0   RELOCATION_MATCH PASS   floor0_inverse2
+00cb26b0   RELOCATION_MATCH PASS   SendControlKeys
+00cb2820   RELOCATION_MATCH PASS   DrawCaret
+01224830   RELOCATION_MATCH PASS   sub_01224830
+01215ef0   RELOCATION_MATCH PASS   Unwind@01215ef0
+
+WINS: 25
+  009b7870 RELOCATION_MATCH _global::??$__copy_backward@PAU?$pair@KVCDefClassInfo@CDefinitionManager@@@std@@PAU12@H@std@@YIPAU?$pair@KVCDefClassInfo@CDefinitionManager@@@0@PAU10@00ABUrandom_access_iterator_tag@0@PAH@Z
+  00a544c0 RELOCATION_MATCH std::??1?$list@V?$CIntelligentPointer@VC3DAnimation2@@@@V?$allocator@V?$CIntelligentPointer@VC3DAnimation2@@@@@std@@@std@@QAE@XZ
+  00a98620 RELOCATION_MATCH vector<EWeaponClass::?resize@?$vector@V?$CCountedPointer@VC3DGroup2@@@@V?$allocator@V?$CCountedPointer@VC3DGroup2@@@@@std@@@std@@QAEXI@Z
+  00ae9f40 RELOCATION_MATCH std::??$__unguarded_partition@PAU?$pair@JV?$CCountedPointer@VCParticleEmitter@NParticleEngine@@@@@std@@U12@V?$CKeyPairCompareLess@JV?$CCountedPointer@VCParticleEmitter@NParticleEngine@@@@@@@std@@YIPAU?$pair@JV?$CCountedPointer@VCParticleEmitter@NParticleEngine@@@@@0@PAU10@0U10@V?$CKeyPairCompareLess@JV?$CCountedPointer@VCParticleEmitter@NParticleEngine@@@@@@@Z
+  00af5890 RELOCATION_MATCH _global::?Clear@CParticleSystem@NParticleEngine@@QAEXXZ
+  00b6cc90 RELOCATION_MATCH std::vector::?resize@?$vector@UCSubPatchSorterEntry@CEngineLandscapeRenderer@@V?$allocator@UCSubPatchSorterEntry@CEngineLandscapeRenderer@@@std@@@std@@QAEXI@Z
+  00bfbe40 RELOCATION_MATCH CEdgeStipVertexArray<CVertex>::?Resize@?$CEdgeStipVertexArray@UCVertex@CPatchTesselationEdgeStrip@@@@QAE_NJPAVCMovableResource@@@Z
+  00c04f90 MATCH _global::_set_data_type
+  00c1afb0 MATCH _gapscan::?GetCount@?$PKCStaticQueue@USFileRequest@@@@UAEKXZ
+  00c3a7d0 RELOCATION_MATCH CRampedParam::?ApplyGainToFrame@CInterpolatedFloat@@QAEXAAVCCodaFrame@@K@Z
+  00c4bc10 MATCH _gapscan::?IsFull@?$PKCStaticQueue@K@@UAEJXZ
+  00c6ac90 RELOCATION_MATCH CSoundMixer::?MixSourceMonoFade@CSalBaseReverb@@QAEXPBFGF@Z
+  00c8e580 RELOCATION_MATCH libvorbis::@vorbis_synthesis_headerin@12
+  00c918c0 MATCH libvorbis::@min_curve@8
+  00c94ae0 RELOCATION_MATCH libvorbis::@_vp_couple@40
+  00c9ec40 RELOCATION_MATCH _global::@mapping0_pack@12
+  00c9fea0 RELOCATION_MATCH _global::@res0_pack@8
+  00ca1e00 MATCH libvorbis::@render_point@20
+  00ca20a0 RELOCATION_MATCH libvorbis::@accumulate_fit@28
+  00ca26a0 MATCH libvorbis::@post_Y@12
+  00ca39c0 RELOCATION_MATCH libvorbis::@floor0_inverse2@16
+  00cb26b0 RELOCATION_MATCH _global::?SendControlKeys@@YIXII@Z
+  00cb2820 RELOCATION_MATCH _global::?DrawCaret@@YIXKKK@Z
+  01224830 RELOCATION_MATCH StaticInitialization::_$E1
+  01215ef0 RELOCATION_MATCH _global::Unwind@01215ef0

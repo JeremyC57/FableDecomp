@@ -1,47 +1,26 @@
-// Behaviour test for 0x00AD5B50 std::__insertion_sort over (long, long) pairs with a function-pointer comparator.
+// Behaviour test for 0x00AD5B50 std::__insertion_sort over COptimisedVertex::CGroup with a compare function, linked with the row object.
 #include <cstdio>
-
-struct SKeyPair8 { long first; long second; };
-typedef bool (*PFNKeyPairLess)(const SKeyPair8& a, const SKeyPair8& b);
-
-static bool KeyLess(const SKeyPair8& a, const SKeyPair8& b) { return a.first < b.first; }
-
-static int g_linearCalls = 0;
-
-// STLport __linear_insert (the out-of-line callee 0x00AD4880)
-static void __linear_insert(SKeyPair8* first, SKeyPair8* last, SKeyPair8 value, PFNKeyPairLess comp)
+namespace QuadricOptimiserInternals { class COptimisedVertex { public: class CGroup { public: long A, B; }; }; }
+typedef QuadricOptimiserInternals::COptimisedVertex::CGroup CGroup; typedef bool (__fastcall* TCompare)(const CGroup&, const CGroup&);
+static CGroup g[6]; static int g_calls = 0; static bool g_ok = true; static bool __fastcall Less(const CGroup& a, const CGroup& b) { return a.A < b.A; }
+namespace std {
+template <class I, class T, class C> void __fastcall __linear_insert(I first, I last, T value, C compare);
+template <class I, class C> void __fastcall __insertion_sort(I first, I last, C compare);                        // the row
+template <> void __fastcall __linear_insert(CGroup* first, CGroup* last, CGroup value, TCompare compare)         // stub: 0x00AD4880
 {
-    ++g_linearCalls;
-    if (comp(value, *first)) {
-        for (SKeyPair8* p = last; p != first; --p) *p = *(p - 1);
-        *first = value;
-    } else {
-        SKeyPair8* next = last - 1;
-        while (comp(value, *next)) { *last = *next; last = next; --next; }
-        *last = value;
-    }
+    g_ok &= first == g + 1 && last == g + 2 + g_calls && value.A == last->A && value.B == last->B; ++g_calls;
+    for (; last > first && compare(value, last[-1]); --last) *last = last[-1]; *last = value;
 }
-
-static void __insertion_sort(SKeyPair8* first, SKeyPair8* last, PFNKeyPairLess comp)
-{
-    if (first == last)
-        return;
-    for (SKeyPair8* i = first + 1; i != last; ++i)
-        __linear_insert(first, i, *i, comp);
+template void __fastcall __insertion_sort(CGroup*, CGroup*, TCompare);
 }
 
 int main()
 {
-    SKeyPair8 a[7] = { {5,50}, {3,30}, {9,90}, {1,10}, {3,31}, {7,70}, {0,0} };
-    __insertion_sort(a, a + 7, KeyLess);
-    long keys[7] = { 0, 1, 3, 3, 5, 7, 9 };
-    for (int k = 0; k < 7; ++k)
-        if (a[k].first != keys[k]) { std::printf("00ad5b50_TEST FAIL\n"); return 1; }
-    if (a[2].second != 30 || a[3].second != 31 || g_linearCalls != 6) { std::printf("00ad5b50_TEST FAIL\n"); return 1; }
-    g_linearCalls = 0;
-    __insertion_sort(a, a, KeyLess);          // empty range
-    __insertion_sort(a, a + 1, KeyLess);      // one element: no insert calls
-    if (g_linearCalls != 0) { std::printf("00ad5b50_TEST FAIL\n"); return 1; }
-    std::printf("00ad5b50_TEST PASS\n");
-    return 0;
+    static const long key[6] = { 9, 5, 2, 7, 1, 0 }; int i; for (i = 0; i < 6; ++i) { g[i].A = key[i]; g[i].B = 10 * key[i]; }
+    std::__insertion_sort(g + 1, g + 5, (TCompare)Less);
+    static const long want[6] = { 9, 1, 2, 5, 7, 0 }; bool ok = g_calls == 3 && g_ok;
+    for (i = 0; i < 6; ++i) ok &= g[i].A == want[i] && g[i].B == 10 * want[i];
+    std::__insertion_sort(g, g, (TCompare)Less); ok &= g_calls == 3; std::__insertion_sort(g, g + 1, (TCompare)Less); ok &= g_calls == 3;
+    std::printf(ok ? "00ad5b50_TEST PASS\n" : "00ad5b50_TEST FAIL\n");
+    return ok ? 0 : 1;
 }

@@ -4,28 +4,20 @@
 // Shape: the flag byte stored between the pushes, `test eax,eax ; setne al`, `ret 4`.
 // Name fix + port (MC2, 2026-12-18): the callback was the placeholder EnumJoysticksCallback_00ab6b10 over a local CJoystickDX model; it is
 //   the PDB CJoystickDX::EnumAndInit (row 0x00AB6B10), and the row now uses engine/CJoystickDX.h (opt-in FABLE_RETAIL_CJOYSTICKDX_ENUMANDINIT,
-//   which declares this override and the callback). CInputManagerDX has no shared header: modelled here up to DInput (+0x80). Same bytes.
+//   which declares this override and the callback). InputManagerDX is engine/CInputManagerDX.h, DInput (+0x80) read through
+//   its inline GetDInput(); EnumDevices is declared by engine/DirectInputDevice8.h. Same bytes.
 // Leaf: ?SetExclusiveMode@CJoystickDX@@UAE_N_N@Z
 #include "fable_compiler.h"
 #define FABLE_RETAIL_CJOYSTICKDX
 #define FABLE_RETAIL_CJOYSTICKDX_UPDATEEVENTS
 #define FABLE_RETAIL_CJOYSTICKDX_ENUMANDINIT
+#define FABLE_RETAIL_DIRECTINPUTDEVICE8_WITHOUT_DEVICE
+#define FABLE_RETAIL_DIRECTINPUT8_ENUMDEVICES
 #include "engine/CJoystickDX.h"
-struct _GUID;
-struct IUnknown;
+#include "engine/DirectInputDevice8.h"
+#include "engine/CInputManagerDX.h"
 #define DI8DEVCLASS_GAMECTRL 4
 #define DIEDFL_ATTACHEDONLY  0x00000001
-struct IDirectInput8W {
-    virtual long __stdcall QueryInterface(const _GUID& riid, void** object);                       // slot 0
-    virtual unsigned long __stdcall AddRef();                                                     // slot 1
-    virtual unsigned long __stdcall Release();                                                    // slot 2
-    virtual long __stdcall CreateDevice(const _GUID& guid, IDirectInputDevice8W** device, IUnknown* outer);   // slot 3
-    virtual long __stdcall EnumDevices(unsigned long devClass, void* callback, void* ref, unsigned long flags);   // slot 4 (+0x10)
-};
-class CInputManagerDX { public:
-    unsigned char   _pad00[0x80];
-    IDirectInput8W* DInput;                                // +0x80 (Ego_r.pdb +0x90)
-};
 
 bool CJoystickDX::SetExclusiveMode(bool exclusive)
 {
@@ -35,6 +27,6 @@ bool CJoystickDX::SetExclusiveMode(bool exclusive)
         DJoystick = 0;
     }
     ExclusiveMode = true;
-    InputManagerDX->DInput->EnumDevices(DI8DEVCLASS_GAMECTRL, (void*)EnumAndInit, this, DIEDFL_ATTACHEDONLY);
+    InputManagerDX->GetDInput()->EnumDevices(DI8DEVCLASS_GAMECTRL, EnumAndInit, this, DIEDFL_ATTACHEDONLY);
     return DJoystick != 0 ? true : false;
 }

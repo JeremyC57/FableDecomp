@@ -478,8 +478,14 @@ CVectorMap<ETCInterfaceType,CTCBase*,CKeyPairCompareLess<ETCInterfaceType,CTCBas
 template<class K,class V,class CompareType>
 typename CVectorMap<K,V,CompareType>::const_iterator CVectorMap<K,V,CompareType>::UpperBound(const K& key) const
 {
+#ifdef FABLE_RETAIL_CVECTORMAP_CONST_UPPERBOUND_COUNT_FIRST
+    // Opt-in (row 0x00A6FCB0): the count taken before `first`, as FABLE_RETAIL_CVECTORMAP_CONST_LOWERBOUND_COUNT_FIRST above.
+    long count=this->size();
+    const_iterator first=this->begin();
+#else
     const_iterator first=this->begin();
     long count=this->end()-first;
+#endif
     while(count>0) {
         long half=count/2;
         const_iterator middle=first+half;

@@ -6,34 +6,10 @@
 #ifndef _MSC_VER
 #define __fastcall
 #endif
+#define FABLE_RETAIL_LIBPK_DECODER_FACTORY_PASS23
+#include <stddef.h>
+#include "libpk/OggVorbisNativeTypes.h"
 typedef void vorbis_info_mapping;
-typedef struct vorbis_info{
-  int version;
-  int channels;
-  long rate;
-
-  /* The below bitrate declarations are *hints*.
-     Combinations of the three values carry the following implications:
-     
-     all three set to the same value: 
-       implies a fixed rate bitstream
-     only nominal set: 
-       implies a VBR stream that averages the nominal bitrate.  No hard 
-       upper/lower limit
-     upper and or lower set: 
-       implies a VBR bitstream that obeys the bitrate limits. nominal 
-       may also be set to give a nominal rate.
-     none set:
-       the coder does not care to speculate.
-  */
-
-  long bitrate_upper;
-  long bitrate_nominal;
-  long bitrate_lower;
-  long bitrate_window;
-
-  void *codec_setup;
-} vorbis_info;
 typedef struct vorbis_info_mapping0{
   int   submaps;  /* <= 16 */
   int   chmuxlist[256];   /* up to 256 channels in a Vorbis stream */
@@ -46,22 +22,13 @@ typedef struct vorbis_info_mapping0{
   int   coupling_ang[256];
 
 } vorbis_info_mapping0;
-typedef struct {
-  long endbyte;
-  int  endbit;
-
-  unsigned char *buffer;
-  unsigned char *ptr;
-  long storage;
-} oggpack_buffer;
 extern "C" void __fastcall oggpack_write(oggpack_buffer*,unsigned long,int);
-// Fidelity: Anonymous C++ scope preserves the original C file-local helper identity.
-// The residue translation unit has a different function also named ilog.
+// 0x00C9EC20 @ilog@4: the file static of mapping0.c (C linkage; the residue file has another function with this name).
 #ifdef _MSC_VER
 #pragma auto_inline(off)
 #endif
-namespace {
-int __fastcall ilog(unsigned int v){
+extern "C" {
+static int ilog(unsigned int v){
   int ret=0;
   if(v)--v;
   while(v){

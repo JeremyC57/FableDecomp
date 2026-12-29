@@ -1,27 +1,23 @@
-// Behaviour test for 0x00C5D1F0 ScaleAccumulate16Ramp (see src/00c5d1f0.cpp): portable model of the SSE2 kernel --
-// dst += (src * gain) >> 16 (signed high word) << 1 per lane, gains start at initial + lane*step and grow by 8*step (saturating).
+// Behaviour test for 0x00C5D1F0 SalMixerSSE2::sse2MixFade, reached through the one caller in its file (sixteen blocks), linked with the row object.
 #include <cstdio>
-static void Ramp(const short* src, unsigned long count, long* dst, short initial, short step)
+namespace SalMixerSSE2 { void __stdcall MixBlock16(const short* src, long* dst, short initial, short step); }   // calls the row
+static __declspec(align(16)) short src[16 * 8 + 8]; static __declspec(align(16)) long dst[16 * 8 + 8];
+static int High(int product) { int h = product / 65536; return product < 0 && product % 65536 ? h - 1 : h; }                 // the high word of the product
+static short Sat(int v) { return (short)(v > 32767 ? 32767 : v < -32768 ? -32768 : v); }                                  // paddsw
+static bool Run(int initial, int step)
 {
-    int gains[8];
-    for (int i = 0; i < 8; ++i) gains[i] = (short)(initial + i * step);
-    for (unsigned long block = 0; block < count; ++block)
-        for (int lane = 0; lane < 8; ++lane) {
-            int product = (int)src[block * 8 + lane] * gains[lane];
-            int high = product >> 16;
-            dst[block * 8 + lane] += high * 2;
-            int next = gains[lane] + (short)(step * 8);
-            gains[lane] = next > 32767 ? 32767 : (next < -32768 ? -32768 : next);
-        }
+    int i, gain[8]; bool ok = true;
+    for (i = 0; i < 8; ++i) gain[i] = (short)(initial + i * step);
+    for (i = 0; i < 136; ++i) { src[i] = (short)(i * 509 - 31000); dst[i] = 1000 - i; }
+    SalMixerSSE2::MixBlock16(src, dst, (short)initial, (short)step);
+    for (i = 0; i < 128; ++i) { ok &= dst[i] == 1000 - i + 2 * High(src[i] * gain[i & 7]); gain[i & 7] = Sat(gain[i & 7] + (short)(step * 8)); }
+    for (; i < 136; ++i) ok &= dst[i] == 1000 - i;                            // sixteen blocks, not one more
+    return ok;
 }
+
 int main()
 {
-    short src[16]; long dst[16];
-    for (int i = 0; i < 16; ++i) { src[i] = 16384; dst[i] = 1; }
-    Ramp(src, 2, dst, 16384, 0);
-    if (dst[0] != 1 + 8192 || dst[15] != 1 + 8192) { std::printf("00c5d1f0_TEST FAIL\n"); return 1; }
-    for (int i = 0; i < 16; ++i) dst[i] = 0;
-    Ramp(src, 1, dst, 0, 4096);
-    if (dst[0] != 0 || dst[1] != 2048 || dst[7] != 14336) { std::printf("00c5d1f0_TEST FAIL\n"); return 1; }
-    std::printf("00c5d1f0_TEST PASS\n"); return 0;
+    bool ok = Run(16384, 0) && Run(0, 100) && Run(20000, -200) && Run(32000, 90) && Run(-20000, 150);   // the fourth one saturates
+    std::printf(ok ? "00c5d1f0_TEST PASS\n" : "00c5d1f0_TEST FAIL\n");
+    return ok ? 0 : 1;
 }

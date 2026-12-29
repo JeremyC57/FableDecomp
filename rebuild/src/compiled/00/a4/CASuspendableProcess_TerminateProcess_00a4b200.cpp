@@ -1,17 +1,12 @@
-// Leaf: ?CASuspendableProcess_TerminateProcess@@YIXPAVCASuspendableProcess@@@Z
-#include "engine/CASuspendableProcess.h"  // retyped onto the PDB layout; byte parity re-verified
+// CASuspendableProcess::TerminateProcess() -- ask the process to stop and run it until it has stopped
+// Leaf: ?TerminateProcess@CASuspendableProcess@@QAEXXZ
+// Retail: Fable.exe (TLC, VC7.1) function @ 0x00A4B200. Callee: the virtual RunSuspendableProcess (slot 1).
+#define FABLE_RETAIL_SUSPENDABLE_PROCESS
+#include "engine/CASuspendableProcess.h"
 
-struct CASuspendableProcessVTable {
-    void (__fastcall *Slot0)(CASuspendableProcess* process);
-    void (__fastcall *Pump)(CASuspendableProcess* process);
-};
-
-void __fastcall CASuspendableProcess_TerminateProcess(CASuspendableProcess* process)
+void CASuspendableProcess::TerminateProcess()
 {
-    process->StopRunning = true;
-    while (process->Running) {
-        CASuspendableProcessVTable* vtable =
-            (CASuspendableProcessVTable*)process->__vftable;
-        vtable->Pump(process);
-    }
+    StopRunning = true;
+    while (Running)
+        RunSuspendableProcess();
 }

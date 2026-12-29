@@ -2,7 +2,7 @@
 // Vendor-proof: libvorbis-1.0.1(lib/info.c) @vorbis_synthesis_headerin@12 -- 347 bytes verified against Fable.exe 0x00C8E580
 // Leaf: @vorbis_synthesis_headerin@12
 // Flags: /Gr /GS
-// Grades: 1 (RELOCATION_MATCH; the four info.c statics as same-TU noinline bodies, the two callee-pop ones `__stdcall`)
+// Grades: 1 (RELOCATION_MATCH; the four info.c statics as same-TU noinline bodies, /Gr)
 // Retail: Fable.exe (TLC, VC7.1) @ 0x00C8E580, 347 bytes, LTCG __fastcall (vi in ecx, vc in edx, op on the stack, `ret 4`), /GS.
 // Library: libpk's statically linked Xiph libvorbis ("Xiph.Org libVorbis I 20030909", 1.0.1 info.c). No PDB/RTTI: the
 //   libvorbis API name (the catalog label "CreatureHitNotification_Construct" is propagated). Evidence: the body is info.c's
@@ -14,38 +14,18 @@
 // Shape: the statics are TU-local `static __declspec(noinline)` bodies (info.c 1.0.1) so VC7.1 gives them retail's private
 //   register conventions; their own callees (vorbis_info_clear 0x00C8DFB0, vorbis_comment_clear 0x00C8DEF0,
 //   vorbis_staticbook_unpack 0x00C95EE0, the _floor_P / _residue_P / _mapping_P tables, MSVCR71 calloc) are declarations.
+#define FABLE_RETAIL_LIBPK_DECODER_FACTORY_PASS23
+#include <stddef.h>
+#include "libpk/OggVorbisNativeTypes.h"
 extern "C" {
-typedef struct {
-    long           endbyte;
-    int            endbit;
-    unsigned char* buffer;
-    unsigned char* ptr;
-    long           storage;
-} oggpack_buffer;
 typedef struct {
     unsigned char* packet;
     long           bytes;
     long           b_o_s;
     long           e_o_s;
-    __int64        granulepos;
-    __int64        packetno;
+    ogg_int64_t    granulepos;
+    ogg_int64_t    packetno;
 } ogg_packet;
-typedef struct vorbis_info {
-    int   version;
-    int   channels;
-    long  rate;
-    long  bitrate_upper;
-    long  bitrate_nominal;
-    long  bitrate_lower;
-    long  bitrate_window;
-    void* codec_setup;
-} vorbis_info;
-typedef struct vorbis_comment {
-    char** user_comments;
-    int*   comment_lengths;
-    int    comments;
-    char*  vendor;
-} vorbis_comment;
 typedef struct static_codebook static_codebook;
 typedef void vorbis_info_floor;
 typedef void vorbis_info_residue;
@@ -149,7 +129,7 @@ static __declspec(noinline) int _vorbis_unpack_info(vorbis_info* vi, oggpack_buf
     return (OV_EBADHEADER);
 }
 
-static __declspec(noinline) int __stdcall _vorbis_unpack_comment(vorbis_comment* vc, oggpack_buffer* opb)   // 0x00C8E200
+static __declspec(noinline) int _vorbis_unpack_comment(vorbis_comment* vc, oggpack_buffer* opb)   // 0x00C8E200
 {
     int i;
     int vendorlen = oggpack_read(opb, 32);
@@ -176,7 +156,7 @@ static __declspec(noinline) int __stdcall _vorbis_unpack_comment(vorbis_comment*
     return (OV_EBADHEADER);
 }
 
-static __declspec(noinline) int __stdcall _vorbis_unpack_books(vorbis_info* vi, oggpack_buffer* opb)   // 0x00C8E2E0
+static __declspec(noinline) int _vorbis_unpack_books(vorbis_info* vi, oggpack_buffer* opb)   // 0x00C8E2E0
 {
     codec_setup_info* ci = (codec_setup_info*)vi->codec_setup;
     int i;

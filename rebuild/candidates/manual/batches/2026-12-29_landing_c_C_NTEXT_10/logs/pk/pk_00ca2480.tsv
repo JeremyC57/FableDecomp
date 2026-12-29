@@ -1,0 +1,3 @@
+# leaf @inspect_error@28  source_a=yes  
+EQ	EQ	00ca1e50	a	static	43	43	y	y	@vorbis_dBquant@4
+NOADDR	NOADDR	-	-	strong	46	-	n	n	_vorbis_floor1_inspect_caller

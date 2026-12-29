@@ -1,68 +1,32 @@
-// Behaviour test for 009b7870: __copy_backward over pair<unsigned long, CDefinitionManager::CDefClassInfo> -- an
-// overlapping shift right by two (the vector-insert use) assigns every element from the back and returns the new start.
+// Behaviour test for 0x009B7870 std::__copy_backward over pair<unsigned long, CDefinitionManager::CDefClassInfo> (24 bytes), linked with the row object.
 #include <cstdio>
 #include <cstring>
-
-static int g_stringAssigns = 0;
-static int g_arrayAssigns = 0;
-class CCharString {
-public:
-    const char* PStringData;
-    const CCharString& operator=(const CCharString& other) { PStringData = other.PStringData; ++g_stringAssigns; return *this; }
-};
-template <class T> class CArray {
-public:
-    T* Start;
-    T* Finish;
-    T* EndOfStorage;
-    CArray& operator=(const CArray& other) { Start = other.Start; Finish = other.Finish; EndOfStorage = other.EndOfStorage; ++g_arrayAssigns; return *this; }
-};
-typedef void* (*TDefAllocFunc)();
-namespace CDefinitionManager {
-class CDefClassInfo { public:
-    CCharString           Name;
-    TDefAllocFunc         AllocFunc;
-    CArray<unsigned long> GlobalIndices;
-};
-}
-struct PairULongDefClassInfo {
-    unsigned long                     first;
-    CDefinitionManager::CDefClassInfo second;
-};
+// The two assignments that the row calls are stubs: they copy the words of their member and count.
+class CCharString { public: void* P; const CCharString& operator=(const CCharString& other); };
+static int g_names = 0, g_arrays = 0;
+const CCharString& CCharString::operator=(const CCharString& other) { ++g_names; P = other.P; return *this; }
+class CDefinitionManager { public: class CDefClassInfo; };
+namespace std {
 struct random_access_iterator_tag { };
-
-PairULongDefClassInfo* __copy_backward(PairULongDefClassInfo* first, PairULongDefClassInfo* last,
-                                        PairULongDefClassInfo* result, const random_access_iterator_tag&, long*)
-{
-    for (long n = long(last - first); n > 0; --n)
-        *--result = *--last;
-    return result;
+template <class T> class allocator;
+template <class T, class A = allocator<T> > class vector { public: T* Start; T* Finish; T* EndOfStorage; vector& operator=(const vector& other); };
+template <class T, class A> vector<T, A>& vector<T, A>::operator=(const vector& other) { ++g_arrays; Start = other.Start; Finish = other.Finish; EndOfStorage = other.EndOfStorage; return *this; }
+template class vector<unsigned long>;
+template <class A, class B> struct pair;
+template <class I, class O, class D> O __fastcall __copy_backward(I first, I last, O result, const random_access_iterator_tag&, D*);   // the row
 }
+typedef std::pair<unsigned long, CDefinitionManager::CDefClassInfo> TPair;
 
-static const char* const g_names[6] = { "A", "B", "C", "D", "E", "F" };
-static unsigned long g_slots[6];
 int main()
 {
-    PairULongDefClassInfo v[6];
-    for (int i = 0; i < 6; ++i) {
-        v[i].first = 100 + i;
-        v[i].second.Name.PStringData = g_names[i];
-        v[i].second.AllocFunc = 0;
-        v[i].second.GlobalIndices.Start = &g_slots[i];
-        v[i].second.GlobalIndices.Finish = &g_slots[i];
-        v[i].second.GlobalIndices.EndOfStorage = &g_slots[i];
-    }
-    random_access_iterator_tag tag;
-    PairULongDefClassInfo* r = __copy_backward(v, v + 4, v + 6, tag, (long*)0);   // [0,4) -> [2,6)
-    if (r != v + 2 || g_stringAssigns != 4 || g_arrayAssigns != 4) { std::printf("009b7870_TEST FAIL\n"); return 1; }
-    static const unsigned long want[6] = { 100, 101, 100, 101, 102, 103 };
-    for (int i = 0; i < 6; ++i) {
-        int src = (i < 2) ? i : i - 2;
-        if (v[i].first != want[i] || std::strcmp(v[i].second.Name.PStringData, g_names[src]) != 0 ||
-            v[i].second.GlobalIndices.Start != &g_slots[src]) { std::printf("009b7870_TEST FAIL\n"); return 1; }
-    }
-    PairULongDefClassInfo* e = __copy_backward(v, v, v + 3, tag, (long*)0);           // empty range: result unchanged
-    if (e != v + 3 || g_stringAssigns != 4) { std::printf("009b7870_TEST FAIL\n"); return 1; }
-    std::printf("009b7870_TEST PASS\n");
-    return 0;
+    unsigned long e[7][6]; int i, k; bool ok = true;
+    for (i = 0; i < 7; ++i) for (k = 0; k < 6; ++k) e[i][k] = 100 * i + k;
+    TPair* end = std::__copy_backward((TPair*)e[1], (TPair*)e[5], (TPair*)e[7], std::random_access_iterator_tag(), (int*)0);   // overlaps, moves up by two
+    ok &= (void*)end == e[3] && g_names == 4 && g_arrays == 4;
+    for (i = 3; i < 7; ++i) for (k = 0; k < 6; ++k) ok &= e[i][k] == (unsigned long)(100 * (i - 2) + k);
+    for (i = 0; i < 3; ++i) for (k = 0; k < 6; ++k) ok &= e[i][k] == (unsigned long)(100 * i + k);
+    end = std::__copy_backward((TPair*)e[1], (TPair*)e[1], (TPair*)e[2], std::random_access_iterator_tag(), (int*)0);
+    ok &= (void*)end == e[2] && g_names == 4;
+    std::printf(ok ? "009b7870_TEST PASS\n" : "009b7870_TEST FAIL\n");
+    return ok ? 0 : 1;
 }

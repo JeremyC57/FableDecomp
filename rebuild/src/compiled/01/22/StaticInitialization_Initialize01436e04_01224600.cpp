@@ -1,9 +1,11 @@
-// StaticInitialization::Initialize_01436e04() -- Initialize the scaled cosine threshold.
+// dynamic initializer for float g_CUnprovenCosThreshold_01436e04 @ 0x01436E04 = (float)(cos(0.47123894) * 13000)
 // Leaf: _$E1
-// Identity: descriptive global and initializer names, original identity unproven. Own body computes intrinsic cosine of double012a1140 then multiplies float012a1138 and stores float01436e04. Only middle result has an observed reader00b61de1; other two are unreferenced outside initialization.
-// Layout: scalar globals only; exact double angle0.4712389409542084 and float scale13000.0 observed in own read-only data. No owner class or shared header.
+// Retail: Fable.exe (TLC, VC7.1) function @ 0x01224600, 21 bytes: fld qword ptr [0x12a1140] ; fcos ; fmul dword ptr [0x12a1138] ; fstp ; ret.
+// Names: the value is that of CLOUD_MAX_XY_DIAMETER (0x01224830). No other place in Fable.exe holds the address of this float; its name is descriptive.
 #include <math.h>
 #ifdef _MSC_VER
 #pragma intrinsic(cos)
 #endif
-extern const double g_CUnprovenAngle_012a1140;extern const float g_CUnprovenScale_012a1138;float g_CUnprovenCosThreshold_01436e04=(float)(cos(g_CUnprovenAngle_012a1140)*g_CUnprovenScale_012a1138);
+
+static const float CLOUD_LOW_ANGLE = 0.47123894f;
+float g_CUnprovenCosThreshold_01436e04 = cos(CLOUD_LOW_ANGLE) * 13000.0f;   // 0x01436E04

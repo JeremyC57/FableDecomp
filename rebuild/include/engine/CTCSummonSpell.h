@@ -78,6 +78,13 @@ public:
     // Q19 opt-in (row 0x0079B6F0): Ego_r.pdb ?ResetMinionPos@CTCSummonSpell@@QAEXXZ (public, out of line). Declaration only.
     void ResetMinionPos();                                                                           // 0x0079B6F0
 #endif
+#if defined(FABLE_RETAIL_CTCSUMMONSPELL_CURRENTCREATURE) && !defined(FABLE_RETAIL_VT_CTCSUMMONSPELL)
+    // Opt-in (row 0x0072AB40, CTCSpecialAbilities::OnSerialise passes it): private static in Ego_r.pdb / FableWin.pdb, hence the friend. No layout change.
+    friend class CTCSpecialAbilities;
+private:
+    static long CurrentCreatureGlobalDefNum;                             // 0x0138306C
+public:
+#endif
 #ifdef FABLE_RETAIL_CTCSUMMONSPELL_MINION
     // Retail opt-in (chunk 1012, row 0x008A8260 CGameScriptInterface::GetHeroSummonedCreaturesList): Ego_r.pdb / FableWin.pdb
     // ?GetSummonedCreature@CTCSummonSpell@@QBE?AV?$CIntelligentPointer@VCThingAICreature@@@@XZ, inline in retail: the caller's local is

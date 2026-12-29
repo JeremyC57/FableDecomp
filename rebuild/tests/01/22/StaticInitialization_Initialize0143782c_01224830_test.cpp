@@ -1,11 +1,10 @@
-#include <stdio.h>
-// StaticInitialization::Initialize_0143782c() -- Initialize the scaled cosine threshold.
-// Leaf: _$E1
-// Identity: descriptive global and initializer names, original identity unproven. Own body computes intrinsic cosine of double012a1140 then multiplies float012a1138 and stores float0143782c. Only middle result has an observed reader00b61de1; other two are unreferenced outside initialization.
-// Layout: scalar globals only; exact double angle0.4712389409542084 and float scale13000.0 observed in own read-only data. No owner class or shared header.
-#include <math.h>
-#ifdef _MSC_VER
-#pragma intrinsic(cos)
-#endif
-extern const double g_CUnprovenAngle_012a1140;extern const float g_CUnprovenScale_012a1138;float g_CUnprovenCosThreshold_0143782c=(float)(cos(g_CUnprovenAngle_012a1140)*g_CUnprovenScale_012a1138);
-extern const double g_CUnprovenAngle_012a1140=0.4712389409542084;extern const float g_CUnprovenScale_012a1138=13000.0f;int main(){bool ok=g_CUnprovenCosThreshold_0143782c==11583.0849609375f;puts(ok?"01224830_TEST PASS":"01224830_TEST FAIL");return ok?0:1;}
+// Behaviour test for 0x01224830 the initializer of the static CLOUD_MAX_XY_DIAMETER; the float is a static of the row, so the row is included, linked with the row object.
+#include <cstdio>
+#include "../src/compiled/01/22/StaticInitialization_Initialize0143782c_01224830.cpp"
+
+int main()
+{
+    bool ok = CLOUD_MAX_XY_DIAMETER > 11583.08f && CLOUD_MAX_XY_DIAMETER < 11583.09f && CLOUD_LOW_ANGLE == 0.47123894f;
+    std::printf(ok ? "01224830_TEST PASS\n" : "01224830_TEST FAIL\n");
+    return ok ? 0 : 1;
+}

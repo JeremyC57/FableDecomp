@@ -1,0 +1,8 @@
+# leaf ?resize@?$vector@UCPaletteEntry@CEngineTexturePalette@@@std@@QAEXI@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	15	-	n	n	??0CPaletteEntry@CEngineTexturePalette@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	8	-	n	n	??1CPaletteEntry@CEngineTexturePalette@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	?begin@?$vector@UCPaletteEntry@CEngineTexturePalette@@@std@@QAEPAUCPaletteEntry@CEngineTexturePalette@@XZ
+NOADDR	NOADDR	-	-	pickany	4	-	n	n	?end@?$vector@UCPaletteEntry@CEngineTexturePalette@@@std@@QAEPAUCPaletteEntry@CEngineTexturePalette@@XZ
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	?size@?$vector@UCPaletteEntry@CEngineTexturePalette@@@std@@QBEIXZ
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	?insert@?$vector@UCPaletteEntry@CEngineTexturePalette@@@std@@QAEXPAUCPaletteEntry@CEngineTexturePalette@@IABU34@@Z
+NOADDR	NOADDR	-	-	pickany	66	-	n	n	?resize@?$vector@UCPaletteEntry@CEngineTexturePalette@@@std@@QAEXIABUCPaletteEntry@CEngineTexturePalette@@@Z

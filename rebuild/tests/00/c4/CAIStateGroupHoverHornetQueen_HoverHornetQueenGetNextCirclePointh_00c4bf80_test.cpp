@@ -1,39 +1,14 @@
+// Behaviour test for 0x00C4BF80 PKCStaticQueue<unsigned long>::OldestIndex(), linked with the row object.
 #include <cstdio>
+#include "libpk/PKCStaticQueue.h"
+struct SQueue { void* Table; unsigned long Capacity; void* Slots; unsigned long Used, Write; };   // the words of the queue
+typedef PKCStaticQueue<unsigned long> TQueue;
 
-struct CAIStateGroup_HoverHornetQueen
-{
-    int unk00;
-    int numCirclePoints;
-    int ScriptAIPriority;
-    int currentCircleIndex;
-    int circlePointCount;
-};
-
-long __fastcall HoverHornetQueen_GetNextCirclePoint_h(CAIStateGroup_HoverHornetQueen* self, int)
-{
-    long next = self->circlePointCount - self->currentCircleIndex;
-    if (next < 0)
-        next += self->numCirclePoints;
-    return next;
-}
+static int Oldest(unsigned long capacity, unsigned long used, unsigned long write) { SQueue q = { 0, capacity, 0, used, write }; return ((TQueue*)&q)->OldestIndex(); }
 
 int main()
 {
-    CAIStateGroup_HoverHornetQueen obj;
-    obj.unk00 = 0;
-    obj.numCirclePoints = 8;
-    obj.ScriptAIPriority = 0;
-    obj.currentCircleIndex = 5;
-    obj.circlePointCount = 3;
-
-    long r1 = HoverHornetQueen_GetNextCirclePoint_h(&obj, 0);
-    if (r1 != 6) { printf("FAIL1 %ld\n", r1); return 1; }
-
-    obj.currentCircleIndex = 2;
-    obj.circlePointCount = 5;
-    long r2 = HoverHornetQueen_GetNextCirclePoint_h(&obj, 0);
-    if (r2 != 3) { printf("FAIL2 %ld\n", r2); return 1; }
-
-    printf("OK_HHQ_CIRCLE_TEST\n");
-    return 0;
+    bool ok = Oldest(8, 3, 5) == 2 && Oldest(8, 5, 3) == 6 && Oldest(8, 5, 5) == 0 && Oldest(8, 8, 1) == 1 && Oldest(8, 1, 0) == 7;
+    std::printf(ok ? "OK_HHQ_CIRCLE_TEST\n" : "00c4bf80_TEST FAIL\n");
+    return ok ? 0 : 1;
 }

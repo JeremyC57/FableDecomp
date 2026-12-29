@@ -1,7 +1,9 @@
 // libvorbis::_vorbis_pack_info(oggpack_buffer* opb, vorbis_info* vi) -- libvorbis info.c: write the identification header body (packet type 1, "vorbis", version 0, channels, rate, the three bitrates, ilog2 of both block sizes, framing bit); OV_EFAULT when the codec setup is missing
 // Vendor-proof: libvorbis-1.0.1(lib/info.c) @_vorbis_pack_info@8 -- 175 bytes verified against Fable.exe 0x00C8E6E0
 // Shape (retry1): parked as an "LTCG custom register convention" gap; inside `extern "C" { static __declspec(noinline) }` with a same-TU caller VC7.1 /O2 gives the libvorbis static retail's private register convention itself (chunk 585/586/593 lever).
-// Leaf: __vorbis_pack_info
+// Leaf: @_vorbis_pack_info@8
+// Flags: /Gr
+// Convention: the libvorbis files of retail are /Gr objects (every function of them that has its own code is @name@N); a static keeps that name while VC7.1 passes its arguments in registers of its own choice.
 // Retail: Fable.exe (TLC, VC7.1) @ 0x00C8E6E0, 175 bytes. libpk's statically linked Xiph libvorbis 20030909 (lib/info.c). Retail
 // convention: opb arrives in EAX and vi in ESI (neither is loaded in the body), and it calls _v_writestring 0x00C8DB80 with opb
 // in EBX, the string in ECX and the length in EAX; with _v_writestring's body in the TU as a static VC7.1 /O2 picks both itself.
@@ -9,23 +11,9 @@
 // Identity: the "vorbis" literal 0x012BF238 with length 6, the 8/32/8/32/32/32/32/4/4/1 field widths and OV_EFAULT (-129) are
 // info.c _vorbis_pack_info exactly; ilog2 0x00C8DB60 and _v_writestring 0x00C8DB80 are info.c's statics. Catalogued as gap-scan.
 // Callees: oggpack_write @ 0x00C90FC0, _v_writestring @ 0x00C8DB80, ilog2 @ 0x00C8DB60.
-typedef struct {
-    long endbyte;
-    int endbit;
-    unsigned char* buffer;
-    unsigned char* ptr;
-    long storage;
-} oggpack_buffer;
-typedef struct vorbis_info {
-    int version;
-    int channels;
-    long rate;
-    long bitrate_upper;
-    long bitrate_nominal;
-    long bitrate_lower;
-    long bitrate_window;
-    void* codec_setup;
-} vorbis_info;
+#define FABLE_RETAIL_LIBPK_DECODER_FACTORY_PASS23
+#include <stddef.h>
+#include "libpk/OggVorbisNativeTypes.h"
 
 typedef struct codec_setup_info {      // codec_internal.h (leading members)
     long blocksizes[2];

@@ -1,27 +1,27 @@
-// Behaviour test for libvorbis info.c _vorbis_pack_info (0x00C8E6E0): write the identification header fields.
+// Behaviour test for 0x00C8E6E0 _vorbis_pack_info(opb, vi) of info.c: the identification header, linked with the row object.
 #include <cstdio>
-struct wr { unsigned long v[32]; int bits[32]; int n; };
-static void oggpack_write(wr* b, unsigned long value, int bits) { b->v[b->n] = value; b->bits[b->n++] = bits; }
-static void _v_writestring(wr* o, const char* s, int bytes) { while (bytes--) oggpack_write(o, *s++, 8); }
-static int ilog2(unsigned int v) { int ret = 0; if (v) --v; while (v) { ret++; v >>= 1; } return ret; }
-struct ci_t { long blocksizes[2]; };
-struct vi_t { int channels; long rate, bitrate_upper, bitrate_nominal, bitrate_lower; ci_t* codec_setup; };
-static int _vorbis_pack_info(wr* opb, vi_t* vi)
+
+struct oggpack_buffer { long endbyte; int endbit; unsigned char* buffer; unsigned char* ptr; long storage; };
+static unsigned long g_value[80]; static int g_bits[80]; static int g_n = 0; static oggpack_buffer* g_opb = 0; static bool g_same = true;
+extern "C" void __fastcall oggpack_write(oggpack_buffer* b, unsigned long value, int bits)   // stub: records the fields
 {
-    ci_t* ci = vi->codec_setup;
-    if (!ci) return -129;
-    oggpack_write(opb, 0x01, 8); _v_writestring(opb, "vorbis", 6);
-    oggpack_write(opb, 0x00, 32); oggpack_write(opb, vi->channels, 8); oggpack_write(opb, vi->rate, 32);
-    oggpack_write(opb, vi->bitrate_upper, 32); oggpack_write(opb, vi->bitrate_nominal, 32); oggpack_write(opb, vi->bitrate_lower, 32);
-    oggpack_write(opb, ilog2(ci->blocksizes[0]), 4); oggpack_write(opb, ilog2(ci->blocksizes[1]), 4); oggpack_write(opb, 1, 1);
-    return 0;
+    if (g_n == 0) g_opb = b; else g_same &= g_opb == b;
+    if (g_n < 80) { g_value[g_n] = value; g_bits[g_n] = bits; }
+    ++g_n;
 }
+static bool Field(int i, unsigned long value, int bits) { return i < g_n && g_value[i] == value && g_bits[i] == bits; }
+struct vorbis_info { int version; int channels; long rate; long bitrate_upper; long bitrate_nominal; long bitrate_lower; long bitrate_window; void* codec_setup; };
+extern "C" int __cdecl _vorbis_pack_info_caller(oggpack_buffer* opb, vorbis_info* vi);
+
 int main()
 {
-    ci_t ci = { { 256, 2048 } }; vi_t vi = { 2, 44100, 0, 128000, 0, &ci }; wr w; w.n = 0;
-    if (_vorbis_pack_info(&w, &vi) != 0 || w.n != 16 || w.v[1] != 'v' || w.v[8] != 2 || w.v[13] != 8 || w.v[14] != 11 || w.bits[15] != 1)
-    { std::printf("00c8e6e0_TEST FAIL\n"); return 1; }
-    vi.codec_setup = 0;
-    if (_vorbis_pack_info(&w, &vi) != -129) { std::printf("00c8e6e0_TEST FAIL\n"); return 1; }
-    std::printf("00c8e6e0_TEST PASS\n"); return 0;
+    static oggpack_buffer opb; long sizes[8] = { 256, 2048 }; vorbis_info vi = { 7, 2, 44100, 320, 192, 64, 5, sizes };
+    bool ok = _vorbis_pack_info_caller(&opb, &vi) == 0 && g_n == 16 && g_opb == &opb && g_same;
+    ok &= Field(0, 1, 8) && Field(7, 0, 32) && Field(8, 2, 8) && Field(9, 44100, 32) && Field(10, 320, 32) && Field(11, 192, 32) && Field(12, 64, 32);
+    for (int i = 0; i < 6; ++i) ok &= Field(1 + i, "vorbis"[i], 8);
+    ok &= Field(13, 8, 4) && Field(14, 11, 4) && Field(15, 1, 1);
+    g_n = 0; vi.codec_setup = 0;
+    ok &= _vorbis_pack_info_caller(&opb, &vi) == -129 && g_n == 0;
+    std::printf(ok ? "00c8e6e0_TEST PASS\n" : "00c8e6e0_TEST FAIL\n");
+    return ok ? 0 : 1;
 }

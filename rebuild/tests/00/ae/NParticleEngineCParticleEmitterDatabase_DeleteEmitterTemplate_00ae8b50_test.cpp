@@ -1,61 +1,35 @@
-// behaviour test for 0x00AE8B50 NParticleEngine::CParticleEmitterDatabase::DeleteEmitterTemplate(long handle): erase the equal range of the handle from the sorted emitter map, releasing the templates
+// Behaviour test for 0x00AE8B50 NParticleEngine::CParticleEmitterDatabase::DeleteEmitterTemplate(handle): take the entries of one key out of the map, linked with the row object.
 #include <cstdio>
-static int gDeleted = 0;
-struct CCountBlock { long RefCount; void (*DeleteData)(void* data); void* Data; };
-template <class T> struct TDeleter { static void DeleteData(void* data) { ++gDeleted; delete (T*)data; } };
-template <class T> class CCountedPointer { public:
-    T* Data; CCountBlock* Block;
-    CCountedPointer() : Data(0), Block(0) { }
-    explicit CCountedPointer(T* p) : Data(p), Block(0)
-    { if (p) { Block = new CCountBlock; Block->RefCount = 1; Block->DeleteData = &TDeleter<T>::DeleteData; Block->Data = p; } }
-    CCountedPointer(const CCountedPointer& o) : Data(o.Data), Block(o.Block) { if (Block) ++Block->RefCount; }
-    void ReleaseData()
-    {
-        if (Block) { --Block->RefCount; if (Block->RefCount == 0) { Block->DeleteData(Block->Data); delete Block; } }
-        Block = 0; Data = 0;
-    }
-    CCountedPointer& operator=(const CCountedPointer& o)
-    {
-        if (Block != o.Block) { ReleaseData(); Data = o.Data; Block = o.Block; if (Block) ++Block->RefCount; }
-        return *this;
-    }
-    ~CCountedPointer() { ReleaseData(); }
-    long Refs() const { return Block ? Block->RefCount : 0; }
-};
-struct SEmitter { int Unused; };
-struct SEntry { long first; CCountedPointer<SEmitter> second; };
-struct SDatabase {
-    SEntry Entries[8]; int Count;
-    SEntry* LowerBound(long key) { SEntry* f = Entries; long n = Count; while (n > 0) { long h = n / 2; SEntry* m = f + h; if (m->first < key) { f = m + 1; n -= h + 1; } else n = h; } return f; }
-    SEntry* UpperBound(long key) { SEntry* f = Entries; long n = Count; while (n > 0) { long h = n / 2; SEntry* m = f + h; if (!(key < m->first)) { f = m + 1; n -= h + 1; } else n = h; } return f; }
-    void EraseRange(SEntry* first, SEntry* last)
-    {
-        SEntry* end = Entries + Count; SEntry* d = first;
-        for (SEntry* s = last; s != end; ++s, ++d) { d->first = s->first; d->second = s->second; }
-        for (SEntry* p = d; p != end; ++p) p->second.ReleaseData();
-        Count = (int)(d - Entries);
-    }
-    void DeleteEmitterTemplate(long handle) { SEntry* first = LowerBound(handle); if (first != Entries + Count) EraseRange(first, UpperBound(handle)); }
-};
+class CCPPointerInfo { public: unsigned long RefCount; void (__fastcall* DeleteFunc)(void*); void* Data; };
+template <class T> class CCountedPointer { public: T* Data; CCPPointerInfo* Info; };
+namespace NParticleEngine { class CParticleEmitter; class CParticleEmitterDatabase { public: void DeleteEmitterTemplate(long handle); }; }   // the row
+static int g_gone = 0; static long g_goneKey = 0;
+namespace std {
+struct __false_type { };
+template <class A, class B> struct pair { A first; B second; };
+typedef pair<long, CCountedPointer<NParticleEngine::CParticleEmitter> > TEntry;
+template <class I> void __fastcall __destroy_aux(I first, I last, const __false_type&);
+template <> void __fastcall __destroy_aux(TEntry* first, TEntry* last, const __false_type&) { for (; first != last; ++first) { ++g_gone; g_goneKey = first->first; } }   // stub: 0x00AE9D50
+}
+using std::TEntry; static TEntry e[8]; static CCPPointerInfo s_info[7]; static long s_database[16];             // the map stands at +0x28
+
+static long Size() { return (TEntry*)s_database[11] - e; }
+static bool Is(int i, long key, int info, unsigned long count) { return e[i].first == key && e[i].second.Info == s_info + info && s_info[info].RefCount == count; }
+static void Fill()
+{
+    static const long key[7] = { 2, 4, 4, 4, 6, 8, 9 };
+    for (int i = 0; i < 7; ++i) { s_info[i].RefCount = 10; e[i].first = key[i]; e[i].second.Data = 0; e[i].second.Info = s_info + i; }
+    s_database[10] = (long)e; s_database[11] = (long)(e + 7); s_database[12] = (long)(e + 8); g_gone = 0;
+}
+
 int main()
 {
-
-    {
-        SDatabase db;
-        db.Count = 0;
-        long keys[6] = { 1, 3, 3, 4, 7, 9 };
-        for (int i = 0; i < 6; ++i) { db.Entries[i].first = keys[i]; db.Entries[i].second = CCountedPointer<SEmitter>(new SEmitter); ++db.Count; }
-        db.DeleteEmitterTemplate(3);
-        if (db.Count != 4 || gDeleted != 2) { std::printf("00ae8b50_TEST FAIL\n"); return 1; }
-        long expect[4] = { 1, 4, 7, 9 };
-        for (int i = 0; i < 4; ++i) if (db.Entries[i].first != expect[i] || db.Entries[i].second.Refs() != 1) { std::printf("00ae8b50_TEST FAIL\n"); return 1; }
-        db.DeleteEmitterTemplate(5);                                         // absent (lower bound not at the end)
-        db.DeleteEmitterTemplate(42);                                        // past the end: nothing
-        if (db.Count != 4 || gDeleted != 2) { std::printf("00ae8b50_TEST FAIL\n"); return 1; }
-        db.DeleteEmitterTemplate(9);
-        if (db.Count != 3 || gDeleted != 3) { std::printf("00ae8b50_TEST FAIL\n"); return 1; }
-    }
-    if (gDeleted != 6) { std::printf("00ae8b50_TEST FAIL\n"); return 1; }
-    std::printf("00ae8b50_TEST PASS\n");
-    return 0;
+    NParticleEngine::CParticleEmitterDatabase* d = (NParticleEngine::CParticleEmitterDatabase*)s_database;
+    Fill(); d->DeleteEmitterTemplate(4);                                      // three go, the three behind them move down; the destructor stub leaves the counts
+    bool ok = Size() == 4 && g_gone == 3 && Is(0, 2, 0, 10) && Is(1, 6, 4, 11) && Is(2, 8, 5, 11) && Is(3, 9, 6, 11) && s_info[1].RefCount == 9;
+    Fill(); d->DeleteEmitterTemplate(9); ok &= Size() == 6 && g_gone == 1 && g_goneKey == 9 && Is(5, 8, 5, 10);
+    Fill(); d->DeleteEmitterTemplate(5); ok &= Size() == 7 && g_gone == 0 && Is(4, 6, 4, 10) && Is(6, 9, 6, 10);   // no such key: an empty range goes
+    Fill(); d->DeleteEmitterTemplate(10); ok &= Size() == 7 && g_gone == 0;   // past the end: nothing at all
+    std::printf(ok ? "00ae8b50_TEST PASS\n" : "00ae8b50_TEST FAIL\n");
+    return ok ? 0 : 1;
 }

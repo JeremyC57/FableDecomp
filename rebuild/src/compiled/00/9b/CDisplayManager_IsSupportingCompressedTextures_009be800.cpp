@@ -1,18 +1,21 @@
-typedef int (__stdcall *PFN)(int obj, int f60, int f5c, int f1c4, int z, int three, int fourcc);
+// CDisplayManager::IsSupportingCompressedTextures() -- ask Direct3D whether a DXT1 texture can be made on the current display mode
+// Leaf: ?IsSupportingCompressedTextures@CDisplayManager@@QAE_NXZ
+// Retail: Fable.exe (TLC, VC7.1) function @ 0x009BE800, 41 bytes. Callee: IDirect3D9::CheckDeviceFormat (vtable slot 10).
+// Layout: D3D +0x54, D3DDeviceCaps +0x5C (DeviceType, AdapterOrdinal), CurrentMode.Format +0x1C4, as the sibling 0x009BE830.
+#define FABLE_RETAIL_SCOPED_PTR
+#define FABLE_RETAIL_CDISPLAYMANAGER
+#define FABLE_RETAIL_CDISPLAYMANAGER_COMPRESSEDTEXTURES
+#define FABLE_RETAIL_VOLUME_SERIALIZATION_PASS30
+#include "fable_compiler.h"
+#include "engine/Direct3D9Types.h"
+#include "engine/IDirect3D9.h"
+#include "engine/Direct3DSurface9.h"
+#include "engine/CDisplayManager.h"
 
-class CDisplayManager { public:
-    char pad0[0x54];
-    void*** D3D;        // +0x54: object whose vtable holds the query method
-    char pad1[0x5c-0x58];
-    int f5c;              // +0x5c
-    int f60;              // +0x60
-    char pad2[0x1c4-0x64];
-    int f1c4;             // +0x1c4
-};
-
-/* Returns bool (>=0). VC7.1 emits a 1-byte return; modeled as char for exact bytes. */
-char __fastcall CDisplayManager_IsSupportingCompressedTextures(CDisplayManager* manager)
+bool CDisplayManager::IsSupportingCompressedTextures()
 {
-    void*** o = manager->D3D;
-    return ((PFN)(*o)[10])((int)o, manager->f60, manager->f5c, manager->f1c4, 0, 3, 0x31545844) >= 0;
+    if (D3D->CheckDeviceFormat(D3DDeviceCaps.AdapterOrdinal, D3DDeviceCaps.DeviceType, CurrentMode.Format, 0,
+                               D3DRTYPE_TEXTURE, D3DFMT_DXT1) >= 0)
+        return true;
+    return false;
 }

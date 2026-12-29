@@ -1,12 +1,14 @@
+// Behaviour test for 0x00A76240 CNavBlockedQuadTreeNode::operator=(const CNavBlockedQuadTreeNode&), linked with the row object.
 #include <cstdio>
+class CNavBlockedQuadTreeNode { public: const CNavBlockedQuadTreeNode& operator=(const CNavBlockedQuadTreeNode& other); };   // the row
 
-struct N { void* vt; long A; long B; bool C; bool D; unsigned char pad[2];
-    N& operator=(const N& o) { if (this != &o) { A = o.A; B = o.B; C = o.C; D = o.D; } return *this; } };
 int main()
 {
-    N a, b; a.vt = (void*)1; b.vt = (void*)2; b.A = 5; b.B = 6; b.C = true; b.D = false; a.A = a.B = 0; a.C = a.D = false;
-    N& r = (a = b);
-    if (&r != &a || a.A != 5 || a.B != 6 || !a.C || a.D || a.vt != (void*)1) { std::printf("00a76240_TEST FAIL\n"); return 1; }
-    std::printf("00a76240_TEST PASS\n");
-    return 0;
+    unsigned char a[24], b[24]; int i; for (i = 0; i < 24; ++i) { a[i] = (unsigned char)(100 + i); b[i] = (unsigned char)(200 + i); }
+    CNavBlockedQuadTreeNode* to = (CNavBlockedQuadTreeNode*)a; const CNavBlockedQuadTreeNode* from = (const CNavBlockedQuadTreeNode*)b;
+    bool ok = &(*to = *from) == to;
+    for (i = 0; i < 24; ++i) ok &= a[i] == (i >= 4 && i < 14 ? 200 + i : 100 + i) && b[i] == 200 + i;   // position, level and layer; not the table
+    ok &= &(*to = *to) == to && a[4] == 204 && a[13] == 213;
+    std::printf(ok ? "00a76240_TEST PASS\n" : "00a76240_TEST FAIL\n");
+    return ok ? 0 : 1;
 }
