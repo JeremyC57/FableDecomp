@@ -70,6 +70,8 @@ Local classes that stay, as at HEAD: five, all in one row (`logs/localdefs.txt`)
 |---|---|---|
 | 0x006B1960 | `CDefPointeeBase`, `CDefPointer`, `CSoundDef`, `CDefinitionManager`, `CGameDefinitionManager` | with the header of `CDefPointer` the function has 203 bytes, not 185; the others stand on it |
 
+`CDefClassBase::GetSubDef` stands in two rows, 0x005C47D5 and 0x005C5F11: as at HEAD, one and the same text. A later kit, C_GETSUBDEF_4, replaces the lookups.
+
 ## 4. Not checked
 
 - The order of functions in a linked image.
