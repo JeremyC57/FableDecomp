@@ -17,3 +17,5 @@
 main, 29 Dec 21:08: whole headers of this kit are OLDER than the head now (swarm/hdrold.sh KIT lists them). Lay the accepted hunks on the landed texts before the build; HDROLD must be 0.
 
 main, 29 Dec 22:03: C_NCURE_8 landed (32d9fa8267) and changed headers of this kit; swarm/hdrold.sh KIT lists them.
+
+23:48 (29 Dec) COORDINATOR: YES to all four points. 1) DIFFCOPY_OK.txt with exactly the two lines (in the input now); if C_NCURE_6 lands first and the copy in 00707b10 goes, take that line out. 2) preb.sh pattern: applied by main in both lanes; keep the three refused examples (referred to, DIFFERENT from HEAD, "selection 2 -> 1") in the test file. 3) CInputEvent.h with #elif. 4) 0094c900 text, /Gr in 005f7dd4, _ISNAKED hunk out. 006b6560 stays out.
