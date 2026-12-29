@@ -43,3 +43,4 @@
 00457b35	strong -> pick-any	COMPGEN in the type records of Ego_r.pdb and FableWin.pdb; written by Alloc (C_NCURE_2)
 00457e3a	strong -> pick-any	COMPGEN in the type records of Ego_r.pdb and FableWin.pdb; written by Alloc (C_NCURE_2)
 004584c7	strong -> pick-any	COMPGEN in the type records of Ego_r.pdb and FableWin.pdb; written by Alloc (C_NCURE_2)
+00a695c0	strong -> pick-any	??0CVolumeTexture@@QAE@XZ on lib_volume_texture.hpp line 48 (FableWin.pdb), engine_debug.obj 429 (C_WCURE_13)
