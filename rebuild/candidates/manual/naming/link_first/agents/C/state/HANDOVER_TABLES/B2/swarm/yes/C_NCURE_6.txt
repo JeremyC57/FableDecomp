@@ -26,3 +26,7 @@ Nothing else is open. Build after C_NMIX_17 as planned.
 main, 29 Dec 20:58: official 6b reader on the trial objects: 0. The five pairs of sd6b.py (homes 005e9760 00618be0 00627400 006604eb) are read by the official step only if the built kit has a SELF_SYMBOLS.tsv line for one of these homes: look at that file after the build and say so in the hand-back.
 
 main, 29 Dec 21:36: engine/CTCVillage.h: C_NCURE_8 changes it too (member GuardFollowingPlayer). C_NCURE_6 builds on the landed text after BOTH, C_NCURE_8 and C_NMIX_17. The joint text of these two: scratch file swarm/cv/CTCVillage.h; use it for the trials.
+
+main, 29 Dec 21:39: YES to your proposal on DIFFCOPY_OK.txt after the landing of C_NCURE_8 (rows 0090c670 0097fea0): a line that only falls away (copy gone, or IDENTICAL to the home; official 6b on the landed head) is taken out, README says 32 or 31, and the hand-back names it. A changed size or a new row = ask again with the exact lines. The approved list may only become shorter.
+
+main, 29 Dec 21:45: C_NTEXT_10 landed and changed engine/CTCSpecialAbilities.h, which this kit changes too: lay the accepted hunk on the landed text (branch head 312ce355e2).

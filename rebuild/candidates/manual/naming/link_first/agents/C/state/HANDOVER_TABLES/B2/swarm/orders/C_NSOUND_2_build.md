@@ -1,0 +1,10 @@
+# Order for C_NSOUND_2 (main, 29 December 21:45). One agent, lane 4.
+S = the scratchpad. Read first: swarm/RULES.md (whole, the end counts most), swarm/yes/C_NSOUND_2.txt (whole), swarm/state/C_NSOUND_2.md (top), lanes/ahead/PROPOSALS.md (its section and the table "Gate step 6b, checked ahead"), lanes/CD2/HOWTO_D4.md, swarm/state/C_NTEXT_8.md (traps of the last build in this lane).
+C_NTEXT_10 has LANDED (b782b9514d) and C_NHEAD_3 before it. The branch head of /home/user/FableDecomp (312ce355e2 or later) has both.
+A. NOW, without the lane (C_NTEXT_8 holds it and builds): own small tree of that head, sparse, as the 6b agent had (disk: builds stop below 2048 MB free; keep your share under 600 MB, delete it at the end by its literal path).
+ 1. Lay the kit on the landed texts. swarm/newcommits.sh a1661731a1 names libpk/PKCBufferedReader.h, libpk/PKCStaticQueue.h and the row 00c3a9e0 with its test as changed; swarm/hdrold.sh C_NSOUND_2 has to end at 0. Exactly the accepted added lines, else stop and ask with both texts.
+ 2. The open points of the order file: 01215db0 01215dd8 join as unwind rows, 00c259c0 joins if only the callee's name changes there, table lines of lanes/ahead/final and fixin, `-` in the 45 __ehhandler$ lines, inline controls above "## 1", guards of new pragmas, selection paragraph, Queue subject line.
+ 3. Official 6b reader (strongdef_check.py unchanged) on the trial objects of this head: 0 CLASH. The coordinator asked for this one by name.
+ 4. All trials: Fable.exe proof of all rows, tests, class tables, call targets, namepairs, outpairs, twicebody, volat, header readers, tracker moves; forbidden words (RULES).
+B. When C_NTEXT_8 has given the lane back AND main has written "LANE 4 FREE" into swarm/go4/C_NSOUND_2 (wait with one background loop, sleep 60): newcommits.sh again, ticket, build, closing checks, ticket back, BUILT.tsv, hand back with the sha and every difference to the accepted texts.
+Questions: hand back or send main a message with the exact lines; do not guess. No checks left out, no gate tool changed. Commit and push nothing.
