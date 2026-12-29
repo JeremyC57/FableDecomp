@@ -1,80 +1,29 @@
-#include <cstdio>
-#include <cstring>
-#ifndef _MSC_VER
-#define __cdecl
-#define __stdcall
-#define __fastcall
-#define __declspec(x)
-typedef long long __int64;
-#endif
-struct CAudioMaster {                                  // libpk's master object (global 0x0143BC2C)
-    unsigned char _pad000[0x1bc];
-    unsigned long m_outputChannels;                    // +0x1bc (4 and up: the rear pair is mixed too)
-};
-extern CAudioMaster* g_pAudioMaster;                   // 0x0143BC2C
-struct SFilteredVoice {                                // 0x2a4-byte voice record (two per set, sets at effect +0xc4c / +0xc50)
-    unsigned char  _pad000[0x290];
-    unsigned long  m_phase;                            // +0x290
-    unsigned char  _pad294[0x4];
-    long           m_offset;                           // +0x298 samples back from the block start
-    unsigned long  m_increment;                        // +0x29c
-    unsigned char  m_muted;                            // +0x2a0
-    unsigned char  m_swapOutputs;                      // +0x2a1
-    unsigned short m_pan;                              // +0x2a2
-};
-void ResampleStereoRampFIR(const short* source, unsigned long phase, unsigned long increment, unsigned long count,
-                           long* first, long* second, unsigned short pan, long startGain, long gainStep);   // 0x00C843F0
-void ResampleMonoRampFIR(const short* source, unsigned long phase, unsigned long increment, unsigned long count,
-                         long* output, long startGain, long gainStep);                                      // 0x00C7E420
-void ResampleStereoFIR(const short* source, unsigned long phase, unsigned long increment, unsigned long count,
-                       long* first, long* second, unsigned short pan);                                     // 0x00C812F0
-void ResampleMonoFIR(const short* source, unsigned long phase, unsigned long increment, unsigned long count,
-                     long* output);                                                                         // 0x00C7BAF0
-void MixFilteredVoiceFadeIn(const short* buffer, const SFilteredVoice* voice, long* front, long* rear)
-{
-    if (g_pAudioMaster->m_outputChannels >= 4) {
-        if (voice->m_swapOutputs)
-            ResampleStereoRampFIR(buffer - voice->m_offset, voice->m_phase, voice->m_increment, 0x10, rear, front, voice->m_pan, 0, 0x100);
-        else
-            ResampleStereoRampFIR(buffer - voice->m_offset, voice->m_phase, voice->m_increment, 0x10, front, rear, voice->m_pan, 0, 0x100);
-    } else
-        ResampleMonoRampFIR(buffer - voice->m_offset, voice->m_phase, voice->m_increment, 0x10, front, 0, 0x100);
-}
-static int fail() { std::printf("00c70c10_TEST FAIL\n"); return 1; }
-static bool nearly(float a, float b) { float d = a - b; if (d < 0) d = -d; return d < 1e-3f; }
-static CAudioMaster g_master;
-CAudioMaster* g_pAudioMaster = &g_master;
-static int g_which; static const short* g_src; static unsigned long g_phase, g_inc, g_count;
-static long* g_first; static long* g_second; static unsigned short g_pan; static long g_start, g_step;
-void ResampleStereoRampFIR(const short* source, unsigned long phase, unsigned long increment, unsigned long count,
-                           long* first, long* second, unsigned short pan, long startGain, long gainStep)
-{ g_which = 1; g_src = source; g_phase = phase; g_inc = increment; g_count = count; g_first = first; g_second = second; g_pan = pan; g_start = startGain; g_step = gainStep; }
-void ResampleMonoRampFIR(const short* source, unsigned long phase, unsigned long increment, unsigned long count,
-                         long* output, long startGain, long gainStep)
-{ g_which = 2; g_src = source; g_phase = phase; g_inc = increment; g_count = count; g_first = output; g_second = 0; g_start = startGain; g_step = gainStep; }
-void ResampleStereoFIR(const short* source, unsigned long phase, unsigned long increment, unsigned long count,
-                       long* first, long* second, unsigned short pan)
-{ g_which = 3; g_src = source; g_phase = phase; g_inc = increment; g_count = count; g_first = first; g_second = second; g_pan = pan; }
-void ResampleMonoFIR(const short* source, unsigned long phase, unsigned long increment, unsigned long count,
-                     long* output)
-{ g_which = 4; g_src = source; g_phase = phase; g_inc = increment; g_count = count; g_first = output; g_second = 0; }
+// Behaviour test for 0x00C70C10: CSalRenderHrtfSSE2::HrtfFadeIn(source, filter, front, rear) -- one block through the ramped kernels
+// One, two, four and six output channels, both orders of the outputs, delays of 0 and 40 samples; every argument of the kernels.
+#include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
+static int g_fails;
+#define CHECK(c) do { if (!(c)) { ++g_fails; printf("line %d: %s\n", __LINE__, #c); } } while (0)
+static char g_log[2048]; static void Log(const char* what) { strcat(g_log, what); strcat(g_log, " "); }
+#define EXPECT(s) do { if (strcmp(g_log, s)) { ++g_fails; printf("line %d: ran      %s\n   expected %s\n", __LINE__, g_log, s); } g_log[0] = 0; } while (0)
+template<class T> static T& At(void* object, int offset) { return *(T*)((char*)object + offset); }
+extern "C" void __cdecl CFunction(const short* source, const void* filter, long* front, long* rear);
+#pragma comment(linker, "/alternatename:_CFunction=?HrtfFadeIn@CSalRenderHrtfSSE2@@CAXPBFPBUFilterHrtfSSE2@@PAH2@Z")
+extern "C" { char g_sal[0x1D8]; void* g_salPointer = g_sal; }
+#pragma comment(linker, "/alternatename:?g_pSal@@3PAVCSalPlatform@@A=_g_salPointer")
+static short g_source[400]; static char g_filter[0x2A4]; static long g_front[1], g_rear[1];
+static void SetFilter(int major, bool reverse, bool silent) { memset(g_filter, 0x5A, sizeof g_filter); At<long>(g_filter, 0x290) = 0x1234560; At<long>(g_filter, 0x298) = major; At<long>(g_filter, 0x29C) = 3; At<bool>(g_filter, 0x2A0) = silent; At<bool>(g_filter, 0x2A1) = reverse; At<unsigned short>(g_filter, 0x2A2) = 0xBEEF; }
+#define COMMON CHECK(source == g_source + 200 - At<long>(g_filter, 0x298) && coeffs == 0x1234560 && minor == 3 && count == g_count)
+static unsigned long g_count = 16;
+extern "C" void __cdecl Two(const short* source, unsigned long coeffs, unsigned long minor, unsigned long count, long* first, long* second, unsigned short aux, short start, short step) { COMMON; CHECK(aux == 0xBEEF && start == 0 && step == 0x100); CHECK(first != second && (first == g_front || first == g_rear) && (second == g_front || second == g_rear)); Log(first == g_front ? "front-rear" : "rear-front"); }
+extern "C" void __cdecl One(const short* source, unsigned long coeffs, unsigned long minor, unsigned long count, long* output, short start, short step) { COMMON; CHECK(output == g_front && start == 0 && step == 0x100); Log("one"); }
+#pragma comment(linker, "/alternatename:?ResampleStereoRampFIR@@YAXPBFKKKPAJ1GFF@Z=_Two")
+#pragma comment(linker, "/alternatename:?ResampleMonoRampFIR@@YAXPBFKKKPAJFF@Z=_One")
 int main()
 {
-    static short history[256];
-    static long front[128], rear[128];
-    static SFilteredVoice v;
-    std::memset(&v, 0, sizeof(v));
-    v.m_phase = 7; v.m_increment = 9; v.m_offset = 3; v.m_pan = 0x4000;
-    g_master.m_outputChannels = 4;
-    MixFilteredVoiceFadeIn(history + 128, &v, front, rear);
-    if (g_which != 1 || g_src != history + 125 || g_count != 0x10 || g_first != front || g_second != rear) return fail();
-    if (g_pan != 0x4000 || g_phase != 7 || g_inc != 9 || g_start != 0 || g_step != 0x100) return fail();
-    v.m_swapOutputs = 1;
-    MixFilteredVoiceFadeIn(history + 128, &v, front, rear);
-    if (g_which != 1 || g_first != rear || g_second != front) return fail();
-    g_master.m_outputChannels = 2;
-    MixFilteredVoiceFadeIn(history + 128, &v, front, rear);
-    if (g_which != 2 || g_first != front || g_second != 0 || g_count != 0x10 || g_start != 0 || g_step != 0x100) return fail();
-    std::printf("00c70c10_TEST PASS\n");
-    return 0;
+    static const int channels[4] = { 1, 2, 4, 6 };
+    for (int k = 0; k < 16; ++k) { At<int>(g_sal, 0x1BC) = channels[k & 3]; bool reverse = (k & 4) != 0; SetFilter(k & 8 ? 40 : 0, reverse, false); CFunction(g_source + 200, g_filter, g_front, g_rear); EXPECT((k & 3) < 2 ? "one " : reverse ? "rear-front " : "front-rear "); }
+    printf(g_fails ? "00c70c10_TEST FAIL\n" : "00c70c10_TEST PASS\n");
+    return g_fails ? 1 : 0;
 }

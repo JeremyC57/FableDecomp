@@ -8,22 +8,24 @@
 // Name (NF447, two sources): the GameCODA 2.10 SDK CodeView declares the virtual CSalRenderPanDelay::Process(const short*, int*(&)[4]),
 //   slot 2 of CSalRender (engine/CSalRender.h); retail pops 8 argument bytes (`ret 8`) = that signature (NF445 sigcheck_19.tsv), indexes
 //   the output array 0..3 only (outputs 2 / 3 behind the 4-speaker test), and calls the per-channel mixers in the SDK's MixFadeOut /
-//   swap / MixFadeIn / Mix order; the class is the one its constructor 0x00C6CA20 names. Was ?Process@CVtable_012bed7c@@UAEXPBFPBQAJ@Z.
+//   swap / MixFadeIn / Mix order; the class is the one its constructor 0x00C6CA20 names.
 // Callees: CSalMutex::Enter / Leave (EnterCriticalSection / LeaveCriticalSection, IAT 0x0143FE0C / 0x0143FE10) on m_mutexUpdate (+0x04;
 //   the critical section +0x08); the landed tap mixers MixDelayTapRampDown 0x00C6CB80, MixDelayTapRampUp 0x00C6CAF0, MixDelayTap
 //   0x00C6CC10 (same TU, cdecl; the SDK's private statics MixFadeOut / MixFadeIn / Mix, kept under their landed spellings and their
-//   SDelayTap view of FilterPanDelay until they are ported); g_pAudioMaster 0x0143BC2C (four or more output channels mix taps 2 and 3).
+//   SDelayTap view of FilterPanDelay until they are ported); g_pSal 0x0143BC2C (four or more output channels mix taps 2 and 3).
 // Shape: the three landed tap mixers are written above Process with their landed bodies; VC7.1 keeps the ramps out of line and
 //   expands MixDelayTap at the first two sites only (its inline budget), exactly as retail; the block copies are the memcpy
 //   intrinsic (`rep movsd`, 0x40 and 0x10 dwords).
+#define FABLE_RETAIL_CSALPLATFORM_GETSWOUTPUTCHANNELS
+#define FABLE_RETAIL_PASS22_CSALSW_CALCPARAMS
+#define FABLE_RETAIL_PASS22_CCODACONTEXT_CREATE
 #define FABLE_RETAIL_CSALPLATFORM_CREATE_MIXER_PASS23
 #define FABLE_RETAIL_CSALRENDER_MEMBERS
 #define FABLE_RETAIL_CSALMUTEX_ENTER_LEAVE
 #include "engine/CSalRenderPanDelay.h"   // CSalRenderPanDelay (vtable 0x012BED7C) : CSalRender (m_mutexUpdate +0x04)
+#include "engine/CSalPlatform.h"   // g_pSal 0x0143BC2C
 #include <string.h>
 #pragma intrinsic(memcpy)
-struct CAudioMaster { unsigned char _pad[0x1bc]; unsigned long m_outputChannels; };
-extern CAudioMaster* g_pAudioMaster;                                        // 0x0143BC2C
 struct SDelayTap {                     // the landed tap mixers' view of FilterPanDelay (itd, gain, gainDelta)
     long           m_delay;
     unsigned short m_gain;
@@ -78,7 +80,7 @@ void CSalRenderPanDelay::Process(const short* pSrc, int*(&ppDst)[4])
         m_bUpdate = false;
         MixDelayTapRampDown(m_pAudio, TapOf(m_pParamsCurrent->pan[0]), AccumulatorOf(ppDst[0]));
         MixDelayTapRampDown(m_pAudio, TapOf(m_pParamsCurrent->pan[1]), AccumulatorOf(ppDst[1]));
-        if (g_pAudioMaster->m_outputChannels >= 4) {
+        if (g_pSal->GetSWOutputChannels() >= 4) {
             MixDelayTapRampDown(m_pAudio, TapOf(m_pParamsCurrent->pan[2]), AccumulatorOf(ppDst[2]));
             MixDelayTapRampDown(m_pAudio, TapOf(m_pParamsCurrent->pan[3]), AccumulatorOf(ppDst[3]));
         }
@@ -87,14 +89,14 @@ void CSalRenderPanDelay::Process(const short* pSrc, int*(&ppDst)[4])
         m_pParamsNew = pParams;
         MixDelayTapRampUp(m_pAudio, TapOf(m_pParamsCurrent->pan[0]), AccumulatorOf(ppDst[0]));
         MixDelayTapRampUp(m_pAudio, TapOf(m_pParamsCurrent->pan[1]), AccumulatorOf(ppDst[1]));
-        if (g_pAudioMaster->m_outputChannels >= 4) {
+        if (g_pSal->GetSWOutputChannels() >= 4) {
             MixDelayTapRampUp(m_pAudio, TapOf(m_pParamsCurrent->pan[2]), AccumulatorOf(ppDst[2]));
             MixDelayTapRampUp(m_pAudio, TapOf(m_pParamsCurrent->pan[3]), AccumulatorOf(ppDst[3]));
         }
     } else {
         MixDelayTap(m_pAudio, 128, TapOf(m_pParamsCurrent->pan[0]), AccumulatorOf(ppDst[0]));
         MixDelayTap(m_pAudio, 128, TapOf(m_pParamsCurrent->pan[1]), AccumulatorOf(ppDst[1]));
-        if (g_pAudioMaster->m_outputChannels >= 4) {
+        if (g_pSal->GetSWOutputChannels() >= 4) {
             MixDelayTap(m_pAudio, 128, TapOf(m_pParamsCurrent->pan[2]), AccumulatorOf(ppDst[2]));
             MixDelayTap(m_pAudio, 128, TapOf(m_pParamsCurrent->pan[3]), AccumulatorOf(ppDst[3]));
         }

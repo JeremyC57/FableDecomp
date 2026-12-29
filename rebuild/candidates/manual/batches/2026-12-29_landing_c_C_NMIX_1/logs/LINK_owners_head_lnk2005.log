@@ -1,0 +1,20 @@
+00c55090.obj : error LNK2005: "private: class CSalRender * __thiscall CSalSw3DVoice::CreateRenderer(enum CHRTFMODE)" (?CreateRenderer@CSalSw3DVoice@@AAEPAVCSalRender@@W4CHRTFMODE@@@Z) already defined in 00c55070.obj
+00c550b0.obj : error LNK2005: "private: class CSalRender * __thiscall CSalSw3DVoice::CreateRenderer(enum CHRTFMODE)" (?CreateRenderer@CSalSw3DVoice@@AAEPAVCSalRender@@W4CHRTFMODE@@@Z) already defined in 00c55070.obj
+00c550d0.obj : error LNK2005: "private: class CSalRender * __thiscall CSalSw3DVoice::CreateRenderer(enum CHRTFMODE)" (?CreateRenderer@CSalSw3DVoice@@AAEPAVCSalRender@@W4CHRTFMODE@@@Z) already defined in 00c55070.obj
+00c550f0.obj : error LNK2005: "private: class CSalRender * __thiscall CSalSw3DVoice::CreateRenderer(enum CHRTFMODE)" (?CreateRenderer@CSalSw3DVoice@@AAEPAVCSalRender@@W4CHRTFMODE@@@Z) already defined in 00c55070.obj
+00c55110.obj : error LNK2005: "private: class CSalRender * __thiscall CSalSw3DVoice::CreateRenderer(enum CHRTFMODE)" (?CreateRenderer@CSalSw3DVoice@@AAEPAVCSalRender@@W4CHRTFMODE@@@Z) already defined in 00c55070.obj
+00c55270.obj : error LNK2005: "private: class CSalRender * __thiscall CSalSw3DVoice::CreateRenderer(enum CHRTFMODE)" (?CreateRenderer@CSalSw3DVoice@@AAEPAVCSalRender@@W4CHRTFMODE@@@Z) already defined in 00c55070.obj
+00c6cf40.obj : error LNK2005: "private: void __thiscall CSalRenderPanDelay::Params3DInit(struct FilterPanDelay *,float,unsigned int)" (?Params3DInit@CSalRenderPanDelay@@AAEXPAUFilterPanDelay@@MI@Z) already defined in 00c6cef0.obj
+00c6cf40.obj : error LNK2005: "private: void __thiscall CSalRenderPanDelay::UpdateFilters(bool)" (?UpdateFilters@CSalRenderPanDelay@@AAEX_N@Z) already defined in 00c6cef0.obj
+00c6dea0.obj : error LNK2005: "private: void __thiscall CSalRenderPan::Params3DInit(struct FilterPan *,float)" (?Params3DInit@CSalRenderPan@@AAEXPAUFilterPan@@M@Z) already defined in 00c6de60.obj
+00c6dea0.obj : error LNK2005: "private: void __thiscall CSalRenderPan::UpdateFilters(bool)" (?UpdateFilters@CSalRenderPan@@AAEX_N@Z) already defined in 00c6de60.obj
+00c70a30.obj : error LNK2005: "public: __thiscall CVtable_012bedcc::CVtable_012bedcc(void)" (??0CVtable_012bedcc@@QAE@XZ) already defined in 00c70120.obj
+00c71400.obj : error LNK2005: "public: __thiscall CVtable_012bede0::CVtable_012bede0(void)" (??0CVtable_012bede0@@QAE@XZ) already defined in 00c70b00.obj
+01216180.obj : error LNK2005: "private: class CSalRender * __thiscall CSalSw3DVoice::CreateRenderer(enum CHRTFMODE)" (?CreateRenderer@CSalSw3DVoice@@AAEPAVCSalRender@@W4CHRTFMODE@@@Z) already defined in 00c55070.obj
+0121618b.obj : error LNK2005: "private: class CSalRender * __thiscall CSalSw3DVoice::CreateRenderer(enum CHRTFMODE)" (?CreateRenderer@CSalSw3DVoice@@AAEPAVCSalRender@@W4CHRTFMODE@@@Z) already defined in 00c55070.obj
+01216196.obj : error LNK2005: "private: class CSalRender * __thiscall CSalSw3DVoice::CreateRenderer(enum CHRTFMODE)" (?CreateRenderer@CSalSw3DVoice@@AAEPAVCSalRender@@W4CHRTFMODE@@@Z) already defined in 00c55070.obj
+012161a1.obj : error LNK2005: "private: class CSalRender * __thiscall CSalSw3DVoice::CreateRenderer(enum CHRTFMODE)" (?CreateRenderer@CSalSw3DVoice@@AAEPAVCSalRender@@W4CHRTFMODE@@@Z) already defined in 00c55070.obj
+012161ac.obj : error LNK2005: "private: class CSalRender * __thiscall CSalSw3DVoice::CreateRenderer(enum CHRTFMODE)" (?CreateRenderer@CSalSw3DVoice@@AAEPAVCSalRender@@W4CHRTFMODE@@@Z) already defined in 00c55070.obj
+012161b7.obj : error LNK2005: "private: class CSalRender * __thiscall CSalSw3DVoice::CreateRenderer(enum CHRTFMODE)" (?CreateRenderer@CSalSw3DVoice@@AAEPAVCSalRender@@W4CHRTFMODE@@@Z) already defined in 00c55070.obj
+012161c2.obj : error LNK2005: "private: class CSalRender * __thiscall CSalSw3DVoice::CreateRenderer(enum CHRTFMODE)" (?CreateRenderer@CSalSw3DVoice@@AAEPAVCSalRender@@W4CHRTFMODE@@@Z) already defined in 00c55070.obj
+012161cd.obj : error LNK2005: "private: class CSalRender * __thiscall CSalSw3DVoice::CreateRenderer(enum CHRTFMODE)" (?CreateRenderer@CSalSw3DVoice@@AAEPAVCSalRender@@W4CHRTFMODE@@@Z) already defined in 00c55070.obj

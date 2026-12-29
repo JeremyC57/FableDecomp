@@ -1,0 +1,28 @@
+== 1. the kit
+HEAD pairs let through: 3 (3 names, 1 rows)
+the line lets the kit through
+exit 0
+artificial: the copy of ??_GCSalRenderPanSSE2@@UAEPAXI@Z is strong in one object
+== 2. the same kit with one artificial new pair
+NEW PAIR, not at HEAD: ??_GCSalRenderPanSSE2@@UAEPAXI@Z | home 00c554f0, pickany | row 00c55270, copy strong
+HEADPAIRS STOP 1 pairs that HEAD does not have
+STOP clash: 0 pairs expected, or only pairs that HEAD has
+exit 1
+== 3. the comparison alone, one line of the new output changed
+-- another row
+NEW PAIR, not at HEAD: ?MixDelayTap@@YAXPBFKPBUSDelayTap@@PAJ@Z | home 00c6cc10, strong | row 00c6cb00, copy strong
+HEADPAIRS STOP 1 pairs that HEAD does not have
+-- another selection of the copy
+NEW PAIR, not at HEAD: ?MixDelayTap@@YAXPBFKPBUSDelayTap@@PAJ@Z | home 00c6cc10, strong | row 00c6cc60, copy pickany
+HEADPAIRS STOP 1 pairs that HEAD does not have
+-- another selection of the home
+NEW PAIR, not at HEAD: ?MixDelayTap@@YAXPBFKPBUSDelayTap@@PAJ@Z | home 00c6cc10, pickany | row 00c6cc60, copy strong
+HEADPAIRS STOP 1 pairs that HEAD does not have
+-- another home
+NEW PAIR, not at HEAD: ?MixDelayTap@@YAXPBFKPBUSDelayTap@@PAJ@Z | home 00400000, strong | row 00c6cc60, copy strong
+HEADPAIRS STOP 1 pairs that HEAD does not have
+-- another name
+NEW PAIR, not at HEAD: ?XMixDelayTap@@YAXPBFKPBUSDelayTap@@PAJ@Z | home 00c6cc10, strong | row 00c6cc60, copy strong
+HEADPAIRS STOP 1 pairs that HEAD does not have
+-- a line that is not understood
+HEADPAIRS STOP the check on the new objects line not understood: text that is not understood

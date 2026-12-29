@@ -2,24 +2,26 @@
 // Leaf: ?Process@CSalRenderPanDelayMMX@@UAEXPBFAAY03PAH@Z
 // Flags: /GS
 // Retail-asm: 0x00C6F6A3 `movq mm0,[esi]` (0x00C6F69B..0x00C6F6DC `mov esi,[esp+14h] ; mov edi,[esp+18h] ; movq mm0,[esi] ; movq [edi],mm0 ; ... ; movq [edi+38h],mm7 ; emms`) -- the hand MMX copy of the last 64 history bytes
-//   (LIBPK_MMX_COPY64 of libpk/MixKernelsSIMD.h) and, in the static kernel CUnprovenMixKernel_00c6f1a0 0x00C6F1A0 (landed, same text), LIBPK_MMX_SCALE_ACCUMULATE16_RAMP; the row has no asm of its own.
+//   (LIBPK_MMX_COPY64 of libpk/MixKernelsSIMD.h) and, in the static kernel SalRenderPanDelayMMX::mmxMixFadeUnaligned 0x00C6F1A0 (landed, same text), LIBPK_MMX_SCALE_ACCUMULATE16_RAMP; the row has no asm of its own.
 // Identity: slot 2 of vtable 0x012B8AA0 (the only reference: .rdata 0x012B8AA8; reloc_bindings ??_7CSalRenderPanDelayMMX@@6B@), the MMX derivative of the GameCODA HRTF-delay panner (CSalRenderPanDelay); the landed
-//   SSE2 sibling 0x00C6D630 (CSalRenderPanDelaySSE2::Process) names this address as "the MMX slot 2"; same body over the MMX kernels ScaleAccumulate16MMX 0x00C6F0F0 / CUnprovenMixKernel_00c6f1a0.
+//   SSE2 sibling 0x00C6D630 (CSalRenderPanDelaySSE2::Process) names this address as "the MMX slot 2"; same body over the MMX kernels ScaleAccumulate16MMX 0x00C6F0F0 / SalRenderPanDelayMMX::mmxMixFadeUnaligned.
 // Name (NF447, two sources): the GameCODA 2.10 SDK CodeView declares the virtual CSalRenderPanDelayMMX::Process(const short*, int*(&)[4]), slot 2
 //   of CSalRender (engine/CSalRender.h; class CLASS_TABLE tie through CSalSw3DVoice::CreateRenderer 0x00C55270, NF441), and retail pops 8
 //   argument bytes (`ret 8`) = that signature (NF445 sigcheck_19.tsv); the body is the base CSalRenderPanDelay::Process 0x00C6CC60 over the
-//   MMX kernels (outputs 0..3 only). Was ?Process@CVtable_012b8aa0@@UAEXPBFPBQAJ@Z (descriptive stand-in).
+//   MMX kernels (outputs 0..3 only).
 // Models: engine/CSalRenderPanDelayMMX.h (NF447).
 // Retail: Fable.exe (TLC, VC7.1, /GS TU) @ 0x00C6F3E0, 834 bytes, thiscall `ret 8`.
 #include "libpk/MixKernelsSIMD.h"
 #include <string.h>
 #pragma intrinsic(memcpy)
+#define FABLE_RETAIL_CSALPLATFORM_GETSWOUTPUTCHANNELS
+#define FABLE_RETAIL_PASS22_CSALSW_CALCPARAMS
+#define FABLE_RETAIL_PASS22_CCODACONTEXT_CREATE
 #define FABLE_RETAIL_CSALPLATFORM_CREATE_MIXER_PASS23
 #define FABLE_RETAIL_CSALRENDER_MEMBERS
 #define FABLE_RETAIL_CSALMUTEX_ENTER_LEAVE
 #include "engine/CSalRenderPanDelayMMX.h"   // CSalRenderPanDelayMMX : CSalRenderPanDelay (m_pAudio +0x178, m_pParamsCurrent +0x1DC)
-struct CAudioMaster { unsigned char _pad[0x1bc]; unsigned long m_outputChannels; };
-extern CAudioMaster* g_pAudioMaster;                                        // 0x0143BC2C
+#include "engine/CSalPlatform.h"   // g_pSal 0x0143BC2C
 struct SDelayTap {                        // 8 bytes: the landed tap mixers' view of FilterPanDelay (itd, gain, gainDelta)
     long           m_delay;               // +0x00 samples back into the history
     unsigned short m_gain;                // +0x04 Q15 gain
@@ -68,7 +70,7 @@ void CSalRenderPanDelayMMX::Process(const short* pSrc, int*(&ppDst)[4])
         m_bUpdate = false;
         MixDelayTapRampDownMMX(m_pAudio, TapOf(m_pParamsCurrent->pan[0]), AccumulatorOf(ppDst[0]));
         MixDelayTapRampDownMMX(m_pAudio, TapOf(m_pParamsCurrent->pan[1]), AccumulatorOf(ppDst[1]));
-        if (g_pAudioMaster->m_outputChannels >= 4) {
+        if (g_pSal->GetSWOutputChannels() >= 4) {
             MixDelayTapRampDownMMX(m_pAudio, TapOf(m_pParamsCurrent->pan[2]), AccumulatorOf(ppDst[2]));
             MixDelayTapRampDownMMX(m_pAudio, TapOf(m_pParamsCurrent->pan[3]), AccumulatorOf(ppDst[3]));
         }
@@ -77,14 +79,14 @@ void CSalRenderPanDelayMMX::Process(const short* pSrc, int*(&ppDst)[4])
         m_pParamsNew = pParams;
         MixDelayTapRampUpMMX(m_pAudio, TapOf(m_pParamsCurrent->pan[0]), AccumulatorOf(ppDst[0]));
         MixDelayTapRampUpMMX(m_pAudio, TapOf(m_pParamsCurrent->pan[1]), AccumulatorOf(ppDst[1]));
-        if (g_pAudioMaster->m_outputChannels >= 4) {
+        if (g_pSal->GetSWOutputChannels() >= 4) {
             MixDelayTapRampUpMMX(m_pAudio, TapOf(m_pParamsCurrent->pan[2]), AccumulatorOf(ppDst[2]));
             MixDelayTapRampUpMMX(m_pAudio, TapOf(m_pParamsCurrent->pan[3]), AccumulatorOf(ppDst[3]));
         }
     } else {
         MixDelayTapMMX(m_pAudio, 16, TapOf(m_pParamsCurrent->pan[0]), AccumulatorOf(ppDst[0]));
         MixDelayTapMMX(m_pAudio, 16, TapOf(m_pParamsCurrent->pan[1]), AccumulatorOf(ppDst[1]));
-        if (g_pAudioMaster->m_outputChannels >= 4) {
+        if (g_pSal->GetSWOutputChannels() >= 4) {
             MixDelayTapMMX(m_pAudio, 16, TapOf(m_pParamsCurrent->pan[2]), AccumulatorOf(ppDst[2]));
             MixDelayTapMMX(m_pAudio, 16, TapOf(m_pParamsCurrent->pan[3]), AccumulatorOf(ppDst[3]));
         }

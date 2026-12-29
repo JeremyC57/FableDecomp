@@ -1,0 +1,10 @@
+addr       parity           behav  name
+00c70040   MATCH            PASS   mmxMemcpy128
+
+WINS: 1
+  00c70040 MATCH _global::?mmxMemcpy128@@YAXPAXPBX@Z
+addr       parity           behav  name
+00c70a60   MATCH            PASS   sse2Memcpy128
+
+WINS: 1
+  00c70a60 MATCH _global::?sse2Memcpy128@@YAXPAXPBX@Z

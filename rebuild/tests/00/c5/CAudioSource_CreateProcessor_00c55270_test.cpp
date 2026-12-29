@@ -13,48 +13,33 @@
 #define FABLE_RETAIL_CSALRENDER_MEMBERS
 #include "engine/CSalSw3DVoice.h"
 #include "engine/CSalRender.h"
-#include "engine/CSalRenderPanDelaySSE2.h"   // NF447: the HRTF-delay panners (were local models)
+#include "engine/CSalRenderHrtfSSE2.h"       // the full-HRTF renderers
+#include "engine/CSalRenderHrtfMMX.h"
+#include "engine/CSalRenderPanDelaySSE2.h"   // the HRTF-delay panners
 #include "engine/CSalRenderPanDelayMMX.h"
-#include "engine/CSalRenderDisableSSE2.h"    // NF452: the plain-gain renderers (were local models)
+#include "engine/CSalRenderDisableSSE2.h"    // the plain-gain renderers
 #include "engine/CSalRenderDisableMMX.h"
-#include "engine/CSalRenderPanSSE2.h"        // NF452: the volume panners (were local models)
+#include "engine/CSalRenderPanSSE2.h"        // the volume panners
 #include "engine/CSalRenderPanMMX.h"
+#include "engine/CSalCpuInfo.h"
 #include <cstdio>
 #include <cstdlib>
-bool g_cpuDetected = false;
-bool g_cpuHasSSE2 = false;
 static int g_detects = 0, g_mallocs = 0; static unsigned int g_lastSize = 0; static bool g_failAlloc = false;
-static unsigned long g_ctor = 0, g_call = 0;
-void DetectCpu() { ++g_detects; g_cpuDetected = true; }
-extern "C" void* __cdecl CodaMalloc(unsigned int n) { ++g_mallocs; g_lastSize = n; return g_failAlloc ? 0 : std::malloc(n); }
-extern "C" void __cdecl CodaFree(void* p) { std::free(p); }
-// The derived renderer classes: CSalRenderPanDelay / SSE2 / MMX (NF447) and CSalRenderDisable / SSE2 / MMX and CSalRenderPan / SSE2 / MMX (NF452) from their headers, the others declared as in the row (local
-// models over CSalRender.h, no header yet); their out-of-line members are stubs that record which one ran (the ids are the retail addresses).
-class CVtable_012bede0 : public CSalRender {                                // full HRTF renderer (SSE2), 0xC6C bytes
-public:
-    CVtable_012bede0();                                                     // 0x00C70B00
-    virtual ~CVtable_012bede0();                                            // 0x00C70BB0
-    virtual void ClearFilterHistory();
-    virtual void Process(const short*, int*(&)[4]);
-    virtual void SetGain(float, const float*, bool);
-    virtual void SetPosition(float, float, float, float, const float*, bool, bool);
-    unsigned char m_state[0xc6c - 0x28];
-};
-class CVtable_012bedcc : public CSalRender {                                // full HRTF renderer (MMX / C), 0x66C bytes
-public:
-    CVtable_012bedcc();                                                     // 0x00C70120
-    virtual ~CVtable_012bedcc();                                            // 0x00C701D0
-    virtual void ClearFilterHistory();
-    virtual void Process(const short*, int*(&)[4]);
-    virtual void SetGain(float, const float*, bool);
-    virtual void SetPosition(float, float, float, float, const float*, bool, bool);
-    unsigned char m_state[0x66c - 0x28];
-};
+static unsigned long g_ctor = 0, g_call = 0; static void* g_block = 0; static int g_frees = 0, g_wrongFrees = 0;
+bool CSalCpuInfo::m_bInitialized = false;                                   // 0x0143BC78
+bool CSalCpuInfo::m_bHasMMX = true;                                         // 0x0143BC7A
+bool CSalCpuInfo::m_bHasSSE2 = false;                                       // 0x0143BC7D
+static bool* g_pHasSSE2 = 0;
+void CSalCpuInfo::Initialize() { ++g_detects; m_bInitialized = true; g_pHasSSE2 = &m_bHasSSE2; }   // the test sets the private flag through the pointer
+extern "C" void* __cdecl CodaMalloc(unsigned int n) { ++g_mallocs; g_lastSize = n; g_block = g_failAlloc ? 0 : std::malloc(n); return g_block; }
+extern "C" void __cdecl CodaFree(void* p) { ++g_frees; if (p == g_block) std::free(p); else ++g_wrongFrees; }
+// The out-of-line members of the renderer classes are stubs that record which one ran (the ids are the retail addresses).
 
 CSalRender::CSalRender() : m_fGain(0.0f), m_bUpdate(false) { }
 CSalRender::~CSalRender() { }
 void CSalRender::ClearFilterHistory() { }
-#define STUB_CTOR(C, id) C::C() { g_ctor = id; }
+static bool g_throw = false;
+#define STUB_CTOR(C, id) C::C() { g_ctor = id; if (g_throw) throw 1; }
 #define STUB_DTOR(C) C::~C() { }
 #define STUB_PROC(C, id) void C::Process(const short*, int*(&)[4]) { g_call = id; }
 #define STUB_GAINPOS(C) void C::SetGain(float, const float*, bool) { } void C::SetPosition(float, float, float, float, const float*, bool, bool) { }
@@ -62,10 +47,10 @@ STUB_CTOR(CSalRenderPanDelay, 0x00C6CA20) STUB_DTOR(CSalRenderPanDelay) STUB_PRO
 void CSalRenderPanDelay::ClearFilterHistory() { g_call = 0x00C6CAD0; }
 STUB_CTOR(CSalRenderPan, 0x00C6D9D0) STUB_DTOR(CSalRenderPan) STUB_PROC(CSalRenderPan, 0x00C6DBA0) STUB_GAINPOS(CSalRenderPan)
 STUB_CTOR(CSalRenderDisable, 0x00C6E760) STUB_DTOR(CSalRenderDisable) STUB_PROC(CSalRenderDisable, 0x00C6E8F0) STUB_GAINPOS(CSalRenderDisable)
-STUB_CTOR(CVtable_012bede0, 0x00C70B00) STUB_DTOR(CVtable_012bede0) STUB_PROC(CVtable_012bede0, 0x00C70BC0) STUB_GAINPOS(CVtable_012bede0)
-void CVtable_012bede0::ClearFilterHistory() { }
-STUB_CTOR(CVtable_012bedcc, 0x00C70120) STUB_DTOR(CVtable_012bedcc) STUB_PROC(CVtable_012bedcc, 0x00C701E0) STUB_GAINPOS(CVtable_012bedcc)
-void CVtable_012bedcc::ClearFilterHistory() { }
+STUB_CTOR(CSalRenderHrtfSSE2, 0x00C70B00) STUB_DTOR(CSalRenderHrtfSSE2) STUB_PROC(CSalRenderHrtfSSE2, 0x00C70E50) STUB_GAINPOS(CSalRenderHrtfSSE2)
+void CSalRenderHrtfSSE2::ClearFilterHistory() { g_call = 0x00C70BC0; }
+STUB_CTOR(CSalRenderHrtfMMX, 0x00C70120) STUB_DTOR(CSalRenderHrtfMMX) STUB_PROC(CSalRenderHrtfMMX, 0x00C70480) STUB_GAINPOS(CSalRenderHrtfMMX)
+void CSalRenderHrtfMMX::ClearFilterHistory() { g_call = 0x00C701E0; }
 STUB_PROC(CSalRenderPanDelaySSE2, 0x00C6D630) void CSalRenderPanDelaySSE2::ClearFilterHistory() { g_call = 0x00C6D560; }
 STUB_PROC(CSalRenderPanDelayMMX, 0x00C6F3E0) void CSalRenderPanDelayMMX::ClearFilterHistory() { g_call = 0x00C6F300; }
 STUB_PROC(CSalRenderPanSSE2, 0x00C6E410)
@@ -93,21 +78,33 @@ static bool Check(int mode, unsigned int size, unsigned long ctor, unsigned long
     std::free(r);
     return ok;
 }
+// A constructor that throws: the unwind function of its `new` (0x01216180 .. 0x012161CD, one for each of the eight) gives the block back, once, and the
+// exception goes on to the caller.
+static bool Throws(int mode, unsigned long ctor)
+{
+    bool caught = false; int frees = g_frees; g_throw = true; g_result = 0;
+    try { Make(mode); } catch (int) { caught = true; }
+    g_throw = false;
+    return caught && g_ctor == ctor && g_frees == frees + 1 && g_wrongFrees == 0 && !g_result;
+}
+static bool AllThrow(unsigned long full) { return Throws(C_HRTF_FULL, full) && Throws(C_HRTF_DELAY, 0x00C6CA20) && Throws(C_HRTF_VOLPAN, 0x00C6D9D0) && Throws(C_HRTF_DISABLED, 0x00C6E760); }
 int main()
 {
     bool ok = true;
     // MMX / C (no SSE2); the CPU is detected on the first call only
-    ok = ok && Check(C_HRTF_FULL, 0x66c, 0x00C70120, 0x00C701E0, 0) && g_detects == 1;
+    ok = ok && Check(C_HRTF_FULL, 0x66c, 0x00C70120, 0x00C70480, 0x00C701E0) && g_detects == 1;
     ok = ok && Check(C_HRTF_DELAY, 0x214, 0x00C6CA20, 0x00C6F3E0, 0x00C6F300) && g_detects == 1;
     ok = ok && Check(C_HRTF_VOLPAN, 0x78, 0x00C6D9D0, 0x00C6F990, 0);
     ok = ok && Check(C_HRTF_DISABLED, 0x38, 0x00C6E760, 0x00C6FE10, 0);
     ok = ok && Check(7, 0x38, 0x00C6E760, 0x00C6FE10, 0);
+    ok = ok && AllThrow(0x00C70120);
     // SSE2
-    g_cpuHasSSE2 = true;
-    ok = ok && Check(C_HRTF_FULL, 0xc6c, 0x00C70B00, 0x00C70BC0, 0);
+    *g_pHasSSE2 = true;
+    ok = ok && Check(C_HRTF_FULL, 0xc6c, 0x00C70B00, 0x00C70E50, 0x00C70BC0);
     ok = ok && Check(C_HRTF_DELAY, 0x214, 0x00C6CA20, 0x00C6D630, 0x00C6D560);
     ok = ok && Check(C_HRTF_VOLPAN, 0x78, 0x00C6D9D0, 0x00C6E410, 0);
     ok = ok && Check(C_HRTF_DISABLED, 0x38, 0x00C6E760, 0x00C6EEF0, 0) && g_detects == 1;
+    ok = ok && AllThrow(0x00C70B00);
     // a failed allocation: null, no constructor
     g_failAlloc = true; int before = g_mallocs;
     ok = ok && Make(C_HRTF_DELAY) == 0 && g_ctor == 0 && g_mallocs == before + 1 && g_lastSize == 0x214;

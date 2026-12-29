@@ -1,0 +1,8 @@
+# leaf ?Mix@CSalSw3DVoice@@UAEXAAVCSalSwBuffer@@I_N@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	?GetReadBuffer@CSalSwBuffer@@QBEPBXXZ
+NOADDR	NOADDR	-	-	pickany	4	-	n	n	?GetEAX@CCodaContext@@QBEPAVCCodaEAX@@XZ
+NOADDR	NOADDR	-	-	pickany	7	-	n	n	?GetReverb@CSalPlatform@@QBEPAVCSalBaseReverb@@XZ
+NOADDR	NOADDR	-	-	pickany	4	-	n	n	?GetMixer@CSalPlatform@@QBEPAVCSalMixer@@XZ
+NOADDR	NOADDR	-	-	pickany	4	-	n	n	?IsActive@CSalReverb@@QBE_NXZ
+NOADDR	NOADDR	-	-	pickany	4	-	n	n	?GetMixBufs@CSalMixer@@QAEAAY05PAHXZ
+NOADDR	NOADDR	-	-	pickany	15	-	n	n	?IsHardwareEAX@CCodaEAX@@QAE_NXZ

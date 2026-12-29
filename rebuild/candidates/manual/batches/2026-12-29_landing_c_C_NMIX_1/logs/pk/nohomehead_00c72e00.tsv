@@ -1,0 +1,3 @@
+?GetALProcAddress@CSalOpenAL@@AAEPAXPBD@Z
+?GetOpenAL@CSalOpenALVoice@@IBEAAVCSalOpenAL@@XZ
+?GetUpdateFlags@CSalOpenAL@@QBEIXZ

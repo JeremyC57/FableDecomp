@@ -1,30 +1,43 @@
+// Behaviour test for 0x00C70E50: CSalRenderHrtfSSE2::Process(source, outputs) -- mixes one block and keeps the last 64 samples
+// With and without a pending update; the samples taken in, the lock, the order of the calls, the swap of the parameter sets.
 #include <stdio.h>
-// CVtable_012bede0::Process(const short* source,long* const* outputs) -- Mix the current or transitioning voices and retain audio history.
-// Leaf: ?Process@CVtable_012bede0@@UAEXPBFPBQAJ@Z
-// Identity: descriptive. Own common base constructor00c6e6a0 initializes polymorphic lock at4, Win32 section8,volume32/crossfade36. Full destructor00c6e630 resets common object root012b5868 at00c6e64a; lock deleting destructor00c5d5b0 has no further base. Sibling derived constructor00c6d9d0 starts its own six gain/step pairs at40, proving base40 rather than168. Concrete constructors00c70120/00c70b00 round the scratch raw address168 upward to16-byte alignment and store pointer440. Derived scratch raw combines64short history+128short input+8short alignment slack at40; pointer440. Own block copy reads/writes128bytes of short history. Typed two voice pairs start444; constructor aligned coefficient pointers and SetupVoice stores prove voice fields, sizes292/676, and short coefficient data. Class/field names for this library remain descriptive; no library PDB identity claimed. Own Process slot2 copies128 short samples, locks section, fades out old voices/swaps/fades in new ones on crossfade, otherwise mixes current voices; fadeOut00c70cb0/fadeIn00c70c10/steady00c70d60/copy00c70a60. Copy helper catalog CPreTransposedBoneMatrix::Set is a propagated placeholder: own caller passes adjacent short audio history blocks and helper copies exactly128bytes. Distinct descriptive copy names prevent binding one symbol to two targets; no original copy identifier claimed.
-// Layout: actual root/base40, derived short history/scratch member and two typed voice pairs; complete active prefix, no artificial nonpolymorphic base.
-#include <stddef.h>
-class CUnprovenLibraryObject_012B5868{public:virtual ~CUnprovenLibraryObject_012B5868(){}};
-struct CRITICAL_SECTION{void* DebugInfo;long LockCount,RecursionCount;void* OwningThread;void* LockSemaphore;unsigned long SpinCount;};
-class CUnprovenLock_012B8FC8{public:virtual ~CUnprovenLock_012B8FC8(){}CRITICAL_SECTION Section;};
-class CVtable_012beda4:public CUnprovenLibraryObject_012B5868{public:virtual ~CVtable_012beda4(){}virtual void Clear(){}virtual void Process(const short*,long* const*){}virtual void SetParameters(float,const float*,bool)=0;virtual void Update(float,float,float,float,const float*,bool,bool){}CUnprovenLock_012B8FC8 Lock;float m_volume;bool m_crossfade;};
-struct SUnprovenHistoryScratch{short Raw[200];short* Aligned;};
-struct SResampleVoice{short Raw[136];short* Coefficients;unsigned long SampleDelay;long m_offset;unsigned long m_increment;bool m_muted,m_swapOutputs;unsigned short m_pan;};
-struct SFilteredVoice{short Raw[328];short* Coefficients;unsigned long SampleDelay;long m_offset;unsigned long m_increment;bool m_muted,m_swapOutputs;unsigned short m_pan;};
-template<class Voice>struct SUnprovenVoicePair{Voice A,B;};
-#ifdef _MSC_VER
-typedef char MixerBaseSize[sizeof(CVtable_012beda4)==40?1:-1];typedef char VoiceSize[sizeof(SResampleVoice)==0x124?1:-1];typedef char FilteredVoiceSize[sizeof(SFilteredVoice)==0x2a4?1:-1];
-#endif
+#include <stdlib.h>
 #include <string.h>
-#ifdef _MSC_VER
-#pragma intrinsic(memcpy)
-#define IMPORT
-#else
-#define IMPORT
-#define __stdcall
-#endif
-extern "C" IMPORT void __stdcall EnterCriticalSection(CRITICAL_SECTION*);extern "C" IMPORT void __stdcall LeaveCriticalSection(CRITICAL_SECTION*);
-class CVtable_012bede0:public CVtable_012beda4{public:SUnprovenHistoryScratch Scratch;SUnprovenVoicePair<SFilteredVoice> Block0,Block1;SUnprovenVoicePair<SFilteredVoice>* PFront;SUnprovenVoicePair<SFilteredVoice>* PBack;float m_gains[2];float m_front,m_rear;const void* m_taps[2];virtual void SetParameters(float,const float*,bool);void UpdateVoices(bool);virtual void Process(const short*,long* const*);};
-void MixFilteredVoiceFadeOut(const short*,const SFilteredVoice*,long*,long*);void MixFilteredVoiceFadeIn(const short*,const SFilteredVoice*,long*,long*);void MixFilteredVoice(const short*,unsigned long,const SFilteredVoice*,long*,long*);void CopyHistory128SSE(short*,const short*);
-void CVtable_012bede0::Process(const short* source,long* const* outputs){memcpy(Scratch.Aligned,source,256);EnterCriticalSection(&Lock.Section);if(m_crossfade){m_crossfade=false;MixFilteredVoiceFadeOut(Scratch.Aligned,&PFront->A,outputs[0],outputs[2]);MixFilteredVoiceFadeOut(Scratch.Aligned,&PFront->B,outputs[1],outputs[3]);SUnprovenVoicePair<SFilteredVoice>* previous=PFront;PFront=PBack;PBack=previous;MixFilteredVoiceFadeIn(Scratch.Aligned,&PFront->A,outputs[0],outputs[2]);MixFilteredVoiceFadeIn(Scratch.Aligned,&PFront->B,outputs[1],outputs[3]);}else{MixFilteredVoice(Scratch.Aligned,16,&PFront->A,outputs[0],outputs[2]);MixFilteredVoice(Scratch.Aligned,16,&PFront->B,outputs[1],outputs[3]);}LeaveCriticalSection(&Lock.Section);CopyHistory128SSE(Scratch.Aligned-64,Scratch.Aligned+64);}
-static CVtable_012bede0* object;static long* outputs[4];static int locked,calls,bad,mode;static short expected[128];extern "C" void __stdcall EnterCriticalSection(CRITICAL_SECTION* p){if(p!=&object->Lock.Section||locked)++bad;locked=1;}extern "C" void __stdcall LeaveCriticalSection(CRITICAL_SECTION* p){if(p!=&object->Lock.Section||!locked)++bad;locked=0;}static void Verify(const short* source,const SFilteredVoice* voice,long* front,long* rear,int phase){if(!locked||source!=object->Scratch.Aligned||memcmp(source,expected,256))++bad;int index=calls%2;const SFilteredVoice* wanted=mode?(phase==1?(index?&object->Block0.B:&object->Block0.A):(index?&object->Block1.B:&object->Block1.A)):(index?&object->Block0.B:&object->Block0.A);if(voice!=wanted||front!=outputs[index]||rear!=outputs[index+2]||phase!=(mode?(calls<2?1:2):0)||object->m_crossfade)++bad;++calls;}void MixFilteredVoiceFadeOut(const short* s,const SFilteredVoice* v,long* f,long* r){Verify(s,v,f,r,1);}void MixFilteredVoiceFadeIn(const short* s,const SFilteredVoice* v,long* f,long* r){Verify(s,v,f,r,2);}void MixFilteredVoice(const short* s,unsigned long count,const SFilteredVoice* v,long* f,long* r){if(count!=16)++bad;Verify(s,v,f,r,0);}void CopyHistory128SSE(short* destination,const short* source){if(locked||destination!=object->Scratch.Aligned-64||source!=object->Scratch.Aligned+64||calls!=(mode?4:2))++bad;memcpy(destination,source,128);++calls;}void CVtable_012bede0::SetParameters(float,const float*,bool){}int main(){CVtable_012bede0 value;object=&value;short input[128];long out[4]={0,0,0,0};for(int i=0;i<4;++i)outputs[i]=&out[i];for(int i=0;i<128;++i)input[i]=expected[i]=(short)(i-63);value.Scratch.Aligned=value.Scratch.Raw+64;bool ok=true;for(mode=0;mode<2;++mode){value.PFront=&value.Block0;value.PBack=&value.Block1;value.m_crossfade=mode!=0;calls=bad=locked=0;value.Process(input,outputs);ok=ok&&!bad&&!locked&&calls==(mode?5:3)&&value.PFront==(mode?&value.Block1:&value.Block0)&&value.PBack==(mode?&value.Block0:&value.Block1)&&!memcmp(value.Scratch.Raw,input+64,128)&&!memcmp(value.Scratch.Aligned,input,256);}puts(ok?"00c70e50_TEST PASS":"00c70e50_TEST FAIL");return ok?0:1;}
+static int g_fails;
+#define CHECK(c) do { if (!(c)) { ++g_fails; printf("line %d: %s\n", __LINE__, #c); } } while (0)
+static char g_log[2048]; static void Log(const char* what) { strcat(g_log, what); strcat(g_log, " "); }
+#define EXPECT(s) do { if (strcmp(g_log, s)) { ++g_fails; printf("line %d: ran      %s\n   expected %s\n", __LINE__, g_log, s); } g_log[0] = 0; } while (0)
+template<class T> static T& At(void* object, int offset) { return *(T*)((char*)object + offset); }
+extern "C" void __fastcall Function(void* self, void* edx, const short* source, int** outputs);
+#pragma comment(linker, "/alternatename:@Function@16=?Process@CSalRenderHrtfSSE2@@UAEXPBFAAY03PAH@Z")
+extern "C" __declspec(dllimport) char* __stdcall GetModuleHandleA(const char*); extern "C" __declspec(dllimport) int __stdcall VirtualProtect(void*, unsigned long, unsigned long, unsigned long*);
+static void Import(const char* name, void* function)                       // the test puts its own function into the import slot of the program
+{
+    char* base = GetModuleHandleA(0); long* entry = (long*)(base + *(long*)(base + *(long*)(base + 0x3C) + 0x80)); int found = 0;
+    for (; entry[3]; entry += 5) for (long *names = (long*)(base + entry[0]), *slots = (long*)(base + entry[4]); *names; ++names, ++slots)
+        if (*names > 0 && !strcmp(base + *names + 2, name)) { unsigned long old; CHECK(VirtualProtect(slots, 4, 4, &old)); *slots = (long)function; ++found; }
+    CHECK(found == 1);
+}
+static char* g_locked;
+static void __stdcall Enter(void* section) { CHECK(section == g_locked); Log("lock"); }
+static void __stdcall Leave(void* section) { CHECK(section == g_locked); Log("unlock"); }
+static char g_self[0xC6C]; static short g_buffer[300]; static short* g_audio; static short g_source[128]; static int g_out[4]; static int* g_outputs[4]; static char* g_set[2];
+static void Voice(const char* what, const short* audio, char* filter, int* front, int* rear) { int right = filter == g_set[0] + 0x2A4 || filter == g_set[1] + 0x2A4; CHECK(audio == g_audio && filter == At<char*>(g_self, 0xC4C) + (right ? 0x2A4 : 0) && front == g_out + right && rear == g_out + 2 + right); CHECK(!memcmp(g_audio, g_source, 256)); Log(what); Log(right ? "right" : "left"); }
+extern "C" void __cdecl FadeOut(const short* audio, char* filter, int* front, int* rear) { CHECK(At<char*>(g_self, 0xC4C) == g_set[0]); Voice("out", audio, filter, front, rear); }
+extern "C" void __cdecl FadeIn(const short* audio, char* filter, int* front, int* rear) { CHECK(At<char*>(g_self, 0xC4C) == g_set[1]); Voice("in", audio, filter, front, rear); }
+extern "C" void __cdecl Steady(const short* audio, unsigned int loops, char* filter, int* front, int* rear) { CHECK(loops == 16); Voice("mix", audio, filter, front, rear); }
+extern "C" void __cdecl Keep(void* to, const void* from) { CHECK(to == g_audio - 64 && from == g_audio + 64); Log("keep"); }
+#pragma comment(linker, "/alternatename:?HrtfFadeOut@CSalRenderHrtfSSE2@@CAXPBFPBUFilterHrtfSSE2@@PAH2@Z=_FadeOut")
+#pragma comment(linker, "/alternatename:?HrtfFadeIn@CSalRenderHrtfSSE2@@CAXPBFPBUFilterHrtfSSE2@@PAH2@Z=_FadeIn")
+#pragma comment(linker, "/alternatename:?Hrtf@CSalRenderHrtfSSE2@@CAXPBFIPBUFilterHrtfSSE2@@PAH2@Z=_Steady")
+#pragma comment(linker, "/alternatename:?sse2Memcpy128@@YAXPAXPBX@Z=_Keep")
+int main()
+{
+    Import("EnterCriticalSection", (void*)Enter); Import("LeaveCriticalSection", (void*)Leave); int i; g_locked = g_self + 8; g_audio = g_buffer + 100; g_set[0] = g_self + 0x1BC; g_set[1] = g_self + 0x704; for (i = 0; i < 128; ++i) g_source[i] = (short)(i * 77 - 3000); for (i = 0; i < 4; ++i) g_outputs[i] = g_out + i;
+    for (int update = 0; update < 2; ++update) {
+        memset(g_buffer, 0x5A, sizeof g_buffer); At<short*>(g_self, 0x1B8) = g_audio; At<char*>(g_self, 0xC4C) = g_set[0]; At<char*>(g_self, 0xC50) = g_set[1]; At<bool>(g_self, 0x24) = update != 0; Function(g_self, 0, g_source, g_outputs);
+        EXPECT(update ? "lock out left out right in left in right unlock keep " : "lock mix left mix right unlock keep "); CHECK(!At<bool>(g_self, 0x24) && At<char*>(g_self, 0xC4C) == g_set[update] && At<char*>(g_self, 0xC50) == g_set[1 - update] && g_audio[-1] == 0x5A5A && g_audio[128] == 0x5A5A);
+    }
+    printf(g_fails ? "00c70e50_TEST FAIL\n" : "00c70e50_TEST PASS\n");
+    return g_fails ? 1 : 0;
+}

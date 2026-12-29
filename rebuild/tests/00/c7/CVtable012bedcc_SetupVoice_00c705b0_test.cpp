@@ -1,45 +1,30 @@
-#include "fable_compiler.h"
-#if !defined(_MSC_VER) && !defined(FABLE_PORTABLE)
-#define FABLE_PORTABLE   // a non-MSVC build takes the helpers' plain C++ twins
-#endif
-#include "libpk/FtoL.h"
+// Behaviour test for 0x00C705B0: CSalRenderHrtfMMX::Params3DInit(filter, gain, fir) -- sets up one filter
+// Two and four output channels; gains that give 0, numbers with a half (rounded to the even one), 32765, and more than 32767; both orders; delays from 0 to 45.
 #include <stdio.h>
-// CVtable_012bedcc::SetupVoice(...) -- Quantize and clamp mixer gains, derive the impulse delay and prepare one voice.
-// Leaf: ?SetupVoice@CVtable_012bedcc@@QAEXPAUSResampleVoice@@MPBUSUnprovenImpulse52@@@Z
-// Retail-asm: 0x00c705b0 uses three bare fistp dword conversions after float stores; ordinary C++ casts call __ftol2 and truncate rather than obey the current x87 rounding mode. Only that original conversion is preserved, C++ reconstructs all surrounding arithmetic/branches.
-// Identity: descriptive. Own common base constructor00c6e6a0 initializes polymorphic lock at4, Win32 section8,volume32/crossfade36. Full destructor00c6e630 resets common object root012b5868 at00c6e64a; lock deleting destructor00c5d5b0 has no further base. Sibling derived constructor00c6d9d0 starts its own six gain/step pairs at40, proving base40 rather than168. Concrete constructors00c70120/00c70b00 round the scratch raw address168 upward to16-byte alignment and store pointer440. Derived scratch raw combines64short history+128short input+8short alignment slack at40; pointer440. Own block copy reads/writes128bytes of short history. Typed two voice pairs start444; constructor aligned coefficient pointers and SetupVoice stores prove voice fields, sizes292/676, and short coefficient data. Class/field names for this library remain descriptive; no library PDB identity claimed. Global0143bc2c installed at00c4d3af after allocating1d8 and calling ctor00c3e520. True ctor chain00c3e520->00c4d000 initializes base012b5b80 and four20byte pool objects at4/18/2c/40; pool ctor00c3c8a0 and full dtor00c3caa0 show true commonroot012b5868. Full base dtor00c3e2a0 resets root at00c3e308; master dtor00c3f380 chains base. Own ctor zeros TapTable1b8 and outputChannels1bc; inactive derived fields54..1b7 and1c0..1d7 explicitly unproven. Descriptive master name retained from existing library models, no original PDB identity claimed. SetupVoice converts gains with original bare FISTP32, clamps unsigned results32767, splits impulse Delay word50 into quotient and low3 bits, prepares short coefficients through 00c78970. Original helper descriptive catalog spelling retained.
-// Layout: true root/mixer and master ancestry, typed short coefficients and impulse25shorts+ushortDelay.
-#include <stddef.h>
-class CUnprovenLibraryObject_012B5868{public:virtual ~CUnprovenLibraryObject_012B5868(){}};
-struct CRITICAL_SECTION{void* DebugInfo;long LockCount,RecursionCount;void* OwningThread;void* LockSemaphore;unsigned long SpinCount;};
-class CUnprovenLock_012B8FC8{public:virtual ~CUnprovenLock_012B8FC8(){}CRITICAL_SECTION Section;};
-class CVtable_012beda4:public CUnprovenLibraryObject_012B5868{public:virtual ~CVtable_012beda4(){}virtual void Clear(){}virtual void Process(const short*,long* const*){}virtual void SetParameters(float,const float*,bool)=0;virtual void Update(float,float,float,float,const float*,bool,bool){}CUnprovenLock_012B8FC8 Lock;float m_volume;bool m_crossfade;};
-struct SUnprovenHistoryScratch{short Raw[200];short* Aligned;};
-struct SResampleVoice{short Raw[136];short* Coefficients;unsigned long SampleDelay;long m_offset;unsigned long m_increment;bool m_muted,m_swapOutputs;unsigned short m_pan;};
-struct SFilteredVoice{short Raw[328];short* Coefficients;unsigned long SampleDelay;long m_offset;unsigned long m_increment;bool m_muted,m_swapOutputs;unsigned short m_pan;};
-template<class Voice>struct SUnprovenVoicePair{Voice A,B;};
-#ifdef _MSC_VER
-typedef char MixerBaseSize[sizeof(CVtable_012beda4)==40?1:-1];typedef char VoiceSize[sizeof(SResampleVoice)==0x124?1:-1];typedef char FilteredVoiceSize[sizeof(SFilteredVoice)==0x2a4?1:-1];
-#endif
-class CUnprovenPool_012B586C:public CUnprovenLibraryObject_012B5868{public:virtual ~CUnprovenPool_012B586C(){}void* Allocation;void* FreeHead;long Capacity;unsigned long Count;};
-class CUnprovenAudioMasterBase_012B5B80:public CUnprovenLibraryObject_012B5868{public:virtual ~CUnprovenAudioMasterBase_012B5B80(){}CUnprovenPool_012B586C Pools[4];};
-class CAudioMaster:public CUnprovenAudioMasterBase_012B5B80{public:unsigned char UnprovenFields54[356];void* TapTable;unsigned long m_outputChannels;unsigned char UnprovenTail1C0[24];};extern CAudioMaster* g_pAudioMaster;
-#ifdef _MSC_VER
-typedef char MasterBaseSize[sizeof(CUnprovenAudioMasterBase_012B5B80)==84?1:-1];typedef char MasterChannelsOffset[offsetof(CAudioMaster,m_outputChannels)==0x1bc?1:-1];typedef char MasterSize[sizeof(CAudioMaster)==0x1d8?1:-1];
-#endif
-struct SUnprovenImpulse52{short Values[25];unsigned short Delay;};
-#ifndef _MSC_VER
-#define __forceinline inline
+#include <stdlib.h>
+#include <string.h>
 #include <math.h>
-#endif
-static FABLE_FORCEINLINE unsigned long RoundGain(float value){
-#ifdef _MSC_VER
-return (unsigned long)FtoL(value);
-#else
-double whole=floor((double)value);double fraction=(double)value-whole;if(fraction>0.5||(fraction==0.5&&((long)whole%2)!=0))whole+=1.0;return (unsigned long)(long)whole;
-#endif
+static int g_fails;
+#define CHECK(c) do { if (!(c)) { ++g_fails; printf("line %d: %s\n", __LINE__, #c); } } while (0)
+template<class T> static T& At(void* object, int offset) { return *(T*)((char*)object + offset); }
+extern "C" void __fastcall Function(void* self, void* edx, void* filter, float gain, const void* fir);
+#pragma comment(linker, "/alternatename:@Function@20=?Params3DInit@CSalRenderHrtfMMX@@AAEXPAUFilterHrtfMMX@@MPBUFirFilter@@@Z")
+extern "C" { char g_sal[0x1D8]; void* g_salPointer = g_sal; }
+#pragma comment(linker, "/alternatename:?g_pSal@@3PAVCSalPlatform@@A=_g_salPointer")
+static char g_self[0x66C], g_filter[0x124]; static unsigned short g_fir[26]; static long g_wantGain; static int g_calls;
+extern "C" void __cdecl Scale(const short* source, long minor, short* coeffs, long gain) { CHECK((void*)source == (void*)g_fir && minor == (g_fir[25] & 3) && (long)coeffs == 0x1234560 && gain == g_wantGain); ++g_calls; }
+#pragma comment(linker, "/alternatename:?BuildKernelRows4@@YAXPBFJPAFJ@Z=_Scale")
+static long Round(double v) { double w = floor(v), f = v - w; if (f > 0.5 || (f == 0.5 && fmod(w, 2) != 0)) w += 1; return w > 32767 ? 32767 : (long)w; }
+int main()
+{
+    static const float gains[7] = { 0.0f, 1.5f / 32767.0f, 2.5f / 32767.0f, 0.25f, 1.0f, 3.0f, 32765.0f / 32767.0f }; static const float shares[4] = { 0.0f, 0.5f, 1.0f, 0.1f };
+    for (int k = 0; k < 7 * 4 * 4 * 4; ++k) for (int d = 0; d < 46; d += 9) {
+        float gain = gains[k % 7], front = shares[k / 7 % 4], rear = shares[k / 28 % 4]; bool four = k / 112 % 2 != 0, reverse = k / 224 != 0; At<int>(g_sal, 0x1BC) = four ? 4 : 2; g_fir[25] = (unsigned short)d; memset(g_filter, 0x5A, sizeof g_filter); At<long>(g_filter, 0x110) = 0x1234560; At<bool>(g_filter, 0x121) = reverse;
+        At<float>(g_self, 0x20) = 0.5f; At<float>(g_self, 0x65C) = front; At<float>(g_self, 0x660) = rear; float scaled = gain * 2 * 0.5f; float whole = scaled * 32767.0f; float f = whole * front, r = whole * rear;
+        long gf = Round(f), gr = Round(r), main = four ? reverse ? gr : gf : Round(whole), aux = reverse ? gf : gr; g_wantGain = main; g_calls = 0; Function(g_self, 0, g_filter, gain * 2, g_fir);
+        CHECK(g_calls == 1 && At<long>(g_filter, 0x114) == d && At<long>(g_filter, 0x11C) == (d & 3) && At<long>(g_filter, 0x118) == d - (d & 3) && At<bool>(g_filter, 0x120) == (main == 0) && At<bool>(g_filter, 0x121) == reverse);
+        CHECK(At<unsigned short>(g_filter, 0x122) == (four && main ? (unsigned short)((unsigned long)aux * 32767 / main) : 0x5A5A));
+    }
+    printf(g_fails ? "00c705b0_TEST FAIL\n" : "00c705b0_TEST PASS\n");
+    return g_fails ? 1 : 0;
 }
-class CVtable_012bedcc:public CVtable_012beda4{public:SUnprovenHistoryScratch Scratch;SUnprovenVoicePair<SResampleVoice> Block0,Block1;SUnprovenVoicePair<SResampleVoice>* PFront;SUnprovenVoicePair<SResampleVoice>* PBack;float m_gains[2];float m_front,m_rear;const void* m_taps[2];virtual void SetParameters(float,const float*,bool);void UpdateVoices(bool);void SetupVoice(SResampleVoice*,float,const SUnprovenImpulse52*);};
-void Audio_RenderMultichannelData(const SUnprovenImpulse52*,unsigned long,short*,unsigned long);
-void CVtable_012bedcc::SetupVoice(SResampleVoice* voice,float gain,const SUnprovenImpulse52* taps){gain*=m_volume;if(g_pAudioMaster->m_outputChannels>=4){gain*=32767.0f;unsigned long front=RoundGain(gain*m_front);if(front>32767)front=32767;unsigned long rear=RoundGain(gain*m_rear);if(rear>32767)rear=32767;voice->SampleDelay=taps->Delay;voice->m_increment=voice->SampleDelay&3;voice->m_offset=voice->SampleDelay-voice->m_increment;if(voice->m_swapOutputs){voice->m_muted=rear==0;if(!voice->m_muted)voice->m_pan=(unsigned short)(front*32767/rear);Audio_RenderMultichannelData(taps,voice->m_increment,voice->Coefficients,rear);}else{voice->m_muted=front==0;if(!voice->m_muted)voice->m_pan=(unsigned short)(rear*32767/front);Audio_RenderMultichannelData(taps,voice->m_increment,voice->Coefficients,front);}}else{gain*=32767.0f;unsigned long mono=RoundGain(gain);if(mono>32767)mono=32767;voice->SampleDelay=taps->Delay;voice->m_increment=voice->SampleDelay&3;voice->m_offset=voice->SampleDelay-voice->m_increment;voice->m_muted=mono==0;Audio_RenderMultichannelData(taps,voice->m_increment,voice->Coefficients,mono);}}
-CAudioMaster* g_pAudioMaster;static const SUnprovenImpulse52* expectedTaps;static short* expectedOutput;static unsigned long expectedGain,expectedRemainder;static int calls,bad;void Audio_RenderMultichannelData(const SUnprovenImpulse52* taps,unsigned long remainder,short* output,unsigned long gain){++calls;if(taps!=expectedTaps||remainder!=expectedRemainder||output!=expectedOutput||gain!=expectedGain)++bad;}void CVtable_012bedcc::SetParameters(float,const float*,bool){}int main(){CAudioMaster master;g_pAudioMaster=&master;CVtable_012bedcc owner;SResampleVoice voice;SUnprovenImpulse52 taps;voice.Coefficients=voice.Raw;expectedOutput=voice.Raw;expectedTaps=&taps;owner.m_volume=1.0f;bool ok=true;for(int channels=2;channels<=4;channels+=2)for(int swap=0;swap<2;++swap)for(int scenario=0;scenario<4;++scenario){master.m_outputChannels=channels;voice.m_swapOutputs=swap!=0;voice.m_pan=123;owner.m_front=scenario==0?1.0f:scenario==1?0.5f:scenario==2?0.0f:2.0f;owner.m_rear=scenario==0?0.0f:scenario==1?0.25f:scenario==2?0.0f:2.0f;unsigned long front=scenario==0?32767:scenario==1?16384:scenario==2?0:32767;unsigned long rear=scenario==0?0:scenario==1?8192:scenario==2?0:32767;expectedGain=channels<4?32767:(swap?rear:front);taps.Delay=(unsigned short)(29+scenario);expectedRemainder=taps.Delay&3;calls=bad=0;owner.SetupVoice(&voice,1.0f,&taps);ok=ok&&calls==1&&!bad&&voice.SampleDelay==taps.Delay&&voice.m_increment==expectedRemainder&&voice.m_offset==(long)(taps.Delay-expectedRemainder)&&voice.m_muted==(expectedGain==0);unsigned short pan=123;if(channels>=4&&expectedGain)pan=(unsigned short)((swap?front:rear)*32767/expectedGain);ok=ok&&voice.m_pan==pan;}puts(ok?"00c705b0_TEST PASS":"00c705b0_TEST FAIL");return ok?0:1;}

@@ -1,120 +1,46 @@
-// Behaviour test for 0x00C5C360 CSoftwareStreamVoice::MixRingBlock: the channel count picks the mono / stereo / quad /
-// 5.1 kernel, the source is the ring's read pointer, a pending ramp passes (target - level) / 128 steps and adopts the targets.
-#include <cstdio>
-#include <cstring>
-
-static int g_kind = 0; static const short* g_src = 0; static const unsigned short* g_gains = 0; static short g_steps[6];
-static unsigned short g_levelsSeen[6];
-class CMixBuffer {
-public:
-    void note(int k, const short* s, const unsigned short* g, const void* st)
-    {
-        g_kind = k; g_src = s; g_gains = g; std::memcpy(g_levelsSeen, g, sizeof(g_levelsSeen));
-        if (st) std::memcpy(g_steps, st, sizeof(g_steps)); else std::memset(g_steps, 0x55, sizeof(g_steps));
-    }
-    void MixMono16(const short* s, const unsigned short* g) { note(1, s, g, 0); }
-    void MixMono16Ramped(const short* s, const unsigned short* g, const short* st) { note(11, s, g, st); }
-    void MixStereo16(const short* s, const unsigned short* g) { note(2, s, g, 0); }
-    void MixStereo16Ramped(const short* s, const unsigned short* g, const unsigned short* st) { note(12, s, g, st); }
-    void MixQuad16(const short* s, const unsigned short* g) { note(4, s, g, 0); }
-    void MixQuad16Ramped(const short* s, const unsigned short* g, const unsigned short* st) { note(14, s, g, st); }
-    void MixSurround16(const short* s, const unsigned short* g) { note(6, s, g, 0); }
-    void MixSurround16Ramped(const short* s, const unsigned short* g, const unsigned short* st) { note(16, s, g, st); }
-};
-struct CCodaSystem { CMixBuffer* m_pMixBuffer; };
-static CMixBuffer g_mix; static CCodaSystem g_system = { &g_mix }; static CCodaSystem* g_pCodaSystem = &g_system;
-class CAudioRingBuffer {
-public:
-    unsigned char* m_pData; unsigned int m_capacity; unsigned int m_frameBytes; unsigned int m_channels; unsigned int m_readPos;
-    unsigned char* ReadPointer() const { return m_pData + m_readPos * m_frameBytes; }
-};
-class CSoftwareStreamVoice {
-public:
-    unsigned int     m_numChannels;
-    CAudioRingBuffer m_ring;
-    bool             m_levelRampPending;
-    unsigned short   m_channelLevel[6];
-    unsigned short   m_channelTarget[6];
-    void MixRingBlock();
-};
-
-void CSoftwareStreamVoice::MixRingBlock()
+// Behaviour test for 0x00C5C360: CSoftwareStreamVoice::MixRingBlock() -- mixes the block at the read position of the ring at the levels of the voice
+// One, two, four, five and six channels, steady and with new levels pending: which function of the mixer runs, its source, the levels it sees, the steps (rounded towards 0), the levels afterwards.
+#include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
+static int g_fails;
+#define CHECK(c) do { if (!(c)) { ++g_fails; printf("line %d: %s\n", __LINE__, #c); } } while (0)
+static char g_log[2048]; static void Log(const char* what) { strcat(g_log, what); strcat(g_log, " "); }
+#define EXPECT(s) do { if (strcmp(g_log, s)) { ++g_fails; printf("line %d: ran      %s\n   expected %s\n", __LINE__, g_log, s); } g_log[0] = 0; } while (0)
+template<class T> static T& At(void* object, int offset) { return *(T*)((char*)object + offset); }
+extern "C" void __fastcall Function(void* self);
+#pragma comment(linker, "/alternatename:@Function@4=?MixRingBlock@CSoftwareStreamVoice@@QAEXXZ")
+extern "C" { char g_sal[0x1D8]; void* g_salPointer = g_sal; }
+#pragma comment(linker, "/alternatename:?g_pSal@@3PAVCSalPlatform@@A=_g_salPointer")
+static char g_self[0x250], g_mixer[4], g_data[16]; static const unsigned short g_old[6] = { 0, 0x7FFF, 1000, 1127, 0xFFFF, 5 }, g_new[6] = { 0x7FFF, 0, 1127, 1000, 5, 0xFFFF };
+static void Note(const char* what, void* mixer, const short* source, const unsigned short* levels, const short* steps)
 {
-    const short* src = (const short*)m_ring.ReadPointer();
-    CMixBuffer* mix = g_pCodaSystem->m_pMixBuffer;
-    short steps[6];
-    if (m_numChannels == 1) {
-        if (m_levelRampPending) {
-            m_levelRampPending = false;
-            for (int i = 0; i < 6; ++i)
-                steps[i] = (short)(((int)m_channelTarget[i] - (int)m_channelLevel[i]) / 128);
-            mix->MixMono16Ramped(src, m_channelLevel, steps);
-            for (int j = 0; j < 6; ++j)
-                m_channelLevel[j] = m_channelTarget[j];
-        } else {
-            mix->MixMono16(src, m_channelLevel);
-        }
-    } else if (m_numChannels == 2) {
-        if (m_levelRampPending) {
-            m_levelRampPending = false;
-            for (int i = 0; i < 6; ++i)
-                steps[i] = (short)(((int)m_channelTarget[i] - (int)m_channelLevel[i]) / 128);
-            mix->MixStereo16Ramped(src, m_channelLevel, (const unsigned short*)steps);
-            for (int j = 0; j < 6; ++j)
-                m_channelLevel[j] = m_channelTarget[j];
-        } else {
-            mix->MixStereo16(src, m_channelLevel);
-        }
-    } else if (m_numChannels == 4) {
-        if (m_levelRampPending) {
-            m_levelRampPending = false;
-            for (int i = 0; i < 6; ++i)
-                steps[i] = (short)(((int)m_channelTarget[i] - (int)m_channelLevel[i]) / 128);
-            mix->MixQuad16Ramped(src, m_channelLevel, (const unsigned short*)steps);
-            for (int j = 0; j < 6; ++j)
-                m_channelLevel[j] = m_channelTarget[j];
-        } else {
-            mix->MixQuad16(src, m_channelLevel);
-        }
-    } else {
-        if (m_levelRampPending) {
-            m_levelRampPending = false;
-            for (int i = 0; i < 6; ++i)
-                steps[i] = (short)(((int)m_channelTarget[i] - (int)m_channelLevel[i]) / 128);
-            mix->MixSurround16Ramped(src, m_channelLevel, (const unsigned short*)steps);
-            for (int j = 0; j < 6; ++j)
-                m_channelLevel[j] = m_channelTarget[j];
-        } else {
-            mix->MixSurround16(src, m_channelLevel);
-        }
-    }
+    CHECK(mixer == g_mixer && (const char*)source == g_data + 5 * 0x100 && (const char*)levels == g_self + 0x22A && !memcmp(levels, g_old, 12) && !At<bool>(g_self, 0x228));
+    if (steps) for (int i = 0; i < 6; ++i) CHECK(steps[i] == (short)((g_new[i] - g_old[i]) / 128)); Log(what);
 }
-
-static int fail(int n) { std::printf("00c5c360_TEST FAIL %d\n", n); return 1; }
-
+extern "C" void __fastcall MixFrameMono(void* mixer, void*, const short* source, const unsigned short* levels) { Note("MixFrameMono", mixer, source, levels, 0); }
+#pragma comment(linker, "/alternatename:?MixFrameMono@CSalMixer@@QAEXPBFQBG@Z=@MixFrameMono@16")
+extern "C" void __fastcall MixFrameMonoFade(void* mixer, void*, const short* source, const unsigned short* levels, const short* steps) { Note("MixFrameMonoFade", mixer, source, levels, steps); }
+#pragma comment(linker, "/alternatename:?MixFrameMonoFade@CSalMixer@@QAEXPBFQBGQBF@Z=@MixFrameMonoFade@20")
+extern "C" void __fastcall MixFrameDiscreteStereo(void* mixer, void*, const short* source, const unsigned short* levels) { Note("MixFrameDiscreteStereo", mixer, source, levels, 0); }
+#pragma comment(linker, "/alternatename:?MixFrameDiscreteStereo@CSalMixer@@QAEXPBFQBG@Z=@MixFrameDiscreteStereo@16")
+extern "C" void __fastcall MixFrameDiscreteStereoFade(void* mixer, void*, const short* source, const unsigned short* levels, const short* steps) { Note("MixFrameDiscreteStereoFade", mixer, source, levels, steps); }
+#pragma comment(linker, "/alternatename:?MixFrameDiscreteStereoFade@CSalMixer@@QAEXPBFQBGQBF@Z=@MixFrameDiscreteStereoFade@20")
+extern "C" void __fastcall MixFrameDiscreteQuad(void* mixer, void*, const short* source, const unsigned short* levels) { Note("MixFrameDiscreteQuad", mixer, source, levels, 0); }
+#pragma comment(linker, "/alternatename:?MixFrameDiscreteQuad@CSalMixer@@QAEXPBFQBG@Z=@MixFrameDiscreteQuad@16")
+extern "C" void __fastcall MixFrameDiscreteQuadFade(void* mixer, void*, const short* source, const unsigned short* levels, const short* steps) { Note("MixFrameDiscreteQuadFade", mixer, source, levels, steps); }
+#pragma comment(linker, "/alternatename:?MixFrameDiscreteQuadFade@CSalMixer@@QAEXPBFQBGQBF@Z=@MixFrameDiscreteQuadFade@20")
+extern "C" void __fastcall MixFrameDiscrete5Point1(void* mixer, void*, const short* source, const unsigned short* levels) { Note("MixFrameDiscrete5Point1", mixer, source, levels, 0); }
+#pragma comment(linker, "/alternatename:?MixFrameDiscrete5Point1@CSalMixer@@QAEXPBFQBG@Z=@MixFrameDiscrete5Point1@16")
+extern "C" void __fastcall MixFrameDiscrete5Point1Fade(void* mixer, void*, const short* source, const unsigned short* levels, const short* steps) { Note("MixFrameDiscrete5Point1Fade", mixer, source, levels, steps); }
+#pragma comment(linker, "/alternatename:?MixFrameDiscrete5Point1Fade@CSalMixer@@QAEXPBFQBGQBF@Z=@MixFrameDiscrete5Point1Fade@20")
 int main()
 {
-    static unsigned char ring[0x1000];
-    static const unsigned int chans[4] = { 1, 2, 4, 6 };
-    static const int kinds[4] = { 1, 2, 4, 6 };
-    for (int c = 0; c < 4; ++c)
-    {
-        CSoftwareStreamVoice v; std::memset(&v, 0, sizeof(v));
-        v.m_numChannels = chans[c]; v.m_ring.m_pData = ring; v.m_ring.m_frameBytes = 0x100; v.m_ring.m_readPos = 3;
-        for (int i = 0; i < 6; ++i) { v.m_channelLevel[i] = (unsigned short)(0x1000 * i); v.m_channelTarget[i] = (unsigned short)(0x7fff - 0x80 * i); }
-        v.MixRingBlock();
-        if (g_kind != kinds[c] || g_src != (const short*)(ring + 0x300) || g_gains != v.m_channelLevel || v.m_channelLevel[2] != 0x2000) return fail(1);
-        v.m_levelRampPending = true;
-        v.m_channelTarget[5] = 0;                      // a falling ramp: (0 - 0x5000) / 128 = -160
-        v.MixRingBlock();
-        if (g_kind != kinds[c] + 10 || v.m_levelRampPending) return fail(2);
-        for (int i = 0; i < 6; ++i)
-        {
-            int target = (i == 5) ? 0 : 0x7fff - 0x80 * i;
-            if (g_steps[i] != (short)((target - 0x1000 * i) / 128) || g_levelsSeen[i] != 0x1000 * i || v.m_channelLevel[i] != target) return fail(3);
-        }
-        if (g_steps[5] != -160) return fail(4);
+    At<void*>(g_sal, 0x58) = g_mixer; static const int channels[5] = { 1, 2, 4, 5, 6 }; static const char* names[5] = { "MixFrameMono", "MixFrameDiscreteStereo", "MixFrameDiscreteQuad", "MixFrameDiscrete5Point1", "MixFrameDiscrete5Point1" };
+    for (int k = 0; k < 10; ++k) {
+        bool pending = (k & 1) != 0; memset(g_self, 0x5A, sizeof g_self); At<int>(g_self, 0x5C) = channels[k / 2]; At<char*>(g_self, 0x1F4) = g_data; At<int>(g_self, 0x1FC) = 0x100; At<int>(g_self, 0x204) = 5; At<bool>(g_self, 0x228) = pending; memcpy(g_self + 0x22A, g_old, 12); memcpy(g_self + 0x236, g_new, 12); Function(g_self);
+        char text[64]; strcpy(text, names[k / 2]); strcat(text, pending ? "Fade " : " "); EXPECT(text); CHECK(!At<bool>(g_self, 0x228) && !memcmp(g_self + 0x22A, pending ? g_new : g_old, 12) && !memcmp(g_self + 0x236, g_new, 12));
     }
-    std::printf("00c5c360_TEST PASS\n");
-    return 0;
+    printf(g_fails ? "00c5c360_TEST FAIL\n" : "00c5c360_TEST PASS\n");
+    return g_fails ? 1 : 0;
 }

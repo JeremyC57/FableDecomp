@@ -1,0 +1,4 @@
+# leaf ?Params3DInit@CSalRenderHrtfMMX@@AAEXPAUFilterHrtfMMX@@MPBUFirFilter@@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	7	-	n	n	?GetSWOutputChannels@CSalPlatform@@QBEIXZ
+NOADDR	NOADDR	-	-	pickany	13	-	n	n	?FtoL@@YAJM@Z
+NOADDR	NOADDR	-	-	static	13	-	n	n	?sal_round@@YAHM@Z

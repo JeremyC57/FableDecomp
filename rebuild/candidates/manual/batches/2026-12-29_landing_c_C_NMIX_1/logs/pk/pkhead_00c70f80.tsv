@@ -1,0 +1,4 @@
+# leaf ?SetupVoice@CVtable_012bede0@@QAEXPAUSFilteredVoice@@MPBUSUnprovenImpulse52@@@Z  source_a=yes  
+EQ	EQ	00401400	b	pickany	49	49	n	n	??_I@YGXPAXIHP6EX0@Z@Z
+NOADDR	NOADDR	-	-	pickany	13	-	n	n	?FtoL@@YAJM@Z
+NOADDR	NOADDR	-	-	static	13	-	n	n	?RoundGain@@YAKM@Z

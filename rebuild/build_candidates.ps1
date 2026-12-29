@@ -56419,7 +56419,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c71400'
-        Module = 'CVtable_012bede0'
+        Module = 'CSalRenderHrtfSSE2'
         Source = '00/c7/CVtable012bede0_scalardeletingdestructor_00c71400.cpp'
         TestSource = '00/c7/CVtable012bede0_scalardeletingdestructor_00c71400_test.cpp'
         PassPattern = '00c71400_TEST PASS'
@@ -82946,7 +82946,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c70a30'
-        Module = 'CVtable_012bedcc'
+        Module = 'CSalRenderHrtfMMX'
         Source = '00/c7/CVtable012bedcc_scalardeletingdestructor_00c70a30.cpp'
         TestSource = '00/c7/CVtable012bedcc_scalardeletingdestructor_00c70a30_test.cpp'
         PassPattern = '00c70a30_TEST PASS'
@@ -278434,7 +278434,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c70120'
-        Module = 'CVtable_012bedcc'
+        Module = 'CSalRenderHrtfMMX'
         Source = '00/c7/CVtable012bedcc_CVtable012bedcc_00c70120.cpp'
         TestSource = '00/c7/CVtable012bedcc_CVtable012bedcc_00c70120_test.cpp'
         PassPattern = '00c70120_TEST PASS'
@@ -278442,7 +278442,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c70b00'
-        Module = 'CVtable_012bede0'
+        Module = 'CSalRenderHrtfSSE2'
         Source = '00/c7/CVtable012bede0_CVtable012bede0_00c70b00.cpp'
         TestSource = '00/c7/CVtable012bede0_CVtable012bede0_00c70b00_test.cpp'
         PassPattern = '00c70b00_TEST PASS'
@@ -308498,21 +308498,21 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c70240'
-        Module = '_global'
+        Module = 'CSalRenderHrtfMMX'
         Source = '00/c7/global_MixVoiceFadeIn_00c70240.cpp'
         TestSource = '00/c7/global_MixVoiceFadeIn_00c70240_test.cpp'
         PassPattern = '00c70240_TEST PASS'
     }
     [pscustomobject]@{
         Address = '00c702e0'
-        Module = '_global'
+        Module = 'CSalRenderHrtfMMX'
         Source = '00/c7/global_MixVoiceFadeOut_00c702e0.cpp'
         TestSource = '00/c7/global_MixVoiceFadeOut_00c702e0_test.cpp'
         PassPattern = '00c702e0_TEST PASS'
     }
     [pscustomobject]@{
         Address = '00c70390'
-        Module = '_global'
+        Module = 'CSalRenderHrtfMMX'
         Source = '00/c7/global_MixVoice_00c70390.cpp'
         TestSource = '00/c7/global_MixVoice_00c70390_test.cpp'
         PassPattern = '00c70390_TEST PASS'
@@ -309088,35 +309088,35 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c70750'
-        Module = 'CVtable_012bedcc'
+        Module = 'CSalRenderHrtfMMX'
         Source = '00/c7/CVtable012bedcc_UpdateVoices_00c70750.cpp'
         TestSource = '00/c7/CVtable012bedcc_UpdateVoices_00c70750_test.cpp'
         PassPattern = '00c70750_TEST PASS'
     }
     [pscustomobject]@{
         Address = '00c70c10'
-        Module = '_global'
+        Module = 'CSalRenderHrtfSSE2'
         Source = '00/c7/global_MixFilteredVoiceFadeIn_00c70c10.cpp'
         TestSource = '00/c7/global_MixFilteredVoiceFadeIn_00c70c10_test.cpp'
         PassPattern = '00c70c10_TEST PASS'
     }
     [pscustomobject]@{
         Address = '00c70cb0'
-        Module = '_global'
+        Module = 'CSalRenderHrtfSSE2'
         Source = '00/c7/global_MixFilteredVoiceFadeOut_00c70cb0.cpp'
         TestSource = '00/c7/global_MixFilteredVoiceFadeOut_00c70cb0_test.cpp'
         PassPattern = '00c70cb0_TEST PASS'
     }
     [pscustomobject]@{
         Address = '00c70d60'
-        Module = '_global'
+        Module = 'CSalRenderHrtfSSE2'
         Source = '00/c7/global_MixFilteredVoice_00c70d60.cpp'
         TestSource = '00/c7/global_MixFilteredVoice_00c70d60_test.cpp'
         PassPattern = '00c70d60_TEST PASS'
     }
     [pscustomobject]@{
         Address = '00c71120'
-        Module = 'CVtable_012bede0'
+        Module = 'CSalRenderHrtfSSE2'
         Source = '00/c7/CVtable012bede0_UpdateVoices_00c71120.cpp'
         TestSource = '00/c7/CVtable012bede0_UpdateVoices_00c71120_test.cpp'
         PassPattern = '00c71120_TEST PASS'
@@ -335192,14 +335192,14 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c70040'
-        Module = 'CPreTransposedBoneMatrix'
+        Module = '_global'
         Source = '00/c7/CPreTransposedBoneMatrix_Set_00c70040.cpp'
         TestSource = '00/c7/CPreTransposedBoneMatrix_Set_00c70040_test.cpp'
         PassPattern = '00c70040_TEST PASS'
     }
     [pscustomobject]@{
         Address = '00c70a60'
-        Module = 'CPreTransposedBoneMatrix'
+        Module = '_global'
         Source = '00/c7/CPreTransposedBoneMatrix_Set_00c70a60.cpp'
         TestSource = '00/c7/CPreTransposedBoneMatrix_Set_00c70a60_test.cpp'
         PassPattern = '00c70a60_TEST PASS'
@@ -350853,14 +350853,14 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c701e0'
-        Module = 'CVtable_012bedcc'
+        Module = 'CSalRenderHrtfMMX'
         Source = '00/c7/CVtable012bedcc_ClearScratch_00c701e0.cpp'
         TestSource = '00/c7/CVtable012bedcc_ClearScratch_00c701e0_test.cpp'
         PassPattern = '00c701e0_TEST PASS'
     }
     [pscustomobject]@{
         Address = '00c70bc0'
-        Module = 'CVtable_012bede0'
+        Module = 'CSalRenderHrtfSSE2'
         Source = '00/c7/CVtable012bede0_ClearScratch_00c70bc0.cpp'
         TestSource = '00/c7/CVtable012bede0_ClearScratch_00c70bc0_test.cpp'
         PassPattern = '00c70bc0_TEST PASS'
@@ -361049,42 +361049,42 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c70480'
-        Module = 'CVtable_012bedcc'
+        Module = 'CSalRenderHrtfMMX'
         Source = '00/c7/CVtable012bedcc_Process_00c70480.cpp'
         TestSource = '00/c7/CVtable012bedcc_Process_00c70480_test.cpp'
         PassPattern = '00c70480_TEST PASS'
     }
     [pscustomobject]@{
         Address = '00c70e50'
-        Module = 'CVtable_012bede0'
+        Module = 'CSalRenderHrtfSSE2'
         Source = '00/c7/CVtable012bede0_Process_00c70e50.cpp'
         TestSource = '00/c7/CVtable012bede0_Process_00c70e50_test.cpp'
         PassPattern = '00c70e50_TEST PASS'
     }
     [pscustomobject]@{
         Address = '00c70840'
-        Module = 'CVtable_012bedcc'
+        Module = 'CSalRenderHrtfMMX'
         Source = '00/c7/CVtable012bedcc_SetParameters_00c70840.cpp'
         TestSource = '00/c7/CVtable012bedcc_SetParameters_00c70840_test.cpp'
         PassPattern = '00c70840_TEST PASS'
     }
     [pscustomobject]@{
         Address = '00c71210'
-        Module = 'CVtable_012bede0'
+        Module = 'CSalRenderHrtfSSE2'
         Source = '00/c7/CVtable012bede0_SetParameters_00c71210.cpp'
         TestSource = '00/c7/CVtable012bede0_SetParameters_00c71210_test.cpp'
         PassPattern = '00c71210_TEST PASS'
     }
     [pscustomobject]@{
         Address = '00c708a0'
-        Module = 'CVtable_012bedcc'
+        Module = 'CSalRenderHrtfMMX'
         Source = '00/c7/CVtable012bedcc_Update_00c708a0.cpp'
         TestSource = '00/c7/CVtable012bedcc_Update_00c708a0_test.cpp'
         PassPattern = '00c708a0_TEST PASS'
     }
     [pscustomobject]@{
         Address = '00c71270'
-        Module = 'CVtable_012bede0'
+        Module = 'CSalRenderHrtfSSE2'
         Source = '00/c7/CVtable012bede0_Update_00c71270.cpp'
         TestSource = '00/c7/CVtable012bede0_Update_00c71270_test.cpp'
         PassPattern = '00c71270_TEST PASS'
@@ -361516,14 +361516,14 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c705b0'
-        Module = 'CVtable_012bedcc'
+        Module = 'CSalRenderHrtfMMX'
         Source = '00/c7/CVtable012bedcc_SetupVoice_00c705b0.cpp'
         TestSource = '00/c7/CVtable012bedcc_SetupVoice_00c705b0_test.cpp'
         PassPattern = '00c705b0_TEST PASS'
     }
     [pscustomobject]@{
         Address = '00c70f80'
-        Module = 'CVtable_012bede0'
+        Module = 'CSalRenderHrtfSSE2'
         Source = '00/c7/CVtable012bede0_SetupVoice_00c70f80.cpp'
         TestSource = '00/c7/CVtable012bede0_SetupVoice_00c70f80_test.cpp'
         PassPattern = '00c70f80_TEST PASS'
@@ -385352,7 +385352,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c701d0'
-        Module = 'CVtable_012bedcc'
+        Module = 'CSalRenderHrtfMMX'
         Source = '00/c7/CVtable012bedcc_CVtable012bedcc_00c701d0.cpp'
         TestSource = '00/c7/CVtable012bedcc_CVtable012bedcc_00c701d0_test.cpp'
         PassPattern = '00c701d0_TEST PASS'
@@ -385360,7 +385360,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c70bb0'
-        Module = 'CVtable_012bede0'
+        Module = 'CSalRenderHrtfSSE2'
         Source = '00/c7/CVtable012bede0_CVtable012bede0_00c70bb0.cpp'
         TestSource = '00/c7/CVtable012bede0_CVtable012bede0_00c70bb0_test.cpp'
         PassPattern = '00c70bb0_TEST PASS'

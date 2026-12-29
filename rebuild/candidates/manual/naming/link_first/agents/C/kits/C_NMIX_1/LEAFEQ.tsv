@@ -1,0 +1,96 @@
+address	head_leaf	new_leaf	map_old	map_new
+00c54f30	?Mix@CSalSw3DVoice@@UAEXAAVCSalSwBuffer@@I_N@Z	?Mix@CSalSw3DVoice@@UAEXAAVCSalSwBuffer@@I_N@Z	?g_pAudioMaster@@3PAUCAudioMaster@@A	?g_pSal@@3PAVCSalPlatform@@A
+00c55070	??0CSalRenderPanDelaySSE2@@QAE@XZ	??0CSalRenderPanDelaySSE2@@QAE@XZ
+00c55090	??0CSalRenderPanSSE2@@QAE@XZ	??0CSalRenderPanSSE2@@QAE@XZ
+00c550b0	??0CSalRenderDisableSSE2@@QAE@XZ	??0CSalRenderDisableSSE2@@QAE@XZ
+00c550d0	??0CSalRenderPanDelayMMX@@QAE@XZ	??0CSalRenderPanDelayMMX@@QAE@XZ
+00c550f0	??0CSalRenderPanMMX@@QAE@XZ	??0CSalRenderPanMMX@@QAE@XZ
+00c55110	??0CSalRenderDisableMMX@@QAE@XZ	??0CSalRenderDisableMMX@@QAE@XZ
+00c55270	?CreateRenderer@CSalSw3DVoice@@AAEPAVCSalRender@@W4CHRTFMODE@@@Z	?CreateRenderer@CSalSw3DVoice@@AAEPAVCSalRender@@W4CHRTFMODE@@@Z	?g_cpuDetected@@3_NA	?m_bInitialized@CSalCpuInfo@@0_NA
+00c55270	?CreateRenderer@CSalSw3DVoice@@AAEPAVCSalRender@@W4CHRTFMODE@@@Z	?CreateRenderer@CSalSw3DVoice@@AAEPAVCSalRender@@W4CHRTFMODE@@@Z	?DetectCpu@@YAXXZ	?Initialize@CSalCpuInfo@@CAXXZ
+00c55270	?CreateRenderer@CSalSw3DVoice@@AAEPAVCSalRender@@W4CHRTFMODE@@@Z	?CreateRenderer@CSalSw3DVoice@@AAEPAVCSalRender@@W4CHRTFMODE@@@Z	?g_cpuHasSSE2@@3_NA	?m_bHasSSE2@CSalCpuInfo@@0_NA
+00c55270	?CreateRenderer@CSalSw3DVoice@@AAEPAVCSalRender@@W4CHRTFMODE@@@Z	?CreateRenderer@CSalSw3DVoice@@AAEPAVCSalRender@@W4CHRTFMODE@@@Z	??0CVtable_012bede0@@QAE@XZ	??0CSalRenderHrtfSSE2@@QAE@XZ
+00c55270	?CreateRenderer@CSalSw3DVoice@@AAEPAVCSalRender@@W4CHRTFMODE@@@Z	?CreateRenderer@CSalSw3DVoice@@AAEPAVCSalRender@@W4CHRTFMODE@@@Z	??0CVtable_012bedcc@@QAE@XZ	??0CSalRenderHrtfMMX@@QAE@XZ
+00c5b0f0	?Mix@CSalSwBaseVoice@@MAEXAAVCSalSwBuffer@@I_N@Z	?Mix@CSalSwBaseVoice@@MAEXAAVCSalSwBuffer@@I_N@Z	?g_pCodaSystem@@3PAUCCodaSystem@@A	?g_pSal@@3PAVCSalPlatform@@A
+00c5c360	?MixRingBlock@CSoftwareStreamVoice@@QAEXXZ	?MixRingBlock@CSoftwareStreamVoice@@QAEXXZ	?g_pCodaSystem@@3PAUCCodaSystem@@A	?g_pSal@@3PAVCSalPlatform@@A
+00c6cc60	?Process@CSalRenderPanDelay@@UAEXPBFAAY03PAH@Z	?Process@CSalRenderPanDelay@@UAEXPBFAAY03PAH@Z	?g_pAudioMaster@@3PAUCAudioMaster@@A	?g_pSal@@3PAVCSalPlatform@@A
+00c6cef0	?Params3DInit@CSalRenderPanDelay@@AAEXPAUFilterPanDelay@@MI@Z	?Params3DInit@CSalRenderPanDelay@@AAEXPAUFilterPanDelay@@MI@Z
+00c6cf40	?UpdateFilters@CSalRenderPanDelay@@AAEX_N@Z	?UpdateFilters@CSalRenderPanDelay@@AAEX_N@Z	?g_pAudioMaster@@3PAUCAudioMaster@@A	?g_pSal@@3PAVCSalPlatform@@A
+00c6d150	?SetPosition@CSalRenderPanDelay@@UAEXMMMMPBM_N1@Z	?SetPosition@CSalRenderPanDelay@@UAEXMMMMPBM_N1@Z	?g_pAudioMaster@@3PAUCAudioMaster@@A	?g_pSal@@3PAVCSalPlatform@@A
+00c6d630	?Process@CSalRenderPanDelaySSE2@@UAEXPBFAAY03PAH@Z	?Process@CSalRenderPanDelaySSE2@@UAEXPBFAAY03PAH@Z	?g_pAudioMaster@@3PAUCAudioMaster@@A	?g_pSal@@3PAVCSalPlatform@@A
+00c6de60	?Params3DInit@CSalRenderPan@@AAEXPAUFilterPan@@M@Z	?Params3DInit@CSalRenderPan@@AAEXPAUFilterPan@@M@Z
+00c6dea0	?UpdateFilters@CSalRenderPan@@AAEX_N@Z	?UpdateFilters@CSalRenderPan@@AAEX_N@Z	?g_pAudioMaster@@3PAUCAudioMaster@@A	?g_pSal@@3PAVCSalPlatform@@A
+00c6e410	?Process@CSalRenderPanSSE2@@UAEXPBFAAY03PAH@Z	?Process@CSalRenderPanSSE2@@UAEXPBFAAY03PAH@Z	?g_pAudioMaster@@3PAUCAudioMaster@@A	?g_pSal@@3PAVCSalPlatform@@A
+00c6eef0	?Process@CSalRenderDisableSSE2@@UAEXPBFAAY03PAH@Z	?Process@CSalRenderDisableSSE2@@UAEXPBFAAY03PAH@Z	?g_pAudioMaster@@3PAUCAudioMaster@@A	?g_pSal@@3PAVCSalPlatform@@A
+00c6f3e0	?Process@CSalRenderPanDelayMMX@@UAEXPBFAAY03PAH@Z	?Process@CSalRenderPanDelayMMX@@UAEXPBFAAY03PAH@Z	?g_pAudioMaster@@3PAUCAudioMaster@@A	?g_pSal@@3PAVCSalPlatform@@A
+00c6f990	?Process@CSalRenderPanMMX@@UAEXPBFAAY03PAH@Z	?Process@CSalRenderPanMMX@@UAEXPBFAAY03PAH@Z	?g_pAudioMaster@@3PAUCAudioMaster@@A	?g_pSal@@3PAVCSalPlatform@@A
+00c6fe10	?Process@CSalRenderDisableMMX@@UAEXPBFAAY03PAH@Z	?Process@CSalRenderDisableMMX@@UAEXPBFAAY03PAH@Z	?g_pAudioMaster@@3PAUCAudioMaster@@A	?g_pSal@@3PAVCSalPlatform@@A
+00c70120	??0CVtable_012bedcc@@QAE@XZ	??0CSalRenderHrtfMMX@@QAE@XZ	??_7CVtable_012bedcc@@6B@	??_7CSalRenderHrtfMMX@@6B@
+00c701d0	??1CVtable_012bedcc@@UAE@XZ	??1CSalRenderHrtfMMX@@UAE@XZ	??_7CVtable_012bedcc@@6B@	??_7CSalRenderHrtfMMX@@6B@
+00c70240	?MixVoiceFadeIn@@YAXPBFPBUSResampleVoice@@PAJ2@Z	?HrtfFadeIn@CSalRenderHrtfMMX@@CAXPBFPBUFilterHrtfMMX@@PAH2@Z	?g_pAudioMaster@@3PAUCAudioMaster@@A	?g_pSal@@3PAVCSalPlatform@@A
+00c702e0	?MixVoiceFadeOut@@YAXPBFPBUSResampleVoice@@PAJ2@Z	?HrtfFadeOut@CSalRenderHrtfMMX@@CAXPBFPBUFilterHrtfMMX@@PAH2@Z	?g_pAudioMaster@@3PAUCAudioMaster@@A	?g_pSal@@3PAVCSalPlatform@@A
+00c70390	?MixVoice@@YAXPBFKPBUSResampleVoice@@PAJ2@Z	?Hrtf@CSalRenderHrtfMMX@@CAXPBFIPBUFilterHrtfMMX@@PAH2@Z	?g_pAudioMaster@@3PAUCAudioMaster@@A	?g_pSal@@3PAVCSalPlatform@@A
+00c70480	?Process@CVtable_012bedcc@@UAEXPBFPBQAJ@Z	?Process@CSalRenderHrtfMMX@@UAEXPBFAAY03PAH@Z	?MixVoiceFadeOut@@YAXPBFPBUSResampleVoice@@PAJ2@Z	?HrtfFadeOut@CSalRenderHrtfMMX@@CAXPBFPBUFilterHrtfMMX@@PAH2@Z
+00c70480	?Process@CVtable_012bedcc@@UAEXPBFPBQAJ@Z	?Process@CSalRenderHrtfMMX@@UAEXPBFAAY03PAH@Z	?MixVoiceFadeIn@@YAXPBFPBUSResampleVoice@@PAJ2@Z	?HrtfFadeIn@CSalRenderHrtfMMX@@CAXPBFPBUFilterHrtfMMX@@PAH2@Z
+00c70480	?Process@CVtable_012bedcc@@UAEXPBFPBQAJ@Z	?Process@CSalRenderHrtfMMX@@UAEXPBFAAY03PAH@Z	?MixVoice@@YAXPBFKPBUSResampleVoice@@PAJ2@Z	?Hrtf@CSalRenderHrtfMMX@@CAXPBFIPBUFilterHrtfMMX@@PAH2@Z
+00c70480	?Process@CVtable_012bedcc@@UAEXPBFPBQAJ@Z	?Process@CSalRenderHrtfMMX@@UAEXPBFAAY03PAH@Z	?CopyHistory128MMX@@YAXPAFPBF@Z	?mmxMemcpy128@@YAXPAXPBX@Z
+00c705b0	?SetupVoice@CVtable_012bedcc@@QAEXPAUSResampleVoice@@MPBUSUnprovenImpulse52@@@Z	?Params3DInit@CSalRenderHrtfMMX@@AAEXPAUFilterHrtfMMX@@MPBUFirFilter@@@Z	?g_pAudioMaster@@3PAVCAudioMaster@@A	?g_pSal@@3PAVCSalPlatform@@A
+00c70750	?UpdateVoices@CVtable_012bedcc@@QAEX_N@Z	?UpdateFilters@CSalRenderHrtfMMX@@AAEX_N@Z	?SetupVoice@CVtable_012bedcc@@QAEXPAUSResampleVoice@@MPBUSUnprovenImpulse52@@@Z	?Params3DInit@CSalRenderHrtfMMX@@AAEXPAUFilterHrtfMMX@@MPBUFirFilter@@@Z
+00c708a0	?Update@CVtable_012bedcc@@UAEXMMMMPBM_N1@Z	?SetPosition@CSalRenderHrtfMMX@@UAEXMMMMPBM_N1@Z	?g_pAudioMaster@@3PAVCAudioMaster@@A	?g_pSal@@3PAVCSalPlatform@@A
+00c708a0	?Update@CVtable_012bedcc@@UAEXMMMMPBM_N1@Z	?SetPosition@CSalRenderHrtfMMX@@UAEXMMMMPBM_N1@Z	?UpdateVoices@CVtable_012bedcc@@QAEX_N@Z	?UpdateFilters@CSalRenderHrtfMMX@@AAEX_N@Z
+00c70a30	??_GCVtable_012bedcc@@UAEPAXI@Z	??_GCSalRenderHrtfMMX@@UAEPAXI@Z	??1CVtable_012bedcc@@UAE@XZ	??1CSalRenderHrtfMMX@@UAE@XZ
+00c70b00	??0CVtable_012bede0@@QAE@XZ	??0CSalRenderHrtfSSE2@@QAE@XZ	??_7CVtable_012bede0@@6B@	??_7CSalRenderHrtfSSE2@@6B@
+00c70bb0	??1CVtable_012bede0@@UAE@XZ	??1CSalRenderHrtfSSE2@@UAE@XZ	??_7CVtable_012bede0@@6B@	??_7CSalRenderHrtfSSE2@@6B@
+00c70c10	?MixFilteredVoiceFadeIn@@YAXPBFPBUSFilteredVoice@@PAJ2@Z	?HrtfFadeIn@CSalRenderHrtfSSE2@@CAXPBFPBUFilterHrtfSSE2@@PAH2@Z	?g_pAudioMaster@@3PAUCAudioMaster@@A	?g_pSal@@3PAVCSalPlatform@@A
+00c70cb0	?MixFilteredVoiceFadeOut@@YAXPBFPBUSFilteredVoice@@PAJ2@Z	?HrtfFadeOut@CSalRenderHrtfSSE2@@CAXPBFPBUFilterHrtfSSE2@@PAH2@Z	?g_pAudioMaster@@3PAUCAudioMaster@@A	?g_pSal@@3PAVCSalPlatform@@A
+00c70d60	?MixFilteredVoice@@YAXPBFKPBUSFilteredVoice@@PAJ2@Z	?Hrtf@CSalRenderHrtfSSE2@@CAXPBFIPBUFilterHrtfSSE2@@PAH2@Z	?g_pAudioMaster@@3PAUCAudioMaster@@A	?g_pSal@@3PAVCSalPlatform@@A
+00c70e50	?Process@CVtable_012bede0@@UAEXPBFPBQAJ@Z	?Process@CSalRenderHrtfSSE2@@UAEXPBFAAY03PAH@Z	?MixFilteredVoiceFadeOut@@YAXPBFPBUSFilteredVoice@@PAJ2@Z	?HrtfFadeOut@CSalRenderHrtfSSE2@@CAXPBFPBUFilterHrtfSSE2@@PAH2@Z
+00c70e50	?Process@CVtable_012bede0@@UAEXPBFPBQAJ@Z	?Process@CSalRenderHrtfSSE2@@UAEXPBFAAY03PAH@Z	?MixFilteredVoiceFadeIn@@YAXPBFPBUSFilteredVoice@@PAJ2@Z	?HrtfFadeIn@CSalRenderHrtfSSE2@@CAXPBFPBUFilterHrtfSSE2@@PAH2@Z
+00c70e50	?Process@CVtable_012bede0@@UAEXPBFPBQAJ@Z	?Process@CSalRenderHrtfSSE2@@UAEXPBFAAY03PAH@Z	?MixFilteredVoice@@YAXPBFKPBUSFilteredVoice@@PAJ2@Z	?Hrtf@CSalRenderHrtfSSE2@@CAXPBFIPBUFilterHrtfSSE2@@PAH2@Z
+00c70e50	?Process@CVtable_012bede0@@UAEXPBFPBQAJ@Z	?Process@CSalRenderHrtfSSE2@@UAEXPBFAAY03PAH@Z	?CopyHistory128SSE@@YAXPAFPBF@Z	?sse2Memcpy128@@YAXPAXPBX@Z
+00c70f80	?SetupVoice@CVtable_012bede0@@QAEXPAUSFilteredVoice@@MPBUSUnprovenImpulse52@@@Z	?Params3DInit@CSalRenderHrtfSSE2@@AAEXPAUFilterHrtfSSE2@@MPBUFirFilter@@@Z	?g_pAudioMaster@@3PAVCAudioMaster@@A	?g_pSal@@3PAVCSalPlatform@@A
+00c71120	?UpdateVoices@CVtable_012bede0@@QAEX_N@Z	?UpdateFilters@CSalRenderHrtfSSE2@@AAEX_N@Z	?SetupVoice@CVtable_012bede0@@QAEXPAUSFilteredVoice@@MPBUSUnprovenImpulse52@@@Z	?Params3DInit@CSalRenderHrtfSSE2@@AAEXPAUFilterHrtfSSE2@@MPBUFirFilter@@@Z
+00c71270	?Update@CVtable_012bede0@@UAEXMMMMPBM_N1@Z	?SetPosition@CSalRenderHrtfSSE2@@UAEXMMMMPBM_N1@Z	?g_pAudioMaster@@3PAVCAudioMaster@@A	?g_pSal@@3PAVCSalPlatform@@A
+00c71270	?Update@CVtable_012bede0@@UAEXMMMMPBM_N1@Z	?SetPosition@CSalRenderHrtfSSE2@@UAEXMMMMPBM_N1@Z	?UpdateVoices@CVtable_012bede0@@QAEX_N@Z	?UpdateFilters@CSalRenderHrtfSSE2@@AAEX_N@Z
+00c71400	??_GCVtable_012bede0@@UAEPAXI@Z	??_GCSalRenderHrtfSSE2@@UAEPAXI@Z	??1CVtable_012bede0@@UAE@XZ	??1CSalRenderHrtfSSE2@@UAE@XZ
+00c72e00	?CalcParams@CSalOpenALVoice@@AAEXPBVCCodaSource@@_J@Z	?CalcParams@CSalOpenALVoice@@AAEXPBVCCodaSource@@_J@Z	?g_pAudioMaster@@3PAUCAudioMaster@@A	?g_pSal@@3PAVCSalPlatform@@A
+01216180	?CreateRenderer@CSalSw3DVoice@@AAEPAVCSalRender@@W4CHRTFMODE@@@Z	?CreateRenderer@CSalSw3DVoice@@AAEPAVCSalRender@@W4CHRTFMODE@@@Z	?g_cpuDetected@@3_NA	?m_bInitialized@CSalCpuInfo@@0_NA
+01216180	?CreateRenderer@CSalSw3DVoice@@AAEPAVCSalRender@@W4CHRTFMODE@@@Z	?CreateRenderer@CSalSw3DVoice@@AAEPAVCSalRender@@W4CHRTFMODE@@@Z	?DetectCpu@@YAXXZ	?Initialize@CSalCpuInfo@@CAXXZ
+01216180	?CreateRenderer@CSalSw3DVoice@@AAEPAVCSalRender@@W4CHRTFMODE@@@Z	?CreateRenderer@CSalSw3DVoice@@AAEPAVCSalRender@@W4CHRTFMODE@@@Z	?g_cpuHasSSE2@@3_NA	?m_bHasSSE2@CSalCpuInfo@@0_NA
+01216180	?CreateRenderer@CSalSw3DVoice@@AAEPAVCSalRender@@W4CHRTFMODE@@@Z	?CreateRenderer@CSalSw3DVoice@@AAEPAVCSalRender@@W4CHRTFMODE@@@Z	??0CVtable_012bede0@@QAE@XZ	??0CSalRenderHrtfSSE2@@QAE@XZ
+01216180	?CreateRenderer@CSalSw3DVoice@@AAEPAVCSalRender@@W4CHRTFMODE@@@Z	?CreateRenderer@CSalSw3DVoice@@AAEPAVCSalRender@@W4CHRTFMODE@@@Z	??0CVtable_012bedcc@@QAE@XZ	??0CSalRenderHrtfMMX@@QAE@XZ
+0121618b	?CreateRenderer@CSalSw3DVoice@@AAEPAVCSalRender@@W4CHRTFMODE@@@Z	?CreateRenderer@CSalSw3DVoice@@AAEPAVCSalRender@@W4CHRTFMODE@@@Z	?g_cpuDetected@@3_NA	?m_bInitialized@CSalCpuInfo@@0_NA
+0121618b	?CreateRenderer@CSalSw3DVoice@@AAEPAVCSalRender@@W4CHRTFMODE@@@Z	?CreateRenderer@CSalSw3DVoice@@AAEPAVCSalRender@@W4CHRTFMODE@@@Z	?DetectCpu@@YAXXZ	?Initialize@CSalCpuInfo@@CAXXZ
+0121618b	?CreateRenderer@CSalSw3DVoice@@AAEPAVCSalRender@@W4CHRTFMODE@@@Z	?CreateRenderer@CSalSw3DVoice@@AAEPAVCSalRender@@W4CHRTFMODE@@@Z	?g_cpuHasSSE2@@3_NA	?m_bHasSSE2@CSalCpuInfo@@0_NA
+0121618b	?CreateRenderer@CSalSw3DVoice@@AAEPAVCSalRender@@W4CHRTFMODE@@@Z	?CreateRenderer@CSalSw3DVoice@@AAEPAVCSalRender@@W4CHRTFMODE@@@Z	??0CVtable_012bede0@@QAE@XZ	??0CSalRenderHrtfSSE2@@QAE@XZ
+0121618b	?CreateRenderer@CSalSw3DVoice@@AAEPAVCSalRender@@W4CHRTFMODE@@@Z	?CreateRenderer@CSalSw3DVoice@@AAEPAVCSalRender@@W4CHRTFMODE@@@Z	??0CVtable_012bedcc@@QAE@XZ	??0CSalRenderHrtfMMX@@QAE@XZ
+01216196	?CreateRenderer@CSalSw3DVoice@@AAEPAVCSalRender@@W4CHRTFMODE@@@Z	?CreateRenderer@CSalSw3DVoice@@AAEPAVCSalRender@@W4CHRTFMODE@@@Z	?g_cpuDetected@@3_NA	?m_bInitialized@CSalCpuInfo@@0_NA
+01216196	?CreateRenderer@CSalSw3DVoice@@AAEPAVCSalRender@@W4CHRTFMODE@@@Z	?CreateRenderer@CSalSw3DVoice@@AAEPAVCSalRender@@W4CHRTFMODE@@@Z	?DetectCpu@@YAXXZ	?Initialize@CSalCpuInfo@@CAXXZ
+01216196	?CreateRenderer@CSalSw3DVoice@@AAEPAVCSalRender@@W4CHRTFMODE@@@Z	?CreateRenderer@CSalSw3DVoice@@AAEPAVCSalRender@@W4CHRTFMODE@@@Z	?g_cpuHasSSE2@@3_NA	?m_bHasSSE2@CSalCpuInfo@@0_NA
+01216196	?CreateRenderer@CSalSw3DVoice@@AAEPAVCSalRender@@W4CHRTFMODE@@@Z	?CreateRenderer@CSalSw3DVoice@@AAEPAVCSalRender@@W4CHRTFMODE@@@Z	??0CVtable_012bede0@@QAE@XZ	??0CSalRenderHrtfSSE2@@QAE@XZ
+01216196	?CreateRenderer@CSalSw3DVoice@@AAEPAVCSalRender@@W4CHRTFMODE@@@Z	?CreateRenderer@CSalSw3DVoice@@AAEPAVCSalRender@@W4CHRTFMODE@@@Z	??0CVtable_012bedcc@@QAE@XZ	??0CSalRenderHrtfMMX@@QAE@XZ
+012161a1	?CreateRenderer@CSalSw3DVoice@@AAEPAVCSalRender@@W4CHRTFMODE@@@Z	?CreateRenderer@CSalSw3DVoice@@AAEPAVCSalRender@@W4CHRTFMODE@@@Z	?g_cpuDetected@@3_NA	?m_bInitialized@CSalCpuInfo@@0_NA
+012161a1	?CreateRenderer@CSalSw3DVoice@@AAEPAVCSalRender@@W4CHRTFMODE@@@Z	?CreateRenderer@CSalSw3DVoice@@AAEPAVCSalRender@@W4CHRTFMODE@@@Z	?DetectCpu@@YAXXZ	?Initialize@CSalCpuInfo@@CAXXZ
+012161a1	?CreateRenderer@CSalSw3DVoice@@AAEPAVCSalRender@@W4CHRTFMODE@@@Z	?CreateRenderer@CSalSw3DVoice@@AAEPAVCSalRender@@W4CHRTFMODE@@@Z	?g_cpuHasSSE2@@3_NA	?m_bHasSSE2@CSalCpuInfo@@0_NA
+012161a1	?CreateRenderer@CSalSw3DVoice@@AAEPAVCSalRender@@W4CHRTFMODE@@@Z	?CreateRenderer@CSalSw3DVoice@@AAEPAVCSalRender@@W4CHRTFMODE@@@Z	??0CVtable_012bede0@@QAE@XZ	??0CSalRenderHrtfSSE2@@QAE@XZ
+012161a1	?CreateRenderer@CSalSw3DVoice@@AAEPAVCSalRender@@W4CHRTFMODE@@@Z	?CreateRenderer@CSalSw3DVoice@@AAEPAVCSalRender@@W4CHRTFMODE@@@Z	??0CVtable_012bedcc@@QAE@XZ	??0CSalRenderHrtfMMX@@QAE@XZ
+012161ac	?CreateRenderer@CSalSw3DVoice@@AAEPAVCSalRender@@W4CHRTFMODE@@@Z	?CreateRenderer@CSalSw3DVoice@@AAEPAVCSalRender@@W4CHRTFMODE@@@Z	?g_cpuDetected@@3_NA	?m_bInitialized@CSalCpuInfo@@0_NA
+012161ac	?CreateRenderer@CSalSw3DVoice@@AAEPAVCSalRender@@W4CHRTFMODE@@@Z	?CreateRenderer@CSalSw3DVoice@@AAEPAVCSalRender@@W4CHRTFMODE@@@Z	?DetectCpu@@YAXXZ	?Initialize@CSalCpuInfo@@CAXXZ
+012161ac	?CreateRenderer@CSalSw3DVoice@@AAEPAVCSalRender@@W4CHRTFMODE@@@Z	?CreateRenderer@CSalSw3DVoice@@AAEPAVCSalRender@@W4CHRTFMODE@@@Z	?g_cpuHasSSE2@@3_NA	?m_bHasSSE2@CSalCpuInfo@@0_NA
+012161ac	?CreateRenderer@CSalSw3DVoice@@AAEPAVCSalRender@@W4CHRTFMODE@@@Z	?CreateRenderer@CSalSw3DVoice@@AAEPAVCSalRender@@W4CHRTFMODE@@@Z	??0CVtable_012bede0@@QAE@XZ	??0CSalRenderHrtfSSE2@@QAE@XZ
+012161ac	?CreateRenderer@CSalSw3DVoice@@AAEPAVCSalRender@@W4CHRTFMODE@@@Z	?CreateRenderer@CSalSw3DVoice@@AAEPAVCSalRender@@W4CHRTFMODE@@@Z	??0CVtable_012bedcc@@QAE@XZ	??0CSalRenderHrtfMMX@@QAE@XZ
+012161b7	?CreateRenderer@CSalSw3DVoice@@AAEPAVCSalRender@@W4CHRTFMODE@@@Z	?CreateRenderer@CSalSw3DVoice@@AAEPAVCSalRender@@W4CHRTFMODE@@@Z	?g_cpuDetected@@3_NA	?m_bInitialized@CSalCpuInfo@@0_NA
+012161b7	?CreateRenderer@CSalSw3DVoice@@AAEPAVCSalRender@@W4CHRTFMODE@@@Z	?CreateRenderer@CSalSw3DVoice@@AAEPAVCSalRender@@W4CHRTFMODE@@@Z	?DetectCpu@@YAXXZ	?Initialize@CSalCpuInfo@@CAXXZ
+012161b7	?CreateRenderer@CSalSw3DVoice@@AAEPAVCSalRender@@W4CHRTFMODE@@@Z	?CreateRenderer@CSalSw3DVoice@@AAEPAVCSalRender@@W4CHRTFMODE@@@Z	?g_cpuHasSSE2@@3_NA	?m_bHasSSE2@CSalCpuInfo@@0_NA
+012161b7	?CreateRenderer@CSalSw3DVoice@@AAEPAVCSalRender@@W4CHRTFMODE@@@Z	?CreateRenderer@CSalSw3DVoice@@AAEPAVCSalRender@@W4CHRTFMODE@@@Z	??0CVtable_012bede0@@QAE@XZ	??0CSalRenderHrtfSSE2@@QAE@XZ
+012161b7	?CreateRenderer@CSalSw3DVoice@@AAEPAVCSalRender@@W4CHRTFMODE@@@Z	?CreateRenderer@CSalSw3DVoice@@AAEPAVCSalRender@@W4CHRTFMODE@@@Z	??0CVtable_012bedcc@@QAE@XZ	??0CSalRenderHrtfMMX@@QAE@XZ
+012161c2	?CreateRenderer@CSalSw3DVoice@@AAEPAVCSalRender@@W4CHRTFMODE@@@Z	?CreateRenderer@CSalSw3DVoice@@AAEPAVCSalRender@@W4CHRTFMODE@@@Z	?g_cpuDetected@@3_NA	?m_bInitialized@CSalCpuInfo@@0_NA
+012161c2	?CreateRenderer@CSalSw3DVoice@@AAEPAVCSalRender@@W4CHRTFMODE@@@Z	?CreateRenderer@CSalSw3DVoice@@AAEPAVCSalRender@@W4CHRTFMODE@@@Z	?DetectCpu@@YAXXZ	?Initialize@CSalCpuInfo@@CAXXZ
+012161c2	?CreateRenderer@CSalSw3DVoice@@AAEPAVCSalRender@@W4CHRTFMODE@@@Z	?CreateRenderer@CSalSw3DVoice@@AAEPAVCSalRender@@W4CHRTFMODE@@@Z	?g_cpuHasSSE2@@3_NA	?m_bHasSSE2@CSalCpuInfo@@0_NA
+012161c2	?CreateRenderer@CSalSw3DVoice@@AAEPAVCSalRender@@W4CHRTFMODE@@@Z	?CreateRenderer@CSalSw3DVoice@@AAEPAVCSalRender@@W4CHRTFMODE@@@Z	??0CVtable_012bede0@@QAE@XZ	??0CSalRenderHrtfSSE2@@QAE@XZ
+012161c2	?CreateRenderer@CSalSw3DVoice@@AAEPAVCSalRender@@W4CHRTFMODE@@@Z	?CreateRenderer@CSalSw3DVoice@@AAEPAVCSalRender@@W4CHRTFMODE@@@Z	??0CVtable_012bedcc@@QAE@XZ	??0CSalRenderHrtfMMX@@QAE@XZ
+012161cd	?CreateRenderer@CSalSw3DVoice@@AAEPAVCSalRender@@W4CHRTFMODE@@@Z	?CreateRenderer@CSalSw3DVoice@@AAEPAVCSalRender@@W4CHRTFMODE@@@Z	?g_cpuDetected@@3_NA	?m_bInitialized@CSalCpuInfo@@0_NA
+012161cd	?CreateRenderer@CSalSw3DVoice@@AAEPAVCSalRender@@W4CHRTFMODE@@@Z	?CreateRenderer@CSalSw3DVoice@@AAEPAVCSalRender@@W4CHRTFMODE@@@Z	?DetectCpu@@YAXXZ	?Initialize@CSalCpuInfo@@CAXXZ
+012161cd	?CreateRenderer@CSalSw3DVoice@@AAEPAVCSalRender@@W4CHRTFMODE@@@Z	?CreateRenderer@CSalSw3DVoice@@AAEPAVCSalRender@@W4CHRTFMODE@@@Z	?g_cpuHasSSE2@@3_NA	?m_bHasSSE2@CSalCpuInfo@@0_NA
+012161cd	?CreateRenderer@CSalSw3DVoice@@AAEPAVCSalRender@@W4CHRTFMODE@@@Z	?CreateRenderer@CSalSw3DVoice@@AAEPAVCSalRender@@W4CHRTFMODE@@@Z	??0CVtable_012bede0@@QAE@XZ	??0CSalRenderHrtfSSE2@@QAE@XZ
+012161cd	?CreateRenderer@CSalSw3DVoice@@AAEPAVCSalRender@@W4CHRTFMODE@@@Z	?CreateRenderer@CSalSw3DVoice@@AAEPAVCSalRender@@W4CHRTFMODE@@@Z	??0CVtable_012bedcc@@QAE@XZ	??0CSalRenderHrtfMMX@@QAE@XZ

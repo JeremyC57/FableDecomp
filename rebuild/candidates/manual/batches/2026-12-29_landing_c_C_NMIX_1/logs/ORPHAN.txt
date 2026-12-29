@@ -1,0 +1,30 @@
+orphan check: 25 symbols leave the tables; 0 of them are still a landed row's live self (Leaf line, naming_status reader; 13628 live self addresses added)
+orphan check: 25 symbols lose their last address
+orphan check: 14 landed candidate objects
+orphan check: preprocessor cache 8 hits, 6 preprocessed, 8 hits repeated in full, 0 differ
+orphan check: symbol cache 14 hits (0 of them thin rows read from their unit), 0 compiled ($S/orphan_cache)
+  ??0CVtable_012bedcc@@QAE@XZ: 0 landed objects define or reference it, 0 not cleared
+  ??0CVtable_012bede0@@QAE@XZ: 0 landed objects define or reference it, 0 not cleared
+  ??1CVtable_012bedcc@@UAE@XZ: 0 landed objects define or reference it, 0 not cleared
+  ??1CVtable_012bede0@@UAE@XZ: 0 landed objects define or reference it, 0 not cleared
+  ??_7CVtable_012bedcc@@6B@: 0 landed objects define or reference it, 0 not cleared
+  ??_7CVtable_012bede0@@6B@: 0 landed objects define or reference it, 0 not cleared
+  ??_GCVtable_012bedcc@@UAEPAXI@Z: 0 landed objects define or reference it, 0 not cleared
+  ??_GCVtable_012bede0@@UAEPAXI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CopyBlock_00c70040@CPreTransposedBoneMatrix@@SAXPAU1@PBVCMatrix3x4@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CopyBlock_00c70a60@CPreTransposedBoneMatrix@@SAXPAU1@PBVCMatrix3x4@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CopyHistory128MMX@@YAXPAFPBF@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CopyHistory128SSE@@YAXPAFPBF@Z: 0 landed objects define or reference it, 0 not cleared
+  ?MixFilteredVoice@@YAXPBFKPBUSFilteredVoice@@PAJ2@Z: 0 landed objects define or reference it, 0 not cleared
+  ?MixFilteredVoiceFadeIn@@YAXPBFPBUSFilteredVoice@@PAJ2@Z: 0 landed objects define or reference it, 0 not cleared
+  ?MixFilteredVoiceFadeOut@@YAXPBFPBUSFilteredVoice@@PAJ2@Z: 0 landed objects define or reference it, 0 not cleared
+  ?MixVoice@@YAXPBFKPBUSResampleVoice@@PAJ2@Z: 0 landed objects define or reference it, 0 not cleared
+  ?MixVoiceFadeIn@@YAXPBFPBUSResampleVoice@@PAJ2@Z: 0 landed objects define or reference it, 0 not cleared
+  ?MixVoiceFadeOut@@YAXPBFPBUSResampleVoice@@PAJ2@Z: 0 landed objects define or reference it, 0 not cleared
+  ?SetupVoice@CVtable_012bedcc@@QAEXPAUSResampleVoice@@MPBUSUnprovenImpulse52@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?SetupVoice@CVtable_012bede0@@QAEXPAUSFilteredVoice@@MPBUSUnprovenImpulse52@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?UpdateVoices@CVtable_012bedcc@@QAEX_N@Z: 0 landed objects define or reference it, 0 not cleared
+  ?UpdateVoices@CVtable_012bede0@@QAEX_N@Z: 0 landed objects define or reference it, 0 not cleared
+  ?g_pAudioMaster@@3PAUCAudioMaster@@A: 0 landed objects define or reference it, 0 not cleared
+  ?g_pAudioMaster@@3PAVCAudioMaster@@A: 0 landed objects define or reference it, 0 not cleared
+  ?g_pCodaSystem@@3PAUCCodaSystem@@A: 0 landed objects define or reference it, 0 not cleared

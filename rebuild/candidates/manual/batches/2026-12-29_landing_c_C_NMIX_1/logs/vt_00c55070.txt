@@ -1,0 +1,24 @@
+00c55070.obj ??_7CSalRenderDisableMMX@@6B@ retail 012b8ac8 slots 5 OK notes 0
+  BOUND 012b8ac8 from the landed bindings; stored by the instruction at 00c55118
+  0 OK 00c555b0 ??_ECSalRenderDisableMMX@@UAEPAXI@Z ??_G by name
+00c55070.obj ??_7CSalRenderDisableSSE2@@6B@ retail 012b8a8c slots 5 OK notes 0
+  BOUND 012b8a8c from the landed bindings; stored by the instruction at 00c550b8
+  0 OK 00c55520 ??_ECSalRenderDisableSSE2@@UAEPAXI@Z ??_G by name
+  END next table 012b8aa0 starts here, stored by the instruction at 00c550d8
+00c55070.obj ??_7CSalRenderPanDelayMMX@@6B@ retail 012b8aa0 slots 5 OK notes 0
+  BOUND 012b8aa0 from the landed bindings; stored by the instruction at 00c550d8, 00c55457
+  0 OK 00c55550 ??_ECSalRenderPanDelayMMX@@UAEPAXI@Z ??_G by name
+  END next table 012b8ab4 starts here, stored by the instruction at 00c550f8
+00c55070.obj ??_7CSalRenderPanDelaySSE2@@6B@ retail 012b8a64 slots 5 OK notes 0
+  BOUND 012b8a64 from the landed bindings; stored by the instruction at 00c55078, 00c55356
+  0 OK 00c554c0 ??_ECSalRenderPanDelaySSE2@@UAEPAXI@Z ??_G by name
+  END next table 012b8a78 starts here, stored by the instruction at 00c55098
+00c55070.obj ??_7CSalRenderPanMMX@@6B@ retail 012b8ab4 slots 5 OK notes 0
+  BOUND 012b8ab4 from the landed bindings; stored by the instruction at 00c550f8
+  0 OK 00c55580 ??_ECSalRenderPanMMX@@UAEPAXI@Z ??_G by name
+  END next table 012b8ac8 starts here, stored by the instruction at 00c55118
+00c55070.obj ??_7CSalRenderPanSSE2@@6B@ retail 012b8a78 slots 5 OK notes 0
+  BOUND 012b8a78 from the landed bindings; stored by the instruction at 00c55098
+  0 OK 00c554f0 ??_ECSalRenderPanSSE2@@UAEPAXI@Z ??_G by name
+  END next table 012b8a8c starts here, stored by the instruction at 00c550b8
+GATE2 OK

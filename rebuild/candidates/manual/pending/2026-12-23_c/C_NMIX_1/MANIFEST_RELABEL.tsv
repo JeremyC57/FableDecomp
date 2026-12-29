@@ -1,0 +1,27 @@
+address	module	name	manifest_name_now	manifest_module_now
+00c70040	_global	mmxMemcpy128	Set	CPreTransposedBoneMatrix
+00c70120	CSalRenderHrtfMMX	CSalRenderHrtfMMX	CVtable_012bedcc	CVtable_012bedcc
+00c701d0	CSalRenderHrtfMMX	~CSalRenderHrtfMMX	~CVtable_012bedcc	CVtable_012bedcc
+00c701e0	CSalRenderHrtfMMX	ClearFilterHistory	ClearScratch	CVtable_012bedcc
+00c70240	CSalRenderHrtfMMX	HrtfFadeIn	MixVoiceFadeIn	_global
+00c702e0	CSalRenderHrtfMMX	HrtfFadeOut	MixVoiceFadeOut	_global
+00c70390	CSalRenderHrtfMMX	Hrtf	MixVoice	_global
+00c70480	CSalRenderHrtfMMX	Process	Process	CVtable_012bedcc
+00c705b0	CSalRenderHrtfMMX	Params3DInit	SetupVoice	CVtable_012bedcc
+00c70750	CSalRenderHrtfMMX	UpdateFilters	UpdateVoices	CVtable_012bedcc
+00c70840	CSalRenderHrtfMMX	SetGain	SetParameters	CVtable_012bedcc
+00c708a0	CSalRenderHrtfMMX	SetPosition	Update	CVtable_012bedcc
+00c70a30	CSalRenderHrtfMMX	`scalar deleting destructor'	`scalar deleting destructor'	CVtable_012bedcc
+00c70a60	_global	sse2Memcpy128	Set	CPreTransposedBoneMatrix
+00c70b00	CSalRenderHrtfSSE2	CSalRenderHrtfSSE2	CVtable_012bede0	CVtable_012bede0
+00c70bb0	CSalRenderHrtfSSE2	~CSalRenderHrtfSSE2	~CVtable_012bede0	CVtable_012bede0
+00c70bc0	CSalRenderHrtfSSE2	ClearFilterHistory	ClearScratch	CVtable_012bede0
+00c70c10	CSalRenderHrtfSSE2	HrtfFadeIn	MixFilteredVoiceFadeIn	_global
+00c70cb0	CSalRenderHrtfSSE2	HrtfFadeOut	MixFilteredVoiceFadeOut	_global
+00c70d60	CSalRenderHrtfSSE2	Hrtf	MixFilteredVoice	_global
+00c70e50	CSalRenderHrtfSSE2	Process	Process	CVtable_012bede0
+00c70f80	CSalRenderHrtfSSE2	Params3DInit	SetupVoice	CVtable_012bede0
+00c71120	CSalRenderHrtfSSE2	UpdateFilters	UpdateVoices	CVtable_012bede0
+00c71210	CSalRenderHrtfSSE2	SetGain	SetParameters	CVtable_012bede0
+00c71270	CSalRenderHrtfSSE2	SetPosition	Update	CVtable_012bede0
+00c71400	CSalRenderHrtfSSE2	`scalar deleting destructor'	`scalar deleting destructor'	CVtable_012bede0

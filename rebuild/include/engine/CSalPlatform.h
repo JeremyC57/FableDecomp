@@ -177,6 +177,11 @@ public:
  // (0x00C6E937 `mov ecx,[0x0143BC2C] ; mov eax,[ecx+1BCh]`). Declaration with inline body only: no layout change.
  unsigned int GetSWOutputChannels()const{return m_nSWOutputChannels;}
 #endif
+#ifdef FABLE_RETAIL_CSALPLATFORM_GETSWOUTPUTCONFIG
+ // Opt-in (kit C_NMIX_1, rows 0x00C708A0 and 0x00C71270): SDK 2.10 inline ?GetSWOutputConfig@CSalPlatform@@QBEIXZ (CODAApi.lib SalRenderHrtfMMX.obj,
+ // pick-any). Fable.exe reads m_SWOutputConfig +0x1B8 in line there (0x00C708C2) and has no copy of its own.
+ unsigned int GetSWOutputConfig()const{return m_SWOutputConfig;}
+#endif
 #ifdef FABLE_RETAIL_CSALPLATFORM_GETMIXER
  // Retail opt-in (row 0x00C547A0; default off): SDK 2.10 inline ?GetMixer@CSalPlatform@@QBEPAVCSalMixer@@XZ (SalSwReverb.obj, pick-any). Retail reads
  // +0x58 inline there and has no copy of its own.

@@ -1,0 +1,141 @@
+addr       parity           behav  name
+00c54f30   RELOCATION_MATCH PASS   Mix
+00c550b0   RELOCATION_MATCH PASS   CSalRenderDisableSSE2
+00c55110   RELOCATION_MATCH PASS   CSalRenderDisableMMX
+00c5c360   WARN RELOC_NAME: ?MixFrameMonoFade@CSalMixer@@QAEXPBFQBGQBF@Z -> 00c58210 labelled 'CMixBuffer::MixMono16Ramped'
+00c5c360   WARN RELOC_NAME: ?MixFrameMono@CSalMixer@@QAEXPBFQBG@Z -> 00c581d0 labelled 'CMixBuffer::MixMono16'
+00c5c360   WARN RELOC_NAME: ?MixFrameDiscreteStereoFade@CSalMixer@@QAEXPBFQBGQBF@Z -> 00c58420 labelled 'CMixBuffer::MixStereo16Ramped'
+00c5c360   WARN RELOC_NAME: ?MixFrameDiscreteStereo@CSalMixer@@QAEXPBFQBG@Z -> 00c58370 labelled 'CMixBuffer::MixStereo16'
+00c5c360   WARN RELOC_NAME: ?MixFrameDiscreteQuadFade@CSalMixer@@QAEXPBFQBGQBF@Z -> 00c58880 labelled 'CMixBuffer::MixQuad16Ramped'
+00c5c360   WARN RELOC_NAME: ?MixFrameDiscreteQuad@CSalMixer@@QAEXPBFQBG@Z -> 00c58740 labelled 'CUnprovenAudioBuffer_00C591F0::RouteShort4'
+00c5c360   WARN RELOC_NAME: ?MixFrameDiscrete5Point1Fade@CSalMixer@@QAEXPBFQBGQBF@Z -> 00c58ce0 labelled 'CMixBuffer::MixSurround16Ramped'
+00c5c360   WARN RELOC_NAME: ?MixFrameDiscrete5Point1@CSalMixer@@QAEXPBFQBG@Z -> 00c58ab0 labelled 'CMixBuffer::MixSurround16'
+00c5c360   RELOCATION_MATCH PASS   MixRingBlock
+00c6cf40   RELOCATION_MATCH PASS   UpdateFilters
+00c6de60   RELOCATION_MATCH PASS   Params3DInit
+00c6eef0   WARN RELOC_NAME: ?sse2MixFade@SalRenderDisableSSE2@@YAXPBFKPAJFF@Z -> 00c6ed70 labelled 'ScaleAccumulate16Ramp'
+00c6eef0   WARN RELOC_NAME: ?sse2Mix@SalRenderDisableSSE2@@YAXPBFKPAJF@Z -> 00c6ecd0 labelled 'Row00c6ecd0::ScaleAccumulate16'
+00c6eef0   RELOCATION_MATCH PASS   Process
+00c6fe10   WARN RELOC_NAME: ?mmxMixFade@SalRenderDisableMMX@@YAXPBFKPAJFF@Z -> 00c6fc80 labelled '_global::CUnprovenMixKernel_00c6fc80'
+00c6fe10   WARN RELOC_NAME: ?mmxMix@SalRenderDisableMMX@@YAXPBFKPAJF@Z -> 00c6fbb0 labelled '_global::ScaleAccumulate16MMX_00c6fbb0'
+00c6fe10   RELOCATION_MATCH PASS   Process
+00c701e0   MATCH            PASS   ClearFilterHistory
+00c70390   RELOCATION_MATCH PASS   Hrtf
+00c70750   RELOCATION_MATCH PASS   UpdateFilters
+00c70a30   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00c70bc0   MATCH            PASS   ClearFilterHistory
+00c70d60   RELOCATION_MATCH PASS   Hrtf
+00c71120   RELOCATION_MATCH PASS   UpdateFilters
+00c71400   RELOCATION_MATCH PASS   `scalar deleting destructor'
+0121618b   RELOCATION_MATCH PASS   Unwind@0121618b
+012161ac   RELOCATION_MATCH PASS   Unwind@012161ac
+012161cd   RELOCATION_MATCH PASS   Unwind@012161cd
+
+WINS: 19
+  00c54f30 RELOCATION_MATCH CSalSw3DVoice::?Mix@CSalSw3DVoice@@UAEXAAVCSalSwBuffer@@I_N@Z
+  00c550b0 RELOCATION_MATCH CSalRenderDisableSSE2::??0CSalRenderDisableSSE2@@QAE@XZ
+  00c55110 RELOCATION_MATCH CSalRenderDisableMMX::??0CSalRenderDisableMMX@@QAE@XZ
+  00c5c360 RELOCATION_MATCH CSoftwareStreamVoice::?MixRingBlock@CSoftwareStreamVoice@@QAEXXZ
+  00c6cf40 RELOCATION_MATCH CSalRenderPanDelay::?UpdateFilters@CSalRenderPanDelay@@AAEX_N@Z
+  00c6de60 RELOCATION_MATCH CSalRenderPan::?Params3DInit@CSalRenderPan@@AAEXPAUFilterPan@@M@Z
+  00c6eef0 RELOCATION_MATCH CSalRenderDisableSSE2::?Process@CSalRenderDisableSSE2@@UAEXPBFAAY03PAH@Z
+  00c6fe10 RELOCATION_MATCH CSalRenderDisableMMX::?Process@CSalRenderDisableMMX@@UAEXPBFAAY03PAH@Z
+  00c701e0 MATCH CSalRenderHrtfMMX::?ClearFilterHistory@CSalRenderHrtfMMX@@UAEXXZ
+  00c70390 RELOCATION_MATCH CSalRenderHrtfMMX::?Hrtf@CSalRenderHrtfMMX@@CAXPBFIPBUFilterHrtfMMX@@PAH2@Z
+  00c70750 RELOCATION_MATCH CSalRenderHrtfMMX::?UpdateFilters@CSalRenderHrtfMMX@@AAEX_N@Z
+  00c70a30 RELOCATION_MATCH CSalRenderHrtfMMX::??_GCSalRenderHrtfMMX@@UAEPAXI@Z
+  00c70bc0 MATCH CSalRenderHrtfSSE2::?ClearFilterHistory@CSalRenderHrtfSSE2@@UAEXXZ
+  00c70d60 RELOCATION_MATCH CSalRenderHrtfSSE2::?Hrtf@CSalRenderHrtfSSE2@@CAXPBFIPBUFilterHrtfSSE2@@PAH2@Z
+  00c71120 RELOCATION_MATCH CSalRenderHrtfSSE2::?UpdateFilters@CSalRenderHrtfSSE2@@AAEX_N@Z
+  00c71400 RELOCATION_MATCH CSalRenderHrtfSSE2::??_GCSalRenderHrtfSSE2@@UAEPAXI@Z
+  0121618b RELOCATION_MATCH _global::?CreateRenderer@CSalSw3DVoice@@AAEPAVCSalRender@@W4CHRTFMODE@@@Z
+  012161ac RELOCATION_MATCH _global::?CreateRenderer@CSalSw3DVoice@@AAEPAVCSalRender@@W4CHRTFMODE@@@Z
+  012161cd RELOCATION_MATCH _global::?CreateRenderer@CSalSw3DVoice@@AAEPAVCSalRender@@W4CHRTFMODE@@@Z
+addr       parity           behav  name
+00c55070   RELOCATION_MATCH PASS   CSalRenderPanDelaySSE2
+00c550d0   RELOCATION_MATCH PASS   CSalRenderPanDelayMMX
+00c55270   WARN RELOC_NAME: ?Initialize@CSalCpuInfo@@CAXXZ -> 00c52e40 labelled '_global::DetectCpu'
+00c55270   RELOCATION_MATCH PASS   CreateRenderer
+00c6cc60   RELOCATION_MATCH PASS   Process
+00c6d150   WARN RELOC_NAME: _filter3dGetFilterPair -> 00c400d0 labelled '_global::LookupDirectionFilterPair'
+00c6d150   RELOCATION_MATCH PASS   SetPosition
+00c6dea0   RELOCATION_MATCH PASS   UpdateFilters
+00c6f3e0   WARN RELOC_NAME: ?mmxMixFadeUnaligned@SalRenderPanDelayMMX@@YAXPBFKPAJFF@Z -> 00c6f1a0 labelled '_global::CUnprovenMixKernel_00c6f1a0'
+00c6f3e0   RELOCATION_MATCH PASS   Process
+00c70120   RELOCATION_MATCH PASS   CSalRenderHrtfMMX
+00c70240   RELOCATION_MATCH PASS   HrtfFadeIn
+00c70480   RELOCATION_MATCH PASS   Process
+00c70840   RELOCATION_MATCH PASS   SetGain
+00c70b00   RELOCATION_MATCH PASS   CSalRenderHrtfSSE2
+00c70c10   RELOCATION_MATCH PASS   HrtfFadeIn
+00c70e50   RELOCATION_MATCH PASS   Process
+00c71210   RELOCATION_MATCH PASS   SetGain
+00c72e00   WARN RELOC_NAME: ?g_OpenAL@@3VCSalOpenAL@@A -> 0143bdb0 labelled 'g_AudioContext'
+00c72e00   RELOCATION_MATCH PASS   CalcParams
+01216196   RELOCATION_MATCH PASS   Unwind@01216196
+012161b7   RELOCATION_MATCH PASS   Unwind@012161b7
+
+WINS: 18
+  00c55070 RELOCATION_MATCH CSalRenderPanDelaySSE2::??0CSalRenderPanDelaySSE2@@QAE@XZ
+  00c550d0 RELOCATION_MATCH CSalRenderPanDelayMMX::??0CSalRenderPanDelayMMX@@QAE@XZ
+  00c55270 RELOCATION_MATCH CSalSw3DVoice::?CreateRenderer@CSalSw3DVoice@@AAEPAVCSalRender@@W4CHRTFMODE@@@Z
+  00c6cc60 RELOCATION_MATCH CSalRenderPanDelay::?Process@CSalRenderPanDelay@@UAEXPBFAAY03PAH@Z
+  00c6d150 RELOCATION_MATCH CSalRenderPanDelay::?SetPosition@CSalRenderPanDelay@@UAEXMMMMPBM_N1@Z
+  00c6dea0 RELOCATION_MATCH CSalRenderPan::?UpdateFilters@CSalRenderPan@@AAEX_N@Z
+  00c6f3e0 RELOCATION_MATCH CSalRenderPanDelayMMX::?Process@CSalRenderPanDelayMMX@@UAEXPBFAAY03PAH@Z
+  00c70120 RELOCATION_MATCH CSalRenderHrtfMMX::??0CSalRenderHrtfMMX@@QAE@XZ
+  00c70240 RELOCATION_MATCH CSalRenderHrtfMMX::?HrtfFadeIn@CSalRenderHrtfMMX@@CAXPBFPBUFilterHrtfMMX@@PAH2@Z
+  00c70480 RELOCATION_MATCH CSalRenderHrtfMMX::?Process@CSalRenderHrtfMMX@@UAEXPBFAAY03PAH@Z
+  00c70840 RELOCATION_MATCH CSalRenderHrtfMMX::?SetGain@CSalRenderHrtfMMX@@UAEXMPBM_N@Z
+  00c70b00 RELOCATION_MATCH CSalRenderHrtfSSE2::??0CSalRenderHrtfSSE2@@QAE@XZ
+  00c70c10 RELOCATION_MATCH CSalRenderHrtfSSE2::?HrtfFadeIn@CSalRenderHrtfSSE2@@CAXPBFPBUFilterHrtfSSE2@@PAH2@Z
+  00c70e50 RELOCATION_MATCH CSalRenderHrtfSSE2::?Process@CSalRenderHrtfSSE2@@UAEXPBFAAY03PAH@Z
+  00c71210 RELOCATION_MATCH CSalRenderHrtfSSE2::?SetGain@CSalRenderHrtfSSE2@@UAEXMPBM_N@Z
+  00c72e00 RELOCATION_MATCH CSalOpenALVoice::?CalcParams@CSalOpenALVoice@@AAEXPBVCCodaSource@@_J@Z
+  01216196 RELOCATION_MATCH _global::?CreateRenderer@CSalSw3DVoice@@AAEPAVCSalRender@@W4CHRTFMODE@@@Z
+  012161b7 RELOCATION_MATCH _global::?CreateRenderer@CSalSw3DVoice@@AAEPAVCSalRender@@W4CHRTFMODE@@@Z
+addr       parity           behav  name
+00c55090   RELOCATION_MATCH PASS   CSalRenderPanSSE2
+00c550f0   RELOCATION_MATCH PASS   CSalRenderPanMMX
+00c5b0f0   RELOCATION_MATCH PASS   Mix
+00c6cef0   RELOCATION_MATCH PASS   Params3DInit
+00c6d630   RELOCATION_MATCH PASS   Process
+00c6e410   WARN RELOC_NAME: ?sse2MixFade@SalRenderPanSSE2@@YAXPBFKPAJFF@Z -> 00c6e290 labelled 'ScaleAccumulate16Ramp'
+00c6e410   WARN RELOC_NAME: ?sse2Mix@SalRenderPanSSE2@@YAXPBFKPAJF@Z -> 00c6e1f0 labelled 'Row00c6e1f0::ScaleAccumulate16'
+00c6e410   RELOCATION_MATCH PASS   Process
+00c6f990   WARN RELOC_NAME: ?mmxMixFade@SalRenderPanMMX@@YAXPBFKPAJFF@Z -> 00c6f800 labelled '_global::CUnprovenMixKernel_00c6f800'
+00c6f990   WARN RELOC_NAME: ?mmxMix@SalRenderPanMMX@@YAXPBFKPAJF@Z -> 00c6f730 labelled '_global::ScaleAccumulate16MMX_00c6f730'
+00c6f990   RELOCATION_MATCH PASS   Process
+00c701d0   RELOCATION_MATCH PASS   ~CSalRenderHrtfMMX
+00c702e0   RELOCATION_MATCH PASS   HrtfFadeOut
+00c705b0   RELOCATION_MATCH PASS   Params3DInit
+00c708a0   WARN RELOC_NAME: _filter3dGetFilterPair -> 00c400d0 labelled '_global::LookupDirectionFilterPair'
+00c708a0   RELOCATION_MATCH PASS   SetPosition
+00c70bb0   RELOCATION_MATCH PASS   ~CSalRenderHrtfSSE2
+00c70cb0   RELOCATION_MATCH PASS   HrtfFadeOut
+00c70f80   RELOCATION_MATCH PASS   Params3DInit
+00c71270   WARN RELOC_NAME: _filter3dGetFilterPair -> 00c400d0 labelled '_global::LookupDirectionFilterPair'
+00c71270   RELOCATION_MATCH PASS   SetPosition
+01216180   RELOCATION_MATCH PASS   Unwind@01216180
+012161a1   RELOCATION_MATCH PASS   Unwind@012161a1
+012161c2   RELOCATION_MATCH PASS   Unwind@012161c2
+
+WINS: 18
+  00c55090 RELOCATION_MATCH CSalRenderPanSSE2::??0CSalRenderPanSSE2@@QAE@XZ
+  00c550f0 RELOCATION_MATCH CSalRenderPanMMX::??0CSalRenderPanMMX@@QAE@XZ
+  00c5b0f0 RELOCATION_MATCH CSalSwBaseVoice::?Mix@CSalSwBaseVoice@@MAEXAAVCSalSwBuffer@@I_N@Z
+  00c6cef0 RELOCATION_MATCH CSalRenderPanDelay::?Params3DInit@CSalRenderPanDelay@@AAEXPAUFilterPanDelay@@MI@Z
+  00c6d630 RELOCATION_MATCH CSalRenderPanDelaySSE2::?Process@CSalRenderPanDelaySSE2@@UAEXPBFAAY03PAH@Z
+  00c6e410 RELOCATION_MATCH CSalRenderPanSSE2::?Process@CSalRenderPanSSE2@@UAEXPBFAAY03PAH@Z
+  00c6f990 RELOCATION_MATCH CSalRenderPanMMX::?Process@CSalRenderPanMMX@@UAEXPBFAAY03PAH@Z
+  00c701d0 RELOCATION_MATCH CSalRenderHrtfMMX::??1CSalRenderHrtfMMX@@UAE@XZ
+  00c702e0 RELOCATION_MATCH CSalRenderHrtfMMX::?HrtfFadeOut@CSalRenderHrtfMMX@@CAXPBFPBUFilterHrtfMMX@@PAH2@Z
+  00c705b0 RELOCATION_MATCH CSalRenderHrtfMMX::?Params3DInit@CSalRenderHrtfMMX@@AAEXPAUFilterHrtfMMX@@MPBUFirFilter@@@Z
+  00c708a0 RELOCATION_MATCH CSalRenderHrtfMMX::?SetPosition@CSalRenderHrtfMMX@@UAEXMMMMPBM_N1@Z
+  00c70bb0 RELOCATION_MATCH CSalRenderHrtfSSE2::??1CSalRenderHrtfSSE2@@UAE@XZ
+  00c70cb0 RELOCATION_MATCH CSalRenderHrtfSSE2::?HrtfFadeOut@CSalRenderHrtfSSE2@@CAXPBFPBUFilterHrtfSSE2@@PAH2@Z
+  00c70f80 RELOCATION_MATCH CSalRenderHrtfSSE2::?Params3DInit@CSalRenderHrtfSSE2@@AAEXPAUFilterHrtfSSE2@@MPBUFirFilter@@@Z
+  00c71270 RELOCATION_MATCH CSalRenderHrtfSSE2::?SetPosition@CSalRenderHrtfSSE2@@UAEXMMMMPBM_N1@Z
+  01216180 RELOCATION_MATCH _global::?CreateRenderer@CSalSw3DVoice@@AAEPAVCSalRender@@W4CHRTFMODE@@@Z
+  012161a1 RELOCATION_MATCH _global::?CreateRenderer@CSalSw3DVoice@@AAEPAVCSalRender@@W4CHRTFMODE@@@Z
+  012161c2 RELOCATION_MATCH _global::?CreateRenderer@CSalSw3DVoice@@AAEPAVCSalRender@@W4CHRTFMODE@@@Z

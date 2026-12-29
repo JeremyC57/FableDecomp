@@ -1,0 +1,26 @@
+moves 23 expected 23
+
+MOVE	00c70040	split_unknown	->	agree_descriptive	1	?mmxMemcpy128@@YAXPAXPBX@Z
+MOVE	00c70120	standin	->	agree_descriptive	1	??0CSalRenderHrtfMMX@@QAE@XZ
+MOVE	00c701d0	standin	->	agree_descriptive	1	??1CSalRenderHrtfMMX@@UAE@XZ
+MOVE	00c701e0	standin	->	agree_descriptive	1	?ClearFilterHistory@CSalRenderHrtfMMX@@UAEXXZ
+MOVE	00c70480	standin	->	agree_descriptive	1	?Process@CSalRenderHrtfMMX@@UAEXPBFAAY03PAH@Z
+MOVE	00c705b0	standin	->	agree_descriptive	1	?Params3DInit@CSalRenderHrtfMMX@@AAEXPAUFilterHrtfMMX@@MPBUFirFilter@@@Z
+MOVE	00c70750	standin	->	agree_descriptive	1	?UpdateFilters@CSalRenderHrtfMMX@@AAEX_N@Z
+MOVE	00c70840	standin	->	agree_descriptive	1	?SetGain@CSalRenderHrtfMMX@@UAEXMPBM_N@Z
+MOVE	00c708a0	standin	->	agree_descriptive	1	?SetPosition@CSalRenderHrtfMMX@@UAEXMMMMPBM_N1@Z
+MOVE	00c70a30	standin	->	agree_descriptive	1	??_GCSalRenderHrtfMMX@@UAEPAXI@Z
+MOVE	00c70a60	split_unknown	->	agree_descriptive	1	?sse2Memcpy128@@YAXPAXPBX@Z
+MOVE	00c70b00	standin	->	agree_descriptive	1	??0CSalRenderHrtfSSE2@@QAE@XZ
+MOVE	00c70bb0	standin	->	agree_descriptive	1	??1CSalRenderHrtfSSE2@@UAE@XZ
+MOVE	00c70bc0	standin	->	agree_descriptive	1	?ClearFilterHistory@CSalRenderHrtfSSE2@@UAEXXZ
+MOVE	00c70e50	standin	->	agree_descriptive	1	?Process@CSalRenderHrtfSSE2@@UAEXPBFAAY03PAH@Z
+MOVE	00c70f80	standin	->	agree_descriptive	1	?Params3DInit@CSalRenderHrtfSSE2@@AAEXPAUFilterHrtfSSE2@@MPBUFirFilter@@@Z
+MOVE	00c71120	standin	->	agree_descriptive	1	?UpdateFilters@CSalRenderHrtfSSE2@@AAEX_N@Z
+MOVE	00c71210	standin	->	agree_descriptive	1	?SetGain@CSalRenderHrtfSSE2@@UAEXMPBM_N@Z
+MOVE	00c71270	standin	->	agree_descriptive	1	?SetPosition@CSalRenderHrtfSSE2@@UAEXMMMMPBM_N1@Z
+MOVE	00c71400	standin	->	agree_descriptive	1	??_GCSalRenderHrtfSSE2@@UAEPAXI@Z
+MOVE	012bedcc	standin	->	agree_descriptive	1	
+MOVE	012bede0	standin	->	agree_descriptive	1	
+MOVE	0143bc2c	split_unknown	->	agree_descriptive	1	
+addresses that gain a spelling outside EXPECTED_MOVES: 0

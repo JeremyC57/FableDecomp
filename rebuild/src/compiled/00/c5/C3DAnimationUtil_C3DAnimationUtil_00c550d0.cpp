@@ -9,7 +9,6 @@
 //   mov eax,esi ; pop esi ; ret`.
 // Name (NF447, two sources): (1) the SDK SalSw3DVoice.obj CreateRenderer constructs CSalRenderPanDelayMMX for C_HRTF_DELAY in its MMX branch,
 //   where retail 0x00C55270 builds the 0x214-byte object with vtable 0x012B8AA0, and the SDK object defines this COMDAT; (2) the vtable's own
-//   slots (ClearFilterHistory = the SDK size, Process over the MMX kernels; NF441 CLASS_TABLE). Was the shared stand-in ??0C3DAnimationUtil@@QAE@XZ
-//   (a propagated label, also on 0x00C55090 .. 0x00C55110).
-// Flags: /EHsc (the unit's).
+//   slots (ClearFilterHistory = the SDK size, Process over the MMX kernels; NF441 CLASS_TABLE).
+// Flags: /EHsc
 #include "../src/compiled/00/c5/CAudioSource_CreateProcessor_00c55270.cpp"

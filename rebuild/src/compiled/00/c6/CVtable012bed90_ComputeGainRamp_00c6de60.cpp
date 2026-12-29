@@ -11,18 +11,18 @@
 //   path + FABLE_PORTABLE twin); the row has no asm of its own. C++/intrinsic attempts: asm/w3 ATTEMPTS.tsv family FISTP.
 // Name (NF452, two sources): (1) the GameCODA 2.10 SDK (CODAApiDbg.lib Debug/SalRenderPan.obj CodeView class / method record + CODAApi.lib Release/SalRenderPan.obj body): private void Params3DInit(FilterPan*, float) / void UpdateFilters(const bool); (2) the Release
 //   bodies tie exactly: Params3DInit 17 instructions / `ret 8` = retail 17 / `ret 8`; UpdateFilters 111 / `ret 4` = retail 111 / `ret 4`;
-//   the Release SetGain / SetPosition relocate their one call to UpdateFilters, as retail 0x00C6E020 / 0x00C6E050 call 0x00C6DEA0. Were
-//   ?ComputeGainRamp@CVtable_012bed90@@QAEXPAUSGainRamp@@M@Z / ?RebuildGain@CVtable_012bed90@@QAEX_N@Z (descriptive).
+//   the Release SetGain / SetPosition relocate their one call to UpdateFilters, as retail 0x00C6E020 / 0x00C6E050 call 0x00C6DEA0.
 // Callees: KERNEL32 EnterCriticalSection / LeaveCriticalSection (IAT 0x0143FE0C / 0x0143FE10) through CSalMutex::Enter / Leave on m_mutexUpdate
-//   (+0x04; the critical section +0x08); 32767.0f 0x0129C820; g_pAudioMaster 0x0143BC2C (the landed CAudioMaster view of the SDK
-//   g_pSal / CSalPlatform::m_nSWOutputChannels at +0x1BC, kept as in the HEAD row: follow-up port onto engine/CSalPlatform.h).
+//   (+0x04; the critical section +0x08); 32767.0f 0x0129C820; g_pSal 0x0143BC2C (CSalPlatform::GetSWOutputChannels, +0x1BC).
+#define FABLE_RETAIL_CSALPLATFORM_GETSWOUTPUTCHANNELS
+#define FABLE_RETAIL_PASS22_CSALSW_CALCPARAMS
+#define FABLE_RETAIL_PASS22_CCODACONTEXT_CREATE
 #define FABLE_RETAIL_CSALPLATFORM_CREATE_MIXER_PASS23
 #define FABLE_RETAIL_CSALRENDER_MEMBERS
 #define FABLE_RETAIL_CSALMUTEX_ENTER_LEAVE
 #include "engine/CSalRenderPan.h"   // CSalRenderPan (vtable 0x012BED90) : CSalRender (m_mutexUpdate +0x04, m_fGain +0x20, m_bUpdate +0x24)
+#include "engine/CSalPlatform.h"   // g_pSal 0x0143BC2C
 #include "libpk/FtoL.h"
-struct CAudioMaster { unsigned char _pad[0x1bc]; unsigned long m_outputChannels; };   // the landed Process rows' view of g_pSal (+0x1BC)
-extern CAudioMaster* g_pAudioMaster;                                        // 0x0143BC2C
 
 void CSalRenderPan::Params3DInit(FilterPan* pFilter, float fGainPan)
 {
@@ -40,14 +40,14 @@ void CSalRenderPan::UpdateFilters(const bool bNew)
     if (bNew) {
         Params3DInit(&m_pParamsNew->pan[0], m_fGainPan[0]);
         Params3DInit(&m_pParamsNew->pan[1], m_fGainPan[1]);
-        if (g_pAudioMaster->m_outputChannels >= 4) {
+        if (g_pSal->GetSWOutputChannels() >= 4) {
             Params3DInit(&m_pParamsNew->pan[2], m_fGainPan[2]);
             Params3DInit(&m_pParamsNew->pan[3], m_fGainPan[3]);
         }
     } else {
         Params3DInit(&m_pParamsCurrent->pan[0], m_fGainPan[0]);
         Params3DInit(&m_pParamsCurrent->pan[1], m_fGainPan[1]);
-        if (g_pAudioMaster->m_outputChannels >= 4) {
+        if (g_pSal->GetSWOutputChannels() >= 4) {
             Params3DInit(&m_pParamsCurrent->pan[2], m_fGainPan[2]);
             Params3DInit(&m_pParamsCurrent->pan[3], m_fGainPan[3]);
         }

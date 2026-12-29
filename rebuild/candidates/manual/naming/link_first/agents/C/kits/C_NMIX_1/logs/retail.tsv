@@ -1,0 +1,57 @@
+00c54f30	EQUAL	245 bytes in 1 sections, all targets proven
+00c55070	EQUAL	18 bytes in 1 sections, all targets proven
+00c55090	EQUAL	18 bytes in 1 sections, all targets proven
+00c550b0	EQUAL	18 bytes in 1 sections, all targets proven
+00c550d0	EQUAL	18 bytes in 1 sections, all targets proven
+00c550f0	EQUAL	18 bytes in 1 sections, all targets proven
+00c55110	EQUAL	18 bytes in 1 sections, all targets proven
+00c55270	EQUAL	777 bytes in 3 sections, all targets proven
+00c5b0f0	EQUAL	116 bytes in 1 sections, all targets proven
+00c5c360	EQUAL	1173 bytes in 1 sections, all targets proven
+00c6cc60	EQUAL	648 bytes in 1 sections, all targets proven
+00c6cef0	EQUAL	70 bytes in 2 sections, all targets proven
+00c6cf40	EQUAL	476 bytes in 2 sections, all targets proven
+00c6d150	EQUAL	523 bytes in 4 sections, all targets proven
+00c6d630	EQUAL	808 bytes in 1 sections, all targets proven
+00c6de60	EQUAL	63 bytes in 2 sections, all targets proven
+00c6dea0	EQUAL	373 bytes in 2 sections, all targets proven
+00c6e410	EQUAL	533 bytes in 1 sections, all targets proven
+00c6eef0	EQUAL	507 bytes in 1 sections, all targets proven
+00c6f3e0	EQUAL	834 bytes in 1 sections, all targets proven
+00c6f990	EQUAL	533 bytes in 1 sections, all targets proven
+00c6fe10	EQUAL	507 bytes in 1 sections, all targets proven
+00c70040	EQUAL	141 bytes in 1 sections, all targets proven
+00c70120	EQUAL	167 bytes in 1 sections, all targets proven
+00c701d0	EQUAL	11 bytes in 1 sections, all targets proven
+00c701e0	EQUAL	92 bytes in 1 sections, all targets proven
+00c70240	EQUAL	160 bytes in 1 sections, all targets proven
+00c702e0	EQUAL	163 bytes in 1 sections, all targets proven
+00c70390	EQUAL	228 bytes in 1 sections, all targets proven
+00c70480	EQUAL	294 bytes in 1 sections, all targets proven
+00c705b0	EQUAL	419 bytes in 2 sections, all targets proven
+00c70750	EQUAL	225 bytes in 1 sections, all targets proven
+00c70840	EQUAL	92 bytes in 1 sections, all targets proven
+00c708a0	EQUAL	417 bytes in 6 sections, all targets proven
+00c70a30	EQUAL	30 bytes in 1 sections, all targets proven
+00c70a60	EQUAL	91 bytes in 1 sections, all targets proven
+00c70b00	EQUAL	167 bytes in 1 sections, all targets proven
+00c70bb0	EQUAL	11 bytes in 1 sections, all targets proven
+00c70bc0	EQUAL	66 bytes in 1 sections, all targets proven
+00c70c10	EQUAL	160 bytes in 1 sections, all targets proven
+00c70cb0	EQUAL	163 bytes in 1 sections, all targets proven
+00c70d60	EQUAL	228 bytes in 1 sections, all targets proven
+00c70e50	EQUAL	294 bytes in 1 sections, all targets proven
+00c70f80	EQUAL	419 bytes in 2 sections, all targets proven
+00c71120	EQUAL	225 bytes in 1 sections, all targets proven
+00c71210	EQUAL	92 bytes in 1 sections, all targets proven
+00c71270	EQUAL	417 bytes in 6 sections, all targets proven
+00c71400	EQUAL	30 bytes in 1 sections, all targets proven
+00c72e00	EQUAL	485 bytes in 2 sections, all targets proven
+01216180	EQUAL	unwind block of ?CreateRenderer@CSalSw3DVoice@@AAEPAVCSalRender@@W4CHRTFMODE@@@Z, 98 bytes, reached from its function at 00c55270
+0121618b	EQUAL	unwind block of ?CreateRenderer@CSalSw3DVoice@@AAEPAVCSalRender@@W4CHRTFMODE@@@Z, 98 bytes, reached from its function at 00c55270
+01216196	EQUAL	unwind block of ?CreateRenderer@CSalSw3DVoice@@AAEPAVCSalRender@@W4CHRTFMODE@@@Z, 98 bytes, reached from its function at 00c55270
+012161a1	EQUAL	unwind block of ?CreateRenderer@CSalSw3DVoice@@AAEPAVCSalRender@@W4CHRTFMODE@@@Z, 98 bytes, reached from its function at 00c55270
+012161ac	EQUAL	unwind block of ?CreateRenderer@CSalSw3DVoice@@AAEPAVCSalRender@@W4CHRTFMODE@@@Z, 98 bytes, reached from its function at 00c55270
+012161b7	EQUAL	unwind block of ?CreateRenderer@CSalSw3DVoice@@AAEPAVCSalRender@@W4CHRTFMODE@@@Z, 98 bytes, reached from its function at 00c55270
+012161c2	EQUAL	unwind block of ?CreateRenderer@CSalSw3DVoice@@AAEPAVCSalRender@@W4CHRTFMODE@@@Z, 98 bytes, reached from its function at 00c55270
+012161cd	EQUAL	unwind block of ?CreateRenderer@CSalSw3DVoice@@AAEPAVCSalRender@@W4CHRTFMODE@@@Z, 98 bytes, reached from its function at 00c55270

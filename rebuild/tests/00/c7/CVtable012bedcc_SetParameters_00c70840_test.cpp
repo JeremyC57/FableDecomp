@@ -1,20 +1,24 @@
+// Behaviour test for 0x00C70840: CSalRenderHrtfMMX::SetGain(gain, macros, new) -- takes over gains that are another
+// Each of the three values the same or another.
 #include <stdio.h>
-// CVtable_012bedcc::SetParameters(float volume,const float* gains,bool crossfade) -- Update changed mixer gains and rebuild the voices.
-// Leaf: ?SetParameters@CVtable_012bedcc@@UAEXMPBM_N@Z
-// Identity: descriptive. Own common base constructor00c6e6a0 initializes polymorphic lock at4, Win32 section8,volume32/crossfade36. Full destructor00c6e630 resets common object root012b5868 at00c6e64a; lock deleting destructor00c5d5b0 has no further base. Sibling derived constructor00c6d9d0 starts its own six gain/step pairs at40, proving base40 rather than168. Concrete constructors00c70120/00c70b00 round the scratch raw address168 upward to16-byte alignment and store pointer440. Derived scratch raw combines64short history+128short input+8short alignment slack at40; pointer440. Own block copy reads/writes128bytes of short history. Typed two voice pairs start444; constructor aligned coefficient pointers and SetupVoice stores prove voice fields, sizes292/676, and short coefficient data. Class/field names for this library remain descriptive; no library PDB identity claimed. Target compares volume/gains, calls UpdateVoices00c70750 only when one changes.
-// Layout: true root/mixer base40 and lock member; derived history/scratch member and typed voice records, float gains; no active engine header.
-#include <stddef.h>
-class CUnprovenLibraryObject_012B5868{public:virtual ~CUnprovenLibraryObject_012B5868(){}};
-struct CRITICAL_SECTION{void* DebugInfo;long LockCount,RecursionCount;void* OwningThread;void* LockSemaphore;unsigned long SpinCount;};
-class CUnprovenLock_012B8FC8{public:virtual ~CUnprovenLock_012B8FC8(){}CRITICAL_SECTION Section;};
-class CVtable_012beda4:public CUnprovenLibraryObject_012B5868{public:virtual ~CVtable_012beda4(){}virtual void Clear(){}virtual void Process(const short*,long* const*){}virtual void SetParameters(float,const float*,bool)=0;virtual void Update(float,float,float,float,const float*,bool,bool){}CUnprovenLock_012B8FC8 Lock;float m_volume;bool m_crossfade;};
-struct SUnprovenHistoryScratch{short Raw[200];short* Aligned;};
-struct SResampleVoice{short Raw[136];short* Coefficients;unsigned long SampleDelay;long m_offset;unsigned long m_increment;bool m_muted,m_swapOutputs;unsigned short m_pan;};
-struct SFilteredVoice{short Raw[328];short* Coefficients;unsigned long SampleDelay;long m_offset;unsigned long m_increment;bool m_muted,m_swapOutputs;unsigned short m_pan;};
-template<class Voice>struct SUnprovenVoicePair{Voice A,B;};
-#ifdef _MSC_VER
-typedef char MixerBaseSize[sizeof(CVtable_012beda4)==40?1:-1];typedef char VoiceSize[sizeof(SResampleVoice)==0x124?1:-1];typedef char FilteredVoiceSize[sizeof(SFilteredVoice)==0x2a4?1:-1];
-#endif
-class CVtable_012bedcc:public CVtable_012beda4{public:SUnprovenHistoryScratch Scratch;SUnprovenVoicePair<SResampleVoice> Block0,Block1;SUnprovenVoicePair<SResampleVoice>* PFront;SUnprovenVoicePair<SResampleVoice>* PBack;float m_gains[2];float m_front,m_rear;const void* m_taps[2];virtual void SetParameters(float,const float*,bool);void UpdateVoices(bool);};
-void CVtable_012bedcc::SetParameters(float volume,const float* gains,bool crossfade){if(m_volume!=volume||m_gains[0]!=gains[0]||m_gains[1]!=gains[1]){m_volume=volume;m_gains[0]=gains[0];m_gains[1]=gains[1];UpdateVoices(crossfade);}}
-static int calls,bad;static bool expectedFlag;static float expectedVolume,expected0,expected1;static CVtable_012bedcc* expectedOwner;void CVtable_012bedcc::UpdateVoices(bool flag){++calls;if(this!=expectedOwner||flag!=expectedFlag||m_volume!=expectedVolume||m_gains[0]!=expected0||m_gains[1]!=expected1)bad=1;}int main(){CVtable_012bedcc object;expectedOwner=&object;object.m_volume=1.0f;object.m_gains[0]=2.0f;object.m_gains[1]=3.0f;float gains[2]={2.0f,3.0f};object.SetParameters(1.0f,gains,false);bool ok=!calls;expectedVolume=4.0f;expected0=2.0f;expected1=3.0f;expectedFlag=true;object.SetParameters(4.0f,gains,true);ok=ok&&calls==1&&!bad;gains[0]=5.0f;expected0=5.0f;expectedFlag=false;object.SetParameters(4.0f,gains,false);ok=ok&&calls==2&&!bad;gains[1]=6.0f;expected1=6.0f;object.SetParameters(4.0f,gains,false);ok=ok&&calls==3&&!bad;object.SetParameters(4.0f,gains,true);ok=ok&&calls==3;object.SetParameters(4.0f,object.m_gains,false);ok=ok&&calls==3;puts(ok?"00c70840_TEST PASS":"00c70840_TEST FAIL");return ok?0:1;}
+#include <stdlib.h>
+#include <string.h>
+static int g_fails;
+#define CHECK(c) do { if (!(c)) { ++g_fails; printf("line %d: %s\n", __LINE__, #c); } } while (0)
+static char g_log[2048]; static void Log(const char* what) { strcat(g_log, what); strcat(g_log, " "); }
+#define EXPECT(s) do { if (strcmp(g_log, s)) { ++g_fails; printf("line %d: ran      %s\n   expected %s\n", __LINE__, g_log, s); } g_log[0] = 0; } while (0)
+template<class T> static T& At(void* object, int offset) { return *(T*)((char*)object + offset); }
+extern "C" void __fastcall Function(void* self, void* edx, float gain, const float* macros, bool other);
+#pragma comment(linker, "/alternatename:@Function@20=?SetGain@CSalRenderHrtfMMX@@UAEXMPBM_N@Z")
+static char g_self[0x66C]; static bool g_other; static float g_want[3];
+extern "C" void __fastcall Update(void* self, void*, bool other) { CHECK(self == g_self && other == g_other && At<float>(self, 0x20) == g_want[0] && At<float>(self, 0x654) == g_want[1] && At<float>(self, 0x654 + 4) == g_want[2]); Log("update"); }
+#pragma comment(linker, "/alternatename:?UpdateFilters@CSalRenderHrtfMMX@@AAEX_N@Z=@Update@12")
+int main()
+{
+    for (int k = 0; k < 16; ++k) {
+        g_other = (k & 8) != 0; At<float>(g_self, 0x20) = 1; At<float>(g_self, 0x654) = 2; At<float>(g_self, 0x654 + 4) = 3; for (int i = 0; i < 3; ++i) g_want[i] = i + 1 + (k >> i & 1 ? 0.5f : 0);
+        Function(g_self, 0, g_want[0], g_want + 1, g_other); EXPECT(k & 7 ? "update " : ""); CHECK(At<float>(g_self, 0x20) == g_want[0] && At<float>(g_self, 0x654) == g_want[1] && At<float>(g_self, 0x654 + 4) == g_want[2]);
+    }
+    printf(g_fails ? "00c70840_TEST FAIL\n" : "00c70840_TEST PASS\n");
+    return g_fails ? 1 : 0;
+}

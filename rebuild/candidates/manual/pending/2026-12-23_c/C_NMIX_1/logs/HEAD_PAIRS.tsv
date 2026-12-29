@@ -1,0 +1,4 @@
+name	home	row	copy_at_head	home_at_head	copy_now	home_now
+?MixDelayTapRampUp@@YAXPBFPBUSDelayTap@@PAJ@Z	00c6caf0	00c6cc60	strong	strong	strong	strong
+?MixDelayTapRampDown@@YAXPBFPBUSDelayTap@@PAJ@Z	00c6cb80	00c6cc60	strong	strong	strong	strong
+?MixDelayTap@@YAXPBFKPBUSDelayTap@@PAJ@Z	00c6cc10	00c6cc60	strong	strong	strong	strong

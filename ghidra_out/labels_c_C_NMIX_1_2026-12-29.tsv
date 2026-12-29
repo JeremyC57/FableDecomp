@@ -1,0 +1,27 @@
+address	name	evidence
+00c70040	mmxMemcpy128	style:GameCODA 2.10 CODAApi.lib mmxMemcpy192, mmxMemcpy64 and sse2Memcpy64
+00c70120	CSalRenderHrtfMMX::CSalRenderHrtfMMX	one-source:gamecoda-sdk
+00c701d0	CSalRenderHrtfMMX::~CSalRenderHrtfMMX	one-source:gamecoda-sdk
+00c701e0	CSalRenderHrtfMMX::ClearFilterHistory	one-source:gamecoda-sdk
+00c70240	CSalRenderHrtfMMX::HrtfFadeIn	one-source:gamecoda-sdk
+00c702e0	CSalRenderHrtfMMX::HrtfFadeOut	one-source:gamecoda-sdk
+00c70390	CSalRenderHrtfMMX::Hrtf	one-source:gamecoda-sdk
+00c70480	CSalRenderHrtfMMX::Process	one-source:gamecoda-sdk
+00c705b0	CSalRenderHrtfMMX::Params3DInit	one-source:gamecoda-sdk
+00c70750	CSalRenderHrtfMMX::UpdateFilters	one-source:gamecoda-sdk
+00c70840	CSalRenderHrtfMMX::SetGain	one-source:gamecoda-sdk
+00c708a0	CSalRenderHrtfMMX::SetPosition	one-source:gamecoda-sdk
+00c70a30	CSalRenderHrtfMMX::`scalar deleting destructor'	one-source:gamecoda-sdk
+00c70a60	sse2Memcpy128	style:GameCODA 2.10 CODAApi.lib mmxMemcpy192, mmxMemcpy64 and sse2Memcpy64
+00c70b00	CSalRenderHrtfSSE2::CSalRenderHrtfSSE2	style:GameCODA 2.10 CSalRenderHrtfMMX
+00c70bb0	CSalRenderHrtfSSE2::~CSalRenderHrtfSSE2	style:GameCODA 2.10 CSalRenderHrtfMMX
+00c70bc0	CSalRenderHrtfSSE2::ClearFilterHistory	style:GameCODA 2.10 CSalRenderHrtfMMX
+00c70c10	CSalRenderHrtfSSE2::HrtfFadeIn	style:GameCODA 2.10 CSalRenderHrtfMMX
+00c70cb0	CSalRenderHrtfSSE2::HrtfFadeOut	style:GameCODA 2.10 CSalRenderHrtfMMX
+00c70d60	CSalRenderHrtfSSE2::Hrtf	style:GameCODA 2.10 CSalRenderHrtfMMX
+00c70e50	CSalRenderHrtfSSE2::Process	style:GameCODA 2.10 CSalRenderHrtfMMX
+00c70f80	CSalRenderHrtfSSE2::Params3DInit	style:GameCODA 2.10 CSalRenderHrtfMMX
+00c71120	CSalRenderHrtfSSE2::UpdateFilters	style:GameCODA 2.10 CSalRenderHrtfMMX
+00c71210	CSalRenderHrtfSSE2::SetGain	style:GameCODA 2.10 CSalRenderHrtfMMX
+00c71270	CSalRenderHrtfSSE2::SetPosition	style:GameCODA 2.10 CSalRenderHrtfMMX
+00c71400	CSalRenderHrtfSSE2::`scalar deleting destructor'	style:GameCODA 2.10 CSalRenderHrtfMMX

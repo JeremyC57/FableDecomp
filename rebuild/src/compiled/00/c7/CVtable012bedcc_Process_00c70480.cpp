@@ -1,28 +1,35 @@
-// CVtable_012bedcc::Process(const short* source,long* const* outputs) -- Mix the current or transitioning voices and retain audio history.
-// Leaf: ?Process@CVtable_012bedcc@@UAEXPBFPBQAJ@Z
-// Identity: descriptive. Own common base constructor00c6e6a0 initializes polymorphic lock at4, Win32 section8,volume32/crossfade36. Full destructor00c6e630 resets common object root012b5868 at00c6e64a; lock deleting destructor00c5d5b0 has no further base. Sibling derived constructor00c6d9d0 starts its own six gain/step pairs at40, proving base40 rather than168. Concrete constructors00c70120/00c70b00 round the scratch raw address168 upward to16-byte alignment and store pointer440. Derived scratch raw combines64short history+128short input+8short alignment slack at40; pointer440. Own block copy reads/writes128bytes of short history. Typed two voice pairs start444; constructor aligned coefficient pointers and SetupVoice stores prove voice fields, sizes292/676, and short coefficient data. Class/field names for this library remain descriptive; no library PDB identity claimed. Own Process slot2 copies128 short samples, locks section, fades out old voices/swaps/fades in new ones on crossfade, otherwise mixes current voices; fadeOut00c702e0/fadeIn00c70240/steady00c70390/copy00c70040. Copy helper catalog CPreTransposedBoneMatrix::Set is a propagated placeholder: own caller passes adjacent short audio history blocks and helper copies exactly128bytes. Distinct descriptive copy names prevent binding one symbol to two targets; no original copy identifier claimed.
-// Layout: actual root/base40, derived short history/scratch member and two typed voice pairs; complete active prefix, no artificial nonpolymorphic base.
-#include <stddef.h>
-class CUnprovenLibraryObject_012B5868{public:virtual ~CUnprovenLibraryObject_012B5868(){}};
-struct CRITICAL_SECTION{void* DebugInfo;long LockCount,RecursionCount;void* OwningThread;void* LockSemaphore;unsigned long SpinCount;};
-class CUnprovenLock_012B8FC8{public:virtual ~CUnprovenLock_012B8FC8(){}CRITICAL_SECTION Section;};
-class CVtable_012beda4:public CUnprovenLibraryObject_012B5868{public:virtual ~CVtable_012beda4(){}virtual void Clear(){}virtual void Process(const short*,long* const*){}virtual void SetParameters(float,const float*,bool)=0;virtual void Update(float,float,float,float,const float*,bool,bool){}CUnprovenLock_012B8FC8 Lock;float m_volume;bool m_crossfade;};
-struct SUnprovenHistoryScratch{short Raw[200];short* Aligned;};
-struct SResampleVoice{short Raw[136];short* Coefficients;unsigned long SampleDelay;long m_offset;unsigned long m_increment;bool m_muted,m_swapOutputs;unsigned short m_pan;};
-struct SFilteredVoice{short Raw[328];short* Coefficients;unsigned long SampleDelay;long m_offset;unsigned long m_increment;bool m_muted,m_swapOutputs;unsigned short m_pan;};
-template<class Voice>struct SUnprovenVoicePair{Voice A,B;};
-#ifdef _MSC_VER
-typedef char MixerBaseSize[sizeof(CVtable_012beda4)==40?1:-1];typedef char VoiceSize[sizeof(SResampleVoice)==0x124?1:-1];typedef char FilteredVoiceSize[sizeof(SFilteredVoice)==0x2a4?1:-1];
-#endif
+// CSalRenderHrtfMMX::Process(pSrc, ppDst) -- takes in 128 samples and mixes the left filter into outputs 0 and 2, the right one into 1 and 3; after an update the old filters fade out and the new ones in; then keeps the last 64 samples as history
+// Leaf: ?Process@CSalRenderHrtfMMX@@UAEXPBFAAY03PAH@Z
+// Retail: Fable.exe (TLC, VC7.1) @ 0x00C70480, 294 bytes, slot 2 of the class table 0x012BEDCC.
+// Name: GameCODA 2.10 SDK, CODAApi.lib SalRenderHrtfMMX.obj, the function of this name against Fable.exe: 94 instructions, 88 of them alike in order.
+// Callees: EnterCriticalSection / LeaveCriticalSection (CSalMutex, in line), HrtfFadeOut 0x00C702E0, HrtfFadeIn 0x00C70240, Hrtf 0x00C70390, mmxMemcpy128 0x00C70040.
+#define FABLE_RETAIL_CSALPLATFORM_CREATE_MIXER_PASS23
+#define FABLE_RETAIL_CSALRENDER_MEMBERS
+#define FABLE_RETAIL_CSALMUTEX_ENTER_LEAVE
+#include "engine/CSalRenderHrtfMMX.h"
 #include <string.h>
 #ifdef _MSC_VER
 #pragma intrinsic(memcpy)
-#define IMPORT __declspec(dllimport)
-#else
-#define IMPORT
-#define __stdcall
 #endif
-extern "C" IMPORT void __stdcall EnterCriticalSection(CRITICAL_SECTION*);extern "C" IMPORT void __stdcall LeaveCriticalSection(CRITICAL_SECTION*);
-class CVtable_012bedcc:public CVtable_012beda4{public:SUnprovenHistoryScratch Scratch;SUnprovenVoicePair<SResampleVoice> Block0,Block1;SUnprovenVoicePair<SResampleVoice>* PFront;SUnprovenVoicePair<SResampleVoice>* PBack;float m_gains[2];float m_front,m_rear;const void* m_taps[2];virtual void SetParameters(float,const float*,bool);void UpdateVoices(bool);virtual void Process(const short*,long* const*);};
-void MixVoiceFadeOut(const short*,const SResampleVoice*,long*,long*);void MixVoiceFadeIn(const short*,const SResampleVoice*,long*,long*);void MixVoice(const short*,unsigned long,const SResampleVoice*,long*,long*);void CopyHistory128MMX(short*,const short*);
-void CVtable_012bedcc::Process(const short* source,long* const* outputs){memcpy(Scratch.Aligned,source,256);EnterCriticalSection(&Lock.Section);if(m_crossfade){m_crossfade=false;MixVoiceFadeOut(Scratch.Aligned,&PFront->A,outputs[0],outputs[2]);MixVoiceFadeOut(Scratch.Aligned,&PFront->B,outputs[1],outputs[3]);SUnprovenVoicePair<SResampleVoice>* previous=PFront;PFront=PBack;PBack=previous;MixVoiceFadeIn(Scratch.Aligned,&PFront->A,outputs[0],outputs[2]);MixVoiceFadeIn(Scratch.Aligned,&PFront->B,outputs[1],outputs[3]);}else{MixVoice(Scratch.Aligned,32,&PFront->A,outputs[0],outputs[2]);MixVoice(Scratch.Aligned,32,&PFront->B,outputs[1],outputs[3]);}LeaveCriticalSection(&Lock.Section);CopyHistory128MMX(Scratch.Aligned-64,Scratch.Aligned+64);}
+void FABLE_CDECL mmxMemcpy128(void* dst, const void* src);   // 0x00C70040
+
+void CSalRenderHrtfMMX::Process(const short* pSrc, int*(&ppDst)[4])
+{
+    memcpy(m_pAudio, pSrc, 128 * sizeof(short));
+    m_mutexUpdate.Enter();
+    if (m_bUpdate) {
+        m_bUpdate = false;
+        HrtfFadeOut(m_pAudio, &m_pParamsCurrent->left, ppDst[0], ppDst[2]);
+        HrtfFadeOut(m_pAudio, &m_pParamsCurrent->right, ppDst[1], ppDst[3]);
+        ParamsHrtfMMX* pParams = m_pParamsCurrent;
+        m_pParamsCurrent = m_pParamsNew;
+        m_pParamsNew = pParams;
+        HrtfFadeIn(m_pAudio, &m_pParamsCurrent->left, ppDst[0], ppDst[2]);
+        HrtfFadeIn(m_pAudio, &m_pParamsCurrent->right, ppDst[1], ppDst[3]);
+    } else {
+        Hrtf(m_pAudio, 32, &m_pParamsCurrent->left, ppDst[0], ppDst[2]);
+        Hrtf(m_pAudio, 32, &m_pParamsCurrent->right, ppDst[1], ppDst[3]);
+    }
+    m_mutexUpdate.Leave();
+    mmxMemcpy128(m_pAudio - 64, m_pAudio + 64);
+}

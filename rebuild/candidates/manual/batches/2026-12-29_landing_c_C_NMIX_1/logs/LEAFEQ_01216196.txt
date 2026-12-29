@@ -1,0 +1,10 @@
+LEAFEQ_EH funclet: label $L2405 in HEAD, $L2554 in new, at section 1 (.text$x) +0x16
+LEAFEQ_EH map line used: ??0CVtable_012bedcc@@QAE@XZ -> ??0CSalRenderHrtfMMX@@QAE@XZ
+LEAFEQ_EH map line used: ??0CVtable_012bede0@@QAE@XZ -> ??0CSalRenderHrtfSSE2@@QAE@XZ
+LEAFEQ_EH map line used: ?CreateRenderer@CSalSw3DVoice@@AAEPAVCSalRender@@W4CHRTFMODE@@@Z -> ?CreateRenderer@CSalSw3DVoice@@AAEPAVCSalRender@@W4CHRTFMODE@@@Z
+LEAFEQ_EH map line used: ?DetectCpu@@YAXXZ -> ?Initialize@CSalCpuInfo@@CAXXZ
+LEAFEQ_EH map line used: ?g_cpuDetected@@3_NA -> ?m_bInitialized@CSalCpuInfo@@0_NA
+LEAFEQ_EH map line used: ?g_cpuHasSSE2@@3_NA -> ?m_bHasSSE2@CSalCpuInfo@@0_NA
+LEAFEQ_EH map line used: __ehhandler$?CreateRenderer@CSalSw3DVoice@@AAEPAVCSalRender@@W4CHRTFMODE@@@Z -> __ehhandler$?CreateRenderer@CSalSw3DVoice@@AAEPAVCSalRender@@W4CHRTFMODE@@@Z
+LEAFEQ_EH other functions in the objects, not compared: 20 in HEAD, 22 in new
+LEAFEQ PASS (--eh: leaf 587 bytes, 2 tied and 0 named sections, 190 bytes, 52 relocations, 7 map lines used)

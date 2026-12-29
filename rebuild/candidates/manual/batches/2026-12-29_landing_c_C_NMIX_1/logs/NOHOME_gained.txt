@@ -1,0 +1,12 @@
+00c54f30	?GetMixBufs@CSalMixer@@QAEAAY05PAHXZ	listed: unbooked, unreached
+00c54f30,00c5c360	?GetMixer@CSalPlatform@@QBEPAVCSalMixer@@XZ	listed: unbooked, unreached
+00c54f30,00c5b0f0	?GetReverb@CSalPlatform@@QBEPAVCSalBaseReverb@@XZ	listed: unbooked, unreached
+00c54f30	?IsActive@CSalReverb@@QBE_NXZ	listed: unbooked, unreached
+00c54f30	?IsHardwareEAX@CCodaEAX@@QAE_NXZ	listed: unbooked, unreached
+00c55070,00c55090,00c550b0,00c550d0,00c550f0,00c55110,00c55270,01216180,0121618b,01216196,012161a1,012161ac,012161b7,012161c2,012161cd	??0CSalCpuInfo@@QAE@XZ	listed: unbooked, unreached
+00c55070,00c55090,00c550b0,00c550d0,00c550f0,00c55110,00c55270,01216180,0121618b,01216196,012161a1,012161ac,012161b7,012161c2,012161cd	?HasSSE2@CSalCpuInfo@@SA_NXZ	listed: unbooked, unreached
+00c6cc60,00c6cef0,00c6cf40,00c6d150,00c6d630,00c6de60,00c6dea0,00c6e410,00c6eef0,00c6f3e0,00c6f990,00c6fe10,00c70240,00c702e0,00c70390,00c705b0,00c70c10,00c70cb0,00c70d60,00c70f80	?GetSWOutputChannels@CSalPlatform@@QBEIXZ	listed: unbooked, unreached
+00c70480,00c70750,00c70e50,00c71120	?Enter@CSalMutex@@QAEXXZ	listed: unbooked, unreached
+00c70480,00c70750,00c70e50,00c71120	?Leave@CSalMutex@@QAEXXZ	listed: unbooked, unreached
+00c708a0,00c71270	?GetSWOutputConfig@CSalPlatform@@QBEIXZ	listed: unbooked, unreached
+00c72e00	?GetUpdate@CSalContext@@QBEIXZ	listed: unbooked, unreached

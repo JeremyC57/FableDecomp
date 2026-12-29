@@ -47601,33 +47601,33 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 00c6fbb0	ScaleAccumulate16MMX_00c6fbb0	_global	unknown	undefined	0		0	yes	accepted									
 00c6fc80	CUnprovenMixKernel_00c6fc80	_global	unknown	undefined	0		0	yes	accepted									
 00c6fe10	Process	CSalRenderDisableMMX	unknown	undefined	0		0			discovered	gapscan							
-00c70040	Set	CPreTransposedBoneMatrix	__thiscall	void	2	CPreTransposedBoneMatrix *,CMatrix3x4 *	1	yes	accepted									
+00c70040	mmxMemcpy128	_global	__thiscall	void	2	CPreTransposedBoneMatrix *,CMatrix3x4 *	1	yes	accepted									
 00c700d0	ZeroBlock128MMX_00c700d0	_global	unknown	undefined	0		0			discovered	gapscan							
-00c70120	CVtable_012bedcc	CVtable_012bedcc	__thiscall	void	2	CPersistContext_TransferableVector<CReverbEnvironmentEntry> *,long	1	yes	accepted									
-00c701d0	~CVtable_012bedcc	CVtable_012bedcc	__thiscall	void	1	CChunkedFileChunk *	1	yes	accepted									
-00c701e0	ClearScratch	CVtable_012bedcc	unknown	undefined	0		0			discovered	gapscan							
-00c70240	MixVoiceFadeIn	_global	unknown	undefined	0		0	yes	accepted									
-00c702e0	MixVoiceFadeOut	_global	unknown	undefined	0		0	yes	accepted									
-00c70390	MixVoice	_global	unknown	undefined	0		0	yes	accepted									
-00c70480	Process	CVtable_012bedcc	unknown	undefined	0		0			discovered	gapscan							
-00c705b0	SetupVoice	CVtable_012bedcc	unknown	undefined	0		0	yes	accepted									
-00c70750	UpdateVoices	CVtable_012bedcc	unknown	undefined	0		0	yes	accepted									
-00c70840	SetParameters	CVtable_012bedcc	unknown	undefined	0		0			discovered	gapscan							
-00c708a0	Update	CVtable_012bedcc	unknown	undefined	0		0			discovered	gapscan							
-00c70a30	`scalar deleting destructor'	CVtable_012bedcc	__thiscall	void *	2	CLandscapeBackgroundPatch *,uint	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\c7\CLandscapeBackgroundPatch_vectordeletingdestructor_00c70a30.cpp
-00c70a60	Set	CPreTransposedBoneMatrix	__thiscall	void	2	CPreTransposedBoneMatrix *,CMatrix3x4 *	1	yes	accepted									
-00c70b00	CVtable_012bede0	CVtable_012bede0	__thiscall	void	2	CPersistContext_TransferableVector<CReverbEnvironmentEntry> *,long	1	yes	accepted									
-00c70bb0	~CVtable_012bede0	CVtable_012bede0	__thiscall	void	1	CChunkedFileChunk *	1	yes	accepted									
-00c70bc0	ClearScratch	CVtable_012bede0	unknown	undefined	0		0			discovered	gapscan							
-00c70c10	MixFilteredVoiceFadeIn	_global	unknown	undefined	0		0	yes	accepted									
-00c70cb0	MixFilteredVoiceFadeOut	_global	unknown	undefined	0		0	yes	accepted									
-00c70d60	MixFilteredVoice	_global	unknown	undefined	0		0	yes	accepted									
-00c70e50	Process	CVtable_012bede0	unknown	undefined	0		0			discovered	gapscan							
-00c70f80	SetupVoice	CVtable_012bede0	unknown	undefined	0		0	yes	accepted									
-00c71120	UpdateVoices	CVtable_012bede0	unknown	undefined	0		0	yes	accepted									
-00c71210	SetParameters	CVtable_012bede0	unknown	undefined	0		0			discovered	gapscan							
-00c71270	Update	CVtable_012bede0	unknown	undefined	0		0			discovered	gapscan							
-00c71400	`scalar deleting destructor'	CVtable_012bede0	__thiscall	void *	2	CLandscapeBackgroundPatch *,uint	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\c7\CLandscapeBackgroundPatch_vectordeletingdestructor_00c71400.cpp
+00c70120	CSalRenderHrtfMMX	CSalRenderHrtfMMX	__thiscall	void	2	CPersistContext_TransferableVector<CReverbEnvironmentEntry> *,long	1	yes	accepted									
+00c701d0	~CSalRenderHrtfMMX	CSalRenderHrtfMMX	__thiscall	void	1	CChunkedFileChunk *	1	yes	accepted									
+00c701e0	ClearFilterHistory	CSalRenderHrtfMMX	unknown	undefined	0		0			discovered	gapscan							
+00c70240	HrtfFadeIn	CSalRenderHrtfMMX	unknown	undefined	0		0	yes	accepted									
+00c702e0	HrtfFadeOut	CSalRenderHrtfMMX	unknown	undefined	0		0	yes	accepted									
+00c70390	Hrtf	CSalRenderHrtfMMX	unknown	undefined	0		0	yes	accepted									
+00c70480	Process	CSalRenderHrtfMMX	unknown	undefined	0		0			discovered	gapscan							
+00c705b0	Params3DInit	CSalRenderHrtfMMX	unknown	undefined	0		0	yes	accepted									
+00c70750	UpdateFilters	CSalRenderHrtfMMX	unknown	undefined	0		0	yes	accepted									
+00c70840	SetGain	CSalRenderHrtfMMX	unknown	undefined	0		0			discovered	gapscan							
+00c708a0	SetPosition	CSalRenderHrtfMMX	unknown	undefined	0		0			discovered	gapscan							
+00c70a30	`scalar deleting destructor'	CSalRenderHrtfMMX	__thiscall	void *	2	CLandscapeBackgroundPatch *,uint	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\c7\CLandscapeBackgroundPatch_vectordeletingdestructor_00c70a30.cpp
+00c70a60	sse2Memcpy128	_global	__thiscall	void	2	CPreTransposedBoneMatrix *,CMatrix3x4 *	1	yes	accepted									
+00c70b00	CSalRenderHrtfSSE2	CSalRenderHrtfSSE2	__thiscall	void	2	CPersistContext_TransferableVector<CReverbEnvironmentEntry> *,long	1	yes	accepted									
+00c70bb0	~CSalRenderHrtfSSE2	CSalRenderHrtfSSE2	__thiscall	void	1	CChunkedFileChunk *	1	yes	accepted									
+00c70bc0	ClearFilterHistory	CSalRenderHrtfSSE2	unknown	undefined	0		0			discovered	gapscan							
+00c70c10	HrtfFadeIn	CSalRenderHrtfSSE2	unknown	undefined	0		0	yes	accepted									
+00c70cb0	HrtfFadeOut	CSalRenderHrtfSSE2	unknown	undefined	0		0	yes	accepted									
+00c70d60	Hrtf	CSalRenderHrtfSSE2	unknown	undefined	0		0	yes	accepted									
+00c70e50	Process	CSalRenderHrtfSSE2	unknown	undefined	0		0			discovered	gapscan							
+00c70f80	Params3DInit	CSalRenderHrtfSSE2	unknown	undefined	0		0	yes	accepted									
+00c71120	UpdateFilters	CSalRenderHrtfSSE2	unknown	undefined	0		0	yes	accepted									
+00c71210	SetGain	CSalRenderHrtfSSE2	unknown	undefined	0		0			discovered	gapscan							
+00c71270	SetPosition	CSalRenderHrtfSSE2	unknown	undefined	0		0			discovered	gapscan							
+00c71400	`scalar deleting destructor'	CSalRenderHrtfSSE2	__thiscall	void *	2	CLandscapeBackgroundPatch *,uint	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\c7\CLandscapeBackgroundPatch_vectordeletingdestructor_00c71400.cpp
 00c71420	CSalSysMixerCtrl	CSalSysMixerCtrl	__thiscall	undefined	1	CNavigationLayer *	0	yes	accepted									
 00c71430	Create	CSalSysMixerCtrl	unknown	undefined	0		0	yes	accepted									
 00c715d0	Release	CSalSysMixerCtrl	unknown	undefined	0		0	yes	accepted									

@@ -1,0 +1,1622 @@
+# C_NMIX_1: every changed line against 6abb1be221: 57 source files, 2006 lines. X is the class the row declares.
+# lines	files	pattern
+45	23	- };
+42	32	+ (empty line)
+28	9	- (empty line)
+26	14	+ }
+24	24	+ #include "engine/CSalPlatform.h" // ...
+22	22	+ #define FABLE_RETAIL_PASS22_CCODACONTEXT_CREATE
+21	21	+ #define FABLE_RETAIL_CSALPLATFORM_CREATE_MIXER_PASS23
+21	21	+ #define FABLE_RETAIL_PASS22_CSALSW_CALCPARAMS
+20	20	+ #define FABLE_RETAIL_CSALRENDER_MEMBERS
+18	18	+ #define FABLE_RETAIL_CSALPLATFORM_GETSWOUTPUTCHANNELS
+17	12	- public:
+14	14	+ {
+12	8	- }
+11	11	+ #include "engine/CSalRenderHrtfMMX.h"
+11	11	+ #include "engine/CSalRenderHrtfSSE2.h"
+8	7	- virtual void SetPosition(float, float, float, float, const float*, bool, bool);
+8	8	- {
+6	6	- #include "engine/CSalRender.h" // ...
+6	6	- virtual void ClearFilterHistory(); // ...
+6	6	- virtual void Process(const short*, int*(&)[4]); // ...
+6	6	- virtual void SetGain(float, const float*, bool); // ...
+6	4	- virtual void v00();
+4	4	+ #define FABLE_RETAIL_CSALMUTEX_ENTER_LEAVE
+4	4	+ #define FABLE_RETAIL_FILTER3D
+4	4	+ #include "engine/CSalHrtf.h" // ...
+4	4	- virtual ~X();
+4	3	- virtual ~X(); // ...
+2	2	+ #define FABLE_RETAIL_CSALPLATFORM_GETMIXER
+2	2	+ #define FABLE_RETAIL_CSALPLATFORM_GETSWOUTPUTCONFIG
+2	2	+ #include "engine/CSalOpenALReverb.h" // ...
+2	2	+ #include "engine/SalMath.h" // ...
+2	2	+ #include "rebuild_abi.h"
+2	2	- #define FABLE_RETAIL_CSALPLATFORM_CREATE_MIXER_PASS23
+2	2	- #define FABLE_RETAIL_CSALRENDER_MEMBERS
+2	2	- #define FABLE_RETAIL_FILTER3D
+2	2	- #define IMPORT
+2	2	- #define __stdcall
+2	2	- #include "engine/CSalHrtf.h" // ...
+2	2	- #include "fable_compiler.h"
+2	2	- #include "libpk/FtoL.h"
+2	2	- class CMatrix3x4;
+2	2	- struct SUnprovenImpulse52; // ...
+2	2	- struct _RTL_CRITICAL_SECTION;
+2	1	- virtual void ClearFilterHistory();
+2	2	- virtual void ClearScratch(); // ...
+2	1	- virtual void Process(const short*, int*(&)[4]);
+2	1	- virtual void SetGain(float, const float*, bool);
+1	1	+ #define FABLE_RETAIL_CSALMIXER_CHANNEL_FRAME
+1	1	+ #define FABLE_RETAIL_CSALSW3D_CALCPARAMS // ...
+1	1	+ #define FABLE_RETAIL_PASS22_CCODA3D_CREATE
+1	1	+ #include "../src/compiled/00/c7/CVtable012bedcc_CVtable012bedcc_00c70120.cpp"
+1	1	+ #include "../src/compiled/00/c7/CVtable012bede0_CVtable012bede0_00c70b00.cpp"
+1	1	+ #include "engine/CCodaContext.h" // ...
+1	1	+ #include "engine/CCodaEAX.h"
+1	1	+ #include "engine/CSalCpuInfo.h"
+1	1	+ #include "engine/CSalMixer.h"
+1	1	+ #include "engine/CSalRenderHrtfMMX.h" // ...
+1	1	+ #include "engine/CSalRenderHrtfSSE2.h" // ...
+1	1	- #include "engine/CCodaContext.h" // ...
+
+# lines that fit no pattern, in full: 1559
+00c54f30	- //   with 0x80. Retail adds the /GS cookie and the `else if` arm on the EAX version. No PDB set names it. Was the libpk-style stand-in
+00c54f30	+ //   with 0x80. Retail adds the /GS cookie and the `else if` arm on the EAX mode. No PDB set names it. Was the libpk-style stand-in
+00c54f30	- //   0x00C6C530 / 0x00C6C0F0, ?Remove@CSalSwBuffer 0x00C5CF20. Unchanged stand-in spellings (their own cuts): the globals g_pAudioMaster
+00c54f30	- //   0x0143BC2C (= the SDK's g_pSal: mixer object +0x17C, CSalMixer +0x58 whose +4 is the mix-buffer array) ; the EAX object is
+00c54f30	- //   CODA.m_EAX, 0x0143BB58 + 0x18 (EAX version +0xE8).
+00c54f30	+ //   0x00C6C530 / 0x00C6C0F0, ?Remove@CSalSwBuffer 0x00C5CF20. g_pSal 0x0143BC2C: GetReverb +0x17C,
+00c54f30	+ //   GetMixer +0x58 with GetMixBufs +0x04 (six buffers; the renderer takes the first four); the EAX object is
+00c54f30	+ //   CODA.GetEAX(), 0x0143BB58 + 0x18 (CCodaEAX::m_iMode +0xE8).
+00c54f30	- struct CVolumeScaler {                             // the master object's +0x17c member
+00c54f30	-     unsigned char _pad[4];
+00c54f30	-     bool          m_bEnabled;                      // +0x04
+00c54f30	- struct SMixFormat {
+00c54f30	-     long m_0;
+00c54f30	-     int* m_mixBufs[4];                             // +0x04 (the SDK's CSalMixer::GetMixBufs array)
+00c54f30	- struct CAudioMaster {                              // the global master object 0x0143BC2C
+00c54f30	-     unsigned char  _pad[0x58];
+00c54f30	-     SMixFormat*    m_pMixFormat;                   // +0x58
+00c54f30	-     unsigned char  _pad5c[0x17c - 0x5c];
+00c54f30	-     CVolumeScaler* m_pScaler;                      // +0x17c
+00c54f30	- extern CAudioMaster* g_pAudioMaster;               // 0x0143BC2C
+00c54f30	- class CEAXManager {
+00c54f30	-     unsigned char _pad[0xe8];
+00c54f30	-     long          m_version;                       // +0xe8
+00c54f30	-         CVolumeScaler* scaler = g_pAudioMaster->m_pScaler;
+00c54f30	-         if (scaler) {
+00c54f30	+         CSalBaseReverb* pReverb = g_pSal->GetReverb();
+00c54f30	+         if (pReverb) {
+00c54f30	-             if (scaler->m_bEnabled)
+00c54f30	+             if (pReverb->IsActive())
+00c54f30	-         } else if (CODA.GetEAX() && ((CEAXManager*)CODA.GetEAX())->m_version == 1) {
+00c54f30	+         } else if (CODA.GetEAX() && CODA.GetEAX()->IsHardwareEAX()) {
+00c54f30	-     m_pRender->Process(block.m_samples, g_pAudioMaster->m_pMixFormat->m_mixBufs);
+00c54f30	+     m_pRender->Process(block.m_samples, reinterpret_cast<int*(&)[4]>(g_pSal->GetMixer()->GetMixBufs()));
+00c55070	- //   slots (ClearFilterHistory = the SDK size, Process over the SSE2 kernels; NF441 CLASS_TABLE). Was the shared stand-in ??0C3DAnimationUtil@@QAE@XZ
+00c55070	- //   (a propagated label, also on 0x00C55090 .. 0x00C55110).
+00c55070	- // Flags: /EHsc (the unit's).
+00c55070	+ //   slots (ClearFilterHistory = the SDK size, Process over the SSE2 kernels; NF441 CLASS_TABLE).
+00c55070	+ // Flags: /EHsc
+00c55090	- //   SSE2 kernel 0x00C6E290; NF441 CLASS_TABLE). Was the shared stand-in ??0C3DAnimationUtil@@QAE@XZ (a propagated label).
+00c55090	- // Flags: /EHsc (the unit's).
+00c55090	+ //   SSE2 kernel 0x00C6E290; NF441 CLASS_TABLE).
+00c55090	+ // Flags: /EHsc
+00c550b0	- //   slot 2 (Process 0x00C6EEF0 over the SSE2 kernel 0x00C6ED70; NF441 CLASS_TABLE). Was the shared stand-in ??0C3DAnimationUtil@@QAE@XZ (a propagated label).
+00c550b0	- // Flags: /EHsc (the unit's).
+00c550b0	+ //   slot 2 (Process 0x00C6EEF0 over the SSE2 kernel 0x00C6ED70; NF441 CLASS_TABLE).
+00c550b0	+ // Flags: /EHsc
+00c550d0	- //   slots (ClearFilterHistory = the SDK size, Process over the MMX kernels; NF441 CLASS_TABLE). Was the shared stand-in ??0C3DAnimationUtil@@QAE@XZ
+00c550d0	- //   (a propagated label, also on 0x00C55090 .. 0x00C55110).
+00c550d0	- // Flags: /EHsc (the unit's).
+00c550d0	+ //   slots (ClearFilterHistory = the SDK size, Process over the MMX kernels; NF441 CLASS_TABLE).
+00c550d0	+ // Flags: /EHsc
+00c550f0	- //   MMX kernel 0x00C6F800; NF441 CLASS_TABLE). Was the shared stand-in ??0C3DAnimationUtil@@QAE@XZ (a propagated label).
+00c550f0	- // Flags: /EHsc (the unit's).
+00c550f0	+ //   MMX kernel 0x00C6F800; NF441 CLASS_TABLE).
+00c550f0	+ // Flags: /EHsc
+00c55110	- //   slot 2 (Process 0x00C6FE10 over the MMX kernel 0x00C6FC80; NF441 CLASS_TABLE). Was the shared stand-in ??0C3DAnimationUtil@@QAE@XZ (a propagated label).
+00c55110	- // Flags: /EHsc (the unit's).
+00c55110	+ //   slot 2 (Process 0x00C6FE10 over the MMX kernel 0x00C6FC80; NF441 CLASS_TABLE).
+00c55110	+ // Flags: /EHsc
+00c55270	- //   Disable families, each in an SSE2 and an MMX variant (CSalCpuInfo SSE2 flag 0x0143BC7D). Was the stand-in
+00c55270	- //   ?CreateProcessor@CAudioSource@@QAEPAVCVtable_012beda4@@K@Z (NF444 / NF445 closure).
+00c55270	- // Callees keep the spellings the table binds today (out of this batch): DetectCpu 0x00C52E40 (?Initialize@CSalCpuInfo) behind
+00c55270	- //   g_cpuDetected 0x0143BC78 / g_cpuHasSSE2 0x0143BC7D; CodaMalloc 0x00C3C360 (the CCodaObjectBase operator new); the constructors
+00c55270	- //   CVtable_012bede0 0x00C70B00 (CSalRenderHrtfSSE2), CVtable_012bedcc 0x00C70120 (CSalRenderHrtfMMX) (local models over the shared
+00c55270	- //   engine/CSalRender.h base, no derived header yet; their overrides carry the SDK CSalRender signatures); CSalRenderPanSSE2 0x00C55090 /
+00c55270	+ //   Disable families, each in an SSE2 and an MMX variant (CSalCpuInfo::HasSSE2).
+00c55270	+ // Callees: CSalCpuInfo::Initialize 0x00C52E40 through the inline constructor of CSalCpuInfo (m_bInitialized 0x0143BC78, m_bHasSSE2 0x0143BC7D);
+00c55270	+ //   CodaMalloc 0x00C3C360 (the CCodaObjectBase operator new); the constructors
+00c55270	+ //   CSalRenderHrtfSSE2 0x00C70B00, CSalRenderHrtfMMX 0x00C70120 (engine/CSalRenderHrtfSSE2.h / MMX.h); CSalRenderPanSSE2 0x00C55090 /
+00c55270	- extern bool g_cpuDetected;                                                  // 0x0143BC78
+00c55270	- extern bool g_cpuHasSSE2;                                                   // 0x0143BC7D
+00c55270	- void DetectCpu();                                                           // 0x00C52E40
+00c55270	- class CVtable_012bede0 : public CSalRender {                                // full HRTF renderer (SSE2), 0xC6C bytes
+00c55270	-     CVtable_012bede0();                                                     // 0x00C70B00
+00c55270	-     unsigned char m_state[0xc6c - 0x28];
+00c55270	- class CVtable_012bedcc : public CSalRender {                                // full HRTF renderer (MMX / C), 0x66C bytes
+00c55270	-     CVtable_012bedcc();                                                     // 0x00C70120
+00c55270	-     unsigned char m_state[0x66c - 0x28];
+00c55270	-     if (!g_cpuDetected)
+00c55270	-         DetectCpu();
+00c55270	-     if (g_cpuHasSSE2) {
+00c55270	+     CSalCpuInfo cpu;
+00c55270	+     if (CSalCpuInfo::HasSSE2()) {
+00c55270	-             return new CVtable_012bede0;
+00c55270	+             return new CSalRenderHrtfSSE2;
+00c55270	-             return new CVtable_012bedcc;
+00c55270	+             return new CSalRenderHrtfMMX;
+00c5b0f0	- //   (0x0143BC2C -> +0x17C; the global keeps the stand-in spelling this row binds today, ?g_pCodaSystem@@3PAUCCodaSystem@@A, the SDK's
+00c5b0f0	- //   g_pSal); virtual slot 26 MixChannel; CSalSwBuffer::Remove 0x00C5CF20.
+00c5b0f0	+ //   (0x0143BC2C -> +0x17C; g_pSal->GetReverb()); virtual slot 26 MixChannel; CSalSwBuffer::Remove 0x00C5CF20.
+00c5b0f0	- struct CCodaSystem {                                // landed stand-in spelling of the platform object (the SDK's CSalPlatform, g_pSal)
+00c5b0f0	-     unsigned char _pad[0x17c];
+00c5b0f0	-     CSalReverb*   m_pMixer;                         // +0x17c the reverb the 2D voice's MixReverbInput feeds
+00c5b0f0	- extern CCodaSystem* g_pCodaSystem;                  // 0x0143BC2C
+00c5b0f0	-         MixReverbInput(g_pCodaSystem->m_pMixer, rBuffer, nChannels);
+00c5b0f0	+         MixReverbInput(g_pSal->GetReverb(), rBuffer, nChannels);
+00c5c360	- // Callees (on g_pCodaSystem->+0x58, the CSalMixer accumulator, ctor 0x00C591F0): MixFrameMonoFade 0x00C58210 / MixFrameMono
+00c5c360	- // 0x00C581D0, MixFrameDiscreteStereoFade 0x00C58420 / MixFrameDiscreteStereo 0x00C58370, MixFrameDiscreteQuadFade 0x00C58880 / 0x00C58740 (landed as
+00c5c360	- // CUnprovenAudioBuffer_00C591F0::RouteShort4: same class, the un-ramped quad twin; NAME_FIXES.tsv), MixFrameDiscrete5Point1Fade
+00c5c360	- // 0x00C58CE0 / MixFrameDiscrete5Point1 0x00C58AB0.
+00c5c360	+ // Callees (on g_pSal->GetMixer(), the CSalMixer accumulator, ctor 0x00C591F0): MixFrameMonoFade 0x00C58210 / MixFrameMono
+00c5c360	+ // 0x00C581D0, MixFrameDiscreteStereoFade 0x00C58420 / MixFrameDiscreteStereo 0x00C58370, MixFrameDiscreteQuadFade 0x00C58880 /
+00c5c360	+ // MixFrameDiscreteQuad 0x00C58740, MixFrameDiscrete5Point1Fade 0x00C58CE0 / MixFrameDiscrete5Point1 0x00C58AB0.
+00c5c360	- struct CCodaSystem {
+00c5c360	-     unsigned char _pad[0x58];
+00c5c360	-     CSalMixer*   m_pMixer;                     // +0x58
+00c5c360	- extern CCodaSystem* g_pCodaSystem;                  // 0x0143BC2C
+00c5c360	-     CSalMixer* mix = g_pCodaSystem->m_pMixer;
+00c5c360	+     CSalMixer* mix = g_pSal->GetMixer();
+00c6cc60	- //   swap / MixFadeIn / Mix order; the class is the one its constructor 0x00C6CA20 names. Was ?Process@CVtable_012bed7c@@UAEXPBFPBQAJ@Z.
+00c6cc60	+ //   swap / MixFadeIn / Mix order; the class is the one its constructor 0x00C6CA20 names.
+00c6cc60	- //   SDelayTap view of FilterPanDelay until they are ported); g_pAudioMaster 0x0143BC2C (four or more output channels mix taps 2 and 3).
+00c6cc60	+ //   SDelayTap view of FilterPanDelay until they are ported); g_pSal 0x0143BC2C (four or more output channels mix taps 2 and 3).
+00c6cc60	- struct CAudioMaster { unsigned char _pad[0x1bc]; unsigned long m_outputChannels; };
+00c6cc60	- extern CAudioMaster* g_pAudioMaster;                                        // 0x0143BC2C
+00c6cc60	-         if (g_pAudioMaster->m_outputChannels >= 4) {
+00c6cc60	+         if (g_pSal->GetSWOutputChannels() >= 4) {
+00c6cc60	-         if (g_pAudioMaster->m_outputChannels >= 4) {
+00c6cc60	+         if (g_pSal->GetSWOutputChannels() >= 4) {
+00c6cc60	-         if (g_pAudioMaster->m_outputChannels >= 4) {
+00c6cc60	+         if (g_pSal->GetSWOutputChannels() >= 4) {
+00c6cef0	- //   Release 19 / 126 instructions = retail 19 / 126, argument bytes 12 / 4 = retail's `ret 0Ch` / `ret 4` (evidence/tie_table.tsv). Were ?ComputeTapGain@CVtable_012bed7c and ?RebuildGain@CVtable_012bed7c@@QAEX_N@Z (descriptive stand-ins).
+00c6cef0	+ //   Release 19 / 126 instructions = retail 19 / 126, argument bytes 12 / 4 = retail's `ret 0Ch` / `ret 4` (evidence/tie_table.tsv).
+00c6cef0	- //   (+0x04); g_pAudioMaster 0x0143BC2C (+0x1BC: four or more output channels also fill filters 2 and 3).
+00c6cef0	+ //   (+0x04); g_pSal 0x0143BC2C (+0x1BC: four or more output channels also fill filters 2 and 3).
+00c6cef0	- struct CAudioMaster { unsigned char _pad[0x1bc]; unsigned long m_outputChannels; };   // the landed Process 0x00C6CC60 view (+0x1BC)
+00c6cef0	- extern CAudioMaster* g_pAudioMaster;                                        // 0x0143BC2C
+00c6cef0	-         if (g_pAudioMaster->m_outputChannels >= 4) {
+00c6cef0	+         if (g_pSal->GetSWOutputChannels() >= 4) {
+00c6cef0	-         if (g_pAudioMaster->m_outputChannels >= 4) {
+00c6cef0	+         if (g_pSal->GetSWOutputChannels() >= 4) {
+00c6cf40	- // Was ?RebuildGain@CVtable_012bed7c@@QAEX_N@Z (descriptive stand-in).
+00c6d150	- //   instructions, this body's count (NF441 CLASS_TABLE); retail pops 28 argument bytes = that signature (NF445 sigcheck_19.tsv). Was
+00c6d150	- //   ?Update@CVtable_012bed7c@@UAEXMMMMPBM_N1@Z (descriptive stand-in).
+00c6d150	+ //   instructions, this body's count (NF441 CLASS_TABLE); retail pops 28 argument bytes = that signature (NF445 sigcheck_19.tsv).
+00c6d150	- struct CAudioMaster { unsigned char _pad[0x1bc]; unsigned long m_outputChannels; };
+00c6d150	- extern CAudioMaster* g_pAudioMaster;                                        // 0x0143BC2C
+00c6d150	-     if (g_pAudioMaster->m_outputChannels >= 4) {
+00c6d150	+     if (g_pSal->GetSWOutputChannels() >= 4) {
+00c6d630	- //   SSE2 kernels (outputs 0..3 only). Was ?Process@CVtable_012b8a64@@UAEXPBFPBQAJ@Z (descriptive stand-in).
+00c6d630	+ //   SSE2 kernels (outputs 0..3 only).
+00c6d630	- //   (cdecl), g_pAudioMaster 0x0143BC2C (four or more output channels mix taps 2 and 3).
+00c6d630	+ //   (cdecl), g_pSal 0x0143BC2C (four or more output channels mix taps 2 and 3).
+00c6d630	- struct CAudioMaster { unsigned char _pad[0x1bc]; unsigned long m_outputChannels; };
+00c6d630	- extern CAudioMaster* g_pAudioMaster;                                        // 0x0143BC2C
+00c6d630	-         if (g_pAudioMaster->m_outputChannels >= 4) {
+00c6d630	+         if (g_pSal->GetSWOutputChannels() >= 4) {
+00c6d630	-         if (g_pAudioMaster->m_outputChannels >= 4) {
+00c6d630	+         if (g_pSal->GetSWOutputChannels() >= 4) {
+00c6d630	-         if (g_pAudioMaster->m_outputChannels >= 4) {
+00c6d630	+         if (g_pSal->GetSWOutputChannels() >= 4) {
+00c6de60	- //   the Release SetGain / SetPosition relocate their one call to UpdateFilters, as retail 0x00C6E020 / 0x00C6E050 call 0x00C6DEA0. Were
+00c6de60	- //   ?ComputeGainRamp@CVtable_012bed90@@QAEXPAUSGainRamp@@M@Z / ?RebuildGain@CVtable_012bed90@@QAEX_N@Z (descriptive).
+00c6de60	+ //   the Release SetGain / SetPosition relocate their one call to UpdateFilters, as retail 0x00C6E020 / 0x00C6E050 call 0x00C6DEA0.
+00c6de60	- //   (+0x04; the critical section +0x08); 32767.0f 0x0129C820; g_pAudioMaster 0x0143BC2C (the landed CAudioMaster view of the SDK
+00c6de60	- //   g_pSal / CSalPlatform::m_nSWOutputChannels at +0x1BC, kept as in the HEAD row: follow-up port onto engine/CSalPlatform.h).
+00c6de60	+ //   (+0x04; the critical section +0x08); 32767.0f 0x0129C820; g_pSal 0x0143BC2C (CSalPlatform::GetSWOutputChannels, +0x1BC).
+00c6de60	- struct CAudioMaster { unsigned char _pad[0x1bc]; unsigned long m_outputChannels; };   // the landed Process rows' view of g_pSal (+0x1BC)
+00c6de60	- extern CAudioMaster* g_pAudioMaster;                                        // 0x0143BC2C
+00c6de60	-         if (g_pAudioMaster->m_outputChannels >= 4) {
+00c6de60	+         if (g_pSal->GetSWOutputChannels() >= 4) {
+00c6de60	-         if (g_pAudioMaster->m_outputChannels >= 4) {
+00c6de60	+         if (g_pSal->GetSWOutputChannels() >= 4) {
+00c6dea0	- //   Was ?RebuildGain@CVtable_012bed90@@QAEX_N@Z (descriptive).
+00c6e410	- // Retail-asm: 0x00C6E334 `pmulhw xmm0,xmm7` (0x00C6E317..0x00C6E36F `movdqa xmm7,[gains] ; movdqa xmm6,[increments] ; movdqa xmm0,[eax] ; pmulhw xmm0,xmm7 ; paddsw xmm7,xmm6 ; ... ; dec ecx ; jne`) -- the hand SSE2 ramp kernel Row00c6e290::ScaleAccumulate16Ramp (landed retail_asm) is a static of this retail TU: VC7.1 passes its `initial` argument in ecx only to a same-TU caller (`mov cx,[eax]` / `xor ecx,ecx` before each call here), so its landed body is repeated verbatim; Process itself is plain C++ (precedent: the landed SSE2 Process 0x00C6D630 and MMX Process 0x00C6FE10).
+00c6e410	+ // Retail-asm: 0x00C6E334 `pmulhw xmm0,xmm7` (0x00C6E317..0x00C6E36F `movdqa xmm7,[gains] ; movdqa xmm6,[increments] ; movdqa xmm0,[eax] ; pmulhw xmm0,xmm7 ; paddsw xmm7,xmm6 ; ... ; dec ecx ; jne`) -- the hand SSE2 ramp kernel SalRenderPanSSE2::sse2MixFade (landed retail_asm) is a static of this retail TU: VC7.1 passes its `initial` argument in ecx only to a same-TU caller (`mov cx,[eax]` / `xor ecx,ecx` before each call here), so its landed body is repeated verbatim; Process itself is plain C++ (precedent: the landed SSE2 Process 0x00C6D630 and MMX Process 0x00C6FE10).
+00c6e410	- //   volume panner CSalRenderPan (base slot 2 = 0x00C6DBA0, no row).
+00c6e410	+ //   volume panner CSalRenderPan (base slot 2 = 0x00C6DBA0).
+00c6e410	- //   instructions (retail expands the tap mixers over its own kernels). Was ?Process@CVtable_012b8a78@@UAEXPBFPBQAJ@Z (descriptive stand-in).
+00c6e410	+ //   instructions (retail expands the tap mixers over its own kernels).
+00c6e410	- //   the critical section +0x08), the SSE2 kernels Row00c6e290::ScaleAccumulate16Ramp 0x00C6E290 (a static of this TU, initial in ecx) and Row00c6e1f0::ScaleAccumulate16 0x00C6E1F0 (cdecl), g_pAudioMaster 0x0143BC2C (four or more output channels mix outputs 2 and 3; the landed local view of
+00c6e410	- //   the SDK CSalPlatform::m_nSWOutputChannels at +0x1BC, kept as HEAD text: follow-up port onto engine/CSalPlatform.h).
+00c6e410	- // CVtable_012b8a78::Process(const short* input, long* const* outputs) -- vtable slot 2 of libpk's SSE2 four-record gain mixer: under the effect lock either cross-fade (ramp each current gain record down on its output, swap the current / previous record arrays, ramp the new records up) or mix the input at each record's constant Q15 gain into outputs 0-1 (and 2-3 with four or more output channels), through the SSE2 kernels
+00c6e410	- // Flags: /GS
+00c6e410	- // Retail-asm: 0x00C6E334 `pmulhw xmm0,xmm7` (0x00C6E317..0x00C6E36F `movdqa xmm7,[gains] ; movdqa xmm6,[increments] ; movdqa xmm0,[eax] ; pmulhw xmm0,xmm7 ; paddsw xmm7,xmm6 ; ... ; dec ecx ; jne`) -- the hand SSE2 ramp kernel Row00c6e290::ScaleAccumulate16Ramp (landed retail_asm) is a static of this retail TU: VC7.1 passes its `initial` argument in ecx only to a same-TU caller (`mov cx,[eax]` / `xor ecx,ecx` before each call here), so its landed body is repeated verbatim; Process itself is plain C++ (precedent: the landed SSE2 Process 0x00C6D630 and MMX Process 0x00C6FE10).
+00c6e410	- // Helper (2026-11-05 asm migration): the retail inline-asm block is the shared libpk/MixKernelsSIMD.h (byte-matching path + FABLE_PORTABLE twin); the row has
+00c6e410	- //   no asm of its own. C++/intrinsic attempts: the batch ATTEMPTS.tsv, family SIMD_LIBPK.
+00c6e410	+ //   the critical section +0x08), the SSE2 kernels SalRenderPanSSE2::sse2MixFade 0x00C6E290 (a static of this TU, initial in ecx) and SalRenderPanSSE2::sse2Mix 0x00C6E1F0 (cdecl), g_pSal 0x0143BC2C (four or more output channels mix outputs 2 and 3; CSalPlatform::GetSWOutputChannels, +0x1BC).
+00c6e410	- struct CAudioMaster { unsigned char _pad[0x1bc]; unsigned long m_outputChannels; };
+00c6e410	- extern CAudioMaster* g_pAudioMaster;                                        // 0x0143BC2C
+00c6e410	-         if (g_pAudioMaster->m_outputChannels >= 4) {
+00c6e410	+         if (g_pSal->GetSWOutputChannels() >= 4) {
+00c6e410	-         if (g_pAudioMaster->m_outputChannels >= 4) {
+00c6e410	+         if (g_pSal->GetSWOutputChannels() >= 4) {
+00c6e410	-         if (g_pAudioMaster->m_outputChannels >= 4) {
+00c6e410	+         if (g_pSal->GetSWOutputChannels() >= 4) {
+00c6eef0	- // Retail-asm: 0x00C6EE14 `pmulhw xmm0,xmm7` -- the hand SSE2 ramp kernel Row00c6ed70::ScaleAccumulate16Ramp 0x00C6ED70 (landed retail_asm) is a static of this retail TU: VC7.1 passes its `initial` argument in ecx only to a same-TU caller (`mov cx,[eax]` / `xor ecx,ecx` before each call here), so its landed body is repeated verbatim; Process itself is plain C++ (precedent: the landed byte twin 0x00C6FE10 and SSE2 Process 0x00C6E410 / 0x00C6D630).
+00c6eef0	+ // Retail-asm: 0x00C6EE14 `pmulhw xmm0,xmm7` -- the hand SSE2 ramp kernel SalRenderDisableSSE2::sse2MixFade 0x00C6ED70 (landed retail_asm) is a static of this retail TU: VC7.1 passes its `initial` argument in ecx only to a same-TU caller (`mov cx,[eax]` / `xor ecx,ecx` before each call here), so its landed body is repeated verbatim; Process itself is plain C++ (precedent: the landed byte twin 0x00C6FE10 and SSE2 Process 0x00C6E410 / 0x00C6D630).
+00c6eef0	- //   plain-gain renderer CSalRenderDisable (base slot 2 = 0x00C6E8F0, no row).
+00c6eef0	+ //   plain-gain renderer CSalRenderDisable (base slot 2 = 0x00C6E8F0).
+00c6eef0	- //   own kernels). Was ?Process@CVtable_012b8a8c@@UAEXPBFPBQAJ@Z (descriptive stand-in).
+00c6eef0	+ //   own kernels).
+00c6eef0	- //   the critical section +0x08), the SSE2 kernels Row00c6ed70::ScaleAccumulate16Ramp 0x00C6ED70 (a static of this TU, initial in ecx) and Row00c6ecd0::ScaleAccumulate16 0x00C6ECD0 (cdecl), g_pAudioMaster 0x0143BC2C (four or more output channels mix outputs 2 and 3; the landed local view of
+00c6eef0	- //   the SDK CSalPlatform::m_nSWOutputChannels at +0x1BC, kept as HEAD text: follow-up port onto engine/CSalPlatform.h).
+00c6eef0	- // Shape: the twin's. The three SSE2 tap mixers retail keeps out of line with no callers (0x00C6EE60 ramp up, 0x00C6EE90 ramp down,
+00c6eef0	- //   0x00C6EEC0 constant gain; descriptive names, in this copy's namespace as the family's kernels) are plain functions above Process and
+00c6eef0	- //   VC7.1 expands all twelve uses, as retail.
+00c6eef0	- // CVtable_012b8a8c::Process(const short* input, long* const* outputs) -- vtable slot 2 of libpk's SSE2 gain-ramp mixer effect: under the effect lock either cross-fade (ramp the current gain record down on every output, swap the current / previous records, ramp the new one up) or mix the input at the record's constant Q15 gain, through the SSE2 kernels
+00c6eef0	- // Flags: /GS
+00c6eef0	- // Retail-asm: 0x00C6EE14 `pmulhw xmm0,xmm7` -- the hand SSE2 ramp kernel Row00c6ed70::ScaleAccumulate16Ramp 0x00C6ED70 (landed retail_asm) is a static of this retail TU: VC7.1 passes its `initial` argument in ecx only to a same-TU caller (`mov cx,[eax]` / `xor ecx,ecx` before each call here), so its landed body is repeated verbatim; Process itself is plain C++ (precedent: the landed byte twin 0x00C6FE10 and SSE2 Process 0x00C6E410 / 0x00C6D630).
+00c6eef0	- // Helper (2026-11-05 asm migration): the retail inline-asm block is the shared libpk/MixKernelsSIMD.h (byte-matching path + FABLE_PORTABLE twin); the row has
+00c6eef0	- //   no asm of its own.
+00c6eef0	- // Retail: Fable.exe (TLC, VC7.1, /GS TU) @ 0x00C6EEF0, 507 bytes, thiscall `ret 8`; slot 2 of vtable 0x012B8A8C (the only reference: .rdata
+00c6eef0	- //   0x012B8A94), the SSE2 derivative of the gain-ramp effect CVtable_012bedb8 (ctor ??0CVtable_012b8a8c@@QAE@XZ 0x00C550B0, bound).
+00c6eef0	- // Identity: byte twin of the landed MMX Process 0x00C6FE10 (vtable 0x012B8AC8); the only differing relocations are the kernels: here the
+00c6eef0	- //   SSE2 ramp kernel 0x00C6ED70 (Row00c6ed70::ScaleAccumulate16Ramp, landed) and the SSE2 constant-gain kernel 0x00C6ECD0
+00c6eef0	- //   (?ScaleAccumulate16@Row00c6ecd0@@YAXPBFKPAJF@Z, landed) for the MMX 0x00C6FC80 / 0x00C6FBB0. The twin's header calls this address
+00c6eef0	- //   "the SSE2 one (table 0x012B8A8C)".
+00c6eef0	- // Name: descriptive (libpk: no PDB / RTTI): the class follows the bound ctor CVtable_012b8a8c, the method the family's slot-2 name.
+00c6eef0	- // Callees: EnterCriticalSection / LeaveCriticalSection (IAT 0x0143FE0C / 0x0143FE10) on the effect lock (+0x08), the two kernels,
+00c6eef0	- //   g_pAudioMaster 0x0143BC2C (four or more output channels mix outputs 2 and 3).
+00c6eef0	+ //   the critical section +0x08), the SSE2 kernels SalRenderDisableSSE2::sse2MixFade 0x00C6ED70 (a static of this TU, initial in ecx) and SalRenderDisableSSE2::sse2Mix 0x00C6ECD0 (cdecl), g_pSal 0x0143BC2C (four or more output channels mix outputs 2 and 3; CSalPlatform::GetSWOutputChannels, +0x1BC).
+00c6eef0	- struct CAudioMaster { unsigned char _pad[0x1bc]; unsigned long m_outputChannels; };
+00c6eef0	- extern CAudioMaster* g_pAudioMaster;                                        // 0x0143BC2C
+00c6eef0	-         if (g_pAudioMaster->m_outputChannels >= 4) {
+00c6eef0	+         if (g_pSal->GetSWOutputChannels() >= 4) {
+00c6eef0	-         if (g_pAudioMaster->m_outputChannels >= 4) {
+00c6eef0	+         if (g_pSal->GetSWOutputChannels() >= 4) {
+00c6eef0	-         if (g_pAudioMaster->m_outputChannels >= 4) {
+00c6eef0	+         if (g_pSal->GetSWOutputChannels() >= 4) {
+00c6f3e0	- //   (LIBPK_MMX_COPY64 of libpk/MixKernelsSIMD.h) and, in the static kernel CUnprovenMixKernel_00c6f1a0 0x00C6F1A0 (landed, same text), LIBPK_MMX_SCALE_ACCUMULATE16_RAMP; the row has no asm of its own.
+00c6f3e0	+ //   (LIBPK_MMX_COPY64 of libpk/MixKernelsSIMD.h) and, in the static kernel SalRenderPanDelayMMX::mmxMixFadeUnaligned 0x00C6F1A0 (landed, same text), LIBPK_MMX_SCALE_ACCUMULATE16_RAMP; the row has no asm of its own.
+00c6f3e0	- //   SSE2 sibling 0x00C6D630 (CSalRenderPanDelaySSE2::Process) names this address as "the MMX slot 2"; same body over the MMX kernels ScaleAccumulate16MMX 0x00C6F0F0 / CUnprovenMixKernel_00c6f1a0.
+00c6f3e0	+ //   SSE2 sibling 0x00C6D630 (CSalRenderPanDelaySSE2::Process) names this address as "the MMX slot 2"; same body over the MMX kernels ScaleAccumulate16MMX 0x00C6F0F0 / SalRenderPanDelayMMX::mmxMixFadeUnaligned.
+00c6f3e0	- //   MMX kernels (outputs 0..3 only). Was ?Process@CVtable_012b8aa0@@UAEXPBFPBQAJ@Z (descriptive stand-in).
+00c6f3e0	+ //   MMX kernels (outputs 0..3 only).
+00c6f3e0	- struct CAudioMaster { unsigned char _pad[0x1bc]; unsigned long m_outputChannels; };
+00c6f3e0	- extern CAudioMaster* g_pAudioMaster;                                        // 0x0143BC2C
+00c6f3e0	-         if (g_pAudioMaster->m_outputChannels >= 4) {
+00c6f3e0	+         if (g_pSal->GetSWOutputChannels() >= 4) {
+00c6f3e0	-         if (g_pAudioMaster->m_outputChannels >= 4) {
+00c6f3e0	+         if (g_pSal->GetSWOutputChannels() >= 4) {
+00c6f3e0	-         if (g_pAudioMaster->m_outputChannels >= 4) {
+00c6f3e0	+         if (g_pSal->GetSWOutputChannels() >= 4) {
+00c6f990	- // Retail-asm: 0x00C6F863 `pmulhw mm0,mm7` (0x00C6F852..0x00C6F8C2 `movq mm7,[gains] ; movq mm6,[increments] ; movq mm0,[eax] ; pmulhw mm0,mm7 ; paddsw mm7,mm6 ; ... ; dec ecx ; jne ; emms`) -- the hand MMX ramp kernel CUnprovenMixKernel_00c6f800 (landed retail_asm) is a static of this retail TU: VC7.1 passes its `initial` argument in ecx only to a same-TU caller (`mov cx,[eax]` / `xor ecx,ecx` before each call here), so its landed body is repeated verbatim; Process itself is plain C++ (precedent: the landed MMX Process 0x00C6FE10 and SSE2 Process 0x00C6D630).
+00c6f990	+ // Retail-asm: 0x00C6F863 `pmulhw mm0,mm7` (0x00C6F852..0x00C6F8C2 `movq mm7,[gains] ; movq mm6,[increments] ; movq mm0,[eax] ; pmulhw mm0,mm7 ; paddsw mm7,mm6 ; ... ; dec ecx ; jne ; emms`) -- the hand MMX ramp kernel SalRenderPanMMX::mmxMixFade (landed retail_asm) is a static of this retail TU: VC7.1 passes its `initial` argument in ecx only to a same-TU caller (`mov cx,[eax]` / `xor ecx,ecx` before each call here), so its landed body is repeated verbatim; Process itself is plain C++ (precedent: the landed MMX Process 0x00C6FE10 and SSE2 Process 0x00C6D630).
+00c6f990	- //   volume panner CSalRenderPan (base slot 2 = 0x00C6DBA0, no row).
+00c6f990	+ //   volume panner CSalRenderPan (base slot 2 = 0x00C6DBA0).
+00c6f990	- //   instructions (retail expands the tap mixers over its own kernels). Was ?Process@CVtable_012b8ab4@@UAEXPBFPBQAJ@Z (descriptive stand-in).
+00c6f990	+ //   instructions (retail expands the tap mixers over its own kernels).
+00c6f990	- //   the critical section +0x08), the MMX kernels 0x00C6F800 (a static of this TU, initial in ecx) and 0x00C6F730 (cdecl), with their HEAD spellings, g_pAudioMaster 0x0143BC2C (four or more output channels mix outputs 2 and 3; the landed local view of
+00c6f990	- //   the SDK CSalPlatform::m_nSWOutputChannels at +0x1BC, kept as HEAD text: follow-up port onto engine/CSalPlatform.h).
+00c6f990	- // CVtable_012b8ab4::Process(const short* input, long* const* outputs) -- vtable slot 2 of libpk's MMX four-record gain mixer: under the effect lock either cross-fade (ramp each current gain record down on its output, swap the current / previous record arrays, ramp the new records up) or mix the input at each record's constant Q15 gain into outputs 0-1 (and 2-3 with four or more output channels), through the MMX kernels
+00c6f990	- // Flags: /GS
+00c6f990	- // Retail-asm: 0x00C6F863 `pmulhw mm0,mm7` (0x00C6F852..0x00C6F8C2 `movq mm7,[gains] ; movq mm6,[increments] ; movq mm0,[eax] ; pmulhw mm0,mm7 ; paddsw mm7,mm6 ; ... ; dec ecx ; jne ; emms`) -- the hand MMX ramp kernel CUnprovenMixKernel_00c6f800 (landed retail_asm) is a static of this retail TU: VC7.1 passes its `initial` argument in ecx only to a same-TU caller (`mov cx,[eax]` / `xor ecx,ecx` before each call here), so its landed body is repeated verbatim; Process itself is plain C++ (precedent: the landed MMX Process 0x00C6FE10 and SSE2 Process 0x00C6D630).
+00c6f990	- // Helper (2026-11-05 asm migration): the retail inline-asm block is the shared libpk/MixKernelsSIMD.h (byte-matching path + FABLE_PORTABLE twin); the row has
+00c6f990	- //   no asm of its own. C++/intrinsic attempts: the batch ATTEMPTS.tsv, family SIMD_LIBPK.
+00c6f990	+ //   the critical section +0x08), the MMX kernels SalRenderPanMMX::mmxMixFade 0x00C6F800 (a static of this TU, initial in ecx) and SalRenderPanMMX::mmxMix 0x00C6F730 (cdecl), g_pSal 0x0143BC2C (four or more output channels mix outputs 2 and 3; CSalPlatform::GetSWOutputChannels, +0x1BC).
+00c6f990	- struct CAudioMaster { unsigned char _pad[0x1bc]; unsigned long m_outputChannels; };
+00c6f990	- extern CAudioMaster* g_pAudioMaster;                                        // 0x0143BC2C
+00c6f990	-         if (g_pAudioMaster->m_outputChannels >= 4) {
+00c6f990	+         if (g_pSal->GetSWOutputChannels() >= 4) {
+00c6f990	-         if (g_pAudioMaster->m_outputChannels >= 4) {
+00c6f990	+         if (g_pSal->GetSWOutputChannels() >= 4) {
+00c6f990	-         if (g_pAudioMaster->m_outputChannels >= 4) {
+00c6f990	+         if (g_pSal->GetSWOutputChannels() >= 4) {
+00c6fe10	- // Retail-asm: 0x00C6FCE3 `pmulhw mm0,mm7` (0x00C6FCD0..0x00C6FD4C `movq mm7,[gains] ; movq mm6,[increments] ; movq mm0,[eax] ; pmulhw mm0,mm7 ; paddsw mm7,mm6 ; ... ; emms`) -- the hand MMX ramp kernel CUnprovenMixKernel_00c6fc80 (landed retail_asm) is a static of this retail TU: VC7.1 passes its `initial` argument in ecx only to a same-TU caller (`mov cx,[eax]` / `xor ecx,ecx` before each call here), so its landed body is repeated verbatim; Process itself is plain C++ (same precedent as the landed SSE2 Process 0x00C6D630 repeating MixSamplesRampSSE2).
+00c6fe10	+ // Retail-asm: 0x00C6FCE3 `pmulhw mm0,mm7` (0x00C6FCD0..0x00C6FD4C `movq mm7,[gains] ; movq mm6,[increments] ; movq mm0,[eax] ; pmulhw mm0,mm7 ; paddsw mm7,mm6 ; ... ; emms`) -- the hand MMX ramp kernel SalRenderDisableMMX::mmxMixFade (landed retail_asm) is a static of this retail TU: VC7.1 passes its `initial` argument in ecx only to a same-TU caller (`mov cx,[eax]` / `xor ecx,ecx` before each call here), so its landed body is repeated verbatim; Process itself is plain C++ (same precedent as the landed SSE2 Process 0x00C6D630 repeating MixSamplesRampSSE2).
+00c6fe10	- //   plain-gain renderer CSalRenderDisable (base slot 2 = 0x00C6E8F0, no row).
+00c6fe10	+ //   plain-gain renderer CSalRenderDisable (base slot 2 = 0x00C6E8F0).
+00c6fe10	- //   own kernels). Was ?Process@CVtable_012b8ac8@@UAEXPBFPBQAJ@Z (descriptive stand-in).
+00c6fe10	+ //   own kernels).
+00c6fe10	- //   the critical section +0x08), the MMX kernels CUnprovenMixKernel_00c6fc80 0x00C6FC80 (a static of this TU, initial in ecx) and ScaleAccumulate16MMX_00c6fbb0 0x00C6FBB0 (cdecl), g_pAudioMaster 0x0143BC2C (four or more output channels mix outputs 2 and 3; the landed local view of
+00c6fe10	- //   the SDK CSalPlatform::m_nSWOutputChannels at +0x1BC, kept as HEAD text: follow-up port onto engine/CSalPlatform.h).
+00c6fe10	- // Shape: the three MMX tap mixers retail keeps out of line with no callers (0x00C6FD80 ramp up, 0x00C6FDB0 ramp down,
+00c6fe10	- //   0x00C6FDE0 constant gain; descriptive names) are plain functions above Process and VC7.1 expands all twelve uses, as retail;
+00c6fe10	- //   the lock pointer is a local (retail homes it in the `push ecx` slot and reloads it for Leave); the tap-set swap loads the
+00c6fe10	- //   current record into a named local first (as the SSE2 sibling).
+00c6fe10	- // CVtable_012b8ac8::Process(const short* input, long* const* outputs) -- vtable slot 2 of libpk's MMX gain-ramp mixer effect: under the effect lock either cross-fade (ramp the current gain record down on every output, swap the current / previous records, ramp the new one up) or mix the input at the record's constant Q15 gain, through the MMX kernels
+00c6fe10	- // Flags: /GS
+00c6fe10	- // Retail-asm: 0x00C6FCE3 `pmulhw mm0,mm7` (0x00C6FCD0..0x00C6FD4C `movq mm7,[gains] ; movq mm6,[increments] ; movq mm0,[eax] ; pmulhw mm0,mm7 ; paddsw mm7,mm6 ; ... ; emms`) -- the hand MMX ramp kernel CUnprovenMixKernel_00c6fc80 (landed retail_asm) is a static of this retail TU: VC7.1 passes its `initial` argument in ecx only to a same-TU caller (`mov cx,[eax]` / `xor ecx,ecx` before each call here), so its landed body is repeated verbatim; Process itself is plain C++ (same precedent as the landed SSE2 Process 0x00C6D630 repeating MixSamplesRampSSE2).
+00c6fe10	- // Helper (2026-11-05 asm migration): the retail inline-asm block is the shared libpk/MixKernelsSIMD.h (byte-matching path + FABLE_PORTABLE twin); the row has
+00c6fe10	- //   no asm of its own. C++/intrinsic attempts: the batch ATTEMPTS.tsv, family SIMD_LIBPK.
+00c6fe10	- // Retail: Fable.exe (TLC, VC7.1, /GS TU) @ 0x00C6FE10, 507 bytes, thiscall `ret 8`; slot 2 of vtable 0x012B8AC8 (the only
+00c6fe10	- //   reference: .rdata 0x012B8AD0), the MMX derivative of the gain-ramp effect CVtable_012bedb8 (base ctor 0x00C6E760 landed; MMX
+00c6fe10	- //   ctor 0x00C55110; slots 3 / 4 shared with the base: SetVolume 0x00C6EC50, SetParameters 0x00C6EC80). The base C path of the
+00c6fe10	- //   same slot is 0x00C6E8F0, the SSE2 one (table 0x012B8A8C) 0x00C6EEF0.
+00c6fe10	- // Name: descriptive (libpk: no PDB / RTTI). The class name follows the catalog's CVtable_012b8ac8 (its ??_G 0x00C555B0), the
+00c6fe10	- //   method name the landed family's slot-2 name (Process 0x00C6D630 / 0x00C6CC60).
+00c6fe10	- // Callees: EnterCriticalSection / LeaveCriticalSection (IAT 0x0143FE0C / 0x0143FE10) on the effect lock (+0x08),
+00c6fe10	- //   CUnprovenMixKernel_00c6fc80 0x00C6FC80 (static, initial in ecx), ScaleAccumulate16MMX_00c6fbb0 0x00C6FBB0 (cdecl, landed),
+00c6fe10	- //   g_pAudioMaster 0x0143BC2C (four or more output channels mix outputs 2 and 3).
+00c6fe10	+ //   the critical section +0x08), the MMX kernels SalRenderDisableMMX::mmxMixFade 0x00C6FC80 (a static of this TU, initial in ecx) and SalRenderDisableMMX::mmxMix 0x00C6FBB0 (cdecl), g_pSal 0x0143BC2C (four or more output channels mix outputs 2 and 3; CSalPlatform::GetSWOutputChannels, +0x1BC).
+00c6fe10	- struct CAudioMaster { unsigned char _pad[0x1bc]; unsigned long m_outputChannels; };
+00c6fe10	- extern CAudioMaster* g_pAudioMaster;                                        // 0x0143BC2C
+00c6fe10	-         if (g_pAudioMaster->m_outputChannels >= 4) {
+00c6fe10	+         if (g_pSal->GetSWOutputChannels() >= 4) {
+00c6fe10	-         if (g_pAudioMaster->m_outputChannels >= 4) {
+00c6fe10	+         if (g_pSal->GetSWOutputChannels() >= 4) {
+00c6fe10	-         if (g_pAudioMaster->m_outputChannels >= 4) {
+00c6fe10	+         if (g_pSal->GetSWOutputChannels() >= 4) {
+00c70040	- // CPreTransposedBoneMatrix::Set(CPreTransposedBoneMatrix* dst, const CMatrix3x4* src) -- copy a 128-byte pre-transposed bone matrix with sixteen MMX quadword load/store pairs (the pre-SSE2 path)
+00c70040	- // Leaf: ?CopyBlock_00c70040@CPreTransposedBoneMatrix@@SAXPAU1@PBVCMatrix3x4@@@Z
+00c70040	- // Name: CopyBlock_00c70040 is a generated link-only name (owner 2026-12-21, EXTRA_RULES "generated link-only stand-in names"): there was
+00c70040	- //   insufficient naming evidence for this address (no PDB name set, symbol map, RTTI, string or SDK name), so it takes
+00c70040	- //   <stem>_<address>; the stem (CopyBlock) says what the body does. descriptive_names.tsv basis generated:link-only:self-only; later evidence replaces it.
+00c70040	- //   Self-only collision rename (owner 2026-12-21 "Allow, link-fix only"): the old self ?Set@CPreTransposedBoneMatrix@@SAXPAU1@PBVCMatrix3x4@@@Z was a shared catalog label, also
+00c70040	- //   defined at 0x00C70A60. Callers resolve through the alias table: they keep their spelling (?CopyHistory128MMX@@YAXPAFPBF@Z), which only this address
+00c70040	- //   defines after the rename; that spelling is the callers' own unproven guess, kept as the other candidate.
+00c70040	- //   Rejected name evidence (PB1 review 2026-12-21, cheaper edit; owner "Yes to both"): no PDB / map name and no binder spelling in a PDB set or STLport: cheaper edit. Evidence seen: class token CPreTransposedBoneMatrix on ?Set@CPreTransposedBoneMatrix@@SAXPAU1@PBVCMatrix3x4@@@Z.
+00c70040	- //   The class token CPreTransposedBoneMatrix is a pre-existing stand-in, kept because renaming it would move other symbols.
+00c70040	+ // mmxMemcpy128(void* dst, const void* src) -- copies 128 bytes, 16-byte aligned, with sixteen MMX quadwords
+00c70040	+ // Leaf: ?mmxMemcpy128@@YAXPAXPBX@Z
+00c70040	+ // Retail: Fable.exe (TLC, VC7.1) @ 0x00C70040, __cdecl. Its only caller is CSalRenderHrtfMMX::Process 0x00C70480, which keeps the last 64 samples with it.
+00c70040	+ // Name: descriptive, in the style of the GameCODA 2.10 SDK: mmxMemcpy192(void*, const void*) in SalRenderHrtfMMX.obj, called there at the same place,
+00c70040	+ //   mmxMemcpy64 and sse2Memcpy64 beside it; the number is the count of bytes. The clear of the same kind is mmxMemclear128 0x00C700D0.
+00c70040	- // Helper (2026-11-05 asm migration): the retail inline-asm block is the shared libpk/MixKernelsSIMD.h (byte-matching path + FABLE_PORTABLE twin); the row has
+00c70040	- //   no asm of its own. C++/intrinsic attempts: the batch ATTEMPTS.tsv, family SIMD_LIBPK.
+00c70040	- // Retail: Fable.exe (TLC, VC7.1) function @ 0x00C70040, 141 bytes (+3 int3); __cdecl (two stack arguments, plain `ret`): the
+00c70040	- //   manifest's "__fastcall" is wrong, ecx is never read. Twin of the SSE2 copy 0x00C70A60.
+00c70040	+ // Helper: that block is LIBPK_MMX_COPY128 of the shared libpk/MixKernelsSIMD.h (byte-matching path + FABLE_PORTABLE twin); the row has no asm of its own.
+00c70040	- struct CPreTransposedBoneMatrix {
+00c70040	-     static void CopyBlock_00c70040(CPreTransposedBoneMatrix* dst, const CMatrix3x4* src);
+00c70040	- void CPreTransposedBoneMatrix::CopyBlock_00c70040(CPreTransposedBoneMatrix* dst, const CMatrix3x4* src)
+00c70040	+ void FABLE_CDECL mmxMemcpy128(void* dst, const void* src)
+00c70120	- // CVtable_012bedcc::CVtable_012bedcc() -- constructor of a no-RTTI processing object: polymorphic base, a 16-byte-aligned 64-float scratch buffer, two zeroed blocks of two aligned 64-float buffers each, front/back pointers to the blocks and four zeroed counters
+00c70120	- // Leaf: ??0CVtable_012bedcc@@QAE@XZ
+00c70120	- // Name (sweep1, 2026-10-25): spelled `CVtable_012bedcc` / base `CVtable_012beda4` like the class's other landed members
+00c70120	- //   (UpdateVoices, the scalar deleting destructor renamed this pass) and the landed base ctor/dtor 0x00C6E6A0 /
+00c70120	- //   0x00C6E630, so the base-ctor call binds `??0CVtable_012beda4@@QAE@XZ` (was the upper-case spelling, a second name).
+00c70120	- // Retail: Fable.exe (TLC, VC7.1) function @ 0x00C70120, 167 bytes (+9 int3 padding), returns `this`.
+00c70120	- // Callee: 0x00C6E6A0 the base constructor (stores two vptrs 0x012BEDA4/0x012B8FC8, InitializeCriticalSection on +8,
+00c70120	- // zeroes +0x20 and the byte +0x24; catalogued as the propagated `CConsoleCommandParameters`). Vtable 0x012BEDCC (slot 0
+00c70120	- // the vector deleting destructor 0x00C70A30); called once, from 0x00C55490.
+00c70120	- // Identity: the manifest's `CPersistContext_TransferableVector<CReverbEnvironmentEntry>::Resize` is propagated. The
+00c70120	- // vtable has no complete-object locator (no-RTTI module), so the class is named after it (GOTCHAS family-landing rule);
+00c70120	- // the members are descriptive. Its twin 0x00C70B00 (vtable 0x012BEDE0) is the same class shape with 160-float buffers.
+00c70120	- // Shape: the scratch buffer's pointer store ((this+0xB7) & ~15 -> +0x1B8) precedes the derived vptr store, so it is a
+00c70120	- // second, non-polymorphic base with an inline constructor (GOTCHAS wave 24o); the two blocks are POD members zeroed by
+00c70120	- // intrinsic memsets (`rep stosd` of 0x92 dwords from this+0x1BC and this+0x404) and their four aligned pointers set
+00c70120	- // from the derived constructor (addressed off `this`, not off a block pointer -- a block constructor addresses them
+00c70120	- // off edx/ebx); the counters are assigned +0x664/+0x668 before +0x654/+0x658 (retail store order); +0x65C/+0x660 stay
+00c70120	- // unset.
+00c70120	- // NF444 binder: the base is the shared engine/CSalRender.h (GameCODA SDK class; was the local model CVtable_012beda4). This row keeps
+00c70120	- //   its own symbol; only the base constructor it calls is respelled (??0CVtable_012beda4@@QAE@XZ -> ??0CSalRender@@QAE@XZ, unit 0x00C6E630).
+00c70120	+ // CSalRenderHrtfMMX::CSalRenderHrtfMMX() -- both parameter sets and the filters empty; the audio buffer and the four coefficient arrays used from their first 16-byte boundary
+00c70120	+ // Leaf: ??0CSalRenderHrtfMMX@@QAE@XZ
+00c70120	+ // Retail: Fable.exe (TLC, VC7.1) @ 0x00C70120, 167 bytes. The deleting destructor calls the destructor instead of having it in line, hence /Ob1.
+00c70120	+ // Name: GameCODA 2.10 SDK, CODAApi.lib SalRenderHrtfMMX.obj, the function of this name against Fable.exe: 42 instructions, all the same.
+00c70120	+ // Callees: CSalRender::CSalRender 0x00C6E6A0.
+00c70120	+ // Flags: /Ob1
+00c70120	- extern "C" void* __cdecl memset(void* dest, int value, unsigned int bytes);
+00c70120	+ #include <string.h>
+00c70120	+ #ifdef _MSC_VER
+00c70120	+ #endif
+00c70120	+ static inline short* Align16(short* p) { return (short*)(((unsigned long)p + 15) & ~15); }
+00c70120	+ CSalRenderHrtfMMX::CSalRenderHrtfMMX()
+00c70120	+     m_pAudio = Align16(m_audioBuffer + 64);
+00c70120	+     memset(&m_paramsA, 0, sizeof(m_paramsA));
+00c70120	+     memset(&m_paramsB, 0, sizeof(m_paramsB));
+00c70120	+     m_paramsA.left.pCoeffs = Align16(m_paramsA.left.coeffData);
+00c70120	+     m_paramsA.right.pCoeffs = Align16(m_paramsA.right.coeffData);
+00c70120	+     m_paramsB.left.pCoeffs = Align16(m_paramsB.left.coeffData);
+00c70120	+     m_paramsB.right.pCoeffs = Align16(m_paramsB.right.coeffData);
+00c70120	+     m_pParamsCurrent = &m_paramsA;
+00c70120	+     m_pParamsNew = &m_paramsB;
+00c70120	+     m_pFilterLeft = 0;
+00c70120	+     m_pFilterRight = 0;
+00c70120	+     m_fMacroFXGain[0] = 0.0f;
+00c70120	+     m_fMacroFXGain[1] = 0.0f;
+00c70120	- template <int N> struct SAlignedFloats {           // N floats, 16-byte aligned inside a padded raw block
+00c70120	-     unsigned char Raw[N * 4 + 16];
+00c70120	-     float*        Aligned;
+00c70120	- template <int N> struct SDoubleBlock {
+00c70120	-     SAlignedFloats<N> A;
+00c70120	-     unsigned char     GapA[0x10];
+00c70120	-     SAlignedFloats<N> B;
+00c70120	-     unsigned char     GapB[0x10];
+00c70120	- struct CVtable_012bedcc : CSalRender {
+00c70120	-     unsigned char     m_audioBuffer[0x190];        // +0x28 (SDK CSalRenderHrtf / HrtfMMX names: m_audioBuffer, then m_pAudio = 16-byte aligned m_audioBuffer + 0x80, computed before the vptr store)
+00c70120	-     short*            m_pAudio;                    // +0x1B8
+00c70120	-     SDoubleBlock<64>  Block0;                      // +0x1BC
+00c70120	-     SDoubleBlock<64>  Block1;                      // +0x404
+00c70120	-     SDoubleBlock<64>* PFront;                      // +0x64C
+00c70120	-     SDoubleBlock<64>* PBack;                       // +0x650
+00c70120	-     long              Count0;                      // +0x654
+00c70120	-     long              Count1;                      // +0x658
+00c70120	-     long              Unset65C;                    // +0x65C
+00c70120	-     long              Unset660;                    // +0x660
+00c70120	-     long              Count2;                      // +0x664
+00c70120	-     long              Count3;                      // +0x668
+00c70120	-     CVtable_012bedcc();
+00c70120	- CVtable_012bedcc::CVtable_012bedcc()
+00c70120	-     m_pAudio = (short*)(((unsigned long)m_audioBuffer + 0x80 + 15) & ~15);
+00c70120	-     memset(&Block0, 0, sizeof(Block0));
+00c70120	-     memset(&Block1, 0, sizeof(Block1));
+00c70120	-     Block0.A.Aligned = (float*)(((unsigned long)Block0.A.Raw + 15) & ~15);
+00c70120	-     Block0.B.Aligned = (float*)(((unsigned long)Block0.B.Raw + 15) & ~15);
+00c70120	-     Block1.A.Aligned = (float*)(((unsigned long)Block1.A.Raw + 15) & ~15);
+00c70120	-     Block1.B.Aligned = (float*)(((unsigned long)Block1.B.Raw + 15) & ~15);
+00c70120	-     PFront = &Block0;
+00c70120	-     PBack = &Block1;
+00c70120	-     Count2 = 0;
+00c70120	-     Count3 = 0;
+00c70120	-     Count0 = 0;
+00c70120	-     Count1 = 0;
+00c701d0	- // CVtable_012bedcc::~CVtable_012bedcc() -- libpk / GameCODA mixer voice-effect destructor: restore its vtable, then run the voice-effect base destructor
+00c701d0	- // Leaf: ??1CVtable_012bedcc@@UAE@XZ
+00c701d0	- // Flags: none
+00c701d0	- // Retail: Fable.exe (TLC, VC7.1) @ 0x00C701D0, 11 bytes: `mov dword [ecx],0012BEDCCh ; jmp 0x00C6E630` (no members with destructors of
+00c701d0	- //   its own; the base destructor is out of line, so the call is a tail jump).
+00c701d0	- // Identity: the class is the no-RTTI mixer voice effect named by its vtable 0x012BEDCC (landed convention: its constructor 0x00C70120,
+00c701d0	- //   UpdateVoices 0x00C70750 slot 1 and the scalar deleting destructor 0x00C70A30 slot 0, which calls this address as the destructor). The
+00c701d0	- //   base is the landed ??1CVtable_012beda4@@UAE@XZ 0x00C6E630 (vtable 0x012BEDA4) over the GameCODA root CCodaObjectBase. These are the
+00c701d0	- //   landed spellings (one retail address, one name); the original class name is unknown.
+00c701d0	- // Callees: ??1CVtable_012beda4@@UAE@XZ 0x00C6E630; data ??_7CVtable_012bedcc@@6B@ 0x012BEDCC.
+00c701d0	- // Header: engine/CCodaObjectBase.h (the GameCODA root); the voice-effect classes have no shared header (landed rows model them
+00c701d0	- //   locally), so only the destructors are declared.
+00c701d0	- // NF444 binder: the base is the shared engine/CSalRender.h (GameCODA SDK class; was the local model CVtable_012beda4). This row keeps
+00c701d0	- //   its own symbol; only the base destructor it calls is respelled (??1CVtable_012beda4@@UAE@XZ -> ??1CSalRender@@UAE@XZ, unit 0x00C6E630).
+00c701d0	- class CVtable_012bedcc : public CSalRender {        // vtable 0x012BEDCC
+00c701d0	- CVtable_012bedcc::~CVtable_012bedcc()
+00c701d0	+ // CSalRenderHrtfMMX::~CSalRenderHrtfMMX() -- nothing of its own: stores the class table and goes on to the base destructor
+00c701d0	+ // Leaf: ??1CSalRenderHrtfMMX@@UAE@XZ
+00c701d0	+ // Retail: Fable.exe (TLC, VC7.1) @ 0x00C701D0, 11 bytes, slot 0 (through its deleting destructor) of the class table 0x012BEDCC. The deleting destructor calls the destructor instead of having it in line, hence /Ob1.
+00c701d0	+ // Name: GameCODA 2.10 SDK, CODAApi.lib SalRenderHrtfMMX.obj, the function of this name against Fable.exe: 2 instructions, all the same.
+00c701d0	+ // Callees: CSalRender::~CSalRender 0x00C6E630.
+00c701d0	+ // Flags: /Ob1
+00c701d0	+ CSalRenderHrtfMMX::~CSalRenderHrtfMMX()
+00c701e0	- // CVtable_012bedcc::ClearScratch() -- vtable slot 1 of the libpk voice-mixer effect: zero the 128 bytes just below its 16-byte aligned scratch buffer (m_pScratch - 0x80) with sixteen MMX quadword stores, then emms
+00c701e0	- // Leaf: ?ClearScratch@CVtable_012bedcc@@UAEXXZ
+00c701e0	+ // CSalRenderHrtfMMX::ClearFilterHistory() -- zeroes the 64 samples of history in front of the audio buffer
+00c701e0	+ // Leaf: ?ClearFilterHistory@CSalRenderHrtfMMX@@UAEXXZ
+00c701e0	+ // Retail: Fable.exe (TLC, VC7.1) @ 0x00C701E0, 92 bytes, slot 1 of the class table 0x012BEDCC.
+00c701e0	+ // Name: the class table: slot 1 of 0x012BEDCC is ClearFilterHistory in CSalRender (GameCODA 2.10 SDK); the clear of 128 bytes is in line here, the SDK calls mmxMemclear192.
+00c701e0	+ // Callees: none.
+00c701e0	- // Retail: Fable.exe (TLC, VC7.1) function @ 0x00C701E0, 92 bytes (+ int3 padding), thiscall, plain `ret`; slot 1 of the
+00c701e0	- //   vtable 0x012BEDCC (word at 0x012BEDD0; ctor 0x00C70120 landed as CVtable_012bedcc, whose second base sets the aligned
+00c701e0	- //   scratch pointer +0x1B8). The SSE2 twin class 0x012BEDE0 has 0x00C70BC0.
+00c701e0	- // Name: descriptive (libpk, no PDB/RTTI; the manifest label `_gapscan::sub_00c701e0` is a placeholder).
+00c701e0	- class CVtable_012beda4 {                               // vtable 0x012BEDA4 (ctor 0x00C6E6A0)
+00c701e0	-     unsigned char _body[0x24];                         // +0x04 lock owner, volume, flag
+00c701e0	- class CVtable_012bedcc : public CVtable_012beda4 {     // vtable 0x012BEDCC
+00c701e0	-     unsigned char m_state[0x80];                       // +0x28
+00c701e0	-     unsigned char m_raw[0x110];                        // +0xa8 64 floats + 16, used 16-byte aligned
+00c701e0	-     float*        m_pScratch;                          // +0x1b8
+00c701e0	+ void CSalRenderHrtfMMX::ClearFilterHistory()
+00c701e0	+     short* pHistory = m_pAudio - 64;
+00c701e0	+     LIBPK_MMX_ZERO128(pHistory);
+00c701e0	- void CVtable_012bedcc::ClearScratch()
+00c701e0	-     unsigned char* tail = (unsigned char*)m_pScratch - 0x80;
+00c701e0	-     LIBPK_MMX_ZERO128(tail);
+00c70240	- // MixVoiceFadeIn(const short* buffer, const SResampleVoice* voice, long* front, long* rear) -- fade a voice in over one block: resample 0x20 quads from `offset` samples back into the front/rear buffers (stereo when the master has 4+ output channels, outputs swapped by the voice flag) with the gain ramping from 0 by 0x100 per sample
+00c70240	- // Leaf: ?MixVoiceFadeIn@@YAXPBFPBUSResampleVoice@@PAJ2@Z
+00c70240	- // Retail: Fable.exe (TLC, VC7.1) @ 0x00C70240, 160 bytes (+ int3 padding), `ret` (__cdecl).
+00c70240	- // Module: libpk's software mixer, the resampling voice effect of vtable 0x012BEDCC: its per-block Process 0x00C70480
+00c70240	- //   (slot 2) copies 128 samples into the history buffer (+0x1b8) and mixes the two 0x124-byte voice records of the
+00c70240	- //   current set (+0x64c; record 0 into outputs 0/2, record 1 into outputs 1/3): after a parameter change (+0x24 flag)
+00c70240	- //   the previous set fades out (MixVoiceFadeOut 0x00C702E0), the sets swap and the new one fades in (MixVoiceFadeIn
+00c70240	- //   0x00C70240), otherwise MixVoice 0x00C70390 runs with count 0x20. With 4+ output channels on the master object
+00c70240	- //   (global 0x0143BC2C, +0x1bc) the stereo MMX resampler feeds both the front and the rear buffer (+0x121 swaps them),
+00c70240	- //   else the mono one feeds the front buffer only.
+00c70240	- // Layout: local model (no PDB/RTTI; names descriptive). __cdecl free functions; callees are the MMX resamplers
+00c70240	- //   (inline-asm bodies) 0x00C7AB20 / 0x00C79440 (ramped) and 0x00C79FD0 / 0x00C78A10 (constant gain), all __cdecl.
+00c70240	- // Callers: 0x00C70514, 0x00C70534 (Process 0x00C70480).
+00c70240	- // Shape: the trailing `0, 0x100` arguments are common to all three calls, so VC7.1 hoists their pushes above the channel test
+00c70240	- //   (`push 100h ; push 0` before `jb`) and cross-jumps the swapped arm into the shared push tail; the `pan` word is an
+00c70240	- //   `unsigned short` argument (`xor ecx,ecx ; mov cx,[eax+122h]`).
+00c70240	- struct CAudioMaster {                                  // libpk's master object (global 0x0143BC2C)
+00c70240	-     unsigned char _pad000[0x1bc];
+00c70240	-     unsigned long m_outputChannels;                    // +0x1bc (4 and up: the rear pair is mixed too)
+00c70240	- extern CAudioMaster* g_pAudioMaster;                   // 0x0143BC2C
+00c70240	- struct SResampleVoice {                                // 0x124-byte voice record (two per set, sets at effect +0x64c / +0x650)
+00c70240	-     unsigned char  _pad000[0x110];
+00c70240	-     unsigned long  m_phase;                            // +0x110
+00c70240	-     unsigned char  _pad114[0x4];
+00c70240	-     long           m_offset;                           // +0x118 samples back from the block start
+00c70240	-     unsigned long  m_increment;                        // +0x11c
+00c70240	-     unsigned char  m_muted;                            // +0x120
+00c70240	-     unsigned char  m_swapOutputs;                      // +0x121
+00c70240	-     unsigned short m_pan;                              // +0x122
+00c70240	+ // CSalRenderHrtfMMX::HrtfFadeIn(pSrc, pFilter, pDstFront, pDstRear) -- filters one block of 128 samples into the output with the gain rising from 0 by 0x100 a step; with four or more output channels into front and rear, the louder of the two first
+00c70240	+ // Leaf: ?HrtfFadeIn@CSalRenderHrtfMMX@@CAXPBFPBUFilterHrtfMMX@@PAH2@Z
+00c70240	+ // Retail: Fable.exe (TLC, VC7.1) @ 0x00C70240, 160 bytes.
+00c70240	+ // Name: GameCODA 2.10 SDK, CODAApi.lib SalRenderHrtfMMX.obj, the function of this name against Fable.exe: 50 instructions, all the same.
+00c70240	+ // Callees: the ramped FIR kernels 0x00C7AB20 (two outputs) and 0x00C79440 (one).
+00c70240	- void ResampleMonoRampMMX(short const*, unsigned long, unsigned long, unsigned long, long*, short, short);                                      // 0x00C79440
+00c70240	- void ResampleStereoMMX(const short* source, unsigned long phase, unsigned long increment, unsigned long count,
+00c70240	-                        long* first, long* second, unsigned short pan);                                     // 0x00C79FD0
+00c70240	- void ResampleMonoMMX(const short* source, unsigned long phase, unsigned long increment, unsigned long count,
+00c70240	-                      long* output);                                                                         // 0x00C78A10
+00c70240	- void MixVoiceFadeIn(const short* buffer, const SResampleVoice* voice, long* front, long* rear)
+00c70240	+ void ResampleMonoRampMMX(short const*, unsigned long, unsigned long, unsigned long, long*, short, short);                         // 0x00C79440
+00c70240	+ // The landed kernels take pointers to long and an address for the coefficients; these two only rename the types.
+00c70240	+ static inline long* AccumulatorOf(int* pDst) { return reinterpret_cast<long*>(pDst); }
+00c70240	+ static inline unsigned long CoeffsOf(const FilterHrtfMMX* pFilter) { return reinterpret_cast<unsigned long>(pFilter->pCoeffs); }
+00c70240	+ void FABLE_CDECL CSalRenderHrtfMMX::HrtfFadeIn(const short* pSrc, const FilterHrtfMMX* pFilter, int* pDstFront, int* pDstRear)
+00c70240	-     if (g_pAudioMaster->m_outputChannels >= 4) {
+00c70240	-         if (voice->m_swapOutputs)
+00c70240	-             ResampleStereoRampMMX(buffer - voice->m_offset, voice->m_phase, voice->m_increment, 0x20, rear, front, voice->m_pan, 0, 0x100);
+00c70240	+     if (g_pSal->GetSWOutputChannels() >= 4) {
+00c70240	+         if (pFilter->bReverse)
+00c70240	+             ResampleStereoRampMMX(pSrc - pFilter->itdMajor, CoeffsOf(pFilter), pFilter->itdMinor, 32, AccumulatorOf(pDstRear), AccumulatorOf(pDstFront), pFilter->gainAux, 0, 0x100);
+00c70240	-             ResampleStereoRampMMX(buffer - voice->m_offset, voice->m_phase, voice->m_increment, 0x20, front, rear, voice->m_pan, 0, 0x100);
+00c70240	+             ResampleStereoRampMMX(pSrc - pFilter->itdMajor, CoeffsOf(pFilter), pFilter->itdMinor, 32, AccumulatorOf(pDstFront), AccumulatorOf(pDstRear), pFilter->gainAux, 0, 0x100);
+00c70240	-         ResampleMonoRampMMX(buffer - voice->m_offset, voice->m_phase, voice->m_increment, 0x20, front, 0, 0x100);
+00c70240	+         ResampleMonoRampMMX(pSrc - pFilter->itdMajor, CoeffsOf(pFilter), pFilter->itdMinor, 32, AccumulatorOf(pDstFront), 0, 0x100);
+00c702e0	- // MixVoiceFadeOut(const short* buffer, const SResampleVoice* voice, long* front, long* rear) -- fade a voice out over one block: as MixVoiceFadeIn 0x00C70240 with the gain ramping down from 0x7fff by 0x100 per sample
+00c702e0	- // Leaf: ?MixVoiceFadeOut@@YAXPBFPBUSResampleVoice@@PAJ2@Z
+00c702e0	- // Retail: Fable.exe (TLC, VC7.1) @ 0x00C702E0, 163 bytes (+ int3 padding), `ret` (__cdecl).
+00c702e0	- // Module: libpk's software mixer, the resampling voice effect of vtable 0x012BEDCC: its per-block Process 0x00C70480
+00c702e0	- //   (slot 2) copies 128 samples into the history buffer (+0x1b8) and mixes the two 0x124-byte voice records of the
+00c702e0	- //   current set (+0x64c; record 0 into outputs 0/2, record 1 into outputs 1/3): after a parameter change (+0x24 flag)
+00c702e0	- //   the previous set fades out (MixVoiceFadeOut 0x00C702E0), the sets swap and the new one fades in (MixVoiceFadeIn
+00c702e0	- //   0x00C70240), otherwise MixVoice 0x00C70390 runs with count 0x20. With 4+ output channels on the master object
+00c702e0	- //   (global 0x0143BC2C, +0x1bc) the stereo MMX resampler feeds both the front and the rear buffer (+0x121 swaps them),
+00c702e0	- //   else the mono one feeds the front buffer only.
+00c702e0	- // Layout: local model (no PDB/RTTI; names descriptive). __cdecl free functions; callees are the MMX resamplers
+00c702e0	- //   (inline-asm bodies) 0x00C7AB20 / 0x00C79440 (ramped) and 0x00C79FD0 / 0x00C78A10 (constant gain), all __cdecl.
+00c702e0	- // Callers: 0x00C704C8, 0x00C704E8 (Process 0x00C70480).
+00c702e0	- // Shape: the twin of MixVoiceFadeIn 0x00C70240 (hoisted `push 0FFFFFF00h ; push 7FFFh`, cross-jumped swapped arm).
+00c702e0	- struct CAudioMaster {                                  // libpk's master object (global 0x0143BC2C)
+00c702e0	-     unsigned char _pad000[0x1bc];
+00c702e0	-     unsigned long m_outputChannels;                    // +0x1bc (4 and up: the rear pair is mixed too)
+00c702e0	- extern CAudioMaster* g_pAudioMaster;                   // 0x0143BC2C
+00c702e0	- struct SResampleVoice {                                // 0x124-byte voice record (two per set, sets at effect +0x64c / +0x650)
+00c702e0	-     unsigned char  _pad000[0x110];
+00c702e0	-     unsigned long  m_phase;                            // +0x110
+00c702e0	-     unsigned char  _pad114[0x4];
+00c702e0	-     long           m_offset;                           // +0x118 samples back from the block start
+00c702e0	-     unsigned long  m_increment;                        // +0x11c
+00c702e0	-     unsigned char  m_muted;                            // +0x120
+00c702e0	-     unsigned char  m_swapOutputs;                      // +0x121
+00c702e0	-     unsigned short m_pan;                              // +0x122
+00c702e0	+ // CSalRenderHrtfMMX::HrtfFadeOut(pSrc, pFilter, pDstFront, pDstRear) -- as HrtfFadeIn, with the gain falling from 0x7FFF by 0x100 a step
+00c702e0	+ // Leaf: ?HrtfFadeOut@CSalRenderHrtfMMX@@CAXPBFPBUFilterHrtfMMX@@PAH2@Z
+00c702e0	+ // Retail: Fable.exe (TLC, VC7.1) @ 0x00C702E0, 163 bytes.
+00c702e0	+ // Name: GameCODA 2.10 SDK, CODAApi.lib SalRenderHrtfMMX.obj, the function of this name against Fable.exe: 50 instructions, all the same.
+00c702e0	+ // Callees: the ramped FIR kernels 0x00C7AB20 (two outputs) and 0x00C79440 (one).
+00c702e0	- void ResampleMonoRampMMX(short const*, unsigned long, unsigned long, unsigned long, long*, short, short);                                      // 0x00C79440
+00c702e0	- void ResampleStereoMMX(const short* source, unsigned long phase, unsigned long increment, unsigned long count,
+00c702e0	-                        long* first, long* second, unsigned short pan);                                     // 0x00C79FD0
+00c702e0	- void ResampleMonoMMX(const short* source, unsigned long phase, unsigned long increment, unsigned long count,
+00c702e0	-                      long* output);                                                                         // 0x00C78A10
+00c702e0	- void MixVoiceFadeOut(const short* buffer, const SResampleVoice* voice, long* front, long* rear)
+00c702e0	+ void ResampleMonoRampMMX(short const*, unsigned long, unsigned long, unsigned long, long*, short, short);                         // 0x00C79440
+00c702e0	+ // The landed kernels take pointers to long and an address for the coefficients; these two only rename the types.
+00c702e0	+ static inline long* AccumulatorOf(int* pDst) { return reinterpret_cast<long*>(pDst); }
+00c702e0	+ static inline unsigned long CoeffsOf(const FilterHrtfMMX* pFilter) { return reinterpret_cast<unsigned long>(pFilter->pCoeffs); }
+00c702e0	+ void FABLE_CDECL CSalRenderHrtfMMX::HrtfFadeOut(const short* pSrc, const FilterHrtfMMX* pFilter, int* pDstFront, int* pDstRear)
+00c702e0	-     if (g_pAudioMaster->m_outputChannels >= 4) {
+00c702e0	-         if (voice->m_swapOutputs)
+00c702e0	-             ResampleStereoRampMMX(buffer - voice->m_offset, voice->m_phase, voice->m_increment, 0x20, rear, front, voice->m_pan, 0x7fff, -0x100);
+00c702e0	+     if (g_pSal->GetSWOutputChannels() >= 4) {
+00c702e0	+         if (pFilter->bReverse)
+00c702e0	+             ResampleStereoRampMMX(pSrc - pFilter->itdMajor, CoeffsOf(pFilter), pFilter->itdMinor, 32, AccumulatorOf(pDstRear), AccumulatorOf(pDstFront), pFilter->gainAux, 0x7fff, -0x100);
+00c702e0	-             ResampleStereoRampMMX(buffer - voice->m_offset, voice->m_phase, voice->m_increment, 0x20, front, rear, voice->m_pan, 0x7fff, -0x100);
+00c702e0	+             ResampleStereoRampMMX(pSrc - pFilter->itdMajor, CoeffsOf(pFilter), pFilter->itdMinor, 32, AccumulatorOf(pDstFront), AccumulatorOf(pDstRear), pFilter->gainAux, 0x7fff, -0x100);
+00c702e0	-         ResampleMonoRampMMX(buffer - voice->m_offset, voice->m_phase, voice->m_increment, 0x20, front, 0x7fff, -0x100);
+00c702e0	+         ResampleMonoRampMMX(pSrc - pFilter->itdMajor, CoeffsOf(pFilter), pFilter->itdMinor, 32, AccumulatorOf(pDstFront), 0x7fff, -0x100);
+00c70390	- // MixVoice(const short* buffer, unsigned long count, const SResampleVoice* voice, long* front, long* rear) -- mix an unmuted voice at its constant gain: resample `count` quads into the front/rear buffers (stereo with 4+ output channels, outputs swapped by the voice flag) or into the front buffer alone
+00c70390	- // Leaf: ?MixVoice@@
+00c70390	- // Retail: Fable.exe (TLC, VC7.1) @ 0x00C70390, 228 bytes (+ int3 padding), `ret` (__cdecl).
+00c70390	- // Module: libpk's software mixer, the resampling voice effect of vtable 0x012BEDCC: its per-block Process 0x00C70480
+00c70390	- //   (slot 2) copies 128 samples into the history buffer (+0x1b8) and mixes the two 0x124-byte voice records of the
+00c70390	- //   current set (+0x64c; record 0 into outputs 0/2, record 1 into outputs 1/3): after a parameter change (+0x24 flag)
+00c70390	- //   the previous set fades out (MixVoiceFadeOut 0x00C702E0), the sets swap and the new one fades in (MixVoiceFadeIn
+00c70390	- //   0x00C70240), otherwise MixVoice 0x00C70390 runs with count 0x20. With 4+ output channels on the master object
+00c70390	- //   (global 0x0143BC2C, +0x1bc) the stereo MMX resampler feeds both the front and the rear buffer (+0x121 swaps them),
+00c70390	- //   else the mono one feeds the front buffer only.
+00c70390	- // Layout: local model (no PDB/RTTI; names descriptive). __cdecl free functions; callees are the MMX resamplers
+00c70390	- //   (inline-asm bodies) 0x00C7AB20 / 0x00C79440 (ramped) and 0x00C79FD0 / 0x00C78A10 (constant gain), all __cdecl.
+00c70390	- // Callers: 0x00C70555, 0x00C70578 (Process 0x00C70480).
+00c70390	- // Shape: the mono call takes five arguments like this function, so VC7.1 turns it into a tail call that rewrites the
+00c70390	- //   argument slots in place (`mov [esp+4..14h]` ; `jmp 0x00C78A10`); the two stereo arms stay separate calls.
+00c70390	- struct CAudioMaster {                                  // libpk's master object (global 0x0143BC2C)
+00c70390	-     unsigned char _pad000[0x1bc];
+00c70390	-     unsigned long m_outputChannels;                    // +0x1bc (4 and up: the rear pair is mixed too)
+00c70390	- extern CAudioMaster* g_pAudioMaster;                   // 0x0143BC2C
+00c70390	- struct SResampleVoice {                                // 0x124-byte voice record (two per set, sets at effect +0x64c / +0x650)
+00c70390	-     unsigned char  _pad000[0x110];
+00c70390	-     unsigned long  m_phase;                            // +0x110
+00c70390	-     unsigned char  _pad114[0x4];
+00c70390	-     long           m_offset;                           // +0x118 samples back from the block start
+00c70390	-     unsigned long  m_increment;                        // +0x11c
+00c70390	-     unsigned char  m_muted;                            // +0x120
+00c70390	-     unsigned char  m_swapOutputs;                      // +0x121
+00c70390	-     unsigned short m_pan;                              // +0x122
+00c70390	- void ResampleStereoRampMMX(const short* source, unsigned long phase, unsigned long increment, unsigned long count,
+00c70390	-                            long* first, long* second, unsigned short pan, long startGain, long gainStep);   // 0x00C7AB20
+00c70390	- void ResampleMonoRampMMX(const short* source, unsigned long phase, unsigned long increment, unsigned long count,
+00c70390	-                          long* output, long startGain, long gainStep);                                      // 0x00C79440
+00c70390	- void ResampleStereoMMX(const short* source, unsigned long phase, unsigned long increment, unsigned long count,
+00c70390	-                        long* first, long* second, unsigned short pan);                                     // 0x00C79FD0
+00c70390	- void ResampleMonoMMX(const short* source, unsigned long phase, unsigned long increment, unsigned long count,
+00c70390	-                      long* output);                                                                         // 0x00C78A10
+00c70390	- void MixVoice(const short* buffer, unsigned long count, const SResampleVoice* voice, long* front, long* rear)
+00c70390	+ // CSalRenderHrtfMMX::Hrtf(pSrc, nLoops, pFilter, pDstFront, pDstRear) -- filters nLoops steps at constant gain; nothing for a silent filter; with four or more output channels into front and rear, the louder of the two first
+00c70390	+ // Leaf: ?Hrtf@CSalRenderHrtfMMX@@CAXPBFIPBUFilterHrtfMMX@@PAH2@Z
+00c70390	+ // Retail: Fable.exe (TLC, VC7.1) @ 0x00C70390, 228 bytes.
+00c70390	+ // Name: GameCODA 2.10 SDK, CODAApi.lib SalRenderHrtfMMX.obj, the function of this name against Fable.exe: 66 instructions, all the same.
+00c70390	+ // Callees: the FIR kernels 0x00C79FD0 (two outputs) and 0x00C78A10 (one).
+00c70390	+ void ResampleStereoMMX(const short* source, unsigned long phase, unsigned long increment, unsigned long count, long* first, long* second, unsigned short pan);   // 0x00C79FD0
+00c70390	+ void ResampleMonoMMX(const short* source, unsigned long phase, unsigned long increment, unsigned long count, long* output);                                     // 0x00C78A10
+00c70390	+ // The landed kernels take pointers to long and an address for the coefficients; these two only rename the types.
+00c70390	+ static inline long* AccumulatorOf(int* pDst) { return reinterpret_cast<long*>(pDst); }
+00c70390	+ static inline unsigned long CoeffsOf(const FilterHrtfMMX* pFilter) { return reinterpret_cast<unsigned long>(pFilter->pCoeffs); }
+00c70390	+ void FABLE_CDECL CSalRenderHrtfMMX::Hrtf(const short* pSrc, const unsigned nLoops, const FilterHrtfMMX* pFilter, int* pDstFront, int* pDstRear)
+00c70390	-     if (voice->m_muted)
+00c70390	+     if (pFilter->bSilent)
+00c70390	-     if (g_pAudioMaster->m_outputChannels >= 4) {
+00c70390	-         if (voice->m_swapOutputs)
+00c70390	-             ResampleStereoMMX(buffer - voice->m_offset, voice->m_phase, voice->m_increment, count, rear, front, voice->m_pan);
+00c70390	+     if (g_pSal->GetSWOutputChannels() >= 4) {
+00c70390	+         if (pFilter->bReverse)
+00c70390	+             ResampleStereoMMX(pSrc - pFilter->itdMajor, CoeffsOf(pFilter), pFilter->itdMinor, nLoops, AccumulatorOf(pDstRear), AccumulatorOf(pDstFront), pFilter->gainAux);
+00c70390	-             ResampleStereoMMX(buffer - voice->m_offset, voice->m_phase, voice->m_increment, count, front, rear, voice->m_pan);
+00c70390	+             ResampleStereoMMX(pSrc - pFilter->itdMajor, CoeffsOf(pFilter), pFilter->itdMinor, nLoops, AccumulatorOf(pDstFront), AccumulatorOf(pDstRear), pFilter->gainAux);
+00c70390	-         ResampleMonoMMX(buffer - voice->m_offset, voice->m_phase, voice->m_increment, count, front);
+00c70390	+         ResampleMonoMMX(pSrc - pFilter->itdMajor, CoeffsOf(pFilter), pFilter->itdMinor, nLoops, AccumulatorOf(pDstFront));
+00c70480	- // CVtable_012bedcc::Process(const short* source,long* const* outputs) -- Mix the current or transitioning voices and retain audio history.
+00c70480	- // Leaf: ?Process@CVtable_012bedcc@@UAEXPBFPBQAJ@Z
+00c70480	- // Identity: descriptive. Own common base constructor00c6e6a0 initializes polymorphic lock at4, Win32 section8,volume32/crossfade36. Full destructor00c6e630 resets common object root012b5868 at00c6e64a; lock deleting destructor00c5d5b0 has no further base. Sibling derived constructor00c6d9d0 starts its own six gain/step pairs at40, proving base40 rather than168. Concrete constructors00c70120/00c70b00 round the scratch raw address168 upward to16-byte alignment and store pointer440. Derived scratch raw combines64short history+128short input+8short alignment slack at40; pointer440. Own block copy reads/writes128bytes of short history. Typed two voice pairs start444; constructor aligned coefficient pointers and SetupVoice stores prove voice fields, sizes292/676, and short coefficient data. Class/field names for this library remain descriptive; no library PDB identity claimed. Own Process slot2 copies128 short samples, locks section, fades out old voices/swaps/fades in new ones on crossfade, otherwise mixes current voices; fadeOut00c702e0/fadeIn00c70240/steady00c70390/copy00c70040. Copy helper catalog CPreTransposedBoneMatrix::Set is a propagated placeholder: own caller passes adjacent short audio history blocks and helper copies exactly128bytes. Distinct descriptive copy names prevent binding one symbol to two targets; no original copy identifier claimed.
+00c70480	- // Layout: actual root/base40, derived short history/scratch member and two typed voice pairs; complete active prefix, no artificial nonpolymorphic base.
+00c70480	- #include <stddef.h>
+00c70480	- class CUnprovenLibraryObject_012B5868{public:virtual ~CUnprovenLibraryObject_012B5868(){}};
+00c70480	- struct CRITICAL_SECTION{void* DebugInfo;long LockCount,RecursionCount;void* OwningThread;void* LockSemaphore;unsigned long SpinCount;};
+00c70480	- class CUnprovenLock_012B8FC8{public:virtual ~CUnprovenLock_012B8FC8(){}CRITICAL_SECTION Section;};
+00c70480	- class CVtable_012beda4:public CUnprovenLibraryObject_012B5868{public:virtual ~CVtable_012beda4(){}virtual void Clear(){}virtual void Process(const short*,long* const*){}virtual void SetParameters(float,const float*,bool)=0;virtual void Update(float,float,float,float,const float*,bool,bool){}CUnprovenLock_012B8FC8 Lock;float m_volume;bool m_crossfade;};
+00c70480	- struct SUnprovenHistoryScratch{short Raw[200];short* Aligned;};
+00c70480	- struct SResampleVoice{short Raw[136];short* Coefficients;unsigned long SampleDelay;long m_offset;unsigned long m_increment;bool m_muted,m_swapOutputs;unsigned short m_pan;};
+00c70480	- struct SFilteredVoice{short Raw[328];short* Coefficients;unsigned long SampleDelay;long m_offset;unsigned long m_increment;bool m_muted,m_swapOutputs;unsigned short m_pan;};
+00c70480	- template<class Voice>struct SUnprovenVoicePair{Voice A,B;};
+00c70480	- #ifdef _MSC_VER
+00c70480	- typedef char MixerBaseSize[sizeof(CVtable_012beda4)==40?1:-1];typedef char VoiceSize[sizeof(SResampleVoice)==0x124?1:-1];typedef char FilteredVoiceSize[sizeof(SFilteredVoice)==0x2a4?1:-1];
+00c70480	- #endif
+00c70480	+ // CSalRenderHrtfMMX::Process(pSrc, ppDst) -- takes in 128 samples and mixes the left filter into outputs 0 and 2, the right one into 1 and 3; after an update the old filters fade out and the new ones in; then keeps the last 64 samples as history
+00c70480	+ // Leaf: ?Process@CSalRenderHrtfMMX@@UAEXPBFAAY03PAH@Z
+00c70480	+ // Retail: Fable.exe (TLC, VC7.1) @ 0x00C70480, 294 bytes, slot 2 of the class table 0x012BEDCC.
+00c70480	+ // Name: GameCODA 2.10 SDK, CODAApi.lib SalRenderHrtfMMX.obj, the function of this name against Fable.exe: 94 instructions, 88 of them alike in order.
+00c70480	+ // Callees: EnterCriticalSection / LeaveCriticalSection (CSalMutex, in line), HrtfFadeOut 0x00C702E0, HrtfFadeIn 0x00C70240, Hrtf 0x00C70390, mmxMemcpy128 0x00C70040.
+00c70480	- #define IMPORT __declspec(dllimport)
+00c70480	- #else
+00c70480	- extern "C" IMPORT void __stdcall EnterCriticalSection(CRITICAL_SECTION*);extern "C" IMPORT void __stdcall LeaveCriticalSection(CRITICAL_SECTION*);
+00c70480	- class CVtable_012bedcc:public CVtable_012beda4{public:SUnprovenHistoryScratch Scratch;SUnprovenVoicePair<SResampleVoice> Block0,Block1;SUnprovenVoicePair<SResampleVoice>* PFront;SUnprovenVoicePair<SResampleVoice>* PBack;float m_gains[2];float m_front,m_rear;const void* m_taps[2];virtual void SetParameters(float,const float*,bool);void UpdateVoices(bool);virtual void Process(const short*,long* const*);};
+00c70480	- void MixVoiceFadeOut(const short*,const SResampleVoice*,long*,long*);void MixVoiceFadeIn(const short*,const SResampleVoice*,long*,long*);void MixVoice(const short*,unsigned long,const SResampleVoice*,long*,long*);void CopyHistory128MMX(short*,const short*);
+00c70480	- void CVtable_012bedcc::Process(const short* source,long* const* outputs){memcpy(Scratch.Aligned,source,256);EnterCriticalSection(&Lock.Section);if(m_crossfade){m_crossfade=false;MixVoiceFadeOut(Scratch.Aligned,&PFront->A,outputs[0],outputs[2]);MixVoiceFadeOut(Scratch.Aligned,&PFront->B,outputs[1],outputs[3]);SUnprovenVoicePair<SResampleVoice>* previous=PFront;PFront=PBack;PBack=previous;MixVoiceFadeIn(Scratch.Aligned,&PFront->A,outputs[0],outputs[2]);MixVoiceFadeIn(Scratch.Aligned,&PFront->B,outputs[1],outputs[3]);}else{MixVoice(Scratch.Aligned,32,&PFront->A,outputs[0],outputs[2]);MixVoice(Scratch.Aligned,32,&PFront->B,outputs[1],outputs[3]);}LeaveCriticalSection(&Lock.Section);CopyHistory128MMX(Scratch.Aligned-64,Scratch.Aligned+64);}
+00c70480	+ void FABLE_CDECL mmxMemcpy128(void* dst, const void* src);   // 0x00C70040
+00c70480	+ void CSalRenderHrtfMMX::Process(const short* pSrc, int*(&ppDst)[4])
+00c70480	+     memcpy(m_pAudio, pSrc, 128 * sizeof(short));
+00c70480	+     m_mutexUpdate.Enter();
+00c70480	+     if (m_bUpdate) {
+00c70480	+         m_bUpdate = false;
+00c70480	+         HrtfFadeOut(m_pAudio, &m_pParamsCurrent->left, ppDst[0], ppDst[2]);
+00c70480	+         HrtfFadeOut(m_pAudio, &m_pParamsCurrent->right, ppDst[1], ppDst[3]);
+00c70480	+         ParamsHrtfMMX* pParams = m_pParamsCurrent;
+00c70480	+         m_pParamsCurrent = m_pParamsNew;
+00c70480	+         m_pParamsNew = pParams;
+00c70480	+         HrtfFadeIn(m_pAudio, &m_pParamsCurrent->left, ppDst[0], ppDst[2]);
+00c70480	+         HrtfFadeIn(m_pAudio, &m_pParamsCurrent->right, ppDst[1], ppDst[3]);
+00c70480	+     } else {
+00c70480	+         Hrtf(m_pAudio, 32, &m_pParamsCurrent->left, ppDst[0], ppDst[2]);
+00c70480	+         Hrtf(m_pAudio, 32, &m_pParamsCurrent->right, ppDst[1], ppDst[3]);
+00c70480	+     m_mutexUpdate.Leave();
+00c70480	+     mmxMemcpy128(m_pAudio - 64, m_pAudio + 64);
+00c705b0	- // CVtable_012bedcc::SetupVoice(...) -- Quantize and clamp mixer gains, derive the impulse delay and prepare one voice.
+00c705b0	- // Leaf: ?SetupVoice@CVtable_012bedcc@@QAEXPAUSResampleVoice@@MPBUSUnprovenImpulse52@@@Z
+00c705b0	+ // CSalRenderHrtfMMX::Params3DInit(pFilter, fGain, pFir) -- sets up one filter: the gains for front and rear in Q15, at most 32767; the delay split at 4 samples; the coefficients scaled by the louder gain, the other one kept as gainAux
+00c705b0	+ // Leaf: ?Params3DInit@CSalRenderHrtfMMX@@AAEXPAUFilterHrtfMMX@@MPBUFirFilter@@@Z
+00c705b0	+ // Retail: Fable.exe (TLC, VC7.1) @ 0x00C705B0, 415 bytes.
+00c705b0	+ // Name: GameCODA 2.10 SDK, CODAApi.lib SalRenderHrtfMMX.obj, the function of this name against Fable.exe: 118 instructions, all the same.
+00c705b0	+ // Callees: the coefficient kernel 0x00C78970.
+00c705b0	- // Helper (2026-11-05 asm migration): the bare `fld` / `fistp dword` block is libpk's FtoL in the shared libpk/FtoL.h (byte-matching
+00c705b0	- //   path + FABLE_PORTABLE twin); the row has no asm of its own. C++/intrinsic attempts: the batch ATTEMPTS.tsv, family FISTP.
+00c705b0	- // Identity: descriptive. Own common base constructor00c6e6a0 initializes polymorphic lock at4, Win32 section8,volume32/crossfade36. Full destructor00c6e630 resets common object root012b5868 at00c6e64a; lock deleting destructor00c5d5b0 has no further base. Sibling derived constructor00c6d9d0 starts its own six gain/step pairs at40, proving base40 rather than168. Concrete constructors00c70120/00c70b00 round the scratch raw address168 upward to16-byte alignment and store pointer440. Derived scratch raw combines64short history+128short input+8short alignment slack at40; pointer440. Own block copy reads/writes128bytes of short history. Typed two voice pairs start444; constructor aligned coefficient pointers and SetupVoice stores prove voice fields, sizes292/676, and short coefficient data. Class/field names for this library remain descriptive; no library PDB identity claimed. Global0143bc2c installed at00c4d3af after allocating1d8 and calling ctor00c3e520. True ctor chain00c3e520->00c4d000 initializes base012b5b80 and four20byte pool objects at4/18/2c/40; pool ctor00c3c8a0 and full dtor00c3caa0 show true commonroot012b5868. Full base dtor00c3e2a0 resets root at00c3e308; master dtor00c3f380 chains base. Own ctor zeros TapTable1b8 and outputChannels1bc; inactive derived fields54..1b7 and1c0..1d7 explicitly unproven. Descriptive master name retained from existing library models, no original PDB identity claimed. SetupVoice converts gains with original bare FISTP32, clamps unsigned results32767, splits impulse Delay word50 into quotient and low3 bits, prepares short coefficients through 00c78970. Original helper descriptive catalog spelling retained.
+00c705b0	- // Layout: true root/mixer and master ancestry, typed short coefficients and impulse25shorts+ushortDelay.
+00c705b0	- #include <stddef.h>
+00c705b0	- class CUnprovenLibraryObject_012B5868{public:virtual ~CUnprovenLibraryObject_012B5868(){}};
+00c705b0	- struct CRITICAL_SECTION{void* DebugInfo;long LockCount,RecursionCount;void* OwningThread;void* LockSemaphore;unsigned long SpinCount;};
+00c705b0	- class CUnprovenLock_012B8FC8{public:virtual ~CUnprovenLock_012B8FC8(){}CRITICAL_SECTION Section;};
+00c705b0	- class CVtable_012beda4:public CUnprovenLibraryObject_012B5868{public:virtual ~CVtable_012beda4(){}virtual void Clear(){}virtual void Process(const short*,long* const*){}virtual void SetParameters(float,const float*,bool)=0;virtual void Update(float,float,float,float,const float*,bool,bool){}CUnprovenLock_012B8FC8 Lock;float m_volume;bool m_crossfade;};
+00c705b0	- struct SUnprovenHistoryScratch{short Raw[200];short* Aligned;};
+00c705b0	- struct SResampleVoice{short Raw[136];short* Coefficients;unsigned long SampleDelay;long m_offset;unsigned long m_increment;bool m_muted,m_swapOutputs;unsigned short m_pan;};
+00c705b0	- struct SFilteredVoice{short Raw[328];short* Coefficients;unsigned long SampleDelay;long m_offset;unsigned long m_increment;bool m_muted,m_swapOutputs;unsigned short m_pan;};
+00c705b0	- template<class Voice>struct SUnprovenVoicePair{Voice A,B;};
+00c705b0	- #ifdef _MSC_VER
+00c705b0	- typedef char MixerBaseSize[sizeof(CVtable_012beda4)==40?1:-1];typedef char VoiceSize[sizeof(SResampleVoice)==0x124?1:-1];typedef char FilteredVoiceSize[sizeof(SFilteredVoice)==0x2a4?1:-1];
+00c705b0	- #endif
+00c705b0	- class CUnprovenPool_012B586C:public CUnprovenLibraryObject_012B5868{public:virtual ~CUnprovenPool_012B586C(){}void* Allocation;void* FreeHead;long Capacity;unsigned long Count;};
+00c705b0	- class CUnprovenAudioMasterBase_012B5B80:public CUnprovenLibraryObject_012B5868{public:virtual ~CUnprovenAudioMasterBase_012B5B80(){}CUnprovenPool_012B586C Pools[4];};
+00c705b0	- class CAudioMaster:public CUnprovenAudioMasterBase_012B5B80{public:unsigned char UnprovenFields54[356];void* TapTable;unsigned long m_outputChannels;unsigned char UnprovenTail1C0[24];};extern CAudioMaster* g_pAudioMaster;
+00c705b0	- #ifdef _MSC_VER
+00c705b0	- typedef char MasterBaseSize[sizeof(CUnprovenAudioMasterBase_012B5B80)==84?1:-1];typedef char MasterChannelsOffset[offsetof(CAudioMaster,m_outputChannels)==0x1bc?1:-1];typedef char MasterSize[sizeof(CAudioMaster)==0x1d8?1:-1];
+00c705b0	- #endif
+00c705b0	- struct SUnprovenImpulse52{short Values[25];unsigned short Delay;};
+00c705b0	- #ifndef _MSC_VER
+00c705b0	- #define __forceinline inline
+00c705b0	- #include <math.h>
+00c705b0	- #endif
+00c705b0	- static FABLE_FORCEINLINE unsigned long RoundGain(float value){
+00c705b0	- #ifdef _MSC_VER
+00c705b0	- return (unsigned long)FtoL(value);
+00c705b0	- #else
+00c705b0	- double whole=floor((double)value);double fraction=(double)value-whole;if(fraction>0.5||(fraction==0.5&&((long)whole%2)!=0))whole+=1.0;return (unsigned long)(long)whole;
+00c705b0	- #endif
+00c705b0	+ // Helper: that conversion is FtoL of the shared libpk/FtoL.h (byte-matching path + FABLE_PORTABLE twin), called through sal_round of engine/SalMath.h; the row has no asm of its own.
+00c705b0	+ void BuildKernelRows4(short const* source, long minor, short* coeffs, long gain);   // 0x00C78970
+00c705b0	+ void CSalRenderHrtfMMX::Params3DInit(FilterHrtfMMX* pFilter, float fGain, const FirFilter* pFir)
+00c705b0	+     fGain *= m_fGain;
+00c705b0	+     if (g_pSal->GetSWOutputChannels() >= 4) {
+00c705b0	+         fGain *= 32767.0f;
+00c705b0	+         unsigned gainFront = sal_round(fGain * m_fGainFront);
+00c705b0	+         if (gainFront > 32767)
+00c705b0	+             gainFront = 32767;
+00c705b0	+         unsigned gainRear = sal_round(fGain * m_fGainRear);
+00c705b0	+         if (gainRear > 32767)
+00c705b0	+             gainRear = 32767;
+00c705b0	+         pFilter->itd = pFir->timeDelay;
+00c705b0	+         pFilter->itdMinor = pFilter->itd & 3;
+00c705b0	+         pFilter->itdMajor = pFilter->itd - pFilter->itdMinor;
+00c705b0	+         if (pFilter->bReverse) {
+00c705b0	+             pFilter->bSilent = gainRear == 0;
+00c705b0	+             if (!pFilter->bSilent)
+00c705b0	+                 pFilter->gainAux = (unsigned short)(gainFront * 32767 / gainRear);
+00c705b0	+             BuildKernelRows4((const short*)pFir->coeff, pFilter->itdMinor, pFilter->pCoeffs, gainRear);
+00c705b0	+         } else {
+00c705b0	+             pFilter->bSilent = gainFront == 0;
+00c705b0	+             if (!pFilter->bSilent)
+00c705b0	+                 pFilter->gainAux = (unsigned short)(gainRear * 32767 / gainFront);
+00c705b0	+             BuildKernelRows4((const short*)pFir->coeff, pFilter->itdMinor, pFilter->pCoeffs, gainFront);
+00c705b0	+     } else {
+00c705b0	+         fGain *= 32767.0f;
+00c705b0	+         unsigned gain = sal_round(fGain);
+00c705b0	+         if (gain > 32767)
+00c705b0	+             gain = 32767;
+00c705b0	+         pFilter->itd = pFir->timeDelay;
+00c705b0	+         pFilter->itdMinor = pFilter->itd & 3;
+00c705b0	+         pFilter->itdMajor = pFilter->itd - pFilter->itdMinor;
+00c705b0	+         pFilter->bSilent = gain == 0;
+00c705b0	+         BuildKernelRows4((const short*)pFir->coeff, pFilter->itdMinor, pFilter->pCoeffs, gain);
+00c705b0	- class CVtable_012bedcc:public CVtable_012beda4{public:SUnprovenHistoryScratch Scratch;SUnprovenVoicePair<SResampleVoice> Block0,Block1;SUnprovenVoicePair<SResampleVoice>* PFront;SUnprovenVoicePair<SResampleVoice>* PBack;float m_gains[2];float m_front,m_rear;const void* m_taps[2];virtual void SetParameters(float,const float*,bool);void UpdateVoices(bool);void SetupVoice(SResampleVoice*,float,const SUnprovenImpulse52*);};
+00c705b0	- void BuildKernelRows4(short const*, long, short*, long);
+00c705b0	- void CVtable_012bedcc::SetupVoice(SResampleVoice* voice,float gain,const SUnprovenImpulse52* taps){gain*=m_volume;if(g_pAudioMaster->m_outputChannels>=4){gain*=32767.0f;unsigned long front=RoundGain(gain*m_front);if(front>32767)front=32767;unsigned long rear=RoundGain(gain*m_rear);if(rear>32767)rear=32767;voice->SampleDelay=taps->Delay;voice->m_increment=voice->SampleDelay&3;voice->m_offset=voice->SampleDelay-voice->m_increment;if(voice->m_swapOutputs){voice->m_muted=rear==0;if(!voice->m_muted)voice->m_pan=(unsigned short)(front*32767/rear);BuildKernelRows4((short const*)taps, (long)voice->m_increment, voice->Coefficients, (long)rear);}else{voice->m_muted=front==0;if(!voice->m_muted)voice->m_pan=(unsigned short)(rear*32767/front);BuildKernelRows4((short const*)taps, (long)voice->m_increment, voice->Coefficients, (long)front);}}else{gain*=32767.0f;unsigned long mono=RoundGain(gain);if(mono>32767)mono=32767;voice->SampleDelay=taps->Delay;voice->m_increment=voice->SampleDelay&3;voice->m_offset=voice->SampleDelay-voice->m_increment;voice->m_muted=mono==0;BuildKernelRows4((short const*)taps, (long)voice->m_increment, voice->Coefficients, (long)mono);}}
+00c70750	- // CVtable_012bedcc::UpdateVoices(bool crossfade) -- under the effect's lock, record whether the next block cross-fades and rebuild the two voice records of the set being set up (the pending set when cross-fading, else the current one): both take the rear-louder-than-front output swap, then each is configured from its gain and tap descriptor
+00c70750	- // Leaf: ?UpdateVoices@CVtable_012bedcc
+00c70750	- // Vendor naming wave V1 (one address, one name): 0x00C705B0 ?SetupVoice@CVtable_012bedcc@@QAEXPAUSResampleVoice@@MPBUSUnprovenImpulse52@@@Z (was ?SetupVoice@CVtable_012bedcc@@QAEXPAUSResampleVoice@@MPBUSVoiceTap@@@Z)
+00c70750	- // Retail: Fable.exe (TLC, VC7.1) function @ 0x00C70750, length 225 bytes (+ int3 padding), `ret 4`.
+00c70750	- // Module: libpk's software mixer, the resampling voice effect of vtable 0x012BEDCC (no PDB/RTTI; named by vtable like
+00c70750	- //   the landed siblings CVtable_012beda4 / CVtable_012bedb8). Its slot-3 SetParameters 0x00C70840 and slot-4
+00c70750	- //   0x00C708A0 store the new gains / balance / tap descriptors and call this; Process 0x00C70480 (slot 2) fades the
+00c70750	- //   current set out and the pending one in when the +0x24 flag is set, then swaps the +0x64c / +0x650 set pointers.
+00c70750	- // Callees: EnterCriticalSection / LeaveCriticalSection (IAT 0x0143FE0C / 0x0143FE10) on the lock at +8,
+00c70750	- //   SetupVoice 0x00C705B0 (thiscall, ret 0Ch: voice record, gain, tap descriptor).
+00c70750	- // Layout: the 0x28-byte base (vptr, lock owner at +4 with its RTL_CRITICAL_SECTION at +8, volume +0x20, cross-fade
+00c70750	- //   flag +0x24); the two 2-record voice sets at +0x1bc / +0x404 (0x124-byte records, output swap flag +0x121),
+00c70750	- //   current / pending set pointers +0x64c / +0x650, per-record gains +0x654, front / rear balance +0x65c / +0x660,
+00c70750	- //   per-record tap descriptors +0x664.
+00c70750	- // Shape: each arm assigns `voices[0].swap = voices[1].swap = (rear > front)` through the set-pointer member (so the
+00c70750	- //   pointer is reloaded after each byte store); VC7.1 hoists the common fld/fcomp/fnstsw above the branch and
+00c70750	- //   tail-merges the second SetupVoice call.
+00c70750	- extern "C" __declspec(dllimport) void __stdcall EnterCriticalSection(_RTL_CRITICAL_SECTION* section);
+00c70750	- extern "C" __declspec(dllimport) void __stdcall LeaveCriticalSection(_RTL_CRITICAL_SECTION* section);
+00c70750	+ // CSalRenderHrtfMMX::UpdateFilters(bNew) -- under the lock: sets up the left and right filter from the gains and the directions; bNew takes the other parameter set, and the next Process fades over to it
+00c70750	+ // Leaf: ?UpdateFilters@CSalRenderHrtfMMX@@AAEX_N@Z
+00c70750	+ // Retail: Fable.exe (TLC, VC7.1) @ 0x00C70750, 225 bytes.
+00c70750	+ // Name: GameCODA 2.10 SDK, CODAApi.lib SalRenderHrtfMMX.obj, the function of this name against Fable.exe: 63 instructions, 58 of them alike in order.
+00c70750	+ // Callees: EnterCriticalSection / LeaveCriticalSection (CSalMutex, in line), Params3DInit 0x00C705B0.
+00c70750	+ void CSalRenderHrtfMMX::UpdateFilters(const bool bNew)
+00c70750	+     m_mutexUpdate.Enter();
+00c70750	+     m_bUpdate = bNew;
+00c70750	+     if (bNew) {
+00c70750	+         m_pParamsNew->left.bReverse = m_pParamsNew->right.bReverse = m_fGainRear > m_fGainFront;
+00c70750	+         Params3DInit(&m_pParamsNew->left, m_fMacroFXGain[0], m_pFilterLeft);
+00c70750	+         Params3DInit(&m_pParamsNew->right, m_fMacroFXGain[1], m_pFilterRight);
+00c70750	+     } else {
+00c70750	+         m_pParamsCurrent->left.bReverse = m_pParamsCurrent->right.bReverse = m_fGainRear > m_fGainFront;
+00c70750	+         Params3DInit(&m_pParamsCurrent->left, m_fMacroFXGain[0], m_pFilterLeft);
+00c70750	+         Params3DInit(&m_pParamsCurrent->right, m_fMacroFXGain[1], m_pFilterRight);
+00c70750	+     m_mutexUpdate.Leave();
+00c70750	- struct SResampleVoice {                                // 0x124 bytes
+00c70750	-     unsigned char _pad000[0x121];
+00c70750	-     bool          m_swapOutputs;                       // +0x121
+00c70750	-     unsigned char _pad122[0x2];
+00c70750	- struct CVtable_012beda4 {                              // vtable 0x012BEDA4, 0x28 bytes
+00c70750	-     void*          m_lockVtable;                       // +0x04
+00c70750	-     _RTL_CRITICAL_SECTION* Lock() { return reinterpret_cast<_RTL_CRITICAL_SECTION*>(m_lockSection); }
+00c70750	-     unsigned char  m_lockSection[0x18];                // +0x08
+00c70750	-     float          m_volume;                           // +0x20
+00c70750	-     bool           m_crossfade;                        // +0x24
+00c70750	-     unsigned char  _pad25[0x3];
+00c70750	- class CVtable_012bedcc : public CVtable_012beda4 {     // vtable 0x012BEDCC
+00c70750	-     unsigned char    _pad028[0x194];
+00c70750	-     SResampleVoice   m_sets[2][2];                     // +0x1bc
+00c70750	-     SResampleVoice*  m_pCurrent;                       // +0x64c
+00c70750	-     SResampleVoice*  m_pPending;                       // +0x650
+00c70750	-     float            m_gains[2];                       // +0x654
+00c70750	-     float            m_front;                          // +0x65c
+00c70750	-     float            m_rear;                           // +0x660
+00c70750	-     const SUnprovenImpulse52* m_taps[2];                        // +0x664
+00c70750	-     void SetupVoice(SResampleVoice* voice, float gain, const SUnprovenImpulse52* tap);   // 0x00C705B0
+00c70750	-     void UpdateVoices(bool crossfade);
+00c70750	- void CVtable_012bedcc::UpdateVoices(bool crossfade)
+00c70750	-     EnterCriticalSection(Lock());
+00c70750	-     m_crossfade = crossfade;
+00c70750	-     if (crossfade) {
+00c70750	-         m_pPending[0].m_swapOutputs = m_pPending[1].m_swapOutputs = m_rear > m_front;
+00c70750	-         SetupVoice(&m_pPending[0], m_gains[0], m_taps[0]);
+00c70750	-         SetupVoice(&m_pPending[1], m_gains[1], m_taps[1]);
+00c70750	-     } else {
+00c70750	-         m_pCurrent[0].m_swapOutputs = m_pCurrent[1].m_swapOutputs = m_rear > m_front;
+00c70750	-         SetupVoice(&m_pCurrent[0], m_gains[0], m_taps[0]);
+00c70750	-         SetupVoice(&m_pCurrent[1], m_gains[1], m_taps[1]);
+00c70750	-     LeaveCriticalSection(Lock());
+00c70840	- // CVtable_012bedcc::SetParameters(float volume,const float* gains,bool crossfade) -- Update changed mixer gains and rebuild the voices.
+00c70840	- // Leaf: ?SetParameters@CVtable_012bedcc@@UAEXMPBM_N@Z
+00c70840	- // Identity: descriptive. Own common base constructor00c6e6a0 initializes polymorphic lock at4, Win32 section8,volume32/crossfade36. Full destructor00c6e630 resets common object root012b5868 at00c6e64a; lock deleting destructor00c5d5b0 has no further base. Sibling derived constructor00c6d9d0 starts its own six gain/step pairs at40, proving base40 rather than168. Concrete constructors00c70120/00c70b00 round the scratch raw address168 upward to16-byte alignment and store pointer440. Derived scratch raw combines64short history+128short input+8short alignment slack at40; pointer440. Own block copy reads/writes128bytes of short history. Typed two voice pairs start444; constructor aligned coefficient pointers and SetupVoice stores prove voice fields, sizes292/676, and short coefficient data. Class/field names for this library remain descriptive; no library PDB identity claimed. Target compares volume/gains, calls UpdateVoices00c70750 only when one changes.
+00c70840	- // Layout: true root/mixer base40 and lock member; derived history/scratch member and typed voice records, float gains; no active engine header.
+00c70840	- #include <stddef.h>
+00c70840	- class CUnprovenLibraryObject_012B5868{public:virtual ~CUnprovenLibraryObject_012B5868(){}};
+00c70840	- struct CRITICAL_SECTION{void* DebugInfo;long LockCount,RecursionCount;void* OwningThread;void* LockSemaphore;unsigned long SpinCount;};
+00c70840	- class CUnprovenLock_012B8FC8{public:virtual ~CUnprovenLock_012B8FC8(){}CRITICAL_SECTION Section;};
+00c70840	- class CVtable_012beda4:public CUnprovenLibraryObject_012B5868{public:virtual ~CVtable_012beda4(){}virtual void Clear(){}virtual void Process(const short*,long* const*){}virtual void SetParameters(float,const float*,bool)=0;virtual void Update(float,float,float,float,const float*,bool,bool){}CUnprovenLock_012B8FC8 Lock;float m_volume;bool m_crossfade;};
+00c70840	- struct SUnprovenHistoryScratch{short Raw[200];short* Aligned;};
+00c70840	- struct SResampleVoice{short Raw[136];short* Coefficients;unsigned long SampleDelay;long m_offset;unsigned long m_increment;bool m_muted,m_swapOutputs;unsigned short m_pan;};
+00c70840	- struct SFilteredVoice{short Raw[328];short* Coefficients;unsigned long SampleDelay;long m_offset;unsigned long m_increment;bool m_muted,m_swapOutputs;unsigned short m_pan;};
+00c70840	- template<class Voice>struct SUnprovenVoicePair{Voice A,B;};
+00c70840	- #ifdef _MSC_VER
+00c70840	- typedef char MixerBaseSize[sizeof(CVtable_012beda4)==40?1:-1];typedef char VoiceSize[sizeof(SResampleVoice)==0x124?1:-1];typedef char FilteredVoiceSize[sizeof(SFilteredVoice)==0x2a4?1:-1];
+00c70840	- #endif
+00c70840	- class CVtable_012bedcc:public CVtable_012beda4{public:SUnprovenHistoryScratch Scratch;SUnprovenVoicePair<SResampleVoice> Block0,Block1;SUnprovenVoicePair<SResampleVoice>* PFront;SUnprovenVoicePair<SResampleVoice>* PBack;float m_gains[2];float m_front,m_rear;const void* m_taps[2];virtual void SetParameters(float,const float*,bool);void UpdateVoices(bool);};
+00c70840	- void CVtable_012bedcc::SetParameters(float volume,const float* gains,bool crossfade){if(m_volume!=volume||m_gains[0]!=gains[0]||m_gains[1]!=gains[1]){m_volume=volume;m_gains[0]=gains[0];m_gains[1]=gains[1];UpdateVoices(crossfade);}}
+00c70840	+ // CSalRenderHrtfMMX::SetGain(fGain, pMacroFXGain, bNew) -- takes over new gains and updates the filters when one of the three is another
+00c70840	+ // Leaf: ?SetGain@CSalRenderHrtfMMX@@UAEXMPBM_N@Z
+00c70840	+ // Retail: Fable.exe (TLC, VC7.1) @ 0x00C70840, 92 bytes, slot 3 of the class table 0x012BEDCC.
+00c70840	+ // Name: GameCODA 2.10 SDK, CODAApi.lib SalRenderHrtfMMX.obj, the function of this name against Fable.exe: 29 instructions, all the same.
+00c70840	+ // Callees: UpdateFilters 0x00C70750.
+00c70840	+ void CSalRenderHrtfMMX::SetGain(float fGain, const float* pMacroFXGain, bool bNew)
+00c70840	+     if (m_fGain != fGain || m_fMacroFXGain[0] != pMacroFXGain[0] || m_fMacroFXGain[1] != pMacroFXGain[1]) {
+00c70840	+         m_fGain = fGain;
+00c70840	+         m_fMacroFXGain[0] = pMacroFXGain[0];
+00c70840	+         m_fMacroFXGain[1] = pMacroFXGain[1];
+00c70840	+         UpdateFilters(bNew);
+00c708a0	- // CVtable_012bedcc::Update(float x,float y,float blend,float volume,const float* gains,bool crossfade,bool force) -- Select directional taps and update changed spatial gains.
+00c708a0	- // Leaf: ?Update@CVtable_012bedcc@@UAEXMMMMPBM_N1@Z
+00c708a0	- // Identity: descriptive. Own common base constructor00c6e6a0 initializes polymorphic lock at4, Win32 section8,volume32/crossfade36. Full destructor00c6e630 resets common object root012b5868 at00c6e64a; lock deleting destructor00c5d5b0 has no further base. Sibling derived constructor00c6d9d0 starts its own six gain/step pairs at40, proving base40 rather than168. Concrete constructors00c70120/00c70b00 round the scratch raw address168 upward to16-byte alignment and store pointer440. Derived scratch raw combines64short history+128short input+8short alignment slack at40; pointer440. Own block copy reads/writes128bytes of short history. Typed two voice pairs start444; constructor aligned coefficient pointers and SetupVoice stores prove voice fields, sizes292/676, and short coefficient data. Class/field names for this library remain descriptive; no library PDB identity claimed. Global0143bc2c installed at00c4d3af after allocating1d8 and calling ctor00c3e520. True ctor chain00c3e520->00c4d000 initializes base012b5b80 and four20byte pool objects at4/18/2c/40; pool ctor00c3c8a0 and full dtor00c3caa0 show true commonroot012b5868. Full base dtor00c3e2a0 resets root at00c3e308; master dtor00c3f380 chains base. Own ctor zeros TapTable1b8 and outputChannels1bc; inactive derived fields54..1b7 and1c0..1d7 explicitly unproven. Descriptive master name retained from existing library models, no original PDB identity claimed. Own Update slot4 resolves impulse pair via00c400d0 then computes angular front/rear gains and conditionally calls UpdateVoices00c70750. Helper 0x00C400D0 is filter3dGetFilterPair (GameCODA SDK Filter3d.obj; TapTable is its iConfig). Input arguments x,y,blend,volume,gains,crossfade,force.
+00c708a0	- // Layout: audited real mixer/master ancestry, typed short history and voice records, member taps and front/rear gains; original library names unproven.
+00c708a0	- #include <stddef.h>
+00c708a0	- class CUnprovenLibraryObject_012B5868{public:virtual ~CUnprovenLibraryObject_012B5868(){}};
+00c708a0	- struct CRITICAL_SECTION{void* DebugInfo;long LockCount,RecursionCount;void* OwningThread;void* LockSemaphore;unsigned long SpinCount;};
+00c708a0	- class CUnprovenLock_012B8FC8{public:virtual ~CUnprovenLock_012B8FC8(){}CRITICAL_SECTION Section;};
+00c708a0	- class CVtable_012beda4:public CUnprovenLibraryObject_012B5868{public:virtual ~CVtable_012beda4(){}virtual void Clear(){}virtual void Process(const short*,long* const*){}virtual void SetParameters(float,const float*,bool)=0;virtual void Update(float,float,float,float,const float*,bool,bool){}CUnprovenLock_012B8FC8 Lock;float m_volume;bool m_crossfade;};
+00c708a0	- struct SUnprovenHistoryScratch{short Raw[200];short* Aligned;};
+00c708a0	- struct SResampleVoice{short Raw[136];short* Coefficients;unsigned long SampleDelay;long m_offset;unsigned long m_increment;bool m_muted,m_swapOutputs;unsigned short m_pan;};
+00c708a0	- struct SFilteredVoice{short Raw[328];short* Coefficients;unsigned long SampleDelay;long m_offset;unsigned long m_increment;bool m_muted,m_swapOutputs;unsigned short m_pan;};
+00c708a0	- template<class Voice>struct SUnprovenVoicePair{Voice A,B;};
+00c708a0	- #ifdef _MSC_VER
+00c708a0	- typedef char MixerBaseSize[sizeof(CVtable_012beda4)==40?1:-1];typedef char VoiceSize[sizeof(SResampleVoice)==0x124?1:-1];typedef char FilteredVoiceSize[sizeof(SFilteredVoice)==0x2a4?1:-1];
+00c708a0	- #endif
+00c708a0	- class CUnprovenPool_012B586C:public CUnprovenLibraryObject_012B5868{public:virtual ~CUnprovenPool_012B586C(){}void* Allocation;void* FreeHead;long Capacity;unsigned long Count;};
+00c708a0	- class CUnprovenAudioMasterBase_012B5B80:public CUnprovenLibraryObject_012B5868{public:virtual ~CUnprovenAudioMasterBase_012B5B80(){}CUnprovenPool_012B586C Pools[4];};
+00c708a0	- class CAudioMaster:public CUnprovenAudioMasterBase_012B5B80{public:unsigned char UnprovenFields54[356];long TapTable;unsigned long m_outputChannels;unsigned char UnprovenTail1C0[24];};extern CAudioMaster* g_pAudioMaster;
+00c708a0	- #ifdef _MSC_VER
+00c708a0	- typedef char MasterBaseSize[sizeof(CUnprovenAudioMasterBase_012B5B80)==84?1:-1];typedef char MasterChannelsOffset[offsetof(CAudioMaster,m_outputChannels)==0x1bc?1:-1];typedef char MasterSize[sizeof(CAudioMaster)==0x1d8?1:-1];
+00c708a0	- #endif
+00c708a0	+ // CSalRenderHrtfMMX::SetPosition(fAzimuth, fElevation, fBlend, fGain, pMacroFXGain, bNew, bForce) -- looks up the filter pair of the direction, shares the gain out between front and rear by the azimuth and the elevation, and updates the filters when something is another
+00c708a0	+ // Leaf: ?SetPosition@CSalRenderHrtfMMX@@UAEXMMMMPBM_N1@Z
+00c708a0	+ // Retail: Fable.exe (TLC, VC7.1) @ 0x00C708A0, 397 bytes, slot 4 of the class table 0x012BEDCC.
+00c708a0	+ // Name: GameCODA 2.10 SDK, CODAApi.lib SalRenderHrtfMMX.obj, the function of this name against Fable.exe: 122 instructions, all the same.
+00c708a0	+ // Callees: filter3dGetFilterPair 0x00C400D0, UpdateFilters 0x00C70750.
+00c708a0	- class CVtable_012bedcc:public CVtable_012beda4{public:SUnprovenHistoryScratch Scratch;SUnprovenVoicePair<SResampleVoice> Block0,Block1;SUnprovenVoicePair<SResampleVoice>* PFront;SUnprovenVoicePair<SResampleVoice>* PBack;float m_gains[2];float m_front,m_rear;const FirFilter* m_taps[2];virtual void SetParameters(float,const float*,bool);void UpdateVoices(bool);virtual void Update(float,float,float,float,const float*,bool,bool);};
+00c708a0	- void CVtable_012bedcc::Update(float x,float y,float blend,float volume,const float* gains,bool crossfade,bool force){const FirFilter* first;const FirFilter* second;bool changed=false;filter3dGetFilterPair(g_pAudioMaster->TapTable,x,y,&first,&second);if(force||m_taps[0]!=first){m_taps[0]=first;m_taps[1]=second;changed=true;}float front=((1.0f-(float)fabs(y)*(1.0f/90.0f))*((float)fabs(x)*(1.0f/90.0f)-1.0f)+1.0f)*0.5f;if(front<0.25f)front=0.25f;else if(front>0.75f)front=0.75f;if(blend<0.5f)front=(front-0.5f)*blend*2.0f+0.5f;front=(0.75f-front)*2.0f;if(force||m_volume!=volume||m_gains[0]!=gains[0]||m_gains[1]!=gains[1]||m_front!=front){m_volume=volume;m_gains[0]=gains[0];m_gains[1]=gains[1];m_front=front;m_rear=1.0f-front;changed=true;}if(changed)UpdateVoices(crossfade);}
+00c708a0	+ void CSalRenderHrtfMMX::SetPosition(float fAzimuth, float fElevation, float fBlend, float fGain, const float* pMacroFXGain, bool bNew, bool bForce)
+00c708a0	+     const FirFilter* pLeft;
+00c708a0	+     const FirFilter* pRight;
+00c708a0	+     bool bChanged = false;
+00c708a0	+     filter3dGetFilterPair(g_pSal->GetSWOutputConfig(), fAzimuth, fElevation, &pLeft, &pRight);
+00c708a0	+     if (bForce || m_pFilterLeft != pLeft) {
+00c708a0	+         m_pFilterLeft = pLeft;
+00c708a0	+         m_pFilterRight = pRight;
+00c708a0	+         bChanged = true;
+00c708a0	+     float fFront = ((1.0f - (float)fabs(fElevation) * (1.0f / 90.0f)) * ((float)fabs(fAzimuth) * (1.0f / 90.0f) - 1.0f) + 1.0f) * 0.5f;
+00c708a0	+     if (fFront < 0.25f)
+00c708a0	+         fFront = 0.25f;
+00c708a0	+     else if (fFront > 0.75f)
+00c708a0	+         fFront = 0.75f;
+00c708a0	+     if (fBlend < 0.5f)
+00c708a0	+         fFront = (fFront - 0.5f) * fBlend * 2.0f + 0.5f;
+00c708a0	+     fFront = (0.75f - fFront) * 2.0f;
+00c708a0	+     if (bForce || m_fGain != fGain || m_fMacroFXGain[0] != pMacroFXGain[0] || m_fMacroFXGain[1] != pMacroFXGain[1] || m_fGainFront != fFront) {
+00c708a0	+         m_fGain = fGain;
+00c708a0	+         m_fMacroFXGain[0] = pMacroFXGain[0];
+00c708a0	+         m_fMacroFXGain[1] = pMacroFXGain[1];
+00c708a0	+         m_fGainFront = fFront;
+00c708a0	+         m_fGainRear = 1.0f - fFront;
+00c708a0	+         bChanged = true;
+00c708a0	+     if (bChanged)
+00c708a0	+         UpdateFilters(bNew);
+00c70a30	- // CVtable_012bedcc::`scalar deleting destructor'(unsigned int flags) -- compiler-generated: the destructor (0x00C701D0), then the library's CCodaObjectBase::operator delete (0x00C3C370) when bit 0 of the flags is set; returns `this`
+00c70a30	- // Leaf: ??_GCVtable_012bedcc@@UAEPAXI@Z
+00c70a30	- // Retail: Fable.exe (TLC, VC7.1) function @ 0x00C70A30, 28 bytes (+ int3 padding), thiscall `ret 4`.
+00c70a30	- // Identity (sweep1, 2026-10-25; FINDINGS chunk 444 "engine_api CLandscapeBackgroundPatch 0xC70A30/0xC71400/0xC70120/0xC70B00
+00c70a30	- //   are the voice effects' dtors/ctors"):
+00c70a30	- //   - slot 0 of the mixer voice-effect vtable 0x012BEDCC (agent444's CVtable_012bedcc: the landed 0x00C70750 UpdateVoices is
+00c70a30	- //     slot 1 of the same table), stored by the landed constructor 0x00C70120 (called once, from 0x00C55490);
+00c70a30	- //   - it calls the destructor 0x00C701D0 (the vtable store, then a tail jump to the CVtable_012beda4 destructor
+00c70a30	- //     0x00C6E630) and frees through 0x00C3C370, the libpk root's class operator delete: CVtable_012beda4 derives from
+00c70a30	- //     the CCodaObjectBase root (vtable 0x012B5868).
+00c70a30	- //   The CLandscapeBackgroundPatch vector deleting destructor (catalog engine_api.tsv) is a propagated label over a
+00c70a30	- //   `T::VecDel` placeholder; the class is named after its vtable (no-RTTI module), as the landed siblings are.
+00c70a30	- // Shape: the compiler-generated `??_G`; the vtable (and so `??_G`) is emitted by the out-of-line factory below, the
+00c70a30	- //   destructor stays an out-of-line call.
+00c70a30	- // NF444 binder: the base is the shared engine/CSalRender.h (was a local CCodaObjectBase + CVtable_012beda4 model); this row keeps its own
+00c70a30	- //   symbol and no longer references ??0CVtable_012beda4@@QAE@XZ. Fidelity: scaffolding, not retail: the TU-local reference class below
+00c70a30	- //   compiles the inline constructor (CSalRender is abstract, so nothing is instantiated), which emits the vtable and this ??_G.
+00c70a30	+ // CSalRenderHrtfMMX::`scalar deleting destructor'(unsigned int) -- run the destructor, then operator delete when bit 0 of the flags is set
+00c70a30	+ // Leaf: ??_GCSalRenderHrtfMMX@@UAEPAXI@Z
+00c70a30	+ // Flags: /O2 /Oy /W3 /Ob1
+00c70a30	+ // Retail: Fable.exe (TLC, VC7.1) @ 0x00C70A30, 30 bytes; slot 0 of the class table 0x012BEDCC.
+00c70a30	+ // Option S: thin row of the constructor's unit 0x00C70120, which writes the class table and with it this function; compiler-generated, no code of its own.
+00c70a30	- class CVtable_012bedcc : public CSalRender {     // vtable 0x012BEDCC
+00c70a30	-     CVtable_012bedcc() { }                             // out of line at 0x00C70120 in retail
+00c70a30	- namespace {
+00c70a30	- class CVtable_012bedccReference : public CVtable_012bedcc {
+00c70a30	-     CVtable_012bedccReference();
+00c70a30	- // Out of class, so VC7.1 compiles it although nothing calls it.
+00c70a30	- CVtable_012bedccReference::CVtable_012bedccReference()
+00c70a60	- // CPreTransposedBoneMatrix::Set(CPreTransposedBoneMatrix* dst, const CMatrix3x4* src) -- copy a 128-byte pre-transposed bone matrix with eight aligned SSE2 loads and stores
+00c70a60	- // Leaf: ?CopyBlock_00c70a60@CPreTransposedBoneMatrix@@SAXPAU1@PBVCMatrix3x4@@@Z
+00c70a60	- // Name: CopyBlock_00c70a60 is a generated link-only name (owner 2026-12-21, EXTRA_RULES "generated link-only stand-in names"): there was
+00c70a60	- //   insufficient naming evidence for this address (no PDB name set, symbol map, RTTI, string or SDK name), so it takes
+00c70a60	- //   <stem>_<address>; the stem (CopyBlock) says what the body does. descriptive_names.tsv basis generated:link-only:self-only; later evidence replaces it.
+00c70a60	- //   Self-only collision rename (owner 2026-12-21 "Allow, link-fix only"): the old self ?Set@CPreTransposedBoneMatrix@@SAXPAU1@PBVCMatrix3x4@@@Z was a shared catalog label, also
+00c70a60	- //   defined at 0x00C70040. Callers resolve through the alias table: they keep their spelling (?CopyHistory128SSE@@YAXPAFPBF@Z), which only this address
+00c70a60	- //   defines after the rename; that spelling is the callers' own unproven guess, kept as the other candidate.
+00c70a60	- //   Rejected name evidence (PB1 review 2026-12-21, cheaper edit; owner "Yes to both"): no PDB / map name and no binder spelling in a PDB set or STLport: cheaper edit. Evidence seen: class token CPreTransposedBoneMatrix on ?Set@CPreTransposedBoneMatrix@@SAXPAU1@PBVCMatrix3x4@@@Z.
+00c70a60	- //   The class token CPreTransposedBoneMatrix is a pre-existing stand-in, kept because renaming it would move other symbols.
+00c70a60	+ // sse2Memcpy128(void* dst, const void* src) -- copies 128 bytes, 16-byte aligned, with eight SSE2 double quadwords
+00c70a60	+ // Leaf: ?sse2Memcpy128@@YAXPAXPBX@Z
+00c70a60	+ // Retail: Fable.exe (TLC, VC7.1) @ 0x00C70A60, __cdecl. Its only caller is CSalRenderHrtfSSE2::Process 0x00C70E50, which keeps the last 64 samples with it.
+00c70a60	+ // Name: descriptive, in the style of the GameCODA 2.10 SDK: mmxMemcpy192(void*, const void*) in SalRenderHrtfMMX.obj, called there at the same place,
+00c70a60	+ //   mmxMemcpy64 and sse2Memcpy64 beside it; the number is the count of bytes. The clear of the same kind is mmxMemclear128 0x00C700D0.
+00c70a60	- // Helper (2026-11-05 asm migration): the retail inline-asm block is the shared libpk/MixKernelsSIMD.h (byte-matching path + FABLE_PORTABLE twin); the row has
+00c70a60	- //   no asm of its own. C++/intrinsic attempts: the batch ATTEMPTS.tsv, family SIMD_LIBPK.
+00c70a60	- // Retail: Fable.exe (TLC, VC7.1) function @ 0x00C70A60, 91 bytes (+5 int3); __cdecl (two stack arguments, plain `ret`): the
+00c70a60	- //   manifest's "__fastcall" is wrong, ecx is never read. Twin of the MMX copy 0x00C70040 (the non-SSE2 path).
+00c70a60	+ // Helper: that block is LIBPK_SSE2_COPY128 of the shared libpk/MixKernelsSIMD.h (byte-matching path + FABLE_PORTABLE twin); the row has no asm of its own.
+00c70a60	- struct CPreTransposedBoneMatrix {
+00c70a60	-     static void CopyBlock_00c70a60(CPreTransposedBoneMatrix* dst, const CMatrix3x4* src);
+00c70a60	- void CPreTransposedBoneMatrix::CopyBlock_00c70a60(CPreTransposedBoneMatrix* dst, const CMatrix3x4* src)
+00c70a60	+ void FABLE_CDECL sse2Memcpy128(void* dst, const void* src)
+00c70b00	- // CVtable_012bede0::CVtable_012bede0() -- constructor of a no-RTTI processing object: polymorphic base, a 16-byte-aligned 64-float scratch buffer, two zeroed blocks of two aligned 160-float buffers each, front/back pointers to the blocks and four zeroed counters
+00c70b00	- // Leaf: ??0CVtable_012bede0@@QAE@XZ
+00c70b00	- // Name (sweep1, 2026-10-25): spelled `CVtable_012bede0` / base `CVtable_012beda4` like the class's other landed members
+00c70b00	- //   (UpdateVoices, the scalar deleting destructor renamed this pass) and the landed base ctor/dtor 0x00C6E6A0 /
+00c70b00	- //   0x00C6E630, so the base-ctor call binds `??0CVtable_012beda4@@QAE@XZ` (was the upper-case spelling, a second name).
+00c70b00	- // Retail: Fable.exe (TLC, VC7.1) function @ 0x00C70B00, 167 bytes (+9 int3 padding), returns `this`.
+00c70b00	- // Callee: 0x00C6E6A0 the base constructor (stores two vptrs 0x012BEDA4/0x012B8FC8, InitializeCriticalSection on +8,
+00c70b00	- // zeroes +0x20 and the byte +0x24; catalogued as the propagated `CConsoleCommandParameters`). Vtable 0x012BEDCC (slot 0
+00c70b00	- // the vector deleting destructor 0x00C70A30); called once, from 0x00C55490.
+00c70b00	- // Identity: the manifest's `CPersistContext_TransferableVector<CReverbEnvironmentEntry>::Resize` is propagated. The
+00c70b00	- // vtable has no complete-object locator (no-RTTI module), so the class is named after it (GOTCHAS family-landing rule);
+00c70b00	- // the members are descriptive. Its twin 0x00C70120 (vtable 0x012BEDCC) is the same class shape with 64-float block buffers.
+00c70b00	- // Shape: the scratch buffer's pointer store ((this+0xB7) & ~15 -> +0x1B8) precedes the derived vptr store, so it is a
+00c70b00	- // second, non-polymorphic base with an inline constructor (GOTCHAS wave 24o); the two blocks are POD members zeroed by
+00c70b00	- // intrinsic memsets (`rep stosd` of 0x152 dwords from this+0x1BC and this+0x704) and their four aligned pointers set
+00c70b00	- // from the derived constructor (addressed off `this`, not off a block pointer -- a block constructor addresses them
+00c70b00	- // off edx/ebx); the counters are assigned +0xC64/+0xC68 before +0xC54/+0xC58 (retail store order); +0xC5C/+0xC60 stay
+00c70b00	- // unset.
+00c70b00	- // NF444 binder: the base is the shared engine/CSalRender.h (GameCODA SDK class; was the local model CVtable_012beda4). This row keeps
+00c70b00	- //   its own symbol; only the base constructor it calls is respelled (??0CVtable_012beda4@@QAE@XZ -> ??0CSalRender@@QAE@XZ, unit 0x00C6E630).
+00c70b00	+ // CSalRenderHrtfSSE2::CSalRenderHrtfSSE2() -- both parameter sets and the filters empty; the audio buffer and the four coefficient arrays used from their first 16-byte boundary
+00c70b00	+ // Leaf: ??0CSalRenderHrtfSSE2@@QAE@XZ
+00c70b00	+ // Retail: Fable.exe (TLC, VC7.1) @ 0x00C70B00, 167 bytes. The deleting destructor calls the destructor instead of having it in line, hence /Ob1.
+00c70b00	+ // Name: GameCODA 2.10 SDK, CODAApi.lib SalRenderHrtfMMX.obj, the MMX class's function of this name against Fable.exe: 42 instructions, all the same. Descriptive: SDK 2.10 has no SSE2 class of this family, the names are those of the MMX twin 0x00C70120.
+00c70b00	+ // Callees: CSalRender::CSalRender 0x00C6E6A0.
+00c70b00	+ // Flags: /Ob1
+00c70b00	- extern "C" void* __cdecl memset(void* dest, int value, unsigned int bytes);
+00c70b00	+ #include <string.h>
+00c70b00	+ #ifdef _MSC_VER
+00c70b00	+ #endif
+00c70b00	+ static inline short* Align16(short* p) { return (short*)(((unsigned long)p + 15) & ~15); }
+00c70b00	+ CSalRenderHrtfSSE2::CSalRenderHrtfSSE2()
+00c70b00	+     m_pAudio = Align16(m_audioBuffer + 64);
+00c70b00	+     memset(&m_paramsA, 0, sizeof(m_paramsA));
+00c70b00	+     memset(&m_paramsB, 0, sizeof(m_paramsB));
+00c70b00	+     m_paramsA.left.pCoeffs = Align16(m_paramsA.left.coeffData);
+00c70b00	+     m_paramsA.right.pCoeffs = Align16(m_paramsA.right.coeffData);
+00c70b00	+     m_paramsB.left.pCoeffs = Align16(m_paramsB.left.coeffData);
+00c70b00	+     m_paramsB.right.pCoeffs = Align16(m_paramsB.right.coeffData);
+00c70b00	+     m_pParamsCurrent = &m_paramsA;
+00c70b00	+     m_pParamsNew = &m_paramsB;
+00c70b00	+     m_pFilterLeft = 0;
+00c70b00	+     m_pFilterRight = 0;
+00c70b00	+     m_fMacroFXGain[0] = 0.0f;
+00c70b00	+     m_fMacroFXGain[1] = 0.0f;
+00c70b00	- template <int N> struct SAlignedFloats {           // N floats, 16-byte aligned inside a padded raw block
+00c70b00	-     unsigned char Raw[N * 4 + 16];
+00c70b00	-     float*        Aligned;
+00c70b00	- template <int N> struct SDoubleBlock {
+00c70b00	-     SAlignedFloats<N> A;
+00c70b00	-     unsigned char     GapA[0x10];
+00c70b00	-     SAlignedFloats<N> B;
+00c70b00	-     unsigned char     GapB[0x10];
+00c70b00	- struct CVtable_012bede0 : CSalRender {
+00c70b00	-     unsigned char     m_audioBuffer[0x190];        // +0x28 (SDK CSalRenderHrtf / HrtfMMX names: m_audioBuffer, then m_pAudio = 16-byte aligned m_audioBuffer + 0x80, computed before the vptr store)
+00c70b00	-     short*            m_pAudio;                    // +0x1B8
+00c70b00	-     SDoubleBlock<160>  Block0;                      // +0x1BC
+00c70b00	-     SDoubleBlock<160>  Block1;                      // +0x704
+00c70b00	-     SDoubleBlock<160>* PFront;                      // +0xC4C
+00c70b00	-     SDoubleBlock<160>* PBack;                       // +0xC50
+00c70b00	-     long              Count0;                      // +0xC54
+00c70b00	-     long              Count1;                      // +0xC58
+00c70b00	-     long              UnsetC5C;                    // +0xC5C
+00c70b00	-     long              UnsetC60;                    // +0xC60
+00c70b00	-     long              Count2;                      // +0xC64
+00c70b00	-     long              Count3;                      // +0xC68
+00c70b00	-     CVtable_012bede0();
+00c70b00	- CVtable_012bede0::CVtable_012bede0()
+00c70b00	-     m_pAudio = (short*)(((unsigned long)m_audioBuffer + 0x80 + 15) & ~15);
+00c70b00	-     memset(&Block0, 0, sizeof(Block0));
+00c70b00	-     memset(&Block1, 0, sizeof(Block1));
+00c70b00	-     Block0.A.Aligned = (float*)(((unsigned long)Block0.A.Raw + 15) & ~15);
+00c70b00	-     Block0.B.Aligned = (float*)(((unsigned long)Block0.B.Raw + 15) & ~15);
+00c70b00	-     Block1.A.Aligned = (float*)(((unsigned long)Block1.A.Raw + 15) & ~15);
+00c70b00	-     Block1.B.Aligned = (float*)(((unsigned long)Block1.B.Raw + 15) & ~15);
+00c70b00	-     PFront = &Block0;
+00c70b00	-     PBack = &Block1;
+00c70b00	-     Count2 = 0;
+00c70b00	-     Count3 = 0;
+00c70b00	-     Count0 = 0;
+00c70b00	-     Count1 = 0;
+00c70bb0	- // CVtable_012bede0::~CVtable_012bede0() -- libpk / GameCODA mixer voice-effect destructor: restore its vtable, then run the voice-effect base destructor
+00c70bb0	- // Leaf: ??1CVtable_012bede0@@UAE@XZ
+00c70bb0	- // Flags: none
+00c70bb0	- // Retail: Fable.exe (TLC, VC7.1) @ 0x00C70BB0, 11 bytes: `mov dword [ecx],0012BEDE0h ; jmp 0x00C6E630` (no members with destructors of
+00c70bb0	- //   its own; the base destructor is out of line, so the call is a tail jump).
+00c70bb0	- // Identity: the class is the no-RTTI mixer voice effect named by its vtable 0x012BEDE0 (landed convention: its constructor 0x00C70B00,
+00c70bb0	- //   UpdateVoices 0x00C71120 slot 1 and the scalar deleting destructor 0x00C71400 slot 0, which calls this address as the destructor). The
+00c70bb0	- //   base is the landed ??1CVtable_012beda4@@UAE@XZ 0x00C6E630 (vtable 0x012BEDA4) over the GameCODA root CCodaObjectBase. These are the
+00c70bb0	- //   landed spellings (one retail address, one name); the original class name is unknown.
+00c70bb0	- // Callees: ??1CVtable_012beda4@@UAE@XZ 0x00C6E630; data ??_7CVtable_012bede0@@6B@ 0x012BEDE0.
+00c70bb0	- // Header: engine/CCodaObjectBase.h (the GameCODA root); the voice-effect classes have no shared header (landed rows model them
+00c70bb0	- //   locally), so only the destructors are declared.
+00c70bb0	- // NF444 binder: the base is the shared engine/CSalRender.h (GameCODA SDK class; was the local model CVtable_012beda4). This row keeps
+00c70bb0	- //   its own symbol; only the base destructor it calls is respelled (??1CVtable_012beda4@@UAE@XZ -> ??1CSalRender@@UAE@XZ, unit 0x00C6E630).
+00c70bb0	- class CVtable_012bede0 : public CSalRender {        // vtable 0x012BEDE0
+00c70bb0	- CVtable_012bede0::~CVtable_012bede0()
+00c70bb0	+ // CSalRenderHrtfSSE2::~CSalRenderHrtfSSE2() -- nothing of its own: stores the class table and goes on to the base destructor
+00c70bb0	+ // Leaf: ??1CSalRenderHrtfSSE2@@UAE@XZ
+00c70bb0	+ // Retail: Fable.exe (TLC, VC7.1) @ 0x00C70BB0, 11 bytes, slot 0 (through its deleting destructor) of the class table 0x012BEDE0. The deleting destructor calls the destructor instead of having it in line, hence /Ob1.
+00c70bb0	+ // Name: GameCODA 2.10 SDK, CODAApi.lib SalRenderHrtfMMX.obj, the MMX class's function of this name against Fable.exe: 2 instructions, all the same. Descriptive: SDK 2.10 has no SSE2 class of this family, the names are those of the MMX twin 0x00C701D0.
+00c70bb0	+ // Callees: CSalRender::~CSalRender 0x00C6E630.
+00c70bb0	+ // Flags: /Ob1
+00c70bb0	+ CSalRenderHrtfSSE2::~CSalRenderHrtfSSE2()
+00c70bc0	- // CVtable_012bede0::ClearScratch() -- vtable slot 1 of the libpk SSE2 voice-mixer effect: zero the 128 bytes just below its 16-byte aligned scratch buffer (m_pScratch - 0x80) with eight aligned 16-byte SSE stores
+00c70bc0	- // Leaf: ?ClearScratch@CVtable_012bede0@@UAEXXZ
+00c70bc0	+ // CSalRenderHrtfSSE2::ClearFilterHistory() -- zeroes the 64 samples of history in front of the audio buffer
+00c70bc0	+ // Leaf: ?ClearFilterHistory@CSalRenderHrtfSSE2@@UAEXXZ
+00c70bc0	+ // Retail: Fable.exe (TLC, VC7.1) @ 0x00C70BC0, 66 bytes, slot 1 of the class table 0x012BEDE0.
+00c70bc0	+ // Name: the class table: slot 1 of 0x012BEDE0 is ClearFilterHistory in CSalRender (GameCODA 2.10 SDK); the clear of 128 bytes is in line here, the SDK calls mmxMemclear192. Descriptive: SDK 2.10 has no SSE2 class of this family, the names are those of the MMX twin 0x00C701E0.
+00c70bc0	+ // Callees: none.
+00c70bc0	- // Retail: Fable.exe (TLC, VC7.1) function @ 0x00C70BC0, 66 bytes (+ int3 padding), thiscall, plain `ret`; slot 1 of the
+00c70bc0	- //   vtable 0x012BEDE0 (word at 0x012BEDE4; ctor 0x00C70B00 landed as CVtable_012bede0, the aligned scratch pointer +0x1B8).
+00c70bc0	- // Name: descriptive (libpk, no PDB/RTTI; the manifest label `_gapscan::sub_00c70bc0` is a placeholder).
+00c70bc0	- class CVtable_012beda4 {                               // vtable 0x012BEDA4 (ctor 0x00C6E6A0)
+00c70bc0	-     unsigned char _body[0x24];                         // +0x04 lock owner, volume, flag
+00c70bc0	- class CVtable_012bede0 : public CVtable_012beda4 {     // vtable 0x012BEDE0
+00c70bc0	-     unsigned char m_state[0x80];                       // +0x28
+00c70bc0	-     unsigned char m_raw[0x110];                        // +0xa8 64 floats + 16, used 16-byte aligned
+00c70bc0	-     float*        m_pScratch;                          // +0x1b8
+00c70bc0	+ void CSalRenderHrtfSSE2::ClearFilterHistory()
+00c70bc0	+     short* pHistory = m_pAudio - 64;
+00c70bc0	+     LIBPK_SSE_ZERO128(pHistory);
+00c70bc0	- void CVtable_012bede0::ClearScratch()
+00c70bc0	-     unsigned char* tail = (unsigned char*)m_pScratch - 0x80;
+00c70bc0	-     LIBPK_SSE_ZERO128(tail);
+00c70c10	- // MixFilteredVoiceFadeIn(const short* buffer, const SFilteredVoice* voice, long* front, long* rear) -- fade a filtered voice in over one block: resample 0x10 quads from `offset` samples back into the front/rear buffers (stereo when the master has 4+ output channels, outputs swapped by the voice flag) with the gain ramping from 0 by 0x100 per sample
+00c70c10	- // Leaf: ?MixFilteredVoiceFadeIn@@YAXPBFPBUSFilteredVoice@@PAJ2@Z
+00c70c10	- // Retail: Fable.exe (TLC, VC7.1) @ 0x00C70C10, 160 bytes (+ int3 padding), `ret` (__cdecl).
+00c70c10	- // Module: libpk's software mixer, the filtered resampling voice effect of vtable 0x012BEDE0 (the 0x2a4-byte-record twin
+00c70c10	- //   of vtable 0x012BEDCC, whose MixVoiceFadeIn / MixVoiceFadeOut / MixVoice 0x00C70240 / 0x00C702E0 / 0x00C70390 are
+00c70c10	- //   this file's byte-for-byte shapes with the record fields moved up by 0x180, a 0x10-quad block and the FIR
+00c70c10	- //   resamplers). Its per-block Process 0x00C70E50 (slot 2) calls these with the current / pending set records.
+00c70c10	- // Layout: local model (no PDB/RTTI; names descriptive). __cdecl free functions; callees are the FIR resamplers
+00c70c10	- //   (inline-asm bodies; the mono one reads 0x50 bytes of history before the source) 0x00C843F0 / 0x00C7E420 (ramped)
+00c70c10	- //   and 0x00C812F0 / 0x00C7BAF0 (constant gain), all __cdecl.
+00c70c10	- // Callers: 0x00C70EE4, 0x00C70F04 (Process 0x00C70E50).
+00c70c10	- // Shape: the trailing `0, 0x100` arguments are common to all three calls, so VC7.1 hoists their pushes above the channel test
+00c70c10	- //   and cross-jumps the swapped arm into the shared push tail; the `pan` word is an `unsigned short` argument.
+00c70c10	- struct CAudioMaster {                                  // libpk's master object (global 0x0143BC2C)
+00c70c10	-     unsigned char _pad000[0x1bc];
+00c70c10	-     unsigned long m_outputChannels;                    // +0x1bc (4 and up: the rear pair is mixed too)
+00c70c10	- extern CAudioMaster* g_pAudioMaster;                   // 0x0143BC2C
+00c70c10	- struct SFilteredVoice {                                // 0x2a4-byte voice record (two per set, sets at effect +0xc4c / +0xc50)
+00c70c10	-     unsigned char  _pad000[0x290];
+00c70c10	-     unsigned long  m_phase;                            // +0x290
+00c70c10	-     unsigned char  _pad294[0x4];
+00c70c10	-     long           m_offset;                           // +0x298 samples back from the block start
+00c70c10	-     unsigned long  m_increment;                        // +0x29c
+00c70c10	-     unsigned char  m_muted;                            // +0x2a0
+00c70c10	-     unsigned char  m_swapOutputs;                      // +0x2a1
+00c70c10	-     unsigned short m_pan;                              // +0x2a2
+00c70c10	+ // CSalRenderHrtfSSE2::HrtfFadeIn(pSrc, pFilter, pDstFront, pDstRear) -- filters one block of 128 samples into the output with the gain rising from 0 by 0x100 a step; with four or more output channels into front and rear, the louder of the two first
+00c70c10	+ // Leaf: ?HrtfFadeIn@CSalRenderHrtfSSE2@@CAXPBFPBUFilterHrtfSSE2@@PAH2@Z
+00c70c10	+ // Retail: Fable.exe (TLC, VC7.1) @ 0x00C70C10, 160 bytes.
+00c70c10	+ // Name: GameCODA 2.10 SDK, CODAApi.lib SalRenderHrtfMMX.obj, the MMX class's function of this name against Fable.exe: 50 instructions, all the same. Descriptive: SDK 2.10 has no SSE2 class of this family, the names are those of the MMX twin 0x00C70240.
+00c70c10	+ // Callees: the ramped FIR kernels 0x00C843F0 (two outputs) and 0x00C7E420 (one).
+00c70c10	- void ResampleMonoRampFIR(short const*, unsigned long, unsigned long, unsigned long, long*, short, short);                                      // 0x00C7E420
+00c70c10	- void ResampleStereoFIR(const short* source, unsigned long phase, unsigned long increment, unsigned long count,
+00c70c10	-                        long* first, long* second, unsigned short pan);                                     // 0x00C812F0
+00c70c10	- void ResampleMonoFIR(const short* source, unsigned long phase, unsigned long increment, unsigned long count,
+00c70c10	-                      long* output);                                                                         // 0x00C7BAF0
+00c70c10	- void MixFilteredVoiceFadeIn(const short* buffer, const SFilteredVoice* voice, long* front, long* rear)
+00c70c10	+ void ResampleMonoRampFIR(short const*, unsigned long, unsigned long, unsigned long, long*, short, short);                         // 0x00C7E420
+00c70c10	+ // The landed kernels take pointers to long and an address for the coefficients; these two only rename the types.
+00c70c10	+ static inline long* AccumulatorOf(int* pDst) { return reinterpret_cast<long*>(pDst); }
+00c70c10	+ static inline unsigned long CoeffsOf(const FilterHrtfSSE2* pFilter) { return reinterpret_cast<unsigned long>(pFilter->pCoeffs); }
+00c70c10	+ void FABLE_CDECL CSalRenderHrtfSSE2::HrtfFadeIn(const short* pSrc, const FilterHrtfSSE2* pFilter, int* pDstFront, int* pDstRear)
+00c70c10	-     if (g_pAudioMaster->m_outputChannels >= 4) {
+00c70c10	-         if (voice->m_swapOutputs)
+00c70c10	-             ResampleStereoRampFIR(buffer - voice->m_offset, voice->m_phase, voice->m_increment, 0x10, rear, front, voice->m_pan, 0, 0x100);
+00c70c10	+     if (g_pSal->GetSWOutputChannels() >= 4) {
+00c70c10	+         if (pFilter->bReverse)
+00c70c10	+             ResampleStereoRampFIR(pSrc - pFilter->itdMajor, CoeffsOf(pFilter), pFilter->itdMinor, 16, AccumulatorOf(pDstRear), AccumulatorOf(pDstFront), pFilter->gainAux, 0, 0x100);
+00c70c10	-             ResampleStereoRampFIR(buffer - voice->m_offset, voice->m_phase, voice->m_increment, 0x10, front, rear, voice->m_pan, 0, 0x100);
+00c70c10	+             ResampleStereoRampFIR(pSrc - pFilter->itdMajor, CoeffsOf(pFilter), pFilter->itdMinor, 16, AccumulatorOf(pDstFront), AccumulatorOf(pDstRear), pFilter->gainAux, 0, 0x100);
+00c70c10	-         ResampleMonoRampFIR(buffer - voice->m_offset, voice->m_phase, voice->m_increment, 0x10, front, 0, 0x100);
+00c70c10	+         ResampleMonoRampFIR(pSrc - pFilter->itdMajor, CoeffsOf(pFilter), pFilter->itdMinor, 16, AccumulatorOf(pDstFront), 0, 0x100);
+00c70cb0	- // MixFilteredVoiceFadeOut(const short* buffer, const SFilteredVoice* voice, long* front, long* rear) -- fade a filtered voice out over one block: as MixFilteredVoiceFadeIn 0x00C70C10 with the gain ramping down from 0x7fff by 0x100 per sample
+00c70cb0	- // Leaf: ?MixFilteredVoiceFadeOut@@YAXPBFPBUSFilteredVoice@@PAJ2@Z
+00c70cb0	- // Retail: Fable.exe (TLC, VC7.1) @ 0x00C70CB0, 163 bytes (+ int3 padding), `ret` (__cdecl).
+00c70cb0	- // Module: libpk's software mixer, the filtered resampling voice effect of vtable 0x012BEDE0 (the 0x2a4-byte-record twin
+00c70cb0	- //   of vtable 0x012BEDCC, whose MixVoiceFadeIn / MixVoiceFadeOut / MixVoice 0x00C70240 / 0x00C702E0 / 0x00C70390 are
+00c70cb0	- //   this file's byte-for-byte shapes with the record fields moved up by 0x180, a 0x10-quad block and the FIR
+00c70cb0	- //   resamplers). Its per-block Process 0x00C70E50 (slot 2) calls these with the current / pending set records.
+00c70cb0	- // Layout: local model (no PDB/RTTI; names descriptive). __cdecl free functions; callees are the FIR resamplers
+00c70cb0	- //   (inline-asm bodies; the mono one reads 0x50 bytes of history before the source) 0x00C843F0 / 0x00C7E420 (ramped)
+00c70cb0	- //   and 0x00C812F0 / 0x00C7BAF0 (constant gain), all __cdecl.
+00c70cb0	- // Callers: 0x00C70E98, 0x00C70EB8 (Process 0x00C70E50).
+00c70cb0	- // Shape: as MixFilteredVoiceFadeIn: the common `0x7fff, -0x100` pushes are hoisted above the channel test.
+00c70cb0	- struct CAudioMaster {                                  // libpk's master object (global 0x0143BC2C)
+00c70cb0	-     unsigned char _pad000[0x1bc];
+00c70cb0	-     unsigned long m_outputChannels;                    // +0x1bc (4 and up: the rear pair is mixed too)
+00c70cb0	- extern CAudioMaster* g_pAudioMaster;                   // 0x0143BC2C
+00c70cb0	- struct SFilteredVoice {                                // 0x2a4-byte voice record (two per set, sets at effect +0xc4c / +0xc50)
+00c70cb0	-     unsigned char  _pad000[0x290];
+00c70cb0	-     unsigned long  m_phase;                            // +0x290
+00c70cb0	-     unsigned char  _pad294[0x4];
+00c70cb0	-     long           m_offset;                           // +0x298 samples back from the block start
+00c70cb0	-     unsigned long  m_increment;                        // +0x29c
+00c70cb0	-     unsigned char  m_muted;                            // +0x2a0
+00c70cb0	-     unsigned char  m_swapOutputs;                      // +0x2a1
+00c70cb0	-     unsigned short m_pan;                              // +0x2a2
+00c70cb0	+ // CSalRenderHrtfSSE2::HrtfFadeOut(pSrc, pFilter, pDstFront, pDstRear) -- as HrtfFadeIn, with the gain falling from 0x7FFF by 0x100 a step
+00c70cb0	+ // Leaf: ?HrtfFadeOut@CSalRenderHrtfSSE2@@CAXPBFPBUFilterHrtfSSE2@@PAH2@Z
+00c70cb0	+ // Retail: Fable.exe (TLC, VC7.1) @ 0x00C70CB0, 163 bytes.
+00c70cb0	+ // Name: GameCODA 2.10 SDK, CODAApi.lib SalRenderHrtfMMX.obj, the MMX class's function of this name against Fable.exe: 50 instructions, all the same. Descriptive: SDK 2.10 has no SSE2 class of this family, the names are those of the MMX twin 0x00C702E0.
+00c70cb0	+ // Callees: the ramped FIR kernels 0x00C843F0 (two outputs) and 0x00C7E420 (one).
+00c70cb0	- void ResampleMonoRampFIR(short const*, unsigned long, unsigned long, unsigned long, long*, short, short);                                      // 0x00C7E420
+00c70cb0	- void ResampleStereoFIR(const short* source, unsigned long phase, unsigned long increment, unsigned long count,
+00c70cb0	-                        long* first, long* second, unsigned short pan);                                     // 0x00C812F0
+00c70cb0	- void ResampleMonoFIR(const short* source, unsigned long phase, unsigned long increment, unsigned long count,
+00c70cb0	-                      long* output);                                                                         // 0x00C7BAF0
+00c70cb0	- void MixFilteredVoiceFadeOut(const short* buffer, const SFilteredVoice* voice, long* front, long* rear)
+00c70cb0	+ void ResampleMonoRampFIR(short const*, unsigned long, unsigned long, unsigned long, long*, short, short);                         // 0x00C7E420
+00c70cb0	+ // The landed kernels take pointers to long and an address for the coefficients; these two only rename the types.
+00c70cb0	+ static inline long* AccumulatorOf(int* pDst) { return reinterpret_cast<long*>(pDst); }
+00c70cb0	+ static inline unsigned long CoeffsOf(const FilterHrtfSSE2* pFilter) { return reinterpret_cast<unsigned long>(pFilter->pCoeffs); }
+00c70cb0	+ void FABLE_CDECL CSalRenderHrtfSSE2::HrtfFadeOut(const short* pSrc, const FilterHrtfSSE2* pFilter, int* pDstFront, int* pDstRear)
+00c70cb0	-     if (g_pAudioMaster->m_outputChannels >= 4) {
+00c70cb0	-         if (voice->m_swapOutputs)
+00c70cb0	-             ResampleStereoRampFIR(buffer - voice->m_offset, voice->m_phase, voice->m_increment, 0x10, rear, front, voice->m_pan, 0x7fff, -0x100);
+00c70cb0	+     if (g_pSal->GetSWOutputChannels() >= 4) {
+00c70cb0	+         if (pFilter->bReverse)
+00c70cb0	+             ResampleStereoRampFIR(pSrc - pFilter->itdMajor, CoeffsOf(pFilter), pFilter->itdMinor, 16, AccumulatorOf(pDstRear), AccumulatorOf(pDstFront), pFilter->gainAux, 0x7fff, -0x100);
+00c70cb0	-             ResampleStereoRampFIR(buffer - voice->m_offset, voice->m_phase, voice->m_increment, 0x10, front, rear, voice->m_pan, 0x7fff, -0x100);
+00c70cb0	+             ResampleStereoRampFIR(pSrc - pFilter->itdMajor, CoeffsOf(pFilter), pFilter->itdMinor, 16, AccumulatorOf(pDstFront), AccumulatorOf(pDstRear), pFilter->gainAux, 0x7fff, -0x100);
+00c70cb0	-         ResampleMonoRampFIR(buffer - voice->m_offset, voice->m_phase, voice->m_increment, 0x10, front, 0x7fff, -0x100);
+00c70cb0	+         ResampleMonoRampFIR(pSrc - pFilter->itdMajor, CoeffsOf(pFilter), pFilter->itdMinor, 16, AccumulatorOf(pDstFront), 0x7fff, -0x100);
+00c70d60	- // MixFilteredVoice(const short* buffer, unsigned long count, const SFilteredVoice* voice, long* front, long* rear) -- mix an unmuted filtered voice at its constant gain: resample `count` quads into the front/rear buffers (stereo with 4+ output channels, outputs swapped by the voice flag) or into the front buffer alone
+00c70d60	- // Leaf: ?MixFilteredVoice@@
+00c70d60	- // Retail: Fable.exe (TLC, VC7.1) @ 0x00C70D60, 228 bytes (+ int3 padding), `ret` (__cdecl).
+00c70d60	- // Module: libpk's software mixer, the filtered resampling voice effect of vtable 0x012BEDE0 (the 0x2a4-byte-record twin
+00c70d60	- //   of vtable 0x012BEDCC, whose MixVoiceFadeIn / MixVoiceFadeOut / MixVoice 0x00C70240 / 0x00C702E0 / 0x00C70390 are
+00c70d60	- //   this file's byte-for-byte shapes with the record fields moved up by 0x180, a 0x10-quad block and the FIR
+00c70d60	- //   resamplers). Its per-block Process 0x00C70E50 (slot 2) calls these with the current / pending set records.
+00c70d60	- // Layout: local model (no PDB/RTTI; names descriptive). __cdecl free functions; callees are the FIR resamplers
+00c70d60	- //   (inline-asm bodies; the mono one reads 0x50 bytes of history before the source) 0x00C843F0 / 0x00C7E420 (ramped)
+00c70d60	- //   and 0x00C812F0 / 0x00C7BAF0 (constant gain), all __cdecl.
+00c70d60	- // Callers: 0x00C70F25, 0x00C70F48 (Process 0x00C70E50).
+00c70d60	- // Shape: the mono call takes five arguments like this function, so VC7.1 turns it into a tail call that rewrites the
+00c70d60	- //   argument slots in place (`mov [esp+4..14h]` ; `jmp 0x00C7BAF0`); the two stereo arms stay separate calls.
+00c70d60	- struct CAudioMaster {                                  // libpk's master object (global 0x0143BC2C)
+00c70d60	-     unsigned char _pad000[0x1bc];
+00c70d60	-     unsigned long m_outputChannels;                    // +0x1bc (4 and up: the rear pair is mixed too)
+00c70d60	- extern CAudioMaster* g_pAudioMaster;                   // 0x0143BC2C
+00c70d60	- struct SFilteredVoice {                                // 0x2a4-byte voice record (two per set, sets at effect +0xc4c / +0xc50)
+00c70d60	-     unsigned char  _pad000[0x290];
+00c70d60	-     unsigned long  m_phase;                            // +0x290
+00c70d60	-     unsigned char  _pad294[0x4];
+00c70d60	-     long           m_offset;                           // +0x298 samples back from the block start
+00c70d60	-     unsigned long  m_increment;                        // +0x29c
+00c70d60	-     unsigned char  m_muted;                            // +0x2a0
+00c70d60	-     unsigned char  m_swapOutputs;                      // +0x2a1
+00c70d60	-     unsigned short m_pan;                              // +0x2a2
+00c70d60	- void ResampleStereoRampFIR(const short* source, unsigned long phase, unsigned long increment, unsigned long count,
+00c70d60	-                            long* first, long* second, unsigned short pan, long startGain, long gainStep);   // 0x00C843F0
+00c70d60	- void ResampleMonoRampFIR(const short* source, unsigned long phase, unsigned long increment, unsigned long count,
+00c70d60	-                          long* output, long startGain, long gainStep);                                      // 0x00C7E420
+00c70d60	- void ResampleStereoFIR(const short* source, unsigned long phase, unsigned long increment, unsigned long count,
+00c70d60	-                        long* first, long* second, unsigned short pan);                                     // 0x00C812F0
+00c70d60	- void ResampleMonoFIR(const short* source, unsigned long phase, unsigned long increment, unsigned long count,
+00c70d60	-                      long* output);                                                                         // 0x00C7BAF0
+00c70d60	- void MixFilteredVoice(const short* buffer, unsigned long count, const SFilteredVoice* voice, long* front, long* rear)
+00c70d60	+ // CSalRenderHrtfSSE2::Hrtf(pSrc, nLoops, pFilter, pDstFront, pDstRear) -- filters nLoops steps at constant gain; nothing for a silent filter; with four or more output channels into front and rear, the louder of the two first
+00c70d60	+ // Leaf: ?Hrtf@CSalRenderHrtfSSE2@@CAXPBFIPBUFilterHrtfSSE2@@PAH2@Z
+00c70d60	+ // Retail: Fable.exe (TLC, VC7.1) @ 0x00C70D60, 228 bytes.
+00c70d60	+ // Name: GameCODA 2.10 SDK, CODAApi.lib SalRenderHrtfMMX.obj, the MMX class's function of this name against Fable.exe: 66 instructions, all the same. Descriptive: SDK 2.10 has no SSE2 class of this family, the names are those of the MMX twin 0x00C70390.
+00c70d60	+ // Callees: the FIR kernels 0x00C812F0 (two outputs) and 0x00C7BAF0 (one).
+00c70d60	+ void ResampleStereoFIR(const short* source, unsigned long phase, unsigned long increment, unsigned long count, long* first, long* second, unsigned short pan);   // 0x00C812F0
+00c70d60	+ void ResampleMonoFIR(const short* source, unsigned long phase, unsigned long increment, unsigned long count, long* output);                                     // 0x00C7BAF0
+00c70d60	+ // The landed kernels take pointers to long and an address for the coefficients; these two only rename the types.
+00c70d60	+ static inline long* AccumulatorOf(int* pDst) { return reinterpret_cast<long*>(pDst); }
+00c70d60	+ static inline unsigned long CoeffsOf(const FilterHrtfSSE2* pFilter) { return reinterpret_cast<unsigned long>(pFilter->pCoeffs); }
+00c70d60	+ void FABLE_CDECL CSalRenderHrtfSSE2::Hrtf(const short* pSrc, const unsigned nLoops, const FilterHrtfSSE2* pFilter, int* pDstFront, int* pDstRear)
+00c70d60	-     if (voice->m_muted)
+00c70d60	+     if (pFilter->bSilent)
+00c70d60	-     if (g_pAudioMaster->m_outputChannels >= 4) {
+00c70d60	-         if (voice->m_swapOutputs)
+00c70d60	-             ResampleStereoFIR(buffer - voice->m_offset, voice->m_phase, voice->m_increment, count, rear, front, voice->m_pan);
+00c70d60	+     if (g_pSal->GetSWOutputChannels() >= 4) {
+00c70d60	+         if (pFilter->bReverse)
+00c70d60	+             ResampleStereoFIR(pSrc - pFilter->itdMajor, CoeffsOf(pFilter), pFilter->itdMinor, nLoops, AccumulatorOf(pDstRear), AccumulatorOf(pDstFront), pFilter->gainAux);
+00c70d60	-             ResampleStereoFIR(buffer - voice->m_offset, voice->m_phase, voice->m_increment, count, front, rear, voice->m_pan);
+00c70d60	+             ResampleStereoFIR(pSrc - pFilter->itdMajor, CoeffsOf(pFilter), pFilter->itdMinor, nLoops, AccumulatorOf(pDstFront), AccumulatorOf(pDstRear), pFilter->gainAux);
+00c70d60	-         ResampleMonoFIR(buffer - voice->m_offset, voice->m_phase, voice->m_increment, count, front);
+00c70d60	+         ResampleMonoFIR(pSrc - pFilter->itdMajor, CoeffsOf(pFilter), pFilter->itdMinor, nLoops, AccumulatorOf(pDstFront));
+00c70e50	- // CVtable_012bede0::Process(const short* source,long* const* outputs) -- Mix the current or transitioning voices and retain audio history.
+00c70e50	- // Leaf: ?Process@CVtable_012bede0@@UAEXPBFPBQAJ@Z
+00c70e50	- // Identity: descriptive. Own common base constructor00c6e6a0 initializes polymorphic lock at4, Win32 section8,volume32/crossfade36. Full destructor00c6e630 resets common object root012b5868 at00c6e64a; lock deleting destructor00c5d5b0 has no further base. Sibling derived constructor00c6d9d0 starts its own six gain/step pairs at40, proving base40 rather than168. Concrete constructors00c70120/00c70b00 round the scratch raw address168 upward to16-byte alignment and store pointer440. Derived scratch raw combines64short history+128short input+8short alignment slack at40; pointer440. Own block copy reads/writes128bytes of short history. Typed two voice pairs start444; constructor aligned coefficient pointers and SetupVoice stores prove voice fields, sizes292/676, and short coefficient data. Class/field names for this library remain descriptive; no library PDB identity claimed. Own Process slot2 copies128 short samples, locks section, fades out old voices/swaps/fades in new ones on crossfade, otherwise mixes current voices; fadeOut00c70cb0/fadeIn00c70c10/steady00c70d60/copy00c70a60. Copy helper catalog CPreTransposedBoneMatrix::Set is a propagated placeholder: own caller passes adjacent short audio history blocks and helper copies exactly128bytes. Distinct descriptive copy names prevent binding one symbol to two targets; no original copy identifier claimed.
+00c70e50	- // Layout: actual root/base40, derived short history/scratch member and two typed voice pairs; complete active prefix, no artificial nonpolymorphic base.
+00c70e50	- #include <stddef.h>
+00c70e50	- class CUnprovenLibraryObject_012B5868{public:virtual ~CUnprovenLibraryObject_012B5868(){}};
+00c70e50	- struct CRITICAL_SECTION{void* DebugInfo;long LockCount,RecursionCount;void* OwningThread;void* LockSemaphore;unsigned long SpinCount;};
+00c70e50	- class CUnprovenLock_012B8FC8{public:virtual ~CUnprovenLock_012B8FC8(){}CRITICAL_SECTION Section;};
+00c70e50	- class CVtable_012beda4:public CUnprovenLibraryObject_012B5868{public:virtual ~CVtable_012beda4(){}virtual void Clear(){}virtual void Process(const short*,long* const*){}virtual void SetParameters(float,const float*,bool)=0;virtual void Update(float,float,float,float,const float*,bool,bool){}CUnprovenLock_012B8FC8 Lock;float m_volume;bool m_crossfade;};
+00c70e50	- struct SUnprovenHistoryScratch{short Raw[200];short* Aligned;};
+00c70e50	- struct SResampleVoice{short Raw[136];short* Coefficients;unsigned long SampleDelay;long m_offset;unsigned long m_increment;bool m_muted,m_swapOutputs;unsigned short m_pan;};
+00c70e50	- struct SFilteredVoice{short Raw[328];short* Coefficients;unsigned long SampleDelay;long m_offset;unsigned long m_increment;bool m_muted,m_swapOutputs;unsigned short m_pan;};
+00c70e50	- template<class Voice>struct SUnprovenVoicePair{Voice A,B;};
+00c70e50	- #ifdef _MSC_VER
+00c70e50	- typedef char MixerBaseSize[sizeof(CVtable_012beda4)==40?1:-1];typedef char VoiceSize[sizeof(SResampleVoice)==0x124?1:-1];typedef char FilteredVoiceSize[sizeof(SFilteredVoice)==0x2a4?1:-1];
+00c70e50	- #endif
+00c70e50	+ // CSalRenderHrtfSSE2::Process(pSrc, ppDst) -- takes in 128 samples and mixes the left filter into outputs 0 and 2, the right one into 1 and 3; after an update the old filters fade out and the new ones in; then keeps the last 64 samples as history
+00c70e50	+ // Leaf: ?Process@CSalRenderHrtfSSE2@@UAEXPBFAAY03PAH@Z
+00c70e50	+ // Retail: Fable.exe (TLC, VC7.1) @ 0x00C70E50, 294 bytes, slot 2 of the class table 0x012BEDE0.
+00c70e50	+ // Name: GameCODA 2.10 SDK, CODAApi.lib SalRenderHrtfMMX.obj, the MMX class's function of this name against Fable.exe: 94 instructions, 88 of them alike in order. Descriptive: SDK 2.10 has no SSE2 class of this family, the names are those of the MMX twin 0x00C70480.
+00c70e50	+ // Callees: EnterCriticalSection / LeaveCriticalSection (CSalMutex, in line), HrtfFadeOut 0x00C70CB0, HrtfFadeIn 0x00C70C10, Hrtf 0x00C70D60, sse2Memcpy128 0x00C70A60.
+00c70e50	- #define IMPORT __declspec(dllimport)
+00c70e50	- #else
+00c70e50	- extern "C" IMPORT void __stdcall EnterCriticalSection(CRITICAL_SECTION*);extern "C" IMPORT void __stdcall LeaveCriticalSection(CRITICAL_SECTION*);
+00c70e50	- class CVtable_012bede0:public CVtable_012beda4{public:SUnprovenHistoryScratch Scratch;SUnprovenVoicePair<SFilteredVoice> Block0,Block1;SUnprovenVoicePair<SFilteredVoice>* PFront;SUnprovenVoicePair<SFilteredVoice>* PBack;float m_gains[2];float m_front,m_rear;const void* m_taps[2];virtual void SetParameters(float,const float*,bool);void UpdateVoices(bool);virtual void Process(const short*,long* const*);};
+00c70e50	- void MixFilteredVoiceFadeOut(const short*,const SFilteredVoice*,long*,long*);void MixFilteredVoiceFadeIn(const short*,const SFilteredVoice*,long*,long*);void MixFilteredVoice(const short*,unsigned long,const SFilteredVoice*,long*,long*);void CopyHistory128SSE(short*,const short*);
+00c70e50	- void CVtable_012bede0::Process(const short* source,long* const* outputs){memcpy(Scratch.Aligned,source,256);EnterCriticalSection(&Lock.Section);if(m_crossfade){m_crossfade=false;MixFilteredVoiceFadeOut(Scratch.Aligned,&PFront->A,outputs[0],outputs[2]);MixFilteredVoiceFadeOut(Scratch.Aligned,&PFront->B,outputs[1],outputs[3]);SUnprovenVoicePair<SFilteredVoice>* previous=PFront;PFront=PBack;PBack=previous;MixFilteredVoiceFadeIn(Scratch.Aligned,&PFront->A,outputs[0],outputs[2]);MixFilteredVoiceFadeIn(Scratch.Aligned,&PFront->B,outputs[1],outputs[3]);}else{MixFilteredVoice(Scratch.Aligned,16,&PFront->A,outputs[0],outputs[2]);MixFilteredVoice(Scratch.Aligned,16,&PFront->B,outputs[1],outputs[3]);}LeaveCriticalSection(&Lock.Section);CopyHistory128SSE(Scratch.Aligned-64,Scratch.Aligned+64);}
+00c70e50	+ void FABLE_CDECL sse2Memcpy128(void* dst, const void* src);   // 0x00C70A60
+00c70e50	+ void CSalRenderHrtfSSE2::Process(const short* pSrc, int*(&ppDst)[4])
+00c70e50	+     memcpy(m_pAudio, pSrc, 128 * sizeof(short));
+00c70e50	+     m_mutexUpdate.Enter();
+00c70e50	+     if (m_bUpdate) {
+00c70e50	+         m_bUpdate = false;
+00c70e50	+         HrtfFadeOut(m_pAudio, &m_pParamsCurrent->left, ppDst[0], ppDst[2]);
+00c70e50	+         HrtfFadeOut(m_pAudio, &m_pParamsCurrent->right, ppDst[1], ppDst[3]);
+00c70e50	+         ParamsHrtfSSE2* pParams = m_pParamsCurrent;
+00c70e50	+         m_pParamsCurrent = m_pParamsNew;
+00c70e50	+         m_pParamsNew = pParams;
+00c70e50	+         HrtfFadeIn(m_pAudio, &m_pParamsCurrent->left, ppDst[0], ppDst[2]);
+00c70e50	+         HrtfFadeIn(m_pAudio, &m_pParamsCurrent->right, ppDst[1], ppDst[3]);
+00c70e50	+     } else {
+00c70e50	+         Hrtf(m_pAudio, 16, &m_pParamsCurrent->left, ppDst[0], ppDst[2]);
+00c70e50	+         Hrtf(m_pAudio, 16, &m_pParamsCurrent->right, ppDst[1], ppDst[3]);
+00c70e50	+     m_mutexUpdate.Leave();
+00c70e50	+     sse2Memcpy128(m_pAudio - 64, m_pAudio + 64);
+00c70f80	- // CVtable_012bede0::SetupVoice(...) -- Quantize and clamp mixer gains, derive the impulse delay and prepare one voice.
+00c70f80	- // Leaf: ?SetupVoice@CVtable_012bede0@@QAEXPAUSFilteredVoice@@MPBUSUnprovenImpulse52@@@Z
+00c70f80	+ // CSalRenderHrtfSSE2::Params3DInit(pFilter, fGain, pFir) -- sets up one filter: the gains for front and rear in Q15, at most 32767; the delay split at 8 samples; the coefficients scaled by the louder gain, the other one kept as gainAux
+00c70f80	+ // Leaf: ?Params3DInit@CSalRenderHrtfSSE2@@AAEXPAUFilterHrtfSSE2@@MPBUFirFilter@@@Z
+00c70f80	+ // Retail: Fable.exe (TLC, VC7.1) @ 0x00C70F80, 415 bytes.
+00c70f80	+ // Name: GameCODA 2.10 SDK, CODAApi.lib SalRenderHrtfMMX.obj, the MMX class's function of this name against Fable.exe: 118 instructions, all the same. Descriptive: SDK 2.10 has no SSE2 class of this family, the names are those of the MMX twin 0x00C705B0.
+00c70f80	+ // Callees: the coefficient kernel 0x00C7BA00.
+00c70f80	- // Helper (2026-11-05 asm migration): the bare `fld` / `fistp dword` block is libpk's FtoL in the shared libpk/FtoL.h (byte-matching
+00c70f80	- //   path + FABLE_PORTABLE twin); the row has no asm of its own. C++/intrinsic attempts: the batch ATTEMPTS.tsv, family FISTP.
+00c70f80	- // Identity: descriptive. Own common base constructor00c6e6a0 initializes polymorphic lock at4, Win32 section8,volume32/crossfade36. Full destructor00c6e630 resets common object root012b5868 at00c6e64a; lock deleting destructor00c5d5b0 has no further base. Sibling derived constructor00c6d9d0 starts its own six gain/step pairs at40, proving base40 rather than168. Concrete constructors00c70120/00c70b00 round the scratch raw address168 upward to16-byte alignment and store pointer440. Derived scratch raw combines64short history+128short input+8short alignment slack at40; pointer440. Own block copy reads/writes128bytes of short history. Typed two voice pairs start444; constructor aligned coefficient pointers and SetupVoice stores prove voice fields, sizes292/676, and short coefficient data. Class/field names for this library remain descriptive; no library PDB identity claimed. Global0143bc2c installed at00c4d3af after allocating1d8 and calling ctor00c3e520. True ctor chain00c3e520->00c4d000 initializes base012b5b80 and four20byte pool objects at4/18/2c/40; pool ctor00c3c8a0 and full dtor00c3caa0 show true commonroot012b5868. Full base dtor00c3e2a0 resets root at00c3e308; master dtor00c3f380 chains base. Own ctor zeros TapTable1b8 and outputChannels1bc; inactive derived fields54..1b7 and1c0..1d7 explicitly unproven. Descriptive master name retained from existing library models, no original PDB identity claimed. SetupVoice converts gains with original bare FISTP32, clamps unsigned results32767, splits impulse Delay word50 into quotient and low7 bits, prepares short coefficients through 00c7ba00. Original helper descriptive catalog spelling retained.
+00c70f80	- // Layout: true root/mixer and master ancestry, typed short coefficients and impulse25shorts+ushortDelay.
+00c70f80	- #include <stddef.h>
+00c70f80	- class CUnprovenLibraryObject_012B5868{public:virtual ~CUnprovenLibraryObject_012B5868(){}};
+00c70f80	- struct CRITICAL_SECTION{void* DebugInfo;long LockCount,RecursionCount;void* OwningThread;void* LockSemaphore;unsigned long SpinCount;};
+00c70f80	- class CUnprovenLock_012B8FC8{public:virtual ~CUnprovenLock_012B8FC8(){}CRITICAL_SECTION Section;};
+00c70f80	- class CVtable_012beda4:public CUnprovenLibraryObject_012B5868{public:virtual ~CVtable_012beda4(){}virtual void Clear(){}virtual void Process(const short*,long* const*){}virtual void SetParameters(float,const float*,bool)=0;virtual void Update(float,float,float,float,const float*,bool,bool){}CUnprovenLock_012B8FC8 Lock;float m_volume;bool m_crossfade;};
+00c70f80	- struct SUnprovenHistoryScratch{short Raw[200];short* Aligned;};
+00c70f80	- struct SResampleVoice{short Raw[136];short* Coefficients;unsigned long SampleDelay;long m_offset;unsigned long m_increment;bool m_muted,m_swapOutputs;unsigned short m_pan;};
+00c70f80	- struct SFilteredVoice{short Raw[328];short* Coefficients;unsigned long SampleDelay;long m_offset;unsigned long m_increment;bool m_muted,m_swapOutputs;unsigned short m_pan;};
+00c70f80	- template<class Voice>struct SUnprovenVoicePair{Voice A,B;};
+00c70f80	- #ifdef _MSC_VER
+00c70f80	- typedef char MixerBaseSize[sizeof(CVtable_012beda4)==40?1:-1];typedef char VoiceSize[sizeof(SResampleVoice)==0x124?1:-1];typedef char FilteredVoiceSize[sizeof(SFilteredVoice)==0x2a4?1:-1];
+00c70f80	- #endif
+00c70f80	- class CUnprovenPool_012B586C:public CUnprovenLibraryObject_012B5868{public:virtual ~CUnprovenPool_012B586C(){}void* Allocation;void* FreeHead;long Capacity;unsigned long Count;};
+00c70f80	- class CUnprovenAudioMasterBase_012B5B80:public CUnprovenLibraryObject_012B5868{public:virtual ~CUnprovenAudioMasterBase_012B5B80(){}CUnprovenPool_012B586C Pools[4];};
+00c70f80	- class CAudioMaster:public CUnprovenAudioMasterBase_012B5B80{public:unsigned char UnprovenFields54[356];void* TapTable;unsigned long m_outputChannels;unsigned char UnprovenTail1C0[24];};extern CAudioMaster* g_pAudioMaster;
+00c70f80	- #ifdef _MSC_VER
+00c70f80	- typedef char MasterBaseSize[sizeof(CUnprovenAudioMasterBase_012B5B80)==84?1:-1];typedef char MasterChannelsOffset[offsetof(CAudioMaster,m_outputChannels)==0x1bc?1:-1];typedef char MasterSize[sizeof(CAudioMaster)==0x1d8?1:-1];
+00c70f80	- #endif
+00c70f80	- struct SUnprovenImpulse52{short Values[25];unsigned short Delay;};
+00c70f80	- #ifndef _MSC_VER
+00c70f80	- #define __forceinline inline
+00c70f80	- #include <math.h>
+00c70f80	- #endif
+00c70f80	- static FABLE_FORCEINLINE unsigned long RoundGain(float value){
+00c70f80	- #ifdef _MSC_VER
+00c70f80	- return (unsigned long)FtoL(value);
+00c70f80	- #else
+00c70f80	- double whole=floor((double)value);double fraction=(double)value-whole;if(fraction>0.5||(fraction==0.5&&((long)whole%2)!=0))whole+=1.0;return (unsigned long)(long)whole;
+00c70f80	- #endif
+00c70f80	+ // Helper: that conversion is FtoL of the shared libpk/FtoL.h (byte-matching path + FABLE_PORTABLE twin), called through sal_round of engine/SalMath.h; the row has no asm of its own.
+00c70f80	+ void BuildKernelRows8(short const* source, long minor, short* coeffs, long gain);   // 0x00C7BA00
+00c70f80	+ void CSalRenderHrtfSSE2::Params3DInit(FilterHrtfSSE2* pFilter, float fGain, const FirFilter* pFir)
+00c70f80	+     fGain *= m_fGain;
+00c70f80	+     if (g_pSal->GetSWOutputChannels() >= 4) {
+00c70f80	+         fGain *= 32767.0f;
+00c70f80	+         unsigned gainFront = sal_round(fGain * m_fGainFront);
+00c70f80	+         if (gainFront > 32767)
+00c70f80	+             gainFront = 32767;
+00c70f80	+         unsigned gainRear = sal_round(fGain * m_fGainRear);
+00c70f80	+         if (gainRear > 32767)
+00c70f80	+             gainRear = 32767;
+00c70f80	+         pFilter->itd = pFir->timeDelay;
+00c70f80	+         pFilter->itdMinor = pFilter->itd & 7;
+00c70f80	+         pFilter->itdMajor = pFilter->itd - pFilter->itdMinor;
+00c70f80	+         if (pFilter->bReverse) {
+00c70f80	+             pFilter->bSilent = gainRear == 0;
+00c70f80	+             if (!pFilter->bSilent)
+00c70f80	+                 pFilter->gainAux = (unsigned short)(gainFront * 32767 / gainRear);
+00c70f80	+             BuildKernelRows8((const short*)pFir->coeff, pFilter->itdMinor, pFilter->pCoeffs, gainRear);
+00c70f80	+         } else {
+00c70f80	+             pFilter->bSilent = gainFront == 0;
+00c70f80	+             if (!pFilter->bSilent)
+00c70f80	+                 pFilter->gainAux = (unsigned short)(gainRear * 32767 / gainFront);
+00c70f80	+             BuildKernelRows8((const short*)pFir->coeff, pFilter->itdMinor, pFilter->pCoeffs, gainFront);
+00c70f80	+     } else {
+00c70f80	+         fGain *= 32767.0f;
+00c70f80	+         unsigned gain = sal_round(fGain);
+00c70f80	+         if (gain > 32767)
+00c70f80	+             gain = 32767;
+00c70f80	+         pFilter->itd = pFir->timeDelay;
+00c70f80	+         pFilter->itdMinor = pFilter->itd & 7;
+00c70f80	+         pFilter->itdMajor = pFilter->itd - pFilter->itdMinor;
+00c70f80	+         pFilter->bSilent = gain == 0;
+00c70f80	+         BuildKernelRows8((const short*)pFir->coeff, pFilter->itdMinor, pFilter->pCoeffs, gain);
+00c70f80	- class CVtable_012bede0:public CVtable_012beda4{public:SUnprovenHistoryScratch Scratch;SUnprovenVoicePair<SFilteredVoice> Block0,Block1;SUnprovenVoicePair<SFilteredVoice>* PFront;SUnprovenVoicePair<SFilteredVoice>* PBack;float m_gains[2];float m_front,m_rear;const void* m_taps[2];virtual void SetParameters(float,const float*,bool);void UpdateVoices(bool);void SetupVoice(SFilteredVoice*,float,const SUnprovenImpulse52*);};
+00c70f80	- void BuildKernelRows8(short const*, long, short*, long);
+00c70f80	- void CVtable_012bede0::SetupVoice(SFilteredVoice* voice,float gain,const SUnprovenImpulse52* taps){gain*=m_volume;if(g_pAudioMaster->m_outputChannels>=4){gain*=32767.0f;unsigned long front=RoundGain(gain*m_front);if(front>32767)front=32767;unsigned long rear=RoundGain(gain*m_rear);if(rear>32767)rear=32767;voice->SampleDelay=taps->Delay;voice->m_increment=voice->SampleDelay&7;voice->m_offset=voice->SampleDelay-voice->m_increment;if(voice->m_swapOutputs){voice->m_muted=rear==0;if(!voice->m_muted)voice->m_pan=(unsigned short)(front*32767/rear);BuildKernelRows8((short const*)taps, (long)voice->m_increment, voice->Coefficients, (long)rear);}else{voice->m_muted=front==0;if(!voice->m_muted)voice->m_pan=(unsigned short)(rear*32767/front);BuildKernelRows8((short const*)taps, (long)voice->m_increment, voice->Coefficients, (long)front);}}else{gain*=32767.0f;unsigned long mono=RoundGain(gain);if(mono>32767)mono=32767;voice->SampleDelay=taps->Delay;voice->m_increment=voice->SampleDelay&7;voice->m_offset=voice->SampleDelay-voice->m_increment;voice->m_muted=mono==0;BuildKernelRows8((short const*)taps, (long)voice->m_increment, voice->Coefficients, (long)mono);}}
+00c71120	- // CVtable_012bede0::UpdateVoices(bool crossfade) -- the filtered (0x2a4-byte record) twin of CVtable_012bedcc::UpdateVoices 0x00C70750: under the effect's lock, record whether the next block cross-fades and rebuild the two voice records of the set being set up (the pending set when cross-fading, else the current one): both take the rear-louder-than-front output swap, then each is configured from its gain and tap descriptor
+00c71120	- // Leaf: ?UpdateVoices@CVtable_012bede0
+00c71120	- // Vendor naming wave V1 (one address, one name): 0x00C70F80 ?SetupVoice@CVtable_012bede0@@QAEXPAUSFilteredVoice@@MPBUSUnprovenImpulse52@@@Z (was ?SetupVoice@CVtable_012bede0@@QAEXPAUSFilteredVoice@@MPBUSVoiceTap@@@Z)
+00c71120	- // Retail: Fable.exe (TLC, VC7.1) function @ 0x00C71120, length 225 bytes (+ int3 padding), `ret 4`.
+00c71120	- // Module: libpk's software mixer, the second resampling voice effect, vtable 0x012BEDE0 (no PDB/RTTI; named by vtable
+00c71120	- //   like the landed siblings): the same layout as vtable 0x012BEDCC with 0x2a4-byte voice records (the record fields
+00c71120	- //   +0x290..+0x2a2 are the 0x124-byte record's +0x110..+0x122 moved up by 0x180). Its slot-3 SetParameters
+00c71120	- //   0x00C71210 and slot-4 0x00C71270 call this; its Process 0x00C70E50 (slot 2) mixes through 0x00C70C10 / 0x00C70CB0 /
+00c71120	- //   0x00C70D60. Byte-identical to 0x00C70750 apart from the member offsets and SetupVoice 0x00C70F80.
+00c71120	- // Callees: EnterCriticalSection / LeaveCriticalSection (IAT 0x0143FE0C / 0x0143FE10) on the lock at +8,
+00c71120	- //   SetupVoice 0x00C70F80 (thiscall, ret 0Ch: voice record, gain, tap descriptor).
+00c71120	- // Layout: the 0x28-byte base (vptr, lock owner at +4 with its RTL_CRITICAL_SECTION at +8, volume +0x20, cross-fade
+00c71120	- //   flag +0x24); the two 2-record voice sets at +0x1bc / +0x704 (0x2a4-byte records, output swap flag +0x2a1),
+00c71120	- //   current / pending set pointers +0xc4c / +0xc50, per-record gains +0xc54, front / rear balance +0xc5c / +0xc60,
+00c71120	- //   per-record tap descriptors +0xc64.
+00c71120	- // Shape: each arm assigns `voices[0].swap = voices[1].swap = (rear > front)` through the set-pointer member (so the
+00c71120	- //   pointer is reloaded after each byte store); VC7.1 hoists the common fld/fcomp/fnstsw above the branch and
+00c71120	- //   tail-merges the second SetupVoice call.
+00c71120	- extern "C" __declspec(dllimport) void __stdcall EnterCriticalSection(_RTL_CRITICAL_SECTION* section);
+00c71120	- extern "C" __declspec(dllimport) void __stdcall LeaveCriticalSection(_RTL_CRITICAL_SECTION* section);
+00c71120	+ // CSalRenderHrtfSSE2::UpdateFilters(bNew) -- under the lock: sets up the left and right filter from the gains and the directions; bNew takes the other parameter set, and the next Process fades over to it
+00c71120	+ // Leaf: ?UpdateFilters@CSalRenderHrtfSSE2@@AAEX_N@Z
+00c71120	+ // Retail: Fable.exe (TLC, VC7.1) @ 0x00C71120, 225 bytes.
+00c71120	+ // Name: GameCODA 2.10 SDK, CODAApi.lib SalRenderHrtfMMX.obj, the MMX class's function of this name against Fable.exe: 63 instructions, 58 of them alike in order. Descriptive: SDK 2.10 has no SSE2 class of this family, the names are those of the MMX twin 0x00C70750.
+00c71120	+ // Callees: EnterCriticalSection / LeaveCriticalSection (CSalMutex, in line), Params3DInit 0x00C70F80.
+00c71120	+ void CSalRenderHrtfSSE2::UpdateFilters(const bool bNew)
+00c71120	+     m_mutexUpdate.Enter();
+00c71120	+     m_bUpdate = bNew;
+00c71120	+     if (bNew) {
+00c71120	+         m_pParamsNew->left.bReverse = m_pParamsNew->right.bReverse = m_fGainRear > m_fGainFront;
+00c71120	+         Params3DInit(&m_pParamsNew->left, m_fMacroFXGain[0], m_pFilterLeft);
+00c71120	+         Params3DInit(&m_pParamsNew->right, m_fMacroFXGain[1], m_pFilterRight);
+00c71120	+     } else {
+00c71120	+         m_pParamsCurrent->left.bReverse = m_pParamsCurrent->right.bReverse = m_fGainRear > m_fGainFront;
+00c71120	+         Params3DInit(&m_pParamsCurrent->left, m_fMacroFXGain[0], m_pFilterLeft);
+00c71120	+         Params3DInit(&m_pParamsCurrent->right, m_fMacroFXGain[1], m_pFilterRight);
+00c71120	+     m_mutexUpdate.Leave();
+00c71120	- struct SFilteredVoice {                                // 0x2a4 bytes
+00c71120	-     unsigned char _pad000[0x2a1];
+00c71120	-     bool          m_swapOutputs;                       // +0x2a1
+00c71120	-     unsigned char _pad2a2[0x2];
+00c71120	- struct CVtable_012beda4 {                              // vtable 0x012BEDA4, 0x28 bytes
+00c71120	-     void*          m_lockVtable;                       // +0x04
+00c71120	-     _RTL_CRITICAL_SECTION* Lock() { return reinterpret_cast<_RTL_CRITICAL_SECTION*>(m_lockSection); }
+00c71120	-     unsigned char  m_lockSection[0x18];                // +0x08
+00c71120	-     float          m_volume;                           // +0x20
+00c71120	-     bool           m_crossfade;                        // +0x24
+00c71120	-     unsigned char  _pad25[0x3];
+00c71120	- class CVtable_012bede0 : public CVtable_012beda4 {     // vtable 0x012BEDE0
+00c71120	-     unsigned char    _pad028[0x194];
+00c71120	-     SFilteredVoice   m_sets[2][2];                     // +0x1bc
+00c71120	-     SFilteredVoice*  m_pCurrent;                       // +0xc4c
+00c71120	-     SFilteredVoice*  m_pPending;                       // +0xc50
+00c71120	-     float            m_gains[2];                       // +0xc54
+00c71120	-     float            m_front;                          // +0xc5c
+00c71120	-     float            m_rear;                           // +0xc60
+00c71120	-     const SUnprovenImpulse52* m_taps[2];                        // +0xc64
+00c71120	-     void SetupVoice(SFilteredVoice* voice, float gain, const SUnprovenImpulse52* tap);   // 0x00C70F80
+00c71120	-     void UpdateVoices(bool crossfade);
+00c71120	- void CVtable_012bede0::UpdateVoices(bool crossfade)
+00c71120	-     EnterCriticalSection(Lock());
+00c71120	-     m_crossfade = crossfade;
+00c71120	-     if (crossfade) {
+00c71120	-         m_pPending[0].m_swapOutputs = m_pPending[1].m_swapOutputs = m_rear > m_front;
+00c71120	-         SetupVoice(&m_pPending[0], m_gains[0], m_taps[0]);
+00c71120	-         SetupVoice(&m_pPending[1], m_gains[1], m_taps[1]);
+00c71120	-     } else {
+00c71120	-         m_pCurrent[0].m_swapOutputs = m_pCurrent[1].m_swapOutputs = m_rear > m_front;
+00c71120	-         SetupVoice(&m_pCurrent[0], m_gains[0], m_taps[0]);
+00c71120	-         SetupVoice(&m_pCurrent[1], m_gains[1], m_taps[1]);
+00c71120	-     LeaveCriticalSection(Lock());
+00c71210	- // CVtable_012bede0::SetParameters(float volume,const float* gains,bool crossfade) -- Update changed mixer gains and rebuild the voices.
+00c71210	- // Leaf: ?SetParameters@CVtable_012bede0@@UAEXMPBM_N@Z
+00c71210	- // Identity: descriptive. Own common base constructor00c6e6a0 initializes polymorphic lock at4, Win32 section8,volume32/crossfade36. Full destructor00c6e630 resets common object root012b5868 at00c6e64a; lock deleting destructor00c5d5b0 has no further base. Sibling derived constructor00c6d9d0 starts its own six gain/step pairs at40, proving base40 rather than168. Concrete constructors00c70120/00c70b00 round the scratch raw address168 upward to16-byte alignment and store pointer440. Derived scratch raw combines64short history+128short input+8short alignment slack at40; pointer440. Own block copy reads/writes128bytes of short history. Typed two voice pairs start444; constructor aligned coefficient pointers and SetupVoice stores prove voice fields, sizes292/676, and short coefficient data. Class/field names for this library remain descriptive; no library PDB identity claimed. Target compares volume/gains, calls UpdateVoices00c71120 only when one changes.
+00c71210	- // Layout: true root/mixer base40 and lock member; derived history/scratch member and typed voice records, float gains; no active engine header.
+00c71210	- #include <stddef.h>
+00c71210	- class CUnprovenLibraryObject_012B5868{public:virtual ~CUnprovenLibraryObject_012B5868(){}};
+00c71210	- struct CRITICAL_SECTION{void* DebugInfo;long LockCount,RecursionCount;void* OwningThread;void* LockSemaphore;unsigned long SpinCount;};
+00c71210	- class CUnprovenLock_012B8FC8{public:virtual ~CUnprovenLock_012B8FC8(){}CRITICAL_SECTION Section;};
+00c71210	- class CVtable_012beda4:public CUnprovenLibraryObject_012B5868{public:virtual ~CVtable_012beda4(){}virtual void Clear(){}virtual void Process(const short*,long* const*){}virtual void SetParameters(float,const float*,bool)=0;virtual void Update(float,float,float,float,const float*,bool,bool){}CUnprovenLock_012B8FC8 Lock;float m_volume;bool m_crossfade;};
+00c71210	- struct SUnprovenHistoryScratch{short Raw[200];short* Aligned;};
+00c71210	- struct SResampleVoice{short Raw[136];short* Coefficients;unsigned long SampleDelay;long m_offset;unsigned long m_increment;bool m_muted,m_swapOutputs;unsigned short m_pan;};
+00c71210	- struct SFilteredVoice{short Raw[328];short* Coefficients;unsigned long SampleDelay;long m_offset;unsigned long m_increment;bool m_muted,m_swapOutputs;unsigned short m_pan;};
+00c71210	- template<class Voice>struct SUnprovenVoicePair{Voice A,B;};
+00c71210	- #ifdef _MSC_VER
+00c71210	- typedef char MixerBaseSize[sizeof(CVtable_012beda4)==40?1:-1];typedef char VoiceSize[sizeof(SResampleVoice)==0x124?1:-1];typedef char FilteredVoiceSize[sizeof(SFilteredVoice)==0x2a4?1:-1];
+00c71210	- #endif
+00c71210	- class CVtable_012bede0:public CVtable_012beda4{public:SUnprovenHistoryScratch Scratch;SUnprovenVoicePair<SFilteredVoice> Block0,Block1;SUnprovenVoicePair<SFilteredVoice>* PFront;SUnprovenVoicePair<SFilteredVoice>* PBack;float m_gains[2];float m_front,m_rear;const void* m_taps[2];virtual void SetParameters(float,const float*,bool);void UpdateVoices(bool);};
+00c71210	- void CVtable_012bede0::SetParameters(float volume,const float* gains,bool crossfade){if(m_volume!=volume||m_gains[0]!=gains[0]||m_gains[1]!=gains[1]){m_volume=volume;m_gains[0]=gains[0];m_gains[1]=gains[1];UpdateVoices(crossfade);}}
+00c71210	+ // CSalRenderHrtfSSE2::SetGain(fGain, pMacroFXGain, bNew) -- takes over new gains and updates the filters when one of the three is another
+00c71210	+ // Leaf: ?SetGain@CSalRenderHrtfSSE2@@UAEXMPBM_N@Z
+00c71210	+ // Retail: Fable.exe (TLC, VC7.1) @ 0x00C71210, 92 bytes, slot 3 of the class table 0x012BEDE0.
+00c71210	+ // Name: GameCODA 2.10 SDK, CODAApi.lib SalRenderHrtfMMX.obj, the MMX class's function of this name against Fable.exe: 29 instructions, all the same. Descriptive: SDK 2.10 has no SSE2 class of this family, the names are those of the MMX twin 0x00C70840.
+00c71210	+ // Callees: UpdateFilters 0x00C71120.
+00c71210	+ void CSalRenderHrtfSSE2::SetGain(float fGain, const float* pMacroFXGain, bool bNew)
+00c71210	+     if (m_fGain != fGain || m_fMacroFXGain[0] != pMacroFXGain[0] || m_fMacroFXGain[1] != pMacroFXGain[1]) {
+00c71210	+         m_fGain = fGain;
+00c71210	+         m_fMacroFXGain[0] = pMacroFXGain[0];
+00c71210	+         m_fMacroFXGain[1] = pMacroFXGain[1];
+00c71210	+         UpdateFilters(bNew);
+00c71270	- // CVtable_012bede0::Update(float x,float y,float blend,float volume,const float* gains,bool crossfade,bool force) -- Select directional taps and update changed spatial gains.
+00c71270	- // Leaf: ?Update@CVtable_012bede0@@UAEXMMMMPBM_N1@Z
+00c71270	- // Identity: descriptive. Own common base constructor00c6e6a0 initializes polymorphic lock at4, Win32 section8,volume32/crossfade36. Full destructor00c6e630 resets common object root012b5868 at00c6e64a; lock deleting destructor00c5d5b0 has no further base. Sibling derived constructor00c6d9d0 starts its own six gain/step pairs at40, proving base40 rather than168. Concrete constructors00c70120/00c70b00 round the scratch raw address168 upward to16-byte alignment and store pointer440. Derived scratch raw combines64short history+128short input+8short alignment slack at40; pointer440. Own block copy reads/writes128bytes of short history. Typed two voice pairs start444; constructor aligned coefficient pointers and SetupVoice stores prove voice fields, sizes292/676, and short coefficient data. Class/field names for this library remain descriptive; no library PDB identity claimed. Global0143bc2c installed at00c4d3af after allocating1d8 and calling ctor00c3e520. True ctor chain00c3e520->00c4d000 initializes base012b5b80 and four20byte pool objects at4/18/2c/40; pool ctor00c3c8a0 and full dtor00c3caa0 show true commonroot012b5868. Full base dtor00c3e2a0 resets root at00c3e308; master dtor00c3f380 chains base. Own ctor zeros TapTable1b8 and outputChannels1bc; inactive derived fields54..1b7 and1c0..1d7 explicitly unproven. Descriptive master name retained from existing library models, no original PDB identity claimed. Own Update slot4 resolves impulse pair via00c400d0 then computes angular front/rear gains and conditionally calls UpdateVoices00c71120. Helper 0x00C400D0 is filter3dGetFilterPair (GameCODA SDK Filter3d.obj; TapTable is its iConfig). Input arguments x,y,blend,volume,gains,crossfade,force.
+00c71270	- // Layout: audited real mixer/master ancestry, typed short history and voice records, member taps and front/rear gains; original library names unproven.
+00c71270	- #include <stddef.h>
+00c71270	- class CUnprovenLibraryObject_012B5868{public:virtual ~CUnprovenLibraryObject_012B5868(){}};
+00c71270	- struct CRITICAL_SECTION{void* DebugInfo;long LockCount,RecursionCount;void* OwningThread;void* LockSemaphore;unsigned long SpinCount;};
+00c71270	- class CUnprovenLock_012B8FC8{public:virtual ~CUnprovenLock_012B8FC8(){}CRITICAL_SECTION Section;};
+00c71270	- class CVtable_012beda4:public CUnprovenLibraryObject_012B5868{public:virtual ~CVtable_012beda4(){}virtual void Clear(){}virtual void Process(const short*,long* const*){}virtual void SetParameters(float,const float*,bool)=0;virtual void Update(float,float,float,float,const float*,bool,bool){}CUnprovenLock_012B8FC8 Lock;float m_volume;bool m_crossfade;};
+00c71270	- struct SUnprovenHistoryScratch{short Raw[200];short* Aligned;};
+00c71270	- struct SResampleVoice{short Raw[136];short* Coefficients;unsigned long SampleDelay;long m_offset;unsigned long m_increment;bool m_muted,m_swapOutputs;unsigned short m_pan;};
+00c71270	- struct SFilteredVoice{short Raw[328];short* Coefficients;unsigned long SampleDelay;long m_offset;unsigned long m_increment;bool m_muted,m_swapOutputs;unsigned short m_pan;};
+00c71270	- template<class Voice>struct SUnprovenVoicePair{Voice A,B;};
+00c71270	- #ifdef _MSC_VER
+00c71270	- typedef char MixerBaseSize[sizeof(CVtable_012beda4)==40?1:-1];typedef char VoiceSize[sizeof(SResampleVoice)==0x124?1:-1];typedef char FilteredVoiceSize[sizeof(SFilteredVoice)==0x2a4?1:-1];
+00c71270	- #endif
+00c71270	- class CUnprovenPool_012B586C:public CUnprovenLibraryObject_012B5868{public:virtual ~CUnprovenPool_012B586C(){}void* Allocation;void* FreeHead;long Capacity;unsigned long Count;};
+00c71270	- class CUnprovenAudioMasterBase_012B5B80:public CUnprovenLibraryObject_012B5868{public:virtual ~CUnprovenAudioMasterBase_012B5B80(){}CUnprovenPool_012B586C Pools[4];};
+00c71270	- class CAudioMaster:public CUnprovenAudioMasterBase_012B5B80{public:unsigned char UnprovenFields54[356];long TapTable;unsigned long m_outputChannels;unsigned char UnprovenTail1C0[24];};extern CAudioMaster* g_pAudioMaster;
+00c71270	- #ifdef _MSC_VER
+00c71270	- typedef char MasterBaseSize[sizeof(CUnprovenAudioMasterBase_012B5B80)==84?1:-1];typedef char MasterChannelsOffset[offsetof(CAudioMaster,m_outputChannels)==0x1bc?1:-1];typedef char MasterSize[sizeof(CAudioMaster)==0x1d8?1:-1];
+00c71270	- #endif
+00c71270	+ // CSalRenderHrtfSSE2::SetPosition(fAzimuth, fElevation, fBlend, fGain, pMacroFXGain, bNew, bForce) -- looks up the filter pair of the direction, shares the gain out between front and rear by the azimuth and the elevation, and updates the filters when something is another
+00c71270	+ // Leaf: ?SetPosition@CSalRenderHrtfSSE2@@UAEXMMMMPBM_N1@Z
+00c71270	+ // Retail: Fable.exe (TLC, VC7.1) @ 0x00C71270, 397 bytes, slot 4 of the class table 0x012BEDE0.
+00c71270	+ // Name: GameCODA 2.10 SDK, CODAApi.lib SalRenderHrtfMMX.obj, the MMX class's function of this name against Fable.exe: 122 instructions, all the same. Descriptive: SDK 2.10 has no SSE2 class of this family, the names are those of the MMX twin 0x00C708A0.
+00c71270	+ // Callees: filter3dGetFilterPair 0x00C400D0, UpdateFilters 0x00C71120.
+00c71270	- class CVtable_012bede0:public CVtable_012beda4{public:SUnprovenHistoryScratch Scratch;SUnprovenVoicePair<SFilteredVoice> Block0,Block1;SUnprovenVoicePair<SFilteredVoice>* PFront;SUnprovenVoicePair<SFilteredVoice>* PBack;float m_gains[2];float m_front,m_rear;const FirFilter* m_taps[2];virtual void SetParameters(float,const float*,bool);void UpdateVoices(bool);virtual void Update(float,float,float,float,const float*,bool,bool);};
+00c71270	- void CVtable_012bede0::Update(float x,float y,float blend,float volume,const float* gains,bool crossfade,bool force){const FirFilter* first;const FirFilter* second;bool changed=false;filter3dGetFilterPair(g_pAudioMaster->TapTable,x,y,&first,&second);if(force||m_taps[0]!=first){m_taps[0]=first;m_taps[1]=second;changed=true;}float front=((1.0f-(float)fabs(y)*(1.0f/90.0f))*((float)fabs(x)*(1.0f/90.0f)-1.0f)+1.0f)*0.5f;if(front<0.25f)front=0.25f;else if(front>0.75f)front=0.75f;if(blend<0.5f)front=(front-0.5f)*blend*2.0f+0.5f;front=(0.75f-front)*2.0f;if(force||m_volume!=volume||m_gains[0]!=gains[0]||m_gains[1]!=gains[1]||m_front!=front){m_volume=volume;m_gains[0]=gains[0];m_gains[1]=gains[1];m_front=front;m_rear=1.0f-front;changed=true;}if(changed)UpdateVoices(crossfade);}
+00c71270	+ void CSalRenderHrtfSSE2::SetPosition(float fAzimuth, float fElevation, float fBlend, float fGain, const float* pMacroFXGain, bool bNew, bool bForce)
+00c71270	+     const FirFilter* pLeft;
+00c71270	+     const FirFilter* pRight;
+00c71270	+     bool bChanged = false;
+00c71270	+     filter3dGetFilterPair(g_pSal->GetSWOutputConfig(), fAzimuth, fElevation, &pLeft, &pRight);
+00c71270	+     if (bForce || m_pFilterLeft != pLeft) {
+00c71270	+         m_pFilterLeft = pLeft;
+00c71270	+         m_pFilterRight = pRight;
+00c71270	+         bChanged = true;
+00c71270	+     float fFront = ((1.0f - (float)fabs(fElevation) * (1.0f / 90.0f)) * ((float)fabs(fAzimuth) * (1.0f / 90.0f) - 1.0f) + 1.0f) * 0.5f;
+00c71270	+     if (fFront < 0.25f)
+00c71270	+         fFront = 0.25f;
+00c71270	+     else if (fFront > 0.75f)
+00c71270	+         fFront = 0.75f;
+00c71270	+     if (fBlend < 0.5f)
+00c71270	+         fFront = (fFront - 0.5f) * fBlend * 2.0f + 0.5f;
+00c71270	+     fFront = (0.75f - fFront) * 2.0f;
+00c71270	+     if (bForce || m_fGain != fGain || m_fMacroFXGain[0] != pMacroFXGain[0] || m_fMacroFXGain[1] != pMacroFXGain[1] || m_fGainFront != fFront) {
+00c71270	+         m_fGain = fGain;
+00c71270	+         m_fMacroFXGain[0] = pMacroFXGain[0];
+00c71270	+         m_fMacroFXGain[1] = pMacroFXGain[1];
+00c71270	+         m_fGainFront = fFront;
+00c71270	+         m_fGainRear = 1.0f - fFront;
+00c71270	+         bChanged = true;
+00c71270	+     if (bChanged)
+00c71270	+         UpdateFilters(bNew);
+00c71400	- // CVtable_012bede0::`scalar deleting destructor'(unsigned int flags) -- compiler-generated: the destructor (0x00C70BB0), then the library's CCodaObjectBase::operator delete (0x00C3C370) when bit 0 of the flags is set; returns `this`
+00c71400	- // Leaf: ??_GCVtable_012bede0@@UAEPAXI@Z
+00c71400	- // Retail: Fable.exe (TLC, VC7.1) function @ 0x00C71400, 28 bytes (+ int3 padding), thiscall `ret 4`.
+00c71400	- // Identity (sweep1, 2026-10-25; FINDINGS chunk 444 "engine_api CLandscapeBackgroundPatch 0xC70A30/0xC71400/0xC70120/0xC70B00
+00c71400	- //   are the voice effects' dtors/ctors"):
+00c71400	- //   - slot 0 of the mixer voice-effect vtable 0x012BEDE0 (agent444's CVtable_012bede0: the landed 0x00C71120 UpdateVoices is
+00c71400	- //     slot 1 of the same table), stored by the landed constructor 0x00C70B00 (called once, from 0x00C55393);
+00c71400	- //   - it calls the destructor 0x00C70BB0 (the vtable store, then a tail jump to the CVtable_012beda4 destructor
+00c71400	- //     0x00C6E630) and frees through 0x00C3C370, the libpk root's class operator delete: CVtable_012beda4 derives from
+00c71400	- //     the CCodaObjectBase root (vtable 0x012B5868).
+00c71400	- //   The CLandscapeBackgroundPatch vector deleting destructor (catalog engine_api.tsv) is a propagated label over a
+00c71400	- //   `T::VecDel` placeholder; the class is named after its vtable (no-RTTI module), as the landed siblings are.
+00c71400	- // Shape: the compiler-generated `??_G`; the vtable (and so `??_G`) is emitted by the out-of-line factory below, the
+00c71400	- //   destructor stays an out-of-line call.
+00c71400	- // NF444 binder: the base is the shared engine/CSalRender.h (was a local CCodaObjectBase + CVtable_012beda4 model); this row keeps its own
+00c71400	- //   symbol and no longer references ??0CVtable_012beda4@@QAE@XZ. Fidelity: scaffolding, not retail: the TU-local reference class below
+00c71400	- //   compiles the inline constructor (CSalRender is abstract, so nothing is instantiated), which emits the vtable and this ??_G.
+00c71400	+ // CSalRenderHrtfSSE2::`scalar deleting destructor'(unsigned int) -- run the destructor, then operator delete when bit 0 of the flags is set
+00c71400	+ // Leaf: ??_GCSalRenderHrtfSSE2@@UAEPAXI@Z
+00c71400	+ // Flags: /O2 /Oy /W3 /Ob1
+00c71400	+ // Retail: Fable.exe (TLC, VC7.1) @ 0x00C71400, 30 bytes; slot 0 of the class table 0x012BEDE0.
+00c71400	+ // Option S: thin row of the constructor's unit 0x00C70B00, which writes the class table and with it this function; compiler-generated, no code of its own.
+00c71400	- class CVtable_012bede0 : public CSalRender {     // vtable 0x012BEDE0
+00c71400	-     CVtable_012bede0() { }                             // out of line at 0x00C70B00 in retail
+00c71400	- namespace {
+00c71400	- class CVtable_012bede0Reference : public CVtable_012bede0 {
+00c71400	-     CVtable_012bede0Reference();
+00c71400	- // Out of class, so VC7.1 compiles it although nothing calls it.
+00c71400	- CVtable_012bede0Reference::CVtable_012bede0Reference()
+00c72e00	- struct CAudioMaster {
+00c72e00	-     unsigned char  _pad00[0x54];
+00c72e00	-     long           PendingUpdate;                        // +0x54
+00c72e00	- extern CAudioMaster* g_pAudioMaster;                     // 0x0143BC2C
+00c72e00	-     if (flags || g_pAudioMaster->PendingUpdate) {
+00c72e00	+     if (flags || g_pSal->GetUpdate()) {
+01216180	+ // Leaf: ?CreateRenderer@CSalSw3DVoice@@AAEPAVCSalRender@@W4CHRTFMODE@@@Z
+01216180	+ // Flags: /O2 /Oy /W3 /EHsc
+0121618b	+ // Leaf: ?CreateRenderer@CSalSw3DVoice@@AAEPAVCSalRender@@W4CHRTFMODE@@@Z
+0121618b	+ // Flags: /O2 /Oy /W3 /EHsc
+01216196	+ // Leaf: ?CreateRenderer@CSalSw3DVoice@@AAEPAVCSalRender@@W4CHRTFMODE@@@Z
+01216196	+ // Flags: /O2 /Oy /W3 /EHsc
+012161a1	+ // Leaf: ?CreateRenderer@CSalSw3DVoice@@AAEPAVCSalRender@@W4CHRTFMODE@@@Z
+012161a1	+ // Flags: /O2 /Oy /W3 /EHsc
+012161ac	+ // Leaf: ?CreateRenderer@CSalSw3DVoice@@AAEPAVCSalRender@@W4CHRTFMODE@@@Z
+012161ac	+ // Flags: /O2 /Oy /W3 /EHsc
+012161b7	+ // Leaf: ?CreateRenderer@CSalSw3DVoice@@AAEPAVCSalRender@@W4CHRTFMODE@@@Z
+012161b7	+ // Flags: /O2 /Oy /W3 /EHsc
+012161c2	+ // Leaf: ?CreateRenderer@CSalSw3DVoice@@AAEPAVCSalRender@@W4CHRTFMODE@@@Z
+012161c2	+ // Flags: /O2 /Oy /W3 /EHsc
+012161cd	+ // Leaf: ?CreateRenderer@CSalSw3DVoice@@AAEPAVCSalRender@@W4CHRTFMODE@@@Z
+012161cd	+ // Flags: /O2 /Oy /W3 /EHsc
+CSalPlatform.h	(header) see README
+CSalRenderHrtfMMX.h	(header) see README
+CSalRenderHrtfSSE2.h	(header) see README
