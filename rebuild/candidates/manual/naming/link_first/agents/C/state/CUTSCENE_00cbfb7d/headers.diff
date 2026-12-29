@@ -1,0 +1,114 @@
+--- a/rebuild/include/fable_string.h
++++ b/rebuild/include/fable_string.h
+@@ -833,11 +833,21 @@
+     // where the plain inline body is called out of line once the function's inline budget is spent.
+     FABLE_FORCEINLINE
+ #endif
++#ifdef FABLE_RETAIL_CCHARSTRING_EQ_ORIGINAL_IFELSE
++    // Opt-in (row 0x00CBFB7D RunCutsceneMacro): FableWin 0x018D4500 ??8CCharString@@QBE_NABV0@@Z in its own order: equal pointers -> true, a jump
++    // over the else arm, both pointers set -> the CBasicString compare, one `return false` at the end. Same result as the default text.
++    bool operator==(const CCharString& other) const {
++        if(PStringData==other.PStringData) return true;
++        else if(PStringData&&other.PStringData) return PStringData->Data==other.PStringData->Data;
++        return false;
++    }
++#else
+     bool operator==(const CCharString& other) const {
+         if(PStringData==other.PStringData)return true;
+         if(!PStringData||!other.PStringData)return false;
+         return PStringData->Data==other.PStringData->Data;
+     }
++#endif
+ #ifdef FABLE_RETAIL_PROCESS_COMMAND_LINE_PASS29
+     bool operator!=(char) const;
+ #endif
+--- a/rebuild/include/engine/CRGBFloatColour.h
++++ b/rebuild/include/engine/CRGBFloatColour.h
+@@ -85,6 +85,13 @@
+     float GetB() const { return B; }
+     float GetA() const { return A; }
+ #endif
++#ifdef FABLE_RETAIL_CRGBFLOATCOLOUR_SETCHANNEL
++    // Opt-in (row 0x00CBFB7D RunCutsceneMacro, TintScreenTo): FableWin.pdb ?SetR / ?SetG / ?SetB / ?SetA@CRGBFloatColour@@QAEXM@Z = one member store.
++    void SetR(float r) { R = r; }
++    void SetG(float g) { G = g; }
++    void SetB(float b) { B = b; }
++    void SetA(float a) { A = a; }
++#endif
+     // ??0CRGBFloatColour@@QAE@ABVCRGBColour@@@Z (inline; chunk 723c, RenderSingleSprite 0x00BC04F0): each byte channel times
+     // 1/255 (the float pool 0x01231724), R, G, B, A in member order.
+ #if defined(FABLE_RETAIL_PASS22_RGBFLOAT_ORIGINAL_BYTE_DIVISION) || defined(FABLE_RETAIL_PASS22_RGBFLOAT_NATIVE_BYTE_DIVISION)
+--- a/rebuild/include/engine/CRGBColour.h
++++ b/rebuild/include/engine/CRGBColour.h
+@@ -68,6 +68,14 @@
+     // 18 instructions / 44 bytes at /Od = the four-channel constructor forwarding to ?Initialise@CRGBColour@@QAEXEEEE@Z (19i/48b),
+     // like the three-channel constructor below; the member-store body is 20i/51b. Same release bytes, one more inline layer.
+     CRGBColour(unsigned char r,unsigned char g,unsigned char b,unsigned char a) { Initialise(r,g,b,a); }
++#elif defined(FABLE_RETAIL_CRGBCOLOUR_CTOR_FORCEINLINE_INITIALISE)
++    // Opt-in (row 0x00CBFB7D RunCutsceneMacro): the FableWin text of ??0CRGBColour@@QAE@EEEE@Z (0x018BCBE0: the four arguments passed on to
++    // ?Initialise@CRGBColour@@QAEXEEEE@Z 0x018A0C60), both layers forced as FABLE_RETAIL_CRGBCOLOUR_CTOR_FORCEINLINE forces the flat text: retail
++    // has no out-of-line copy of either and stores R, G, B, A in place at all six sites of that 74 KB function.
++    FABLE_FORCEINLINE CRGBColour(unsigned char r,unsigned char g,unsigned char b,unsigned char a) { Initialise(r,g,b,a); }
++#ifndef FABLE_RETAIL_CRGBCOLOUR
++    FABLE_FORCEINLINE void Initialise(unsigned char r,unsigned char g,unsigned char b,unsigned char a) { R=r; G=g; B=b; A=a; }
++#endif
+ #elif defined(FABLE_RETAIL_CRGBCOLOUR_FORCEINLINE_CTOR4)
+     // Opt-in (wfE3, 2026-11-15, row 0x00F1EED0 PlayWave): retail never calls ??0CRGBColour@@QAE@EEEE@Z out of line (no binding in
+     // rebuild/oracles/reloc_bindings.tsv) and expands it at 0x00F21108 where c2's plain-inline score is 888 (f 0.0024): always inline.
+@@ -120,6 +128,10 @@
+     // __forceinline user copy ctor".
+     FABLE_FORCEINLINE CRGBColour(const CRGBColour& colour) { R=colour.R; G=colour.G; B=colour.B; A=colour.A; }
+ #else
++#ifdef FABLE_RETAIL_CRGBCOLOUR_CTOR_FORCEINLINE_INITIALISE
++    // (same opt-in) FableWin 0x018BC5B0 ??0CRGBColour@@QAE@ABV0@@Z also passes the four channels to Initialise; retail copies in place, R G B then A.
++    FABLE_FORCEINLINE CRGBColour(const CRGBColour& colour) { Initialise(colour.R,colour.G,colour.B,colour.A); }
++#else
+ #ifdef FABLE_RETAIL_CRGBCOLOUR_CTOR_FORCEINLINE
+     // (same opt-in) the copy constructor: retail copies a by-value CRGBColour byte by byte in place, R G B then A
+     // (0x00CD0C57..0x00CD0C6D, FadeScreenOut's argument).
+@@ -127,6 +139,7 @@
+ #endif
+     CRGBColour(const CRGBColour& colour) { R=colour.R; G=colour.G; B=colour.B; A=colour.A; }
+ #endif
++#endif
+ #ifdef FABLE_RETAIL_CRGBCOLOUR_GETASINT
+     // Opt-in (chunk 2032, row 0x00BA6FF0): FableWin.pdb ?GetAsInt@CRGBColour@@QBEKXZ (no Ego_r.pdb or Fable.exe copy): the packed dword
+     // read in place (0x00BA7732 `mov edx,[esp+18h] ; push edx` hands the silhouette colour to DrawAlphaBoundingBox's unsigned long).
+--- a/rebuild/include/engine/GFAngles.h
++++ b/rebuild/include/engine/GFAngles.h
+@@ -12,7 +12,13 @@
+ {
+ #if defined(_MSC_VER) && _MSC_VER == 1310 && defined(_M_IX86) && !defined(FABLE_PORTABLE)
+     // VC7.1 keeps this cast on the x87 stack and multiplies from the original float literal.
++#ifdef FABLE_RETAIL_GFARCTAN_ORIGINAL_DIVISION
++    // Opt-in (row 0x00CBFB7D): FableWin 0x024CF4E0 divides the narrowed arc tangent by two pi (the promoted float constant); VC7.1 turns the
++    // division into the same multiplication by the reciprocal.
++    return (float)atan(value) / 6.2831855f;
++#else
+     return (float)atan(value) * 0.15915494f;
++#endif
+ #else
+     // Preserve x87 precision through the multiply on targets which round an intermediate float.
+     return (float)(atan(value) * 0.15915494f);
+--- a/rebuild/include/engine/CVectorMap.h
++++ b/rebuild/include/engine/CVectorMap.h
+@@ -28,6 +28,9 @@
+ #if defined(FABLE_RETAIL_CVECTORMAP_INLINE_LOWERBOUND) || defined(FABLE_RETAIL_CVECTORMAP_ORIGINAL_FIND)
+     // chunk 849 (row 0x00501450): the key/key overload, the second of the two the Codex pass 13 TPI read gives CKeyPairCompareLess; the
+     // inline LowerBound below compares through it.
++#ifdef FABLE_RETAIL_CKEYPAIRCOMPARELESS_KEY_FORCEINLINE
++    FABLE_FORCEINLINE
++#endif
+     bool operator()(const K& a,const K& b) const { return a<b; }
+ #endif
+ };
+@@ -126,6 +129,9 @@
+         return last;
+     }
+ #else
++#ifdef FABLE_RETAIL_CVECTORMAP_FORCEINLINE_MUTABLE_FIND
++    FABLE_FORCEINLINE
++#endif
+     iterator Find(const K& key) {
+         iterator i=LowerBound(key);
+ #ifdef FABLE_RETAIL_CVECTORMAP_ORIGINAL_FIND
