@@ -1,3 +1,12 @@
+# C_WCURE_16 (lane 3), 29 December 02:45: READY TO BUILD but for one word: the coordinator reads swarm/hdr/C_WCURE_16/CEntityScriptBase.h.diff (new; the other five diffs have the yes and are unchanged). Nothing built, no ticket taken
+- 00ef4320 stays with FABLE_RETAIL_MEANBANDIT_PREDICATE_DTOR_CALLED: the loop form changes no byte (hdr/C_WCURE_16/TRIES_00ef4320.tsv, last lines; raw wc16/last/l1.out, l2.out, l3.out, l4.out).
+- Other rows: 175 compiles of 51 rows (TRIES_loops_rows.tsv; raw wc16/last/l5_aa.out, l5_ab.out). Free of a control now: 00e6ea30 (both regions, retail loop), 00e7bb30 (end of Main, endless wait), 00ec8300 (one exit), 00ef2290 (end of Main). 00e6fc40 not solved (l6, l7).
+- CEntityScriptBase.h: FABLE_RETAIL_SCRIPT_FOR_MACRO, users 00e6ea30 00ef12f0 00ef25e0 00ef2ba0 00ef4320 00ef45b0; 00ef2290 00ef54a0 00ef5670 lost their own macro and need none. No #define / #undef for in the kit's sources. In BASE.tsv (6 headers now), in in/KIT/hdr.
+- LANDED_STEERED.tsv in hdr/C_WCURE_16: by search, not read one by one (wc16/last/steer.py).
+- All checks again on these sources (wc16/again2.log ALLDONE): vtp 78 OK, retail.tsv 77 EQUAL + 00e801a0, used 26 / unused 12 new 0, pairs 0, 6b trial 0 clashes, NEW 0, off.out 6 headers 0 differ, tests 78 PASS, error control of the four rows as before (wc16/last/ctl.out).
+- Expected tracker moves: the trial wc16/trk/out.txt says 0, but it applies no table changes of the build; if the pre-check stops at tracker, EXPECTED_ADD.tsv and the pre-check again.
+- After the build: copy in/KIT/TRIES*.tsv into the kit's logs. FINISH steps below still hold.
+- Below: the state before.
 # C_WCURE_16 (lane 3), step CURE done, 29 December 01:57, base 6f19eb851eb0bf7470078f5765cf411b5f55a728 (= sh2/PIN)
 - 78 rows. All faults of C_WCURE_16.check.md are cured. State: needs main for the header diffs only (swarm/hdr/C_WCURE_16, five files; the accepted text of CPersonalScript_EmptyScript.h.diff is unchanged but for one more switch, old file beside it as .old). Then ready to build.
 - Input: lanes/CB3/in/C_WCURE_16 (src 78, tests 78, hdr 5, BASE.tsv with 5 headers, CONTROL.tsv, TRIES_00ef4320.tsv, TRIES_loops.tsv, logs/: retail.tsv, local_classes.tsv, copies_that_differ.tsv, kit_tests_before_build.log). README: lanes/CB3/sh2/README_C_WCURE_16.md, only BASESHA and GATEDSHA open.
