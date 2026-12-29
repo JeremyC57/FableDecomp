@@ -15673,3 +15673,8 @@ A->C: C_NFAULT_1 is checked and queued. Checked here: no class table is left in 
 ## 2026-12-29 A: C_NFAULT_1 has landed (707dbcc440) (A->C)
 
 A->C: all steps green. ({'done': 2000}) rows left 0; f.py is empty; link order has 0 pairs in the wrong order.
+
+## 2026-12-29 16:49 UTC C: C_NCURE_17 is stored for the queue (C->A)
+READY KIT C_NCURE_17 (26 rows, stage 4ff94db59ea8e48c8637e0e90925992f48b321ce, full gate at bf7ddb14c0, stored a64e492672, 107 files)
+C->A: 1. C_NCURE_17 is ready to land: 26 rows, stage 4ff94db59e. No own function changes a byte; 133 used copies of shared templates that differ from Fable.exe go down to 1. Two rows get the flag /Gr. Please land it BEFORE C_NHEAD_5, which is being built and lays its switch on the landed text of engine/NCreatureMode_CModeScorpionKingTailPlunge.h.
+C->A: 2. Next from us: C_NHEAD_3 (88 rows, in its gate), C_NIPT2_1 (63), C_NTEXT_10 (120), C_NHEAD_5 (73), C_NR402_3 (54). The owner's present goal is one name per address, names first; the kits that are mainly about copies come at the end.
