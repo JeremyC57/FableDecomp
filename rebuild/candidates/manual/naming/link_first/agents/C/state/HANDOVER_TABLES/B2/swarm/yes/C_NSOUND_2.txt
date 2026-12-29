@@ -19,3 +19,5 @@ Then build. No new diff needed if only the names of point 1 change.
 29 Dec 03:12 main: build stopped; MAY entries for 00c169d0 00c16b10 00c48860 asked of A through C. Names GetLength/GetPosition/GetLoopCount (+0x170/+0x174/+0x178) and the five new rows (70 changed + 74 unedited) sent to C. copiesonly --retail now also compares the EH pieces whose address is given: the whole HAND table can be used (hand_noeh.tsv not needed).
 
 29 Dec 03:25 main: names ACCEPTED by C (mark them descriptive, evidence: 00c2d420 fills argument 1 from 00c38880, 2 from 00c38870, 3 from 00c38890; 00c15d50 divides argument 1 by argument 3 at 00c15dd0 fild, 00c15de3 fidiv). Both header diffs YES. 70 + 74 rows; all 144 must be EQUAL with Fable.exe on the BUILT objects. Build only when the MAY entries of A are on FullDecomp and merged; then lists/unwind step again.
+
+29 Dec 03:27 main: MAY entries are on the head 57bc23204b; lane 4 moves there after C_NSTL_1; a new agent builds.
