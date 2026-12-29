@@ -1,0 +1,7 @@
+symbol	address	reason
+??0PKCWideString@@QAE@ABV0@@Z	01211d52	PLAN5 section 0.4: an unwind row is graded inside its parent object and carries the parent symbol. Parent 0x00C16900.
+??0PKCWideString@@QAE@ABV0@@Z	00c16900	PLAN5 section 0.4: an unwind row is graded inside its parent object and carries the parent symbol. Parent 0x00C16900.
+?AcquireSound@CResourceRegistry@@QAEPAUCSoundResource@@I@Z	01213540	PLAN5 section 0.4: an unwind row is graded inside its parent object and carries the parent symbol. Parent 0x00C2A3D0.
+?AcquireSound@CResourceRegistry@@QAEPAUCSoundResource@@I@Z	00c2a3d0	PLAN5 section 0.4: an unwind row is graded inside its parent object and carries the parent symbol. Parent 0x00C2A3D0.
+?Read@CPKDecompressedStream@@QAEJPAVC16BitSamplePtr@@K@Z	01216430	PLAN5 section 0.4: an unwind row is graded inside its parent object and carries the parent symbol. Parent 0x00C62790.
+?Read@CPKDecompressedStream@@QAEJPAVC16BitSamplePtr@@K@Z	00c62790	PLAN5 section 0.4: an unwind row is graded inside its parent object and carries the parent symbol. Parent 0x00C62790.

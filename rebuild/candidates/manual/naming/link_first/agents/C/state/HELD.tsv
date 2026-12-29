@@ -292,3 +292,4 @@ order	kit	rows	stage	gated_at	gate	folder	needs
 291	C_NR407_1	26	670607eb35	167588e049	KIT_C_NR407_1_GATES_PASS	agents/C/kits/C_NR407_1	nothing
 292	C_NFAULT_1	6	7adbe9aa80	e94ee1c5f8	KIT_C_NFAULT_1_GATES_PASS	agents/C/kits/C_NFAULT_1	nothing
 293	C_NCURE_17	26	4ff94db59e	bf7ddb14c0	KIT_C_NCURE_17_GATES_PASS	agents/C/kits/C_NCURE_17	nothing
+294	C_NHEAD_3	88	c557f5ab90	bf7ddb14c0	KIT_C_NHEAD_3_GATES_PASS	agents/C/kits/C_NHEAD_3	nothing

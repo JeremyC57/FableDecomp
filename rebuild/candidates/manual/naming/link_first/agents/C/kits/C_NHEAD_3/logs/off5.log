@@ -1,0 +1,30 @@
+rebuild/include/engine/CAmbientCube.h 308 readers
+rebuild/include/engine/CEngineCamera.h 136 readers
+rebuild/include/engine/CEngineClothRenderer.h 18 readers
+rebuild/include/engine/CEngineClothSimulationStaticMesh.h 14 readers
+rebuild/include/engine/CEngineInternalPrimitiveBase.h 315 readers
+rebuild/include/engine/CEngineLocalDetailGenerator.h 7 readers
+rebuild/include/engine/CEngineMap.h 104 readers
+rebuild/include/engine/CEnginePrimitiveSimulationInfo.h 35 readers
+rebuild/include/engine/CLandscapeBackgroundPatch.h 203 readers
+rebuild/include/engine/CLandscapeBackgroundTreeNode.h 27 readers
+rebuild/include/engine/CLocalDetailCacheMap.h 35 readers
+rebuild/include/engine/CParticleProgram.h 32 readers
+rebuild/include/engine/CSalMixer.h 191 readers
+rebuild/include/engine/CSalPlatform.h 145 readers
+rebuild/include/engine/CTCWife.h 75 readers
+rebuild/include/engine/CodaProcessingTypes.h 349 readers
+rebuild/include/candidates/landscape_background_lod_compiled.h 1 readers
+rebuild/include/libpk/CAmbientSoundList.h 304 readers
+rebuild/include/libpk/CFloatPair.h 1042 readers
+rebuild/include/libpk/CGridCursorOwners.h 304 readers
+rebuild/include/libpk/CPtrArray.h 1711 readers
+rebuild/include/libpk/CResourceLists.h 304 readers
+rebuild/include/libpk/CResourceRegistry.h 123 readers
+rebuild/include/libpk/CSoundPosition.h 1037 readers
+rebuild/include/libpk/PKCHandleBasedMemoryPool.h 1076 readers
+rows outside the kit: 2915
+equiv rc 0
+sources with another text: 0, tests: 0
+objects the same 0 not 0
+OFF2DONE

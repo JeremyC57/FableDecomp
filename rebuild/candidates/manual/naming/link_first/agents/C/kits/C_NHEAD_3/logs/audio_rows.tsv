@@ -1,0 +1,48 @@
+row	why	kits that hold it
+00c47f10	reads libpk/IAudioStream.h	C_NSOUND_2
+00c62780	kit header	C_NHEAD_3
+00c62790	kit header	C_NHEAD_3
+00c628a0	kit header	C_NHEAD_3
+00c628c0	kit header	C_NHEAD_3
+00c628d0	kit header	C_NHEAD_3
+00c628f0	kit header	C_NHEAD_3
+00c62920	reads libpk/IAudioStream.h	-
+00c62a30	kit header	C_NHEAD_3
+00c73af0	reads libpk/IAudioStream.h	-
+00c73e60	reads libpk/IAudioStream.h	-
+00c73e70	reads libpk/IAudioStream.h	-
+00c73ea0	reads libpk/IAudioStream.h	-
+00c73eb0	reads libpk/IAudioStream.h	-
+00c73ec0	reads libpk/IAudioStream.h	-
+00c73ed0	reads libpk/IAudioStream.h	-
+00c73ee0	reads libpk/IAudioStream.h	-
+00c73ef0	reads libpk/IAudioStream.h	-
+00c73f10	reads libpk/IAudioStream.h	-
+00c73f80	reads libpk/IAudioStream.h	-
+00c885c0	local copy of the classes	C_NSOUND_3
+00c88620	local copy of the classes	-
+00c88640	local copy of the classes	-
+00c886b0	local copy of the classes	-
+00c88740	local copy of the classes	-
+00c88770	local copy of the classes	-
+00c88780	local copy of the classes	C_NSOUND_3
+00c88870	local copy of the classes	C_NSOUND_3
+00c88890	reads libpk/IAudioStream.h	-
+00c888e0	home (stand-in name at HEAD)	C_NMIX_17
+00c888f0	local copy of the classes	C_NMIX_17
+01215910	reads libpk/IAudioStream.h	C_NSOUND_2
+01215918	reads libpk/IAudioStream.h	C_NSOUND_2
+01215920	reads libpk/IAudioStream.h	C_NSOUND_2
+0121592b	reads libpk/IAudioStream.h	C_NSOUND_2
+01216430	kit header	C_NHEAD_3
+01216442	reads libpk/IAudioStream.h	-
+01216762	reads libpk/IAudioStream.h	-
+0121676d	reads libpk/IAudioStream.h	-
+0121677b	reads libpk/IAudioStream.h	-
+01216786	reads libpk/IAudioStream.h	-
+01216794	reads libpk/IAudioStream.h	-
+0121679f	reads libpk/IAudioStream.h	-
+01216840	thin row of such a row	C_NSOUND_3
+01216848	thin row of such a row	C_NSOUND_3
+0121685d	thin row of such a row	C_NSOUND_3
+01216865	thin row of such a row	C_NSOUND_3

@@ -1,0 +1,66 @@
+rebuild/include/engine/CAmbientCube.h 308 readers
+rebuild/include/engine/CEngineInternalPrimitiveBase.h 315 readers
+rebuild/include/engine/CLandscapeBackgroundTreeNode.h 27 readers
+rebuild/include/engine/CLocalDetailCacheMap.h 35 readers
+rebuild/include/engine/CSalMixer.h 191 readers
+rebuild/include/engine/CSalPlatform.h 145 readers
+rebuild/include/engine/CTCWife.h 75 readers
+rebuild/include/engine/CodaProcessingTypes.h 349 readers
+rebuild/include/candidates/landscape_background_lod_compiled.h 1 readers
+rebuild/include/libpk/CAmbientSoundList.h 304 readers
+rebuild/include/libpk/CFloatPair.h 1042 readers
+rebuild/include/libpk/CGridCursorOwners.h 304 readers
+rebuild/include/libpk/CPtrArray.h 1711 readers
+rebuild/include/libpk/CResourceRegistry.h 123 readers
+rebuild/include/libpk/CSoundPosition.h 1037 readers
+rebuild/include/libpk/PKCHandleBasedMemoryPool.h 1076 readers
+rows outside the kit: 2638
+equiv rc 0
+sources with another text: 478, tests: 104
+00c22100 DIFFERS
+    - ('?AllocateHandle@CSoundEventSet@@QAEJPAUCSoundEventManager@@JJ@Z',) 139 ['?Allocate@PKCHandleBasedMemoryPool@@QAEJPAJJ@Z']
+    + ('?AllocateHandle@CSoundEventSet@@QAEJPAUCSoundEventManager@@JJ@Z',) 139 ['?Allocate@PKCHandleBasedMemoryPool@@QAEHPAJJ@Z']
+00c28380 DIFFERS
+    - ('??D?$_Ptrit@PAUCHeader@@@std@@QBEAAPAUCHeader@@XZ',) 3 []
+    - ('??0?$_Ptrit@PAUCHeader@@@std@@QAE@PAPAUCHeader@@@Z',) 11 []
+    - ('??Y?$_Ptrit@PAUCHeader@@@std@@QAEAAV01@H@Z',) 18 []
+    - ('?begin@?$vector@PAUCHeader@@V?$allocator@PAUCHeader@@@std@@@std@@QAE?AV?$_Ptrit@PAUCHeader@@@2@XZ',) 12 []
+    - ('??H?$_Ptrit@PAUCHeader@@@std@@QBE?AV01@H@Z',) 18 []
+    - ('??A?$vector@PAUCHeader@@V?$allocator@PAUCHeader@@@std@@@std@@QAEAAPAUCHeader@@I@Z',) 13 []
+    + ('??D?$_Ptrit@PAVCHeader@PKCHandleBasedMemoryPool@@@std@@QBEAAPAVCHeader@PKCHandleBasedMemoryPool@@XZ',) 3 []
+    + ('??0?$_Ptrit@PAVCHeader@PKCHandleBasedMemoryPool@@@std@@QAE@PAPAVCHeader@PKCHandleBasedMemoryPool@@@Z',) 11 []
+    + ('??Y?$_Ptrit@PAVCHeader@PKCHandleBasedMemoryPool@@@std@@QAEAAV01@H@Z',) 18 []
+    + ('?begin@?$vector@PAVCHeader@PKCHandleBasedMemoryPool@@V?$allocator@PAVCHeader@PKCHandleBasedMemoryPool@@@std@@@std@@QAE?AV?$_Ptrit@PAVCHeader@PKCHandleBasedMemoryPool@@@2@XZ',) 12 []
+    + ('??H?$_Ptrit@PAVCHeader@PKCHandleBasedMemoryPool@@@std@@QBE?AV01@H@Z',) 18 []
+    + ('??A?$vector@PAVCHeader@PKCHandleBasedMemoryPool@@V?$allocator@PAVCHeader@PKCHandleBasedMemoryPool@@@std@@@std@@QAEAAPAVCHeader@PKCHandleBasedMemoryPool@@I@Z',) 13 []
+00c28540 DIFFERS
+    - ('??D?$_Ptrit@PAUCHeader@@@std@@QBEAAPAUCHeader@@XZ',) 3 []
+    - ('??0?$_Ptrit@PAUCHeader@@@std@@QAE@PAPAUCHeader@@@Z',) 11 []
+    - ('??Y?$_Ptrit@PAUCHeader@@@std@@QAEAAV01@H@Z',) 18 []
+    - ('?begin@?$vector@PAUCHeader@@V?$allocator@PAUCHeader@@@std@@@std@@QAE?AV?$_Ptrit@PAUCHeader@@@2@XZ',) 12 []
+    - ('??H?$_Ptrit@PAUCHeader@@@std@@QBE?AV01@H@Z',) 18 []
+    - ('??A?$vector@PAUCHeader@@V?$allocator@PAUCHeader@@@std@@@std@@QAEAAPAUCHeader@@I@Z',) 13 []
+    + ('??D?$_Ptrit@PAVCHeader@PKCHandleBasedMemoryPool@@@std@@QBEAAPAVCHeader@PKCHandleBasedMemoryPool@@XZ',) 3 []
+    + ('??0?$_Ptrit@PAVCHeader@PKCHandleBasedMemoryPool@@@std@@QAE@PAPAVCHeader@PKCHandleBasedMemoryPool@@@Z',) 11 []
+    + ('??Y?$_Ptrit@PAVCHeader@PKCHandleBasedMemoryPool@@@std@@QAEAAV01@H@Z',) 18 []
+    + ('?begin@?$vector@PAVCHeader@PKCHandleBasedMemoryPool@@V?$allocator@PAVCHeader@PKCHandleBasedMemoryPool@@@std@@@std@@QAE?AV?$_Ptrit@PAVCHeader@PKCHandleBasedMemoryPool@@@2@XZ',) 12 []
+    + ('??H?$_Ptrit@PAVCHeader@PKCHandleBasedMemoryPool@@@std@@QBE?AV01@H@Z',) 18 []
+    + ('??A?$vector@PAVCHeader@PKCHandleBasedMemoryPool@@V?$allocator@PAVCHeader@PKCHandleBasedMemoryPool@@@std@@@std@@QAEAAPAVCHeader@PKCHandleBasedMemoryPool@@I@Z',) 13 []
+00c28560 DIFFERS
+    - ('??D?$_Ptrit@PAUCHeader@@@std@@QBEAAPAUCHeader@@XZ',) 3 []
+    - ('??0?$_Ptrit@PAUCHeader@@@std@@QAE@PAPAUCHeader@@@Z',) 11 []
+    - ('??Y?$_Ptrit@PAUCHeader@@@std@@QAEAAV01@H@Z',) 18 []
+    - ('?begin@?$vector@PAUCHeader@@V?$allocator@PAUCHeader@@@std@@@std@@QAE?AV?$_Ptrit@PAUCHeader@@@2@XZ',) 12 []
+    - ('??H?$_Ptrit@PAUCHeader@@@std@@QBE?AV01@H@Z',) 18 []
+    - ('??A?$vector@PAUCHeader@@V?$allocator@PAUCHeader@@@std@@@std@@QAEAAPAUCHeader@@I@Z',) 13 []
+    + ('??D?$_Ptrit@PAVCHeader@PKCHandleBasedMemoryPool@@@std@@QBEAAPAVCHeader@PKCHandleBasedMemoryPool@@XZ',) 3 []
+    + ('??0?$_Ptrit@PAVCHeader@PKCHandleBasedMemoryPool@@@std@@QAE@PAPAVCHeader@PKCHandleBasedMemoryPool@@@Z',) 11 []
+    + ('??Y?$_Ptrit@PAVCHeader@PKCHandleBasedMemoryPool@@@std@@QAEAAV01@H@Z',) 18 []
+    + ('?begin@?$vector@PAVCHeader@PKCHandleBasedMemoryPool@@V?$allocator@PAVCHeader@PKCHandleBasedMemoryPool@@@std@@@std@@QAE?AV?$_Ptrit@PAVCHeader@PKCHandleBasedMemoryPool@@@2@XZ',) 12 []
+    + ('??H?$_Ptrit@PAVCHeader@PKCHandleBasedMemoryPool@@@std@@QBE?AV01@H@Z',) 18 []
+    + ('??A?$vector@PAVCHeader@PKCHandleBasedMemoryPool@@V?$allocator@PAVCHeader@PKCHandleBasedMemoryPool@@@std@@@std@@QAEAAPAVCHeader@PKCHandleBasedMemoryPool@@I@Z',) 13 []
+01212b26 DIFFERS
+    - ('?AllocateHandle@CSoundEventSet@@QAEJPAUCSoundEventManager@@JJ@Z',) 139 ['?Allocate@PKCHandleBasedMemoryPool@@QAEJPAJJ@Z']
+    + ('?AllocateHandle@CSoundEventSet@@QAEJPAUCSoundEventManager@@JJ@Z',) 139 ['?Allocate@PKCHandleBasedMemoryPool@@QAEHPAJJ@Z']
+objects the same 473 not 5
+OFF2DONE

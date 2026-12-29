@@ -1,0 +1,6 @@
+00c27ef0	EQUAL	81 bytes in 1 sections, all targets proven
+00c28050	EQUAL	47 bytes in 1 sections, all targets proven
+00c28080	EQUAL	85 bytes in 1 sections, all targets proven
+00c286f0	EQUAL	231 bytes in 1 sections, all targets proven
+00c28a80	DIFFERS	?InternalAllocateHandle@PKCHandleBasedMemoryPool@@AAEJXZ: byte 44 is 8b, Fable.exe has 8d at 00c28ac4
+RETAIL rows 5 {'EQUAL': 4, 'DIFFERS': 1}

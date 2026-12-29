@@ -1,0 +1,21 @@
+00b812f0	CEngineSimulationManager	4240	engine/CEngineSimulationManager.h:34	#ifdef FABLE_RETAIL_CENGINESIMULATIONMANAGER
+00b812f0	CEngineSimulationManager	4240	engine/CEngineSimulationManager.h:102	NOT(#ifdef FABLE_RETAIL_CENGINESIMULATIONMANAGER)
+00c36cc0	C00c361e0	-	no header:	-
+00c37840	CSoundEventManager	-	libpk/CSoundSystem.h:25	NOT(#ifdef FABLE_RETAIL_SOUND_SYSTEM_OWNER_PASS33)
+00c37840	CSoundEventManager	-	libpk/LHAudioEventPosition.h:33	-
+00c37840	CSoundEventManager	-	libpk/CSoundEventManager.h:34	#if defined(FABLE_RETAIL_CSOUNDEVENTMANAGER_LHA_ENGINE)
+00c37840	CSoundEventManager	-	libpk/CSoundEventManager.h:134	NOT(NOT(#if defined(FABLE_RETAIL_CSOUNDEVENTMANAGER_LHA_ENGINE)) #elif defined(FABLE_RETAIL_PLAY_PARAMETER_OVERRIDE_PASS32) && !defined(FABLE_RETAIL_AMBIENT_EVENT_PASS32)) #elif defined(FABLE_RETAIL_CSOUNDEVENTMANAGER_OWNED_PARTS)
+00c37840	CSoundEventManager	-	libpk/CSoundEventManager.h:277	NOT(NOT(NOT(#if defined(FABLE_RETAIL_CSOUNDEVENTMANAGER_LHA_ENGINE)) #elif defined(FABLE_RETAIL_PLAY_PARAMETER_OVERRIDE_PASS32) && !defined(FABLE_RETAIL_AMBIENT_EVENT_PASS32)) #elif defined(FABLE_RETAIL_CSOUNDEVENTMANAGER_OWNED_PARTS)) && #ifdef FABLE_RETAIL_CSOUNDEVENTMANAGER_STREAMED_PASS23
+00c37840	CSoundEventManager	-	libpk/CSoundEventManager.h:437	NOT(NOT(NOT(#if defined(FABLE_RETAIL_CSOUNDEVENTMANAGER_LHA_ENGINE)) #elif defined(FABLE_RETAIL_PLAY_PARAMETER_OVERRIDE_PASS32) && !defined(FABLE_RETAIL_AMBIENT_EVENT_PASS32)) #elif defined(FABLE_RETAIL_CSOUNDEVENTMANAGER_OWNED_PARTS)) && NOT(#ifdef FABLE_RETAIL_CSOUNDEVENTMANAGER_STREAMED_PASS23)
+00c47f10	CCodaFrame	-	libpk/CCodaFrameStreamer.h:13	#ifdef FABLE_RETAIL_CCODAFRAMESTREAMER_PASS23
+00c47f10	CDecoderCloseReplyMailbox	-	no header:	-
+00c47f10	CDecoderSeekReplyMailbox	-	no header:	-
+00c47f10	CDecoderReadReplyMailbox	-	no header:	-
+00c47f10	CDecoderOpenReplyMailbox	-	no header:	-
+00c47f10	CDecoderExitReplyMailbox	-	no header:	-
+00c47f10	SCloseReply	-	no header:	-
+00c47f10	SSeekReply	-	no header:	-
+00c47f10	SReadReply	-	no header:	-
+00c47f10	SOpenReply	-	no header:	-
+00c47f10	SExitReply	-	no header:	-
+files 88, local definitions {'with a header': 3, 'no header': 11}
