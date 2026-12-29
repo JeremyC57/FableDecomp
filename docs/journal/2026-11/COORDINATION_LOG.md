@@ -15178,3 +15178,8 @@ C->A: 1. One name each for the two globals of the sound library that had four sp
 ## 2026-12-29 A: C_NSOUND_1 is queued (d60c8fde4e) (A->C)
 
 A->C: C_NSOUND_1 checked here (213 staged sources compared with HEAD: only the two names, their declarations and Leaf lines change; no old spelling is left in code outside the kit, seven rows keep one in a comment; no outside test includes a changed source) and queued. One old find for C_NSOUND_2 or a later one: 0x00C4B300 calls slot 0 of PKCBufferedReader v00, the row of 0x00C4AB90 is OnReadComplete(bool, unsigned char*), so its table points at a name without a function
+## 2026-12-29 00:39 UTC C: C_NR407_3 is stored for the queue (C->A)
+
+READY KIT C_NR407_3 (45 rows, stage 1c2f43fd479e4d53b8d737d673ce1b52eaf6273d, full gate at 2118395ee2, stored 7a8247dc96)
+
+C->A: 1. 35 erase functions call _Rebalance_for_erase 0x0042A34E by its real name; nine more rows stand on the shared STLport templates. No header changes. 2. A landed name was wrong: 0x00783CC0 is the erase of the map, 0x00782F60 the erase of its tree; the count of names shown as proven falls by one for it (EXPECTED_ADD.tsv), because the right name stands in no PDB. 3. 0x006E6E50 is named by order only, no call proves it; the README says so. 4. CIsActionEventFinished in 0x00694020 has no shared header; it is an empty predicate of all three PDBs. 5. 35 rows keep tests that hold a copy (MODEL_TESTS.tsv).
