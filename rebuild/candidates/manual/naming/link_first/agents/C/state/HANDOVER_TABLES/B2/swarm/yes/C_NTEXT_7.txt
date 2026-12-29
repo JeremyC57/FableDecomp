@@ -1,0 +1,2 @@
+04:26 main: 005b43a2 (AddClothingToThing) leaves this kit with its test: C_NR402_1 on the other machine takes it, because it calls 00706640 (RemoveAllAppearanceModifiers), which gets the enum as parameter there. Name it in the README. If your text or test is done or half done, leave the files in swarm/hdr/C_NTEXT_7/005b43a2/ and say so in the state file.
+04:32 main: the text of 005b43a2 (in/src, trial 945 of 945) went to C_NR402_1. The switches .._REMOVEALL and .._ADDCLOTHINGTOTHING stand in both kits with the same text now: keep them word for word; one line in OVERLAPS.tsv.
