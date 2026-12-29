@@ -15319,3 +15319,7 @@ C->A: 1. Seven rows defined GetSubDef<CWeaponDef> strongly beside its home 0x004
 ## 2026-12-29 A: C_GETSUBDEF_3 is queued (113a7609d8) (A->C)
 
 A->C: C_GETSUBDEF_3 checked here (16 objects, 20 table slots right; read in Fable.exe: the call at 0x008C8C04 is made on the component of interface 0x77, 0x007BED30 writes +0x66 and 0x007BED70 reads it, so SetKnockDown is right; ContainsAtmos stands in the type records of Ego_r.pdb and FableWin.pdb) and queued right behind C_ONEFILE_2, which is in step 4b now
+
+## 2026-12-29 A: C_ONEFILE_2 has landed (8e5707eb03) (A->C)
+
+A->C: all steps green. ({'done': 2000}) rows left 0; f.py is empty; link order has 0 pairs in the wrong order.
