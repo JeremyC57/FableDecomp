@@ -250105,6 +250105,7 @@ $catalog = @(
         Module = 'NUISystem::CRedefinerList'
         Source = '00/55/NUISystemCRedefinerList_Initialise_005566a0.cpp'
         TestSource = '00/55/NUISystemCRedefinerList_Initialise_005566a0_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /d2inlT39'
         PassPattern = '005566a0_TEST PASS'
     }
     [pscustomobject]@{
@@ -273108,6 +273109,7 @@ $catalog = @(
         Module = 'NUISystem::CTextSlider'
         Source = '00/54/NUISystemCTextSlider_Initialise_00549230.cpp'
         TestSource = '00/54/NUISystemCTextSlider_Initialise_00549230_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /d2inlT39'
         PassPattern = '00549230_TEST PASS'
     }
     [pscustomobject]@{
@@ -316615,6 +316617,7 @@ $catalog = @(
         Module = 'NUISystem::CComponentContainer'
         Source = '00/54/NUISystemCComponentContainer_AddTextLine_00546320.cpp'
         TestSource = '00/54/NUISystemCComponentContainer_AddTextLine_00546320_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /d2inlT55'
         PassPattern = '00546320_TEST PASS'
     }
     [pscustomobject]@{
@@ -373006,6 +373009,7 @@ $catalog = @(
         Module = 'CTCQuickAccessMenu'
         Source = '00/62/CTCQuickAccessMenu_GetItemsListUI_006276f0.cpp'
         TestSource = '00/62/CTCQuickAccessMenu_GetItemsListUI_006276f0_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /d2inlT59'
         PassPattern = '006276f0_TEST PASS'
     }
     [pscustomobject]@{
@@ -377272,6 +377276,7 @@ $catalog = @(
         Module = 'CTCQuickAccessMenu'
         Source = '00/62/CTCQuickAccessMenu_ConstructItemCategoryList_00626e40.cpp'
         TestSource = '00/62/CTCQuickAccessMenu_ConstructItemCategoryList_00626e40_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /d2inlT59'
         PassPattern = '00626e40_TEST PASS'
     }
 

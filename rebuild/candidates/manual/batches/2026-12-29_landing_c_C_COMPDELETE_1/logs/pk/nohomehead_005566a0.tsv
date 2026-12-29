@@ -1,0 +1,7 @@
+??0CCPPointerInfo@@QAE@KP6IXPAX@Z0@Z
+??1CDefPointer@NUISystem@@QAE@XZ
+??C?$CCountedPointer@VCComponent@NUISystem@@@@QBEPAVCComponent@NUISystem@@XZ
+??CCDefPointer@NUISystem@@QBEPAUCRedefinerListDef@1@XZ
+?DecRef@CRefCounted@NUISystem@@QAEXXZ
+?GetRefCount@CRefCounted@NUISystem@@QBEJXZ
+?ReleaseTemporary@CRedefinerListDef@NUISystem@@QAEXXZ

@@ -1,0 +1,2 @@
+SELECTION_CHANGE 00428b10 NODUPLICATES -> ANY NOT STATED (template) ?DeleteData@?$CCountedPointer@VCComponent@NUISystem@@@@SIXPAX@Z
+SELECTION_CHANGE summary: 18 rows measured, 17 unchanged, 1 changed, 0 not measured

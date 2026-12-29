@@ -1,0 +1,16 @@
+orphan check: 12 symbols to census (--symbols)
+orphan check: 33559 landed candidate objects
+orphan check: preprocessor cache 36180 hits, 528 preprocessed, 25 hits repeated in full, 0 differ
+orphan check: symbol cache 33543 hits (3149 of them thin rows read from their unit), 16 compiled ($S/orphan_cache)
+  ?AddHeroAbility@CTCInventoryStats@@QAEXPAVCComponent@NUISystem@@W4EHeroAbility@@AAM@Z: 2 landed objects define or reference it, 2 not cleared
+  ?ConstructItemCategoryList@CTCQuickAccessMenu@@AAEXAAVCWideString@@PAVCList@NUISystem@@AAV?$vector@U?$pair@JJ@std@@V?$allocator@U?$pair@JJ@std@@@2@@std@@PAVCComponent@4@_N@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CreateMenuDesc@CTCInventory@@AAE?AV?$CCountedPointer@VCComponent@NUISystem@@@@ABVCCharString@@@Z: 1 landed objects define or reference it, 1 not cleared
+  ?CreateMenuDesc@CTCInventoryClothing@@AAE?AV?$CCountedPointer@VCComponent@NUISystem@@@@ABVCCharString@@@Z: 1 landed objects define or reference it, 1 not cleared
+  ?CreateMenuDescPC@CTCInventory@@AAE?AV?$CCountedPointer@VCComponent@NUISystem@@@@ABVCCharString@@@Z: 2 landed objects define or reference it, 2 not cleared
+  ?CreateMenuDescPC@CTCInventoryClothing@@AAE?AV?$CCountedPointer@VCComponent@NUISystem@@@@ABVCCharString@@@Z: 1 landed objects define or reference it, 1 not cleared
+  ?DeleteData@?$CCountedPointer@VCComponent@NUISystem@@@@SIXPAX@Z: 110 landed objects define or reference it, 110 not cleared
+  ?GetItemsListUI@CTCQuickAccessMenu@@AAEPAVCComponent@NUISystem@@AAJPAV23@@Z: 2 landed objects define or reference it, 2 not cleared
+  ?Initialise@CTextSlider@NUISystem@@UAEXXZ: 5 landed objects define or reference it, 5 not cleared
+  ?RefreshBuyDescriptionsPC@CTCInventoryTrade@@QAEXPAVCComponent@NUISystem@@@Z: 1 landed objects define or reference it, 1 not cleared
+  ?RefreshDescriptions@CTCInventoryTrade@@QAEXXZ: 2 landed objects define or reference it, 2 not cleared
+  ?RefreshSellDescriptionsPC@CTCInventoryTrade@@QAEXPAVCComponent@NUISystem@@@Z: 1 landed objects define or reference it, 1 not cleared

@@ -1,0 +1,17 @@
+addr       parity           behav  name
+00428b10   MATCH            PASS   DeleteData
+006276f0   RELOCATION_MATCH PASS   GetItemsListUI
+
+WINS: 2
+  00428b10 MATCH _global::?DeleteData@?$CCountedPointer@VCComponent@NUISystem@@@@SIXPAX@Z
+  006276f0 RELOCATION_MATCH CTCQuickAccessMenu::?GetItemsListUI@CTCQuickAccessMenu@@AAEPAVCComponent@NUISystem@@AAJPAV23@@Z
+addr       parity           behav  name
+00549230   RELOCATION_MATCH PASS   Initialise
+
+WINS: 1
+  00549230 RELOCATION_MATCH NUISystem::CTextSlider::?Initialise@CTextSlider@NUISystem@@UAEXXZ
+addr       parity           behav  name
+00626e40   RELOCATION_MATCH PASS   ConstructItemCategoryList
+
+WINS: 1
+  00626e40 RELOCATION_MATCH CTCQuickAccessMenu::?ConstructItemCategoryList@CTCQuickAccessMenu@@AAEXAAVCWideString@@PAVCList@NUISystem@@AAV?$vector@U?$pair@JJ@std@@V?$allocator@U?$pair@JJ@std@@@2@@std@@PAVCComponent@4@_N@Z

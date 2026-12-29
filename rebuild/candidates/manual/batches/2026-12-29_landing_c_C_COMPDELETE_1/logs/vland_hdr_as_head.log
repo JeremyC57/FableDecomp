@@ -1,0 +1,39 @@
+addr       parity           behav  name
+00546320   RELOCATION_MATCH PASS   AddTextLine
+005820e7   RELOCATION_MATCH PASS   CreateMenuDesc
+005ae9de   RELOCATION_MATCH PASS   RefreshBuyDescriptionsPC
+005b3613   RELOCATION_MATCH PASS   CreateMenuDescPC
+005cdd86   RELOCATION_MATCH PASS   CreateExperienceSliders
+
+WINS: 5
+  00546320 RELOCATION_MATCH NUISystem::CComponentContainer::?AddTextLine@CComponentContainer@NUISystem@@UAEXABVCWideString@@VCRGBColour@@KJ@Z
+  005820e7 RELOCATION_MATCH CTCInventory::?CreateMenuDesc@CTCInventory@@AAE?AV?$CCountedPointer@VCComponent@NUISystem@@@@ABVCCharString@@@Z
+  005ae9de RELOCATION_MATCH CTCInventoryTrade::?RefreshBuyDescriptionsPC@CTCInventoryTrade@@QAEXPAVCComponent@NUISystem@@@Z
+  005b3613 RELOCATION_MATCH CTCInventoryClothing::?CreateMenuDescPC@CTCInventoryClothing@@AAE?AV?$CCountedPointer@VCComponent@NUISystem@@@@ABVCCharString@@@Z
+  005cdd86 RELOCATION_MATCH CTCInventoryStats::?CreateExperienceSliders@CTCInventoryStats@@QAE?AV?$vector@PAVCComponent@NUISystem@@V?$allocator@PAVCComponent@NUISystem@@@std@@@std@@PAVCComponent@NUISystem@@J_N@Z
+addr       parity           behav  name
+005566a0   RELOCATION_MATCH PASS   Initialise
+00582673   RELOCATION_MATCH PASS   CreateMenuDescPC
+005aeaee   RELOCATION_MATCH PASS   RefreshSellDescriptionsPC
+005ccf0e   RELOCATION_MATCH PASS   CreateTitle
+005d64dd   RELOCATION_MATCH PASS   AddHeroAbility
+
+WINS: 5
+  005566a0 RELOCATION_MATCH NUISystem::CRedefinerList::?Initialise@CRedefinerList@NUISystem@@UAEXXZ
+  00582673 RELOCATION_MATCH CTCInventory::?CreateMenuDescPC@CTCInventory@@AAE?AV?$CCountedPointer@VCComponent@NUISystem@@@@ABVCCharString@@@Z
+  005aeaee RELOCATION_MATCH CTCInventoryTrade::?RefreshSellDescriptionsPC@CTCInventoryTrade@@QAEXPAVCComponent@NUISystem@@@Z
+  005ccf0e RELOCATION_MATCH CTCInventoryStats::?CreateTitle@CTCInventoryStats@@QAEXABVCWideString@@PAVCComponent@NUISystem@@_N@Z
+  005d64dd RELOCATION_MATCH CTCInventoryStats::?AddHeroAbility@CTCInventoryStats@@QAEXPAVCComponent@NUISystem@@W4EHeroAbility@@AAM@Z
+addr       parity           behav  name
+00558770   RELOCATION_MATCH PASS   Initialise
+005ae6af   RELOCATION_MATCH PASS   RefreshDescriptions
+005b358c   RELOCATION_MATCH PASS   CreateMenuDesc
+005ccffc   RELOCATION_MATCH PASS   CreateTitlePC
+006276f0   RELOCATION_MATCH PASS   GetItemsListUI
+
+WINS: 5
+  00558770 RELOCATION_MATCH NUISystem::CKeyRedefiner::?Initialise@CKeyRedefiner@NUISystem@@UAEXXZ
+  005ae6af RELOCATION_MATCH CTCInventoryTrade::?RefreshDescriptions@CTCInventoryTrade@@QAEXXZ
+  005b358c RELOCATION_MATCH CTCInventoryClothing::?CreateMenuDesc@CTCInventoryClothing@@AAE?AV?$CCountedPointer@VCComponent@NUISystem@@@@ABVCCharString@@@Z
+  005ccffc RELOCATION_MATCH CTCInventoryStats::?CreateTitlePC@CTCInventoryStats@@QAEXABVCWideString@@PAVCComponent@NUISystem@@_N@Z
+  006276f0 RELOCATION_MATCH CTCQuickAccessMenu::?GetItemsListUI@CTCQuickAccessMenu@@AAEPAVCComponent@NUISystem@@AAJPAV23@@Z

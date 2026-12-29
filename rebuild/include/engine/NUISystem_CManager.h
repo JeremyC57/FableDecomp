@@ -44,6 +44,12 @@ public: void ScrollMenu(long);                                                 /
 // ?CreateStaticSliderBidirectional@CManager@NUISystem@@QAEPAVCComponent@2@ABVCWideString@@MABVC2DCoordI@@@Z, out of line at 0x0042819A (landed).
 public: NUISystem::CComponent * CreateStaticSliderBidirectional(const CWideString &,float,const C2DCoordI &);
 #endif
+#ifdef FABLE_RETAIL_CMANAGER_LEVELSLIDER
+// Opt-in (kit C_COMPDELETE_1, row 0x005CDD86 CTCInventoryStats::CreateExperienceSliders): Ego_r.pdb
+// ?CreateLevelSlider@CManager@NUISystem@@QAEPAVCComponent@2@ABVCWideString@@ABVC2DCoordI@@JJABVCRGBColour@@@Z (public), out of line at
+// 0x00427DC9. Declaration only, no layout change.
+public: NUISystem::CComponent * CreateLevelSlider(const CWideString &,const C2DCoordI &,long,long,const CRGBColour &); // 0x00427DC9
+#endif
 #ifdef FABLE_RETAIL_CMANAGER_WORLDINIT
 // Opt-in (chunk 2051, row 0x004A6E30 CWorld::Init): Ego_r.pdb ?SetMeshBank@CManager@NUISystem@@QAEXV?$CCountedPointer@VCMeshDataBank@@@@@Z (0x0041D198, by value),
 // ?SetInputManager@CManager@NUISystem@@QAEXPAVCInputManager@@@Z (inline: 0x004A7685 `mov [eax+20h],edi`) and

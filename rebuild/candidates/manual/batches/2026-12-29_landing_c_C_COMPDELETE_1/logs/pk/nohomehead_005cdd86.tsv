@@ -1,0 +1,11 @@
+??$GetInterface@VCTCHeroExperience@@@CThing@@QAE_NPAPAVCTCHeroExperience@@J@Z
+??$GetInterface@VCTCInventoryExperience@@@CThing@@QAE_NPAPAVCTCInventoryExperience@@J@Z
+??$GetTC@VCTCHeroExperience@@@CThing@@QAEPAVCTCHeroExperience@@J@Z
+??0?$CCountedPointer@VCComponent@NUISystem@@@@QAE@XZ
+??0?$vector@PAVCComponent@NUISystem@@V?$allocator@PAVCComponent@NUISystem@@@std@@@std@@QAE@XZ
+??0C2DCoordI@@QAE@JJ@Z
+??0CCPPointerInfo@@QAE@KP6IXPAX@Z0@Z
+??0CRGBColour@@QAE@EEEE@Z
+??1?$vector@PAVCComponent@NUISystem@@V?$allocator@PAVCComponent@NUISystem@@@std@@@std@@QAE@XZ
+?Get@?$CCountedPointer@VCComponent@NUISystem@@@@QBEPAVCComponent@NUISystem@@XZ
+?Get@CMainGameComponent@@SIPAV1@XZ

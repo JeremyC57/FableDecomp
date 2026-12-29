@@ -1,0 +1,4 @@
+moves 1 expected 1
+
+MOVE	00535ad0	split_fixable	->	agree_pdb	1	?push_back@?$vector@V?$CCountedPointer@VCComponent@NUISystem@@@@V?$allocator@V?$CCountedPointer@VCComponent@NUISystem@@@@@std@@@std@@QAEXABV?$CCountedPointer@VCComponent@NUISystem@@@@@Z
+addresses that gain a spelling outside EXPECTED_MOVES: 0
