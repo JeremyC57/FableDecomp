@@ -499,3 +499,4 @@ Task and rules: `../README.md`. Brief of the two builders: `BRIEF_B2.md`. Sessio
 - 29 Dec 16:55: C_NCURE_17 stored and announced to A. C: standing answer (e) for measured EXPECTED_ADD lines to agree_pdb (RULES.md). C_NTEXT_7: line of 006637d0 allowed. C has a first plan for the remaining names: 2,021 addresses, kits C_ONE_nn of 110 to 150 rows; our share follows.
 - 29 Dec 16:58: C_NHEAD_3 KIT_C_NHEAD_3_GATES_PASS at bf7ddb14c0, sha c557f5ab90, in kits/C_NHEAD_3; C stores it, A lands it. Two of the 15 kits are through.
 - 29 Dec 17:02: C_NHEAD_3 stored (ef130bc974), announced to A; C_NCURE_17 queued by A (66638aaae8).
+- 29 Dec 17:05: C_NCURE_17 LANDED (5ef15245b0). Merged; census moves to d239083901. Lanes stay at 232616bbcf until their present builds are done.
