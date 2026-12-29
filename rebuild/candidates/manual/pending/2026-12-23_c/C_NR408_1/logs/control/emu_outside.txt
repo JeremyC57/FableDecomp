@@ -1,0 +1,6 @@
+$ emu_valid.py 007f3e90.obj 004dbee7 --mut
+004dbee7  73/28  same  89 runs  blocks home 3/3 copy 6/6    ??_G?$CCountedPointer@VCLightningBranch@CTCLightningNode@@@@QAEPAXI@Z
+   mistakes found 12 of 12
+$ emu_valid.py 007f2dc0.obj 004dbee7 --mut
+004dbee7  73/28  same  89 runs  blocks home 3/3 copy 6/6    ??_G?$CCountedPointer@VCLightningBranch@CTCLightningNode@@@@QAEPAXI@Z
+   mistakes found 12 of 12

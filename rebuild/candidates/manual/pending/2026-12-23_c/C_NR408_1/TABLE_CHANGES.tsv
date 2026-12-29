@@ -1,0 +1,31 @@
+action	symbol	target	witness	note
+rewitness	??$__uninitialized_copy@PBVCBlockInfo@CVertexGroupBlockOptimiser@@PAV12@@std@@YIPAVCBlockInfo@CVertexGroupBlockOptimiser@@PBV12@0PAV12@ABU__false_type@0@@Z	00ada7e0	00ad92e0	respell_batch: 0x00AD92E0 still defines this spelling (gate step 3d census, N4_TOOLS1); the line stays
+delete	?Add@CIndexedCharStringArray@@QAEXABVCCharString@@@Z	0098db20	0098b390	respell_batch C_NR408_1: every binder of this spelling is respelt (0098b390)
+delete	?BuildTreeArray@CLTextTreeWalkThrough@@QAEXPAVTreeNode@@@Z	00450747	00450747	respell_batch C_NR408_1: every binder of this spelling is respelt (00450747)
+delete	?CCameraManagerDef_Copy_impl@@YIXPAVCCameraManagerDef@@PAX@Z	0045d505	0045d500	respell_batch C_NR408_1: every binder of this spelling is respelt (0045d500)
+delete	?CDecal_Dtor@@YIXPAUCDecal@@@Z	00af7c10	00af7ca0	respell_batch C_NR408_1: every binder of this spelling is respelt (00af7ca0)
+delete	?CDecal_OpDelete@@YIXPAUCDecal@@@Z	00af8ad0	00af7ca0	respell_batch C_NR408_1: every binder of this spelling is respelt (00af7ca0)
+delete	?Dtor@C3DAnimFileSequenceChunk@@QAEXXZ	00a55420	00aafff0	respell_batch C_NR408_1: every binder of this spelling is respelt (00aafff0)
+delete	?Dtor_004d799a@T@@QAEXXZ	004d799a	004dbee7	respell_batch C_NR408_1: every binder of this spelling is respelt (004dbee7)
+delete	?ScalarDeletingDestructor_004dbee7@T@@QAEPAXI@Z	004dbee7	004dbee7	respell_batch C_NR408_1: every binder of this spelling is respelt (004dbee7)
+delete	?clear@list_T_00b2ebb0@std@@QAEXXZ	00b2ea90	00b2ebb0	respell_batch C_NR408_1: every binder of this spelling is respelt (00b2ebb0)
+delete	?clear@list_T_00b2ec50@std@@QAEXXZ	00b2ea90	00b2ec50	respell_batch C_NR408_1: every binder of this spelling is respelt (00b2ec50)
+rewitness	?g_SSEAvailable@@3_NA	013d2880	00aa0fa0	respell_batch C_NR408_1: the witness is respelt; 2 binders remain
+delete	?g_bResetThingUIDsOnMapLoad@@3_NA	013b8636	00821a80	respell_batch C_NR408_1: every binder of this spelling is respelt (00821a80)
+delete	?g_bResetUIDsOnLoad@@3_NA	013b8636	004caa00	respell_batch C_NR408_1: every binder of this spelling is respelt (004caa00)
+delete	?insert@?$vector@VC3DGroup2@@V?$allocator@VC3DGroup2@@@std@@@std@@QAEXPAVC3DGroup2@@IABV3@@Z	00ae82c0	00ae8540	respell_batch C_NR408_1: every binder of this spelling is respelt (00ae8540)
+delete	?push_back@CC4DVectorArray@@QAEXABVC4DVector@@@Z	0098d820	0098b390	respell_batch C_NR408_1: every binder of this spelling is respelt (0098b390)
+delete	?remove@CIdList@@QAEXABJ@Z	0084ace0	00bbce10	respell_batch C_NR408_1: every binder of this spelling is respelt (00bbce10)
+add	?Copy@CCameraManagerDef@@UAEXPBVCDefClassBase@@@Z	0045d500	0045d500	respell_batch C_NR408_1: the PDB spelling, bound by 0045d500
+add	?GResetThingUIDs@@3_NA	013b8636	004caa00	respell_batch C_NR408_1: the PDB spelling, bound by 004caa00
+add	??_G?$CCountedPointer@VCLightningBranch@CTCLightningNode@@@@QAEPAXI@Z	004dbee7	004dbee7	respell_batch C_NR408_1: the PDB spelling, bound by 004dbee7
+add	?ModifyHeroStats@CHitThing@NHeroStatModifierEvent@@UBEXAAVCTCHeroStats@@@Z	008f5c50	008f5c50	respell_batch C_NR408_1: the PDB spelling, bound by 008f5c50
+add	??0?$CIntelligentPointer@$$CBVCThingBuilding@@@@QAE@PBVCThingBuilding@@@Z	00945d40	00945d40	respell_batch C_NR408_1: the PDB spelling, bound by 00945d40
+add	?push_back@?$vector@VC4DVector@@V?$allocator@VC4DVector@@@std@@@std@@QAEXABVC4DVector@@@Z	0098d820	0098b390	respell_batch C_NR408_1: the PDB spelling, bound by 0098b390
+add	??_GC3DAnimFileSequenceChunk@@UAEPAXI@Z	00aafff0	00aafff0	respell_batch C_NR408_1: the PDB spelling, bound by 00aafff0
+add	??1C3DAnimFileSequenceChunk@@UAE@XZ	00a55420	00aafff0	respell_batch C_NR408_1: the PDB spelling, bound by 00aafff0
+add	?_M_fill_insert@?$vector@VC3DGroup2@@V?$allocator@VC3DGroup2@@@std@@@std@@QAEXPAVC3DGroup2@@IABV3@@Z	00ae82c0	00ae8540	respell_batch C_NR408_1: the PDB spelling, bound by 00ae8540
+add	?Delete@CDecal@NParticleEngine@@UAEXXZ	00af7ca0	00af7ca0	respell_batch C_NR408_1: the PDB spelling, bound by 00af7ca0
+add	??1?$_List_base@V?$CCountedPointer@VCCompositeSurfaceCache@@@@V?$allocator@V?$CCountedPointer@VCCompositeSurfaceCache@@@@@std@@@std@@QAE@XZ	00b2ebb0	00b2ebb0	respell_batch C_NR408_1: the PDB spelling, bound by 00b2ebb0
+add	??1?$list@V?$CCountedPointer@VCCompositeSurfaceCache@@@@V?$allocator@V?$CCountedPointer@VCCompositeSurfaceCache@@@@@std@@@std@@QAE@XZ	00b2ec50	00b2ec50	respell_batch C_NR408_1: the PDB spelling, bound by 00b2ec50
+add	?ClearChildPrimitive@CEngineInternalPrimitiveParticleGroup@@UAEXK@Z	00bbce10	00bbce10	respell_batch C_NR408_1: the PDB spelling, bound by 00bbce10
