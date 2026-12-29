@@ -1,0 +1,15 @@
+rows	stopped_by	what	texts
+006b6560	006b5b80 006b6590 006b6b30 (C_NCURE_19)	finished text; 6b 3 clashes until the partners are cured	in/LATER_C_NTEXT_2
+005b1a43	005aecc0 (in no kit), 005af64e	finished text	in/LATER_C_NTEXT_2
+005b1a8d	0059d1b1 (C_NCURE_1), 005a3734 005a8175 (C_NCURE_5), 005af64e	finished text	in/LATER_C_NTEXT_2
+005cc6c0	005d8978 (C_NCURE_6)	finished text	in/LATER_C_NTEXT_2
+006f25a0	006eab00 (C_NCURE_7)	finished text	in/LATER_C_NTEXT_2
+00748af0	00749280 (C_NMIX_5)	finished text	in/LATER_C_NTEXT_2
+00bdb8e0	00bdbb70 00bdbf20 (in no kit)	finished text	in/LATER_C_NTEXT_2
+005c9a95 005c47d5 005c4f42 005c5f11 005c8176	-	finished text and test (after C_WSCRIPT_1, landed)	in/LATER_005c9a95
+004db4d7 007f3fb0	-	unused 53-byte copy of ~CCountedPointer<CLinearSpline> (home 004d76b8, 44): size mode for it alone, as in stlport/fable_cuistate_map_size.h	-
+00707b10	-	unused 33-byte copy of ??_G pair<CMeshInfo, CEngineTextureMorphSet> (home 005bc277, 31)	-
+00c8cb70	-	unused 20-byte copy of floor(float) (home 00689370, 19)	-
+0065b598	-	unused 5-byte copy of ~set<long> (home 004ac8a0, 66)	-
+0061b610 0061e6d0 00622a00	-	CBasicString::Compare written out three times: once into a shared header	-
+00c4aa30 00c4aa40 004dcec1 007751a0 00477428 004773f1	-	names, see STATE.md	-
