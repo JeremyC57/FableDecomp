@@ -1,0 +1,56 @@
+addr       parity           behav  name
+00b23d00   RELOCATION_MATCH PASS   GetPrimitiveDrawDistanceFactor
+00b33ae0   RELOCATION_MATCH PASS   AddPrimitiveManager
+00b38d10   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00b806c0   RELOCATION_MATCH PASS   GetMaximumIterations
+00b8ff00   RELOCATION_MATCH PASS   CEngineInternalPrimitiveBase
+00be7be0   RELOCATION_MATCH PASS   Render
+00b76bc0   RELOCATION_MATCH PASS   RenderBackground
+00bcb800   RELOCATION_MATCH PASS   RenderSubPrimitive
+
+WINS: 8
+  00b23d00 RELOCATION_MATCH CEngine::?GetPrimitiveDrawDistanceFactor@CEngine@@UBEMXZ
+  00b33ae0 RELOCATION_MATCH CEnginePrimitiveRenderer::?AddPrimitiveManager@CEnginePrimitiveRenderer@@AAEXABV?$CCountedPointer@VCEnginePrimitiveManager@@@@@Z
+  00b38d10 RELOCATION_MATCH CEnginePrimitiveRenderer::??_GCEnginePrimitiveRenderer@@UAEPAXI@Z
+  00b806c0 RELOCATION_MATCH CEngineSimulationBase::?GetMaximumIterations@CEngineSimulationBase@@UBEJXZ
+  00b8ff00 RELOCATION_MATCH CEngineInternalPrimitiveBase::??0CEngineInternalPrimitiveBase@@QAE@JK@Z
+  00be7be0 RELOCATION_MATCH CLandscapeBackgroundPatch::?Render@CLandscapeBackgroundPatch@@QAEX_NAAJAA_N@Z
+  00b76bc0 RELOCATION_MATCH CEngineWaterRenderer::?RenderBackground@CEngineWaterRenderer@@AAEXM@Z
+  00bcb800 RELOCATION_MATCH CEnginePrimitiveManagerSpriteTrails::?RenderSubPrimitive@CEnginePrimitiveManagerSpriteTrails@@UAEXAAVCEngineSubPrimitiveBase@@W4ERenderPassType@@@Z
+addr       parity           behav  name
+00b23ec0   RELOCATION_MATCH PASS   SetScreenColourFilter
+00b38870   WARN STANDIN_LEAF ??_GCEnginePrimitiveOcclusionGroupManager@@UAEPAXI@Z (catalog CEnginePrimitiveOcclusionGroupManager::`scalar_deleting_destructor'; names another function)
+00b38870   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+00b42750   RELOCATION_MATCH PASS   OpenStaticMaps
+00b80f90   RELOCATION_MATCH PASS   GetGravityVector
+00baa870   RELOCATION_MATCH PASS   RenderFromSortList
+00bf5ea0   RELOCATION_MATCH PASS   push_back
+00bad2e0   RELOCATION_MATCH PASS   RenderSubPrimitive
+
+WINS: 7
+  00b23ec0 RELOCATION_MATCH CEngine::?SetScreenColourFilter@CEngine@@UAEXABVCEngineColourFilterSettings@@@Z
+  00b38870 RELOCATION_MATCH CEnginePrimitiveOcclusionGroupManager::??_GCEnginePrimitiveOcclusionGroupManager@@UAEPAXI@Z
+  00b42750 RELOCATION_MATCH CEngineWorldMap::?OpenStaticMaps@CEngineWorldMap@@AAEXW4STATIC_MAP_OPEN_STATE@CEngineMap@@@Z
+  00b80f90 RELOCATION_MATCH CEngineClothSimulationMeshBase::?GetGravityVector@CEngineClothSimulationMeshBase@@UBE?AVC3DVector@@XZ
+  00baa870 RELOCATION_MATCH CEnginePrimitiveManagerRepeatedZSprites::?RenderFromSortList@CEnginePrimitiveManagerRepeatedZSprites@@AAEXAAVCEngineInternalPrimitiveRepeatedZSprite@@@Z
+  00bf5ea0 RELOCATION_MATCH CArray::?push_back@?$CArray@PAVCWaterPatchMesh@@@@QAEXABQAVCWaterPatchMesh@@@Z
+  00bad2e0 RELOCATION_MATCH CEnginePrimitiveManagerSprites::?RenderSubPrimitive@CEnginePrimitiveManagerSprites@@UAEXAAVCEngineSubPrimitiveBase@@W4ERenderPassType@@@Z
+addr       parity           behav  name
+00b26360   WARN RELOC_NAME: ?GPShadowRenderer@NEngineInternal@@3PAVCEngineShadowRenderer@@A -> 01436e60 labelled 'g_pEngineShadowRenderer'
+00b26360   RELOCATION_MATCH PASS   Initialise
+00b38cc0   WARN RELOC_NAME: ??_ECEnginePrimitiveRenderer@@UAEPAXI@Z -> 00b38d10 labelled 'CEnginePrimitiveRenderer::`scalar deleting destructor''
+00b38cc0   RELOCATION_MATCH PASS   `vector deleting destructor'
+00b4b720   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00b80fe0   RELOCATION_MATCH PASS   GetWindVector
+00bdd640   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00bf5fe0   RELOCATION_MATCH PASS   push_back
+00bb8090   RELOCATION_MATCH PASS   RenderMeshDecalStencilClear
+
+WINS: 7
+  00b26360 RELOCATION_MATCH CEngine::?Initialise@CEngine@@UAE_NABVCEngineInit@@@Z
+  00b38cc0 RELOCATION_MATCH CEnginePrimitiveRenderer::??_ECEnginePrimitiveRenderer@@WCGI@AEPAXI@Z
+  00b4b720 RELOCATION_MATCH CEnginePrimitiveRenderer2D::??_GCEnginePrimitiveRenderer2D@@UAEPAXI@Z
+  00b80fe0 RELOCATION_MATCH CEngineClothSimulationMeshBase::?GetWindVector@CEngineClothSimulationMeshBase@@UBE?AVC3DVector@@XZ
+  00bdd640 RELOCATION_MATCH CEngineLandscapeMap::??_GCEngineLandscapeMap@@UAEPAXI@Z
+  00bf5fe0 RELOCATION_MATCH CArray::?push_back@?$CArray@U?$pair@VC3DBoundingBox@@PAVCWaterPatchMesh@@@std@@@@QAEXABU?$pair@VC3DBoundingBox@@PAVCWaterPatchMesh@@@std@@@Z
+  00bb8090 RELOCATION_MATCH CEnginePrimitiveManagerParticleDecalGroup::?RenderMeshDecalStencilClear@CEnginePrimitiveManagerParticleDecalGroup@@AAEXABVC3DVector@@0@Z

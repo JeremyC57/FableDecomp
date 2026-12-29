@@ -89,10 +89,24 @@ FABLE_STATIC_ASSERT_AT(84, sizeof(CEngineLandscapePatch) == 72);
 class CEngineTexturePalette {
 public:
     CGraphicDataBank* Bank;
+#ifdef FABLE_RETAIL_CENGINETEXTUREPALETTE_LOAD
+    // Opt-in (rows 0x00BF9290, 0x00BF97A0): the entry record of Ego_r.pdb (a struct in the mangled names, 8 bytes) and
+    // ?Load@CEngineTexturePalette@@QAEXAAVCDataInputStream@@@Z (all three PDBs). The includer provides CCharString. No layout change.
+    struct CPaletteEntry {
+        unsigned long Index;                                                // +0x00
+        CCharString Name;                                                   // +0x04
+    };
+    void Load(class CDataInputStream& stream);                              // 0x00BF9290
+#else
     class CPaletteEntry;
+#endif
     CArray<CPaletteEntry> Palette;                                          // CArray<CEngineTexturePalette::CPaletteEntry>
     unsigned long DefaultIndex;
     bool RetailVersion;
+#ifdef FABLE_RETAIL_CENGINELANDSCAPEMAP_CTOR
+    // Opt-in (row 0x00BDD2F0): the constructor ??0CEngineTexturePalette@@QAE@PBVCGraphicDataBank@@_NK@Z (all three PDBs). Declaration only: no layout change.
+    CEngineTexturePalette(const CGraphicDataBank* bank, bool retail_version, unsigned long default_index);   // 0x00BF90A0
+#endif
 };
 class CEngineLandscapeMap : public CMovableResource {                     // RTTI base CMovableResource@0 (ghidra_out/rtti_bases.tsv)
 public:
@@ -103,6 +117,10 @@ public:
         long PatchTreeFileBlockPos;
         long PatchTreeFileBlockSize;
     };
+#ifdef FABLE_RETAIL_CENGINELANDSCAPEMAP_CTOR
+    // Opt-in (row 0x00BDD2F0): ??0CEngineLandscapeMap@@QAE@PBVCEngineMap@@J@Z (all three PDBs). Declaration only: no layout change.
+    CEngineLandscapeMap(const CEngineMap* map, long creation_flags);         // 0x00BDD2F0
+#endif
 #ifdef FABLE_RETAIL_MAP_VISIBILITY_PASS33
     void OnMapVisibilityChanged(bool visible);
 #endif

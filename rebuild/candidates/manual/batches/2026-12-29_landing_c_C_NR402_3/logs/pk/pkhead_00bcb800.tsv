@@ -1,0 +1,22 @@
+# leaf ?RenderSubPrimitive@CEnginePrimitiveManagerSpriteTrails@@UAEXAAVCEngineSubPrimitiveBase@@W4ERenderPassType@@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	6	-	n	n	?Get@CShaderRenderManager@@SIAAV1@XZ
+NOADDR	NOADDR	-	-	pickany	48	-	n	n	?SetVertexShadersEnable@CShaderRenderManager@@QAEX_NPA_N@Z
+NOADDR	NOADDR	-	-	pickany	48	-	n	n	?SetPixelShadersEnable@CShaderRenderManager@@QAEX_NPA_N@Z
+EQ	EQ	009d8ad0	c	pickany	105	105	n	n	??0CScopedShadersEnable@@QAE@_N0@Z
+EQ	EQ	009d8b40	c	pickany	66	66	n	n	??1CScopedShadersEnable@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	44	-	n	n	?OpenCaptureBlock@CRenderManagerCoreView@@QAEXXZ
+NOADDR	NOADDR	-	-	pickany	51	-	n	n	?SetTexture@CRenderManagerCoreView@@QAEXKPAUIDirect3DBaseTexture9@@@Z
+NOADDR	NOADDR	-	-	static	88	-	n	n	?SetStateConst@@YAXAAUCTrackedRenderState@@KPAUCRenderManagerCoreView@@@Z
+NOADDR	NOADDR	-	-	pickany	54	-	n	n	??0CRenderStateCaptureBlock@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	??1CRenderStateCaptureBlock@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	53	-	n	n	??1CCountedPointer_CTexture@@QAE@XZ
+EQ	EQ	0041bdb0	b,c	pickany	60	60	n	n	??1CGraphicFrameData@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	??0CGraphicFrame@@QAE@XZ
+EQ	EQ	0041bdf0	b	pickany	85	85	n	n	??_GCGraphicFrameData@@QAEPAXI@Z
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	?begin@?$CRetailVector@VCGraphicInfo@@@@QAEPAVCGraphicInfo@@XZ
+NOADDR	NOADDR	-	-	pickany	4	-	n	n	?end@?$CRetailVector@VCGraphicInfo@@@@QAEPAVCGraphicInfo@@XZ
+NOADDR	NOADDR	-	-	pickany	94	-	n	n	??1CGraphicFrame@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	25	-	n	n	?size@?$CRetailVector@VCGraphicInfo@@@@QAEKXZ
+NOADDR	NOADDR	-	-	pickany	14	-	n	n	??A?$CRetailVector@VCGraphicInfo@@@@QAEAAVCGraphicInfo@@K@Z
+NOADDR	NOADDR	-	-	pickany	60	-	n	n	?Get@CGraphicBank@@QAEPAVCGraphicInfo@@K@Z
+NOADDR	NOADDR	-	-	pickany	80	-	n	n	?GetFrame@CGraphicBank@@QAE_NPAVCGraphicFrame@@KK@Z

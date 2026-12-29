@@ -1,0 +1,12 @@
+??0CRGBColour@@QAE@EEEE@Z
+??0CSurface@@QAE@XZ
+??1CSurface@@UAE@XZ
+??4CBaseClass@@QAEAAV0@ABV0@@Z
+??4CRenderTarget@@QAEAAV0@ABV0@@Z
+?AddStateToUpdateList@CRenderStateManager@@AAEXAAUCStateInfo@1@@Z
+?GetGPUScratchBufferTextureManager@CEngineResourceManager@@QAEAAVCGPUScratchBufferTextureManager@@XZ
+?GetRenderTarget@CDisplayManager@@QAE?AVCRenderTarget@@XZ
+?GetViewport@CDisplayManager@@QBEABVC2DBoxI@@XZ
+?PeekRenderEnabled@CEngineComponent@@QBE_NXZ
+?SetColourWriteEnable@CRenderStateManager@@QAEX_N000@Z
+?SetRenderState@CRenderStateManager@@AAEXKAAUCStateInfo@1@@Z

@@ -1,0 +1,5 @@
+# leaf ?RenderMeshDecalStencilClear@CEnginePrimitiveManagerParticleDecalGroup@@AAEXABVC3DVector@@0@Z  source_a=yes  
+NOADDR	NOADDR	-	-	static	88	-	n	n	?SetState@@YAXAAUCTrackedRenderState@@KPAUCRenderManagerCoreView@@@Z
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	?Size@?$CArray@VC4DVector@@@@QBEKXZ
+NOADDR	NOADDR	-	-	pickany	17	-	n	n	?GetData@?$CArray@VC4DVector@@@@QBEPBVC4DVector@@XZ
+EQ	EQ	009e1280	c	pickany	411	411	n	n	?PrepareForRender@CShaderRenderManager@@QAEXK@Z

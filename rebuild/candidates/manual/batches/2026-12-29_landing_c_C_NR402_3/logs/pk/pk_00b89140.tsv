@@ -1,0 +1,4 @@
+# leaf ?FinishOutlineRendering@CEngineScreenEffectOutlineGlow@@QAEXXZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	4	-	n	n	?PeekRenderEnabled@CEngineComponent@@QBE_NXZ
+NOADDR	NOADDR	-	-	pickany	14	-	n	n	?Restore@CRenderStateCaptureBlock@@QAEXXZ
+NOADDR	NOADDR	-	-	pickany	7	-	n	n	?GetGPUScratchBufferTextureManager@CEngineResourceManager@@QAEAAVCGPUScratchBufferTextureManager@@XZ

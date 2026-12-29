@@ -1,0 +1,4 @@
+# leaf ?RenderColorFilteredQuad@CEngine@@UAEXMMABVC4DVector@@MMPAVCTexture@@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	6	-	n	n	?Get@CShaderRenderManager@@SIAAV1@XZ
+NOADDR	NOADDR	-	-	pickany	4	-	n	n	?PeekVertexShaderConstantLayout@CShaderRenderManager@@QAEJXZ
+NOADDR	NOADDR	-	-	pickany	29	-	n	n	?CreateCaptureBlock@CRenderStateManager@@QAEXXZ

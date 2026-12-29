@@ -1,0 +1,7 @@
+?GetBridgeIndexBuffer@CTesselationData@@QAEPAVCIndexBuffer@@K@Z
+?GetBridgePolyCount@CTesselationData@@QAEJK@Z
+?GetBridgeVertexBuffer@CTesselationData@@QAEPAVCVertexBufferWin32@@K@Z
+?SetBridgeIndexBuffer@CTesselationData@@QAEXKPAVCIndexBuffer@@@Z
+?SetBridgePolyCount@CTesselationData@@QAEXKJ@Z
+?SetBridgeVertexBuffer@CTesselationData@@QAEXKPAVCVertexBufferWin32@@@Z
+?SetIndexBuffer@CTesselationData@@QAEXPAVCIndexBuffer@@@Z

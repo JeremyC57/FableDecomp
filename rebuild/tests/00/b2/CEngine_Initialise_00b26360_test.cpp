@@ -55,7 +55,7 @@ namespace NEngineInternal { CEngineCamera* GPCamera; }
 PART(6, CEngineStateBlocks, (), ;, 0x34, 0)
 namespace NEngineInternal { CEngineStateBlocks* GPEngineStateBlocks; }
 PART(7, CEngineBillboardGenerator, (), ;, 0x20, 0)
-CEngineBillboardGenerator* g_pEngineBillboardGenerator;
+namespace NEngineInternal { CEngineBillboardGenerator* GPBillboardGenerator; }
 PART(8, CEngineScreenEffectOutlineGlow, (const CEngineInit& init), CHECK(&init == g_init);, 0x1E4, 0)
 namespace NEngineInternal { CEngineScreenEffectOutlineGlow* GPScreenEffectOutlineGlow; }
 PART(9, CEngineScreenEffectDisplacementRenderer, (const CEngineInit& init), CHECK(&init == g_init);, 0x1AC, 0)
@@ -71,29 +71,29 @@ namespace NEngineInternal { CEngineLightingManager* GPLightingManager; }
 PART(14, CEnginePrimitiveAttachmentManager, (), ;, 0x14, 0)
 namespace NEngineInternal { CEnginePrimitiveAttachmentManager* GPPrimitiveAttachmentManager; }
 PART(15, CEngineSurfaceCompositionManager, (), ;, 0x10DC, 0)
-CEngineSurfaceCompositionManager* g_pEngineSurfaceCompositionManager;
+namespace NEngineInternal { CEngineSurfaceCompositionManager* GPSurfaceCompositionManager; }
 PART(16, CEngineSimulationManager, (), ;, 0x1078, 0)
-CEngineSimulationManager* g_pEngineSimulationManager;
+namespace NEngineInternal { CEngineSimulationManager* GPSimulationManager; }
 PART(17, CEngineShadowRenderer, (), ;, 0x340, 0)
 namespace NEngineInternal { CEngineShadowRenderer* GPShadowRenderer; }
 PART(18, CEngineWorldMap, (const CEngineInit& init), CHECK(&init == g_init);, 0x1C0, 0)
 namespace NEngineInternal { CEngineWorldMap* GPEngineWorldMap; }
 PART(19, CEngineWaterRenderer, (const CEngineInit& init), CHECK(&init == g_init);, 0x5C4, 0)
-CEngineWaterRenderer* g_pEngineWaterRenderer;
+namespace NEngineInternal { CEngineWaterRenderer* GPWaterRenderer; }
 PART(20, CEngineLandscapeRenderer, (const CEngineMemoryInit& memory), CHECK(&memory == g_memory);, 0x6B4, 0)
 namespace NEngineInternal { CEngineLandscapeRenderer* GPLandscapeRenderer; }
 PART(21, CEngineSkyRenderer, (const CEngineInit& init), CHECK(&init == g_init);, 0x194, 0)
 namespace NEngineInternal { CEngineSkyRenderer* GPSkyRenderer; }
 PART(22, CEngineWeatherRenderer, (), ;, 0x12FC, 0)
-CEngineWeatherRenderer* g_pEngineWeatherRenderer;
+namespace NEngineInternal { CEngineWeatherRenderer* GPWeatherRenderer; }
 PART(23, CEngineLocalDetailGenerator, (bool on), CHECK(on == ((g_flags & 4) != 0));, 0x7C, 0)
 namespace NEngineInternal { CEngineLocalDetailGenerator* GPLocalDetailGenerator; }
 PART(24, CEngineScreenEffectColourFilter, (const CEngineInit& init), CHECK(&init == g_init);, 0xEC, 0)
-CEngineScreenEffectColourFilter* g_pColourFilter;
+namespace NEngineInternal { CEngineScreenEffectColourFilter* GPScreenEffectColourFilter; }
 PART(25, CEngineScreenEffectGlowRenderer, (const CEngineInit& init), CHECK(&init == g_init);, 0x280, 0)
-CEngineScreenEffectGlowRenderer* g_pGlowRenderer_01436e34;
+namespace NEngineInternal { CEngineScreenEffectGlowRenderer* GPScreenEffectGlowRenderer; }
 PART(26, CEngineScreenEffectRadialBlurRenderer, (const CEngineInit& init), CHECK(&init == g_init);, 0x22C, 0)
-CEngineScreenEffectRadialBlurRenderer* g_pRadialBlurRenderer_01436e30;
+namespace NEngineInternal { CEngineScreenEffectRadialBlurRenderer* GPScreenEffectRadialBlurRenderer; }
 static const struct { const char* Name; const void* Slot; int Size, Flag; } g_parts[27] = {
     { "CEnginePrimitiveTypeInfo", &NEngineInternal::GPPrimitiveTypeInfo, 0xCC, 0 },
     { "CEngineResourceManager", &NEngineInternal::GPResourceManager, 0x31E0, 1 },
@@ -102,7 +102,7 @@ static const struct { const char* Name; const void* Slot; int Size, Flag; } g_pa
     { "CEngineEnvironment", &NEngineInternal::GPEngineEnvironment, 0x654, 0 },
     { "CEngineCamera", &NEngineInternal::GPCamera, 0x228, 0 },
     { "CEngineStateBlocks", &NEngineInternal::GPEngineStateBlocks, 0x34, 0 },
-    { "CEngineBillboardGenerator", &g_pEngineBillboardGenerator, 0x20, 0 },
+    { "CEngineBillboardGenerator", &NEngineInternal::GPBillboardGenerator, 0x20, 0 },
     { "CEngineScreenEffectOutlineGlow", &NEngineInternal::GPScreenEffectOutlineGlow, 0x1E4, 0 },
     { "CEngineScreenEffectDisplacementRenderer", &NEngineInternal::GPScreenEffectDisplacementRenderer, 0x1AC, 0 },
     { "CEngineSubPrimitiveRenderer", &NEngineInternal::GPSubPrimitiveRenderer, 0x190, 0 },
@@ -110,18 +110,18 @@ static const struct { const char* Name; const void* Slot; int Size, Flag; } g_pa
     { "CEnginePrimitiveRenderer2D", &NEngineInternal::GPPrimitiveRenderer2D, 0x374, 0 },
     { "CEngineLightingManager", &NEngineInternal::GPLightingManager, 0x46D0, 0 },
     { "CEnginePrimitiveAttachmentManager", &NEngineInternal::GPPrimitiveAttachmentManager, 0x14, 0 },
-    { "CEngineSurfaceCompositionManager", &g_pEngineSurfaceCompositionManager, 0x10DC, 0 },
-    { "CEngineSimulationManager", &g_pEngineSimulationManager, 0x1078, 0 },
+    { "CEngineSurfaceCompositionManager", &NEngineInternal::GPSurfaceCompositionManager, 0x10DC, 0 },
+    { "CEngineSimulationManager", &NEngineInternal::GPSimulationManager, 0x1078, 0 },
     { "CEngineShadowRenderer", &NEngineInternal::GPShadowRenderer, 0x340, 0 },
     { "CEngineWorldMap", &NEngineInternal::GPEngineWorldMap, 0x1C0, 0 },
-    { "CEngineWaterRenderer", &g_pEngineWaterRenderer, 0x5C4, 0 },
+    { "CEngineWaterRenderer", &NEngineInternal::GPWaterRenderer, 0x5C4, 0 },
     { "CEngineLandscapeRenderer", &NEngineInternal::GPLandscapeRenderer, 0x6B4, 0 },
     { "CEngineSkyRenderer", &NEngineInternal::GPSkyRenderer, 0x194, 0 },
-    { "CEngineWeatherRenderer", &g_pEngineWeatherRenderer, 0x12FC, 0 },
+    { "CEngineWeatherRenderer", &NEngineInternal::GPWeatherRenderer, 0x12FC, 0 },
     { "CEngineLocalDetailGenerator", &NEngineInternal::GPLocalDetailGenerator, 0x7C, 0 },
-    { "CEngineScreenEffectColourFilter", &g_pColourFilter, 0xEC, 0 },
-    { "CEngineScreenEffectGlowRenderer", &g_pGlowRenderer_01436e34, 0x280, 0 },
-    { "CEngineScreenEffectRadialBlurRenderer", &g_pRadialBlurRenderer_01436e30, 0x22C, 0 }
+    { "CEngineScreenEffectColourFilter", &NEngineInternal::GPScreenEffectColourFilter, 0xEC, 0 },
+    { "CEngineScreenEffectGlowRenderer", &NEngineInternal::GPScreenEffectGlowRenderer, 0x280, 0 },
+    { "CEngineScreenEffectRadialBlurRenderer", &NEngineInternal::GPScreenEffectRadialBlurRenderer, 0x22C, 0 }
 };
 static const struct { unsigned Layer; int Flags, Filter; const char* Parts; } g_layers[34] = {
     { 0x1, 0, 1, "" },
@@ -219,9 +219,9 @@ template<> bool CDefinitionManager::GetDef(const CCharString& name, CDefPointer<
 #pragma comment(linker, "/alternatename:?GPRenderManager@NEngineInternal@@3PAVCRenderManager@@A=_g_renderManager")
 #pragma comment(linker, "/alternatename:?GPShaderRenderManager@NEngineInternal@@3PAVCShaderRenderManager@@A=_g_shaderManager")
 #pragma comment(linker, "/alternatename:?GPDisplayManager@NEngineInternal@@3PAVCDisplayManager@@A=_g_displayManager")
-#pragma comment(linker, "/alternatename:?g_pEngineInputManager_01436e10@@3PAVCInputManager@@A=_g_inputManager")
+#pragma comment(linker, "/alternatename:?GPInputManager@NEngineInternal@@3PAVCInputManager@@A=_g_inputManager")
 #pragma comment(linker, "/alternatename:?GPEngine@NEngineInternal@@3PAVCEngine@@A=_g_engine")
-#pragma comment(linker, "/alternatename:?g_pEngineDef_01436e20@@3PBVCEngineDef@@B=_g_engineDef")
+#pragma comment(linker, "/alternatename:?GPEngineDef@NEngineInternal@@3PBVCEngineDef@@B=_g_engineDef")
 #pragma comment(linker, "/alternatename:?GPEnvironmentDef@NEngineInternal@@3PBVCEnvironmentDef@@B=_g_environmentDef")
 #pragma comment(linker, "/alternatename:?SingletonInstance@CShaderRenderManager@@0V1@A=_g_shader")
 #pragma comment(linker, "/alternatename:??0CBaseClassNonCopyable@@IAE@XZ=@MakeBase@4")

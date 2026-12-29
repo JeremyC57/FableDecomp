@@ -1,0 +1,5 @@
+00b4ac10.obj ??_7CEnginePrimitiveManager2DParticleGroup@@6B@ retail 012a22d0 slots 13 OK notes 0
+  0 OK 00b4b6c0 ??_ECEnginePrimitiveManager2DParticleGroup@@UAEPAXI@Z ??_G bytes EQ (30)
+00b4ac10.obj ??_7CEnginePrimitiveRenderer2D@@6B@ retail 012a2308 slots 13 OK notes 0
+  0 OK 00b4b720 ??_ECEnginePrimitiveRenderer2D@@UAEPAXI@Z ??_G bytes EQ (30)
+GATE2 OK

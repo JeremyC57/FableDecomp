@@ -30,7 +30,7 @@
 #include "engine/CEngineWaterRenderer.h"
 #include "engine/CLandscapeBackgroundPatch.h"
 
-extern CEngineWaterRenderer* g_pEngineWaterRenderer;   // 0x01436E54
+class CEngineWaterRenderer; namespace NEngineInternal { extern CEngineWaterRenderer* GPWaterRenderer; }   // 0x01436E54
 
 void CLandscapeBackgroundPatch::Render(bool withOcclusion, long& queryHandle, bool& occluded)
 {
@@ -41,9 +41,9 @@ void CLandscapeBackgroundPatch::Render(bool withOcclusion, long& queryHandle, bo
         else
             alphaed = Render(false);
         if (HasWater())
-            g_pEngineWaterRenderer->AddBackgroundWaterPatchToRenderList(WaterSubPatch, alphaed);
+            NEngineInternal::GPWaterRenderer->AddBackgroundWaterPatchToRenderList(WaterSubPatch, alphaed);
     } else {
         if (HasWater())
-            g_pEngineWaterRenderer->AddMidgroundSeaPatchToRenderList(WaterSubPatch, false);
+            NEngineInternal::GPWaterRenderer->AddMidgroundSeaPatchToRenderList(WaterSubPatch, false);
     }
 }

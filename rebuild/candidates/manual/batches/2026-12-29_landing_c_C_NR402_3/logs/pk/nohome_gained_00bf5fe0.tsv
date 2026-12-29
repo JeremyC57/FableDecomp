@@ -1,0 +1,6 @@
+??$_Construct@U?$pair@VC3DBoundingBox@@PAVCWaterPatchMesh@@@std@@U12@@std@@YAXPAU?$pair@VC3DBoundingBox@@PAVCWaterPatchMesh@@@0@ABU10@@Z
+??0?$pair@VC3DBoundingBox@@PAVCWaterPatchMesh@@@std@@QAE@ABU01@@Z
+??0C3DBoundingBox@@QAE@ABV0@@Z
+??0C3DVector@@QAE@ABV0@@Z
+??0__false_type@std@@QAE@XZ
+?push_back@?$vector@U?$pair@VC3DBoundingBox@@PAVCWaterPatchMesh@@@std@@V?$allocator@U?$pair@VC3DBoundingBox@@PAVCWaterPatchMesh@@@std@@@2@@std@@QAEXABU?$pair@VC3DBoundingBox@@PAVCWaterPatchMesh@@@2@@Z

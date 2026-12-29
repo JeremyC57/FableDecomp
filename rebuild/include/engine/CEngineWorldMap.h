@@ -17,11 +17,25 @@ class CIDrawWorld;
 class CIDrawWorldMap;
 class CWideStringData;
 class CEngineInit;
+#ifdef FABLE_RETAIL_CENGINEWORLDMAP_CLOSESTATICMAPFILE
+// Opt-in (row 0x00B40000): enumerators and values of Ego_r.pdb / FableWin.pdb.
+enum STATIC_MAP_BUILD_STATUS {
+    STATIC_MAP_BUILD_STATUS_NOT_USED = 0,
+    STATIC_MAP_BUILD_STATUS_BUILDING_PASS0 = 1,
+    STATIC_MAP_BUILD_STATUS_BUILDING_PASS1 = 2,
+    STATIC_MAP_BUILD_STATUS_USING_MAP = 3
+};
+#endif
 class CEngineWorldMap : public CEngineComponent {
 public:
     CEngineWorldMap(const CEngineInit& init);                            // 0x00B423F0 ??0CEngineWorldMap@@QAE@ABVCEngineInit@@@Z (chunk 731)
     virtual ~CEngineWorldMap();                                          // ??1CEngineWorldMap@@UAE@XZ
     virtual unsigned long PeekSceneFilterFlags() const;                  // ?PeekSceneFilterFlags@CEngineWorldMap@@UBEKXZ (chunk 731)
+#ifdef FABLE_RETAIL_CENGINEWORLDMAP_CLOSESTATICMAPFILE
+    // Opt-in (row 0x00B40000): ?CloseStaticMapFile@CEngineWorldMap@@QAEXXZ (all three PDBs), out of line in retail. With
+    // FABLE_RETAIL_CENGINEWORLDMAP_OPENSTATICMAPS also StaticMapBuildStatus (+0x1b0) with its type. No layout change.
+    void CloseStaticMapFile();                                           // 0x00B40000
+#endif
     long GetMapCount() const { return MapList.size(); }
     CEngineMap* GetMap(long index) const { return MapList[index]; }
 #ifdef FABLE_RETAIL_CENGINEWORLDMAP_ONGAMEMAPLOADED
@@ -144,7 +158,13 @@ private:
 #ifdef FABLE_RETAIL_CENGINEWORLDMAP_OPENSTATICMAPS
     unsigned char       _pad_0x19c[0xc];                     // +0x19c GameWorldMap .. (not modelled)
     CEngineMap::STATIC_MAP_OPEN_STATE StaticMapOpenState;    // +0x1a8
+#ifdef FABLE_RETAIL_CENGINEWORLDMAP_CLOSESTATICMAPFILE
+    unsigned char       _pad_0x1ac[0x4];                     // +0x1ac
+    STATIC_MAP_BUILD_STATUS StaticMapBuildStatus;            // +0x1b0
+    unsigned char       _pad_0x1b4[0xc];                     // +0x1b4
+#else
     unsigned char       _pad_0x1ac[0x14];                    // +0x1ac
+#endif
 #else
     unsigned char       _pad_0x19c[0x24];                    // +0x19c GameWorldMap .. (not modelled)
 #endif

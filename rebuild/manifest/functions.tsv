@@ -41647,7 +41647,7 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 00b50b70	PeekSceneFilterFlags	CEngineShadowRenderer	__thiscall	ulong	1	CEngineShadowRenderer *	1	yes	accepted						PASS	PASS	MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\b5\CEngineShadowRenderer_PeekSceneFilterFlags_00b50b70.cpp
 00b50b80	`scalar deleting destructor'	CEngineShadowRenderer	__thiscall	void *	2	CEngineShadowRenderer *,unsigned int	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\b5\CLandscapeBackgroundPatch_vectordeletingdestructor_00b50b80.cpp
 00b50be0	ScalarDeletingDestructor	CEngineWeatherSettings	__thiscall	void *	2	CLandscapeBackgroundPatch *,uint	1	yes	accepted									
-00b50c60	Set	CShaderBankStateBlock	__thiscall	void	2	CShaderBankStateBlock *,CBankStateBlock *	1	yes	accepted						PASS	PASS	MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\b5\CShaderBankStateBlock_Set_00b50c60.cpp
+00b50c60	SetEffectQuality	CEngineWeatherRenderer	__thiscall	void	2	CShaderBankStateBlock *,CBankStateBlock *	1	yes	accepted						PASS	PASS	MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\b5\CShaderBankStateBlock_Set_00b50c60.cpp
 00b50c80	AddWeatherMask	CEngineWeatherRenderer	__thiscall	void	3	CEngineWeatherRenderer *,CWeatherMask *,ulong	1	yes	accepted									
 00b50e50	GetBoxBoundingSphereRadiusSquared	CEngineWeatherRenderer	__thiscall	float	1	CEngineWeatherRenderer *	1	yes	accepted									
 00b50ee0	OverrideRain	CEngineWeatherRenderer	unknown	undefined	0		0	unmeasured	accepted									
@@ -42407,7 +42407,7 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 00b9db80	GetBoundingBoxWorldSpace	CEngineInternalPrimitiveStaticMesh	__thiscall	bool	2	CEngineInternalPrimitive2DStaticMesh *,C3DBoundingBox *	1	yes	accepted									
 00b9dbd0	GetBoundingSphereWorldSpace	CEngineInternalPrimitiveStaticMesh	__thiscall	bool	2	CEngineInternalPrimitiveStaticMesh *,C3DBoundingSphere &	1	yes	accepted									
 00b9dc60	IsInsideFrustum	CEngineInternalPrimitiveStaticMesh	__thiscall	bool	3	CEngineInternalPrimitiveStaticMesh *,CEngineCamera *,bool	1	yes	accepted									
-00b9de90	InitialiseSimulation	_global	__thiscall	void	3	CEngineInternalPrimitiveStaticMesh *,C3DMeshInfo *,C3DMesh2 *	1	yes	accepted									
+00b9de90	InitialiseSimulation	CEngineInternalPrimitiveStaticMesh	__thiscall	void	3	CEngineInternalPrimitiveStaticMesh *,C3DMeshInfo *,C3DMesh2 *	1	yes	accepted									
 00b9dfc0	Update	CEngineInternalPrimitive2DStaticMesh	__thiscall	void	3	CEngineInternalPrimitive2DStaticMesh *,CEnginePrimitive *,ulong	1	yes	accepted									
 00b9e120	Initialise	CEngineInternalPrimitive2DStaticMesh	__thiscall	void	1	CEngineInternalPrimitive2DStaticMesh *	1	yes	accepted									
 00b9e290	GetBoundingBoxTransform	CEngineInternalPrimitive2DStaticMesh	__thiscall	bool	2	CEngineInternalPrimitive2DStaticMesh *,CMatrix3x4 *	1	yes	accepted									
@@ -43346,9 +43346,9 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 00bf5d00	GetForegroundSpotShadowedVertexShader	CEngineLandscapeRenderer	__thiscall	CVertexShader &	2	CEngineLandscapeRenderer *,long	1	yes	accepted	PASS	primary			D:\Documents\FableTLC\lift\reports\primary\code\00\bf\0x00BF5D00_CEngineLandscapeRenderer_GetForegroundBumpShadowedVertexShader.cpp	PASS	PASS	MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\bf\CEngineLandscapeRenderer_GetForegroundSpotShadowedVertexShader_00bf5d00.cpp
 00bf5d30	`scalar deleting destructor'	CEngineLandscapePatch	__thiscall	void	1	CEngineLandscapePatch *	1	yes	accepted									
 00bf5db0	_M_insert_overflow	std::vector	unknown	undefined	0		0	yes	accepted									
-00bf5ea0	push_back	std::vector<CWaterPatchMesh*>	unknown	undefined	0		0	yes	accepted									
+00bf5ea0	push_back	CArray	unknown	undefined	0		0	yes	accepted									
 00bf5ee0	_M_insert_overflow	std::vector<std::pair<C3DBoundingBox, CWaterPatchMesh *>, std::allocator<std::pair<C3DBoundingBox, CWaterPatchMesh *>>>	unknown	undefined	0		0	yes	accepted									
-00bf5fe0	push_back_00bf5fe0	CArray	__thiscall	void	1	CScriptModuleTransitionBetweenPoints *	1	yes	accepted									
+00bf5fe0	push_back	CArray	__thiscall	void	1	CScriptModuleTransitionBetweenPoints *	1	yes	accepted									
 00bf6130	GetPatch	CLandscapeBackgroundTreeNode	__thiscall	CLandscapeBackgroundPatch *	1	CLandscapeBackgroundTreeNode *	1	yes	accepted									
 00bf6160	GetSplitBranch	CLandscapeBackgroundTreeNode	__thiscall	CLandscapeBackgroundSubNodeSplitBranch *	1	CLandscapeBackgroundTreeNode *	1	yes	accepted									
 00bf6260	_Cons_val<std::allocator<std::pair<unsigned_long,CAnimationEntry>_>,std::pair<unsigned_long,CAnimationEntry>,std::pair<unsigned_long,class_CAnimationEntry>&>	std	__fastcall	void	3	allocator<std::pair<unsigned_long,CAnimationEntry>_> *,pair<unsigned_long,CAnimationEntry> *,pair<unsigned_long,class_CAnimationEntry> *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\bf\ConsvalstdallocatorstdpairunsignedlongCAnimationEntrystdpairunsignedlongCAnimati_pairunsignedlongclassCAnimationEntry_00bf6260.cpp
@@ -43471,7 +43471,7 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 00bfd020	SaveVerts<CPatchTesselationEdgeStrip::CWaterVertex>	CPatchTesselationEdgeStrip	__thiscall	void	3	CPatchTesselationEdgeStrip *,CEdgeStipVertexArray<CPatchTesselationEdgeStrip::CFanBaseVertex> *,CDataOutputStream *	1	yes	accepted									
 00bfd0b0	SaveVerts<CFanBaseVertex>	CPatchTesselationEdgeStrip	__thiscall	void	3	CPatchTesselationEdgeStrip *,CEdgeStipVertexArray<CPatchTesselationEdgeStrip::CFanBaseVertex> *,CDataOutputStream *	1	yes	accepted									
 00bfd160	operator new	CEngineWaterBackgroundSubPatch	__fastcall	void	3	allocator<std::pair<unsigned_long,CAnimationEntry>_> *,pair<unsigned_long,CAnimationEntry> *,pair<unsigned_long,class_CAnimationEntry> *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\bf\ConsvalstdallocatorstdpairunsignedlongCAnimationEntrystdpairunsignedlongCAnimati_pairunsignedlongclassCAnimationEntry_00bfd160.cpp
-00bfd290	TesselatePatch	_global	__thiscall	bool	2	CEngineWaterBackgroundSubPatch *,CTesselationData *	1	yes	accepted									
+00bfd290	TesselatePatch	CEngineWaterBackgroundSubPatch	__thiscall	bool	2	CEngineWaterBackgroundSubPatch *,CTesselationData *	1	yes	accepted									
 00bfd390	CanRelocateData	CEngineWaterBackgroundSubPatch	__thiscall	bool	2	CEngineWaterBackgroundSubPatch *,long	1	yes	accepted						PASS	PASS	MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\bf\CEngineWaterBackgroundSubPatch_CanRelocateData_00bfd390.cpp
 00bfd3b0	OnPostRelocation	CEngineWaterBackgroundSubPatch	__thiscall	void	1	CEngineWaterBackgroundSubPatch *	1	yes	accepted									
 00bfd420	CEngineWaterBackgroundSubPatch	CEngineWaterBackgroundSubPatch	__thiscall	undefined	2	CLandscapeLayerMesh *,CEngineLandscapeMap *	0	yes	accepted	PASS	wave3			D:\Documents\FableTLC\lift\reports\wave3\code\00\bf\0x00BFD420_CLandscapeLayerMesh_CLandscapeLayerMesh.cpp	PASS	PASS	MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\bf\CLandscapeLayerMesh_CLandscapeLayerMesh_00bfd420.cpp
@@ -57853,7 +57853,7 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 0122ad00	ClearCachedDefs	CTCInventoryItem	__fastcall	void	0		1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\01\22\global_ClearCachedDefs_0122ad00.cpp
 0122ad20	ClearCachedDefs	CTCInventoryItem	__fastcall	void	0		1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\01\22\global_ClearCachedDefs_0122ad20.cpp
 0122ad40	ClearCachedDefs	CTCInventoryItem	__fastcall	void	0		1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\01\22\global_ClearCachedDefs_0122ad40.cpp
-0122ad60	_$E2	_global	unknown	undefined	0		0	unmeasured	review-medium									
+0122ad60	E22	_global	unknown	undefined	0		0	unmeasured	review-medium									
 0122ad80	`dynamic atexit destructor for 'StaticParticleSims''	CEngineClothSimulationMeshBase	__thiscall	void	2	CDrawQuestInfo *,CCharString *	1	yes	accepted									
 0122adb0	_$E2	_global	unknown	undefined	0		0	unmeasured	review-medium									
 0122add0	`dynamic atexit destructor for 'g_soundLock''	_global	__fastcall	void	3	allocator<std::pair<EHeroMorphType,CParticleMorphs::CEntry>_> *,pair<EHeroMorphType,CParticleMorphs::CEntry> *,pair<enum_EHeroMorphType,class_CParticleMorphs::CEntry> *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\01\22\global_GlobalMethodTailThunk0122add0_0122add0.cpp

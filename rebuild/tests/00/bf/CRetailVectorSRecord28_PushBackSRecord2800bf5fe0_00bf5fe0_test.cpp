@@ -1,68 +1,52 @@
-// Behaviour test for 0x00BF5FE0 (CRetailVector_SRecord28::PushBack_SRecord28_00bf5fe0): with room the record is copied
-// in place at `last` and `last` advances by one element; when full, InsertGrow gets (last, value, tag, 1, true).
+// Behaviour test for 0x00BF5FE0 CArray<std::pair<C3DBoundingBox, CWaterPatchMesh*> >::push_back, linked with the object of the row.
+// the 28 bytes are built at the end when there is room; a full vector hands the element to _M_insert_overflow.
+// The row's function and its callees are bound by their decorated names; the callees stand here and write down their calls.
 #include <cstdio>
+#include <cstdlib>
+#include <cstring>
+#include <cstdarg>
 #include <new>
 
-struct SScalarTag { SScalarTag() { } };
-
-struct SRecord28 {                     // 28-byte element: 7 dwords, explicit memberwise copy constructor
-    long m_a, m_b, m_c, m_d, m_e, m_f, m_g;
-    SRecord28() { }
-    SRecord28(const SRecord28& other) : m_a(other.m_a), m_b(other.m_b), m_c(other.m_c), m_d(other.m_d), m_e(other.m_e), m_f(other.m_f), m_g(other.m_g) { }
-};
-
-struct CRetailVector_SRecord28 {
-    SRecord28* first;
-    SRecord28* last;
-    SRecord28* end;
-    void InsertGrow_00bf5ee0(SRecord28* where, const SRecord28& value, const SScalarTag& tag, unsigned long count, bool noTail);
-    void PushBack_SRecord28_00bf5fe0(const SRecord28& value);
-};
-
-static SRecord28* g_where = 0;
-static const SRecord28* g_value = 0;
-static unsigned long g_count = 0;
-static bool g_noTail = false;
-static int g_calls = 0;
-
-void CRetailVector_SRecord28::InsertGrow_00bf5ee0(SRecord28* where, const SRecord28& value, const SScalarTag&, unsigned long count, bool noTail)
+static int g_bad = 0; static char g_log[8192]; static int g_logLength = 0;
+#define CHECK(c) do { if (!(c)) { ++g_bad; std::printf("line %d: %s\n", __LINE__, #c); } } while (0)
+static void ClearLog() { g_logLength = 0; g_log[0] = 0; }
+static void Log(const char* format, ...)
 {
-    g_where = where; g_value = &value; g_count = count; g_noTail = noTail; ++g_calls;
+    va_list list; va_start(list, format);
+    if (g_logLength < 7900) g_logLength += vsprintf(g_log + g_logLength, format, list);
+    va_end(list);
 }
-
-void CRetailVector_SRecord28::PushBack_SRecord28_00bf5fe0(const SRecord28& value)
+static void CheckLog(const char* expected, int line)
 {
-    if (last != end) {
-        new (last) SRecord28(value);
-        ++last;
-    }
-    else
-        InsertGrow_00bf5ee0(last, value, SScalarTag(), 1, true);
+    if (std::strcmp(g_log, expected) != 0) { ++g_bad; std::printf("line %d: calls\n  are  %s\n  want %s\n", line, g_log, expected); }
+    ClearLog();
 }
+#define CHECKLOG(s) CheckLog(s, __LINE__)
+template <class T> static T& At(void* block, int offset) { return *(T*)((char*)block + offset); }
 
+#pragma comment(linker, "/alternatename:@PushBack@12=?push_back@?$CArray@U?$pair@VC3DBoundingBox@@PAVCWaterPatchMesh@@@std@@@@QAEXABU?$pair@VC3DBoundingBox@@PAVCWaterPatchMesh@@@std@@@Z")
+#pragma comment(linker, "/alternatename:?_M_insert_overflow@?$vector@U?$pair@VC3DBoundingBox@@PAVCWaterPatchMesh@@@std@@V?$allocator@U?$pair@VC3DBoundingBox@@PAVCWaterPatchMesh@@@std@@@2@@std@@IAEXPAU?$pair@VC3DBoundingBox@@PAVCWaterPatchMesh@@@2@ABU32@ABU__false_type@2@I_N@Z=@InsertOverflow@28")
+struct CVector { char *Start, *Finish, *End; };
+extern "C" void __fastcall PushBack(void* self, void*, const void* element);
+static const void *g_self, *g_element; static void* g_end;
+extern "C" void __fastcall InsertOverflow(void* self, void*, void* position, const void* element, const void* tag, unsigned int count, bool atEnd)
+{
+    CHECK(self == g_self && position == g_end && element == g_element && tag != 0); Log("overflow%d:%d ", count, atEnd);
+}
 int main()
 {
-    SRecord28 buf[2];
-    SRecord28 v;
-    v.m_a = 100;
-    v.m_b = 101;
-    v.m_c = 102;
-    v.m_d = 103;
-    v.m_e = 104;
-    v.m_f = 105;
-    v.m_g = 106;
-    CRetailVector_SRecord28 vec;
-    vec.first = buf; vec.last = buf; vec.end = buf + 1;
-    vec.PushBack_SRecord28_00bf5fe0(v);
-    if (vec.last != buf + 1 || g_calls != 0 || buf[0].m_a != 100 || buf[0].m_b != 101 || buf[0].m_c != 102 || buf[0].m_d != 103 || buf[0].m_e != 104 || buf[0].m_f != 105 || buf[0].m_g != 106) {
-        std::printf("00bf5fe0_TEST FAIL\n");
-        return 1;
-    }
-    vec.PushBack_SRecord28_00bf5fe0(v);
-    if (g_calls != 1 || g_where != buf + 1 || g_value != &v || g_count != 1 || !g_noTail || vec.last != buf + 1) {
-        std::printf("00bf5fe0_TEST FAIL\n");
-        return 1;
-    }
+    long data[21], element[7]; int i;
+    for (i = 0; i < 21; ++i) data[i] = -1;
+    for (i = 0; i < 7; ++i) element[i] = 50 + i;
+    CVector v; v.Start = (char*)data; v.Finish = (char*)(data + 7); v.End = (char*)(data + 14);
+    PushBack(&v, 0, element); CHECKLOG("");
+    CHECK(v.Start == (char*)data && v.Finish == (char*)(data + 14) && v.End == (char*)(data + 14) && data[6] == -1 && data[14] == -1);
+    for (i = 0; i < 7; ++i) CHECK(data[7 + i] == 50 + i && element[i] == 50 + i);
+    g_self = &v; g_element = element; g_end = data + 14;
+    PushBack(&v, 0, element); CHECKLOG("overflow1:1 ");
+    CHECK(v.Finish == (char*)(data + 14) && data[14] == -1);
+    v.Finish = 0; PushBack(&v, 0, element); CHECKLOG(""); CHECK(v.Finish == (char*)28);          // placement new on a null pointer builds nothing
+    if (g_bad) { std::printf("00bf5fe0 FAIL\n"); return 1; }
     std::printf("00bf5fe0_TEST PASS\n");
     return 0;
 }

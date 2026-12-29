@@ -8,11 +8,10 @@
 //   self), CBANKFILE_PEEKENTRYUPDATEDATA (FableWin.pdb inline), CBANKFILEENTRYUPDATEDATA_READINFO (GetInfoSize inline + ReadInfo),
 //   CENGINEWATERRENDERER_LOADNONPATCHDATA_DECL. The local CCharString / CByteBuffer / CDataBuffer / CBankFileEntryUpdateData /
 //   CMemoryDataInputStream / CBankFile / CBankFileAsync / CStaticMapBankFile / CEngineWaterRenderer / CEngineWorldMap models are gone;
-//   CBankFileAsyncEntry has no shared header and stays a local model (Ego_r.pdb members BankFile +4 / Index +8, FableWin.pdb inline
-//   GetDataSize, Ego_r.pdb ReadDataNonAsync 0x009D52B0: its body calls CBankFile::ReadEntryData(Index, offset, buffer, size)).
+//   CBankFileAsyncEntry is engine/CBankFileAsyncEntry.h (FABLE_RETAIL_CBANKFILEASYNCENTRY_WATER; ReadDataNonAsync 0x009D52B0).
 //   0x009D58D0 binds the queued ?GetAsyncEntry@CBankFileAsync@@QAE?AV?$CCountedPointer@VCBankFileAsyncEntry@@@@K@Z (q10881).
 //   Locals as Ego_d.pdb names them (smap_index, entry, info_size, info_buffer, info_stream, async_file_entry, size, dest, stream).
-//   0x01436E54 keeps the landed descriptive g_pEngineWaterRenderer (no PDB data symbol found; as 0x00B42750).
+//   0x01436E54 is NEngineInternal::GPWaterRenderer (Ego_d.pdb).
 #define FABLE_RETAIL_CCHARSTRING
 #define FABLE_RETAIL_CWIDESTRING
 #define FABLE_RETAIL_DEF_CLASS_BASE
@@ -36,6 +35,7 @@
 #define FABLE_RETAIL_CBANKFILEENTRYUPDATEDATA_READINFO
 #define FABLE_RETAIL_STATICBLOCKS_TEXTURE_HELPERS
 #define FABLE_RETAIL_CBANKFILEASYNC_DATA
+#define FABLE_RETAIL_CBANKFILEASYNCENTRY_WATER
 #define FABLE_RETAIL_CBANKFILEASYNC_GETASYNCENTRY
 #define FABLE_RETAIL_CSTATICMAPBANKFILE_CLASS
 #include "stlport/fable_containers.h"
@@ -51,22 +51,13 @@
 #include "engine/CBankFileEntryUpdateData.h"
 #include "engine/CBankFile.h"
 #include "engine/CBankFileAsync.h"
+#include "engine/CBankFileAsyncEntry.h"
 #include "engine/CStaticMapBankFile.h"
 #include "engine/CEngineMap.h"
 #include "engine/CEngineWaterRenderer.h"
 #include "engine/CEngineWorldMap.h"
 
-class CBankFileAsyncEntry {                       // no shared header (Ego_r.pdb: vptr, BankFile +4, Index +8, PaddedSize +0xC)
-public:
-    virtual ~CBankFileAsyncEntry();
-    unsigned long GetDataSize() const { return BankFile->GetEntryDataSize(Index); }   // FableWin.pdb ?GetDataSize@CBankFileAsyncEntry@@QBEKXZ (inline)
-    void ReadDataNonAsync(unsigned long offset, void* buffer, unsigned long size);   // 0x009D52B0 (Ego_r.pdb)
-private:
-    CBankFileAsync* BankFile;                     // +0x04
-    unsigned long Index;                          // +0x08
-    unsigned long PaddedSize;                     // +0x0C
-};
-extern CEngineWaterRenderer* g_pEngineWaterRenderer;   // 0x01436E54
+class CEngineWaterRenderer; namespace NEngineInternal { extern CEngineWaterRenderer* GPWaterRenderer; }   // 0x01436E54
 extern CCharString WaterStaticMapBankFileName;         // 0x01436EC8 (Ego_r.pdb `dynamic initializer for 'WaterStaticMapBankFileName'`)
 
 void CEngineWorldMap::LoadWaterData()
@@ -83,6 +74,6 @@ void CEngineWorldMap::LoadWaterData()
         CArray<unsigned char> dest(size);
         async_file_entry->ReadDataNonAsync(0, dest.GetAsCArray(), size);
         CMemoryDataInputStream stream(dest.GetAsCArray(), size);
-        g_pEngineWaterRenderer->LoadNonPatchData(stream, info_stream);
+        NEngineInternal::GPWaterRenderer->LoadNonPatchData(stream, info_stream);
     }
 }

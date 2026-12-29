@@ -9,18 +9,15 @@
 //   shape (global manager pointer, one member load, `ret`); FableWin's calls ?GetMaximumIterations@CEngineSimulationManager@@QBEKXZ, which
 //   retail and Ego_r expand. Slot neighbours: slot 3 is ret 4 (GetDeltaTransform, agree_pdb) in the derived vftables and slot 5 ret 0
 //   (agree_pdb). Was the row-local ?GetMaximumIterations@CEngineSimulationBase@@QAEPAXXZ.
-// Data: the manager global 0x01436E68 keeps HEAD's row spelling ?g_object_01436e68@@3PAUCGlobalObject@@A (no PDB names the global; NF560-1
-//   debt, one of five spellings at that address); MaxIterations is +0x20 (engine/CEngineSimulationManager.h).
+// Data: NEngineInternal::GPSimulationManager 0x01436E68 (Ego_d.pdb); MaxIterations +0x20 through the manager's inline GetMaximumIterations
+//   (engine/CEngineSimulationManager.h, FABLE_RETAIL_CENGINESIMULATIONMANAGER_GETMAXIMUM).
+#define FABLE_RETAIL_CENGINESIMULATIONMANAGER_GETMAXIMUM
 #include "engine/CEngineSimulationBase.h"
+#include "engine/CEngineSimulationManager.h"
 
-struct CGlobalObject {
-    unsigned char _pad[0x20];
-    long m_field;                          // +0x20 CEngineSimulationManager::MaxIterations
-};
-
-extern CGlobalObject* g_object_01436e68;    // 0x01436E68
+namespace NEngineInternal { extern CEngineSimulationManager* GPSimulationManager; }   // 0x01436E68
 
 long CEngineSimulationBase::GetMaximumIterations() const
 {
-    return g_object_01436e68->m_field;
+    return NEngineInternal::GPSimulationManager->GetMaximumIterations();
 }

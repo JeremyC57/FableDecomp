@@ -1,0 +1,23 @@
+# leaf ?Render@CLandscapeBackgroundPatch@@QAEX_NAAJAA_N@Z  source_a=yes  
+EQ	EQ	00405c10	b,c	pickany	5	5	n	n	??2@YAPAXIPAX@Z
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0__true_type@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	40	-	n	n	?__copy_trivial@std@@YAPAXPBX0PAX@Z
+NOADDR	NOADDR	-	-	pickany	24	-	n	n	?IsSea@CEngineWaterBackgroundSubPatch@@QBE?B_NXZ
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	?IsEmpty@CEngineWaterBackgroundSubPatch@@QBE_NXZ
+NOADDR	NOADDR	-	-	pickany	14	-	n	n	?HasWater@CLandscapeBackgroundPatch@@QAE_NXZ
+NOADDR	NOADDR	-	-	pickany	17	-	n	n	??$_Construct@PAVCEngineWaterBackgroundSubPatch@@PAV1@@std@@YAXPAPAVCEngineWaterBackgroundSubPatch@@ABQAV1@@Z
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	?size@?$vector@PAVCEngineWaterBackgroundSubPatch@@V?$allocator@PAVCEngineWaterBackgroundSubPatch@@@std@@@std@@QBEIXZ
+NOADDR	NOADDR	-	-	pickany	23	-	n	n	?_M_set@?$vector@PAVCEngineWaterBackgroundSubPatch@@V?$allocator@PAVCEngineWaterBackgroundSubPatch@@@std@@@std@@IAEXPAPAVCEngineWaterBackgroundSubPatch@@00@Z
+NOADDR	NOADDR	-	-	pickany	28	-	n	n	?allocate@?$allocator@PAVCEngineWaterBackgroundSubPatch@@@std@@QAEPAPAVCEngineWaterBackgroundSubPatch@@IPBX@Z
+NOADDR	NOADDR	-	-	pickany	18	-	n	n	?deallocate@?$allocator@PAVCEngineWaterBackgroundSubPatch@@@std@@QAEXPAPAVCEngineWaterBackgroundSubPatch@@I@Z
+NOADDR	NOADDR	-	-	pickany	17	-	n	n	??$max@I@std@@YAABIABI0@Z
+NOADDR	NOADDR	-	-	pickany	29	-	n	n	??$fill_n@PAPAVCEngineWaterBackgroundSubPatch@@IPAV1@@std@@YAPAPAVCEngineWaterBackgroundSubPatch@@PAPAV1@IABQAV1@@Z
+NOADDR	NOADDR	-	-	pickany	1	-	n	n	??$__destroy_aux@PAPAVCEngineWaterBackgroundSubPatch@@@std@@YAXPAPAVCEngineWaterBackgroundSubPatch@@0ABU__true_type@0@@Z
+NOADDR	NOADDR	-	-	pickany	1	-	n	n	??$__destroy@PAPAVCEngineWaterBackgroundSubPatch@@PAV1@@std@@YAXPAPAVCEngineWaterBackgroundSubPatch@@00@Z
+NOADDR	NOADDR	-	-	pickany	1	-	n	n	??$_Destroy@PAPAVCEngineWaterBackgroundSubPatch@@@std@@YAXPAPAVCEngineWaterBackgroundSubPatch@@0@Z
+NOADDR	NOADDR	-	-	pickany	14	-	n	n	?_M_clear@?$vector@PAVCEngineWaterBackgroundSubPatch@@V?$allocator@PAVCEngineWaterBackgroundSubPatch@@@std@@@std@@IAEXXZ
+EQ	EQ	00be8f10	a,a2,b,c	pickany	216	216	y	y	?_M_insert_overflow@?$vector@PAVCEngineWaterBackgroundSubPatch@@V?$allocator@PAVCEngineWaterBackgroundSubPatch@@@std@@@std@@IAEXPAPAVCEngineWaterBackgroundSubPatch@@ABQAV3@ABU__true_type@2@I_N@Z
+NOADDR	NOADDR	-	-	pickany	50	-	n	n	?push_back@?$vector@PAVCEngineWaterBackgroundSubPatch@@V?$allocator@PAVCEngineWaterBackgroundSubPatch@@@std@@@std@@QAEXABQAVCEngineWaterBackgroundSubPatch@@@Z
+EQ	EQ	00be8ff0	a,b	pickany	50	50	y	y	?push_back@?$CArray@PAVCEngineWaterBackgroundSubPatch@@@@QAEXABQAVCEngineWaterBackgroundSubPatch@@@Z
+NOADDR	NOADDR	-	-	pickany	77	-	n	n	?AddMidgroundSeaPatchToRenderList@CEngineWaterRenderer@@QAEXQAVCEngineWaterBackgroundSubPatch@@_N@Z
+NOADDR	NOADDR	-	-	pickany	192	-	n	n	?AddBackgroundWaterPatchToRenderList@CEngineWaterRenderer@@QAEXQAVCEngineWaterBackgroundSubPatch@@_N@Z

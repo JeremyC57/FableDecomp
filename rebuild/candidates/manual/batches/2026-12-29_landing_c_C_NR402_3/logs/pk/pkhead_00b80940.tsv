@@ -1,0 +1,8 @@
+# leaf ?CalculateRunState@CEngineClothSimulationMeshBase@@IBE?AW4ERunState@CEngineSimulationBase@@ABVC3DVector@@M@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	25	-	n	n	??0C3DVector@@QAE@MMM@Z
+NOADDR	NOADDR	-	-	pickany	35	-	n	n	??GC3DVector@@QBE?AV0@ABV0@@Z
+NOADDR	NOADDR	-	-	pickany	27	-	n	n	??DC3DVector@@QBEMABV0@@Z
+NOADDR	NOADDR	-	-	pickany	31	-	n	n	?GetMagnitudeSquared@C3DVector@@QBEMXZ
+NOADDR	NOADDR	-	-	pickany	4	-	n	n	?GetDesc@CEngineCamera@@QBEABUCEngineCameraDesc@@XZ
+NOADDR	NOADDR	-	-	pickany	7	-	n	n	?GetLookVector@CEngineCamera@@QBEABVC3DVector@@XZ
+NOADDR	NOADDR	-	-	pickany	15	-	n	n	?GetFrustrumPlane@CEngineCamera@@QBEABVCPlane@@J@Z

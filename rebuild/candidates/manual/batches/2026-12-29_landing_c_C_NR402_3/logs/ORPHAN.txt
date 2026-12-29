@@ -1,0 +1,66 @@
+orphan check: 60 symbols leave the tables; 0 of them are still a landed row's live self (Leaf line, naming_status reader; 13554 live self addresses added)
+orphan check: 60 symbols lose their last address
+orphan check: 37496 landed candidate objects
+orphan check: 4 names no text rule can read, candidates from the symbol cache only: ?$S1@?1???0CEnginePrimitiveRenderer2D@@QAE@XZ@4IA ?$S1@?M@??RenderBackground@CEngineWaterRenderer@@AAEXM@Z@4IA ?lowEndColour@?M@??RenderBackground@CEngineWaterRenderer@@AAEXM@Z@4VCRGBFloatColour@@A ?lowEndConstant@?M@??RenderBackground@CEngineWaterRenderer@@AAEXM@Z@4VC4DVector@@A
+orphan check: preprocessor cache 40589 hits, 538 preprocessed, 25 hits repeated in full, 0 differ
+orphan check: symbol cache 37459 hits (3631 of them thin rows read from their unit), 37 compiled ($S/orphan_cache)
+  ?$S1@?1???0CEnginePrimitiveRenderer2D@@QAE@XZ@4IA: 0 landed objects define or reference it, 0 not cleared
+  ?$S1@?M@??RenderBackground@CEngineWaterRenderer@@AAEXM@Z@4IA: 0 landed objects define or reference it, 0 not cleared
+  ??0SimulationPointer@@QAE@PAVCEngineSimulationBase@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?AddSimulation@CEnginePrimitiveSimulationInfo@@QAEXIABUSimulationPointer@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?AddSimulation@CEnginePrimitiveSimulationInfo@@QAEXKABUCCountedPointer@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?AddSimulationInfo@CEngineSimulationManager_Methods@@QAEXABUSimulationInfoPointer@@_N1@Z: 0 landed objects define or reference it, 0 not cleared
+  ?B_DoReset@@YIHPAUB@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?BeginDisplacementRendering@CEngineScreenEffectDisplacementRenderer_Begin@@QAE_NXZ: 0 landed objects define or reference it, 0 not cleared
+  ?BeginOutlineRendering@CEngineScreenEffectOutlineGlow_Begin@@QAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?FinishOutlineRendering@CEngineScreenEffectOutlineGlow_Finish@@QAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?InitialiseSimulation@CEngineInternalPrimitiveStaticMesh_Methods@@QAEXPBVC3DMeshInfo@@ABVC3DMesh2@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?InsertGrow_00bf5ee0@CRetailVector_SRecord28@@QAEXPAUSRecord28@@ABU2@ABUSScalarTag@@K_N@Z: 0 landed objects define or reference it, 0 not cleared
+  ?PushBack_SRecord28_00bf5fe0@CRetailVector_SRecord28@@QAEXABUSRecord28@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?RestoreCaptureBlock@CRenderManagerCoreView@@QAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?RestoreCaptureBlockAtGlobal@@YIXPAUCRenderStateManagerCaptureView@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Set@CShaderBankStateBlock@@QAEXPAVCEngineVideoOptionsDef@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?SetEffectQuality@CEngineScreenEffectColourFilter@@QAEXPAVCEngineVideoOptionsDef@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?SetViewport@CDisplayManager@@QAEXPAX@Z: 0 landed objects define or reference it, 0 not cleared
+  ?SmartRestoreComponentVideoMemory@CEngine@@QAE?AW4ESmartRestoreComponentVideoMemoryResult@@XZ: 0 landed objects define or reference it, 0 not cleared
+  ?TesselatePatch@CWaterSubPatchMethods@@QAE_NAAVCTesselationData@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?gWaterRenderer@@3PAUCWaterRendererNative@@A: 0 landed objects define or reference it, 0 not cleared
+  ?g_SimulationManager@@3PAUCEngineSimulationManager_Methods@@A: 0 landed objects define or reference it, 0 not cleared
+  ?g_object_01436e68@@3PAUCGlobalObject@@A: 0 landed objects define or reference it, 0 not cleared
+  ?g_pColourFilter@@3PAVCEngineScreenEffectColourFilter@@A: 0 landed objects define or reference it, 0 not cleared
+  ?g_pEngineBillboardGenerator@@3PAVCEngineBillboardGenerator@@A: 0 landed objects define or reference it, 0 not cleared
+  ?g_pEngineDef_01436e20@@3PBVCEngineDef@@B: 0 landed objects define or reference it, 0 not cleared
+  ?g_pEngineInputManager_01436e10@@3PAVCInputManager@@A: 0 landed objects define or reference it, 0 not cleared
+  ?g_pEngineSurfaceCompositionManager@@3PAVCEngineSurfaceCompositionManager@@A: 0 landed objects define or reference it, 0 not cleared
+  ?g_pEngineWaterRenderer@@3PAVCEngineWaterRenderer@@A: 0 landed objects define or reference it, 0 not cleared
+  ?g_pEngineWeatherRenderer@@3PAVCEngineWeatherRenderer@@A: 0 landed objects define or reference it, 0 not cleared
+  ?g_pEngine_01436e98@@3PAUCEngineGlobal_01436e98@@A: 0 landed objects define or reference it, 0 not cleared
+  ?g_pGlowRenderer_01436e34@@3PAVCEngineScreenEffectGlowRenderer@@A: 0 landed objects define or reference it, 0 not cleared
+  ?g_pPrimitiveManagers@@3PAUCEnginePrimitiveManagerTable@@A: 0 landed objects define or reference it, 0 not cleared
+  ?g_pRadialBlurRenderer_01436e30@@3PAVCEngineScreenEffectRadialBlurRenderer@@A: 0 landed objects define or reference it, 0 not cleared
+  ?g_pRenderManagerCore@@3PAUCRenderManagerCore@@A: 0 landed objects define or reference it, 0 not cleared
+  ?g_pRenderManagerCore@@3PAUCRenderManagerCoreView@@A: 0 landed objects define or reference it, 0 not cleared
+  ?g_pRenderManagerCore@@3PAVCRenderManagerCore@@A: 0 landed objects define or reference it, 0 not cleared
+  ?g_pRenderSettings@@3PAUSRenderSettings@@A: 0 landed objects define or reference it, 0 not cleared
+  ?g_pRenderSettings_01436e20@@3PAUSRenderSettings_01436e20@@A: 0 landed objects define or reference it, 0 not cleared
+  ?g_pRenderStateManager@@3PAUCRenderManagerCoreView@@A: 0 landed objects define or reference it, 0 not cleared
+  ?g_pRenderStateManager@@3PAVCRenderStateManager@@A: 0 landed objects define or reference it, 0 not cleared
+  ?g_pRenderStateManager_013cb508@@3PAUCRenderStateManagerCaptureView@@A: 0 landed objects define or reference it, 0 not cleared
+  ?g_pScreenEffectColourFilter@@3PAVCEngineScreenEffectColourFilter@@A: 0 landed objects define or reference it, 0 not cleared
+  ?g_pScreenEffectState_01436e40@@3PAUSScreenEffectState_01436e40@@A: 0 landed objects define or reference it, 0 not cleared
+  ?g_pSeaBodyManager_01436e54@@3PAUCSeaBodyManager_01436e54@@A: 0 landed objects define or reference it, 0 not cleared
+  ?g_pShaderBankStateBlock@@3PAUCShaderBankStateBlock@@A: 0 landed objects define or reference it, 0 not cleared
+  ?g_pVideoOptionsListener@@3PAUCEngineVideoOptionsListener@@A: 0 landed objects define or reference it, 0 not cleared
+  ?g_renderStateDefault_01396dd0@@3KA: 0 landed objects define or reference it, 0 not cleared
+  ?g_renderStateDefault_01396e34@@3KA: 0 landed objects define or reference it, 0 not cleared
+  ?g_renderStateDefault_01396f3c@@3KA: 0 landed objects define or reference it, 0 not cleared
+  ?g_renderStateDefault_01396f9c@@3KA: 0 landed objects define or reference it, 0 not cleared
+  ?g_renderStateDefault_01396fb8@@3KA: 0 landed objects define or reference it, 0 not cleared
+  ?g_renderStateValue_01396dc8@@3KA: 0 landed objects define or reference it, 0 not cleared
+  ?g_renderStateValue_01396dcc@@3KA: 0 landed objects define or reference it, 0 not cleared
+  ?g_renderStateValue_01396dd0@@3KA: 0 landed objects define or reference it, 0 not cleared
+  ?lowEndColour@?M@??RenderBackground@CEngineWaterRenderer@@AAEXM@Z@4VCRGBFloatColour@@A: 0 landed objects define or reference it, 0 not cleared
+  ?lowEndConstant@?M@??RenderBackground@CEngineWaterRenderer@@AAEXM@Z@4VC4DVector@@A: 0 landed objects define or reference it, 0 not cleared
+  ?push_back@?$vector@PAVCWaterPatchMesh@@V?$allocator@PAVCWaterPatchMesh@@@std@@@std@@QAEXABQAVCWaterPatchMesh@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?push_back@CBoxedWaterPatchVector@@QAEXABUSBoxedWaterPatch@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?resize@CSimulationArray@@QAEXKABUCCountedPointer@@@Z: 0 landed objects define or reference it, 0 not cleared

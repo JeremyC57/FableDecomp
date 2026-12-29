@@ -1,0 +1,2 @@
+SELECTION_CHANGE 00bf5fe0 NODUPLICATES -> ANY NOT STATED (template) ?push_back@?$CArray@U?$pair@VC3DBoundingBox@@PAVCWaterPatchMesh@@@std@@@@QAEXABU?$pair@VC3DBoundingBox@@PAVCWaterPatchMesh@@@std@@@Z
+SELECTION_CHANGE summary: 54 rows measured, 53 unchanged, 1 changed, 0 not measured

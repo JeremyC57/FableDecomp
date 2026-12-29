@@ -192,6 +192,10 @@ public:
     void OverrideRain(float strength);                       // 0x00B50EE0
     void OverrideSnow(float strength);                       // 0x00B50F40
 #endif
+#ifdef FABLE_RETAIL_CENGINEWEATHERRENDERER_SETEFFECTQUALITY
+    // Opt-in (rows 0x00B50C60, 0x00B24690): ?SetEffectQuality@CEngineWeatherRenderer@@QAEXABVCEngineVideoOptionsDef@@@Z (PDB, public). Declaration only.
+    void SetEffectQuality(const class CEngineVideoOptionsDef& def);   // 0x00B50C60
+#endif
 };
 #pragma pack(pop)
 

@@ -32,6 +32,11 @@ class CEngineScene : public CBaseClassNonCopyable {
 public:
     void RenderEntireScene(EEngineRenderLayer layer);
     void InvalidateBoundingBoxesAndDrawDistances(); // Ego_r00A46C40/FableWin02E21B80; native00B93500
+#ifdef FABLE_RETAIL_CENGINESCENE_CTOR
+    // Opt-in (row 0x00B33B50): ??0CEngineScene@@QAE@MKMMABVCCharString@@@Z (all three PDBs). Declaration only: no layout change.
+    CEngineScene(float map_size, unsigned long max_map_levels, float max_primitive_cell_size_ratio, float max_average_primitives_per_cell,
+                 const CCharString& name);                                   // 0x00B94A80
+#endif
 #ifdef FABLE_RETAIL_CENGINESCENE_ENUMERATESCENE
     // Opt-in (row 0x00B320A0): Ego_r.pdb / FableWin.pdb ?EnumerateScene@CEngineScene@@QAEXAAVCEngineSceneEnumerator@@@Z, out of line in retail. Declaration only.
 public:

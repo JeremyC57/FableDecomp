@@ -1,0 +1,6 @@
+# leaf ?SmartRestoreComponentVideoMemory@CEngine@@AAE?AW4ESmartRestoreComponentVideoMemoryResult@1@XZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	34	-	n	n	?GetNextLowerQualitySetting@CEngine@@AAE?AW4EEngineVideoOptionQuality@@W42@@Z
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	?begin@?$vector@PAVCEngineComponent@@V?$allocator@PAVCEngineComponent@@@std@@@std@@QAEPAPAVCEngineComponent@@XZ
+NOADDR	NOADDR	-	-	pickany	4	-	n	n	?end@?$vector@PAVCEngineComponent@@V?$allocator@PAVCEngineComponent@@@std@@@std@@QAEPAPAVCEngineComponent@@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	?Get@?$CDefPointer@$$CBVCEngineVideoOptionsDef@@@@QBEPBVCEngineVideoOptionsDef@@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??D?$CDefPointer@$$CBVCEngineVideoOptionsDef@@@@QBEABVCEngineVideoOptionsDef@@XZ

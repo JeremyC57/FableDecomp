@@ -5,7 +5,7 @@ struct B { int r; };
 static int g_reset_ret;
 static B* g_last_base;
 
-int __fastcall B_DoReset(B* self) {
+int __fastcall SmartRestoreComponentVideoMemory(B* self) {
     g_last_base = self;
     return g_reset_ret;
 }
@@ -18,7 +18,7 @@ class CEngine { public:
 bool __fastcall CEngine_OnPostDeviceReset(CEngine* self) {
     if (self->flag_b1) {
         B* base = (B*)((char*)self - 0xc);
-        return B_DoReset(base) != 2;
+        return SmartRestoreComponentVideoMemory(base) != 2;
     }
     return true;
 }

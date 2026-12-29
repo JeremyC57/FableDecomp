@@ -21,7 +21,9 @@ class CEngineInternalPrimitiveBase;
 class CEnginePrimitiveTypeList;
 class CEngineSubPrimitiveBase;
 class CEngineSubPrimitiveChain;
+#ifndef FABLE_ENGINE_PRIMITIVE_ENUMS_H   // engine/CEnginePrimitiveEnums.h, when it stands before this header, has the same enum
 #include "engine/EEnginePrimitiveType.h"
+#endif
 enum EEngineRenderLayer;
 enum ERenderPassType;
 enum ERendered;

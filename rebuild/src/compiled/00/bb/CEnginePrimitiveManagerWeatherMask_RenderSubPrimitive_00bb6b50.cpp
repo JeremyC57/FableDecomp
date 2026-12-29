@@ -1,10 +1,6 @@
 // CEnginePrimitiveManagerWeatherMask::RenderSubPrimitive(CEngineSubPrimitiveBase&, ERenderPassType) -- copies the parent weather-mask primitive's sphere, box, inverse transform and scale into a CWeatherMask and hands it with the primitive's flags to the weather renderer
 // Leaf: ?RenderSubPrimitive@CEnginePrimitiveManagerWeatherMask@@UAEXAAVCEngineSubPrimitiveBase@@W4ERenderPassType@@@Z
-// Naming (NF541, 2026-11-30; NF540-4, R489-3): Ego_r.pdb / FableWin.pdb ?RenderSubPrimitive@CEnginePrimitiveManagerWeatherMask@@UAEXAAVCEngine
-//   SubPrimitiveBase@@W4ERenderPassType@@@Z (the catalog signature); the pass type is the ERenderPassType enum from engine/CEngineRenderEnums.h
-//   (was `long`; unused). No engine header declares CEnginePrimitiveManagerWeatherMask, so the row-local model is respelled (NF533-1). The
-//   AddWeatherMask stand-in body is HEAD's, unchanged (the 0x00B50C80 unit is header-lane work, NF540-4). Was
-//   ?RenderSubPrimitive@CEnginePrimitiveManagerWeatherMask@@UAEXAAVCEngineSubPrimitiveBase@@J@Z.
+// Name: Ego_r.pdb / FableWin.pdb; slot 5 of the class table (engine/CEnginePrimitiveManagerWeatherMask.h).
 // Plan phase 3 (2026-11-04), C3DVector wave: the local C3DVector stand-in replaced by the shared engine/C3DVector.h (PDB C3DVector TPI 0x2783: public X/Y/Z at 0/4/8, size 12).
 // Link fix (LF2_WEATHERMASK_1): the row-local stand-in body of AddWeatherMask (a strong copy of ?AddWeatherMask@CEngineWeatherRenderer@@QAEXABVCWeatherMask@@K@Z
 //   that this object bound instead of the row at 0x00B50C80) is removed; the call now resolves to that row. The mask is passed as a
@@ -23,8 +19,8 @@
 
 // Ported (LF2_WEATHERMASK_1) off its local C3DBoundingSphere / C3DBoundingBox / CMatrix3x4 / CWeatherMask / CEngineSubPrimitiveBase /
 //   CEngineWeatherRenderer models onto the shared headers (CWeatherMask's member-initialising constructor and AddWeatherMask through guarded
-//   opt-ins). CEngineInternalPrimitiveWeatherMask has no engine header: it stays a row-local class over the shared
-//   CEngineInternalPrimitiveBase (0x48 bytes), with the mask data at its PDB offsets.
+//   opt-ins). CEngineInternalPrimitiveWeatherMask
+//   comes from its shared header too (friend switch: no PDB has a reader for its members).
 #include "fable_compiler.h"
 #define FABLE_RETAIL_DEF_CLASS_BASE
 #define FABLE_RETAIL_CENGINEPERSISTENTPRIMITIVEBASE
@@ -44,23 +40,15 @@
 #include "engine/CEngineInternalPrimitiveBase.h"
 #include "engine/CEngineSubPrimitiveBase.h"
 #include "engine/CEngineWeatherRenderer.h"
+#include "engine/CEnginePrimitiveManagerWeatherMask.h"
+#define FABLE_RETAIL_CENGINEINTERNALPRIMITIVEWEATHERMASK_FRIEND   // the manager reads the members of the primitive
+#include "engine/CEngineInternalPrimitiveWeatherMask.h"
 
-class CEngineInternalPrimitiveWeatherMask : public CEngineInternalPrimitiveBase { public:   // PDB: the mask data after the 0x48-byte base
-    C3DBoundingSphere BSphere;                           // +0x48
-    C3DBoundingBox    BBox;                              // +0x58
-    CMatrix3x4        InvTransform;                      // +0x70
-    float             Scale;                             // +0xa0
-    unsigned long     Flags;                             // +0xa4
-};
 
-extern CEngineWeatherRenderer* g_pEngineWeatherRenderer;  // 0x01436E44
-
-class CEnginePrimitiveManagerWeatherMask { public:
-    virtual void RenderSubPrimitive(CEngineSubPrimitiveBase& subPrimitive, ERenderPassType passType);
-};
+class CEngineWeatherRenderer; namespace NEngineInternal { extern CEngineWeatherRenderer* GPWeatherRenderer; }  // 0x01436E44
 
 void CEnginePrimitiveManagerWeatherMask::RenderSubPrimitive(CEngineSubPrimitiveBase& subPrimitive, ERenderPassType passType)
 {
     CEngineInternalPrimitiveWeatherMask* primitive = static_cast<CEngineInternalPrimitiveWeatherMask*>(subPrimitive.GetParentBase());
-    g_pEngineWeatherRenderer->AddWeatherMask(CWeatherMask(primitive->BSphere, primitive->BBox, primitive->InvTransform, primitive->Scale), primitive->Flags);
+    NEngineInternal::GPWeatherRenderer->AddWeatherMask(CWeatherMask(primitive->BSphere, primitive->BBox, primitive->InvTransform, primitive->Scale), primitive->Flags);
 }

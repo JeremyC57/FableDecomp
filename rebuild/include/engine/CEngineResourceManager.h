@@ -147,6 +147,11 @@ public:
     // ?GetPShaderResource@CEngineResourceManager@@QBEPBVCShaderResource@@XZ (+0x2A98) and the scratch-manager member read
     // (+0x3190: 0x00B71880 / 0x00B6D630 / 0x00B23F60); Ego_r.pdb / FableWin.pdb out-of-line GetIndexBufferMemPool 0x00B3B0A0,
     // GetIndexBufferUsage 0x00B3B060, GetVertexBufferUsage 0x00B3B030.
+#ifdef FABLE_RETAIL_CENGINERESOURCEMANAGER_RESIZEHIRESTEXTUREMEMORY
+    // Opt-in (row 0x00B24690): ?ResizeHiresTextureMemory@CEngineResourceManager@@QAE_NJ@Z (all three PDBs), out of line in retail.
+    // Declaration only: no layout change.
+    bool ResizeHiresTextureMemory(long size);                            // 0x00B3B4F0
+#endif
     EIndexBufferPool GetIndexBufferMemPool();                            // 0x00B3B0A0
     unsigned long GetIndexBufferUsage();                                 // 0x00B3B060
     unsigned long GetVertexBufferUsage();                                // 0x00B3B030

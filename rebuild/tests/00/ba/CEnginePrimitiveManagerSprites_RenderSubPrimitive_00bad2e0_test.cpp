@@ -1,135 +1,102 @@
-// Behaviour test for CEnginePrimitiveManagerSprites::RenderSubPrimitive @ 0x00BAD2E0
+// Behaviour test for 0x00BAD2E0 CEnginePrimitiveManagerSprites::RenderSubPrimitive(CEngineSubPrimitiveBase&, ERenderPassType), linked with the object of the row.
+// the sprite group (manager 27 of the type table) draws the sprite with constant layout 5, clamped texture, the depth test
+// of the sprite, alpha blending; no depth writing, alpha test or fog; all inside a capture block.
+// The states are tried unsaved, saved already, and with the wanted value already.
+// The row's function and its callees are bound by their decorated names; the callees stand here and write down their calls.
 #include <cstdio>
-struct CTrackedRenderState {
-    long          m_stateId;
-    unsigned long m_value;
-    unsigned long m_captureMask;
-    long          m_appliedValue;
-    bool          m_queued;
-};
-struct SCapturedRenderState {
-    CTrackedRenderState* m_pState;
-    unsigned long        m_priorValue;
-};
-struct CoreBase {
-    SCapturedRenderState m_captured[64];
-    CTrackedRenderState* m_dirty[64];
-    long                 m_capturedCount;
-    long                 m_dirtyCount;
-    unsigned long        m_captureMask;
-};
-static void SetState(CTrackedRenderState& state, unsigned long value, CoreBase* core)
-{
-    if (state.m_value != value) {
-        if ((core->m_captureMask & state.m_captureMask) == 0) {
-            state.m_captureMask |= core->m_captureMask;
-            core->m_captured[core->m_capturedCount].m_pState = &state;
-            core->m_captured[core->m_capturedCount].m_priorValue = state.m_value;
-            ++core->m_capturedCount;
-        }
-        state.m_value = value;
-        if (!state.m_queued) {
-            state.m_queued = true;
-            core->m_dirty[core->m_dirtyCount] = &state;
-            ++core->m_dirtyCount;
-        }
-    }
-}
-static void InitState(CTrackedRenderState& s, unsigned long v) { s.m_stateId = 0; s.m_value = v; s.m_captureMask = 0; s.m_appliedValue = 0; s.m_queued = false; }
+#include <cstdlib>
 #include <cstring>
-static char g_log[512];
-static void Log(const char* s) { std::strcat(g_log, s); }
-class CTexture { public: int id; };
-class CVertexShader { public: int id; };
-class CPixelShader { public: int id; };
-struct CStaticShaderManager {
-    bool VertexShadersEnabled, PixelShadersEnabled;
-    long CurrentVSConstantLayoutIndex;
-    void SetVertexShadersEnabled(bool b) { VertexShadersEnabled = b; Log(b ? "v+" : "v-"); }
-    void SetPixelShadersEnabled(bool b) { PixelShadersEnabled = b; Log(b ? "p+" : "p-"); }
-    void SetVertexShaderConstantLayout(long l) { CurrentVSConstantLayoutIndex = l; Log("L"); }
-};
-static CStaticShaderManager g_ShaderRenderManager;
-struct CShaderRenderManagerMock {
-    CVertexShader* vs; CPixelShader* ps;
-    void ApplyVertexShader(CVertexShader* s, bool) { vs = s; Log("VS"); }
-    void ApplyPixelShader(CPixelShader* s) { ps = s; Log("PS"); }
-    void PrepareForRender(unsigned long) { Log("R"); }
-};
-static CShaderRenderManagerMock g_shaderMgr;
-struct CRenderStateManagerMock {
-    int depth;
-    void OpenCaptureBlock() { ++depth; Log("["); }
-    void RestoreCaptureBlock() { --depth; Log("]"); }
-};
-static CRenderStateManagerMock g_rsm;
-static CTexture* g_drawnTexture;
-static long g_drawnStride, g_drawnVerts;
-static void DrawAsIndexedTris(CTexture** tex, long, const void*, long stride, long verts, const unsigned short*, long)
+#include <cstdarg>
+#include <new>
+
+static int g_bad = 0; static char g_log[8192]; static int g_logLength = 0;
+#define CHECK(c) do { if (!(c)) { ++g_bad; std::printf("line %d: %s\n", __LINE__, #c); } } while (0)
+static void ClearLog() { g_logLength = 0; g_log[0] = 0; }
+static void Log(const char* format, ...)
 {
-    g_drawnTexture = *tex; g_drawnStride = stride; g_drawnVerts = verts; Log("D");
+    va_list list; va_start(list, format);
+    if (g_logLength < 7900) g_logLength += vsprintf(g_log + g_logLength, format, list);
+    va_end(list);
 }
-struct CShaderEnableSaver {
-    bool m_vertexShaders, m_pixelShaders;
-    CShaderEnableSaver(bool v, bool p)
-    {
-        m_vertexShaders = g_ShaderRenderManager.VertexShadersEnabled; g_ShaderRenderManager.SetVertexShadersEnabled(v);
-        m_pixelShaders = g_ShaderRenderManager.PixelShadersEnabled; g_ShaderRenderManager.SetPixelShadersEnabled(p);
-    }
-    ~CShaderEnableSaver()
-    {
-        g_ShaderRenderManager.SetVertexShadersEnabled(m_vertexShaders);
-        g_ShaderRenderManager.SetPixelShadersEnabled(m_pixelShaders);
-    }
-};
-struct CShaderLayoutSaver {
-    long m_layout;
-    CShaderLayoutSaver(long l) { m_layout = g_ShaderRenderManager.CurrentVSConstantLayoutIndex; g_ShaderRenderManager.SetVertexShaderConstantLayout(l); }
-    ~CShaderLayoutSaver() { g_ShaderRenderManager.SetVertexShaderConstantLayout(m_layout); }
-};
-struct CRenderStateCaptureBlock {
-    CRenderStateCaptureBlock() { g_rsm.OpenCaptureBlock(); }
-    ~CRenderStateCaptureBlock() { g_rsm.RestoreCaptureBlock(); }
-};
-static void ResetEnv() { g_log[0] = 0; g_drawnTexture = 0; g_ShaderRenderManager.VertexShadersEnabled = false; g_ShaderRenderManager.PixelShadersEnabled = false; g_ShaderRenderManager.CurrentVSConstantLayoutIndex = 0; g_rsm.depth = 0; }
-struct Core : CoreBase { CTrackedRenderState s2ee4, s2f84, s2868, s2854, s28b8, s28cc, s2944; };
-static Core g_core;
-static unsigned long g_default_01396dd0 = 6;
-struct Sprite { unsigned long ZBuffer; };
-struct SubPrimitive { Sprite* Parent; };
-static SubPrimitive* g_rendered; static int g_renderedPass;
-static void UpdateGlobalLightingStates() { Log("G"); }
-static void ResetWorldTransform() { Log("W"); }
-static void RenderSingleSprite(SubPrimitive* s, int pass) { g_rendered = s; g_renderedPass = pass; Log("S"); }
-static void RenderSubPrimitive(SubPrimitive& sub, int pass)
+static void CheckLog(const char* expected, int line)
 {
-    CRenderStateCaptureBlock capture;
-    CShaderLayoutSaver layout(5);
-    SetState(g_core.s2ee4, g_default_01396dd0, &g_core);
-    SetState(g_core.s2f84, g_default_01396dd0, &g_core);
-    SetState(g_core.s2868, sub.Parent->ZBuffer, &g_core);
-    SetState(g_core.s2854, 0, &g_core);
-    SetState(g_core.s28b8, 1, &g_core);
-    SetState(g_core.s28cc, 0, &g_core);
-    SetState(g_core.s2944, 0, &g_core);
-    UpdateGlobalLightingStates();
-    ResetWorldTransform();
-    RenderSingleSprite(&sub, pass);
-    ResetWorldTransform();
+    if (std::strcmp(g_log, expected) != 0) { ++g_bad; std::printf("line %d: calls\n  are  %s\n  want %s\n", line, g_log, expected); }
+    ClearLog();
 }
+#define CHECKLOG(s) CheckLog(s, __LINE__)
+template <class T> static T& At(void* block, int offset) { return *(T*)((char*)block + offset); }
+
+#pragma comment(linker, "/alternatename:@RenderSubPrimitive@16=?RenderSubPrimitive@CEnginePrimitiveManagerSprites@@UAEXAAVCEngineSubPrimitiveBase@@W4ERenderPassType@@@Z")
+#pragma comment(linker, "/alternatename:?RestoreCaptureBlock@CRenderStateManager@@QAEXXZ=@RestoreCaptureBlock@4")
+#pragma comment(linker, "/alternatename:?StateManager@CRenderStateCaptureBlock@@0PAVCRenderStateManager@@A=_g_states")
+#pragma comment(linker, "/alternatename:?GPRenderManager@NEngineInternal@@3PAVCRenderManager@@A=_g_render")
+#pragma comment(linker, "/alternatename:?D3DTextureUVModeTable@CRenderStateManager@@0PAKA=_g_uvModes")
+#pragma comment(linker, "/alternatename:?GPShaderRenderManager@NEngineInternal@@3PAVCShaderRenderManager@@A=_g_shader")
+#pragma comment(linker, "/alternatename:?ResetWorldTransform@CShaderRenderManager@@QAEXXZ=@ResetWorld@4")
+#pragma comment(linker, "/alternatename:?SingletonInstance@CShaderRenderManager@@0V1@A=_g_singleton")
+#pragma comment(linker, "/alternatename:?SetVertexShaderConstantLayout@CShaderRenderManager@@QAEXJ@Z=@SetLayout@12")
+#pragma comment(linker, "/alternatename:?RenderSingleSprite@CEnginePrimitiveManagerParticleSpriteGroup@@QAEXAAVCEngineSubPrimitiveBase@@W4ERenderPassType@@@Z=@RenderSingleSprite@16")
+#pragma comment(linker, "/alternatename:?UpdateGlobalLightingStates@CEngineLightingManager@@QAEXXZ=@UpdateLighting@4")
+#pragma comment(linker, "/alternatename:?GPLightingManager@NEngineInternal@@3PAVCEngineLightingManager@@A=_g_lighting")
+#pragma comment(linker, "/alternatename:?GPPrimitiveTypeInfo@NEngineInternal@@3PAVCEnginePrimitiveTypeInfo@@A=_g_types")
+extern "C" void __fastcall RenderSubPrimitive(void* self, void*, void* subPrimitive, int pass);
+static const bool g_captures = true;
+// The render manager: a state is five words at the offsets of CRenderStateManager::CDeviceState (+0x2818): value of the device, wanted value, blocks that saved
+// it, parameter, "on the update list".
+static char g_manager[0x4000]; extern "C" { void* g_render = g_manager; char g_behindRender[16] = { 0 }; }
+enum { STATE_FIRST = 0x2818, STATE_SIZE = 0x14, STATE_COUNT = 231, FRESH = 0, SAVED = 1, SAME = 2 };
+struct CExpected { int Offset; unsigned long Value; };
+static unsigned long Old(int offset) { return 5000 + (offset - STATE_FIRST) / STATE_SIZE; }
+// FRESH: no state is saved or listed; SAVED: every state is saved in this block and listed; SAME: every state has the wanted value already
+static void SetStates(int mode, const CExpected* expected, int count, int stackSize, unsigned long mask)
+{
+    std::memset(g_manager, 0, sizeof g_manager); int i;
+    for (i = 0; i < STATE_COUNT; ++i) {
+        int offset = STATE_FIRST + i * STATE_SIZE;
+        At<unsigned long>(g_manager, offset + 4) = Old(offset); At<long>(g_manager, offset + 8) = mode == SAVED ? 4 : 8; At<bool>(g_manager, offset + 16) = mode == SAVED;
+    }
+    if (mode == SAME) for (i = 0; i < count; ++i) At<unsigned long>(g_manager, expected[i].Offset + 4) = expected[i].Value;
+    At<long>(g_manager, 0x2808) = stackSize; At<long>(g_manager, 0x280C) = 3; At<unsigned long>(g_manager, 0x2814) = mask;
+}
+static void CheckStates(int mode, const CExpected* expected, int count, int line)
+{
+    int i, k, bad = g_bad; const int stack = 2 + (g_captures ? 1 : 0);
+    if (g_captures) CHECK(At<void*>(g_manager, 8 + 2 * 8) == g_manager + 0x3A24);
+    CHECK(At<long>(g_manager, 0x2814) == 4 && At<long>(g_manager, 0x2808) == stack + (mode == FRESH ? count : 0) && At<long>(g_manager, 0x280C) == 3 + (mode == FRESH ? count : 0));
+    for (i = 0; i < STATE_COUNT; ++i) {
+        int offset = STATE_FIRST + i * STATE_SIZE;
+        for (k = 0; k < count && expected[k].Offset != offset; ++k) { }
+        bool changed = k < count && mode != SAME;
+        CHECK(At<unsigned long>(g_manager, offset + 4) == (k < count ? expected[k].Value : Old(offset)) && At<long>(g_manager, offset) == 0 && At<long>(g_manager, offset + 12) == 0);
+        CHECK(At<long>(g_manager, offset + 8) == (mode == SAVED ? 4 : changed ? 12 : 8) && At<bool>(g_manager, offset + 16) == (mode == SAVED || changed));
+        if (g_bad != bad) { std::printf("state +0x%X, line %d, case %d\n", offset, line, mode); return; }
+    }
+    for (k = 0; k < count && mode == FRESH; ++k) {
+        CHECK(At<void*>(g_manager, 8 + 8 * (stack + k)) == g_manager + expected[k].Offset && At<unsigned long>(g_manager, 12 + 8 * (stack + k)) == Old(expected[k].Offset));
+        CHECK(At<void*>(g_manager, 0x2008 + 4 * (3 + k)) == g_manager + expected[k].Offset);
+    }
+}
+extern "C" { void* g_states = g_manager; }
+extern "C" void __fastcall RestoreCaptureBlock(void* self) { CHECK(self == g_manager); Log("restore"); }
+static long g_typeData[64], g_sub[8]; static unsigned char g_sprite[0x90];
+extern "C" { unsigned long g_uvModes[4] = { 31, 32, 33, 34 }; void *g_shader = (void*)5, *g_lighting = (void*)6; void* g_types = g_typeData; char g_singleton[0x2000]; }
+extern "C" void __fastcall ResetWorld(void* self) { Log("world%d ", self); }
+extern "C" void __fastcall SetLayout(void* self, void*, long layout) { CHECK(self == g_singleton); Log("layout%d ", layout); At<long>(g_singleton, 8) = layout; }
+extern "C" void __fastcall UpdateLighting(void* self) { Log("lighting%d ", self); }
+extern "C" void __fastcall RenderSingleSprite(void* self, void*, void* subPrimitive, int pass) { CHECK(subPrimitive == g_sub); Log("sprite%d:%d ", self, pass); }
 int main()
 {
-    g_core.m_captureMask = 2;
-    InitState(g_core.s2ee4, 0); InitState(g_core.s2f84, 0); InitState(g_core.s2868, 0); InitState(g_core.s2854, 1);
-    InitState(g_core.s28b8, 1); InitState(g_core.s28cc, 1); InitState(g_core.s2944, 1);
-    Sprite sp; sp.ZBuffer = 1; SubPrimitive sub; sub.Parent = &sp;
-    ResetEnv(); g_ShaderRenderManager.CurrentVSConstantLayoutIndex = 3;
-    RenderSubPrimitive(sub, 2);
-    // s28b8 already 1: six states change
-    if (std::strcmp(g_log, "[LGWSWL]") != 0 || g_rendered != &sub || g_renderedPass != 2 || g_core.m_dirtyCount != 6
-        || g_core.s2868.m_value != 1 || g_core.s2ee4.m_value != 6 || g_ShaderRenderManager.CurrentVSConstantLayoutIndex != 3) {
-        std::printf("00bad2e0_TEST FAIL\n"); return 1;
+    int i;
+    for (i = 0; i < 64; ++i) g_typeData[i] = 100 + i;
+    g_sub[3] = (long)g_sprite;
+    for (i = 0; i < 6; ++i) {
+        CExpected expected[7] = { { 0x2EE4, 33 }, { 0x2F84, 33 }, { 0x2868, 1 }, { 0x2854, 0 }, { 0x28B8, 1 }, { 0x28CC, 0 }, { 0x2944, 0 } };
+        expected[2].Value = i & 1; g_sprite[0x84] = (unsigned char)(i & 1 ? 0x40 : 0xBF);
+        SetStates(i / 2, expected, 7, 2, 2); At<long>(g_singleton, 8) = 9;
+        RenderSubPrimitive(0, 0, g_sub, 6);
+        CHECKLOG("layout5 lighting6 world5 sprite131:6 world5 layout9 restore"); CheckStates(i / 2, expected, 7, __LINE__);
     }
+    if (g_bad) { std::printf("00bad2e0 FAIL\n"); return 1; }
     std::printf("00bad2e0_TEST PASS\n");
     return 0;
 }

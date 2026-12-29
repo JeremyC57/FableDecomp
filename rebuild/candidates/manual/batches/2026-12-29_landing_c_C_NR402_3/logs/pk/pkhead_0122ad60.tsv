@@ -1,0 +1,19 @@
+# leaf _$E2  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0__true_type@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	?size@?$vector@PAVCEngineScene@@V?$allocator@PAVCEngineScene@@@std@@@std@@QBEIXZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0?$allocator@PAVCEngineScene@@@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	1	-	n	n	??1?$allocator@PAVCEngineScene@@@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	1	-	n	n	??1?$_STLP_alloc_proxy@PAPAVCEngineScene@@PAV1@V?$allocator@PAVCEngineScene@@@std@@@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	18	-	n	n	?deallocate@?$allocator@PAVCEngineScene@@@std@@QAEXPAPAVCEngineScene@@I@Z
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	??0?$allocator@PAVCEngineScene@@@std@@QAE@ABV01@@Z
+NOADDR	NOADDR	-	-	pickany	1	-	n	n	??$__destroy_aux@PAPAVCEngineScene@@@std@@YAXPAPAVCEngineScene@@0ABU__true_type@0@@Z
+NOADDR	NOADDR	-	-	pickany	14	-	n	n	??1?$_Vector_base@PAVCEngineScene@@V?$allocator@PAVCEngineScene@@@std@@@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	??0?$_STLP_alloc_proxy@PAPAVCEngineScene@@PAV1@V?$allocator@PAVCEngineScene@@@std@@@std@@QAE@ABV?$allocator@PAVCEngineScene@@@1@PAPAVCEngineScene@@@Z
+NOADDR	NOADDR	-	-	pickany	1	-	n	n	??$__destroy@PAPAVCEngineScene@@PAV1@@std@@YAXPAPAVCEngineScene@@00@Z
+NOADDR	NOADDR	-	-	pickany	15	-	n	n	??0?$_Vector_base@PAVCEngineScene@@V?$allocator@PAVCEngineScene@@@std@@@std@@QAE@ABV?$allocator@PAVCEngineScene@@@1@@Z
+NOADDR	NOADDR	-	-	pickany	1	-	n	n	??$_Destroy@PAPAVCEngineScene@@@std@@YAXPAPAVCEngineScene@@0@Z
+NOADDR	NOADDR	-	-	pickany	14	-	n	n	??1?$vector@PAVCEngineScene@@V?$allocator@PAVCEngineScene@@@std@@@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	15	-	n	n	??0?$vector@PAVCEngineScene@@V?$allocator@PAVCEngineScene@@@std@@@std@@QAE@ABV?$allocator@PAVCEngineScene@@@1@@Z
+NOADDR	NOADDR	-	-	pickany	14	-	n	n	??1?$CArray@PAVCEngineScene@@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	13	-	n	n	??0?$CArray@PAVCEngineScene@@@@QAE@XZ
+NEQ	NEQ	00b4ac10	b,c	strong	82	826	n	n	??0CEnginePrimitiveRenderer2D@@QAE@XZ

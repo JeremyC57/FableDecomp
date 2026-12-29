@@ -1,0 +1,6 @@
+??4CBaseClass@@QAEAAV0@ABV0@@Z
+?Capture@CRenderStateCaptureBlock@@QAEXXZ
+?GetRenderTarget@CDisplayManager@@QAE?AVCRenderTarget@@XZ
+?GetViewport@CDisplayManager@@QBEABVC2DBoxI@@XZ
+?PeekRenderEnabled@CEngineComponent@@QBE_NXZ
+?StartCaptureBlock@CRenderStateManager@@QAEXPAX@Z

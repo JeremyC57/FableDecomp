@@ -1,0 +1,28 @@
+orphan check: 23 symbols to census (--symbols)
+orphan check: 37268 landed candidate objects
+orphan check: 1 names no text rule can read, candidates from the symbol cache only: _$E22
+orphan check: preprocessor cache 40891 hits, 5 preprocessed, 25 hits repeated in full, 0 differ
+orphan check: symbol cache 37265 hits (3628 of them thin rows read from their unit), 3 compiled ($S/orphan_cache)
+  ??0CEnginePrimitiveRenderer2D@@QAE@XZ: 0 landed objects define or reference it, 0 not cleared
+  ??1CSurface@@UAE@XZ: 59 landed objects define or reference it, 59 not cleared
+  ?AddPrimitiveManager@CEnginePrimitiveRenderer2D@@AAEXABV?$CCountedPointer@VCEnginePrimitiveManager@@@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?AddPrimitiveManager@CEnginePrimitiveRenderer@@AAEXABV?$CCountedPointer@VCEnginePrimitiveManager@@@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?AddSimulation@CEnginePrimitiveSimulationInfo@@QAEXKABV?$CCountedPointer@VCEngineSimulationBase@@@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?BeginDisplacementRendering@CEngineScreenEffectDisplacementRenderer@@QAE_NXZ: 1 landed objects define or reference it, 1 not cleared
+  ?BeginOutlineRendering@CEngineScreenEffectOutlineGlow@@QAEXXZ: 1 landed objects define or reference it, 1 not cleared
+  ?CalculateRunState@CEngineClothSimulationMeshBase@@IBE?AW4ERunState@CEngineSimulationBase@@ABVC3DVector@@M@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CloseStaticMapFile@CEngineWorldMap@@QAEXXZ: 3 landed objects define or reference it, 3 not cleared
+  ?FinishOutlineRendering@CEngineScreenEffectOutlineGlow@@QAEXXZ: 1 landed objects define or reference it, 1 not cleared
+  ?GetMaximumDistanceError@CEngineSimulationBase@@UBEMXZ: 14 landed objects define or reference it, 14 not cleared
+  ?InitialiseSimulation@CEngineInternalPrimitiveStaticMesh@@QAEXPBVC3DMeshInfo@@ABVC3DMesh2@@@Z: 2 landed objects define or reference it, 2 not cleared
+  ?OpenStaticMaps@CEngineWorldMap@@AAEXW4STATIC_MAP_OPEN_STATE@CEngineMap@@@Z: 1 landed objects define or reference it, 1 not cleared
+  ?OverrideRain@CEngine@@UAEXM@Z: 3 landed objects define or reference it, 3 not cleared
+  ?OverrideSnow@CEngine@@UAEXM@Z: 3 landed objects define or reference it, 3 not cleared
+  ?Render@CLandscapeBackgroundPatch@@QAEX_NAAJAA_N@Z: 2 landed objects define or reference it, 2 not cleared
+  ?SetEffectQuality@CEngineScreenEffectColourFilter@@QAEXABVCEngineVideoOptionsDef@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?SetEffectQuality@CEngineWeatherRenderer@@QAEXABVCEngineVideoOptionsDef@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?SmartRestoreComponentVideoMemory@CEngine@@AAE?AW4ESmartRestoreComponentVideoMemoryResult@1@XZ: 0 landed objects define or reference it, 0 not cleared
+  ?TesselatePatch@CEngineWaterBackgroundSubPatch@@QAE_NAAVCTesselationData@@@Z: 1 landed objects define or reference it, 1 not cleared
+  ?push_back@?$CArray@PAVCWaterPatchMesh@@@@QAEXABQAVCWaterPatchMesh@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?push_back@?$CArray@U?$pair@VC3DBoundingBox@@PAVCWaterPatchMesh@@@std@@@@QAEXABU?$pair@VC3DBoundingBox@@PAVCWaterPatchMesh@@@std@@@Z: 0 landed objects define or reference it, 0 not cleared
+  _$E22: 0 landed objects define or reference it, 0 not cleared

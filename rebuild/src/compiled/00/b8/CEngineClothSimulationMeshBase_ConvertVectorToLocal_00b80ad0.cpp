@@ -32,19 +32,12 @@
 // The closing `mov eax,edx` in both callers keeps the hidden result pointer in edx across the ConvertVectorToLocal call.
 #define FABLE_RETAIL_CMATRIX3X4_BILLBOARD   // CMatrix3x4::GetTranslation (FableWin.pdb), inline
 #include "engine/C3DVector.h"
-#define CEngineSimulationManager CEngineSimulationManagerLayout
+#define FABLE_RETAIL_CENGINESIMULATIONMANAGER_GETWINDVECTORNOISE
 #include "engine/CEngineSimulationManager.h"
-#undef CEngineSimulationManager
 #include "engine/CMatrix3x4.h"
 #include "engine/CEngineClothSimulationMeshBase.h"
 
-// As the landed 0x00B80B70 row: the shared layout plus the PDB method this unit calls.
-class CEngineSimulationManager : public CEngineSimulationManagerLayout {
-public:
-    C3DVector GetWindVectorNoise(const C3DVector& position) const;   // 0x00B80B70
-};
-
-extern CEngineSimulationManager* g_pEngineSimulationManager;     // 0x01436E68
+namespace NEngineInternal { extern CEngineSimulationManager* GPSimulationManager; }     // 0x01436E68
 
 // 0x00B80AD0
 #pragma auto_inline(off)
@@ -70,7 +63,7 @@ C3DVector CEngineClothSimulationMeshBase::ConvertVectorToLocal(const C3DVector& 
 // 0x00B80F90
 C3DVector CEngineClothSimulationMeshBase::GetGravityVector() const
 {
-    const CEngineSimulationManager* manager = g_pEngineSimulationManager;
+    const CEngineSimulationManager* manager = NEngineInternal::GPSimulationManager;
     float factor = manager->ClothGravityFactor;
     C3DVector gravity(manager->GravityVector_X * factor,
                       manager->GravityVector_Y * factor,
@@ -89,6 +82,6 @@ static inline void ScaleInto(const C3DVector& wind, C3DVector& out, float scale)
 C3DVector CEngineClothSimulationMeshBase::GetWindVector() const
 {
     C3DVector v(CurrentTransform.GetTranslation());
-    ScaleInto(g_pEngineSimulationManager->GetWindVectorNoise(v), v, 100.0f);
+    ScaleInto(NEngineInternal::GPSimulationManager->GetWindVectorNoise(v), v, 100.0f);
     return ConvertVectorToLocal(v);
 }

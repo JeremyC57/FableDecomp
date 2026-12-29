@@ -1,0 +1,7 @@
+??0CRenderStateCaptureBlock@@QAE@XZ
+??0CRenderStateScopedCaptureBlock@@QAE@XZ
+??1CRenderStateCaptureBlock@@QAE@XZ
+??1CRenderStateScopedCaptureBlock@@QAE@XZ
+?Capture@CRenderStateCaptureBlock@@QAEXXZ
+?Restore@CRenderStateCaptureBlock@@QAEXXZ
+?StartCaptureBlock@CRenderStateManager@@QAEXPAX@Z

@@ -1,0 +1,4 @@
+# leaf ??1CSurfaceCompositor@@UAE@XZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	20	-	n	n	??1CRenderStateCaptureBlock@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	53	-	n	n	??1?$CCountedPointer@VCRenderTarget@@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	??$DestroyObject@VCSurfaceCompositor@@@@YAXPAVCSurfaceCompositor@@@Z

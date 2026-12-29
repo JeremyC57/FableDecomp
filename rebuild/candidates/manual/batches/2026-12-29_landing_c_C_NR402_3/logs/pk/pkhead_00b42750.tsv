@@ -1,0 +1,6 @@
+# leaf ?OpenStaticMaps@CEngineWorldMap@@AAEXW4STATIC_MAP_OPEN_STATE@CEngineMap@@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	25	-	n	n	??0?$CCountedPointer@VCMovableResourceMemoryPool@@@@QAE@ABV0@@Z
+NOADDR	NOADDR	-	-	pickany	53	-	n	n	??1?$CCountedPointer@VCMovableResourceMemoryPool@@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	12	-	n	n	??A?$CArray@PAVCEngineMap@@@@QAEAAPAVCEngineMap@@I@Z
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	?size@?$vector@PAVCEngineMap@@V?$allocator@PAVCEngineMap@@@std@@@std@@QBEIXZ
+NOADDR	NOADDR	-	-	pickany	30	-	n	n	?GetLoadingMemoryPool@CEngineResourceManager@@QAE?AV?$CCountedPointer@VCMovableResourceMemoryPool@@@@XZ

@@ -1,0 +1,4 @@
+# leaf ?SetVideoOptions@CEngine@@UAE_NABVCEngineVideoOptions@@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	?Get@?$CDefPointer@$$CBVCEngineVideoOptionsDef@@@@QBEPBVCEngineVideoOptionsDef@@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??C?$CDefPointer@$$CBVCEngineVideoOptionsDef@@@@QBEPBVCEngineVideoOptionsDef@@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??D?$CDefPointer@$$CBVCEngineVideoOptionsDef@@@@QBEABVCEngineVideoOptionsDef@@XZ

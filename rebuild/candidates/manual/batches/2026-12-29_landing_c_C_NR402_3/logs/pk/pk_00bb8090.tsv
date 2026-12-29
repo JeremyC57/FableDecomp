@@ -1,0 +1,17 @@
+# leaf ?RenderMeshDecalStencilClear@CEnginePrimitiveManagerParticleDecalGroup@@AAEXABVC3DVector@@0@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	37	-	n	n	?AddStateToUpdateList@CRenderStateManager@@AAEXAAUCStateInfo@1@@Z
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	?size@?$vector@VCVertexShaderConstant@@V?$allocator@VCVertexShaderConstant@@@std@@@std@@QBEIXZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	?GetZeroSizeArray@?$CArray@VCVertexShaderConstant@@@@AAEPAVCVertexShaderConstant@@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	?front@?$vector@VCVertexShaderConstant@@V?$allocator@VCVertexShaderConstant@@@std@@@std@@QAEAAVCVertexShaderConstant@@XZ
+NOADDR	NOADDR	-	-	pickany	102	-	n	n	?SetRenderState@CRenderStateManager@@AAEXKAAUCStateInfo@1@@Z
+NOADDR	NOADDR	-	-	pickany	17	-	n	n	?GetAsCArray@?$CArray@VCVertexShaderConstant@@@@QAEPAVCVertexShaderConstant@@XZ
+EQ	EQ	009e1280	c	pickany	411	411	n	n	?PrepareForRender@CShaderRenderManager@@QAEXK@Z
+NOADDR	NOADDR	-	-	pickany	114	-	n	n	?SetPolyShadeMode@CRenderStateManager@@QAEXW4POLY_SHADE_MODE@@@Z
+NOADDR	NOADDR	-	-	pickany	113	-	n	n	?SetZBufferEnable@CRenderStateManager@@QAEX_N@Z
+NOADDR	NOADDR	-	-	pickany	113	-	n	n	?SetAlphaBlendEnable@CRenderStateManager@@QAEX_N@Z
+NOADDR	NOADDR	-	-	pickany	113	-	n	n	?SetAlphaTestEnable@CRenderStateManager@@QAEX_N@Z
+NOADDR	NOADDR	-	-	pickany	111	-	n	n	?SetColourWriteEnable@CRenderStateManager@@QAEX_N@Z
+NOADDR	NOADDR	-	-	pickany	114	-	n	n	?SetStencilFunc@CRenderStateManager@@QAEXW4STENCIL_FUNC@@@Z
+NOADDR	NOADDR	-	-	pickany	114	-	n	n	?SetStencilOpFail@CRenderStateManager@@QAEXW4STENCIL_OP_MODE@@@Z
+NOADDR	NOADDR	-	-	pickany	114	-	n	n	?SetStencilOpZFail@CRenderStateManager@@QAEXW4STENCIL_OP_MODE@@@Z
+NOADDR	NOADDR	-	-	pickany	114	-	n	n	?SetStencilOpPass@CRenderStateManager@@QAEXW4STENCIL_OP_MODE@@@Z

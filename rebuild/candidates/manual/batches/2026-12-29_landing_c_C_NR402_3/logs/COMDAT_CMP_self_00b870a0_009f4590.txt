@@ -1,0 +1,8 @@
+selection	2	2	same
+size	11	38	DIFF
+value	0	0	same
+bytes	fda4704fce0cf34f8c3553a301f3079b690be697	d4a93661de8654e9c7ae29284ec0dfab1869bf23	DIFF
+relocs	2	1	DIFF
+  reloc	+2	type 6	??_7CSurface@@6B@
+  reloc	+7	type 20	?Uninitialise@CSurface@@QAEXXZ
+DIFFERENT

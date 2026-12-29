@@ -1,0 +1,5 @@
+??0?$CCountedPointer@VCMovableResourceMemoryPool@@@@QAE@ABV0@@Z
+??1?$CCountedPointer@VCMovableResourceMemoryPool@@@@QAE@XZ
+??A?$CArray@PAVCEngineMap@@@@QAEAAPAVCEngineMap@@I@Z
+?GetLoadingMemoryPool@CEngineResourceManager@@QAE?AV?$CCountedPointer@VCMovableResourceMemoryPool@@@@XZ
+?size@?$vector@PAVCEngineMap@@V?$allocator@PAVCEngineMap@@@std@@@std@@QBEIXZ
