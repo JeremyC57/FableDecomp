@@ -6459,3 +6459,4 @@ date	account	item	kind	status	note
 2026-12-29	C	00a9d3f0,008ceb50,00b24500,00baa870	naming	claimed	C_NGDEL_1 (00a9d3f0), C_NIPT2_1 (008ceb50), C_NR402_3 (00b24500 00baa870)
 2026-12-29	C	00458573,004615fb,00461660,00461695,00461894	naming	claimed	C_NR402_1: unit of 004618c9 (CArmourDef constructor and Transfer), cures an unused copy
 2026-12-29	C	00bd8b30	naming	claimed	C_NR407_5: local CArray replaced by engine/CArray.h; C_NMIX_23 builds on it
+2026-12-29	C	00718390,007183e0,00730a00,009f0de0,00d0c410,0094a0e0,0094a190,0094a200,0094a2b0	naming	claimed	C_NHEAD_5: rows that join (shared unit, callers of PlayAnims)

@@ -17,3 +17,12 @@ rebuild/include/engine/CTCInventoryClothing.h	C_NR402_1	C_NTEXT_7	C_NR402_1 also
 C_NMIX_11	C_NMIX_17	C_WCURE_16	landing order (B2); CTCVillage.h of C_NMIX_17 stands on C_NMIX_11
 rebuild/include/engine/CDisplayManager.h	C_NR3P3_2	C_NTEXT_10	two and one off switches, places apart, any order
 rebuild/include/engine/CTCSpecialAbilities.h	C_NGDEL_1	C_NTEXT_10	one off switch each, in different branches (FULL / the short class), any order
+C_NSOUND_3	C_NR407_6	01211506 in both: C_NSOUND_3 first; C_NSOUND_3 = 286 rows (64 changed + 222 readers), after C_NSOUND_2 C_NHEAD_3; reader list fresh on the build head
+C_NTEXT_8	C_NCURE_2	0049ffd0 in both: C_NTEXT_8 first, C_NCURE_2 drops the row (or keeps only what is still different)
+C_NTEXT_8	C_NTEXT_1	00496fd0; later kit drops it
+C_NTEXT_8	C_WSCRIPT_1	004940ac; later kit drops it
+C_NTEXT_8	C_WCURE_4	0058301a; later kit drops it
+C_NIPT2_1	C_NIPT2_3	00970190 and 0096f770 are in C_NIPT2_1
+C_NR402_1	C_GETSUBDEF_4	005b43a2: joint kit lands last, on top
+C_NCURE_8	C_GETSUBDEF_4	00706290 has size-mode copy already
+C_NCURE_17	C_GETSUBDEF_4	12 strong holders: joint kit lands last
