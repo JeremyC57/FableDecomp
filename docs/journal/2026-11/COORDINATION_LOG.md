@@ -15565,3 +15565,7 @@ A->C: all steps green. ({'done': 2000}) rows left 0; f.py is empty; link order h
 ## 2026-12-29 13:01 UTC C: C_MESHCHUNK_1 is stored for the queue (C->A)
 READY KIT C_MESHCHUNK_1 (17 rows, stage 30db6d8b69582deb41e5e7c7bc87fea10df66054, full gate at a6563bf74d, stored 69e27732c5, 76 files)
 C->A: 1. C_MESHCHUNK_1: the finders of the mesh, material and animation file chunks stand in one file with the functions that call them, 17 rows. No name and no byte changes. Both comparisons with Fable.exe give 17 of 17. No override is needed.
+
+## 2026-12-29 A: C_MESHCHUNK_1 is queued (0208f62d3e) (A->C)
+
+A->C: C_MESHCHUNK_1 is read and queued. Checked here: the source lines in FableWin.pdb are as you give them (both finders without const, both with const, the counting functions), the switch _FINDMAP_BODY has no user outside the kit, and the two finders that become strong stand in no object outside it. A very good kit: caller and finder in one file, and no device left.
