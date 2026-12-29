@@ -1,200 +1,120 @@
-// CAIStateGroup_SummonerLightningAttack::IsRunnable() -- latch a live enemy as the lightning target when it is in line of sight and beyond the def's attack range, or (once the preemptive frame is reached) by a random percentage roll against the def's chances; otherwise schedule the next preemptive check
-//   SMatch out dies at the call (retail packs it with the IP temporaries and the LOS distance word: frame 0x44); the world is a
-//   named local before the camera-manager call (this straight into ecx); the from-vector reads PBrain->PCreature directly.
-// Leaf: IsRunnable
-// Plan phase 4 (2026-11-05), C3DVector wave: the local C3DVector stand-in replaced by the shared engine/C3DVector.h (PDB C3DVector TPI 0x2783: public X/Y/Z at 0/4/8, size 12). Member accesses x/y/z respelled to the PDB X/Y/Z.
-// Plan phase 3 (2026-11-04), CVectorMap wave: the local CVectorMap / CKeyPairCompareLess / CArray / STLport stand-ins replaced by the shared engine/CVectorMap.h (Ego_r: CVectorMap<K,V,CompareType> derives CArray<pair<K,V> >, Compare +0x0C, Dirty +0x0D); map ends read through the inherited end(). Also: re-padded by-value maps +8.
-// Naming wave 18: the global stand-in g_FramesPerSecond (0x01375550) is the protected static long CMainGameComponent::ConstantFPS, read through the
-//   inline static accessor GetConstantFPS() as retail code outside the class does (name-only: the bytes are unchanged).
-// Name fix (agentNF5 2026-11-10): CWorld 0x0049D810 is ?GetWorldSeed@CWorld@@QBEPAKXZ (Ego_r.pdb / FableWin.pdb; engine/CWorld.h), was GetPRandomSeed.
-#include "fable_compiler.h"
-class CTCBase;
-enum ETCInterfaceType { };                                   // CTCBase interface type (values unused here)
-#include "engine/CVectorMap.h"
-typedef CVectorMap<ETCInterfaceType, CTCBase*, CKeyPairCompareLess<ETCInterfaceType, CTCBase*> > CInterfaceMap;
+// CAIStateGroup_SummonerLightningAttack::IsRunnable() -- latch a live enemy as the lightning target when it is in line of sight and beyond the def's automatic range, or (once the frame of the last test is reached) on a random roll
+// Leaf: ?IsRunnable@CAIStateGroup_SummonerLightningAttack@@UAE_NXZ
+// Retail: Fable.exe (TLC, VC7.1) function @ 0x0096F770, length 674 bytes. Class table 0x0128D2A0 slot 11.
+// Callees: CVectorMap::LowerBound 0x0040F020 / const 0x004365B0 (the expanded GetTC and PeekTC), CTCTargetingBase::GetPBestEnemyCreatureForAttack (slot 29), CAIStateGroupBase::GetWorld 0x008FCFC0,
+//          the const CAIGameCameraBase::GetCameraManager (slot 10), CThing::GetPos 0x004C73D0, NCameraModes::CTools::IsLineOfSight 0x00877C40, CWorld::GetFrame 0x0049D870 /
+//          GetWorldSeed 0x0049D810, GFROR13 0x00497890, CIntelligentPointer<CThing> constructor 0x004A96F0 / operator= 0x004A9760 (called at the two later assignments,
+//          expanded at the first one), CTCEntityEvents::GetEvent<CEventHitBy, CIsHitEventHitAndKnockedDownBy> 0x00970190.
+// Shape: the statements, blocks and locals of FableWin.exe 0x02C6D4C0 and its block records in FableWin.pdb. The body of GetEvent is in sight, as in the original file (0x00970190 follows this
+//          function): then VC7.1 knows that the event pointer does not escape and lays it into the word of the pointer temporaries (frame 0x44; only declared, the frame has 0x48 bytes).
+//          PeekTC is called with the type, as in 0x00954C60: the debug build calls the form with one argument (FableWin.exe 0x02C6D85E), which VC7.1 also writes out here as an unused copy of
+//          67 bytes that is not the one of its home 0x005D86E5 (75 bytes, size-mode code). The bytes of this function are the same with both.
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_CCLASS
+#define FABLE_RETAIL_DEF_CLASS_BASE
+#define FABLE_RETAIL_BASE_OBJECT
+#define FABLE_RETAIL_CTCBASE
+#define FABLE_RETAIL_CTHING
+#define FABLE_RETAIL_CTHING_GETTC_EXPANDED
+#define FABLE_RETAIL_CTHINGPHYSICAL
+#define FABLE_RETAIL_CTHINGGAMEOBJECT
+#define FABLE_RETAIL_CTHINGCREATUREBASE
+#define FABLE_RETAIL_CTHINGAICREATURE
+#define FABLE_RETAIL_CINTELLIGENTPOINTER
+#define FABLE_RETAIL_C3DVECTOR
+#define FABLE_RETAIL_C2DVECTOR
+#define FABLE_RETAIL_CAISTATEGROUPBASE
+#define FABLE_RETAIL_CAISTATEGROUPBASE_MEMBERS
+#define FABLE_RETAIL_CAIBRAIN_GETCREATURE
+#define FABLE_RETAIL_CAISTATEGROUPBASE_GETCREATURE
+#define FABLE_RETAIL_CDEFPOINTER_SETDYNAMICCAST_REREAD
+#define FABLE_RETAIL_CTHING_SCANINCLUSION_ISALIVE
+#define FABLE_RETAIL_CTHING_STATEACCESS
+#define FABLE_RETAIL_CTHING_STATTYPEFLAGS
+#define FABLE_RETAIL_CWORLD
+#define FABLE_RETAIL_CAISTATEGROUPBASE_PEEK
+#define FABLE_RETAIL_CAISTATEGROUPBASE_PEEK_PROTECTED
+#define FABLE_RETAIL_CAISTATEGROUPBASE_GOTOBED_WORLD
+#define FABLE_RETAIL_CGAMECAMERAMANAGER_FULL
+#define FABLE_RETAIL_CGAMECAMERAMANAGER_CONST_ACCESSORS
+#define FABLE_RETAIL_CCAMERA_CTORS
+#define FABLE_RETAIL_CAIGAMECAMERABASE
+#define FABLE_RETAIL_NCAMERAMODES_CTOOLS_CTOR
+#define FABLE_RETAIL_NCAMERAMODES_CTOOLS_PASS22_LOS
+#define FABLE_RETAIL_CSUMMONERDEF_VIRTUAL_MODEL
+#define FABLE_RETAIL_CAISTATEGROUP_SUMMONERLIGHTNINGATTACK_VIRTUAL_MODEL
+#define FABLE_RETAIL_CAISTATEGROUP_SUMMONERLIGHTNINGATTACK_TYPED_MEMBERS
+#define FABLE_RETAIL_IS_THING_ALIVE
+#define FABLE_RETAIL_CTCENTITYEVENTS
+#define FABLE_RETAIL_CINTELLIGENTPOINTER_ASSIGN
+#define FABLE_RETAIL_C3DVECTOR_SQUARED2D_ONE_EXPRESSION_PASS23
+#define FABLE_RETAIL_STLP_LIST
+#define FABLE_RETAIL_STLP_LIST_REVERSE
+#define FABLE_RETAIL_CTCENTITYEVENTS_GETEVENT_BODY
+#define FABLE_RETAIL_CTCENTITYEVENTS_GETEVENT_BODY_TYPED
+#define FABLE_RETAIL_CEVENTHITBASE_CANONICAL_BASE
+#define FABLE_RETAIL_NENTITYEVENTS_CEVENTHITBY_TYPE
+#define FABLE_RETAIL_NENTITYEVENTS_CEVENTHITBASE_HITFLAGS
+#define FABLE_RETAIL_NENTITYEVENTS_CISHITEVENTHITANDKNOCKEDDOWNBY
+#include "fable_string.h"
+#include "engine/fable_ai_action_enums.h"
 #include "engine/C3DVector.h"
-class C2DVector { public:
-    float x, y;
-    C2DVector(float ax, float ay) : x(ax), y(ay) {}
-    float GetLengthSquared() const { return x * x + y * y; }
-};
-class CThing { public:
-    unsigned char _pad0[0x20];
-    unsigned long m_presentBits[9];             // +0x20
-    CInterfaceMap m_interfaces;                 // +0x44
-    unsigned char _pad54[0x3d];
-    unsigned char m_flags91;                    // +0x91 bit 0: dead
-    const C3DVector& GetPos() const;       // 0x004C73D0
-    template<class T> FABLE_FORCEINLINE bool GetInterfaceX(T** ppOut, long interfaceType)
-    {
-        if (m_presentBits[interfaceType >> 5] & (1UL << (interfaceType & 31))) {
-            ETCInterfaceType type = (ETCInterfaceType)(interfaceType);
-            CInterfaceMap* map = &m_interfaces;
-            CInterfaceMap::value_type* it = map->LowerBound(type);
-            *ppOut = (T*)((it == map->end() || interfaceType < it->first) ? map->end() : it)->second;
-            return true;
-        }
-        return false;
-    }
-    template<class T> FABLE_FORCEINLINE bool GetInterfaceC(T** ppOut, long interfaceType) const
-    {
-        if (m_presentBits[interfaceType >> 5] & (1UL << (interfaceType & 31))) {
-            ETCInterfaceType type = (ETCInterfaceType)(interfaceType);
-            const CInterfaceMap* map = &m_interfaces;
-            const CInterfaceMap::value_type* it = map->LowerBound(type);
-            *ppOut = (T*)((it == map->end() || interfaceType < it->first) ? map->end() : it)->second;
-            return true;
-        }
-        return false;
-    }
-};
-struct CTCEnemySource {                         // interface 8
-    virtual void v00(); virtual void v01(); virtual void v02(); virtual void v03(); virtual void v04(); virtual void v05();
-    virtual void v06(); virtual void v07(); virtual void v08(); virtual void v09(); virtual void v10(); virtual void v11();
-    virtual void v12(); virtual void v13(); virtual void v14(); virtual void v15(); virtual void v16(); virtual void v17();
-    virtual void v18(); virtual void v19(); virtual void v20(); virtual void v21(); virtual void v22(); virtual void v23();
-    virtual void v24(); virtual void v25(); virtual void v26(); virtual void v27(); virtual void v28();
-    virtual CThing* GetEnemy();                 // slot 29 (+0x74)
-};
-struct CTCLightningTarget {                     // interface 0x42
-    struct SMatch { void* Object; void* Block; };
-    bool CanBeTargeted(SMatch* out, CThing* const& attacker);   // 0x00970190
-};
-struct CTools {
-    bool IsLineOfSightFiltered(const C3DVector* from, const C3DVector* to, C3DVector* hitPos, C3DVector* hitNormal,
-        float* distance, CThing** hitThing, long test, bool flag);   // 0x00877C40
-};
-struct CCameraManager {
-    unsigned char _pad[0x78];
-    CTools Tools;                               // +0x78
-};
-class CGameCameraManager { public:
-    virtual void v00(); virtual void v01(); virtual void v02(); virtual void v03(); virtual void v04(); virtual void v05();
-    virtual void v06(); virtual void v07(); virtual void v08(); virtual void v09();
-    virtual bool GetCameraManager(CCameraManager** out);   // slot 10 (+0x28)
-};
-class CWorld { public:
-    unsigned char _pad00[0x34];
-    CGameCameraManager* PCameraManager;         // +0x34
-    unsigned long* GetWorldSeed() const;            // 0x0049D810
-    static long __fastcall GetFrame();                // 0x0049D870
-};
-long __fastcall GFROR13(unsigned long value);   // 0x00497890
-class CMainGameComponent {
-protected:
-    static long ConstantFPS;                             // 0x01375550 ?ConstantFPS@CMainGameComponent@@1JA (protected static)
-public:
-    static long __fastcall GetConstantFPS() { return ConstantFPS; }   // Ego_r / FableWin ?GetConstantFPS@CMainGameComponent@@SIJXZ (inline)
-};
-class CBaseObject;
-struct CBaseIntelligentPointer {
-    virtual void v00();
-    CThing* m_pItem;
-    CBaseIntelligentPointer();                  // 0x00A01B10
-    CBaseObject* GetPItem() const;                   // 0x00A01B50
-    void SetPItem(CBaseObject*a0);                // 0x00A01B90
-    virtual ~CBaseIntelligentPointer();                 // 0x00A01C10
-};
-struct CIntelligentPointerCreature : CBaseIntelligentPointer {   // vptr 0x01238C6C
-    virtual void v00();
-    explicit FABLE_FORCEINLINE CIntelligentPointerCreature(CThing* thing) { SetPItem((CBaseObject*)thing); }
-};
-template <class T> class CIntelligentPointer;
-template <> class CIntelligentPointer<CThing> : public CBaseIntelligentPointer { public:
-    CIntelligentPointer(CThing* thing);    // 0x004A96F0
-    CIntelligentPointer& operator=(const CIntelligentPointer& other);   // 0x004A9760
-    CIntelligentPointer& operator=(const CIntelligentPointerCreature& other) { SetPItem((CBaseObject*)(((CThing*)other.GetPItem()))); return *this; }
-};
-class CSummonerDef { public:
-    unsigned char _pad[0x28];
-    float LightningRange;                       // +0x28
-    float LightningChance;                      // +0x2c
-    float LightningLOSChance;                   // +0x30
-    float PreemptiveDelaySeconds;               // +0x34
-};
-class CAIBrain { public:
-    unsigned char _pad[0x18];
-    CThing* PCreature;                          // +0x18
-};
-class CAIStateGroupBase { public:
-    virtual ~CAIStateGroupBase();
-    CAIBrain* PBrain;                           // +0x04
-    long ScriptAIPriority;                      // +0x08
-    void* Name_PStringData;                     // +0x0c
-    unsigned char Terminated;                   // +0x10
-    unsigned char Priority;
-    unsigned char Enabled;
-    unsigned char _pad_0x13;
-protected:
-    CWorld& GetWorld() const;                        // 0x008FCFC0 ?GetWorld@CAIStateGroupBase@@IBEAAVCWorld@@XZ (Ego_r/FableWin, protected; agentNF16: was GetPWorld)
-public:
-};
-struct CAIStateGroup_SummonerLightningAttack : CAIStateGroupBase {
-    CIntelligentPointer<CThing> PTarget;           // +0x14
-    const CSummonerDef* PDef;                   // +0x1c CDefPointer<const CSummonerDef>
-    long NextFrameForPreemptiveUse;             // +0x20
-    CThing* GetCreature() const { return PBrain->PCreature; }
-    FABLE_FORCEINLINE bool IsTargetable(CTCLightningTarget* target)
-    {
-        CTCLightningTarget::SMatch out;
-        return target->CanBeTargeted(&out, GetCreature());
-    }
-    virtual bool IsRunnable();
-};
+#include "engine/C2DVector.h"
+#include "engine/CThingAICreature.h"
+#include "engine/CAIStateGroupBase.h"
+#include "engine/CAIBrain.h"
+#include "engine/CTCTargetingBase.h"
+#include "engine/CDefPointer.h"
+#include "engine/GFRandom.h"
+#include "engine/CWorld.h"
+#include "engine/CAIGameCameraBase.h"
+#include "engine/CGameCameraManager.h"
+#include "engine/NCameraModes_CTools.h"
+#include "engine/CMainGameComponent.h"
+#include "engine/NEntityEvents_CEventHitBy.h"
+#include "engine/NEntityEvents_EventFilters.h"
+#include "engine/CTCEntityEvents.h"
+#include "engine/ThingAlive.h"
+#include "engine/GFSqr.h"
+#include "engine/CAIStateGroup_SummonerLightningAttack.h"
 
 bool CAIStateGroup_SummonerLightningAttack::IsRunnable()
 {
-    float range = PDef->LightningRange;
-    CTCEnemySource* source;
-    if (GetCreature()->GetInterfaceX(&source, 8)) {
-        CThing* enemy = source->GetEnemy();
-        if (enemy && !(enemy->m_flags91 & 1)) {
-            CCameraManager* camera;
-            CWorld* world = &GetWorld();
-            if (world->PCameraManager->GetCameraManager(&camera)) {
-                const C3DVector& e = enemy->GetPos();
-                C3DVector to(e.X, e.Y, e.Z + 2.0f);
-                const C3DVector& c = PBrain->PCreature->GetPos();
-                C3DVector from(c.X, c.Y, c.Z + 2.0f);
+    const float range = PDef->LightningRangeForAutomaticUse;
+    CTCTargetingBase* targeting;
+    if (GetCreature().GetTC(&targeting)) {
+        CThing* enemy = targeting->GetPBestEnemyCreatureForAttack();
+        if (IS_THING_ALIVE(enemy)) {
+            const CGameCameraManager* cameras;
+            if (GetWorld().GetGameCamera()->GetCameraManager(&cameras)) {
                 C3DVector hitPos, hitNormal;
                 float distance;
-                CThing* hitThing;
-                if (!camera->Tools.IsLineOfSightFiltered(&from, &to, &hitPos, &hitNormal, &distance, &hitThing, 3, false))
+                const CThing* hitThing;
+                if (!cameras->GetCameraTools().IsLineOfSight(GetCreature().GetPos() + C3DVector(0.0f, 0.0f, 2.0f), enemy->GetPos() + C3DVector(0.0f, 0.0f, 2.0f), hitPos, hitNormal, distance, &hitThing,
+                        (NCameraModes::CTools::ELOSTest)(NCameraModes::CTools::TEST_THINGS | NCameraModes::CTools::TEST_LANDSCAPE), false))
                     return false;
             }
-            {
-                const C3DVector& from = GetCreature()->GetPos();
-                const C3DVector& to = enemy->GetPos();
-                float distanceSquared = C2DVector(to.X - from.X, to.Y - from.Y).GetLengthSquared();
-                if (distanceSquared > range * range) {
-                    PTarget = CIntelligentPointerCreature(enemy);
+            if ((enemy->GetPos() - GetCreature().GetPos()).GetSquaredMagnitude2D() > GFSqr(range)) {
+                PTarget = enemy;
+                return true;
+            }
+            if (CWorld::GetFrame() > NextFrameForPreemptiveUse) {
+                long random = GFRandom(1000, GetWorld().GetWorldSeed());
+                float percent = random * 0.1f;
+                const float randomUseChance = PDef->LightningPercentChanceForRandomUse;
+                const float boastChance = PDef->LightningPercentChanceForBoastUse;
+                if (percent < randomUseChance) {
+                    PTarget = enemy;
                     return true;
-                }
-                if (CWorld::GetFrame() > NextFrameForPreemptiveUse) {
-                    unsigned long* seed = GetWorld().GetWorldSeed();
-                    unsigned long next = *seed * 0x24A1U + 0x24DFU;
-                    *seed = next;
-                    unsigned long rotated = GFROR13(next);
-                    *seed = rotated;
-                    float percent = (long)(rotated % 1000) * 0.1f;
-                    float losChance = PDef->LightningLOSChance;
-                    if (percent < PDef->LightningChance) {
+                } else if (percent < boastChance) {
+                    const CTCEntityEvents* events;
+                    NEntityEvents::CEventHitBy* event;
+                    if (enemy->PeekTC(TCI_ENTITY_EVENTS, &events) && events->GetEvent(&event, NEntityEvents::CIsHitEventHitAndKnockedDownBy(GetCreature()))) {
                         PTarget = enemy;
                         return true;
                     }
-                    if (percent < losChance) {
-                        CTCLightningTarget* target;
-                        if (enemy->GetInterfaceC(&target, 0x42)) {
-                            if (IsTargetable(target)) {
-                                PTarget = enemy;
-                                return true;
-                            }
-                        }
-                    }
-                    long fps = CMainGameComponent::GetConstantFPS();
-                    const CSummonerDef* def = PDef;
-                    NextFrameForPreemptiveUse = (long)((float)CWorld::GetFrame() + (float)fps * def->PreemptiveDelaySeconds);
                 }
+                NextFrameForPreemptiveUse = (long)(CWorld::GetFrame() + CMainGameComponent::GetConstantFPS() * PDef->LightningRandomChanceTestSeconds);
             }
         }
     }

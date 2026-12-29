@@ -20,6 +20,9 @@
 #ifdef FABLE_RETAIL_CTCHERO_GETTITLE
 enum EHeroTitle;                                                         // MS forward enum (the row defines the enumerators it uses)
 #endif
+#ifdef FABLE_RETAIL_CTCHERO_TELEPORTPARTICLE_MEMBER
+#include "engine/CIntelligentPointer.h"
+#endif
 class CTCHero : public CTCBase {
 #ifdef FABLE_RETAIL_CDRAWABILITYBUTTONS_TEST_CTORS_PASS27
 public:
@@ -130,6 +133,15 @@ public:
     // mov ecx,hero_tc ; call`, 0x004A3C83). Declaration only.
     void SetTeleportParticle(CThing&);                                   // 0x004AB270
 #endif // FABLE_RETAIL_CTCHERO_TELEPORTPARTICLE
+#ifdef FABLE_RETAIL_CTCHERO_TELEPORTPARTICLE_MEMBER
+public:
+    // Opt-in (row 0x004AB270, which defines the function): ?SetTeleportParticle@CTCHero@@QAEXAAVCThing@@@Z of Ego_r.pdb and FableWin.pdb, and the
+    // member that it sets at its retail place. Not together with the options that lay out the members before +0x30.
+    void SetTeleportParticle(CThing& particle);                          // 0x004AB270
+private:
+    unsigned char _before_teleport_particle[0x30 - sizeof(CTCBase)];     // +0x0C WeaponsUsable .. LastWeaponEquippedID
+    CIntelligentPointer<CThing> PTeleportParticle;                       // +0x30
+#endif
 };
 #ifdef FABLE_RETAIL_CTCHERO_TITLE
 FABLE_STATIC_ASSERT_AT(70, sizeof(CTCHero) == 0x38);

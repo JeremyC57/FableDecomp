@@ -78,6 +78,11 @@ private:
 #endif
 public:
     void Pause();                                                        // 0x0079CF30
+#ifdef FABLE_RETAIL_CTCBULLETTIME_CAST_SETTERS
+    // Opt-in (row 0x008CD730): members of FableWin.pdb that retail expands there. Needs FABLE_RETAIL_CINTELLIGENTPOINTER_ASSIGN and _COPY. No layout change.
+public:
+    void SetPItemRemoved(CIntelligentPointer<CThing> item) { PItemRemoved = item; }
+#endif
 private:
     void StopSound(unsigned long sound);                                 // 0x0079CEE0
 #ifdef FABLE_RETAIL_CTCBULLETTIME_UNPAUSE

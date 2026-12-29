@@ -1,0 +1,12 @@
+??1?$CIntelligentPointer@VCThing@@@@UAE@XZ
+??C?$CIntelligentPointer@VCThing@@@@QBEPAVCThing@@XZ
+?Get@?$CIntelligentPointer@VCThing@@@@QBEPAVCThing@@XZ
+?GetPhysicsTC@CThing@@QAEPAVCTCPhysicsBase@@XZ
+?GetPosition@CTCPhysicsBase@@QBEABVC3DVector@@XZ
+?GetScriptData@CThing@@QBEABVCCharString@@XZ
+?GetScriptName@CThing@@QBEABVCCharString@@XZ
+?GetType@CClass@@QBEKXZ
+?GetUniqueID@CThing@@QBE_KXZ
+?IsNonZero@C3DVector@@QBE_NXZ
+?PeekInitialPos@CThingCreatureBase@@QBEABVC3DVector@@XZ
+?SetPointer@?$CIntelligentPointer@VCThing@@@@AAEXPBVCThing@@@Z

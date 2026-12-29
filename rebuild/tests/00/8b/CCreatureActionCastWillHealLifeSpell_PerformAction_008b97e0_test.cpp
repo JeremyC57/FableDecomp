@@ -1,55 +1,102 @@
-// Behaviour test for 0x008B97E0 CCreatureAction_CastWillHealLifeSpell::PerformAction: add the CTCHealLife component, set its target when alive.
-#include <cstdio>
-#include <cstring>
-class CCharString { public: const char* t; CCharString(const char* s, long = -1) : t(s) {} };
-class CThing;
-struct CBaseIntelligentPointer {
-    CThing* PItem;
-    CBaseIntelligentPointer() : PItem(0) {}
-    CThing* GetPItem() const { return PItem; }
-    void SetPItem(CThing* i) { PItem = i; }
+// Behaviour test for 0x008B97E0 CCreatureAction_CastWillHealLifeSpell::PerformAction(), linked with the row's object: the owner gets a CTCHealLife component with the level of an AI caster and the living item of the action, then the healing starts.
+#include <stdio.h>
+#include <string.h>
+
+static char g_log[64];                                                  // the calls in their order: C constructor, S SetPItem, G GetPItem, D destructor
+static int g_live = 0;
+static void Log(char what) { size_t n = strlen(g_log); if (n < 60) { g_log[n] = what; g_log[n + 1] = 0; } }
+class CBaseObject { public: int Id; };
+#pragma pack(push, 1)
+class CBaseIntelligentPointer {
+public:
+    CBaseIntelligentPointer();                                          // 0x00A01B10
+    virtual ~CBaseIntelligentPointer();                                 // 0x00A01C10
+    CBaseObject* GetPItem() const;                                      // 0x00A01B50
+    void SetPItem(CBaseObject* item);                                   // 0x00A01B90
+    CBaseObject* Item;                                                  // +0x04 (the engine keeps a link record here, the test the item itself)
 };
-struct CIntelligentPointerThing : CBaseIntelligentPointer {
-    CIntelligentPointerThing() {}
-    CIntelligentPointerThing(const CIntelligentPointerThing& o) : CBaseIntelligentPointer() { SetPItem(o.GetPItem()); }
-    CIntelligentPointerThing& operator=(CIntelligentPointerThing o) { SetPItem(o.GetPItem()); return *this; }
+#pragma pack(pop)
+CBaseIntelligentPointer::CBaseIntelligentPointer() : Item(0) { Log('C'); ++g_live; }
+CBaseIntelligentPointer::~CBaseIntelligentPointer() { Log('D'); --g_live; Item = (CBaseObject*)0xdddddddd; }
+CBaseObject* CBaseIntelligentPointer::GetPItem() const { Log('G'); return Item; }
+void CBaseIntelligentPointer::SetPItem(CBaseObject* item) { Log('S'); Item = item; }
+#define CHECK(c) do { if (!(c)) { printf("FAIL line %d: %s (log %s)\n", __LINE__, #c, g_log); return 1; } } while (0)
+
+static char g_words[512];                                               // what the function did, in its order
+static void Word(const char* s) { if (strlen(g_words) + strlen(s) < 500) strcat(g_words, s); }
+static void Number(long n) { char b[16]; sprintf(b, "%ld", n); Word(b); }
+class CTCBase; class CTCParamsBase;
+class CCharString {
+public:
+    CCharString(const char* text, long length);                         // 0x0099EBF0
+    ~CCharString();                                                     // 0x0099EAE0
+    const char* Text;
 };
-struct TC {
-    CIntelligentPointerThing PTarget; long AICastLevel; int healing;
-    TC() : AICastLevel(-1), healing(0) {}
-    void SetAICast(long l) { AICastLevel = l; }
-    void StartHealingEffect() { ++healing; }
+static int g_strings = 0;                                               // live strings
+CCharString::CCharString(const char* text, long length) : Text(text) { if (length != -1) Word("length?"); ++g_strings; }
+CCharString::~CCharString() { --g_strings; }
+template <class T> static void Put(void* object, int at, T value) { memcpy((char*)object + at, &value, sizeof value); }
+template <class T> static T At(const void* object, int at, T*) { T value; memcpy(&value, (const char*)object + at, sizeof value); return value; }
+#define AT(type, object, at) At((object), (at), (type*)0)
+class CThing {
+public:
+    CTCBase* AddTC(const CCharString& name, bool activate, const CTCParamsBase* params);   // 0x004C9D60
+    unsigned char Raw[0xc0];                                            // type +0x10 (1: creature with AI), component bits +0x20, component map +0x44, bit 0 of +0x91: dead
 };
-class CThing { public:
-    unsigned char m_state, m_flags91; bool has; TC tc; const char* added;
-    CThing() : m_state(0), m_flags91(0), has(false), added(0) {}
-    unsigned long HasTC(long) const { return has; }
-    TC* AddTC(const CCharString& n, bool, void*) { added = n.t; has = true; return &tc; }
-};
-class CCombatActionBase { public:
-    CBaseIntelligentPointer PCreature; CIntelligentPointerThing PItemRemoved; int baseInit;
-    void Initialise() { ++baseInit; }
-};
-struct CAction : CCombatActionBase { long Level; void Run() {
-    TC* tc = PCreature.GetPItem()->AddTC("CTCHealLife", true, 0);
-    if (PCreature.GetPItem()->m_state == 1)
-        tc->SetAICast(Level);
-    CIntelligentPointerThing target = PItemRemoved;
-    if (target.GetPItem() && !(target.GetPItem()->m_flags91 & 1))
-        tc->PTarget = target;
-    tc->StartHealingEffect();
-} };
+struct SComponent { long Type; void* Component; };
+static void PutPointer(void* object, int at, void* item)                // a live intelligent pointer inside an object
+{
+    static CBaseIntelligentPointer plain; plain.Item = (CBaseObject*)item; memcpy((char*)object + at, &plain, 8);
+}
+static void* ItemAt(const void* object, int at) { return AT(void*, object, at + 4); }
+static void Give(CThing& thing, long type, SComponent* map, int count)  // the thing has the component
+{
+    thing.Raw[0x20 + type / 8] |= 1 << (type & 7);
+    Put(&thing, 0x44, map); Put(&thing, 0x48, map + count);
+}
+
+static CThing g_owner, g_item, g_old, g_target;
+static unsigned char g_action[0x140];                                   // the action: owner +0x08, item +0x2c
+static unsigned char g_tc[0x100], g_tcBefore[0x100];                    // the spell component
+static bool OnlyChanged(int from, int to, int from2 = 0, int to2 = 0, int from3 = 0, int to3 = 0, int from4 = 0, int to4 = 0)
+{
+    for (int i = 0; i < 0x100; ++i)
+        if (g_tc[i] != g_tcBefore[i] && !(i >= from && i < to) && !(i >= from2 && i < to2) && !(i >= from3 && i < to3) && !(i >= from4 && i < to4)) return false;
+    return true;
+}
+CTCBase* CThing::AddTC(const CCharString& name, bool activate, const CTCParamsBase* params)
+{
+    Word(this == &g_owner && activate && params == 0 && g_strings == 1 ? "add " : "add? "); Word(name.Text); Word("; ");
+    return (CTCBase*)g_tc;
+}
+static void Setup(bool ai, CThing* item, bool dead)
+{
+    memset(&g_owner, 0, sizeof g_owner); memset(&g_item, 0, sizeof g_item); memset(&g_target, 0, sizeof g_target);
+    g_owner.Raw[0x10] = ai ? 1 : 2; g_item.Raw[0x91] = dead ? 1 : 0xfe;
+    memset(g_action, 0x5a, sizeof g_action); PutPointer(g_action, 8, &g_owner); PutPointer(g_action, 0x2c, item); PutPointer(g_action, 0xa8, &g_target); Put(g_action, 0x114, 7L);
+    memset(g_tc, 0x5a, sizeof g_tc); PutPointer(g_tc, 0x1c, &g_old); memcpy(g_tcBefore, g_tc, sizeof g_tc);
+    g_words[0] = 0; g_log[0] = 0; g_live = 0; g_strings = 0;
+}
+class CTCHealLife { public: void SetAICast(long level); void StartHealingEffect(); };
+void CTCHealLife::SetAICast(long level) { Word((void*)this == g_tc ? "cast " : "cast? "); Number(level); Word("; "); }                 // 0x007C3EA0
+void CTCHealLife::StartHealingEffect() { Word((void*)this == g_tc && ItemAt(g_tc, 0x1c) != &g_old ? "heal item; " : "heal; "); }      // 0x007C4430
+
+class CCreatureAction_CastWillHealLifeSpell { public: virtual void PerformAction(); };
+static void Run() { ((CCreatureAction_CastWillHealLifeSpell*)g_action)->CCreatureAction_CastWillHealLifeSpell::PerformAction(); }
+
 int main()
 {
-    CThing owner, target; owner.m_state = 1;
-    CAction a; a.PCreature.PItem = &owner; a.PItemRemoved.PItem = &target; a.Level = 3; a.baseInit = 0;
-    a.Run();
-    bool ok = owner.added && !std::strcmp(owner.added, "CTCHealLife") && owner.tc.PTarget.GetPItem() == &target && a.baseInit == 0 && owner.tc.AICastLevel == 3 && owner.tc.healing == 1;
-    CThing owner2, dead; dead.m_flags91 = 1;
-    CAction b; b.PCreature.PItem = &owner2; b.PItemRemoved.PItem = &dead; b.Level = 2; b.baseInit = 0;
-    b.Run();
-    ok = ok && owner2.tc.PTarget.GetPItem() == 0 && owner2.tc.AICastLevel == -1;
-    if (!ok) { std::printf("008b97e0_TEST FAIL\n"); return 1; }
-    std::printf("008b97e0_TEST PASS\n");
+    // a creature with AI and a living item: the level and the item are handed over
+    Setup(true, &g_item, false); Run();
+    CHECK(strcmp(g_words, "add CTCHealLife; cast 7; heal item; ") == 0 && g_live == 0 && g_strings == 0);
+    CHECK(ItemAt(g_tc, 0x1c) == &g_item && OnlyChanged(0x20, 0x24));
+    // a creature without AI and a dead item: neither
+    Setup(false, &g_item, true); Run();
+    CHECK(strcmp(g_words, "add CTCHealLife; heal; ") == 0 && g_live == 0 && g_strings == 0);
+    CHECK(ItemAt(g_tc, 0x1c) == &g_old && OnlyChanged(0, 0));
+    // no item
+    Setup(false, 0, false); Run();
+    CHECK(ItemAt(g_tc, 0x1c) == &g_old && OnlyChanged(0, 0) && g_live == 0 && g_strings == 0);
+    puts("008b97e0_TEST PASS");
     return 0;
 }

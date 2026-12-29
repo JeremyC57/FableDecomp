@@ -1,0 +1,17 @@
+??$GFDebugPDynamicCast@PAVCTCDriverBase@@PAVCTCDPhysicalObstruction@@@@YIPAVCTCDPhysicalObstruction@@PAVCTCDriverBase@@PAV0@@Z
+??1?$CIntelligentPointer@VCThing@@@@UAE@XZ
+??C?$CIntelligentPointer@VCThingCreatureBase@@@@QBEPAVCThingCreatureBase@@XZ
+??D?$CIntelligentPointer@VCThingCreatureBase@@@@QBEAAVCThingCreatureBase@@XZ
+?Get@?$CIntelligentPointer@VCThingCreatureBase@@@@QBEPAVCThingCreatureBase@@XZ
+?GetPhysicsTC@CThing@@QAEPAVCTCPhysicsBase@@XZ
+?GetPointer@?$CIntelligentPointer@VCThingCreatureBase@@@@ABEPAVCThingCreatureBase@@XZ
+?GetTCGraphicAppearance@CThing@@QAEPAVCTCGraphicAppearance@NGraphicAppearance@@XZ
+?SetPointer@?$CIntelligentPointer@VCThing@@@@AAEXPBVCThing@@@Z
+?StatGetInterfaceType@CTCDExplosion@@SI?AW4ETCInterfaceType@@XZ
+?StatGetInterfaceType@CTCDPhysicalObstruction@@SI?AW4ETCInterfaceType@@XZ
+?_M_getword@?$_Base_bitset@$08@std@@QBEKI@Z
+?_S_maskbit@?$_Base_bitset@$08@std@@SAKI@Z
+?_S_whichbit@?$_Base_bitset@$08@std@@SAII@Z
+?_S_whichword@?$_Base_bitset@$08@std@@SAII@Z
+?_Unchecked_test@?$bitset@$0BBC@@std@@QBE_NI@Z
+?__stl_throw_out_of_range@std@@YAXPBD@Z

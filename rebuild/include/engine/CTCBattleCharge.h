@@ -30,6 +30,18 @@ public:
     const CIntelligentPointer<CThing>& GetPTarget() const { return PTarget; }
     bool GetIsZTargetting() const { return IsZTargetting; }
 #endif
+#ifdef FABLE_RETAIL_CTCBATTLECHARGE_SETPTARGET
+    // Opt-in (row 0x007A7150): Ego_r.pdb and FableWin.pdb ?SetPTarget@CTCBattleCharge@@QAEXPAVCThing@@_N@Z. Declaration only, no layout change.
+public:
+    void SetPTarget(CThing* target, bool isZTargetting);
+#endif
+#ifdef FABLE_RETAIL_CTCBATTLECHARGE_CAST_SETTERS
+    // Opt-in (row 0x008CD5A0): members of FableWin.pdb that retail expands there. Needs FABLE_RETAIL_CINTELLIGENTPOINTER_ASSIGN and _COPY. No layout change.
+public:
+    void SetDistanceToDash(float distance) { DashDistance = distance; }
+    void SetAICasting(long level) { SpellLevel = level; }
+    void SetPItemRemoved(CIntelligentPointer<CThing> item) { PItemRemoved = item; }
+#endif
 #ifdef FABLE_RETAIL_CTCBATTLECHARGE_SETTHINGCOLLISIONPTR
     // BEH17 add-only (BEH16 HEADER_REQUESTS 2, granted rsM): FableWin.pdb ?SetThingCollisionPtr@CTCBattleCharge@@QAEXPAVCThing@@@Z
     // (one PDB set), retail 0x004CC000; stores CollidedThing (+0x24, needs _STARTUP_PASS24 + _CREATEHIT_PASS27 to define it).

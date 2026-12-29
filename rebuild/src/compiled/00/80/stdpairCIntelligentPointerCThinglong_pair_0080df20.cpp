@@ -1,5 +1,5 @@
 // std::pair<CIntelligentPointer<CThing>,long>::pair(const CIntelligentPointer<CThing>& a, const long& b) -- STLport pair two-argument constructor
-// Leaf: ??0?$pair@
+// Leaf: ??0?$pair@V?$CIntelligentPointer@VCThing@@@@J@std@@QAE@ABV?$CIntelligentPointer@VCThing@@@@ABJ@Z
 // Retail: Fable.exe @ 0x0080DF20, 46 bytes, `ret 8`: __fastcall, this -> esi, returns this.
 // No callers (unreferenced COMDAT). The catalog label make_pair<CIntelligentPointer<CThing>,int> is propagated: the
 // body is not make_pair (that one, 0x0080E200, takes a hidden result pointer on the stack) but the pair constructor
@@ -10,26 +10,9 @@
 // the derived vtable 0x01238C6C (RTTI .?AV?$CIntelligentPointer@VCThing@@@@), SetPItem(a.GetPItem())
 // @ 0x00A01B50/0x00A01B90 (the landed out-of-line copy is 0x0080DEC0); then the 4-byte second.
 // Layout: CBaseIntelligentPointer is 8 bytes (vptr + PData, Ego_r.pdb), so `second` sits at +8.
-class CBaseObject;
 class CThing;
-class CBaseIntelligentPointer {
-public:
-    virtual void v00();
-    CBaseIntelligentPointer();                           // 0x00A01B10
-    CBaseObject* GetPItem() const;                       // 0x00A01B50
-    void SetPItem(CBaseObject* item);                    // 0x00A01B90
-    CBaseObject* PData;                                  // +0x04
-};
-template <class T> class CIntelligentPointer : public CBaseIntelligentPointer {
-public:
-    virtual void v00();                                  // this instantiation's vtable 0x01238C6C
-    CIntelligentPointer(const CIntelligentPointer<T>& other) : CBaseIntelligentPointer() { SetPItem(other.GetPItem()); }
-};
-namespace std {
-template <class T1, class T2> struct pair {
-    T1 first;                                            // +0x00
-    T2 second;                                           // +0x08
-    pair(const T1& a, const T2& b) : first(a), second(b) {}
-};
-}
-template struct std::pair<CIntelligentPointer<CThing>, long>;
+#define FABLE_RETAIL_CINTELLIGENTPOINTER
+#define FABLE_RETAIL_CINTELLIGENTPOINTER_COPY
+#include "engine/CIntelligentPointer.h"
+#include "stlport/fable_containers.h"
+template std::pair<CIntelligentPointer<CThing>, long>::pair(const CIntelligentPointer<CThing>&, const long&);   // only this constructor: the class has other copies elsewhere

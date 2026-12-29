@@ -1,0 +1,10 @@
+selection	2	2	same
+size	152	152	same
+value	0	0	same
+bytes	0fb03336bd7278cdf983b06df293fd191303331d	0fb03336bd7278cdf983b06df293fd191303331d	same
+relocs	4	4	same
+  reloc	+31	type 20	?GetPHitBy@CEventHitBase@NEntityEvents@@QBEPAVCThing@@XZ
+  reloc	+40	type 20	?IsKnockDown@CEventHitBase@NEntityEvents@@QBE_NXZ
+  reloc	+58	type 20	??3@YAXPAX@Z
+  reloc	+88	type 20	??3@YAXPAX@Z
+IDENTICAL

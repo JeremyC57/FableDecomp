@@ -1,0 +1,26 @@
+orphan check: 22 symbols to census (--symbols)
+orphan check: 34454 landed candidate objects
+orphan check: preprocessor cache 37774 hits, 272 preprocessed, 25 hits repeated in full, 0 differ
+orphan check: symbol cache 34442 hits (3592 of them thin rows read from their unit), 12 compiled ($S/orphan_cache)
+  ??$GetEvent@VCEventHitBy@NEntityEvents@@VCIsHitEventHitAndKnockedDownBy@2@@CTCEntityEvents@@QBE_NPAPAVCEventHitBy@NEntityEvents@@ABVCIsHitEventHitAndKnockedDownBy@2@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??0CIsFirstElementEqualTo@?A0x@@QAE@ABV01@@Z: 2 landed objects define or reference it, 2 not cleared
+  ??0CIsFirstElementEqualTo@?A0x@@QAE@ABV?$CIntelligentPointer@VCThing@@@@@Z: 1 landed objects define or reference it, 1 not cleared
+  ?InitFromThing@CGameScriptThing@@AAEXABVCThing@@@Z: 5 landed objects define or reference it, 5 not cleared
+  ?Initialise@CCreatureAction_BanditKingStuckGetHit@@UAEXXZ: 3 landed objects define or reference it, 3 not cleared
+  ?Initialise@CCreatureAction_CastBattleCharge@@UAEXXZ: 6 landed objects define or reference it, 6 not cleared
+  ?Initialise@CCreatureAction_CastTimeSpell@@UAEXXZ: 4 landed objects define or reference it, 4 not cleared
+  ?Initialise@CCreatureAction_CastWillEnflameSpell@@UAEXXZ: 4 landed objects define or reference it, 4 not cleared
+  ?Initialise@CCreatureAction_CastWillGhostSwordSpell@@UAEXXZ: 4 landed objects define or reference it, 4 not cleared
+  ?Initialise@CCreatureAction_CastWillSummonSpell@@UAEXXZ: 3 landed objects define or reference it, 3 not cleared
+  ?Initialise@CCreatureAction_ScreamerDie@@UAEXXZ: 3 landed objects define or reference it, 3 not cleared
+  ?Insert@?$CVectorMap@JV?$CIntelligentPointer@VCThing@@@@V?$CKeyPairCompareLess@JV?$CIntelligentPointer@VCThing@@@@@@@@QAEXABJABV?$CIntelligentPointer@VCThing@@@@@Z: 2 landed objects define or reference it, 2 not cleared
+  ?IsRunnable@CAIStateGroup_MazeShieldedChase@@UAE_NXZ: 3 landed objects define or reference it, 3 not cleared
+  ?IsRunnable@CAIStateGroup_RecoverStealableItem@@UAE_NXZ: 3 landed objects define or reference it, 3 not cleared
+  ?OnReplace@CAIStateGroup_RangedCombatUsePreferredFirePoint@@UAEXXZ: 4 landed objects define or reference it, 4 not cleared
+  ?PerformAction@CCreatureAction_CastWillDrainLifeSpell@@UAEXXZ: 28 landed objects define or reference it, 28 not cleared
+  ?RemoveObstruction@CTCKrakenTentacle@@QAEXXZ: 4 landed objects define or reference it, 4 not cleared
+  ?SetPCameraPoint@CScriptModuleBase@NCameraModes@@QAEXAAVCThing@@@Z: 3 landed objects define or reference it, 3 not cleared
+  ?SetPItemRemoved@CTCBulletTime@@QAEXV?$CIntelligentPointer@VCThing@@@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?SetTeleportParticle@CTCHero@@QAEXAAVCThing@@@Z: 1 landed objects define or reference it, 1 not cleared
+  ?SetTurncoatOriginator@CTCTurncoat@@QAEXPAVCThing@@@Z: 1 landed objects define or reference it, 1 not cleared
+  ?Update@CAIStateGroup_Guard@@UAEXXZ: 3 landed objects define or reference it, 3 not cleared

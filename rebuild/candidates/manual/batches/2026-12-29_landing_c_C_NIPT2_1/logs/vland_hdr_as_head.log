@@ -1,0 +1,135 @@
+addr       parity           behav  name
+004a96f0   RELOCATION_MATCH PASS   CIntelligentPointer
+004b6830   RELOCATION_MATCH PASS   CIntelligentPointer
+00687420   WARN STANDIN_LEAF ?AssignTarget_00687420@CClass_00687420@@QAEXPAVCBaseObject@@@Z (catalog _unattributed::AssignTarget_00687420; address-only name)
+00687420   RELOCATION_MATCH PASS   AssignTarget_00687420
+006a3da0   WARN STANDIN_LEAF ?Insert@?$CVectorMap@JV?$CIntelligentPointer@VCThing@@@@V?$CKeyPairCompareLess@JV?$CIntelligentPointer@VCThing@@@@@@@@QAEXABJABV?$CIntelligentPointer@VCThing@@@@@Z (catalog CVectorMap_Things::Add; names another function)
+006a3da0   RELOCATION_MATCH PASS   Add
+0078f4d0   RELOCATION_MATCH PASS   OnCreate
+007a7150   RELOCATION_MATCH PASS   SetPTarget
+007f0810   RELOCATION_MATCH PASS   RemoveObstruction
+007f5890   RELOCATION_MATCH PASS   SetPScriptOverrideInterestingThing
+00802650   RELOCATION_MATCH PASS   ClearPTargetLockedThing
+0080df20   RELOCATION_MATCH PASS   pair
+0084b1c0   WARN STANDIN_LEAF ?AssignTarget_0084b1c0@CClass_0084b1c0@@QAEXPAVCBaseObject@@@Z (catalog _unattributed::AssignTarget_0084b1c0; address-only name)
+0084b1c0   RELOCATION_MATCH PASS   AssignTarget_0084b1c0
+008b8d30   RELOCATION_MATCH PASS   Initialise
+008b9b00   RELOCATION_MATCH PASS   Initialise
+008ba7f0   RELOCATION_MATCH PASS   PerformAction
+008cd5a0   RELOCATION_MATCH PASS   Initialise
+008cffe0   RELOCATION_MATCH PASS   InitFromThing
+008f5490   RELOCATION_MATCH PASS   PerformAction
+00941210   RELOCATION_MATCH PASS   IsRunnable
+00965320   RELOCATION_MATCH PASS   IsRunnable
+0097b900   RELOCATION_MATCH PASS   IsRunnable
+
+WINS: 20
+  004a96f0 RELOCATION_MATCH CIntelligentPointer<CThing>::??0?$CIntelligentPointer@VCThing@@@@QAE@PAVCThing@@@Z
+  004b6830 RELOCATION_MATCH CIntelligentPointer<CThing>::??0?$CIntelligentPointer@VCThing@@@@QAE@XZ
+  00687420 RELOCATION_MATCH _unattributed::?AssignTarget_00687420@CClass_00687420@@QAEXPAVCBaseObject@@@Z
+  006a3da0 RELOCATION_MATCH CVectorMap_Things::?Insert@?$CVectorMap@JV?$CIntelligentPointer@VCThing@@@@V?$CKeyPairCompareLess@JV?$CIntelligentPointer@VCThing@@@@@@@@QAEXABJABV?$CIntelligentPointer@VCThing@@@@@Z
+  0078f4d0 RELOCATION_MATCH CTCDivineWrath::?OnCreate@CTCDivineWrath@@UAEXXZ
+  007a7150 RELOCATION_MATCH CTCBattleCharge::?SetPTarget@CTCBattleCharge@@QAEXPAVCThing@@_N@Z
+  007f0810 RELOCATION_MATCH CTCKrakenTentacle::?RemoveObstruction@CTCKrakenTentacle@@QAEXXZ
+  007f5890 RELOCATION_MATCH CTCTargetingBase::?SetPScriptOverrideInterestingThing@CTCTargetingBase@@QAEXPAVCThing@@@Z
+  00802650 RELOCATION_MATCH CTCTargetingPlayer::?ClearPTargetLockedThing@CTCTargetingPlayer@@QAEXXZ
+  0080df20 RELOCATION_MATCH std::pair<CIntelligentPointer<CThing>,long>::??0?$pair@V?$CIntelligentPointer@VCThing@@@@J@std@@QAE@ABV?$CIntelligentPointer@VCThing@@@@ABJ@Z
+  0084b1c0 RELOCATION_MATCH _unattributed::?AssignTarget_0084b1c0@CClass_0084b1c0@@QAEXPAVCBaseObject@@@Z
+  008b8d30 RELOCATION_MATCH CCreatureAction_ScreamerDie::?Initialise@CCreatureAction_ScreamerDie@@UAEXXZ
+  008b9b00 RELOCATION_MATCH CCreatureAction_CastWillSummonSpell::?Initialise@CCreatureAction_CastWillSummonSpell@@UAEXXZ
+  008ba7f0 RELOCATION_MATCH CCreatureAction_CastWillDrainLifeSpell::?PerformAction@CCreatureAction_CastWillDrainLifeSpell@@UAEXXZ
+  008cd5a0 RELOCATION_MATCH CCreatureAction_CastBattleCharge::?Initialise@CCreatureAction_CastBattleCharge@@UAEXXZ
+  008cffe0 RELOCATION_MATCH CGameScriptThing::?InitFromThing@CGameScriptThing@@AAEXABVCThing@@@Z
+  008f5490 RELOCATION_MATCH CCreatureAction_DragonRoar::?PerformAction@CCreatureAction_DragonRoar@@UAEXXZ
+  00941210 RELOCATION_MATCH CAIStateGroup_KidWatchHopscotch::?IsRunnable@CAIStateGroup_KidWatchHopscotch@@MAE_NXZ
+  00965320 RELOCATION_MATCH CAIStateGroup_RecoverStealableItem::?IsRunnable@CAIStateGroup_RecoverStealableItem@@UAE_NXZ
+  0097b900 RELOCATION_MATCH CAIStateGroup_ScorpionKing::?IsRunnable@CAIStateGroup_ScorpionKing@@MAE_NXZ
+addr       parity           behav  name
+004a9730   RELOCATION_MATCH PASS   CIntelligentPointer
+004cbfb0   RELOCATION_MATCH PASS   SetThingCollisionPtr
+00692f30   RELOCATION_MATCH PASS   GetPrecedingAction
+006c4ce0   RELOCATION_MATCH PASS   CIntelligentPointer
+0079f910   WARN STANDIN_LEAF ?AssignTarget_0079f910@CClass_0079f910@@QAEXPAVCBaseObject@@@Z (catalog _unattributed::AssignTarget_0079f910; address-only name)
+0079f910   RELOCATION_MATCH PASS   AssignTarget_0079f910
+007a9ab0   RELOCATION_MATCH PASS   SetPTarget
+007f3b10   WARN STANDIN_LEAF ?AssignTarget_007f3b10@CClass_007f3b10@@QAEXPAVCBaseObject@@@Z (catalog _unattributed::AssignTarget_007f3b10; address-only name)
+007f3b10   RELOCATION_MATCH PASS   AssignTarget_007f3b10
+007fbe50   RELOCATION_MATCH PASS   UpdateBeamExplosion
+0080dec0   RELOCATION_MATCH PASS   CIsFirstElementEqualTo
+0080e1a0   RELOCATION_MATCH PASS   CIsFirstElementEqualTo
+00883180   RELOCATION_MATCH PASS   SThingPointerWithFlag_00883180
+008b97e0   RELOCATION_MATCH PASS   PerformAction
+008ba220   RELOCATION_MATCH PASS   Initialise
+008c8380   RELOCATION_MATCH PASS   Initialise
+008cd730   RELOCATION_MATCH PASS   Initialise
+008f5060   RELOCATION_MATCH PASS   PerformAction
+00911630   RELOCATION_MATCH PASS   Update
+00954690   RELOCATION_MATCH PASS   IsRunnable
+0096c2e0   RELOCATION_MATCH PASS   IsRunnable
+
+WINS: 19
+  004a9730 RELOCATION_MATCH CIntelligentPointer<CThing>::??0?$CIntelligentPointer@VCThing@@@@QAE@ABV0@@Z
+  004cbfb0 RELOCATION_MATCH CTCAssassinRush::?SetThingCollisionPtr@CTCAssassinRush@@QAEXPAVCThing@@@Z
+  00692f30 RELOCATION_MATCH CCreatureActionBase::?GetPrecedingAction@CCreatureActionBase@@QBEXAAPAV1@@Z
+  006c4ce0 RELOCATION_MATCH CIntelligentPointer<CThing>::??0?$CIntelligentPointer@VCThing@@@@QAE@XZ
+  0079f910 RELOCATION_MATCH _unattributed::?AssignTarget_0079f910@CClass_0079f910@@QAEXPAVCBaseObject@@@Z
+  007a9ab0 RELOCATION_MATCH CTCAssassinRush::?SetPTarget@CTCAssassinRush@@QAEXPAVCThing@@_N@Z
+  007f3b10 RELOCATION_MATCH _unattributed::?AssignTarget_007f3b10@CClass_007f3b10@@QAEXPAVCBaseObject@@@Z
+  007fbe50 RELOCATION_MATCH CTCKraken::?UpdateBeamExplosion@CTCKraken@@AAEXXZ
+  0080dec0 RELOCATION_MATCH CIsFirstElementEqualTo::??0CIsFirstElementEqualTo@?A0x41ace303@@QAE@ABV01@@Z
+  0080e1a0 RELOCATION_MATCH CIsFirstElementEqualTo::??0CIsFirstElementEqualTo@?A0x41ace303@@QAE@ABV?$CIntelligentPointer@VCThing@@@@@Z
+  00883180 RELOCATION_MATCH SThingPointerWithFlag_00883180::??0SThingPointerWithFlag_00883180@@QAE@XZ
+  008b97e0 RELOCATION_MATCH CCreatureAction_CastWillHealLifeSpell::?PerformAction@CCreatureAction_CastWillHealLifeSpell@@UAEXXZ
+  008ba220 RELOCATION_MATCH CCreatureAction_CastWillEnflameSpell::?Initialise@CCreatureAction_CastWillEnflameSpell@@UAEXXZ
+  008c8380 RELOCATION_MATCH CCreatureAction_BanditKingStuck::?Initialise@CCreatureAction_BanditKingStuck@@UAEXXZ
+  008cd730 RELOCATION_MATCH CCreatureAction_CastTimeSpell::?Initialise@CCreatureAction_CastTimeSpell@@UAEXXZ
+  008f5060 RELOCATION_MATCH CCreatureAction_SnapDragon::?PerformAction@CCreatureAction_SnapDragon@@UAEXXZ
+  00911630 RELOCATION_MATCH CAIStateGroup_Guard::?Update@CAIStateGroup_Guard@@UAEXXZ
+  00954690 RELOCATION_MATCH CAIStateGroup_MazeShieldedChase::?IsRunnable@CAIStateGroup_MazeShieldedChase@@UAE_NXZ
+  0096c2e0 RELOCATION_MATCH CAIStateGroup_Thunder::?IsRunnable@CAIStateGroup_Thunder@@MAE_NXZ
+addr       parity           behav  name
+004ab270   RELOCATION_MATCH PASS   SetTeleportParticle
+006873d0   WARN STANDIN_LEAF ?AssignTarget_006873d0@CClass_006873d0@@QAEXPAVCBaseObject@@@Z (catalog _unattributed::AssignTarget_006873d0; address-only name)
+006873d0   RELOCATION_MATCH PASS   AssignTarget_006873d0
+00698430   RELOCATION_MATCH PASS   IsLineOfSightToPos
+0072a4a0   RELOCATION_MATCH PASS   SetPCameraPoint
+007a4350   RELOCATION_MATCH PASS   SetPTarget
+007c76d0   RELOCATION_MATCH PASS   SetTurncoatOriginator
+007f3b60   WARN STANDIN_LEAF ?AssignTarget_007f3b60@CClass_007f3b60@@QAEXPAVCBaseObject@@@Z (catalog _unattributed::AssignTarget_007f3b60; address-only name)
+007f3b60   RELOCATION_MATCH PASS   AssignTarget_007f3b60
+007fcd00   WARN STANDIN_LEAF ?AssignTarget_007fcd00@CClass_007fcd00@@QAEXPAVCBaseObject@@@Z (catalog _unattributed::AssignTarget_007fcd00; address-only name)
+007fcd00   RELOCATION_MATCH PASS   AssignTarget_007fcd00
+0080def0   RELOCATION_MATCH PASS   pair
+0080e200   RELOCATION_MATCH PASS   make_pair<CIntelligentPointer<CThing>,int>
+008abc90   WARN STANDIN_LEAF ?AssignTarget_008abc90@CClass_008abc90@@QAEXPAVCBaseObject@@@Z (catalog _unattributed::AssignTarget_008abc90; address-only name)
+008abc90   RELOCATION_MATCH PASS   AssignTarget_008abc90
+008b9970   WARN RELOC_NAME: ?SetAICast@CTCGhostSword@@QAEXJ@Z -> 007c5440 labelled '_global::SetMember_dword0x3c_007c5440'
+008b9970   RELOCATION_MATCH PASS   Initialise
+008ba3c0   RELOCATION_MATCH PASS   FinishAction
+008c87a0   RELOCATION_MATCH PASS   Initialise
+008ceb50   RELOCATION_MATCH PASS   SetPItemRemoved
+008f5220   RELOCATION_MATCH PASS   PerformAction
+00921630   RELOCATION_MATCH PASS   IsRunnable
+0095d3a0   RELOCATION_MATCH PASS   OnReplace
+0096f770   RELOCATION_MATCH PASS   IsRunnable
+
+WINS: 19
+  004ab270 RELOCATION_MATCH CTCHero::?SetTeleportParticle@CTCHero@@QAEXAAVCThing@@@Z
+  006873d0 RELOCATION_MATCH _unattributed::?AssignTarget_006873d0@CClass_006873d0@@QAEXPAVCBaseObject@@@Z
+  00698430 RELOCATION_MATCH CGameCameraManager::?IsLineOfSightToPos@CGameCameraManager@@UBE_NABVC3DVector@@@Z
+  0072a4a0 RELOCATION_MATCH _unattributed::?SetPCameraPoint@CScriptModuleBase@NCameraModes@@QAEXAAVCThing@@@Z
+  007a4350 RELOCATION_MATCH CTCWillEnflame::?SetPTarget@CTCWillEnflame@@QAEXPAVCThing@@_N@Z
+  007c76d0 RELOCATION_MATCH CTCTurncoat::?SetTurncoatOriginator@CTCTurncoat@@QAEXPAVCThing@@@Z
+  007f3b60 RELOCATION_MATCH _unattributed::?AssignTarget_007f3b60@CClass_007f3b60@@QAEXPAVCBaseObject@@@Z
+  007fcd00 RELOCATION_MATCH _unattributed::?AssignTarget_007fcd00@CClass_007fcd00@@QAEXPAVCBaseObject@@@Z
+  0080def0 RELOCATION_MATCH std::pair<CIntelligentPointer<CThing>,int>::??0?$pair@V?$CIntelligentPointer@VCThing@@@@H@std@@QAE@ABV?$CIntelligentPointer@VCThing@@@@ABH@Z
+  0080e200 RELOCATION_MATCH std::??$make_pair@V?$CIntelligentPointer@VCThing@@@@H@std@@YA?AU?$pair@V?$CIntelligentPointer@VCThing@@@@H@0@ABV?$CIntelligentPointer@VCThing@@@@ABH@Z
+  008abc90 RELOCATION_MATCH _unattributed::?AssignTarget_008abc90@CClass_008abc90@@QAEXPAVCBaseObject@@@Z
+  008b9970 RELOCATION_MATCH CCreatureAction_CastWillGhostSwordSpell::?Initialise@CCreatureAction_CastWillGhostSwordSpell@@UAEXXZ
+  008ba3c0 RELOCATION_MATCH CCreatureAction_CastWillEnflameSpell::?FinishAction@CCreatureAction_CastWillEnflameSpell@@UAEXXZ
+  008c87a0 RELOCATION_MATCH CCreatureAction_BanditKingStuckGetHit::?Initialise@CCreatureAction_BanditKingStuckGetHit@@UAEXXZ
+  008ceb50 RELOCATION_MATCH CTCBulletTime::?SetPItemRemoved@CTCBulletTime@@QAEXV?$CIntelligentPointer@VCThing@@@@@Z
+  008f5220 RELOCATION_MATCH CCreatureAction_SnapDragonFast::?PerformAction@CCreatureAction_SnapDragonFast@@UAEXXZ
+  00921630 RELOCATION_MATCH CAIStateGroup_MinionWalkToMarker::?IsRunnable@CAIStateGroup_MinionWalkToMarker@@MAE_NXZ
+  0095d3a0 RELOCATION_MATCH CAIStateGroup_RangedCombatUsePreferredFirePoint::?OnReplace@CAIStateGroup_RangedCombatUsePreferredFirePoint@@UAEXXZ
+  0096f770 RELOCATION_MATCH CAIStateGroup_SummonerLightningAttack::?IsRunnable@CAIStateGroup_SummonerLightningAttack@@UAE_NXZ

@@ -1,33 +1,64 @@
-// CGameScriptThing::InitFromThing -- bind a thing and copy script identity and spatial state
-// Plan phase 5 (2026-11-05), CIntelligentPointer wave: the local CBaseIntelligentPointer / CIntelligentPointer stand-ins replaced by the shared engine/CIntelligentPointer.h, retail (byte-packed) branch FABLE_RETAIL_CINTELLIGENTPOINTER (Ego_r.pdb: vptr +0x0, PData +0x4; ctor 0x00A01B10, dtor 0x00A01C10, GetPItem 0x00A01B50, SetPItem 0x00A01B90).
-// Naming wave 18: the shared const float 1e-4f at 0x0129BA3C is ?DELTA_NOTIONAL_ZERO@@3MB (raw Ego_r public + typed data record; was EPSILON).
-// Actual headers retained; native CThing differs from quarantined donor (nine component words, twelve-byte containers).
-#include "fable_compiler.h"
-#include "engine/CGameScriptThing.h"
-#include "engine/CTCPhysicsBase.h"
-#include "engine/_quarantine/CThing.h"
-#include "fable_string.h"
-struct Vector3{float X,Y,Z;float LengthSquared()const{return X*X+Y*Y+Z*Z;}};
-struct PhysicsMethods:CTCPhysicsBase{const Vector3& GetPosition()const{return *reinterpret_cast<const Vector3*>(&Position_X);}typedef float(PhysicsMethods::*AngleMethod)()const;float GetAngleXY()const{return(this->*static_cast<AngleMethod*>(__vftable)[63])();}}; //nativeVT125D2C4 slot63=006B1230
-FABLE_STATIC_ASSERT(sizeof(PhysicsMethods::AngleMethod)==4);
-class CBaseObject{ public:void* VTable;unsigned char Prefix[12];unsigned char Category;unsigned char BeforeUID[7];unsigned __int64 UniqueID;unsigned char BeforePhysics[0x40];PhysicsMethods* Physics;unsigned char BeforeName[0x10];CCharString Name;CCharString DataString;unsigned char BeforeHome[0x6c];Vector3 Home;const PhysicsMethods* GetPhysicsTC()const{return Physics;}};
-FABLE_STATIC_ASSERT(offsetof(CBaseObject,Physics)==0x60);
-FABLE_STATIC_ASSERT(offsetof(CBaseObject,Name)==0x74);
-FABLE_STATIC_ASSERT(offsetof(CBaseObject,Home)==0xe8);
-struct IntelligentInfo{CBaseObject* Object;long References;};
+// CGameScriptThing::InitFromThing(const CThing&) (private) -- bind a thing and copy its script name, unique id, script data, initial position, position and facing
+// Leaf: ?InitFromThing@CGameScriptThing@@AAEXABVCThing@@@Z
+// Retail: Fable.exe (TLC, VC7.1) function @ 0x008CFFE0, length 293 bytes.
+// Callees: CBaseIntelligentPointer constructor 0x00A01B10 / SetPItem 0x00A01B90 / GetPItem 0x00A01B50 / destructor 0x00A01C10, CCharString::operator= 0x0099EFB0,
+//          CTCPhysicsBase::GetFacingAngleXY (vtable 0x0125D2C4 slot 63, 0x006B1230).
+// The home position is taken from the creature's InitialPos (+0xE8) only while HomePos is still zero; a thing of type 1 is a creature.
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_CCLASS
+#define FABLE_RETAIL_BASE_OBJECT
+#define FABLE_RETAIL_DEF_CLASS_BASE
+#define FABLE_RETAIL_CDEFSTRINGTABLE
+#define FABLE_RETAIL_CTCBASE
+#define FABLE_RETAIL_CTHING
+#define FABLE_RETAIL_CTHING_GETTC_EXPANDED
+#define FABLE_RETAIL_CTHING_TCDRIVER
+#define FABLE_RETAIL_CTHING_GETTCDRIVER
+#define FABLE_RETAIL_CTCPHYSICSBASE
 #define FABLE_RETAIL_CINTELLIGENTPOINTER
+#define FABLE_RETAIL_CINTELLIGENTPOINTER_ASSIGN
+#define FABLE_RETAIL_CINTELLIGENTPOINTER_COPY
+#define FABLE_RETAIL_CINTELLIGENTPOINTER_COMPARE_NULL_INT
+#define FABLE_RETAIL_IS_THING_ALIVE
+#define FABLE_RETAIL_C3DVECTOR
+#define FABLE_RETAIL_CRIGHTHANDEDSET
+#define FABLE_RETAIL_CTCDPHYSICALOBSTRUCTION_CREATE
+#define FABLE_RETAIL_CTCDPHYSICALOBSTRUCTION_IGNORE_VECTOR
+#define FABLE_RETAIL_CINTELLIGENTPOINTER_DEREFERENCE
+#define FABLE_RETAIL_STLP_VECTOR
+#define FABLE_RETAIL_NSCRIPT
+#define FABLE_RETAIL_CGAMESCRIPTTHING
+#define FABLE_RETAIL_CGAMESCRIPTTHING_VIRTUALS
+#define FABLE_RETAIL_CGAMESCRIPTTHING_INITFROMTHING
+#define FABLE_RETAIL_CTHING_STATEACCESS
+#define FABLE_RETAIL_CTHING_GETSCRIPTNAME
+#define FABLE_RETAIL_CTHING_GETSCRIPTDATA
+#define FABLE_RETAIL_CTHINGPHYSICAL
+#define FABLE_RETAIL_CTHINGGAMEOBJECT
+#define FABLE_RETAIL_CTHINGCREATUREBASE
+#define FABLE_RETAIL_CTHINGCREATUREBASE_PEEKINITIALPOS
+#define FABLE_RETAIL_C3DVECTOR_NONZERO_SQUARED_XYZ
+#include "fable_string.h"
+#include "stlport/fable_containers.h"
+#include "engine/CCountedPointer.h"
+#include "engine/CScriptThing.h"
+#include "engine/C3DVector.h"
+#include "engine/CThing.h"
 #include "engine/CIntelligentPointer.h"
-struct IntelligentPointer:CBaseIntelligentPointer{IntelligentPointer(){}explicit IntelligentPointer(CBaseObject* thing){SetPItem(thing);}IntelligentPointer& operator=(const IntelligentPointer& other){SetPItem(other.GetPItem());return *this;}}; //nativeVT1238C6C only deleting destructor004A9710
-FABLE_FORCEINLINE float PhysicsAngle(const IntelligentPointer& pointer){return pointer.GetPItem()->GetPhysicsTC()->GetAngleXY();}
-// Typed native projection permits actual intelligent-pointer/string members on either host ABI; offsets asserted against actual header.
-struct GameScriptThingNative{void* VTable;unsigned char Prefix[8];IntelligentPointer PThing;long ScriptCounter;unsigned __int64 ThingUID;CCharString Name,DataString;Vector3 Pos,HomePos;float AngleXY;CWorld* World;void InitFromThing(const CBaseObject&);};
-FABLE_STATIC_ASSERT(sizeof(GameScriptThingNative)==sizeof(CGameScriptThing));
-FABLE_STATIC_ASSERT(offsetof(GameScriptThingNative,PThing)==offsetof(CGameScriptThing,PThing));
-FABLE_STATIC_ASSERT(offsetof(GameScriptThingNative,ThingUID)==offsetof(CGameScriptThing,ThingUID));
-FABLE_STATIC_ASSERT(offsetof(GameScriptThingNative,HomePos)==offsetof(CGameScriptThing,HomePos_X));
-extern const float DELTA_NOTIONAL_ZERO;          //0129BA3C actual float0.0001, not a folded square literal
-void GameScriptThingNative::InitFromThing(const CBaseObject& thing){
- {IntelligentPointer temporary(const_cast<CBaseObject*>(&thing));CBaseObject* rebound=temporary.GetPItem();PThing.SetPItem(rebound);}Name=PThing.GetPItem()->Name;ThingUID=PThing.GetPItem()->UniqueID;DataString=PThing.GetPItem()->DataString;
- if(!(HomePos.LengthSquared()>DELTA_NOTIONAL_ZERO*DELTA_NOTIONAL_ZERO)&&PThing.GetPItem()->Category==1)HomePos=PThing.GetPItem()->Home;
- if(PThing.GetPItem()->GetPhysicsTC()){const Vector3& position=PThing.GetPItem()->GetPhysicsTC()->GetPosition();Pos=position;AngleXY=PThing.GetPItem()->GetPhysicsTC()->GetAngleXY();}
+#include "engine/CTCPhysicsBase.h"
+#include "engine/CThingCreatureBase.h"
+#include "engine/CGameScriptThing.h"
+
+void CGameScriptThing::InitFromThing(const CThing& thing)
+{
+    PThing = CIntelligentPointer<CThing>(const_cast<CThing*>(&thing));
+    Name = PThing->GetScriptName();
+    ThingUID = PThing->GetUniqueID();
+    DataString = PThing->GetScriptData();
+    if (!HomePos.IsNonZero() && PThing->GetType() == 1)
+        HomePos = static_cast<CThingCreatureBase*>(PThing.Get())->PeekInitialPos();
+    if (PThing->GetPhysicsTC()) {
+        Pos = PThing->GetPhysicsTC()->GetPosition();
+        AngleXY = PThing->GetPhysicsTC()->GetFacingAngleXY();
+    }
 }

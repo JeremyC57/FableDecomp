@@ -1,389 +1,163 @@
-#include "fable_compiler.h"
+// Behaviour test for 0x008BA3C0 CCreatureAction_CastWillEnflameSpell::FinishAction(), linked with the row's object: base FinishAction; with a living item of the action the owner's primary slot is freed (a weapon is dropped, another thing removed and, when nobody carries it any more, returned to the inventory), the item goes into its carry slot and weapons, combat, mode and player are told; at the end the enflame move is cancelled when its spell was not released.
 #include <stdio.h>
 #include <string.h>
-#ifndef _MSC_VER
-#define __fastcall
-#define __cdecl
-#define __declspec(x)
-#define __forceinline inline
-#endif
-// CCreatureAction_CastWillEnflameSpell::FinishAction() -- base FinishAction; if the item removed for the cast is still alive, clear the primary carry slot (weapons dropped, other things removed, the showable hook run when no longer carried), put the item back in its carry slot (CCarryableDef::CarrySlot), refresh sheathed weapons, invalidate the melee flourish, update the front mode and put the main player in aggressive mode; finally reset the creature's enflame component if it is not active
-// Leaf: ?FinishAction@CCreatureAction_CastWillEnflameSpell
-// Retail: Fable.exe (TLC, VC7.1) @ 0x008BA3C0, 744 bytes (752 with padding), virtual FinishAction, plain `ret`.
-// Callees: CCombatActionBase::FinishAction 0x00859A20; CBaseIntelligentPointer ctor 0x00A01B10 / GetPItem 0x00A01B50 /
-//   SetPItem 0x00A01B90 / dtor 0x00A01C10 (CIntelligentPointer<CThing> vtable 0x01238C6C); CVectorMap::LowerBound 0x0040F020
-//   (inline GetInterface: 0x46 CTCCarrying, 0x1A showable item, 0x13 CTCInventoryWeapons, 0x30 CTCCombat,
-//   0x31 CTCCreatureModeManager, 0x95 enflame); CTCCarrying::IsPrimarySlotEmpty 0x006A1270 / GetThingInPrimarySlot 0x006A1440 /
-//   RemoveThing 0x006A19B0 / IsCarryingThing 0x006A1060 / RemoveThingFromPrimarySlot 0x006A1E00 / PutThingInCarrySlot
-//   0x006A1F80; DropWeapon 0x00845CE0 (__fastcall); CTCShowableItem::OnShowEnded 0x005D8E50; GetSubDef<CCarryableDef>
-//   0x005CC10E; CTCInventoryWeapons::RefreshSheathedWeapons 0x005C9962; CTCCombat::SetMeleeFlourishValid 0x00733E10;
-//   CTCCreatureModeManager::UpdateFrontMode 0x0073A840; CThing::GetPlayer 0x004C7A30; CPlayer::IsMainPlayer 0x00487520 /
-//   SetAggressiveMode 0x00487EB0; the enflame reset 0x007A44C0.
-// Layout: retail CCombatActionBase 0x114 (PCreature +0x08, PItemRemoved +0x2c), Level +0x114; CThing bitset +0x20, map +0x44,
-//   def +0x70, dead bit +0x91; CCarryableDef CarrySlot +0x28; the enflame component's active flag +0xd.
-// Shape: every component lookup is the out-parameter GetInterface (the carrying and mode lookups unchecked: retail reads the
-//   never-written out slot on the miss path; the conditional ones fetch the creature once). The class def is an inline
-//   accessor (its GetPItem runs before the &def push) and the item goes to PutThingInCarrySlot through the inline
-//   conversion operator (its GetPItem runs before the other pushes). LowerBound / GetSubDef are same-TU noinline bodies so
-//   the key and def words are not escaped; the def release folds its null test (DecRefToZero, landed 0x00848500 form).
-class CTCBase;
-class CThing;
-class CCharString { public:
-    void* PStringData;
-    CCharString(const char* text, long length = -1);  // 0x0099EBF0
-    ~CCharString();                                   // 0x0099EAE0
+
+static char g_log[64];                                                  // the calls in their order: C constructor, S SetPItem, G GetPItem, D destructor
+static int g_live = 0;
+static void Log(char what) { size_t n = strlen(g_log); if (n < 60) { g_log[n] = what; g_log[n + 1] = 0; } }
+class CBaseObject { public: int Id; };
+#pragma pack(push, 1)
+class CBaseIntelligentPointer {
+public:
+    CBaseIntelligentPointer();                                          // 0x00A01B10
+    virtual ~CBaseIntelligentPointer();                                 // 0x00A01C10
+    CBaseObject* GetPItem() const;                                      // 0x00A01B50
+    void SetPItem(CBaseObject* item);                                   // 0x00A01B90
+    CBaseObject* Item;                                                  // +0x04 (the engine keeps a link record here, the test the item itself)
 };
-static FABLE_FORCEINLINE bool DecRefToZero(long& count) { return --count == 0; }
-class CCarryableDef { public:
-    virtual void v00();
-    virtual void Destroy();                           // slot 1
-    long RefCount;                                    // +0x04
-    unsigned char _pad08[0x28 - 0x08];
-    long CarrySlot;                                   // +0x28
+#pragma pack(pop)
+CBaseIntelligentPointer::CBaseIntelligentPointer() : Item(0) { Log('C'); ++g_live; }
+CBaseIntelligentPointer::~CBaseIntelligentPointer() { Log('D'); --g_live; Item = (CBaseObject*)0xdddddddd; }
+CBaseObject* CBaseIntelligentPointer::GetPItem() const { Log('G'); return Item; }
+void CBaseIntelligentPointer::SetPItem(CBaseObject* item) { Log('S'); Item = item; }
+#define CHECK(c) do { if (!(c)) { printf("FAIL line %d: %s (log %s)\n", __LINE__, #c, g_log); return 1; } } while (0)
+
+static char g_words[512];                                               // what the function did, in its order
+static void Word(const char* s) { if (strlen(g_words) + strlen(s) < 500) strcat(g_words, s); }
+static void Number(long n) { char b[16]; sprintf(b, "%ld", n); Word(b); }
+class CCharString {
+public:
+    CCharString(const char* text, long length);                         // 0x0099EBF0
+    ~CCharString();                                                     // 0x0099EAE0
+    struct SData { const char* Text; long Length; }* Data;              // what the text and length readers look at
+protected:
+    static const char NullChar;                                         // the text of a string without data
 };
-template<class T> class CDefPointer { public:
-    T* Object;
-    CDefPointer() : Object(0) { }
-    ~CDefPointer() { if (Object) { if (DecRefToZero(Object->RefCount)) Object->Destroy(); } }
-    T* operator->() const { return Object; }
-    CDefPointer& operator=(const CDefPointer& other)
-    {
-        if (Object != other.Object) {
-            if (Object) {
-                if (--Object->RefCount == 0)
-                    Object->Destroy();
-                Object = 0;
-            }
-            Object = other.Object;
-            if (Object)
-                ++Object->RefCount;
-        }
-        return *this;
-    }
-};
-class CDefinitionManager { public:
-    CDefPointer<CCarryableDef> GetPDefFromGlobalIndex(long index);   // 0x009ADA10 (hidden result pointer)
-};
-class CDefClassBase { public:
-    virtual void v00(); virtual void v04(); virtual void v08(); virtual void v0c(); virtual void v10();
-    virtual void v14(); virtual void v18(); virtual void v1c(); virtual void v20(); virtual void v24();
-    virtual void v28(); virtual void v2c(); virtual void v30(); virtual void v34();
-    virtual long* GetSubDefIndex(const CCharString& name);   // slot 14 (+0x38)
-    unsigned char _pad04[0x1c - 4];
-    CDefinitionManager* m_pManager;                   // +0x1c
-    bool GetSubDef(CDefPointer<CCarryableDef>* out); // 0x005CC10E
-};
-#pragma auto_inline(off)
-bool CDefClassBase::GetSubDef(CDefPointer<CCarryableDef>* out)
+const char CCharString::NullChar = 0;
+static int g_strings = 0;                                               // live strings
+static CCharString::SData g_data[64]; static int g_dataCount = 0;
+CCharString::CCharString(const char* text, long length)
 {
-    long* pIndex;
-    {
-        CCharString name("CCarryableDef");
-        pIndex = GetSubDefIndex(name);
-    }
-    if (pIndex) {
-        CDefPointer<CCarryableDef> result = m_pManager->GetPDefFromGlobalIndex(*pIndex);
-        *out = result;
-        return true;
-    }
-    return false;
+    if (length != -1) Word("length?");
+    Data = &g_data[g_dataCount++ % 64]; Data->Text = text; Data->Length = (long)strlen(text); ++g_strings;
 }
-#pragma auto_inline(on)
-struct CInterfaceMap {
-    struct SEntry { long type; CTCBase* component; };
-    SEntry* first;
-    SEntry* last;
-    SEntry* LowerBound(const long* type);             // 0x0040F020
+CCharString::~CCharString() { --g_strings; Data = 0; }
+template <class T> static void Put(void* object, int at, T value) { memcpy((char*)object + at, &value, sizeof value); }
+template <class T> static T At(const void* object, int at, T*) { T value; memcpy(&value, (const char*)object + at, sizeof value); return value; }
+#define AT(type, object, at) At((object), (at), (type*)0)
+class CThing {
+public:
+    class CPlayer& GetPlayer();                                          // 0x004C7A30
+    unsigned char Raw[0xc0];                                            // type +0x10, component bits +0x20, component map +0x44, definition +0x70, bit 0 of +0x91: dead
 };
-#pragma auto_inline(off)
-CInterfaceMap::SEntry* CInterfaceMap::LowerBound(const long* type)
+static void PutPointer(void* object, int at, void* item)                // a live intelligent pointer inside an object
 {
-    SEntry* it = first;
-    int len = int(last - first);
-    while (len > 0) {
-        int half = len / 2;
-        SEntry* middle = it + half;
-        if (middle->type < *type) {
-            it = middle + 1;
-            len = len - half - 1;
-        } else
-            len = half;
-    }
-    return it;
+    static CBaseIntelligentPointer plain; plain.Item = (CBaseObject*)item; memcpy((char*)object + at, &plain, 8);
 }
-#pragma auto_inline(on)
-class CPlayer { public:
-    bool IsMainPlayer();                              // 0x00487520
-    void SetAggressiveMode(bool aggressive);          // 0x00487EB0
-};
-class CThing { public:
-    unsigned char _pad0[0x20];
-    unsigned long m_presentBits[9];                   // +0x20
-    CInterfaceMap m_interfaces;                       // +0x44
-    unsigned char _pad4c[0x70 - 0x4c];
-    CDefClassBase* m_pDef;                            // +0x70
-    unsigned char _pad74[0x91 - 0x74];
-    unsigned char m_flags91;                          // +0x91 bit 0: dead
-    CPlayer* GetPlayer_004c7a30();                             // 0x004C7A30
-    CDefClassBase* GetDef() const { return m_pDef; }
-    FABLE_FORCEINLINE unsigned long HasTC(long type) const { return m_presentBits[type >> 5] & (1UL << (type & 31)); }
-    template<class T> FABLE_FORCEINLINE T* GetTC(long type)
-    {
-        long key = type;
-        CInterfaceMap* map = &m_interfaces;
-        CInterfaceMap::SEntry* it = map->LowerBound(&key);
-        return (T*)((it == map->last || type < it->type) ? map->last : it)->component;
-    }
-    template<class T> FABLE_FORCEINLINE bool GetInterface(T** ppOut, long interfaceType)
-    {
-        if (m_presentBits[interfaceType >> 5] & (1UL << (interfaceType & 31))) {
-            long type = interfaceType;
-            CInterfaceMap* map = &m_interfaces;
-            CInterfaceMap::SEntry* it = map->LowerBound(&type);
-            *ppOut = (T*)((it == map->last || interfaceType < it->type) ? map->last : it)->component;
-            return true;
-        }
-        return false;
-    }
-};
-struct CBaseIntelligentPointer {
-    virtual void v00();
-    CThing* m_pItem;                                  // +4
-    CBaseIntelligentPointer();                        // 0x00A01B10
-    virtual ~CBaseIntelligentPointer();                       // 0x00A01C10
-    CThing* GetPItem() const;                         // 0x00A01B50
-    void SetPItem(CThing* item);                      // 0x00A01B90
-};
-struct CIntelligentPointer : CBaseIntelligentPointer {   // CIntelligentPointer<CThing>, vtable 0x01238C6C
-    virtual void v00();
-    CIntelligentPointer() : CBaseIntelligentPointer() { }
-    operator CThing*() const { return GetPItem(); }
-};
-inline bool IS_THING_ALIVE(const CBaseIntelligentPointer& p)
+static void* ItemAt(const void* object, int at) { return AT(void*, object, at + 4); }
+struct SComponent { long Type; void* Component; };
+static void Give(CThing& thing, long type, SComponent* map, int count)  // the thing has the component
 {
-    if (p.GetPItem() != 0) {
-        if (!(p.GetPItem()->m_flags91 & 1))
-            return true;
-    }
-    return false;
+    thing.Raw[0x20 + type / 8] |= 1 << (type & 7);
+    Put(&thing, 0x44, map); Put(&thing, 0x48, map + count);
 }
-struct CTCShowableItem {
-    void OnShowEnded();                               // 0x005D8E50
-};
-class CTCCarrying;
-void __fastcall DropWeapon(CThing* weapon, CTCCarrying* carrying, CThing* owner);   // 0x00845CE0
-class CTCCarrying { public:
-    bool IsPrimarySlotEmpty();                        // 0x006A1270
-    CThing* GetThingInPrimarySlot();                  // 0x006A1440
-    void RemoveThing(CThing* thing);                  // 0x006A19B0
-    bool IsCarryingThing(CThing* thing);              // 0x006A1060
-    CThing* RemoveThingFromPrimarySlot(bool unused);  // 0x006A1E00
-    void PutThingInCarrySlot(CThing* thing, long slot, bool immediately);   // 0x006A1F80
-};
-class CTCInventoryWeapons { public:
-    void RefreshSheathedWeapons();                    // 0x005C9962
-};
-class CTCCombat { public:
-    void SetMeleeFlourishValid(bool valid);           // 0x00733E10
-};
-class CTCCreatureModeManager { public:
-    void UpdateFrontMode();                           // 0x0073A840
-};
-struct CTCEnflame {
-    unsigned char _pad[0xd];
-    bool Active;                                      // +0xd
-    void ResetState();                                // 0x007A44C0
-};
-class CCombatActionBase { public:                            // retail sizeof 0x114
-    virtual void v00(); virtual void v01(); virtual void v02(); virtual void v03();
-    virtual void FinishAction();                      // slot 4: 0x00859A20
-    unsigned char _pad04[4];
-    CBaseIntelligentPointer PCreature;                // +0x08
-    unsigned char _pad10[0x2c - 0x10];
-    CBaseIntelligentPointer PItemRemoved;             // +0x2c
-    unsigned char _pad34[0x114 - 0x34];
-};
-class CCreatureAction_CastWillEnflameSpell : public CCombatActionBase { public:
-    long Level;                                       // +0x114
-    unsigned char _pad118[4];
-    virtual void FinishAction();
-};
+static void* g_table[2][64];                                            // class tables; only the slots the function may call are filled in
+template <class F> static void Slot(int table, int slot, F function) { memcpy(&g_table[table][slot], &function, sizeof(void*)); }
 
-void CCreatureAction_CastWillEnflameSpell::FinishAction()
+static CThing g_owner, g_item, g_held; static unsigned char g_action[0x140];
+// the item's definition gives the index of its carryable definition, the manager the definition
+class CDefClassBase;
+template <class T> class CDefPointer { public: CDefPointer(T* object, int) : Object(object) { } CDefPointer(const CDefPointer& other); T* Object; };   // the copy constructor makes it a class that is returned in memory
+static void* g_baseDef[8]; static void* g_carryDef[0x34 / 4]; static bool g_hasEffects; static long g_index = 77;
+#define REFERENCES (*(long*)&g_carryDef[1])
+class CDefinitionManager { protected: CDefPointer<CDefClassBase> GetPDefFromGlobalIndex(long index); };
+static CDefinitionManager g_manager;
+CDefPointer<CDefClassBase> CDefinitionManager::GetPDefFromGlobalIndex(long index)     // 0x009ADA10
 {
-    CCombatActionBase::FinishAction();
-    CIntelligentPointer item;
-    item.SetPItem(PItemRemoved.GetPItem());
-    if (IS_THING_ALIVE(item)) {
-        CTCCarrying* carrying;
-        PCreature.GetPItem()->GetInterface(&carrying, 0x46);
-        if (!carrying->IsPrimarySlotEmpty()) {
-            CThing* thing = carrying->GetThingInPrimarySlot();
-            if (thing->HasTC(0x48))
-                DropWeapon(thing, carrying, PCreature.GetPItem());
-            else
-                carrying->RemoveThing(thing);
-            CTCShowableItem* showable;
-            if (thing->GetInterface(&showable, 0x1a)) {
-                if (!carrying->IsCarryingThing(thing))
-                    showable->OnShowEnded();
-            }
-            if (!carrying->IsPrimarySlotEmpty())
-                carrying->RemoveThingFromPrimarySlot(false);
-        }
-        if (carrying->IsCarryingThing(item.GetPItem()))
-            carrying->RemoveThing(item.GetPItem());
-        CDefPointer<CCarryableDef> carryDef;
-        item.GetPItem()->GetDef()->GetSubDef(&carryDef);
-        carrying->PutThingInCarrySlot(item, carryDef->CarrySlot, true);
-        CTCInventoryWeapons* weapons;
-        if (PCreature.GetPItem()->GetInterface(&weapons, 0x13))
-            weapons->RefreshSheathedWeapons();
-        CTCCombat* combat;
-        if (PCreature.GetPItem()->GetInterface(&combat, 0x30))
-            combat->SetMeleeFlourishValid(false);
-        CTCCreatureModeManager* modes;
-        PCreature.GetPItem()->GetInterface(&modes, 0x31);
-        modes->UpdateFrontMode();
-        if (PCreature.GetPItem()->GetPlayer_004c7a30()->IsMainPlayer())
-            PCreature.GetPItem()->GetPlayer_004c7a30()->SetAggressiveMode(true);
-    }
-    CTCEnflame* enflame;
-    if (PCreature.GetPItem()->GetInterface(&enflame, 0x95)) {
-        if (!enflame->Active)
-            enflame->ResetState();
-    }
+    if (this != &g_manager || index != 77) Word("definition? ");
+    ++REFERENCES;
+    return CDefPointer<CDefClassBase>((CDefClassBase*)g_carryDef, 0);
 }
-
-// ---- behaviour test ----
-static int fails = 0;
-#define CHECK(c) do { if (!(c)) { printf("CHECK failed line %d: %s\n", __LINE__, #c); fails++; } } while (0)
-
-static int g_log[64]; static int g_nlog;
-static void Log(int e) { if (g_nlog < 64) g_log[g_nlog++] = e; }
-enum { E_BASEFINISH = 1, E_DROP, E_REMOVE, E_SHOWEND, E_REMOVEPRIMARY, E_PUT, E_REFRESH, E_FLOURISH, E_FRONT, E_AGGRESSIVE, E_RESET };
-
-CCharString::CCharString(const char* text, long length) { (void)length; PStringData = (void*)text; }
-CCharString::~CCharString() {}
-static int g_defDestroys;
-void CCarryableDef::v00() {}
-void CCarryableDef::Destroy() { g_defDestroys++; }
-static CCarryableDef g_carryDef;
-static long g_subIndex = 7; static bool g_hasSub = true;
-static CDefPointer<CCarryableDef> s_found, s_none;   // returned by (bitwise) copy: no named-return copy/destroy pair under /Od
-CDefPointer<CCarryableDef> CDefinitionManager::GetPDefFromGlobalIndex(long index)
+struct SBaseDef { const long* FindSubDef(const CCharString& name) { if ((void*)this != g_baseDef || strcmp(name.Data->Text, "CCarryableDef") != 0) Word("sub definition? "); return g_hasEffects ? &g_index : 0; } };
+struct SCarryDef { void Destroy() { Word((void*)this == g_carryDef ? "definition gone; " : "gone? "); } };
+class CPlayer { public: bool IsMainPlayer() const; void SetAggressiveMode(bool on); };
+static CPlayer g_player; static bool g_main;
+CPlayer& CThing::GetPlayer() { if (this != &g_owner) Word("player? "); return g_player; }
+bool CPlayer::IsMainPlayer() const { return this == &g_player && g_main; }                                            // 0x00487520
+void CPlayer::SetAggressiveMode(bool on) { Word(this == &g_player && on ? "aggressive; " : "aggressive? "); }         // 0x00487EB0
+static const char* Name(const CThing* t) { return t == &g_item ? "item" : t == &g_held ? "held" : t == &g_owner ? "owner" : "nothing"; }
+static unsigned char g_carrying[4]; static CThing* g_slot; static bool g_carried, g_stuck;                           // what is in the primary slot; the item is carried; the held thing stays
+class CTCCarrying {
+public:
+    bool IsPrimarySlotFree() const;                                     // 0x006A1270
+    CThing* GetThingInPrimarySlot() const;                              // 0x006A1440
+    void RemoveThing(CThing& thing);                                    // 0x006A19B0
+    bool IsCarryingThing(const CThing& thing) const;                    // 0x006A1060
+    CThing* RemoveThingFromPrimarySlot(bool a);                         // 0x006A1E00
+    void PutThingInCarrySlot(CThing& thing, long slot, bool a);         // 0x006A1F80
+};
+bool CTCCarrying::IsPrimarySlotFree() const { if ((void*)this != g_carrying) Word("carrying? "); return g_slot == 0; }
+CThing* CTCCarrying::GetThingInPrimarySlot() const { if ((void*)this != g_carrying) Word("carrying? "); return g_slot; }
+void CTCCarrying::RemoveThing(CThing& thing) { Word("remove "); Word(Name(&thing)); Word("; "); if (&thing == &g_item) g_carried = false; else if (!g_stuck) g_slot = 0; }
+bool CTCCarrying::IsCarryingThing(const CThing& thing) const { return &thing == &g_item ? g_carried : g_slot == &thing; }
+CThing* CTCCarrying::RemoveThingFromPrimarySlot(bool a) { Word(a ? "empty? " : "empty; "); g_slot = 0; return &g_held; }
+void CTCCarrying::PutThingInCarrySlot(CThing& thing, long slot, bool a) { Word("put "); Word(Name(&thing)); Word(" "); Number(slot); Word(a ? "; " : "? "); }
+class CCreatureAction_DropWeapon { public: static void __fastcall DropWeapon(CThing& weapon, CTCCarrying& carrying, CThing& owner); };
+void CCreatureAction_DropWeapon::DropWeapon(CThing& weapon, CTCCarrying& carrying, CThing& owner)                    // 0x00845CE0
 {
-    if (index == 7) { s_found.Object = &g_carryDef; ++g_carryDef.RefCount; return s_found; }
-    return s_none;
+    Word((void*)&carrying == g_carrying && &owner == &g_owner ? "drop " : "drop? "); Word(Name(&weapon)); Word("; "); if (!g_stuck) g_slot = 0;
 }
-#define DV(n) void CDefClassBase::v##n() {}
-DV(00) DV(04) DV(08) DV(0c) DV(10) DV(14) DV(18) DV(1c) DV(20) DV(24) DV(28) DV(2c) DV(30) DV(34)
-static const char* g_subName;
-long* CDefClassBase::GetSubDefIndex(const CCharString& name) { g_subName = (const char*)name.PStringData; return g_hasSub ? &g_subIndex : 0; }
+class CTCInventoryItem { public: void ReturnToInventory(); };
+static unsigned char g_inventoryItem[4]; void CTCInventoryItem::ReturnToInventory() { Word((void*)this == g_inventoryItem ? "returned; " : "returned? "); }          // 0x005D8E50
+class CTCInventoryWeapons { public: void RefreshSheathedWeapons(); };
+static unsigned char g_weapons[4]; void CTCInventoryWeapons::RefreshSheathedWeapons() { Word((void*)this == g_weapons ? "sheathed; " : "sheathed? "); }            // 0x005C9962
+class CTCCombat { public: void SetMeleeFlourishValid(bool valid); };
+static unsigned char g_combat[4]; void CTCCombat::SetMeleeFlourishValid(bool valid) { Word((void*)this == g_combat && !valid ? "no flourish; " : "flourish? "); }     // 0x00733E10
+class CTCCreatureModeManager { public: void RefreshCurrentMode(); };
+static unsigned char g_modes[4]; void CTCCreatureModeManager::RefreshCurrentMode() { Word((void*)this == g_modes ? "mode; " : "mode? "); }                            // 0x0073A840
+class CTCWillEnflame { public: void CancelMove(); };
+static unsigned char g_enflame[0x10]; void CTCWillEnflame::CancelMove() { Word((void*)this == g_enflame ? "cancel; " : "cancel? "); }                                // 0x007A44C0
+class CCombatActionBase { protected: virtual void FinishAction(); };
+void CCombatActionBase::FinishAction() { Word((void*)this == g_action ? "base; " : "base? "); }                      // 0x00859A20
+class CCreatureAction_CastWillEnflameSpell { public: virtual void FinishAction(); };
 
-static CPlayer g_player; static bool g_mainPlayer; static bool g_aggressive; static int g_aggressiveCalls;
-bool CPlayer::IsMainPlayer() { return g_mainPlayer; }
-void CPlayer::SetAggressiveMode(bool aggressive) { g_aggressive = aggressive; g_aggressiveCalls++; Log(E_AGGRESSIVE); }
-CPlayer* CThing::GetPlayer_004c7a30() { return &g_player; }
-
-void CBaseIntelligentPointer::v00() {}
-CBaseIntelligentPointer::CBaseIntelligentPointer() : m_pItem(0) {}
-static int g_ipDtors;
-CBaseIntelligentPointer::~CBaseIntelligentPointer() { g_ipDtors++; }
-CThing* CBaseIntelligentPointer::GetPItem() const { return m_pItem; }
-void CBaseIntelligentPointer::SetPItem(CThing* item) { m_pItem = item; }
-void CIntelligentPointer::v00() {}
-
-static CTCShowableItem* g_shown;
-void CTCShowableItem::OnShowEnded() { g_shown = this; Log(E_SHOWEND); }
-static CThing* g_dropW; static CTCCarrying* g_dropC; static CThing* g_dropO;
-void __fastcall DropWeapon(CThing* weapon, CTCCarrying* carrying, CThing* owner) { g_dropW = weapon; g_dropC = carrying; g_dropO = owner; Log(E_DROP); }
-
-static bool g_empty[4]; static int g_emptyCalls;
-static CThing* g_primary; static CThing* g_removed[4]; static int g_nremoved;
-static CThing* g_carried[4]; static int g_ncarried;
-static CThing* g_putThing; static long g_putSlot; static bool g_putNow;
-static bool g_removePrimaryArg; static int g_removePrimaryCalls;
-bool CTCCarrying::IsPrimarySlotEmpty() { return g_empty[g_emptyCalls++]; }
-CThing* CTCCarrying::GetThingInPrimarySlot() { return g_primary; }
-static bool g_keepCarried;
-void CTCCarrying::RemoveThing(CThing* thing)
+static SComponent g_ownerMap[5] = { { 0x13, g_weapons }, { 0x30, g_combat }, { 0x31, g_modes }, { 0x46, g_carrying }, { 0x95, g_enflame } };
+static SComponent g_heldMap[2] = { { 0x1a, g_inventoryItem }, { 0x48, 0 } };
+static void Setup(CThing* item, CThing* held)
 {
-    g_removed[g_nremoved++] = thing; Log(E_REMOVE);
-    if (!g_keepCarried) for (int i = 0; i < g_ncarried; i++) if (g_carried[i] == thing) g_carried[i] = 0;
+    Slot(0, 14, &SBaseDef::FindSubDef); Slot(1, 1, &SCarryDef::Destroy);
+    memset(&g_owner, 0, sizeof g_owner); memset(&g_item, 0, sizeof g_item); memset(&g_held, 0, sizeof g_held);
+    for (int i = 0; i < 5; ++i) Give(g_owner, g_ownerMap[i].Type, g_ownerMap, 5);
+    Put(&g_item, 0x70, (void*)g_baseDef); g_baseDef[0] = g_table[0]; g_baseDef[7] = &g_manager;
+    g_carryDef[0] = g_table[1]; REFERENCES = 1; g_carryDef[10] = (void*)6; g_hasEffects = true;                      // the carry slot is at +0x28
+    memset(g_action, 0x5a, sizeof g_action); PutPointer(g_action, 8, &g_owner); PutPointer(g_action, 0x2c, item);
+    g_slot = held; g_carried = false; g_stuck = false; g_main = false; memset(g_enflame, 0, sizeof g_enflame); g_enflame[0xd] = 1;
+    g_words[0] = 0; g_log[0] = 0; g_live = 0; g_strings = 0;
 }
-bool CTCCarrying::IsCarryingThing(CThing* thing) { for (int i = 0; i < g_ncarried; i++) if (g_carried[i] == thing) return true; return false; }
-CThing* CTCCarrying::RemoveThingFromPrimarySlot(bool unused) { g_removePrimaryArg = unused; g_removePrimaryCalls++; Log(E_REMOVEPRIMARY); return 0; }
-void CTCCarrying::PutThingInCarrySlot(CThing* thing, long slot, bool immediately) { g_putThing = thing; g_putSlot = slot; g_putNow = immediately; Log(E_PUT); }
-void CTCInventoryWeapons::RefreshSheathedWeapons() { Log(E_REFRESH); }
-static bool g_flourish = true;
-void CTCCombat::SetMeleeFlourishValid(bool valid) { g_flourish = valid; Log(E_FLOURISH); }
-void CTCCreatureModeManager::UpdateFrontMode() { Log(E_FRONT); }
-void CTCEnflame::ResetState() { Log(E_RESET); }
-void CCombatActionBase::v00() {} void CCombatActionBase::v01() {} void CCombatActionBase::v02() {} void CCombatActionBase::v03() {}
-void CCombatActionBase::FinishAction() { Log(E_BASEFINISH); }
-
-static void SetTC(CThing* t, CInterfaceMap::SEntry* e, int n)
-{
-    memset(t->m_presentBits, 0, sizeof t->m_presentBits);
-    t->m_interfaces.first = e; t->m_interfaces.last = e + n;
-    for (int i = 0; i < n; i++) t->m_presentBits[e[i].type >> 5] |= 1UL << (e[i].type & 31);
-}
-static void Reset() { g_nlog = 0; g_emptyCalls = 0; g_nremoved = 0; g_shown = 0; g_dropW = 0; g_putThing = 0; g_removePrimaryCalls = 0; g_aggressiveCalls = 0; g_ipDtors = 0; g_defDestroys = 0; }
-static bool LogIs(const int* e, int n) { if (g_nlog != n) return false; for (int i = 0; i < n; i++) if (g_log[i] != e[i]) return false; return true; }
+static void Run() { ((CCreatureAction_CastWillEnflameSpell*)g_action)->CCreatureAction_CastWillEnflameSpell::FinishAction(); }
+#define DID(words) (strcmp(g_words, words) == 0 && g_live == 0 && g_strings == 0 && REFERENCES == 1)
 
 int main()
 {
-    static CThing creature, item, weapon, rock;
-    static CTCCarrying carrying; static CTCInventoryWeapons weapons; static CTCCombat combat; static CTCCreatureModeManager modes;
-    static CTCEnflame enflame; static CTCShowableItem showW, showR;
-    static CDefClassBase itemDef; item.m_pDef = &itemDef; itemDef.m_pManager = 0;
-    static CDefinitionManager mgr; itemDef.m_pManager = &mgr;
-    g_carryDef.CarrySlot = 3;
-    CInterfaceMap::SEntry ce[] = { { 0x13, (CTCBase*)&weapons }, { 0x30, (CTCBase*)&combat }, { 0x31, (CTCBase*)&modes },
-                                   { 0x46, (CTCBase*)&carrying }, { 0x95, (CTCBase*)&enflame } };
-    CInterfaceMap::SEntry we[] = { { 0x1a, (CTCBase*)&showW }, { 0x48, 0 } };
-    CInterfaceMap::SEntry re[] = { { 0x1a, (CTCBase*)&showR } };
-    SetTC(&weapon, we, 2); SetTC(&rock, re, 1); SetTC(&item, 0, 0);
-    static CCreatureAction_CastWillEnflameSpell action; CCreatureAction_CastWillEnflameSpell* a = &action;
-    a->PCreature.m_pItem = &creature;
-
-    // no removed item: base finish, then the inactive enflame component is reset
-    SetTC(&creature, ce, 5); enflame.Active = false; a->PItemRemoved.m_pItem = 0; Reset();
-    a->FinishAction();
-    { int e[] = { E_BASEFINISH, E_RESET }; CHECK(LogIs(e, 2)); }
-    CHECK(g_ipDtors == 1);
-    // dead item, active enflame: nothing but the base finish
-    item.m_flags91 = 1; a->PItemRemoved.m_pItem = &item; enflame.Active = true; Reset();
-    a->FinishAction();
-    { int e[] = { E_BASEFINISH }; CHECK(LogIs(e, 1)); }
-
-    // live item, empty primary slot, item still carried: removed then put back in its def's slot; main player goes aggressive
-    item.m_flags91 = 0; g_empty[0] = true; g_carried[0] = &item; g_ncarried = 1; g_mainPlayer = true; g_aggressive = false;
-    g_carryDef.RefCount = 1; g_flourish = true; Reset();
-    a->FinishAction();
-    { int e[] = { E_BASEFINISH, E_REMOVE, E_PUT, E_REFRESH, E_FLOURISH, E_FRONT, E_AGGRESSIVE }; CHECK(LogIs(e, 7)); }
-    CHECK(g_removed[0] == &item && g_putThing == &item && g_putSlot == 3 && g_putNow == true && g_flourish == false && g_aggressive == true);
-    CHECK(g_carryDef.RefCount == 1 && g_defDestroys == 0 && strcmp(g_subName, "CCarryableDef") == 0 && g_emptyCalls == 1);
-
-    // a weapon in the primary slot: dropped (owner = creature), its showable hook runs, the slot is still busy so it is cleared;
-    // item not carried; no inventory-weapons / combat components; not the main player; the def's last reference is dropped
-    static CInterfaceMap::SEntry ce2[] = { { 0x31, (CTCBase*)&modes }, { 0x46, (CTCBase*)&carrying } };
-    SetTC(&creature, ce2, 2); g_primary = &weapon; g_empty[0] = false; g_empty[1] = false; g_ncarried = 0;
-    g_mainPlayer = false; g_carryDef.RefCount = 0; Reset();
-    a->FinishAction();
-    { int e[] = { E_BASEFINISH, E_DROP, E_SHOWEND, E_REMOVEPRIMARY, E_PUT, E_FRONT }; CHECK(LogIs(e, 6)); }
-    CHECK(g_dropW == &weapon && g_dropC == &carrying && g_dropO == &creature && g_shown == &showW && g_removePrimaryArg == false);
-    CHECK(g_carryDef.RefCount == 0 && g_defDestroys == 1 && g_aggressiveCalls == 0 && g_emptyCalls == 2);
-
-    // a non-weapon still carried after RemoveThing: no hook; the slot is then empty
-    g_primary = &rock; g_empty[0] = false; g_empty[1] = true; g_carried[0] = &item; g_carried[1] = &rock; g_ncarried = 2;
-    g_carryDef.RefCount = 4; g_keepCarried = true; Reset();
-    a->FinishAction();
-    { int e[] = { E_BASEFINISH, E_REMOVE, E_REMOVE, E_PUT, E_FRONT }; CHECK(LogIs(e, 5)); }
-    CHECK(g_removed[0] == &rock && g_dropW == 0 && g_shown == 0);
-    CHECK(g_removePrimaryCalls == 0 && g_removed[1] == &item && g_carryDef.RefCount == 4);
-    s_found.Object = 0;
-    if (fails == 0) printf("008ba3c0_TEST PASS\n"); else printf("008ba3c0_TEST FAIL\n");
-    return fails;
+    Setup(&g_item, 0); Run();                                           // the slot is free, the spell was released
+    CHECK(DID("base; put item 6; sheathed; no flourish; mode; "));
+    Setup(&g_item, 0); g_carried = true; g_main = true; g_enflame[0xd] = 0; Run();                                   // item still carried, main player, spell not released
+    CHECK(DID("base; remove item; put item 6; sheathed; no flourish; mode; aggressive; cancel; "));
+    Setup(&g_item, &g_held); Give(g_held, 0x1a, g_heldMap, 2); Run();   // an inventory item in the slot
+    CHECK(DID("base; remove held; returned; put item 6; sheathed; no flourish; mode; "));
+    Setup(&g_item, &g_held); Run();                                     // a thing that is no inventory item
+    CHECK(DID("base; remove held; put item 6; sheathed; no flourish; mode; "));
+    Setup(&g_item, &g_held); Give(g_held, 0x1a, g_heldMap, 2); Give(g_held, 0x48, g_heldMap, 2); Run();              // a weapon
+    CHECK(DID("base; drop held; returned; put item 6; sheathed; no flourish; mode; "));
+    Setup(&g_item, &g_held); Give(g_held, 0x1a, g_heldMap, 2); g_stuck = true; Run();                                // it is still carried: not returned, the slot is emptied
+    CHECK(DID("base; remove held; empty; put item 6; sheathed; no flourish; mode; "));
+    Setup(&g_item, 0); g_owner.Raw[0x20 + 0x13 / 8] &= ~(1 << (0x13 & 7)); g_owner.Raw[0x20 + 0x30 / 8] &= ~(1 << (0x30 & 7)); Run();   // neither weapons nor combat
+    CHECK(DID("base; put item 6; mode; "));
+    Setup(&g_item, 0); g_item.Raw[0x91] = 1; g_enflame[0xd] = 0; Run(); CHECK(DID("base; cancel; "));                 // a dead item
+    Setup(0, &g_held); Run(); CHECK(DID("base; "));                      // no item
+    Setup(0, 0); g_enflame[0xd] = 0; g_owner.Raw[0x20 + 0x95 / 8] = 0; Run(); CHECK(DID("base; "));                  // no enflame component
+    Setup(&g_item, 0); REFERENCES = 0; Run();                           // the last reference to the carryable definition
+    CHECK(strcmp(g_words, "base; put item 6; sheathed; no flourish; mode; definition gone; ") == 0 && g_live == 0);
+    puts("008ba3c0_TEST PASS");
+    return 0;
 }

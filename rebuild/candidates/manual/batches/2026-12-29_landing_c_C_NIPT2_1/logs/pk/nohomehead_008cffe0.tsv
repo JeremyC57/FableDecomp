@@ -1,0 +1,7 @@
+??0IntelligentPointer@@QAE@PAVCBaseObject@@@Z
+??1IntelligentPointer@@UAE@XZ
+??_GIntelligentPointer@@UAEPAXI@Z
+?GetAngleXY@PhysicsMethods@@QBEMXZ
+?GetPhysicsTC@CBaseObject@@QBEPBUPhysicsMethods@@XZ
+?GetPosition@PhysicsMethods@@QBEABUVector3@@XZ
+?LengthSquared@Vector3@@QBEMXZ

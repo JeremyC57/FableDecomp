@@ -1,0 +1,7 @@
+SAME	0x006A3DA0 new self (pickany) v 0x006A2540 (pickany): ?Insert@?$CVectorMap@JV?$CIntelligentPointer@VCThing@@@@V?$CKeyPairCompareLess@JV?$CIntelligentPointer@VCThing [comdat_cmp IDENTICAL]
+SAME	0x006A3DA0 new self (pickany) v 0x00814260 (pickany): ?Insert@?$CVectorMap@JV?$CIntelligentPointer@VCThing@@@@V?$CKeyPairCompareLess@JV?$CIntelligentPointer@VCThing [comdat_cmp IDENTICAL]
+SAME	0x008CEB50 new self (pickany) v 0x008CD730 (pickany): ?SetPItemRemoved@CTCBulletTime@@QAEXV?$CIntelligentPointer@VCThing@@@@@Z [comdat_cmp IDENTICAL]
+SAME	0x00970190 new self (pickany) v 0x0096F770 (pickany): ??$GetEvent@VCEventHitBy@NEntityEvents@@VCIsHitEventHitAndKnockedDownBy@2@@CTCEntityEvents@@QBE_NPAPAVCEventHi [comdat_cmp IDENTICAL]
+ANON	0x0080DEC0: an anonymous-namespace self, unique to its unit (no other unit can define it)
+ANON	0x0080E1A0: an anonymous-namespace self, unique to its unit (no other unit can define it)
+HEAD	008ba3c0 (pickany) v 0x005CC10E (strong): ??$GetSubDef@VCCarryableDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCCarryableDef@@@@@Z

@@ -1,47 +1,46 @@
-#include <cstdio>
-#include <cstring>
-#include <new>
+// Behaviour test for 0x00698430 CGameCameraManager::IsLineOfSightToPos(const C3DVector&) const, linked with the row's object: asks the camera tools (+0x78) for the line from the position (+0x54) of the current mode (+0x98) to the position, everything but creatures; their answer comes back.
+#include <stdio.h>
+#include <string.h>
 
-struct CBase { virtual long GetMode() { return m_mode; } long m_mode; unsigned char m_camera[0x38]; };
-struct SCountBlock { long m_references; void (*m_pfnDestroy)(void*); void* m_pObject; };
-static int g_destroyed = 0; static void DestroyBase(void*) { ++g_destroyed; }
-template <class T> class CCountedPointer { public:
-    T* m_pObject; SCountBlock* m_pCount;
-    CCountedPointer(T* o, SCountBlock* c) : m_pObject(o), m_pCount(c) {}
-    CCountedPointer(const CCountedPointer& other) : m_pObject(other.m_pObject), m_pCount(other.m_pCount) { if (m_pCount) ++m_pCount->m_references; }
-    ~CCountedPointer() { if (m_pCount) { if (--m_pCount->m_references == 0) { m_pCount->m_pfnDestroy(m_pCount->m_pObject); delete m_pCount; } } }
+static char g_log[64];                                                  // the calls in their order: C constructor, S SetPItem, G GetPItem, D destructor
+static int g_live = 0;
+static void Log(char what) { size_t n = strlen(g_log); if (n < 60) { g_log[n] = what; g_log[n + 1] = 0; } }
+class CBaseObject { public: int Id; };
+#pragma pack(push, 1)
+class CBaseIntelligentPointer {
+public:
+    CBaseIntelligentPointer();                                          // 0x00A01B10
+    virtual ~CBaseIntelligentPointer();                                 // 0x00A01C10
+    CBaseObject* GetPItem() const;                                      // 0x00A01B50
+    void SetPItem(CBaseObject* item);                                   // 0x00A01B90
+    CBaseObject* Item;                                                  // +0x04 (the engine keeps a link record here, the test the item itself)
 };
-class CDefPointeeBase { public: virtual void v00() {} virtual void Destroy() { ++m_destroyed; } long m_refCount; int m_destroyed; CDefPointeeBase() : m_refCount(0), m_destroyed(0) {} };
-struct CDefPointer {
-    CDefPointeeBase* m_pObject;
-    void Release() { CDefPointeeBase* old = m_pObject; if (old) { if (--old->m_refCount == 0) old->Destroy(); m_pObject = 0; } }
-    CDefPointer& operator=(const CDefPointer& other) {
-        if (m_pObject != other.m_pObject) { Release(); m_pObject = other.m_pObject; if (m_pObject) ++m_pObject->m_refCount; }
-        return *this; }
-};
+#pragma pack(pop)
+CBaseIntelligentPointer::CBaseIntelligentPointer() : Item(0) { Log('C'); ++g_live; }
+CBaseIntelligentPointer::~CBaseIntelligentPointer() { Log('D'); --g_live; Item = (CBaseObject*)0xdddddddd; }
+CBaseObject* CBaseIntelligentPointer::GetPItem() const { Log('G'); return Item; }
+void CBaseIntelligentPointer::SetPItem(CBaseObject* item) { Log('S'); Item = item; }
+#define CHECK(c) do { if (!(c)) { printf("FAIL line %d: %s (log %s)\n", __LINE__, #c, g_log); return 1; } } while (0)
 
-class CThing { public: int x; };
-static const void* g_cam; static const void* g_pos; static long g_filter; static bool g_flag; static bool g_result;
-struct CTools {
-    unsigned char _body[0x20];
-    bool IsLineOfSightFiltered(const void* camera, const void* pos, void* hitPos, void* hitNormal, long* hitIndex, const CThing*& hitThing, long filter, bool flag)
-    { g_cam = camera; g_pos = pos; g_filter = filter; g_flag = flag; *hitIndex = 5; hitThing = 0; std::memset(hitPos, 0, 12); std::memset(hitNormal, 0, 12); return g_result; }
-};
-class CGameCameraManager { public:
-    CTools CamTools; CCountedPointer<CBase> CurrentMode;
-    CGameCameraManager(CBase* m) : CurrentMode(m, 0) {}
-    bool IsLineOfSightToPos(const void* pos) {
-        CBase* mode = CurrentMode.m_pObject;
-        unsigned char hitPos[0xc]; unsigned char hitNormal[0xc]; long hitIndex; const CThing* hitThing;
-        return CamTools.IsLineOfSightFiltered(mode->m_camera, pos, hitPos, hitNormal, &hitIndex, hitThing, 7, true); }
-};
+class CThing; class C3DVector { public: float X, Y, Z; };
+namespace NCameraModes { class CTools { public: enum ELOSTest { TEST_FORCE = 0x7fffffff };
+    bool IsLineOfSight(const C3DVector& from, const C3DVector& to, C3DVector& hitPos, C3DVector& hitNormal, float& distance, const CThing** hitThing, ELOSTest test, bool flag) const; }; }
+static unsigned char g_manager[0xa0], g_mode[0x60]; static C3DVector g_pos; static int g_calls, g_good; static bool g_answer;
+bool NCameraModes::CTools::IsLineOfSight(const C3DVector& from, const C3DVector& to, C3DVector& hitPos, C3DVector& hitNormal, float& distance, const CThing** hitThing, ELOSTest test, bool flag) const   // 0x00877C40
+{
+    ++g_calls; g_good = (void*)this == g_manager + 0x78 && (void*)&from == g_mode + 0x54 && &to == &g_pos && test == 7 && flag;
+    hitPos.X = hitPos.Y = hitPos.Z = 1.0f; hitNormal.X = hitNormal.Y = hitNormal.Z = 2.0f; distance = 3.0f; *hitThing = 0;   // five separate places: none may hurt another
+    g_good = g_good && hitPos.Z == 1.0f && hitPos.X == 1.0f && hitNormal.X == 2.0f && hitNormal.Z == 2.0f && distance == 3.0f;
+    return g_answer;
+}
+class CGameCameraManager { public: virtual bool IsLineOfSightToPos(const C3DVector& pos) const; };
+
 int main()
 {
-    CBase mode; CGameCameraManager mgr(&mode); float pos[3] = { 1.0f, 2.0f, 3.0f };
-    g_result = true;
-    if (!mgr.IsLineOfSightToPos(pos) || g_cam != (const void*)mode.m_camera || g_pos != (const void*)pos || g_filter != 7 || !g_flag) { std::printf("00698430_TEST FAIL\n"); return 1; }
-    g_result = false;
-    if (mgr.IsLineOfSightToPos(pos)) { std::printf("00698430_TEST FAIL\n"); return 1; }
-    std::printf("00698430_TEST PASS\n");
+    void* mode = g_mode; memset(g_manager, 0x5a, sizeof g_manager); memcpy(g_manager + 0x98, &mode, 4);
+    const CGameCameraManager* manager = (const CGameCameraManager*)g_manager;
+    g_answer = true;  CHECK(manager->CGameCameraManager::IsLineOfSightToPos(g_pos) && g_calls == 1 && g_good);
+    g_answer = false; CHECK(!manager->CGameCameraManager::IsLineOfSightToPos(g_pos) && g_calls == 2 && g_good);
+    puts("00698430_TEST PASS");
     return 0;
 }

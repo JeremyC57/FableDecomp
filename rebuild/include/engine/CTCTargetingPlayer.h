@@ -56,6 +56,11 @@ public:
 #endif
     void SetAsTargetNextThingInDirection(ETargetNextThingMethod method);   // 0x008023C0
 #endif
+#ifdef FABLE_RETAIL_CTCTARGETINGPLAYER_CLEARPTARGETLOCKEDTHING
+    // Opt-in (row 0x00802650): Ego_r.pdb and FableWin.pdb ?ClearPTargetLockedThing@CTCTargetingPlayer@@QAEXXZ. Declaration only, no layout change.
+public:
+    void ClearPTargetLockedThing();
+#endif
 #ifdef FABLE_RETAIL_CTCTARGETINGPLAYER_ISTARGETEDTHINGINRANGE
 public:
     // Opt-in (row 0x008039A0): both PDBs' ?IsTargetedThingInRange@CTCTargetingPlayer@@UBE_NK@Z, override of base slot 38. Declaration only.

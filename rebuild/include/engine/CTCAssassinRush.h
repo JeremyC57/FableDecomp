@@ -14,6 +14,12 @@ class CWorldMap;
 #endif
 #pragma pack(push,1)
 class CTCAssassinRush : public CTCBase {
+#ifdef FABLE_RETAIL_CTCASSASSINRUSH_SETPTARGET
+    // Opt-in (row 0x007A9AB0): Ego_r.pdb and FableWin.pdb ?SetPTarget@CTCAssassinRush@@QAEXPAVCThing@@_N@Z. Declaration only, no layout change.
+public:
+    void SetPTarget(CThing* target, bool isZTargetting);
+private:
+#endif
 #ifdef FABLE_RETAIL_CTCASSASSINRUSH_SETTHINGCOLLISIONPTR
     // Opt-in (agent BEH18, 2026-12-06, row 0x004C8DA0 CThing::OnCollision): FableWin.pdb ?StatGetInterfaceType@CTCAssassinRush@@SI?AW4ETCInterfaceType@@XZ
     // (one PDB set; inline in retail: the TCI_ASSASSIN_RUSH 169 key of the inlined GetTC) and Ego_r.pdb + FableWin.pdb

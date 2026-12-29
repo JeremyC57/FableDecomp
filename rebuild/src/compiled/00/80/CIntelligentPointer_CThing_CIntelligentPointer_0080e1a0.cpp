@@ -1,19 +1,19 @@
-// CIntelligentPointer<CThing>::CIntelligentPointer(const CIntelligentPointer<T>&) -- smart-pointer constructor: base CBaseIntelligentPointer(), this instantiation's vtable, then SetPItem
-// Leaf: ??0?$CIntelligentPointer@
-// Renamed (fistp2, 2026-10-24) from CIntelligentPointer::CIntelligentPointer @ 00/80/CIntelligentPointer_CIntelligentPointer_0080e1a0.cpp: the constructor stores vtable 0x01238C6C, whose RTTI type descriptor (read from the exe) is `.?AV?$CIntelligentPointer@VCThing@@@@` = CIntelligentPointer<CThing>; body = CBaseIntelligentPointer() @ 0x00A01B10 then the vtable then SetPItem(other.GetPItem()) @ 0x00A01B50/0x00A01B90; the manifest's rtti-vtables.tsv lists the vtable as CIntelligentPointer without the template argument
-// Retail: Fable.exe (TLC, VC7.1) @ 0x0080E1A0, 37 bytes.
-#include <stddef.h>
-class CBaseObject;
-class CThing;
-struct CBaseIntelligentPointer {
-    virtual void v00();
-    CBaseIntelligentPointer();                           // 0x00A01B10
-    CBaseObject* GetPItem() const;                       // 0x00A01B50
-    void SetPItem(CBaseObject* item);                    // 0x00A01B90
-};
-template <class T> class CIntelligentPointer : public CBaseIntelligentPointer { public:
-    virtual void v00();                                  // this instantiation's own vtable
-    CIntelligentPointer(const CIntelligentPointer<T>& other);
-};
-template <class T> CIntelligentPointer<T>::CIntelligentPointer(const CIntelligentPointer<T>& other) : CBaseIntelligentPointer() { SetPItem(other.GetPItem()); }
-template class CIntelligentPointer<CThing>;
+// `anonymous namespace'::CIsFirstElementEqualTo::CIsFirstElementEqualTo(const CIntelligentPointer<CThing>& value) -- the predicate holds a copy of the given pointer (base constructor, table 0x01238C6C, SetPItem of the other's item)
+// Leaf: ??0CIsFirstElementEqualTo@?A0x41ace303@@QAE@ABV?$CIntelligentPointer@VCThing@@@@@Z
+// Retail: Fable.exe (TLC, VC7.1) @ 0x0080E1A0, 37 bytes. No direct caller: CTCDExplosion::FrameUpdate 0x0080D750 expands it.
+// Name: FableWin.pdb and Ego_d.pdb, only in tcd_explosion.obj; class record in Ego_r.pdb and FableWin.pdb. The same bytes as CIntelligentPointer<CThing>'s
+//   copy constructor 0x004A9730, which has 19 callers; this one had that name before.
+// Which of the two constructors stands here: see 0x0080DEC0.
+#define FABLE_RETAIL_CINTELLIGENTPOINTER
+#define FABLE_RETAIL_CINTELLIGENTPOINTER_COPY
+#include "engine/CIsFirstElementEqualTo.h"
+
+#include <new>
+// Fidelity: scaffolding, not retail (called by the test only): the class is local to its file, so a user has to stand here for the constructor to be written.
+#ifdef _MSC_VER
+#pragma inline_depth(0)
+#endif
+void* Make_CIsFirstElementEqualTo(void* to, const CIntelligentPointer<CThing>& value) { return new (to) CIsFirstElementEqualTo(value); }
+#ifdef _MSC_VER
+#pragma inline_depth()
+#endif

@@ -1,0 +1,18 @@
+moves 15 expected 15
+
+MOVE	004ab270	split_fixable	->	agree_pdb	1	?SetTeleportParticle@CTCHero@@QAEXAAVCThing@@@Z
+MOVE	0056d050	split_fixable	->	agree_pdb	1	??$GetPFirstThing@VCThingFilter_HasScriptName@@VCThing@@@CThingSearchTools@@QBE_NABVCThingFilter_HasScriptName@@PAPAVCThing@@@Z
+MOVE	006a3cd0	split_unknown	->	agree_std	1	?push_back@?$vector@U?$pair@JV?$CIntelligentPointer@VCThing@@@@@std@@V?$allocator@U?$pair@JV?$CIntelligentPointer@VCThing@@@@@std@@@2@@std@@QAEXABU?$pair@JV?$CIntelligentPointer@VCThing@@@@@2@@Z
+MOVE	006a3da0	agree_unverified	->	agree_pdb	1	?Insert@?$CVectorMap@JV?$CIntelligentPointer@VCThing@@@@V?$CKeyPairCompareLess@JV?$CIntelligentPointer@VCThing@@@@@@@@QAEXABJABV?$CIntelligentPointer@VCThing@@@@@Z
+MOVE	0072a4a0	split_fixable	->	agree_pdb	1	?SetPCameraPoint@CScriptModuleBase@NCameraModes@@QAEXAAVCThing@@@Z
+MOVE	007aed40	split_fixable	->	agree_pdb	1	?GetStrikesSinceHitHero@CTCBoss@@QAEJXZ
+MOVE	007c76d0	split_fixable	->	agree_pdb	1	?SetTurncoatOriginator@CTCTurncoat@@QAEXPAVCThing@@@Z
+MOVE	007fd4b0	split_fixable	->	agree_pdb	1	?Create@CTCDPhysicalObstruction@@SIPAVCThing@@ABVC3DVector@@0M@Z
+MOVE	0080c500	split_fixable	->	agree_pdb	1	?Create@CTCDExplosion@@SIPAVCThing@@JABVC3DVector@@0@Z
+MOVE	00877c40	split_fixable	->	agree_pdb	1	?IsLineOfSight@CTools@NCameraModes@@QBE_NABVC3DVector@@0AAV3@1AAMPAPBVCThing@@W4ELOSTest@12@_N@Z
+MOVE	008cffe0	split_fixable	->	agree_pdb	1	?InitFromThing@CGameScriptThing@@AAEXABVCThing@@@Z
+MOVE	009652c0	split_fixable	->	agree_pdb	1	?FindPTargetPoint@CAIStateGroup_RecoverStealableItem@@ABEPBVCThing@@XZ
+MOVE	00970190	split_unknown	->	agree_pdb	1	??$GetEvent@VCEventHitBy@NEntityEvents@@VCIsHitEventHitAndKnockedDownBy@2@@CTCEntityEvents@@QBE_NPAPAVCEventHitBy@NEntityEvents@@ABVCIsHitEventHitAndKnockedDownBy@2@@Z
+MOVE	0097e380	split_fixable	->	agree_pdb	1	?AIAction_MoveToThingProximity@CAIStateGroupBase@@IAE?AW4EAIActionReturn@@W4EAIActionRepeat@@V?$CIntelligentPointer@$$CBVCThing@@@@MAA_NW4EMovementType@@_N444M@Z
+MOVE	0125c29c	split_fixable	->	agree_pdb	1	
+addresses that gain a spelling outside EXPECTED_MOVES: 0

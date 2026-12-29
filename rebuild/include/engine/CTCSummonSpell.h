@@ -59,6 +59,12 @@ public:
 #endif
     static ETCInterfaceType FABLE_FASTCALL StatGetInterfaceType() { return TCI_SUMMON_SPELL; }
     long GetResetCreatureManaCost() const;                               // 0x0079A610
+#ifdef FABLE_RETAIL_CTCSUMMONSPELL_CAST_SETTERS
+    // Opt-in (row 0x008B9B00): members of FableWin.pdb that retail expands there. Needs FABLE_RETAIL_CINTELLIGENTPOINTER_ASSIGN and _COPY. No layout change.
+public:
+    void SetAICasting(long level) { SpellLevel = level; }
+    void SetPItemRemoved(CIntelligentPointer<CThing> item) { PItemRemoved = item; }
+#endif
 #ifdef FABLE_RETAIL_CTCSUMMONSPELL_TELEPORT
     // Retail opt-in (chunk 1021, row 0x0079AA90): Ego_r.pdb ?IsValidTeleportPos@CTCSummonSpell@@AAE_NABVC3DVector@@ABVCWorldMap@@PBVCThing@@@Z
     // (Ego_r 0x007A0360, retail 0x0079A890) and ?GetValidTeleportPos@CTCSummonSpell@@AAE?AVC3DVector@@PBVCThing@@@Z (Ego_r 0x007A05C0,

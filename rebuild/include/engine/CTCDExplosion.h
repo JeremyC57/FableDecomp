@@ -79,6 +79,10 @@ private:
 #endif
 public:
     static ETCInterfaceType __fastcall StatGetInterfaceType() { return TCI_EXPLOSION; }
+#ifdef FABLE_RETAIL_CTCDEXPLOSION_CREATE_START_END
+    // Opt-in (row 0x008F5060): Ego_r.pdb and FableWin.pdb ?Create@CTCDExplosion@@SIPAVCThing@@JABVC3DVector@@0@Z. Declaration only, no layout change.
+    static CThing* FABLE_FASTCALL Create(long def_index, const C3DVector& start_pos, const C3DVector& end_pos);   // 0x0080C500
+#endif
     CDefPointer<const CExplosionDef> GetPExplosionDef() const { return PExplosionDef; }
 #ifdef FABLE_RETAIL_CTCDEXPLOSION_CONSTRUCT
 private:

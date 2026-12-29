@@ -1,98 +1,67 @@
 // CCreatureAction_CastBattleCharge::Initialise() -- names the cast animation, runs the base Initialise, adds a CTCBattleCharge component to the owner and aims it at the action's target; an override sets the dash distance and turns the owner along the stored direction, an AI-state owner gets the cast level, and a live target thing is handed over
 // Leaf: ?Initialise@CCreatureAction_CastBattleCharge@@UAEXXZ
-// Plan phase 5 (2026-11-05), CIntelligentPointer wave: the local CBaseIntelligentPointer / CIntelligentPointer stand-ins replaced by the shared engine/CIntelligentPointer.h, retail (byte-packed) branch FABLE_RETAIL_CINTELLIGENTPOINTER (Ego_r.pdb: vptr +0x0, PData +0x4; ctor 0x00A01B10, dtor 0x00A01C10, GetPItem 0x00A01B50, SetPItem 0x00A01B90).
-// Plan phase 4 (2026-11-05), C3DVector wave: the local C3DVector stand-in replaced by the shared engine/C3DVector.h (PDB C3DVector TPI 0x2783: public X/Y/Z at 0/4/8, size 12).
-// Retail: Fable.exe (TLC, VC7.1) @ 0x008CD5A0, 400 bytes.
+// Retail: Fable.exe (TLC, VC7.1) @ 0x008CD5A0, 393 bytes.
 // Callees: CCreatureActionBase::SetCombatAnimation 0x008574D0 ("..." literal 0x01283E30), CCombatActionBase::Initialise
 //          0x00857520, CThing::AddTC 0x004C9D60 (literal 0x0123C4C0), the component's SetPTarget(CThing*, bool) 0x007A7150,
 //          physics vtable slot 74 SetFacingAnglesFromRHSet (the landed CastAssassinRush::Initialise 0x008CD470 model),
 //          CBaseIntelligentPointer ctor/GetPItem/SetPItem/dtor 0x00A01B10/B50/B90/C10 (CIntelligentPointer<CThing> vtable 0x01238C6C).
-// Layout: local model -- retail CCombatActionBase is 0x114 bytes (PCreature +8, PItemRemoved +0x2c, PTarget +0xa8);
-// engine/CCreatureAction_CastBattleCharge.h has Override +0x12c, Dir +0x12d, Distance +0x13c, Level +0x140,
-// IsZTargetting +0x144 (PDB); retail is PDB - 0x18 (+0x114/+0x115/+0x124/+0x128/+0x12c), as in the landed CastAssassinRush.
-// The component's fields (distance +0x3c, level +0x40, target pointer +0x44) are descriptive.
-#include "fable_compiler.h"
-#include <string.h>
-class CTCParamsBase;
-class CBaseObject;
-class CTCBase;
-
+// The item is handed over with SetPItemRemoved(CIntelligentPointer<CThing>), by value (FableWin.pdb; expanded in retail): that is the copy of the pointer in the bytes.
 #define FABLE_RETAIL_CCHARSTRING
-#include "engine/CThing.h"
-class CThing;
+#define FABLE_RETAIL_CTCBASE
+#define FABLE_RETAIL_BASE_OBJECT
+#define FABLE_RETAIL_CCLASS
+#define FABLE_RETAIL_DEF_CLASS_BASE
+#define FABLE_RETAIL_CCREATUREACTIONBASE
+#define FABLE_RETAIL_CCREATUREACTIONBASE_FULL_MEMBERS
+#define FABLE_RETAIL_CCREATUREACTIONBASE_PCREATURE
+#define FABLE_RETAIL_KRAKEN_ROAR
+#define FABLE_RETAIL_CTHING
+#define FABLE_RETAIL_CTHINGPHYSICAL
+#define FABLE_RETAIL_CTHINGGAMEOBJECT
+#define FABLE_RETAIL_CTHINGCREATUREBASE
 #define FABLE_RETAIL_CINTELLIGENTPOINTER
-#include "engine/CIntelligentPointer.h"
-struct CIntelligentPointerThing : CBaseIntelligentPointer {   // CIntelligentPointer<CThing>, vtable 0x01238C6C
-    virtual void v00();
-    FABLE_FORCEINLINE CIntelligentPointerThing(const CIntelligentPointerThing& other) : CBaseIntelligentPointer() { SetPItem((CBaseObject*)(((CThing*)other.GetPItem()))); }
-    FABLE_FORCEINLINE CIntelligentPointerThing& operator=(CIntelligentPointerThing other) { SetPItem((CBaseObject*)(((CThing*)other.GetPItem()))); return *this; }
-};
+#define FABLE_RETAIL_CINTELLIGENTPOINTER_ASSIGN
+#define FABLE_RETAIL_CINTELLIGENTPOINTER_COPY
+#define FABLE_RETAIL_STLP_LIST
+#define FABLE_RETAIL_CCREATUREACTION_CASTBATTLECHARGE_PROTOTYPE
+#define FABLE_RETAIL_CCREATUREACTION_CASTBATTLECHARGE_CONSTRUCTORS
+#define FABLE_RETAIL_VT_CCREATUREACTION_CASTBATTLECHARGE
+#define FABLE_RETAIL_C3DVECTOR
+#define FABLE_RETAIL_CTCPHYSICSBASE
+#define FABLE_RETAIL_CRIGHTHANDEDSET
+#define FABLE_RETAIL_CRIGHTHANDEDSET_CTOR_INLINE
+#define FABLE_RETAIL_CTCBATTLECHARGE_STARTUP_PASS24
+#define FABLE_RETAIL_CTCBATTLECHARGE_CREATEHIT_PASS27
+#define FABLE_RETAIL_BATTLE_CHARGE_RUSH_PASS29
+#define FABLE_RETAIL_CTCBATTLECHARGE_SETPTARGET
+#define FABLE_RETAIL_CTCBATTLECHARGE_CAST_SETTERS
+#define FABLE_RETAIL_IS_THING_ALIVE
+#define FABLE_RETAIL_CINTELLIGENTPOINTER_COMPARE_NULL_INT
 #include "engine/C3DVector.h"
-class CRightHandedSet { public: C3DVector Up, Forward; };
-struct CTCPhysicsBase {
-    virtual void v00();
-    void SetFacingAnglesFromRHSet(const CRightHandedSet& set);
-};
-typedef void (CTCPhysicsBase::*TSetFacing)(const CRightHandedSet&);
-union CPhysicsSlot { void* Address; TSetFacing Fn; };
-inline void CTCPhysicsBase::SetFacingAnglesFromRHSet(const CRightHandedSet& set)
-{
-    (this->*((*(CPhysicsSlot**)this)[74].Fn))(set);
-}
-class CTCBattleCharge { public:
-    unsigned char _pad00[0x3c];
-    float Distance;                             // +0x3c
-    long  Level;                                // +0x40
-    CIntelligentPointerThing PTarget;           // +0x44
-    void SetPTarget(CThing* target, bool zTargetting);   // 0x007A7150
-};
-
-class CCombatActionBase { public:
-    virtual void v00();
-    long _pad04;
-    CBaseIntelligentPointer PCreature;          // +0x08
-    unsigned char _pad10[0x2c - 0x10];
-    CIntelligentPointerThing PItemRemoved;      // +0x2c
-    unsigned char _pad34[0xa8 - 0x34];
-    CBaseIntelligentPointer PTarget;            // +0xa8
-    unsigned char _padb0[0x114 - 0xb0];
-    void SetCombatAnimation(const CCharString& name);   // 0x008574D0
-    virtual void Initialise();                  // 0x00857520
-};
-#pragma pack(push, 1)
-class CCreatureAction_CastBattleCharge : public CCombatActionBase { public:
-    bool          Override;                     // +0x114
-    unsigned char Dir[12];                      // +0x115 C3DVector (packed)
-    unsigned char _pad121[3];
-    float         Distance;                     // +0x124
-    long          Level;                        // +0x128
-    bool          IsZTargetting;                // +0x12c
-    void CopyDirection(C3DVector& v) const { memcpy(&v.X, Dir, 4); memcpy(&v.Y, Dir + 4, 4); memcpy(&v.Z, Dir + 8, 4); }
-    virtual void Initialise();
-};
-#pragma pack(pop)
+#include "engine/CThing.h"
+#include "engine/CTCPhysicsBase.h"
+#include "engine/CRightHandedSet.h"
+#include "stlport/fable_containers.h"
+#include "engine/CThingCreatureBase.h"
+#include "engine/CCreatureAction_CastBattleCharge.h"
+#include "engine/CTCBattleCharge.h"
+#include "engine/ThingAlive.h"
 
 void CCreatureAction_CastBattleCharge::Initialise()
 {
-    {
-        CCharString name("ST_BATTLE_CHARGE_CAST", -1);
-        SetCombatAnimation(name);
-    }
+    SetCombatAnimation("ST_BATTLE_CHARGE_CAST");
     CCombatActionBase::Initialise();
-    CTCBattleCharge* tc = ((CTCBattleCharge*)((CThing*)PCreature.GetPItem())->AddTC("CTCBattleCharge", true, 0));
-    CThing* aim = ((CThing*)PTarget.GetPItem());
-    tc->SetPTarget(aim, IsZTargetting);
+    CTCBattleCharge* ptc_battle_charge = GFDebugPDynamicCast(PCreature->AddTC("CTCBattleCharge", true, 0), (CTCBattleCharge*)0);
+    ptc_battle_charge->SetPTarget(PTarget.Get(), IsZTargetting);
     if (Override) {
-        tc->Distance = Distance;
-        CTCPhysicsBase& physics = *((CThing*)PCreature.GetPItem())->GetPhysicsTC();
-        CRightHandedSet set;
-        set.Up.X = 0; set.Up.Y = 0; set.Up.Z = 1;
-        CopyDirection(set.Forward);
-        physics.SetFacingAnglesFromRHSet(set);
+        ptc_battle_charge->SetDistanceToDash(Distance);
+        CTCPhysicsBase& physics = *PCreature->GetPhysicsTC();
+        CRightHandedSet orientation(C3DVector(0.0f, 0.0f, 1.0f), Dir);
+        physics.SetFacingAnglesFromRHSet(orientation);
     }
-    if (((CThing*)PCreature.GetPItem())->GetType() == 1)
-        tc->Level = Level;
-    CIntelligentPointerThing target = PItemRemoved;
-    if (((CThing*)target.GetPItem()) && !((CThing*)target.GetPItem())->IsDead())
-        tc->PTarget = target;
+    if (PCreature->GetType() == 1)
+        ptc_battle_charge->SetAICasting(Level);
+    CIntelligentPointer<CThing> item_removed = PItemRemoved;
+    if (IS_THING_ALIVE(item_removed))
+        ptc_battle_charge->SetPItemRemoved(item_removed);
 }

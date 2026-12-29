@@ -53,6 +53,11 @@ private:
 public:
 #endif // FABLE_RETAIL_CTCHEALLIFE_ONREMOVE
  void StartHealingEffect();
+#ifdef FABLE_RETAIL_CTCHEALLIFE_CAST_SETTERS
+    // Opt-in (row 0x008B97E0): members of FableWin.pdb that retail expands there. Needs FABLE_RETAIL_CINTELLIGENTPOINTER_ASSIGN and _COPY. No layout change.
+public:
+    void SetPItemRemoved(CIntelligentPointer<CThing> item) { PItemRemoved = item; }
+#endif
 #ifdef FABLE_RETAIL_CTCHEALLIFE_FRAMEUPDATE_PASS26
  // Ego_r 0x007C2D30 / FableWin 0x02713BD0; retail vtable slot 0x0126E390.
 #ifndef FABLE_RETAIL_VT_CTCHEALLIFE

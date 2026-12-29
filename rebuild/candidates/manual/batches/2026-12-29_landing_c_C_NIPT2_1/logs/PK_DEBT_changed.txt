@@ -1,0 +1,2 @@
+00941210 no-home debt copy changed: ??0CThingCompare_Nearest@@QAE@ABVC3DVector@@@Z
+0096c2e0 no-home debt copy changed: ??$SetDynamicCast@$$CBVCDefClassBase@@@?$CDefPointer@$$CBVCThunderBattleDef@@@@QAEXABV?$CDefPointer@$$CBVCDefClassBase@@@@@Z

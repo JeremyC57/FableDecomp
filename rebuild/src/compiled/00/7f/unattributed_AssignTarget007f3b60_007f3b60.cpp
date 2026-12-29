@@ -1,3 +1,4 @@
+// Leaf: ?AssignTarget_007f3b60@CClass_007f3b60@@QAEXPAVCBaseObject@@@Z
 // CClass_007f3b60::AssignTarget_007f3b60(CBaseObject*) -- routes the argument through a temporary CIntelligentPointer into the member pointer at +0x14
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x007F3B60, oracle length 71 bytes.
 // Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane (Wine + DDK
@@ -9,21 +10,9 @@
 // with SetPItem @ 0x00A01B90, read back with GetPItem @ 0x00A01B50 into the member pointer at
 // +0x14, and destroyed @ 0x00A01C10. The class comes from the manifest label when unique.
 // One of 27 bodies of this shape.
-class CBaseObject;
-
-struct CBaseIntelligentPointer {
-    virtual void v00();
-    CBaseObject* m_pItem;                  // +4 (an 8-byte temporary: `sub esp,8`)
-    CBaseIntelligentPointer();             // 0x00A01B10
-    virtual ~CBaseIntelligentPointer();            // 0x00A01C10
-    CBaseObject* GetPItem() const;               // 0x00A01B50
-    void SetPItem(CBaseObject* item);      // 0x00A01B90
-};
-
-struct CIntelligentPointer : CBaseIntelligentPointer {
-    virtual void v00();
-    CIntelligentPointer() : CBaseIntelligentPointer() { }
-};
+#define FABLE_RETAIL_CINTELLIGENTPOINTER
+#include "engine/CIntelligentPointer.h"
+class CThing;
 
 struct CClass_007f3b60 {
     unsigned char _pad[0x14];
@@ -33,7 +22,7 @@ struct CClass_007f3b60 {
 
 void CClass_007f3b60::AssignTarget_007f3b60(CBaseObject* thing)
 {
-    CIntelligentPointer pointer;
+    CIntelligentPointer<CThing> pointer;   // table 0x01238C6C
     pointer.SetPItem(thing);
     m_target.SetPItem(pointer.GetPItem());
 }

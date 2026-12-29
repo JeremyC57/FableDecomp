@@ -1,0 +1,8 @@
+# leaf ?InitFromThing@GameScriptThingNative@@QAEXABVCBaseObject@@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	31	-	n	n	?LengthSquared@Vector3@@QBEMXZ
+NOADDR	NOADDR	-	-	pickany	4	-	n	n	?GetPosition@PhysicsMethods@@QBEABUVector3@@XZ
+NOADDR	NOADDR	-	-	pickany	8	-	n	n	?GetAngleXY@PhysicsMethods@@QBEMXZ
+NOADDR	NOADDR	-	-	pickany	4	-	n	n	?GetPhysicsTC@CBaseObject@@QBEPBUPhysicsMethods@@XZ
+NOADDR	NOADDR	-	-	pickany	32	-	n	n	??0IntelligentPointer@@QAE@PAVCBaseObject@@@Z
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	??1IntelligentPointer@@UAE@XZ
+NOADDR	NOADDR	-	-	pickany	30	-	n	y	??_GIntelligentPointer@@UAEPAXI@Z

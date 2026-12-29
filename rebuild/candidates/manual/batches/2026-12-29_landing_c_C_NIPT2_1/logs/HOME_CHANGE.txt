@@ -1,0 +1,1 @@
+HOME_CHANGE 008ceb50 NODUPLICATES -> ANY, as measured (inline in tc_bullet_time.hpp, line 35 (line records of FableWin.pdb); the body stands in engine/CTCBulletTime.h; Fable.exe expands it in 0x008CD730 (0x008CD7C7..0x008CD805) and calls 0x008CEB50 from nowhere)

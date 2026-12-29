@@ -1,175 +1,61 @@
-#include <cstdio>
-#ifndef _MSC_VER
-#define __fastcall
-#endif
-class CCPPointerInfo { public:
-    long  RefCount;
-    void (__fastcall* DeleteFunc)(void* data);
-    void* Data;
-};
-template <class T> class CCountedPointer { public:
-    T*              Data;
-    CCPPointerInfo* Info;
-    CCountedPointer() : Data(0), Info(0) {}           // test only: lets the test build list nodes
-    CCountedPointer(const CCountedPointer& other) : Data(other.Data), Info(other.Info)
-    {
-        if (Info)
-            ++Info->RefCount;
-    }
-    ~CCountedPointer()
-    {
-        if (Info && --Info->RefCount == 0) {
-            Info->DeleteFunc(Info->Data);
-            delete Info;
-        }
-    }
-    T* operator->() const { return Data; }
-};
-class CThing { public:
-    int            Tag;                               // test: stands for the script name
-    unsigned short DefGlobalIndex;
-    unsigned char  StateBits;
-};
+// Behaviour test for 0x00970190 CTCEntityEvents::GetEvent<CEventHitBy, CIsHitEventHitAndKnockedDownBy>(), linked with the row's object: the newest event of type 1 that the held thing caused and that knocked the owner down is handed out; without one the result is false and the pointer stays; every counted pointer is let go again.
+#include <stdio.h>
+#include <string.h>
+#include <stdlib.h>
+
+class CThing { public: int Id; };
+static CThing g_attacker, g_other;
+struct SEvent { virtual ~SEvent() {} virtual long GetType() const { ++Asked; return Type; } long Type; CThing* HitBy; bool KnockDown; mutable int Asked; };   // an event of the test; GetType is slot 1
 namespace NEntityEvents {
-class CEventBase { public:
-    virtual ~CEventBase() {}
-    virtual long GetType() const = 0;
-    long WorldFrame;
-};
-// test event: one record holding every attribute the filters read
-class CEventHitBase : public CEventBase { public:
-    CThing* Hitting;
-    CThing* Weapon;
-    bool KnockDown, Decapitate, Blocked, Shot, Melee, FlourishHit, Flourish;
-    virtual bool IsFlourish() const { return FlourishHit; }
-    CThing* GetPThingHitting() const { return Hitting; }
-    CThing* GetPWeapon() const { return Weapon; }
-    bool IsKnockDown() const { return KnockDown; }
-    bool IsDecapitate() const { return Decapitate; }
-};
-class CEventHitBy : public CEventHitBase { public: enum { EventType = 0x1 }; };
-class CEventHitBySpecialAbility : public CEventHitBase { public: enum { EventType = 0x1b }; };
-class CEventHitThing : public CEventHitBase { public: enum { EventType = 0x1d }; };
-class CEventShotStruck : public CEventHitBase { public: enum { EventType = 0x27 }; };
+class CEventBase; class CEventHitBase { public: CThing* GetPHitBy() const; bool IsKnockDown() const; };
+class CEventHitBy;
+class CIsHitEventHitAndKnockedDownBy { public: CThing* HitBy; };
 }
-
-namespace NEntityEvents { class CIsHitEventHitAndKnockedDownBy { public: CThing* Thing; bool operator()(const CEventHitBase* e) const { return e->GetPThingHitting() == Thing && e->IsKnockDown(); } }; }
-
-struct CTestEvent : NEntityEvents::CEventHitBase {
-    long Type;
-    long GetType() const { return Type; }
-};
-static int g_deleted = 0;
-static void __fastcall DeleteEvent(void* data) { ++g_deleted; (void)data; }
-struct CEventList {
-    struct SNode { SNode* _M_next; SNode* _M_prev; CCountedPointer<NEntityEvents::CEventBase> _M_data; };
-    SNode* _M_node;
-    struct const_iterator {                           // STLport _List_iterator
-        SNode* _M_node;
-        const_iterator(SNode* node) : _M_node(node) {}
-        const CCountedPointer<NEntityEvents::CEventBase>& operator*() const { return _M_node->_M_data; }
-        const_iterator& operator--() { _M_node = _M_node->_M_prev; return *this; }
-        bool operator!=(const const_iterator& o) const { return _M_node != o._M_node; }
-    };
-    struct reverse_iterator {                         // STLport reverse_iterator: *it is *--(copy of base)
-        const_iterator current;
-        reverse_iterator(const_iterator it) : current(it) {}
-        const CCountedPointer<NEntityEvents::CEventBase>& operator*() const { const_iterator tmp = current; return *--tmp; }
-        reverse_iterator& operator++() { --current; return *this; }
-        const_iterator base() const { return current; }
-        bool operator!=(const reverse_iterator& o) const { return base() != o.base(); }
-    };
-    const_iterator begin() const { return const_iterator(_M_node->_M_next); }
-    const_iterator end() const { return const_iterator(_M_node); }
-    reverse_iterator rbegin() const { return reverse_iterator(end()); }
-    reverse_iterator rend() const { return reverse_iterator(begin()); }
-};
-struct CTCEntityEventsMethods {
-    CEventList List;
-    const CEventList& GetEvents() const { return List; }
+CThing* NEntityEvents::CEventHitBase::GetPHitBy() const { return ((const SEvent*)this)->HitBy; }                     // 0x00810FC0
+bool NEntityEvents::CEventHitBase::IsKnockDown() const { return ((const SEvent*)this)->KnockDown; }                  // 0x00810F00
+struct SCount { long Count; void (__fastcall* Delete)(void*); void* Data; };
+static int g_deleted; static void* g_deletedData;
+static void __fastcall DeleteEvent(void* data) { ++g_deleted; g_deletedData = data; }
+struct SNode { SNode* Next; SNode* Prev; SEvent* Event; SCount* Count; };                                             // STLport list node with a CCountedPointer<CEventBase>
+class CTCEntityEvents {
+public:
     template <class TEvent, class TFilter> bool GetEvent(TEvent** out, const TFilter& filter) const;
+    char Base[0x0c]; SNode* End;                                                                                      // the list +0x0c
 };
-template <class TEvent, class TFilter>
-bool CTCEntityEventsMethods::GetEvent(TEvent** out, const TFilter& filter) const
+static SEvent g_event[6]; static SNode g_node[6], g_end; static CTCEntityEvents g_events;
+static NEntityEvents::CEventHitBy* g_out;
+static SEvent* const g_before = (SEvent*)&g_other;
+#define CHECK(c) do { if (!(c)) { printf("FAIL line %d: %s\n", __LINE__, #c); return 1; } } while (0)
+
+static bool Get()                                                                                                    // asks with the attacker
 {
-    for (CEventList::reverse_iterator it = GetEvents().rbegin(); it != GetEvents().rend(); ++it)
-    {
-        CCountedPointer<NEntityEvents::CEventBase> event = *it;
-        if (event->GetType() == TEvent::EventType && filter((TEvent*)event.Data))
-        {
-            *out = (TEvent*)event.Data;
-            return true;
-        }
+    NEntityEvents::CIsHitEventHitAndKnockedDownBy filter; filter.HitBy = &g_attacker;
+    g_out = (NEntityEvents::CEventHitBy*)g_before; g_deleted = 0;
+    for (int i = 0; i < 6; ++i) g_event[i].Asked = 0;
+    return g_events.GetEvent(&g_out, filter);
+}
+static SEvent* Out() { return (SEvent*)g_out; }
+static void Fill(int count)                                                                                         // oldest first; every event fits; the odd ones have no count block
+{
+    g_end.Next = g_end.Prev = &g_end; g_events.End = &g_end;
+    for (int i = 0; i < count; ++i) {
+        g_event[i].Type = 1; g_event[i].HitBy = &g_attacker; g_event[i].KnockDown = true;
+        SCount* c = 0; if (!(i & 1)) { c = (SCount*)malloc(sizeof(SCount)); c->Count = 1; c->Delete = DeleteEvent; c->Data = &g_event[i]; }
+        SNode* n = &g_node[i]; n->Event = &g_event[i]; n->Count = c; n->Next = &g_end; n->Prev = g_end.Prev; n->Prev->Next = n; g_end.Prev = n;
     }
-    return false;
 }
-
-CThing g_attacker;
-CThing g_named;
-CThing g_weapon;
-CThing g_deadweapon;
-static const int N = 64;
-CTestEvent g_events[N];
-CEventList::SNode g_nodes[N + 1];
-CCPPointerInfo* g_infos[N];
-
-static bool Expected(const CTestEvent& e)
-{
-    return e.Type == 0x1 && ((e.Hitting == &g_attacker && e.KnockDown));
-}
+static bool Counted(int count) { for (int i = 0; i < count; i += 2) if (g_node[i].Count->Count != 1) return false; return g_deleted == 0; }
 
 int main()
 {
-    static const long types[4] = { 0x1, 0x1, 0x2, 0x1 };
-    int i = 0;
-    g_named.Tag = 7;
-    g_attacker.Tag = 7;
-    g_weapon.DefGlobalIndex = 3; g_weapon.StateBits = 0;
-    g_deadweapon.DefGlobalIndex = 3; g_deadweapon.StateBits = 1;
-    CEventList::SNode* head = &g_nodes[N];
-    head->_M_next = head; head->_M_prev = head;
-    for (i = 0; i < N; ++i) {
-        CTestEvent& e = g_events[i];
-        e.Type = types[i % 4];
-        e.WorldFrame = i;
-        e.Hitting = (i % 3 == 0) ? &g_attacker : ((i % 3 == 1) ? &g_named : 0);
-        e.Weapon = (i % 5 == 0) ? 0 : ((i % 5 == 1) ? &g_deadweapon : &g_weapon);
-        e.KnockDown = (i % 2 == 0);
-        e.Decapitate = (i % 7 < 3);
-        e.Blocked = (i % 6 == 1);
-        e.Shot = (i % 4 < 2);
-        e.Melee = (i % 8 > 2);
-        e.FlourishHit = (i % 9 < 5);
-        e.Flourish = (i % 10 > 3);
-        CCPPointerInfo* info = new CCPPointerInfo;
-        info->RefCount = 1; info->DeleteFunc = DeleteEvent; info->Data = &e;
-        g_infos[i] = info;
-        CEventList::SNode* n = &g_nodes[i];
-        n->_M_data.Data = &e; n->_M_data.Info = info;
-        n->_M_next = head; n->_M_prev = head->_M_prev;
-        head->_M_prev->_M_next = n; head->_M_prev = n;
-    }
-    CTCEntityEventsMethods list;
-    list.List._M_node = head;
-    NEntityEvents::CIsHitEventHitAndKnockedDownBy f0 = { &g_attacker };
-    const NEntityEvents::CIsHitEventHitAndKnockedDownBy& filter = f0;
-    NEntityEvents::CEventHitBy* found = 0;
-    bool ok = list.GetEvent(&found, filter);
-    const CTestEvent* want = 0;
-    for (i = N - 1; i >= 0; --i)
-        if (Expected(g_events[i])) { want = &g_events[i]; break; }
-    int bad = 0;
-    if (!want || !ok || (const void*)found != (const void*)want) bad = 1;
-    for (i = 0; i < N; ++i)
-        g_events[i].Type = 0x2;
-    NEntityEvents::CEventHitBy* untouched = (NEntityEvents::CEventHitBy*)&g_events[3];
-    found = untouched;
-    bool ok2 = list.GetEvent(&found, filter);
-    if (ok2 || found != untouched) bad = 1;
-    for (i = 0; i < N; ++i)
-        if (g_infos[i]->RefCount != 1) bad = 1;
-    if (g_deleted != 0) bad = 1;
-    if (bad) { std::printf("00970190_TEST FAIL\n"); return 1; }
-    std::printf("00970190_TEST PASS\n");
+    Fill(0); CHECK(!Get() && Out() == g_before);                                                                     // no event
+    Fill(6); CHECK(Get() && Out() == &g_event[5] && g_event[5].Asked == 1 && g_event[4].Asked == 0 && Counted(6));   // the newest, and no older one is asked
+    g_event[5].Type = 0x1d; CHECK(Get() && Out() == &g_event[4] && Counted(6));                                      // another type
+    g_event[4].HitBy = &g_other; CHECK(Get() && Out() == &g_event[3] && Counted(6));                                 // hit by another
+    g_event[3].KnockDown = false; CHECK(Get() && Out() == &g_event[2] && Counted(6));                                // not knocked down
+    g_event[2].Type = 0; g_event[1].HitBy = 0; CHECK(Get() && Out() == &g_event[0] && g_event[0].Asked == 1 && Counted(6));   // the oldest is reached too
+    g_event[0].KnockDown = false; CHECK(!Get() && Out() == g_before && g_event[0].Asked == 1 && Counted(6));         // none
+    g_node[2].Count->Count = 0; CHECK(!Get() && g_deleted == 1 && g_deletedData == &g_event[2]);                     // the last pointer calls the delete function with the event
+    puts("00970190_TEST PASS");
     return 0;
 }

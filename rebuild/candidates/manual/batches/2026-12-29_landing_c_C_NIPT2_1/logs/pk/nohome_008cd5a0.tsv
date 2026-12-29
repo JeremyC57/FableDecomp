@@ -1,0 +1,15 @@
+??$?9VCThing@@@@YI_NABV?$CIntelligentPointer@VCThing@@@@H@Z
+??$GFDebugPDynamicCast@PAVCTCBase@@PAVCTCBattleCharge@@@@YIPAVCTCBattleCharge@@PAVCTCBase@@PAV0@@Z
+??0C3DVector@@QAE@ABV0@@Z
+??0C3DVector@@QAE@MMM@Z
+??1?$CIntelligentPointer@VCThing@@@@UAE@XZ
+??C?$CIntelligentPointer@VCThing@@@@QBEPAVCThing@@XZ
+??C?$CIntelligentPointer@VCThingCreatureBase@@@@QBEPAVCThingCreatureBase@@XZ
+?Get@?$CIntelligentPointer@VCThing@@@@QBEPAVCThing@@XZ
+?Get@?$CIntelligentPointer@VCThingCreatureBase@@@@QBEPAVCThingCreatureBase@@XZ
+?GetPhysicsTC@CThing@@QAEPAVCTCPhysicsBase@@XZ
+?GetType@CClass@@QBEKXZ
+?IsDead@CThing@@QBE_NXZ
+?SetAICasting@CTCBattleCharge@@QAEXJ@Z
+?SetDistanceToDash@CTCBattleCharge@@QAEXM@Z
+?SetPItemRemoved@CTCBattleCharge@@QAEXV?$CIntelligentPointer@VCThing@@@@@Z
