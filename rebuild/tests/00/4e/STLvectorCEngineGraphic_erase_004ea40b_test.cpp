@@ -1,34 +1,43 @@
-#include <cstdio>
-// Behaviour copy of STLport vector<CEngineGraphic>::erase(first, last): slide [last, finish) down to first, finish = first +
-// (finish - last), return first.
-#pragma pack(push, 2)
-class CEngineGraphic { public: unsigned int BankIndex; float AnimStep; float RenderSizeX; bool AdditiveAlpha; unsigned char Type; };
-#pragma pack(pop)
-struct SVec {
-    CEngineGraphic* start; CEngineGraphic* finish; CEngineGraphic* eos;
-    CEngineGraphic* erase(CEngineGraphic* first, CEngineGraphic* last)
-    {
-        CEngineGraphic* result = first;
-        for (int n = int(finish - last); n > 0; --n) { *result = *last; ++last; ++result; }
-        finish = result;
-        return first;
-    }
+// Test for 0x004EA40B std::vector<CEngineGraphic>::erase(first, last): the function under test comes from the object of its row, here it is only declared.
+// The tail moves down over [first, last), the end drops, the rest of the storage and the return value are as they should be.
+#include <stdio.h>
+#include <string.h>
+#include "engine/CEngineGraphic.h"
+namespace std {
+template <class T> class allocator;
+template <class T, class A = allocator<T> > class vector {
+public:
+    T* _M_start; T* _M_finish; T* _M_end_of_storage;
+    T* erase(T* first, T* last);                // the row
 };
+}
+typedef std::vector<CEngineGraphic> V;
+static CEngineGraphic g[7], g_was[7];
+static int g_bad;
+#define CHECK(c) do { if (!(c)) { printf("line %d: %s\n", __LINE__, #c); ++g_bad; } } while (0)
+static bool Same(int a, int b) { return memcmp(&g[a], &g_was[b], sizeof(CEngineGraphic)) == 0; }
+static void Fill(V& v)
+{
+    for (int i = 0; i < 7; ++i) {
+        g[i].BankIndex = 100 + i; g[i].AnimStep = i + 0.5f; g[i].RenderSizeX = 10.0f * i; g[i].AdditiveAlpha = (i & 1) != 0; g[i].Type = (unsigned char)(200 + i);
+    }
+    memcpy(g_was, g, sizeof g);
+    v._M_start = g; v._M_finish = g + 6; v._M_end_of_storage = g + 7;
+}
 int main()
 {
-    bool ok = true;
-    CEngineGraphic buf[6];
-    for (int i = 0; i < 6; ++i) { buf[i].BankIndex = i; buf[i].AnimStep = 0; buf[i].RenderSizeX = 0; buf[i].AdditiveAlpha = false; buf[i].Type = (unsigned char)i; }
-    SVec v; v.start = buf; v.finish = buf + 6; v.eos = buf + 6;
-    CEngineGraphic* r = v.erase(buf + 1, buf + 3);              // remove elements 1 and 2
-    if (r != buf + 1 || v.finish != buf + 4) ok = false;
-    const unsigned int expect[4] = { 0, 3, 4, 5 };
-    for (int i = 0; ok && i < 4; ++i) if (buf[i].BankIndex != expect[i] || buf[i].Type != (unsigned char)expect[i]) ok = false;
-    r = v.erase(buf + 2, v.finish);                             // erase the tail
-    if (r != buf + 2 || v.finish != buf + 2) ok = false;
-    r = v.erase(buf + 1, buf + 1);                              // empty range: nothing moves
-    if (r != buf + 1 || v.finish != buf + 2 || buf[1].BankIndex != 3) ok = false;
-    if (!ok) { std::printf("004ea40b_TEST FAIL\n"); return 1; }
-    std::printf("004ea40b_TEST PASS\n");
-    return 0;
+    V v;
+    CHECK(sizeof(CEngineGraphic) == 14);
+    Fill(v);
+    CHECK(v.erase(g + 1, g + 3) == g + 1);
+    CHECK(v._M_start == g && v._M_finish == g + 4 && v._M_end_of_storage == g + 7);
+    CHECK(Same(0, 0) && Same(1, 3) && Same(2, 4) && Same(3, 5) && Same(6, 6));
+    Fill(v);
+    CHECK(v.erase(g + 4, g + 6) == g + 4);      // the tail of the vector: nothing moves
+    CHECK(v._M_finish == g + 4 && Same(0, 0) && Same(3, 3) && Same(4, 4) && Same(5, 5));
+    Fill(v);
+    CHECK(v.erase(g + 2, g + 2) == g + 2);      // an empty range changes nothing
+    CHECK(v._M_finish == g + 6 && memcmp(g, g_was, sizeof g) == 0);
+    puts(g_bad ? "004ea40b_TEST FAIL" : "004ea40b_TEST PASS");
+    return g_bad != 0;
 }

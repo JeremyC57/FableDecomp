@@ -1,14 +1,13 @@
-#include "rebuild_abi.h"
+// public: virtual void __thiscall CCameraManagerDef::Copy(CDefClassBase const *) -- assign the other definition to this one (a tail jump to operator= 0x0045D505)
+// Leaf: ?Copy@CCameraManagerDef@@UAEXPBVCDefClassBase@@@Z
+// Retail: Fable.exe (TLC, VC7.1) @ 0x0045D500.
+// Name: both PDB name sets. operator= is only declared here, its own function is 0x0045D505.
+#define FABLE_RETAIL_DEF_CLASS_BASE
+#define FABLE_RETAIL_CGAMECAMERAMANAGER_HEIGHTLIMITS_PASS24
+#define FABLE_RETAIL_CCAMERAMANAGERDEF_ASSIGN_DECL
+#include "engine/CCameraManagerDef.h"
 
-// 0x0045d500 CCameraManagerDef::Copy -- 5-byte tail-call thunk (single jmp rel32, reloc-masked).
-// Modeled as a free __fastcall(this, arg) that tail-calls the real implementation.
-
-class CCameraManagerDef;
-
-// The real copy implementation this thunk forwards to (address relocation-masked).
-extern void __fastcall CCameraManagerDef_Copy_impl(CCameraManagerDef* thisptr, void* other);
-
-void __fastcall CCameraManagerDef_Copy(CCameraManagerDef* thisptr, void* other)
+void CCameraManagerDef::Copy(const CDefClassBase* other)
 {
-    CCameraManagerDef_Copy_impl(thisptr, other);
+    *this = *(const CCameraManagerDef*)other;
 }

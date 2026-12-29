@@ -1,0 +1,38 @@
+addr       parity           behav  name
+00450747   WARN RELOC_NAME: ?_M_erase@?$_Rb_tree@JU?$pair@$$CBJVCBlendedParticleEffectSet@@@std@@U?$_Select1st@U?$pair@$$CBJVCBlendedParticleEffectSet@@@std@@@2@U?$less@J@2@V?$allocator@U?$pair@$$CBJVCBlendedParticleEffectSet@@@std@@@2@@std@@AAEXPAU?$_Rb_tree_node@U?$pair@$$CBJVCBlendedParticleEffectSet@@@std@@@2@@Z -> 00450747 labelled 'LTextBinTree<LTextGroup*>::LTextTreeWalkThrough::BuildTreeArray'
+00450747   WARN STANDIN_LEAF ?_M_erase@?$_Rb_tree@JU?$pair@$$CBJVCBlendedParticleEffectSet@@@std@@U?$_Select1st@U?$pair@$$CBJVCBlendedParticleEffectSet@@@std@@@2@U?$less@J@2@V?$allocator@U?$pair@$$CBJVCBlendedParticleEffectSet@@@std@@@2@@std@@AAEXPAU?$_Rb_tree_node@U?$pair@$$CBJVCBlendedParticleEffectSet@@@std@@@2@@Z (catalog LTextBinTree<LTextGroup*>::LTextTreeWalkThrough::BuildTreeArray; names another function)
+00450747   RELOCATION_MATCH PASS   BuildTreeArray
+004dbee7   RELOCATION_MATCH PASS   `scalar deleting destructor'
+009d81e0   RELOCATION_MATCH PASS   ClearPendingFlag_009d81e0
+00af7ca0   RELOCATION_MATCH PASS   Delete
+00b2ec50   RELOCATION_MATCH PASS   ~list<CCountedPointer<CCompositeSurfaceCache>>
+
+WINS: 5
+  00450747 RELOCATION_MATCH LTextTreeWalkThrough::?_M_erase@?$_Rb_tree@JU?$pair@$$CBJVCBlendedParticleEffectSet@@@std@@U?$_Select1st@U?$pair@$$CBJVCBlendedParticleEffectSet@@@std@@@2@U?$less@J@2@V?$allocator@U?$pair@$$CBJVCBlendedParticleEffectSet@@@std@@@2@@std@@AAEXPAU?$_Rb_tree_node@U?$pair@$$CBJVCBlendedParticleEffectSet@@@std@@@2@@Z
+  004dbee7 RELOCATION_MATCH _global::??_G?$CCountedPointer@VCLightningBranch@CTCLightningNode@@@@QAEPAXI@Z
+  009d81e0 RELOCATION_MATCH _global::?DisableVTuneCollection@@YIXXZ
+  00af7ca0 RELOCATION_MATCH CDecal::?Delete@CDecal@NParticleEngine@@UAEXXZ
+  00b2ec50 RELOCATION_MATCH std::??1?$list@V?$CCountedPointer@VCCompositeSurfaceCache@@@@V?$allocator@V?$CCountedPointer@VCCompositeSurfaceCache@@@@@std@@@std@@QAE@XZ
+addr       parity           behav  name
+0045d500   MATCH            PASS   Copy
+00821a80   RELOCATION_MATCH PASS   LoadFromFile
+00a9d750   RELOCATION_MATCH PASS   ApplyBoneMorphScaling
+00b2ea90   RELOCATION_MATCH PASS   clear
+
+WINS: 4
+  0045d500 MATCH CCameraManagerDef::?Copy@CCameraManagerDef@@UAEXPBVCDefClassBase@@@Z
+  00821a80 RELOCATION_MATCH CMap::?LoadFromFile@CMap@@QAEXAAVCAFile@@PAVCASuspendableProcess@@@Z
+  00a9d750 RELOCATION_MATCH C3DAnimationManager::?ApplyBoneMorphScaling@C3DAnimationManager@@ABEXPBVC3DVector@@PAVCMatrix4x4@@K_N@Z
+  00b2ea90 RELOCATION_MATCH std::_List_base<CCountedPointer<CCompositeSurfaceCache>,std::allocator<CCountedPointer<CCompositeSurfaceCache> > >::?clear@?$_List_base@V?$CCountedPointer@VCCompositeSurfaceCache@@@@V?$allocator@V?$CCountedPointer@VCCompositeSurfaceCache@@@@@std@@@std@@QAEXXZ
+addr       parity           behav  name
+004caa00   RELOCATION_MATCH PASS   ConstructFromLevelScript
+008c5b70   MATCH            PASS   HasFrameUpdate
+00ae4ea0   MATCH            PASS   __uninitialized_copy<CUnprovenRecord12_00ae4ea0 *, CUnprovenRecord12_00ae4ea0 *>
+00b2ebb0   WARN STANDIN_LEAF ??1?$_List_base@V?$CCountedPointer@VCCompositeSurfaceCache@@@@V?$allocator@V?$CCountedPointer@VCCompositeSurfaceCache@@@@@std@@@std@@QAE@XZ (catalog std::list<T_00b2ebb0>::~list; names another function)
+00b2ebb0   RELOCATION_MATCH PASS   ~list
+
+WINS: 4
+  004caa00 RELOCATION_MATCH CThing::?ConstructFromLevelScript@CThing@@UAE_NPBD@Z
+  008c5b70 MATCH CCreatureAction_WaspQueenDie::?HasFrameUpdate@CCreatureAction_WaspQueenDie@@UBE_NXZ
+  00ae4ea0 MATCH std::??$__uninitialized_copy@PAVCUnprovenRecord_00ae6c70@@PAV1@@std@@YIPAVCUnprovenRecord_00ae6c70@@PAV1@00ABU__false_type@0@@Z
+  00b2ebb0 RELOCATION_MATCH std::??1?$_List_base@V?$CCountedPointer@VCCompositeSurfaceCache@@@@V?$allocator@V?$CCountedPointer@VCCompositeSurfaceCache@@@@@std@@@std@@QAE@XZ

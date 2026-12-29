@@ -1,0 +1,2 @@
+00af5380.obj ??_7CDecal@NParticleEngine@@6B@ retail 0129f4fc slots 1 OK notes 0
+GATE2 OK

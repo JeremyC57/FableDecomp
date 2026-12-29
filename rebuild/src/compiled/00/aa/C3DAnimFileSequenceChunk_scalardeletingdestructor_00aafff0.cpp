@@ -1,8 +1,5 @@
-// __fastcall this=ecx, flags=stack. base /O2 /Oy (no pragma). family len30 x22 (template 00412b00)
-class C3DAnimFileSequenceChunk { public: void Dtor(); void* ScalarDeletingDestructor(unsigned flags); };
-void __cdecl operator delete(void* p);
-void* C3DAnimFileSequenceChunk::ScalarDeletingDestructor(unsigned flags) {
-    this->Dtor();
-    if (flags & 1) ::operator delete(this);
-    return this;
-}
+// C3DAnimFileSequenceChunk::`scalar deleting destructor'(unsigned int flags) -- runs the destructor, frees `this` when bit 0 of the flags is set, returns `this`
+// Leaf: ??_GC3DAnimFileSequenceChunk@@UAEPAXI@Z
+// Retail: Fable.exe (TLC, VC7.1) @ 0x00AAFFF0.
+// Name: all PDB name sets. The class with its virtual destructor stands in the source of the constructor 0x00AAF730, whose class table writes this function.
+#include "../src/compiled/00/aa/C3DAnimFileSequenceChunk_C3DAnimFileSequenceChunk_00aaf730.cpp"

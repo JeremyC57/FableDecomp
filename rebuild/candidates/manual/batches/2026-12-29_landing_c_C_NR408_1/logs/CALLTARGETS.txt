@@ -1,0 +1,6 @@
+stand-in 004caa00 -> 004046b0 ??1?$_List_base@VCStringParserCommentBoundaries@@V?$allocator@VCString | home self ??1?$list@VCStringParserCommentBoundaries@@V?$allocator@VCStringParser
+stand-in 004caa00 -> 004046b0 ??1?$_List_base@VCStringParserCommentBoundaries@@V?$allocator@VCString | home self ??1?$list@VCStringParserCommentBoundaries@@V?$allocator@VCStringParser
+stand-in 004caa00 -> 004046b0 ??1?$_List_base@VCStringParserCommentBoundaries@@V?$allocator@VCString | home self ??1?$list@VCStringParserCommentBoundaries@@V?$allocator@VCStringParser
+stand-in 00821a80 -> 0050ee40 ??0CFileLargeThemePalette@@QAE@XZ | home self ?SetAllPolys@CLayer@@QAEPAU1@XZ
+stand-in 00821a80 -> 0050ee40 ??0CFileLargeThemePalette@@QAE@XZ | home self ?SetAllPolys@CLayer@@QAEPAU1@XZ
+CALLTARGETS C_NR408_1: 244 references, 0 BAD, 0 BAD VALUE, 5 stand-in, 0 names without home or binding, 0 rows not read, 0 reviewed, 0 funclet rows left out

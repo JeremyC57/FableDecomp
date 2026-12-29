@@ -1,0 +1,5 @@
+??0CPrimitiveIterator@@QAE@XZ
+??ACIteratorArray@@QAEAAUCPrimitiveIterator@@K@Z
+?GetCount@CIteratorArray@@QBEKXZ
+?erase@CHandleList@@QAEXPAUSHandleListNode@@@Z
+?push_back@CIdList@@QAEXABJ@Z

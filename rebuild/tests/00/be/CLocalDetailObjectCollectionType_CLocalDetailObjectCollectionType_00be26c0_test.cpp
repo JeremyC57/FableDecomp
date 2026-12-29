@@ -1,11 +1,30 @@
+// Behaviour test for 0x00BE26C0, the copy constructor of CLocalDetailObjectCollectionType, linked with the row object: the base's default constructor
+// runs on the new object (the source's base is not touched), the object gets the table of its own class, and all twenty words from +0x04 to +0x50 come
+// from the source. The members of the base class CBaseClassNonCopyable (shared header) are recorders here.
 #include <cstdio>
-#include <cstdlib>
-#include <cstring>
-struct SBlock { long m_words[13]; };
-static long g_base = 0; struct CBaseNC { virtual void v00() { } CBaseNC() { ++g_base; } }; struct CType : CBaseNC { long m_4, m_8, m_c, m_10, m_14, m_18, m_1c; SBlock m_block; CType() { }
-    CType(const CType& o) : CBaseNC() { m_14 = o.m_14; m_1c = o.m_1c; m_18 = o.m_18; m_10 = o.m_10; m_4 = o.m_4; m_c = o.m_c; m_8 = o.m_8; m_block = o.m_block; } };
 
-int main() {
-    CType a; a.m_4 = 4; a.m_8 = 8; a.m_c = 12; a.m_10 = 16; a.m_14 = 20; a.m_18 = 24; a.m_1c = 28; for (int i = 0; i < 13; ++i) a.m_block.m_words[i] = 100 + i; g_base = 0; CType b(a); if (g_base != 1 || b.m_4 != 4 || b.m_8 != 8 || b.m_c != 12 || b.m_10 != 16 || b.m_14 != 20 || b.m_18 != 24 || b.m_1c != 28 || std::memcmp(&a.m_block, &b.m_block, sizeof(SBlock))) { std::printf("00be26c0_TEST FAIL\n"); return 1; }
-    std::printf("00be26c0_TEST PASS\n"); return 0;
+#include "engine/CBaseClassNonCopyable.h"
+static int g_ctor = 0, g_dtor = 0; static const void* g_ctorThis = 0; static void* g_baseTable = 0;
+CBaseClass::CBaseClass() { }
+CBaseClass::~CBaseClass() { }
+CBaseClassNonCopyable::CBaseClassNonCopyable() { ++g_ctor; g_ctorThis = this; g_baseTable = *(void**)this; }
+CBaseClassNonCopyable::~CBaseClassNonCopyable() { ++g_dtor; }
+
+class CLocalDetailObjectCollectionType : public CBaseClassNonCopyable {
+public:
+    CLocalDetailObjectCollectionType(const CLocalDetailObjectCollectionType& other);      // the row
+    long Words[20];                                                 // +0x04
+};
+inline void* operator new(unsigned int, void* p, int) { return p; }
+
+int main()
+{
+    static long from[22], to[22];
+    for (int i = 0; i < 22; ++i) { from[i] = 1000 + i; to[i] = -1; }
+    void* made = new (to, 0) CLocalDetailObjectCollectionType(*(const CLocalDetailObjectCollectionType*)from);
+    bool ok = made == to && g_ctor == 1 && g_ctorThis == to && g_dtor == 0 && (void*)to[0] != g_baseTable && to[0] != -1 && to[0] != 1000 && to[21] == -1;
+    for (int i = 1; i <= 20; ++i) ok = ok && to[i] == 1000 + i;
+    for (int i = 0; i < 22; ++i) ok = ok && from[i] == 1000 + i;
+    printf(ok ? "00be26c0_TEST PASS\n" : "00be26c0_TEST FAIL\n");
+    return ok ? 0 : 1;
 }

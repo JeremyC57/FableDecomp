@@ -64,13 +64,13 @@ template <class T> struct TVec {                         // STLport vector model
         for (T* p = d; p != Finish; ++p) p->~T();
         Finish = d;
     }
-    void insert(T* pos, unsigned int n, const T& x)
+    void _M_fill_insert(T* pos, unsigned int n, const T& x)
     {
         if (n == 0) return;
         if (pos == Finish && (unsigned int)(EndOfStorage - Finish) >= n) { Finish = UninitFillN(Finish, n, x); return; }
         InsertOverflow(pos, x, n, pos == Finish);
     }
-    void resize(unsigned int n, const T& x) { if (n < size()) erase(Start + n, Finish); else insert(Finish, n - size(), x); }
+    void resize(unsigned int n, const T& x) { if (n < size()) erase(Start + n, Finish); else _M_fill_insert(Finish, n - size(), x); }
     void resize(unsigned int n) { resize(n, T()); }
 };
 int main()

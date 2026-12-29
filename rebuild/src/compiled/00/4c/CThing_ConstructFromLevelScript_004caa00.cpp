@@ -110,8 +110,8 @@ template<class T> inline bool CBasicString<T>::operator==(const T* text) const
 { return Compare(PData,text)==0; }
 
 // 0x013B8636: a global bool read only here (0x004CADC6) and in CMap::LoadFromFile (0x00821B73, where it resets the map's UID count
-// to 1); nothing in Fable.exe writes it (no other reference, no data pointer). No PDB data symbol: descriptive name.
-extern bool g_bResetUIDsOnLoad;                         // 0x013B8636
+// to 1); nothing in Fable.exe writes it (no other reference, no data pointer). Name: all three PDBs.
+extern bool GResetThingUIDs;                         // 0x013B8636
 
 // The section name every thing starts with: a by-value copy of CLevelLoader::GlobalSectionName 0x013BAB0C ("NULL"; Ego_d PUB32
 // ?GlobalSectionName@CLevelLoader@@2VCCharString@@A, defined by its initializer 0x0121E160; engine/CLevelLoader.h). The by-value copy
@@ -198,7 +198,7 @@ bool CThing::ConstructFromLevelScript(const char* script)
 
     if (!PCurrentThingManager->IsSerialisingGameState()) {
         UniqueID = PCurrentThingManager->RemapUIDForSerialisation(false, IsLevelLess(), CurrentMapNumber, uid);
-        if (g_bResetUIDsOnLoad)
+        if (GResetThingUIDs)
             UniqueID = 0;
         if (UniqueID == 0)
             CreateUID();

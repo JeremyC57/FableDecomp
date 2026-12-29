@@ -5122,7 +5122,7 @@ va	section	kind	evidence
 0x013B862C	.data	bound	?g_ScreenshotCount@@3JA (witness 00435530)
 0x013B8630	.data	bound	?GForceRenderFramesPerSec@@3JA (witness 00418289)
 0x013B8634	.data	bound	?GStartVTuneDisabled@@3_NA (witness 00402510)
-0x013B8636	.data	bound	?g_bResetUIDsOnLoad@@3_NA (witness 004caa00)
+0x013B8636	.data	bound	?GResetThingUIDs@@3_NA (witness 004caa00)
 0x013B8637	.data	bound	?g_displaySwitch_13b8637@@3EA (witness 0082d810)
 0x013B8638	.data	bound	?g_displayMode_13b8638@@3JA (witness 0082d810)
 0x013B863C	.data	bound	?g_displaySwitch_13b863c@@3EA (witness 0082d810)

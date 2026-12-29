@@ -1,0 +1,20 @@
+OUTSIDE	0x004DBEE7 new self (pickany) v 0x007F2DC0 (pickany): ??_G?$CCountedPointer@VCLightningBranch@CTCLightningNode@@@@QAEPAXI@Z [comdat_cmp DIFFERENT from the home; IDENTICAL to 0x007F2DC0's own copy at HEAD: pre-existing, listed; unreferenced]
+OUTSIDE	0x004DBEE7 new self (pickany) v 0x007F3E90 (pickany): ??_G?$CCountedPointer@VCLightningBranch@CTCLightningNode@@@@QAEPAXI@Z [comdat_cmp DIFFERENT from the home; IDENTICAL to 0x007F3E90's own copy at HEAD: pre-existing, listed; unreferenced]
+SAME	0x00450747 new self (pickany) v 0x00450FAC (pickany): ?_M_erase@?$_Rb_tree@JU?$pair@$$CBJVCBlendedParticleEffectSet@@@std@@U?$_Select1st@U?$pair@$$CBJVCBlendedParti [comdat_cmp IDENTICAL]
+SAME	0x00450747 new self (pickany) v 0x00455CD1 (pickany): ?_M_erase@?$_Rb_tree@JU?$pair@$$CBJVCBlendedParticleEffectSet@@@std@@U?$_Select1st@U?$pair@$$CBJVCBlendedParti [comdat_cmp IDENTICAL]
+SAME	0x00450747 new self (pickany) v 0x0045C19F (pickany): ?_M_erase@?$_Rb_tree@JU?$pair@$$CBJVCBlendedParticleEffectSet@@@std@@U?$_Select1st@U?$pair@$$CBJVCBlendedParti [comdat_cmp IDENTICAL]
+SAME	0x00450747 new self (pickany) v 0x0045C2CA (pickany): ?_M_erase@?$_Rb_tree@JU?$pair@$$CBJVCBlendedParticleEffectSet@@@std@@U?$_Select1st@U?$pair@$$CBJVCBlendedParti [comdat_cmp IDENTICAL]
+SAME	0x004DBEE7 new self (pickany) v 0x004DFC27 (pickany): ??_G?$CCountedPointer@VCLightningBranch@CTCLightningNode@@@@QAEPAXI@Z [comdat_cmp IDENTICAL]
+SAME	0x00AAFFF0 new self (pickany) v 0x00AAF7A0 (pickany): ??_GC3DAnimFileSequenceChunk@@UAEPAXI@Z [comdat_cmp IDENTICAL]
+SAME	0x00AE4EA0 new self (pickany) v 0x00AE6C70 (pickany): ??$__uninitialized_copy@PAVCUnprovenRecord_00ae6c70@@PAV1@@std@@YIPAVCUnprovenRecord_00ae6c70@@PAV1@00ABU__fal [comdat_cmp IDENTICAL]
+SAME	0x00B2EA90 new self (pickany) v 0x00B2CB40 (pickany): ?clear@?$_List_base@V?$CCountedPointer@VCCompositeSurfaceCache@@@@V?$allocator@V?$CCountedPointer@VCCompositeS [comdat_cmp IDENTICAL]
+SAME	0x00B2EBB0 new self (pickany) v 0x00B2CB40 (pickany): ??1?$_List_base@V?$CCountedPointer@VCCompositeSurfaceCache@@@@V?$allocator@V?$CCountedPointer@VCCompositeSurfa [comdat_cmp IDENTICAL]
+SAME	0x00B2EBB0 new self (pickany) v 0x00B2D1B0 (pickany): ??1?$_List_base@V?$CCountedPointer@VCCompositeSurfaceCache@@@@V?$allocator@V?$CCountedPointer@VCCompositeSurfa [comdat_cmp IDENTICAL]
+SAME	0x00B2EBB0 new self (pickany) v 0x00B2F5D0 (pickany): ??1?$_List_base@V?$CCountedPointer@VCCompositeSurfaceCache@@@@V?$allocator@V?$CCountedPointer@VCCompositeSurfa [comdat_cmp IDENTICAL]
+SAME	0x00B2EC50 new self (pickany) v 0x00B2CB40 (pickany): ??1?$list@V?$CCountedPointer@VCCompositeSurfaceCache@@@@V?$allocator@V?$CCountedPointer@VCCompositeSurfaceCach [comdat_cmp IDENTICAL]
+SAME	0x00B2EC50 new self (pickany) v 0x00B2D1B0 (pickany): ??1?$list@V?$CCountedPointer@VCCompositeSurfaceCache@@@@V?$allocator@V?$CCountedPointer@VCCompositeSurfaceCach [comdat_cmp IDENTICAL]
+SAME	0x00B2EC50 new self (pickany) v 0x00B2F5D0 (pickany): ??1?$list@V?$CCountedPointer@VCCompositeSurfaceCache@@@@V?$allocator@V?$CCountedPointer@VCCompositeSurfaceCach [comdat_cmp IDENTICAL]
+HEAD	004caa00 (strong) v 0x004C7A70 (strong): ?PeekComponent@CThing@@QBEABVCMainGameComponent@@XZ
+HEAD	00821a80 (pickany) v 0x00826380 (strong): ??1CCachedFile@@UAE@XZ
+HEAD	00a9d750 (pickany) v 0x00A9D480 (strong): ?AlignedPreScale@CMatrix4x4@@QAEXABVC3DVector@@@Z
+HEAD	00a9d750 (pickany) v 0x00A9D580 (strong): ?AlignedPreScaleTransposed@CMatrix4x4@@QAEXABVC3DVector@@@Z

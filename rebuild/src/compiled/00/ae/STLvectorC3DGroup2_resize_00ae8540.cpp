@@ -48,13 +48,13 @@ public:
     iterator end() { return this->_M_finish; }
     size_type size() const { return size_type(this->_M_finish - this->_M_start); }
     iterator erase(iterator __first, iterator __last);                                         // 0x00AE7F30
-    void insert(iterator __pos, size_type __n, const _Tp& __x);                                // 0x00AE82C0
+    void _M_fill_insert(iterator __pos, size_type __n, const _Tp& __x);                                // 0x00AE82C0
     void resize(size_type __new_size, const _Tp& __x)
     {
         if (__new_size < size())
             erase(begin() + __new_size, end());
         else
-            insert(end(), __new_size - size(), __x);
+            _M_fill_insert(end(), __new_size - size(), __x);
     }
     void resize(size_type __new_size) { resize(__new_size, _Tp()); }
 };

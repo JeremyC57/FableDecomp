@@ -12356,7 +12356,7 @@ address	name	length	bytes
 007b3fa0	CBankFileAsyncData::FreeBuffer	46	568bf18b462085c074228b461c8b4e0c83c00450518bcee894fbffff8b762085f6740956e84baa440083c4045ec3
 00419365	CNetworkClient::`scalar deleting destructor'	28	568bf1e8e5fffffff644240801740756e842567e00598bc65ec20400
 00433d19	CStartupDefinitionManager::`scalar deleting destructor'	28	568bf1e8bfc55700f644240801740756e88eac7c00598bc65ec20400
-004dbee7	_global::ScalarDeletingDtor_004dbee7	28	568bf1e8abbafffff644240801740756e8c02a7200598bc65ec20400
+004dbee7	CCountedPointer<CTCLightningNode::CLightningBranch>::`scalar deleting destructor'	28	568bf1e8abbafffff644240801740756e8c02a7200598bc65ec20400
 00428d39	NUISystem::CAction::`scalar deleting destructor'	28	568bf1e8bf6f1100f644240801740756e86e5c7d00598bc65ec20400
 0042feac	_global::ScalarDeletingDtor_0042feac	28	568bf1e82cec5600f644240801740756e8fbea7c00598bc65ec20400
 004549ce	CCombatAbilityBlockDefBase::`scalar_deleting_destructor'	28	568bf1e87bf4fffff644240801740756e8d99f7a00598bc65ec20400
@@ -12433,7 +12433,7 @@ address	name	length	bytes
 00b0f790	std::list<T_00b0f790>::~list	25	568bf1e898feffff8b3685f6740956e870f20e0083c4045ec3
 00b0f810	std::list<T_00b0f810>::~list	25	568bf1e818feffff8b3685f6740956e8f0f10e0083c4045ec3
 00b2ebb0	std::list<T_00b2ebb0>::~list	25	568bf1e8d8feffff8b3685f6740956e850fe0c0083c4045ec3
-00b2ec50	std::list<T_00b2ec50>::~list	25	568bf1e838feffff8b3685f6740956e8b0fd0c0083c4045ec3
+00b2ec50	std::list<CCountedPointer<CCompositeSurfaceCache>>::~list<CCountedPointer<CCompositeSurfaceCache>>	25	568bf1e838feffff8b3685f6740956e8b0fd0c0083c4045ec3
 00b3a850	std::list<T_00b3a850>::~list	25	568bf1e808ffffff8b3685f6740956e8b0410c0083c4045ec3
 00b3a8c0	std::list<T_00b3a8c0>::~list	25	568bf1e898feffff8b3685f6740956e840410c0083c4045ec3
 00b83820	std::list<T_00b83820>::~list	25	568bf1e8b8feffff8b3685f6740956e8e0b1070083c4045ec3

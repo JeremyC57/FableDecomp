@@ -86,7 +86,7 @@ public:
         AlphaFactor[1] = 1.0f;
     }
     static void* __fastcall operator new(unsigned int size);   // 0x00AF8B00 ??2CDecal@NParticleEngine@@SIPAXI@Z (Ego_r + FableWin)
-    virtual void v00();
+    virtual void Delete();
 };
 
 template <class T> struct SListNode {

@@ -1,0 +1,4 @@
+# leaf ?ModifyHeroStats@CHitThing@@QAEXPAVCTCHeroStats@@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	49	-	n	n	?Find@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@@@QAEPAVCTCHeroExperience@@J@Z
+NOADDR	NOADDR	-	-	pickany	32	-	n	n	?HasTC@CThing@@QBEKJ@Z
+NOADDR	NOADDR	-	-	pickany	78	-	n	n	?GetTCIfPresent@@YAPAVCTCHeroExperience@@PAVCThing@@J@Z

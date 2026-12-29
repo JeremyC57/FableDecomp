@@ -1,0 +1,8 @@
+??1?$CCountedPointer@VC3DMeshFile@@@@QAE@XZ
+??4?$CIVCountedPointer@VCPhysicsMesh@@@@QAEAAV0@PAVCPhysicsMesh@@@Z
+??C?$CCountedPointer@VCBankFileAsyncData@@@@QBEPAVCBankFileAsyncData@@XZ
+?Clear@?$CIVCountedPointer@VCPhysicsMesh@@@@QAEXXZ
+?Release@CPhysicsMesh@@QAEXXZ
+?Reset@?$CCountedPointer@VCBankFileAsyncData@@@@QAEXXZ
+?Sizeof@?$CCountedPointer@VCBankFileAsyncData@@@@QBEKXZ
+?Sizeof@?$CIVCountedPointer@VCPhysicsMesh@@@@QBEJXZ

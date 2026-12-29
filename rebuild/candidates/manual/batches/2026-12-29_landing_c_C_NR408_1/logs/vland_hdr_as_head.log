@@ -1,0 +1,57 @@
+addr       parity           behav  name
+004ea40b   MATCH            PASS   erase
+00945d40   RELOCATION_MATCH PASS   CIntelligentPointer
+00aafff0   WARN STANDIN_LEAF ??_GC3DAnimFileSequenceChunk@@UAEPAXI@Z (catalog C3DAnimFileSequenceChunk::`scalar_deleting_destructor'; names another function)
+00aafff0   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+00af5380   WARN SHARED_HEADER_AVAILABLE CRightHandedSet (engine/CRightHandedSet.h)
+00af5380   WARN SHARED_HEADER_AVAILABLE CArray (engine/CArray.h)
+00af5380   WARN SHARED_HEADER_AVAILABLE CParticleEmitterList (engine/CParticleEmitterList.h)
+00af5380   WARN SHARED_HEADER_AVAILABLE CParticleEmitterManager (engine/CParticleEmitterManager.h)
+00af5380   WARN SHARED_HEADER_AVAILABLE CDecal (engine/CDecal.h)
+00af5380   WARN SHARED_HEADER_AVAILABLE CParticleSystem (engine/CParticleSystem.h)
+00af5380   RELOCATION_MATCH PASS   AllocateDecal
+00be26c0   RELOCATION_MATCH PASS   CLocalDetailObjectCollectionType
+
+WINS: 5
+  004ea40b MATCH std::vector<CEngineGraphic>::?erase@?$vector@VCEngineGraphic@@V?$allocator@VCEngineGraphic@@@std@@@std@@QAEPAVCEngineGraphic@@PAV3@0@Z
+  00945d40 RELOCATION_MATCH CIntelligentPointer<const CThingBuilding>::??0?$CIntelligentPointer@$$CBVCThingBuilding@@@@QAE@PBVCThingBuilding@@@Z
+  00aafff0 RELOCATION_MATCH C3DAnimFileSequenceChunk::??_GC3DAnimFileSequenceChunk@@UAEPAXI@Z
+  00af5380 RELOCATION_MATCH NParticleEngine::CParticleSystem::?AllocateDecal@CParticleSystem@NParticleEngine@@QAEPAVCDecal@2@XZ
+  00be26c0 RELOCATION_MATCH CLocalDetailObjectCollectionType::??0CLocalDetailObjectCollectionType@@QAE@ABV0@@Z
+addr       parity           behav  name
+004f963d   RELOCATION_MATCH PASS   _M_clear
+0098b390   WARN SHARED_HEADER_AVAILABLE CShaderRenderManager (engine/CShaderRenderManager.h)
+0098b390   RELOCATION_MATCH PASS   SetPixelShaderConstant
+00adb960   WARN SHARED_HEADER_AVAILABLE CVertexGroupBlockOptimiser (engine/CVertexGroupBlockOptimiser.h)
+00adb960   RELOCATION_MATCH PASS   reserve
+00b28e40   RELOCATION_MATCH PASS   GetDef_00b28e40
+
+WINS: 4
+  004f963d RELOCATION_MATCH std::vector<CAttackHistoryCombo>::?_M_clear@?$vector@VCAttackHistoryCombo@@V?$allocator@VCAttackHistoryCombo@@@std@@@std@@IAEXXZ
+  0098b390 RELOCATION_MATCH CShaderRenderManager::?SetPixelShaderConstant@CShaderRenderManager@@QAEXABVCCharString@@ABVC4DVector@@@Z
+  00adb960 RELOCATION_MATCH std::vector::?reserve@?$vector@VCBlockInfo@CVertexGroupBlockOptimiser@@V?$allocator@VCBlockInfo@CVertexGroupBlockOptimiser@@@std@@@std@@QAEXI@Z
+  00b28e40 RELOCATION_MATCH CDefinitionManager::??$GetDef@VCEngineVideoOptionsDef@@@CDefinitionManager@@QBE_NABVCCharString@@PAV?$CDefPointer@$$CBVCEngineVideoOptionsDef@@@@@Z
+addr       parity           behav  name
+008f5c50   RELOCATION_MATCH PASS   ModifyHeroStats
+00a25d20   WARN SHARED_HEADER_AVAILABLE CCountedPointer (engine/CCountedPointer.h)
+00a25d20   WARN SHARED_HEADER_AVAILABLE CIVCountedPointer (engine/CIVCountedPointer.h)
+00a25d20   WARN SHARED_HEADER_AVAILABLE CBankFileAsyncData (engine/CBankFileAsyncData.h)
+00a25d20   WARN SHARED_HEADER_AVAILABLE CPhysicsMesh (engine/CPhysicsMesh.h)
+00a25d20   WARN SHARED_HEADER_AVAILABLE C3DMeshFileLoader (engine/C3DMeshFileLoader.h)
+00a25d20   WARN SHARED_HEADER_AVAILABLE CResourceList (engine/CResourceList.h)
+00a25d20   WARN SHARED_HEADER_AVAILABLE CPhysicsMeshInfo (engine/CPhysicsMeshInfo.h)
+00a25d20   WARN SHARED_HEADER_AVAILABLE CResource (engine/CResource.h)
+00a25d20   WARN STANDIN_LEAF ?BuildMesh@CMeshData@CPhysicsMeshInfo@@QAEXXZ (catalog CPhysicsMeshData::BuildMesh; names another function)
+00a25d20   RELOCATION_MATCH PASS   BuildMesh
+00ae8540   WARN SHARED_HEADER_AVAILABLE C3DVertexBlend2 (engine/C3DVertexBlend2.h)
+00ae8540   WARN SHARED_HEADER_AVAILABLE CArray (engine/CArray.h)
+00ae8540   WARN SHARED_HEADER_AVAILABLE C3DGroup2 (engine/C3DGroup2.h)
+00ae8540   RELOCATION_MATCH PASS   resize
+00bbce10   WARN SHARED_HEADER_AVAILABLE CEngineInternalPrimitiveParticleGroup (engine/CEngineInternalPrimitiveParticleGroup.h)
+00bbce10   RELOCATION_MATCH PASS   ClearChildPrimitive
+
+WINS: 4
+  008f5c50 RELOCATION_MATCH NHeroStatModifierEvent::CHitThing::?ModifyHeroStats@CHitThing@NHeroStatModifierEvent@@UBEXAAVCTCHeroStats@@@Z
+  00a25d20 RELOCATION_MATCH CPhysicsMeshData::?BuildMesh@CMeshData@CPhysicsMeshInfo@@QAEXXZ
+  00ae8540 RELOCATION_MATCH std::vector<C3DGroup2>::?resize@?$vector@VC3DGroup2@@V?$allocator@VC3DGroup2@@@std@@@std@@QAEXI@Z
+  00bbce10 RELOCATION_MATCH CEngineInternalPrimitiveParticleGroup::?ClearChildPrimitive@CEngineInternalPrimitiveParticleGroup@@UAEXK@Z

@@ -1,0 +1,12 @@
+# leaf ?AllocateDecal@CParticleSystem@NParticleEngine@@QAEPAVCDecal@2@XZ  source_a=yes  
+EQ	EQ	00405c10	b,c	pickany	5	5	n	n	??2@YAPAXIPAX@Z
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0C3DVector@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0CRightHandedSet@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	13	-	n	n	??0?$CArray@V?$CArray@J@@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	13	-	n	n	??0?$CArray@VCEnginePrimitiveHandle@@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	28	-	n	n	?_M_create_node@?$CRetailList@PAVCDecal@NParticleEngine@@@NParticleEngine@@QAEPAU?$SListNode@PAVCDecal@NParticleEngine@@@2@ABQAVCDecal@2@@Z
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	??0iterator@?$CRetailList@PAVCDecal@NParticleEngine@@@NParticleEngine@@QAE@PAU?$SListNode@PAVCDecal@NParticleEngine@@@2@@Z
+NOADDR	NOADDR	-	-	pickany	64	-	n	n	??0CDecal@NParticleEngine@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	?end@?$CRetailList@PAVCDecal@NParticleEngine@@@NParticleEngine@@QAE?AUiterator@12@XZ
+NOADDR	NOADDR	-	-	pickany	45	-	n	n	?insert@?$CRetailList@PAVCDecal@NParticleEngine@@@NParticleEngine@@QAEXUiterator@12@ABQAVCDecal@2@@Z
+NOADDR	NOADDR	-	-	pickany	45	-	n	n	?push_back@?$CRetailList@PAVCDecal@NParticleEngine@@@NParticleEngine@@QAEXABQAVCDecal@2@@Z
