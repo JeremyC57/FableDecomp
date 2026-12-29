@@ -141,3 +141,6 @@ exe.py and retail.sh take the Unwind@ marks from the kit SELF table since 07:12 
 
 ## Added 08:05 (main): error control also removes stores
 A shifted displacement does not show whether a start value matters: the wrong store hits another variable and is noticed for the wrong reason (005850fd +623). For tests that are written or changed from now on, the control also replaces each store of the own function by NOPs once, and changes the numbers of `test` and `and`. The stack is filled with 0x5A directly before the call (rule 07:02). The README names exactly what was changed. Finished kits need no new run for this.
+
+## Added 08:52 (main): last release, and landed tests
+Counted objects in a test start at 5 AND, in a second run, at 1: the last release with its destroying call must run (15 such calls went unnoticed in C_NCURE_17). A new test never covers less than the landed test that it replaces: what HEAD's test runs on the row's object stays, with new bindings if need be.
