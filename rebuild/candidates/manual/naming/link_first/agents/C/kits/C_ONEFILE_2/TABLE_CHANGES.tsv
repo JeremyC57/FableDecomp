@@ -1,0 +1,5 @@
+action	symbol	target	witness	note
+delete	?g_FableEmptyWideString_0129A8E0@@3PAGA	0129a8e0	0099af10	respell_batch C_ONEFILE_2: every binder of this spelling is respelt (0099af00,0099af10,0099af20,0099af70)
+add	?NullChar@CWideString@@1GB	0129a8e0	0099af00	respell_batch C_ONEFILE_2: the PDB spelling, bound by 0099af00
+add	??0CWideStringData@@QAE@PBGJ@Z	0099cc40	0099cc40	respell_batch C_ONEFILE_2: the PDB spelling, bound by 0099cc40
+rewitness	?NullString@CWideString@@2V1@A	013bca24	01223da0	C_ONEFILE_2: the row 0x01223DA0 builds the object; its line in datum_witnesses.tsv has the hash of the old text, and 0x0122A550 gets a line there
