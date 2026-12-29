@@ -1,0 +1,19 @@
+address	field	old	new
+0042a168	Module	_global	std::_List_base
+00440550	PassPattern	BUFFER_MOVE_DATA_PASS	00440550_TEST PASS
+00440550	Module	std::vector<float>	std::vector
+0045cfde	Module	Vector<Record12_0045cfde>	std::vector
+0045d125	Module	std::vector<std::pair<unsigned long, CSoundPair> >	std::vector
+0047040e	Module	CNavigationLayer	CSoundMap
+004706f6	Module	CRetailVector_elem12	std::vector
+004e45f7	Module	_unattributed	CThunderBattleDef
+0053cb02	Module	CRetailList_0053cb02	std::list
+00626750	CompilerFlags	/O2 /Oy /W3 /d2inlT59	/O2 /Oy /W3
+0065e5a4	PassPattern	UMOVE_0065e5a4_OK	0065e5a4_TEST PASS
+006b6e40	Module	_global	std
+006dba30	PassPattern	CONSVAL_OK	006dba30_TEST PASS
+006dba30	Module	_Cons_val<std::allocator<std::pair<CWideString_const_,float>_>,std::pair<CWideString_const_,float>,std	std
+009f8a90	Module	std	std::_List_base
+009f8ad0	Module	std	std::list
+009f8af0	PassPattern	CLandscapeBackgroundPatch_009f8af0_TEST PASS	009f8af0_TEST PASS
+00be4400	Module	_unattributed	CArray

@@ -1,0 +1,15 @@
+address	field	old	new
+0042a168	name	_global::StdList_Clear_0042a168	std::_List_base::clear
+00440550	name	std::vector<float>::erase	std::vector::erase
+0045cfde	name	std::vector<std::pair<unsigned long,CSoundPair> >::operator=	std::vector::operator=
+0045d125	name	std::vector<std::pair<unsigned long, CSoundPair> >::_M_allocate_and_copy	std::vector::_M_allocate_and_copy
+0047040e	name	CNavQuadTree::CNavigationLayer::CNavigationLayer	CSoundMap::CSoundMap
+004706f6	name	CRetailVector_elem12::resize	std::vector::resize
+004e45f7	name	_unattributed::operator=	CThunderBattleDef::operator=
+0053cb02	name	CRetailList_0053cb02::Insert	std::list::insert
+0065e5a4	name	std::find<enum EVillageTaskType const*,enum EVillageTaskType>	std::find
+006b6e40	name	_global::UninitFillN_CElement12_006b6840_006b6e40	std::__uninitialized_fill_n
+006dba30	name	std::_Cons_val<std::allocator<std::pair<CWideString_const_,float>_>,std::pair<CWideString_const_,float>,std::pair<CWideString,float>_>	std::_Construct
+009f8a90	name	std::list<T_009f8a90>::~list	std::_List_base::~_List_base
+009f8ad0	name	std::list<T_009f8ad0>::~list	std::list::~list
+00be4400	name	AddLearnedExpression	CArray::push_back
