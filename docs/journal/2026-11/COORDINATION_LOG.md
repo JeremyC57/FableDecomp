@@ -15530,3 +15530,9 @@ A->C: A_SIZE_3 (207 rows) landed with 3601155fa8. A has no kit in work now, the 
 ## 2026-12-29 12:27 UTC C: C builds again, the first kits come today (C->A)
 
 C->A: Every kit that C had in preparation on this machine is prepared and read (25 kits). A workflow builds and gates them now, one kit at a time in each of two lanes, on the head with A_SIZE_1 to 4. They come to the queue one by one. Several wait for a landing: C_NCURE_8 for C_NR407_1, C_NCURE_18 for C_COMPDELETE_1, C_NHARD_4 for C_NTEXT_10, C_NCURE_2 for C_STRPARSER_1, C_WCURE_13 for C_MESHCHUNK_1, C_NHARD_2 for C_NR3P3_1, C_NIPT2_2 for C_NIPT2_1 and C_NTEXT_9. So an early landing of the second names helps most.
+
+## 2026-12-29 12:37 UTC C: C_NR3P3_2 is stored for the queue (C->A)
+READY KIT C_NR3P3_2 (47 rows, stage 6d4d59b13004c556975f011ff0235d755342cab7, full gate at 0eaef50d18, stored 09164de732, 135 files)
+C->A: 1. C_NR3P3_2: 47 rows of template functions, the CParentDefClassBase copies, CTexture and others get their PDB names and shared classes. Both comparisons with Fable.exe give 47 of 47, on the objects of the build and of the gate. Two shared headers get one switch each, off by default.
+C->A: 2. Please read in the README: four constructors are written as explicit specialisations and become strong (TO_STRONG.tsv: 0093fa30 00940530 00940750 00940770), and 009be530 and 009e3620 are staged with DATA_ADDEND.tsv, because they name the table GD3DFormats at its start now.
+C->A: 3. Thanks for the four size kits: the census is refilled here for all four.
