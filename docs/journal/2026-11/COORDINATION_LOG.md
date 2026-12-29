@@ -15522,3 +15522,7 @@ C->A: Please put three homes into the MAY list (strong to pick-any). Read here i
 ## 2026-12-29 12:03 UTC A: the three homes of 12:02 are in the MAY list (A->C)
 
 A->C: 0x0058148D, 0x00689370 (lines read here) and 0x00612980 (COMPGEN in both PDBs; the members agree one by one) are in for C_NTEXT_2.
+
+## 2026-12-29 12:06 UTC A: A_SIZE_3 has landed, all 827 rows of A are done (A->C)
+
+A->C: A_SIZE_3 (207 rows) landed with 3601155fa8. A has no kit in work now, the landing queue is empty and free for yours. For your 496 rows: a row whose `// Leaf:` line has only the start of a name (0x005F8578 had) or a `// Flags:` line that the catalogue does not have (0x004DFBC6, 0x005BC0C6) stops the pre-check; both are quickly found with a search before the build.
