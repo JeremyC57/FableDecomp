@@ -1,0 +1,18 @@
+class	row	result of the try
+CIsHopscotchBoard	00941210	no shared header; FableWin.pdb has this filter in ai_state_group_kid_watch_hopscotch.obj only
+CCreatureAction_CastWillHealLifeSpell	008b97e0	no shared header; derived from the shared CCombatActionBase
+CAIStateGroup_MinionWalkToMarker	00921630	no shared header; derived from the shared CAIStateGroupBase
+CClass_006873d0	006873d0	owner class not known at HEAD, descriptive name of HEAD kept; nothing to try
+CClass_00687420	00687420	owner class not known at HEAD, descriptive name of HEAD kept; nothing to try
+CClass_0079f910	0079f910	owner class not known at HEAD, descriptive name of HEAD kept; decided name CTCWillLightning::SetTargetOverride is an order of C_NIPT2_2
+CClass_007f3b10	007f3b10	owner class not known at HEAD, descriptive name of HEAD kept; nothing to try
+CClass_007f3b60	007f3b60	owner class not known at HEAD, descriptive name of HEAD kept; nothing to try
+CClass_007fcd00	007fcd00	owner class not known at HEAD, descriptive name of HEAD kept; nothing to try
+CClass_0084b1c0	0084b1c0	owner class not known at HEAD, descriptive name of HEAD kept; decided name CQuestManager::SetMostRecentValidUsedTarget is an order of C_NIPT2_2
+CClass_008abc90	008abc90	owner class not known at HEAD, descriptive name of HEAD kept; decided name CTCTargetingPlayer::SetPTargetOnlyThing is an order of C_NIPT2_3
+CTargetAndThing_0078e700	0078e700	owner class not known, descriptive name of HEAD kept; nothing to try
+CTargetAndThing_00792430	00792430	owner class not known, descriptive name of HEAD kept; nothing to try
+CTargetAndThing_00793c00	00793c00	owner class not known, descriptive name of HEAD kept; nothing to try
+CTargetAndThing_00797890	00797890	owner class not known, descriptive name of HEAD kept; nothing to try
+SThingPointerWithFlag_00883180	00883180	owner class not known, descriptive name of HEAD kept; nothing to try
+CAIStateGroup_Guard	00911630	no shared header; derived from the shared CAIStateGroupBase, as in 0x008FD6E8 and 0x008FF620

@@ -1,0 +1,259 @@
+address	where	text	wrong text	answer of the test
+004a96f0	engine/CIntelligentPointer.h	CIntelligentPointer(T* pointer) { SetPointer(pointer); }\n	CIntelligentPointer(T* pointer) { SetPointer(0); }\n	FAIL line 45: (void*)p->Item == &g_thing && *(void**)p != ba
+004a96f0	engine/CIntelligentPointer.h	CIntelligentPointer(T* pointer) { SetPointer(pointer); }\n	CIntelligentPointer(T* pointer) { if (pointer) SetPointer(pointer); }\n	FAIL line 47: strcmp(g_log, "CS") == 0 && p->Item == 0 && Ar
+004a9730	engine/CIntelligentPointer.h	CIntelligentPointer(const CIntelligentPointer& other) { SetPItem(other.GetPItem()); }\n#endif\n#endif\n#endif	CIntelligentPointer(const CIntelligentPointer& other) { SetPItem(0); other.GetPItem(); }\n#endif\n#endif\n#endif	FAIL line 45: (void*)p == g_room + 8 && strcmp(g_log, "CGS")
+004a9730	engine/CIntelligentPointer.h	CIntelligentPointer(const CIntelligentPointer& other) { SetPItem(other.GetPItem()); }\n#endif\n#endif\n#endif	CIntelligentPointer(const CIntelligentPointer& other) { SetPItem(GetPItem()); }\n#endif\n#endif\n#endif	FAIL line 46: (void*)p->Item == &g_thing && *(void**)p != ba
+004ab270	row	PTeleportParticle = &particle;	PTeleportParticle = 0;	FAIL line 48: ItemAt(0x30) == &thing
+004ab270	row	PTeleportParticle = &particle;	PTeleportParticle.SetPItem((CBaseObject*)&particle);	FAIL line 47: strcmp(g_log, "CSGSD") == 0 && g_live == 0
+004b6830	engine/CIntelligentPointer.h	CIntelligentPointer() { }\n#ifdef FABLE_RETAIL_CINTELLIGENTPOINTER_CONVERT_MUTABLE\n	CIntelligentPointer() { SetPItem(0); }\n#ifdef FABLE_RETAIL_CINTELLIGENTPOINTER_CONVERT_MUTABLE\n	FAIL line 44: (void*)p == g_room + 8 && strcmp(g_log, "C") =
+004cbfb0	row	if (!StartTrailDelay)	if (StartTrailDelay)	FAIL line 47: strcmp(g_log, "CSGSD") == 0 && g_live == 0
+004cbfb0	row	if (!StartTrailDelay)	(removed)	FAIL line 55: g_log[0] == 0 && ItemAt(0x39) == &old && OnlyC
+006873d0	row	_pad[0x48]	_pad[0x4c]	FAIL line 48: ItemAt(0x48) == &thing
+006873d0	row	m_target.SetPItem(pointer.GetPItem());	m_target.SetPItem(thing);	FAIL line 47: strcmp(g_log, "CSGSD") == 0 && g_live == 0
+006873d0	row	pointer.SetPItem(thing);\n	(removed)	FAIL line 47: strcmp(g_log, "CSGSD") == 0 && g_live == 0
+00687420	row	_pad[0x50]	_pad[0x54]	FAIL line 48: ItemAt(0x50) == &thing
+00687420	row	m_target.SetPItem(pointer.GetPItem());	m_target.SetPItem(thing);	FAIL line 47: strcmp(g_log, "CSGSD") == 0 && g_live == 0
+00687420	row	pointer.SetPItem(thing);\n	(removed)	FAIL line 47: strcmp(g_log, "CSGSD") == 0 && g_live == 0
+00692f30	row	if (HasPrecedingAction())	if (!HasPrecedingAction())	FAIL line 87: (void*)Run(true, true) == g_new
+00692f30	row	GetInterruptionGroupID() + 1	GetInterruptionGroupID()	FAIL line 88: strcmp(g_words, "asked; slot; new; cloned; she
+00692f30	row	action = 0;	(removed)	FAIL line 90: Run(false, true) == 0 && strcmp(g_words, "aske
+00692f30	row	->PItemRemoved = ptc_carrying->GetThingInPrimarySlot();	->PItemRemoved = PCreature.Get(); ptc_carrying->GetThingInPrimarySlot();	FAIL line 89: ItemAt(g_action, 0x2c) == &g_held && ItemAt(g_
+00692f30	row	TCI_CARRYING	TCI_WEAPON	FAIL line 88: strcmp(g_words, "asked; slot; new; cloned; she
+00698430	row	IsLineOfSight(camera_pos, pos,	IsLineOfSight(pos, camera_pos,	FAIL line 42: manager->CGameCameraManager::IsLineOfSightToPo
+00698430	row	NCameraModes::CTools::TEST_ALL_BUT_CREATURES, true	NCameraModes::CTools::TEST_ALL_BUT_CREATURES, false	FAIL line 42: manager->CGameCameraManager::IsLineOfSightToPo
+00698430	row	TEST_ALL_BUT_CREATURES	TEST_ALL	FAIL line 42: manager->CGameCameraManager::IsLineOfSightToPo
+00698430	row	return CamTools.	return !CamTools.	FAIL line 42: manager->CGameCameraManager::IsLineOfSightToPo
+006a3da0	engine/CVectorMap.h	void Insert(const K& key,const V& value) { this->push_back(value_type(key,value)); Dirty=true; }	void Insert(const K& key,const V& value) { this->push_back(value_type(key,value)); Dirty=false; }	FAIL line 45: g_map[i] == (i == 0xd ? 1 : 0x5a)
+006a3da0	engine/CVectorMap.h	void Insert(const K& key,const V& value) { this->push_back(value_type(key,value)); Dirty=true; }	void Insert(const K& key,const V& value) { this->push_back(value_type(key+1,value)); Dirty=true; }	FAIL line 44: g_pushes == 1 && g_good && g_live == 0 && strc
+006c4ce0	engine/CIntelligentPointer.h	CIntelligentPointer() { }\n#ifdef FABLE_RETAIL_CINTELLIGENTPOINTER_CONVERT_MUTABLE\n	CIntelligentPointer() { SetPItem(0); }\n#ifdef FABLE_RETAIL_CINTELLIGENTPOINTER_CONVERT_MUTABLE\n	FAIL line 44: (void*)p == g_room + 8 && strcmp(g_log, "C") =
+0072a4a0	row	PCamPoint = &camera_point;	PCamPoint = 0;	FAIL line 48: ItemAt(0x4) == &thing
+0072a4a0	row	PCamPoint = &camera_point;	PCamPoint.SetPItem((CBaseObject*)&camera_point);	FAIL line 47: strcmp(g_log, "CSGSD") == 0 && g_live == 0
+0078e700	row	m_flag15 = false;	m_flag15 = true;	FAIL line 50: p->Data[0x14] == 0 && p->Data[0x15] == 0 && p-
+0078e700	row	m_flag16 = false;	(removed)	FAIL line 50: p->Data[0x14] == 0 && p->Data[0x15] == 0 && p-
+0078e700	row	, PThing()\n{\n	{\n    m_value = 0;\n	FAIL line 51: OnlyChanged(8, 0x10, 0x14, 0x1f)
+0078f4d0	row	if (IS_THING_ALIVE(obstruction))	if (obstruction)	FAIL line 100: strcmp(g_words, "obstruction 1 2 3 to owner, 
+0078f4d0	row	push_back(ParentThing)	push_back(obstruction)	FAIL line 97: strcmp(g_words, "obstruction 1 2 3 to owner, r
+0078f4d0	row	PObstruction = obstruction;	PObstruction = ParentThing;	FAIL line 98: ItemAt(g_wrath, 0xc0) == &g_obstruction && Onl
+0078f4d0	row	GetPhysicsTC()->Radius	GetPhysicsTC()->Radius * 2.0f	FAIL line 97: strcmp(g_words, "obstruction 1 2 3 to owner, r
+00792430	row	m_flag15 = false;	m_flag15 = true;	FAIL line 50: p->Data[0x14] == 0 && p->Data[0x15] == 0 && p-
+00792430	row	m_flag16 = false;	(removed)	FAIL line 50: p->Data[0x14] == 0 && p->Data[0x15] == 0 && p-
+00792430	row	, PThing()\n{\n	{\n    m_value = 0;\n	FAIL line 51: OnlyChanged(8, 0x10, 0x14, 0x1f)
+00793c00	row	m_flag15 = false;	m_flag15 = true;	FAIL line 50: p->Data[0x14] == 0 && p->Data[0x15] == 0 && p-
+00793c00	row	m_flag16 = false;	(removed)	FAIL line 50: p->Data[0x14] == 0 && p->Data[0x15] == 0 && p-
+00793c00	row	, PThing()\n{\n	{\n    m_value = 0;\n	FAIL line 51: OnlyChanged(8, 0x10, 0x14, 0x1f)
+00797890	row	m_flag15 = false;	m_flag15 = true;	FAIL line 50: p->Data[0x14] == 0 && p->Data[0x15] == 0 && p-
+00797890	row	m_flag16 = false;	(removed)	FAIL line 50: p->Data[0x14] == 0 && p->Data[0x15] == 0 && p-
+00797890	row	, PThing()\n{\n	{\n    m_value = 0;\n	FAIL line 51: OnlyChanged(8, 0x10, 0x14, 0x1f)
+0079f910	row	_pad[0x88]	_pad[0x8c]	FAIL line 48: ItemAt(0x88) == &thing
+0079f910	row	m_target.SetPItem(pointer.GetPItem());	m_target.SetPItem(thing);	FAIL line 47: strcmp(g_log, "CSGSD") == 0 && g_live == 0
+0079f910	row	pointer.SetPItem(thing);\n	(removed)	FAIL line 47: strcmp(g_log, "CSGSD") == 0 && g_live == 0
+007a4350	row	PTarget = target;	PTarget = 0;	FAIL line 48: ItemAt(0x21) == &thing && g_object[0x20] == 1
+007a4350	row	IsZTargetting = isZTargetting;	IsZTargetting = true;	FAIL line 52: strcmp(g_log, "CSGSD") == 0 && ItemAt(0x21) ==
+007a4350	row	IsZTargetting = isZTargetting;	(removed)	FAIL line 48: ItemAt(0x21) == &thing && g_object[0x20] == 1
+007a7150	row	PTarget = target;	PTarget = 0;	FAIL line 48: ItemAt(0xc) == &thing && g_object[0x88] == 1
+007a7150	row	IsZTargetting = isZTargetting;	IsZTargetting = true;	FAIL line 52: strcmp(g_log, "CSGSD") == 0 && ItemAt(0xc) == 
+007a7150	row	IsZTargetting = isZTargetting;	(removed)	FAIL line 48: ItemAt(0xc) == &thing && g_object[0x88] == 1
+007a9ab0	row	PTarget = target;	PTarget = 0;	FAIL line 48: ItemAt(0xc) == &thing && g_object[0x9d] == 1
+007a9ab0	row	IsZTargetting = isZTargetting;	IsZTargetting = true;	FAIL line 52: strcmp(g_log, "CSGSD") == 0 && ItemAt(0xc) == 
+007a9ab0	row	IsZTargetting = isZTargetting;	(removed)	FAIL line 48: ItemAt(0xc) == &thing && g_object[0x9d] == 1
+007c76d0	row	TurncoatOriginator = originator;	TurncoatOriginator = 0;	FAIL line 48: ItemAt(0x24) == &thing
+007c76d0	row	TurncoatOriginator = originator;	if (originator) TurncoatOriginator = originator;	FAIL line 52: strcmp(g_log, "CSGSD") == 0 && ItemAt(0x24) ==
+007f0810	row	if (IS_THING_ALIVE(PObstruction))	if (PObstruction.Get())	FAIL line 56: strcmp(g_log, "GGGKCSGSD") == 0
+007f0810	row	PObstruction->Kill(true);	PObstruction->Kill(false);	FAIL line 55: g_kills == 1 && g_killed == g_thing && g_force
+007f0810	row	QueuedStrikeTick = 0;	QueuedStrikeTick = 1;	FAIL line 55: g_kills == 1 && g_killed == g_thing && g_force
+007f0810	row	PObstruction = 0;	(removed)	FAIL line 55: g_kills == 1 && g_killed == g_thing && g_force
+007f3b10	row	_pad[0xc]	_pad[0x10]	FAIL line 48: ItemAt(0xc) == &thing
+007f3b10	row	m_target.SetPItem(pointer.GetPItem());	m_target.SetPItem(thing);	FAIL line 47: strcmp(g_log, "CSGSD") == 0 && g_live == 0
+007f3b10	row	pointer.SetPItem(thing);\n	(removed)	FAIL line 47: strcmp(g_log, "CSGSD") == 0 && g_live == 0
+007f3b60	row	_pad[0x14]	_pad[0x18]	FAIL line 48: ItemAt(0x14) == &thing
+007f3b60	row	m_target.SetPItem(pointer.GetPItem());	m_target.SetPItem(thing);	FAIL line 47: strcmp(g_log, "CSGSD") == 0 && g_live == 0
+007f3b60	row	pointer.SetPItem(thing);\n	(removed)	FAIL line 47: strcmp(g_log, "CSGSD") == 0 && g_live == 0
+007f5890	row	if (ParentThing != thing)	if (ParentThing == thing)	FAIL line 47: strcmp(g_log, "CSGSD") == 0 && g_live == 0
+007f5890	row	if (ParentThing != thing)	(removed)	FAIL line 55: g_log[0] == 0 && ItemAt(0x15) == &old && OnlyC
+007fbe50	row	<= PKrakenDef->TicksBetweenBeamExplosions	< PKrakenDef->TicksBetweenBeamExplosions	FAIL line 186: DID("", 470)
+007fbe50	row	if (Mode == 4)	if (Mode != 4)	FAIL line 177: DID(LOW "owner immune; strike; " LOWLINE "eff
+007fbe50	row	orientation.GetUp() * -1.0f	orientation.GetUp() * 1.0f	FAIL line 177: DID(LOW "owner immune; strike; " LOWLINE "eff
+007fbe50	row	start = PBeamWeaponEffect->GetPos();\n	(removed)	FAIL line 181: DID("definition KRAKEN_BEAM_EXPLOSION; explos
+007fbe50	row	range + PKrakenDef->BeamExplosionRadius	range	FAIL line 177: DID(LOW "owner immune; strike; " LOWLINE "eff
+007fbe50	row	g_LastBeamExplosionFrame = now;\n	(removed)	FAIL line 177: DID(LOW "owner immune; strike; " LOWLINE "eff
+007fbe50	row	TEST_ALL, false	TEST_ALL, true	FAIL line 177: DID(LOW "owner immune; strike; " LOWLINE "eff
+007fbe50	row	Create(effectType, hitPos, false)	Create(effectType, hitNormal, false)	FAIL line 177: DID(LOW "owner immune; strike; " LOWLINE "eff
+007fbe50	row	if (!IS_THING_ALIVE(PBeamWeaponEffect))	if (!PBeamWeaponEffect.Get())	FAIL line 189: DID("", 469)
+007fbe50	row	if (!cameras	if (cameras	FAIL line 177: DID(LOW "owner immune; strike; " LOWLINE "eff
+007fcd00	row	_pad[0x10]	_pad[0x14]	FAIL line 48: ItemAt(0x10) == &thing
+007fcd00	row	m_target.SetPItem(pointer.GetPItem());	m_target.SetPItem(thing);	FAIL line 47: strcmp(g_log, "CSGSD") == 0 && g_live == 0
+007fcd00	row	pointer.SetPItem(thing);\n	(removed)	FAIL line 47: strcmp(g_log, "CSGSD") == 0 && g_live == 0
+00802650	row	LockedOntoEnemy = false;	LockedOntoEnemy = true;	FAIL line 46: ItemAt(0xe4) == 0 && g_object[0xf4] == 0
+00802650	row	PTargetLockedThing = 0;	(removed)	FAIL line 45: strcmp(g_log, "CSGSD") == 0 && g_live == 0
+00802650	row	LockedOntoEnemy = false;	(removed)	FAIL line 46: ItemAt(0xe4) == 0 && g_object[0xf4] == 0
+0080dec0	engine/CIntelligentPointer.h	CIntelligentPointer(const CIntelligentPointer& other) { SetPItem(other.GetPItem()); }\n#endif\n#endif\n#endif	CIntelligentPointer(const CIntelligentPointer& other) { SetPItem(0); other.GetPItem(); }\n#endif\n#endif\n#endif	FAIL line 39: made == g_room + 8 && strcmp(g_log, "CGS") == 
+0080dec0	engine/CIntelligentPointer.h	CIntelligentPointer(const CIntelligentPointer& other) { SetPItem(other.GetPItem()); }\n#endif\n#endif\n#endif	CIntelligentPointer(const CIntelligentPointer& other) { SetPItem(GetPItem()); }\n#endif\n#endif\n#endif	FAIL line 40: (void*)value->Item == &g_thing && *(void**)val
+0080dec0	engine/CIntelligentPointer.h	CIntelligentPointer(const CIntelligentPointer& other) { SetPItem(other.GetPItem()); }\n#endif\n#endif\n#endif	CIntelligentPointer(const CIntelligentPointer& other) { other.GetPItem(); }\n#endif\n#endif\n#endif	FAIL line 39: made == g_room + 8 && strcmp(g_log, "CGS") == 
+0080dec0	engine/CIsFirstElementEqualTo.h	CIsFirstElementEqualTo(const CIntelligentPointer<CThing>& value) : Value(value) { }	CIsFirstElementEqualTo(const CIntelligentPointer<CThing>& value) : Value(value) { } CIsFirstElementEqualTo(const CIsFirstElementEqualTo& other) : Value(other.Value) { Value.SetPItem(0); }	FAIL line 39: made == g_room + 8 && strcmp(g_log, "CGS") == 
+0080def0	stlport/fable_containers.h	pair(const _T1& a,const _T2& b):first(a),second(b) { }\n	pair(const _T1& a,const _T2& b):first(a),second(b+1) { }\n	FAIL line 55: ItemAt(8) == &thing && *(void**)(g_object + 8)
+0080df20	stlport/fable_containers.h	pair(const _T1& a,const _T2& b):first(a),second(b) { }\n	pair(const _T1& a,const _T2& b):first(a),second(b+1) { }\n	FAIL line 55: ItemAt(8) == &thing && *(void**)(g_object + 8)
+0080e1a0	engine/CIntelligentPointer.h	CIntelligentPointer(const CIntelligentPointer& other) { SetPItem(other.GetPItem()); }\n#endif\n#endif\n#endif	CIntelligentPointer(const CIntelligentPointer& other) { SetPItem(0); other.GetPItem(); }\n#endif\n#endif\n#endif	FAIL line 40: made == g_room + 8 && strcmp(g_log, "CGS") == 
+0080e1a0	engine/CIntelligentPointer.h	CIntelligentPointer(const CIntelligentPointer& other) { SetPItem(other.GetPItem()); }\n#endif\n#endif\n#endif	CIntelligentPointer(const CIntelligentPointer& other) { SetPItem(GetPItem()); }\n#endif\n#endif\n#endif	FAIL line 41: (void*)value->Item == &g_thing && *(void**)val
+0080e1a0	engine/CIntelligentPointer.h	CIntelligentPointer(const CIntelligentPointer& other) { SetPItem(other.GetPItem()); }\n#endif\n#endif\n#endif	CIntelligentPointer(const CIntelligentPointer& other) { other.GetPItem(); }\n#endif\n#endif\n#endif	FAIL line 40: made == g_room + 8 && strcmp(g_log, "CGS") == 
+0080e1a0	engine/CIsFirstElementEqualTo.h	Value(value) { }	Value(value) { Value.SetPItem(0); }	FAIL line 40: made == g_room + 8 && strcmp(g_log, "CGS") == 
+0080e200	stlport/fable_containers.h	pair(const _T1& a,const _T2& b):first(a),second(b) { }\n	pair(const _T1& a,const _T2& b):first(a),second(b+1) { }\n	FAIL line 57: ItemAt(8) == &thing && *(void**)(g_object + 8)
+0084b1c0	row	_pad[0xa8]	_pad[0xac]	FAIL line 48: ItemAt(0xa8) == &thing
+0084b1c0	row	m_target.SetPItem(pointer.GetPItem());	m_target.SetPItem(thing);	FAIL line 47: strcmp(g_log, "CSGSD") == 0 && g_live == 0
+0084b1c0	row	pointer.SetPItem(thing);\n	(removed)	FAIL line 47: strcmp(g_log, "CSGSD") == 0 && g_live == 0
+00883180	row	Flag(false)	Flag(true)	FAIL line 47: *(void**)p->Data != base && ItemAt(8) == 0 && 
+00883180	row	: Thing(0)\n	: Thing()\n	FAIL line 46: (void*)p == g_object + 8 && strcmp(g_log, "CS"
+008abc90	row	_pad[0xec]	_pad[0xf0]	FAIL line 48: ItemAt(0xec) == &thing
+008abc90	row	m_target.SetPItem(pointer.GetPItem());	m_target.SetPItem(thing);	FAIL line 47: strcmp(g_log, "CSGSD") == 0 && g_live == 0
+008abc90	row	pointer.SetPItem(thing);\n	(removed)	FAIL line 47: strcmp(g_log, "CSGSD") == 0 && g_live == 0
+008b8d30	row	(effect_id, PCreature->GetPos(), false)	(effect_id + 1, PCreature->GetPos(), false)	FAIL line 133: strcmp(g_words, "animation ST_DIE; create 123
+008b8d30	row	CCombatActionBase::Initialise();\n	(removed)	FAIL line 133: strcmp(g_words, "animation ST_DIE; create 123
+008b8d30	row	ptc_targeted->SetTargetable(false)	ptc_targeted->SetTargetable(true)	FAIL line 151: targeted[i] == (i == 0x10 ? 0 : 0x5a)
+008b8d30	row	"SCREAMER_DEATH"	"SCREAMER_DEAT"	FAIL line 133: strcmp(g_words, "animation ST_DIE; create 123
+008b8d30	row	if (IS_THING_ALIVE(PDieEffect))	if (PDieEffect.Get())	FAIL line 138: strcmp(g_words, "animation ST_DIE; create 123
+008b8d30	row	"DUMMY_CENTRE"	"DUMMY_CENTR"	FAIL line 133: strcmp(g_words, "animation ST_DIE; create 123
+008b8d30	row	if (PCreature->GetTC(&ptc_targeted))\n        ptc_targeted->SetTargetable(false);\n	(removed)	FAIL line 151: targeted[i] == (i == 0x10 ? 0 : 0x5a)
+008b97e0	row	GetType() == 1	GetType() != 1	FAIL line 91: strcmp(g_words, "add CTCHealLife; cast 7; heal
+008b97e0	row	ptc_heal_life->SetAICast(Level);	ptc_heal_life->SetAICast(1);	FAIL line 91: strcmp(g_words, "add CTCHealLife; cast 7; heal
+008b97e0	row	if (IS_THING_ALIVE(item_removed))	if (true)	FAIL line 95: strcmp(g_words, "add CTCHealLife; heal; ") == 
+008b97e0	row	"CTCHealLife", true	"CTCHealLife", false	FAIL line 91: strcmp(g_words, "add CTCHealLife; cast 7; heal
+008b97e0	row	ptc_heal_life->SetPItemRemoved(item_removed);	ptc_heal_life->SetPItemRemoved(CIntelligentPointer<CThing>());	FAIL line 92: ItemAt(g_tc, 0x1c) == &g_item && OnlyChanged(0
+008b9970	row	GetType() == 1	GetType() != 1	FAIL line 92: strcmp(g_words, "base; add CTCGhostSword; cast
+008b9970	row	IS_THING_ALIVE(item_removed)	item_removed.Get()	FAIL line 97: ItemAt(g_tc, 0x40) == &g_old && OnlyChanged(0,
+008b9970	row	CCombatActionBase::Initialise();\n	(removed)	FAIL line 92: strcmp(g_words, "base; add CTCGhostSword; cast
+008b9970	row	"CTCGhostSword", true	"CTCGhostSword", false	FAIL line 92: strcmp(g_words, "base; add CTCGhostSword; cast
+008b9b00	row	GetType() == 1	GetType() != 1	FAIL line 91: ItemAt(g_tc, 0x2c) == &g_item && AT(long, g_tc
+008b9b00	row	IS_THING_ALIVE(item_removed)	item_removed.Get()	FAIL line 95: ItemAt(g_tc, 0x2c) == &g_old && OnlyChanged(0,
+008b9b00	row	CCombatActionBase::Initialise();\n	(removed)	FAIL line 90: strcmp(g_words, "base; add CTCSummonSpell; ") 
+008b9b00	row	SetAICasting(LevelToCast)	SetAICasting(LevelToCast + 1)	FAIL line 91: ItemAt(g_tc, 0x2c) == &g_item && AT(long, g_tc
+008ba220	row	GetType() == 1	GetType() != 1	FAIL line 92: g_tc[0xc] == 1 && AT(long, g_tc, 0x14) == 7 &&
+008ba220	row	IS_THING_ALIVE(item_removed)	item_removed.Get()	FAIL line 96: g_tc[0xc] == 1 && ItemAt(g_tc, 0x18) == &g_old
+008ba220	row	SetEnflameActionInitialised(true)	SetEnflameActionInitialised(false)	FAIL line 92: g_tc[0xc] == 1 && AT(long, g_tc, 0x14) == 7 &&
+008ba220	row	SetPTarget(target, IsZTargetting)	SetPTarget(target, true)	FAIL line 95: strcmp(g_words, "base; aim; ") == 0 && g_live 
+008ba220	row	if (!PCreature->GetTC(&ptc_will_enflame))	PCreature->GetTC(&ptc_will_enflame);	FAIL line 95: strcmp(g_words, "base; aim; ") == 0 && g_live 
+008ba3c0	row	if (IS_THING_ALIVE(item)) {	if (item.Get()) {	FAIL line 156: DID("base; cancel; ")
+008ba3c0	row	if (!carrying->IsCarryingThing(*thing))	if (carrying->IsCarryingThing(*thing))	FAIL line 147: DID("base; remove held; returned; put item 6;
+008ba3c0	row	thing->HasTC(TCI_WEAPON)	thing->HasTC(TCI_INVENTORY_ITEM)	FAIL line 147: DID("base; remove held; returned; put item 6;
+008ba3c0	row	if (carrying->IsCarryingThing(*item))\n            carrying->RemoveThing(*item);\n	(removed)	FAIL line 145: DID("base; remove item; put item 6; sheathed;
+008ba3c0	row	carryDef->ActiveCarrySlot, true	carryDef->ActiveCarrySlot, false	FAIL line 143: DID("base; put item 6; sheathed; no flourish;
+008ba3c0	row	SetMeleeFlourishValid(false)	SetMeleeFlourishValid(true)	FAIL line 143: DID("base; put item 6; sheathed; no flourish;
+008ba3c0	row	if (!enflame->HasSpellBeenReleased())	if (enflame->HasSpellBeenReleased())	FAIL line 143: DID("base; put item 6; sheathed; no flourish;
+008ba3c0	row	if (PCreature->GetPlayer().IsMainPlayer())	if (!PCreature->GetPlayer().IsMainPlayer())	FAIL line 143: DID("base; put item 6; sheathed; no flourish;
+008ba3c0	row	modes->RefreshCurrentMode();	(removed)	FAIL line 143: DID("base; put item 6; sheathed; no flourish;
+008ba3c0	row	RemoveThingFromPrimarySlot(false)	RemoveThingFromPrimarySlot(true)	FAIL line 153: DID("base; remove held; empty; put item 6; sh
+008ba3c0	row	CCombatActionBase::FinishAction();	(removed)	FAIL line 143: DID("base; put item 6; sheathed; no flourish;
+008ba7f0	row	GetType() == 1	GetType() != 1	FAIL line 95: strcmp(g_words, "add CTCDrainLife; targeted; c
+008ba7f0	row	IS_THING_ALIVE(item_removed)	item_removed.Get()	FAIL line 98: strcmp(g_words, "add CTCDrainLife; targeted; "
+008ba7f0	row	if (IS_THING_ALIVE(PTarget))	if (PTarget.Get())	FAIL line 102: g_words[0] == 0
+008ba7f0	row	SetAICast(Level, DrainDefIndex)	SetAICast(DrainDefIndex, Level)	FAIL line 95: strcmp(g_words, "add CTCDrainLife; targeted; c
+008ba7f0	row	ptc_targeting->SetPTargetedThing(PTarget.Get());	ptc_targeting->SetPTargetedThing(PItemRemoved.Get());	FAIL line 95: strcmp(g_words, "add CTCDrainLife; targeted; c
+008c8380	row	(effect_id, PCreature->GetPos(), false)	(effect_id + 1, PCreature->GetPos(), false)	FAIL line 147: strcmp(g_words, "animation BK_STUCK; create 1
+008c8380	row	CCombatActionBase::Initialise();\n	(removed)	FAIL line 147: strcmp(g_words, "animation BK_STUCK; create 1
+008c8380	row	if (!IS_THING_ALIVE(PStuckEffect))	if (!PStuckEffect.Get())	FAIL line 150: strcmp(g_words, "animation BK_STUCK; create 1
+008c8380	row	if (!IS_THING_ALIVE(PStuckEffect))	if (true)	FAIL line 162: strcmp(g_words, "animation BK_STUCK; base; ")
+008c8380	row	"STUCKLOOP"	"STUCKLOO"	FAIL line 147: strcmp(g_words, "animation BK_STUCK; create 1
+008c8380	row	*PCreature, 42,	*PCreature, 41,	FAIL line 147: strcmp(g_words, "animation BK_STUCK; create 1
+008c87a0	row	(effect_id, PCreature->GetPos(), false)	(effect_id + 1, PCreature->GetPos(), false)	FAIL line 133: strcmp(g_words, "animation STUCK_GET_HIT; cre
+008c87a0	row	CCombatActionBase::Initialise();\n	(removed)	FAIL line 133: strcmp(g_words, "animation STUCK_GET_HIT; cre
+008c87a0	row	"STUCKLOOP"	"STUCKLOO"	FAIL line 133: strcmp(g_words, "animation STUCK_GET_HIT; cre
+008c87a0	row	if (IS_THING_ALIVE(PStuckEffect))	if (PStuckEffect.Get())	FAIL line 138: strcmp(g_words, "animation STUCK_GET_HIT; cre
+008c87a0	row	*PCreature, 42,	*PCreature, 41,	FAIL line 133: strcmp(g_words, "animation STUCK_GET_HIT; cre
+008c87a0	row	PStuckEffect = CTCDParticleEmitter	CTCDParticleEmitter	FAIL line 133: strcmp(g_words, "animation STUCK_GET_HIT; cre
+008cd5a0	row	GetType() == 1	GetType() != 1	FAIL line 101: AT(float, g_tc, 0x3c) == 7.5f && AT(long, g_t
+008cd5a0	row	IS_THING_ALIVE(item_removed)	item_removed.Get()	FAIL line 104: ItemAt(g_tc, 0x44) == &g_old && OnlyChanged(0
+008cd5a0	row	if (Override)	if (!Override)	FAIL line 99: strcmp(g_words, "animation ST_BATTLE_CHARGE_CA
+008cd5a0	row	C3DVector(0.0f, 0.0f, 1.0f), Dir	Dir, C3DVector(0.0f, 0.0f, 1.0f)	FAIL line 100: g_set[0] == 0.0f && g_set[1] == 0.0f && g_set
+008cd5a0	row	SetDistanceToDash(Distance)	SetDistanceToDash(0.0f)	FAIL line 101: AT(float, g_tc, 0x3c) == 7.5f && AT(long, g_t
+008cd730	row	if (!PCreature->HasTC(TCI_BULLET_TIME))	if (true)	FAIL line 96: strcmp(g_words, "base; ") == 0 && ItemAt(g_tc,
+008cd730	row	IS_THING_ALIVE(item_removed)	item_removed.Get()	FAIL line 92: strcmp(g_words, "base; add CTCBulletTime; ") =
+008cd730	row	TCI_BULLET_TIME	TCI_WILL_ENFLAME	FAIL line 96: strcmp(g_words, "base; ") == 0 && ItemAt(g_tc,
+008ceb50	engine/CTCBulletTime.h	CIntelligentPointer<CThing> item) { PItemRemoved = item; }	CIntelligentPointer<CThing> item) { }	FAIL line 52: Stored() == &g_item && OnlyItemChanged() && g_
+008ceb50	engine/CTCBulletTime.h	CIntelligentPointer<CThing> item) { PItemRemoved = item; }	CIntelligentPointer<CThing> item) { HitCreatureBlur = item; }	FAIL line 52: Stored() == &g_item && OnlyItemChanged() && g_
+008ceb50	engine/CTCBulletTime.h	CIntelligentPointer<CThing> item) { PItemRemoved = item; }	CIntelligentPointer<CThing> item) { if (item.GetPItem()) PItemRemoved = item; }	FAIL line 52: Stored() == &g_item && OnlyItemChanged() && g_
+008cffe0	row	Name = PThing->GetScriptName();	Name = PThing->GetScriptData();	FAIL line 76: strcmp(g_words, "= name; = data; angle; ") == 
+008cffe0	row	!HomePos.IsNonZero()	HomePos.IsNonZero()	FAIL line 78: Is3(g_script, 0x28, 1.0f, 2.0f, 3.0f) && Is3(g
+008cffe0	row	GetType() == 1	GetType() != 1	FAIL line 78: Is3(g_script, 0x28, 1.0f, 2.0f, 3.0f) && Is3(g
+008cffe0	row	if (PThing->GetPhysicsTC()) {	if (PThing->GetPhysicsTC() && PThing->GetType() == 1) {	FAIL line 81: Is3(g_script, 0x34, 0.0f, 0.0f, 0.0f) && Is3(g
+008cffe0	row	Pos = PThing->GetPhysicsTC()->GetPosition();	HomePos = PThing->GetPhysicsTC()->GetPosition();	FAIL line 78: Is3(g_script, 0x28, 1.0f, 2.0f, 3.0f) && Is3(g
+008cffe0	row	ThingUID = PThing->GetUniqueID();	(removed)	FAIL line 76: strcmp(g_words, "= name; = data; angle; ") == 
+008f5060	row	mouth_pos.Z = PCreature->GetPos().Z;	(removed)	FAIL line 130: strcmp(g_words, "obstruction 10 20 3 to owner
+008f5060	row	if (obstruction) {	if (obstruction && !obstruction) {	FAIL line 130: strcmp(g_words, "obstruction 10 20 3 to owner
+008f5060	row	push_back(PCreature.Get())	push_back(obstruction)	FAIL line 130: strcmp(g_words, "obstruction 10 20 3 to owner
+008f5060	row	GetFacingVector() * 2.5f;	GetFacingVector() * 2.0f;	FAIL line 130: strcmp(g_words, "obstruction 10 20 3 to owner
+008f5060	row	if (explosion) {	if (!explosion) {	FAIL line 130: strcmp(g_words, "obstruction 10 20 3 to owner
+008f5060	row	SetThingAsImmune(*PCreature)	SetThingAsImmune(*explosion)	FAIL line 130: strcmp(g_words, "obstruction 10 20 3 to owner
+008f5060	row	"THING_EXPLOSION_JACK_DRAGON_BITE"	"THING_EXPLOSION_JACK_DRAGON_BIT"	FAIL line 130: strcmp(g_words, "obstruction 10 20 3 to owner
+008f5060	row	SetLifeTimeSeconds(1.5f)	SetLifeTimeSeconds(3.0f)	FAIL line 130: strcmp(g_words, "obstruction 10 20 3 to owner
+008f5220	row	mouth_pos.Z = PCreature->GetPos().Z;	(removed)	FAIL line 130: strcmp(g_words, "obstruction 10.75 18.5 3.375
+008f5220	row	if (obstruction) {	if (obstruction && !obstruction) {	FAIL line 130: strcmp(g_words, "obstruction 10.75 18.5 3.375
+008f5220	row	push_back(PCreature.Get())	push_back(obstruction)	FAIL line 130: strcmp(g_words, "obstruction 10.75 18.5 3.375
+008f5220	row	GetFacingVector() * 2.5f;	GetFacingVector() * 2.0f;	FAIL line 130: strcmp(g_words, "obstruction 10.75 18.5 3.375
+008f5220	row	if (explosion) {	if (!explosion) {	FAIL line 130: strcmp(g_words, "obstruction 10.75 18.5 3.375
+008f5220	row	SetThingAsImmune(*PCreature)	SetThingAsImmune(*explosion)	FAIL line 130: strcmp(g_words, "obstruction 10.75 18.5 3.375
+008f5220	row	"THING_EXPLOSION_JACK_DRAGON_BITE"	"THING_EXPLOSION_JACK_DRAGON_BIT"	FAIL line 130: strcmp(g_words, "obstruction 10.75 18.5 3.375
+008f5220	row	mouth_pos += offset;\n	(removed)	FAIL line 130: strcmp(g_words, "obstruction 10.75 18.5 3.375
+008f5490	row	mouth_pos.Z = PCreature->GetPos().Z;	(removed)	FAIL line 110: strcmp(g_words, "obstruction 11 18 3.5 to own
+008f5490	row	if (obstruction) {	if (obstruction && !obstruction) {	FAIL line 110: strcmp(g_words, "obstruction 11 18 3.5 to own
+008f5490	row	push_back(PCreature.Get())	push_back(obstruction)	FAIL line 110: strcmp(g_words, "obstruction 11 18 3.5 to own
+008f5490	row	GetFacingVector() * 2.0f	GetFacingVector() * 1.0f	FAIL line 110: strcmp(g_words, "obstruction 11 18 3.5 to own
+008f5490	row	SetLifeTimeSeconds(3.0f)	SetLifeTimeSeconds(1.5f)	FAIL line 110: strcmp(g_words, "obstruction 11 18 3.5 to own
+00911630	row	if (target.Get()) {	if (true) {	FAIL line 60: Run(0, 2, 2, false, "LCSGD", false)
+00911630	row	target, 0x11, 0.0027777f	target, 0x10, 0.0027777f	FAIL line 63: Run(g_sound, result, 2, true, "LCSGCGSADD", fa
+00911630	row	AIAction_LookAtThing(ACTION_REPEAT_UNTIL_FINISHED	AIAction_LookAtThing(ACTION_REPEAT_CALLBACK	FAIL line 63: Run(g_sound, result, 2, true, "LCSGCGSADD", fa
+00911630	row	target, 2.0f, arrived	target, 3.0f, arrived	FAIL line 64: Run(g_sound, 2, result, true, result == 2 ? "L
+00911630	row	AI_MOVEMENT_WALKING, true, false, true, true	AI_MOVEMENT_WALKING, true, true, true, true	FAIL line 64: Run(g_sound, 2, result, true, result == 2 ? "L
+00911630	row	bool arrived = false;	bool arrived = true;	FAIL line 64: Run(g_sound, 2, result, true, result == 2 ? "L
+00911630	row	Terminate();	(void)0;	FAIL line 64: Run(g_sound, 2, result, true, result == 2 ? "L
+00911630	row	GetCreature().PeekPLoudestDetectableSound()	(GetCreature().PeekPLoudestDetectableSound(), (const CThingGameObject*)0)	FAIL line 63: Run(g_sound, result, 2, true, "LCSGCGSADD", fa
+00921630	row	scratchpad->ScriptingStateGroup == ESSG_WALK_TO_RANDOM ||	(removed)	FAIL line 82: Run(8, true) && strcmp(g_words, "search MARKER
+00921630	row	if (found)	if (!found)	FAIL line 82: Run(8, true) && strcmp(g_words, "search MARKER
+00921630	row	ESSG_WALK_TO_NEAREST_DIFFERENT)	ESSG_WALK_TO_RANDOM)	FAIL line 83: Run(9, true) && strcmp(g_words, "search MARKER
+00941210	row	ActivationFrequency < 2.5f	ActivationFrequency <= 2.5f	FAIL line 100: !Run(true, 125, 200, true) && Often() == 2.5f
+00941210	row	ActivationFrequency > 3.0f	ActivationFrequency >= 3.0f	FAIL line 98: Run(false, 150, 200, true) && Often() == 3.0f 
+00941210	row	HopscotchRadius = mesh->BoundingCircleRadius;	HopscotchRadius = mesh->BoundingRadius;	FAIL line 96: ItemAt(g_group, 0x14) == &g_board && AT(float,
+00941210	row	PHopscotchBoard->GetPos() + mesh->ToCentre	PHopscotchBoard->GetPos()	FAIL line 96: ItemAt(g_group, 0x14) == &g_board && AT(float,
+00941210	row	if (CWorld::GetFrame() > CreationFrame) {	if (CWorld::GetFrame() >= CreationFrame) {	FAIL line 102: !Run(true, 1, 100, true) && Often() == 77.0f 
+00941210	row	thing.HasProperty(0x8000) &&	(removed)	FAIL line 95: Run(false, 125, 200, true) && strcmp(g_words, 
+00941210	row	&& thing.HasTC(CTCSingleUserActionPoints::StatGetInterfaceType())	(removed)	FAIL line 95: Run(false, 125, 200, true) && strcmp(g_words, 
+00941210	row	CThingCompare_Nearest(GetCreature().PeekPos())	CThingCompare_Nearest(C3DVector(-10.0f, 20.0f, 30.0f))	FAIL line 95: Run(false, 125, 200, true) && strcmp(g_words, 
+00954690	row	if (enemy && !enemy->IsDead())	if (enemy)	FAIL line 74: !Run(true, &g_enemy, true) && OnlyChanged(0, 0
+00954690	row	if (GetCreature().HasTC(TCI_PHYSICAL_SHIELD_SPELL))	if (true)	FAIL line 76: !Run(false, &g_enemy, false) && OnlyChanged(0,
+00954690	row	PTargetThing = CIntelligentPointer<CThing>(enemy);	(removed)	FAIL line 73: Run(true, &g_enemy, false) && ItemAt(g_group, 
+0095d3a0	row	if (IS_THING_ALIVE(PFirePoint))	if (PFirePoint.Get())	FAIL line 81: strcmp(g_words, "mode off 25; ") == 0 && ItemA
+0095d3a0	row	PFirePoint = CIntelligentPointer<CThing>(0);	(removed)	FAIL line 79: strcmp(g_words, "point free; out of combat; mo
+0095d3a0	row	if (creature && !creature->IsDead())	if (creature)	FAIL line 83: strcmp(g_words, "point free; ") == 0 && ItemAt
+0095d3a0	row	if (GetCreature().IsInMeleeAsAttacker())	if (!GetCreature().IsInMeleeAsAttacker())	FAIL line 79: strcmp(g_words, "point free; out of combat; mo
+0095d3a0	row	RemoveMode(0x19)	RemoveMode(0x18)	FAIL line 79: strcmp(g_words, "point free; out of combat; mo
+00965320	row	if (!NeedsCleanup) {	if (true) {	FAIL line 92: !Run(&g_point, false, &g_item, false, true, tr
+00965320	row	ActionPointIndex = -1;	ActionPointIndex = 0;	FAIL line 85: Run(&g_point, false, &g_item, false, false, tr
+00965320	row	if (IS_THING_ALIVE(PTargetPoint)) {	if (PTargetPoint.Get()) {	FAIL line 90: !Run(&g_point, true, &g_item, false, false, tr
+00965320	row	return IS_THING_ALIVE(PStealableItem) &&	return PStealableItem.Get() &&	FAIL line 88: !Run(&g_point, false, &g_item, true, false, tr
+00965320	row	PStealableItem = 0;	(removed)	FAIL line 85: Run(&g_point, false, &g_item, false, false, tr
+00965320	row	location->RadiusToBeWithin	0.0f	FAIL line 85: Run(&g_point, false, &g_item, false, false, tr
+0096c2e0	row	target->GetType() != 2	target->GetType() != 1	FAIL line 128: Run(&g_enemy, 2, true, 3, 0, true) && strcmp(
+0096c2e0	row	++HitCount == def	HitCount++ == def	FAIL line 128: Run(&g_enemy, 2, true, 3, 0, true) && strcmp(
+0096c2e0	row	PArenaCentre = CIntelligentPointer<CThing>(arena);	(removed)	FAIL line 129: ItemAt(g_group, 0x14) == &g_things[4] && Item
+0096c2e0	row	PTargetThing = enemy;	(removed)	FAIL line 129: ItemAt(g_group, 0x14) == &g_things[4] && Item
+0096c2e0	row	> def->NumMissesBeforeStormAttack	>= def->NumMissesBeforeStormAttack	FAIL line 130: !Run(&g_enemy, 2, true, 1, 6, false) && strcm
+0096c2e0	row	name("ThunderArenaCentre"	name("ThunderArena"	FAIL line 128: Run(&g_enemy, 2, true, 3, 0, true) && strcmp(
+0096f770	row	GetSquaredMagnitude2D() > GFSqr(range)	GetSquaredMagnitude2D() >= GFSqr(range)	FAIL line 124: !Run(10.0f, 500, 0) && OnlyChanged(0, 0) && g
+0096f770	row	(enemy->GetPos() - GetCreature().GetPos()).GetSquaredMagnitude2D()	(enemy->GetPos() - GetCreature().GetPos()).GetSquaredMagnitude()	FAIL line 124: !Run(10.0f, 500, 0) && OnlyChanged(0, 0) && g
+0096f770	row	GetCreature().GetPos() + C3DVector(0.0f, 0.0f, 2.0f)	GetCreature().GetPos() + C3DVector(0.0f, 0.0f, 1.0f)	FAIL line 122: Run(10.5f, 900, 0) && Taken() && strcmp(g_wor
+0096f770	row	if (percent < randomUseChance) {	if (percent > randomUseChance) {	FAIL line 128: !Run(10.0f, 499, 4601) && Waits() && strcmp(g
+0096f770	row	percent < boastChance	percent < 0.0f	FAIL line 126: Run(10.0f, 499, 4201) && Taken() && strcmp(g_
+0096f770	row	CWorld::GetFrame() > NextFrameForPreemptiveUse	CWorld::GetFrame() >= NextFrameForPreemptiveUse	FAIL line 124: !Run(10.0f, 500, 0) && OnlyChanged(0, 0) && g
+0096f770	row	CMainGameComponent::GetConstantFPS() * PDef->LightningRandomChanceTestSeconds	CMainGameComponent::GetConstantFPS()	FAIL line 128: !Run(10.0f, 499, 4601) && Waits() && strcmp(g
+0096f770	row	if (IS_THING_ALIVE(enemy)) {	if (enemy) {	FAIL line 137: !SCaller::Call() && OnlyChanged(0, 0) && g_wo
+0096f770	row	CIsHitEventHitAndKnockedDownBy(GetCreature())	CIsHitEventHitAndKnockedDownBy(*enemy)	FAIL line 126: Run(10.0f, 499, 4201) && Taken() && strcmp(g_
+0096f770	engine/NEntityEvents_EventFilters.h	event->GetPHitBy()==HitBy&&event->IsKnockDown()	event->GetPHitBy()==HitBy	FAIL line 130: !Run(10.0f, 499, 4201) && Waits() && strcmp(g
+00970190	engine/NEntityEvents_EventFilters.h	event->GetPHitBy()==HitBy&&event->IsKnockDown()	event->GetPHitBy()==HitBy	FAIL line 55: Get() && Out() == &g_event[2] && Counted(6)
+00970190	engine/NEntityEvents_EventFilters.h	event->GetPHitBy()==HitBy&&event->IsKnockDown()	event->IsKnockDown()	FAIL line 54: Get() && Out() == &g_event[3] && Counted(6)
+00970190	engine/CTCEntityEvents.h	event->GetType()==E::StatGetType()&&filter(static_cast<E*>(event.Get()))	filter(static_cast<E*>(event.Get()))	FAIL line 52: Get() && Out() == &g_event[5] && g_event[5].As
+00970190	engine/CTCEntityEvents.h	event->GetType()==E::StatGetType()&&filter(static_cast<E*>(event.Get()))	event->GetType()==E::StatGetType()	FAIL line 54: Get() && Out() == &g_event[3] && Counted(6)
+00970190	engine/CTCEntityEvents.h	*out=static_cast<E*>(event.Get());\n   return true;	*out=static_cast<E*>(event.Get());	FAIL line 52: Get() && Out() == &g_event[5] && g_event[5].As
+00970190	engine/CTCEntityEvents.h	*out=static_cast<E*>(event.Get());\n   return true;	return true;	FAIL line 52: Get() && Out() == &g_event[5] && g_event[5].As
+0097b900	row	name("ScorpionArenaCentre"	name("ScorpionArena"	FAIL line 115: Run(&g_enemy, true, true) && strcmp(g_words, 
+0097b900	row	PArenaCentre = CIntelligentPointer<CThing>(arena);	(removed)	FAIL line 116: ItemAt(g_group, 0x14) == &g_things[4] && Item
+0097b900	row	PEnemy = CIntelligentPointer<CThingCreatureBase>(0);	(removed)	FAIL line 118: ItemAt(g_group, 0x14) == 0 && ItemAt(g_group,
+0097b900	row	HealthAtLastTailStrike = GetCreature().GetHealth();	(removed)	FAIL line 116: ItemAt(g_group, 0x14) == &g_things[4] && Item
+0097b900	row	*PEnemy.Get(), true	*PEnemy.Get(), false	FAIL line 115: Run(&g_enemy, true, true) && strcmp(g_words, 
+0097b900	row	IsAwareOfThing(&GetCreature(), enemy, false)	IsAwareOfThing(&GetCreature(), enemy, true)	FAIL line 115: Run(&g_enemy, true, true) && strcmp(g_words, 
