@@ -1,7 +1,7 @@
 # mkargs.py: args of the one workflow with every kit that is left, in the order of PLAN_FINAL.tsv (notes: plan, landings to wait for, joined kits, hints)
 import json,csv
-S='SCRATCH/'; done={'C_GETSUBDEF_1','C_GETSUBDEF_2','C_GETSUBDEF_3','C_NSOUND_1','C_NMIX_1','C_NTEXT_8','C_WCURE_16','C_WSCRIPT_1','C_WSCRIPT_2','C_NSTL_1','C_NSOUND_2'}
-landed={'C_GETSUBDEF_3','C_ONEFILE_2','C_GETSUBDEF_1','C_GETSUBDEF_2','C_NSOUND_1','C_NMIX_1'}
+S='SCRATCH/'; done={'C_GETSUBDEF_1','C_GETSUBDEF_2','C_GETSUBDEF_3','C_WSCRIPT_2','C_NSOUND_1','C_NMIX_1','C_NTEXT_8','C_WCURE_16','C_WSCRIPT_1','C_WSCRIPT_2','C_NSTL_1','C_NSOUND_2'}
+landed={'C_GETSUBDEF_3','C_WSCRIPT_2','C_ONEFILE_2','C_GETSUBDEF_1','C_GETSUBDEF_2','C_NSOUND_1','C_NMIX_1'}
 X={'C_NSOUND_3':'State in STATE_KITS_D4.md, folder lanes/CD2/n3; seven header texts read by the coordinator, answers and conditions in swarm/yes/C_NSOUND_3.txt; the final diff of CSoundSystemOwner.h goes to main again.',
 'C_NCURE_17':'Row 006aebf0: CRegionDef +0x70 is PreventHeroWeaponUse. 00626110 00626750 have left the kit. 0053e880 is in it. Start from the landed texts of C_GETSUBDEF_1 and _3.',
 'C_NCURE_21':'Better texts of 005bf414 and 005c30d3: lanes/CD2/lt/w/bf414.cpp, lt/v/w_a.cpp.','C_WSCRIPT_3':'005bf4ed whole on the shared headers: lanes/CD2/lt/w/t4ed.cpp.',
