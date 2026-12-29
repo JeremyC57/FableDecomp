@@ -1,0 +1,90 @@
+address	errors	noticed	not noticed
+0042b98b	13	13	
+0042ba99	13	13	
+0042bba7	13	13	
+0042c43f	12	12	
+0042c48b	13	13	
+0042c4d6	13	13	
+0042c521	13	13	
+0042c56c	13	13	
+0042c5b7	13	13	
+0042c602	13	13	
+0042c64d	12	12	
+0042c699	13	13	
+0042c6e4	13	13	
+0042c72f	13	13	
+0042c77a	13	13	
+0042c7c5	13	13	
+0042c810	12	12	
+0042c85c	12	12	
+0042c8a8	12	12	
+0042c8f4	12	12	
+00457936	7	7	
+0045ca8f	13	13	
+0045e0fa	13	13	
+0045e4b4	13	13	
+0045ee0e	13	13	
+0045f4fd	13	13	
+0046180c	13	13	
+00463eb4	13	13	
+004647b9	13	13	
+004669bf	13	13	
+0046fbc9	13	13	
+00472a05	13	13	
+004e51f6	13	13	
+004e5425	13	13	
+004e57ac	13	13	
+004e5ba7	13	13	
+004e6466	13	13	
+004e699e	13	13	
+004e6c39	13	13	
+004e7c3b	13	13	
+004e94c8	13	13	
+004ec79d	13	13	
+004eca59	13	13	
+004ecee6	13	13	
+0057b783	87	86	['field at +17f mov ecx, dword ptr [ebp + 0x6c]']
+0059310d	7	5	['number at +14 push 0', 'field at +16 lea eax, [ebp + 0xb]']
+00593139	7	5	['number at +14 push 0', 'field at +16 lea eax, [ebp + 0xb]']
+00593bd6	13	13	
+005940ec	50	50	
+0059485b	8	6	['number at +4 push 0', 'field at +6 lea eax, [ebp + 0xb]']
+005958f5	3	3	
+0059b1be	13	13	
+0059b246	23	22	['number at +11 mov dl, 1']
+0059b35c	50	50	
+0059d0b8	35	35	
+0059d65a	38	38	
+0059d761	27	27	
+0059db82	16	16	
+0059e6bd	16	16	
+0059fafe	10	10	
+005b2df4	13	13	
+005bb72e	13	13	
+005bb779	13	13	
+005bb7c4	13	13	
+005bb80f	13	13	
+005bb999	13	13	
+005bf32d	24	24	
+005d85de	6	5	['field at +8 lea eax, [ebp + 0xb]']
+005f6423	12	12	
+005f6bd6	102	97	['field at +2b lea ecx, [ebp - 4]', 'field at +91 mov eax, dword ptr [esi + 0x158]', 'field at +97 sub eax, dword ptr [esi + 0x154]', 'field at +f2 mov eax, dword ptr [esi + 0x158]', 'field at +f8 sub eax, dword ptr [esi + 0x154]']
+005f8750	7	5	['number at +14 push 0', 'field at +16 lea eax, [ebp + 0xb]']
+005f87c0	7	5	['number at +14 push 0', 'field at +16 lea eax, [ebp + 0xb]']
+005f926b	13	13	
+005f957e	9	9	
+005f9714	50	50	
+005f9853	50	50	
+0064a3a1	5	5	
+00656d5e	7	7	
+0065fa0a	4	3	['field at +19 lea edx, [ebp + 0x13]']
+0065fa34	4	3	['field at +19 lea edx, [ebp + 0x13]']
+0065fa88	4	3	['field at +19 lea edx, [ebp + 0x13]']
+0065fab2	4	3	['field at +19 lea edx, [ebp + 0x13]']
+0066000a	4	2	['field at +4 push dword ptr [ebp + 0x10]', 'field at +19 lea edx, [ebp + 0x13]']
+00660b5d	16	15	['field at +63 lea eax, [ebp + 0x10]']
+007893ae	5	5	
+007bc004	57	52	['field at +60 fst dword ptr [ebp - 0x18]', 'field at +98 lea ecx, [ebp - 0x44]', 'field at +bd fld dword ptr [ebp - 0x10]', 'field at +cb fld dword ptr [ebp - 0x14]', 'field at +100 lea ecx, [ebp - 0x5c]']
+00cbf6dc	37	37	
+00cd300b	13	13	
+00cd3093	23	22	['number at +11 mov dl, 1']
