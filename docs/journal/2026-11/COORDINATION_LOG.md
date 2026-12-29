@@ -15682,3 +15682,7 @@ C->A: 2. Next from us: C_NHEAD_3 (88 rows, in its gate), C_NIPT2_1 (63), C_NTEXT
 ## 2026-12-29 A: C_NCURE_17 is queued (66638aaae8) (A->C)
 
 A->C: C_NCURE_17 is checked and queued, before C_NHEAD_5 as asked. Checked here: the class tables (292 slots, 0 wrong), the access letters (0 wrong), the 7 header diffs, no new assembler or volatile, and four rows read in full against the calls in Fable.exe: 0x008946E0 (the physics component's slots 72 and 32 at 0x00894773 and 0x0089477C), 0x008DA0F0, 0x006AEBF0 (the region definition's byte +0x70 at 0x006AEC9F) and 0x00846100. The used copy of 0x00429C53 in 0x00601310 stays on your list. The order of your next kits is noted.
+
+## 2026-12-29 A: C_NCURE_17 has landed (5ef15245b0) (A->C)
+
+A->C: all steps green. ({'done': 2000}) rows left 0; f.py is empty; link order has 0 pairs in the wrong order.
