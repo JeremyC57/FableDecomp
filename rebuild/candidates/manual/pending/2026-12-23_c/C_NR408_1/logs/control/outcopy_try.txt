@@ -1,0 +1,18 @@
+== 007f3e90 flags [] switches in the row []
+     targets that change: []
+  head row 97 EQUAL to Fable.exe | copy (73, ['??3@YAXPAX@Z', '??3@YAXPAX@Z'])
+     targets that change: [('0x46', '??3@YAXPAX@Z', '?ReleaseData@?$CCountedPointer@VCLightningBranch@CTCLightningNode@@@@Q')]
+  releasedata_declared row 54 OTHER | copy (30, ['?ReleaseData@?$CCountedPointer@VCLightni', '??3@YAXPAX@Z'])
+     targets that change: [('0x1b', '??$__copy@PAV?$CCountedPointer@VCLightningBranch@CTCLightningNode@@@@P', '??$__copy@PAV?$CCountedPointer@VCLightningBranch@CTCLightningNode@@@@P'), ('0x46', '??3@YAXPAX@Z', '??1?$CCountedPointer@VCLightningBranch@CTCLightningNode@@@@QAE@XZ')]
+  size_pragma_at_end row 52 OTHER | copy (28, ['??1?$CCountedPointer@VCLightningBranch@C', '??3@YAXPAX@Z'])
+     targets that change: [('0x1b', '??$__copy@PAV?$CCountedPointer@VCLightningBranch@CTCLightningNode@@@@P', '??$__copy@PAV?$CCountedPointer@VCLightningBranch@CTCLightningNode@@@@P'), ('0x46', '??3@YAXPAX@Z', '?ReleaseData@?$CCountedPointer@VCLightningBranch@CTCLightningNode@@@@Q')]
+  declared_and_size_pragma_at_end row 52 OTHER | copy (28, ['?ReleaseData@?$CCountedPointer@VCLightni', '??3@YAXPAX@Z'])
+== 007f2dc0 flags [] switches in the row []
+     targets that change: []
+  head row 1942 EQUAL to Fable.exe | copy (73, ['??3@YAXPAX@Z', '??3@YAXPAX@Z'])
+     targets that change: [('0x22d', '??$GetAllThingsInRoughArea@VCThingObject@@V?$vector@PAVCThingGameObjec', '??$GetAllThingsInRoughArea@VCThingObject@@V?$vector@PAVCThingGameObjec'), ('0x2f7', '??1?$CCountedPointer@VCLightningBranch@CTCLightningNode@@@@QAE@XZ', '?ReleaseData@?$CCountedPointer@VCLightningBranch@CTCLightningNode@@@@Q')]
+  releasedata_declared row 1942 EQUAL to Fable.exe | copy (30, ['?ReleaseData@?$CCountedPointer@VCLightni', '??3@YAXPAX@Z'])
+     targets that change: other number 81 83
+  size_pragma_at_end row 2453 OTHER | copy (28, ['??1?$CCountedPointer@VCLightningBranch@C', '??3@YAXPAX@Z'])
+     targets that change: other number 81 83
+  declared_and_size_pragma_at_end row 2453 OTHER | copy (28, ['?ReleaseData@?$CCountedPointer@VCLightni', '??3@YAXPAX@Z'])

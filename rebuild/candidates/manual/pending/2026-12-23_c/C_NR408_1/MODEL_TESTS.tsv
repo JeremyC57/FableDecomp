@@ -1,0 +1,6 @@
+address	test	why
+004caa00	rebuild/tests/00/4c/CThing_ConstructFromLevelScript_004caa00_test.cpp	holds a copy
+00821a80	rebuild/tests/00/82/CMap_LoadFromFile_00821a80_test.cpp	holds a copy
+00a9d750	rebuild/tests/00/a9/C3DAnimationManager_ApplyBoneMorphScaling_00a9d750_test.cpp	holds a copy
+00ae8540	rebuild/tests/00/ae/STLvectorC3DGroup2_resize_00ae8540_test.cpp	holds a copy
+00af5380	rebuild/tests/00/af/NParticleEngineCParticleSystem_AllocateDecal_00af5380_test.cpp	holds a copy
