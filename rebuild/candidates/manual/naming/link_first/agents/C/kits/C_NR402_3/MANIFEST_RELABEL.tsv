@@ -1,0 +1,7 @@
+address	module	name	manifest_name_now	manifest_module_now
+00b50c60	CEngineWeatherRenderer	SetEffectQuality	Set	CShaderBankStateBlock
+00b9de90	CEngineInternalPrimitiveStaticMesh	InitialiseSimulation	InitialiseSimulation	_global
+00bf5ea0	CArray	push_back	push_back	std::vector<CWaterPatchMesh*>
+00bf5fe0	CArray	push_back	push_back_00bf5fe0	CArray
+00bfd290	CEngineWaterBackgroundSubPatch	TesselatePatch	TesselatePatch	_global
+0122ad60	_global	E22	_$E2	_global

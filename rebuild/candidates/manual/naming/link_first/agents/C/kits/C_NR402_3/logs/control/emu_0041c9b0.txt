@@ -1,0 +1,9 @@
+$ emu_valid.py 009f37e0.obj 0041c9b0 --name "??1CSurface@@UAE@XZ" --mut
+0041c9b0  38/11  same  87 runs  blocks home 1/1 copy 3/3    ??1CSurface@@UAE@XZ
+   mistakes found 2 of 2
+$ emu_valid.py 009f3da0.obj 0041c9b0 --name "??1CSurface@@UAE@XZ" --mut
+0041c9b0  38/11  same  87 runs  blocks home 1/1 copy 3/3    ??1CSurface@@UAE@XZ
+   mistakes found 2 of 2
+$ emu_valid.py 009f4590.obj 0041c9b0 --name "??1CSurface@@UAE@XZ" --mut
+0041c9b0  38/11  same  87 runs  blocks home 1/1 copy 3/3    ??1CSurface@@UAE@XZ
+   mistakes found 2 of 2

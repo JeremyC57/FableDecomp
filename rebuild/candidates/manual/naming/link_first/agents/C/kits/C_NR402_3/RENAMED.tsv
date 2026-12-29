@@ -1,0 +1,12 @@
+old_symbol	target
+?CShaderBankStateBlock_Set@@YIXPAUCShaderBankStateBlock@@HPAX@Z	00b50c60
+?CEngineScreenEffectColourFilter_SetEffectQuality@@YIXPAVCEngineScreenEffectColourFilter@@HPAVCEngineVideoOptionsDef@@@Z	00b5a0b0
+?AddSimulation@CEnginePrimitiveSimulationInfo@@QAEXKABUCCountedPointer@@@Z	00b82330
+?BeginDisplacementRendering@CEngineScreenEffectDisplacementRenderer_Begin@@QAE_NXZ	00b87680
+?FinishOutlineRendering@CEngineScreenEffectOutlineGlow_Finish@@QAEXXZ	00b89140
+?BeginOutlineRendering@CEngineScreenEffectOutlineGlow_Begin@@QAEXXZ	00b89a20
+?InitialiseSimulation@CEngineInternalPrimitiveStaticMesh_Methods@@QAEXPBVC3DMeshInfo@@ABVC3DMesh2@@@Z	00b9de90
+?push_back@?$vector@PAVCWaterPatchMesh@@V?$allocator@PAVCWaterPatchMesh@@@std@@@std@@QAEXABQAVCWaterPatchMesh@@@Z	00bf5ea0
+?PushBack_SRecord28_00bf5fe0@CRetailVector_SRecord28@@QAEXABUSRecord28@@@Z	00bf5fe0
+?TesselatePatch@CWaterSubPatchMethods@@QAE_NAAVCTesselationData@@@Z	00bfd290
+_$E2	0122ad60

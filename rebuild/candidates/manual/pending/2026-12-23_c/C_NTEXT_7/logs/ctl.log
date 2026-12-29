@@ -1,0 +1,76 @@
+004189c2 PASS | without the object NO EXE
+    errors 46 noticed 44 ['number at +6e push 1', 'number at +178 push 1']
+0041e6d3 PASS | without the object NO EXE
+    errors 28 noticed 27 ['field at +39b6 mov edi, dword ptr [edi + 4]']
+004ae9c0 PASS | without the object NO EXE
+    errors 0 noticed 0 
+005140a0 PASS | without the object NO EXE
+    errors 5 noticed 5 
+0057de14 PASS | without the object NO EXE
+    errors 7 noticed 6 ['number at +35 push 1']
+005b4ea8 PASS | without the object NO EXE
+    errors 1 noticed 1 
+005f4519 PASS | without the object NO EXE
+    errors 30 noticed 30 
+006637d0 PASS | without the object NO EXE
+    errors 29 noticed 29 
+006d6340 PASS | without the object NO EXE
+    errors 4 noticed 4 
+007214a0 PASS | without the object NO EXE
+    errors 53 noticed 47 ['number at +f mov eax, 0x2aaaaaab', 'number at +1b shr eax, 0x1f', 'number at +106 mov eax, 0x2aaaaaab', 'number at +112 shr eax, 0x1f', 'number at +12a mov eax, 0x2aaaaaab', 'number at +136 shr eax, 0x1f']
+00730610 PASS | without the object NO EXE
+    errors 4 noticed 3 ['number at +14 mov al, 1']
+00731be0 PASS | without the object NO EXE
+    errors 3 noticed 3 
+00749d60 PASS | without the object NO EXE
+    errors 0 noticed 0 
+00749dc0 PASS | without the object NO EXE
+    errors 1 noticed 1 
+0077b070 PASS | without the object NO EXE
+    errors 1 noticed 1 
+007bed70 PASS | without the object NO EXE
+    errors 1 noticed 1 
+007bed80 PASS | without the object NO EXE
+    errors 1 noticed 1 
+007c3000 PASS | without the object NO EXE
+    errors 0 noticed 0 
+00819b10 PASS | without the object NO EXE
+    errors 20 noticed 20 
+0081aa50 PASS | without the object NO EXE
+    errors 35 noticed 35 
+0081b730 PASS | without the object NO EXE
+    errors 34 noticed 34 
+0081b910 PASS | without the object NO EXE
+    errors 19 noticed 17 ['number at +61 mov eax, 0x2aaaaaab', 'number at +6d shr eax, 0x1f']
+0081bad0 PASS | without the object NO EXE
+    errors 20 noticed 18 ['number at +6 mov eax, 0x2aaaaaab', 'number at +14 shr edi, 0x1f']
+0081c670 PASS | without the object NO EXE
+    errors 25 noticed 19 ['number at +c mov eax, 0x2aaaaaab', 'number at +18 shr eax, 0x1f', 'number at +26 mov ebx, 0x18', 'number at +32 push 0', 'number at +6e mov eax, 0x2aaaaaab', 'number at +7a shr eax, 0x1f']
+0081d450 PASS | without the object NO EXE
+    errors 18 noticed 18 
+00862780 PASS | without the object NO EXE
+    errors 99 noticed 93 ['number at +79 mov byte ptr [esp + 0x13], 1', 'number at +132 mov byte ptr [esp + 0x16], 1', 'number at +14b mov ecx, 1', 'number at +189 mov byte ptr [esp + 0x1a], 1', 'number at +2c1 mov dword ptr [esp + 0x54], 0', 'number at +2c9 mov dword ptr [esp + 0x58], 0']
+008977f0 PASS | without the object NO EXE
+    errors 25 noticed 25 
+0089aff0 PASS | without the object NO EXE
+    errors 16 noticed 16 
+0098e1b0 PASS | without the object NO EXE
+    errors 0 noticed 0 
+009ac9e0 PASS | without the object NO EXE
+    errors 0 noticed 0 
+009f8c10 PASS | without the object NO EXE
+    errors 0 noticed 0 
+009fd2b0 PASS | without the object NO EXE
+    errors 20 noticed 20 
+00a0a940 PASS | without the object NO EXE
+    errors 16 noticed 16 
+00aa7ea0 PASS | without the object NO EXE
+    errors 26 noticed 26 
+00abfcd0 PASS | without the object NO EXE
+    errors 1 noticed 1 
+00ac3e00 PASS | without the object NO EXE
+    errors 43 noticed 35 ['jump at +15a je 0x165', 'number at +3 and esp, 0xfffffff8', 'number at +6 sub esp, 0x44', 'number at +20 push 0x140', 'number at +132 cmp dword ptr [eax], 0', 'field at +137 mov ecx, dword ptr [eax + 8]', 'field at +13a call dword ptr [eax + 4]', 'number at +147 add esp, 4']
+00b5a160 PASS | without the object NO EXE
+    errors 12 noticed 12 
+00b8fad0 PASS | without the object NO EXE
+    errors 14 noticed 14 
