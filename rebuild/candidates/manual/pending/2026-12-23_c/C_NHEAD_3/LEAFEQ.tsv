@@ -1,0 +1,121 @@
+address	head_leaf	new_leaf	map_old	map_new
+00985f40	?WifeClothingUpdate@CAIStateGroup_OpinionReactionRoot@@AAE_NW4EOpinionAttitudeType@@@Z	?WifeClothingUpdate@CAIStateGroup_OpinionReactionRoot@@AAE_NW4EOpinionAttitudeType@@@Z	?g_WifeAppearanceLinePrefix@@3PAVCCharString@@A	?WifeAppearanceDialogueGroupStemNames@CTCWife@@0QBVCCharString@@B
+00b599c0	?LoadNewScene@CEngineLocalDetailGenerator@@UAE_NABVCEngineComponentLoadNewSceneParams@@@Z	?LoadNewScene@CEngineLocalDetailGenerator@@UAE_NABVCEngineComponentLoadNewSceneParams@@@Z	?Render@CLocalDetailCacheMap@@QAEXPAVCEngineCamera@@M@Z	?Render@CLocalDetailCacheMap@@QAEXABVCEngineCamera@@M@Z
+00b59a30	?FrameStart@CEngineLocalDetailGenerator@@UAEXABVCEngineComponentParams@@@Z	?FrameStart@CEngineLocalDetailGenerator@@UAEXABVCEngineComponentParams@@@Z	?Render@CLocalDetailCacheMap@@QAEXPAVCEngineCamera@@M@Z	?Render@CLocalDetailCacheMap@@QAEXABVCEngineCamera@@M@Z
+00b812f0	?Render@CEngineClothSimulationStaticMesh@@QAEXABVC3DPrimitive2@@ABVCEngineSubPrimitiveStaticMesh@@W4ERenderPassType@@@Z	?Render@CEngineClothSimulationStaticMesh@@QAEXABVC3DPrimitive2@@ABVCEngineSubPrimitiveStaticMesh@@W4ERenderPassType@@@Z	?g_EngineInterpolationInfo@@3VCEngineInterpolationInfo@@A	?CurrentInterpolationInfo@CEngineInternalPrimitiveBase@@0VCEngineInterpolationInfo@@A
+00bd7110	?RenderSubPrimitive@CEnginePrimitiveManagerAnimatedMeshesBase@@UAEXAAVCEngineSubPrimitiveBase@@W4ERenderPassType@@@Z	?RenderSubPrimitive@CEnginePrimitiveManagerAnimatedMeshesBase@@UAEXAAVCEngineSubPrimitiveBase@@W4ERenderPassType@@@Z	?CurrentInterpolationInfo@CEngineInternalPrimitiveBase@@2VCEngineInterpolationInfo@@A	?CurrentInterpolationInfo@CEngineInternalPrimitiveBase@@0VCEngineInterpolationInfo@@A
+00bdc180	?UpdateBackgroundLOD@CEngineLandscapeMap@@QAE?AW4LS_LOADING_STATUS@@AAVCLandscapeGPUUpdateQueue@@N_N@Z	?UpdateBackgroundLOD@CEngineLandscapeMap@@QAE?AW4LS_LOADING_STATUS@@AAVCLandscapeGPUUpdateQueue@@N_N@Z	?AllocateLandscapeBackgroundTreeNode@@YIPAXKPAVCEngineLandscapeMap@@@Z	??2CLandscapeBackgroundTreeNode@@SIPAXIPAVCMovableResource@@@Z
+00bdda80	?RenderUpdate@CQuadTreeElement@CLocalDetailCacheMap@@QAEXMPAVCEngineCamera@@K@Z	?RenderUpdate@CQuadTreeElement@CLocalDetailCacheMap@@QAEXMABVCEngineCamera@@K@Z	?RenderUpdateGroups@CObjectCacheGroupCollection@CLocalDetailCacheMap@@QAEXPAVCEngineCamera@@MMKM@Z	?RenderUpdate@CObjectCacheGroupCollection@CLocalDetailCacheMap@@QAEXABVCEngineCamera@@MMKM@Z
+00bddd70	?Render@CLocalDetailCacheMap_Methods@@QAEXPAVCEngineCamera@@M@Z	?Render@CLocalDetailCacheMap@@QAEXABVCEngineCamera@@M@Z	?RenderUpdate@CQuadTreeElementCalls@@QAEXMPAVCEngineCamera@@J@Z	?RenderUpdate@CQuadTreeElement@CLocalDetailCacheMap@@QAEXMABVCEngineCamera@@K@Z
+00bf6f80	?BuildDefaultSection@CLandscapeBackgroundTreeNode@@QAEXGGGG@Z	?BuildDefaultSection@CLandscapeBackgroundTreeNode@@QAEXJJJJ@Z	??2CLandscapeBackgroundPatch@@SIPAXIPAVCLandscapeBackgroundTreeNode@@@Z	??2CLandscapeBackgroundPatch@@SIPAXIPAVCMovableResource@@@Z
+00c27ef0	?InsertFreeArea_00c27ef0@PKCHandleBasedMemoryPool@@QAEXPAUCHeader@@@Z	?InsertFreeArea@PKCHandleBasedMemoryPool@@AAEXPAVCHeader@1@@Z
+00c28050	?FindLargestFreeArea_00c28050@PKCHandleBasedMemoryPool@@QAEPAUSFreeArea_00c28050@@XZ	?FindLargestFreeArea@PKCHandleBasedMemoryPool@@AAEPAVCHeader@1@XZ
+00c28080	?UpdateLargestFreeArea@PKCHandleBasedMemoryPool@@QAEXXZ	?UpdateLargestFreeArea@PKCHandleBasedMemoryPool@@AAEXXZ
+00c28380	?GetPointerFromHandle@PKCHandleBasedMemoryPool@@QAEPAXJ@Z	?GetPointerFromHandle@PKCHandleBasedMemoryPool@@QAEPAXJ@Z
+00c28400	?Defragment@PKCHandleBasedMemoryPool@@QAEXXZ	?Defragment@PKCHandleBasedMemoryPool@@QAEXXZ	?ClearFreeLists@PKCHandleBasedMemoryPool@@QAEXXZ	?ClearFreeLists@PKCHandleBasedMemoryPool@@AAEXXZ
+00c28400	?Defragment@PKCHandleBasedMemoryPool@@QAEXXZ	?Defragment@PKCHandleBasedMemoryPool@@QAEXXZ	?CreateArea@PKCHandleBasedMemoryPool@@QAEPAUCHeader@@PAXKPAU2@1@Z	?CreateArea@PKCHandleBasedMemoryPool@@AAEPAVCHeader@1@PAXKPAV21@1@Z
+00c28400	?Defragment@PKCHandleBasedMemoryPool@@QAEXXZ	?Defragment@PKCHandleBasedMemoryPool@@QAEXXZ	?InsertFreeArea_00c27ef0@PKCHandleBasedMemoryPool@@QAEXPAUCHeader@@@Z	?InsertFreeArea@PKCHandleBasedMemoryPool@@AAEXPAVCHeader@1@@Z
+00c28540	?InternalSetResource@PKCHandleBasedMemoryPool@@IAEXJPAX@Z	?InternalSetResource@PKCHandleBasedMemoryPool@@IAEXJPAX@Z
+00c28560	?InternalGetResource@PKCHandleBasedMemoryPool@@IAEPAXJ@Z	?InternalGetResource@PKCHandleBasedMemoryPool@@IAEPAXJ@Z
+00c28580	?MoveArea@PKCHandleBasedMemoryPool@@QAEXPAUCHeader@@0@Z	?MoveArea@PKCHandleBasedMemoryPool@@AAEXPAVCHeader@1@0@Z	?RemoveFreeArea@PKCHandleBasedMemoryPool@@QAEXPAUCHeader@@@Z	?RemoveFreeArea@PKCHandleBasedMemoryPool@@AAEXPAVCHeader@1@@Z
+00c28580	?MoveArea@PKCHandleBasedMemoryPool@@QAEXPAUCHeader@@0@Z	?MoveArea@PKCHandleBasedMemoryPool@@AAEXPAVCHeader@1@0@Z	?ResizeArea@PKCHandleBasedMemoryPool@@QAEXPAUCHeader@@J@Z	?ResizeArea@PKCHandleBasedMemoryPool@@AAEXPAVCHeader@1@J@Z
+00c28580	?MoveArea@PKCHandleBasedMemoryPool@@QAEXPAUCHeader@@0@Z	?MoveArea@PKCHandleBasedMemoryPool@@AAEXPAVCHeader@1@0@Z	?InsertFreeArea_00c27ef0@PKCHandleBasedMemoryPool@@QAEXPAUCHeader@@@Z	?InsertFreeArea@PKCHandleBasedMemoryPool@@AAEXPAVCHeader@1@@Z
+00c28610	?FreeHandle@CHandleBasedMemoryPool_Retail@@QAEXJ@Z	?InternalFreeHandle@PKCHandleBasedMemoryPool@@AAEXJ@Z
+00c28690	?Free@PKCHandleBasedMemoryPool@@QAEXJ@Z	?Free@PKCHandleBasedMemoryPool@@QAEXJ@Z	?InsertFreeArea_00c27ef0@PKCHandleBasedMemoryPool@@QAEXPAUCHeader@@@Z	?InsertFreeArea@PKCHandleBasedMemoryPool@@AAEXPAVCHeader@1@@Z
+00c28690	?Free@PKCHandleBasedMemoryPool@@QAEXJ@Z	?Free@PKCHandleBasedMemoryPool@@QAEXJ@Z	?CombineAdjacentAreas@PKCHandleBasedMemoryPool@@QAEPAUCHeader@@PAU2@@Z	?CombineAdjacentAreas@PKCHandleBasedMemoryPool@@AAEPAVCHeader@1@PAV21@@Z
+00c28690	?Free@PKCHandleBasedMemoryPool@@QAEXJ@Z	?Free@PKCHandleBasedMemoryPool@@QAEXJ@Z	?FreeHandle@PKCHandleBasedMemoryPool@@QAEXJ@Z	?InternalFreeHandle@PKCHandleBasedMemoryPool@@AAEXJ@Z
+00c286f0	?GrowFreeArea@PKCHandleBasedMemoryPool@@QAEHAAPAUCHeader@@@Z	?GrowFreeArea@PKCHandleBasedMemoryPool@@AAEHAAPAVCHeader@1@@Z	?RemoveFreeArea@PKCHandleBasedMemoryPool@@QAEXPAUCHeader@@@Z	?RemoveFreeArea@PKCHandleBasedMemoryPool@@AAEXPAVCHeader@1@@Z
+00c286f0	?GrowFreeArea@PKCHandleBasedMemoryPool@@QAEHAAPAUCHeader@@@Z	?GrowFreeArea@PKCHandleBasedMemoryPool@@AAEHAAPAVCHeader@1@@Z	?FindFreeArea@PKCHandleBasedMemoryPool@@QAEPAUCHeader@@J@Z	?FindFreeArea@PKCHandleBasedMemoryPool@@AAEPAVCHeader@1@J@Z
+00c286f0	?GrowFreeArea@PKCHandleBasedMemoryPool@@QAEHAAPAUCHeader@@@Z	?GrowFreeArea@PKCHandleBasedMemoryPool@@AAEHAAPAVCHeader@1@@Z	?InsertFreeArea_00c27ef0@PKCHandleBasedMemoryPool@@QAEXPAUCHeader@@@Z	?InsertFreeArea@PKCHandleBasedMemoryPool@@AAEXPAVCHeader@1@@Z
+00c286f0	?GrowFreeArea@PKCHandleBasedMemoryPool@@QAEHAAPAUCHeader@@@Z	?GrowFreeArea@PKCHandleBasedMemoryPool@@AAEHAAPAVCHeader@1@@Z	?MoveArea@PKCHandleBasedMemoryPool@@QAEXPAUCHeader@@0@Z	?MoveArea@PKCHandleBasedMemoryPool@@AAEXPAVCHeader@1@0@Z
+00c286f0	?GrowFreeArea@PKCHandleBasedMemoryPool@@QAEHAAPAUCHeader@@@Z	?GrowFreeArea@PKCHandleBasedMemoryPool@@AAEHAAPAVCHeader@1@@Z	?CombineAdjacentAreas@PKCHandleBasedMemoryPool@@QAEPAUCHeader@@PAU2@@Z	?CombineAdjacentAreas@PKCHandleBasedMemoryPool@@AAEPAVCHeader@1@PAV21@@Z
+00c28870	?PartialDefragment@PKCHandleBasedMemoryPool@@QAEHJ@Z	?PartialDefragment@PKCHandleBasedMemoryPool@@QAEHJ@Z	?FindLargestFreeArea@PKCHandleBasedMemoryPool@@QAEPAUCHeader@@XZ	?FindLargestFreeArea@PKCHandleBasedMemoryPool@@AAEPAVCHeader@1@XZ
+00c28870	?PartialDefragment@PKCHandleBasedMemoryPool@@QAEHJ@Z	?PartialDefragment@PKCHandleBasedMemoryPool@@QAEHJ@Z	?TestIfAreaIsGrowable@PKCHandleBasedMemoryPool@@QAEHPAUCHeader@@J@Z	?TestIfAreaIsGrowable@PKCHandleBasedMemoryPool@@AAEHPAVCHeader@1@J@Z
+00c28870	?PartialDefragment@PKCHandleBasedMemoryPool@@QAEHJ@Z	?PartialDefragment@PKCHandleBasedMemoryPool@@QAEHJ@Z	?GrowFreeArea@PKCHandleBasedMemoryPool@@QAEHAAPAUCHeader@@@Z	?GrowFreeArea@PKCHandleBasedMemoryPool@@AAEHAAPAVCHeader@1@@Z
+00c28870	?PartialDefragment@PKCHandleBasedMemoryPool@@QAEHJ@Z	?PartialDefragment@PKCHandleBasedMemoryPool@@QAEHJ@Z	?push_back@?$vector@PAUCHeader@@V?$allocator@PAUCHeader@@@std@@@std@@QAEXABQAUCHeader@@@Z	?push_back@?$vector@PAVCHeader@PKCHandleBasedMemoryPool@@V?$allocator@PAVCHeader@PKCHandleBasedMemoryPool@@@std@@@std@@QAEXABQAVCHeader@PKCHandleBasedMemoryPool@@@Z
+00c28870	?PartialDefragment@PKCHandleBasedMemoryPool@@QAEHJ@Z	?PartialDefragment@PKCHandleBasedMemoryPool@@QAEHJ@Z	?UpdateLargestFreeArea@PKCHandleBasedMemoryPool@@QAEXXZ	?UpdateLargestFreeArea@PKCHandleBasedMemoryPool@@AAEXXZ
+00c28a80	?InternalAllocateHandle@PKCHandleBasedMemoryPool@@QAEJXZ	?InternalAllocateHandle@PKCHandleBasedMemoryPool@@AAEJXZ	?PushBack@CHandleVector_00c28a80@@QAEXABQAUSFreeArea_00c28a80@@@Z	?push_back@?$vector@VCHandleInfo@PKCHandleBasedMemoryPool@@V?$allocator@VCHandleInfo@PKCHandleBasedMemoryPool@@@std@@@std@@QAEXABVCHandleInfo@PKCHandleBasedMemoryPool@@@Z
+00c28b80	?InternalAllocate@PKCHandleBasedMemoryPool@@QAEHPAJJ@Z	?InternalAllocate@PKCHandleBasedMemoryPool@@AAEHPAJJ@Z	?FindFreeArea@PKCHandleBasedMemoryPool@@QAEPAUCHeader@@J@Z	?FindFreeArea@PKCHandleBasedMemoryPool@@AAEPAVCHeader@1@J@Z
+00c28b80	?InternalAllocate@PKCHandleBasedMemoryPool@@QAEHPAJJ@Z	?InternalAllocate@PKCHandleBasedMemoryPool@@AAEHPAJJ@Z	?RemoveFreeArea@PKCHandleBasedMemoryPool@@QAEXPAUCHeader@@@Z	?RemoveFreeArea@PKCHandleBasedMemoryPool@@AAEXPAVCHeader@1@@Z
+00c28b80	?InternalAllocate@PKCHandleBasedMemoryPool@@QAEHPAJJ@Z	?InternalAllocate@PKCHandleBasedMemoryPool@@AAEHPAJJ@Z	?ResizeArea@PKCHandleBasedMemoryPool@@QAEXPAUCHeader@@J@Z	?ResizeArea@PKCHandleBasedMemoryPool@@AAEXPAVCHeader@1@J@Z
+00c28b80	?InternalAllocate@PKCHandleBasedMemoryPool@@QAEHPAJJ@Z	?InternalAllocate@PKCHandleBasedMemoryPool@@AAEHPAJJ@Z	?UpdateLargestFreeArea@PKCHandleBasedMemoryPool@@QAEXXZ	?UpdateLargestFreeArea@PKCHandleBasedMemoryPool@@AAEXXZ
+00c28b80	?InternalAllocate@PKCHandleBasedMemoryPool@@QAEHPAJJ@Z	?InternalAllocate@PKCHandleBasedMemoryPool@@AAEHPAJJ@Z	?InternalAllocateHandle@PKCHandleBasedMemoryPool@@QAEJXZ	?InternalAllocateHandle@PKCHandleBasedMemoryPool@@AAEJXZ
+00c2a600	?CEngineResourceManager_Render@@YIXPAVCEngineResourceManager@@HPAUParam@@@Z	?ReleaseSound@CResourceRegistry@@QAEXPAUCSoundResource@@@Z	?Param_method@@YIXPAUParam@@@Z	??1CSoundResource@@QAE@XZ
+00c2aab0	?ScalarDeletingDestructor_00c2aab0@T@@QAEPAXI@Z	??_GCSoundResource@@QAEPAXI@Z	?Dtor_00c37930@T@@QAEXXZ	??1CSoundResource@@QAE@XZ
+00c36d80	??0CGridFractionVisitor@@QAE@PAUCVector3@@@Z	??0CGridFractionVisitor@@QAE@PAUCVector3@@@Z
+00c36da0	??0CMaxValueVisitor@@QAE@XZ	??0CMaxValueVisitor@@QAE@XZ
+00c36fb0	?PostFraction@CGridCursor@@QAEXPAUCVector3@@@Z	?PostFraction@CGridCursor@@QAEXPAUCVector3@@@Z
+00c37000	?GetMaxRadius@CGridCursor@@QAEMXZ	?GetMaxRadius@CGridCursor@@QAEMXZ
+00c37400	??1CGridFractionVisitor@@UAE@XZ	??1CGridFractionVisitor@@UAE@XZ	??_7CGridCursorVisitor@@6B@	??_7CResourceWorldVisitor@@6B@
+00c37410	??_GCGridFractionVisitor@@UAEPAXI@Z	??_GCGridFractionVisitor@@UAEPAXI@Z
+00c37430	??1CMaxValueVisitor@@UAE@XZ	??1CMaxValueVisitor@@UAE@XZ	??_7CGridCursorVisitor@@6B@	??_7CResourceWorldVisitor@@6B@
+00c37440	??_GCMaxValueVisitor@@UAEPAXI@Z	??_GCMaxValueVisitor@@UAEPAXI@Z
+00c37770	??0CSharedEntry@@QAE@PAVCSharedEntryTable@@PAX@Z	??0CSoundResource@@QAE@PAVCResourceRegistry@@I@Z
+00c3e800	?UpdateMeters@CAudioDevice_00c3e800@@QAEXXZ	?ProcessXtc@CSalPlatform@@QAEXXZ	?Process@CLevelMeter_00c3e800@@QAEXJJ@Z	?Process@CSalXTC@@QAEXPAH0@Z
+00c3f110	?SetRenderScale@CCombatRenderer@X_00c3f110@@QAE_NI@Z	?SetSWOutputConfig@CSalPlatform@@AAE_NW4COUTPUTCONFIG@@@Z
+00c3f710	?SetRenderScaleWithFallback@CCombatRenderer@@QAE_NXZ	?SetSWOutputConfig@CSalPlatform@@AAE_NXZ	?SetRenderScale@CCombatRenderer@@QAE_NJ@Z	?SetSWOutputConfig@CSalPlatform@@AAE_NW4COUTPUTCONFIG@@@Z
+00c3f710	?SetRenderScaleWithFallback@CCombatRenderer@@QAE_NXZ	?SetSWOutputConfig@CSalPlatform@@AAE_NXZ	?GetFallbackRenderScale@CCombatRenderer@@QAEJJ@Z	?GetFallbackOutputConfig@CSalPlatform@@AAE?AW4COUTPUTCONFIG@@W42@@Z
+00c44b80	?ReleaseSounds@CAmbientEmitter@@QAEXXZ	?ReleaseSounds@CAmbientEmitter@@QAEXXZ	?Release@CSoundBank@@QAEXPAUCSoundResource@@@Z	?ReleaseSound@CResourceRegistry@@QAEXPAUCSoundResource@@@Z
+00c44ce0	?AcquireSounds@CAmbientEmitter@@QAEXXZ	?AcquireSounds@CAmbientEmitter@@QAEXXZ	?Acquire@CSoundBank@@QAEPAUCSoundResource@@K@Z	?AcquireSound@CResourceRegistry@@QAEPAUCSoundResource@@I@Z
+00c47f10	?Run@CASyncDecoder@@UAEXXZ	?Run@CASyncDecoder@@UAEXXZ	?Take@CMailbox_00c48860@@QAE?AUSDecoderRequest@@XZ	?Take@CDecoderRequestMailbox@@QAE?AUSDecoderMessage@@XZ
+00c47f10	?Run@CASyncDecoder@@UAEXXZ	?Run@CASyncDecoder@@UAEXXZ	?CloseReply@SDecoderRequest@@QAEAAPAUCDecoderCloseReplyMailbox@@XZ	?CloseReply@SDecoderMessage@@QAEAAPAUCDecoderCloseReplyMailbox@@XZ
+00c47f10	?Run@CASyncDecoder@@UAEXXZ	?Run@CASyncDecoder@@UAEXXZ	?SeekArgs@SDecoderRequest@@QAEAAUSSeekArgs@@XZ	?SeekArgs@SDecoderMessage@@QAEAAUSSeekArgs@@XZ
+00c47f10	?Run@CASyncDecoder@@UAEXXZ	?Run@CASyncDecoder@@UAEXXZ	?ReadArgs@SDecoderRequest@@QAEAAUSReadArgs@@XZ	?ReadArgs@SDecoderMessage@@QAEAAUSReadArgs@@XZ
+00c47f10	?Run@CASyncDecoder@@UAEXXZ	?Run@CASyncDecoder@@UAEXXZ	?OpenArgs@SDecoderRequest@@QAEAAUSOpenArgs@@XZ	?OpenArgs@SDecoderMessage@@QAEAAUSOpenArgs@@XZ
+00c47f10	?Run@CASyncDecoder@@UAEXXZ	?Run@CASyncDecoder@@UAEXXZ	??0CIntelligentPointer_00c16900@@QAE@ABU0@@Z	??0PKCWideString@@QAE@ABV0@@Z
+00c47f10	?Run@CASyncDecoder@@UAEXXZ	?Run@CASyncDecoder@@UAEXXZ	?Get@CIntelligentPointer_00c16900@@QBEPBGXZ	??BPKCWideString@@QAEPAGXZ
+00c47f10	?Run@CASyncDecoder@@UAEXXZ	?Run@CASyncDecoder@@UAEXXZ	?GetUnitSize@CPKDecompressedStream@@QAEJXZ	?GetLength@CPKDecompressedStream@@QAEJXZ
+00c47f10	?Run@CASyncDecoder@@UAEXXZ	?Run@CASyncDecoder@@UAEXXZ	??1CIntelligentPointer_00c16900@@QAE@XZ	??1PKCWideString@@QAE@XZ
+00c47f10	?Run@CASyncDecoder@@UAEXXZ	?Run@CASyncDecoder@@UAEXXZ	?ExitReply@SDecoderRequest@@QAEAAPAUCDecoderExitReplyMailbox@@XZ	?ExitReply@SDecoderMessage@@QAEAAPAUCDecoderExitReplyMailbox@@XZ
+012134d1	?PartialDefragment@PKCHandleBasedMemoryPool@@QAEHJ@Z	?PartialDefragment@PKCHandleBasedMemoryPool@@QAEHJ@Z	?FindLargestFreeArea@PKCHandleBasedMemoryPool@@QAEPAUCHeader@@XZ	?FindLargestFreeArea@PKCHandleBasedMemoryPool@@AAEPAVCHeader@1@XZ
+012134d1	?PartialDefragment@PKCHandleBasedMemoryPool@@QAEHJ@Z	?PartialDefragment@PKCHandleBasedMemoryPool@@QAEHJ@Z	?TestIfAreaIsGrowable@PKCHandleBasedMemoryPool@@QAEHPAUCHeader@@J@Z	?TestIfAreaIsGrowable@PKCHandleBasedMemoryPool@@AAEHPAVCHeader@1@J@Z
+012134d1	?PartialDefragment@PKCHandleBasedMemoryPool@@QAEHJ@Z	?PartialDefragment@PKCHandleBasedMemoryPool@@QAEHJ@Z	?GrowFreeArea@PKCHandleBasedMemoryPool@@QAEHAAPAUCHeader@@@Z	?GrowFreeArea@PKCHandleBasedMemoryPool@@AAEHAAPAVCHeader@1@@Z
+012134d1	?PartialDefragment@PKCHandleBasedMemoryPool@@QAEHJ@Z	?PartialDefragment@PKCHandleBasedMemoryPool@@QAEHJ@Z	?push_back@?$vector@PAUCHeader@@V?$allocator@PAUCHeader@@@std@@@std@@QAEXABQAUCHeader@@@Z	?push_back@?$vector@PAVCHeader@PKCHandleBasedMemoryPool@@V?$allocator@PAVCHeader@PKCHandleBasedMemoryPool@@@std@@@std@@QAEXABQAVCHeader@PKCHandleBasedMemoryPool@@@Z
+012134d1	?PartialDefragment@PKCHandleBasedMemoryPool@@QAEHJ@Z	?PartialDefragment@PKCHandleBasedMemoryPool@@QAEHJ@Z	?UpdateLargestFreeArea@PKCHandleBasedMemoryPool@@QAEXXZ	?UpdateLargestFreeArea@PKCHandleBasedMemoryPool@@AAEXXZ
+012134d1	?PartialDefragment@PKCHandleBasedMemoryPool@@QAEHJ@Z	?PartialDefragment@PKCHandleBasedMemoryPool@@QAEHJ@Z	??1?$vector@PAUCHeader@@V?$allocator@PAUCHeader@@@std@@@std@@QAE@XZ	??1?$vector@PAVCHeader@PKCHandleBasedMemoryPool@@V?$allocator@PAVCHeader@PKCHandleBasedMemoryPool@@@std@@@std@@QAE@XZ
+01214558	?PostFraction@CGridCursor@@QAEXPAUCVector3@@@Z	?PostFraction@CGridCursor@@QAEXPAUCVector3@@@Z
+0121456a	?GetMaxRadius@CGridCursor@@QAEMXZ	?GetMaxRadius@CGridCursor@@QAEMXZ
+01215910	?Run@CASyncDecoder@@UAEXXZ	?Run@CASyncDecoder@@UAEXXZ	?Take@CMailbox_00c48860@@QAE?AUSDecoderRequest@@XZ	?Take@CDecoderRequestMailbox@@QAE?AUSDecoderMessage@@XZ
+01215910	?Run@CASyncDecoder@@UAEXXZ	?Run@CASyncDecoder@@UAEXXZ	?CloseReply@SDecoderRequest@@QAEAAPAUCDecoderCloseReplyMailbox@@XZ	?CloseReply@SDecoderMessage@@QAEAAPAUCDecoderCloseReplyMailbox@@XZ
+01215910	?Run@CASyncDecoder@@UAEXXZ	?Run@CASyncDecoder@@UAEXXZ	?SeekArgs@SDecoderRequest@@QAEAAUSSeekArgs@@XZ	?SeekArgs@SDecoderMessage@@QAEAAUSSeekArgs@@XZ
+01215910	?Run@CASyncDecoder@@UAEXXZ	?Run@CASyncDecoder@@UAEXXZ	?ReadArgs@SDecoderRequest@@QAEAAUSReadArgs@@XZ	?ReadArgs@SDecoderMessage@@QAEAAUSReadArgs@@XZ
+01215910	?Run@CASyncDecoder@@UAEXXZ	?Run@CASyncDecoder@@UAEXXZ	?OpenArgs@SDecoderRequest@@QAEAAUSOpenArgs@@XZ	?OpenArgs@SDecoderMessage@@QAEAAUSOpenArgs@@XZ
+01215910	?Run@CASyncDecoder@@UAEXXZ	?Run@CASyncDecoder@@UAEXXZ	??0CIntelligentPointer_00c16900@@QAE@ABU0@@Z	??0PKCWideString@@QAE@ABV0@@Z
+01215910	?Run@CASyncDecoder@@UAEXXZ	?Run@CASyncDecoder@@UAEXXZ	?Get@CIntelligentPointer_00c16900@@QBEPBGXZ	??BPKCWideString@@QAEPAGXZ
+01215910	?Run@CASyncDecoder@@UAEXXZ	?Run@CASyncDecoder@@UAEXXZ	?GetUnitSize@CPKDecompressedStream@@QAEJXZ	?GetLength@CPKDecompressedStream@@QAEJXZ
+01215910	?Run@CASyncDecoder@@UAEXXZ	?Run@CASyncDecoder@@UAEXXZ	??1CIntelligentPointer_00c16900@@QAE@XZ	??1PKCWideString@@QAE@XZ
+01215910	?Run@CASyncDecoder@@UAEXXZ	?Run@CASyncDecoder@@UAEXXZ	?ExitReply@SDecoderRequest@@QAEAAPAUCDecoderExitReplyMailbox@@XZ	?ExitReply@SDecoderMessage@@QAEAAPAUCDecoderExitReplyMailbox@@XZ
+01215910	?Run@CASyncDecoder@@UAEXXZ	?Run@CASyncDecoder@@UAEXXZ	??1SDecoderRequest@@QAE@XZ	??1SDecoderMessage@@QAE@XZ
+01215918	?Run@CASyncDecoder@@UAEXXZ	?Run@CASyncDecoder@@UAEXXZ	?Take@CMailbox_00c48860@@QAE?AUSDecoderRequest@@XZ	?Take@CDecoderRequestMailbox@@QAE?AUSDecoderMessage@@XZ
+01215918	?Run@CASyncDecoder@@UAEXXZ	?Run@CASyncDecoder@@UAEXXZ	?CloseReply@SDecoderRequest@@QAEAAPAUCDecoderCloseReplyMailbox@@XZ	?CloseReply@SDecoderMessage@@QAEAAPAUCDecoderCloseReplyMailbox@@XZ
+01215918	?Run@CASyncDecoder@@UAEXXZ	?Run@CASyncDecoder@@UAEXXZ	?SeekArgs@SDecoderRequest@@QAEAAUSSeekArgs@@XZ	?SeekArgs@SDecoderMessage@@QAEAAUSSeekArgs@@XZ
+01215918	?Run@CASyncDecoder@@UAEXXZ	?Run@CASyncDecoder@@UAEXXZ	?ReadArgs@SDecoderRequest@@QAEAAUSReadArgs@@XZ	?ReadArgs@SDecoderMessage@@QAEAAUSReadArgs@@XZ
+01215918	?Run@CASyncDecoder@@UAEXXZ	?Run@CASyncDecoder@@UAEXXZ	?OpenArgs@SDecoderRequest@@QAEAAUSOpenArgs@@XZ	?OpenArgs@SDecoderMessage@@QAEAAUSOpenArgs@@XZ
+01215918	?Run@CASyncDecoder@@UAEXXZ	?Run@CASyncDecoder@@UAEXXZ	??0CIntelligentPointer_00c16900@@QAE@ABU0@@Z	??0PKCWideString@@QAE@ABV0@@Z
+01215918	?Run@CASyncDecoder@@UAEXXZ	?Run@CASyncDecoder@@UAEXXZ	?Get@CIntelligentPointer_00c16900@@QBEPBGXZ	??BPKCWideString@@QAEPAGXZ
+01215918	?Run@CASyncDecoder@@UAEXXZ	?Run@CASyncDecoder@@UAEXXZ	?GetUnitSize@CPKDecompressedStream@@QAEJXZ	?GetLength@CPKDecompressedStream@@QAEJXZ
+01215918	?Run@CASyncDecoder@@UAEXXZ	?Run@CASyncDecoder@@UAEXXZ	??1CIntelligentPointer_00c16900@@QAE@XZ	??1PKCWideString@@QAE@XZ
+01215918	?Run@CASyncDecoder@@UAEXXZ	?Run@CASyncDecoder@@UAEXXZ	?ExitReply@SDecoderRequest@@QAEAAPAUCDecoderExitReplyMailbox@@XZ	?ExitReply@SDecoderMessage@@QAEAAPAUCDecoderExitReplyMailbox@@XZ
+01215918	?Run@CASyncDecoder@@UAEXXZ	?Run@CASyncDecoder@@UAEXXZ	??1SDecoderRequest@@QAE@XZ	??1SDecoderMessage@@QAE@XZ
+01215920	?Run@CASyncDecoder@@UAEXXZ	?Run@CASyncDecoder@@UAEXXZ	?Take@CMailbox_00c48860@@QAE?AUSDecoderRequest@@XZ	?Take@CDecoderRequestMailbox@@QAE?AUSDecoderMessage@@XZ
+01215920	?Run@CASyncDecoder@@UAEXXZ	?Run@CASyncDecoder@@UAEXXZ	?CloseReply@SDecoderRequest@@QAEAAPAUCDecoderCloseReplyMailbox@@XZ	?CloseReply@SDecoderMessage@@QAEAAPAUCDecoderCloseReplyMailbox@@XZ
+01215920	?Run@CASyncDecoder@@UAEXXZ	?Run@CASyncDecoder@@UAEXXZ	?SeekArgs@SDecoderRequest@@QAEAAUSSeekArgs@@XZ	?SeekArgs@SDecoderMessage@@QAEAAUSSeekArgs@@XZ
+01215920	?Run@CASyncDecoder@@UAEXXZ	?Run@CASyncDecoder@@UAEXXZ	?ReadArgs@SDecoderRequest@@QAEAAUSReadArgs@@XZ	?ReadArgs@SDecoderMessage@@QAEAAUSReadArgs@@XZ
+01215920	?Run@CASyncDecoder@@UAEXXZ	?Run@CASyncDecoder@@UAEXXZ	?OpenArgs@SDecoderRequest@@QAEAAUSOpenArgs@@XZ	?OpenArgs@SDecoderMessage@@QAEAAUSOpenArgs@@XZ
+01215920	?Run@CASyncDecoder@@UAEXXZ	?Run@CASyncDecoder@@UAEXXZ	??0CIntelligentPointer_00c16900@@QAE@ABU0@@Z	??0PKCWideString@@QAE@ABV0@@Z
+01215920	?Run@CASyncDecoder@@UAEXXZ	?Run@CASyncDecoder@@UAEXXZ	?Get@CIntelligentPointer_00c16900@@QBEPBGXZ	??BPKCWideString@@QAEPAGXZ
+01215920	?Run@CASyncDecoder@@UAEXXZ	?Run@CASyncDecoder@@UAEXXZ	?GetUnitSize@CPKDecompressedStream@@QAEJXZ	?GetLength@CPKDecompressedStream@@QAEJXZ
+01215920	?Run@CASyncDecoder@@UAEXXZ	?Run@CASyncDecoder@@UAEXXZ	??1CIntelligentPointer_00c16900@@QAE@XZ	??1PKCWideString@@QAE@XZ
+01215920	?Run@CASyncDecoder@@UAEXXZ	?Run@CASyncDecoder@@UAEXXZ	?ExitReply@SDecoderRequest@@QAEAAPAUCDecoderExitReplyMailbox@@XZ	?ExitReply@SDecoderMessage@@QAEAAPAUCDecoderExitReplyMailbox@@XZ
+01215920	?Run@CASyncDecoder@@UAEXXZ	?Run@CASyncDecoder@@UAEXXZ	??1SDecoderRequest@@QAE@XZ	??1SDecoderMessage@@QAE@XZ
+0121592b	?Run@CASyncDecoder@@UAEXXZ	?Run@CASyncDecoder@@UAEXXZ	?Take@CMailbox_00c48860@@QAE?AUSDecoderRequest@@XZ	?Take@CDecoderRequestMailbox@@QAE?AUSDecoderMessage@@XZ
+0121592b	?Run@CASyncDecoder@@UAEXXZ	?Run@CASyncDecoder@@UAEXXZ	?CloseReply@SDecoderRequest@@QAEAAPAUCDecoderCloseReplyMailbox@@XZ	?CloseReply@SDecoderMessage@@QAEAAPAUCDecoderCloseReplyMailbox@@XZ
+0121592b	?Run@CASyncDecoder@@UAEXXZ	?Run@CASyncDecoder@@UAEXXZ	?SeekArgs@SDecoderRequest@@QAEAAUSSeekArgs@@XZ	?SeekArgs@SDecoderMessage@@QAEAAUSSeekArgs@@XZ
+0121592b	?Run@CASyncDecoder@@UAEXXZ	?Run@CASyncDecoder@@UAEXXZ	?ReadArgs@SDecoderRequest@@QAEAAUSReadArgs@@XZ	?ReadArgs@SDecoderMessage@@QAEAAUSReadArgs@@XZ
+0121592b	?Run@CASyncDecoder@@UAEXXZ	?Run@CASyncDecoder@@UAEXXZ	?OpenArgs@SDecoderRequest@@QAEAAUSOpenArgs@@XZ	?OpenArgs@SDecoderMessage@@QAEAAUSOpenArgs@@XZ
+0121592b	?Run@CASyncDecoder@@UAEXXZ	?Run@CASyncDecoder@@UAEXXZ	??0CIntelligentPointer_00c16900@@QAE@ABU0@@Z	??0PKCWideString@@QAE@ABV0@@Z
+0121592b	?Run@CASyncDecoder@@UAEXXZ	?Run@CASyncDecoder@@UAEXXZ	?Get@CIntelligentPointer_00c16900@@QBEPBGXZ	??BPKCWideString@@QAEPAGXZ
+0121592b	?Run@CASyncDecoder@@UAEXXZ	?Run@CASyncDecoder@@UAEXXZ	?GetUnitSize@CPKDecompressedStream@@QAEJXZ	?GetLength@CPKDecompressedStream@@QAEJXZ
+0121592b	?Run@CASyncDecoder@@UAEXXZ	?Run@CASyncDecoder@@UAEXXZ	??1CIntelligentPointer_00c16900@@QAE@XZ	??1PKCWideString@@QAE@XZ
+0121592b	?Run@CASyncDecoder@@UAEXXZ	?Run@CASyncDecoder@@UAEXXZ	?ExitReply@SDecoderRequest@@QAEAAPAUCDecoderExitReplyMailbox@@XZ	?ExitReply@SDecoderMessage@@QAEAAPAUCDecoderExitReplyMailbox@@XZ
+0121592b	?Run@CASyncDecoder@@UAEXXZ	?Run@CASyncDecoder@@UAEXXZ	??1SDecoderRequest@@QAE@XZ	??1SDecoderMessage@@QAE@XZ

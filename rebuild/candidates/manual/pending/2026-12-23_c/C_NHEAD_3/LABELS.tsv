@@ -1,0 +1,49 @@
+address	name	evidence
+00bdd930	CLocalDetailCacheMap::CObjectCacheGroupCollection::RenderUpdate	Ego_r.pdb and FableWin.pdb
+00bdda80	CLocalDetailCacheMap::CQuadTreeElement::RenderUpdate	Ego_r.pdb and FableWin.pdb
+00bddd70	CLocalDetailCacheMap::Render	Ego_r.pdb and FableWin.pdb
+00bf6f80	CLandscapeBackgroundTreeNode::BuildDefaultSection	Ego_r.pdb and FableWin.pdb
+00c16900	PKCWideString::PKCWideString	libpk, no PDB or RTTI for the class; in none of the three PDB files Ego_r, FableWin and Ego_d (raw search); copy constructor: both words zero, then the text of the other string assigned
+00c1bda0	CFloatPair::GetAttenuation	style
+00c27ea0	PKCHandleBasedMemoryPool::CreateArea	style:libpk-PKC-prefix
+00c27ef0	PKCHandleBasedMemoryPool::InsertFreeArea	style:libpk-PKC-prefix
+00c27f50	PKCHandleBasedMemoryPool::RemoveFreeArea	style:libpk-PKC-prefix
+00c27f80	PKCHandleBasedMemoryPool::CombineAreas	style:libpk-PKC-prefix
+00c27fd0	PKCHandleBasedMemoryPool::FindFreeArea	style:libpk-PKC-prefix
+00c28050	PKCHandleBasedMemoryPool::FindLargestFreeArea	style:libpk-PKC-prefix
+00c28080	PKCHandleBasedMemoryPool::UpdateLargestFreeArea	style:libpk-PKC-prefix
+00c28120	PKCHandleBasedMemoryPool::TestIfAreaIsGrowable	style:libpk-PKC-prefix
+00c28200	PKCHandleBasedMemoryPool::ClearFreeLists	style:libpk-PKC-prefix
+00c28290	PKCHandleBasedMemoryPool::ResizeArea	style:libpk-PKC-prefix
+00c282e0	PKCHandleBasedMemoryPool::CombineAdjacentAreas	style:libpk-PKC-prefix
+00c28580	PKCHandleBasedMemoryPool::MoveArea	style:libpk-PKC-prefix
+00c28610	PKCHandleBasedMemoryPool::InternalFreeHandle	style:libpk-PKC-prefix
+00c286f0	PKCHandleBasedMemoryPool::GrowFreeArea	style:libpk-PKC-prefix
+00c28a80	PKCHandleBasedMemoryPool::InternalAllocateHandle	style:libpk-PKC-prefix
+00c28b80	PKCHandleBasedMemoryPool::InternalAllocate	style:libpk-PKC-prefix
+00c28c20	PKCHandleBasedMemoryPool::Allocate	style:libpk-PKC-prefix
+00c2a3d0	CResourceRegistry::AcquireSound	style
+00c2a600	CResourceRegistry::ReleaseSound	style
+00c2aab0	CSoundResource::`scalar deleting destructor'	style
+00c34440	CQuadHolder::GetGain	style
+00c36210	CResourceWorld::ApplyFalloff	style
+00c36cb0	CGridFractionVisitor::Visit	style
+00c36cc0	CMaxValueVisitor::Visit	style
+00c37770	CSoundResource::CSoundResource	style
+00c377e0	CSoundResource::GetEventManager	style
+00c377f0	CSoundResource::DropFinishedVoice	style
+00c37840	CSoundResource::Update	style
+00c37930	CSoundResource::~CSoundResource	style
+00c3e800	CSalPlatform::ProcessXtc	one-source:gamecoda-sdk
+00c3f110	CSalPlatform::SetSWOutputConfig	style
+00c3f280	CSalPlatform::GetFallbackOutputConfig	style
+00c3f710	CSalPlatform::SetSWOutputConfig	one-source:gamecoda-sdk
+00c458a0	CAmbientCube::ApplyFalloff	style
+00c547d0	CSalXTC::Process	one-source:gamecoda-sdk
+00c62780	CPKDecompressedStream::GetPosition	style
+00c62790	CPKDecompressedStream::Read	style
+00c628a0	CPKDecompressedStream::GetLength	style
+00c628c0	CPKDecompressedStream::GetUserData	style
+00c628d0	CPKDecompressedStream::GetRate	style
+00c628f0	CPKDecompressedStream::GetChannels	style
+00c62a30	C16BitSamplePtr::Advance	style
