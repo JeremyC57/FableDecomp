@@ -1,0 +1,21 @@
+addr       parity           behav  name
+00ab3740   RELOCATION_MATCH PASS   GetDataTypeSize
+00b3c4b0   RELOCATION_MATCH PASS   BuildHWStipplePatterns
+
+WINS: 2
+  00ab3740 RELOCATION_MATCH CVertexStreamFormat::?GetDataTypeSize@CVertexStreamFormat@@SIKW4EVertexStreamDataType@@@Z
+  00b3c4b0 RELOCATION_MATCH CEngineResourceManager::?BuildHWStipplePatterns@CEngineResourceManager@@AAEXABV?$CArray@E@@@Z
+addr       parity           behav  name
+00ab37b0   RELOCATION_MATCH PASS   CalculateVertexSize
+00be3110   RELOCATION_MATCH PASS   BuildSharedIndexBuffers
+
+WINS: 2
+  00ab37b0 RELOCATION_MATCH CVertexStreamFormat::?CalculateVertexSize@CVertexStreamFormat@@QBEKXZ
+  00be3110 RELOCATION_MATCH CEngineLandscapeMeshBuilder::?BuildSharedIndexBuffers@CEngineLandscapeMeshBuilder@@AAEXXZ
+addr       parity           behav  name
+00add920   RELOCATION_MATCH PASS   AccurateBuildFromPoints
+00ab3870   RELOCATION_MATCH PASS   GenerateD3DDeclaration
+
+WINS: 2
+  00add920 RELOCATION_MATCH C3DBoundingSphere::?AccurateBuildFromPoints@C3DBoundingSphere@@QAEXPBVC3DVector@@JM@Z
+  00ab3870 RELOCATION_MATCH CVertexShaderInput::?GenerateD3DDeclaration@CVertexShaderInput@@AAEXXZ

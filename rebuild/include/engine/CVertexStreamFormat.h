@@ -33,6 +33,10 @@ public:
     unsigned long GetElementRegister(unsigned long index) const { return DataElements[index].Register; }
     EVertexStreamDataType GetElementDataType(unsigned long index) const { return DataElements[index].DataType; }
     unsigned long CalculateVertexSize() const;                           // 0x00AB37B0
+#ifdef FABLE_RETAIL_CVERTEXSTREAMFORMAT_GETDATATYPESIZE_DECL
+    // Opt-in (rows 0x00AB37B0 0x00AB3740 0x00AB3870, one file): FableWin.pdb has its lines in lib_vertex_stream_format.cpp (36-71), so the body stands there.
+    static unsigned long FABLE_FASTCALL GetDataTypeSize(EVertexStreamDataType type);   // 0x00AB3740
+#else
     static unsigned long FABLE_FASTCALL GetDataTypeSize(EVertexStreamDataType type)
     {
         switch (type) {
@@ -53,6 +57,7 @@ public:
         }
         return 0;
     }
+#endif
 private:
     CArray<CDataElement> DataElements;                                   // +0x04
 };

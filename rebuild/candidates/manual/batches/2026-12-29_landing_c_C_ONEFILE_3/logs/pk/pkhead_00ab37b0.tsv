@@ -1,0 +1,4 @@
+# leaf ?CalculateVertexSize@CVertexStreamFormat@@QBEKXZ  source_a=yes  
+NEQ	NEQ	00ab3740	a,b,c	strong	98	108	y	y	?GetDataTypeSize@CVertexStreamFormat@@SIKW4EVertexStreamDataType@@@Z
+NOADDR	NOADDR	-	-	pickany	12	-	n	n	??A?$CArray@VCDataElement@CVertexStreamFormat@@@@QBEABVCDataElement@CVertexStreamFormat@@I@Z
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	?size@?$vector@VCDataElement@CVertexStreamFormat@@V?$allocator@VCDataElement@CVertexStreamFormat@@@std@@@std@@QBEIXZ

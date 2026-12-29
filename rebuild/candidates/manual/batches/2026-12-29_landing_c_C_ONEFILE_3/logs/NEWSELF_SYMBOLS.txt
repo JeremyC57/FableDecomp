@@ -1,0 +1,9 @@
+?BuildAlphaStippleTexture@CEngineResourceManager@@AAEXJAAV?$CArray@E@@@Z
+?BuildSharedIndexBufferGenerationTables@CEngineLandscapeMeshBuilder@@QAEXPAVC2DCoordI@@PAG1JJAAJ@Z
+?BuildSharedIndexBuffers@CEngineLandscapeMeshBuilder@@AAEXXZ
+?CalculateVertexSize@CVertexStreamFormat@@QBEKXZ
+?GenerateD3DDeclaration@CVertexShaderInput@@AAEXXZ
+?GetDataTypeSize@CVertexStreamFormat@@SIKW4EVertexStreamDataType@@@Z
+?GetFractalHeight@CHeteroTerrainFractal@NFractal@@UBENABVC2DVector@@@Z
+?PerlinNoise@CNoise@NFractal@@QBEMABVC2DVector@@@Z
+?fill@std@@YIXPAE0ABE@Z

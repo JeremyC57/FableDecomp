@@ -1,79 +1,57 @@
-// Behaviour test for CVertexShaderInput::GenerateD3DDeclaration (0x00AB3870): the declaration is resized to sum(elements + 1) over the
-// streams, then one element per stream element {stream index, running byte offset, D3DTypes[type], DEFAULT, TEXCOORD, Register member} and
-// the D3DDECL_END marker {0xFF, 0, UNUSED, 0, 0, 0}; a type with no D3D equivalent (-1) clears the declaration. Model of the row's
-// logic (the STLport resize / clear and the GetDataTypeSize switch included).
+// Behaviour test for 0x00AB3870, CVertexShaderInput::GenerateD3DDeclaration(). It links the row's object.
+// One 8-byte entry per element of every stream {stream number, running byte offset, type from D3DTypes, 0, TEXCOORD, register}, then the end entry
+// { 0xFF, 0, UNUSED, 0, 0, 0 }; the list has one entry per stream more than elements, and those behind the end entry are zero or as they were.
+// The offset runs on from stream to stream. A type without a D3D type empties the list.
 #include <cstdio>
-#include <vector>
-struct Ele { unsigned short Stream, Offset; unsigned char Type, Method, Usage, UsageIndex; };
-struct Elem { unsigned long Register; int DataType; };
-struct Stream { std::vector<Elem> Elements; };
-static const long D3DTypes[14] = { 0, 1, 2, 3, 4, 6, 7, 6, -1, -1, -1, -1, -1, -1 };
-static unsigned long GetDataTypeSize(int type)
+#include <cstdlib>
+#include <cstring>
+
+#pragma comment(linker, "/alternatename:@Run@4=?GenerateD3DDeclaration@CVertexShaderInput@@AAEXXZ")
+#pragma comment(linker, "/alternatename:?_M_fill_insert@?$vector@U_D3DVERTEXELEMENT9@@V?$allocator@U_D3DVERTEXELEMENT9@@@std@@@std@@QAEXPAU_D3DVERTEXELEMENT9@@IABU3@@Z=@Fill@20")
+#pragma comment(linker, "/alternatename:?D3DTypes@CVertexShaderInput@@0QBJB=_g_types")
+
+static const unsigned long g_sizes[16] = { 4, 8, 12, 16, 4, 4, 8, 4, 2, 4, 6, 8, 4, 4, 0, 0 };      // jump table of 0x00AB3740: types 0 to 13, everything above counts 0
+struct Element { unsigned long Register; unsigned long DataType; };
+struct Stream { unsigned long StreamIndex; void* VTable; Element* Start; Element* Finish; Element* End; };
+struct Entry { unsigned short Stream, Offset; unsigned char Type, Method, Usage, UsageIndex; };
+struct Input { void* VTable; Stream* Start; Stream* Finish; Stream* End; Entry* First; Entry* Last; Entry* Limit; };
+extern "C" { extern const long g_types[14]; const long g_types[14] = { 0, 1, 2, 3, 4, 6, 7, 6, -1, -1, -1, -1, -1, -1 }; }      // .rdata 0x0129E9CC
+static Entry g_entries[64]; static int g_fills;
+extern "C" void __fastcall Fill(Entry** list, int, Entry* at, unsigned int n, const Entry* value)      // the new entries behind the old ones
 {
-    switch (type) {
-    case 0: return 4; case 4: return 4; case 5: return 4; case 7: return 4; case 9: return 4; case 12: return 4; case 13: return 4;
-    case 1: return 8; case 6: return 8; case 11: return 8; case 2: return 12; case 3: return 16; case 8: return 2; case 10: return 6;
-    }
-    return 0;
+    ++g_fills; if (at != list[1]) { std::printf("FAIL place\n"); std::exit(2); }
+    if (!n) return;      // as the routine itself, STLport's _M_fill_insert
+    int old = static_cast<int>(list[1] - list[0]); for (int i = 0; i < old; ++i) g_entries[i] = list[0][i];
+    Entry v = *value; for (unsigned int k = 0; k < n; ++k) g_entries[old + k] = v;
+    list[0] = g_entries; list[1] = list[2] = g_entries + old + n;
 }
-static void Generate(const std::vector<Stream>& streams, std::vector<Ele>& decl)
-{
-    long data_offset = 0;
-    unsigned long size = 0;
-    for (unsigned long c_stream = 0; c_stream < streams.size(); ++c_stream)
-        size += (unsigned long)streams[c_stream].Elements.size() + 1;
-    Ele zero = { 0, 0, 0, 0, 0, 0 };
-    if (size < decl.size()) decl.erase(decl.begin() + size, decl.end()); else decl.insert(decl.end(), size - decl.size(), zero);
-    unsigned long dest_pos = 0;
-    for (unsigned long c_stream = 0; c_stream < streams.size(); ++c_stream) {
-        unsigned long no_elem = (unsigned long)streams[c_stream].Elements.size();
-        for (unsigned long c_elem = 0; c_elem < no_elem; ++c_elem) {
-            int type = streams[c_stream].Elements[c_elem].DataType;
-            long d3dtype = D3DTypes[type];
-            if (d3dtype == -1) { decl.clear(); return; }
-            Ele ele = { (unsigned short)c_stream, (unsigned short)data_offset, (unsigned char)d3dtype, 0, 5,
-                        (unsigned char)streams[c_stream].Elements[c_elem].Register };
-            decl.at(dest_pos++) = ele;                                       // at(): a store after clear() (no early return) throws
-            data_offset += GetDataTypeSize(type);
-        }
-    }
-    Ele end = { 0xff, 0, 17, 0, 0, 0 };
-    decl.at(dest_pos) = end;
-}
-static int fail(int n) { std::printf("00ab3870_TEST FAIL %d\n", n); return 1; }
+extern "C" void __fastcall Run(Input* input);
+#define CHECK(x) if (!(x)) { std::printf("00ab3870_TEST FAIL line %d\n", __LINE__); return 1; }
+
 int main()
 {
-    std::vector<Stream> s(2);
-    Elem a = { 0, 2 }, b = { 3, 1 }, c = { 7, 4 };                       // FLOAT3, FLOAT2, D3DCOLOR
-    s[0].Elements.push_back(a); s[0].Elements.push_back(b); s[1].Elements.push_back(c);
-    std::vector<Ele> d(9);                                               // larger than needed: shrinks to 2+1+1+1 = 5
-    Generate(s, d);
-    if (d.size() != 5) return fail(1);
-    if (d[0].Stream != 0 || d[0].Offset != 0 || d[0].Type != 2 || d[0].Usage != 5 || d[0].UsageIndex != 0) return fail(2);
-    for (int k = 0; k < 3; ++k) if (d[k].Method != 0 || d[k].Usage != 5) return fail(40 + k);           // DEFAULT method, TEXCOORD usage
-    if (d[1].Stream != 0 || d[1].Offset != 12 || d[1].Type != 1 || d[1].UsageIndex != 3) return fail(3);
-    if (d[2].Stream != 1 || d[2].Offset != 20 || d[2].Type != 4 || d[2].UsageIndex != 7) return fail(4);   // offset keeps running
-    if (d[3].Stream != 0xff || d[3].Type != 17 || d[3].Offset != 0 || d[3].Method != 0 || d[3].Usage != 0 || d[3].UsageIndex != 0) return fail(5);
-    if (d[4].Stream != 0 || d[4].Type != 0) return fail(6);                // spare entry left as filled / kept
-    std::vector<Ele> e;                                                  // grows from empty: zero filled
-    Generate(s, e); if (e.size() != 5 || e[3].Stream != 0xff || e[4].Stream != 0 || e[4].Usage != 0) return fail(7);
-    if (e[4].Offset != 0 || e[4].Type != 0 || e[4].Method != 0 || e[4].UsageIndex != 0) return fail(43);    // value-initialised fill
-    Elem bad = { 1, 8 };                                                 // NORMSHORT1 has no D3D type
-    s[1].Elements.push_back(bad);
-    Generate(s, e); if (!e.empty()) return fail(8);
-    for (int t = 0; t < 14; ++t) {                                       // every size of the switch
-        static const unsigned long sz[14] = { 4, 8, 12, 16, 4, 4, 8, 4, 2, 4, 6, 8, 4, 4 };
-        if (GetDataTypeSize(t) != sz[t]) return fail(9 + t);
+    static const int count[3] = { 3, 0, 2 }; static const unsigned char end[8] = { 0xff, 0, 0, 0, 17, 0, 0, 0 }, zero[8] = { 0 };      // nine streams, 15 elements, so 24 entries; two more streams stand behind the end of the list
+    for (int before = 0; before <= 30; before += before ? 25 : 5) for (int seed = 0; seed < 8; ++seed) {      // none, 5 and 30 entries of before
+        Element e[12][4]; Stream s[11]; Entry old[40]; std::memset(old, 0x77, sizeof old); std::memset(s, 0x11, sizeof s);
+        for (int i = 0; i < 11; ++i) { for (int k = 0; k < 3; ++k) { e[i][k].Register = 5 + i * 3 + k; e[i][k].DataType = (seed + i * 3 + k) % 8; } s[i].StreamIndex = 40 + i; s[i].VTable = 0; s[i].Start = e[i]; s[i].Finish = e[i] + count[i % 3]; s[i].End = e[i + 1]; }
+        Input in = { 0, s, s + 9, s + 11, before ? old : 0, before ? old + before : 0, before ? old + 35 : 0 }; g_fills = 0;
+        Run(&in); CHECK(in.Last - in.First == 24 && g_fills == (before < 24 ? 1 : 0) && in.First == (before < 24 ? g_entries : old));
+        unsigned long offset = 0; int at = 0;
+        for (int i = 0; i < 9; ++i) for (int k = 0; k < count[i % 3]; ++k) {
+            const Entry& d = in.First[at++]; unsigned long t = e[i][k].DataType;
+            CHECK(d.Stream == i && d.Offset == offset && d.Type == g_types[t] && d.Method == 0 && d.Usage == 5 && d.UsageIndex == e[i][k].Register); offset += g_sizes[t];
+        }
+        CHECK(at == 15 && !std::memcmp(&in.First[15], end, 8));
+        for (int k = 16; k < 24; ++k) CHECK(before < 24 ? !std::memcmp(&in.First[k], zero, 8) : in.First[k].Stream == 0x7777);
+        CHECK(old[before < 24 ? 0 : 24].Stream == 0x7777);
     }
-    if (GetDataTypeSize(14) != 0) return fail(30);
-    static const long want[14] = { 0, 1, 2, 3, 4, 6, 7, 6, -1, -1, -1, -1, -1, -1 };   // retail D3DTypes 0x0129E9CC
-    for (int t = 0; t < 14; ++t) {                                       // every type through one single-element stream
-        std::vector<Stream> one(1); Elem el = { 9, t }; one[0].Elements.push_back(el);
-        std::vector<Ele> o(3);
-        Generate(one, o);
-        if (want[t] == -1) { if (!o.empty()) return fail(50 + t); }
-        else if (o.size() != 2 || o[0].Type != (unsigned char)want[t] || o[0].UsageIndex != 9 || o[1].Stream != 0xff) return fail(70 + t);
+    for (unsigned long bad = 8; bad < 14; ++bad) {      // the types without a D3D type
+        Element e[2] = { { 1, 2 }, { 2, bad } }; Stream s = { 0, 0, e, e + 2, e + 2 }; Entry old[8]; std::memset(old, 0x77, sizeof old); Input in = { 0, &s, &s + 1, &s + 1, old, old + 8, old + 8 };
+        Run(&in); CHECK(in.First == old && in.Last == old);
     }
+    Element extra[2] = { { 0, 1 }, { 1, 2 } }; Stream spare[2]; for (int i = 0; i < 2; ++i) { spare[i].Start = extra; spare[i].Finish = spare[i].End = extra + 2; } Entry one[1]; Input none = { 0, spare, spare, spare + 2, one, one, one }; g_fills = 0;
+    Run(&none); CHECK(g_fills == 1 && none.First == one && none.Last == one && !std::memcmp(one, end, 8));      // no stream: the routine is asked for 0 entries, the list stays empty, and the end entry is written at its start all the same, as in Fable.exe
+    Stream empty = { 0, 0, 0, 0, 0 }; none.Start = &empty; none.Finish = none.End = &empty + 1; Run(&none); CHECK(g_fills == 2 && none.Last - none.First == 1 && !std::memcmp(none.First, end, 8));
     std::printf("00ab3870_TEST PASS\n");
     return 0;
 }

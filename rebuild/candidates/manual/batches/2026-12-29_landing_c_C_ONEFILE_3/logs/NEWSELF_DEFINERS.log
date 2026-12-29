@@ -1,0 +1,13 @@
+orphan check: 9 symbols to census (--symbols)
+orphan check: 37387 landed candidate objects
+orphan check: preprocessor cache 40867 hits, 130 preprocessed, 25 hits repeated in full, 0 differ
+orphan check: symbol cache 37370 hits (3610 of them thin rows read from their unit), 17 compiled ($S/orphan_cache)
+  ?BuildAlphaStippleTexture@CEngineResourceManager@@AAEXJAAV?$CArray@E@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?BuildSharedIndexBufferGenerationTables@CEngineLandscapeMeshBuilder@@QAEXPAVC2DCoordI@@PAG1JJAAJ@Z: 0 landed objects define or reference it, 0 not cleared
+  ?BuildSharedIndexBuffers@CEngineLandscapeMeshBuilder@@AAEXXZ: 2 landed objects define or reference it, 2 not cleared
+  ?CalculateVertexSize@CVertexStreamFormat@@QBEKXZ: 5 landed objects define or reference it, 5 not cleared
+  ?GenerateD3DDeclaration@CVertexShaderInput@@AAEXXZ: 1 landed objects define or reference it, 1 not cleared
+  ?GetDataTypeSize@CVertexStreamFormat@@SIKW4EVertexStreamDataType@@@Z: 1 landed objects define or reference it, 1 not cleared
+  ?GetFractalHeight@CHeteroTerrainFractal@NFractal@@UBENABVC2DVector@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?PerlinNoise@CNoise@NFractal@@QBEMABVC2DVector@@@Z: 2 landed objects define or reference it, 2 not cleared
+  ?fill@std@@YIXPAE0ABE@Z: 6 landed objects define or reference it, 6 not cleared

@@ -1,0 +1,11 @@
+??$__copy_ptrs@PAGPAG@std@@YAPAGPAG00ABU__true_type@0@@Z
+??0?$CArray@G@@QAE@XZ
+??0?$_Vector_base@GV?$allocator@G@std@@@std@@QAE@ABV?$allocator@G@1@@Z
+??0?$vector@GV?$allocator@G@std@@@std@@QAE@ABV?$allocator@G@1@@Z
+??0C2DCoordI@@QAE@XZ
+?__copy_trivial@std@@YAPAXPBX0PAX@Z
+?begin@?$vector@GV?$allocator@G@std@@@std@@QAEPAGXZ
+?end@?$vector@GV?$allocator@G@std@@@std@@QAEPAGXZ
+?erase@?$vector@GV?$allocator@G@std@@@std@@QAEPAGPAG0@Z
+?resize@?$vector@GV?$allocator@G@std@@@std@@QAEXI@Z
+??0?$CArray@G@@QAE@I@Z

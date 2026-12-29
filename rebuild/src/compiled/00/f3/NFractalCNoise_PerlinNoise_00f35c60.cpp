@@ -1,8 +1,15 @@
-#define FABLE_RETAIL_NFRACTAL_CNOISE_DONOR_LERP_PASS26
-#define FABLE_RETAIL_NFRACTAL_CNOISE_GRADIENT_GROUPING_PASS26
 // Leaf: ?PerlinNoise@CNoise@NFractal@@QBEMABVC2DVector@@@Z
 // Flags: (none)
-#include "engine/NFractal_CNoise.h"
+#define FABLE_RETAIL_C2DVECTOR
+#include "rebuild_abi.h"
+#include "engine/NFractal.h"
+#include "engine/GFLimit.h"
+
+inline float NFractal::CNoise::SCurve(float t) const { return t*t*(3.0f-2.0f*t); }
+inline float NFractal::CNoise::Lerp(float t, float a, float b) const { return ((b-a)*t)+a; }
+// Bracket: the second pair round the whole sum of At2 is needed. With one pair or none 0x00F35C60 has 312 bytes for 316; with a pair round each
+//   product it has 316 bytes, but other ones from 0x00F35CC7 on.
+inline float NFractal::CNoise::At2(const C2DVector& point, float rx, float ry) const { return ((rx * point.X + ry * point.Y)); }
 
 float NFractal::CNoise::PerlinNoise(const C2DVector& point) const
 {
@@ -41,4 +48,28 @@ float NFractal::CNoise::PerlinNoise(const C2DVector& point) const
     b = Lerp(sx, u, v);
 
     return Lerp(sy, a, b);
+}
+
+double NFractal::CHeteroTerrainFractal::GetFractalHeight(const C2DVector& map_point)const
+{
+ C2DVector point=map_point;
+ const NFractal::CNoise& noise=Noise;
+ double offset=0.0;
+ double value=offset+noise.PerlinNoise(point);
+ point.X*=Lacunarity;point.Y*=Lacunarity;
+ long i;
+ for(i=1;i<Octaves;++i){
+  double increment=noise.PerlinNoise(point)+offset;
+  increment*=ExponentArray[i];increment*=value;
+  value+=increment;
+  point.X*=Lacunarity;point.Y*=Lacunarity;
+ }
+ double remainder=Octaves-(long)Octaves;
+ if(remainder!=0.0){
+  double increment=(noise.PerlinNoise(point)+offset)*ExponentArray[i];
+  value+=remainder*increment*value;
+ }
+ value+=0.48;value/=1.5;
+ GFLimit(value,0.0,1.0);
+ return value;
 }
