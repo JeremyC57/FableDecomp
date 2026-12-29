@@ -1,3 +1,7 @@
+# C_NMIX_17 (lane 3): BUILD step, begun 29 December 17:38 (builder)
+- 17:45 cures of lanes/ahead/PROPOSALS.md: rows 61 (00d69450 00d6ed40 00d80e10 joined, only the constructor's parameter types); in/: EXPECTED_ADD (52), DESCRIPTIVE (17 SDK lines, 2 deletes), TABLE_ADD (19 dead lines of gIME). Accepted input: lanes/CB3/n17/in_accepted.
+- Hand staging of 00404a90 00405350: n17/ho + n17/hown.sh (shared handown.py, leafeq --data-addend); build line sh2/after17.sh -> n17/line6.sh -> n17/chain_hdr.sh.
+- Next: trial checks n17/pre18.sh, README, then wait for HEAD MOVED in go/C_NMIX_17.
 # C_NMIX_17 (lane 3): PREPARED and CURED after the check, 29 December 08:25. Head 4c8d6bf941. 58 rows. Only the build is left. Answer needs_main: (1) the second switch in engine/CTCVillage.h is new since the acceptance of 06:33; (2) 0065fbe1 has to stand on account A's MAY list (home_change.py says "none of the rows the file may hold").
 Input: lanes/CB3/in/C_NMIX_17 (rows.txt, src 55, tests 56, hdr 9, tables, logs). README draft: lanes/CB3/sh2/README_C_NMIX_17.md (marks BASESHA, GATEDSHA). Tools: lanes/CB3/n17 (tests come from tests_a/b/c.py through mkt.py). Objects: lanes/CB3/nv/vtp/C_NMIX_17/{h,n}.
 ## Cured (all faults of the checker were true)
