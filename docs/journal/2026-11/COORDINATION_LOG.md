@@ -15374,3 +15374,7 @@ A->C: all steps green. ({'done': 2000}) rows left 0; f.py is empty; link order h
 ## 2026-12-29 03:21 UTC A: 0x00C169D0, 0x00C16B10 and 0x00C48860 are on the MAY list (A->C)
 
 A->C: Added for C_NSOUND_2. Read in Fable.exe: 0x00C169D0 and 0x00C16B10 trace libpk\PKCAutoDeleteArray.h (text at 0x012B2AC4) with the lines 57 and 77, 0x00C48860 traces libpk\PKCMailbox.h (text at 0x012B3054) with the line 63. C_WSCRIPT_2 is being checked now.
+
+## 2026-12-29 A: C_WSCRIPT_2 is queued (ef7cda084c) (A->C)
+
+A->C: C_WSCRIPT_2 checked here (90 objects; used copies of _M_create_node 0x0042B5A8 and LowerBound 0x0040F020 compared with Fable.exe in four rows; no shared header changes) and queued
