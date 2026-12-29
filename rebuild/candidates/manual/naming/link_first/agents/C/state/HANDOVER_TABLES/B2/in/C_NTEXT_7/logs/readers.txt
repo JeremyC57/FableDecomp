@@ -1,0 +1,43 @@
+== C3DMeshFileClothChunk.h
+engine/C3DMeshFileClothChunk.h: seen by 5 rows (0 of them through another row's source) and 0 other headers
+5
+equiv rc 0
+rows checked 5 -> differing lines in EQUIV.tsv
+rows that differ: 0
+== CMainGameComponent.h
+engine/CMainGameComponent.h: seen by 2881 rows (399 of them through another row's source) and 28 other headers
+2881
+equiv rc 0
+rows checked 2881 -> differing lines in EQUIV.tsv
+rows that differ: 0
+== CNetworkClient.h
+engine/CNetworkClient.h: seen by 2889 rows (401 of them through another row's source) and 29 other headers
+2889
+equiv rc 0
+rows checked 2889 -> differing lines in EQUIV.tsv
+rows that differ: 0
+== CTCHeroStats.h
+engine/CTCHeroStats.h: seen by 225 rows (16 of them through another row's source) and 0 other headers
+225
+equiv rc 0
+rows checked 225 -> differing lines in EQUIV.tsv
+rows that differ: 0
+== CTCInventoryAbilities.h
+engine/CTCInventoryAbilities.h: seen by 131 rows (23 of them through another row's source) and 0 other headers
+131
+equiv rc 0
+rows checked 131 -> differing lines in EQUIV.tsv
+rows that differ: 0
+== CTCInventoryClothing.h
+engine/CTCInventoryClothing.h: seen by 44 rows (5 of them through another row's source) and 0 other headers
+44
+equiv rc 0
+rows checked 44 -> differing lines in EQUIV.tsv
+rows that differ: 0
+== CThreadedFileManager.h
+engine/CThreadedFileManager.h: seen by 13 rows (1 of them through another row's source) and 0 other headers
+13
+equiv rc 0
+rows checked 13 -> differing lines in EQUIV.tsv
+rows that differ: 0
+OFFDONE

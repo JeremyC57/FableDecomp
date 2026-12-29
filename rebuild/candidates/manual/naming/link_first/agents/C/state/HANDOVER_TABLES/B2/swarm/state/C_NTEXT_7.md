@@ -5,7 +5,8 @@ S=SCRATCH ; L=$S/lanes/CB3. Input $L/in/C_NTEXT_7 (38 src, 38 tests, 8 hdr, all 
 - 006637d0: /d2inlS20 allowed by the coordinator; Inline-budget line has both sizes (430 without, 444 with).
 - 0041e6d3: 12 used copies cured (draft cr/tmp1/cp/out_b2/drafts/0041e6d3.cpp, Q02), 0 left; 2 unused as at HEAD. 8 local classes and 3 enums from headers, 29 stay (each tried: nt7/lc.log, reasons in the README). Test has a third own-object case (ASSIGN_SPELL_PC).
 - 00862780: 13 of 15 local classes from headers, GetPPlayerCharacter (FableWin.exe calls it there). CTCCombat and CAnimateThing stay.
-- Checks: see logs/ and $L/sh2/nt7b (chkkit), nt7/uc_*.out, nt7/trk.out, nt7/headpairs.log.
+- Checks on the last texts (07:22 to 07:40): Fable.exe 38 EQUAL (logs/retail.tsv; nt7/retail.sh OBJDIR takes the hash of the unnamed namespace of 006637d0 from the object); copies used 12 -> 0, unused 9 -> 2, new 0 (nt7/uc_h.out, uc_n.out); chkkit in $L/sh2/nt7b: vtpre 38 OK, 38 tests PASS (d1/pt_C_NTEXT_7.log), lm / slots / hdrpol / sel / calltgt good, 6b 0 clashes and 1 HEAD debt (sd6b_t.out; sd6b.out compares with the older tree wt_gen, not to be used), callers 11 LOOK lines as before (other functions behind the rows); head pairs rc 0 with 1 pair, control rc 1; error control 657 / 622 (logs/ctl.log), the 35 others explained in the README; tracker 37 moves; readers 0 differ (logs/readers.txt).
+- mv.py prints no byte comparison for 0041e6d3 (it cannot find the end of the function): use nt7/same.py. The switch FABLE_RETAIL_INVENTORY_WEAPONS_LIFETIME_PASS33 there looks needless, but without it one byte differs.
 - Tests come from nt7/tests1..4.py by `python3 nt7/mkt.py OBJDIR` (0041e6d3 by hand); error control `bash nt7/rt.sh OBJDIR ROW..`. Do NOT add the kit to hn/mkt.py (chkkit's mkt ends in a KeyError, that is right).
 - nt7/trk.sh needs nv/vtp/C_NTEXT_7/t (made by vtpre) and applies bindings, descriptive lines, manifest names and labels.
 ## Next (FINISH)

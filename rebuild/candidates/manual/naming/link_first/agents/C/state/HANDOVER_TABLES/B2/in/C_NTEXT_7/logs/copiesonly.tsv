@@ -1,0 +1,38 @@
+004189c2	TEST_NEEDED	pass	2: 100 lines differ, first: "class CWideString;" -> "void __fastcall GFLogMemoryUse();" || 4: copy ?AddRef@CIVCountedPointeeBase@@QBEXXZ (new) has no home (+10 more)
+0041e6d3	TEST_NEEDED	pass	2: 116 lines differ, first: "namespace std { template <> unsigned long& map<CCharString, unsigned long>::operator[](const CCharString&); }" -> "namespace std {" || 4: linker directives (.drectve) differ (+6 more)
+004ae9c0	NAME_ONLY	pass	1 names changed
+005140a0	TEST_NEEDED	pass	2: 15 lines differ, first: "class CThingBuilding;" -> "template void __fastcall std::__push_heap(CThingBuilding**, int, int, CThingBuilding*, CIsHouseLargerThan);" || 4: strong symbol of HEAD gone: .text ?_Push_heap@@YIXPAPAVCThingBuilding@@JJPAV1@VCIsHouseLargerThan@@@Z
+0057de14	NAME_ONLY	pass	1 names changed
+005b4ea8	NAME_ONLY	pass	2 names changed
+005f4519	NAME_ONLY	pass	4 names changed || unused copy, no home for either name, nothing refers to it: ?size@?$CRetailVector@J@@QBEKXZ -> ?size@?$vector@W4EHeroAbility@@V?$allocator@W4EHeroAbility@@@std@@@std@@QBEIXZ || unused copy, no home for either name, nothing refers to it: ?begin@?$CRetailVector@J@@QBEPAJXZ -> ?begin@?$vector@W4EHeroAbility@@V?$allocator@W4EHeroAbility@@@std@@@std@@QAEPAW4EHeroAbility@@XZ || unused copy, no home for either name, nothing refers to it: ??A?$CRetailVector@J@@QBEAAJK@Z -> ??A?$vector@W4EHeroAbility@@V?$allocator@W4EHeroAbility@@@std@@@std@@QAEAAW4EHeroAbility@@I@Z
+006637d0	TEST_NEEDED	pass	2: 37 lines differ, first: "class C3DVector {public:float X,Y,Z;C3DVector(){} FABLE_FORCEINLINE C3DVector(const C3DVector& v):X(v.X),Y(v.Y),Z(v.Z){} C3DVector(float a,float b,..." -> "namespace {" || 3: CompilerFlags "" -> "/O2 /Oy /W3 /d2inlS20" || 4: copy ??DC3DVector@@QBE?BV0@M@Z (new) has no home (+18 more)
+006d6340	NAME_ONLY	pass	1 names changed
+007214a0	TEST_NEEDED	pass	2: 11 lines differ, first: "namespace N007214a0 {" -> "template void __fastcall std::sort_heap(std::pair<long, CTCHeroMorph::CTextureLayer>*, std::pair<long, CTCHeroMorph::CTextureLayer>*, CKeyPairCompa..." || 4: linker directives (.drectve) differ (+6 more)
+00730610	TEST_NEEDED	pass	2: 8 lines differ, first: "class CDefPointeeBase { public:" -> "bool CTCDoor::IsLockableByOwner() const" || 4: copy ?Get@?$CDefPointer@$$CBVCDoorDef@@@@QBEPBVCDoorDef@@XZ (new) has no home (+2 more)
+00731be0	TEST_NEEDED	pass	2: 4 lines differ, first: "void __fastcall CTCSpotLight_SetAngle(CTCSpotLight* self, float a)" -> "void CTCSpotLight::SetAngle(float angle)" || 4: copy ??C?$CCountedPointer@VCSpotLightInfo@CTCSpotLight@@@@QBEPAVCSpotLightInfo@CTCSpotLight@@XZ (new) has no home (+1 more)
+00749d60	NAME_ONLY	pass	1 names changed
+00749dc0	NAME_ONLY	pass	1 names changed
+0077b070	NAME_ONLY	pass	1 names changed
+007bed70	NAME_ONLY	pass	1 names changed
+007bed80	NAME_ONLY	pass	1 names changed
+007c3000	NAME_ONLY	pass	1 names changed
+00819b10	TEST_NEEDED	pass	2: 32 lines differ, first: "namespace N00819b10 {" -> "template void __fastcall std::__push_heap(std::pair<EHeroMorphType, CTextureMorphEntry>*, int, int, std::pair<EHeroMorphType, CTextureMorphEntry>, ..." || 4: copy ??R?$CKeyPairCompareLess@W4EHeroMorphType@@VCTextureMorphEntry@@@@QBE_NABU?$pair@W4EHeroMorphType@@VCTextureMorphEntry@@@std@@0@Z (new) has no home (+1 more)
+0081aa50	TEST_NEEDED	pass	2: 36 lines differ, first: "enum EHeroMorphType { HERO_MORPH_NONE = 0 };" -> "template void __fastcall std::__adjust_heap(std::pair<EHeroMorphType, CTextureMorphEntry>*, int, int, std::pair<EHeroMorphType, CTextureMorphEntry>..." || 4: linker directives (.drectve) differ (+3 more)
+0081b730	TEST_NEEDED	pass	2: 44 lines differ, first: "class CTextureMorphEntry { public:" -> "template std::pair<EHeroMorphType, CTextureMorphEntry>* __fastcall std::__unguarded_partition(std::pair<EHeroMorphType, CTextureMorphEntry>*, std::..." || 4: copy ??R?$CKeyPairCompareLess@W4EHeroMorphType@@VCTextureMorphEntry@@@@QBE_NABU?$pair@W4EHeroMorphType@@VCTextureMorphEntry@@@std@@0@Z (new) has no home (+5 more)
+0081b910	TEST_NEEDED	pass	2: 20 lines differ, first: "struct SRecord20 {" -> "template void __fastcall std::__pop_heap(std::pair<EHeroMorphType, CTextureMorphEntry>*, std::pair<EHeroMorphType, CTextureMorphEntry>*, std::pair<..." || 4: linker directives (.drectve) differ (+2 more)
+0081bad0	TEST_NEEDED	pass	2: 32 lines differ, first: "class CTextureMorphEntry { public:" -> "template void __fastcall std::__make_heap(std::pair<EHeroMorphType, CTextureMorphEntry>*, std::pair<EHeroMorphType, CTextureMorphEntry>*, CKeyPairC..." || 4: linker directives (.drectve) differ (+2 more)
+0081c670	TEST_NEEDED	pass	2: 31 lines differ, first: "class CTextureMorphEntry { public:" -> "template void __fastcall std::sort_heap(std::pair<EHeroMorphType, CTextureMorphEntry>*, std::pair<EHeroMorphType, CTextureMorphEntry>*, CKeyPairCom..." || 4: linker directives (.drectve) differ (+6 more)
+0081d450	TEST_NEEDED	pass	2: 34 lines differ, first: "class CTextureMorphEntry { public:" -> "template void __fastcall std::__partial_sort(std::pair<EHeroMorphType, CTextureMorphEntry>*, std::pair<EHeroMorphType, CTextureMorphEntry>*, std::p..." || 4: linker directives (.drectve) differ (+4 more)
+00862780	TEST_NEEDED	pass	2: 144 lines differ, first: "template <class T> class CBasicString { public:" -> "class CTCCombat { public:" || 4: copy ?__stl_throw_out_of_range@std@@YAXPBD@Z (new) has no home (+11 more)
+008977f0	TEST_NEEDED	pass	2: 96 lines differ, first: "struct CTCBase_Retail;" -> "void CGameScriptInterface::ApplyHeroPenaltyForDeath() const" || 4: copy ?__stl_throw_out_of_range@std@@YAXPBD@Z (new) has no home (+10 more)
+0089aff0	NAME_ONLY	pass	2 names changed || unused copy, no home for either name, nothing refers to it: ??$GetTC@VCTCInterface30@@@CThing@@QAE_NW4ETCInterfaceType@@PAPAVCTCInterface30@@@Z -> ??$GetTC@VCTCCombat@@@CThing@@QAE_NW4ETCInterfaceType@@PAPAVCTCCombat@@@Z
+0098e1b0	NAME_ONLY	pass	1 names changed
+009ac9e0	NAME_ONLY	pass	1 names changed
+009f8c10	NAME_ONLY	pass	1 names changed
+009fd2b0	NAME_ONLY	pass	2 names changed
+00a0a940	TEST_NEEDED	pass	2: 31 lines differ, first: "struct _D3DCAPS9;" -> "void CRenderManagerCore::Init(IDirect3DDevice9* device)" || 4: copy ?GetBackBuffer@CDisplayManager@@QAEAAVCSurface@@XZ (new) has no home (+1 more)
+00aa7ea0	TEST_NEEDED	pass	2: 65 lines differ, first: "class CDataOutputStream { public:" -> "unsigned long CChunkedFileSuperChunk::CountSubChunksOfType(const char* type) const" || 4: copy ?GetChunkType@CChunkedFileChunk@@QBEPBDXZ (new) has no home (+6 more)
+00abfcd0	NAME_ONLY	pass	2 names changed
+00ac3e00	TEST_NEEDED	pass	2: 28 lines differ, first: "extern "C" void __cdecl free(void* block);" -> "class CMovableResourceMemoryPool;" || 4: copy ??0__false_type@std@@QAE@XZ (new) has no home (+14 more)
+00b5a160	TEST_NEEDED	pass	2: 27 lines differ, first: "class C2DCoordI { public:" -> "namespace NEngineInternal { extern CDisplayManager* GPDisplayManager; }" || 4: copy ?PeekBackBufferResolution@CDisplayManager@@QBEABVC2DExtentsI@@XZ (new) has no home (+1 more)
+00b8fad0	TEST_NEEDED	pass	2: 25 lines differ, first: "extern "C" void __cdecl free(void* block);" -> "void CEnginePrimitiveTypeInfo::RegisterPrimitiveManager(CEnginePrimitiveManager* manager)" || 4: copy ??0__true_type@std@@QAE@XZ (new) has no home (+20 more)
