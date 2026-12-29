@@ -1,0 +1,8 @@
+??$_Destroy@PAVCSymbolInfo@CSymbolMap@@@std@@YAXPAVCSymbolInfo@CSymbolMap@@0@Z
+??$_Destroy@VCSymbolInfo@CSymbolMap@@@std@@YAXPAVCSymbolInfo@CSymbolMap@@@Z
+??$__destroy@PAVCSymbolInfo@CSymbolMap@@V12@@std@@YAXPAVCSymbolInfo@CSymbolMap@@00@Z
+??$__destroy_aux@PAVCSymbolInfo@CSymbolMap@@@std@@YAXPAVCSymbolInfo@CSymbolMap@@0ABU__false_type@0@@Z
+?_M_set@?$vector@VCSymbolInfo@CSymbolMap@@V?$allocator@VCSymbolInfo@CSymbolMap@@@std@@@std@@IAEXPAVCSymbolInfo@CSymbolMap@@00@Z
+?allocate@?$allocator@VCSymbolInfo@CSymbolMap@@@std@@QAEPAVCSymbolInfo@CSymbolMap@@IPBX@Z
+?deallocate@?$allocator@VCSymbolInfo@CSymbolMap@@@std@@QAEXPAVCSymbolInfo@CSymbolMap@@I@Z
+?size@?$vector@VCSymbolInfo@CSymbolMap@@V?$allocator@VCSymbolInfo@CSymbolMap@@@std@@@std@@QBEIXZ

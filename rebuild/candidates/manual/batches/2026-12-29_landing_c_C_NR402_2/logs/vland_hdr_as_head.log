@@ -1,0 +1,47 @@
+addr       parity           behav  name
+00459e46   WARN RELOC_NAME: ??1?$_Rb_tree@VCCharString@@U?$pair@$$CBVCCharString@@J@std@@U?$_Select1st@U?$pair@$$CBVCCharString@@J@std@@@3@U?$less@VCCharString@@@3@V?$allocator@U?$pair@$$CBVCCharString@@J@std@@@3@@std@@QAE@XZ -> 004302cd labelled 'std::list<T_004302cd>::~list'
+00459e46   WARN RELOC_NAME: ??1?$_Rb_tree@VCCharString@@U?$pair@$$CBVCCharString@@W4EGameAction@@@std@@U?$_Select1st@U?$pair@$$CBVCCharString@@W4EGameAction@@@std@@@3@U?$less@VCCharString@@@3@V?$allocator@U?$pair@$$CBVCCharString@@W4EGameAction@@@std@@@3@@std@@QAE@XZ -> 004543c6 labelled 'std::list<T_004543c6>::~list'
+00459e46   RELOCATION_MATCH PASS   ~CPlayerGuiDef
+004af610   RELOCATION_MATCH PASS   IsQuestActive
+0098db20   RELOCATION_MATCH PASS   push_back
+009e7380   RELOCATION_MATCH PASS   remove_if<pair<CCharString, CSymbolInfo>*, CPred_HasGroupName>
+00dcdf60   RELOCATION_MATCH PASS   Init
+00f058d0   RELOCATION_MATCH PASS   WatchForRegionChange
+
+WINS: 6
+  00459e46 RELOCATION_MATCH CPlayerGuiDef::??1CPlayerGuiDef@@UAE@XZ
+  004af610 RELOCATION_MATCH CQuestManager::?IsQuestActive@CQuestManager@@QBE_NABVCCharString@@@Z
+  0098db20 RELOCATION_MATCH CIndexedArray<CCharString>::?push_back@?$CIndexedArray@VCCharString@@@@QAEXABVCCharString@@@Z
+  009e7380 RELOCATION_MATCH std::??$remove_if@PAU?$pair@VCCharString@@VCSymbolInfo@CSymbolMap@@@std@@VCPred_HasGroupName@@@std@@YIPAU?$pair@VCCharString@@VCSymbolInfo@CSymbolMap@@@0@PAU10@0VCPred_HasGroupName@@@Z
+  00dcdf60 RELOCATION_MATCH NScript::CQ_OrchardFarmRaidScript::CCrateTeamMember::?Init@CCrateTeamMember@CQ_OrchardFarmRaidScript@NScript@@EAEXXZ
+  00f058d0 RELOCATION_MATCH NScript::CQ_AmbushTradersScript::?WatchForRegionChange@CQ_AmbushTradersScript@NScript@@QAEXXZ
+addr       parity           behav  name
+00463334   WARN SHARED_HEADER_AVAILABLE CPersistTraits (engine/CPersistTraits.h)
+00463334   WARN SHARED_HEADER_AVAILABLE CPersistContext (engine/CPersistContext.h)
+00463334   WARN STANDIN_LEAF ??$TransferMultiMap@JVCCharString@@@CPersistContext@@QAEXPBDAAV?$multimap@VCCharString@@JU?$less@VCCharString@@@std@@V?$allocator@U?$pair@$$CBVCCharString@@J@std@@@3@@std@@ABJ@Z (catalog CPersistContext::TransferMap; names another function)
+00463334   RELOCATION_MATCH PASS   TransferMap
+004fe630   RELOCATION_MATCH PASS   GetNavigationSectionOffsetInFile
+009e5290   WARN SHARED_HEADER_AVAILABLE CSymbolMap (engine/CSymbolMap.h)
+009e5290   RELOCATION_MATCH PASS   GetSymbolsFromGroupName
+009e76f0   RELOCATION_MATCH PASS   _M_insert_overflow
+00def760   RELOCATION_MATCH PASS   Main
+
+WINS: 5
+  00463334 RELOCATION_MATCH CPersistContext::??$TransferMultiMap@JVCCharString@@@CPersistContext@@QAEXPBDAAV?$multimap@VCCharString@@JU?$less@VCCharString@@@std@@V?$allocator@U?$pair@$$CBVCCharString@@J@std@@@3@@std@@ABJ@Z
+  004fe630 RELOCATION_MATCH CWorldMap::?GetNavigationSectionOffsetInFile@CWorldMap@@IBE?AU?$pair@VCCharString@@J@std@@AAVCAFile@@ABV?$set@VCCharString@@U?$less@VCCharString@@@std@@V?$allocator@VCCharString@@@3@@3@@Z
+  009e5290 RELOCATION_MATCH CSymbolMap::?GetSymbolsFromGroupName@CSymbolMap@@QBE_NABVCCharString@@AAV?$CArray@VCSymbolInfo@CSymbolMap@@@@@Z
+  009e76f0 RELOCATION_MATCH std::vector::?_M_insert_overflow@?$vector@VCSymbolInfo@CSymbolMap@@V?$allocator@VCSymbolInfo@CSymbolMap@@@std@@@std@@IAEXPAVCSymbolInfo@CSymbolMap@@ABV34@ABU__false_type@2@I_N@Z
+  00def760 RELOCATION_MATCH NScript::CQ_SecretPassageScript::CSP_UndeadTrigger::?Main@CSP_UndeadTrigger@CQ_SecretPassageScript@NScript@@EAEXXZ
+addr       parity           behav  name
+00463732   RELOCATION_MATCH PASS   GFSerialiseMultiMapBinaryIn
+008330d0   RELOCATION_MATCH PASS   AutoSetupSexuality
+009e6a70   RELOCATION_MATCH PASS   __find_if
+009e7a50   RELOCATION_MATCH PASS   push_back
+00e3ac70   RELOCATION_MATCH PASS   Init
+
+WINS: 5
+  00463732 RELOCATION_MATCH _global::??$GFSerialiseMultiMapBinaryIn@JVCCharString@@U?$less@VCCharString@@@std@@@@YIXAAVCMemoryDataInputStream@@AAV?$multimap@VCCharString@@JU?$less@VCCharString@@@std@@V?$allocator@U?$pair@$$CBVCCharString@@J@std@@@3@@std@@@Z
+  008330d0 RELOCATION_MATCH CThingAICreature::?AutoSetupSexuality@CThingAICreature@@QAEXM@Z
+  009e6a70 RELOCATION_MATCH std::??$__find_if@PAU?$pair@VCCharString@@VCSymbolInfo@CSymbolMap@@@std@@VCPred_HasGroupName@@@std@@YIPAU?$pair@VCCharString@@VCSymbolInfo@CSymbolMap@@@0@PAU10@0VCPred_HasGroupName@@ABUrandom_access_iterator_tag@0@@Z
+  009e7a50 RELOCATION_MATCH std::vector::?push_back@?$vector@VCSymbolInfo@CSymbolMap@@V?$allocator@VCSymbolInfo@CSymbolMap@@@std@@@std@@QAEXABVCSymbolInfo@CSymbolMap@@@Z
+  00e3ac70 RELOCATION_MATCH NScript::CV_BordelloScript::CBordelloLady::?Init@CBordelloLady@CV_BordelloScript@NScript@@EAEXXZ

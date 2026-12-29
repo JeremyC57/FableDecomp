@@ -1,0 +1,14 @@
+# leaf ?GetNavigationSectionOffsetInFile@CWorldMapMethods@X_004fe630@@QBE?AU?$pair@VCCharString@@H@std@2@AAUCAFile@2@ABU?$set@VCCharString@@@42@@Z  source_a=yes  
+NEQ	NEQ	00516180	a	pickany	126	114	y	y	?ReadVar@CAFile@X_004fe630@@QAEXPAHPAX@Z
+EQ	EQ	0099e4b0	a,b,c	pickany	15	15	y	y	??0CCharString@@QAE@XZ
+NEQ	NEQ	0099ebf0	a,b,c	pickany	56	61	y	y	??0CCharString@@QAE@PBDJ@Z
+NOADDR	NOADDR	-	-	pickany	30	-	n	n	??_GCCharStringData@X_004fe630@@QAEPAXI@Z
+NOADDR	NOADDR	-	-	pickany	103	-	n	n	?Less@X_004fe630@@YA_NABVCCharString@@0@Z
+NEQ	NEQ	004115a0	a	pickany	41	88	y	y	??8?$CBasicString@D@X_004fe630@@QBE_NPBD@Z
+NEQ	NEQ	004b9370	a	pickany	223	112	y	y	?find@?$set@VCCharString@@@std@X_004fe630@@QBEPAUNode@3@ABVCCharString@@@Z
+NEQ	NEQ	0099e9b0	a2	pickany	51	87	n	y	?UnassignString@CCharString@@QAEXXZ
+EQ	EQ	0099eae0	a,b,c	pickany	12	12	y	y	??1CCharString@@QAE@XZ
+NEQ	NEQ	0099efb0	a,b,c	pickany	40	40	y	y	??4CCharString@@QAEABV0@ABV0@@Z
+NEQ	NEQ	0099f2e0	a	strong	101	164	y	y	?LoadFromFile@CCharString@@QAEXPAUCAFile@X_004fe630@@PAXH@Z
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	??1?$pair@VCCharString@@H@std@X_004fe630@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	28	-	n	n	??0?$pair@VCCharString@@H@std@X_004fe630@@QAE@ABVCCharString@@ABH@Z

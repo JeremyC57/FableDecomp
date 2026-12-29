@@ -1,148 +1,65 @@
-// Behaviour test for 00f058d0: src/00f058d0.cpp copied verbatim; per region-loaded message, the spies' allegiances are
-// refreshed for Gibbet Woods, the Deserted Farm and Bowerstone Jail only; a frame passes between polls.
-#include <cstdio>
-#include <cstring>
-static int fails = 0;
-#define CHECK(c) do { if (!(c)) { ++fails; printf("FAIL %d: %s\n", __LINE__, #c); } } while (0)
-// ---- source (verbatim) ----
-// NScript::CQ_AmbushTradersScript::WatchForRegionChange() -- script thread: wait for each region load; on Gibbet Woods, the Deserted Farm or Bowerstone Jail refresh the spies' allegiances
-// Leaf: ?WatchForRegionChange@CQ_AmbushTradersScript@@
-// Retail: Fable.exe (TLC, VC7.1) @ 0x00F058D0, 308 bytes. Identity: the catalog label CV_ChapelOfEvilScript::WatchForLeaving
-//   is wrong -- the thread registration at 0x00F02CEE stores this address under the name "WatchForRegionChange" (0x012F7C48)
-//   and the body calls ?RefreshSpyAllegiences@CQ_AmbushTradersScript@NScript@@ (0x00F05A10).
-// Callees: CCharString() 0x0099E4B0, ~CCharString 0x0099EAE0, CScriptBase::IsActiveThreadTerminating 0x00CB7940, Compare
-//   0x00411570 (same-TU stand-in body), RefreshSpyAllegiences 0x00F05A10, game script interface slots 7 / 22.
-// Layout: local models (no engine/ header for the quest script classes); Game +0x40.
-// Shape: the natural `region == "GibbetWoods" || ... ` with the inline CCharString ==: its null-data arm is
-//   `if (strcmp(text, "") == 0) return true; return false;` (VC7.1 branches off the repe cmpsb flags, and the non-null
-//   arms' block compares are homed in a frame byte as retail).
+// Behaviour test for 0x00F058D0 CQ_AmbushTradersScript::WatchForRegionChange, linked with the row's own object: the thread waits frame by frame for a loaded region, refreshes
+// the spies on the three regions and on no other, and ends at each of its questions; the region's string ends once.
+#pragma comment(linker, "/alternatename:@Row@8=?WatchForRegionChange@CQ_AmbushTradersScript@NScript@@QAEXXZ")
+#pragma comment(linker, "/alternatename:??0CCharString@@QAE@XZ=@StringNew@8")
+#pragma comment(linker, "/alternatename:??1CCharString@@QAE@XZ=@StringEnd@8")
+#pragma comment(linker, "/alternatename:?IsActiveThreadTerminating@CScriptBase@@QAE_NXZ=@Terminating@8")
+#pragma comment(linker, "/alternatename:?RefreshSpyAllegiences@CQ_AmbushTradersScript@NScript@@QAEXXZ=@Refresh@8")
+#include <stdio.h>
+#include <stdlib.h>
 #include <string.h>
-#pragma auto_inline(off)
-long __fastcall Compare(const char* a, const char* b)       // 0x00411570 (the landed body, stand-in)
-{
-    for (;;) {
-        char ca = *a;
-        if (ca == 0 && *b == 0)
-            return 0;
-        char cb = *b;
-        if (ca < cb)
-            return -1;
-        if (ca > cb)
-            return 1;
-        ++a;
-        ++b;
-    }
-}
-#pragma auto_inline(on)
+struct SNode; 
 #pragma pack(push, 1)
-struct CBasicStringChar {                       // CBasicString<char>, 13 bytes
-    char*         PData;                        // +0x00
-    unsigned long StringLength;                 // +0x04
-    unsigned long DataLength : 31;              // +0x08
-    bool          UseFastExtend : 1;            // +0x0c
-    bool operator==(const char* text) const { return Compare(PData, text) == 0; }   // 0x004115A0 (inlined here)
-};
-class CCharStringData { public:                        // 17 bytes
-    CBasicStringChar Data;                      // +0x00
-    long             NoRefs;                    // +0x0d
-};
+struct SText { const char* Chars; unsigned long Length; unsigned long Room; unsigned char Fast; long Refs; };   // CCharStringData, 17 bytes
 #pragma pack(pop)
-class CCharString { public:
-    CCharStringData* PStringData;
-    CCharString();                                          // 0x0099E4B0
-    ~CCharString();                                         // 0x0099EAE0
-    bool operator==(const char* text) const
-    {
-        if (PStringData == 0) {
-            if (strcmp(text, "") == 0)
-                return true;
-            return false;
-        }
-        return PStringData->Data == text;
-    }
-};
-class CGameScriptInterface { public:                   // retail vtable 0x01260F0C (slots: ghidra_out/cgsi_slots_aligned.tsv)
-    virtual void v000(); virtual void v001(); virtual void v002(); virtual void v003(); virtual void v004(); virtual void v005(); virtual void v006();
-    virtual void NewScriptFrame() const;   // slot 7 (+0x1c) CGameScriptInterface::NewScriptFrame @ 0x006E7410
-    virtual void v008(); virtual void v009(); virtual void v010(); virtual void v011(); virtual void v012(); virtual void v013(); virtual void v014(); virtual void v015(); virtual void v016(); virtual void v017();
-    virtual void v018(); virtual void v019(); virtual void v020(); virtual void v021();
-    virtual bool MsgOnRegionLoaded(CCharString& region) const;   // slot 22 (+0x58) CGameScriptInterface::MsgOnRegionLoaded @ 0x008933F0
-};
-class CScriptBase { public:                                        // retail 0x40 bytes
-    virtual void v00();
-    unsigned char _body[0x3c];
-    bool IsActiveThreadTerminating();                       // 0x00CB7940
-};
-struct CQuestScriptBase : CScriptBase {
-    CGameScriptInterface* Game;                             // +0x40
-    void*                 Data;                             // +0x44
-};
-struct CQ_AmbushTradersScript : CQuestScriptBase {
-    void RefreshSpyAllegiences();                           // 0x00F05A10
-    void WatchForRegionChange();
-};
-void CQ_AmbushTradersScript::WatchForRegionChange()
+struct SPair { SText* Key; long Value; };                                   // pair<const CCharString, long>
+struct SNode { bool Black; SNode* Parent; SNode* Left; SNode* Right; SPair Item; };   // colour +0, parent +4, left +8, right +0x0c, value +0x10
+struct STree { SNode* Header; unsigned long Count; long Less; };
+static int g_line = 0;
+#define NEED(x) if (!(x)) { if (!g_line) g_line = __LINE__; }
+extern "C" void __cdecl Unexpected() { printf("FAIL a call that is not expected\n"); exit(1); }
+static void Text(SText& t, const char* chars) { t.Chars = chars; t.Length = (unsigned long)strlen(chars); t.Refs = 1; }
+static void Put(SNode& n, bool black, SNode* parent, SNode* left, SNode* right) { n.Black = black; n.Parent = parent; n.Left = left; n.Right = right; }
+static int Done(const char* pass) { if (g_line) { printf("FAIL line %d\n", g_line); return 1; } printf("%s\n", pass); return 0; }
+static char g_log[4000]; static int g_live = 0;                             // the order of the calls, and the strings that are alive
+static void Log(const char* what) { if (strlen(g_log) + strlen(what) < sizeof(g_log) - 2) strcat(g_log, what); }
+static SText g_pool[400]; static int g_used = 0;
+static SText* Make(const char* chars) { SText* t = &g_pool[g_used < 399 ? g_used++ : 399]; Text(*t, chars); return t; }
+extern "C" SText** __fastcall StringNew(SText** self, int) { ++g_live; *self = 0; return self; }                                  // 0x0099E4B0
+extern "C" SText** __fastcall StringText(SText** self, int, const char* chars, long length) { NEED(length == -1); ++g_live; *self = Make(chars); return self; }   // 0x0099EBF0
+extern "C" SText** __fastcall StringCopy(SText** self, int, SText* const* other) { ++g_live; *self = *other; return self; }       // 0x0099EC30
+extern "C" SText** __fastcall StringAssign(SText** self, int, SText* const* other) { *self = *other; return self; }               // 0x0099EFB0
+extern "C" void __fastcall StringEnd(SText** self, int) { --g_live; *self = 0; }                                                 // 0x0099EAE0
+static const char* Chars(SText* t) { return t ? t->Chars : "(none)"; }
+static void Expect(const char* log, int line) { if (strcmp(g_log, log) != 0 && !g_line) { printf("log %s\nnot %s\n", g_log, log); g_line = line; } if (g_live != 0 && !g_line) { printf("live %d\n", g_live); g_line = line; } g_log[0] = 0; g_live = 0; }
+struct SInfo { unsigned long RefCount; void (__fastcall* DeleteFunc)(void*); void* Data; };                 // CCPPointerInfo
+struct SThing { void** Slots; void* Data; SInfo* Info; };                                                   // CScriptThing, 12 bytes
+struct SGame { void** Slots; };                                                                             // CGameScriptInterface
+static void* g_gameSlots[918]; static void* g_thingSlots[79]; static SGame g_game = { g_gameSlots };
+static void Slots() { int i; for (i = 0; i < 918; ++i) g_gameSlots[i] = (void*)Unexpected; for (i = 0; i < 79; ++i) g_thingSlots[i] = (void*)Unexpected; }
+static struct { unsigned char Base[0x40]; SGame* Game; void* Data; } g_script; static int g_questions, g_endAt, g_at; static const char* const* g_regions;
+extern "C" bool __fastcall Terminating(void* self, int) { NEED(self == &g_script); Log("?"); return ++g_questions >= g_endAt; }     // 0x00CB7940
+extern "C" void __fastcall Refresh(void* self, int) { NEED(self == &g_script); Log("R"); }                 // 0x00F05A10
+static void __fastcall NewFrame(void* self, int) { NEED(self == &g_game); Log("f"); }
+static bool __fastcall RegionLoaded(void* self, int, SText** region)
 {
-    CCharString region;
-    while (!IsActiveThreadTerminating()) {
-        while (!Game->MsgOnRegionLoaded(region)) {
-            Game->NewScriptFrame();
-            if (IsActiveThreadTerminating())
-                return;
-        }
-        if (IsActiveThreadTerminating())
-            return;
-        if (region == "GibbetWoods" || region == "DesertedFarm" || region == "BowerstoneJail") {
-            if (IsActiveThreadTerminating())
-                return;
-            RefreshSpyAllegiences();
-        }
-        Game->NewScriptFrame();
-    }
+    NEED(self == &g_game && g_live == 1); const char* r = g_regions[g_at]; if (r) ++g_at; else { Log("-"); return false; }
+    if (!*r) { Log("-"); return false; }
+    *region = strcmp(r, "0") == 0 ? 0 : Make(r); Log("L"); return true;
 }
-// ---- end source ----
-void CGameScriptInterface::v000() {} void CGameScriptInterface::v001() {} void CGameScriptInterface::v002() {} void CGameScriptInterface::v003() {} void CGameScriptInterface::v004() {} void CGameScriptInterface::v005() {} void CGameScriptInterface::v006() {} void CGameScriptInterface::v008() {} void CGameScriptInterface::v009() {} void CGameScriptInterface::v010() {} void CGameScriptInterface::v011() {} void CGameScriptInterface::v012() {} void CGameScriptInterface::v013() {} void CGameScriptInterface::v014() {} void CGameScriptInterface::v015() {} void CGameScriptInterface::v016() {} void CGameScriptInterface::v017() {} void CGameScriptInterface::v018() {} void CGameScriptInterface::v019() {} void CGameScriptInterface::v020() {} void CGameScriptInterface::v021() {}
-static int g_checks, g_limit, g_frames, g_msgs, g_refresh, g_ctors, g_dtors;
-static CCharStringData* g_regions[8]; static bool g_loaded[8]; static int g_count;
-CCharString::CCharString() : PStringData(0) { ++g_ctors; }
-CCharString::~CCharString() { ++g_dtors; }
-bool CScriptBase::IsActiveThreadTerminating() { return ++g_checks > g_limit; }
-void CQ_AmbushTradersScript::RefreshSpyAllegiences() { ++g_refresh; }
-void CGameScriptInterface::NewScriptFrame() const { ++g_frames; }
-bool CGameScriptInterface::MsgOnRegionLoaded(CCharString& region) const
-{
-    int i = g_msgs++;
-    if (i >= g_count || !g_loaded[i]) return false;
-    region.PStringData = g_regions[i];
-    return true;
-}
-static CCharStringData MakeData(char* text) { CCharStringData d; memset(&d, 0, sizeof(d)); d.Data.PData = text; d.Data.StringLength = (unsigned long)strlen(text); return d; }
-static void Run(CQ_AmbushTradersScript& s, int limit) { g_checks = 0; g_limit = limit; g_frames = 0; g_msgs = 0; g_refresh = 0; s.WatchForRegionChange(); }
+extern "C" void __fastcall Row(void* self, int);
+static void Try(const char* const* regions, int endAt, const char* log, int line) { g_regions = regions; g_endAt = endAt; g_questions = g_at = 0; Row(&g_script, 0); Expect(log, line); }
 int main()
 {
-    static char t1[] = "GibbetWoods", t2[] = "DesertedFarm", t3[] = "BowerstoneJail", t4[] = "Oakvale", t5[] = "GibbetWood";
-    CCharStringData d1 = MakeData(t1), d2 = MakeData(t2), d3 = MakeData(t3), d4 = MakeData(t4), d5 = MakeData(t5);
-    CGameScriptInterface game;
-    static long raw[0x48 / 4]; memset(raw, 0, sizeof(raw));
-    CQ_AmbushTradersScript& s = *(CQ_AmbushTradersScript*)raw; s.Game = &game;
-    // nothing loaded: inner wait loop frames until termination
-    g_count = 0; Run(s, 3);
-    CHECK(g_refresh == 0 && g_frames == 3 && g_msgs == 3 && g_ctors == 1 && g_dtors == 1);
-    // each spy region refreshes; other names (and a null block) do not
-    CCharStringData* list[7] = { &d1, &d4, &d2, 0, &d3, &d5, &d1 };
-    for (int i = 0; i < 7; ++i) { g_regions[i] = list[i]; g_loaded[i] = true; }
-    g_count = 7; Run(s, 1000);
-    CHECK(g_refresh == 4);
-    CHECK(g_msgs > 7 && g_frames == g_msgs);   // one frame per poll: 7 after the regions, then the empty waits
-    // a wait frame before the region arrives
-    g_regions[0] = &d2; g_loaded[0] = false; g_regions[1] = &d2; g_loaded[1] = true; g_count = 2; Run(s, 1000);
-    CHECK(g_refresh == 1 && g_msgs > 2);
-    // termination right after the region message: no refresh
-    g_loaded[0] = true; g_regions[0] = &d1; g_count = 1; Run(s, 1);
-    CHECK(g_refresh == 0 && g_checks == 2);
-    // termination after the spy test, before the refresh
-    Run(s, 2);
-    CHECK(g_refresh == 0 && g_checks == 3);
-    if (fails == 0) printf("00f058d0_TEST PASS\n"); else printf("00f058d0_TEST FAIL\n");
-    return fails;
+    Slots(); g_gameSlots[7] = (void*)NewFrame; g_gameSlots[22] = (void*)RegionLoaded; g_script.Game = &g_game;
+    static const char* const all[] = { "", "", "GibbetWoods", "Oakvale", "DesertedFarm", "BowerstoneJail", "0", "Gibbet", "GibbetWoodsX", 0 };
+    Try(all, 1, "?", __LINE__);
+    Try(all, 2, "?-f?", __LINE__);
+    Try(all, 3, "?-f?-f?", __LINE__);
+    Try(all, 4, "?-f?-f?L?", __LINE__);
+    Try(all, 5, "?-f?-f?L??", __LINE__);                                    // the end between the region and the refresh
+    Try(all, 6, "?-f?-f?L??Rf?", __LINE__);
+    Try(all, 8, "?-f?-f?L??Rf?L?f?", __LINE__);                             // another region: no refresh
+    Try(all, 20, "?-f?-f?L??Rf?L?f?L??Rf?L??Rf?L?f?L?f?L?f?", __LINE__);    // the two others; no text, a shorter name and a longer one do nothing
+    return Done("00f058d0_TEST PASS");
 }

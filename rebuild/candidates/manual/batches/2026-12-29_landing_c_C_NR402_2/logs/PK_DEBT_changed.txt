@@ -1,0 +1,12 @@
+00431606 debt copy changed: ??M?$CBasicString@D@@QBE_NABV0@@Z (comdat_cmp DIFFERENT from HEAD's own copy, $S/land_c_C_NR402_2/pk/debtcmp)
+004316cf debt copy changed: ??MCCharString@@QBE_NABV0@@Z (comdat_cmp DIFFERENT from HEAD's own copy, $S/land_c_C_NR402_2/pk/debtcmp)
+004316cf debt copy changed: ??R?$less@VCCharString@@@std@@QBE_NABVCCharString@@0@Z (comdat_cmp DIFFERENT from HEAD's own copy, $S/land_c_C_NR402_2/pk/debtcmp)
+004316cf no-home debt copy changed: ??R?$_Select1st@U?$pair@$$CBVCCharString@@J@std@@@std@@QBEABVCCharString@@ABU?$pair@$$CBVCCharString@@J@1@@Z
+004636cf debt copy changed: ??MCCharString@@QBE_NABV0@@Z (comdat_cmp DIFFERENT from HEAD's own copy, $S/land_c_C_NR402_2/pk/debtcmp)
+004636cf debt copy changed: ??R?$less@VCCharString@@@std@@QBE_NABVCCharString@@0@Z (comdat_cmp DIFFERENT from HEAD's own copy, $S/land_c_C_NR402_2/pk/debtcmp)
+004636cf no-home debt copy changed: ??R?$_Select1st@U?$pair@$$CBVCCharString@@J@std@@@std@@QBEABVCCharString@@ABU?$pair@$$CBVCCharString@@J@1@@Z
+00463732 no-home debt copy changed: ??0?$CPersistTraits@J@@QAE@XZ
+009e5290 no-home debt copy changed: ??8CCharString@@QBE_NABV0@@Z
+00dcdf60 no-home debt copy changed: ??8CCharString@@QBE_NPBD@Z
+00def760 no-home debt copy changed: ??8CCharString@@QBE_NPBD@Z
+00e3ac70 no-home debt copy changed: ??8CCharString@@QBE_NPBD@Z

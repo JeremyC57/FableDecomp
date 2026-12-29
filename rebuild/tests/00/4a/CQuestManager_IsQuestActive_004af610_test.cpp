@@ -1,56 +1,47 @@
-#include <cstdio>
-
-// Behaviour model of CQuestManager::IsQuestActive (0x004AF610): walk the active-quest list; CCharString equality is
-// same data block -> equal, otherwise both non-null with equal length and an equal signed compare.
-class CCharStringData { public: const char* m_pData; unsigned long m_length; };
-static long Compare(const char* a, const char* b)
+// Behaviour test for 0x004AF610 CQuestManager::IsQuestActive, linked with the row's own object: the list of active quests is read from its first node to the head node, a quest
+// counts by the text of its name.
+#pragma comment(linker, "/alternatename:@Row@12=?IsQuestActive@CQuestManager@@QBE_NABVCCharString@@@Z")
+#include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
+struct SNode; 
+#pragma pack(push, 1)
+struct SText { const char* Chars; unsigned long Length; unsigned long Room; unsigned char Fast; long Refs; };   // CCharStringData, 17 bytes
+#pragma pack(pop)
+struct SPair { SText* Key; long Value; };                                   // pair<const CCharString, long>
+struct SNode { bool Black; SNode* Parent; SNode* Left; SNode* Right; SPair Item; };   // colour +0, parent +4, left +8, right +0x0c, value +0x10
+struct STree { SNode* Header; unsigned long Count; long Less; };
+static int g_line = 0;
+#define NEED(x) if (!(x)) { if (!g_line) g_line = __LINE__; }
+extern "C" void __cdecl Unexpected() { printf("FAIL a call that is not expected\n"); exit(1); }
+static void Text(SText& t, const char* chars) { t.Chars = chars; t.Length = (unsigned long)strlen(chars); t.Refs = 1; }
+static void Put(SNode& n, bool black, SNode* parent, SNode* left, SNode* right) { n.Black = black; n.Parent = parent; n.Left = left; n.Right = right; }
+static int Done(const char* pass) { if (g_line) { printf("FAIL line %d\n", g_line); return 1; } printf("%s\n", pass); return 0; }
+struct SQuest { unsigned long Rest[12]; SText* Name; unsigned long Behind; };                               // CActiveQuest: QuestName +0x30
+struct SListNode { SListNode* Next; SListNode* Previous; SQuest* Data; void* Info; };
+struct SManager { unsigned long Rest[14]; SListNode* Quests; unsigned long Behind; };                       // ActiveQuests +0x38
+extern "C" bool __fastcall Row(const SManager* self, int, SText* const* name);
+static SListNode h, n[4]; static SQuest q[4]; static SManager m;
+static void List(int count)
 {
-    for (;;) {
-        char ca = *a;
-        if (ca == 0 && *b == 0) return 0;
-        char cb = *b;
-        if (ca < cb) return -1;
-        if (ca > cb) return 1;
-        ++a; ++b;
-    }
+    h.Next = &h; h.Previous = &h; h.Data = 0;                                                               // the head node has no quest
+    for (int i = 0; i < count; ++i) { n[i].Data = &q[i]; n[i].Next = &h; n[i].Previous = h.Previous; h.Previous->Next = &n[i]; h.Previous = &n[i]; }
 }
-class CCharString { public:
-    CCharStringData* PStringData;
-    bool operator==(const CCharString& o) const
-    {
-        if (PStringData == o.PStringData) return true;
-        if (PStringData && o.PStringData && PStringData->m_length == o.PStringData->m_length)
-            return Compare(PStringData->m_pData, o.PStringData->m_pData) ? false : true;
-        return false;
-    }
-};
-struct CActiveQuest { long ID; CCharString QuestName; };
-struct Node { Node* next; Node* prev; CActiveQuest* data; };
-class CQuestManager { public:
-    Node* ActiveQuests;
-    bool IsQuestActive(const CCharString& name) const
-    {
-        Node* end = ActiveQuests;
-        for (Node* it = ActiveQuests->next; it != end; it = it->next)
-            if (it->data->QuestName == name) return true;
-        return false;
-    }
-};
-
 int main()
 {
-    CCharStringData arena = { "Q_Arena", 7 }, arena2 = { "Q_Arena", 7 }, arenb = { "Q_Arenb", 7 }, longer = { "Q_ArenaX", 8 }, guild = { "Q_Guild", 7 };
-    CActiveQuest q1 = { 1, { &guild } }, q2 = { 2, { &arena } }, q3 = { 3, { 0 } };
-    Node head, n1, n2, n3;
-    head.next = &n1; n1.next = &n2; n2.next = &n3; n3.next = &head;
-    n1.data = &q1; n2.data = &q2; n3.data = &q3;
-    CQuestManager qm = { &head };
-    CCharString sameBlock = { &arena }, sameText = { &arena2 }, other = { &arenb }, len8 = { &longer }, empty = { 0 };
-    if (!qm.IsQuestActive(sameBlock) || !qm.IsQuestActive(sameText)) { std::printf("004af610_TEST FAIL\n"); return 1; }
-    if (qm.IsQuestActive(other) || qm.IsQuestActive(len8)) { std::printf("004af610_TEST FAIL\n"); return 1; }
-    if (!qm.IsQuestActive(empty)) { std::printf("004af610_TEST FAIL\n"); return 1; }          // q3's null name equals a null name
-    head.next = &head; CQuestManager none = { &head };
-    if (none.IsQuestActive(sameBlock)) { std::printf("004af610_TEST FAIL\n"); return 1; }
-    std::printf("004af610_TEST PASS\n");
-    return 0;
+    SText a, b, c, d, same, shorter, longer, other, fake;
+    Text(a, "QUEST_A"); Text(b, "QUEST_B"); Text(c, "QUEST_C"); Text(d, "QUEST_D"); Text(same, "QUEST_C"); Text(shorter, "QUEST_"); Text(longer, "QUEST_CC"); Text(other, "QUEST_X");
+    Text(fake, "QUEST_C"); fake.Length = 8;
+    memset(&m, 0x55, sizeof(m)); m.Quests = &h; memset(q, 0x55, sizeof(q));
+    q[0].Name = &a; q[1].Name = &b; q[2].Name = &c; q[3].Name = &d;
+    for (int count = 0; count <= 4; ++count) {
+        List(count); SText* all[4] = { &a, &b, &c, &d };
+        for (int i = 0; i < 4; ++i) NEED(Row(&m, 0, &all[i]) == (i < count));
+        SText* key = &same; NEED(Row(&m, 0, &key) == (count > 2));                                          // the same letters in another block
+        SText* no[4] = { &shorter, &longer, &other, 0 };
+        for (int k = 0; k < 4; ++k) NEED(!Row(&m, 0, &no[k]));
+        key = &fake; NEED(!Row(&m, 0, &key));                                                              // another length: not equal, whatever the text says
+    }
+    q[1].Name = 0; SText* none = 0; NEED(Row(&m, 0, &none)); SText* key = &c; NEED(Row(&m, 0, &key));        // two names without text data are equal
+    return Done("004af610_TEST PASS");
 }

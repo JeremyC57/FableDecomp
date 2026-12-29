@@ -1,47 +1,54 @@
-#include "fable_compiler.h"
+// Behaviour test for 0x009E76F0 std::vector<CSymbolMap::CSymbolInfo>::_M_insert_overflow, linked with the row's own object: the new block has room for the old records and the larger of
+// their number and the count; the records before the place, the new ones, and (when not at the end) the records behind it are copied, then the old ones end.
+#pragma comment(linker, "/alternatename:@Row@28=?_M_insert_overflow@?$vector@VCSymbolInfo@CSymbolMap@@V?$allocator@VCSymbolInfo@CSymbolMap@@@std@@@std@@IAEXPAVCSymbolInfo@CSymbolMap@@ABV34@ABU__false_type@2@I_N@Z")
+#pragma comment(linker, "/alternatename:??0CCharString@@QAE@ABV0@@Z=@StringCopy@12")
+#pragma comment(linker, "/alternatename:??1CCharString@@QAE@XZ=@StringEnd@8")
 #include <stdio.h>
-// std::vector::_M_insert_overflow(...) -- Grow storage and insert string-bearing records.
-// Leaf: ?_M_insert_overflow@?$vector@VCSymbolInfo@CSymbolMap@@V?$allocator@VCSymbolInfo@CSymbolMap@@@std@@@std@@QAEXPAVCSymbolInfo@CSymbolMap@@ABV34@ABU__false_type@2@I_N@Z
-// Identity: Own GetSymbolsFromGroupName009e5290 outputs CArray<CSymbolInfo>; original GroupName/EntryName/Val and class V. Helpers009e5fa0/009e5fe0/_M_clear009e7250.
-// Layout: original element12 with two CCharString pointers then one word; outer class used only as nested type scope; real STLport vector12.
-#include <new>
 #include <stdlib.h>
-#ifndef _MSC_VER
-#define __fastcall
-#define __forceinline inline
-#define __declspec(x)
-#endif
-namespace std {
-struct __false_type {__false_type(){}};
-template<class T>class allocator{};
-template<class V,class T,class A>class _STLP_alloc_proxy:public A {public:V _M_data;};
-template<class T,class A>class _Vector_base {public:T* _M_start;T* _M_finish;_STLP_alloc_proxy<T*,T,A> _M_end_of_storage;};
-template<class T,class U>FABLE_FORCEINLINE void _Construct(T* p,const U& value){new(p)T(value);}
-template<class Input,class Output>__declspec(noinline) Output __fastcall __uninitialized_copy(Input first,Input last,Output result,const __false_type&){for(;first!=last;++first,++result)_Construct(result,*first);return result;}
-template<class Iter,class Size,class T>__declspec(noinline) Iter __fastcall __uninitialized_fill_n(Iter first,Size count,const T& value,const __false_type&){for(;count>0;--count,++first)_Construct(first,value);return first;}
-template<class T>FABLE_FORCEINLINE const T& max(const T& a,const T& b){return a<b?b:a;}
-template<class T,class A=allocator<T> >class vector:public _Vector_base<T,A> {public:
-__declspec(noinline) void _M_insert_overflow(T* position,const T& value,const __false_type&,unsigned int count,bool atEnd){
-const unsigned int oldSize=this->_M_finish-this->_M_start;const unsigned int length=oldSize+max(oldSize,count);
-T* start=length?(T*)malloc(length*sizeof(T)):0;
-T* finish=__uninitialized_copy(this->_M_start,position,start,__false_type());
-if(count==1){new(finish)T(value);++finish;}else finish=__uninitialized_fill_n(finish,count,value,__false_type());
-if(!atEnd)finish=__uninitialized_copy(position,this->_M_finish,finish,__false_type());
-_M_clear();
-this->_M_finish=finish;this->_M_start=start;this->_M_end_of_storage._M_data=start+length;
+#include <string.h>
+struct SNode; 
+#pragma pack(push, 1)
+struct SText { const char* Chars; unsigned long Length; unsigned long Room; unsigned char Fast; long Refs; };   // CCharStringData, 17 bytes
+#pragma pack(pop)
+struct SPair { SText* Key; long Value; };                                   // pair<const CCharString, long>
+struct SNode { bool Black; SNode* Parent; SNode* Left; SNode* Right; SPair Item; };   // colour +0, parent +4, left +8, right +0x0c, value +0x10
+struct STree { SNode* Header; unsigned long Count; long Less; };
+static int g_line = 0;
+#define NEED(x) if (!(x)) { if (!g_line) g_line = __LINE__; }
+extern "C" void __cdecl Unexpected() { printf("FAIL a call that is not expected\n"); exit(1); }
+static void Text(SText& t, const char* chars) { t.Chars = chars; t.Length = (unsigned long)strlen(chars); t.Refs = 1; }
+static void Put(SNode& n, bool black, SNode* parent, SNode* left, SNode* right) { n.Black = black; n.Parent = parent; n.Left = left; n.Right = right; }
+static int Done(const char* pass) { if (g_line) { printf("FAIL line %d\n", g_line); return 1; } printf("%s\n", pass); return 0; }
+struct SInfo { SText* Group; SText* Entry; long Val; };                                                     // CSymbolInfo, 12 bytes
+struct SArray { SInfo* First; SInfo* Last; SInfo* End; unsigned long Behind; };
+static int g_copies, g_ends; static int g_alive[64]; static SText t[64];                                    // strings alive for each text
+extern "C" SText** __fastcall StringCopy(SText** self, int, SText* const* other) { ++g_copies; ++g_alive[*other - t]; *self = *other; return self; }   // 0x0099EC30
+extern "C" void __fastcall StringEnd(SText** self, int) { ++g_ends; --g_alive[*self - t]; }                // 0x0099EAE0
+extern "C" void __fastcall Row(SArray* self, int, SInfo* position, const SInfo* value, const void* tag, unsigned int count, bool atEnd);
+static void Try(int used, int at, int count, bool atEnd)
+{
+    char tag = 0; SArray v; v.Behind = 0x55; v.First = used ? (SInfo*)malloc(used * sizeof(SInfo)) : 0; v.Last = v.End = v.First + used;
+    memset(g_alive, 0, sizeof(g_alive)); g_copies = g_ends = 0; int i;
+    for (i = 0; i < used; ++i) { v.First[i].Group = &t[2 * i]; v.First[i].Entry = &t[2 * i + 1]; v.First[i].Val = 100 + i; g_alive[2 * i] = g_alive[2 * i + 1] = 1; }
+    SInfo x; x.Group = &t[60]; x.Entry = &t[61]; x.Val = 7;
+    Row(&v, 0, v.First + at, &x, &tag, count, atEnd);
+    int behind = atEnd ? 0 : used - at, all = at + count + behind;
+    NEED(v.Last - v.First == all && v.End - v.First == used + (used > count ? used : count) && v.Behind == 0x55);
+    NEED(g_copies == 2 * all && g_ends == 2 * used && g_alive[60] == count && g_alive[61] == count && x.Val == 7);
+    for (i = 0; i < all; ++i) {
+        if (i >= at && i < at + count) { NEED(v.First[i].Group == &t[60] && v.First[i].Entry == &t[61] && v.First[i].Val == 7); }
+        else { int k = i < at ? i : i - count; NEED(v.First[i].Group == &t[2 * k] && v.First[i].Entry == &t[2 * k + 1] && v.First[i].Val == 100 + k && g_alive[2 * k] == 1 && g_alive[2 * k + 1] == 1); }
+    }
+    free(v.First);
 }
-void push_back(const T& value){if(this->_M_finish!=this->_M_end_of_storage._M_data){new(this->_M_finish)T(value);++this->_M_finish;}else _M_insert_overflow(this->_M_finish,value,__false_type(),1,true);}
-protected:__declspec(noinline) void _M_clear(){T* last=this->_M_finish;for(T* p=this->_M_start;p!=last;++p)p->~T();if(this->_M_start)free(this->_M_start);}
-};
+int main()
+{
+    for (int i = 0; i < 64; ++i) Text(t[i], "x");
+    for (int used = 0; used <= 6; ++used) for (int count = 0; count <= 8; ++count) {
+        if (used + count == 0) continue;
+        Try(used, used, count, true);
+        for (int at = 0; at <= used; ++at) Try(used, at, count, false);
+    }
+    Try(20, 20, 1, true); Try(20, 3, 1, false); Try(5, 2, 1, true);                                          // told that it is the end: what stands behind is not copied
+    return Done("009e76f0_TEST PASS");
 }
-class CCharStringData;class CCharString{public:CCharStringData* PStringData;CCharString();CCharString(const CCharString&);~CCharString();};
-class CSymbolMap{public:class CSymbolInfo{public:CCharString GroupName,EntryName;long Val;};};
-typedef CSymbolMap::CSymbolInfo Element;
-template void std::vector<Element>::_M_insert_overflow(Element*,const Element&,const std::__false_type&,unsigned int,bool);
-
-class CCharStringData{public:int Refs;};static CCharStringData names[32];static int copies,destroyed;
-CCharString::CCharString():PStringData(0){}CCharString::CCharString(const CCharString& other):PStringData(other.PStringData){++copies;if(PStringData)++PStringData->Refs;}CCharString::~CCharString(){++destroyed;if(PStringData)--PStringData->Refs;}
-static void init(Element& x,int n){x.GroupName.PStringData=&names[n];++names[n].Refs;x.EntryName.PStringData=&names[n+12];++names[n+12].Refs;x.Val=n;}
-static bool same(const Element& x,const Element& y){return x.GroupName.PStringData==y.GroupName.PStringData&&x.EntryName.PStringData==y.EntryName.PStringData&&x.Val==y.Val;}
-static bool run(unsigned int count,bool atEnd){std::vector<Element> v;v._M_start=(Element*)malloc(3*sizeof(Element));v._M_finish=v._M_start+3;v._M_end_of_storage._M_data=v._M_finish;Element originals[3],input;for(int i=0;i<3;++i){init(originals[i],i+1);new(v._M_start+i)Element(originals[i]);}init(input,9);unsigned int pos=atEnd?3:1;int before=copies;v._M_insert_overflow(v._M_start+pos,input,std::__false_type(),count,atEnd);bool ok=(unsigned int)(v._M_finish-v._M_start)==3+count&&(unsigned int)(v._M_end_of_storage._M_data-v._M_start)==3+(3<count?count:3)&&copies-before==(int)(3+count)*2;for(unsigned int i=0;i<pos;++i)ok=ok&&same(v._M_start[i],originals[i]);for(unsigned int j=0;j<count;++j)ok=ok&&same(v._M_start[pos+j],input);if(!atEnd)for(unsigned int k=pos;k<3;++k)ok=ok&&same(v._M_start[count+k],originals[k]);for(Element* p=v._M_start;p!=v._M_finish;++p)p->~Element();free(v._M_start);return ok;}
-int main(){bool ok=run(1,false)&&run(4,false)&&run(1,true)&&run(0,false)&&run(5,true);for(int n=0;n<32;++n)ok=ok&&names[n].Refs==0;puts(ok?"009e76f0_TEST PASS":"009e76f0_TEST FAIL");return ok?0:1;}

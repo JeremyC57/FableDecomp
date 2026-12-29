@@ -27,33 +27,11 @@
 #define FABLE_RETAIL_CSPAWNEDFUNCBASE_PREDICATE_DTOR_DECL_ONLY
 #include "fable_compiler.h"
 #include <string.h>
-#pragma pack(push, 1)
-struct CBasicStringChar {                              // CBasicString<char>, 13 bytes
-    char*         PData;                               // +0x00
-    unsigned long StringLength;                        // +0x04
-    unsigned long DataLength : 31;                     // +0x08
-    bool          UseFastExtend : 1;                   // +0x0c
-};
-class CCharStringData { public:                               // 17 bytes
-    CBasicStringChar Data;                             // +0x00
-    long             NoRefs;                           // +0x0d
-};
-#pragma pack(pop)
-long __fastcall Compare(const char* a, const char* b); // 0x00411570 CBasicString<char>::Compare
-class CCharString { public:
-    CCharStringData* PStringData;
-    CCharString(const char* text, long length = -1);   // 0x0099EBF0
-    ~CCharString();                                    // 0x0099EAE0
-    bool operator==(const char* text) const
-    {
-        if (PStringData == 0) {
-            if (strcmp(text, "") == 0)
-                return true;
-            return false;
-        }
-        return Compare(PStringData->Data.PData, text) ? false : true;
-    }
-};
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_CBASICSTRING_COMPARE_BODY
+#define FABLE_RETAIL_CBASICSTRING_TEXT_EQ_COMPARE_ZERO
+#define FABLE_RETAIL_BEARDY_ORIGINAL_TEXT_COMPARISON_PASS27
+#include "fable_string.h"
 CCharString __fastcall operator+(const CCharString& left, const CCharString& right);   // 0x0099F570
 CCharString __fastcall operator+(const char* left, const CCharString& right);          // 0x0099F690
 #include "engine/C3DVector.h"
@@ -65,13 +43,7 @@ void operator delete(void* p);                         // 0x00BFE9BC
 // Retail expands these at this row's sites (the local model had them in class): defined inline after the header.
 FABLE_FORCEINLINE CScriptThing& CScriptThing::operator=(const CScriptThing& other) { PImp = other.PImp; return *this; }
 inline CScriptThing::CScriptThing(const CScriptThing& other) : CBaseClass(other), PImp(other.PImp) { }
-struct CScriptThingVector {                            // STLport vector<CScriptThing>
-    CScriptThing* _M_start;
-    CScriptThing* _M_finish;
-    CScriptThing* _M_end_of_storage;
-    unsigned int size() const { return _M_finish - _M_start; }
-    CScriptThing& operator[](unsigned int n) { return _M_start[n]; }
-};
+#include "stlport/fable_containers.h"
 bool __fastcall IsDistanceBetweenThingsUnder(const CScriptThing& a, const CScriptThing& b, float distance);   // 0x00CBE2FF
 // Layout: CSpawnedFuncBase is the retail polymorphic suspendable-process chain from the shared headers
 //   (FABLE_RETAIL_SUSPENDABLE_PROCESS opt-in: CSpawnedFuncBase : CSuspendableProcessMicrothread : CASuspendableProcess :
@@ -79,61 +51,10 @@ bool __fastcall IsDistanceBetweenThingsUnder(const CScriptThing& a, const CScrip
 #define FABLE_RETAIL_SUSPENDABLE_PROCESS
 #include "engine/CSpawnedFuncBase.h"
 #include "engine/CSpawnedFunc.h"                         // vtable per instantiation; ctor inline, slot 4 SuspendableProcess
-class CScriptBase { public:                                   // retail 0x40 bytes
-    unsigned char _body[0x40];
-    void AddSpawnedFunction(CSpawnedFuncBase* func, const CCharString& regionName);   // 0x00CB7E50
-};
-namespace NScript {
-class CQ_SecretPassageScript : public CScriptBase { public:   // NScript script class (both PDBs: class, namespace NScript)
-    unsigned char _pad40[0x4c - 0x40];
-    bool DoorsBlocked;                                 // +0x4C
-    bool DoorsBeingDone;                               // +0x4D
-    void SwitchDoorsOnAndOff();                        // 0x00DEFB10
-public:
-    class CSP_UndeadTrigger;         // the entity class below (naming wave 35)
-};
-}
+#include "engine/CGameScriptInterface.h"
+#define FABLE_RETAIL_CQ_SECRETPASSAGESCRIPT_UNDEADTRIGGER
+#include "engine/NScript_CQ_SecretPassageScript.h"
 using NScript::CQ_SecretPassageScript;
-#define VPAD1(a) virtual void a() const;
-#define VPAD2(a) VPAD1(a##0) VPAD1(a##1)
-#define VPAD4(a) VPAD2(a##0) VPAD2(a##1)
-#define VPAD8(a) VPAD4(a##0) VPAD4(a##1)
-#define VPAD16(a) VPAD8(a##0) VPAD8(a##1)
-#define VPAD32(a) VPAD16(a##0) VPAD16(a##1)
-#define VPAD64(a) VPAD32(a##0) VPAD32(a##1)
-#define VPAD128(a) VPAD64(a##0) VPAD64(a##1)
-#define VPAD256(a) VPAD128(a##0) VPAD128(a##1)
-class CGameScriptInterface { public:
-    VPAD4(pa) VPAD2(pb) VPAD1(pc)                                                    // slots 0..6
-    virtual void NewScriptFrame() const;                                             // slot 7 (+0x1c)
-    VPAD32(qa) VPAD16(qb) VPAD8(qc) VPAD4(qd) VPAD2(qe)                              // slots 8..69
-    virtual CScriptThing& GetHero();                                                 // slot 70 (+0x118)
-    VPAD4(ra)                                                                        // slots 71..74
-    virtual long GetAllThingsWithScriptName(const CCharString& name, CScriptThingVector& things) const;   // slot 75 (+0x12c)
-    VPAD8(sa) VPAD4(sb) VPAD2(sc) VPAD1(sd)                                          // slots 76..90
-    virtual CScriptThing CreateCreature(const CCharString& defName, const C3DVector& pos, const CCharString& scriptName, bool a) const;   // slot 91 (+0x16c)
-    VPAD16(ta)                                                                       // slots 92..107
-    virtual void RemoveThing(const CScriptThing& thing, bool a, bool b) const;       // slot 108 (+0x1b0)
-    VPAD256(ua) VPAD64(ub) VPAD16(uc) VPAD4(ud) VPAD2(ue)                            // slots 109..450
-    virtual void GiveThingBestEnemyTarget(const CScriptThing& thing, const CScriptThing& target) const;   // slot 451 (+0x70c)
-};
-class CEntityScriptBase { public:
-    virtual void e00();
-    CGameScriptInterface* Game;                        // +0x04
-    CScriptThing          Me;                          // +0x08
-    bool IsActiveThreadTerminating() const;            // 0x00F35B30
-};
-namespace NScript {
-class CQ_SecretPassageScript::CSP_UndeadTrigger : public CEntityScriptBase {
-public:
-    CQ_SecretPassageScript* ParentClass;               // +0x14
-    void*                   PMasterData;               // +0x18 CQ_SunnyvaleMasterData*
-    CScriptThingVector      UndeadVec;                 // +0x1c
-    CScriptThing            TempCreature;              // +0x28
-private:
-    virtual void Main();                          // PDB ?Main@CSP_UndeadTrigger@CQ_SecretPassageScript@NScript@@EAEXXZ
-};
-}
 
 // Naming (NF442 gen, 2026-11-25): callee-only rebind of this row's calls to their PDB spellings (T1 tracker; the target
 //   self rows' Leaf / PDB name sets), through a bodiless declaration (no layout; rulings r2/r3):
@@ -173,7 +94,7 @@ void NScript::CQ_SecretPassageScript::CSP_UndeadTrigger::Main()
     }
     if (IsActiveThreadTerminating())
         return;
-    while (!AreAllThingsInVectorDead(*reinterpret_cast<std::vector<CScriptThing, std::allocator<CScriptThing> > const*>(&(UndeadVec)))) {
+    while (!AreAllThingsInVectorDead(UndeadVec)) {
         Game->NewScriptFrame();
         if (IsActiveThreadTerminating())
             return;

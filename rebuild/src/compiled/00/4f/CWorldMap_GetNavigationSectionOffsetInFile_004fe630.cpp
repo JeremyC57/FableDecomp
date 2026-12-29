@@ -1,33 +1,60 @@
-// 004fe630 CWorldMap::GetNavigationSectionOffsetInFile
-// Flags: /O2 /Oy /W3 
-// Leaf: GetNavigationSectionOffsetInFile
+// CWorldMap::GetNavigationSectionOffsetInFile(CAFile& file, const set<CCharString>& sections) const -- read the section table of a level file: the first named section that is in the set, else the last unnamed ("NULL" or empty) one, as (name, offset); (empty, -1) when there is neither
+// Leaf: ?GetNavigationSectionOffsetInFile@CWorldMap@@IBE?AU?$pair@VCCharString@@J@std@@AAVCAFile@@ABV?$set@VCCharString@@U?$less@VCCharString@@@std@@V?$allocator@VCCharString@@@3@@3@@Z
+// Retail: Fable.exe (TLC, VC7.1) @ 0x004FE630, 440 bytes, thiscall, `ret 0Ch` (hidden result pointer, file, sections; `this` is not read).
+// Identity: Ego_r.pdb 0x004D24E0; called by CWorldMap::CreateNavMap 0x00500230.
+// Callees: CCharString(const char*, long) 0x0099EBF0 / copy 0x0099EC30 / default 0x0099E4B0 / ~CCharString 0x0099EAE0 / operator= 0x0099EFB0 /
+//   LoadFromFile 0x0099F2E0, CAFile::ReadVar<int> 0x00516180, CBasicString<char>::operator==(const char*) 0x004115A0,
+//   _Rb_tree<CCharString,..>::_M_find 0x004B9370.
+// Layout: node key +0x10; pair<CCharString,long> name +0, offset +4.
+// Ported from local models (namespace X_004fe630, stand-in bodies of all callees) onto the header set of the caller 0x00500230.
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_CCHARSTRING_LESS_INLINE
+#define FABLE_RETAIL_CBASICSTRING_COMPARE_BODY
+// Inline-budget: noinline CBasicString<char>::operator==(const char*) (the switch below, shared header) -- Fable.exe calls 0x004115A0 for both
+// names; without the visible owner body the row differs at 0x79 (442 bytes for 440).
+#define FABLE_RETAIL_CBASICSTRING_TEXT_EQ_OWNER_BODY
+#define FABLE_RETAIL_STLP_SET
+#define FABLE_RETAIL_STLP_TREE_CONSTFIND
+// Inline-budget: FABLE_RETAIL_CCHARSTRING_FORCEINLINE_LESS (shared header) -- CCharString::operator< expanded in less<CCharString>, as in 0x0042AAB3;
+// without it the unused copy of 0x0042AAB3 is wrong, the row itself does not change.
+#define FABLE_RETAIL_CCHARSTRING_FORCEINLINE_LESS
+#define FABLE_RETAIL_CBASICSTRING_LESS_BODY
+#define FABLE_RETAIL_STLP_LESS_CCHARSTRING_SIZE_BODY    // 0x0042AAB3
+#define FABLE_RETAIL_CAFILE
+#define FABLE_RETAIL_CAFILE_READVAR_DECL
+#define FABLE_RETAIL_CWORLDMAP
+#define FABLE_RETAIL_CWORLDMAP_NAVIGATIONSECTION
 #include "fable_compiler.h"
-#include <string.h>
-#include <stdlib.h>
+#include "fable_string.h"
+#include "stlport/fable_map.h"
+#include "engine/CAFile.h"
 #include "engine/CWorldMap.h"
-namespace X_004fe630 {
-struct CAFile{virtual void V0()=0;virtual void V1()=0;virtual void V2()=0;virtual void ReadRaw(void*,unsigned,void*)=0;virtual void V4()=0;virtual void V5()=0;virtual void V6()=0;virtual int GetFilePosition()=0;virtual void V8()=0;virtual int GetFileSize()=0;virtual void V10()=0;virtual void V11()=0;virtual void V12()=0;virtual int Alignment()=0;__declspec(noinline) void ReadVar(int*out,void*context){if(Alignment()<=1){ReadRaw(out,4,context);return;}unsigned alignment=Alignment();unsigned size=(alignment+3)/alignment*alignment;char*data=(char*)malloc(size);memset(data,0,size);ReadRaw(data,4,context);*out=*(int*)data;free(data);}};
-#pragma pack(push,1)
-template<class Char>struct CBasicString{Char*PData;unsigned StringLength,DataLength;bool UseFastExtend;__declspec(noinline) bool operator==(const Char*s)const{const signed char*a=(const signed char*)PData,*b=(const signed char*)s;while(*a&&*a==*b){++a;++b;}return *a==*b;}};
-struct CCharStringData{CBasicString<char>Data;int RefCount;CCharStringData(){} CCharStringData(int,char);~CCharStringData();};
-#pragma pack(pop)
-extern int CCharStringInstances;
-} // (hoisted to global scope: naming wave 9)
-class CCharString{ public:X_004fe630::CCharStringData*p;X_004fe630::CCharStringData*AllocStringData(const char*,int);__declspec(noinline) void UnassignString(){if(p&&--p->RefCount<=0)delete p;p=0;}__declspec(noinline) CCharString():p(0){++X_004fe630::CCharStringInstances;}__declspec(noinline) CCharString(const char*s,long n=-1):p(0){++X_004fe630::CCharStringInstances;if(s&&*s)p=AllocStringData(s,n);}__declspec(noinline) CCharString(const CCharString&s);__declspec(noinline) ~CCharString(){UnassignString();--X_004fe630::CCharStringInstances;}__declspec(noinline) const CCharString&operator=(const CCharString&s){if(this!=&s){if(p)UnassignString();if(s.p){p=s.p;++p->RefCount;}}return *this;}__declspec(noinline) void LoadFromFile(X_004fe630::CAFile*,void*,int);FABLE_FORCEINLINE bool Equals(const char*s)const{bool equal;if(p){equal=p->Data==s;}else{equal=strcmp(s,"")==0;}return equal;}};
-namespace X_004fe630 {
-// Layout: 004b9370 tree node parent+4,left+8,right+c,key CCharString+10.
-} void CCharString::LoadFromFile(X_004fe630::CAFile*file,void*context,int length){UnassignString();if(length==-1)length=file->GetFileSize()-file->GetFilePosition();p=new X_004fe630::CCharStringData(length,' ');if(p&&length>0)file->ReadRaw(p->Data.PData,length,context);} namespace X_004fe630 {
-struct Node{int color;Node*parent;Node*left;Node*right;CCharString value;};
-FABLE_FORCEINLINE bool Less(const CCharString&a,const CCharString&b){if(a.p==b.p)return false;if(!b.p)return false;if(!a.p)return true;return strcmp(a.p->Data.PData,b.p->Data.PData)<0;}
-namespace std {template<class T>struct set{Node*head;__declspec(noinline) Node*find(const T&key)const{Node*y=head;Node*x=head->parent;while(x){if(!Less(x->value,key)){y=x;x=x->left;}else x=x->right;}if(y==head||Less(key,y->value))return head;return y;}};}
 
-// Layout: active CWorldMap header supplies receiver storage; method adapter adds no fields. PDB004d24e0 names return pair<CCharString,long> and CAFile/set arguments; receiver unused.
-// Layout: result is string pointer+0 and index+4, both observed in epilogue.
-namespace std {template<class A,class B>struct pair{A first;B second;FABLE_FORCEINLINE pair(const A&a,const B&b):first(a),second(b){}FABLE_FORCEINLINE pair(const pair&p):first(p.first),second(p.second){}};}
-// Layout: int models retail32-bit long in pair while the fixture remains portable to 64-bit hosts.
-typedef std::pair<CCharString,int> NavigationSection;
-struct CWorldMapMethods: ::CWorldMap {NavigationSection GetNavigationSectionOffsetInFile(CAFile&file,const std::set<CCharString>&map)const;};
-NavigationSection CWorldMapMethods::GetNavigationSectionOffsetInFile(CAFile&file,const std::set<CCharString>&map)const{NavigationSection fallback("",-1);NavigationSection found("",-1);int count;file.ReadVar(&count,0);for(int i=0;i<count;++i){int length;file.ReadVar(&length,0);CCharString name;name.LoadFromFile(&file,0,length);int index;file.ReadVar(&index,0);bool fallbackName;if(!name.p){fallbackName=strcmp("NULL","")==0||strcmp("","")==0;}else{fallbackName=name.p->Data=="NULL"||name.p->Data=="";}if(!fallbackName){if(map.find(name)!=map.head){found.first=name;found.second=index;break;}}else{fallback.first=name;fallback.second=index;}}
- if(found.second==-1){found.first=fallback.first;found.second=fallback.second;}return NavigationSection(found.first,found.second);
-}
+std::pair<CCharString,long> CWorldMap::GetNavigationSectionOffsetInFile(CAFile& file, const std::set<CCharString>& sections) const
+{
+    std::pair<CCharString,long> unnamed("", -1);
+    std::pair<CCharString,long> found("", -1);
+    int count;
+    file.ReadVar(count, 0);
+    for (int i = 0; i < count; ++i) {
+        int length;
+        file.ReadVar(length, 0);
+        CCharString name;
+        name.LoadFromFile(file, 0, length);
+        int offset;
+        file.ReadVar(offset, 0);
+        if (name == "NULL" || name == "") {
+            unnamed.first = name;
+            unnamed.second = offset;
+        } else if (sections.find(name) != sections.end()) {
+            found.first = name;
+            found.second = offset;
+            break;
+        }
+    }
+    if (found.second == -1) {
+        found.first = unnamed.first;
+        found.second = unnamed.second;
+    }
+    return std::pair<CCharString,long>(found.first, found.second);
 }

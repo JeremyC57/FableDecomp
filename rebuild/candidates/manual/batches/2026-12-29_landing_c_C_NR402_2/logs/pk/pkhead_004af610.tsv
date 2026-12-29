@@ -1,0 +1,10 @@
+# leaf ?IsQuestActive@CQuestManager@@QBE_NABVCCharString@@@Z  source_a=yes  
+EQ	EQ	00411570	a	strong	40	40	y	y	?Compare@@YIJPBD0@Z
+NOADDR	NOADDR	-	-	pickany	56	-	n	n	??8CCharString@@QBE_NABV0@@Z
+NOADDR	NOADDR	-	-	pickany	6	-	n	n	??D?$_List_const_iterator@V?$CCountedPointer@VCActiveQuest@CQuestManager@@@@@@QBEABV?$CCountedPointer@VCActiveQuest@CQuestManager@@@@XZ
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	??E?$_List_const_iterator@V?$CCountedPointer@VCActiveQuest@CQuestManager@@@@@@QAEAAU0@XZ
+NOADDR	NOADDR	-	-	pickany	22	-	n	n	??9?$_List_const_iterator@V?$CCountedPointer@VCActiveQuest@CQuestManager@@@@@@QBE_NABU0@@Z
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??C?$CCountedPointer@VCActiveQuest@CQuestManager@@@@QBEPAVCActiveQuest@CQuestManager@@XZ
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	??0?$_List_const_iterator@V?$CCountedPointer@VCActiveQuest@CQuestManager@@@@@@QAE@PAU?$_List_node@V?$CCountedPointer@VCActiveQuest@CQuestManager@@@@@@@Z
+NOADDR	NOADDR	-	-	pickany	13	-	n	n	?begin@?$list@V?$CCountedPointer@VCActiveQuest@CQuestManager@@@@@@QBE?AU?$_List_const_iterator@V?$CCountedPointer@VCActiveQuest@CQuestManager@@@@@@XZ
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	?end@?$list@V?$CCountedPointer@VCActiveQuest@CQuestManager@@@@@@QBE?AU?$_List_const_iterator@V?$CCountedPointer@VCActiveQuest@CQuestManager@@@@@@XZ
