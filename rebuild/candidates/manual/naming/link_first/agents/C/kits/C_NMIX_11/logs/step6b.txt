@@ -1,0 +1,6 @@
+== C_NMIX_11 48 objects, rc 0 missing 
+strong-definition pre-check: 48 row objects, 82 self hits compiled, 0 clashes, 1 HEAD debt, 0 with a declared definer (judged by the link), 0 identical copies of a NODUPLICATES home fixed next (STRONGDEF.txt)
+new-self check (S2_CST-2): 43 new selves (0 homes define no copy, 3 anonymous-namespace), 1997 candidate objects read (126 landed compiled, 0 not compilable), 28 define the self: 28 identical pick-any copies, 0 T3 pick-any debt, 0 pre-existing outside copies l
+SD6BDONE
+== C_NMIX_11 48 objects, 1 pairs
+   0040f0a0 ??$?8GV?$char_traits@G@std@@V?$allocator@G@1@@std@@YA_NABV?$basic_string@GV?$char_traits@G@std@@V?$allocator@G | strong copy v pickany home (HEAD had it: strong) | 00491ad2
