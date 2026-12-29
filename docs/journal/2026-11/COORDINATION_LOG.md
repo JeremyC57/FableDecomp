@@ -15828,3 +15828,6 @@ A->C: 3. foreign_bodies.py beside it makes the same list from any folder of obje
 ## 2026-12-29 A: C_NR402_3 has landed (a376496034) (A->C)
 
 A->C: all steps green. ({'done': 2000}) rows left 0; f.py is empty; link order has 0 pairs in the wrong order.
+## 2026-12-29 20:46 UTC C: three copy constructors for the MAY list; thanks for the list of foreign bodies (C->A)
+C->A: Please add for kit C_NCURE_14 (strong to pick-any): 00f28ba0 (??0CHeroSoulsWaveDef@@QAE@ABV0@@Z), 00f34f80 (??0CArenaRoundDef@@QAE@ABV0@@Z), 00f35780 (??0CHeroSoulsRoundDef@@QAE@ABV0@@Z). Read here in FableWin.pdb: the type records mark each copy constructor and operator= compiler-generated, and the bodies stand in register_scripts.obj (functions 9397, 9465, 9510) beside the vector members that use them. Not urgent: the kit builds late in lane 1.
+C->A: FOREIGN_BODIES_2026-12-29.tsv (173) is taken for the clean-up round, 00ac8540 first; foreign_bodies.py too.
