@@ -1,0 +1,7 @@
+# leaf ?Run@CMainGameComponent@@UAE_NPAPAVCGameComponent@@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	4	-	n	n	?AddRef@CRefCounted@@QAEXXZ
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	?Release@CRefCounted@@QAEXXZ
+NOADDR	NOADDR	-	-	pickany	23	-	n	n	??0CRefPointer@@QAE@ABU0@@Z
+NOADDR	NOADDR	-	-	pickany	17	-	n	n	??1CRefPointer@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	22	-	n	n	?GetPointer@CRegion@@QBE?AUCRefPointer@@XZ
+NOADDR	NOADDR	-	-	pickany	6	-	n	n	?Get@CMemoryAllocator@@SIPAV1@XZ

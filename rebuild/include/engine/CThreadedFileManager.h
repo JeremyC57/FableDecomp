@@ -44,6 +44,10 @@ private:
 #ifdef FABLE_RETAIL_CTHREADEDFILEMANAGER_PROCESSOBJECTS_PRIVATE
 public:
 #endif
+#ifdef FABLE_RETAIL_CTHREADEDFILEMANAGER_PROCESSDIRTYDISCERROR
+    // Opt-in (rows 0x0098E1B0, 0x004189C2): Ego_r.pdb and FableWin.pdb, public static. Declaration only: no layout change.
+    static void FABLE_FASTCALL ProcessDirtyDiscError();                // 0x0098E1B0
+#endif
     static void __fastcall DoHardDiskErrorCallback(const char* message) {
         if (HardDiskErrorCallback) HardDiskErrorCallback(message);
     }

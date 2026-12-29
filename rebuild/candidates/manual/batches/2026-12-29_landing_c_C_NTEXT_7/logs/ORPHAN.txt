@@ -1,0 +1,47 @@
+orphan check: 42 symbols leave the tables; 0 of them are still a landed row's live self (Leaf line, naming_status reader; 13561 live self addresses added)
+orphan check: 42 symbols lose their last address
+orphan check: 37357 landed candidate objects
+orphan check: preprocessor cache 38944 hits, 2034 preprocessed, 25 hits repeated in full, 0 differ
+orphan check: symbol cache 37265 hits (3621 of them thin rows read from their unit), 92 compiled ($S/orphan_cache)
+  ??$__adjust_heap@UElement@N007214a0@@UCKeyPairCompareLess@2@@N007214a0@@YIXPAUElement@0@HHU10@UCKeyPairCompareLess@0@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??$sort_heap@UElement@N007214a0@@UCKeyPairCompareLess@2@@N007214a0@@YIXPAUElement@0@0UCKeyPairCompareLess@0@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?ApplyPenaltyForDeath@CTCHeroExperience_Methods@@QAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?ApplyPenaltyForDeath@CTCHeroExperience_Retail@@QAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?ApplyPenaltyForDeath@CTCHeroStats_Methods@@QAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?ApplyPenaltyForDeath@CTCHeroStats_Retail@@QAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?AssignAbilitySwappingPC@CTCInventoryAbilities@@QAEXJKKPAUCComponent@@0@Z: 0 landed objects define or reference it, 0 not cleared
+  ?AssignAbilitySwappingPC@CTCInventoryAbilities@@QAEXW4EHeroAbility@@KJPAVCComponent@NUISystem@@1@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CTCDoor_IsLockableByOwner@@YI_NPAVCTCDoor@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CountSubChunksOfType@C3DMeshFileClothChunk@@QBEKPBD@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CountSubChunksOfType@CChunkedFileSuperChunk@@QBEJPBD@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CreateWeaponHitTargetEffect@@YIXPBVCThing@@ABVC3DVector@@1_N22@Z: 0 landed objects define or reference it, 0 not cleared
+  ?FableHasExtHelper_abfcd0@@YGHPBD@Z: 0 landed objects define or reference it, 0 not cleared
+  ?GFFrameHook@@YIXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?GetNoFramesBeforePlayingIdleAnims@CModeBase@@QAEJW4EMode@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?GetNoFramesBeforePlayingWaveAnims@CModeBase@@QAEJW4EMode@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?HasExtendedProperties@C3DMeshFileMaterialChunk_Methods@@QAE_NXZ: 0 landed objects define or reference it, 0 not cleared
+  ?Init@CRenderManagerCore_Init@@QAEXPAUIDirect3DDevice9@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?IsCompressed@CPixelFormatMethods@@QBE_NXZ: 0 landed objects define or reference it, 0 not cleared
+  ?IsSigned@CPixelFormatMethods@@QBE_NXZ: 0 landed objects define or reference it, 0 not cleared
+  ?RegisterPrimitiveManager@CEnginePrimitiveTypeInfo_Methods@@QAEXPAVCEnginePrimitiveManager@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?SetCombatAbility@CTCInterface30@@QAEXM_N@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Start@CNetworkClient@@QAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?Tick@CSingleton44C6B0@@QAEXJ@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Update@CSystemObjectF8@@QAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?UpdateUVs@CEngineScreenEffectColourFilter_UpdateUVs@@QAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?_Adjust_heap@@YIXPAU?$pair@W4EHeroMorphType@@VCTextureMorphEntry@@@@JJU1@V?$CKeyPairCompareLess@W4EHeroMorphType@@VCTextureMorphEntry@@@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?_Push_heap@@YIXPAPAVCThingBuilding@@JJPAV1@VCIsHouseLargerThan@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?_Push_heap@@YIXPAU?$pair@W4EHeroMorphType@@VCTextureMorphEntry@@@@JJU1@V?$CKeyPairCompareLess@W4EHeroMorphType@@VCTextureMorphEntry@@@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?_Push_heap@N00819b10@@YIXPAU?$pair@W4EHeroMorphType@N00819b10@@UCTextureMorphEntry@2@@1@JJU21@U?$CKeyPairCompareLess@W4EHeroMorphType@N00819b10@@UCTextureMorphEntry@2@@1@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?__adjust_heap@@YIXPAUSKeyedRecord20@@JJU1@UCKeyPairCompareLess@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?__adjust_heap@std@@YIXPAU?$pair@JVCTextureMorphEntry@@@1@HHU21@UCKeyPairCompareLess@1@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?__make_heap@std@@YIXPAU?$pair@JVCTextureMorphEntry@@@1@0UCKeyPairCompareLess@1@0PAH@Z: 0 landed objects define or reference it, 0 not cleared
+  ?__partial_sort@std@@YIXPAU?$pair@JVCTextureMorphEntry@@@1@000UCKeyPairCompareLess@1@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?__pop_heap@@YIXPAUSKeyedRecord20@@00U1@UCKeyPairCompareLess@@PAJ@Z: 0 landed objects define or reference it, 0 not cleared
+  ?__pop_heap@@YIXPAUSTextureMorphPair@@00U1@UCKeyPairCompareLess@@PAH@Z: 0 landed objects define or reference it, 0 not cleared
+  ?__pop_heap@std@@YIXPAU?$pair@JVCTextureMorphEntry@@@1@00U21@UCKeyPairCompareLess@1@PAH@Z: 0 landed objects define or reference it, 0 not cleared
+  ?__unguarded_partition@std@@YIPAU?$pair@JVCTextureMorphEntry@@@1@PAU21@0U21@UCKeyPairCompareLess@1@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?fn_005b4ea8@@YIHPAUIC@@HH@Z: 0 landed objects define or reference it, 0 not cleared
+  ?h_005b4ea8@@YGHHH@Z: 0 landed objects define or reference it, 0 not cleared
+  ?sort_heap@@YIXPAUSTextureMorphPair@@0UCKeyPairCompareLess@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?sort_heap@std@@YIXPAU?$pair@JVCTextureMorphEntry@@@1@0UCKeyPairCompareLess@1@@Z: 0 landed objects define or reference it, 0 not cleared

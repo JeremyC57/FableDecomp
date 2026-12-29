@@ -1,43 +1,22 @@
-// Behaviour test for 0x00B8FAD0 (see src/00b8fad0.cpp): RegisterPrimitiveManager filling the per-type manager table.
-#include <cstdio>
-#include <cstdlib>
-#include <cstring>
-#include <cmath>
-#define CHECK(c) do { if (!(c)) { std::printf("00b8fad0_TEST FAIL\n"); return 1; } } while (0)
-
-struct CPrimitiveTypeVector {
-    int* m_pFirst; int* m_pLast; int* m_pEnd;
-    CPrimitiveTypeVector() : m_pFirst(0), m_pLast(0), m_pEnd(0) { }
-    ~CPrimitiveTypeVector() { if (m_pFirst) std::free(m_pFirst); }
-    unsigned int size() const { return (unsigned int)(m_pLast - m_pFirst); }
-    int operator[](unsigned int n) const { return *(m_pFirst + n); }
-};
-class CEnginePrimitiveManager { public:
-    int types[3]; int typeCount;
-    void GetSupportedTypes(CPrimitiveTypeVector& v)
-    {
-        if (!typeCount) return;
-        v.m_pFirst = (int*)std::malloc(sizeof(int) * typeCount); v.m_pLast = v.m_pEnd = v.m_pFirst + typeCount;
-        for (int i = 0; i < typeCount; ++i) v.m_pFirst[i] = types[i];
-    }
-};
-class CEnginePrimitiveTypeInfo { public:
-    CEnginePrimitiveManager* PrimitiveManagers[47];
-    void RegisterPrimitiveManager(CEnginePrimitiveManager* manager)
-    {
-        CPrimitiveTypeVector types;
-        manager->GetSupportedTypes(types);
-        for (unsigned int i = 0; i < types.size(); ++i) PrimitiveManagers[types[i]] = manager;
-    }
-};
+// Behaviour test for 0x00B8FAD0: CEnginePrimitiveTypeInfo::RegisterPrimitiveManager(CEnginePrimitiveManager*) -- the manager names its types and stands for each of them afterwards
+// Other entries stay; the list that the manager filled is freed (4,000 lists of one megabyte would not fit into the address space).
+#include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
+static int g_fails;
+#define CHECK(c) do { if (!(c)) { ++g_fails; printf("line %d: %s\n", __LINE__, #c); } } while (0)
+extern "C" void __fastcall Function(void* self, void*, void* manager);
+#pragma comment(linker, "/alternatename:@Function@12=?RegisterPrimitiveManager@CEnginePrimitiveTypeInfo@@QAEXPAVCEnginePrimitiveManager@@@Z")
+static long g_types[8], g_count, g_capacity; static void* g_table[3]; static void** g_manager = g_table;
+static void __fastcall Wrong() { CHECK(!"wrong slot"); }
+static void __fastcall Supported(void* self, void*, long** list) { CHECK(self == &g_manager && !list[0] && !list[1] && !list[2]); if (!g_capacity) return; list[0] = (long*)malloc(g_capacity); if (!list[0]) { CHECK(!"no memory"); return; } memcpy(list[0], g_types, g_count * 4); list[1] = list[0] + g_count; list[2] = list[0] + g_capacity / 4; }
 int main()
 {
-    CEnginePrimitiveTypeInfo info; for (int i = 0; i < 47; ++i) info.PrimitiveManagers[i] = 0;
-    CEnginePrimitiveManager text = { { 5, 0x27, 0 }, 2 }, none = { { 0, 0, 0 }, 0 };
-    info.RegisterPrimitiveManager(&text);
-    info.RegisterPrimitiveManager(&none);
-    CHECK(info.PrimitiveManagers[5] == &text && info.PrimitiveManagers[0x27] == &text);
-    for (int i = 0; i < 47; ++i) if (i != 5 && i != 0x27) CHECK(info.PrimitiveManagers[i] == 0);
-    std::printf("00b8fad0_TEST PASS\n");
-    return 0;
+    void* info[0x36]; int i, k; g_table[0] = g_table[1] = (void*)Wrong; g_table[2] = (void*)Supported; g_capacity = 64;
+    for (k = 0; k <= 8; ++k) { memset(info, 0x5A, sizeof info); g_count = k; for (i = 0; i < 8; ++i) g_types[i] = (i * 13) % 47; Function(info, 0, &g_manager);
+        for (i = 0; i < 0x36; ++i) { bool named = false; for (int j = 0; j < k; ++j) if (g_types[j] + 4 == i) named = true; CHECK(info[i] == (named ? (void*)&g_manager : (void*)0x5A5A5A5A)); } }
+    g_capacity = 0; memset(info, 0, sizeof info); Function(info, 0, &g_manager); for (i = 0; i < 0x36; ++i) CHECK(!info[i]);
+    g_capacity = 0x100000; g_count = 1; for (k = 0; k < 4000 && !g_fails; ++k) Function(info, 0, &g_manager);
+    printf(g_fails ? "00b8fad0_TEST FAIL\n" : "00b8fad0_TEST PASS\n");
+    return g_fails ? 1 : 0;
 }

@@ -84,6 +84,11 @@ public:
     // Retail opt-in (Codex pass 22): both original PDBs name ClearGroups; native 00AE3510 clears these two arrays.
     void ClearGroups();
 #endif
+#ifdef FABLE_RETAIL_CPARTICLEPROGRAM_ADDGROUP
+    // Opt-in (row 0x00AC3E00): Ego_r.pdb, FableWin.pdb and Ego_d.pdb, public. Declarations only: no layout change.
+    void ReserveGroups(unsigned long count);                            // 0x00AE3330
+    void AddGroup(const C3DGroup2& group);                              // 0x00AE37D0
+#endif
 #ifdef FABLE_RETAIL_CPARTICLEPROGRAM_UPDATE
     // NF166 opt-in (round 10, q4364; row 0x00AE34D0): Ego_r.pdb 0x00BEF280 / FableWin.pdb 0x03334C30 ?Update@CParticleProgram@@QAEXXZ,
     // out of line in retail at 0x00AE34D0 (59 bytes, FableWin.pdb's next symbol is 0x40 on): ExportParticles.Update() (+0x88), then the

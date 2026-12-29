@@ -1,20 +1,21 @@
-// 007214a0 N007214a0::sort_heap<Element,CKeyPairCompareLess> (STLport; catalog: _Sort_heap<std::pair<long,CTCHeroMorph::CTextureLayer>*,CKeyPairCompareLess<long,CTCHeroMorph::_Sort_heap<std::pair<long,CTCHeroMorph::CTextureLayer>*,CKeyPairCompareLess<long,CTCHeroMorph::CTextureLa)
-// Flags: /O2 /Oy /W3 /Gr
-// Leaf: sort_heap
-// Layout: PDB8268-8275 physical Colour B0,G1,R2,A3; retail721561-7215a0 copies components at2,1,0,3. Stride24; enclosing payload identity descriptive because manifest type conflicts with observed colors.
-#include "fable_compiler.h"
-#include <new>
-namespace N007214a0 {
+// std::sort_heap over the texture layers of the hero (std::pair<long, CTCHeroMorph::CTextureLayer>) -- takes the largest element off to the back until one is left
+// Leaf: ??$sort_heap@PAU?$pair@JVCTextureLayer@CTCHeroMorph@@@std@@V?$CKeyPairCompareLess@JVCTextureLayer@CTCHeroMorph@@@@@std@@YIXPAU?$pair@JVCTextureLayer@CTCHeroMorph@@@0@0V?$CKeyPairCompareLess@JVCTextureLayer@CTCHeroMorph@@@@@Z
+// Flags: /Gr
+// Retail: Fable.exe (TLC, VC7.1) @ 0x007214A0, 334 bytes, `ret 4`. Callee: std::__adjust_heap 0x0071FF00, called out of line; __pop_heap is expanded.
+// Element: 24 bytes, the key +0x00 and CTCHeroMorph::CTextureLayer +0x04.
+// Name: the STLport 4.6 function of this body on the element and comparator types of engine/CTCHeroMorph.h; the landed caller 0x00721960 spells it so.
 
-struct CKeyPairCompareLess {unsigned int State;};
-
-struct Colour {unsigned char B,G,R,A;Colour(){}FABLE_FORCEINLINE void Set(unsigned char red,unsigned char green,unsigned char blue,unsigned char alpha){R=red;G=green;B=blue;A=alpha;}FABLE_FORCEINLINE Colour(const Colour& o){Set(o.R,o.G,o.B,o.A);}};
-struct Element {int Key;unsigned int A,B,C;Colour D,E;Element(){} FABLE_FORCEINLINE Element(const Element& o):Key(o.Key),A(o.A),B(o.B),C(o.C),D(o.D),E(o.E) {}};
-template<class T,class C> void __fastcall __adjust_heap(T*,int,int,T,C);
-template<class T,class C> FABLE_FORCEINLINE void __pop_heap(T* first,T* last,C comp){T* result=last-1;T value=*result;*result=*first;__adjust_heap(first,0,int(result-first),value,comp);}
-template<class T,class C> void __fastcall sort_heap(T* first,T* last,C comp) {
- while(last-first>1) __pop_heap(first,last--,comp);
-}
-template void __fastcall sort_heap<Element,CKeyPairCompareLess>(Element*,Element*,CKeyPairCompareLess);
-
-}
+#define FABLE_RETAIL_STLP_SORT_HEAP_BODY
+#define FABLE_RETAIL_CDEFSTRINGTABLE
+#define FABLE_RETAIL_HERO_MODIFIER_GRAPHICS_PASS29
+#define FABLE_RETAIL_CTCAPPEARANCEMORPHBASE
+#define FABLE_RETAIL_CTCAPPEARANCEMORPHBASE_MESHMORPHSET
+#define FABLE_RETAIL_CENGINETEXTUREMORPHSET
+#define FABLE_RETAIL_CRGBCOLOUR
+#define FABLE_RETAIL_CRGBCOLOUR_CURSOR_COPY_INLINE_PASS22
+#define FABLE_RETAIL_CCOMPOSITEBLENDDESC_COPY_OWNER_PASS26
+#define FABLE_RETAIL_CTCHEROMORPH_TEXTURELAYERS
+#include "stlport/fable_containers.h"
+#include "engine/CThing.h"
+#include "engine/CTCHeroMorph.h"
+template void __fastcall std::sort_heap(std::pair<long, CTCHeroMorph::CTextureLayer>*, std::pair<long, CTCHeroMorph::CTextureLayer>*, CKeyPairCompareLess<long, CTCHeroMorph::CTextureLayer>);

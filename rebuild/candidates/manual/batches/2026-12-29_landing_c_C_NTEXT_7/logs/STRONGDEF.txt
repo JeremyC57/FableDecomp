@@ -1,0 +1,2 @@
+SAME	0x0081B910 new self (pickany) v 0x0081C670 (pickany): ??$__pop_heap@PAU?$pair@W4EHeroMorphType@@VCTextureMorphEntry@@@std@@U12@V?$CKeyPairCompareLess@W4EHeroMorphTy [comdat_cmp IDENTICAL]
+ANON	0x006637D0: an anonymous-namespace self, unique to its unit (no other unit can define it)

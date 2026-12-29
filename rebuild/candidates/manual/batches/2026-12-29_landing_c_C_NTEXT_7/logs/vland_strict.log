@@ -1,0 +1,55 @@
+addr       parity           behav  name
+004ae9c0   MATCH            PASS   WaitForSync
+007214a0   RELOCATION_MATCH PASS   sort_heap
+00749dc0   MATCH            PASS   AreAllCreaturesAlive
+007bed80   MATCH            PASS   IsDecapitate
+0081aa50   RELOCATION_MATCH PASS   __adjust_heap
+0081bad0   RELOCATION_MATCH PASS   __make_heap
+0089aff0   RELOCATION_MATCH PASS   EntitySetCombatAbility
+009f8c10   MATCH            PASS   Update
+
+WINS: 8
+  004ae9c0 MATCH CNetworkClient::?WaitForSync@CNetworkClient@@QAEXXZ
+  007214a0 RELOCATION_MATCH std::??$sort_heap@PAU?$pair@JVCTextureLayer@CTCHeroMorph@@@std@@V?$CKeyPairCompareLess@JVCTextureLayer@CTCHeroMorph@@@@@std@@YIXPAU?$pair@JVCTextureLayer@CTCHeroMorph@@@0@0V?$CKeyPairCompareLess@JVCTextureLayer@CTCHeroMorph@@@@@Z
+  00749dc0 MATCH CTCCreatureGenerator::?AreAllCreaturesAlive@CTCCreatureGenerator@@QBE_NXZ
+  007bed80 MATCH NThingShot::CTCShotDefinitionBase::?IsDecapitate@CTCShotDefinitionBase@NThingShot@@QBE_NXZ
+  0081aa50 RELOCATION_MATCH std::??$__adjust_heap@PAU?$pair@W4EHeroMorphType@@VCTextureMorphEntry@@@std@@HU12@V?$CKeyPairCompareLess@W4EHeroMorphType@@VCTextureMorphEntry@@@@@std@@YIXPAU?$pair@W4EHeroMorphType@@VCTextureMorphEntry@@@0@HHU10@V?$CKeyPairCompareLess@W4EHeroMorphType@@VCTextureMorphEntry@@@@@Z
+  0081bad0 RELOCATION_MATCH std::??$__make_heap@PAU?$pair@W4EHeroMorphType@@VCTextureMorphEntry@@@std@@V?$CKeyPairCompareLess@W4EHeroMorphType@@VCTextureMorphEntry@@@@U12@H@std@@YIXPAU?$pair@W4EHeroMorphType@@VCTextureMorphEntry@@@0@0V?$CKeyPairCompareLess@W4EHeroMorphType@@VCTextureMorphEntry@@@@0PAH@Z
+  0089aff0 RELOCATION_MATCH CGameScriptInterface::?EntitySetCombatAbility@CGameScriptInterface@@UBEXABVCScriptThing@@M@Z
+  009f8c10 MATCH CProfileManager::?Update@CProfileManager@@QAEXXZ
+addr       parity           behav  name
+005b4ea8   RELOCATION_MATCH PASS   AddClothingToMannequin
+00731be0   MATCH            PASS   SetAngle
+0077b070   MATCH            PASS   SetPTCReceptor
+007c3000   MATCH            PASS   CancelMove
+0081b730   MATCH            PASS   __unguarded_partition
+0081c670   RELOCATION_MATCH PASS   sort_heap
+0098e1b0   MATCH            PASS   ProcessDirtyDiscError
+00abfcd0   RELOCATION_MATCH PASS   HasExtendedProperties
+
+WINS: 8
+  005b4ea8 RELOCATION_MATCH CTCInventoryClothing::?AddClothingToMannequin@CTCInventoryClothing@@QAEXJ@Z
+  00731be0 MATCH CTCSpotLight::?SetAngle@CTCSpotLight@@QAEXM@Z
+  0077b070 MATCH CTCActivationTrigger::?SetPTCReceptor@CTCActivationTrigger@@QAEXPAVCTCActivationReceptorBase@@@Z
+  007c3000 MATCH CTCDrainLife::?CancelMove@CTCDrainLife@@QAEXXZ
+  0081b730 MATCH std::??$__unguarded_partition@PAU?$pair@W4EHeroMorphType@@VCTextureMorphEntry@@@std@@U12@V?$CKeyPairCompareLess@W4EHeroMorphType@@VCTextureMorphEntry@@@@@std@@YIPAU?$pair@W4EHeroMorphType@@VCTextureMorphEntry@@@0@PAU10@0U10@V?$CKeyPairCompareLess@W4EHeroMorphType@@VCTextureMorphEntry@@@@@Z
+  0081c670 RELOCATION_MATCH std::??$sort_heap@PAU?$pair@W4EHeroMorphType@@VCTextureMorphEntry@@@std@@V?$CKeyPairCompareLess@W4EHeroMorphType@@VCTextureMorphEntry@@@@@std@@YIXPAU?$pair@W4EHeroMorphType@@VCTextureMorphEntry@@@0@0V?$CKeyPairCompareLess@W4EHeroMorphType@@VCTextureMorphEntry@@@@@Z
+  0098e1b0 MATCH CThreadedFileManager::?ProcessDirtyDiscError@CThreadedFileManager@@SIXXZ
+  00abfcd0 RELOCATION_MATCH C3DMeshFileMaterialChunk::?HasExtendedProperties@C3DMeshFileMaterialChunk@@QBE_NXZ
+addr       parity           behav  name
+006d6340   MATCH            PASS   ApplyPenaltyForDeath
+00749d60   MATCH            PASS   StatRegisterClass
+007bed70   MATCH            PASS   IsKnockDown
+00819b10   MATCH            PASS   __push_heap
+0081b910   RELOCATION_MATCH PASS   __pop_heap
+0081d450   RELOCATION_MATCH PASS   __partial_sort
+009ac9e0   MATCH            PASS   ScrambleDefs
+
+WINS: 7
+  006d6340 MATCH CTCHeroExperience::?ApplyPenaltyForDeath@CTCHeroExperience@@QAEXXZ
+  00749d60 MATCH CTCCreatureGenerator::?StatRegisterClass@CTCCreatureGenerator@@SIXXZ
+  007bed70 MATCH NThingShot::CTCShotDefinitionBase::?IsKnockDown@CTCShotDefinitionBase@NThingShot@@QBE_NXZ
+  00819b10 MATCH std::??$__push_heap@PAU?$pair@W4EHeroMorphType@@VCTextureMorphEntry@@@std@@HU12@V?$CKeyPairCompareLess@W4EHeroMorphType@@VCTextureMorphEntry@@@@@std@@YIXPAU?$pair@W4EHeroMorphType@@VCTextureMorphEntry@@@0@HHU10@V?$CKeyPairCompareLess@W4EHeroMorphType@@VCTextureMorphEntry@@@@@Z
+  0081b910 RELOCATION_MATCH std::??$__pop_heap@PAU?$pair@W4EHeroMorphType@@VCTextureMorphEntry@@@std@@U12@V?$CKeyPairCompareLess@W4EHeroMorphType@@VCTextureMorphEntry@@@@H@std@@YIXPAU?$pair@W4EHeroMorphType@@VCTextureMorphEntry@@@0@00U10@V?$CKeyPairCompareLess@W4EHeroMorphType@@VCTextureMorphEntry@@@@PAH@Z
+  0081d450 RELOCATION_MATCH std::??$__partial_sort@PAU?$pair@W4EHeroMorphType@@VCTextureMorphEntry@@@std@@U12@V?$CKeyPairCompareLess@W4EHeroMorphType@@VCTextureMorphEntry@@@@@std@@YIXPAU?$pair@W4EHeroMorphType@@VCTextureMorphEntry@@@0@000V?$CKeyPairCompareLess@W4EHeroMorphType@@VCTextureMorphEntry@@@@@Z
+  009ac9e0 MATCH CDefinitionManager::?ScrambleDefs@CDefinitionManager@@QAEX_N@Z

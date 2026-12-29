@@ -52,6 +52,10 @@ public:
 #ifdef FABLE_RETAIL_COMBAT_BLOCK_ADDITION_PASS33
  void AddThingToAlwaysBlock(const CThing* thing);
 #endif
+#ifdef FABLE_RETAIL_CTCCOMBAT_ISUSINGUNARMEDCOMBATIDLE
+ // Opt-in (row 0x00862780): Ego_r.pdb, FableWin.pdb and Ego_d.pdb, public. Declaration only: no layout change.
+ bool IsUsingUnarmedCombatIdle() const;                                 // 0x00733100
+#endif
 #ifdef FABLE_RETAIL_CTCCOMBAT_ISVULNERABLETOUNBLOCKABLEATTACK
  // HP33 opt-in (2026-12-01, F560-1, row 0x00906330): Ego_r.pdb + FableWin.pdb ?IsVulnerableToUnblockableAttack@CTCCombat@@QBE_NXZ
  // (out of line, landed 0x007331C0). Declaration only, no layout change.

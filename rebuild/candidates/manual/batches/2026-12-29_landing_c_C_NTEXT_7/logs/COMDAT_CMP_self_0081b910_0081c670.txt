@@ -1,0 +1,7 @@
+selection	2	2	same
+size	127	127	same
+value	0	0	same
+bytes	d18a435d4cf7ece0608154870af02c310c65b76d	d18a435d4cf7ece0608154870af02c310c65b76d	same
+relocs	1	1	same
+  reloc	+76	type 20	??$__adjust_heap@PAU?$pair@W4EHeroMorphType@@VCTextureMorphEntry@@@std@@HU12@V?$CKeyPairCompareLess@W4EHeroMorphType@@VCTextureMorphEntry@@@@@std@@YIXPAU?$pair@W4EHeroMorphType@@VCTextureMorphEntry@@@0@HHU10@V?$CKeyPairCompareLess@W4EHeroMorphType@@VCTextureMorphEntry@@@@@Z
+IDENTICAL

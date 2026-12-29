@@ -1,22 +1,20 @@
-// Behaviour test for 0x00ABFCD0 C3DMeshFileMaterialChunk::HasExtendedProperties: looks up "MTLE" (retail 0x0129EDCC) and returns lookup != 0.
-// NF418 (2026-11-25): linked behaviour test: the row function is declared here, not defined, so the test links the row object and the
-// callees below are defined under the row's spellings; it asserts the literal text the row passes (a mutated literal fails).
-#include "engine/C3DMeshFileMaterialChunk.h"
-#include "rebuild_abi.h"
-#include <cstdio>
-#include <cstring>
-struct C3DMeshFileMaterialChunk_Methods : C3DMeshFileMaterialChunk {
-    bool HasExtendedProperties();
-};
-static const char* g_name = 0; static int g_calls = 0; static int g_result = 0;
-int FABLE_STDCALL FableHasExtHelper_abfcd0(const char *name) { g_name = name; ++g_calls; return g_result; }
-static char g_obj[0x200];
+// Behaviour test for 0x00ABFCD0: C3DMeshFileMaterialChunk::HasExtendedProperties() const -- whether there is a sub-chunk of type MTLE
+// The count is unsigned.
+#include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
+static int g_fails;
+#define CHECK(c) do { if (!(c)) { ++g_fails; printf("line %d: %s\n", __LINE__, #c); } } while (0)
+static char g_log[2048]; static void Log(const char* what) { strcat(g_log, what); strcat(g_log, " "); }
+#define EXPECT(s) do { if (strcmp(g_log, s)) { ++g_fails; printf("line %d: ran      %s\n   expected %s\n", __LINE__, g_log, s); } g_log[0] = 0; } while (0)
+extern "C" bool __fastcall Function(const void* self);
+#pragma comment(linker, "/alternatename:@Function@4=?HasExtendedProperties@C3DMeshFileMaterialChunk@@QBE_NXZ")
+static long g_chunk; static unsigned long g_count;
+extern "C" unsigned long __fastcall Count(const void* self, void*, const char* type) { CHECK(self == &g_chunk && !strcmp(type, "MTLE")); Log("count"); return g_count; }
+#pragma comment(linker, "/alternatename:?CountSubChunksOfType@CChunkedFileSuperChunk@@QBEKPBD@Z=@Count@12")
 int main()
 {
-    C3DMeshFileMaterialChunk_Methods* c = (C3DMeshFileMaterialChunk_Methods*)g_obj;
-    g_result = 0;
-    if (c->HasExtendedProperties() || g_calls != 1 || g_name == 0 || std::strcmp(g_name, "MTLE") != 0) { std::printf("BAD0\n"); return 1; }
-    g_result = 0x1234;
-    if (!c->HasExtendedProperties() || g_calls != 2 || std::strcmp(g_name, "MTLE") != 0) { std::printf("BAD1\n"); return 1; }
-    std::printf("HASEXT_OK\n"); return 0;
+    static const unsigned long counts[] = { 0, 1, 2, 0x80000000, 0xFFFFFFFF }; for (int i = 0; i < 5; ++i) { g_count = counts[i]; CHECK(Function(&g_chunk) == (i != 0)); EXPECT("count "); }
+    printf(g_fails ? "00abfcd0_TEST FAIL\n" : "HASEXT_OK\n");
+    return g_fails ? 1 : 0;
 }

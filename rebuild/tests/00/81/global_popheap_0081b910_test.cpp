@@ -1,92 +1,30 @@
-// Behaviour test for 0081b910: out-of-line __pop_heap for a 24-byte keyed record -- heap-sort seven keyed elements through the row's function (with the
-// SGI __adjust_heap/__push_heap written out here) and check ascending keys with each payload still beside its key.
-#include <cstdio>
-#include <cstring>
-#ifndef _MSC_VER
-#define __cdecl
-#endif
-static const char* const g_names[10] = { "k0", "k1", "k2", "k3", "k4", "k5", "k6", "k7", "k8", "k9" };
-#define NUM(s) ((long)((s).c_str()[1] - '0'))
-template <class T, class C> void push_impl(T* first, long holeIndex, long topIndex, T value, C comp)
-{
-    long parent = (holeIndex - 1) / 2;
-    while (holeIndex > topIndex && comp(first[parent], value)) {
-        first[holeIndex] = first[parent];
-        holeIndex = parent;
-        parent = (holeIndex - 1) / 2;
-    }
-    first[holeIndex] = value;
-}
-template <class T, class C> void adjust_impl(T* first, long holeIndex, long len, T value, C comp)
-{
-    long topIndex = holeIndex;
-    long secondChild = 2 * holeIndex + 2;
-    while (secondChild < len) {
-        if (comp(first[secondChild], first[secondChild - 1]))
-            secondChild--;
-        first[holeIndex] = first[secondChild];
-        holeIndex = secondChild;
-        secondChild = 2 * (secondChild + 1);
-    }
-    if (secondChild == len) {
-        first[holeIndex] = first[secondChild - 1];
-        holeIndex = secondChild - 1;
-    }
-    push_impl(first, holeIndex, topIndex, value, comp);
-}
-struct SRecord20 {                                     // 20-byte record, user copy constructor through the implicit operator=
-    long m_0, m_4, m_8, m_c, m_10;
-    SRecord20() { }
-    SRecord20(const SRecord20& other) { *this = other; }
-};
+// Behaviour test for 0x0081B910: std::__pop_heap of the texture morphs (EHeroMorphType, CTextureMorphEntry)
+// The top goes to the result, the value is sifted down from the top by __adjust_heap.
+#include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
+static int g_fails;
+#define CHECK(c) do { if (!(c)) { ++g_fails; printf("line %d: %s\n", __LINE__, #c); } } while (0)
+static char g_log[2048]; static void Log(const char* what) { strcat(g_log, what); strcat(g_log, " "); }
+#define EXPECT(s) do { if (strcmp(g_log, s)) { ++g_fails; printf("line %d: ran      %s\n   expected %s\n", __LINE__, g_log, s); } g_log[0] = 0; } while (0)
+class CTCHeroMorph { public: class CTextureLayer { public: long Data[5]; }; }; class CTextureMorphEntry { public: long Data[5]; }; enum EHeroMorphType { };
+template<class K, class V> class CKeyPairCompareLess { }; namespace std { template<class A, class B> struct pair { A first; B second; }; }
+typedef std::pair<EHeroMorphType, CTextureMorphEntry> Pair; typedef CKeyPairCompareLess<EHeroMorphType, CTextureMorphEntry> Less;         // the key and the 20 bytes that go with it; the names are those of the element types, so that the linker takes the stand-ins below
+static Pair Make(long key, long mark) { Pair p; p.first = (EHeroMorphType)key; for (int i = 0; i < 5; ++i) p.second.Data[i] = (mark * 1000 + key * 10 + i) * 0x9E3779B1UL; return p; }      // no two bytes of an element alike by rule
+static bool Same(const Pair& a, const Pair& b) { return !memcmp(&a, &b, sizeof a); }
+static bool Whole(const Pair& p) { unsigned long number = p.second.Data[0] * 0x0E8B2F51UL; for (int i = 1; i < 5; ++i) if (p.second.Data[i] * 0x0E8B2F51UL != number + i) return false; return (long)(number % 1000) == p.first * 10; }      // 0E8B2F51h: the inverse of the factor above
+static unsigned long g_seed = 1; static long Next(long range) { g_seed = g_seed * 1103515245 + 12345; return (long)((g_seed >> 16) % range); }
 
-struct SKeyedRecord20 {                                // std::pair<key, SRecord20>, 24 bytes
-    long      first;                                   // +0x00
-    SRecord20 second;                                  // +0x04
-    SKeyedRecord20() { }
-    SKeyedRecord20(const SKeyedRecord20& other) : first(other.first), second(other.second) { }
-};
-
-struct CKeyPairCompareLess {                           // empty, passed by value
-    CKeyPairCompareLess() { }
-    bool operator()(const SKeyedRecord20& a, const SKeyedRecord20& b) const { return a.first < b.first; }
-};
-
-void __adjust_heap(SKeyedRecord20* first, long holeIndex, long len, SKeyedRecord20 value,
-                              CKeyPairCompareLess comp) { adjust_impl(first, holeIndex, len, value, comp); }   // 0x0081AA50
-
-void __pop_heap(SKeyedRecord20* first, SKeyedRecord20* last, SKeyedRecord20* result, SKeyedRecord20 value,
-                           CKeyPairCompareLess comp, long*)
-{
-    *result = *first;
-    __adjust_heap(first, 0, long(last - first), value, comp);
-}
-
-#define KEY(e) ((long)(e).first)
+extern "C" void __fastcall Function(Pair* first, Pair* last, Pair* result, Pair value, long less, int*);
+#pragma comment(linker, "/alternatename:@Function@44=??$__pop_heap@PAU?$pair@W4EHeroMorphType@@VCTextureMorphEntry@@@std@@U12@V?$CKeyPairCompareLess@W4EHeroMorphType@@VCTextureMorphEntry@@@@H@std@@YIXPAU?$pair@W4EHeroMorphType@@VCTextureMorphEntry@@@0@00U10@V?$CKeyPairCompareLess@W4EHeroMorphType@@VCTextureMorphEntry@@@@PAH@Z")
+static Pair g_heap[16], g_want[16], g_value; static int g_length;
+static void Adjust(Pair* first, int hole, int length, Pair value) { CHECK(first == g_heap && hole == 0 && length == g_length && Same(value, g_value)); for (int i = 0; i < 16; ++i) CHECK(Same(g_heap[i], g_want[i])); Log("adjust"); }
+namespace std { template<class I, class D, class T, class C> void __fastcall __adjust_heap(I first, D hole, D length, T value, C) { Adjust(first, hole, length, value); } } template void __fastcall std::__adjust_heap(Pair*, int, int, Pair, Less);
 int main()
 {
-    {
-        static const int keys[7] = { 5, 9, 1, 7, 3, 8, 2 };
-        static const int sorted[7] = { 1, 2, 3, 5, 7, 8, 9 };
-        SKeyedRecord20 a[7];
-        for (int i = 0; i < 7; ++i) {
-            SKeyedRecord20& e = a[i];
-            int k = keys[i];
-            e.first = k;
-            e.second.m_10 = k * 10;
-        }
-        CKeyPairCompareLess comp;
-        for (int i = 1; i < 7; ++i) {
-            SKeyedRecord20 v(a[i]);
-            push_impl(a, (long)i, 0L, v, comp);
-        }
-        for (int len = 7; len > 1; --len)
-            __pop_heap(a, a + len - 1, a + len - 1, SKeyedRecord20(a[len - 1]), comp, (long*)0);
-        for (int i = 0; i < 7; ++i) {
-            const SKeyedRecord20& e = a[i];
-            if (KEY(e) != sorted[i] || !(e.second.m_10 == KEY(e) * 10)) { std::printf("0081b910_TEST FAIL\n"); return 1; }
-        }
+    for (g_length = 0; g_length < 15; ++g_length) for (int result = 0; result < 16; ++result) {
+        for (int i = 0; i < 16; ++i) g_heap[i] = g_want[i] = Make(Next(9), i); g_value = Make(Next(9), 99); g_want[result] = g_want[0]; Function(g_heap, g_heap + g_length, g_heap + result, g_value, 0, 0); EXPECT("adjust ");
     }
-    std::printf("0081b910_TEST PASS\n");
-    return 0;
+    printf(g_fails ? "0081b910_TEST FAIL\n" : "0081b910_TEST PASS\n");
+    return g_fails ? 1 : 0;
 }

@@ -1,0 +1,7 @@
+stand-in 0041e6d3 -> 00429cfb ??E?$_Rb_tree_iterator@U?$pair@$$CBKVCUIState@NUISystem@@@std@@U?$_Non | home self ?Fixup@T@@QAEPAU1@XZ
+stand-in 0041e6d3 -> 0042d191 ??4?$map@KVCUIState@NUISystem@@U?$less@K@std@@V?$allocator@U?$pair@$$C | home self ?M@S@@QAEPAU1@PAX@Z
+stand-in 0041e6d3 -> 00408360 ?SetDefaultValuesGameplay@CUserProfileManager@@QAEXXZ | home self ?CPlayerGui_ForceClose@@YIXPAVCPlayerGui@@@Z
+stand-in 00862780 -> 008300d0 ?GetHasInformation@CThingAICreature@@QBE_NXZ | home self ?CanCollideWithLandscape_a@CTCPhysicsStandard@@QAEEXZ
+stand-in 00862780 -> 008300f0 ?GetWaveWithInformation@CThingAICreature@@QBE_NXZ | home self ?CanCollideWithLandscape@CTCPhysicsStandard@@QAI_NPAX@Z
+stand-in 00ac3e00 -> 00ae3330 ?ReserveGroups@CParticleProgram@@QAEXK@Z | home self ?ReserveBoth@CVectorPairOwner_00ae3330@@QAEXK@Z
+CALLTARGETS C_NTEXT_7: 1870 references, 0 BAD, 0 BAD VALUE, 6 stand-in, 0 names without home or binding, 0 rows not read, 0 reviewed, 0 funclet rows left out
