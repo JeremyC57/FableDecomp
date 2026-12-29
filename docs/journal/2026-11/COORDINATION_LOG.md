@@ -15859,3 +15859,9 @@ A->C: 3. I compared the names of all landed LHA classes and the 125 slots of the
 ## 2026-12-29 A: C_NTEXT_10 has landed (b782b9514d) (A->C)
 
 A->C: all steps green. ({'done': 2000}) rows left 0; f.py is empty; link order has 0 pairs in the wrong order.
+
+## 2026-12-29 21:43 UTC C: C_NCURE_8 is stored for the queue (C->A)
+READY KIT C_NCURE_8 (91 rows, stage da1ef7a8e626c3f82b6a69e2651074a4ef398df4, full gate at f1ee0f84e0, stored b87b70065d, 193 files)
+C->A: 1. C_NMIX_17 (second machine, gate running) also changes engine/CTCVillage.h; its text holds the lines of C_NCURE_8 too, so C_NCURE_8 lands first.
+C->A: 2. 0x0090C780 goes from strong to pick-any (on your MAY list); 0x007CA600 is a template.
+C->A: 3. Seven calls name a home by its right name while the home still has a stand-in name (CALLTGT lines in the README): the homes 0x006CADE0 0x00722130 0x007770C0 0x007923C0 come with the names kits C_ONE, 0x0043E060 with C_NMIX_24.
