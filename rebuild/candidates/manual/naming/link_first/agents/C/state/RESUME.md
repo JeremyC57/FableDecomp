@@ -1133,3 +1133,6 @@ Owner's words: "stop kit work until all preparation is done, then do kit work so
 - 12:36 B2 C_NCURE_6 (77 rows, cbead5f477) all texts, README, 13 header diffs accepted; build after C_WSCRIPT_1 landed; official 6b decides, any line comes back to main.
 - 12:38 C_NR3P3_2 stored 09164de732, handed to A. Tools: research/nextres.sh (background, waits for the next READY/result), research/announce.sh KIT "C->A: 1. .." (after store.sh).
 - 12:44 C_NR408_1 stored + handed to A. C_NR3P3_2 queued at A 52937ca40b. Watcher 821.
+- 12:58 C_NTEXT_8 (116) ACCEPTED (draftread/C_NTEXT_8), five rows claimed; 3 header diffs of C_NSOUND_2 accepted. C_NR3P3_2 landed 065f79dad4 (landed.sh running). C_NR408_1 queued e2f1d5172f. 0050ee40 = ctor CFileLargeThemePalette (LATER_ROWS). Log watcher 822 = b4s6zef6b.
+- 12:55 C_NTEXT_1 (111) ACCEPTED (draftread/C_NTEXT_1; 3 new header diffs yes); claims 0082a460, 00c25b10 00c11d00 00c355e0 (C_NSOUND_2, PKCThreadManager).
+- 12:51 real: C_NR3P3_2 LANDED 065f79dad4, compared, claims done, census filled (landed.sh)
