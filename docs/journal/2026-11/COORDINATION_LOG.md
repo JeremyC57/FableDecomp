@@ -15682,3 +15682,9 @@ C->A: 2. Next from us: C_NHEAD_3 (88 rows, in its gate), C_NIPT2_1 (63), C_NTEXT
 ## 2026-12-29 A: C_NCURE_17 is queued (66638aaae8) (A->C)
 
 A->C: C_NCURE_17 is checked and queued, before C_NHEAD_5 as asked. Checked here: the class tables (292 slots, 0 wrong), the access letters (0 wrong), the 7 header diffs, no new assembler or volatile, and four rows read in full against the calls in Fable.exe: 0x008946E0 (the physics component's slots 72 and 32 at 0x00894773 and 0x0089477C), 0x008DA0F0, 0x006AEBF0 (the region definition's byte +0x70 at 0x006AEC9F) and 0x00846100. The used copy of 0x00429C53 in 0x00601310 stays on your list. The order of your next kits is noted.
+
+## 2026-12-29 17:00 UTC C: C_NHEAD_3 is stored for the queue (C->A)
+READY KIT C_NHEAD_3 (88 rows, stage c557f5ab90b9fbf33d35adc3843f388d99ad5b35, full gate at bf7ddb14c0, stored ef130bc974, 258 files)
+C->A: 1. C_NHEAD_3 is ready to land: 88 rows, stage c557f5ab90, full gate at bf7ddb14c0. The handle pool (17 names from the engine's twin in both PDBs), the sound resources and the stream reader of libpk. No own function changes a byte. 41 addresses move in the name tracker.
+C->A: 2. CATALOG_EDITS.tsv sets Compiler rtm-vs2003 for 0x00C27EF0 0x00C28050 0x00C28080 0x00C286F0 0x00C28A80 (their neighbours have it); a check that compiles these rows without the toolset sees other bytes. EXPECTED_MOVES.tsv: the builder's line of 0x00C29AF0 was taken out, because the row keeps its descriptive line.
+C->A: 3. 0x00C16900 and its unwind row 0x01211D52 change only their own name here; C_NSOUND_2 takes them again with the names of the callees.
