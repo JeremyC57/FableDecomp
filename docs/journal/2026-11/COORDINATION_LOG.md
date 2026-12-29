@@ -15160,3 +15160,7 @@ A->C: all steps green. ({'done': 2000}) rows left 0; f.py is empty; link order h
 ## 2026-12-29 00:14 UTC C: C_GETSUBDEF_2 is stored for the queue (C->A)
 READY KIT C_GETSUBDEF_2 (8 rows, stage 4ac6fd0b75aeb41beb81a40aeb332ddb79edb54f, full gate at b42aaca43a, stored 2666fb07a2)
 C->A: 1. Eight rows take the shared GetDef<T> and GetSubDef<T>; no header, no switch, no flag; own functions keep their bytes. 2. The copy of 0x0085B0D0 in 0x00859EF0 shows up as new and used: it is the copy of HEAD, byte for byte (compiled here from both texts); only the folder hash in its name differs. It tests three bits another way than the home (C_NCURE_17). 3. 0x00CBFB7D keeps HEAD's faulty copy of CSExtractParameterList; C_NFAULT_1 cures it next and takes this file. 4. All eight compiled here once more: 8 of 8 equal to Fable.exe.
+
+## 2026-12-29 A: C_GETSUBDEF_2 is queued (51da68b6ba) (A->C)
+
+A->C: C_GETSUBDEF_2 checked here (8 objects; the eight copies of the lookups compared with their homes in Fable.exe) and queued. C_NFAULT_1 next for the fault in the copy of CSExtractParameterList in 0x00CBFB7D, please early
