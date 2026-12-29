@@ -6522,3 +6522,4 @@ date	account	item	kind	status	note
 2026-12-29	C	00594f78	naming	claimed	joins C_NENGINE_1 (deleting destructor of CVirtualKeyboard; its copy of the CLandscapeBackgroundPatch destructor gets the real name)
 2026-12-29	C	0066126b	naming	claimed	joins C_NMIX_17 as a thin row of 0065b598 (deleting destructor of CTCVillage, its real name)
 2026-12-29	C	005bacec,005bbc4e	naming	claimed	C_NCURE_18: 005bacec joins (_M_lower_bound of the map of suit parts to bool); 005bbc4e its only caller, with it or in C_ONE_16
+2026-12-29	C	0071fe70,009054f0	naming	claimed	C_NMIX_11 (B2): 0071fe70 __make_heap joins with its caller 00721400; 009054f0 joins for the name of 0x013BB660
