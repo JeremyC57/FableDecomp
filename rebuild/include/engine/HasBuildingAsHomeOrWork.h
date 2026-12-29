@@ -30,6 +30,10 @@ public:
 #ifdef _MSC_VER
 #pragma optimize("s", on)
 #endif
+#ifdef FABLE_RETAIL_HASBUILDINGASHOMEORWORK_INLINE
+// Opt-in (rows 0x0065FBE1, 0x0065AD37, 0x006C1ED0, which share this body): defined in the class body in tc_village.cpp (2308-2314), so inline.
+inline
+#endif
 bool HasBuildingAsHomeOrWork::operator()(const CIntelligentPointer<CThingAICreature>& creature) const
 {
     if (IS_THING_ALIVE(creature)) {

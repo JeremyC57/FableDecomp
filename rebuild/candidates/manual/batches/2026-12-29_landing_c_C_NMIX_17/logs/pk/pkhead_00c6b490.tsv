@@ -1,0 +1,3 @@
+# leaf _salFrameFloatToIntInplace  source_a=yes  
+EQ	EQ	00c6b240	a,a2,b,c	strong	13	13	y	y	_FtoL
+EQ	EQ	00c6b260	c	strong	315	315	n	n	_salFrameFloatToInt

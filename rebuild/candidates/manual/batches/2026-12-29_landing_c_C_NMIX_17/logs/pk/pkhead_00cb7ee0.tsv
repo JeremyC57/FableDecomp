@@ -1,0 +1,4 @@
+# leaf ?LoadEntityScript@CScriptBase@@IAEX_KAAVCActiveEntityScriptBase@@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	4	-	n	n	?end@CVectorMap@CRuntimeScriptedEntityPersist@NScript@@QAEPAUCEntry@23@XZ
+NOADDR	NOADDR	-	-	pickany	63	-	n	n	?find@CVectorMap@CRuntimeScriptedEntityPersist@NScript@@QAEPAUCEntry@23@_K@Z
+NOADDR	NOADDR	-	-	pickany	78	-	n	n	?GetEntityPersistScript@CRuntimeScriptedEntityPersist@NScript@@QAEPBVCCharString@@_K@Z

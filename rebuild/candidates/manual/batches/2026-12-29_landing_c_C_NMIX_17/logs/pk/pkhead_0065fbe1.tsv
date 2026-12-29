@@ -1,0 +1,4 @@
+# leaf ??RHasBuildingAsHomeOrWork@@QBE_NABV?$CIntelligentPointer@VCThingAICreature@@@@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	7	-	n	n	?GetHomeBuilding@CThingAICreature@@QBEABUCBuildingPointer@@XZ
+NOADDR	NOADDR	-	-	pickany	7	-	n	n	?GetWorkBuilding@CThingAICreature@@QBEABUCBuildingPointer@@XZ
+NEQ	NEQ	00a01b50	b	pickany	5	54	n	n	?GetPItem@?$CIntelligentPointer@VCThingAICreature@@@@QBEPAVCThingAICreature@@XZ

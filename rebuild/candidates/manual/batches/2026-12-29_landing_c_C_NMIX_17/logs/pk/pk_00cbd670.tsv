@@ -1,0 +1,5 @@
+# leaf ?Insert@?$CVectorMap@VCCharString@@V?$CCountedPointer@VCEntityScriptBindingBase@@@@V?$CCompareString@V?$CCountedPointer@VCEntityScriptBindingBase@@@@@@@@QAEXABVCCharString@@ABV?$CCountedPointer@VCEntityScriptBindingBase@@@@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	53	-	n	n	??1?$CCountedPointer@VCEntityScriptBindingBase@@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	25	-	n	n	??0?$CCountedPointer@VCEntityScriptBindingBase@@@@QAE@ABV0@@Z
+EQ	EQ	00cb9700	c	pickany	60	60	n	n	??1?$pair@VCCharString@@V?$CCountedPointer@VCEntityScriptBindingBase@@@@@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	40	-	n	n	??0?$pair@VCCharString@@V?$CCountedPointer@VCEntityScriptBindingBase@@@@@std@@QAE@ABVCCharString@@ABV?$CCountedPointer@VCEntityScriptBindingBase@@@@@Z

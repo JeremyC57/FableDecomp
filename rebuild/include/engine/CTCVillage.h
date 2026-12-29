@@ -34,6 +34,23 @@ enum ESimBuildingProperty;                                   // MS forward enum 
 #endif
 class CVillageTaskTorch; class CVillageTaskHorn; class CVillageTaskPatrol; class CVillageTaskPickCrops;
 class CVillageTaskSecuritySweep; class CVillageTaskCarryCrate;
+#ifdef FABLE_RETAIL_CTCVILLAGE_PEOPLE_LIST_DTORS_SPEED_BODY
+// Opt-in (rows 0x0065B598 0x0065C36E), for the people list of the village what FABLE_RETAIL_STLP_LIST_CTHING_POINTER_DTORS_SPEED_BODY of stlport/fable_containers.h is
+// for list<CIntelligentPointer<CThing> >. Fidelity: scaffolding, not retail. The two bodies are the shared ~_List_base and ~list for this element, token for token; as
+// explicit specialisations they are compiled in speed mode here, like their homes 0x00512890 and 0x005142E0, while the rows are size mode. ~list is forced inline so
+// that a size-mode row still expands it. Use with FABLE_RETAIL_STLP_LIST_CLEAR_OUTOFLINE. Ends with optimize("", on), the command-line mode: a size-mode row sets its
+// optimize pragma after this include.
+#ifndef FABLE_RETAIL_STLP_LIST_CLEAR_OUTOFLINE
+#error FABLE_RETAIL_CTCVILLAGE_PEOPLE_LIST_DTORS_SPEED_BODY needs FABLE_RETAIL_STLP_LIST_CLEAR_OUTOFLINE
+#endif
+#ifdef _MSC_VER
+#pragma optimize("", on)
+#endif
+namespace std {
+template<> inline _List_base<CIntelligentPointer<CThingAICreature>, allocator<CIntelligentPointer<CThingAICreature> > >::~_List_base() { clear(); _M_node.deallocate(_M_node._M_data, 1); }
+template<> FABLE_FORCEINLINE list<CIntelligentPointer<CThingAICreature>, allocator<CIntelligentPointer<CThingAICreature> > >::~list() { }
+}
+#endif
 #pragma pack(push, 1)
 class CTCVillage : public CTCBase {
 #ifdef FABLE_RETAIL_VILLAGE_ADD_TORCH_PASS33
@@ -452,7 +469,7 @@ public:
     unsigned char    _pad_0xb5[0x3];                         // +0xb5
     float            InitialSecuritySweepRadius;             // +0xb8
     bool             TeacherTeaching;                        // +0xbc
-#ifdef FABLE_RETAIL_CTCVILLAGE_GUARDFOLLOW_TYPED
+#if defined(FABLE_RETAIL_CTCVILLAGE_GUARDFOLLOW_TYPED) || defined(FABLE_RETAIL_CTCVILLAGE_DTOR_CLASS)
     CIntelligentPointer<CThingAICreature> GuardFollowingPlayer;   // +0xbd
     unsigned char    _pad_0xc5[0x3];                         // +0xc5
 #else
@@ -495,6 +512,16 @@ public:
     void RemoveVillageMember(const CThing& thing);  // 0x0065B6DD
 public:
 #endif // FABLE_RETAIL_CTCVILLAGE_VSLOTS3
+#ifdef FABLE_RETAIL_CTCVILLAGE_DTOR_CLASS
+// Opt-in (row 0x0065B598, the destructor; use with VSLOTS and VSLOTS3): GuardFollowingPlayer above with its Ego_r.pdb type, which the destructor releases, and the
+// other five overrides of the class table 0x0125A9AC. Spellings: Ego_r.pdb and FableWin.pdb. Declarations only.
+public:
+    virtual CCharString GetClassTypeName() const;  // slot 22, 0x0066122E
+    virtual void FrameUpdate();  // slot 9, 0x0065C781
+    virtual void OnCreate();  // slot 4, 0x00659164
+    virtual void OnSerialise(CPersistContext&, bool);  // slot 1, 0x0065CE9B
+    virtual void OnKill();  // slot 14, 0x0065B0B4
+#endif
 };
 #ifdef FABLE_RETAIL_CTCVILLAGE_GUARDFOLLOW_SET_BODY
 // Nested opt-in (row 0x0090C670 CAIStateGroup_MinionGuardFollowPlayer::OnReplace, where retail expands it): the body of the row 0x0090C780, inline.

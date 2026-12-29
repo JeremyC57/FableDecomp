@@ -1,39 +1,16 @@
-// _global::CopyBackward_PairUInt64PersistInfo_00cb94d0(PairUInt64PersistInfo*, PairUInt64PersistInfo*, PairUInt64PersistInfo*, SRandomAccessIteratorTag, long*) -- SGI __copy_backward over pair<unsigned __int64, NScript::CRuntimeScriptedEntityPersist::CPersistInfo>, returns the moved-back result
-// Leaf: CopyBackward_PairUInt64PersistInfo_00cb94d0
-// Retail: Fable.exe (TLC, VC7.1) function @ 0x00CB94D0, length 94 bytes.
-// Callees: CCharString::operator= @ 0x0099EFB0.
-// SGI-STL `__copy_backward(first, last, result, random_access_iterator_tag, Distance*)`, /Gr TU (__fastcall: first in
-// ecx, last in edx, result + the two tag arguments on the stack, `ret 0Ch`): `for (n = last - first; n > 0; --n)
-// *--result = *--last;` with the signed count computed once; the moved-back result is returned.
-// The manifest label is right: Ego_r.pdb CPersistInfo (16 bytes) = { ulong64 UID +0; CCharString PersistScript
-// +8 } (8-byte aligned), so the pair is 24 bytes: key +0, UID +8, PersistScript +0x10, tail padding +0x14 (never
-// copied). The implicit operator= moves the four key/UID dwords and calls CCharString::operator=; the count is held
-// in ebx. Backward twin of 0x00CB9C80.
-class CCharString { public:
-    void* m_pData;
-    const CCharString& operator=(const CCharString& other);   // 0x0099EFB0
-};
+// std::__copy_backward(first, last, result, const random_access_iterator_tag&, int*) over std::pair<unsigned __int64, NScript::CRuntimeScriptedEntityPersist::CPersistInfo> -- STLport backward copy, returns the moved-back result
+// Leaf: ??$__copy_backward@PAU?$pair@_KVCPersistInfo@CRuntimeScriptedEntityPersist@NScript@@@std@@PAU12@H@std@@YIPAU?$pair@_KVCPersistInfo@CRuntimeScriptedEntityPersist@NScript@@@0@PAU10@00ABUrandom_access_iterator_tag@0@PAH@Z
+// Retail: Fable.exe (TLC, VC7.1) function @ 0x00CB94D0, length 94 bytes, __fastcall (first ecx, last edx; result, the tag reference and the distance pointer on the
+//   stack), `ret 0Ch`.
+// Identity: the element of the sort 0x00CBD370 and of __linear_insert 0x00CBB920, which calls it under this name.
+// Callee: CCharString::operator= 0x0099EFB0, from the implicit assignment of the 24-byte pair (four key / UID dwords, then PersistScript +0x10; the tail padding stays).
+// Shape: the loop of the landed row 0x00CD2C7C; the signed count is computed once and held in ebx. Backward twin of 0x00CB9C80.
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_STLP_RANDOM_ACCESS_COPY_BACKWARD
+#define FABLE_RETAIL_STLP_PASS22_COPY_BACKWARD_FASTCALL
+#include "rebuild_abi.h"
+#include "stlport/fable_containers.h"
+#include "engine/CRuntimeScriptedEntityPersist.h"
 
-namespace NScript {
-class CRuntimeScriptedEntityPersist {
-public:
-    class CPersistInfo { public:                        // Ego_r.pdb: 16 bytes
-        unsigned __int64 UID;                    // +0x00
-        CCharString      PersistScript;          // +0x08
-    };
-};
-}
-
-struct PairUInt64PersistInfo {                   // std::pair<unsigned __int64, CPersistInfo>, 24 bytes
-    unsigned __int64                                     first;    // +0x00
-    NScript::CRuntimeScriptedEntityPersist::CPersistInfo second;   // +0x08
-};
-
-struct SRandomAccessIteratorTag { SRandomAccessIteratorTag() { } };
-
-PairUInt64PersistInfo* __fastcall CopyBackward_PairUInt64PersistInfo_00cb94d0(PairUInt64PersistInfo* first, PairUInt64PersistInfo* last, PairUInt64PersistInfo* result, SRandomAccessIteratorTag category, long* distance)
-{
-    for (long n = last - first; n > 0; --n)
-        *--result = *--last;
-    return result;
-}
+typedef std::pair<unsigned __int64, NScript::CRuntimeScriptedEntityPersist::CPersistInfo> TEntry;
+template TEntry* FABLE_FASTCALL std::__copy_backward<TEntry*, TEntry*, int>(TEntry*, TEntry*, TEntry*, const std::random_access_iterator_tag&, int*);

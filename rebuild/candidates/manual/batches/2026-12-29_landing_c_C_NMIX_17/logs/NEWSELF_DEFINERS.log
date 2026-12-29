@@ -1,0 +1,38 @@
+orphan check: 33 symbols to census (--symbols)
+orphan check: operator ??RHasBuildingAsHomeOrWork@@QBE_NABV?$CIntelligentPointer@VCThingAICreature@@@@@Z: 14 class-token rows, 8 define, reference or spell it (symbol cache, else preprocessed text)
+orphan check: 39985 landed candidate objects
+orphan check: preprocessor cache 43092 hits, 740 preprocessed, 25 hits repeated in full, 0 differ
+orphan check: symbol cache 39983 hits (3839 of them thin rows read from their unit), 2 compiled ($S/orphan_cache)
+  ??$IS_THING_ALIVE@V?$CIntelligentPointer@VCThingAICreature@@@@@@YI_NABV?$CIntelligentPointer@VCThingAICreature@@@@@Z: 39 landed objects define or reference it, 39 not cleared
+  ??$__adjust_heap@PAU?$pair@VCCharString@@V?$CCountedPointer@VCEntityScriptBindingBase@@@@@std@@HU12@V?$CCompareString@V?$CCountedPointer@VCEntityScriptBindingBase@@@@@@@std@@YIXPAU?$pair@VCCharString@@V?$CCountedPointer@VCEntityScriptBindingBase@@@@@0@HHU10@V?$CCompareString@V?$CCountedPointer@VCEntityScriptBindingBase@@@@@@@Z: 1 landed objects define or reference it, 1 not cleared
+  ??$__copy_backward@PAU?$pair@_KV?$CCountedPointer@VCActiveEntityScriptBase@@@@@std@@PAU12@H@std@@YIPAU?$pair@_KV?$CCountedPointer@VCActiveEntityScriptBase@@@@@0@PAU10@00ABUrandom_access_iterator_tag@0@PAH@Z: 1 landed objects define or reference it, 1 not cleared
+  ??$__copy_backward@PAU?$pair@_KVCPersistInfo@CRuntimeScriptedEntityPersist@NScript@@@std@@PAU12@H@std@@YIPAU?$pair@_KVCPersistInfo@CRuntimeScriptedEntityPersist@NScript@@@0@PAU10@00ABUrandom_access_iterator_tag@0@PAH@Z: 1 landed objects define or reference it, 1 not cleared
+  ??$__copy_backward_ptrs@PAVCScriptGameResourceObjectScriptedThingBase@@PAV1@@std@@YIPAVCScriptGameResourceObjectScriptedThingBase@@PAV1@00ABU__false_type@0@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??$__copy_ptrs@PAVCScriptGameResourceObjectScriptedThingBase@@PAV1@@std@@YIPAVCScriptGameResourceObjectScriptedThingBase@@PAV1@00ABU__false_type@0@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??$__pop_heap@PAU?$pair@VCCharString@@V?$CCountedPointer@VCEntityScriptBindingBase@@@@@std@@U12@V?$CCompareString@V?$CCountedPointer@VCEntityScriptBindingBase@@@@@@H@std@@YIXPAU?$pair@VCCharString@@V?$CCountedPointer@VCEntityScriptBindingBase@@@@@0@00U10@V?$CCompareString@V?$CCountedPointer@VCEntityScriptBindingBase@@@@@@PAH@Z: 1 landed objects define or reference it, 1 not cleared
+  ??$__push_heap@PAU?$pair@VCCharString@@V?$CCountedPointer@VCEntityScriptBindingBase@@@@@std@@HU12@V?$CCompareString@V?$CCountedPointer@VCEntityScriptBindingBase@@@@@@@std@@YIXPAU?$pair@VCCharString@@V?$CCountedPointer@VCEntityScriptBindingBase@@@@@0@HHU10@V?$CCompareString@V?$CCountedPointer@VCEntityScriptBindingBase@@@@@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??$sort_heap@PAU?$pair@VCCharString@@V?$CCountedPointer@VCEntityScriptBindingBase@@@@@std@@V?$CCompareString@V?$CCountedPointer@VCEntityScriptBindingBase@@@@@@@std@@YIXPAU?$pair@VCCharString@@V?$CCountedPointer@VCEntityScriptBindingBase@@@@@0@0V?$CCompareString@V?$CCountedPointer@VCEntityScriptBindingBase@@@@@@@Z: 1 landed objects define or reference it, 1 not cleared
+  ??0CNullAudioStream@@QAE@PAXABUPKCBufferedReaderParams@@@Z: 7 landed objects define or reference it, 7 not cleared
+  ??0CQ_HangingTreeEvilScript@NScript@@QAE@PAVCScriptDataBase@@AAVCGameScriptInterfaceBase@@@Z: 1 landed objects define or reference it, 1 not cleared
+  ??0CQ_HeroSoulsBriarScript@NScript@@QAE@PAVCScriptDataBase@@AAVCGameScriptInterfaceBase@@@Z: 1 landed objects define or reference it, 1 not cleared
+  ??RHasBuildingAsHomeOrWork@@QBE_NABV?$CIntelligentPointer@VCThingAICreature@@@@@Z: 1 landed objects define or reference it, 1 not cleared
+  ??_GCNullAudioStream@@UAEPAXI@Z: 0 landed objects define or reference it, 0 not cleared
+  ??_GCTCVillage@@UAEPAXI@Z: 1 landed objects define or reference it, 1 not cleared
+  ?AbortActiveConversation@CFishCompOrganiser@CV_FishingCompetitionScript@NScript@@AAEXXZ: 1 landed objects define or reference it, 1 not cleared
+  ?Clear@CRuntimeScriptedEntityPersist@NScript@@QAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?DeallocateMemory@?$CVectorMap@_KVCPersistInfo@CRuntimeScriptedEntityPersist@NScript@@V?$CKeyPairCompareLess@_KVCPersistInfo@CRuntimeScriptedEntityPersist@NScript@@@@@@QAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?GetLength@CNullAudioStream@@UAEJXZ: 0 landed objects define or reference it, 0 not cleared
+  ?GetRate@CNullAudioStream@@UAEJXZ: 0 landed objects define or reference it, 0 not cleared
+  ?GetState@CNullAudioStream@@UAEJXZ: 0 landed objects define or reference it, 0 not cleared
+  ?Initialize@CFishCompOrganiser@CV_FishingCompetitionScript@NScript@@AAEXXZ: 1 landed objects define or reference it, 1 not cleared
+  ?Initialize@CSalCpuInfo@@CAXXZ: 27 landed objects define or reference it, 27 not cleared
+  ?Insert@?$CVectorMap@VCCharString@@V?$CCountedPointer@VCEntityScriptBindingBase@@@@V?$CCompareString@V?$CCountedPointer@VCEntityScriptBindingBase@@@@@@@@QAEXABVCCharString@@ABV?$CCountedPointer@VCEntityScriptBindingBase@@@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?LowerBound@?$CVectorMap@_KVCPersistInfo@CRuntimeScriptedEntityPersist@NScript@@V?$CKeyPairCompareLess@_KVCPersistInfo@CRuntimeScriptedEntityPersist@NScript@@@@@@QBEPBU?$pair@_KVCPersistInfo@CRuntimeScriptedEntityPersist@NScript@@@std@@AB_K@Z: 0 landed objects define or reference it, 0 not cleared
+  ?PanToGains@CSalBaseVoice@@KAXMAAM0@Z: 3 landed objects define or reference it, 3 not cleared
+  ?Read@CNullAudioStream@@UAEJPAUSAudioBuffer@@K@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Seek@CNullAudioStream@@UAEJK_N@Z: 0 landed objects define or reference it, 0 not cleared
+  ?SetAirAbsorptionHF@CCodaEnvironment@@QAEXH@Z: 0 landed objects define or reference it, 0 not cleared
+  ?SetHFReference@CCodaEnvironment@@QAEXI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?SetRolloff@CCodaEnvironment@@QAEXM@Z: 0 landed objects define or reference it, 0 not cleared
+  ?SpeakConversationLine@CFishCompOrganiser@CV_FishingCompetitionScript@NScript@@AAEXVCCharString@@@Z: 1 landed objects define or reference it, 1 not cleared
+  ?push_back@?$vector@U?$pair@VCCharString@@V?$CCountedPointer@VCEntityScriptBindingBase@@@@@std@@V?$allocator@U?$pair@VCCharString@@V?$CCountedPointer@VCEntityScriptBindingBase@@@@@std@@@2@@std@@QAEXABU?$pair@VCCharString@@V?$CCountedPointer@VCEntityScriptBindingBase@@@@@2@@Z: 0 landed objects define or reference it, 0 not cleared

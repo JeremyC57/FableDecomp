@@ -1,31 +1,21 @@
-// Byte-exact reconstruction of SetStaticCast<NUISystem::CComponent> @ 0x00cb80f0
-// Leaf: ?SetStaticCast@Holder@@QAEXXZ
-// Disasm shape:
-//   push esi; mov esi,ecx
-//   mov eax,[esi+4]; mov ecx,[esi]
-//   push eax; push ecx
-//   mov ecx,esi; call inner(a,b)
-//   mov ecx,esi; pop esi; jmp tail()
+// NScript::CRuntimeScriptedEntityPersist::Clear() -- forget every persisted entity script: erase the entries, then give the map's storage back
+// Leaf: ?Clear@CRuntimeScriptedEntityPersist@NScript@@QAEXXZ
+// Retail: Fable.exe (TLC, VC7.1) @ 0x00CB80F0, 25 bytes; no direct caller (0x00CB8440 holds the same two calls expanded).
+// Identity: Ego_r.pdb and FableWin.pdb ?Clear@CRuntimeScriptedEntityPersist@NScript@@QAEXXZ; both callees belong to exactly this map. The catalog label
+//   "SetStaticCast<NUISystem::CComponent>" was propagated over an equal body.
+// Callees: vector<pair<unsigned __int64, CPersistInfo> >::erase(first, last) 0x00CBBDA0 (from the inline clear()), CVectorMap::DeallocateMemory 0x00CBC660 (tail jump).
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_STLP_VECTOR_ERASE_RANGE_OUTOFLINE
+#define FABLE_RETAIL_CVECTORMAP_DEALLOCATEMEMORY
+#define FABLE_RETAIL_CSCRIPTBASE_TYPED_MEMBERS_PASS33
+#define FABLE_RETAIL_CRUNTIMESCRIPTEDENTITYPERSIST_MEMBERS
+#include "stlport/fable_containers.h"
+#include "fable_string.h"
+#include "engine/CVectorMap.h"
+#include "engine/CRuntimeScriptedEntityPersist.h"
 
-struct CComponent {};
-struct CList {};
-
-// The container 'self': two raw pointer members.
-struct Holder
+void NScript::CRuntimeScriptedEntityPersist::Clear()
 {
-    CList*      m_first;   // [esi+0]
-    CComponent* m_second;  // [esi+4]
-
-    // callee @ 0xcbbda0 : takes (m_first, m_second)
-    void Assign(CList* a, CComponent* b);
-    // callee @ 0xcbc660 : no args (this only) -> tail jmp
-    void Finalize();
-
-    void SetStaticCast();
-};
-
-void Holder::SetStaticCast()
-{
-    Assign(m_first, m_second);
-    Finalize();
+    PersistScripts.clear();
+    PersistScripts.DeallocateMemory();
 }

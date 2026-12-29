@@ -1,63 +1,38 @@
-// Behaviour test for 0x00C6B490 ConvertFloat128BlockToIntInPlace (libpk mixer): every path rounds the 128 floats of the
-// block to nearest 32-bit integers in place; the SIMD paths force round-to-nearest in MXCSR and restore the caller's
-// rounding bits afterwards. The SIMD loops are modelled in C (the asm itself is graded byte-exact), the MXCSR as a word.
-#include <cstdio>
+// Behaviour test for 0x00C6B490: salFrameFloatToIntInplace(block) -- rounds 128 floats to the nearest integers in place
+// Without SIMD, with SSE and with SSE2, the processor looked up before or in the call; the exception flags tell whether SIMD ran; halves, negative numbers; guards on both sides; each of the four rounding modes stays as it was, and so do the registers.
+#include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
+#include <xmmintrin.h>
+static int g_fails;
+#define CHECK(c) do { if (!(c)) { ++g_fails; printf("line %d: %s\n", __LINE__, #c); } } while (0)
+static int g_fill = 0x5A; static void FillStack() { char area[0x400]; memset(area, g_fill, sizeof area); }                  // what lies below the stack pointer is known at each call
+extern "C" { bool g_ready, g_sse, g_sse2; int g_calls; }
+#pragma comment(linker, "/alternatename:?m_bInitialized@CSalCpuInfo@@0_NA=_g_ready")
+#pragma comment(linker, "/alternatename:?m_bHasSSE@CSalCpuInfo@@0_NA=_g_sse")
+#pragma comment(linker, "/alternatename:?m_bHasSSE2@CSalCpuInfo@@0_NA=_g_sse2")
+static int g_mode;
+extern "C" void __cdecl Detect() { ++g_calls; g_sse2 = g_mode == 2; g_sse = g_mode >= 1; g_ready = true; }
+#pragma comment(linker, "/alternatename:?Initialize@CSalCpuInfo@@CAXXZ=_Detect")
+static float* Align(char* memory) { return (float*)(((unsigned long)memory + 15) & ~15UL); }
+static long Nearest(float f) { double d = f; long low = (long)d; if (d < low) --low; double rest = d - low; return rest > 0.5 || (rest == 0.5 && (low & 1)) ? low + 1 : low; }            // halves go to the even neighbour
+static float Sample(int i, int round) { return (i - 64) * (round ? 0.5f : 1.25f) + (i % 7 == 3 ? 100000.0f : 0.0f); }
 
-static bool g_cpuDetected = false, g_cpuHasSSE = false, g_cpuHasSSE2 = false;
-static int g_detects = 0;
-static unsigned int g_mxcsr = 0x1F80;
-static void DetectCpu() { ++g_detects; g_cpuDetected = true; }
-
-static int RoundNearest(float f)                // round half to even (the default x87 / MXCSR mode)
-{
-    double d = (double)f;
-    double fl = (double)(long)d; if (fl > d) fl -= 1.0;
-    double frac = d - fl;
-    long r = (long)fl;
-    if (frac > 0.5 || (frac == 0.5 && (r & 1))) ++r;
-    return (int)r;
-}
-static int FtoL(float f) { return RoundNearest(f); }
-
-static void SimdRound(float* block, int lanes)
-{
-    unsigned int old = g_mxcsr & 0x6000;
-    g_mxcsr &= 0xFFFF9FFF;                      // round to nearest
-    for (int i = 0; i < 128; i += lanes)
-        for (int j = 0; j < lanes; ++j)
-            ((int*)block)[i + j] = RoundNearest(block[i + j]);
-    g_mxcsr = (g_mxcsr & 0xFFFF9FFF) | old;     // the caller's rounding bits back
-}
-
-static void ConvertFloat128BlockToIntInPlace(float* block)
-{
-    if (!g_cpuDetected)
-        DetectCpu();
-    if (g_cpuHasSSE2)
-        SimdRound(block, 4);
-    else if (g_cpuHasSSE)
-        SimdRound(block, 2);
-    else
-        for (unsigned int i = 0; i < 128; ++i)
-            ((int*)block)[i] = FtoL(block[i]);
-}
-
+extern "C" void __cdecl CFunction(float* block);
+#pragma comment(linker, "/alternatename:_CFunction=_salFrameFloatToIntInplace")
+// three values that the compiler holds in registers over the call: a function that does not give back the registers or the stack spoils them
+extern "C" { long g_held[3] = { 0x1234567, 0x2345678, 0x3456789 }; }
+#pragma optimize("gty", on)
+static __declspec(noinline) bool Kept(float* block) { long x = g_held[0], y = g_held[1], z = g_held[2]; (FillStack(), CFunction)(block); return x == g_held[0] && y == g_held[1] && z == g_held[2]; }
+#pragma optimize("", on)
 int main()
 {
-    if (sizeof(int) != sizeof(float)) { std::printf("00c6b490_TEST FAIL\n"); return 1; }
-    for (int path = 0; path < 3; ++path) {
-        g_cpuHasSSE2 = path == 0; g_cpuHasSSE = path == 1;
-        g_mxcsr = 0x1F80 | 0x6000;              // caller runs in truncate mode
-        float block[128];
-        for (int i = 0; i < 128; ++i) block[i] = (float)(i - 64) * 0.75f + 0.1f;
-        ConvertFloat128BlockToIntInPlace(block);
-        for (int i = 0; i < 128; ++i) {
-            float f = (float)(i - 64) * 0.75f + 0.1f;
-            if (((int*)block)[i] != RoundNearest(f)) { std::printf("00c6b490_TEST FAIL\n"); return 1; }
-        }
-        if (g_mxcsr != (0x1F80 | 0x6000)) { std::printf("00c6b490_TEST FAIL\n"); return 1; }
+    static char m1[600]; float* block = Align(m1) + 4;
+    for (g_mode = 0; g_mode < 3; ++g_mode) for (int m = 0; m < 4; ++m) for (int k = 0; k < 4; ++k) {
+        int i; memset(m1, 0x5A, sizeof m1); for (i = 0; i < 128; ++i) block[i] = Sample(i, k & 1); g_calls = 0; if (k & 2) { Detect(); g_calls = 0; } else { g_ready = false; g_sse = g_sse2 = false; }
+        unsigned int mode = g_mode ? m * 0x2000 : 0; _mm_setcsr(_mm_getcsr() & ~0x603F | mode); CHECK(Kept(block)); if (g_mode) { CHECK((_mm_getcsr() & 0x6000) == mode); _mm_setcsr(_mm_getcsr() & ~0x6000); }
+        CHECK(g_calls == !(k & 2) && ((_mm_getcsr() & 0x20) != 0) == (g_mode != 0)); for (i = 0; i < 128; ++i) if (((long*)block)[i] != Nearest(Sample(i, k & 1))) { CHECK(!"number"); break; } CHECK(((long*)block)[-1] == 0x5A5A5A5A && ((long*)block)[128] == 0x5A5A5A5A);
     }
-    if (g_detects != 1 || RoundNearest(2.5f) != 2 || RoundNearest(-1.6f) != -2) { std::printf("00c6b490_TEST FAIL\n"); return 1; }
-    std::printf("00c6b490_TEST PASS\n");
-    return 0;
+    printf(g_fails ? "00c6b490_TEST FAIL\n" : "00c6b490_TEST PASS\n");
+    return g_fails ? 1 : 0;
 }

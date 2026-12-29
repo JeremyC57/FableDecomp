@@ -1,0 +1,80 @@
+addr       parity           behav  name
+004ab8f0   RELOCATION_MATCH PASS   IS_THING_ALIVE<CIntelligentPointer<CThingAICreature>_>
+00c40c70   RELOCATION_MATCH PASS   SetHFReference
+00c52e40   RELOCATION_MATCH PASS   Initialize
+00c6b3a0   RELOCATION_MATCH PASS   salFrameIntToFloat
+00c74360   RELOCATION_MATCH PASS   CreateProcessor
+00c74480   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00c888c0   MATCH            PASS   Read
+00c88900   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00cbbad0   RELOCATION_MATCH PASS   __pop_heap
+00cd3119   RELOCATION_MATCH PASS   __copy_backward_ptrs
+01224c20   RELOCATION_MATCH PASS   $E_CpuDetect_01224c20
+00405350   RELOCATION_MATCH PASS   LoadIMESettings
+
+WINS: 12
+  004ab8f0 RELOCATION_MATCH _global::??$IS_THING_ALIVE@V?$CIntelligentPointer@VCThingAICreature@@@@@@YI_NABV?$CIntelligentPointer@VCThingAICreature@@@@@Z
+  00c40c70 RELOCATION_MATCH CCodaEnvironment::?SetHFReference@CCodaEnvironment@@QAEXI@Z
+  00c52e40 RELOCATION_MATCH CSalCpuInfo::?Initialize@CSalCpuInfo@@CAXXZ
+  00c6b3a0 RELOCATION_MATCH _global::_salFrameIntToFloat
+  00c74360 RELOCATION_MATCH CReverbDspProcessor::?CreateProcessor@CReverbDspProcessor@@AAE_NXZ
+  00c74480 RELOCATION_MATCH CReverbDspProcessor::??_GCReverbDspProcessor@@UAEPAXI@Z
+  00c888c0 MATCH CNullAudioStream::?Read@CNullAudioStream@@UAEJPAUSAudioBuffer@@K@Z
+  00c88900 RELOCATION_MATCH CNullAudioStream::??_GCNullAudioStream@@UAEPAXI@Z
+  00cbbad0 RELOCATION_MATCH std::??$__pop_heap@PAU?$pair@VCCharString@@V?$CCountedPointer@VCEntityScriptBindingBase@@@@@std@@U12@V?$CCompareString@V?$CCountedPointer@VCEntityScriptBindingBase@@@@@@H@std@@YIXPAU?$pair@VCCharString@@V?$CCountedPointer@VCEntityScriptBindingBase@@@@@0@00U10@V?$CCompareString@V?$CCountedPointer@VCEntityScriptBindingBase@@@@@@PAH@Z
+  00cd3119 RELOCATION_MATCH std::??$__copy_backward_ptrs@PAVCScriptGameResourceObjectScriptedThingBase@@PAV1@@std@@YIPAVCScriptGameResourceObjectScriptedThingBase@@PAV1@00ABU__false_type@0@@Z
+  01224c20 RELOCATION_MATCH _global::_$E1
+  00405350 RELOCATION_MATCH NUISystem::CIME::?LoadIMESettings@CIME@NUISystem@@SIXAAVCPersistContext@@@Z
+addr       parity           behav  name
+0065ad37   WARN RELOC_NAME: ??$advance@U?$_List_iterator@V?$CIntelligentPointer@VCThingBuilding@@@@U?$_Nonconst_traits@V?$CIntelligentPointer@VCThingBuilding@@@@@std@@@std@@J@std@@YAXAAU?$_List_iterator@V?$CIntelligentPointer@VCThingBuilding@@@@U?$_Nonconst_traits@V?$CIntelligentPointer@VCThingBuilding@@@@@std@@@0@J@Z -> 0065f8b2 labelled 'std::advance<std::_List_iterator<CIntelligentPointer<CThingBuilding> >,int>'
+0065ad37   RELOCATION_MATCH PASS   UpdateCurfew
+00c40cc0   RELOCATION_MATCH PASS   SetRolloff
+00c59960   WARN RELOC_NAME: ?GetOutputConfig@CSalPlatform@@QAE?AW4COUTPUTCONFIG@@XZ -> 00c3ea60 labelled 'CGuiControlListBox::GetCurrentSelectedEntryData'
+00c59960   RELOCATION_MATCH PASS   PanToGains
+00c6b490   RELOCATION_MATCH PASS   salFrameFloatToIntInplace
+00c74420   RELOCATION_MATCH PASS   CReverbDspProcessor
+00c888a0   MATCH            PASS   GetLength
+00c888d0   MATCH            PASS   GetRate
+00cbac70   RELOCATION_MATCH PASS   __push_heap
+00cbc580   RELOCATION_MATCH PASS   sort_heap
+00e80cd0   MATCH            PASS   AbortActiveConversation
+012167d0   RELOCATION_MATCH PASS   Unwind@012167d0
+
+WINS: 11
+  0065ad37 RELOCATION_MATCH CTCVillage::?UpdateCurfew@CTCVillage@@AAEXXZ
+  00c40cc0 RELOCATION_MATCH CCodaEnvironment::?SetRolloff@CCodaEnvironment@@QAEXM@Z
+  00c59960 RELOCATION_MATCH CSalBaseVoice::?PanToGains@CSalBaseVoice@@KAXMAAM0@Z
+  00c6b490 RELOCATION_MATCH _global::_salFrameFloatToIntInplace
+  00c74420 RELOCATION_MATCH CReverbDspProcessor::??0CReverbDspProcessor@@QAE@XZ
+  00c888a0 MATCH CNullAudioStream::?GetLength@CNullAudioStream@@UAEJXZ
+  00c888d0 MATCH CNullAudioStream::?GetRate@CNullAudioStream@@UAEJXZ
+  00cbac70 RELOCATION_MATCH std::??$__push_heap@PAU?$pair@VCCharString@@V?$CCountedPointer@VCEntityScriptBindingBase@@@@@std@@HU12@V?$CCompareString@V?$CCountedPointer@VCEntityScriptBindingBase@@@@@@@std@@YIXPAU?$pair@VCCharString@@V?$CCountedPointer@VCEntityScriptBindingBase@@@@@0@HHU10@V?$CCompareString@V?$CCountedPointer@VCEntityScriptBindingBase@@@@@@@Z
+  00cbc580 RELOCATION_MATCH std::??$sort_heap@PAU?$pair@VCCharString@@V?$CCountedPointer@VCEntityScriptBindingBase@@@@@std@@V?$CCompareString@V?$CCountedPointer@VCEntityScriptBindingBase@@@@@@@std@@YIXPAU?$pair@VCCharString@@V?$CCountedPointer@VCEntityScriptBindingBase@@@@@0@0V?$CCompareString@V?$CCountedPointer@VCEntityScriptBindingBase@@@@@@@Z
+  00e80cd0 MATCH NScript::CV_FishingCompetitionScript::CFishCompOrganiser::?AbortActiveConversation@CFishCompOrganiser@CV_FishingCompetitionScript@NScript@@AAEXXZ
+  012167d0 RELOCATION_MATCH _global::?CreateProcessor@CReverbDspProcessor@@AAE_NXZ
+addr       parity           behav  name
+006c1ed0   WARN STANDIN_LEAF ??$copy_if@U?$_List_iterator@V?$CIntelligentPointer@VCThingAICreature@@@@U?$_Const_traits@V?$CIntelligentPointer@VCThingAICreature@@@@@std@@@std@@V?$back_insert_iterator@V?$list@V?$CIntelligentPointer@VCThingAICreature@@@@V?$allocator@V?$CIntelligentPointer@VCThingAICreature@@@@@std@@@std@@@2@VHasBuildingAsHomeOrWork@@@std@@YI?AV?$back_insert_iterator@V?$list@V?$CIntelligentPointer@VCThingAICreature@@@@V?$allocator@V?$CIntelligentPointer@VCThingAICreature@@@@@std@@@std@@@0@U?$_List_iterator@V?$CIntelligentPointer@VCThingAICreature@@@@U?$_Const_traits@V?$CIntelligentPointer@VCThingAICreature@@@@@std@@@0@0V10@VHasBuildingAsHomeOrWork@@@Z (catalog std::copy_if<std::_List_iterator<CIntelligentPointer<CThingAICreature>,std::_Const_traits<CIntelligentPointer<CThingAICreature> > >,std::back_insert_iterator<std::list<CIntelligentPointer<CThingAICreature> > >,HasBuildingAsHomeOrWork>; names another function)
+006c1ed0   RELOCATION_MATCH PASS   list<CIntelligentPointer<CThingAICreature> > >,HasBuildingAsHomeOrWork>
+00c40cf0   RELOCATION_MATCH PASS   SetAirAbsorptionHF
+00c6b260   RELOCATION_MATCH PASS   salFrameFloatToInt
+00c6b5d0   RELOCATION_MATCH PASS   salFrameIntToFloatInplace
+00c74450   RELOCATION_MATCH PASS   ~CReverbDspProcessor
+00c888b0   MATCH            PASS   Seek
+00c888e0   MATCH            PASS   GetState
+00cbb4d0   RELOCATION_MATCH PASS   __adjust_heap
+00cd2eb6   RELOCATION_MATCH PASS   __copy_ptrs
+00e81d10   RELOCATION_MATCH PASS   Initialize
+00404a90   RELOCATION_MATCH PASS   ResetToDefaultSettings
+
+WINS: 11
+  006c1ed0 RELOCATION_MATCH std::??$copy_if@U?$_List_iterator@V?$CIntelligentPointer@VCThingAICreature@@@@U?$_Const_traits@V?$CIntelligentPointer@VCThingAICreature@@@@@std@@@std@@V?$back_insert_iterator@V?$list@V?$CIntelligentPointer@VCThingAICreature@@@@V?$allocator@V?$CIntelligentPointer@VCThingAICreature@@@@@std@@@std@@@2@VHasBuildingAsHomeOrWork@@@std@@YI?AV?$back_insert_iterator@V?$list@V?$CIntelligentPointer@VCThingAICreature@@@@V?$allocator@V?$CIntelligentPointer@VCThingAICreature@@@@@std@@@std@@@0@U?$_List_iterator@V?$CIntelligentPointer@VCThingAICreature@@@@U?$_Const_traits@V?$CIntelligentPointer@VCThingAICreature@@@@@std@@@0@0V10@VHasBuildingAsHomeOrWork@@@Z
+  00c40cf0 RELOCATION_MATCH CCodaEnvironment::?SetAirAbsorptionHF@CCodaEnvironment@@QAEXH@Z
+  00c6b260 RELOCATION_MATCH _global::_salFrameFloatToInt
+  00c6b5d0 RELOCATION_MATCH _global::_salFrameIntToFloatInplace
+  00c74450 RELOCATION_MATCH CReverbDspProcessor::??1CReverbDspProcessor@@UAE@XZ
+  00c888b0 MATCH CNullAudioStream::?Seek@CNullAudioStream@@UAEJK_N@Z
+  00c888e0 MATCH CNullAudioStream::?GetState@CNullAudioStream@@UAEJXZ
+  00cbb4d0 RELOCATION_MATCH std::??$__adjust_heap@PAU?$pair@VCCharString@@V?$CCountedPointer@VCEntityScriptBindingBase@@@@@std@@HU12@V?$CCompareString@V?$CCountedPointer@VCEntityScriptBindingBase@@@@@@@std@@YIXPAU?$pair@VCCharString@@V?$CCountedPointer@VCEntityScriptBindingBase@@@@@0@HHU10@V?$CCompareString@V?$CCountedPointer@VCEntityScriptBindingBase@@@@@@@Z
+  00cd2eb6 RELOCATION_MATCH std::??$__copy_ptrs@PAVCScriptGameResourceObjectScriptedThingBase@@PAV1@@std@@YIPAVCScriptGameResourceObjectScriptedThingBase@@PAV1@00ABU__false_type@0@@Z
+  00e81d10 RELOCATION_MATCH NScript::CV_FishingCompetitionScript::CFishCompOrganiser::?Initialize@CFishCompOrganiser@CV_FishingCompetitionScript@NScript@@AAEXXZ
+  00404a90 RELOCATION_MATCH NUISystem::CIME::?ResetToDefaultSettings@CIME@NUISystem@@SIXXZ

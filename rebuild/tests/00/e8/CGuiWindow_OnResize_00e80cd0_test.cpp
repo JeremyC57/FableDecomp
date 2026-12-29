@@ -1,61 +1,29 @@
+// Behaviour test for 0x00E80CD0: CFishCompOrganiser::AbortActiveConversation() -- removes the running conversation, if there is one
+// Conversation = -1 calls nothing; every other number goes to slot 367 with false; the organiser stays as it was.
 #include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
+#include <stdarg.h>
+static int g_fails;
+#define CHECK(c) do { if (!(c)) { ++g_fails; printf("line %d: %s\n", __LINE__, #c); } } while (0)
+static char g_log[2048]; static void Log(const char* what) { strcat(g_log, what); strcat(g_log, " "); }
+#define EXPECT(s) do { if (strcmp(g_log, s)) { ++g_fails; printf("line %d: ran      %s\n   expected %s\n", __LINE__, g_log, s); } g_log[0] = 0; } while (0)
+static int g_fill = 0x5A; static void FillStack() { char area[0x400]; memset(area, g_fill, sizeof area); }                  // what lies below the stack pointer is known at each call
+template<class T> static T& At(void* object, int offset) { return *(T*)((char*)object + offset); }
+static void LogF(const char* format, ...) { char line[200]; va_list v; va_start(v, format); vsprintf(line, format, v); va_end(v); Log(line); }
 
-// Mirror the layout the target relies on: object has a vtable pointer at +0,
-// and the called method lives at vtable byte offset 0x5bc (slot 367).
-struct FakeObj {
-    void** vtbl;   // +0x00
-};
-
-class CGuiWindow { public:
-    char pad0[4];
-    FakeObj* m_obj;   // +0x04
-    char pad1[0x44];
-    int m_id;         // +0x4c
-};
-
-// The authored function under test (its own header shape is internal).
-void __fastcall CGuiWindow_OnResize(CGuiWindow* self);
-
-static int g_called = 0;
-static int g_a = -999;
-static int g_b = -999;
-
-// __fastcall target: ecx=self, args (a,b) on stack.
-static void __fastcall target_impl(FakeObj* self, void* /*edx*/, int a, int b)
-{
-    g_called++;
-    g_a = a;
-    g_b = b;
-}
-
+extern "C" void __fastcall Function(void* self);
+#pragma comment(linker, "/alternatename:@Function@4=?AbortActiveConversation@CFishCompOrganiser@CV_FishingCompetitionScript@NScript@@AAEXXZ")
+static void* g_slots[918]; static void* g_table; static char g_self[0x80], g_old[0x80];
+static void __fastcall Wrong(void*) { CHECK(!"slot"); exit(1); }
+static void __fastcall Remove(void* game, void*, long conversation, bool flag) { CHECK(game == &g_table); LogF("remove%d,%d", conversation, flag); }
 int main()
 {
-    // vtable large enough to hold slot 367 (byte 0x5bc).
-    static void* vt[400];
-    vt[367] = (void*)&target_impl;
-
-    FakeObj o;
-    o.vtbl = vt;
-
-    CGuiWindow w;
-    w.m_obj = &o;
-
-    // case 1: id == -1 -> no call
-    w.m_id = -1;
-    g_called = 0;
-    CGuiWindow_OnResize(&w);
-    int noCall = (g_called == 0);
-
-    // case 2: id != -1 -> call with (id, 0)
-    w.m_id = 42;
-    g_called = 0;
-    CGuiWindow_OnResize(&w);
-    int called = (g_called == 1 && g_a == 42 && g_b == 0);
-
-    if (noCall && called) {
-        printf("RESIZE_OK id=%d a=%d b=%d\n", w.m_id, g_a, g_b);
-        return 0;
+    static const long numbers[] = { -1, 0, 1, 42, -2, 0x7FFFFFFF }; int i; for (i = 0; i < 918; ++i) g_slots[i] = (void*)Wrong; g_slots[367] = (void*)Remove; g_table = g_slots;
+    for (i = 0; i < 6; ++i) {
+        memset(g_self, 0x5A, sizeof g_self); At<void*>(g_self, 4) = &g_table; At<long>(g_self, 0x4C) = numbers[i]; memcpy(g_old, g_self, sizeof g_old); (FillStack(), Function)(g_self);
+        char want[60]; if (i) sprintf(want, "remove%d,0 ", numbers[i]); else want[0] = 0; EXPECT(want); CHECK(!memcmp(g_self, g_old, sizeof g_self));
     }
-    printf("RESIZE_FAIL nc=%d c=%d\n", noCall, called);
-    return 1;
+    printf(g_fails ? "00e80cd0_TEST FAIL\n" : "RESIZE_OK\n");
+    return g_fails ? 1 : 0;
 }

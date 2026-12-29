@@ -1,0 +1,7 @@
+??$GetInterface@VCTCCreatureOpinionOfHero@@@CThing@@QBE_NPAPAVCTCCreatureOpinionOfHero@@J@Z
+??$GetInterface@VCTCFollowed@@@CThing@@QBE_NPAPAVCTCFollowed@@J@Z
+??$GetInterface@VCTCPerceiveThing@@@CThing@@QBE_NPAPAVCTCPerceiveThing@@J@Z
+??$GetInterface@VCTCRegionFollower@@@CThing@@QBE_NPAPAVCTCRegionFollower@@J@Z
+?GetCreature@CAIStateGroup_OpinionReactionRoot@@QAEPAVCThingAICreature@@XZ
+?begin@?$vector@U?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@V?$allocator@U?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@@2@@std@@QBEPBU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@2@XZ
+?end@?$vector@U?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@V?$allocator@U?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@@2@@std@@QBEPBU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@2@XZ

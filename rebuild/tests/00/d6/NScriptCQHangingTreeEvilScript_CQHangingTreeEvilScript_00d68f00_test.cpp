@@ -1,283 +1,129 @@
-// Behaviour test for retail 0x00d68f00: the candidate source below is embedded verbatim (from src/00d68f00.cpp),
-// followed by dependency stubs/spies and a main that asserts on the observable effects.
-// ===== candidate source =====
-// NScript::CQ_HangingTreeEvilScript::CQ_HangingTreeEvilScript(void* data, CGameScriptInterface* game) -- quest-script ctor:
-//   script base and interface/data pair, vtable 0x012D1F98, ReasonForFailing, the four CScriptThing handles, the mission
-//   timer, CurrentLevel and three empty vectors
-// Retail: Fable.exe (TLC, VC7.1) @ 0x00D68F00, `ret 8`. Identity: its factory 0x00D6ED10 (`push 0D0h`) is registered at
-//   0x00CD6694 under "S_QHTE" / "Q_HangingTreeEvil". Callees: CScriptBase::CScriptBase 0x00CB8110, CCharString() 0x0099E4B0,
-//   CBaseClass::CBaseClass 0x0099A2D0, g_pGameScriptInterface->RegisterTimer (slot 87).
-// Leaf: ??0CQ_HangingTreeEvilScript
-// Layout: PDB (Ego_r) names; retail = PDB - 0x14 (script base), and the three STLport vectors are 12 bytes (PDB 16):
-//   bools +0x48..+0x58, ReasonForFailing +0x5c, HTE_State..CarryOverGuards +0x60..+0x70, Executioner +0x74, Prisoner +0x80,
-//   PartySpawnPoint +0x8c, BanditExitPoint +0x98, MissionTimer +0xa4, CurrentLevel +0xa8, vectors +0xac/+0xb8/+0xc4;
-//   size 0xd0. Model shared with the landed quest-script ctors (CV_ChickenKickingScript 0x00E62830).
-//   Local model: engine/CGameScriptInterface.h is data-only (no virtual slots).
-// CGameScriptInterface: the first 88 virtual slots of vtable 0x01260F0C, named from the slot labels (rtti-vtables.tsv +
-//   manifest); only the slot position matters here, so the signatures are simplified (void, no parameters) except
-//   RegisterTimer (slot 87, returns the new timer index). Overloaded names carry a _2 suffix.
-class CGameScriptInterface { public:
-    virtual ~CGameScriptInterface();                    // slot 0 (deleting destructor)
-    virtual void Error();
-    virtual void TraceMessage();
-    virtual void Validate();
-    virtual void SetDebugCameraType();
-    virtual void DeactivateBoastUi();
-    virtual void IsXbox();
-    virtual void NewScriptFrame();
-    virtual void StartScriptingEntity();
-    virtual void IsEntityUnderScriptedControl();
-    virtual void IsActiveThreadTerminating();
-    virtual void IsLevelLoaded();
-    virtual void IsRegionLoaded();
-    virtual void IsRegionLoadedAndPreloaded();
-    virtual void IsRegionDefLoaded();
-    virtual void GetRegionName();
-    virtual void MsgIsLevelLoaded();
-    virtual void MsgIsLevelUnloaded();
-    virtual void MsgOnLevelLoaded();
-    virtual void MsgOnLevelUnloaded();
-    virtual void MsgIsRegionLoaded();
-    virtual void MsgIsRegionUnloaded();
-    virtual void MsgOnRegionLoaded();
-    virtual void MsgOnRegionUnloaded();
-    virtual void MsgOnRegionPreunload();
-    virtual void MsgOnQuestCompleted();
-    virtual void MsgOnAnyQuestCompleted();
-    virtual void MsgOnQuestFailed();
-    virtual void MsgOnQuestCompletedBeforeScreenShown();
-    virtual void MsgOnQuestFailedBeforeScreenShown();
-    virtual void MsgOnQuestAccepted();
-    virtual void MsgOnFeatAccepted();
-    virtual void MsgIsBoastMade();
-    virtual void MsgOnBoastMade();
-    virtual void MsgOnBoastsMade();
-    virtual void RemoveBoastMessage();
-    virtual void IsQuestStartScreenActive();
-    virtual void MsgOnLeavingQuestStartScreen();
-    virtual void MsgOnLeavingExperienceSpendingScreen();
-    virtual void MsgIsQuestionAnsweredYesOrNo();
-    virtual void MsgIsGameInfoClickedPast();
-    virtual void MsgIsTutorialClickedPast();
-    virtual void MsgIsActionModeButtonPressed();
-    virtual void MsgOnExpressionPerformed();
-    virtual void MsgIsCutSceneSkipped();
-    virtual void RemoveAllCutSceneSkippedMessages();
-    virtual void MsgOnHeroHairTypeChanged();
-    virtual void MsgOnHeroUsedTeleporter();
-    virtual void MsgOnHeroUsedGuildSeal();
-    virtual void MsgOnGameSavedManually();
-    virtual void MsgOnHeroSlept();
-    virtual void MsgOnHeroFiredRangedWeapon();
-    virtual void MsgOnHeroCastSpell();
-    virtual void MsgOnHeroPickedPocket();
-    virtual void MsgOnHeroPickedLock();
-    virtual void MsgOnFishingGameFinished();
-    virtual void MsgOnTavernGameFinished();
-    virtual void MsgOnHeroRewardedWithItemsFrom();
-    virtual void MsgOnChestOpeningCancelled();
-    virtual void DontPopulateNextLoadedRegion();
-    virtual void GetWanderingPopulationScriptDefNameInCurrentRegion();
-    virtual void GetWanderingPopulationScriptDefNameInRegion();
-    virtual void IsHeroAllowedHenchmenInCurrentRegion();
-    virtual void IsHeroAllowedHenchmenInRegion();
-    virtual void PostAddScriptedEntities();
-    virtual void IsPlayerHoldingUnsheatheRangedWeaponButton();
-    virtual void IsPlayerHoldingLockTargetButton();
-    virtual void IsPlayerHoldingFireRangedWeaponButton();
-    virtual void IsPlayerHoldingFirstPersonTargetingButton();
-    virtual void IsHeroInProjectileWeaponMode();
-    virtual void GetHero();
-    virtual void GetHeroTargetedThing();
-    virtual void GetThingWithScriptName();
-    virtual void GetThingWithScriptName_2();
-    virtual void GetRandomThingWithScriptName();
-    virtual void GetAllThingsWithScriptName();
-    virtual void GetAllCreaturesInAreaWithScriptName();
-    virtual void GetNearestWithScriptName();
-    virtual void GetFurthestWithScriptName();
-    virtual void GetAllThingsWithDefNameByDistanceFrom();
-    virtual void GetAllThingsWithDefName();
-    virtual void GetNearestWithDefName();
-    virtual void GetFurthestWithDefName();
-    virtual void GetThingWithUID();
-    virtual void GetAllCreaturesExcludingHero();
-    virtual void GetAllThingsInLevel();
-    virtual void IsThingWithThisUIDAlive();
-    virtual long RegisterTimer();                       // slot 87 (+0x15c)
-};
-extern CGameScriptInterface* g_pGameScriptInterface;    // 0x0143E8F8
-class CScriptBase { public:                                    // 0x40 bytes, the quest-script root
-    virtual ~CScriptBase();
-    unsigned char _body[0x3c];                          // +0x04..+0x3f
-    CScriptBase();                                      // 0x00CB8110
-};
-struct __declspec(novtable) CQuestScriptObject : CScriptBase {   // the argument-carrying intermediate base (landed model)
-    CGameScriptInterface* Game;                         // +0x40 (second argument)
-    void*                 Data;                         // +0x44 (first argument, the script data)
-    CQuestScriptObject(void* data, CGameScriptInterface* game) : CScriptBase(), Game(game), Data(data) { }
-};
-class CTimer { public:                                         // a script timer: the interface's timer index
-    long Index;
-    CTimer() : Index(g_pGameScriptInterface->RegisterTimer()) { }
-};
-class CCharString { public: void* PStringData; CCharString(); };   // default ctor 0x0099E4B0
-class CBaseClass { public: virtual ~CBaseClass(); CBaseClass(); };   // 0x0099A2D0 (vtable 0x01231710 = CBaseClass)
-template<class T> class CCountedPointer { public: T* Data; void* Info; CCountedPointer() : Data(0), Info(0) { } };
-class CScriptThing : public CBaseClass { public:                      // 12 bytes, vtable 0x01238C8C
-    CCountedPointer<CScriptThing> PImp;                 // +0x04
-    CScriptThing() : CBaseClass(), PImp() { }
-    virtual ~CScriptThing();
-};
-template<class T> struct CRetailVector { T* m_first; T* m_last; T* m_end; CRetailVector() : m_first(0), m_last(0), m_end(0) { } };   // STLport vector (12 bytes)
-namespace NScript {
-class CQ_HangingTreeEvilScript : public CQuestScriptObject { public:
-    bool IntroCutscenePlayed, BanditsStarted, BanditKilled, PartySuccessfullySetUp, MissionSucceeded, MissionFailed,
-         BanditsLeftRegion, SpawnHere, AtWayPoint, SwitchingRegions, RemoveBandits, AllEnemiesDead, QuestStartScreenShown,
-         BanditYelledRecently, ExecutionerInterrupted, AudienceLeggit, ShouldFollowHero;   // +0x48..+0x58
-    CCharString ReasonForFailing;                       // +0x5c
-    long HTE_State;                                     // +0x60
-    long CurrentBandits;                                // +0x64
-    long BanditsAtNextRegion;                           // +0x68
-    long TimerGUIIndex;                                 // +0x6c
-    long CarryOverGuards;                               // +0x70
-    CScriptThing Executioner;                           // +0x74
-    CScriptThing Prisoner;                              // +0x80
-    CScriptThing PartySpawnPoint;                       // +0x8c
-    CScriptThing BanditExitPoint;                       // +0x98
-    CTimer MissionTimer;                                // +0xa4
-    CCharString CurrentLevel;                           // +0xa8
-    CRetailVector<CScriptThing> CurrentEnemyVector;     // +0xac
-    CRetailVector<CScriptThing> CurrentBanditVector;    // +0xb8
-    CRetailVector<CCharString> AreasSpawnedIn;          // +0xc4
-    virtual ~CQ_HangingTreeEvilScript();
-    CQ_HangingTreeEvilScript(void* data, CGameScriptInterface* game);
-};
-CQ_HangingTreeEvilScript::CQ_HangingTreeEvilScript(void* data, CGameScriptInterface* game)
-    : CQuestScriptObject(data, game)
-{
-}
-}
-
-// ===== harness =====
+// Behaviour test for 0x00D68F00: the constructor of NScript::CQ_HangingTreeEvilScript -- keeps the data and the game, makes the two strings, four empty things, the timer and three empty vectors
+// The whole object: what is set and what is not; the order of the calls.
 #include <stdio.h>
+#include <stdlib.h>
 #include <string.h>
-#include <stddef.h>
-#include <new>
-/* every base slot needs a body because the spy below pulls in CGameScriptInterface's vtable */
-CGameScriptInterface::~CGameScriptInterface() {}
-long CGameScriptInterface::RegisterTimer() { return -1; }
-void CGameScriptInterface::Error() {}
-void CGameScriptInterface::TraceMessage() {}
-void CGameScriptInterface::Validate() {}
-void CGameScriptInterface::SetDebugCameraType() {}
-void CGameScriptInterface::DeactivateBoastUi() {}
-void CGameScriptInterface::IsXbox() {}
-void CGameScriptInterface::NewScriptFrame() {}
-void CGameScriptInterface::StartScriptingEntity() {}
-void CGameScriptInterface::IsEntityUnderScriptedControl() {}
-void CGameScriptInterface::IsActiveThreadTerminating() {}
-void CGameScriptInterface::IsLevelLoaded() {}
-void CGameScriptInterface::IsRegionLoaded() {}
-void CGameScriptInterface::IsRegionLoadedAndPreloaded() {}
-void CGameScriptInterface::IsRegionDefLoaded() {}
-void CGameScriptInterface::GetRegionName() {}
-void CGameScriptInterface::MsgIsLevelLoaded() {}
-void CGameScriptInterface::MsgIsLevelUnloaded() {}
-void CGameScriptInterface::MsgOnLevelLoaded() {}
-void CGameScriptInterface::MsgOnLevelUnloaded() {}
-void CGameScriptInterface::MsgIsRegionLoaded() {}
-void CGameScriptInterface::MsgIsRegionUnloaded() {}
-void CGameScriptInterface::MsgOnRegionLoaded() {}
-void CGameScriptInterface::MsgOnRegionUnloaded() {}
-void CGameScriptInterface::MsgOnRegionPreunload() {}
-void CGameScriptInterface::MsgOnQuestCompleted() {}
-void CGameScriptInterface::MsgOnAnyQuestCompleted() {}
-void CGameScriptInterface::MsgOnQuestFailed() {}
-void CGameScriptInterface::MsgOnQuestCompletedBeforeScreenShown() {}
-void CGameScriptInterface::MsgOnQuestFailedBeforeScreenShown() {}
-void CGameScriptInterface::MsgOnQuestAccepted() {}
-void CGameScriptInterface::MsgOnFeatAccepted() {}
-void CGameScriptInterface::MsgIsBoastMade() {}
-void CGameScriptInterface::MsgOnBoastMade() {}
-void CGameScriptInterface::MsgOnBoastsMade() {}
-void CGameScriptInterface::RemoveBoastMessage() {}
-void CGameScriptInterface::IsQuestStartScreenActive() {}
-void CGameScriptInterface::MsgOnLeavingQuestStartScreen() {}
-void CGameScriptInterface::MsgOnLeavingExperienceSpendingScreen() {}
-void CGameScriptInterface::MsgIsQuestionAnsweredYesOrNo() {}
-void CGameScriptInterface::MsgIsGameInfoClickedPast() {}
-void CGameScriptInterface::MsgIsTutorialClickedPast() {}
-void CGameScriptInterface::MsgIsActionModeButtonPressed() {}
-void CGameScriptInterface::MsgOnExpressionPerformed() {}
-void CGameScriptInterface::MsgIsCutSceneSkipped() {}
-void CGameScriptInterface::RemoveAllCutSceneSkippedMessages() {}
-void CGameScriptInterface::MsgOnHeroHairTypeChanged() {}
-void CGameScriptInterface::MsgOnHeroUsedTeleporter() {}
-void CGameScriptInterface::MsgOnHeroUsedGuildSeal() {}
-void CGameScriptInterface::MsgOnGameSavedManually() {}
-void CGameScriptInterface::MsgOnHeroSlept() {}
-void CGameScriptInterface::MsgOnHeroFiredRangedWeapon() {}
-void CGameScriptInterface::MsgOnHeroCastSpell() {}
-void CGameScriptInterface::MsgOnHeroPickedPocket() {}
-void CGameScriptInterface::MsgOnHeroPickedLock() {}
-void CGameScriptInterface::MsgOnFishingGameFinished() {}
-void CGameScriptInterface::MsgOnTavernGameFinished() {}
-void CGameScriptInterface::MsgOnHeroRewardedWithItemsFrom() {}
-void CGameScriptInterface::MsgOnChestOpeningCancelled() {}
-void CGameScriptInterface::DontPopulateNextLoadedRegion() {}
-void CGameScriptInterface::GetWanderingPopulationScriptDefNameInCurrentRegion() {}
-void CGameScriptInterface::GetWanderingPopulationScriptDefNameInRegion() {}
-void CGameScriptInterface::IsHeroAllowedHenchmenInCurrentRegion() {}
-void CGameScriptInterface::IsHeroAllowedHenchmenInRegion() {}
-void CGameScriptInterface::PostAddScriptedEntities() {}
-void CGameScriptInterface::IsPlayerHoldingUnsheatheRangedWeaponButton() {}
-void CGameScriptInterface::IsPlayerHoldingLockTargetButton() {}
-void CGameScriptInterface::IsPlayerHoldingFireRangedWeaponButton() {}
-void CGameScriptInterface::IsPlayerHoldingFirstPersonTargetingButton() {}
-void CGameScriptInterface::IsHeroInProjectileWeaponMode() {}
-void CGameScriptInterface::GetHero() {}
-void CGameScriptInterface::GetHeroTargetedThing() {}
-void CGameScriptInterface::GetThingWithScriptName() {}
-void CGameScriptInterface::GetThingWithScriptName_2() {}
-void CGameScriptInterface::GetRandomThingWithScriptName() {}
-void CGameScriptInterface::GetAllThingsWithScriptName() {}
-void CGameScriptInterface::GetAllCreaturesInAreaWithScriptName() {}
-void CGameScriptInterface::GetNearestWithScriptName() {}
-void CGameScriptInterface::GetFurthestWithScriptName() {}
-void CGameScriptInterface::GetAllThingsWithDefNameByDistanceFrom() {}
-void CGameScriptInterface::GetAllThingsWithDefName() {}
-void CGameScriptInterface::GetNearestWithDefName() {}
-void CGameScriptInterface::GetFurthestWithDefName() {}
-void CGameScriptInterface::GetThingWithUID() {}
-void CGameScriptInterface::GetAllCreaturesExcludingHero() {}
-void CGameScriptInterface::GetAllThingsInLevel() {}
-void CGameScriptInterface::IsThingWithThisUIDAlive() {}
-static int g_timers;
-struct TGsi : CGameScriptInterface { virtual long RegisterTimer() { return 100 + g_timers++; } };   /* slot-87 spy */
-static TGsi g_gsi;
-CGameScriptInterface* g_pGameScriptInterface = &g_gsi;
-static int g_scriptbase;
-CScriptBase::~CScriptBase() {}
-CScriptBase::CScriptBase() { ++g_scriptbase; }
-static int g_strings, g_baseclass;
-CCharString::CCharString() : PStringData(0) { ++g_strings; }
-CBaseClass::~CBaseClass() {}
-CBaseClass::CBaseClass() { ++g_baseclass; }
-CScriptThing::~CScriptThing() {}
-NScript::CQ_HangingTreeEvilScript::~CQ_HangingTreeEvilScript() {}
-typedef NScript::CQ_HangingTreeEvilScript Q;
-static unsigned char g_buf[sizeof(Q)];
-int main() {
-    memset(g_buf, 0xcd, sizeof g_buf);
-    void* data = (void*)0x5150; Q* q = new (g_buf) Q(data, &g_gsi);
-    int ok = sizeof(Q) == 0xd0 && offsetof(Q, ReasonForFailing) == 0x5c && offsetof(Q, Executioner) == 0x74 && offsetof(Q, MissionTimer) == 0xa4
-          && offsetof(Q, CurrentLevel) == 0xa8 && offsetof(Q, AreasSpawnedIn) == 0xc4;
-    ok = ok && g_scriptbase == 1 && q->Data == data && q->Game == &g_gsi && g_strings == 2 && g_baseclass == 4 && g_timers == 1 && q->MissionTimer.Index == 100;
-    CScriptThing* t[4] = { &q->Executioner, &q->Prisoner, &q->PartySpawnPoint, &q->BanditExitPoint };
-    for (int i = 0; ok && i < 4; ++i) ok = t[i]->PImp.Data == 0 && t[i]->PImp.Info == 0 && *(void**)t[i] == *(void**)t[0] && *(void**)t[i] != 0;
-    ok = ok && !q->CurrentEnemyVector.m_first && !q->CurrentBanditVector.m_last && !q->AreasSpawnedIn.m_end;
-    ok = ok && q->HTE_State == (long)0xcdcdcdcd && *(unsigned char*)&q->IntroCutscenePlayed == 0xcd;      /* plain members untouched */
-    CScriptBase* b = q; ok = ok && *(void**)b != *(void**)t[0];                                  /* own vtable installed */
-    printf(ok ? "00d68f00_TEST PASS\n" : "00d68f00_TEST FAIL\n"); return ok ? 0 : 1;
+#include <stdarg.h>
+static int g_fails;
+#define CHECK(c) do { if (!(c)) { ++g_fails; printf("line %d: %s\n", __LINE__, #c); } } while (0)
+static char g_log[2048]; static void Log(const char* what) { strcat(g_log, what); strcat(g_log, " "); }
+#define EXPECT(s) do { if (strcmp(g_log, s)) { ++g_fails; printf("line %d: ran      %s\n   expected %s\n", __LINE__, g_log, s); } g_log[0] = 0; } while (0)
+static int g_fill = 0x5A; static void FillStack() { char area[0x400]; memset(area, g_fill, sizeof area); }                  // what lies below the stack pointer is known at each call
+template<class T> static T& At(void* object, int offset) { return *(T*)((char*)object + offset); }
+extern "C" void __cdecl Unused() { printf("unexpected call\n"); exit(1); }                                  // what only other functions of the file use
+#pragma comment(linker, "/alternatename:??1CBaseClass@@UAE@XZ=_Unused")
+#pragma comment(linker, "/alternatename:??1CCharString@@QAE@XZ=_Unused")
+#pragma comment(linker, "/alternatename:??1CQ_HangingTreeEvilScript@NScript@@UAE@XZ=_Unused")
+#pragma comment(linker, "/alternatename:??1CScriptBase@@UAE@XZ=_Unused")
+#pragma comment(linker, "/alternatename:?DecrementScriptCounter@CScriptThing@@UAEXXZ=_Unused")
+#pragma comment(linker, "/alternatename:?GetActivationTriggerStatus@CScriptThing@@UBE_NXZ=_Unused")
+#pragma comment(linker, "/alternatename:?GetAngleXY@CScriptThing@@UBEMXZ=_Unused")
+#pragma comment(linker, "/alternatename:?GetCurrentMapName@CScriptThing@@UBE?AVCCharString@@XZ=_Unused")
+#pragma comment(linker, "/alternatename:?GetCurrentScriptPriority@CScriptThing@@UBE?AW4EScriptAIPriority@@XZ=_Unused")
+#pragma comment(linker, "/alternatename:?GetCurrentStateGroupType@CScriptThing@@UBE?AW4EAIStateGroupType@@XZ=_Unused")
+#pragma comment(linker, "/alternatename:?GetDataString@CScriptThing@@UBE?AVCCharString@@XZ=_Unused")
+#pragma comment(linker, "/alternatename:?GetDefName@CScriptThing@@UBE?AVCCharString@@XZ=_Unused")
+#pragma comment(linker, "/alternatename:?GetFocalPos@CScriptThing@@UBE?AVC3DVector@@XZ=_Unused")
+#pragma comment(linker, "/alternatename:?GetHomeMapName@CScriptThing@@UBE?AVCCharString@@XZ=_Unused")
+#pragma comment(linker, "/alternatename:?GetHomePos@CScriptThing@@UBE?AVC3DVector@@XZ=_Unused")
+#pragma comment(linker, "/alternatename:?GetName@CScriptThing@@UBEABVCCharString@@XZ=_Unused")
+#pragma comment(linker, "/alternatename:?GetPThing@CScriptThing@@UBEPAVCThing@@XZ=_Unused")
+#pragma comment(linker, "/alternatename:?GetPThingUniqueID@CScriptThing@@UBE_KXZ=_Unused")
+#pragma comment(linker, "/alternatename:?GetPos@CScriptThing@@UBEABVC3DVector@@XZ=_Unused")
+#pragma comment(linker, "/alternatename:?GetScriptCounter@CScriptThing@@UAEJXZ=_Unused")
+#pragma comment(linker, "/alternatename:?IncrementScriptCounter@CScriptThing@@UAEXXZ=_Unused")
+#pragma comment(linker, "/alternatename:?Init@CQ_HangingTreeEvilScript@NScript@@UAEXXZ=_Unused")
+#pragma comment(linker, "/alternatename:?Init@CScriptBase@@MAEXXZ=_Unused")
+#pragma comment(linker, "/alternatename:?IsAlive@CScriptThing@@UBE_NXZ=_Unused")
+#pragma comment(linker, "/alternatename:?IsAwareOfHero@CScriptThing@@UBE_NXZ=_Unused")
+#pragma comment(linker, "/alternatename:?IsBeingCarriedBy@CScriptThing@@UBE_NABVCCharString@@@Z=_Unused")
+#pragma comment(linker, "/alternatename:?IsDead@CScriptThing@@UBE_NXZ=_Unused")
+#pragma comment(linker, "/alternatename:?IsEqualTo@CScriptThing@@MBE_NABV1@@Z=_Unused")
+#pragma comment(linker, "/alternatename:?IsNull@CScriptThing@@UBE_NXZ=_Unused")
+#pragma comment(linker, "/alternatename:?IsOpenDoor@CScriptThing@@UBE_NXZ=_Unused")
+#pragma comment(linker, "/alternatename:?IsSneaking@CScriptThing@@UBE_NXZ=_Unused")
+#pragma comment(linker, "/alternatename:?IsSummonedCreature@CScriptThing@@UBE_NXZ=_Unused")
+#pragma comment(linker, "/alternatename:?IsUnconscious@CScriptThing@@UBE_NXZ=_Unused")
+#pragma comment(linker, "/alternatename:?IsUsable@CScriptThing@@UBE_NXZ=_Unused")
+#pragma comment(linker, "/alternatename:?Main@CQ_HangingTreeEvilScript@NScript@@UAEXXZ=_Unused")
+#pragma comment(linker, "/alternatename:?Main@CScriptBase@@MAEXXZ=_Unused")
+#pragma comment(linker, "/alternatename:?MsgAttackedWithBareHandsWithoutHittingAnything@CScriptThing@@UBE_NXZ=_Unused")
+#pragma comment(linker, "/alternatename:?MsgAttackedWithMeleeWeaponWithoutHittingAnything@CScriptThing@@UBE_NXZ=_Unused")
+#pragma comment(linker, "/alternatename:?MsgExpressionPerformedTo@CScriptThing@@UBE_NAAVCCharString@@@Z=_Unused")
+#pragma comment(linker, "/alternatename:?MsgGetThingsKilled@CScriptThing@@UBE_NAAV?$vector@KV?$allocator@K@std@@@std@@@Z=_Unused")
+#pragma comment(linker, "/alternatename:?MsgHitEnemyWithBareHands@CScriptThing@@UBE_NXZ=_Unused")
+#pragma comment(linker, "/alternatename:?MsgHitEnemyWithMeleeWeapon@CScriptThing@@UBE_NXZ=_Unused")
+#pragma comment(linker, "/alternatename:?MsgHitEnemyWithRangedWeapon@CScriptThing@@UBE_NXZ=_Unused")
+#pragma comment(linker, "/alternatename:?MsgHitFriendWithBareHands@CScriptThing@@UBE_NXZ=_Unused")
+#pragma comment(linker, "/alternatename:?MsgHitFriendWithMeleeWeapon@CScriptThing@@UBE_NXZ=_Unused")
+#pragma comment(linker, "/alternatename:?MsgHitFriendWithRangedWeapon@CScriptThing@@UBE_NXZ=_Unused")
+#pragma comment(linker, "/alternatename:?MsgHowLongWasExpressionPerformed@CScriptThing@@UBEJXZ=_Unused")
+#pragma comment(linker, "/alternatename:?MsgIsHitBy@CScriptThing@@UBE_NABVCCharString@@@Z=_Unused")
+#pragma comment(linker, "/alternatename:?MsgIsHitByAnyAggressiveSpecialAbilityFrom@CScriptThing@@UBE_NABVCCharString@@@Z=_Unused")
+#pragma comment(linker, "/alternatename:?MsgIsHitByAnyNonAggressiveSpecialAbilityFrom@CScriptThing@@UBE_NABVCCharString@@@Z=_Unused")
+#pragma comment(linker, "/alternatename:?MsgIsHitByAnySpecialAbilityFrom@CScriptThing@@UBE_NABVCCharString@@@Z=_Unused")
+#pragma comment(linker, "/alternatename:?MsgIsHitBySpecialAbilityFrom@CScriptThing@@UBE_NW4EHeroAbility@@ABVCCharString@@@Z=_Unused")
+#pragma comment(linker, "/alternatename:?MsgIsHitByWithDecapitate@CScriptThing@@UBE_NABVCCharString@@@Z=_Unused")
+#pragma comment(linker, "/alternatename:?MsgIsHitByWithFlourish@CScriptThing@@UBE_NABVCCharString@@@Z=_Unused")
+#pragma comment(linker, "/alternatename:?MsgIsHitByWithProjectileWeapon@CScriptThing@@UBE_NABVCCharString@@AAM@Z=_Unused")
+#pragma comment(linker, "/alternatename:?MsgIsHitByWithWeapon@CScriptThing@@UBE_NABVCCharString@@0@Z=_Unused")
+#pragma comment(linker, "/alternatename:?MsgIsKicked@CScriptThing@@UBE_NXZ=_Unused")
+#pragma comment(linker, "/alternatename:?MsgIsKilledBy@CScriptThing@@UBE_NABVCCharString@@@Z=_Unused")
+#pragma comment(linker, "/alternatename:?MsgIsKnockedOutBy@CScriptThing@@UBE_NABVCCharString@@@Z=_Unused")
+#pragma comment(linker, "/alternatename:?MsgIsPresentedWithItem@CScriptThing@@UBE_NAAVCCharString@@@Z=_Unused")
+#pragma comment(linker, "/alternatename:?MsgIsTalkedToBy@CScriptThing@@UBE_NABVCCharString@@@Z=_Unused")
+#pragma comment(linker, "/alternatename:?MsgIsTriggeredBy@CScriptThing@@UBE_NABVCCharString@@@Z=_Unused")
+#pragma comment(linker, "/alternatename:?MsgIsUsedBy@CScriptThing@@UBE_NABVCCharString@@@Z=_Unused")
+#pragma comment(linker, "/alternatename:?MsgOnCutSceneAnimEvent@CScriptThing@@UBE_NAAVCCharString@@@Z=_Unused")
+#pragma comment(linker, "/alternatename:?MsgOnMoralityChanged@CScriptThing@@UBE_NAAJ@Z=_Unused")
+#pragma comment(linker, "/alternatename:?MsgOpenedChest@CScriptThing@@UBE_NXZ=_Unused")
+#pragma comment(linker, "/alternatename:?MsgPerformedAnyAggressiveSpecialAbility@CScriptThing@@UBE_NXZ=_Unused")
+#pragma comment(linker, "/alternatename:?MsgPerformedAnyNonAggressiveSpecialAbility@CScriptThing@@UBE_NXZ=_Unused")
+#pragma comment(linker, "/alternatename:?MsgPerformedAnySpecialAbility@CScriptThing@@UBE_NXZ=_Unused")
+#pragma comment(linker, "/alternatename:?MsgPerformedFlourish@CScriptThing@@UBE_NXZ=_Unused")
+#pragma comment(linker, "/alternatename:?MsgPerformedSpecialAbility@CScriptThing@@UBE_NW4EHeroAbility@@@Z=_Unused")
+#pragma comment(linker, "/alternatename:?MsgPerformedSuccessfulFlourish@CScriptThing@@UBE_NXZ=_Unused")
+#pragma comment(linker, "/alternatename:?MsgReceivedInventoryItem@CScriptThing@@UBE_NXZ=_Unused")
+#pragma comment(linker, "/alternatename:?MsgReceivedMoney@CScriptThing@@UBE_NAAJ@Z=_Unused")
+#pragma comment(linker, "/alternatename:?MsgTalkedToAnyone@CScriptThing@@UBE_NXZ=_Unused")
+#pragma comment(linker, "/alternatename:?MsgWhoExpressedToMe@CScriptThing@@UBE?AV1@XZ=_Unused")
+#pragma comment(linker, "/alternatename:?MsgWhoHitMe@CScriptThing@@UBE?AV1@XZ=_Unused")
+#pragma comment(linker, "/alternatename:?MsgWhoKilledMe@CScriptThing@@UBE?AV1@XZ=_Unused")
+#pragma comment(linker, "/alternatename:?MsgWhoKnockedMeOut@CScriptThing@@UBE?AV1@XZ=_Unused")
+#pragma comment(linker, "/alternatename:?MsgWhoTalkedToMe@CScriptThing@@UBE?AV1@XZ=_Unused")
+#pragma comment(linker, "/alternatename:?OnPersist@CQ_HangingTreeEvilScript@NScript@@UAEXAAVCPersistContext@@@Z=_Unused")
+#pragma comment(linker, "/alternatename:?OnPersist@CScriptBase@@UAEXAAVCPersistContext@@@Z=_Unused")
+#pragma comment(linker, "/alternatename:?RegisterMain@CQ_HangingTreeEvilScript@NScript@@UAEXXZ=_Unused")
+#pragma comment(linker, "/alternatename:?RegisterMain@CScriptBase@@MAEXXZ=_Unused")
+#pragma comment(linker, "/alternatename:?SetActivationTriggerStatus@CScriptThing@@UAEX_N@Z=_Unused")
+#pragma comment(linker, "/alternatename:?SetAsUsable@CScriptThing@@UAEX_N@Z=_Unused")
+#pragma comment(linker, "/alternatename:?SetDataString@CScriptThing@@UAEXABVCCharString@@@Z=_Unused")
+#pragma comment(linker, "/alternatename:?SetFriendsWithEverythingFlag@CScriptThing@@UAEX_N@Z=_Unused")
+#pragma comment(linker, "/alternatename:?SetToKillOnLevelUnload@CScriptThing@@UAEX_N@Z=_Unused")
+#pragma comment(linker, "/alternatename:?UpdateThingAttachment@CScriptThing@@UAEXXZ=_Unused")
+static void LogF(const char* format, ...) { char line[200]; va_list v; va_start(v, format); vsprintf(line, format, v); va_end(v); Log(line); }
+
+extern "C" { void* g_game; }
+#pragma comment(linker, "/alternatename:?pDSTGame@@3PAVCGameScriptInterfaceBase@@A=_g_game")
+static void* g_object; static void* g_slots[918]; static int g_timer;
+static long __fastcall Wrong(void*) { CHECK(!"slot"); exit(1); return 0; }
+static long __fastcall Register(void* self) { CHECK(self == g_object); LogF("timer"); return 70 + ++g_timer; }
+static char g_self[0x100];
+extern "C" void* __fastcall MakeBase(void* self) { CHECK(self == g_self); At<long>(self, 0) = 1; Log("base"); return self; }
+#pragma comment(linker, "/alternatename:??0CScriptBase@@QAE@XZ=@MakeBase@4")
+extern "C" void* __fastcall Function(void* self, void* edx, void* data, void* game);
+#pragma comment(linker, "/alternatename:@Function@16=??0CQ_HangingTreeEvilScript@NScript@@QAE@PAVCScriptDataBase@@AAVCGameScriptInterfaceBase@@@Z")
+
+extern "C" void* __fastcall MakeString(void* self) { LogF("string%x", (char*)self - g_self); At<long>(self, 0) = 5; return self; }
+extern "C" void* __fastcall MakeThing(void* self) { LogF("thing%x", (char*)self - g_self); return self; }
+#pragma comment(linker, "/alternatename:??0CCharString@@QAE@XZ=@MakeString@4")
+#pragma comment(linker, "/alternatename:??0CBaseClass@@QAE@XZ=@MakeThing@4")
+int main()
+{
+    for (int i = 0; i < 918; ++i) g_slots[i] = (void*)Wrong; g_slots[87] = (void*)Register; static void* object; object = g_slots; g_game = &object; g_object = &object;
+    memset(g_self, 0x5A, sizeof g_self); char data[1], game[1]; CHECK((FillStack(), Function)(g_self, 0, data, game) == g_self); EXPECT("base string5c thing74 thing80 thing8c thing98 timer stringa8 ");
+    char want[0x100]; memset(want, 0x5A, sizeof want); At<long>(want, 0) = At<long>(g_self, 0); CHECK(At<long>(g_self, 0) != 1 && At<long>(g_self, 0) != 0x5A5A5A5A); At<void*>(want, 0x40) = game; At<void*>(want, 0x44) = data; At<long>(want, 0x5C) = At<long>(want, 0xA8) = 5; At<long>(want, 0xA4) = 71; int i;
+    for (i = 0x74; i <= 0x98; i += 12) { At<long>(want, i) = At<long>(g_self, 0x74); At<long>(want, i + 4) = At<long>(want, i + 8) = 0; } CHECK(At<long>(g_self, 0x74) != 0x5A5A5A5A && At<long>(g_self, 0x74) != At<long>(g_self, 0)); for (i = 0xAC; i < 0xD0; i += 4) At<long>(want, i) = 0; CHECK(!memcmp(g_self, want, sizeof want));
+    printf(g_fails ? "00d68f00_TEST FAIL\n" : "00d68f00_TEST PASS\n");
+    return g_fails ? 1 : 0;
 }

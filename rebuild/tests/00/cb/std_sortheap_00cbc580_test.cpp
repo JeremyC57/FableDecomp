@@ -1,168 +1,50 @@
-// behaviour test for 00cbc580: SGI sort_heap over (CCharString, CCountedPointer<CEntityScriptBindingBase>) pairs ordered by CCompareString
-#include <cstdio>
-#include <cstring>
-#include <cstdlib>
-static int g_live = 0;                          // live CCharString instances
-class CCharString {
-public:
-    char m_text[16];
-    CCharString() { m_text[0] = 0; ++g_live; }
-    CCharString(const char* s) { Set(s); ++g_live; }
-    CCharString(const CCharString& other) { Set(other.m_text); ++g_live; }
-    ~CCharString() { --g_live; }
-    const CCharString& operator=(const CCharString& other) { if (this != &other) Set(other.m_text); return *this; }
-    void Set(const char* s) { int i = 0; for (; s[i] && i < 15; ++i) m_text[i] = s[i]; m_text[i] = 0; }
-    const char* c_str() const { return m_text; }
-};
-static CCharString Name(const char* prefix, int k) { char buf[32]; std::sprintf(buf, "%s%03d", prefix, k); return CCharString(buf); }
-static int NumOf(const CCharString& s) { const char* p = s.c_str(); while (*p && (*p < '0' || *p > '9')) ++p; return std::atoi(p); }
-static bool Same(const CCharString& s, const char* prefix, int k) { char buf[32]; std::sprintf(buf, "%s%03d", prefix, k); return std::strcmp(s.c_str(), buf) == 0; }
-static bool StrLess(const CCharString& a, const CCharString& b) { return std::strcmp(a.c_str(), b.c_str()) < 0; }
+// Behaviour test for 0x00CBC580: std::sort_heap over pair<CCharString, CCountedPointer<CEntityScriptBindingBase> > -- pops the root to the back until one element is left
+// Lengths 0 to 15; each call takes the last pair as the value and its place as the result.
+#include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
+#include <stdarg.h>
+static int g_fails;
+#define CHECK(c) do { if (!(c)) { ++g_fails; printf("line %d: %s\n", __LINE__, #c); } } while (0)
+static char g_log[2048]; static void Log(const char* what) { strcat(g_log, what); strcat(g_log, " "); }
+#define EXPECT(s) do { if (strcmp(g_log, s)) { ++g_fails; printf("line %d: ran      %s\n   expected %s\n", __LINE__, g_log, s); } g_log[0] = 0; } while (0)
+static int g_fill = 0x5A; static void FillStack() { char area[0x400]; memset(area, g_fill, sizeof area); }                  // what lies below the stack pointer is known at each call
+extern "C" void __cdecl Unused() { printf("unexpected call\n"); exit(1); }                                  // what only other functions of the file use
+#pragma comment(linker, "/alternatename:??$__pop_heap@PAU?$pair@VCCharString@@V?$CCountedPointer@VCEntityScriptBindingBase@@@@@std@@U12@V?$CCompareString@V?$CCountedPointer@VCEntityScriptBindingBase@@@@@@H@std@@YIXPAU?$pair@VCCharString@@V?$CCountedPointer@VCEntityScriptBindingBase@@@@@0@00U10@V?$CCompareString@V?$CCountedPointer@VCEntityScriptBindingBase@@@@@@PAH@Z=_Unused")
+static void LogF(const char* format, ...) { char line[200]; va_list v; va_start(v, format); vsprintf(line, format, v); va_end(v); Log(line); }
 
-static int g_destroyed = 0;                     // objects whose last reference went away
-struct SCountBlock {
-    long m_references;
-    void (*m_pfnDestroy)(void*);
-    void* m_pObject;
-};
-static void DestroyObject(void*) { ++g_destroyed; }
-template <class T> class CCountedPointer { public:
-    T* m_pObject;
-    SCountBlock* m_pCount;
-    CCountedPointer() : m_pObject(0), m_pCount(0) { }
-    CCountedPointer(const CCountedPointer& other) : m_pObject(other.m_pObject), m_pCount(other.m_pCount)
-    {
-        if (m_pCount) ++m_pCount->m_references;
-    }
-    ~CCountedPointer() { Release(); }
-    void Release()
-    {
-        if (m_pCount && --m_pCount->m_references == 0)
-            m_pCount->m_pfnDestroy(m_pCount->m_pObject);
-        m_pObject = 0;
-        m_pCount = 0;
-    }
-    CCountedPointer& operator=(const CCountedPointer& other)
-    {
-        if (m_pCount != other.m_pCount) {
-            if (other.m_pCount) ++other.m_pCount->m_references;
-            Release();
-            m_pObject = other.m_pObject;
-            m_pCount = other.m_pCount;
-        }
-        return *this;
-    }
-    void Attach(T* object, SCountBlock* count)
-    {
-        Release();
-        count->m_references = 1; count->m_pfnDestroy = DestroyObject; count->m_pObject = object;
-        m_pObject = object; m_pCount = count;
-    }
-};
-static SCountBlock g_counts[100];
+// a string of the test is one long, its number; the live ones are counted
+static int g_live;
+extern "C" void* __fastcall CopyString(long* self, void*, const long* other) { CHECK(*other > 0); *self = *other; ++g_live; return self; }
+extern "C" void __fastcall EndString(long* self) { CHECK(*self > 0); *self = -1; --g_live; }
+#pragma comment(linker, "/alternatename:??0CCharString@@QAE@ABV0@@Z=@CopyString@12")
+#pragma comment(linker, "/alternatename:??1CCharString@@QAE@XZ=@EndString@4")
 
-class CEntityScriptBindingBase { public: long m_id; };
-static CEntityScriptBindingBase g_bindings[100];
-struct SBindingPair {
-    CCharString                               first;
-    CCountedPointer<CEntityScriptBindingBase> second;
-};
-struct CCompareString {
-    bool operator()(const SBindingPair& a, const SBindingPair& b) const { return StrLess(a.first, b.first); }
-};
-typedef SBindingPair ElemT;
-typedef CCompareString CompT;
-static CompT MakeComp() { return CompT(); }
-static void Fill(ElemT& e, int k)
-{
-    e.first = Name("binding", k);
-    g_bindings[k].m_id = k;
-    e.second.Attach(&g_bindings[k], &g_counts[k]);
-}
-static int KeyOf(const ElemT& e) { return NumOf(e.first); }
-static bool Check(const ElemT& e)
-{
-    int k = KeyOf(e);
-    return e.second.m_pObject->m_id == k && g_counts[k].m_references == 1;
-}
-static bool Live(int n) { return g_live == n && g_destroyed == 0; }
-static bool Final() { return g_live == 0 && g_destroyed == 9; }
+struct Block { unsigned long Count; void (__fastcall* Destroy)(void*); void* Data; };                                     // the count block of a counted pointer
+static int g_gone; static Block* g_deleted; void __cdecl operator delete(void* memory) { g_deleted = (Block*)memory; ++g_gone; }
+static void __fastcall DestroyData(void* data) { CHECK(data != 0); LogF("destroy%d", *(int*)data); }
 
-static void PushHeapT(ElemT* first, long hole, long top, ElemT value, CompT comp)
-{
-    long parent = (hole - 1) / 2;
-    while (top < hole && comp(first[parent], value)) {
-        first[hole] = first[parent];
-        hole = parent;
-        parent = (hole - 1) / 2;
-    }
-    first[hole] = value;
-}
-static void AdjustHeapT(ElemT* first, long hole, long len, ElemT value, CompT comp)
-{
-    long top = hole;
-    long idx = 2 * hole + 2;
-    for (; idx < len; idx = 2 * idx + 2) {
-        if (comp(first[idx], first[idx - 1]))
-            --idx;
-        first[hole] = first[idx];
-        hole = idx;
-    }
-    if (idx == len) {
-        first[hole] = first[idx - 1];
-        hole = idx - 1;
-    }
-    PushHeapT(first, hole, top, value, comp);
-}
+struct Pair { long Name; void* Data; Block* Info; };
+static Block g_blocks[16]; static int g_data[16]; static Pair g_heap[17];
+static Pair Make(int k) { Pair p = { 100 + k, &g_data[k], k % 4 == 3 ? 0 : &g_blocks[k] }; if (p.Info) ++p.Info->Count; ++g_live; return p; }
+static void Prepare(const int* names, int n) { int i; g_live = 0; g_gone = 0; for (i = 0; i < 16; ++i) { g_data[i] = i; g_blocks[i].Count = 0; g_blocks[i].Destroy = DestroyData; g_blocks[i].Data = &g_data[i]; } for (i = 0; i < n; ++i) g_heap[i] = Make(names[i]); g_heap[n].Name = 0x5A5A5A5A; }
+static void Release(Pair& p) { if (p.Info && !--p.Info->Count) { p.Info->Destroy(p.Info->Data); operator delete(p.Info); } --g_live; }
+static bool Right(int n) { int i, j; for (i = 0; i < n; ++i) { int k = g_heap[i].Name - 100; if (k < 0 || k > 15 || g_heap[i].Info != (k % 4 == 3 ? 0 : &g_blocks[k]) || (g_heap[i].Info && g_heap[i].Data != &g_data[k])) return false; }   /* the assignment of two pointers without a block leaves the data word */ for (j = 0; j < 16; ++j) { unsigned long held = 0; for (i = 0; i < n; ++i) held += g_heap[i].Info == &g_blocks[j]; if (g_blocks[j].Count != held) return false; } return g_live == n && g_heap[n].Name == 0x5A5A5A5A; }
+static bool Less(const Pair& a, const Pair& b) { return a.Name < b.Name; }
+static void Shuffle(int* names, int n, int seed) { int i; for (i = 0; i < n; ++i) names[i] = i; for (i = n - 1; i > 0; --i) { seed = (seed * 1103 + 377) & 0x7FFF; int j = seed % (i + 1), t = names[i]; names[i] = names[j]; names[j] = t; } }
 
-// the out-of-line callee (__pop_heap in retail), modelled with the standard hole algorithm
-static void __pop_heap(ElemT* first, ElemT* last, ElemT* result, ElemT value, CompT comp, int*)
-{
-    *result = *first;
-    AdjustHeapT(first, 0, long(last - first), value, comp);
-}
-// the reconstructed body: SGI sort_heap with pop_heap / __pop_heap_aux inline
-inline void __pop_heap_aux(ElemT* first, ElemT* last, ElemT*, CompT comp)
-{
-    __pop_heap(first, last - 1, last - 1, ElemT(*(last - 1)), comp, (int*)0);
-}
-inline void pop_heap(ElemT* first, ElemT* last, CompT comp)
-{
-    __pop_heap_aux(first, last, (ElemT*)0, comp);
-}
-static void sort_heap(ElemT* first, ElemT* last, CompT comp)
-{
-    while (last - first > 1)
-        pop_heap(first, last--, comp);
-}
-#define SORT(a, n, comp) sort_heap(a, a + n, comp)
+extern "C" void __fastcall Function(Pair* first, Pair* last, long comp);
+#pragma comment(linker, "/alternatename:@Function@12=??$sort_heap@PAU?$pair@VCCharString@@V?$CCountedPointer@VCEntityScriptBindingBase@@@@@std@@V?$CCompareString@V?$CCountedPointer@VCEntityScriptBindingBase@@@@@@@std@@YIXPAU?$pair@VCCharString@@V?$CCountedPointer@VCEntityScriptBindingBase@@@@@0@0V?$CCompareString@V?$CCountedPointer@VCEntityScriptBindingBase@@@@@@@Z")
+static int g_calls, g_length; static bool g_ordered;
+extern "C" void __fastcall PopHeap(Pair* first, Pair* last, Pair* result, Pair value, long, int*) { CHECK(first == g_heap && last == result && last == g_heap + g_length - 1 - g_calls && value.Name == result->Name && value.Data == result->Data && value.Info == result->Info); ++g_calls; Release(value); }
 
+class CCharString { public: long Name; }; class CEntityScriptBindingBase; template<class T> class CCountedPointer { public: void* Data; void* Info; }; template<class T> class CCompareString { };      // only the names and sizes count here
+namespace std { template<class A, class B> struct pair { A first; B second; }; template<class I, class D, class T, class C> void __fastcall __push_heap(I, D, D, T, C); template<class I, class D, class T, class C> void __fastcall __adjust_heap(I, D, D, T, C); template<class I, class T, class C, class D> void __fastcall __pop_heap(I, I, I, T, C, D*); }
+typedef std::pair<CCharString, CCountedPointer<CEntityScriptBindingBase> > P; typedef CCompareString<CCountedPointer<CEntityScriptBindingBase> > C;
+template<> void __fastcall std::__pop_heap<P*, P, C, int>(P* first, P* last, P* result, P value, C, int*) { PopHeap((Pair*)first, (Pair*)last, (Pair*)result, *(Pair*)&value, 0, 0); }
 int main()
 {
-    static const int keys[9] = { 5, 31, 12, 7, 64, 0, 99, 40, 2 };
-    const int n = 9;
-    int ok = 1;
-    {
-        ElemT a[9];
-        CompT comp = MakeComp();
-        int i = 0;
-        for (i = 0; i < n; ++i) Fill(a[i], keys[i]);
-        for (i = n / 2; 0 < i; ) { --i; AdjustHeapT(a, i, n, ElemT(a[i]), comp); }
-        SORT(a, n, comp);
-        for (i = 1; i < n; ++i) if (!(KeyOf(a[i - 1]) < KeyOf(a[i]))) ok = 0;
-        for (i = 0; i < n; ++i) if (!Check(a[i])) ok = 0;
-        if (KeyOf(a[0]) != 0 || KeyOf(a[n - 1]) != 99) ok = 0;
-        if (!Live(n)) ok = 0;
-        // re-heap the sorted output and sort again; a one-element range is left as it is
-        for (i = n / 2; 0 < i; ) { --i; AdjustHeapT(a, i, n, ElemT(a[i]), comp); }
-        SORT(a, n, comp);
-        for (i = 1; i < n; ++i) if (!(KeyOf(a[i - 1]) < KeyOf(a[i]))) ok = 0;
-        SORT(a, 1, comp);
-        if (KeyOf(a[0]) != 0 || !Check(a[0])) ok = 0;
-        if (!Live(n)) ok = 0;
-    }
-    if (!Final()) ok = 0;
-    if (!ok) { std::printf("00cbc580_TEST FAIL\n"); return 1; }
-    std::printf("00cbc580_TEST PASS\n");
-    return 0;
+    int names[16]; for (g_length = 0; g_length <= 15; ++g_length) { Shuffle(names, 16, g_length); Prepare(names, 15); g_calls = 0; (FillStack(), Function)(g_heap, g_heap + g_length, 0); CHECK(g_calls == (g_length ? g_length - 1 : 0) && Right(15)); }
+    printf(g_fails ? "00cbc580_TEST FAIL\n" : "00cbc580_TEST PASS\n");
+    return g_fails ? 1 : 0;
 }

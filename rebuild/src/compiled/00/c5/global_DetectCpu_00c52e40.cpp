@@ -1,11 +1,13 @@
-// DetectCpu() -- libpk CPU identification: reset the CPU globals, and when the processor implements CPUID read the vendor, the signature and feature words, the Intel cache descriptors and serial words, the extended features, the brand string (copied without its leading spaces into the CPU name) and the AMD L2 size; name the vendor and model, measure the clock when there is a time-stamp counter, publish the feature flags (CMOV, MMX, FXSR, SSE, SSE2, FPU, 3DNow!), the L2 size and the logical-processor count, and mark the CPU as detected
-// Leaf: ?DetectCpu@@YAXXZ
+// CSalCpuInfo::Initialize() -- libpk CPU identification: reset the static data of the class, and when the processor implements CPUID read the vendor, the signature and feature words, the Intel cache descriptors and serial words, the extended features, the brand string (copied without its leading spaces into the CPU name) and the AMD L2 size; name the vendor and model, measure the clock when there is a time-stamp counter, publish the feature flags (CMOV, MMX, FXSR, SSE, SSE2, FPU, 3DNow!), the L2 size and the logical-processor count, and mark the CPU as detected
+// Leaf: ?Initialize@CSalCpuInfo@@CAXXZ
 // Flags: /GS
 // Retail: Fable.exe (TLC, VC7.1) @ 0x00C52E40, 1032 bytes of code (`ret` at 0x00C53247) + the four-entry vendor jump table
 //   0x00C53248 inside the 1048-byte row; /GS cookie (__security_cookie 0x0139C8A8, __security_check_cookie 0x00BFE9F9).
-// Identity: every libpk caller binds it as ?DetectCpu@@YAXXZ (`if (!g_cpuDetected) DetectCpu();` over 0x0143BC78: the mixers,
-//   CAudioSource::CreateProcessor 0x00C55270, the static initialiser 0x01224C20); the catalog's "InitCPUCapabilities" is a
-//   description. Callees: IsCpuidSupported's EFLAGS probe (the shared libpk/IsCpuidSupported.h), the landed
+// Name (GameCODA SDK 2.10, one source; libpk has no PDB): CODAApi.lib SalCpuInfo.obj ?Initialize@CSalCpuInfo@@CAXXZ, private static, called by the inline constructor
+//   of the class while m_bInitialized is false (the mixers, 0x00C55270, the static initializer 0x01224C20). The static data has the SDK's names: its data block lies
+//   in the SDK object as at 0x0143BC30..0x0143BC7F (m_name, m_maker, m_model, m_features, m_speed, m_l2CacheSize, m_logicalProcessors, m_bInitialized, CMOV, MMX,
+//   FXSR, SSE, SSE2, FPU, 3DNow); the brand string 0x0143BC80 behind it is the function's own static array `name`.
+// Callees: IsCpuidSupported's EFLAGS probe (the shared libpk/IsCpuidSupported.h), the landed
 //   CCpuInfo::GetIntelModelName 0x00C52AD0 / GetCentaurModelName 0x00C52C90, the parked GetAMDModelName 0x00C52BB0 /
 //   GetCyrixModelName 0x00C52C40, the landed MeasureCpuFrequency 0x00C52CE0 / RoundCpuSpeed 0x00C52DA0, __alldiv 0x00F3FC50 (the
 //   signed divide: the frequency is divided as an __int64, so the call binds __alldiv, the toolchain_library row at 0x00F3FC50;
@@ -21,12 +23,14 @@
 //   --rotation).
 // Layout: CCpuInfo (0x34 bytes, the model of the landed GetIntelModelName: Family +4, Stepping +8, Model +0xC, BrandIndex
 //   +0x10, L2CacheKB +0x30) filled by the CPUID blocks; the vendor codes 1 Intel, 2 AMD, 3 Cyrix, 4 Centaur select the
-//   model-name helper. Globals 0x0143BC30..0x0143BCAF: the CPU name (48 bytes), vendor / model name pointers, the leaf-1
-//   feature word, the clock in MHz, the L2 size, the logical count, the detected flag and seven feature bytes
-//   (g_cpuDetected 0x0143BC78, g_cpuHasSSE 0x0143BC7C, g_cpuHasSSE2 0x0143BC7D: the landed spellings), the brand string.
+//   model-name helper.
+#define FABLE_RETAIL_CSALPLATFORM_CREATE_MIXER_PASS23
+#define FABLE_RETAIL_SAL_FRAME_FLOAT_TO_INT_PASS29
+#define FABLE_RETAIL_CSALCPUINFO_DATA
 #include <string.h>
 #include "libpk/IsCpuidSupported.h"
 #include "libpk/CpuIdentify.h"
+#include "engine/CSalCpuInfo.h"
 
 struct CCpuInfo {                                       // 0x34 bytes
     long          Vendor;                               // +0x00 1 Intel, 2 AMD, 3 Cyrix, 4 Centaur
@@ -51,23 +55,6 @@ struct CCpuInfo {                                       // 0x34 bytes
 unsigned __int64 MeasureCpuFrequency();                 // 0x00C52CE0
 long RoundCpuSpeed(long mhz);                           // 0x00C52DA0
 
-extern char          g_cpuName[48];                     // 0x0143BC30
-extern const char*   g_cpuVendorName;                   // 0x0143BC60
-extern const char*   g_cpuModelName;                    // 0x0143BC64
-extern unsigned long g_cpuFeatures;                     // 0x0143BC68
-extern long          g_cpuSpeedMHz;                     // 0x0143BC6C
-extern unsigned long g_cpuL2CacheKB;                    // 0x0143BC70
-extern unsigned long g_cpuLogicalCount;                 // 0x0143BC74
-extern bool          g_cpuDetected;                     // 0x0143BC78
-extern bool          g_cpuHasCMOV;                      // 0x0143BC79
-extern bool          g_cpuHasMMX;                       // 0x0143BC7A
-extern bool          g_cpuHasFXSR;                      // 0x0143BC7B
-extern bool          g_cpuHasSSE;                       // 0x0143BC7C
-extern bool          g_cpuHasSSE2;                      // 0x0143BC7D
-extern bool          g_cpuHasFPU;                       // 0x0143BC7E
-extern bool          g_cpuHas3DNow;                     // 0x0143BC7F
-extern char          g_cpuBrand[48];                    // 0x0143BC80
-
 // The last vendor test: 4 (Centaur) for "CentaurHauls", else 0 (an unknown vendor).
 inline long GetCentaurVendorCode(const char* vendor)
 {
@@ -76,24 +63,25 @@ inline long GetCentaurVendorCode(const char* vendor)
     return 0;
 }
 
-void DetectCpu()
+void CSalCpuInfo::Initialize()
 {
+    static char name[48];                               // 0x0143BC80 the brand string as the processor gives it
     CCpuInfo info;
     unsigned long value;
     struct { unsigned long descriptors[4]; char vendor[13]; } regs;
-    g_cpuName[0] = 0;
-    g_cpuVendorName = "<unknown>";
-    g_cpuModelName = "<unknown>";
-    g_cpuFeatures = 0;
-    g_cpuSpeedMHz = 0;
-    g_cpuHasCMOV = false;
-    g_cpuHasMMX = false;
-    g_cpuHasFXSR = false;
-    g_cpuHasSSE = false;
-    g_cpuHasSSE2 = false;
-    g_cpuHasFPU = false;
-    g_cpuHas3DNow = false;
-    g_cpuL2CacheKB = 0;
+    m_name[0] = 0;
+    m_maker = "<unknown>";
+    m_model = "<unknown>";
+    m_features = 0;
+    m_speed = 0;
+    m_bHasCMOV = false;
+    m_bHasMMX = false;
+    m_bHasFXSR = false;
+    m_bHasSSE = false;
+    m_bHasSSE2 = false;
+    m_bHasFPU = false;
+    m_bHas3DNow = false;
+    m_l2CacheSize = 0;
     value = 0;
     LIBPK_EFLAGS_ID_PROBE(value);
     if (!value)
@@ -134,50 +122,50 @@ void DetectCpu()
         LIBPK_CPUID_EXTENDED_FEATURES(info.ExtendedFeatures);
     }
     if (value >= 0x80000004) {
-        LIBPK_CPUID_BRAND(g_cpuBrand);
-        const char* name = g_cpuBrand;
-        while (*name == ' ')
-            ++name;
-        strcpy(g_cpuName, name);
+        LIBPK_CPUID_BRAND(name);
+        const char* brand = name;
+        while (*brand == ' ')
+            ++brand;
+        strcpy(m_name, brand);
     }
     if (info.Vendor == 2 && value >= 0x80000006) {
         LIBPK_CPUID_AMD_L2(info.L2CacheKB);
     }
     switch (info.Vendor) {
     case 1:
-        g_cpuVendorName = "Intel";
-        g_cpuModelName = info.GetIntelModelName();
+        m_maker = "Intel";
+        m_model = info.GetIntelModelName();
         break;
     case 2:
-        g_cpuVendorName = "AMD";
-        g_cpuModelName = info.GetAMDModelName();
+        m_maker = "AMD";
+        m_model = info.GetAMDModelName();
         break;
     case 3:
         if (info.Family == 6 && info.Model == 5)
-            g_cpuVendorName = "Via";
+            m_maker = "Via";
         else
-            g_cpuVendorName = "Cyrix";
-        g_cpuModelName = info.GetCyrixModelName();
+            m_maker = "Cyrix";
+        m_model = info.GetCyrixModelName();
         break;
     case 4:
         if (info.Family > 5)
-            g_cpuVendorName = "Via";
+            m_maker = "Via";
         else
-            g_cpuVendorName = "IDT";
-        g_cpuModelName = info.GetCentaurModelName();
+            m_maker = "IDT";
+        m_model = info.GetCentaurModelName();
         break;
     }
-    g_cpuFeatures = info.Features;
-    if (g_cpuFeatures & 0x10)
-        g_cpuSpeedMHz = RoundCpuSpeed((long)((__int64)MeasureCpuFrequency() / 1000000));
-    g_cpuHasCMOV = (g_cpuFeatures >> 15) & 1;
-    g_cpuHasMMX = (g_cpuFeatures >> 23) & 1;
-    g_cpuHasFXSR = (g_cpuFeatures >> 24) & 1;
-    g_cpuHasSSE = (g_cpuFeatures >> 25) & 1;
-    g_cpuHasSSE2 = (g_cpuFeatures >> 26) & 1;
-    g_cpuHasFPU = g_cpuFeatures & 1;
-    g_cpuHas3DNow = (info.ExtendedFeatures >> 31) & 1;
-    g_cpuL2CacheKB = info.L2CacheKB;
-    g_cpuLogicalCount = info.LogicalCount;
-    g_cpuDetected = true;
+    m_features = info.Features;
+    if (m_features & 0x10)
+        m_speed = RoundCpuSpeed((long)((__int64)MeasureCpuFrequency() / 1000000));
+    m_bHasCMOV = (m_features >> 15) & 1;
+    m_bHasMMX = (m_features >> 23) & 1;
+    m_bHasFXSR = (m_features >> 24) & 1;
+    m_bHasSSE = (m_features >> 25) & 1;
+    m_bHasSSE2 = (m_features >> 26) & 1;
+    m_bHasFPU = m_features & 1;
+    m_bHas3DNow = (info.ExtendedFeatures >> 31) & 1;
+    m_l2CacheSize = info.L2CacheKB;
+    m_logicalProcessors = info.LogicalCount;
+    m_bInitialized = true;
 }

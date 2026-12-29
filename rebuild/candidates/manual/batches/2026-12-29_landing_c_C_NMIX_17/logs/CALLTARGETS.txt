@@ -1,0 +1,4 @@
+stand-in 0065ad37 -> 0065f8b2 ??$advance@U?$_List_iterator@V?$CIntelligentPointer@VCThingBuilding@@@ | home self ??$advance@U?$_List_iterator@V?$CIntelligentPointer@VCThingBuilding@@@
+stand-in 0065ad37 -> 006600ec ??$count_if@U?$_List_iterator@V?$CIntelligentPointer@VCThingAICreature | home self ??$count_if@U?$_List_iterator@V?$CIntelligentPointer@VCThingAICreature
+stand-in 00cb8440 -> 004046b0 ??1?$_List_base@VCStringParserCommentBoundaries@@V?$allocator@VCString | home self ??1?$list@VCStringParserCommentBoundaries@@V?$allocator@VCStringParser
+CALLTARGETS C_NMIX_17: 620 references, 0 BAD, 0 BAD VALUE, 3 stand-in, 0 names without home or binding, 0 rows not read, 0 reviewed, 2 funclet rows left out

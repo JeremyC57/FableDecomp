@@ -22,10 +22,9 @@
 #ifndef FABLE_PORTABLE
 #include <xmmintrin.h>                                     // _MM_GET / _MM_SET_ROUNDING_MODE (stmxcsr / ldmxcsr)
 #endif
-extern bool g_cpuDetected;                                  // 0x0143BC78
-extern bool g_cpuHasSSE;                                    // 0x0143BC7C
-extern bool g_cpuHasSSE2;                                   // 0x0143BC7D
-void __cdecl DetectCpu();                                   // 0x00C52E40
+#define FABLE_RETAIL_CSALPLATFORM_CREATE_MIXER_PASS23
+#define FABLE_RETAIL_SAL_FRAME_FLOAT_TO_INT_PASS29
+#include "engine/CSalCpuInfo.h"             // the constructor calls Initialize 0x00C52E40 while m_bInitialized 0x0143BC78 is false; m_bHasSSE 0x0143BC7C, m_bHasSSE2 0x0143BC7D
 extern "C" long __cdecl FtoL(float f)                       // 0x00C6B240 (same TU)
 {
     long result;
@@ -39,9 +38,8 @@ extern "C" long __cdecl FtoL(float f)                       // 0x00C6B240 (same 
 // CPU first when that has not been done. Retail order in this TU: FtoL 0x00C6B240, this 0x00C6B260, ..., 0x00C6B490 below.
 extern "C" void __cdecl salFrameFloatToInt(int* pDest, const float* pfSource)
 {
-    if (!g_cpuDetected)
-        DetectCpu();
-    if (g_cpuHasSSE2) {
+    CSalCpuInfo cpu;
+    if (CSalCpuInfo::HasSSE2()) {
 #ifndef FABLE_PORTABLE
         unsigned int rounding = _MM_GET_ROUNDING_MODE();
         _MM_SET_ROUNDING_MODE(_MM_ROUND_NEAREST);
@@ -50,7 +48,7 @@ extern "C" void __cdecl salFrameFloatToInt(int* pDest, const float* pfSource)
 #ifndef FABLE_PORTABLE
         _MM_SET_ROUNDING_MODE(rounding);
 #endif
-    } else if (g_cpuHasSSE) {
+    } else if (CSalCpuInfo::HasSSE()) {
 #ifndef FABLE_PORTABLE
         unsigned int rounding = _MM_GET_ROUNDING_MODE();
         _MM_SET_ROUNDING_MODE(_MM_ROUND_NEAREST);
@@ -67,11 +65,10 @@ extern "C" void __cdecl salFrameFloatToInt(int* pDest, const float* pfSource)
 extern "C" void __cdecl salFrameFloatToIntInplace(float* block)
 {
     unsigned long csr;
-    if (!g_cpuDetected)
-        DetectCpu();
-    if (g_cpuHasSSE2) {
+    CSalCpuInfo cpu;
+    if (CSalCpuInfo::HasSSE2()) {
         LIBPK_SSE2_CONVERT_FLOAT128_TO_INT_IN_PLACE(csr, block);
-    } else if (g_cpuHasSSE) {
+    } else if (CSalCpuInfo::HasSSE()) {
         LIBPK_SSE_CONVERT_FLOAT128_TO_INT_IN_PLACE(csr, block);
     } else {
         for (unsigned long i = 0; i < 128; ++i)

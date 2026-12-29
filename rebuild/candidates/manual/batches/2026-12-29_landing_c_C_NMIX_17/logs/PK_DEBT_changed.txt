@@ -1,0 +1,4 @@
+00542140 no-home debt copy changed: ??1?$CIVCountedPointer@$$CBVCTextEntry@NGameText@@@@QAE@XZ
+0065c36e no-home debt copy changed: ?SetPersistOnUnloadWhenInLimbo@CThing@@QAEX_N@Z
+00d6ed60 no-home debt copy changed: ?deallocate@?$allocator@VCCharString@@@std@@QAEXPAVCCharString@@I@Z
+00d6ed60 no-home debt copy changed: ?deallocate@?$allocator@VCScriptThing@@@std@@QAEXPAVCScriptThing@@I@Z

@@ -1,0 +1,6 @@
+# leaf _salFrameFloatToInt  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	21	-	n	n	??0CSalCpuInfo@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	6	-	n	n	?HasSSE@CSalCpuInfo@@SA_NXZ
+NOADDR	NOADDR	-	-	pickany	6	-	n	n	?HasSSE2@CSalCpuInfo@@SA_NXZ
+EQ	EQ	00c6b240	a,a2,b,c	strong	13	13	y	y	_FtoL
+EQ	EQ	00c6b490	c	strong	307	307	n	n	_salFrameFloatToIntInplace

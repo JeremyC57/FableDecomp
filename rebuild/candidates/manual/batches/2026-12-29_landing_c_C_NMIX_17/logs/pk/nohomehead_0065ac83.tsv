@@ -1,0 +1,6 @@
+??$GetInterface@VCTCCreatureModeManager@@@CThing@@QAE_NPAPAVCTCCreatureModeManager@@J@Z
+?GetHomeBuilding@CThingAICreature@@QBEPAVCThingBuilding@@XZ
+?GetTC@CThing@@QAEPAVCTCBase@@J@Z
+?HasTC@CThing@@QBE_NJ@Z
+?begin@CPeopleList@@QBEPAUSPeopleNode@@XZ
+?end@CPeopleList@@QBEPAUSPeopleNode@@XZ

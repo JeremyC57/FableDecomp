@@ -1,0 +1,74 @@
+moves 71 expected 71
+
+MOVE	004ab8f0	split_fixable	->	agree_pdb	1	??$IS_THING_ALIVE@V?$CIntelligentPointer@VCThingAICreature@@@@@@YI_NABV?$CIntelligentPointer@VCThingAICreature@@@@@Z
+MOVE	00512890	split_unknown	->	agree_std	1	??1?$_List_base@V?$CIntelligentPointer@VCThingAICreature@@@@V?$allocator@V?$CIntelligentPointer@VCThingAICreature@@@@@std@@@std@@QAE@XZ
+MOVE	00519420	split_fixable	->	agree_pdb	1	??0?$list@V?$CIntelligentPointer@VCThingAICreature@@@@V?$allocator@V?$CIntelligentPointer@VCThingAICreature@@@@@std@@@std@@QAE@ABV01@@Z
+MOVE	0066126b	agree_unverified	->	agree_pdb	1	??_GCTCVillage@@UAEPAXI@Z
+MOVE	00c40c70	agree_unverified	->	agree_descriptive	1	?SetHFReference@CCodaEnvironment@@QAEXI@Z
+MOVE	00c40cc0	agree_unverified	->	agree_descriptive	1	?SetRolloff@CCodaEnvironment@@QAEXM@Z
+MOVE	00c40cf0	agree_unverified	->	agree_descriptive	1	?SetAirAbsorptionHF@CCodaEnvironment@@QAEXH@Z
+MOVE	00c52e40	split_unknown	->	agree_descriptive	1	?Initialize@CSalCpuInfo@@CAXXZ
+MOVE	00c59960	split_unknown	->	agree_descriptive	1	?PanToGains@CSalBaseVoice@@KAXMAAM0@Z
+MOVE	00c88890	split_unknown	->	agree_descriptive	1	??1CNullAudioStream@@UAE@XZ
+MOVE	00c888a0	generated_linkonly	->	agree_descriptive	1	?GetLength@CNullAudioStream@@UAEJXZ
+MOVE	00c888b0	generated_linkonly	->	agree_descriptive	1	?Seek@CNullAudioStream@@UAEJK_N@Z
+MOVE	00c888c0	generated_linkonly	->	agree_descriptive	1	?Read@CNullAudioStream@@UAEJPAUSAudioBuffer@@K@Z
+MOVE	00c888d0	generated_linkonly	->	agree_descriptive	1	?GetRate@CNullAudioStream@@UAEJXZ
+MOVE	00c888e0	generated_linkonly	->	agree_descriptive	1	?GetState@CNullAudioStream@@UAEJXZ
+MOVE	00c888f0	split_unknown	->	agree_descriptive	1	??0CNullAudioStream@@QAE@PAXABUPKCBufferedReaderParams@@@Z
+MOVE	00c88900	generated_linkonly	->	agree_descriptive	1	??_GCNullAudioStream@@UAEPAXI@Z
+MOVE	00cb80f0	agree_unverified	->	agree_pdb	1	?Clear@CRuntimeScriptedEntityPersist@NScript@@QAEXXZ
+MOVE	00cb94d0	split_unknown	->	agree_descriptive	1	??$__copy_backward@PAU?$pair@_KVCPersistInfo@CRuntimeScriptedEntityPersist@NScript@@@std@@PAU12@H@std@@YIPAU?$pair@_KVCPersistInfo@CRuntimeScriptedEntityPersist@NScript@@@0@PAU10@00ABUrandom_access_iterator_tag@0@PAH@Z
+MOVE	00cb97b0	split_unknown	->	agree_descriptive	1	?LowerBound@?$CVectorMap@_KVCPersistInfo@CRuntimeScriptedEntityPersist@NScript@@V?$CKeyPairCompareLess@_KVCPersistInfo@CRuntimeScriptedEntityPersist@NScript@@@@@@QBEPBU?$pair@_KVCPersistInfo@CRuntimeScriptedEntityPersist@NScript@@@std@@AB_K@Z
+MOVE	00cba700	split_fixable	->	agree_pdb	1	??4?$pair@VCCharString@@V?$CCountedPointer@VCEntityScriptBindingBase@@@@@std@@QAEAAU01@ABU01@@Z
+MOVE	00cbac70	split_unknown	->	agree_descriptive	1	??$__push_heap@PAU?$pair@VCCharString@@V?$CCountedPointer@VCEntityScriptBindingBase@@@@@std@@HU12@V?$CCompareString@V?$CCountedPointer@VCEntityScriptBindingBase@@@@@@@std@@YIXPAU?$pair@VCCharString@@V?$CCountedPointer@VCEntityScriptBindingBase@@@@@0@HHU10@V?$CCompareString@V?$CCountedPointer@VCEntityScriptBindingBase@@@@@@@Z
+MOVE	00cbada0	split_unknown	->	agree_descriptive	1	??$__copy_backward@PAU?$pair@_KV?$CCountedPointer@VCActiveEntityScriptBase@@@@@std@@PAU12@H@std@@YIPAU?$pair@_KV?$CCountedPointer@VCActiveEntityScriptBase@@@@@0@PAU10@00ABUrandom_access_iterator_tag@0@PAH@Z
+MOVE	00cbb4d0	split_unknown	->	agree_descriptive	1	??$__adjust_heap@PAU?$pair@VCCharString@@V?$CCountedPointer@VCEntityScriptBindingBase@@@@@std@@HU12@V?$CCompareString@V?$CCountedPointer@VCEntityScriptBindingBase@@@@@@@std@@YIXPAU?$pair@VCCharString@@V?$CCountedPointer@VCEntityScriptBindingBase@@@@@0@HHU10@V?$CCompareString@V?$CCountedPointer@VCEntityScriptBindingBase@@@@@@@Z
+MOVE	00cbbad0	split_unknown	->	agree_descriptive	1	??$__pop_heap@PAU?$pair@VCCharString@@V?$CCountedPointer@VCEntityScriptBindingBase@@@@@std@@U12@V?$CCompareString@V?$CCountedPointer@VCEntityScriptBindingBase@@@@@@H@std@@YIXPAU?$pair@VCCharString@@V?$CCountedPointer@VCEntityScriptBindingBase@@@@@0@00U10@V?$CCompareString@V?$CCountedPointer@VCEntityScriptBindingBase@@@@@@PAH@Z
+MOVE	00cbbda0	split_unknown	->	agree_std	1	?erase@?$vector@U?$pair@_KVCPersistInfo@CRuntimeScriptedEntityPersist@NScript@@@std@@V?$allocator@U?$pair@_KVCPersistInfo@CRuntimeScriptedEntityPersist@NScript@@@std@@@2@@std@@QAEPAU?$pair@_KVCPersistInfo@CRuntimeScriptedEntityPersist@NScript@@@2@PAU32@0@Z
+MOVE	00cbc580	split_fixable	->	agree_pdb	1	??$sort_heap@PAU?$pair@VCCharString@@V?$CCountedPointer@VCEntityScriptBindingBase@@@@@std@@V?$CCompareString@V?$CCountedPointer@VCEntityScriptBindingBase@@@@@@@std@@YIXPAU?$pair@VCCharString@@V?$CCountedPointer@VCEntityScriptBindingBase@@@@@0@0V?$CCompareString@V?$CCountedPointer@VCEntityScriptBindingBase@@@@@@@Z
+MOVE	00cbc660	split_unknown	->	agree_pdb	1	?DeallocateMemory@?$CVectorMap@_KVCPersistInfo@CRuntimeScriptedEntityPersist@NScript@@V?$CKeyPairCompareLess@_KVCPersistInfo@CRuntimeScriptedEntityPersist@NScript@@@@@@QAEXXZ
+MOVE	00cbc940	split_unknown	->	agree_std	1	?_M_insert_overflow@?$vector@U?$pair@VCCharString@@V?$CCountedPointer@VCEntityScriptBindingBase@@@@@std@@V?$allocator@U?$pair@VCCharString@@V?$CCountedPointer@VCEntityScriptBindingBase@@@@@std@@@2@@std@@IAEXPAU?$pair@VCCharString@@V?$CCountedPointer@VCEntityScriptBindingBase@@@@@2@ABU32@ABU__false_type@2@I_N@Z
+MOVE	00cbd310	split_unknown	->	agree_descriptive	1	?push_back@?$vector@U?$pair@VCCharString@@V?$CCountedPointer@VCEntityScriptBindingBase@@@@@std@@V?$allocator@U?$pair@VCCharString@@V?$CCountedPointer@VCEntityScriptBindingBase@@@@@std@@@2@@std@@QAEXABU?$pair@VCCharString@@V?$CCountedPointer@VCEntityScriptBindingBase@@@@@2@@Z
+MOVE	00cbd670	agree_descriptive	->	agree_pdb	1	?Insert@?$CVectorMap@VCCharString@@V?$CCountedPointer@VCEntityScriptBindingBase@@@@V?$CCompareString@V?$CCountedPointer@VCEntityScriptBindingBase@@@@@@@@QAEXABVCCharString@@ABV?$CCountedPointer@VCEntityScriptBindingBase@@@@@Z
+MOVE	00cd2bf1	split_unknown	->	agree_std	1	??$__copy@PAVCScriptGameResourceObjectScriptedThingBase@@PAV1@H@std@@YIPAVCScriptGameResourceObjectScriptedThingBase@@PAV1@00ABUrandom_access_iterator_tag@0@PAH@Z
+MOVE	00cd2c7c	split_unknown	->	agree_std	1	??$__copy_backward@PAVCScriptGameResourceObjectScriptedThingBase@@PAV1@H@std@@YIPAVCScriptGameResourceObjectScriptedThingBase@@PAV1@00ABUrandom_access_iterator_tag@0@PAH@Z
+MOVE	00cd2eb6	standin	->	agree_descriptive	1	??$__copy_ptrs@PAVCScriptGameResourceObjectScriptedThingBase@@PAV1@@std@@YIPAVCScriptGameResourceObjectScriptedThingBase@@PAV1@00ABU__false_type@0@@Z
+MOVE	00cd3119	standin	->	agree_descriptive	1	??$__copy_backward_ptrs@PAVCScriptGameResourceObjectScriptedThingBase@@PAV1@@std@@YIPAVCScriptGameResourceObjectScriptedThingBase@@PAV1@00ABU__false_type@0@@Z
+MOVE	00d68f00	split_fixable	->	agree_pdb	1	??0CQ_HangingTreeEvilScript@NScript@@QAE@PAVCScriptDataBase@@AAVCGameScriptInterfaceBase@@@Z
+MOVE	00d80c30	split_fixable	->	agree_pdb	1	??0CQ_HeroSoulsBriarScript@NScript@@QAE@PAVCScriptDataBase@@AAVCGameScriptInterfaceBase@@@Z
+MOVE	00e80cd0	agree_unverified	->	agree_pdb	1	?AbortActiveConversation@CFishCompOrganiser@CV_FishingCompetitionScript@NScript@@AAEXXZ
+MOVE	00e80cf0	agree_unverified	->	agree_pdb	1	?SpeakConversationLine@CFishCompOrganiser@CV_FishingCompetitionScript@NScript@@AAEXVCCharString@@@Z
+MOVE	00e81d10	agree_unverified	->	agree_pdb	1	?Initialize@CFishCompOrganiser@CV_FishingCompetitionScript@NScript@@AAEXXZ
+MOVE	01223f00	standin	->	agree_std	1	_$E7
+MOVE	01223f60	standin	->	agree_std	1	_$E9
+MOVE	0126deac	split_fixable	->	agree_pdb	1	
+MOVE	012bf1dc	standin	->	agree_descriptive	1	
+MOVE	013b7ce4	split_unknown	->	-	None	None
+MOVE	013b7ce8	standin	->	-	None	None
+MOVE	013b7cec	standin	->	-	None	None
+MOVE	013b7cf0	standin	->	-	None	None
+MOVE	013b7cf1	standin	->	-	None	None
+MOVE	013b7cf2	standin	->	-	None	None
+MOVE	013b7cf8	standin	->	-	None	None
+MOVE	013b7cfc	standin	->	-	None	None
+MOVE	013b7d00	standin	->	-	None	None
+MOVE	013b7d04	standin	->	-	None	None
+MOVE	013b7d08	standin	->	-	None	None
+MOVE	013b7d0c	standin	->	-	None	None
+MOVE	013b7d10	standin	->	-	None	None
+MOVE	013b7d14	standin	->	-	None	None
+MOVE	013b7d18	standin	->	-	None	None
+MOVE	013b7d20	standin	->	-	None	None
+MOVE	013b7d21	standin	->	-	None	None
+MOVE	013b7d28	standin	->	-	None	None
+MOVE	013b86a0	split_fixable	->	agree_pdb	1	
+MOVE	013c5a70	split_fixable	->	agree_pdb	1	
+MOVE	013c5a98	split_fixable	->	agree_pdb	1	
+MOVE	013c7ac8	split_fixable	->	agree_pdb	1	
+MOVE	0143bc28	split_unknown	->	agree_descriptive	1	
+MOVE	0143bc78	split_unknown	->	agree_descriptive	1	
+MOVE	0143bc7a	split_unknown	->	agree_descriptive	1	
+MOVE	0143bc7c	split_unknown	->	agree_descriptive	1	
+MOVE	0143bc7d	split_unknown	->	agree_descriptive	1	
+addresses that gain a spelling outside EXPECTED_MOVES: 0
