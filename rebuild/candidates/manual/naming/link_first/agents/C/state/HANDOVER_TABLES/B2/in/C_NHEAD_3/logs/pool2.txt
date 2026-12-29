@@ -1,0 +1,22 @@
+kit objects with both spellings of CHeader: 0
+old names of pool functions that change: 19 homes 17
+kit rows whose HEAD object names one of them: 26 ; kit objects that still do: 0
+binding lines of the old names at HEAD:
+   ?Allocate@PKCHandleBasedMemoryPool@@QAEJPAJJ@Z 00c28c20 00c22100 in the kit
+   ?ClearFreeLists@PKCHandleBasedMemoryPool@@QAEXXZ 00c28200 00c28ae0 in the kit
+   ?CombineAdjacentAreas@PKCHandleBasedMemoryPool@@QAEPAUCHeader@@PAU2@@Z 00c282e0 00c286f0 in the kit
+   ?CombineAreas@PKCHandleBasedMemoryPool@@QAEPAUCHeader@@PAU2@0@Z 00c27f80 00c27f80 in the kit
+   ?CreateArea@PKCHandleBasedMemoryPool@@QAEPAUCHeader@@PAXKPAU2@1@Z 00c27ea0 00c28400 in the kit
+   ?FindFreeArea@PKCHandleBasedMemoryPool@@QAEPAUCHeader@@J@Z 00c27fd0 00c28b80 in the kit
+   ?FindLargestFreeArea@PKCHandleBasedMemoryPool@@QAEPAUCHeader@@XZ 00c28050 00c28870 in the kit
+   ?FindLargestFreeArea_00c28050@PKCHandleBasedMemoryPool@@QAEPAUSFreeArea_00c28050@@XZ 00c28050 00c28050 in the kit
+   ?FreeHandle@PKCHandleBasedMemoryPool@@QAEXJ@Z 00c28610 00c28690 in the kit
+   ?GrowFreeArea@PKCHandleBasedMemoryPool@@QAEHAAPAUCHeader@@@Z 00c286f0 00c28870 in the kit
+   ?InsertFreeArea_00c27ef0@PKCHandleBasedMemoryPool@@QAEXPAUCHeader@@@Z 00c27ef0 00c28400 in the kit
+   ?InternalAllocate@PKCHandleBasedMemoryPool@@QAEHPAJJ@Z 00c28b80 00c28c20 in the kit
+   ?InternalAllocateHandle@PKCHandleBasedMemoryPool@@QAEJXZ 00c28a80 00c28b80 in the kit
+   ?MoveArea@PKCHandleBasedMemoryPool@@QAEXPAUCHeader@@0@Z 00c28580 00c286f0 in the kit
+   ?RemoveFreeArea@PKCHandleBasedMemoryPool@@QAEXPAUCHeader@@@Z 00c27f50 00c286f0 in the kit
+   ?ResizeArea@PKCHandleBasedMemoryPool@@QAEXPAUCHeader@@J@Z 00c28290 00c28580 in the kit
+   ?TestIfAreaIsGrowable@PKCHandleBasedMemoryPool@@QAEHPAUCHeader@@J@Z 00c28120 00c28870 in the kit
+   ?UpdateLargestFreeArea@PKCHandleBasedMemoryPool@@QAEXXZ 00c28080 00c28870 in the kit

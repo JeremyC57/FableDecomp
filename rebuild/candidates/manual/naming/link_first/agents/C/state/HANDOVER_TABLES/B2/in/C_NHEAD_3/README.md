@@ -1,6 +1,6 @@
 # C_NHEAD_3: the handle pool, the sound resources and the stream reader of the sound library get their classes
 
-Account C kit, made on C's second machine. 86 rows, 86 tests that run the rows' own objects, one new shared header, 25 shared headers with new text. No own function changes a byte. Five rows get another compiler setting. Built with VC7.1 RTM (cl 13.10.3077) at BASESHA, gated at GATEDSHA.
+Account C kit, made on C's second machine. 88 rows, 88 tests that run the rows' own objects, one new shared header, 25 shared headers with new text. No own function changes a byte. Five rows get another compiler setting. Built with VC7.1 RTM (cl 13.10.3077) at 232616bbcf, gated at GATEDSHA.
 
 **On top: what needs reading**
 
@@ -21,12 +21,14 @@ Account C kit, made on C's second machine. 86 rows, 86 tests that run the rows' 
 
 - **`AcquireSound` 0x00C2A3D0 takes an `unsigned int`.** The order said `unsigned long`. With it the function has 107 bytes of Fable.exe's 113: Fable.exe makes a second `unsigned long` of the number for the call of the list. The constructor 0x00C37770 has the same type. What is handed over is the word of a `CDriver*` (0x00C13140 makes a pointer of it again); the landed functions around it all carry it as a number, and so does this kit.
 - **0x00C2D0C0 is not in the kit.** The name `CEmitterDelay(long, long)` proved wrong: the second word is a `float` (0x00C2D10E divides by it). It needs its neighbours in one kit; the line is handed back.
-- **28 rows joined those of the order,** because they hold or call what changes: the five named above, the class `CSoundResource` (0x00C37770 0x00C377E0 0x00C377F0 0x00C37840), the visitors of the grid cursor (0x00C36CB0 0x00C36CC0 0x00C36D80 0x00C36DA0 0x00C36FB0 0x00C37000 0x00C37400 0x00C37410 0x00C37430 0x00C37440 0x01214558 0x0121456A), the constructor of the pool with its unwind function (0x00C28AE0 0x012134E3) and the decoder thread's loop with its four (0x00C47F10 0x01215910 0x01215918 0x01215920 0x0121592B).
+- **30 rows joined those of the order,** because they hold or call what changes: the five named above, the class `CSoundResource` (0x00C37770 0x00C377E0 0x00C377F0 0x00C37840), the visitors of the grid cursor (0x00C36CB0 0x00C36CC0 0x00C36D80 0x00C36DA0 0x00C36FB0 0x00C37000 0x00C37400 0x00C37410 0x00C37430 0x00C37440 0x01214558 0x0121456A), the constructor of the pool with its unwind function (0x00C28AE0 0x012134E3), the decoder thread's loop with its four (0x00C47F10 0x01215910 0x01215918 0x01215920 0x0121592B) and the copy constructor of the string that it calls, with its unwind function (0x00C16900 0x01211D52).
 - **0x00C37840 is also in C_NMIX_21.** This kit goes first. It uses the shared `CPKVoiceParams`, so the calls of 0x00C20390 and 0x00C20440 have their homes' names already; the class table of `CSoundEventManager` is left to C_NMIX_21. Until then 0x00C2A460 calls 0x00C37840 by an old wrong name, as at HEAD.
-- **43 lines of DESCRIPTIVE.tsv.** libpk has no PDB and no RTTI. Three names are the SDK's (`ProcessXtc`, `SetSWOutputConfig()`, `CSalXTC::Process`), 17 are the engine pool's in both PDBs, 23 say what the function does.
-- **39 addresses move in the name tracker** (EXPECTED_ADD.tsv).
+- **45 lines of DESCRIPTIVE.tsv.** libpk has no PDB and no RTTI. Three names are the SDK's (`ProcessXtc`, `SetSWOutputConfig()`, `CSalXTC::Process`), 17 are the engine pool's in both PDBs, 25 say what the function does. One of the 25 is for 0x00C20340 `CSoundPosition::GetDistance`, which is no row of the kit: its one caller 0x00C34440 binds the landed name now.
+- **41 addresses move in the name tracker** (EXPECTED_MOVES.tsv).
+- **The deleting destructor 0x00C2AAB0, `??_GCSoundResource@@QAEPAXI@Z`, is pick-any now and was a single definition at HEAD.** The compiler makes it so by itself; it needs no line in HOME_CHANGE.tsv and none on the MAY list.
 - **0x00C44CE0 has two named variables, `registry` and `sound`, that matter for the bytes.** With one expression the function has 75 bytes, with `sound` alone 71 bytes of which 29 differ; with both it is Fable.exe's 71. HEAD's text had two made-up inline functions there instead.
-- **0x00C628A0 is `CPKDecompressedStream::GetLength`.** Its only caller, 0x00C47F10, called it `GetUnitSize`. The function hands on slot 1 of the decoder, and that is a length in frames: 0x00C88620 returns `ov_pcm_total`, 0x00C73EB0 the sample rate times 3600. The caller is a row of this kit, so home and caller have one name; it takes `CPKDecompressedStream` and `C16BitSamplePtr` from the new header, and its own class, the request record `SDecoderMessage` and its parts from libpk/CASyncDecoder.h; the record's destructor 0x00C48740 has that name. One cast stands there until C_NSOUND_2 changes that header: `SBufferedReaderSegment` and `PKCBufferedReaderParams` are two names of one record. The row and its four unwind functions get a test on their own object; at HEAD they had a model. Eight callees (0x00C16900 0x00C168A0 0x00C47EB0 0x00C47EC0 0x00C47ED0 0x00C47EE0 0x00C47EF0 0x00C48860) and the copy of 0x00C48770 in the object have a stand-in name in their own rows until C_NSOUND_2; the calls go to the right addresses. Seven of the eight disagree with this caller at HEAD already; 0x00C16900 is new, because the caller takes the real name `PKCWideString` now (accepted by the coordinator; the home follows with C_NSOUND_2). C_NSOUND_2 changes the same row and goes on top of this text.
+- **0x00C628A0 is `CPKDecompressedStream::GetLength`.** Its only caller, 0x00C47F10, called it `GetUnitSize`. The function hands on slot 1 of the decoder, and that is a length in frames: 0x00C88620 returns `ov_pcm_total`, 0x00C73EB0 the sample rate times 3600. The caller is a row of this kit, so home and caller have one name; it takes `CPKDecompressedStream` and `C16BitSamplePtr` from the new header, and its own class, the request record `SDecoderMessage` and its parts from libpk/CASyncDecoder.h; the record's destructor 0x00C48740 has that name. One cast stands there until C_NSOUND_2 changes that header: `SBufferedReaderSegment` and `PKCBufferedReaderParams` are two names of one record. The row and its four unwind functions get a test on their own object; at HEAD they had a model. Seven callees (0x00C168A0 0x00C47EB0 0x00C47EC0 0x00C47ED0 0x00C47EE0 0x00C47EF0 0x00C48860) and the copy of 0x00C48770 in the object have a stand-in name in their own rows until C_NSOUND_2; the calls go to the right addresses. All seven disagree with this caller at HEAD already. C_NSOUND_2 changes the same row and goes on top of this text.
+- **0x00C16900 is `PKCWideString::PKCWideString(const PKCWideString&)`,** the class of its landed destructor 0x00C167C0. 0x00C47F10 calls it by this name now, so the home has it in the same kit, and its unwind function 0x01211D52 too. The cast in it and the names of its callees 0x00C16800 and 0x00C16820 stand as at HEAD and go with C_NSOUND_2, which renames these two homes and takes this row again. HEAD's 0x00C48770 still calls 0x00C16900 by a stand-in name (`??4CIntelligentPointer_00c48770`); that row is in C_NSOUND_2. libpk/PKCWideString.h does not change here.
 - **Two classes for one record, two names for one slot:** 0x00C62790 hands its `C16BitSamplePtr` (the name stands in Fable.exe, 0x012B9374) to the decoder with a cast to `SAudioBuffer`, the descriptive name that libpk/IAudioStream.h gives the same two words. Open work: one name for both, with all decoders. And `GetChannels` 0x00C628F0 calls slot 5 of the decoder, which libpk/IAudioStream.h names `GetState`. It is the number of channels: 0x00C88770 returns 2 for a valid Ogg stream, 0x00C73EE0 always 2, and 0x00C47F10 asks for at least 1. `GetState` is the wrong one of the two names.
 - **LATER_ROWS: libpk/IAudioStream.h, `GetState` to `GetChannels`** (logs/audio_rows.tsv, logs/audio.log). It is not done here, because other prepared kits hold rows of it (C_NSOUND_2, C_NSOUND_3, C_NMIX_17).
   - 25 rows read the header and see another text, the first and four unwind rows of them in this kit: 0x00C47F10 0x00C62920 0x00C73AF0 0x00C73E60 0x00C73E70 0x00C73EA0 0x00C73EB0 0x00C73EC0 0x00C73ED0 0x00C73EE0 0x00C73EF0 0x00C73F10 0x00C73F80 0x00C88890 0x01215910 0x01215918 0x01215920 0x0121592B 0x01216442 0x01216762 0x0121676D 0x0121677B 0x01216786 0x01216794 0x0121679F; the tests of the last six and of 0x00C73AF0 too.
@@ -36,7 +38,7 @@ Account C kit, made on C's second machine. 86 rows, 86 tests that run the rows' 
   - In the same step: 0x00C626A0 and 0x00C62750 have a local class of the decoder that calls slot 1 `GetUnitSize`; it is `GetLength`.
 - **LATER_ROWS: libpk/CResourceLists.h, `CResourceWorld::m_44`.** The pair at +0x44 is the near and the far distance of a place: the constructor 0x00C364A0 writes 1.0f and its float argument, 0x00C361F0 hands it to `ResetDistances`, which takes the far one, and 0x00C36210 to `ApplyFalloff`. libpk/CAmbientEvent.h models the same record as `CAmbientZone` and has the name `DistanceRange` for it. 0x00C36210 uses `m_distanceRange`, behind the new switch `FABLE_RETAIL_CRESOURCEWORLD_DISTANCE_RANGE`. Two rows still say `m_44`: 0x00C364A0 and 0x00C361F0. The later step moves them, takes the switch away and makes one class of the two.
 
-The three tests of the owner, in one line each: *matches retail:* the own functions have the bytes of Fable.exe. *Behaves as retail:* 86 tests run the rows' own objects. *Clean portable C++:* 184 of the 198 classes that the rows defined themselves at HEAD are gone, 14 stay, none is new (swarm/localdefs.py on both texts, logs/locals_head.txt and logs/locals_new.txt; a class counts once per row); no new asm, no volatile, calling conventions are guarded.
+The three tests of the owner, in one line each: *matches retail:* the own functions have the bytes of Fable.exe. *Behaves as retail:* 88 tests run the rows' own objects. *Clean portable C++:* 185 of the 199 classes that the rows defined themselves at HEAD are gone, 14 stay, none is new (swarm/localdefs.py on both texts, logs/locals_head.txt and logs/locals_new.txt; a class counts once per row); no new asm, no volatile, calling conventions are guarded.
 
 **Used copies that differ from their home**
 
@@ -45,9 +47,9 @@ The three tests of the owner, in one line each: *matches retail:* the own functi
 | used | 2 | 0 |
 | unused | 0 | 0 |
 
-New ones: none. HEAD's two are `GrowFreeArea` 0x00C286F0 in 0x00C28870 and 0x012134D1. The 200 copies in the objects of this kit are equal to their homes, 162 of them used.
+New ones: none. HEAD's two are `GrowFreeArea` 0x00C286F0 in 0x00C28870 and 0x012134D1. The 202 copies in the objects of this kit are equal to their homes, 162 of them used.
 
-**Pairs of HEAD that the check before the build let through: 1.** 0x00B812F0 holds a strong copy of `CEngineClothSimulationMeshBase::CalculateFadeOut` 0x00B806E0, as at HEAD. One early check of this builder's own build line (clash_t.py) lets through only pairs that HEAD has with the same name, home, row and selections (the user's answer of 2026-12-28 for it: "Let old ones through"); the full gate is unchanged and knows no such list. Step 6b on the trial objects: 0 clashes, this pair as old debt.
+**Pairs of HEAD that the check before the build let through: 1.** 0x00B812F0 holds a strong copy of `CEngineClothSimulationMeshBase::CalculateFadeOut` 0x00B806E0, as at HEAD. One early check of this builder's own build line (clash_t.py) lets through only pairs that HEAD has with the same name, home, row and selections (the user's answer of 2026-12-28 for it: "Let old ones through"); the full gate is unchanged and knows no such list. Step 6b on the built objects: 0 clashes, this pair as old debt.
 
 ## 1. The rows
 
@@ -56,6 +58,7 @@ New ones: none. HEAD's two are `GrowFreeArea` 0x00C286F0 in 0x00C28870 and 0x012
 - **Distances** (0x00C1BDA0 0x00C34440 0x00C36210 0x00C458A0). `CFloatPair::GetAttenuation` and the functions that work with it.
 - **The visitors of the grid cursor.** The base is `CResourceWorldVisitor`, as in the rows around it; its table 0x012B4160 had a second name here (VT_GONE.tsv).
 - **The software mixer** (0x00C3E800 0x00C3F110 0x00C3F280 0x00C3F710 0x00C547D0). Members of `CSalPlatform` and `CSalXTC`. Two of the three functions of the output configuration are not in the SDK; it has only `SetSWOutputConfig()`.
+- **The string** (0x00C16900 0x01211D52): see on top.
 - **The stream reader** (0x00C62780 to 0x00C62A30, 0x01216430). libpk/CPKDecompressedStream.h is new: the class of the landed constructor 0x00C62920 over `IAudioStream`. 0x00C47F10 with its unwind functions reads it too.
 - **The landscape and local detail** (0x00B599C0 0x00B59A30 0x00BDC180 0x00BDD930 0x00BDDA80 0x00BDDD70 0x00BF6F80), **the time of the cloth and mesh rows** (0x00B812F0 0x00BD7110) and **the wife's clothes** (0x00985F40 0x0121E260 0x01229480): names and access of both PDBs. 0x00985F40 reads the table through FableWin.pdb's `GetWifeAppearanceDialogueStem`.
 - Old class names stay only in file names and in the `#include` lines of thin rows.
@@ -75,29 +78,39 @@ New ones: none. HEAD's two are `GrowFreeArea` 0x00C286F0 in 0x00C28870 and 0x012
 
 ## 3. Evidence
 
-- **Against Fable.exe alone, on trial objects** (logs/retail.tsv): 86 of 86 rows EQUAL, all bytes, the target of every relocation, exception tables and strings. The table of own names in the tree does not mark 0x01214558 and 0x0121456A as unwind functions; the kit brings the two right lines (SELF_ADD.tsv), and the comparison read them.
-- **Class tables:** all 86 objects as in Fable.exe, read with the names that this kit binds. No selection of a symbol changes (259 symbols in both objects).
-- **Calls:** 295 functions compared. One name is new and differs from its home: `std::vector<CHeader*>::_Ucopy` 0x00C29480, called by a copy in six rows; its home has a stand-in name until C_NTEXT_5. The bytes are equal.
-- **Tests:** all 86 link the row's own object, none links without it.
-- **Errors put into the objects:** 901 in 86 rows, one at a time, in the own function: each conditional jump turned round, each store at a one-byte offset moved by 4, in short functions also one bit of the other offsets and numbers, and where a function only stores a class table, another table. The tests notice 873. The others change nothing that can be seen:
+- **Against Fable.exe alone, on the built objects** (logs/retail.tsv, logs/exe.txt): 88 of 88 rows EQUAL, all bytes, the target of every relocation, exception tables and strings. The table of own names in the tree does not mark 0x01214558 and 0x0121456A as unwind functions; the kit brings the two right lines (SELF_SYMBOLS.tsv), and the comparison read them.
+- **Class tables:** all 88 objects as in Fable.exe, read with the names that this kit binds. No selection of a symbol changes (261 symbols in both objects); 0x00C2AAB0 see on top.
+- **Calls:** 299 functions compared. One name is new and differs from its home: `std::vector<CHeader*>::_Ucopy` 0x00C29480, called by a copy in six rows; its home has a stand-in name until C_NTEXT_5. The bytes are equal.
+- **Tests:** all 88 link the row's own object, none links without it.
+- **Errors put into the objects:** 925 in 88 rows, one at a time, in the own function: each conditional jump turned round, each store at a one-byte offset moved by 4, in short functions also one bit of the other offsets and numbers, and where a function only stores a class table, another table. The tests notice 888. The others change nothing that can be seen:
   - padding between loops (`lea ecx,[ecx]`): 0x00B599C0 0x00BDD930 0x00C27FD0 0x00C28C20 (2) 0x00C3F280 0x00C44CE0;
-  - the first state number of an exception frame: 0x00C28870 0x012134D1 0x00C2A3D0 0x01213540 0x00C36FB0 0x01214558 0x00C37000 0x0121456A 0x00C22100 0x01212B26;
+  - the first state number of an exception frame: 0x00C28870 0x012134D1 0x00C2A3D0 0x01213540 0x00C36FB0 0x01214558 0x00C37000 0x0121456A 0x00C22100 0x01212B26 0x00C16900 0x01211D52;
   - true as 5 and not 1: 0x00C28870 0x012134D1 0x00C3F710;
   - 0x00C27FD0 (4), 0x00C28870 and 0x012134D1: the search starts at a lower list than it must and finds the same area, or the limit is one that no size reaches;
   - 0x00C28610: a zero that the next instruction but one writes over, as in Fable.exe;
-  - 0x00C3E800: 16 bytes more are cleared, which the next lines clear again.
+  - 0x00C3E800: 16 bytes more are cleared, which the next lines clear again;
+  - 0x00C16900 and 0x01211D52, 24 errors, 15 noticed (logs/ctl_00c16900.log; here each store was also taken out once and the offset in the unwind function changed): the store of `this` at 0x00C1691B writes what `push ecx` has left in that place already, and with the wrong offset it hits the saved esi, which the caller in the test does not use. The state 0x00C16928, the frame that 0x00C16939 puts back and the unwind function matter only when a callee throws: the test of 0x01211D52 notices these three, the one of 0x00C16900 does not.
 - **The four unwind functions of 0x00C47F10:** one error put into each (logs/rtU.log); each of the five tests notices all four.
 - **A test of 0x012134E3 alone is not possible:** nothing in the constructor throws, so Fable.exe never runs this unwind function. Its test runs the constructor.
-- **Clashes of strong definitions:** 0 (step 6b on the trial objects). 0x00C36FB0 and 0x00C37000 keep, as at HEAD, a copy of the constructor of their visitor beside the rows 0x00C36D80 and 0x00C36DA0.
-- **Callers outside the kit:** every landed caller of a renamed function has the new name, except 0x00C2A460 (see on top).
+- **Clashes of strong definitions:** 0 (step 6b on the built objects). 0x00C36FB0 and 0x00C37000 keep, as at HEAD, a copy of the constructor of their visitor beside the rows 0x00C36D80 and 0x00C36DA0.
+- **Callers outside the kit:** every landed caller of a renamed function has the new name, except 0x00C2A460 (for 0x00C37840) and 0x00C48770 (for 0x00C16900), both with the old wrong name of HEAD (see on top).
 
 ## 4. Not checked
 
-- The built objects: nothing has been built yet. All figures are of trial objects made with the same compiler and flags.
+- The controls (errors put into the objects) and the trials of section 2 ran on trial objects made with the same compiler and flags, not again on the built ones.
 - 0x00B812F0 still names the simulation manager `g_pEngineSimulationManager` and the camera `g_pEngineCamera`; the PDB names are `NEngineInternal::GPSimulationManager` and `NEngineInternal::GPCamera`. Other landed rows have the same old name, and one address must keep one name; not in the order of this kit.
 - `PostFraction(CVector3*)` and `GetMaxRadius` of `CGridCursor` keep their landed descriptive names.
 
+## Used copies that call a name without a home (NONAME, `usedcopies.py`)
+
+None in the rows of this kit.
+
+## Copies that differ from their landed function at HEAD already
+
+None in the rows of this kit.
+
 ## Landing
+- For account A: the builder wrote the line `00c29af0 agree_descriptive agree_std` into EXPECTED_MOVES.tsv. It was taken out by hand, exactly this line: 0x00C29AF0 has a line in descriptive_names.tsv and stays `agree_descriptive`.
 - Queue subject: `land: the handle pool, sound resources and stream reader of the sound library get their classes (C_NHEAD_3)`
 - Body: `The pool of libpk has the names and access of the engine's pool in both PDBs. CSoundResource, CPKDecompressedStream and CFloatPair replace stand-ins. No own function changes a byte.`
-- Access: @ACCESS@
+- Access: - **On the built objects:** access letters of every name in the objects against the PDBs (access_def.py): objects 88 of 88 missing none | names with another letter 0. The used copies are the same as above.

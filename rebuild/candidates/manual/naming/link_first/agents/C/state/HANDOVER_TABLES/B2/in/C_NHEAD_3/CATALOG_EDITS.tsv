@@ -1,5 +1,6 @@
 address	field	old	new
 00bdd930	Module	CObjectCacheGroupOwner_00bdd930	CLocalDetailCacheMap::CObjectCacheGroupCollection
+00c16900	Module	_unattributed	PKCWideString
 00c1bda0	Module	CDistanceFalloff_00c1bda0	CFloatPair
 00c27ef0	Compiler	-	rtm-vs2003
 00c27ef0	CompilerFlags	-	/O2 /Oy /W3 /EHsc /Gr /MD

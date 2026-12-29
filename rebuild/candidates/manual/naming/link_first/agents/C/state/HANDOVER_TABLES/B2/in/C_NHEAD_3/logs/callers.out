@@ -1,0 +1,278 @@
+00bdd930 ?RenderUpdateGroups@CObjectCacheGroupOwner_00bdd930@@QAEXPAVCEngineCamera@@MMKM@Z -> ?RenderUpdate@CObjectCacheGroupCollection@CLocalDetailCacheMap@@QAEXABVCEngineCamera@@MMKM@Z
+   binding ?RenderUpdateGroups@CObjectCacheGroupCollection@CLocalDetailCacheMap@@QAEXPAVCEngineCamera@@MMKM@Z witness 00bdda80
+    call in 00bdda80 landed | in the kit object uses neither (or not in the cache) 
+00bdda80 ?RenderUpdate@CQuadTreeElement@CLocalDetailCacheMap@@QAEXMPAVCEngineCamera@@K@Z -> ?RenderUpdate@CQuadTreeElement@CLocalDetailCacheMap@@QAEXMABVCEngineCamera@@K@Z
+   binding ?RenderUpdate@CQuadTreeElement@CLocalDetailCacheMap@@QAEXMPAVCEngineCamera@@K@Z witness 00bdda80
+   binding ?RenderUpdate@CQuadTreeElementCalls@@QAEXMPAVCEngineCamera@@J@Z witness 00bddd70
+    call in 00bddd70 landed | in the kit object uses neither (or not in the cache) 
+00bddd70 ?Render@CLocalDetailCacheMap_Methods@@QAEXPAVCEngineCamera@@M@Z -> ?Render@CLocalDetailCacheMap@@QAEXABVCEngineCamera@@M@Z
+   binding ?Render@CLocalDetailCacheMap@@QAEXPAVCEngineCamera@@M@Z witness 00b599c0
+    call in 00b599c0 landed | in the kit object uses neither (or not in the cache) 
+    call in 00b59a30 landed | in the kit object uses neither (or not in the cache) 
+00bf6f80 ?BuildDefaultSection@CLandscapeBackgroundTreeNode@@QAEXGGGG@Z -> ?BuildDefaultSection@CLandscapeBackgroundTreeNode@@QAEXJJJJ@Z
+   binding ?BuildDefaultSection@CLandscapeBackgroundTreeNode@@QAEXJJJJ@Z witness 00bdc180
+    call in 00bdc180 landed | in the kit object uses ['new name'] 
+00c16900 ??0CIntelligentPointer_00c16900@@QAE@ABU0@@Z -> ??0PKCWideString@@QAE@ABV0@@Z
+   binding ??4CIntelligentPointer_00c48770@@QAEAAU0@ABU0@@Z witness 00c48770
+   binding ??0CIntelligentPointer_00c16900@@QAE@ABU0@@Z witness 00c47f10
+    call in 00c47f10 landed | in the kit object uses ['OLD NAME'] 
+    call in 00c48770 landed | object uses neither (or not in the cache) <== LOOK
+00c1bda0 ?GetAttenuation@CDistanceFalloff_00c1bda0@@QAEMM@Z -> ?GetAttenuation@CFloatPair@@QBEMM@Z
+   binding ?Calculate@CFalloffCurve_00c1bda0@@QAEMM@Z witness 00c458a0
+   binding ?GetAttenuation@CDistanceFalloff@@QBEMM@Z witness 00c34440
+    call in 00c34440 landed | in the kit object uses neither (or not in the cache) 
+    call in 00c34440 landed | in the kit object uses neither (or not in the cache) 
+    call in 00c458a0 landed | in the kit object uses neither (or not in the cache) 
+00c27ea0 ?CreateArea@PKCHandleBasedMemoryPool@@QAEPAUCHeader@@PAXKPAU2@1@Z -> ?CreateArea@PKCHandleBasedMemoryPool@@AAEPAVCHeader@1@PAXKPAV21@1@Z
+   binding ?CreateArea@PKCHandleBasedMemoryPool@@QAEPAUCHeader@@PAXKPAU2@1@Z witness 00c28400
+    call in 00c28240 landed | in the kit object uses ['OLD NAME'] 
+    call in 00c28290 landed | in the kit object uses ['OLD NAME'] 
+    call in 00c28400 landed | in the kit object uses ['OLD NAME'] 
+00c27ef0 ?InsertFreeArea_00c27ef0@PKCHandleBasedMemoryPool@@QAEXPAUCHeader@@@Z -> ?InsertFreeArea@PKCHandleBasedMemoryPool@@AAEXPAVCHeader@1@@Z
+   binding ?InsertFreeArea_00c27ef0@PKCHandleBasedMemoryPool@@QAEXPAUCHeader@@@Z witness 00c28400
+    call in 00c27f80 landed | in the kit object uses ['OLD NAME'] 
+    call in 00c28240 landed | in the kit object uses ['OLD NAME'] 
+    call in 00c28290 landed | in the kit object uses ['OLD NAME'] 
+    call in 00c28400 landed | in the kit object uses ['OLD NAME'] 
+    call in 00c28580 landed | in the kit object uses ['OLD NAME'] 
+    call in 00c28690 landed | in the kit object uses ['OLD NAME'] 
+    call in 00c286f0 landed | in the kit object uses ['OLD NAME'] 
+    call in 00c286f0 landed | in the kit object uses ['OLD NAME'] 
+00c27f50 ?RemoveFreeArea@PKCHandleBasedMemoryPool@@QAEXPAUCHeader@@@Z -> ?RemoveFreeArea@PKCHandleBasedMemoryPool@@AAEXPAVCHeader@1@@Z
+   binding ?RemoveFreeArea@PKCHandleBasedMemoryPool@@QAEXPAUCHeader@@@Z witness 00c286f0
+    call in 00c27f80 landed | in the kit object uses ['OLD NAME'] 
+    call in 00c27f80 landed | in the kit object uses ['OLD NAME'] 
+    call in 00c28580 landed | in the kit object uses ['OLD NAME'] 
+    call in 00c286f0 landed | in the kit object uses ['OLD NAME'] 
+    call in 00c286f0 landed | in the kit object uses ['OLD NAME'] 
+    call in 00c28b80 landed | in the kit object uses neither (or not in the cache) 
+00c27f80 ?CombineAreas@PKCHandleBasedMemoryPool@@QAEPAUCHeader@@PAU2@0@Z -> ?CombineAreas@PKCHandleBasedMemoryPool@@AAEPAVCHeader@1@PAV21@0@Z
+   binding ?CombineAreas@PKCHandleBasedMemoryPool@@QAEPAUCHeader@@PAU2@0@Z witness 00c27f80
+    call in 00c282e0 landed | in the kit object uses ['OLD NAME'] 
+    call in 00c282e0 landed | in the kit object uses ['OLD NAME'] 
+00c27fd0 ?FindFreeArea@PKCHandleBasedMemoryPool@@QAEPAUCHeader@@J@Z -> ?FindFreeArea@PKCHandleBasedMemoryPool@@AAEPAVCHeader@1@J@Z
+   binding ?FindFreeArea@PKCHandleBasedMemoryPool@@QAEPAUCHeader@@J@Z witness 00c28b80
+    call in 00c286f0 landed | in the kit object uses ['OLD NAME'] 
+    call in 00c286f0 landed | in the kit object uses ['OLD NAME'] 
+    call in 00c28b80 landed | in the kit object uses neither (or not in the cache) 
+00c28050 ?FindLargestFreeArea_00c28050@PKCHandleBasedMemoryPool@@QAEPAUSFreeArea_00c28050@@XZ -> ?FindLargestFreeArea@PKCHandleBasedMemoryPool@@AAEPAVCHeader@1@XZ
+   binding ?FindLargestFreeArea@PKCHandleBasedMemoryPool@@QAEPAUCHeader@@XZ witness 00c28870
+   binding ?FindLargestFreeArea_00c28050@PKCHandleBasedMemoryPool@@QAEPAUSFreeArea_00c28050@@XZ witness 00c28050
+    call in 00c28870 landed | in the kit object uses neither (or not in the cache) 
+    call in 00c28870 landed | in the kit object uses neither (or not in the cache) 
+00c28080 ?UpdateLargestFreeArea@PKCHandleBasedMemoryPool@@QAEXXZ -> ?UpdateLargestFreeArea@PKCHandleBasedMemoryPool@@AAEXXZ
+   binding ?UpdateLargestFreeArea@PKCHandleBasedMemoryPool@@QAEXXZ witness 00c28870
+    call in 00c28870 landed | in the kit object uses ['OLD NAME'] 
+    call in 00c28b80 landed | in the kit object uses neither (or not in the cache) 
+00c28120 ?TestIfAreaIsGrowable@PKCHandleBasedMemoryPool@@QAEHPAUCHeader@@J@Z -> ?TestIfAreaIsGrowable@PKCHandleBasedMemoryPool@@AAEHPAVCHeader@1@J@Z
+   binding ?TestIfAreaIsGrowable@PKCHandleBasedMemoryPool@@QAEHPAUCHeader@@J@Z witness 00c28870
+    call in 00c28870 landed | in the kit object uses ['OLD NAME'] 
+    call in 00c28870 landed | in the kit object uses ['OLD NAME'] 
+00c28200 ?ClearFreeLists@PKCHandleBasedMemoryPool@@QAEXXZ -> ?ClearFreeLists@PKCHandleBasedMemoryPool@@AAEXXZ
+   binding ?ClearFreeLists@PKCHandleBasedMemoryPool@@QAEXXZ witness 00c28ae0
+    call in 00c28400 landed | in the kit object uses ['OLD NAME'] 
+    call in 00c28ae0 landed | in the kit object uses ['OLD NAME'] 
+    address at file offset 0xf9de99 outside .text
+    address at file offset 0xf9dff9 outside .text
+    address at file offset 0xf9e1c1 outside .text
+    address at file offset 0xf9e1d9 outside .text
+    address at file offset 0xf9e71d outside .text
+    address at file offset 0xf9e801 outside .text
+    address at file offset 0xf9ec41 outside .text
+    address at file offset 0xf9f169 outside .text
+    address at file offset 0xf9f181 outside .text
+    address at file offset 0xf9f231 outside .text
+    address at file offset 0xf9f301 outside .text
+    address at file offset 0xf9f6cd outside .text
+    address at file offset 0xf9f8c1 outside .text
+    address at file offset 0xf9f8c9 outside .text
+    address at file offset 0xf9f949 outside .text
+    address at file offset 0xf9ff11 outside .text
+    address at file offset 0xfa03d1 outside .text
+    address at file offset 0xfa067d outside .text
+    address at file offset 0xfa0689 outside .text
+    address at file offset 0xfa0eb5 outside .text
+    address at file offset 0xfa1101 outside .text
+    address at file offset 0xfa11fd outside .text
+    address at file offset 0xfa20c1 outside .text
+    address at file offset 0xfa26ed outside .text
+    address at file offset 0xfa28d1 outside .text
+    address at file offset 0xfa2d19 outside .text
+    address at file offset 0xfa2d29 outside .text
+00c28290 ?ResizeArea@PKCHandleBasedMemoryPool@@QAEXPAUCHeader@@J@Z -> ?ResizeArea@PKCHandleBasedMemoryPool@@AAEXPAVCHeader@1@J@Z
+   binding ?ResizeArea@PKCHandleBasedMemoryPool@@QAEXPAUCHeader@@J@Z witness 00c28580
+    call in 00c28580 landed | in the kit object uses ['OLD NAME'] 
+    call in 00c28b80 landed | in the kit object uses neither (or not in the cache) 
+00c282e0 ?CombineAdjacentAreas@PKCHandleBasedMemoryPool@@QAEPAUCHeader@@PAU2@@Z -> ?CombineAdjacentAreas@PKCHandleBasedMemoryPool@@AAEPAVCHeader@1@PAV21@@Z
+   binding ?CombineAdjacentAreas@PKCHandleBasedMemoryPool@@QAEPAUCHeader@@PAU2@@Z witness 00c286f0
+    call in 00c28690 landed | in the kit object uses ['OLD NAME'] 
+    call in 00c286f0 landed | in the kit object uses ['OLD NAME'] 
+    call in 00c286f0 landed | in the kit object uses ['OLD NAME'] 
+00c28580 ?MoveArea@PKCHandleBasedMemoryPool@@QAEXPAUCHeader@@0@Z -> ?MoveArea@PKCHandleBasedMemoryPool@@AAEXPAVCHeader@1@0@Z
+   binding ?MoveArea@PKCHandleBasedMemoryPool@@QAEXPAUCHeader@@0@Z witness 00c286f0
+    call in 00c286f0 landed | in the kit object uses ['OLD NAME'] 
+    call in 00c286f0 landed | in the kit object uses ['OLD NAME'] 
+00c28610 ?FreeHandle@CHandleBasedMemoryPool_Retail@@QAEXJ@Z -> ?InternalFreeHandle@PKCHandleBasedMemoryPool@@AAEXJ@Z
+   binding ?FreeHandle@PKCHandleBasedMemoryPool@@QAEXJ@Z witness 00c28690
+    call in 00c28690 landed | in the kit object uses neither (or not in the cache) 
+00c286f0 ?GrowFreeArea@PKCHandleBasedMemoryPool@@QAEHAAPAUCHeader@@@Z -> ?GrowFreeArea@PKCHandleBasedMemoryPool@@AAEHAAPAVCHeader@1@@Z
+   binding ?GrowFreeArea@PKCHandleBasedMemoryPool@@QAEHAAPAUCHeader@@@Z witness 00c28870
+    call in 00c28870 landed | in the kit object uses ['OLD NAME'] 
+    call in 00c28870 landed | in the kit object uses ['OLD NAME'] 
+    call in 00c28870 landed | in the kit object uses ['OLD NAME'] 
+00c28a80 ?InternalAllocateHandle@PKCHandleBasedMemoryPool@@QAEJXZ -> ?InternalAllocateHandle@PKCHandleBasedMemoryPool@@AAEJXZ
+   binding ?InternalAllocateHandle@PKCHandleBasedMemoryPool@@QAEJXZ witness 00c28b80
+    call in 00c28b80 landed | in the kit object uses neither (or not in the cache) 
+00c28b80 ?InternalAllocate@PKCHandleBasedMemoryPool@@QAEHPAJJ@Z -> ?InternalAllocate@PKCHandleBasedMemoryPool@@AAEHPAJJ@Z
+   binding ?InternalAllocate@PKCHandleBasedMemoryPool@@QAEHPAJJ@Z witness 00c28c20
+    call in 00c28c20 landed | in the kit object uses ['OLD NAME'] 
+00c2a3d0 ?Acquire@CSharedEntryTable@@QAEPAVCSharedEntry@@PAX@Z -> ?AcquireSound@CResourceRegistry@@QAEPAUCSoundResource@@I@Z
+   binding ?Acquire@CSoundBank@@QAEPAUCSoundResource@@K@Z witness 00c44ce0
+    call in 00c44ce0 landed | in the kit object uses neither (or not in the cache) 
+00c2a600 ?CEngineResourceManager_Render@@YIXPAVCEngineResourceManager@@HPAUParam@@@Z -> ?ReleaseSound@CResourceRegistry@@QAEXPAUCSoundResource@@@Z
+   binding ?Release@CSoundBank@@QAEXPAUCSoundResource@@@Z witness 00c44b80
+    call in 00c44b80 landed | in the kit object uses neither (or not in the cache) 
+    address at file offset 0xf9dedd outside .text
+    address at file offset 0xf9e031 outside .text
+    address at file offset 0xf9e111 outside .text
+    address at file offset 0xf9e3e1 outside .text
+    address at file offset 0xf9e56d outside .text
+    address at file offset 0xf9e74d outside .text
+    address at file offset 0xf9ea15 outside .text
+    address at file offset 0xf9eb91 outside .text
+    address at file offset 0xf9ef6d outside .text
+    address at file offset 0xf9efbd outside .text
+    address at file offset 0xf9efd9 outside .text
+    address at file offset 0xf9f0c5 outside .text
+    address at file offset 0xf9f1b9 outside .text
+    address at file offset 0xf9f4a1 outside .text
+    address at file offset 0xf9f5c5 outside .text
+    address at file offset 0xf9f781 outside .text
+    address at file offset 0xf9f7e1 outside .text
+    address at file offset 0xf9f7e5 outside .text
+    address at file offset 0xf9fa35 outside .text
+    address at file offset 0xf9fa4d outside .text
+    address at file offset 0xf9fbed outside .text
+    address at file offset 0xf9fc25 outside .text
+    address at file offset 0xf9fe81 outside .text
+    address at file offset 0xf9ff75 outside .text
+    address at file offset 0xf9ff89 outside .text
+    address at file offset 0xfa0071 outside .text
+    address at file offset 0xfa012d outside .text
+    address at file offset 0xfa0165 outside .text
+    address at file offset 0xfa04c1 outside .text
+    address at file offset 0xfa06a9 outside .text
+    address at file offset 0xfa07a1 outside .text
+    address at file offset 0xfa089d outside .text
+    address at file offset 0xfa0985 outside .text
+    address at file offset 0xfa0bdd outside .text
+    address at file offset 0xfa0be1 outside .text
+    address at file offset 0xfa0d71 outside .text
+    address at file offset 0xfa0e51 outside .text
+    address at file offset 0xfa0f45 outside .text
+    address at file offset 0xfa1019 outside .text
+    address at file offset 0xfa1391 outside .text
+    address at file offset 0xfa1481 outside .text
+    address at file offset 0xfa1559 outside .text
+    address at file offset 0xfa165d outside .text
+    address at file offset 0xfa1715 outside .text
+    address at file offset 0xfa1c89 outside .text
+    address at file offset 0xfa20cd outside .text
+    address at file offset 0xfa26f9 outside .text
+    address at file offset 0xfa2895 outside .text
+    address at file offset 0xfa3099 outside .text
+    address at file offset 0xfa3855 outside .text
+00c2aab0 ?ScalarDeletingDestructor_00c2aab0@T@@QAEPAXI@Z -> ??_GCSoundResource@@QAEPAXI@Z
+   binding ?ScalarDeletingDestructor_00c2aab0@T@@QAEPAXI@Z witness 00c2aab0
+00c34440 ?GetGain@CVoiceParams@@QBEMPBUCVoiceContext@@@Z -> ?GetGain@CQuadHolder@@QBEMPBUCSoundEventManager@@@Z
+   binding ?GetGain@CQuadHolder@@QBEMPBUCSoundEventManager@@@Z witness 00c20cb0
+    call in 00c20a20 landed | object uses ['new name'] 
+    call in 00c20cb0 landed | object uses neither (or not in the cache) <== LOOK
+    call in 00c21a50 landed | object uses neither (or not in the cache) <== LOOK
+    call in 00c21a50 landed | object uses neither (or not in the cache) <== LOOK
+00c36210 ?Learn@C@@QAEHXZ -> ?ApplyFalloff@CResourceWorld@@QAEXXZ
+   binding ?ApplyFalloff@CResourceWorld@@QAEXXZ witness 00c36ca0
+    call in 00c36ca0 landed | object uses ['new name'] 
+00c36cb0 ?Visit@CGridFractionVisitor@@UAEXPAX@Z -> ?Visit@CGridFractionVisitor@@UAEXPAUCResourceWorld@@@Z
+    address at file offset 0xeb51e0 outside .text
+00c36cc0 ?Visit@CMaxValueVisitor@@UAEXPAX@Z -> ?Visit@CMaxValueVisitor@@UAEXPAUCResourceWorld@@@Z
+    address at file offset 0xeb51e8 outside .text
+00c37770 ??0CSharedEntry@@QAE@PAVCSharedEntryTable@@PAX@Z -> ??0CSoundResource@@QAE@PAVCResourceRegistry@@I@Z
+   binding ??0CSharedEntry@@QAE@PAVCSharedEntryTable@@PAX@Z witness 00c2a3d0
+    call in 00c2a3d0 landed | in the kit object uses ['OLD NAME'] 
+00c377e0 ?GetEventManager@CSoundLoop_00c377f0@@QAEPAUCSoundEventManager@@XZ -> ?GetEventManager@CSoundResource@@QAEPAUCSoundEventManager@@XZ
+   binding ?GetEventManager@CSoundLoop_00c377f0@@QAEPAUCSoundEventManager@@XZ witness 00c377f0
+    call in 00c377f0 landed | in the kit object uses neither (or not in the cache) 
+    call in 00c37840 landed | in the kit object uses ['OLD NAME'] 
+    call in 00c37840 landed | in the kit object uses ['OLD NAME'] 
+    call in 00c37840 landed | in the kit object uses ['OLD NAME'] 
+    call in 00c37930 landed | in the kit object uses ['OLD NAME'] 
+00c377f0 ?DropFinishedVoice@CSoundLoop_00c377f0@@QAEXXZ -> ?DropFinishedVoice@CSoundResource@@QAEXXZ
+   binding ?DropFinishedVoice@CSoundLoop_00c377f0@@QAEXXZ witness 00c37840
+    call in 00c37840 landed | in the kit object uses ['OLD NAME'] 
+    call in 00c37930 landed | in the kit object uses ['OLD NAME'] 
+00c37840 ?Update@CSoundLoop_00c377f0@@QAEXXZ -> ?Update@CSoundResource@@QAEXXZ
+   binding ?OnModeActivityUpdate@CPlayer@@QAEXXZ witness 00c2a460
+    call in 00c2a460 landed | object uses neither (or not in the cache) <== LOOK
+00c37930 ??1CSoundLoop_00c377f0@@QAE@XZ -> ??1CSoundResource@@QAE@XZ
+   binding ?Param_method@@YIXPAUParam@@@Z witness 00c2a600
+   binding ?Dtor_00c37930@T@@QAEXXZ witness 00c2aab0
+    call in 00c2a600 landed | in the kit object uses neither (or not in the cache) 
+    call in 00c2aab0 landed | in the kit object uses neither (or not in the cache) 
+00c3e800 ?UpdateMeters@CAudioDevice_00c3e800@@QAEXXZ -> ?ProcessXtc@CSalPlatform@@QAEXXZ
+   binding ?ProcessXtc@CSalPlatform@@QAEXXZ witness 00c3d470
+    call in 00c3d470 landed | object uses ['new name'] 
+00c3f110 ?SetRenderScale@CCombatRenderer@X_00c3f110@@QAE_NI@Z -> ?SetSWOutputConfig@CSalPlatform@@AAE_NW4COUTPUTCONFIG@@@Z
+   binding ?SetRenderScale@CCombatRenderer@@QAE_NJ@Z witness 00c3f710
+    call in 00c3f5a0 landed | object uses neither (or not in the cache) <== LOOK
+    call in 00c3f5a0 landed | object uses neither (or not in the cache) <== LOOK
+    call in 00c3f710 landed | in the kit object uses neither (or not in the cache) 
+    call in 00c3f710 landed | in the kit object uses neither (or not in the cache) 
+00c3f280 ?GetFallbackSpeakerMode@CAudioOutput_00c3f280@@QAEJJ@Z -> ?GetFallbackOutputConfig@CSalPlatform@@AAE?AW4COUTPUTCONFIG@@W42@@Z
+   binding ?GetFallbackRenderScale@CCombatRenderer@@QAEJJ@Z witness 00c3f710
+    call in 00c3f710 landed | in the kit object uses neither (or not in the cache) 
+00c3f710 ?SetRenderScaleWithFallback@CCombatRenderer@@QAE_NXZ -> ?SetSWOutputConfig@CSalPlatform@@AAE_NXZ
+   binding ?SetSWOutputConfig@CSalPlatform@@AAE_NXZ witness 00c3f9d0
+    call in 00c3f9d0 landed | object uses ['new name'] 
+00c458a0 ?ApplyFalloff@CFalloffTable_00c458a0@@QAEXAAUCFalloffCurve_00c1bda0@@@Z -> ?ApplyFalloff@CAmbientCube@@QAEXABUCFloatPair@@@Z
+   binding ?Add@Sub@@QAEHPAX@Z witness 00c36210
+    call in 00c36210 landed | in the kit object uses neither (or not in the cache) 
+00c547d0 ?Process@CStereoWidener@@QAEXPAJ0@Z -> ?Process@CSalXTC@@QAEXPAH0@Z
+   binding ?Process@CLevelMeter_00c3e800@@QAEXJJ@Z witness 00c3e800
+    call in 00c3e800 landed | in the kit object uses neither (or not in the cache) 
+    call in 00c3e800 landed | in the kit object uses neither (or not in the cache) 
+00c62780 ?GetMemberIfSet_00c62780@@YIPAXPAUS@@@Z -> ?GetPosition@CPKDecompressedStream@@QAEJXZ
+   binding ?GetPosition@CPKDecompressedStream@@QAEJXZ witness 00c47f10
+   binding ?GetMemberIfSet_00c62780@@YIPAXPAUS@@@Z witness 00c62780
+    call in 00c47f10 landed | in the kit object uses ['new name'] 
+    call in 00c47f10 landed | in the kit object uses ['new name'] 
+    call in 00c47f10 landed | in the kit object uses ['new name'] 
+00c62790 ?Read@CPKDecompressedStream@@QAEJABVC16BitSamplePtr@@J@Z -> ?Read@CPKDecompressedStream@@QAEJPAVC16BitSamplePtr@@K@Z
+   binding ?Read@CPKDecompressedStream@@QAEJPAVC16BitSamplePtr@@K@Z witness 00c47f10
+    call in 00c47f10 landed | in the kit object uses ['new name'] 
+00c628a0 ?ForwardToMemberVirtualIfSet_00c628a0@CAIBrain@@QAEHXZ -> ?GetLength@CPKDecompressedStream@@QAEJXZ
+   binding ?GetUnitSize@CPKDecompressedStream@@QAEJXZ witness 00c47f10
+   binding ?ForwardToMemberVirtualIfSet_00c628a0@CAIBrain@@QAEHXZ witness 00c628a0
+    call in 00c47f10 landed | in the kit object uses neither (or not in the cache) 
+00c628c0 ?GetMemberIfSet_00c628c0@@YIPAXPAUS@@@Z -> ?GetUserData@CPKDecompressedStream@@QAEJXZ
+   binding ?GetUserData@CPKDecompressedStream@@QAEJXZ witness 00c47f10
+   binding ?GetMemberIfSet_00c628c0@@YIPAXPAUS@@@Z witness 00c628c0
+    call in 00c47f10 landed | in the kit object uses ['new name'] 
+    call in 00c47f10 landed | in the kit object uses ['new name'] 
+00c628d0 ?ForwardToMemberVirtualIfSet_00c628d0@CAIBrain@@QAEHXZ -> ?GetRate@CPKDecompressedStream@@QAEJXZ
+   binding ?GetRate@CPKDecompressedStream@@QAEJXZ witness 00c47f10
+   binding ?ForwardToMemberVirtualIfSet_00c628d0@CAIBrain@@QAEHXZ witness 00c628d0
+    call in 00c47f10 landed | in the kit object uses ['new name'] 
+00c628f0 ?GetIndex@CHandleOwner_00c628f0@@QAEJXZ -> ?GetChannels@CPKDecompressedStream@@QAEJXZ
+   binding ?GetChannels@CPKDecompressedStream@@QAEJXZ witness 00c47f10
+    call in 00c47f10 landed | in the kit object uses ['new name'] 
+00c62a30 ?StreamBuffer_AdvancePosition@StreamBuffer@@QAEXJ@Z -> ?Advance@C16BitSamplePtr@@QAEXJ@Z
+   binding ?Advance@C16BitSamplePtr@@QAEXJ@Z witness 00c62790
+    call in 00c62790 landed | in the kit object uses ['new name'] 
+01211d52 ??0CIntelligentPointer_00c16900@@QAE@ABU0@@Z -> ??0PKCWideString@@QAE@ABV0@@Z
+    address at file offset 0xf6b114 outside .text
+01213540 ?Acquire@CSharedEntryTable@@QAEPAVCSharedEntry@@PAX@Z -> ?AcquireSound@CResourceRegistry@@QAEPAUCSoundResource@@I@Z
+    address at file offset 0xf6cf5c outside .text
+01216430 ?Read@CPKDecompressedStream@@QAEJABVC16BitSamplePtr@@J@Z -> ?Read@CPKDecompressedStream@@QAEJPAVC16BitSamplePtr@@K@Z
+    address at file offset 0xf70a5c outside .text
+to look at 7

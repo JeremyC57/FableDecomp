@@ -8,6 +8,7 @@
 00bdda80	EQUAL	269 bytes in 1 sections, all targets proven
 00bddd70	EQUAL	29 bytes in 1 sections, all targets proven
 00bf6f80	EQUAL	375 bytes in 1 sections, all targets proven
+00c16900	EQUAL	131 bytes in 3 sections, all targets proven
 00c1bda0	EQUAL	93 bytes in 2 sections, all targets proven
 00c22100	EQUAL	193 bytes in 3 sections, all targets proven
 00c27ea0	EQUAL	65 bytes in 1 sections, all targets proven
@@ -71,6 +72,9 @@
 00c628d0	EQUAL	19 bytes in 1 sections, all targets proven
 00c628f0	EQUAL	19 bytes in 1 sections, all targets proven
 00c62a30	EQUAL	19 bytes in 1 sections, all targets proven
+0121e260	EQUAL	957 bytes in 17 sections, all targets proven
+01229480	EQUAL	32 bytes in 1 sections, all targets proven
+01211d52	EQUAL	unwind block of ??0PKCWideString@@QAE@ABV0@@Z, 18 bytes, reached from its function at 00c16900
 01212b26	EQUAL	unwind block of ?AllocateHandle@CSoundEventSet@@QAEJPAUCSoundEventManager@@JJ@Z, 18 bytes, reached from its function at 00c22100
 012134d1	EQUAL	unwind block of ?PartialDefragment@PKCHandleBasedMemoryPool@@QAEHJ@Z, 18 bytes, reached from its function at 00c28870
 012134e3	EQUAL	unwind block of ??0PKCHandleBasedMemoryPool@@QAE@XZ, 21 bytes, reached from its function at 00c28ae0
@@ -82,5 +86,3 @@
 01215920	EQUAL	unwind block of ?Run@CASyncDecoder@@UAEXXZ, 51 bytes, reached from its function at 00c47f10
 0121592b	EQUAL	unwind block of ?Run@CASyncDecoder@@UAEXXZ, 51 bytes, reached from its function at 00c47f10
 01216430	EQUAL	unwind block of ?Read@CPKDecompressedStream@@QAEJPAVC16BitSamplePtr@@K@Z, 18 bytes, reached from its function at 00c62790
-0121e260	EQUAL	957 bytes in 17 sections, all targets proven
-01229480	EQUAL	32 bytes in 1 sections, all targets proven

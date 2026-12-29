@@ -1,0 +1,111 @@
+action	symbol	target	witness	note
+delete	??0CIntelligentPointer_00c16900@@QAE@ABU0@@Z	00c16900	00c47f10	respell_batch C_NHEAD_3: every binder of this spelling is respelt (00c16900,00c47f10,01215910,01215918,01215920,0121592b)
+delete	??0CSharedEntry@@QAE@PAVCSharedEntryTable@@PAX@Z	00c37770	00c2a3d0	respell_batch C_NHEAD_3: every binder of this spelling is respelt (00c2a3d0,00c37770,01213540)
+rewitness	??1CIntelligentPointer_00c16900@@QAE@XZ	00c167c0	00c47ea0	respell_batch C_NHEAD_3: the witness is respelt; 2 binders remain
+delete	??2CLandscapeBackgroundPatch@@SIPAXIPAVCLandscapeBackgroundTreeNode@@@Z	00be5bb0	00bf6f80	respell_batch C_NHEAD_3: every binder of this spelling is respelt (00bf6f80)
+delete	??_7CGridCursorVisitor@@6B@	012b4160	00c37400	respell_batch C_NHEAD_3: every binder of this spelling is respelt (00c37400,00c37430)
+delete	?Acquire@CSoundBank@@QAEPAUCSoundResource@@K@Z	00c2a3d0	00c44ce0	respell_batch C_NHEAD_3: every binder of this spelling is respelt (00c44ce0)
+delete	?Add@Sub@@QAEHPAX@Z	00c458a0	00c36210	respell_batch C_NHEAD_3: every binder of this spelling is respelt (00c36210)
+delete	?Allocate@PKCHandleBasedMemoryPool@@QAEJPAJJ@Z	00c28c20	00c22100	respell_batch C_NHEAD_3: every binder of this spelling is respelt (00c22100,01212b26)
+delete	?AllocateLandscapeBackgroundTreeNode@@YIPAXKPAVCEngineLandscapeMap@@@Z	00bf62e0	00bdc180	respell_batch C_NHEAD_3: every binder of this spelling is respelt (00bdc180)
+delete	?Calculate@CFalloffCurve_00c1bda0@@QAEMM@Z	00c1bda0	00c458a0	respell_batch C_NHEAD_3: every binder of this spelling is respelt (00c458a0)
+delete	?ClearFreeLists@PKCHandleBasedMemoryPool@@QAEXXZ	00c28200	00c28ae0	respell_batch C_NHEAD_3: every binder of this spelling is respelt (00c28200,00c28400,00c28ae0,012134e3)
+delete	?CloseReply@SDecoderRequest@@QAEAAPAUCDecoderCloseReplyMailbox@@XZ	00c47ec0	00c47f10	respell_batch C_NHEAD_3: every binder of this spelling is respelt (00c47f10,01215910,01215918,01215920,0121592b)
+delete	?CombineAdjacentAreas@PKCHandleBasedMemoryPool@@QAEPAUCHeader@@PAU2@@Z	00c282e0	00c286f0	respell_batch C_NHEAD_3: every binder of this spelling is respelt (00c282e0,00c28690,00c286f0)
+delete	?CombineAreas@PKCHandleBasedMemoryPool@@QAEPAUCHeader@@PAU2@0@Z	00c27f80	00c27f80	respell_batch C_NHEAD_3: every binder of this spelling is respelt (00c27f80,00c282e0)
+delete	?CreateArea@PKCHandleBasedMemoryPool@@QAEPAUCHeader@@PAXKPAU2@1@Z	00c27ea0	00c28400	respell_batch C_NHEAD_3: every binder of this spelling is respelt (00c27ea0,00c28240,00c28290,00c28400)
+delete	?CurrentInterpolationInfo@CEngineInternalPrimitiveBase@@2VCEngineInterpolationInfo@@A	0143b8e0	00bd7110	respell_batch C_NHEAD_3: every binder of this spelling is respelt (00bd7110)
+delete	?DropFinishedVoice@CSoundLoop_00c377f0@@QAEXXZ	00c377f0	00c37840	respell_batch C_NHEAD_3: every binder of this spelling is respelt (00c377f0,00c37840,00c37930)
+delete	?Dtor_00c37930@T@@QAEXXZ	00c37930	00c2aab0	respell_batch C_NHEAD_3: every binder of this spelling is respelt (00c2aab0)
+delete	?ExitReply@SDecoderRequest@@QAEAAPAUCDecoderExitReplyMailbox@@XZ	00c47ef0	00c47f10	respell_batch C_NHEAD_3: every binder of this spelling is respelt (00c47f10,01215910,01215918,01215920,0121592b)
+delete	?FindFreeArea@PKCHandleBasedMemoryPool@@QAEPAUCHeader@@J@Z	00c27fd0	00c28b80	respell_batch C_NHEAD_3: every binder of this spelling is respelt (00c27fd0,00c286f0,00c28b80)
+delete	?FindLargestFreeArea@PKCHandleBasedMemoryPool@@QAEPAUCHeader@@XZ	00c28050	00c28870	respell_batch C_NHEAD_3: every binder of this spelling is respelt (00c28870,012134d1)
+delete	?FindLargestFreeArea_00c28050@PKCHandleBasedMemoryPool@@QAEPAUSFreeArea_00c28050@@XZ	00c28050	00c28050	respell_batch C_NHEAD_3: every binder of this spelling is respelt (00c28050)
+delete	?ForwardToMemberVirtualIfSet_00c628a0@CAIBrain@@QAEHXZ	00c628a0	00c628a0	respell_batch C_NHEAD_3: every binder of this spelling is respelt (00c628a0)
+delete	?ForwardToMemberVirtualIfSet_00c628d0@CAIBrain@@QAEHXZ	00c628d0	00c628d0	respell_batch C_NHEAD_3: every binder of this spelling is respelt (00c628d0)
+delete	?FreeHandle@PKCHandleBasedMemoryPool@@QAEXJ@Z	00c28610	00c28690	respell_batch C_NHEAD_3: every binder of this spelling is respelt (00c28690)
+delete	?Get@CIntelligentPointer_00c16900@@QBEPBGXZ	00c168a0	00c47f10	respell_batch C_NHEAD_3: every binder of this spelling is respelt (00c47f10,01215910,01215918,01215920,0121592b)
+delete	?GetAttenuation@CDistanceFalloff@@QBEMM@Z	00c1bda0	00c34440	respell_batch C_NHEAD_3: every binder of this spelling is respelt (00c34440)
+delete	?GetDistance@CVoicePosition@@QBEMPBUCVector3@@@Z	00c20340	00c34440	respell_batch C_NHEAD_3: every binder of this spelling is respelt (00c34440)
+delete	?GetEventManager@CSoundLoop_00c377f0@@QAEPAUCSoundEventManager@@XZ	00c377e0	00c377f0	respell_batch C_NHEAD_3: every binder of this spelling is respelt (00c377e0,00c377f0,00c37840,00c37930)
+delete	?GetFallbackRenderScale@CCombatRenderer@@QAEJJ@Z	00c3f280	00c3f710	respell_batch C_NHEAD_3: every binder of this spelling is respelt (00c3f710)
+delete	?GetMemberIfSet_00c62780@@YIPAXPAUS@@@Z	00c62780	00c62780	respell_batch C_NHEAD_3: every binder of this spelling is respelt (00c62780)
+delete	?GetMemberIfSet_00c628c0@@YIPAXPAUS@@@Z	00c628c0	00c628c0	respell_batch C_NHEAD_3: every binder of this spelling is respelt (00c628c0)
+delete	?GetUnitSize@CPKDecompressedStream@@QAEJXZ	00c628a0	00c47f10	respell_batch C_NHEAD_3: every binder of this spelling is respelt (00c47f10,01215910,01215918,01215920,0121592b)
+delete	?GrowFreeArea@PKCHandleBasedMemoryPool@@QAEHAAPAUCHeader@@@Z	00c286f0	00c28870	respell_batch C_NHEAD_3: every binder of this spelling is respelt (00c286f0,00c28870,012134d1)
+delete	?InsertFreeArea_00c27ef0@PKCHandleBasedMemoryPool@@QAEXPAUCHeader@@@Z	00c27ef0	00c28400	respell_batch C_NHEAD_3: every binder of this spelling is respelt (00c27ef0,00c27f80,00c28240,00c28290,00c28400,00c28580,00c28690,00c286f0)
+delete	?InternalAllocate@PKCHandleBasedMemoryPool@@QAEHPAJJ@Z	00c28b80	00c28c20	respell_batch C_NHEAD_3: every binder of this spelling is respelt (00c28b80,00c28c20)
+delete	?InternalAllocateHandle@PKCHandleBasedMemoryPool@@QAEJXZ	00c28a80	00c28b80	respell_batch C_NHEAD_3: every binder of this spelling is respelt (00c28a80,00c28b80)
+delete	?MoveArea@PKCHandleBasedMemoryPool@@QAEXPAUCHeader@@0@Z	00c28580	00c286f0	respell_batch C_NHEAD_3: every binder of this spelling is respelt (00c28580,00c286f0)
+delete	?OpenArgs@SDecoderRequest@@QAEAAUSOpenArgs@@XZ	00c47eb0	00c47f10	respell_batch C_NHEAD_3: every binder of this spelling is respelt (00c47f10,01215910,01215918,01215920,0121592b)
+delete	?Param_method@@YIXPAUParam@@@Z	00c37930	00c2a600	respell_batch C_NHEAD_3: every binder of this spelling is respelt (00c2a600)
+delete	?Process@CLevelMeter_00c3e800@@QAEXJJ@Z	00c547d0	00c3e800	respell_batch C_NHEAD_3: every binder of this spelling is respelt (00c3e800)
+delete	?PushBack@CHandleVector_00c28a80@@QAEXABQAUSFreeArea_00c28a80@@@Z	00c29c30	00c28a80	respell_batch C_NHEAD_3: every binder of this spelling is respelt (00c28a80)
+delete	?ReadArgs@SDecoderRequest@@QAEAAUSReadArgs@@XZ	00c47ee0	00c47f10	respell_batch C_NHEAD_3: every binder of this spelling is respelt (00c47f10,01215910,01215918,01215920,0121592b)
+delete	?Release@CSoundBank@@QAEXPAUCSoundResource@@@Z	00c2a600	00c44b80	respell_batch C_NHEAD_3: every binder of this spelling is respelt (00c44b80)
+delete	?RemoveFreeArea@PKCHandleBasedMemoryPool@@QAEXPAUCHeader@@@Z	00c27f50	00c286f0	respell_batch C_NHEAD_3: every binder of this spelling is respelt (00c27f50,00c27f80,00c28580,00c286f0,00c28b80)
+delete	?Render@CLocalDetailCacheMap@@QAEXPAVCEngineCamera@@M@Z	00bddd70	00b599c0	respell_batch C_NHEAD_3: every binder of this spelling is respelt (00b599c0,00b59a30)
+delete	?RenderUpdate@CQuadTreeElement@CLocalDetailCacheMap@@QAEXMPAVCEngineCamera@@K@Z	00bdda80	00bdda80	respell_batch C_NHEAD_3: every binder of this spelling is respelt (00bdda80)
+delete	?RenderUpdate@CQuadTreeElementCalls@@QAEXMPAVCEngineCamera@@J@Z	00bdda80	00bddd70	respell_batch C_NHEAD_3: every binder of this spelling is respelt (00bddd70)
+delete	?RenderUpdateGroups@CObjectCacheGroupCollection@CLocalDetailCacheMap@@QAEXPAVCEngineCamera@@MMKM@Z	00bdd930	00bdda80	respell_batch C_NHEAD_3: every binder of this spelling is respelt (00bdda80)
+delete	?ResizeArea@PKCHandleBasedMemoryPool@@QAEXPAUCHeader@@J@Z	00c28290	00c28580	respell_batch C_NHEAD_3: every binder of this spelling is respelt (00c28290,00c28580,00c28b80)
+delete	?ScalarDeletingDestructor_00c2aab0@T@@QAEPAXI@Z	00c2aab0	00c2aab0	respell_batch C_NHEAD_3: every binder of this spelling is respelt (00c2aab0)
+delete	?SeekArgs@SDecoderRequest@@QAEAAUSSeekArgs@@XZ	00c47ed0	00c47f10	respell_batch C_NHEAD_3: every binder of this spelling is respelt (00c47f10,01215910,01215918,01215920,0121592b)
+rewitness	?SetFilter_00c20440@CPKVoiceParams@@QAEXJ@Z	00c20440	00c621b0	respell_batch C_NHEAD_3: the witness is respelt; 1 binders remain
+delete	?SetRenderScale@CCombatRenderer@@QAE_NJ@Z	00c3f110	00c3f710	respell_batch C_NHEAD_3: every binder of this spelling is respelt (00c3f710)
+delete	?Take@CMailbox_00c48860@@QAE?AUSDecoderRequest@@XZ	00c48860	00c47f10	respell_batch C_NHEAD_3: every binder of this spelling is respelt (00c47f10,01215910,01215918,01215920,0121592b)
+delete	?TestIfAreaIsGrowable@PKCHandleBasedMemoryPool@@QAEHPAUCHeader@@J@Z	00c28120	00c28870	respell_batch C_NHEAD_3: every binder of this spelling is respelt (00c28120,00c28870,012134d1)
+delete	?UpdateLargestFreeArea@PKCHandleBasedMemoryPool@@QAEXXZ	00c28080	00c28870	respell_batch C_NHEAD_3: every binder of this spelling is respelt (00c28080,00c28870,00c28b80,012134d1)
+delete	?WifeAppearanceDialogueGroupStemNames@CTCWife@@2PAVCCharString@@A	013bab40	0121e260	respell_batch C_NHEAD_3: every binder of this spelling is respelt (0121e260,01229480)
+delete	?g_EngineInterpolationInfo@@3VCEngineInterpolationInfo@@A	0143b8e0	00b812f0	respell_batch C_NHEAD_3: every binder of this spelling is respelt (00b812f0)
+delete	?g_WifeAppearanceLinePrefix@@3PAVCCharString@@A	013bab40	00985f40	respell_batch C_NHEAD_3: every binder of this spelling is respelt (00985f40)
+delete	?push_back@?$vector@PAUCHeader@@V?$allocator@PAUCHeader@@@std@@@std@@QAEXABQAUCHeader@@@Z	00c29b30	00c28870	respell_batch C_NHEAD_3: every binder of this spelling is respelt (00c28870,012134d1)
+add	?WifeAppearanceDialogueGroupStemNames@CTCWife@@0QBVCCharString@@B	013bab40	00985f40	respell_batch C_NHEAD_3: the PDB spelling, bound by 00985f40
+add	?Render@CLocalDetailCacheMap@@QAEXABVCEngineCamera@@M@Z	00bddd70	00b599c0	respell_batch C_NHEAD_3: the PDB spelling, bound by 00b599c0
+add	??2CLandscapeBackgroundTreeNode@@SIPAXIPAVCMovableResource@@@Z	00bf62e0	00bdc180	respell_batch C_NHEAD_3: the PDB spelling, bound by 00bdc180
+add	?RenderUpdate@CObjectCacheGroupCollection@CLocalDetailCacheMap@@QAEXABVCEngineCamera@@MMKM@Z	00bdd930	00bdd930	respell_batch C_NHEAD_3: the PDB spelling, bound by 00bdd930
+add	?RenderUpdate@CQuadTreeElement@CLocalDetailCacheMap@@QAEXMABVCEngineCamera@@K@Z	00bdda80	00bdda80	respell_batch C_NHEAD_3: the PDB spelling, bound by 00bdda80
+add	??0PKCWideString@@QAE@ABV0@@Z	00c16900	00c16900	respell_batch C_NHEAD_3: the PDB spelling, bound by 00c16900
+add	?GetAttenuation@CFloatPair@@QBEMM@Z	00c1bda0	00c1bda0	respell_batch C_NHEAD_3: the PDB spelling, bound by 00c1bda0
+add	?Allocate@PKCHandleBasedMemoryPool@@QAEHPAJJ@Z	00c28c20	00c22100	respell_batch C_NHEAD_3: the PDB spelling, bound by 00c22100
+add	?CreateArea@PKCHandleBasedMemoryPool@@AAEPAVCHeader@1@PAXKPAV21@1@Z	00c27ea0	00c27ea0	respell_batch C_NHEAD_3: the PDB spelling, bound by 00c27ea0
+add	?InsertFreeArea@PKCHandleBasedMemoryPool@@AAEXPAVCHeader@1@@Z	00c27ef0	00c27ef0	respell_batch C_NHEAD_3: the PDB spelling, bound by 00c27ef0
+add	?RemoveFreeArea@PKCHandleBasedMemoryPool@@AAEXPAVCHeader@1@@Z	00c27f50	00c27f50	respell_batch C_NHEAD_3: the PDB spelling, bound by 00c27f50
+add	?CombineAreas@PKCHandleBasedMemoryPool@@AAEPAVCHeader@1@PAV21@0@Z	00c27f80	00c27f80	respell_batch C_NHEAD_3: the PDB spelling, bound by 00c27f80
+add	?FindFreeArea@PKCHandleBasedMemoryPool@@AAEPAVCHeader@1@J@Z	00c27fd0	00c27fd0	respell_batch C_NHEAD_3: the PDB spelling, bound by 00c27fd0
+add	?FindLargestFreeArea@PKCHandleBasedMemoryPool@@AAEPAVCHeader@1@XZ	00c28050	00c28050	respell_batch C_NHEAD_3: the PDB spelling, bound by 00c28050
+add	?UpdateLargestFreeArea@PKCHandleBasedMemoryPool@@AAEXXZ	00c28080	00c28080	respell_batch C_NHEAD_3: the PDB spelling, bound by 00c28080
+add	?TestIfAreaIsGrowable@PKCHandleBasedMemoryPool@@AAEHPAVCHeader@1@J@Z	00c28120	00c28120	respell_batch C_NHEAD_3: the PDB spelling, bound by 00c28120
+add	?ClearFreeLists@PKCHandleBasedMemoryPool@@AAEXXZ	00c28200	00c28200	respell_batch C_NHEAD_3: the PDB spelling, bound by 00c28200
+add	?ResizeArea@PKCHandleBasedMemoryPool@@AAEXPAVCHeader@1@J@Z	00c28290	00c28290	respell_batch C_NHEAD_3: the PDB spelling, bound by 00c28290
+add	?CombineAdjacentAreas@PKCHandleBasedMemoryPool@@AAEPAVCHeader@1@PAV21@@Z	00c282e0	00c282e0	respell_batch C_NHEAD_3: the PDB spelling, bound by 00c282e0
+add	?MoveArea@PKCHandleBasedMemoryPool@@AAEXPAVCHeader@1@0@Z	00c28580	00c28580	respell_batch C_NHEAD_3: the PDB spelling, bound by 00c28580
+add	?InternalFreeHandle@PKCHandleBasedMemoryPool@@AAEXJ@Z	00c28610	00c28610	respell_batch C_NHEAD_3: the PDB spelling, bound by 00c28610
+add	?GrowFreeArea@PKCHandleBasedMemoryPool@@AAEHAAPAVCHeader@1@@Z	00c286f0	00c286f0	respell_batch C_NHEAD_3: the PDB spelling, bound by 00c286f0
+add	?push_back@?$vector@PAVCHeader@PKCHandleBasedMemoryPool@@V?$allocator@PAVCHeader@PKCHandleBasedMemoryPool@@@std@@@std@@QAEXABQAVCHeader@PKCHandleBasedMemoryPool@@@Z	00c29b30	00c28870	respell_batch C_NHEAD_3: the PDB spelling, bound by 00c28870
+add	?InternalAllocateHandle@PKCHandleBasedMemoryPool@@AAEJXZ	00c28a80	00c28a80	respell_batch C_NHEAD_3: the PDB spelling, bound by 00c28a80
+add	?push_back@?$vector@VCHandleInfo@PKCHandleBasedMemoryPool@@V?$allocator@VCHandleInfo@PKCHandleBasedMemoryPool@@@std@@@std@@QAEXABVCHandleInfo@PKCHandleBasedMemoryPool@@@Z	00c29c30	00c28a80	respell_batch C_NHEAD_3: the PDB spelling, bound by 00c28a80
+add	?InternalAllocate@PKCHandleBasedMemoryPool@@AAEHPAJJ@Z	00c28b80	00c28b80	respell_batch C_NHEAD_3: the PDB spelling, bound by 00c28b80
+add	?AcquireSound@CResourceRegistry@@QAEPAUCSoundResource@@I@Z	00c2a3d0	00c2a3d0	respell_batch C_NHEAD_3: the PDB spelling, bound by 00c2a3d0
+add	??0CSoundResource@@QAE@PAVCResourceRegistry@@I@Z	00c37770	00c2a3d0	respell_batch C_NHEAD_3: the PDB spelling, bound by 00c2a3d0
+add	?ReleaseSound@CResourceRegistry@@QAEXPAUCSoundResource@@@Z	00c2a600	00c2a600	respell_batch C_NHEAD_3: the PDB spelling, bound by 00c2a600
+add	??1CSoundResource@@QAE@XZ	00c37930	00c2a600	respell_batch C_NHEAD_3: the PDB spelling, bound by 00c2a600
+add	??_GCSoundResource@@QAEPAXI@Z	00c2aab0	00c2aab0	respell_batch C_NHEAD_3: the PDB spelling, bound by 00c2aab0
+add	?GetDistance@CSoundPosition@@QBEMABVC3DVector@@@Z	00c20340	00c34440	respell_batch C_NHEAD_3: the PDB spelling, bound by 00c34440
+add	?ApplyFalloff@CAmbientCube@@QAEXABUCFloatPair@@@Z	00c458a0	00c36210	respell_batch C_NHEAD_3: the PDB spelling, bound by 00c36210
+add	?Visit@CGridFractionVisitor@@UAEXPAUCResourceWorld@@@Z	00c36cb0	00c36cb0	respell_batch C_NHEAD_3: the PDB spelling, bound by 00c36cb0
+add	?Visit@CMaxValueVisitor@@UAEXPAUCResourceWorld@@@Z	00c36cc0	00c36cc0	respell_batch C_NHEAD_3: the PDB spelling, bound by 00c36cc0
+add	?GetEventManager@CSoundResource@@QAEPAUCSoundEventManager@@XZ	00c377e0	00c377e0	respell_batch C_NHEAD_3: the PDB spelling, bound by 00c377e0
+add	?DropFinishedVoice@CSoundResource@@QAEXXZ	00c377f0	00c377f0	respell_batch C_NHEAD_3: the PDB spelling, bound by 00c377f0
+add	?Update@CSoundResource@@QAEXXZ	00c37840	00c37840	respell_batch C_NHEAD_3: the PDB spelling, bound by 00c37840
+add	?Process@CSalXTC@@QAEXPAH0@Z	00c547d0	00c3e800	respell_batch C_NHEAD_3: the PDB spelling, bound by 00c3e800
+add	?SetSWOutputConfig@CSalPlatform@@AAE_NW4COUTPUTCONFIG@@@Z	00c3f110	00c3f110	respell_batch C_NHEAD_3: the PDB spelling, bound by 00c3f110
+add	?GetFallbackOutputConfig@CSalPlatform@@AAE?AW4COUTPUTCONFIG@@W42@@Z	00c3f280	00c3f280	respell_batch C_NHEAD_3: the PDB spelling, bound by 00c3f280
+add	?Take@CDecoderRequestMailbox@@QAE?AUSDecoderMessage@@XZ	00c48860	00c47f10	respell_batch C_NHEAD_3: the PDB spelling, bound by 00c47f10
+add	?CloseReply@SDecoderMessage@@QAEAAPAUCDecoderCloseReplyMailbox@@XZ	00c47ec0	00c47f10	respell_batch C_NHEAD_3: the PDB spelling, bound by 00c47f10
+add	?SeekArgs@SDecoderMessage@@QAEAAUSSeekArgs@@XZ	00c47ed0	00c47f10	respell_batch C_NHEAD_3: the PDB spelling, bound by 00c47f10
+add	?ReadArgs@SDecoderMessage@@QAEAAUSReadArgs@@XZ	00c47ee0	00c47f10	respell_batch C_NHEAD_3: the PDB spelling, bound by 00c47f10
+add	?OpenArgs@SDecoderMessage@@QAEAAUSOpenArgs@@XZ	00c47eb0	00c47f10	respell_batch C_NHEAD_3: the PDB spelling, bound by 00c47f10
+add	??BPKCWideString@@QAEPAGXZ	00c168a0	00c47f10	respell_batch C_NHEAD_3: the PDB spelling, bound by 00c47f10
+add	?GetLength@CPKDecompressedStream@@QAEJXZ	00c628a0	00c47f10	respell_batch C_NHEAD_3: the PDB spelling, bound by 00c47f10
+add	?ExitReply@SDecoderMessage@@QAEAAPAUCDecoderExitReplyMailbox@@XZ	00c47ef0	00c47f10	respell_batch C_NHEAD_3: the PDB spelling, bound by 00c47f10

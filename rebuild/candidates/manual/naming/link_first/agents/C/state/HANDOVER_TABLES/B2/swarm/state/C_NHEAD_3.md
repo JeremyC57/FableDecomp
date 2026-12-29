@@ -1,3 +1,15 @@
+# C_NHEAD_3 (lane 3), 29 December 16:33: BUILT on head 232616bbcf, all closing checks run, ticket given back
+L=$S/lanes/CB3
+- Stage sha c557f5ab90b9fbf33d35adc3843f388d99ad5b35, 202 files (88 sources, 88 tests, 26 headers), 88 rows. Do not touch until it has landed: codex_review/kits/C_NHEAD_3, $L/b/C_NHEAD_3, $L/runb_C_NHEAD_3, $L/nh3/bo.
+- New against the accepted 86 rows: 00c16900 (option C, coordinator 15:41, plus a head comment) and 01211d52 with their tests. The other 86 sources, tests and the 26 headers are letter for letter those accepted; the builder adds a // Flags: line to 01212b26 01213540 01214558 0121456a 01216430, as in build 3.
+- Tables: nh3/join169.py (from nh3/in_86); nh3/ns2 = input of C_NSOUND_2 as it stood at 15:33. The accepted form of C_NSOUND_2 for 00c16900 is not in the kit (nh3/v16900/accepted): with it 00c16800 would gain a spelling and the pairs to 00c16800 / 00c16820 break.
+- EXPECTED_MOVES.tsv 41 lines = 41 measured (pre-check). Against the 34: 00c20340 is agree_descriptive; new 01211d52 standin -> agree_unverified; the builder's own six 00be5bb0 00bf62e0 00c29b30 00c29c30 013bab40 0143b8e0 (in build 3 too). 00c29af0 taken out by nh3/line6.sh. 00c16900 does not move (second binding of 00c48770).
+- README: nh3/rd88.py from nh3/README.86.md; only GATEDSHA open.
+- stagecheck.sh (end of fin6) prints COPIES DIFFERENT, NEW 4 for 00c28a80 and 012134d1: it reads CompilerFlags of CATALOG_EDITS but not Compiler, and compiles in wt_coord of 27 December. On the built objects these copies are EQUAL (sh2/ub_C_NHEAD_3.out, 202 of 202).
+- fin6's own calltgt line says NEW 24, because it is called without the kit's names; with them NEW 6, all 00c29480 (nh3/calltgt_built.out).
+- Logs: sh2/buildnh3.out, C_NHEAD_3.preb.txt, .pb.log, sh2/fin_C_NHEAD_3.log, sh2/close_C_NHEAD_3.out, nh3/finish.log, nh3/kitcheck.out; readaid state/C_NHEAD_3.readaid.txt.
+- Next: main reads, gate. C_NSOUND_2 goes directly after this kit.
+- Below: the state before.
 # C_NHEAD_3 (lane 3), 29 December 15:40, step BUILD on head 232616bbcf: 86 of 86 rows built, STOPPED in the pre-check at step 8 (tracker). Waits for main and the coordinator; ticket given back
 L=$S/lanes/CB3
 - Refresh: no source, test or header of the kit changed 4c8d6bf941..232616bbcf (111 BASE hashes); the 26 accepted diffs laid on the head give in/hdr letter for letter; tables.py gives the same tables. Trial objects anew: 86 PASS, 6b 0 clashes, calltgt NEW 6 (same callee 00c29480), Fable.exe 86 EQUAL; other readers nh3/off6.log 2,915 rows, 0 differ.

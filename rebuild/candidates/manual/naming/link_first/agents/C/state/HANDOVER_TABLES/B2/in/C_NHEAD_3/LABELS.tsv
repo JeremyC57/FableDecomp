@@ -3,6 +3,7 @@ address	name	evidence
 00bdda80	CLocalDetailCacheMap::CQuadTreeElement::RenderUpdate	Ego_r.pdb and FableWin.pdb
 00bddd70	CLocalDetailCacheMap::Render	Ego_r.pdb and FableWin.pdb
 00bf6f80	CLandscapeBackgroundTreeNode::BuildDefaultSection	Ego_r.pdb and FableWin.pdb
+00c16900	PKCWideString::PKCWideString	libpk, no PDB or RTTI for the class; in none of the three PDB files Ego_r, FableWin and Ego_d (raw search); copy constructor: both words zero, then the text of the other string assigned
 00c1bda0	CFloatPair::GetAttenuation	style
 00c27ea0	PKCHandleBasedMemoryPool::CreateArea	style:libpk-PKC-prefix
 00c27ef0	PKCHandleBasedMemoryPool::InsertFreeArea	style:libpk-PKC-prefix

@@ -1,0 +1,19 @@
+== 00c27ef0 without the setting
+NEQ	NEQ	00c29af0	b,c	pickany	28	42	n	n	??1?$vector@PAVCHeader@PKCHandleBasedMemoryPool@@V?$allocator@PAVCHeader@PKCHandleBasedMemoryPool@@@std@@@std@@QAE@XZ
+NEQ	NEQ	00c29b30	c	pickany	19	77	n	n	?push_back@?$vector@PAVCHeader@PKCHandleBasedMemoryPool@@V?$allocator@PAVCHeader@PKCHandleBasedMemoryPool@@@std@@@std@@QAEXABQAVCHeader@PKCHandleBasedMemoryPool@@@Z
+NEQ	NEQ	00c28870	b,c	strong	508	522	n	n	?PartialDefragment@PKCHandleBasedMemoryPool@@QAEHJ@Z
+== 00c28050 without the setting
+NEQ	NEQ	00c29af0	b,c	pickany	28	42	n	n	??1?$vector@PAVCHeader@PKCHandleBasedMemoryPool@@V?$allocator@PAVCHeader@PKCHandleBasedMemoryPool@@@std@@@std@@QAE@XZ
+NEQ	NEQ	00c29b30	c	pickany	19	77	n	n	?push_back@?$vector@PAVCHeader@PKCHandleBasedMemoryPool@@V?$allocator@PAVCHeader@PKCHandleBasedMemoryPool@@@std@@@std@@QAEXABQAVCHeader@PKCHandleBasedMemoryPool@@@Z
+NEQ	NEQ	00c28870	b,c	strong	508	522	n	n	?PartialDefragment@PKCHandleBasedMemoryPool@@QAEHJ@Z
+== 00c28080 without the setting
+NEQ	NEQ	00c29af0	b,c	pickany	28	42	n	n	??1?$vector@PAVCHeader@PKCHandleBasedMemoryPool@@V?$allocator@PAVCHeader@PKCHandleBasedMemoryPool@@@std@@@std@@QAE@XZ
+NEQ	NEQ	00c29b30	c	pickany	19	77	n	n	?push_back@?$vector@PAVCHeader@PKCHandleBasedMemoryPool@@V?$allocator@PAVCHeader@PKCHandleBasedMemoryPool@@@std@@@std@@QAEXABQAVCHeader@PKCHandleBasedMemoryPool@@@Z
+NEQ	NEQ	00c28870	b,c	strong	508	522	n	n	?PartialDefragment@PKCHandleBasedMemoryPool@@QAEHJ@Z
+== 00c286f0 without the setting
+NEQ	NEQ	00c29af0	b,c	pickany	28	42	n	n	??1?$vector@PAVCHeader@PKCHandleBasedMemoryPool@@V?$allocator@PAVCHeader@PKCHandleBasedMemoryPool@@@std@@@std@@QAE@XZ
+NEQ	NEQ	00c29b30	c	pickany	19	77	n	n	?push_back@?$vector@PAVCHeader@PKCHandleBasedMemoryPool@@V?$allocator@PAVCHeader@PKCHandleBasedMemoryPool@@@std@@@std@@QAEXABQAVCHeader@PKCHandleBasedMemoryPool@@@Z
+NEQ	NEQ	00c28870	b,c	strong	508	522	n	n	?PartialDefragment@PKCHandleBasedMemoryPool@@QAEHJ@Z
+== 00c28a80 without the setting
+# leaf ?InternalAllocateHandle@PKCHandleBasedMemoryPool@@AAEJXZ  source_a=no  source a unavailable: reloc_identity RELOC_UNCHECKED (leaf 97 bytes v retail 91; no single object block of the retail length)
+NEQ	NEQ	00c29c30	c	pickany	19	98	n	n	?push_back@?$vector@VCHandleInfo@PKCHandleBasedMemoryPool@@V?$allocator@VCHandleInfo@PKCHandleBasedMemoryPool@@@std@@@std@@QAEXABVCHandleInfo@PKCHandleBasedMemoryPool@@@Z
