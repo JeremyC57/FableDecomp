@@ -132,3 +132,4 @@ copiesonly.py --retail: option --self FILE takes the Unwind@ marks that the kit 
 - Lookups by type or key: put neighbour entries just below and just above each searched key into the map; a map that holds only the searched keys cannot see a wrong constant.
 - The other branch counts too: run once without SSE / without memory / with an empty list when the function asks for it.
 - The reason for an unnoticed error is given per place, after a look at the instruction, never per group.
+exe.py and retail.sh take the Unwind@ marks from the kit SELF table since 07:12 (coordinator); exe.py alone does not see a wrong parent name: always run both (exekit.sh does).
