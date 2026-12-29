@@ -1,42 +1,37 @@
-// Behaviour test for 007ca5a0 pair<CIntelligentPointer<CThingObject>, bool>::pair(const T1&, const T2&)
-// (copy of the source model; the intelligent-pointer base is a counting stand-in).
+// Links the row's object: std::pair<CIntelligentPointer<CThingObject>, bool>(const first&, const second&). The pointer is made (base constructor, its own table, the item
+// of the source), then the bool is copied to +8. The three members of CBaseIntelligentPointer and the
+// destructor are bound here.
 #include <cstdio>
-class CThing { public: int id; };
-class CThingObject : public CThing { };
-static int g_ctor = 0, g_get = 0, g_set = 0;
-struct CBaseIntelligentPointer {
-    virtual ~CBaseIntelligentPointer() {}
-    CThing* m_pItem;
-    CBaseIntelligentPointer() : m_pItem(0) { ++g_ctor; }
-    CThing* GetPItem() const { ++g_get; return m_pItem; }
-    void SetPItem(CThing* item) { ++g_set; m_pItem = item; }
-};
-template <class T> class CIntelligentPointer : public CBaseIntelligentPointer { public:
-    CIntelligentPointer() { }
-    CIntelligentPointer(T* item) { SetPItem((CThing*)item); }
-    CIntelligentPointer(const CIntelligentPointer& other) { SetPItem(other.GetPItem()); }
-};
-template <class T1, class T2> struct pair {
-    T1 first;
-    T2 second;
-    pair(const T1& a, const T2& b);
-};
-template <class T1, class T2>
-pair<T1, T2>::pair(const T1& a, const T2& b) : first(a), second(b) { }
-
+#include <cstring>
+#include <cstdlib>
+static int g_bad = 0;
+#define CHECK(c) do { if (!(c)) { ++g_bad; std::printf("line %d: %s\n", __LINE__, #c); } } while (0)
+struct Ptr { void** Table; void* Item; };                            // CBaseIntelligentPointer: the table, the item
+struct Vec { char *first, *last, *end; };
+static int g_made = 0, g_set = 0, g_gone = 0, g_deleted = 0; static void* g_baseTable[4]; static const void* g_lastGone = 0;
+extern "C" void* PointerTable[]; extern "C" void* __fastcall PointerDelete(Ptr* self, int, unsigned int flags);
+extern "C" Ptr* __fastcall BaseMake(Ptr* self, int) { ++g_made; self->Table = g_baseTable; self->Item = 0; return self; }
+extern "C" void* __fastcall GetItem(const Ptr* self, int) { return self->Item; }
+extern "C" void __fastcall SetItem(Ptr* self, int, void* item) { CHECK(self->Table == PointerTable); ++g_set; self->Item = item; }
+extern "C" void __fastcall BaseGone(Ptr* self, int) { ++g_gone; g_lastGone = self; self->Table = 0; }
+extern "C" void* __fastcall PointerDelete(Ptr* self, int, unsigned int flags) { CHECK(flags == 0 && self->Table == PointerTable); ++g_deleted; self->Table = 0; return self; }
+static void* Thing(int i) { return (void*)(0x1000 + i * 0x10); }
+static bool Is(const Ptr& p, void* item) { return p.Table == PointerTable && p.Item == item; }
+extern "C" void* __fastcall Row(void* self, int, const Ptr* first, const bool* second);                        // the row's function
+#pragma comment(linker, "/alternatename:@Row@16=??0?$pair@V?$CIntelligentPointer@VCThingObject@@@@_N@std@@QAE@ABV?$CIntelligentPointer@VCThingObject@@@@AB_N@Z")
+#pragma comment(linker, "/alternatename:??0CBaseIntelligentPointer@@QAE@XZ=@BaseMake@8")
+#pragma comment(linker, "/alternatename:?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ=@GetItem@8")
+#pragma comment(linker, "/alternatename:?SetPItem@CBaseIntelligentPointer@@QAEXPAVCBaseObject@@@Z=@SetItem@12")
+#pragma comment(linker, "/alternatename:??1CBaseIntelligentPointer@@UAE@XZ=@BaseGone@8")
+#pragma comment(linker, "/alternatename:??_G?$CIntelligentPointer@VCThingObject@@@@UAEPAXI@Z=@PointerDelete@12")
+#pragma comment(linker, "/alternatename:_PointerTable=??_7?$CIntelligentPointer@VCThingObject@@@@6B@")
 int main()
 {
-    CThingObject obj; obj.id = 7;
-    CIntelligentPointer<CThingObject> p(&obj);
-    g_ctor = g_get = g_set = 0;
-    bool flag = true;
-    pair<CIntelligentPointer<CThingObject>, bool> e(p, flag);
-    int ok = 1;
-    if (e.first.m_pItem != &obj || e.second != true) ok = 0;
-    if (g_ctor != 1 || g_get != 1 || g_set != 1) ok = 0;          // base ctor, GetPItem on the source, SetPItem
-    pair<CIntelligentPointer<CThingObject>, bool> f(CIntelligentPointer<CThingObject>(0), false);
-    if (f.first.m_pItem != 0 || f.second != false) ok = 0;
-    if (!ok) { std::printf("007ca5a0_TEST FAIL\n"); return 1; }
+    int i; for (i = 0; i < 4; ++i) {
+        unsigned char out[16]; Ptr source = { 0, i & 1 ? Thing(i) : 0 }; bool flags[2]; flags[0] = i >= 2; flags[1] = i < 2; std::memset(out, 0xCD, sizeof(out)); g_made = g_set = 0;
+        CHECK(Row(out, 0, &source, flags) == out); CHECK(Is(*(Ptr*)out, source.Item) && out[8] == (i >= 2) && out[9] == 0xCD && g_made == 1 && g_set == 1 && g_gone == 0);
+    }
+    if (g_bad) { std::printf("FAIL\n"); return 1; }
     std::printf("007ca5a0_TEST PASS\n");
     return 0;
 }

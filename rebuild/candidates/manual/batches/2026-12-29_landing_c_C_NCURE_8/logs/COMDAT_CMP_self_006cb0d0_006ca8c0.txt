@@ -1,0 +1,8 @@
+selection	2	2	same
+size	155	155	same
+value	0	0	same
+bytes	d09335625377b4567824a9c373fdabe197cb39fc	d09335625377b4567824a9c373fdabe197cb39fc	same
+relocs	2	2	same
+  reloc	+4d	type 20	_malloc
+  reloc	+71	type 20	??$__uninitialized_copy@PBVCCompositeBlendDesc@@PAV1@@std@@YIPAVCCompositeBlendDesc@@PBV1@0PAV1@ABU__false_type@0@@Z
+IDENTICAL

@@ -1,0 +1,11 @@
+selection	2	2	same
+size	82	82	same
+value	0	0	same
+bytes	c31335555b66b1e07bbfe662d5bcabc4bd170f93	c31335555b66b1e07bbfe662d5bcabc4bd170f93	same
+relocs	5	5	same
+  reloc	+13	type 20	??0CBaseIntelligentPointer@@QAE@XZ
+  reloc	+1d	type 6	??_7?$CIntelligentPointer@VCThingObject@@@@6B@
+  reloc	+22	type 20	?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ
+  reloc	+2a	type 20	?SetPItem@CBaseIntelligentPointer@@QAEXPAVCBaseObject@@@Z
+  reloc	+49	type 20	?_M_insert_overflow@?$vector@V?$CIntelligentPointer@VCThingObject@@@@V?$allocator@V?$CIntelligentPointer@VCThingObject@@@@@std@@@std@@IAEXPAV?$CIntelligentPointer@VCThingObject@@@@ABV3@ABU__false_type@2@I_N@Z
+IDENTICAL

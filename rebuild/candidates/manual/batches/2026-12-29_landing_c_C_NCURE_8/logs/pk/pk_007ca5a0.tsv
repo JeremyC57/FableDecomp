@@ -1,0 +1,7 @@
+# leaf ??0?$pair@V?$CIntelligentPointer@VCThingObject@@@@_N@std@@QAE@ABV?$CIntelligentPointer@VCThingObject@@@@AB_N@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	??1?$CIntelligentPointer@VCThingObject@@@@UAE@XZ
+EQ	EQ	00717f90	c	pickany	18	18	n	n	??0?$CIntelligentPointer@VCThingObject@@@@QAE@XZ
+EQ	EQ	0065d7ba	c	pickany	28	28	n	y	??_G?$CIntelligentPointer@VCThingObject@@@@UAEPAXI@Z
+NOADDR	NOADDR	-	-	pickany	22	-	n	n	??0?$pair@V?$CIntelligentPointer@VCThingObject@@@@_N@std@@QAE@XZ
+EQ	EQ	0065d795	c	pickany	37	37	n	n	??0?$CIntelligentPointer@VCThingObject@@@@QAE@ABV0@@Z
+NOADDR	NOADDR	-	-	pickany	47	-	n	n	??0?$pair@V?$CIntelligentPointer@VCThingObject@@@@_N@std@@QAE@ABU01@@Z

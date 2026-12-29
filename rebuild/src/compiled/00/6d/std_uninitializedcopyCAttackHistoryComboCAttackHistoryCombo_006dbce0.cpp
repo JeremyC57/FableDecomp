@@ -7,4 +7,8 @@
 #define FABLE_RETAIL_CATTACKHISTORYCOMBO
 #include "stlport/fable_containers.h"
 #include "engine/CAttackHistoryCombo.h"
+// Declared only: retail calls the pair vector's copy constructor out of line, and its own function 0x004F9408 is size code (this unit is /O2 code).
+namespace std {
+template<> vector<pair<EAttackHistoryType, EDamageAttribute> >::vector(const vector<pair<EAttackHistoryType, EDamageAttribute> >& x);  // 0x004F9408
+}
 template CAttackHistoryCombo* std::__uninitialized_copy<CAttackHistoryCombo*,CAttackHistoryCombo* >(CAttackHistoryCombo*, CAttackHistoryCombo*, CAttackHistoryCombo*, std::__false_type const&);

@@ -1,0 +1,14 @@
+# leaf ?RemoveThingToAlwaysBlock@CTCCombat@@QAEXPBVCThing@@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0random_access_iterator_tag@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	??1?$CIntelligentPointer@$$CBVCThing@@@@UAE@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	?begin@?$vector@V?$CIntelligentPointer@$$CBVCThing@@@@V?$allocator@V?$CIntelligentPointer@$$CBVCThing@@@@@std@@@std@@QAEPAV?$CIntelligentPointer@$$CBVCThing@@@@XZ
+NOADDR	NOADDR	-	-	pickany	4	-	n	n	?end@?$vector@V?$CIntelligentPointer@$$CBVCThing@@@@V?$allocator@V?$CIntelligentPointer@$$CBVCThing@@@@@std@@@std@@QAEPAV?$CIntelligentPointer@$$CBVCThing@@@@XZ
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	?SetPItem@?$CIntelligentPointer@$$CBVCThing@@@@QAEXPBVCThing@@@Z
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	?GetPItem@?$CIntelligentPointer@$$CBVCThing@@@@QBEPBVCThing@@XZ
+EQ	EQ	0056c860	b,c	pickany	32	32	n	n	??0?$CIntelligentPointer@$$CBVCThing@@@@QAE@PBVCThing@@@Z
+EQ	EQ	0048a4f0	c	pickany	30	30	n	y	??_G?$CIntelligentPointer@$$CBVCThing@@@@UAEPAXI@Z
+NOADDR	NOADDR	-	-	pickany	34	-	n	n	??8?$CIntelligentPointer@$$CBVCThing@@@@QBE_NABV0@@Z
+EQ	EQ	005ed300	b	pickany	26	26	n	n	??4?$CIntelligentPointer@$$CBVCThing@@@@QAEAAV0@ABV0@@Z
+NEQ	NEQ	007379d0	a,b,c	pickany	249	249	y	y	??$__find@PAV?$CIntelligentPointer@$$CBVCThing@@@@V1@@std@@YIPAV?$CIntelligentPointer@$$CBVCThing@@@@PAV1@0ABV1@ABUrandom_access_iterator_tag@0@@Z
+NEQ	NEQ	00737ad0	a,b,c	pickany	81	81	y	y	??$remove_copy@PAV?$CIntelligentPointer@$$CBVCThing@@@@PAV1@V1@@std@@YIPAV?$CIntelligentPointer@$$CBVCThing@@@@PAV1@00ABV1@@Z
+NOADDR	NOADDR	-	-	pickany	46	-	n	n	??$remove@PAV?$CIntelligentPointer@$$CBVCThing@@@@V1@@std@@YAPAV?$CIntelligentPointer@$$CBVCThing@@@@PAV1@0ABV1@@Z

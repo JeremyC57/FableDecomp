@@ -9,8 +9,9 @@
 // Naming (agentNF31, 2026-11-12): was CClass_0094b400::AssignTarget_0094b400(CBaseObject*) over local intelligent-pointer models.
 //   Ego_r.pdb 0x0096F7D0 (next to ReplaceTankard) + FableWin.pdb 0x017C46E2 ?SetBarmaid@CTCTavernTankard@@QAEXPAVCThingAICreature@@@Z;
 //   Ego_r layout CTCTavernTankard (sizeof 60) PBarmaid = CIntelligentPointer<CThingAICreature> at +0x34; the landed caller
-//   ThankBarmaid 0x00949380 binds this symbol. Shared engine/CIntelligentPointer.h (retail branch); the class model is that
-//   caller's (no engine header).
+//   ThankBarmaid 0x00949380 binds this symbol. The class comes from the shared
+//   engine/CTCTavernTankard.h.
+#define FABLE_RETAIL_TRESPASSER_CREATURE_POINTER_OWNER_PASS32   // ??_G 0x004D6931 is size code
 #define FABLE_RETAIL_CCHARSTRING
 #define FABLE_RETAIL_CDEFSTRINGTABLE
 #define FABLE_RETAIL_DEF_CLASS_BASE
@@ -30,13 +31,7 @@
 #include "fable_string.h"
 #include "engine/CThingAICreature.h"
 #include "engine/CTCBase.h"
-class CTCTavernTankard : public CTCBase {
-public:
-    static ETCInterfaceType FABLE_FASTCALL StatGetInterfaceType() { return TCI_TAVERN_TANKARD; }
-    unsigned char _pad[0x34 - sizeof(CTCBase)];
-    CIntelligentPointer<CThingAICreature> PBarmaid;     // +0x34
-    void SetBarmaid(CThingAICreature* barmaid);          // 0x0094B400
-};
+#include "engine/CTCTavernTankard.h"
 
 void CTCTavernTankard::SetBarmaid(CThingAICreature* barmaid)
 {

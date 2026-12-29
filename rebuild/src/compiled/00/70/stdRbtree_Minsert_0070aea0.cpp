@@ -5,11 +5,11 @@
 //   its insert_unique 0x0070AFE0) before copying the decals into EngineDecals (Ego_r.pdb vector<CEngineTextureDecal>). Two sources: the
 //   PDB name sets carry map<long, CEngineTextureDecal> members (`?$map@JVCEngineTextureDecal@@U?$less@J@std@@...`), and the 0x28-byte
 //   node = 0x10 links + the long key + the 20-byte retail CEngineTextureDecal (two longs + the STLport vector, copied through the
-//   out-of-line vector<CCompositeBlendDesc> copy constructor 0x005BB346, FABLE_RETAIL_STLP_VECTOR_COPY_OUTOFLINE).
+//   out-of-line vector<CCompositeBlendDesc> copy constructor 0x005BB346, FABLE_RETAIL_STLP_VECTOR_COPY_DECL_ONLY).
 //   STLport 4.6.2 _tree.c (private member), descriptive-by-library (both PDBs are Dinkumware builds). Was the stand-in
 //   `CEngineTextureDecalMap::_M_insert`; now the explicit instantiation of stlport/fable_map.h
 //   FABLE_RETAIL_STLP_MAP_ORIGINAL_INSERT_BODY (NF56's 0x0069D520 pattern; malloc 0x00BFEA0E is the STLport node allocator).
-#define FABLE_RETAIL_STLP_VECTOR_COPY_OUTOFLINE
+#define FABLE_RETAIL_STLP_VECTOR_COPY_DECL_ONLY   // retail calls the blend vector copy 0x005BB346
 #define FABLE_RETAIL_STLP_MAP_ORIGINAL_INSERT_BODY
 #include "stlport/fable_map.h"
 #include "engine/CEngineTextureDecal.h"

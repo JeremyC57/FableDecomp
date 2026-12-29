@@ -282996,9 +282996,10 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '007ca600'
-        Module = '_global'
+        Module = 'std'
         Source = '00/7c/global_ConstructPairIntelligentPointerThingObjectBool00_007ca600.cpp'
         TestSource = '00/7c/global_ConstructPairIntelligentPointerThingObjectBool00_007ca600_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /Gr'
         PassPattern = '007ca600_TEST PASS'
     }
     [pscustomobject]@{
@@ -305766,7 +305767,7 @@ $catalog = @(
         Module = 'std::vector'
         Source = '00/be/STLvector_Minsertoverflow_00bef830.cpp'
         TestSource = '00/be/STLvector_Minsertoverflow_00bef830_test.cpp'
-        CompilerFlags = '/O2 /Oy /W3 /Gr'
+        CompilerFlags = '/O2 /Oy /W3 /Gr /d2inlT41'
         PassPattern = '00bef830_TEST PASS'
     }
     [pscustomobject]@{
@@ -321705,6 +321706,7 @@ $catalog = @(
         Module = 'std::vector'
         Source = '00/77/stdvector_operator_0077b860.cpp'
         TestSource = '00/77/stdvector_operator_0077b860_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /Gr'
         PassPattern = '0077b860_TEST PASS'
     }
     [pscustomobject]@{
@@ -339993,6 +339995,7 @@ $catalog = @(
         Module = 'std::vector<CEngineTextureMorph>'
         Source = '00/72/stdvectorCEngineTextureMorph_operator_00728830.cpp'
         TestSource = '00/72/stdvectorCEngineTextureMorph_operator_00728830_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /Gr'
         PassPattern = '00728830_TEST PASS'
     }
     [pscustomobject]@{

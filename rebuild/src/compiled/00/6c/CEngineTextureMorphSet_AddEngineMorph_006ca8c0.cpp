@@ -15,6 +15,8 @@
 //   the overflow call, 0x006CA92B), as retail does. Without UNINIT_COPY the destructor is dropped on both arms (116 bytes); with the
 //   overflow declaration-only the temporary is reloaded and both tails merge (128). The overflow, uninit-copy, fill_n and _M_clear
 //   bodies of this source grade RELOCATION_MATCH at their own addresses (0x006CB390, 0x006CB0D0, 0x006CB170, 0x006CB340).
+// Inline-budget: noinline and inline_depth(2) of _ENGINE_MORPH_GROWTH_PASS33 -- the growth path calls 0x006CB0D0 / 0x006CB170, and these expand the blend allocation.
+#define FABLE_RETAIL_ENGINE_MORPH_GROWTH_PASS33   // 0x005BB346, 0x005BAF28 and the element copy are size code
 #define FABLE_RETAIL_CARRAY_PUSHBACK
 #define FABLE_STLP_OUTOFLINE_UNINIT_COPY
 #define FABLE_STLP_OUTOFLINE_UNINIT_FILL_N

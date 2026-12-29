@@ -14,6 +14,8 @@
 //   retail does (inlined self-link + free at 0x00966BDE, call 0x00792240 at the three later exits).
 // Header opt-in: FABLE_RETAIL_CAISTATEGROUP_TAVERNSERVER_GETBAR (declares GetBar in engine/CAIStateGroup_TavernServer.h).
 // Flags: none
+#define FABLE_RETAIL_TAVERN_TABLE_POINTER_OWNER_PASS33   // ??_G 0x0065D7BA is size code
+#define FABLE_RETAIL_WELL_POINTER_CTOR_OWNER_PASS29   // 0x0065E133 is size code
 #define FABLE_RETAIL_CAISTATEGROUPBASE
 #define FABLE_RETAIL_CAISTATEGROUPBASE_MEMBERS
 #define FABLE_RETAIL_CAISTATEGROUPBASE_GETCREATURE

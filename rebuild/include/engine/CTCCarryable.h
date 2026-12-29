@@ -23,6 +23,10 @@ public:
     CThing* GetPCarriedByThing();                                    // 0x00705180
 #endif
     long GetCarrySlotActive() const;                                 // 0x00705CC0
+#ifdef FABLE_RETAIL_CTCCARRYABLE_UPDATECARRIEDPOSITION
+    // Opt-in (row 0x00705D40 SetAsCarriedBy): Ego_r.pdb / FableWin.pdb ?UpdateCarriedPosition@CTCCarryable@@QAEX_N@Z. Declaration only: no layout change.
+    void UpdateCarriedPosition(bool);                                // 0x00705B60
+#endif
 #ifdef FABLE_RETAIL_CTCCARRYABLE_ISCARRIED
     // Retail opt-in (p25F, row 0x00714370): ?IsCarried@CTCCarryable@@QBE_NXZ (PDB name; inline in retail, which tests PCarryingTC +0x10
     // in place at 0x00714517).

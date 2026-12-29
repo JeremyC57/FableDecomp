@@ -1,0 +1,1 @@
+HOME_CHANGE 0090c780 NODUPLICATES -> ANY, as measured (inline member of the class CTCVillage: FableWin.pdb's line records put it into tc_village.hpp line 228 (name in Ego_r.pdb and FableWin.pdb); its copy stands close behind 0x0090C670, which expands it, with the inline getter 0x0090C770 between; call 0x0090C5F5 in 0x0090C540 (home_change.py MAY list))

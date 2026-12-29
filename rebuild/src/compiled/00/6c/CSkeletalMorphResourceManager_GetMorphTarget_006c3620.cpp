@@ -11,6 +11,10 @@
 //   0x0099A300), ?GFLoadSkeletalMorphTargetFromFile@@YIXAAVCAFile@@AAVC3DSkeletalMorphTarget@@@Z @ 0x0088B0C0 (Ego_r.pdb spellings).
 // Layout: engine/CSkeletalMorphResourceManager.h (Ego_r.pdb CachedMorphs map +0x04); C3DSkeletalMorphTarget sizeof 0x10.
 #define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_CCHARSTRING_LESS_INLINE        // less<CCharString> expands its pointer tests in the map copies
+#define FABLE_RETAIL_CCHARSTRING_FORCEINLINE_LESS
+#define FABLE_RETAIL_STLP_LESS_CCHARSTRING_SIZE_BODY   // less<CCharString>::operator() copy 0x0042AAB3
+#define FABLE_RETAIL_CBASICSTRING_LESS_BODY
 #define FABLE_RETAIL_CWIDESTRING
 #define FABLE_RETAIL_CDISKFILEWIN32
 #define FABLE_RETAIL_CAFILE

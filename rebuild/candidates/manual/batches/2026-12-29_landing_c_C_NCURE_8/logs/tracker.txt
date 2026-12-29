@@ -1,0 +1,6 @@
+moves 3 expected 3
+
+MOVE	00710980	split_unknown	->	agree_std	1	?_M_insert_overflow@?$vector@FV?$allocator@F@std@@@std@@IAEXPAFABFABU__true_type@2@I_N@Z
+MOVE	00710f70	split_unknown	->	agree_std	1	?_M_insert_overflow@?$vector@VCTransitionBlendAlpha@@V?$allocator@VCTransitionBlendAlpha@@@std@@@std@@IAEXPAVCTransitionBlendAlpha@@ABV3@ABU__false_type@2@I_N@Z
+MOVE	007ca600	standin	->	agree_descriptive	1	??$_Construct@U?$pair@V?$CIntelligentPointer@VCThingObject@@@@_N@std@@U12@@std@@YIXPAU?$pair@V?$CIntelligentPointer@VCThingObject@@@@_N@0@ABU10@@Z
+addresses that gain a spelling outside EXPECTED_MOVES: 0

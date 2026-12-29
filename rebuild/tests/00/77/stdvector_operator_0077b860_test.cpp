@@ -1,131 +1,80 @@
-// Behaviour test for 0x0077B860 std::vector<CEngineTextureDecal>::operator= (STLport vector assignment, the element
-// carries its own vector of 16-byte blend descriptions).
+// Links the row's object: std::vector<CEngineTextureDecal>::operator=. The three ways of STLport: more elements than the block holds (new block, _M_clear), no more
+// than there are now (assign, destroy the rest), room for the rest (assign, copy the rest behind). The range
+// destruction 0x00709940 and _M_clear 0x0070B1C0 are bound here.
 #include <cstdio>
-#include <cstdlib>
 #include <cstring>
-#include <new>
-
-static int g_Blocks = 0;
-
-class CCompositeBlendDesc { public: int a, b, c, d; };
-
-struct BlendVec {
-    CCompositeBlendDesc* s;
-    CCompositeBlendDesc* f;
-    CCompositeBlendDesc* e;
-    BlendVec() : s(0), f(0), e(0) { }
-    BlendVec(const BlendVec& o) : s(0), f(0), e(0) { assign(o); }
-    BlendVec& operator=(const BlendVec& o) { if (&o != this) assign(o); return *this; }
-    ~BlendVec() { release(); }
-    unsigned int size() const { return (unsigned int)(f - s); }
-    void release() { if (s) { std::free(s); --g_Blocks; } s = f = e = 0; }
-    void assign(const BlendVec& o)
-    {
-        release();
-        unsigned int n = o.size();
-        if (n) {
-            s = (CCompositeBlendDesc*)std::malloc(n * sizeof(CCompositeBlendDesc));
-            ++g_Blocks;
-            std::memcpy(s, o.s, n * sizeof(CCompositeBlendDesc));
-        }
-        f = e = s + n;
-    }
-    void push(int v)
-    {
-        unsigned int n = size();
-        CCompositeBlendDesc* ns = (CCompositeBlendDesc*)std::malloc((n + 1) * sizeof(CCompositeBlendDesc));
-        ++g_Blocks;
-        if (n) std::memcpy(ns, s, n * sizeof(CCompositeBlendDesc));
-        ns[n].a = v; ns[n].b = v + 1; ns[n].c = v + 2; ns[n].d = v + 3;
-        release();
-        s = ns; f = e = ns + n + 1;
-    }
-};
-
-class CEngineTextureDecal { public:
-    int      OriginalTextureIndex;
-    int      DecalID;
-    BlendVec OverlaidBlends;
-};
-
-struct Vec {
-    CEngineTextureDecal* m_start;
-    CEngineTextureDecal* m_finish;
-    CEngineTextureDecal* m_end;
-    unsigned int size() const { return (unsigned int)(m_finish - m_start); }
-    unsigned int capacity() const { return (unsigned int)(m_end - m_start); }
-    static CEngineTextureDecal* ucopy(const CEngineTextureDecal* f, const CEngineTextureDecal* l, CEngineTextureDecal* r)
-    {
-        for (; f != l; ++f, ++r) new (r) CEngineTextureDecal(*f);
-        return r;
-    }
-    static CEngineTextureDecal* acopy(const CEngineTextureDecal* f, const CEngineTextureDecal* l, CEngineTextureDecal* r)
-    {
-        for (int n = (int)(l - f); n > 0; --n, ++f, ++r) *r = *f;
-        return r;
-    }
-    static void destroy(CEngineTextureDecal* f, CEngineTextureDecal* l) { for (; f != l; ++f) f->~CEngineTextureDecal(); }
-    void clear() { destroy(m_start, m_finish); if (m_start) std::free(m_start); }
-    Vec& assign(const Vec& x)
-    {
-        if (&x != this) {
-            const unsigned int xlen = x.size();
-            if (xlen > capacity()) {
-                CEngineTextureDecal* tmp = xlen != 0 ? (CEngineTextureDecal*)std::malloc(xlen * sizeof(CEngineTextureDecal)) : 0;
-                ucopy(x.m_start, x.m_finish, tmp);
-                clear();
-                m_start = tmp;
-                m_end = m_start + xlen;
-            } else if (size() >= xlen) {
-                CEngineTextureDecal* i = acopy(x.m_start, x.m_finish, m_start);
-                destroy(i, m_finish);
-            } else {
-                acopy(x.m_start, x.m_start + size(), m_start);
-                ucopy(x.m_start + size(), x.m_finish, m_finish);
-            }
-            m_finish = m_start + xlen;
-        }
-        return *this;
-    }
-};
-
-static void make(Vec& v, unsigned int cap, unsigned int n, int base)
+#include <cstdlib>
+static int g_bad = 0;
+#define CHECK(c) do { if (!(c)) { ++g_bad; std::printf("line %d: %s\n", __LINE__, #c); } } while (0)
+// malloc and free of this program: every block is written down, a wrong free is counted
+struct Block { char* at; size_t size; bool live; };
+static Block g_blocks[4096]; static int g_count = 0, g_wrong = 0; static double g_room[65536]; static size_t g_used = 0;
+extern "C" void* __cdecl malloc(size_t size)
 {
-    v.m_start = (CEngineTextureDecal*)std::malloc(cap * sizeof(CEngineTextureDecal));
-    v.m_finish = v.m_start;
-    v.m_end = v.m_start + cap;
-    for (unsigned int i = 0; i < n; ++i, ++v.m_finish) {
-        new (v.m_finish) CEngineTextureDecal();
-        v.m_finish->OriginalTextureIndex = base + (int)i;
-        v.m_finish->DecalID = base + 50 + (int)i;
-        for (unsigned int k = 0; k <= i; ++k) v.m_finish->OverlaidBlends.push(base * 10 + (int)k);
-    }
+    char* at = (char*)g_room + g_used; g_used += (size + 31) & ~15u; std::memset(at, 0xCD, size);
+    Block b = { at, size, true }; g_blocks[g_count++] = b; return at;
 }
-
+extern "C" void __cdecl free(void* p)
+{
+    int i; for (i = 0; i < g_count; ++i) if (g_blocks[i].at == p && g_blocks[i].live) { g_blocks[i].live = false; return; }
+    ++g_wrong;
+}
+static int Live() { int i, n = 0; for (i = 0; i < g_count; ++i) n += g_blocks[i].live; return n; }
+static bool IsBlock(const void* p, size_t size) { int i; for (i = 0; i < g_count; ++i) if (g_blocks[i].at == p && g_blocks[i].live) return g_blocks[i].size == size; return false; }
+struct Desc { unsigned long w[4]; };
+struct Vec { char *first, *last, *end; };
+struct Elem { long Texture, Id; Vec Blends; };
+static int g_descs = 0;
+extern "C" Desc* __fastcall DescCopy(Desc* self, int, const Desc* other) { ++g_descs; *self = *other; return self; }   // 0x005BAA49
+static void Make(Elem& e, unsigned long seed, int blends)
+{
+    int i; e.Texture = seed; e.Id = seed + 1; e.Blends.first = e.Blends.last = e.Blends.end = 0;
+    if (blends) { e.Blends.first = (char*)malloc(blends * 16); e.Blends.last = e.Blends.end = e.Blends.first + blends * 16; }
+    for (i = 0; i < blends * 4; ++i) ((unsigned long*)e.Blends.first)[i] = seed * 100 + i;
+}
+static bool Is(const Elem& e, unsigned long seed, int blends)        // the values of Make in a block of their own size
+{
+    int i; if (e.Texture != (long)seed || e.Id != (long)seed + 1) return false;
+    if (e.Blends.last != e.Blends.first + blends * 16 || e.Blends.end != e.Blends.last) return false;
+    if (blends ? !IsBlock(e.Blends.first, blends * 16) : e.Blends.first != 0) return false;
+    for (i = 0; i < blends * 4; ++i) if (((unsigned long*)e.Blends.first)[i] != seed * 100 + i) return false;
+    return true;
+}
+static bool Has(const Elem& e, unsigned long seed, int blends)       // the same values, room behind them allowed
+{
+    int i; if (e.Texture != (long)seed || e.Id != (long)seed + 1 || e.Blends.last != e.Blends.first + blends * 16 || e.Blends.end < e.Blends.last) return false;
+    for (i = 0; i < blends * 4; ++i) if (((unsigned long*)e.Blends.first)[i] != seed * 100 + i) return false;
+    return true;
+}
+extern "C" Vec* __fastcall Row(Vec* self, int, const Vec* other);                        // the row's function
+#pragma comment(linker, "/alternatename:@Row@12=??4?$vector@VCEngineTextureDecal@@V?$allocator@VCEngineTextureDecal@@@std@@@std@@QAEAAV01@ABV01@@Z")
+#pragma comment(linker, "/alternatename:??0CCompositeBlendDesc@@QAE@ABV0@@Z=@DescCopy@12")
+#pragma comment(linker, "/alternatename:?_M_clear@?$vector@VCEngineTextureDecal@@V?$allocator@VCEngineTextureDecal@@@std@@@std@@IAEXXZ=@Clear@8")
+static int g_destroys = 0, g_clears = 0; static const void *g_first, *g_last;
+class CEngineTextureDecal;
+namespace std { template <class I> void __fastcall _Destroy(I first, I last); }
+template <> void __fastcall std::_Destroy(CEngineTextureDecal* first, CEngineTextureDecal* last) { ++g_destroys; g_first = first; g_last = last; }
+extern "C" void __fastcall Clear(Vec* self, int) { ++g_clears; g_first = self->first; g_last = self->last; }
 int main()
 {
-    int ok = 1;
-    Vec a, b, c, d;
-    make(a, 3, 3, 10);                                      // blends per element: 1, 2, 3
-    make(b, 1, 1, 40);
-    b.assign(a);                                            // grow: reallocate to exactly 3
-    if (b.size() != 3 || b.capacity() != 3 || b.m_start[2].DecalID != 62 || b.m_start[2].OverlaidBlends.size() != 3 ||
-        b.m_start[2].OverlaidBlends.s[2].d != 105)
-        ok = 0;
-    make(c, 4, 4, 20);
-    c.assign(a);                                            // shrink in place: 3 assigned, 1 destroyed
-    if (c.size() != 3 || c.capacity() != 4 || c.m_start[0].OriginalTextureIndex != 10 ||
-        c.m_start[1].OverlaidBlends.size() != 2 || c.m_start[1].OverlaidBlends.s[1].a != 101)
-        ok = 0;
-    make(d, 5, 1, 30);
-    d.assign(a);                                            // partial: 1 assigned, 2 copy-constructed
-    if (d.size() != 3 || d.capacity() != 5 || d.m_start[0].OverlaidBlends.size() != 1 ||
-        d.m_start[0].OverlaidBlends.s[0].b != 101 || d.m_start[2].DecalID != 62)
-        ok = 0;
-    if (g_Blocks != 4 * 3) ok = 0;                          // each of a, b, c, d holds 3 blend blocks
-    a.clear(); b.clear(); c.clear(); d.clear();
-    if (g_Blocks != 0) ok = 0;
-    if (!ok) { std::printf("0077b860_TEST FAIL\n"); return 1; }
+    static const int from[4] = { 2, 0, 1, 3 }, to[4] = { 1, 2, 0, 4 }; Elem source[4]; Vec x; int size, room, n, i;
+    for (i = 0; i < 4; ++i) Make(source[i], 10 * (i + 1), from[i]);
+    for (n = 0; n <= 4; ++n) for (size = 0; size <= 4; ++size) for (room = size; room <= 5; ++room) {
+        Vec v; Elem* old = room ? (Elem*)malloc(room * sizeof(Elem)) : 0; Elem* e; int live;
+        for (i = 0; i < size; ++i) Make(old[i], 500 + 10 * i, to[i]);
+        v.first = (char*)old; v.last = (char*)(old + size); v.end = (char*)(old + room);
+        x.first = (char*)source; x.last = (char*)(source + n); x.end = x.last;
+        g_destroys = g_clears = 0; g_first = g_last = 0; live = Live();
+        CHECK(Row(&v, 0, &x) == &v);
+        e = (Elem*)v.first; CHECK(v.last == (char*)(e + n) && g_wrong == 0);
+        for (i = 0; i < n; ++i) { CHECK(Has(e[i], 10 * (i + 1), from[i])); CHECK(from[i] == 0 || e[i].Blends.first != source[i].Blends.first); }
+        if (n > room) { CHECK(e != old && IsBlock(e, n * sizeof(Elem)) && v.end == v.last); CHECK(g_clears == 1 && g_first == old && g_last == old + size && g_destroys == 0); for (i = 0; i < n; ++i) CHECK(Is(e[i], 10 * (i + 1), from[i])); }
+        else if (size >= n) { CHECK(e == old && v.end == (char*)(old + room)); CHECK(g_clears == 0 && g_destroys == 1 && g_first == old + n && g_last == old + size); }
+        else { CHECK(e == old && v.end == (char*)(old + room)); CHECK(g_clears == 0 && g_destroys == 0); for (i = size; i < n; ++i) CHECK(Is(e[i], 10 * (i + 1), from[i])); }
+        { int was = g_count, descs = g_descs; Row(&v, 0, &v); CHECK(v.first == (char*)e && v.last == (char*)(e + n) && g_count == was && g_descs == descs); }          // itself: nothing
+    }
+    for (i = 0; i < 4; ++i) CHECK(Is(source[i], 10 * (i + 1), from[i]));
+    if (g_bad) { std::printf("FAIL\n"); return 1; }
     std::printf("0077b860_TEST PASS\n");
     return 0;
 }

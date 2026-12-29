@@ -47,6 +47,9 @@
 //   `cmp eax,edi`); `&GetCreature() == deed->PTarget.Get()` gives `cmp edi,eax`. The two conditional CDefPointer temporaries share the
 //   flag word [ebp-4] (bits 1 and 2), each released before its bool is tested. The box is C2DBoxI(GetPos().ToC2DCoordI(), range)
 //   (Ego_r.pdb ?ToC2DCoordI@C3DVector@@QBE?AVC2DCoordI@@XZ, inline: the two __ftol2 calls at 0x00960AE0 / 0x00960AEB).
+#define FABLE_RETAIL_TRESPASSER_CREATURE_POINTER_OWNER_PASS32   // ??_G 0x004D6931 is size code
+#define FABLE_RETAIL_CTHINGSEARCHTOOLS_BESTROUGH_THISEND   // 0x00961080 reads the loop end from the member
+#define FABLE_RETAIL_CTHINGSEARCHTOOLS_ROUGHAREA_CELL_BYTEOFFSET   // 0x00961080, the switches of its home row's family 0x007F7340
 #define FABLE_RETAIL_CAISTATEGROUP_DEEDREACTIONROOT
 #define FABLE_RETAIL_CAISTATEGROUPBASE
 #define FABLE_RETAIL_CAISTATEGROUPBASE_MEMBERS

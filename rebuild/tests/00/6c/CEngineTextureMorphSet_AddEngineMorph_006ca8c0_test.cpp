@@ -1,84 +1,60 @@
-// Behaviour test for 0x006CA8C0 CEngineTextureMorphSet::AddEngineMorph: the row's defines, includes and body verbatim, on a set image whose
-// Morphs vector is set up by hand. In-place arm: with spare capacity (the buffer pre-filled with 0xAB garbage) each call constructs
-// {original_texture, 0, empty Blends} at the old finish, advances finish by one record, keeps the buffer, and returns that record
-// (= &back()). Overflow arm: exactly at finish == end_of_storage the vector grows (old size + max(old size, 1)), the old records are
-// copied (their Blends deep-copied) and the new one appended last. An empty vector grows to one record.
-#include <stdio.h>
-#include <string.h>
-#include <stdlib.h>
-#define protected public   // test access to the vector words and the protected member only
-#define private public
-#define FABLE_RETAIL_CARRAY_PUSHBACK
-#define FABLE_STLP_OUTOFLINE_UNINIT_COPY
-#define FABLE_STLP_OUTOFLINE_UNINIT_FILL_N
-#define FABLE_RETAIL_CENGINETEXTUREMORPH_CTORS
-#define FABLE_RETAIL_CENGINETEXTUREMORPHSET
-#define FABLE_RETAIL_CENGINETEXTUREMORPHSET_ADDENGINEMORPH
-#include "engine/CEngineTextureMorph.h"
-
-// Test-only stand-in for the out-of-line CCompositeBlendDesc copy constructor (retail 0x006CABA0; the shared header declares it).
-CCompositeBlendDesc::CCompositeBlendDesc(const CCompositeBlendDesc& o)
-    : TextureIndex(o.TextureIndex), BlendType(o.BlendType), DiffuseColour(o.DiffuseColour), SpecularColour(o.SpecularColour) { }
-
-CEngineTextureMorph* CEngineTextureMorphSet::AddEngineMorph(long original_texture)
+// Links the row's object: CEngineTextureMorphSet::AddEngineMorph. A morph with the given texture, id 0 and no blends goes behind the last one; its address is returned.
+// The block grows to twice its size when it is full.
+#include <cstdio>
+#include <cstring>
+#include <cstdlib>
+static int g_bad = 0;
+#define CHECK(c) do { if (!(c)) { ++g_bad; std::printf("line %d: %s\n", __LINE__, #c); } } while (0)
+// malloc and free of this program: every block is written down, a wrong free is counted
+struct Block { char* at; size_t size; bool live; };
+static Block g_blocks[4096]; static int g_count = 0, g_wrong = 0; static double g_room[65536]; static size_t g_used = 0;
+extern "C" void* __cdecl malloc(size_t size)
 {
-    Morphs.push_back(CEngineTextureMorph(original_texture, 0));
-    return &Morphs.back();
+    char* at = (char*)g_room + g_used; g_used += (size + 31) & ~15u; std::memset(at, 0xCD, size);
+    Block b = { at, size, true }; g_blocks[g_count++] = b; return at;
 }
-
-
-static int g_fail = 0;
-static void check(int ok, const char* what) { if (!ok) { printf("FAIL %s\n", what); g_fail = 1; } }
-static double g_set[2];   // 12-byte CEngineTextureMorphSet image, never destroyed (its ~vector is out of line)
-static int Fresh(const CEngineTextureMorph* m, long index)
+extern "C" void __cdecl free(void* p)
 {
-    return m->OriginalTextureIndex == index && m->MorphID == 0 && m->Blends._M_start == 0 && m->Blends._M_finish == 0
-        && m->Blends._M_end_of_storage._M_data == 0;
+    int i; for (i = 0; i < g_count; ++i) if (g_blocks[i].at == p && g_blocks[i].live) { g_blocks[i].live = false; return; }
+    ++g_wrong;
 }
+static int Live() { int i, n = 0; for (i = 0; i < g_count; ++i) n += g_blocks[i].live; return n; }
+static bool IsBlock(const void* p, size_t size) { int i; for (i = 0; i < g_count; ++i) if (g_blocks[i].at == p && g_blocks[i].live) return g_blocks[i].size == size; return false; }
+struct Desc { unsigned long w[4]; };
+struct Vec { char *first, *last, *end; };
+struct Elem { long Texture, Id; Vec Blends; };
+static int g_descs = 0;
+extern "C" Desc* __fastcall DescCopy(Desc* self, int, const Desc* other) { ++g_descs; *self = *other; return self; }   // 0x005BAA49
+static void Make(Elem& e, unsigned long seed, int blends)
+{
+    int i; e.Texture = seed; e.Id = seed + 1; e.Blends.first = e.Blends.last = e.Blends.end = 0;
+    if (blends) { e.Blends.first = (char*)malloc(blends * 16); e.Blends.last = e.Blends.end = e.Blends.first + blends * 16; }
+    for (i = 0; i < blends * 4; ++i) ((unsigned long*)e.Blends.first)[i] = seed * 100 + i;
+}
+static bool Is(const Elem& e, unsigned long seed, int blends)        // the values of Make in a block of their own size
+{
+    int i; if (e.Texture != (long)seed || e.Id != (long)seed + 1) return false;
+    if (e.Blends.last != e.Blends.first + blends * 16 || e.Blends.end != e.Blends.last) return false;
+    if (blends ? !IsBlock(e.Blends.first, blends * 16) : e.Blends.first != 0) return false;
+    for (i = 0; i < blends * 4; ++i) if (((unsigned long*)e.Blends.first)[i] != seed * 100 + i) return false;
+    return true;
+}
+extern "C" Elem* __fastcall Row(Vec* self, int, long texture);                        // the row's function
+#pragma comment(linker, "/alternatename:@Row@12=?AddEngineMorph@CEngineTextureMorphSet@@IAEPAVCEngineTextureMorph@@J@Z")
+#pragma comment(linker, "/alternatename:??0CCompositeBlendDesc@@QAE@ABV0@@Z=@DescCopy@12")
 int main()
 {
-    memset(g_set, 0, sizeof(g_set));
-    CEngineTextureMorphSet* set = reinterpret_cast<CEngineTextureMorphSet*>(g_set);
-    std::vector<CEngineTextureMorph>& v = set->Morphs;
-
-    // Empty vector: overflow to one record.
-    CEngineTextureMorph* r = set->AddEngineMorph(7);
-    check(v._M_start != 0 && v.size() == 1 && r == v._M_start && r == &v.back(), "empty -> one record, &back()");
-    check(Fresh(r, 7), "empty: record {7, 0, no blends}");
-    check(v._M_end_of_storage._M_data == v._M_start + 1, "empty: capacity 1");
-
-    // In-place arm on a hand-made buffer of 3 garbage records.
-    CEngineTextureMorph* buf = (CEngineTextureMorph*)malloc(3 * sizeof(CEngineTextureMorph));
-    memset(buf, 0xAB, 3 * sizeof(CEngineTextureMorph));
-    v._M_start = buf; v._M_finish = buf; v._M_end_of_storage._M_data = buf + 3;
-    r = set->AddEngineMorph(-5);
-    check(r == buf && v._M_finish == buf + 1 && v._M_start == buf && v._M_end_of_storage._M_data == buf + 3, "in place 1: no growth");
-    check(Fresh(r, -5), "in place 1: record {-5, 0, no blends}");
-    // Give the first record real blends and a morph id so the overflow copy is visible.
-    r->MorphID = 3;
-    CCompositeBlendDesc* blends = (CCompositeBlendDesc*)malloc(2 * sizeof(CCompositeBlendDesc));
-    memset(blends, 0, 2 * sizeof(CCompositeBlendDesc));
-    blends[0].TextureIndex = 11; blends[1].TextureIndex = 22;
-    r->Blends._M_start = blends; r->Blends._M_finish = blends + 2; r->Blends._M_end_of_storage._M_data = blends + 2;
-    r = set->AddEngineMorph(100);
-    check(r == buf + 1 && v._M_finish == buf + 2 && Fresh(r, 100), "in place 2");
-    r = set->AddEngineMorph(200);
-    check(r == buf + 2 && v._M_finish == buf + 3 && v._M_start == buf && Fresh(r, 200), "in place 3: fills the last slot");
-
-    // Exactly at finish == end_of_storage: overflow to 3 + 3 = 6 records.
-    r = set->AddEngineMorph(300);
-    check(v._M_start != buf && v.size() == 4 && v._M_end_of_storage._M_data == v._M_start + 6, "boundary: grows to 6");
-    check(r == v._M_start + 3 && r == &v.back() && Fresh(r, 300), "boundary: new record last, {300, 0, no blends}");
-    CEngineTextureMorph* s = v._M_start;
-    check(s[0].OriginalTextureIndex == -5 && s[0].MorphID == 3 && s[0].Blends.size() == 2
-          && s[0].Blends._M_start != blends && s[0].Blends._M_start[0].TextureIndex == 11 && s[0].Blends._M_start[1].TextureIndex == 22,
-          "boundary: old record copied with its blends");
-    check(Fresh(&s[1], 100) && Fresh(&s[2], 200), "boundary: other old records copied");
-
-    // Back to the in-place arm after growth.
-    r = set->AddEngineMorph(400);
-    check(r == s + 4 && v._M_start == s && v.size() == 5 && Fresh(r, 400), "after growth: in place again");
-
-    if (!g_fail) printf("006ca8c0_TEST PASS\n");
-    return g_fail;
+    int i, before; Vec v = { 0, 0, 0 }; Elem* e; const int rooms[5] = { 1, 2, 4, 4, 8 };
+    before = Live();
+    for (i = 0; i < 5; ++i) {
+        int j; Elem* made = Row(&v, 0, 70 + i); e = (Elem*)v.first;
+        CHECK(IsBlock(e, rooms[i] * sizeof(Elem))); CHECK(v.last == (char*)(e + i + 1) && v.end == (char*)(e + rooms[i])); CHECK(made == e + i);
+        CHECK(made->Texture == 70 + i && made->Id == 0 && made->Blends.first == 0 && made->Blends.last == 0 && made->Blends.end == 0);
+        Make(e[i], 10 * (i + 1), 2);                                 // as a caller that adds blends
+        for (j = 0; j <= i; ++j) CHECK(Is(e[j], 10 * (j + 1), 2));
+        CHECK(Live() == before + 2 + i); CHECK(g_wrong == 0);
+    }
+    if (g_bad) { std::printf("FAIL\n"); return 1; }
+    std::printf("006ca8c0_TEST PASS\n");
+    return 0;
 }

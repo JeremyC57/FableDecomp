@@ -17,4 +17,10 @@
 #include "engine/EDamageAttribute.h"
 #include "engine/CHeroStatIncreaseData.h"
 
+namespace std {
+// _M_erase 0x004E6E43 of the outer map is called in Fable.exe and compiled in another unit: declared only.
+typedef pair<const EDamageAttribute, CHeroStatIncreaseData> CStatIncreasePerHitTypeValue;
+template<> void _Rb_tree<EDamageAttribute, CStatIncreasePerHitTypeValue, _Select1st<CStatIncreasePerHitTypeValue>, less<EDamageAttribute>, allocator<CStatIncreasePerHitTypeValue> >::_M_erase(_Rb_tree_node<CStatIncreasePerHitTypeValue>* x);
+}
+
 template void std::map<EDamageAttribute, CHeroStatIncreaseData, std::less<EDamageAttribute>, std::allocator<std::pair<const EDamageAttribute, CHeroStatIncreaseData> > >::clear();

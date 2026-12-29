@@ -1,303 +1,135 @@
-// Behaviour test for CTCWife::CheckAppearanceChanges (0x006D1250): a standalone copy of the row's logic over small models of the hero's
-// TCs (attachable appearance modifiers -> clothing / hair def-index lists, morph -> tattoo things, stats -> fatness), the definition
-// manager (def index -> object def -> appearance-modifier sub-def), the wife's FrameNoticedChangeInAppearance[16], her three
-// appearance bools (categories 13..15) and ThingsSeenThePlayerWear (a set of def indices). CWorld::GetFrame counts up, so every
-// stamped frame also proves the ORDER of the notices. Each scenario is checked against hand-computed results, then every mutant
-// (one changed decision of the row) must be caught by at least one scenario.
+// Links the row's object: CTCWife::CheckAppearanceChanges. Clothing, hair and tattoos never seen before (the set at +0x98) are noticed: the frame goes to
+// FrameNoticedChangeInAppearance (+0xA4) of the suit part, of 8 / 7 / 6 by the area flags of the hair, or of 9 for a tattoo that no clothing covers; 13 .. 15 are
+// the three states (+0xE9 .. +0xEB), 10 / 11 fatter and thinner. The engine is bound here; the test compares with a plain model.
 #include <cstdio>
-
-static int g_mutant = 0;
-static long g_frame = 1000;
-static long GetFrame() { return g_frame++; }
-
-class CAppearanceModifierDef { public: long CoversBodyAreaFlags; long SuitPart; };
-class CThingObjectDef { public: long Index; bool HasModifier; CAppearanceModifierDef Modifier; };
-struct CTattooThing { long CoversBodyAreaFlags; long GlobalIndex; };   // tattoo sub-def flags + GetDefGlobalIndexFromName(name)
-
-static CThingObjectDef g_defs[16];
-static int g_def_count = 0;
-static bool GetDef(long index, const CThingObjectDef** out)
+#include <cstring>
+#include <cstdlib>
+static int g_bad = 0;
+#define CHECK(c) do { if (!(c)) { ++g_bad; std::printf("line %d: %s\n", __LINE__, #c); } } while (0)
+// malloc and free of this program: every block is written down, a wrong free is counted
+struct Block { char* at; size_t size; bool live; };
+static Block g_blocks[4096]; static int g_count = 0, g_wrong = 0; static double g_room[65536]; static size_t g_used = 0;
+extern "C" void* __cdecl malloc(size_t size)
 {
-    for (int i = 0; i < g_def_count; ++i)
-        if (g_defs[i].Index == index) { *out = &g_defs[i]; return true; }
-    return false;
+    char* at = (char*)g_room + g_used; g_used += (size + 31) & ~15u; std::memset(at, 0xCD, size);
+    Block b = { at, size, true }; g_blocks[g_count++] = b; return at;
 }
-static bool GetSubDef(const CThingObjectDef* def, const CAppearanceModifierDef** out)
+extern "C" void __cdecl free(void* p)
 {
-    if (!def->HasModifier) return false;
-    *out = &def->Modifier;
-    return true;
+    int i; for (i = 0; i < g_count; ++i) if (g_blocks[i].at == p && g_blocks[i].live) { g_blocks[i].live = false; return; }
+    ++g_wrong;
 }
-
-struct CLongList { long Items[8]; int Count; };
-struct CModifiers { CLongList Clothing; CLongList Hair; };
-struct CMorph { CTattooThing Tattoos[8]; int Count; };
-struct CStats { float Fatness; };
-struct CHero { CModifiers* Modifiers; CMorph* Morph; CStats* Stats; };
-
-struct CLongSet {
-    long Items[32]; int Count;
-    bool Contains(long v) const { for (int i = 0; i < Count; ++i) if (Items[i] == v) return true; return false; }
-    void Insert(long v) { if (!Contains(v)) Items[Count++] = v; }
-};
-
-struct CWife {
-    float FatnessChangeThresholdForComment;    // PHeroMarriageDef->FatnessChangeThresholdForComment
-    CLongSet ThingsSeenThePlayerWear;
-    long FrameNoticedChangeInAppearance[16];
-    float LastFatnessChangePoint;
-    bool BooleanHusbandAppearances[4];
-    bool& AppearanceBool(long category) { return BooleanHusbandAppearances[category - 12]; }
-    void CheckAppearanceChanges(CHero& hero);
-};
-
-static float FloatAbs(float f) { return f < 0.0f ? -f : f; }
-
-void CWife::CheckAppearanceChanges(CHero& hero)
+static int Live() { int i, n = 0; for (i = 0; i < g_count; ++i) n += g_blocks[i].live; return n; }
+static bool IsBlock(const void* p, size_t size) { int i; for (i = 0; i < g_count; ++i) if (g_blocks[i].at == p && g_blocks[i].live) return g_blocks[i].size == size; return false; }
+template <class T> static T& At(void* base, int offset) { return *(T*)((char*)base + offset); }
+struct Def { void** Table; long References; long Fill[5]; void* Manager; long Rest[16]; };       // a definition: table, count, +0x1C the definition manager
+static long g_deletes = 0; static const void* g_deletedDef = 0;
+static int __fastcall WrongSlot(void*, int) { CHECK(!"slot"); return 0; }
+static void __fastcall DeleteDef(Def* self, int) { CHECK(self->References == 0); ++g_deletes; g_deletedDef = self; }
+static int g_strings = 0, g_stringsGone = 0; static const char* g_text;
+extern "C" const char** __fastcall StringMake(const char** self, int, const char* text, long size) { CHECK(size == -1); ++g_strings; g_text = text; *self = text; return self; }
+extern "C" void __fastcall StringGone(const char** self, int) { ++g_stringsGone; *self = 0; }
+static long g_ifaces[8][2]; static int g_ifaceCount;
+static void Interface(unsigned char* thing, long (*map)[2], int n, const long* types, void* const* components)      // the interface map (+0x44) of a thing and its bits (+0x20)
 {
-    long covered_areas = 0;
-    bool hair_visible = true;
-    if (hero.Modifiers) {
-        CLongList& clothing = hero.Modifiers->Clothing;
-        for (int it = 0; it < clothing.Count; ++it) {
-            long def_index = clothing.Items[it];
-            const CThingObjectDef* object_def;
-            const CAppearanceModifierDef* modifier;
-            if (GetDef(def_index, &object_def)) {
-                if (GetSubDef(object_def, &modifier)) {
-                    long covers = modifier->CoversBodyAreaFlags;
-                    covered_areas |= covers;
-                    bool unseen = !ThingsSeenThePlayerWear.Contains(def_index);
-                    if (unseen && (covers || g_mutant == 1)) {
-                        FrameNoticedChangeInAppearance[modifier->SuitPart] = GetFrame();
-                        ThingsSeenThePlayerWear.Insert(def_index);
-                    }
-                }
-            }
-        }
-        CLongList& hair = hero.Modifiers->Hair;
-        for (int it = 0; it < hair.Count; ++it) {
-            long def_index = hair.Items[it];
-            const CThingObjectDef* object_def;
-            const CAppearanceModifierDef* modifier;
-            if (GetDef(def_index, &object_def)) {
-                if (GetSubDef(object_def, &modifier)) {
-                    if (hair_visible && (modifier->CoversBodyAreaFlags & 0x10))
-                        hair_visible = false;
-                    bool unseen = !ThingsSeenThePlayerWear.Contains(def_index);
-                    long new_areas = g_mutant == 5 ? (modifier->CoversBodyAreaFlags & covered_areas) : (modifier->CoversBodyAreaFlags & ~covered_areas);
-                    if (unseen && new_areas) {
-                        long category;
-                        if (g_mutant == 2)
-                            category = (modifier->CoversBodyAreaFlags & 0x80) ? 7 : ((modifier->CoversBodyAreaFlags & 0x100) ? 8 : 6);
-                        else
-                            category = (modifier->CoversBodyAreaFlags & 0x100) ? 8 : ((modifier->CoversBodyAreaFlags & 0x80) ? 7 : 6);
-                        FrameNoticedChangeInAppearance[category] = GetFrame();
-                        ThingsSeenThePlayerWear.Insert(def_index);
-                    }
-                }
-            }
-        }
-        if (AppearanceBool(14) != ((covered_areas & 0xe) == 0)) {
-            if (!AppearanceBool(14)) {
-                AppearanceBool(14) = true;
-                FrameNoticedChangeInAppearance[14] = GetFrame();
-            } else {
-                AppearanceBool(14) = false;
-                FrameNoticedChangeInAppearance[14] = 0;
-            }
-        }
-        if (AppearanceBool(15) != ((covered_areas & 8) == 0)) {
-            if (!AppearanceBool(15)) {
-                AppearanceBool(15) = true;
-                FrameNoticedChangeInAppearance[15] = GetFrame();
-            } else {
-                AppearanceBool(15) = false;
-                FrameNoticedChangeInAppearance[15] = 0;
-            }
-        }
-        if (AppearanceBool(14) && g_mutant != 6)
-            FrameNoticedChangeInAppearance[15] = 0;
-    }
-    if (!AppearanceBool(13) && hair_visible) {
-        AppearanceBool(13) = true;
-        FrameNoticedChangeInAppearance[13] = GetFrame();
-    } else if (AppearanceBool(13) && !hair_visible) {
-        AppearanceBool(13) = hair_visible;
-        FrameNoticedChangeInAppearance[13] = 0;
-    }
-    if (hero.Morph) {
-        for (int i = 0; i < hero.Morph->Count; ++i) {
-            const CTattooThing& tattoo = hero.Morph->Tattoos[i];
-            bool uncovered = !(tattoo.CoversBodyAreaFlags & covered_areas);
-            if (g_mutant == 3) uncovered = !uncovered;
-            if (uncovered) {
-                long def_index = tattoo.GlobalIndex;
-                if (def_index > 0 || (g_mutant == 7 && def_index == 0)) {
-                    if (!ThingsSeenThePlayerWear.Contains(def_index)) {
-                        FrameNoticedChangeInAppearance[9] = GetFrame();
-                        ThingsSeenThePlayerWear.Insert(def_index);
-                    }
-                }
-            }
-        }
-    }
-    if (hero.Stats) {
-        float change = hero.Stats->Fatness - LastFatnessChangePoint;
-        if (FloatAbs(change) > FatnessChangeThresholdForComment) {
-            if (g_mutant != 8)
-                LastFatnessChangePoint = hero.Stats->Fatness;
-            long noticed = change > 0.0f ? 10 : 11;
-            long cleared = change > 0.0f ? 11 : 10;
-            if (g_mutant == 4) { long t = noticed; noticed = cleared; cleared = t; }
-            FrameNoticedChangeInAppearance[noticed] = GetFrame();
-            FrameNoticedChangeInAppearance[cleared] = 0;
-        }
-    }
+    int i; std::memset(thing + 0x20, 0, 0x24); At<void*>(thing, 0x44) = map; At<void*>(thing, 0x48) = map + n;
+    for (i = 0; i < n; ++i) { map[i][0] = types[i]; map[i][1] = (long)components[i]; thing[0x20 + types[i] / 8] |= 1 << (types[i] % 8); }
 }
-
-static void AddDef(long index, bool has_modifier, long covers, long suit_part)
+struct Node { long Colour; Node *Up, *Left, *Right; long Key; };
+struct Link { Link *Next, *Previous; long Value; };
+struct Refs { Def **First, **Last, **End; };
+extern "C" void __fastcall Row(void* self, int, void* hero);                        // the row's function
+#pragma comment(linker, "/alternatename:@Row@12=?CheckAppearanceChanges@CTCWife@@AAEXAAVCThingPlayerCreature@@@Z")
+#pragma comment(linker, "/alternatename:??0CCharString@@QAE@PBDJ@Z=@StringMake@16")
+#pragma comment(linker, "/alternatename:??1CCharString@@QAE@XZ=@StringGone@8")
+#pragma comment(linker, "/alternatename:?GetString@CDefStringTable@@QBE?AVCCharString@@J@Z=@StringOf@16")
+#pragma comment(linker, "/alternatename:?GDefStringTable@@3VCDefStringTable@@A=_StringTable")
+#pragma comment(linker, "/alternatename:?GetPDefFromGlobalIndex@CDefinitionManager@@IAE?AV?$CDefPointer@VCDefClassBase@@@@J@Z=@SubDef@16")
+#pragma comment(linker, "/alternatename:?GetPDefFromGlobalIndex@CDefinitionManager@@QBE?AV?$CDefPointer@$$CBVCDefClassBase@@@@J@Z=@ItemDef@16")
+#pragma comment(linker, "/alternatename:?GetDefinitionManager@CTCBase@@IBEABVCGameDefinitionManager@@XZ=@ManagerOf@8")
+#pragma comment(linker, "/alternatename:?_Rebalance@?$_Rb_global@_N@std@@SAXPAU_Rb_tree_node_base@2@AAPAU32@@Z=@Rebalance@8")
+#pragma comment(linker, "/alternatename:?GetDefGlobalIndexFromName@CDefinitionManager@@QBEJABVCCharString@@@Z=@IndexOf@12")
+#pragma comment(linker, "/alternatename:?GetWorld@CTCBase@@IBEAAVCWorld@@XZ=@WorldOf@8")
+#pragma comment(linker, "/alternatename:?GetTattooThings@CTCHeroMorph@@QBEXAAV?$vector@V?$CDefPointer@$$CBVCThingBaseDef@@@@V?$allocator@V?$CDefPointer@$$CBVCThingBaseDef@@@@@std@@@std@@@Z=@TattoosOf@12")
+#pragma comment(linker, "/alternatename:?GetFrame@CWorld@@SIJXZ=@Frame@0")
+#pragma comment(linker, "/alternatename:?GetAppearanceModifierList@CTCHeroAttachableAppearanceModifiers@@QBEXAAV?$list@JV?$allocator@J@std@@@std@@W4EHeroAttachableAppearanceModifierType@@@Z=@ListOf@16")
+enum { WEAR = 10, TATTOOS = 6 };                                      // global indices: wearables 1 .. 10, tattoos 21 .. 26
+static Def g_items[WEAR], g_modifiers[WEAR], g_tattoos[TATTOOS], g_marks[TATTOOS]; static bool g_there[WEAR], g_isWear[WEAR]; static long g_index[WEAR + TATTOOS]; static unsigned char g_self[0x100], g_hero[0x100], g_stats[0x40]; static char g_manager, g_modifierList, g_morph;
+static long g_frame, g_lists[3][8]; static int g_counts[3]; static bool g_named[TATTOOS]; static void* g_world[6]; extern "C" { long StringTable[4]; }
+extern "C" long __fastcall Frame() { return g_frame++; }
+static long* __fastcall FindSub(Def* self, int, const char** name)
 {
-    CThingObjectDef& d = g_defs[g_def_count++];
-    d.Index = index; d.HasModifier = has_modifier; d.Modifier.CoversBodyAreaFlags = covers; d.Modifier.SuitPart = suit_part;
+    int i = self - g_items, k = self - g_tattoos; if (std::strcmp(*name, "CTattooDef") == 0) { CHECK(k >= 0 && k < TATTOOS); return g_index + WEAR + k; }
+    CHECK(i >= 0 && i < WEAR && std::strcmp(*name, "CAppearanceModifierDef") == 0); return g_isWear[i] ? g_index + i : 0;
 }
-
-static void ResetWife(CWife& w)
+static long* __fastcall NameOf(Def* self, int, long* result) { *result = 900 + (self - g_tattoos); return result; }
+extern "C" long* __fastcall StringOf(void* self, int, long* result, long name) { CHECK(self == StringTable && name >= 900 && name < 900 + TATTOOS); ++g_strings; *result = name + 1000; return result; }
+extern "C" long __fastcall IndexOf(void* self, int, const long* name) { int i = *name - 1900; CHECK(self == &g_manager && i >= 0 && i < TATTOOS && g_strings == g_stringsGone + 1); return g_named[i] ? 21 + i : 0; }
+extern "C" void* __fastcall WorldOf(void* self, int) { CHECK(self == g_self); return g_world; }
+extern "C" void* __fastcall ManagerOf(void* self, int) { CHECK(self == g_self); return &g_manager; }
+extern "C" Def** __fastcall ItemDef(void* self, int, Def** result, long index) { CHECK(self == &g_manager && index >= 1 && index <= WEAR); *result = g_there[index - 1] ? g_items + index - 1 : 0; if (*result) ++(*result)->References; return result; }
+extern "C" Def** __fastcall SubDef(void* self, int, Def** result, long index) { index -= 100; CHECK(self == (index < WEAR ? g_items + index : g_tattoos + index - WEAR)); *result = index < WEAR ? g_modifiers + index : g_marks + index - WEAR; ++(*result)->References; return result; }
+extern "C" void __fastcall ListOf(void* self, int, Link** list, long type)
 {
-    w.FatnessChangeThresholdForComment = 1.5f;
-    w.ThingsSeenThePlayerWear.Count = 0;
-    for (int i = 0; i < 16; ++i) w.FrameNoticedChangeInAppearance[i] = -1;
-    w.LastFatnessChangePoint = 10.0f;
-    for (int i = 0; i < 4; ++i) w.BooleanHusbandAppearances[i] = false;
+    int i, t = type == 2 ? 0 : 1; Link* h = *list; CHECK(self == &g_modifierList && (type == 2 || type == 0)); CHECK(IsBlock(h, 12) && h->Next == h && h->Previous == h);
+    for (i = 0; i < g_counts[t]; ++i) { Link* l = (Link*)malloc(12); l->Value = g_lists[t][i]; l->Next = h; l->Previous = h->Previous; h->Previous->Next = l; h->Previous = l; }
 }
-
-static int g_failures;
-static void Expect(bool ok, int scenario, int line)
+extern "C" void __fastcall TattoosOf(void* self, int, Refs* refs)
 {
-    if (!ok) { ++g_failures; if (g_mutant == 0) std::printf("scenario %d failed at line %d\n", scenario, line); }
+    int i, n = g_counts[2]; CHECK(self == &g_morph && refs->First == 0 && refs->Last == 0 && refs->End == 0); if (n == 0) return;
+    refs->First = (Def**)malloc(n * 4); refs->Last = refs->End = refs->First + n; for (i = 0; i < n; ++i) { refs->First[i] = g_tattoos + g_lists[2][i]; ++refs->First[i]->References; }
 }
-#define EXPECT(s, c) Expect((c), (s), __LINE__)
-
-static void Scenario1()
+extern "C" void __fastcall Rebalance(Node* node, Node** root) { node->Colour = node == *root; }      // the root black, the others red: a search tree that is not balanced
+static Node g_header; static bool g_seen[32];
+static int Read(Node* n, Node* up, long low, long high) { if (!n) return 0; CHECK(n->Up == up && n->Key > low && n->Key < high && g_seen[n->Key]); return 1 + Read(n->Left, n, low, n->Key) + Read(n->Right, n, n->Key, high); }
+static void Free(Node* n) { if (n) { Free(n->Left); Free(n->Right); free(n); } }
+static void Seed(int count)                                           // things seen before, put in as a chain to the right
 {
-    // clothing: 100 new (covers 0x0A, suit part 3), 101 already seen (0x04, part 5), 102 no def, 103 new but covers nothing,
-    // 104 def without modifier; hair: 200 new (0x190 -> category 8 ahead of 7, hides hair), 201 new (0x80 -> 7), 202 covers only already-covered
-    // areas; tattoos: covers 1 new index 300, covers 2 (covered), index 0, 300 again; fatness 10 -> 12.
-    CWife w; ResetWife(w);
-    w.ThingsSeenThePlayerWear.Insert(101);
-    w.AppearanceBool(13) = true;
-    CModifiers m;
-    m.Clothing.Count = 5; m.Clothing.Items[0] = 100; m.Clothing.Items[1] = 101; m.Clothing.Items[2] = 102; m.Clothing.Items[3] = 103; m.Clothing.Items[4] = 104;
-    m.Hair.Count = 3; m.Hair.Items[0] = 200; m.Hair.Items[1] = 201; m.Hair.Items[2] = 202;
-    CMorph morph; morph.Count = 4;
-    morph.Tattoos[0].CoversBodyAreaFlags = 1; morph.Tattoos[0].GlobalIndex = 300;
-    morph.Tattoos[1].CoversBodyAreaFlags = 2; morph.Tattoos[1].GlobalIndex = 301;
-    morph.Tattoos[2].CoversBodyAreaFlags = 0x20; morph.Tattoos[2].GlobalIndex = 0;
-    morph.Tattoos[3].CoversBodyAreaFlags = 0x40; morph.Tattoos[3].GlobalIndex = 300;
-    CStats stats; stats.Fatness = 12.0f;
-    CHero hero; hero.Modifiers = &m; hero.Morph = &morph; hero.Stats = &stats;
-    g_frame = 1000;
-    w.CheckAppearanceChanges(hero);
-    EXPECT(1, w.FrameNoticedChangeInAppearance[3] == 1000);
-    EXPECT(1, w.FrameNoticedChangeInAppearance[5] == -1);
-    EXPECT(1, w.FrameNoticedChangeInAppearance[8] == 1001);
-    EXPECT(1, w.FrameNoticedChangeInAppearance[7] == 1002);
-    EXPECT(1, w.FrameNoticedChangeInAppearance[6] == -1);
-    EXPECT(1, w.FrameNoticedChangeInAppearance[14] == -1 && !w.AppearanceBool(14));
-    EXPECT(1, w.FrameNoticedChangeInAppearance[15] == -1 && !w.AppearanceBool(15));
-    EXPECT(1, w.FrameNoticedChangeInAppearance[13] == 0 && !w.AppearanceBool(13));
-    EXPECT(1, w.FrameNoticedChangeInAppearance[9] == 1003);
-    EXPECT(1, w.FrameNoticedChangeInAppearance[10] == 1004 && w.FrameNoticedChangeInAppearance[11] == 0);
-    EXPECT(1, w.LastFatnessChangePoint == 12.0f);
-    EXPECT(1, g_frame == 1005);
-    EXPECT(1, w.ThingsSeenThePlayerWear.Count == 5);
-    EXPECT(1, w.ThingsSeenThePlayerWear.Contains(100) && w.ThingsSeenThePlayerWear.Contains(200) && w.ThingsSeenThePlayerWear.Contains(201));
-    EXPECT(1, w.ThingsSeenThePlayerWear.Contains(300) && !w.ThingsSeenThePlayerWear.Contains(301) && !w.ThingsSeenThePlayerWear.Contains(0));
-    EXPECT(1, !w.ThingsSeenThePlayerWear.Contains(103) && !w.ThingsSeenThePlayerWear.Contains(202));
+    int i, last = 0; Node* at = &g_header; g_header.Colour = 0; g_header.Up = 0; g_header.Left = g_header.Right = &g_header;
+    for (i = 1; i < 32 && count > 0; ++i) if (g_seen[i]) { Node* n = (Node*)malloc(20); n->Key = i; n->Left = n->Right = 0; n->Up = at; n->Colour = at == &g_header; if (at == &g_header) g_header.Up = g_header.Left = n; else at->Right = n; g_header.Right = at = n; ++last; }
 }
-
-static void Scenario2()
-{
-    // no modifiers TC (hair stays visible: category 13 noticed), no morph TC, fatness 10 -> 7 (thinner: 11 noticed, 10 cleared).
-    CWife w; ResetWife(w);
-    CStats stats; stats.Fatness = 7.0f;
-    CHero hero; hero.Modifiers = 0; hero.Morph = 0; hero.Stats = &stats;
-    g_frame = 2000;
-    w.CheckAppearanceChanges(hero);
-    EXPECT(2, w.AppearanceBool(13) && w.FrameNoticedChangeInAppearance[13] == 2000);
-    EXPECT(2, w.FrameNoticedChangeInAppearance[11] == 2001 && w.FrameNoticedChangeInAppearance[10] == 0);
-    EXPECT(2, w.LastFatnessChangePoint == 7.0f);
-    EXPECT(2, w.FrameNoticedChangeInAppearance[14] == -1 && w.FrameNoticedChangeInAppearance[15] == -1);
-    EXPECT(2, g_frame == 2002);
-}
-
-static void Scenario3()
-{
-    // modifiers with nothing worn: no body clothing (14) and no torso clothing (15) are noticed, then 15 is cleared because 14 is
-    // set; hair visible and already noticed; a tattoo over nothing covered with an index seen before; fatness change too small.
-    CWife w; ResetWife(w);
-    w.AppearanceBool(13) = true;
-    w.ThingsSeenThePlayerWear.Insert(400);
-    CModifiers m; m.Clothing.Count = 0; m.Hair.Count = 0;
-    CMorph morph; morph.Count = 1; morph.Tattoos[0].CoversBodyAreaFlags = 0x8; morph.Tattoos[0].GlobalIndex = 400;
-    CStats stats; stats.Fatness = 11.0f;
-    CHero hero; hero.Modifiers = &m; hero.Morph = &morph; hero.Stats = &stats;
-    g_frame = 3000;
-    w.CheckAppearanceChanges(hero);
-    EXPECT(3, w.AppearanceBool(14) && w.FrameNoticedChangeInAppearance[14] == 3000);
-    EXPECT(3, w.AppearanceBool(15) && w.FrameNoticedChangeInAppearance[15] == 0);
-    EXPECT(3, w.AppearanceBool(13) && w.FrameNoticedChangeInAppearance[13] == -1);
-    EXPECT(3, w.FrameNoticedChangeInAppearance[9] == -1);
-    EXPECT(3, w.FrameNoticedChangeInAppearance[10] == -1 && w.FrameNoticedChangeInAppearance[11] == -1 && w.LastFatnessChangePoint == 10.0f);
-    EXPECT(3, g_frame == 3002);
-}
-
-static void Scenario4()
-{
-    // body clothing worn again (0x02, no torso 0x08): 14 cleared; 15 stays set (no torso clothing) and is not cleared;
-    // a tattoo under the clothing is not noticed; a new tattoo with index 0 is ignored.
-    CWife w; ResetWife(w);
-    w.AppearanceBool(13) = true; w.AppearanceBool(14) = true; w.AppearanceBool(15) = true;
-    w.FrameNoticedChangeInAppearance[14] = 77; w.FrameNoticedChangeInAppearance[15] = 88;
-    CModifiers m; m.Clothing.Count = 1; m.Clothing.Items[0] = 110; m.Hair.Count = 0;
-    CMorph morph; morph.Count = 2;
-    morph.Tattoos[0].CoversBodyAreaFlags = 0x2; morph.Tattoos[0].GlobalIndex = 500;
-    morph.Tattoos[1].CoversBodyAreaFlags = 0x1; morph.Tattoos[1].GlobalIndex = 0;
-    CHero hero; hero.Modifiers = &m; hero.Morph = &morph; hero.Stats = 0;
-    g_frame = 4000;
-    w.CheckAppearanceChanges(hero);
-    EXPECT(4, w.FrameNoticedChangeInAppearance[2] == 4000);
-    EXPECT(4, !w.AppearanceBool(14) && w.FrameNoticedChangeInAppearance[14] == 0);
-    EXPECT(4, w.AppearanceBool(15) && w.FrameNoticedChangeInAppearance[15] == 88);
-    EXPECT(4, w.FrameNoticedChangeInAppearance[9] == -1 && !w.ThingsSeenThePlayerWear.Contains(500) && !w.ThingsSeenThePlayerWear.Contains(0));
-    EXPECT(4, g_frame == 4001);
-}
-
-static int RunAll()
-{
-    g_failures = 0;
-    Scenario1(); Scenario2(); Scenario3(); Scenario4();
-    return g_failures;
-}
-
+static unsigned long g_dice = 777; static int Dice(int n) { g_dice = g_dice * 1664525 + 1013904223; return (int)((g_dice >> 8) % n); }
 int main()
 {
-    g_def_count = 0;
-    AddDef(100, true, 0x0A, 3);
-    AddDef(101, true, 0x04, 5);
-    AddDef(103, true, 0x00, 4);
-    AddDef(104, false, 0x01, 1);
-    AddDef(110, true, 0x02, 2);
-    AddDef(200, true, 0x190, 0);
-    AddDef(201, true, 0x80, 0);
-    AddDef(202, true, 0x02, 0);
-    g_mutant = 0;
-    if (RunAll() != 0) { std::printf("006d1250_TEST FAIL\n"); return 1; }
-    for (int mutant = 1; mutant <= 8; ++mutant) {
-        g_mutant = mutant;
-        if (RunAll() == 0) { std::printf("mutant %d not caught\n006d1250_TEST FAIL\n", mutant); return 1; }
+    static const long areas[10] = { 0, 1, 2, 4, 8, 0x10, 0x80, 0x100, 0x190, 0x18 }, types[3] = { 3, 4, 0x5E }; static const float fat[7] = { 10, 11, 11.5f, 11.75f, 8.75f, 8.5f, 7 };
+    void *table[24], *parts[3]; int c, i, k, room = Live(), noticed = 0; size_t used = g_used; static long marriage[0x20], map[3][2]; for (i = 0; i < 24; ++i) table[i] = (void*)WrongSlot; table[1] = (void*)DeleteDef; table[0x38 / 4] = (void*)FindSub; table[0x28 / 4] = (void*)NameOf;
+    for (i = 0; i < WEAR + TATTOOS; ++i) g_index[i] = 100 + i; for (i = 0; i < 6; ++i) g_world[i] = 0; g_world[4] = &g_manager; g_modifierList = 1; At<float>(marriage, 0x44) = 1.5f; At<float>(marriage, 0x40) = At<float>(marriage, 0x48) = 100;
+    for (c = 0; c < 6000; ++c) {
+        long frames[17], frame, covered = 0, before; bool state[3], hair = true, has[3]; float last = 10, now = fat[Dice(7)]; int seen = 0, kept;
+        std::memset(g_self, 0x5A, sizeof(g_self)); for (i = 1; i < 32; ++i) { g_seen[i] = (i <= WEAR || (i > 20 && i <= 20 + TATTOOS)) && Dice(4) == 0; seen += g_seen[i]; } kept = g_count; Seed(seen);
+        At<void*>(g_self, 0x98) = &g_header; At<long>(g_self, 0x9C) = seen; At<void*>(g_self, 0xC) = marriage; for (i = 0; i < 16; ++i) At<long>(g_self, 0xA4 + 4 * i) = frames[i] = -1 - i; for (i = 0; i < 3; ++i) g_self[0xE9 + i] = state[i] = Dice(2) != 0; At<float>(g_self, 0xE4) = last;
+        for (i = 0; i < 3; ++i) { has[i] = Dice(5) != 0; g_counts[i] = Dice(4); for (k = 0; k < g_counts[i]; ++k) g_lists[i][k] = i == 2 ? Dice(TATTOOS) : Dice(WEAR + 1); }
+        parts[0] = &g_morph; parts[1] = g_stats; parts[2] = &g_modifierList; Interface(g_hero, map, 3, types, parts); for (i = 0; i < 3; ++i) if (!has[i]) g_hero[0x20 + types[i] / 8] &= ~(1 << types[i] % 8); std::memset(g_stats, 0x5A, sizeof(g_stats)); At<float>(g_stats, 0x38) = now;
+        for (i = 0; i < WEAR; ++i) {
+            std::memset(g_items + i, 0, sizeof(Def)); std::memset(g_modifiers + i, 0, sizeof(Def)); g_items[i].Table = g_modifiers[i].Table = table; g_items[i].References = g_modifiers[i].References = 1; g_items[i].Manager = g_items + i; g_there[i] = Dice(6) != 0; g_isWear[i] = Dice(6) != 0;
+            At<long>(g_modifiers + i, 0x40) = areas[Dice(10)]; At<long>(g_modifiers + i, 0x4C) = Dice(6);
+        }
+        for (i = 0; i < TATTOOS; ++i) { std::memset(g_tattoos + i, 0, sizeof(Def)); std::memset(g_marks + i, 0, sizeof(Def)); g_tattoos[i].Table = g_marks[i].Table = table; g_tattoos[i].References = g_marks[i].References = 1; g_tattoos[i].Manager = g_tattoos + i; At<long>(g_marks + i, 0x40) = 1 << Dice(5); g_named[i] = Dice(4) != 0; }
+        before = Live(); g_frame = 1000; g_deletes = 0; g_strings = g_stringsGone = 0;
+        Row(g_self, 0, g_hero);
+        // the model
+        frame = 1000;
+        if (has[2]) {
+            for (k = 0; k < 2; ++k) for (i = 0; i < g_counts[k]; ++i) {
+                long w = g_lists[k][i], flags; if (w == 0 || !g_there[w - 1] || !g_isWear[w - 1]) continue; flags = At<long>(g_modifiers + w - 1, 0x40);
+                if (k == 0) covered |= flags; else if (flags & 0x10) hair = false;
+                if (!g_seen[w] && (k == 0 ? flags != 0 : (flags & ~covered) != 0)) { frames[k == 0 ? At<long>(g_modifiers + w - 1, 0x4C) : flags & 0x100 ? 8 : flags & 0x80 ? 7 : 6] = frame++; g_seen[w] = true; ++seen; ++noticed; }
+            }
+            if (state[1] != ((covered & 0xE) == 0)) { state[1] = !state[1]; frames[14] = state[1] ? frame++ : 0; }
+            if (state[2] != ((covered & 8) == 0)) { state[2] = !state[2]; frames[15] = state[2] ? frame++ : 0; }
+            if (state[1]) frames[15] = 0;
+        }
+        if (state[0] != hair) { state[0] = hair; frames[13] = hair ? frame++ : 0; }
+        if (has[0]) for (i = 0; i < g_counts[2]; ++i) { long t = g_lists[2][i]; if ((At<long>(g_marks + t, 0x40) & covered) == 0 && g_named[t] && !g_seen[21 + t]) { frames[9] = frame++; g_seen[21 + t] = true; ++seen; ++noticed; } }
+        if (has[1]) { float change = now - last; if (change > 1.5f || change < -1.5f) { last = now; frames[change > 0 ? 10 : 11] = frame++; frames[change > 0 ? 11 : 10] = 0; } }
+        CHECK(std::memcmp(frames, g_self + 0xA4, 64) == 0 && g_frame == frame); CHECK(At<float>(g_self, 0xE4) == last && (g_self[0xE9] != 0) == state[0] && (g_self[0xEA] != 0) == state[1] && (g_self[0xEB] != 0) == state[2]);
+        CHECK(At<void*>(g_self, 0x98) == &g_header && At<long>(g_self, 0x9C) == seen && Read(g_header.Up, &g_header, 0, 32) == seen); for (i = 0; i < 0x100; ++i) if (i < 0x98 || i >= 0xEC || i == 0xE8) CHECK((i >= 0xC && i < 0x10) || g_self[i] == 0x5A);
+        for (i = 0; i < WEAR; ++i) CHECK(g_items[i].References == 1 && g_modifiers[i].References == 1); for (i = 0; i < TATTOOS; ++i) CHECK(g_tattoos[i].References == 1 && g_marks[i].References == 1);
+        Free(g_header.Up); CHECK(Live() == room && g_wrong == 0 && g_deletes == 0 && g_strings == g_stringsGone);
+        g_count = kept; g_used = used; if (g_bad > 20) break;
     }
-    g_mutant = 0;
+    CHECK(noticed > 3000);
+    if (g_bad) { std::printf("FAIL\n"); return 1; }
     std::printf("006d1250_TEST PASS\n");
     return 0;
 }

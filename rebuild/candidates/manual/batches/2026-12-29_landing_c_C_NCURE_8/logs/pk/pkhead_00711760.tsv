@@ -1,0 +1,7 @@
+# leaf ??1?$vector@V?$CIVCountedPointer@VC3DAnimationTransitionState@@@@V?$allocator@V?$CIVCountedPointer@VC3DAnimationTransitionState@@@@@std@@@std@@QAE@XZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	18	-	n	n	?deallocate@?$allocator@V?$CIVCountedPointer@VC3DAnimationTransitionState@@@@@std@@QAEXPAV?$CIVCountedPointer@VC3DAnimationTransitionState@@@@I@Z
+NOADDR	NOADDR	-	-	pickany	30	-	n	n	??_G?$CIVCountedPointer@VC3DAnimationTransitionState@@@@QAEPAXI@Z
+NOADDR	NOADDR	-	-	pickany	14	-	n	n	??1?$_Vector_base@V?$CIVCountedPointer@VC3DAnimationTransitionState@@@@V?$allocator@V?$CIVCountedPointer@VC3DAnimationTransitionState@@@@@std@@@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	??$_Destroy@V?$CIVCountedPointer@VC3DAnimationTransitionState@@@@@std@@YAXPAV?$CIVCountedPointer@VC3DAnimationTransitionState@@@@@Z
+NEQ	NEQ	00710c50	a,b,c	pickany	35	50	y	y	??$__destroy_aux@PAV?$CIVCountedPointer@VC3DAnimationTransitionState@@@@@std@@YIXPAV?$CIVCountedPointer@VC3DAnimationTransitionState@@@@0ABU__false_type@0@@Z
+NOADDR	NOADDR	-	-	pickany	21	-	n	n	??$_Destroy@V?$CIVCountedPointer@VC3DAnimationTransitionState@@@@@std@@YAXPAV?$CIVCountedPointer@VC3DAnimationTransitionState@@@@0@Z

@@ -1,0 +1,12 @@
+selection	2	2	same
+size	218	218	same
+value	0	0	same
+bytes	b6fb8bd659e005f41b59bdb3bbf2bf69aac2f503	b6fb8bd659e005f41b59bdb3bbf2bf69aac2f503	same
+relocs	6	6	same
+  reloc	+41	type 20	_malloc
+  reloc	+5b	type 20	??$__uninitialized_copy@PAVCEngineTextureMorph@@PAV1@@std@@YIPAVCEngineTextureMorph@@PAV1@00ABU__false_type@0@@Z
+  reloc	+84	type 20	??0?$vector@VCCompositeBlendDesc@@V?$allocator@VCCompositeBlendDesc@@@std@@@std@@QAE@ABV01@@Z
+  reloc	+9a	type 20	??$__uninitialized_fill_n@PAVCEngineTextureMorph@@IV1@@std@@YIPAVCEngineTextureMorph@@PAV1@IABV1@ABU__false_type@0@@Z
+  reloc	+b6	type 20	??$__uninitialized_copy@PAVCEngineTextureMorph@@PAV1@@std@@YIPAVCEngineTextureMorph@@PAV1@00ABU__false_type@0@@Z
+  reloc	+bf	type 20	?_M_clear@?$vector@VCEngineTextureMorph@@V?$allocator@VCEngineTextureMorph@@@std@@@std@@IAEXXZ
+IDENTICAL

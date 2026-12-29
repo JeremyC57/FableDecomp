@@ -22599,7 +22599,7 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 007ca500	`scalar deleting destructor'	std::pair<CIntelligentPointer<CThingObject>,bool>	__thiscall	void *	2	CLandscapeBackgroundPatch *,uint	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\7c\CLandscapeBackgroundPatch_vectordeletingdestructor_007ca500.cpp
 007ca520	pair	std::pair<CIntelligentPointer<CThingObject>, CUnprovenByte_007ca520>	__thiscall	undefined	2	CIntelligentPointer<CThing_const_> *,CIntelligentPointer<class_CThing_const_> *	0	yes	accepted									
 007ca5a0	pair	std::pair<CIntelligentPointer<CThingObject>, bool>	__thiscall	undefined	2	CIntelligentPointer<CThing_const_> *,CIntelligentPointer<class_CThing_const_> *	0	yes	accepted									
-007ca600	Construct_PairIntelligentPointerThingObjectBool_007ca600	_global	__fastcall	void	3	allocator<std::pair<CIntelligentPointer<CThingObject>,bool>_> *,pair<CIntelligentPointer<CThingObject>,bool> *,pair<class_CIntelligentPointer<class_CThingObject>,bool> *	1	yes	accepted									
+007ca600	_Construct	std	__fastcall	void	3	allocator<std::pair<CIntelligentPointer<CThingObject>,bool>_> *,pair<CIntelligentPointer<CThingObject>,bool> *,pair<class_CIntelligentPointer<class_CThingObject>,bool> *	1	yes	accepted									
 007ca630	OnKill	CTCHeroReceiveItems	__thiscall	void	1	CTCHeroReceiveItems *	1	yes	accepted									
 007ca670	PrepareToShowItems	CTCHeroReceiveItems	__thiscall	void	2	CTCHeroReceiveItems *,C3DVector *	1	yes	accepted									
 007ca800	HasPickedUpItem	CTCHeroReceiveItems	__thiscall	bool	1	CHitParameters *	1	yes	accepted									

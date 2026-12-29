@@ -16,6 +16,11 @@
 //   empty allocator temporary on the `distance` argument slot (frame 0x10). The new percentage (inline parameter) is spilled to
 //   the same slot and re-read by the wrap branches.
 // Leaf: ?UpdateDistanceMoved@CAnimSet@@AAEXM@Z
+// Copies: vector<float>(n, value, a) 0x004516E7 and its base constructor 0x00450E3A are size bodies in Fable.exe; FABLE_RETAIL_GET_OPINIONS_PASS30
+//   (stlport/fable_containers.h) gives this object's copies the mode of their homes.
+#define FABLE_RETAIL_GET_OPINIONS_PASS30
+#include "rebuild_abi.h"
+#include "fable_compiler.h"
 #define FABLE_RETAIL_DEF_CLASS_BASE
 #define FABLE_RETAIL_CIVCOUNTEDPOINTER
 #define FABLE_RETAIL_CRESOURCE_RESOURCELIST

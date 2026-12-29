@@ -1,74 +1,28 @@
+// Links the row's object: std::map<EDamageAttribute, CHeroStatIncreaseData>::clear. A map with elements hands its root to _M_erase (bound here) and is the empty tree
+// afterwards; an empty map is left alone.
 #include <cstdio>
-
-struct CTCCarryableNode {
-    void*        f0;   /* +0x0 */
-    unsigned int f4;   /* +0x4 */
-    void*        f8;   /* +0x8 */
-    void*        fc;   /* +0xc */
-};
-
-class CTCCarryable { public:
-    CTCCarryableNode* m0;   /* +0x0 */
-    unsigned int      ParentThing;   /* +0x4 */
-    void Detach_004e6e43(unsigned int a);
-};
-
-static int   g_detach_called = 0;
-static unsigned int g_detach_arg = 0;
-
-void CTCCarryable::Detach_004e6e43(unsigned int a) {
-    g_detach_called++;
-    g_detach_arg = a;
-}
-
-void __fastcall CTCCarryable_OnKill(CTCCarryable* self)
+#include <cstring>
+#include <cstdlib>
+static int g_bad = 0;
+#define CHECK(c) do { if (!(c)) { ++g_bad; std::printf("line %d: %s\n", __LINE__, #c); } } while (0)
+struct Tree;
+struct Node { long Colour; Node *Up, *Left, *Right; long Key; };      // the value follows the key at +0x14
+struct Tree { Node* Header; unsigned int Count; long Compare; };
+static bool Empty(const Tree& t) { return t.Count == 0 && t.Header->Up == 0 && t.Header->Left == t.Header && t.Header->Right == t.Header; }
+extern "C" void __fastcall Row(Tree* self, int);                        // the row's function
+#pragma comment(linker, "/alternatename:@Row@8=?clear@?$map@W4EDamageAttribute@@VCHeroStatIncreaseData@@U?$less@W4EDamageAttribute@@@std@@V?$allocator@U?$pair@$$CBW4EDamageAttribute@@VCHeroStatIncreaseData@@@std@@@4@@std@@QAEXXZ")
+#pragma comment(linker, "/alternatename:?_M_erase@?$_Rb_tree@W4EDamageAttribute@@U?$pair@$$CBW4EDamageAttribute@@VCHeroStatIncreaseData@@@std@@U?$_Select1st@U?$pair@$$CBW4EDamageAttribute@@VCHeroStatIncreaseData@@@std@@@3@U?$less@W4EDamageAttribute@@@3@V?$allocator@U?$pair@$$CBW4EDamageAttribute@@VCHeroStatIncreaseData@@@std@@@3@@std@@AAEXPAU?$_Rb_tree_node@U?$pair@$$CBW4EDamageAttribute@@VCHeroStatIncreaseData@@@std@@@2@@Z=@Erase@12")
+static int g_calls = 0; static const void *g_self, *g_root; static bool g_early;
+extern "C" void __fastcall Erase(Tree* self, int, Node* root) { ++g_calls; g_self = self; g_root = root; g_early = self->Count != 5 || self->Header->Up != root; }
+int main()
 {
-    if (self->ParentThing != 0) {
-        self->Detach_004e6e43(self->m0->f4);
-        self->m0->f8 = self->m0;
-        self->m0->f4 = 0;
-        self->m0->fc = self->m0;
-        self->ParentThing = 0;
-    }
-}
-
-int main() {
-    CTCCarryableNode node;
-    CTCCarryable o;
-
-    /* active path: m4 != 0 */
-    node.f0 = (void*)0xAAAA;
-    node.f4 = 77;
-    node.f8 = (void*)0xBBBB;
-    node.fc = (void*)0xCCCC;
-    o.m0 = &node;
-    o.ParentThing = 5;
-
-    CTCCarryable_OnKill(&o);
-
-    if (g_detach_called != 1) { std::printf("FAIL detach_called\n"); return 1; }
-    if (g_detach_arg != 77)   { std::printf("FAIL detach_arg\n"); return 1; }
-    if (node.f8 != (void*)&node) { std::printf("FAIL f8\n"); return 1; }
-    if (node.f4 != 0)            { std::printf("FAIL f4\n"); return 1; }
-    if (node.fc != (void*)&node) { std::printf("FAIL fc\n"); return 1; }
-    if (o.ParentThing != 0)              { std::printf("FAIL m4\n"); return 1; }
-
-    /* null path: m4 == 0 -> no-op */
-    g_detach_called = 0;
-    node.f4 = 123;
-    node.f8 = (void*)0x1;
-    node.fc = (void*)0x2;
-    o.m0 = &node;
-    o.ParentThing = 0;
-
-    CTCCarryable_OnKill(&o);
-
-    if (g_detach_called != 0)   { std::printf("FAIL null detach\n"); return 1; }
-    if (node.f4 != 123)         { std::printf("FAIL null f4\n"); return 1; }
-    if (node.f8 != (void*)0x1)  { std::printf("FAIL null f8\n"); return 1; }
-    if (node.fc != (void*)0x2)  { std::printf("FAIL null fc\n"); return 1; }
-    if (o.ParentThing != 0)              { std::printf("FAIL null m4\n"); return 1; }
-
+    Node header, root, a, b; Tree t = { &header, 5, 77 };
+    header.Up = &root; header.Left = &a; header.Right = &b; header.Colour = 3; root.Colour = 9;
+    Row(&t, 0);
+    CHECK(g_calls == 1 && g_self == &t && g_root == &root && !g_early); CHECK(t.Header == &header && Empty(t) && t.Compare == 77 && header.Colour == 3 && root.Colour == 9);
+    Row(&t, 0); CHECK(g_calls == 1 && Empty(t));
+    header.Left = &a; Row(&t, 0); CHECK(g_calls == 1 && header.Left == &a);
+    if (g_bad) { std::printf("FAIL\n"); return 1; }
     std::printf("CTCCARRYABLE_ONKILL_006DC9B0_TEST PASS\n");
     return 0;
 }

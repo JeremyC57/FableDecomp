@@ -13,7 +13,7 @@
 //   While displaying: grows the item area towards the def's container-item rectangle (anchored bottom-right to the render target),
 //   counts the full-size timer down, spins the item and marks the parent thing as rendered.
 // Shape: `if (!IsReceivingItems()) return;` (shrink-wrapped prologue); ForceClear/Amount stores written before the box copies (retail
-//   schedules them between the second copy's loads); the CSoundInit default ctor body is visible (FABLE_RETAIL_CSOUNDINIT_INLINE_CTOR)
+//   schedules them between the second copy's loads); the CSoundInit default ctor body is visible (FABLE_RETAIL_CSOUNDINIT_INLINE_CTOR_TYPE_LAST, the text of 0x0041C930)
 //   but c2 keeps it a call (0x0041C930): with the body visible PSoundManager is read once (edi) and the GainFaderBits store stays ahead
 //   of the Get2DEmitter vtable load. GFLimit<float,float,float> and CRightHandedSet::Init are declaration-only (retail calls them).
 // Callees: CPlayerGui::PeekGuiDef 0x00438570; CBaseIntelligentPointer ctor/GetPItem/SetPItem/dtor 0x00A01B10/0x00A01B50/0x00A01B90/
@@ -27,6 +27,9 @@
 //   CTCHeroStats::AddMoney 0x0057B327; NGameText::ConstructString 0x009C7B70; CRightHandedSet::Init 0x004BBE10 / Rotate 0x00A22F80;
 //   CTCBase::PeekComponent 0x00686D60; CSubtitleRenderer::SetText 0x00492E4B; GFLimit<MMM> 0x0048DAE0;
 //   CDisplayManager::GetRenderTargetDimensions 0x009BEDC0; CThing::SetAsRenderedThisFrame 0x004C7590.
+#define FABLE_RETAIL_WELL_POINTER_CTOR_OWNER_PASS29   // the pointer-constructor copy 0x0065E133 is size code
+#define FABLE_RETAIL_TAVERN_TABLE_POINTER_OWNER_PASS33   // ??_G 0x0065D7BA is size code
+#define FABLE_RETAIL_CSOUNDINIT_INLINE_CTOR_TYPE_LAST   // 0x0041C930 stores GainFaderBits before PlaybackType
 #define FABLE_RETAIL_CCHARSTRING
 #define FABLE_RETAIL_CWIDESTRING
 #define FABLE_RETAIL_CCLASS
@@ -60,7 +63,6 @@
 #define FABLE_RETAIL_CRIGHTHANDEDSET_ROTATE
 #define FABLE_RETAIL_CENGINEPERSISTENTPRIMITIVEBASE
 #define FABLE_RETAIL_CENGINEPRIMITIVEHANDLE
-#define FABLE_RETAIL_CSOUNDINIT_INLINE_CTOR
 #define FABLE_RETAIL_CENGINEPRIMITIVEHANDLE_CLEAR_FORCEINLINE
 #define FABLE_RETAIL_CIVCOUNTEDPOINTER
 #define FABLE_RETAIL_CIVCOUNTEDPOINTER_RESET_ADOPT

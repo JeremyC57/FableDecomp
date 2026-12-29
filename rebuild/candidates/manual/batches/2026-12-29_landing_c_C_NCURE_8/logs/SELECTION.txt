@@ -1,0 +1,3 @@
+SELECTION_CHANGE 007ca600 NODUPLICATES -> ANY NOT STATED (template) ??$_Construct@U?$pair@V?$CIntelligentPointer@VCThingObject@@@@_N@std@@U12@@std@@YIXPAU?$pair@V?$CIntelligentPointer@VCThingObject@@@@_N@0@ABU10@@Z
+SELECTION_CHANGE 0090c780 NODUPLICATES -> ANY stated in HOME_CHANGE.tsv ?SetGuardFollowingPlayer@CTCVillage@@QAEXPAVCThingAICreature@@@Z
+SELECTION_CHANGE summary: 91 rows measured, 89 unchanged, 2 changed, 0 not measured

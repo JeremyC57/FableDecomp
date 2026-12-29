@@ -1,0 +1,6 @@
+# leaf ??0?$pair@V?$CIntelligentPointer@VCThingObject@@@@_N@std@@QAE@ABV?$CIntelligentPointer@VCThingObject@@@@AB_N@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	??1?$CIntelligentPointer@VCThingObject@@@@UAE@XZ
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	?GetPItem@?$CIntelligentPointer@VCThingObject@@@@QBEPAVCThingObject@@XZ
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	?SetPItem@?$CIntelligentPointer@VCThingObject@@@@QAEXPAVCThingObject@@@Z
+EQ	EQ	0065d795	c	pickany	37	37	n	n	??0?$CIntelligentPointer@VCThingObject@@@@QAE@ABV0@@Z
+NEQ	NEQ	0065d7ba	c	pickany	30	28	n	y	??_G?$CIntelligentPointer@VCThingObject@@@@UAEPAXI@Z

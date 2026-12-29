@@ -20,6 +20,10 @@
 //   ScanNextFile), engine/CDiskFileWin32.h, engine/C3DSkeletalMorph.h, engine/CCountedPointer.h (Reset out of line, 0x006C3AC0) and
 //   engine/CSkeletalMorphResourceManager.h (CachedMorphs map<CCharString, CCountedPointer<C3DSkeletalMorphTarget> > +0x04).
 #define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_CCHARSTRING_LESS_INLINE        // less<CCharString> expands its pointer tests in the map copies
+#define FABLE_RETAIL_CCHARSTRING_FORCEINLINE_LESS
+#define FABLE_RETAIL_STLP_LESS_CCHARSTRING_SIZE_BODY   // less<CCharString>::operator() copy 0x0042AAB3
+#define FABLE_RETAIL_CBASICSTRING_LESS_BODY
 #define FABLE_RETAIL_CWIDESTRING
 #define FABLE_RETAIL_CDISKFILEWIN32
 #define FABLE_RETAIL_CAFILE

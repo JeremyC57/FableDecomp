@@ -48,6 +48,15 @@
 #include "engine/CDefinitionManager.h"
 #include "engine/C3DVector.h"
 #include "engine/CThingCreatureBase.h"
+#include "engine/C2DVector.h"
+#include "stlport/fable_containers.h"
+#ifdef _MSC_VER
+#pragma optimize("s", on)      // the deleting destructor of CNavigatorExternalInterface (0x004DF532) is a size copy in Fable.exe; VC7.1 gives it the mode at the class
+#endif
+#include "engine/CNavigatorExternalInterface.h"
+#ifdef _MSC_VER
+#pragma optimize("", on)
+#endif
 #include "engine/CTCCreatureNavigation.h"
 #include "engine/CGroundNavigatorExternalInterface.h"
 

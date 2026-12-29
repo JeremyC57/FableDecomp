@@ -1,246 +1,75 @@
-// Behaviour test for 006dd1c0: final.cpp copied verbatim minus its same-TU stand-in bodies (replaced by functional stubs
-// below), the out-of-line callees stubbed so the clear/count/key/value/insert sequence is observable.
-#include "fable_compiler.h"
+// Links the row's object: GFSerialiseMapBinaryIn<CHeroStatIncreaseData, EDamageAttribute>. The map is emptied (_M_erase, bound here), a count is read from the stream, then as
+// many pairs of a key and a value; each goes to insert_unique (bound here) as a copy that is destroyed again. The value's TransferBinaryIn, the copy of the inner
+// map and the read past the end of the chunk (CDataInputStream::ReadWithSrcChunkOverflow) are bound here.
 #include <cstdio>
-#include <cstdlib>
 #include <cstring>
-static void* CopyBytes(void* d, const void* s, unsigned int n) { return std::memcpy(d, s, n); }
-#ifndef _MSC_VER
-#include <stdint.h>
-#define __forceinline inline
-#define __declspec(x)
-#define __fastcall
-#define __cdecl
-#define __int64 int64_t
-#define long int
-extern "C" void* fable_memcpy(void* d, const void* s, unsigned int n) { return CopyBytes(d, s, n); }
-#define memcpy fable_memcpy
-extern "C" void* fable_malloc(unsigned int n) { return std::malloc(n < 64 ? 64 : n); }   // the model sizes its 0x18-byte nodes for 32-bit pointers
-extern "C" void fable_free(void* p) { std::free(p); }
-#define malloc fable_malloc
-#define free fable_free
-#endif
-static int fails = 0;
-#define CHECK(c) do { if (!(c)) { ++fails; printf("FAIL %d: %s\n", __LINE__, #c); } } while (0)
-
-// ---- model (final.cpp without the stand-in bodies) ----
-// CHeroExperienceDef::ReadFromStream(CMemoryDataInputStream* stream, map<EDamageAttribute, CHeroStatIncreaseData>* out) -- persist reader of the stat-increase-per-hit-type map: clear the map, read the entry count, then per entry read the key (CPersistTraits<EDamageAttribute>) and the value (CPersistTraits<CHeroStatIncreaseData>) and insert_unique the pair
-// Leaf: ReadFromStream
-// Retail: Fable.exe (TLC, VC7.1) function @ 0x006DD1C0, length 520 bytes (`__fastcall`: ecx = stream, edx = map).
-// Callees: malloc 0x00BFEA0E / free 0x00BFEA14 (STLport node allocator), outer _Rb_tree::_M_erase 0x004E6E43,
-//   CDataInputStream::ReadWithSrcChunkOverflow 0x00993CA0, CPersistTraits<EDamageAttribute>::TransferBinaryIn 0x00459083,
-//   CPersistTraits<CHeroStatIncreaseData>::TransferBinaryIn 0x006DC070, inner tree copy ctor 0x004F9960,
-//   outer insert_unique 0x006DCE90, inner _Rb_tree::_M_erase 0x004DA252.
-// Layout: STLport _Rb_tree is 12 bytes {header node*, node count, empty less<> padded to 4} (an 8-byte model
-//   makes VC7.1 realign the frame with `and esp,-8`); header nodes are 0x18 bytes; CPersistTraits<T> holds
-//   a T DefaultVal (so the value traits object is a constructed/destroyed map, and the key traits is 4 bytes).
-extern "C" void* __cdecl malloc(unsigned int size);
-extern "C" void __cdecl free(void* p);
-extern "C" void* __cdecl memcpy(void* dest, const void* src, unsigned int bytes);
-#pragma intrinsic(memcpy)
-
-class CMemoryDataInputStream { public:
-    void* m_pVtable;
-    unsigned long m_position;
-    long StreamSize;
-    const unsigned char* m_pData;
-    long SourceChunkStreamPos;
-    long m_remaining;
-    void ReadWithSrcChunkOverflow(unsigned char* buffer, long size);   // 0x00993CA0
-    FABLE_FORCEINLINE void Read(void* buffer, long size)
-    {
-        __int64 newPosition = (__int64)(m_position + size);
-        if (newPosition < 0 || newPosition > 0x7fffffff)
-            return;
-        if (m_remaining >= size) {
-            memcpy(buffer, m_pData, size);
-            m_pData += size;
-            m_remaining -= size;
-            m_position += size;
-        }
-        else
-            ReadWithSrcChunkOverflow((unsigned char*)buffer, size);
-    }
-};
-
-struct SLess { };                                   // std::less<long>: empty, one padded byte
-
-struct SNode {
-    bool m_color;
-    SNode* m_parent;
-    SNode* m_left;
-    SNode* m_right;
-};
-
-struct CStatTree {                                  // CHeroStatIncreaseData's map (node 0x18)
-    SNode* m_header;
-    unsigned int m_count;
-    SLess m_compare;
-    FABLE_FORCEINLINE CStatTree()
-    {
-        m_header = 0;
-        m_header = (SNode*)malloc(0x18);
-        m_count = 0;
-        m_header->m_color = false;
-        m_header->m_parent = 0;
-        m_header->m_left = m_header;
-        m_header->m_right = m_header;
-    }
-    CStatTree(const CStatTree& other);              // 0x004F9960
-    void Erase(SNode* node);                        // 0x004DA252
-    FABLE_FORCEINLINE void clear()
-    {
-        if (m_count != 0) {
-            Erase(m_header->m_parent);
-            m_header->m_left = m_header;
-            m_header->m_parent = 0;
-            m_header->m_right = m_header;
-            m_count = 0;
-        }
-    }
-    FABLE_FORCEINLINE ~CStatTree()
-    {
-        clear();
-        if (m_header)
-            free(m_header);
-    }
-};
-
-class CHeroStatIncreaseData { public:
-    CStatTree Map;
-};
-
-struct SStatPair {                                  // pair<const EDamageAttribute, CHeroStatIncreaseData>
-    long first;
-    CHeroStatIncreaseData second;
-    SStatPair(long k, const CHeroStatIncreaseData& v) : first(k), second(v) { }
-};
-
-struct SLoopPair {                                  // pair<EDamageAttribute, CHeroStatIncreaseData>
-    long first;
-    CHeroStatIncreaseData second;
-    SLoopPair() : first(0), second() { }
-};
-
-struct SIterator {
-    SNode* m_node;
-    SIterator(SNode* node) : m_node(node) { }
-    SIterator(const SIterator& other) : m_node(other.m_node) { }
-};
-struct SPairIB {
-    SIterator first;
-    bool second;
-    SPairIB(const SIterator& it, bool inserted) : first(it), second(inserted) { }
-};
-
-struct CStatMapTree {                               // map<EDamageAttribute, CHeroStatIncreaseData>
-    SNode* m_header;
-    unsigned int m_count;
-    SLess m_compare;
-    void Erase(SNode* node);                        // 0x004E6E43
-    SPairIB InsertUnique(const SStatPair& value);   // 0x006DCE90
-    FABLE_FORCEINLINE void clear()
-    {
-        if (m_count != 0) {
-            Erase(m_header->m_parent);
-            m_header->m_left = m_header;
-            m_header->m_parent = 0;
-            m_header->m_right = m_header;
-            m_count = 0;
-        }
-    }
-};
-
-FABLE_FORCEINLINE void ReadCount(CMemoryDataInputStream* stream, long* out)
+#include <cstdlib>
+static int g_bad = 0;
+#define CHECK(c) do { if (!(c)) { ++g_bad; std::printf("line %d: %s\n", __LINE__, #c); } } while (0)
+// malloc and free of this program: every block is written down, a wrong free is counted
+struct Block { char* at; size_t size; bool live; };
+static Block g_blocks[4096]; static int g_count = 0, g_wrong = 0; static double g_room[65536]; static size_t g_used = 0;
+extern "C" void* __cdecl malloc(size_t size)
 {
-    long value;
-    stream->Read(&value, 4);
-    *out = value;
+    char* at = (char*)g_room + g_used; g_used += (size + 31) & ~15u; std::memset(at, 0xCD, size);
+    Block b = { at, size, true }; g_blocks[g_count++] = b; return at;
 }
-
-struct CPersistTraitsAttr {
-    long DefaultVal;
-    CPersistTraitsAttr() { }
-    void TransferBinaryIn(CMemoryDataInputStream* stream, long* value);   // 0x00459083
-};
-struct CPersistTraitsStat {
-    CHeroStatIncreaseData DefaultVal;
-    void TransferBinaryIn(CMemoryDataInputStream* stream, CHeroStatIncreaseData* value);   // 0x006DC070
-};
-
-
-void __fastcall ReadFromStream(CMemoryDataInputStream* stream, CStatMapTree* out)
+extern "C" void __cdecl free(void* p)
 {
-    CPersistTraitsStat valueTraits;
-    out->clear();
-    long count;
-    ReadCount(stream, &count);
-    for (long i = count; i > 0; --i) {
-        SLoopPair value;
-        CPersistTraitsAttr().TransferBinaryIn(stream, &value.first);
-        valueTraits.TransferBinaryIn(stream, &value.second);
-        out->InsertUnique(SStatPair(value.first, value.second));
-    }
+    int i; for (i = 0; i < g_count; ++i) if (g_blocks[i].at == p && g_blocks[i].live) { g_blocks[i].live = false; return; }
+    ++g_wrong;
 }
-
-// ---- stubs ----
-static unsigned char g_stream[256];
-static unsigned long g_streamLen = 0;
-static int g_overflow = 0, g_keyReads = 0, g_valueReads = 0, g_inserts = 0, g_outerErase = 0, g_innerErase = 0, g_copies = 0;
-static long g_keys[16]; static unsigned int g_valueCounts[16];
-void CMemoryDataInputStream::ReadWithSrcChunkOverflow(unsigned char* buffer, long size)
+static int Live() { int i, n = 0; for (i = 0; i < g_count; ++i) n += g_blocks[i].live; return n; }
+static bool IsBlock(const void* p, size_t size) { int i; for (i = 0; i < g_count; ++i) if (g_blocks[i].at == p && g_blocks[i].live) return g_blocks[i].size == size; return false; }
+struct Tree;
+struct Node { long Colour; Node *Up, *Left, *Right; long Key; };      // the value follows the key at +0x14
+struct Tree { Node* Header; unsigned int Count; long Compare; };
+static bool Empty(const Tree& t) { return t.Count == 0 && t.Header->Up == 0 && t.Header->Left == t.Header && t.Header->Right == t.Header; }
+static Node* Header() { Node* h = (Node*)malloc(24); h->Colour = 0; h->Up = 0; h->Left = h->Right = h; return h; }
+static void One(Tree& t)                                             // a tree <EHeroExperienceStatCategory, float> with a root and two leaves
 {
-    ++g_overflow;
-    CopyBytes(buffer, g_stream + m_position, (unsigned int)size);
-    m_position += size; m_pData = g_stream + m_position; m_remaining = (long)(g_streamLen - m_position);
+    Node* n[3]; int i; for (i = 0; i < 3; ++i) { n[i] = (Node*)malloc(24); n[i]->Left = n[i]->Right = 0; n[i]->Key = i; }
+    if (!t.Header) t.Header = Header(); t.Header->Up = n[1]; n[1]->Up = t.Header; n[1]->Left = n[0]; n[1]->Right = n[2]; n[0]->Up = n[2]->Up = n[1]; t.Header->Left = n[0]; t.Header->Right = n[2]; t.Count = 3;
 }
-void CPersistTraitsAttr::TransferBinaryIn(CMemoryDataInputStream* stream, long* value)
+extern "C" void __fastcall Row(void* stream, Tree* map);                        // the row's function
+#pragma comment(linker, "/alternatename:@Row@8=??$GFSerialiseMapBinaryIn@VCHeroStatIncreaseData@@W4EDamageAttribute@@U?$less@W4EDamageAttribute@@@std@@@@YIXAAVCMemoryDataInputStream@@AAV?$map@W4EDamageAttribute@@VCHeroStatIncreaseData@@U?$less@W4EDamageAttribute@@@std@@V?$allocator@U?$pair@$$CBW4EDamageAttribute@@VCHeroStatIncreaseData@@@std@@@4@@std@@@Z")
+#pragma comment(linker, "/alternatename:?ReadWithSrcChunkOverflow@CDataInputStream@@AAEXPAEJ@Z=@ReadPast@16")
+#pragma comment(linker, "/alternatename:?_M_erase@?$_Rb_tree@W4EDamageAttribute@@U?$pair@$$CBW4EDamageAttribute@@VCHeroStatIncreaseData@@@std@@U?$_Select1st@U?$pair@$$CBW4EDamageAttribute@@VCHeroStatIncreaseData@@@std@@@3@U?$less@W4EDamageAttribute@@@3@V?$allocator@U?$pair@$$CBW4EDamageAttribute@@VCHeroStatIncreaseData@@@std@@@3@@std@@AAEXPAU?$_Rb_tree_node@U?$pair@$$CBW4EDamageAttribute@@VCHeroStatIncreaseData@@@std@@@2@@Z=@Erase@12")
+#pragma comment(linker, "/alternatename:?TransferBinaryIn@?$CPersistTraits@VCHeroStatIncreaseData@@@@QAEXAAVCMemoryDataInputStream@@AAVCHeroStatIncreaseData@@@Z=@ValueIn@16")
+#pragma comment(linker, "/alternatename:??0?$map@W4EHeroExperienceStatCategory@@MU?$less@W4EHeroExperienceStatCategory@@@std@@V?$allocator@U?$pair@$$CBW4EHeroExperienceStatCategory@@M@std@@@3@@std@@QAE@ABV01@@Z=@MapCopy@12")
+#pragma comment(linker, "/alternatename:?insert_unique@?$_Rb_tree@W4EDamageAttribute@@U?$pair@$$CBW4EDamageAttribute@@VCHeroStatIncreaseData@@@std@@U?$_Select1st@U?$pair@$$CBW4EDamageAttribute@@VCHeroStatIncreaseData@@@std@@@3@U?$less@W4EDamageAttribute@@@3@V?$allocator@U?$pair@$$CBW4EDamageAttribute@@VCHeroStatIncreaseData@@@std@@@3@@std@@QAE?AU?$pair@U?$_Rb_tree_iterator@U?$pair@$$CBW4EDamageAttribute@@VCHeroStatIncreaseData@@@std@@U?$_Nonconst_traits@U?$pair@$$CBW4EDamageAttribute@@VCHeroStatIncreaseData@@@std@@@2@@std@@_N@2@ABU?$pair@$$CBW4EDamageAttribute@@VCHeroStatIncreaseData@@@2@@Z=@InsertUnique@16")
+static long g_stream[16];                                            // +4 position, +0xC source, +0x14 bytes left
+static Tree* g_map; static Node* g_root; static int g_erased = 0, g_values = 0, g_inserts = 0, g_past = 0, g_copies = 0; static long g_keys[16], g_kept[16]; static const void* g_traits = 0; static const long* g_next;
+static long g_value;
+extern "C" void __fastcall ReadPast(void* self, int, void* to, long size) { CHECK(self == g_stream && size == 4); ++g_past; *(long*)to = *g_next++; }
+extern "C" void __fastcall Erase(Tree* self, int, Node* root) { CHECK(self == g_map && root == g_root && self->Count == 2 && g_values == 0); ++g_erased; }
+extern "C" void __fastcall ValueIn(Tree* self, int, void* stream, Tree* data)
 {
-    ++g_keyReads; long v; stream->Read(&v, 4); *value = v;
+    CHECK(stream == g_stream && IsBlock(data->Header, 24) && Empty(*data) && *(char*)&data->Header->Colour == 0); ++g_values;
+    if (!g_traits) { g_traits = self; CHECK(IsBlock(self->Header, 24) && Empty(*self) && *(char*)&self->Header->Colour == 0); One(*self); }
+    CHECK(self == g_traits); One(*data);
 }
-void CPersistTraitsStat::TransferBinaryIn(CMemoryDataInputStream* stream, CHeroStatIncreaseData* value)
-{
-    ++g_valueReads; long n; stream->Read(&n, 4); value->Map.m_count = (unsigned int)n;   // the value's node count stands in for its contents
-}
-CStatTree::CStatTree(const CStatTree& other)
-{
-    ++g_copies; m_header = (SNode*)malloc(0x18); m_count = other.m_count;
-    m_header->m_color = false; m_header->m_parent = 0; m_header->m_left = m_header; m_header->m_right = m_header;
-}
-void CStatTree::Erase(SNode*) { ++g_innerErase; }
-void CStatMapTree::Erase(SNode*) { ++g_outerErase; }
-SPairIB CStatMapTree::InsertUnique(const SStatPair& value)
-{
-    g_keys[g_inserts] = value.first; g_valueCounts[g_inserts] = value.second.Map.m_count; ++g_inserts; ++m_count;
-    return SPairIB(SIterator(m_header), true);
-}
-static void PutLong(long v) { CopyBytes(g_stream + g_streamLen, &v, 4); g_streamLen += 4; }
-static bool Run(long chunkBytes, bool expectOverflow)
-{
-    g_streamLen = 0; PutLong(3); PutLong(7); PutLong(70); PutLong(8); PutLong(80); PutLong(9); PutLong(90);
-    g_overflow = g_keyReads = g_valueReads = g_inserts = g_outerErase = g_innerErase = g_copies = 0;
-    CMemoryDataInputStream in; in.m_pVtable = 0; in.m_position = 0; in.StreamSize = (long)g_streamLen; in.m_pData = g_stream;
-    in.SourceChunkStreamPos = 0; in.m_remaining = chunkBytes;
-    static SNode header; CStatMapTree out; out.m_header = &header; out.m_count = 5; header.m_parent = &header; header.m_left = 0; header.m_right = 0;
-    ReadFromStream(&in, &out);
-    bool ok = g_outerErase == 1 && header.m_left == &header && header.m_right == &header && header.m_parent == 0;
-    ok = ok && g_keyReads == 3 && g_valueReads == 3 && g_inserts == 3 && out.m_count == 3;
-    ok = ok && g_keys[0] == 7 && g_keys[1] == 8 && g_keys[2] == 9 && g_valueCounts[0] == 70 && g_valueCounts[1] == 80 && g_valueCounts[2] == 90;
-    ok = ok && g_copies == 3 && in.m_position == g_streamLen && (expectOverflow ? g_overflow > 0 : g_overflow == 0);
-    return ok;
-}
+extern "C" Tree* __fastcall MapCopy(Tree* self, int, const Tree* other) { CHECK(other->Count == 3); ++g_copies; self->Header = 0; self->Count = 0; if (g_copies % 3) One(*self); else if (g_copies % 2) self->Header = Header(); return self; }
+struct Result { Node* at; bool made; };
+extern "C" Result* __fastcall InsertUnique(Tree* self, int, Result* result, const long* pair)
+{ CHECK(self == g_map && ((const Tree*)(pair + 1))->Count == (g_copies % 3 ? 3 : 0)); g_keys[g_inserts++] = pair[0]; result->at = 0; result->made = true; return result; }
 int main()
 {
-    CHECK(Run(256, false));
-    CHECK(Run(0, true));
-    {   // empty map, zero count: no erase, nothing read
-        g_streamLen = 0; PutLong(0); g_outerErase = g_inserts = 0;
-        CMemoryDataInputStream in; in.m_pVtable = 0; in.m_position = 0; in.StreamSize = 4; in.m_pData = g_stream; in.SourceChunkStreamPos = 0; in.m_remaining = 256;
-        static SNode header; CStatMapTree out; out.m_header = &header; out.m_count = 0;
-        ReadFromStream(&in, &out);
-        CHECK(g_outerErase == 0 && g_inserts == 0 && in.m_position == 4);
+    static const long data[8] = { 5, 31, -4, 7, 7, 1000000 }; int c, i, before = Live(); Node header, root;
+    for (c = 0; c < 9; ++c) {                                        // c < 7: c numbers lie in the chunk, the rest comes past its end; 7: no element; 8: the last position a read may reach
+        long none[2] = { c == 7 ? 0 : -1, 0 }; const long* from = c < 7 ? data : none; int inside = c < 7 ? c : 1, n = c < 7 ? 5 : 0; long at = c == 8 ? 0x7FFFFFFB : 100; Tree t = { &header, 2, 9 };
+        g_map = &t; g_root = &root; header.Up = &root; header.Left = header.Right = &root; if (c == 3) { t.Count = 0; header.Up = 0; header.Left = header.Right = &header; }
+        for (i = 0; i < 16; ++i) g_stream[i] = 0x11110000 + i; g_stream[1] = at; g_stream[3] = (long)from; g_stream[5] = inside * 4 + (c & 1) * 2;
+        g_next = from + inside; g_erased = g_values = g_inserts = g_past = g_copies = 0; g_traits = 0;
+        Row(g_stream, &t);
+        CHECK(g_erased == (c != 3) && Empty(t) && t.Header == &header && t.Compare == 9);
+        if (inside > n + 1) inside = n + 1;
+        CHECK(g_values == n && g_inserts == n && g_copies == n && g_past == n + 1 - inside); for (i = 0; i < n; ++i) CHECK(g_keys[i] == data[i + 1]);
+        CHECK(g_stream[1] == at + inside * 4 && g_stream[3] == (long)(from + inside) && g_stream[5] == ((c < 7 ? c : 1) - inside) * 4 + (c & 1) * 2);
+        CHECK(g_stream[0] == 0x11110000 && g_stream[2] == 0x11110002 && g_stream[4] == 0x11110004 && g_stream[6] == 0x11110006);
+        CHECK(Live() == before && g_wrong == 0);
     }
-    if (fails) { printf("006dd1c0_TEST FAIL (%d)\n", fails); return 1; }
-    printf("006dd1c0_TEST PASS\n");
+    if (g_bad) { std::printf("FAIL\n"); return 1; }
+    std::printf("006dd1c0_TEST PASS\n");
     return 0;
 }

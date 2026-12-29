@@ -15,89 +15,16 @@
 //   memberwise pair copy and the decal's implicit copy: two key words, two decal words, then the vector copy constructor
 //   (_Vector_base(n, alloc) with the alloc proxy, then the inner __uninitialized_copy with a fresh __false_type tag, which
 //   VC places in the dead value-argument slot `[esp+18h]`). `__fastcall` on the template definition.
+// Inline-budget: FABLE_FORCEINLINE on _Construct, the pair copy and the decal copy (the three switches _DECAL_CONSTRUCT_INLINE, _DECAL_PAIR_INLINE, _INLINE_GENERATED_COPY) -- the loop expands all three; without any one of them it calls that copy.
+#define FABLE_STLP_OUTOFLINE_UNINIT_FILL_N
+#define FABLE_RETAIL_STLP_BLEND_VECTOR_COPY_OWNERS_PASS26   // vector<CCompositeBlendDesc> copy 0x005BB346, 0x005BAA6B, 0x005BAF28 are size code
+#define FABLE_RETAIL_CENGINETEXTUREDECAL_INLINE_GENERATED_COPY_PASS26
+#define FABLE_RETAIL_STLP_DECAL_PAIR_INLINE_PASS26
+#define FABLE_RETAIL_STLP_DECAL_CONSTRUCT_INLINE_PASS26
 #include <new>
 #include <stddef.h>
-
-extern "C" void* __cdecl malloc(unsigned int size);         // 0x00BFEA0E
-
-class CRGBColour {                                  // Ego_r.pdb: union of {B, G, R, A} and the packed word
-public:
-    unsigned char B, G, R, A;
-};
-class CCompositeBlendDesc {                         // Ego_r.pdb, 16 bytes
-public:
-    unsigned long TextureIndex;                     // +0x00
-    long          BlendType;                        // +0x04 ECompositeBlendType
-    CRGBColour    DiffuseColour;                    // +0x08
-    CRGBColour    SpecularColour;                   // +0x0c
-    CCompositeBlendDesc(const CCompositeBlendDesc& other);   // 0x005BA48A
-};
-
-namespace std {
-struct __false_type { __false_type() { } };
-
-template <class T1, class T2> struct pair {
-    T1 first;
-    T2 second;
-    pair(const T1& a, const T2& b) : first(a), second(b) { }
-    pair(const pair<T1, T2>& o) : first(o.first), second(o.second) { }   // STLport's explicit memberwise copy
-};
-
-template <class T1, class T2> inline void _Construct(T1* p, const T2& value) { new (p) T1(value); }
-
-template <class InputIter, class ForwardIter>
-ForwardIter __fastcall __uninitialized_copy(InputIter first, InputIter last, ForwardIter result,
-                                            const __false_type&);      // 0x005BAF28 (blend descriptors)
-
-template <class ForwardIter, class Size, class T>
-ForwardIter __fastcall __uninitialized_fill_n(ForwardIter first, Size n, const T& x, const __false_type&)
-{
-    ForwardIter cur = first;
-    for (; n > 0; --n, ++cur)
-        _Construct(&*cur, x);
-    return cur;
-}
-
-template <class T> class allocator {
-public:
-    T* allocate(unsigned int n) { return n != 0 ? (T*)malloc(n * sizeof(T)) : 0; }
-};
-template <class Value, class T, class Alloc> class _STLP_alloc_proxy : public Alloc {
-public:
-    Value _M_data;
-    _STLP_alloc_proxy(const Alloc& a, Value p) : Alloc(a), _M_data(p) { }
-};
-template <class T, class Alloc> class _Vector_base {
-public:
-    _Vector_base(unsigned int n, const Alloc& a) : _M_start(0), _M_finish(0), _M_end_of_storage(a, 0)
-    {
-        _M_start = _M_end_of_storage.allocate(n);
-        _M_finish = _M_start;
-        _M_end_of_storage._M_data = _M_start + n;
-    }
-    T* _M_start;
-    T* _M_finish;
-    _STLP_alloc_proxy<T*, T, Alloc> _M_end_of_storage;
-};
-// The decals' blend list: STLport vector<CCompositeBlendDesc> (12 bytes in retail); the copy constructor inline.
-template <class T, class Alloc> class vector : public _Vector_base<T, Alloc> {
-public:
-    unsigned int size() const { return unsigned int(this->_M_finish - this->_M_start); }
-    Alloc get_allocator() const { return Alloc(); }
-    vector(const vector& x) : _Vector_base<T, Alloc>(x.size(), x.get_allocator())
-    {
-        this->_M_finish = __uninitialized_copy((const T*)x._M_start, (const T*)x._M_finish, this->_M_start, __false_type());
-    }
-};
-}   // namespace std
-
-// Ego_r.pdb CEngineTextureDecal (20 bytes in retail: the STLport vector is 12).
-class CEngineTextureDecal {
-public:
-    long OriginalTextureIndex;                      // +0x00
-    long DecalID;                                   // +0x04
-    std::vector<CCompositeBlendDesc, std::allocator<CCompositeBlendDesc> > OverlaidBlends;   // +0x08
-};
+#include "engine/CEngineTextureDecal_STLHelpers.h"
+#include "engine/CVectorMap.h"
 
 typedef std::pair<long, long> CDecalKey;
 typedef std::pair<CDecalKey, CEngineTextureDecal> CDecalEntry;   // 0x1c bytes

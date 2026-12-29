@@ -18,6 +18,8 @@
 //   (U allocator, QAE) and the two helpers by non-template spellings; now on engine/CEngineTextureMorph.h + stlport/fable_containers.h
 //   (STLport 4.6: _M_insert_overflow / _M_clear protected, class allocator, the helpers function templates; the landed 0x006CA8C0 binds
 //   this spelling).
+// Inline-budget: noinline and inline_depth(2) of _ENGINE_MORPH_GROWTH_PASS33 -- the growth path calls 0x006CB0D0 / 0x006CB170, and these expand the blend allocation.
+#define FABLE_RETAIL_ENGINE_MORPH_GROWTH_PASS33   // 0x005BB346, 0x005BAF28 and the element copy are size code
 #define FABLE_RETAIL_CARRAY_PUSHBACK
 #define FABLE_STLP_OUTOFLINE_UNINIT_COPY
 #define FABLE_STLP_OUTOFLINE_UNINIT_FILL_N

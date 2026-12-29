@@ -20,3 +20,7 @@ CAIStateGroupBase* FABLE_FASTCALL CAIStateGroup_MazeTutorialBattleTeleport::Allo
 {
     return new CAIStateGroup_MazeTutorialBattleTeleport;
 }
+
+#ifdef _MSC_VER
+#pragma optimize("", on)     // ??_G of CIntelligentPointer<CThing> (0x004A9710) is speed code in Fable.exe; VC7.1 gives a template copy the mode at the end of the file
+#endif

@@ -16,13 +16,23 @@
 // Only the three carry slots are typed; the tail keeps opaque storage (sizeof 0x50 as Ego_r).
 #include "fable_string.h"
 #include "engine/CSubDefClassBase.h"
+#ifdef FABLE_RETAIL_CCARRYABLEDEF_TAIL
+#include "engine/C3DVector.h"
+#endif
 class CCarryableDef : public CSubDefClassBase {
 public:
     static CCharString __fastcall StatGetTypeName() { return CCharString("CCarryableDef", -1); }
     long          ActiveCarrySlot;                           // +0x28
     long          SecondaryActiveCarrySlot;                  // +0x2c
     long          PassiveCarrySlot;                          // +0x30
-#ifdef FABLE_RETAIL_CCARRYABLEDEF_ONKILLFX
+#ifdef FABLE_RETAIL_CCARRYABLEDEF_TAIL
+    // Nested opt-in (row 0x00705D40 CTCCarryable::SetAsCarriedBy reads the last byte): the Ego_r.pdb members from +0x34 on, typed. Same layout.
+    long          OnKillFX;                                  // +0x34
+    C3DVector     OffsetCoordRelativeToAttachToDummy;        // +0x38
+    float         OffsetAmountForThingsOnTopOfMe;            // +0x44
+    float         PassiveCarrySlotScale;                     // +0x48
+    bool          IncludeInThingScansWhenCarried;            // +0x4c
+#elif defined(FABLE_RETAIL_CCARRYABLEDEF_ONKILLFX)
     // Nested opt-in (agentNF25b, row 0x007037D0 CThingObject::OnCollision): Ego_r.pdb OnKillFX (long, +0x34), the def index of the
     // debris thing spawned when the object breaks (`mov eax,[edi+34h]`). Same layout.
     long          OnKillFX;                                  // +0x34

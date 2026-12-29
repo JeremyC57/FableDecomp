@@ -120,6 +120,11 @@ public:
     // Opt-in: Ego_r.pdb ?ResetAllCarriedThingsAsBypassFilter@CTCCarrying@@QAEXXZ (public). Declaration only.
     void ResetAllCarriedThingsAsBypassFilter();              // 0x006A23E0
 #endif
+#ifdef FABLE_RETAIL_CTCCARRYING_ISBYPASSFILTER
+    // Opt-in (row 0x00705D40 CTCCarryable::SetAsCarriedBy; needs FABLE_RETAIL_CTCCARRYING_BYPASSFILTERS or _MEMBERS): FableWin.pdb
+    // ?IsAllCarriedThingsBypassFilter@CTCCarrying@@QBE_NXZ, inline in retail (the byte +0x1C, tested at 0x00705E77). No layout change.
+    bool IsAllCarriedThingsBypassFilter() const { return BypassFilters; }
+#endif
 #ifdef FABLE_RETAIL_CTCCARRYING_ONSETINLIMBO
     // Opt-in: Ego_r.pdb ?OnSetInLimbo@CTCCarrying@@UAEX_N@Z (overrides CTCBase slot 16). Declaration only.
     virtual void OnSetInLimbo(bool in_limbo);                // 0x006A2370

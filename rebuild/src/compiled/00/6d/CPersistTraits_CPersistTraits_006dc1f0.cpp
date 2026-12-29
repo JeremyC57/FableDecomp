@@ -16,6 +16,7 @@
 #define FABLE_RETAIL_CPERSISTTRAITS
 #define FABLE_RETAIL_CPERSISTTRAITS_EMPTY_DTOR
 #define FABLE_RETAIL_STLP_TREE_MERASE_NOINLINE
+#define FABLE_RETAIL_CHEROSTATINCREASEDATA_TREE_MERASE_SIZE_OWNER   // the tree's _M_erase 0x004DA252 is size code
 #include "engine/CMemoryDataInputStream.h"
 #include "engine/CDataOutputStream.h"
 #include "stlport/fable_map.h"

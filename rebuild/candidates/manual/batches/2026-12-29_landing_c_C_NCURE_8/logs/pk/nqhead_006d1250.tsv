@@ -1,0 +1,9 @@
+004294e2	?_M_decrement@?$_Rb_global@_N@std@@SAPAU_Rb_tree_node_base@2@PAU32@@Z
+0042a168	?clear@?$_List_base@JV?$allocator@J@std@@@std@@QAEXXZ
+0042ab58	??0?$_List_base@JV?$allocator@J@std@@@std@@QAE@ABV?$allocator@J@1@@Z
+0042ab73	??1?$_List_base@JV?$allocator@J@std@@@std@@QAE@XZ
+00485033	?Release@?$CDefPointer@VCDefClassBase@@@@QAEXXZ
+0048550c	??1?$CDefPointer@VCDefClassBase@@@@QAE@XZ
+00592e9e	??$SetDynamicCast@$$CBVCDefClassBase@@@?$CDefPointer@$$CBVCAppearanceModifierDef@@@@QAEXABV?$CDefPointer@$$CBVCDefClassBase@@@@@Z
+005b1b5e	??_G?$CDefPointer@$$CBVCThingBaseDef@@@@QAEPAXI@Z
+005b31ac	??1?$vector@V?$CDefPointer@$$CBVCThingBaseDef@@@@V?$allocator@V?$CDefPointer@$$CBVCThingBaseDef@@@@@std@@@std@@QAE@XZ

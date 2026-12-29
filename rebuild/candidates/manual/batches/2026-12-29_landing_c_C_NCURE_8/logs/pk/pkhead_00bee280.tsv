@@ -1,0 +1,18 @@
+# leaf ??$iter_swap@PAU?$pair@U?$pair@JJ@std@@VCEngineTextureDecal@@@std@@PAU12@@std@@YIXPAU?$pair@U?$pair@JJ@std@@VCEngineTextureDecal@@@0@0@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0__true_type@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	35	-	n	n	??4CEngineTextureDecal@@QAEAAV0@ABV0@@Z
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	?size@?$vector@VCCompositeBlendDesc@@V?$allocator@VCCompositeBlendDesc@@@std@@@std@@QBEIXZ
+NOADDR	NOADDR	-	-	pickany	7	-	n	n	?get_allocator@?$vector@VCCompositeBlendDesc@@V?$allocator@VCCompositeBlendDesc@@@std@@@std@@QBE?AV?$allocator@VCCompositeBlendDesc@@@2@XZ
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	??0?$_STLP_alloc_proxy@PAVCCompositeBlendDesc@@V1@V?$allocator@VCCompositeBlendDesc@@@std@@@std@@QAE@ABV?$allocator@VCCompositeBlendDesc@@@1@PAVCCompositeBlendDesc@@@Z
+NOADDR	NOADDR	-	-	pickany	28	-	n	n	?allocate@?$allocator@VCCompositeBlendDesc@@@std@@QAEPAVCCompositeBlendDesc@@I@Z
+NOADDR	NOADDR	-	-	pickany	18	-	n	n	?deallocate@?$allocator@VCCompositeBlendDesc@@@std@@QAEXPAVCCompositeBlendDesc@@I@Z
+NOADDR	NOADDR	-	-	pickany	47	-	n	n	??4?$pair@U?$pair@JJ@std@@VCEngineTextureDecal@@@std@@QAEAAU01@ABU01@@Z
+NEQ	NEQ	005baa6b	b,c	pickany	56	54	n	n	??0?$_Vector_base@VCCompositeBlendDesc@@V?$allocator@VCCompositeBlendDesc@@@std@@@std@@QAE@IABV?$allocator@VCCompositeBlendDesc@@@1@@Z
+NOADDR	NOADDR	-	-	pickany	14	-	n	n	??1?$_Vector_base@VCCompositeBlendDesc@@V?$allocator@VCCompositeBlendDesc@@@std@@@std@@QAE@XZ
+NEQ	NEQ	005bb346	a,b	pickany	87	55	y	y	??0?$vector@VCCompositeBlendDesc@@V?$allocator@VCCompositeBlendDesc@@@std@@@std@@QAE@ABV01@@Z
+NOADDR	NOADDR	-	-	pickany	14	-	n	n	??1?$vector@VCCompositeBlendDesc@@V?$allocator@VCCompositeBlendDesc@@@std@@@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	35	-	n	n	??0CEngineTextureDecal@@QAE@ABV0@@Z
+NOADDR	NOADDR	-	-	pickany	15	-	n	n	??1CEngineTextureDecal@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	47	-	n	n	??0?$pair@U?$pair@JJ@std@@VCEngineTextureDecal@@@std@@QAE@ABU01@@Z
+NOADDR	NOADDR	-	-	pickany	15	-	n	n	??1?$pair@U?$pair@JJ@std@@VCEngineTextureDecal@@@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	148	-	n	n	??$__iter_swap@PAU?$pair@U?$pair@JJ@std@@VCEngineTextureDecal@@@std@@PAU12@U12@@std@@YIXPAU?$pair@U?$pair@JJ@std@@VCEngineTextureDecal@@@0@00@Z

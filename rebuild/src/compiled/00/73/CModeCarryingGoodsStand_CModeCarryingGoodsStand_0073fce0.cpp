@@ -16,10 +16,11 @@
 // Vtable model: the typed CModeBase view (FABLE_RETAIL_CMODEBASE_VIRTUALS: the 12 CModeBase slots) with CModeStandBase's overrides (PASS22_VTABLE AnimUpdate /
 //   GetMovementSpeed / IsAllowingPlayerSpecialMovementMoves, ACTIVATE, DEACTIVATE), the SummonerSummon 0x008CC0B0 prelude, so the emitted
 //   ??_7CModeCarryingGoodsStand@NCreatureMode@@6B@ matches retail 0x01267AE8 in all 12 slots (vtgate2 OK; the flat CModeStandBase view put
-//   GetAnimFilter in slot 2, as the landed CModeCarryingPlateStand 0x0073FC10 still does). The ctor bytes are the same under either view.
+//   GetAnimFilter in slot 2). The ctor bytes are the same under either view.
 // TU: this object emits ??_7CModeCarryingGoodsStand@NCreatureMode@@6B@ (0x01267AE8) and its slot-0 ??_GCModeCarryingGoodsStand@NCreatureMode@@UAEPAXI@Z (0x0073FD80,
 //   the thin row that includes this file).
 // Shape: the member initialiser's implicit const char* -> CCharString conversion (the temporary is re-addressed with lea).
+#define FABLE_RETAIL_CANIMFILTERBASE_SIZE_PASS27    // the deleting destructor of CAnimFilterBase 0x0041CCE4 is a size copy in Fable.exe
 #define FABLE_RETAIL_CCHARSTRING
 #define FABLE_RETAIL_CCHARSTRING_GETCRC_INLINE
 #define FABLE_RETAIL_CDEFSTRINGTABLE

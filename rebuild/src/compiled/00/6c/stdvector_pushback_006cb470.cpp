@@ -7,6 +7,8 @@
 //   AddEngineMorph 0x006CA8C0), which binds the protected STLport spelling ...@IAEX... (the 0x006CB390 Leaf). The self leaf is unchanged
 //   (Ego_r.pdb / FableWin.pdb name only Lionhead's ?push_back@?$CArray@VCEngineTextureMorph@@@@QAEXABVCEngineTextureMorph@@@Z for this
 //   element type: the row's own name is not settled here, NOTES).
+// Inline-budget: noinline and inline_depth(2) of _ENGINE_MORPH_GROWTH_PASS33 -- the growth path calls 0x006CB0D0 / 0x006CB170, and these expand the blend allocation.
+#define FABLE_RETAIL_ENGINE_MORPH_GROWTH_PASS33   // 0x005BB346, 0x005BAF28 and the element copy are size code
 #define FABLE_RETAIL_CARRAY_PUSHBACK
 #define FABLE_STLP_OUTOFLINE_UNINIT_COPY
 #define FABLE_STLP_OUTOFLINE_UNINIT_FILL_N

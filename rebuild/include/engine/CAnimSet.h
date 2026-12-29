@@ -52,6 +52,10 @@ class CAnimSet{friend class CAnimateThing;public:
  // Opt-in (row 0x0070EC30 CAnimateThing::ClearAllAnims): Ego_r.pdb / FableWin.pdb ?Clear@CAnimSet@@QAEXXZ. Declaration only.
  void Clear();                                                         // 0x00711520
 #endif
+#ifdef FABLE_RETAIL_CANIMSET_ADDANIM
+ // Opt-in (row 0x0070D2F0): Ego_r.pdb / FableWin.pdb ?AddAnim@CAnimSet@@QAEXFM@Z. Declaration only: no layout change.
+ void AddAnim(short anim, float alpha);                                // 0x0070D2F0
+#endif
 #ifdef FABLE_RETAIL_CANIMSET_ISLOOPING
  // DEF67 hover8: add-only, default-off opt-in (row 0x008EA9F0 NCreatureMode::CModeHoverBase::UpdateHoverAnim): FableWin.pdb 0x01E9BEC0
  // ?IsLooping@CAnimSet@@QBE_NXZ, inline in retail (`test byte [set+51h],1`, 0x008EAA66 / 0x008EAB74: the Looping bit). No layout change.

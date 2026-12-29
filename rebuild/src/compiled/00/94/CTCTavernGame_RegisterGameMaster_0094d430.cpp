@@ -7,6 +7,7 @@
 //   Was the stand-in CClass_0094d430::AssignTarget_0094d430.
 // Body: the (T*) constructor of a temporary CIntelligentPointer<CThingAICreature> (0x00A01B10, vptr, SetPItem 0x00A01B90), the inline
 //   operator= (GetPItem 0x00A01B50, SetPItem on the member), ~CBaseIntelligentPointer 0x00A01C10.
+#define FABLE_RETAIL_TRESPASSER_CREATURE_POINTER_OWNER_PASS32   // ??_G 0x004D6931 is size code
 #define FABLE_RETAIL_CCHARSTRING
 #define FABLE_RETAIL_CCLASS
 #define FABLE_RETAIL_DEF_CLASS_BASE

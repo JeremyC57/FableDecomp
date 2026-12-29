@@ -20,15 +20,41 @@
 #define FABLE_RETAIL_GFSERIALISEMAPBINARYIN
 #define FABLE_RETAIL_STLP_MAP_COPY_OUTOFLINE
 #define FABLE_RETAIL_STLP_TREE_MERASE_NOINLINE
+#define FABLE_RETAIL_CHEROSTATINCREASEDATA_TREE_MERASE_SIZE_OWNER   // the tree's _M_erase 0x004DA252 is size code
 #include "engine/CMemoryDataInputStream.h"
 #include "engine/CDataOutputStream.h"
 #include "stlport/fable_map.h"
 #include "engine/EDamageAttribute.h"
 #include "engine/CHeroStatIncreaseData.h"
 #include "engine/CPersistTraits.h"
+
+namespace std {
+// _M_erase 0x004E6E43 of the outer map is called in Fable.exe and compiled in another unit: declared only.
+typedef pair<const EDamageAttribute, CHeroStatIncreaseData> CStatIncreasePerHitTypeValue;
+template<> void _Rb_tree<EDamageAttribute, CStatIncreasePerHitTypeValue, _Select1st<CStatIncreasePerHitTypeValue>, less<EDamageAttribute>, allocator<CStatIncreasePerHitTypeValue> >::_M_erase(_Rb_tree_node<CStatIncreasePerHitTypeValue>* x);
+}
 // CPersistTraits<CHeroStatIncreaseData>::TransferBinaryIn is its own specialisation (the landed 0x006DC070), out of line here; declared so the
 // generic body (FABLE_RETAIL_CPERSISTTRAITS_BINARYIN_BODY, which the EDamageAttribute key traits 0x00459083 use) is not instantiated for it.
 template<> void CPersistTraits<CHeroStatIncreaseData>::TransferBinaryIn(CMemoryDataInputStream& is, CHeroStatIncreaseData& val);
+// The key traits' TransferBinaryIn 0x00459083 is size-mode code with a frame pointer in Fable.exe: the generic body of engine/CPersistTraits.h,
+// compiled that way. It stays visible: the row uses what VC7.1 knows of it (declared only, the row's own code differs).
+// Inline-budget: #pragma auto_inline(off) -- the specialization below; without it VC7.1 expands it in the loop (596 bytes for 520), where Fable.exe
+// calls 0x00459083.
+#ifdef _MSC_VER
+#pragma optimize("y", off)
+#pragma optimize("s", on)
+#pragma auto_inline(off)
+#endif
+template<> inline void CPersistTraits<EDamageAttribute>::TransferBinaryIn(CMemoryDataInputStream& is, EDamageAttribute& val)
+{
+    EDamageAttribute tval;
+    is.Read(&tval, sizeof(EDamageAttribute));
+    val = tval;
+}
+#ifdef _MSC_VER
+#pragma auto_inline(on)
+#pragma optimize("", on)
+#endif
 
 template void FABLE_FASTCALL GFSerialiseMapBinaryIn<CHeroStatIncreaseData, EDamageAttribute, std::less<EDamageAttribute> >(CMemoryDataInputStream& is,
     std::map<EDamageAttribute, CHeroStatIncreaseData, std::less<EDamageAttribute>, std::allocator<std::pair<const EDamageAttribute, CHeroStatIncreaseData> > >& m);

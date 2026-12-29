@@ -368,6 +368,16 @@ public:
     float GetScale() const { return *reinterpret_cast<const float*>(reinterpret_cast<const unsigned char*>(this) + 0x34); }
     void SetScale(float scale);                              // 0x004BFA50
 #endif
+#ifdef FABLE_RETAIL_CTCGRAPHICAPPEARANCE_CARRIEREFFECTS
+    // Opt-in (row 0x00705D40 CTCCarryable::SetAsCarriedBy; needs FABLE_RETAIL_CTCGRAPHICAPPEARANCE_MOVEMENT for Alpha): Ego_r.pdb / FableWin.pdb
+    // ?RemoveAllMeshEffectsInheritedFromCarrier@..@@QAEXXZ, ?InheritMeshEffectsFromCarrier@..@@QAEXPBV12@@Z, declarations only, and
+    // FableWin.pdb ?GetAlpha@CTCGraphicAppearance@NGraphicAppearance@@QBEEXZ, inline in retail (the byte +0x5A). No layout change.
+    void RemoveAllMeshEffectsInheritedFromCarrier();         // 0x004BFF60
+    void InheritMeshEffectsFromCarrier(const CTCGraphicAppearance* carrier);   // 0x004C0430
+#ifndef FABLE_RETAIL_CTCGRAPHICAPPEARANCE_RANDOMMORPH
+    unsigned char GetAlpha() const { return Alpha; }
+#endif
+#endif
 #ifdef FABLE_RETAIL_CTCGRAPHICAPPEARANCE_SETALPHA
     // Nested opt-in (chunk 768, row 0x0089DA70 CGameScriptInterface::EntitySetAlpha): Ego_r.pdb / FableWin.pdb
     // ?SetAlpha@CTCGraphicAppearance@NGraphicAppearance@@QAEXE@Z (the bound spelling at 0x004BFAC0). Declaration only.

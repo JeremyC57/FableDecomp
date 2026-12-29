@@ -23,6 +23,8 @@
 // Shape (FITTED): the tattoo-site lookup is a named iterator (find before end(), retail 0x006D1734..0x006D173D); the fatness tail picks
 //   both categories into named locals before the GetFrame call (two fcom tests ahead of the call, change kept on the x87 stack).
 // TU note: /GS is this TU's (the landed Marry 0x006D18A0 of the same TU is /GS); no cookie here (no buffer).
+#define FABLE_RETAIL_STLP_RB_GLOBAL_DECREMENT_SIZE_BODY   // the _M_decrement copy 0x004294E2 is size code
+#define FABLE_RETAIL_CDEFPOINTER_CDEFCLASSBASE_RELEASE_SIZE_BODY   // homes 0x00485033 / 0x0048550C
 #define FABLE_RETAIL_CDEFCLASSBASE_GETSUBDEF_CAPPEARANCEMODIFIERDEF_SIZE_BODY   // PLAN3 N2 S2_SIZE2 size-mode opt-in: the GetSubDef<CAppearanceModifierDef> pick-any copy takes the home 0x0057FF92's size-mode body (was the /O2 body)
 #define FABLE_RETAIL_CDEFCLASSBASE_GETSUBDEF_CTATTOODEF_SIZE_BODY   // PLAN3 N2 S2_SIZE2 size-mode opt-in: the GetSubDef<CTattooDef> pick-any copy takes the home 0x005B1EFC's size-mode body (was the /O2 body)
 #define FABLE_RETAIL_CCHARSTRING
@@ -90,6 +92,32 @@
 #include "engine/CHeroMarriageDef.h"
 #include "engine/CWorld.h"
 #include "engine/CTCWife.h"
+// Copies of this unit: the shared text of clear and ~_List_base<long>, specialized inline only for the size mode their homes in Fable.exe have.
+#ifdef _MSC_VER
+#pragma optimize("s", on)
+#endif
+namespace std {
+template <> inline void _List_base<long, allocator<long> >::clear()
+{
+    _List_node<long>* cur = (_List_node<long>*)_M_node._M_data->_M_next;
+    while (cur != _M_node._M_data) {
+        _List_node<long>* tmp = cur;
+        cur = (_List_node<long>*)cur->_M_next;
+        _Destroy(&tmp->_M_data);
+        _M_node.deallocate(tmp, 1);
+    }
+    _M_node._M_data->_M_next = _M_node._M_data;
+    _M_node._M_data->_M_prev = _M_node._M_data;
+}
+template <> inline _List_base<long, allocator<long> >::~_List_base()
+{
+    clear();
+    _M_node.deallocate(_M_node._M_data, 1);
+}
+}
+#ifdef _MSC_VER
+#pragma optimize("", on)
+#endif
 
 inline float __fastcall GFFloatAbs(float f)
 {

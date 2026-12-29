@@ -13,10 +13,12 @@
 //   local allocator / pair / _Rb_tree model (family H011).
 #define FABLE_RETAIL_STLP_MAP_ORIGINAL_INSERT_BODY
 #define FABLE_RETAIL_STLP_MAP_COPY_OUTOFLINE
+#define FABLE_RETAIL_CHEROSTATINCREASEDATA_TREE_MERASE_SIZE_OWNER   // the tree's _M_erase 0x004DA252 is size code
 #include "stlport/fable_map.h"
 #include "stlport/fable_containers.h"
 #include "engine/EDamageAttribute.h"
 #include "engine/CHeroStatIncreaseData.h"
+
 namespace std {
 template _Rb_tree<EDamageAttribute, pair<const EDamageAttribute, CHeroStatIncreaseData>, _Select1st<pair<const EDamageAttribute, CHeroStatIncreaseData> >, less<EDamageAttribute>, allocator<pair<const EDamageAttribute, CHeroStatIncreaseData> > >::iterator _Rb_tree<EDamageAttribute, pair<const EDamageAttribute, CHeroStatIncreaseData>, _Select1st<pair<const EDamageAttribute, CHeroStatIncreaseData> >, less<EDamageAttribute>, allocator<pair<const EDamageAttribute, CHeroStatIncreaseData> > >::_M_insert(_Rb_tree_node_base*, _Rb_tree_node_base*, const pair<const EDamageAttribute, CHeroStatIncreaseData>&, _Rb_tree_node_base*);
 }

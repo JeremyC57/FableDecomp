@@ -1,3 +1,4 @@
+#define FABLE_RETAIL_CDEFPOINTER_CDEFCLASSBASE_RELEASE_SIZE_BODY   // homes 0x00485033 / 0x0048550C
 #define FABLE_RETAIL_STLP_VECTOR_RESIZE_ONE_DECL
 // CTCWeaponTrail::InitialiseTrails() -- once the owner's graphics are loaded, collect the weapon-trail helper pairs: weapon_pos_a/b and weapon_pos_c/d when the mesh has them, then every further "weapon_pos_*" helper that occurs exactly twice; a projectile trail when the weapon def's two projectile helpers exist; then size the per-trail state vectors
 // Inline-budget: /d2inlT65 (band T65..T67; default and T68+ expand the loop's vector<CCharString>::push_back, T60..T64 call more sites):
@@ -17,6 +18,7 @@
 //   (the landed static initialisers 0x0121E640..0x0121E6A0); the prefix literal "weapon_pos_" 0x0126A5A4.
 // Header overlay (FABLE_HDR_OVERLAY=$A/hdr): engine/NGraphicAppearance_CTCGraphicAppearance.h opt-in FABLE_RETAIL_CTCGRAPHICAPPEARANCE_HELPERNAMES.
 // The STLport helpers are out of line for the string pair, as retail calls them; the object's copy of _M_insert_overflow then equals its home 0x007704A0.
+#define FABLE_RETAIL_STLP_VECTOR_FILL_INSERT_DECL_ONLY   // vector<long>::_M_fill_insert 0x00440F00 (speed code) is only called in retail: declared, so this object carries no copy of it
 #define FABLE_RETAIL_STLP_STRING_PAIR_OUTOFLINE
 #define FABLE_STLP_OUTOFLINE_UNINIT_COPY
 #define FABLE_STLP_OUTOFLINE_UNINIT_FILL_N

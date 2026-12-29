@@ -1,47 +1,42 @@
-// Behaviour test for 0x0070D2F0 CAnimSet::AddAnim (append index + {alpha, alpha}, stamp the frame).
+// Links the row's object: CAnimSet::AddAnim. The animation goes to the end of Anims (+4), the alpha as current and last one to the end of InternalAlphas (+0x10);
+// FrameInternalAlphasUpdated (+0x28) becomes the frame of the world (CWorld::GetFrame, bound here). Both blocks grow to twice their size.
 #include <cstdio>
+#include <cstring>
 #include <cstdlib>
-#include <new>
-
-static long g_frame = 41;
-class CWorld { public: static long __fastcall GetFrame(); };   // 0x0049D870
-long CWorld::GetFrame() { return ++g_frame; }
-class CTransitionBlendAlpha { public: float Current; float Last; CTransitionBlendAlpha(float c, float l) : Current(c), Last(l) {} };
-template <class T> struct CVector {
-    T* _M_start; T* _M_finish; T* _M_end_of_storage;
-    void push_back(const T& x)
-    {
-        if (_M_finish != _M_end_of_storage) { new (_M_finish) T(x); ++_M_finish; return; }
-        unsigned int size = (unsigned int)(_M_finish - _M_start), len = size + (size < 1 ? 1 : size);
-        T* p = (T*)std::malloc(len * sizeof(T));
-        for (unsigned int i = 0; i < size; ++i) new (p + i) T(_M_start[i]);
-        new (p + size) T(x);
-        std::free(_M_start);
-        _M_start = p; _M_finish = p + size + 1; _M_end_of_storage = p + len;
-    }
-};
-class CAnimSet { public:
-    CVector<short> Anims; CVector<CTransitionBlendAlpha> InternalAlphas; unsigned long FrameInternalAlphasUpdated;
-    void AddAnim(short anim, float alpha)
-    {
-        Anims.push_back(anim);
-        InternalAlphas.push_back(CTransitionBlendAlpha(alpha, alpha));
-        FrameInternalAlphasUpdated = CWorld::GetFrame();
-    }
-};
-
+static int g_bad = 0;
+#define CHECK(c) do { if (!(c)) { ++g_bad; std::printf("line %d: %s\n", __LINE__, #c); } } while (0)
+// malloc and free of this program: every block is written down, a wrong free is counted
+struct Block { char* at; size_t size; bool live; };
+static Block g_blocks[4096]; static int g_count = 0, g_wrong = 0; static double g_room[65536]; static size_t g_used = 0;
+extern "C" void* __cdecl malloc(size_t size)
+{
+    char* at = (char*)g_room + g_used; g_used += (size + 31) & ~15u; std::memset(at, 0xCD, size);
+    Block b = { at, size, true }; g_blocks[g_count++] = b; return at;
+}
+extern "C" void __cdecl free(void* p)
+{
+    int i; for (i = 0; i < g_count; ++i) if (g_blocks[i].at == p && g_blocks[i].live) { g_blocks[i].live = false; return; }
+    ++g_wrong;
+}
+static int Live() { int i, n = 0; for (i = 0; i < g_count; ++i) n += g_blocks[i].live; return n; }
+static bool IsBlock(const void* p, size_t size) { int i; for (i = 0; i < g_count; ++i) if (g_blocks[i].at == p && g_blocks[i].live) return g_blocks[i].size == size; return false; }
+struct Alpha { float Current, Last; };
+struct Set { long UpdateMode; short *Anims, *AnimsLast, *AnimsEnd; Alpha *Alphas, *AlphasLast, *AlphasEnd; float Current, Last, Speed; unsigned long Frame; long Behind; };
+extern "C" void __fastcall Row(Set* self, int, short anim, float alpha);                        // the row's function
+#pragma comment(linker, "/alternatename:@Row@16=?AddAnim@CAnimSet@@QAEXFM@Z")
+#pragma comment(linker, "/alternatename:?GetFrame@CWorld@@SIJXZ=@Frame@0")
+static int g_frames = 0;
+extern "C" long __fastcall Frame() { return 700 + ++g_frames; }
 int main()
 {
-    CAnimSet s;
-    s.Anims._M_start = s.Anims._M_finish = s.Anims._M_end_of_storage = 0;
-    s.InternalAlphas._M_start = s.InternalAlphas._M_finish = s.InternalAlphas._M_end_of_storage = 0;
-    s.AddAnim(12, 0.5f);
-    s.AddAnim(-3, 1.0f);
-    s.AddAnim(7, 0.25f);
-    bool ok = s.Anims._M_finish - s.Anims._M_start == 3 && s.Anims._M_start[1] == -3 && s.Anims._M_start[2] == 7
-           && s.InternalAlphas._M_finish - s.InternalAlphas._M_start == 3 && s.InternalAlphas._M_start[0].Current == 0.5f
-           && s.InternalAlphas._M_start[0].Last == 0.5f && s.InternalAlphas._M_start[2].Last == 0.25f && s.FrameInternalAlphasUpdated == 44;
-    if (!ok) { std::printf("0070d2f0_TEST FAIL\n"); return 1; }
+    static const int rooms[9] = { 1, 2, 4, 4, 8, 8, 8, 8, 16 }; int i, j, before = Live(); Set s; std::memset(&s, 0, sizeof(s)); s.UpdateMode = 5; s.Current = 1; s.Last = 2; s.Speed = 3; s.Behind = 77;
+    for (i = 0; i < 9; ++i) {
+        Row(&s, 0, (short)(-300 + i * 100), 0.25f * i);
+        CHECK(s.AnimsLast == s.Anims + i + 1 && s.AnimsEnd == s.Anims + rooms[i] && IsBlock(s.Anims, rooms[i] * 2)); CHECK(s.AlphasLast == s.Alphas + i + 1 && s.AlphasEnd == s.Alphas + rooms[i] && IsBlock(s.Alphas, rooms[i] * 8));
+        for (j = 0; j <= i; ++j) CHECK(s.Anims[j] == -300 + j * 100 && s.Alphas[j].Current == 0.25f * j && s.Alphas[j].Last == 0.25f * j);
+        CHECK(s.Frame == 701 + i && g_frames == i + 1 && Live() == before + 2 && g_wrong == 0); CHECK(s.UpdateMode == 5 && s.Current == 1 && s.Last == 2 && s.Speed == 3 && s.Behind == 77);
+    }
+    if (g_bad) { std::printf("FAIL\n"); return 1; }
     std::printf("0070d2f0_TEST PASS\n");
     return 0;
 }

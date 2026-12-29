@@ -1,0 +1,13 @@
+??$_Construct@VCEngineTextureDecal@@V1@@std@@YAXPAVCEngineTextureDecal@@ABV1@@Z
+??$_Destroy@VCEngineTextureDecal@@@std@@YAXPAVCEngineTextureDecal@@@Z
+??$__copy_ptrs@PBVCEngineTextureDecal@@PAV1@@std@@YAPAVCEngineTextureDecal@@PBV1@0PAV1@ABU__false_type@0@@Z
+??0CEngineTextureDecal@@QAE@ABV0@@Z
+??0__false_type@std@@QAE@XZ
+??0random_access_iterator_tag@std@@QAE@XZ
+??1CEngineTextureDecal@@QAE@XZ
+??4CEngineTextureDecal@@QAEAAV0@ABV0@@Z
+??_GCEngineTextureDecal@@QAEPAXI@Z
+?_M_allocate_and_copy@?$vector@VCEngineTextureDecal@@V?$allocator@VCEngineTextureDecal@@@std@@@std@@IAEPAVCEngineTextureDecal@@IPBV3@0@Z
+?allocate@?$allocator@VCEngineTextureDecal@@@std@@QAEPAVCEngineTextureDecal@@IPBX@Z
+?capacity@?$vector@VCEngineTextureDecal@@V?$allocator@VCEngineTextureDecal@@@std@@@std@@QBEIXZ
+?size@?$vector@VCEngineTextureDecal@@V?$allocator@VCEngineTextureDecal@@@std@@@std@@QBEIXZ
