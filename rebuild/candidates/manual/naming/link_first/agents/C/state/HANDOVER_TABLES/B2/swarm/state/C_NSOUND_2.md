@@ -1,3 +1,4 @@
+# C_NSOUND_2: 29 December, 03:45: new agent; base 57bc23204b; HOME_CHANGE.lines has 5 lines; run1 70 EQUAL, 70 PASS, objects the same as before; ticket lane4 HELD since 03:45; rest.sh, then run.sh, expect.py, pre2.sh, fin.sh. Older state below.
 # C_NSOUND_2 (lane 4, folder lanes/CD2/n2): state 29 December, 03:25
 Coordinator's yes to the headers (02:33) is worked in. BUILD STOPPED ONCE (02:56), NOT BUILT, no stage sha. No ticket held. WAITS FOR ACCOUNT A: three entries in MAY of home_change.py: 00c169d0 00c16b10 00c48860.
 Base 53040946ed (HEAD4). 70 rows, 70 own-object tests, 9 headers; 74 landed rows join unedited (n2/joined.txt: 22 ordinary, 52 unwind rows), 144 rows in rows.txt of the built kit.

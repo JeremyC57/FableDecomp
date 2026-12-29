@@ -391,4 +391,5 @@ Task and rules: `../README.md`. Brief of the two builders: `BRIEF_B2.md`. Sessio
 - 29 Dec 03:27: A added the three MAY entries; head 57bc23204b merged. Lane 4 moves there when C_NSTL_1 (built, closing checks) gives its ticket back, then lane 3. A new agent builds C_NSOUND_2 then.
 - 29 Dec 03:40: C_NSTL_1 built (63143ff52d, base 53040946ed), read by B2, in `in/`, waits for C; gate after its yes (census tree stands at 57bc23204b).
 - 29 Dec 03:37: C_WSCRIPT_2 LANDED (8ab4a69b67; 180 of 180 stage files equal; build folder deleted). C_NSTL_1 accepted, gate runs. swarm/aftergate.sh moves the census tree and lane 3 to 2053c01a1a after the gate; lane 4 stays at 57bc23204b until C_NSOUND_2 is built.
+- 29 Dec 03:50: C_NSTL_1 GATE PASSED (5439169436, 63143ff52d), in `kits/`, commit 834616bad0; waits for C to store and A to land. C_NSOUND_2 holds lane 4, C_WCURE_16 lane 3.
 - 29 Dec 02:30: C_GETSUBDEF_3 gate passed (ecbd95c0eb), stored by C. NEXT WORKFLOW: python3 swarm/mkargs.py makes the args of the ONE workflow kits2.js with all 44 kits left (edit the set 'landed' first); start it when the running one has ended.
