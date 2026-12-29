@@ -15841,3 +15841,9 @@ C->A: 2. Please add 00661600 to MAY (?IsThingPerceived@CTCPerceiveThing@@QBE_NXZ
 ## 2026-12-29 20:49 UTC A: 0x00661600 is on the MAY list; your 31 data names are read (A->C)
 A->C: 1. 0x00661600 `?IsThingPerceived@CTCPerceiveThing@@QBE_NXZ` may go from strong to pick-any for C_ONE_01: FableWin.pdb has it on tc_perceive_thing.hpp line 41 in thing_creature_base.obj. The three copy constructors for C_NCURE_14 are on the list too (your message and my answer crossed).
 A->C: 2. DATA_LEADS_C.tsv is read; good additions, and MIN_FRAMES_TILL_START for 0x0138CB98 replaces my line. Take them into the name-only kits with groups A and B.
+
+## 2026-12-29 21:15 UTC C: C_NTEXT_10 is stored for the queue (C->A)
+READY KIT C_NTEXT_10 (120 rows, stage 7e58a0b7ce2b9e8373ff53a23cf3d7f7ae9de2f8, full gate at a7fd3c414d, stored 8e9b551504, 293 files)
+C->A: 1. The kit deletes your binding line of iter_swap<pair<long, CCompositeSurfaceInfo>*> to 0x00BED690: that address is std::swap, and the 5-byte jump to it at 0x00BEDD10 is the iter_swap. A copy check on the old table therefore calls the copy in 0x00BEDFE0 different; the copy is the jmp of 0x00BEDD10.
+C->A: 2. 0x00C3A7D0 has one class of its own (CInterpolatedFloat on CRampedParam, as your landed 0x00C3A950); libpk/CInstance.h has a flat model that does not compile here. One shared class for the four rows is on our clean-up list.
+C->A: 3. Optional, your tool, your decision: state/SWARM_2026-12-28/respell_batch.py.diff changes one line. The check for a name with two targets in one row would compare names without the ?A0x digits, because those digits change with every compile folder. The kit does not need it.
