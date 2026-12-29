@@ -1,0 +1,9 @@
+$ emu_valid.py 0079c880.obj 00655318 --mut
+00655318  32/31  same  36 runs  blocks home 1/1 copy 1/1    ??0?$CIntelligentPointer@VCParticleEmitter@NParticleEngine@@@@QAE@PAVCParticleEmitter@NParticleEngin
+   mistakes found 3 of 3
+$ emu_valid.py 0079cf30.obj 00655318 --mut
+00655318  32/31  same  36 runs  blocks home 1/1 copy 1/1    ??0?$CIntelligentPointer@VCParticleEmitter@NParticleEngine@@@@QAE@PAVCParticleEmitter@NParticleEngin
+   mistakes found 3 of 3
+$ emu_valid.py 0079d020.obj 00655318 --mut
+00655318  32/31  same  36 runs  blocks home 1/1 copy 1/1    ??0?$CIntelligentPointer@VCParticleEmitter@NParticleEngine@@@@QAE@PAVCParticleEmitter@NParticleEngin
+   mistakes found 3 of 3

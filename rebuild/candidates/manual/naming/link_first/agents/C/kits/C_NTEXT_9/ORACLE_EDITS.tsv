@@ -1,0 +1,24 @@
+address	field	old	new
+006463f0	name	CRenderTarget::DetachTarget	NPlayerGui::CDrawQuestInfo::OracleSymbolPopFront
+0064f6dc	name	DrawOracleSymbols	NPlayerGui::CDrawQuestInfo::DrawOracleSymbols
+00656082	name	std::deque<std::pair<CCharString, long>, std::allocator<std::pair<CCharString, long>>>::_M_reallocate_map	std::deque::_M_reallocate_map
+0065676f	name	std::deque<std::pair<CCharString, long>, std::allocator<std::pair<CCharString, long>>>::_M_reserve_map_at_back	std::deque::_M_reserve_map_at_back
+006569da	name	std::deque<std::pair<CCharString,long> >::_M_push_back_aux_v	std::deque::_M_push_back_aux_v
+00656e0c	name	std::deque<std::pair<CCharString,long> >::push_back	std::deque::push_back
+0066caf0	name	NCreatureMode::CModeBlock::GetAnimFilter	CRegionMinimap::GetRegionMinimapTexture
+0067b7b0	name	_global::Destroy_0067b7b0	std::_Destroy
+0067b7e0	name	CRetailVector_poly0x48::~CRetailVector_poly0x48	std::vector::_M_clear
+006c52d0	name	CPersistTraits<CIntelligentPointer<CThing> >::TransferBinaryOut	CPersistTraits::TransferBinaryOut
+00722e80	name	_Destroy_range<std::_Destroy_range<std::allocator<CSpeechFrame>_>	std::_Destroy
+00758470	name	CVectorMap<EBodyLocation,CWoundMorphs::CEntry,CKeyPairCompareLess<EBodyLocation,CWoundMorphs::CEntry> >::LowerBound	CVectorMap::LowerBound
+00758570	name	CVectorMap<EBodyLocation,CWoundMorphs::CEntry,CKeyPairCompareLess<EBodyLocation,CWoundMorphs::CEntry> >::UpperBound	CVectorMap::UpperBound
+007597c0	name	CWoundMorphs::SortMap	std::sort
+00784b20	name	CRenderTarget::DetachTarget	CTCCreatureGroupBoastingCrowd::OnNoBoastsRemain
+007ba4f0	name	CTCTavernBar::FreeBarPoint	CTCTavernBar::FreeSlot
+00802370	name	_global::InitTargetingPlayerFlags_00802370	CTCTargetingPlayer::StatRegisterClass
+00806ae0	name	SIcicleRecord_00806ae0::SIcicleRecord_00806ae0	NPlayerTargeting::CTargetPoint::CTargetPoint
+00809970	name	_global::PushBack_CElement28_00806ae0_00809970	vector::push_back
+0080aa60	name	_global::__linear_insert<CTargetPoint*, CTargetPoint, CThingCompare_BestForTargeting2>	std::__linear_insert
+008300e0	name	CTCPhysicsStandard::CanCollideWithLandscape	CThingAICreature::GetWanderWithInformation
+0083e1b0	name	CFourierAnalysis::CFourierAnalysis	CThingScriptUIDReplacer::GetReplacedUIDScript
+009263f0	name	_Med3<CIntelligentPointer<const CThing>>	std::__median

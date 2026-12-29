@@ -1,0 +1,74 @@
+# controls that pass, and why (address TAB changed instruction TAB why)
+00758470	mov eax, 0x2e8ba2e9; shr esi, 0x1f	the division by 44: the change shows only from thousands of entries on
+00758570	mov eax, 0x2e8ba2e9; shr esi, 0x1f	the division by 44: the change shows only from thousands of entries on
+0067b7b0	push 0	the flags of the deleting destructor: 4 asks for no delete either
+0067b7e0	push 0; je	flags as above; free of no block does nothing
+007597c0	mov eax, 0x2e8ba2e9; shr eax, 0x1f; mov ebx, [esp+0x10]	the division by 44; the comparator is an empty class, its one byte has no meaning
+00637f40	mov al, 1	any value but 0 is true
+006380c0	from 3a on: the copy loop (44 54 57 5a 5d 61), 66, 6e, 80	erase(begin(), end()): nothing lies behind the end, so the copy never runs
+006380c0	4 mov eax, [esi+0xc]	the loop's first bound only: the second is read again at 2c
+006380c0	92 mov eax, [edx+4]	the root handed to _M_erase: another node frees less, which only the heap knows
+00638540	and edx, 0x7f (2f, 56)	the rounding of a division by 128 for negative widths
+0071a6d0	mov al, 1; mov edi, [esp+0xc]	any value but 0 is true; the slot above holds the same address in this build of the test
+006569da	push 0x80	a bigger block holds the 128 bytes too
+0067ee30	24 mov edx, 0xffffffe4; 4b test ah, 0x41; 50 lea ecx; 54 mov eax, 0x92492493; 62 shr eax, 0x1f; 99 mov eax, [esp+0x3c]	the way to the count (i - first) / 28 for a few elements; the comparator is an empty class
+006a8d30	0 mov eax, [esp+4]; mov al, 1	the slot above holds the same address in this build of the test; any value but 0 is true
+00757870	f mov edx, [esi+4]	the start of a search that comes back to the same place for the sorted entries of the test
+00757870	16 mov al, [esi+0xc]	the byte of the empty comparator, never read
+00757870	3f, 8d mov eax, 0x2e8ba2e9; 4b, 9a shr, 0x1f	the division by 44: the change shows only from thousands of entries on
+00757930	12 mov al, [esi+0xc]	the byte of the empty comparator, never read
+00757930	2e mov eax, 0x2e8ba2e9; 3a shr eax, 0x1f	the division by 44, as above
+00757990	1d, 27, ce, 143 (jumps turned round)	comparisons of the upper half of a 64-bit count: both halves are 0 here, the jump is not taken either way
+00757990	a9 mov eax, 0x2e8ba2e9; b5 shr eax, 0x1f	the division by 44, as above
+00757990	f5 and ecx, 3	the bytes behind the last whole word: an entry has 44 bytes, none are left over
+00757990	12d mov al, [esi+0xc]	the byte of the empty comparator, never read
+007ba4f0	7 test ch, 0x40; 46, 4a mov, [esp+8]	the path for a pointer that is not set: the next bit of the flags is clear as well, the slot below is never read
+007ba8c0	3 and esp; 6 sub esp	the frame: a larger one works too
+007ba8c0	12 test ch, 0x40	the path for a pointer that is not set: the next bit is clear as well
+007ba8c0	37, e5 cmp, [eax]	the kind of the first entry: the first try of a search, the search finds the entry also without it
+007ba8c0	60 mov eax, [ebx+0x10]	the start of the points: the next word is the end of the storage
+007ba8c0	76, 8d mov [esp+0x24], 0; 167 lea ecx, [esp+0x48]; 170 lea edx, [esp+0x40]	a slot of the frame moved by a word that nobody else uses
+007ba8c0	7e push 0; 14e push 1	flags: any value but 0 is true
+007ba8c0	1e0 mov al, 1	any value but 0 is true
+008076d0	the constant and the shift of a division	the same result for the counts of the test
+00809970	25 push 1; 29 the tag's address	a flag, any value but 0 is true; the tag is an empty class
+0080aa60	19 push 0; 1b lea ecx, [esp+0x10]	the null distance pointer and the address of the empty tag, neither is read
+00829d90	9d, 126, 131, 145, 14e, 25a, 263, 26c, 275 lea ecx, [esp+n]	the place of a temporary string: the string next to it takes the place, the test counts strings and does not name them
+00829d90	cc to d8, e6 to f2 push 0; f4 lea ecx, [esp+0x4c]	the fields of an empty date, which the assignment before the first comparison replaces
+00829d90	1e4 mov ecx, 7	the number of words of a date: more words are copied into free places
+0064f6dc	3 sub esp, 0x80	a larger frame works too
+00851920	19 mov ebx, 1; 37 test bl, 1; 65 push 1	the flag bit of a temporary: 5 has the bit of 1 too; any value but 0 is true
+00897630	ac mov al, 1	any value but 0 is true
+008abbf0	31 mov [esi+4], 0	the same slot is cleared again by the next instruction
+008b7ed0	1b lea of canUnsheathe	the address of an answer that is never read
+008ef950	6c the distance argument; 6e the tag's address	an argument that is not used; the tag is an empty class
+00949320	c test [eax+0x34], 0x2000000; 44 mov eax, [esp+4]	the path for a pointer that is not set
+0094a6d0	67 the address of `reached`	an answer that is never read
+0094aac0	38 mov al, 1	any value but 0 is true
+00954c60	5b mov al, 1	any value but 0 is true
+00956650	mov al, 1	any value but 0 is true
+0095a7d0	4d, 87, 8f, 55, 94	the address of the empty filter and the place that holds it
+0095a7d0	5e, 83, ad	the address of the event found and the frame in it, equal after the first question; mov al, 1: any value but 0 is true
+0095c680	19 add eax, 8	the result is not read
+0095c720	19 add eax, 8	the result is not read
+0095fed0	8, f0, 11f, 12e, 133, 157	flag bits that say which temporaries live, set back before they are read again
+0095fed0	90, c5 (kind of the first entry); d1 (pointer that is not set)	as in 007ba8c0
+0095fed0	119, 183; 14f	any value but 0 is true; a word cleared after its last use
+009624d0	c3, 212, 267 push 1; 1bf, 1fb test ah	flags, any value but 0 is true; the bit for a value that is not a number
+0096d2d0	a8 mov al, 1	any value but 0 is true
+0097b780	34 test byte [eax+0x91], 1; 4b test ah, 5	the added bit of the flags is clear in the test; the bit for a value that is not a number
+007a4140	3d, 41, 4c, 50	the position for the median: another element is picked for the split, the order at the end is the same
+007a4140	93, 96	the position for the call of itself: the words of the copy before stand there still
+007a4140	99, bb push 0	the type argument: nobody reads its value
+009ccdf0	bd	a head whose only right son is the root is not in the test
+0094f090	86, a0	the height of the direction is always 0, so its product stays 0
+009624d0	5f, a6 cmp, [eax]	the kind of the first entry: the first try of a search, as in 007ba8c0
+009624d0	1e5, 1e9	both heights are 0, so their product stays 0
+009624d0	2b1 push 1	any value but 0 is true
+008326a0	a7 push 1; f6 push 1	any value but 0 is true
+008326a0	189 mov eax, [esp+0x40]	the pointer given to operator delete: the word beside it is 0, only the heap knows that the block stays
+006f1bf0	23 mov eax, [eax+4]	the root handed to _M_erase: another node frees less, which only the heap knows
+006f1bf0	a1 je (turned round)	free of the node is left out, which only the heap knows
+00656082	7b shl eax, 2; a2 add edx, 4	a larger block; one more pointer is copied, into a place of the new map that nobody reads
+00656082	8d and [ebp-4], 0	the path for a map of no places, which the function never asks for
+00656082	bb je (turned round)	free of the old map is left out, which only the heap knows

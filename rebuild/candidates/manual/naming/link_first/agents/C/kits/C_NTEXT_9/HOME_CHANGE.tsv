@@ -1,0 +1,2 @@
+address	from	to	rule
+00806ae0	NODUPLICATES	ANY	copy constructor of NPlayerTargeting::CTargetPoint, written by the compiler: class records of Ego_r.pdb and FableWin.pdb; no source line in FableWin.pdb (tc_targeting_player.obj, number 58)
