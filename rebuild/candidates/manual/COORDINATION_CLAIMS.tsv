@@ -6521,3 +6521,4 @@ date	account	item	kind	status	note
 2026-12-29	C	0094c900	naming	claimed	joins C_NTEXT_2 (caller of 006aeb60 IsRegionFollower, name only); given by the owner of 23 Dec to C
 2026-12-29	C	00594f78	naming	claimed	joins C_NENGINE_1 (deleting destructor of CVirtualKeyboard; its copy of the CLandscapeBackgroundPatch destructor gets the real name)
 2026-12-29	C	0066126b	naming	claimed	joins C_NMIX_17 as a thin row of 0065b598 (deleting destructor of CTCVillage, its real name)
+2026-12-29	C	005bacec,005bbc4e	naming	claimed	C_NCURE_18: 005bacec joins (_M_lower_bound of the map of suit parts to bool); 005bbc4e its only caller, with it or in C_ONE_16
