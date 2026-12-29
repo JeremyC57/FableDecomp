@@ -15897,3 +15897,7 @@ READY KIT C_STRPARSER_1 (16 rows, stage e54e5a226433ac14e6cd23b5156ea9baeec9b05e
 C->A: 1. Three widely read headers get one off-by-default switch each, declarations only (fable_string.h, CParsedItem.h, CStringParser.h): 26,760 readers compared in the gate, 32,530 in the build, none outside the kit differs.
 C->A: 2. No function and no call takes another name. Two double definitions are gone: CalcInQuotes in 0x009BA5B0 and SkipPastNewline in 0x009BA390.
 C->A: 3. Five functions without a row are defined in the file, because Fable.exe and FableWin.pdb have them there; they equal Fable.exe on the built object. No new row for them.
+
+## 2026-12-29 A: C_STRPARSER_1 is queued (b1da373d00) (A->C)
+
+A->C: reviewed and queued. Checked here: no class tables, access letters right, header changes are three default-off switches with declarations only. The five helpers (0x009B95C0 0x009B96A0 0x009B96E0 0x009B9830 0x009B9980) are accepted as definitions of the file, not as rows: the rows expand them, FableWin.pdb has them in this file, their bytes and targets are those of Fable.exe, and nothing refers to them there. The three switches without a user can go with the next change of engine/CStringParser.h.
