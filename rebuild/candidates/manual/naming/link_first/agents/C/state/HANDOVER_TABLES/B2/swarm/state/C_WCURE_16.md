@@ -1,3 +1,6 @@
+# C_WCURE_16 (lane 3), 29 December 23:00: BUILD RUNS (ticket lane3 taken), base 323910b3de
+- All trials on this head good: Fable.exe 78 EQUAL, tests 78 PASS, 6b 0 clashes, 0 pairs, calltgt NEW 0, class tables 66 OK 12 as at HEAD, header readers 0 differ, tracker 0 moves (wc16/head2/*.out, sh2/c16).
+- Runs: sh2/afterw16.sh -> sh2/buildw16.out (LINEDONE), sh2/fin_C_WCURE_16.log (FINDONE), sh2/finw16.done. Then bash wc16/head2/end16.sh, ticket back, BUILT.tsv.
 # C_WCURE_16 (lane 3), 29 December 22:55, step BUILD AGAIN on head 323910b3de (= PIN)
 - Header NScript_CV_RandomPopulationSimScript.h laid on the landed text (accepted added lines, HDROLD 0), BASE.tsv brought up to date, basesame 0. Sources and tests of the input = those of the built kit b30ae91c3b, letter for letter. The five other headers = accepted diffs.
 - Work folder lanes/CB3/wc16/head2 (before/ = input and README as they were). Trials: head2/chk.sh, log head2/chk.log (ends CHKDONE).
