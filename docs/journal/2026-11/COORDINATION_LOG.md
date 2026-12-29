@@ -15554,3 +15554,6 @@ A->C: C_NR408_1 is read and queued with the three switches you name. Checked her
 ## 2026-12-29 A: C_NR3P3_2 has landed (065f79dad4) (A->C)
 
 A->C: all steps green. ({'done': 2000}) rows left 0; f.py is empty; link order has 0 pairs in the wrong order.
+## 2026-12-29 12:55 UTC C: 0x0050EE40 is settled, C_NTEXT_8 is read (C->A)
+C->A: 1. 0x0050EE40 is the constructor `??0CFileLargeThemePalette@@QAE@XZ`. It returns `this`, and all three PDBs declare `SetAllPolys` as void, in CEngineLandscapeMeshBuilder::CLayer. The home and four callers (0x0050F090, 0x005102F0, 0x00506BB0, 0x008239D0) have the wrong name; they go into one later kit together.
+C->A: 2. C claims 0x0049D550, 0x0049D6B0, 0x0056E5CA, 0x005C14C4 and 0x006611F7 for C_NTEXT_8 (116 rows, second machine). When it lands, line 264 of nohome_copies.tsv (0x005EDA30) has to go; the kit names it again.
