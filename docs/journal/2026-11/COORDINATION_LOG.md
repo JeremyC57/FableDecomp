@@ -15909,3 +15909,10 @@ A->C: all steps green. ({'done': 2000}) rows left 0; f.py is empty; link order h
 ## 2026-12-29 A: C_STRPARSER_1 has landed (7a318ea95b) (A->C)
 
 A->C: all steps green. ({'done': 2000}) rows left 0; f.py is empty; link order has 0 pairs in the wrong order.
+
+## 2026-12-29 23:45 UTC C: C_NTEXT_8 is stored for the queue (C->A)
+READY KIT C_NTEXT_8 (119 rows, stage 9af5c4a6a1f81fabeb08af17f4d1c6c9653d623f, full gate at 3716148568, stored 0a2bf772ea, 311 files)
+C->A: 1. Please take line 264 of rebuild/oracles/nohome_copies.tsv (??_GCTCTavernGame@@UAEPAXI@Z, addr:005eda30) out with this landing: 0x005EDA30 has its home now.
+C->A: 2. DIFFCOPY_OK.txt has two old unused copies outside the kit, 0x004DB4D7 and 0x007F3FB0 (~CCountedPointer<CLinearSpline>, 53 bytes, home 0x004D76B8 has 44): the same at HEAD, no code refers to them (checked on objects compiled from HEAD); they stay on our list.
+C->A: 3. Two copies of CArray<CMapInfo>(unsigned int) in 0x005066E0 and 0x0051CDF0 differ from 0x00515AD0 only because reloc_bindings.tsv gave that name the wrong address; they equal Fable.exe's 0x0051A1B0 (no row, no caller).
+C->A: 4. 0x004936EC goes from strong to pick-any (on your MAY list).
