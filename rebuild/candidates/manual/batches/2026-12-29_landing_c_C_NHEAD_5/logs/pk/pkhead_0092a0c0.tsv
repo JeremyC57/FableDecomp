@@ -1,0 +1,7 @@
+# leaf ?GetDummy@CAIStateGroupApprenticeHeroMethods@@QAE_NXZ  source_a=yes  
+EQ	EQ	0040f020	b	pickany	60	60	n	n	?LowerBound@CInterfaceMap@@QAEPAUSEntry@1@PBJ@Z
+NOADDR	NOADDR	-	-	pickany	80	-	n	n	?GetDummyName@@YA?AVCCharString@@J@Z
+NOADDR	NOADDR	-	-	pickany	4	-	n	n	?Brain@CAIStateGroupApprenticeHeroMethods@@QBEPAVCAIBrain@@XZ
+NOADDR	NOADDR	-	-	pickany	43	-	n	n	?Random@CAIStateGroupApprenticeHeroMethods@@QAEKK@Z
+NOADDR	NOADDR	-	-	pickany	60	-	n	n	?IsDummyTypeLegal@CAIStateGroupApprenticeHeroMethods@@SA_NJ@Z
+NOADDR	NOADDR	-	-	pickany	86	-	n	n	??$GetInterface@UCTCInformation@@@CThing@@QAE_NPAPAUCTCInformation@@J@Z

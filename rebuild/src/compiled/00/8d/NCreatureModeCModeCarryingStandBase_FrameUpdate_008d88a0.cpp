@@ -1,98 +1,64 @@
 // NCreatureMode::CModeCarryingStandBase::FrameUpdate() -- base frame update, then keep the carrying pose as a combination anim (type 0x18): drop it while the main anim is of type 1, otherwise add the derived mode's carrying animation when it is not already playing
-// Leaf: FrameUpdate
-// Plan phase 3 (2026-11-04), CVectorMap wave: the local CVectorMap / CKeyPairCompareLess / CArray / STLport stand-ins replaced by the shared engine/CVectorMap.h (Ego_r: CVectorMap<K,V,CompareType> derives CArray<pair<K,V> >, Compare +0x0C, Dirty +0x0D); map ends read through the inherited end().
+// Leaf: ?FrameUpdate@CModeCarryingStandBase@NCreatureMode@@UAEXXZ
 // Retail: Fable.exe (TLC, VC7.1) @ 0x008D88A0, 181 bytes (`ret`; vtable 0x01267400 slot 3).
-// Callees: CTCCreatureModeManager::CModeBase::FrameUpdate 0x0073AC50 (qualified base call); CVectorMap<ETCInterfaceType,
-// CTCBase*>::LowerBound 0x0040F020 (inlined GetInterface, CTCAnimationComplex = type 0x5a, bit 26 of +0x28; the result is used
-// unconditionally); CTCAnimationComplex::GetAnimation 0x0070B460 (manifest "CWorld::DrawGetEnvironment" is propagated);
-// CAnimateThing::FindCombinationAnim 0x0070C4E0, AddCombinationAnim(const CAnimInit&, long, long, bool, bool) 0x0070D780,
-// RemoveCombinationAnimsOfType 0x0070D8C0 (manifest "CSpellContainerList::AddChild" is propagated); CAnimInit::Set 0x0070C050
-// (manifest "CInitRumble"); this mode's pure virtual slot 12 (+0x30: the carrying animation index, -1 for none).
-// Layout: CModeBase ParentThing +0x04; CAnimateThing's main CAnimSet type byte +0x50.
-// Shape: the CAnimInit record (inline member zeroing + Set) as in CModeBlock::AnimUpdate 0x008D8DD0; the zero words reuse the
-// null result of FindCombinationAnim in eax.
-class CTCBase;
-
+// Name: FableWin.pdb ?FrameUpdate@CModeCarryingStandBase@NCreatureMode@@UAEXXZ.
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_CDEFSTRINGTABLE
+#define FABLE_RETAIL_CCLASS
+#define FABLE_RETAIL_BASE_OBJECT
+#define FABLE_RETAIL_DEF_CLASS_BASE
+#define FABLE_RETAIL_CTCBASE
+#define FABLE_RETAIL_CTHING
 #define FABLE_RETAIL_CTHING_GETTC_EXPANDED
+#define FABLE_RETAIL_CTHINGPHYSICAL
+#define FABLE_RETAIL_CTHINGGAMEOBJECT
+#define FABLE_RETAIL_CTHINGCREATUREBASE
+#define FABLE_RETAIL_CINTELLIGENTPOINTER
+#define FABLE_RETAIL_CCREATUREACTIONBASE
+#define FABLE_RETAIL_CMODEBASE_VIRTUALS
+#define FABLE_RETAIL_CMODEBASE_PARENTTHING
+#define FABLE_RETAIL_CTCCREATUREMODEMANAGER
+#define FABLE_RETAIL_CMODESTANDBASE
+#define FABLE_RETAIL_C3DVECTOR
+#define FABLE_RETAIL_LOOK_HEAD_ANIM
+#define FABLE_RETAIL_CANIMATETHING_MAINANIM
+#define FABLE_RETAIL_CANIMSET_TYPE
+#define FABLE_RETAIL_CANIMATETHING_UPDATEANIMATION
+#define FABLE_RETAIL_CMODESTRAFE_ANIMUPDATE_PASS32
+#define FABLE_RETAIL_CANIMSET_STRAFE_FINISHED_INLINE
+#include "fable_string.h"
+#include "engine/C3DVector.h"
 #include "engine/CThing.h"
-#include "engine/CVectorMap.h"
-typedef CVectorMap<ETCInterfaceType, CTCBase*, CKeyPairCompareLess<ETCInterfaceType, CTCBase*> > CInterfaceMap;
+// The home of the CAnimInit constructor, 0x005B33F4, is a size-mode copy.
+#ifdef _MSC_VER
+#pragma optimize("s", on)
+#endif
+#include "engine/CAnimInit.h"
+#ifdef _MSC_VER
+#pragma optimize("", on)
+#endif
+#include "engine/CTCCreatureModeManager.h"
+namespace NCreatureMode { class CModeStrafe; }
+#include "engine/CAnimateThing.h"
+#include "engine/CTCAnimationComplex.h"
+#include "engine/CTCCreatureModeManager.h"
+#include "engine/CModeStandBase.h"
 
-struct CBlendPair {                        // the two floats at CAnimInit +0x18, zeroed by their ctor
-    float m_first;
-    float m_second;
-    CBlendPair() : m_first(0.0f), m_second(0.0f) { }
-};
+#include "engine/NCreatureMode_CModeCarryingWeaponStand.h"
 
-enum EAnimUpdateMode { ANIM_UPDATE_MODE_0, ANIM_UPDATE_MODE_1, ANIM_UPDATE_MODE_2 };   // Ego_r.pdb enum (the Init parameter type)
-class CAnimInit { public:                         // 0x2c bytes
-    long          Mode;                    // +0x00
-    unsigned char AnimType;                // +0x04
-    bool          Flag05;                  // +0x05
-    long          AnimIndex;               // +0x08
-    float         Scales[3];               // +0x0c
-    CBlendPair    Blend;                   // +0x18
-    unsigned long Flags;                   // +0x20
-    long          Arg24;                   // +0x24
-    long          Percent;                 // +0x28
-    void Init(unsigned char type, unsigned long typeFlags, long anim, EAnimUpdateMode updateMode, bool looping, unsigned long flags, long priority);   // 0x0070C050 (Ego_r.pdb CAnimInit::Init)
-    CAnimInit(long animType, long arg24, long animIndex, long mode, bool flag05, unsigned long flags, long percent)
-    {
-        Init((unsigned char)animType, arg24, animIndex, (EAnimUpdateMode)mode, flag05, flags, percent);
-    }
-};
-
-class CAnimSet;
-
-class CAnimateThing { public:
-    unsigned char _pad00[0x50];
-    unsigned char CurrentAnimType;         // +0x50 (main CAnimSet)
-    CAnimSet* GetFirstCombinationAnimFromType(long type);   // 0x0070C4E0; NF299: PDB name, was FindCombinationAnim
-    void AddCombinationAnim(const CAnimInit& init, long a, long b, bool c, bool d);   // 0x0070D780
-    void RemoveCombinationAnimsOfType(long type);   // 0x0070D8C0
-};
-
-class CTCAnimationComplex { public:               // interface type 0x5a
-    CAnimateThing& GetAnimation();         // 0x0070B460
-};
-
-struct CModeBase {                         // CTCCreatureModeManager::CModeBase, retail 0x1c
-    virtual void v00();
-    virtual void v01();
-    virtual void v02();
-    virtual void FrameUpdate();            // slot 3, 0x0073AC50
-    virtual void v04(); virtual void v05(); virtual void v06(); virtual void v07();
-    virtual void v08(); virtual void v09(); virtual void v10(); virtual void v11();
-    CThing*       ParentThing;             // +0x04
-    unsigned char _body[0x14];
-};
-
-struct CModeStandBase : CModeBase {        // retail 0x68 (does not override FrameUpdate)
-    unsigned char _stand[0x4c];
-};
-
-namespace NCreatureMode {
-
-struct CModeCarryingStandBase : CModeStandBase {   // vtable 0x01267400
-    virtual void FrameUpdate();
-    virtual long GetCarryingAnimIndex() = 0;        // slot 12 (+0x30)
-};
-
-void CModeCarryingStandBase::FrameUpdate()
+void NCreatureMode::CModeCarryingStandBase::FrameUpdate()
 {
     CModeStandBase::FrameUpdate();
-    CTCAnimationComplex* animation;
-    ParentThing->GetTC(TCI_ANIMATION, &animation);
-    CAnimateThing& animate = animation->GetAnimation();
-    if (animate.CurrentAnimType != 1) {
-        long index = GetCarryingAnimIndex();
-        if (index != -1 && animate.GetFirstCombinationAnimFromType(0x18) == 0) {
-            CAnimInit init(0x18, 0, index, 1, true, 0, 100);
-            animate.AddCombinationAnim(init, 0, 0, false, false);
+    CTCAnimationComplex* ptc_animation;
+    ParentThing.GetTC(TCI_ANIMATION, &ptc_animation);
+    CAnimateThing& animation = ptc_animation->GetAnimation();
+    if (animation.GetMainAnimType() != 1) {
+        long index = GetHoldingAnimIndex();
+        if (index != -1 && animation.GetFirstCombinationAnimFromType(0x18) == 0) {
+            CAnimInit init(0x18, 0, index, ANIM_UPDATE_FROM_SPEED, true, 0, 100);
+            animation.AddCombinationAnim(init, 0, 0, false, false);
         }
     }
     else
-        animate.RemoveCombinationAnimsOfType(0x18);
-}
-
+        animation.RemoveCombinationAnimsOfType(0x18);
 }

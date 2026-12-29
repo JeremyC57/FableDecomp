@@ -1,0 +1,9 @@
+??A?$CArray@U?$pair@MVCCameraTag@CSubtitledMessage@@@std@@@@QBEABU?$pair@MVCCameraTag@CSubtitledMessage@@@std@@I@Z
+??A?$CArray@U?$pair@MVCCharString@@@std@@@@QBEABU?$pair@MVCCharString@@@std@@I@Z
+??A?$CArray@U?$pair@MW4EConversationAttitude@@@std@@@@QBEABU?$pair@MW4EConversationAttitude@@@std@@I@Z
+?GetAnimationTags@CSubtitledMessage@@QBEABV?$CVectorMap@MVCCharString@@V?$CKeyPairCompareLess@MVCCharString@@@@@@XZ
+?GetAttitudeTags@CSubtitledMessage@@QBEABV?$CVectorMap@MW4EConversationAttitude@@V?$CKeyPairCompareLess@MW4EConversationAttitude@@@@@@XZ
+?GetCameraTags@CSubtitledMessage@@QBEABV?$CVectorMap@MVCCameraTag@CSubtitledMessage@@V?$CKeyPairCompareLess@MVCCameraTag@CSubtitledMessage@@@@@@XZ
+?begin@?$vector@U?$pair@MVCCameraTag@CSubtitledMessage@@@std@@V?$allocator@U?$pair@MVCCameraTag@CSubtitledMessage@@@std@@@2@@std@@QBEPBU?$pair@MVCCameraTag@CSubtitledMessage@@@2@XZ
+?begin@?$vector@U?$pair@MVCCharString@@@std@@V?$allocator@U?$pair@MVCCharString@@@std@@@2@@std@@QBEPBU?$pair@MVCCharString@@@2@XZ
+?begin@?$vector@U?$pair@MW4EConversationAttitude@@@std@@V?$allocator@U?$pair@MW4EConversationAttitude@@@std@@@2@@std@@QBEPBU?$pair@MW4EConversationAttitude@@@2@XZ

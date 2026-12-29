@@ -1,58 +1,43 @@
 // NCreatureMode::CModeDragonRearUp::FrameUpdate() -- base update; while the dragon is not busy count the rear-up timer down, and at zero set it performing the "rear up out of" action
-// Leaf: ?FrameUpdate@CModeDragonRearUp
+// Leaf: ?FrameUpdate@CModeDragonRearUp@NCreatureMode@@UAEXXZ
 // Retail: Fable.exe (TLC, VC7.1) @ 0x008E0730, 75 bytes (+ int3 padding), `ret`; vtable 0x01268420 slot 3.
-// Callees: CModeBase::FrameUpdate @ 0x0073AC50 (qualified), CThingCreatureBase::IsPerformingAnyAction @ 0x006622A0,
-//   CCreatureAction_DragonRearUpOutOf::CCreatureAction_DragonRearUpOutOf(CThingCreatureBase*) @ 0x008F5020 (landed; the manifest
-//   label "CCombatAction_GenericResponseToDecapitation" is propagated: the ctor stores vtable 0x01288A64 =
-//   CCreatureAction_DragonRearUpOutOf), CThingCreatureBase::SetCurrentAction @ 0x006644F0, ~CCombatActionBase @ 0x0062E900.
-// Name: FableWin.pdb `?FrameUpdate@CModeDragonRearUp@NCreatureMode@@UAEXXZ` (slot 3).
-// Layout: Ego_r.pdb CModeDragonRearUp (0x78): CModeStandBase 0x68, Filter +0x68, Timer +0x74.
-// Shape: the creature is a named local read once (edi) for the busy test, the ctor argument and the call; the timer is
-//   decremented in memory (`dec [esi+74h]`) and re-read for the test.
-// Naming (NF459, r454b unit with 0x008F5020): the CCreatureAction_DragonRearUpOutOf constructor takes `CThingCreatureBase&` (PDB spelling ??0CCreatureAction_DragonRearUpOutOf@@QAE@AAVCThingCreatureBase@@@Z); the construction passes `*p` for `p`, the same pointer, so the object is unchanged but for the callee name.
-class CCreatureActionBase;
-
-class CThingCreatureBase { public:
-    bool IsPerformingAnyAction() const;          // 0x006622A0
-    bool SetCurrentAction(const CCreatureActionBase& action);   // 0x006644F0
-};
-
-class CCreatureActionBase { public:               // retail sizeof 0xa8
-    virtual void v00();
-    unsigned char _body[0xa4];
-};
-class CCombatActionBase : public CCreatureActionBase { public:   // retail sizeof 0x114
-    unsigned char _combat[0x6c];
-    virtual ~CCombatActionBase();                  // 0x0062E900
-};
-class CCreatureAction_DragonRearUpOutOf : public CCombatActionBase { public:
-    CCreatureAction_DragonRearUpOutOf(CThingCreatureBase& owner);   // 0x008F5020
-};
-
-struct CModeBase {                         // CTCCreatureModeManager::CModeBase, retail 0x1c
-    virtual void v00();
-    CThingCreatureBase* ParentThing;       // +0x04
-    unsigned char       _body[0x14];
-    void FrameUpdate();                    // 0x0073AC50
-};
-struct CModeStandBase : CModeBase {        // retail sizeof 0x68
-    unsigned char _stand[0x4c];
-};
-
-namespace NCreatureMode {
-struct CModeDragonRearUp : CModeStandBase {   // vtable 0x01268420
-    unsigned char Filter[0x0c];            // +0x68 CAnimFilterOfGroup
-    long          Timer;                   // +0x74
-    virtual void FrameUpdate();
-};
-}
+// Name: FableWin.pdb ?FrameUpdate@CModeDragonRearUp@NCreatureMode@@UAEXXZ.
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_CDEFSTRINGTABLE
+#define FABLE_RETAIL_CCLASS
+#define FABLE_RETAIL_BASE_OBJECT
+#define FABLE_RETAIL_DEF_CLASS_BASE
+#define FABLE_RETAIL_CTCBASE
+#define FABLE_RETAIL_CTHING
+#define FABLE_RETAIL_CTHING_GETTC_EXPANDED
+#define FABLE_RETAIL_CTHINGPHYSICAL
+#define FABLE_RETAIL_CTHINGGAMEOBJECT
+#define FABLE_RETAIL_CTHINGCREATUREBASE
+#define FABLE_RETAIL_CINTELLIGENTPOINTER
+#define FABLE_RETAIL_CCREATUREACTIONBASE
+#define FABLE_RETAIL_CMODEBASE_VIRTUALS
+#define FABLE_RETAIL_CMODEBASE_PARENTTHING
+#define FABLE_RETAIL_CTCCREATUREMODEMANAGER
+#define FABLE_RETAIL_CMODESTANDBASE
+#define FABLE_RETAIL_C3DVECTOR
+#define FABLE_RETAIL_KRAKEN_ROAR
+#define FABLE_RETAIL_CTHINGCREATUREBASE_ACTIONQUERY
+#define FABLE_RETAIL_CCREATUREACTION_DRAGONREARUPOUTOF_VIRTUAL_MODEL
+#define FABLE_RETAIL_CCREATUREACTION_DRAGONREARUPOUTOF_CONSTRUCTORS
+#include "fable_string.h"
+#include "engine/C3DVector.h"
+#include "engine/CThing.h"
+#include "engine/CThingCreatureBase.h"
+#include "engine/CCreatureActionBase.h"
+#include "engine/CCreatureAction_DragonRearUpOutOf.h"
+#include "engine/NCreatureMode_CModeDragonRearUp.h"
 
 void NCreatureMode::CModeDragonRearUp::FrameUpdate()
 {
     CModeBase::FrameUpdate();
-    CThingCreatureBase* creature = ParentThing;
-    if (!creature->IsPerformingAnyAction())
+    CThingCreatureBase& creature = static_cast<CThingCreatureBase&>(ParentThing);
+    if (!creature.IsPerformingAnyAction())
         --Timer;
     if (Timer <= 0)
-        creature->SetCurrentAction(CCreatureAction_DragonRearUpOutOf(*creature));
+        creature.SetCurrentAction(CCreatureAction_DragonRearUpOutOf(creature));
 }

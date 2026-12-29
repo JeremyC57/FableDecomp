@@ -19,16 +19,15 @@
 //   ~CCreatureActionBase 0x00693EF0, CThingCreatureBase::SetCurrentAction 0x006644F0 / GetRandomAnimFromName 0x00662D80 /
 //   GetAnimDuration 0x006627F0; NCreatureMode::IsAbleToUseConversationAnimations 0x0085F180; GFFloatRandom 0x004978A0 (seed
 //   CMainGameComponent +0x1613C); the private siblings IsCameraToBeSetupDueToMovedSetupPositions 0x00713010, SetUpCamera 0x00715A70,
-//   SetUpTextAndSpeech 0x00716B30. Data: CurrentCameraTagIndex 0x01380C34, DefaultCameraTags 0x013BAD18, ConstantFPS 0x01375550,
+//   SetUpTextAndSpeech 0x00716B30. Data: DefaultCameraTagIndex 0x01380C34, DefaultCameraTags 0x013BAD18, ConstantFPS 0x01375550,
 //   "CONV_GENERAL" 0x01265994, 0.5f 0x0122F59C.
 // Shape (chunk 2010): the tag tests are `key * GameTurnDuration <= UpdateCounter` (product first, `test ah,1 ; jne`; the
 //   `UpdateCounter >= ...` spelling loads the counter first and tests 0x41); the gesture's animation duration takes a named
 //   creature reference and a named fps local ahead of the call (retail reads ConstantFPS before GetAnimDuration and keeps it in
 //   the frame for the `fimul`, 0x007170B0 / 0x007170BA); the CSoundPair arguments are CSoundPair(0) (two zero stores).
-// Header overlay: CTCTalk.h SPEECHSAMPLEPLAYING, CThingCreatureBase.h ANIMDURATION, CSubtitleRenderer.h CLICKPAST, the
-//   CCreatureAction_PlayAnimation(WithLookTurning) IMPLICIT_DTOR and the CCreatureAction_PlayConversationAnimation retail model
-//   (hdr/README.md). CActionTalkBase / CSubtitledMessage have no shared header yet: the row-local models of the landed sibling
-//   0x00716B30 at the retail offsets (header debt, NOTES.md).
+// Switches: CTCTalk.h SPEECHSAMPLEPLAYING, CThingCreatureBase.h ANIMDURATION, CSubtitleRenderer.h CLICKPAST, the
+//   CCreatureAction_PlayAnimation(WithLookTurning) IMPLICIT_DTOR and the CCreatureAction_PlayConversationAnimation retail model.
+//   Classes: engine/NTCScriptedControl_CActionTalkBase.h, engine/CSubtitledMessage.h.
 #define FABLE_RETAIL_CCHARSTRING
 #define FABLE_RETAIL_CDEFSTRINGTABLE
 #define FABLE_RETAIL_C3DVECTOR_PACKED
@@ -72,6 +71,11 @@
 #define FABLE_RETAIL_CSUBTITLERENDERER_INCUTSCENE
 #define FABLE_RETAIL_CSUBTITLERENDERER_CLEAR
 #define FABLE_RETAIL_CSUBTITLERENDERER_CLICKPAST
+#define FABLE_RETAIL_CSUBTITLEDMESSAGE_PASS29
+#define FABLE_RETAIL_CSUBTITLEDMESSAGE_TAG_ACCESSORS
+#define FABLE_RETAIL_CACTIONTALKBASE_RESETLASTCAMERATAGINDEX
+#define FABLE_RETAIL_CACTIONTALKBASE_DEFAULTCAMERATAGS
+#define FABLE_RETAIL_CACTIONTALKBASE_SPEECH_CAMERA
 #include "fable_string.h"
 #include "engine/ETCInterfaceType.h"
 #include "engine/CCountedPointer.h"
@@ -97,63 +101,15 @@
 #include "engine/GFFloatToLongCeil.h"
 #include "engine/GFFloatRandom.h"
 #include "engine/GFGetTime.h"
+#include "engine/NTCScriptedControl_CActionTalkBase.h"
 
-class CASoundBank;
 namespace NCreatureMode { bool FABLE_FASTCALL IsAbleToUseConversationAnimations(const CThing& thing); }   // 0x0085F180
-
-class CSubtitledMessage {                                                       // Ego_r.pdb members, retail 0x44 bytes
-public:
-    class CCameraTag { public: long CameraPositionPerson, CameraPosition, CameraFocusPerson, CameraFocusPosition, CameraZoomType, CameraView; };
-    CASoundBank* PSpeechBank;                                                   // +0x00
-    long SpeechIndex;                                                           // +0x04
-    bool Speech3D;                                                              // +0x08
-    CWideString Text;                                                           // +0x0C
-    CCharString Narrator;                                                       // +0x10
-    CVectorMap<float, EConversationAttitude> AttitudeTags;                      // +0x14
-    CVectorMap<float, CCharString> AnimationTags;                               // +0x24
-    CVectorMap<float, CCameraTag> CameraTags;                                   // +0x34
-};
 
 inline CThingCreatureBase& CTCScriptedControl::GetParentCreature() { CThingCreatureBase& t = static_cast<CThingCreatureBase&>(GetParentThing()); return t; }
 inline CThingCreatureBase& CTCScriptedControl::CActionBase::GetParentCreature() { return PTCScript->GetParentCreature(); }
 inline void CTCScriptedControl::CActionBase::Terminate() { Terminated = true; }
 
-namespace NTCScriptedControl {
-class CScriptConversation;
-class CActionTalkBase : public CTCScriptedControl::CActionBase {               // retail = Ego_r.pdb - 4 after Messages (12-byte CArray)
-public:
-    virtual void Update();                                                      // slot 1
-protected:
-    virtual void DisplayText();                                                 // slot 6 (FableWin ?DisplayText@..@@MAEXXZ)
-    CScriptThing PTargetThing;                                                  // +0x0C
-    long UpdateCounter;                                                         // +0x18
-    double TimeCurrentLineStarted;                                              // +0x20
-    double TimeCurrentLineLasts;                                                // +0x28
-    CArray<CSubtitledMessage> Messages;                                         // +0x30
-    long CurrentMessageIndex;                                                   // +0x3C
-    CCountedPointer<CScriptConversation> Conversation;                          // +0x40
-    long GameTurnDuration;                                                      // +0x48
-    long NextAttitudeTagIndex;                                                  // +0x4C
-    long NextAnimationTagIndex;                                                 // +0x50
-    long NextCameraTagIndex;                                                    // +0x54
-    long LastActionPriority;                                                    // +0x58
-    long FramesUntilNextGesture;                                                // +0x5C
-    long LastGestureAnimIndex;                                                  // +0x60
-    long CameraToBeMovedDueToMovedSetupPositionsCount;                          // +0x64
-    long PreviousConversationAttitude;                                          // +0x68 EConversationAttitude
-    bool AddedConversationMode, FarEnoughAwayForFacingCamera, MakeTargetListen, UseCameraTags;   // +0x6C
-    bool CameraTagsWereUsed, LookingAtListener, SoundIn2D, SoundStartedPlaying; // +0x70
-    float ThingLookingFromPos[3], ThingLookingAtPos[3];                         // +0x74 C3DVector x2
-    bool ThingLookingPosSet, ParentIsDemonDoor, GettingUp, SkippedCurrentLine;  // +0x8C
-    static long CurrentCameraTagIndex;                                          // 0x01380C34 (descriptive; -1 initially)
-private:
-    static std::vector<CSubtitledMessage::CCameraTag> DefaultCameraTags;        // 0x013BAD18 (private, Ego_d)
-    bool IsCameraToBeSetupDueToMovedSetupPositions(const CSubtitledMessage::CCameraTag& tag) const;   // 0x00713010
-    void SetUpCamera(const CSubtitledMessage::CCameraTag& tag);                 // 0x00715A70
-    void SetUpTextAndSpeech();                                                  // 0x00716B30
-};
-
-void CActionTalkBase::Update()
+void NTCScriptedControl::CActionTalkBase::Update()
 {
     LookingAtListener = true;
     if (PTargetThing.GetPThing() && PTargetThing.GetPThing() != &GetParentThing()) {
@@ -204,7 +160,7 @@ void CActionTalkBase::Update()
         return;
     }
     if (NextAnimationTagIndex != -1) {
-        CVectorMap<float, CCharString>& tags = Messages[CurrentMessageIndex].AnimationTags;
+        const CVectorMap<float, CCharString>& tags = Messages[CurrentMessageIndex].GetAnimationTags();
         if (tags[NextAnimationTagIndex].first * GameTurnDuration <= UpdateCounter) {
             GetParentCreature().SetCurrentAction(CCreatureAction_PlayAnimationWithLookTurning(GetParentCreature(),
                 tags[NextAnimationTagIndex].second, CSoundPair(0), false, false, ++LastActionPriority, 0));
@@ -228,7 +184,7 @@ void CActionTalkBase::Update()
         FramesUntilNextGesture = GFFloatToLongCeil((float)(CMainGameComponent::GetConstantFPS() * gesture_delay));
     }
     if (NextAttitudeTagIndex != -1) {
-        CVectorMap<float, EConversationAttitude>& tags = Messages[CurrentMessageIndex].AttitudeTags;
+        const CVectorMap<float, EConversationAttitude>& tags = Messages[CurrentMessageIndex].GetAttitudeTags();
         if (tags[NextAttitudeTagIndex].first * GameTurnDuration <= UpdateCounter) {
             if (talk) {
                 talk->SetAttitude(tags[NextAttitudeTagIndex].second);
@@ -244,7 +200,7 @@ void CActionTalkBase::Update()
     }
     bool camera_tag_set = false;
     if (NextCameraTagIndex != -1) {
-        CVectorMap<float, CSubtitledMessage::CCameraTag>& tags = Messages[CurrentMessageIndex].CameraTags;
+        const CVectorMap<float, CSubtitledMessage::CCameraTag>& tags = Messages[CurrentMessageIndex].GetCameraTags();
         CameraTagsWereUsed = true;
         if (tags[NextCameraTagIndex].first * GameTurnDuration <= UpdateCounter) {
             SetUpCamera(tags[NextCameraTagIndex].second);
@@ -255,11 +211,11 @@ void CActionTalkBase::Update()
     }
     const CSubtitledMessage::CCameraTag* tag;
     if (NextCameraTagIndex > 0 && CameraTagsWereUsed && !camera_tag_set) {
-        tag = &Messages[CurrentMessageIndex].CameraTags[NextCameraTagIndex - 1].second;
+        tag = &Messages[CurrentMessageIndex].GetCameraTags()[NextCameraTagIndex - 1].second;
     } else {
-        if (CurrentCameraTagIndex == -1)
+        if (DefaultCameraTagIndex == -1)
             return;
-        tag = &DefaultCameraTags[CurrentCameraTagIndex];
+        tag = &DefaultCameraTags[DefaultCameraTagIndex];
     }
     if (tag) {
         if (CameraToBeMovedDueToMovedSetupPositionsCount) {
@@ -271,5 +227,4 @@ void CActionTalkBase::Update()
             ++CameraToBeMovedDueToMovedSetupPositionsCount;
         }
     }
-}
 }

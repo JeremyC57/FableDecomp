@@ -42,6 +42,10 @@ private:
     // Opt-in (row 0x008DA0F0): ?Spike@CModeScorpionKingTailPlunge@NCreatureMode@@AAEXXZ (private). Declaration only: no layout change.
     void Spike();                                                        // 0x008DA0F0
 #endif
+#ifdef FABLE_RETAIL_CMODESCORPIONKINGTAILPLUNGE_RECOVER
+    // Opt-in (row 0x008E0D20 FrameUpdate), off by default: Ego_r.pdb + FableWin.pdb ?Recover@CModeScorpionKingTailPlunge@NCreatureMode@@AAEXXZ (private). Declaration only.
+    void Recover();                                                      // 0x008DF510
+#endif
     long RecoveryCount;                                                  // +0x68
     long DustEffectCounter;                                              // +0x6c
     long SpikeTime;                                                      // +0x70

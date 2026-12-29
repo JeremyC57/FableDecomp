@@ -1,26 +1,19 @@
-// CContainmentVolume::SaveBinary(CDataOutputStream& stream) const -- write the plane count, then
-// the plane array as one block
-// Retail: Fable.exe (TLC, VC7.1) function @ 0x00A75400, length 40 bytes (+ int3 padding).
-// Callees: CDataOutputStream::WriteLong(long) @ 0x00993EA0 (forwards 4 bytes of its argument to
-// the stream's vtable slot 4; the manifest's "WriteCBYTE" label is propagated),
-// CDataOutputStream::WriteBuffer(const void*, long) @ 0x00996610 (the "PersistData_CompressAndVerify"
-// label is propagated). engine/CContainmentVolume.h (PDB): CPlane* ContainmentPlanes +0x04,
-// unsigned long Size +0x08; the byte count is Size << 4 (sizeof(CPlane) = 16).
-// engine/CDataOutputStream.h exists (vptr + NewLine string) but only the two methods are needed.
+// CContainmentVolume::SaveBinary(CDataOutputStream& stream) -- writes the plane count, then the plane array as one compressed block
+// Leaf: ?SaveBinary@CContainmentVolume@@QAEXAAVCDataOutputStream@@@Z
+// Retail: Fable.exe (TLC, VC7.1) @ 0x00A75400, 42 bytes (+ int3 padding), `ret 4`.
+// Callees: CDataOutputStream::WriteULONG @ 0x00993EA0, CDataOutputStream::WriteCompressed @ 0x00996610.
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_CDATAOUTPUTSTREAM
+#define FABLE_RETAIL_CDATAOUTPUTSTREAM_WRITECOMPRESSED
+#define FABLE_RETAIL_CCONTAINMENTVOLUME
+#define FABLE_RETAIL_CCONTAINMENTVOLUME_SAVEBINARY_DECL
+#include "fable_string.h"
 #include "engine/CContainmentVolume.h"
+#include "engine/CPlane.h"
+#include "engine/CDataOutputStream.h"
 
-class CDataOutputStream { public:
-    void WriteCompressed(const void* data, long size);     // 0x00996610; NF299: PDB name, was WriteBuffer
-public:
-    void WriteULONG(unsigned long);   // 0x00993EA0
-};
-
-struct CContainmentVolume_Methods : CContainmentVolume {
-    void SaveBinary(CDataOutputStream& stream) const;
-};
-
-void CContainmentVolume_Methods::SaveBinary(CDataOutputStream& stream) const
+void CContainmentVolume::SaveBinary(CDataOutputStream& stream)
 {
     stream.WriteULONG(Size);
-    stream.WriteCompressed(ContainmentPlanes, Size * 16);
+    stream.WriteCompressed(ContainmentPlanes, Size * sizeof(CPlane));
 }

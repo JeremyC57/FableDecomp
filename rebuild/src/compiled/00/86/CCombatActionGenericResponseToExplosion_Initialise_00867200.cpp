@@ -1,18 +1,18 @@
-// 00867200 CCombatAction_GenericResponseToExplosion::Initialise
-// Flags: none
+// CCombatAction_GenericResponseToExplosion::Initialise()
+// Leaf: ?Initialise@CCombatAction_GenericResponseToExplosion@@UAEXXZ
+// Retail: Fable.exe (TLC, VC7.1) @ 0x00867200. Name: FableWin.pdb.
 #define FABLE_RETAIL_CANIMFILTERBASE_SIZE_PASS27
 #define FABLE_RETAIL_CANIMATIONENTRY_GETCOMPONENT
 #define FABLE_RETAIL_CANIMATIONENTRY_GETCOMPONENT_BODY
 #define FABLE_RETAIL_EXPL_RESPONSE_PASS29
 #define FABLE_RETAIL_CCOMBATACTIONGENERICRESPONSETOEXPLOSION
-#define FABLE_RETAIL_CMODEBASE_ORIGINAL_GETTYPE_PASS26
+#define FABLE_RETAIL_CMODEEXPLOSIVEFORCEPUSHED_GETTYPE_UNSIGNED_LONG
 #define FABLE_RETAIL_CCHARSTRING_GETCRC_INLINE
 #define FABLE_RETAIL_CANIMFILTEROFGROUP_INLINE_CTOR
 #define FABLE_RETAIL_CTCCREATUREMODEMANAGER_ADDMODEPOINTER
 #define FABLE_RETAIL_CRIGHTHANDEDSET_CTOR_INLINE
 #define FABLE_RETAIL_CCLASS_GETTYPE
 #define FABLE_RETAIL_ANIMCOMPONENT
-// Leaf: ?Initialise@CCombatAction_GenericResponseToExplosion@@UAEXXZ
 #define FABLE_RETAIL_C3DVECTOR_ANGLE_BODIES
 #define FABLE_RETAIL_CTHING_ISDEAD_DIRECT
 #define FABLE_RETAIL_CTHING_ORIGINAL_VTABLE
@@ -92,6 +92,26 @@ namespace NGlobalConsole { extern bool GCheatModeEnableRemoveProjectileModeWhenH
 #include "engine/NCreatureMode_CModeExplosiveForcePushed.h"
 #include "engine/CCombatAction_GenericResponseToExplosion.h"
 #include <math.h>
+
+// GetTC<CTCCreatureModeManager>: the inline specialization of its home 0x005CC447, written for size there. Without it this file writes a copy of the
+// member template for speed (70 bytes), and the linker could keep that one in place of the 75 bytes of Fable.exe.
+#pragma optimize("s", on)
+template<>
+inline bool CThing::GetTC<CTCCreatureModeManager>(CTCCreatureModeManager** ptc)
+{
+    if (HasTC(TCI_ENTITY_MODE_MANAGER)) {
+        ETCInterfaceType type = TCI_ENTITY_MODE_MANAGER;
+        CVectorMap<ETCInterfaceType, CTCBase*, CKeyPairCompareLess<ETCInterfaceType, CTCBase*> >* map = &Components;
+        CVectorMap<ETCInterfaceType, CTCBase*, CKeyPairCompareLess<ETCInterfaceType, CTCBase*> >::iterator it = map->LowerBound(type);
+        if (it == map->end() || type < it->first)
+            it = map->end();
+        *ptc = static_cast<CTCCreatureModeManager*>(it->second);
+        return true;
+    }
+    return false;
+}
+#pragma optimize("", on)
+
 float FABLE_FASTCALL GFGetSignedAngleDifference(float,float);
 void CCombatAction_GenericResponseToExplosion::Initialise()
 {

@@ -1,0 +1,2 @@
+  CURED ??_7CBanditForger@CQ_BanditCampBossBattleScript@NScript@@6B@ 012c9700
+VTBETTER 00d0c410 tables compared: HEAD 8 of 8, now 8 of 8; cured or new 1, gone 0, stopping 0

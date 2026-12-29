@@ -1,98 +1,73 @@
-// CAIStateGroup_GoToPub::PlayAnims(const CCharString&, const CCharString&, const CCharString&, long) -- play the into animation, then the loop animation up to loopCount times and the out-of animation, stopping early (true) once the table's tavern game is being played and failing (false) when an animation does not complete
-// Leaf: ?PlayAnims@CAIStateGroup_GoToPub@@QAE_NABVCCharString@@00J@Z
-// Plan phase 2 (2026-11-04), CVectorMap wave (stand-in map): the local CInterfaceMap stand-in (and its same-TU LowerBound body) replaced by the shared engine/CVectorMap.h (Ego_r: CVectorMap<ETCInterfaceType,CTCBase*,CKeyPairCompareLess<..> > derives CArray<pair<K,V> >, Compare +0x0C, Dirty +0x0D; the same-TU noinline LowerBound is the header's); entries read as pair first/second, the map end through end(). Spellings unified: 0040f020: ?LowerBound@CInterfaceMap@@QAEPAUSEntry@1@PBJ@Z -> ?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@@@QAEPAU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@ABW4ETCInterfaceType@@@Z
-// Retail: Fable.exe (TLC, VC7.1) function @ 0x00948D40, length 432 bytes (+ int3 padding).
-// Callees: CBaseIntelligentPointer::GetPItem @ 0x00A01B50 (PTable +0x24), CVectorMap::LowerBound @ 0x0040F020 (inlined
-// GetInterface 0xcf = bit 15 of +0x38), CCreatureAction_PlayAnimation ctor @ 0x008424F0, AIAction_PerformActionAndWait
-// @ 0x0097DB70, AIAction_PerformAction @ 0x0097D8B0 (the out-of animation), the action base dtor @ 0x00693EF0.
-// Shape: a zero-preloaded out-param GetInterface whose lookup key shares the out word's slot (the same-TU LowerBound stand-in keeps
-// the key from escaping); the creature through an inline brain getter; `failed` in bl and the final `sete al` from an explicit
-// `if (failed) return false; return true;` (`return !failed` adds an int-width `xor eax,eax`); ebp is pushed after the first exit.
-// Layout: GoToPub from Ego_r.pdb (base 0x14, PTable +0x24); the 0xcf component is the tavern game (landed GameMaster
-// 0x0094CA80 names it the game table): Ego_r.pdb CTCTavernGame IsBeingPlayed is +0x28 there, +0x20 in retail because the
-// UIComponents vector at +0x0c is 12 bytes (STLport) and the following double re-aligns to +0x18.
-// Layout (supersedes any local-model note above): engine/CTCTavernGame.h now has the retail STLport 4.6 offsets, so the data
-//   members come from the shared header; the class below keeps only the declarations this body needs.
-// Naming (NF568, F567-4): the PlayAnimation constructor 0x008424F0 binds its PDB spelling (Ego_r 0x0051CA00 + FableWin 0x01DDEED0)
-//   ??0CCreatureAction_PlayAnimation@@QAE@AAVCThingCreatureBase@@ABVCCharString@@ABVCSoundPair@@_N33JJ@Z (was the pointer stand-in); the
-//   creature goes by reference as the PDB declares (R489-3).
-#define CTCTavernGame CTCTavernGameDonor
-#define FABLE_RETAIL_CINTELLIGENTPOINTER
-#include "engine/CTCTavernGame.h"
-#undef CTCTavernGame
-class CCharString;
-class CTCBase;
+// CAIStateGroup_GoToPub::PlayAnims(const CCharString&, const CCharString&, const CCharString&, long) -- play the into animation, then the loop animation up to loopCount times and the out-of animation, stopping early (true) once the table's tavern game is being played
+// Leaf: ?PlayAnims@CAIStateGroup_GoToPub@@IAE_NABVCCharString@@00J@Z
+// Retail: Fable.exe (TLC, VC7.1) function @ 0x00948D40, length 428 bytes (+ int3 padding).
+// Callees: CBaseIntelligentPointer::GetPItem @ 0x00A01B50 (PTable +0x24), CVectorMap::LowerBound @ 0x0040F020 (GetTC expanded, TCI_TAVERN_GAME),
+// the CCreatureAction_PlayAnimation constructor @ 0x008424F0, AIAction_PerformActionAndWait @ 0x0097DB70, AIAction_PerformAction @ 0x0097D8B0
+// (the out-of animation), ~CCreatureActionBase @ 0x00693EF0 (the derived destructor is the compiler's).
+// Name: protected member (IAE) in Ego_r.pdb, FableWin.pdb and Ego_d.pdb.
+// Shape: `game` is set to zero before GetTC; `failed` in bl and the final `sete al` come from `if (failed) return false; return true;`
+// (`return !failed` adds an int-width `xor eax,eax`).
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_CDEFSTRINGTABLE
+#define FABLE_RETAIL_DEF_CLASS_BASE
+#define FABLE_RETAIL_BASE_OBJECT
+#define FABLE_RETAIL_CTCBASE
+#define FABLE_RETAIL_CTHING
 #define FABLE_RETAIL_CTHING_GETTC_EXPANDED
-#include "engine/CThing.h"
-#include "engine/CVectorMap.h"
-typedef CVectorMap<ETCInterfaceType, CTCBase*, CKeyPairCompareLess<ETCInterfaceType, CTCBase*> > CInterfaceMap;
-
-class CTCTavernGame : public CTCTavernGameDonor {
- public:                          // interface 0xcf
-};
-class CBaseObject;
-class CBaseObjectPointer;
+#define FABLE_RETAIL_CTHINGPHYSICAL
+#define FABLE_RETAIL_CTHINGGAMEOBJECT
+#define FABLE_RETAIL_CTHINGCREATUREBASE
+#define FABLE_RETAIL_CTHINGAICREATURE
+#define FABLE_RETAIL_CINTELLIGENTPOINTER
+#define FABLE_RETAIL_CAISTATEGROUP_GOTOPUB
+#define FABLE_RETAIL_CAISTATEGROUP_GOTOPUB_PLAYANIMS
+#define FABLE_RETAIL_CAISTATEGROUPBASE
+#define FABLE_RETAIL_CAISTATEGROUPBASE_MEMBERS
+#define FABLE_RETAIL_CAISTATEGROUPBASE_GETCREATURE
+#define FABLE_RETAIL_CAISTATEGROUPBASE_PERFORMACTION
+#define FABLE_RETAIL_CAISTATEGROUPBASE_PERFORMACTION_NOWAIT
+#define FABLE_RETAIL_CAIBRAIN_GETCREATURE
+#define FABLE_RETAIL_C3DVECTOR
+#define FABLE_RETAIL_CCREATUREACTIONBASE
+#define FABLE_RETAIL_CCREATUREACTION_PLAYANIMATION
+#define FABLE_RETAIL_CCREATUREACTION_PLAYANIMATION_IMPLICIT_DTOR
+#define FABLE_RETAIL_GOTOPUB_DRINK_PASS27
+#define FABLE_RETAIL_CTCTAVERNGAME
+#include "fable_string.h"
+#include "engine/EAIAction.h"
+#include "engine/C3DVector.h"
+#include "engine/CThingAICreature.h"
 #include "engine/CIntelligentPointer.h"
-
-class CThingCreatureBase;
-class CSoundPair { public:
-    long FirstSound;
-    long LastSound;
-    CSoundPair() : FirstSound(0), LastSound(0) { }
-};
-class CCreatureActionBase { public:                    // retail sizeof 0xa8
-    virtual void v00();
-    unsigned char _body[0xa8 - 4];
-};
-class CCreatureAction_PlayAnimation : public CCreatureActionBase { public:
-    unsigned char _anim[0xb4 - 0xa8];
-    CCreatureAction_PlayAnimation(CThingCreatureBase& owner, const CCharString& animationName, const CSoundPair& sound,
-                                  bool useAnimationMovement, bool usePhysics, bool cameraUpdate, long c, long d);   // 0x008424F0
-    ~CCreatureAction_PlayAnimation();           // 0x00693EF0 (the base dtor)
-};
-class CAIBrain { public:
-    unsigned char _pad[0x18];
-    CThingCreatureBase* PCreature;              // +0x18
-    CThingCreatureBase* GetPCreature() const { return PCreature; }
-};
-enum EAIActionReturn { };
-class CAIStateGroupBase { public:
-    virtual ~CAIStateGroupBase();
-    CAIBrain* PBrain;                           // +0x04
-    unsigned char _pad08[0x0c];                 // +0x08..+0x13
-protected:
-    EAIActionReturn AIAction_PerformAction(const CCreatureActionBase& action);                     // 0x0097D8B0 (NF35: Ego_r + FableWin IAE?AW4EAIActionReturn@@ABVCCreatureActionBase@@@Z)
-protected:
-    EAIActionReturn AIAction_PerformActionAndWait(const CCreatureActionBase& action, bool wait); public:  // 0x0097DB70
-};
-struct CAIStateGroup_GoToPub : CAIStateGroupBase {
-    CIntelligentPointer<CThing> PPub;               // +0x14
-    CIntelligentPointer<CThing> PBar;               // +0x1c
-    CIntelligentPointer<CThing> PTable;             // +0x24
-    bool PlayAnims(const CCharString& intoAnim, const CCharString& loopAnim, const CCharString& outAnim, long loopCount);
-};
+#include "engine/CThingObject.h"
+#include "engine/CTCTavernGame.h"
+#include "engine/CAIStateGroupBase.h"
+#include "engine/CAIStateGroup_GoToPub.h"
+#include "engine/CAIBrain.h"
+#include "engine/CSoundPair.h"
+#include "engine/CCreatureActionBase.h"
+#include "engine/CCreatureAction_PlayAnimation.h"
 
 bool CAIStateGroup_GoToPub::PlayAnims(const CCharString& intoAnim, const CCharString& loopAnim, const CCharString& outAnim, long loopCount)
 {
     CTCTavernGame* game = 0;
     PTable.Get()->GetTC(TCI_TAVERN_GAME, &game);
-    bool failed = AIAction_PerformActionAndWait(CCreatureAction_PlayAnimation(*PBrain->GetPCreature(), intoAnim, CSoundPair(),
-                                                                              false, true, false, 0, 0), false) != 2;
+    bool failed = AIAction_PerformActionAndWait(CCreatureAction_PlayAnimation(GetCreature(), intoAnim, CSoundPair(),
+                                                                              false, true, false, 0, 0), false) != AI_ACTION_FINISHED;
     if (failed)
         return false;
     while (loopCount > 0) {
         --loopCount;
-        if (game && game->IsBeingPlayed)
+        if (game && game->IsGameBeingPlayed())
             return true;
-        failed = AIAction_PerformActionAndWait(CCreatureAction_PlayAnimation(*PBrain->GetPCreature(), loopAnim, CSoundPair(),
-                                                                             false, true, false, 0, 0), false) != 2;
+        failed = AIAction_PerformActionAndWait(CCreatureAction_PlayAnimation(GetCreature(), loopAnim, CSoundPair(),
+                                                                             false, true, false, 0, 0), false) != AI_ACTION_FINISHED;
         if (failed)
             return false;
     }
-    if (game && game->IsBeingPlayed)
+    if (game && game->IsGameBeingPlayed())
         return true;
-    failed = AIAction_PerformAction(CCreatureAction_PlayAnimation(*PBrain->GetPCreature(), outAnim, CSoundPair(),
-                                                                  false, true, false, 0, 0)) != 2;
+    failed = AIAction_PerformAction(CCreatureAction_PlayAnimation(GetCreature(), outAnim, CSoundPair(),
+                                                                  false, true, false, 0, 0)) != AI_ACTION_FINISHED;
     if (failed)
         return false;
     return true;

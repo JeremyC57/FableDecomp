@@ -61,6 +61,15 @@ protected:
     // Ego_d parameter name). Declaration only.
     bool WalktoSeatAndSit(bool during_pub_time);                            // 0x00949580
 #endif
+#ifdef FABLE_RETAIL_CAISTATEGROUP_GOTOPUB_PLAYANIMS
+    // Opt-in (C_NHEAD_5): Ego_r.pdb, FableWin.pdb and Ego_d.pdb have these six as protected members (IAE). Declarations only.
+    bool FallAsleep();                                                      // 0x0094A0E0
+    bool Listen();                                                          // 0x0094A190
+    bool SlumpDrunk();                                                      // 0x0094A200
+    bool TellStory();                                                       // 0x0094A2B0
+    bool PlayAnims(const CCharString& into_anim, const CCharString& loop_anim, const CCharString& out_anim, long loop_count);   // 0x00948D40
+    bool PlayAnims(const CCharString& into_anim, const CCharString& loop_anim, const CCharString& out_anim, float seconds);     // 0x00948EF0
+#endif
     CIntelligentPointer<CThingBuilding>   PPub;                             // +0x14
     CIntelligentPointer<CThingObject>     PBar;                             // +0x1C
     CIntelligentPointer<CThingObject>     PTable;                           // +0x24

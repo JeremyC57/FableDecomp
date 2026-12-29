@@ -1,0 +1,7 @@
+?GetAnimationTags@CSubtitledMessage@@QBEABV?$CVectorMap@MVCCharString@@V?$CKeyPairCompareLess@MVCCharString@@@@@@XZ
+?GetAttitudeTags@CSubtitledMessage@@QBEABV?$CVectorMap@MW4EConversationAttitude@@V?$CKeyPairCompareLess@MW4EConversationAttitude@@@@@@XZ
+?GetCameraTags@CSubtitledMessage@@QBEABV?$CVectorMap@MVCCameraTag@CSubtitledMessage@@V?$CKeyPairCompareLess@MVCCameraTag@CSubtitledMessage@@@@@@XZ
+?GetNarrator@CSubtitledMessage@@QBEABVCCharString@@XZ
+?GetPSpeechBank@CSubtitledMessage@@QBEPAVCASoundBank@@XZ
+?GetSpeechIndex@CSubtitledMessage@@QBEJXZ
+?begin@?$vector@U?$pair@MW4EConversationAttitude@@@std@@V?$allocator@U?$pair@MW4EConversationAttitude@@@std@@@2@@std@@QBEPBU?$pair@MW4EConversationAttitude@@@2@XZ

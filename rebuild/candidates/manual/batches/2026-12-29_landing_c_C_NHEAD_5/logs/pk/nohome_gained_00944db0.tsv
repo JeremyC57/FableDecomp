@@ -1,0 +1,8 @@
+??$?9VCThingObject@@@@YI_NABV?$CIntelligentPointer@VCThingObject@@@@H@Z
+??$GetTC@VCTCSingleUserActionPoints@@@CThing@@QAE_NPAPAVCTCSingleUserActionPoints@@@Z
+??$GetTC@VCTCSingleUserActionPoints@@@CThing@@QAE_NW4ETCInterfaceType@@PAPAVCTCSingleUserActionPoints@@@Z
+??C?$CIntelligentPointer@VCThingObject@@@@QBEPAVCThingObject@@XZ
+?Get@?$CIntelligentPointer@VCThingObject@@@@QBEPAVCThingObject@@XZ
+?GetCreature@CAIBrain@@QBEAAVCThingAICreature@@XZ
+?GetCreature@CAIStateGroupBase@@IBEAAVCThingAICreature@@XZ
+?StatGetInterfaceType@CTCSingleUserActionPoints@@SI?AW4ETCInterfaceType@@XZ

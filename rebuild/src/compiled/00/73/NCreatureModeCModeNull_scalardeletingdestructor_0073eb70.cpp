@@ -1,8 +1,5 @@
-// __fastcall this=ecx, flags=stack. base /O2 /Oy (no pragma). family len30 x22 (template 00412b00)
-struct CModeNull { void Dtor(); void* ScalarDeletingDestructor(unsigned flags); };
-void __cdecl operator delete(void* p);
-void* CModeNull::ScalarDeletingDestructor(unsigned flags) {
-    this->Dtor();
-    if (flags & 1) ::operator delete(this);
-    return this;
-}
+// NCreatureMode::CModeNull::`scalar deleting destructor'(unsigned int)
+// Leaf: ??_GCModeNull@NCreatureMode@@UAEPAXI@Z
+// Retail: Fable.exe (TLC, VC7.1) @ 0x0073EB70.
+// Unit: thin row of 0x00742430: that file writes the class table and with it this function.
+#include "../src/compiled/00/74/NCreatureModeCModeNull_Alloc_00742430.cpp"

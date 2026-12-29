@@ -1,0 +1,4 @@
+# leaf ?ReturnToDefaultTargetingFlags@CTCTargeted@@QAEXXZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	10	-	n	n	?IsNull@?$CDefPointer@$$CBVCTargetingDef@@@@QBE_NXZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	?Get@?$CDefPointer@$$CBVCTargetingDef@@@@QBEPBVCTargetingDef@@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??C?$CDefPointer@$$CBVCTargetingDef@@@@QBEPBVCTargetingDef@@XZ

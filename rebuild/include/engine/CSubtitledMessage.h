@@ -39,6 +39,15 @@ public:
         NConversationTypes::EConversationCameraZoomType CameraZoomType;         // +0x10
         NConversationTypes::EConversationCameraView     CameraView;             // +0x14
     };
+#ifdef FABLE_RETAIL_CSUBTITLEDMESSAGE_TAG_ACCESSORS
+    // Opt-in (rows 0x00716B30, 0x00716DE0), off by default: the public inline accessors of FableWin.pdb and Ego_d.pdb. No layout change.
+    CASoundBank* GetPSpeechBank() const { return PSpeechBank; }
+    long GetSpeechIndex() const { return SpeechIndex; }
+    const CCharString& GetNarrator() const { return Narrator; }
+    const CVectorMap<float, EConversationAttitude>& GetAttitudeTags() const { return AttitudeTags; }
+    const CVectorMap<float, CCharString>& GetAnimationTags() const { return AnimationTags; }
+    const CVectorMap<float, CCameraTag>& GetCameraTags() const { return CameraTags; }
+#endif
 #ifdef FABLE_RETAIL_SUBTITLED_MESSAGE_PASS29
     CSubtitledMessage(const NGameText::CTextEntry&);
 #endif

@@ -1,0 +1,5 @@
+SELECTION_CHANGE 0073eb70 NODUPLICATES -> ANY NOT STATED (deleting destructor) ??_GCModeNull@NCreatureMode@@UAEPAXI@Z
+SELECTION_CHANGE 0073fe70 NODUPLICATES -> ANY NOT STATED (deleting destructor) ??_GCModeCrouch@NCreatureMode@@UAEPAXI@Z
+SELECTION_CHANGE 00740140 NODUPLICATES -> ANY NOT STATED (deleting destructor) ??_GCModeBlock@NCreatureMode@@UAEPAXI@Z
+SELECTION_CHANGE 00868100 NODUPLICATES -> ANY NOT STATED (deleting destructor) ??_GCModeExplosiveForcePushed@NCreatureMode@@UAEPAXI@Z
+SELECTION_CHANGE summary: 73 rows measured, 69 unchanged, 4 changed, 0 not measured

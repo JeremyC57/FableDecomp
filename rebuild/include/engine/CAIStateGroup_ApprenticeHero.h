@@ -68,6 +68,14 @@ protected:
     // (protected). Declaration only: no layout change.
     bool LookAtMap();                                                    // 0x0092AFE0
 #endif
+#ifdef FABLE_RETAIL_CAISTATEGROUP_APPRENTICEHERO_DUMMY
+    // Opt-in (rows 0x00929F70, 0x0092A0C0, 0x0092A220): the practice dummies; Ego_r.pdb and FableWin.pdb name all four (protected).
+    // Declarations only: no layout change.
+    CCharString GetDummyName(long dummy_type);                           // expanded in 0x0092A0C0
+    bool IsDummyTypeLegal(long dummy_type);                              // 0x00929F70
+    bool GetDummy();                                                     // 0x0092A0C0
+    bool MoveToAppropriateDummy();                                       // 0x0092A220
+#endif
 public:
     long              NextFramePractice;                                 // +0x14
     CThingGameObject* PDummy;                                            // +0x18

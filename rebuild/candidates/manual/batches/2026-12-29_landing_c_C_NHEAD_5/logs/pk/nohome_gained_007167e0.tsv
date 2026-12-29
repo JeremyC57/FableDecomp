@@ -1,0 +1,7 @@
+??$__destroy@PAVCCameraTag@CSubtitledMessage@@V12@@std@@YAXPAVCCameraTag@CSubtitledMessage@@00@Z
+??$__destroy_aux@PAVCCameraTag@CSubtitledMessage@@@std@@YAXPAVCCameraTag@CSubtitledMessage@@0ABU__false_type@0@@Z
+?_M_clear@?$vector@VCCameraTag@CSubtitledMessage@@V?$allocator@VCCameraTag@CSubtitledMessage@@@std@@@std@@IAEXXZ
+?_M_set@?$vector@VCCameraTag@CSubtitledMessage@@V?$allocator@VCCameraTag@CSubtitledMessage@@@std@@@std@@IAEXPAVCCameraTag@CSubtitledMessage@@00@Z
+?allocate@?$allocator@VCCameraTag@CSubtitledMessage@@@std@@QAEPAVCCameraTag@CSubtitledMessage@@IPBX@Z
+?push_back@?$vector@VCCameraTag@CSubtitledMessage@@V?$allocator@VCCameraTag@CSubtitledMessage@@@std@@@std@@QAEXABVCCameraTag@CSubtitledMessage@@@Z
+?size@?$vector@VCCameraTag@CSubtitledMessage@@V?$allocator@VCCameraTag@CSubtitledMessage@@@std@@@std@@QBEIXZ

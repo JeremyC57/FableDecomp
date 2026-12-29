@@ -1,98 +1,12 @@
+// Links the row's object: CBanditForger::Main. The row is taken in as source, for the names of its four references hold a number made from the path of its file; the game that the row calls is stood in for here.
+// 1024 scenes: gold, answer, distance, health, pass, attack, gate, another answer at the second visit; each scene also breaks off at every place where the row asks whether the thread ends.
 #define FABLE_RETAIL_DEF_CLASS_BASE_CTORS
 #define FABLE_RETAIL_CDEFPOINTER_POINTER_CTOR_ADOPT
 #define FABLE_RETAIL_SHOP_STRING_DATA_CTORS26
 #define FABLE_RETAIL_SHOVE_STRING_CLEANUP_PASS23
 #define FABLE_RETAIL_CCHARSTRINGDATA_FRIEND
 #define FABLE_RETAIL_GATE2_GUARD_CTORS_PASS31
-// 00d0c410 NScript::CQ_BanditCampBossBattleScript::CBanditForger::Main
-// Leaf: ?Main@CBanditForger@CQ_BanditCampBossBattleScript@NScript@@EAEXXZ
-// Flags: none
-// Inferred: FableWin records all three quest functions inline in register_scripts.obj.
-// The original PhaseOne materializes the scripted handle. The necklace quest materializes CTimer.
-// Main expands GetTime at 00D0C6EE. See the timer header for the per-member inline decision.
-#define FABLE_RETAIL_BANDIT_FORGER_TIMER_PASS31
-#define FABLE_RETAIL_EMPTY_SCRIPT_THING_CLEANUP_PASS31
-#define FABLE_RETAIL_CLEVELSCRIPTBASE_ORIGINAL_MEMBERS
-#define FABLE_RETAIL_CISTHINGALIVE_ORIGINAL_ACCESS
-#define FABLE_RETAIL_CENTITYSCRIPTBASE_ORIGINAL_MEMBERS
-#define FABLE_RETAIL_CPREDICATEBASE_ORIGINAL_MEMBERS
-#define FABLE_RETAIL_CWIDESCREENMAGICPAUSEENTITIES_FORCEINLINE_CTOR
-#define FABLE_RETAIL_CSCRIPTGAMERESOURCEOBJECTMOVIEBASE_FORCEINLINE_CTOR
-#define FABLE_RETAIL_CCHARSTRING
-#define FABLE_RETAIL_CCHARSTRING_CONCAT_STRING
-#define FABLE_RETAIL_NSCRIPT
-#define FABLE_RETAIL_SUSPENDABLE_PROCESS
-#define FABLE_RETAIL_CLEVELSCRIPTBASE
-#define FABLE_RETAIL_BASE_OBJECT
-#define FABLE_RETAIL_CDEFSTRINGTABLE
-#define FABLE_RETAIL_DEF_CLASS_BASE
-#define FABLE_RETAIL_CRGBCOLOUR
-
-#if defined(_MSC_VER) && _MSC_VER < 1400
-#define for if(0) { } else for
-#endif
-#include "fable_string.h"
-#include "engine/CCountedPointer.h"
-#include "engine/CScriptThing.h"
-#include "engine/CGameScriptInterfaceBase.h"
-#include "engine/CQ_SunnyvaleMasterData.h"
-#include "engine/CEntityScriptBase.h"
-#define FABLE_RETAIL_CISTHINGALIVE_BANDIT_OWNERS_PASS27
-#include "engine/CIsThingAlive.h"
-#include "engine/CRGBColour.h"
-#include "engine/CSpawnedFuncBase.h"
-#include "engine/CScriptGameResourceObjectScriptedThingBase.h"
-#include "engine/CScriptGameResourceObjectMovieBase.h"
-#include "engine/CWideScreenMagicPauseEntities.h"
-#define FABLE_RETAIL_CQ_HOBBETOOTHCONTESTSCRIPT_ORCHARD_FARMER
-#include "engine/CTimer.h"
-#include "engine/CScriptDef.h"
-#include "engine/CDefPointer.h"
-#include "engine/ETextGroupSelectionMethod.h"
-#define FABLE_RETAIL_PHASE1_GUARD_PASS29
-#include "engine/EScriptAIPriority.h"
-#include "engine/EHeroAbility.h"
-#include "engine/fable_script_distance.h"
-#include "engine/CSpawnedFunc2.h"
-#include "engine/TRetVoid.h"
-
-
-#define FABLE_RETAIL_CQ_BANDITCAMPBOSSBATTLESCRIPT_FORGER
-#define FABLE_RETAIL_BANDIT_FORGER_INLINE_PASS31
-#include "engine/fable_script_def_global.h"
-namespace NGlobalConsole { extern bool GDefaultToUsingPhysicsInCutsceneAnimations; }
-
-
-
-#include "engine/CQ_BanditCampBossBattleScript.h"
-#if defined(_MSC_VER) && _MSC_VER < 1400
-#undef for
-#endif
-// Fidelity: scaffolding, not retail. The original entity binding uses this member.
-namespace {
-typedef NScript::CQ_BanditCampBossBattleScript GateQuest;
-typedef CCountedPointer<CEntityScriptBase> (FABLE_FASTCALL *GateAllocator)(
-    GateQuest&, CScriptDataBase*, const CScriptThing&);
-GateAllocator GetForgerAllocator() { return &GateQuest::CBanditForger::Alloc; }
-}
-
-#define FABLE_RETAIL_SECRET_PASSAGE_PHASE_ONE_PASS31
-#include "engine/NScript_CQ_SecretPassageScript.h"
-// Fidelity: scaffolding, not retail. Keep the original inline owner as a selectable COMDAT.
-namespace {
-typedef NScript::CQ_SecretPassageScript Passage;
-typedef void (Passage::*PhaseMethod)();
-PhaseMethod GetPhaseOne() { return &Passage::PhaseOne; }
-}
-
-#define FABLE_RETAIL_PARANOID_CHECK_NECKLACE_PASS31
-#include "engine/CV_ParanoidWhispersScript.h"
-// Fidelity: scaffolding, not retail. The original quest spawns this member at 00EBEF80.
-namespace {
-typedef NScript::CV_ParanoidWhispersScript WhisperQuest;
-typedef void (WhisperQuest::*NecklaceMethod)();
-NecklaceMethod GetNecklaceCheck() { return &WhisperQuest::CheckForNecklaceAndQuit; }
-}
+#include "../src/compiled/00/d0/NScriptCQBanditCampBossBattleScriptCBanditForger_Main_00d0c410.cpp"
 
 #include <stdio.h>
 #include <stdlib.h>
@@ -101,7 +15,8 @@ namespace NGlobalConsole { bool GDefaultToUsingPhysicsInCutsceneAnimations=true;
 struct ForgerState {
     int gold, answer, attack, until, start_delay, question, gift_npc, gift_hero, npc_gold, removed;
     int question_frame, task_end, timer, aside, count_lines, cutoff;
-    bool given, has_pass, near, healthy, delay_task;
+    bool given, has_pass, near, healthy, delay_task, change;   // change: at the second question the hero says yes and has 60 gold
+    int faced;
     const char* spoken[12];
 };
 static ForgerState state;
@@ -268,7 +183,7 @@ public:
     void ShowOnScreenMessage(const C2DVector&, const CCharString&, const CRGBColour&, const CCharString&) const { abort(); }
     void AddScreenMessage(const CCharString&, ETextGroupSelectionMethod) const { abort(); }
     void AddScreenTitleMessage(const CCharString&, float, bool) const { abort(); }
-    void GiveHeroYesNoQuestion(const CCharString& q,const CCharString& y,const CCharString& n,const CCharString& e,bool focus) const { CHECK(focus && !*e.GetAsCharArray() && !strcmp(y.GetAsCharArray(),"TEXT_OBJECT_HERO_ANSWER_YES") && !strcmp(n.GetAsCharArray(),"TEXT_OBJECT_HERO_ANSWER_NO"));CHECK(!strcmp(q.GetAsCharArray(),movies==1?"TEXT_QST_009_FORGER_CHAT_QUESTION":"TEXT_QST_009_FORGER_SECOND_QUESTION"));++state.question;state.question_frame=frames; }
+    void GiveHeroYesNoQuestion(const CCharString& q,const CCharString& y,const CCharString& n,const CCharString& e,bool focus) const { CHECK(focus && !*e.GetAsCharArray() && !strcmp(y.GetAsCharArray(),"TEXT_OBJECT_HERO_ANSWER_YES") && !strcmp(n.GetAsCharArray(),"TEXT_OBJECT_HERO_ANSWER_NO"));CHECK(!strcmp(q.GetAsCharArray(),movies==1?"TEXT_QST_009_FORGER_CHAT_QUESTION":"TEXT_QST_009_FORGER_SECOND_QUESTION"));++state.question;state.question_frame=frames;if(movies==2&&state.change){state.answer=1;state.gold=60;} }
     void DisplayGameInfo(const CCharString&) const { abort(); }
     void DisplayGameInfoText(const CWideString&) const { abort(); }
     bool IsSafeToDisplayGameInfo() const { abort(); }
@@ -642,7 +557,7 @@ public:
     void EntityTeleportToThing(const CScriptThing&, const CScriptThing&, bool) const { abort(); }
     void EntityTeleportToPosition(const CScriptThing&, const C3DVector&, float, bool, bool) const { abort(); }
     void EntitySetFacingAngle(const CScriptThing&, float, bool) const { abort(); }
-    void EntitySetFacingAngleTowardsThing(const CScriptThing& me,const CScriptThing& h,bool force) const { CHECK(&me==entity && &h==&hero && !force); }
+    void EntitySetFacingAngleTowardsThing(const CScriptThing& me,const CScriptThing& h,bool force) const { CHECK(&me==entity && &h==&hero && !force);++state.faced; }
     void EntitySetPerceptionVariables(const CScriptThing&, float, float, float) const { abort(); }
     void SetThingPersistent(const CScriptThing&, bool) const { abort(); }
     void EntitySetThingAsWantingMoney(const CScriptThing&, long) const { abort(); }
@@ -1115,14 +1030,15 @@ int main(){
     NScript::CQ_BanditCampBossBattleScript quest(&data,game);
     CScriptDef* definition=new CScriptDef;CDefPointer<CScriptDef> initial(definition);pGlobalScriptDef=initial;
     definition->EXPERIENCE_GRANT_SMALL=25;definition->BAC_ForgerGoldAmount=50;
-    for(scenario=0;scenario<512;++scenario){
+    for(int scene=0;scene<1024;++scene){
+        scenario=scene&511;
         int max_checks=0;
         for(int cut=0;cut<=max_checks;++cut){
             memset(&state,0,sizeof(state));state.cutoff=cut;state.until=26;
             state.gold=(scenario&1)?50:49;state.answer=(scenario>>1)&1;state.near=(scenario&4)!=0;
             state.healthy=(scenario&8)!=0;state.delay_task=(scenario&16)!=0;state.has_pass=(scenario&32)!=0;
             state.attack=(scenario>>6)%5;state.given=(scenario%7)==0;quest.Gate2Open=(scenario%13)==0;
-            state.start_delay=(scenario%11)==0;int gold=state.gold;
+            state.start_delay=(scenario%11)==0;state.change=scene>=512;int gold=state.gold;
             bool had_pass=state.has_pass;bool gate=quest.Gate2Open;
             frames=checks=attempts=starts=registered=released=sets=predicates=valids=read_timer=0;
             experience=movies=pauses=unpauses=health=tasks=clears=foes=possessions=conversations=people=lines=0;
@@ -1138,15 +1054,23 @@ int main(){
             bool early_hostile=hostile;
             if(state.start_delay)early_hostile=false;
             if(foes){CHECK(hostile && clears>=1);}
-            bool sale=!early_hostile && !state.near && !gate && !had_pass && state.answer && gold>=50;
-            CHECK(state.gift_hero==sale && state.gold==gold-50*sale && state.npc_gold==50*sale && state.removed==sale && experience==25*sale);
+            int first_answer=(scenario>>1)&1;
+            bool sale=!early_hostile && !state.near && !gate && !had_pass && first_answer && gold>=50;
+            bool late_sale=state.change && !sale && !early_hostile && !state.near && !gate && !had_pass;
+            int sales=sale+late_sale;
+            CHECK(state.gift_hero==sales && state.gold==(late_sale?10:gold-50*sale) && state.npc_gold==50*sales && state.removed==sales && experience==25*sales);
+            CHECK(foes==early_hostile && clears==sales+foes);
+            CHECK(movies==(early_hostile||state.near?0:sale?1:2));
+            CHECK(state.faced==state.aside && (state.aside==people || (state.delay_task && state.aside==people+1)));   // the thread can end while the last wave goes on
+            if(state.healthy && movies==2)CHECK(!strcmp(state.spoken[state.count_lines-1],gate||had_pass?"TEXT_QST_009_FORGER_LATE_NOT_NEED":late_sale?"TEXT_QST_009_FORGER_SUCCESS":!first_answer?"TEXT_QST_009_FORGER_TURNED_DOWN":"TEXT_QST_009_FORGER_SECOND_FAIL"));
+            if(state.healthy)CHECK(state.count_lines==(movies==0?0:movies==1?2:gate||had_pass?2:3));
             CHECK((lines==0||state.near)&&lines==people&&people==conversations);
             if(state.near && !early_hostile && !gate&&!had_pass){CHECK(lines>=2);}
             if(!state.healthy)CHECK(state.count_lines==0);
             if(state.healthy && !state.near && !early_hostile && !state.start_delay){
                 CHECK(state.count_lines>0);
                 CHECK(!strcmp(state.spoken[0],gate?"TEXT_QST_009_FORGER_EARLY_NOT_NEED":had_pass?"TEXT_QST_009_FORGER_EARLY_GOT_PASS":"TEXT_QST_009_FORGER_CHAT"));
-                if(!gate&&!had_pass){CHECK(state.count_lines>=2);CHECK(!strcmp(state.spoken[1],!state.answer?"TEXT_QST_009_FORGER_TURNED_DOWN":gold<50?"TEXT_QST_009_FORGER_FAILED":"TEXT_QST_009_FORGER_SUCCESS"));}
+                if(!gate&&!had_pass){CHECK(state.count_lines>=2);CHECK(!strcmp(state.spoken[1],!first_answer?"TEXT_QST_009_FORGER_TURNED_DOWN":gold<50?"TEXT_QST_009_FORGER_FAILED":"TEXT_QST_009_FORGER_SUCCESS"));}
             }
         }
     }

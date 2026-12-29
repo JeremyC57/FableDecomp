@@ -40,6 +40,10 @@ public:
 #endif
 #endif
     unsigned long GetTargetingFlags() const { return TargetingFlags; }
+#ifdef FABLE_RETAIL_CTCTARGETED_RETURNTODEFAULTTARGETINGFLAGS
+    // Opt-in (row 0x007EA2B0), off by default: Ego_r.pdb + FableWin.pdb ?ReturnToDefaultTargetingFlags@CTCTargeted@@QAEXXZ. Declaration only.
+    void ReturnToDefaultTargetingFlags();                                // 0x007EA2B0
+#endif
 #ifdef FABLE_RETAIL_CTCTARGETED_ISZTARGETABLE_DECL
     // e06 egod opt-in (row 0x00805600 CTCTargetingPlayer::FrameUpdate, another TU): Ego_r.pdb ?IsZTargetable@CTCTargeted@@QBE_NXZ is an
     // out-of-line member (Ego_r donor 0x007E44D0 = retail 0x007EA290, between IsTargetable and ReturnToDefaultTargetingFlags); callers

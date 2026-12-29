@@ -1,0 +1,3 @@
+# leaf ?GetNumberMySummonLimit@CTCAISummon@@QBEJXZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	?Get@?$CDefPointer@$$CBVCSummonDef@@@@QBEPBVCSummonDef@@XZ
+NOADDR	NOADDR	-	-	pickany	4	-	n	n	?GetSummonDef@CTCAISummon@@QBEABVCSummonDef@@XZ

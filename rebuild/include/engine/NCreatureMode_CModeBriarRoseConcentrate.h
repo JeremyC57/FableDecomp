@@ -34,6 +34,10 @@ public:
  virtual ~CModeBriarRoseConcentrate();
  CThing* GetRandomImposter()const;
 private:
+#ifdef FABLE_RETAIL_CMODEBRIARROSECONCENTRATE_FINDHITEVENT
+    // Opt-in (row 0x008E8760 FrameUpdate), off by default: Ego_r.pdb + FableWin.pdb ?FindHitEvent@CModeBriarRoseConcentrate@NCreatureMode@@AAE_NXZ.
+    bool FindHitEvent();                                                 // 0x008E79A0
+#endif
  CAnimFilterOfGroup Filter;
  long Timer;
  CIntelligentPointer<CThingCreatureBase> PTarget;

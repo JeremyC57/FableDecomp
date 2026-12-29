@@ -1,0 +1,18 @@
+# leaf ?InitialiseDefaultCameraTags@CActionTalkBase@NTCScriptedControl@@CIXXZ  source_a=yes  
+EQ	EQ	00405c10	b,c	pickany	5	5	n	n	??2@YAPAXIPAX@Z
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0__false_type@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	47	-	n	n	??$_Construct@VCCameraTag@CSubtitledMessage@@V12@@std@@YAXPAVCCameraTag@CSubtitledMessage@@ABV12@@Z
+NOADDR	NOADDR	-	-	pickany	25	-	n	n	?size@?$vector@VCCameraTag@CSubtitledMessage@@V?$allocator@VCCameraTag@CSubtitledMessage@@@std@@@std@@QBEIXZ
+NOADDR	NOADDR	-	-	pickany	23	-	n	n	?_M_set@?$vector@VCCameraTag@CSubtitledMessage@@V?$allocator@VCCameraTag@CSubtitledMessage@@@std@@@std@@IAEXPAVCCameraTag@CSubtitledMessage@@00@Z
+NOADDR	NOADDR	-	-	pickany	31	-	n	n	?allocate@?$allocator@VCCameraTag@CSubtitledMessage@@@std@@QAEPAVCCameraTag@CSubtitledMessage@@IPBX@Z
+NOADDR	NOADDR	-	-	pickany	18	-	n	n	?deallocate@?$allocator@VCCameraTag@CSubtitledMessage@@@std@@QAEXPAVCCameraTag@CSubtitledMessage@@I@Z
+NOADDR	NOADDR	-	-	pickany	17	-	n	n	??$max@I@std@@YAABIABI0@Z
+EQ	EQ	00718390	a2,b,c	pickany	74	74	n	y	??$__uninitialized_copy@PAVCCameraTag@CSubtitledMessage@@PAV12@@std@@YIPAVCCameraTag@CSubtitledMessage@@PAV12@00ABU__false_type@0@@Z
+EQ	EQ	007183e0	a2,b,c	pickany	70	70	n	y	??$__uninitialized_fill_n@PAVCCameraTag@CSubtitledMessage@@IV12@@std@@YIPAVCCameraTag@CSubtitledMessage@@PAV12@IABV12@ABU__false_type@0@@Z
+NOADDR	NOADDR	-	-	pickany	1	-	n	n	??$_Destroy@VCCameraTag@CSubtitledMessage@@@std@@YAXPAVCCameraTag@CSubtitledMessage@@@Z
+NOADDR	NOADDR	-	-	pickany	1	-	n	n	??$__destroy_aux@PAVCCameraTag@CSubtitledMessage@@@std@@YAXPAVCCameraTag@CSubtitledMessage@@0ABU__false_type@0@@Z
+NOADDR	NOADDR	-	-	pickany	1	-	n	n	??$__destroy@PAVCCameraTag@CSubtitledMessage@@V12@@std@@YAXPAVCCameraTag@CSubtitledMessage@@00@Z
+NOADDR	NOADDR	-	-	pickany	1	-	n	n	??$_Destroy@PAVCCameraTag@CSubtitledMessage@@@std@@YAXPAVCCameraTag@CSubtitledMessage@@0@Z
+NOADDR	NOADDR	-	-	pickany	14	-	n	n	?_M_clear@?$vector@VCCameraTag@CSubtitledMessage@@V?$allocator@VCCameraTag@CSubtitledMessage@@@std@@@std@@IAEXXZ
+EQ	EQ	007196d0	a,b,c	pickany	238	238	y	y	?_M_insert_overflow@?$vector@VCCameraTag@CSubtitledMessage@@V?$allocator@VCCameraTag@CSubtitledMessage@@@std@@@std@@IAEXPAVCCameraTag@CSubtitledMessage@@ABV34@ABU__false_type@2@I_N@Z
+NOADDR	NOADDR	-	-	pickany	82	-	n	n	?push_back@?$vector@VCCameraTag@CSubtitledMessage@@V?$allocator@VCCameraTag@CSubtitledMessage@@@std@@@std@@QAEXABVCCameraTag@CSubtitledMessage@@@Z

@@ -1,15 +1,6 @@
+// Leaf: ??_GCModeCrouch@NCreatureMode@@UAEPAXI@Z
+// Unit (2026-12-24): the class's own unit, whose constructor 0x0073FDB0 stores the class table. That object emits this function with retail's bytes; no code of its own.
+#ifdef _MSC_VER
 #pragma optimize("t", on)
-extern void __fastcall DestructFirstMember_00739dd0(void* member);
-class CCharString { public:
-    ~CCharString();   // 0x0099EAE0 (Ego_r.pdb ??1CCharString@@QAE@XZ)
-};
-extern void __fastcall CModeCrouch_Destruct(void* mode);
-void* __fastcall CModeCrouch_CompositeScalarDeletingDestructor(void* mode, int, unsigned int flags)
-{
-    DestructFirstMember_00739dd0(static_cast<unsigned char*>(mode) + 32);
-    ((CCharString*)(static_cast<unsigned char*>(mode) + 28))->~CCharString();
-    CModeCrouch_Destruct(mode);
-    if (flags & 1)
-        operator delete(mode);
-    return mode;
-}
+#endif
+#include "../src/compiled/00/73/NCreatureModeCModeCrouch_CModeCrouch_0073fdb0.cpp"

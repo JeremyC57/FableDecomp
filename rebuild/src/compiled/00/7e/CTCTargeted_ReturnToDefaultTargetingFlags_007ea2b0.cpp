@@ -1,11 +1,18 @@
-// Leaf: ?CTCTargeted_ReturnToDefaultTargetingFlags@@YIXPAVCTCTargeted@@@Z
-#include "engine/CTCTargeted.h"  // retyped onto the PDB layout; byte parity re-verified
-class CDefPointeeBase { public: char pad[0x28]; unsigned int defFlags; };
-void __fastcall CTCTargeted_ReturnToDefaultTargetingFlags(CTCTargeted* targeted)
+// CTCTargeted::ReturnToDefaultTargetingFlags() -- the targeting flags of the def, 0 without one
+// Leaf: ?ReturnToDefaultTargetingFlags@CTCTargeted@@QAEXXZ
+// Retail: Fable.exe (TLC, VC7.1) function @ 0x007EA2B0, 22 bytes. Names: Ego_r.pdb and FableWin.pdb.
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_DEF_CLASS_BASE
+#define FABLE_RETAIL_CTCTARGETED
+#define FABLE_RETAIL_CTCTARGETED_RETURNTODEFAULTTARGETINGFLAGS
+#include "fable_string.h"
+#include "engine/CTCTargeted.h"
+#include "engine/CTargetingDef.h"
+
+void CTCTargeted::ReturnToDefaultTargetingFlags()
 {
-  CDefPointeeBase* s = targeted->PTargetingDef_Object;
-  if (s)
-    targeted->TargetingFlags = s->defFlags;
-  else
-    targeted->TargetingFlags = 0;
+    if (!PTargetingDef.IsNull())
+        TargetingFlags = PTargetingDef->Type;
+    else
+        TargetingFlags = 0;
 }

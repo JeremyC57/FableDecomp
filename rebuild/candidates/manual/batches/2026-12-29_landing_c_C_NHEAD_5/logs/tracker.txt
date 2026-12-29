@@ -1,0 +1,49 @@
+moves 46 expected 46
+
+MOVE	00693ef0	split_fixable	->	agree_pdb	1	??1CCreatureActionBase@@UAE@XZ
+MOVE	0070b460	split_fixable	->	agree_pdb	1	?GetAnimation@CTCAnimationComplex@@QAEAAVCAnimateThing@@XZ
+MOVE	00718390	agree_std	->	agree_descriptive	1	??$__uninitialized_copy@PAVCCameraTag@CSubtitledMessage@@PAV12@@std@@YIPAVCCameraTag@CSubtitledMessage@@PAV12@00ABU__false_type@0@@Z
+MOVE	007196d0	split_unknown	->	agree_descriptive	1	?_M_insert_overflow@?$vector@VCCameraTag@CSubtitledMessage@@V?$allocator@VCCameraTag@CSubtitledMessage@@@std@@@std@@IAEXPAVCCameraTag@CSubtitledMessage@@ABV34@ABU__false_type@2@I_N@Z
+MOVE	00730a00	standin	->	agree_pdb	1	?PlaySoundW@CTCDoor@@IAEXABVCCharString@@@Z
+MOVE	00730c00	split_fixable	->	agree_pdb	1	?Open@CTCDoor@@IAEX_N@Z
+MOVE	00730dd0	split_fixable	->	agree_pdb	1	?Close@CTCDoor@@IAEXXZ
+MOVE	00739db0	split_fixable	->	agree_pdb	1	??1CAnimFilterOfGroup@@UAE@XZ
+MOVE	00739dd0	split_fixable	->	agree_pdb	1	??1CAnimFilterOf2Groups@@UAE@XZ
+MOVE	00739e20	split_fixable	->	agree_pdb	1	??1CModeBase@CTCCreatureModeManager@@UAE@XZ
+MOVE	0073ac50	split_fixable	->	agree_pdb	1	?FrameUpdate@CModeBase@CTCCreatureModeManager@@UAEXXZ
+MOVE	0073eb70	agree_unverified	->	agree_pdb	1	??_GCModeNull@NCreatureMode@@UAEPAXI@Z
+MOVE	0073fe70	agree_unverified	->	agree_pdb	1	??_GCModeCrouch@NCreatureMode@@UAEPAXI@Z
+MOVE	00740140	agree_unverified	->	agree_pdb	1	??_GCModeBlock@NCreatureMode@@UAEPAXI@Z
+MOVE	007ea2b0	split_fixable	->	agree_pdb	1	?ReturnToDefaultTargetingFlags@CTCTargeted@@QAEXXZ
+MOVE	007fde60	split_fixable	->	agree_pdb	1	?GetNumberMySummonLimit@CTCAISummon@@QBEJXZ
+MOVE	007febf0	split_fixable	->	agree_pdb	1	?IsActionPointFree@CTCUserActionPointBase@@QBE_NXZ
+MOVE	007fec10	split_fixable	->	agree_pdb	1	?GetNumberOfActionPointsInUse@CTCUserActionPointBase@@QBEJXZ
+MOVE	0082cf40	split_unknown	->	agree_pdb	1	?IsClosed@CTCDoor@@QBE_NXZ
+MOVE	00868100	agree_unverified	->	agree_pdb	1	??_GCModeExplosiveForcePushed@NCreatureMode@@UAEPAXI@Z
+MOVE	008d6770	agree_unverified	->	agree_pdb	1	?FrameUpdate@CModeExplosiveForcePushed@NCreatureMode@@UAEXXZ
+MOVE	008fd1b0	split_fixable	->	agree_pdb	1	?DestroyItem@CAIStateGroupBase@@IAEXABVCCharString@@@Z
+MOVE	00929f70	split_unknown	->	agree_pdb	1	?IsDummyTypeLegal@CAIStateGroup_ApprenticeHero@@IAE_NJ@Z
+MOVE	00929fc0	split_fixable	->	agree_pdb	1	?GetObjectWithScriptName@CAIStateGroup_ApprenticeHero@@IAEPAVCThingGameObject@@ABVCCharString@@@Z
+MOVE	0092a0c0	split_unknown	->	agree_pdb	1	?GetDummy@CAIStateGroup_ApprenticeHero@@IAE_NXZ
+MOVE	0092a220	split_unknown	->	agree_pdb	1	?MoveToAppropriateDummy@CAIStateGroup_ApprenticeHero@@IAE_NXZ
+MOVE	00948d40	agree_unverified	->	agree_pdb	1	?PlayAnims@CAIStateGroup_GoToPub@@IAE_NABVCCharString@@00J@Z
+MOVE	00948ef0	agree_unverified	->	agree_pdb	1	?PlayAnims@CAIStateGroup_GoToPub@@IAE_NABVCCharString@@00M@Z
+MOVE	0094a200	agree_descriptive	->	agree_pdb	1	?SlumpDrunk@CAIStateGroup_GoToPub@@IAE_NXZ
+MOVE	009f0b50	split_unknown	->	agree_std	1	??F?$_Rb_tree_iterator@U?$pair@$$CBKUCSectionDesc@CCodeSectionManager@@@std@@U?$_Nonconst_traits@U?$pair@$$CBKUCSectionDesc@CCodeSectionManager@@@std@@@2@@std@@QAEAAU01@XZ
+MOVE	009f0de0	agree_std	->	agree_descriptive	1	?_M_create_node@?$_Rb_tree@KU?$pair@$$CBKUCSectionDesc@CCodeSectionManager@@@std@@U?$_Select1st@U?$pair@$$CBKUCSectionDesc@CCodeSectionManager@@@std@@@2@U?$less@K@2@V?$allocator@U?$pair@$$CBKUCSectionDesc@CCodeSectionManager@@@std@@@2@@std@@IAEPAU?$_Rb_tree_node@U?$pair@$$CBKUCSectionDesc@CCodeSectionManager@@@std@@@2@ABU?$pair@$$CBKUCSectionDesc@CCodeSectionManager@@@2@@Z
+MOVE	009f0fa0	split_unknown	->	agree_descriptive	1	?_M_insert@?$_Rb_tree@KU?$pair@$$CBKUCSectionDesc@CCodeSectionManager@@@std@@U?$_Select1st@U?$pair@$$CBKUCSectionDesc@CCodeSectionManager@@@std@@@2@U?$less@K@2@V?$allocator@U?$pair@$$CBKUCSectionDesc@CCodeSectionManager@@@std@@@2@@std@@AAE?AU?$_Rb_tree_iterator@U?$pair@$$CBKUCSectionDesc@CCodeSectionManager@@@std@@U?$_Nonconst_traits@U?$pair@$$CBKUCSectionDesc@CCodeSectionManager@@@std@@@2@@2@PAU_Rb_tree_node_base@2@0ABU?$pair@$$CBKUCSectionDesc@CCodeSectionManager@@@2@0@Z
+MOVE	009f1040	split_unknown	->	agree_descriptive	1	?insert_unique@?$_Rb_tree@KU?$pair@$$CBKUCSectionDesc@CCodeSectionManager@@@std@@U?$_Select1st@U?$pair@$$CBKUCSectionDesc@CCodeSectionManager@@@std@@@2@U?$less@K@2@V?$allocator@U?$pair@$$CBKUCSectionDesc@CCodeSectionManager@@@std@@@2@@std@@QAE?AU?$pair@U?$_Rb_tree_iterator@U?$pair@$$CBKUCSectionDesc@CCodeSectionManager@@@std@@U?$_Nonconst_traits@U?$pair@$$CBKUCSectionDesc@CCodeSectionManager@@@std@@@2@@std@@_N@2@ABU?$pair@$$CBKUCSectionDesc@CCodeSectionManager@@@2@@Z
+MOVE	00a75400	split_fixable	->	agree_pdb	1	?SaveBinary@CContainmentVolume@@QAEXAAVCDataOutputStream@@@Z
+MOVE	00a75460	standin	->	agree_pdb	1	?IsContainingSphere@CContainmentVolume@@QBE_NABVC3DVector@@M@Z
+MOVE	00a75790	split_unknown	->	agree_pdb	1	??$IsContaining@VCIsContainingSphere@@@CContainmentVolume@@ABE_NABVCIsContainingSphere@@@Z
+MOVE	00a757f0	split_unknown	->	agree_pdb	1	??$IsContaining@VCIsContainingPartOfSphere@@@CContainmentVolume@@ABE_NABVCIsContainingPartOfSphere@@@Z
+MOVE	00b5ec90	split_unknown	->	agree_pdb	1	?FinishWithDynamicTextures@CEngineScreenEffectGlowRenderer@@AAEXXZ
+MOVE	00b5f8c0	split_unknown	->	agree_pdb	1	?SetValuesFromEnvironmentTheme@CEngineScreenEffectGlowRenderer@@AAEXXZ
+MOVE	00b61690	split_fixable	->	agree_pdb	1	?ShowGlowTexture@CEngineScreenEffectGlowRenderer@@AAEXXZ
+MOVE	01380c30	split_unknown	->	agree_pdb	1	
+MOVE	01380c34	split_fixable	->	agree_pdb	1	
+MOVE	013bad00	split_fixable	->	agree_pdb	1	
+MOVE	013bad08	agree_descriptive	->	agree_pdb	1	
+MOVE	013bad10	agree_descriptive	->	agree_pdb	1	
+MOVE	013bad18	split_unknown	->	agree_std	1	
+addresses that gain a spelling outside EXPECTED_MOVES: 0

@@ -15,10 +15,9 @@
 //   GFFloatRandom 0x004978A0 (seed CMainGameComponent +0x1613C), CTCBase::GetWorld 0x00686A70, the current game camera's slot 9
 //   GetCameraManager, CGameCameraManager::IsUsingScriptedCameraMode 0x00697AE0, GetNextCameraTagIndex 0x00712E40,
 //   SetUpCamera 0x00715A70, the action's slot 6 (Update tail).
-// Data: static speaker / listener UIDs 0x013BAD08 / 0x013BAD10 (descriptive), last camera tag index 0x01380C34, camera side
+// Data: LastParentUID 0x013BAD08, LastTargetUID 0x013BAD10 (both in Ego_r.pdb, FableWin.pdb and Ego_d.pdb), DefaultCameraTagIndex 0x01380C34, CameraLine
 //   0x013BAD00, DefaultCameraTags 0x013BAD18, ConstantFPS 0x01375550, 0.5-turn constant 0x0122F59C (the speech-duration pad).
-// Header overlay: hdr/engine/CTCTalk.h (FABLE_RETAIL_CTCTALK_CONVERSATION). CActionTalkBase / CSubtitledMessage have no shared header
-//   yet: row-local models at the retail offsets (header debt, NOTES.md).
+// Classes: engine/NTCScriptedControl_CActionTalkBase.h, engine/CSubtitledMessage.h, engine/CTCTalk.h (FABLE_RETAIL_CTCTALK_CONVERSATION).
 #define FABLE_RETAIL_CCHARSTRING
 #define FABLE_RETAIL_CWIDESTRING
 #define FABLE_RETAIL_CCLASS
@@ -28,6 +27,7 @@
 #define FABLE_RETAIL_CTHING_GETTC_EXPANDED
 #define FABLE_RETAIL_CWORLD
 #define FABLE_RETAIL_CAIGAMECAMERABASE
+#define FABLE_RETAIL_CINTELLIGENTPOINTER
 #define FABLE_RETAIL_CTCTALK
 #define FABLE_RETAIL_CTCTALK_CONVERSATION
 #define FABLE_RETAIL_CTCSCRIPTEDCONTROL_ACTIONBASE
@@ -37,6 +37,11 @@
 #define FABLE_RETAIL_STLP_VECTOR
 #define FABLE_RETAIL_CARRAY
 #define FABLE_RETAIL_CMAINGAMECOMPONENT_SAMPLEBANK_WORLDSEED
+#define FABLE_RETAIL_CSUBTITLEDMESSAGE_PASS29
+#define FABLE_RETAIL_CSUBTITLEDMESSAGE_TAG_ACCESSORS
+#define FABLE_RETAIL_CACTIONTALKBASE_RESETLASTCAMERATAGINDEX
+#define FABLE_RETAIL_CACTIONTALKBASE_DEFAULTCAMERATAGS
+#define FABLE_RETAIL_CACTIONTALKBASE_SPEECH_CAMERA
 #include "fable_string.h"
 #include "engine/CCountedPointer.h"
 #include "engine/CScriptThing.h"
@@ -53,70 +58,19 @@
 #include "engine/GFFloatToLongCeil.h"
 #include "engine/GFFloatRandom.h"
 #include "engine/GFGetTime.h"
+#include "engine/NTCScriptedControl_CActionTalkBase.h"
 
-class CASoundBank;
-enum EConversationAttitude;
-namespace NSpeechGainManager { enum EDialogueLayer { DIALOGUE_LAYER_CONVERSATION = 0 }; }   // enumerator name descriptive
+#define FABLE_RETAIL_NSPEECHGAINMANAGER_ACTIVEDIALOGUEINFO
+#include "engine/NSpeechGainManager.h"
 
-class CSubtitledMessage {                                                       // Ego_r.pdb members, retail 0x44 bytes
-public:
-    class CCameraTag { public: long CameraPositionPerson, CameraPosition, CameraFocusPerson, CameraFocusPosition, CameraZoomType, CameraView; };
-    CASoundBank* PSpeechBank;                                                   // +0x00
-    long SpeechIndex;                                                           // +0x04
-    bool Speech3D;                                                              // +0x08
-    CWideString Text;                                                           // +0x0C
-    CCharString Narrator;                                                       // +0x10
-    CVectorMap<float, EConversationAttitude> AttitudeTags;                      // +0x14
-    CVectorMap<float, CCharString> AnimationTags;                               // +0x24
-    CVectorMap<float, CCameraTag> CameraTags;                                   // +0x34
-};
+inline CGameCameraManager& NTCScriptedControl::CActionTalkBase::GetCameraManager() const
+{
+    CGameCameraManager* manager;
+    PTCScript->GetWorld().GetGameCamera()->GetCameraManager(&manager);
+    return *manager;
+}
 
-namespace NTCScriptedControl {
-class CScriptConversation;
-class CActionTalkBase : public CTCScriptedControl::CActionBase {               // retail = Ego_r.pdb - 4 after Messages (12-byte CArray)
-protected:
-    virtual void DisplayText();                                                 // slot 6 (FableWin ?DisplayText@..@@MAEXXZ)
-    CScriptThing PTargetThing;                                                  // +0x0C
-    long UpdateCounter;                                                         // +0x18
-    double TimeCurrentLineStarted;                                              // +0x20
-    double TimeCurrentLineLasts;                                                // +0x28
-    CArray<CSubtitledMessage> Messages;                                         // +0x30
-    long CurrentMessageIndex;                                                   // +0x3C
-    CCountedPointer<CScriptConversation> Conversation;                          // +0x40
-    long GameTurnDuration;                                                      // +0x48
-    long NextAttitudeTagIndex;                                                  // +0x4C
-    long NextAnimationTagIndex;                                                 // +0x50
-    long NextCameraTagIndex;                                                    // +0x54
-    long LastActionPriority;                                                    // +0x58
-    long FramesUntilNextGesture;                                                // +0x5C
-    long LastGestureAnimIndex;                                                  // +0x60
-    long CameraToBeMovedDueToMovedSetupPositionsCount;                          // +0x64
-    long PreviousConversationAttitude;                                          // +0x68 EConversationAttitude
-    bool AddedConversationMode, FarEnoughAwayForFacingCamera, MakeTargetListen, UseCameraTags;   // +0x6C
-    bool CameraTagsWereUsed, LookingAtListener, SoundIn2D, SoundStartedPlaying; // +0x70
-    float ThingLookingFromPos[3], ThingLookingAtPos[3];                         // +0x74 C3DVector x2
-    bool ThingLookingPosSet, ParentIsDemonDoor, GettingUp, SkippedCurrentLine;  // +0x8C
-    static unsigned __int64 SpeakerUniqueID;                                    // 0x013BAD08 (descriptive)
-    static unsigned __int64 ListenerUniqueID;                                   // 0x013BAD10 (descriptive)
-    static long CurrentCameraTagIndex;                                          // 0x01380C34 (descriptive; -1 initially)
-    static long ConversationCameraSide;                                         // 0x013BAD00 (descriptive)
-private:
-    static std::vector<CSubtitledMessage::CCameraTag> DefaultCameraTags;        // 0x013BAD18 (private, Ego_d)
-    CGameCameraManager& GetCameraManager() const                                // Ego_r ?GetCameraManager@..@@ABEAAVCGameCameraManager@@XZ
-    {
-        CGameCameraManager* manager;
-        PTCScript->GetWorld().GetGameCamera()->GetCameraManager(&manager);
-        return *manager;
-    }
-protected:
-    const CCharString& GetNarrator() const { return Messages[CurrentMessageIndex].Narrator; }   // Ego_r ?GetNarrator@..@@IBEABVCCharString@@XZ
-    long GetNextCameraTagIndex(long current_index);                             // 0x00712E40
-private:
-    void SetUpCamera(const CSubtitledMessage::CCameraTag& tag);                 // 0x00715A70 (Ego_r + FableWin AAE: private)
-    void SetUpTextAndSpeech();
-};
-
-void CActionTalkBase::SetUpTextAndSpeech()
+void NTCScriptedControl::CActionTalkBase::SetUpTextAndSpeech()
 {
     NextAttitudeTagIndex = -1;
     NextAnimationTagIndex = -1;
@@ -127,19 +81,19 @@ void CActionTalkBase::SetUpTextAndSpeech()
     unsigned __int64 listener = 0;
     if (PTargetThing.IsAlive())
         listener = PTargetThing.GetPThing()->GetUniqueID();
-    if (!((SpeakerUniqueID == speaker || SpeakerUniqueID == listener)
-          && (ListenerUniqueID == speaker || ListenerUniqueID == listener))) {
-        CurrentCameraTagIndex = -1;
-        ConversationCameraSide = 0;
+    if (!((LastParentUID == speaker || LastParentUID == listener)
+          && (LastTargetUID == speaker || LastTargetUID == listener))) {
+        DefaultCameraTagIndex = -1;
+        CameraLine = CAMERA_LINE_NONE;
     }
-    SpeakerUniqueID = speaker;
-    ListenerUniqueID = listener;
+    LastParentUID = speaker;
+    LastTargetUID = listener;
     CTCTalk* talk;
     if (GetParentThing().GetTC(&talk)) {
         const CSubtitledMessage& message = Messages[CurrentMessageIndex];
-        if (message.SpeechIndex > 0) {
-            talk->PlaySpeech(*message.PSpeechBank, message.SpeechIndex, false, GetNarrator(),
-                             NSpeechGainManager::DIALOGUE_LAYER_CONVERSATION, SoundIn2D, true);
+        if (message.GetSpeechIndex() > 0) {
+            talk->PlaySpeech(*message.GetPSpeechBank(), message.GetSpeechIndex(), false, GetNarrator(),
+                             NSpeechGainManager::DIALOGUE_LAYER_FOREGROUND, SoundIn2D, true);
         } else {
             talk->PlayRandomLipMovement();
             SoundStartedPlaying = true;
@@ -150,26 +104,25 @@ void CActionTalkBase::SetUpTextAndSpeech()
         UpdateCounter = 0;
         double gesture_delay = GFFloatRandom(1.7f, CMainGameComponent::Get()->GetWorldSeed()) + 0.5f;
         FramesUntilNextGesture = GFFloatToLongCeil((float)(CMainGameComponent::GetConstantFPS() * gesture_delay));
-        if (!Messages[CurrentMessageIndex].AttitudeTags.empty())
-            talk->SetAttitude(Messages[CurrentMessageIndex].AttitudeTags.begin()->second);
-        if (!Messages[CurrentMessageIndex].AnimationTags.empty()) {
+        if (!Messages[CurrentMessageIndex].GetAttitudeTags().empty())
+            talk->SetAttitude(Messages[CurrentMessageIndex].GetAttitudeTags().begin()->second);
+        if (!Messages[CurrentMessageIndex].GetAnimationTags().empty()) {
             NextAnimationTagIndex = 0;
             FramesUntilNextGesture = -1;
         }
         if (UseCameraTags) {
-            if (!Messages[CurrentMessageIndex].CameraTags.empty()) {
+            if (!Messages[CurrentMessageIndex].GetCameraTags().empty()) {
                 NextCameraTagIndex = 0;
             } else {
                 if (!GetCameraManager().IsUsingScriptedCameraMode())
                     CameraTagsWereUsed = true;
-                long index = GetNextCameraTagIndex(CurrentCameraTagIndex);
-                if (index != CurrentCameraTagIndex) {
-                    CurrentCameraTagIndex = index;
+                long index = GetNextCameraTagIndex(DefaultCameraTagIndex);
+                if (index != DefaultCameraTagIndex) {
+                    DefaultCameraTagIndex = index;
                     SetUpCamera(DefaultCameraTags[index]);
                 }
             }
         }
     }
     DisplayText();
-}
 }

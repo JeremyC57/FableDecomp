@@ -74,6 +74,18 @@ protected:
     void UpdateOpenStatusTriggerTypeScript();                            // 0x007310C0
 public:
 #endif
+#ifdef FABLE_RETAIL_CTCDOOR_PLAYSOUND
+    // Opt-in (rows 0x00730A00, 0x00730C00, 0x00730DD0), off by default: Ego_r.pdb + FableWin.pdb ?PlaySoundW@CTCDoor@@IAEXABVCCharString@@@Z. Declaration only.
+protected:
+    void PlaySoundW(const CCharString& name);                            // 0x00730A00
+public:
+#endif
+#ifdef FABLE_RETAIL_CTCDOOR_SCRIPTTRIGGEROPEN
+    // Opt-in (row 0x0082DB00), off by default: Ego_r.pdb + FableWin.pdb ?ScriptTriggerOpen@CTCDoor@@QAEX_N@Z and FableWin.pdb
+    // ?IsClosed@CTCDoor@@QBE_NXZ. Declarations only.
+    void ScriptTriggerOpen(bool open);                                   // 0x007305D0
+    bool IsClosed() const;                                               // 0x0082CF40
+#endif
 #ifdef FABLE_RETAIL_CTCDOOR_HP31_DECLS
     // Add-only opt-in (header agent HP31, 2026-11-30, rows 0x00730580 / 0x00731170): the CTCBase overrides of slots 4 and 1 of the
     // retail vtable 0x01266DE4 (rtti-vtables-full: each address in that one slot only), Ego_r.pdb / FableWin.pdb ?OnCreate@CTCDoor@@UAEXXZ

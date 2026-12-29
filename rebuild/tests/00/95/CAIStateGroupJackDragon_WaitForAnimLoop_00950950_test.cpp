@@ -1,112 +1,59 @@
+// Links the row's object: CAIStateGroup_JackDragon::WaitForAnimLoop. Waits until the animation is complete (99.5 percent, +0x1C) and the time in seconds is over; if the enemy (+0x14) is gone or dead, or the group stops, the group ends.
 #include <cstdio>
-// ---- test model: a thing's interface bitset + sorted {type, component} table, intelligent pointers ----
-class CThing;
-struct CInterfaceMap {
-    struct SEntry { long type; void* component; };
-    SEntry* first;
-    SEntry* last;
-    SEntry* LowerBound(const long* type)
-    {
-        SEntry* it = first;
-        while (it != last && it->type < *type) ++it;
-        return it;
-    }
-};
-class CThing { public:
-    unsigned long m_presentBits[9];
-    CInterfaceMap m_interfaces;
-    unsigned char m_flags91;
-    CInterfaceMap::SEntry m_table[8];
-    int m_count;
-    void Init() { for (int i = 0; i < 9; ++i) m_presentBits[i] = 0; m_flags91 = 0; m_count = 0; Sync(); }
-    void Sync() { m_interfaces.first = m_table; m_interfaces.last = m_table + m_count; }
-    void Add(long type, void* comp)       // keep the table sorted
-    {
-        int i = m_count;
-        while (i > 0 && m_table[i - 1].type > type) { m_table[i] = m_table[i - 1]; --i; }
-        m_table[i].type = type; m_table[i].component = comp; ++m_count;
-        m_presentBits[type >> 5] |= 1UL << (type & 31);
-        Sync();
-    }
-    template<class T> bool GetInterface(T** ppOut, long interfaceType)
-    {
-        if (m_presentBits[interfaceType >> 5] & (1UL << (interfaceType & 31))) {
-            long type = interfaceType;
-            CInterfaceMap* map = &m_interfaces;
-            CInterfaceMap::SEntry* it = map->LowerBound(&type);
-            if (it == map->last || interfaceType < it->type)
-                it = map->last;
-            *ppOut = (T*)it->component;
-            return true;
-        }
-        return false;
-    }
-};
-struct CBaseIntelligentPointer {
-    CThing* m_pItem;
-    CThing* GetPItem() const { return m_pItem; }
-    void SetPItem(CThing* p) { m_pItem = p; }
-};
-inline bool IS_THING_ALIVE(const CBaseIntelligentPointer& p)
+#include <cstring>
+#include <cstdlib>
+#include <cstdarg>
+static int g_bad = 0;
+#define CHECK(c) do { if (!(c)) { if (++g_bad < 20) std::printf("line %d: %s\n", __LINE__, #c); } } while (0)
+template <class T> static T& At(const void* base, int offset) { return *(T*)((char*)base + offset); }
+static char g_log[8192];                                             // what the row called, in order
+static void Log(const char* format, ...) { va_list v; va_start(v, format); std::vsprintf(g_log + std::strlen(g_log), format, v); va_end(v); std::strcat(g_log, " "); }
+#define EXPECT(text) do { if (std::strcmp(g_log, text)) { if (++g_bad < 20) std::printf("line %d: ran      %s\n   expected %s\n", __LINE__, g_log, text); } g_log[0] = 0; } while (0)
+extern "C" void __fastcall Row(void* self, int, float seconds);
+#pragma comment(linker, "/alternatename:@Row@12=?WaitForAnimLoop@CAIStateGroup_JackDragon@@AAEXM@Z")
+static char g_self[0x140], g_thing[0x110], g_other[0x110]; static long g_map[5][2]; static void* g_table[160];
+static void Wrong() { std::printf("unexpected virtual call\n"); std::exit(1); }
+static void Component(char* thing, long type, const void* component)  // the thing has this component and those beside it in the list, or not (0): then the bits of all others are set
 {
-    if (p.GetPItem() != 0) {
-        if (!(p.GetPItem()->m_flags91 & 1))
-            return true;
-    }
-    return false;
+    int i; for (i = 0; i < 9; ++i) At<unsigned long>(thing, 0x20 + 4 * i) = component ? 0 : 0xFFFFFFFF; At<unsigned long>(thing, 0x20 + type / 32 * 4) ^= 1ul << type % 32;
+    for (i = 0; i < 5; ++i) { g_map[i][0] = type - 2 + i; g_map[i][1] = (long)(g_table + i); } g_map[2][1] = (long)component; At<void*>(thing, 0x44) = g_map; At<void*>(thing, 0x48) = g_map + 4; At<void*>(thing, 0x4C) = g_map + 5;
 }
-class CAIBrain { public: CThing* PCreature; };
-
-struct CAnimInstance { float m_fraction; };
-struct CTCAnim { CAnimInstance* cur; CAnimInstance* GetPCurrentAnim() { return cur; } };
-static long g_FramesPerSecond = 15;
-static long g_frame = 0;
-static int g_idles = 0, g_terminated = 0, g_stopAt = -1;
-static CAnimInstance* g_anim;
-
-struct CAIStateGroup_JackDragon {
-    CAIBrain* PBrain;
-    CBaseIntelligentPointer PEnemy;
-    long AIAction_DoNothing() { ++g_idles; ++g_frame; g_anim->m_fraction += 0.25f; return 0; }
-    bool IsStopping() { return g_idles == g_stopAt; }
-    void Terminate() { ++g_terminated; }
-    long GetCurrentFrame() { return g_frame; }
-    void WaitForAnimLoop(float seconds)
-    {
-        CTCAnim* anim = 0;
-        PBrain->PCreature->GetInterface(&anim, 0x5a);
-        CAnimInstance* current = anim->GetPCurrentAnim();
-        long start = GetCurrentFrame();
-        float wait = (float)g_FramesPerSecond * seconds;
-        long elapsed;
-        do {
-            AIAction_DoNothing();
-            if (!IS_THING_ALIVE(PEnemy) || IsStopping()) {
-                Terminate();
-                return;
-            }
-            elapsed = GetCurrentFrame() - start;
-        } while (current->m_fraction < 0.995f || (float)elapsed < wait);
-    }
-};
-
+static void Clear() { int i; std::memset(g_self, 0, sizeof g_self); std::memset(g_thing, 0, sizeof g_thing); std::memset(g_other, 0, sizeof g_other); for (i = 0; i < 160; ++i) g_table[i] = (void*)Wrong; At<void*>(g_self, 0) = g_table; }
+static char g_brain[0x20];
+static void Group() { Clear(); std::memset(g_brain, 0, sizeof g_brain); At<void*>(g_self, 4) = g_brain; At<void*>(g_brain, 0x18) = g_thing; }        // the state group, its brain and the brain's creature
+extern "C" void* __fastcall Item(const void* self) { return At<void*>(self, 4); }       // the object that an intelligent pointer holds
+#pragma comment(linker, "/alternatename:?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ=@Item@4")
+static char g_complex[4], g_animate[0x60];
+extern "C" void* __fastcall Animation(void* self) { CHECK(self == g_complex); return g_animate; }
+#pragma comment(linker, "/alternatename:?GetAnimation@CTCAnimationComplex@@QAEAAVCAnimateThing@@XZ=@Animation@4")
+static void Finished(int how) { At<long>(g_animate, 4) = 11; At<long>(g_animate, 8) = how == 1 ? 11 : 12; At<char>(g_animate, 0x51) = how == 2 ? 2 : ~2; }  // 1: at its end, 2: its flag, 0: not
+extern "C" { long ConstantFPS = 30; }
+#pragma comment(linker, "/alternatename:?ConstantFPS@CMainGameComponent@@1JA=_ConstantFPS")
+static char g_world[4]; static long g_frame, g_start; static int g_turns, g_stopAt, g_goneAt, g_deadAt; static int g_fullAt;
+extern "C" void* __fastcall World(const void* self) { CHECK(self == g_self); return g_world; }
+#pragma comment(linker, "/alternatename:?GetWorld@CAIStateGroupBase@@IBEAAVCWorld@@XZ=@World@4")
+extern "C" long __fastcall Now() { return g_frame; }
+#pragma comment(linker, "/alternatename:?GetFrame@CWorld@@SIJXZ=@Now@0")
+extern "C" long __fastcall Nothing(void* self)
+{
+    CHECK(self == g_self); ++g_turns; ++g_frame; At<float>(g_animate, 0x1C) = g_turns == g_fullAt ? 0.995f : g_turns > g_fullAt ? 1.0f : 0.9949f;
+    if (g_turns == g_goneAt) At<void*>(g_self, 0x18) = 0; if (g_turns == g_deadAt) At<char>(g_other, 0x91) = 1; return 2;
+}
+#pragma comment(linker, "/alternatename:?AIAction_DoNothing@CAIStateGroupBase@@IAE?AW4EAIActionReturn@@XZ=@Nothing@4")
+extern "C" bool __fastcall Stopping(const void* self) { CHECK(self == g_self); return g_turns == g_stopAt; }
+#pragma comment(linker, "/alternatename:?IsStopping@CAIStateGroupBase@@IBE_NXZ=@Stopping@4")
+extern "C" void __fastcall Terminate(void* self) { CHECK(self == g_self); Log("end"); }
+#pragma comment(linker, "/alternatename:?Terminate@CAIStateGroupBase@@QAEXXZ=@Terminate@4")
+static void Try(float seconds, int fullAt, int turns, const char* expected, int stopAt = 0, int goneAt = 0, int deadAt = 0)
+{
+    Group(); Component(g_thing, 0x5A, g_complex); At<void*>(g_self, 0x18) = g_other; At<char>(g_other, 0x91) = ~1; g_frame = 1000; g_turns = 0; g_fullAt = fullAt; g_stopAt = stopAt; g_goneAt = goneAt; g_deadAt = deadAt;
+    Row(g_self, 0, seconds); EXPECT(expected); CHECK(g_turns == turns);
+}
 int main()
 {
-    CThing dragon, enemy; dragon.Init(); enemy.Init();
-    CAnimInstance inst = { 0.0f }; g_anim = &inst;
-    CTCAnim anim = { &inst };
-    dragon.Add(0x5a, &anim);
-    CAIBrain brain = { &dragon };
-    CAIStateGroup_JackDragon d; d.PBrain = &brain; d.PEnemy.SetPItem(&enemy);
-    d.WaitForAnimLoop(0.0f);                    // anim reaches 1.0 after 4 idles
-    bool ok = g_idles == 4 && g_terminated == 0;
-    g_idles = 0; inst.m_fraction = 0.0f;
-    d.WaitForAnimLoop(1.0f);                    // 15 frames
-    ok = ok && g_idles == 15 && g_terminated == 0;
-    g_idles = 0; inst.m_fraction = 0.0f; g_stopAt = 2;
-    d.WaitForAnimLoop(1.0f);
-    ok = ok && g_idles == 2 && g_terminated == 1;
-    if (!ok) { std::printf("00950950_TEST FAIL\n"); return 1; }
+    Try(0.0f, 1, 1, ""); Try(0.0f, 9, 9, ""); Try(2.0f, 9, 60, ""); Try(2.0f, 100, 100, ""); Try(2.0f, 60, 60, ""); Try(0.5f, 14, 15, ""); Try(-1.0f, 3, 3, "");
+    Try(2.0f, 9, 20, "end ", 20); Try(2.0f, 9, 20, "end ", 0, 20); Try(2.0f, 9, 20, "end ", 0, 0, 20); Try(0.0f, 1, 1, "end ", 1);
+    if (g_bad) { std::printf("FAIL\n"); return 1; }
     std::printf("00950950_TEST PASS\n");
     return 0;
 }

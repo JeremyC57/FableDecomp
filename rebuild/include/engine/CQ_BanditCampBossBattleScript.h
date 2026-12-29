@@ -1496,6 +1496,10 @@ public:
         static CCountedPointer<CEntityScriptBase> FABLE_FASTCALL Alloc(CQ_BanditCampBossBattleScript&, CScriptDataBase*, const CScriptThing&);   // 0x00D0C2C0
 #endif
         virtual CScriptBase* GetParentScript() const;                    // slot 3 0x00D0C360
+#ifdef FABLE_RETAIL_BANDIT_FORGER_ONPERSIST_PRIVATE
+        // Opt-in, off by default: Ego_r.pdb and FableWin.pdb have the function private (EAEXAAVCPersistContext@@@Z). The slot order stays.
+    private:
+#endif
         virtual void OnPersist(CPersistContext&);                        // slot 4 0x00D0EE40
     private:
 #ifdef FABLE_RETAIL_BANDIT_FORGER_INLINE_PASS31

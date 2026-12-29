@@ -72,6 +72,10 @@ private:
     // Retail opt-in (row 0x00B5FAB0): Ego_r.pdb / FableWin.pdb ?CaptureBackBuffer@CEngineScreenEffectGlowRenderer@@AAEXXZ.
     void CaptureBackBuffer();                   // 0x00B5FAB0
 #endif
+#ifdef FABLE_RETAIL_CENGINESCREENEFFECTGLOWRENDERER_FINISHWITHDYNAMICTEXTURES
+    // Opt-in (rows 0x00B5EC90, 0x00B619B0), off by default: Ego_r.pdb + FableWin.pdb ?FinishWithDynamicTextures@CEngineScreenEffectGlowRenderer@@AAEXXZ.
+    void FinishWithDynamicTextures();           // 0x00B5EC90
+#endif
     bool            UseEnvironmentTheme;        // +0x0c
     CTexture*       GlowTexture256;             // +0x10
     CTexture*       GlowTexture64;              // +0x14

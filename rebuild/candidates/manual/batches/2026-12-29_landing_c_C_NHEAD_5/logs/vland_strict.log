@@ -1,0 +1,62 @@
+addr       parity           behav  name
+00730a00   RELOCATION_MATCH PASS   PlaySoundW
+00740140   WARN STANDIN_LEAF ??_GCModeBlock@NCreatureMode@@UAEPAXI@Z (catalog NCreatureMode::CModeBlock::`scalar_deleting_destructor'; names another function)
+00740140   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+0082cf40   MATCH            PASS   IsClosed
+0088e500   RELOCATION_MATCH PASS   FixMovieSequenceCamera
+0092ace0   RELOCATION_MATCH PASS   GoToLibrary
+009f0de0   RELOCATION_MATCH PASS   _M_create_node
+00a75460   RELOCATION_MATCH PASS   IsContainingSphere
+00b5f8c0   RELOCATION_MATCH PASS   SetValuesFromEnvironmentTheme
+
+WINS: 8
+  00730a00 RELOCATION_MATCH CTCDoor::?PlaySoundW@CTCDoor@@IAEXABVCCharString@@@Z
+  00740140 RELOCATION_MATCH NCreatureMode::CModeBlock::??_GCModeBlock@NCreatureMode@@UAEPAXI@Z
+  0082cf40 MATCH CTCDoor::?IsClosed@CTCDoor@@QBE_NXZ
+  0088e500 RELOCATION_MATCH CGameScriptInterface::?FixMovieSequenceCamera@CGameScriptInterface@@UBEX_N@Z
+  0092ace0 RELOCATION_MATCH CAIStateGroup_ApprenticeHero::?GoToLibrary@CAIStateGroup_ApprenticeHero@@IAE_NXZ
+  009f0de0 RELOCATION_MATCH std::_Rb_tree::?_M_create_node@?$_Rb_tree@KU?$pair@$$CBKUCSectionDesc@CCodeSectionManager@@@std@@U?$_Select1st@U?$pair@$$CBKUCSectionDesc@CCodeSectionManager@@@std@@@2@U?$less@K@2@V?$allocator@U?$pair@$$CBKUCSectionDesc@CCodeSectionManager@@@std@@@2@@std@@IAEPAU?$_Rb_tree_node@U?$pair@$$CBKUCSectionDesc@CCodeSectionManager@@@std@@@2@ABU?$pair@$$CBKUCSectionDesc@CCodeSectionManager@@@2@@Z
+  00a75460 RELOCATION_MATCH CContainmentVolume::?IsContainingSphere@CContainmentVolume@@QBE_NABVC3DVector@@M@Z
+  00b5f8c0 RELOCATION_MATCH CEngineScreenEffectGlowRenderer::?SetValuesFromEnvironmentTheme@CEngineScreenEffectGlowRenderer@@AAEXXZ
+addr       parity           behav  name
+0073eb70   WARN STANDIN_LEAF ??_GCModeNull@NCreatureMode@@UAEPAXI@Z (catalog NCreatureMode::CModeNull::`scalar_deleting_destructor'; names another function)
+0073eb70   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+007fde60   MATCH            PASS   GetNumberMySummonLimit
+00867200   RELOCATION_MATCH PASS   Initialise
+008d6770   RELOCATION_MATCH PASS   FrameUpdate
+0092ae70   RELOCATION_MATCH PASS   LookAtLeaderBoard
+009f0fa0   RELOCATION_MATCH PASS   _M_insert
+00a754a0   RELOCATION_MATCH PASS   IsContainingPartOfSphere
+00b61690   RELOCATION_MATCH PASS   ShowGlowTexture
+
+WINS: 8
+  0073eb70 RELOCATION_MATCH NCreatureMode::CModeNull::??_GCModeNull@NCreatureMode@@UAEPAXI@Z
+  007fde60 MATCH CTCAISummon::?GetNumberMySummonLimit@CTCAISummon@@QBEJXZ
+  00867200 RELOCATION_MATCH CCombatAction_GenericResponseToExplosion::?Initialise@CCombatAction_GenericResponseToExplosion@@UAEXXZ
+  008d6770 RELOCATION_MATCH NCreatureMode::CModeExplosiveForcePushed::?FrameUpdate@CModeExplosiveForcePushed@NCreatureMode@@UAEXXZ
+  0092ae70 RELOCATION_MATCH CAIStateGroup_ApprenticeHero::?LookAtLeaderBoard@CAIStateGroup_ApprenticeHero@@IAE_NXZ
+  009f0fa0 RELOCATION_MATCH std::_Rb_tree::?_M_insert@?$_Rb_tree@KU?$pair@$$CBKUCSectionDesc@CCodeSectionManager@@@std@@U?$_Select1st@U?$pair@$$CBKUCSectionDesc@CCodeSectionManager@@@std@@@2@U?$less@K@2@V?$allocator@U?$pair@$$CBKUCSectionDesc@CCodeSectionManager@@@std@@@2@@std@@AAE?AU?$_Rb_tree_iterator@U?$pair@$$CBKUCSectionDesc@CCodeSectionManager@@@std@@U?$_Nonconst_traits@U?$pair@$$CBKUCSectionDesc@CCodeSectionManager@@@std@@@2@@2@PAU_Rb_tree_node_base@2@0ABU?$pair@$$CBKUCSectionDesc@CCodeSectionManager@@@2@0@Z
+  00a754a0 RELOCATION_MATCH CContainmentVolume::?IsContainingPartOfSphere@CContainmentVolume@@QBE_NABVC3DVector@@M@Z
+  00b61690 RELOCATION_MATCH CEngineScreenEffectGlowRenderer::?ShowGlowTexture@CEngineScreenEffectGlowRenderer@@AAEXXZ
+addr       parity           behav  name
+0073fe70   WARN STANDIN_LEAF ??_GCModeCrouch@NCreatureMode@@UAEPAXI@Z (catalog NCreatureMode::CModeCrouch::`scalar_deleting_destructor'; names another function)
+0073fe70   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+007febf0   MATCH            PASS   IsActionPointFree
+00868100   WARN STANDIN_LEAF ??_GCModeExplosiveForcePushed@NCreatureMode@@UAEPAXI@Z (catalog NCreatureMode::CModeExplosiveForcePushed::`scalar_deleting_destructor'; names another function)
+00868100   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+008e1670   RELOCATION_MATCH PASS   FrameUpdate
+0092afe0   RELOCATION_MATCH PASS   LookAtMap
+009f1040   WARN RELOC_NAME: ??F?$_Rb_tree_iterator@U?$pair@$$CBKUCSectionDesc@CCodeSectionManager@@@std@@U?$_Nonconst_traits@U?$pair@$$CBKUCSectionDesc@CCodeSectionManager@@@std@@@2@@std@@QAEAAU01@XZ -> 009f0b50 labelled 'CRetailTreeIterator::Decrement'
+009f1040   RELOCATION_MATCH PASS   insert_unique
+00b5ec90   RELOCATION_MATCH PASS   FinishWithDynamicTextures
+00d0c410   RELOCATION_MATCH PASS   Main
+
+WINS: 8
+  0073fe70 RELOCATION_MATCH NCreatureMode::CModeCrouch::??_GCModeCrouch@NCreatureMode@@UAEPAXI@Z
+  007febf0 MATCH CTCUserActionPointBase::?IsActionPointFree@CTCUserActionPointBase@@QBE_NXZ
+  00868100 RELOCATION_MATCH NCreatureMode::CModeExplosiveForcePushed::??_GCModeExplosiveForcePushed@NCreatureMode@@UAEPAXI@Z
+  008e1670 RELOCATION_MATCH NCreatureMode::CModeCreatureIsProjectile::?FrameUpdate@CModeCreatureIsProjectile@NCreatureMode@@UAEXXZ
+  0092afe0 RELOCATION_MATCH CAIStateGroup_ApprenticeHero::?LookAtMap@CAIStateGroup_ApprenticeHero@@IAE_NXZ
+  009f1040 RELOCATION_MATCH std::_Rb_tree::?insert_unique@?$_Rb_tree@KU?$pair@$$CBKUCSectionDesc@CCodeSectionManager@@@std@@U?$_Select1st@U?$pair@$$CBKUCSectionDesc@CCodeSectionManager@@@std@@@2@U?$less@K@2@V?$allocator@U?$pair@$$CBKUCSectionDesc@CCodeSectionManager@@@std@@@2@@std@@QAE?AU?$pair@U?$_Rb_tree_iterator@U?$pair@$$CBKUCSectionDesc@CCodeSectionManager@@@std@@U?$_Nonconst_traits@U?$pair@$$CBKUCSectionDesc@CCodeSectionManager@@@std@@@2@@std@@_N@2@ABU?$pair@$$CBKUCSectionDesc@CCodeSectionManager@@@2@@Z
+  00b5ec90 RELOCATION_MATCH CEngineScreenEffectGlowRenderer::?FinishWithDynamicTextures@CEngineScreenEffectGlowRenderer@@AAEXXZ
+  00d0c410 RELOCATION_MATCH NScript::CQ_BanditCampBossBattleScript::CBanditForger::?Main@CBanditForger@CQ_BanditCampBossBattleScript@NScript@@EAEXXZ

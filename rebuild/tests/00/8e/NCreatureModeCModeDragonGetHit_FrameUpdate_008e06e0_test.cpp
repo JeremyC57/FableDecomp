@@ -1,51 +1,41 @@
+// Links the row's object: NCreatureMode::CModeDragonGetHit::FrameUpdate. When its time (+0x7C) is over the dragon snaps out of it at its target (+0x74).
 #include <cstdio>
-// Behaviour test for NCreatureMode::CModeDragonGetHit::FrameUpdate (retail 0x008E06E0): after the base update the get-hit
-// timer counts down; at zero (and every frame after) the dragon snaps out of it at its target.
-class CThing { public: unsigned char m_state; unsigned char m_flags91; };
-class CCreatureActionBase { public: int Kind; CThing* Owner; CThing* Target; };
-class CThingCreatureBase : public CThing { public:
-    int actions;
-    CCreatureActionBase last;
-    bool SetCurrentAction(const CCreatureActionBase& action) { ++actions; last = action; return true; }
-};
-struct CBaseIntelligentPointer {
-    CThing* Item;
-    CThing* GetPItem() const { return Item; }
-};
-static int g_baseUpdates;
-struct CModeBase {
-    CThingCreatureBase* ParentThing;
-    void FrameUpdate() { ++g_baseUpdates; }
-};
-class CCreatureAction_SnapDragonOutOf : public CCreatureActionBase { public:
-    CCreatureAction_SnapDragonOutOf(CThingCreatureBase* owner, CThing* target) { Kind = 2; Owner = owner; Target = target; }
-};
-struct CModeDragonGetHit : CModeBase {
-    CBaseIntelligentPointer PTarget;
-    long Timer;
-    void FrameUpdate()
-    {
-        CModeBase::FrameUpdate();
-        if (--Timer <= 0) {
-            CThingCreatureBase* creature = ParentThing;
-            creature->SetCurrentAction(CCreatureAction_SnapDragonOutOf(creature, PTarget.GetPItem()));
-        }
-    }
-};
-
+#include <cstring>
+#include <cstdlib>
+#include <cstdarg>
+static int g_bad = 0;
+#define CHECK(c) do { if (!(c)) { if (++g_bad < 20) std::printf("line %d: %s\n", __LINE__, #c); } } while (0)
+template <class T> static T& At(const void* base, int offset) { return *(T*)((char*)base + offset); }
+static char g_log[8192];                                             // what the row called, in order
+static void Log(const char* format, ...) { va_list v; va_start(v, format); std::vsprintf(g_log + std::strlen(g_log), format, v); va_end(v); std::strcat(g_log, " "); }
+#define EXPECT(text) do { if (std::strcmp(g_log, text)) { if (++g_bad < 20) std::printf("line %d: ran      %s\n   expected %s\n", __LINE__, g_log, text); } g_log[0] = 0; } while (0)
+extern "C" void __fastcall Row(void* self);
+#pragma comment(linker, "/alternatename:@Row@4=?FrameUpdate@CModeDragonGetHit@NCreatureMode@@UAEXXZ")
+static char g_self[0x140], g_thing[0x110], g_other[0x110]; static long g_map[5][2]; static void* g_table[160];
+static void Wrong() { std::printf("unexpected virtual call\n"); std::exit(1); }
+static void Component(char* thing, long type, const void* component)  // the thing has this component and those beside it in the list, or not (0): then the bits of all others are set
+{
+    int i; for (i = 0; i < 9; ++i) At<unsigned long>(thing, 0x20 + 4 * i) = component ? 0 : 0xFFFFFFFF; At<unsigned long>(thing, 0x20 + type / 32 * 4) ^= 1ul << type % 32;
+    for (i = 0; i < 5; ++i) { g_map[i][0] = type - 2 + i; g_map[i][1] = (long)(g_table + i); } g_map[2][1] = (long)component; At<void*>(thing, 0x44) = g_map; At<void*>(thing, 0x48) = g_map + 4; At<void*>(thing, 0x4C) = g_map + 5;
+}
+static void Clear() { int i; std::memset(g_self, 0, sizeof g_self); std::memset(g_thing, 0, sizeof g_thing); std::memset(g_other, 0, sizeof g_other); for (i = 0; i < 160; ++i) g_table[i] = (void*)Wrong; At<void*>(g_self, 0) = g_table; }
+extern "C" void __fastcall Frame(void* self) { CHECK(self == g_self); Log("frame"); }
+#pragma comment(linker, "/alternatename:?FrameUpdate@CModeBase@CTCCreatureModeManager@@UAEXXZ=@Frame@4")
+extern "C" void* __fastcall Item(const void* self) { return At<void*>(self, 4); }       // the object that an intelligent pointer holds
+#pragma comment(linker, "/alternatename:?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ=@Item@4")
+static const void* g_action;
+extern "C" void* __fastcall MakeAction(void* self, int, void* creature, void* target) { CHECK(creature == g_thing && target == g_other); Log("action"); g_action = self; return self; }
+#pragma comment(linker, "/alternatename:??0CCreatureAction_SnapDragonOutOf@@QAE@AAVCThingCreatureBase@@AAVCThing@@@Z=@MakeAction@16")
+extern "C" bool __fastcall SetAction(void* self, int, const void* action) { CHECK(self == g_thing && action == g_action); Log("set"); return true; }
+#pragma comment(linker, "/alternatename:?SetCurrentAction@CThingCreatureBase@@QAE_NABVCCreatureActionBase@@@Z=@SetAction@12")
+extern "C" void __fastcall ActionGone(void* self) { CHECK(self == g_action); Log("gone"); }
+#pragma comment(linker, "/alternatename:??1CCombatActionBase@@UAE@XZ=@ActionGone@4")
 int main()
 {
-    CThingCreatureBase dragon;
-    dragon.actions = 0;
-    CThing hero;
-    CModeDragonGetHit m;
-    m.ParentThing = &dragon; m.PTarget.Item = &hero; m.Timer = 2;
-    g_baseUpdates = 0;
-    m.FrameUpdate();
-    int pass = dragon.actions == 0 && m.Timer == 1;
-    m.FrameUpdate();
-    pass = pass && dragon.actions == 1 && dragon.last.Kind == 2 && dragon.last.Target == &hero && g_baseUpdates == 2;
-    if (!pass) { std::printf("008e06e0_TEST FAIL\n"); return 1; }
+    Clear(); At<void*>(g_self, 4) = g_thing; At<void*>(g_self, 0x78) = g_other; At<long>(g_self, 0x7C) = 3;
+    Row(g_self); EXPECT("frame "); CHECK(At<long>(g_self, 0x7C) == 2); Row(g_self); EXPECT("frame "); Row(g_self); EXPECT("frame action set gone "); CHECK(At<long>(g_self, 0x7C) == 0);
+    Row(g_self); EXPECT("frame action set gone "); CHECK(At<long>(g_self, 0x7C) == -1);
+    if (g_bad) { std::printf("FAIL\n"); return 1; }
     std::printf("008e06e0_TEST PASS\n");
     return 0;
 }

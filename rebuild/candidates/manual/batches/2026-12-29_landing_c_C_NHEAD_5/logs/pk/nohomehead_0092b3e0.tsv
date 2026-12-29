@@ -1,0 +1,6 @@
+??1?$CIntelligentPointer@$$CBVCThing@@@@UAE@XZ
+??1?$CIntelligentPointer@VCThingObject@@@@UAE@XZ
+??1CCreatureAction_PlayCombatAnimation@@UAE@XZ
+?GetCreature@CAIStateGroupBase@@QBEPAVCThingCreatureBase@@XZ
+?Random@CAIStateGroupBase@@QAEKXZ
+?SetPointer@?$CIntelligentPointer@$$CBVCThing@@@@AAEXPBVCThing@@@Z

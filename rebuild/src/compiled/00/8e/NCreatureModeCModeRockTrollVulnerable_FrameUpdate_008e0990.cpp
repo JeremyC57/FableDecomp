@@ -1,84 +1,64 @@
 // NCreatureMode::CModeRockTrollVulnerable::FrameUpdate() -- count the recovery frames down; once they are spent and the troll's animation list is empty or its current animation may be replaced, recover; then the base frame update
-// Leaf: ?FrameUpdate@CModeRockTrollVulnerable
-// Plan phase 3 (2026-11-04), CVectorMap wave: the local CVectorMap / CKeyPairCompareLess / CArray / STLport stand-ins replaced by the shared engine/CVectorMap.h (Ego_r: CVectorMap<K,V,CompareType> derives CArray<pair<K,V> >, Compare +0x0C, Dirty +0x0D); map ends read through the inherited end().
+// Leaf: ?FrameUpdate@CModeRockTrollVulnerable@NCreatureMode@@UAEXXZ
 // Retail: Fable.exe (TLC, VC7.1) @ 0x008E0990, 118 bytes (+ int3 padding), `ret`; vtable 0x01285774 slot 3.
-// Callees: CVectorMap::LowerBound @ 0x0040F020 (inlined lookup, type 0x5a = bit 26 of the +0x28 dword = CTCAnimationComplex),
-//   CTCAnimationComplex::GetAnimation @ 0x0070B460, CModeRockTrollVulnerable::Recover @ 0x008DE700, CModeBase::FrameUpdate
-//   @ 0x0073AC50 (qualified).
-// Name: FableWin.pdb `?FrameUpdate@CModeRockTrollVulnerable@NCreatureMode@@UAEXXZ` (slot 3).
-// Layout: Ego_r.pdb CModeRockTrollVulnerable (0x34, matches retail): RecoveryCount +0x1c. CAnimateThing (the landed
-//   CModeConversation::AnimUpdate model): anims begin/end +0x04/+0x08, flags +0x51.
-// Shape: the component comes from an inline accessor returning an unset local (`T* tc; if (HasTC) tc = GetTC; return tc;`):
-//   the hit path loads it straight into ecx and the absent path reads the never-written local from the key's frame word;
-//   RecoveryCount is decremented only when non-zero and re-read for the `<= 0` test.
-#include "fable_compiler.h"
-class CTCBase;
+// Name: FableWin.pdb ?FrameUpdate@CModeRockTrollVulnerable@NCreatureMode@@UAEXXZ.
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_CDEFSTRINGTABLE
+#define FABLE_RETAIL_CCLASS
+#define FABLE_RETAIL_BASE_OBJECT
+#define FABLE_RETAIL_DEF_CLASS_BASE
+#define FABLE_RETAIL_CTCBASE
+#define FABLE_RETAIL_CTHING
+#define FABLE_RETAIL_CTHING_GETTC_EXPANDED
+#define FABLE_RETAIL_CTHINGPHYSICAL
+#define FABLE_RETAIL_CTHINGGAMEOBJECT
+#define FABLE_RETAIL_CTHINGCREATUREBASE
+#define FABLE_RETAIL_CINTELLIGENTPOINTER
+#define FABLE_RETAIL_CCREATUREACTIONBASE
+#define FABLE_RETAIL_CMODEBASE_VIRTUALS
+#define FABLE_RETAIL_CMODEBASE_PARENTTHING
+#define FABLE_RETAIL_CTCCREATUREMODEMANAGER
+#define FABLE_RETAIL_CMODESTANDBASE
+#define FABLE_RETAIL_C3DVECTOR
+#define FABLE_RETAIL_LOOK_HEAD_ANIM
+#define FABLE_RETAIL_CANIMATETHING_MAINANIM
+#define FABLE_RETAIL_CANIMSET_TYPE
+#define FABLE_RETAIL_CANIMATETHING_UPDATEANIMATION
+#define FABLE_RETAIL_CMODESTRAFE_ANIMUPDATE_PASS32
+#define FABLE_RETAIL_CANIMSET_STRAFE_FINISHED_INLINE
+#include "fable_string.h"
+#include "engine/C3DVector.h"
+#include "engine/CThing.h"
+#include "engine/CTCCreatureModeManager.h"
+namespace NCreatureMode { class CModeStrafe; }
+#include "engine/CAnimateThing.h"
+#include "engine/CTCAnimationComplex.h"
+#include "engine/CTCCreatureModeManager.h"
+#include "engine/CAnimFilterOfGroup.h"
 
-enum ETCInterfaceType { };                                   // CTCBase interface type (values unused here)
-#include "engine/CVectorMap.h"
-typedef CVectorMap<ETCInterfaceType, CTCBase*, CKeyPairCompareLess<ETCInterfaceType, CTCBase*> > CInterfaceMap;
-
-class CThing { public:
-    unsigned char _pad00[0x20];
-    unsigned long m_presentBits[9];        // +0x20 std::bitset of interface types
-    CInterfaceMap m_interfaces;            // +0x44
-    FABLE_FORCEINLINE unsigned long HasTC(long interfaceType) const
-    {
-        return m_presentBits[interfaceType >> 5] & (1UL << (interfaceType & 31));
-    }
-    template<class T> FABLE_FORCEINLINE T* GetTC(long interfaceType)
-    {
-        ETCInterfaceType type = (ETCInterfaceType)(interfaceType);
-        CInterfaceMap* map = &m_interfaces;
-        CInterfaceMap::value_type* it = map->LowerBound(type);
-        CInterfaceMap::value_type* sel = (it == map->end() || interfaceType < it->first) ? map->end() : it;
-        return (T*)sel->second;
-    }
-    template<class T> FABLE_FORCEINLINE T* GetTCIfPresent(long interfaceType)
-    {
-        T* tc;
-        if (HasTC(interfaceType))
-            tc = GetTC<T>(interfaceType);
-        return tc;
-    }
-};
-
-class CAnimateThing { public:
-    long          UpdateMode;              // +0x00
-    void*         AnimsBegin;              // +0x04
-    void*         AnimsEnd;                // +0x08
-    unsigned char _pad0c[0x44];
-    unsigned char CurrentAnimType;         // +0x50
-    unsigned char CurrentAnimFlags;        // +0x51
-};
-class CTCAnimationComplex { public:               // interface type 0x5a
-    CAnimateThing& GetAnimation();         // 0x0070B460
-};
-
-struct CModeBase {                         // CTCCreatureModeManager::CModeBase, retail 0x1c
-    virtual void v00();
-    CThing*       ParentThing;             // +0x04
-    unsigned char _body[0x14];
-    void FrameUpdate();                    // 0x0073AC50
-};
-
+class CThingCreatureBase;
 namespace NCreatureMode {
-struct CModeRockTrollVulnerable : CModeBase {   // vtable 0x01285774
-    long          RecoveryCount;           // +0x1c
-    unsigned char Filter[0x0c];            // +0x20 CAnimFilterOfGroup
-    void*         PCreature;               // +0x2c
-    bool          bRecovering;             private: // +0x30
-    void Recover(); public:                        // 0x008DE700
-    virtual void FrameUpdate();
+// No shared header has this class. Members: Ego_r.pdb, sizeof 0x34 as in retail.
+class CModeRockTrollVulnerable : public CTCCreatureModeManager::CModeBase {
+public:
+    virtual void FrameUpdate();                   // slot 3, 0x008E0990
+private:
+    void Recover();                               // 0x008DE700
+    long RecoveryCount;                           // +0x1c
+    CAnimFilterOfGroup Filter;                    // +0x20
+    CThingCreatureBase* PCreature;                // +0x2c
+    bool bRecovering;                             // +0x30
 };
 }
 
 void NCreatureMode::CModeRockTrollVulnerable::FrameUpdate()
 {
-    CAnimateThing& animate = ParentThing->GetTCIfPresent<CTCAnimationComplex>(0x5a)->GetAnimation();
+    CTCAnimationComplex* ptc_animation;
+    ParentThing.GetTC(TCI_ANIMATION, &ptc_animation);
+    CAnimateThing& animation = ptc_animation->GetAnimation();
     if (RecoveryCount)
         --RecoveryCount;
-    if (RecoveryCount <= 0 && (animate.AnimsBegin == animate.AnimsEnd || (animate.CurrentAnimFlags & 2)))
+    if (RecoveryCount <= 0 && animation.IsMainAnimFinished())
         Recover();
     CModeBase::FrameUpdate();
 }

@@ -1,0 +1,15 @@
+??0CRenderStateScopedCaptureBlock@@QAE@XZ
+??1CRenderStateScopedCaptureBlock@@QAE@XZ
+?AddStateToUpdateList@CRenderStateManager@@AAEXAAUCStateInfo@1@@Z
+?Get@CShaderRenderManager@@SIAAV1@XZ
+?GetAsCArray@?$CArray@VCVertexShaderConstant@@@@QAEPAVCVertexShaderConstant@@XZ
+?GetZeroSizeArray@?$CArray@VCVertexShaderConstant@@@@AAEPAVCVertexShaderConstant@@XZ
+?SetAlphaBlendEnable@CRenderStateManager@@QAEX_N@Z
+?SetPixelShadersEnable@CShaderRenderManager@@QAEX_NPA_N@Z
+?SetPolyCullMode@CRenderStateManager@@QAEXW4POLY_CULL_MODE@@@Z
+?SetRenderState@CRenderStateManager@@AAEXKAAUCStateInfo@1@@Z
+?SetVertexShadersEnable@CShaderRenderManager@@QAEX_NPA_N@Z
+?SetZBufferEnable@CRenderStateManager@@QAEX_N@Z
+?StartCaptureBlock@CRenderStateManager@@QAEXPAX@Z
+?front@?$vector@VCVertexShaderConstant@@V?$allocator@VCVertexShaderConstant@@@std@@@std@@QAEAAVCVertexShaderConstant@@XZ
+?size@?$vector@VCVertexShaderConstant@@V?$allocator@VCVertexShaderConstant@@@std@@@std@@QBEIXZ

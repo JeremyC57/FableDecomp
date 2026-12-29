@@ -1,0 +1,5 @@
+??1CCreatureAction_PlayAnimation@@UAE@XZ
+?Get@?$CIntelligentPointer@VCThingObject@@@@QBEPAVCThingObject@@XZ
+?GetCreature@CAIBrain@@QBEAAVCThingAICreature@@XZ
+?GetCreature@CAIStateGroupBase@@IBEAAVCThingAICreature@@XZ
+?IsGameBeingPlayed@CTCTavernGame@@QAE_NXZ

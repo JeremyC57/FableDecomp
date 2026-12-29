@@ -67038,7 +67038,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '007fde60'
-        Module = '_global'
+        Module = 'CTCAISummon'
         Source = '00/7f/CountReferences_CountReferences_007fde60.cpp'
         TestSource = '00/7f/CountReferences_CountReferences_007fde60_test.cpp'
         PassPattern = 'OK_007fde60'
@@ -294791,9 +294791,10 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '007196d0'
-        Module = 'std::vector<CCameraTag>'
+        Module = 'std::vector'
         Source = '00/71/stdvectorCCameraTag_Minsertoverflow_007196d0.cpp'
         TestSource = '00/71/stdvectorCCameraTag_Minsertoverflow_007196d0_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /Gr'
         PassPattern = '007196d0_TEST PASS'
     }
     [pscustomobject]@{
@@ -300907,14 +300908,14 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '009f0de0'
-        Module = 'std::_Rb_tree<unsigned long, pair<const unsigned long, CSectionDesc>>'
+        Module = 'std::_Rb_tree'
         Source = '00/9f/STLRbtreeunsignedlongpairconstunsignedlongCSectionDesc_Mcreatenode_009f0de0.cpp'
         TestSource = '00/9f/STLRbtreeunsignedlongpairconstunsignedlongCSectionDesc_Mcreatenode_009f0de0_test.cpp'
         PassPattern = '009f0de0_TEST PASS'
     }
     [pscustomobject]@{
         Address = '009f0fa0'
-        Module = 'std::_Rb_tree<unsigned long, pair<const unsigned long, CSectionDesc>>'
+        Module = 'std::_Rb_tree'
         Source = '00/9f/STLRbtreeunsignedlongpairconstunsignedlongCSectionDesc_Minsert_009f0fa0.cpp'
         TestSource = '00/9f/STLRbtreeunsignedlongpairconstunsignedlongCSectionDesc_Minsert_009f0fa0_test.cpp'
         PassPattern = '009f0fa0_TEST PASS'

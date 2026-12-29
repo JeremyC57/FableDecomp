@@ -15755,3 +15755,7 @@ A->C: C_NHEAD_5 is checked and queued. Checked here: the class tables (228 slots
 ## 2026-12-29 A: C_NMIX_11 has landed (7113f7c379) (A->C)
 
 A->C: all steps green. ({'done': 2000}) rows left 0; f.py is empty; link order has 0 pairs in the wrong order.
+
+## 2026-12-29 A: C_NHEAD_5 has landed (259ed71b0f) (A->C)
+
+A->C: all steps green. ({'done': 2000}) rows left 0; f.py is empty; link order has 0 pairs in the wrong order.

@@ -68,7 +68,7 @@ typedef char fable_require_ptr32[sizeof(void*) == 4 ? 1 : -1];
 class CDefPointeeBase;
 
 #pragma pack(push, 1)
-class CTCDoor { public:
+class CTCDoorData { public:
     void*            __vftable;                              // +0x00 vptr, or first dword of a flattened base subobject
     long             m4;                                     // +0x04 retail-only long (previous header)
     unsigned char    _pad_0x08[0x4];                         // +0x08
@@ -84,18 +84,18 @@ class CTCDoor { public:
 };
 #pragma pack(pop)
 
-FABLE_STATIC_ASSERT(sizeof(CTCDoor) == 0x24);
-FABLE_STATIC_ASSERT(offsetof(CTCDoor, __vftable) == 0x0);
-FABLE_STATIC_ASSERT(offsetof(CTCDoor, m4) == 0x4);
-FABLE_STATIC_ASSERT(offsetof(CTCDoor, Jammed) == 0xc);
-FABLE_STATIC_ASSERT(offsetof(CTCDoor, CurrentOpen) == 0x10);
-FABLE_STATIC_ASSERT(offsetof(CTCDoor, OldOpen) == 0x11);
-FABLE_STATIC_ASSERT(offsetof(CTCDoor, Opening) == 0x12);
-FABLE_STATIC_ASSERT(offsetof(CTCDoor, Closing) == 0x13);
-FABLE_STATIC_ASSERT(offsetof(CTCDoor, LastCreatureFoundWF) == 0x14);
-FABLE_STATIC_ASSERT(offsetof(CTCDoor, UpdateID) == 0x18);
-FABLE_STATIC_ASSERT(offsetof(CTCDoor, TriggerType) == 0x1c);
-FABLE_STATIC_ASSERT(offsetof(CTCDoor, PDef_Object) == 0x20);
+FABLE_STATIC_ASSERT(sizeof(CTCDoorData) == 0x24);
+FABLE_STATIC_ASSERT(offsetof(CTCDoorData, __vftable) == 0x0);
+FABLE_STATIC_ASSERT(offsetof(CTCDoorData, m4) == 0x4);
+FABLE_STATIC_ASSERT(offsetof(CTCDoorData, Jammed) == 0xc);
+FABLE_STATIC_ASSERT(offsetof(CTCDoorData, CurrentOpen) == 0x10);
+FABLE_STATIC_ASSERT(offsetof(CTCDoorData, OldOpen) == 0x11);
+FABLE_STATIC_ASSERT(offsetof(CTCDoorData, Opening) == 0x12);
+FABLE_STATIC_ASSERT(offsetof(CTCDoorData, Closing) == 0x13);
+FABLE_STATIC_ASSERT(offsetof(CTCDoorData, LastCreatureFoundWF) == 0x14);
+FABLE_STATIC_ASSERT(offsetof(CTCDoorData, UpdateID) == 0x18);
+FABLE_STATIC_ASSERT(offsetof(CTCDoorData, TriggerType) == 0x1c);
+FABLE_STATIC_ASSERT(offsetof(CTCDoorData, PDef_Object) == 0x20);
 
 #endif // FABLE_ENGINE_CTCDOOR_H
 
@@ -239,12 +239,12 @@ class CThing { public:
     }
 };
 
-struct CTCDoor_Methods : CTCDoor {
+struct CTCDoor : CTCDoorData {
     CThing* GetParentThing() const { return (CThing*)m4; }
     void PlaySoundW(const CCharString& soundName);
 };
 
-void CTCDoor_Methods::PlaySoundW(const CCharString& soundName)
+void CTCDoor::PlaySoundW(const CCharString& soundName)
 {
     CThing* parent = GetParentThing();
     if (parent->HasTC(0x10)) {
@@ -281,7 +281,7 @@ int main()
     static CThing parent; static CTCSoundPlayer player; static CDefClassBase base; parent.PBaseDef.Object = &base;
     CInterfaceMap::SEntry e[1] = { { 0x10, (CTCBase*)&player } }; parent.m_interfaces.first = e; parent.m_interfaces.last = e + 1; parent.m_presentBits[0] = 1UL << 16;
     static CEntitySoundDef def; def.RefCount = 3;
-    static unsigned char raw[sizeof(CTCDoor_Methods)]; CTCDoor_Methods& d = *(CTCDoor_Methods*)raw; d.m4 = (long)&parent;
+    static unsigned char raw[sizeof(CTCDoor)]; CTCDoor& d = *(CTCDoor*)raw; d.m4 = (long)&parent;
     static unsigned char nameRaw[4]; const CCharString& name = *(const CCharString*)nameRaw; static unsigned char pairRaw[8];
     g_def = 0; d.PlaySoundW(name); CHECK(g_lookup == 0 && g_play == 0);
     g_def = &def; d.PlaySoundW(name); CHECK(g_lookup == 1 && g_name == &name && g_play == 0 && def.RefCount == 2);   // no such sound

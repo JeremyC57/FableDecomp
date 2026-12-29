@@ -1,259 +1,113 @@
-// Behaviour test for 0092b3e0: src/0092b3e0.cpp copied verbatim, out-of-line callees stubbed below.
-#include "fable_compiler.h"
+// Links the row's object: CAIStateGroup_SkillPractice::PracticeSkills. At the dummy the creature repeats the exercise of its kind (+0x1C) 5 to 14 times: it looks at the dummy, plays one or two actions and now and then walks about.
+// Every step can fail and ends the practice; the test lets each step fail in its turn and compares what was called with the list that Practise writes down.
 #include <cstdio>
 #include <cstring>
-// ---- source (verbatim) ----
-// CAIStateGroup_SkillPractice::PracticeSkills() -- practise on a training dummy: without a dummy just idle (true); otherwise pick the practice animations for the dummy type (0 strike, 1 bow load/release, 2 spells; strike and bow unsheathe the weapon), walk to the dummy and repeat 5..14 times: look at the dummy, play the practice (bow: aim then fire; else one or two combat animations), and for strike/spell dummies sometimes wander off and walk back; any failure ends the practice (false); strike/bow sheathe again
-// Grade: RELOCATION_MATCH (retry A 11a) -- the second world-seed random is a __forceinline Random() without named temporaries (seed*0x24A1+0x24DF stored, then *seed = GFROR13(*seed)); the first is written out with a named `long count = *seed % 10;` so the +5 is a lea into the repetitions register
-// Retail: Fable.exe (TLC, VC7.1) function @ 0x0092B3E0, length 932 bytes (+ int3 padding), plain `ret`.
-// Callees: GetDummy @ 0x0092A0C0, AIAction_DoNothing @ 0x0097E200, CCharString(const char*, long) @ 0x0099EBF0 /
-// operator=(const char*) @ 0x0099EFE0 / operator!=(const char*) @ 0x0099E960 / ~CCharString @ 0x0099EAE0,
-// CThingCreatureBase::GetCombatManager @ 0x00661ED0, CCombatManager::CreatureUnsheathWeapon @ 0x006EBDD0, GetPWorldSeed @
-// 0x008FCFD0, GFROR13 @ 0x00497890, MoveToAppropriateDummy @ 0x0092A220, IsDummyTypeLegal @ 0x00929F70 (the "ApprenticeHero"
-// labels are the propagated sibling names), CBaseIntelligentPointer ctor @ 0x00A01B10 / SetPItem @ 0x00A01B90 / dtor @
-// 0x00A01C10 (by-value CIntelligentPointer<const CThing>, vtable 0x01237F1C), AIAction_LookAtThing @ 0x0097D6F0,
-// CCreatureAction_AimMissileWeapon ctor @ 0x00718710, CCreatureAction_FireMissileWeapon ctor @ 0x008D5110 / dtor @
-// 0x0078ADF0, CCreatureAction_PlayCombatAnimation ctor @ 0x008B7FF0 / ~CCombatActionBase @ 0x0062E900,
-// ~CCreatureActionBase @ 0x00693EF0, AIAction_PerformActionAndWait @ 0x0097DB70, AIAction_MinionWander @ 0x0097F870.
-// Data: "ST_TRAINEE_STRIKE_DUMMY" @ 0x01291AD8, "ST_TRAINEE_FIRE_BOW_LOAD" @ 0x01291B20, "ST_TRAINEE_FIRE_BOW_RELEASE" @
-// 0x01291B04, "ST_TRAINEE_SPELLS" @ 0x01291B3C, "" @ 0x0122D70E; look speed 0.0027777f (immediate).
-// Layout: engine/CAIStateGroup_ApprenticeHero.h-style members (PDummy +0x18, dummy type +0x1c), modelled locally; retail
-// CCreatureActionBase 0xa8 bytes (aim 0xb0, fire 0xc8), CCombatActionBase 0x114 (play-combat-animation 0x118).
-// Shape: each practice step is `failed = name != "" && PerformActionAndWait(&Action(...), false) != 2;` (conditional
-// temporaries, ebx flag bits 1/2/4/8, the bool in a frame byte); the failure exits are gotos to one `success = false`.
-class CThing;
-class CCharString { public:
-    void* PStringData;
-    CCharString(const char* text, long length = -1);    // 0x0099EBF0
-    ~CCharString();                                      // 0x0099EAE0
-    const CCharString& operator=(const char* text);            // 0x0099EFE0
-    bool operator!=(const char* text) const;             // 0x0099E960
-};
-struct CBaseIntelligentPointer {
-    virtual void v00();
-    CThing* m_pItem;                            // +0x04
-    CBaseIntelligentPointer();                  // 0x00A01B10
-    virtual ~CBaseIntelligentPointer();                 // 0x00A01C10
-    CThing* GetPItem() const;                   // 0x00A01B50
-    void SetPItem(const CThing* item);          // 0x00A01B90
-};
-struct CIntelligentPointerConstThing : CBaseIntelligentPointer {    // CIntelligentPointer<const CThing>, vtable 0x01237F1C
-    virtual void v00();
-    FABLE_FORCEINLINE CIntelligentPointerConstThing(const CThing* item) { SetPItem(item); }
-};
-class CThingCreatureBase;
-class CCombatManager { public:
-    void CreatureUnsheathWeapon(CThingCreatureBase* creature, long mode);   // 0x006EBDD0
-};
-class CThingCreatureBase { public:
-    CCombatManager* GetCombatManager();         // 0x00661ED0
-};
-class CCreatureActionBase { public:                    // retail sizeof 0xa8
-    virtual void v00();
-    unsigned char _body[0xa8 - 4];
-    ~CCreatureActionBase();                     // 0x00693EF0
-};
-class CCreatureAction_AimMissileWeapon : public CCreatureActionBase { public:    // retail sizeof 0xb0
-    CBaseIntelligentPointer PTarget;            // +0xa8
-    CCreatureAction_AimMissileWeapon(CThingCreatureBase* creature);   // 0x00718710
-};
-class CCreatureAction_FireMissileWeapon : public CCreatureActionBase { public:   // retail sizeof 0xc8
-    unsigned char _fire[0xc8 - 0xa8];
-    CCreatureAction_FireMissileWeapon(CThingCreatureBase* creature, const CThing* target);   // 0x008D5110
-    ~CCreatureAction_FireMissileWeapon();       // 0x0078ADF0
-};
-class CCombatActionBase : public CCreatureActionBase { public:    // retail sizeof 0x114
-    unsigned char _combat[0x114 - 0xa8];
-    ~CCombatActionBase();                       // 0x0062E900
-};
-class CCreatureAction_PlayCombatAnimation : public CCombatActionBase { public:   // retail sizeof 0x118
-    long Loop;                                  // +0x114
-    CCreatureAction_PlayCombatAnimation(CThingCreatureBase* creature, const CCharString& animation, bool loop);   // 0x008B7FF0
-};
-unsigned long __fastcall GFROR13(unsigned long value);   // 0x00497890
-class CAIBrain { public:
-    unsigned char _pad[0x18];
-    CThingCreatureBase* PCreature;              // +0x18
-};
-class CAIStateGroupBase { public:
-    virtual ~CAIStateGroupBase();
-    CAIBrain* PBrain;                           // +0x04
-    unsigned char _pad08[0x0c];
-    CThingCreatureBase* GetCreature() const { return PBrain->PCreature; }
-    protected:
-    unsigned long* GetPWorldSeed() const;             // 0x008FCFD0
-    public:
-    long AIAction_DoNothing();                  // 0x0097E200
-    long AIAction_LookAtThing(long repeat, CIntelligentPointerConstThing thing, long frames, float speed);   // 0x0097D6F0
-    long AIAction_PerformActionAndWait(CCreatureActionBase* action, bool wait);   // 0x0097DB70
-    long AIAction_MinionWander(long movementType, CThing* building);   // 0x0097F870
-    FABLE_FORCEINLINE unsigned long Random()
-    {
-        unsigned long* seed = GetPWorldSeed();
-        *seed = *seed * 0x24A1U + 0x24DFU;
-        return *seed = GFROR13(*seed);
-    }
-};
-struct CAIStateGroup_SkillPractice : CAIStateGroupBase {
-    long FrameToCheckForDummy;                  // +0x14
-    CThing* PDummy;                             // +0x18
-    long DummyType;                             // +0x1c (0 strike, 1 bow, 2 spells)
-    bool GetDummy();                            // 0x0092A0C0
-    bool MoveToAppropriateDummy();              // 0x0092A220
-    bool IsDummyTypeLegal(long type);           // 0x00929F70
-    bool PracticeSkills();
-};
-
-bool CAIStateGroup_SkillPractice::PracticeSkills()
+#include <cstdlib>
+#include <cstdarg>
+static int g_bad = 0;
+#define CHECK(c) do { if (!(c)) { if (++g_bad < 20) std::printf("line %d: %s\n", __LINE__, #c); } } while (0)
+template <class T> static T& At(const void* base, int offset) { return *(T*)((char*)base + offset); }
+static char g_log[8192];                                             // what the row called, in order
+static void Log(const char* format, ...) { va_list v; va_start(v, format); std::vsprintf(g_log + std::strlen(g_log), format, v); va_end(v); std::strcat(g_log, " "); }
+#define EXPECT(text) do { if (std::strcmp(g_log, text)) { if (++g_bad < 20) std::printf("line %d: ran      %s\n   expected %s\n", __LINE__, g_log, text); } g_log[0] = 0; } while (0)
+extern "C" bool __fastcall Row(void* self);
+#pragma comment(linker, "/alternatename:@Row@4=?PracticeSkills@CAIStateGroup_SkillPractice@@MAE_NXZ")
+static char g_self[0x140], g_thing[0x110], g_other[0x110]; static long g_map[5][2]; static void* g_table[160];
+static void Wrong() { std::printf("unexpected virtual call\n"); std::exit(1); }
+static void Component(char* thing, long type, const void* component)  // the thing has this component and those beside it in the list, or not (0): then the bits of all others are set
 {
-    long repetitions = 0;
-    GetDummy();
-    if (PDummy == 0) {
-        AIAction_DoNothing();
-        return true;
-    }
-    CCharString firstAnim("");
-    CCharString secondAnim("");
-    switch (DummyType) {
-    case 0:
-        firstAnim = "ST_TRAINEE_STRIKE_DUMMY";
-        GetCreature()->GetCombatManager()->CreatureUnsheathWeapon(GetCreature(), 4);
-        break;
-    case 1:
-        firstAnim = "ST_TRAINEE_FIRE_BOW_LOAD";
-        secondAnim = "ST_TRAINEE_FIRE_BOW_RELEASE";
-        GetCreature()->GetCombatManager()->CreatureUnsheathWeapon(GetCreature(), 5);
-        break;
-    case 2:
-        firstAnim = "ST_TRAINEE_SPELLS";
-        break;
-    }
-    unsigned long* seed = GetPWorldSeed();
-    *seed = *seed * 0x24A1U + 0x24DFU;
-    *seed = GFROR13(*seed);
-    long count = *seed % 10;
-    repetitions = count + 5;
-    bool success = true;
-    if (!MoveToAppropriateDummy() || !IsDummyTypeLegal(DummyType))
-        goto failed;
-    for (long i = 0; i < repetitions; ++i) {
-        if (AIAction_LookAtThing(1, CIntelligentPointerConstThing(PDummy), 1, 0.0027777f) != 2)
-            goto failed;
-        bool stepFailed;
-        if (DummyType == 1) {
-            stepFailed = firstAnim != ""
-                && AIAction_PerformActionAndWait(&CCreatureAction_AimMissileWeapon(GetCreature()), false) != 2;
-            if (stepFailed)
-                goto failed;
-            stepFailed = secondAnim != ""
-                && AIAction_PerformActionAndWait(&CCreatureAction_FireMissileWeapon(GetCreature(), PDummy), false) != 2;
-        } else {
-            stepFailed = firstAnim != ""
-                && AIAction_PerformActionAndWait(&CCreatureAction_PlayCombatAnimation(GetCreature(), firstAnim, true), false) != 2;
-            if (stepFailed)
-                goto failed;
-            stepFailed = secondAnim != ""
-                && AIAction_PerformActionAndWait(&CCreatureAction_PlayCombatAnimation(GetCreature(), secondAnim, true), false) != 2;
-        }
-        if (stepFailed)
-            goto failed;
-        if ((DummyType == 0 || DummyType == 2) && (Random() & 3) == 0) {
-            if (AIAction_MinionWander(3, 0) != 2 || !MoveToAppropriateDummy())
-                goto failed;
-        }
-        if (!IsDummyTypeLegal(DummyType))
-            goto failed;
-    }
-    goto done;
-failed:
-    success = false;
-done:
-    if (DummyType >= 0 && DummyType <= 1)
-        GetCreature()->GetCombatManager()->CreatureUnsheathWeapon(GetCreature(), 1);
-    return success;
+    int i; for (i = 0; i < 9; ++i) At<unsigned long>(thing, 0x20 + 4 * i) = component ? 0 : 0xFFFFFFFF; At<unsigned long>(thing, 0x20 + type / 32 * 4) ^= 1ul << type % 32;
+    for (i = 0; i < 5; ++i) { g_map[i][0] = type - 2 + i; g_map[i][1] = (long)(g_table + i); } g_map[2][1] = (long)component; At<void*>(thing, 0x44) = g_map; At<void*>(thing, 0x48) = g_map + 4; At<void*>(thing, 0x4C) = g_map + 5;
 }
-
-// ---- stubs ----
-CCharString::CCharString(const char* text, long) { PStringData = (void*)text; }
-CCharString::~CCharString() {}
-const CCharString& CCharString::operator=(const char* text) { PStringData = (void*)text; return *this; }
-bool CCharString::operator!=(const char* text) const { return std::strcmp((const char*)PStringData, text) != 0; }
-void CBaseIntelligentPointer::v00() {}
-void CIntelligentPointerConstThing::v00() {}
-CBaseIntelligentPointer::CBaseIntelligentPointer() : m_pItem(0) {}
-CBaseIntelligentPointer::~CBaseIntelligentPointer() {}
-CThing* CBaseIntelligentPointer::GetPItem() const { return m_pItem; }
-void CBaseIntelligentPointer::SetPItem(const CThing* item) { m_pItem = (CThing*)item; }
-static CCombatManager g_cm;
-static long g_unsheath[8]; static int g_nUnsheath;
-CCombatManager* CThingCreatureBase::GetCombatManager() { return &g_cm; }
-void CCombatManager::CreatureUnsheathWeapon(CThingCreatureBase*, long mode) { g_unsheath[g_nUnsheath++] = mode; }
-void CCreatureActionBase::v00() {}
-CCreatureActionBase::~CCreatureActionBase() {}
-static int g_aim, g_fire, g_play, g_playSecond;
-CCreatureAction_AimMissileWeapon::CCreatureAction_AimMissileWeapon(CThingCreatureBase*) { g_aim++; }
-CCreatureAction_FireMissileWeapon::CCreatureAction_FireMissileWeapon(CThingCreatureBase*, const CThing*) { g_fire++; }
-CCreatureAction_FireMissileWeapon::~CCreatureAction_FireMissileWeapon() {}
-CCombatActionBase::~CCombatActionBase() {}
-CCreatureAction_PlayCombatAnimation::CCreatureAction_PlayCombatAnimation(CThingCreatureBase*, const CCharString& a, bool)
-{ if (std::strcmp((const char*)a.PStringData, "ST_TRAINEE_SPELLS") == 0 || std::strcmp((const char*)a.PStringData, "ST_TRAINEE_STRIKE_DUMMY") == 0) g_play++; else g_playSecond++; }
-unsigned long __fastcall GFROR13(unsigned long v) { return (v >> 13) | (v << 19); }
-CAIStateGroupBase::~CAIStateGroupBase() {}
+static void Clear() { int i; std::memset(g_self, 0, sizeof g_self); std::memset(g_thing, 0, sizeof g_thing); std::memset(g_other, 0, sizeof g_other); for (i = 0; i < 160; ++i) g_table[i] = (void*)Wrong; At<void*>(g_self, 0) = g_table; }
+static char g_brain[0x20];
+static void Group() { Clear(); std::memset(g_brain, 0, sizeof g_brain); At<void*>(g_self, 4) = g_brain; At<void*>(g_brain, 0x18) = g_thing; }        // the state group, its brain and the brain's creature
+static int g_strings = 0;                                             // how many strings live; a string of this test holds the pointer to its text
+extern "C" void* __fastcall MakeString(const char** self, int, const char* text, long length) { CHECK(length == -1); *self = text; ++g_strings; return self; }
+#pragma comment(linker, "/alternatename:??0CCharString@@QAE@PBDJ@Z=@MakeString@16")
+extern "C" void __fastcall FreeString(const char** self) { --g_strings; *self = "freed"; }
+#pragma comment(linker, "/alternatename:??1CCharString@@QAE@XZ=@FreeString@4")
 static unsigned long g_seed;
-unsigned long* CAIStateGroupBase::GetPWorldSeed() const { return &g_seed; }
-static int g_nothing, g_look, g_lookFailAt, g_wander, g_perform;
-long CAIStateGroupBase::AIAction_DoNothing() { g_nothing++; return 2; }
-long CAIStateGroupBase::AIAction_LookAtThing(long, CIntelligentPointerConstThing p, long, float) { ++g_look; return g_look == g_lookFailAt ? 1 : 2; }
-long CAIStateGroupBase::AIAction_PerformActionAndWait(CCreatureActionBase*, bool) { g_perform++; return 2; }
-long CAIStateGroupBase::AIAction_MinionWander(long, CThing*) { g_wander++; return 2; }
-static CThing* g_dummy; static bool g_moveOk = true; static int g_legalCalls;
-bool CAIStateGroup_SkillPractice::GetDummy() { PDummy = g_dummy; return g_dummy != 0; }
-bool CAIStateGroup_SkillPractice::MoveToAppropriateDummy() { return g_moveOk; }
-bool CAIStateGroup_SkillPractice::IsDummyTypeLegal(long) { g_legalCalls++; return true; }
-
-static int fails = 0;
-static void check(bool c, const char* m) { if (!c) { std::printf("FAIL %s\n", m); fails++; } }
-static unsigned long lcg(unsigned long& s) { s = s * 0x24A1u + 0x24DFu; s = (s >> 13) | (s << 19); return s; }
-static void reset(unsigned long seed) {
-    g_seed = seed; g_nUnsheath = 0; g_aim = g_fire = g_play = g_playSecond = 0;
-    g_nothing = g_look = g_wander = g_perform = 0; g_lookFailAt = -1; g_moveOk = true; g_legalCalls = 0;
+extern "C" unsigned long* __fastcall Seed(const void* self) { CHECK(self == g_self); return &g_seed; }
+#pragma comment(linker, "/alternatename:?GetPWorldSeed@CAIStateGroupBase@@IBEPAKXZ=@Seed@4")
+static char g_combat[4];
+extern "C" void* __fastcall Combat(void* self) { CHECK(self == g_thing); return g_combat; }
+#pragma comment(linker, "/alternatename:?GetCombatManager@CThingCreatureBase@@QAEAAVCCombatManager@@XZ=@Combat@4")
+extern "C" void __fastcall Unsheathe(void* self, int, void* creature, long weapon) { CHECK(self == g_combat && creature == g_thing); Log("weapon%d", weapon); }
+#pragma comment(linker, "/alternatename:?CreatureUnsheathWeapon@CCombatManager@@QAEXAAVCThingCreatureBase@@W4EUnsheatheWeaponType@@@Z=@Unsheathe@16")
+static char g_want[8192]; static int g_step, g_failAt; static bool g_dummy; static unsigned long g_first, g_later; static int g_draws; static bool g_change;     // g_change: the kind goes from 1 to 0 with the first walk; only so the row plays two animations
+static void Want(const char* text) { std::strcat(g_want, text); }
+static bool Good() { return ++g_step != g_failAt; }                  // the result of the next step
+extern "C" bool __fastcall GetDummy(void* self) { CHECK(self == g_self); At<void*>(g_self, 0x18) = g_dummy ? g_other : 0; Log("dummy"); return g_dummy; }
+#pragma comment(linker, "/alternatename:?GetDummy@CAIStateGroup_ApprenticeHero@@IAE_NXZ=@GetDummy@4")
+extern "C" long __fastcall Nothing(void* self) { CHECK(self == g_self); Log("nothing"); return 2; }
+#pragma comment(linker, "/alternatename:?AIAction_DoNothing@CAIStateGroupBase@@IAE?AW4EAIActionReturn@@XZ=@Nothing@4")
+extern "C" long __fastcall Rotate(unsigned long x) { CHECK(x == g_seed); unsigned long result = g_draws++ ? g_later + g_draws - 2 : g_first; CHECK(x == (g_draws == 1 ? 1000 : g_draws == 2 ? g_first : result - 1) * 0x24A1 + 0x24DF); return result; }
+#pragma comment(linker, "/alternatename:?GFROR13@@YIJK@Z=@Rotate@4")
+extern "C" bool __fastcall Move(void* self) { CHECK(self == g_self); Log("move"); if (g_change) At<long>(g_self, 0x1C) = 0; return Good(); }
+#pragma comment(linker, "/alternatename:?MoveToAppropriateDummy@CAIStateGroup_ApprenticeHero@@IAE_NXZ=@Move@4")
+extern "C" bool __fastcall Legal(void* self, int, long kind) { CHECK(self == g_self && kind == At<long>(g_self, 0x1C)); Log("legal"); return Good(); }
+#pragma comment(linker, "/alternatename:?IsDummyTypeLegal@CAIStateGroup_ApprenticeHero@@IAE_NJ@Z=@Legal@12")
+extern "C" void* __fastcall MakePointer(void* self) { At<void*>(self, 4) = 0; return self; }
+#pragma comment(linker, "/alternatename:??0CBaseIntelligentPointer@@QAE@XZ=@MakePointer@4")
+extern "C" void __fastcall SetItem(void* self, int, void* item) { At<void*>(self, 4) = item; }
+#pragma comment(linker, "/alternatename:?SetPItem@CBaseIntelligentPointer@@QAEXPAVCBaseObject@@@Z=@SetItem@12")
+extern "C" long __fastcall Look(void* self, int, long repeat, void* table, void* thing, long one, float fov) { CHECK(self == g_self && repeat == 1 && table != 0 && thing == g_other && one == 1 && fov == 0.0027777f); Log("look"); return Good() ? 2 : 3; }
+#pragma comment(linker, "/alternatename:?AIAction_LookAtThing@CAIStateGroupBase@@IAE?AW4EAIActionReturn@@W4EAIActionRepeat@@V?$CIntelligentPointer@$$CBVCThing@@@@JM@Z=@Look@28")
+extern "C" long __fastcall Wander(void* self, int, long movement, void* building) { CHECK(self == g_self && movement == 3 && !building); Log("wander"); return Good() ? 2 : 1; }
+#pragma comment(linker, "/alternatename:?AIAction_MinionWander@CAIStateGroupBase@@IAE?AW4EAIActionReturn@@W4EMovementType@@PAVCThingBuilding@@@Z=@Wander@16")
+extern "C" void* __fastcall Assign(const char** self, int, const char* text) { *self = text; return self; }
+#pragma comment(linker, "/alternatename:??4CCharString@@QAEABV0@PBD@Z=@Assign@12")
+extern "C" bool __fastcall Differs(const char** self, int, const char* text) { return std::strcmp(*self, text) != 0; }
+#pragma comment(linker, "/alternatename:??9CCharString@@QBE_NPBD@Z=@Differs@12")
+static void* g_action;
+extern "C" void* __fastcall Play(void* self, int, void* creature, const char** name, bool flag) { CHECK(creature == g_thing && flag); Log("%s", *name); return g_action = self; }
+#pragma comment(linker, "/alternatename:??0CCreatureAction_PlayCombatAnimation@@QAE@AAVCThingCreatureBase@@ABVCCharString@@_N@Z=@Play@20")
+extern "C" void* __fastcall Reload(void* self, int, void* creature) { CHECK(creature == g_thing); Log("reload"); return g_action = self; }
+#pragma comment(linker, "/alternatename:??0CCreatureAction_ReloadMissileWeapon@@QAE@AAVCThingCreatureBase@@@Z=@Reload@12")
+extern "C" void* __fastcall Fire(void* self, int, void* creature, const void* at) { CHECK(creature == g_thing && at == g_other); Log("fire"); return g_action = self; }
+#pragma comment(linker, "/alternatename:??0CCreatureAction_FireMissileWeapon@@QAE@AAVCThingCreatureBase@@PBVCThing@@@Z=@Fire@16")
+extern "C" long __fastcall Perform(void* self, int, const void* action, bool flag) { CHECK(self == g_self && action == g_action && !flag); return Good() ? 2 : 3; }
+#pragma comment(linker, "/alternatename:?AIAction_PerformActionAndWait@CAIStateGroupBase@@IAE?AW4EAIActionReturn@@ABVCCreatureActionBase@@_N@Z=@Perform@16")
+extern "C" void __fastcall PlayGone(void* self) { CHECK(self == g_action); Log("playgone"); }
+#pragma comment(linker, "/alternatename:??1CCombatActionBase@@UAE@XZ=@PlayGone@4")
+extern "C" void __fastcall FireGone(void* self) { CHECK(self == g_action); Log("firegone"); }
+#pragma comment(linker, "/alternatename:??1CCreatureAction_FireMissileWeapon@@UAE@XZ=@FireGone@4")
+extern "C" void __fastcall PointerGone(void* self) { CHECK(self == (char*)g_action + 0xA8); Log("pointer"); }
+#pragma comment(linker, "/alternatename:??1CBaseIntelligentPointer@@UAE@XZ=@PointerGone@4")
+extern "C" void __fastcall ReloadGone(void* self) { CHECK(self == g_action); Log("reloadgone"); }
+#pragma comment(linker, "/alternatename:??1CCreatureActionBase@@UAE@XZ=@ReloadGone@4")
+static bool Practise(long& kind)                                              // writes down what has to be called until step g_failAt; is it done without a fault
+{
+    int i, count = g_first % 10 + 5; unsigned long draw = g_later; g_step = 0;
+    if (kind == 0) Want("weapon4 "); if (kind == 1) Want("weapon5 ");
+    Want("move "); if (g_change) kind = 0; if (!Good()) return false; Want("legal "); if (!Good()) return false;
+    for (i = 0; i < count; ++i) {
+        Want("look "); if (!Good()) return false;
+        if (g_change) { Want("ST_TRAINEE_FIRE_BOW_LOAD playgone "); if (!Good()) return false; Want("ST_TRAINEE_FIRE_BOW_RELEASE playgone "); if (!Good()) return false; }
+        else if (kind == 0) { Want("ST_TRAINEE_STRIKE_DUMMY playgone "); if (!Good()) return false; }
+        if (kind == 1) { Want("reload pointer reloadgone "); if (!Good()) return false; Want("fire firegone "); if (!Good()) return false; }
+        if (kind == 2) { Want("ST_TRAINEE_SPELLS playgone "); if (!Good()) return false; }
+        if ((kind == 0 || kind == 2) && draw++ % 4 == 0) { Want("wander "); if (!Good()) return false; Want("move "); if (!Good()) return false; }
+        Want("legal "); if (!Good()) return false;
+    }
+    return true;
 }
-
+static bool Try(long kind, unsigned long first, unsigned long later, int failAt)       // true: the practice went to its end
+{
+    bool good, result; long start = kind; g_first = first; g_later = later; g_failAt = failAt; g_want[0] = 0;
+    Want("dummy "); good = Practise(kind); if (kind == 0) Want("weapon1 "); if (kind == 1) Want("weapon1 ");
+    Group(); At<long>(g_self, 0x1C) = start; g_dummy = true; g_step = g_draws = 0; g_seed = 1000;
+    result = Row(g_self); EXPECT(g_want); CHECK(result == good); CHECK(g_strings == 0); return good;
+}
+extern "C" void __cdecl Never() { std::printf("a function that this row does not call\n"); std::exit(1); }     // what the object names beside: tables and copies
 int main()
 {
-    CAIBrain brain; std::memset(&brain, 0, sizeof brain);
-    CThingCreatureBase creature; brain.PCreature = &creature;
-    static double dummyStore[4]; CThing* dummy = (CThing*)dummyStore;
-    CAIStateGroup_SkillPractice g; g.PBrain = &brain; g.PDummy = 0;
-
-    // no dummy: idle, true
-    reset(1); g_dummy = 0; g.DummyType = 0;
-    check(g.PracticeSkills() == true && g_nothing == 1 && g_look == 0, "no dummy");
-
-    // strike dummy: reps = r%10+5 combat animations, a wander when the next random & 3 == 0
-    for (unsigned long seed = 1; seed < 40; seed += 7) {
-        reset(seed); g_dummy = dummy; g.DummyType = 0;
-        unsigned long s = seed; long reps = (long)(lcg(s) % 10) + 5; int wanders = 0;
-        for (long i = 0; i < reps; ++i) if ((lcg(s) & 3) == 0) wanders++;
-        bool ok = g.PracticeSkills();
-        check(ok && g_play == reps && g_playSecond == 0 && g_look == reps && g_wander == wanders, "strike counts");
-        check(g_nUnsheath == 2 && g_unsheath[0] == 4 && g_unsheath[1] == 1, "strike unsheath");
-        check(g_seed == s, "strike seed");
-    }
-    // bow dummy: aim + fire per repetition, no wander, unsheath 5 then 1
-    reset(77); g.DummyType = 1;
-    { unsigned long s = 77; long reps = (long)(lcg(s) % 10) + 5;
-      check(g.PracticeSkills() && g_aim == reps && g_fire == reps && g_wander == 0 && g_play == 0, "bow counts");
-      check(g_nUnsheath == 2 && g_unsheath[0] == 5 && g_unsheath[1] == 1, "bow unsheath"); }
-    // spells: no unsheath
-    reset(5); g.DummyType = 2;
-    check(g.PracticeSkills() && g_nUnsheath == 0 && g_play > 0, "spells");
-    // look failure on the 2nd pass: false, sheathe still runs
-    reset(9); g.DummyType = 0; g_lookFailAt = 2;
-    check(g.PracticeSkills() == false && g_look == 2 && g_play == 1 && g_nUnsheath == 2 && g_unsheath[1] == 1, "look fails");
-    // cannot reach the dummy: false, no looks
-    reset(9); g.DummyType = 1; g_moveOk = false;
-    check(g.PracticeSkills() == false && g_look == 0 && g_nUnsheath == 2, "no move");
-    if (fails == 0) std::printf("0092b3e0_TEST PASS\n");
-    return fails;
+    long kind; int failAt; static const unsigned long firsts[4] = { 0, 10, 7, 0x80000001 };
+    for (kind = 0; kind < 4; ++kind) { for (failAt = 1; !Try(kind, firsts[kind], kind, failAt); ++failAt) ; CHECK(failAt > 2 * 5 + 2); Try(kind, 9, 3, 0); Try(kind, 1, 4, 0); }
+    g_change = true; for (failAt = 1; !Try(1, 0, 3, failAt); ++failAt) ; CHECK(failAt > 4 * 5 + 2); g_change = false;
+    Try(-1, 0, 0, 0); Group(); g_dummy = false; g_draws = 0; CHECK(Row(g_self)); EXPECT("dummy nothing "); CHECK(g_draws == 0 && g_strings == 0);
+    if (g_bad) { std::printf("FAIL\n"); return 1; }
+    std::printf("0092b3e0_TEST PASS\n");
+    return 0;
 }
