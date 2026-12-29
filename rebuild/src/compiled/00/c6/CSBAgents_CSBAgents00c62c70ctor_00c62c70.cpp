@@ -3,7 +3,7 @@
 // Leaf: ??0PKRASlaveObject_Local@@QAE@PAXKKK0@Z
 // Flags: /EHsc
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x00C62C70, oracle length 378 bytes. Built under /EHsc.
-// Retail bytes:  ... push ecx ; mov eax,[esp+14h] ; push ebx ; push esi ; push edi ; mov esi,ecx ; push eax ; mov [esp+10h],esi ; call CSlaveObject::CSlaveObject ; mov edi,[esp+24h] ; mov ecx,[esp+28h] ; mov edx,[esp+2Ch] ; mov eax,[esp+30h] ; xor ebx,ebx ; cmp edi,ebx ; mov [esp+18h],ebx ; mov dword ptr [esi],12B938Ch ; mov [esi+8],edi ; mov [esi+0Ch],ecx ; mov [esi+10h],edx ; mov [esi+14h],ebx ; mov [esi+18h],eax ; ja alloc ; mov ecx,[g_pchNil] ; mov [esp+20h],ecx ; mov edx,offset ".\PKRASlaveObject_Local.cpp" ; lea ecx,[esp+20h] ; mov byte ptr [esp+18h],1 ; call Append ; ... mov edx,0Fh ; ... call AppendNumber ; ... call Append ("Expecting to be reading some data!") ; ... call Append ("\n") ; mov eax,[g_pfnLogSink] ; cmp eax,ebx ; je skip ; mov ecx,[esp+20h] ; call eax ; skip: lea ecx,[esp+20h] ; mov [esp+18h],bl ; call ~CString ; lea ecx,[esp+20h] ; call CTrace::CTrace ; alloc: push edi ; call operator new ; add esp,4 ; cmp eax,ebx ; mov [esi+14h],eax ; jne done ; (the same warning with 11h and "EMEM", state 2) ; done: ... mov eax,esi ; ... ret 14h
+// Retail bytes:  ... push ecx ; mov eax,[esp+14h] ; push ebx ; push esi ; push edi ; mov esi,ecx ; push eax ; mov [esp+10h],esi ; call CSlaveObject::CSlaveObject ; mov edi,[esp+24h] ; mov ecx,[esp+28h] ; mov edx,[esp+2Ch] ; mov eax,[esp+30h] ; xor ebx,ebx ; cmp edi,ebx ; mov [esp+18h],ebx ; mov dword ptr [esi],12B938Ch ; mov [esi+8],edi ; mov [esi+0Ch],ecx ; mov [esi+10h],edx ; mov [esi+14h],ebx ; mov [esi+18h],eax ; ja alloc ; mov ecx,[g_pchNil] ; mov [esp+20h],ecx ; mov edx,offset ".\PKRASlaveObject_Local.cpp" ; lea ecx,[esp+20h] ; mov byte ptr [esp+18h],1 ; call Append ; ... mov edx,0Fh ; ... call AppendNumber ; ... call Append ("Expecting to be reading some data!") ; ... call Append ("\n") ; mov eax,[g_pfnAssertHook] ; cmp eax,ebx ; je skip ; mov ecx,[esp+20h] ; call eax ; skip: lea ecx,[esp+20h] ; mov [esp+18h],bl ; call ~CString ; lea ecx,[esp+20h] ; call CTrace::CTrace ; alloc: push edi ; call operator new ; add esp,4 ; cmp eax,ebx ; mov [esi+14h],eax ; jne done ; (the same warning with 11h and "EMEM", state 2) ; done: ... mov eax,esi ; ... ret 14h
 // Name: libpk has no PDB; class and members are descriptive (libpk/PKRASlaveObject.h, after the file string ".\PKRASlaveObject_Local.cpp").
 #define FABLE_RETAIL_CSTRING_BUILDERS
 #define FABLE_RETAIL_CSTRING_ALLOCCOPY
@@ -11,7 +11,7 @@
 #include "engine/CString.h"              // CString over the nil characters 0x0139C900, its stream builders; CDebugBreak 0x00C16750
 void* __cdecl operator new(unsigned int size);
 typedef void (__fastcall* PFNLOGSINK_00c62c70)(const char* text);
-extern PFNLOGSINK_00c62c70 g_pfnLogSink_0143bb2c;   // 0x0143BB2C
+extern PFNLOGSINK_00c62c70 g_pfnAssertHook;   // 0x0143BB2C
 
 #include "libpk/PKRASlaveObject.h"
 
@@ -22,8 +22,8 @@ PKRASlaveObject_Local::PKRASlaveObject_Local(void* owner, unsigned long count, u
         {
             CString line;
             line << ".\\PKRASlaveObject_Local.cpp" << "(" << 15L << ") : " << "Expecting to be reading some data!" << "\n";
-            if (g_pfnLogSink_0143bb2c)
-                g_pfnLogSink_0143bb2c(line.m_pchData);
+            if (g_pfnAssertHook)
+                g_pfnAssertHook(line.m_pchData);
         }
         CDebugBreak();
     }
@@ -32,8 +32,8 @@ PKRASlaveObject_Local::PKRASlaveObject_Local(void* owner, unsigned long count, u
         {
             CString line;
             line << ".\\PKRASlaveObject_Local.cpp" << "(" << 17L << ") : " << "EMEM" << "\n";
-            if (g_pfnLogSink_0143bb2c)
-                g_pfnLogSink_0143bb2c(line.m_pchData);
+            if (g_pfnAssertHook)
+                g_pfnAssertHook(line.m_pchData);
         }
         CDebugBreak();
     }

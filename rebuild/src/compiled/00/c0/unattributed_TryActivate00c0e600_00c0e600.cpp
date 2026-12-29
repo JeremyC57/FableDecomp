@@ -10,10 +10,10 @@
 #include "libpk/CAudioFile.h"
 #include "libpk/CSoundSystemOwner.h"
 
-extern PKCCriticalSection g_lock_0143bb14;                              // 0x0143BB14
+extern PKCCriticalSection g_soundSystemLock;                              // 0x0143BB14
 bool CStreamSoundBank::SetBinaryLocation(const unsigned short* path)
 {
-    PKCProtectionInstance lock(&g_lock_0143bb14);
+    PKCProtectionInstance lock(&g_soundSystemLock);
     if (m_bDeferred)
         return false;
     if (m_pStream) {

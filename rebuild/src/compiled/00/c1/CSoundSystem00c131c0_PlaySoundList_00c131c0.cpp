@@ -19,7 +19,7 @@
 #include "libpk/CSoundEventGroup.h"
 #include "libpk/PKCProtectionInstance.h"
 #include <string.h>
-extern PKCCriticalSection g_lock_0143bb14;
+extern PKCCriticalSection g_soundSystemLock;
 FABLE_STATIC_ASSERT(offsetof(CSoundEventManager,m_events)==0x2c);
 FABLE_STATIC_ASSERT(offsetof(CSoundEventSet,ActiveGroups)==0xd8);
 FABLE_STATIC_ASSERT(offsetof(CSoundEventSet,Groups)==0x318);
@@ -27,7 +27,7 @@ FABLE_STATIC_ASSERT(offsetof(CSoundEventManager,m_nextId)==0x88c);
 
 long CSoundEventManager::PlaySoundList(CNamedEntry* source,const CPKVoiceParams* params)
 {
-    PKCProtectionInstance lock(&g_lock_0143bb14);
+    PKCProtectionInstance lock(&g_soundSystemLock);
     CSoundEvent* last=0;
     for (unsigned long index=0; index<source->GetList()->GetSubEventCount(); ++index) {
         if (!source->GetList()->GetVariationCount(index))

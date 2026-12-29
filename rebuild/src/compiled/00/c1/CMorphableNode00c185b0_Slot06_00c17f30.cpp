@@ -14,7 +14,7 @@ class CString { public:
 };
 struct CDebugBreak { CDebugBreak(); };                     // 0x00C16750
 extern char* _afxPchNil;                               // 0x0139C900
-extern void (__fastcall* g_pfnErrorReport)(const char*);   // 0x0143BB2C
+extern void (__fastcall* g_pfnAssertHook)(const char*);   // 0x0143BB2C
 
 void PKCTRMorphable::Remove(void* owner, void* item)
 {
@@ -22,8 +22,8 @@ void PKCTRMorphable::Remove(void* owner, void* item)
         {
             CString s(_afxPchNil);
             s << ".\\PKCTRMorphable.cpp" << "(" << 86 << ") : " << "Error: NULL implimentation" << "\n";
-            if (g_pfnErrorReport)
-                g_pfnErrorReport(s.m_pBuffer);
+            if (g_pfnAssertHook)
+                g_pfnAssertHook(s.m_pBuffer);
         }
         CDebugBreak();
     }

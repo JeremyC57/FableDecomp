@@ -10,7 +10,7 @@
 //   0x0143FDBC / 0x0143FD58 / 0x0143FE2C), operator new 0x00BFEA1A (8 bytes), PKCTRRedblackMap_00c1b720::Insert 0x00C1B720 (the landed body, same TU),
 //   the libpk trace stream (CString operator<< text 0x00C0DEC0 / long 0x00C0DF00 / unsigned int 0x00C0DEF0 / pointer
 //   0x00C0DF20 -- the wide file name streams as a pointer -- ~CString 0x00C0BA40, _afxPchNil 0x0139C900,
-//   g_pfnErrorReport 0x0143BB2C) and CDebugBreak 0x00C16750.
+//   g_pfnAssertHook 0x0143BB2C) and CDebugBreak 0x00C16750.
 // Shape: the GetLastError argument of each trace chain is evaluated before the chain (right-to-left argument order);
 //   `*key = m_nextKey; ++m_nextKey;` re-reads the counter after the store through `key`.
 //   The record pointer itself is the map value: `Insert(key, (void* const*)&file)` with Insert's landed body in the TU
@@ -37,7 +37,7 @@ class CString { public:
 };
 struct CDebugBreak { CDebugBreak(); };                     // 0x00C16750
 extern char* _afxPchNil;                               // 0x0139C900
-extern void (__fastcall* g_pfnErrorReport)(const char*);   // 0x0143BB2C
+extern void (__fastcall* g_pfnAssertHook)(const char*);   // 0x0143BB2C
 
 struct SOpenFile_00c1a370 {
     void*         m_hFile;                 // +0x00 Win32 handle
@@ -120,8 +120,8 @@ bool PKCDefaultFileManager::OpenFile(const wchar16* fileName, unsigned long* key
         CString s(_afxPchNil);
         s << ".\\PKCDefaultFileManager.cpp" << "(" << 101L << ") : " << "GetFileAttributes for file '" << (const void*)fileName
           << "' failed: " << (unsigned int)GetLastError() << "\n";
-        if (g_pfnErrorReport)
-            g_pfnErrorReport(s.m_pBuffer);
+        if (g_pfnAssertHook)
+            g_pfnAssertHook(s.m_pBuffer);
         return false;
     }
     void* handle = CreateFileW(fileName, 0x80000000, 3, 0, 4, 0, 0);
@@ -129,8 +129,8 @@ bool PKCDefaultFileManager::OpenFile(const wchar16* fileName, unsigned long* key
         CString s(_afxPchNil);
         s << ".\\PKCDefaultFileManager.cpp" << "(" << 116L << ") : " << "CreateFile '" << (const void*)fileName
           << "' failed: " << (unsigned int)GetLastError() << "\n";
-        if (g_pfnErrorReport)
-            g_pfnErrorReport(s.m_pBuffer);
+        if (g_pfnAssertHook)
+            g_pfnAssertHook(s.m_pBuffer);
         return false;
     }
     SOpenFile_00c1a370* file = new SOpenFile_00c1a370;
@@ -138,8 +138,8 @@ bool PKCDefaultFileManager::OpenFile(const wchar16* fileName, unsigned long* key
         {
             CString s(_afxPchNil);
             s << ".\\PKCDefaultFileManager.cpp" << "(" << 122L << ") : " << "EMEM" << "\n";
-            if (g_pfnErrorReport)
-                g_pfnErrorReport(s.m_pBuffer);
+            if (g_pfnAssertHook)
+                g_pfnAssertHook(s.m_pBuffer);
         }
         CDebugBreak();
     }
@@ -152,8 +152,8 @@ bool PKCDefaultFileManager::OpenFile(const wchar16* fileName, unsigned long* key
         {
             CString s(_afxPchNil);
             s << ".\\PKCDefaultFileManager.cpp" << "(" << 132L << ") : " << "Inserting tree item failed (EMEM or duplicate)" << "\n";
-            if (g_pfnErrorReport)
-                g_pfnErrorReport(s.m_pBuffer);
+            if (g_pfnAssertHook)
+                g_pfnAssertHook(s.m_pBuffer);
         }
         CDebugBreak();
     }

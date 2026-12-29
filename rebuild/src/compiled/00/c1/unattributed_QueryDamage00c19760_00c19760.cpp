@@ -6,11 +6,11 @@
 // Naming (kit C_PKTABLES_4, 2026-12-25): the self was ?QueryDamage@CHeroExperience_00c19760@@QAEJPAUIStats_00c19760@@KK@Z.
 #include "libpk/PKCEventTriggers.h"
 #include "libpk/PKCProtectionInstance.h"
-extern PKCCriticalSection g_lock_0143bb14;        // 0x0143BB14
+extern PKCCriticalSection g_soundSystemLock;        // 0x0143BB14
 
 CDriver* PKCEventTriggers::GetEntryDriver(CNamedEntry* entry, unsigned int subEvent, unsigned int variation)
 {
-    PKCProtectionInstance lock(&g_lock_0143bb14);
+    PKCProtectionInstance lock(&g_soundSystemLock);
     if (subEvent >= entry->GetList()->GetSubEventCount())
         return 0;
     if (variation >= entry->GetList()->GetVariationCount(subEvent))

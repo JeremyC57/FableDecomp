@@ -11,7 +11,7 @@
 //   address of the driver's CSoundPlayParameters (+8, 0x14 bytes), the flags, the driver, the voice and the id out-pointer
 //   (was ?FindReward@CTCHeroExperience_00c12cd0@@QAEPAUCRewardEntry_00c12cd0@@PAUCRewardKey_00c12cd0@@PAX11@Z).
 #include "libpk/PKCProtectionInstance.h"
-extern PKCCriticalSection g_lock_0143bb14;        // 0x0143BB14
+extern PKCCriticalSection g_soundSystemLock;        // 0x0143BB14
 #define FABLE_RETAIL_PACKED_RESOURCE_OPTIONS_PASS31
 #define FABLE_RETAIL_CUSTOM_DRIVERS_PASS32
 #define FABLE_RETAIL_LIBPK_EXISTING_EVENT_PASS33
@@ -23,6 +23,6 @@ extern PKCCriticalSection g_lock_0143bb14;        // 0x0143BB14
 
 CSoundEvent* CSoundEventManager::StartEvent(CDriver* driver, long flags, const CPKVoiceParams* voice, long* eventId)
 {
-    PKCProtectionInstance lock(&g_lock_0143bb14);
+    PKCProtectionInstance lock(&g_soundSystemLock);
     return StartEvent(driver->m_pSample, &driver->Params, flags, driver, voice, eventId);
 }

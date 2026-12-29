@@ -1,0 +1,8 @@
+# leaf ??_GPKRASlaveObject_Local@@UAEPAXI@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	8	-	n	n	?Init@CString@@QAEXXZ
+EQ	EQ	00c08880	b	pickany	11	11	n	n	??0CString@@QAE@XZ
+EQ	EQ	00c62c70	b,c	strong	378	378	n	n	??0PKRASlaveObject_Local@@QAE@PAXKKK0@Z
+NOADDR	NOADDR	-	-	static	8	-	n	n	$L468
+NOADDR	NOADDR	-	-	static	8	-	n	n	$L469
+NOADDR	NOADDR	-	-	static	8	-	n	n	$L470
+EQ	EQ	012164aa	a2	static	10	-	n	n	__ehhandler$??0PKRASlaveObject_Local@@QAE@PAXKKK0@Z

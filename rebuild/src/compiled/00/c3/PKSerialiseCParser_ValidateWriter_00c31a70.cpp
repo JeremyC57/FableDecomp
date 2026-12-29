@@ -1,5 +1,5 @@
 // PKSerialiseCParser::ValidateWriter() -- returns the parser's writer (+4); when there is none, logs the "Null writer" assertion (PKSerialiseCParser.cpp line 17) through the log sink and breaks into the trace helper first
-// Leaf: ValidateWriter
+// Leaf: ?ValidateWriter@PKSerialiseCParser@@QAEPAVPKSerialiseCWriter@@XZ
 // Flags: /EHsc
 // Retail: Fable.exe (TLC, VC7.1) @ 0x00C31A70, 189 bytes (+ int3 padding), __fastcall, plain `ret`, EH frame (handler 0x0121414A).
 // Callees: the MFC-style string's Append 0x00C0DEC0 and AppendNumber 0x00C0DF00 (`__fastcall`, return the string),
@@ -10,7 +10,7 @@
 //   while it lives, the empty trace temporary after the block); the writer is re-read for the return value.
 extern char* _afxPchNil;                              // 0x0139C900
 typedef void (__fastcall* PFNLOGSINK)(const char* text);
-extern PFNLOGSINK g_pfnLogSink;                     // 0x0143BB2C
+extern PFNLOGSINK g_pfnAssertHook;                     // 0x0143BB2C
 
 class CString { public:                              // MFC-style string: one word, the shared empty data for the default constructor
     char* m_pchData;
@@ -39,8 +39,8 @@ PKSerialiseCWriter* PKSerialiseCParser::ValidateWriter()
         {
             CString line;
             line << ".\\PKSerialiseCParser.cpp" << "(" << 17L << ") : " << "Null writer" << "\n";
-            if (g_pfnLogSink)
-                g_pfnLogSink(line.m_pchData);
+            if (g_pfnAssertHook)
+                g_pfnAssertHook(line.m_pchData);
         }
         CDebugBreak();
     }

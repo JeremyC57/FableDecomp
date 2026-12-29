@@ -6,14 +6,14 @@
 // Naming (kit C_EVENT_LISTS_1, 2026-12-26): the self was ?HandleBlockParryEvent@CCombat_00c2c8f0@@QAEXPAUCEvent_00c2c8f0@@@Z.
 #include "libpk/CSoundAtmos.h"
 #include "libpk/PKCProtectionInstance.h"
-extern PKCCriticalSection g_lock_0143bb14;        // 0x0143BB14
+extern PKCCriticalSection g_soundSystemLock;        // 0x0143BB14
 struct CEvent_00c2c8f0;                           // the channel, as the two rows below call it
 struct CAgentA_00c2c8f0 { void Handle(CEvent_00c2c8f0* channel); };          // 0x00C2A840, a member of the map system
 struct CAgentB_00c2c8f0 { void Handle(CEvent_00c2c8f0* channel); };          // 0x00C2BD40, a member of the instance registry
 
 void CSoundAtmos::DeleteChannel(LHA::CChannel* channel)
 {
-    PKCProtectionInstance lock(&g_lock_0143bb14);
+    PKCProtectionInstance lock(&g_soundSystemLock);
     reinterpret_cast<CAgentA_00c2c8f0*>(m_pSystem->m_pResources)->Handle(reinterpret_cast<CEvent_00c2c8f0*>(channel));
     reinterpret_cast<CAgentB_00c2c8f0*>(m_pSystem->m_pInstances)->Handle(reinterpret_cast<CEvent_00c2c8f0*>(channel));
     delete channel;

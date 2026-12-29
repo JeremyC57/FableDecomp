@@ -6,11 +6,11 @@
 #include "libpk/CSoundEventManager.h"
 #include "libpk/CAudioResources.h"
 #include "libpk/PKCProtectionInstance.h"
-extern PKCCriticalSection g_settingsLock;
+extern PKCCriticalSection g_soundSystemLock;
 
 void CSoundEventManager::EnableHRTFHemisphereMirroring(bool mode)
 {
-    PKCProtectionInstance lock(&g_settingsLock);
+    PKCProtectionInstance lock(&g_soundSystemLock);
     HemisphereMirroringEnabled = mode;
     Resources->UpdateSourcePositions();
 }

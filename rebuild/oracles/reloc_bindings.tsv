@@ -3107,7 +3107,6 @@ __except_list	00000000	00c088d0
 ??_7CVtable_012b1aa8@@6B@	012b1aa8	00c09b40
 ??_7CVtable_012b1c90@@6B@	012b1c90	00c0a100
 ??_M@YGXPAXIHP6EX0@Z@Z	00bfeed8	00c0a9a0
-?g_AudioProfileSection_0143bb14@@3PAEA	0143bb14	00c11150
 ??_L@YGXPAXIHP6EX0@Z1@Z	00f3fb96	00c0b200
 ?Update@CAudioParamBlock@@QAEXXZ	00c0af20	00c0b200
 ?FreeData@CString@@SIXPAUCStringData@@@Z	00c0b900	00c0ba40
@@ -10638,7 +10637,6 @@ _kOctaveScale	0125a4dc	00c6bdc0
 ??$__copy@PAUCPaletteEntry@CEngineTexturePalette@@PAU12@H@std@@YIPAUCPaletteEntry@CEngineTexturePalette@@PAU12@00ABUrandom_access_iterator_tag@0@PAH@Z	00bf8e50	00bf9420
 ??0PKCProtectionInstance@@QAE@PAVPKCCriticalSection@@@Z	00c0ffc0	00c10b00
 ??1PKCProtectionInstance@@QAE@XZ	00c0ffe0	00c10b00
-?g_lock_0143bb14@@3VPKCCriticalSection@@A	0143bb14	00c10b00
 ??0CGridFractionVisitor@@QAE@PAUCVector3@@@Z	00c36d80	00c36fb0
 ?GetPeer@CPosPassThru@@AAEJPAPAUIMediaPosition@@@Z	00cad400	00cad870
 ??$__copy@PAU?$pair@_KVCPersistInfo@CRuntimeScriptedEntityPersist@NScript@@@std@@PAU12@H@std@@YIPAU?$pair@_KVCPersistInfo@CRuntimeScriptedEntityPersist@NScript@@@0@PAU10@00ABUrandom_access_iterator_tag@0@PAH@Z	00cb9c80	00cbbda0
@@ -13226,7 +13224,6 @@ _lzo1x_decompress_asm_fast	00c069d0	00be8920
 ?Unlock@PKCHandleBasedMemoryPool@@QAEXJ@Z	00c283e0	00c26090
 ?remove@CIdList@@QAEXABJ@Z	0084ace0	00bbce10
 _configuration_table	012ae260	00c00dd0
-?g_lock_0143bb14@@3UCGlobalLockTarget@@A	0143bb14	00c12300
 ?GetOutput@CFader@@QBEMXZ	00c25f00	00c25f40
 ?BytesToSamples@CAudioFormat@@QAEKK@Z	00c2d800	00c34630
 ?DecodeXboxAdpcm@@YIJPBXKKPAXK@Z	00c425e0	00c34630
@@ -15625,7 +15622,6 @@ __imp__GetSystemDirectoryA@8	0143febc	00c565f0
 ?Update@CAmbientEmitter@@QAEXXZ	00c44e80	00c36230
 ?Update@CInstance@@QAEXKKK@Z	00c38d60	00c2d490
 ?UpdateLevel@CAmbientCube@@QAEXM@Z	00c45980	00c36430
-?g_settingsLock@@3VPKCCriticalSection@@A	0143bb14	00c10a90
 ?m_cObjects@CMyBaseObject@@0JA	0143ccf4	00cacaf0
 _New_c35b10@8	00c35b10	00c275e0
 ??0?$CCountedPointer@VCDiskFileWin32@@@@QAE@PAVCDiskFileWin32@@@Z	009a9b60	009a8840
@@ -23503,10 +23499,8 @@ _s_CornerOrderNormal	0129b94c	009dca80
 ??6CString@@QAIAAV0@PBD@Z	00c0dec0	00c08d40
 ?CompareNoCase@CString@@QBEHPBD@Z	00c0bd60	00c08d40
 ?Right@CString@@QBE?AV1@H@Z	00c0e0f0	00c08d40
-?g_pfnErrorReport@@3P6IXPBD@ZA	0143bb2c	00c17740
 ?_NullString@@3PAUCStringData@@A	0139c8fc	00c0dab0
 ?AllocCopy@CString@@QBEXAAV1@HHH@Z	00c0bf90	00c0df50
-?g_pfnLogSink_0143bb2c@@3P6IXPBD@ZA	0143bb2c	00c169d0
 ??0CBankData@@QAE@XZ	00c2eed0	00c17940
 ??0CMemoryStream@@QAE@PAUIRemoteSource@@@Z	00c31f60	00c17940
 ??0PKSerialiseCParser@@QAE@PAUIDataStream@@@Z	00c31970	00c17940
@@ -23527,7 +23521,6 @@ _s_CornerOrderNormal	0129b94c	009dca80
 ?CloseFile@PKCDefaultFileManager@@QAEXK@Z	00c1a370	00c1a9c0
 ?Receive@?$PKCMailbox@USFileRequest@@@@QAEPAUSFileRequest@@PAU2@@Z	00c1b030	00c1a9c0
 ?Release@PKCSemaphore@@QAEXXZ	00c2a150	00c1a9c0
-?g_pfnLogSink@@3P6IXPBD@ZA	0143bb2c	00c25a50
 ??_7?$PKCFrallocStatic@UPKCTRRedblackNode@@@@6B@	012b3820	00c23c10
 ?Add@CPlayerList@@QAEXPAUCPhysicalPlayer@@@Z	00c21e90	00c271f0
 ?FullRange@@YGMJJJJ@Z	00c271b0	00c271f0
@@ -37160,7 +37153,6 @@ _POINT_CALL_FRIEND_DISTANCE	013bc3ac	009866c0
 ?g_nLightningEffect@CLightningBeam@CTCWillLightning@@2JA	013bae10	007a1380
 ?g_pConsole@@3UCCountedPointer_CConsole@@A	013caa40	00687fd0
 ?g_pScriptRunner@@3PAVCSuspendableProcessMicrothread@@A	013d2838	00cbfb7d
-?g_pfnLogSink_0143bb2c@@3P6IXPAX@ZA	0143bb2c	00c191b0
 ?g_three@@3MA	0122ded4	0092b800
 ?g_value_0125aab8@@3MA	0125aab8	00661cc0
 ?g_value_0129f198@@3MA	0129f198	00aeaa30
@@ -48760,3 +48752,4 @@ __real@45942000	01257088	005faba0
 ?insert_unique@?$_Rb_tree@PAVCThing@@PAV1@U?$_Identity@PAVCThing@@@std@@U?$less@PAVCThing@@@3@V?$allocator@PAVCThing@@@3@@std@@QAE?AU?$pair@U?$_Rb_tree_iterator@PAVCThing@@U?$_Nonconst_traits@PAVCThing@@@std@@@std@@_N@2@ABQAVCThing@@@Z	0079f330	0079e580
 ??_GCTCTrespassable@@UAEPAXI@Z	007bad80	007bad80
 ??_GCTCGold@@UAEPAXI@Z	007cbea0	007cbea0
+?g_soundSystemLock@@3VPKCCriticalSection@@A	0143bb14	00c088d0

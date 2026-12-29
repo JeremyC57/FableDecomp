@@ -1,0 +1,8 @@
+?g_AudioProfileSection_0143bb14@@3PAEA	0143bb14
+?g_lock_0143bb14@@3UCGlobalLockTarget@@A	0143bb14
+?g_lock_0143bb14@@3VPKCCriticalSection@@A	0143bb14
+?g_pfnErrorReport@@3P6IXPBD@ZA	0143bb2c
+?g_pfnLogSink@@3P6IXPBD@ZA	0143bb2c
+?g_pfnLogSink_0143bb2c@@3P6IXPAX@ZA	0143bb2c
+?g_pfnLogSink_0143bb2c@@3P6IXPBD@ZA	0143bb2c
+?g_settingsLock@@3VPKCCriticalSection@@A	0143bb14

@@ -1,5 +1,5 @@
 // PKCBufferedReader::ReturnBuffer(bool* pMoreResults) -- hand back the oldest outstanding read buffer: report whether the request mailbox still holds results, take the finished request id from it, check it against the slot map, free every consecutive slot (from that id round the ring) that carries the id, and drop the outstanding count
-// Leaf: ?ReturnBuffer@PKCBufferedReader@@
+// Leaf: ?ReturnBuffer@PKCBufferedReader@@QAEXPA_N@Z
 // Flags: /EHsc
 // Retail: Fable.exe (TLC, VC7.1) @ 0x00C4AC70, 568 bytes (+ int3 padding), `ret 4`. Built under /EHsc (one EH state
 //   per assertion's log line: 0, 1, 2). Callers: the landed ReturnAllBuffers 0x00C4B010 (`ReturnBuffer(0)` until the
@@ -15,7 +15,7 @@
 //   ends the walk by pushing the index to the count (`mov edi,ecx`), not by a `break`.
 extern char* _afxPchNil;                         // 0x0139C900
 typedef void (__fastcall* PFNLOGSINK)(const char* text);
-extern PFNLOGSINK g_pfnLogSink_0143bb2c;                // 0x0143BB2C
+extern PFNLOGSINK g_pfnAssertHook;                // 0x0143BB2C
 
 class CString { public:                                        // MFC-style string: one word
     char* m_pchData;
@@ -34,8 +34,8 @@ struct CDebugBreak {                                         // empty debug-brea
         {                                                                                                        \
             CString line;                                                                                        \
             line << ".\\PKCBufferedReader.cpp" << "(" << line_no << ") : " << message << "\n"; \
-            if (g_pfnLogSink_0143bb2c)                                                                           \
-                g_pfnLogSink_0143bb2c(line.m_pchData);                                                           \
+            if (g_pfnAssertHook)                                                                           \
+                g_pfnAssertHook(line.m_pchData);                                                           \
         }                                                                                                        \
         CDebugBreak();                                                                                                \
     }

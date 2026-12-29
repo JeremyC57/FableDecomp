@@ -19,12 +19,12 @@
 #include <stdlib.h>
 #include <string.h>
 #include <stddef.h>
-extern PKCCriticalSection g_settingsLock;        // 0x0143BB14
+extern PKCCriticalSection g_soundSystemLock;        // 0x0143BB14
 
 // ---- the row body, verbatim ----
 int CSoundEventManager::PlayEvent(LHA::CBank& source, unsigned int position, unsigned int size, const LHA::CEventPlayOptions& settings)
 {
-    PKCProtectionInstance lock(&g_settingsLock);
+    PKCProtectionInstance lock(&g_soundSystemLock);
     CStreamSoundBank& bank = static_cast<CStreamSoundBank&>(source);
     if (bank.m_pStream == 0)
         return -1;
@@ -77,7 +77,7 @@ static void Log(const char* s) { strcat(g_log, s); }
 static void Check(int ok, const char* what, int line) { if (!ok) { printf("FAIL line %d: %s (log %s)\n", line, what, g_log); g_fail = 1; } }
 #define CHECK(x) Check((x) ? 1 : 0, #x, __LINE__)
 
-PKCCriticalSection g_settingsLock;
+PKCCriticalSection g_soundSystemLock;
 static PKCCriticalSection g_otherLock;
 static int g_depth;
 static CSoundEventManager* g_manager;
@@ -105,8 +105,8 @@ PKCCriticalSection::~PKCCriticalSection() {}
 void PKCCriticalSection::Enter() {}
 void PKCCriticalSection::Leave() {}
 PKCProtectionInstance::PKCProtectionInstance(PKCCriticalSection* section) : m_pSection(section), m_tick(0)
-{ CHECK(section == &g_settingsLock); CHECK(g_depth == 0); ++g_depth; Log("L"); }
-PKCProtectionInstance::~PKCProtectionInstance() { CHECK(m_pSection == &g_settingsLock); --g_depth; Log("U"); }
+{ CHECK(section == &g_soundSystemLock); CHECK(g_depth == 0); ++g_depth; Log("L"); }
+PKCProtectionInstance::~PKCProtectionInstance() { CHECK(m_pSection == &g_soundSystemLock); --g_depth; Log("U"); }
 
 // lists: constructed normally, container work never reached
 template <class T> void PKCTRList<T>::MorphToArray() { abort(); }

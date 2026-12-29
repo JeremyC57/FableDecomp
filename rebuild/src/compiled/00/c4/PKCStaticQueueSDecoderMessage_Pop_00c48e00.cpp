@@ -26,7 +26,7 @@ class CString { public:
 };
 struct CDebugBreak { CDebugBreak(); };                     // 0x00C16750
 extern char* _afxPchNil;                               // 0x0139C900
-extern void (__fastcall* g_pfnErrorReport)(const char*);   // 0x0143BB2C
+extern void (__fastcall* g_pfnAssertHook)(const char*);   // 0x0143BB2C
 
 struct CHeapBlock {                             // 8 bytes: owned data pointer and size (PKCAutoDeleteArray)
     CHeapBlock();                               // 0x00C167B0
@@ -97,8 +97,8 @@ template<class T> T PKCStaticQueue<T>::Pop()
             CString s(_afxPchNil);
             s << "d:\\dev\\audio\\ver_fable_1.5_b\\libpk\\PKCStaticQueue.h" << "(" << 67 << ") : "
               << "Nothing in this queue - you should have checked first!" << "\n";
-            if (g_pfnErrorReport)
-                g_pfnErrorReport(s.m_pBuffer);
+            if (g_pfnAssertHook)
+                g_pfnAssertHook(s.m_pBuffer);
         }
         CDebugBreak();
     }

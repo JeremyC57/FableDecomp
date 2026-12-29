@@ -20,7 +20,7 @@
 //   void* words (the floats, passed by their bits) stay until that table's slot signature is ruled (RULINGS_NEEDED R-NFB7-2).
 #define FABLE_RETAIL_CFADER_SETVALUE_DECL
 #include "libpk/CFader.h"
-extern PKCCriticalSection g_lock_0143bb14;        // 0x0143BB14
+extern PKCCriticalSection g_soundSystemLock;        // 0x0143BB14
 
 
 struct CPersistContext_00c118e0 {
@@ -31,6 +31,6 @@ struct CPersistContext_00c118e0 {
 void CSoundEventManager::SetReverbLevel(float a, float b)
 {
     CPersistContext_00c118e0* self = reinterpret_cast<CPersistContext_00c118e0*>(this);   // the landed layout view of this row
-    PKCProtectionInstance lock(&g_lock_0143bb14);
+    PKCProtectionInstance lock(&g_soundSystemLock);
     self->m_fader.SetValue(a, b);
 }

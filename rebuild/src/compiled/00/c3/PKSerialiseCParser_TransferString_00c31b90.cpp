@@ -25,7 +25,7 @@
 // read before the size, as retail).
 extern char* _afxPchNil;                             // 0x0139C900
 typedef void (__fastcall* PFNLOGSINK)(const char* text);
-extern PFNLOGSINK g_pfnLogSink;                    // 0x0143BB2C
+extern PFNLOGSINK g_pfnAssertHook;                    // 0x0143BB2C
 class CString {                                    // MFC-style string: one word
 public:
     char* m_pchData;
@@ -71,8 +71,8 @@ bool PKSerialiseCParser::TransferString(CString& data)
             {
                 CString line;
                 line << ".\\PKSerialiseCParser.cpp" << "(" << 100L << ") : " << "EMEM" << "\n";
-                if (g_pfnLogSink)
-                    g_pfnLogSink(line.m_pchData);
+                if (g_pfnAssertHook)
+                    g_pfnAssertHook(line.m_pchData);
             }
             CDebugBreak();
         }

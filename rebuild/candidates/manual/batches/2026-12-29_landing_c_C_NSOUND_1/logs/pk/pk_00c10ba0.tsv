@@ -1,0 +1,3 @@
+# leaf ?GetSampleRate@CSoundEventManager@@UAEHXZ  source_a=yes  
+NOADDR	NOADDR	-	-	static	8	-	n	n	$L682
+NOADDR	NOADDR	-	-	static	10	-	y	y	__ehhandler$?GetSampleRate@CSoundEventManager@@UAEHXZ

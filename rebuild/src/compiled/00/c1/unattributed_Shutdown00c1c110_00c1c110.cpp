@@ -12,7 +12,7 @@
 #include "libpk/CAudioResources.h"
 #define FABLE_RETAIL_CODA_API
 #include "engine/CodaPositionApi.h"   // the CODA C API
-extern PKCCriticalSection g_lock_0143bb14;        // 0x0143BB14
+extern PKCCriticalSection g_soundSystemLock;        // 0x0143BB14
 extern PKCCriticalSection g_soundLock;            // 0x0143BAFC
 
 void CAudioResources::Tick()
@@ -21,7 +21,7 @@ void CAudioResources::Tick()
         PKCProtectionInstance processLock(&g_soundLock);
         CODA_Process();
     }
-    PKCProtectionInstance lock(&g_lock_0143bb14);
+    PKCProtectionInstance lock(&g_soundSystemLock);
     PManager->UpdatePlaybacks();
     PManager->Owner->TimerUpdate();
 }

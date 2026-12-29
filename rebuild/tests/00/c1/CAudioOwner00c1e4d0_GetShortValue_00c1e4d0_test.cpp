@@ -5,8 +5,8 @@
 #include "../src/compiled/00/c1/CAudioOwner00c1e4d0_GetShortValue_00c1e4d0.cpp"
 static int g_depth = 0, g_locks = 0; static int g_wrongLock = 0;
 PKCCriticalSection::PKCCriticalSection() { }  PKCCriticalSection::~PKCCriticalSection() { }
-PKCCriticalSection g_lock_0143bb14;
-PKCProtectionInstance::PKCProtectionInstance(PKCCriticalSection* section) { if (section != &g_lock_0143bb14) g_wrongLock = 1; ++g_locks; ++g_depth; }
+PKCCriticalSection g_soundSystemLock;
+PKCProtectionInstance::PKCProtectionInstance(PKCCriticalSection* section) { if (section != &g_soundSystemLock) g_wrongLock = 1; ++g_locks; ++g_depth; }
 PKCProtectionInstance::~PKCProtectionInstance() { --g_depth; }
 static long g_copy, g_compressed, g_header, g_prefix, g_padding;
 CSample::~CSample() { }  void CSample::UnknownSlot1() { }  void CSample::UnknownSlot3() { }  long CSample::GetStreamPosition() { return 0; }

@@ -18,11 +18,11 @@
 #define FABLE_RETAIL_CSOUNDEVENTMANAGER_STREAMED_PASS23
 #include "libpk/CSoundEventManager.h"
 #include "libpk/PKCProtectionInstance.h"
-extern PKCCriticalSection g_lock_0143bb14;        // 0x0143BB14
+extern PKCCriticalSection g_soundSystemLock;        // 0x0143BB14
 
 void CSoundEventManager::ResumeWaitingEvents(CSample* sample)
 {
-    PKCProtectionInstance lock(&g_lock_0143bb14);
+    PKCProtectionInstance lock(&g_soundSystemLock);
     CSoundEvent* event = m_events.FindWaitingForData(sample);
     while (event) {
         event->ResumeAfterData(this);

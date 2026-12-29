@@ -1,0 +1,6 @@
+# leaf ?ResizeAllocation@PKCTRArray@@QAEXK@Z  source_a=yes  
+EQ	EQ	00c08880	b	pickany	11	11	n	n	??0CString@@QAE@XZ
+NOADDR	NOADDR	-	-	static	8	-	n	n	$L633
+NOADDR	NOADDR	-	-	static	8	-	n	n	$L634
+NOADDR	NOADDR	-	-	static	8	-	n	n	$L635
+NOADDR	NOADDR	-	-	static	10	-	y	y	__ehhandler$?ResizeAllocation@PKCTRArray@@QAEXK@Z

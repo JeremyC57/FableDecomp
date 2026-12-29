@@ -8,7 +8,7 @@ public:
 };
 }
 #include "libpk/PKCProtectionInstance.h"
-extern PKCCriticalSection g_lock_0143bb14;  // 0x0143BB14: the module's critical section
+extern PKCCriticalSection g_soundSystemLock;  // 0x0143BB14: the module's critical section
 
 
 struct CStats_00c15d50 { bool Query(long* hits, long* extra, long* total); };   // 0x00C2D420
@@ -22,7 +22,7 @@ public:
 
 LHA::CMusicSystem::EStatus CSoundPlayer::GetEngineStatus(float& ratio)
 {
-    PKCProtectionInstance lock(&g_lock_0143bb14);
+    PKCProtectionInstance lock(&g_soundSystemLock);
     long hits;
     long extra;
     long total;

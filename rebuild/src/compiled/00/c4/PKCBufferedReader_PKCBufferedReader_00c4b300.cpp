@@ -21,7 +21,7 @@
 void* __cdecl operator new(unsigned int size);  // 0x00BFEA1A
 extern char* _afxPchNil;            // 0x0139C900
 typedef void (__fastcall* PFNLOGSINK_00c4aa40)(const char* text);
-extern PFNLOGSINK_00c4aa40 g_pfnLogSink_0143bb2c;   // 0x0143BB2C
+extern PFNLOGSINK_00c4aa40 g_pfnAssertHook;   // 0x0143BB2C
 
 class CString { public:
     char* m_pchData;
@@ -121,8 +121,8 @@ PKCBufferedReader::PKCBufferedReader(void* source, const SStreamSegment& segment
             CString line;
             line << ".\\PKCBufferedReader.cpp" << "(" << 34L << ") : " << "Error: Num buffers must be less than " << 255UL
                  << " and non zero (" << m_bufferCount << ")" << "\n";
-            if (g_pfnLogSink_0143bb2c)
-                g_pfnLogSink_0143bb2c(line.m_pchData);
+            if (g_pfnAssertHook)
+                g_pfnAssertHook(line.m_pchData);
         }
         CDebugBreak();
     }
@@ -130,8 +130,8 @@ PKCBufferedReader::PKCBufferedReader(void* source, const SStreamSegment& segment
         {
             CString line;
             line << ".\\PKCBufferedReader.cpp" << "(" << 35L << ") : " << "Error: Granularity cannot be 0" << "\n";
-            if (g_pfnLogSink_0143bb2c)
-                g_pfnLogSink_0143bb2c(line.m_pchData);
+            if (g_pfnAssertHook)
+                g_pfnAssertHook(line.m_pchData);
         }
         CDebugBreak();
     }
@@ -140,8 +140,8 @@ PKCBufferedReader::PKCBufferedReader(void* source, const SStreamSegment& segment
         {
             CString line;
             line << ".\\PKCBufferedReader.cpp" << "(" << 38L << ") : " << "Error: EMEM" << "\n";
-            if (g_pfnLogSink_0143bb2c)
-                g_pfnLogSink_0143bb2c(line.m_pchData);
+            if (g_pfnAssertHook)
+                g_pfnAssertHook(line.m_pchData);
         }
         CDebugBreak();
     }
@@ -152,8 +152,8 @@ PKCBufferedReader::PKCBufferedReader(void* source, const SStreamSegment& segment
         {
             CString line;
             line << ".\\PKCBufferedReader.cpp" << "(" << 44L << ") : " << "Error: EMEM" << "\n";
-            if (g_pfnLogSink_0143bb2c)
-                g_pfnLogSink_0143bb2c(line.m_pchData);
+            if (g_pfnAssertHook)
+                g_pfnAssertHook(line.m_pchData);
         }
         CDebugBreak();
     }

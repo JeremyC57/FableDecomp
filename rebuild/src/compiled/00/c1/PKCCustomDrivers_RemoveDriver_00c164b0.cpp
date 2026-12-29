@@ -14,13 +14,13 @@
 #include "libpk/CStreamSoundBank.h"
 #include "libpk/PKCCustomDrivers.h"
 #include "libpk/PKCProtectionInstance.h"
-extern PKCCriticalSection g_lock_0143bb14;
+extern PKCCriticalSection g_soundSystemLock;
 
 #include "libpk/CCustomDriver.h"
 
 int PKCCustomDrivers::RemoveDriver(LHA::CDriver* driver)
 {
-    PKCProtectionInstance lock(&g_lock_0143bb14);
+    PKCProtectionInstance lock(&g_soundSystemLock);
     if (!driver)
         return -1;
     CDriver* actual = static_cast<CDriver*>(driver);

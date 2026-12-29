@@ -9,11 +9,11 @@
 #define FABLE_RETAIL_CSTRING_ASSIGN_SETAT
 #include "libpk/PKCProtectionInstance.h"
 #include "libpk/CAudioParamBlock.h"
-extern PKCCriticalSection g_lock_0143bb14;                  // 0x0143BB14
+extern PKCCriticalSection g_soundSystemLock;                  // 0x0143BB14
 
 void CAudioParamBlock::SetPitchSendFaderName(unsigned int fader, const char* name)
 {
-    PKCProtectionInstance lock(&g_lock_0143bb14);
+    PKCProtectionInstance lock(&g_soundSystemLock);
     if (fader < 8)
         m_pitchNames[fader] = CString(name);
 }

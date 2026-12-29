@@ -1,3 +1,5 @@
+// Leaf: ?Update@CTarget_00c08a80@@QAEXXZ
+// Flags: /O2 /Oy /W3 /EHsc
 // CTarget_00c08a80::Update() -- EH-framed: under a scoped lock over the global @ 0x0143BB14, the object at +0x8 is updated out of line (@ 0x00C2D2D0) when present
 // Vendor naming V2 (plan phase 1, header-first): PKCProtectionInstance / PKCCriticalSection come from the shared libpk/PKCProtectionInstance.h (was a local copy).
 // Vendor naming wave V1 (one address, one name): 0x00C15AA0 ?Update@CTarget_00c08a80@@QAEXXZ (was ?FrameUpdate@CCreatureActionHeroJump_00c15aa0@@QAEXXZ)
@@ -7,7 +9,7 @@
 // pointer (esi is popped before the branch since `this` is no longer needed). The manifest label
 // is propagated; the class is named by address.
 #include "libpk/PKCProtectionInstance.h"
-extern PKCCriticalSection g_lock_0143bb14;        // 0x0143BB14
+extern PKCCriticalSection g_soundSystemLock;        // 0x0143BB14
 
 
 struct CTarget_00c15aa0 {
@@ -22,7 +24,7 @@ struct CTarget_00c08a80 {
 
 void CTarget_00c08a80::Update()
 {
-    PKCProtectionInstance lock(&g_lock_0143bb14);
+    PKCProtectionInstance lock(&g_soundSystemLock);
     if (m_pTarget)
         m_pTarget->Update();
 }

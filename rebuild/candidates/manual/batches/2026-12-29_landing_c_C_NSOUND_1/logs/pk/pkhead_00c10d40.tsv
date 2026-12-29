@@ -1,0 +1,3 @@
+# leaf ?SetOutputConfig@CSoundEventManager@@UAEHW4EOutputConfigs@CEngine@LHA@@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	static	8	-	n	n	$L1741
+NOADDR	NOADDR	-	-	static	10	-	y	y	__ehhandler$?SetOutputConfig@CSoundEventManager@@UAEHW4EOutputConfigs@CEngine@LHA@@@Z

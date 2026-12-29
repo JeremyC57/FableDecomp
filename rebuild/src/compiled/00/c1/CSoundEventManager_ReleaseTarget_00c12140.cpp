@@ -33,11 +33,11 @@ struct CPhysicalPlayer;
 #include "libpk/CCustomDriver.h"
 #include "libpk/CStreamBuffer.h"
 #include "libpk/CStreamSoundBank.h"
-extern PKCCriticalSection g_lock_0143bb14;        // 0x0143BB14
+extern PKCCriticalSection g_soundSystemLock;        // 0x0143BB14
 
 void CSoundEventManager::ReleaseBank(CStreamSoundBank* bank)
 {
-    PKCProtectionInstance lock(&g_lock_0143bb14);
+    PKCProtectionInstance lock(&g_soundSystemLock);
     for (unsigned long i = 0; i < m_events.Events.m_count; ++i) {
         CSoundEvent* event = m_events.Events.Get(i);
         if (event->IsActive() && event->Field18 && ((CSample*)event->Field18)->m_pHost == (CStreamSoundBank*)bank)

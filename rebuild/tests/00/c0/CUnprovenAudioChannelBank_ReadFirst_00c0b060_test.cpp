@@ -5,11 +5,11 @@
 #define FABLE_RETAIL_AUDIOPARAMBLOCK_GAIN_READERS
 #include "libpk/CAudioParamBlock.h"
 #include "libpk/PKCProtectionInstance.h"
-extern PKCCriticalSection g_settingsLock;          // 0x0143BB14
+extern PKCCriticalSection g_soundSystemLock;          // 0x0143BB14
 
 float CAudioParamBlock::GetGainValue(unsigned long index)
 {
-    PKCProtectionInstance lock(&g_settingsLock);
+    PKCProtectionInstance lock(&g_soundSystemLock);
     if (index >= 16)
         return 0.0f;
     CRampedParam& gain = m_gains[index];
@@ -29,19 +29,19 @@ static void check(int ok, const char* what) { if (!ok) { ++g_fail; printf("FAIL 
 static int g_sectionsBuilt;
 PKCCriticalSection::PKCCriticalSection() { memset(m_section, 0, sizeof(m_section)); ++g_sectionsBuilt; }
 PKCCriticalSection::~PKCCriticalSection() {}
-PKCCriticalSection g_settingsLock;
+PKCCriticalSection g_soundSystemLock;
 static int g_events[8], g_nevents, g_held;
 static CAudioParamBlock* g_block; static unsigned long g_poke = 99; static float g_pokeValue;
 PKCProtectionInstance::PKCProtectionInstance(PKCCriticalSection* section) : m_pSection(section), m_tick(0x1234)
 {
-    check(section == &g_settingsLock, "guard is handed the global lock");
+    check(section == &g_soundSystemLock, "guard is handed the global lock");
     check(!g_held, "guard not re-entered");
     g_held = 1; if (g_nevents < 8) g_events[g_nevents++] = 1;
     if (g_poke < 16) g_block->m_gains[g_poke].m_value = g_pokeValue;   // a write made under the lock must be the one read
 }
 PKCProtectionInstance::~PKCProtectionInstance()
 {
-    check(g_held && m_pSection == &g_settingsLock && m_tick == 0x1234, "guard released once, intact");
+    check(g_held && m_pSection == &g_soundSystemLock && m_tick == 0x1234, "guard released once, intact");
     g_held = 0; if (g_nevents < 8) g_events[g_nevents++] = 2;
 }
 void CAudioParamBlock::SetSlot(unsigned long, void*, void*) { check(0, "slot 0 not called"); }

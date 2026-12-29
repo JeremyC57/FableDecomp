@@ -1,0 +1,3 @@
+# leaf ?SetGlobalPitch@CSoundPlayer@@UAEXM@Z  source_a=yes  
+NOADDR	NOADDR	-	-	static	8	-	n	n	$L334
+NOADDR	NOADDR	-	-	static	10	-	y	y	__ehhandler$?SetGlobalPitch@CSoundPlayer@@UAEXM@Z

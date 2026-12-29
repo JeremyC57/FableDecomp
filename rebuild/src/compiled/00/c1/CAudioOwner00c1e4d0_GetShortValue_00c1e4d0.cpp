@@ -10,10 +10,10 @@
 #define FABLE_RETAIL_SAMPLE_PLAYBACK_PASS33
 #include "libpk/PKCProtectionInstance.h"
 #include "libpk/CCustomDriver.h"
-extern PKCCriticalSection g_lock_0143bb14;        // 0x0143BB14
+extern PKCCriticalSection g_soundSystemLock;        // 0x0143BB14
 
 int CDriver::GetNumChannels()
 {
-    PKCProtectionInstance lock(&g_lock_0143bb14);
+    PKCProtectionInstance lock(&g_soundSystemLock);
     return m_pSample->m_format.m_channels;
 }

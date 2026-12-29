@@ -6,7 +6,7 @@ static std::string g_logged;
 static int g_traces = 0;
 typedef void (*PFNLOGSINK)(const char* text);
 static void LogSink(const char* text) { g_logged += text; }
-PFNLOGSINK g_pfnLogSink = 0;
+PFNLOGSINK g_pfnAssertHook = 0;
 struct CString {
     std::string m_text;
     CString* Append(const char* text) { m_text += text; return this; }
@@ -26,8 +26,8 @@ PKSerialiseCWriter* PKSerialiseCParser::ValidateWriter()
         {
             CString line;
             line.Append(".\\PKSerialiseCParser.cpp")->Append("(")->AppendNumber(17)->Append(") : ")->Append("Null writer")->Append("\n");
-            if (g_pfnLogSink)
-                g_pfnLogSink(line.m_text.c_str());
+            if (g_pfnAssertHook)
+                g_pfnAssertHook(line.m_text.c_str());
         }
         CDebugBreak();
     }
@@ -41,7 +41,7 @@ int main()
     if (p.ValidateWriter() != &w || g_traces != 0) { std::printf("00c31a70_TEST FAIL\n"); return 1; }
     p.m_pWriter = 0;
     if (p.ValidateWriter() != 0 || g_traces != 1 || !g_logged.empty()) { std::printf("00c31a70_TEST FAIL\n"); return 1; }
-    g_pfnLogSink = LogSink;
+    g_pfnAssertHook = LogSink;
     if (p.ValidateWriter() != 0 || g_traces != 2 || g_logged != ".\\PKSerialiseCParser.cpp(17) : Null writer\n")
         { std::printf("00c31a70_TEST FAIL\n"); return 1; }
     std::printf("00c31a70_TEST PASS\n");

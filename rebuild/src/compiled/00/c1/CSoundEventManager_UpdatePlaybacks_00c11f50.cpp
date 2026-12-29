@@ -22,11 +22,11 @@
 #include "libpk/CSoundEventManager.h"
 #include "libpk/CSoundEventGroup.h"
 #include "libpk/CCodaPlayback.h"
-extern PKCCriticalSection g_lock_0143bb14;        // 0x0143BB14
+extern PKCCriticalSection g_soundSystemLock;        // 0x0143BB14
 
 void CSoundEventManager::UpdatePlaybacks()
 {
-    PKCProtectionInstance lock(&g_lock_0143bb14);
+    PKCProtectionInstance lock(&g_soundSystemLock);
     for (unsigned long i = 0; i < m_events.Playbacks.m_count; ++i) {
         CCodaPlayback* slot = m_events.Playbacks.Get(i);
         if (slot->PEvent) {

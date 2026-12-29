@@ -22,7 +22,7 @@
 //   the zero index is the state word and the first count test is a memory compare after the refresh call.
 // Label correction: the catalog's `Inventory_DebugLogState` is propagated.
 #include "libpk/PKCProtectionInstance.h"
-extern PKCCriticalSection g_lock_0143bb14;  // 0x0143BB14: the module's critical section
+extern PKCCriticalSection g_soundSystemLock;  // 0x0143BB14: the module's critical section
 extern char* _afxPchNil;            // 0x0139C900
 
 
@@ -58,7 +58,7 @@ struct CSoundEventManager {
 
 void CSoundEventManager::TraceEvents()
 {
-    PKCProtectionInstance lock(&g_lock_0143bb14);
+    PKCProtectionInstance lock(&g_soundSystemLock);
     UpdateItems();
     for (unsigned long i = 0; i < GetNumEvents(); ++i) {
         CSoundEvent* event = GetEvent(i);

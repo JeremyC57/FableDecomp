@@ -16,7 +16,7 @@ struct CString {
 };
 struct CDebugBreak { CDebugBreak() { ++g_breaks; } };
 static void Report(const char* t) { ++g_reports; std::strcpy(g_last, t); }
-static void (*g_pfnErrorReport)(const char*) = Report;
+static void (*g_pfnAssertHook)(const char*) = Report;
 
 class C16BitSamplePtr {
 public:
@@ -26,12 +26,12 @@ public:
     {
         if (m_pSamples == 0) {
             { CString s(""); s << ".\\C16BitSamplePtr.cpp" << "(" << 8L << ") : " << "Null buffer" << "\n";
-              if (g_pfnErrorReport) g_pfnErrorReport(s.m_pBuffer); }
+              if (g_pfnAssertHook) g_pfnAssertHook(s.m_pBuffer); }
             CDebugBreak();
         }
         if (m_channels == 0) {
             { CString s(""); s << ".\\C16BitSamplePtr.cpp" << "(" << 9L << ") : " << "Expecting at least 1 channel!" << "\n";
-              if (g_pfnErrorReport) g_pfnErrorReport(s.m_pBuffer); }
+              if (g_pfnAssertHook) g_pfnAssertHook(s.m_pBuffer); }
             CDebugBreak();
         }
     }

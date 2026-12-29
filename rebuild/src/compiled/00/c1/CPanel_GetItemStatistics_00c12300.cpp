@@ -16,10 +16,9 @@
 //   edi-index / late-ebx colouring.
 // Shape: the zero register edi doubles as the loop index; the five counters are cleared in retail order (+0xc, +0x10,
 //   +4, +8, +0); all callee-saved registers are busy, so the array address is re-formed (`lea ecx,[ebp+5Ch]`) per pass.
-struct CGlobalLockTarget;
-extern CGlobalLockTarget g_lock_0143bb14;       // 0x0143BB14
-
 #include "libpk/PKCProtectionInstance.h"
+
+extern PKCCriticalSection g_soundSystemLock;       // 0x0143BB14
 
 struct CPanelItemStats {                        // 0x18 bytes
     long m_count0;                              // +0x00
@@ -51,7 +50,7 @@ struct CPanel {
 };
 void CPanel::GetItemStatistics(CPanelItemStats* stats)
 {
-    PKCProtectionInstance lock((PKCCriticalSection*)&g_lock_0143bb14);
+    PKCProtectionInstance lock(&g_soundSystemLock);
     stats->m_count3 = 0;
     stats->m_count4 = 0;
     stats->m_count1 = 0;

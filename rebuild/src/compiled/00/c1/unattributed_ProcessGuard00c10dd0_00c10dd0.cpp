@@ -15,7 +15,7 @@
 #include "libpk/CSoundEventManager.h"
 #include "fable_compiler.h"
 #include "libpk/PKCProtectionInstance.h"
-extern PKCCriticalSection g_lock_0143bb14;        // 0x0143BB14
+extern PKCCriticalSection g_soundSystemLock;        // 0x0143BB14
 
 
 void __stdcall Helper_00c1bd80(void* argument);   // 0x00C1BD80
@@ -32,7 +32,7 @@ struct COwner_00c10dd0 {
 
 int CSoundEventManager::SetRolloffCurve(float curve)
 {
-    PKCProtectionInstance lock(&g_lock_0143bb14);
+    PKCProtectionInstance lock(&g_soundSystemLock);
     Helper_00c1bd80(*reinterpret_cast<void**>(&curve));   // the landed callee view takes the same stack word
     Member7c8 |= 6;
     reinterpret_cast<COwner_00c10dd0*>(Owner)->PokeListener();

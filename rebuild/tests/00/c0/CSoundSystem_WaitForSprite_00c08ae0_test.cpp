@@ -6,7 +6,7 @@ static unsigned long g_lastSleep = 0;
 static void TestSleep(unsigned long ms) { ++g_sleeps; g_lastSleep = ms; if (g_lockDepth != 0) g_badPoll = 1; }   // Sleep stand-in
 
 struct CGlobalLockTarget { int m_unused; };
-static CGlobalLockTarget g_lock_0143bb14;
+static CGlobalLockTarget g_soundSystemLock;
 
 struct CScopedLock {
     CGlobalLockTarget* m_pTarget;
@@ -31,7 +31,7 @@ void CSoundSystem::WaitForSprite()
     do {
         done = true;
         {
-            CScopedLock lock(&g_lock_0143bb14);
+            CScopedLock lock(&g_soundSystemLock);
             if (m_pSprite && !m_pSprite->IsFinished())
                 done = false;
         }

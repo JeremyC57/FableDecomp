@@ -7,7 +7,7 @@
 static char g_steps[32], g_line[256]; static int g_sinks, g_breaks; static unsigned long g_count; static char g_empty[1]; char* _afxPchNil = g_empty; static const void* g_section;
 static void Step(char c) { size_t n = std::strlen(g_steps); g_steps[n] = c; g_steps[n + 1] = 0; }
 static void __fastcall Sink(const char* text) { ++g_sinks; if (text != g_line) g_sinks += 100; Step('s'); }
-PFNLOGSINK_00c48860 g_pfnLogSink_0143bb2c = Sink;
+PFNLOGSINK_00c48860 g_pfnAssertHook = Sink;
 CString::~CString() { Step('d'); }
 CString& __fastcall CString::operator<<(const char* text) { if (m_pchData == _afxPchNil) { g_line[0] = 0; m_pchData = g_line; } std::strcat(g_line, text); return *this; }
 CString& __fastcall CString::operator<<(long value) { char number[16]; std::sprintf(number, "%ld", value); return *this << number; }
@@ -28,7 +28,7 @@ int main()
     g_count = 0; g_steps[0] = 0; { CMessage_00c48860 m = box->Take(); CHECK(m.m_p == reinterpret_cast<void*>(0x1230)); }
     CHECK(std::strcmp(g_steps, "w(csdbp)") == 0 && g_sinks == 1 && g_breaks == 1);
     CHECK(std::strcmp(g_line, "d:\\dev\\audio\\ver_fable_1.5_b\\libpk\\PKCMailbox.h(63) : the queue is out of step with the mailbox handler\n") == 0);
-    g_pfnLogSink_0143bb2c = 0; { CMessage_00c48860 m = box->Take(); } CHECK(g_sinks == 1 && g_breaks == 2);
+    g_pfnAssertHook = 0; { CMessage_00c48860 m = box->Take(); } CHECK(g_sinks == 1 && g_breaks == 2);
     std::printf("00c48860_TEST PASS\n");
     return 0;
 }

@@ -7,7 +7,7 @@
 //   in the CSoundEventManager method range 0x00C10C90..0x00C13470 (vtable 0x012B2748). The manifest label
 //   "CTCHero_HandleCombatActions" is propagated and wrong. `voice` is the landed 0x50-byte CPKVoiceParams (its first 0x1C bytes
 //   are the CSoundPlayParameterOverride whose ApplyTo is 0x00C20580); the result is the CSoundEvent the event set hands out.
-// Callees: PKCProtectionInstance 0x00C0FFC0 / 0x00C0FFE0 over g_lock_0143bb14; CSoundPlayParameters() 0x00C1BD10, Initialise
+// Callees: PKCProtectionInstance 0x00C0FFC0 / 0x00C0FFE0 over g_soundSystemLock; CSoundPlayParameters() 0x00C1BD10, Initialise
 //   0x00C1BC90, the getters 0x00C1B9C0..0x00C1BB00 (hand595's spellings; GetStreamed 0x00C1BAE0 = bit 1 of +2, SetStreamed's
 //   mirror) and SetPriority 0x00C1BBC0; CSoundPlayParameterOverride::ApplyTo 0x00C20580; CSoundEventManager::CheckExisting
 //   0x00C11230 (finds a live event of the same sample/driver/group/emitter through the +0x1F4 map: stops it when inaudible,
@@ -29,14 +29,14 @@ extern "C" __declspec(dllimport) int __cdecl rand(void);
 #define FABLE_RETAIL_C3DVECTOR
 #include "libpk/CPKVoiceParams.h"
 #include "libpk/PKCProtectionInstance.h"
-extern PKCCriticalSection g_lock_0143bb14;
+extern PKCCriticalSection g_soundSystemLock;
 
 #include "libpk/CSoundEventManager.h"
 
 CSoundEvent* CSoundEventManager::StartEvent(CSample* sample, const CSoundPlayParameters* source, long flags, CDriver* driver,
                                             const CPKVoiceParams* voice, long* eventId)
 {
-    PKCProtectionInstance lock(&g_lock_0143bb14);
+    PKCProtectionInstance lock(&g_soundSystemLock);
     CSoundPlayParameters params;
     if (source)
         params = *source;

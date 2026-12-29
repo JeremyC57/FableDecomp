@@ -9,11 +9,11 @@
 #define FABLE_RETAIL_LHA_CMUSICPLAYOPTIONS
 #include "libpk/CSoundPlayer.h"
 #include "libpk/CInstanceManager.h"
-extern PKCCriticalSection g_lock_0143bb14;                  // 0x0143BB14
+extern PKCCriticalSection g_soundSystemLock;                  // 0x0143BB14
 
 void CSoundPlayer::Play(const unsigned short* fileName, const LHA::CMusicPlayOptions& options)
 {
-    PKCProtectionInstance lock(&g_lock_0143bb14);
+    PKCProtectionInstance lock(&g_soundSystemLock);
     SThemeRequest request;
     request.FadeIn = (float)options.FadeIn;
     request.FileName = fileName;

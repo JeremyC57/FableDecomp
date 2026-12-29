@@ -6,11 +6,11 @@
 // Naming (kit C_PKTABLES_4, 2026-12-25): the self was ?Resolve@CClothingSuitMap_00c19c10@@QAEJPAX0@Z.
 #include "libpk/PKCEventTriggers.h"
 #include "libpk/PKCProtectionInstance.h"
-extern PKCCriticalSection g_lock_0143bb14;        // 0x0143BB14
+extern PKCCriticalSection g_soundSystemLock;        // 0x0143BB14
 
 int PKCEventTriggers::GetVariationCount(const LHA::CET& event, unsigned int subEvent)
 {
-    PKCProtectionInstance lock(&g_lock_0143bb14);
+    PKCProtectionInstance lock(&g_soundSystemLock);
     CNamedEntry* entry = Find(event);
     if (!entry)
         return -1;

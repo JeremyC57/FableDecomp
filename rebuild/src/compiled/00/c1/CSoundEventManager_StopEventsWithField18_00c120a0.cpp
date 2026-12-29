@@ -24,11 +24,11 @@
 #include "libpk/PKCProtectionInstance.h"
 #include "libpk/CSoundEventManager.h"
 #include "libpk/CSoundEventGroup.h"
-extern PKCCriticalSection g_lock_0143bb14;        // 0x0143BB14
+extern PKCCriticalSection g_soundSystemLock;        // 0x0143BB14
 
 void CSoundEventManager::StopEventsWithField18(void* key)
 {
-    PKCProtectionInstance lock(&g_lock_0143bb14);
+    PKCProtectionInstance lock(&g_soundSystemLock);
     for (unsigned long i = 0; i < m_events.Events.m_count; ++i) {
         CSoundEvent* event = m_events.Events.Get(i);
         if (event->IsActive() && event->Field18 == key)

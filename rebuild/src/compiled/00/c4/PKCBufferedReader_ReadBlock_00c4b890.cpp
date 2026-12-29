@@ -8,12 +8,12 @@
 // Callees: CString operator<< (const char*) 0x00C0DEC0 / (double) 0x00C0DED0 / (long) 0x00C0DF00 / (unsigned long) 0x00C0DF10,
 //   ~CString 0x00C0BA40 (the landed libpk spellings); the block copier 0x00C4B640 (descriptive CopyOutOfBuffers: copies from
 //   the resident blocks into the caller's buffer and returns the bytes copied; its messages "Error: alignment out" /
-//   "Error: Expecting to be processing SOME bytes!"); _afxPchNil / g_pfnLogSink_0143bb2c (held spellings, D4).
+//   "Error: Expecting to be processing SOME bytes!"); _afxPchNil / g_pfnAssertHook (held spellings, D4).
 // Layout: the landed Seek 0x00C4AA40 model; +0x14 is the buffer block count the constructor sets (look-behind + look-ahead).
 // Shape: the ratio is a float division (`fadd dword [2^32]` unsigned fix-ups, 0x0122DCB4) passed to operator<<(double).
 extern char* _afxPchNil;            // 0x0139C900
 typedef void (__fastcall* PFNLOGSINK_00c4aa40)(const char* text);
-extern PFNLOGSINK_00c4aa40 g_pfnLogSink_0143bb2c;   // 0x0143BB2C
+extern PFNLOGSINK_00c4aa40 g_pfnAssertHook;   // 0x0143BB2C
 
 class CString { public:
     char* m_pchData;
@@ -52,16 +52,16 @@ bool PKCBufferedReader::ReadBlock(void* buffer, unsigned long size)
         CString line;
         line << ".\\PKCBufferedReader.cpp" << "(" << 348L << ") : " << "Warning: requesting a read which is "
              << (float)size / (float)capacity << " times the size of the internal buffers!!!" << "\n";
-        if (g_pfnLogSink_0143bb2c)
-            g_pfnLogSink_0143bb2c(line.m_pchData);
+        if (g_pfnAssertHook)
+            g_pfnAssertHook(line.m_pchData);
     }
     unsigned long position = m_firstBlock * m_blockSize + m_position;
     if (position + size > m_size) {
         CString line;
         line << ".\\PKCBufferedReader.cpp" << "(" << 355L << ") : " << "Warning: Attempt to read past the end of the file (requesting "
              << size << " bytes, at offset " << position << ", file length is " << m_size << ")" << "\n";
-        if (g_pfnLogSink_0143bb2c)
-            g_pfnLogSink_0143bb2c(line.m_pchData);
+        if (g_pfnAssertHook)
+            g_pfnAssertHook(line.m_pchData);
         return false;
     }
     do {

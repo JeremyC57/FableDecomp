@@ -20,7 +20,7 @@ struct CString {
     CString& operator<<(const void*) { std::strcat(buf, "<name>"); return *this; }
 };
 static void Report(const char* m) { ++g_traces; std::strcpy(g_last, m); }
-static void (*g_pfnErrorReport)(const char*) = Report;
+static void (*g_pfnAssertHook)(const char*) = Report;
 struct Lock { Lock() { ++g_locked; ++g_lockCalls; } ~Lock() { --g_locked; } };
 struct SOpenFile { long m_refCount; void* m_hFile; };
 struct Map {
@@ -35,13 +35,13 @@ struct Manager {
         Lock lock;
         if (GetFileAttributesW(fileName) == (unsigned long)-1) {
             CString s; s << ".\\PKCDefaultFileManager.cpp" << "(" << 101L << ") : " << "GetFileAttributes for file '" << (const void*)fileName << "' failed: " << (unsigned int)GetLastError() << "\n";
-            if (g_pfnErrorReport) g_pfnErrorReport(s.buf);
+            if (g_pfnAssertHook) g_pfnAssertHook(s.buf);
             return false;
         }
         void* handle = CreateFileW(fileName, 0x80000000UL, 3, 0, 4, 0, 0);
         if (handle == (void*)-1) {
             CString s; s << ".\\PKCDefaultFileManager.cpp" << "(" << 116L << ") : " << "CreateFile '" << (const void*)fileName << "' failed: " << (unsigned int)GetLastError() << "\n";
-            if (g_pfnErrorReport) g_pfnErrorReport(s.buf);
+            if (g_pfnAssertHook) g_pfnAssertHook(s.buf);
             return false;
         }
         SOpenFile* file = new SOpenFile;

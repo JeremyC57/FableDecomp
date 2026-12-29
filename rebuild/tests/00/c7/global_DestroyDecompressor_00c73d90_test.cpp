@@ -20,15 +20,15 @@ struct CDebugBreak {                        // empty class whose constructor bre
 };
 
 extern char* g_pDebugBuffer;                // 0x0139C900 (the nil string's buffer)
-extern void (__fastcall* g_pfnErrorReport)(const char* text);   // 0x0143BB2C
+extern void (__fastcall* g_pfnAssertHook)(const char* text);   // 0x0143BB2C
 
 #define PK_REPORT_ERROR(line, text)                                                                 \
     {                                                                                               \
         {                                                                                           \
             CString s(g_pDebugBuffer);                                                         \
             s << ".\\CDecompressorInterface.cpp" << "(" << (long)(line) << ") : " << text << "\n";  \
-            if (g_pfnErrorReport)                                                                   \
-                g_pfnErrorReport(s.m_pBuffer);                                                      \
+            if (g_pfnAssertHook)                                                                   \
+                g_pfnAssertHook(s.m_pBuffer);                                                      \
         }                                                                                           \
         CDebugBreak();                                                                              \
     }
@@ -51,7 +51,7 @@ static char g_text[256];
 char* g_pDebugBuffer = g_text;
 static char g_reported[256]; static int g_reports = 0, g_breaks = 0, g_streams = 0;
 static void __fastcall Report(const char* text) { std::strcpy(g_reported, text); ++g_reports; }
-void (__fastcall* g_pfnErrorReport)(const char* text) = Report;
+void (__fastcall* g_pfnAssertHook)(const char* text) = Report;
 CString& __fastcall CString::operator<<(const char* text) { std::strcat(m_pBuffer, text); return *this; }
 CString& __fastcall CString::operator<<(long value) { std::sprintf(m_pBuffer + std::strlen(m_pBuffer), "%ld", value); return *this; }
 CString::~CString() { ++g_streams; m_pBuffer[0] = 0; }
@@ -69,7 +69,7 @@ int main()
     DestroyDecompressor(0);
     if (g_destroyed != 1 || g_reports != 1 || g_breaks != 1 || g_streams != 1) return fail();
     if (std::strcmp(g_reported, ".\\CDecompressorInterface.cpp(58) : Null decompressor\n") != 0) return fail();
-    g_pfnErrorReport = 0;                                     // no hook installed: still breaks
+    g_pfnAssertHook = 0;                                     // no hook installed: still breaks
     DestroyDecompressor(0);
     if (g_reports != 1 || g_breaks != 2) return fail();
     std::printf("00c73d90_TEST PASS\n");

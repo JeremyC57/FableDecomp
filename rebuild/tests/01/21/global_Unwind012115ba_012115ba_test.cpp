@@ -5,9 +5,9 @@
 #define CHECK(x) if (!(x)) { std::printf("012115ba_TEST FAIL: %s\n", #x); return 1; }
 PKCCriticalSection::PKCCriticalSection() { }
 PKCCriticalSection::~PKCCriticalSection() { }
-PKCCriticalSection g_lock_0143bb14;
+PKCCriticalSection g_soundSystemLock;
 static int held, locks, calls, wrong; static CFader* fader; static double room[sizeof(CSoundEventManager) / 8 + 1]; static LHA::CReverbParameters in;
-PKCProtectionInstance::PKCProtectionInstance(PKCCriticalSection* s) { ++held; ++locks; if (s != &g_lock_0143bb14) ++wrong; }
+PKCProtectionInstance::PKCProtectionInstance(PKCCriticalSection* s) { ++held; ++locks; if (s != &g_soundSystemLock) ++wrong; }
 PKCProtectionInstance::~PKCProtectionInstance() { --held; }
 void CFader::FadeOut()
 {

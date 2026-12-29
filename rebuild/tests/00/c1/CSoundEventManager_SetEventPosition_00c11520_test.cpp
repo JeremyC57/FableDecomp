@@ -23,10 +23,10 @@
 #include "libpk/CSoundEventGroup.h"
 #include "libpk/CSoundPosition.h"
 #include "libpk/PKCProtectionInstance.h"
-extern PKCCriticalSection g_lock_0143bb14;
+extern PKCCriticalSection g_soundSystemLock;
 void CSoundEventManager::SetEventPosition(long key,const C3DVector& position)
 {
- PKCProtectionInstance lock(&g_lock_0143bb14);
+ PKCProtectionInstance lock(&g_soundSystemLock);
  CSoundEvent* const& event=m_events.FindInChildThenSelf(key);
  if(event){
   CSoundPosition data;
@@ -37,7 +37,7 @@ void CSoundEventManager::SetEventPosition(long key,const C3DVector& position)
 }
 
 #undef private
-PKCCriticalSection g_lock_0143bb14;
+PKCCriticalSection g_soundSystemLock;
 PKCCriticalSection::PKCCriticalSection(){}PKCCriticalSection::~PKCCriticalSection(){}
 static CSoundEventManager* Manager;
 static CSoundEvent* Selected;
@@ -51,8 +51,8 @@ static void Step(int n){Trace[Used++]=n;
  if(ThrowAt==n)throw n;
 #endif
 }
-PKCProtectionInstance::PKCProtectionInstance(PKCCriticalSection*p):m_pSection(p),m_tick(123){assert(p==&g_lock_0143bb14);Step(1);}
-PKCProtectionInstance::~PKCProtectionInstance(){assert(m_pSection==&g_lock_0143bb14&&m_tick==123);++Released;Step(6);}
+PKCProtectionInstance::PKCProtectionInstance(PKCCriticalSection*p):m_pSection(p),m_tick(123){assert(p==&g_soundSystemLock);Step(1);}
+PKCProtectionInstance::~PKCProtectionInstance(){assert(m_pSection==&g_soundSystemLock&&m_tick==123);++Released;Step(6);}
 CSoundEvent* CSoundEventSet::FindInChildThenSelf(long key){assert(this==&Manager->m_events&&key==ExpectedKey);Step(2);return Selected;}
 CSoundPosition::CSoundPosition(){Position.X=Position.Y=Position.Z=0;Relative=false;Packet=this;Step(3);}
 bool CSoundEvent::GetPositionFlag(CSoundEventManager*p){assert(this==Selected&&p==Manager);Step(4);if(Mutate){PositionInput->X+=4;PositionInput->Y+=8;PositionInput->Z+=16;}return Relative;}

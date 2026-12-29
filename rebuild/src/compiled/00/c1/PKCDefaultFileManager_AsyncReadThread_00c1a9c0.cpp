@@ -32,7 +32,7 @@ class CString { public:
     ~CString();                                         // 0x00C0BA40
 };
 extern char* _afxPchNil;                               // 0x0139C900
-extern void (__fastcall* g_pfnErrorReport)(const char*);   // 0x0143BB2C
+extern void (__fastcall* g_pfnAssertHook)(const char*);   // 0x0143BB2C
 
 class PKCReadCallback { public:                 // the request's completion object
     virtual void OnReadComplete(bool success, void* context);   // slot 0
@@ -82,8 +82,8 @@ void PKCDefaultFileManager::AsyncReadThread()
                 {
                     CString s(_afxPchNil);
                     s << ".\\PKCDefaultFileManager.cpp" << "(" << 40L << ") : " << "win32 error" << "\n";
-                    if (g_pfnErrorReport)
-                        g_pfnErrorReport(s.m_pBuffer);
+                    if (g_pfnAssertHook)
+                        g_pfnAssertHook(s.m_pBuffer);
                 }
                 success = false;
             } else if (read != request.m_size) {
@@ -91,8 +91,8 @@ void PKCDefaultFileManager::AsyncReadThread()
                     CString s(_afxPchNil);
                     s << ".\\PKCDefaultFileManager.cpp" << "(" << 45L << ") : " << "asked for " << request.m_size
                       << "bytes, only read " << read << " bytes" << "\n";
-                    if (g_pfnErrorReport)
-                        g_pfnErrorReport(s.m_pBuffer);
+                    if (g_pfnAssertHook)
+                        g_pfnAssertHook(s.m_pBuffer);
                 }
                 success = false;
             }

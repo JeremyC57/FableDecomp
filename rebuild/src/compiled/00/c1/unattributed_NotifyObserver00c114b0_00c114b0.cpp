@@ -14,7 +14,7 @@
 #define FABLE_RETAIL_CSOUNDEVENTMANAGER_LHA_ENGINE
 #include "libpk/CSoundEventManager.h"
 #include "libpk/PKCProtectionInstance.h"
-extern PKCCriticalSection g_lock_0143bb14;        // 0x0143BB14
+extern PKCCriticalSection g_soundSystemLock;        // 0x0143BB14
 
 
 struct CInventory_00c114b0;
@@ -36,7 +36,7 @@ struct CInventory_00c114b0 {
 void CSoundEventManager::EventRelease(unsigned int handle)
 {
     CInventory_00c114b0* self = reinterpret_cast<CInventory_00c114b0*>(this);   // the landed layout view of this row
-    PKCProtectionInstance lock(&g_lock_0143bb14);
+    PKCProtectionInstance lock(&g_soundSystemLock);
     CObserver_00c114b0* observer = self->m_observable.Find((void*)handle);
     if (observer)
         observer->Notify(self);

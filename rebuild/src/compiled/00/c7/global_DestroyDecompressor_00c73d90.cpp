@@ -1,5 +1,5 @@
 // DestroyDecompressor(CDecompressor* decompressor) -- delete a stream decompressor made by the CDecompressorInterface factory, reporting "Null decompressor" (file .\CDecompressorInterface.cpp line 58) instead when handed a null pointer
-// Leaf: ?DestroyDecompressor@@
+// Leaf: ?DestroyDecompressor@@YIXPAVCDecompressor@@@Z
 // Flags: /EHsc
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x00C73D90, length 196 bytes (+ int3 padding), __fastcall (decompressor in
 //   ecx), plain `ret`.
@@ -25,7 +25,7 @@ struct CDebugBreak {                        // empty class whose constructor bre
 };
 
 extern char* _afxPchNil;                // 0x0139C900 (the nil string's buffer)
-extern void (__fastcall* g_pfnErrorReport)(const char* text);   // 0x0143BB2C
+extern void (__fastcall* g_pfnAssertHook)(const char* text);   // 0x0143BB2C
 
 // libpk's error report: "<file>(<line>) : <text>\n" to the installed report hook, then a debugger break.
 #define PK_REPORT_ERROR(line, text)                                                                 \
@@ -33,8 +33,8 @@ extern void (__fastcall* g_pfnErrorReport)(const char* text);   // 0x0143BB2C
         {                                                                                           \
             CString s(_afxPchNil);                                                         \
             s << ".\\CDecompressorInterface.cpp" << "(" << (long)(line) << ") : " << text << "\n";  \
-            if (g_pfnErrorReport)                                                                   \
-                g_pfnErrorReport(s.m_pBuffer);                                                      \
+            if (g_pfnAssertHook)                                                                   \
+                g_pfnAssertHook(s.m_pBuffer);                                                      \
         }                                                                                           \
         CDebugBreak();                                                                              \
     }

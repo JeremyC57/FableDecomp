@@ -3,10 +3,10 @@
 // Descriptive: libpk sound system. Slot and lifetime evidence in 00C16580.
 #define FABLE_RETAIL_SOUND_SYSTEM_OWNER_PASS33
 #include "libpk/CSoundSystem.h"
-extern PKCCriticalSection g_lock_0143bb14;
+extern PKCCriticalSection g_soundSystemLock;
 
 void CSoundSystem::Process()
 {
-    PKCProtectionInstance lock(&g_lock_0143bb14);
+    PKCProtectionInstance lock(&g_soundSystemLock);
     if (!LimitB) Update();
 }

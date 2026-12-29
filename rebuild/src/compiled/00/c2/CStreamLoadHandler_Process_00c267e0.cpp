@@ -19,7 +19,7 @@
 //   Release 0x00C26390, ~CStreamBuffer 0x00C26400, operator delete 0x00BFE9BC; CSoundPlayParameters() 0x00C1BD10; the owner's
 //   StartSound 0x00C12CD0.
 #include "libpk/PKCProtectionInstance.h"
-extern PKCCriticalSection g_lock_0143bb14;                  // 0x0143BB14
+extern PKCCriticalSection g_soundSystemLock;                  // 0x0143BB14
 
 
 class PKCHandleBasedMemoryPool { public:
@@ -113,7 +113,7 @@ class CStreamLoadHandler { public:                          // vtable 0x012B4018
 
 void CStreamLoadHandler::Process(CPooledResource* request)
 {
-    PKCProtectionInstance lock(&g_lock_0143bb14);
+    PKCProtectionInstance lock(&g_soundSystemLock);
     m_pOwner->m_pool.Unlock(request->m_handle);
     if (request->m_flag != 0 && request->IsActive() && request->m_size > 0x24) {
         m_pOwner->m_pool.Lock(request->m_handle);

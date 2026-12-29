@@ -1,0 +1,6 @@
+# leaf ?ReturnBuffer@PKCBufferedReader@@QAEXPA_N@Z  source_a=yes  
+EQ	EQ	00c08880	b	pickany	11	11	n	n	??0CString@@QAE@XZ
+NOADDR	NOADDR	-	-	static	8	-	n	n	$L377
+NOADDR	NOADDR	-	-	static	8	-	n	n	$L378
+NOADDR	NOADDR	-	-	static	8	-	n	n	$L379
+NOADDR	NOADDR	-	-	static	10	-	y	y	__ehhandler$?ReturnBuffer@PKCBufferedReader@@QAEXPA_N@Z

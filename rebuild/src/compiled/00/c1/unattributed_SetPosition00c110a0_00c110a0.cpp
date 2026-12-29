@@ -14,7 +14,7 @@
 #define FABLE_RETAIL_CSOUNDEVENTMANAGER_LHA_ENGINE
 #include "libpk/CSoundEventManager.h"
 #include "libpk/PKCProtectionInstance.h"
-extern PKCCriticalSection g_lock_0143bb14;        // 0x0143BB14
+extern PKCCriticalSection g_soundSystemLock;        // 0x0143BB14
 
 
 struct C3DVector_00c110a0 {
@@ -28,7 +28,7 @@ struct CPhysicalPrimitiveMesh_00c110a0 {
 
 void CSoundEventManager::SetListenerPos(const LHA::CVector& position)
 {
-    PKCProtectionInstance lock(&g_lock_0143bb14);
+    PKCProtectionInstance lock(&g_soundSystemLock);
     C3DVector_00c110a0 local(position.X, position.Y, position.Z);
     reinterpret_cast<CPhysicalPrimitiveMesh_00c110a0*>(this)->Update(local);
 }

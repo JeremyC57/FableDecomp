@@ -7,7 +7,7 @@
 #define FABLE_RETAIL_BANK_CLASS
 #include "libpk/CSoundAtmos.h"
 #include "libpk/PKCProtectionInstance.h"
-extern PKCCriticalSection g_lock_0143bb14;        // 0x0143BB14
+extern PKCCriticalSection g_soundSystemLock;        // 0x0143BB14
 void* __cdecl operator new(unsigned int size);
 #include "libpk/CStreamSoundBank.h"                    // the bank's class (it implements LHA::CBank): FindGroup 0x00C0E950
 struct CEvent_00c2c7e0;                           // the channel, as the two rows below call it
@@ -16,7 +16,7 @@ struct CDispatcherB_00c2c7e0 { void Register(CEvent_00c2c7e0* channel); };   // 
 
 LHA::CChannel* CSoundAtmos::NewChannel(LHA::CBank& bank, unsigned int number, float gain)
 {
-    PKCProtectionInstance lock(&g_lock_0143bb14);
+    PKCProtectionInstance lock(&g_soundSystemLock);
     CStreamSoundBank* host = reinterpret_cast<CStreamSoundBank*>(&bank);
     if (!host)
         return 0;

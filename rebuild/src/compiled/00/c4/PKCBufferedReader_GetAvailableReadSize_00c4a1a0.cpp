@@ -1,5 +1,5 @@
 // PKCBufferedReader::GetAvailableReadSize(unsigned long position, long size) -- how much of a granularity-aligned read of size bytes at position fits before the end of the stream: all of it, else what is left (asserting the request is aligned, overruns by less than one granule and leaves a positive size)
-// Leaf: ?GetAvailableReadSize@PKCBufferedReader@@
+// Leaf: ?GetAvailableReadSize@PKCBufferedReader@@QAEJKJ@Z
 // Flags: /EHsc
 // Retail: Fable.exe (TLC, VC7.1) @ 0x00C4A1A0, 523 bytes (+ int3 padding), `ret 8`. Built under /EHsc (one EH state
 //   per assertion's log line: 0, 1, 2).
@@ -14,7 +14,7 @@
 //   a long, the granularity compared through a long cast.
 extern char* _afxPchNil;                         // 0x0139C900
 typedef void (__fastcall* PFNLOGSINK)(const char* text);
-extern PFNLOGSINK g_pfnLogSink_0143bb2c;                // 0x0143BB2C
+extern PFNLOGSINK g_pfnAssertHook;                // 0x0143BB2C
 
 class CString { public:                                        // MFC-style string: one word
     char* m_pchData;
@@ -33,8 +33,8 @@ struct CDebugBreak {                                         // empty debug-brea
         {                                                                                                        \
             CString line;                                                                                        \
             line << ".\\PKCBufferedReader.cpp" << "(" << line_no << ") : " << message << "\n"; \
-            if (g_pfnLogSink_0143bb2c)                                                                           \
-                g_pfnLogSink_0143bb2c(line.m_pchData);                                                           \
+            if (g_pfnAssertHook)                                                                           \
+                g_pfnAssertHook(line.m_pchData);                                                           \
         }                                                                                                        \
         CDebugBreak();                                                                                                \
     }

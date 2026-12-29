@@ -15,10 +15,10 @@
 #include "libpk/CSoundEventGroup.h"
 #include "libpk/CSoundPosition.h"
 #include "libpk/PKCProtectionInstance.h"
-extern PKCCriticalSection g_lock_0143bb14;
+extern PKCCriticalSection g_soundSystemLock;
 void CSoundEventManager::EventSet3DPos(unsigned int key,const LHA::CVector& position)
 {
- PKCProtectionInstance lock(&g_lock_0143bb14);
+ PKCProtectionInstance lock(&g_soundSystemLock);
  CSoundEvent* const& event=m_events.FindInChildThenSelf(key);
  if(event){
   CSoundPosition data;

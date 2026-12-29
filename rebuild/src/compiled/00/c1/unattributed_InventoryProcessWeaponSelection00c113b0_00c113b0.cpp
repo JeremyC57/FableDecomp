@@ -22,7 +22,7 @@
 #define FABLE_RETAIL_CSOUNDEVENTMANAGER_LHA_ENGINE
 #include "libpk/CSoundEventManager.h"
 #include "libpk/PKCProtectionInstance.h"
-extern PKCCriticalSection g_lock_0143bb14;   // 0x0143BB14
+extern PKCCriticalSection g_soundSystemLock;   // 0x0143BB14
 
 
 struct CObserver {
@@ -44,7 +44,7 @@ struct CObserved_00c113b0 {
 void CSoundEventManager::EventSetGain(unsigned int handle, float gain)
 {
     CObserved_00c113b0* self = reinterpret_cast<CObserved_00c113b0*>(this);   // the landed layout view of this row
-    PKCProtectionInstance lock(&g_lock_0143bb14);
+    PKCProtectionInstance lock(&g_soundSystemLock);
     CObserver* observer = self->m_observable.Find((void*)handle);
     if (observer)
         observer->Notify(self, *reinterpret_cast<void**>(&gain));   // event slot 2; the landed view passes the float as a stack word

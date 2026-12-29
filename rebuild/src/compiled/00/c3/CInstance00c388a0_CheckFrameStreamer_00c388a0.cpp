@@ -1,5 +1,5 @@
 // CInstance_00c388a0::CheckFrameStreamer() -- AI-library instance: log ".\CInstance.cpp(8) : Null frame streamer" when the frame streamer is missing and "(9) : ESTATE" when the state is not 2, then return the streamer's ready test (slot 1) chained into its slot-3 result
-// Leaf: CheckFrameStreamer
+// Leaf: ?CheckFrameStreamer@CInstance_00c388a0@@QAEJXZ
 // Retail 0x00C388A0, 384 bytes, EH frame (/EHsc), plain `ret`. Label: catalogued as CTCActivationReceptor::OnStateTransitionCheck
 // (propagated); the body is AI steering-library code (the ".\CInstance.cpp" assert strings 0x012B542C), called once from
 // 0x00C38F73; named by address.
@@ -14,7 +14,7 @@
 // Flags: /EHsc
 extern char* _afxPchNil;                            // 0x0139C900
 typedef void (__fastcall* PFNLOGSINK_00c388a0)(const char* text);
-extern PFNLOGSINK_00c388a0 g_pfnLogSink_0143bb2c;          // 0x0143BB2C
+extern PFNLOGSINK_00c388a0 g_pfnAssertHook;          // 0x0143BB2C
 
 class CString { public:
     char* m_pchData;
@@ -46,8 +46,8 @@ long CInstance_00c388a0::CheckFrameStreamer()
         {
             CString line;
             line << ".\\CInstance.cpp" << "(" << 8L << ") : " << "Null frame streamer" << "\n";
-            if (g_pfnLogSink_0143bb2c)
-                g_pfnLogSink_0143bb2c(line.m_pchData);
+            if (g_pfnAssertHook)
+                g_pfnAssertHook(line.m_pchData);
         }
         CDebugBreak();
     }
@@ -55,8 +55,8 @@ long CInstance_00c388a0::CheckFrameStreamer()
         {
             CString line;
             line << ".\\CInstance.cpp" << "(" << 9L << ") : " << "ESTATE" << "\n";
-            if (g_pfnLogSink_0143bb2c)
-                g_pfnLogSink_0143bb2c(line.m_pchData);
+            if (g_pfnAssertHook)
+                g_pfnAssertHook(line.m_pchData);
         }
         CDebugBreak();
     }

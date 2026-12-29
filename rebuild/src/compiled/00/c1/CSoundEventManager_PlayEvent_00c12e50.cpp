@@ -7,7 +7,7 @@
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x00C12E50, 741 bytes; table 0x012B2748 slot 14 (+0x38).
 // Names: the method and its signature are the LHA::CEngine bank overload of PlayEvent at vftable +0x38 (Ego_r LF_CLASS 0x62CC0,
 //   FableWin 0x70BEC; the receipt is Codex park50 LHA_ABI.tsv, a one-source lead on this lane: descriptive line). CSoundEventManager
-//   is the libpk descriptive class (no PDB). Callees are their landed selfs; the lock is g_settingsLock (wfm4 AUDIO choice, debt).
+//   is the libpk descriptive class (no PDB). Callees are their landed selfs; the lock is g_soundSystemLock (wfm4 AUDIO choice, debt).
 // Source: Codex park50 streamed-event candidate, ported onto the HEAD libpk models (CStreamSoundBank) under the
 //   add-only opt-in FABLE_RETAIL_CSOUNDEVENTMANAGER_PLAYEVENT (P50STREAM).
 #define FABLE_RETAIL_CSOUNDEVENTMANAGER_PLAYEVENT
@@ -21,11 +21,11 @@
 #include "libpk/CPooledResource.h"
 #include "libpk/CSoundEventGroup.h"
 #include "libpk/PKCProtectionInstance.h"
-extern PKCCriticalSection g_settingsLock;        // 0x0143BB14
+extern PKCCriticalSection g_soundSystemLock;        // 0x0143BB14
 
 int CSoundEventManager::PlayEvent(LHA::CBank& source, unsigned int position, unsigned int size, const LHA::CEventPlayOptions& settings)
 {
-    PKCProtectionInstance lock(&g_settingsLock);
+    PKCProtectionInstance lock(&g_soundSystemLock);
     CStreamSoundBank& bank = static_cast<CStreamSoundBank&>(source);
     if (bank.m_pStream == 0)
         return -1;

@@ -19,7 +19,7 @@ class CString { public:
 };
 struct CDebugBreak { CDebugBreak(); };                     // 0x00C16750
 extern char* _afxPchNil;                               // 0x0139C900
-extern void (__fastcall* g_pfnErrorReport)(const char*);   // 0x0143BB2C
+extern void (__fastcall* g_pfnAssertHook)(const char*);   // 0x0143BB2C
 
 struct CMailboxQueue_00c4bd70 {               // the reader's result mailbox (PKCMailbox shape: lock, queue +0x18, semaphore +0x1c)
     unsigned char _body[0x20];
@@ -40,8 +40,8 @@ void PKCBufferedReader::OnReadComplete(bool success, unsigned char* pRequestId)
         {
             CString s(_afxPchNil);
             s << ".\\PKCBufferedReader.cpp" << "(" << 5 << ") : " << "Error: Read failed" << "\n";
-            if (g_pfnErrorReport)
-                g_pfnErrorReport(s.m_pBuffer);
+            if (g_pfnAssertHook)
+                g_pfnAssertHook(s.m_pBuffer);
         }
         CDebugBreak();
     }

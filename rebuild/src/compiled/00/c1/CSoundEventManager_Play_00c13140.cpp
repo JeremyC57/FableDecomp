@@ -29,12 +29,12 @@
 #include "libpk/CSoundEventGroup.h"
 #include "libpk/PKCProtectionInstance.h"
 #include <string.h>
-extern PKCCriticalSection g_lock_0143bb14;
+extern PKCCriticalSection g_soundSystemLock;
 FABLE_STATIC_ASSERT(offsetof(CSoundEvent,Index)==12);
 
 long CSoundEventManager::Play(long sound,long flags,const CPKVoiceParams* params)
 {
-    PKCProtectionInstance lock(&g_lock_0143bb14);
+    PKCProtectionInstance lock(&g_soundSystemLock);
     CSoundEvent* event=StartEvent(reinterpret_cast<CDriver*>(sound),flags,params,0);
     long handle=event ? event->Index : -1;
     return handle;

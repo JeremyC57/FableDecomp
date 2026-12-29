@@ -5,11 +5,11 @@
 #define CHECK(x) if (!(x)) { std::printf("00c12880_TEST FAIL: %s\n", #x); return 1; }
 PKCCriticalSection::PKCCriticalSection() { }
 PKCCriticalSection::~PKCCriticalSection() { }
-PKCCriticalSection g_lock_0143bb14;
+PKCCriticalSection g_soundSystemLock;
 static CSoundEventManager* manager; static CSoundEvent* events; static CAudioResources* resources;
 static char steps[16]; static int n, held, wrong; static unsigned long flags;
 static void Step(char c) { steps[n++] = c; steps[n] = 0; if (held != 1) ++wrong; }
-PKCProtectionInstance::PKCProtectionInstance(PKCCriticalSection* s) { ++held; if (s != &g_lock_0143bb14) ++wrong; }
+PKCProtectionInstance::PKCProtectionInstance(PKCCriticalSection* s) { ++held; if (s != &g_soundSystemLock) ++wrong; }
 PKCProtectionInstance::~PKCProtectionInstance() { --held; }
 CSoundEvent* CSoundEventPool::Get(unsigned long i) { if (this != &manager->m_events) ++wrong; return events + i; }
 long CSoundEvent::IsActive() { return this != events + 1; }
