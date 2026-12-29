@@ -1,1 +1,4 @@
 0065fbe1	??RHasBuildingAsHomeOrWork@@QBE_NABV?$CIntelligentPointer@VCThingAICreature@@@@@Z	C_NMIX_17	tc_village.cpp 2308-2314, obj number 979 among templates: class body
+00c17740	?GetChecked@?$PKCAutoDelete@UCBankData@@@@ (exact symbol in the kit)	C_NSOUND_3	member of the class template (libpk/PKCAutoDelete.h line 32 in its trace text); unwind row 01211ea0 is proven through it, as 00c48860
+008ceb50	?SetPItemRemoved@CTCBulletTime@@QAEXV?$CIntelligentPointer@VCThing@@@@@Z	C_NIPT2_1	tc_bullet_time.hpp line 35, inline member; main asked A at 05:55
+004615fb	?Transfer@CArmourDef@@UAEXAAVCPersistContext@@@Z	C_NR402_1	tc_hit_locations_def.hpp lines 129-140 in FableWin.pdb, inline virtual member; HEAD object holds it strong; main 07:04

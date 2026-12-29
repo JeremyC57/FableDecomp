@@ -1044,3 +1044,12 @@ Owner's words: "stop kit work until all preparation is done, then do kit work so
 - 07:02 Tools: exe.py/copiesonly.py/retail.sh take the kit's own Unwind@ marks (SELF_SYMBOLS.tsv column 4), copiesonly.py checks the parent's name (from B2). Old ones in swarm/prev. Tested: 01214558/0121456a EQUAL, swapped names DIFFERS, wrong mark BAD, 16 landed unwind rows EQUAL, C_NR408_1 same exe.out. C_NR3P3_2: exe.out of 28/29 Dec restored; its lv is empty (gate stopped), exekit again after its gate.
 - 07:03 B2 C_NHEAD_3 (81) read, accepted but for IAudioStream GetLength/GetState names + m_44; answer sent.
 - 07:04 diffs C_NR402_1 CArmourDef.h, C_NCURE_14 CEngineSceneRenderStats.h accepted.
+- 07:06 pushed 6c50622092 + merge 28a18b02d6; wt_coord has A's MAY lines. Load 28 from two reader comparisons (C_NTEXT_10, C_NHEAD_5): rule equiv.lock.
+- 07:07 B2 C_NSOUND_3_headers read: 4 accepted, CSoundEventGroup.h/CSoundSystemOwner.h need switches, PKCAutoFile.h only if its 5 readers are in the kit.
+- 07:09 C_NSOUND_3 decision (a): 286 rows, no switches in three headers; nine diffs of batch 6 accepted.
+- 07:09 diffs C_NR407_5 ServeFood, C_NHEAD_5 ExplosiveForcePushed accepted.
+- 07:18 C_NTEXT_8 (116) read; open: one try of shared STLport in 24 rows, 005ec5c0. C_NMIX_11 checked, 5 comment points.
+- 07:19 C_NCURE_18: order: one unit for 005eeff2 005f4c8f 005f519f 005f3f7b (one try).
+- 07:42 C_NIPT2_1 (63) finished (read, copy research/draftread/C_NIPT2_1; 00970190 joined, C_NIPT2_3 drops it + 0096f770). C_NHARD_2 seven header diffs accepted. B2 C_NTEXT_7 (38) read: only 00862780 and 00ac3e00 local classes to try with added declarations; 0041e6d3 rest -> LATER_ROWS. Rule: a missing declaration is added behind a switch, never a reason to keep a local class. Finished here: 5 (C_STRPARSER_1 C_CPPFORM_1 C_NFAULT_1 C_NCURE_8 C_NIPT2_1). jr.py: 25 results handled. tmp1/readtexts.sh SRCDIR OUT = new lines against HEAD.
+- 07:48 B2 C_GETSUBDEF_4 = joint kit of 20 rows, prepared now over the prepared texts of the other kits, LANDS LAST (after C_NCURE_6 C_NCURE_8 C_NCURE_17 C_NENGINE_1 C_NENGINE_2 C_NHARD_17 C_NR402_1).
+- 07:50 C_NHEAD_5 (68): texts read, answered in yes/ (six points; +4 rows 0094a0e0 0094a190 0094a200 0094a2b0). jr.py: 26 results handled. CLAIMS TO WRITE at next commit: 00718390 007183e0 00730a00 009f0de0 00d0c410 0094a0e0 0094a190 0094a200 0094a2b0 (C, naming, claimed, C_NHEAD_5).
