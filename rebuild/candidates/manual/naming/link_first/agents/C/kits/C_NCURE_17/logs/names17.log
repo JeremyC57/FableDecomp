@@ -1,0 +1,27 @@
+00549b20	?GetDataFromDef@CTextSlider@NUISystem@@QAEXXZ	in	Ego_r FableWin Ego_d
+0054b4b0	?GetDataFromDef@CSlider@NUISystem@@QAEXXZ	in	Ego_r FableWin Ego_d
+00558e10	?GetDataFromDef@CDraggableInto@NUISystem@@QAEXXZ	in	Ego_r FableWin Ego_d
+0055b040	?GetDataFromDef@CClickable@NUISystem@@QAEXXZ	in	Ego_r FableWin Ego_d
+005af64e	?BuyItem@CTCInventoryTrade@@QAEXPAVCComponent@NUISystem@@J@Z	in	Ego_r FableWin Ego_d
+005b4a95	?GetCurrentTotalArmorValue@CTCInventoryClothing@@QBEJXZ	in	Ego_r FableWin Ego_d
+005b4eba	?CalculateArmorValues@CTCInventoryClothing@@ABEXAAUArgPasser@1@J@Z	in	Ego_r FableWin Ego_d
+005b5be6	?OnItemHighlighted@CTCInventoryClothing@@UAEXJ@Z	in	Ego_r FableWin Ego_d
+00601310	?ConstructQuestsScreenPC@CTCInventoryMap@@QAEPAVCComponent@NUISystem@@PAV23@@Z	in	Ego_r FableWin Ego_d
+006096e0	?ConstructLogbookListPC@CTCInventoryMap@@QAEPAVCComponent@NUISystem@@PAV23@@Z	in	Ego_r FableWin Ego_d
+0060c900	?ConstructMapList@CTCInventoryMap@@QAEPAVCComponent@NUISystem@@PAV23@_NPA_N@Z	in	Ego_r FableWin Ego_d
+0060eeb0	?ConstructPCMapList@CTCInventoryMap@@QAEPAVCComponent@NUISystem@@_NPA_N@Z	in	Ego_r FableWin Ego_d
+0061b610	?ConstructQuestList@CTCInventoryQuests@@QAEXABV?$vector@PAVCThing@@V?$allocator@PAVCThing@@@std@@@std@@PAVCList@NUISystem@@W4QuestScreenType@@1@Z	in	Ego_r FableWin Ego_d
+0061e6d0	?ConstructQuestListPC@CTCInventoryQuests@@QAEXPAVCComponent@NUISystem@@ABV?$vector@PAVCThing@@V?$allocator@PAVCThing@@@std@@@std@@PAVCList@3@W4QuestSc	in	Ego_r FableWin Ego_d
+00622a00	?OpenInventory@CTCInventoryQuests@@UAEXXZ	in	Ego_r FableWin Ego_d
+006aebf0	?IsCreatureAllowedInRegionAt@CTCRegionFollower@@QBE_NABVCThingAICreature@@ABVC3DVector@@@Z	in	Ego_r FableWin Ego_d
+00706040	?UpdateHiddenModifiers@CTCHeroAttachableAppearanceModifiers@@AAEXXZ	in	Ego_r FableWin Ego_d
+00846100	?PerformAction@CCreatureAction_WearGameObject@@UAEXXZ	in	Ego_r FableWin Ego_d
+00846410	?PerformAction@CCreatureAction_Undress@@UAEXXZ	in	Ego_r FableWin Ego_d
+00859ef0	?OnAnimationLoaded@CCombatActionBase@@MAEXXZ	in	Ego_r FableWin Ego_d
+00868e50	?GetArmourWeightsFromThing@?A0x@@YIXABVCThing@@AAV?$multimap@V?$CDefPointer@$$CBVCArmourDef@@@@MV?$CCompareDefPointer@$$CBVCArmourDef@@M@@V?$allocator	in	Ego_r FableWin Ego_d
+00869020	?SetAsModifiedByArmour@CHitParameters@@QAEXABVCThing@@AAV?$CDefPointer@$$CBVCArmourDef@@@@@Z	in	Ego_r FableWin Ego_d
+008946e0	?CreateObjectOnEntity@CGameScriptInterface@@UBE?AVCScriptThing@@ABVCCharString@@ABV2@0@Z	in	Ego_r FableWin Ego_d
+00894820	?CreateObject@CGameScriptInterface@@UBE?AVCScriptThing@@ABVCCharString@@ABVC3DVector@@0@Z	in	Ego_r FableWin Ego_d
+00894950	?CreateObject@CGameScriptInterface@@UBE?AVCScriptThing@@ABVCCharString@@ABVC3DVector@@M0@Z	in	Ego_r FableWin Ego_d
+008da0f0	?Spike@CModeScorpionKingTailPlunge@NCreatureMode@@AAEXXZ	in	Ego_r FableWin Ego_d
+own names 26 in fewer than two PDBs 0 | calls and addresses read 2726 other names 0

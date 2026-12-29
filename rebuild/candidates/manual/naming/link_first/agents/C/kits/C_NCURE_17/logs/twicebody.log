@@ -1,0 +1,4 @@
+as_at_HEAD	8	bodies 1	CDefClassBase::GetSubDef	005b4a95 005b4eba 005b5be6 00706040 00846100 00846410 00868e50 00869020
+as_at_HEAD	6	bodies 1	CDefinitionManager::GetDef	00846100 00846410 008946e0 00894820 00894950 008da0f0
+as_at_HEAD	3	bodies 1	CBasicString<T>::Compare	0061b610 0061e6d0 00622a00
+templates in two or more rows 3

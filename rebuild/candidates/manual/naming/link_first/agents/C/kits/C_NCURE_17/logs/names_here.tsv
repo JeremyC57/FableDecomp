@@ -1,0 +1,12 @@
+00868e50	?GetArmourWeightsFromThing@?A0xc177d97a@@YIXABVCThing@@AAV?$multimap@V?$CDefPointer@$$CBVCArmourDef@@@@MV?$CCompareDefPointer@$$CBVCArmourDef@@M@@V?$allocator@U?$pair@$$CBV?$CDefPointer@$$CBVCArmourDef@@@@M@std@@@std@@@std@@AAM@Z
+??$GetAllThings@VCThing@@V?$vector@PAVCThing@@V?$allocator@PAVCThing@@@std@@@std@@VCThingFilter_IsValidCombatSpline@?A0xda8d60e6@@@CThingSearchTools@@QBEXABVCThingFilter_IsValidCombatSpline@?A0xda8d60e6@@AAV?$vector@PAVCThing@@V?$allocator@PAVCThing@@@std@@@std@@@Z	0085b0d0
+?CATEGORY_CHILD_SELL_LIST_STRING@?A0xf56906d0@@3VCCharString@@A	013b8b94
+?CLOTHES_SUBTITLE@?A0xf56906d0@@3VCCharString@@A	013b8b74
+?GetArmourResponseAugmentationDamageMultiplier@?A0xa27f5084@@YI_NW4EObjectAugmentationType@@ABV?$multimap@V?$CDefPointer@$$CBVCArmourDef@@@@MV?$CCompareDefPointer@$$CBVCArmourDef@@M@@V?$allocator@U?$pair@$$CBV?$CDefPointer@$$CBVCArmourDef@@@@M@std@@@std@@@std@@MAAM@Z	00868a80
+?GetArmourResponseDamageAttributeDamageMultiplier@?A0xa27f5084@@YI_NW4EDamageAttribute@@ABV?$multimap@V?$CDefPointer@$$CBVCArmourDef@@@@MV?$CCompareDefPointer@$$CBVCArmourDef@@M@@V?$allocator@U?$pair@$$CBV?$CDefPointer@$$CBVCArmourDef@@@@M@std@@@std@@@std@@MAAM@Z	008687a0
+?GetArmourThresholdValueFromArmourWeights@?A0xa27f5084@@YIMW4EDamageAttribute@@ABV?$multimap@V?$CDefPointer@$$CBVCArmourDef@@@@MV?$CCompareDefPointer@$$CBVCArmourDef@@M@@V?$allocator@U?$pair@$$CBV?$CDefPointer@$$CBVCArmourDef@@@@M@std@@@std@@@std@@M@Z	008686e0
+?GetArmourWeightsFromThing@?A0xa27f5084@@YIXABVCThing@@AAV?$multimap@V?$CDefPointer@$$CBVCArmourDef@@@@MV?$CCompareDefPointer@$$CBVCArmourDef@@M@@V?$allocator@U?$pair@$$CBV?$CDefPointer@$$CBVCArmourDef@@@@M@std@@@std@@@std@@AAM@Z	00868e50
+?GetToughnessDamageReductionFactorForThing@?A0xa27f5084@@YIMABVCThing@@@Z	00868b40
+?ITEMS_SUBTITLE@?A0xf56906d0@@3VCCharString@@A	013b8b78
+?SELL_SUBTITLE@?A0xf56906d0@@3VCCharString@@A	013b8b68
+?WEAPONS_SUBTITLE@?A0xf56906d0@@3VCCharString@@A	013b8b70

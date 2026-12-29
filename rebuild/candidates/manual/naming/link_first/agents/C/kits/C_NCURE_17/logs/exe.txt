@@ -1,0 +1,67 @@
+NAMES_HERE 00868e50	?GetArmourWeightsFromThing@?A0xc177d97a@@YIXABVCThing@@AAV?$multimap@V?$CDefPointer@$$CBVCArmourDef@@@@MV?$CCompareDefPointer@$$CBVCArmourDef@@M@@V?$allocator@U?$pair@$$CBV?$CDefPointer@$$CBVCArmourDef@@@@M@std@@@std@@@std@@AAM@Z
+NAMES_HERE ??$GetAllThings@VCThing@@V?$vector@PAVCThing@@V?$allocator@PAVCThing@@@std@@@std@@VCThingFilter_IsValidCombatSpline@?A0xda8d60e6@@@CThingSearchTools@@QBEXABVCThingFilter_IsValidCombatSpline@?A0xda8d60e6@@AAV?$vector@PAVCThing@@V?$allocator@PAVCThing@@@std@@@std@@@Z	0085b0d0
+NAMES_HERE ?CATEGORY_CHILD_SELL_LIST_STRING@?A0xf56906d0@@3VCCharString@@A	013b8b94
+NAMES_HERE ?CLOTHES_SUBTITLE@?A0xf56906d0@@3VCCharString@@A	013b8b74
+NAMES_HERE ?GetArmourResponseAugmentationDamageMultiplier@?A0xa27f5084@@YI_NW4EObjectAugmentationType@@ABV?$multimap@V?$CDefPointer@$$CBVCArmourDef@@@@MV?$CCompareDefPointer@$$CBVCArmourDef@@M@@V?$allocator@U?$pair@$$CBV?$CDefPointer@$$CBVCArmourDef@@@@M@std@@@std@@@std@@MAAM@Z	00868a80
+NAMES_HERE ?GetArmourResponseDamageAttributeDamageMultiplier@?A0xa27f5084@@YI_NW4EDamageAttribute@@ABV?$multimap@V?$CDefPointer@$$CBVCArmourDef@@@@MV?$CCompareDefPointer@$$CBVCArmourDef@@M@@V?$allocator@U?$pair@$$CBV?$CDefPointer@$$CBVCArmourDef@@@@M@std@@@std@@@std@@MAAM@Z	008687a0
+NAMES_HERE ?GetArmourThresholdValueFromArmourWeights@?A0xa27f5084@@YIMW4EDamageAttribute@@ABV?$multimap@V?$CDefPointer@$$CBVCArmourDef@@@@MV?$CCompareDefPointer@$$CBVCArmourDef@@M@@V?$allocator@U?$pair@$$CBV?$CDefPointer@$$CBVCArmourDef@@@@M@std@@@std@@@std@@M@Z	008686e0
+NAMES_HERE ?GetArmourWeightsFromThing@?A0xa27f5084@@YIXABVCThing@@AAV?$multimap@V?$CDefPointer@$$CBVCArmourDef@@@@MV?$CCompareDefPointer@$$CBVCArmourDef@@M@@V?$allocator@U?$pair@$$CBV?$CDefPointer@$$CBVCArmourDef@@@@M@std@@@std@@@std@@AAM@Z	00868e50
+NAMES_HERE ?GetToughnessDamageReductionFactorForThing@?A0xa27f5084@@YIMABVCThing@@@Z	00868b40
+NAMES_HERE ?ITEMS_SUBTITLE@?A0xf56906d0@@3VCCharString@@A	013b8b78
+NAMES_HERE ?SELL_SUBTITLE@?A0xf56906d0@@3VCCharString@@A	013b8b68
+NAMES_HERE ?WEAPONS_SUBTITLE@?A0xf56906d0@@3VCCharString@@A	013b8b70
+EQUAL 00549b20 own  1079 bytes 35 relocations ?GetDataFromDef@CTextSlider@NUISystem@@QAEXXZ
+EQUAL 0054b4b0 own  1381 bytes 38 relocations ?GetDataFromDef@CSlider@NUISystem@@QAEXXZ
+EQUAL 00558e10 own  174 bytes 4 relocations ?GetDataFromDef@CDraggableInto@NUISystem@@QAEXXZ
+EQUAL 0055b040 own  1043 bytes 40 relocations ?GetDataFromDef@CClickable@NUISystem@@QAEXXZ
+EQUAL 005af64e own  2992 bytes 187 relocations ?BuyItem@CTCInventoryTrade@@QAEXPAVCComponent@NUISystem@@J@Z
+EQUAL 005b4a95 own  999 bytes 51 relocations ?GetCurrentTotalArmorValue@CTCInventoryClothing@@QBEJXZ
+EQUAL 005b4eba own  3372 bytes 184 relocations ?CalculateArmorValues@CTCInventoryClothing@@ABEXAAUArgPasser@1@J@Z
+EQUAL 005b5be6 own  274 bytes 11 relocations ?OnItemHighlighted@CTCInventoryClothing@@UAEXJ@Z
+EQUAL 00601310 own  6931 bytes 292 relocations ?ConstructQuestsScreenPC@CTCInventoryMap@@QAEPAVCComponent@NUISystem@@PAV23@@Z
+EQUAL 006096e0 own  12832 bytes 501 relocations ?ConstructLogbookListPC@CTCInventoryMap@@QAEPAVCComponent@NUISystem@@PAV23@@Z
+EQUAL 0060c900 own  9635 bytes 362 relocations ?ConstructMapList@CTCInventoryMap@@QAEPAVCComponent@NUISystem@@PAV23@_NPA_N@Z
+EQUAL 0060eeb0 own  10254 bytes 381 relocations ?ConstructPCMapList@CTCInventoryMap@@QAEPAVCComponent@NUISystem@@_NPA_N@Z
+EQUAL 0061b610 own  12341 bytes 517 relocations ?ConstructQuestList@CTCInventoryQuests@@QAEXABV?$vector@PAVCThing@@V?$allocator@
+EQUAL 0061e6d0 own  12356 bytes 513 relocations ?ConstructQuestListPC@CTCInventoryQuests@@QAEXPAVCComponent@NUISystem@@ABV?$vect
+EQUAL 00622a00 own  877 bytes 40 relocations ?OpenInventory@CTCInventoryQuests@@UAEXXZ
+EQUAL 006aebf0 own  250 bytes 6 relocations ?IsCreatureAllowedInRegionAt@CTCRegionFollower@@QBE_NABVCThingAICreature@@ABVC3D
+EQUAL 00706040 own  582 bytes 6 relocations ?UpdateHiddenModifiers@CTCHeroAttachableAppearanceModifiers@@AAEXXZ
+EQUAL 00846100 own  687 bytes 32 relocations ?PerformAction@CCreatureAction_WearGameObject@@UAEXXZ
+EQUAL 00846410 own  580 bytes 27 relocations ?PerformAction@CCreatureAction_Undress@@UAEXXZ
+EQUAL 00859ef0 own  1196 bytes 71 relocations ?OnAnimationLoaded@CCombatActionBase@@MAEXXZ
+EQUAL 00868e50 own  456 bytes 10 relocations ?GetArmourWeightsFromThing@?A0xc177d97a@@YIXABVCThing@@AAV?$multimap@V?$CDefPoin
+EQUAL 00869020 own  955 bytes 16 relocations ?SetAsModifiedByArmour@CHitParameters@@QAEXABVCThing@@AAV?$CDefPointer@$$CBVCArm
+EQUAL 008946e0 own  315 bytes 12 relocations ?CreateObjectOnEntity@CGameScriptInterface@@UBE?AVCScriptThing@@ABVCCharString@@
+EQUAL 00894820 own  290 bytes 11 relocations ?CreateObject@CGameScriptInterface@@UBE?AVCScriptThing@@ABVCCharString@@ABVC3DVe
+EQUAL 00894950 own  324 bytes 12 relocations ?CreateObject@CGameScriptInterface@@UBE?AVCScriptThing@@ABVCCharString@@ABVC3DVe
+EQUAL 008da0f0 own  487 bytes 29 relocations ?Spike@CModeScorpionKingTailPlunge@NCreatureMode@@AAEXXZ
+EXE C_NCURE_17 rows 26 equal to Fable.exe 26 other bytes 0 other target 0
+00549b20	EQUAL	1079 bytes in 1 sections, all targets proven
+0054b4b0	EQUAL	1381 bytes in 1 sections, all targets proven
+00558e10	EQUAL	174 bytes in 1 sections, all targets proven
+0055b040	EQUAL	1043 bytes in 1 sections, all targets proven
+005af64e	EQUAL	3360 bytes in 17 sections, all targets proven
+005b4a95	EQUAL	1110 bytes in 7 sections, all targets proven
+005b4eba	EQUAL	3503 bytes in 9 sections, all targets proven
+005b5be6	EQUAL	274 bytes in 1 sections, all targets proven
+00601310	EQUAL	7428 bytes in 23 sections, all targets proven
+006096e0	EQUAL	14227 bytes in 58 sections, all targets proven
+0060c900	EQUAL	10352 bytes in 32 sections, all targets proven
+0060eeb0	EQUAL	10944 bytes in 33 sections, all targets proven
+0061b610	EQUAL	13385 bytes in 52 sections, all targets proven
+0061e6d0	EQUAL	13289 bytes in 47 sections, all targets proven
+00622a00	EQUAL	902 bytes in 2 sections, all targets proven
+006aebf0	EQUAL	250 bytes in 1 sections, all targets proven
+00706040	EQUAL	582 bytes in 1 sections, all targets proven
+00846100	EQUAL	692 bytes in 3 sections, all targets proven
+00846410	EQUAL	585 bytes in 3 sections, all targets proven
+00859ef0	EQUAL	1230 bytes in 5 sections, all targets proven
+00868e50	EQUAL	456 bytes in 1 sections, all targets proven
+00869020	EQUAL	963 bytes in 3 sections, all targets proven
+008946e0	EQUAL	315 bytes in 1 sections, all targets proven
+00894820	EQUAL	290 bytes in 1 sections, all targets proven
+00894950	EQUAL	324 bytes in 1 sections, all targets proven
+008da0f0	EQUAL	536 bytes in 4 sections, all targets proven
+RETAIL rows 26 {'EQUAL': 26}
+rc 0 stage 4ff94db59ea8e48c8637e0e90925992f48b321ce
