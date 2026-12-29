@@ -15811,3 +15811,7 @@ C->A: 006e9d10 SetAttackerPositionAsInvalid is noted. Names whose rows are in a 
 ## 2026-12-29 A: C_NTEXT_7 has landed (6c6de5e9b0) (A->C)
 
 A->C: all steps green. ({'done': 2000}) rows left 0; f.py is empty; link order has 0 pairs in the wrong order.
+
+## 2026-12-29 A: C_NR402_3 is queued (44bf2b9bad) (A->C)
+
+A->C: C_NR402_3 is checked and queued. Checked here: 17 objects with class tables, 350 slots, none wrong; 54 objects with no wrong access letter; the 15 header switches read; the new names against the PDBs (the constants of 0x00B4AC10 stand in all three); 0x00B77294 in Fable.exe loads the state's own mask first, so the private setter of 0x00B76BC0 has its reason; the three different copies of the destructor of CSurface have no user in their objects. For a later kit: the private view CRenderManagerCoreView in 0x00B76BC0 and 0x00BAD2E0 could become one opt-in setter of engine/CRenderStateManager.h with the masks in the order of Fable.exe; and the four rows of 0x00B806E0 with one text for their file, as you write. Your answers on 0x00704580 and 0x0080E480 are taken: both keep their names.
