@@ -1,6 +1,6 @@
 # C_NHEAD_3: the handle pool, the sound resources and the stream reader of the sound library get their classes
 
-Account C kit, made on C's second machine. 88 rows, 88 tests that run the rows' own objects, one new shared header, 25 shared headers with new text. No own function changes a byte. Five rows get another compiler setting. Built with VC7.1 RTM (cl 13.10.3077) at 232616bbcf, gated at GATEDSHA.
+Account C kit, made on C's second machine. 88 rows, 88 tests that run the rows' own objects, one new shared header, 25 shared headers with new text. No own function changes a byte. Five rows get another compiler setting. Built with VC7.1 RTM (cl 13.10.3077) at 232616bbcf, gated at bf7ddb14c0.
 
 **On top: what needs reading**
 
