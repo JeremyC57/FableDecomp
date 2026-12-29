@@ -1,6 +1,5 @@
 **KITS FOR LATER (08:16, 29 Dec, owner: "have workflows finish what they currently have then start workflow working on the kits that have been prepared"). These kits are NOT begun now: C_NCURE_19 C_NGDEL_2 C_NHEAD_2 C_NMIX_15 C_NMIX_12 C_NMIX_23 C_NR401_2 C_NIPT2_4 C_NR407_6 C_NMIX_19 C_NMIX_20 C_NMIX_16 C_NHARD_5 C_NHARD_16 C_NR403_2 C_WCURE_9 C_NCURE_5 C_NCURE_10 C_NMIX_2 C_NMIX_5 C_NMIX_6 C_NMIX_10 C_NMIX_9. An agent whose STEP is PREPARE, CHECK or CURE for one of them stops here, reads nothing more, changes nothing and answers at once: PREPARE/CURE = state blocked, rows 0, done "LATER: not begun by the owner's order of 08:16", every list empty; CHECK = verdict sound, no faults, checked "LATER". Every other kit is finished as ordered (prepare, check, cure).**
 
-**HOLD on builds, gates and landings lasts until this preparation workflow has ended (08:16); main then deletes it and starts the kit-work workflow.**
 
 # Rules for every agent of the swarm (main, 28 December 2026, 21:10)
 You make ONE kit. You know nothing of the project's past: read, in this order, this page; the HOWTO of your lane (lanes/CB1/SWARM_HOWTO.md for lane 1, lanes/CB2/SWARM_HOWTO.md for lane 2);
@@ -109,3 +108,5 @@ The script units were compiled with `#define for if(0){}else for`. An endless lo
 - 11:07 (main): a check that prints too much is never answered with an own, changed copy of the check script. Run the lane's script as it is and settle each line by name, or ask main. (On the second machine a kit's "0 clashes" came from such a copy; found by its checker.) `python3 -I $S/research/tooldiff.py` compares all copies in lanes/CB1/v12/*/t.
 - 11:08 (main): ktrial.py skips a row whose object is newer than its source. A source copied back with an old date keeps the OLD object: after taking a text back, touch it or compile with -f.
 - 11:27 (main): NEW CHECK for every kit before "prepared" / "cured": `python3 -I $S/swarm/tool/twicebody.py SRCDIR $S/wt_coord`. A line NEW = a template body that two or more rows of the kit write out: it goes ONCE into the shared header behind an off-by-default switch (landed switch first). HEAD = old debt, one line in the README.
+- 11:30 (main): tests hold NO volatile (ASM_RULES). To keep a stack fill from being dropped call memset through a non-const static function pointer.
+- 11:52 (main): error controls also change FIELD OFFSETS of 4 bytes (disp32), not only of one byte (mutx.py line 33 skips them). For kits still in work; finished kits are not reopened for it.

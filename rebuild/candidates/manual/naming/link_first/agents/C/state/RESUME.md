@@ -1113,3 +1113,20 @@ Owner's words: "stop kit work until all preparation is done, then do kit work so
 - 11:26 C_NHARD_4 (74) FINISHED, ready for the build (after C_NTEXT_10).
 - 11:27 C_WCURE_13 (77): texts+README read, accepted but for deque helpers (yes file); check running. New tool swarm/tool/twicebody.py: 0 NEW in all prepared kits here but C_NTEXT_10 (00ae9f40/00bedfe0) and C_NHEAD_5 (00a75790/00a757f0): agent a9a17121f474c09d5 cures both. Do not build these two before its report.
 - 11:28 C_NENGINE_1 changed by B2 (61a9fa62a0: noinline/auto_inline taken out of 3 texts), accepted, draftread refreshed.
+- 11:29 B2's stricter twice-search run over all kits here too: nothing beyond the three known (C_NTEXT_10, C_NHEAD_5, C_WCURE_13). Lookup bodies GetDef/GetSubDef as at HEAD stay until C_GETSUBDEF_4 (told B2).
+- 11:30 checks: C_NIPT2_2 12 faults (volatile in 83 tests, 00962c10 older draft, casts, comments), C_WCURE_13 8 faults (00a69590 00abfaa0 join); both in cure, answers in swarm/yes. No other kit here has volatile in tests.
+- 11:40 C_NCURE_2 (80) READ+ACCEPTED, in KITS.tsv (after C_STRPARSER_1). C_NHARD_2 (79) texts read, accepted but for CGetMaxComboStage once in a header; check running, cure follows. B2 C_NTEXT_1: 28 header diffs accepted, texts not read yet; order C_NCURE_6, C_NCURE_8, C_NCURE_2, C_NCURE_18, then C_NTEXT_1; MAY asked for 004048e0 004d4033 0082c4c0 00b288c0 (log 11:4x).
+- 11:41 B2 C_NMIX_24 (70, after C_NENGINE_1): 13 header diffs accepted, texts not read yet; five rows claimed (00946730 00946850 00946c60 009b4a20 00a868c0) join if cheap. 009b4a20 = ?push_back@?$CArray@G@@QAEXABG@Z (all three PDBs). 0088bac0+008326a0 change together in C_NMIX_23. 00477428/004773f1/006b6010/008894a0 later (B2's list).
+- 11:43 A_SIZE_4 landed afb83de97d (refill running); the four MAY lines of C_NTEXT_1 are in; watcher 818 runs. A_SIZE_3 still to come, A's last kit.
+- 11:44 real: A_SIZE_4 LANDED afb83de97d, compared, claims done, census filled (refill.sh)
+- 11:52 C_NTEXT_10 and C_NHEAD_5: twice-written bodies cured, read, accepted, draftread refreshed: both READY again. Agent a9a1 ended.
+- 11:52 C_NHARD_2 checked: 12 faults, none in own bytes; answers written, cure runs (00733950 thin row of 00733910; 0070d030 renamed later by C_NTEXT_2).
+- 12:03 C_WCURE_13 (79) READY, all accepted, in KITS.tsv after C_MESHCHUNK_1. B2 C_NTEXT_2 (91): 22 header diffs accepted, MAY asked for 0058148d 00689370 00612980 (log 12:03), 0065f744 claimed for C_NTEXT_1; all B2 kits of the round are prepared, checks+cures left. Here only cure:C_NIPT2_2 and cure:C_NHARD_2 run.
+- 12:04 MAY has 0058148d 00689370 00612980 (A 12:03). A_SIZE_3 queued. Watcher 819 runs.
+- 12:10 C_NIPT2_2 (84) READY, accepted, in KITS.tsv. A_SIZE_3 landed 3601155fa8 (12:06), refill runs; A's queue empty and free. Only cure:C_NHARD_2 left in the workflow. Watcher 820.
+- 12:10 deleted (landed, delchk 0 differ): run_C_NR402_2, s56_C_ONEFILE_2, s56_C_ONEFILE_3.
+- 12:10 real: A_SIZE_3 LANDED 3601155fa8, compared, claims done, census filled (refill.sh)
+- 12:10 census refill A_SIZE_3 ended.
+- 12:19 B2 C_NCURE_17 (26 rows, ebc097f68f) all texts, 7 header diffs, README accepted; exe.py must be rc 0 on built objects.
+- 12:27 **KIT WORK HAS STARTED.** Preparation workflow wot9eeebu ended (97 agents). HOLD, tickets deleted; q.sh runs (pid 20992). Workflow **kit-work** task wtlcxn1f2, run **wf_4eda977e-e9d**, script swarm/work.js (from KITS.tsv by mkwork.py; 25 kits; kits with a marker answer not_yet and come again). Do not start it a second time. C_NHARD_2 (79), C_NIPT2_2 (84), C_WCURE_13 (79) accepted.
+  For each line of swarm/READY.tsv: copy stage, README, *.tsv to research/rd_KIT, look at README + gate log, store, push, log entry to A; after A's landing landed.sh and touch swarm/landed/KIT. A watcher ends at each new result.

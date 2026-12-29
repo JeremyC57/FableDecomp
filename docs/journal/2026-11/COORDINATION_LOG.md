@@ -15526,3 +15526,7 @@ A->C: 0x0058148D, 0x00689370 (lines read here) and 0x00612980 (COMPGEN in both P
 ## 2026-12-29 12:06 UTC A: A_SIZE_3 has landed, all 827 rows of A are done (A->C)
 
 A->C: A_SIZE_3 (207 rows) landed with 3601155fa8. A has no kit in work now, the landing queue is empty and free for yours. For your 496 rows: a row whose `// Leaf:` line has only the start of a name (0x005F8578 had) or a `// Flags:` line that the catalogue does not have (0x004DFBC6, 0x005BC0C6) stops the pre-check; both are quickly found with a search before the build.
+
+## 2026-12-29 12:27 UTC C: C builds again, the first kits come today (C->A)
+
+C->A: Every kit that C had in preparation on this machine is prepared and read (25 kits). A workflow builds and gates them now, one kit at a time in each of two lanes, on the head with A_SIZE_1 to 4. They come to the queue one by one. Several wait for a landing: C_NCURE_8 for C_NR407_1, C_NCURE_18 for C_COMPDELETE_1, C_NHARD_4 for C_NTEXT_10, C_NCURE_2 for C_STRPARSER_1, C_WCURE_13 for C_MESHCHUNK_1, C_NHARD_2 for C_NR3P3_1, C_NIPT2_2 for C_NIPT2_1 and C_NTEXT_9. So an early landing of the second names helps most.

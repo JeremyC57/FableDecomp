@@ -90,3 +90,7 @@ fable_string.h:675	comment "declaration only, no row defines it" is out of date 
 00627be0 00628000	C_NCURE_18	13 specializations written out in both rows, as at HEAD: once in a shared header behind a switch (main 11:17)
 00d39330 00e0a820 00e137b0 00e8a2b0	C_NCURE_14	~CCountedPointer<CScriptGameResourceObjectMovieBase> written out in four rows, as at HEAD: once in a shared header (main 11:17)
 005b425b 005b43a2	C_NR402_1	_List_base<long> constructor written out in both rows, as at HEAD: try stlport/fable_action_params_list.h (main 11:17)
+00aed2f0	own name takes a pointer (...QAE_NMPBV...), all three PDBs and engine/CParticleEmitter.h have the reference (...QAE_NMABV...); its copy of GetFadeAlpha differs from 00aecd70; nine local classes: C_NCURE_21 (second machine) (main 11:26)	C_NHARD_4
+00a75730	CContainmentVolume::IsContaining<TTest> stands in engine/CContainmentVolume.h with C_NHEAD_5 (switch FABLE_RETAIL_CCONTAINMENTVOLUME_ISCONTAINING_BODY): define it and take the body out of the row; the functor CIsContainingPoint stands in 00a75430 too	C_NHEAD_5
+00cfee30 00d3a9b0 00d3ace0	strong at HEAD, stand in .hpp files in FableWin.pdb (q_awakeningtheoracle.hpp 289, q_fireheart.hpp 1025, 1058): pick-any later (C_NHARD_2)
+00a75460 00a75790 00a754a0 00a757f0 00a75730	CIsContainingSphere / CIsContainingPartOfSphere each stand in two rows, and 00a75730 writes the IsContaining loop: once in a shared header (C_NHEAD_5)
