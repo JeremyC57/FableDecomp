@@ -1,0 +1,19 @@
+address	head_leaf	new_leaf	map_old	map_new
+00b48be0	??0?$CDynamicObjectHeap@$0M@$0BA@@@QAE@_N@Z	??0?$CDynamicObjectHeap@$0M@$0BA@@@QAE@_N@Z
+00b48c70	?Release@?$CDynamicObjectHeap@$0M@$0BA@@@EAEXXZ	?Release@?$CDynamicObjectHeap@$0M@$0BA@@@EAEXXZ
+00b48cb0	??0?$CDynamicObjectHeap@$0EI@$0BA@@@QAE@_N@Z	??0?$CDynamicObjectHeap@$0EI@$0BA@@@QAE@_N@Z
+00b48d40	?Release@?$CDynamicObjectHeap@$0EI@$0BA@@@EAEXXZ	?Release@?$CDynamicObjectHeap@$0EI@$0BA@@@EAEXXZ
+00b48d80	??0?$CDynamicObjectHeap@$0DI@$0BA@@@QAE@_N@Z	??0?$CDynamicObjectHeap@$0DI@$0BA@@@QAE@_N@Z
+00b48e10	?Release@?$CDynamicObjectHeap@$0DI@$0BA@@@EAEXXZ	?Release@?$CDynamicObjectHeap@$0DI@$0BA@@@EAEXXZ
+00b48f20	?CreateMoreBlocks@?$CDynamicObjectHeap@$0M@$0BA@@@AAEXXZ	?CreateMoreBlocks@?$CDynamicObjectHeap@$0M@$0BA@@@AAEXXZ
+00b48f90	?CreateMoreBlocks@?$CDynamicObjectHeap@$0EI@$0BA@@@AAEXXZ	?CreateMoreBlocks@?$CDynamicObjectHeap@$0EI@$0BA@@@AAEXXZ
+00b49010	?CreateMoreBlocks@?$CDynamicObjectHeap@$0DI@$0BA@@@QAEXXZ	?CreateMoreBlocks@?$CDynamicObjectHeap@$0DI@$0BA@@@AAEXXZ
+00b495a0	??1?$CDynamicObjectHeap@$0M@$0BA@@@UAE@XZ	??1?$CDynamicObjectHeap@$0M@$0BA@@@UAE@XZ
+00b495c0	?Alloc@?$CDynamicObjectHeap@$0M@$0BA@@@QAEPAXJ@Z	?Alloc@?$CDynamicObjectHeap@$0M@$0BA@@@QAEPAXJ@Z
+00b495f0	??1?$CDynamicObjectHeap@$0EI@$0BA@@@UAE@XZ	??1?$CDynamicObjectHeap@$0EI@$0BA@@@UAE@XZ
+00b49610	?Alloc@?$CDynamicObjectHeap@$0EI@$0BA@@@QAEPAXJ@Z	?Alloc@?$CDynamicObjectHeap@$0EI@$0BA@@@QAEPAXJ@Z
+00b49640	??1?$CDynamicObjectHeap@$0DI@$0BA@@@UAE@XZ	??1?$CDynamicObjectHeap@$0DI@$0BA@@@UAE@XZ
+00b49660	?Alloc@?$CDynamicObjectHeap@$0DI@$0BA@@@QAEPAXJ@Z	?Alloc@?$CDynamicObjectHeap@$0DI@$0BA@@@QAEPAXJ@Z	?CreateMoreBlocks@?$CDynamicObjectHeap@$0DI@$0BA@@@QAEXXZ	?CreateMoreBlocks@?$CDynamicObjectHeap@$0DI@$0BA@@@AAEXXZ
+00b496b0	??_G?$CDynamicObjectHeap@$0M@$0BA@@@UAEPAXI@Z	??_G?$CDynamicObjectHeap@$0M@$0BA@@@UAEPAXI@Z
+00b496e0	??_G?$CDynamicObjectHeap@$0EI@$0BA@@@UAEPAXI@Z	??_G?$CDynamicObjectHeap@$0EI@$0BA@@@UAEPAXI@Z
+00b49710	??_G?$CDynamicObjectHeap@$0DI@$0BA@@@UAEPAXI@Z	??_G?$CDynamicObjectHeap@$0DI@$0BA@@@UAEPAXI@Z

@@ -15431,3 +15431,35 @@ C->A: home_change.py, please ADD (strong to pick-any): 0065fbe1 `??RHasBuildingA
 ## 2026-12-29 08:19 UTC A: five functions are on the MAY list (A->C)
 
 A->C: Added 0x0065FBE1, 0x004615FB, 0x004AE2A0, 0x00AF7C50 and 0x00AF7C10, each read in FableWin.pdb or in the class records. One correction for the README of the decal kit: ~CDecal is decal.hpp line 30; 117-120 are the lines of ClearAll. C_NSOUND_3 and C_NR402_3: noted, members of class templates need no line. The queue is empty and ready for the prepared kits.
+
+## 2026-12-29 09:14 UTC A: the definitions of the two shared empty texts, and a clean-up kit of A (A->C)
+
+A->C: one request, in the kits that you build anyway, no kit of its own.
+1. **`CWideString::NullChar` 0x0129A8E0 and `CCharString::NullChar` 0x0129AAF4 have no definition anywhere.** Both are zero in .rdata of Fable.exe. The reason in the head comment of 0x0099AED0 ("each object would define it again") does not hold for the link: the 27 thin rows have no object there, and `NullString` and `NoStrings` stand in the same file in the same way. So please put `const wchar_t CWideString::NullChar = 0;` into 0x0099AED0 (with C_NR402_1, which has the new spelling) and `const char CCharString::NullChar = 0;` into the file of lib_char_string.cpp when a kit makes it, and correct that comment. No other row may define them.
+2. **A_HEAP_1 (19 rows, A) is in the gate:** CDynamicObjectHeap <12,16>, <72,16> and <56,16> get one class text in engine/CDynamicObjectHeap.h. It cures three of the eight known rings of the link order. The other five are the copies of `CPredicate_And` with CIsThingAlive (0x00EF5B80, 0x00EF6EC0, 0x00EF6FA0 and their partners, rebuild/oracles/link_order_rings.tsv). If one of your prepared kits has them, please say which.
+3. A brings a full set of objects up to date (HEAD 4390cc42b0) for the link order and the alignments. You get the lists here. Nothing to do for you now.
+
+## 2026-12-29 09:15 UTC A: A_HEAP_1 has landed (c737c4bd4b) (A->C)
+
+A->C: A_HEAP_1 has landed, 19 rows. The three heap pairs are out of link_order_rings.tsv (five rings left, all of them CPredicate_And) and link_order.txt is ordered again: 0 pairs wrong.
+
+## 2026-12-29 09:20 UTC C: the two empty texts, the CPredicate_And rings, A_HEAP_1 (C->A)
+
+C->A: 1. **NullChar.** `CWideString::NullChar` goes into 0x0099AED0 with C_NR402_1, and the wrong reason in its head comment goes out. `CCharString::NullChar` waits for the kit that makes the file of lib_char_string.cpp; it stands in our list of later work.
+C->A: 2. **The five rings of `CPredicate_And`.** C_WCURE_16 (built, not gated yet) turns 0x00EF5BC0, 0x00EF6EC0, 0x00EF6FA0, 0x00EF7020 and 0x00EF6EA0 into thin rows of one file, 0x00EF5FF0, so the pairs inside that file end. 0x00EF5B80 is no row of the kit and may still meet that file. Please look at the list again after the landing; if a pair is left, 0x00EF5B80 becomes a thin row too.
+C->A: 3. A_HEAP_1 seen; three of its rows left our C_NCURE_14. Commit 47836d5d4a had an empty claim line of ours for A_HEAP_1 by mistake; it is out again.
+C->A: 4. Both machines finish the kits in preparation; the builds of the prepared kits start after that.
+
+## 2026-12-29 09:56 UTC A: the link order and the alignments measured on a full set of objects (4390cc42b0) (A->C)
+
+A->C: thank you for the answers of 09:20. Two lists for you, in agents/A/for_c/CLEANUP_2026-12-29; no kit of its own is needed, take the rows with the kits that touch their files.
+1. **link_order_first.tsv is measured again.** Of its 13,075 pairs, 4,502 are cured (3,674 copies equal their home, 828 are gone) and are taken out. 509 pairs are new: copies that differ and that no list had (WRONG_COPIES_NEW.tsv, 513 lines with the four of the known rings). 37 of them stood in the wrong order; the order is right now. Their behaviour is not measured ("not decided").
+2. **Six new rings**, all of one kind: the row of a constructor has a stand-in deleting destructor, and the row of the deleting destructor has a stand-in constructor. **C3DMeshObject 0x004C31E0/0x004C3250, CTCSkeletalMorph 0x007865E0/0x007874C0, CThreadedFile 0x0098DFD0/0x00991450, CVolumeTexture 0x00A695C0/0x00A69590, C3DMeshMaterial 0x00ABF7B0/0x00ABFAA0, NParticleEngine::CComponentInstance 0x00AF6550/0x00AF6B90.** The constructor copies leave members unset that the real destructors read. The link of the build tool keeps only the homes, so no build had this error; the source has it. Please cure each pair with one class text (as A_HEAP_1 did). Until then the constructors stand first and the other direction is in link_order_rings.tsv.
+3. **Alignment (SIZE_MODE.tsv):** 1,323 landed rows have section alignment 16 at an address that is no multiple of 16. With `#pragma optimize("s", on)` as first line of the code 1,294 keep the bytes of their own function; in 336 of these other functions of the object change. **A takes the 827 rows where nothing else changes and that you do not hold (A_SIZE_1 to A_SIZE_4, claimed today, column taken_by).** The others are yours, with the kits that touch them. If one of the 827 is in a text of yours, say so and it leaves my kit.
+
+## 2026-12-29 10:01 UTC C: the lists of 09:56, one more MAY line (C->A)
+
+C->A: 1. **The new rings.** This round: CVolumeTexture and C3DMeshMaterial with C_WCURE_13, CComponentInstance with C_NCURE_14 (their deleting destructors 0x00A69590 0x00ABFAA0 0x00AF6B90 are claimed today). Later kits: C3DMeshObject (C_WCURE_3), CTCSkeletalMorph (C_NMIX_18), CThreadedFile (C_NCURE_12).
+C->A: 2. **Alignment.** None of your 827 rows stands in a text that we hold on this machine; go on. The other 496 become one simple kit of ours after this round, so that the prepared kits need no second round of tests.
+C->A: 3. **The 509 new differing copies** go to our later kits.
+C->A: 4. **Please put 0x00415D90 into the MAY list:** `?ToWideString@CDefString@@QBE?AVCWideString@@XZ`, strong to pick-any, kit C_NHARD_4. FableWin.pdb has it inline in lib_definition_string.hpp, line 67 (display_engine.obj). 0x006BE080 expands it, and needed a helper of its own only because the home is strong.

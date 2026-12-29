@@ -24,8 +24,6 @@ address	name	group	body	status	best_grade	original	length	reserved_in	reserve_no
 00aeaad0	NParticleEngine::GetRandomSeed	landed but baked data address	matches (landed)	landed, baked data address (not counted until spelled)		original				
 00af89a0	CDynamicObjectHeap<24,853>::CDynamicObjectHeap	landed but baked data address	matches (landed)	landed, baked data address (not counted until spelled)		original				
 00af89f0	CDynamicObjectHeap<156,2100>::CDynamicObjectHeap	landed but baked data address	matches (landed)	landed, baked data address (not counted until spelled)		original				
-00b495a0	CDynamicObjectHeap<12,16>::CDynamicObjectHeap	landed but baked data address	matches (landed)	landed, baked data address (not counted until spelled)		original				
-00b49640	CDynamicObjectHeap<56,16>::CDynamicObjectHeap	landed but baked data address	matches (landed)	landed, baked data address (not counted until spelled)		original				
 00b564c0	CEngineDynamic3DResource<CVertexBufferWin32,3>::~CEngineDynamic3DResource	landed but baked data address	matches (landed)	landed, baked data address (not counted until spelled)		original				
 00bfd420	CLandscapeLayerMesh::CLandscapeLayerMesh	landed but baked data address	matches (landed)	landed, baked data address (not counted until spelled)		original				
 00c0c930	std::list<CMessageEvent_const*,std::allocator<CMessageEvent_const*>_>::~list<CMessageEvent_const*,std::allocator<CMessageEvent_const*>_>	landed but baked data address	matches (landed)	landed, baked data address (not counted until spelled)		original				

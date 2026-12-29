@@ -1060,3 +1060,25 @@ Owner's words: "stop kit work until all preparation is done, then do kit work so
 - 08:15 B2 C_NTEXT_7 (38) finished (B2 finished: C_NMIX_11, C_NTEXT_7).
 - 08:16 OWNER: "have workflows finish what they currently have then start workflow working on the kits that have been prepared" -> 23 kits from C_NCURE_19 on are LATER (first line of RULES.md, yes/); kits in work finish; then delete HOLD + lines + tickets and start kit-work workflow with the prepared kits. B2 told the same.
 - 08:16 C_NR402_1 (51) finished; C_NR402_3 (55) accepted but six rows with local classes get one try with declarations (cure agent resumed).
+- 08:18 kit-work workflow is written: swarm/KITWORK.md, swarm/KITS.tsv, swarm/mkwork.py (KITS.tsv > work.js). Start: when wf_27eb726e-714 has ended: rm HOLD, HOLD lines of RULES.md, tickets; bring KITS.tsv up to date; mkwork; Workflow scriptPath. main writes swarm/landed/KIT after landed.sh; agents append READY.tsv after the gate.
+- 08:19 A: MAY has 0065fbe1 004615fb 004ae2a0 00af7c50 00af7c10; queue empty and ready. Watcher bmcwj0zk1 (810).
+- 08:21 B2 C_NHEAD_3 (86) finished; order C_NHEAD_3 -> C_NSOUND_2 (needs C_NTEXT_10 landed) -> C_NSOUND_3; C_NTEXT_10 third in lane 2. B2 finished: C_NMIX_11 C_NTEXT_7 C_NHEAD_3.
+- 08:21 C_NCURE_14 diffs of 08:08 accepted; check of C_NHEAD_5: comment and table faults, cure runs.
+- 08:22 B2 C_NMIX_17 (58) read, accepted, finished (README float& line to correct). B2 finished: C_NMIX_11 C_NTEXT_7 C_NHEAD_3 C_NMIX_17.
+- 08:23 fable_containers.h (C_NCURE_14) accepted; order: no other fable_containers.h kit beside its gate. 00c17740 needs no MAY line.
+- 08:30 B2 C_NCURE_17 (26) prepared, check runs; four new unused differing copies refused by B2 itself, cure ordered.
+- 08:30 C_NIPT2_2's 12 header diffs accepted.
+- 08:30 C_NIPT2_2 builds after C_NTEXT_9, C_CPPFORM_1, C_NTEXT_10, C_NIPT2_1.
+- 08:43 B2 C_NSOUND_3 (286) prepared, check runs; order C_NHEAD_3, C_NTEXT_10, C_NSOUND_2, then it; C_NMIX_21 later on top (no objection).
+- 08:39 accepted: 8 diffs C_NR402_3, 2 C_NHEAD_5, 1 C_NCURE_14, 18 calltgt lines C_NCURE_18.
+- 08:56 name pairs caller/home: lane 1 kits 0 (tool swarm/tool/pairs.sh, control: with rows missing it reports them), C_NCURE_18's 18 did not fit at HEAD; homes are in later kits.
+- 08:57 accepted: 12 diffs C_WCURE_13. B2's question on 00c4bb00/00c4be80 answered (C_NTEXT_10 dropped them; C_NSOUND_2 has them).
+- 08:59 C_NR402_3 (55) FINISHED: six more rows on shared headers, texts read; ready for the build.
+- 09:00 C_NCURE_18 prepared: 7 questions answered in swarm/yes; five rows join (claim line written, push with next commit); KITS.add.tsv holds kits to append to KITS.tsv when finished. C_NHARD_4: 5 diffs accepted, 64 rows.
+- 09:14 A queued A_HEAP_1 (19 rows): 3 rows leave C_NCURE_14 (yes file, claim released). After its landing: census refill (landed.sh A_HEAP_1? as for A's kits).
+- 09:15 C_NHEAD_5 (73) texts + README read, no fault: ready for the build. 12 diffs C_NCURE_2 accepted. Watcher 811 = bpfboqf9p.
+- 09:20 A_HEAP_1 LANDED c737c4bd4b (A's kit; landed.sh now refuses kits without rd_KIT/stage). NullChar order to C_NR402_1's cure agent a9df8e83495dc5e76. Watcher 812 = bbk4plv3i.
+- 09:21 real: A_HEAP_1 LANDED c737c4bd4b, compared, claims done, census filled (landed.sh)
+- 09:23 hdrtry agent ended: C_NTEXT_10 (118; 27 rows moved), C_NR3P3_1 (46; 4), C_NGDEL_1 (69; 1), C_NR407_1 (26; 1) FINISHED, texts + 11 switches read. A C++ libvorbis header for 13 rows is later work (in the list).
+- 09:41 B2: C_GETSUBDEF_4 (20) prepared, waits for C_NHARD_17 (later); 00706b50 leaves C_NENGINE_1 for it (no objection).
+- 09:42 stopped two orphaned programs (pid 11281 mut_00b942a0, 31738 cl.exe nc14); rule in RULES.md.

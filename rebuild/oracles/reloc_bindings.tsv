@@ -3921,7 +3921,6 @@ __CIacos	00bfeba2	0084cdf0
 ?ProcessWindowMessages@CSystemManager@@AAEXXZ	009a4f20	009a6370
 ?SetHasInputFocus@CInputManager@@QAEX_N@Z	009f4e20	009a6370
 __imp__WaitMessage@0	01440380	009a6370
-?CreateMoreBlocks@?$CDynamicObjectHeap@$0DI@$0BA@@@QAEXXZ	00b49010	00b480e0
 ?GetGainSendFaders@CSoundPlayParameterOverride@@QBEGG@Z	00c27bc0	00c44ab0
 ?ClearPTargetLockedThing@CTCTargetingPlayer@@QAEXXZ	00802650	00635840
 ?SetBoneIndex@C3DGroup2@@QAEXJ@Z	00ac4070	00ae37d0
@@ -48788,3 +48787,4 @@ __real@45942000	01257088	005faba0
 ?Init@CCrateTeamMember@CQ_OrchardFarmRaidScript@NScript@@EAEXXZ	00dcdf60	00dcdf60
 ?Main@CSP_UndeadTrigger@CQ_SecretPassageScript@NScript@@EAEXXZ	00def760	00def760
 ?Init@CBordelloLady@CV_BordelloScript@NScript@@EAEXXZ	00e3ac70	00e3ac70
+?CreateMoreBlocks@?$CDynamicObjectHeap@$0DI@$0BA@@@AAEXXZ	00b49010	00b480e0

@@ -1,0 +1,2 @@
+SELECTION_CHANGE 00b49660 NODUPLICATES -> ANY NOT STATED (template) ?Alloc@?$CDynamicObjectHeap@$0DI@$0BA@@@QAEPAXJ@Z
+SELECTION_CHANGE summary: 19 rows measured, 18 unchanged, 1 changed, 0 not measured

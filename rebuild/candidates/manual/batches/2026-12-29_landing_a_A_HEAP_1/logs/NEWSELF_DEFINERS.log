@@ -1,0 +1,6 @@
+orphan check: 2 symbols to census (--symbols)
+orphan check: 126 landed candidate objects
+orphan check: preprocessor cache 139 hits, 0 preprocessed, 25 hits repeated in full, 0 differ
+orphan check: symbol cache 126 hits (13 of them thin rows read from their unit), 0 compiled ($S/orphan_cache)
+  ?Alloc@?$CDynamicObjectHeap@$0DI@$0BA@@@QAEPAXJ@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CreateMoreBlocks@?$CDynamicObjectHeap@$0DI@$0BA@@@AAEXXZ: 0 landed objects define or reference it, 0 not cleared
