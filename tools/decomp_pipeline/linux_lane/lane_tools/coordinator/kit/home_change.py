@@ -27,9 +27,9 @@ MAY = ('00c69870', '00c69880', '00c698d0', '00c6a280', '00c75530',   # EXTRA_RUL
        '00c09f30', '00c0a610', '00c0a5c0',   # the destructor and the two constructors of the two item lists, the same rule (kit NE3_ITEM_LISTS_1): retail has them inline in 0x00C0A6D0, 0x00C10400, 0x00C104F0
        # account B, 2026-12-23: inline functions of shared headers; the code at the named places in Fable.exe was read (inline_places.py)
        '006689e0', '006b62b0', '004a8f50',   # kit B_UIQUEST_1
-       '004afd80', '00a0bd00', '009ea2b0', '009ea2e0',   # kits B_EVENTVEC_QUEST_1, B_SOUNDBANK_1, B_CONSTRUCT_2
+       '00a0bd00', '009ea2b0', '009ea2e0',   # kits B_EVENTVEC_QUEST_1, B_SOUNDBANK_1, B_CONSTRUCT_2
        '007f9f00',   # kit B_TARGETSORT_1
-       '00aa7590', '00aa75c0', '00aa76d0', '00abc890', '00abc7b0',   # kit B_CHUNKEDFILE_1
+       '00abc890', '00abc7b0',   # kit B_CHUNKEDFILE_1
        '0042bec0', '009c5be0', '009f0080', '009f00f0',   # destructors that both PDBs flag as compiler-generated (EXTRA_RULES 2026-12-19, four conditions): no inline place needed
        '00401490', '0042dae0', '0041c830', '009fc5c0', '009e2540',   # kits B_CALLERNAMES_4, B_CALLERNAMES_10, B_SHARED_1
        '0073cf70', '0078df30', '007936c0', '00513bf0',   # flagged as compiler-generated in both PDBs: ~CIcicleData, two ~PerCreatureInfo (kit B_BANKTREES_1), CMapInfo::operator= (B_CALLERNAMES_6)
@@ -353,6 +353,7 @@ MAY = ('00c69870', '00c69880', '00c698d0', '00c6a280', '00c75530',   # EXTRA_RUL
        '0047ce40',   # STLport 4.6 _algobase.h, inline overload std::fill for unsigned char; expanded in 0x0040E3A0, called in 0x00485B6C and 0x00485F3A, C_ONEFILE_3
        '0090c780',   # tc_village.hpp line 228 in FableWin.pdb, CTCVillage::SetGuardFollowingPlayer; C_NCURE_8
        '00c169d0', '00c16b10', '00c48860',   # libpk header named in the error text of Fable.exe: PKCAutoDeleteArray.h lines 57 and 77, PKCMailbox.h line 63; C_NSOUND_2
+       '00a9c980',   # written by the compiler in both PDBs; called from the deleting destructor of C3DMeshFileDummyObjectChunk 0x00AAB1A0; C_NGDEL_1
        '004aaee0',   # CScriptThing::MsgGetThingsKilled, inline at 0x00EF5272 (account C)
        '0083fbc0', '00841e90',   # kit B_LHNET_2: LHHttpHeaders::Reset, inline in 0x0083FF80 and 0x008405F0; the LAddress constructor, inline at 0x008F8A92 and 0x0090AF00
        '00af6690',   # CComponentInstance::operator=, inline in 0x00AF6D90, 0x00AF6E10 and 0x00AF6ED0 (kit B_ATEXIT_1)

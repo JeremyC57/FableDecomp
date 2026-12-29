@@ -6454,3 +6454,8 @@ date	account	item	kind	status	note
 2026-12-29	C	00ab78d0	naming	claimed	C_NTEXT_10: calls UpdateEvents 00ab6e40 by its old name
 2026-12-29	C	00b1b4d0	naming	released	C_NTEXT_10: left out of the kit, keeps the text of the head (would change from strong to pick-any)
 2026-12-29	C	00cbfb7d	naming	claimed	C_NFAULT_1: cure of the behaviour fault in CSExtractParameterList's copy, thinner carriers
+2026-12-29	C	00a9c9a0	naming	claimed	C_NGDEL_1: twin of 00a9c980, asked for by A
+2026-12-29	C	0099aed0,009cc1d0,0099af00,0099af10,0099af20,0099af70,0099b220,0099b240,0099b2c0,0099b3c0,0099b4d0,0099b510,0099b560,0099b6b0,0099b720,0099b7d0,0099b800,0099b860,0099b8d0,0099b940,0099b9a0,0099be70,0099bf30,0099bff0,0099c120,0099c1e0,0099cc40,01223da0,0122a550	naming	claimed	C_NR402_1: file of 0099aed0 changes, the thin rows join without a change of text
+2026-12-29	C	00a9d3f0,008ceb50,00b24500,00baa870	naming	claimed	C_NGDEL_1 (00a9d3f0), C_NIPT2_1 (008ceb50), C_NR402_3 (00b24500 00baa870)
+2026-12-29	C	00458573,004615fb,00461660,00461695,00461894	naming	claimed	C_NR402_1: unit of 004618c9 (CArmourDef constructor and Transfer), cures an unused copy
+2026-12-29	C	00bd8b30	naming	claimed	C_NR407_5: local CArray replaced by engine/CArray.h; C_NMIX_23 builds on it
