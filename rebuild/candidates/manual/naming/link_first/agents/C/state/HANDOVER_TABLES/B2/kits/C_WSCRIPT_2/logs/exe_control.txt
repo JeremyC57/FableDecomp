@@ -1,0 +1,4 @@
+control: 013bae00 in the place of 013badfc
+NAME 007884f5 own  96 bytes, differing 0 [] 29 ?STrapReset@?A0x555c6ea6@@3VCCharString@@A is 013badfc here
+EXE C_WSCRIPT_2 rows 90 equal to Fable.exe 89 other bytes 0 other target 1
+rc 1

@@ -1,6 +1,6 @@
 # C_WSCRIPT_2: 90 rows make their copies of shared functions with the homes' bytes
 
-Account C kit, made on C's second machine. 90 rows (73 functions of STLport trees, vectors and lists and of the component lookup, 17 others; 0x0042B98B to 0x00CD3093), 90 new tests, no shared header changed, 29 rows with one new compiler flag. No own function changes a byte and none changes its name. Built with VC7.1 RTM (cl 13.10.3077) at 6f19eb851e, gated at GATEDSHA.
+Account C kit, made on C's second machine. 90 rows (73 functions of STLport trees, vectors and lists and of the component lookup, 17 others; 0x0042B98B to 0x00CD3093), 90 new tests, no shared header changed, 29 rows with one new compiler flag. No own function changes a byte and none changes its name. Built with VC7.1 RTM (cl 13.10.3077) at 6f19eb851e, gated at be03216f90.
 
 **Used copies that differ from their home**
 
@@ -82,7 +82,7 @@ All 90 are new. 89 of the old tests linked without the row's object: they held m
 
 **On the built objects:** 90 of 90 own functions equal to Fable.exe with the target of every reference (logs/retail.tsv). Used copies: 131 equal, 0 different; unused and different: 2, both as at HEAD. No copy that differed at HEAD differs in another way now. 90 tests pass (logs/kit_tests.log). Step 6b: 0 clashes, 1 debt of HEAD. No address moves in the name tracker. The access letters of all names are the PDBs'.
 
-A second comparison with Fable.exe (logs/exe.txt) has 89 rows equal and one line for 0x007884F5: equal bytes, but the name `STrapReset` of the unnamed namespace holds the file path, so it is another word in each folder; the address is 0x013BADFC, as retail's.
+A second comparison with Fable.exe (logs/exe.txt) has 90 rows equal, targets included. The row 0x007884F5 needs one line for it (logs/EXE_NAMES.tsv): the name `STrapReset` of the unnamed namespace holds the file path, so it is another word in each folder; its address is 0x013BADFC, as retail's. With another address in that line the comparison stops at this row (logs/exe_control.txt).
 
 On trial objects, before the build:
 
