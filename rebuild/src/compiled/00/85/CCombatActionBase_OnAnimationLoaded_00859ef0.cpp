@@ -18,6 +18,7 @@
 #define FABLE_RETAIL_CTHING
 #define FABLE_RETAIL_CTHING_GETTC_EXPANDED
 #define FABLE_RETAIL_CTCBASE
+#define FABLE_RETAIL_CDEFPOINTER_SETDYNAMICCAST_REREAD
 #define FABLE_RETAIL_DEF_CLASS_BASE
 #define FABLE_RETAIL_CCHARSTRING
 #define FABLE_RETAIL_CDEFSTRINGTABLE
@@ -56,6 +57,7 @@
 #define FABLE_RETAIL_ANIMCOMPONENT
 #define FABLE_RETAIL_CANIMCOMPONENTCOMBATHANDEDNESS_GETTERS
 #define FABLE_RETAIL_CTCBOSS_INCREMENTSTRIKESSINCEHITHERO
+#define FABLE_RETAIL_CDRAWABILITYBUTTONS_WEAPONABILITIES_PASS27   // engine/CMeleeCombatAbilityDef.h
 #define FABLE_RETAIL_CCOMBATABILITY
 #define FABLE_RETAIL_CCOMBATABILITYDATA
 #define FABLE_RETAIL_CTCCOMBAT
@@ -89,6 +91,8 @@
 #include "engine/CGameDefinitionManager.h"
 #include "engine/CDefClassBase.h"
 #include "engine/CParentDefClassBase.h"
+#include "engine/CMeleeCombatAbilityDef.h"
+#include "engine/CMeleeCombatKnockdownEffects.h"
 #include "engine/CAnimationEntry.h"
 #include "engine/CAnimComponentCombatHandedness.h"
 #include "engine/CAnimComponentCombatMisc.h"
@@ -101,28 +105,10 @@
 #include "engine/CAIGameCameraBase.h"
 #include "engine/CGameCameraManager.h"
 
-class CTCCreatureHitNotification : public CTCBase {                   // no engine header (header debt); Ego_r.pdb names
+class CTCCreatureHitNotification : public CTCBase {                   // local: engine/CTCCreatureHitNotification.h does not declare StatGetInterfaceType, which GetTC needs; Ego_r.pdb names
 public:
     static ETCInterfaceType __fastcall StatGetInterfaceType() { return TCI_CREATURE_HIT_NOTIFICATION; }
     void SetHitNotification(const CThing& attacker);                  // 0x008651B0 ?SetHitNotification@CTCCreatureHitNotification@@QAEXABVCThing@@@Z
-};
-
-class CMeleeCombatKnockdownEffects : public CParentDefClassBase { public:   // RTTI : CParentDefClassBase; Ego_r.pdb members (retail offsets)
-    long BlendInFrames;                                     // +0x3c
-    long BlendOutFrames;                                    // +0x40
-    long AttackerLightingChannel;                           // +0x44
-    long TargetLightingChannel;                             // +0x48
-    long EnvironmentTheme;                                  // +0x4c
-    bool CameraFOVChange;                                   // +0x50
-    bool CameraPan;                                         // +0x51
-    float AttackerAndTargetSpeedMultiplier;                 // +0x54
-    bool PauseEntities;                                     // +0x58
-    bool NonAttackingEntities;                              // +0x59
-    bool AttackerInvulnerable;                              // +0x5a
-};
-class CMeleeCombatAbilityDef : public CParentDefClassBase { public:   // RTTI : CParentDefClassBase
-    unsigned char _pad3c[0x60 - 0x3c];                      // FlourishAnimName .. ValidWeaponClasses, Decapitate
-    long KnockDownEffects;                                  // +0x60
 };
 
 namespace {

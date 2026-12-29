@@ -1,0 +1,2 @@
+SAME	0x00417A58 selection 1 -> 2 (pickany) v 0x004196B2 (pickany): ??$GetDef@VCSoundDef@@@CDefinitionManager@@QBE_NABVCCharString@@PAV?$CDefPointer@$$CBVCSoundDef@@@@@Z [comdat_cmp IDENTICAL]
+SAME	0x0064BFBA selection 1 -> 2 (pickany) v 0x00655D28 (pickany): ??$GetSubDef@VCDoorDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCDoorDef@@@@@Z [comdat_cmp IDENTICAL]

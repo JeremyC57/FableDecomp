@@ -1,0 +1,15 @@
+004085f0,00408820	??$SetDynamicCast@$$CBVCDefClassBase@@@?$CDefPointer@$$CBVCControlsDef@@@@QAEXABV?$CDefPointer@$$CBVCDefClassBase@@@@@Z	listed: unbooked, unreached
+004085f0,00408820,00417a58,0051fd80,00cbfb7d	?Get@?$CDefPointer@$$CBVCDefClassBase@@@@QBEPBVCDefClassBase@@XZ	listed: unbooked, unreached
+00417a58	??$SetDynamicCast@$$CBVCDefClassBase@@@?$CDefPointer@$$CBVCSoundDef@@@@QAEXABV?$CDefPointer@$$CBVCDefClassBase@@@@@Z	listed: unbooked, unreached
+0051fd80	??$SetDynamicCast@$$CBVCDefClassBase@@@?$CDefPointer@$$CBVCThingBaseDef@@@@QAEXABV?$CDefPointer@$$CBVCDefClassBase@@@@@Z	listed: unbooked, unreached
+00859ef0	??$SetDynamicCast@$$CBVCDefClassBase@@@?$CDefPointer@$$CBVCMeleeCombatKnockdownEffects@@@@QAEXABV?$CDefPointer@$$CBVCDefClassBase@@@@@Z	listed: unbooked, unreached
+00b26360	??$SetDynamicCast@$$CBVCDefClassBase@@@?$CDefPointer@$$CBVCEngineDef@@@@QAEXABV?$CDefPointer@$$CBVCDefClassBase@@@@@Z	listed: unbooked, unreached
+00b26360	??$SetDynamicCast@$$CBVCDefClassBase@@@?$CDefPointer@$$CBVCEnvironmentDef@@@@QAEXABV?$CDefPointer@$$CBVCDefClassBase@@@@@Z	listed: unbooked, unreached
+00b26360	?InternalGetObject@?$CDefPointer@$$CBVCDefClassBase@@@@QBEPAVCDefPointeeBase@@XZ	listed: unbooked, unreached
+00b26360	??0?$_STLP_alloc_proxy@PAPAVCEngineComponent@@PAV1@V?$allocator@PAVCEngineComponent@@@std@@@std@@QAE@ABV?$allocator@PAVCEngineComponent@@@1@PAPAVCEngineComponent@@@Z	listed: unbooked, unreached
+00b26360	??1?$CDefPointer@$$CBVCDefClassBase@@@@QAE@XZ	listed: unbooked, unreached
+00b26360	?IsNull@?$CDefPointer@$$CBVCDefClassBase@@@@QBE_NXZ	listed: unbooked, unreached
+00b26360	?Release@?$CDefPointer@$$CBVCDefClassBase@@@@QAEXXZ	listed: unbooked, unreached
+00b26360	?Release@?$CDefPointer@$$CBVCEngineDef@@@@QAEXXZ	listed: unbooked, unreached
+00b26360	?Release@?$CDefPointer@$$CBVCEnvironmentDef@@@@QAEXXZ	listed: unbooked, unreached
+00b26360	?deallocate@?$allocator@PAVCEngineComponent@@@std@@QAEXPAPAVCEngineComponent@@I@Z	listed: unbooked, unreached

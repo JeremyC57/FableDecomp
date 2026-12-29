@@ -25,9 +25,10 @@
 //   FABLE_RETAIL_CDEFINITIONMANAGER_GETDEF_NAME_BODY. Retail fact: edi (def) and ebp (&def->Controls) stay live across both vector
 //   operator= calls (0x004087E1..0x004087FA and 0x00408743) with no reload of [esp+0xc], so VC7.1 must know GetDef does not keep
 //   &def; with a declaration-only GetDef it reloads after every call.
-// Layout: engine/CUserProfileManager.h PASSIVEINPUTS + RESETASSIGNEDINPUTS (AssignedInputsAggressive +0x60); CControlsDef restated
-//   on the retail def chain (engine/_quarantine only): Controls +0x3c (Ego_r +0x40 - 4).
+// Layout: engine/CUserProfileManager.h PASSIVEINPUTS + RESETASSIGNEDINPUTS (AssignedInputsAggressive +0x60); engine/CControlsDef.h:
+//   Controls +0x3c (Ego_r +0x40 - 4).
 #define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_CDEFPOINTER_SETDYNAMICCAST_REREAD
 #define FABLE_RETAIL_DEF_CLASS_BASE
 #define FABLE_RETAIL_CGAMECOMPONENT
 #define FABLE_RETAIL_CMAINGAMECOMPONENT
@@ -35,12 +36,14 @@
 #define FABLE_RETAIL_CRESOURCELIST
 #define FABLE_RETAIL_CDEFINITIONMANAGER
 #define FABLE_RETAIL_CGAMEDEFINITIONMANAGER   // hides the non-retail CGameDefinitionManager::GetDef(long, CDefPointer<T>&) so GetDef reads unqualified
+#define FABLE_RETAIL_CDEFINITIONMANAGER_GETDEF_NAME_ORIGINAL_PASS26
 #define FABLE_RETAIL_CDEFINITIONMANAGER_GETDEF_NAME_BODY   // same-TU body of GetDef<T>(const CCharString&, ...) (0x00410820)
 #define FABLE_RETAIL_CSTARTUPDEFINITIONMANAGER
 #define FABLE_RETAIL_CSTARTUPDEFINITIONMANAGER_ISALLOCATED   // inline static IsAllocated() (FableWin 0x01888A60)
 #define FABLE_RETAIL_CSTARTUPDEFINITIONMANAGER_PCLASS   // agentNF31: 0x013B8760 = CStartupDefinitionManager::PClass (FableWin.pdb dynamic initializer / atexit names + Anniversary publics; overlay opt-in)
 #define FABLE_RETAIL_CUSERPROFILEMANAGER_PASSIVEINPUTS
 #define FABLE_RETAIL_CUSERPROFILEMANAGER_RESETASSIGNEDINPUTS
+#define FABLE_RETAIL_CONTROL_SCHEME_PASS32   // engine/CControlsDef.h
 #define FABLE_RETAIL_STLP_VECTOR_C   // required: the vector<CActionInputControl>::operator= call 0x00411B90 (569v557 without it; VECTOR_ASSIGN matches too)
 #define FABLE_RETAIL_STLP_COPY_NOINLINE       // the copy of 0x00411B90 as in its own unit
 #define FABLE_STLP_OUTOFLINE_UNINIT_COPY
@@ -48,15 +51,11 @@
 #include "fable_game.h"
 #include "engine/CUserProfileManager.h"
 #include "engine/CParentDefClassBase.h"
+#include "engine/CControlsDef.h"
 #include "engine/CDefPointer.h"
 #include "engine/CGameDefinitionManager.h"
 #include "engine/CStartupDefinitionManager.h"
 #include "engine/CCountedPointer.h"
-
-class CControlsDef : public CParentDefClassBase {                    // retail layout (Ego_r - 4)
-public:
-    std::vector<CActionInputControl> Controls;                       // +0x3c
-};
 
 extern bool g_bControlSchemeLeftClickIsKing;                         // 0x013B85F4 (descriptive; landed name, CThingFilterIsValidTargetForPlayerCreature 0x00808E40)
 extern unsigned char g_bAggressiveModeAvailable;                     // 0x013B85F3

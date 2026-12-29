@@ -1,0 +1,4 @@
+0048bc40	?IsIncludedInThingScans@CThing@@QBE_NXZ
+00669cb0	??$GetComponent@VCAnimComponentCombatHandedness@@@CAnimationEntry@@QBEXPAPBVCAnimComponentCombatHandedness@@@Z
+00738a00	??$GetComponent@VCAnimComponentCombatMisc@@@CAnimationEntry@@QBEXPAPBVCAnimComponentCombatMisc@@@Z
+0085b0d0	??$GetAllThings@VCThing@@V?$vector@PAVCThing@@V?$allocator@PAVCThing@@@std@@@std@@VCThingFilter_IsValidCombatSpline@?A0x9bd2b486@@@CThingSearchTools@@QBEXABVCThingFilter_IsValidCombatSpline@?A0x9bd2b486@@AAV?$vector@PAVCThing@@V?$allocator@PAVCThing@@@std@@@std@@@Z

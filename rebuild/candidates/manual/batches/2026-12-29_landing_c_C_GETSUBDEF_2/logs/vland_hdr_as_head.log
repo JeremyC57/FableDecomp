@@ -1,0 +1,17 @@
+addr       parity           behav  name
+004085f0   RELOCATION_MATCH PASS   ResetAssignedInputs
+
+WINS: 1
+  004085f0 RELOCATION_MATCH CUserProfileManager::?ResetAssignedInputs@CUserProfileManager@@QAEXXZ
+addr       parity           behav  name
+00408820   RELOCATION_MATCH PASS   ResetAssignedInputsWASD
+
+WINS: 1
+  00408820 RELOCATION_MATCH CUserProfileManager::?ResetAssignedInputsWASD@CUserProfileManager@@QAEXXZ
+addr       parity           behav  name
+00859ef0   WARN SHARED_HEADER_AVAILABLE CTCCreatureHitNotification (engine/CTCCreatureHitNotification.h)
+00859ef0   WARN RELOC_NAME: ??$GetAllThings@VCThing@@V?$vector@PAVCThing@@V?$allocator@PAVCThing@@@std@@@std@@VCThingFilter_IsValidCombatSpline@?A0x9bd2b486@@@CThingSearchTools@@QBEXABVCThingFilter_IsValidCombatSpline@?A0x9bd2b486@@AAV?$vector@PAVCThing@@V?$allocator@PAVCThing@@@std@@@std@@@Z -> 0085b0d0 labelled 'GetAllThings<CThing,std::vector<CThing*,std::allocator<CThing*>_>,CFilter_Bind2<CThingFilter_InMap,std::GetAllThings<CThing,std::vector<CThing*,std::allocator<CThing*>_>,CFilter_Bind2<CThingFilter_InMap,std::unary_negate<CThingFilter_InArea>_>_>'
+00859ef0   RELOCATION_MATCH PASS   OnAnimationLoaded
+
+WINS: 1
+  00859ef0 RELOCATION_MATCH CCombatActionBase::?OnAnimationLoaded@CCombatActionBase@@MAEXXZ

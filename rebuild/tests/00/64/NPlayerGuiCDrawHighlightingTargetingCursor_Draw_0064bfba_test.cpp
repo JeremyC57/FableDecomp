@@ -1,387 +1,179 @@
-#include <assert.h>
+// Behaviour test for 0x0064BFBA: NPlayerGui::CDrawHighlightingTargetingCursor::Draw(info) -- the glow of the targeted thing and the two borders beside it
+// Drawn cases: no thing, the same one, another one; every kind of thing and of component that decides the cursor; glow steps; the borders for the three player modes and a switched-off profile. The copy of the lookup is called alone, too.
 #include <stdio.h>
+#include <stdlib.h>
 #include <string.h>
-#include <math.h>
-#include <string>
-#include <vector>
-#include <algorithm>
-#include <functional>
-enum EHighlightingCursorType { CURSOR_TYPE_NONE=0,CURSOR_TYPE_USABLE=1,CURSOR_TYPE_ENEMY=2,CURSOR_TYPE_ALLY=3,CURSOR_TYPE_HAS_INFORMATION=4,MAX_NO_CURSOR_TYPES=5 };
-enum ETargetingType { TARGETING_USABLE=1 };
-enum ETCInterfaceType { TCI_TARGETING=8,TCI_TARGETED=9,TCI_ON_ACTION_USE=13,TCI_SMASHABLE=78,TCI_GRAPHIC_APPEARANCE_NEW=91,TCI_HERO_GUIDE=107,TCI_SHOP_KEEPER=144,TCI_BATTLE_CHARGE=168,TCI_ACTION_USE_SCRIPTED_HOOK=194,TCI_TAVERN_GAME_MASTER=210,TCI_WIFE=215 };
-enum EPlayerMode { PLAYER_MODE_CONTROL_CREATURE=1,PLAYER_MODE_Z_TARGET=2,PLAYER_MODE_LIGHTNING=40 };
-struct C2DVector { float X,Y; C2DVector(){} C2DVector(float x,float y):X(x),Y(y){} };
-struct C2DExtentsI { long X,Y; C2DExtentsI(long x,long y):X(x),Y(y){} };
-struct C2DBoxF { float TLX,TLY,BRX,BRY;void SetTLPos(const C2DVector&p){TLX=p.X;TLY=p.Y;} };
-// fable_compiler.h -- compiler-specific spellings behind portable names.
-//
-// FABLE_FORCEINLINE: VC7.1's `__forceinline` when the compiler is MSVC (the retail build: the token reaches cl exactly as if it
-// were written out, so the bytes are unchanged), plain `inline` elsewhere (same meaning for the program: forceinline is an
-// inlining request plus `inline` linkage; GCC/Clang decide inlining themselves). Rows and shared headers spell it this way so a
-// GCC/Clang build of the reconstruction does not trip over the MSVC keyword. Never spell `__forceinline` bare in rebuild/
-// (tools/decomp_pipeline/check_portable_spellings.py rejects it; an `#ifdef _MSC_VER`-guarded one is tolerated).
-#ifndef FABLE_COMPILER_H
-#define FABLE_COMPILER_H
-
-#if defined(_MSC_VER)
-#define FABLE_FORCEINLINE __forceinline
-#else
-#define FABLE_FORCEINLINE inline
-#endif
-
-#endif // FABLE_COMPILER_H
-
-#define FABLE_RETAIL_CRGBCOLOUR
-#define FABLE_RETAIL_CRGBCOLOUR_CTOR4_INITIALISE
-#define FABLE_RETAIL_CRGBCOLOUR_CURSOR_COPY_INLINE_PASS22
-class CRGBColour {
-public:
-    union {
-        struct { unsigned char B,G,R,A; };
-        unsigned long IntValue;
-    };
-    CRGBColour() { }
-#if defined(FABLE_RETAIL_CRGBCOLOUR) && defined(FABLE_RETAIL_CRGBCOLOUR_CTOR4_INITIALISE)
-    // Opt-in (chunk 4007, row 0x0061B610; first measured by hand882 on the PC twin 0x0061E6D0): FableWin ??0CRGBColour@@QAE@EEEE@Z is
-    // 18 instructions / 44 bytes at /Od = the four-channel constructor forwarding to ?Initialise@CRGBColour@@QAEXEEEE@Z (19i/48b),
-    // like the three-channel constructor below; the member-store body is 20i/51b. Same release bytes, one more inline layer.
-    CRGBColour(unsigned char r,unsigned char g,unsigned char b,unsigned char a) { Initialise(r,g,b,a); }
-#else
-    CRGBColour(unsigned char r,unsigned char g,unsigned char b,unsigned char a) { R=r; G=g; B=b; A=a; }
-#endif
-#ifdef FABLE_RETAIL_CRGBCOLOUR
-    // Retail opt-in (chunk 724): the PDB's Initialise(r, g, b, a) (?Initialise@CRGBColour@@QAEXEEEE@Z) and the copy constructor
-    // built on it: all four channel bytes are read (as Initialise's arguments) before any is stored, the byte-by-byte copy
-    // retail emits where a CRGBColour is passed by value (CPSCDecalRenderer::InterpolateTo 0x00B1BDA0 into
-    // GFGetInterpolatedColour; GOTCHAS: the landed rows spell the setter `Set`, which neither PDB has).
-    void Initialise(unsigned char r,unsigned char g,unsigned char b,unsigned char a) { R=r; G=g; B=b; A=a; }
-#ifdef FABLE_RETAIL_CRGBCOLOUR_CURSOR_COPY_INLINE_PASS22
-    // Native0064BFBA expands both fade-colour copies; ordinary size budget also expands unrelated native calls.
-    FABLE_FORCEINLINE CRGBColour(const CRGBColour& colour) { Initialise(colour.R,colour.G,colour.B,colour.A); }
-#else
-    CRGBColour(const CRGBColour& colour) { Initialise(colour.R,colour.G,colour.B,colour.A); }
-#endif
-    // Codex pass 13 (rows 0x00EEDC20 / 0x00E8BEF0): FableWin ??0CRGBColour@@QAE@EEE@Z, inline in retail (R, G, B then A = 0xFF stored
-    // in order through Initialise).
-    CRGBColour(unsigned char r,unsigned char g,unsigned char b) { Initialise(r,g,b,255); }
-#elif defined(FABLE_RETAIL_CRGBCOLOUR_DWORD_COPY)
-    // Retail opt-in (chunk 1018, row 0x00405220 TransferIMEColour): the PDB copy constructor ??0CRGBColour@@QAE@ABV0@@Z copies the
-    // colour as one dword in that TU (`mov ecx,[esp+18h] ; mov [esp+10h],ecx` at 0x00405251 / 0x0040525A).
-    CRGBColour(const CRGBColour& colour) : IntValue(colour.IntValue) { }
-#elif defined(FABLE_RETAIL_CRGBCOLOUR_FORCEINLINE_COPY)
-    // Opt-in (chunk 2051, row 0x0042EC7C CNewFrontendGameComponent::Run): the default copy body, forced. In a size TU c2 refuses this
-    // plain inline with no score (the by-value CXMVPlayer::SetClearColour argument was a call) where retail copies the four bytes in
-    // R, G, B, A order in place (0x0042ED68); GOTCHAS chunk 268: "a by-value CRGBColour argument built in its slot needs a
-    // __forceinline user copy ctor".
-    FABLE_FORCEINLINE CRGBColour(const CRGBColour& colour) { R=colour.R; G=colour.G; B=colour.B; A=colour.A; }
-#else
-    CRGBColour(const CRGBColour& colour) { R=colour.R; G=colour.G; B=colour.B; A=colour.A; }
-#endif
-#ifdef FABLE_RETAIL_CRGBCOLOUR_GETASINT
-    // Opt-in (chunk 2032, row 0x00BA6FF0): FableWin.pdb ?GetAsInt@CRGBColour@@QBEKXZ (no Ego_r.pdb or Fable.exe copy): the packed dword
-    // read in place (0x00BA7732 `mov edx,[esp+18h] ; push edx` hands the silhouette colour to DrawAlphaBoundingBox's unsigned long).
-    unsigned long GetAsInt() const { return IntValue; }
-#endif
-#ifdef FABLE_RETAIL_CRGBCOLOUR_GETD3DCOLOR
-    // Retail opt-in (chunk 2018, row 0x00B2B180): Ego_r.pdb / FableWin.pdb ?GetD3DCOLOR@CRGBColour@@QBEKXZ, inline in retail (the B, G, R,
-    // A bytes are a D3DCOLOR dword: 0x00B2B4BA `mov edx,[eax+8]` stores the blend's DiffuseColour into a vertex as one dword).
-    // The dword read is the body: FableWin.pdb's debug COMDAT 0x02CCFDA0 fills one 0x20-byte slot, like GetAsInt 0x02284290 and GetR
-    // 0x01D73670 (a four-channel packing is over 50 bytes at /Od). The channel packing in CRenderManager2D::Draw2DLine 0x009DD96E /
-    // Draw2DTexture 0x009DC6ED is those rows' own expression over GetA / GetR / GetG / GetB (landing fz, 2026-11-13).
-    unsigned long GetD3DCOLOR() const { return IntValue; }
-#endif
-    unsigned char GetR() const { return R; }
-    unsigned char GetG() const { return G; }
-    unsigned char GetB() const { return B; }
-    unsigned char GetA() const { return A; }
-};
-namespace NGraphicAppearance {
-enum EAppearanceMeshEffectPriority { MESH_EFFECT_PRIORITY_TARGETING=3 };
-struct CTCGraphicAppearance { static ETCInterfaceType StatGetInterfaceType(){return TCI_GRAPHIC_APPEARANCE_NEW;} void ClearHighlighted(void*key){ClearMeshEffect(key);} long Cleared,Highlighted;float WorldWidth,ScreenWidth;CRGBColour Colour;void*Owner;CTCGraphicAppearance():Cleared(0),Highlighted(0),WorldWidth(0),ScreenWidth(0),Owner(0){}
- void ClearMeshEffect(void*p){assert(p);++Cleared;Owner=p;}
- void SetAsHighlighted(float w,float s,const CRGBColour&c,bool a,bool b,EAppearanceMeshEffectPriority p,void*o){assert(a&&b&&p==MESH_EFFECT_PRIORITY_TARGETING&&o);++Highlighted;WorldWidth=w;ScreenWidth=s;Colour=c;Owner=o;}
-};
-}
-using namespace NGraphicAppearance;
-struct CDoorDef{};template<class T>struct CDefPointer { T*Data;CDefPointer():Data(0){} };
-struct CDefClassBase {bool Door;CDefClassBase():Door(false){}bool GetSubDef(CDefPointer<const CDoorDef>*p)const{static CDoorDef d;p->Data=Door?&d:0;return Door;} };
-struct CThing {
- void*Interfaces[256];bool Alive,Vulnerable;long Type;std::string DefName;CDefClassBase Def;
- CThing():Alive(true),Vulnerable(false),Type(0),DefName("ordinary"){memset(Interfaces,0,sizeof Interfaces);}
- template<class T>bool GetTC(ETCInterfaceType k,T**p){*p=(T*)Interfaces[k];return *p!=0;}
- template<class T>bool PeekTC(ETCInterfaceType k,const T**p)const{*p=(const T*)Interfaces[k];return *p!=0;}
- template<class T>bool GetTC(T**p){return GetTC(T::StatGetInterfaceType(),p);}
- template<class T>bool PeekTC(const T**p)const{return PeekTC(T::StatGetInterfaceType(),p);}
- bool IsDead()const{return !Alive;}bool HasTC(ETCInterfaceType k)const{return Interfaces[k]!=0;}long GetType()const{return Type;}
- const CDefClassBase*GetPBaseDef()const{return &Def;}const std::string&GetDefName()const{return DefName;}
- CTCGraphicAppearance*GetTCGraphicAppearance(){return (CTCGraphicAppearance*)Interfaces[TCI_GRAPHIC_APPEARANCE_NEW];}
-};
-struct CThingAICreature: CThing {bool Information;CThingAICreature():Information(false){Type=1;}bool GetHasInformation()const{return Information;} };
-struct CThingPlayerCreature: CThing {};
-template<class T>struct CIntelligentPointer {T*Data;CIntelligentPointer():Data(0){}T*Get()const{return Data;}T*operator->()const{return Data;}T&operator*()const{return *Data;}CIntelligentPointer&operator=(T*p){Data=p;return *this;}};
-template<class T>bool operator!=(T*p,const CIntelligentPointer<T>&q){return p!=q.Data;}
-template<class T>bool operator==(const CIntelligentPointer<T>&q,const T*p){return p==q.Data;}
-#ifdef _MSC_VER
-#define FABLE_FASTCALL __fastcall
-#else
-#define FABLE_FASTCALL
-#endif
-template<class T> inline bool FABLE_FASTCALL operator!=(const CIntelligentPointer<T>& pointer,int) {
-    return pointer.Get()!=0;
-}
-#define FABLE_RETAIL_IS_THING_ALIVE
-#ifndef FABLE_ENGINE_THINGALIVE_H
-#define FABLE_ENGINE_THINGALIVE_H
-
-// Retail opt-in (Codex pass 17): original IS_THING_ALIVE<T>(const T&),
-// FableWin instantiation 01CCA150 called by the donor IsRunnable.
-#ifdef FABLE_RETAIL_IS_THING_ALIVE
-#ifdef FABLE_RETAIL_IS_THING_DEAD_DECL_ONLY
-// Retail opt-in (Codex pass22,row00927F30): original externally provided instantiation.
-template<class T> bool FABLE_FASTCALL IS_THING_DEAD(const T&);
-#else
-template<class T> inline bool FABLE_FASTCALL IS_THING_DEAD(const T& thing) {return thing==0||thing->IsDead();}
-#endif
-#if defined(FABLE_RETAIL_IS_THING_ALIVE_NOINLINE) && defined(_MSC_VER)
-// Per-TU opt-in (chunk 1021, row 0x0076D2F0 CTCEnemy::AreThingsEnemies): the same body kept out of line, as that TU calls the
-// IS_THING_ALIVE<const CThingPlayerCreature*> COMDAT 0x0043DBF0 (`lea ecx,[esp+1Ch] ; call 0x0043DBF0`, 0x0076D3C2). The visible
-// body tells VC7.1 the callee keeps no reference to the caller's pointer local, so its frame word is shared, as retail does.
-template<class T> __declspec(noinline) bool FABLE_FASTCALL IS_THING_ALIVE(const T& thing) {
-#else
-template<class T> inline bool FABLE_FASTCALL IS_THING_ALIVE(const T& thing) {
-#endif
-    if(thing!=0) {
-        if(!thing->IsDead()) return true;
-    }
-    return false;
-}
-#endif
-#endif
-
-
-struct CTCTargetingBase {static ETCInterfaceType StatGetInterfaceType(){return TCI_TARGETING;}CThing*Target;bool Usable,InRange;CTCTargetingBase():Target(0),Usable(false),InRange(false){}CThing*GetPTargetedThing()const{return Target;}bool IsTargetedThingOfType(ETargetingType t)const{assert(t==TARGETING_USABLE);return Usable;}bool IsTargetedThingInRange(long x)const{assert(x==1);return InRange;} };
-namespace NTargeting { bool IsThingVulnerableToMeleeStrikesFromThing(const CThing&a,const CThing&){return a.Vulnerable;} }
-struct CTCShop {bool Available;CTCShop():Available(false){}bool IsShopKeeperAvailable()const{return Available;}};
-struct CTCShopKeeper {static ETCInterfaceType StatGetInterfaceType(){return TCI_SHOP_KEEPER;}CTCShop*Shop;CTCShopKeeper():Shop(0){}CTCShop*GetShopTC(){return Shop;}};
-struct CTCTavernGameMaster {static ETCInterfaceType StatGetInterfaceType(){return TCI_TAVERN_GAME_MASTER;}void*Game;CTCTavernGameMaster():Game(0){}void*GetGame(){return Game;}};
-struct CTCWife {static ETCInterfaceType StatGetInterfaceType(){return TCI_WIFE;}bool Married,Love,Sex;CTCWife():Married(false),Love(false),Sex(false){}bool IsMarriedToThePlayer()const{return Married;}bool IsInLoveWithHero()const{return Love;}bool IsOfferingSex()const{return Sex;}};
-struct CTCBattleCharge {static ETCInterfaceType StatGetInterfaceType(){return TCI_BATTLE_CHARGE;}CThing*Target;bool Active;CTCBattleCharge():Target(0),Active(false){}bool IsBattleChargeZTargetting()const{return Active;}CThing*GetPTarget()const{return Target;}};
-struct CTCActionUseBase {static ETCInterfaceType StatGetInterfaceType(){return TCI_ON_ACTION_USE;}bool Usable;CTCActionUseBase():Usable(true){}bool IsUsable()const{return Usable;}};
-struct CTCActionUseScriptedHook {static ETCInterfaceType StatGetInterfaceType(){return TCI_ACTION_USE_SCRIPTED_HOOK;}bool Usable;CTCActionUseScriptedHook():Usable(true){}bool IsUsable()const{return Usable;}};
-struct CTCTargeted {static ETCInterfaceType StatGetInterfaceType(){return TCI_TARGETED;}bool Glow;CTCTargeted():Glow(true){}bool IsToUseTargetGlow()const{return Glow;}};
-struct CPlayer {CThingPlayerCreature*Hero;EPlayerMode Mode;bool ZMode;CPlayer():Hero(0),Mode(PLAYER_MODE_CONTROL_CREATURE),ZMode(false){}const CThingPlayerCreature*PeekPControlledCreature()const{return Hero;}EPlayerMode GetCurrentMode()const{return Mode;}bool HasMode(EPlayerMode m)const{assert(m==PLAYER_MODE_Z_TARGET);return ZMode;} };
-struct CPlayerManager {CPlayer Player;CPlayer&GetMainPlayer(){return Player;}};
-struct CWorld {bool MapTableShowQuestCardsOnUsed;CWorld():MapTableShowQuestCardsOnUsed(false){}bool IsMapTableToShowQuestCardsWhenUsed()const{return MapTableShowQuestCardsOnUsed;}};
-struct CPlayerGuiDef {
- CRGBColour HighlightStartColour[5],HighlightEndColour[5];float HighlightStartWidthWorldSpace[5],HighlightEndWidthWorldSpace[5],HighlightStartWidthScreenSpace[5],HighlightEndWidthScreenSpace[5];long HighlightFadeSteps[5];
- unsigned long TargetingBorderLeftGraphic,TargetingBorderRightGraphic;C2DVector TargetingBorderLeftPos,TargetingBorderRightPos;
-};
-static CPlayerGuiDef Gui;
-struct CPlayerGui {static const CPlayerGuiDef&PeekGuiDef(){return Gui;}};
-struct CUserProfileManager {bool UseNewProfileValues,ShowTargetingStatusNewProfile,ShowTargetingStatus;static CUserProfileManager&Get(){static CUserProfileManager p;return p;}bool GetShowTargetingStatus()const{return UseNewProfileValues?ShowTargetingStatusNewProfile:ShowTargetingStatus;} };
-struct CDisplayManager {long Width,Height;C2DExtentsI GetRenderTargetDimensions(){return C2DExtentsI(Width,Height);}};
-static CDisplayManager Display;static CDisplayManager*GPDisplayManager=&Display;
-struct CGraphicDataBank {unsigned long Width,Height;unsigned long GetGraphicMaxWidth(unsigned long x)const{assert(x==Gui.TargetingBorderLeftGraphic);return Width;}unsigned long GetGraphicMaxHeight(unsigned long x)const{assert(x==Gui.TargetingBorderLeftGraphic);return Height;}};
-enum EEngine2DLayer {ENGINE_2D_LAYER_0=0x43};enum EEnginePrimitiveBlendMode {ENGINE_PRIMITIVE_BLEND_ALPHA=2};enum EEngineInterpolationSet {ENGINE_INTERPOLATION_SET_ALWAYSUPDATE=0};
-struct CEnginePrimitive2DSprite {C2DBoxF Box;unsigned long Graphic;unsigned char Alpha;
- CEnginePrimitive2DSprite(unsigned long id,const C2DBoxF&box,EEngine2DLayer layer,unsigned long graphic,unsigned long frame,EEnginePrimitiveBlendMode blend,EEngineInterpolationSet interpolation,float a,float b,unsigned char alpha,unsigned char red,unsigned char green,unsigned char blue,unsigned long flags):Box(box),Graphic(graphic),Alpha(alpha){assert(id==0&&layer==ENGINE_2D_LAYER_0&&frame==0&&blend==ENGINE_PRIMITIVE_BLEND_ALPHA&&interpolation==0&&a==0&&b==0&&red==255&&green==255&&blue==255&&flags==2);}
-};
-struct CEnginePrimitiveHandle {long Clears;CEnginePrimitiveHandle():Clears(0){}void Clear(){++Clears;}};
-struct CIEngine {long Calls;C2DBoxF Boxes[2];unsigned long Graphics[2];unsigned char Alphas[2];CEnginePrimitiveHandle*Handles[2];CIEngine():Calls(0){}void SetPersistentPrimitive(CEnginePrimitiveHandle&h,const CEnginePrimitive2DSprite&s,unsigned long flags){assert(Calls<2&&flags==0xc0);Handles[Calls]=&h;Boxes[Calls]=s.Box;Graphics[Calls]=s.Graphic;Alphas[Calls]=s.Alpha;++Calls;}};
-struct CEnginePrimitivePrepareInfo {CIEngine&Engine;CEnginePrimitivePrepareInfo(CIEngine&e):Engine(e){}};
-namespace NPlayerGui {
-C2DVector GFAnchorToTopLeft(const C2DVector&p){return p;}
-C2DVector GFAnchorToTopRight(const C2DVector&p){return C2DVector(Display.Width+p.X-640.0f,p.Y);}
-struct CDrawHighlightingTargetingCursor {
- CPlayerManager&PlayerManager;CWorld&World;const CGraphicDataBank&Bank;bool Drawing;std::vector<CEnginePrimitiveHandle>PrimitiveHandles;CIntelligentPointer<CThing>PTargetedThing;EHighlightingCursorType CursorType;CRGBColour CurrentColour;float CurrentWidthWorldSpace,CurrentWidthScreenSpace;long CurrentFadeStep;unsigned char Alpha;
- CDrawHighlightingTargetingCursor(CPlayerManager&m,CWorld&w,const CGraphicDataBank&b):PlayerManager(m),World(w),Bank(b),Drawing(false),PrimitiveHandles(2),CursorType(CURSOR_TYPE_NONE),CurrentWidthWorldSpace(0),CurrentWidthScreenSpace(0),CurrentFadeStep(0),Alpha(128){memset(&CurrentColour,0,sizeof CurrentColour);}
- void SetAsDrawing(bool drawing){Drawing=drawing;}CPlayer&GetPlayer(){return PlayerManager.GetMainPlayer();}unsigned char ScaleAlpha(unsigned char a)const{assert(a==255);return Alpha;}void Draw(const CEnginePrimitivePrepareInfo&);
-};
-}
-// BEGIN_AUTHORED_BODY
-void NPlayerGui::CDrawHighlightingTargetingCursor::Draw(const CEnginePrimitivePrepareInfo& info)
+#include <stdarg.h>
+static int g_fails;
+#define CHECK(c) do { if (!(c)) { if (++g_fails < 20) printf("line %d: %s\n", __LINE__, #c); } } while (0)
+static char g_log[8192]; static void Log(const char* what) { strcat(g_log, what); strcat(g_log, " "); }
+#define EXPECT(s) do { if (strcmp(g_log, s)) { if (++g_fails < 20) printf("line %d: ran      %s\n   expected %s\n", __LINE__, g_log, s); } g_log[0] = 0; } while (0)
+template<class T> static T& At(void* object, int offset) { return *(T*)((char*)object + offset); }
+#pragma warning(disable: 4101 4035)
+static void LogF(const char* format, ...) { char line[400]; va_list v; va_start(v, format); vsprintf(line, format, v); va_end(v); if (strlen(g_log) + strlen(line) + 2 < sizeof g_log) Log(line); }
+struct Text { char Chars[120]; }; static int g_strings;                   // the text object behind a CCharString; how many CCharStrings live
+static void NewText(Text** self, const char* text) { Text* t = (Text*)malloc(sizeof(Text)); strcpy(t->Chars, text); *self = t; ++g_strings; }
+extern "C" void* __fastcall MakeString(Text** self, void*, const char* text, long length) { CHECK(length == -1); NewText(self, text); return self; }
+extern "C" void __fastcall FreeString(Text** self) { CHECK(*self != 0); free(*self); *self = 0; --g_strings; }
+#pragma comment(linker, "/alternatename:??0CCharString@@QAE@PBDJ@Z=@MakeString@16")
+#pragma comment(linker, "/alternatename:??1CCharString@@QAE@XZ=@FreeString@4")
+static void* g_defTable[16]; static char g_defs[3][0xC0]; static long g_others;   // definitions by number; what others hold of each
+static void __fastcall Wrong(void*) { ++g_fails; printf("unexpected virtual call\n"); exit(1); }
+static void __fastcall DeleteDefinition(void* d) { LogF("gone%d", ((char*)d - g_defs[0]) / 0xC0); }
+static void SetDefinitions(long others)
 {
-    const CThingPlayerCreature* pcreature = GetPlayer().PeekPControlledCreature();
-    const CTCTargetingBase* ptc_targeting;
-    pcreature->PeekTC(&ptc_targeting);
-    const CPlayerGuiDef& player_gui_def = CPlayerGui::PeekGuiDef();
-    if (ptc_targeting->GetPTargetedThing() != PTargetedThing) {
-        if (IS_THING_ALIVE(PTargetedThing) && PTargetedThing->GetTCGraphicAppearance() != 0)
-            PTargetedThing->GetTCGraphicAppearance()->ClearHighlighted(this);
-        PTargetedThing = ptc_targeting->GetPTargetedThing();
-        CursorType = CURSOR_TYPE_NONE;
-    }
-    if (PTargetedThing.Get() != 0) {
-        SetAsDrawing(true);
-        CDefPointer<const CDoorDef> pdoor_def;
-        EHighlightingCursorType cursor_type = CURSOR_TYPE_NONE;
-        if (ptc_targeting->IsTargetedThingOfType(TARGETING_USABLE)) {
-            if (ptc_targeting->IsTargetedThingInRange(1))
-                cursor_type = CURSOR_TYPE_USABLE;
-        } else if (NTargeting::IsThingVulnerableToMeleeStrikesFromThing(*PTargetedThing, *pcreature)) {
-            cursor_type = CURSOR_TYPE_ENEMY;
-        } else if (!PTargetedThing->GetPBaseDef()->GetSubDef(&pdoor_def) && PTargetedThing->HasTC(TCI_SMASHABLE)) {
-            cursor_type = CURSOR_TYPE_ENEMY;
-        } else {
-            cursor_type = CURSOR_TYPE_ALLY;
-            if (PTargetedThing->GetType() == 1) {
-                CThingAICreature* pai_creature = (CThingAICreature*)PTargetedThing.Get();
-                CTCShopKeeper* tc_shopkeeper;
-                CTCTavernGameMaster* tc_taverngamemaster;
-                const CTCWife* ptc_wife;
-                if (pai_creature->GetHasInformation()
-                    || (pai_creature->GetTC(&tc_shopkeeper) && tc_shopkeeper->GetShopTC() != 0
-                        && tc_shopkeeper->GetShopTC()->IsShopKeeperAvailable())
-                    || (pai_creature->GetTC(&tc_taverngamemaster) && tc_taverngamemaster->GetGame() != 0)
-                    || (pai_creature->PeekTC(&ptc_wife)
-                        && ((!ptc_wife->IsMarriedToThePlayer() && ptc_wife->IsInLoveWithHero())
-                            || (ptc_wife->IsMarriedToThePlayer() && ptc_wife->IsOfferingSex()))))
-                    cursor_type = CURSOR_TYPE_HAS_INFORMATION;
-            }
-        }
-        if (IS_THING_ALIVE(PTargetedThing)) {
-            const CTCBattleCharge* ptc_battlecharge;
-            if (PTargetedThing->HasTC(TCI_HERO_GUIDE)) {
-                if (World.IsMapTableToShowQuestCardsWhenUsed())
-                    cursor_type = CURSOR_TYPE_USABLE;
-                else
-                    cursor_type = CURSOR_TYPE_NONE;
-            } else if (PTargetedThing->GetDefName() == "CREATURE_DEMON_DOOR_FACE_01") {
-                cursor_type = CURSOR_TYPE_USABLE;
-            } else if (PTargetedThing->GetDefName() == "CREATURE_NW_DEMON_DOOR_FACE_01") {
-                cursor_type = CURSOR_TYPE_USABLE;
-            } else {
-                if (GetPlayer().PeekPControlledCreature()->PeekTC(&ptc_battlecharge) && ptc_battlecharge->IsBattleChargeZTargetting()
-                    && PTargetedThing == ptc_battlecharge->GetPTarget())
-                    cursor_type = CURSOR_TYPE_ENEMY;
-            }
-        }
-        if (cursor_type == CURSOR_TYPE_USABLE) {
-            const CTCActionUseBase* ptc_action_use;
-            if (PTargetedThing->PeekTC(&ptc_action_use)) {
-                if (!ptc_action_use->IsUsable())
-                    cursor_type = CURSOR_TYPE_NONE;
-            } else {
-                const CTCActionUseScriptedHook* ptc_action_use_hook = 0;
-                if (PTargetedThing->PeekTC(&ptc_action_use_hook)) {
-                    if (!ptc_action_use_hook->IsUsable())
-                        cursor_type = CURSOR_TYPE_NONE;
-                }
-            }
-        }
-        if (cursor_type != CursorType) {
-            CursorType = cursor_type;
-            CurrentColour = player_gui_def.HighlightStartColour[cursor_type];
-            CurrentWidthWorldSpace = player_gui_def.HighlightStartWidthWorldSpace[cursor_type];
-            CurrentWidthScreenSpace = player_gui_def.HighlightStartWidthScreenSpace[cursor_type];
-            CurrentFadeStep = 0;
-        }
-        if (CurrentFadeStep < player_gui_def.HighlightFadeSteps[CursorType]) {
-            CurrentWidthWorldSpace += (player_gui_def.HighlightEndWidthWorldSpace[CursorType] - player_gui_def.HighlightStartWidthWorldSpace[CursorType])
-                                      / (float)player_gui_def.HighlightFadeSteps[CursorType];
-            CurrentWidthScreenSpace += (player_gui_def.HighlightEndWidthScreenSpace[CursorType] - player_gui_def.HighlightStartWidthScreenSpace[CursorType])
-                                       / (float)player_gui_def.HighlightFadeSteps[CursorType];
-            CRGBColour start_col = player_gui_def.HighlightStartColour[CursorType];
-            CRGBColour end_col = player_gui_def.HighlightEndColour[CursorType];
-            long fade_steps = player_gui_def.HighlightFadeSteps[CursorType];
-            CurrentColour.R += (unsigned char)((end_col.R - start_col.R) / fade_steps);
-            CurrentColour.G += (unsigned char)((end_col.G - start_col.G) / fade_steps);
-            CurrentColour.B += (unsigned char)((end_col.B - start_col.B) / fade_steps);
-            CurrentColour.A += (unsigned char)((end_col.A - start_col.A) / fade_steps);
-            CTCGraphicAppearance* ptc_appearance;
-            if (PTargetedThing->GetTC(&ptc_appearance)) {
-                const CTCTargeted* ptc_targeted;
-                if (!PTargetedThing->PeekTC(&ptc_targeted) || ptc_targeted->IsToUseTargetGlow())
-                    ptc_appearance->SetAsHighlighted(CurrentWidthWorldSpace, CurrentWidthScreenSpace, CurrentColour, true, true,
-                                                 MESH_EFFECT_PRIORITY_TARGETING, this);
-            }
-            ++CurrentFadeStep;
-        }
-        bool added_primitives = false;
-        if (CUserProfileManager::Get().GetShowTargetingStatus() && CursorType == CURSOR_TYPE_ENEMY
-            && (GetPlayer().GetCurrentMode() == PLAYER_MODE_Z_TARGET
-                || (GetPlayer().GetCurrentMode() == PLAYER_MODE_LIGHTNING
-                    && GetPlayer().HasMode(PLAYER_MODE_Z_TARGET)))) {
-            const CPlayerGuiDef& gui_def = CPlayerGui::PeekGuiDef();
-            const long& border_graphic = gui_def.TargetingBorderLeftGraphic;
-            float graphic_width = (float)(Bank.GetGraphicMaxWidth(border_graphic) * GPDisplayManager->GetRenderTargetDimensions().X)
-                          / 640.0f;
-            float graphic_height = (float)(Bank.GetGraphicMaxHeight(border_graphic) * GPDisplayManager->GetRenderTargetDimensions().Y)
-                           / 480.0f;
-            C2DBoxF indicator_box;
-            indicator_box.SetTLPos(NPlayerGui::GFAnchorToTopLeft(gui_def.TargetingBorderLeftPos));
-            indicator_box.BRX = indicator_box.TLX + graphic_width;
-            indicator_box.TLY = ((float)GPDisplayManager->GetRenderTargetDimensions().Y - graphic_height) * 0.5f;
-            indicator_box.BRY = indicator_box.TLY + graphic_height;
-            CEnginePrimitive2DSprite left_sprite(0, indicator_box, ENGINE_2D_LAYER_0, gui_def.TargetingBorderLeftGraphic, 0, ENGINE_PRIMITIVE_BLEND_ALPHA, (EEngineInterpolationSet)0, 0.0f, 0.0f, ScaleAlpha(0xff),
-                                          0xff, 0xff, 0xff, 2);
-            info.Engine.SetPersistentPrimitive(PrimitiveHandles[0], left_sprite, 0xc0);
-            indicator_box.SetTLPos(NPlayerGui::GFAnchorToTopRight(gui_def.TargetingBorderRightPos));
-            indicator_box.BRX = (float)GPDisplayManager->GetRenderTargetDimensions().X - gui_def.TargetingBorderLeftPos.X;
-            indicator_box.TLX = indicator_box.BRX - graphic_width;
-            indicator_box.TLY = ((float)GPDisplayManager->GetRenderTargetDimensions().Y - graphic_height) * 0.5f;
-            indicator_box.BRY = indicator_box.TLY + graphic_height;
-            CEnginePrimitive2DSprite right_sprite(0, indicator_box, ENGINE_2D_LAYER_0, gui_def.TargetingBorderRightGraphic, 0, ENGINE_PRIMITIVE_BLEND_ALPHA, (EEngineInterpolationSet)0, 0.0f, 0.0f, ScaleAlpha(0xff),
-                                           0xff, 0xff, 0xff, 2);
-            info.Engine.SetPersistentPrimitive(PrimitiveHandles[1], right_sprite, 0xc0);
-            added_primitives = true;
-        }
-        if (!added_primitives) {
-            std::for_each(PrimitiveHandles.begin(), PrimitiveHandles.end(), std::mem_fun_ref(&CEnginePrimitiveHandle::Clear));
-        }
-    }
+    int i; g_others = others; for (i = 0; i < 16; ++i) g_defTable[i] = (void*)Wrong; g_defTable[1] = (void*)DeleteDefinition; memset(g_defs, 0, sizeof g_defs);
+    for (i = 0; i < 3; ++i) { At<void*>(g_defs[i], 0) = g_defTable; At<long>(g_defs[i], 4) = others; }
 }
-// END_AUTHORED_BODY
-// END_AUTHORED_BODY
-static bool Near(float a,float b){return fabs((double)a-b)<0.0001;}
-int main(){
- for(int c=0;c<4096;++c){
-  for(int i=0;i<5;++i){
-   Gui.HighlightStartColour[i].R=(unsigned char)(96+i*8);Gui.HighlightStartColour[i].G=(unsigned char)(112+i*8);Gui.HighlightStartColour[i].B=(unsigned char)(128+i*8);Gui.HighlightStartColour[i].A=(unsigned char)(144+i*8);
-   int delta=(c&16)?-16:16;Gui.HighlightEndColour[i].R=(unsigned char)(Gui.HighlightStartColour[i].R+delta);Gui.HighlightEndColour[i].G=(unsigned char)(Gui.HighlightStartColour[i].G+delta);Gui.HighlightEndColour[i].B=(unsigned char)(Gui.HighlightStartColour[i].B+delta);Gui.HighlightEndColour[i].A=(unsigned char)(Gui.HighlightStartColour[i].A+delta);
-   Gui.HighlightStartWidthWorldSpace[i]=2.0f+i;Gui.HighlightEndWidthWorldSpace[i]=6.0f+i;Gui.HighlightStartWidthScreenSpace[i]=4.0f+i;Gui.HighlightEndWidthScreenSpace[i]=12.0f+i;Gui.HighlightFadeSteps[i]=4;
-  }
-  Gui.TargetingBorderLeftGraphic=11;Gui.TargetingBorderRightGraphic=12;Gui.TargetingBorderLeftPos=C2DVector(12,20);Gui.TargetingBorderRightPos=C2DVector(-30,40);
-  Display.Width=(c&128)?1280:640;Display.Height=(c&256)?960:480;CGraphicDataBank bank;bank.Width=16;bank.Height=24;
-  CThingAICreature target,old;CThingPlayerCreature hero;CTCTargetingBase targeting;CTCBattleCharge charge;CTCShop shop;CTCShopKeeper keeper;CTCTavernGameMaster tavern;CTCWife wife;CTCActionUseBase action;CTCActionUseScriptedHook hook;CTCTargeted targeted;CTCGraphicAppearance appearance,oldappearance;
-  CPlayerManager manager;manager.Player.Hero=&hero;manager.Player.Mode=(c/16)%3==0?PLAYER_MODE_CONTROL_CREATURE:((c/16)%3==1?PLAYER_MODE_Z_TARGET:PLAYER_MODE_LIGHTNING);manager.Player.ZMode=(c&128)!=0;hero.Interfaces[TCI_TARGETING]=&targeting;hero.Interfaces[TCI_BATTLE_CHARGE]=&charge;
-  CWorld world;world.MapTableShowQuestCardsOnUsed=(c&256)!=0;int shape=c%16;bool present=shape!=0;targeting.Target=present?&target:0;EHighlightingCursorType wanted=CURSOR_TYPE_ALLY;
-  switch(shape){
-   case 0:wanted=CURSOR_TYPE_NONE;break;
-   case 1:targeting.Usable=true;wanted=CURSOR_TYPE_NONE;break;
-   case 2:targeting.Usable=targeting.InRange=true;wanted=CURSOR_TYPE_USABLE;break;
-   case 3:target.Vulnerable=true;wanted=CURSOR_TYPE_ENEMY;break;
-   case 4:target.Interfaces[TCI_SMASHABLE]=&target;wanted=CURSOR_TYPE_ENEMY;break;
-   case 5:target.Interfaces[TCI_SMASHABLE]=&target;target.Def.Door=true;break;
-   case 6:target.Information=true;wanted=CURSOR_TYPE_HAS_INFORMATION;break;
-   case 7:shop.Available=true;keeper.Shop=&shop;target.Interfaces[TCI_SHOP_KEEPER]=&keeper;wanted=CURSOR_TYPE_HAS_INFORMATION;break;
-   case 8:tavern.Game=&target;target.Interfaces[TCI_TAVERN_GAME_MASTER]=&tavern;wanted=CURSOR_TYPE_HAS_INFORMATION;break;
-   case 9:wife.Love=true;target.Interfaces[TCI_WIFE]=&wife;wanted=CURSOR_TYPE_HAS_INFORMATION;break;
-   case 10:wife.Married=wife.Sex=true;target.Interfaces[TCI_WIFE]=&wife;wanted=CURSOR_TYPE_HAS_INFORMATION;break;
-   case 11:target.Type=0;break;
-   case 12:target.Interfaces[TCI_HERO_GUIDE]=&target;wanted=world.MapTableShowQuestCardsOnUsed?CURSOR_TYPE_USABLE:CURSOR_TYPE_NONE;break;
-   case 13:target.DefName=(c&512)?"CREATURE_DEMON_DOOR_FACE_01":"CREATURE_NW_DEMON_DOOR_FACE_01";wanted=CURSOR_TYPE_USABLE;break;
-   case 14:charge.Active=(c&1024)!=0;charge.Target=&target;wanted=charge.Active?CURSOR_TYPE_ENEMY:CURSOR_TYPE_ALLY;break;
-   case 15:targeting.Usable=targeting.InRange=true;target.Interfaces[TCI_ACTION_USE_SCRIPTED_HOOK]=&hook;wanted=CURSOR_TYPE_USABLE;break;
-  }
-  int use=(c/16)%4;if(use==1){action.Usable=false;target.Interfaces[TCI_ON_ACTION_USE]=&action;}else if(use==2){hook.Usable=false;target.Interfaces[TCI_ACTION_USE_SCRIPTED_HOOK]=&hook;}else if(use==3){target.Interfaces[TCI_ON_ACTION_USE]=&action;hook.Usable=false;target.Interfaces[TCI_ACTION_USE_SCRIPTED_HOOK]=&hook;}
-  if(wanted==CURSOR_TYPE_USABLE&&(use==1||use==2))wanted=CURSOR_TYPE_NONE;
-  bool have_appearance=(c&512)==0;bool targeted_present=(c&2048)!=0;targeted.Glow=(c&1024)==0;
-  if(have_appearance)target.Interfaces[TCI_GRAPHIC_APPEARANCE_NEW]=&appearance;if(targeted_present)target.Interfaces[TCI_TARGETED]=&targeted;
-  old.Alive=(c&256)==0;bool old_has_appearance=(c&1024)==0;if(old_has_appearance)old.Interfaces[TCI_GRAPHIC_APPEARANCE_NEW]=&oldappearance;
-  NPlayerGui::CDrawHighlightingTargetingCursor draw(manager,world,bank);draw.Drawing=(c&64)!=0;draw.PTargetedThing.Data=(c&32)?targeting.Target:&old;
-  draw.CursorType=(EHighlightingCursorType)((c/64)%5);draw.CurrentFadeStep=(c/256)%6;draw.CurrentWidthWorldSpace=20;draw.CurrentWidthScreenSpace=30;draw.CurrentColour.R=80;draw.CurrentColour.G=88;draw.CurrentColour.B=96;draw.CurrentColour.A=104;
-  const bool changed=draw.PTargetedThing.Data!=targeting.Target;const bool initial_drawing=draw.Drawing;const long initial_fade=draw.CurrentFadeStep;const EHighlightingCursorType old_cursor=draw.CursorType;
-  EHighlightingCursorType before=changed?CURSOR_TYPE_NONE:old_cursor;bool reset=present&&before!=wanted;long fade=reset?0:initial_fade;float ww=reset?Gui.HighlightStartWidthWorldSpace[wanted]:20.0f;float sw=reset?Gui.HighlightStartWidthScreenSpace[wanted]:30.0f;CRGBColour colour=reset?Gui.HighlightStartColour[wanted]:draw.CurrentColour;
-  bool fading=present&&fade<4;if(fading){++fade;ww+=1.0f;sw+=2.0f;int delta=(c&16)?-4:4;colour.R=(unsigned char)((colour.R+delta+256)%256);colour.G=(unsigned char)((colour.G+delta+256)%256);colour.B=(unsigned char)((colour.B+delta+256)%256);colour.A=(unsigned char)((colour.A+delta+256)%256);}
-  CUserProfileManager&p=CUserProfileManager::Get();p.UseNewProfileValues=(c&64)!=0;p.ShowTargetingStatusNewProfile=(c&128)!=0;p.ShowTargetingStatus=(c&256)!=0;bool show=p.UseNewProfileValues?p.ShowTargetingStatusNewProfile:p.ShowTargetingStatus;
-  bool graphics=present&&wanted==CURSOR_TYPE_ENEMY&&show&&(manager.Player.Mode==PLAYER_MODE_Z_TARGET||(manager.Player.Mode==PLAYER_MODE_LIGHTNING&&manager.Player.ZMode));
-  CIEngine engine;CEnginePrimitivePrepareInfo info(engine);draw.Draw(info);
-  assert(draw.PTargetedThing.Data==targeting.Target);assert(oldappearance.Cleared==(changed&&old.Alive&&old_has_appearance?1:0));assert(draw.Drawing==(present?true:initial_drawing));assert(draw.CursorType==(present?wanted:before));
-  assert(draw.CurrentFadeStep==fade&&Near(draw.CurrentWidthWorldSpace,ww)&&Near(draw.CurrentWidthScreenSpace,sw));assert(draw.CurrentColour.R==colour.R&&draw.CurrentColour.G==colour.G&&draw.CurrentColour.B==colour.B&&draw.CurrentColour.A==colour.A);
-  long highlighted=fading&&have_appearance&&(!targeted_present||targeted.Glow)?1:0;assert(appearance.Highlighted==highlighted);if(highlighted){assert(appearance.Owner==&draw&&Near(appearance.WorldWidth,ww)&&Near(appearance.ScreenWidth,sw));assert(memcmp(&appearance.Colour,&colour,sizeof colour)==0);}
-  assert(engine.Calls==(graphics?2:0));for(int i=0;i<2;++i)assert(draw.PrimitiveHandles[i].Clears==(present&&!graphics?1:0));
-  if(graphics){float width=16.0f*(Display.Width/640),height=24.0f*(Display.Height/480),top=(Display.Height-height)*0.5f;for(int i=0;i<2;++i){assert(engine.Handles[i]==&draw.PrimitiveHandles[i]&&engine.Graphics[i]==(unsigned long)(11+i)&&engine.Alphas[i]==128);assert(Near(engine.Boxes[i].TLY,top)&&Near(engine.Boxes[i].BRY,top+height));}assert(Near(engine.Boxes[0].TLX,12)&&Near(engine.Boxes[0].BRX,12+width)&&Near(engine.Boxes[1].BRX,Display.Width-12.0f)&&Near(engine.Boxes[1].TLX,Display.Width-12.0f-width));}
- }
- puts("0064bfba_TEST PASS");return 0;
+static bool DefinitionsFree() { for (int i = 0; i < 3; ++i) if (At<long>(g_defs[i], 4) != g_others) return false; return true; }
+
+static char g_want[8192]; static void Want(const char* format, ...) { char line[400]; va_list v; va_start(v, format); vsprintf(line, format, v); va_end(v); strcat(g_want, line); strcat(g_want, " "); }
+
+extern "C" void __fastcall Function(void* self, void*, void* info);
+#pragma comment(linker, "/alternatename:@Function@12=?Draw@CDrawHighlightingTargetingCursor@NPlayerGui@@QAEXABVCEnginePrimitivePrepareInfo@@@Z")
+struct Float2 { float X, Y; }; struct Box { float L, T, R, B; }; struct Size { long X, Y; }; struct Pointer { void* Table; char* Item; };
+static char g_self[0x48], g_players[8], g_player[8], g_creature[0x60], g_targeting[8], g_gui[0x900], g_world[0x100], g_profile[0x140], g_bank[8], g_engine[8], g_info[0x40], g_handles[16], g_shop[8], g_manager[8];
+static char g_things[2][0xA0]; static void* g_table[64]; static int g_mode, g_pointers, g_sprites; static char* g_target;
+extern "C" { void* g_display; }
+struct Component { long Type; char* Object; };                             // the components of a thing, in the order of their types
+static Component g_components[3][12]; static char g_objects[3][12][0x90]; static long g_info1[1];
+static char* Owner(int k) { return k == 2 ? g_creature : g_things[k]; }
+static void SetComponents(int k) { At<Component*>(Owner(k), 0x44) = At<Component*>(Owner(k), 0x48) = g_components[k]; memset(g_objects[k], 0, sizeof g_objects[k]); }
+static char* Add(int k, long type) { Component*& end = At<Component*>(Owner(k), 0x48); end->Type = type; return (end++)->Object = g_objects[k][end - g_components[k]]; }
+static char* Find(int k, long type) { for (Component* c = g_components[k]; c != At<Component*>(Owner(k), 0x48); ++c) if (c->Type == type) return c->Object; return 0; }
+static int Thing(const void* thing) { return thing == g_things[0] ? 0 : thing == g_things[1] ? 1 : thing == g_creature ? 2 : 9; }
+extern "C" bool __fastcall Test(char* bits, void*, unsigned type) { int k = Thing(bits - 0x20); CHECK(k < 3); return Find(k, type) != 0; }
+extern "C" void* __fastcall MainPlayer(void* players) { CHECK(players == g_players); return g_player; }
+extern "C" void* __fastcall Controlled(void* player) { CHECK(player == g_player); return g_creature; }
+extern "C" long __fastcall CurrentMode(void* player) { CHECK(player == g_player); return g_mode & 0xFF; }
+extern "C" bool __fastcall HasMode(void* player, void*, long mode) { CHECK(player == g_player && mode == 2); return (g_mode & 0x100) != 0; }
+extern "C" void* __fastcall Dimensions(void* display, void*, Size* result) { CHECK(display == g_manager); result->X = 800; result->Y = 600; return result; }
+extern "C" void* __fastcall GetItem(const Pointer* pointer) { return pointer->Item; }
+extern "C" void* __fastcall MakePointer(Pointer* self, void*, void* item) { self->Item = (char*)item; ++g_pointers; return self; }
+extern "C" void* __fastcall AssignPointer(Pointer* self, void*, const Pointer* from) { self->Item = from->Item; return self; }
+extern "C" void __fastcall FreePointer(Pointer*) { --g_pointers; }
+extern "C" void* __fastcall GetGui() { return g_gui; }
+extern "C" void* __fastcall GetProfile() { return g_profile; }
+extern "C" unsigned char __fastcall ScaleAlpha(void* self, void*, unsigned char alpha) { CHECK(self == g_self && alpha == 0xFF); return 0x7B; }
+extern "C" bool __fastcall HasInformation(void* thing) { return At<char>(thing, 0x9C) != 0; }
+extern "C" bool __fastcall Vulnerable(void* thing, void* creature) { CHECK(creature == g_creature); return At<char>(thing, 0x9D) != 0; }
+extern "C" bool __fastcall IsOfType(void* targeting, void*, long type) { CHECK(targeting == g_targeting && type == 1); return At<char>(targeting, 4) != 0; }
+static void* __fastcall GetTarget(void* targeting) { CHECK(targeting == g_targeting); return g_target; }
+static bool __fastcall InRange(void* targeting, void*, long kind) { CHECK(targeting == g_targeting && kind == 1); return At<char>(targeting, 5) != 0; }
+extern "C" bool __fastcall Married(void* wife) { return At<char>(wife, 0x20) != 0; }
+extern "C" bool __fastcall InLove(void* wife) { return At<char>(wife, 0x21) != 0; }
+extern "C" bool __fastcall Offering(void* wife) { return At<char>(wife, 0x22) != 0; }
+extern "C" void* __fastcall GetShop(void* keeper) { return At<char>(keeper, 0x20) ? g_shop : 0; }
+extern "C" bool __fastcall ShopOpen(void* shop) { CHECK(shop == g_shop); return shop && g_shop[0]; }
+extern "C" void* __fastcall DefName(void* thing, void*, long* result) { *result = At<char>(thing, 0x9E); return result; }
+extern "C" bool __fastcall NameIs(const long* name, void*, const char* text) { return !strcmp(text, *name == 1 ? "CREATURE_DEMON_DOOR_FACE_01" : *name == 2 ? "CREATURE_NW_DEMON_DOOR_FACE_01" : "-"); }
+extern "C" void __fastcall ClearGlow(void* appearance, void*, void* owner) { CHECK(owner == g_self); LogF("dark%d", Thing((char*)appearance - 0x64)); }
+extern "C" void __fastcall SetGlow(void* appearance, void*, float world, float screen, const unsigned char* c, bool a, bool b, long priority, void* owner)
+{
+    CHECK(a && b && priority == 3 && owner == g_self); CHECK(c == (unsigned char*)g_self + 0x30); LogF("glow%d %d %d", Thing(appearance == Find(0, 0x5B) ? g_things[0] : g_things[1]), (int)(world * 100 + 0.5f), (int)(screen * 100 + 0.5f));
+}
+static bool g_noDoor;
+static void* __fastcall PartInfo(void* def, void*, Text** name) { CHECK(def == g_defs[1] && !strcmp((*name)->Chars, "CDoorDef")); Log("part"); return g_info1[0] ? g_info1 : 0; }
+extern "C" void** __fastcall GetDefinition(void* manager, void*, void** result, long index) { CHECK(manager == g_manager && index == 77); Log("door"); *result = 0; if (g_noDoor) return result; *result = g_defs[2]; ++At<long>(g_defs[2], 4); return result; }
+static long __fastcall MaxWidth(void* bank, void*, long graphic) { CHECK(bank == g_bank && graphic == 501); return 64; }
+static long __fastcall MaxHeight(void* bank, void*, long graphic) { CHECK(bank == g_bank && graphic == 501); return 96; }
+struct Sprite { long Type, Set; char Theme[4]; Box Where; long Layer, Graphic, Frame; float Start, End; long Blend; unsigned char Colour[4], IsPos; long Flags; void* Texture; Float2 From, To; };
+static int Round(float f) { return (int)(f * 10 + 0.5f); }
+static void __fastcall SetPrimitive(void* engine, void*, char* handle, const Sprite* s, long flags) { CHECK(engine == g_engine && flags == 0xC0 && s->Type == 0x22 && s->Set == 0 && s->Layer == 0x43 && s->Frame == 0 && s->Start == 0 && s->End == 0 && s->Blend == 2 && s->Colour[0] == 0xFF && s->Colour[1] == 0xFF && s->Colour[2] == 0xFF && s->Colour[3] == 0x7B && !s->IsPos && s->Flags == 2 && !s->Texture && s->From.X == 0 && s->From.Y == 0 && s->To.X == 0 && s->To.Y == 0); LogF("sprite%d %d [%d %d %d %d]", (handle - g_handles) / 8, s->Graphic, Round(s->Where.L), Round(s->Where.T), Round(s->Where.R), Round(s->Where.B)); }
+class CEnginePrimitiveHandle; class CThing; class CBaseObject; template<class T> class CIntelligentPointer;
+template<class T> bool __fastcall operator!=(const CBaseObject* item, const CIntelligentPointer<T>& pointer);
+template<> bool __fastcall operator!=(const CBaseObject* item, const CIntelligentPointer<CThing>& pointer) { return (const char*)item != ((const Pointer*)&pointer)->Item; }
+class CEnginePrimitiveHandle { public: void Clear(); char Data[8]; };
+namespace std { template<class R, class T> class mem_fun_ref_t { public: mem_fun_ref_t(R (T::*f)()) : F(f) { } R (T::*F)(); }; template<class I, class F> F __fastcall for_each(I first, I last, F f); 
+template<> mem_fun_ref_t<void, CEnginePrimitiveHandle> __fastcall for_each(CEnginePrimitiveHandle* first, CEnginePrimitiveHandle* last, mem_fun_ref_t<void, CEnginePrimitiveHandle> f) { CHECK((char*)first == g_handles && (char*)last == g_handles + 16 && f.F == &CEnginePrimitiveHandle::Clear); Log("clear"); return f; } }
+#pragma comment(linker, "/alternatename:?test@?$bitset@$0BBC@@std@@QBE_NI@Z=@Test@12")
+#pragma comment(linker, "/alternatename:?GetMainPlayer@CPlayerManager@@QAEAAVCPlayer@@XZ=@MainPlayer@4")
+#pragma comment(linker, "/alternatename:?GetRenderTargetDimensions@CDisplayManager@@QAE?BVC2DExtentsI@@XZ=@Dimensions@12")
+#pragma comment(linker, "/alternatename:?GPDisplayManager@@3PAVCDisplayManager@@A=_g_display")
+#pragma comment(linker, "/alternatename:??1CBaseIntelligentPointer@@UAE@XZ=@FreePointer@4")
+#pragma comment(linker, "/alternatename:?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ=@GetItem@4")
+#pragma comment(linker, "/alternatename:?GetPDefFromGlobalIndex@CDefinitionManager@@IAE?AV?$CDefPointer@VCDefClassBase@@@@J@Z=@GetDefinition@16")
+#pragma comment(linker, "/alternatename:?ScaleAlpha@CDrawBase@NPlayerGui@@QBEEE@Z=@ScaleAlpha@12")
+#pragma comment(linker, "/alternatename:?HasMode@CPlayer@@QBE_NW4EPlayerMode@@@Z=@HasMode@12")
+#pragma comment(linker, "/alternatename:?GetCurrentMode@CPlayer@@QBE?AW4EPlayerMode@@XZ=@CurrentMode@4")
+#pragma comment(linker, "/alternatename:?Get@CUserProfileManager@@SIAAV1@XZ=@GetProfile@0")
+#pragma comment(linker, "/alternatename:?SetAsHighlighted@CTCGraphicAppearance@NGraphicAppearance@@QAEXMMABVCRGBColour@@_N1W4EAppearanceMeshEffectPriority@2@PAX@Z=@SetGlow@36")
+#pragma comment(linker, "/alternatename:??8CDefString@@QBE_NPBD@Z=@NameIs@12")
+#pragma comment(linker, "/alternatename:?GetDefName@CThing@@QBE?AVCDefString@@XZ=@DefName@12")
+#pragma comment(linker, "/alternatename:?IsOfferingSex@CTCWife@@QBE_NXZ=@Offering@4")
+#pragma comment(linker, "/alternatename:?IsInLoveWithHero@CTCWife@@QBE_NXZ=@InLove@4")
+#pragma comment(linker, "/alternatename:?IsMarriedToThePlayer@CTCWife@@QBE_NXZ=@Married@4")
+#pragma comment(linker, "/alternatename:?IsShopKeeperAvailable@CTCShop@@QBE_NXZ=@ShopOpen@4")
+#pragma comment(linker, "/alternatename:?GetShopTC@CTCShopKeeper@@QBEPAVCTCShop@@XZ=@GetShop@4")
+#pragma comment(linker, "/alternatename:?GetHasInformation@CThingAICreature@@QBE_NXZ=@HasInformation@4")
+#pragma comment(linker, "/alternatename:?IsThingVulnerableToMeleeStrikesFromThing@NTargeting@@YI_NABVCThing@@0@Z=@Vulnerable@8")
+#pragma comment(linker, "/alternatename:?IsTargetedThingOfType@CTCTargetingBase@@QBE_NW4ETargetingType@@@Z=@IsOfType@12")
+#pragma comment(linker, "/alternatename:??4?$CIntelligentPointer@VCThing@@@@QAEAAV0@ABV0@@Z=@AssignPointer@12")
+#pragma comment(linker, "/alternatename:??0?$CIntelligentPointer@VCThing@@@@QAE@PAVCThing@@@Z=@MakePointer@12")
+#pragma comment(linker, "/alternatename:?ClearHighlighted@CTCGraphicAppearance@NGraphicAppearance@@QAEXPAX@Z=@ClearGlow@12")
+#pragma comment(linker, "/alternatename:?PeekGuiDef@CPlayerGui@@SIABVCPlayerGuiDef@@XZ=@GetGui@0")
+#pragma comment(linker, "/alternatename:?PeekPControlledCreature@CPlayer@@QBEPBVCThingPlayerCreature@@XZ=@Controlled@4")
+class CDoorDef; template<class T> class CDefPointer; class CDefClassBase { public: template<class T> bool GetSubDef(CDefPointer<const T>* out) const; };
+static void Lookup()                                                       // the row's own copy of GetSubDef<CDoorDef>(out), with an empty handle, one of another definition, one of the same
+{
+    for (int i = 0; i < 24; ++i) {
+        SetDefinitions(i & 1); g_defTable[14] = (void*)PartInfo; At<void*>(g_defs[1], 0x1C) = g_manager; bool known = (i & 2) != 0; g_noDoor = i >= 12; g_info1[0] = known ? 77 : 0; int kind = (i >> 2) % 3; char* before = kind == 0 ? 0 : kind == 1 ? g_defs[0] : g_defs[2]; if (before) ++At<long>(before, 4); void* out = before;
+        CHECK(((CDefClassBase*)g_defs[1])->GetSubDef((CDefPointer<const CDoorDef>*)&out) == known); CHECK(out == (!known ? before : g_noDoor ? 0 : g_defs[2])); EXPECT(!known ? "part " : kind && !g_others && (kind == 1 || g_noDoor) ? kind == 1 ? "part door gone0 " : "part door gone2 " : "part door ");
+        if (out) --At<long>(out, 4); CHECK(DefinitionsFree() && g_strings == 0);
+    }
+    g_noDoor = false;
+}
+static unsigned g_seed = 777; static int Draw(int count) { g_seed = g_seed * 1103515245 + 12345; return (int)((g_seed >> 16 & 0x7FFF) % count); }
+static unsigned char g_from[5][4], g_to[5][4]; static float g_worldFrom[5], g_worldTo[5], g_screenFrom[5], g_screenTo[5]; static long g_steps[5];
+int main()
+{
+    int i, j, k; for (i = 0; i < 64; ++i) g_table[i] = (void*)Wrong; g_table[33] = (void*)GetTarget; g_table[38] = (void*)InRange; At<void*>(g_targeting, 0) = g_table;
+    static void* bankTable[32]; static void* engineTable[32]; for (i = 0; i < 32; ++i) bankTable[i] = engineTable[i] = (void*)Wrong; bankTable[23] = (void*)MaxWidth; bankTable[24] = (void*)MaxHeight; engineTable[23] = (void*)SetPrimitive; At<void*>(g_bank, 0) = bankTable; At<void*>(g_engine, 0) = engineTable;
+    Lookup(); At<void*>(g_info, 0x34) = g_engine; g_display = g_manager;
+    for (i = 0; i < 5; ++i) { for (j = 0; j < 4; ++j) { g_from[i][j] = (unsigned char)(i * 37 + j * 61 + 5); g_to[i][j] = (unsigned char)(200 - i * 45 + j * 13); } g_worldFrom[i] = 1.0f + i; g_worldTo[i] = 3.0f + i * 2; g_screenFrom[i] = 10.0f * i; g_screenTo[i] = 10.0f * i + 8; g_steps[i] = 1 << i & 7 ? 4 : 2; }
+    At<void*>(g_gui, 0x86C) = g_from; At<void*>(g_gui, 0x878) = g_to; At<void*>(g_gui, 0x884) = g_worldFrom; At<void*>(g_gui, 0x890) = g_worldTo; At<void*>(g_gui, 0x89C) = g_screenFrom; At<void*>(g_gui, 0x8A8) = g_screenTo; At<void*>(g_gui, 0x8B4) = g_steps;
+    At<long>(g_gui, 0x7D0) = 501; At<Float2>(g_gui, 0x7D4).X = 20; At<Float2>(g_gui, 0x7D4).Y = 30; At<long>(g_gui, 0x7DC) = 502; At<Float2>(g_gui, 0x7E0).X = 40; At<Float2>(g_gui, 0x7E0).Y = 50;
+    for (k = 0; k < 20000; ++k) {
+        SetDefinitions(Draw(2)); g_defTable[14] = (void*)PartInfo; At<void*>(g_defs[1], 0x1C) = g_manager; ++At<long>(g_defs[1], 4); g_info1[0] = Draw(2) ? 77 : 0; memset(g_things, 0, sizeof g_things);
+        for (i = 0; i < 3; ++i) SetComponents(i); Add(2, 8); At<Component*>(g_creature, 0x44)->Object = g_targeting; char* charge = Draw(2) ? Add(2, 0xA8) : 0;
+        g_targeting[4] = (char)(Draw(3) == 0); g_targeting[5] = (char)Draw(2);
+        static const long types[10] = { 9, 0xD, 0x4E, 0x5B, 0x6B, 0x90, 0xC2, 0xD2, 0xD4, 0xD7 };
+        for (i = 0; i < 2; ++i) {
+            char* t = g_things[i]; At<void*>(t, 0x70) = g_defs[1]; At<void*>(t, 0x64) = Draw(4) ? t + 0x64 : 0; t[0x10] = (char)(Draw(4) ? 1 : 2); t[0x91] = (char)(Draw(5) ? 0xFE : 1); t[0x9C] = (char)(Draw(5) == 0); t[0x9D] = (char)(Draw(5) == 0); t[0x9E] = (char)(Draw(4) ? 0 : 1 + Draw(2));
+            for (j = 0; j < 10; ++j) if (Draw(j == 2 || j == 4 ? 5 : 2) == 0) { char* c = Add(i, types[j]); c[0x10] = (char)Draw(2); c[0x11] = (char)Draw(2); At<void*>(c, 0xC) = Draw(2) ? c : 0; if (types[j] == 0xC2) c[0xC] = (char)Draw(2); c[0x20] = (char)Draw(2); c[0x21] = (char)Draw(2); c[0x22] = (char)Draw(2); }
+        }
+        int now = Draw(4), before = Draw(3); if (now > 2) now = before; char* thing = now < 2 ? g_things[now] : 0; char* old = before < 2 ? g_things[before] : 0; g_target = thing;
+        g_shop[0] = (char)Draw(2); At<char>(g_world, 0xDA) = (char)Draw(2); if (charge) { charge[0x88] = (char)Draw(2); At<void*>(charge, 0x10) = Draw(2) ? g_things[0] : g_things[1]; }
+        g_mode = Draw(2) ? 2 : Draw(3) ? 0x28 : 7; if (Draw(2)) g_mode |= 0x100; g_profile[0xC] = (char)Draw(2); g_profile[0x6C] = (char)(Draw(3) != 0); g_profile[0x134] = (char)(Draw(3) != 0);
+        memset(g_self, 0, sizeof g_self); At<void*>(g_self, 8) = g_players; At<void*>(g_self, 0xC) = g_world; At<void*>(g_self, 0x14) = g_bank; At<void*>(g_self, 0x1C) = g_handles; At<void*>(g_self, 0x20) = g_handles + 16; At<void*>(g_self, 0x2C) = old;
+        long cursor = Draw(5), step = Draw(5); float world = 5.0f, screen = 6.0f; unsigned char colour[4] = { 11, 22, 33, 44 };
+        At<long>(g_self, 0x44) = cursor; At<long>(g_self, 0x3C) = step; At<float>(g_self, 0x38) = world; At<float>(g_self, 0x34) = screen; memcpy(g_self + 0x30, colour, 4);
+        // what has to happen
+        g_want[0] = 0; if (thing != old) { if (old && !(old[0x91] & 1) && At<void*>(old, 0x64)) Want("dark%d", before); cursor = 0; }
+        long kind = 0; bool door = false;
+        if (thing) {
+            char* c;
+            if (g_targeting[4]) kind = g_targeting[5]; else if (thing[0x9D]) kind = 2;
+            else {
+                Want("part"); if (g_info1[0]) { Want("door"); door = true; }
+                if (!door && Find(now, 0x4E)) kind = 2;
+                else { kind = 3; if (thing[0x10] == 1 && (thing[0x9C] || ((c = Find(now, 0x90)) != 0 && c[0x20] && g_shop[0]) || ((c = Find(now, 0xD2)) != 0 && At<void*>(c, 0xC)) || ((c = Find(now, 0xD7)) != 0 && (c[0x20] ? c[0x22] : c[0x21])))) kind = 4; }
+            }
+            if (!(thing[0x91] & 1)) {
+                if (Find(now, 0x6B)) kind = g_world[0xDA] ? 1 : 0; else if (thing[0x9E]) kind = 1; else if (charge && charge[0x88] && At<char*>(charge, 0x10) == thing) kind = 2;
+            }
+            if (kind == 1) { if ((c = Find(now, 0xD)) != 0) { if (!c[0x10]) kind = 0; } else if ((c = Find(now, 0xC2)) != 0 && !c[0xC]) kind = 0; }
+            if (kind != cursor) { cursor = kind; memcpy(colour, g_from[kind], 4); world = g_worldFrom[kind]; screen = g_screenFrom[kind]; step = 0; }
+            if (step < g_steps[cursor]) {
+                world += (g_worldTo[cursor] - g_worldFrom[cursor]) / g_steps[cursor]; screen += (g_screenTo[cursor] - g_screenFrom[cursor]) / g_steps[cursor]; for (j = 0; j < 4; ++j) colour[j] = (unsigned char)(colour[j] + (g_to[cursor][j] - g_from[cursor][j]) / g_steps[cursor]);
+                if (Find(now, 0x5B) && (!(c = Find(now, 9)) || c[0x11])) Want("glow%d %d %d", now, (int)(world * 100 + 0.5f), (int)(screen * 100 + 0.5f)); ++step;
+            }
+            if (g_profile[g_profile[0xC] ? 0x134 : 0x6C] && cursor == 2 && ((g_mode & 0xFF) == 2 || g_mode == 0x128)) Want("sprite0 501 [200 2400 1000 3600] sprite1 502 [7000 2400 7800 3600]"); else Want("clear");
+            if (door && !g_others) Want("gone2");
+        }
+        Function(g_self, 0, g_info); EXPECT(g_want); CHECK(At<char*>(g_self, 0x2C) == thing && g_self[0x18] == (thing != 0) && At<long>(g_self, 0x44) == cursor && At<long>(g_self, 0x3C) == step && !memcmp(g_self + 0x30, colour, 4));
+        CHECK(At<float>(g_self, 0x38) == world && At<float>(g_self, 0x34) == screen && --At<long>(g_defs[1], 4) == g_others && DefinitionsFree() && g_strings == 0 && g_pointers == 0); if (g_fails > 20) break;
+    }
+    printf(g_fails ? "0064bfba_TEST FAIL\n" : "0064bfba_TEST PASS\n");
+    return g_fails ? 1 : 0;
 }

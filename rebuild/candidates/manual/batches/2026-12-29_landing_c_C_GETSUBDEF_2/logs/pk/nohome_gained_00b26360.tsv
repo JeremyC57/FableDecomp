@@ -1,0 +1,10 @@
+??$SetDynamicCast@$$CBVCDefClassBase@@@?$CDefPointer@$$CBVCEngineDef@@@@QAEXABV?$CDefPointer@$$CBVCDefClassBase@@@@@Z
+??$SetDynamicCast@$$CBVCDefClassBase@@@?$CDefPointer@$$CBVCEnvironmentDef@@@@QAEXABV?$CDefPointer@$$CBVCDefClassBase@@@@@Z
+?InternalGetObject@?$CDefPointer@$$CBVCDefClassBase@@@@QBEPAVCDefPointeeBase@@XZ
+??0?$_STLP_alloc_proxy@PAPAVCEngineComponent@@PAV1@V?$allocator@PAVCEngineComponent@@@std@@@std@@QAE@ABV?$allocator@PAVCEngineComponent@@@1@PAPAVCEngineComponent@@@Z
+??1?$CDefPointer@$$CBVCDefClassBase@@@@QAE@XZ
+?IsNull@?$CDefPointer@$$CBVCDefClassBase@@@@QBE_NXZ
+?Release@?$CDefPointer@$$CBVCDefClassBase@@@@QAEXXZ
+?Release@?$CDefPointer@$$CBVCEngineDef@@@@QAEXXZ
+?Release@?$CDefPointer@$$CBVCEnvironmentDef@@@@QAEXXZ
+?deallocate@?$allocator@PAVCEngineComponent@@@std@@QAEXPAPAVCEngineComponent@@I@Z
