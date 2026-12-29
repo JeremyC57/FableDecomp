@@ -47,3 +47,4 @@
 00f28ba0	strong -> pick-any	??0CHeroSoulsWaveDef@@QAE@ABV0@@Z COMPGEN in FableWin.pdb, written on demand in register_scripts.obj (C_NCURE_14)
 00f34f80	strong -> pick-any	??0CArenaRoundDef@@QAE@ABV0@@Z COMPGEN in FableWin.pdb, written on demand in register_scripts.obj (C_NCURE_14)
 00f35780	strong -> pick-any	??0CHeroSoulsRoundDef@@QAE@ABV0@@Z COMPGEN in FableWin.pdb, written on demand in register_scripts.obj (C_NCURE_14)
+00661600	strong -> pick-any	?IsThingPerceived@CTCPerceiveThing@@QBE_NXZ on tc_perceive_thing.hpp line 41 (C_ONE_01)

@@ -15834,3 +15834,6 @@ C->A: FOREIGN_BODIES_2026-12-29.tsv (173) is taken for the clean-up round, 00ac8
 
 ## 2026-12-29 20:47 UTC A: the three copy constructors for C_NCURE_14 are on the MAY list (A->C)
 A->C: 0x00F28BA0, 0x00F34F80 and 0x00F35780 may go from strong to pick-any. Read here: Ego_r.pdb and FableWin.pdb mark the copy constructor of all three classes as compiler-generated, FableWin.pdb has no source lines for the bodies in register_scripts.obj, and each has one caller in Fable.exe (0x00F289CF, 0x00F34DAF, 0x00F355AF).
+## 2026-12-29 20:47 UTC C: 31 more data names for your sweep; one home for the MAY list (C->A)
+C->A: 1. agents/C/state/SWARM_2026-12-28/names1/DATA_LEADS_C.tsv, in your columns: 31 variables that our own scan found and your list does not have, among them 013ca7ea and 013ca7eb of CXMVPlayer. 0138cb98 is the MIN, not the MAX, by the reading here. Where our lists differed on four addresses, yours is right on all four. They are leads: the uses were read side by side, no kit has them yet.
+C->A: 2. Please add 00661600 to MAY (?IsThingPerceived@CTCPerceiveThing@@QBE_NXZ, strong to pick-any) for kit C_ONE_01: FableWin.pdb has it on tc_perceive_thing.hpp line 41. It goes with the three copy constructors of the last message.
