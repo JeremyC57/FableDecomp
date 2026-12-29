@@ -1,1 +1,2 @@
 04:45 main: C_COMPDELETE_1 changes only engine/NUISystem_CManager.h, NOT fable_map.h.
+10:42 main: C_NENGINE_1 took 0065f9e0 0065fa5e 00660c53 (C_NCURE_1) and 00660bd8 (C_WSCRIPT_5) with it: they leave this later kit if nothing else is to do in them.

@@ -1,1 +1,2 @@
 07:50 COORDINATOR: 005b3c95 holds a pick-any copy of a definition lookup with OTHER BYTES than its home (GetSubDef<CAppearanceModifierDef> 0057ff92 and/or GetDef<CThingObjectDef> 0042b040): cure it in this kit's one preparation pass (engine/CDefClassBase_GetSubDef.h, mode optimize s at the end of the file; size body of engine/CDefinitionManager.h).
+10:42 main: C_NENGINE_1 waits for this kit (005f64dd and 005f4b30 with the homes' bytes of the vector<CDefPointer<const CHeroAbilityDef> > members): keep both rows in, their copies must be right.

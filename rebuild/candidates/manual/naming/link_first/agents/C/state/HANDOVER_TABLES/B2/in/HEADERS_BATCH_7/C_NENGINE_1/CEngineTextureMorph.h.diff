@@ -1,0 +1,27 @@
+--- a/rebuild/include/engine/CEngineTextureMorph.h
++++ b/rebuild/include/engine/CEngineTextureMorph.h
+@@ -29,6 +29,24 @@
+ #endif
+ };
+ FABLE_STATIC_ASSERT_AT(17, sizeof(CEngineTextureMorph) == 0x14);
++#ifdef FABLE_RETAIL_CENGINETEXTUREMORPH_COPY_SIZE_BODY
++// Opt-in (rows 0x00B2EF70 and 0x00B2F5E0; needs FABLE_RETAIL_ENGINE_MORPH_EXTERNAL_ELEMENT_PASS33, which declares the constructor). Fidelity:
++// scaffolding, not retail: the implicit memberwise copy constructor spelled out, so that its copy is size code like its home 0x005BB9FA while the
++// rows are speed code. Ends with optimize("", on): include it before a row's own pragma.
++#ifndef FABLE_RETAIL_ENGINE_MORPH_EXTERNAL_ELEMENT_PASS33
++#error FABLE_RETAIL_CENGINETEXTUREMORPH_COPY_SIZE_BODY needs FABLE_RETAIL_ENGINE_MORPH_EXTERNAL_ELEMENT_PASS33
++#endif
++#ifdef _MSC_VER
++#pragma optimize("s", on)
++#endif
++inline CEngineTextureMorph::CEngineTextureMorph(const CEngineTextureMorph& other)
++    : OriginalTextureIndex(other.OriginalTextureIndex), MorphID(other.MorphID), Blends(other.Blends)
++{
++}
++#ifdef _MSC_VER
++#pragma optimize("", on)
++#endif
++#endif
+ // Fidelity: scaffolding, not retail. Isolate each size-compiled helper from the
+ // speed-mode mesh caller 00707b10. The 005b9de7, 005ba5ad and 005bbc93 owners
+ // use size mode. Each block ends with optimize("",on), so include before row pragmas.

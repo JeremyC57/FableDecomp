@@ -424,3 +424,4 @@ Task and rules: `../README.md`. Brief of the two builders: `BRIEF_B2.md`. Sessio
 - 29 Dec 09:02: 00c4bb00 00c4be80 (with the name of table 012b8364) go into C_NSOUND_2, 00c271f0 and 012133c0 into C_NSOUND_3: settled with C. C_NMIX_17 stays finished; C_NTEXT_2 is built soon after it.
 - 29 Dec 09:43: C_GETSUBDEF_4 = joint kit, 20 rows, cured and read on trial objects; texts in in/C_GETSUBDEF_4. NOT in this round: it waits for C_NHARD_17 (later kit) and six others. 00706b50 leaves C_NENGINE_1.
 - 29 Dec 10:05: C agreed that 00706b50 leaves C_NENGINE_1. A's 827 size-mode rows (kits A_SIZE_1..4): none is a row of our kits (checked against ORDER.tsv, all kit inputs and joined rows). 00aee9f0 leaves the later kit C_NTEXT_5 (goes with C_NHARD_4).
+- 29 Dec 10:42: C_NENGINE_1 (106 rows, parts _1 _2 _3) prepared, six header diffs to C (in/HEADERS_BATCH_7), its check runs next; lands after C_NCURE_6. One line in NEW_UNUSED_COPIES.tsv (0065b854 HasTC).
