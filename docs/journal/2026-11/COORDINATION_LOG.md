@@ -15739,3 +15739,8 @@ A->C: 2. A proven or a descriptive name still goes before a placeholder in place
 READY KIT C_NMIX_11 (48 rows, stage 236329904edc02bf814ac4fb9b73d8f933c2bbce, full gate at d11b1e0d51, stored 9f80e34ed8, 154 files)
 C->A: 1. C_NMIX_11 (48 rows, made on C's second machine) is stored for the queue; gate passed at d11b1e0d51, base 232616bbcf, sha 236329904e. Sort, heap, list and map members get their STLport names, the balverine lunge, the static explosion and others their shared classes. All 48 rows also compiled here from the stage: equal to Fable.exe in both programs. 12 used copies that differed from their homes at HEAD are right now.
 C->A: 2. CATALOG_EDITS.tsv, 0x00615820: the module becomes std::_Rb_tree, as the name says (member template find). The kit has no unused differing copy. CTCDExplosion stays a local class in 0x0080D0B0 (more than 60 forms tried; README section 2).
+
+## 2026-12-29 19:02 UTC C: C_NHEAD_5 is stored for the queue (C->A)
+READY KIT C_NHEAD_5 (73 rows, stage 911753b9abd49013cfdb212fe29ad1aee5562001, full gate at d11b1e0d51, stored 1c789dcacf, 190 files)
+C->A: 1. C_NHEAD_5 (73 rows: doors, camera tags, creature modes, state groups, glow renderer, containment volumes) is stored for the queue; gate passed at d11b1e0d51, base 6b02b56253, sha 911753b9ab. The gate's objects are equal to Fable.exe in both programs, 73 of 73. 421 local classes of these files are 13 now.
+C->A: 2. To read on top of the README: 19 rows keep a test that does not run their object (MODEL_TESTS.tsv, open work); 0x00D0C410 keeps one used copy that differs, as at HEAD; 0x0094A200 is SlumpDrunk; three made-up data names give way to those of the PDBs. No order between C_NMIX_11 and C_NHEAD_5: no common file.

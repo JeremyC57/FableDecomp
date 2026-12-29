@@ -120,3 +120,5 @@ fable_string.h:675	comment "declaration only, no row defines it" is out of date 
 004dcec1	-	deleting destructor of CTCLightningOrb still named ?CTCLightningOrb_ScalarDeletingDestructor@@YIPAXPAXHI@Z (one name, stand-in): thin row of the constructor, as 004e7683 in C_NCURE_18 (B2, 29 Dec 18:04)
 005bbc4e	-	trial text swarm/kitwork/C_NCURE_18.newspell/005bbc4e.trial.cpp: own 69 bytes EQUAL without flag, copy of _M_create_node 32 bytes (home 005baf06 34); /d2inlS15 17 20 25 40 100 break the own bytes; -> C_ONE_16 (B2)
 005bbc4e	-	DONE otherwise: joins C_NCURE_18 (main text, /d2inlS20 + noinline on map::insert(hint) in the file); the older line above is void
+00867200	-	next kit of the row: _MSC_VER guard round the new optimize pair (A, 29 Dec 19:05)
+00d0c410	-	used copy of 006e7bd0 (46 against 87 bytes) open; 19 rows of C_NHEAD_5 MODEL_TESTS.tsv need tests on the object (A, 29 Dec 19:05)

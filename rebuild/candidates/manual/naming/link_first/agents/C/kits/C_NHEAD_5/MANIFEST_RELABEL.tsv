@@ -1,0 +1,10 @@
+address	module	name	manifest_name_now	manifest_module_now
+007196d0	std::vector	_M_insert_overflow	_M_insert_overflow	std::vector<CCameraTag>
+007fde60	CTCAISummon	GetNumberMySummonLimit	GetMember_dword0xc_deref0x38_007fde60	_global
+0094a200	CAIStateGroup_GoToPub	SlumpDrunk	FallAsleepAtTable	CAIStateGroup_GoToPub
+009f0de0	std::_Rb_tree	_M_create_node	_M_create_node	std::_Rb_tree<unsigned long, std::pair<unsigned long const, CSectionDesc>, std::_Select1st<std::pair<unsigned long const, CSectionDesc>>, std::less<unsigned long>>
+009f0fa0	std::_Rb_tree	_M_insert	_M_insert	std::_Rb_tree<unsigned long, std::pair<unsigned long const, CSectionDesc>, std::_Select1st<std::pair<unsigned long const, CSectionDesc>>, std::less<unsigned long>>
+00a75790	CContainmentVolume	IsContaining	IsContaining<CIsContainingSphere>	CContainmentVolume
+00a757f0	CContainmentVolume	IsContaining	IsContaining<CIsContainingPartOfSphere>	CContainmentVolume
+00b5ec90	CEngineScreenEffectGlowRenderer	FinishWithDynamicTextures	ReleaseGlowTextures	CEngineScreenEffectGlowRenderer
+00b5f8c0	CEngineScreenEffectGlowRenderer	SetValuesFromEnvironmentTheme	ComputeGlowColor	CEngineScreenEffectGlowRenderer
