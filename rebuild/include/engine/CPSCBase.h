@@ -127,6 +127,12 @@ public:
  // Opt-in (account C, 2026-12-26; row 0x00B215A0): ?PeekParticleSystem@CPSCBase@NParticleEngine@@QBEPBVCParticleSystem@2@XZ of Ego_r.pdb and FableWin.pdb, inline in retail. No layout change.
  const CParticleSystem* PeekParticleSystem() const { return ParticleSystem; }
 #endif
+#ifdef FABLE_RETAIL_CPSCBASE_GETCURRENTPOSITIONLOCAL
+ // Opt-in (row 0x00B16D50): ?GetCurrentPositionLocal@CPSCBase@NParticleEngine@@QBE?AVC3DVector@@ABV?$CParticleUpdateParameters@KK@2@ABKM_NK@Z in all
+ // three PDBs (declaration), and the setter of FableWin.pdb and Ego_d.pdb, inline in retail. No layout change.
+ C3DVector GetCurrentPositionLocal(const CParticleUpdateParameters<unsigned long, unsigned long>&,const unsigned long&,float,bool,unsigned long) const;   // 0x00AF2780
+ void SetUpdateStarted(bool started) { UpdateStarted = started; }
+#endif
 private: const CParticleSystem* ParticleSystem;bool UpdateStarted:1;
 protected: bool Initialised:1;
 };

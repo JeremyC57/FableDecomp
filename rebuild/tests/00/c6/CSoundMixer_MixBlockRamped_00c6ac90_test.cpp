@@ -14,7 +14,7 @@ static void Kernel(const short* src, unsigned long count, long* dst, short initi
 }
 struct Mixer {
     unsigned char m_bMixed; long* m_pAccumulator;
-    void MixBlockRamped(const short* source, short initial, short step) { m_bMixed = 1; Kernel(source, 0x10, m_pAccumulator, initial, step); }
+    void MixSourceMonoFade(const short* source, short initial, short step) { m_bMixed = 1; Kernel(source, 0x10, m_pAccumulator, initial, step); }
 };
 int main()
 {
@@ -22,7 +22,7 @@ int main()
     static short src[128 * 2]; static long acc[128 * 2];
     for (int i = 0; i < 256; ++i) src[i] = 16384;
     Mixer m = { 0, acc };
-    m.MixBlockRamped(src, 8192, 4);
+    m.MixSourceMonoFade(src, 8192, 4);
     if (!m.m_bMixed || g_calls != 1 || g_count != 16) ++fails;
     if (acc[0] != (16384 * 8192 >> 16) * 2) ++fails;                 // lane 0 at the initial gain: 4096
     if (acc[1] != (16384 * 8196 >> 16) * 2) ++fails;                 // lane 1 one step up

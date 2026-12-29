@@ -1,0 +1,19 @@
+SELECTION_CHANGE 009a6b90 NODUPLICATES -> ANY NOT STATED (template) ?DeleteData@?$CCountedPointer@VCDebugManager@@@@SIXPAX@Z
+SELECTION_CHANGE 009a6ee0 NODUPLICATES -> ANY NOT STATED (template) ?Reset@?$CCountedPointer@VCDebugManager@@@@QAEXPAVCDebugManager@@@Z
+SELECTION_CHANGE 009b7870 NODUPLICATES -> ANY NOT STATED (template) ??$__copy_backward@PAU?$pair@KVCDefClassInfo@CDefinitionManager@@@std@@PAU12@H@std@@YIPAU?$pair@KVCDefClassInfo@CDefinitionManager@@@0@PAU10@00ABUrandom_access_iterator_tag@0@PAH@Z
+SELECTION_CHANGE 00a54130 NODUPLICATES -> ANY NOT STATED (template) ??1?$_List_base@V?$CIntelligentPointer@VC3DAnimation2@@@@V?$allocator@V?$CIntelligentPointer@VC3DAnimation2@@@@@std@@@std@@QAE@XZ
+SELECTION_CHANGE 00a544c0 NODUPLICATES -> ANY NOT STATED (template) ??1?$list@V?$CIntelligentPointer@VC3DAnimation2@@@@V?$allocator@V?$CIntelligentPointer@VC3DAnimation2@@@@@std@@@std@@QAE@XZ
+SELECTION_CHANGE 00a98620 NODUPLICATES -> ANY NOT STATED (template) ?resize@?$vector@V?$CCountedPointer@VC3DGroup2@@@@V?$allocator@V?$CCountedPointer@VC3DGroup2@@@@@std@@@std@@QAEXI@Z
+SELECTION_CHANGE 00ad5b50 NODUPLICATES -> ANY NOT STATED (template) ??$__insertion_sort@PAVCGroup@COptimisedVertex@QuadricOptimiserInternals@@P6I_NABV123@0@Z@std@@YIXPAVCGroup@COptimisedVertex@QuadricOptimiserInternals@@0P6I_NABV123@1@Z@Z
+SELECTION_CHANGE 00ad8770 NODUPLICATES -> ANY NOT STATED (deleting destructor) ??_GCOptimisedPrimitive@QuadricOptimiserInternals@@QAEPAXI@Z
+SELECTION_CHANGE 00bfbe40 NODUPLICATES -> ANY NOT STATED (template) ?Resize@?$CEdgeStipVertexArray@UCVertex@CPatchTesselationEdgeStrip@@@@QAE_NJPAVCMovableResource@@@Z
+SELECTION_CHANGE 00bfbf40 NODUPLICATES -> ANY NOT STATED (template) ?Resize@?$CEdgeStipVertexArray@UCFanBaseVertex@CPatchTesselationEdgeStrip@@@@QAE_NJPAVCMovableResource@@@Z
+SELECTION_CHANGE 00bfc040 NODUPLICATES -> ANY NOT STATED (template) ?Resize@?$CEdgeStipVertexArray@UCWaterVertex@CPatchTesselationEdgeStrip@@@@QAE_NJPAVCMovableResource@@@Z
+SELECTION_CHANGE 00bfc140 NODUPLICATES -> ANY NOT STATED (template) ?Resize@?$CEdgeStipVertexArray@UCWaterFanBaseVertex@CPatchTesselationEdgeStrip@@@@QAE_NJPAVCMovableResource@@@Z
+SELECTION_CHANGE 00c09830 NODUPLICATES -> ANY NOT STATED (deleting destructor) ??_GCAudioParamBlock@@QAEPAXI@Z
+SELECTION_CHANGE 00c1afb0 NODUPLICATES -> ANY NOT STATED (template) ?GetCount@?$PKCStaticQueue@USFileRequest@@@@UAEKXZ
+SELECTION_CHANGE 00c1afc0 NODUPLICATES -> ANY NOT STATED (template) ?IsFull@?$PKCStaticQueue@USFileRequest@@@@UAEJXZ
+SELECTION_CHANGE 00c4bc00 NODUPLICATES -> ANY NOT STATED (template) ?GetCount@?$PKCStaticQueue@K@@UAEKXZ
+SELECTION_CHANGE 00c4bc10 NODUPLICATES -> ANY NOT STATED (template) ?IsFull@?$PKCStaticQueue@K@@UAEJXZ
+SELECTION_CHANGE 00c4bf80 NODUPLICATES -> ANY NOT STATED (template) ?OldestIndex@?$PKCStaticQueue@K@@QAEHXZ
+SELECTION_CHANGE summary: 120 rows measured, 102 unchanged, 18 changed, 0 not measured

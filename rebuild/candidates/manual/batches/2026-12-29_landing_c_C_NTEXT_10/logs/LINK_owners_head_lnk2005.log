@@ -1,0 +1,8 @@
+00c8e580.obj : error LNK2005: @vorbis_synthesis_headerin@12 already defined in 00c8e2e0.obj
+00c8e6e0.obj : error LNK2005: __vorbis_pack_info_caller already defined in 00c8db60.obj
+00c8ea70.obj : error LNK2005: @vorbis_commentheader_out@8 already defined in 00c8e790.obj
+00c9fea0.obj : error LNK2005: @ilog@4 already defined in 00c9fe70.obj
+00ca00e0.obj : error LNK2005: @ilog@4 already defined in 00c9fe70.obj
+00ca1790.obj : error LNK2005: @ilog@4 already defined in 00c9fe70.obj
+00ca39c0.obj : error LNK2005: @floor0_inverse2@16 already defined in 00ca36e0.obj
+00cb2710.obj : error LNK2005: "void __cdecl ImeUi_CancelCompString_caller(struct HWND__ *,bool)" (?ImeUi_CancelCompString_caller@@YAXPAUHWND__@@_N@Z) already defined in 00cb26b0.obj

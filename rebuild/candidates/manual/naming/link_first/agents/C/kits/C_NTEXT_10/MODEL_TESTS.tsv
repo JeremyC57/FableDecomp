@@ -1,0 +1,16 @@
+address	test	why
+0072ab40	rebuild/tests/00/72/CTCSpecialAbilities_OnSerialise_0072ab40_test.cpp	NAME_ONLY: 1 names changed
+009a64b0	rebuild/tests/00/9a/CSystemManager_InitWindow_009a64b0_test.cpp	NAME_ONLY: 1 names changed
+00a37be0	rebuild/tests/00/a3/STL_fill_00a37be0_test.cpp	NAME_ONLY: 1 names changed
+00a4b200	rebuild/tests/00/a4/CASuspendableProcess_TerminateProcess_00a4b200_test.cpp	NAME_ONLY: 1 names changed
+00a5c510	rebuild/tests/00/a5/STL_filln_00a5c510_test.cpp	NAME_ONLY: 1 names changed
+00ab6e40	rebuild/tests/00/ab/CJoystickDX_UpdateEvents_00ab6e40_test.cpp	NAME_ONLY: 1 names changed
+00af22c0	rebuild/tests/00/af/NParticleEngineCParticleSystem_GetInverseSystemTransform_00af22c0_test.cpp	NAME_ONLY: 1 names changed
+00af5870	rebuild/tests/00/af/CParticleSystem_Kill_00af5870_test.cpp	NAME_ONLY: 3 names changed
+00b05b10	rebuild/tests/00/b0/NParticleEngineCParticleSystem_GetSystemEndTransform_00b05b10_test.cpp	NAME_ONLY: 1 names changed
+00b201d0	rebuild/tests/00/b2/NParticleEngineCParticleSystem_GetInverseSystemTransformWithTranslate_00b201d0_test.cpp	NAME_ONLY: 1 names changed
+00b2fac0	rebuild/tests/00/b2/global_GetOccludedFrames_00b2fac0_test.cpp	NAME_ONLY: 2 names changed
+00b84470	rebuild/tests/00/b8/CEngineSubPrimitiveRenderer_CEngineSubPrimitiveRenderer_00b84470_test.cpp	NAME_ONLY: 1 names changed
+00c3a9e0	rebuild/tests/00/c3/CReaderBase00c4b300_Read_00c3a9e0_test.cpp	NAME_ONLY: 3 names changed
+00c6ac90	rebuild/tests/00/c6/CSoundMixer_MixBlockRamped_00c6ac90_test.cpp	NAME_ONLY: 1 names changed
+00ca36e0	rebuild/tests/00/ca/libvorbis_floor0maplazyinit_00ca36e0_test.cpp	NAME_ONLY: 1 names changed

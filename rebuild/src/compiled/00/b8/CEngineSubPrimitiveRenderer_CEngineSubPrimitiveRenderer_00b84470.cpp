@@ -10,13 +10,14 @@
 #pragma intrinsic(memset)
 #endif
 #define FABLE_RETAIL_CENGINE
+#define FABLE_RETAIL_CENGINESUBPRIMITIVEBASE_RENDERER_FRIEND   // the renderer sets the private static MemoryPool 0x0143BAC4
+#include "engine/CEngineSubPrimitiveBase.h"
 #include "engine/CEngineSubPrimitiveRenderer.h"
 #include "engine/CEngine.h"
 class CSimpleMemoryPool;
 namespace NEngineInternal {
 extern CEngine* GPEngine;                                   // 0x01436EA4
 }
-extern CSimpleMemoryPool* PFrameMemoryPool_0143bac4;        // 0x0143BAC4 (= &GPEngine->FrameMemoryPool)
 extern unsigned long SubPrimitiveRendererScratchTable[0x1000];   // 0x014378C8 (16 KB, cleared here only; descriptive)
 
 CEngineSubPrimitiveRenderer::CEngineSubPrimitiveRenderer()
@@ -41,5 +42,5 @@ CEngineSubPrimitiveRenderer::CEngineSubPrimitiveRenderer()
     GetList(SUBPRIM_TYPE_2D).RequiresStableSort = true;
     GetList(SUBPRIM_TYPE_2D_VIEWPORT).RenderPass = RENDER_PASS_COMBINED;
     GetList(SUBPRIM_TYPE_2D_VIEWPORT).RequiresStableSort = true;
-    PFrameMemoryPool_0143bac4 = reinterpret_cast<CSimpleMemoryPool*>(NEngineInternal::GPEngine->FrameMemoryPool);
+    CEngineSubPrimitiveBase::MemoryPool = reinterpret_cast<CSimpleMemoryPool*>(NEngineInternal::GPEngine->FrameMemoryPool);
 }

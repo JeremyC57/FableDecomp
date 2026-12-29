@@ -1,9 +1,13 @@
+// CJoystickDX::Update() -- the base class's Update (empty), then the buffered DirectInput events
 // Leaf: ?Update@CJoystickDX@@UAEXXZ
-struct CJoystickDX; extern void __fastcall h1(CJoystickDX* joystickDX); extern void __fastcall h2(CJoystickDX* joystickDX);
-struct CJoystickDX {
-    virtual void Update();
-};
+// Retail: Fable.exe (TLC, VC7.1) function @ 0x00AB78D0, 16 bytes; slot 10 of the table 0x0129EA7C.
+// Callees: CJoystick::Update 0x009E41B0, CJoystickDX::UpdateEvents 0x00AB6E40 (a jump, its result is not used).
+#define FABLE_RETAIL_VT_CJOYSTICKDX
+#define FABLE_RETAIL_CJOYSTICKDX_UPDATEEVENTS
+#include "engine/CJoystickDX.h"
+
 void CJoystickDX::Update()
 {
-    CJoystickDX* joystickDX = this; h1(joystickDX); h2(joystickDX); }
-// Flatten route (flatten_pilot v4, NF324): CJoystickDX_Update -> CJoystickDX::Update, the RTTI-placed PDB member; class model: the row's local class model.
+    CJoystick::Update();
+    UpdateEvents();
+}

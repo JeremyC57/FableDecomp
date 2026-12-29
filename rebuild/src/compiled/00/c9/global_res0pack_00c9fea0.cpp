@@ -6,6 +6,9 @@
 #ifndef _MSC_VER
 #define __fastcall
 #endif
+#define FABLE_RETAIL_LIBPK_DECODER_FACTORY_PASS23
+#include <stddef.h>
+#include "libpk/OggVorbisNativeTypes.h"
 typedef void vorbis_info_residue;
 typedef struct vorbis_info_residue0{
 /* block-partitioned VQ coded straight residue */
@@ -23,19 +26,11 @@ typedef struct vorbis_info_residue0{
   float  classmetric2[64];  
 
 } vorbis_info_residue0;
-typedef struct {
-  long endbyte;
-  int  endbit;
-
-  unsigned char *buffer;
-  unsigned char *ptr;
-  long storage;
-} oggpack_buffer;
 extern "C" void __fastcall oggpack_write(oggpack_buffer*,unsigned long,int);
 #ifdef _MSC_VER
 #pragma auto_inline(off)
 #endif
-extern "C" int __fastcall ilog(unsigned int v){
+extern "C" static int ilog(unsigned int v){
   int ret=0;
   while(v){
     ret++;

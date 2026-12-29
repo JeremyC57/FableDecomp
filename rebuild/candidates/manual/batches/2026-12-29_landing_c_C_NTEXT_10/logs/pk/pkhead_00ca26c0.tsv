@@ -1,0 +1,7 @@
+# leaf @floor1_fit@16  source_a=yes  
+EQ	EQ	00ca1e00	a	static	71	71	y	y	_render_point@20
+EQ	EQ	00ca1e50	a2	static	43	43	n	y	_vorbis_dBquant
+EQ	EQ	00ca20a0	a	static	465	465	y	y	_accumulate_fit@28
+EQ	EQ	00ca2280	a	static	500	500	y	y	_fit_line@16
+EQ	EQ	00ca2480	a	static	542	542	y	y	_inspect_error@28
+EQ	EQ	00ca26a0	a	static	23	23	y	y	_post_Y

@@ -1,5 +1,6 @@
 // libvorbis::inspect_error(int x0, int x1, int y0, int y1, const float* mask, const float* mdct, vorbis_info_floor1* info) -- libvorbis 1.0.1 floor1.c: walk the Bresenham line y0..y1 over mask[x0..x1), rejecting (1) when a used bin's quantised mask leaves the line's maxover/maxunder window, accepting (0) when the window itself cannot beat maxerr, else rejecting when the mean squared error exceeds maxerr
-// Leaf: _inspect_error@28
+// Leaf: @inspect_error@28
+// Flags: /Gr
 // Retail: Fable.exe (TLC, VC7.1) @ 0x00CA2480, 542 bytes: libvorbis 1.0.1 ("Xiph.Org libVorbis I 20030909" in the image)
 //   lib/floor1.c `static int inspect_error(...)`, VC7.1 private convention: y1 in ecx, x0 / x1 / y0 / mask / mdct / info on the
 //   stack, callee-pop `ret 18h`.
@@ -12,8 +13,8 @@
 //   is a descriptive stand-in.
 // Callees: vorbis_dBquant 0x00CA1E50 (x in eax), the intrinsic abs.
 // Shape: the floor1.c text compiled as C linkage; the statics as `static __declspec(noinline)` with a same-TU caller (GOTCHAS
-//   chunks 586/599: VC7.1 then picks retail's private registers itself), inspect_error as `__stdcall` (the lane's
-//   libvorbis-static convention, as the landed accumulate_fit 0x00CA20A0). The scaffold caller is not graded.
+//   chunks 586/599: VC7.1 then picks retail's private registers itself), and the file is compiled with
+//   /Gr like the rest of libvorbis (floor1_fit 0x00CA26C0). The scaffold caller is not graded.
 extern "C" int __cdecl abs(int);
 #pragma intrinsic(abs)
 extern "C" {
@@ -53,7 +54,7 @@ static __declspec(noinline) int vorbis_dBquant(const float *x){
   return i;
 }
 
-static __declspec(noinline) int __stdcall inspect_error(int x0,int x1,int y0,int y1,const float *mask,
+static __declspec(noinline) int inspect_error(int x0,int x1,int y0,int y1,const float *mask,
 			 const float *mdct,
 			 vorbis_info_floor1 *info){
   int dy=y1-y0;

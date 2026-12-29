@@ -1,0 +1,5 @@
+# leaf @vorbis_synthesis_headerin@12  source_a=yes  
+EQ	EQ	00c8dbb0	a,a2	static	37	37	y	y	@_v_readstring@12
+EQ	EQ	00c8e120	a	static	220	220	y	y	@_vorbis_unpack_info@8
+EQ	EQ	00c8e200	a	static	221	221	y	y	__vorbis_unpack_comment@8
+EQ	EQ	00c8e2e0	a	static	663	663	y	y	__vorbis_unpack_books@8

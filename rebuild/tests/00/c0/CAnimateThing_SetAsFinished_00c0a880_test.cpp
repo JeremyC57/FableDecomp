@@ -1,31 +1,14 @@
+// Behaviour test for 0x00C0A880 LHA::CEventPlayOptions::SetInterruptable(bool): stores the flag and marks it as given, linked with the row object.
 #include <cstdio>
-#include <cstring>
-
-class CAnimateThing { public:
-    unsigned char pad[0x100];
-};
-
-void SetAsFinished_model(CAnimateThing *self, bool finished)
-{
-    unsigned char *p = (unsigned char *)self;
-    p[0x26] |= 0x80;
-    p[0x54] = (unsigned char)finished;
-}
+namespace LHA { class CEventPlayOptions { public: void SetLoopCount(int loopCount); void SetInterruptable(bool interruptable); }; }   // SetInterruptable is the row
 
 int main()
 {
-    CAnimateThing t;
-    memset(&t, 0, sizeof(t));
-    t.pad[0x26] = 0x01;
-    SetAsFinished_model(&t, true);
-    if (t.pad[0x26] != 0x81) { printf("FAIL 26=%02x\n", t.pad[0x26]); return 1; }
-    if (t.pad[0x54] != 0x01) { printf("FAIL 54=%02x\n", t.pad[0x54]); return 1; }
-
-    memset(&t, 0xFF, sizeof(t));
-    SetAsFinished_model(&t, false);
-    if (t.pad[0x26] != 0xFF) { printf("FAIL 26=%02x\n", t.pad[0x26]); return 1; }
-    if (t.pad[0x54] != 0x00) { printf("FAIL 54=%02x\n", t.pad[0x54]); return 1; }
-
-    printf("BEHAVIOR_OK\n");
-    return 0;
+    unsigned char w[0x60], was[0x60]; int i; for (i = 0; i < 0x60; ++i) was[i] = w[i] = (unsigned char)(i + 1); was[0x26] = w[0x26] = 0x05;
+    LHA::CEventPlayOptions* options = (LHA::CEventPlayOptions*)w; bool ok = true;
+    options->SetInterruptable(true); ok &= w[0x54] == 1 && w[0x26] == 0x85;
+    options->SetInterruptable(false); ok &= w[0x54] == 0 && w[0x26] == 0x85;
+    for (i = 0; i < 0x60; ++i) if (i != 0x26 && i != 0x54) ok &= w[i] == was[i];
+    std::printf(ok ? "BEHAVIOR_OK\n" : "00c0a880_TEST FAIL\n");
+    return ok ? 0 : 1;
 }

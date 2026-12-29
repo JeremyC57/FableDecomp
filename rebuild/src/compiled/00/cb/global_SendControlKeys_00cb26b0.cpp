@@ -1,6 +1,7 @@
 // SendControlKeys(unsigned int vk, unsigned int num) -- DXUT ImeUi.cpp: send `num` WM_KEYDOWNs of vk to the current window, then one WM_KEYUP
 // Shape (retry1): parked as an "LTCG custom convention" gap; ImeUi.cpp's file statics (FableWin.pdb local procs) are written as `static __declspec(noinline)` with a same-TU caller, and VC7.1 /O2 picks retail's private register convention itself. SendControlKeys: num in EAX, vk in EDI; CancelCompString (also in the TU) is its caller.
 // Leaf: ?SendControlKeys@@YIXII@Z
+// Flags: /Gr
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x00CB26B0, 83 bytes. File-static in ImeUi.cpp (FableWin.pdb
 // "SendControlKeys"); callers 0x00CB273E / 0x00CB27C4 / 0x00CB27DC (CancelCompString) and 0x00CB4CA9. The manifest
 // label "ImeUi_SendCompositionEvents" is descriptive.
@@ -39,7 +40,7 @@ static __declspec(noinline) void __fastcall SendControlKeys(unsigned int vk, uns
     SendKeyMsg_UP(g_hwndCurr, vk);
 }
 
-static __declspec(noinline) void __stdcall CancelCompString(HWND hwnd, bool bUseBackSpace, int iNewStrLen)
+static __declspec(noinline) void CancelCompString(HWND hwnd, bool bUseBackSpace, int iNewStrLen)
 {
     if (g_dwIMELevel != 3)
         return;
@@ -68,7 +69,7 @@ static __declspec(noinline) void __stdcall CancelCompString(HWND hwnd, bool bUse
 
 // Same-TU caller (the CancelCompString calls of ImeUi.cpp ImeUi_ProcessMessage / ImeUi_FinalizeString), present so the statics
 // get retail's private conventions. Not graded.
-void ImeUi_CancelCompString_caller(HWND hwnd, bool bUseBackSpace)
+void ImeUi_SendControlKeys_caller(HWND hwnd, bool bUseBackSpace)
 {
     CancelCompString(hwnd, bUseBackSpace, 0);
 }

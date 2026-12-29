@@ -108,6 +108,11 @@ public:
 public:
     void CheckVisibilityResult(class CEnginePrimitiveOcclusionInfo & info);
 #endif
+#ifdef FABLE_RETAIL_CENGINEPRIMITIVEOCCLUSIONMANAGER_SELFROWS_GETOCCLUDEDFRAMES
+    // Opt-in (row 0x00B2FAC0), as in the retail branch above: declaration only.
+public:
+    long GetOccludedFrames(class CEnginePrimitiveOcclusionInfo& info);
+#endif
 };
 #pragma pack(pop)
 

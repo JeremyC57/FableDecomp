@@ -1,6 +1,7 @@
 // SetSupportLevel(unsigned long dwImeLevel) -- DXUT ImeUi.cpp: accept IME support level 2 or 3 (always 3 for Korean), cancel the current composition and recompute the composition colours
 // Shape (retry1): parked as an "LTCG custom convention" gap; ImeUi.cpp's file statics (FableWin.pdb local procs) are written as `static __declspec(noinline)` with a same-TU caller, and VC7.1 /O2 picks retail's private register convention itself. SetSupportLevel: dwImeLevel in EAX.
-// Leaf: ?SetSupportLevel@@YAXK@Z
+// Leaf: ?SetSupportLevel@@YIXK@Z
+// Flags: /Gr
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x00CB2D90, 50 bytes. File-static in ImeUi.cpp (FableWin.pdb
 // "SetSupportLevel"). The manifest label "ImeUI_OnModeChange" is descriptive.
 // Callees: ImeUi_FinalizeString @ 0x00CB2C60 (bSend = false), SetCompStringColor @ 0x00CB2D20 (tail `jmp`).

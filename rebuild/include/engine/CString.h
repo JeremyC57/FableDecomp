@@ -2,6 +2,9 @@
 #define FABLE_PASS11_CSTRING_H
 #include <stddef.h>
 #include <stdarg.h>
+#ifdef FABLE_RETAIL_CSTRING_FREEDATA
+#include "rebuild_abi.h"
+#endif
 // Retail opt-in (Codex pass 11): no pre-existing engine/CString.h was supplied.
 // Layout: real libpk MFC-derived CString has its sole character pointer at +0;
 // CStringData is the preceding three native long words at -12, -8 and -4.
@@ -59,6 +62,9 @@ public:
     CString GetFileNameWithoutExtension()const;
     unsigned long GetHash()const;
     CString& __fastcall operator<<(const CString&);
+#endif
+#ifdef FABLE_RETAIL_CSTRING_FREEDATA
+    static void FABLE_FASTCALL FreeData(CStringData* data); // opt-in (row 0x00C0B900): MFC's name and signature. Declaration only.
 #endif
     int GetAllocLength() const { return GetData()->nAllocLength; }
     char* GetBuffer(int nMinBufLength);

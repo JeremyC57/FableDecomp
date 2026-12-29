@@ -1,5 +1,6 @@
 // floor1_fit(vorbis_block*, vorbis_look_floor1*, const float*, const float*) -- fit Vorbis floor-1 posts
 // Leaf: @floor1_fit@16
+// Flags: /Gr
 // Layout: original libvorbis 1.0.1 floor1.c/backends.h vendor structures; native posts +0x504, vi +0x510.
 #include <stddef.h>
 #include <string.h>
@@ -70,7 +71,7 @@ typedef struct lsfit_acc{
 
 extern "C" {
 void* __fastcall _vorbis_block_alloc(vorbis_block*,long);
-static __declspec(noinline) int __stdcall render_point(int x0,int x1,int y0,int y1,int x){
+static __declspec(noinline) int render_point(int x0,int x1,int y0,int y1,int x){
   y0&=0x7fff; /* mask off flag */
   y1&=0x7fff;
     
@@ -91,7 +92,7 @@ static __declspec(noinline) int vorbis_dBquant(const float *x){
   if(i<0)return(0);
   return i;
 }
-static __declspec(noinline) int __stdcall accumulate_fit(const float *flr,const float *mdct,
+static __declspec(noinline) int accumulate_fit(const float *flr,const float *mdct,
 			  int x0, int x1,lsfit_acc *a,
 			  int n,vorbis_info_floor1 *info){
   long i;
@@ -146,7 +147,7 @@ static __declspec(noinline) int __stdcall accumulate_fit(const float *flr,const 
 
   return(na);
 }
-static __declspec(noinline) void __stdcall fit_line(lsfit_acc *a,int fits,int *y0,int *y1){
+static __declspec(noinline) void fit_line(lsfit_acc *a,int fits,int *y0,int *y1){
   long x=0,y=0,x2=0,y2=0,xy=0,an=0,i;
   long x0=a[0].x0;
   long x1=a[fits-1].x1;
@@ -201,7 +202,7 @@ static __declspec(noinline) void __stdcall fit_line(lsfit_acc *a,int fits,int *y
     *y1=0;
   }
 }
-static __declspec(noinline) int __stdcall inspect_error(int x0,int x1,int y0,int y1,const float *mask,
+static __declspec(noinline) int inspect_error(int x0,int x1,int y0,int y1,const float *mask,
 			 const float *mdct,
 			 vorbis_info_floor1 *info){
   int dy=y1-y0;

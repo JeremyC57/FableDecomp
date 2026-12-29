@@ -1,5 +1,6 @@
 // libvorbis::accumulate_fit(const float* flr, const float* mdct, int x0, int x1, lsfit_acc* a, int n, vorbis_info_floor1* info) -- libvorbis 1.0.1 floor1.c: accumulate the least-squares sums of one floor-1 segment, weighted toward the bins the mdct actually uses
-// Leaf: _accumulate_fit@28
+// Leaf: @accumulate_fit@28
+// Flags: /Gr
 // Retail: Fable.exe (TLC, VC7.1) @ 0x00CA20A0, 465 bytes: libvorbis 1.0.1 ("Xiph.Org libVorbis I 20030909" in the image)
 //   lib/floor1.c `static int accumulate_fit(...)`, VC7.1 private convention: x0 in ecx, a in edi, n in eax, flr / mdct /
 //   x1 / info on the stack, callee-pop `ret 10h`.
@@ -11,9 +12,9 @@
 //   statics in upstream order. Callers 0x00CA276D / 0x00CA27B4 (floor1_fit). Catalog "_global::FloatVector_Clamp" is wrong.
 // Callees: vorbis_dBquant 0x00CA1E50 (x in eax), _ftol2 0x00BFEA70.
 // Shape: the floor1.c text compiled as C linkage; the statics as `static __declspec(noinline)` with a same-TU caller
-//   (GOTCHAS chunks 586/599: VC7.1 then picks retail's private registers itself), accumulate_fit as `__stdcall` (the
-//   lane's libvorbis-static convention, GOTCHAS chunk 594 / the landed _ov_getlap and _vds_shared_init): plain static
-//   gives the right body but `ret` and an extra frame slot for mdct-flr (463v465, p1). VC7.1 drops upstream's dead
+//   (GOTCHAS chunks 586/599: VC7.1 then picks retail's private registers itself), and the file is
+//   compiled with /Gr like the rest of libvorbis (floor1_fit 0x00CA26C0): a __cdecl static gives the right body but `ret`
+//   and an extra frame slot for mdct-flr (463 bytes). VC7.1 drops upstream's dead
 //   leading `int quantized=vorbis_dBquant(flr+x0);` call itself (it sees the static body). The scaffold caller is not graded.
 #include <string.h>
 extern "C" {
@@ -65,7 +66,7 @@ static __declspec(noinline) int vorbis_dBquant(const float *x){
   return i;
 }
 
-static __declspec(noinline) int __stdcall accumulate_fit(const float *flr,const float *mdct,
+static __declspec(noinline) int accumulate_fit(const float *flr,const float *mdct,
 			  int x0, int x1,lsfit_acc *a,
 			  int n,vorbis_info_floor1 *info){
   long i;

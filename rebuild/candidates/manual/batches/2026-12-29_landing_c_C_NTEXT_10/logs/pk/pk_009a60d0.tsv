@@ -1,0 +1,26 @@
+# leaf ?Uninitialise@CSystemManager@@QAEXXZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	25	-	n	n	??0CCPPointerInfo@@QAE@KP6IXPAX@Z0@Z
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??C?$CCountedPointer@VCDisplayManager@@@@QBEPAVCDisplayManager@@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	?Get@?$CCountedPointer@VCDisplayManager@@@@QBEPAVCDisplayManager@@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	?Get@?$CCountedPointer@VCMeshBankManager@@@@QBEPAVCMeshBankManager@@XZ
+NOADDR	NOADDR	-	-	pickany	53	-	n	n	?ReleaseData@?$CCountedPointer@VCDebugManager@@@@QAEXXZ
+NOADDR	NOADDR	-	-	pickany	53	-	n	n	?ReleaseData@?$CCountedPointer@VCInputManager@@@@QAEXXZ
+NOADDR	NOADDR	-	-	pickany	53	-	n	n	?ReleaseData@?$CCountedPointer@VCDisplayManager@@@@QAEXXZ
+NOADDR	NOADDR	-	-	pickany	53	-	n	n	?ReleaseData@?$CCountedPointer@VCGraphicBankManager@@@@QAEXXZ
+NOADDR	NOADDR	-	-	pickany	53	-	n	n	?ReleaseData@?$CCountedPointer@VCMeshBankManager@@@@QAEXXZ
+NOADDR	NOADDR	-	-	pickany	53	-	n	n	?ReleaseData@?$CCountedPointer@VCASoundManager@@@@QAEXXZ
+NOADDR	NOADDR	-	-	pickany	53	-	n	n	?ReleaseData@?$CCountedPointer@VCFontManager@@@@QAEXXZ
+NOADDR	NOADDR	-	-	pickany	53	-	n	n	?ReleaseData@?$CCountedPointer@VCProfileManager@@@@QAEXXZ
+NOADDR	NOADDR	-	-	pickany	53	-	n	n	?ReleaseData@?$CCountedPointer@VCBankFileAsyncData@@@@QAEXXZ
+NOADDR	NOADDR	-	-	pickany	53	-	n	n	?ReleaseData@?$CCountedPointer@VCDriveManager@@@@QAEXXZ
+EQ	EQ	009a6ee0	b,c	pickany	103	103	n	n	?Reset@?$CCountedPointer@VCDebugManager@@@@QAEXPAVCDebugManager@@@Z
+EQ	EQ	009a7180	b,c	pickany	103	103	n	n	?Reset@?$CCountedPointer@VCInputManager@@@@QAEXPAVCInputManager@@@Z
+EQ	EQ	009a6fd0	b,c	pickany	103	103	n	n	?Reset@?$CCountedPointer@VCDisplayManager@@@@QAEXPAVCDisplayManager@@@Z
+EQ	EQ	009a71f0	b,c	pickany	103	103	n	n	?Reset@?$CCountedPointer@VCGraphicBankManager@@@@QAEXPAVCGraphicBankManager@@@Z
+EQ	EQ	009a7260	b,c	pickany	103	103	n	n	?Reset@?$CCountedPointer@VCMeshBankManager@@@@QAEXPAVCMeshBankManager@@@Z
+EQ	EQ	009a72d0	c	pickany	103	103	n	n	?Reset@?$CCountedPointer@VCASoundManager@@@@QAEXPAVCASoundManager@@@Z
+EQ	EQ	009a7340	b,c	pickany	103	103	n	n	?Reset@?$CCountedPointer@VCFontManager@@@@QAEXPAVCFontManager@@@Z
+EQ	EQ	009a7510	b,c	pickany	103	103	n	n	?Reset@?$CCountedPointer@VCProfileManager@@@@QAEXPAVCProfileManager@@@Z
+EQ	EQ	009a4490	b,c	pickany	103	103	n	n	?Reset@?$CCountedPointer@VCBankFileAsyncData@@@@QAEXPAVCBankFileAsyncData@@@Z
+EQ	EQ	009a73d0	b,c	pickany	103	103	n	n	?Reset@?$CCountedPointer@VCDriveManager@@@@QAEXPAVCDriveManager@@@Z
+NOADDR	NOADDR	-	-	pickany	12	-	n	n	?Set@?$CTBaseSingletonNoDefaultAlloc@VCDriveManager@@@@SIXPAVCDriveManager@@@Z

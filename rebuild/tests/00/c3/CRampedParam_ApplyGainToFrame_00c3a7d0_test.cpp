@@ -1,4 +1,4 @@
-// Behaviour test for CRampedParam::ApplyGainToFrame (0x00C3A7D0): links the row object. CRampedParam::Update and CCodaFrame::GetData are
+// Behaviour test for CInterpolatedFloat::ApplyGainToFrame (0x00C3A7D0): links the row object. CRampedParam::Update and CCodaFrame::GetData are
 // /alternatename stand-ins that log; __ftol2 is the CRT's. A frame with no valid samples is left alone (no call). Otherwise the gain is
 // the parameter's value (+0x00), wrapped once into [-pi, pi) when the angle flag (+0x30) is set, clamped to [0, 1]; Update(this,
 // samples * 1000 / rate) runs once, before GetData; then every sample of channels x samples is scaled by (unsigned short)(long)(gain *
@@ -7,7 +7,7 @@
 #include <string.h>
 #include <math.h>
 extern "C" void __fastcall RowApply(void* self, int unused, void* frame, unsigned long rate);
-#pragma comment(linker, "/alternatename:@RowApply@16=?ApplyGainToFrame@CRampedParam@@QAEXAAVCCodaFrame@@K@Z")
+#pragma comment(linker, "/alternatename:@RowApply@16=?ApplyGainToFrame@CInterpolatedFloat@@QAEXAAVCCodaFrame@@K@Z")
 static int g_updates, g_gets, g_order; static void* g_update_this; static float g_dt; static void* g_get_this; static short* g_data;
 extern "C" void __fastcall StubUpdate(void* self, int, float dt) { ++g_updates; g_update_this = self; g_dt = dt; g_order = g_gets ? 2 : 1; }
 extern "C" short* __fastcall StubGetData(void* self, int) { ++g_gets; g_get_this = self; return g_data; }

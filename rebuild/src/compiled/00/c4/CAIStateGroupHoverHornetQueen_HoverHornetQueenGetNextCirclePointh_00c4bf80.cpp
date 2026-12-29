@@ -1,16 +1,8 @@
-struct CAIStateGroup_HoverHornetQueen
-{
-    int unk00;
-    int numCirclePoints;   // +0x04
-    int ScriptAIPriority;
-    int currentCircleIndex; // +0x0c
-    int circlePointCount;   // +0x10
-};
+// PKCStaticQueue<unsigned long>::OldestIndex() -- the write index minus the count, wrapped by the capacity.
+// Leaf: ?OldestIndex@?$PKCStaticQueue@K@@QAEHXZ
+// Class: PKCStaticQueue<unsigned long> of libpk/PKCStaticQueue.h, table 0x012B8364, the queue of PKCBufferedReader; descriptive (no PDB covers libpk).
+// Called by Pop 0x00C4BEB0. Was CAIStateGroup_HoverHornetQueen::GetNextCirclePoint_h, a propagated label.
+#define FABLE_RETAIL_PKCSTATICQUEUE_BODIES
+#include "libpk/PKCStaticQueue.h"
 
-long __fastcall HoverHornetQueen_GetNextCirclePoint_h(CAIStateGroup_HoverHornetQueen* self, int)
-{
-    long next = self->circlePointCount - self->currentCircleIndex;
-    if (next < 0)
-        next += self->numCirclePoints;
-    return next;
-}
+template int PKCStaticQueue<unsigned long>::OldestIndex();

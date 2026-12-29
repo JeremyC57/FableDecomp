@@ -1,18 +1,38 @@
 // CParticleSystem::Kill  @ 0x00af5870  (__fastcall, void)
+// Leaf: ?Kill@CParticleSystem@NParticleEngine@@QAEXXZ
+#define FABLE_RETAIL_CENGINEPERSISTENTPRIMITIVEBASE
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_CMATRIX3X4
+#define FABLE_RETAIL_CMATRIX3X4_TRANSFORMVECTOR
+#define FABLE_RETAIL_C3DVECTOR
+#define FABLE_RETAIL_CPARTICLEEMITTER
+#define FABLE_RETAIL_DEF_CLASS_BASE
+#define FABLE_RETAIL_BASE_OBJECT
+#define FABLE_RETAIL_CARRAY
+#define FABLE_RETAIL_STLP_VECTOR
+#define FABLE_RETAIL_STLP_LIST
+#define FABLE_RETAIL_CIVCOUNTEDPOINTER
+#define FABLE_RETAIL_CIVCOUNTEDPOINTER_RELEASE_INNER
+#define FABLE_RETAIL_CIVCOUNTEDPOINTER_ASSIGN
+#define FABLE_RETAIL_CENGINEPRIMITIVEHANDLE
+#define FABLE_RETAIL_CENGINEINTERNALPRIMITIVEBASE_ATTACHED
+#define FABLE_RETAIL_CIENGINE
+#define FABLE_RETAIL_CDECAL
+#define FABLE_RETAIL_CPARTICLESYSTEM
+#define FABLE_RETAIL_CPARTICLESYSTEM_UPDATE
+#define FABLE_RETAIL_CENGINEPRIMITIVEHANDLE_DTOR_DECL_ONLY
+#define FABLE_RETAIL_CPARTICLESYSTEM_CLEARDECAL
+#define FABLE_RETAIL_CPARTICLESYSTEM_DECAL_OWNERS
+#define FABLE_RETAIL_CPARTICLESYSTEM_DELETEALLPARTICLES
+#define FABLE_RETAIL_CPARTICLESYSTEM_KILL
+#include "engine/CParticleSystem.h"
 
-struct CParticleSystem {
-    char pad[0x50];
-    unsigned char flags;   // +0x50
-
-    void Stop();     // 0xaf56e0  (defined elsewhere -> real call emitted)
-    void Reset();    // 0xaf5770  (defined elsewhere -> real call emitted)
-    void Kill();
-};
-
+namespace NParticleEngine {
 void CParticleSystem::Kill()
 {
-    this->flags &= (unsigned char)0xFE;
-    this->Stop();
-    this->Reset();
-    this->flags |= (unsigned char)0x04;
+    Initialised = false;
+    DeleteAllParticles();
+    DeleteAllDecals();
+    Dead = true;
+}
 }

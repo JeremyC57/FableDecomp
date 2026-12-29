@@ -1,17 +1,8 @@
-// CClass_009a6b90::FreeSelf_009a6b90() -- releases the object's own block through operator delete @ 0x00BFE9BC (no destructor runs)
+// CCountedPointer<CDebugManager>::DeleteData(void*) -- the deleter of the count block: operator delete 0x00BFE9BC (CDebugManager has no destructor to run)
+// Leaf: ?DeleteData@?$CCountedPointer@VCDebugManager@@@@SIXPAX@Z
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x009A6B90, oracle length 8 bytes.
-// Grade: candidate -- generated for a repeated body shape and graded in the Linux lane (Wine + DDK
-//        13.10.4035 cl.exe); the batch README records the lane verdict.
-//
 // Retail bytes:  push ecx ; call 0xbfe9bc ; pop ecx ; ret 
-// Tiny-body shape `FreeSelf` synthesised from the instruction pattern (the class comes from the
-// manifest label when it is a plain class name, else the method is landed under a descriptive
-// placeholder); member names are descriptive. The one-slot cleanup is `pop ecx`, which the lander's size-pragma sweep reproduces.
-struct CClass_009a6b90 {
-    void FreeSelf_009a6b90();
-};
-
-void CClass_009a6b90::FreeSelf_009a6b90()
-{
-    ::operator delete(this);
-}
+// Form: as row 0x00BA7990 (the same template function, other types), shared headers.
+#include "engine/CDebugManager.h"
+#include "engine/CCountedPointer.h"
+template void FABLE_FASTCALL CCountedPointer<CDebugManager>::DeleteData(void*);

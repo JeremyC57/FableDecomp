@@ -4,21 +4,21 @@ struct CParticleSystem {
     char pad[0x50];
     unsigned char flags;   // +0x50
 
-    void Stop();
-    void Reset();
+    void DeleteAllParticles();
+    void DeleteAllDecals();
     void Kill();
 };
 
 static int g_stop = 0;
 static int g_reset = 0;
-void CParticleSystem::Stop()  { g_stop++; }
-void CParticleSystem::Reset() { g_reset++; }
+void CParticleSystem::DeleteAllParticles()  { g_stop++; }
+void CParticleSystem::DeleteAllDecals() { g_reset++; }
 
 void CParticleSystem::Kill()
 {
     this->flags &= (unsigned char)0xFE;
-    this->Stop();
-    this->Reset();
+    this->DeleteAllParticles();
+    this->DeleteAllDecals();
     this->flags |= (unsigned char)0x04;
 }
 

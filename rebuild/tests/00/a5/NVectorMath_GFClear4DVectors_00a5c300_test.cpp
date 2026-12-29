@@ -1,72 +1,28 @@
-#if !defined(_MSC_VER) && !defined(FABLE_PORTABLE)
-#define FABLE_PORTABLE   // a non-MSVC build takes the helpers' plain C++ twins
-#endif
-#include "engine/NVectorMathSSE.h"
+// Behaviour test for 0x00A5C300 NVectorMath::GFClear4DVectors(dst, count, value): the SSE loop and the plain one, linked with the row object.
 #include <cstdio>
-// behaviour test of NVectorMath::GFClear4DVectors (0x00A5C300): fill count aligned 4D vectors with one value (SSE loop or the scalar fill)
-#ifdef _MSC_VER
-#define ALIGN16 __declspec(align(16))
-#else
-#define ALIGN16 __attribute__((aligned(16)))
-#endif
-class C4DVector {
-public:
-    float X, Y, Z, W;
-    C4DVector() { }
-    C4DVector(const C4DVector& other) : X(other.X), Y(other.Y), Z(other.Z), W(other.W) { }
-};
-bool g_SSEAvailable = false;
-long g_scalarCalls = 0;
-void GFClear4DVectorsScalar(C4DVector* dst, unsigned long count, const C4DVector* value)
+class C4DVector { public: float X, Y, Z, W; };
+extern bool GEnableSIMD; bool GEnableSIMD = false;
+static int g_fill = 0; static bool g_same = false;
+namespace std {
+template <class O, class N, class T> O __fastcall fill_n(O first, N n, const T& value);
+template <> C4DVector* __fastcall fill_n(C4DVector* first, unsigned long n, const C4DVector& value)   // stub: 0x00A5C510
 {
-    ++g_scalarCalls;
-    for (unsigned long i = 0; i < count; ++i) dst[i] = *value;
+    ++g_fill; g_same = value.X == 1.0f && value.W == 4.0f; for (; n > 0; --n) *first++ = value; return first;
 }
-#ifdef _MSC_VER
-#pragma optimize("y", off)
-void GFClear4DVectors(C4DVector* dst, unsigned long count, const C4DVector* value)
-{
-    if (g_SSEAvailable) {
-        GF_SSE_CLEAR_4D_VECTORS(value, dst, count);
-    } else {
-        C4DVector copy = *value;
-        GFClear4DVectorsScalar(dst, count, &copy);
-    }
 }
-#else
-void GFClear4DVectors(C4DVector* dst, unsigned long count, const C4DVector* value)
-{
-    if (g_SSEAvailable) {
-        C4DVector v = *value;                       // the SSE path: an unaligned load of the value, aligned stores
-        for (unsigned long i = 0; i < count; ++i) dst[i] = v;
-    } else {
-        C4DVector copy = *value;
-        GFClear4DVectorsScalar(dst, count, &copy);
-    }
-}
-#endif
-static bool Check(const C4DVector* v, unsigned long n)
-{
-    for (unsigned long i = 0; i < n; ++i)
-        if (v[i].X != 1.5f || v[i].Y != -2.0f || v[i].Z != 3.0f || v[i].W != 0.25f) return false;
-    return true;
-}
+namespace NVectorMath { void GFClear4DVectors(C4DVector* dst, unsigned long count, const C4DVector& value); }   // the row
+
 int main()
 {
-    ALIGN16 C4DVector dst[6];
-    unsigned char raw[20];
-    C4DVector* value = (C4DVector*)(raw + 2);           // deliberately unaligned source
-    value->X = 1.5f; value->Y = -2.0f; value->Z = 3.0f; value->W = 0.25f;
-    for (int i = 0; i < 6; ++i) { dst[i].X = dst[i].Y = dst[i].Z = dst[i].W = 9.0f; }
-    g_SSEAvailable = true;
-    GFClear4DVectors(dst, 5, value);
-    bool ok = Check(dst, 5) && dst[5].X == 9.0f && g_scalarCalls == 0;
-    GFClear4DVectors(dst + 5, 0, value);
-    ok = ok && dst[5].X == 9.0f;
-    for (int i = 0; i < 6; ++i) { dst[i].X = dst[i].Y = dst[i].Z = dst[i].W = 9.0f; }
-    g_SSEAvailable = false;
-    GFClear4DVectors(dst, 4, value);
-    ok = ok && Check(dst, 4) && dst[4].X == 9.0f && g_scalarCalls == 1;
+    static float raw[4 * 7]; C4DVector* v = (C4DVector*)(((unsigned long)raw + 15) & ~15ul); C4DVector value = { 1.0f, 2.0f, 3.0f, 4.0f }; int i, pass; bool ok = true;
+    for (pass = 0; pass < 2; ++pass) {
+        GEnableSIMD = pass != 0; for (i = 0; i < 5; ++i) v[i].X = v[i].Y = v[i].Z = v[i].W = 9.0f;
+        NVectorMath::GFClear4DVectors(v + 1, 3, value);
+        for (i = 0; i < 5; ++i) ok &= i >= 1 && i < 4 ? v[i].X == 1.0f && v[i].Y == 2.0f && v[i].Z == 3.0f && v[i].W == 4.0f : v[i].X == 9.0f && v[i].W == 9.0f;
+        NVectorMath::GFClear4DVectors(v, 0, value);
+        ok &= v[0].X == 9.0f;
+    }
+    ok &= g_fill == 2 && g_same;
     std::printf(ok ? "00a5c300_TEST PASS\n" : "00a5c300_TEST FAIL\n");
     return ok ? 0 : 1;
 }

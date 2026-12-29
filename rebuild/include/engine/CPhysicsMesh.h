@@ -90,6 +90,9 @@ public:
     const C3DBoundingSphere& GetBoundingSphere() const { return BoundingSphere; }
     bool HasBoundingSphereIntersectedFromTo(float sphere_radius,
         const C3DVector& from, const C3DVector& to) const;
+#ifdef FABLE_RETAIL_CPHYSICSMESH_HASNAVIGATIONLINELISTINFO
+    bool HasNavigationLineListInfo() const;   // opt-in (row 0x00A73CE0), Ego_r.pdb and FableWin.pdb. Declaration only.
+#endif
 #ifdef FABLE_RETAIL_CPHYSICSMESH_SIZEOF
     // NF68 opt-in (row 0x00A25BD0 CPhysicsMeshInfo::BeginLoading): Ego_r.pdb 0x00B4D8F0 / FableWin.pdb 0x030F8DD0
     // ?Sizeof@CPhysicsMesh@@QBEJXZ (retail 0x00A6C900, out of line; the landed CPhysicsMeshInfo::Sizeof 0x00A26370 binds it). Declaration only.
@@ -116,6 +119,9 @@ public:
     // No layout change.
     const C3DBoundingBox& GetBoundingBox() const { return BoundingBox; }
     const CCircle& GetBoundingCircle() const { return BoundingCircle; }
+#endif
+#ifdef FABLE_RETAIL_CPHYSICSMESH_HASCONTAINMENTVOLUME
+    bool HasContainmentVolume(const CCharString& name) const;   // opt-in (row 0x00A6CBC0), ?HasContainmentVolume@CPhysicsMesh@@QBE_NABVCCharString@@@Z in all three PDBs. Declaration only.
 #endif
 #ifdef FABLE_RETAIL_CPHYSICSMESH_CONTAINMENTVOLUME
     // ?IsInContainmentVolume@CPhysicsMesh@@QBE_NABVCCharString@@ABVC3DVector@@M@Z, out of line at retail 0x00A6CA20 (landed), and

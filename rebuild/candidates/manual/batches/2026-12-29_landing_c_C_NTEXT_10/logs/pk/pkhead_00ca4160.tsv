@@ -1,0 +1,5 @@
+# leaf @vorbis_lpc_to_lsp@12  source_a=yes  
+EQ	EQ	00ca3a40	a	static	196	196	y	y	_cheby@8
+EQ	EQ	00ca3b30	a	static	59	59	y	y	_comp
+EQ	EQ	00ca3b80	a	static	718	718	y	y	_Laguerre_With_Deflation@12
+EQ	EQ	00ca3f60	a	static	507	507	y	y	_Newton_Raphson@12

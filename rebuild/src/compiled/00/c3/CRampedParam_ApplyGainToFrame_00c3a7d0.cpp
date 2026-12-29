@@ -1,5 +1,5 @@
-// CRampedParam::ApplyGainToFrame(CCodaFrame& frame, unsigned long sampleRate) -- audio: take the ramped gain (wrapped into [-pi, pi) for an angle parameter) clamped to [0, 1], advance the ramp by the frame's duration in ms, then scale every 16-bit sample of the frame by the gain
-// Leaf: ?ApplyGainToFrame@CRampedParam@@QAEXAAVCCodaFrame@@K@Z
+// CInterpolatedFloat::ApplyGainToFrame(CCodaFrame& frame, unsigned long sampleRate) -- audio: take the ramped gain (wrapped into [-pi, pi) for an angle parameter) clamped to [0, 1], advance the ramp by the frame's duration in ms, then scale every 16-bit sample of the frame by the gain
+// Leaf: ?ApplyGainToFrame@CInterpolatedFloat@@QAEXAAVCCodaFrame@@K@Z
 // Retail: Fable.exe (TLC, VC7.1) @ 0x00C3A7D0, 273 bytes (+ int3 padding), __fastcall `ret 8`. Grade: RELOCATION_MATCH (273/273). No flag.
 // Library: libpk audio (no PDB, no RTTI, no SDK source): descriptive names. `this` is libpk/CFader.h's 0x34-byte CRampedParam (the
 //   landed SetImmediate 0x00C0B510, IsSettledAtZero 0x00C3A8F0); its only caller 0x00C39007 applies the voice's +0x138 gain parameter to
@@ -24,7 +24,11 @@
 #include "libpk/CCodaFrameStreamer.h"
 #include "libpk/CFader.h"
 
-void CRampedParam::ApplyGainToFrame(CCodaFrame& frame, unsigned long sampleRate)
+struct CInterpolatedFloat : CRampedParam {   // the 0x34-byte ramped value, no members of its own, as in row 0x00C3A950
+    void ApplyGainToFrame(CCodaFrame& frame, unsigned long sampleRate);
+};
+
+void CInterpolatedFloat::ApplyGainToFrame(CCodaFrame& frame, unsigned long sampleRate)
 {
     if (!frame.m_samples)
         return;

@@ -27,6 +27,10 @@ public:
 #ifdef FABLE_RETAIL_CTCSHOP_VALIDSTOCK
     bool IsValidStockItem(long)const;
 #endif
+#ifdef FABLE_RETAIL_CTCSHOP_OPENSHOPPINGINTERFACE
+    // Opt-in (row 0x00773B20): ?OpenShoppingInterface@CTCShop@@QAEXXZ in Ego_r.pdb and FableWin.pdb. Declaration only.
+    void OpenShoppingInterface();                                        // 0x00773B20
+#endif
 #ifdef FABLE_RETAIL_CTCSHOP_CALC_STALL
     bool CalcIsStallLike();
 #endif

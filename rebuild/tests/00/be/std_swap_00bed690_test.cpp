@@ -1,33 +1,19 @@
-// Behaviour test for 0x00BED690 std::swap<pair<long, CCompositeSurfaceInfo>> (counted-pointer reference counts survive the swap)
+// Behaviour test for 0x00BED690 std::swap over pair<long, CCompositeSurfaceInfo>, linked with the row object.
 #include <cstdio>
-
-static int g_deleted = 0;
-struct Info { unsigned int RefCount; };
-struct CP {
-    void* Data; Info* Info_;
-    CP() : Data(0), Info_(0) { }
-    CP(const CP& o) : Data(o.Data), Info_(o.Info_) { if (Info_) ++Info_->RefCount; }
-    ~CP() { release(); Data = 0; Info_ = 0; }
-    void release() { if (Info_ && --Info_->RefCount == 0) ++g_deleted; }
-    CP& operator=(const CP& o) { if (Info_ != o.Info_) { release(); Data = o.Data; Info_ = o.Info_; if (Info_) ++Info_->RefCount; } return *this; }
-};
-struct Entry { long first; CP second; };
-
-static void swap(Entry& a, Entry& b) { Entry tmp = a; a = b; b = tmp; }
+class CBaseClass { public: virtual ~CBaseClass(); };
+static int g_base = 0; CBaseClass::~CBaseClass() { ++g_base; }                // stub: 0x0099A2E0
+class CCPPointerInfo { public: unsigned long RefCount; void (__fastcall* DeleteFunc)(void*); void* Data; };
+class CCompositeSurfaceInfo;
+namespace std { template <class A, class B> struct pair; template <class T> void __fastcall swap(T& a, T& b); }   // the row
+typedef std::pair<long, CCompositeSurfaceInfo> TPair;
+struct SPair { long Key; void* Table; void* Data; CCPPointerInfo* Info; };    // its four words
 
 int main()
 {
-    int da = 1, db = 2;
-    Info ia = { 0 }, ib = { 0 };
-    {
-        Entry a, b;
-        a.first = 5; a.second.Data = &da; a.second.Info_ = &ia; ia.RefCount = 1;
-        b.first = 9; b.second.Data = &db; b.second.Info_ = &ib; ib.RefCount = 1;
-        swap(a, b);
-        if (a.first != 9 || b.first != 5 || a.second.Data != &db || b.second.Data != &da
-            || ia.RefCount != 1 || ib.RefCount != 1 || g_deleted != 0) { std::printf("00bed690_TEST FAIL\n"); return 1; }
-    }
-    if (g_deleted != 2) { std::printf("00bed690_TEST FAIL\n"); return 1; }
-    std::printf("00bed690_TEST PASS\n");
-    return 0;
+    CCPPointerInfo info[2] = { { 3, 0, 0 }, { 5, 0, 0 } }; int x, y, table; SPair a = { 1, &table, &x, &info[0] }, b = { 2, &table, &y, &info[1] };
+    std::swap((TPair&)a, (TPair&)b);
+    bool ok = a.Key == 2 && a.Data == &y && a.Info == &info[1] && b.Key == 1 && b.Data == &x && b.Info == &info[0] && info[0].RefCount == 3 && info[1].RefCount == 5;
+    ok &= a.Table == &table && b.Table == &table;                             // an assignment leaves the table alone
+    std::printf(ok ? "00bed690_TEST PASS\n" : "00bed690_TEST FAIL\n");
+    return ok ? 0 : 1;
 }

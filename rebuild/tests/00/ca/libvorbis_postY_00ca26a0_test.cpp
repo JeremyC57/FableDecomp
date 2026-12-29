@@ -1,14 +1,11 @@
-// Behaviour test for libvorbis floor1.c post_Y (0x00CA26A0): merge two fitted posts (the other when one is negative).
+// Behaviour test for 0x00CA26A0 post_Y(A, B, pos) of floor1.c, reached through a caller, linked with the row object.
 #include <cstdio>
-static int post_Y(int* A, int* B, int pos)
-{
-    if (A[pos] < 0) return B[pos];
-    if (B[pos] < 0) return A[pos];
-    return (A[pos] + B[pos]) >> 1;
-}
+extern "C" int __cdecl post_Y_caller(int* A, int* B, int pos);
+
 int main()
 {
-    int A[3] = { -1, 10, 7 }, B[3] = { 5, -1, 4 };
-    if (post_Y(A, B, 0) != 5 || post_Y(A, B, 1) != 10 || post_Y(A, B, 2) != 5) { std::printf("00ca26a0_TEST FAIL\n"); return 1; }
-    std::printf("00ca26a0_TEST PASS\n"); return 0;
+    int A[5] = { 10, -200, 30, -200, 7 }, B[5] = { 20, 40, -200, -100, 0 };
+    bool ok = post_Y_caller(A, B, 0) == 15 && post_Y_caller(A, B, 1) == 40 && post_Y_caller(A, B, 2) == 30 && post_Y_caller(A, B, 3) == -100 && post_Y_caller(A, B, 4) == 3;
+    std::printf(ok ? "00ca26a0_TEST PASS\n" : "00ca26a0_TEST FAIL\n");
+    return ok ? 0 : 1;
 }

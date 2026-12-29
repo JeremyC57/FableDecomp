@@ -1,12 +1,25 @@
+// Behaviour test for 0x009A6EE0 CCountedPointer<CDebugManager>::Reset(CDebugManager*), linked with the row object.
 #include <cstdio>
-static int g_d = 0; static void __fastcall Destroy(void*) { ++g_d; }
-struct B { long r; void (__fastcall* f)(void*); void* o; B(void* x) : r(1), f(Destroy), o(x) {} };
-struct P { void* o; B* c; void Reset(void* x) { if (c) { --c->r; if (c->r == 0) { c->f(c->o); delete c; } } c = 0; o = x; if (x) c = new B(o); } };
+#include <cstdlib>
+class CDebugManager;
+class CCPPointerInfo { public: unsigned long RefCount; void (__fastcall* DeleteFunc)(void*); void* Data; };
+template <class T> class CCountedPointer { public: T* Data; CCPPointerInfo* Info; void Reset(T* data); };   // the row
+static int g_new = 0, g_delete = 0, g_n = 0; static void* g_gone = 0;
+void* __cdecl operator new(size_t size) { ++g_new; return malloc(size); }
+void __cdecl operator delete(void* p) { ++g_delete; free(p); }
+static void __fastcall Gone(void* data) { ++g_n; g_gone = data; }
+
 int main()
 {
-    int v; P p; p.o = 0; p.c = 0; p.Reset(&v); if (!p.c || p.c->r != 1 || p.o != &v) { std::printf("009a6ee0_TEST FAIL\n"); return 1; }
-    p.Reset(0); if (g_d != 1 || p.c || p.o) { std::printf("009a6ee0_TEST FAIL\n"); return 1; }
-
-    std::printf("009a6ee0_TEST PASS\n");
-    return 0;
+    int a, b; CCountedPointer<CDebugManager> p = { 0, 0 };
+    p.Reset((CDebugManager*)&a);
+    bool ok = p.Data == (CDebugManager*)&a && p.Info && p.Info->RefCount == 1 && p.Info->Data == &a && p.Info->DeleteFunc && g_new == 1 && g_delete == 0;
+    CCPPointerInfo* first = p.Info; first->DeleteFunc = Gone; first->RefCount = 2;
+    p.Reset((CDebugManager*)&b);                                              // the first has another owner
+    ok &= first->RefCount == 1 && g_n == 0 && g_delete == 0 && p.Data == (CDebugManager*)&b && p.Info != first && p.Info->RefCount == 1 && p.Info->Data == &b;
+    p.Info->DeleteFunc = Gone;
+    p.Reset(0);                                                               // the last owner of the second
+    ok &= g_n == 1 && g_gone == &b && g_delete == 1 && g_new == 2 && p.Data == 0 && p.Info == 0;
+    std::printf(ok ? "009a6ee0_TEST PASS\n" : "009a6ee0_TEST FAIL\n");
+    return ok ? 0 : 1;
 }

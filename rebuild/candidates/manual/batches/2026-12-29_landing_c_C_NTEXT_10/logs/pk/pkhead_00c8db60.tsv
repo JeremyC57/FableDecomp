@@ -1,0 +1,4 @@
+# leaf @ilog2@4  source_a=yes  
+NOADDR	NOADDR	-	-	static	35	-	n	n	__v_writestring
+NOADDR	NOADDR	-	-	static	175	-	n	n	__vorbis_pack_info
+NOADDR	NOADDR	-	-	strong	16	-	n	n	__vorbis_pack_info_caller

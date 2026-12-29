@@ -1,49 +1,31 @@
-// Behaviour test for 0x00B6CC90 vector<CSubPatchSorterEntry>::resize(n) (an 8-byte POD): shrinking erases the tail [begin + n, end); growing
-// appends n - size() value-initialised (all-zero) records; the same size changes nothing.
+// Behaviour test for 0x00B6CC90 std::vector<CEngineLandscapeRenderer::CSubPatchSorterEntry>::resize(unsigned int), linked with the row object.
 #include <cstdio>
-
-struct SElement8 { long first; long second; };
-
-struct Vec {
-    SElement8 items[16];
-    unsigned int count;
-    unsigned int size() const { return count; }
-    void erase(unsigned int from, unsigned int to)
-    {
-        unsigned int out = from;
-        for (unsigned int i = to; i < count; ++i) items[out++] = items[i];
-        count = out;
-    }
-    void fill_insert(unsigned int pos, unsigned int n, const SElement8& x)
-    {
-        for (unsigned int i = count; i > pos; --i) items[i - 1 + n] = items[i - 1];
-        for (unsigned int k = 0; k < n; ++k) items[pos + k] = x;
-        count += n;
-    }
-    void resize(unsigned int n, const SElement8& x)
-    {
-        if (n < size())
-            erase(n, count);
-        else
-            fill_insert(count, n - size(), x);
-    }
-    void resize(unsigned int n) { SElement8 zero; zero.first = 0; zero.second = 0; resize(n, zero); }   // the value-initialised default
+class CEngineLandscapeRenderer { public: struct CSubPatchSorterEntry { void* Patch; long Bits; }; };
+typedef CEngineLandscapeRenderer::CSubPatchSorterEntry TEntry;
+static int g_erase = 0, g_fill = 0; static TEntry* g_first; static TEntry* g_last; static unsigned int g_count; static bool g_zero;
+namespace std {
+template <class T> class allocator;
+template <class T, class A = allocator<T> > class vector { public:
+    T* Start; T* Finish; T* EndOfStorage;
+    T* erase(T* first, T* last) { ++g_erase; g_first = first; g_last = last; Finish = first; return first; }                       // stubs: 0x00B6C0D0,
+    void _M_fill_insert(T* pos, unsigned int n, const T& x) { ++g_fill; g_first = pos; g_count = n; g_zero = x.Patch == 0 && x.Bits == 0; }   // 0x00B6C840
+    void resize(unsigned int n);                                              // the row
 };
+template <> void vector<TEntry>::resize(unsigned int n);
+}
 
 int main()
 {
-    static Vec v;
-    v.count = 0;
-    for (unsigned int i = 0; i < 5; ++i) { v.items[v.count].first = 10 + i; v.items[v.count].second = 20 + i; ++v.count; }
-    int ok = 1;
-    v.resize(3);                                              // shrink
-    if (v.size() != 3 || v.items[2].first != 12 || v.items[2].second != 22) ok = 0;
-    for (unsigned int i = 3; i < 16; ++i) { v.items[i].first = -1; v.items[i].second = -1; }
-    v.resize(6);                                              // grow: three zeroed records appended
-    if (v.size() != 6 || v.items[0].first != 10) ok = 0;
-    for (unsigned int i = 3; i < 6; ++i) if (v.items[i].first != 0 || v.items[i].second != 0) ok = 0;
-    v.resize(6);                                              // same size: nothing appended
-    if (v.size() != 6) ok = 0;
+    static TEntry e[8]; std::vector<TEntry> v = { e, e + 5, e + 8 };
+    TEntry* (std::vector<TEntry>::*erase)(TEntry*, TEntry*) = &std::vector<TEntry>::erase; void (std::vector<TEntry>::*fill)(TEntry*, unsigned int, const TEntry&) = &std::vector<TEntry>::_M_fill_insert;
+    v.resize(3);
+    bool ok = erase && fill && g_erase == 1 && g_fill == 0 && g_first == e + 3 && g_last == e + 5 && v.Finish == e + 3;
+    g_zero = false; v.resize(7);
+    ok &= g_erase == 1 && g_fill == 1 && g_first == e + 3 && g_count == 4 && g_zero;
+    v.resize(3);
+    ok &= g_erase == 1 && g_fill == 2 && g_count == 0;
+    v.resize(0);
+    ok &= g_erase == 2 && g_first == e && g_last == e + 3;
     std::printf(ok ? "00b6cc90_TEST PASS\n" : "00b6cc90_TEST FAIL\n");
     return ok ? 0 : 1;
 }

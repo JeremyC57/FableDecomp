@@ -195,6 +195,14 @@ public:CParticleSystem();virtual ~CParticleSystem();
  // Opt-in (row 0x00AF56E0): Ego_r.pdb / FableWin.pdb ?DeleteAllParticles@CParticleSystem@NParticleEngine@@QAEXXZ. Declaration only.
  void DeleteAllParticles();                                           // 0x00AF56E0
 #endif
+#ifdef FABLE_RETAIL_CPARTICLESYSTEM_KILL
+ // Opt-in (row 0x00AF5870): Ego_r.pdb / FableWin.pdb ?Kill@CParticleSystem@NParticleEngine@@QAEXXZ. Declaration only.
+ void Kill();
+#endif
+#ifdef FABLE_RETAIL_CPARTICLESYSTEM_CLEAR
+ // Opt-in (row 0x00AF5890): Ego_r.pdb / FableWin.pdb ?Clear@CParticleSystem@NParticleEngine@@QAEXXZ. Declaration only.
+ void Clear();
+#endif
 #ifdef FABLE_RETAIL_CPARTICLESYSTEM_CLEAR_ALL_PASS33
  // Ego_r 00AB83C0 and FableWin. Mutable engine handle reference.
  void ClearAllParticles(CEnginePrimitiveHandle&);
@@ -244,6 +252,12 @@ public:CParticleSystem();virtual ~CParticleSystem();
  // Callers: GetSystemTransform 0x00AF2250, GetUnscaledWorldTransform 0x00B05840, GetInverseSystemTransformWithTranslate 0x00B201D0.
 private:
  const CMatrix3x4& PeekEmitterTransform() const;
+#endif
+#ifdef FABLE_RETAIL_CPARTICLESYSTEM_PEEKEMITTERTRANSFORM_SIBLINGS
+ // Opt-in (rows 0x00AF3D90, 0x00AF3DA0): the two sibling accessors, private const in both PDBs. Declarations only. Needs the switch above.
+private:
+ const CMatrix3x4& PeekEmitterEndTransform() const;       // 0x00AF3D90
+ const CMatrix3x4& PeekEmitterInverseTransform() const;   // 0x00AF3DA0
 #endif
 protected:
  const CParticleEmitter* PParentEmitter;CIEngine* PEngine;

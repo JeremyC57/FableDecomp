@@ -7,25 +7,24 @@
 // Data: c_dfDIJoystick 0x012AE20C (dinput8.lib: dwSize 0x18, dwObjSize 0x10, DIDF_ABSAXIS, dwDataSize 0x50, 44 objects).
 // Layout: CJoystickDX DJoystick +0xd38, Acquired +0xd3c, InputManagerDX +0xd40 (engine/CJoystickDX.h).
 // Shape: each property struct is filled field by field before its SetProperty (the range and dead-zone structs reused for Y), and the
-//   buffer-size result is accepted when DI_OK or DI_POLLEDDEVICE. CInputManagerDX has no shared header: modelled here up to DInput. Levers: none.
+//   buffer-size result is accepted when DI_OK or DI_POLLEDDEVICE. DInput is protected in
+//   engine/CInputManagerDX.h: read through its inline GetDInput(). DIDEVICEINSTANCEW and DIPROPRANGE stand in no shared header. Levers: none.
 #include "fable_compiler.h"
 #define FABLE_RETAIL_CJOYSTICKDX
 #define FABLE_RETAIL_CJOYSTICKDX_UPDATEEVENTS
 #define FABLE_RETAIL_CJOYSTICKDX_ENUMANDINIT
 #define FABLE_RETAIL_CSYSTEMMANAGER_MOUSE
+#define FABLE_RETAIL_DIRECTINPUTDEVICE8_WITHOUT_DEVICE
 #include "engine/CJoystickDX.h"
+#include "engine/DirectInputDevice8.h"
+#include "engine/CInputManagerDX.h"
 
 // DirectInput 8 (dinput.h): the parts this callback uses.
-struct _GUID;
-struct IUnknown;
 struct DIDEVICEINSTANCEW {
     unsigned long dwSize;                                  // +0x00
     unsigned char guidInstance[16];                        // +0x04 GUID
 };
-struct DIDATAFORMAT;
 extern "C" const DIDATAFORMAT c_dfDIJoystick;              // 0x012AE20C (dinput8.lib)
-struct DIPROPHEADER { unsigned long dwSize, dwHeaderSize, dwObj, dwHow; };
-struct DIPROPDWORD { DIPROPHEADER diph; unsigned long dwData; };
 struct DIPROPRANGE { DIPROPHEADER diph; long lMin, lMax; };
 #define DIPH_DEVICE   0
 #define DIPH_BYOFFSET 1
@@ -36,22 +35,12 @@ struct DIPROPRANGE { DIPROPHEADER diph; long lMin, lMax; };
 #define DISCL_FOREGROUND 0x00000004
 #define DI_OK            0
 #define DI_POLLEDDEVICE  2
-struct IDirectInput8W {
-    virtual long __stdcall QueryInterface(const _GUID& riid, void** object);                       // slot 0
-    virtual unsigned long __stdcall AddRef();                                                     // slot 1
-    virtual unsigned long __stdcall Release();                                                    // slot 2
-    virtual long __stdcall CreateDevice(const _GUID& guid, IDirectInputDevice8W** device, IUnknown* outer);   // slot 3 (+0x0c)
-};
-class CInputManagerDX { public:
-    unsigned char   _pad00[0x80];
-    IDirectInput8W* DInput;                                // +0x80 (Ego_r.pdb +0x90)
-};
 
 int __stdcall CJoystickDX::EnumAndInit(const DIDEVICEINSTANCEW* instance, void* context)
 {
     CJoystickDX* joystick = (CJoystickDX*)context;
     IDirectInputDevice8W* device;
-    if (joystick->InputManagerDX->DInput->CreateDevice(*(const _GUID*)instance->guidInstance, &device, 0) != 0)
+    if (joystick->InputManagerDX->GetDInput()->CreateDevice(*(const _GUID*)instance->guidInstance, &device, 0) != 0)
         return 1;
     if (device->SetDataFormat(&c_dfDIJoystick) != 0) {
         device->Release();

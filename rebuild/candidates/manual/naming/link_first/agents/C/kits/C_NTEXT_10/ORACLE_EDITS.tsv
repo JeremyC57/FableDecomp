@@ -1,0 +1,6 @@
+address	field	old	new
+009a6b90	name	_unattributed::FreeSelf_009a6b90	CCountedPointer<CDebugManager>::DeleteData
+009a6ee0	name	CCountedPointer_009a6b90::Reset	CCountedPointer<CDebugManager>::Reset
+00a544c0	name	std::list<T_00a544c0>::~list	std::list<CIntelligentPointer<C3DAnimation2>>::~list<CIntelligentPointer<C3DAnimation2>>
+00a73ce0	name	_global::GetMember_byte0xc_00a73ce0	CPhysicsMesh::HasNavigationLineListInfo
+00af5890	name	_global::Dtor_DeleteAllDecalsBase_00af5890	NParticleEngine::CParticleSystem::Clear

@@ -1,0 +1,64 @@
+SAME	0x009A6B90 new self (pickany) v 0x009A6EE0 (pickany): ?DeleteData@?$CCountedPointer@VCDebugManager@@@@SIXPAX@Z [comdat_cmp IDENTICAL]
+SAME	0x009A6EE0 new self (pickany) v 0x009A60D0 (pickany): ?Reset@?$CCountedPointer@VCDebugManager@@@@QAEXPAVCDebugManager@@@Z [comdat_cmp IDENTICAL]
+SAME	0x00A54130 new self (pickany) v 0x00A4EE10 (pickany): ??1?$_List_base@V?$CIntelligentPointer@VC3DAnimation2@@@@V?$allocator@V?$CIntelligentPointer@VC3DAnimation2@@@ [comdat_cmp IDENTICAL]
+SAME	0x00A54130 new self (pickany) v 0x00A4EEC0 (pickany): ??1?$_List_base@V?$CIntelligentPointer@VC3DAnimation2@@@@V?$allocator@V?$CIntelligentPointer@VC3DAnimation2@@@ [comdat_cmp IDENTICAL]
+SAME	0x00A54130 new self (pickany) v 0x00A544C0 (pickany): ??1?$_List_base@V?$CIntelligentPointer@VC3DAnimation2@@@@V?$allocator@V?$CIntelligentPointer@VC3DAnimation2@@@ [comdat_cmp IDENTICAL]
+SAME	0x00A54130 new self (pickany) v 0x00A55400 (pickany): ??1?$_List_base@V?$CIntelligentPointer@VC3DAnimation2@@@@V?$allocator@V?$CIntelligentPointer@VC3DAnimation2@@@ [comdat_cmp IDENTICAL]
+SAME	0x00A544C0 new self (pickany) v 0x00A4EE10 (pickany): ??1?$list@V?$CIntelligentPointer@VC3DAnimation2@@@@V?$allocator@V?$CIntelligentPointer@VC3DAnimation2@@@@@std@ [comdat_cmp IDENTICAL]
+SAME	0x00A544C0 new self (pickany) v 0x00A4EEC0 (pickany): ??1?$list@V?$CIntelligentPointer@VC3DAnimation2@@@@V?$allocator@V?$CIntelligentPointer@VC3DAnimation2@@@@@std@ [comdat_cmp IDENTICAL]
+SAME	0x00A544C0 new self (pickany) v 0x00A55400 (pickany): ??1?$list@V?$CIntelligentPointer@VC3DAnimation2@@@@V?$allocator@V?$CIntelligentPointer@VC3DAnimation2@@@@@std@ [comdat_cmp IDENTICAL]
+SAME	0x00A55670 new self (pickany) v 0x00A4EFC0 (pickany): ?resize@?$vector@VC3DVectorWord@C3DAnimationSequenceData@@V?$allocator@VC3DVectorWord@C3DAnimationSequenceData [comdat_cmp IDENTICAL]
+SAME	0x00A98620 new self (pickany) v 0x00A90D60 (pickany): ?resize@?$vector@V?$CCountedPointer@VC3DGroup2@@@@V?$allocator@V?$CCountedPointer@VC3DGroup2@@@@@std@@@std@@QA [comdat_cmp IDENTICAL]
+SAME	0x00AD8770 new self (pickany) v 0x00AC6AE0 (pickany): ??_GCOptimisedPrimitive@QuadricOptimiserInternals@@QAEPAXI@Z [comdat_cmp IDENTICAL]
+SAME	0x00AD8770 new self (pickany) v 0x00ACE600 (pickany): ??_GCOptimisedPrimitive@QuadricOptimiserInternals@@QAEPAXI@Z [comdat_cmp IDENTICAL]
+SAME	0x00AD8770 new self (pickany) v 0x00ACED20 (pickany): ??_GCOptimisedPrimitive@QuadricOptimiserInternals@@QAEPAXI@Z [comdat_cmp IDENTICAL]
+SAME	0x00AD8770 new self (pickany) v 0x00AD8810 (pickany): ??_GCOptimisedPrimitive@QuadricOptimiserInternals@@QAEPAXI@Z [comdat_cmp IDENTICAL]
+SAME	0x00AD8770 new self (pickany) v 0x00AD88C0 (pickany): ??_GCOptimisedPrimitive@QuadricOptimiserInternals@@QAEPAXI@Z [comdat_cmp IDENTICAL]
+SAME	0x00B6C0D0 new self (pickany) v 0x00B68DA0 (pickany): ?erase@?$vector@UCSubPatchSorterEntry@CEngineLandscapeRenderer@@V?$allocator@UCSubPatchSorterEntry@CEngineLand [comdat_cmp IDENTICAL]
+SAME	0x00B6CC90 new self (pickany) v 0x00B68DA0 (pickany): ?resize@?$vector@UCSubPatchSorterEntry@CEngineLandscapeRenderer@@V?$allocator@UCSubPatchSorterEntry@CEngineLan [comdat_cmp IDENTICAL]
+SAME	0x00BEDBB0 new self (pickany) v 0x00BECBA0 (pickany): ??$__uninitialized_fill_n@PAU?$pair@JVCCompositeSurfaceInfo@@@std@@IU12@@std@@YIPAU?$pair@JVCCompositeSurfaceI [comdat_cmp IDENTICAL]
+SAME	0x00BEDBB0 new self (pickany) v 0x00BED440 (pickany): ??$__uninitialized_fill_n@PAU?$pair@JVCCompositeSurfaceInfo@@@std@@IU12@@std@@YIPAU?$pair@JVCCompositeSurfaceI [comdat_cmp IDENTICAL]
+SAME	0x00BEDBB0 new self (pickany) v 0x00BEEF90 (pickany): ??$__uninitialized_fill_n@PAU?$pair@JVCCompositeSurfaceInfo@@@std@@IU12@@std@@YIPAU?$pair@JVCCompositeSurfaceI [comdat_cmp IDENTICAL]
+SAME	0x00C09830 new self (pickany) v 0x00C09380 (pickany): ??_GCAudioParamBlock@@QAEPAXI@Z [comdat_cmp IDENTICAL]
+SAME	0x00C09830 new self (pickany) v 0x01210B7E (pickany): ??_GCAudioParamBlock@@QAEPAXI@Z [comdat_cmp IDENTICAL]
+SAME	0x00C09830 new self (pickany) v 0x01210B86 (pickany): ??_GCAudioParamBlock@@QAEPAXI@Z [comdat_cmp IDENTICAL]
+SAME	0x00C09830 new self (pickany) v 0x01210B91 (pickany): ??_GCAudioParamBlock@@QAEPAXI@Z [comdat_cmp IDENTICAL]
+SAME	0x00C09830 new self (pickany) v 0x01210B9C (pickany): ??_GCAudioParamBlock@@QAEPAXI@Z [comdat_cmp IDENTICAL]
+SAME	0x00C4BF80 new self (pickany) v 0x00C4BEB0 (pickany): ?OldestIndex@?$PKCStaticQueue@K@@QAEHXZ [comdat_cmp IDENTICAL]
+SAME	0x00C4BF80 new self (pickany) v 0x01215EF0 (pickany): ?OldestIndex@?$PKCStaticQueue@K@@QAEHXZ [comdat_cmp IDENTICAL]
+NOCOPY	0x00C04F90: the home object defines no copy of its new self
+NOCOPY	0x00C5D1F0: the home object defines no copy of its new self
+NOCOPY	0x00C8DB60: the home object defines no copy of its new self
+NOCOPY	0x00C8DB80: the home object defines no copy of its new self
+NOCOPY	0x00C8DBB0: the home object defines no copy of its new self
+NOCOPY	0x00C8E120: the home object defines no copy of its new self
+NOCOPY	0x00C8E200: the home object defines no copy of its new self
+NOCOPY	0x00C8E2E0: the home object defines no copy of its new self
+NOCOPY	0x00C8E6E0: the home object defines no copy of its new self
+NOCOPY	0x00C8E790: the home object defines no copy of its new self
+NOCOPY	0x00C918C0: the home object defines no copy of its new self
+NOCOPY	0x00C91980: the home object defines no copy of its new self
+NOCOPY	0x00C942B0: the home object defines no copy of its new self
+NOCOPY	0x00C954F0: the home object defines no copy of its new self
+NOCOPY	0x00C9EC20: the home object defines no copy of its new self
+NOCOPY	0x00C9FE70: the home object defines no copy of its new self
+NOCOPY	0x00CA1790: the home object defines no copy of its new self
+NOCOPY	0x00CA1E00: the home object defines no copy of its new self
+NOCOPY	0x00CA1E50: the home object defines no copy of its new self
+NOCOPY	0x00CA2010: the home object defines no copy of its new self
+NOCOPY	0x00CA20A0: the home object defines no copy of its new self
+NOCOPY	0x00CA2280: the home object defines no copy of its new self
+NOCOPY	0x00CA2480: the home object defines no copy of its new self
+NOCOPY	0x00CA26A0: the home object defines no copy of its new self
+NOCOPY	0x00CA3A40: the home object defines no copy of its new self
+NOCOPY	0x00CB26B0: the home object defines no copy of its new self
+NOCOPY	0x00CB2710: the home object defines no copy of its new self
+NOCOPY	0x00CB27F0: the home object defines no copy of its new self
+NOCOPY	0x00CB2820: the home object defines no copy of its new self
+NOCOPY	0x00CB2D90: the home object defines no copy of its new self
+NOCOPY	0x01224600: the home object defines no copy of its new self
+NOCOPY	0x01224830: the home object defines no copy of its new self
+NOCOPY	0x012248B0: the home object defines no copy of its new self
+HEAD	00ab6e40 (pickany) v 0x00AB6D60 (strong): ?UpdateAcquired@CJoystickDX@@IAEXXZ
+HEAD	00c3a7d0 (pickany) v 0x00C0B4C0 (strong): ?WrapAngle@@YGMM@Z
+HEAD	00c9fea0 (strong) v 0x00C9FE80 (strong): @icount@4

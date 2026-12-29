@@ -10,8 +10,10 @@
 // Shape: the class record is filled field by field (hIconSm loaded before hIcon); screen size and doubled border width are
 // locals, the doubled border height is inline in the y expression (a local for it spills an extra frame word);
 // and the window is centred with signed `/ 2`; the app name is both class and window title; `this` is the create parameter.
-typedef void* HINSTANCE;
-typedef void* HWND;
+#define FABLE_RETAIL_CSYSTEMMANAGER
+#define FABLE_RETAIL_CSYSTEMMANAGER_WINPROCEDURE
+#define FABLE_RETAIL_CSYSTEMMANAGER_INITWINDOW
+#include "engine/CSystemManager.h"
 typedef void* HICON;
 typedef void* HCURSOR;
 typedef void* HBRUSH;
@@ -24,7 +26,7 @@ struct WNDCLASSEXW {
     WNDPROC               lpfnWndProc;
     int                   cbClsExtra;
     int                   cbWndExtra;
-    HINSTANCE             hInstance;
+    HINSTANCE__*             hInstance;
     HICON                 hIcon;
     HCURSOR               hCursor;
     HBRUSH                hbrBackground;
@@ -32,52 +34,34 @@ struct WNDCLASSEXW {
     const unsigned short* lpszClassName;
     HICON                 hIconSm;
 };
-extern "C" __declspec(dllimport) HCURSOR __stdcall LoadCursorW(HINSTANCE inst, const unsigned short* name);
+extern "C" __declspec(dllimport) HCURSOR __stdcall LoadCursorW(HINSTANCE__* inst, const unsigned short* name);
 extern "C" __declspec(dllimport) HGDIOBJ __stdcall GetStockObject(int object);
-extern "C" __declspec(dllimport) HICON __stdcall LoadIconW(HINSTANCE inst, const unsigned short* name);
+extern "C" __declspec(dllimport) HICON __stdcall LoadIconW(HINSTANCE__* inst, const unsigned short* name);
 extern "C" __declspec(dllimport) unsigned short __stdcall RegisterClassExW(const WNDCLASSEXW* wc);
 extern "C" __declspec(dllimport) int __stdcall GetSystemMetrics(int index);
 extern "C" __declspec(dllimport) HWND __stdcall CreateWindowExW(unsigned long exStyle, const unsigned short* className,
     const unsigned short* windowName, unsigned long style, int x, int y, int width, int height, HWND parent, HMENU menu,
-    HINSTANCE inst, void* param);
+    HINSTANCE__* inst, void* param);
 extern "C" __declspec(dllimport) int __stdcall ShowWindow(HWND wnd, int show);
 extern "C" __declspec(dllimport) int __stdcall UpdateWindow(HWND wnd);
-long __stdcall SystemManagerWndProc(HWND wnd, unsigned int msg, unsigned int wparam, long lparam);   // 0x009A5B60
 
-struct CWideString {
-    void* PStringData;
-    operator const unsigned short*() const;                // 0x0099AF00
-};
-class CSystemManager { public:
-    unsigned char _pad00[0x90];
-    HINSTANCE     WinInstanceHandle;                       // +0x90
-    HWND          ApplicationWinHandle;                    // +0x94
-    int           WinShow;                                 // +0x98
-    char*         WinCommandLine;                          // +0x9c
-    CWideString   WinAppName;                              // +0xa0
-    WNDCLASSEXW   WinClass;                                // +0xa4
-    unsigned char _padd4[0xe8 - 0xd4];
-    bool          WindowValid;                             // +0xe8
-    private:
-    bool InitWindow(long width, long height);
-    public:
-};
+#define WINDOWCLASS ((WNDCLASSEXW*)WinClass)               // WinClass is 48 raw bytes in the shared header
 
 bool CSystemManager::InitWindow(long width, long height)
 {
-    WinClass.cbSize = sizeof(WNDCLASSEXW);
-    WinClass.style = 0;
-    WinClass.lpfnWndProc = SystemManagerWndProc;
-    WinClass.cbClsExtra = 0;
-    WinClass.cbWndExtra = 0;
-    WinClass.hInstance = WinInstanceHandle;
-    WinClass.hCursor = LoadCursorW(0, (const unsigned short*)0x7f00);
-    WinClass.hbrBackground = (HBRUSH)GetStockObject(4);
-    WinClass.lpszMenuName = 0;
-    WinClass.lpszClassName = WinAppName;
-    WinClass.hIconSm = LoadIconW(WinInstanceHandle, (const unsigned short*)101);
-    WinClass.hIcon = LoadIconW(WinInstanceHandle, (const unsigned short*)101);
-    RegisterClassExW(&WinClass);
+    WINDOWCLASS->cbSize = sizeof(WNDCLASSEXW);
+    WINDOWCLASS->style = 0;
+    WINDOWCLASS->lpfnWndProc = WinProcedure;
+    WINDOWCLASS->cbClsExtra = 0;
+    WINDOWCLASS->cbWndExtra = 0;
+    WINDOWCLASS->hInstance = WinInstanceHandle;
+    WINDOWCLASS->hCursor = LoadCursorW(0, (const unsigned short*)0x7f00);
+    WINDOWCLASS->hbrBackground = (HBRUSH)GetStockObject(4);
+    WINDOWCLASS->lpszMenuName = 0;
+    WINDOWCLASS->lpszClassName = WinAppName;
+    WINDOWCLASS->hIconSm = LoadIconW(WinInstanceHandle, (const unsigned short*)101);
+    WINDOWCLASS->hIcon = LoadIconW(WinInstanceHandle, (const unsigned short*)101);
+    RegisterClassExW(WINDOWCLASS);
     int screenWidth = GetSystemMetrics(0);
     int screenHeight = GetSystemMetrics(1);
     int borderWidth = GetSystemMetrics(5) * 2;

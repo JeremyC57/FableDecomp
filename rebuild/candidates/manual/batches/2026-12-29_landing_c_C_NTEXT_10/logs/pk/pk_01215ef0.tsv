@@ -1,0 +1,6 @@
+# leaf ?Pop@?$PKCStaticQueue@K@@UAEKXZ  source_a=yes  EH funclet slice
+NOADDR	NOADDR	-	-	pickany	8	-	n	n	?Init@CString@@QAEXXZ
+EQ	EQ	00c4bf80	b,c	pickany	12	12	y	y	?OldestIndex@?$PKCStaticQueue@K@@QAEHXZ
+EQ	EQ	00c08880	b	pickany	11	11	n	n	??0CString@@QAE@XZ
+NOADDR	NOADDR	-	-	static	8	-	n	n	$L497
+NOADDR	NOADDR	-	-	static	10	-	y	y	__ehhandler$?Pop@?$PKCStaticQueue@K@@UAEKXZ

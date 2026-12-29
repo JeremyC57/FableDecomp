@@ -1,0 +1,5 @@
+# leaf @_vorbis_unpack_books@8  source_a=yes  
+EQ	EQ	00c8dbb0	a2	static	37	37	n	n	@_v_readstring@12
+EQ	EQ	00c8e120	a2	static	220	220	n	n	@_vorbis_unpack_info@8
+EQ	EQ	00c8e200	a2	static	221	221	n	n	@_vorbis_unpack_comment@8
+EQ	EQ	00c8e580	b,c	strong	347	347	n	n	@vorbis_synthesis_headerin@12

@@ -1,17 +1,11 @@
-// Behaviour test for libvorbis floor1.c render_point (0x00CA1E00): interpolate y at x on (x0,y0)-(x1,y1), flag bits masked.
+// Behaviour test for 0x00CA1E00 render_point(x0, x1, y0, y1, x) of floor1.c: the height of the line at x, flag bits of the ends masked off, linked with the row object.
 #include <cstdio>
-#include <cstdlib>
-static int render_point(int x0, int x1, int y0, int y1, int x)
-{
-    y0 &= 0x7fff; y1 &= 0x7fff;
-    int dy = y1 - y0, adx = x1 - x0, ady = std::abs(dy), err = ady * (x - x0), off = err / adx;
-    if (dy < 0) return y0 - off;
-    return y0 + off;
-}
+extern "C" int __cdecl render_point_caller(int x0, int x1, int y0, int y1, int x);
+
 int main()
 {
-    if (render_point(0, 10, 0, 100, 5) != 50 || render_point(0, 10, 100, 0, 3) != 70 || render_point(0, 4, 0x8000 | 8, 0x8000 | 0, 2) != 4
-        || render_point(10, 20, 7, 7, 15) != 7)
-    { std::printf("00ca1e00_TEST FAIL\n"); return 1; }
-    std::printf("00ca1e00_TEST PASS\n"); return 0;
+    bool ok = render_point_caller(0, 10, 0, 20, 5) == 10 && render_point_caller(0, 10, 20, 0, 3) == 14 && render_point_caller(10, 13, 5, 7, 11) == 5
+        && render_point_caller(10, 13, 7, 5, 12) == 6 && render_point_caller(0, 10, 0x8000, 0x8014, 5) == 10 && render_point_caller(4, 9, 3, 3, 8) == 3;
+    std::printf(ok ? "00ca1e00_TEST PASS\n" : "00ca1e00_TEST FAIL\n");
+    return ok ? 0 : 1;
 }

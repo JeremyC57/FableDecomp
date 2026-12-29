@@ -1,20 +1,12 @@
-// _Umove for vector<EWeaponClass> : returns EWeaponClass*
-// retail 0xa98620: __fastcall (ecx=self, ONE stack arg p). ret 4.
-//   sub esp,8; edx=[esp+0xc]=p; zero 8-byte local; push &local; push p; call 0xa985a0; add esp,8; ret 4
-// Model as __fastcall with a DUMMY edx param so the pointer args live on the STACK (ecx-only = thiscall).
-typedef int EWeaponClass;
-
-struct Pair { int a; int b; };
-struct Vec;
-
-// callee 0xa985a0 : ecx=self, stack args (p, q) -> EWeaponClass*
-EWeaponClass* __fastcall helper(Vec* self, int /*edx*/, EWeaponClass* p, Pair* q);
-
-// the target function
-EWeaponClass* __fastcall Umove(Vec* self, int /*edx*/, EWeaponClass* p)
-{
-    Pair local;
-    local.a = 0;
-    local.b = 0;
-    return helper(self, (int)p, p, &local);
-}
+// std::vector<CCountedPointer<C3DGroup2> >::resize(size_type) -- STLport 4.6 _vector.h: resize(n, T())
+// Leaf: ?resize@?$vector@V?$CCountedPointer@VC3DGroup2@@@@V?$allocator@V?$CCountedPointer@VC3DGroup2@@@@@std@@@std@@QAEXI@Z
+// Flags: /Gr
+// Retail: Fable.exe (TLC, VC7.1) function @ 0x00A98620, 32 bytes, thiscall, `ret 4`.
+// Callee: resize(size_type, const T&) of the same vector 0x00A985A0, which fixes the element.
+// Unit and shape: as the landed twin 0x00A98600 (vector<CCountedPointer<C3DClothPrimitive> >).
+#define FABLE_RETAIL_STLP_VECTOR
+#define FABLE_RETAIL_STLP_RANDOM_ACCESS_COPY_BACKWARD             // STLport's own dispatch, in _M_fill_insert
+#include "stlport/fable_containers.h"
+#include "engine/CCountedPointer.h"
+class C3DGroup2;
+template void std::vector<CCountedPointer<C3DGroup2> >::resize(unsigned int);

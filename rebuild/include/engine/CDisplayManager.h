@@ -81,6 +81,14 @@ public:
  // (landed 0x009BEE00; the ctor compares it unsigned against 1400 = ps_1_4).
  unsigned long GetPixelShaderVersion() const;                          // 0x009BEE00
 #endif
+#ifdef FABLE_RETAIL_CDISPLAYMANAGER_REMOVEDEVICERESETCALLBACK
+ // Opt-in (row 0x009A60D0): ?RemoveDeviceResetCallback@CDisplayManager@@QAEXPAVCDeviceResetCallback@@@Z in all three PDBs. Declaration only.
+ void RemoveDeviceResetCallback(CDeviceResetCallback* callback);        // 0x009BF5A0
+#endif
+#ifdef FABLE_RETAIL_CDISPLAYMANAGER_COMPRESSEDTEXTURES
+ // Opt-in (row 0x009BE800): ?IsSupportingCompressedTextures@CDisplayManager@@QAE_NXZ in Ego_r.pdb and FableWin.pdb. Declaration only.
+ bool IsSupportingCompressedTextures();                                // 0x009BE800
+#endif
 #ifdef FABLE_RETAIL_CDISPLAYMANAGER_ALLTEXTUREFORMATS
  // Retail opt-in (chunk 2018, row 0x00B2CB40): the rest of the Ego_r.pdb / FableWin.pdb GetBest*TextureFormat run, all
  // QAE_NKAAVCPixelFormat@@ (Opaque with a trailing bool), retail in Ego_r donor order 0x009BE590 Signed, 0x009BE610 Opaque,

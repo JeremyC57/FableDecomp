@@ -156,10 +156,10 @@ CDisplayManager* GetDisplayManager(){return PDisplayManager.Get();}
 #endif
 #ifdef FABLE_RETAIL_CSYSTEMMANAGER_FOCUS
 // Retail opt-in (chunk 792, row 0x00AB6E40 CJoystickDX::UpdateEvents, which expands UpdateAcquired 0x00AB6D60 in place):
-// Ego_r.pdb ?IsApplicationActive@CSystemManager@@QAE_NXZ (0x009A57B0) and ?HasInputFocus@CSystemManager@@QAE_NXZ (0x009A4FB0),
+// Ego_r.pdb ?IsApplicationActive@CSystemManager@@QAE_NXZ (0x009A57B0) and ?IsApplicationInputFocus@CSystemManager@@QAE_NXZ (0x009A4FB0),
 // both out of line in retail (reloc_bindings: one binding each).
  bool IsApplicationActive();
- bool HasInputFocus();
+ bool IsApplicationInputFocus();
 #endif
 #ifdef FABLE_RETAIL_CSYSTEMMANAGER_WINPROCEDURE
 private:
@@ -171,6 +171,17 @@ private:
  static void __fastcall ActivateWindow(CSystemManager* manager, bool active);                          // 0x009A5A50
  void SetHasInputFocus(bool focus);                                                                    // 0x009A5A30
  void SetAsActive(bool active);                                                                        // 0x009A5270
+public:
+#endif
+#ifdef FABLE_RETAIL_CSYSTEMMANAGER_UNINITIALISE
+public:
+ // Opt-in (row 0x009A60D0): Ego_r.pdb + FableWin.pdb ?Uninitialise@CSystemManager@@QAEXXZ (public, non-virtual). Declaration only.
+ void Uninitialise();                                                                                // 0x009A60D0
+#endif
+#ifdef FABLE_RETAIL_CSYSTEMMANAGER_INITWINDOW
+private:
+ // Opt-in (row 0x009A64B0): Ego_r.pdb + FableWin.pdb ?InitWindow@CSystemManager@@AAE_NJJ@Z (private). Declaration only.
+ bool InitWindow(long width, long height);                                                           // 0x009A64B0
 public:
 #endif
 #ifdef FABLE_RETAIL_CSYSTEMMANAGER_DEFAULTERRORFUNC

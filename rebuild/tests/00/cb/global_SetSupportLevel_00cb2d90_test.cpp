@@ -1,51 +1,18 @@
-// Behaviour test for the DXUT ImeUi.cpp statics SendControlKeys (0x00CB26B0), CancelCompString (0x00CB2710),
-// DrawCaret (0x00CB2820) and SetSupportLevel (0x00CB2D90), against a recording message sink.
+// Behaviour test for 0x00CB2D90 SetSupportLevel(dwImeLevel) of ImeUi.cpp; the keyboard layout is a static of the unit and stays 0 here, so the Korean branch is not reached, linked with the row object.
 #include <cstdio>
-static int g_msgs[64][2]; static int g_n; static bool bIsSendingKeyMessage;
-static long SendKeyMsg(int, unsigned int msg, unsigned int wp) { bIsSendingKeyMessage = true; g_msgs[g_n][0] = msg; g_msgs[g_n][1] = wp; g_n++; bIsSendingKeyMessage = false; return 0; }
-static void SendControlKeys(unsigned int vk, unsigned int num)
-{
-    if (num == 0) return;
-    for (unsigned int i = 0; i < num; i++) SendKeyMsg(0, 0x100, vk);
-    SendKeyMsg(0, 0x101, vk);
-}
-static unsigned long g_dwIMELevel, g_IMECursorChars; static bool g_bInsertMode; static int g_cc;
-static void CancelCompString(int hwnd, bool bUseBackSpace, int iNewStrLen)
-{
-    if (g_dwIMELevel != 3) return;
-    int cc = g_cc;
-    SendControlKeys(0x27, cc - g_IMECursorChars);
-    if (bUseBackSpace || g_bInsertMode) iNewStrLen = 0;
-    if (iNewStrLen < cc) { for (int i = 0; i < cc - iNewStrLen; i++) { SendKeyMsg(hwnd, 0x100, 8); SendKeyMsg(hwnd, 0x102, 8); } SendKeyMsg(hwnd, 0x101, 8); }
-    else iNewStrLen = cc;
-    SendControlKeys(0x25, iNewStrLen);
-}
-static bool g_bCaretDraw; static int g_rect[5];
-static void DrawRect(int x1, int y1, int x2, int y2, unsigned long c) { g_rect[0] = x1; g_rect[1] = y1; g_rect[2] = x2; g_rect[3] = y2; g_rect[4] = (int)c; }
-static void DrawCaret(unsigned long x, unsigned long y, unsigned long height)
-{
-    const unsigned char caretWidth = 2, caretYMargin = 1;
-    if (g_bCaretDraw) DrawRect(x, y + caretYMargin, x + caretWidth, y + height - caretYMargin, 0xff);
-}
-static unsigned long g_hkl; static int g_finalized, g_colored;
-static void SetSupportLevel(unsigned long dwImeLevel)
-{
-    if (dwImeLevel < 2 || 3 < dwImeLevel) return;
-    if ((unsigned short)(g_hkl & 0x3ff) == 0x12) dwImeLevel = 3;
-    g_dwIMELevel = dwImeLevel; g_finalized++; g_colored++;
-}
+unsigned long g_dwIMELevel; static int g_order = 0, g_finalize = 0, g_colour = 0; static bool g_send = true; static unsigned long g_level = 0;
+void __fastcall ImeUi_FinalizeString(bool bSend) { g_finalize = ++g_order; g_send = bSend; g_level = g_dwIMELevel; }   // stubs
+void __fastcall SetCompStringColor() { g_colour = ++g_order; }
+void __fastcall ImeUi_SetSupportLevel_caller(unsigned long dwImeLevel);
+
 int main()
 {
-    SendControlKeys(0x27, 2);
-    if (g_n != 3 || g_msgs[0][0] != 0x100 || g_msgs[2][0] != 0x101 || bIsSendingKeyMessage) { std::printf("00cb2d90_TEST FAIL\n"); return 1; }
-    g_n = 0; g_dwIMELevel = 3; g_cc = 3; g_IMECursorChars = 1;
-    CancelCompString(0, true, 2);   // 2 x RIGHT + up, 3 x (down, char) + up, no LEFT
-    if (g_n != 3 + 7 || g_msgs[3][1] != 8 || g_msgs[4][0] != 0x102) { std::printf("00cb2d90_TEST FAIL\n"); return 1; }
-    g_bCaretDraw = true; DrawCaret(10, 20, 30);
-    if (g_rect[0] != 10 || g_rect[1] != 21 || g_rect[2] != 12 || g_rect[3] != 49) { std::printf("00cb2d90_TEST FAIL\n"); return 1; }
-    g_hkl = 0x0412; SetSupportLevel(2);
-    if (g_dwIMELevel != 3 || g_finalized != 1) { std::printf("00cb2d90_TEST FAIL\n"); return 1; }
-    SetSupportLevel(5);
-    if (g_finalized != 1) { std::printf("00cb2d90_TEST FAIL\n"); return 1; }
-    std::printf("00cb2d90_TEST PASS\n"); return 0;
+    g_dwIMELevel = 9; ImeUi_SetSupportLevel_caller(1); ImeUi_SetSupportLevel_caller(4); ImeUi_SetSupportLevel_caller(0);
+    bool ok = g_dwIMELevel == 9 && g_order == 0;
+    ImeUi_SetSupportLevel_caller(2);
+    ok &= g_dwIMELevel == 2 && g_level == 2 && g_finalize == 1 && g_colour == 2 && !g_send;
+    ImeUi_SetSupportLevel_caller(3);
+    ok &= g_dwIMELevel == 3 && g_level == 3 && g_finalize == 3 && g_colour == 4;
+    std::printf(ok ? "00cb2d90_TEST PASS\n" : "00cb2d90_TEST FAIL\n");
+    return ok ? 0 : 1;
 }

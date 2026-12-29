@@ -9,13 +9,13 @@ class CParticleSystem { public:
     C3DVector Scale;
     CMatrix3x4 fwd, inv;
     const CMatrix3x4* GetSystemTransform() const { return &fwd; }
-    const CMatrix3x4* GetInverseSystemTransform() const { return &inv; }
+    const CMatrix3x4* PeekEmitterInverseTransform() const { return &inv; }
     void GetInverseSystemTransformWithTranslate(CMatrix3x4* result);
 };
 void CParticleSystem::GetInverseSystemTransformWithTranslate(CMatrix3x4* result)
 {
     CMatrix3x4 transform = *GetSystemTransform();
-    *result = *GetInverseSystemTransform();
+    *result = *PeekEmitterInverseTransform();
     result->m[9]  = -(result->m[0] * transform.m[9] + result->m[3] * transform.m[10] + result->m[6] * transform.m[11]);
     result->m[10] = -(result->m[1] * transform.m[9] + result->m[4] * transform.m[10] + result->m[7] * transform.m[11]);
     result->m[11] = -(result->m[2] * transform.m[9] + result->m[5] * transform.m[10] + result->m[8] * transform.m[11]);

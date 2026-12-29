@@ -1,0 +1,11 @@
+??$_Destroy@PAVC3DVectorWord@C3DAnimationSequenceData@@@std@@YAXPAVC3DVectorWord@C3DAnimationSequenceData@@0@Z
+??$_Destroy@VC3DVectorWord@C3DAnimationSequenceData@@@std@@YAXPAVC3DVectorWord@C3DAnimationSequenceData@@@Z
+??$__copy_ptrs@PAVC3DVectorWord@C3DAnimationSequenceData@@PAV12@@std@@YAPAVC3DVectorWord@C3DAnimationSequenceData@@PAV12@00ABU__false_type@0@@Z
+??$__destroy@PAVC3DVectorWord@C3DAnimationSequenceData@@V12@@std@@YAXPAVC3DVectorWord@C3DAnimationSequenceData@@00@Z
+??$__destroy_aux@PAVC3DVectorWord@C3DAnimationSequenceData@@@std@@YAXPAVC3DVectorWord@C3DAnimationSequenceData@@0ABU__false_type@0@@Z
+??0bidirectional_iterator_tag@std@@QAE@XZ
+??0forward_iterator_tag@std@@QAE@XZ
+?begin@?$vector@VC3DVectorWord@C3DAnimationSequenceData@@V?$allocator@VC3DVectorWord@C3DAnimationSequenceData@@@std@@@std@@QAEPAVC3DVectorWord@C3DAnimationSequenceData@@XZ
+?end@?$vector@VC3DVectorWord@C3DAnimationSequenceData@@V?$allocator@VC3DVectorWord@C3DAnimationSequenceData@@@std@@@std@@QAEPAVC3DVectorWord@C3DAnimationSequenceData@@XZ
+?erase@?$vector@VC3DVectorWord@C3DAnimationSequenceData@@V?$allocator@VC3DVectorWord@C3DAnimationSequenceData@@@std@@@std@@QAEPAVC3DVectorWord@C3DAnimationSequenceData@@PAV34@0@Z
+?size@?$vector@VC3DVectorWord@C3DAnimationSequenceData@@V?$allocator@VC3DVectorWord@C3DAnimationSequenceData@@@std@@@std@@QBEIXZ

@@ -1,0 +1,8 @@
+# leaf ?ClearStaticParticleSims@CEngineClothSimulationMeshBase@@SIXXZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??C?$CCountedPointer@VCParticleSimulationRenderData@@@@QBEPAVCParticleSimulationRenderData@@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	?Get@?$CCountedPointer@VCParticleSimulationRenderData@@@@QBEPAVCParticleSimulationRenderData@@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	?begin@?$vector@V?$CCountedPointer@VCParticleSimulation@@@@@std@@QAEPAV?$CCountedPointer@VCParticleSimulation@@@@XZ
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	?size@?$vector@V?$CCountedPointer@VCParticleSimulation@@@@@std@@QBEIXZ
+NOADDR	NOADDR	-	-	pickany	12	-	n	n	??A?$vector@V?$CCountedPointer@VCParticleSimulation@@@@@std@@QAEAAV?$CCountedPointer@VCParticleSimulation@@@@I@Z
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??C?$CCountedPointer@VCParticleSimulation@@@@QBEPAVCParticleSimulation@@XZ
+NOADDR	NOADDR	-	-	pickany	25	-	n	n	?IsRenderDataBusy@CParticleSimulation@@QBE_NXZ

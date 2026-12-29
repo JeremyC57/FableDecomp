@@ -1177,7 +1177,7 @@
 00995770	?ReadDateAndTime@CDataInputStream@@QAE?AVCDateAndTime@@XZ
 00995eb0	?Write@CDataOutputStream@@QAEXABVCMemoryDataOutputStream@@@Z
 009964e0	?CopyTo@CDataInputStream@@QAEXAAVCDataOutputStream@@K@Z
-00996970	?ReadFromInputStream@CMemoryDataOutputStream@@QAEXAAVCDataInputStream@@K@Z
+00996970	?CopyFrom@CDataOutputStream@@QAEXAAVCDataInputStream@@K@Z
 00996af0	??0CMemoryDataOutputStream@@QAE@XZ
 00996b30	??1CMemoryDataOutputStream@@UAE@XZ
 00999c50	?StartFileScan@CAFile@@SI_NABVCWideString@@AAVCFileScanInfo@1@AAV2@@Z

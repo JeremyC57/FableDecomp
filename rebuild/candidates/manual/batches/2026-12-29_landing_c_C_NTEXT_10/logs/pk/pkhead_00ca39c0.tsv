@@ -1,0 +1,6 @@
+# leaf @floor0_inverse2@16  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	_atanf
+NOADDR	NOADDR	-	-	pickany	19	-	n	n	_floorf
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	?atan@@YAMM@Z
+EQ	EQ	00689370	b	pickany	19	19	n	n	?floor@@YAMM@Z
+NEQ	NEQ	00ca36e0	a	static	380	361	y	y	_floor0_map_lazy_init@12

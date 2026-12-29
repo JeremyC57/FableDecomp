@@ -1,53 +1,30 @@
-// Behaviour test for 00ca2480: libvorbis floor1.c inspect_error -- a candidate line segment is rejected (1) when any
-// masked sample is too far above/below the line, or the total error is too large after the two-fit attenuation
+// Behaviour test for 0x00CA2480 inspect_error(x0, x1, y0, y1, mask, mdct, info) of floor1.c, reached through a caller, linked with the row object.
 #include <cstdio>
-#include <cmath>
-struct vorbis_info_floor1 { int maxover, maxunder, maxerr; float twofitatten; };
-static int vorbis_dBquant(const float* x)
-{
-    int i = (int)((*x) * 7.3142857f + 1023.5f);
-    if (i > 1023) return 1023;
-    if (i < 0) return 0;
-    return i;
-}
-static int inspect_error(int x0, int x1, int y0, int y1, const float* mask, const float* mdct, vorbis_info_floor1* info)
-{
-    int dy = y1 - y0, adx = x1 - x0, ady = dy < 0 ? -dy : dy, base = dy / adx, sy = dy < 0 ? base - 1 : base + 1;
-    int x = x0, y = y0, err = 0, val = vorbis_dBquant(mask + x), mse = 0, n = 0;
-    ady -= (base < 0 ? -base : base) * adx;
-    mse = (y - val); mse *= mse; n++;
-    if (mdct[x] + info->twofitatten >= mask[x]) {
-        if (y + info->maxover < val) return 1;
-        if (y - info->maxunder > val) return 1;
-    }
-    while (++x < x1) {
-        err = err + ady;
-        if (err >= adx) { err -= adx; y += sy; } else { y += base; }
-        val = vorbis_dBquant(mask + x);
-        mse += ((y - val) * (y - val)); n++;
-        if (mdct[x] + info->twofitatten >= mask[x]) {
-            if (val) {
-                if (y + info->maxover < val) return 1;
-                if (y - info->maxunder > val) return 1;
-            }
-        }
-    }
-    if (info->maxover * info->maxover / n > info->maxerr) return 0;
-    if (info->maxunder * info->maxunder / n > info->maxerr) return 0;
-    if (mse / n > info->maxerr) return 1;
-    return 0;
-}
+struct vorbis_info_floor1 { int partitions, partitionclass[31], class_dim[16], class_subs[16], class_book[16], class_subbook[16][8], mult, postlist[65];
+    float maxover, maxunder, maxerr, twofitweight, twofitatten; int n; };
+struct lsfit_acc { long x0, x1, xa, ya, x2a, y2a, xya, an; };
+static int Level(float db) { int i = (int)(db * 7.3142857f + 1023.5f); return i > 1023 ? 1023 : i < 0 ? 0 : i; }   // vorbis_dBquant
+extern "C" int __cdecl vorbis_floor1_inspect_caller(const float* logmdct, const float* logmask, int lx, int hx, int ly, int hy, vorbis_info_floor1* info);
+
 int main()
 {
-    float mask[6] = { 0.f, 0.f, 0.f, 0.f, 0.f, 0.f }, mdct[6] = { 0.f, 0.f, 0.f, 0.f, 0.f, 0.f };
-    int flat = vorbis_dBquant(mask);                    // 1023.5 -> 1023
-    vorbis_info_floor1 info = { 8, 8, 2, 0.f };
-    bool ok = inspect_error(0, 5, flat, flat, mask, mdct, &info) == 0;   // the line sits on the mask: no error
-    ok = ok && inspect_error(0, 5, flat - 20, flat - 20, mask, mdct, &info) == 1;   // 20 under the mask: past maxover
-    vorbis_info_floor1 tight = { 5, 5, 10, 0.f };                         // 5^2/5 = 5 <= maxerr: the mean square error decides
-    ok = ok && inspect_error(0, 5, flat - 4, flat - 4, mask, mdct, &tight) == 1;   // mse 16 > 10
-    tight.maxerr = 20;
-    ok = ok && inspect_error(0, 5, flat - 4, flat - 4, mask, mdct, &tight) == 0;   // mse 16 <= 20
+    static vorbis_info_floor1 info; info.maxover = 20.0f; info.maxunder = 30.0f; info.maxerr = 100.0f; info.twofitatten = 6.0f;
+    float mask[20], loud[20], quiet[20]; int i; for (i = 0; i < 20; ++i) { mask[i] = loud[i] = -100.0f; quiet[i] = -120.0f; }
+    int y = Level(-100.0f);
+    bool ok = vorbis_floor1_inspect_caller(loud, mask, 0, 16, y, y, &info) == 0;
+    ok &= vorbis_floor1_inspect_caller(loud, mask, 0, 16, y + 11, y + 11, &info) == 1 && vorbis_floor1_inspect_caller(loud, mask, 0, 16, y + 9, y + 9, &info) == 0;     // the mean error
+    ok &= vorbis_floor1_inspect_caller(loud, mask, 0, 3, y + 15, y + 15, &info) == 0;                                       // too few lines for a verdict
+    info.maxerr = 5000.0f;
+    ok &= vorbis_floor1_inspect_caller(loud, mask, 0, 16, y + 31, y + 31, &info) == 1 && vorbis_floor1_inspect_caller(loud, mask, 0, 16, y + 29, y + 29, &info) == 0;   // above the floor
+    ok &= vorbis_floor1_inspect_caller(loud, mask, 0, 16, y - 21, y - 21, &info) == 1 && vorbis_floor1_inspect_caller(loud, mask, 0, 16, y - 19, y - 19, &info) == 0;   // below it
+    ok &= vorbis_floor1_inspect_caller(quiet, mask, 0, 16, y + 40, y + 40, &info) == 0;                                     // where the mdct is far below, the mean alone counts
+    info.maxerr = 0.0f; info.maxover = info.maxunder = 0.0f; ok &= vorbis_floor1_inspect_caller(quiet, mask, 0, 16, y + 4, y + 4, &info) == 1;
+    info.maxerr = 3.0f; info.maxover = info.maxunder = 3.0f; for (i = 0; i < 20; ++i) mask[i] = loud[i] = -100.0f + i;       // a slope that is not whole
+    ok &= vorbis_floor1_inspect_caller(loud, mask, 2, 18, Level(mask[2]), Level(mask[18]), &info) == 0 && vorbis_floor1_inspect_caller(loud, mask, 2, 18, Level(mask[18]), Level(mask[2]), &info) == 1;
+    for (i = 0; i < 20; ++i) mask[i] = loud[i] = -100.0f - 1.3f * i;
+    ok &= vorbis_floor1_inspect_caller(loud, mask, 2, 18, Level(mask[2]), Level(mask[18]), &info) == 0;                      // and one that falls
+    for (i = 0; i < 20; ++i) mask[i] = loud[i] = -100.0f; mask[5] = loud[5] = -200.0f; info.maxerr = 1e6f;
+    ok &= vorbis_floor1_inspect_caller(loud, mask, 0, 16, y, y, &info) == 0 && vorbis_floor1_inspect_caller(loud, mask, 5, 16, y, y, &info) == 1;   // a line below the scale is passed over, but not as the first
     std::printf(ok ? "00ca2480_TEST PASS\n" : "00ca2480_TEST FAIL\n");
     return ok ? 0 : 1;
 }

@@ -1,0 +1,4 @@
+# leaf @_vp_couple@40  source_a=yes  
+EQ	EQ	00c92640	a	static	25	25	y	y	@unitnorm@4
+EQ	EQ	00c941e0	a	static	202	202	y	y	@couple_lossless@16
+EQ	EQ	00c942b0	a	static	91	91	y	y	_precomputed_couple_point@20

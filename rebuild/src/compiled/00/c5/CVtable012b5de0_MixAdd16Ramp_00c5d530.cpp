@@ -15,7 +15,8 @@
 #define __declspec(x)
 #endif
 // The kernel 0x00C5D1F0 exactly as its landed row spells it (not graded here).
-static __declspec(noinline) void __cdecl ScaleAccumulate16Ramp(const short* src,unsigned long count,long* dst,short initial,short step){
+namespace SalMixerSSE2 {
+static __declspec(noinline) void __cdecl sse2MixFade(const short* src,unsigned long count,long* dst,short initial,short step){
 #ifdef _MSC_VER
 __declspec(align(16)) short gains[8];__declspec(align(16)) short increments[8];
 gains[0]=(short)(initial+0*step);
@@ -40,8 +41,9 @@ int gains[8];for(int i=0;i<8;++i)gains[i]=(short)(initial+i*step);
 for(unsigned long block=0;block<count;++block){for(int lane=0;lane<8;++lane){int product=(int)src[block*8+lane]*gains[lane];int high=product/65536;if(product<0&&product%65536)--high;dst[block*8+lane]+=high*2;int next=gains[lane]+(short)(step*8);gains[lane]=next>32767?32767:(next < -32768?-32768:next);}}
 #endif
 }
+}
 
 void CSalMixerLimiterSSE2::MixFrameFade(const short* pInput, int* pOutput, unsigned short gain, short step)
 {
-    ScaleAccumulate16Ramp(pInput, 16, reinterpret_cast<long*>(pOutput), gain, step);
+    SalMixerSSE2::sse2MixFade(pInput, 16, reinterpret_cast<long*>(pOutput), gain, step);
 }

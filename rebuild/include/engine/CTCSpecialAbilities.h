@@ -164,6 +164,10 @@ public:
     // Retail opt-in (bwf1 / agentC2, row 0x00651B04): FableWin.pdb ?IsAbilityAvailable@CTCSpecialAbilities@@QBE_NW4EHeroAbility@@@Z (0x0072C430).
     bool IsAbilityAvailable(EHeroAbility ability) const;                 // 0x0072C430
 #endif
+#ifdef FABLE_RETAIL_CTCSPECIALABILITIES_ONSERIALISE
+    // Opt-in (row 0x0072AB40, slot 1 of table 0x0126683C): ?OnSerialise@CTCSpecialAbilities@@UAEXAAVCPersistContext@@_N@Z in Ego_r.pdb and FableWin.pdb. Declaration only.
+    virtual void OnSerialise(CPersistContext& context, bool);            // 0x0072AB40
+#endif
 private:
     bool AbilityMutexLock;                                   // +0x0C
     bool UsingBed;                                           // +0x0D

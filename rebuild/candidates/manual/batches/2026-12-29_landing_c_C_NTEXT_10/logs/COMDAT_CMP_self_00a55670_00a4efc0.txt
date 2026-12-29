@@ -1,0 +1,8 @@
+selection	2	2	same
+size	85	85	same
+value	0	0	same
+bytes	c98f3fe77cd5ccf7b39a8f48202e608a946e02cf	c98f3fe77cd5ccf7b39a8f48202e608a946e02cf	same
+relocs	2	2	same
+  reloc	+34	type 20	??$__copy@PAVC3DVectorWord@C3DAnimationSequenceData@@PAV12@H@std@@YIPAVC3DVectorWord@C3DAnimationSequenceData@@PAV12@00ABUrandom_access_iterator_tag@0@PAH@Z
+  reloc	+4c	type 20	?_M_fill_insert@?$vector@VC3DVectorWord@C3DAnimationSequenceData@@V?$allocator@VC3DVectorWord@C3DAnimationSequenceData@@@std@@@std@@QAEXPAVC3DVectorWord@C3DAnimationSequenceData@@IABV34@@Z
+IDENTICAL

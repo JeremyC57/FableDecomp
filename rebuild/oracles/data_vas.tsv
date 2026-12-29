@@ -2582,8 +2582,8 @@ va	section	kind	evidence
 0x012A0F30	.rdata	vftable	RTTI .?AVCEngine@@
 0x012A0F3C	.rdata	vftable	RTTI .?AVCEngine@@
 0x012A1130	.rdata	bound	?g_angle_012a1130@@3NB (witness 012245e0)
-0x012A1138	.rdata	bound	?g_CUnprovenScale_012a1138@@3MB (witness 01224600)
-0x012A1140	.rdata	bound	?g_CUnprovenAngle_012a1140@@3NB (witness 01224600)
+0x012A1138	.rdata	bound	__real@464b2000 (witness 01224600)
+0x012A1140	.rdata	bound	__real@3fde28c760000000 (witness 01224600)
 0x012A116C	.rdata	vftable	RTTI .?AVCCompositeSurfaceCache@@
 0x012A1200	.rdata	vftable	RTTI .?AVCEngineSurfaceCompositionManager@@
 0x012A1238	.rdata	vftable	RTTI .?AVCEngineSurfaceCompositionManager@@
@@ -2832,6 +2832,7 @@ va	section	kind	evidence
 0x012ADBF4	.rdata	bound	_c_dfDIMouse (witness 00ab5710)
 0x012ADDFC	.rdata	bound	_c_dfDIMouse2 (witness 00ab5710)
 0x012AE004	.rdata	bound	_c_dfDIKeyboard (witness 00ab64e0)
+0x012AE20C	.rdata	bound	_c_dfDIJoystick (witness 00ab6b10)
 0x012AE260	.rdata	bound	_configuration_table (witness 00c00dd0)
 0x012AED48	.rdata	bound	_extra_lbits (witness 00c04b70)
 0x012AEDC0	.rdata	bound	_extra_dbits (witness 00c04b70)
@@ -4742,7 +4743,7 @@ va	section	kind	evidence
 0x013828A4	.data	bound	?MAX_PROJECTILE_TRAIL_SIZE@?A0x8cc36e08@@3JA (witness 0076efa0)
 0x01382998	.data	bound	?g_TradeSkillAttitudeScale@@3MA (witness 007735d0)
 0x01382A68	.data	bound	_VELOCITY_TO_START_MOVING_AT (witness 0077a890)
-0x0138306C	.data	bound	?CurrentCreatureGlobalDefNum@CTCSpecialAbilities@@2JA (witness 0072ab40)
+0x0138306C	.data	bound	?CurrentCreatureGlobalDefNum@CTCSummonSpell@@0JA (witness 0079a6e0)
 0x013833D0	.data	bound	?PrizeTavernTable@CTCAIScratchpad@@2_NA (witness 007d8ab0)
 0x013833D4	.data	bound	?TradingPriceMult@CTCAIScratchpad@@2MA (witness 007743b0)
 0x013833D8	.data	bound	?BoastingEnabled@CTCAIScratchpad@@2_NA (witness 00783850)
@@ -5957,7 +5958,7 @@ va	section	kind	evidence
 0x01437818	.data	bound	_WATER_MESH_VERT_SPAN_COSINE (witness 01224820)
 0x0143781C	.data	bound	?sky_pos@?1??GetEnvironmentMap@CEngineSkyRenderer@@QAEXPAVCTexture@@ABVCEngineComponentRenderParams@@@Z@4VC3DVector@@A (witness 00b665e0)
 0x01437828	.data	bound	?$S1@?1??GetEnvironmentMap@CEngineSkyRenderer@@QAEXPAVCTexture@@ABVCEngineComponentRenderParams@@@Z@4IA (witness 00b665e0)
-0x0143782C	.data	bound	?g_CUnprovenCosThreshold_0143782c@@3MA (witness 01224830)
+0x0143782C	.data	bound	_CLOUD_MAX_XY_DIAMETER (witness 00b61dd0)
 0x01437830	.data	bound	_WATER_MESH_VERT_SPAN_SINE (witness 01224850)
 0x01437834	.data	bound	_WATER_MESH_VERT_SPAN_COSINE (witness 01224860)
 0x01437838	.data	bound	_WATER_MESH_VERT_SPAN_SINE (witness 01224870)

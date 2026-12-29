@@ -1,17 +1,15 @@
-// Behaviour test for libvorbis psy.c max_curve (0x00C91980): element-wise maximum of two 56-point curves into c.
+// Behaviour test for 0x00C91980 max_curve(c, c2) of psy.c: the larger of two 56-point curves, into c, linked with the row object.
 #include <cstdio>
-static void max_curve(float* c, float* c2)
-{
-    for (int i = 0; i < 56; i++) if (c2[i] > c[i]) c[i] = c2[i];
-}
+extern "C" void __cdecl max_curve_caller(float* c, float* c2);
+
 int main()
 {
-    float c[56], c2[56];
-    for (int i = 0; i < 56; i++) { c[i] = (float)i; c2[i] = (float)(55 - i); }
-    max_curve(c, c2);
-    for (int i = 0; i < 56; i++) {
-        float want = (c2[i] == c2[i]) ? ((float)i > (float)(55 - i) ? (float)i : (float)(55 - i)) : 0.0f;
-        if (c[i] != want) { std::printf("00c91980_TEST FAIL\n"); return 1; }
-    }
-    std::printf("00c91980_TEST PASS\n"); return 0;
+    float c[58], c2[58]; int i;
+    for (i = 0; i < 58; ++i) { c[i] = (float)i; c2[i] = (float)(55 - i); }
+    c[56] = c[57] = 5.0f; c2[56] = 9.0f; c2[57] = 1.0f;
+    max_curve_caller(c, c2);
+    bool ok = c[56] == 5.0f && c[57] == 5.0f;
+    for (i = 0; i < 56; ++i) ok &= c[i] == (float)(i > 55 - i ? i : 55 - i) && c2[i] == (float)(55 - i);
+    std::printf(ok ? "00c91980_TEST PASS\n" : "00c91980_TEST FAIL\n");
+    return ok ? 0 : 1;
 }

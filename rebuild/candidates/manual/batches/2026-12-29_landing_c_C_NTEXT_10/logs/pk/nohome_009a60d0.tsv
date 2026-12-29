@@ -1,0 +1,15 @@
+??0CCPPointerInfo@@QAE@KP6IXPAX@Z0@Z
+??C?$CCountedPointer@VCDisplayManager@@@@QBEPAVCDisplayManager@@XZ
+?Get@?$CCountedPointer@VCDisplayManager@@@@QBEPAVCDisplayManager@@XZ
+?Get@?$CCountedPointer@VCMeshBankManager@@@@QBEPAVCMeshBankManager@@XZ
+?ReleaseData@?$CCountedPointer@VCASoundManager@@@@QAEXXZ
+?ReleaseData@?$CCountedPointer@VCBankFileAsyncData@@@@QAEXXZ
+?ReleaseData@?$CCountedPointer@VCDebugManager@@@@QAEXXZ
+?ReleaseData@?$CCountedPointer@VCDisplayManager@@@@QAEXXZ
+?ReleaseData@?$CCountedPointer@VCDriveManager@@@@QAEXXZ
+?ReleaseData@?$CCountedPointer@VCFontManager@@@@QAEXXZ
+?ReleaseData@?$CCountedPointer@VCGraphicBankManager@@@@QAEXXZ
+?ReleaseData@?$CCountedPointer@VCInputManager@@@@QAEXXZ
+?ReleaseData@?$CCountedPointer@VCMeshBankManager@@@@QAEXXZ
+?ReleaseData@?$CCountedPointer@VCProfileManager@@@@QAEXXZ
+?Set@?$CTBaseSingletonNoDefaultAlloc@VCDriveManager@@@@SIXPAVCDriveManager@@@Z

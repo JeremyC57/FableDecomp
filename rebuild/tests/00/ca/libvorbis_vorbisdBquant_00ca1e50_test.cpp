@@ -1,18 +1,12 @@
-// Behaviour test for libvorbis vorbis_dBquant (0x00CA1E50): x*7.3142857+1023.5 truncated, clamped to 0..1023.
+// Behaviour test for 0x00CA1E50 vorbis_dBquant(x) of floor1.c, reached through a caller that quantises a list, linked with the row object.
 #include <cstdio>
-static int vorbis_dBquant(const float* x)
-{
-    int i = *x * 7.3142857f + 1023.5f;
-    if (i > 1023) return (1023);
-    if (i < 0) return (0);
-    return i;
-}
+extern "C" int __cdecl vorbis_floor1_dBquant_caller(const float* flr, int n, int* out);
+
 int main()
 {
-    float a = 0.0f, b = -140.0f, c = -200.0f, d = 10.0f, e = -1.0f;
-    if (vorbis_dBquant(&a) != 1023 || vorbis_dBquant(&c) != 0 || vorbis_dBquant(&d) != 1023) { std::printf("00ca1e50_TEST FAIL\n"); return 1; }
-    if (vorbis_dBquant(&b) != 0 && vorbis_dBquant(&b) != 1) { std::printf("00ca1e50_TEST FAIL\n"); return 1; }
-    if (vorbis_dBquant(&e) != 1016) { std::printf("00ca1e50_TEST FAIL\n"); return 1; }
-    std::printf("00ca1e50_TEST PASS\n");
-    return 0;
+    static const float db[7] = { 0.0f, 1.0f, -100.0f, -139.9f, -140.0f, -200.0f, -0.25f }; static const int want[7] = { 1023, 1023, 292, 0, 0, 0, 1021 }; int out[7], i;
+    bool ok = vorbis_floor1_dBquant_caller(db, 7, out) == 7;
+    for (i = 0; i < 7; ++i) ok &= out[i] == want[i];
+    std::printf(ok ? "00ca1e50_TEST PASS\n" : "00ca1e50_TEST FAIL\n");
+    return ok ? 0 : 1;
 }

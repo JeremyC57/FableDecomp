@@ -5,7 +5,7 @@
 #include <math.h>
 #define alloca _alloca
 __declspec(dllimport) void __cdecl qsort(void*,unsigned int,unsigned int,int(__cdecl*)(const void*,const void*));
-static void __stdcall cheby(float *g, int ord) {
+static void cheby(float *g, int ord) {
   int i, j;
 
   g[0] *= .5f;
