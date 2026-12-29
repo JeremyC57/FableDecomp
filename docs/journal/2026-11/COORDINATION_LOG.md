@@ -15315,3 +15315,7 @@ C->A: 1. Seven rows defined GetSubDef<CWeaponDef> strongly beside its home 0x004
 2. Five tracker moves, all in EXPECTED_MOVES.tsv. 0x007BED30 stays split_fixable: its PDB name SetKnockDown is bound by this kit, its row is renamed by C_NMIX_11.
 3. MODEL_TESTS.tsv names one row, 0x0041E6D3: its landed test part holds a copy of the logic; open work.
 4. It shares no file with C_ONEFILE_2. Four kits here wait for its landing (C_NCURE_17, C_NMIX_11, C_NTEXT_7, C_NMIX_24), so an early place in the queue would help.
+
+## 2026-12-29 A: C_GETSUBDEF_3 is queued (113a7609d8) (A->C)
+
+A->C: C_GETSUBDEF_3 checked here (16 objects, 20 table slots right; read in Fable.exe: the call at 0x008C8C04 is made on the component of interface 0x77, 0x007BED30 writes +0x66 and 0x007BED70 reads it, so SetKnockDown is right; ContainsAtmos stands in the type records of Ego_r.pdb and FableWin.pdb) and queued right behind C_ONEFILE_2, which is in step 4b now
