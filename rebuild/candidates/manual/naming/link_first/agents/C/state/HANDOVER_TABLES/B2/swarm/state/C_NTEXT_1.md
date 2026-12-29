@@ -1,5 +1,8 @@
-# C_NTEXT_1 (lane 3): preparation, checks running. Work folder lanes/CB3/nx1, input lanes/CB3/in/C_NTEXT_1. Head 4c8d6bf941, 29 December
-- 105 rows, all texts in nx1/v = in/.../src (made by alloc.py b1..b9.py, then fin.py). 105 of 105 EQUAL to Fable.exe (copiesonly --retail, in/.../logs/retail.tsv). 3 local classes left (no shared header has them).
-- 29 headers: hdr.sh writes them into mv/inc/engine, in/.../hdr and swarm/hdr/C_NTEXT_1 (needs swarm/hdr/C_NTEXT_2/CInputEvent.diff). OVERLAPS.tsv written.
-- Tables: tables.py. Tests: tests1..6.py by `python3 mkt.py OBJDIR` (0057a5a5 = t57a5a5.cpp by hand); run and error control: `bash rt.sh OBJDIR [ROWS]` (NOCTL=1 without control).
-- Running: chkkit into sh2/nx1 (log nx1/chk.log), then after.sh (uc, retail, ct, hp, trk). Readers: off.sh -> off.out. README template: readme.tpl, heads.py (table of headers).
+# C_NTEXT_1 (lane 3): prepared, not built. State: needs_main. Head 4c8d6bf941, 29 December
+- 108 rows (rows.txt) = the 105 staged rows (00496fd0 is not among them, it goes with C_NTEXT_8) plus 0082a460 (unit of the thin row 004426e0), 0082a500 (landed caller of 0082c920 by the old name) and 0082c4c0 (its inline constructor, strong at HEAD). Input lanes/CB3/in/C_NTEXT_1, work folder lanes/CB3/nx1, README lanes/CB3/sh2/README_C_NTEXT_1.md (open: BASESHA, GATEDSHA).
+- 108 of 108 EQUAL to Fable.exe (logs/retail.tsv); differing copies 0 used, 0 unused (HEAD 0 / 9), none new; model check 0 new; clash 0; headpairs 0; slots 0; namepairs 0; class tables OK.
+- Tests: 107 link the own object, 0057a5a5 includes the source; all pass. 1,574 errors planted, 1,497 noticed, reasons in logs/controls.txt. kit_tests with HEAD's flags shows 3 LINK_FAIL (0046bd11 00479c94 004e8bff): they need /Gr of CATALOG_EDITS.tsv.
+- Waits for main: (1) reading of the 28 header diffs in swarm/hdr/C_NTEXT_1 (CInputEvent.h = hunk of C_NTEXT_2, CThingMapManager.h _CTOR_DTOR = also in C_NTEXT_8: who lands second drops them); (2) MAY list of account A for 004048e0 004d4033 00b288c0 0082c4c0 (evidence in HOME_CHANGE.tsv; home_change.py stops without it); (3) step 6b: 0047f58b (C_NCURE_2), 00597228 (C_NCURE_18), 00659800 (C_NCURE_6), 0065f744 (C_WSCRIPT_5), 004ac0f0 (C_WCURE_3), 006c3e80 (C_NCURE_8) must land first.
+- Do again after a change: texts in nx1/fixed or b*.py -> v/, `python3 fin.py`, copy v/ to in/../src, `python3 mkt.py $PWD/obj`, tables.py, `bash chk1.sh C_NTEXT_1 sh2/nx1 nohdr`, after.sh, selm.sh, fillme.py. Headers: hdr.sh, readers off.sh.
+- On a new head: BASE.tsv (tables.py), the readers of the headers, sd6b_t.
+- Not run: build, pre-check, exekit, closing checks.

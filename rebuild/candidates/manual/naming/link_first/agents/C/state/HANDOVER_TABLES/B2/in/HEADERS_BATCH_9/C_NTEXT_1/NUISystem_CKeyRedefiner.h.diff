@@ -1,0 +1,17 @@
+--- a/rebuild/include/engine/NUISystem_CKeyRedefiner.h
++++ b/rebuild/include/engine/NUISystem_CKeyRedefiner.h
+@@ -54,6 +54,14 @@
+ protected:
+     virtual void OnLeftClicked();                                   // 146 0x00557850
+ #endif
++#ifdef FABLE_RETAIL_CKEYREDEFINER_RESETBUTTONCOUNTS
++    // Opt-in (row 0x00557840): all three PDBs, a public static function and two private static counters. No layout change.
++private:
++    static long ContextButtonCount;                         // 0x013B8ACC
++    static long QuickAccessButtonCount;                     // 0x013B8AD0
++public:
++    static void FABLE_FASTCALL ResetButtonCounts();         // 0x00557840
++#endif
+ protected:
+     CText* PActionText;                                     // +0x194
+     CText* PKeyText;                                        // +0x198

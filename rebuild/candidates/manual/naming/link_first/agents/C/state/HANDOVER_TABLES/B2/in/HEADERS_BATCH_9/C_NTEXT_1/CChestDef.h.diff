@@ -1,0 +1,14 @@
+--- a/rebuild/include/engine/CChestDef.h
++++ b/rebuild/include/engine/CChestDef.h
+@@ -28,6 +28,11 @@
+     virtual void Transfer(CPersistContext&);                              // slot 18 0x004DE204 ?Transfer@CChestDef@@UAEXAAVCPersistContext@@@Z
+     virtual void Copy(const CDefClassBase*);                              // slot 19 0x004E0564 ?Copy@CChestDef@@UAEXPBVCDefClassBase@@@Z
+     virtual unsigned long GetSizeofClass();                               // slot 20 0x004D3840 ?GetSizeofClass@CChestDef@@UAEKXZ
++#ifdef FABLE_RETAIL_CCHESTDEF_ALLOC
++    // Opt-in (row 0x004D805C): all three PDBs, public. Declarations only: no layout change.
++    CChestDef();                                                          // 0x004D3826
++    static CDefClassBase* FABLE_FASTCALL Alloc();                         // 0x004D805C
++#endif
+ public:
+     bool             PersistOnOpening;                       // +0x25
+     unsigned char    _pad_0x26[0x2];                         // +0x26

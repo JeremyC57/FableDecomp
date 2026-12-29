@@ -1,0 +1,14 @@
+--- a/rebuild/include/engine/CSoundThemeDef.h
++++ b/rebuild/include/engine/CSoundThemeDef.h
+@@ -12,6 +12,11 @@
+     // Expanded in that row, at 0x007F547D. Needs FABLE_RETAIL_STLP_MULTIMAP_CONSTFIND. No layout change.
+     bool ContainsAtmos(CCharString name) const { return AtmosGroupMap.find(name) != AtmosGroupMap.end(); }
+ #endif
++#ifdef FABLE_RETAIL_CSOUNDTHEMEDEF_COPY
++    // Opt-in (row 0x0045C549): all three PDBs, public; Copy is slot 19 of the class table. Declarations only: no layout change.
++    CSoundThemeDef& operator=(const CSoundThemeDef& other);                // 0x0045C54E
++    virtual void Copy(const CDefClassBase* other);                         // 0x0045C549
++#endif
+     CRGBColour EditColour;                        // +0x3c
+     long AtmosIndex;                              // +0x40
+     long MusicSet;                                // +0x44

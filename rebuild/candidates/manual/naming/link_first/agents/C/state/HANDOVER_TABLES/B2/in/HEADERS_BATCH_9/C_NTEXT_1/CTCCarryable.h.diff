@@ -1,0 +1,13 @@
+--- a/rebuild/include/engine/CTCCarryable.h
++++ b/rebuild/include/engine/CTCCarryable.h
+@@ -43,6 +43,10 @@
+ public:
+ #endif
+     bool          ForceFragility;                                    // +0x0c
++#ifdef FABLE_RETAIL_CTCCARRYABLE_CARRIEDPOSITIONINTERPOLATORS
++    // Opt-in (row 0x00703590): all three PDBs, public. Declaration only: no layout change.
++    bool GetCarriedPositionInfo(class C3DPositionInterpolator& position, class C3DOrientationInterpolator& orientation, float time) const;   // 0x00705B00
++#endif
+ #ifdef FABLE_RETAIL_CARRYABLE_POSE_PASS29
+     bool GetCarriedPositionInfo(C3DVector&,CRightHandedSet&,bool,float) const;
+ private:

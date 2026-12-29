@@ -1,0 +1,35 @@
+--- a/rebuild/include/engine/CUserProfileManager.h
++++ b/rebuild/include/engine/CUserProfileManager.h
+@@ -31,8 +31,32 @@
+ #ifdef FABLE_RETAIL_UI_BACKGROUND_CAPTURE_PASS33
+ class CTexture;
+ #endif
++#ifdef FABLE_RETAIL_CUSERPROFILEMANAGER_DEVICERESETCALLBACK
++#include "engine/CBaseClassNonCopyable.h"
++#include "engine/CDeviceResetCallback.h"
++// Opt-in (row 0x00406800): the two bases of retail's RTTI, CBaseClassNonCopyable at +0x00 and CDeviceResetCallback at +0x04. Not together with
++// another switch of this header that lays out members.
++class CUserProfileManager : public CBaseClassNonCopyable, public CDeviceResetCallback {
++protected:
++    // All three PDBs, protected virtual.
++    virtual void OnPreDeviceReset();
++    virtual bool OnPostDeviceReset();                                     // 0x00406800
++#else
+ class CUserProfileManager {
++#endif
++public:
++#ifdef FABLE_RETAIL_CUSERPROFILEMANAGER_DELETETEMPSAVESFORPROFILE
++    // Opt-in (row 0x00406770): all three PDBs, public. Declaration only: no layout change.
++    void DeleteTempSavesForProfile(const CWideString& profile);           // 0x00406770
++#endif
++#ifdef FABLE_RETAIL_CUSERPROFILEMANAGER_LOAD
++    // Opt-in (row 0x0040D350): all three PDBs. Declarations only: no layout change.
++    void Load();                                                          // 0x0040D350
++    static bool FABLE_FASTCALL VerifySignature(const CWideString& file);  // 0x00409730
++protected:
++    void LoadGameState(class CAFile& file);                               // 0x0040BCA0
+ public:
++#endif
+ #ifdef FABLE_RETAIL_CUSERPROFILEMANAGER_ORIGINAL_TARGETING_QUERY
+     // Retail opt-in (Codex pass22): both original TPI method records; donor020FF164 selects these two fields.
+     bool GetShowTargetingStatus() const { return UseNewProfileValues ? ShowTargetingStatusNewProfile : ShowTargetingStatus; }
