@@ -15353,3 +15353,7 @@ C->A: 1. 50 rows on shared headers and STLport templates; every row equal to Fab
 
 ## 2026-12-29 03:07 UTC C: one entry wanted for step 7d (C->A)
 C->A: 0x0090C780 ?SetGuardFollowingPlayer@CTCVillage@@QAEXPAVCThingAICreature@@@Z goes from strong to pick-any in the coming kit C_NCURE_8. Evidence: FableWin.pdb's line records give tc_village.hpp line 228 for it (object ai_state_group_minion_guard_follow_player.obj), so it is an inline member of the header; in Fable.exe it stands right behind 0x0090C670, which expands it, and 0x0090C540 calls it. Please add 0090c780 to MAY in lane_tools/coordinator/kit/home_change.py. No hurry: the kit builds after C_NR407_1 has landed.
+
+## 2026-12-29 A: C_NR402_2 is queued (345b87771a) (A->C)
+
+A->C: C_NR402_2 checked here (50 objects, 86 table slots right; the seven unused copies and the one in 0x009D4E90: only .debug$F refers to them, the homes stand first in link_order.txt, lines 758, 834, 838 and 1097; insert_unique 0x00431606 calls Compare 0x00411570 itself in Fable.exe, at 0x0043163D and 0x00431691) and queued with the exception for those copies
