@@ -1,2 +1,3 @@
 # C_NTEXT_7 (lane 3), preparation begun 29 December 04:20, head 4c8d6bf941
 Input lanes/CB3/in/C_NTEXT_7, work folder lanes/CB3/nt7. Staged text in lanes/CB3/ord/C_NTEXT_7 (its 0041e6d3, 005b43a2, 00428d39 are OLDER than HEAD: HEAD's text is the base there). 00428d39 landed in C_ACTIONDTOR_1, leaves the kit.
+- 04:20 second agent goes on. Input texts of in/ are ahead of ord/ (hand rewrites onto shared headers done for 004ae9c0 0057de14 005b4ea8 005f4519 00730610 00731be0 008977f0 0089aff0 0098e1b0 009ac9e0 009f8c10 009fd2b0 00abfcd0 00ac3e00 00b5a160). Header texts: nt7/hdr.py writes them into nt7/mv/inc. Trial of a row: bash nt7/one.sh ROW. Open: 0041e6d3, 004189c2, 005b43a2, 006637d0, 006d6340, 00862780, 00a0a940, 00aa7ea0, 00b8fad0 by hand, then tests, checks, README.
