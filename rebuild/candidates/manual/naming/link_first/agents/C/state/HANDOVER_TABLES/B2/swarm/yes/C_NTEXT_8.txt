@@ -12,3 +12,4 @@
 2. 005ec5c0: CHandleVector lies over BoxHandles with a reinterpret_cast. Try BoxHandles.clear() / erase(begin, end) on the real member. An unused copy of erase EQUAL to its home 00440d70 is no fault. If it stays: a line in the README table with the measured number. CNetErrorString in 008f8cc0: into the table too.
 Overlaps: the later kit drops the row; C_NTEXT_8 lands before C_NCURE_2.
 NO BUILDS still holds. Afterwards: all checks again on the changed rows (retail, 6b, class tables, copies, access, own tests + controls), README, state file.
+07:43 COORDINATOR (new rule for all unfinished kits, RULES.md "Added 07:43"): "the header declares no X" is not a reason to keep a local class. For the README's table of section 3: add the missing declaration behind an off-by-default switch and try once; EQUAL and copies right -> the local class goes; other bytes -> measured length in the table. New header diffs to swarm/hdr/C_NTEXT_8.
