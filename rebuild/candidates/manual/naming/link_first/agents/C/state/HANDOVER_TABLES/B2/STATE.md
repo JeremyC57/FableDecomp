@@ -500,3 +500,4 @@ Task and rules: `../README.md`. Brief of the two builders: `BRIEF_B2.md`. Sessio
 - 29 Dec 16:58: C_NHEAD_3 KIT_C_NHEAD_3_GATES_PASS at bf7ddb14c0, sha c557f5ab90, in kits/C_NHEAD_3; C stores it, A lands it. Two of the 15 kits are through.
 - 29 Dec 17:02: C_NHEAD_3 stored (ef130bc974), announced to A; C_NCURE_17 queued by A (66638aaae8).
 - 29 Dec 17:05: C_NCURE_17 LANDED (5ef15245b0). Merged; census moves to d239083901. Lanes stay at 232616bbcf until their present builds are done.
+- 29 Dec 17:24: C_NHEAD_3 LANDED (f3a70b9285). Merged; census at 78e0849e06. Next at A: C_NIPT2_1 (63 rows). C_NSOUND_2 waits for C_NTEXT_10.
