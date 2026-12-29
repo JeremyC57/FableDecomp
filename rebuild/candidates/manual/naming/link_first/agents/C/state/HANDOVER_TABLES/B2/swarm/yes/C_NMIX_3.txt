@@ -1,0 +1,1 @@
+12:51 COORDINATOR: 0050ee40 is the constructor CFileLargeThemePalette (it returns this), not CLayer::SetAllPolys; look at the call names in the rows of this kit among 0050f090 005102f0 00506bb0 008239d0.
