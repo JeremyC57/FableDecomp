@@ -409,3 +409,4 @@ Task and rules: `../README.md`. Brief of the two builders: `BRIEF_B2.md`. Sessio
 - 29 Dec 07:54: C read C_WSCRIPT_1, no fault; besides the four declaration rows 0045dc78 and 005796fe take fable_map.h with /d2inlS20 (allowed per row).
 - 29 Dec 08:00: C_NMIX_11 (48 rows) cured and read, READY TO BUILD, texts in in/C_NMIX_11; lands before C_NMIX_17. C has to read it.
 - 29 Dec 07:56: C_NMIX_11 FINISHED (read and accepted by C).
+- 29 Dec 08:05: C_GETSUBDEF_4 checked: bytes, names and 6b table confirmed, one test blind for a start value (005850fd +623), README sentence on the error control; the cure makes the joint kit of 20 rows. Count: 7 prepared, 7 checked, 1 finished (C_NMIX_11), 4 with a last point.

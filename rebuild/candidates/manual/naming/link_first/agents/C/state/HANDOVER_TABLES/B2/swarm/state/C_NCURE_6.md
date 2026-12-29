@@ -1,1 +1,3 @@
 # C_NCURE_6 (lane 3), begun 07:54 29 Dec, head 4c8d6bf941; work folder lanes/CB3/nc6
+- 08:05 prepared texts of 78 rows staged into lanes/CB3/in/C_NCURE_6/src. 005c3180 out. Rewritten on shared headers (EQUAL, all copies equal): 0065c2d0 0065935e (0xC3 is CTCDrunkenness, not a sleep timer) 00659295 0065b0b4; 0065a8ee keeps its CThing family (shared one swaps esi/edi, 15 bytes; 15 trials), CCharString CGameTimeManager CMainGameComponent now shared.
+- Header switches (nc6/hdr.py makes nc6/inc + in/hdr): CTCFineDialogue.h _RESET, CTCVillage.h _TOGGLETORCHTYPES _ONKILL _RESETCRIER, CThingAICreature.h _REQUIRESAUTOPLACEMENT. nc6/one.sh ROW FILE [flags pk show] = one trial.
