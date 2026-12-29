@@ -1,0 +1,11 @@
+symbol	address	reason
+_$E1	01224830	compiler name of the initializer of one static object (CLOUD_MAX_XY_DIAMETER), one per translation unit; the row had this name at HEAD, only without a line in self_symbols.tsv
+@ilog@4	00c9ec20	static function ilog of libvorbis mapping0.c; mapping0.c, res0.c and floor1.c have one each, the row has it static, so no other object can refer to it
+@ilog@4	00c9fe70	static function ilog of libvorbis res0.c; mapping0.c, res0.c and floor1.c have one each, the row has it static, so no other object can refer to it
+@ilog@4	00ca1790	static function ilog of libvorbis floor1.c; mapping0.c, res0.c and floor1.c have one each, the row has it static, so no other object can refer to it
+_$E1	01224600	compiler name of the initializer of one float (0x01436E04), one per translation unit; the row had this name at HEAD, only without a line in self_symbols.tsv
+_$E1	012248b0	compiler name of the initializer of one float (0x014378B4), one per translation unit; the row had this name at HEAD, only without a line in self_symbols.tsv
+?Pop@?$PKCStaticQueue@K@@UAEKXZ	00c4beb0	PLAN5 section 0.4: an unwind row is graded inside its parent object and carries the parent symbol. Parent 0x00C4BEB0.
+?Pop@?$PKCStaticQueue@K@@UAEKXZ	01215ef0	PLAN5 section 0.4: an unwind row is graded inside its parent object and carries the parent symbol. Parent 0x00C4BEB0.
+?Push@?$PKCStaticQueue@K@@UAEJPBK@Z	00c4bb20	PLAN5 section 0.4: an unwind row is graded inside its parent object and carries the parent symbol. Parent 0x00C4BB20.
+?Push@?$PKCStaticQueue@K@@UAEJPBK@Z	01215e50	PLAN5 section 0.4: an unwind row is graded inside its parent object and carries the parent symbol. Parent 0x00C4BB20.
