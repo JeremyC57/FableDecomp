@@ -6,6 +6,8 @@
 // Identity (namepass 2026-10-26): static init call 0x1220dbc registers this GetName with Alloc 0x9033e4 (pushed before it); Alloc 0x9033e4 stores the vtable of CAIStateGroup_CreatureTakeCover into the new object; literal "SG_CREATURE_RANGED_COMBAT_USE_COVER"; PDB name set ?GetName@CAIStateGroup_CreatureTakeCover@@SI?AVCCharString@@XZ and ?Alloc@CAIStateGroup_CreatureTakeCover@@SIPAVCAIStateGroupBase@@XZ.
 // Callee: CCharString(const char*, long) 0x0099EBF0 = PDB ??0CCharString@@QAE@PBDJ@Z (was the invented
 //   FableCharStringResult_008fe2ad::build).
+// Size mode: 0x008FE2AD is no multiple of 16, so the file was compiled for size (VC7.1 puts a function compiled for speed on a multiple of 16).
+#pragma optimize("s", on)
 #define CAIStateGroup_CreatureTakeCover CAIStateGroup_CreatureTakeCoverLayout
 #include "engine/CAIStateGroup_CreatureTakeCover.h"
 #undef CAIStateGroup_CreatureTakeCover

@@ -6,6 +6,8 @@
 // Identity (namepass 2026-10-26): static init call 0x12209d4 registers this GetName with Alloc 0x903351 (pushed before it); Alloc 0x903351 -> ctor 0x90310e stores (last) the vtable of CAIStateGroup_HoverHornetQueen at this+0; literal "SG_HOVER_HORNET_QUEEN"; PDB name set ?GetName@CAIStateGroup_HoverHornetQueen@@SI?AVCCharString@@XZ and ?Alloc@CAIStateGroup_HoverHornetQueen@@SIPAVCAIStateGroupBase@@XZ.
 // Callee: CCharString(const char*, long) 0x0099EBF0 = PDB ??0CCharString@@QAE@PBDJ@Z (was the invented
 //   FableCharStringResult_008fe1dc::build).
+// Size mode: 0x008FE1DC is no multiple of 16, so the file was compiled for size (VC7.1 puts a function compiled for speed on a multiple of 16).
+#pragma optimize("s", on)
 #define CAIStateGroup_HoverHornetQueen CAIStateGroup_HoverHornetQueenLayout
 #include "engine/CAIStateGroup_HoverHornetQueen.h"
 #undef CAIStateGroup_HoverHornetQueen

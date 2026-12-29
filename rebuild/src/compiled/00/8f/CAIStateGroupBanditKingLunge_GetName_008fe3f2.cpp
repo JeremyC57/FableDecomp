@@ -6,6 +6,8 @@
 // Identity (namepass 2026-10-26): static init call 0x12211a4 registers this GetName with Alloc 0x902b06 (pushed before it); Alloc 0x902b06 -> ctor 0x901274 stores (last) the vtable of CAIStateGroup_BanditKingLunge at this+0; literal "SG_BANDIT_KING_LUNGE"; PDB name set ?GetName@CAIStateGroup_BanditKingLunge@@SI?AVCCharString@@XZ and ?Alloc@CAIStateGroup_BanditKingLunge@@SIPAVCAIStateGroupBase@@XZ.
 // Callee: CCharString(const char*, long) 0x0099EBF0 = PDB ??0CCharString@@QAE@PBDJ@Z (was the invented
 //   FableCharStringResult_008fe3f2::build).
+// Size mode: 0x008FE3F2 is no multiple of 16, so the file was compiled for size (VC7.1 puts a function compiled for speed on a multiple of 16).
+#pragma optimize("s", on)
 #define CAIStateGroup_BanditKingLunge CAIStateGroup_BanditKingLungeLayout
 #include "engine/CAIStateGroup_BanditKingLunge.h"
 #undef CAIStateGroup_BanditKingLunge

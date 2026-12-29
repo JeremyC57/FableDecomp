@@ -14,6 +14,8 @@
 // Leaf: ??A?$vector@VCScriptThing@@V?$allocator@VCScriptThing@@@std@@@std@@QAEAAVCScriptThing@@I@Z
 // Flags: /O2 /Oy /W3
 // Four candle loops use the non-const script handle subscript.
+// Size mode: 0x00CD1FB1 is no multiple of 16, so the file was compiled for size (VC7.1 puts a function compiled for speed on a multiple of 16).
+#pragma optimize("s", on)
 #define FABLE_RETAIL_NSCRIPT
 #define FABLE_RETAIL_STLP_VECTOR
 #include "engine/CCountedPointer.h"

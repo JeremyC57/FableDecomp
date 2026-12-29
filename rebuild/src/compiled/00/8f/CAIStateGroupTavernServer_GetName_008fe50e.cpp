@@ -6,6 +6,8 @@
 // Identity (namepass 2026-10-26): static init call 0x122126c registers this GetName with Alloc 0x902be4 (pushed before it); Alloc 0x902be4 -> ctor 0x9016d9 stores (last) the vtable of CAIStateGroup_TavernServer at this+0; literal "SG_TAVERN_SERVER"; PDB name set ?GetName@CAIStateGroup_TavernServer@@SI?AVCCharString@@XZ and ?Alloc@CAIStateGroup_TavernServer@@SIPAVCAIStateGroupBase@@XZ.
 // Callee: CCharString(const char*, long) 0x0099EBF0 = PDB ??0CCharString@@QAE@PBDJ@Z (was the invented
 //   FableCharStringResult_008fe50e::build).
+// Size mode: 0x008FE50E is no multiple of 16, so the file was compiled for size (VC7.1 puts a function compiled for speed on a multiple of 16).
+#pragma optimize("s", on)
 #define CAIStateGroup_TavernServer CAIStateGroup_TavernServerLayout
 #include "engine/CAIStateGroup_TavernServer.h"
 #undef CAIStateGroup_TavernServer

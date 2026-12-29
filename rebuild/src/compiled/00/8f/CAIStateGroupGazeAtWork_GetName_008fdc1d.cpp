@@ -6,6 +6,8 @@
 // Identity (namepass 2026-10-26): static init call 0x122054c registers this GetName with Alloc 0x8fdc07 (pushed before it); Alloc 0x8fdc07 -> ctor 0x9182d0 stores (last) the vtable of CAIStateGroup_GazeAtWork at this+0; literal "SG_GAZE_AT_WORK"; PDB name set ?GetName@CAIStateGroup_GazeAtWork@@SI?AVCCharString@@XZ and ?Alloc@CAIStateGroup_GazeAtWork@@SIPAVCAIStateGroupBase@@XZ.
 // Callee: CCharString(const char*, long) 0x0099EBF0 = PDB ??0CCharString@@QAE@PBDJ@Z (was the invented
 //   FableCharStringResult_008fdc1d::build).
+// Size mode: 0x008FDC1D is no multiple of 16, so the file was compiled for size (VC7.1 puts a function compiled for speed on a multiple of 16).
+#pragma optimize("s", on)
 #define CAIStateGroup_GazeAtWork CAIStateGroup_GazeAtWorkLayout
 #include "engine/CAIStateGroup_GazeAtWork.h"
 #undef CAIStateGroup_GazeAtWork

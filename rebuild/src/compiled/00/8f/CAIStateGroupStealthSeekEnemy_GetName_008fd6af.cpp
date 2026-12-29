@@ -6,6 +6,8 @@
 // Identity (namepass 2026-10-26): static init call 0x122013c registers this GetName with Alloc 0x9022ec (pushed before it); Alloc 0x9022ec -> ctor 0x8ff588 stores (last) the vtable of CAIStateGroup_StealthSeekEnemy at this+0; literal "SG_STEALTH_SEEK_ENEMY"; PDB name set ?GetName@CAIStateGroup_StealthSeekEnemy@@SI?AVCCharString@@XZ and ?Alloc@CAIStateGroup_StealthSeekEnemy@@SIPAVCAIStateGroupBase@@XZ.
 // Callee: CCharString(const char*, long) 0x0099EBF0 = PDB ??0CCharString@@QAE@PBDJ@Z (was the invented
 //   FableCharStringResult_008fd6af::build).
+// Size mode: 0x008FD6AF is no multiple of 16, so the file was compiled for size (VC7.1 puts a function compiled for speed on a multiple of 16).
+#pragma optimize("s", on)
 #define CAIStateGroup_StealthSeekEnemy CAIStateGroup_StealthSeekEnemyLayout
 #include "engine/CAIStateGroup_StealthSeekEnemy.h"
 #undef CAIStateGroup_StealthSeekEnemy

@@ -15,6 +15,8 @@
 //   _purecall slots) instead of the flat alias CAIStateGroup_ServeFoodAtHome_Methods (was ?GetBuilding@CAIStateGroup_ServeFoodAtHome_Methods@@QAEPAVCThingBuilding@@XZ); the retail RTTI
 //   vftable placement (slot 15, protected: both PDBs MAE) names this PDB member here. The walk is HEAD's, now starting from the base's
 //   CAIStateGroupBase::PBrain: CAIBrain::Creature (+0x18) -> CThingAICreature::HomeBuilding (+0x168, CIntelligentPointer<CThingBuilding>).
+// Size mode: 0x00902CA7 is no multiple of 16, so the file was compiled for size (VC7.1 puts a function compiled for speed on a multiple of 16).
+#pragma optimize("s", on)
 #define FABLE_RETAIL_CAISTATEGROUPBASE
 #define FABLE_RETAIL_CAISTATEGROUPBASE_MEMBERS
 #define FABLE_RETAIL_CAISTATEGROUP_SERVEFOOD_VIRTUAL_MODEL

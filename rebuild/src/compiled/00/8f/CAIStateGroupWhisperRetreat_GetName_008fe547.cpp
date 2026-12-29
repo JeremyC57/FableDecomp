@@ -6,6 +6,8 @@
 // Identity (namepass 2026-10-26): static init call 0x122135c registers this GetName with Alloc 0x902c29 (pushed before it); Alloc 0x902c29 -> ctor 0x901867 stores (last) the vtable of CAIStateGroup_WhisperRetreat at this+0; literal "SG_WHISPER_RETREAT"; PDB name set ?GetName@CAIStateGroup_WhisperRetreat@@SI?AVCCharString@@XZ and ?Alloc@CAIStateGroup_WhisperRetreat@@SIPAVCAIStateGroupBase@@XZ.
 // Callee: CCharString(const char*, long) 0x0099EBF0 = PDB ??0CCharString@@QAE@PBDJ@Z (was the invented
 //   FableCharStringResult_008fe547::build).
+// Size mode: 0x008FE547 is no multiple of 16, so the file was compiled for size (VC7.1 puts a function compiled for speed on a multiple of 16).
+#pragma optimize("s", on)
 #define CAIStateGroup_WhisperRetreat CAIStateGroup_WhisperRetreatLayout
 #include "engine/CAIStateGroup_WhisperRetreat.h"
 #undef CAIStateGroup_WhisperRetreat

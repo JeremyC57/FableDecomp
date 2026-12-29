@@ -6,6 +6,8 @@
 // Identity (namepass 2026-10-26): static init call 0x121ff84 registers this GetName with Alloc 0x8ff90e (pushed before it); Alloc 0x8ff90e stores the vtable of CAIStateGroup_BirdStartled into the new object; literal "SG_BIRD_STARTLED"; PDB name set ?GetName@CAIStateGroup_BirdStartled@@SI?AVCCharString@@XZ and ?Alloc@CAIStateGroup_BirdStartled@@SIPAVCAIStateGroupBase@@XZ.
 // Callee: CCharString(const char*, long) 0x0099EBF0 = PDB ??0CCharString@@QAE@PBDJ@Z (was the invented
 //   FableCharStringResult_008fd89f::build).
+// Size mode: 0x008FD89F is no multiple of 16, so the file was compiled for size (VC7.1 puts a function compiled for speed on a multiple of 16).
+#pragma optimize("s", on)
 class CCharString
 {
 public:

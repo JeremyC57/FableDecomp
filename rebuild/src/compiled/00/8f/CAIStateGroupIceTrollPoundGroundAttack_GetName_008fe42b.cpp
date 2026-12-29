@@ -6,6 +6,8 @@
 // Identity (namepass 2026-10-26): static init call 0x1220a9c registers this GetName with Alloc 0x902b48 (pushed before it); Alloc 0x902b48 -> ctor 0x90135e stores (last) the vtable of CAIStateGroup_IceTrollPoundGroundAttack at this+0; literal "SG_ICE_TROLL_POUND_GROUND_ATTACK"; PDB name set ?GetName@CAIStateGroup_IceTrollPoundGroundAttack@@SI?AVCCharString@@XZ and ?Alloc@CAIStateGroup_IceTrollPoundGroundAttack@@SIPAVCAIStateGroupBase@@XZ.
 // Callee: CCharString(const char*, long) 0x0099EBF0 = PDB ??0CCharString@@QAE@PBDJ@Z (was the invented
 //   FableCharStringResult_008fe42b::build).
+// Size mode: 0x008FE42B is no multiple of 16, so the file was compiled for size (VC7.1 puts a function compiled for speed on a multiple of 16).
+#pragma optimize("s", on)
 #define CAIStateGroup_IceTrollPoundGroundAttack CAIStateGroup_IceTrollPoundGroundAttackLayout
 #include "engine/CAIStateGroup_IceTrollPoundGroundAttack.h"
 #undef CAIStateGroup_IceTrollPoundGroundAttack

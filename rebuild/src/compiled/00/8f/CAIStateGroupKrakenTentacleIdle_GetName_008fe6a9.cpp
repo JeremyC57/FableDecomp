@@ -6,6 +6,8 @@
 // Identity (namepass 2026-10-26): static init call 0x1221514 registers this GetName with Alloc 0x901b13 (pushed before it); Alloc 0x901b13 stores the vtable of CAIStateGroup_KrakenTentacleIdle into the new object; literal "SG_KRAKEN_TENTACLE_IDLE"; PDB name set ?GetName@CAIStateGroup_KrakenTentacleIdle@@SI?AVCCharString@@XZ and ?Alloc@CAIStateGroup_KrakenTentacleIdle@@SIPAVCAIStateGroupBase@@XZ.
 // Callee: CCharString(const char*, long) 0x0099EBF0 = PDB ??0CCharString@@QAE@PBDJ@Z (was the invented
 //   FableCharStringResult_008fe6a9::build).
+// Size mode: 0x008FE6A9 is no multiple of 16, so the file was compiled for size (VC7.1 puts a function compiled for speed on a multiple of 16).
+#pragma optimize("s", on)
 class CCharString
 {
 public:

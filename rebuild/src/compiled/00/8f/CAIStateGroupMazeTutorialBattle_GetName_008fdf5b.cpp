@@ -6,6 +6,8 @@
 // Identity (namepass 2026-10-26): static init call 0x1220c2c registers this GetName with Alloc 0x902753 (pushed before it); Alloc 0x902753 stores the vtable of CAIStateGroup_MazeTutorialBattle into the new object; literal "SG_MAZE_TUTORIAL_BATTLE"; PDB name set ?GetName@CAIStateGroup_MazeTutorialBattle@@SI?AVCCharString@@XZ and ?Alloc@CAIStateGroup_MazeTutorialBattle@@SIPAVCAIStateGroupBase@@XZ.
 // Callee: CCharString(const char*, long) 0x0099EBF0 = PDB ??0CCharString@@QAE@PBDJ@Z (was the invented
 //   FableCharStringResult_008fdf5b::build).
+// Size mode: 0x008FDF5B is no multiple of 16, so the file was compiled for size (VC7.1 puts a function compiled for speed on a multiple of 16).
+#pragma optimize("s", on)
 #define CAIStateGroup_MazeTutorialBattle CAIStateGroup_MazeTutorialBattleLayout
 #include "engine/CAIStateGroup_MazeTutorialBattle.h"
 #undef CAIStateGroup_MazeTutorialBattle

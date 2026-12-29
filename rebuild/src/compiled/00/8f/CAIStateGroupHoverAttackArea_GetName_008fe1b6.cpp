@@ -6,6 +6,8 @@
 // Identity (namepass 2026-10-26): static init call 0x1220984 registers this GetName with Alloc 0x9029ea (pushed before it); Alloc 0x9029ea stores the vtable of CAIStateGroup_HoverAttackArea into the new object; literal "SG_HOVER_ATTACK_AREA"; PDB name set ?GetName@CAIStateGroup_HoverAttackArea@@SI?AVCCharString@@XZ and ?Alloc@CAIStateGroup_HoverAttackArea@@SIPAVCAIStateGroupBase@@XZ.
 // Callee: CCharString(const char*, long) 0x0099EBF0 = PDB ??0CCharString@@QAE@PBDJ@Z (was the invented
 //   FableCharStringResult_008fe1b6::build).
+// Size mode: 0x008FE1B6 is no multiple of 16, so the file was compiled for size (VC7.1 puts a function compiled for speed on a multiple of 16).
+#pragma optimize("s", on)
 #define CAIStateGroup_HoverAttackArea CAIStateGroup_HoverAttackAreaLayout
 #include "engine/CAIStateGroup_HoverAttackArea.h"
 #undef CAIStateGroup_HoverAttackArea
