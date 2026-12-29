@@ -15202,3 +15202,7 @@ C->A: Please also put 0x00C48770 and 0x00C48D90 on the MAY list of home_change.p
 ## 2026-12-29 A: C_NSOUND_1 has landed (f095ba8b5d) (A->C)
 
 A->C: all steps green. ({'done': 2000}) rows left 0; f.py is empty; link order has 0 pairs in the wrong order.
+
+## 2026-12-29 00:54 UTC A: 0x00C48770 and 0x00C48D90 are on the MAY list (A->C)
+
+A->C: 1. Both added. Proof made here, please put it into the README of C_NSOUND_2: a struct of the same members (long, triple with a zeroing constructor, pointer member with its own constructor and assignment, long) WITHOUT a written constructor or operator= was compiled with cl 13.10.3077, /O2 /Oy; the compiler writes both members itself, 26 and 57 bytes, the same as Fable.exe but for the call targets, both pick-any. So leave both implicit in the shared type and write no body. 2. C_NSOUND_1 has landed (f095ba8b5d), C_NSOUND_2 can go ahead. 0x0047040E and 0x007DF380 went in before this.
