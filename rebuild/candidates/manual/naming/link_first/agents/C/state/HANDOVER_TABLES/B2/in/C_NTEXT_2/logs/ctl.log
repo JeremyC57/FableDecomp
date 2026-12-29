@@ -1,0 +1,125 @@
+004d2a14 errors 2 caught 2
+0056e59b errors 2 caught 2
+0056e674 errors 6 caught 6
+00572636 errors 6 caught 6
+0058148d errors 1 caught 1
+00581cfd errors 4 caught 4
+00581d4e NOT CAUGHT at +e sar edx, 2, constant
+00581d4e errors 6 caught 5
+0059330e NOT CAUGHT at +1 push 0x10, constant
+0059330e errors 3 caught 2
+0059332f NOT CAUGHT at +0 push 0x10, constant
+0059332f errors 7 caught 6
+005949c3 errors 8 caught 8
+005ba23a errors 6 caught 6
+005ba2a3 errors 6 caught 6
+005bba28 errors 3 caught 3
+005bbdcc errors 3 caught 3
+005bc277 errors 3 caught 3
+005bc29e errors 3 caught 3
+005bc58b same bytes in 189 places, only the own one, first in .text, is changed
+005bc58b no offset (esp left out), constant, condition or store: int3, and what else there is: ['int3 in place of the first byte']
+005bc58b errors 1 caught 1
+005bccf1 NOT CAUGHT at +8 push 0x2c, constant
+005bccf1 errors 9 caught 8
+005bcf61 errors 8 caught 8
+005bdac5 errors 10 caught 10
+005bdb68 errors 2 caught 2
+005bf24a NOT CAUGHT at +19 mov dword ptr [ebp - 8], ebx, taken out
+005bf24a errors 14 caught 13
+005cc862 NOT CAUGHT at +74 test ah, 1, number
+005cc862 NOT CAUGHT at +99 test ah, 1, number
+005cc862 NOT CAUGHT at +be test ah, 1, number
+005cc862 errors 14 caught 11
+005cc9ad errors 28 caught 28
+005d8e20 errors 5 caught 5
+005ee365 errors 8 caught 8
+005eedcf errors 1 caught 1
+005f7d85 errors 10 caught 10
+005f7dd4 errors 10 caught 10
+005fa0c3 errors 1 caught 1
+005fa0d5 errors 1 caught 1
+005fa900 errors 2 caught 2
+005fbd20 errors 9 caught 9
+005fc840 errors 6 caught 6
+00612980 errors 12 caught 12
+00616870 same bytes in 87 places, only the own one, first in .text, is changed
+00616870 no offset (esp left out), constant, condition or store: int3, and what else there is: ['jmp, goes to a bare ret', 'int3 in place of the first byte']
+00616870 errors 2 caught 2
+00619b40 errors 19 caught 19
+0062f6d0 errors 7 caught 7
+006409a0 no offset (esp left out), constant, condition or store: int3, and what else there is: ['call, goes to a bare ret', 'int3 in place of the first byte']
+006409a0 errors 2 caught 2
+00643e9a errors 1 caught 1
+00643eb1 same bytes in 189 places, only the own one, first in .text, is changed
+00643eb1 no offset (esp left out), constant, condition or store: int3, and what else there is: ['int3 in place of the first byte']
+00643eb1 errors 1 caught 1
+00646d90 errors 6 caught 6
+00646da7 errors 5 caught 5
+00655145 errors 1 caught 1
+00669390 NOT CAUGHT at +2a mov dword ptr [esi + 4], 0, taken out
+00669390 NOT CAUGHT at +31 mov dword ptr [esi + 4], 0, taken out
+00669390 errors 9 caught 7
+0066f060 errors 6 caught 6
+00672210 errors 6 caught 6
+00686aa0 errors 6 caught 6
+00689370 no offset (esp left out), constant, condition or store: int3, and what else there is: ['fld dword ptr [esp + 4], displacement', 'call, goes to a bare ret', 'int3 in place of the first byte']
+00689370 errors 3 caught 3
+0068b2e0 NOT CAUGHT at +1ea mov byte ptr [esp + 0x18], 0xff, taken out
+0068b2e0 errors 31 caught 30
+0068b7c0 NOT CAUGHT at +1a7 mov byte ptr [esp + 0x18], 0xff, taken out
+0068b7c0 errors 31 caught 30
+00691130 errors 12 caught 12
+0069c380 errors 10 caught 10
+006a73f0 no offset (esp left out), constant, condition or store: int3, and what else there is: ['mov ecx, dword ptr [esp + 4], displacement', 'call, goes to a bare ret', 'ret 4, number', 'int3 in place of the first byte']
+006a73f0 errors 4 caught 4
+006aeb60 errors 6 caught 6
+006b1580 errors 6 caught 6
+006b15c0 errors 6 caught 6
+006b5fb0 errors 24 caught 24
+006b6180 NOT CAUGHT at +b mov dword ptr [esp + 0x10], esi, taken out
+006b6180 errors 21 caught 20
+006baa40 no offset (esp left out), constant, condition or store: int3, and what else there is: ['call, goes to a bare ret', 'int3 in place of the first byte']
+006baa40 errors 2 caught 2
+006c91e0 NOT CAUGHT at +4 push 0x24, constant
+006c91e0 errors 10 caught 9
+006d3a30 NOT CAUGHT at +33 mov dword ptr [esp + 0x1c], edi, taken out
+006d3a30 errors 8 caught 7
+006d5af0 errors 8 caught 8
+006dd740 same bytes in 3 places, only the own one, first in .text, is changed
+006dd740 no offset (esp left out), constant, condition or store: int3, and what else there is: ['ret 4, number', 'int3 in place of the first byte']
+006dd740 errors 2 caught 2
+006e5690 NOT CAUGHT at +c sar eax, 3, constant
+006e5690 errors 10 caught 9
+006eb9f0 errors 10 caught 10
+006eda80 errors 26 caught 26
+006f2200 errors 21 caught 21
+00708540 errors 8 caught 8
+0070d030 errors 7 caught 7
+0071fdf0 errors 20 caught 20
+00720c00 errors 6 caught 6
+00721740 errors 9 caught 9
+007283f0 same bytes in 88 places, only the own one, first in .text, is changed
+007283f0 no offset (esp left out), constant, condition or store: int3, and what else there is: ['jmp, goes to a bare ret', 'int3 in place of the first byte']
+007283f0 errors 2 caught 2
+0072a840 same bytes in 190 places, only the own one, first in .text, is changed
+0072a840 no offset (esp left out), constant, condition or store: int3, and what else there is: ['int3 in place of the first byte']
+0072a840 errors 1 caught 1
+0072dd10 errors 2 caught 2
+00738f90 errors 6 caught 6
+0073d250 errors 6 caught 6
+00747660 errors 14 caught 14
+0077d190 errors 12 caught 12
+0079d2d0 errors 13 caught 13
+007cc4d0 NOT CAUGHT at +146 mov dword ptr [esp + 0x24], eax, taken out
+007cc4d0 errors 26 caught 25
+007e62d0 errors 15 caught 15
+007f8e20 errors 14 caught 14
+00845850 errors 10 caught 10
+00857b70 errors 13 caught 13
+00895a10 errors 9 caught 9
+0089b330 errors 9 caught 9
+008ba970 errors 8 caught 8
+008ed830 errors 2 caught 2
+00ae6c70 errors 13 caught 13
+TOTAL 767 caught 750

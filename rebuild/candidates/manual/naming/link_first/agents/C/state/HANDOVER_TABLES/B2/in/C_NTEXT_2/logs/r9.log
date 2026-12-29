@@ -1,0 +1,133 @@
+== objects 12:40
+0056e674 size 66 EQUAL ?GetHeroTrainableAbilityType@CTCInventoryExperience@@QAE?AW4EHeroAbility@@J@Z 
+006baa40 size 12 EQUAL ??0?$CPersistTraits@VCFaction@@@@QAE@XZ 
+00ae6c70 size 219 EQUAL ?_M_insert_overflow@?$vector@VCParticleConstraintDebugLine@@V?$allocator@VCParticleConstraintDebugLine@@@std@@ 
+0068b2e0 size 1168 EQUAL ?ProcessInput@CInputProcessInventoryExperienceScreen@@UAEXABVCInputEvent@@AAVCProcessedInput@@@Z 
+0068b7c0 size 1111 EQUAL ?ProcessInput@CInputProcessInventoryTradeScreen@@UAEXABVCInputEvent@@AAVCProcessedInput@@@Z 
+00691130 size 755 EQUAL ?ProcessInput@CInputProcessQuestCompletionUI@@UAEXABVCInputEvent@@AAVCProcessedInput@@@Z 
+== fill 12:46
+in advance, written 76 of 76 derived; same state at HEAD:
+91 rows 23 headers 105 pairs 60 own names
+open:
+('00ae6c70', '00ae4ea0', '??$__uninitialized_copy@PAVCParticleConstraintDebugLine@@PAV1@@std@@YIPAVCParticleConstraintDebugLine@@PAV1@00ABU__false_type@0@@Z', '??$__uninitialized_copy@PAVCUnprovenReco
+('00ae6c70', '00ae4ee0', '??$__uninitialized_fill_n@PAVCParticleConstraintDebugLine@@IV1@@std@@YIPAVCParticleConstraintDebugLine@@PAV1@IABV1@ABU__false_type@0@@Z', '?UninitFillN_00ae4ee0@@YIPAUSElemen
+== tests 12:46
+91
+TOTAL 767 caught 750
+00581d4e NOT CAUGHT at +e sar edx, 2, constant
+0059330e NOT CAUGHT at +1 push 0x10, constant
+0059332f NOT CAUGHT at +0 push 0x10, constant
+005bc58b same bytes in 189 places, only the own one, first in .text, is changed
+005bc58b no offset (esp left out), constant, condition or store: int3, and what else there is: ['int3 in place of the first byte']
+005bccf1 NOT CAUGHT at +8 push 0x2c, constant
+005bf24a NOT CAUGHT at +19 mov dword ptr [ebp - 8], ebx, taken out
+005cc862 NOT CAUGHT at +74 test ah, 1, number
+005cc862 NOT CAUGHT at +99 test ah, 1, number
+005cc862 NOT CAUGHT at +be test ah, 1, number
+00616870 same bytes in 87 places, only the own one, first in .text, is changed
+00616870 no offset (esp left out), constant, condition or store: int3, and what else there is: ['jmp, goes to a bare ret', 'int3 in place of the first byte']
+006409a0 no offset (esp left out), constant, condition or store: int3, and what else there is: ['call, goes to a bare ret', 'int3 in place of the first byte']
+00643eb1 same bytes in 189 places, only the own one, first in .text, is changed
+00643eb1 no offset (esp left out), constant, condition or store: int3, and what else there is: ['int3 in place of the first byte']
+00669390 NOT CAUGHT at +2a mov dword ptr [esi + 4], 0, taken out
+00669390 NOT CAUGHT at +31 mov dword ptr [esi + 4], 0, taken out
+00689370 no offset (esp left out), constant, condition or store: int3, and what else there is: ['fld dword ptr [esp + 4], displacement', 'call, goes to a bare ret', 'int3 in place of the first byte']
+0068b2e0 NOT CAUGHT at +1ea mov byte ptr [esp + 0x18], 0xff, taken out
+0068b7c0 NOT CAUGHT at +1a7 mov byte ptr [esp + 0x18], 0xff, taken out
+006a73f0 no offset (esp left out), constant, condition or store: int3, and what else there is: ['mov ecx, dword ptr [esp + 4], displacement', 'call, goes to a bare ret', 'ret 4, number', 'int3 in place of the first byte']
+006b6180 NOT CAUGHT at +b mov dword ptr [esp + 0x10], esi, taken out
+006baa40 no offset (esp left out), constant, condition or store: int3, and what else there is: ['call, goes to a bare ret', 'int3 in place of the first byte']
+006c91e0 NOT CAUGHT at +4 push 0x24, constant
+006d3a30 NOT CAUGHT at +33 mov dword ptr [esp + 0x1c], edi, taken out
+006dd740 same bytes in 3 places, only the own one, first in .text, is changed
+006dd740 no offset (esp left out), constant, condition or store: int3, and what else there is: ['ret 4, number', 'int3 in place of the first byte']
+006e5690 NOT CAUGHT at +c sar eax, 3, constant
+007283f0 same bytes in 88 places, only the own one, first in .text, is changed
+007283f0 no offset (esp left out), constant, condition or store: int3, and what else there is: ['jmp, goes to a bare ret', 'int3 in place of the first byte']
+0072a840 same bytes in 190 places, only the own one, first in .text, is changed
+0072a840 no offset (esp left out), constant, condition or store: int3, and what else there is: ['int3 in place of the first byte']
+007cc4d0 NOT CAUGHT at +146 mov dword ptr [esp + 0x24], eax, taken out
+== copiesonly 12:54
+     20 NAME_ONLY	pass
+     71 TEST_NEEDED	pass
+RETAIL rows 91 {'EQUAL': 91}
+== small checks 12:54
+-- twicebody.py ../in/C_NTEXT_2 ../tree
+templates in two or more rows 0
+-- volat.py ../in/C_NTEXT_2 ../tree
+files with new volatile: src 0 tests 0
+-- namepairs.py ../in/C_NTEXT_2 ../tree
+other_at_HEAD	00ae4ea0	new	??$__uninitialized_copy@PAVCParticleConstraintDebugLine@@PAV1@@std@@YIPAVCParticleConstraintDebugLine@@PAV1@00ABU__false_type@0@@Z	home	??$__uninitialized_copy@PAVCUnprovenRecord12_00ae4ea0@@PAV1@@std@@YIPAVCUnprovenRecord12_00ae4ea0
+pairs 1 fitted at HEAD 0
+-- localdefs.py src
+0056e674	STrainableEntry	-	no header:	-
+00738f90	CIsCombatAnimAppropriateFollowingCombo	12	no header:	-
+00ae6c70	CParticleConstraintDebugLine	12	no header:	-
+files 91, local definitions {'no header': 3}
+== pdbraw 12:54
+     24 DESCRIPTIVE	none
+     60 own	Ego_r+FableWin+Ego_d
+      6 own	FableWin+Ego_d
+      1 own	none
+== chkall 12:54
+== gained
+rows 91 gained copies 0
+== access
+ACCESS names 704 wrong 0
+== access_def
+objects 91 of 91 missing none | names with another letter 0
+== pdbname
+nt2 00691130.cpp no Leaf or Name
+nt2 0069c380.cpp no Leaf or Name
+nt2 006a73f0.cpp no Leaf or Name
+nt2 006aeb60.cpp no Leaf or Name
+nt2 006b1580.cpp no Leaf or Name
+nt2 006b15c0.cpp no Leaf or Name
+nt2 006b5fb0.cpp no Leaf or Name
+nt2 006b6180 claims [] exact ['Ego_d', 'FableWin'] other access [] ??4CThemeChannel@CIDrawEnvironmentParams@@QAEAAU01@ABU01@@Z | the PDB constructor and destructor stand in CIDrawEnvironmentParams (??0CThemeChannel@CIDrawEnvironmentParams@@QAE@XZ).
+nt2 006baa40 claims ['FableWin'] exact ['Ego_d', 'FableWin'] other access [] ??0?$CPersistTraits@VCFaction@@@@QAE@XZ | FableWin.pdb has the function at 0x02446F00 (faction_manager.obj); its debug body calls CFaction::CFaction and nothing else. Nothing in
+nt2 006c91e0.cpp no Leaf or Name
+nt2 006d3a30.cpp no Leaf or Name
+nt2 006d5af0 claims ['Ego_r', 'FableWin'] exact [] other access [] ?IsFacingCorrectDirectionForMovementToPos@?A0xf643d1dd@@YI_NABVCThingAICreature@@ABVCBrainOutput@@ABVCTCLook@@ | Ego_r.pdb and FableWin.pdb, a function of the file (unnamed namespace).
+nt2 006dd740.cpp no Leaf or Name
+nt2 006e5690.cpp no Leaf or Name
+nt2 006eb9f0.cpp no Leaf or Name
+nt2 006eda80.cpp no Leaf or Name
+nt2 006f2200.cpp no Leaf or Name
+nt2 00708540.cpp no Leaf or Name
+nt2 0070d030.cpp no Leaf or Name
+nt2 0071fdf0.cpp no Leaf or Name
+nt2 00720c00.cpp no Leaf or Name
+nt2 00721740.cpp no Leaf or Name
+nt2 007283f0.cpp no Leaf or Name
+nt2 0072a840.cpp no Leaf or Name
+nt2 0072dd10 claims [] exact ['Ego_d', 'Ego_r', 'FableWin'] other access [] ?OnItemSelected@CTCInventoryMagic@@UAEXJAA_N@Z | slot 33 of CTCInventoryMagic's vftable 0x012668EC (word 0x01266970, its only reference); slot 33 is OnItemSelected in the landed invent
+nt2 00738f90.cpp no Leaf or Name
+nt2 0073d250.cpp no Leaf or Name
+nt2 00747660.cpp no Leaf or Name
+nt2 0077d190.cpp no Leaf or Name
+nt2 0079d2d0.cpp no Leaf or Name
+nt2 007cc4d0.cpp no Leaf or Name
+nt2 007e62d0.cpp no Leaf or Name
+nt2 007f8e20.cpp no Leaf or Name
+nt2 00845850.cpp no Leaf or Name
+nt2 00857b70.cpp no Leaf or Name
+nt2 00895a10.cpp no Leaf or Name
+nt2 0089b330.cpp no Leaf or Name
+nt2 008ba970.cpp no Leaf or Name
+nt2 008ed830.cpp no Leaf or Name
+nt2 00ae6c70.cpp no Leaf or Name
+CHKALLDONE
+== 6b 13:03
+clash rc 0
+6B VERDICT C_NTEXT_2 PASS rc 0, 0 clashes, 0 lines
+== vt6 13:11
+VT6 C_NTEXT_2 PASS, 1 rows with tables
+== selection 13:14
+C_NTEXT_2 rc 0 | SELECTION_CHANGE summary: 66 rows measured, 57 unchanged, 9 changed, 25 not measured | file faults: 3
+== readers of EGameEventType.h 13:14
+10 files 6 rows more ['00688360', '0068ef50', '0068f470', '006a40d0', '00890c80', '00890d80']
+6
+rows checked 6 -> differing lines in SCRATCH/lanes/CD2/nt2/out/eq3.tsv
+rows that differ: 
+R9DONE 13:14

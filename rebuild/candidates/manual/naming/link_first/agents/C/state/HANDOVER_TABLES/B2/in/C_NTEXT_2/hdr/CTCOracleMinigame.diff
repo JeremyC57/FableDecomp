@@ -1,0 +1,75 @@
+--- a/rebuild/include/engine/CTCOracleMinigame.h
++++ b/rebuild/include/engine/CTCOracleMinigame.h
+@@ -23,6 +23,12 @@
+ #include "stlport/fable_containers.h"
+ class CThing;
+ #include "engine/EOracleMinigameInput.h"
++#ifdef FABLE_RETAIL_CTCORACLEMINIGAME_STAGES
++// Opt-in (row 0x007E62D0): the enumerators of Stage and PostWaitStage, names and values in all three PDBs. No layout change.
++enum EOracleMinigameState {
++    ORACLE_STAGE_NONE = 0, ORACLE_STAGE_INSTRUCTIONS = 1, ORACLE_STAGE_WAIT = 2, ORACLE_STAGE_WATCH = 3, ORACLE_STAGE_COPY = 4, ORACLE_STAGE_FINISH = 5
++};
++#endif
+ class CTCOracleMinigame : public CTCBase {
+ public:
+     virtual void FrameUpdate();                                          // slot 9 0x007E6750 ?FrameUpdate@CTCOracleMinigame@@UAEXXZ
+@@ -55,11 +61,11 @@
+     CThing*          SpeechMarker;                           // +0xe4
+     const COracleMinigameDef* PDef;                          // +0xe8 CDefPointer<const COracleMinigameDef>::Object
+ };
+-FABLE_STATIC_ASSERT(sizeof(CTCOracleMinigame) == 0xec);
+-FABLE_STATIC_ASSERT(offsetof(CTCOracleMinigame, CurrentText) == 0xc);
+-FABLE_STATIC_ASSERT(offsetof(CTCOracleMinigame, Success) == 0xa8);
+-FABLE_STATIC_ASSERT(offsetof(CTCOracleMinigame, InputsPending) == 0xe0);
+-FABLE_STATIC_ASSERT(offsetof(CTCOracleMinigame, PDef) == 0xe8);
++FABLE_STATIC_ASSERT_AT(58, sizeof(CTCOracleMinigame) == 0xec);
++FABLE_STATIC_ASSERT_AT(59, offsetof(CTCOracleMinigame, CurrentText) == 0xc);
++FABLE_STATIC_ASSERT_AT(60, offsetof(CTCOracleMinigame, Success) == 0xa8);
++FABLE_STATIC_ASSERT_AT(61, offsetof(CTCOracleMinigame, InputsPending) == 0xe0);
++FABLE_STATIC_ASSERT_AT(62, offsetof(CTCOracleMinigame, PDef) == 0xe8);
+ #else
+ #ifdef FABLE_RETAIL_CTCORACLEMINIGAME
+ #include "fable_string.h"
+@@ -100,24 +106,24 @@
+ };
+ #pragma pack(pop)
+ 
+-FABLE_STATIC_ASSERT(sizeof(CTCOracleMinigame) == 0xec);
+-FABLE_STATIC_ASSERT(offsetof(CTCOracleMinigame, __vftable) == 0x0);
+-FABLE_STATIC_ASSERT(offsetof(CTCOracleMinigame, CurrentText) == 0xc);
+-FABLE_STATIC_ASSERT(offsetof(CTCOracleMinigame, Level) == 0x10);
+-FABLE_STATIC_ASSERT(offsetof(CTCOracleMinigame, Stage) == 0x14);
+-FABLE_STATIC_ASSERT(offsetof(CTCOracleMinigame, PostWaitStage) == 0x18);
+-FABLE_STATIC_ASSERT(offsetof(CTCOracleMinigame, WaitTime) == 0x1c);
+-FABLE_STATIC_ASSERT(offsetof(CTCOracleMinigame, TimeBetweenOutputs) == 0x20);
+-FABLE_STATIC_ASSERT(offsetof(CTCOracleMinigame, NumOutputsFired) == 0x24);
+-FABLE_STATIC_ASSERT(offsetof(CTCOracleMinigame, Output) == 0x28);
+-FABLE_STATIC_ASSERT(offsetof(CTCOracleMinigame, Success) == 0xa8);
+-FABLE_STATIC_ASSERT(offsetof(CTCOracleMinigame, NextOutputFrame) == 0xac);
+-FABLE_STATIC_ASSERT(offsetof(CTCOracleMinigame, Symbols) == 0xb0);
+-FABLE_STATIC_ASSERT(offsetof(CTCOracleMinigame, SymbolsFiring) == 0xc0);
+-FABLE_STATIC_ASSERT(offsetof(CTCOracleMinigame, FramesFired) == 0xd0);
+-FABLE_STATIC_ASSERT(offsetof(CTCOracleMinigame, InputsPending) == 0xe0);
+-FABLE_STATIC_ASSERT(offsetof(CTCOracleMinigame, SpeechMarker) == 0xe4);
+-FABLE_STATIC_ASSERT(offsetof(CTCOracleMinigame, PDef_Object) == 0xe8);
++FABLE_STATIC_ASSERT_AT(103, sizeof(CTCOracleMinigame) == 0xec);
++FABLE_STATIC_ASSERT_AT(104, offsetof(CTCOracleMinigame, __vftable) == 0x0);
++FABLE_STATIC_ASSERT_AT(105, offsetof(CTCOracleMinigame, CurrentText) == 0xc);
++FABLE_STATIC_ASSERT_AT(106, offsetof(CTCOracleMinigame, Level) == 0x10);
++FABLE_STATIC_ASSERT_AT(107, offsetof(CTCOracleMinigame, Stage) == 0x14);
++FABLE_STATIC_ASSERT_AT(108, offsetof(CTCOracleMinigame, PostWaitStage) == 0x18);
++FABLE_STATIC_ASSERT_AT(109, offsetof(CTCOracleMinigame, WaitTime) == 0x1c);
++FABLE_STATIC_ASSERT_AT(110, offsetof(CTCOracleMinigame, TimeBetweenOutputs) == 0x20);
++FABLE_STATIC_ASSERT_AT(111, offsetof(CTCOracleMinigame, NumOutputsFired) == 0x24);
++FABLE_STATIC_ASSERT_AT(112, offsetof(CTCOracleMinigame, Output) == 0x28);
++FABLE_STATIC_ASSERT_AT(113, offsetof(CTCOracleMinigame, Success) == 0xa8);
++FABLE_STATIC_ASSERT_AT(114, offsetof(CTCOracleMinigame, NextOutputFrame) == 0xac);
++FABLE_STATIC_ASSERT_AT(115, offsetof(CTCOracleMinigame, Symbols) == 0xb0);
++FABLE_STATIC_ASSERT_AT(116, offsetof(CTCOracleMinigame, SymbolsFiring) == 0xc0);
++FABLE_STATIC_ASSERT_AT(117, offsetof(CTCOracleMinigame, FramesFired) == 0xd0);
++FABLE_STATIC_ASSERT_AT(118, offsetof(CTCOracleMinigame, InputsPending) == 0xe0);
++FABLE_STATIC_ASSERT_AT(119, offsetof(CTCOracleMinigame, SpeechMarker) == 0xe4);
++FABLE_STATIC_ASSERT_AT(120, offsetof(CTCOracleMinigame, PDef_Object) == 0xe8);
+ 
+ #endif // FABLE_RETAIL_CTCORACLEMINIGAME_CLASS
+ 

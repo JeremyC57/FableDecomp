@@ -1,0 +1,39 @@
+address	field	old	new
+0059330e	Module	_global	std::list<std::pair<CCharString,CCharString>,std::allocator<std::pair<CCharString,CCharString>>>
+0059332f	Module	std::list	std::list<std::pair<NUISystem::CComponent *,NUISystem::CComponent *>,std::allocator<std::pair<NUISystem::CComponent *,NUISystem::CComponent *>>>
+005bba28	Module	CUnprovenRecord_005bbdcc	std::vector<std::pair<long,long>,std::allocator<std::pair<long,long>>>
+005bc277	Module	SRecord_005bc277	std::pair<NGraphicAppearance::CMeshInfo,CEngineTextureMorphSet>
+005bc58b	Module	_global	NInventory::CTCInventoryBase
+005bccf1	Module	CTCInventoryBase	NInventory::CTCInventoryBase
+005bcf61	Module	CCategory	NInventory::CCategory
+005bdac5	Module	CCategory	NInventory::CCategory
+005bdb68	Module	CTCInventoryBase	NInventory::CTCInventoryBase
+005bf24a	Module	CCategory	NInventory::CCategory
+005fa0c3	Module	_global	std
+005fa0d5	Module	_global	std
+005fa900	Module	_global	CTCInventoryMap
+00612980	Module	CUIMiniMapMarker	CTCInventoryMap::CUIMiniMapMarker
+00616870	Module	_gapscan	std::list<CThingBuilding const *,std::allocator<CThingBuilding const *>>
+00619b40	Module	std::_Rb_tree	std::_Rb_tree<long,std::pair<long const,CRegion>,std::_Select1st<std::pair<long const,CRegion>>,std::less<long>,std::allocator<std::pair<long const,CRegion>>>
+0062f6d0	Module	_Cons_val<std	std
+006409a0	Module	_unattributed	CCountedPointer<CTCLight::CLightInfo>
+00643eb1	Module	_global	NPlayerGui::CDrawAutoPickups
+00646d90	Module	CMultiStatBar	NPlayerGui::CMultiStatBar
+00646da7	Module	CMultiStatBar	NPlayerGui::CMultiStatBar
+00669390	Module	CViewport	CTCEmoteIcon
+00672210	Module	_global	std
+006b5fb0	Module	CThemeChannel	CIDrawEnvironmentParams::CThemeChannel
+006b6180	Module	CThemeChannel	CIDrawEnvironmentParams::CThemeChannel
+006baa40	Module	_unattributed	CPersistTraits<CFaction>
+006c91e0	Module	std::list	std::list<CWitnessesSearchingDeed,std::allocator<CWitnessesSearchingDeed>>
+006dd740	Module	_global	CTCTrophy
+00708540	Module	std::vector	std::vector<CTCHeroAttachableAppearanceModifiers::CModifierEntry,std::allocator<CTCHeroAttachableAppearanceModifiers::CModifierEntry>>
+00720c00	Module	_global	std
+0072a840	Module	_global	CTCSpecialAbilities
+00ae6c70	Module	std::vector	std::vector<CParticleConstraintDebugLine,std::allocator<CParticleConstraintDebugLine>>
+005fa0c3	CompilerFlags	-	/O2 /Oy /W3 /Gr
+005fa0d5	CompilerFlags	-	/O2 /Oy /W3 /Gr
+00672210	CompilerFlags	-	/O2 /Oy /W3 /Gr
+0071fdf0	CompilerFlags	-	/O2 /Oy /W3 /Gr
+00720c00	CompilerFlags	-	/O2 /Oy /W3 /Gr
+00ae6c70	CompilerFlags	-	/O2 /Oy /W3 /Gr
