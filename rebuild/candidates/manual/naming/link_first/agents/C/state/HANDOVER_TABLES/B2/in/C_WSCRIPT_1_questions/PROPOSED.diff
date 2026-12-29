@@ -1,0 +1,73 @@
+--- accepted/0093e870.cpp
++++ proposed/0093e870.cpp
+@@ -10,9 +10,7 @@
+ #define FABLE_RETAIL_BASE_OBJECT
+ #define FABLE_RETAIL_CVILLAGETASKTORCH
+ #include "engine/CVillageTaskTorch.h"
++#define FABLE_SIZE_DELETING_DTOR_ITEM CVillageTaskBase   // the deleting destructor 0x0065E3A3 is size mode in Fable.exe (28 bytes), this row speed mode
++#include "engine/CIntelligentPointer_SizeDeletingDtor.h"
+ 
+ template CIntelligentPointer<CVillageTaskBase>::CIntelligentPointer(CIntelligentPointer<CVillageTaskTorch>&);
+-
+-#ifdef _MSC_VER
+-#pragma optimize("s", on)   // mode at the end of the file = mode of the template copies: size
+-#endif
+--- accepted/0093edb0.cpp
++++ proposed/0093edb0.cpp
+@@ -10,9 +10,7 @@
+ #define FABLE_RETAIL_BASE_OBJECT
+ #define FABLE_RETAIL_CVILLAGETASKPATROL
+ #include "engine/CVillageTaskPatrol.h"
++#define FABLE_SIZE_DELETING_DTOR_ITEM CVillageTaskBase   // the deleting destructor 0x0065E3A3 is size mode in Fable.exe (28 bytes), this row speed mode
++#include "engine/CIntelligentPointer_SizeDeletingDtor.h"
+ 
+ template CIntelligentPointer<CVillageTaskBase>::CIntelligentPointer(CIntelligentPointer<CVillageTaskPatrol>&);
+-
+-#ifdef _MSC_VER
+-#pragma optimize("s", on)   // mode at the end of the file = mode of the template copies: size
+-#endif
+--- accepted/009407e0.cpp
++++ proposed/009407e0.cpp
+@@ -10,9 +10,7 @@
+ #define FABLE_RETAIL_BASE_OBJECT
+ #define FABLE_RETAIL_CVILLAGETASKHORN
+ #include "engine/CVillageTaskHorn.h"
++#define FABLE_SIZE_DELETING_DTOR_ITEM CVillageTaskBase   // the deleting destructor 0x0065E3A3 is size mode in Fable.exe (28 bytes), this row speed mode
++#include "engine/CIntelligentPointer_SizeDeletingDtor.h"
+ 
+ template CIntelligentPointer<CVillageTaskBase>::CIntelligentPointer(CIntelligentPointer<CVillageTaskHorn>&);
+-
+-#ifdef _MSC_VER
+-#pragma optimize("s", on)   // mode at the end of the file = mode of the template copies: size
+-#endif
+--- accepted/00943aa0.cpp
++++ proposed/00943aa0.cpp
+@@ -10,9 +10,7 @@
+ #define FABLE_RETAIL_BASE_OBJECT
+ #define FABLE_RETAIL_CVILLAGETASKCARRYCRATE
+ #include "engine/CVillageTaskCarryCrate.h"
++#define FABLE_SIZE_DELETING_DTOR_ITEM CVillageTaskBase   // the deleting destructor 0x0065E3A3 is size mode in Fable.exe (28 bytes), this row speed mode
++#include "engine/CIntelligentPointer_SizeDeletingDtor.h"
+ 
+ template CIntelligentPointer<CVillageTaskBase>::CIntelligentPointer(CIntelligentPointer<CVillageTaskCarryCrate>&);
+-
+-#ifdef _MSC_VER
+-#pragma optimize("s", on)   // mode at the end of the file = mode of the template copies: size
+-#endif
+--- accepted/004e1d20.cpp
++++ proposed/004e1d20.cpp
+@@ -1,5 +1,4 @@
+ // std::__pop_heap(pair<CCharString,CTCBase::CRegisteredTCInfo>* first, .. last, .. result, pair<CCharString,CTCBase::CRegisteredTCInfo> value, CKeyPairCompareLess<CCharString,CTCBase::CRegisteredTCInfo> comp, int*) -- STLport 4.6 _heap.c pop_heap core of the registered-TC table sort: `*result = *first`, then __adjust_heap(first, 0, last - first, value, comp)
+-// Flags: /Gr
+ // Leaf: ??$__pop_heap@PAU?$pair@VCCharString@@VCRegisteredTCInfo@CTCBase@@@std@@U12@V?$CKeyPairCompareLess@VCCharString@@VCRegisteredTCInfo@CTCBase@@@@H@std@@YIXPAU?$pair@VCCharString@@VCRegisteredTCInfo@CTCBase@@@0@00U10@V?$CKeyPairCompareLess@VCCharString@@VCRegisteredTCInfo@CTCBase@@@@PAH@Z
+ // Retail: Fable.exe @ 0x004E1D20, 72 bytes (`ret 1Ch`: result, the 16-byte value, the comparator and
+ //         the distance pointer on the stack; first/last in ecx/edx -- the SGI algorithm TUs are /Gr).
+@@ -19,7 +18,7 @@
+ // NF82 (q10998): moved off the row-local CCharString / CRegisteredTCInfo / SRegisteredTCPair / CKeyPairCompareLess models onto the
+ //   shared headers, as NF80's 0x004DFDBB (same instantiation): stlport/fable_containers.h (FABLE_RETAIL_STLP_HEAP: the STLport 4.6
+ //   _heap.c __pop_heap body, __adjust_heap declared only), engine/CTCBase.h (CTCBase::CRegisteredTCInfo), engine/CVectorMap.h
+-//   (CKeyPairCompareLess) and fable_string.h; `// Flags: /Gr` (the old row spelled __fastcall by hand). The __adjust_heap call now
++//   (CKeyPairCompareLess) and fable_string.h, which write __fastcall out: the object is the same with /Gr and without it. The __adjust_heap call now
+ //   binds the template instance 0x004DFDBB emits (was ?__adjust_heap@@YIXPAUSRegisteredTCPair@@JJU1@UCKeyPairCompareLess@@@Z).
+ #pragma optimize("s", on)
+ #define FABLE_RETAIL_CTCBASE

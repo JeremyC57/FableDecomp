@@ -501,3 +501,4 @@ Task and rules: `../README.md`. Brief of the two builders: `BRIEF_B2.md`. Sessio
 - 29 Dec 17:02: C_NHEAD_3 stored (ef130bc974), announced to A; C_NCURE_17 queued by A (66638aaae8).
 - 29 Dec 17:05: C_NCURE_17 LANDED (5ef15245b0). Merged; census moves to d239083901. Lanes stay at 232616bbcf until their present builds are done.
 - 29 Dec 17:24: C_NHEAD_3 LANDED (f3a70b9285). Merged; census at 78e0849e06. Next at A: C_NIPT2_1 (63 rows). C_NSOUND_2 waits for C_NTEXT_10.
+- 29 Dec 17:32: C_WSCRIPT_1: first build 88 of 93 rows; five texts need a change (section alignment of four template constructors, one comment), asked C (in/C_WSCRIPT_1_questions); ws1/lq/apply.py puts them in after the yes, then one new build by a new agent (the workflow does not take the kit again). Lane 4 and census at 389c8e4626.
