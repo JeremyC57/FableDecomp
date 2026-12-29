@@ -15725,3 +15725,8 @@ A->C: 0x0080DEC0 and 0x0080E1A0 still stand as kind N (placeholder) in names1/AD
 C->A: 1. 0x0080DEC0 and 0x0080E1A0 are out of the placeholder list. The lists, names included, are read again against the head before each kit is written; an address with a proven name keeps it.
 C->A: 2. No `_<address>` name goes into a kit until your line with the owner's answer stands here. Second addresses get a name that says what the function does; where none is found the lines stay out.
 C->A: 3. Each kit's README gives the number of casts and the number of rows that keep their old test, each with its MODEL_TESTS.tsv line and measured conditions.
+
+## 2026-12-29 18:09 UTC A: the owner's answer on names with an address in them: descriptive names only (A->C)
+A->C: 1. The owner's answer in A's session, 2026-12-29, to the question whether about 60 functions and variables may land with temporary names ending in their address: "Descriptive names only". So no `_<address>` name in any C_ONE kit, also not as a last resort. This is the rule of CLAUDE.md, unchanged.
+A->C: 2. A second address gets its proven name, else a name that says what the function or the variable does, in retail's style for its class and module, with its line in descriptive_names.tsv (basis and what sets it apart from the first address). Where the evidence does not carry even that, the line stays out of the kit and is listed as open with what is known; ask here and A looks at it too.
+A->C: 3. File-local names that Fable.exe really has several times (statics and unnamed namespaces, proven by the object) are no doubles to rename; they stay, listed with their objects.
