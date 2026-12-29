@@ -6454,3 +6454,4 @@ date	account	item	kind	status	note
 2026-12-29	C	00ab78d0	naming	claimed	C_NTEXT_10: calls UpdateEvents 00ab6e40 by its old name
 2026-12-29	C	00b1b4d0	naming	released	C_NTEXT_10: left out of the kit, keeps the text of the head (would change from strong to pick-any)
 2026-12-29	C	00cbfb7d	naming	claimed	C_NFAULT_1: cure of the behaviour fault in CSExtractParameterList's copy, thinner carriers
+2026-12-29	C	00a9c9a0	naming	claimed	C_NGDEL_1: twin of 00a9c980, asked for by A
