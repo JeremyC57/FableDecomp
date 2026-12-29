@@ -1,0 +1,1 @@
+HOME_CHANGE 004dcd2b NODUPLICATES -> ANY, as measured (destructor of CTCKrakenTentacle, compiler-generated in the type records of Ego_r.pdb and FableWin.pdb (R1), written with the class table by the unit of its constructor 0x004DB2E7 (home_change.py MAY list))

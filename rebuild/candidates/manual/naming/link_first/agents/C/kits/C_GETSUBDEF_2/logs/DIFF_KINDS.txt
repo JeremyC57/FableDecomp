@@ -1,0 +1,97 @@
+# C_GETSUBDEF_2: every changed line against 6abb1be221: 8 source files, 122 lines. X is the class the row declares.
+# lines	files	pattern
+8	8	+ #define FABLE_RETAIL_CDEFPOINTER_SETDYNAMICCAST_REREAD
+5	5	+ #define FABLE_RETAIL_CDEFINITIONMANAGER_GETDEF_NAME_ORIGINAL_PASS26
+5	5	- (empty line)
+5	3	- }
+4	3	- };
+3	3	- {
+2	2	+ #define FABLE_RETAIL_CDEFINITIONMANAGER_GETDEF_NAME_BODY
+2	2	+ #define FABLE_RETAIL_CONTROL_SCHEME_PASS32 // ...
+2	2	+ #include "engine/CControlsDef.h"
+2	1	+ (empty line)
+2	2	- public:
+1	1	+ #define FABLE_RETAIL_CDEFINITIONMANAGER_GETDEF_INDEX_INLINE
+1	1	+ #define FABLE_RETAIL_CDRAWABILITYBUTTONS_WEAPONABILITIES_PASS27 // ...
+1	1	+ #include "engine/CMeleeCombatAbilityDef.h"
+1	1	+ #include "engine/CMeleeCombatKnockdownEffects.h"
+1	1	- #define FABLE_RETAIL_CWIDESTRING_FORCEINLINE_DATA_TEXT_EQ
+
+# lines that fit no pattern, in full: 77
+004085f0	- // Layout: engine/CUserProfileManager.h PASSIVEINPUTS + RESETASSIGNEDINPUTS (AssignedInputsAggressive +0x60); CControlsDef restated
+004085f0	- //   on the retail def chain (engine/_quarantine only): Controls +0x3c (Ego_r +0x40 - 4).
+004085f0	+ // Layout: engine/CUserProfileManager.h PASSIVEINPUTS + RESETASSIGNEDINPUTS (AssignedInputsAggressive +0x60); engine/CControlsDef.h:
+004085f0	+ //   Controls +0x3c (Ego_r +0x40 - 4).
+004085f0	- class CControlsDef : public CParentDefClassBase {                    // retail layout (Ego_r - 4)
+004085f0	-     std::vector<CActionInputControl> Controls;                       // +0x3c
+00408820	- //   CControlsDef restated on the retail def chain as in the landed twin: Controls +0x3c (Ego_r +0x40 - 4).
+00408820	+ //   engine/CControlsDef.h: Controls +0x3c (Ego_r +0x40 - 4).
+00408820	- class CControlsDef : public CParentDefClassBase {                    // retail layout (Ego_r - 4), as the landed twin 0x004085F0
+00408820	-     std::vector<CActionInputControl> Controls;                       // +0x3c
+00417a58	+ // Inline-budget: FABLE_RETAIL_CWIDESTRING_FORCEINLINE_EQ (a switch of fable_string.h) -- Fable.exe has the comparison of wide strings expanded here; without the switch this function has 1,972 bytes for 2,097.
+00417a58	+ // GetDef<CSoundDef> 0x004196B2 is the shared body of engine/CDefinitionManager.h; its copy here takes the size mode with a frame pointer that this file sets above.
+00417a58	- // Native004196b2 takes a temporary def handle and copies its typed pointer into the output.
+00417a58	- template<> bool CDefinitionManager::GetDef<CSoundDef>(const CCharString& name,CDefPointer<const CSoundDef>* output) const
+00417a58	-     CDefPointer<const CDefClassBase> definition=GetPDefFromInstantiationName(name);
+00417a58	-     if(definition.IsNull())return false;
+00417a58	-     output->SetDynamicCast(definition);
+00417a58	-     return true;
+0051fd80	- //   load the this-based operands in a different order), and the landed GetDef<CThingBaseDef> body sits in the TU under
+0051fd80	- //   auto_inline(off) (declared only, the frame is 20 bytes smaller and the strings move).
+0051fd80	+ //   load the this-based operands in a different order), and the body of GetDef<CThingBaseDef> is in sight, the shared
+0051fd80	+ //   one of engine/CDefinitionManager.h (declared only, the frame is 20 bytes smaller and the strings move).
+0051fd80	- // The landed out-of-line GetDef<CThingBaseDef> (0x00528760) body, visible to the TU as in retail's thing_manager TU and kept out
+0051fd80	- // of line (GOTCHAS: same-TU callee bodies under auto_inline(off)).
+0051fd80	- #pragma auto_inline(off)
+0051fd80	- template<class T> bool CDefinitionManager::GetDef(const CCharString& name,CDefPointer<const T>* out) const
+0051fd80	-     CDefPointer<const CDefClassBase> def=GetPDefFromInstantiationName(name);
+0051fd80	-     if(!def.IsNull()) {
+0051fd80	-         out->SetDynamicCast(def);
+0051fd80	-         return true;
+0051fd80	-     return false;
+0051fd80	- #pragma auto_inline(on)
+0064bfba	+ //   FABLE_RETAIL_CVECTORMAP_FORCEINLINE_FIND, measured alone: without it this function has 2,060 bytes for 2,223.
+0064bfba	- #ifdef _MSC_VER
+0064bfba	- #pragma auto_inline(off)
+0064bfba	- #endif
+0064bfba	- template <> bool CDefClassBase::GetSubDef<CDoorDef>(CDefPointer<const CDoorDef>* out) const
+0064bfba	+ // CDefClassBase::GetSubDef<CDoorDef> 0x00655D28, the text of engine/CDefClassBase_GetSubDef.h; that header cannot be used here, engine/CDoorDef.h has no StatGetTypeName.
+0064bfba	+ template <> inline bool CDefClassBase::GetSubDef<CDoorDef>(CDefPointer<const CDoorDef>* out) const
+0064bfba	- #ifdef _MSC_VER
+0064bfba	- #pragma auto_inline(on)
+0064bfba	- #endif
+00859ef0	- class CTCCreatureHitNotification : public CTCBase {                   // no engine header (header debt); Ego_r.pdb names
+00859ef0	+ class CTCCreatureHitNotification : public CTCBase {                   // local: engine/CTCCreatureHitNotification.h does not declare StatGetInterfaceType, which GetTC needs; Ego_r.pdb names
+00859ef0	- class CMeleeCombatKnockdownEffects : public CParentDefClassBase { public:   // RTTI : CParentDefClassBase; Ego_r.pdb members (retail offsets)
+00859ef0	-     long BlendInFrames;                                     // +0x3c
+00859ef0	-     long BlendOutFrames;                                    // +0x40
+00859ef0	-     long AttackerLightingChannel;                           // +0x44
+00859ef0	-     long TargetLightingChannel;                             // +0x48
+00859ef0	-     long EnvironmentTheme;                                  // +0x4c
+00859ef0	-     bool CameraFOVChange;                                   // +0x50
+00859ef0	-     bool CameraPan;                                         // +0x51
+00859ef0	-     float AttackerAndTargetSpeedMultiplier;                 // +0x54
+00859ef0	-     bool PauseEntities;                                     // +0x58
+00859ef0	-     bool NonAttackingEntities;                              // +0x59
+00859ef0	-     bool AttackerInvulnerable;                              // +0x5a
+00859ef0	- class CMeleeCombatAbilityDef : public CParentDefClassBase { public:   // RTTI : CParentDefClassBase
+00859ef0	-     unsigned char _pad3c[0x60 - 0x3c];                      // FlourishAnimName .. ValidWeaponClasses, Decapitate
+00859ef0	-     long KnockDownEffects;                                  // +0x60
+00b26360	- //   argument passes the ctor's eax and pushes the def pointer before the ctor (DIFFER 5151v5174). The inline GetDef(name, index, def)
+00b26360	- //   body is in this TU, as in the landed 0x004084B0 and chunk 727's 0x00B625E0. Components are created in retail order through the
+00b26360	+ //   argument passes the ctor's eax and pushes the def pointer before the ctor (DIFFER 5151v5174). GetDef(name, index, def) is
+00b26360	+ //   the inline body of engine/CDefinitionManager.h, as in the landed 0x00B625E0. Components are created in retail order through the
+00b26360	- template <class T> bool CDefinitionManager::GetDef(const CCharString& name, long index, CDefPointer<const T>* def) const
+00b26360	-     if (index <= 0)
+00b26360	-         return false;
+00b26360	-     CDefPointer<const CDefClassBase> base = GetPDefFromClassIndex(name, index);
+00b26360	-     if (!base.IsNull()) {
+00b26360	-         *def = reinterpret_cast<const CDefPointer<const T>&>(base);   // SetDynamicCast<const CDefClassBase> (release: the plain copy)
+00b26360	-         return true;
+00b26360	-     return false;
+00b26360	+ // VC7.1 compiles the template copies of a file in the mode that holds at its end. The function above has the command line's mode; the homes of the copies of GetDef<CEngineDef>
+00b26360	+ // 0x00430096 and GetDef<CEnvironmentDef> 0x00451354 are size-mode code with a frame pointer.
+00b26360	+ #ifdef _MSC_VER
+00b26360	+ #pragma optimize("y", off)
+00b26360	+ #pragma optimize("s", on)
+00b26360	+ #endif

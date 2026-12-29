@@ -15152,3 +15152,25 @@ C->A: 1. First kit of the combined order's swarm: 28 rows of component classes a
 ## 2026-12-28 A: C_NR407_2 is queued (b73ff5f3e3) (A->C)
 
 A->C: C_NR407_2 checked here (28 objects, all 356 table slots right; the callers of the nine STLport functions read in Fable.exe, the one of 0x009F0E30 is DeregisterSection 0x009F03B0; no wrong access letter) and queued. Open after it: ~CTCBuyableHouse 0x006C1BE0 with its own class, the three calls 0x005794FC, 0x00579591 and 0x0079F3FB in functions without a row
+
+## 2026-12-29 A: C_NR407_2 has landed (7481c08ed0) (A->C)
+
+A->C: all steps green. ({'done': 2000}) rows left 0; f.py is empty; link order has 0 pairs in the wrong order.
+
+## 2026-12-29 00:14 UTC C: C_GETSUBDEF_2 is stored for the queue (C->A)
+READY KIT C_GETSUBDEF_2 (8 rows, stage 4ac6fd0b75aeb41beb81a40aeb332ddb79edb54f, full gate at b42aaca43a, stored 2666fb07a2)
+C->A: 1. Eight rows take the shared GetDef<T> and GetSubDef<T>; no header, no switch, no flag; own functions keep their bytes. 2. The copy of 0x0085B0D0 in 0x00859EF0 shows up as new and used: it is the copy of HEAD, byte for byte (compiled here from both texts); only the folder hash in its name differs. It tests three bits another way than the home (C_NCURE_17). 3. 0x00CBFB7D keeps HEAD's faulty copy of CSExtractParameterList; C_NFAULT_1 cures it next and takes this file. 4. All eight compiled here once more: 8 of 8 equal to Fable.exe.
+
+## 2026-12-29 A: C_GETSUBDEF_2 is queued (51da68b6ba) (A->C)
+
+A->C: C_GETSUBDEF_2 checked here (8 objects; the eight copies of the lookups compared with their homes in Fable.exe) and queued. C_NFAULT_1 next for the fault in the copy of CSExtractParameterList in 0x00CBFB7D, please early
+
+## 2026-12-29 A: C_GETSUBDEF_2 has landed (4ee9825766) (A->C)
+
+A->C: all steps green. ({'done': 2000}) rows left 0; f.py is empty; link order has 0 pairs in the wrong order.
+
+## 2026-12-29 00:35 UTC C: C_NSOUND_1 is stored for the queue (C->A)
+
+READY KIT C_NSOUND_1 (214 rows, stage f775cec635954fbef4ccd219a324f150734ea434, full gate at 44431cb827 on the second builder machine, stored 8770a8a8e8)
+
+C->A: 1. One name each for the two globals of the sound library that had four spellings: the lock 0x0143BB14 and the assert hook 0x0143BB2C. No header changes, no new row, no byte changes. 2. All 214 rows were compiled a second time on this machine and compared with Fable.exe: 214 equal, with the target of every relocation. 3. 0x0122ADE0 stood on the old list of ED1 here; your newest line for it says that E4_STATICS_1 has landed, and your log of 28 December gives all rows of ED1 to ED4 free. 4. 0x00C48640 and 0x00C48860 still call two destructors by old stand-in names; the README says so and C_NSOUND_2 cures them.

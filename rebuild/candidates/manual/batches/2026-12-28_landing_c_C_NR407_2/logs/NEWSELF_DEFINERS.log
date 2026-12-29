@@ -1,0 +1,30 @@
+orphan check: 26 symbols to census (--symbols)
+orphan check: 37976 landed candidate objects
+orphan check: preprocessor cache 41727 hits, 0 preprocessed, 25 hits repeated in full, 0 differ
+orphan check: symbol cache 37976 hits (3751 of them thin rows read from their unit), 0 compiled ($S/orphan_cache)
+  ??$find@PAVCThing@@@?$_Rb_tree@PAVCThing@@PAV1@U?$_Identity@PAVCThing@@@std@@U?$less@PAVCThing@@@3@V?$allocator@PAVCThing@@@3@@std@@QBE?AU?$_Rb_tree_iterator@PAVCThing@@U?$_Const_traits@PAVCThing@@@std@@@1@ABQAVCThing@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??1CTCBuyableHouse@@UAE@XZ: 1 landed objects define or reference it, 1 not cleared
+  ??1CTCKrakenTentacle@@UAE@XZ: 1 landed objects define or reference it, 1 not cleared
+  ??_GCTCAnimationBase@@UAEPAXI@Z: 3 landed objects define or reference it, 3 not cleared
+  ??_GCTCBandit@@UAEPAXI@Z: 1 landed objects define or reference it, 1 not cleared
+  ??_GCTCBoastingArea@@UAEPAXI@Z: 1 landed objects define or reference it, 1 not cleared
+  ??_GCTCBuyableHouse@@UAEPAXI@Z: 1 landed objects define or reference it, 1 not cleared
+  ??_GCTCCameraPointDefinitionBase@@UAEPAXI@Z: 1 landed objects define or reference it, 1 not cleared
+  ??_GCTCDriverBase@@UAEPAXI@Z: 1 landed objects define or reference it, 1 not cleared
+  ??_GCTCGold@@UAEPAXI@Z: 1 landed objects define or reference it, 1 not cleared
+  ??_GCTCJackPillar@@UAEPAXI@Z: 1 landed objects define or reference it, 1 not cleared
+  ??_GCTCKrakenTentacle@@UAEPAXI@Z: 1 landed objects define or reference it, 1 not cleared
+  ??_GCTCTrespassable@@UAEPAXI@Z: 1 landed objects define or reference it, 1 not cleared
+  ?AllowReactionsOnHitFromAttacker@CTCPhysicalShieldSpell@@QAEXPAVCThing@@_N@Z: 10 landed objects define or reference it, 10 not cleared
+  ?BoastTaken@CTCBoastUI@@QAEXPBVCBoast@CQuestManager@@@Z: 1 landed objects define or reference it, 1 not cleared
+  ?GetAllowReactionsOnHit@CTCPhysicalShieldSpell@@QAE_NPAVCThing@@@Z: 1 landed objects define or reference it, 1 not cleared
+  ?GetCrowdGroup@CTCBoastingCrowdControl@@QBE_NAAVCThing@@PAPAVCTCCreatureGroupBoastingCrowd@@@Z: 2 landed objects define or reference it, 2 not cleared
+  ?OnKillCrowd@CTCBoastingCrowdControl@@QAEXAAVCThing@@@Z: 1 landed objects define or reference it, 1 not cleared
+  ?erase@?$_Rb_tree@PAVCComponent@NUISystem@@U?$pair@QAVCComponent@NUISystem@@PAVCList@2@@std@@U?$_Select1st@U?$pair@QAVCComponent@NUISystem@@PAVCList@2@@std@@@4@U?$less@PAVCComponent@NUISystem@@@4@V?$allocator@U?$pair@QAVCComponent@NUISystem@@PAVCList@2@@std@@@4@@std@@QAEXU?$_Rb_tree_iterator@U?$pair@QAVCComponent@NUISystem@@PAVCList@2@@std@@U?$_Nonconst_traits@U?$pair@QAVCComponent@NUISystem@@PAVCList@2@@std@@@2@@2@@Z: 2 landed objects define or reference it, 2 not cleared
+  ?erase@?$_Rb_tree@PAVCComponent@NUISystem@@U?$pair@QAVCComponent@NUISystem@@U?$pair@JJ@std@@@std@@U?$_Select1st@U?$pair@QAVCComponent@NUISystem@@U?$pair@JJ@std@@@std@@@4@U?$less@PAVCComponent@NUISystem@@@4@V?$allocator@U?$pair@QAVCComponent@NUISystem@@U?$pair@JJ@std@@@std@@@4@@std@@QAEXU?$_Rb_tree_iterator@U?$pair@QAVCComponent@NUISystem@@U?$pair@JJ@std@@@std@@U?$_Nonconst_traits@U?$pair@QAVCComponent@NUISystem@@U?$pair@JJ@std@@@std@@@2@@2@@Z: 2 landed objects define or reference it, 2 not cleared
+  ?erase@?$_Rb_tree@PAXU?$pair@QAXM@std@@U?$_Select1st@U?$pair@QAXM@std@@@2@U?$less@PAX@2@V?$allocator@U?$pair@QAXM@std@@@2@@std@@QAEXU?$_Rb_tree_iterator@U?$pair@QAXM@std@@U?$_Nonconst_traits@U?$pair@QAXM@std@@@2@@2@@Z: 1 landed objects define or reference it, 1 not cleared
+  ?erase@?$_Rb_tree@W4EClothingSuitPart@@W41@U?$_Identity@W4EClothingSuitPart@@@std@@U?$less@W4EClothingSuitPart@@@3@V?$allocator@W4EClothingSuitPart@@@3@@std@@QAEXU?$_Rb_tree_iterator@W4EClothingSuitPart@@U?$_Nonconst_traits@W4EClothingSuitPart@@@std@@@2@@Z: 1 landed objects define or reference it, 1 not cleared
+  ?erase@?$_Rb_tree@W4EHeroAbility@@U?$pair@$$CBW4EHeroAbility@@PAVCComponent@NUISystem@@@std@@U?$_Select1st@U?$pair@$$CBW4EHeroAbility@@PAVCComponent@NUISystem@@@std@@@3@U?$less@W4EHeroAbility@@@3@V?$allocator@U?$pair@$$CBW4EHeroAbility@@PAVCComponent@NUISystem@@@std@@@3@@std@@QAEXU?$_Rb_tree_iterator@U?$pair@$$CBW4EHeroAbility@@PAVCComponent@NUISystem@@@std@@U?$_Nonconst_traits@U?$pair@$$CBW4EHeroAbility@@PAVCComponent@NUISystem@@@std@@@2@@2@@Z: 5 landed objects define or reference it, 5 not cleared
+  ?erase@?$_Rb_tree@W4EHeroTrainableStatType@@U?$pair@$$CBW4EHeroTrainableStatType@@PAVCComponent@NUISystem@@@std@@U?$_Select1st@U?$pair@$$CBW4EHeroTrainableStatType@@PAVCComponent@NUISystem@@@std@@@3@U?$less@W4EHeroTrainableStatType@@@3@V?$allocator@U?$pair@$$CBW4EHeroTrainableStatType@@PAVCComponent@NUISystem@@@std@@@3@@std@@QAEXU?$_Rb_tree_iterator@U?$pair@$$CBW4EHeroTrainableStatType@@PAVCComponent@NUISystem@@@std@@U?$_Nonconst_traits@U?$pair@$$CBW4EHeroTrainableStatType@@PAVCComponent@NUISystem@@@std@@@2@@2@@Z: 1 landed objects define or reference it, 1 not cleared
+  ?erase@?$_Rb_tree@W4EOpinionReactionType@@U?$pair@$$CBW4EOpinionReactionType@@_N@std@@U?$_Select1st@U?$pair@$$CBW4EOpinionReactionType@@_N@std@@@3@U?$less@W4EOpinionReactionType@@@3@V?$allocator@U?$pair@$$CBW4EOpinionReactionType@@_N@std@@@3@@std@@QAEXU?$_Rb_tree_iterator@U?$pair@$$CBW4EOpinionReactionType@@_N@std@@U?$_Nonconst_traits@U?$pair@$$CBW4EOpinionReactionType@@_N@std@@@2@@2@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?erase@?$map@VCCharString@@KU?$less@VCCharString@@@std@@V?$allocator@U?$pair@$$CBVCCharString@@K@std@@@3@@std@@QAEXU?$_Rb_tree_iterator@U?$pair@$$CBVCCharString@@K@std@@U?$_Nonconst_traits@U?$pair@$$CBVCCharString@@K@std@@@2@@2@@Z: 1 landed objects define or reference it, 1 not cleared

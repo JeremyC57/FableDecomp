@@ -1,0 +1,3 @@
+# leaf ?erase@?$_Rb_tree@W4EClothingSuitPart@@W41@U?$_Identity@W4EClothingSuitPart@@@std@@U?$less@W4EClothingSuitPart@@@3@V?$allocator@W4EClothingSuitPart@@@3@@std@@QAEXU?$_Rb_tree_iterator@W4EClothingSuitPart@@U?$_Nonconst_traits@W4EClothingSuitPart@@@std@@@2@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	20	-	n	n	?deallocate@?$allocator@U?$_Rb_tree_node@W4EClothingSuitPart@@@std@@@std@@QAEXPAU?$_Rb_tree_node@W4EClothingSuitPart@@@2@I@Z
+NOADDR	NOADDR	-	-	pickany	1	-	n	n	??$_Destroy@W4EClothingSuitPart@@@std@@YAXPAW4EClothingSuitPart@@@Z

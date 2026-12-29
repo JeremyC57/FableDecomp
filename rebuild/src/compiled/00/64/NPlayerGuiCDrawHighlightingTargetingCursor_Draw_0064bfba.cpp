@@ -1,5 +1,6 @@
 // NPlayerGui::CDrawHighlightingTargetingCursor::Draw -- update target glow and draw targeting borders.
 // Inline-budget: native expands both fade-colour copies; S50 expands native-called alive checks, scoped depth16 leaves both copies called.
+//   FABLE_RETAIL_CVECTORMAP_FORCEINLINE_FIND, measured alone: without it this function has 2,060 bytes for 2,223.
 // Original CRGBColour user copies and four-channel construction delegate to Initialise; existing accepted body flags only.
 // Original STLport mem_fun_ref_t empty base, typedef, member and formals restored.
 // Original both-PDB attribute0x3 (compgenx clear): retain the user copy constructor of CIntelligentPointer<CThing>.
@@ -31,6 +32,7 @@
 #define FABLE_RETAIL_CDEFSTRINGTABLE
 #define FABLE_RETAIL_CCLASS
 #define FABLE_RETAIL_CTCBASE
+#define FABLE_RETAIL_CDEFPOINTER_SETDYNAMICCAST_REREAD
 #define FABLE_RETAIL_DEF_CLASS_BASE
 #define FABLE_RETAIL_CTHING
 #define FABLE_RETAIL_CTHING_GETTC_ORIGINAL_CHAIN
@@ -157,16 +159,14 @@ namespace NGraphicAppearance { enum EAppearanceMeshEffectPriority { MESH_EFFECT_
 #pragma optimize("s", on)
 #endif
 
-#ifdef _MSC_VER
-#pragma auto_inline(off)
-#endif
 // Both original PDBs and donor020D91D2..020D921A; native00643CA1..00643CDA.
 C2DVector FABLE_FASTCALL NPlayerGui::GFAnchorToTopRight(const C2DVector& pos)
 {
     return C2DVector(GPDisplayManager->GetRenderTargetDimensions().X + pos.X - 640.0f, pos.Y);
 }
 
-template <> bool CDefClassBase::GetSubDef<CDoorDef>(CDefPointer<const CDoorDef>* out) const
+// CDefClassBase::GetSubDef<CDoorDef> 0x00655D28, the text of engine/CDefClassBase_GetSubDef.h; that header cannot be used here, engine/CDoorDef.h has no StatGetTypeName.
+template <> inline bool CDefClassBase::GetSubDef<CDoorDef>(CDefPointer<const CDoorDef>* out) const
 {
     const CSubDefInfo* info = GetPSubDefInfo("CDoorDef");
     if (info) {
@@ -176,10 +176,6 @@ template <> bool CDefClassBase::GetSubDef<CDoorDef>(CDefPointer<const CDoorDef>*
     }
     return false;
 }
-
-#ifdef _MSC_VER
-#pragma auto_inline(on)
-#endif
 
 void NPlayerGui::CDrawHighlightingTargetingCursor::Draw(const CEnginePrimitivePrepareInfo& info)
 {

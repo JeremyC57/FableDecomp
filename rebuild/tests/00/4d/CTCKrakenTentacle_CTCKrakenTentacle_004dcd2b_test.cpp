@@ -1,53 +1,85 @@
-// Test for 004dcd2b CTCKrakenTentacle::~CTCKrakenTentacle: members destroyed in reverse declaration order (def pointer released last), then CTCBase.
-#include <cstdio>
-#include <string.h>
-static char g_log[64]; static int g_n = 0;
-static void Log(char c) { g_log[g_n++] = c; g_log[g_n] = 0; }
-class CDefPointeeBase { public:
-    long RefCount; int Destroyed;
-    virtual ~CDefPointeeBase() {}
-    virtual void Destroy() { ++Destroyed; }
+// Behaviour test for 0x004DCD2B, linked with the row object: ~CTCKrakenTentacle destroys DummyName +0x48, PRippleEffect +0x20, PObstruction +0x18 and
+// PKraken +0x10, lets go of PTentacleDef +0x0C (slot 1 of the def when its count comes to 0) and runs ~CTCBase; it frees nothing.
+#include <stdio.h>
+#include <stdlib.h>
+#pragma comment(linker, "/alternatename:@RunRow@4=??1CTCKrakenTentacle@@UAE@XZ")
+extern "C" void __fastcall RunRow(void* self);
+// The object of the row also holds the constructor and the class table; what they name is tied to NotCalled, which must never run.
+extern "C" void __cdecl NotCalled() { printf("004dcd2b_TEST FAIL: a function that has no part in this one was called\n"); exit(3); }
+#pragma comment(linker, "/alternatename:??0CBaseIntelligentPointer@@QAE@XZ=_NotCalled")
+#pragma comment(linker, "/alternatename:?HandleMessage@CTCBase@@UAEXABVCMessageBase@NTCMessages@@@Z=_NotCalled")
+#pragma comment(linker, "/alternatename:?GlobalUpdate@CTCBase@@UAEX_N@Z=_NotCalled")
+#pragma comment(linker, "/alternatename:?IsCopyable@CTCBase@@UBE_NXZ=_NotCalled")
+#pragma comment(linker, "/alternatename:?IsDriver@CTCBase@@UBE_NXZ=_NotCalled")
+#pragma comment(linker, "/alternatename:?IsComponentSerialisable@CTCBase@@UBE_NXZ=_NotCalled")
+#pragma comment(linker, "/alternatename:?GetClassTypeName@CTCKrakenTentacle@@UBE?AVCCharString@@XZ=_NotCalled")
+#pragma comment(linker, "/alternatename:?GetInterfaceType@CTCKrakenTentacle@@UBE?AW4ETCInterfaceType@@XZ=_NotCalled")
+#pragma comment(linker, "/alternatename:?IsSerialisableForHeroState@CTCBase@@UBE_NXZ=_NotCalled")
+#pragma comment(linker, "/alternatename:?IsSerialiseCreatable@CTCBase@@UBE_NXZ=_NotCalled")
+#pragma comment(linker, "/alternatename:?IsFreeForDeletion@CTCBase@@UBE_NXZ=_NotCalled")
+#pragma comment(linker, "/alternatename:?Validate@CTCBase@@UBE_NAAVCCharString@@@Z=_NotCalled")
+#pragma comment(linker, "/alternatename:?OnSetInLimbo@CTCBase@@UAEX_N@Z=_NotCalled")
+#pragma comment(linker, "/alternatename:?OnLevelUnload@CTCBase@@UAEXXZ=_NotCalled")
+#pragma comment(linker, "/alternatename:?OnKill@CTCBase@@UAEXXZ=_NotCalled")
+#pragma comment(linker, "/alternatename:?OnDie@CTCKrakenTentacle@@UAEXXZ=_NotCalled")
+#pragma comment(linker, "/alternatename:?Copy@CTCBase@@UAEXABV1@@Z=_NotCalled")
+#pragma comment(linker, "/alternatename:?DrawPreparePrimitivesForRendering@CTCBase@@UAEXABVCEnginePrimitivePrepareInfo@@@Z=_NotCalled")
+#pragma comment(linker, "/alternatename:?BulletTimeFrameUpdate@CTCBase@@UAEXXZ=_NotCalled")
+#pragma comment(linker, "/alternatename:?FrameUpdate@CTCKrakenTentacle@@UAEXXZ=_NotCalled")
+#pragma comment(linker, "/alternatename:?HasFrameUpdate@CTCKrakenTentacle@@UBE_NXZ=_NotCalled")
+#pragma comment(linker, "/alternatename:?RenderUpdate@CTCBase@@UAEXM@Z=_NotCalled")
+#pragma comment(linker, "/alternatename:?OnInitialActivate@CTCKrakenTentacle@@UAEXXZ=_NotCalled")
+#pragma comment(linker, "/alternatename:?InitialActivate@CTCBase@@UAEXXZ=_NotCalled")
+#pragma comment(linker, "/alternatename:?OnCreate@CTCBase@@UAEXXZ=_NotCalled")
+#pragma comment(linker, "/alternatename:?ConstructFromParams@CTCBase@@UAEXABVCTCParamsBase@@@Z=_NotCalled")
+#pragma comment(linker, "/alternatename:?OnRemove@CTCBase@@UAEXXZ=_NotCalled")
+#pragma comment(linker, "/alternatename:?OnSerialise@CTCBase@@MAEXAAVCPersistContext@@_N@Z=_NotCalled")
+#pragma comment(linker, "/alternatename:??0CCharString@@QAE@XZ=_NotCalled")
+#pragma comment(linker, "/alternatename:??0?$CIntelligentPointer@VCThing@@@@QAE@PAVCThing@@@Z=_NotCalled")
+#pragma comment(linker, "/alternatename:??0CTCBase@@QAE@AAVCThing@@@Z=_NotCalled")
+
+static unsigned char g_object[0x50];
+static int g_step[8], g_steps = 0;                              // what ran: offset of the member; 0x100 the def, 0x200 the base, 0x300 the memory
+static void Step(int what) { if (g_steps < 8) g_step[g_steps++] = what; }
+static int At(const void* p) { return (int)((const unsigned char*)p - g_object); }
+
+class CCharString { public: ~CCharString(); };
+CCharString::~CCharString() { Step(At(this)); }
+class CBaseIntelligentPointer { public: virtual ~CBaseIntelligentPointer(); };
+CBaseIntelligentPointer::~CBaseIntelligentPointer() { Step(At(this)); }
+class CTCBase { public: virtual ~CTCBase(); };
+CTCBase::~CTCBase() { Step(At(this) + 0x200); }
+void __cdecl operator delete(void* p) { Step(At(p) + 0x300); }
+
+class CDef { public:                                            // the pointee: count at +4, slot 1 lets it go
+    long Count;
+    virtual void Slot0() { Step(-1); }
+    virtual void Release() { Step(0x100); }
 };
-struct CDefPointer {
-    CDefPointeeBase* Object;
-    ~CDefPointer()
-    {
-        CDefPointeeBase* object = Object;
-        if (object) {
-            if (--object->RefCount == 0)
-                object->Destroy();
-            Object = 0;
-        }
-        Log(0x44);
-    }
-};
-class CTCBase { public: ~CTCBase() { Log(0x42); } };
-template <char C> struct CMember { ~CMember() { Log(C); } };
-class CTCKrakenTentacle : public CTCBase { public:
-    CDefPointer PDef;                       // PTentacleDef +0x0c
-    CMember<0x4b> PKraken;                  // K +0x10
-    CMember<0x4f> PObstruction;             // O +0x18
-    CMember<0x52> PRippleEffect;            // R +0x20
-    CMember<0x4e> DummyName;                // N +0x48 (CCharString)
-};
+
+static bool Run(CDef* def, long count)
+{
+    static const int member[4] = { 0x48, 0x20, 0x18, 0x10 };    // DummyName, PRippleEffect, PObstruction, PKraken
+    if (def) def->Count = count;
+    *(CDef**)(g_object + 0x0C) = def;                           // PTentacleDef
+    g_steps = 0;
+    RunRow(g_object);
+    int n = 0;
+    for (int i = 0; i < 4; ++i) if (g_step[n++] != member[i]) return false;
+    if (def && count == 1 && g_step[n++] != 0x100) return false;
+    if (g_step[n++] != 0x200) return false;
+    return g_steps == n && *(CDef**)(g_object + 0x0C) == 0 && (!def || def->Count == count - 1);
+}
+
 int main()
 {
-    CDefPointeeBase def; def.RefCount = 2; def.Destroyed = 0;
-    {
-        CTCKrakenTentacle t; t.PDef.Object = &def;
-    }
-    // first instance: count 2 -> 1, no destroy
-    if (strcmp(g_log, "NROKDB") != 0 || def.RefCount != 1 || def.Destroyed != 0) { std::printf("004dcd2b_TEST FAIL\n"); return 1; }
-    g_n = 0;
-    {
-        CTCKrakenTentacle t; t.PDef.Object = &def;
-    }
-    if (strcmp(g_log, "NROKDB") != 0 || def.RefCount != 0 || def.Destroyed != 1) { std::printf("004dcd2b_TEST FAIL\n"); return 1; }
-    g_n = 0;
-    {
-        CTCKrakenTentacle t; t.PDef.Object = 0;            // empty def pointer: nothing released
-    }
-    if (strcmp(g_log, "NROKDB") != 0 || def.Destroyed != 1) { std::printf("004dcd2b_TEST FAIL\n"); return 1; }
-    std::printf("004dcd2b_TEST PASS\n");
+    static CDef def;
+    int bad = 0;
+    if (!Run(&def, 1)) bad |= 1;
+    if (!Run(&def, 2)) bad |= 2;
+    if (!Run(0, 0)) bad |= 4;
+    if (!Run(&def, 1)) bad |= 8;
+    if (bad) { printf("004dcd2b_TEST FAIL %d\n", bad); return 1; }
+    printf("004dcd2b_TEST PASS\n");
     return 0;
 }

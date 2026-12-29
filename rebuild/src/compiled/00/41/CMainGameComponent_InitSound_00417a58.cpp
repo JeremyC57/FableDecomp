@@ -1,11 +1,16 @@
 // CMainGameComponent::InitSound() -- configure localized, normal and atmosphere sound banks and retain the main sample bank.
 // Leaf: ?InitSound@CMainGameComponent@@IAEXXZ
+// Inline-budget: FABLE_RETAIL_CWIDESTRING_FORCEINLINE_EQ (a switch of fable_string.h) -- Fable.exe has the comparison of wide strings expanded here; without the switch this function has 1,972 bytes for 2,097.
+// GetDef<CSoundDef> 0x004196B2 is the shared body of engine/CDefinitionManager.h; its copy here takes the size mode with a frame pointer that this file sets above.
 // Flags:
 // Retail: 0x00417a58,2097 bytes,thiscall,no arguments.
 #ifdef _MSC_VER
 #pragma optimize("s",on)
 #pragma optimize("y",off)
 #endif
+#define FABLE_RETAIL_CDEFPOINTER_SETDYNAMICCAST_REREAD
+#define FABLE_RETAIL_CDEFINITIONMANAGER_GETDEF_NAME_BODY
+#define FABLE_RETAIL_CDEFINITIONMANAGER_GETDEF_NAME_ORIGINAL_PASS26
 #define FABLE_RETAIL_CMAINGAMECOMPONENT_INITSOUND
 #define FABLE_RETAIL_CASOUNDMANAGER_BANKREGISTRATION
 #define FABLE_RETAIL_CASOUNDMANAGER_BANKLOOKUP
@@ -21,7 +26,6 @@
 #define FABLE_RETAIL_CWIDESTRING
 #define FABLE_RETAIL_CWIDESTRING_TEXT_EQ
 #define FABLE_RETAIL_CWIDESTRING_FORCEINLINE_EQ
-#define FABLE_RETAIL_CWIDESTRING_FORCEINLINE_DATA_TEXT_EQ
 #define FABLE_RETAIL_CAFILE
 #define FABLE_RETAIL_CAFILE_SPLITPATH_WIDE
 #define FABLE_RETAIL_STLP_VECTOR
@@ -46,14 +50,6 @@ namespace NProfileTimer {
 }
 namespace NProgressDisplay {
     void FABLE_FASTCALL DisplayProgress(const CCharString&,float,bool,bool);
-}
-// Native004196b2 takes a temporary def handle and copies its typed pointer into the output.
-template<> bool CDefinitionManager::GetDef<CSoundDef>(const CCharString& name,CDefPointer<const CSoundDef>* output) const
-{
-    CDefPointer<const CDefClassBase> definition=GetPDefFromInstantiationName(name);
-    if(definition.IsNull())return false;
-    output->SetDynamicCast(definition);
-    return true;
 }
 void CMainGameComponent::InitSound()
 {

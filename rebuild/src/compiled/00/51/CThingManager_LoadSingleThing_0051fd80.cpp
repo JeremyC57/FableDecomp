@@ -21,8 +21,8 @@
 //   FABLE_RETAIL_CENTITYRUNTIMEPERSISTENCE_DEAD, FABLE_RETAIL_STLP_TREE_CONSTFIND, FABLE_RETAIL_CPERSISTCONTEXT_ISBINARY,
 //   FABLE_RETAIL_CCLASSFACTORY_ALLOCATECLASS, FABLE_RETAIL_CQUESTMANAGER_ONACTIVATEENTITY. The Codex body is kept; the definition
 //   manager and level are read through the inline Ego_r accessors PeekDefinitionManager / GetLevelBeingLoaded (direct member reads
-//   load the this-based operands in a different order), and the landed GetDef<CThingBaseDef> body sits in the TU under
-//   auto_inline(off) (declared only, the frame is 20 bytes smaller and the strings move).
+//   load the this-based operands in a different order), and the body of GetDef<CThingBaseDef> is in sight, the shared
+//   one of engine/CDefinitionManager.h (declared only, the frame is 20 bytes smaller and the strings move).
 #define FABLE_RETAIL_CCHARSTRING
 #define FABLE_RETAIL_CDATAINPUTSTREAM
 #define FABLE_RETAIL_CMEMORYDATAINPUTSTREAM
@@ -37,6 +37,9 @@
 #define FABLE_RETAIL_CMAINGAMECOMPONENT
 #define FABLE_RETAIL_CSTRINGPARSER
 #define FABLE_RETAIL_CRESOURCELIST
+#define FABLE_RETAIL_CDEFPOINTER_SETDYNAMICCAST_REREAD
+#define FABLE_RETAIL_CDEFINITIONMANAGER_GETDEF_NAME_BODY
+#define FABLE_RETAIL_CDEFINITIONMANAGER_GETDEF_NAME_ORIGINAL_PASS26
 #define FABLE_RETAIL_CDEFINITIONMANAGER
 #define FABLE_RETAIL_CGAMEDEFINITIONMANAGER
 #define FABLE_RETAIL_CTHING
@@ -73,19 +76,6 @@
 namespace NProgressDisplay {
     void __fastcall DisplayProgress(const CCharString&,float,bool,bool);
 }
-// The landed out-of-line GetDef<CThingBaseDef> (0x00528760) body, visible to the TU as in retail's thing_manager TU and kept out
-// of line (GOTCHAS: same-TU callee bodies under auto_inline(off)).
-#pragma auto_inline(off)
-template<class T> bool CDefinitionManager::GetDef(const CCharString& name,CDefPointer<const T>* out) const
-{
-    CDefPointer<const CDefClassBase> def=GetPDefFromInstantiationName(name);
-    if(!def.IsNull()) {
-        out->SetDynamicCast(def);
-        return true;
-    }
-    return false;
-}
-#pragma auto_inline(on)
 CThing* CThingManager::LoadSingleThing(CPersistContext& context,long inclusions)
 {
     CCharString name;

@@ -1,0 +1,8 @@
+# leaf ?Transfer@COpinionReactionMaskDef@@UAEXAAVCPersistContext@@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	??0CReactionIterator@@QAE@PAUSReactionNode@@@Z
+NOADDR	NOADDR	-	-	pickany	13	-	n	n	??0CReactionIterator@@QAE@ABV0@@Z
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??CCReactionIterator@@QBEPAUSReactionNode@@XZ
+NOADDR	NOADDR	-	-	pickany	17	-	n	n	??ECReactionIterator@@QAEAAV0@XZ
+NOADDR	NOADDR	-	-	pickany	18	-	n	n	??9CReactionIterator@@QBE_NABV0@@Z
+NOADDR	NOADDR	-	-	pickany	14	-	n	n	?begin@CReactionEnabledMap@@QBE?AVCReactionIterator@@XZ
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	?end@CReactionEnabledMap@@QBE?AVCReactionIterator@@XZ

@@ -1,0 +1,22 @@
+# leaf ?BoastTaken@CTCBoastUI@@QAEXPBUCBoast@@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	?size@CChildVector@@QBEKXZ
+NOADDR	NOADDR	-	-	pickany	12	-	n	n	??ACChildVector@@QAEAAUSChild@@K@Z
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??CCBoastIterator@@QBEPAUSBoastNode@@XZ
+NOADDR	NOADDR	-	-	pickany	22	-	n	n	??9CBoastIterator@@QBE_NABU0@@Z
+NOADDR	NOADDR	-	-	pickany	70	-	n	n	??ECBoastIterator@@QAEXXZ
+NOADDR	NOADDR	-	-	pickany	14	-	n	n	?begin@CBoastMap@@QAE?AUCBoastIterator@@XZ
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	?end@CBoastMap@@QAE?AUCBoastIterator@@XZ
+NOADDR	NOADDR	-	-	pickany	28	-	n	n	??1CBoast@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	16	-	n	n	??0CSoundPair@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	32	-	n	n	?HasTC@CThing@@QBEKJ@Z
+NOADDR	NOADDR	-	-	pickany	81	-	n	n	?GetTC@CThing@@QAEPAVCTCBase@@J@Z
+NOADDR	NOADDR	-	-	pickany	6	-	n	n	?Get@CMainGameComponent@@SIPAV1@XZ
+NOADDR	NOADDR	-	-	pickany	14	-	n	n	?empty@CBoastList@@QBE_NXZ
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	??1CCreatureAction_PlayAnimation@@UAE@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??D?$CCountedPointer@VCPlayerGui@@@@QBEAAVCPlayerGui@@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??D?$CCountedPointer@VCQuestManager@@@@QBEAAVCQuestManager@@XZ
+EQ	EQ	004b72f0	c	pickany	49	49	n	n	??_GCBoast@@QAEPAXI@Z
+NOADDR	NOADDR	-	-	pickany	6	-	n	n	?Get@?$CTBaseSingletonNoDefaultAlloc@VCPlayerGui@@@@SIAAVCPlayerGui@@XZ
+NOADDR	NOADDR	-	-	pickany	6	-	n	n	?Get@?$CTBaseSingletonNoDefaultAlloc@VCQuestManager@@@@SIAAVCQuestManager@@XZ
+NOADDR	NOADDR	-	-	pickany	78	-	n	n	?erase@CBoastMap@@QAEXUCBoastIterator@@@Z
+EQ	EQ	0056a880	b,c	pickany	55	55	n	n	?Deactivate@CTCBoastUI@@QAEXXZ

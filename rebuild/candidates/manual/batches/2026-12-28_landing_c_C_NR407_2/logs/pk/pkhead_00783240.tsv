@@ -1,0 +1,8 @@
+# leaf ?OnKillCrowd@CTCBoastingCrowdControl@@QAEXAAVCThing@@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	7	-	n	n	?GetUID@CThing@@QBE_KXZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	?end@CHeroCrowdMap@@QAEPAU_Rb_tree_node_base@@XZ
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	??1?$CIntelligentPointer@VCThing@@@@UAE@XZ
+NOADDR	NOADDR	-	-	pickany	8	-	n	n	??1?$pair@$$CB_KV?$CIntelligentPointer@VCThing@@@@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	33	-	n	n	??_G?$pair@$$CB_KV?$CIntelligentPointer@VCThing@@@@@@QAEPAXI@Z
+NOADDR	NOADDR	-	-	pickany	12	-	n	n	??$_Destroy@U?$pair@$$CB_KV?$CIntelligentPointer@VCThing@@@@@@@@YAXPAU?$pair@$$CB_KV?$CIntelligentPointer@VCThing@@@@@@@Z
+NOADDR	NOADDR	-	-	pickany	66	-	n	n	?erase@CHeroCrowdMap@@QAEXPAU_Rb_tree_node_base@@@Z

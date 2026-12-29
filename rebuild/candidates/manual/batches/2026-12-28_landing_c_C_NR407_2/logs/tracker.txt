@@ -1,0 +1,32 @@
+moves 29 expected 29
+
+MOVE	0045deba	split_unknown	->	agree_descriptive	1	?erase@?$_Rb_tree@W4EOpinionReactionType@@U?$pair@$$CBW4EOpinionReactionType@@_N@std@@U?$_Select1st@U?$pair@$$CBW4EOpinionReactionType@@_N@std@@@3@U?$less@W4EOpinionReactionType@@@3@V?$allocator@U?$pair@$$CBW4EOpinionReactionType@@_N@std@@@3@@std@@QAEXU?$_Rb_tree_iterator@U?$pair@$$CBW4EOpinionReactionType@@_N@std@@U?$_Nonconst_traits@U?$pair@$$CBW4EOpinionReactionType@@_N@std@@@2@@2@@Z
+MOVE	0045dee9	split_unknown	->	agree_std	1	??$TransferMap@_NW4EOpinionReactionType@@@CPersistContext@@QAEXAAV?$map@W4EOpinionReactionType@@_NU?$less@W4EOpinionReactionType@@@std@@V?$allocator@U?$pair@$$CBW4EOpinionReactionType@@_N@std@@@3@@std@@@Z
+MOVE	0045f2ea	split_unknown	->	agree_std	1	??$TransferMap@MW4EOpinion@@@CPersistContext@@QAEXAAV?$map@W4EOpinion@@MU?$less@W4EOpinion@@@std@@V?$allocator@U?$pair@$$CBW4EOpinion@@M@std@@@3@@std@@@Z
+MOVE	004dcd0f	agree_unverified	->	agree_pdb	1	??_GCTCKrakenTentacle@@UAEPAXI@Z
+MOVE	004dcd2b	split_unknown	->	agree_pdb	1	??1CTCKrakenTentacle@@UAE@XZ
+MOVE	0056a980	split_fixable	->	agree_pdb	1	?BoastTaken@CTCBoastUI@@QAEXPBVCBoast@CQuestManager@@@Z
+MOVE	0057926b	split_unknown	->	agree_descriptive	1	?erase@?$_Rb_tree@W4EHeroAbility@@U?$pair@$$CBW4EHeroAbility@@PAVCComponent@NUISystem@@@std@@U?$_Select1st@U?$pair@$$CBW4EHeroAbility@@PAVCComponent@NUISystem@@@std@@@3@U?$less@W4EHeroAbility@@@3@V?$allocator@U?$pair@$$CBW4EHeroAbility@@PAVCComponent@NUISystem@@@std@@@3@@std@@QAEXU?$_Rb_tree_iterator@U?$pair@$$CBW4EHeroAbility@@PAVCComponent@NUISystem@@@std@@U?$_Nonconst_traits@U?$pair@$$CBW4EHeroAbility@@PAVCComponent@NUISystem@@@std@@@2@@2@@Z
+MOVE	00579300	split_unknown	->	agree_descriptive	1	?erase@?$_Rb_tree@W4EHeroTrainableStatType@@U?$pair@$$CBW4EHeroTrainableStatType@@PAVCComponent@NUISystem@@@std@@U?$_Select1st@U?$pair@$$CBW4EHeroTrainableStatType@@PAVCComponent@NUISystem@@@std@@@3@U?$less@W4EHeroTrainableStatType@@@3@V?$allocator@U?$pair@$$CBW4EHeroTrainableStatType@@PAVCComponent@NUISystem@@@std@@@3@@std@@QAEXU?$_Rb_tree_iterator@U?$pair@$$CBW4EHeroTrainableStatType@@PAVCComponent@NUISystem@@@std@@U?$_Nonconst_traits@U?$pair@$$CBW4EHeroTrainableStatType@@PAVCComponent@NUISystem@@@std@@@2@@2@@Z
+MOVE	0057fe82	split_unknown	->	agree_descriptive	1	?erase@?$_Rb_tree@PAXU?$pair@QAXM@std@@U?$_Select1st@U?$pair@QAXM@std@@@2@U?$less@PAX@2@V?$allocator@U?$pair@QAXM@std@@@2@@std@@QAEXU?$_Rb_tree_iterator@U?$pair@QAXM@std@@U?$_Nonconst_traits@U?$pair@QAXM@std@@@2@@2@@Z
+MOVE	005b1d09	split_unknown	->	agree_descriptive	1	?erase@?$_Rb_tree@PAVCComponent@NUISystem@@U?$pair@QAVCComponent@NUISystem@@U?$pair@JJ@std@@@std@@U?$_Select1st@U?$pair@QAVCComponent@NUISystem@@U?$pair@JJ@std@@@std@@@4@U?$less@PAVCComponent@NUISystem@@@4@V?$allocator@U?$pair@QAVCComponent@NUISystem@@U?$pair@JJ@std@@@std@@@4@@std@@QAEXU?$_Rb_tree_iterator@U?$pair@QAVCComponent@NUISystem@@U?$pair@JJ@std@@@std@@U?$_Nonconst_traits@U?$pair@QAVCComponent@NUISystem@@U?$pair@JJ@std@@@std@@@2@@2@@Z
+MOVE	005b1d71	split_unknown	->	agree_descriptive	1	?erase@?$_Rb_tree@PAVCComponent@NUISystem@@U?$pair@QAVCComponent@NUISystem@@PAVCList@2@@std@@U?$_Select1st@U?$pair@QAVCComponent@NUISystem@@PAVCList@2@@std@@@4@U?$less@PAVCComponent@NUISystem@@@4@V?$allocator@U?$pair@QAVCComponent@NUISystem@@PAVCList@2@@std@@@4@@std@@QAEXU?$_Rb_tree_iterator@U?$pair@QAVCComponent@NUISystem@@PAVCList@2@@std@@U?$_Nonconst_traits@U?$pair@QAVCComponent@NUISystem@@PAVCList@2@@std@@@2@@2@@Z
+MOVE	005bacbd	split_unknown	->	agree_descriptive	1	?erase@?$_Rb_tree@W4EClothingSuitPart@@W41@U?$_Identity@W4EClothingSuitPart@@@std@@U?$less@W4EClothingSuitPart@@@3@V?$allocator@W4EClothingSuitPart@@@3@@std@@QAEXU?$_Rb_tree_iterator@W4EClothingSuitPart@@U?$_Nonconst_traits@W4EClothingSuitPart@@@std@@@2@@Z
+MOVE	006c1bc0	agree_unverified	->	agree_pdb	1	??_GCTCBuyableHouse@@UAEPAXI@Z
+MOVE	006c1be0	split_unknown	->	agree_pdb	1	??1CTCBuyableHouse@@UAE@XZ
+MOVE	0070b680	agree_unverified	->	agree_pdb	1	??_GCTCAnimationBase@@UAEPAXI@Z
+MOVE	00731a00	agree_unverified	->	agree_pdb	1	??_GCTCJackPillar@@UAEPAXI@Z
+MOVE	0075c950	agree_unverified	->	agree_pdb	1	??_GCTCCameraPointDefinitionBase@@UAEPAXI@Z
+MOVE	0076d980	agree_unverified	->	agree_pdb	1	??_GCTCBandit@@UAEPAXI@Z
+MOVE	00771250	agree_unverified	->	agree_pdb	1	??_GCTCDriverBase@@UAEPAXI@Z
+MOVE	00782b20	agree_unverified	->	agree_pdb	1	??_GCTCBoastingArea@@UAEPAXI@Z
+MOVE	00782e90	split_unknown	->	agree_descriptive	1	??$_M_find@_K@?$_Rb_tree@_KU?$pair@$$CB_KV?$CIntelligentPointer@VCThing@@@@@std@@U?$_Select1st@U?$pair@$$CB_KV?$CIntelligentPointer@VCThing@@@@@std@@@2@U?$less@_K@2@V?$allocator@U?$pair@$$CB_KV?$CIntelligentPointer@VCThing@@@@@std@@@2@@std@@ABEPAU?$_Rb_tree_node@U?$pair@$$CB_KV?$CIntelligentPointer@VCThing@@@@@std@@@1@AB_K@Z
+MOVE	00783c50	split_fixable	->	agree_pdb	1	?OnHeroBoast@CTCBoastingCrowdControl@@QAEXPBVCBoast@CQuestManager@@@Z
+MOVE	0079dd80	split_fixable	->	agree_pdb	1	?GetAllowReactionsOnHit@CTCPhysicalShieldSpell@@QAE_NPAVCThing@@@Z
+MOVE	0079f210	split_unknown	->	agree_descriptive	1	??$find@PAVCThing@@@?$_Rb_tree@PAVCThing@@PAV1@U?$_Identity@PAVCThing@@@std@@U?$less@PAVCThing@@@3@V?$allocator@PAVCThing@@@3@@std@@QBE?AU?$_Rb_tree_iterator@PAVCThing@@U?$_Const_traits@PAVCThing@@@std@@@1@ABQAVCThing@@@Z
+MOVE	0079f330	split_unknown	->	agree_std	1	?insert_unique@?$_Rb_tree@PAVCThing@@PAV1@U?$_Identity@PAVCThing@@@std@@U?$less@PAVCThing@@@3@V?$allocator@PAVCThing@@@3@@std@@QAE?AU?$pair@U?$_Rb_tree_iterator@PAVCThing@@U?$_Nonconst_traits@PAVCThing@@@std@@@std@@_N@2@ABQAVCThing@@@Z
+MOVE	007bad80	agree_unverified	->	agree_pdb	1	??_GCTCTrespassable@@UAEPAXI@Z
+MOVE	007cbea0	agree_unverified	->	agree_pdb	1	??_GCTCGold@@UAEPAXI@Z
+MOVE	00843a80	split_fixable	->	agree_pdb	1	??0CCreatureAction_PlayAnimation@@QAE@AAVCThingCreatureBase@@ABVCCharString@@MABVCSoundPair@@_N33JJ@Z
+MOVE	009f0e30	split_unknown	->	agree_descriptive	1	?erase@?$map@VCCharString@@KU?$less@VCCharString@@@std@@V?$allocator@U?$pair@$$CBVCCharString@@K@std@@@3@@std@@QAEXU?$_Rb_tree_iterator@U?$pair@$$CBVCCharString@@K@std@@U?$_Nonconst_traits@U?$pair@$$CBVCCharString@@K@std@@@2@@2@@Z
+addresses that gain a spelling outside EXPECTED_MOVES: 0

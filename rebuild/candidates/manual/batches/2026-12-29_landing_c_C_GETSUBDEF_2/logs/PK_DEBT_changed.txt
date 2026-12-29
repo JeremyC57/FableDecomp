@@ -1,0 +1,10 @@
+00417a58 no-home debt copy changed: ??$SetDynamicCast@$$CBVCDefClassBase@@@?$CDefPointer@$$CBVCSoundDef@@@@QAEXABV?$CDefPointer@$$CBVCDefClassBase@@@@@Z
+0051fd80 no-home debt copy changed: ??$SetDynamicCast@$$CBVCDefClassBase@@@?$CDefPointer@$$CBVCThingBaseDef@@@@QAEXABV?$CDefPointer@$$CBVCDefClassBase@@@@@Z
+00859ef0 no-home debt copy changed: ??$SetDynamicCast@$$CBVCDefClassBase@@@?$CDefPointer@$$CBVCMeleeCombatKnockdownEffects@@@@QAEXABV?$CDefPointer@$$CBVCDefClassBase@@@@@Z
+00b26360 no-home debt copy changed: ??0?$_STLP_alloc_proxy@PAPAVCEngineComponent@@PAV1@V?$allocator@PAVCEngineComponent@@@std@@@std@@QAE@ABV?$allocator@PAVCEngineComponent@@@1@PAPAVCEngineComponent@@@Z
+00b26360 no-home debt copy changed: ??1?$CDefPointer@$$CBVCDefClassBase@@@@QAE@XZ
+00b26360 no-home debt copy changed: ?IsNull@?$CDefPointer@$$CBVCDefClassBase@@@@QBE_NXZ
+00b26360 no-home debt copy changed: ?Release@?$CDefPointer@$$CBVCDefClassBase@@@@QAEXXZ
+00b26360 no-home debt copy changed: ?Release@?$CDefPointer@$$CBVCEngineDef@@@@QAEXXZ
+00b26360 no-home debt copy changed: ?Release@?$CDefPointer@$$CBVCEnvironmentDef@@@@QAEXXZ
+00b26360 no-home debt copy changed: ?deallocate@?$allocator@PAVCEngineComponent@@@std@@QAEXPAPAVCEngineComponent@@I@Z

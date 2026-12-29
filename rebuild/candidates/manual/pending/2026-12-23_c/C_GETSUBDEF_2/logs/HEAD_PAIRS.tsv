@@ -1,0 +1,13 @@
+name	home	row	copy_at_head	home_at_head	copy_now	home_now
+?GetLevelBeingLoaded@CThingManager@@QBEJXZ	0051e2c0	0051fd80	pickany	strong	pickany	strong
+?GetPThingWithUID@CThingManager@@QAEPAVCThing@@_K@Z	0051ed80	0051fd80	pickany	strong	pickany	strong
+?GFAnchorToTopRight@NPlayerGui@@YI?AVC2DVector@@ABV2@@Z	00643ca1	0064bfba	strong	strong	strong	strong
+?SetUpCombatAnimationNotes@CCombatActionBase@@IAEXXZ	00859ec0	00859ef0	strong	strong	strong	strong
+??0CScriptGameResourceObjectScriptedThingBase@@QAE@ABV0@@Z	00905330	00cbfb7d	pickany	strong	pickany	strong
+?IsCutsceneSkipped@@YI_NXZ	00cbeb7e	00cbfb7d	strong	strong	strong	strong
+?IsTrue@@YI_NABVCCharString@@@Z	00cbedba	00cbfb7d	strong	strong	strong	strong
+?IsFalse@@YI_NABVCCharString@@@Z	00cbee0c	00cbfb7d	strong	strong	strong	strong
+?IsNull@@YI_NABVCCharString@@@Z	00cbee5e	00cbfb7d	strong	strong	strong	strong
+?CutsceneMacro_ReadLightScene@@YIXAAVCCharString@@0PAE11@Z	00cbf050	00cbfb7d	strong	strong	strong	strong
+?CSFindThing@@YI?AVCScriptThing@@ABVCCharString@@AAV?$map@VCCharString@@VCScriptGameResourceObjectScriptedThingBase@@U?$less@VCCharString@@@std@@V?$allocator@U?$pair@$$CBVCCharString@@VCScriptGameResourceObjectScriptedThingBase@@@std@@@4@@std@@@Z	00cbf9de	00cbfb7d	strong	strong	strong	strong
+?CSExtractParameterList@@YIHAAVCCharString@@AAV?$vector@VCCharString@@V?$allocator@VCCharString@@@std@@@std@@@Z	00cbfaca	00cbfb7d	strong	strong	strong	strong

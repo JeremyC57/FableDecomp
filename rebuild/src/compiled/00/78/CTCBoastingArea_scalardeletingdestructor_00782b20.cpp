@@ -1,8 +1,4 @@
 // __fastcall this=ecx, flags=stack. base /O2 /Oy (no pragma). family len30 x22 (template 00412b00)
-struct CTCBoastingArea { void Dtor(); void* ScalarDeletingDestructor(unsigned flags); };
-void __cdecl operator delete(void* p);
-void* CTCBoastingArea::ScalarDeletingDestructor(unsigned flags) {
-    this->Dtor();
-    if (flags & 1) ::operator delete(this);
-    return this;
-}
+// Leaf: ??_GCTCBoastingArea@@UAEPAXI@Z
+// Unit (2026-12-24): the class's own unit, whose constructor 0x00782770 stores the class table. That object emits this function with retail's bytes; no code of its own.
+#include "../src/compiled/00/78/CTCBoastingArea_CTCBoastingArea_00782770.cpp"

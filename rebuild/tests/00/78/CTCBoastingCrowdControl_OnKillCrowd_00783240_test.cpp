@@ -1,156 +1,89 @@
-#include <cstdio>
-#include <cstdlib>
-#ifdef _MSC_VER
-typedef unsigned __int64 u64;
-#else
-typedef unsigned long long u64;
-#endif
-static u64 U64(unsigned int hi, unsigned int lo) { return ((u64)hi << 32) | lo; }
+// Behaviour test for 0x00783240 CTCBoastingCrowdControl::OnKillCrowd(CThing&), linked with the row object: it looks the hero's 64-bit UID (+0x18 of the thing) up
+// in HeroCrowdThings (+0x10) through the tree's _M_find 0x00782E90 (a stub here that searches a real tree) and, when the entry is there, takes the node out
+// (_Rebalance_for_erase 0x0042A34E, a stub), destroys its intelligent pointer, frees it and takes one off the count. An unknown hero changes nothing.
+class CThing;
+#define FABLE_RETAIL_CINTELLIGENTPOINTER
+#include "engine/CIntelligentPointer.h"
+#define FABLE_RETAIL_STLP_TREE_MFIND_DECL
+#define FABLE_RETAIL_STLP_TREE_ERASE
+#define FABLE_RETAIL_STLP_MAP
+#define FABLE_RETAIL_STLP_TREE_ERASE_BODY
+#include "stlport/fable_map.h"
+#include <stdio.h>
+#include <string.h>
 
-// Model: CTCBoastingCrowdControl::OnKillCrowd -- find the hero's UID in the map and erase the node (rebalance,
-// destroy the intelligent pointer, free, --count).
-static int g_ptrDtors = 0;
+class CTCBoastingCrowdControl { public: void OnKillCrowd(CThing& hero); };
+typedef unsigned __int64 CKey;
+typedef std::pair<const CKey, CIntelligentPointer<CThing> > CValue;
+typedef std::_Rb_tree<CKey, CValue, std::_Select1st<CValue>, std::less<CKey>, std::allocator<CValue> > CTree;
+typedef std::_Rb_tree_node<CValue> CNode;
 
-class CThing {
-public:
-    unsigned char    _pad00[0x18];
-    u64 UniqueID;
-    u64 GetUID() const { return UniqueID; }
-};
+static unsigned char g_control[0x20], g_hero[0x40];
+static std::_Rb_tree_node_base g_header;
+static unsigned char g_node[3][sizeof(CNode)];
+static unsigned char* g_back = 0;
+static int g_order = 0, g_find = 0, g_rebalance = 0, g_pointer = 0, g_free = 0, g_wrong = 0;
+static const std::_Rb_tree_node_base* g_out = 0;
 
-struct CBaseIntelligentPointer {
-    void* m_pItem;
-    ~CBaseIntelligentPointer() { ++g_ptrDtors; }
-};
-template <class T> class CIntelligentPointer : public CBaseIntelligentPointer { public: };
+static CNode* Node(int i) { return reinterpret_cast<CNode*>(g_node[i]); }
+static CKey Key(unsigned long high, unsigned long low) { return ((CKey)high << 32) | low; }
 
-struct _Rb_tree_node_base {
-    long                _M_color;
-    _Rb_tree_node_base* _M_parent;
-    _Rb_tree_node_base* _M_left;
-    _Rb_tree_node_base* _M_right;
-};
-
-static _Rb_tree_node_base* g_lastRoot;
-static _Rb_tree_node_base* g_lastLeft;
-static _Rb_tree_node_base* g_lastRight;
-
-struct _Rb_global {
-    // stand-in: unlinks a leaf node (the test only erases leaves) and reports the header words it was handed
-    static _Rb_tree_node_base* _Rebalance_for_erase(_Rb_tree_node_base* z, _Rb_tree_node_base*& root,
-                                                    _Rb_tree_node_base*& leftmost, _Rb_tree_node_base*& rightmost)
-    {
-        g_lastRoot = root;
-        g_lastLeft = leftmost;
-        g_lastRight = rightmost;
-        _Rb_tree_node_base* p = z->_M_parent;
-        if (z == root)
-            root = 0;
-        else if (p->_M_left == z)
-            p->_M_left = 0;
-        else
-            p->_M_right = 0;
-        if (leftmost == z)
-            leftmost = (z == g_lastRoot) ? p : p;
-        if (rightmost == z)
-            rightmost = p;
-        return z;
-    }
-};
-
-template <class K, class V> struct pair {
-    K first;
-    V second;
-};
-
-template <class T> inline void _Destroy(T* p) { p->~T(); }
-
-struct CHeroCrowdMap {
-    typedef pair<const u64, CIntelligentPointer<CThing> > value_type;
-    struct _Node : _Rb_tree_node_base {
-        value_type _M_value_field;
-    };
-    _Rb_tree_node_base* _M_header;
-    unsigned int        _M_node_count;
-
-    _Rb_tree_node_base* find(const u64& key)
-    {
-        _Rb_tree_node_base* n = _M_header->_M_parent;
-        while (n) {
-            u64 k = static_cast<_Node*>(n)->_M_value_field.first;
-            if (k == key)
-                return n;
-            n = key < k ? n->_M_left : n->_M_right;
-        }
-        return _M_header;
-    }
-    _Rb_tree_node_base* end() { return _M_header; }
-    void erase(_Rb_tree_node_base* pos)
-    {
-        _Node* y = static_cast<_Node*>(_Rb_global::_Rebalance_for_erase(pos, _M_header->_M_parent,
-                                                                         _M_header->_M_left, _M_header->_M_right));
-        _Destroy(&y->_M_value_field);
-        if (y)
-            std::free(y);
-        --_M_node_count;
-    }
-};
-
-class CTCBoastingCrowdControl {
-public:
-    CHeroCrowdMap HeroCrowdThings;
-    void OnKillCrowd(CThing& hero)
-    {
-        _Rb_tree_node_base* it = HeroCrowdThings.find(hero.GetUID());
-        if (it != HeroCrowdThings.end())
-            HeroCrowdThings.erase(it);
-    }
-};
-
-static CHeroCrowdMap::_Node* NewNode(u64 key, _Rb_tree_node_base* parent)
+namespace std {
+template <> template <> CNode* CTree::_M_find<CKey>(const CKey& key) const
 {
-    CHeroCrowdMap::_Node* n = (CHeroCrowdMap::_Node*)std::malloc(sizeof(CHeroCrowdMap::_Node));
-    *(u64*)&n->_M_value_field.first = key;
-    n->_M_value_field.second.m_pItem = 0;
-    n->_M_parent = parent;
-    n->_M_left = 0;
-    n->_M_right = 0;
-    return n;
+    g_find = ++g_order;
+    if ((const void*)this != g_control + 0x10) ++g_wrong;
+    _Rb_tree_node_base* x = g_header._M_parent;
+    while (x) {
+        const CKey& k = static_cast<CNode*>(x)->_M_value_field.first;
+        if (k == key) return static_cast<CNode*>(x);
+        x = key < k ? x->_M_left : x->_M_right;
+    }
+    return static_cast<CNode*>(&g_header);
+}
+template <> _Rb_tree_node_base* __cdecl _Rb_global<bool>::_Rebalance_for_erase(_Rb_tree_node_base* node, _Rb_tree_node_base*& root,
+    _Rb_tree_node_base*& leftmost, _Rb_tree_node_base*& rightmost)
+{
+    g_rebalance = ++g_order; g_out = node;
+    if (&root != &g_header._M_parent || &leftmost != &g_header._M_left || &rightmost != &g_header._M_right) ++g_wrong;
+    return node;
+}
+}
+CBaseIntelligentPointer::~CBaseIntelligentPointer() { g_pointer = ++g_order; if ((const unsigned char*)this != (const unsigned char*)g_out + 0x18) ++g_wrong; }
+extern "C" void __cdecl free(void* block)
+{
+    for (int i = 0; i < 3; ++i) if (block == g_node[i]) { g_free = ++g_order; if (block != g_out) ++g_wrong; }
+}
+
+static bool Kill(CKey uid, int node)                            // node -1: the hero is not in the map
+{
+    *(CKey*)(g_hero + 0x18) = uid;
+    *(std::_Rb_tree_node_base**)(g_control + 0x10) = &g_header;
+    *(unsigned long*)(g_control + 0x14) = 3;
+    g_order = g_find = g_rebalance = g_pointer = g_free = g_wrong = 0; g_out = 0;
+    ((CTCBoastingCrowdControl*)g_control)->OnKillCrowd(*(CThing*)g_hero);
+    unsigned long count = *(unsigned long*)(g_control + 0x14);
+    if (g_wrong || g_find != 1 || *(std::_Rb_tree_node_base**)(g_control + 0x10) != &g_header) return false;
+    if (node < 0) return g_order == 1 && count == 3;
+    return g_out == Node(node) && g_rebalance == 2 && g_pointer == 3 && g_free == 4 && g_order == 4 && count == 2;
 }
 
 int main()
 {
-    _Rb_tree_node_base header;
-    CHeroCrowdMap::_Node* root = NewNode(U64(5, 1), &header);
-    CHeroCrowdMap::_Node* left = NewNode(U64(1, 2), root);
-    CHeroCrowdMap::_Node* right = NewNode(U64(9, 3), root);
-    root->_M_left = left;
-    root->_M_right = right;
-    header._M_parent = root;
-    header._M_left = left;
-    header._M_right = right;
-    CTCBoastingCrowdControl control;
-    control.HeroCrowdThings._M_header = &header;
-    control.HeroCrowdThings._M_node_count = 3;
-
-    CThing hero;
-    hero.UniqueID = U64(7, 0);                      // not present: nothing happens
-    control.OnKillCrowd(hero);
-    if (control.HeroCrowdThings._M_node_count != 3 || g_ptrDtors != 0)
-        goto fail;
-    hero.UniqueID = U64(1, 2);                      // the leftmost leaf goes
-    control.OnKillCrowd(hero);
-    if (control.HeroCrowdThings._M_node_count != 2 || g_ptrDtors != 1 || root->_M_left != 0
-        || g_lastRoot != root || g_lastLeft != left || g_lastRight != right || header._M_left != root)
-        goto fail;
-    hero.UniqueID = U64(9, 3);                      // then the rightmost leaf
-    control.OnKillCrowd(hero);
-    if (control.HeroCrowdThings._M_node_count != 1 || g_ptrDtors != 2 || root->_M_right != 0 || header._M_right != root)
-        goto fail;
-    std::free(root);
-    std::printf("00783240_TEST PASS\n");
+    static const unsigned long high[3] = { 5, 1, 9 }, low[3] = { 1, 2, 3 };
+    for (int i = 0; i < 3; ++i) {
+        CKey k = Key(high[i], low[i]);
+        memcpy(g_node[i] + 0x10, &k, sizeof(k));
+        Node(i)->_M_parent = i ? (std::_Rb_tree_node_base*)Node(0) : &g_header;
+    }
+    Node(0)->_M_left = Node(1); Node(0)->_M_right = Node(2);
+    g_header._M_parent = Node(0); g_header._M_left = Node(1); g_header._M_right = Node(2);
+    int bad = 0;
+    if (!Kill(Key(5, 1), 0)) bad |= 1;
+    if (!Kill(Key(1, 2), 1)) bad |= 2;
+    if (!Kill(Key(9, 3), 2)) bad |= 4;
+    if (!Kill(Key(7, 0), -1) || !Kill(Key(0, 1), -1) || !Kill(Key(9, 1), -1)) bad |= 8;
+    if (bad) { printf("00783240_TEST FAIL %d\n", bad); return 1; }
+    printf("00783240_TEST PASS\n");
     return 0;
-fail:
-    std::printf("00783240_TEST FAIL\n");
-    return 1;
 }

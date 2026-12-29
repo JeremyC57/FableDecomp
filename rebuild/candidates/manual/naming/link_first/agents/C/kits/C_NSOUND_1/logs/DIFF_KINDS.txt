@@ -1,0 +1,1104 @@
+# C_NSOUND_1: every changed line against afc43a4078: 201 source files, 1172 lines. X is the class the row declares.
+# lines	files	pattern
+73	73	+ (empty line)
+1	1	+ #include "libpk/PKCProtectionInstance.h"
+1	1	- #include "libpk/PKCProtectionInstance.h"
+1	1	- struct CGlobalLockTarget;
+
+# lines that fit no pattern, in full: 1096
+00c088d0	- extern PKCCriticalSection g_lock_0143bb14;        // 0x0143BB14
+00c088d0	+ extern PKCCriticalSection g_soundSystemLock;        // 0x0143BB14
+00c088d0	-     PKCProtectionInstance lock(&g_lock_0143bb14);
+00c088d0	+     PKCProtectionInstance lock(&g_soundSystemLock);
+00c08940	- extern PKCCriticalSection g_lock_0143bb14;                              // 0x0143BB14
+00c08940	+ extern PKCCriticalSection g_soundSystemLock;                              // 0x0143BB14
+00c08940	-     PKCProtectionInstance lock(&g_lock_0143bb14);
+00c08940	+     PKCProtectionInstance lock(&g_soundSystemLock);
+00c08a00	- extern PKCCriticalSection g_lock_0143bb14;                              // 0x0143BB14
+00c08a00	+ extern PKCCriticalSection g_soundSystemLock;                              // 0x0143BB14
+00c08a00	-     PKCProtectionInstance lock(&g_lock_0143bb14);
+00c08a00	+     PKCProtectionInstance lock(&g_soundSystemLock);
+00c08a80	+ // Leaf: ?FrameUpdate@CCreatureActionHeroJump_00c08a80@@QAEXXZ
+00c08a80	+ // Flags: /O2 /Oy /W3 /EHsc
+00c08a80	- extern PKCCriticalSection g_lock_0143bb14;        // 0x0143BB14
+00c08a80	+ extern PKCCriticalSection g_soundSystemLock;        // 0x0143BB14
+00c08a80	-     PKCProtectionInstance lock(&g_lock_0143bb14);
+00c08a80	+     PKCProtectionInstance lock(&g_soundSystemLock);
+00c08ae0	- // Leaf: WaitForSprite
+00c08ae0	+ // Leaf: ?WaitForSprite@CSoundSystem@@QAEXXZ
+00c08ae0	- extern PKCCriticalSection g_lock_0143bb14;       // 0x0143BB14
+00c08ae0	+ extern PKCCriticalSection g_soundSystemLock;       // 0x0143BB14
+00c08ae0	-             PKCProtectionInstance lock(&g_lock_0143bb14);
+00c08ae0	+             PKCProtectionInstance lock(&g_soundSystemLock);
+00c08b80	- extern PKCCriticalSection g_lock_0143bb14;
+00c08b80	+ extern PKCCriticalSection g_soundSystemLock;
+00c08b80	-     PKCProtectionInstance lock(&g_lock_0143bb14);
+00c08b80	+     PKCProtectionInstance lock(&g_soundSystemLock);
+00c08c50	- extern PKCCriticalSection g_lock_0143bb14;
+00c08c50	+ extern PKCCriticalSection g_soundSystemLock;
+00c08c50	-     PKCProtectionInstance lock(&g_lock_0143bb14);
+00c08c50	+     PKCProtectionInstance lock(&g_soundSystemLock);
+00c08d40	- extern PKCCriticalSection g_lock_0143bb14;                              // 0x0143BB14
+00c08d40	+ extern PKCCriticalSection g_soundSystemLock;                              // 0x0143BB14
+00c08d40	-     PKCProtectionInstance lock(&g_lock_0143bb14);
+00c08d40	+     PKCProtectionInstance lock(&g_soundSystemLock);
+00c09110	- extern PKCCriticalSection g_lock_0143bb14;
+00c09110	+ extern PKCCriticalSection g_soundSystemLock;
+00c09110	-     PKCProtectionInstance lock(&g_lock_0143bb14);
+00c09110	+     PKCProtectionInstance lock(&g_soundSystemLock);
+00c091f0	- extern PKCCriticalSection g_lock_0143bb14;        // 0x0143BB14
+00c091f0	+ extern PKCCriticalSection g_soundSystemLock;        // 0x0143BB14
+00c091f0	-     PKCProtectionInstance lock(&g_lock_0143bb14);
+00c091f0	+     PKCProtectionInstance lock(&g_soundSystemLock);
+00c09270	- extern PKCCriticalSection g_lock_0143bb14;
+00c09270	+ extern PKCCriticalSection g_soundSystemLock;
+00c09270	-     PKCProtectionInstance lock(&g_lock_0143bb14);
+00c09270	+     PKCProtectionInstance lock(&g_soundSystemLock);
+00c092d0	- extern PKCCriticalSection g_lock_0143bb14;        // 0x0143BB14
+00c092d0	+ extern PKCCriticalSection g_soundSystemLock;        // 0x0143BB14
+00c092d0	-     PKCProtectionInstance lock(&g_lock_0143bb14);
+00c092d0	+     PKCProtectionInstance lock(&g_soundSystemLock);
+00c094a0	- extern PKCCriticalSection g_lock_0143bb14;                                 // 0x0143BB14
+00c094a0	+ extern PKCCriticalSection g_soundSystemLock;                                 // 0x0143BB14
+00c094a0	-     PKCProtectionInstance timer(&g_lock_0143bb14);
+00c094a0	+     PKCProtectionInstance timer(&g_soundSystemLock);
+00c0aa10	- extern PKCCriticalSection g_lock_0143bb14;                  // 0x0143BB14
+00c0aa10	+ extern PKCCriticalSection g_soundSystemLock;                  // 0x0143BB14
+00c0aa10	-     PKCProtectionInstance lock(&g_lock_0143bb14);
+00c0aa10	+     PKCProtectionInstance lock(&g_soundSystemLock);
+00c0aa40	- extern PKCCriticalSection g_lock_0143bb14;                  // 0x0143BB14
+00c0aa40	+ extern PKCCriticalSection g_soundSystemLock;                  // 0x0143BB14
+00c0aa40	-     PKCProtectionInstance lock(&g_lock_0143bb14);
+00c0aa40	+     PKCProtectionInstance lock(&g_soundSystemLock);
+00c0aad0	- extern PKCCriticalSection g_lock_0143bb14;                  // 0x0143BB14
+00c0aad0	+ extern PKCCriticalSection g_soundSystemLock;                  // 0x0143BB14
+00c0aad0	-     PKCProtectionInstance lock(&g_lock_0143bb14);
+00c0aad0	+     PKCProtectionInstance lock(&g_soundSystemLock);
+00c0ab60	- extern PKCCriticalSection g_lock_0143bb14;                  // 0x0143BB14
+00c0ab60	+ extern PKCCriticalSection g_soundSystemLock;                  // 0x0143BB14
+00c0ab60	-     PKCProtectionInstance lock(&g_lock_0143bb14);
+00c0ab60	+     PKCProtectionInstance lock(&g_soundSystemLock);
+00c0ac00	- extern PKCCriticalSection g_lock_0143bb14;                  // 0x0143BB14
+00c0ac00	+ extern PKCCriticalSection g_soundSystemLock;                  // 0x0143BB14
+00c0ac00	-     PKCProtectionInstance lock(&g_lock_0143bb14);
+00c0ac00	+     PKCProtectionInstance lock(&g_soundSystemLock);
+00c0ac30	- extern PKCCriticalSection g_lock_0143bb14;                  // 0x0143BB14
+00c0ac30	+ extern PKCCriticalSection g_soundSystemLock;                  // 0x0143BB14
+00c0ac30	-     PKCProtectionInstance lock(&g_lock_0143bb14);
+00c0ac30	+     PKCProtectionInstance lock(&g_soundSystemLock);
+00c0af90	- extern PKCCriticalSection g_settingsLock;                  // 0x0143BB14
+00c0af90	+ extern PKCCriticalSection g_soundSystemLock;                  // 0x0143BB14
+00c0af90	-     PKCProtectionInstance lock(&g_settingsLock);
+00c0af90	+     PKCProtectionInstance lock(&g_soundSystemLock);
+00c0b060	- extern PKCCriticalSection g_settingsLock;                  // 0x0143BB14
+00c0b060	+ extern PKCCriticalSection g_soundSystemLock;                  // 0x0143BB14
+00c0b060	-     PKCProtectionInstance lock(&g_settingsLock);
+00c0b060	+     PKCProtectionInstance lock(&g_soundSystemLock);
+00c0b380	- extern PKCCriticalSection g_lock_0143bb14;                  // 0x0143BB14
+00c0b380	+ extern PKCCriticalSection g_soundSystemLock;                  // 0x0143BB14
+00c0b380	-     PKCProtectionInstance lock(&g_lock_0143bb14);
+00c0b380	+     PKCProtectionInstance lock(&g_soundSystemLock);
+00c0e600	- extern PKCCriticalSection g_lock_0143bb14;                              // 0x0143BB14
+00c0e600	+ extern PKCCriticalSection g_soundSystemLock;                              // 0x0143BB14
+00c0e600	-     PKCProtectionInstance lock(&g_lock_0143bb14);
+00c0e600	+     PKCProtectionInstance lock(&g_soundSystemLock);
+00c0e980	- extern PKCCriticalSection g_lock_0143bb14;                              // 0x0143BB14
+00c0e980	+ extern PKCCriticalSection g_soundSystemLock;                              // 0x0143BB14
+00c0e980	-     PKCProtectionInstance lock(&g_lock_0143bb14);
+00c0e980	+     PKCProtectionInstance lock(&g_soundSystemLock);
+00c0eb70	- extern PKCCriticalSection g_lock_0143bb14;                              // 0x0143BB14
+00c0eb70	+ extern PKCCriticalSection g_soundSystemLock;                              // 0x0143BB14
+00c0eb70	-     PKCProtectionInstance lock(&g_lock_0143bb14);
+00c0eb70	+     PKCProtectionInstance lock(&g_soundSystemLock);
+00c10a90	- extern PKCCriticalSection g_settingsLock;
+00c10a90	+ extern PKCCriticalSection g_soundSystemLock;
+00c10a90	-     PKCProtectionInstance lock(&g_settingsLock);
+00c10a90	+     PKCProtectionInstance lock(&g_soundSystemLock);
+00c10b00	- extern PKCCriticalSection g_lock_0143bb14;               // 0x0143BB14
+00c10b00	+ extern PKCCriticalSection g_soundSystemLock;               // 0x0143BB14
+00c10b00	-     PKCProtectionInstance lock(&g_lock_0143bb14);
+00c10b00	+     PKCProtectionInstance lock(&g_soundSystemLock);
+00c10b30	- extern PKCCriticalSection g_lock_0143bb14;        // 0x0143BB14
+00c10b30	+ extern PKCCriticalSection g_soundSystemLock;        // 0x0143BB14
+00c10b30	-     PKCProtectionInstance lock(&g_lock_0143bb14);
+00c10b30	+     PKCProtectionInstance lock(&g_soundSystemLock);
+00c10ba0	- extern PKCCriticalSection g_lock_0143bb14;        // 0x0143BB14
+00c10ba0	+ extern PKCCriticalSection g_soundSystemLock;        // 0x0143BB14
+00c10ba0	-     PKCProtectionInstance lock(&g_lock_0143bb14);
+00c10ba0	+     PKCProtectionInstance lock(&g_soundSystemLock);
+00c10c10	- extern PKCCriticalSection g_lock_0143bb14;        // 0x0143BB14
+00c10c10	+ extern PKCCriticalSection g_soundSystemLock;        // 0x0143BB14
+00c10c10	-     PKCProtectionInstance lock(&g_lock_0143bb14);
+00c10c10	+     PKCProtectionInstance lock(&g_soundSystemLock);
+00c10d40	- extern PKCCriticalSection g_settingsLock;
+00c10d40	+ extern PKCCriticalSection g_soundSystemLock;
+00c10d40	-     PKCProtectionInstance lock(&g_settingsLock);
+00c10d40	+     PKCProtectionInstance lock(&g_soundSystemLock);
+00c10dd0	- extern PKCCriticalSection g_lock_0143bb14;        // 0x0143BB14
+00c10dd0	+ extern PKCCriticalSection g_soundSystemLock;        // 0x0143BB14
+00c10dd0	-     PKCProtectionInstance lock(&g_lock_0143bb14);
+00c10dd0	+     PKCProtectionInstance lock(&g_soundSystemLock);
+00c10e50	+ // Leaf: ?SetLightingParameters@CEnginePrimitiveRenderer2D_00c10e50@@QAEXABUC3DVector_00c10e50@@00@Z
+00c10e50	+ // Flags: /O2 /Oy /W3 /EHsc
+00c10e50	- extern PKCCriticalSection g_lock_0143bb14;        // 0x0143BB14
+00c10e50	+ extern PKCCriticalSection g_soundSystemLock;        // 0x0143BB14
+00c10e50	-     PKCProtectionInstance lock(&g_lock_0143bb14);
+00c10e50	+     PKCProtectionInstance lock(&g_soundSystemLock);
+00c10f40	+ // Leaf: ?Update@CPhysicalPrimitiveMesh_00c10f40@@QAEXABUC3DVector_00c10f40@@@Z
+00c10f40	+ // Flags: /O2 /Oy /W3 /EHsc
+00c10f40	- extern PKCCriticalSection g_lock_0143bb14;        // 0x0143BB14
+00c10f40	+ extern PKCCriticalSection g_soundSystemLock;        // 0x0143BB14
+00c10f40	-     PKCProtectionInstance lock(&g_lock_0143bb14);
+00c10f40	+     PKCProtectionInstance lock(&g_soundSystemLock);
+00c10fe0	- extern PKCCriticalSection g_lock_0143bb14;        // 0x0143BB14
+00c10fe0	+ extern PKCCriticalSection g_soundSystemLock;        // 0x0143BB14
+00c10fe0	-     PKCProtectionInstance lock(&g_lock_0143bb14);
+00c10fe0	+     PKCProtectionInstance lock(&g_soundSystemLock);
+00c110a0	- extern PKCCriticalSection g_lock_0143bb14;        // 0x0143BB14
+00c110a0	+ extern PKCCriticalSection g_soundSystemLock;        // 0x0143BB14
+00c110a0	-     PKCProtectionInstance lock(&g_lock_0143bb14);
+00c110a0	+     PKCProtectionInstance lock(&g_soundSystemLock);
+00c11120	- extern PKCCriticalSection g_lock_0143bb14;               // 0x0143BB14
+00c11120	+ extern PKCCriticalSection g_soundSystemLock;               // 0x0143BB14
+00c11120	-     PKCProtectionInstance lock(&g_lock_0143bb14);
+00c11120	+     PKCProtectionInstance lock(&g_soundSystemLock);
+00c11150	- extern unsigned char g_AudioProfileSection_0143bb14[1];   // 0x0143BB14
+00c11150	+ extern PKCCriticalSection g_soundSystemLock;   // 0x0143BB14
+00c11150	-     PKCProtectionInstance lock((PKCCriticalSection*)g_AudioProfileSection_0143bb14);
+00c11150	+     PKCProtectionInstance lock(&g_soundSystemLock);
+00c11180	- extern PKCCriticalSection g_lock_0143bb14;                  // 0x0143BB14
+00c11180	+ extern PKCCriticalSection g_soundSystemLock;                  // 0x0143BB14
+00c11180	-     PKCProtectionInstance lock(&g_lock_0143bb14);
+00c11180	+     PKCProtectionInstance lock(&g_soundSystemLock);
+00c111c0	- extern PKCCriticalSection g_lock_0143bb14;                  // 0x0143BB14
+00c111c0	+ extern PKCCriticalSection g_soundSystemLock;                  // 0x0143BB14
+00c111c0	-     PKCProtectionInstance lock(&g_lock_0143bb14);
+00c111c0	+     PKCProtectionInstance lock(&g_soundSystemLock);
+00c11200	- extern PKCCriticalSection g_lock_0143bb14;               // 0x0143BB14
+00c11200	+ extern PKCCriticalSection g_soundSystemLock;               // 0x0143BB14
+00c11200	-     PKCProtectionInstance lock(&g_lock_0143bb14);
+00c11200	+     PKCProtectionInstance lock(&g_soundSystemLock);
+00c11330	- extern PKCCriticalSection g_lock_0143bb14;        // 0x0143BB14
+00c11330	+ extern PKCCriticalSection g_soundSystemLock;        // 0x0143BB14
+00c11330	-     PKCProtectionInstance lock(&g_lock_0143bb14);
+00c11330	+     PKCProtectionInstance lock(&g_soundSystemLock);
+00c113b0	- extern PKCCriticalSection g_lock_0143bb14;   // 0x0143BB14
+00c113b0	+ extern PKCCriticalSection g_soundSystemLock;   // 0x0143BB14
+00c113b0	-     PKCProtectionInstance lock(&g_lock_0143bb14);
+00c113b0	+     PKCProtectionInstance lock(&g_soundSystemLock);
+00c11430	- extern PKCCriticalSection g_lock_0143bb14;   // 0x0143BB14
+00c11430	+ extern PKCCriticalSection g_soundSystemLock;   // 0x0143BB14
+00c11430	-     PKCProtectionInstance lock(&g_lock_0143bb14);
+00c11430	+     PKCProtectionInstance lock(&g_soundSystemLock);
+00c114b0	- extern PKCCriticalSection g_lock_0143bb14;        // 0x0143BB14
+00c114b0	+ extern PKCCriticalSection g_soundSystemLock;        // 0x0143BB14
+00c114b0	-     PKCProtectionInstance lock(&g_lock_0143bb14);
+00c114b0	+     PKCProtectionInstance lock(&g_soundSystemLock);
+00c11520	- extern PKCCriticalSection g_lock_0143bb14;
+00c11520	+ extern PKCCriticalSection g_soundSystemLock;
+00c11520	-  PKCProtectionInstance lock(&g_lock_0143bb14);
+00c11520	+  PKCProtectionInstance lock(&g_soundSystemLock);
+00c115d0	- extern PKCCriticalSection g_lock_0143bb14;   // 0x0143BB14
+00c115d0	+ extern PKCCriticalSection g_soundSystemLock;   // 0x0143BB14
+00c115d0	-     PKCProtectionInstance lock(&g_lock_0143bb14);
+00c115d0	+     PKCProtectionInstance lock(&g_soundSystemLock);
+00c11650	- extern PKCCriticalSection g_lock_0143bb14;        // 0x0143BB14
+00c11650	+ extern PKCCriticalSection g_soundSystemLock;        // 0x0143BB14
+00c11650	-     PKCProtectionInstance lock(&g_lock_0143bb14);
+00c11650	+     PKCProtectionInstance lock(&g_soundSystemLock);
+00c11710	- extern PKCCriticalSection g_lock_0143bb14;   // 0x0143BB14
+00c11710	+ extern PKCCriticalSection g_soundSystemLock;   // 0x0143BB14
+00c11710	-     PKCProtectionInstance lock(&g_lock_0143bb14);
+00c11710	+     PKCProtectionInstance lock(&g_soundSystemLock);
+00c11780	- extern PKCCriticalSection g_lock_0143bb14;   // 0x0143BB14
+00c11780	+ extern PKCCriticalSection g_soundSystemLock;   // 0x0143BB14
+00c11780	-     PKCProtectionInstance lock(&g_lock_0143bb14);
+00c11780	+     PKCProtectionInstance lock(&g_soundSystemLock);
+00c117f0	- extern PKCCriticalSection g_lock_0143bb14;   // 0x0143BB14
+00c117f0	+ extern PKCCriticalSection g_soundSystemLock;   // 0x0143BB14
+00c117f0	-     PKCProtectionInstance lock(&g_lock_0143bb14);
+00c117f0	+     PKCProtectionInstance lock(&g_soundSystemLock);
+00c11860	- extern PKCCriticalSection g_lock_0143bb14;   // 0x0143BB14
+00c11860	+ extern PKCCriticalSection g_soundSystemLock;   // 0x0143BB14
+00c11860	-     PKCProtectionInstance lock(&g_lock_0143bb14);
+00c11860	+     PKCProtectionInstance lock(&g_soundSystemLock);
+00c118e0	- extern PKCCriticalSection g_lock_0143bb14;        // 0x0143BB14
+00c118e0	+ extern PKCCriticalSection g_soundSystemLock;        // 0x0143BB14
+00c118e0	-     PKCProtectionInstance lock(&g_lock_0143bb14);
+00c118e0	+     PKCProtectionInstance lock(&g_soundSystemLock);
+00c11950	- extern PKCCriticalSection g_lock_0143bb14;        // 0x0143BB14
+00c11950	+ extern PKCCriticalSection g_soundSystemLock;        // 0x0143BB14
+00c11950	-     PKCProtectionInstance lock(&g_lock_0143bb14);
+00c11950	+     PKCProtectionInstance lock(&g_soundSystemLock);
+00c119d0	- extern PKCCriticalSection g_lock_0143bb14;  // 0x0143BB14: the module's critical section
+00c119d0	+ extern PKCCriticalSection g_soundSystemLock;  // 0x0143BB14: the module's critical section
+00c119d0	-     PKCProtectionInstance lock(&g_lock_0143bb14);
+00c119d0	+     PKCProtectionInstance lock(&g_soundSystemLock);
+00c11ac0	- // Callees: PKCProtectionInstance ctor/dtor 0x00C0FFC0 / 0x00C0FFE0 over g_lock_0143bb14 (0x0143BB14),
+00c11ac0	+ // Callees: PKCProtectionInstance ctor/dtor 0x00C0FFC0 / 0x00C0FFE0 over g_soundSystemLock (0x0143BB14),
+00c11ac0	- extern PKCCriticalSection g_lock_0143bb14;          // 0x0143BB14: the module's critical section
+00c11ac0	+ extern PKCCriticalSection g_soundSystemLock;          // 0x0143BB14: the module's critical section
+00c11ac0	-     PKCProtectionInstance lock(&g_lock_0143bb14);
+00c11ac0	+     PKCProtectionInstance lock(&g_soundSystemLock);
+00c11c00	- extern PKCCriticalSection g_lock_0143bb14;        // 0x0143BB14
+00c11c00	+ extern PKCCriticalSection g_soundSystemLock;        // 0x0143BB14
+00c11c00	-     PKCProtectionInstance lock(&g_lock_0143bb14);
+00c11c00	+     PKCProtectionInstance lock(&g_soundSystemLock);
+00c11f50	- extern PKCCriticalSection g_lock_0143bb14;        // 0x0143BB14
+00c11f50	+ extern PKCCriticalSection g_soundSystemLock;        // 0x0143BB14
+00c11f50	-     PKCProtectionInstance lock(&g_lock_0143bb14);
+00c11f50	+     PKCProtectionInstance lock(&g_soundSystemLock);
+00c120a0	- extern PKCCriticalSection g_lock_0143bb14;        // 0x0143BB14
+00c120a0	+ extern PKCCriticalSection g_soundSystemLock;        // 0x0143BB14
+00c120a0	-     PKCProtectionInstance lock(&g_lock_0143bb14);
+00c120a0	+     PKCProtectionInstance lock(&g_soundSystemLock);
+00c12140	- extern PKCCriticalSection g_lock_0143bb14;        // 0x0143BB14
+00c12140	+ extern PKCCriticalSection g_soundSystemLock;        // 0x0143BB14
+00c12140	-     PKCProtectionInstance lock(&g_lock_0143bb14);
+00c12140	+     PKCProtectionInstance lock(&g_soundSystemLock);
+00c12270	+ // Flags: /O2 /Oy /W3 /EHsc
+00c12270	- extern PKCCriticalSection g_lock_0143bb14;        // 0x0143BB14
+00c12270	+ extern PKCCriticalSection g_soundSystemLock;        // 0x0143BB14
+00c12270	-     PKCProtectionInstance lock(&g_lock_0143bb14);
+00c12270	+     PKCProtectionInstance lock(&g_soundSystemLock);
+00c12300	- extern CGlobalLockTarget g_lock_0143bb14;       // 0x0143BB14
+00c12300	+ extern PKCCriticalSection g_soundSystemLock;       // 0x0143BB14
+00c12300	-     PKCProtectionInstance lock((PKCCriticalSection*)&g_lock_0143bb14);
+00c12300	+     PKCProtectionInstance lock(&g_soundSystemLock);
+00c123b0	- extern PKCCriticalSection g_lock_0143bb14;        // 0x0143BB14
+00c123b0	+ extern PKCCriticalSection g_soundSystemLock;        // 0x0143BB14
+00c123b0	-     PKCProtectionInstance lock(&g_lock_0143bb14);
+00c123b0	+     PKCProtectionInstance lock(&g_soundSystemLock);
+00c12460	- extern PKCCriticalSection g_lock_0143bb14;        // 0x0143BB14
+00c12460	+ extern PKCCriticalSection g_soundSystemLock;        // 0x0143BB14
+00c12460	-     PKCProtectionInstance lock(&g_lock_0143bb14);
+00c12460	+     PKCProtectionInstance lock(&g_soundSystemLock);
+00c12520	- extern PKCCriticalSection g_lock_0143bb14;        // 0x0143BB14
+00c12520	+ extern PKCCriticalSection g_soundSystemLock;        // 0x0143BB14
+00c12520	-     PKCProtectionInstance lock(&g_lock_0143bb14);
+00c12520	+     PKCProtectionInstance lock(&g_soundSystemLock);
+00c125e0	- extern PKCCriticalSection g_lock_0143bb14;        // 0x0143BB14
+00c125e0	+ extern PKCCriticalSection g_soundSystemLock;        // 0x0143BB14
+00c125e0	-     PKCProtectionInstance lock(&g_lock_0143bb14);
+00c125e0	+     PKCProtectionInstance lock(&g_soundSystemLock);
+00c12680	- extern PKCCriticalSection g_lock_0143bb14;        // 0x0143BB14
+00c12680	+ extern PKCCriticalSection g_soundSystemLock;        // 0x0143BB14
+00c12680	-     PKCProtectionInstance lock(&g_lock_0143bb14);
+00c12680	+     PKCProtectionInstance lock(&g_soundSystemLock);
+00c12720	- extern PKCCriticalSection g_lock_0143bb14;  // 0x0143BB14: the module's critical section
+00c12720	+ extern PKCCriticalSection g_soundSystemLock;  // 0x0143BB14: the module's critical section
+00c12720	-     PKCProtectionInstance lock(&g_lock_0143bb14);
+00c12720	+     PKCProtectionInstance lock(&g_soundSystemLock);
+00c127c0	- extern PKCCriticalSection g_lock_0143bb14;  // 0x0143BB14: the module's critical section
+00c127c0	+ extern PKCCriticalSection g_soundSystemLock;  // 0x0143BB14: the module's critical section
+00c127c0	-     PKCProtectionInstance lock(&g_lock_0143bb14);
+00c127c0	+     PKCProtectionInstance lock(&g_soundSystemLock);
+00c12880	- extern PKCCriticalSection g_lock_0143bb14;        // 0x0143BB14
+00c12880	+ extern PKCCriticalSection g_soundSystemLock;        // 0x0143BB14
+00c12880	-     PKCProtectionInstance lock(&g_lock_0143bb14);
+00c12880	+     PKCProtectionInstance lock(&g_soundSystemLock);
+00c12940	- // Callees: PKCProtectionInstance 0x00C0FFC0 / 0x00C0FFE0 over g_lock_0143bb14; CSoundPlayParameters() 0x00C1BD10, Initialise
+00c12940	+ // Callees: PKCProtectionInstance 0x00C0FFC0 / 0x00C0FFE0 over g_soundSystemLock; CSoundPlayParameters() 0x00C1BD10, Initialise
+00c12940	- extern PKCCriticalSection g_lock_0143bb14;
+00c12940	+ extern PKCCriticalSection g_soundSystemLock;
+00c12940	-     PKCProtectionInstance lock(&g_lock_0143bb14);
+00c12940	+     PKCProtectionInstance lock(&g_soundSystemLock);
+00c12cd0	- extern PKCCriticalSection g_lock_0143bb14;        // 0x0143BB14
+00c12cd0	+ extern PKCCriticalSection g_soundSystemLock;        // 0x0143BB14
+00c12cd0	-     PKCProtectionInstance lock(&g_lock_0143bb14);
+00c12cd0	+     PKCProtectionInstance lock(&g_soundSystemLock);
+00c12d50	- extern PKCCriticalSection g_lock_0143bb14;
+00c12d50	+ extern PKCCriticalSection g_soundSystemLock;
+00c12d50	-     PKCProtectionInstance lock(&g_lock_0143bb14);
+00c12d50	+     PKCProtectionInstance lock(&g_soundSystemLock);
+00c12e50	- //   is the libpk descriptive class (no PDB). Callees are their landed selfs; the lock is g_settingsLock (wfm4 AUDIO choice, debt).
+00c12e50	+ //   is the libpk descriptive class (no PDB). Callees are their landed selfs; the lock is g_soundSystemLock (wfm4 AUDIO choice, debt).
+00c12e50	- extern PKCCriticalSection g_settingsLock;        // 0x0143BB14
+00c12e50	+ extern PKCCriticalSection g_soundSystemLock;        // 0x0143BB14
+00c12e50	-     PKCProtectionInstance lock(&g_settingsLock);
+00c12e50	+     PKCProtectionInstance lock(&g_soundSystemLock);
+00c13140	- extern PKCCriticalSection g_lock_0143bb14;
+00c13140	+ extern PKCCriticalSection g_soundSystemLock;
+00c13140	-     PKCProtectionInstance lock(&g_lock_0143bb14);
+00c13140	+     PKCProtectionInstance lock(&g_soundSystemLock);
+00c131c0	- extern PKCCriticalSection g_lock_0143bb14;
+00c131c0	+ extern PKCCriticalSection g_soundSystemLock;
+00c131c0	-     PKCProtectionInstance lock(&g_lock_0143bb14);
+00c131c0	+     PKCProtectionInstance lock(&g_soundSystemLock);
+00c13310	- extern PKCCriticalSection g_lock_0143bb14;
+00c13310	+ extern PKCCriticalSection g_soundSystemLock;
+00c13310	-     PKCProtectionInstance lock(&g_lock_0143bb14);
+00c13310	+     PKCProtectionInstance lock(&g_soundSystemLock);
+00c133d0	- extern PKCCriticalSection g_lock_0143bb14;
+00c133d0	+ extern PKCCriticalSection g_soundSystemLock;
+00c133d0	-     PKCProtectionInstance lock(&g_lock_0143bb14);
+00c133d0	+     PKCProtectionInstance lock(&g_soundSystemLock);
+00c13470	- extern PKCCriticalSection g_lock_0143bb14;  // 0x0143BB14: the module's critical section
+00c13470	+ extern PKCCriticalSection g_soundSystemLock;  // 0x0143BB14: the module's critical section
+00c13470	-         PKCProtectionInstance lock(&g_lock_0143bb14);
+00c13470	+         PKCProtectionInstance lock(&g_soundSystemLock);
+00c14820	- extern PKCCriticalSection g_lock_0143bb14;        // 0x0143BB14
+00c14820	+ extern PKCCriticalSection g_soundSystemLock;        // 0x0143BB14
+00c14820	-     PKCProtectionInstance lock(&g_lock_0143bb14);
+00c14820	+     PKCProtectionInstance lock(&g_soundSystemLock);
+00c14860	- extern PKCCriticalSection g_lock_0143bb14;        // 0x0143BB14
+00c14860	+ extern PKCCriticalSection g_soundSystemLock;        // 0x0143BB14
+00c14860	-     PKCProtectionInstance lock(&g_lock_0143bb14);
+00c14860	+     PKCProtectionInstance lock(&g_soundSystemLock);
+00c14890	- extern PKCCriticalSection g_lock_0143bb14;        // 0x0143BB14
+00c14890	+ extern PKCCriticalSection g_soundSystemLock;        // 0x0143BB14
+00c14890	-     PKCProtectionInstance lock(&g_lock_0143bb14);
+00c14890	+     PKCProtectionInstance lock(&g_soundSystemLock);
+00c148c0	- extern PKCCriticalSection g_lock_0143bb14;        // 0x0143BB14
+00c148c0	+ extern PKCCriticalSection g_soundSystemLock;        // 0x0143BB14
+00c148c0	-     PKCProtectionInstance lock(&g_lock_0143bb14);
+00c148c0	+     PKCProtectionInstance lock(&g_soundSystemLock);
+00c14930	- extern PKCCriticalSection g_lock_0143bb14;        // 0x0143BB14
+00c14930	+ extern PKCCriticalSection g_soundSystemLock;        // 0x0143BB14
+00c14930	-     PKCProtectionInstance lock(&g_lock_0143bb14);
+00c14930	+     PKCProtectionInstance lock(&g_soundSystemLock);
+00c14970	- extern PKCCriticalSection g_lock_0143bb14;        // 0x0143BB14
+00c14970	+ extern PKCCriticalSection g_soundSystemLock;        // 0x0143BB14
+00c14970	-     PKCProtectionInstance lock(&g_lock_0143bb14);
+00c14970	+     PKCProtectionInstance lock(&g_soundSystemLock);
+00c149e0	- extern PKCCriticalSection g_lock_0143bb14;        // 0x0143BB14
+00c149e0	+ extern PKCCriticalSection g_soundSystemLock;        // 0x0143BB14
+00c149e0	-     PKCProtectionInstance lock(&g_lock_0143bb14);
+00c149e0	+     PKCProtectionInstance lock(&g_soundSystemLock);
+00c14b20	- extern PKCCriticalSection g_lock_0143bb14;        // 0x0143BB14
+00c14b20	+ extern PKCCriticalSection g_soundSystemLock;        // 0x0143BB14
+00c14b20	-     PKCProtectionInstance lock(&g_lock_0143bb14);
+00c14b20	+     PKCProtectionInstance lock(&g_soundSystemLock);
+00c14b50	- extern PKCCriticalSection g_lock_0143bb14;        // 0x0143BB14
+00c14b50	+ extern PKCCriticalSection g_soundSystemLock;        // 0x0143BB14
+00c14b50	-     PKCProtectionInstance lock(&g_lock_0143bb14);
+00c14b50	+     PKCProtectionInstance lock(&g_soundSystemLock);
+00c14bc0	- extern PKCCriticalSection g_lock_0143bb14;        // 0x0143BB14
+00c14bc0	+ extern PKCCriticalSection g_soundSystemLock;        // 0x0143BB14
+00c14bc0	-     PKCProtectionInstance lock(&g_lock_0143bb14);
+00c14bc0	+     PKCProtectionInstance lock(&g_soundSystemLock);
+00c14ca0	- extern PKCCriticalSection g_lock_0143bb14;        // 0x0143BB14
+00c14ca0	+ extern PKCCriticalSection g_soundSystemLock;        // 0x0143BB14
+00c14ca0	-     PKCProtectionInstance lock(&g_lock_0143bb14);
+00c14ca0	+     PKCProtectionInstance lock(&g_soundSystemLock);
+00c14d00	- extern PKCCriticalSection g_lock_0143bb14;        // 0x0143BB14
+00c14d00	+ extern PKCCriticalSection g_soundSystemLock;        // 0x0143BB14
+00c14d00	-     PKCProtectionInstance lock(&g_lock_0143bb14);
+00c14d00	+     PKCProtectionInstance lock(&g_soundSystemLock);
+00c14dd0	+ // Leaf: ?Advance@CActionSummonerLightning_00c14dd0@@QAEXXZ
+00c14dd0	+ // Flags: /O2 /Oy /W3 /EHsc
+00c14dd0	- extern PKCCriticalSection g_lock_0143bb14;        // 0x0143BB14
+00c14dd0	+ extern PKCCriticalSection g_soundSystemLock;        // 0x0143BB14
+00c14dd0	-     PKCProtectionInstance lock(&g_lock_0143bb14);
+00c14dd0	+     PKCProtectionInstance lock(&g_soundSystemLock);
+00c15aa0	+ // Leaf: ?Update@CTarget_00c08a80@@QAEXXZ
+00c15aa0	+ // Flags: /O2 /Oy /W3 /EHsc
+00c15aa0	- extern PKCCriticalSection g_lock_0143bb14;        // 0x0143BB14
+00c15aa0	+ extern PKCCriticalSection g_soundSystemLock;        // 0x0143BB14
+00c15aa0	-     PKCProtectionInstance lock(&g_lock_0143bb14);
+00c15aa0	+     PKCProtectionInstance lock(&g_soundSystemLock);
+00c15b00	+ // Leaf: ?HasAnimationTriggers@CAnimateThing_00c15b00@@QAE_NXZ
+00c15b00	+ // Flags: /O2 /Oy /W3 /EHsc
+00c15b00	- extern PKCCriticalSection g_lock_0143bb14;        // 0x0143BB14
+00c15b00	+ extern PKCCriticalSection g_soundSystemLock;        // 0x0143BB14
+00c15b00	-     PKCProtectionInstance lock(&g_lock_0143bb14);
+00c15b00	+     PKCProtectionInstance lock(&g_soundSystemLock);
+00c15b90	- extern PKCCriticalSection g_lock_0143bb14;                  // 0x0143BB14
+00c15b90	+ extern PKCCriticalSection g_soundSystemLock;                  // 0x0143BB14
+00c15b90	-     PKCProtectionInstance lock(&g_lock_0143bb14);
+00c15b90	+     PKCProtectionInstance lock(&g_soundSystemLock);
+00c15c00	- extern PKCCriticalSection g_lock_0143bb14;                  // 0x0143BB14
+00c15c00	+ extern PKCCriticalSection g_soundSystemLock;                  // 0x0143BB14
+00c15c00	-     PKCProtectionInstance lock(&g_lock_0143bb14);
+00c15c00	+     PKCProtectionInstance lock(&g_soundSystemLock);
+00c15c70	- extern PKCCriticalSection g_lock_0143bb14;        // 0x0143BB14
+00c15c70	+ extern PKCCriticalSection g_soundSystemLock;        // 0x0143BB14
+00c15c70	-     PKCProtectionInstance lock(&g_lock_0143bb14);
+00c15c70	+     PKCProtectionInstance lock(&g_soundSystemLock);
+00c15cd0	- extern PKCCriticalSection g_lock_0143bb14;  // 0x0143BB14: the module's critical section
+00c15cd0	+ extern PKCCriticalSection g_soundSystemLock;  // 0x0143BB14: the module's critical section
+00c15cd0	-     PKCProtectionInstance lock(&g_lock_0143bb14);
+00c15cd0	+     PKCProtectionInstance lock(&g_soundSystemLock);
+00c15d50	- extern PKCCriticalSection g_lock_0143bb14;  // 0x0143BB14: the module's critical section
+00c15d50	+ extern PKCCriticalSection g_soundSystemLock;  // 0x0143BB14: the module's critical section
+00c15d50	-     PKCProtectionInstance lock(&g_lock_0143bb14);
+00c15d50	+     PKCProtectionInstance lock(&g_soundSystemLock);
+00c15e30	- extern PKCCriticalSection g_lock_0143bb14;                  // 0x0143BB14
+00c15e30	+ extern PKCCriticalSection g_soundSystemLock;                  // 0x0143BB14
+00c15e30	-     PKCProtectionInstance lock(&g_lock_0143bb14);
+00c15e30	+     PKCProtectionInstance lock(&g_soundSystemLock);
+00c15ea0	- extern PKCCriticalSection g_lock_0143bb14;
+00c15ea0	+ extern PKCCriticalSection g_soundSystemLock;
+00c15ea0	-     PKCProtectionInstance lock(&g_lock_0143bb14);
+00c15ea0	+     PKCProtectionInstance lock(&g_soundSystemLock);
+00c15f10	- extern unsigned char g_AudioProfileSection_0143bb14[1];   // 0x0143BB14
+00c15f10	+ extern PKCCriticalSection g_soundSystemLock;   // 0x0143BB14
+00c15f10	-     PKCProtectionInstance lock((PKCCriticalSection*)g_AudioProfileSection_0143bb14);
+00c15f10	+     PKCProtectionInstance lock(&g_soundSystemLock);
+00c15f30	- extern PKCCriticalSection g_lock_0143bb14;               // 0x0143BB14
+00c15f30	+ extern PKCCriticalSection g_soundSystemLock;               // 0x0143BB14
+00c15f30	-     PKCProtectionInstance lock(&g_lock_0143bb14);
+00c15f30	+     PKCProtectionInstance lock(&g_soundSystemLock);
+00c15f60	- extern PKCCriticalSection g_lock_0143bb14;               // 0x0143BB14
+00c15f60	+ extern PKCCriticalSection g_soundSystemLock;               // 0x0143BB14
+00c15f60	-     PKCProtectionInstance lock(&g_lock_0143bb14);
+00c15f60	+     PKCProtectionInstance lock(&g_soundSystemLock);
+00c15f90	- extern PKCCriticalSection g_lock_0143bb14;               // 0x0143BB14
+00c15f90	+ extern PKCCriticalSection g_soundSystemLock;               // 0x0143BB14
+00c15f90	-     PKCProtectionInstance lock(&g_lock_0143bb14);
+00c15f90	+     PKCProtectionInstance lock(&g_soundSystemLock);
+00c15fc0	- extern PKCCriticalSection g_lock_0143bb14;              // 0x0143BB14
+00c15fc0	+ extern PKCCriticalSection g_soundSystemLock;              // 0x0143BB14
+00c15fc0	-     PKCProtectionInstance lock(&g_lock_0143bb14);
+00c15fc0	+     PKCProtectionInstance lock(&g_soundSystemLock);
+00c15ff0	- extern PKCCriticalSection g_lock_0143bb14;               // 0x0143BB14
+00c15ff0	+ extern PKCCriticalSection g_soundSystemLock;               // 0x0143BB14
+00c15ff0	-     PKCProtectionInstance lock(&g_lock_0143bb14);
+00c15ff0	+     PKCProtectionInstance lock(&g_soundSystemLock);
+00c16020	- extern PKCCriticalSection g_lock_0143bb14;               // 0x0143BB14
+00c16020	+ extern PKCCriticalSection g_soundSystemLock;               // 0x0143BB14
+00c16020	-     PKCProtectionInstance lock(&g_lock_0143bb14);
+00c16020	+     PKCProtectionInstance lock(&g_soundSystemLock);
+00c161a0	- extern PKCCriticalSection g_lock_0143bb14;                  // 0x0143BB14
+00c161a0	+ extern PKCCriticalSection g_soundSystemLock;                  // 0x0143BB14
+00c161a0	-     PKCProtectionInstance lock(&g_lock_0143bb14);
+00c161a0	+     PKCProtectionInstance lock(&g_soundSystemLock);
+00c16310	- extern PKCCriticalSection g_lock_0143bb14;
+00c16310	+ extern PKCCriticalSection g_soundSystemLock;
+00c16310	-     PKCProtectionInstance lock(&g_lock_0143bb14);
+00c16310	+     PKCProtectionInstance lock(&g_soundSystemLock);
+00c164b0	- extern PKCCriticalSection g_lock_0143bb14;
+00c164b0	+ extern PKCCriticalSection g_soundSystemLock;
+00c164b0	-     PKCProtectionInstance lock(&g_lock_0143bb14);
+00c164b0	+     PKCProtectionInstance lock(&g_soundSystemLock);
+00c169d0	+ // Leaf: ?Resize@CAutoDeleteArray_00c169d0@@QAEXK@Z
+00c169d0	+ // Flags: /O2 /Oy /W3 /EHsc
+00c169d0	- // Retail bytes:  ... mov ebx,[esp+18h] ; push esi ; mov esi,ecx ; mov eax,[esi+4] ; cmp ebx,eax ; je done ; test ebx,ebx ; jne grow ; test eax,eax ; je a ; mov eax,[esi] ; push eax ; call operator delete ; add esp,4 ; mov [esi],ebx ; a: mov dword ptr [esi+4],0 ; ... ret 4 ; grow: lea ecx,[ebx+ebx] ; push edi ; push ecx ; call operator new ; mov edi,eax ; add esp,4 ; test edi,edi ; jne copy ; mov edx,[g_pchNil] ; mov [esp+0Ch],edx ; mov edx,offset "d:\dev\audio\ver_fable_1.5_b\libpk\PKCAutoDeleteArray.h" ; lea ecx,[esp+0Ch] ; mov [esp+18h],eax ; call Append ; ... mov edx,39h ; ... call AppendNumber ; ... call Append ("EMEM") ; ... call Append ("\n") ; mov eax,[g_pfnLogSink] ; test eax,eax ; je skip ; mov ecx,[esp+0Ch] ; call eax ; skip: lea ecx,[esp+0Ch] ; mov dword ptr [esp+18h],-1 ; call ~CString ; lea ecx,[esp+20h] ; call CTrace::CTrace ; copy: mov eax,[esi+4] ; cmp eax,ebx ; mov ecx,ebx ; jae b ; mov ecx,eax ; b: test ecx,ecx ; je c ; xor eax,eax ; test ecx,ecx ; jbe c ; loop: mov edx,[esi] ; MOVunsigned short ; inc eax ; cmp eax,ecx ; jb loop ; c: mov eax,[esi] ; test eax,eax ; je d ; push eax ; call operator delete ; add esp,4 ; d: mov [esi],edi ; mov [esi+4],ebx ; pop edi ; done: ... ret 4
+00c169d0	+ // Retail bytes:  ... mov ebx,[esp+18h] ; push esi ; mov esi,ecx ; mov eax,[esi+4] ; cmp ebx,eax ; je done ; test ebx,ebx ; jne grow ; test eax,eax ; je a ; mov eax,[esi] ; push eax ; call operator delete ; add esp,4 ; mov [esi],ebx ; a: mov dword ptr [esi+4],0 ; ... ret 4 ; grow: lea ecx,[ebx+ebx] ; push edi ; push ecx ; call operator new ; mov edi,eax ; add esp,4 ; test edi,edi ; jne copy ; mov edx,[g_pchNil] ; mov [esp+0Ch],edx ; mov edx,offset "d:\dev\audio\ver_fable_1.5_b\libpk\PKCAutoDeleteArray.h" ; lea ecx,[esp+0Ch] ; mov [esp+18h],eax ; call Append ; ... mov edx,39h ; ... call AppendNumber ; ... call Append ("EMEM") ; ... call Append ("\n") ; mov eax,[g_pfnAssertHook] ; test eax,eax ; je skip ; mov ecx,[esp+0Ch] ; call eax ; skip: lea ecx,[esp+0Ch] ; mov dword ptr [esp+18h],-1 ; call ~CString ; lea ecx,[esp+20h] ; call CTrace::CTrace ; copy: mov eax,[esi+4] ; cmp eax,ebx ; mov ecx,ebx ; jae b ; mov ecx,eax ; b: test ecx,ecx ; je c ; xor eax,eax ; test ecx,ecx ; jbe c ; loop: mov edx,[esi] ; MOVunsigned short ; inc eax ; cmp eax,ecx ; jb loop ; c: mov eax,[esi] ; test eax,eax ; je d ; push eax ; call operator delete ; add esp,4 ; d: mov [esi],edi ; mov [esi+4],ebx ; pop edi ; done: ... ret 4
+00c169d0	- extern PFNLOGSINK_00c169d0 g_pfnLogSink_0143bb2c;   // 0x0143BB2C
+00c169d0	+ extern PFNLOGSINK_00c169d0 g_pfnAssertHook;   // 0x0143BB2C
+00c169d0	-             if (g_pfnLogSink_0143bb2c)
+00c169d0	-                 g_pfnLogSink_0143bb2c(line.m_pchData);
+00c169d0	+             if (g_pfnAssertHook)
+00c169d0	+                 g_pfnAssertHook(line.m_pchData);
+00c16b10	+ // Leaf: ?At@CAutoDeleteArray_00c16b10@@QAEPAGK@Z
+00c16b10	+ // Flags: /O2 /Oy /W3 /EHsc
+00c16b10	- // Retail bytes:  ... push ecx ; push ebx ; push esi ; mov ebx,ecx ; mov esi,[ebx+4] ; push edi ; mov edi,[esp+20h] ; cmp edi,esi ; jb done ; mov eax,[g_pchNil] ; mov [esp+0Ch],eax ; mov edx,offset "d:\dev\audio\ver_fable_1.5_b\libpk\PKCAutoDeleteArray.h" ; lea ecx,[esp+0Ch] ; mov dword ptr [esp+18h],0 ; call Append ; ... "(" ... mov edx,4Dh ; ... call AppendNumber ; ... ") : " ... "Index " ... mov edx,edi ; ... call AppendNumber(unsigned) ; ... " is out of range (" ... mov edx,esi ; ... call AppendNumber(unsigned) ; ... ")" ... "\n" ; mov eax,[g_pfnLogSink] ; test eax,eax ; je skip ; mov ecx,[esp+0Ch] ; call eax ; skip: lea ecx,[esp+0Ch] ; mov dword ptr [esp+18h],-1 ; call ~CString ; lea ecx,[esp+20h] ; call CTrace::CTrace ; done: mov ecx,[ebx] ; lea eax,[ecx+edi*2] ; ... ret 4
+00c16b10	+ // Retail bytes:  ... push ecx ; push ebx ; push esi ; mov ebx,ecx ; mov esi,[ebx+4] ; push edi ; mov edi,[esp+20h] ; cmp edi,esi ; jb done ; mov eax,[g_pchNil] ; mov [esp+0Ch],eax ; mov edx,offset "d:\dev\audio\ver_fable_1.5_b\libpk\PKCAutoDeleteArray.h" ; lea ecx,[esp+0Ch] ; mov dword ptr [esp+18h],0 ; call Append ; ... "(" ... mov edx,4Dh ; ... call AppendNumber ; ... ") : " ... "Index " ... mov edx,edi ; ... call AppendNumber(unsigned) ; ... " is out of range (" ... mov edx,esi ; ... call AppendNumber(unsigned) ; ... ")" ... "\n" ; mov eax,[g_pfnAssertHook] ; test eax,eax ; je skip ; mov ecx,[esp+0Ch] ; call eax ; skip: lea ecx,[esp+0Ch] ; mov dword ptr [esp+18h],-1 ; call ~CString ; lea ecx,[esp+20h] ; call CTrace::CTrace ; done: mov ecx,[ebx] ; lea eax,[ecx+edi*2] ; ... ret 4
+00c16b10	- extern PFNLOGSINK_00c16b10 g_pfnLogSink_0143bb2c;   // 0x0143BB2C
+00c16b10	+ extern PFNLOGSINK_00c16b10 g_pfnAssertHook;   // 0x0143BB2C
+00c16b10	-             if (g_pfnLogSink_0143bb2c)
+00c16b10	-                 g_pfnLogSink_0143bb2c(line.m_pchData);
+00c16b10	+             if (g_pfnAssertHook)
+00c16b10	+                 g_pfnAssertHook(line.m_pchData);
+00c17740	- // Leaf: GetChecked
+00c17740	+ // Leaf: ?GetChecked@CAutoDeletePointer@@QAEPAXXZ
+00c17740	- extern void (__fastcall* g_pfnErrorReport)(const char*);   // 0x0143BB2C
+00c17740	+ extern void (__fastcall* g_pfnAssertHook)(const char*);   // 0x0143BB2C
+00c17740	-             if (g_pfnErrorReport)
+00c17740	-                 g_pfnErrorReport(s.m_pBuffer);
+00c17740	+             if (g_pfnAssertHook)
+00c17740	+                 g_pfnAssertHook(s.m_pBuffer);
+00c17e60	- extern void (__fastcall* g_pfnErrorReport)(const char*);   // 0x0143BB2C
+00c17e60	+ extern void (__fastcall* g_pfnAssertHook)(const char*);   // 0x0143BB2C
+00c17e60	-             if (g_pfnErrorReport)
+00c17e60	-                 g_pfnErrorReport(s.m_pBuffer);
+00c17e60	+             if (g_pfnAssertHook)
+00c17e60	+                 g_pfnAssertHook(s.m_pBuffer);
+00c17f30	- extern void (__fastcall* g_pfnErrorReport)(const char*);   // 0x0143BB2C
+00c17f30	+ extern void (__fastcall* g_pfnAssertHook)(const char*);   // 0x0143BB2C
+00c17f30	-             if (g_pfnErrorReport)
+00c17f30	-                 g_pfnErrorReport(s.m_pBuffer);
+00c17f30	+             if (g_pfnAssertHook)
+00c17f30	+                 g_pfnAssertHook(s.m_pBuffer);
+00c18000	- extern void (__fastcall* g_pfnErrorReport)(const char*);   // 0x0143BB2C
+00c18000	+ extern void (__fastcall* g_pfnAssertHook)(const char*);   // 0x0143BB2C
+00c18000	-             if (g_pfnErrorReport)
+00c18000	-                 g_pfnErrorReport(s.m_pBuffer);
+00c18000	+             if (g_pfnAssertHook)
+00c18000	+                 g_pfnAssertHook(s.m_pBuffer);
+00c180d0	- extern void (__fastcall* g_pfnErrorReport)(const char*);   // 0x0143BB2C
+00c180d0	+ extern void (__fastcall* g_pfnAssertHook)(const char*);   // 0x0143BB2C
+00c180d0	-             if (g_pfnErrorReport)
+00c180d0	-                 g_pfnErrorReport(s.m_pBuffer);
+00c180d0	+             if (g_pfnAssertHook)
+00c180d0	+                 g_pfnAssertHook(s.m_pBuffer);
+00c18270	- extern void (__fastcall* g_pfnErrorReport)(const char*);   // 0x0143BB2C
+00c18270	+ extern void (__fastcall* g_pfnAssertHook)(const char*);   // 0x0143BB2C
+00c18270	-             if (g_pfnErrorReport)
+00c18270	-                 g_pfnErrorReport(s.m_pBuffer);
+00c18270	+             if (g_pfnAssertHook)
+00c18270	+                 g_pfnAssertHook(s.m_pBuffer);
+00c18340	- extern void (__fastcall* g_pfnErrorReport)(const char*);   // 0x0143BB2C
+00c18340	+ extern void (__fastcall* g_pfnAssertHook)(const char*);   // 0x0143BB2C
+00c18340	-             if (g_pfnErrorReport)
+00c18340	-                 g_pfnErrorReport(s.m_pBuffer);
+00c18340	+             if (g_pfnAssertHook)
+00c18340	+                 g_pfnAssertHook(s.m_pBuffer);
+00c18410	- extern void (__fastcall* g_pfnErrorReport)(const char*);   // 0x0143BB2C
+00c18410	+ extern void (__fastcall* g_pfnAssertHook)(const char*);   // 0x0143BB2C
+00c18410	-             if (g_pfnErrorReport)
+00c18410	-                 g_pfnErrorReport(s.m_pBuffer);
+00c18410	+             if (g_pfnAssertHook)
+00c18410	+                 g_pfnAssertHook(s.m_pBuffer);
+00c187a0	- extern void (__fastcall* g_pfnErrorReport)(const char*);   // 0x0143BB2C
+00c187a0	+ extern void (__fastcall* g_pfnAssertHook)(const char*);   // 0x0143BB2C
+00c187a0	-             if (g_pfnErrorReport)
+00c187a0	-                 g_pfnErrorReport(s.m_pBuffer);
+00c187a0	+             if (g_pfnAssertHook)
+00c187a0	+                 g_pfnAssertHook(s.m_pBuffer);
+00c18870	- //   trace stream (CString 0x00C0DEC0 / 0x00C0DF00 / ~0x00C0BA40, _afxPchNil 0x0139C900, g_pfnErrorReport 0x0143BB2C,
+00c18870	+ //   trace stream (CString 0x00C0DEC0 / 0x00C0DF00 / ~0x00C0BA40, _afxPchNil 0x0139C900, g_pfnAssertHook 0x0143BB2C,
+00c18870	- extern void (__fastcall* g_pfnErrorReport)(const char*);   // 0x0143BB2C
+00c18870	+ extern void (__fastcall* g_pfnAssertHook)(const char*);   // 0x0143BB2C
+00c18870	-             if (g_pfnErrorReport)
+00c18870	-                 g_pfnErrorReport(s.m_pBuffer);
+00c18870	+             if (g_pfnAssertHook)
+00c18870	+                 g_pfnAssertHook(s.m_pBuffer);
+00c18870	-                 if (g_pfnErrorReport)
+00c18870	-                     g_pfnErrorReport(s.m_pBuffer);
+00c18870	+                 if (g_pfnAssertHook)
+00c18870	+                     g_pfnAssertHook(s.m_pBuffer);
+00c191b0	-     void* m_pBuffer;
+00c191b0	-     CString(void* buffer) : m_pBuffer(buffer) { }
+00c191b0	+     char* m_pBuffer;
+00c191b0	+     CString(char* buffer) : m_pBuffer(buffer) { }
+00c191b0	- typedef void (__fastcall* PFNLOGSINK_00c191b0)(void* buffer);
+00c191b0	+ typedef void (__fastcall* PFNLOGSINK_00c191b0)(const char* text);
+00c191b0	- extern PFNLOGSINK_00c191b0 g_pfnLogSink_0143bb2c;   // 0x0143BB2C
+00c191b0	+ extern PFNLOGSINK_00c191b0 g_pfnAssertHook;   // 0x0143BB2C
+00c191b0	-     if (g_pfnLogSink_0143bb2c)
+00c191b0	-         g_pfnLogSink_0143bb2c(line.m_pBuffer);
+00c191b0	+     if (g_pfnAssertHook)
+00c191b0	+         g_pfnAssertHook(line.m_pBuffer);
+00c19340	- extern void (__fastcall* g_pfnErrorReport)(const char*);   // 0x0143BB2C
+00c19340	+ extern void (__fastcall* g_pfnAssertHook)(const char*);   // 0x0143BB2C
+00c19340	-                 if (g_pfnErrorReport)
+00c19340	-                     g_pfnErrorReport(s.m_pchData);
+00c19340	+                 if (g_pfnAssertHook)
+00c19340	+                     g_pfnAssertHook(s.m_pchData);
+00c19760	- extern PKCCriticalSection g_lock_0143bb14;        // 0x0143BB14
+00c19760	+ extern PKCCriticalSection g_soundSystemLock;        // 0x0143BB14
+00c19760	-     PKCProtectionInstance lock(&g_lock_0143bb14);
+00c19760	+     PKCProtectionInstance lock(&g_soundSystemLock);
+00c19850	- extern PKCCriticalSection g_lock_0143bb14;        // 0x0143BB14
+00c19850	+ extern PKCCriticalSection g_soundSystemLock;        // 0x0143BB14
+00c19850	-     PKCProtectionInstance lock(&g_lock_0143bb14);
+00c19850	+     PKCProtectionInstance lock(&g_soundSystemLock);
+00c198c0	- extern PKCCriticalSection g_lock_0143bb14;        // 0x0143BB14
+00c198c0	+ extern PKCCriticalSection g_soundSystemLock;        // 0x0143BB14
+00c198c0	-     PKCProtectionInstance lock(&g_lock_0143bb14);
+00c198c0	+     PKCProtectionInstance lock(&g_soundSystemLock);
+00c199a0	- extern PKCCriticalSection g_lock_0143bb14;        // 0x0143BB14
+00c199a0	+ extern PKCCriticalSection g_soundSystemLock;        // 0x0143BB14
+00c199a0	-     PKCProtectionInstance lock(&g_lock_0143bb14);
+00c199a0	+     PKCProtectionInstance lock(&g_soundSystemLock);
+00c19ad0	- extern PKCCriticalSection g_lock_0143bb14;        // 0x0143BB14
+00c19ad0	+ extern PKCCriticalSection g_soundSystemLock;        // 0x0143BB14
+00c19ad0	-     PKCProtectionInstance lock(&g_lock_0143bb14);
+00c19ad0	+     PKCProtectionInstance lock(&g_soundSystemLock);
+00c19b70	- extern PKCCriticalSection g_lock_0143bb14;        // 0x0143BB14
+00c19b70	+ extern PKCCriticalSection g_soundSystemLock;        // 0x0143BB14
+00c19b70	-     PKCProtectionInstance lock(&g_lock_0143bb14);
+00c19b70	+     PKCProtectionInstance lock(&g_soundSystemLock);
+00c19c10	- extern PKCCriticalSection g_lock_0143bb14;        // 0x0143BB14
+00c19c10	+ extern PKCCriticalSection g_soundSystemLock;        // 0x0143BB14
+00c19c10	-     PKCProtectionInstance lock(&g_lock_0143bb14);
+00c19c10	+     PKCProtectionInstance lock(&g_soundSystemLock);
+00c19cb0	- extern PKCCriticalSection g_lock_0143bb14;        // 0x0143BB14
+00c19cb0	+ extern PKCCriticalSection g_soundSystemLock;        // 0x0143BB14
+00c19cb0	-     PKCProtectionInstance lock(&g_lock_0143bb14);
+00c19cb0	+     PKCProtectionInstance lock(&g_soundSystemLock);
+00c19d20	- extern PKCCriticalSection g_lock_0143bb14;        // 0x0143BB14
+00c19d20	+ extern PKCCriticalSection g_soundSystemLock;        // 0x0143BB14
+00c19d20	-     PKCProtectionInstance lock(&g_lock_0143bb14);
+00c19d20	+     PKCProtectionInstance lock(&g_soundSystemLock);
+00c19d90	- extern PKCCriticalSection g_lock_0143bb14;        // 0x0143BB14
+00c19d90	+ extern PKCCriticalSection g_soundSystemLock;        // 0x0143BB14
+00c19d90	-     PKCProtectionInstance lock(&g_lock_0143bb14);
+00c19d90	+     PKCProtectionInstance lock(&g_soundSystemLock);
+00c1a370	- //   hook g_pfnErrorReport 0x0143BB2C, CDebugBreak 0x00C16750: the dominant landed spellings), KERNEL32 CloseHandle (import
+00c1a370	+ //   hook g_pfnAssertHook 0x0143BB2C, CDebugBreak 0x00C16750: the dominant landed spellings), KERNEL32 CloseHandle (import
+00c1a370	- extern void (__fastcall* g_pfnErrorReport)(const char*);   // 0x0143BB2C
+00c1a370	+ extern void (__fastcall* g_pfnAssertHook)(const char*);   // 0x0143BB2C
+00c1a370	-         if (g_pfnErrorReport)
+00c1a370	-             g_pfnErrorReport(s.m_pBuffer);
+00c1a370	+         if (g_pfnAssertHook)
+00c1a370	+             g_pfnAssertHook(s.m_pBuffer);
+00c1a370	-             if (g_pfnErrorReport)
+00c1a370	-                 g_pfnErrorReport(s.m_pBuffer);
+00c1a370	+             if (g_pfnAssertHook)
+00c1a370	+                 g_pfnAssertHook(s.m_pBuffer);
+00c1a510	- //   g_pfnErrorReport 0x0143BB2C) and CDebugBreak 0x00C16750.
+00c1a510	+ //   g_pfnAssertHook 0x0143BB2C) and CDebugBreak 0x00C16750.
+00c1a510	- extern void (__fastcall* g_pfnErrorReport)(const char*);   // 0x0143BB2C
+00c1a510	+ extern void (__fastcall* g_pfnAssertHook)(const char*);   // 0x0143BB2C
+00c1a510	-         if (g_pfnErrorReport)
+00c1a510	-             g_pfnErrorReport(s.m_pBuffer);
+00c1a510	+         if (g_pfnAssertHook)
+00c1a510	+             g_pfnAssertHook(s.m_pBuffer);
+00c1a510	-         if (g_pfnErrorReport)
+00c1a510	-             g_pfnErrorReport(s.m_pBuffer);
+00c1a510	+         if (g_pfnAssertHook)
+00c1a510	+             g_pfnAssertHook(s.m_pBuffer);
+00c1a510	-             if (g_pfnErrorReport)
+00c1a510	-                 g_pfnErrorReport(s.m_pBuffer);
+00c1a510	+             if (g_pfnAssertHook)
+00c1a510	+                 g_pfnAssertHook(s.m_pBuffer);
+00c1a510	-             if (g_pfnErrorReport)
+00c1a510	-                 g_pfnErrorReport(s.m_pBuffer);
+00c1a510	+             if (g_pfnAssertHook)
+00c1a510	+                 g_pfnAssertHook(s.m_pBuffer);
+00c1a9c0	- extern void (__fastcall* g_pfnErrorReport)(const char*);   // 0x0143BB2C
+00c1a9c0	+ extern void (__fastcall* g_pfnAssertHook)(const char*);   // 0x0143BB2C
+00c1a9c0	-                     if (g_pfnErrorReport)
+00c1a9c0	-                         g_pfnErrorReport(s.m_pBuffer);
+00c1a9c0	+                     if (g_pfnAssertHook)
+00c1a9c0	+                         g_pfnAssertHook(s.m_pBuffer);
+00c1a9c0	-                     if (g_pfnErrorReport)
+00c1a9c0	-                         g_pfnErrorReport(s.m_pBuffer);
+00c1a9c0	+                     if (g_pfnAssertHook)
+00c1a9c0	+                         g_pfnAssertHook(s.m_pBuffer);
+00c1c110	- extern PKCCriticalSection g_lock_0143bb14;        // 0x0143BB14
+00c1c110	+ extern PKCCriticalSection g_soundSystemLock;        // 0x0143BB14
+00c1c110	-     PKCProtectionInstance lock(&g_lock_0143bb14);
+00c1c110	+     PKCProtectionInstance lock(&g_soundSystemLock);
+00c1de50	- extern void (__fastcall* g_pfnErrorReport)(const char*);   // 0x0143BB2C
+00c1de50	+ extern void (__fastcall* g_pfnAssertHook)(const char*);   // 0x0143BB2C
+00c1de50	-             if (g_pfnErrorReport)
+00c1de50	-                 g_pfnErrorReport(s.m_pBuffer);
+00c1de50	+             if (g_pfnAssertHook)
+00c1de50	+                 g_pfnAssertHook(s.m_pBuffer);
+00c1e280	- extern PKCCriticalSection g_lock_0143bb14;        // 0x0143BB14
+00c1e280	+ extern PKCCriticalSection g_soundSystemLock;        // 0x0143BB14
+00c1e280	-     PKCProtectionInstance lock(&g_lock_0143bb14);
+00c1e280	+     PKCProtectionInstance lock(&g_soundSystemLock);
+00c1e300	- extern PKCCriticalSection g_lock_0143bb14;        // 0x0143BB14
+00c1e300	+ extern PKCCriticalSection g_soundSystemLock;        // 0x0143BB14
+00c1e300	-     PKCProtectionInstance lock(&g_lock_0143bb14);
+00c1e300	+     PKCProtectionInstance lock(&g_soundSystemLock);
+00c1e4d0	- extern PKCCriticalSection g_lock_0143bb14;        // 0x0143BB14
+00c1e4d0	+ extern PKCCriticalSection g_soundSystemLock;        // 0x0143BB14
+00c1e4d0	-     PKCProtectionInstance lock(&g_lock_0143bb14);
+00c1e4d0	+     PKCProtectionInstance lock(&g_soundSystemLock);
+00c1e500	- extern PKCCriticalSection g_lock_0143bb14;        // 0x0143BB14
+00c1e500	+ extern PKCCriticalSection g_soundSystemLock;        // 0x0143BB14
+00c1e500	-     PKCProtectionInstance lock(&g_lock_0143bb14);
+00c1e500	+     PKCProtectionInstance lock(&g_soundSystemLock);
+00c1e570	- extern PKCCriticalSection g_lock_0143bb14;        // 0x0143BB14
+00c1e570	+ extern PKCCriticalSection g_soundSystemLock;        // 0x0143BB14
+00c1e570	-     PKCProtectionInstance lock(&g_lock_0143bb14);
+00c1e570	+     PKCProtectionInstance lock(&g_soundSystemLock);
+00c25a50	- // Leaf: InitiateShutdown
+00c25a50	+ // Leaf: ?InitiateShutdown@PKCTimerManager@@QAEXXZ
+00c25a50	- extern PFNLOGSINK g_pfnLogSink;                 // 0x0143BB2C
+00c25a50	+ extern PFNLOGSINK g_pfnAssertHook;                 // 0x0143BB2C
+00c25a50	-             if (g_pfnLogSink)
+00c25a50	-                 g_pfnLogSink(line.m_pchData);
+00c25a50	+             if (g_pfnAssertHook)
+00c25a50	+                 g_pfnAssertHook(line.m_pchData);
+00c267e0	- extern PKCCriticalSection g_lock_0143bb14;                  // 0x0143BB14
+00c267e0	+ extern PKCCriticalSection g_soundSystemLock;                  // 0x0143BB14
+00c267e0	-     PKCProtectionInstance lock(&g_lock_0143bb14);
+00c267e0	+     PKCProtectionInstance lock(&g_soundSystemLock);
+00c26de0	- extern PKCCriticalSection g_lock_0143bb14;        // 0x0143BB14
+00c26de0	+ extern PKCCriticalSection g_soundSystemLock;        // 0x0143BB14
+00c26de0	-     PKCProtectionInstance lock(&g_lock_0143bb14);
+00c26de0	+     PKCProtectionInstance lock(&g_soundSystemLock);
+00c29ec0	- extern PKCCriticalSection g_lock_0143bb14;
+00c29ec0	+ extern PKCCriticalSection g_soundSystemLock;
+00c29f70	- extern PKCCriticalSection g_lock_0143bb14;
+00c29f70	+ extern PKCCriticalSection g_soundSystemLock;
+00c29fc0	- // Leaf: ??0PKCSemaphore
+00c29fc0	+ // Leaf: ??0PKCSemaphore@@QAE@JJ@Z
+00c29fc0	- extern void (__fastcall* g_pfnErrorReport)(const char* text);   // 0x0143BB2C
+00c29fc0	+ extern void (__fastcall* g_pfnAssertHook)(const char* text);   // 0x0143BB2C
+00c29fc0	-             if (g_pfnErrorReport)                                                           \
+00c29fc0	-                 g_pfnErrorReport(s.m_pBuffer);                                              \
+00c29fc0	+             if (g_pfnAssertHook)                                                           \
+00c29fc0	+                 g_pfnAssertHook(s.m_pBuffer);                                              \
+00c2a090	- // Leaf: ?Wait@PKCSemaphore
+00c2a090	+ // Leaf: ?Wait@PKCSemaphore@@QAEXXZ
+00c2a090	- extern void (__fastcall* g_pfnErrorReport)(const char* text);   // 0x0143BB2C
+00c2a090	+ extern void (__fastcall* g_pfnAssertHook)(const char* text);   // 0x0143BB2C
+00c2a090	-             if (g_pfnErrorReport)                                                           \
+00c2a090	-                 g_pfnErrorReport(s.m_pBuffer);                                              \
+00c2a090	+             if (g_pfnAssertHook)                                                           \
+00c2a090	+                 g_pfnAssertHook(s.m_pBuffer);                                              \
+00c2a150	- // Leaf: ?Release@PKCSemaphore
+00c2a150	+ // Leaf: ?Release@PKCSemaphore@@QAEXXZ
+00c2a150	- extern void (__fastcall* g_pfnErrorReport)(const char* text);   // 0x0143BB2C
+00c2a150	+ extern void (__fastcall* g_pfnAssertHook)(const char* text);   // 0x0143BB2C
+00c2a150	-             if (g_pfnErrorReport)                                                           \
+00c2a150	-                 g_pfnErrorReport(s.m_pBuffer);                                              \
+00c2a150	+             if (g_pfnAssertHook)                                                           \
+00c2a150	+                 g_pfnAssertHook(s.m_pBuffer);                                              \
+00c2c590	- extern PKCCriticalSection g_lock_0143bb14;        // 0x0143BB14
+00c2c590	+ extern PKCCriticalSection g_soundSystemLock;        // 0x0143BB14
+00c2c590	-     PKCProtectionInstance lock(&g_lock_0143bb14);
+00c2c590	+     PKCProtectionInstance lock(&g_soundSystemLock);
+00c2c600	- extern PKCCriticalSection g_lock_0143bb14;        // 0x0143BB14
+00c2c600	+ extern PKCCriticalSection g_soundSystemLock;        // 0x0143BB14
+00c2c600	-     PKCProtectionInstance lock(&g_lock_0143bb14);
+00c2c600	+     PKCProtectionInstance lock(&g_soundSystemLock);
+00c2c750	- extern PKCCriticalSection g_lock_0143bb14;        // 0x0143BB14
+00c2c750	+ extern PKCCriticalSection g_soundSystemLock;        // 0x0143BB14
+00c2c750	-     PKCProtectionInstance lock(&g_lock_0143bb14);
+00c2c750	+     PKCProtectionInstance lock(&g_soundSystemLock);
+00c2c7e0	- extern PKCCriticalSection g_lock_0143bb14;        // 0x0143BB14
+00c2c7e0	+ extern PKCCriticalSection g_soundSystemLock;        // 0x0143BB14
+00c2c7e0	-     PKCProtectionInstance lock(&g_lock_0143bb14);
+00c2c7e0	+     PKCProtectionInstance lock(&g_soundSystemLock);
+00c2c8f0	- extern PKCCriticalSection g_lock_0143bb14;        // 0x0143BB14
+00c2c8f0	+ extern PKCCriticalSection g_soundSystemLock;        // 0x0143BB14
+00c2c8f0	-     PKCProtectionInstance lock(&g_lock_0143bb14);
+00c2c8f0	+     PKCProtectionInstance lock(&g_soundSystemLock);
+00c2c970	- extern PKCCriticalSection g_lock_0143bb14;        // 0x0143BB14
+00c2c970	+ extern PKCCriticalSection g_soundSystemLock;        // 0x0143BB14
+00c2c970	-     PKCProtectionInstance lock(&g_lock_0143bb14);
+00c2c970	+     PKCProtectionInstance lock(&g_soundSystemLock);
+00c2c9d0	- extern PKCCriticalSection g_lock_0143bb14;        // 0x0143BB14
+00c2c9d0	+ extern PKCCriticalSection g_soundSystemLock;        // 0x0143BB14
+00c2c9d0	-     PKCProtectionInstance lock(&g_lock_0143bb14);
+00c2c9d0	+     PKCProtectionInstance lock(&g_soundSystemLock);
+00c2ca40	- extern PKCCriticalSection g_lock_0143bb14;        // 0x0143BB14
+00c2ca40	+ extern PKCCriticalSection g_soundSystemLock;        // 0x0143BB14
+00c2ca40	-     PKCProtectionInstance lock(&g_lock_0143bb14);
+00c2ca40	+     PKCProtectionInstance lock(&g_soundSystemLock);
+00c2cad0	- extern PKCCriticalSection g_lock_0143bb14;        // 0x0143BB14
+00c2cad0	+ extern PKCCriticalSection g_soundSystemLock;        // 0x0143BB14
+00c2cad0	-     PKCProtectionInstance lock(&g_lock_0143bb14);
+00c2cad0	+     PKCProtectionInstance lock(&g_soundSystemLock);
+00c312c0	+ // Leaf: ?CreateEntry@CAutoMapOwner_00c312c0@@QAEPAUCEntry_00c312c0@@PBQAX@Z
+00c312c0	+ // Flags: /O2 /Oy /W3 /EHsc
+00c312c0	- // Retail bytes:  ... push 20h ; mov edi,ecx ; call operator new ; add esp,4 ; mov [esp+8],eax ; test eax,eax ; mov dword ptr [esp+14h],0 ; je null ; mov ecx,[esp+1Ch] ; mov edx,[ecx] ; push edx ; mov ecx,eax ; call CEntry::CEntry ; mov esi,eax ; jmp got ; null: xor esi,esi ; got: test esi,esi ; mov dword ptr [esp+14h],-1 ; jne reg ; mov edx,[g_pchNil] ; mov [esp+8],edx ; mov edx,offset "d:\dev\audio\ver_fable_1.5_b\libpk\PKCAutoMap.h" ; lea ecx,[esp+8] ; mov dword ptr [esp+14h],1 ; call Append ; ... mov edx,28h ; ... call AppendNumber ; ... call Append ("EMEM") ; ... call Append ("\n") ; mov eax,[g_pfnLogSink] ; test eax,eax ; je skip ; mov ecx,[esp+8] ; call eax ; skip: lea ecx,[esp+8] ; mov dword ptr [esp+14h],-1 ; call ~CString ; lea ecx,[esp+1Ch] ; call CTrace::CTrace ; reg: mov eax,[edi] ; push esi ; mov ecx,edi ; call [eax+24h] ; ... mov eax,esi ; ... ret 4
+00c312c0	+ // Retail bytes:  ... push 20h ; mov edi,ecx ; call operator new ; add esp,4 ; mov [esp+8],eax ; test eax,eax ; mov dword ptr [esp+14h],0 ; je null ; mov ecx,[esp+1Ch] ; mov edx,[ecx] ; push edx ; mov ecx,eax ; call CEntry::CEntry ; mov esi,eax ; jmp got ; null: xor esi,esi ; got: test esi,esi ; mov dword ptr [esp+14h],-1 ; jne reg ; mov edx,[g_pchNil] ; mov [esp+8],edx ; mov edx,offset "d:\dev\audio\ver_fable_1.5_b\libpk\PKCAutoMap.h" ; lea ecx,[esp+8] ; mov dword ptr [esp+14h],1 ; call Append ; ... mov edx,28h ; ... call AppendNumber ; ... call Append ("EMEM") ; ... call Append ("\n") ; mov eax,[g_pfnAssertHook] ; test eax,eax ; je skip ; mov ecx,[esp+8] ; call eax ; skip: lea ecx,[esp+8] ; mov dword ptr [esp+14h],-1 ; call ~CString ; lea ecx,[esp+1Ch] ; call CTrace::CTrace ; reg: mov eax,[edi] ; push esi ; mov ecx,edi ; call [eax+24h] ; ... mov eax,esi ; ... ret 4
+00c312c0	- extern PFNLOGSINK_00c312c0 g_pfnLogSink_0143bb2c;   // 0x0143BB2C
+00c312c0	+ extern PFNLOGSINK_00c312c0 g_pfnAssertHook;   // 0x0143BB2C
+00c312c0	-             if (g_pfnLogSink_0143bb2c)
+00c312c0	-                 g_pfnLogSink_0143bb2c(line.m_pchData);
+00c312c0	+             if (g_pfnAssertHook)
+00c312c0	+                 g_pfnAssertHook(line.m_pchData);
+00c31560	+ // Leaf: ?CreateEntry@CAutoMapOwner_00c31560@@QAEPAUCEntry_00c31560@@PBQAX@Z
+00c31560	+ // Flags: /O2 /Oy /W3 /EHsc
+00c31560	- // Retail bytes:  ... push 30h ; mov edi,ecx ; call operator new ; add esp,4 ; mov [esp+8],eax ; test eax,eax ; mov dword ptr [esp+14h],0 ; je null ; mov ecx,[esp+1Ch] ; mov edx,[ecx] ; push edx ; mov ecx,eax ; call CEntry::CEntry ; mov esi,eax ; jmp got ; null: xor esi,esi ; got: test esi,esi ; mov dword ptr [esp+14h],-1 ; jne reg ; mov edx,[g_pchNil] ; mov [esp+8],edx ; mov edx,offset "d:\dev\audio\ver_fable_1.5_b\libpk\PKCAutoMap.h" ; lea ecx,[esp+8] ; mov dword ptr [esp+14h],1 ; call Append ; ... mov edx,28h ; ... call AppendNumber ; ... call Append ("EMEM") ; ... call Append ("\n") ; mov eax,[g_pfnLogSink] ; test eax,eax ; je skip ; mov ecx,[esp+8] ; call eax ; skip: lea ecx,[esp+8] ; mov dword ptr [esp+14h],-1 ; call ~CString ; lea ecx,[esp+1Ch] ; call CTrace::CTrace ; reg: mov eax,[edi] ; push esi ; mov ecx,edi ; call [eax+24h] ; ... mov eax,esi ; ... ret 4
+00c31560	+ // Retail bytes:  ... push 30h ; mov edi,ecx ; call operator new ; add esp,4 ; mov [esp+8],eax ; test eax,eax ; mov dword ptr [esp+14h],0 ; je null ; mov ecx,[esp+1Ch] ; mov edx,[ecx] ; push edx ; mov ecx,eax ; call CEntry::CEntry ; mov esi,eax ; jmp got ; null: xor esi,esi ; got: test esi,esi ; mov dword ptr [esp+14h],-1 ; jne reg ; mov edx,[g_pchNil] ; mov [esp+8],edx ; mov edx,offset "d:\dev\audio\ver_fable_1.5_b\libpk\PKCAutoMap.h" ; lea ecx,[esp+8] ; mov dword ptr [esp+14h],1 ; call Append ; ... mov edx,28h ; ... call AppendNumber ; ... call Append ("EMEM") ; ... call Append ("\n") ; mov eax,[g_pfnAssertHook] ; test eax,eax ; je skip ; mov ecx,[esp+8] ; call eax ; skip: lea ecx,[esp+8] ; mov dword ptr [esp+14h],-1 ; call ~CString ; lea ecx,[esp+1Ch] ; call CTrace::CTrace ; reg: mov eax,[edi] ; push esi ; mov ecx,edi ; call [eax+24h] ; ... mov eax,esi ; ... ret 4
+00c31560	- extern PFNLOGSINK_00c31560 g_pfnLogSink_0143bb2c;   // 0x0143BB2C
+00c31560	+ extern PFNLOGSINK_00c31560 g_pfnAssertHook;   // 0x0143BB2C
+00c31560	-             if (g_pfnLogSink_0143bb2c)
+00c31560	-                 g_pfnLogSink_0143bb2c(line.m_pchData);
+00c31560	+             if (g_pfnAssertHook)
+00c31560	+                 g_pfnAssertHook(line.m_pchData);
+00c31710	+ // Leaf: ?CreateEntry@CAutoMapOwner_00c31710@@QAEPAUCEntry_00c31710@@PAX@Z
+00c31710	+ // Flags: /O2 /Oy /W3 /EHsc
+00c31710	- // Retail bytes:  ... push 0Ch ; mov edi,ecx ; call operator new ; add esp,4 ; mov [esp+8],eax ; test eax,eax ; mov dword ptr [esp+14h],0 ; je null ; mov ecx,[esp+1Ch] ; push ecx ; mov ecx,eax ; call CEntry::CEntry ; mov esi,eax ; jmp got ; null: xor esi,esi ; got: test esi,esi ; mov dword ptr [esp+14h],-1 ; jne reg ; mov edx,[g_pchNil] ; mov [esp+8],edx ; mov edx,offset "d:\dev\audio\ver_fable_1.5_b\libpk\PKCAutoMap.h" ; lea ecx,[esp+8] ; mov dword ptr [esp+14h],1 ; call Append ; ... mov edx,28h ; ... call AppendNumber ; ... call Append ("EMEM") ; ... call Append ("\n") ; mov eax,[g_pfnLogSink] ; test eax,eax ; je skip ; mov ecx,[esp+8] ; call eax ; skip: lea ecx,[esp+8] ; mov dword ptr [esp+14h],-1 ; call ~CString ; lea ecx,[esp+1Ch] ; call CTrace::CTrace ; reg: mov eax,[edi] ; push esi ; mov ecx,edi ; call [eax+24h] ; ... mov eax,esi ; ... ret 4
+00c31710	+ // Retail bytes:  ... push 0Ch ; mov edi,ecx ; call operator new ; add esp,4 ; mov [esp+8],eax ; test eax,eax ; mov dword ptr [esp+14h],0 ; je null ; mov ecx,[esp+1Ch] ; push ecx ; mov ecx,eax ; call CEntry::CEntry ; mov esi,eax ; jmp got ; null: xor esi,esi ; got: test esi,esi ; mov dword ptr [esp+14h],-1 ; jne reg ; mov edx,[g_pchNil] ; mov [esp+8],edx ; mov edx,offset "d:\dev\audio\ver_fable_1.5_b\libpk\PKCAutoMap.h" ; lea ecx,[esp+8] ; mov dword ptr [esp+14h],1 ; call Append ; ... mov edx,28h ; ... call AppendNumber ; ... call Append ("EMEM") ; ... call Append ("\n") ; mov eax,[g_pfnAssertHook] ; test eax,eax ; je skip ; mov ecx,[esp+8] ; call eax ; skip: lea ecx,[esp+8] ; mov dword ptr [esp+14h],-1 ; call ~CString ; lea ecx,[esp+1Ch] ; call CTrace::CTrace ; reg: mov eax,[edi] ; push esi ; mov ecx,edi ; call [eax+24h] ; ... mov eax,esi ; ... ret 4
+00c31710	- extern PFNLOGSINK_00c31710 g_pfnLogSink_0143bb2c;   // 0x0143BB2C
+00c31710	+ extern PFNLOGSINK_00c31710 g_pfnAssertHook;   // 0x0143BB2C
+00c31710	-             if (g_pfnLogSink_0143bb2c)
+00c31710	-                 g_pfnLogSink_0143bb2c(line.m_pchData);
+00c31710	+             if (g_pfnAssertHook)
+00c31710	+                 g_pfnAssertHook(line.m_pchData);
+00c31a70	- // Leaf: ValidateWriter
+00c31a70	+ // Leaf: ?ValidateWriter@PKSerialiseCParser@@QAEPAVPKSerialiseCWriter@@XZ
+00c31a70	- extern PFNLOGSINK g_pfnLogSink;                     // 0x0143BB2C
+00c31a70	+ extern PFNLOGSINK g_pfnAssertHook;                     // 0x0143BB2C
+00c31a70	-             if (g_pfnLogSink)
+00c31a70	-                 g_pfnLogSink(line.m_pchData);
+00c31a70	+             if (g_pfnAssertHook)
+00c31a70	+                 g_pfnAssertHook(line.m_pchData);
+00c31b90	- extern PFNLOGSINK g_pfnLogSink;                    // 0x0143BB2C
+00c31b90	+ extern PFNLOGSINK g_pfnAssertHook;                    // 0x0143BB2C
+00c31b90	-                 if (g_pfnLogSink)
+00c31b90	-                     g_pfnLogSink(line.m_pchData);
+00c31b90	+                 if (g_pfnAssertHook)
+00c31b90	+                     g_pfnAssertHook(line.m_pchData);
+00c324f0	- extern PFNLOGSINK_00c324f0 g_pfnLogSink_0143bb2c;   // 0x0143BB2C
+00c324f0	+ extern PFNLOGSINK_00c324f0 g_pfnAssertHook;   // 0x0143BB2C
+00c324f0	-             if (g_pfnLogSink_0143bb2c)
+00c324f0	-                 g_pfnLogSink_0143bb2c(line.m_pchData);
+00c324f0	+             if (g_pfnAssertHook)
+00c324f0	+                 g_pfnAssertHook(line.m_pchData);
+00c325f0	- extern void (__fastcall* g_pfnErrorReport)(const char*);   // 0x0143BB2C
+00c325f0	+ extern void (__fastcall* g_pfnAssertHook)(const char*);   // 0x0143BB2C
+00c325f0	-             if (g_pfnErrorReport)
+00c325f0	-                 g_pfnErrorReport(s.m_pBuffer);
+00c325f0	+             if (g_pfnAssertHook)
+00c325f0	+                 g_pfnAssertHook(s.m_pBuffer);
+00c326d0	- extern void (__fastcall* g_pfnErrorReport)(const char*);   // 0x0143BB2C
+00c326d0	+ extern void (__fastcall* g_pfnAssertHook)(const char*);   // 0x0143BB2C
+00c326d0	-             if (g_pfnErrorReport)
+00c326d0	-                 g_pfnErrorReport(s.m_pBuffer);
+00c326d0	+             if (g_pfnAssertHook)
+00c326d0	+                 g_pfnAssertHook(s.m_pBuffer);
+00c327b0	- extern PFNLOGSINK_00c327b0 g_pfnLogSink_0143bb2c;   // 0x0143BB2C
+00c327b0	+ extern PFNLOGSINK_00c327b0 g_pfnAssertHook;   // 0x0143BB2C
+00c327b0	-                 if (g_pfnLogSink_0143bb2c)
+00c327b0	-                     g_pfnLogSink_0143bb2c(line.m_pchData);
+00c327b0	+                 if (g_pfnAssertHook)
+00c327b0	+                     g_pfnAssertHook(line.m_pchData);
+00c328b0	-     void* m_pBuffer;
+00c328b0	-     CString(void* buffer) : m_pBuffer(buffer) { }
+00c328b0	+     char* m_pBuffer;
+00c328b0	+     CString(char* buffer) : m_pBuffer(buffer) { }
+00c328b0	- typedef void (__fastcall* PFNLOGSINK_00c328b0)(void* buffer);
+00c328b0	+ typedef void (__fastcall* PFNLOGSINK_00c328b0)(const char* text);
+00c328b0	- extern PFNLOGSINK_00c328b0 g_pfnLogSink_0143bb2c;   // 0x0143BB2C
+00c328b0	+ extern PFNLOGSINK_00c328b0 g_pfnAssertHook;   // 0x0143BB2C
+00c328b0	-     if (g_pfnLogSink_0143bb2c)
+00c328b0	-         g_pfnLogSink_0143bb2c(line.m_pBuffer);
+00c328b0	+     if (g_pfnAssertHook)
+00c328b0	+         g_pfnAssertHook(line.m_pBuffer);
+00c32950	- // Leaf: ?ResizeAllocation@PKCTRArray@@
+00c32950	+ // Leaf: ?ResizeAllocation@PKCTRArray@@QAEXK@Z
+00c32950	- extern PFNLOGSINK g_pfnLogSink_0143bb2c;                // 0x0143BB2C
+00c32950	+ extern PFNLOGSINK g_pfnAssertHook;                // 0x0143BB2C
+00c32950	-             if (g_pfnLogSink_0143bb2c)                                                                           \
+00c32950	-                 g_pfnLogSink_0143bb2c(line.m_pchData);                                                           \
+00c32950	+             if (g_pfnAssertHook)                                                                           \
+00c32950	+                 g_pfnAssertHook(line.m_pchData);                                                           \
+00c35510	+ // Leaf: ?ProcessThreadManager@CThreadHost_00c35510@@QAEJPAUCThreadManager_00c35510@@@Z
+00c35510	+ // Flags: /O2 /Oy /W3 /EHsc
+00c35510	-     void* m_pBuffer;
+00c35510	-     CString(void* buffer) : m_pBuffer(buffer) { }
+00c35510	+     char* m_pBuffer;
+00c35510	+     CString(char* buffer) : m_pBuffer(buffer) { }
+00c35510	- typedef void (__fastcall* PFNLOGSINK_00c35510)(void* buffer);
+00c35510	+ typedef void (__fastcall* PFNLOGSINK_00c35510)(const char* text);
+00c35510	- extern PFNLOGSINK_00c35510 g_pfnLogSink_0143bb2c;   // 0x0143BB2C
+00c35510	+ extern PFNLOGSINK_00c35510 g_pfnAssertHook;   // 0x0143BB2C
+00c35510	-             if (g_pfnLogSink_0143bb2c)
+00c35510	-                 g_pfnLogSink_0143bb2c(line.m_pBuffer);
+00c35510	+             if (g_pfnAssertHook)
+00c35510	+                 g_pfnAssertHook(line.m_pBuffer);
+00c355e0	+ // Flags: /O2 /Oy /W3 /EHsc
+00c355e0	- // Retail bytes:  ... mov eax,[esp+14h] ; push esi ; push edi ; mov esi,ecx ; push 1 ; push 0 ; lea ecx,[esi+8] ; mov [esp+10h],esi ; mov [esi],eax ; mov dword ptr [esi+4],0 ; call CEventPart::CEventPart ; mov ecx,[esp+20h] ; xor eax,eax ; xor edi,edi ; test ecx,ecx ; mov dword ptr [esp+14h],0 ; je a ; mov eax,[ecx] ; mov edi,[ecx+4] ; a: push 0 ; push 0 ; push esi ; push offset ThreadProc ; push eax ; push 0 ; call [__imp_CreateThread] ; test eax,eax ; mov [esi+4],eax ; jne b ; mov ecx,[g_pchNil] ; mov [esp+1Ch],ecx ; mov edx,offset ".\PKCThreadManager.cpp" ; lea ecx,[esp+1Ch] ; mov byte ptr [esp+14h],1 ; call Append ; ... mov edx,17h ; ... call AppendNumber ; ... call Append ("Problems starting thread") ; ... call Append ("\n") ; mov eax,[g_pfnLogSink] ; test eax,eax ; je skip ; mov ecx,[esp+1Ch] ; call eax ; skip: lea ecx,[esp+1Ch] ; mov byte ptr [esp+14h],0 ; call ~CString ; lea ecx,[esp+1Ch] ; call CTrace::CTrace ; b: test edi,edi ; je done ; mov edx,[esi+4] ; push edi ; push edx ; call [__imp_SetThreadPriority] ; done: ... mov eax,esi ; ... ret 8
+00c355e0	+ // Retail bytes:  ... mov eax,[esp+14h] ; push esi ; push edi ; mov esi,ecx ; push 1 ; push 0 ; lea ecx,[esi+8] ; mov [esp+10h],esi ; mov [esi],eax ; mov dword ptr [esi+4],0 ; call CEventPart::CEventPart ; mov ecx,[esp+20h] ; xor eax,eax ; xor edi,edi ; test ecx,ecx ; mov dword ptr [esp+14h],0 ; je a ; mov eax,[ecx] ; mov edi,[ecx+4] ; a: push 0 ; push 0 ; push esi ; push offset ThreadProc ; push eax ; push 0 ; call [__imp_CreateThread] ; test eax,eax ; mov [esi+4],eax ; jne b ; mov ecx,[g_pchNil] ; mov [esp+1Ch],ecx ; mov edx,offset ".\PKCThreadManager.cpp" ; lea ecx,[esp+1Ch] ; mov byte ptr [esp+14h],1 ; call Append ; ... mov edx,17h ; ... call AppendNumber ; ... call Append ("Problems starting thread") ; ... call Append ("\n") ; mov eax,[g_pfnAssertHook] ; test eax,eax ; je skip ; mov ecx,[esp+1Ch] ; call eax ; skip: lea ecx,[esp+1Ch] ; mov byte ptr [esp+14h],0 ; call ~CString ; lea ecx,[esp+1Ch] ; call CTrace::CTrace ; b: test edi,edi ; je done ; mov edx,[esi+4] ; push edi ; push edx ; call [__imp_SetThreadPriority] ; done: ... mov eax,esi ; ... ret 8
+00c355e0	- extern PFNLOGSINK_00c355e0 g_pfnLogSink_0143bb2c;   // 0x0143BB2C
+00c355e0	+ extern PFNLOGSINK_00c355e0 g_pfnAssertHook;   // 0x0143BB2C
+00c355e0	-             if (g_pfnLogSink_0143bb2c)
+00c355e0	-                 g_pfnLogSink_0143bb2c(line.m_pchData);
+00c355e0	+             if (g_pfnAssertHook)
+00c355e0	+                 g_pfnAssertHook(line.m_pchData);
+00c38410	- extern PKCCriticalSection g_lock_0143bb14;        // 0x0143BB14
+00c38410	+ extern PKCCriticalSection g_soundSystemLock;        // 0x0143BB14
+00c38410	-     PKCProtectionInstance lock(&g_lock_0143bb14);
+00c38410	+     PKCProtectionInstance lock(&g_soundSystemLock);
+00c38600	- extern PKCCriticalSection g_lock_0143bb14;        // 0x0143BB14
+00c38600	+ extern PKCCriticalSection g_soundSystemLock;        // 0x0143BB14
+00c38600	-     PKCProtectionInstance lock(&g_lock_0143bb14);
+00c38600	+     PKCProtectionInstance lock(&g_soundSystemLock);
+00c388a0	- // Leaf: CheckFrameStreamer
+00c388a0	+ // Leaf: ?CheckFrameStreamer@CInstance_00c388a0@@QAEJXZ
+00c388a0	- extern PFNLOGSINK_00c388a0 g_pfnLogSink_0143bb2c;          // 0x0143BB2C
+00c388a0	+ extern PFNLOGSINK_00c388a0 g_pfnAssertHook;          // 0x0143BB2C
+00c388a0	-             if (g_pfnLogSink_0143bb2c)
+00c388a0	-                 g_pfnLogSink_0143bb2c(line.m_pchData);
+00c388a0	+             if (g_pfnAssertHook)
+00c388a0	+                 g_pfnAssertHook(line.m_pchData);
+00c388a0	-             if (g_pfnLogSink_0143bb2c)
+00c388a0	-                 g_pfnLogSink_0143bb2c(line.m_pchData);
+00c388a0	+             if (g_pfnAssertHook)
+00c388a0	+                 g_pfnAssertHook(line.m_pchData);
+00c392f0	+ // Flags: /O2 /Oy /W3 /EHsc
+00c392f0	- // Retail bytes:  push -1 ; push offset __ehhandler ; mov eax,fs:[0] ; push eax ; mov fs:[0],esp ; sub esp,10h ; push esi ; mov esi,ecx ; lea ecx,[esi+1Ch] ; call PKCSemaphore::Acquire ; push esi ; lea ecx,[esp+10h] ; call PKCProtectionInstance::PKCProtectionInstance ; mov ecx,[esi+18h] ; mov eax,[ecx] ; mov dword ptr [esp+1Ch],0 ; call [eax+8] ; test eax,eax ; ja D ; mov ecx,[_afxPchNil] ; mov [esp+8],ecx ; mov edx,offset lit ; lea ecx,[esp+8] ; mov byte ptr [esp+1Ch],1 ; call operator<< ; (mov edx,piece ; mov ecx,eax ; call operator<<) x5 ; mov eax,[g_pfnErrorReport] ; test eax,eax ; je S ; mov ecx,[esp+8] ; call eax ; S: lea ecx,[esp+8] ; mov byte ptr [esp+1Ch],0 ; call ~CString ; lea ecx,[esp+7] ; call CDebugBreak::CDebugBreak ; D: mov ecx,[esi+18h] ; mov esi,[message] ; mov edx,[ecx] ; push esi ; call [edx] ; lea ecx,[esp+0Ch] ; mov dword ptr [esp+1Ch],-1 ; call ~PKCProtectionInstance ; mov ecx,[esp+14h] ; mov eax,esi ; pop esi ; mov fs:[0],ecx ; add esp,1Ch ; ret 4
+00c392f0	+ // Retail bytes:  push -1 ; push offset __ehhandler ; mov eax,fs:[0] ; push eax ; mov fs:[0],esp ; sub esp,10h ; push esi ; mov esi,ecx ; lea ecx,[esi+1Ch] ; call PKCSemaphore::Acquire ; push esi ; lea ecx,[esp+10h] ; call PKCProtectionInstance::PKCProtectionInstance ; mov ecx,[esi+18h] ; mov eax,[ecx] ; mov dword ptr [esp+1Ch],0 ; call [eax+8] ; test eax,eax ; ja D ; mov ecx,[_afxPchNil] ; mov [esp+8],ecx ; mov edx,offset lit ; lea ecx,[esp+8] ; mov byte ptr [esp+1Ch],1 ; call operator<< ; (mov edx,piece ; mov ecx,eax ; call operator<<) x5 ; mov eax,[g_pfnAssertHook] ; test eax,eax ; je S ; mov ecx,[esp+8] ; call eax ; S: lea ecx,[esp+8] ; mov byte ptr [esp+1Ch],0 ; call ~CString ; lea ecx,[esp+7] ; call CDebugBreak::CDebugBreak ; D: mov ecx,[esi+18h] ; mov esi,[message] ; mov edx,[ecx] ; push esi ; call [edx] ; lea ecx,[esp+0Ch] ; mov dword ptr [esp+1Ch],-1 ; call ~PKCProtectionInstance ; mov ecx,[esp+14h] ; mov eax,esi ; pop esi ; mov fs:[0],ecx ; add esp,1Ch ; ret 4
+00c392f0	- extern void (__fastcall* g_pfnErrorReport)(const char* text);   // 0x0143BB2C
+00c392f0	+ extern void (__fastcall* g_pfnAssertHook)(const char* text);   // 0x0143BB2C
+00c392f0	-             if (g_pfnErrorReport)
+00c392f0	-                 g_pfnErrorReport(s.m_pBuffer);
+00c392f0	+             if (g_pfnAssertHook)
+00c392f0	+                 g_pfnAssertHook(s.m_pBuffer);
+00c394b0	+ // Flags: /O2 /Oy /W3 /EHsc
+00c394b0	- // Retail bytes:  push -1 ; push offset __ehhandler ; mov eax,fs:[0] ; push eax ; mov fs:[0],esp ; sub esp,10h ; push esi ; mov esi,ecx ; lea ecx,[esi+1Ch] ; call PKCSemaphore::Acquire ; push esi ; lea ecx,[esp+10h] ; call PKCProtectionInstance::PKCProtectionInstance ; mov ecx,[esi+18h] ; mov eax,[ecx] ; mov dword ptr [esp+1Ch],0 ; call [eax+8] ; test eax,eax ; ja D ; mov ecx,[_afxPchNil] ; mov [esp+8],ecx ; mov edx,offset lit ; lea ecx,[esp+8] ; mov byte ptr [esp+1Ch],1 ; call operator<< ; (mov edx,piece ; mov ecx,eax ; call operator<<) x5 ; mov eax,[g_pfnErrorReport] ; test eax,eax ; je S ; mov ecx,[esp+8] ; call eax ; S: lea ecx,[esp+8] ; mov byte ptr [esp+1Ch],0 ; call ~CString ; lea ecx,[esp+7] ; call CDebugBreak::CDebugBreak ; D: mov ecx,[esi+18h] ; mov esi,[message] ; mov edx,[ecx] ; push esi ; call [edx] ; lea ecx,[esp+0Ch] ; mov dword ptr [esp+1Ch],-1 ; call ~PKCProtectionInstance ; mov ecx,[esp+14h] ; mov eax,esi ; pop esi ; mov fs:[0],ecx ; add esp,1Ch ; ret 4
+00c394b0	+ // Retail bytes:  push -1 ; push offset __ehhandler ; mov eax,fs:[0] ; push eax ; mov fs:[0],esp ; sub esp,10h ; push esi ; mov esi,ecx ; lea ecx,[esi+1Ch] ; call PKCSemaphore::Acquire ; push esi ; lea ecx,[esp+10h] ; call PKCProtectionInstance::PKCProtectionInstance ; mov ecx,[esi+18h] ; mov eax,[ecx] ; mov dword ptr [esp+1Ch],0 ; call [eax+8] ; test eax,eax ; ja D ; mov ecx,[_afxPchNil] ; mov [esp+8],ecx ; mov edx,offset lit ; lea ecx,[esp+8] ; mov byte ptr [esp+1Ch],1 ; call operator<< ; (mov edx,piece ; mov ecx,eax ; call operator<<) x5 ; mov eax,[g_pfnAssertHook] ; test eax,eax ; je S ; mov ecx,[esp+8] ; call eax ; S: lea ecx,[esp+8] ; mov byte ptr [esp+1Ch],0 ; call ~CString ; lea ecx,[esp+7] ; call CDebugBreak::CDebugBreak ; D: mov ecx,[esi+18h] ; mov esi,[message] ; mov edx,[ecx] ; push esi ; call [edx] ; lea ecx,[esp+0Ch] ; mov dword ptr [esp+1Ch],-1 ; call ~PKCProtectionInstance ; mov ecx,[esp+14h] ; mov eax,esi ; pop esi ; mov fs:[0],ecx ; add esp,1Ch ; ret 4
+00c394b0	- extern void (__fastcall* g_pfnErrorReport)(const char* text);   // 0x0143BB2C
+00c394b0	+ extern void (__fastcall* g_pfnAssertHook)(const char* text);   // 0x0143BB2C
+00c394b0	-             if (g_pfnErrorReport)
+00c394b0	-                 g_pfnErrorReport(s.m_pBuffer);
+00c394b0	+             if (g_pfnAssertHook)
+00c394b0	+                 g_pfnAssertHook(s.m_pBuffer);
+00c39670	+ // Flags: /O2 /Oy /W3 /EHsc
+00c39670	- // Retail bytes:  push -1 ; push offset __ehhandler ; mov eax,fs:[0] ; push eax ; mov fs:[0],esp ; sub esp,10h ; push esi ; mov esi,ecx ; lea ecx,[esi+1Ch] ; call PKCSemaphore::Acquire ; push esi ; lea ecx,[esp+10h] ; call PKCProtectionInstance::PKCProtectionInstance ; mov ecx,[esi+18h] ; mov eax,[ecx] ; mov dword ptr [esp+1Ch],0 ; call [eax+8] ; test eax,eax ; ja D ; mov ecx,[_afxPchNil] ; mov [esp+8],ecx ; mov edx,offset lit ; lea ecx,[esp+8] ; mov byte ptr [esp+1Ch],1 ; call operator<< ; (mov edx,piece ; mov ecx,eax ; call operator<<) x5 ; mov eax,[g_pfnErrorReport] ; test eax,eax ; je S ; mov ecx,[esp+8] ; call eax ; S: lea ecx,[esp+8] ; mov byte ptr [esp+1Ch],0 ; call ~CString ; lea ecx,[esp+7] ; call CDebugBreak::CDebugBreak ; D: mov ecx,[esi+18h] ; mov esi,[message] ; mov edx,[ecx] ; push esi ; call [edx] ; lea ecx,[esp+0Ch] ; mov dword ptr [esp+1Ch],-1 ; call ~PKCProtectionInstance ; mov ecx,[esp+14h] ; mov eax,esi ; pop esi ; mov fs:[0],ecx ; add esp,1Ch ; ret 4
+00c39670	+ // Retail bytes:  push -1 ; push offset __ehhandler ; mov eax,fs:[0] ; push eax ; mov fs:[0],esp ; sub esp,10h ; push esi ; mov esi,ecx ; lea ecx,[esi+1Ch] ; call PKCSemaphore::Acquire ; push esi ; lea ecx,[esp+10h] ; call PKCProtectionInstance::PKCProtectionInstance ; mov ecx,[esi+18h] ; mov eax,[ecx] ; mov dword ptr [esp+1Ch],0 ; call [eax+8] ; test eax,eax ; ja D ; mov ecx,[_afxPchNil] ; mov [esp+8],ecx ; mov edx,offset lit ; lea ecx,[esp+8] ; mov byte ptr [esp+1Ch],1 ; call operator<< ; (mov edx,piece ; mov ecx,eax ; call operator<<) x5 ; mov eax,[g_pfnAssertHook] ; test eax,eax ; je S ; mov ecx,[esp+8] ; call eax ; S: lea ecx,[esp+8] ; mov byte ptr [esp+1Ch],0 ; call ~CString ; lea ecx,[esp+7] ; call CDebugBreak::CDebugBreak ; D: mov ecx,[esi+18h] ; mov esi,[message] ; mov edx,[ecx] ; push esi ; call [edx] ; lea ecx,[esp+0Ch] ; mov dword ptr [esp+1Ch],-1 ; call ~PKCProtectionInstance ; mov ecx,[esp+14h] ; mov eax,esi ; pop esi ; mov fs:[0],ecx ; add esp,1Ch ; ret 4
+00c39670	- extern void (__fastcall* g_pfnErrorReport)(const char* text);   // 0x0143BB2C
+00c39670	+ extern void (__fastcall* g_pfnAssertHook)(const char* text);   // 0x0143BB2C
+00c39670	-             if (g_pfnErrorReport)
+00c39670	-                 g_pfnErrorReport(s.m_pBuffer);
+00c39670	+             if (g_pfnAssertHook)
+00c39670	+                 g_pfnAssertHook(s.m_pBuffer);
+00c39830	+ // Flags: /O2 /Oy /W3 /EHsc
+00c39830	- // Retail bytes:  push -1 ; push offset __ehhandler ; mov eax,fs:[0] ; push eax ; mov fs:[0],esp ; sub esp,10h ; push esi ; mov esi,ecx ; lea ecx,[esi+1Ch] ; call PKCSemaphore::Acquire ; push esi ; lea ecx,[esp+10h] ; call PKCProtectionInstance::PKCProtectionInstance ; mov ecx,[esi+18h] ; mov eax,[ecx] ; mov dword ptr [esp+1Ch],0 ; call [eax+8] ; test eax,eax ; ja D ; mov ecx,[_afxPchNil] ; mov [esp+8],ecx ; mov edx,offset lit ; lea ecx,[esp+8] ; mov byte ptr [esp+1Ch],1 ; call operator<< ; (mov edx,piece ; mov ecx,eax ; call operator<<) x5 ; mov eax,[g_pfnErrorReport] ; test eax,eax ; je S ; mov ecx,[esp+8] ; call eax ; S: lea ecx,[esp+8] ; mov byte ptr [esp+1Ch],0 ; call ~CString ; lea ecx,[esp+7] ; call CDebugBreak::CDebugBreak ; D: mov ecx,[esi+18h] ; mov esi,[message] ; mov edx,[ecx] ; push esi ; call [edx] ; lea ecx,[esp+0Ch] ; mov dword ptr [esp+1Ch],-1 ; call ~PKCProtectionInstance ; mov ecx,[esp+14h] ; mov eax,esi ; pop esi ; mov fs:[0],ecx ; add esp,1Ch ; ret 4
+00c39830	+ // Retail bytes:  push -1 ; push offset __ehhandler ; mov eax,fs:[0] ; push eax ; mov fs:[0],esp ; sub esp,10h ; push esi ; mov esi,ecx ; lea ecx,[esi+1Ch] ; call PKCSemaphore::Acquire ; push esi ; lea ecx,[esp+10h] ; call PKCProtectionInstance::PKCProtectionInstance ; mov ecx,[esi+18h] ; mov eax,[ecx] ; mov dword ptr [esp+1Ch],0 ; call [eax+8] ; test eax,eax ; ja D ; mov ecx,[_afxPchNil] ; mov [esp+8],ecx ; mov edx,offset lit ; lea ecx,[esp+8] ; mov byte ptr [esp+1Ch],1 ; call operator<< ; (mov edx,piece ; mov ecx,eax ; call operator<<) x5 ; mov eax,[g_pfnAssertHook] ; test eax,eax ; je S ; mov ecx,[esp+8] ; call eax ; S: lea ecx,[esp+8] ; mov byte ptr [esp+1Ch],0 ; call ~CString ; lea ecx,[esp+7] ; call CDebugBreak::CDebugBreak ; D: mov ecx,[esi+18h] ; mov esi,[message] ; mov edx,[ecx] ; push esi ; call [edx] ; lea ecx,[esp+0Ch] ; mov dword ptr [esp+1Ch],-1 ; call ~PKCProtectionInstance ; mov ecx,[esp+14h] ; mov eax,esi ; pop esi ; mov fs:[0],ecx ; add esp,1Ch ; ret 4
+00c39830	- extern void (__fastcall* g_pfnErrorReport)(const char* text);   // 0x0143BB2C
+00c39830	+ extern void (__fastcall* g_pfnAssertHook)(const char* text);   // 0x0143BB2C
+00c39830	-             if (g_pfnErrorReport)
+00c39830	-                 g_pfnErrorReport(s.m_pBuffer);
+00c39830	+             if (g_pfnAssertHook)
+00c39830	+                 g_pfnAssertHook(s.m_pBuffer);
+00c399f0	+ // Flags: /O2 /Oy /W3 /EHsc
+00c399f0	- // Retail bytes:  push -1 ; push offset __ehhandler ; mov eax,fs:[0] ; push eax ; mov fs:[0],esp ; sub esp,10h ; push esi ; mov esi,ecx ; lea ecx,[esi+1Ch] ; call PKCSemaphore::Acquire ; push esi ; lea ecx,[esp+10h] ; call PKCProtectionInstance::PKCProtectionInstance ; mov ecx,[esi+18h] ; mov eax,[ecx] ; mov dword ptr [esp+1Ch],0 ; call [eax+8] ; test eax,eax ; ja D ; mov ecx,[_afxPchNil] ; mov [esp+8],ecx ; mov edx,offset lit ; lea ecx,[esp+8] ; mov byte ptr [esp+1Ch],1 ; call operator<< ; (mov edx,piece ; mov ecx,eax ; call operator<<) x5 ; mov eax,[g_pfnErrorReport] ; test eax,eax ; je S ; mov ecx,[esp+8] ; call eax ; S: lea ecx,[esp+8] ; mov byte ptr [esp+1Ch],0 ; call ~CString ; lea ecx,[esp+7] ; call CDebugBreak::CDebugBreak ; D: mov ecx,[esi+18h] ; mov esi,[message] ; mov edx,[ecx] ; push esi ; call [edx] ; lea ecx,[esp+0Ch] ; mov dword ptr [esp+1Ch],-1 ; call ~PKCProtectionInstance ; mov ecx,[esp+14h] ; mov eax,esi ; pop esi ; mov fs:[0],ecx ; add esp,1Ch ; ret 4
+00c399f0	+ // Retail bytes:  push -1 ; push offset __ehhandler ; mov eax,fs:[0] ; push eax ; mov fs:[0],esp ; sub esp,10h ; push esi ; mov esi,ecx ; lea ecx,[esi+1Ch] ; call PKCSemaphore::Acquire ; push esi ; lea ecx,[esp+10h] ; call PKCProtectionInstance::PKCProtectionInstance ; mov ecx,[esi+18h] ; mov eax,[ecx] ; mov dword ptr [esp+1Ch],0 ; call [eax+8] ; test eax,eax ; ja D ; mov ecx,[_afxPchNil] ; mov [esp+8],ecx ; mov edx,offset lit ; lea ecx,[esp+8] ; mov byte ptr [esp+1Ch],1 ; call operator<< ; (mov edx,piece ; mov ecx,eax ; call operator<<) x5 ; mov eax,[g_pfnAssertHook] ; test eax,eax ; je S ; mov ecx,[esp+8] ; call eax ; S: lea ecx,[esp+8] ; mov byte ptr [esp+1Ch],0 ; call ~CString ; lea ecx,[esp+7] ; call CDebugBreak::CDebugBreak ; D: mov ecx,[esi+18h] ; mov esi,[message] ; mov edx,[ecx] ; push esi ; call [edx] ; lea ecx,[esp+0Ch] ; mov dword ptr [esp+1Ch],-1 ; call ~PKCProtectionInstance ; mov ecx,[esp+14h] ; mov eax,esi ; pop esi ; mov fs:[0],ecx ; add esp,1Ch ; ret 4
+00c399f0	- extern void (__fastcall* g_pfnErrorReport)(const char* text);   // 0x0143BB2C
+00c399f0	+ extern void (__fastcall* g_pfnAssertHook)(const char* text);   // 0x0143BB2C
+00c399f0	-             if (g_pfnErrorReport)
+00c399f0	-                 g_pfnErrorReport(s.m_pBuffer);
+00c399f0	+             if (g_pfnAssertHook)
+00c399f0	+                 g_pfnAssertHook(s.m_pBuffer);
+00c48640	- // Retail bytes:  ... sub esp,14h ; push ebx ; push esi ; mov esi,ecx ; mov [esp+10h],esi ; call CDecoderBase::CDecoderBase ; xor ebx,ebx ; push 0Ch ; mov [esp+28h],ebx ; mov [esi+38h],ebx ; mov [esp+1Ch],ebx ; mov dword ptr [esp+18h],3000h ; call operator new ; add esp,4 ; mov [esp+0Ch],eax ; cmp eax,ebx ; mov byte ptr [esp+24h],1 ; je null ; lea ecx,[esp+14h] ; push ecx ; push esi ; mov ecx,eax ; call CWorkerThread::CWorkerThread ; jmp got ; null: xor eax,eax ; got: cmp eax,ebx ; mov byte ptr [esp+24h],bl ; mov [esi+38h],eax ; jne done ; mov edx,[g_pchNil] ; mov [esp+0Ch],edx ; mov edx,offset ".\CASyncDecoder.cpp" ; lea ecx,[esp+0Ch] ; mov byte ptr [esp+24h],2 ; call Append ; ... mov edx,0C1h ; ... call AppendNumber ; ... call Append ("EMEM") ; ... call Append ("\n") ; mov eax,[g_pfnLogSink] ; cmp eax,ebx ; je skip ; mov ecx,[esp+0Ch] ; call eax ; skip: lea ecx,[esp+0Ch] ; mov byte ptr [esp+24h],bl ; call ~CString ; lea ecx,[esp+0Bh] ; call CTrace::CTrace ; done: ... mov eax,esi ; ... ret
+00c48640	+ // Retail bytes:  ... sub esp,14h ; push ebx ; push esi ; mov esi,ecx ; mov [esp+10h],esi ; call CDecoderBase::CDecoderBase ; xor ebx,ebx ; push 0Ch ; mov [esp+28h],ebx ; mov [esi+38h],ebx ; mov [esp+1Ch],ebx ; mov dword ptr [esp+18h],3000h ; call operator new ; add esp,4 ; mov [esp+0Ch],eax ; cmp eax,ebx ; mov byte ptr [esp+24h],1 ; je null ; lea ecx,[esp+14h] ; push ecx ; push esi ; mov ecx,eax ; call CWorkerThread::CWorkerThread ; jmp got ; null: xor eax,eax ; got: cmp eax,ebx ; mov byte ptr [esp+24h],bl ; mov [esi+38h],eax ; jne done ; mov edx,[g_pchNil] ; mov [esp+0Ch],edx ; mov edx,offset ".\CASyncDecoder.cpp" ; lea ecx,[esp+0Ch] ; mov byte ptr [esp+24h],2 ; call Append ; ... mov edx,0C1h ; ... call AppendNumber ; ... call Append ("EMEM") ; ... call Append ("\n") ; mov eax,[g_pfnAssertHook] ; cmp eax,ebx ; je skip ; mov ecx,[esp+0Ch] ; call eax ; skip: lea ecx,[esp+0Ch] ; mov byte ptr [esp+24h],bl ; call ~CString ; lea ecx,[esp+0Bh] ; call CTrace::CTrace ; done: ... mov eax,esi ; ... ret
+00c48640	- extern PFNLOGSINK_00c48640 g_pfnLogSink_0143bb2c;   // 0x0143BB2C
+00c48640	+ extern PFNLOGSINK_00c48640 g_pfnAssertHook;   // 0x0143BB2C
+00c48640	-             if (g_pfnLogSink_0143bb2c)
+00c48640	-                 g_pfnLogSink_0143bb2c(line.m_pchData);
+00c48640	+             if (g_pfnAssertHook)
+00c48640	+                 g_pfnAssertHook(line.m_pchData);
+00c48860	- // Retail bytes:  ... sub esp,14h ; push esi ; mov esi,ecx ; lea ecx,[esi+1Ch] ; mov dword ptr [esp+0Ch],0 ; call CSemaphore::Acquire ; push esi ; lea ecx,[esp+14h] ; call CProfileLock::CProfileLock ; mov ecx,[esi+18h] ; mov eax,[ecx] ; mov dword ptr [esp+20h],1 ; call [eax+8] ; test eax,eax ; ja pop ; mov ecx,[g_pchNil] ; mov [esp+8],ecx ; mov edx,offset "d:\dev\audio\ver_fable_1.5_b\libpk\PKCMailbox.h" ; lea ecx,[esp+8] ; mov byte ptr [esp+20h],2 ; call Append ; ... mov edx,3Fh ; ... call AppendNumber ; ... call Append (text) ; ... call Append ("\n") ; mov eax,[g_pfnLogSink] ; test eax,eax ; je skip ; mov ecx,[esp+8] ; call eax ; skip: lea ecx,[esp+8] ; mov byte ptr [esp+20h],1 ; call ~CString ; lea ecx,[esp+7] ; call CTrace::CTrace ; pop: mov ecx,[esi+18h] ; mov esi,[esp+28h] ; mov edx,[ecx] ; push esi ; call [edx] ; lea ecx,[esp+10h] ; mov dword ptr [esp+0Ch],1 ; mov byte ptr [esp+20h],0 ; call ~CProfileLock ; ... mov eax,esi ; ... ret 4
+00c48860	+ // Retail bytes:  ... sub esp,14h ; push esi ; mov esi,ecx ; lea ecx,[esi+1Ch] ; mov dword ptr [esp+0Ch],0 ; call CSemaphore::Acquire ; push esi ; lea ecx,[esp+14h] ; call CProfileLock::CProfileLock ; mov ecx,[esi+18h] ; mov eax,[ecx] ; mov dword ptr [esp+20h],1 ; call [eax+8] ; test eax,eax ; ja pop ; mov ecx,[g_pchNil] ; mov [esp+8],ecx ; mov edx,offset "d:\dev\audio\ver_fable_1.5_b\libpk\PKCMailbox.h" ; lea ecx,[esp+8] ; mov byte ptr [esp+20h],2 ; call Append ; ... mov edx,3Fh ; ... call AppendNumber ; ... call Append (text) ; ... call Append ("\n") ; mov eax,[g_pfnAssertHook] ; test eax,eax ; je skip ; mov ecx,[esp+8] ; call eax ; skip: lea ecx,[esp+8] ; mov byte ptr [esp+20h],1 ; call ~CString ; lea ecx,[esp+7] ; call CTrace::CTrace ; pop: mov ecx,[esi+18h] ; mov esi,[esp+28h] ; mov edx,[ecx] ; push esi ; call [edx] ; lea ecx,[esp+10h] ; mov dword ptr [esp+0Ch],1 ; mov byte ptr [esp+20h],0 ; call ~CProfileLock ; ... mov eax,esi ; ... ret 4
+00c48860	- extern PFNLOGSINK_00c48860 g_pfnLogSink_0143bb2c;   // 0x0143BB2C
+00c48860	+ extern PFNLOGSINK_00c48860 g_pfnAssertHook;   // 0x0143BB2C
+00c48860	-             if (g_pfnLogSink_0143bb2c)
+00c48860	-                 g_pfnLogSink_0143bb2c(line.m_pchData);
+00c48860	+             if (g_pfnAssertHook)
+00c48860	+                 g_pfnAssertHook(line.m_pchData);
+00c48e00	- extern void (__fastcall* g_pfnErrorReport)(const char*);   // 0x0143BB2C
+00c48e00	+ extern void (__fastcall* g_pfnAssertHook)(const char*);   // 0x0143BB2C
+00c48e00	-             if (g_pfnErrorReport)
+00c48e00	-                 g_pfnErrorReport(s.m_pBuffer);
+00c48e00	+             if (g_pfnAssertHook)
+00c48e00	+                 g_pfnAssertHook(s.m_pBuffer);
+00c49010	- extern void (__fastcall* g_pfnErrorReport)(const char*);   // 0x0143BB2C
+00c49010	+ extern void (__fastcall* g_pfnAssertHook)(const char*);   // 0x0143BB2C
+00c49010	-             if (g_pfnErrorReport)
+00c49010	-                 g_pfnErrorReport(s.m_pBuffer);
+00c49010	+             if (g_pfnAssertHook)
+00c49010	+                 g_pfnAssertHook(s.m_pBuffer);
+00c491e0	- extern PFNLOGSINK_00c4c8b0 g_pfnLogSink_0143bb2c;   // 0x0143BB2C
+00c491e0	+ extern PFNLOGSINK_00c4c8b0 g_pfnAssertHook;   // 0x0143BB2C
+00c491e0	-             if (g_pfnLogSink_0143bb2c)
+00c491e0	-                 g_pfnLogSink_0143bb2c(line.m_pchData);
+00c491e0	+             if (g_pfnAssertHook)
+00c491e0	+                 g_pfnAssertHook(line.m_pchData);
+00c491e0	-             if (g_pfnLogSink_0143bb2c)
+00c491e0	-                 g_pfnLogSink_0143bb2c(line.m_pchData);
+00c491e0	+             if (g_pfnAssertHook)
+00c491e0	+                 g_pfnAssertHook(line.m_pchData);
+00c491e0	-             if (g_pfnLogSink_0143bb2c)
+00c491e0	-                 g_pfnLogSink_0143bb2c(line.m_pchData);
+00c491e0	+             if (g_pfnAssertHook)
+00c491e0	+                 g_pfnAssertHook(line.m_pchData);
+00c4a1a0	- // Leaf: ?GetAvailableReadSize@PKCBufferedReader@@
+00c4a1a0	+ // Leaf: ?GetAvailableReadSize@PKCBufferedReader@@QAEJKJ@Z
+00c4a1a0	- extern PFNLOGSINK g_pfnLogSink_0143bb2c;                // 0x0143BB2C
+00c4a1a0	+ extern PFNLOGSINK g_pfnAssertHook;                // 0x0143BB2C
+00c4a1a0	-             if (g_pfnLogSink_0143bb2c)                                                                           \
+00c4a1a0	-                 g_pfnLogSink_0143bb2c(line.m_pchData);                                                           \
+00c4a1a0	+             if (g_pfnAssertHook)                                                                           \
+00c4a1a0	+                 g_pfnAssertHook(line.m_pchData);                                                           \
+00c4aa40	- // Retail bytes:  ... mov ebx,[esp+18h] ; push esi ; mov esi,ecx ; cmp ebx,[esi+20h] ; jbe ok ; ... xor al,al ; ... ret 4 ; ok: mov ecx,[esi+8] ; xor edx,edx ; mov eax,ebx ; div ecx ; push ebp ; push edi ; mov edi,ecx ; mov edx,ebx ; imul edi,eax ; sub edx,edi ; mov edi,[esi+24h] ; cmp eax,edi ; jb outside ; mov ebp,[esi+2Ch] ; add ebp,edi ; cmp eax,ebp ; jae outside ; imul edi,ecx ; cmp ebx,edi ; jae inside ; mov eax,[g_pchNil] ; mov [esp+10h],eax ; xor ebp,ebp ; mov edx,offset "PKCBufferedReader.cpp" ; lea ecx,[esp+10h] ; mov [esp+1Ch],ebp ; call Append ; ... mov edx,19Eh ; ... call AppendNumber ; ... call Append ("Error: Byte offset out of scope???|!!???") ; ... call Append ("\n") ; mov eax,[g_pfnLogSink] ; cmp eax,ebp ; je skip ; mov ecx,[esp+10h] ; call eax ; skip: lea ecx,[esp+10h] ; mov dword ptr [esp+1Ch],-1 ; call ~CString ; lea ecx,[esp+24h] ; call CTrace::CTrace ; inside: mov ecx,[esi+24h] ; imul ecx,[esi+8] ; sub ebx,ecx ; mov [esi+30h],ebx ; jmp refill ; outside: mov edi,[esi+10h] ; xor ebp,ebp ; cmp edi,eax ; mov [esi+28h],ebp ; mov [esi+2Ch],ebp ; mov [esi+24h],eax ; mov [esi+30h],edx ; jbe a ; mov edi,eax ; a: cmp edi,ebp ; je refill ; imul ecx,edi ; sub eax,edi ; add ecx,edx ; mov [esi+24h],eax ; mov [esi+30h],ecx ; refill: mov ecx,esi ; call Refill ; ... mov al,1 ; ... ret 4
+00c4aa40	+ // Retail bytes:  ... mov ebx,[esp+18h] ; push esi ; mov esi,ecx ; cmp ebx,[esi+20h] ; jbe ok ; ... xor al,al ; ... ret 4 ; ok: mov ecx,[esi+8] ; xor edx,edx ; mov eax,ebx ; div ecx ; push ebp ; push edi ; mov edi,ecx ; mov edx,ebx ; imul edi,eax ; sub edx,edi ; mov edi,[esi+24h] ; cmp eax,edi ; jb outside ; mov ebp,[esi+2Ch] ; add ebp,edi ; cmp eax,ebp ; jae outside ; imul edi,ecx ; cmp ebx,edi ; jae inside ; mov eax,[g_pchNil] ; mov [esp+10h],eax ; xor ebp,ebp ; mov edx,offset "PKCBufferedReader.cpp" ; lea ecx,[esp+10h] ; mov [esp+1Ch],ebp ; call Append ; ... mov edx,19Eh ; ... call AppendNumber ; ... call Append ("Error: Byte offset out of scope???|!!???") ; ... call Append ("\n") ; mov eax,[g_pfnAssertHook] ; cmp eax,ebp ; je skip ; mov ecx,[esp+10h] ; call eax ; skip: lea ecx,[esp+10h] ; mov dword ptr [esp+1Ch],-1 ; call ~CString ; lea ecx,[esp+24h] ; call CTrace::CTrace ; inside: mov ecx,[esi+24h] ; imul ecx,[esi+8] ; sub ebx,ecx ; mov [esi+30h],ebx ; jmp refill ; outside: mov edi,[esi+10h] ; xor ebp,ebp ; cmp edi,eax ; mov [esi+28h],ebp ; mov [esi+2Ch],ebp ; mov [esi+24h],eax ; mov [esi+30h],edx ; jbe a ; mov edi,eax ; a: cmp edi,ebp ; je refill ; imul ecx,edi ; sub eax,edi ; add ecx,edx ; mov [esi+24h],eax ; mov [esi+30h],ecx ; refill: mov ecx,esi ; call Refill ; ... mov al,1 ; ... ret 4
+00c4aa40	- extern PFNLOGSINK_00c4aa40 g_pfnLogSink_0143bb2c;   // 0x0143BB2C
+00c4aa40	+ extern PFNLOGSINK_00c4aa40 g_pfnAssertHook;   // 0x0143BB2C
+00c4aa40	-                 if (g_pfnLogSink_0143bb2c)
+00c4aa40	-                     g_pfnLogSink_0143bb2c(line.m_pchData);
+00c4aa40	+                 if (g_pfnAssertHook)
+00c4aa40	+                     g_pfnAssertHook(line.m_pchData);
+00c4ab90	- extern void (__fastcall* g_pfnErrorReport)(const char*);   // 0x0143BB2C
+00c4ab90	+ extern void (__fastcall* g_pfnAssertHook)(const char*);   // 0x0143BB2C
+00c4ab90	-             if (g_pfnErrorReport)
+00c4ab90	-                 g_pfnErrorReport(s.m_pBuffer);
+00c4ab90	+             if (g_pfnAssertHook)
+00c4ab90	+                 g_pfnAssertHook(s.m_pBuffer);
+00c4ac70	- // Leaf: ?ReturnBuffer@PKCBufferedReader@@
+00c4ac70	+ // Leaf: ?ReturnBuffer@PKCBufferedReader@@QAEXPA_N@Z
+00c4ac70	- extern PFNLOGSINK g_pfnLogSink_0143bb2c;                // 0x0143BB2C
+00c4ac70	+ extern PFNLOGSINK g_pfnAssertHook;                // 0x0143BB2C
+00c4ac70	-             if (g_pfnLogSink_0143bb2c)                                                                           \
+00c4ac70	-                 g_pfnLogSink_0143bb2c(line.m_pchData);                                                           \
+00c4ac70	+             if (g_pfnAssertHook)                                                                           \
+00c4ac70	+                 g_pfnAssertHook(line.m_pchData);                                                           \
+00c4b060	- extern void (__fastcall* g_pfnErrorReport)(const char*);   // 0x0143BB2C
+00c4b060	+ extern void (__fastcall* g_pfnAssertHook)(const char*);   // 0x0143BB2C
+00c4b060	-                 if (g_pfnErrorReport)
+00c4b060	-                     g_pfnErrorReport(s.m_pBuffer);
+00c4b060	+                 if (g_pfnAssertHook)
+00c4b060	+                     g_pfnAssertHook(s.m_pBuffer);
+00c4b300	- extern PFNLOGSINK_00c4aa40 g_pfnLogSink_0143bb2c;   // 0x0143BB2C
+00c4b300	+ extern PFNLOGSINK_00c4aa40 g_pfnAssertHook;   // 0x0143BB2C
+00c4b300	-             if (g_pfnLogSink_0143bb2c)
+00c4b300	-                 g_pfnLogSink_0143bb2c(line.m_pchData);
+00c4b300	+             if (g_pfnAssertHook)
+00c4b300	+                 g_pfnAssertHook(line.m_pchData);
+00c4b300	-             if (g_pfnLogSink_0143bb2c)
+00c4b300	-                 g_pfnLogSink_0143bb2c(line.m_pchData);
+00c4b300	+             if (g_pfnAssertHook)
+00c4b300	+                 g_pfnAssertHook(line.m_pchData);
+00c4b300	-             if (g_pfnLogSink_0143bb2c)
+00c4b300	-                 g_pfnLogSink_0143bb2c(line.m_pchData);
+00c4b300	+             if (g_pfnAssertHook)
+00c4b300	+                 g_pfnAssertHook(line.m_pchData);
+00c4b300	-             if (g_pfnLogSink_0143bb2c)
+00c4b300	-                 g_pfnLogSink_0143bb2c(line.m_pchData);
+00c4b300	+             if (g_pfnAssertHook)
+00c4b300	+                 g_pfnAssertHook(line.m_pchData);
+00c4b890	- //   "Error: Expecting to be processing SOME bytes!"); _afxPchNil / g_pfnLogSink_0143bb2c (held spellings, D4).
+00c4b890	+ //   "Error: Expecting to be processing SOME bytes!"); _afxPchNil / g_pfnAssertHook (held spellings, D4).
+00c4b890	- extern PFNLOGSINK_00c4aa40 g_pfnLogSink_0143bb2c;   // 0x0143BB2C
+00c4b890	+ extern PFNLOGSINK_00c4aa40 g_pfnAssertHook;   // 0x0143BB2C
+00c4b890	-         if (g_pfnLogSink_0143bb2c)
+00c4b890	-             g_pfnLogSink_0143bb2c(line.m_pchData);
+00c4b890	+         if (g_pfnAssertHook)
+00c4b890	+             g_pfnAssertHook(line.m_pchData);
+00c4b890	-         if (g_pfnLogSink_0143bb2c)
+00c4b890	-             g_pfnLogSink_0143bb2c(line.m_pchData);
+00c4b890	+         if (g_pfnAssertHook)
+00c4b890	+             g_pfnAssertHook(line.m_pchData);
+00c4c1d0	+ // Leaf: ?CheckAlignmentOffset@CBuffer_00c4c1d0@@QAEKK@Z
+00c4c1d0	+ // Flags: /O2 /Oy /W3 /EHsc
+00c4c1d0	- // Retail bytes:  ... mov edi,[esp+20h] ; mov ebx,ecx ; mov esi,[ebx+0Ch] ; xor edx,edx ; mov eax,edi ; div esi ; test edx,edx ; je ok ; mov eax,[g_pchNil] ; mov [esp+0Ch],eax ; mov edx,offset ".\PKRACBuffer.cpp" ; lea ecx,[esp+0Ch] ; mov dword ptr [esp+18h],0 ; call Append ; mov edx,offset "(" ; ... call Append ; mov edx,51h ; ... call AppendNumber ; mov edx,offset ") : " ; ... call Append ; mov edx,offset "your byte request (" ; ... call Append ; mov edx,edi ; mov ecx,eax ; call AppendNumber(unsigned) ; mov edx,offset ") was not aligned to " ; ... call Append ; mov edx,esi ; mov ecx,eax ; call AppendNumber(unsigned) ; mov edx,offset "\n" ; ... call Append ; mov eax,[g_pfnLogSink] ; test eax,eax ; je skip ; mov ecx,[esp+0Ch] ; call eax ; skip: lea ecx,[esp+0Ch] ; mov dword ptr [esp+18h],-1 ; call ~CString ; lea ecx,[esp+20h] ; call CTrace::CTrace ; ok: mov ecx,[esp+10h] ; mov eax,edi ; pop edi ; xor edx,edx ; div dword ptr [ebx+0Ch] ; ... ret 4
+00c4c1d0	+ // Retail bytes:  ... mov edi,[esp+20h] ; mov ebx,ecx ; mov esi,[ebx+0Ch] ; xor edx,edx ; mov eax,edi ; div esi ; test edx,edx ; je ok ; mov eax,[g_pchNil] ; mov [esp+0Ch],eax ; mov edx,offset ".\PKRACBuffer.cpp" ; lea ecx,[esp+0Ch] ; mov dword ptr [esp+18h],0 ; call Append ; mov edx,offset "(" ; ... call Append ; mov edx,51h ; ... call AppendNumber ; mov edx,offset ") : " ; ... call Append ; mov edx,offset "your byte request (" ; ... call Append ; mov edx,edi ; mov ecx,eax ; call AppendNumber(unsigned) ; mov edx,offset ") was not aligned to " ; ... call Append ; mov edx,esi ; mov ecx,eax ; call AppendNumber(unsigned) ; mov edx,offset "\n" ; ... call Append ; mov eax,[g_pfnAssertHook] ; test eax,eax ; je skip ; mov ecx,[esp+0Ch] ; call eax ; skip: lea ecx,[esp+0Ch] ; mov dword ptr [esp+18h],-1 ; call ~CString ; lea ecx,[esp+20h] ; call CTrace::CTrace ; ok: mov ecx,[esp+10h] ; mov eax,edi ; pop edi ; xor edx,edx ; div dword ptr [ebx+0Ch] ; ... ret 4
+00c4c1d0	- extern PFNLOGSINK_00c4c1d0 g_pfnLogSink_0143bb2c;   // 0x0143BB2C
+00c4c1d0	+ extern PFNLOGSINK_00c4c1d0 g_pfnAssertHook;   // 0x0143BB2C
+00c4c1d0	-             if (g_pfnLogSink_0143bb2c)
+00c4c1d0	-                 g_pfnLogSink_0143bb2c(line.m_pchData);
+00c4c1d0	+             if (g_pfnAssertHook)
+00c4c1d0	+                 g_pfnAssertHook(line.m_pchData);
+00c62a50	- //   and the report sink g_pfnErrorReport 0x0143BB2C.
+00c62a50	+ //   and the report sink g_pfnAssertHook 0x0143BB2C.
+00c62a50	- extern void (__fastcall* g_pfnErrorReport)(const char*);     // 0x0143BB2C
+00c62a50	+ extern void (__fastcall* g_pfnAssertHook)(const char*);     // 0x0143BB2C
+00c62a50	-             if (g_pfnErrorReport)
+00c62a50	-                 g_pfnErrorReport(s.m_pBuffer);
+00c62a50	+             if (g_pfnAssertHook)
+00c62a50	+                 g_pfnAssertHook(s.m_pBuffer);
+00c62a50	-             if (g_pfnErrorReport)
+00c62a50	-                 g_pfnErrorReport(s.m_pBuffer);
+00c62a50	+             if (g_pfnAssertHook)
+00c62a50	+                 g_pfnAssertHook(s.m_pBuffer);
+00c62c70	- // Retail bytes:  ... push ecx ; mov eax,[esp+14h] ; push ebx ; push esi ; push edi ; mov esi,ecx ; push eax ; mov [esp+10h],esi ; call CSlaveObject::CSlaveObject ; mov edi,[esp+24h] ; mov ecx,[esp+28h] ; mov edx,[esp+2Ch] ; mov eax,[esp+30h] ; xor ebx,ebx ; cmp edi,ebx ; mov [esp+18h],ebx ; mov dword ptr [esi],12B938Ch ; mov [esi+8],edi ; mov [esi+0Ch],ecx ; mov [esi+10h],edx ; mov [esi+14h],ebx ; mov [esi+18h],eax ; ja alloc ; mov ecx,[g_pchNil] ; mov [esp+20h],ecx ; mov edx,offset ".\PKRASlaveObject_Local.cpp" ; lea ecx,[esp+20h] ; mov byte ptr [esp+18h],1 ; call Append ; ... mov edx,0Fh ; ... call AppendNumber ; ... call Append ("Expecting to be reading some data!") ; ... call Append ("\n") ; mov eax,[g_pfnLogSink] ; cmp eax,ebx ; je skip ; mov ecx,[esp+20h] ; call eax ; skip: lea ecx,[esp+20h] ; mov [esp+18h],bl ; call ~CString ; lea ecx,[esp+20h] ; call CTrace::CTrace ; alloc: push edi ; call operator new ; add esp,4 ; cmp eax,ebx ; mov [esi+14h],eax ; jne done ; (the same warning with 11h and "EMEM", state 2) ; done: ... mov eax,esi ; ... ret 14h
+00c62c70	+ // Retail bytes:  ... push ecx ; mov eax,[esp+14h] ; push ebx ; push esi ; push edi ; mov esi,ecx ; push eax ; mov [esp+10h],esi ; call CSlaveObject::CSlaveObject ; mov edi,[esp+24h] ; mov ecx,[esp+28h] ; mov edx,[esp+2Ch] ; mov eax,[esp+30h] ; xor ebx,ebx ; cmp edi,ebx ; mov [esp+18h],ebx ; mov dword ptr [esi],12B938Ch ; mov [esi+8],edi ; mov [esi+0Ch],ecx ; mov [esi+10h],edx ; mov [esi+14h],ebx ; mov [esi+18h],eax ; ja alloc ; mov ecx,[g_pchNil] ; mov [esp+20h],ecx ; mov edx,offset ".\PKRASlaveObject_Local.cpp" ; lea ecx,[esp+20h] ; mov byte ptr [esp+18h],1 ; call Append ; ... mov edx,0Fh ; ... call AppendNumber ; ... call Append ("Expecting to be reading some data!") ; ... call Append ("\n") ; mov eax,[g_pfnAssertHook] ; cmp eax,ebx ; je skip ; mov ecx,[esp+20h] ; call eax ; skip: lea ecx,[esp+20h] ; mov [esp+18h],bl ; call ~CString ; lea ecx,[esp+20h] ; call CTrace::CTrace ; alloc: push edi ; call operator new ; add esp,4 ; cmp eax,ebx ; mov [esi+14h],eax ; jne done ; (the same warning with 11h and "EMEM", state 2) ; done: ... mov eax,esi ; ... ret 14h
+00c62c70	- extern PFNLOGSINK_00c62c70 g_pfnLogSink_0143bb2c;   // 0x0143BB2C
+00c62c70	+ extern PFNLOGSINK_00c62c70 g_pfnAssertHook;   // 0x0143BB2C
+00c62c70	-             if (g_pfnLogSink_0143bb2c)
+00c62c70	-                 g_pfnLogSink_0143bb2c(line.m_pchData);
+00c62c70	+             if (g_pfnAssertHook)
+00c62c70	+                 g_pfnAssertHook(line.m_pchData);
+00c62c70	-             if (g_pfnLogSink_0143bb2c)
+00c62c70	-                 g_pfnLogSink_0143bb2c(line.m_pchData);
+00c62c70	+             if (g_pfnAssertHook)
+00c62c70	+                 g_pfnAssertHook(line.m_pchData);
+00c73d90	- // Leaf: ?DestroyDecompressor@@
+00c73d90	+ // Leaf: ?DestroyDecompressor@@YIXPAVCDecompressor@@@Z
+00c73d90	- extern void (__fastcall* g_pfnErrorReport)(const char* text);   // 0x0143BB2C
+00c73d90	+ extern void (__fastcall* g_pfnAssertHook)(const char* text);   // 0x0143BB2C
+00c73d90	-             if (g_pfnErrorReport)                                                                   \
+00c73d90	-                 g_pfnErrorReport(s.m_pBuffer);                                                      \
+00c73d90	+             if (g_pfnAssertHook)                                                                   \
+00c73d90	+                 g_pfnAssertHook(s.m_pBuffer);                                                      \
+01224b20	- // dynamic initializer for PKCCriticalSection g_lock_0143bb14 @ 0x0143BB14 -- default-constructs it out of line, then registers its destructor with atexit
+01224b20	+ // dynamic initializer for PKCCriticalSection g_soundSystemLock @ 0x0143BB14 -- default-constructs it out of line, then registers its destructor with atexit
+01224b20	+ // Leaf: _$E1
+01224b20	- PKCCriticalSection g_lock_0143bb14;        // 0x0143BB14 the other module lock (the landed PKC rows' spelling)
+01224b20	+ PKCCriticalSection g_soundSystemLock;        // 0x0143BB14 the other module lock (the landed PKC rows' spelling)
+0122ade0	- // `dynamic atexit destructor for 'g_lock_0143bb14'' -- destroys the static g_lock_0143bb14 at exit
+0122ade0	+ // `dynamic atexit destructor for 'g_soundSystemLock'' -- destroys the static g_soundSystemLock at exit

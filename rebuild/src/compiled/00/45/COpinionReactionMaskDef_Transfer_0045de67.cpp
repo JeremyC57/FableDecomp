@@ -13,61 +13,28 @@
 // Leaf: ?Transfer@COpinionReactionMaskDef@@UAEXAAVCPersistContext@@@Z
 // Callee (DEF56): 0x004292C0 is std::_Rb_global<bool>::_M_increment (STLport _tree.c; the table and its self bind that spelling, witness
 //   0x00595222); called through stlport/fable_map.h (FABLE_RETAIL_INVENTORY_ITER_CALL_PASS29) instead of the made-up ?Increment@SRbGlobal@@SAPAUSReactionNode@@PAU2@@Z.
+// The erase is std::_Rb_tree<EOpinionReactionType, ..>::erase(iterator) 0x0045DEBA, declared only (FABLE_RETAIL_STLP_TREE_ERASE).
+#define FABLE_RETAIL_CPERSISTCONTEXT
+#define FABLE_RETAIL_DEF_CLASS_BASE
+#define FABLE_RETAIL_OPINION_REACTION_MASK_PASS29
+#define FABLE_RETAIL_COPINIONREACTIONMASKDEF_DEF_OVERRIDES
 #define FABLE_RETAIL_INVENTORY_ITER_CALL_PASS29   // DEF56: std::_Rb_global<bool>::_M_increment declared only (0x004292C0's COMDAT)
-#pragma optimize("s", on)
+#define FABLE_RETAIL_STLP_MAP
+#define FABLE_RETAIL_STLP_TREE_ERASE
+#include "engine/CParentDefClassBase.h"
+#include "engine/EOpinionReactionType.h"
 #include "stlport/fable_map.h"
-enum EOpinionReactionType { OPINION_REACTION_NONE = 0 };
-
-struct SReactionNode {                             // STLport red-black node: colour, parent, left, right, value
-    long                 m_color;                  // +0x00
-    SReactionNode*       m_pParent;                // +0x04
-    SReactionNode*       m_pLeft;                  // +0x08
-    SReactionNode*       m_pRight;                 // +0x0C
-    EOpinionReactionType first;                    // +0x10
-    bool                 second;                   // +0x14
-};
-
-class CReactionIterator {
-public:
-    SReactionNode* m_pNode;
-    CReactionIterator(SReactionNode* node) : m_pNode(node) {}
-    CReactionIterator(const CReactionIterator& other) : m_pNode(other.m_pNode) {}
-    SReactionNode* operator->() const { return m_pNode; }
-    CReactionIterator& operator++() { m_pNode = (SReactionNode*)std::_Rb_global<bool>::_M_increment((std::_Rb_tree_node_base*)m_pNode); return *this; }
-    bool operator!=(const CReactionIterator& other) const { return m_pNode != other.m_pNode; }
-};
-
-class CReactionEnabledMap {                        // map<EOpinionReactionType, bool>
-public:
-    SReactionNode* m_pHeader;
-    unsigned long  m_reserved[2];
-    CReactionIterator begin() const { return CReactionIterator(m_pHeader->m_pLeft); }
-    CReactionIterator end() const { return CReactionIterator(m_pHeader); }
-    void erase(CReactionIterator position);        // 0x0045DEBA
-};
-
-class CPersistContext {
-public:
-    template <class T> void Transfer(T& value);                    // 0x0043314A
-    void Transfer(CReactionEnabledMap& value);     // 0x0045DEE9
-};
-
-class COpinionReactionMaskDef {
-public:
-    virtual void Transfer(CPersistContext& context);
-    unsigned char       _pad04[0x35];
-    bool                ReactionEnabledDefault;    // +0x39 (PDB +0x3D)
-    unsigned char       _pad3a[0x02];
-    CReactionEnabledMap ReactionEnabled;           // +0x3C (PDB +0x40)
-};
+#pragma optimize("s", on)
+#include "engine/CPersistContext.h"
+#include "engine/COpinionReactionMaskDef.h"
 
 void COpinionReactionMaskDef::Transfer(CPersistContext& context)
 {
     context.Transfer(ReactionEnabledDefault);
-    context.Transfer(ReactionEnabled);
-    CReactionIterator end = ReactionEnabled.end();
-    CReactionIterator it = ReactionEnabled.begin();
-    CReactionIterator next = it;
+    context.TransferMap(ReactionEnabled);
+    std::map<EOpinionReactionType, bool>::iterator end = ReactionEnabled.end();
+    std::map<EOpinionReactionType, bool>::iterator it = ReactionEnabled.begin();
+    std::map<EOpinionReactionType, bool>::iterator next = it;
     while (it != end) {
         ++next;
         if (it->first < 18)

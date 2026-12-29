@@ -1,0 +1,6 @@
+??$_Destroy@U?$pair@$$CBVCCharString@@K@std@@@std@@YAXPAU?$pair@$$CBVCCharString@@K@0@@Z
+??0?$_Rb_tree_iterator@U?$pair@$$CBVCCharString@@K@std@@U?$_Nonconst_traits@U?$pair@$$CBVCCharString@@K@std@@@2@@std@@QAE@ABU01@@Z
+??1?$pair@$$CBVCCharString@@K@std@@QAE@XZ
+??_G?$pair@$$CBVCCharString@@K@std@@QAEPAXI@Z
+?deallocate@?$allocator@U?$_Rb_tree_node@U?$pair@$$CBVCCharString@@K@std@@@std@@@std@@QAEXPAU?$_Rb_tree_node@U?$pair@$$CBVCCharString@@K@std@@@2@I@Z
+?erase@?$_Rb_tree@VCCharString@@U?$pair@$$CBVCCharString@@K@std@@U?$_Select1st@U?$pair@$$CBVCCharString@@K@std@@@3@U?$less@VCCharString@@@3@V?$allocator@U?$pair@$$CBVCCharString@@K@std@@@3@@std@@QAEXU?$_Rb_tree_iterator@U?$pair@$$CBVCCharString@@K@std@@U?$_Nonconst_traits@U?$pair@$$CBVCCharString@@K@std@@@2@@2@@Z

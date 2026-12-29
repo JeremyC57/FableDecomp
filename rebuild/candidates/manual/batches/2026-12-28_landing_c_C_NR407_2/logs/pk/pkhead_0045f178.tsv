@@ -1,0 +1,13 @@
+# leaf ?Transfer@COpinionSourceDef@@UAEXAAVCPersistContext@@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	18	-	n	n	??9iterator@?$CRetailMap@W4EOpinion@@M@@QBE_NABU01@@Z
+NOADDR	NOADDR	-	-	pickany	15	-	n	n	??Eiterator@?$CRetailMap@W4EOpinion@@M@@QAEXXZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??Citerator@?$CRetailMap@W4EOpinion@@M@@QBEPAU?$SMapNode@W4EOpinion@@M@@XZ
+NOADDR	NOADDR	-	-	pickany	18	-	n	n	??9iterator@?$CRetailMap@W4EOpinionReactionType@@_N@@QBE_NABU01@@Z
+NOADDR	NOADDR	-	-	pickany	15	-	n	n	??Eiterator@?$CRetailMap@W4EOpinionReactionType@@_N@@QAEXXZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??Citerator@?$CRetailMap@W4EOpinionReactionType@@_N@@QBEPAU?$SMapNode@W4EOpinionReactionType@@_N@@XZ
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	??0iterator@?$CRetailMap@W4EOpinion@@M@@QAE@PAUSRbNode@@@Z
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	??0iterator@?$CRetailMap@W4EOpinionReactionType@@_N@@QAE@PAUSRbNode@@@Z
+NOADDR	NOADDR	-	-	pickany	14	-	n	n	?begin@?$CRetailMap@W4EOpinion@@M@@QBE?AUiterator@1@XZ
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	?end@?$CRetailMap@W4EOpinion@@M@@QBE?AUiterator@1@XZ
+NOADDR	NOADDR	-	-	pickany	14	-	n	n	?begin@?$CRetailMap@W4EOpinionReactionType@@_N@@QBE?AUiterator@1@XZ
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	?end@?$CRetailMap@W4EOpinionReactionType@@_N@@QBE?AUiterator@1@XZ

@@ -1,0 +1,51 @@
+addr       parity           behav  name
+0045deba   WARN STANDIN_LEAF ?erase@?$_Rb_tree@W4EOpinionReactionType@@U?$pair@$$CBW4EOpinionReactionType@@_N@std@@U?$_Select1st@U?$pair@$$CBW4EOpinionReactionType@@_N@std@@@3@U?$less@W4EOpinionReactionType@@@3@V?$allocator@U?$pair@$$CBW4EOpinionReactionType@@_N@std@@@3@@std@@QAEXU?$_Rb_tree_iterator@U?$pair@$$CBW4EOpinionReactionType@@_N@std@@U?$_Nonconst_traits@U?$pair@$$CBW4EOpinionReactionType@@_N@std@@@2@@2@@Z (catalog Map_EraseNode; names another function)
+0045deba   RELOCATION_MATCH PASS   Map_EraseNode
+00579300   WARN STANDIN_LEAF ?erase@?$_Rb_tree@W4EHeroTrainableStatType@@U?$pair@$$CBW4EHeroTrainableStatType@@PAVCComponent@NUISystem@@@std@@U?$_Select1st@U?$pair@$$CBW4EHeroTrainableStatType@@PAVCComponent@NUISystem@@@std@@@3@U?$less@W4EHeroTrainableStatType@@@3@V?$allocator@U?$pair@$$CBW4EHeroTrainableStatType@@PAVCComponent@NUISystem@@@std@@@3@@std@@QAEXU?$_Rb_tree_iterator@U?$pair@$$CBW4EHeroTrainableStatType@@PAVCComponent@NUISystem@@@std@@U?$_Nonconst_traits@U?$pair@$$CBW4EHeroTrainableStatType@@PAVCComponent@NUISystem@@@std@@@2@@2@@Z (catalog Container_EraseNode; names another function)
+00579300   RELOCATION_MATCH PASS   Container_EraseNode
+005b1d71   WARN STANDIN_LEAF ?erase@?$_Rb_tree@PAVCComponent@NUISystem@@U?$pair@QAVCComponent@NUISystem@@PAVCList@2@@std@@U?$_Select1st@U?$pair@QAVCComponent@NUISystem@@PAVCList@2@@std@@@4@U?$less@PAVCComponent@NUISystem@@@4@V?$allocator@U?$pair@QAVCComponent@NUISystem@@PAVCList@2@@std@@@4@@std@@QAEXU?$_Rb_tree_iterator@U?$pair@QAVCComponent@NUISystem@@PAVCList@2@@std@@U?$_Nonconst_traits@U?$pair@QAVCComponent@NUISystem@@PAVCList@2@@std@@@2@@2@@Z (catalog Container_EraseOne_And_Free2; names another function)
+005b1d71   RELOCATION_MATCH PASS   Container_EraseOne_And_Free2
+0075c950   WARN STANDIN_LEAF ??_GCTCCameraPointDefinitionBase@@UAEPAXI@Z (catalog CTCCameraPointDefinitionBase::`scalar_deleting_destructor'; names another function)
+0075c950   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+0079dd80   RELOCATION_MATCH PASS   GetAllowReactionsOnHit
+
+WINS: 5
+  0045deba RELOCATION_MATCH _global::?erase@?$_Rb_tree@W4EOpinionReactionType@@U?$pair@$$CBW4EOpinionReactionType@@_N@std@@U?$_Select1st@U?$pair@$$CBW4EOpinionReactionType@@_N@std@@@3@U?$less@W4EOpinionReactionType@@@3@V?$allocator@U?$pair@$$CBW4EOpinionReactionType@@_N@std@@@3@@std@@QAEXU?$_Rb_tree_iterator@U?$pair@$$CBW4EOpinionReactionType@@_N@std@@U?$_Nonconst_traits@U?$pair@$$CBW4EOpinionReactionType@@_N@std@@@2@@2@@Z
+  00579300 RELOCATION_MATCH _global::?erase@?$_Rb_tree@W4EHeroTrainableStatType@@U?$pair@$$CBW4EHeroTrainableStatType@@PAVCComponent@NUISystem@@@std@@U?$_Select1st@U?$pair@$$CBW4EHeroTrainableStatType@@PAVCComponent@NUISystem@@@std@@@3@U?$less@W4EHeroTrainableStatType@@@3@V?$allocator@U?$pair@$$CBW4EHeroTrainableStatType@@PAVCComponent@NUISystem@@@std@@@3@@std@@QAEXU?$_Rb_tree_iterator@U?$pair@$$CBW4EHeroTrainableStatType@@PAVCComponent@NUISystem@@@std@@U?$_Nonconst_traits@U?$pair@$$CBW4EHeroTrainableStatType@@PAVCComponent@NUISystem@@@std@@@2@@2@@Z
+  005b1d71 RELOCATION_MATCH _global::?erase@?$_Rb_tree@PAVCComponent@NUISystem@@U?$pair@QAVCComponent@NUISystem@@PAVCList@2@@std@@U?$_Select1st@U?$pair@QAVCComponent@NUISystem@@PAVCList@2@@std@@@4@U?$less@PAVCComponent@NUISystem@@@4@V?$allocator@U?$pair@QAVCComponent@NUISystem@@PAVCList@2@@std@@@4@@std@@QAEXU?$_Rb_tree_iterator@U?$pair@QAVCComponent@NUISystem@@PAVCList@2@@std@@U?$_Nonconst_traits@U?$pair@QAVCComponent@NUISystem@@PAVCList@2@@std@@@2@@2@@Z
+  0075c950 RELOCATION_MATCH CTCCameraPointDefinitionBase::??_GCTCCameraPointDefinitionBase@@UAEPAXI@Z
+  0079dd80 RELOCATION_MATCH CTreeOwner_0079dd80::?GetAllowReactionsOnHit@CTCPhysicalShieldSpell@@QAE_NPAVCThing@@@Z
+addr       parity           behav  name
+004dcd0f   WARN STANDIN_LEAF ??_GCTCKrakenTentacle@@UAEPAXI@Z (catalog CTCKrakenTentacle::`scalar_deleting_destructor'; names another function)
+004dcd0f   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+0057fe82   WARN STANDIN_LEAF ?erase@?$_Rb_tree@PAXU?$pair@QAXM@std@@U?$_Select1st@U?$pair@QAXM@std@@@2@U?$less@PAX@2@V?$allocator@U?$pair@QAXM@std@@@2@@std@@QAEXU?$_Rb_tree_iterator@U?$pair@QAXM@std@@U?$_Nonconst_traits@U?$pair@QAXM@std@@@2@@2@@Z (catalog Container_EraseAndFree; names another function)
+0057fe82   RELOCATION_MATCH PASS   Container_EraseAndFree
+005bacbd   WARN STANDIN_LEAF ?erase@?$_Rb_tree@W4EClothingSuitPart@@W41@U?$_Identity@W4EClothingSuitPart@@@std@@U?$less@W4EClothingSuitPart@@@3@V?$allocator@W4EClothingSuitPart@@@3@@std@@QAEXU?$_Rb_tree_iterator@W4EClothingSuitPart@@U?$_Nonconst_traits@W4EClothingSuitPart@@@std@@@2@@Z (catalog RBTree_EraseNode; names another function)
+005bacbd   RELOCATION_MATCH PASS   RBTree_EraseNode
+0076d980   WARN STANDIN_LEAF ??_GCTCBandit@@UAEPAXI@Z (catalog CTCBandit::`scalar_deleting_destructor'; names another function)
+0076d980   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+0079f210   MATCH            PASS   find
+
+WINS: 5
+  004dcd0f RELOCATION_MATCH CTCKrakenTentacle::??_GCTCKrakenTentacle@@UAEPAXI@Z
+  0057fe82 RELOCATION_MATCH _global::?erase@?$_Rb_tree@PAXU?$pair@QAXM@std@@U?$_Select1st@U?$pair@QAXM@std@@@2@U?$less@PAX@2@V?$allocator@U?$pair@QAXM@std@@@2@@std@@QAEXU?$_Rb_tree_iterator@U?$pair@QAXM@std@@U?$_Nonconst_traits@U?$pair@QAXM@std@@@2@@2@@Z
+  005bacbd RELOCATION_MATCH _global::?erase@?$_Rb_tree@W4EClothingSuitPart@@W41@U?$_Identity@W4EClothingSuitPart@@@std@@U?$less@W4EClothingSuitPart@@@3@V?$allocator@W4EClothingSuitPart@@@3@@std@@QAEXU?$_Rb_tree_iterator@W4EClothingSuitPart@@U?$_Nonconst_traits@W4EClothingSuitPart@@@std@@@2@@Z
+  0076d980 RELOCATION_MATCH CTCBandit::??_GCTCBandit@@UAEPAXI@Z
+  0079f210 MATCH std::_Rb_tree<CThing*,CThing*,std::_Identity<CThing* >,std::less<CThing* >,std::allocator<CThing* > >::??$find@PAVCThing@@@?$_Rb_tree@PAVCThing@@PAV1@U?$_Identity@PAVCThing@@@std@@U?$less@PAVCThing@@@3@V?$allocator@PAVCThing@@@3@@std@@QBE?AU?$_Rb_tree_iterator@PAVCThing@@U?$_Const_traits@PAVCThing@@@std@@@1@ABQAVCThing@@@Z
+addr       parity           behav  name
+0057926b   WARN STANDIN_LEAF ?erase@?$_Rb_tree@W4EHeroAbility@@U?$pair@$$CBW4EHeroAbility@@PAVCComponent@NUISystem@@@std@@U?$_Select1st@U?$pair@$$CBW4EHeroAbility@@PAVCComponent@NUISystem@@@std@@@3@U?$less@W4EHeroAbility@@@3@V?$allocator@U?$pair@$$CBW4EHeroAbility@@PAVCComponent@NUISystem@@@std@@@3@@std@@QAEXU?$_Rb_tree_iterator@U?$pair@$$CBW4EHeroAbility@@PAVCComponent@NUISystem@@@std@@U?$_Nonconst_traits@U?$pair@$$CBW4EHeroAbility@@PAVCComponent@NUISystem@@@std@@@2@@2@@Z (catalog ListNode_RemoveByData; names another function)
+0057926b   RELOCATION_MATCH PASS   ListNode_RemoveByData
+005b1d09   WARN STANDIN_LEAF ?erase@?$_Rb_tree@PAVCComponent@NUISystem@@U?$pair@QAVCComponent@NUISystem@@U?$pair@JJ@std@@@std@@U?$_Select1st@U?$pair@QAVCComponent@NUISystem@@U?$pair@JJ@std@@@std@@@4@U?$less@PAVCComponent@NUISystem@@@4@V?$allocator@U?$pair@QAVCComponent@NUISystem@@U?$pair@JJ@std@@@std@@@4@@std@@QAEXU?$_Rb_tree_iterator@U?$pair@QAVCComponent@NUISystem@@U?$pair@JJ@std@@@std@@U?$_Nonconst_traits@U?$pair@QAVCComponent@NUISystem@@U?$pair@JJ@std@@@std@@@2@@2@@Z (catalog Container_EraseOne_And_Free; names another function)
+005b1d09   RELOCATION_MATCH PASS   Container_EraseOne_And_Free
+00731a00   WARN STANDIN_LEAF ??_GCTCJackPillar@@UAEPAXI@Z (catalog CTCJackPillar::`scalar_deleting_destructor'; names another function)
+00731a00   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+00782b20   WARN STANDIN_LEAF ??_GCTCBoastingArea@@UAEPAXI@Z (catalog CTCBoastingArea::`scalar_deleting_destructor'; names another function)
+00782b20   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+009f0e30   RELOCATION_MATCH PASS   Erase_CRetailTree_009f0e30
+
+WINS: 5
+  0057926b RELOCATION_MATCH _global::?erase@?$_Rb_tree@W4EHeroAbility@@U?$pair@$$CBW4EHeroAbility@@PAVCComponent@NUISystem@@@std@@U?$_Select1st@U?$pair@$$CBW4EHeroAbility@@PAVCComponent@NUISystem@@@std@@@3@U?$less@W4EHeroAbility@@@3@V?$allocator@U?$pair@$$CBW4EHeroAbility@@PAVCComponent@NUISystem@@@std@@@3@@std@@QAEXU?$_Rb_tree_iterator@U?$pair@$$CBW4EHeroAbility@@PAVCComponent@NUISystem@@@std@@U?$_Nonconst_traits@U?$pair@$$CBW4EHeroAbility@@PAVCComponent@NUISystem@@@std@@@2@@2@@Z
+  005b1d09 RELOCATION_MATCH _global::?erase@?$_Rb_tree@PAVCComponent@NUISystem@@U?$pair@QAVCComponent@NUISystem@@U?$pair@JJ@std@@@std@@U?$_Select1st@U?$pair@QAVCComponent@NUISystem@@U?$pair@JJ@std@@@std@@@4@U?$less@PAVCComponent@NUISystem@@@4@V?$allocator@U?$pair@QAVCComponent@NUISystem@@U?$pair@JJ@std@@@std@@@4@@std@@QAEXU?$_Rb_tree_iterator@U?$pair@QAVCComponent@NUISystem@@U?$pair@JJ@std@@@std@@U?$_Nonconst_traits@U?$pair@QAVCComponent@NUISystem@@U?$pair@JJ@std@@@std@@@2@@2@@Z
+  00731a00 RELOCATION_MATCH CTCJackPillar::??_GCTCJackPillar@@UAEPAXI@Z
+  00782b20 RELOCATION_MATCH CTCBoastingArea::??_GCTCBoastingArea@@UAEPAXI@Z
+  009f0e30 RELOCATION_MATCH _unattributed::?erase@?$map@VCCharString@@KU?$less@VCCharString@@@std@@V?$allocator@U?$pair@$$CBVCCharString@@K@std@@@3@@std@@QAEXU?$_Rb_tree_iterator@U?$pair@$$CBVCCharString@@K@std@@U?$_Nonconst_traits@U?$pair@$$CBVCCharString@@K@std@@@2@@2@@Z

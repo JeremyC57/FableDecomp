@@ -17,14 +17,16 @@
 //   ENVIRONMENT def), 0x01436E28 (the definition manager): NEngineInternal::GPDefinitionManager (PDB name).
 // Shape: the def names are plain string literals converted at the call (`GetDef("ENGINE", 1, &PEngineDef)`): retail builds the
 //   CCharString temporary first and re-leas it, and pushes &PEngineVideoOptionsDefs[i] after it; an explicit CCharString(...)
-//   argument passes the ctor's eax and pushes the def pointer before the ctor (DIFFER 5151v5174). The inline GetDef(name, index, def)
-//   body is in this TU, as in the landed 0x004084B0 and chunk 727's 0x00B625E0. Components are created in retail order through the
+//   argument passes the ctor's eax and pushes the def pointer before the ctor (DIFFER 5151v5174). GetDef(name, index, def) is
+//   the inline body of engine/CDefinitionManager.h, as in the landed 0x00B625E0. Components are created in retail order through the
 //   private template AddEngineComponent<T>(T*, T*&, unsigned char) COMDATs; the render layers are `AddRenderLayer(new
 //   CEngineLayerRenderer(layer, flags, scene_filter)) << component ...` (inline ctor and inline operator<< over AddComponent).
 #define FABLE_RETAIL_CENGINE
 #define FABLE_RETAIL_CCHARSTRING
 #define FABLE_RETAIL_DEF_CLASS_BASE
 #define FABLE_RETAIL_CDEFINITIONMANAGER
+#define FABLE_RETAIL_CDEFINITIONMANAGER_GETDEF_INDEX_INLINE
+#define FABLE_RETAIL_CDEFPOINTER_SETDYNAMICCAST_REREAD
 #define FABLE_RETAIL_CRESOURCELIST
 #define FABLE_RETAIL_CDISPLAYMANAGER
 #define FABLE_RETAIL_SCOPED_PTR
@@ -143,18 +145,6 @@ namespace NEngineInternal { extern CEngineCamera* GPCamera; }                   
 namespace NEngineInternal { extern CEngineLandscapeRenderer* GPLandscapeRenderer; }        // 0x01436EA8 (Ego_r / FableWin / Ego_d PDB spelling)
 extern CEngineSurfaceCompositionManager*        g_pEngineSurfaceCompositionManager;  // 0x01436EAC
 #include "engine/GFGetTime.h"                          // 0x009E1BC0 ?GFGetTime@@YINXZ (Ego_r.pdb / FableWin.pdb; NF133 q4294)
-
-template <class T> bool CDefinitionManager::GetDef(const CCharString& name, long index, CDefPointer<const T>* def) const
-{
-    if (index <= 0)
-        return false;
-    CDefPointer<const CDefClassBase> base = GetPDefFromClassIndex(name, index);
-    if (!base.IsNull()) {
-        *def = reinterpret_cast<const CDefPointer<const T>&>(base);   // SetDynamicCast<const CDefClassBase> (release: the plain copy)
-        return true;
-    }
-    return false;
-}
 
 bool CEngine::Initialise(const CEngineInit& init)
 {
@@ -275,3 +265,10 @@ bool CEngine::Initialise(const CEngineInit& init)
     OffWorldTickProcessInfo.LastFrameTimeStamp = GFGetTime();
     return true;
 }
+
+// VC7.1 compiles the template copies of a file in the mode that holds at its end. The function above has the command line's mode; the homes of the copies of GetDef<CEngineDef>
+// 0x00430096 and GetDef<CEnvironmentDef> 0x00451354 are size-mode code with a frame pointer.
+#ifdef _MSC_VER
+#pragma optimize("y", off)
+#pragma optimize("s", on)
+#endif

@@ -17,8 +17,9 @@
 // Shape: the landed twin ResetAssignedInputs (0x004085F0) with one scheme name chosen by the caps-lock option: VC7.1 merges the two
 //   identical manager arms into one GetDef call + one copy tail (0x00408892).
 // Layout: engine/CUserProfileManager.h PASSIVEINPUTS + RESETASSIGNEDINPUTS (+ overlay RESETASSIGNEDINPUTSWASD, declaration only);
-//   CControlsDef restated on the retail def chain as in the landed twin: Controls +0x3c (Ego_r +0x40 - 4).
+//   engine/CControlsDef.h: Controls +0x3c (Ego_r +0x40 - 4).
 #define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_CDEFPOINTER_SETDYNAMICCAST_REREAD
 #define FABLE_RETAIL_DEF_CLASS_BASE
 #define FABLE_RETAIL_CGAMECOMPONENT
 #define FABLE_RETAIL_CMAINGAMECOMPONENT
@@ -26,12 +27,14 @@
 #define FABLE_RETAIL_CRESOURCELIST
 #define FABLE_RETAIL_CDEFINITIONMANAGER
 #define FABLE_RETAIL_CGAMEDEFINITIONMANAGER   // hides the non-retail CGameDefinitionManager::GetDef(long, CDefPointer<T>&)
+#define FABLE_RETAIL_CDEFINITIONMANAGER_GETDEF_NAME_ORIGINAL_PASS26
 #define FABLE_RETAIL_CDEFINITIONMANAGER_GETDEF_NAME_BODY   // same-TU body of GetDef<T>(const CCharString&, ...) (0x00410820)
 #define FABLE_RETAIL_CSTARTUPDEFINITIONMANAGER
 #define FABLE_RETAIL_CSTARTUPDEFINITIONMANAGER_ISALLOCATED
 #define FABLE_RETAIL_CSTARTUPDEFINITIONMANAGER_PCLASS
 #define FABLE_RETAIL_CUSERPROFILEMANAGER_PASSIVEINPUTS
 #define FABLE_RETAIL_CUSERPROFILEMANAGER_RESETASSIGNEDINPUTS
+#define FABLE_RETAIL_CONTROL_SCHEME_PASS32   // engine/CControlsDef.h
 #define FABLE_RETAIL_CUSERPROFILEMANAGER_RESETASSIGNEDINPUTSWASD   // e01 overlay: declares ResetAssignedInputsWASD
 #define FABLE_RETAIL_STLP_VECTOR_C   // the vector<CActionInputControl>::operator= call 0x00411B90
 #define FABLE_RETAIL_STLP_COPY_NOINLINE       // the copy of 0x00411B90 as in its own unit
@@ -40,15 +43,11 @@
 #include "fable_game.h"
 #include "engine/CUserProfileManager.h"
 #include "engine/CParentDefClassBase.h"
+#include "engine/CControlsDef.h"
 #include "engine/CDefPointer.h"
 #include "engine/CGameDefinitionManager.h"
 #include "engine/CStartupDefinitionManager.h"
 #include "engine/CCountedPointer.h"
-
-class CControlsDef : public CParentDefClassBase {                    // retail layout (Ego_r - 4), as the landed twin 0x004085F0
-public:
-    std::vector<CActionInputControl> Controls;                       // +0x3c
-};
 
 extern unsigned char g_bAggressiveModeAvailable;                     // 0x013B85F3
 extern unsigned char g_KeyRedefinerFlag;                             // 0x013B864F (descriptive)

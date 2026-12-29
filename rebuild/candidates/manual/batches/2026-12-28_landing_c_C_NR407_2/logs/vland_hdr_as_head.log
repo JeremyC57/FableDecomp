@@ -1,0 +1,53 @@
+addr       parity           behav  name
+0045de67   RELOCATION_MATCH PASS   Transfer
+0056a980   WARN SHARED_HEADER_AVAILABLE CQuestManager (engine/CQuestManager.h)
+0056a980   WARN SHARED_HEADER_AVAILABLE CCreatureActionBase (engine/CCreatureActionBase.h)
+0056a980   WARN SHARED_HEADER_AVAILABLE CSoundPair (engine/CSoundPair.h)
+0056a980   WARN SHARED_HEADER_AVAILABLE CCreatureAction_PlayAnimation (engine/CCreatureAction_PlayAnimation.h)
+0056a980   WARN SHARED_HEADER_AVAILABLE CThing (engine/CThing.h)
+0056a980   WARN SHARED_HEADER_AVAILABLE CThingCreatureBase (engine/CThingCreatureBase.h)
+0056a980   WARN SHARED_HEADER_AVAILABLE CTCBoastingCrowdControl (engine/CTCBoastingCrowdControl.h)
+0056a980   WARN SHARED_HEADER_AVAILABLE CGameCameraManager (engine/CGameCameraManager.h)
+0056a980   WARN SHARED_HEADER_AVAILABLE CMainGameComponent (engine/CMainGameComponent.h)
+0056a980   WARN SHARED_HEADER_AVAILABLE CPlayerGui (engine/CPlayerGui.h)
+0056a980   WARN SHARED_HEADER_AVAILABLE CTBaseSingletonNoDefaultAlloc (engine/CTBaseSingletonNoDefaultAlloc.h)
+0056a980   WARN SHARED_HEADER_AVAILABLE CTCBoastUI (engine/CTCBoastUI.h)
+0056a980   RELOCATION_MATCH PASS   BoastTaken
+0070b680   WARN STANDIN_LEAF ??_GCTCAnimationBase@@UAEPAXI@Z (catalog CTCAnimationBase::`scalar_deleting_destructor'; names another function)
+0070b680   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+00783730   RELOCATION_MATCH PASS   GetCrowdGroup
+007cbea0   WARN STANDIN_LEAF ??_GCTCGold@@UAEPAXI@Z (catalog CTCGold::`scalar_deleting_destructor'; names another function)
+007cbea0   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+
+WINS: 5
+  0045de67 RELOCATION_MATCH COpinionReactionMaskDef::?Transfer@COpinionReactionMaskDef@@UAEXAAVCPersistContext@@@Z
+  0056a980 RELOCATION_MATCH CTCBoastUI::?BoastTaken@CTCBoastUI@@QAEXPBVCBoast@CQuestManager@@@Z
+  0070b680 RELOCATION_MATCH CTCAnimationBase::??_GCTCAnimationBase@@UAEPAXI@Z
+  00783730 RELOCATION_MATCH CTCBoastingCrowdControl::?GetCrowdGroup@CTCBoastingCrowdControl@@QBE_NAAVCThing@@PAPAVCTCCreatureGroupBoastingCrowd@@@Z
+  007cbea0 RELOCATION_MATCH CTCGold::??_GCTCGold@@UAEPAXI@Z
+addr       parity           behav  name
+0045f178   WARN SHARED_HEADER_AVAILABLE CPersistContext (engine/CPersistContext.h)
+0045f178   RELOCATION_MATCH PASS   Transfer
+006c1bc0   WARN STANDIN_LEAF ??_GCTCBuyableHouse@@UAEPAXI@Z (catalog CTCBuyableHouse::`scalar_deleting_destructor'; names another function)
+006c1bc0   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+00771250   WARN STANDIN_LEAF ??_GCTCDriverBase@@UAEPAXI@Z (catalog CTCDriverBase::`scalar_deleting_destructor'; names another function)
+00771250   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+0079e580   RELOCATION_MATCH PASS   AllowReactionsOnHitFromAttacker
+
+WINS: 4
+  0045f178 RELOCATION_MATCH COpinionSourceDef::?Transfer@COpinionSourceDef@@UAEXAAVCPersistContext@@@Z
+  006c1bc0 RELOCATION_MATCH CTCBuyableHouse::??_GCTCBuyableHouse@@UAEPAXI@Z
+  00771250 RELOCATION_MATCH CTCDriverBase::??_GCTCDriverBase@@UAEPAXI@Z
+  0079e580 RELOCATION_MATCH CTCPhysicalShieldSpell::?AllowReactionsOnHitFromAttacker@CTCPhysicalShieldSpell@@QAEXPAVCThing@@_N@Z
+addr       parity           behav  name
+004dcd2b   RELOCATION_MATCH PASS   ~CTCKrakenTentacle
+006c1be0   RELOCATION_MATCH PASS   ~CTCBuyableHouse
+00783240   RELOCATION_MATCH PASS   OnKillCrowd
+007bad80   WARN STANDIN_LEAF ??_GCTCTrespassable@@UAEPAXI@Z (catalog CTCTrespassable::`scalar_deleting_destructor'; names another function)
+007bad80   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+
+WINS: 4
+  004dcd2b RELOCATION_MATCH CTCKrakenTentacle::??1CTCKrakenTentacle@@UAE@XZ
+  006c1be0 RELOCATION_MATCH CTCBuyableHouse::??1CTCBuyableHouse@@UAE@XZ
+  00783240 RELOCATION_MATCH CTCBoastingCrowdControl::?OnKillCrowd@CTCBoastingCrowdControl@@QAEXAAVCThing@@@Z
+  007bad80 RELOCATION_MATCH CTCTrespassable::??_GCTCTrespassable@@UAEPAXI@Z

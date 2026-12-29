@@ -1,0 +1,50 @@
+orphan check: 45 symbols leave the tables; 0 of them are still a landed row's live self (Leaf line, naming_status reader; 13636 live self addresses added)
+orphan check: 45 symbols lose their last address
+orphan check: 37644 landed candidate objects
+orphan check: preprocessor cache 41161 hits, 35 preprocessed, 25 hits repeated in full, 0 differ
+orphan check: symbol cache 37609 hits (3552 of them thin rows read from their unit), 35 compiled ($S/orphan_cache)
+  ??0CCreatureAction_PlayAnimation@@QAE@PAVCThing@@ABVCCharString@@MABVCSoundPair@@_N33JJ@Z: 0 landed objects define or reference it, 0 not cleared
+  ??1CTCBuyableHouse@@QAE@XZ: 0 landed objects define or reference it, 0 not cleared
+  ??1CTCKrakenTentacle@@QAE@XZ: 0 landed objects define or reference it, 0 not cleared
+  ?BoastTaken@CTCBoastUI@@QAEXPBUCBoast@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CTCBuyableHouse_dtor@@YIXPAVCTCBuyableHouse@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CTCBuyableHouse_scalar_deleting_destructor@@YIPAXPAVCTCBuyableHouse@@HI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CTCKrakenTentacle_Destruct@@YIXPAX@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CTCKrakenTentacle_ScalarDeletingDestructor@@YIPAXPAXHI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Container_EraseAndFree@MapEraseState@@QAEXK@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Container_EraseNode@MapEraseState@@QAEXK@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Container_EraseOne_And_Free2@MapEraseState@@QAEXK@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Container_EraseOne_And_Free@MapEraseState@@QAEXK@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Contains@CTreeOwner_0079dd80@@QAEJJ@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Dtor@CTCAnimationBase@@QAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?Dtor@CTCBandit@@QAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?Dtor@CTCBoastingArea@@QAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?Dtor@CTCCameraPointDefinitionBase@@QAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?Dtor@CTCDriverBase@@QAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?Dtor@CTCGold@@QAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?Dtor@CTCJackPillar@@QAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?Dtor@CTCTrespassable@@QAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?Erase_CRetailTree_009f0e30@CRetailTree_009f0e30@@QAEKPAUSNode@1@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?ListNode_RemoveByData@MapEraseState@@QAEXK@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Map_EraseNode@MapEraseState@@QAEXK@Z: 0 landed objects define or reference it, 0 not cleared
+  ?OnHeroBoast@CTCBoastingCrowdControl@@QAEXPBUCBoast@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?RBTree_EraseNode@MapEraseState@@QAEXK@Z: 0 landed objects define or reference it, 0 not cleared
+  ?ScalarDeletingDestructor@CTCAnimationBase@@QAEPAXI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?ScalarDeletingDestructor@CTCBandit@@QAEPAXI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?ScalarDeletingDestructor@CTCBoastingArea@@QAEPAXI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?ScalarDeletingDestructor@CTCCameraPointDefinitionBase@@QAEPAXI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?ScalarDeletingDestructor@CTCDriverBase@@QAEPAXI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?ScalarDeletingDestructor@CTCGold@@QAEPAXI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?ScalarDeletingDestructor@CTCJackPillar@@QAEPAXI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?ScalarDeletingDestructor@CTCTrespassable@@QAEPAXI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Transfer@CPersistContext@@QAEXAAU?$CRetailMap@W4EOpinion@@M@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Transfer@CPersistContext@@QAEXAAU?$CRetailMap@W4EOpinionReactionType@@_N@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Transfer@CPersistContext@@QAEXAAVCReactionEnabledMap@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?_Rebalance_for_erase@@YAPAU_Rb_tree_node_base@@PAU1@AAPAU1@11@Z: 0 landed objects define or reference it, 0 not cleared
+  ?_Rebalance_for_erase@_Rb_global@@SAPAU_Rb_tree_node_base@@PAU2@AAPAU2@11@Z: 0 landed objects define or reference it, 0 not cleared
+  ?erase@CReactionEnabledMap@@QAEXVCReactionIterator@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?find@CHeroCrowdMap@@QAEPAU_Rb_tree_node_base@@AB_K@Z: 0 landed objects define or reference it, 0 not cleared
+  ?find@CHeroCrowdMap@@QBEPAUCHeroCrowdNode@@AB_K@Z: 0 landed objects define or reference it, 0 not cleared
+  ?find@CThingSet@@QAE?AUiterator@1@ABQAVCThing@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?find_0079f210@CRetailTree_longkey@@QAE?AUiterator@1@ABJ@Z: 0 landed objects define or reference it, 0 not cleared
+  ?insert_unique@CThingSet@@QAE?AU?$pair@Uiterator@CThingSet@@_N@@ABQAVCThing@@@Z: 0 landed objects define or reference it, 0 not cleared

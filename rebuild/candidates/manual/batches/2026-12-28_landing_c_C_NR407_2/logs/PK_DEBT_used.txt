@@ -1,0 +1,4 @@
+004dcd0f pk debt (EXTRA_RULES 2026-11-24): ?Release@?$CDefPointer@$$CBVCKrakenTentacleDef@@@@QAEXXZ @ 004d6b20 object-identical to landed 004db2e7's copy
+004dcd0f pk debt (EXTRA_RULES 2026-11-24): ??1?$CDefPointer@$$CBVCKrakenTentacleDef@@@@QAE@XZ @ 004d9ac7 object-identical to landed 004db2e7's copy
+004dcd2b pk debt (EXTRA_RULES 2026-11-24): ?Release@?$CDefPointer@$$CBVCKrakenTentacleDef@@@@QAEXXZ @ 004d6b20 object-identical to landed 004db2e7's copy
+004dcd2b pk debt (EXTRA_RULES 2026-11-24): ??1?$CDefPointer@$$CBVCKrakenTentacleDef@@@@QAE@XZ @ 004d9ac7 object-identical to landed 004db2e7's copy

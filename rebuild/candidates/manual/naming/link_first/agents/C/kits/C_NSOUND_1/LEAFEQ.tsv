@@ -1,0 +1,16 @@
+address	head_leaf	new_leaf	map_old	map_new
+00c191b0	?MorphToArray@PKCTRRedblackTree@@UAEXPAX@Z	?MorphToArray@PKCTRRedblackTree@@UAEXPAX@Z	?g_pfnLogSink_0143bb2c@@3P6IXPAX@ZA	?g_pfnAssertHook@@3P6IXPBD@ZA
+00c328b0	?MorphToTree@PKCTRArray@@UAEXPAX@Z	?MorphToTree@PKCTRArray@@UAEXPAX@Z	?g_pfnLogSink_0143bb2c@@3P6IXPAX@ZA	?g_pfnAssertHook@@3P6IXPBD@ZA
+00c35510	?ProcessThreadManager@CThreadHost_00c35510@@QAEJPAUCThreadManager_00c35510@@@Z	?ProcessThreadManager@CThreadHost_00c35510@@QAEJPAUCThreadManager_00c35510@@@Z	?g_pfnLogSink_0143bb2c@@3P6IXPAX@ZA	?g_pfnAssertHook@@3P6IXPBD@ZA
+00c09860	??_GPKSerialiseCWriter@@UAEPAXI@Z	??_GPKSerialiseCWriter@@UAEPAXI@Z
+00c09ad0	??1PKCBinaryDataWriterStream@@UAE@XZ	??1PKCBinaryDataWriterStream@@UAE@XZ
+00c135e0	??_GCStreamBuffer@@QAEPAXI@Z	??_GCStreamBuffer@@QAEPAXI@Z
+00c14700	??1CStreamLoadQueue@@QAE@XZ	??1CStreamLoadQueue@@QAE@XZ
+00c14710	??1CStreamCompletionQueue@@QAE@XZ	??1CStreamCompletionQueue@@QAE@XZ
+00c14720	??_GCStreamLoadQueue@@QAEPAXI@Z	??_GCStreamLoadQueue@@QAEPAXI@Z
+00c14740	??_GCStreamCompletionQueue@@QAEPAXI@Z	??_GCStreamCompletionQueue@@QAEPAXI@Z
+00c19f00	??1CTextEventTriggerVisitor@@UAE@XZ	??1CTextEventTriggerVisitor@@UAE@XZ
+00c19f10	??1CNumericEventTriggerVisitor@@UAE@XZ	??1CNumericEventTriggerVisitor@@UAE@XZ
+00c19f20	??_GCTextEventTriggerVisitor@@UAEPAXI@Z	??_GCTextEventTriggerVisitor@@UAEPAXI@Z
+00c19f40	??_GCNumericEventTriggerVisitor@@UAEPAXI@Z	??_GCNumericEventTriggerVisitor@@UAEPAXI@Z
+00c62df0	??_GPKRASlaveObject_Local@@UAEPAXI@Z	??_GPKRASlaveObject_Local@@UAEPAXI@Z

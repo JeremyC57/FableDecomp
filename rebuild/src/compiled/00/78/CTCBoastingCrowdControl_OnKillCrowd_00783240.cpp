@@ -15,81 +15,21 @@
 //   getter result is copied into the frame and its address passed to find; STLport's `erase(iterator)` is inlined:
 //   rebalance with the header's parent/left/right addresses, destroy the node's value (only the intelligent pointer has
 //   a destructor), `deallocate` = `if (p) free(p)`, then `--_M_node_count`.
-extern "C" void __cdecl free(void* block);               // 0x00BFEA14
-
-class CThing {
-public:
-    unsigned char    _pad00[0x18];
-    unsigned __int64 UniqueID;                           // +0x18
-    unsigned __int64 GetUID() const { return UniqueID; }
-};
-
-class CBaseObject;
-class CBaseObjectPointer;
+#define FABLE_RETAIL_CTHING
+#include "engine/CThing.h"
+#define FABLE_RETAIL_CTCBASE
 #define FABLE_RETAIL_CINTELLIGENTPOINTER
-#include "engine/CIntelligentPointer.h"
-
-struct _Rb_tree_node_base {
-    long                _M_color;
-    _Rb_tree_node_base* _M_parent;
-    _Rb_tree_node_base* _M_left;
-    _Rb_tree_node_base* _M_right;
-};
-
-struct _Rb_global {
-    static _Rb_tree_node_base* __cdecl _Rebalance_for_erase(_Rb_tree_node_base* z, _Rb_tree_node_base*& root,
-                                                            _Rb_tree_node_base*& leftmost,
-                                                            _Rb_tree_node_base*& rightmost);   // 0x0042A34E
-};
-
-template <class K, class V> struct pair {
-    K first;
-    V second;
-};
-
-template <class T> inline void _Destroy(T* p) { p->~T(); }
-
-struct CHeroCrowdMap {                                   // STLport map<unsigned __int64, CIntelligentPointer<CThing>>
-    typedef pair<const unsigned __int64, CIntelligentPointer<CThing> > value_type;
-    struct _Node : _Rb_tree_node_base {
-        value_type _M_value_field;                       // +0x10
-    };
-    _Rb_tree_node_base* _M_header;
-    unsigned long       _M_node_count;
-
-    _Rb_tree_node_base* find(const unsigned __int64& key);   // 0x00782E90 (the iterator's node comes back in eax)
-    _Rb_tree_node_base* end() { return _M_header; }
-    void erase(_Rb_tree_node_base* pos)
-    {
-        _Node* y = static_cast<_Node*>(_Rb_global::_Rebalance_for_erase(pos, _M_header->_M_parent,
-                                                                         _M_header->_M_left, _M_header->_M_right));
-        _Destroy(&y->_M_value_field);
-        if (y)
-            free(y);
-        --_M_node_count;
-    }
-};
-
-class CTCBase {
-public:
-    virtual ~CTCBase();
-    CThing* ParentThing;                                 // +0x04
-    bool    ToBeRemoved;                                 // +0x08
-    bool    IsInGlobalUpdateTCs;                         // +0x09
-};
-
-class CTCBoastingCrowdControl : public CTCBase {
-public:
-    bool          Active;                                // +0x0c
-    CHeroCrowdMap HeroCrowdThings;                       // +0x10
-    bool          CrowdSizesSuppressed;                  // +0x18
-
-    void OnKillCrowd(CThing& hero);
-};
+#define FABLE_RETAIL_CQUESTMANAGER
+#define FABLE_RETAIL_STLP_TREE_MFIND_DECL   // _M_find 0x00782E90, declared only
+#define FABLE_RETAIL_STLP_TREE_ERASE
+#define FABLE_RETAIL_STLP_MAP
+#define FABLE_RETAIL_STLP_TREE_ERASE_BODY   // _Rb_global<bool>::_Rebalance_for_erase 0x0042A34E, declared only
+#include "engine/CTCBoastingCrowdControl.h"
+typedef std::map<unsigned __int64, CIntelligentPointer<CThing> > CHeroCrowdMap;
 
 void CTCBoastingCrowdControl::OnKillCrowd(CThing& hero)
 {
-    _Rb_tree_node_base* it = HeroCrowdThings.find(hero.GetUID());
+    CHeroCrowdMap::iterator it = HeroCrowdThings.find(hero.GetUniqueID());
     if (it != HeroCrowdThings.end())
         HeroCrowdThings.erase(it);
 }
