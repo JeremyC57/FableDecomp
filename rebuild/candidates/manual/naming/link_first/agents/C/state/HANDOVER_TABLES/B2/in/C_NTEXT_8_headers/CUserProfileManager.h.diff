@@ -1,12 +1,13 @@
 --- a/rebuild/include/engine/CUserProfileManager.h
 +++ b/rebuild/include/engine/CUserProfileManager.h
-@@ -99,6 +99,41 @@
+@@ -99,6 +99,43 @@
      bool TutorialSystemEnabledNewProfile;                                 // +0xd7
      unsigned char _pad_tut_d8[0x140-0xd8];
  #endif
 +#ifdef FABLE_RETAIL_CUSERPROFILEMANAGER_PROFILEVALUES
 +    // Opt-in (rows 0x00548570 0x00548630 0x00548650 0x005486B0 0x005486D0 0x0054A570): six out-of-line getters and the members they read, at the
-+    // offsets of their retail bodies. Not together with another switch of this header that lays out members.
++    // offsets of their retail bodies. Not together with another switch of this header that lays out members. The names of the first five
++    // stand in one PDB (FableWin.pdb); GetEffectsDetail stands in Ego_r.pdb and FableWin.pdb.
 +    bool IsVibrationEnabled() const;                                      // 0x00548570
 +    bool IsUsingHeadPhones() const;                                       // 0x00548630
 +    bool IsShowingBuddyNames() const;                                     // 0x00548650
@@ -37,6 +38,7 @@
 +    unsigned long RefreshRateNewProfile;                                  // +0x108
 +    unsigned char _pad_pv_0x10c[0x124 - 0x10c];
 +    float EffectsDetailNewProfile;                                        // +0x124
++    unsigned char _pad_pv_0x128[0x140 - 0x128];
 +public:
 +#endif
      static CUserProfileManager& __fastcall Get();                         // 0x0040D2A0

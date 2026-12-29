@@ -1,0 +1,2 @@
+Against the six accepted diffs, base 4c8d6bf941: five are the same line for line.
+CUserProfileManager.h.diff differs in two places, both as ordered: the comment says that the names of the first five getters stand in one PDB (FableWin.pdb) and GetEffectsDetail in Ego_r.pdb and FableWin.pdb; the new layout ends with a pad from 0x128 to 0x140.
