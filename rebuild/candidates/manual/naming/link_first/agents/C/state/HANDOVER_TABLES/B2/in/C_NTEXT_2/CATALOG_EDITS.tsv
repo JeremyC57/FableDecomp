@@ -30,10 +30,13 @@ address	field	old	new
 00708540	Module	std::vector	std::vector<CTCHeroAttachableAppearanceModifiers::CModifierEntry,std::allocator<CTCHeroAttachableAppearanceModifiers::CModifierEntry>>
 00720c00	Module	_global	std
 0072a840	Module	_global	CTCSpecialAbilities
+00ae4ee0	Module	_global	std
 00ae6c70	Module	std::vector	std::vector<CParticleConstraintDebugLine,std::allocator<CParticleConstraintDebugLine>>
 005fa0c3	CompilerFlags	-	/O2 /Oy /W3 /Gr
 005fa0d5	CompilerFlags	-	/O2 /Oy /W3 /Gr
 00672210	CompilerFlags	-	/O2 /Oy /W3 /Gr
 0071fdf0	CompilerFlags	-	/O2 /Oy /W3 /Gr
 00720c00	CompilerFlags	-	/O2 /Oy /W3 /Gr
+00ae4ea0	CompilerFlags	-	/O2 /Oy /W3 /Gr
+00ae4ee0	CompilerFlags	-	/O2 /Oy /W3 /Gr
 00ae6c70	CompilerFlags	-	/O2 /Oy /W3 /Gr

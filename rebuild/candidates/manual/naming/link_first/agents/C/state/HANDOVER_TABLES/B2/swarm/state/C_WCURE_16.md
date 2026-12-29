@@ -1,3 +1,10 @@
+# C_WCURE_16 (lane 3), 29 December 14:35, step BUILD on head 232616bbcf: NOT YET, C_NMIX_17 has not landed (order of main 04:18: this kit lands after it, then exekit.sh must end rc 0)
+- Stage unchanged: b30ae91c3b7d4dc6459d3dbaf4d69628697177c6, 78 rows. Nothing built, no text changed, no ticket taken.
+- exekit.sh on the built objects (sh2/bo_C_WCURE_16/n, byte-equal to b/C_WCURE_16/_work/obj): 77 EQUAL, 00e801a0 NAME_UNKNOWN (0 bytes differ), `rc 1`. Output lanes/CB3/wc16/exekit_232616bbcf.out, research/rd_C_WCURE_16/exe.out. The three names wait for their homes 00e81d10 00e80cd0 00e80cf0, all rows of C_NMIX_17 (which itself stands behind C_NMIX_11); at the head 00e81d10 still has the Leaf ?Initialize@CFishCompOrganiser@@QAEXXZ.
+- Changes 88b6a4e882..232616bbcf that touch the kit: sources, tests, headers of the kit 0 (FILES.tsv head_sha1 against wt_cb3, basesame.py); of the 9 headers changed there the kit's sources reach 0 (wc16/hdrclose.py, include lines only, all branches). Tracked tables with changed lines that name rows of the kit: link_order_first.tsv, reloc_audit.tsv, WRONG_COPIES_NEW.tsv, B2 state copies; none is a table the kit edits. So by that no new build is needed on this head.
+- NOT run on this head: 6b, home_change.py against the new MAY list, pre-check, close.sh, namepairs.py, twicebody.py, volat.py.
+- Next step: when C_NMIX_17 has landed and PIN stands behind it: basesame.py and hdrclose.py 88b6a4e882 again, then exekit.sh (must be rc 0, output into the kit's logs as exe.txt), the README part on top about the three names brought up to date, the closing checks above. BUILT.tsv has the line of 04:03 for this sha.
+- Below: the state before.
 # C_WCURE_16 (lane 3), 29 December 04:05: BUILT and closed, stopped there by order of main (owner: preparation of all kits first)
 - Last step done: build, pre-check, after-build steps, close.sh, readaid (state/C_WCURE_16.readaid.txt, rc 0). README of the kit is filled but for GATEDSHA.
 - Next step: main's word; then the line in swarm/BUILT.tsv (NOT written), then the coordinator reads and the gate runs. No step of the builder is left.

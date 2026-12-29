@@ -33,4 +33,6 @@ address	field	old	new
 0071fdf0	name	std::swap	std::swap<std::pair<long,CTCHeroMorph::CTextureLayer>>
 00720c00	name	_global::__unguarded_partition	std::__unguarded_partition<std::pair<long,CTCHeroMorph::CTextureLayer> *,std::pair<long,CTCHeroMorph::CTextureLayer>,CKeyPairCompareLess<long,CTCHeroMorph::CTextureLayer>>
 0072a840	name	_global::Nop_ret0_0072a840	CTCSpecialAbilities::AddHarvestedSoul
+00ae4ea0	name	std::__uninitialized_copy<CUnprovenRecord12_00ae4ea0 *, CUnprovenRecord12_00ae4ea0 *>	std::__uninitialized_copy<CParticleConstraintDebugLine *,CParticleConstraintDebugLine *>
+00ae4ee0	name	_global::UninitFillN_00ae4ee0	std::__uninitialized_fill_n<CParticleConstraintDebugLine *,unsigned int,CParticleConstraintDebugLine>
 00ae6c70	name	std::vector<CUnprovenRecord_00ae6c70, std::allocator<CUnprovenRecord_00ae6c70>>::_M_insert_overflow	std::vector<CParticleConstraintDebugLine,std::allocator<CParticleConstraintDebugLine>>::_M_insert_overflow

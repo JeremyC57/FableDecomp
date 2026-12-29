@@ -17,4 +17,7 @@
 #   Their errors: int3 (0CCh) over the first byte, and where there is one: the target of the call or jump (a bare ret instead), the offset of the argument from esp, the number of ret
 #   005bc58b 00643eb1 0072a840 are a bare ret: int3 only. It shows that the test runs the row's function, no more
 # The bytes of 005bc58b 00616870 00643eb1 006dd740 007283f0 0072a840 stand in the linked program more than once (ctl.log); only the row's own place, the first in .text, is changed
-# 91 rows, 767 places, 750 noticed, 17 not
+# 93 rows, 785 places, 768 noticed, 17 not
+# The three rows of vector<CParticleConstraintDebugLine> were run once more with EVERY offset, constant and condition changed (logs/ctl_all3.log): 00ae4ea0 12 of 12, 00ae4ee0 11 of 11, 00ae6c70 24 of 26 noticed
+#   00ae6c70 +1c	shr eax,1Fh -> 1Eh	the sign correction of the division by 12; a size is never negative, so both give 0
+#   00ae6c70 +3b	shl eax,2 -> 3	malloc is asked for twice the bytes; the block is used as before

@@ -74,4 +74,6 @@ address	from	to
 0073d250	agree_std	agree_descriptive
 0082b7c0	split_fixable	agree_pdb
 00a03bb0	split_fixable	agree_pdb
+00ae4ea0	standin	agree_descriptive
+00ae4ee0	split_unknown	agree_descriptive
 00ae6c70	standin	agree_descriptive

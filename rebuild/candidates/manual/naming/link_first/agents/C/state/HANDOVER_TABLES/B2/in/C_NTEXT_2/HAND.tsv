@@ -101,6 +101,8 @@ owner	old	new	target
 0089b330	@TCShop_GetName@4	?IsNaked@CTCHeroAttachableAppearanceModifiers@@QBE_NXZ	00706290
 008ba970	?OnSoulHarvested@CTCSpecialAbilities@@QAEXXZ	?AddHarvestedSoul@CTCSpecialAbilities@@QAEXXZ	0072a840
 008ed830	?FinishAction@Base@@UAEXXZ	?FinishAction@CCreatureActionBase@@UAEXXZ	00694430
+00ae4ea0	??$__uninitialized_copy@PAVCUnprovenRecord_00ae6c70@@PAV1@@std@@YIPAVCUnprovenRecord_00ae6c70@@PAV1@00ABU__false_type@0@@Z	??$__uninitialized_copy@PAVCParticleConstraintDebugLine@@PAV1@@std@@YIPAVCParticleConstraintDebugLine@@PAV1@00ABU__false_type@0@@Z	00ae4ea0
+00ae4ee0	?UninitFillN_00ae4ee0@@YIPAUSElement@@PAU1@KABU1@UCRetailAllocator@@@Z	??$__uninitialized_fill_n@PAVCParticleConstraintDebugLine@@IV1@@std@@YIPAVCParticleConstraintDebugLine@@PAV1@IABV1@ABU__false_type@0@@Z	00ae4ee0
 00ae6c70	??$__uninitialized_copy@PAVCUnprovenRecord_00ae6c70@@PAV1@@std@@YIPAVCUnprovenRecord_00ae6c70@@PAV1@00ABU__false_type@0@@Z	??$__uninitialized_copy@PAVCParticleConstraintDebugLine@@PAV1@@std@@YIPAVCParticleConstraintDebugLine@@PAV1@00ABU__false_type@0@@Z	00ae4ea0
 00ae6c70	??$__uninitialized_fill_n@PAVCUnprovenRecord_00ae6c70@@IV1@@std@@YIPAVCUnprovenRecord_00ae6c70@@PAV1@IABV1@ABU__false_type@0@@Z	??$__uninitialized_fill_n@PAVCParticleConstraintDebugLine@@IV1@@std@@YIPAVCParticleConstraintDebugLine@@PAV1@IABV1@ABU__false_type@0@@Z	00ae4ee0
 00ae6c70	?_M_insert_overflow@?$vector@VCUnprovenRecord_00ae6c70@@V?$allocator@VCUnprovenRecord_00ae6c70@@@std@@@std@@QAEXPAVCUnprovenRecord_00ae6c70@@ABV3@ABU__false_type@2@I_N@Z	?_M_insert_overflow@?$vector@VCParticleConstraintDebugLine@@V?$allocator@VCParticleConstraintDebugLine@@@std@@@std@@IAEXPAVCParticleConstraintDebugLine@@ABV3@ABU__false_type@2@I_N@Z	00ae6c70

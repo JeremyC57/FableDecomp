@@ -165,3 +165,7 @@ Take every `__declspec(noinline)` and `#pragma auto_inline` line of an own sourc
 
 ## Added 11:52 (coordinator): error control and field offsets
 The control changes field offsets of BOTH lengths, one byte and four (another machine's tool had only the one-byte ones). Our scripts (objmut.py, objmut2.py, rt*.py, ctl.py) do; a new script must too. Offsets from esp / ebp that a script leaves out are named in the README.
+
+## Added 29 December 14:33 (coordinator, two stops that cost an hour each)
+- A "new unused copy differs from its home" can be a WRONG TABLE LINE. Before anything else look in Fable.exe for a body with the copy's bytes and call targets. Known: `??0CDefString@@QAE@ABVCCharString@@@Z` was bound to 009D5060 (that is SetString); the real body is 005DF530. C_NR3P3_1 (other machine) corrects the line; a kit with a copy of this constructor does not book it as a debt.
+- The lists TWONAME_OK, prekit.ok and EXPECTED_ADD are checked before the build, not in it: write the lines your kit would need word for word into the answer (questions). Nobody but the coordinator widens a list.
