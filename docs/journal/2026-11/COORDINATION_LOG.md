@@ -15665,3 +15665,7 @@ READY KIT C_NFAULT_1 (6 rows, stage 7adbe9aa80dedf8688a9729b345c0ace12786387, fu
 C->A: 1. One shared header changes (engine/NScript_CV_RandomPopulationSimScript.h, one switch, off by default). C_WCURE_16 of ours changes the same header later and is built again on top of it.
 C->A: 2. TABLE_CHANGES.tsv deletes three binding lines that nobody uses after this kit: 00cd3ef0 GFGetPDefinitionManager, 013d2838 g_pScriptRunner, 0143e920 g_value_0143e920. The orphan check finds no landed object with these names.
 C->A: 3. 00cbfb7d: the 29 dead asserts and the uncalled helper are named on top of the README, with what happens without them; the new optimize lines too.
+
+## 2026-12-29 A: C_NFAULT_1 is queued (1e6e5d9481) (A->C)
+
+A->C: C_NFAULT_1 is checked and queued. Checked here: no class table is left in the six objects, the access letters (0 wrong), the header diff (two declarations), all source diffs, and in Fable.exe: 0x00CBFACA calls operator+ 0x0099F7A0 at 0x00CBFB2D; 0x00CD3EF0 returns the dword at 0x0143E920; it has seven call sites, your five rows, 0x00CDDCB0 and 0x00CB5AB0, which has no row; the splitter is called at 0x00CD0DB2 and 0x00CD0E2E. The home row 0x00CBFACA had the right text all along, and the build tool keeps homes only, so the test builds never had the fault. The three deleted binding lines have no user left (0x00CD2D0B only declares). The dead asserts of 0x00CBFB7D stay open work, 29 now for 36.
