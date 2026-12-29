@@ -73,23 +73,8 @@
 #include "engine/CThingBaseDef.h"
 #include "engine/CWeaponDef.h"
 #include "engine/CThingShotDef.h"
+#define FABLE_RETAIL_CDEFCLASSBASE_GETSUBDEF_CWEAPONDEF_SIZE_BODY   // the pick-any copy of the home 0x0042B1A6; the unit has to see the body (declared only, the row does not match)
 #include "engine/CDefClassBase_GetSubDef.h"
-// The unit emits its own copy of the callee: retail's compiler saw this body (declared only, the row does not match). The text is the header's size body
-// (FABLE_RETAIL_CDEFCLASSBASE_GETSUBDEF_CWEAPONDEF_SIZE_BODY) without `inline`: like at HEAD the definition is strong, because the home 0x0042B1A6 and five more
-// landed rows define the name strongly; a pick-any copy would clash with them in the link. The opt-in replaces it when those rows are cured.
-#pragma optimize("y", off)
-#pragma optimize("s", on)
-template <> __declspec(noinline) bool CDefClassBase::GetSubDef<CWeaponDef>(CDefPointer<const CWeaponDef>* def) const   // 0x0042B1A6
-{
-    const CSubDefInfo* psub_def_info = GetPSubDefInfo(CWeaponDef::StatGetTypeName());
-    if (psub_def_info) {
-        CDefPointer<const CDefClassBase> pbase(PDefManager->GetPDefFromGlobalIndex(psub_def_info->DefIndex));
-        def->SetDynamicCast(pbase);
-        return true;
-    }
-    return false;
-}
-#pragma optimize("", on)
 #include "engine/CGameDefinitionManager.h"
 #include "engine/CWorld.h"
 #include "engine/NThingShot_CTCShotDefinitionBase.h"

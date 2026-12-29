@@ -14,9 +14,11 @@
 //    TELEPORT (needs a thing and a valid teleport; counts the teleport in the hero's stats), OPEN_PC_SKILLS_MENU (event 0x46 for the main player),
 //    CONSTRUCT_STYLE_CARDS_LIST (only when the screen has no STYLE_CARDS_LIST child), ASSIGN_SPELL_TO_ITEM_SLOT_PC (plain v
 //    swapping assignment of the spell's ABXY priority, then the spell to assign is cleared).
-// Plain C++98 (VC7.1 and g++).
+// Plain C++98 (VC7.1 and g++). This part holds a copy of the logic. The second part runs the row's own function from its object: AUGMENT and LOAD_WEAPON_DESC,
+// the two cases that call GetSubDef<CObjectAugmentationsDef> 0x0042AF9E and GetSubDef<CWeaponDef> 0x0042B1A6.
 #include <cstdio>
 #include <cstring>
+namespace Logic {            // the model has classes with the names of the row's: apart from them in the link
 
 // ---- call log ---------------------------------------------------------------------------------------------------------------
 static char Calls[64][96];
@@ -436,7 +438,7 @@ void CManager::Action(CAction*& action)
 }
 
 // ---- scenarios ----------------------------------------------------------------------------------------------------------------
-int main()
+static int LogicTest()
 {
     CMainGameComponent game;
     CThing hero, player;
@@ -562,6 +564,314 @@ int main()
     }
 
     if (Failures) { std::printf("0041e6d3_TEST FAIL\n"); return 1; }
-    std::printf("0041e6d3_TEST PASS\n");
     return 0;
+}
+}
+
+// ---- the row's own function ------------------------------------------------------------------------------------------------
+#undef EXPECT
+#include <stdarg.h>
+#include <stdlib.h>
+// another function of the row's file calls this one: /alternatename does not bind so long a name
+namespace std { template<class C> class char_traits; template<class T> class allocator; template<class C, class T, class A> class basic_string; template<class C, class T, class A> bool __cdecl operator==(const basic_string<C, T, A>&, const C*);
+typedef basic_string<unsigned short, char_traits<unsigned short>, allocator<unsigned short> > WideText; template<> bool __cdecl operator==(const WideText&, const unsigned short*) { printf("unexpected call\n"); exit(1); return false; } }
+static int g_fails;
+#define CHECK(c) do { if (!(c)) { ++g_fails; printf("line %d: %s\n", __LINE__, #c); } } while (0)
+static char g_log[2048]; static void Log(const char* what) { strcat(g_log, what); strcat(g_log, " "); }
+#define EXPECT(s) do { if (strcmp(g_log, s)) { ++g_fails; printf("line %d: ran      %s\n   expected %s\n", __LINE__, g_log, s); } g_log[0] = 0; } while (0)
+template<class T> static T& At(void* object, int offset) { return *(T*)((char*)object + offset); }
+extern "C" void __cdecl Unused() { printf("unexpected call\n"); exit(1); }                                  // what only other functions of the file use
+#pragma comment(linker, "/alternatename:??0CAction@NUISystem@@QAE@XZ=_Unused")
+#pragma comment(linker, "/alternatename:??0CCharString@@QAE@XZ=_Unused")
+#pragma comment(linker, "/alternatename:??0CGameEvent@@QAE@J@Z=_Unused")
+#pragma comment(linker, "/alternatename:??0CUIState@NUISystem@@QAE@ABV01@@Z=_Unused")
+#pragma comment(linker, "/alternatename:??0CUIState@NUISystem@@QAE@XZ=_Unused")
+#pragma comment(linker, "/alternatename:??0CWideString@@QAE@ABV0@@Z=_Unused")
+#pragma comment(linker, "/alternatename:??0CWideString@@QAE@XZ=_Unused")
+#pragma comment(linker, "/alternatename:??1CAction@NUISystem@@QAE@XZ=_Unused")
+#pragma comment(linker, "/alternatename:??1CWideString@@QAE@XZ=_Unused")
+#pragma comment(linker, "/alternatename:??4?$_Rb_tree@KU?$pair@$$CBKVCUIState@NUISystem@@@std@@U?$_Select1st@U?$pair@$$CBKVCUIState@NUISystem@@@std@@@2@U?$less@K@2@V?$allocator@U?$pair@$$CBKVCUIState@NUISystem@@@std@@@2@@std@@QAEAAV01@ABV01@@Z=_Unused")
+#pragma comment(linker, "/alternatename:??4CCharString@@QAEABV0@PBD@Z=_Unused")
+#pragma comment(linker, "/alternatename:??9CCharString@@QBE_NPBD@Z=_Unused")
+#pragma comment(linker, "/alternatename:??A?$map@VCCharString@@KU?$less@VCCharString@@@std@@V?$allocator@U?$pair@$$CBVCCharString@@K@std@@@3@@std@@QAEAAKABVCCharString@@@Z=_Unused")
+#pragma comment(linker, "/alternatename:??H@YI?AVCWideString@@ABV0@0@Z=_Unused")
+#pragma comment(linker, "/alternatename:??MCCharString@@QBE_NABV0@@Z=_Unused")
+#pragma comment(linker, "/alternatename:??RCAnimFilterNoGroup@@UBE_NABVCAnimationEntry@@@Z=_Unused")
+#pragma comment(linker, "/alternatename:??YCWideString@@QAEABV0@ABV0@@Z=_Unused")
+#pragma comment(linker, "/alternatename:??_GCAnimFilterBase@@UAEPAXI@Z=_Unused")
+#pragma comment(linker, "/alternatename:??_GCAnimFilterNoGroup@@UAEPAXI@Z=_Unused")
+#pragma comment(linker, "/alternatename:??_GCSurface@@UAEPAXI@Z=_Unused")
+#pragma comment(linker, "/alternatename:?AddClothing@CTCInventoryClothing@@QAEXJ@Z=_Unused")
+#pragma comment(linker, "/alternatename:?AddClothingToMannequin@CTCInventoryClothing@@QAEXJ@Z=_Unused")
+#pragma comment(linker, "/alternatename:?AddComponentToAvailableWeaponsEntries@CTCInventoryWeapons@@QAEXPAVCComponent@NUISystem@@@Z=_Unused")
+#pragma comment(linker, "/alternatename:?AddGameEvent@CMainGameComponent@@QAEXABVCGameEvent@@@Z=_Unused")
+#pragma comment(linker, "/alternatename:?AddUBYTE@CGameEvent@@QAEXE@Z=_Unused")
+#pragma comment(linker, "/alternatename:?AdjustAudioOptionsSliders@CTCInventory@@QAEXXZ=_Unused")
+#pragma comment(linker, "/alternatename:?AdjustGameplayOptionsSliders@CTCInventory@@QAEXXZ=_Unused")
+#pragma comment(linker, "/alternatename:?AdjustVideoOptionsSliders@CTCInventory@@QAEXXZ=_Unused")
+#pragma comment(linker, "/alternatename:?Apply@CUserProfileManager@@QAEXXZ=_Unused")
+#pragma comment(linker, "/alternatename:?AssignAbility@CTCInventoryAbilities@@QAEXJK@Z=_Unused")
+#pragma comment(linker, "/alternatename:?AssignAbilityPC@CTCInventoryAbilities@@QAEXJKPAVCComponent@NUISystem@@@Z=_Unused")
+#pragma comment(linker, "/alternatename:?AssignAbilitySwappingPC@CTCInventoryAbilities@@QAEXW4EHeroAbility@@KJPAVCComponent@NUISystem@@1@Z=_Unused")
+#pragma comment(linker, "/alternatename:?AssignThingPC@CTCInventory@@QAEXJKPAVCComponent@NUISystem@@@Z=_Unused")
+#pragma comment(linker, "/alternatename:?AssignThingSwappingPC@CTCInventory@@QAEXJKJPAVCComponent@NUISystem@@0@Z=_Unused")
+#pragma comment(linker, "/alternatename:?BoastTaken@CTCBoastUI@@QAEXPBVCBoast@CQuestManager@@@Z=_Unused")
+#pragma comment(linker, "/alternatename:?BuyAbility@CTCInventoryExperience@@QAEXW4EHeroAbility@@J@Z=_Unused")
+#pragma comment(linker, "/alternatename:?BuyItem@CTCInventoryTrade@@QAEXPAVCComponent@NUISystem@@J@Z=_Unused")
+#pragma comment(linker, "/alternatename:?BuyItemPC@CTCInventoryTrade@@QAEXPAVCComponent@NUISystem@@J@Z=_Unused")
+#pragma comment(linker, "/alternatename:?BuyStat@CTCInventoryExperience@@QAEXW4EHeroTrainableStatType@@J@Z=_Unused")
+#pragma comment(linker, "/alternatename:?CanAcceptChanges@CRedefinerList@NUISystem@@SI_NXZ=_Unused")
+#pragma comment(linker, "/alternatename:?CaptureBackBufferForUIBackground@CUserProfileManager@@QAEXXZ=_Unused")
+#pragma comment(linker, "/alternatename:?ChangeBet@CTCTavernGame@@QAEX_N@Z=_Unused")
+#pragma comment(linker, "/alternatename:?Clone@CAnimFilterNoGroup@@UBEPAVCAnimFilterBase@@XZ=_Unused")
+#pragma comment(linker, "/alternatename:?CloseInGameMenuViaGameEvent@CTCInGameMenu@@QAEXXZ=_Unused")
+#pragma comment(linker, "/alternatename:?ClosePhotojournalCapture@CTCPhotojournalCapture@@QAEXXZ=_Unused")
+#pragma comment(linker, "/alternatename:?ConstructBuyActionsList@CTCInventoryTrade@@QAE_NPAVCComponent@NUISystem@@JJ_N@Z=_Unused")
+#pragma comment(linker, "/alternatename:?ConstructBuyActionsListPC@CTCInventoryTrade@@QAE_NPAVCComponent@NUISystem@@JJ_N@Z=_Unused")
+#pragma comment(linker, "/alternatename:?ConstructItemDescription@CTCInventory@@QAEXAAVCWideString@@J@Z=_Unused")
+#pragma comment(linker, "/alternatename:?ConstructLogbookList@CTCInventoryMap@@QAEPAVCComponent@NUISystem@@PAV23@@Z=_Unused")
+#pragma comment(linker, "/alternatename:?ConstructLogbookListPC@CTCInventoryMap@@QAEPAVCComponent@NUISystem@@PAV23@@Z=_Unused")
+#pragma comment(linker, "/alternatename:?ConstructPCExpressionsList@CTCInventoryAbilities@@QAEPAVCComponent@NUISystem@@PAV23@@Z=_Unused")
+#pragma comment(linker, "/alternatename:?ConstructPCMagicList@CTCInventoryAbilities@@QAEPAVCComponent@NUISystem@@PAV23@@Z=_Unused")
+#pragma comment(linker, "/alternatename:?ConstructQuestsScreen@CTCInventoryMap@@QAEPAVCComponent@NUISystem@@PAV23@@Z=_Unused")
+#pragma comment(linker, "/alternatename:?ConstructQuestsScreenPC@CTCInventoryMap@@QAEPAVCComponent@NUISystem@@PAV23@@Z=_Unused")
+#pragma comment(linker, "/alternatename:?ConstructSaveGameFileDescription@CTCInGameMenu@@QAEXAAVCWideString@@J@Z=_Unused")
+#pragma comment(linker, "/alternatename:?ConstructScreenPC@CTCInventoryClothing@@QAEPAVCComponent@NUISystem@@PAV23@@Z=_Unused")
+#pragma comment(linker, "/alternatename:?ConstructSellActionsList@CTCInventoryTrade@@QAE_NPAVCComponent@NUISystem@@JJ_N@Z=_Unused")
+#pragma comment(linker, "/alternatename:?ConstructSellActionsListPC@CTCInventoryTrade@@QAE_NPAVCComponent@NUISystem@@JJ_N@Z=_Unused")
+#pragma comment(linker, "/alternatename:?ConstructStyleCardsScreen@CTCInventory@@QAEXJJJPAVCComponent@NUISystem@@@Z=_Unused")
+#pragma comment(linker, "/alternatename:?ConstructStyleCardsScreenPC@CTCInventory@@QAEXJJJPAVCComponent@NUISystem@@@Z=_Unused")
+#pragma comment(linker, "/alternatename:?ConstructTradeDescription@CTCInventoryTrade@@QAEPAVCComponent@NUISystem@@JK_N0@Z=_Unused")
+#pragma comment(linker, "/alternatename:?Deactivate@CTCBoastUI@@QAEXXZ=_Unused")
+#pragma comment(linker, "/alternatename:?Deactivate@CTCQuestCompletionUI@@QAEXXZ=_Unused")
+#pragma comment(linker, "/alternatename:?Deactivate@CTCQuickAccessMenu@@QAEXXZ=_Unused")
+#pragma comment(linker, "/alternatename:?DeactivateAllEditBoxes@CFrontEndManager@NUISystem@@QAEXPAVCComponent@2@@Z=_Unused")
+#pragma comment(linker, "/alternatename:?DeactivateAllEditBoxes@CTCInventory@@QAEX_N@Z=_Unused")
+#pragma comment(linker, "/alternatename:?DropQuest@CTCInventoryMap@@QAEXJ@Z=_Unused")
+#pragma comment(linker, "/alternatename:?FlashQuickAccessDPadIcon@CPlayerGui@@QAEXW4EXboxControllerButton@@_N@Z=_Unused")
+#pragma comment(linker, "/alternatename:?ForceRenownLevelTo@CTCHeroStats@@QAEXJ@Z=_Unused")
+#pragma comment(linker, "/alternatename:?GFIntToWideString@@YI?AVCWideString@@J@Z=_Unused")
+#pragma comment(linker, "/alternatename:?GFPlayFullScreenXBoxMovie@@YI_NABVCCharString@@KKKKPBVCDataBank@NGameText@@PAVCIEngine@@_NMP6I_NXZPAVCXMVPlayerBuffers@@PAVCWideString@@@Z=_Unused")
+#pragma comment(linker, "/alternatename:?GForceProcessing@CMenuEntry@NUISystem@@1_NA=_Unused")
+#pragma comment(linker, "/alternatename:?GPreviousSelected@CList@NUISystem@@1V?$list@PAVCList@NUISystem@@V?$allocator@PAVCList@NUISystem@@@std@@@std@@A=_Unused")
+#pragma comment(linker, "/alternatename:?GTeleportOpenedFromMap@@3_NA=_Unused")
+#pragma comment(linker, "/alternatename:?Get@CUserProfileManager@@SIAAV1@XZ=_Unused")
+#pragma comment(linker, "/alternatename:?GetAbilityPDef@CTCInventoryAbilities@@QBE?AV?$CDefPointer@$$CBVCHeroAbilityDef@@@@W4EHeroAbility@@@Z=_Unused")
+#pragma comment(linker, "/alternatename:?GetAnim@CAnimationSet@@QBEABVCAnimationEntry@@ABVCCharString@@JABVCAnimFilterBase@@@Z=_Unused")
+#pragma comment(linker, "/alternatename:?GetBoast@CQuestManager@@QAEPAVCBoast@1@JVCCharString@@@Z=_Unused")
+#pragma comment(linker, "/alternatename:?GetBuyItemDescriptionString@CTCInventoryTrade@@SIABVCCharString@@XZ=_Unused")
+#pragma comment(linker, "/alternatename:?GetBuyItemIconString@CTCInventoryTrade@@SIABVCCharString@@XZ=_Unused")
+#pragma comment(linker, "/alternatename:?GetClothingDescriptionString@CTCInventoryClothing@@SIABVCCharString@@XZ=_Unused")
+#pragma comment(linker, "/alternatename:?GetClothingIconString@CTCInventoryClothing@@SIABVCCharString@@XZ=_Unused")
+#pragma comment(linker, "/alternatename:?GetClothingTitleString@CTCInventoryClothing@@SIABVCCharString@@XZ=_Unused")
+#pragma comment(linker, "/alternatename:?GetDefaultGraphicIndex@CSprite@NUISystem@@QAEKXZ=_Unused")
+#pragma comment(linker, "/alternatename:?GetDescription@CTCInventoryItem@@SI?AVCWideString@@J@Z=_Unused")
+#pragma comment(linker, "/alternatename:?GetEngineGraphic@CTCInventoryItem@@SI?AVCEngineGraphic@@J@Z=_Unused")
+#pragma comment(linker, "/alternatename:?GetFreeAugmentationSlotForWeapon@CTCInventoryWeapons@@QAEJJ@Z=_Unused")
+#pragma comment(linker, "/alternatename:?GetGame@CTCGamePlayer@@QBEPAVCTCTavernGame@@XZ=_Unused")
+#pragma comment(linker, "/alternatename:?GetInstance@CFrontEndManager@NUISystem@@SIPAV12@XZ=_Unused")
+#pragma comment(linker, "/alternatename:?GetItemDescriptionString@CTCInventory@@SIABVCCharString@@XZ=_Unused")
+#pragma comment(linker, "/alternatename:?GetItemIconString@CTCInventory@@SIABVCCharString@@XZ=_Unused")
+#pragma comment(linker, "/alternatename:?GetItemNameTableString@CTCInventory@@SIABVCCharString@@XZ=_Unused")
+#pragma comment(linker, "/alternatename:?GetMainPlayer@CPlayerManager@@QAEAAVCPlayer@@XZ=_Unused")
+#pragma comment(linker, "/alternatename:?GetMainPlayer@CPlayerManager@@QBEABVCPlayer@@XZ=_Unused")
+#pragma comment(linker, "/alternatename:?GetMainPlayerNumber@CPlayerManager@@QBEJXZ=_Unused")
+#pragma comment(linker, "/alternatename:?GetMoralityMax@CTCHeroStats@@QBEJXZ=_Unused")
+#pragma comment(linker, "/alternatename:?GetNumberOfBuyItems@CTCInventoryTrade@@QBEJPAVCComponent@NUISystem@@@Z=_Unused")
+#pragma comment(linker, "/alternatename:?GetNumberOfSellItems@CTCInventoryTrade@@QBEJPAVCComponent@NUISystem@@@Z=_Unused")
+#pragma comment(linker, "/alternatename:?GetPControlledCreature@CPlayer@@QBEPAVCThingPlayerCreature@@XZ=_Unused")
+#pragma comment(linker, "/alternatename:?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ=_Unused")
+#pragma comment(linker, "/alternatename:?GetPerItemDataForItem@CTCInventoryBase@NInventory@@QBEPBVCPerItemData@2@J@Z=_Unused")
+#pragma comment(linker, "/alternatename:?GetQuestPositionAndRemoveIt@CTCInventoryQuests@@QAEJJ@Z=_Unused")
+#pragma comment(linker, "/alternatename:?GetScoreboardOptionsToProfile@CFrontEndManager@NUISystem@@QAEXXZ=_Unused")
+#pragma comment(linker, "/alternatename:?GetSellItemDescriptionString@CTCInventoryTrade@@SIABVCCharString@@XZ=_Unused")
+#pragma comment(linker, "/alternatename:?GetSellItemIconString@CTCInventoryTrade@@SIABVCCharString@@XZ=_Unused")
+#pragma comment(linker, "/alternatename:?GetStartingRightHandedSet@CTCInventoryItem@@SI?AVCRightHandedSet@@J@Z=_Unused")
+#pragma comment(linker, "/alternatename:?GetSurfaceLevel@CTexture@@QBE?AVCSurface@@J@Z=_Unused")
+#pragma comment(linker, "/alternatename:?GetWantedItemDescriptionString@CTCInventoryTrade@@SIABVCCharString@@XZ=_Unused")
+#pragma comment(linker, "/alternatename:?GetWantedItemIconString@CTCInventoryTrade@@SIABVCCharString@@XZ=_Unused")
+#pragma comment(linker, "/alternatename:?GetWeaponTitleString@CTCInventoryWeapons@@SIABVCCharString@@XZ=_Unused")
+#pragma comment(linker, "/alternatename:?GetXString@CTCInventoryStats@@SI?AVCWideString@@XZ=_Unused")
+#pragma comment(linker, "/alternatename:?GotoPreviousScreen@CFrontEndManager@NUISystem@@QAEX_N@Z=_Unused")
+#pragma comment(linker, "/alternatename:?Initialise@CPixelFormat@@QAEXJJJJ_N@Z=_Unused")
+#pragma comment(linker, "/alternatename:?Initialise@CTexture@@QAE_NABVC2DExtentsI@@JABVCPixelFormat@@KW4ESurfacePool@@_N3@Z=_Unused")
+#pragma comment(linker, "/alternatename:?IsActive@CTCQuickAccessMenu@@QBE_NXZ=_Unused")
+#pragma comment(linker, "/alternatename:?IsQuitting@CTCQuickAccessMenu@@QBE_NXZ=_Unused")
+#pragma comment(linker, "/alternatename:?IsSpecialCase@CTCInventoryTrade@@QAE_NJ@Z=_Unused")
+#pragma comment(linker, "/alternatename:?IsTeleportValid@CTCInventoryMap@@QBE_NXZ=_Unused")
+#pragma comment(linker, "/alternatename:?IsTutorialPlayed@CTCInventoryExperience@@QAE_NABVCCharString@@@Z=_Unused")
+#pragma comment(linker, "/alternatename:?LoadFromBitmapFileToPreallocatedSurface@CSurface@@QAE_NABVCWideString@@K@Z=_Unused")
+#pragma comment(linker, "/alternatename:?LoadGame@CTCInGameMenu@@QAEXJ@Z=_Unused")
+#pragma comment(linker, "/alternatename:?OnCaptionEntered@CTCPhotojournalCapture@@QAEXABVCWideString@@@Z=_Unused")
+#pragma comment(linker, "/alternatename:?OnOkClicked@CTCHeroOnlineScoreboard@@QAEXXZ=_Unused")
+#pragma comment(linker, "/alternatename:?OnPlayerSelectedClan@CTCHeroOnlineScoreboard@@QAEXVCWideString@@PAVCComponent@NUISystem@@@Z=_Unused")
+#pragma comment(linker, "/alternatename:?PCSetQuitToFrontEnd@CTCInGameMenu@@QAEXXZ=_Unused")
+#pragma comment(linker, "/alternatename:?PClass@?$CTBaseSingletonNoDefaultAlloc@VCQuestManager@@@@0V?$CCountedPointer@VCQuestManager@@@@A=_Unused")
+#pragma comment(linker, "/alternatename:?PSoundManager@@3PAVCASoundManager@@A=_Unused")
+#pragma comment(linker, "/alternatename:?PeekGuiDef@CPlayerGui@@SIABVCPlayerGuiDef@@XZ=_Unused")
+#pragma comment(linker, "/alternatename:?RefreshDescriptions@CTCInventoryClothing@@QAEXXZ=_Unused")
+#pragma comment(linker, "/alternatename:?RemoveFromItemBuyList@CTCInventoryTrade@@QAEXPAVCComponent@NUISystem@@@Z=_Unused")
+#pragma comment(linker, "/alternatename:?RemoveFromItemSellList@CTCInventoryTrade@@QAEXPAVCComponent@NUISystem@@@Z=_Unused")
+#pragma comment(linker, "/alternatename:?ResetAssignedAbilities@CTCInventoryAbilities@@QAEXXZ=_Unused")
+#pragma comment(linker, "/alternatename:?ResetAssignedAbilitiesPC@CTCInventoryAbilities@@QAEXXZ=_Unused")
+#pragma comment(linker, "/alternatename:?ResetKeysToDefaults@CRedefinerList@NUISystem@@SIX_N@Z=_Unused")
+#pragma comment(linker, "/alternatename:?ResetMannequin@CTCInventoryClothing@@QAEXXZ=_Unused")
+#pragma comment(linker, "/alternatename:?ResetSlidersToProfileValues@CFrontEndManager@NUISystem@@QAEXXZ=_Unused")
+#pragma comment(linker, "/alternatename:?ResetToFrontEnd@CWorld@@QAEXXZ=_Unused")
+#pragma comment(linker, "/alternatename:?Save@CUserProfileManager@@QAEXXZ=_Unused")
+#pragma comment(linker, "/alternatename:?SellItem@CTCInventoryTrade@@QAEXPAVCComponent@NUISystem@@J@Z=_Unused")
+#pragma comment(linker, "/alternatename:?SellItemPC@CTCInventoryTrade@@QAEXPAVCComponent@NUISystem@@J@Z=_Unused")
+#pragma comment(linker, "/alternatename:?SetAntialiasing@CUserProfileManager@@QAEXK_N@Z=_Unused")
+#pragma comment(linker, "/alternatename:?SetBoastAsMade@CQuestManager@@QAEXJVCCharString@@@Z=_Unused")
+#pragma comment(linker, "/alternatename:?SetCameraBowYZInverted@CUserProfileManager@@QAEX_N0@Z=_Unused")
+#pragma comment(linker, "/alternatename:?SetCameraResetting@CUserProfileManager@@QAEX_N0@Z=_Unused")
+#pragma comment(linker, "/alternatename:?SetCameraSensitivity@CUserProfileManager@@QAEXM_N@Z=_Unused")
+#pragma comment(linker, "/alternatename:?SetCameraXYInverted@CUserProfileManager@@QAEX_N0@Z=_Unused")
+#pragma comment(linker, "/alternatename:?SetCameraYZInverted@CUserProfileManager@@QAEX_N0@Z=_Unused")
+#pragma comment(linker, "/alternatename:?SetClothingMappingToMenuEntry@CTCInventoryClothing@@QAEXPAVCComponent@NUISystem@@J@Z=_Unused")
+#pragma comment(linker, "/alternatename:?SetDefaultValuesAudio@CUserProfileManager@@QAEXXZ=_Unused")
+#pragma comment(linker, "/alternatename:?SetDefaultValuesGameplay@CUserProfileManager@@QAEXXZ=_Unused")
+#pragma comment(linker, "/alternatename:?SetDefaultValuesVideo@CUserProfileManager@@QAEXXZ=_Unused")
+#pragma comment(linker, "/alternatename:?SetDescriptionScrollingOffset@CManager@NUISystem@@QAEXM@Z=_Unused")
+#pragma comment(linker, "/alternatename:?SetDescriptionScrollingToMax@CManager@NUISystem@@QAEX_N@Z=_Unused")
+#pragma comment(linker, "/alternatename:?SetDialogueVolume@CUserProfileManager@@QAEXM_N@Z=_Unused")
+#pragma comment(linker, "/alternatename:?SetEditBoxValues@CTCInventory@@QAEXXZ=_Unused")
+#pragma comment(linker, "/alternatename:?SetEffectsDetail@CUserProfileManager@@QAEXM_N@Z=_Unused")
+#pragma comment(linker, "/alternatename:?SetGamma@CUserProfileManager@@QAEXM_N@Z=_Unused")
+#pragma comment(linker, "/alternatename:?SetGuildMasterEnabled@CUserProfileManager@@QAEX_N0@Z=_Unused")
+#pragma comment(linker, "/alternatename:?SetHUDAlpha@CUserProfileManager@@QAEXM_N@Z=_Unused")
+#pragma comment(linker, "/alternatename:?SetHUDTooltipEnabled@CUserProfileManager@@QAEX_N0@Z=_Unused")
+#pragma comment(linker, "/alternatename:?SetMeshDetail@CUserProfileManager@@QAEXM_N@Z=_Unused")
+#pragma comment(linker, "/alternatename:?SetMorality@CTCHeroStats@@QAEXJ@Z=_Unused")
+#pragma comment(linker, "/alternatename:?SetMusicVolume@CUserProfileManager@@QAEXM_N@Z=_Unused")
+#pragma comment(linker, "/alternatename:?SetRefreshRate@CUserProfileManager@@QAEXK_N@Z=_Unused")
+#pragma comment(linker, "/alternatename:?SetResolution@CUserProfileManager@@QAEXK_N@Z=_Unused")
+#pragma comment(linker, "/alternatename:?SetScreenAspectRatio@CUserProfileManager@@QAEXK_N@Z=_Unused")
+#pragma comment(linker, "/alternatename:?SetShadowDetail@CUserProfileManager@@QAEXM_N@Z=_Unused")
+#pragma comment(linker, "/alternatename:?SetShowTargetingStatus@CUserProfileManager@@QAEX_N0@Z=_Unused")
+#pragma comment(linker, "/alternatename:?SetShowingBuddyNames@CUserProfileManager@@QAEX_N0@Z=_Unused")
+#pragma comment(linker, "/alternatename:?SetSoundVolume@CUserProfileManager@@QAEXM_N@Z=_Unused")
+#pragma comment(linker, "/alternatename:?SetSubtitlingEnabled@CUserProfileManager@@QAEX_N0@Z=_Unused")
+#pragma comment(linker, "/alternatename:?SetTextureDetail@CUserProfileManager@@QAEXM_N@Z=_Unused")
+#pragma comment(linker, "/alternatename:?SetThingAsActiveWeapon@CTCInventoryWeapons@@QAEXJPAVCComponent@NUISystem@@@Z=_Unused")
+#pragma comment(linker, "/alternatename:?SetThingAsQuickAccessItem@CTCInventory@@QAEXJJ_N@Z=_Unused")
+#pragma comment(linker, "/alternatename:?SetToSave@CTCInGameMenu@@QAEXJ@Z=_Unused")
+#pragma comment(linker, "/alternatename:?SetTutorialSystemEnabled@CUserProfileManager@@QAEX_N0@Z=_Unused")
+#pragma comment(linker, "/alternatename:?SetUsingHeadPhones@CUserProfileManager@@QAEX_N0@Z=_Unused")
+#pragma comment(linker, "/alternatename:?SetVerticalSyncEnabled@CUserProfileManager@@QAEX_N0@Z=_Unused")
+#pragma comment(linker, "/alternatename:?SetVibrationEnabled@CUserProfileManager@@QAEX_N0@Z=_Unused")
+#pragma comment(linker, "/alternatename:?TakeQuest@CTCInventoryQuests@@QAEXJ@Z=_Unused")
+#pragma comment(linker, "/alternatename:?TeleportHeroToGuildSealRecallLocation@CTCInventoryMap@@QBEXXZ=_Unused")
+#pragma comment(linker, "/alternatename:?TeleportHeroToRegionTeleporter@CTCInventoryMap@@QBEXJ@Z=_Unused")
+#pragma comment(linker, "/alternatename:?TeleportToBoastingPodium@CTCInventoryQuests@@QAEXXZ=_Unused")
+#pragma comment(linker, "/alternatename:?ToCharString@CWideString@@QBE?AVCCharString@@XZ=_Unused")
+#pragma comment(linker, "/alternatename:?ToggleLiveGui@CPlayerGui@@QAEXXZ=_Unused")
+#pragma comment(linker, "/alternatename:?UnAssignAbility@CTCInventoryAbilities@@QAEXK@Z=_Unused")
+#pragma comment(linker, "/alternatename:?UnAssignAbilityPC@CTCInventoryAbilities@@QAEXKPAVCComponent@NUISystem@@@Z=_Unused")
+#pragma comment(linker, "/alternatename:?UnAssignThingPC@CTCInventory@@QAEXKPAVCComponent@NUISystem@@@Z=_Unused")
+#pragma comment(linker, "/alternatename:?UndoBuyAbility@CTCInventoryExperience@@QAEXW4EHeroAbility@@_N@Z=_Unused")
+#pragma comment(linker, "/alternatename:?UndoBuyStat@CTCInventoryExperience@@QAEXW4EHeroTrainableStatType@@_N@Z=_Unused")
+#pragma comment(linker, "/alternatename:?Uninitialise@CSurface@@QAEXXZ=_Unused")
+#pragma comment(linker, "/alternatename:?Uninitialise@CTexture@@QAEXXZ=_Unused")
+#pragma comment(linker, "/alternatename:?_M_insert@?$_Rb_tree@KU?$pair@$$CBKVCUIState@NUISystem@@@std@@U?$_Select1st@U?$pair@$$CBKVCUIState@NUISystem@@@std@@@2@U?$less@K@2@V?$allocator@U?$pair@$$CBKVCUIState@NUISystem@@@std@@@2@@std@@AAE?AU?$_Rb_tree_iterator@U?$pair@$$CBKVCUIState@NUISystem@@@std@@U?$_Nonconst_traits@U?$pair@$$CBKVCUIState@NUISystem@@@std@@@2@@2@PAU_Rb_tree_node_base@2@0ABU?$pair@$$CBKVCUIState@NUISystem@@@2@0@Z=_Unused")
+#pragma comment(linker, "/alternatename:?insert_unique@?$_Rb_tree@KU?$pair@$$CBKVCUIState@NUISystem@@@std@@U?$_Select1st@U?$pair@$$CBKVCUIState@NUISystem@@@std@@@2@U?$less@K@2@V?$allocator@U?$pair@$$CBKVCUIState@NUISystem@@@std@@@2@@std@@QAE?AU?$_Rb_tree_iterator@U?$pair@$$CBKVCUIState@NUISystem@@@std@@U?$_Nonconst_traits@U?$pair@$$CBKVCUIState@NUISystem@@@std@@@2@@2@U32@ABU?$pair@$$CBKVCUIState@NUISystem@@@2@@Z=_Unused")
+extern "C" void __fastcall Function(void* self, void* edx, void** action);
+#pragma comment(linker, "/alternatename:@Function@12=?Action@CManager@NUISystem@@UAEXAAV?$CCountedPointer@VCAction@NUISystem@@@@@Z")
+struct Node { Node* Next; Node* Prev; void* Data; };            // std::list: one pointer to the end node
+struct List { Node End; Node Nodes[4]; };
+static void* Fill(List& list, void** data, int n) { Node* last = &list.End; for (int i = 0; i < n; ++i) { Node* q = &list.Nodes[i]; q->Data = data[i]; q->Prev = last; last->Next = q; last = q; } last->Next = &list.End; list.End.Prev = last; return &list.End; }
+extern "C" { void* g_gamePointer; char* g_guiPointer; }
+static const char* g_wanted; 
+static void* g_baseTable[32]; static void* g_defTable[8]; static void* g_manager[2]; static long g_info[2][2] = { { 0x1234, -1 }, { 0x1235, -1 } };
+static char g_base[2][0x40], g_def[2][0x120]; static bool g_has[2]; static int g_strings, g_looked;
+struct Text { const char* Chars; unsigned long Length; };
+extern "C" void* __fastcall MakeString(Text** self, void*, const char* text, long length) { CHECK(length == -1); Text* t = new Text; t->Chars = text; t->Length = strlen(text); *self = t; ++g_strings; return self; }
+extern "C" void __fastcall FreeString(Text** self) { CHECK(*self != 0); delete *self; *self = 0; --g_strings; }
+static void* __fastcall GetInfo(void* base, void*, Text** name) { int k = base == g_base[1]; CHECK(base == g_base[k] && !strcmp((*name)->Chars, g_wanted)); ++g_looked; return g_has[k] ? g_info[k] : 0; }
+extern "C" void** __fastcall GetDefinition(void* manager, void*, void** result, long index) { int k = index - 0x1234; CHECK(manager == g_manager && (k == 0 || k == 1)); *result = g_def[k]; ++At<long>(g_def[k], 4); return result; }
+static void __fastcall DeleteDefinition(void* d) { Log(d == g_def[0] ? "def-gone" : d == g_def[1] ? "def2-gone" : "base-gone"); }
+static void __fastcall Wrong(void*) { ++g_fails; printf("unexpected virtual call\n"); exit(1); }
+static void SetLookup(bool has, long count)            // count: what others hold of the wanted definition; 0 = the row's own handle is the last
+{
+    int i; for (i = 0; i < 32; ++i) g_baseTable[i] = (void*)Wrong; for (i = 0; i < 8; ++i) g_defTable[i] = (void*)Wrong;
+    g_baseTable[1] = g_defTable[1] = (void*)DeleteDefinition; g_baseTable[14] = (void*)GetInfo; memset(g_base, 0, sizeof g_base); memset(g_def, 0, sizeof g_def); g_looked = 0;
+    for (i = 0; i < 2; ++i) { At<void*>(g_base[i], 0) = g_baseTable; At<long>(g_base[i], 4) = 3; At<void*>(g_base[i], 0x1C) = g_manager; At<void*>(g_def[i], 0) = g_defTable; At<long>(g_def[i], 4) = count; g_has[i] = has; }
+}
+#define LOOKED(times, count) CHECK(g_looked == (times) && g_strings == 0 && At<long>(g_def[0], 4) == (count) && At<long>(g_base[0], 4) == 3 && At<long>(g_base[1], 4) == 3)
+#pragma comment(linker, "/alternatename:??0CCharString@@QAE@PBDJ@Z=@MakeString@16")
+#pragma comment(linker, "/alternatename:??1CCharString@@QAE@XZ=@FreeString@4")
+#pragma comment(linker, "/alternatename:?GetPDefFromGlobalIndex@CDefinitionManager@@IAE?AV?$CDefPointer@VCDefClassBase@@@@J@Z=@GetDefinition@16")
+
+struct Part { long Type; void* Object; };
+static void SetParts(char* thing, Part* parts, int n) { memset(thing + 0x20, 0, 36); for (int i = 0; i < n; ++i) At<unsigned long>(thing, 0x20 + (parts[i].Type >> 5) * 4) |= 1UL << (parts[i].Type & 31); At<Part*>(thing, 0x44) = parts; At<Part*>(thing, 0x48) = parts + n; At<Part*>(thing, 0x4C) = parts + n; }
+static char g_self[0x80], g_weapons[0x200], g_hero[0xC0], g_heroStats[0x20], g_gui[0x2C0]; static void* g_selfTable[1]; static void* g_viewTable[160];
+static char g_view[4][0x40]; static const char* const g_viewName[4] = { "container", "viewport", "parent", "position" }; static bool g_augmentation, g_known, g_works, g_present, g_melee;
+static const char* NameOf(void* view) { for (int i = 0; i < 4; ++i) if (view == g_view[i]) return g_viewName[i]; return "unknown"; }
+static void LogF(const char* format, ...) { char line[200]; va_list v; va_start(v, format); vsprintf(line, format, v); va_end(v); Log(line); }
+extern "C" bool __fastcall IsAugmentation(long thing) { CHECK(thing == 77); return g_augmentation; }
+extern "C" void* __fastcall GetGame() { return g_manager; }
+extern "C" void** __fastcall GetConstDefinition(void* manager, void*, void** result, long index) { CHECK(manager == g_manager && index == 55); *result = g_known ? g_base[0] : 0; if (g_known) ++At<long>(g_base[0], 4); return result; }
+extern "C" void __fastcall AugmentWeapon(void* weapons, void*, long weapon, long augmentation, bool* done) { CHECK(weapons == g_weapons && weapon == 55 && augmentation == 77 && !*done); *done = g_works; Log("augment"); }
+extern "C" void* __fastcall GetCorrect(void* self, void*, void* view) { CHECK(self == g_self && view == g_view[2]); return g_view[1]; }
+extern "C" void __fastcall RefreshWeapons(void* weapons) { CHECK(weapons == g_weapons); Log("weapons"); }
+extern "C" void __fastcall RefreshLeft(void* weapons) { CHECK(weapons == g_weapons); Log("left"); }
+extern "C" bool __fastcall TestBit(const unsigned long* bits, void*, unsigned int bit) { CHECK(bits == (void*)(g_hero + 0x20)); return (bits[bit >> 5] >> (bit & 31)) & 1; }
+extern "C" void* __fastcall CopyString(Text** self, void*, Text** other) { Text* t = new Text; *t = **other; *self = t; ++g_strings; return self; }
+static Text g_descriptionText = { "WEAPON_DESCRIPTION", 18 }; static Text* g_description = &g_descriptionText;
+extern "C" Text** __fastcall GetDescription() { return &g_description; }
+extern "C" void* __fastcall MakeComponent(void* self, void*, Text** name, unsigned char flag) { CHECK(self == g_self && flag == 0); LogF("make:%s", (*name)->Chars); return g_view[0]; }
+extern "C" bool __fastcall IsMelee(long weaponClass) { CHECK(weaponClass == 9); return g_melee; }
+extern "C" float __fastcall MeleeDamage(void* weapons) { CHECK(weapons == g_weapons); return 12.5f; }
+extern "C" float __fastcall ShotDamage(void* weapons) { CHECK(weapons == g_weapons); return 90.0f; }
+extern "C" void __fastcall Construct(void* weapons, void*, void* view, long weapon, float damage) { CHECK(weapons == g_weapons && weapon == 55); LogF("construct:%s:%g", NameOf(view), damage); }
+extern "C" void __fastcall SetMapping(void* weapons, void*, void* view, long weapon) { CHECK(weapons == g_weapons && weapon == 55); LogF("map:%s", NameOf(view)); }
+static void __fastcall SetEvent(void* self, void*, long event) { CHECK(self == g_self); LogF("event%d", event); }
+static void __fastcall DeleteView(void* view, void*, unsigned int how) { CHECK(how == 1); LogF("%s-gone", NameOf(view)); }
+static void* __fastcall FindChild(void* view, void*, Text* name) { CHECK(!strcmp(name->Chars, "WEAPON_DESCRIPTION")); FreeString(&name); LogF("find:%s", NameOf(view)); return g_present ? g_view[3] : 0; }
+static void __fastcall AddChild(void* view, void*, void** child) { LogF("child:%s:%s", NameOf(view), NameOf(*child)); }
+static void __fastcall SetDeletion(void* view, void*, long method, Node* parents) { CHECK(parents->Next == parents); LogF("delete:%s:%d", NameOf(view), method); }
+static void __fastcall SetViewName(void* view, void*, Text** name) { CHECK(name == &g_description); LogF("name:%s", NameOf(view)); }
+static void __fastcall AddPosition(void* view, void*, void* child) { LogF("position:%s:%s", NameOf(view), NameOf(child)); }
+static void __fastcall AddFake(void* view, void*, void* child) { LogF("fake:%s:%s", NameOf(view), NameOf(child)); }
+#pragma comment(linker, "/alternatename:?PMainGameComponent@CMainGameComponent@@1PAV1@A=_g_gamePointer")
+#pragma comment(linker, "/alternatename:?PClass@?$CTBaseSingletonNoDefaultAlloc@VCPlayerGui@@@@0V?$CCountedPointer@VCPlayerGui@@@@A=_g_guiPointer")
+#pragma comment(linker, "/alternatename:?IsAugmentation@CTCInventoryItem@@SI_NJ@Z=@IsAugmentation@4")
+#pragma comment(linker, "/alternatename:?Get@CGameDefinitionManager@@SIAAV1@XZ=@GetGame@0")
+#pragma comment(linker, "/alternatename:?GetPDefFromGlobalIndex@CDefinitionManager@@QBE?AV?$CDefPointer@$$CBVCDefClassBase@@@@J@Z=@GetConstDefinition@16")
+#pragma comment(linker, "/alternatename:?AugmentWeapon@CTCInventoryWeapons@@QAEXJJAA_N@Z=@AugmentWeapon@20")
+#pragma comment(linker, "/alternatename:?GetCorrectComponentInterface@CManager@NUISystem@@QAEPAVCComponent@2@PAV32@@Z=@GetCorrect@12")
+#pragma comment(linker, "/alternatename:?RefreshWeaponDescriptions@CTCInventoryWeapons@@QAEXXZ=@RefreshWeapons@4")
+#pragma comment(linker, "/alternatename:?RefreshAugmentationsLeftDescriptions@CTCInventoryWeapons@@QAEXXZ=@RefreshLeft@4")
+#pragma comment(linker, "/alternatename:?test@?$bitset@$0BBC@@std@@QBE_NI@Z=@TestBit@12")
+#pragma comment(linker, "/alternatename:??0CCharString@@QAE@ABV0@@Z=@CopyString@12")
+#pragma comment(linker, "/alternatename:?GetWeaponDescriptionString@CTCInventoryWeapons@@SIABVCCharString@@XZ=@GetDescription@0")
+#pragma comment(linker, "/alternatename:?CreateComponent@CManager@NUISystem@@QAEPAVCComponent@2@ABVCCharString@@_N@Z=@MakeComponent@16")
+#pragma comment(linker, "/alternatename:?IsMeleeWeaponClass@CTCWeapon@@SI_NW4EWeaponClass@@@Z=@IsMelee@4")
+#pragma comment(linker, "/alternatename:?GetActiveMeleeWeaponDamage@CTCInventoryWeapons@@QBEMXZ=@MeleeDamage@4")
+#pragma comment(linker, "/alternatename:?GetActiveProjectileWeaponDamage@CTCInventoryWeapons@@QBEMXZ=@ShotDamage@4")
+#pragma comment(linker, "/alternatename:?ConstructWeaponDescriptionContainer@CTCInventoryWeapons@@QBEXPAVCComponent@NUISystem@@JM@Z=@Construct@20")
+#pragma comment(linker, "/alternatename:?SetWeaponMappingToMenuEntry@CTCInventoryWeapons@@QAEXPAVCComponent@NUISystem@@J@Z=@SetMapping@16")
+int main()
+{
+    if (Logic::LogicTest()) return 1;
+    int i, k; for (i = 0; i < 160; ++i) g_viewTable[i] = (void*)Wrong; g_viewTable[0] = (void*)DeleteView; g_viewTable[3] = (void*)FindChild; g_viewTable[60] = (void*)AddChild; g_viewTable[62] = (void*)SetDeletion; g_viewTable[83] = (void*)SetViewName; g_viewTable[124] = (void*)AddPosition; g_viewTable[142] = (void*)AddFake;
+    for (i = 0; i < 4; ++i) At<void*>(g_view[i], 0) = g_viewTable; g_selfTable[0] = (void*)SetEvent; g_gamePointer = g_heroStats; g_guiPointer = g_gui; static long g_weaponValue[4] = { 0, 0, 55, 0 }; long weapon = 55, augmentation = 77;
+    Part parts[3] = { { 0x20, g_gui }, { 0x29, g_heroStats }, { 0x90, g_gui } }; SetParts(g_hero, parts, 3); g_heroStats[0xC] = 1;            // the hero may use his weapons
+    List things, views, ownThings, ownViews; long action[4]; void* pointer = action; void* view[4] = { g_weaponValue, g_view[1] + 0x18, g_view[2] + 0x18, g_view[3] + 0x18 }; void* thing[2] = { (void*)999, (void*)augmentation }; void* ownThing[2] = { (void*)998, (void*)weapon };
+    memset(g_self, 0, sizeof g_self); At<void*>(g_self, 0) = g_selfTable; At<void*>(g_self, 0x3C) = g_weapons; At<void*>(g_self, 0x58) = g_hero;
+    for (k = 0; k < 768; ++k) {            // AUGMENT, 2
+        g_augmentation = (k & 1) != 0; g_known = (k & 2) != 0; bool has = (k & 4) != 0; g_works = (k & 8) != 0; int count = k >> 4 & 1, left = 1 + (k >> 5 & 1), empty = (k >> 6) % 6; bool valid = k < 384, last = k % 5 == 0;            // last: nobody else holds the definition of the weapon
+        g_wanted = "CObjectAugmentationsDef"; SetLookup(has, count); if (last) At<long>(g_base[0], 4) = 0; action[0] = 2; action[1] = (long)Fill(views, view + 1, empty == 1 ? 0 : 2); action[2] = (long)Fill(things, thing, empty == 2 ? 0 : 2); action[3] = valid; At<void*>(g_self, 0x5C) = Fill(ownThings, ownThing, empty == 3 ? 0 : 2); At<void*>(g_self, 0x60) = Fill(ownViews, view + 2, empty != 4); At<long>(g_self, 0x68) = left;
+        bool runs = valid && (empty == 0 || empty == 5), looks = runs && g_augmentation && g_known, augments = looks && has, done = augments && g_works; int now = left - augments; char want[300] = "";
+        if (runs) sprintf(want, "%s%s%s%s%sweapons left event2 ", augments ? "augment " : "", augments && !count ? "def-gone " : "", looks && last ? "base-gone " : "", done ? "" : "delete:viewport:1 ", now == 0 ? "delete:viewport:2 " : "");
+        Function(g_self, 0, &pointer); EXPECT(want); CHECK(At<long>(g_self, 0x68) == now); if (last) { CHECK(At<long>(g_base[0], 4) == 0); At<long>(g_base[0], 4) = 3; } LOOKED(looks, count);
+    }
+    for (k = 0; k < 128; ++k) {            // LOAD_WEAPON_DESC, 2001
+        g_melee = (k & 1) != 0; bool live = (k & 2) != 0, few = (k & 4) != 0; g_present = (k & 8) != 0; int count = k >> 4 & 1; bool valid = (k & 32) == 0, last = k >= 64, runs = valid && !few && !g_present; g_known = true; g_wanted = "CWeaponDef"; SetLookup(true, count); if (last) At<long>(g_base[0], 4) = 0; At<long>(g_def[0], 0x2C) = 9; g_gui[0x2BE] = live;
+        action[0] = 2001; action[1] = (long)Fill(views, view, few ? 2 : 4); action[2] = (long)Fill(things, thing, 0); action[3] = valid; char want[500] = ""; if (valid && !few) strcpy(want, "find:parent ");
+        if (runs) sprintf(want + strlen(want), "make:%s %sconstruct:container:%s map:container name:container fake:viewport:container child:parent:container %s%scontainer-gone ", live ? "PC_COMPONENT_CONTAINER_DESCRIPTION_TEMPLATE" : "UI_TEXT_CONTAINER_DESCRIPTION_TEMPLATE_ONE_OFF", live ? "position:position:container " : "", g_melee ? "12.5" : "90", count ? "" : "def-gone ", last ? "base-gone " : "");
+        Function(g_self, 0, &pointer); EXPECT(want); if (last) { CHECK(At<long>(g_base[0], 4) == 0); At<long>(g_base[0], 4) = 3; } LOOKED(runs, count);
+    }
+    printf(g_fails ? "0041e6d3_TEST FAIL\n" : "0041e6d3_TEST PASS\n");
+    return g_fails ? 1 : 0;
 }

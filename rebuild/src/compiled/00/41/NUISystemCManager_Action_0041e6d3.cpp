@@ -208,7 +208,7 @@ template <class _InputIter, class _Tp> _InputIter __fastcall find(_InputIter fir
 // Same-TU bodies of the def lookups retail emits in this TU's COMDATs and calls out of line (GetDef 0x0042AF3C, GetSubDef
 // 0x0042AF9E ...): with them visible VC7.1 knows the def handles' addresses do not escape.
 #pragma auto_inline(off)
-template <> bool CDefClassBase::GetSubDef<CObjectAugmentationsDef>(CDefPointer<const CObjectAugmentationsDef>* out) const
+template <> inline bool CDefClassBase::GetSubDef<CObjectAugmentationsDef>(CDefPointer<const CObjectAugmentationsDef>* out) const
 {
     const CSubDefInfo* info = GetPSubDefInfo(CObjectAugmentationsDef::StatGetTypeName());
     if (info) {
@@ -218,7 +218,7 @@ template <> bool CDefClassBase::GetSubDef<CObjectAugmentationsDef>(CDefPointer<c
     }
     return false;
 }
-template <> bool CDefClassBase::GetSubDef<CWeaponDef>(CDefPointer<const CWeaponDef>* out) const
+template <> inline bool CDefClassBase::GetSubDef<CWeaponDef>(CDefPointer<const CWeaponDef>* out) const
 {
     const CSubDefInfo* info = GetPSubDefInfo(CWeaponDef::StatGetTypeName());
     if (info) {

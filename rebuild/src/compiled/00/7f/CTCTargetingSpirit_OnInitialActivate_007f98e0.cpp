@@ -1,74 +1,40 @@
-// CTCTargetingSpirit::OnInitialActivate() -- the base targeting activation, then take the maximum targeting distance from the owner's targeting sub-def (its per-type distance map entry for key 0x10, 0 when absent)
+// CTCTargetingSpirit::OnInitialActivate() -- the base targeting activation, then take the maximum targeting distance from the owner's targeting sub-def (its per-type distance map entry for TARGETING_MELEE, 0 when absent)
 // Leaf: ?OnInitialActivate@CTCTargetingSpirit@@UAEXXZ
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x007F98E0, length 114 bytes (padded row 128); CTCTargetingSpirit vtable 0x012419A4 slot 6
 // ("vfunc_6" on CTC classes is CTCBase::OnInitialActivate).
-// Callees: CTCTargetingBase::OnInitialActivate @ 0x007F59C0 (fills PTargetingDef +0x30; manifest label "CTCTargetingAI::OnInitialActivate" is the
-// shared body), CDefClassBase::GetSubDef<T>(CDefPointer<const T>*) @ 0x007EA960 (owner def +0x70; manifest instantiation
-// "<CAICreatureWillPowerIndicatorDef>" is a byte twin), std::map<long,float>::find(const long&) @ 0x007F9830 (iterator returned through the
-// hidden pointer; manifest "std::map<int,int>::find"), the def's virtual slot 1 (destroy). Constant 0.0f @ 0x0122DEDC.
-// Layout: Ego_r.pdb CTCTargetingSpirit (0x58): CTCTargetingBase 0x38, MaxTargetingDistance +0x38. The sub-def's map sits at +0x74 (STLport
-// _Rb_tree: header node pointer first; the value of a node at +0x14 after the 16-byte node links and the key).
-// Shape: the def pointer local is zeroed and filled by GetSubDef, read once into a named pointer (ebx) and released by hand at the end;
-// `it._M_node != map._M_header` compared directly; the float is a ternary stored once.
-#include "fable_compiler.h"
-class CThing;
+// Callees: CTCTargetingBase::OnInitialActivate @ 0x007F59C0, CDefClassBase::GetSubDef<CTargetingDef> @ 0x007EA960 (owner def +0x70; the body is
+// the shared one of engine/CDefinitionManager.h, in sight as in retail: the def pointer's address is not captured by the call),
+// std::map<ETargetingType, float>'s find @ 0x007F9830 (iterator returned through the hidden pointer), the def's virtual slot 1 (Delete).
+// Constant 0.0f @ 0x0122DEDC.
+// Layout: engine/CTCTargetingSpirit.h (MaxTargetingDistance +0x38), engine/CTargetingDef.h (TargetingRanges +0x74, inline GetTargetingRange).
+#define FABLE_RETAIL_CTCBASE
+#define FABLE_RETAIL_CTHING
+#define FABLE_RETAIL_CINTELLIGENTPOINTER
+#define FABLE_RETAIL_BASE_OBJECT
+#define FABLE_RETAIL_DEF_CLASS_BASE
+#define FABLE_RETAIL_CTHINGBASEDEF
+#define FABLE_RETAIL_CDEFINITIONMANAGER
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_CRESOURCELIST
+#define FABLE_RETAIL_CDEFPOINTER_SETDYNAMICCAST_REREAD
+#define FABLE_RETAIL_CDEFPOINTER_CTARGETINGDEF_RELEASE_SIZE_BODY   // homes 0x004D6954 / 0x004D9947
+#define FABLE_RETAIL_CDEFPOINTER_CDEFCLASSBASE_RELEASE_SIZE_BODY   // homes 0x00485033 / 0x0048550C
+#define FABLE_RETAIL_CDEFCLASSBASE_GETSUBDEF_BODY
 #define FABLE_RETAIL_STLP_TREE_FIND_TEMPLATE   // nfb21 (DEF64): the STLport const member-template find (0x007F9830 self, longfind1)
+#include "fable_string.h"
 #include "stlport/fable_map.h"
-enum ETargetingType { TARGETING_TYPE_ANY };
-static FABLE_FORCEINLINE float FindDistance(const std::map<ETargetingType, float>& map, ETargetingType key)
-{
-    std::map<ETargetingType, float>::const_iterator it = map.find(key);
-    return it != map.end() ? it->second : 0.0f;
-}
-struct CTargetingSpiritDef {
-    virtual void v00();
-    virtual void Destroy();                     // slot 1
-    long RefCount;                              // +0x04
-    unsigned char _pad08[0x74 - 0x08];
-    std::map<ETargetingType, float> Distances;  // +0x74 (CTargetingDef::TargetingRanges)
-};
-template<class T> class CDefPointer { public:
-    T* Object;
-    CDefPointer() : Object(0) { }
-};
-class CDefClassBase { public:
-    bool GetSubDef(CDefPointer<CTargetingSpiritDef>* out) const;   // 0x007EA960
-};
-void* FindDef_CDefClassBase_GetSubDef_0();   // stand-in callee of the stand-in body below
-// Stand-in body (the real one is out of line in retail): it writes the out slot only inline, so VC7.1 knows the def
-// pointer's address does not escape the call (the landed 0x00848730 idiom).
-#pragma auto_inline(off)
-__declspec(noinline) bool CDefClassBase::GetSubDef(CDefPointer<CTargetingSpiritDef>* out) const
-{
-    void* def = FindDef_CDefClassBase_GetSubDef_0();
-    if (!def)
-        return false;
-    *(void**)out = def;
-    return true;
-}
-#pragma auto_inline(on)
-struct CThingDefHolder {
-    unsigned char _pad00[0x70];
-    CDefClassBase* PDef;                        // +0x70
-};
-class CTCTargetingBase { public:
-    virtual void v00();                              // +0x00 (CTCBase)
-    CThingDefHolder* ParentThing;               // +0x04
-    unsigned char _pad08[0x38 - 0x08];
-    virtual void OnInitialActivate();           // 0x007F59C0
-};
-struct CTCTargetingSpirit : CTCTargetingBase {
-    float MaxTargetingDistance;                 // +0x38
-    virtual void OnInitialActivate();
-};
+#include "engine/ETCInterfaceType.h"
+#include "engine/CThing.h"
+#include "engine/CThingBaseDef.h"
+#include "engine/CDefinitionManager.h"
+#include "engine/ETargetingType.h"
+#include "engine/CTargetingDef.h"
+#include "engine/CTCTargetingSpirit.h"
 
 void CTCTargetingSpirit::OnInitialActivate()
 {
     CTCTargetingBase::OnInitialActivate();
-    CDefPointer<CTargetingSpiritDef> def;
-    ParentThing->PDef->GetSubDef(&def);
-    CTargetingSpiritDef* d = def.Object;
-    MaxTargetingDistance = FindDistance(d->Distances, (ETargetingType)0x10);
-    if (--d->RefCount == 0)
-        d->Destroy();
+    CDefPointer<const CTargetingDef> def;
+    ParentThing->PeekBaseDef().GetSubDef(&def);
+    MaxTargetingDistance = def->GetTargetingRange(TARGETING_MELEE);
 }

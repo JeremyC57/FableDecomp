@@ -1,0 +1,8 @@
+??0?$CDefPointerCopy@UCProjectileDef@@@@QAE@ABV?$CDefPointer@$$CBVCDefClassBase@@@@@Z
+??1?$CDefPointer@$$CBVCDefClassBase@@@@QAE@XZ
+??1?$CDefPointerCopy@UCProjectileDef@@@@QAE@XZ
+??C?$CDefPointerCopy@UCProjectileDef@@@@QBEPAUCProjectileDef@@XZ
+?DecRef@CRefCounted@@QAEXXZ
+?DecRefToZero@@YA_NAAJ@Z
+?GetRefCount@CRefCounted@@QBEJXZ
+?ReleaseTemporary@CDefBase@@QAEXXZ

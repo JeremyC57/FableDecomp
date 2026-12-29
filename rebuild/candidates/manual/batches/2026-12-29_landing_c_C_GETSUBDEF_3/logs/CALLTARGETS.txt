@@ -1,0 +1,8 @@
+stand-in 0041e6d3 -> 005b4ea8 ?AddClothingToMannequin@CTCInventoryClothing@@QAEXJ@Z | home self ?fn_005b4ea8@@YIHPAUIC@@HH@Z
+stand-in 0041e6d3 -> 00429cfb ??E?$_Rb_tree_iterator@U?$pair@$$CBKVCUIState@NUISystem@@@std@@U?$_Non | home self ?Fixup@T@@QAEPAU1@XZ
+stand-in 0041e6d3 -> 0042d191 ??4?$map@KVCUIState@NUISystem@@U?$less@K@std@@V?$allocator@U?$pair@$$C | home self ?M@S@@QAEPAU1@PAX@Z
+stand-in 0041e6d3 -> 00408360 ?SetDefaultValuesGameplay@CUserProfileManager@@QAEXXZ | home self ?CPlayerGui_ForceClose@@YIXPAVCPlayerGui@@@Z
+stand-in 0041e6d3 -> 005f4519 ?AssignAbilitySwappingPC@CTCInventoryAbilities@@QAEXW4EHeroAbility@@KJ | home self ?AssignAbilitySwappingPC@CTCInventoryAbilities@@QAEXJKKPAUCComponent@@
+stand-in 005c770c -> 005c30d3 ?RefreshActiveWeaponData@CTCInventoryWeapons@@QBEXXZ | home self ?RefreshActiveWeaponData@CTCInventoryWeapons@@QAEXXZ
+stand-in 008c89d0 -> 007bed30 ?SetKnockDown@CTCShotDefinitionBase@NThingShot@@QAEX_N@Z | home self ?M@C_007bed30@@QAEXE@Z
+CALLTARGETS C_GETSUBDEF_3: 2038 references, 0 BAD, 0 BAD VALUE, 7 stand-in, 0 names without home or binding, 0 rows not read, 0 reviewed, 0 funclet rows left out

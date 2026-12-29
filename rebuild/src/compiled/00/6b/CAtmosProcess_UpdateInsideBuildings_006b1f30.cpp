@@ -18,239 +18,100 @@
 //   CASoundManager slot 46 SetGainFader (+0xB8, the landed CNewFrontendGameComponent::InitialiseSounds model; no PDB
 //   symbol in Ego_r / FableWin; name from the Fable Anniversary 360 PDB, agentSND 2026-11-10) on g_pSoundManager 0x013B8394 (labels DB spelling), CCharString(const char*, long) 0x0099EBF0 / ~CCharString 0x0099EAE0,
 //   CDefinitionManager::GetNoInstantiatedDefsOfType 0x009AD3B0 (landed), CDefinitionManager::GetDef<CSoundThemeDef> 0x006B25E0.
-// Layout (local models; the shared headers differ from retail):
+// Layout (local models where the shared header cannot serve this row):
 //   CAtmosProcess: retail InsideBuilding +0x14, ReverbType +0x18, ReverbLevel +0x1c (Ego_r +0x10/+0x14/+0x18; retail keeps
-//     one more dword ahead of them). No engine header exists.
-//   CRegion: PDef +0x24 (Ego_r +0x2c past two 16-byte vectors; engine/CRegion.h carries the Ego_r offsets).
-//   CRegionDef: ReverbEnvironmentType +0x7c, ReverbEnvironmentLevel +0x80 (Ego_r +0x88/+0x8c, CSoundMap 0xc smaller).
-//   CGameDefinitionManager: PGlobalDef +0xd0 (landed CTCFollowed rows); CGlobalDef SoundGainLowerValueWhenInsideOutside
+//     one more dword ahead of them): engine/CAtmosProcess.h.
+//   CRegion: PDef +0x24 (Ego_r +0x2c past two 16-byte vectors): engine/CRegion.h.
+//   CRegionDef: ReverbEnvironmentType +0x7c, ReverbEnvironmentLevel +0x80 (Ego_r +0x88/+0x8c, CSoundMap 0xc smaller);
+//     a local model: engine/CRegionDef.h has the type as four bytes.
+//   CGameDefinitionManager: PGlobalDef +0xd0 (landed CTCFollowed rows); engine/CGlobalDef.h: SoundGainLowerValueWhenInsideOutside
 //     +0x138 (Ego_r +0x148, retail 0x10 lower as the landed FollowerIndicatorIcon +0x12c read shows).
-//   CWorld / CAIGameCameraBase: the engine headers flatten the vptr, so local models carry the retail virtual slots.
-//   CWorldMap / CThingSearchTools / CDefinitionManager / CRegion: the engine headers are included under the layout-define
-//     pattern; the local models carry only what this row touches (methods, PDef at its retail offset).
+//   CWorld, CWorldMap, CAIGameCameraBase, CMainGameComponent: engine/CWorld.h, engine/CWorldMap.h, engine/CAIGameCameraBase.h, engine/CMainGameComponent.h.
+// SetGainFader: the group masks are NSoundDefines::EGainBits of the three PDBs, GAIN_BITS_EFFECT_INSIDE 0x800, _OUTSIDE 0x1000, _LOWERVOLUME_INSIDE 0x2000,
+//   _LOWERVOLUME_OUTSIDE 0x4000; written as numbers, because no shared header has the enum yet.
 // Shape:
-//   - the camera query is GetRenderCamera(1.0f).WorldPosition: a whole 0x38-byte CCamera return temporary sits above the
+//   - the camera query is GetRenderCamera(1.0f).PeekWorldPos(): a whole 0x38-byte CCamera return temporary sits above the
 //     search box (+0x54..+0x8b), which is retail's 0x7c frame (a C3DVector-returning call packs to 0x44).
-//   - GetAllThingsInRoughArea<.., CThingFilter_None> is a same-TU stand-in body (not a reconstruction; the real instance is
-//     the landed 0x006B2720 in this retail TU). It never reads the empty filter, as the real instance's inline
-//     CThingFilter_None::operator() does not; VC7.1 then homes the filter at the `checked` byte (+0x13) as retail does.
-//   - The region def is held as a raw pointer with the counted-pointee AddRef/Release written out (`inc [ebp+4]` ...
-//     `dec [ebp+4] ; jne`). A CDefPointer<const CRegionDef> copy, or its pointer constructor over PDef.Get(), leaves a dead
-//     `add eax,24h` (the PDef address) after GetRegion: retail reads the member word directly.
-//   - GetDef<CSoundThemeDef> is a same-TU stand-in body too (it only fills the out-parameter), which keeps the SOUND_THEME
-//     loop's CCharString and CDefPointer in retail's slots; the loop's def handle is the local CDefPointer model.
-#include <stdlib.h>
-// CDefPointer: a local model of engine/CDefPointer.h over the shared engine/CDefPointeeBase.h (header debt: the shared
-// Release() holds the pointee in a local and stores Object = 0, which VC7.1 compiles to `mov edx,[eax+4] ; dec edx ;
-// mov [eax],edx` here; retail's two releases are `dec dword ptr [ecx+4] ; jne`).
+//   - GetAllThingsInRoughArea<.., CThingFilter_None> is the visible shared template of engine/CThingSearchTools.h with the switch set of
+//     its home 0x006B2720. It never reads the empty filter; VC7.1 then homes the filter at the `checked` byte (+0x13) as retail does.
+//   - The region def is the counted handle that CRegion::GetPRegionDef gives by value (in line: `inc [ebp+4]` ... `dec [ebp+4] ; jne`);
+//     FableWin.exe 0x02468960 calls it there.
+//   - GetDef<CSoundThemeDef> is the visible by-class-index template of engine/CDefinitionManager.h with the switch set of its home
+//     0x006B25E0, which keeps the SOUND_THEME loop's CCharString and CDefPointer in retail's slots.
+#define FABLE_RETAIL_CTHINGSEARCHTOOLS   // to _CTCBASE: the switch set of 0x006B2720
+#define FABLE_RETAIL_STLP_VECTOR_OVERFLOW_OUTOFLINE
+// Inline-budget: noinline (shared-header switch _STLP_VECTOR_OVERFLOW_OUTOFLINE) -- _M_insert_overflow in the copy of 0x006B2720, which calls it in Fable.exe.
+#define FABLE_RETAIL_CTHINGSEARCHTOOLS_CLIPAREA
+#define FABLE_RETAIL_CTHINGSEARCHTOOLS_ORIGINAL_ROUGHAREA
+#define FABLE_RETAIL_CTHINGSEARCHTOOLS_ROUGHAREA_THISEND
+#define FABLE_RETAIL_CTHINGSEARCHTOOLS_ROUGHAREA_CELL_BYTEOFFSET
+#define FABLE_RETAIL_CTCMAPWHO
+#define FABLE_RETAIL_CTCMAPWHO_SEARCHID
+#define FABLE_RETAIL_CTHINGBUILDING_TYPEFLAGS
+#define FABLE_RETAIL_CTHINGBUILDING_DEFINITION   // GetReverbSettings
+#define FABLE_RETAIL_CTHINGBUILDINGDEF
+#define FABLE_RETAIL_CTHING_MOREACCESS
+#define FABLE_RETAIL_CRESOURCE
+#define FABLE_RETAIL_CGAMEDEFINITIONMANAGER
+#define FABLE_RETAIL_CGAMEDEFINITIONMANAGER_GLOBALDEF
+#define FABLE_RETAIL_CASOUNDMANAGER_ATMOSMAP
+#define FABLE_RETAIL_CTHINGPHYSICAL
+#define FABLE_RETAIL_CTHINGGAMEOBJECT
+#define FABLE_RETAIL_CINTELLIGENTPOINTER
+#define FABLE_RETAIL_CTHING
+#define FABLE_RETAIL_CTCBASE
+#define FABLE_RETAIL_CCHARSTRING         // to _REREAD: the switch set of 0x006B25E0
+#define FABLE_RETAIL_CDEFSTRINGTABLE
 #define FABLE_RETAIL_DEF_CLASS_BASE
-#include "engine/CDefPointeeBase.h"                        // CIVCountedPointeeBase: slot 1 Delete, IVRefCount +0x04
-template <class T> class CDefPointer { public:
-    CDefPointer() : Object(0) { }
-    CDefPointer(const CDefPointer& other) : Object(other.Object) { if (Object) ++Object->IVRefCount; }
-    ~CDefPointer() { if (Object) { if (--Object->IVRefCount == 0) Object->Delete(); } }
-    bool IsNull() const { return Object == 0; }
-    T* operator->() const { return static_cast<T*>(Object); }
-    CDefPointeeBase* Object;                                // +0x00
-};
-
-#include "engine/C3DVector.h"
-class CRightHandedSet { public: C3DVector Up, Forward; };
-class CCamera { public:                                   // 0x38 bytes (Ego_r.pdb)
-    C3DVector       WorldPosition;                 // +0x00
-    CRightHandedSet RHSet;                         // +0x0c
-    bool            HeightLocked;                  // +0x24
-    bool            ViewVecZLocked;                // +0x25
-    unsigned long   FOVFlags;                      // +0x28
-    float           HorizontalFOV;                 // +0x2c
-    float           VerticalFOV;                   // +0x30
-    float           Zoom;                          // +0x34
-};
-class C2DBoxI { public:                            // the model of the landed 0x006B2720 (same retail TU)
-    long X0, Y0, X1, Y1;
-    C2DBoxI() { }
-};
-class CCharString { public:
-    CCharString(const char* text, long length = -1);   // 0x0099EBF0
-    ~CCharString();                                     // 0x0099EAE0
-    void* PStringData;
-};
-
-namespace std {
-template <class _Tp> class allocator {
-public:
-    void deallocate(_Tp* __p, unsigned int) { if (__p != 0) free(__p); }
-};
-template <class _Value, class _Alloc> class _STLP_alloc_proxy : public _Alloc {
-public:
-    _Value _M_data;
-};
-template <class _Tp, class _Alloc> class _Vector_base {
-public:
-    _Vector_base() : _M_start(0), _M_finish(0) { _M_end_of_storage._M_data = 0; }
-    ~_Vector_base() { if (_M_start != 0) _M_end_of_storage.deallocate(_M_start, _M_end_of_storage._M_data - _M_start); }
-    _Tp* _M_start;                                          // +0x00
-    _Tp* _M_finish;                                         // +0x04
-    _STLP_alloc_proxy<_Tp*, _Alloc> _M_end_of_storage;      // +0x08
-};
-template <class _Tp, class _Alloc = allocator<_Tp> > class vector : public _Vector_base<_Tp, _Alloc> {
-public:
-    typedef _Tp* iterator;
-    vector() { }
-    iterator begin() { return this->_M_start; }
-    iterator end() { return this->_M_finish; }
-};
-}
-
-enum EReverbEnvironmentType { REVERB_ENVIRONMENT_TYPE_UNPROVEN_0 };   // Ego_r.pdb enum; enumerators unused here
-
-class CThing;
-class CThingBuilding { public:
-    bool IsPointInside(const C3DVector& point) const;                                          // 0x0082D000
-    void GetReverbSettings(EReverbEnvironmentType& type, float& level) const;                  // 0x0082D8C0
-};
-class CThingFilter_None { };
-// Shared layout: engine/CThingSearchTools.h (layout-define pattern); the local model below keeps only the members/methods this row touches.
-#define CThingSearchTools CThingSearchToolsLayout
+#define FABLE_RETAIL_CRESOURCELIST
+#define FABLE_RETAIL_CDEFINITIONMANAGER
+#define FABLE_RETAIL_CDEFINITIONMANAGER_NOINSTANTIATED
+#define FABLE_RETAIL_CDEFINITIONMANAGER_PASS22_GETDEF_INDEX_BODY
+#define FABLE_RETAIL_CDEFPOINTER_SETDYNAMICCAST_REREAD
+#include <stddef.h>
+#include "fable_string.h"
+#include "engine/CThing.h"
+class CTCMapwho;
+#include "engine/CTCMapwho.h"
+#include "engine/NThingMap_CThingMap.h"
+#include "engine/CThingBuilding.h"
 #include "engine/CThingSearchTools.h"
-#undef CThingSearchTools
-class CThingSearchTools { public:
-    template <class TThing, class TContainer, class TFilter>
-    void GetAllThingsInRoughArea(const C2DBoxI& area, const TFilter& filter, TContainer& things) const;
-};
-// Same-TU stand-in for 0x006B2720 (see the header): the result vector's words go out by value so it does not escape.
-void GetAllThingsInRoughAreaStandIn_006b2720(const CThingSearchTools* tools, const C2DBoxI* area, const CThingBuilding** start,
-                                             const CThingBuilding** finish, const CThingBuilding** end);
-const CThingBuilding** GetAllThingsInRoughAreaStandInResult_006b2720(long word);
-#pragma auto_inline(off)
-template <> __declspec(noinline) void CThingSearchTools::GetAllThingsInRoughArea<const CThingBuilding,
-    std::vector<const CThingBuilding*>, CThingFilter_None>(const C2DBoxI& area, const CThingFilter_None&,
-                                                            std::vector<const CThingBuilding*>& things) const
-{
-    GetAllThingsInRoughAreaStandIn_006b2720(this, &area, things._M_start, things._M_finish, things._M_end_of_storage._M_data);
-    things._M_start = GetAllThingsInRoughAreaStandInResult_006b2720(0);
-    things._M_finish = GetAllThingsInRoughAreaStandInResult_006b2720(1);
-    things._M_end_of_storage._M_data = GetAllThingsInRoughAreaStandInResult_006b2720(2);
-}
-#pragma auto_inline(on)
-
+#include "engine/C2DBoxI.h"
+#include "engine/CThingFilter_None.h"
+#include "engine/CDefinitionManager.h"
+#define FABLE_RETAIL_CSOUNDTHEMEDEF_PASS22
+#include "engine/CSoundThemeDef.h"
+#include "engine/C3DVector.h"
+#include "engine/CCamera.h"
 class CRegionDef : public CDefPointeeBase { public:
     unsigned char          _pad1c[0x7c - 0x1c];
     EReverbEnvironmentType ReverbEnvironmentType;           // +0x7c
     float                  ReverbEnvironmentLevel;          // +0x80
 };
-// Shared layout: engine/CRegion.h (layout-define pattern); the local model below keeps only the members/methods this row touches.
-#define CRegion CRegionLayout
+#define FABLE_RETAIL_CREGION
+#define FABLE_RETAIL_CREGION_PREGIONDEF
 #include "engine/CRegion.h"
-#undef CRegion
-class CRegion { public:
-    unsigned char                 _pad00[0x24];
-    CDefPointer<const CRegionDef> PDef;                     // +0x24
-};
-// Shared layout: engine/CWorldMap.h (layout-define pattern); the local model below keeps only the members/methods this row touches.
-#define CWorldMap CWorldMapLayout
+#define FABLE_RETAIL_CWORLDMAP
 #include "engine/CWorldMap.h"
-#undef CWorldMap
-class CWorldMap { public:
-    long GetLoadedRegion() const;                           // 0x004FB150
-    CRegion& GetRegion(long region);                        // 0x004FB490
-};
-// Shared layout: engine/CAIGameCameraBase.h (layout-define pattern); the local model below keeps header flattens the vptr into `void* __vftable`.
-#define CAIGameCameraBase CAIGameCameraBaseLayout
+#define FABLE_RETAIL_CAIGAMECAMERABASE
 #include "engine/CAIGameCameraBase.h"
-#undef CAIGameCameraBase
-class CAIGameCameraBase { public:
-    virtual ~CAIGameCameraBase();
-    virtual CCamera GetRenderCamera(float interpolation) const = 0;   // slot 1 (+0x04)
-};
-class CAFile; class CThingManager; class CInterpolationInfo; class CDisplayEngine; class CEnginePrimitivePrepareInfo;
-// Shared layout: engine/CWorld.h (layout-define pattern); the local model below keeps header flattens the vptr into `void* __vftable`.
-#define CWorld CWorldLayout
+#define FABLE_RETAIL_CWORLD
 #include "engine/CWorld.h"
-#undef CWorld
-class CWorld { public:
-    virtual ~CWorld();                                                          // slot 0
-protected:
-    virtual void PostLoadInit();                                                // slot 1
-public:
-    virtual void LoadWorldFromFile(CAFile& file, long version);                 // slot 2
-    virtual CThingManager& GetThingManager();                                   // slot 3
-    virtual const CThingManager& PeekThingManager() const;                      // slot 4
-    virtual CCamera GetCurrentRenderCamera() const;                             // slot 6 (overloads go in reverse order)
-    virtual CCamera GetCurrentRenderCamera(const CInterpolationInfo& info) const;   // slot 5
-    virtual void PostInit(CDisplayEngine& display);                             // slot 7
-    virtual C3DVector GetGameLODCentre() const;                                 // slot 8
-    virtual void Init();                                                        // slot 9
-    virtual void Uninitialise();                                                // slot 10
-    virtual void PreparePrimitivesForEngine(const CEnginePrimitivePrepareInfo& info);   // slot 11
-    virtual CWorldMap& GetWorldMap();                                           // slot 12 (+0x30)
-    static long __fastcall GetFrame();                                          // 0x0049D870
-    unsigned char      _pad04[0x20 - 0x04];
-    CThingSearchTools* PThingSearchTools;                                       // +0x20
-    unsigned char      _pad24[0x34 - 0x24];
-    CAIGameCameraBase* PCurrentGameCamera;                                      // +0x34
-};
-class CMainGameComponent {
-protected:
-    static CMainGameComponent* PMainGameComponent;      // 0x013B86A0 ?PMainGameComponent@CMainGameComponent@@1PAV1@A (protected static; ESTABLISHED_SPELLINGS)
-public:
-    static CMainGameComponent* __fastcall Get() { return PMainGameComponent; }   // Ego_r / FableWin ?Get@CMainGameComponent@@SIPAV1@XZ (inline)
-private: public:
-    unsigned char _pad00[0x24];
-    CWorld*       PWorld;                                   // +0x24 (scoped_ptr<CWorld>)
-    CWorld& GetWorld() { return *PWorld; }
-};
+#define FABLE_RETAIL_CMAINGAMECOMPONENT
+#define FABLE_RETAIL_CMAINGAMECOMPONENT_GETWORLD
+#include "engine/CMainGameComponent.h"
 
-class CGlobalDef : public CDefPointeeBase { public:
-    unsigned char _pad1c[0x138 - 0x1c];
-    float         SoundGainLowerValueWhenInsideOutside;     // +0x138
-};
-class CSoundThemeDef : public CDefPointeeBase { };
-// Shared layout: engine/CDefinitionManager.h (layout-define pattern); the local model below keeps only the members/methods this row touches.
-#define CDefinitionManager CDefinitionManagerLayout
-#include "engine/CDefinitionManager.h"
-#undef CDefinitionManager
-class CDefinitionManager { public:
-    long GetNoInstantiatedDefsOfType(const CCharString& typeName) const;                                       // 0x009AD3B0 (Ego_r.pdb / FableWin.pdb)
-    template <class T> bool GetDef(const CCharString& name, long index, CDefPointer<const T>* def) const;   // <CSoundThemeDef> 0x006B25E0
-};
-class CGameDefinitionManager : public CDefinitionManager { public:
-    static CGameDefinitionManager& __fastcall Get();        // 0x0044C6B0
-    unsigned char _pad00[0xd0];
-    CGlobalDef*   PGlobalDef;                               // +0xd0
-};
-
-// Same-TU stand-in for GetDef<CSoundThemeDef> 0x006B25E0 (not a reconstruction): it only fills its out-parameter.
-CDefPointeeBase* GetDefStandIn_006b25e0(const CDefinitionManager* manager, const CCharString* name, long index);
-#pragma auto_inline(off)
-template <> __declspec(noinline) bool CDefinitionManager::GetDef<CSoundThemeDef>(const CCharString& name, long index,
-                                                                                CDefPointer<const CSoundThemeDef>* def) const
-{
-    def->Object = GetDefStandIn_006b25e0(this, &name, index);
-    return true;
-}
-#pragma auto_inline(on)
-
+#include "engine/CGlobalDef.h"
 #include "engine/CASoundManager.h"
-
-class CAtmosProcess { public:
-    unsigned char          _pad00[0x14];
-    long                   InsideBuilding;                  // +0x14
-    EReverbEnvironmentType ReverbType;                      // +0x18
-    float                  ReverbLevel;                     // +0x1c
-private:
-    void UpdateInsideBuildings();
-    void ApplyReverbSettings();                             // 0x006B1600
-};
+#include "engine/CAtmosProcess.h"
 
 void CAtmosProcess::UpdateInsideBuildings()
 {
     CWorld& world = CMainGameComponent::Get()->GetWorld();
     EReverbEnvironmentType reverbType = ReverbType;
     float reverbLevel = ReverbLevel;
-    const CRegionDef* def = static_cast<const CRegionDef*>(world.GetWorldMap().GetRegion(world.GetWorldMap().GetLoadedRegion()).PDef.Object);
-    if (def) {
-        ++def->IVRefCount;
+    CDefPointer<const CRegionDef> def = world.GetWorldMap().GetRegion(world.GetWorldMap().GetLoadedRegion()).GetPRegionDef();
+    if (!def.IsNull()) {
         reverbType = def->ReverbEnvironmentType;
         reverbLevel = def->ReverbEnvironmentLevel;
     }
@@ -258,17 +119,17 @@ void CAtmosProcess::UpdateInsideBuildings()
     bool checked = false;
     if (CWorld::GetFrame() % 4 == 0) {
         checked = true;
-        C3DVector pos = world.PCurrentGameCamera->GetRenderCamera(1.0f).WorldPosition;
+        C3DVector pos = world.GetGameCamera()->GetRenderCamera(1.0f).PeekWorldPos();
         std::vector<const CThingBuilding*> buildings;
         long x = (long)pos.X;
         long y = (long)pos.Y;
         C2DBoxI area;
-        area.X0 = x - 3;
-        area.Y0 = y - 3;
-        area.X1 = x + 3;
-        area.Y1 = y + 3;
+        area.TLX = x - 3;
+        area.TLY = y - 3;
+        area.BRX = x + 3;
+        area.BRY = y + 3;
         CThingFilter_None filter;
-        world.PThingSearchTools->GetAllThingsInRoughArea<const CThingBuilding>(area, filter, buildings);
+        world.GetThingSearchTools().GetAllThingsInRoughArea<const CThingBuilding>(area, filter, buildings);
         long inside = 0;
         for (std::vector<const CThingBuilding*>::iterator it = buildings.begin(); it != buildings.end(); ++it) {
             const CThingBuilding* building = *it;
@@ -310,9 +171,5 @@ void CAtmosProcess::UpdateInsideBuildings()
             ReverbLevel = reverbLevel;
             ApplyReverbSettings();
         }
-    }
-    if (def) {
-        if (--def->IVRefCount == 0)
-            def->Delete();
     }
 }

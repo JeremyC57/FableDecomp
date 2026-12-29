@@ -1,0 +1,14 @@
+??$GetInterface@VCTCCarrying@@@CThing@@QBE_NPAPAVCTCCarrying@@J@Z
+??0?$CDefPointer@$$CBVCWeaponDef@@@@QAE@XZ
+??0C3DVector@@QAE@ABV0@@Z
+??0C3DVector@@QAE@MMM@Z
+??0CDefClassPointer@@QAE@ABU0@@Z
+??1?$CDefPointer@$$CBVCWeaponDef@@@@QAE@XZ
+??1CDefClassPointer@@QAE@XZ
+??C?$CDefPointer@$$CBVCWeaponDef@@@@QBEPAVCWeaponDef@@XZ
+??CCDefClassPointer@@QBEPAVCDefClassBase@@XZ
+??GC3DVector@@QBE?BV0@ABV0@@Z
+?Dot@@YAMABVC3DVector@@0@Z
+?GetSquaredMagnitude@C3DVector@@QBEMXZ
+?begin@?$vector@U?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@V?$allocator@U?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@@2@@std@@QBEPBU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@2@XZ
+?end@?$vector@U?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@V?$allocator@U?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@@2@@std@@QBEPBU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@2@XZ

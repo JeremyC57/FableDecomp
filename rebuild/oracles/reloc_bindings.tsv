@@ -4239,7 +4239,6 @@ __imp__ReadFile@20	0143fed0	0099a960
 ?SetStrength@CTCHeroMorph@@QAEXM@Z	0071be20	006d83b0
 ??$GetDef@VCSpecialAbilitiesFireballSpellDef@@@CDefinitionManager@@QBE_NJPAV?$CDefPointer@$$CBVCSpecialAbilitiesFireballSpellDef@@@@@Z	005f8a57	007c87f0
 ?OnActionUse@CTCTavernBar@@QAEXJ@Z	007ba4f0	007ba8c0
-??0CEventExpressionPerformedTo@NEntityEvents@@QAE@PAVCThingCreatureBase@@JABUCDefPointerExpressionDef@@JJ@Z	0084b010	008954a0
 ?Update@CParticleSystem@NParticleEngine@@QAEXPAUCParticleUpdateParameters@@@Z	00af59a0	00aee9f0
 ?GetText@CTCBetting@@QAE?AVCWideString@@K@Z	007e4d70	007e50c0
 ?GetTurnBetween@CAnimationEntry@@QBEXMMPAM@Z	005dc000	00753930
@@ -9084,7 +9083,6 @@ __imp__MultiByteToWideChar@24	0143fe74	00a10800
 ??$GetSubDef@VCParticleAttacherDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCParticleAttacherDef@@@@@Z	007f87a0	007f8890
 ?SetMainAnim@CAnimateThing@@QAEXABVCAnimInit@@JJ@Z	0070d580	007f8dc0
 ?PlayAnimation@CTCAnimatingObject@@AAEXABVCAnimInit@@J@Z	007f8dc0	007f8e20
-?GetSubDef@CDefClassBase@@QBE_NPAV?$CDefPointer@UCTargetingSpiritDef@@@@@Z	007ea960	007f98e0
 ?__unguarded_linear_insert@std@@YIXPAPAVCThing@@PAV2@VCThingCompare_BestForTargeting2@@@Z	007fa0e0	007fa290
 ?__pop_heap_aux@@YIXPAPAVCThing@@00VCThingCompare_BestForTargeting2@@@Z	007fa7b0	007fa980
 ??$GetEvent@VCEventHitBy@NEntityEvents@@VCIsHitEventHitBy@2@@CTCEntityEvents@@QBE_NPAPAVCEventHitBy@NEntityEvents@@ABVCIsHitEventHitBy@2@@Z	007fce10	007fb500
@@ -9199,7 +9197,6 @@ __imp__MultiByteToWideChar@24	0143fe74	00a10800
 ?DeactivateQuest@CQuestManager@@QAEXABVCCharString@@K@Z	004b43d0	00892f00
 ?SetQuestAsPersistent@CQuestManager@@QAEXABVCCharString@@_N@Z	004b2490	00893020
 ?FindMostRecentMessage@CMessageEventManager_Retail@@QAEPAUCMessageEvent_Retail@@ABV?$CFilter_Bind3@VCMessageEventFilter_IsOfType@@VCMessageEventFilter_HasExtraData@@VCMessageEventFilter_OccuredBetween@@@@@Z	008abf20	00893960
-?GetDef@CGameDefinitionManager@@QAE_NABVCCharString@@PAUCDefPointerExpressionDef@@@Z	00593666	008954a0
 ?IsQuestCardActive@CQuestManager@@QBE_NABVCCharString@@@Z	004af560	008968c0
 ?GetPos@CThing@@QBEABVC3DVector@@XZ	004c73d0	008981c0
 ??$ForEachMessage@V?$CFilter_Bind2@VCMessageEventFilter_IsOfType@@VCMessageEventFilter_OccuredBetween@@@@UCGameScriptInterface_MsgOnLevelLoaded_Callback@@@CMessageEventManager@@QBE?BJABV?$CFilter_Bind2@VCMessageEventFilter_IsOfType@@VCMessageEventFilter_OccuredBetween@@@@ABUCGameScriptInterface_MsgOnLevelLoaded_Callback@@@Z	008ad050	0089ac10
@@ -18261,11 +18258,8 @@ __imp__GetCursorPos@4	014403a8	00ab5030
 ?GetGroundFaceNormalAt@CWorldMap@@QBE?AVC3DVector@@ABV2@@Z	0063ab10	00880220
 ?GetWorldMap@CTCPhysicsBase@@IBEABVCWorldMap@@XZ	006af630	00880220
 ?RemapUIDForSerialisation@CThingManager@@QBE_K_N0K_K@Z	0051e210	0088ae40
-?CreateShot@@YIPAVCThing@@PAV1@000MMMPAU?$CAbilityPointer@VCMeleeCombatAbilityDef@@@@J@Z	007c0e80	008c89d0
-?EnableNavigator@CTCPhysicsNavigator@@QAEX_N@Z	007bed30	008c89d0
 ?Initialise@CCreatureAction_UnsheatheWeapons@@UAEXXZ	008b7ed0	008cb620
 ?GetAirResistance@CTCPhysicsBase@@QBEMXZ	006afde0	008e5670
-?CreateShot@@YIPAVCThing@@JPAV1@00MMMPAUCDefPointerMelee@@PAVC3DVector@@PAVCRightHandedSet@@@Z	007c0ad0	008f3020
 ??$find_if@U?$_List_iterator@V?$CIntelligentPointer@VCThing@@@@U?$_Const_traits@V?$CIntelligentPointer@VCThing@@@@@std@@@std@@VCIsFreeBench@@@std@@YI?AU?$_List_iterator@V?$CIntelligentPointer@VCThing@@@@U?$_Const_traits@V?$CIntelligentPointer@VCThing@@@@@std@@@0@U10@0VCIsFreeBench@@@Z	00918110	00917e30
 ??$find_if@U?$_List_iterator@V?$CIntelligentPointer@VCThing@@@@U?$_Const_traits@V?$CIntelligentPointer@VCThing@@@@@std@@@std@@VCIsCandleNeedingChanging@@@std@@YI?AU?$_List_iterator@V?$CIntelligentPointer@VCThing@@@@U?$_Const_traits@V?$CIntelligentPointer@VCThing@@@@@std@@@0@U10@0VCIsCandleNeedingChanging@@@Z	00946d80	00946ae0
 ?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ	00a01b50	00487ef0
@@ -48789,3 +48783,4 @@ __real@45942000	01257088	005faba0
 ??_G?$pair@V?$CIntelligentPointer@$$CBVCThing@@@@VCDangerStatus@NStealth@@@std@@QAEPAXI@Z	00748370	00748370
 ?NullChar@CWideString@@1GB	0129a8e0	0099af00
 ??0CWideStringData@@QAE@PBGJ@Z	0099cc40	0099cc40
+?SetKnockDown@CTCShotDefinitionBase@NThingShot@@QAEX_N@Z	007bed30	008c89d0

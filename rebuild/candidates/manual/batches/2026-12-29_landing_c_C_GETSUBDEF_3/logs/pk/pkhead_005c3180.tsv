@@ -1,0 +1,11 @@
+# leaf ?GetActiveProjectileWeaponDamage@CTCInventoryWeapons@@QBEMXZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	?DecRef@CRefCounted@@QAEXXZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	?GetRefCount@CRefCounted@@QBEJXZ
+NOADDR	NOADDR	-	-	pickany	15	-	n	n	?ReleaseTemporary@CDefBase@@QAEXXZ
+NOADDR	NOADDR	-	-	pickany	13	-	n	n	?DecRefToZero@@YA_NAAJ@Z
+NOADDR	NOADDR	-	-	pickany	28	-	n	n	??1?$CDefPointer@$$CBVCDefClassBase@@@@QAE@XZ
+NEQ	NEQ	00a01b50	b	pickany	5	54	n	n	?GetPItem@?$CIntelligentPointer@VCThing@@@@QBEPAVCThing@@XZ
+NOADDR	NOADDR	-	-	pickany	20	-	n	n	??0?$CDefPointerCopy@UCProjectileDef@@@@QAE@ABV?$CDefPointer@$$CBVCDefClassBase@@@@@Z
+NOADDR	NOADDR	-	-	pickany	17	-	n	n	??1?$CDefPointerCopy@UCProjectileDef@@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??C?$CDefPointerCopy@UCProjectileDef@@@@QBEPAUCProjectileDef@@XZ
+NEQ	NEQ	0042b1a6	a,b	pickany	26	162	y	y	??$GetSubDef@VCWeaponDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCWeaponDef@@@@@Z

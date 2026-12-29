@@ -95,6 +95,11 @@ public:
  long GetGenericCounter() const { return GenericCounter; }
  void SetGenericCounter(long counter) { GenericCounter = counter; }
 #endif
+#ifdef FABLE_RETAIL_CTCBOSS_SETNEXTWEAPON
+ // Opt-in (kit C_GETSUBDEF_3, row 0x008C89D0): ?SetNextWeapon@CTCBoss@@QAEXJ@Z in FableWin.pdb (tc_boss.hpp line 66) and Ego_d.pdb; expanded
+ // in Fable.exe, the store at 0x008C8B2A. No layout change.
+ void SetNextWeapon(long weapon){NextWeapon=weapon;}
+#endif
 private:
  CDefPointer<const CBossDef> PBossDef;
  long GenericCounter,StrikesSinceHit,currentBossPhase,NextWeapon;

@@ -22,13 +22,14 @@
 #define FABLE_RETAIL_CRESOURCELIST
 #define FABLE_RETAIL_CDEFINITIONMANAGER
 #define FABLE_RETAIL_CDEFINITIONMANAGER_NOINSTANTIATED
-#define FABLE_RETAIL_CDEFINITIONMANAGER_GETDEF_INDEX_BODY
+#define FABLE_RETAIL_CDEFINITIONMANAGER_PASS22_GETDEF_INDEX_BODY   // with _SETDYNAMICCAST_REREAD: the copy of GetDef<CSoundThemeDef> equals its home 0x006B25E0
 #define FABLE_RETAIL_CDEFINITIONMANAGER_GETDEF_NAME_BODY
 #define FABLE_RETAIL_CDEFINITIONMANAGER_GETDEF_NAME_ORIGINAL_PASS26 // P5C_DM_3: the by-name GetDef<CSoundThemeDef> copy this TU emits = its home 0x006B2660 (FableWin 0x01D7D8F0 order: Get, then SetDynamicCast)
 #define FABLE_RETAIL_CDEFPOINTER_SETDYNAMICCAST_REREAD   // P5C_DM_3: with the re-reading SetDynamicCast (as P5C_DM_2)
 #define FABLE_RETAIL_CGAMEDEFINITIONMANAGER
 #define FABLE_RETAIL_CASOUNDMANAGER_ATMOSMAP
 #define FABLE_RETAIL_CATMOSPROCESS_MIXATMOS_BODY
+#define FABLE_RETAIL_CATMOSPROCESS_DAYNIGHTSTATE
 #include "fable_string.h"
 #include "engine/CDefString.h"
 #include "engine/CDefClassBase.h"
@@ -37,7 +38,8 @@
 #include "engine/CASoundManager.h"
 #include "engine/CAtmosProcess.h"
 
-class CSoundThemeDef : public CDefClassBase { };               // RTTI .?AVCSoundThemeDef@@ (no members read here)
+#define FABLE_RETAIL_CSOUNDTHEMEDEF_PASS22
+#include "engine/CSoundThemeDef.h"
 
 void CAtmosProcess::SetAtmosSoundsAsMuted(bool muted, float time)
 {
@@ -49,7 +51,7 @@ void CAtmosProcess::SetAtmosSoundsAsMuted(bool muted, float time)
             MixAtmos(theme->GetInstantiationName().GetString(), "DAY", 0.0f, time);
             MixAtmos(theme->GetInstantiationName().GetString(), "NIGHT", 0.0f, time);
         }
-        DayNightState = (EDayNightState)0;
+        DayNightState = NONE;
     } else {
         UpdateDayNightAtmosSounds();
     }

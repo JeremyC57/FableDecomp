@@ -1,167 +1,49 @@
-// Behaviour test for 008f3020: src/008f3020.cpp copied verbatim; with a target, the owner's ability def is fetched and its
-// shot fired at the target with the owner's accuracy; the ability and melee defs are released afterwards.
-#include <cstdio>
-static int fails = 0;
-#define CHECK(c) do { if (!(c)) { ++fails; printf("FAIL %d: %s\n", __LINE__, #c); } } while (0)
-// ---- source (verbatim) ----
-// CCreatureAction_DragonFlight::PerformAction() -- with a target, fetch the owner's ability def and fire its shot at the target (accuracy from the owner's shot-accuracy percentage)
-// Retail: Fable.exe (TLC, VC7.1) function @ 0x008F3020, length 212 bytes (+ int3 padding), plain `ret` (virtual, no arguments).
-// Callees: CBaseIntelligentPointer::GetPItem 0x00A01B50, CDefClassBase::GetSubDef<CAbilityDef>(CDefPointer*) 0x0042B1A6 (on the
-// owner's def-class base at +0x70), CThingCreatureBase::GetShotAccuracyPercentage 0x00663B10, CreateShot(long, CThing*, CThing*,
-// CThing*, float, float, float, CDefPointer<CMeleeCombatAbilityDef>*, C3DVector*, CRightHandedSet*) 0x007C0AD0 (`__fastcall`),
-// the defs' virtual slot 1 on the last release.
-// Shape: the owner argument goes through the intelligent pointer's inline conversion (fetched before the stack arguments);
-// the melee def pointer releases through the def's inline ReleaseTemporary (ref-count base at +4).
-// GetSubDef gets a same-TU `auto_inline(off)` stand-in body that writes only the out slot: VC7.1 then knows the ability
-//   holder does not escape and keeps the def in ebx from the call to the release (8-byte frame, the slot reused); the
-//   def-class base is a named local so GetPItem is called before the out pointer is pushed, as retail.
-class CThing;
-class C3DVector;
-class CRightHandedSet;
-
-struct CRefCounted {
-    long m_count;
-    void DecRef() { --m_count; }
-    long GetRefCount() const { return m_count; }
-};
-struct CDefVirtual {
-    virtual void v00();
-    virtual void Destroy();                      // slot 1
-};
-class CAbilityDef : public CDefVirtual, public CRefCounted { public:
-    unsigned char _pad08[0xa0 - 0x08];
-    long ShotDefIndex;                           // +0xa0
-};
-class CMeleeCombatAbilityDef : public CDefVirtual, public CRefCounted { public:
-    void ReleaseTemporary()
-    {
-        DecRef();
-        if (GetRefCount() == 0)
-            Destroy();
-    }
-};
-struct CDefPointerAbility {                      // CDefPointer<const CAbilityDef>
-    CAbilityDef* m_p;
-    CDefPointerAbility() : m_p(0) { }
-    ~CDefPointerAbility() { if (m_p && --m_p->m_count == 0) m_p->Destroy(); }
-    CAbilityDef* operator->() const { return m_p; }
-};
-struct CDefPointerMelee {                        // CDefPointer<const CMeleeCombatAbilityDef>
-    CMeleeCombatAbilityDef* m_p;
-    CDefPointerMelee() : m_p(0) { }
-    ~CDefPointerMelee() { if (m_p) m_p->ReleaseTemporary(); }
-};
-
-class CDefClassBase { public:
-    bool GetSubDef(CDefPointerAbility* out);     // 0x0042B1A6 (GetSubDef<CAbilityDef>)
-};
-void* FindSubDef_CDefClassBase_GetSubDef(const CDefClassBase* def);   // stand-in callee of the stand-in body below
-// Stand-in body (the real one is out of line in retail): it writes the out slot only, so VC7.1 knows the def
-// pointer's address does not escape the call (the landed 0x00848730 idiom).
-#pragma auto_inline(off)
-__declspec(noinline) bool CDefClassBase::GetSubDef(CDefPointerAbility* out)
+// Behaviour test for 0x008F3020: CCreatureAction_DragonFlight::PerformAction() -- fires the shot of the weapon definition at the target
+// With and without a target and a weapon definition, other holders of the definition or none.
+#include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
+static int g_fails;
+#define CHECK(c) do { if (!(c)) { ++g_fails; printf("line %d: %s\n", __LINE__, #c); } } while (0)
+static char g_log[2048]; static void Log(const char* what) { strcat(g_log, what); strcat(g_log, " "); }
+#define EXPECT(s) do { if (strcmp(g_log, s)) { ++g_fails; printf("line %d: ran      %s\n   expected %s\n", __LINE__, g_log, s); } g_log[0] = 0; } while (0)
+template<class T> static T& At(void* object, int offset) { return *(T*)((char*)object + offset); }
+static void* g_baseTable[32]; static void* g_defTable[8]; static void* g_manager[2]; static long g_info[2][2] = { { 0x1234, -1 }, { 0x1235, -1 } };
+static char g_base[2][0x40], g_def[2][0x120]; static bool g_has[2]; static int g_strings, g_looked;
+struct Text { const char* Chars; unsigned long Length; };
+extern "C" void* __fastcall MakeString(Text** self, void*, const char* text, long length) { CHECK(length == -1); Text* t = new Text; t->Chars = text; t->Length = strlen(text); *self = t; ++g_strings; return self; }
+extern "C" void __fastcall FreeString(Text** self) { CHECK(*self != 0); delete *self; *self = 0; --g_strings; }
+static void* __fastcall GetInfo(void* base, void*, Text** name) { int k = base == g_base[1]; CHECK(base == g_base[k] && !strcmp((*name)->Chars, "CWeaponDef")); ++g_looked; return g_has[k] ? g_info[k] : 0; }
+extern "C" void** __fastcall GetDefinition(void* manager, void*, void** result, long index) { int k = index - 0x1234; CHECK(manager == g_manager && (k == 0 || k == 1)); *result = g_def[k]; ++At<long>(g_def[k], 4); return result; }
+static void __fastcall DeleteDefinition(void* d) { Log(d == g_def[0] ? "def-gone" : d == g_def[1] ? "def2-gone" : "base-gone"); }
+static void __fastcall Wrong(void*) { ++g_fails; printf("unexpected virtual call\n"); exit(1); }
+static void SetLookup(bool has, long count)            // count: what others hold of the wanted definition; 0 = the row's own handle is the last
 {
-    void* def = FindSubDef_CDefClassBase_GetSubDef(this);
-    if (!def)
-        return false;
-    out->m_p = (CAbilityDef*)def;
-    return true;
+    int i; for (i = 0; i < 32; ++i) g_baseTable[i] = (void*)Wrong; for (i = 0; i < 8; ++i) g_defTable[i] = (void*)Wrong;
+    g_baseTable[1] = g_defTable[1] = (void*)DeleteDefinition; g_baseTable[14] = (void*)GetInfo; memset(g_base, 0, sizeof g_base); memset(g_def, 0, sizeof g_def); g_looked = 0;
+    for (i = 0; i < 2; ++i) { At<void*>(g_base[i], 0) = g_baseTable; At<long>(g_base[i], 4) = 3; At<void*>(g_base[i], 0x1C) = g_manager; At<void*>(g_def[i], 0) = g_defTable; At<long>(g_def[i], 4) = count; g_has[i] = has; }
 }
-#pragma auto_inline(on)
+#define LOOKED(times, count) CHECK(g_looked == (times) && g_strings == 0 && At<long>(g_def[0], 4) == (count) && At<long>(g_base[0], 4) == 3 && At<long>(g_base[1], 4) == 3)
+#pragma comment(linker, "/alternatename:??0CCharString@@QAE@PBDJ@Z=@MakeString@16")
+#pragma comment(linker, "/alternatename:??1CCharString@@QAE@XZ=@FreeString@4")
+#pragma comment(linker, "/alternatename:?GetPDefFromGlobalIndex@CDefinitionManager@@IAE?AV?$CDefPointer@VCDefClassBase@@@@J@Z=@GetDefinition@16")
 
-class CThing { public:
-    unsigned char _pad00[0x70];
-    CDefClassBase* PhysicsTC;                    // +0x70 (the def-class base queried for the sub def)
-    long GetShotAccuracyPercentage();            // 0x00663B10 (CThingCreatureBase)
-};
-CThing* __fastcall CreateShot(long shotDef, CThing* owner, CThing* parent, CThing* target, float accuracy, float a, float b,
-                              CDefPointerMelee* meleeDef, C3DVector* offset, CRightHandedSet* hands);   // 0x007C0AD0
+static char g_self[0x120], g_creature[0xC0], g_target[0xC0];
+extern "C" void* __fastcall GetItem(void** pointer) { CHECK((char*)pointer == g_self + 8 || (char*)pointer == g_self + 0xA8); return pointer[1]; }
+extern "C" long __fastcall GetAccuracy(const void* creature) { CHECK(creature == g_creature); return 37; }
+#pragma comment(linker, "/alternatename:?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ=@GetItem@4")
+#pragma comment(linker, "/alternatename:?GetShotAccuracyPercentage@CThingCreatureBase@@QBEJXZ=@GetAccuracy@4")
 
-struct CBaseIntelligentPointer {
-    void*   __vftable;
-    CThing* m_pItem;                             // +0x04
-    CThing* GetPItem() const;                    // 0x00A01B50
-    operator CThing*() const { return GetPItem(); }
-};
-
-class CCombatActionBase {
-public:
-    virtual void v00();
-    unsigned char           _pad04[4];
-    CBaseIntelligentPointer PCreature;           // +0x08
-    unsigned char           _pad10[0xa8 - 0x10];
-    CBaseIntelligentPointer PTarget;             // +0xa8
-    unsigned char           _padb0[0x114 - 0xb0];
-};
-
-class CCreatureAction_DragonFlight : public CCombatActionBase {
-public:
-    bool  FaceTarget;                            // +0x114 (PDB +0x12c)
-    float TurnRate;                              // +0x118 (PDB +0x130)
-    virtual void PerformAction();
-};
-
-void CCreatureAction_DragonFlight::PerformAction()
-{
-    if (PTarget.GetPItem()) {
-        CDefPointerAbility ability;
-        CDefClassBase* defClass = PCreature.GetPItem()->PhysicsTC;
-        if (defClass->GetSubDef(&ability)) {
-            long shotDef = ability->ShotDefIndex;
-            long accuracy = PCreature.GetPItem()->GetShotAccuracyPercentage();
-            CDefPointerMelee melee;
-            CreateShot(shotDef, PCreature, 0, PTarget.GetPItem(), (float)accuracy, 1.0f, 1.0f, &melee, 0, 0);
-        }
-    }
-}
-
-// ---- harness ----
-static int g_destroyed = 0, g_shots = 0, g_subDefCalls = 0;
-static void* g_destroyedLast = 0;
-void CDefVirtual::v00() { }
-void CDefVirtual::Destroy() { ++g_destroyed; g_destroyedLast = this; }
-void CCombatActionBase::v00() { }
-static CAbilityDef g_ability;
-static CMeleeCombatAbilityDef g_melee;
-static bool g_haveAbility = true;
-void* FindSubDef_CDefClassBase_GetSubDef(const CDefClassBase*) { ++g_subDefCalls; if (!g_haveAbility) return 0; ++g_ability.m_count; return &g_ability; }
-CThing* CBaseIntelligentPointer::GetPItem() const { return m_pItem; }
-long CThing::GetShotAccuracyPercentage() { return 75; }
-static long g_shotDef; static CThing *g_owner, *g_parent, *g_target; static float g_acc, g_a, g_b;
-static void *g_offset, *g_hands;
-CThing* __fastcall CreateShot(long shotDef, CThing* owner, CThing* parent, CThing* target, float accuracy, float a, float b,
-                              CDefPointerMelee* meleeDef, C3DVector* offset, CRightHandedSet* hands)
-{
-    ++g_shots; g_shotDef = shotDef; g_owner = owner; g_parent = parent; g_target = target; g_acc = accuracy; g_a = a; g_b = b;
-    g_offset = offset; g_hands = hands;
-    if (meleeDef->m_p == 0) { ++g_melee.m_count; meleeDef->m_p = &g_melee; }
-    return 0;
-}
+extern "C" void __fastcall Function(void* self);
+#pragma comment(linker, "/alternatename:@Function@4=?PerformAction@CCreatureAction_DragonFlight@@UAEXXZ")
+extern "C" void* __fastcall Shoot(long shot, void* shooter, void* origin, void* target, float accuracy, float a, float b, void** ability, void* offset, void* hands) { CHECK(shot == 0x777 && shooter == g_creature && origin == 0 && target == g_target && accuracy == 37.0f && a == 1.0f && b == 1.0f && *ability == 0 && offset == 0 && hands == 0); Log("shoot"); return 0; }
+#pragma comment(linker, "/alternatename:?CreateShot@NThingShot@@YIPAVCThing@@JPAV2@0PBV2@MMMABV?$CDefPointer@$$CBVCMeleeCombatAbilityDef@@@@PBVC3DVector@@PBVCRightHandedSet@@@Z=@Shoot@40")
 int main()
 {
-    CDefClassBase defClass;
-    CThing owner, target;
-    owner.PhysicsTC = &defClass;
-    g_ability.ShotDefIndex = 0x1234;
-    g_ability.m_count = 1; g_melee.m_count = 0;
-    CCreatureAction_DragonFlight a;
-    a.PCreature.m_pItem = &owner;
-    a.PTarget.m_pItem = 0;
-    a.PerformAction();                                 // no target: nothing
-    CHECK(g_subDefCalls == 0 && g_shots == 0);
-    a.PTarget.m_pItem = &target;
-    a.PerformAction();
-    CHECK(g_subDefCalls == 1 && g_shots == 1);
-    CHECK(g_shotDef == 0x1234 && g_owner == &owner && g_parent == 0 && g_target == &target);
-    CHECK(g_acc == 75.0f && g_a == 1.0f && g_b == 1.0f && g_offset == 0 && g_hands == 0);
-    CHECK(g_ability.m_count == 1);                     // ability released back to the def system's reference
-    CHECK(g_melee.m_count == 0 && g_destroyed == 1 && g_destroyedLast == (CDefVirtual*)&g_melee);   // temporary melee def destroyed
-    g_haveAbility = false;
-    a.PerformAction();                                 // no ability: no shot
-    CHECK(g_subDefCalls == 2 && g_shots == 1);
-    g_haveAbility = true; g_ability.m_count = 0;       // the holder owns the last reference
-    a.PerformAction();
-    CHECK(g_shots == 2 && g_ability.m_count == 0 && g_destroyed == 3);
-    if (fails == 0) printf("008f3020_TEST PASS\n");
-    return fails;
+    for (int k = 0; k < 8; ++k) {
+        bool target = (k & 1) != 0, has = (k & 2) != 0; int count = k >> 2; SetLookup(has, count); At<long>(g_def[0], 0xA0) = 0x777; At<void*>(g_self, 0xC) = g_creature; At<void*>(g_self, 0xAC) = target ? g_target : 0; At<void*>(g_creature, 0x70) = g_base[0];
+        Function(g_self); EXPECT(!target || !has ? "" : count ? "shoot " : "shoot def-gone "); LOOKED(target, count);
+    }
+    printf(g_fails ? "008f3020_TEST FAIL\n" : "008f3020_TEST PASS\n");
+    return g_fails ? 1 : 0;
 }
