@@ -1,43 +1,43 @@
-// behaviour test for 0x007893ae std::vector<std::pair<CIntelligentPointer<CThing>, long> >::_M_insert_overflow: the new capacity is size + max(size, fill_len); the head
-// [start, pos) is copied, fill_len copies of x follow, then the tail [pos, finish) unless atend; the old block is released
-#include <cstdio>
-#include <cstdlib>
-struct ElemC { int Words[3]; };                     // test-only element of the retail size 0xC
-struct VecC {
-    ElemC* Start;
-    ElemC* Finish;
-    ElemC* EndOfStorage;
-};
-static int gFrees = 0;
-static void InsertOverflow(VecC& v, ElemC* pos, const ElemC& x, unsigned int fillLen, bool atEnd)
+// Behaviour test for 0x007893AE: std::vector<std::pair<CIntelligentPointer<CThing>, long>>::_M_insert_overflow: the growth insert
+// linked with the row's own object: the new size, the order of old and new elements, what is given back and the three pointers.
+#include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
+static int g_fails;
+#define CHECK(c) do { if (!(c)) { ++g_fails; printf("line %d: %s\n", __LINE__, #c); } } while (0)
+struct SElement { long Field[3]; };
+extern "C" SElement* __fastcall CopyElement(SElement* self, int, const SElement* from) { *self = *from; return self; }                            // the pair's copy constructor
+#pragma comment(linker, "/alternatename:??0?$pair@V?$CIntelligentPointer@VCThing@@@@J@std@@QAE@ABU01@@Z=@CopyElement@12")
+
+struct SVector { SElement* Start; SElement* Finish; SElement* EndOfStorage; };
+static SVector* g_self; static int g_clears; static SElement* g_cleared;
+extern "C" void __fastcall Clear(SVector* self) { ++g_clears; CHECK(self == g_self); g_cleared = self->Start; }
+#pragma comment(linker, "/alternatename:?_M_clear@?$vector@U?$pair@V?$CIntelligentPointer@VCThing@@@@J@std@@V?$allocator@U?$pair@V?$CIntelligentPointer@VCThing@@@@J@std@@@2@@std@@IAEXXZ=@Clear@4")
+extern "C" SElement* __fastcall Allocate(void* self, int, unsigned int count, const void* hint) { CHECK(self == &g_self->EndOfStorage && hint == 0); return (SElement*)malloc((count + 1) * sizeof(SElement)); }
+#pragma comment(linker, "/alternatename:?allocate@?$allocator@U?$pair@V?$CIntelligentPointer@VCThing@@@@J@std@@@std@@QAEPAU?$pair@V?$CIntelligentPointer@VCThing@@@@J@2@IPBX@Z=@Allocate@16")
+static void Before() { g_clears = 0; }
+static void After(SElement* old) { CHECK(g_clears == 1 && g_cleared == old); }
+extern "C" void __fastcall Function(SVector* self, int, SElement* position, const SElement* value, const void* tag, unsigned int fill, unsigned long atEnd);
+#pragma comment(linker, "/alternatename:@Function@28=?_M_insert_overflow@?$vector@U?$pair@V?$CIntelligentPointer@VCThing@@@@J@std@@V?$allocator@U?$pair@V?$CIntelligentPointer@VCThing@@@@J@std@@@2@@std@@IAEXPAU?$pair@V?$CIntelligentPointer@VCThing@@@@J@2@ABU32@ABU__false_type@2@I_N@Z")
+static SElement Make(int i) { SElement e; for (int k = 0; k < 3; ++k) e.Field[k] = 100 * i + k + 1; return e; }
+static bool Same(const SElement& a, const SElement& b) { return !memcmp(&a, &b, sizeof(SElement)); }
+static void Grow(int count, int at, unsigned int fill, bool atEnd)
 {
-    unsigned int oldSize = (unsigned int)(v.Finish - v.Start);
-    unsigned int len = oldSize + (oldSize < fillLen ? fillLen : oldSize);
-    ElemC* newStart = len != 0 ? (ElemC*)std::malloc(len * sizeof(ElemC)) : 0;
-    ElemC* newFinish = newStart;
-    for (ElemC* p = v.Start; p != pos; ++p) *newFinish++ = *p;
-    for (unsigned int k = 0; k < fillLen; ++k) *newFinish++ = x;
-    if (!atEnd)
-        for (ElemC* p = pos; p != v.Finish; ++p) *newFinish++ = *p;
-    if (v.Start) { std::free(v.Start); ++gFrees; }
-    v.Start = newStart; v.Finish = newFinish; v.EndOfStorage = newStart + len;
+    static SElement old[8]; int i; for (i = 0; i < 8; ++i) old[i] = Make(i);
+    SVector v = { count ? old : 0, count ? old + count : 0, count ? old + count : 0 }; SElement value = Make(50);
+    g_self = &v; Before();
+    Function(&v, 0, v.Start + at, &value, 0, fill, atEnd ? 0xFFFFFF01 : 0xFFFFFF00);                                      // only the low byte is a bool
+    After(count ? old : 0);
+    int length = count + (count > (int)fill ? count : (int)fill), size = at + (int)fill + (atEnd ? 0 : count - at);
+    CHECK(v.Start != old && v.Finish == v.Start + size && v.EndOfStorage == v.Start + length);
+    for (i = 0; i < size && v.Finish == v.Start + size; ++i) CHECK(Same(v.Start[i], i < at ? Make(i) : i < at + (int)fill ? value : Make(i - (int)fill)));
+    for (i = 0; i < 8; ++i) CHECK(Same(old[i], Make(i)));
 }
 int main()
 {
-    int fails = 0;
-    if ((unsigned int)sizeof(ElemC) != 0xCu) fails |= 1;
-    VecC v = { 0, 0, 0 };
-    v.Start = (ElemC*)std::malloc(3 * sizeof(ElemC));
-    for (int k = 0; k < 3; ++k) for (int i = 0; i < 3; ++i) v.Start[k].Words[i] = k * 10 + i;
-    v.Finish = v.EndOfStorage = v.Start + 3;
-    ElemC x; for (int i = 0; i < 3; ++i) x.Words[i] = 99;
-    InsertOverflow(v, v.Start + 1, x, 1, false);
-    if (v.Finish - v.Start != 4 || v.EndOfStorage - v.Start != 6 || gFrees != 1) fails |= 2;
-    if (v.Start[0].Words[0] != 0 || v.Start[1].Words[0] != 99 || v.Start[2].Words[0] != 10 || v.Start[3].Words[3 - 1] != 20 + 3 - 1) fails |= 4;
-    InsertOverflow(v, v.Finish, x, 9, true);
-    if (v.Finish - v.Start != 13 || v.EndOfStorage - v.Start != 13 || v.Start[12].Words[0] != 99 || gFrees != 2) fails |= 8;
-    std::free(v.Start);
-    if (fails) { std::printf("007893ae_TEST FAIL %d\n", fails); return 1; }
-    std::printf("007893ae_TEST PASS\n");
-    return 0;
+    Grow(0, 0, 1, true); Grow(3, 3, 1, true); Grow(3, 1, 1, false); Grow(3, 0, 1, false); Grow(1, 1, 1, false);          // push_back and the insert of one
+    Grow(2, 1, 5, false); Grow(4, 2, 3, false); Grow(3, 3, 3, true); Grow(0, 0, 4, false); Grow(3, 1, 0, false);          // several: more, fewer and as many as there are; none
+    Grow(4, 2, 1, true);                                                       // told that it is the end: what is behind the place is left out
+    printf(g_fails ? "007893ae_TEST FAIL\n" : "007893ae_TEST PASS\n");
+    return g_fails ? 1 : 0;
 }

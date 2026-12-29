@@ -1,0 +1,7 @@
+??$_Destroy@VCContextSensitiveItem@CTCInventory@@@std@@YAXPAVCContextSensitiveItem@CTCInventory@@@Z
+??$__copy_ptrs@PAVCContextSensitiveItem@CTCInventory@@PAV12@@std@@YAPAVCContextSensitiveItem@CTCInventory@@PAV12@00ABU__false_type@0@@Z
+??0__false_type@std@@QAE@XZ
+??0bidirectional_iterator_tag@std@@QAE@XZ
+??0forward_iterator_tag@std@@QAE@XZ
+??0random_access_iterator_tag@std@@QAE@XZ
+?end@?$vector@VCContextSensitiveItem@CTCInventory@@V?$allocator@VCContextSensitiveItem@CTCInventory@@@std@@@std@@QAEPAVCContextSensitiveItem@CTCInventory@@XZ

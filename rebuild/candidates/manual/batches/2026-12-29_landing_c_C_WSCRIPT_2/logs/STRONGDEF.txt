@@ -1,0 +1,1 @@
+HEAD	005f6bd6 (pickany) v 0x005EDF08 (strong): ?IsAbilityAvailable@CTCInventoryAbilities@@QBE_NW4EHeroAbility@@@Z

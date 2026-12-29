@@ -63,3 +63,7 @@ bool CTCInventoryBase::AddItemToInventory(long itemDefIndex, long count, bool ad
     return false;
 }
 }
+
+#ifdef _MSC_VER
+#pragma optimize("", on)   // mode at the end of the file = mode of the template copies: speed
+#endif

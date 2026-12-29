@@ -46,3 +46,7 @@ bool (CThing::*EmitPeekTC())(const CTCSkeletalMorph**) const
     return &CThing::PeekTC<const CTCSkeletalMorph>;
 }
 }
+
+#ifdef _MSC_VER
+#pragma optimize("", on)   // mode at the end of the file = mode of the template copies: speed
+#endif

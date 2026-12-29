@@ -1,48 +1,50 @@
-// Behaviour test for 0x00CBF6DC GiveGameInfo(info): start a movie sequence, pause non-scripted entities for the scope, and
-// for each string ask a hero yes/no question with the TEXT_GUI_SKIP answer, waiting frame by frame until it is answered or
-// the script runner stops; the pause is lifted on exit.
-#include <cstdio>
-#include <cstring>
-
-struct Script {
-    int movies, frames, questions, unpaused, answerAfter, waited; const char* lastQ; const char* lastA1; bool stop;
-    void StartMovieSequence() { ++movies; }
-    void NewScriptFrame() { ++frames; }
-    void GiveHeroYesNoQuestion(const char* q, const char* a1) { ++questions; lastQ = q; lastA1 = a1; waited = 0; }
-    int MsgIsQuestionAnsweredYesOrNo() { return waited++ < answerAfter ? -1 : 1; }
-    void PauseAllNonScriptedEntities(bool on) { if (!on) ++unpaused; }
-};
-struct Pause { Script* s; Pause(Script* p) : s(p) { } ~Pause() { s->PauseAllNonScriptedEntities(false); } };
-
-static void GiveGameInfo(Script* g, const char* const* info, unsigned int count)
+// Behaviour test for 0x00CBF6DC: GiveGameInfo(const std::vector<CCharString>&)
+// linked with the row's own object; the game script interface is a table of the test's own functions: one question for each text, frames until it is answered or the script stops.
+#include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
+static int g_fails;
+#define CHECK(c) do { if (!(c)) { ++g_fails; printf("line %d: %s\n", __LINE__, #c); } } while (0)
+static char g_log[2048]; static void Log(const char* what) { strcat(g_log, what); strcat(g_log, " "); }
+#define EXPECT(s) do { if (strcmp(g_log, s)) { ++g_fails; printf("line %d: ran      %s\n   expected %s\n", __LINE__, g_log, s); } g_log[0] = 0; } while (0)
+struct SGame { void** VTable; }; struct SProcess { char Head[5]; char Stopping; };
+extern "C" { SGame* g_game; SProcess* g_active; }
+#pragma comment(linker, "/alternatename:?pDSTGame@@3PAVCGameScriptInterfaceBase@@A=_g_game")
+#pragma comment(linker, "/alternatename:?PActiveProcess@CASuspendableProcess@@1PAV1@A=_g_active")
+static void* g_table[400]; static SGame g_interface = { g_table }; static SProcess g_process; static int g_strings; static void* g_movie; static const char* g_texts[4]; static int g_frames, g_question, g_wait, g_stopAt;
+extern "C" void* __fastcall MovieCtor(void* self) { g_movie = self; Log("movie"); return self; }
+extern "C" void __fastcall MovieDtor(void* self) { CHECK(self == g_movie && g_strings == 0); Log("movie-"); }
+extern "C" const char** __fastcall NameCtor(const char** self, int, const char* text, long length) { ++g_strings; CHECK(length == -1); *self = text; return self; }
+extern "C" void __fastcall NameDtor(const char** self) { --g_strings; CHECK(*self != 0); *self = 0; }
+#pragma comment(linker, "/alternatename:??0CScriptGameResourceObjectMovieBase@@QAE@XZ=@MovieCtor@4")
+#pragma comment(linker, "/alternatename:??1CScriptGameResourceObjectMovieBase@@UAE@XZ=@MovieDtor@4")
+#pragma comment(linker, "/alternatename:??0CCharString@@QAE@PBDJ@Z=@NameCtor@16")
+#pragma comment(linker, "/alternatename:??1CCharString@@QAE@XZ=@NameDtor@4")
+extern "C" void __fastcall Unexpected() { printf("unexpected virtual call\n"); exit(1); }
+extern "C" void __fastcall Frame(void* self) { CHECK(self == &g_interface && g_strings == 0); Log("frame"); if (++g_frames == g_stopAt) g_process.Stopping = 1; }
+extern "C" long __fastcall Answered(void* self) { CHECK(self == &g_interface && g_strings == 0); return g_wait-- > 0 ? -1 : g_question & 1; }                                                // below 0: not yet; 0 and 1 are answers
+extern "C" void __fastcall Question(void* self, int, const char* const* text, const char** a, const char** b, const char** c, unsigned long flag)
 {
-    g->StartMovieSequence();
-    Pause pause(g);
-    for (unsigned int i = 0; i < count; ++i) {
-        g->NewScriptFrame();
-        g->GiveHeroYesNoQuestion(info[i], "TEXT_GUI_SKIP");
-        while (g->MsgIsQuestionAnsweredYesOrNo() < 0) {
-            if (g->stop) break;
-            g->NewScriptFrame();
-        }
-    }
+    char line[64]; CHECK(self == &g_interface && text >= g_texts && text < g_texts + 4 && !strcmp(*a, "TEXT_GUI_SKIP") && !**b && !**c && a != b && b != c && (unsigned char)flag == 1 && g_strings == 3);
+    sprintf(line, "ask:%s", *text); Log(line); g_wait = 2 - g_question++;
 }
-
-static int fail() { std::printf("00cbf6dc_TEST FAIL\n"); return 1; }
-
+extern "C" void __fastcall StartMovie(void* self, int, const char** name, void* movie) { CHECK(self == &g_interface && !**name && movie == g_movie && g_strings == 1); Log("start"); }
+extern "C" void __fastcall Pause(void* self, int, unsigned long on) { CHECK(self == &g_interface && g_strings == 0); Log((unsigned char)on ? "pause" : "pause-"); }
+extern "C" void __fastcall Function(const void* info);
+#pragma comment(linker, "/alternatename:@Function@4=?GiveGameInfo@@YIXABV?$vector@VCCharString@@V?$allocator@VCCharString@@@std@@@std@@@Z")
+static void Run(int count, SProcess* active, int stopAt, const char* log)
+{
+    struct { const char** Start; const char** Finish; const char** EndOfStorage; } info = { g_texts, g_texts + count, g_texts + 4 };
+    g_active = active; g_process.Stopping = 0; g_stopAt = stopAt; g_frames = g_question = g_strings = 0; Function(&info); EXPECT(log); CHECK(g_strings == 0);
+}
 int main()
 {
-    const char* info[2] = { "TEXT_INFO_A", "TEXT_INFO_B" };
-    Script s; std::memset(&s, 0, sizeof(s)); s.answerAfter = 2;
-    GiveGameInfo(&s, info, 2);
-    if (s.movies != 1 || s.questions != 2 || s.unpaused != 1 || s.frames != 2 * (1 + 2)) return fail();
-    if (std::strcmp(s.lastQ, "TEXT_INFO_B") != 0 || std::strcmp(s.lastA1, "TEXT_GUI_SKIP") != 0) return fail();
-    std::memset(&s, 0, sizeof(s)); s.answerAfter = 5; s.stop = true;
-    GiveGameInfo(&s, info, 2);                                          // stopping runner: one frame per question
-    if (s.questions != 2 || s.frames != 2 || s.unpaused != 1) return fail();
-    std::memset(&s, 0, sizeof(s));
-    GiveGameInfo(&s, info, 0);
-    if (s.movies != 1 || s.questions != 0 || s.unpaused != 1) return fail();
-    std::printf("00cbf6dc_TEST PASS\n");
-    return 0;
+    for (int i = 0; i < 400; ++i) g_table[i] = (void*)Unexpected; g_table[7] = (void*)Frame; g_table[39] = (void*)Answered; g_table[114] = (void*)Question; g_table[370] = (void*)StartMovie; g_table[379] = (void*)Pause;
+    g_game = &g_interface; g_texts[0] = "one"; g_texts[1] = "two"; g_texts[2] = "three"; g_texts[3] = "behind";
+    Run(0, 0, 0, "movie start pause pause- movie- ");
+    Run(1, 0, 0, "movie start pause frame ask:one frame frame pause- movie- ");                                                                  // two frames until the answer
+    Run(3, &g_process, 0, "movie start pause frame ask:one frame frame frame ask:two frame frame ask:three pause- movie- ");
+    Run(2, &g_process, 2, "movie start pause frame ask:one frame frame ask:two pause- movie- ");                                                 // stopping: no more waiting, but the texts go on
+    printf(g_fails ? "00cbf6dc_TEST FAIL\n" : "00cbf6dc_TEST PASS\n");
+    return g_fails ? 1 : 0;
 }

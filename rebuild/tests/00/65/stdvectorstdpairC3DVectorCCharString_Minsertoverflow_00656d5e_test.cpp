@@ -1,13 +1,41 @@
-// behaviour test for 0x00656D5E vector<std::pair<C3DVector, CCharString>>::_M_insert_overflow (model: head, n copies, tail copy-constructed into a grown block)
-#include <cstdio>
-#include <vector>
+// Behaviour test for 0x00656D5E: std::vector<std::pair<C3DVector, CCharString>>::_M_insert_overflow: the growth insert
+// linked with the row's own object: the new size, the order of old and new elements, what is given back and the three pointers.
+#include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
+static int g_fails;
+#define CHECK(c) do { if (!(c)) { ++g_fails; printf("line %d: %s\n", __LINE__, #c); } } while (0)
+struct SElement { long Field[4]; };
+extern "C" SElement* __fastcall CopyElement(SElement* self, int, const SElement* from) { *self = *from; return self; }                            // the pair's copy constructor
+#pragma comment(linker, "/alternatename:??0?$pair@VC3DVector@@VCCharString@@@std@@QAE@ABU01@@Z=@CopyElement@12")
+
+struct SVector { SElement* Start; SElement* Finish; SElement* EndOfStorage; };
+static SVector* g_self; static int g_clears; static SElement* g_cleared;
+extern "C" void __fastcall Clear(SVector* self) { ++g_clears; CHECK(self == g_self); g_cleared = self->Start; }
+#pragma comment(linker, "/alternatename:?_M_clear@?$vector@U?$pair@VC3DVector@@VCCharString@@@std@@V?$allocator@U?$pair@VC3DVector@@VCCharString@@@std@@@2@@std@@IAEXXZ=@Clear@4")
+static void Before() { g_clears = 0; }
+static void After(SElement* old) { CHECK(g_clears == 1 && g_cleared == old); }
+extern "C" void __fastcall Function(SVector* self, int, SElement* position, const SElement* value, const void* tag, unsigned int fill, unsigned long atEnd);
+#pragma comment(linker, "/alternatename:@Function@28=?_M_insert_overflow@?$vector@U?$pair@VC3DVector@@VCCharString@@@std@@V?$allocator@U?$pair@VC3DVector@@VCCharString@@@std@@@2@@std@@IAEXPAU?$pair@VC3DVector@@VCCharString@@@2@ABU32@ABU__false_type@2@I_N@Z")
+static SElement Make(int i) { SElement e; for (int k = 0; k < 4; ++k) e.Field[k] = 100 * i + k + 1; return e; }
+static bool Same(const SElement& a, const SElement& b) { return !memcmp(&a, &b, sizeof(SElement)); }
+static void Grow(int count, int at, unsigned int fill, bool atEnd)
+{
+    static SElement old[8]; int i; for (i = 0; i < 8; ++i) old[i] = Make(i);
+    SVector v = { count ? old : 0, count ? old + count : 0, count ? old + count : 0 }; SElement value = Make(50);
+    g_self = &v; Before();
+    Function(&v, 0, v.Start + at, &value, 0, fill, atEnd ? 0xFFFFFF01 : 0xFFFFFF00);                                      // only the low byte is a bool
+    After(count ? old : 0);
+    int length = count + (count > (int)fill ? count : (int)fill), size = at + (int)fill + (atEnd ? 0 : count - at);
+    CHECK(v.Start != old && v.Finish == v.Start + size && v.EndOfStorage == v.Start + length);
+    for (i = 0; i < size && v.Finish == v.Start + size; ++i) CHECK(Same(v.Start[i], i < at ? Make(i) : i < at + (int)fill ? value : Make(i - (int)fill)));
+    for (i = 0; i < 8; ++i) CHECK(Same(old[i], Make(i)));
+}
 int main()
 {
-    std::vector<int> v; v.push_back(1); v.push_back(2);
-    std::vector<int> grown; grown.reserve(4);
-    grown.push_back(v[0]); grown.push_back(9); grown.push_back(9); grown.push_back(v[1]);
-    int ok = grown.size() == 4 && grown[1] == 9 && grown[3] == 2;
-    if (!ok) { std::printf("00656d5e_TEST FAIL\n"); return 1; }
-    std::printf("00656d5e_TEST PASS\n");
-    return 0;
+    Grow(0, 0, 1, true); Grow(3, 3, 1, true); Grow(3, 1, 1, false); Grow(3, 0, 1, false); Grow(1, 1, 1, false);          // push_back and the insert of one
+    Grow(2, 1, 5, false); Grow(4, 2, 3, false); Grow(3, 3, 3, true); Grow(0, 0, 4, false); Grow(3, 1, 0, false);          // several: more, fewer and as many as there are; none
+    Grow(4, 2, 1, true);                                                       // told that it is the end: what is behind the place is left out
+    printf(g_fails ? "00656d5e_TEST FAIL\n" : "00656d5e_TEST PASS\n");
+    return g_fails ? 1 : 0;
 }

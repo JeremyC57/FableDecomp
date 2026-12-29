@@ -6,8 +6,6 @@
 // PDBs); the catalog already names this instantiation. Was the placeholder `CRangeString_0066000a::Construct` (a wide-string range
 // shape); now an explicit instantiation of stlport/fable_algorithm.h's FABLE_RETAIL_STLP_FIND_IF_GUARD_BODY_PASS23 text (written for
 // this row). Descriptive-by-library.
-#pragma optimize("s", on)
-#pragma optimize("y", off)
 #define FABLE_RETAIL_CINTELLIGENTPOINTER
 #define FABLE_RETAIL_CINTELLIGENTPOINTER_COPY_OUTOFLINE
 #define FABLE_RETAIL_STLP_FIND_IF_INPUT
@@ -16,6 +14,7 @@
 #include "engine/CIntelligentPointer.h"
 #include "engine/HasGuardProperty.h"
 #include "stlport/fable_algorithm.h"
+#pragma optimize("s", on)   // after the includes: their inline functions are compiled in the mode of the place where they stand, for speed as in Fable.exe
 class CThingAICreature;
 namespace std { typedef list<CIntelligentPointer<CThingAICreature> >::iterator _GuardListIterator; }
 template std::_GuardListIterator FABLE_FASTCALL std::find_if(std::_GuardListIterator, std::_GuardListIterator, HasGuardProperty);

@@ -11,7 +11,6 @@
 // and ?push_back@?$list@JV?$allocator@J@std@@@std@@QAEXABJ@Z.
 // Shape: a frame-pointer size TU; the sprite index is a local whose address is passed on, and VC homes it in the dead `symbol` argument slot
 // (`mov [ebp+8],eax ; lea eax,[ebp+8]`); `jle` skips non-positive indices.
-#pragma optimize("y", off)
 #pragma optimize("s", on)
 #define FABLE_RETAIL_DEF_CLASS_BASE
 #define FABLE_RETAIL_CENGINEPERSISTENTPRIMITIVEBASE

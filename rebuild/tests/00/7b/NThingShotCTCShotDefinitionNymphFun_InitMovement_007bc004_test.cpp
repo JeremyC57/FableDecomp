@@ -1,106 +1,63 @@
-// Behaviour test for NThingShot::CTCShotDefinitionNymphFun::InitMovement (0x007BC004): links the REAL row object. The test defines every
-// callee the object imports (target lookup, alive test, positions, world map height, world seed, RandomiseShotDirection, normalise,
-// ApplyAcceleration, ConstantFPS) and hand-builds the shot / parent thing / physics memory at retail offsets (PTargetThing +0x20,
-// ParentThing +0x04, PShotDef +0x38 -> Speed +0x3C, AccuracyPercentage +0x40, physics +0x60 of the parent, Position +0x0C, vtable slots
-// 32 ResetRHSet / 38 EnableGravity). 12 live cases are checked against an independent double-precision reference, plus a dead target.
+// Behaviour test for 0x007BC004: NThingShot::CTCShotDefinitionNymphFun::InitMovement()
+// linked with the row's own object: aim, scatter, orientation, acceleration and gravity of the shot, against the same sums written out here.
 #include <stdio.h>
-#include <math.h>
+#include <stdlib.h>
 #include <string.h>
-static int failures;
-static void check(bool ok, const char* what, int c) { if (!ok) { ++failures; printf("FAIL case %d: %s\n", c, what); } }
-class C3DVector { public: float X, Y, Z; C3DVector() {} C3DVector& AccurateNormalise(); };
-C3DVector& C3DVector::AccurateNormalise() { double m = sqrt((double)X * X + (double)Y * Y + (double)Z * Z); if (m > 0.0) { X = (float)(X / m); Y = (float)(Y / m); Z = (float)(Z / m); } return *this; }
-class CBaseObject;
-class CThing { public: const C3DVector& GetPos() const; };
-class CBaseIntelligentPointer { public: CBaseObject* GetPItem() const; };
-class CWorldMap { public: float GetHeightZBelowPos(const C3DVector& pos) const; };
-class CWorld { public: unsigned long* GetWorldSeed() const; };
-class CTCBase { protected: CWorldMap& GetWorldMap(); CWorld& GetWorld() const; };
-class CTCPhysicsBase { public: void ApplyAcceleration(const C3DVector& a); };
-class CMainGameComponent { protected: static long ConstantFPS; friend int main(); };
-long CMainGameComponent::ConstantFPS = 30;
-template <class T> bool __fastcall IS_THING_ALIVE(const T& thing);
-namespace NThingShot { C3DVector __fastcall RandomiseShotDirection(const C3DVector& direction, long accuracy, unsigned long* seed);
-class CTCShotDefinitionNymphFun { public: virtual void InitMovement(); }; }
-
-// fixtures
-static unsigned char shot_mem[0xa8], parent_mem[0x100], target_mem[0x100], phys_mem[0x40], def_mem[0x40];
-static void* phys_vtbl[40];
-static C3DVector target_pos; static bool target_alive; static unsigned long world_seed;
-static CWorldMap the_map; static CWorld the_world;
-static int n_alive, n_getpos, n_height, n_rand, n_norm, n_reset, n_accel, n_grav, order;
-static C3DVector height_arg, rand_arg, rh_up, rh_fwd, accel; static long rand_acc; static unsigned long* rand_seed; static bool grav_arg;
-static int reset_at, accel_at, grav_at;
-
-CBaseObject* CBaseIntelligentPointer::GetPItem() const { check((const unsigned char*)this == shot_mem + 0x20, "GetPItem this = PTargetThing (+0x20)", -1); return *(CBaseObject* const*)((const char*)this + 4); }
-template <> bool __fastcall IS_THING_ALIVE<const CThing*>(const CThing* const& thing) { ++n_alive; return thing != 0 && target_alive; }
-const C3DVector& CThing::GetPos() const { ++n_getpos; check((const unsigned char*)this == target_mem, "GetPos on the target", -1); return target_pos; }
-CWorldMap& CTCBase::GetWorldMap() { check((unsigned char*)this == shot_mem, "GetWorldMap this", -1); return the_map; }
-CWorld& CTCBase::GetWorld() const { check((const unsigned char*)this == shot_mem, "GetWorld this", -1); return the_world; }
-float CWorldMap::GetHeightZBelowPos(const C3DVector& pos) const { ++n_height; height_arg = pos; return pos.Z * 0.5f - 1.25f + pos.X * 0.125f; }
-unsigned long* CWorld::GetWorldSeed() const { return &world_seed; }
-C3DVector __fastcall NThingShot::RandomiseShotDirection(const C3DVector& d, long accuracy, unsigned long* seed)
+#include <math.h>
+static int g_fails;
+#define CHECK(c) do { if (!(c)) { ++g_fails; printf("line %d: %s\n", __LINE__, #c); } } while (0)
+static char g_log[2048]; static void Log(const char* what) { strcat(g_log, what); strcat(g_log, " "); }
+#define EXPECT(s) do { if (strcmp(g_log, s)) { ++g_fails; printf("line %d: ran      %s\n   expected %s\n", __LINE__, g_log, s); } g_log[0] = 0; } while (0)
+struct V3 { float X, Y, Z; };
+struct SPhysics { void** VTable; char Pad[8]; V3 Position; }; struct SThing { char Head[0x60]; SPhysics* Physics; }; struct SDef { char Head[0x3C]; float Speed; };
+struct SShot { void* VTable; SThing* Parent; char Pad1[0x18]; char Target[0x18]; SDef* Def; char Pad2[4]; float Accuracy; };                     // target +0x20, def +0x38, accuracy +0x40
+static SShot g_shot; static SThing g_parent; static SPhysics g_physics; static SDef g_def; static void* g_table[50]; static bool g_alive; static char g_thing, g_map, g_world; static unsigned long g_seed; static V3 g_pos, g_scatter, g_up, g_line; static float g_height; static long g_accuracy; static int g_normalised;
+extern "C" { long g_fps; }
+#pragma comment(linker, "/alternatename:?ConstantFPS@CMainGameComponent@@1JA=_g_fps")
+static bool Near(float a, float b) { return fabs(a - b) <= 1e-5 * (1 + fabs(b)); }
+static bool Is(const V3& v, float x, float y, float z) { return Near(v.X, x) && Near(v.Y, y) && Near(v.Z, z); }
+static void Unit(V3& v) { float l = (float)sqrt(v.X * v.X + v.Y * v.Y + v.Z * v.Z); v.X /= l; v.Y /= l; v.Z /= l; }
+extern "C" void* __fastcall GetItem(void* self) { CHECK(self == g_shot.Target); return &g_thing; }
+class CThing; template <class T> bool __fastcall IS_THING_ALIVE(const T& thing);
+template <> bool __fastcall IS_THING_ALIVE<const CThing*>(const CThing* const& thing) { CHECK((const void*)thing == &g_thing); Log("alive?"); return g_alive; }
+extern "C" const V3* __fastcall GetPos(void* self) { CHECK(self == &g_thing); return &g_pos; }
+extern "C" void* __fastcall GetMap(void* self) { CHECK(self == &g_shot); return &g_map; }
+extern "C" float __fastcall HeightBelow(void* self, int, const V3* p) { CHECK(self == &g_map && Is(*p, g_pos.X, g_pos.Y, g_pos.Z + 0.5f)); Log("height"); return g_height; }
+extern "C" void* __fastcall GetWorld(void* self) { CHECK(self == &g_shot); return &g_world; }
+extern "C" unsigned long* __fastcall GetSeed(void* self) { CHECK(self == &g_world); return &g_seed; }
+extern "C" V3* __fastcall Randomise(V3* result, const V3* direction, long accuracy, unsigned long* seed) { CHECK(Is(*direction, g_pos.X - g_physics.Position.X, g_pos.Y - g_physics.Position.Y, g_height - g_physics.Position.Z) && accuracy == g_accuracy && seed == &g_seed); Log("scatter"); *result = g_scatter; return result; }
+extern "C" V3* __fastcall Normalise(V3* self)
 {
-    ++n_rand; rand_arg = d; rand_acc = accuracy; rand_seed = seed; ++*seed;
-    C3DVector r; r.X = d.X + accuracy * 0.01f; r.Y = d.Y - (float)(*seed % 7) * 0.25f; r.Z = d.Z * 0.5f + 1.0f; return r;
+    if (g_normalised++ == 0) { CHECK(Is(*self, g_scatter.X, g_scatter.Y, g_scatter.Z)); Unit(*self); g_line = *self; }                             // the line to the target first
+    else { CHECK(Is(*self, -g_line.X * g_line.Z, -g_line.Y * g_line.Z, g_line.X * g_line.X + g_line.Y * g_line.Y)); Unit(*self); g_up = *self; }  // then up = (line x Z) x line
+    return self;
 }
-void CTCPhysicsBase::ApplyAcceleration(const C3DVector& a) { ++n_accel; accel_at = ++order; accel = a; check((unsigned char*)this == phys_mem, "ApplyAcceleration this", -1); }
-struct FxPhys {
-    void ResetRHSet(const float* set) { ++n_reset; reset_at = ++order; check((unsigned char*)this == phys_mem, "ResetRHSet this", -1);
-        rh_up.X = set[0]; rh_up.Y = set[1]; rh_up.Z = set[2]; rh_fwd.X = set[3]; rh_fwd.Y = set[4]; rh_fwd.Z = set[5]; }
-    void EnableGravity(bool on) { ++n_grav; grav_at = ++order; grav_arg = on; check((unsigned char*)this == phys_mem, "EnableGravity this", -1); }
-    void Bad() { check(false, "unexpected virtual", -1); }
-};
-template <class F> static void* code_of(F f) { void* p; memcpy(&p, &f, sizeof p); return p; }
-static void put_f(unsigned char* m, int off, float v) { memcpy(m + off, &v, 4); }
-static void put_p(unsigned char* m, int off, const void* p) { memcpy(m + off, &p, 4); }
-static bool near(double a, double b) { return fabs(a - b) <= 1e-4 * (1.0 + fabs(b)); }
-
+extern "C" void __fastcall Accelerate(void* self, int, const V3* a) { float s = g_def.Speed / g_fps; CHECK(self == &g_physics && Is(*a, g_line.X * s, g_line.Y * s, g_line.Z * s)); Log("accelerate"); }
+extern "C" void __fastcall Unexpected() { printf("unexpected virtual call\n"); exit(1); }
+extern "C" void __fastcall ResetSet(void* self, int, const V3* set) { CHECK(self == &g_physics && Is(set[0], g_up.X, g_up.Y, g_up.Z) && Is(set[1], g_line.X, g_line.Y, g_line.Z)); Log("set"); }
+extern "C" void __fastcall EnableGravity(void* self, int, unsigned long on) { CHECK(self == &g_physics && (unsigned char)on == 0); Log("gravity"); }
+#pragma comment(linker, "/alternatename:?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ=@GetItem@4")
+#pragma comment(linker, "/alternatename:?GetPos@CThing@@QBEABVC3DVector@@XZ=@GetPos@4")
+#pragma comment(linker, "/alternatename:?GetWorldMap@CTCBase@@IAEAAVCWorldMap@@XZ=@GetMap@4")
+#pragma comment(linker, "/alternatename:?GetHeightZBelowPos@CWorldMap@@QBEMABVC3DVector@@@Z=@HeightBelow@12")
+#pragma comment(linker, "/alternatename:?GetWorld@CTCBase@@IBEAAVCWorld@@XZ=@GetWorld@4")
+#pragma comment(linker, "/alternatename:?GetWorldSeed@CWorld@@QBEPAKXZ=@GetSeed@4")
+#pragma comment(linker, "/alternatename:?RandomiseShotDirection@NThingShot@@YI?AVC3DVector@@ABV2@JPAK@Z=@Randomise@16")
+#pragma comment(linker, "/alternatename:?AccurateNormalise@C3DVector@@QAEAAV1@XZ=@Normalise@4")
+#pragma comment(linker, "/alternatename:?ApplyAcceleration@CTCPhysicsBase@@QAEXABVC3DVector@@@Z=@Accelerate@12")
+extern "C" void __fastcall Function(SShot* self);
+#pragma comment(linker, "/alternatename:@Function@4=?InitMovement@CTCShotDefinitionNymphFun@NThingShot@@UAEXXZ")
+static void Run(const char* log) { g_normalised = 0; Function(&g_shot); EXPECT(log); CHECK(g_normalised == (g_alive ? 2 : 0)); }
 int main()
 {
-    for (int i = 0; i < 40; ++i) phys_vtbl[i] = code_of(&FxPhys::Bad);
-    phys_vtbl[32] = code_of(&FxPhys::ResetRHSet); phys_vtbl[38] = code_of(&FxPhys::EnableGravity);
-    static const float cases[12][11] = {
-        // physics pos xyz, target pos xyz, accuracy, speed, fps, seed, alive
-        {0, 0, 0, 10, 0, 0, 0, 30, 30, 1, 1}, {0, 0, 0, 0, 10, 0, 50, 60, 30, 2, 1}, {1, 2, 3, 4, 6, 3, 99.9f, 15, 25, 3, 1},
-        {-5, 4, 1, 7, -8, 2, 25, 45, 30, 4, 1}, {0, 0, 0, 3, 4, 12, 10, 30, 60, 5, 1}, {2, 2, 2, -2, -2, 0, 0, 90, 30, 6, 1},
-        {100, 50, 0, 90, 70, 5, 75.5f, 12, 30, 7, 1}, {0, 0, 5, 1, 1, 0, 33, 33, 20, 8, 1}, {3, -3, 0, -3, 3, 0, 60, 75, 30, 9, 1},
-        {0, 0, 0, 0.5f, 0.25f, 0, 5, 18, 30, 10, 1}, {-1, -1, -1, 1, 1, 1, 80, 45, 50, 11, 1}, {10, 0, 0, 10, 20, 3, 15, 22.5f, 30, 12, 0} };
-    for (int c = 0; c < 12; ++c) {
-        const float* k = cases[c];
-        memset(shot_mem, 0, sizeof shot_mem); memset(parent_mem, 0, sizeof parent_mem); memset(phys_mem, 0, sizeof phys_mem); memset(def_mem, 0, sizeof def_mem);
-        put_p(shot_mem, 0x04, parent_mem); put_p(shot_mem, 0x24, target_mem); put_p(shot_mem, 0x38, def_mem); put_f(shot_mem, 0x40, k[6]);
-        put_f(def_mem, 0x3c, k[7]); put_p(parent_mem, 0x60, phys_mem); put_p(phys_mem, 0, phys_vtbl);
-        put_f(phys_mem, 0x0c, k[0]); put_f(phys_mem, 0x10, k[1]); put_f(phys_mem, 0x14, k[2]);
-        target_pos.X = k[3]; target_pos.Y = k[4]; target_pos.Z = k[5]; target_alive = k[10] != 0;
-        CMainGameComponent::ConstantFPS = (long)k[8]; world_seed = (unsigned long)k[9];
-        n_alive = n_getpos = n_height = n_rand = n_norm = n_reset = n_accel = n_grav = order = 0;
-        ((NThingShot::CTCShotDefinitionNymphFun*)shot_mem)->NThingShot::CTCShotDefinitionNymphFun::InitMovement();
-        check(n_alive == 1, "one alive test", c);
-        if (!target_alive) {
-            check(n_getpos == 0 && n_height == 0 && n_rand == 0 && n_reset == 0 && n_accel == 0 && n_grav == 0 && world_seed == (unsigned long)k[9], "dead target: nothing", c);
-            continue;
-        }
-        // reference
-        double fx = k[3], fy = k[4], fz = (double)(float)(k[5] + 0.5f);
-        check(n_height == 1 && near(height_arg.X, fx) && near(height_arg.Y, fy) && near(height_arg.Z, fz), "height query at target + 0.5", c);
-        fz = fz * 0.5 - 1.25 + fx * 0.125;
-        double lx = fx - k[0], ly = fy - k[1], lz = fz - k[2];
-        long acc = (long)k[6]; unsigned long seed = (unsigned long)k[9] + 1;
-        check(n_rand == 1 && rand_acc == acc && rand_seed == &world_seed && near(rand_arg.X, lx) && near(rand_arg.Y, ly) && near(rand_arg.Z, lz), "randomise args", c);
-        check(world_seed == seed, "seed advanced", c);
-        double dx = lx + acc * 0.01, dy = ly - (double)(seed % 7) * 0.25, dz = lz * 0.5 + 1.0;
-        double m = sqrt(dx * dx + dy * dy + dz * dz); dx /= m; dy /= m; dz /= m;
-        double ux = dy, uy = -dx, uz = 0.0;
-        double cx = uy * dz - uz * dy, cy = uz * dx - ux * dz, cz = ux * dy - uy * dx;
-        double cm = sqrt(cx * cx + cy * cy + cz * cz); if (cm > 0) { cx /= cm; cy /= cm; cz /= cm; }
-        check(n_reset == 1 && n_accel == 1 && n_grav == 1 && reset_at == 1 && accel_at == 2 && grav_at == 3 && !grav_arg, "call order / gravity off", c);
-        check(near(rh_fwd.X, dx) && near(rh_fwd.Y, dy) && near(rh_fwd.Z, dz), "RH forward", c);
-        check(near(rh_up.X, cx) && near(rh_up.Y, cy) && near(rh_up.Z, cz), "RH up", c);
-        double s = (double)k[7] / (double)(long)k[8];
-        check(near(accel.X, dx * s) && near(accel.Y, dy * s) && near(accel.Z, dz * s), "acceleration = forward * speed / fps", c);
+    for (int i = 0; i < 50; ++i) g_table[i] = (void*)Unexpected; g_table[32] = (void*)ResetSet; g_table[38] = (void*)EnableGravity;
+    g_shot.Parent = &g_parent; g_parent.Physics = &g_physics; g_physics.VTable = g_table; g_shot.Def = &g_def;
+    static const float d[3][12] = { { 10, 20, 30, 27, 1, 2, 3, 3, 4, 12, 90, 80.75f }, { -5, 7, 100, 0, 6, -2, 50, -1, 2, -2, 12.5f, 100 }, { 0.25f, 0, -8, -9, 3, 3, 3, 5, 0, 0, 300, 0.99f } };
+    for (int k = 0; k < 3; ++k) {
+        const float* f = d[k]; g_pos.X = f[0]; g_pos.Y = f[1]; g_pos.Z = f[2]; g_height = f[3]; g_physics.Position.X = f[4]; g_physics.Position.Y = f[5]; g_physics.Position.Z = f[6];
+        g_scatter.X = f[7]; g_scatter.Y = f[8]; g_scatter.Z = f[9]; g_def.Speed = f[10]; g_shot.Accuracy = f[11]; g_accuracy = (long)f[11]; g_fps = 30 - 7 * k;
+        g_alive = true; Run("alive? height scatter set accelerate gravity "); g_alive = false; Run("alive? ");
     }
-    if (failures) { printf("%d failures\n", failures); return 1; }
-    puts("007bc004_TEST PASS");
-    return 0;
+    printf(g_fails ? "007bc004_TEST FAIL\n" : "007bc004_TEST PASS\n");
+    return g_fails ? 1 : 0;
 }

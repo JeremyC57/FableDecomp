@@ -4,7 +4,7 @@
 // Retail: Fable.exe @ 0x005958F5, 182 bytes, `ret 18h`; Ego_r.pdb same symbol.
 // Body: Signatures.clear() (map<CWideString,bool> clear 0x00485AEF); CManager::GetInstance() (0x0041E5F2)
 // ->SetMeshBank(meshes) (0x0041D198, by-value CCountedPointer built in the argument area by the copy ctor 0x00428905);
-// GetInstance()->PInputManager (+0x20) = input; GetInstance()->SetDefinitionManager(definitions) (0x0041CD89, stores +0x64);
+// GetInstance()->SetInputManager(input) (inline, +0x20); GetInstance()->SetDefinitionManager(definitions) (0x0041CD89, stores +0x64);
 // PScreenToActivate = PScreenToDeactivate = 0; CTBaseSingleton<CUserProfileManager>::Get() (0x0040D2A0)->SetDefaultValuesForNewProfile()
 // (0x00409B70); vector<CWideString> names; GetProfileNames(names) (0x005955AB); for each name Get().DeleteTempSavesForProfile
 // (name) (0x00406770, an empty body on PC); ~vector 0x00412130; then the by-value parameters die: ~CCountedPointer
@@ -17,19 +17,14 @@
 // the same -0x14 shift); CManager input pointer +0x20 (stored inline).
 // Opt: size TU (unaligned entry) with a frame pointer (`leave`). Shape: the count and the element pointer are read once
 // before the loop (retail `dec edi / add esi,4`); re-reading names.size() or names[i] each pass reloads both (192v182).
-// Layout (supersedes any local-model note above): engine/CManager.h now has the retail STLport 4.6 offsets, so the data
-//   members come from the shared header; the class below keeps only the declarations this body needs.
-#define CManager CManagerDonor
-#include "engine/CManager.h"
-#undef CManager
+// CManager is the shared engine/NUISystem_CManager.h, CWideString comes with it (fable_string.h). The two classes below stay local: engine/CFrontEndManager.h does not
+//   declare Init, engine/CUserProfileManager.h does not declare DeleteTempSavesForProfile.
 #pragma optimize("s", on)
-#pragma optimize("y", off)
-class CWideString { public: void* PStringData; };
 // NF50 (round 7): the local std::vector / std::map models are the shared stlport headers: Signatures.clear() is STLport map::clear
 // (inline) calling the tree's clear out of line (FABLE_RETAIL_STLP_TREE_CLEAR_OUTOFLINE, declaration only), so the call at 0x00595905
 // binds ?clear@?$_Rb_tree@VCWideString@@U?$pair@$$CBVCWideString@@_N@std@@U?$_Select1st@U?$pair@$$CBVCWideString@@_N@std@@@3@U?$less@VCWideString@@@3@V?$allocator@U?$pair@$$CBVCWideString@@_N@std@@@3@@std@@QAEXXZ
 // (nf41 e117/e217; was the local ?clear@?$map@VCWideString@@_N@std@@QAEXXZ); ~vector<CWideString> 0x00412130 stays out of line
-// (FABLE_RETAIL_STLP_VECTOR_DTOR_OUTOFLINE). CWideString stays the row's pre-existing local model.
+// (FABLE_RETAIL_STLP_VECTOR_DTOR_OUTOFLINE). CWideString: see above.
 #define FABLE_RETAIL_STLP_TREE_CLEAR_OUTOFLINE
 #define FABLE_RETAIL_STLP_VECTOR_DTOR_OUTOFLINE
 #include "stlport/fable_map.h"
@@ -42,6 +37,9 @@ class CDefinitionManager;
 //   release sites bind ReleaseData<T> (was ??1<T> at the ReleaseData addresses).
 #define FABLE_RETAIL_CCOUNTEDPOINTER_RELEASEDATA_DECL_ONLY
 #include "engine/CCountedPointer.h"
+#define FABLE_RETAIL_CMANAGER_WORLDINIT
+#define FABLE_RETAIL_CMANAGER_DESCRIPTIONSCROLLING
+#include "engine/NUISystem_CManager.h"
 class CUserProfileManager {
 public:
     void SetDefaultValuesForNewProfile();                             // 0x00409B70
@@ -49,18 +47,8 @@ public:
 public:
     static CUserProfileManager& __fastcall Get();   // 0x0040D2A0
 };
-template <class T> class CTBaseSingleton {
-public:
-    static T& __fastcall Get();                          // 0x0040D2A0 for CUserProfileManager
-};
 namespace NUISystem {
 class CComponent;
-class CManager : public CManagerDonor {
-public:
-    static CManager* __fastcall GetInstance();           // 0x0041E5F2
-    void SetMeshBank(CCountedPointer<CMeshDataBank> bank);          // 0x0041D198
-    void SetDefinitionManager(CDefinitionManager* definitions);    // 0x0041CD89
-};
 class CFrontEndManager {
 public:
     unsigned char                    _pad00[0x98];
@@ -79,7 +67,7 @@ void CFrontEndManager::Init(CCountedPointer<CGraphicDataBank> graphics, CCounted
 {
     Signatures.clear();
     CManager::GetInstance()->SetMeshBank(meshes);
-    CManager::GetInstance()->PInputManager = input;
+    CManager::GetInstance()->SetInputManager(input);
     CManager::GetInstance()->SetDefinitionManager(definitions);
     PScreenToActivate = 0;
     PScreenToDeactivate = 0;

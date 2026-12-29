@@ -1,6 +1,6 @@
 // CTCInventoryTrade::FinalRefreshSubtitlesPC(NUISystem::CComponent* component, CSubtitleMap& subtitles) -- rewrites the PC subtitle child of `component`: the component's own type-6 child text when the component has no entry in `subtitles`, otherwise the entry's text followed by " x N" (the localised multiplier and the count) when the count is positive
 // Leaf: ?FinalRefreshSubtitlesPC@CTCInventoryTrade@@AAEXPAVCComponent@NUISystem@@AAV?$map@PAVCComponent@NUISystem@@U?$pair@VCWideString@@J@std@@U?$less@PAVCComponent@NUISystem@@@4@V?$allocator@U?$pair@QAVCComponent@NUISystem@@U?$pair@VCWideString@@J@std@@@std@@@4@@std@@@Z
-// Retail: Fable.exe (TLC, VC7.1) function @ 0x0059D761, length 191 bytes (`ret 8`). Frame-pointer size TU: optimize("y",off) + ("s",on).
+// Retail: Fable.exe (TLC, VC7.1) function @ 0x0059D761, length 191 bytes (`ret 8`). Frame-pointer size TU: optimize("s",on).
 // A byte twin of 0x0059D1B1 (the UI_ONE_OFF_SUBTITLE child); the oracle labels both FinalRefreshSubtitles.
 // Callees: map<CComponent*,...>::find @ 0x005B1A8D (catalog "std::set_FindLE_Duplicate"; STLport node: key +0x10, text +0x14, count
 // +0x18; end() is the header at +0), CWideString::CWideString() @ 0x0099AED0, operator=(const CWideString&) @ 0x0099B7D0, operator+=
@@ -18,7 +18,6 @@
 // the NF50 trade-refresh form); slot 9 / 142 / 3 / 144 are FindFirstChildOfType / CText::GetValue / FindChild / CText::SetValue;
 // callee 0x005CC772 is CTCInventoryStats::GetXString.
 #define FABLE_RETAIL_CCOUNTEDPOINTER_RELEASEDATA
-#pragma optimize("y", off)
 #pragma optimize("s", on)
 #define FABLE_RETAIL_CCHARSTRING
 #define FABLE_RETAIL_CWIDESTRING

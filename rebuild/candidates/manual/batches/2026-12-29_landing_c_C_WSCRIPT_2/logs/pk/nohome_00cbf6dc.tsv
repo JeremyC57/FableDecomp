@@ -1,0 +1,4 @@
+?GetPActiveProcess@CASuspendableProcess@@SIPAV1@XZ
+?IsSuspendableProcessStopping@CASuspendableProcess@@QBE_NXZ
+?begin@?$vector@VCCharString@@V?$allocator@VCCharString@@@std@@@std@@QBEPBVCCharString@@XZ
+?size@?$vector@VCCharString@@V?$allocator@VCCharString@@@std@@@std@@QBEIXZ
