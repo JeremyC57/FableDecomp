@@ -26,6 +26,12 @@ public:
  virtual CCharString GetClassTypeName() const;                           // 22 0x007C3BF0
 #endif
  virtual void FrameUpdate();                                             //  9 0x007C36A0
+#ifdef FABLE_RETAIL_CTCDRAINLIFE_CAST_SETTERS
+    // Opt-in (row 0x008BA7F0): members of FableWin.pdb that retail expands there. Needs FABLE_RETAIL_CINTELLIGENTPOINTER_ASSIGN and _COPY. No layout change.
+public:
+    void SetAICast(long level, long drain_def_index);                    // 0x007C3040
+    void SetPItemRemoved(CIntelligentPointer<CThing> item) { PItemRemoved = item; }
+#endif
 #ifdef FABLE_RETAIL_DRAIN_PULSE_PASS29
  long GetSoulEffect() const;
 #endif

@@ -1,0 +1,7 @@
+??1?$CIntelligentPointer@$$CBVCThing@@@@UAE@XZ
+??1?$CIntelligentPointer@$$CBVCThingGameObject@@@@UAE@XZ
+?Get@?$CIntelligentPointer@$$CBVCThingGameObject@@@@QBEPBVCThingGameObject@@XZ
+?GetCreature@CAIBrain@@QBEAAVCThingAICreature@@XZ
+?GetCreature@CAIStateGroupBase@@IBEAAVCThingAICreature@@XZ
+?SetPointer@?$CIntelligentPointer@$$CBVCThing@@@@AAEXPBVCThing@@@Z
+?SetPointer@?$CIntelligentPointer@$$CBVCThingGameObject@@@@AAEXPBVCThingGameObject@@@Z

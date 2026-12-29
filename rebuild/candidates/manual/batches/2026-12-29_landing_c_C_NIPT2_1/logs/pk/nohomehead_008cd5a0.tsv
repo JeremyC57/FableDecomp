@@ -1,0 +1,10 @@
+??0C3DVector@@QAE@XZ
+??0CIntelligentPointerThing@@QAE@ABU0@@Z
+??0CRightHandedSet@@QAE@XZ
+??1CIntelligentPointerThing@@UAE@XZ
+??4CIntelligentPointerThing@@QAEAAU0@U0@@Z
+?CopyDirection@CCreatureAction_CastBattleCharge@@QBEXAAVC3DVector@@@Z
+?GetPhysicsTC@CThing@@QAEPAUCTCPhysicsBase@@XZ
+?GetType@CClass@@QBEKXZ
+?IsDead@CThing@@QBE_NXZ
+?SetFacingAnglesFromRHSet@CTCPhysicsBase@@QAEXABVCRightHandedSet@@@Z

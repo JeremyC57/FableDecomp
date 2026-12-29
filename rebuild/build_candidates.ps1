@@ -146250,7 +146250,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '0080e1a0'
-        Module = 'CIntelligentPointer<CThing>'
+        Module = 'CIsFirstElementEqualTo'
         Source = '00/80/CIntelligentPointer_CThing_CIntelligentPointer_0080e1a0.cpp'
         TestSource = '00/80/CIntelligentPointer_CThing_CIntelligentPointer_0080e1a0_test.cpp'
         PassPattern = '0080e1a0_TEST PASS'
@@ -146369,7 +146369,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '0080dec0'
-        Module = 'CIntelligentPointer<CThing>'
+        Module = 'CIsFirstElementEqualTo'
         Source = '00/80/CIntelligentPointer_CThing_CIntelligentPointer_0080dec0.cpp'
         TestSource = '00/80/CIntelligentPointer_CThing_CIntelligentPointer_0080dec0_test.cpp'
         PassPattern = '0080dec0_TEST PASS'

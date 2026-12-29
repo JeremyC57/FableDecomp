@@ -66,6 +66,12 @@ public:
 #endif
 #endif
     std::vector<CIntelligentPointer<CThingAICreature> > GetSummonedCreatures() const { return Minions; }
+#ifdef FABLE_RETAIL_CTCGHOSTSWORD_CAST_SETTERS
+    // Opt-in (row 0x008B9970): members of FableWin.pdb that retail expands there. Needs FABLE_RETAIL_CINTELLIGENTPOINTER_ASSIGN and _COPY. No layout change.
+public:
+    void SetAICast(long level);                                          // 0x007C5440
+    void SetPItemRemoved(CIntelligentPointer<CThing> item) { PItemRemoved = item; }
+#endif
 private:
 #ifdef FABLE_RETAIL_GHOST_SWORD_ADD_PASS27
     void AddSword(const C3DVector&);

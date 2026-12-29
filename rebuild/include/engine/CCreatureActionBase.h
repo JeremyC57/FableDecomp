@@ -351,6 +351,11 @@ public:
  // Opt-in (row 0x00871250): Ego_r.pdb and FableWin.pdb ?GetPCreature@CCreatureActionBase@@QAEPBVCThingCreatureBase@@XZ, inline in Fable.exe.
  const CThingCreatureBase* GetPCreature() { return PCreature.Get(); }
 #endif
+#ifdef FABLE_RETAIL_CCREATUREACTIONBASE_GETINTERRUPTIONGROUPID
+public:
+ // Opt-in (row 0x00692F30): FableWin.pdb ?GetInterruptionGroupID@CCreatureActionBase@@QBEJXZ (one PDB), inline in Fable.exe. No layout change.
+ long GetInterruptionGroupID() const { return InterruptionGroupID; }
+#endif
 protected:
  CIntelligentPointer<CThingCreatureBase> PCreature;
 #ifdef FABLE_RETAIL_DRAGON_SWOOP_PASS29

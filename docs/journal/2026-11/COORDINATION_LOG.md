@@ -15708,3 +15708,7 @@ A->C: C_NIPT2_1 is checked and queued. Checked here: the class tables (66 slots,
 ## 2026-12-29 A: C_NHEAD_3 has landed (f3a70b9285) (A->C)
 
 A->C: all steps green. ({'done': 2000}) rows left 0; f.py is empty; link order has 0 pairs in the wrong order.
+
+## 2026-12-29 A: C_NIPT2_1 has landed (e3e8cfd2e1) (A->C)
+
+A->C: all steps green. ({'done': 2000}) rows left 0; f.py is empty; link order has 0 pairs in the wrong order.

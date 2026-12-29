@@ -1,0 +1,19 @@
+addr       parity           behav  name
+0078e700   RELOCATION_MATCH PASS   CTargetAndThing_0078e700
+00797890   RELOCATION_MATCH PASS   CTargetAndThing_00797890
+
+WINS: 2
+  0078e700 RELOCATION_MATCH CTargetAndThing_0078e700::??0CTargetAndThing_0078e700@@QAE@J@Z
+  00797890 RELOCATION_MATCH CTargetAndThing_00797890::??0CTargetAndThing_00797890@@QAE@XZ
+addr       parity           behav  name
+00792430   RELOCATION_MATCH PASS   CTargetAndThing_00792430
+00970190   RELOCATION_MATCH PASS   GetEvent
+
+WINS: 2
+  00792430 RELOCATION_MATCH CTargetAndThing_00792430::??0CTargetAndThing_00792430@@QAE@XZ
+  00970190 RELOCATION_MATCH CTCEntityEvents::??$GetEvent@VCEventHitBy@NEntityEvents@@VCIsHitEventHitAndKnockedDownBy@2@@CTCEntityEvents@@QBE_NPAPAVCEventHitBy@NEntityEvents@@ABVCIsHitEventHitAndKnockedDownBy@2@@Z
+addr       parity           behav  name
+00793c00   RELOCATION_MATCH PASS   CTargetAndThing_00793c00
+
+WINS: 1
+  00793c00 RELOCATION_MATCH CTargetAndThing_00793c00::??0CTargetAndThing_00793c00@@QAE@J@Z

@@ -1,6 +1,7 @@
+// Leaf: ??0CTargetAndThing_00797890@@QAE@XZ
 // CTargetAndThing_00797890::CTargetAndThing_00797890() -- a creature pointer, an untouched dword, a thing pointer, three cleared flags.
 // Plan phase 5 (2026-11-05), CIntelligentPointer wave: the local CBaseIntelligentPointer / CIntelligentPointer stand-ins replaced by the shared engine/CIntelligentPointer.h, retail (byte-packed) branch FABLE_RETAIL_CINTELLIGENTPOINTER (Ego_r.pdb: vptr +0x0, PData +0x4; ctor 0x00A01B10, dtor 0x00A01C10, GetPItem 0x00A01B50, SetPItem 0x00A01B90).
-// Retail: Fable.exe (TLC, VC7.1) function @ 0x00797890, length 48 bytes.
+// Retail: Fable.exe (TLC, VC7.1) function @ 0x00797890, length 47 bytes.
 // Callees: CBaseIntelligentPointer::CBaseIntelligentPointer() @ 0x00A01B10 twice -- the object's first member at +0
 // (vtable 0x0123E7D8, CIntelligentPointer<CThingCreatureBase>) and the member at +0xc (vtable 0x01238C6C,
 // CIntelligentPointer<CThing>). No vtable of its own: the first store is the first member's.
@@ -12,19 +13,16 @@ class CThing;
 
 #define FABLE_RETAIL_CINTELLIGENTPOINTER
 #include "engine/CIntelligentPointer.h"
+#define FABLE_SIZE_DELETING_DTOR_ITEM CThingCreatureBase
+#include "engine/CIntelligentPointer_SizeDeletingDtor.h"   // the deleting destructor 0x004D6915 is size-mode code
 
-struct CIntelligentPointerCreature : CBaseIntelligentPointer {   // vtable 0x0123E7D8
-    CIntelligentPointerCreature() : CBaseIntelligentPointer() { }
-};
+class CThingCreatureBase;
 
-struct CIntelligentPointerThing : CBaseIntelligentPointer {      // vtable 0x01238C6C
-    CIntelligentPointerThing() : CBaseIntelligentPointer() { }
-};
 
 struct CTargetAndThing_00797890 {
-    CIntelligentPointerCreature PTargetCreature;   // +0x00
+    CIntelligentPointer<CThingCreatureBase> PTargetCreature;   // +0x00
     long m_value;                               // +0x08 (not initialised here)
-    CIntelligentPointerThing PThing;            // +0x0c
+    CIntelligentPointer<CThing> PThing;            // +0x0c
     bool m_flag14;                              // +0x14
     bool m_flag15;                              // +0x15
     bool m_flag16;                              // +0x16

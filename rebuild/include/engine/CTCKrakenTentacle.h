@@ -23,6 +23,11 @@ public:
     // Opt-in (row 0x00923CB0): FableWin.pdb ?IsReadyToRise@CTCKrakenTentacle@@QBE_NXZ. Declaration only, no layout change.
     bool IsReadyToRise() const;
 #endif
+#ifdef FABLE_RETAIL_CTCKRAKENTENTACLE_REMOVEOBSTRUCTION
+    // Opt-in (row 0x007F0810): Ego_r.pdb and FableWin.pdb ?RemoveObstruction@CTCKrakenTentacle@@QAEXXZ. Declaration only, no layout change.
+public:
+    void RemoveObstruction();
+#endif
 private:
     void TrackTarget();
     CDefPointer<const CKrakenTentacleDef> PTentacleDef;

@@ -1,117 +1,88 @@
-// CCreatureAction_SnapDragon::PerformAction() -- find the dragon's mouth dummy; at that point (at the dragon's height) create
-// an obstruction (radius 1.5) whose driver gets 1.5 and ignores the dragon; then create THING_EXPLOSION_JACK_DRAGON_BITE
-// 2.5 units behind the mouth along the dragon's facing, looking at the dragon, and make the dragon its owner
+// CCreatureAction_SnapDragon::PerformAction() -- at the dragon's mouth (at the height of the dragon) create an obstruction for 1.5 seconds that ignores the dragon, then the explosion THING_EXPLOSION_JACK_DRAGON_BITE 2.5 units back from the mouth, to which the dragon is immune
 // Leaf: ?PerformAction@CCreatureAction_SnapDragon@@UAEXXZ
-// Plan phase 5 (2026-11-05), CIntelligentPointer wave: the local CBaseIntelligentPointer / CIntelligentPointer stand-ins replaced by the shared engine/CIntelligentPointer.h, retail (byte-packed) branch FABLE_RETAIL_CINTELLIGENTPOINTER (Ego_r.pdb: vptr +0x0, PData +0x4; ctor 0x00A01B10, dtor 0x00A01C10, GetPItem 0x00A01B50, SetPItem 0x00A01B90).
-// Plan phase 4 (2026-11-05), C3DVector wave: the local C3DVector stand-in replaced by the shared engine/C3DVector.h (PDB C3DVector TPI 0x2783: public X/Y/Z at 0/4/8, size 12).
-// Layout: CThing interface bitset +0x20, PTCDriver +0x5c (the cached driver component), physics +0x60, graphic appearance
-//   +0x64; the 0xED driver's ignore list (vector<CIntelligentPointer<CThing>>) at +0x2c.
-// Shape: the dummy lookup goes through an inline CThing wrapper (so the name temporary and GetPItem run before the six
-//   pushes); operator* / operator- are the constructor forms.
-#include "fable_compiler.h"
-#include "engine/C3DVector.h"
-class CRightHandedSet { public: C3DVector Up; C3DVector Forward; };
-class CCharString { public:
-    void* PStringData;
-    CCharString(const char* text, long length = -1);  // 0x0099EBF0
-    ~CCharString();                                   // 0x0099EAE0
-};
-struct CPhysicsBody {                                 // the thing's physics body at +0x60
-#define VF(n) virtual void v##n();
-#define VF10(p) VF(p##0) VF(p##1) VF(p##2) VF(p##3) VF(p##4) VF(p##5) VF(p##6) VF(p##7) VF(p##8) VF(p##9)
-    VF10(0) VF10(1) VF10(2) VF10(3) VF10(4) VF10(5) VF10(6)
-    virtual C3DVector GetFacing() const;              // slot 70 (+0x118)
-};
-struct CTCGraphicAppearance {
-    bool GetDummyObject(const CCharString& name, long index, unsigned long flags, C3DVector* position,
-                        CRightHandedSet* orientation, float scale);   // 0x004C08C0
-};
-class CTCBase;
-class CThing {
-public:
-    unsigned char  _pad00[0x20];
-    unsigned long  m_presentBits[9];                  // +0x20 interface-present bitset
-    unsigned char  _pad44[0x5c - 0x44];
-    CTCBase*       PTCDriver;                         // +0x5c (the cached driver component)
-    CPhysicsBody*  PhysicsBody;                       // +0x60
-    CTCGraphicAppearance* GraphicAppearance;          // +0x64
-    CPhysicsBody* GetPhysics() const { return PhysicsBody; }
-    const C3DVector& GetPos() const;             // 0x004C73D0
-    bool GetDummyObject(const CCharString& name, C3DVector* position, CRightHandedSet* orientation)
-    {
-        return GraphicAppearance->GetDummyObject(name, 0, 0, position, orientation, 1.0f);
-    }
-    FABLE_FORCEINLINE bool HasTC(long type) const
-    {
-        if (m_presentBits[type >> 5] & (1UL << (type & 31)))
-            return true;
-        return false;
-    }
-};
-class CBaseObject;
+// Retail: Fable.exe (TLC, VC7.1) function @ 0x008F5060, length 445 bytes.
+// Callees: CBaseIntelligentPointer constructor 0x00A01B10 / GetPItem 0x00A01B50 / SetPItem 0x00A01B90 / destructor 0x00A01C10, CThing::GetPos 0x004C73D0,
+//          CTCDPhysicalObstruction::Create 0x007FD4B0 / SetLifeTimeSeconds 0x007FD3D0, std::vector<CIntelligentPointer<CThing> >::push_back 0x004AD520,
+//          CTCGraphicAppearance::GetDummyObject 0x004C08C0, CTCPhysicsBase::GetFacingVector (class table 0x0125D2C4 slot 70),
+//          CGameDefinitionManager::Get 0x0044C6B0, CDefinitionManager::GetDefGlobalIndexFromName 0x009AD410, CTCDExplosion::Create 0x0080C500 / SetThingAsImmune 0x0080CBF0.
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_CCLASS
+#define FABLE_RETAIL_BASE_OBJECT
+#define FABLE_RETAIL_DEF_CLASS_BASE
+#define FABLE_RETAIL_CDEFSTRINGTABLE
+#define FABLE_RETAIL_CTCBASE
+#define FABLE_RETAIL_CTHING
+#define FABLE_RETAIL_CTHING_GETTC_EXPANDED
+#define FABLE_RETAIL_CTHING_TCDRIVER
+#define FABLE_RETAIL_CTHING_GETTCDRIVER
+#define FABLE_RETAIL_CTHING_HASTC_FORCEINLINE
+#define FABLE_RETAIL_SCORPION_KING_ACTIVATE_PASS30   // the GetTCDriver<CTCDPhysicalObstruction> copy takes the size-mode body of its home 0x007890EA
+#define FABLE_RETAIL_CTCPHYSICSBASE
 #define FABLE_RETAIL_CINTELLIGENTPOINTER
+#define FABLE_RETAIL_CINTELLIGENTPOINTER_ASSIGN
+#define FABLE_RETAIL_CINTELLIGENTPOINTER_COPY
+#define FABLE_RETAIL_CINTELLIGENTPOINTER_COMPARE_NULL_INT
+#define FABLE_RETAIL_IS_THING_ALIVE
+#define FABLE_RETAIL_C3DVECTOR
+#define FABLE_RETAIL_CRIGHTHANDEDSET
+#define FABLE_RETAIL_CTCDPHYSICALOBSTRUCTION_CREATE
+#define FABLE_RETAIL_CTCDPHYSICALOBSTRUCTION_IGNORE_VECTOR
+#define FABLE_RETAIL_CINTELLIGENTPOINTER_DEREFERENCE
+#define FABLE_RETAIL_STLP_VECTOR
+#define FABLE_RETAIL_STLP_VECTOR_PUSHBACK_OUTOFLINE
+#define FABLE_RETAIL_CTHINGPHYSICAL
+#define FABLE_RETAIL_CTHINGGAMEOBJECT
+#define FABLE_RETAIL_CTHINGCREATUREBASE
+#define FABLE_RETAIL_CTCGRAPHICAPPEARANCE
+#define FABLE_RETAIL_CTCGRAPHICAPPEARANCE_DUMMYOBJECT
+#define FABLE_RETAIL_CCREATUREACTIONBASE
+#define FABLE_RETAIL_CCREATUREACTIONBASE_FULL_MEMBERS
+#define FABLE_RETAIL_CCREATUREACTIONBASE_PCREATURE
+#define FABLE_RETAIL_KRAKEN_ROAR
+#define FABLE_RETAIL_CCREATUREACTION_SNAPDRAGON_VIRTUAL_MODEL
+#define FABLE_RETAIL_CTCSHOTDEFINITIONBASE_COLLISION
+#define FABLE_RETAIL_CTCDEXPLOSION_CREATE_START_END
+#define FABLE_RETAIL_CDEFINITIONMANAGER
+#define FABLE_RETAIL_CGAMEDEFINITIONMANAGER
+#define FABLE_RETAIL_CRESOURCELIST
+#include "fable_string.h"
+#include "stlport/fable_containers.h"
+#include "engine/C3DVector.h"
+#include "engine/CRightHandedSet.h"
 #include "engine/CIntelligentPointer.h"
-struct CIntelligentPointerThing : CBaseIntelligentPointer {   // CIntelligentPointer<CThing>, vtable 0x01238C6C
-    virtual void v00();
-    CIntelligentPointerThing(CThing* item) : CBaseIntelligentPointer() { SetPItem((CBaseObject*)item); }
-};
-struct CIntelligentPointerVector {                    // STLport vector<CIntelligentPointer<CThing>>, 12 bytes in retail
-    void* _M_start; void* _M_finish; void* _M_end_of_storage;
-    void push_back(const CIntelligentPointerThing& value);   // 0x004AD520
-};
-struct CTCDriverED {                                  // driver of interface 0xED (the obstruction)
-    unsigned char _pad00[0x2c];
-    CIntelligentPointerVector IgnoredThings;          // +0x2c
-};
-struct CTCDriver41 {                                  // driver of interface 0x41
-};
-   // 0x007FD4B0
-   // 0x0080C500
-class CDefinitionManager { public:
-    long GetDefGlobalIndexFromName(const CCharString& name) const;   // 0x009AD410
-};
-class CGameDefinitionManager : public CDefinitionManager { public:
-    static CGameDefinitionManager& __fastcall Get();             // 0x0044C6B0
-};
-class CCreatureActionBase { public:
-    virtual void v00();
-    unsigned char _pad04[4];
-    CBaseIntelligentPointer PCreature;                // +0x08
-    CThing* GetCreature() const { return ((CThing*)PCreature.GetPItem()); }
-};
-class CCreatureAction_SnapDragon : public CCreatureActionBase { public:
-    virtual void PerformAction();   // virtual: RTTI slot, Ego_r / FableWin `U` (plan 3 kit SW1)
-};
+#include "engine/CDefPointer.h"
+#include "engine/CThing.h"
+#include "engine/CTCBase.h"
+#include "engine/CTCPhysicsBase.h"
+#include "engine/ThingAlive.h"
+#include "engine/CTCDriverBase.h"
+#include "engine/CTCDPhysicalObstruction.h"
+#include "engine/CThingCreatureBase.h"
+#include "engine/NGraphicAppearance_CTCGraphicAppearance.h"
+#include "engine/CDefinitionManager.h"
+#include "engine/CGameDefinitionManager.h"
+#include "engine/CTCDExplosion.h"
+#include "engine/CCreatureAction_SnapDragon.h"
 
-// Naming (NF443 gen, 2026-11-25): callee-only rebind of this row's calls to their PDB spellings (T1 tracker; the target
-//   self rows' Leaf / PDB name sets), through a bodiless declaration (no layout; rulings r2/r3):
-//   0x0080CBF0 ?SetThingAsImmune@CTCDExplosion@@QAEXAAVCThing@@@Z (was ?SetOwner@CTCDriver41@@QAEXPAVCThing@@@Z)
-//   0x007FD3D0 ?SetLifeTimeSeconds@CTCDPhysicalObstruction@@QAEXM@Z (was ?SetValue@CTCDriverED@@QAEXM@Z)
-// Naming (NF481 gen): 0x007FD4B0 ?Create@CTCDPhysicalObstruction@@SIPAVCThing@@ABVC3DVector@@0M@Z (was ?CreateObstruction@@YIPAVCThing@@PBVC3DVector@@0M@Z, STATIC); 0x0080C500 ?Create@CTCDExplosion@@SIPAVCThing@@JABVC3DVector@@0@Z (was ?CreateThing@@YIPAVCThing@@JPBVC3DVector@@0@Z, STATIC)
-class C3DVector;  // NF481: forward declaration
-class CTCDExplosion { public: void SetThingAsImmune(CThing&); public: static CThing * __fastcall Create(long, C3DVector const &, C3DVector const &);  /* NF481: PDB member added to the row's model */ };
-class CTCDPhysicalObstruction { public: void SetLifeTimeSeconds(float); public: static CThing * __fastcall Create(C3DVector const &, C3DVector const &, float);  /* NF481: PDB member added to the row's model */ };
 void CCreatureAction_SnapDragon::PerformAction()
 {
-    C3DVector mouth = GetCreature()->GetPos();
+    C3DVector mouth_pos = PCreature->GetPos();
     CRightHandedSet orientation;
-    GetCreature()->GetDummyObject("DRAGON_MOUTH_DUMMY", &mouth, &orientation);
-    mouth.Z = GetCreature()->GetPos().Z;
-    CThing* obstruction = CTCDPhysicalObstruction::Create(*(&mouth), *(&GetCreature()->GetPos()), 1.5f);
+    PCreature->GetTCGraphicAppearance()->GetDummyObject("DRAGON_MOUTH_DUMMY", 0, 0, mouth_pos, orientation, 1.0f);
+    mouth_pos.Z = PCreature->GetPos().Z;
+    CThing* obstruction = CTCDPhysicalObstruction::Create(mouth_pos, PCreature->GetPos(), 1.5f);
     if (obstruction) {
-        CTCDriverED* driver = 0;
-        if (obstruction->HasTC(0xed))
-            driver = (CTCDriverED*)obstruction->PTCDriver;
-        reinterpret_cast<CTCDPhysicalObstruction*>(driver)->SetLifeTimeSeconds(1.5f);
-        driver->IgnoredThings.push_back(CIntelligentPointerThing(GetCreature()));
+        CTCDPhysicalObstruction* ptcd_obstruction = 0;
+        obstruction->GetTCDriver(&ptcd_obstruction);
+        ptcd_obstruction->SetLifeTimeSeconds(1.5f);
+        ptcd_obstruction->ThingsToIgnoreObstruction.push_back(PCreature.Get());
     }
-    long explosion = CGameDefinitionManager::Get().GetDefGlobalIndexFromName("THING_EXPLOSION_JACK_DRAGON_BITE");
-    C3DVector position = mouth - GetCreature()->GetPhysics()->GetFacing() * 2.5f;
-    CThing* bite = CTCDExplosion::Create(explosion, *(&position), *(&GetCreature()->GetPos()));
-    if (bite) {
-        CTCDriver41* driver;
-        if (bite->HasTC(0x41))
-            driver = (CTCDriver41*)bite->PTCDriver;
-        reinterpret_cast<CTCDExplosion*>(driver)->SetThingAsImmune(*(GetCreature()));
+    long explosion_def = CGameDefinitionManager::Get().GetDefGlobalIndexFromName("THING_EXPLOSION_JACK_DRAGON_BITE");
+    C3DVector explosion_pos = mouth_pos - PCreature->GetPhysicsTC()->GetFacingVector() * 2.5f;
+    CThing* explosion = CTCDExplosion::Create(explosion_def, explosion_pos, PCreature->GetPos());
+    if (explosion) {
+        CTCDExplosion* ptcd_explosion;
+        explosion->GetTCDriver(&ptcd_explosion);
+        ptcd_explosion->SetThingAsImmune(*PCreature);
     }
 }

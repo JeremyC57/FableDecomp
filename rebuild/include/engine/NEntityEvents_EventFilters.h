@@ -63,6 +63,17 @@ class CIsHitEventHitBy {public:explicit CIsHitEventHitBy(const CThing& thing):Hi
 private:const CThing* HitBy;
 };
 #endif
+#ifdef FABLE_RETAIL_NENTITYEVENTS_CISHITEVENTHITANDKNOCKEDDOWNBY
+// Opt-in (rows 0x0096F770, 0x00970190): Ego_r.pdb CIsHitEventHitAndKnockedDownBy (4 bytes: CThing* HitBy +0). FableWin.pdb / Ego_d.pdb:
+// ??0CIsHitEventHitAndKnockedDownBy@NEntityEvents@@QAE@AAVCThing@@@Z and ??RCIsHitEventHitAndKnockedDownBy@NEntityEvents@@QBE_NPBVCEventHitBase@1@@Z
+// (FableWin.exe 0x02BD2040: GetPHitBy, the compare, IsKnockDown), both inline in Fable.exe (0x00970190).
+}
+class CThing;
+namespace NEntityEvents {
+class CIsHitEventHitAndKnockedDownBy {public:CIsHitEventHitAndKnockedDownBy(CThing& thing):HitBy(&thing){} bool operator()(const CEventHitBase* event)const;
+private:CThing* HitBy;
+};
+#endif
 class CIsHitEventBlocked:public std::unary_function<const CEventHitBase*,bool> {public:CIsHitEventBlocked(){} bool operator()(const CEventHitBase*)const;};
 }
 #ifdef FABLE_RETAIL_NENTITYEVENTS_CISHITEVENTHITBY
@@ -76,6 +87,10 @@ inline bool NEntityEvents::CIsHitEventHitBy::operator()(const CEventHitBase* pev
 #else
 inline bool NEntityEvents::CIsHitEventHitBy::operator()(const CEventHitBase* event)const{return event->GetPHitBy()==HitBy;}
 #endif
+#endif
+#ifdef FABLE_RETAIL_NENTITYEVENTS_CISHITEVENTHITANDKNOCKEDDOWNBY   // needs FABLE_RETAIL_NENTITYEVENTS_CEVENTHITBASE_HITFLAGS (IsKnockDown)
+#include "engine/NEntityEvents_CEventHitBase.h"
+inline bool NEntityEvents::CIsHitEventHitAndKnockedDownBy::operator()(const CEventHitBase* event)const{return event->GetPHitBy()==HitBy&&event->IsKnockDown();}
 #endif
 #ifdef FABLE_RETAIL_NENTITYEVENTS_FRAME_FILTERS_INLINE
 // LF12 opt-in (link-first, kit LF12_GETEVENT_2; rows 0x008D47A0 / 0x008D4840 / 0x008D0FB0): the frame filters' call operators, inline

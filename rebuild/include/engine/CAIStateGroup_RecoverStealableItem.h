@@ -33,6 +33,11 @@ private:
     // ?FindPStealableItemOutsideTargetPointRange@CAIStateGroup_RecoverStealableItem@@ABEPAVCThing@@ABVC3DVector@@M@Z. Declaration only.
     CThing* FindPStealableItemOutsideTargetPointRange(const C3DVector& target_point, float range) const;   // 0x00965210
 #endif
+#ifdef FABLE_RETAIL_CAISTATEGROUP_RECOVERSTEALABLEITEM_FINDPTARGETPOINT
+private:
+    // Opt-in (row 0x00965320): Ego_r.pdb and FableWin.pdb ?FindPTargetPoint@CAIStateGroup_RecoverStealableItem@@ABEPBVCThing@@XZ. Declaration only.
+    const CThing* FindPTargetPoint() const;                              // 0x009652C0
+#endif
 protected:
     CIntelligentPointer<CThing> PStealableItem;                          // +0x14
     CIntelligentPointer<const CThing> PTargetPoint;                      // +0x1c

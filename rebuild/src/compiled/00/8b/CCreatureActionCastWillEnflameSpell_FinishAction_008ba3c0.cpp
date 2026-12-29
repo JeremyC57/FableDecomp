@@ -1,187 +1,124 @@
-// CCreatureAction_CastWillEnflameSpell::FinishAction() -- base FinishAction; if the item removed for the cast is still alive, clear the primary carry slot (weapons dropped, other things removed, the showable hook run when no longer carried), put the item back in its carry slot (CCarryableDef::CarrySlot), refresh sheathed weapons, invalidate the melee flourish, update the front mode and put the main player in aggressive mode; finally reset the creature's enflame component if it is not active
+// CCreatureAction_CastWillEnflameSpell::FinishAction() -- base FinishAction; when the item removed for the cast is still alive: free the primary carry slot (a weapon is dropped, any other thing removed and returned to the inventory when no longer carried), put the item back into the carry slot of its CCarryableDef, refresh the sheathed weapons, end the melee flourish, refresh the creature mode and put the main player into aggressive mode; last, cancel the enflame move when its spell has not been released
 // Leaf: ?FinishAction@CCreatureAction_CastWillEnflameSpell@@UAEXXZ
-// Plan phase 2 (2026-11-04), CVectorMap wave (stand-in map): the local CInterfaceMap stand-in (and its same-TU LowerBound body) replaced by the shared engine/CVectorMap.h (Ego_r: CVectorMap<ETCInterfaceType,CTCBase*,CKeyPairCompareLess<..> > derives CArray<pair<K,V> >, Compare +0x0C, Dirty +0x0D; the same-TU noinline LowerBound is the header's); entries read as pair first/second, the map end through end(). Spellings unified: 0040f020: ?LowerBound@CInterfaceMap@@QAEPAUSEntry@1@PBJ@Z -> ?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@@@QAEPAU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@ABW4ETCInterfaceType@@@Z
-// Retail: Fable.exe (TLC, VC7.1) @ 0x008BA3C0, 744 bytes (752 with padding), virtual FinishAction, plain `ret`.
-// Callees: CCombatActionBase::FinishAction 0x00859A20; CBaseIntelligentPointer ctor 0x00A01B10 / GetPItem 0x00A01B50 /
-//   SetPItem 0x00A01B90 / dtor 0x00A01C10 (CIntelligentPointer<CThing> vtable 0x01238C6C); CVectorMap::LowerBound 0x0040F020
-//   (inline GetInterface: 0x46 CTCCarrying, 0x1A showable item, 0x13 CTCInventoryWeapons, 0x30 CTCCombat,
-//   0x31 CTCCreatureModeManager, 0x95 enflame); CTCCarrying::IsPrimarySlotEmpty 0x006A1270 / GetThingInPrimarySlot 0x006A1440 /
-//   RemoveThing 0x006A19B0 / IsCarryingThing 0x006A1060 / RemoveThingFromPrimarySlot 0x006A1E00 / PutThingInCarrySlot
-//   0x006A1F80; DropWeapon 0x00845CE0 (__fastcall); CTCShowableItem::OnShowEnded 0x005D8E50; GetSubDef<CCarryableDef>
-//   0x005CC10E; CTCInventoryWeapons::RefreshSheathedWeapons 0x005C9962; CTCCombat::SetMeleeFlourishValid 0x00733E10;
-//   CTCCreatureModeManager::UpdateFrontMode 0x0073A840; CThing::GetPlayer 0x004C7A30; CPlayer::IsMainPlayer 0x00487520 /
-//   SetAggressiveMode 0x00487EB0; the enflame reset 0x007A44C0.
-// Layout: retail CCombatActionBase 0x114 (PCreature +0x08, PItemRemoved +0x2c), Level +0x114; CThing bitset +0x20, map +0x44,
-//   def +0x70, dead bit +0x91; CCarryableDef CarrySlot +0x28; the enflame component's active flag +0xd.
-// Shape: every component lookup is the out-parameter GetInterface (the carrying and mode lookups unchecked: retail reads the
-//   never-written out slot on the miss path; the conditional ones fetch the creature once). The class def is an inline
-//   accessor (its GetPItem runs before the &def push) and the item goes to PutThingInCarrySlot through the inline
-//   conversion operator (its GetPItem runs before the other pushes). LowerBound / GetSubDef are same-TU noinline bodies so
-//   the key and def words are not escaped; the def release folds its null test (DecRefToZero, landed 0x00848500 form).
-#include "fable_compiler.h"
-class CTCBase;
-class CThing;
+// Retail: Fable.exe (TLC, VC7.1) function @ 0x008BA3C0, length 744 bytes, plain `ret`.
+// Callees: CCombatActionBase::FinishAction 0x00859A20; CBaseIntelligentPointer constructor 0x00A01B10 / GetPItem 0x00A01B50 / SetPItem 0x00A01B90 / destructor 0x00A01C10
+//   (CIntelligentPointer<CThing> table 0x01238C6C); CVectorMap::LowerBound 0x0040F020 (the expanded GetTC); CTCCarrying::IsPrimarySlotFree 0x006A1270 /
+//   GetThingInPrimarySlot 0x006A1440 / RemoveThing 0x006A19B0 / IsCarryingThing 0x006A1060 / RemoveThingFromPrimarySlot 0x006A1E00 / PutThingInCarrySlot 0x006A1F80;
+//   CCreatureAction_DropWeapon::DropWeapon 0x00845CE0; CTCInventoryItem::ReturnToInventory 0x005D8E50; CDefClassBase::GetSubDef<CCarryableDef> 0x005CC10E;
+//   CTCInventoryWeapons::RefreshSheathedWeapons 0x005C9962; CTCCombat::SetMeleeFlourishValid 0x00733E10; CTCCreatureModeManager::RefreshCurrentMode 0x0073A840;
+//   CThing::GetPlayer 0x004C7A30; CPlayer::IsMainPlayer 0x00487520 / SetAggressiveMode 0x00487EB0; CTCWillEnflame::CancelMove 0x007A44C0.
+// Shape: the results of the look-ups of CTCCarrying and CTCCreatureModeManager are not tested (retail reads the never-written pointer when they fail).
 #define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_CCLASS
 #define FABLE_RETAIL_DEF_CLASS_BASE
 #define FABLE_RETAIL_CCARRYABLEDEF
 #define FABLE_RETAIL_CDEFINITIONMANAGER
+#define FABLE_RETAIL_CDEFPOINTER_CDEFCLASSBASE_RELEASE_SIZE_BODY
 #define FABLE_RETAIL_CRESOURCELIST
-#define FABLE_RETAIL_CDEFCLASSBASE_GETSUBDEF_NOINLINE   // agentNF25b: the GetSubDef<CCarryableDef> template body (0x005CC10E) kept out of line, visible to the TU
+#define FABLE_RETAIL_CDEFCLASSBASE_GETSUBDEF_NOINLINE
+#define FABLE_RETAIL_BASE_OBJECT
+#define FABLE_RETAIL_CTCBASE
+#define FABLE_RETAIL_CTHING
+#define FABLE_RETAIL_CTHING_GETTC_EXPANDED
+#define FABLE_RETAIL_CTHINGPHYSICAL
+#define FABLE_RETAIL_CTHINGGAMEOBJECT
+#define FABLE_RETAIL_CTHINGCREATUREBASE
+#define FABLE_RETAIL_CINTELLIGENTPOINTER
+#define FABLE_RETAIL_CINTELLIGENTPOINTER_COPY
+#define FABLE_RETAIL_CINTELLIGENTPOINTER_ASSIGN
+#define FABLE_RETAIL_CINTELLIGENTPOINTER_COMPARE_NULL_INT
+#define FABLE_RETAIL_CINTELLIGENTPOINTER_DEREFERENCE
+#define FABLE_RETAIL_IS_THING_ALIVE
+#define FABLE_RETAIL_C3DVECTOR
+#define FABLE_RETAIL_CCREATUREACTIONBASE
+#define FABLE_RETAIL_CCREATUREACTIONBASE_FULL_MEMBERS
+#define FABLE_RETAIL_CCREATUREACTIONBASE_PCREATURE
+#define FABLE_RETAIL_CCOMBATACTIONBASE_MELEE
+#define FABLE_RETAIL_CCOMBATACTIONBASE_FINISHACTION
+#define FABLE_RETAIL_CCREATUREACTION_CASTWILLENFLAMESPELL_VIRTUAL_MODEL
+#define FABLE_RETAIL_CTCCARRYING
+#define FABLE_RETAIL_CTCCARRYING_PLAYERHIT_PASS26
+#define FABLE_RETAIL_CTCCARRYING_PUTTHING
+#define FABLE_RETAIL_CTCCARRYING_REMOVETHING
+#define FABLE_RETAIL_CTCCREATUREMODEMANAGER
+#define FABLE_RETAIL_CTCCREATUREMODEMANAGER_REFRESHCURRENTMODE
+#define FABLE_RETAIL_CTCCOMBAT
+#define FABLE_RETAIL_COMBAT_SETSTRUCK_PASS29
+#define FABLE_RETAIL_STLP_MULTIMAP_PASS22_ATMOS_ITERATION
+#define FABLE_RETAIL_CTCINVENTORYITEM
+#define FABLE_RETAIL_CTCINVENTORYWEAPONS_METHODS
+#define FABLE_RETAIL_CCREATUREACTION_DROPWEAPON_DROPWEAPON_DECL
+#define FABLE_RETAIL_PLAYER
+#define FABLE_RETAIL_PLAYER_ISMAINPLAYER_OUTOFLINE
+#define FABLE_RETAIL_CPLAYER_AGGRESSIVEMODE
+#define FABLE_RETAIL_CTCWILLENFLAME_CAST_SETTERS
+#define FABLE_RETAIL_CTCWILLENFLAME_CANCELMOVE
 #include "fable_string.h"
+#include "stlport/fable_containers.h"
+#include "engine/C3DVector.h"
 #include "engine/CDefPointer.h"
 #include "engine/CCarryableDef.h"
-#define FABLE_RETAIL_CCARRYABLEDEF_OWNER_PASS33   // PLAN3 N2 size-mode opt-in: the GetSubDef<CCarryableDef> pick-any copy takes the home 0x005CC10E's size-mode body (162 B; was the /O2 182 B body)
+#define FABLE_RETAIL_CCARRYABLEDEF_OWNER_PASS33   // the GetSubDef<CCarryableDef> copy takes the size-mode body of its home 0x005CC10E
 #include "engine/CDefClassBase_GetSubDef.h"
-enum ETCInterfaceType { };                                   // CTCBase interface type (values unused here)
-#include "engine/CVectorMap.h"
-typedef CVectorMap<ETCInterfaceType, CTCBase*, CKeyPairCompareLess<ETCInterfaceType, CTCBase*> > CInterfaceMap;
-class CPlayer { public:
-    bool IsMainPlayer() const;                              // 0x00487520
-    void SetAggressiveMode(bool aggressive);          // 0x00487EB0
-};
-class CThing { public:
-    unsigned char _pad0[0x20];
-    unsigned long m_presentBits[9];                   // +0x20
-    CInterfaceMap m_interfaces;                       // +0x44
-    unsigned char _pad54[0x1c];
-    CDefClassBase* m_pDef;                            // +0x70
-    unsigned char _pad74[0x91 - 0x74];
-    unsigned char m_flags91;                          // +0x91 bit 0: dead
-    CPlayer& GetPlayer();                             // 0x004C7A30
-    CDefClassBase* GetDef() const { return m_pDef; }
-    FABLE_FORCEINLINE unsigned long HasTC(long type) const { return m_presentBits[type >> 5] & (1UL << (type & 31)); }
-    template<class T> FABLE_FORCEINLINE T* GetTC(long type)
-    {
-        long key = type;
-        CInterfaceMap* map = &m_interfaces;
-        CInterfaceMap::value_type* it = map->LowerBound((const ETCInterfaceType&)key);
-        return (T*)((it == map->end() || type < it->first) ? map->end() : it)->second;
-    }
-    template<class T> FABLE_FORCEINLINE bool GetInterface(T** ppOut, long interfaceType)
-    {
-        if (m_presentBits[interfaceType >> 5] & (1UL << (interfaceType & 31))) {
-            long type = interfaceType;
-            CInterfaceMap* map = &m_interfaces;
-            CInterfaceMap::value_type* it = map->LowerBound((const ETCInterfaceType&)type);
-            *ppOut = (T*)((it == map->end() || interfaceType < it->first) ? map->end() : it)->second;
-            return true;
-        }
-        return false;
-    }
-};
-class CBaseObject;
-struct CBaseIntelligentPointer {
-    virtual void v00();
-    CThing* m_pItem;                                  // +4
-    CBaseIntelligentPointer();                        // 0x00A01B10
-    virtual ~CBaseIntelligentPointer();                       // 0x00A01C10
-    CBaseObject* GetPItem() const;                         // 0x00A01B50
-    void SetPItem(CBaseObject*a0);                      // 0x00A01B90
-};
-struct CIntelligentPointer : CBaseIntelligentPointer {   // CIntelligentPointer<CThing>, vtable 0x01238C6C
-    virtual void v00();
-    CIntelligentPointer() : CBaseIntelligentPointer() { }
-    operator CThing*() const { return ((CThing*)GetPItem()); }
-};
-inline bool IS_THING_ALIVE(const CBaseIntelligentPointer& p)
-{
-    if (p.GetPItem() != 0) {
-        if (!(((CThing*)p.GetPItem())->m_flags91 & 1))
-            return true;
-    }
-    return false;
-}
-struct CTCShowableItem {
-};
-class CTCCarrying;
-class CTCCarrying { public:
-    bool IsPrimarySlotFree() const;                        // 0x006A1270; NF296: PDB name, was IsPrimarySlotEmpty
-    CThing* GetThingInPrimarySlot() const;                  // 0x006A1440
-    void RemoveThing(CThing& thing);                  // 0x006A19B0   // agentNF19: ?RemoveThing@CTCCarrying@@QAEXAAVCThing@@@Z (Ego_r/FableWin: by reference)
-    bool IsCarryingThing(const CThing& thing) const;   // 0x006A1060 (Ego_r/FableWin ?IsCarryingThing@CTCCarrying@@QBE_NABVCThing@@@Z)
-    CThing* RemoveThingFromPrimarySlot(bool unused);  // 0x006A1E00
-    void PutThingInCarrySlot(CThing& thing, long slot, bool immediately);   // 0x006A1F80 (Ego_r/FableWin ?PutThingInCarrySlot@CTCCarrying@@QAEXAAVCThing@@J_N@Z)
-};
-class CTCInventoryWeapons { public:
-    void RefreshSheathedWeapons();                    // 0x005C9962
-};
-class CTCCombat { public:
-    void SetMeleeFlourishValid(bool valid);           // 0x00733E10
-};
-class CTCCreatureModeManager { public:
-    void RefreshCurrentMode();                           // 0x0073A840; NF296: PDB name, was UpdateFrontMode
-};
-struct CTCEnflame {
-    unsigned char _pad[0xd];
-    bool Active;                                      // +0xd
-};
-class CCombatActionBase { public:                            // retail sizeof 0x114
-    virtual void v00(); virtual void v01(); virtual void v02(); virtual void v03();
-    protected: virtual void FinishAction(); public:                      // slot 4: 0x00859A20
-    unsigned char _pad04[4];
-    CBaseIntelligentPointer PCreature;                // +0x08
-    unsigned char _pad10[0x2c - 0x10];
-    CBaseIntelligentPointer PItemRemoved;             // +0x2c
-    unsigned char _pad34[0x114 - 0x34];
-};
-class CCreatureAction_CastWillEnflameSpell : public CCombatActionBase { public:
-    long Level;                                       // +0x114
-    unsigned char _pad118[4];
-    virtual void FinishAction();
-};
+#include "engine/CIntelligentPointer.h"
+#include "engine/CThingCreatureBase.h"
+#include "engine/CThingBaseDef.h"
+#include "engine/ThingAlive.h"
+#include "engine/CTCCarrying.h"
+#include "engine/CTCCreatureModeManager.h"
+#include "engine/ECombatAbilityInterfaceType.h"
+#include "engine/EWeaponClass.h"
+#include "engine/ECombatAbilityDataType.h"
+#include "engine/CTCCombat.h"
+#include "engine/CTCInventoryItem.h"
+#include "engine/CTCInventoryWeapons.h"
+#include "engine/CTCWillEnflame.h"
+#include "engine/CPlayer.h"
+#include "engine/CCombatActionBase.h"
+#include "engine/CCreatureAction_DropWeapon.h"
+#include "engine/CCreatureAction_CastWillEnflameSpell.h"
 
-// Naming (NF438 gen, 2026-11-25): callee-only rebind of this row's calls to their PDB spellings (T1 tracker; the target
-//   self rows' Leaf / PDB name sets), through a bodiless declaration (no layout; rulings r2/r3):
-//   0x005D8E50 ?ReturnToInventory@CTCInventoryItem@@QAEXXZ (was ?OnShowEnded@CTCShowableItem@@QAEXXZ)
-class CTCInventoryItem { public: void ReturnToInventory(); };
-// Naming (NF443 gen, 2026-11-25): callee-only rebind of this row's calls to their PDB spellings (T1 tracker; the target
-//   self rows' Leaf / PDB name sets), through a bodiless declaration or the row's own model (no layout; rulings r2/r3, NF438 q1 friend):
-//   0x00845CE0 ?DropWeapon@CCreatureAction_DropWeapon@@SIXAAVCThing@@AAVCTCCarrying@@0@Z (was ?DropWeapon@@YIXPAVCThing@@PAVCTCCarrying@@0@Z)
-//   0x007A44C0 ?CancelMove@CTCWillEnflame@@QAEXXZ (was ?ResetState@CTCEnflame@@QAEXXZ)
-class CCreatureAction_DropWeapon { public: static void __fastcall DropWeapon(CThing&, CTCCarrying&, CThing&); };
-class CTCWillEnflame { public: void CancelMove(); };
 void CCreatureAction_CastWillEnflameSpell::FinishAction()
 {
     CCombatActionBase::FinishAction();
-    CIntelligentPointer item;
-    item.SetPItem((CBaseObject*)(((CThing*)PItemRemoved.GetPItem())));
+    CIntelligentPointer<CThing> item = PItemRemoved;
     if (IS_THING_ALIVE(item)) {
         CTCCarrying* carrying;
-        ((CThing*)PCreature.GetPItem())->GetInterface(&carrying, 0x46);
+        PCreature->GetTC(TCI_CARRYING, &carrying);
         if (!carrying->IsPrimarySlotFree()) {
             CThing* thing = carrying->GetThingInPrimarySlot();
-            if (thing->HasTC(0x48))
-                CCreatureAction_DropWeapon::DropWeapon(*(thing), *(carrying), *(((CThing*)PCreature.GetPItem())));
+            if (thing->HasTC(TCI_WEAPON))
+                CCreatureAction_DropWeapon::DropWeapon(*thing, *carrying, *PCreature);
             else
                 carrying->RemoveThing(*thing);
-            CTCShowableItem* showable;
-            if (thing->GetInterface(&showable, 0x1a)) {
+            CTCInventoryItem* inventoryItem;
+            if (thing->GetTC(TCI_INVENTORY_ITEM, &inventoryItem)) {
                 if (!carrying->IsCarryingThing(*thing))
-                    reinterpret_cast<CTCInventoryItem*>(showable)->ReturnToInventory();
+                    inventoryItem->ReturnToInventory();
             }
             if (!carrying->IsPrimarySlotFree())
                 carrying->RemoveThingFromPrimarySlot(false);
         }
-        if (carrying->IsCarryingThing(*((CThing*)item.GetPItem())))
-            carrying->RemoveThing(*((CThing*)item.GetPItem()));
+        if (carrying->IsCarryingThing(*item))
+            carrying->RemoveThing(*item);
         CDefPointer<const CCarryableDef> carryDef;
-        ((CThing*)item.GetPItem())->GetDef()->GetSubDef(&carryDef);
+        item->PeekBaseDef().GetSubDef(&carryDef);
         carrying->PutThingInCarrySlot(*item, carryDef->ActiveCarrySlot, true);
         CTCInventoryWeapons* weapons;
-        if (((CThing*)PCreature.GetPItem())->GetInterface(&weapons, 0x13))
+        if (PCreature->GetTC(TCI_INVENTORY_WEAPONS, &weapons))
             weapons->RefreshSheathedWeapons();
         CTCCombat* combat;
-        if (((CThing*)PCreature.GetPItem())->GetInterface(&combat, 0x30))
+        if (PCreature->GetTC(TCI_COMBAT, &combat))
             combat->SetMeleeFlourishValid(false);
         CTCCreatureModeManager* modes;
-        ((CThing*)PCreature.GetPItem())->GetInterface(&modes, 0x31);
+        PCreature->GetTC(TCI_ENTITY_MODE_MANAGER, &modes);
         modes->RefreshCurrentMode();
-        if (((CThing*)PCreature.GetPItem())->GetPlayer().IsMainPlayer())
-            ((CThing*)PCreature.GetPItem())->GetPlayer().SetAggressiveMode(true);
+        if (PCreature->GetPlayer().IsMainPlayer())
+            PCreature->GetPlayer().SetAggressiveMode(true);
     }
-    CTCEnflame* enflame;
-    if (((CThing*)PCreature.GetPItem())->GetInterface(&enflame, 0x95)) {
-        if (!enflame->Active)
-            reinterpret_cast<CTCWillEnflame*>(enflame)->CancelMove();
+    CTCWillEnflame* enflame;
+    if (PCreature->GetTC(TCI_WILL_ENFLAME, &enflame)) {
+        if (!enflame->HasSpellBeenReleased())
+            enflame->CancelMove();
     }
 }

@@ -1,0 +1,30 @@
+orphan check: 24 symbols leave the tables; 0 of them are still a landed row's live self (Leaf line, naming_status reader; 13582 live self addresses added)
+orphan check: 24 symbols lose their last address
+orphan check: 16679 landed candidate objects
+orphan check: 2 rows added by the symbol cache (it lists a definition the text rules do not show, or an older text had one)
+orphan check: preprocessor cache 14502 hits, 4161 preprocessed, 25 hits repeated in full, 0 differ
+orphan check: symbol cache 16662 hits (1984 of them thin rows read from their unit), 17 compiled ($S/orphan_cache)
+  ??$GetEvent@VCEventHitBy@NEntityEvents@@VCIsHitEventHitAndKnockedDownBy@2@@CTCEntityEventsMethods@@QBE_NPAPAVCEventHitBy@NEntityEvents@@ABVCIsHitEventHitAndKnockedDownBy@2@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??_7CIntelligentPointerTarget@@6B@: 0 landed objects define or reference it, 0 not cleared
+  ??_7CIntelligentPointer_CThing@@6B@: 0 landed objects define or reference it, 0 not cleared
+  ??_7IntelligentPointer@@6B@: 0 landed objects define or reference it, 0 not cleared
+  ?AIAction_LookAtThing@CAIStateGroupBaseA@@QAE?AW4EAIActionReturn@@W4EAIActionRepeat@@UCIntelligentPointerConstThing@@JM@Z: 0 landed objects define or reference it, 0 not cleared
+  ?AIAction_MoveToThingProximity@CAIStateGroupBaseA@@QAE?AW4EAIActionReturn@@W4EAIActionRepeat@@UCIntelligentPointerConstThing@@MPA_NW4EMovementType@@_N444M@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Add@CVectorMap_Things@@QAEXABKABUCIntelligentPointer@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?AssignTarget_004ab270@CClass_004ab270@@QAEXPAVCBaseObject@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?AssignTarget_0072a4a0@CClass_0072a4a0@@QAEXPAVCBaseObject@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?AssignTarget_007c76d0@CClass_007c76d0@@QAEXPAVCBaseObject@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CanBeTargeted@CTCLightningTarget@@QAE_NPAUSMatch@1@ABQAVCThing@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CreateObstruction@@YIPAVCThing@@PBVC3DVector@@0M@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CreatePhysicalBarrierThing@@YIPAVCThing@@ABVC3DVector@@0M@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CreateThing@@YIPAVCThing@@JPBVC3DVector@@0@Z: 0 landed objects define or reference it, 0 not cleared
+  ?FindPTargetPoint@CAIStateGroup_RecoverStealableItem@@QAEPAVCThing@@XZ: 0 landed objects define or reference it, 0 not cleared
+  ?GetPFirstThing@CThingSearchTools@@QBE_NABVCThingFilter_HasScriptName@@PAPAVCThing@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?GetValue@CTCEnvironmentValue@@QAEJXZ: 0 landed objects define or reference it, 0 not cleared
+  ?InitFromThing@GameScriptThingNative@@QAEXABVCBaseObject@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?IsLineOfSightFiltered@CTools@@QAE_NPBVC3DVector@@0PAV2@1PAJAAPBVCThing@@J_N@Z: 0 landed objects define or reference it, 0 not cleared
+  ?IsLineOfSightFiltered@CTools@@QAE_NPBVC3DVector@@0PAV2@1PAMPAPAVCThing@@J_N@Z: 0 landed objects define or reference it, 0 not cleared
+  ?IsLineOfSightFiltered@CTools@@QAE_NPBX0PAX1PAJAAPBVCThing@@J_N@Z: 0 landed objects define or reference it, 0 not cleared
+  ?PushBack@CKeyedThingVector@@QAEXABUSKeyedThing@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?SetPItem@CBaseIntelligentPointer@@QAEXPBVCThing@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?push_back@CIntelligentPointerVector@@QAEXABUCIntelligentPointerThing@@@Z: 0 landed objects define or reference it, 0 not cleared

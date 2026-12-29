@@ -1,0 +1,3 @@
+SELECTION_CHANGE 006a3da0 NODUPLICATES -> ANY NOT STATED (template) ?Insert@?$CVectorMap@JV?$CIntelligentPointer@VCThing@@@@V?$CKeyPairCompareLess@JV?$CIntelligentPointer@VCThing@@@@@@@@QAEXABJABV?$CIntelligentPointer@VCThing@@@@@Z
+SELECTION_CHANGE 008ceb50 NODUPLICATES -> ANY stated in HOME_CHANGE.tsv ?SetPItemRemoved@CTCBulletTime@@QAEXV?$CIntelligentPointer@VCThing@@@@@Z
+SELECTION_CHANGE summary: 63 rows measured, 61 unchanged, 2 changed, 0 not measured

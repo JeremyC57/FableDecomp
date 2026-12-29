@@ -1,0 +1,11 @@
+??$?9VCThing@@@@YI_NABV?$CIntelligentPointer@VCThing@@@@H@Z
+??$GFDebugPDynamicCast@PAVCTCBase@@PAVCTCSummonSpell@@@@YIPAVCTCSummonSpell@@PAVCTCBase@@PAV0@@Z
+??1?$CIntelligentPointer@VCThing@@@@UAE@XZ
+??C?$CIntelligentPointer@VCThing@@@@QBEPAVCThing@@XZ
+??C?$CIntelligentPointer@VCThingCreatureBase@@@@QBEPAVCThingCreatureBase@@XZ
+?Get@?$CIntelligentPointer@VCThing@@@@QBEPAVCThing@@XZ
+?Get@?$CIntelligentPointer@VCThingCreatureBase@@@@QBEPAVCThingCreatureBase@@XZ
+?GetType@CClass@@QBEKXZ
+?IsDead@CThing@@QBE_NXZ
+?SetAICasting@CTCSummonSpell@@QAEXJ@Z
+?SetPItemRemoved@CTCSummonSpell@@QAEXV?$CIntelligentPointer@VCThing@@@@@Z
