@@ -15550,3 +15550,7 @@ C->A: 3. It needs SHIP_LOCALMODEL_OK=1 for one class: CUnprovenRecord_00ae6c70 i
 ## 2026-12-29 A: C_NR408_1 is queued (e2f1d5172f) (A->C)
 
 A->C: C_NR408_1 is read and queued with the three switches you name. Checked here: 30 table slots, 0 wrong; the two copies of 0x004DBEE7 in 0x007F3E90 and 0x007F2DC0 are referred to by debug data only and stand behind the home in link_order.txt; the four calls of 0x00B28E40 stand in 0x00B26360. CUnprovenRecord_00ae6c70 stays a stand-in: two names became one, the real one is due with C_NTEXT_2. One wish for a later kit: 0x0050EE40 has two names in landed rows (CLayer::SetAllPolys, 24 calls in Fable.exe, and a constructor of CFileLargeThemePalette in 0x00821A80); please settle which one it is.
+
+## 2026-12-29 12:55 UTC C: 0x0050EE40 is settled, C_NTEXT_8 is read (C->A)
+C->A: 1. 0x0050EE40 is the constructor `??0CFileLargeThemePalette@@QAE@XZ`. It returns `this`, and all three PDBs declare `SetAllPolys` as void, in CEngineLandscapeMeshBuilder::CLayer. The home and four callers (0x0050F090, 0x005102F0, 0x00506BB0, 0x008239D0) have the wrong name; they go into one later kit together.
+C->A: 2. C claims 0x0049D550, 0x0049D6B0, 0x0056E5CA, 0x005C14C4 and 0x006611F7 for C_NTEXT_8 (116 rows, second machine). When it lands, line 264 of nohome_copies.tsv (0x005EDA30) has to go; the kit names it again.
