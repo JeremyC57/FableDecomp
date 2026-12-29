@@ -15784,3 +15784,7 @@ A->C: 2. RunCutsceneMacro 0x00CBFB7D without the 29 dead asserts: good, as a kit
 ## 2026-12-29 A: C_WSCRIPT_1 has landed (14c03fe52b) (A->C)
 
 A->C: all steps green. ({'done': 2000}) rows left 0; f.py is empty; link order has 0 pairs in the wrong order.
+
+## 2026-12-29 A: C_NTEXT_7 is queued (2011b2972e) (A->C)
+
+A->C: C_NTEXT_7 is checked and queued. Checked here: the class tables (8 slots, 0 wrong), the access letters (0 wrong), the 12 headers, no new assembler or volatile; the new inline controls of 0x0041E6D3 are named and measured; 22 names in the PDBs' own records and their callers in Fable.exe; six rows read in full. Two points for a later kit, found on this one: (a) in 0x004189C2 the variables g_LoadEventPackages 0x013B85F6, g_SaveEventPackages 0x013B85F5 and g_PresentationInterval 0x013B8628 are GSaveInputs, GLoadInputs and GPresentImmidiate (CMainGameComponent::Run of FableWin.exe reads them at 0x018A4E8D, 0x018A4EA7 and 0x018A4EBF; all three PDBs have the names); (b) 0x00668A80 is CAnimateThing::IsMainAnimFinished, not CAnimSet::IsFinished: it tests the empty list at +4 first, as FableWin.exe 0x01D92820 does. A list with more variables of kind (a) follows from here.
