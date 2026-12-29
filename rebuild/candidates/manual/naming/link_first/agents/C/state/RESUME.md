@@ -1130,3 +1130,9 @@ Owner's words: "stop kit work until all preparation is done, then do kit work so
 - 12:19 B2 C_NCURE_17 (26 rows, ebc097f68f) all texts, 7 header diffs, README accepted; exe.py must be rc 0 on built objects.
 - 12:27 **KIT WORK HAS STARTED.** Preparation workflow wot9eeebu ended (97 agents). HOLD, tickets deleted; q.sh runs (pid 20992). Workflow **kit-work** task wtlcxn1f2, run **wf_4eda977e-e9d**, script swarm/work.js (from KITS.tsv by mkwork.py; 25 kits; kits with a marker answer not_yet and come again). Do not start it a second time. C_NHARD_2 (79), C_NIPT2_2 (84), C_WCURE_13 (79) accepted.
   For each line of swarm/READY.tsv: copy stage, README, *.tsv to research/rd_KIT, look at README + gate log, store, push, log entry to A; after A's landing landed.sh and touch swarm/landed/KIT. A watcher ends at each new result.
+- 12:36 B2 C_NCURE_6 (77 rows, cbead5f477) all texts, README, 13 header diffs accepted; build after C_WSCRIPT_1 landed; official 6b decides, any line comes back to main.
+- 12:38 C_NR3P3_2 stored 09164de732, handed to A. Tools: research/nextres.sh (background, waits for the next READY/result), research/announce.sh KIT "C->A: 1. .." (after store.sh).
+- 12:44 C_NR408_1 stored + handed to A. C_NR3P3_2 queued at A 52937ca40b. Watcher 821.
+- 12:58 C_NTEXT_8 (116) ACCEPTED (draftread/C_NTEXT_8), five rows claimed; 3 header diffs of C_NSOUND_2 accepted. C_NR3P3_2 landed 065f79dad4 (landed.sh running). C_NR408_1 queued e2f1d5172f. 0050ee40 = ctor CFileLargeThemePalette (LATER_ROWS). Log watcher 822 = b4s6zef6b.
+- 12:55 C_NTEXT_1 (111) ACCEPTED (draftread/C_NTEXT_1; 3 new header diffs yes); claims 0082a460, 00c25b10 00c11d00 00c355e0 (C_NSOUND_2, PKCThreadManager).
+- 12:51 real: C_NR3P3_2 LANDED 065f79dad4, compared, claims done, census filled (landed.sh)
