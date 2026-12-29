@@ -370,6 +370,7 @@ MAY = ('00c69870', '00c69880', '00c698d0', '00c6a280', '00c75530',   # EXTRA_RUL
        '00455c43', '00457b35', '00457e3a', '004584c7',   # implicit default constructors of definition classes (compiler-generated in both PDBs' type records, no source lines in FableWin.pdb; one caller each, the class's Alloc); kit C_NCURE_2
        '00a695c0',   # constructor of CVolumeTexture, written on demand from lib_volume_texture.hpp line 48 (FableWin.pdb); for C_WCURE_13
        '00f28ba0', '00f34f80', '00f35780',   # implicit copy constructors of CHeroSoulsWaveDef, CArenaRoundDef, CHeroSoulsRoundDef (COMPGEN in both PDBs, no source lines); for C_NCURE_14
+       '00661600',   # CTCPerceiveThing::IsThingPerceived, inline on tc_perceive_thing.hpp line 41 (FableWin.pdb); for C_ONE_01
        '004aaee0',   # CScriptThing::MsgGetThingsKilled, inline at 0x00EF5272 (account C)
        '0083fbc0', '00841e90',   # kit B_LHNET_2: LHHttpHeaders::Reset, inline in 0x0083FF80 and 0x008405F0; the LAddress constructor, inline at 0x008F8A92 and 0x0090AF00
        '00af6690',   # CComponentInstance::operator=, inline in 0x00AF6D90, 0x00AF6E10 and 0x00AF6ED0 (kit B_ATEXIT_1)
